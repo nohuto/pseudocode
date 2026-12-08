@@ -25,16 +25,16 @@
  *     RtlInsertHeadCircularList
  */
 
-char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
+char __fastcall ExpAcquireResourceSharedLite(PERESOURCE a1, char a2)
 {
-  __int64 CurrentThread; // r14
+  ERESOURCE_THREAD CurrentThread; // r14
   bool v5; // si
-  volatile __int64 *v6; // r8
+  KSPIN_LOCK *p_SpinLock; // r8
   unsigned int v7; // ebx
   unsigned __int8 CurrentIrql; // dl
   __int64 v9; // r12
   _QWORD *v10; // rdx
-  int v11; // eax
+  ULONG v11; // eax
   __int64 Next; // rax
   unsigned __int64 OldIrql; // rbx
   _DWORD *SchedulerAssist; // r10
@@ -42,22 +42,22 @@ char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
   unsigned int ThreadResourceHint; // eax
   __int64 v18; // rdx
   int v19; // r11d
-  char *EmptyEntry; // r8
+  OWNER_ENTRY *EmptyEntry; // r8
   __int64 v21; // r10
-  __int64 v22; // rax
+  ERESOURCE_THREAD OwnerThread; // rax
   unsigned __int64 v23; // rcx
-  char *v24; // r9
-  __int64 v25; // rax
-  char *v26; // r11
+  OWNER_ENTRY *p_OwnerEntry; // r9
+  POWNER_ENTRY OwnerTable; // rax
+  OWNER_ENTRY *v26; // r11
   unsigned __int64 v27; // r10
-  char *v28; // rax
-  int v29; // ecx
+  OWNER_ENTRY *v28; // rax
+  ULONG ActiveEntries; // ecx
   int v30; // eax
   __int64 v31; // rax
   unsigned __int64 v32; // rbx
   unsigned __int8 v33; // cl
-  unsigned int v34; // r14d
-  unsigned int v35; // r14d
+  ULONG v34; // r14d
+  ULONG v35; // r14d
   __int64 v36; // rax
   unsigned __int64 v37; // rbx
   unsigned int v38; // r14d
@@ -65,7 +65,7 @@ char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
   __int64 v40; // rax
   unsigned __int64 v41; // rbx
   unsigned __int8 Lock; // cl
-  int v43; // eax
+  struct _OWNER_ENTRY::$818A6BB8E639852A52D20A2B257A1D60::$E71B718CD8428E7C8AA4A0868051E710 TableSize; // eax
   unsigned __int64 v44; // r15
   unsigned __int64 v45; // rbx
   unsigned __int8 v46; // cl
@@ -110,12 +110,12 @@ char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
   v77 = 0LL;
   v78 = 0LL;
   v79 = 0LL;
-  CurrentThread = (__int64)KeGetCurrentThread();
-  v5 = (DWORD1(PerfGlobalGroupMask) & 0x20000) != 0;
+  CurrentThread = (ERESOURCE_THREAD)KeGetCurrentThread();
+  v5 = (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0;
   __incgsdword(0x8A8Cu);
-  v6 = (volatile __int64 *)(a1 + 96);
+  p_SpinLock = &a1->SpinLock;
   v7 = 0;
-  v76.LockQueue.Lock = (unsigned __int64 *volatile)(a1 + 96);
+  v76.LockQueue.Lock = &a1->SpinLock;
   v76.LockQueue.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -134,16 +134,16 @@ char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
     SchedulerAssist[5] |= v16;
   }
   v76.OldIrql = CurrentIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)&v76, v6);
+    KiAcquireQueuedSpinLockInstrumented((__int64)&v76, (volatile __int64 *)p_SpinLock);
   }
   else
   {
-    v10 = (_QWORD *)_InterlockedExchange64(v6, (__int64)&v76);
+    v10 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)p_SpinLock, (__int64)&v76);
     if ( v10 )
     {
-      KxWaitForLockOwnerShip((__int64)&v76, v10);
+      KxWaitForLockOwnerShip(&v76, v10);
     }
   }
   while ( 1 )
@@ -152,16 +152,16 @@ char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
     {
       while ( 1 )
       {
-        if ( !*(_DWORD *)(a1 + 64) )
+        if ( !a1->ActiveEntries )
         {
-          *(_WORD *)(a1 + 24) = 1;
-          *(_DWORD *)(a1 + 64) = 1;
-          v11 = *(_DWORD *)(a1 + 56) & 7;
-          *(_QWORD *)(a1 + 48) = CurrentThread;
-          *(_DWORD *)(a1 + 56) = v11 | 8;
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+          a1->ActiveCount = 1;
+          a1->ActiveEntries = 1;
+          v11 = a1->OwnerEntry.TableSize & 7;
+          a1->OwnerEntry.OwnerThread = CurrentThread;
+          a1->OwnerEntry.TableSize = v11 | 8;
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
           {
-            KiReleaseQueuedSpinLockInstrumented((__int64 *)&v76, retaddr);
+            KiReleaseQueuedSpinLockInstrumented(&v76, retaddr);
             goto LABEL_9;
           }
           _m_prefetchw(&v76);
@@ -175,7 +175,7 @@ char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
             {
               goto LABEL_9;
             }
-            Next = KxWaitForLockChainValid((__int64 *)&v76);
+            Next = KxWaitForLockChainValid(&v76);
           }
           v76.LockQueue.Next = 0LL;
           Lock = (unsigned __int8)v76.LockQueue.Lock;
@@ -200,7 +200,7 @@ LABEL_9:
               v73[5] &= v74;
               if ( v52 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }
@@ -213,18 +213,18 @@ LABEL_9:
           }
           return 1;
         }
-        if ( *(char *)(a1 + 26) >= 0 )
+        if ( (a1->ReservedLowFlags & 0x80u) == 0 )
         {
           break;
         }
-        if ( *(_QWORD *)(a1 + 48) == CurrentThread )
+        if ( a1->OwnerEntry.OwnerThread == CurrentThread )
         {
-          v34 = *(_DWORD *)(a1 + 56) + 8;
-          *(_DWORD *)(a1 + 56) = v34;
+          v34 = a1->OwnerEntry.TableSize + 8;
+          a1->OwnerEntry.TableSize = v34;
           v35 = v34 >> 3;
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
           {
-            KiReleaseQueuedSpinLockInstrumented((__int64 *)&v76, retaddr);
+            KiReleaseQueuedSpinLockInstrumented(&v76, retaddr);
             goto LABEL_63;
           }
           _m_prefetchw(&v76);
@@ -238,7 +238,7 @@ LABEL_9:
             {
               goto LABEL_63;
             }
-            v36 = KxWaitForLockChainValid((__int64 *)&v76);
+            v36 = KxWaitForLockChainValid(&v76);
           }
           v76.LockQueue.Next = 0LL;
           v47 = (unsigned __int8)v76.LockQueue.Lock;
@@ -263,7 +263,7 @@ LABEL_63:
               v50[5] &= v51;
               if ( v52 )
               {
-                KiRemoveSystemWorkPriorityKick(v49);
+                KiRemoveSystemWorkPriorityKick((__int64)v49);
               }
             }
           }
@@ -278,47 +278,47 @@ LABEL_63:
           }
           return 1;
         }
-        EmptyEntry = (char *)ExpFindEmptyEntry(a1, &v76);
+        EmptyEntry = (OWNER_ENTRY *)ExpFindEmptyEntry(a1, &v76);
         if ( EmptyEntry )
         {
           goto LABEL_32;
         }
       }
       ThreadResourceHint = ExpGetThreadResourceHint(CurrentThread);
-      EmptyEntry = (char *)(a1 + 48);
+      EmptyEntry = &a1->OwnerEntry;
       v21 = ThreadResourceHint;
-      v22 = *(_QWORD *)(a1 + 48);
-      if ( v22 != CurrentThread )
+      OwnerThread = a1->OwnerEntry.OwnerThread;
+      if ( OwnerThread != CurrentThread )
       {
         v23 = 0LL;
-        v24 = 0LL;
-        if ( v22 )
+        p_OwnerEntry = 0LL;
+        if ( OwnerThread )
         {
           v23 = 1LL;
         }
         else
         {
-          v24 = (char *)(a1 + 48);
+          p_OwnerEntry = &a1->OwnerEntry;
           if ( v19 )
           {
-            v24 = 0LL;
+            p_OwnerEntry = 0LL;
           }
         }
         if ( !(_DWORD)v21 )
         {
           break;
         }
-        v25 = *(_QWORD *)(a1 + 16);
-        if ( !v25 )
+        OwnerTable = a1->OwnerTable;
+        if ( !OwnerTable )
         {
           break;
         }
-        if ( (unsigned int)v21 >= *(_DWORD *)(v25 + 8) )
+        if ( (unsigned int)v21 >= OwnerTable->TableSize )
         {
           break;
         }
-        EmptyEntry = (char *)(v25 + 16 * v21);
-        if ( *(_QWORD *)EmptyEntry != CurrentThread )
+        EmptyEntry = &OwnerTable[v21];
+        if ( EmptyEntry->OwnerThread != CurrentThread )
         {
           break;
         }
@@ -329,49 +329,49 @@ LABEL_31:
         goto LABEL_32;
       }
     }
-    EmptyEntry = *(char **)(a1 + 16);
+    EmptyEntry = a1->OwnerTable;
     v26 = EmptyEntry;
-    v27 = v18 + *(unsigned int *)(a1 + 72);
+    v27 = v18 + a1->NumberOfSharedWaiters;
     if ( !EmptyEntry )
     {
       v28 = 0LL;
       goto LABEL_26;
     }
-    v28 = &EmptyEntry[16 * *((unsigned int *)EmptyEntry + 2)];
-    EmptyEntry += 16;
+    v28 = &EmptyEntry[EmptyEntry->TableSize];
+    ++EmptyEntry;
     if ( v23 < v27 )
     {
       do
       {
-        if ( *(_QWORD *)EmptyEntry == CurrentThread )
+        if ( EmptyEntry->OwnerThread == CurrentThread )
         {
-          KeGetCurrentThread()->ResourceIndex = (EmptyEntry - v26) >> 4;
+          KeGetCurrentThread()->ResourceIndex = EmptyEntry - v26;
           goto LABEL_31;
         }
-        if ( *(_QWORD *)EmptyEntry )
+        if ( EmptyEntry->OwnerThread )
         {
           if ( ++v23 == v27 )
           {
-            EmptyEntry += 16;
+            ++EmptyEntry;
             break;
           }
         }
-        else if ( !v24 )
+        else if ( !p_OwnerEntry )
         {
-          v24 = EmptyEntry;
+          p_OwnerEntry = EmptyEntry;
         }
-        EmptyEntry += 16;
+        ++EmptyEntry;
       }
       while ( EmptyEntry != v28 );
     }
 LABEL_26:
-    if ( v24 )
+    if ( p_OwnerEntry )
     {
       break;
     }
     if ( EmptyEntry < v28 )
     {
-      v24 = EmptyEntry;
+      p_OwnerEntry = EmptyEntry;
       if ( EmptyEntry )
       {
         break;
@@ -379,17 +379,17 @@ LABEL_26:
     }
     ExpExpandResourceOwnerTable(a1, &v76);
   }
-  EmptyEntry = v24;
-  KeGetCurrentThread()->ResourceIndex = (v24 - v26) >> 4;
+  EmptyEntry = p_OwnerEntry;
+  KeGetCurrentThread()->ResourceIndex = p_OwnerEntry - v26;
 LABEL_32:
-  if ( *(_QWORD *)EmptyEntry == CurrentThread )
+  if ( EmptyEntry->OwnerThread == CurrentThread )
   {
-    v38 = *((_DWORD *)EmptyEntry + 2) + 8;
-    *((_DWORD *)EmptyEntry + 2) = v38;
+    v38 = EmptyEntry->TableSize + 8;
+    EmptyEntry->TableSize = v38;
     v39 = v38 >> 3;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
-      KiReleaseQueuedSpinLockInstrumented((__int64 *)&v76, retaddr);
+      KiReleaseQueuedSpinLockInstrumented(&v76, retaddr);
       goto LABEL_69;
     }
     _m_prefetchw(&v76);
@@ -403,7 +403,7 @@ LABEL_32:
       {
         goto LABEL_69;
       }
-      v40 = KxWaitForLockChainValid((__int64 *)&v76);
+      v40 = KxWaitForLockChainValid(&v76);
     }
     v76.LockQueue.Next = 0LL;
     v46 = (unsigned __int8)v76.LockQueue.Lock;
@@ -426,7 +426,7 @@ LABEL_69:
         v57[5] &= v58;
         if ( v52 )
         {
-          KiRemoveSystemWorkPriorityKick(v56);
+          KiRemoveSystemWorkPriorityKick((__int64)v56);
         }
       }
     }
@@ -441,17 +441,17 @@ LABEL_69:
     }
     return 1;
   }
-  v29 = *(_DWORD *)(a1 + 64);
-  if ( !v29 || *(char *)(a1 + 26) >= 0 && !*(_DWORD *)(a1 + 76) )
+  ActiveEntries = a1->ActiveEntries;
+  if ( !ActiveEntries || (a1->ReservedLowFlags & 0x80u) == 0 && !a1->NumberOfExclusiveWaiters )
   {
-    *(_WORD *)(a1 + 24) = 1;
-    *(_DWORD *)(a1 + 64) = v29 + 1;
-    v30 = *((_DWORD *)EmptyEntry + 2) & 7;
-    *(_QWORD *)EmptyEntry = CurrentThread;
-    *((_DWORD *)EmptyEntry + 2) = v30 | 8;
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    a1->ActiveCount = 1;
+    a1->ActiveEntries = ActiveEntries + 1;
+    v30 = EmptyEntry->TableSize & 7;
+    EmptyEntry->OwnerThread = CurrentThread;
+    EmptyEntry->TableSize = v30 | 8;
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
-      KiReleaseQueuedSpinLockInstrumented((__int64 *)&v76, retaddr);
+      KiReleaseQueuedSpinLockInstrumented(&v76, retaddr);
       goto LABEL_39;
     }
     _m_prefetchw(&v76);
@@ -465,7 +465,7 @@ LABEL_69:
       {
         goto LABEL_39;
       }
-      v31 = KxWaitForLockChainValid((__int64 *)&v76);
+      v31 = KxWaitForLockChainValid(&v76);
     }
     v76.LockQueue.Next = 0LL;
     v33 = (unsigned __int8)v76.LockQueue.Lock;
@@ -488,7 +488,7 @@ LABEL_39:
         v69[5] &= v70;
         if ( v52 )
         {
-          KiRemoveSystemWorkPriorityKick(v68);
+          KiRemoveSystemWorkPriorityKick((__int64)v68);
         }
       }
     }
@@ -502,24 +502,24 @@ LABEL_135:
       v53 = 1;
       v54 = 65601;
 LABEL_136:
-      PerfLogExecutiveResourceAcquire(v54, a1, v53, *(_DWORD *)(a1 + 68));
+      PerfLogExecutiveResourceAcquire(v54, (__int64)a1, v53, a1->ContentionCount);
     }
     return 1;
   }
   if ( a2 )
   {
-    v43 = *((_DWORD *)EmptyEntry + 2);
-    *(_QWORD *)EmptyEntry = CurrentThread;
-    *((_DWORD *)EmptyEntry + 2) = v43 & 7 | 8;
-    ++*(_DWORD *)(a1 + 72);
+    TableSize = (struct _OWNER_ENTRY::$818A6BB8E639852A52D20A2B257A1D60::$E71B718CD8428E7C8AA4A0868051E710)EmptyEntry->TableSize;
+    EmptyEntry->OwnerThread = CurrentThread;
+    EmptyEntry->TableSize = *(_BYTE *)&TableSize & 7 | 8;
+    ++a1->NumberOfSharedWaiters;
     *((_QWORD *)&v79 + 1) = &v79;
     *(_QWORD *)&v79 = &v79;
     *((_QWORD *)&v77 + 1) = 0LL;
     *((_QWORD *)&v78 + 1) = 393217LL;
     *(_QWORD *)&v78 = CurrentThread;
     v80 = 0LL;
-    RtlInsertHeadCircularList((__int64 *)(a1 + 32), &v77);
-    KxReleaseQueuedSpinLock((signed __int64)&v76);
+    RtlInsertHeadCircularList((__int64 *)&a1->SharedWaiters, &v77);
+    KxReleaseQueuedSpinLock(&v76);
     v44 = v76.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -533,7 +533,7 @@ LABEL_136:
         v65[5] &= v66;
         if ( v52 )
         {
-          KiRemoveSystemWorkPriorityKick(v64);
+          KiRemoveSystemWorkPriorityKick((__int64)v64);
         }
       }
     }
@@ -541,10 +541,10 @@ LABEL_136:
     __incgsdword(0x8A9Cu);
     if ( v5 )
     {
-      PerfLogExecutiveResourceWait(65604, a1, 0);
+      PerfLogExecutiveResourceWait(65604, (__int64)a1, 0);
     }
-    ExpApplyPrewaitBoost(a1);
-    ExpWaitForResource((_DWORD *)a1, (__int64)&v77, 66116, (void (__fastcall *)(_DWORD *))ExpApplyRewaitBoost);
+    ExpApplyPrewaitBoost((__int64)a1);
+    ExpWaitForResource(a1, (__int64)&v77, 66116, (void (__fastcall *)(_DWORD *))ExpApplyRewaitBoost);
     if ( (CurrentThread & 3) == 0 )
     {
       v7 = *(unsigned __int8 *)(CurrentThread + 1120);
@@ -552,7 +552,7 @@ LABEL_136:
     ExpBoostIoAfterAcquire(a1, CurrentThread, v7);
     goto LABEL_41;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v76);
+  KxReleaseQueuedSpinLock(&v76);
   v45 = v76.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -566,7 +566,7 @@ LABEL_136:
       v61[5] &= v62;
       if ( v52 )
       {
-        KiRemoveSystemWorkPriorityKick(v60);
+        KiRemoveSystemWorkPriorityKick((__int64)v60);
       }
     }
   }

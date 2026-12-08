@@ -32,7 +32,7 @@ __int64 __fastcall OOBE::Health::details::OOBEScenarioEvents::GetImageIdentifier
     0LL,
     pvData,
     pcbData);
-  v5 = _AllocString<CTCoAllocPolicy>(v4, v3, pvData, a2);
+  v5 = _AllocString<CTCoAllocPolicy>(v4, v3, pvData, (HSTRING_HEADER *)a2);
   v6 = v5;
   if ( v5 >= 0 )
   {

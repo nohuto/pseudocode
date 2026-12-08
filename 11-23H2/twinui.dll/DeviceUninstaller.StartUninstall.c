@@ -20,12 +20,12 @@ __int64 __fastcall DeviceUninstaller::StartUninstall(DeviceUninstaller *this)
 {
   int ObjectQueryFromId; // eax
   int AgileReference; // ebx
-  _QWORD *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   unsigned __int16 v5; // dx
   __int64 *v6; // rbx
   __int64 v7; // rdx
   __int64 v8; // rcx
-  _QWORD *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   unsigned __int16 v10; // dx
   IUnknown *v11; // rsi
   __int64 *v12; // rbx
@@ -39,12 +39,12 @@ __int64 __fastcall DeviceUninstaller::StartUninstall(DeviceUninstaller *this)
   IUnknown *pUnk; // [rsp+C0h] [rbp+48h] BYREF
   DeviceUninstaller *v22; // [rsp+C8h] [rbp+50h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0xBu,
       (__int64)&WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids,
       *((const wchar_t **)this + 11));
@@ -67,9 +67,9 @@ __int64 __fastcall DeviceUninstaller::StartUninstall(DeviceUninstaller *this)
     if ( ObjectQueryFromId < 0 )
     {
       v4 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 105) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control[2].Flags[0] & 1) == 0
+        || WPP_GLOBAL_Control[2].Level < 2u )
       {
         goto LABEL_35;
       }
@@ -92,9 +92,9 @@ __int64 __fastcall DeviceUninstaller::StartUninstall(DeviceUninstaller *this)
     if ( ObjectQueryFromId < 0 )
     {
       v4 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 105) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control[2].Flags[0] & 1) == 0
+        || WPP_GLOBAL_Control[2].Level < 2u )
       {
         goto LABEL_35;
       }
@@ -143,9 +143,9 @@ __int64 __fastcall DeviceUninstaller::StartUninstall(DeviceUninstaller *this)
       if ( AgileReference < 0 )
       {
         v9 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control[2].Level >= 2u )
         {
           v10 = 16;
           goto LABEL_33;
@@ -155,13 +155,13 @@ __int64 __fastcall DeviceUninstaller::StartUninstall(DeviceUninstaller *this)
     else
     {
       v9 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 2u )
       {
         v10 = 15;
 LABEL_33:
-        WPP_SF_d(v9[12], v10, (__int64)&WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids, AgileReference);
+        WPP_SF_d(v9[2].Logger, v10, (__int64)&WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids, AgileReference);
       }
     }
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v22);
@@ -173,15 +173,15 @@ LABEL_33:
     goto LABEL_35;
   }
   v4 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control
-    || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) == 0
-    || *((_BYTE *)WPP_GLOBAL_Control + 105) < 2u )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    || (WPP_GLOBAL_Control[2].Flags[0] & 1) == 0
+    || WPP_GLOBAL_Control[2].Level < 2u )
   {
     goto LABEL_35;
   }
   v5 = 12;
 LABEL_20:
-  WPP_SF_d(v4[12], v5, (__int64)&WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids, ObjectQueryFromId);
+  WPP_SF_d(v4[2].Logger, v5, (__int64)&WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids, ObjectQueryFromId);
 LABEL_35:
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 14);
 LABEL_36:

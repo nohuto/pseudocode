@@ -111,7 +111,7 @@ void __fastcall TraceVailGuestPortFailure(__int64 a1, int a2, __int16 a3, __int1
           v22 = 123;
           v23 = 1;
           v17 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
-          if ( (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))qword_1C021B7C0 == TlgAggregateInternalRegisteredProviderEtwCallback )
+          if ( (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_1C021B7C0 == TlgAggregateInternalRegisteredProviderEtwCallback )
           {
             AggregateFieldTypes = ExtractAggregateFieldTypes((__int64)&TraceLoggingMetadata, (__int64)&UserData);
             if ( AggregateFieldTypes )

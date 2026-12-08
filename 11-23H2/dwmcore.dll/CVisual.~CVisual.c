@@ -397,7 +397,7 @@ LABEL_9:
       if ( v36 )
       {
         detail::vector_facade<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,1,1,detail::liberal_expansion_policy>>::clear_region(
-          (__int64 *)&n[-12],
+          n - 12,
           0LL,
           v36);
       }
@@ -407,7 +407,7 @@ LABEL_9:
   if ( v15 )
   {
     detail::vector_facade<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,1,1,detail::liberal_expansion_policy>>::clear_region(
-      (__int64 *)this + 63,
+      (_LIST_ENTRY *)((char *)this + 504),
       0LL,
       v15);
   }

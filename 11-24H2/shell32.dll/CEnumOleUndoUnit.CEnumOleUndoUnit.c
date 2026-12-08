@@ -6,7 +6,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CEnumOleUndoUnit::CEnumOleUndoUnit(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall CEnumOleUndoUnit::CEnumOleUndoUnit(__int64 a1, struct IUnknown *a2, __int64 a3)
 {
   int *v4; // rcx
   int v5; // eax
@@ -15,7 +15,7 @@ __int64 __fastcall CEnumOleUndoUnit::CEnumOleUndoUnit(__int64 a1, __int64 a2, __
   *(_QWORD *)a1 = &CEnumOleUndoUnit::`vftable';
   *(_QWORD *)(a1 + 32) = a3;
   *(_QWORD *)(a1 + 24) = a2;
-  (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+  ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
   v4 = **(int ***)(a1 + 32);
   v5 = 0;
   if ( v4 )

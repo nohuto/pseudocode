@@ -55,7 +55,7 @@ NDIS_STATUS __stdcall NdisAllocateSharedMemory(
   v15 = 0LL;
   SharedMemoryAllocationDetails = ndisGetSharedMemoryAllocationDetails(
                                     (struct _NDIS_MINIPORT_BLOCK *)NdisHandle,
-                                    (__int64)SharedMemoryParameters,
+                                    SharedMemoryParameters,
                                     (__int64)&v14);
   NdisAllocateSharedMemoryTelemetry::NdisAllocateSharedMemoryTelemetry(
     (NdisAllocateSharedMemoryTelemetry *)v18,
@@ -101,7 +101,7 @@ NDIS_STATUS __stdcall NdisAllocateSharedMemory(
     }
     if ( (_DWORD)v14 == 1 )
     {
-      v11 = ndisAllocateSharedMemoryInternal(&v14, v9, (__int128 *)SharedMemoryParameters, pAllocationHandle);
+      v11 = ndisAllocateSharedMemoryInternal(&v14, v9, SharedMemoryParameters, pAllocationHandle);
       *(_DWORD *)v21 = v11;
     }
     else

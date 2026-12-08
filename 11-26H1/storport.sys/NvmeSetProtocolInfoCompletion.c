@@ -91,7 +91,7 @@ LABEL_3:
     *v12 = 0LL;
     goto LABEL_4;
   }
-  Data = NvmeProtocolSpecificRequestGetData((__int64)v7, (*(_DWORD *)(v5 + 4256) & 0x400) != 0, &v57, v55);
+  Data = NvmeProtocolSpecificRequestGetData(v7, (*(_DWORD *)(v5 + 4256) & 0x400) != 0, &v57, v55);
   v17 = v57;
   v11 = Data;
   if ( Data < 0 )
@@ -401,7 +401,7 @@ LABEL_4:
     *(_QWORD *)(*(_QWORD *)a2 + 4160LL),
     *(_QWORD *)(*(_QWORD *)a2 + 4168LL));
   _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)a2 + 4256LL), 3u);
-  NvmeControllerReclaimExtendedCommand(v13, a2);
+  NvmeControllerReclaimExtendedCommand(v13, (_IRP *)a2);
   if ( v8 )
   {
     ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v8 + 152));

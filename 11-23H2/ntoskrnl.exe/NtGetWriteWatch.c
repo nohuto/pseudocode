@@ -100,7 +100,7 @@ NTSTATUS NtGetWriteWatch(
   unsigned __int64 v67; // [rsp+58h] [rbp-9D0h]
   ULONG v68; // [rsp+60h] [rbp-9C8h]
   unsigned __int64 LockedVadEvent; // [rsp+68h] [rbp-9C0h]
-  unsigned __int64 *v70; // [rsp+70h] [rbp-9B8h]
+  _KPROCESS *v70; // [rsp+70h] [rbp-9B8h]
   void *Src; // [rsp+78h] [rbp-9B0h]
   unsigned int v72; // [rsp+80h] [rbp-9A8h] BYREF
   unsigned __int64 v73; // [rsp+88h] [rbp-9A0h]
@@ -231,7 +231,7 @@ NTSTATUS NtGetWriteWatch(
     KiStackAttachProcess(v20, 0, (__int64)v86);
     v19 = 1;
   }
-  v70 = &v20[1].ActiveProcessors.StaticBitmap[26];
+  v70 = (_KPROCESS *)((char *)v20 + 1664);
   v22 = (((unsigned __int64)BaseAddress >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v78 = ((v21 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v23 = MiObtainReferencedVadEx((unsigned __int64)BaseAddress, 0, (int *)&v66);
@@ -289,7 +289,7 @@ LABEL_103:
   v31 = (((unsigned __int64)BaseAddress >> 12)
        - (*(unsigned int *)(v24 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v24 + 32) << 32)))
       / v29;
-  v64 = MiLockWorkingSetShared((__int64)v70);
+  v64 = MiLockWorkingSetShared(v70);
   v32 = v78;
   if ( v22 > v78 )
   {
@@ -309,7 +309,7 @@ LABEL_103:
     if ( MiWorkingSetIsContended((__int64)v70) || KeShouldYieldProcessor() )
     {
       MiUnlockWorkingSetShared((__int64)v70, v64);
-      MiLockWorkingSetShared((__int64)v70);
+      MiLockWorkingSetShared(v70);
     }
     NextPageTable = MiGetNextPageTable(v22, v32, 0LL, v64, 1, &v72);
     v36 = NextPageTable;

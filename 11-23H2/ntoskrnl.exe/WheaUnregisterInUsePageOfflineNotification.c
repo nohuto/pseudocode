@@ -64,7 +64,7 @@ NTSTATUS __stdcall WheaUnregisterInUsePageOfflineNotification(PFN_IN_USE_PAGE_OF
 LABEL_10:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&WheapInUsePageOfflineNotifyLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&WheapInUsePageOfflineNotifyLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&WheapInUsePageOfflineNotifyLock);
   }
   KeAbPostRelease((ULONG_PTR)&WheapInUsePageOfflineNotifyLock);
   return v1 == 0 ? 0xC0000008 : 0;

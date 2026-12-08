@@ -49,7 +49,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_GetMonitorForHotkeyNotificatio
     if ( !a3 )
     {
 LABEL_21:
-      Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 25, (__int64)*a2);
+      Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 25, (IUnknown *)*a2);
       goto LABEL_22;
     }
     v17 = 0LL;

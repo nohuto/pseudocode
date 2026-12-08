@@ -19,7 +19,7 @@ char __fastcall CBtAudioResourceManagerBase::AllowOffloadStreamCreation(CBtAudio
   const unsigned __int16 *v4; // rdx
   _RTL_CRITICAL_SECTION *v5; // rbx
   int EndpointStore; // eax
-  volatile signed __int32 *v7; // rdi
+  _RTL_CRITICAL_SECTION *v7; // rdi
   _RTL_CRITICAL_SECTION **v8; // r15
   CBtAudioResourceManagerBase *v9; // rcx
   const unsigned __int16 *v10; // rdx
@@ -37,7 +37,7 @@ char __fastcall CBtAudioResourceManagerBase::AllowOffloadStreamCreation(CBtAudio
   {
     lpCriticalSection = 0LL;
     EndpointStore = CEndpointStoreCache::GetEndpointStore(v3, v4, (struct CEndpointStore **)&lpCriticalSection);
-    v7 = (volatile signed __int32 *)lpCriticalSection;
+    v7 = lpCriticalSection;
     if ( EndpointStore >= 0 )
     {
       v8 = (_RTL_CRITICAL_SECTION **)(*(__int64 (__fastcall **)(HANDLE, LPCRITICAL_SECTION *))(*(_QWORD *)lpCriticalSection[2].LockSemaphore
@@ -102,7 +102,7 @@ LABEL_16:
   }
   if ( v12 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v12);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v12);
   }
   if ( v5 )
   {

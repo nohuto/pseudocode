@@ -22,7 +22,7 @@ __int64 __fastcall RmpEnforcementApplyLimits(_RTL_SRWLOCK *a1, struct _RM_ENFORC
   bool v13; // zf
   int v14; // edi
   int v15; // esi
-  BOOL v16; // edx
+  _BOOL8 v16; // rdx
   unsigned __int8 v17; // al
   char v18; // cl
   DWORD v19; // ebp
@@ -31,14 +31,14 @@ __int64 __fastcall RmpEnforcementApplyLimits(_RTL_SRWLOCK *a1, struct _RM_ENFORC
   __int64 v22; // r8
   __int64 v23; // [rsp+90h] [rbp+8h] BYREF
   __int64 v24; // [rsp+98h] [rbp+10h] BYREF
-  __int64 v25; // [rsp+A0h] [rbp+18h] BYREF
+  PVOID v25; // [rsp+A0h] [rbp+18h] BYREF
 
   Ptr = a1[6].Ptr;
   v23 = *((_QWORD *)a2 + 2);
   v5 = Ptr[5];
   v24 = *((_QWORD *)a2 + 1);
-  v25 = *(_QWORD *)a2;
-  result = (*(__int64 (__fastcall **)(__int64, _RTL_SRWLOCK *, _RTL_SRWLOCK *, _QWORD, _DWORD, PVOID, int, unsigned __int64, __int64 *, __int64 *, _QWORD))(*(_QWORD *)v5 + 32LL))(
+  v25 = *(PVOID *)a2;
+  result = (*(__int64 (__fastcall **)(__int64, _RTL_SRWLOCK *, _RTL_SRWLOCK *, _QWORD, _DWORD, PVOID, int, unsigned __int64, PVOID *, __int64 *, _QWORD))(*(_QWORD *)v5 + 32LL))(
              v5,
              a1 + 10,
              a1 + 68,
@@ -103,7 +103,7 @@ __int64 __fastcall RmpEnforcementApplyLimits(_RTL_SRWLOCK *a1, struct _RM_ENFORC
           (struct _RM_ACTIVITY_HOST *)a1,
           0x2000,
           1,
-          RmpEnforcementApplyForegroundBoost,
+          (int (*)(struct _RM_ACTIVITY_HOST *, void *, unsigned int, void *))RmpEnforcementApplyForegroundBoost,
           (void *)v17);
       }
       v19 = HampLockTrackerId;

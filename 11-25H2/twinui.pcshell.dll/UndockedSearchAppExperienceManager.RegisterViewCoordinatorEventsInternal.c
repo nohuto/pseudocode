@@ -63,7 +63,7 @@ void __fastcall UndockedSearchAppExperienceManager::RegisterViewCoordinatorEvent
   if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 37, &v14) )
   {
     v6 = (__int64 *)winrt::WindowsUdk::UI::Shell::ViewCoordinator::Current(&v15);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 37, v6);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 37, v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
   }
   if ( !*((_QWORD *)this + 38) )

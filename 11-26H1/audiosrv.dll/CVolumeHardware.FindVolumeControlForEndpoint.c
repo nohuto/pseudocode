@@ -15,9 +15,9 @@
  */
 
 // Hidden C++ exception states: #wind=6
-__int64 __fastcall CVolumeHardware::FindVolumeControlForEndpoint(__int64 a1, __int64 *a2, void **a3)
+__int64 __fastcall CVolumeHardware::FindVolumeControlForEndpoint(__int64 a1, struct IMMDevice *a2, void **a3)
 {
-  __int64 v7; // rax
+  struct IMMDeviceVtbl *lpVtbl; // rax
   int v8; // eax
   unsigned int v9; // ebx
   int v10; // eax
@@ -35,19 +35,19 @@ __int64 __fastcall CVolumeHardware::FindVolumeControlForEndpoint(__int64 a1, __i
   __int64 v22; // [rsp+A8h] [rbp+48h] BYREF
 
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-    && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x21u, (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids, a1);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x21u, (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids, a1);
   }
   if ( !a2 )
   {
     return 2147500035LL;
   }
-  v7 = *a2;
+  lpVtbl = a2->lpVtbl;
   v17 = 0LL;
-  v8 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64 *))(v7 + 32))(a2, 0LL, &v17);
+  v8 = ((__int64 (__fastcall *)(struct IMMDevice *, _QWORD, __int64 *))lpVtbl->OpenPropertyStore)(a2, 0LL, &v17);
   v9 = v8;
   if ( v8 < 0 )
   {
@@ -136,15 +136,11 @@ LABEL_31:
       goto LABEL_31;
     }
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x22u,
-        (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids,
-        a1);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x22u, (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids, a1);
     }
     v15 = (*(__int64 (__fastcall **)(_QWORD, __int64, GUID *, __int64))(**(_QWORD **)(a1 + 248) + 104LL))(
             *(_QWORD *)(a1 + 248),

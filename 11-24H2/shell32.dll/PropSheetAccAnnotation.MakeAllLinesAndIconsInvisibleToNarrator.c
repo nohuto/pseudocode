@@ -35,7 +35,7 @@ void __fastcall PropSheetAccAnnotation::MakeAllLinesAndIconsInvisibleToNarrator(
   v2 = *(_QWORD *)this == 0LL;
   *((_QWORD *)this + 1) = a2;
   if ( v2
-    && (wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this),
+    && (wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this),
         Instance = CoCreateInstance(
                      &GUID_b5f8350b_0548_48b1_a6ee_88bd00b4a5e7,
                      0LL,

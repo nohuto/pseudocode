@@ -8,15 +8,15 @@
  */
 
 __int64 __fastcall std::vector<CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::LockedListEntry,std::allocator<CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::LockedListEntry>>::emplace_back<ATL::CComPtr<IAudioEndpointVolumeCallback> &,int>(
-        __int64 a1,
+        _RTL_CRITICAL_SECTION *a1,
         __int64 *a2,
         int *a3)
 {
   __int64 *v4; // rdx
   __int64 result; // rax
 
-  v4 = *(__int64 **)(a1 + 8);
-  if ( v4 == *(__int64 **)(a1 + 16) )
+  v4 = *(__int64 **)&a1->LockCount;
+  if ( v4 == a1->OwningThread )
   {
     return std::vector<CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::LockedListEntry,std::allocator<CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::LockedListEntry>>::_Emplace_reallocate<ATL::CComPtr<IAudioEndpointVolumeCallback> &,int>(
              (__int64 **)a1,
@@ -25,11 +25,11 @@ __int64 __fastcall std::vector<CLockedList<ATL::CComPtr<IAudioEndpointVolumeCall
              a3);
   }
   std::_Default_allocator_traits<std::allocator<CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::LockedListEntry>>::construct<CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::LockedListEntry,ATL::CComPtr<IAudioEndpointVolumeCallback> &,int>(
-    a1,
+    (__int64)a1,
     (__int64)v4,
     a2,
     a3);
-  result = *(_QWORD *)(a1 + 8);
-  *(_QWORD *)(a1 + 8) = result + 16;
+  result = *(_QWORD *)&a1->LockCount;
+  *(_QWORD *)&a1->LockCount = result + 16;
   return result;
 }

@@ -18,12 +18,12 @@ __int64 __fastcall AudioServerStartStopStreamConnection(__int64 a1, __int64 a2, 
   int v10; // [rsp+20h] [rbp-18h]
 
   v3 = a2;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v10 = a2;
-    WPP_SF_ql(*((_QWORD *)WPP_GLOBAL_Control + 2), a2, a3, a1, v10);
+    WPP_SF_ql(WPP_GLOBAL_Control->Logger, a2, a3, a1, v10);
   }
   v5 = *(_QWORD *)(a1 + 8);
   if ( v5 )

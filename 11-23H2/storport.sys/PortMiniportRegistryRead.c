@@ -7,13 +7,13 @@
  *     memset_0
  */
 
-__int64 __fastcall PortMiniportRegistryRead(__int64 a1, __int64 a2, int a3, __int64 a4)
+__int64 __fastcall PortMiniportRegistryRead(UNICODE_STRING *a1, UNICODE_STRING *a2, int a3, __int64 a4)
 {
-  __int64 v8; // rax
+  wchar_t *Buffer; // rax
   _BYTE *v9; // r14
   int v10; // eax
   int *v11; // rcx
-  __int64 v12; // rbx
+  wchar_t *v12; // rbx
   PVOID SystemRoutineAddress; // rax
   unsigned int v14; // r12d
   size_t v15; // r8
@@ -26,10 +26,10 @@ __int64 __fastcall PortMiniportRegistryRead(__int64 a1, __int64 a2, int a3, __in
   int v22; // eax
   PVOID P[2]; // [rsp+30h] [rbp-59h] BYREF
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-49h] BYREF
-  void *v26; // [rsp+50h] [rbp-39h] BYREF
+  __int64 (__fastcall *v26)(__int64, __int64, const void *, unsigned int, __int64, __int64); // [rsp+50h] [rbp-39h] BYREF
   int v27; // [rsp+58h] [rbp-31h]
-  __int64 v28; // [rsp+60h] [rbp-29h]
-  PVOID *v29; // [rsp+68h] [rbp-21h]
+  wchar_t *v28; // [rsp+60h] [rbp-29h]
+  _BYTE *v29; // [rsp+68h] [rbp-21h]
   int v30; // [rsp+70h] [rbp-19h]
   int *v31; // [rsp+78h] [rbp-11h]
   int v32; // [rsp+80h] [rbp-9h]
@@ -40,10 +40,10 @@ __int64 __fastcall PortMiniportRegistryRead(__int64 a1, __int64 a2, int a3, __in
   v34 = -1;
   *(_OWORD *)P = 0LL;
   memset_0(&v26, 0, 0x70uLL);
-  v8 = *(_QWORD *)(a2 + 8);
+  Buffer = a2->Buffer;
   v9 = (_BYTE *)(*(_QWORD *)(a4 + 32) + *(unsigned int *)(a4 + 52));
   v30 = 0;
-  v28 = v8;
+  v28 = Buffer;
   v10 = 20;
   v27 = 20;
   if ( a3 == 1 )
@@ -58,13 +58,13 @@ __int64 __fastcall PortMiniportRegistryRead(__int64 a1, __int64 a2, int a3, __in
     if ( a3 == 4 )
     {
       v10 = 52;
-      v29 = (PVOID *)v9;
+      v29 = v9;
       v27 = 52;
     }
     else
     {
-      v29 = (PVOID *)a4;
-      v26 = &PortpBinaryReadCallBack;
+      v29 = (_BYTE *)a4;
+      v26 = PortpBinaryReadCallBack;
     }
     v11 = &v34;
   }
@@ -75,7 +75,7 @@ __int64 __fastcall PortMiniportRegistryRead(__int64 a1, __int64 a2, int a3, __in
     v27 = v10 | 0x100;
     v30 = a3 << 24;
   }
-  v12 = *(_QWORD *)(a1 + 8);
+  v12 = a1->Buffer;
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, L"RtlQueryRegistryValuesEx");
   SystemRoutineAddress = MmGetSystemRoutineAddress(&DestinationString);
@@ -83,7 +83,7 @@ __int64 __fastcall PortMiniportRegistryRead(__int64 a1, __int64 a2, int a3, __in
   {
     SystemRoutineAddress = RtlQueryRegistryValues;
   }
-  v14 = ((__int64 (__fastcall *)(_QWORD, __int64, void **, _QWORD, _QWORD))SystemRoutineAddress)(
+  v14 = ((__int64 (__fastcall *)(_QWORD, wchar_t *, __int64 (__fastcall **)(__int64, __int64, const void *, unsigned int, __int64, __int64), _QWORD, _QWORD))SystemRoutineAddress)(
           0LL,
           v12,
           &v26,

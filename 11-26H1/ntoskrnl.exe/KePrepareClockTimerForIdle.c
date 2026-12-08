@@ -110,7 +110,7 @@ int __fastcall KePrepareClockTimerForIdle(__int64 *a1)
 LABEL_18:
         if ( v7 > CurrentPrcb->ClockTimerState.ClockTimerEntries[1].DueTime )
         {
-          KiSetClockTimer((__int64)CurrentPrcb, v5, v7, KeMinimumIncrement, 1, 0, 0);
+          KiSetClockTimer(CurrentPrcb, v5, v7, KeMinimumIncrement, 1, 0, 0);
         }
       }
     }
@@ -121,7 +121,7 @@ LABEL_21:
     LOBYTE(v4) = CurrentPrcb->ClockTimerState.ClockTimerEntries[i].TypeFlags & 3;
     if ( (_BYTE)v4 == 1 )
     {
-      if ( KiShouldRearmClockTimer((__int64)CurrentPrcb, v5, 0) )
+      if ( KiShouldRearmClockTimer(CurrentPrcb, v5, 0) )
       {
         CurrentPrcb->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
         KiSetNextClockTickDueTime(v5, 0);

@@ -37,10 +37,11 @@ __int64 __fastcall MiSetPageProtection(unsigned __int64 a1, unsigned __int64 a2,
   __int64 v14; // rsi
   __int64 v15; // rbx
   __int64 v16; // rdx
+  __int64 result; // rax
   unsigned __int64 v18; // [rsp+30h] [rbp-58h]
   char v19; // [rsp+90h] [rbp+8h]
   int v20; // [rsp+98h] [rbp+10h]
-  unsigned int v22; // [rsp+A8h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v22; // [rsp+A8h] [rbp+20h] BYREF
 
   v3 = 4;
   if ( a3 != 31 )
@@ -54,7 +55,7 @@ __int64 __fastcall MiSetPageProtection(unsigned __int64 a1, unsigned __int64 a2,
   ValidPte = MiMakeValidPte(v5, 0LL, v3 | 0xA0000000);
   v8 = MiVaToFlushVm(v4);
   v9 = 0LL;
-  v19 = MiLockWorkingSetShared((__int64)v8);
+  v19 = MiLockWorkingSetShared((_KPROCESS *)v8);
   ProcessorFlushList = MiGetProcessorFlushList();
   MiInitializeTbFlushList((__int64)ProcessorFlushList, (__int64)v8, 20, 0, 36);
   if ( v6 )
@@ -86,7 +87,7 @@ __int64 __fastcall MiSetPageProtection(unsigned __int64 a1, unsigned __int64 a2,
         }
         if ( a3 == 31 )
         {
-          v22 = 0;
+          v22.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 + 24), 0x3FuLL) )
           {
             do
@@ -122,5 +123,6 @@ __int64 __fastcall MiSetPageProtection(unsigned __int64 a1, unsigned __int64 a2,
     MiUnlockPageTableInternal((__int64)v8, v9);
   }
   LOBYTE(v16) = v19;
-  return MiUnlockWorkingSetShared(v8, v16);
+  MiUnlockWorkingSetShared((__int64)v8, v16);
+  return result;
 }

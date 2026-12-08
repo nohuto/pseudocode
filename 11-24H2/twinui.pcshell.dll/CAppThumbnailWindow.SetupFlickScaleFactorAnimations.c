@@ -43,7 +43,7 @@ void __fastcall CAppThumbnailWindow::SetupFlickScaleFactorAnimations(
   __int64 *TriggerForFlickScaleAnimtion; // rax
   __int64 *v9; // rax
   __int64 *v10; // rax
-  __int64 *v11; // rax
+  struct IUnknown *v11; // rax
   __int64 v12; // [rsp+28h] [rbp-59h]
   __int64 v13; // [rsp+28h] [rbp-59h]
   __int64 v14; // [rsp+28h] [rbp-59h]
@@ -163,12 +163,12 @@ void __fastcall CAppThumbnailWindow::SetupFlickScaleFactorAnimations(
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>(
     (__int64)v19,
     &v23);
-  v11 = winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
-          &v15,
-          &v25,
-          &v26,
-          v19);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 60, v11);
+  v11 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
+                             &v15,
+                             &v25,
+                             &v26,
+                             v19);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 60, v11);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::~iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>((__int64)v19);
   std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>(v19, &v21);

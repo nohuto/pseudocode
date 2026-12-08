@@ -11,33 +11,33 @@
 
 _QWORD *__fastcall TcpBuildMdlChain(int a1, _QWORD *a2, int a3, __int64 a4)
 {
-  _QWORD *v7; // rsi
+  MDL **p_Next; // rsi
   char *v9; // rbx
   char *v10; // rax
-  char *v11; // rax
+  MDL *v11; // rax
   int v12; // eax
   _QWORD *result; // rax
   __int64 v14; // rax
-  _QWORD *v15; // [rsp+20h] [rbp-28h] BYREF
+  MDL *v15; // [rsp+20h] [rbp-28h] BYREF
 
   v15 = 0LL;
-  v7 = &v15;
+  p_Next = &v15;
   while ( TcpAllocHooksDispatch )
   {
     v14 = ((__int64 (__fastcall *)(__int64, __int64))*TcpAllocHooksDispatch)(4096LL, a4);
-    *v7 = v14;
+    *p_Next = (MDL *)v14;
     if ( !v14 )
     {
       goto LABEL_10;
     }
-    v7 = (_QWORD *)v14;
+    p_Next = (MDL **)v14;
     v12 = -4096;
 LABEL_7:
     a1 += v12;
     if ( a1 <= 0 )
     {
-      result = v15;
-      *a2 = v7;
+      result = &v15->Next;
+      *a2 = p_Next;
       return result;
     }
   }
@@ -49,9 +49,9 @@ LABEL_7:
   v10 = (char *)ExAllocateFromLookasideListEx((PLOOKASIDE_LIST_EX)(v9 + 64));
   if ( v10 )
   {
-    v11 = v10 - 64;
-    *v7 = v11;
-    v7 = v11;
+    v11 = (MDL *)(v10 - 64);
+    *p_Next = v11;
+    p_Next = &v11->Next;
     v12 = -4032;
     goto LABEL_7;
   }

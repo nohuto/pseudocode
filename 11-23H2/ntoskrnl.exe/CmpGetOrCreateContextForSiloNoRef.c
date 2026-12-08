@@ -33,7 +33,7 @@ __int64 __fastcall CmpGetOrCreateContextForSiloNoRef(PESILO Silo, PVOID *a2)
   v6 = v4;
   if ( v4 >= 0 )
   {
-    inserted = PsInsertPermanentSiloContextEx((__int64)Silo, CmpSiloContextSlot, (__int64)Object, 0);
+    inserted = PsInsertPermanentSiloContextEx(Silo, CmpSiloContextSlot, (__int64)Object, 0);
     v6 = inserted;
     if ( inserted >= 0 )
     {

@@ -17,7 +17,7 @@ void __fastcall PspEvaluateAndNotifyEmptyJob(PRKEVENT Event, char a2, char a3)
   PRKEVENT v7; // rcx
 
   CurrentThread = KeGetCurrentThread();
-  PspLockJobExclusive((__int64)Event, (__int64)CurrentThread);
+  PspLockJobExclusive((__int64)Event, CurrentThread);
   v7 = Event + 60;
   if ( a2 )
   {
@@ -43,5 +43,5 @@ void __fastcall PspEvaluateAndNotifyEmptyJob(PRKEVENT Event, char a2, char a3)
       }
     }
   }
-  PspUnlockJob((__int64)Event, (__int64)CurrentThread);
+  PspUnlockJob((__int64)Event, CurrentThread);
 }

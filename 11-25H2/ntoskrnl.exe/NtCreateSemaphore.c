@@ -27,13 +27,13 @@ NTSTATUS NtCreateSemaphore(
 {
   char PreviousMode; // r12
   __int64 v8; // rcx
-  POBJECT_TYPE *v9; // r13
+  struct _OBJECT_TYPE *v9; // r13
   struct _KPRCB *CurrentPrcb; // r14
   _GENERAL_LOOKASIDE *P; // rdi
   __int64 v12; // rbx
   _GENERAL_LOOKASIDE *L; // rdi
-  NTSTATUS Information; // edi
-  int v15; // ecx
+  NTSTATUS inserted; // edi
+  unsigned int DefaultNonPagedPoolCharge; // ecx
   void *v16; // rcx
   struct _KPRCB *v17; // rdx
   _GENERAL_LOOKASIDE *v18; // rcx
@@ -41,7 +41,7 @@ NTSTATUS NtCreateSemaphore(
   __int64 v21; // rbx
   __int64 v22; // [rsp+48h] [rbp-60h] BYREF
   __int64 v23; // [rsp+50h] [rbp-58h] BYREF
-  _OWORD v24[5]; // [rsp+58h] [rbp-50h] BYREF
+  UNICODE_STRING v24; // [rsp+58h] [rbp-50h] BYREF
 
   v23 = 0LL;
   PreviousMode = KeGetCurrentThread()->PreviousMode;
@@ -58,8 +58,8 @@ NTSTATUS NtCreateSemaphore(
   {
     return STATUS_INVALID_PARAMETER;
   }
-  v9 = ExSemaphoreObjectType;
-  v24[0] = 0LL;
+  v9 = (struct _OBJECT_TYPE *)ExSemaphoreObjectType;
+  v24 = 0LL;
   v22 = 0LL;
   CurrentPrcb = KeGetCurrentPrcb();
   P = CurrentPrcb->PPLookasideList[4].P;
@@ -80,20 +80,20 @@ NTSTATUS NtCreateSemaphore(
   if ( v12 )
   {
     *(_DWORD *)v12 = CurrentPrcb->Number;
-    Information = ObpCaptureObjectCreateInformation(PreviousMode, PreviousMode, (__int64)ObjectAttributes, v24, v12, 0);
-    if ( Information >= 0 )
+    inserted = ObpCaptureObjectCreateInformation(PreviousMode, PreviousMode, (__int64)ObjectAttributes, &v24, v12, 0);
+    if ( inserted >= 0 )
     {
-      if ( (*(_DWORD *)v12 & (_DWORD)v9[9]) != 0 )
+      if ( (*(_DWORD *)v12 & v9->TypeInfo.InvalidAttributes) != 0 )
       {
-        Information = STATUS_INVALID_PARAMETER;
+        inserted = STATUS_INVALID_PARAMETER;
       }
       else if ( (*(_DWORD *)v12 & 0x10) == 0 || SeSinglePrivilegeCheck(SeCreatePermanentPrivilege, PreviousMode) )
       {
-        v15 = *((_DWORD *)v9 + 27);
-        *(_DWORD *)(v12 + 20) = *((_DWORD *)v9 + 26);
-        *(_DWORD *)(v12 + 24) = v15;
-        Information = ObpAllocateObject((_DWORD *)v12, PreviousMode, (__int64)v9, v24, 32, &v22, 0LL);
-        if ( Information >= 0 )
+        DefaultNonPagedPoolCharge = v9->TypeInfo.DefaultNonPagedPoolCharge;
+        *(_DWORD *)(v12 + 20) = v9->TypeInfo.DefaultPagedPoolCharge;
+        *(_DWORD *)(v12 + 24) = DefaultNonPagedPoolCharge;
+        inserted = ObpAllocateObject((_DWORD *)v12, PreviousMode, v9, &v24, 32, &v22, 0LL);
+        if ( inserted >= 0 )
         {
           v21 = v22;
           if ( ObpTraceFlags )
@@ -107,11 +107,11 @@ NTSTATUS NtCreateSemaphore(
       }
       else
       {
-        Information = STATUS_PRIVILEGE_NOT_HELD;
+        inserted = STATUS_PRIVILEGE_NOT_HELD;
       }
-      if ( *((_QWORD *)&v24[0] + 1) )
+      if ( v24.Buffer )
       {
-        ObpFreeObjectNameBuffer((__int64)v24);
+        ObpFreeObjectNameBuffer((__int64)&v24);
       }
       v16 = *(void **)(v12 + 32);
       if ( v16 )
@@ -150,18 +150,18 @@ NTSTATUS NtCreateSemaphore(
   }
   else
   {
-    Information = STATUS_INSUFFICIENT_RESOURCES;
+    inserted = STATUS_INSUFFICIENT_RESOURCES;
     v19 = 0LL;
   }
 LABEL_25:
-  if ( Information >= 0 )
+  if ( inserted >= 0 )
   {
     KeInitializeSemaphore(v19, InitialCount, MaximumCount);
-    Information = ObInsertObjectEx(v19, 0LL, DesiredAccess, 0, 0, 0LL, (__int64)&v23);
-    if ( Information >= 0 )
+    inserted = ObInsertObjectEx(v19, 0LL, DesiredAccess, 0, 0, 0LL, (__int64)&v23);
+    if ( inserted >= 0 )
     {
       *SemaphoreHandle = (HANDLE)v23;
     }
   }
-  return Information;
+  return inserted;
 }

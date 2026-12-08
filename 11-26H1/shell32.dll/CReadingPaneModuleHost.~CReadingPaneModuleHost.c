@@ -21,8 +21,8 @@ void __fastcall CReadingPaneModuleHost::~CReadingPaneModuleHost(CReadingPaneModu
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 42);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 45);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 42);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 45);
   v3 = *((_QWORD *)this + 46);
   if ( v3 )
   {

@@ -34,8 +34,8 @@ __int64 __fastcall AtmosCheck::GetLicenseStatusForEndpointId(
         WCHAR *a3,
         struct __MIDL___MIDL_itf_spatialaudiolicenseserver_0000_0000_0001 *a4)
 {
-  const WCHAR *v5; // rbx
-  const WCHAR *v6; // r14
+  WCHAR *v5; // rbx
+  const unsigned __int16 *v6; // r14
   int v8; // esi
   int v10; // eax
   __int64 v11; // r13
@@ -57,7 +57,7 @@ __int64 __fastcall AtmosCheck::GetLicenseStatusForEndpointId(
   SpatialAudioAppDetails *v27; // r12
   struct ISpatialAudioLicenseServer *v28; // rbx
   char v29; // al
-  const WCHAR *v30; // r12
+  WCHAR *v30; // r12
   __int64 v31; // r8
   __int64 v32; // r9
   int v33; // eax
@@ -70,7 +70,7 @@ __int64 __fastcall AtmosCheck::GetLicenseStatusForEndpointId(
   __int64 v40; // r9
   char v41; // [rsp+50h] [rbp-C8h]
   void *v42; // [rsp+58h] [rbp-C0h] BYREF
-  const WCHAR *v43; // [rsp+60h] [rbp-B8h] BYREF
+  WCHAR *v43; // [rsp+60h] [rbp-B8h] BYREF
   struct ISpatialAudioLicenseServer *v44; // [rsp+68h] [rbp-B0h] BYREF
   SpatialAudioAppDetails *v45[2]; // [rsp+70h] [rbp-A8h] BYREF
   __int64 v46; // [rsp+80h] [rbp-98h]
@@ -124,12 +124,12 @@ __int64 __fastcall AtmosCheck::GetLicenseStatusForEndpointId(
         byte_1801ACF6F,
         v13,
         v14,
-        &v43,
+        (const WCHAR **)&v43,
         (__int64)&v42);
 LABEL_65:
       if ( (unsigned int)CallbackContext > 5 )
       {
-        v43 = v6;
+        v43 = (WCHAR *)v6;
         lpCriticalSection[0] = (LPCRITICAL_SECTION)v5;
         LODWORD(v42) = *(_DWORD *)a4;
         LODWORD(v47) = *((_DWORD *)a4 + 1);
@@ -143,7 +143,7 @@ LABEL_65:
           (__int64)&v47,
           (__int64)&v42,
           (const WCHAR **)lpCriticalSection,
-          &v43);
+          (const WCHAR **)&v43);
       }
       goto LABEL_67;
     }
@@ -333,7 +333,7 @@ LABEL_27:
       &v43,
       (__int64)v52);
     std::wstring::_Tidy_deallocate((__int64)v52);
-    if ( v43 == *((const WCHAR **)v30 + 102) )
+    if ( v43 == *((WCHAR **)v30 + 102) )
     {
       v33 = 1;
       *((_DWORD *)a4 + 1) = 1;

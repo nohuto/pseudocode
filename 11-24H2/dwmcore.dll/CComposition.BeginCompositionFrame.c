@@ -272,7 +272,7 @@ __int64 __fastcall CComposition::BeginCompositionFrame(CComposition *this)
     PerformanceCount = *v26;
     v68 = 8LL;
     p_PerformanceCount = &PerformanceCount;
-    McGenEventWrite_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, &::CurrentFrameId, v34, 2u, &v66);
+    McGenEventWrite_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &::CurrentFrameId, v34, 2u, &v66);
   }
   if ( DWORD2(v61) )
   {

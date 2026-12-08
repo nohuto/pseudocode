@@ -60,7 +60,7 @@ __int64 __fastcall CTTMDEVICE::SetDisplayStateCallback(_EX_RUNDOWN_REF *a1, int 
   unsigned __int64 *p_Count; // rcx
   int v45; // eax
   __int64 v46; // rbx
-  CDisplayScenarioContextScope *v47; // rcx
+  LARGE_INTEGER *p_DefaultTimeout; // rcx
   unsigned int i; // eax
   int v49; // eax
   __int64 v50; // rbx
@@ -89,18 +89,13 @@ __int64 __fastcall CTTMDEVICE::SetDisplayStateCallback(_EX_RUNDOWN_REF *a1, int 
   __int64 v73; // [rsp+68h] [rbp-41h]
   _EX_RUNDOWN_REF **v74; // [rsp+70h] [rbp-39h]
   _EX_RUNDOWN_REF *v75; // [rsp+78h] [rbp-31h] BYREF
-  int v76; // [rsp+80h] [rbp-29h] BYREF
-  int v77; // [rsp+84h] [rbp-25h] BYREF
-  char v78[8]; // [rsp+88h] [rbp-21h] BYREF
-  GUID *v79; // [rsp+90h] [rbp-19h]
-  char v80[8]; // [rsp+98h] [rbp-11h] BYREF
-  GUID *v81; // [rsp+A0h] [rbp-9h]
+  _NAMED_PIPE_CREATE_PARAMETERS v76; // [rsp+80h] [rbp-29h] BYREF
   struct DXGSESSIONDATA *SessionData; // [rsp+A8h] [rbp-1h]
-  _BYTE v83[16]; // [rsp+B0h] [rbp+7h] BYREF
+  _BYTE v78[16]; // [rsp+B0h] [rbp+7h] BYREF
 
   v3 = a3;
   LODWORD(v4) = 0;
-  v70 = (unsigned int *)v83;
+  v70 = (unsigned int *)v78;
   v75 = 0LL;
   v6 = a2;
   v66 = 4;
@@ -292,7 +287,7 @@ LABEL_33:
       0LL,
       0LL);
     v65 = v31;
-    v70 = (unsigned int *)v83;
+    v70 = (unsigned int *)v78;
     v74 = v30;
   }
   v28 = v30;
@@ -382,10 +377,20 @@ LABEL_40:
     }
     if ( (unsigned int)v6 < 2 )
     {
-      v80[0] = 0;
-      CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v80, 0LL, 0x36u, 0);
-      v77 = 4;
-      v51 = DxgkPowerOnOffMonitor((__int64)Count, (unsigned int)v4, v70, &v77, 0, v81);
+      LOBYTE(v76.DefaultTimeout.LowPart) = 0;
+      CDisplayScenarioContextScope::ContextScopeConstructor(
+        (CDisplayScenarioContextScope *)&v76.DefaultTimeout,
+        0LL,
+        0x36u,
+        0);
+      v76.ReadMode = 4;
+      v51 = DxgkPowerOnOffMonitor(
+              Count,
+              (unsigned int)v4,
+              v70,
+              (PNAMED_PIPE_CREATE_PARAMETERS)&v76.ReadMode,
+              0,
+              *(GUID **)&v76.TimeoutSpecified);
       v52 = v51;
       v69 = v51;
       if ( v51 < 0 )
@@ -403,7 +408,7 @@ LABEL_40:
           0LL,
           0LL);
       }
-      v47 = (CDisplayScenarioContextScope *)v80;
+      p_DefaultTimeout = &v76.DefaultTimeout;
       goto LABEL_76;
     }
     if ( (_DWORD)v6 == 2 )
@@ -441,10 +446,14 @@ LABEL_40:
     {
       if ( (_DWORD)v6 == 3 )
       {
-        v78[0] = 0;
-        CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v78, 0LL, 0x37u, 0);
-        v76 = 1;
-        v45 = DxgkPowerOnOffMonitor((__int64)Count, (unsigned int)v4, v70, &v76, 0, v79);
+        LOBYTE(v76.CompletionMode) = 0;
+        CDisplayScenarioContextScope::ContextScopeConstructor(
+          (CDisplayScenarioContextScope *)&v76.CompletionMode,
+          0LL,
+          0x37u,
+          0);
+        v76.NamedPipeType = 1;
+        v45 = DxgkPowerOnOffMonitor(Count, (unsigned int)v4, v70, &v76, 0, *(GUID **)&v76.InboundQuota);
         v46 = v45;
         v69 = v45;
         if ( v45 < 0 )
@@ -462,9 +471,9 @@ LABEL_40:
             0LL,
             0LL);
         }
-        v47 = (CDisplayScenarioContextScope *)v78;
+        p_DefaultTimeout = (LARGE_INTEGER *)&v76.CompletionMode;
 LABEL_76:
-        CDisplayScenarioContextScope::~CDisplayScenarioContextScope(v47);
+        CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)p_DefaultTimeout);
         goto LABEL_77;
       }
       v69 = -1073741811;
@@ -519,7 +528,7 @@ LABEL_77:
   v12 = SessionData;
   v34 = v69;
 LABEL_86:
-  if ( v70 != (unsigned int *)v83 )
+  if ( v70 != (unsigned int *)v78 )
   {
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v70);
   }

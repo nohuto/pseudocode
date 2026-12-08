@@ -40,7 +40,7 @@ void __stdcall KeInvalidateRangeAllCaches(PVOID BaseAddress, ULONG Length)
       }
       SchedulerAssist[5] |= v6;
     }
-    KiIpiSendRequestEx((__int64)KeGetCurrentPrcb(), 1, 0LL, 0LL, 7LL, 0LL, 0LL);
+    KiIpiSendRequestEx(KeGetCurrentPrcb(), 1, 0LL, 0LL, 7LL, 0LL, 0LL);
     if ( (_DWORD)KiIrqlFlags )
     {
       v7 = KeGetCurrentIrql();
@@ -53,7 +53,7 @@ void __stdcall KeInvalidateRangeAllCaches(PVOID BaseAddress, ULONG Length)
         v9[5] &= v10;
         if ( v11 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -37,7 +37,7 @@ char __fastcall NtfsFixDataError(
 {
   __int64 v7; // rbx
   NTSTATUS Status; // eax
-  unsigned int Length; // r12d
+  ULONG Length; // r12d
   char v13; // si
   PIRP TopLevelIrp; // rax
   NTSTATUS v15; // ecx
@@ -77,7 +77,7 @@ char __fastcall NtfsFixDataError(
   int v49; // ecx
   __int64 v50; // rdx
   char v51; // r10
-  NTSTATUS v52; // ecx
+  int v52; // ecx
   _KTHREAD *Thread; // rcx
   _KTHREAD *CurrentThread; // rcx
   int v55; // ebx
@@ -86,8 +86,8 @@ char __fastcall NtfsFixDataError(
   __int64 v58; // rdx
   __int64 v59; // rdx
   __int64 v60; // rax
-  int v61; // ecx
-  int v62; // eax
+  NTSTATUS v61; // ecx
+  NTSTATUS v62; // eax
   __int64 v64; // [rsp+28h] [rbp-D8h]
   __int64 v65; // [rsp+30h] [rbp-D0h]
   __int64 v66; // [rsp+38h] [rbp-C8h]
@@ -204,7 +204,7 @@ LABEL_18:
     }
     else if ( *(_WORD *)a2 == 1797 )
     {
-      v22 = (unsigned __int16 *)NtfsMapUserBufferNoRaise((__int64)a3, 32);
+      v22 = (unsigned __int16 *)NtfsMapUserBufferNoRaise(a3, 32);
       if ( !v22 )
       {
         MdlAddress = a3->MdlAddress;
@@ -221,7 +221,7 @@ LABEL_18:
       }
       if ( v13 )
       {
-        NtfsReservedUnmapBuffer(v84 + 5464, (__int64)v98);
+        NtfsReservedUnmapBuffer(v84 + 5464, (_MDL *)v98);
       }
     }
     else
@@ -332,8 +332,7 @@ LABEL_178:
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0xC435Cu);
     }
-    NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a2 + 176) + 8, 0, 803676LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, (__int64 *)(*(_QWORD *)(a2 + 176) + 8LL), 0LL, 803676LL);
   }
   v35 = 0LL;
   if ( !v33 )
@@ -454,7 +453,7 @@ LABEL_84:
         KeClearEvent((PRKEVENT)(*(_QWORD *)(a1 + 200) + 8LL));
         v50 = *(_QWORD *)(a2 + 184);
         *((_QWORD *)&v96 + 1) = v47;
-        NtfsMultipleAsync(a1, *(_DEVICE_OBJECT **)(v50 + 224), (_QWORD *)a2, (__int64)a3, 1u, (__int64)&v96);
+        NtfsMultipleAsync(a1, *(_DEVICE_OBJECT **)(v50 + 224), (_QWORD *)a2, a3, 1u, (__int64)&v96);
         NtfsWaitOnIo(a1, v47, a2);
         if ( v47 == a3 && (__int128 *)v47->AssociatedIrp.MasterIrp == &v97 )
         {
@@ -469,15 +468,15 @@ LABEL_84:
         v52 = a3->IoStatus.Status;
         if ( (unsigned int)(v52 + 1073741662) > 1
           && (unsigned int)(v52 + 1073741806) > 2
-          && v52 != STATUS_VERIFY_REQUIRED
-          && v52 != STATUS_IO_TIMEOUT )
+          && v52 != -2147483626
+          && v52 != -1073741643 )
         {
-          if ( v52 == STATUS_INVALID_DEVICE_REQUEST || v52 == STATUS_NOT_IMPLEMENTED )
+          if ( v52 == -1073741808 || v52 == -1073741822 )
           {
             SetFlagInterlocked((unsigned int *)(v25 + 4), 0x40u);
             goto LABEL_105;
           }
-          if ( v52 == STATUS_FT_MISSING_MEMBER )
+          if ( v52 == -1073741473 )
           {
 LABEL_105:
             v33 = v73;
@@ -523,7 +522,7 @@ LABEL_186:
             {
               v57 = v36;
             }
-            NtfsFillIrpBuffer(a1, (__int64)a3, v57, v56 + v81, 0xFFu);
+            NtfsFillIrpBuffer(a1, a3, v57, v56 + v81, 0xFFu);
             if ( v68
               && (*(_DWORD *)(a2 + 496) & 0x20) != 0
               && (unsigned __int16)(*(_WORD *)a2 - 1795) > 1u
@@ -601,14 +600,7 @@ LABEL_152:
             if ( ((Length - 1) & (v36 + v73)) == 0 )
             {
               if ( *(_BYTE *)(a1 + 28) != 3
-                || NtfsVerifyAndRevertUsaBlock(
-                     a1,
-                     a2,
-                     (__int64)a3,
-                     0LL,
-                     v36 + v73 - Length,
-                     Length,
-                     v85 - (Length - v36)) )
+                || NtfsVerifyAndRevertUsaBlock(a1, a2, a3, 0LL, v36 + v73 - Length, Length, v85 - (Length - v36)) )
               {
                 if ( v71 || (v28 = v68) != 0 || (v32 = v76) != 0 )
                 {

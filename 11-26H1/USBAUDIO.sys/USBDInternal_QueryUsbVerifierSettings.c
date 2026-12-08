@@ -8,10 +8,10 @@
  *     USBDInternal_BuildServicePath
  */
 
-void __fastcall USBDInternal_QueryUsbVerifierSettings(__int64 a1, __int64 a2, ULONG a3)
+void __fastcall USBDInternal_QueryUsbVerifierSettings(PDEVICE_OBJECT a1, __int64 a2, ULONG a3)
 {
   __int64 v4; // r13
-  struct _DRIVER_OBJECT *v5; // rcx
+  struct _DRIVER_OBJECT *DriverObject; // rcx
   PVOID v6; // r14
   PVOID SystemRoutineAddress; // rax
   PVOID v10; // r12
@@ -29,19 +29,19 @@ void __fastcall USBDInternal_QueryUsbVerifierSettings(__int64 a1, __int64 a2, UL
   HANDLE Handle; // [rsp+98h] [rbp+48h] BYREF
 
   v4 = a2 + 72;
-  v5 = *(struct _DRIVER_OBJECT **)(a1 + 8);
+  DriverObject = a1->DriverObject;
   v6 = 0LL;
   P = 0LL;
   Handle = 0LL;
   DestinationString = 0LL;
-  *(_DWORD *)(a2 + 72) = MmIsDriverVerifying(v5);
+  *(_DWORD *)(a2 + 72) = MmIsDriverVerifying(DriverObject);
   RtlInitUnicodeString(&DestinationString, L"IoOpenDriverRegistryKey");
   SystemRoutineAddress = MmGetSystemRoutineAddress(&DestinationString);
   v10 = SystemRoutineAddress;
   if ( SystemRoutineAddress )
   {
-    v11 = ((__int64 (__fastcall *)(_QWORD, _QWORD, __int64, _QWORD, HANDLE *))SystemRoutineAddress)(
-            *(_QWORD *)(a1 + 8),
+    v11 = ((__int64 (__fastcall *)(_DRIVER_OBJECT *, _QWORD, __int64, _QWORD, HANDLE *))SystemRoutineAddress)(
+            a1->DriverObject,
             0LL,
             1LL,
             0LL,
@@ -56,7 +56,7 @@ void __fastcall USBDInternal_QueryUsbVerifierSettings(__int64 a1, __int64 a2, UL
     }
     goto LABEL_6;
   }
-  v12 = USBDInternal_BuildServicePath(a1, &P, a3);
+  v12 = USBDInternal_BuildServicePath((__int64)a1, &P, a3);
   v6 = P;
   if ( v12 >= 0 )
   {

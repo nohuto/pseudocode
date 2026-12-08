@@ -34,7 +34,7 @@ __int64 __fastcall SHUserSetPasswordHint(unsigned __int16 *a1, __int64 a2)
       AccountProps = _GetAccountProps(a1, &v10, v8);
       if ( AccountProps >= 0 )
       {
-        AccountProps = IPropertyStore_SetString((__int64 *)v10, (__int64)&PKEY_SAM_PasswordHint, a2);
+        AccountProps = IPropertyStore_SetString(v10, (__int64)&PKEY_SAM_PasswordHint, a2);
         if ( AccountProps >= 0 )
         {
           AccountProps = ((__int64 (__fastcall *)(struct IPropertyStore *))v10->lpVtbl->Commit)(v10);

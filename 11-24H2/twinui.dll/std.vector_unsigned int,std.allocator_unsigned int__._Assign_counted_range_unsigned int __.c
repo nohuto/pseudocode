@@ -15,7 +15,7 @@ char *__fastcall std::vector<unsigned int>::_Assign_counted_range<unsigned int *
         char *a2,
         unsigned __int64 a3)
 {
-  char *v3; // rdi
+  _BYTE *v3; // rdi
   char *v5; // r15
   unsigned __int64 v7; // rbx
   __int64 v8; // r10
@@ -27,7 +27,7 @@ char *__fastcall std::vector<unsigned int>::_Assign_counted_range<unsigned int *
   unsigned __int64 v14; // rbp
   char *result; // rax
 
-  v3 = (char *)*a1;
+  v3 = *a1;
   v5 = a2;
   if ( a3 <= ((_BYTE *)a1[2] - (_BYTE *)*a1) >> 2 )
   {
@@ -41,7 +41,7 @@ char *__fastcall std::vector<unsigned int>::_Assign_counted_range<unsigned int *
     else
     {
       memmove_0(v12, a2, 4 * v14);
-      v3 = (char *)a1[1];
+      v3 = a1[1];
       a2 = &v5[4 * v14];
       v12 = v3;
       v11 = 4 * (a3 - v14);

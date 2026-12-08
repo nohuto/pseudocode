@@ -23,11 +23,11 @@
  *     <none>
  */
 
-__int64 __fastcall KiInsertDeferredReadyList(__int64 *a1, __int64 a2)
+__int64 __fastcall KiInsertDeferredReadyList(struct _SINGLE_LIST_ENTRY *a1, __int64 a2)
 {
   char v2; // al
   __int64 v3; // r8
-  __int64 *v4; // rdx
+  struct _SINGLE_LIST_ENTRY *v4; // rdx
   __int64 result; // rax
 
   v2 = *(_BYTE *)(a2 + 388);
@@ -48,9 +48,9 @@ __int64 __fastcall KiInsertDeferredReadyList(__int64 *a1, __int64 a2)
     }
   }
   *(_BYTE *)(a2 + 388) = 7;
-  v4 = (__int64 *)(a2 + 216);
-  result = *a1;
-  *v4 = *a1;
-  *a1 = (__int64)v4;
+  v4 = (struct _SINGLE_LIST_ENTRY *)(a2 + 216);
+  result = (__int64)a1->Next;
+  v4->Next = a1->Next;
+  a1->Next = v4;
   return result;
 }

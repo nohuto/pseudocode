@@ -140,7 +140,7 @@ __int64 __fastcall CBtAudioResourceManager::FindAudioControllerInterface(
                   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
                     this + 68,
                     0LL);
-                  v6 = _AllocString<CTCoAllocPolicy>(v22, v21, pvar.bstrVal, this + 68);
+                  v6 = _AllocString<CTCoAllocPolicy>(v22, v21, pvar.bstrVal, (IMMDevice *)this + 68);
                   PropVariantClear(&pvar);
                 }
                 else

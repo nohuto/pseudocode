@@ -43,13 +43,10 @@ __int64 __fastcall CUserFilesDescriptionEnum::_InitializeMembers(
   v4 = v3;
   if ( v3 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
-        0x5Du,
-        (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
-        v3);
+      WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0x5Du, (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids, v3);
     }
   }
   else
@@ -81,11 +78,11 @@ __int64 __fastcall CUserFilesDescriptionEnum::_InitializeMembers(
                         (unsigned __int16 **)&pv) >= 0 )
             {
               v10 = pv;
-              if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 )
               {
                 WPP_SF_S(
-                  *((_QWORD *)WPP_GLOBAL_Control + 12),
+                  WPP_GLOBAL_Control[2].Logger,
                   0x5Bu,
                   (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
                   (const wchar_t *)pv);
@@ -102,11 +99,11 @@ __int64 __fastcall CUserFilesDescriptionEnum::_InitializeMembers(
                           v17) < 0 )
               {
                 CoTaskMemFree(v10);
-                if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                  && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
                 {
                   WPP_SF_S(
-                    *((_QWORD *)WPP_GLOBAL_Control + 12),
+                    WPP_GLOBAL_Control[2].Logger,
                     0x5Cu,
                     (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
                     (const wchar_t *)v10);

@@ -25,21 +25,21 @@ NTSTATUS NtTranslateFilePath(
   KPROCESSOR_MODE v7; // dl
   unsigned __int64 p_Length; // rax
   __int64 v9; // rcx
-  unsigned int v10; // r15d
+  ULONG v10; // r15d
   ULONG v11; // edi
-  _DWORD *Pool2; // rax
-  _DWORD *v13; // r14
+  _FILE_PATH *Pool2; // rax
+  _FILE_PATH *v13; // r14
   char *v15; // rdx
   ULONG v16; // eax
   NTSTATUS v17; // ebx
-  int v18; // eax
-  int v19; // eax
-  int v20; // eax
-  int v21; // eax
+  ULONG Type; // eax
+  ULONG v19; // eax
+  ULONG v20; // eax
+  ULONG v21; // eax
   NTSTATUS v22; // eax
   KPROCESSOR_MODE PreviousMode; // [rsp+20h] [rbp-68h]
   ULONG v24; // [rsp+24h] [rbp-64h] BYREF
-  unsigned int v26; // [rsp+2Ch] [rbp-5Ch]
+  ULONG v26; // [rsp+2Ch] [rbp-5Ch]
   PVOID v27; // [rsp+30h] [rbp-58h]
   PVOID P; // [rsp+38h] [rbp-50h]
   struct _KTHREAD *CurrentThread; // [rsp+50h] [rbp-38h]
@@ -117,7 +117,7 @@ NTSTATUS NtTranslateFilePath(
       v11 = OutputFilePath != 0LL ? *OutputFilePathLength : 0;
       v24 = v11;
     }
-    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v10, 'rvnE');
+    Pool2 = (_FILE_PATH *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v10, 'rvnE');
     v13 = Pool2;
     P = Pool2;
     if ( !Pool2 )
@@ -125,7 +125,7 @@ NTSTATUS NtTranslateFilePath(
       return STATUS_INSUFFICIENT_RESOURCES;
     }
     memmove(Pool2, InputFilePath, v10);
-    v13[1] = v10;
+    v13->Length = v10;
     if ( v11 )
     {
       v6 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v11, 'rvnE');
@@ -141,11 +141,11 @@ NTSTATUS NtTranslateFilePath(
     {
       v27 = 0LL;
     }
-    v17 = ExpVerifyFilePath(v13, (unsigned __int64)v13 + (unsigned int)v13[1]);
+    v17 = ExpVerifyFilePath(v13, (unsigned __int64)v13 + v13->Length);
     if ( v17 >= 0 )
     {
-      v18 = v13[2];
-      if ( OutputType == v18 )
+      Type = v13->Type;
+      if ( OutputType == Type )
       {
         if ( v11 < v10 )
         {
@@ -160,7 +160,7 @@ NTSTATUS NtTranslateFilePath(
       }
       else
       {
-        v19 = v18 - 1;
+        v19 = Type - 1;
         if ( !v19 || (v20 = v19 - 1) == 0 )
         {
           v22 = ExpTranslateArcPath((__int64)v13, OutputType, (char *)v6, &v24);

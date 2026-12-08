@@ -10,7 +10,7 @@
 void __fastcall WriteSystemIO(unsigned int a1, unsigned int a2, unsigned int a3)
 {
   unsigned int v3; // r9d
-  unsigned __int64 v4; // rsi
+  const void *v4; // rsi
   char v6; // r15
   __int64 i; // rbx
   __int64 v8; // rdi
@@ -27,7 +27,7 @@ void __fastcall WriteSystemIO(unsigned int a1, unsigned int a2, unsigned int a3)
 
   v18 = a3;
   v3 = a3;
-  v4 = a1;
+  v4 = (const void *)a1;
   v6 = 1;
   if ( gpBadIOAddressList )
   {
@@ -47,19 +47,19 @@ void __fastcall WriteSystemIO(unsigned int a1, unsigned int a2, unsigned int a3)
     }
     if ( *(_DWORD *)((char *)gpBadIOAddressList + v8 + 8) > (unsigned int)gdwHighestOSVerQueried )
     {
-      PrintDebugMessage(0x18u, (const void *)v4, 0LL, 0LL, 0LL);
+      PrintDebugMessage(0x18u, v4, 0LL, 0LL, 0LL);
       v14 = *(void (__fastcall **)(_QWORD, _QWORD, _QWORD, unsigned int *))((char *)gpBadIOAddressList + v8 + 16);
       if ( v14 )
       {
         v6 = 0;
         v14(0LL, (unsigned int)v4, a2, &v18);
-        PrintDebugMessage(0x17u, "write", (const void *)v4, "Wrote", (const void *)v18);
+        PrintDebugMessage(0x17u, "write", v4, "Wrote", (const void *)v18);
       }
     }
     else
     {
       v6 = 0;
-      PrintDebugMessage(0x19u, (const void *)v4, 0LL, 0LL, 0LL);
+      PrintDebugMessage(0x19u, v4, 0LL, 0LL, 0LL);
     }
     if ( RootDeviceExtension && (v15 = *(_DEVICE_OBJECT **)(RootDeviceExtension + 768)) != 0LL )
     {
@@ -70,10 +70,10 @@ void __fastcall WriteSystemIO(unsigned int a1, unsigned int a2, unsigned int a3)
         if ( Pool2 )
         {
           *(_BYTE *)Pool2 = 0;
-          Pool2[1] = v4;
+          Pool2[1] = (_DWORD)v4;
           Pool2[2] = i;
           *((_QWORD *)Pool2 + 2) = WorkItem;
-          IoQueueWorkItem(WorkItem, DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
+          IoQueueWorkItem(WorkItem, (PIO_WORKITEM_ROUTINE)DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
         }
         else
         {
@@ -105,16 +105,16 @@ LABEL_7:
     {
       if ( v12 == 2 )
       {
-        __outdword(v4, v3);
+        __outdword((unsigned __int16)v4, v3);
       }
     }
     else
     {
-      __outword(v4, v3);
+      __outword((unsigned __int16)v4, v3);
     }
   }
   else
   {
-    __outbyte(v4, v3);
+    __outbyte((unsigned __int16)v4, v3);
   }
 }

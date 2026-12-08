@@ -120,7 +120,7 @@ __int64 __fastcall EtwpWriteUserEvent(
   volatile void *v73; // r9
   volatile void *v74; // rcx
   __int64 v75; // rdx
-  unsigned __int16 v76; // r14
+  __int64 v76; // r14
   unsigned __int16 v77; // si
   size_t v78; // r8
   unsigned int v79; // r8d
@@ -845,7 +845,7 @@ LABEL_130:
       {
         v72 = v67 + 40;
         v75 = v159;
-        v76 = (*(_WORD *)(v159 + 4496) + 15) & 0xFFF8;
+        v76 = (unsigned __int16)(*(_WORD *)(v159 + 4496) + 15) & 0xFFF8;
         v67[40] = v76;
         v67[41] = 16;
         v67[43] = *(_WORD *)(v75 + 4496);
@@ -1277,6 +1277,6 @@ LABEL_257:
     }
     while ( v17 < v177 );
   }
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   return (unsigned int)v20;
 }

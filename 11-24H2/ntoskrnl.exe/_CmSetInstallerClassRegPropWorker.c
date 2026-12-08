@@ -32,7 +32,7 @@ __int64 __fastcall CmSetInstallerClassRegPropWorker(
   __int64 v15; // r9
   int v16; // eax
   char *v17; // rdx
-  HANDLE v18; // rcx
+  void *v18; // rcx
   const wchar_t *v19; // rax
   void *v20; // rcx
   int v21; // eax

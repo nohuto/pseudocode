@@ -15,7 +15,7 @@ __int64 __fastcall CVirtualDesktopDefaultForegroundHandler_CreateInstance(const 
 {
   int v3; // eax
   int v4; // ebx
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   volatile int *v6; // rcx
   unsigned __int64 v8; // r9
   __int64 v9; // rdx

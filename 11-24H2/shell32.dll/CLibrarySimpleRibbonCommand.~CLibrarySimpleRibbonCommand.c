@@ -10,8 +10,8 @@ void __fastcall CLibrarySimpleRibbonCommand::~CLibrarySimpleRibbonCommand(CLibra
 {
   *(_QWORD *)this = &CLibrarySimpleRibbonCommand::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 2) = &CLibrarySimpleRibbonCommand::`vftable'{for `IExplorerCommand'};
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
   *((_QWORD *)this + 2) = &CLibraryBaseRibbonCommand::`vftable'{for `IExplorerCommand'};
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

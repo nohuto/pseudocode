@@ -27,7 +27,7 @@ void __fastcall ExpSystemErrorHandler(ULONG_PTR a1, __int64 a2, int a3, char *a4
   __writecr8(2uLL);
   _InterlockedExchange64((volatile __int64 *)&v11, CurrentIrql);
   RtlCaptureContext(KeGetCurrentPrcb()->Context);
-  KiSaveProcessorControlState((__int64)&KeGetCurrentPrcb()->ProcessorState, v8);
+  KiSaveProcessorControlState(&KeGetCurrentPrcb()->ProcessorState, v8);
   CurrentPrcb = KeGetCurrentPrcb();
   CurrentPrcb->ProcessorState.SpecialRegisters.Cr8 = v11;
   Context = CurrentPrcb->Context;

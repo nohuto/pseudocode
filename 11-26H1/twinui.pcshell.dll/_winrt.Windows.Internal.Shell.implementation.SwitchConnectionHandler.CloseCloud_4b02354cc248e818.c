@@ -11,5 +11,5 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnec
         __int64 a2)
 {
   *(_QWORD *)(a2 + 304) = *(_QWORD *)(a2 + 464) + 136LL;
-  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(__int64 **)(a2 + 304));
+  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(RTL_SRWLOCK **)(a2 + 304));
 }

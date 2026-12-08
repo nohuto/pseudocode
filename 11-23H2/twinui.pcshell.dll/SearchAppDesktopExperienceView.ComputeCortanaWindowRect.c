@@ -12,22 +12,22 @@ _DWORD *__fastcall SearchAppDesktopExperienceView::ComputeCortanaWindowRect(
         int a3,
         int a4,
         int a5,
-        _DWORD *a6,
+        struct tagRECT *a6,
         int *a7,
         char a8)
 {
   int v10; // r8d
   LANGID ThreadUILanguage; // ax
-  int v12; // ecx
-  int v13; // edx
-  int v14; // edx
-  _DWORD *v15; // rax
+  LONG right; // ecx
+  LONG bottom; // edx
+  LONG top; // edx
+  struct tagRECT *v15; // rax
   LANGID v16; // ax
 
   if ( !a3 )
   {
     v15 = a6;
-    v12 = a6[2];
+    right = a6->right;
     goto LABEL_17;
   }
   v10 = a3 - 1;
@@ -38,45 +38,45 @@ _DWORD *__fastcall SearchAppDesktopExperienceView::ComputeCortanaWindowRect(
       ThreadUILanguage = GetThreadUILanguage();
       if ( (unsigned int)IsBiDiLocale(ThreadUILanguage) )
       {
-        v12 = a7[2] - a4;
+        right = a7[2] - a4;
       }
       else
       {
-        v12 = *a7;
+        right = *a7;
       }
-      *a2 = v12;
+      *a2 = right;
       if ( a8 )
       {
-        v13 = a6[3];
+        bottom = a6->bottom;
       }
       else
       {
-        v13 = a6[1];
+        bottom = a6->top;
       }
-      v14 = v13 - a5;
+      top = bottom - a5;
       goto LABEL_18;
     }
     v15 = a6;
-    v12 = *a6 - a4;
+    right = a6->left - a4;
 LABEL_17:
-    *a2 = v12;
-    v14 = v15[1];
+    *a2 = right;
+    top = v15->top;
     goto LABEL_18;
   }
   v16 = GetThreadUILanguage();
   if ( (unsigned int)IsBiDiLocale(v16) )
   {
-    v12 = a7[2] - a4;
+    right = a7[2] - a4;
   }
   else
   {
-    v12 = *a7;
+    right = *a7;
   }
-  *a2 = v12;
-  v14 = a6[3];
+  *a2 = right;
+  top = a6->bottom;
 LABEL_18:
-  a2[1] = v14;
-  a2[2] = v12 + a4;
-  a2[3] = v14 + a5;
+  a2[1] = top;
+  a2[2] = right + a4;
+  a2[3] = top + a5;
   return a2;
 }

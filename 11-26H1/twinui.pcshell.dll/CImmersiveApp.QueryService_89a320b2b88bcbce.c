@@ -27,7 +27,7 @@ __int64 __fastcall CImmersiveApp::QueryService(
   }
   if ( v6 )
   {
-    v9 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 216, &v11);
+    v9 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 27, &v11);
     Service = IUnknown_QueryService(*v9, a2, a3, a4);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
   }

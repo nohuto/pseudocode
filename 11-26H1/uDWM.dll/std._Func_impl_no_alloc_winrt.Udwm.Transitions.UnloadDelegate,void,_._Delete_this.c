@@ -11,10 +11,10 @@ void __fastcall std::_Func_impl_no_alloc<winrt::Udwm::Transitions::UnloadDelegat
         __int64 *a1,
         char a2)
 {
-  __int64 *v4; // rcx
+  struct IUnknown *v4; // rcx
 
-  v4 = a1 + 1;
-  if ( *v4 )
+  v4 = (struct IUnknown *)(a1 + 1);
+  if ( v4->lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(v4);
   }

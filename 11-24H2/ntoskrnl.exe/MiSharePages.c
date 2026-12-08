@@ -59,7 +59,7 @@
 
 _QWORD *__fastcall MiSharePages(__int64 a1, _QWORD *a2, int a3)
 {
-  __int64 v3; // r15
+  _KPROCESS *v3; // r15
   __int64 *v6; // r14
   unsigned __int64 *v7; // r12
   int v8; // ebp
@@ -140,7 +140,7 @@ _QWORD *__fastcall MiSharePages(__int64 a1, _QWORD *a2, int a3)
   ULONG_PTR v84; // [rsp+D8h] [rbp-150h] BYREF
   _KAFFINITY_EX v85; // [rsp+E0h] [rbp-148h] BYREF
 
-  v3 = a2[4];
+  v3 = (_KPROCESS *)a2[4];
   v81 = *(_QWORD **)a1;
   v77 = *(_DWORD *)(a1 + 140);
   v6 = (__int64 *)a1;
@@ -148,8 +148,8 @@ _QWORD *__fastcall MiSharePages(__int64 a1, _QWORD *a2, int a3)
   v69 = 0;
   memset(&v85, 0, 48);
   v79 = 0LL;
-  v72 = v3;
-  MiInitializePageColorBase(v3, 3, a3 + 1, a1 + 320);
+  v72 = (__int64)v3;
+  MiInitializePageColorBase((__int64)v3, 3, a3 + 1, a1 + 320);
   v7 = (unsigned __int64 *)a2[6];
   v8 = 0;
   v73 = 0;
@@ -214,7 +214,8 @@ LABEL_6:
         break;
       }
       if ( (v8 & 7) == 0
-        && ((unsigned int)MiWorkingSetIsContended(v3, 0) || v61 && (unsigned int)MiPageTableLockIsContended(v3, v61))
+        && ((unsigned int)MiWorkingSetIsContended((__int64)v3, 0)
+         || v61 && (unsigned int)MiPageTableLockIsContended((__int64)v3, v61))
         || KeShouldYieldProcessor() )
       {
         goto LABEL_20;
@@ -267,9 +268,9 @@ LABEL_50:
         }
         if ( v64 )
         {
-          MiUnlockPageTable(v3, v64);
+          MiUnlockPageTable((__int64)v3, v64);
         }
-        MiUnlockWorkingSetShared(v3, v67);
+        MiUnlockWorkingSetShared((__int64)v3, v67);
         MiFreeDeferredCrcPages(&v85.StaticBitmap[11]);
         if ( !v7 )
         {
@@ -295,7 +296,7 @@ LABEL_50:
       }
       if ( v64 )
       {
-        v3 = v72;
+        v3 = (_KPROCESS *)v72;
         v63 = 1;
         v13 = 0;
       }
@@ -310,7 +311,7 @@ LABEL_24:
           if ( v19 < 0 )
           {
             v60 = v66;
-            v3 = v72;
+            v3 = (_KPROCESS *)v72;
             if ( v19 == -1073741267 )
             {
               v60 = v7;
@@ -412,7 +413,7 @@ LABEL_97:
 LABEL_199:
               v6 = (__int64 *)a1;
               v7 = v66;
-              v3 = v72;
+              v3 = (_KPROCESS *)v72;
             }
             else
             {
@@ -744,12 +745,12 @@ LABEL_119:
               {
                 _InterlockedDecrement64((volatile signed __int64 *)(v74 + 648));
                 v7 = v66;
-                v3 = v72;
+                v3 = (_KPROCESS *)v72;
               }
               else
               {
 LABEL_86:
-                v3 = v72;
+                v3 = (_KPROCESS *)v72;
                 v7 = v40;
               }
             }
@@ -761,7 +762,7 @@ LABEL_86:
           v64 = 0LL;
           v13 = 0;
           v7 = v66;
-          v3 = v72;
+          v3 = (_KPROCESS *)v72;
         }
       }
     }
@@ -770,7 +771,7 @@ LABEL_20:
     v16 = 1;
     goto LABEL_21;
   }
-  MiUnlockWorkingSetShared(v3, v14);
+  MiUnlockWorkingSetShared((__int64)v3, v14);
   KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
 LABEL_99:
   if ( v73 )

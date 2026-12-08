@@ -19,7 +19,7 @@ char __fastcall KeTryToInsertQueueApc(__int64 a1, __int64 a2, __int64 a3)
   char v10; // si
 
   v3 = *(_QWORD *)(a1 + 8);
-  if ( !KeIsThreadRunning(v3) )
+  if ( !KeIsThreadRunning((_KTHREAD *)v3) )
   {
     return 0;
   }
@@ -41,7 +41,7 @@ char __fastcall KeTryToInsertQueueApc(__int64 a1, __int64 a2, __int64 a3)
     *(_BYTE *)(a1 + 82) = 1;
     *(_QWORD *)(a1 + 72) = a3;
     KiInsertQueueApc(a1);
-    KiSignalThreadForApc((__int64)CurrentPrcb, a1, v9, 0);
+    KiSignalThreadForApc(CurrentPrcb, a1, v9, 0);
   }
   *(_QWORD *)(v3 + 64) = 0LL;
   return v10;

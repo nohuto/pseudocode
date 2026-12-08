@@ -29,10 +29,10 @@ __int64 __fastcall CmEnumerateValueKeyFromMergedView(
         unsigned int *a8,
         unsigned int *a9)
 {
-  __int64 v12; // rsi
+  char *v12; // rsi
   int KeyValueData; // ebx
   unsigned __int64 v14; // r12
-  __int64 v16; // r13
+  char *v16; // r13
   unsigned __int64 v17; // r15
   ULONG_PTR v18; // rcx
   ULONG_PTR v19; // rdx
@@ -54,11 +54,11 @@ __int64 __fastcall CmEnumerateValueKeyFromMergedView(
   ULONG_PTR v35; // rdx
   unsigned __int64 v36; // rax
   char v37; // al
-  __int64 v38; // rcx
+  char *v38; // rcx
   ULONG_PTR v39; // rdx
   ULONG_PTR v40; // rcx
   unsigned __int64 CellFlat; // rax
-  __int64 v42; // rcx
+  char *v42; // rcx
   unsigned int v43; // ecx
   __int64 v44; // rcx
   __int64 v45; // rcx
@@ -73,7 +73,7 @@ __int64 __fastcall CmEnumerateValueKeyFromMergedView(
   __int64 v54; // [rsp+48h] [rbp-89h] BYREF
   unsigned __int64 v55; // [rsp+50h] [rbp-81h]
   unsigned int v56[2]; // [rsp+58h] [rbp-79h] BYREF
-  __int64 v57; // [rsp+60h] [rbp-71h] BYREF
+  char *v57; // [rsp+60h] [rbp-71h] BYREF
   int v58; // [rsp+68h] [rbp-69h]
   int v59[2]; // [rsp+70h] [rbp-61h]
   unsigned int v60[2]; // [rsp+78h] [rbp-59h] BYREF
@@ -118,25 +118,25 @@ __int64 __fastcall CmEnumerateValueKeyFromMergedView(
   if ( !*(_QWORD *)(a1 + 56) && !*(_QWORD *)(a1 + 64) )
   {
 LABEL_9:
-    v16 = *(_QWORD *)(a1 + 8);
+    v16 = *(char **)(a1 + 8);
     v17 = *(_QWORD *)(a2 + 8);
     v57 = v16;
     *(_QWORD *)v59 = v17;
     if ( !a3 )
     {
-      CmpLockTwoKcbsShared(v16, v17);
+      CmpLockTwoKcbsShared((__int64)v16, v17);
     }
-    if ( CmpIsKeyDeletedForKeyBody(a1, v12) )
+    if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, (__int64)v12) )
     {
       v37 = *(_BYTE *)(a1 + 48);
     }
     else
     {
-      if ( !CmpIsKeyDeletedForKeyBody(a2, v12) )
+      if ( !CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a2, (__int64)v12) )
       {
         if ( v12 )
         {
-          if ( *(_QWORD *)(v16 + 288) == v12 )
+          if ( *((char **)v16 + 36) == v12 )
           {
             v38 = v16 + 280;
             v66 = (unsigned int *)(v16 + 280);
@@ -145,7 +145,7 @@ LABEL_9:
           {
             v38 = 0LL;
           }
-          if ( *(_QWORD *)(v17 + 288) == v12 )
+          if ( *(char **)(v17 + 288) == v12 )
           {
             v65 = (unsigned int *)(v17 + 280);
           }
@@ -261,7 +261,7 @@ LABEL_51:
                 {
                   v42 = v57;
 LABEL_96:
-                  KeyValueData = CmpQueryKeyValueData(v42, v64, v29, a5, Size, a7, a8);
+                  KeyValueData = CmpQueryKeyValueData((__int64)v42, v64, v29, a5, Size, a7, a8);
                   if ( (*(_BYTE *)(v26 + 140) & 1) != 0 )
                   {
                     HvpReleaseCellFlat(v26, (__int64)&v54);
@@ -331,7 +331,7 @@ LABEL_96:
                 v29 = v53;
                 if ( v53 )
                 {
-                  v42 = *(_QWORD *)v59;
+                  v42 = *(char **)v59;
                   goto LABEL_96;
                 }
 LABEL_46:
@@ -381,8 +381,8 @@ LABEL_50:
             goto LABEL_51;
           }
         }
-        v18 = *(_QWORD *)(v16 + 32);
-        v19 = *(unsigned int *)(v16 + 40);
+        v18 = *((_QWORD *)v16 + 4);
+        v19 = *((unsigned int *)v16 + 10);
         if ( (*(_BYTE *)(v18 + 140) & 1) != 0 )
         {
           v20 = HvpGetCellFlat(v18, v19, v61);
@@ -403,7 +403,7 @@ LABEL_53:
         {
           return (unsigned int)KeyValueData;
         }
-        CmpUnlockTwoKcbs(v16, v17);
+        CmpUnlockTwoKcbs((ULONG_PTR)v16, v17);
         goto LABEL_6;
       }
       v37 = *(_BYTE *)(a2 + 48);

@@ -47,7 +47,7 @@ __int64 __fastcall CDynamicStorage::CreateStream(
         goto LABEL_10;
       }
       memset_0(pszMore, 0, sizeof(pszMore));
-      if ( ((int (__fastcall *)(_QWORD, PCWSTR *, _QWORD))(*a6)->lpVtbl->Stat)(*a6, pszMore, 0LL) < 0 )
+      if ( ((int (__fastcall *)(struct IStream *, PCWSTR *, _QWORD))(*a6)->lpVtbl->Stat)(*a6, pszMore, 0LL) < 0 )
       {
         goto LABEL_10;
       }
@@ -61,7 +61,7 @@ __int64 __fastcall CDynamicStorage::CreateStream(
       if ( v9 < 0 )
       {
 LABEL_10:
-        SafeRelease<IUpdatableItemSet>((__int64 *)a6);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)a6);
       }
     }
   }

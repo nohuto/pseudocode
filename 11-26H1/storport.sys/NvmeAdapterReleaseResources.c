@@ -13,10 +13,10 @@
  *     StorpShutdownRegistryWatch
  */
 
-void __fastcall NvmeAdapterReleaseResources(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall NvmeAdapterReleaseResources(__int64 a1, _IRP *a2, __int64 a3)
 {
   unsigned int v3; // edi
-  int v5; // edx
+  int MinorFunction; // edx
   int v6; // eax
   __int64 v7; // rcx
   void *v8; // rcx
@@ -24,7 +24,7 @@ void __fastcall NvmeAdapterReleaseResources(__int64 a1, __int64 a2, __int64 a3)
   LARGE_INTEGER Interval; // [rsp+40h] [rbp+8h] BYREF
 
   v3 = 0;
-  v5 = *(unsigned __int8 *)(*(_QWORD *)(a2 + 184) + 1LL);
+  MinorFunction = a2->Tail.Overlay.CurrentStackLocation->MinorFunction;
   if ( *(_QWORD *)(a1 + 168)
     && (*(_BYTE *)(a1 + 144) & 0x40) != 0
     && (*(_DWORD *)(*(_QWORD *)(a1 + 400) + 184LL) & 0x40000000) == 0 )
@@ -33,11 +33,11 @@ void __fastcall NvmeAdapterReleaseResources(__int64 a1, __int64 a2, __int64 a3)
     v7 = *(_QWORD *)(a1 + 8);
     if ( (v6 & 0x40) != 0 )
     {
-      NvmePnPPassToStorMQMiniPort(v7, v5, a3);
+      NvmePnPPassToStorMQMiniPort(v7, MinorFunction, a3);
     }
     else
     {
-      NvmePnPPassToMiniPort(v7, v5, a3);
+      NvmePnPPassToMiniPort(v7, MinorFunction, a3);
     }
   }
   NvmeAdapterDeregisterFromPoFx(a1);

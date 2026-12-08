@@ -12,7 +12,7 @@
 
 __int64 __fastcall SymCryptMontgomeryIsEqual(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
 {
-  _DWORD *v6; // rbp
+  _KSEMAPHORE *v6; // rbp
   __int64 *v10; // rsi
   __int64 v11; // rbx
   __int64 v12; // r15
@@ -20,7 +20,7 @@ __int64 __fastcall SymCryptMontgomeryIsEqual(__int64 a1, __int64 a2, __int64 a3,
   __int64 v16; // [rsp+38h] [rbp-50h] BYREF
   _DWORD *v17; // [rsp+40h] [rbp-48h]
 
-  v6 = *(_DWORD **)(a1 + 616);
+  v6 = *(_KSEMAPHORE **)(a1 + 616);
   v17 = 0LL;
   v10 = &v16;
   v11 = (unsigned int)SymCryptSizeofModElementFromModulus((__int64)v6);

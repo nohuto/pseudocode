@@ -28,8 +28,8 @@ char KzHeteroRefreshWorkloadProperties(__int64 a1, unsigned __int8 a2, __int64 a
   char v21; // al
   char v22; // al
   __int64 v24; // [rsp+48h] [rbp+20h] BYREF
-  va_list va; // [rsp+48h] [rbp+20h]
   va_list va1; // [rsp+50h] [rbp+28h] BYREF
+  va_list va; // [rsp+48h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
@@ -38,7 +38,7 @@ char KzHeteroRefreshWorkloadProperties(__int64 a1, unsigned __int8 a2, __int64 a
   LODWORD(v6) = KiComputeHeteroThreadQos(a1, 0LL);
   if ( (_DWORD)v6 != (unsigned __int8)*(_DWORD *)(a1 + 512) )
   {
-    LOBYTE(v6) = KiSetThreadQosLevelUnsafe(a1, (int)v6);
+    LOBYTE(v6) = KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, (int)v6);
   }
   if ( v3 == 2 )
   {

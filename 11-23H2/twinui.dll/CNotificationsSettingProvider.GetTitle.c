@@ -15,7 +15,7 @@ signed int __fastcall CNotificationsSettingProvider::GetTitle(
   WCHAR Buffer[264]; // [rsp+30h] [rbp-228h] BYREF
 
   *a2 = 0LL;
-  if ( LoadStringW(&_ImageBase, 0x15D7u, Buffer, 260) )
+  if ( LoadStringW((HINSTANCE)&_ImageBase, 0x15D7u, Buffer, 260) )
   {
     result = SHStrDupW(Buffer, &ppwsz);
     if ( result >= 0 )

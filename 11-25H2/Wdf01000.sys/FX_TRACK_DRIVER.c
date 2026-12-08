@@ -11,6 +11,7 @@ void __fastcall FX_TRACK_DRIVER(_FX_DRIVER_GLOBALS *FxDriverGlobals)
 {
   if ( FxDriverGlobals->FxTrackDriverForMiniDumpLog )
   {
-    *(_QWORD *)((unsigned int)(unk_1400C8040 * HIDWORD(KeGetPcr()[1].LockArray)) + unk_1400C8030) = FxDriverGlobals;
+    *(_FX_DRIVER_GLOBALS *volatile *)((char *)&FxLibraryGlobals.DriverTracker.m_DriverUsage->FxDriverGlobals
+                                    + FxLibraryGlobals.DriverTracker.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) = FxDriverGlobals;
   }
 }

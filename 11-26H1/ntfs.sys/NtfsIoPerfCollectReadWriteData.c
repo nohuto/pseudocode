@@ -13,7 +13,7 @@
 void __fastcall NtfsIoPerfCollectReadWriteData(__int64 a1, _IRP *a2, __int64 a3)
 {
   __int64 v4; // r15
-  __int64 Information; // rdi
+  signed __int64 Information; // rdi
   int v8; // eax
   __int16 v9; // cx
   unsigned __int16 v10; // bx
@@ -109,8 +109,8 @@ void __fastcall NtfsIoPerfCollectReadWriteData(__int64 a1, _IRP *a2, __int64 a3)
         {
           v18 = 0;
 LABEL_25:
-          v19 = qword_140098900;
-          for ( j = 0; j < (unsigned __int16)qword_140098900; ++j )
+          v19 = qword_140098900[0];
+          for ( j = 0; j < LOWORD(qword_140098900[0]); ++j )
           {
             if ( v15 < IoPerfLatencyLevels[j] )
             {

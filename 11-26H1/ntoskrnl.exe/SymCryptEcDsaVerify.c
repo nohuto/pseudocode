@@ -216,10 +216,10 @@ __int64 __fastcall SymCryptEcDsaVerify(
       {
         goto LABEL_31;
       }
-      SymCryptModMul(*(_DWORD **)(v10 + 624), (__int64)v57);
-      SymCryptModMul(*(_DWORD **)(v10 + 624), (__int64)v42);
-      SymCryptModElementToInt(*(_DWORD **)(v10 + 624), (__int64)v57, v55, (__int64)v7, v16);
-      SymCryptModElementToInt(*(_DWORD **)(v10 + 624), v44, v61, (__int64)v7, v16);
+      SymCryptModMul(*(PKTIMER *)(v10 + 624), (__int64)v57);
+      SymCryptModMul(*(PKTIMER *)(v10 + 624), (__int64)v42);
+      SymCryptModElementToInt(*(PKTIMER *)(v10 + 624), (__int64)v57, v55, (__int64)v7, v16);
+      SymCryptModElementToInt(*(PKTIMER *)(v10 + 624), v44, v61, (__int64)v7, v16);
       *(_QWORD *)&v67 = v55;
       *((_QWORD *)&v66 + 1) = *(_QWORD *)(a1 + 16);
       *((_QWORD *)&v67 + 1) = v61;

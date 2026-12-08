@@ -16,7 +16,7 @@ _QWORD *__fastcall ATL::CAtlList<wil::com_ptr_t<IPart,wil::err_returncode_policy
   struct ATL::CAtlPlex *v6; // rax
   int v7; // r8d
   _QWORD *i; // rdx
-  _QWORD *v9; // rdi
+  struct _GUID *v9; // rdi
   __int64 v10; // rbx
   _QWORD *result; // rax
 
@@ -35,15 +35,15 @@ _QWORD *__fastcall ATL::CAtlList<wil::com_ptr_t<IPart,wil::err_returncode_policy
       i -= 3;
     }
   }
-  v9 = *(_QWORD **)(a1 + 32);
-  v10 = *v9;
+  v9 = *(struct _GUID **)(a1 + 32);
+  v10 = *(_QWORD *)&v9->Data1;
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    v9 + 2,
+    v9 + 1,
     *a2);
   *(_QWORD *)(a1 + 32) = v10;
-  result = v9;
-  v9[1] = a3;
-  *v9 = 0LL;
+  result = &v9->Data1;
+  *(_QWORD *)v9->Data4 = a3;
+  *(_QWORD *)&v9->Data1 = 0LL;
   ++*(_QWORD *)(a1 + 16);
   return result;
 }

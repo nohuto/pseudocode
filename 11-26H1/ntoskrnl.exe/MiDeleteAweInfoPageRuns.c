@@ -24,7 +24,7 @@ __int64 __fastcall MiDeleteAweInfoPageRuns(__int64 a1, unsigned __int64 a2, unsi
   v5 = *(_QWORD *)(a1 + 8);
   v6 = a3;
   v7 = *(_QWORD *)(a1 + 24);
-  RtlClearBitsEx(*(_QWORD *)a1 + 24LL, a2, a3);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)(*(_QWORD *)a1 + 24LL), a2, a3);
   v9 = a2 * v7;
   v10 = v6 * v7;
   *(_QWORD *)(a1 + 16) += v6 * v7;

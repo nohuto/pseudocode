@@ -7,7 +7,7 @@
  *     ACPIInitReferenceDeviceExtension
  */
 
-__int64 __fastcall ACPIBusReenumerateSelfInterface(__int64 a1, __int64 a2)
+__int64 __fastcall ACPIBusReenumerateSelfInterface(__int64 a1, _IO_STACK_LOCATION *a2)
 {
   unsigned int v2; // r8d
   __int128 v3; // xmm1
@@ -17,13 +17,13 @@ __int64 __fastcall ACPIBusReenumerateSelfInterface(__int64 a1, __int64 a2)
   __int128 v8; // [rsp+30h] [rbp-28h] BYREF
   __int64 (__fastcall *v9[3])(); // [rsp+40h] [rbp-18h] BYREF
 
-  if ( *(_WORD *)(a2 + 16) >= 0x28u )
+  if ( a2->Parameters.QueryInterface.Size >= 0x28u )
   {
-    if ( *(_WORD *)(a2 + 18) )
+    if ( a2->Parameters.QueryInterface.Version )
     {
       if ( ACPIInitReferenceDeviceExtension(a1) )
       {
-        v9[0] = ACPIBusReenumerateSelf;
+        v9[0] = (__int64 (__fastcall *)())ACPIBusReenumerateSelf;
         v8 = *(_OWORD *)off_1400743E8;
         AcpiGetDriverProxyEndpoint(&v8, (__int64)ACPIInterfaceReferenceDeviceExtension);
         AcpiGetDriverProxyEndpoint((_QWORD *)&v8 + 1, (__int64)ACPIInterfaceDereferenceDeviceExtension);

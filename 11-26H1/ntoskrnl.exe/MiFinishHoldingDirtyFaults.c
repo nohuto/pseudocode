@@ -14,8 +14,8 @@ void __fastcall MiFinishHoldingDirtyFaults(_QWORD *a1)
   struct _KTHREAD *CurrentThread; // rbx
   _KPROCESS *Process; // rsi
   KIRQL v4; // al
-  __int64 v5; // r8
-  _QWORD *v6; // rdx
+  _QWORD *v5; // r8
+  _QWORD **v6; // rdx
   _QWORD *v7; // rdi
   _QWORD *v8; // rcx
   __int64 v9; // rax
@@ -23,16 +23,16 @@ void __fastcall MiFinishHoldingDirtyFaults(_QWORD *a1)
 
   CurrentThread = KeGetCurrentThread();
   Process = CurrentThread->ApcState.Process;
-  v4 = MiLockWorkingSetExclusive((__int64)&Process[2].ReadyListHead.Blink);
-  v5 = *a1;
-  if ( *(_QWORD **)(*a1 + 8LL) != a1 || (v6 = (_QWORD *)a1[1], (_QWORD *)*v6 != a1) )
+  v4 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[2].ReadyListHead.Blink);
+  v5 = (_QWORD *)*a1;
+  if ( *(_QWORD **)(*a1 + 8LL) != a1 || (v6 = (_QWORD **)a1[1], *v6 != a1) )
   {
 LABEL_12:
     __fastfail(3u);
   }
   *v6 = v5;
-  *(_QWORD *)(v5 + 8) = v6;
-  MiUnlockWorkingSetExclusive((__int64)&Process[2].ReadyListHead.Blink, v4);
+  v5[1] = v6;
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[2].ReadyListHead.Blink, v4);
   v7 = a1 + 4;
   while ( 1 )
   {

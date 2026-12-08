@@ -46,7 +46,7 @@ LONG_PTR __fastcall PopFreeIrp(PIRP Irp)
   PopIrpLockThread = 0LL;
   *v7 = (__int64 *)v6;
   *(_QWORD *)(v6 + 8) = v7;
-  KxReleaseQueuedSpinLock((signed __int64)v15);
+  KxReleaseQueuedSpinLock(v15);
   OldIrql = v15[0].OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

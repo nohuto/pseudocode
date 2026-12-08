@@ -12,7 +12,12 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CIconListControl::_GetIconResourceString(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4, LPVOID *a5)
+__int64 __fastcall CIconListControl::_GetIconResourceString(
+        __int64 a1,
+        struct IPropertyDescription *a2,
+        __int64 a3,
+        _QWORD *a4,
+        LPVOID *a5)
 {
   int v9; // ebx
   size_t v10; // r8
@@ -22,13 +27,17 @@ __int64 __fastcall CIconListControl::_GetIconResourceString(__int64 a1, __int64 
 
   *a5 = 0LL;
   v13 = 0LL;
-  v9 = (**(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))a2)(
+  v9 = ((__int64 (__fastcall *)(struct IPropertyDescription *, GUID *, __int64 *))a2->lpVtbl->QueryInterface)(
          a2,
          &GUID_57d2eded_5062_400e_b107_5dae79fe57a6,
          &v13);
   if ( v9 >= 0 && (*(int (__fastcall **)(__int64, __int64, LPVOID *))(*(_QWORD *)v13 + 192LL))(v13, a3, a5) >= 0 )
   {
-    v9 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, LPVOID *))(*(_QWORD *)a2 + 176LL))(a2, a3, 0LL, &pv);
+    v9 = ((__int64 (__fastcall *)(struct IPropertyDescription *, __int64, _QWORD, LPVOID *))a2->lpVtbl->FormatForDisplay)(
+           a2,
+           a3,
+           0LL,
+           &pv);
     if ( v9 < 0 )
     {
       goto LABEL_10;

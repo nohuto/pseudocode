@@ -27,7 +27,7 @@ char __fastcall KiInterruptSubDispatchNoLockNoEtw()
     __writecr8(v2);
   }
   *(_BYTE *)(v0 - 87) = CurrentIrql;
-  KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 1);
+  KiStartInterruptCycleAccumulation(KeGetCurrentPrcb(), 1);
   _enable();
   *(_QWORD *)(v1 + 136) = v0 - 128;
   result = KiCallInterruptServiceRoutine(v1, 0);

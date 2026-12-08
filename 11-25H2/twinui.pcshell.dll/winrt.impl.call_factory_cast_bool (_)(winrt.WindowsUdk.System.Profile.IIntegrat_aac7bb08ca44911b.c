@@ -14,7 +14,7 @@ char winrt::impl::call_factory_cast<bool (*)(winrt::WindowsUdk::System::Profile:
   signed int v0; // eax
   unsigned int v2; // [rsp+20h] [rbp-28h] BYREF
   __int128 v3; // [rsp+28h] [rbp-20h]
-  __int64 (__fastcall *v4)(const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics *); // [rsp+58h] [rbp+10h] BYREF
+  char (__fastcall *v4)(const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics *); // [rsp+58h] [rbp+10h] BYREF
   signed int v5; // [rsp+68h] [rbp+20h] BYREF
 
   _InterlockedIncrement64(&qword_18095E588);
@@ -23,7 +23,7 @@ char winrt::impl::call_factory_cast<bool (*)(winrt::WindowsUdk::System::Profile:
     LOBYTE(v4) = 0;
     v2 = 0;
     v3 = 0LL;
-    v0 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall **)(const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics> + 152LL))(
+    v0 = (*(__int64 (__fastcall **)(__int64, char (__fastcall **)(const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics> + 152LL))(
            winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics>,
            &v4);
     winrt::check_hresult(&v5, v0, &v2);

@@ -106,7 +106,7 @@ __int64 __fastcall UwpWindowEventDispatcher::WindowRemoved(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x781,
-                           (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
+                           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
                            v9);
   }
   return result;

@@ -21,8 +21,8 @@ void __fastcall JointResize::SecondaryViewInfo::UpdateSizeConstraints(
   __int64 v8; // rdx
   __int64 v9; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
-  __int64 v11; // [rsp+60h] [rbp+20h] BYREF
-  __int64 v12; // [rsp+70h] [rbp+30h] BYREF
+  struct tagSIZE v11; // [rsp+60h] [rbp+20h] BYREF
+  struct tagSIZE v12; // [rsp+70h] [rbp+30h] BYREF
   __int64 v13; // [rsp+78h] [rbp+38h] BYREF
 
   v13 = 0LL;
@@ -35,7 +35,7 @@ void __fastcall JointResize::SecondaryViewInfo::UpdateSizeConstraints(
   {
     v11 = 0LL;
     v12 = 0LL;
-    v6 = (*(__int64 (__fastcall **)(__int64, struct IImmersiveMonitor *, __int64 *, __int64 *))(*(_QWORD *)v5 + 280LL))(
+    v6 = (*(__int64 (__fastcall **)(__int64, struct IImmersiveMonitor *, struct tagSIZE *, struct tagSIZE *))(*(_QWORD *)v5 + 280LL))(
            v5,
            a2,
            &v11,
@@ -49,16 +49,16 @@ void __fastcall JointResize::SecondaryViewInfo::UpdateSizeConstraints(
     v9 = *((_QWORD *)this + 2);
     JointResizeTelemetry::UpdateSizeConstraints<unsigned __int64,long &,long &,long &,long &>(
       &v9,
-      (int *)&v11,
-      (int *)&v11 + 1,
-      (unsigned int *)&v12,
-      (int *)&v12 + 1);
-    *((_QWORD *)this + 7) = v11;
+      &v11,
+      &v11.cy,
+      &v12,
+      &v12.cy);
+    *((struct tagSIZE *)this + 7) = v11;
     if ( !*((_BYTE *)this + 64) )
     {
       *((_BYTE *)this + 64) = 1;
     }
-    *(_QWORD *)((char *)this + 68) = v12;
+    *(struct tagSIZE *)((char *)this + 68) = v12;
     if ( !*((_BYTE *)this + 76) )
     {
       *((_BYTE *)this + 76) = 1;

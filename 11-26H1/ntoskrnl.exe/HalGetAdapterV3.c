@@ -33,7 +33,7 @@ _QWORD *__fastcall HalGetAdapterV3(__int64 a1, struct _NAMED_PIPE_CREATE_PARAMET
   int v13; // r14d
   unsigned int v14; // r14d
   unsigned int v15; // ecx
-  BOOL v16; // r13d
+  _BOOL8 v16; // r13
   unsigned __int64 v17; // rax
   bool v18; // al
   char v19; // cl
@@ -163,7 +163,7 @@ _QWORD *__fastcall HalGetAdapterV3(__int64 a1, struct _NAMED_PIPE_CREATE_PARAMET
   }
   else
   {
-    v16 = 0;
+    LODWORD(v16) = 0;
     v35 = 0;
   }
   HalpGetCacheCoherency(v43, a2, &v34);

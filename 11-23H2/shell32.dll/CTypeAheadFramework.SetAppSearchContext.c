@@ -11,9 +11,9 @@
 __int64 __fastcall CTypeAheadFramework::SetAppSearchContext(LPVOID *this, const unsigned __int16 *a2)
 {
   int v4; // ebx
-  _QWORD *v5; // rsi
+  LPVOID *v5; // rsi
   const unsigned __int16 *v6; // rax
-  __int64 v7; // rcx
+  signed __int64 v7; // rcx
   int v8; // r8d
   int v9; // edx
 
@@ -28,7 +28,7 @@ __int64 __fastcall CTypeAheadFramework::SetAppSearchContext(LPVOID *this, const 
         goto LABEL_8;
       }
       v6 = a2;
-      v7 = *v5 - (_QWORD)a2;
+      v7 = (_BYTE *)*v5 - (_BYTE *)a2;
       do
       {
         v8 = *(const unsigned __int16 *)((char *)v6 + v7);

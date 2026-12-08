@@ -15,11 +15,11 @@ CCD_SET_STRING_ID *__fastcall CCD_STORE::CONNECTED_SET_DESCRIPTOR::GetRecentTopo
   CCD_SET_STRING_ID *result; // rax
   CCD_SET_STRING_ID *v5; // rbx
   int SetIdFromRegistry; // eax
-  __int128 v7; // [rsp+30h] [rbp-18h] BYREF
+  UNICODE_STRING v7; // [rsp+30h] [rbp-18h] BYREF
 
   v2 = a2;
   v7 = 0LL;
-  CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(a2, (__int64)&v7);
+  CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(a2, &v7);
   result = (CCD_SET_STRING_ID *)CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetTopologySetIdByClass(a1, v2, 0);
   if ( !result )
   {
@@ -27,7 +27,7 @@ CCD_SET_STRING_ID *__fastcall CCD_STORE::CONNECTED_SET_DESCRIPTOR::GetRecentTopo
     v5 = result;
     if ( result )
     {
-      SetIdFromRegistry = CcdLazyRetrieveSetIdFromRegistry(*(void **)(a1 + 96), *((const WCHAR **)&v7 + 1), result);
+      SetIdFromRegistry = CcdLazyRetrieveSetIdFromRegistry(*(void **)(a1 + 96), v7.Buffer, result);
       if ( SetIdFromRegistry < 0 )
       {
         WdLogSingleEntry4(3LL, SetIdFromRegistry, v2, a1, *(_QWORD *)(a1 + 96));

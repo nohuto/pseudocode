@@ -22,7 +22,7 @@
 
 __int64 __fastcall MmCreatePeb(ULONG_PTR BugCheckParameter1, char *a2, unsigned __int64 *a3, __int64 a4)
 {
-  __int64 v6; // r13
+  ULONG_PTR v6; // r13
   __int64 v7; // rdx
   int v8; // ebx
   __int64 v9; // r9

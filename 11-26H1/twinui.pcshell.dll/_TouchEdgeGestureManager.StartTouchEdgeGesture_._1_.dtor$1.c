@@ -8,5 +8,5 @@
 
 __int64 __fastcall TouchEdgeGestureManager::StartTouchEdgeGesture_::_1_::dtor_1(__int64 a1, __int64 a2)
 {
-  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)(a2 + 200));
+  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((RTL_SRWLOCK *)(a2 + 200));
 }

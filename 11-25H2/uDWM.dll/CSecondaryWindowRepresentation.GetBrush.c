@@ -53,7 +53,7 @@ __int64 __fastcall CSecondaryWindowRepresentation::GetBrush(
   signed __int32 Brush; // eax
   CBaseObject **v30; // r13
   CBaseObject **v31; // r13
-  CBaseObject **v32; // r13
+  struct CRectResourceProxy **v32; // r13
   CBaseObject **v33; // r13
   CMILRefCountBase **v34; // r13
   signed __int32 v35; // eax
@@ -62,7 +62,7 @@ __int64 __fastcall CSecondaryWindowRepresentation::GetBrush(
   struct CRectResourceProxy *v38; // [rsp+40h] [rbp-59h] BYREF
   CMILRefCountBase *v39; // [rsp+48h] [rbp-51h] BYREF
   CMILRefCountBase *v40; // [rsp+50h] [rbp-49h] BYREF
-  CBaseObject **v41; // [rsp+58h] [rbp-41h]
+  struct CRectResourceProxy **v41; // [rsp+58h] [rbp-41h]
   CBaseObject **v42; // [rsp+60h] [rbp-39h]
   CMILRefCountBase **v43; // [rsp+68h] [rbp-31h]
   CBaseObject **v44; // [rsp+70h] [rbp-29h]

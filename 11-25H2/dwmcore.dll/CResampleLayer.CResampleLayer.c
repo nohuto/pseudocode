@@ -25,7 +25,7 @@ __int64 __fastcall CResampleLayer::CResampleLayer(
   *(_DWORD *)(a1 + 120) = a2;
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     (_QWORD *)(a1 + 128),
-    a8);
+    (struct ID3D11Texture2D *)a8);
   *(float *)(a1 + 136) = fmaxf(*a5, 1.0);
   v11 = fmaxf(a5[1], 1.0);
   *(_QWORD *)(a1 + 144) = a6;

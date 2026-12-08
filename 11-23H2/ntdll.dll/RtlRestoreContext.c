@@ -55,8 +55,8 @@ void __cdecl RtlRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD 
   if ( !ExceptionRecord )
   {
 LABEL_6:
-    if ( (*(&qword_18019C3B0 + 1) & 0x1000000000000000LL) == 0
-      && (*(&qword_18019C3B0 + 1) & 0x1000) == 0
+    if ( (*((_QWORD *)&unk_18019C3B0 + 1) & 0x1000000000000000LL) == 0
+      && (*((_QWORD *)&unk_18019C3B0 + 1) & 0x1000LL) == 0
       && (ContextRecord->ContextFlags & 0xFFFFFF3F) == 0x10000F )
     {
       if ( (ContextRecord->ContextFlags & 0x100040) == 0x100040 )

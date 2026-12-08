@@ -32,12 +32,12 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
 {
   __int64 v9; // r14
   void *DriverPagingContext; // rax
-  LARGE_INTEGER v12; // r13
+  unsigned __int64 v12; // r13
   __int64 v13; // r9
   _QWORD *v14; // r9
   __int64 v15; // rcx
   __int64 v16; // r8
-  __int128 v17; // xmm0
+  struct _D3DGPU_PHYSICAL_ADDRESS v17; // xmm0
   __int64 v18; // rdx
   void *v19; // rcx
   UINT v20; // eax
@@ -64,7 +64,7 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
                                   *(_QWORD **)(*((_QWORD *)this + 2) + 744LL),
                                   v9,
                                   *((_BYTE *)this + 40941) != 0);
-  v12.QuadPart = a7;
+  v12 = a7;
   v31.hSystemContext = DriverPagingContext;
   v31.MultipassOffset = 0;
   do
@@ -92,7 +92,7 @@ LABEL_18:
       v15 = v14[8];
     }
     v16 = *((unsigned int *)this + v9 + 414);
-    v17 = (__int128)*a3;
+    v17 = *a3;
     *((_QWORD *)this + v9 + 335) = v16 + v15;
     v18 = *((unsigned int *)this + v9 + 542);
     v31.pDmaBuffer = (void *)(v16 + v15);
@@ -106,8 +106,8 @@ LABEL_18:
     *(_OWORD *)&v31.NotifyResidency.PhysicalAddress.SegmentOffset = __PAIR128__(a6, (unsigned __int64)a5);
     v31.DmaBufferWriteOffset = v16;
     v31.Operation = DXGK_OPERATION_FLUSH_TLB;
-    *(_OWORD *)&v31.Transfer.hAllocation = v17;
-    v31.Transfer.Source.SegmentAddress = v12;
+    v31.FlushTlb.RootPageTableAddress = v17;
+    v31.Transfer.Source.SegmentAddress.QuadPart = v12;
     if ( !VIDMM_GLOBAL::IsGpuVaPagingHistoryEnabled(this) )
     {
       goto LABEL_14;
@@ -170,7 +170,7 @@ LABEL_14:
       v30 = 0;
     }
     DXGETWPROFILER_BASE::PushProfilerEntry((__int64)v29, 8010LL);
-    VIDMM_GLOBAL::FlushPagingBufferInternal(this, v9, 0, 0LL, 0LL, 0, 0);
+    VIDMM_GLOBAL::FlushPagingBufferInternal(this, v9, 0LL, 0LL, 0LL, 0, 0);
     VIDMM_GLOBAL::WaitForAllPagingEnginesIdle(this, v9, v26);
     if ( (*((_DWORD *)a4 + 24) & 4) == 0 )
     {

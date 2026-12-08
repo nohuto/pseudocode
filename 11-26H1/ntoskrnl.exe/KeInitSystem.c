@@ -55,7 +55,7 @@ char __fastcall KeInitSystem(int a1)
   int v3; // eax
   int v4; // eax
   ULONG ActiveProcessorCount; // r15d
-  BOOL v6; // ecx
+  _BOOL8 v6; // rcx
   unsigned int v7; // eax
   ULONG i; // edi
   __int64 v9; // r14
@@ -110,7 +110,7 @@ char __fastcall KeInitSystem(int a1)
         __writemsr(0x122u, v2);
       }
       KiTsxSupported = KiDetectTsx();
-      KiRcuSystemInitialize((__int64)CurrentPrcb);
+      KiRcuSystemInitialize(CurrentPrcb);
       v3 = 0;
       if ( !CurrentPrcb->SchedulerAssist )
       {
@@ -147,7 +147,7 @@ LABEL_16:
         KiIrqlFlags |= 1u;
       }
       KeInitializeCatRegisters();
-      v4 = KeInitializeTimerTable((__int64)CurrentPrcb);
+      v4 = KeInitializeTimerTable(CurrentPrcb);
       if ( v4 < 0 )
       {
         KeBugCheckEx(0x31u, v4, 1uLL, 0LL, 0LL);
@@ -266,7 +266,7 @@ LABEL_32:
           dword_140FC01EC = 120000000;
         }
         KdEncodeDataBlock();
-        v22 = KeExpandKernelStackAndCalloutEx(KiVerifyScopesExecute, 0LL, 0xC000uLL, 1u, 0LL);
+        v22 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)KiVerifyScopesExecute, 0LL, 0xC000uLL, 1u, 0LL);
         if ( v22 < 0 )
         {
           KeBugCheckEx(0x32u, v22, 0x5356694BuLL, 0LL, 0LL);
@@ -293,7 +293,7 @@ LABEL_31:
       }
       else
       {
-        v6 = 1;
+        LODWORD(v6) = 1;
       }
       KeDpcWatchdogPeriodMs = 0;
       KeDpcTimeoutMs = 0;

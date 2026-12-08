@@ -14,7 +14,7 @@
  *     ZwClose
  */
 
-__int64 __fastcall PiGetServiceNameInfo(__int64 a1, UNICODE_STRING *a2, char *a3)
+__int64 __fastcall PiGetServiceNameInfo(PDRIVER_OBJECT a1, UNICODE_STRING *a2, char *a3)
 {
   char v6; // si
   int inited; // ebx
@@ -32,7 +32,7 @@ __int64 __fastcall PiGetServiceNameInfo(__int64 a1, UNICODE_STRING *a2, char *a3
   Handle = 0LL;
   v6 = 1;
   RtlInitUnicodeString(&DestinationString, 0LL);
-  inited = PipOpenServiceEnumKeys((UNICODE_STRING *)(*(_QWORD *)(a1 + 48) + 24LL), 0x20019u, &Handle, 0LL, 0);
+  inited = PipOpenServiceEnumKeys(&a1->DriverExtension->ServiceKeyName, 0x20019u, &Handle, 0LL, 0);
   if ( inited < 0 )
   {
     goto LABEL_8;
@@ -57,7 +57,7 @@ __int64 __fastcall PiGetServiceNameInfo(__int64 a1, UNICODE_STRING *a2, char *a3
       inited = RtlInitUnicodeStringEx(&DestinationString, v13);
       if ( inited >= 0 )
       {
-        if ( RtlCompareUnicodeString((PCUNICODE_STRING)(*(_QWORD *)(a1 + 48) + 24LL), &DestinationString, 1u) )
+        if ( RtlCompareUnicodeString(&a1->DriverExtension->ServiceKeyName, &DestinationString, 1u) )
         {
           p_DestinationString = &DestinationString;
 LABEL_4:
@@ -70,7 +70,7 @@ LABEL_4:
         }
 LABEL_3:
         v6 = 0;
-        p_DestinationString = (UNICODE_STRING *)(*(_QWORD *)(a1 + 48) + 24LL);
+        p_DestinationString = &a1->DriverExtension->ServiceKeyName;
         goto LABEL_4;
       }
     }

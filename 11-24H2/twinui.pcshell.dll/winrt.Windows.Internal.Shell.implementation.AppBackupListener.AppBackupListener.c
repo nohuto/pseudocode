@@ -19,7 +19,7 @@ winrt::Windows::Internal::Shell::implementation::AppBackupListener *__fastcall w
         winrt::Windows::Internal::Shell::implementation::AppBackupListener *this)
 {
   _QWORD *v2; // rax
-  __int64 *v3; // rax
+  __int64 (__fastcall ***v3)(__int64, __int64 *, __int64 *); // rax
   GUID v5; // [rsp+20h] [rbp-28h] BYREF
   __int64 (__fastcall **v6)(__int64, __int64 *, __int64 *); // [rsp+58h] [rbp+10h] BYREF
 
@@ -89,8 +89,8 @@ winrt::Windows::Internal::Shell::implementation::AppBackupListener *__fastcall w
   *((_QWORD *)this + 60) = 0LL;
   *((_QWORD *)this + 61) = 7LL;
   *((_WORD *)this + 232) = 0;
-  v3 = (__int64 *)winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v6);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 12, v3);
+  v3 = winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v6);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 12, (struct IUnknown *)v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   v5 = GUID_2eea1178_e9d9_45a1_8d5c_aff70a8187f8;
   winrt::immersive_shell_component::register_service_information<_GUID const>((__int64)this, (__int128 *)&v5);

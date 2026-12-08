@@ -25,7 +25,9 @@ __int64 __fastcall CPenWorkspaceExperienceManager::SetBorderAccent(CPenWorkspace
     v3 = *(_DWORD *)Feature_PMC__descriptor;
     if ( (*(_DWORD *)Feature_PMC__descriptor & 4) == 0 )
     {
-      v8 = *wil::details::FeatureImpl<__WilFeatureTraits_Feature_PMC>::GetCachedFeatureEnabledState(this, &v9);
+      v8 = *wil::details::FeatureImpl<__WilFeatureTraits_Feature_PMC>::GetCachedFeatureEnabledState(
+              this,
+              (struct tagRECT *)&v9);
       v3 = v8;
     }
     v6 = 1;

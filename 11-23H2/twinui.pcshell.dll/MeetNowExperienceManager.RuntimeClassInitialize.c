@@ -85,7 +85,7 @@ LABEL_3:
     v7 = 148LL;
     goto LABEL_3;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 9, (__int64)this);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 9, (IUnknown *)this);
   *((_DWORD *)this + 61) = 6;
   QueryService = a2->lpVtbl->QueryService;
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 8);

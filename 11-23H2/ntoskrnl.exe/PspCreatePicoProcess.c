@@ -28,7 +28,7 @@ __int64 __fastcall PspCreatePicoProcess(__int64 a1, __int64 a2, HANDLE *a3)
   int v15; // eax
   HANDLE v16; // rbx
   char *v17; // r14
-  volatile signed __int64 *v18; // rsi
+  _EX_RUNDOWN_REF *v18; // rsi
   int v19; // r14d
   PVOID Object; // [rsp+60h] [rbp-10h] BYREF
   __int64 v22; // [rsp+68h] [rbp-8h] BYREF
@@ -103,7 +103,7 @@ LABEL_10:
       {
         v17 = (char *)Object;
         --CurrentThread->KernelApcDisable;
-        v18 = (volatile signed __int64 *)(v17 + 1080);
+        v18 = (_EX_RUNDOWN_REF *)(v17 + 1080);
         ExAcquirePushLockExclusiveEx((PULONG_PTR)v17 + 135, 0);
         if ( (*((_DWORD *)v17 + 281) & 8) != 0 )
         {
@@ -116,7 +116,7 @@ LABEL_10:
           Handle = 0LL;
         }
         v19 = v8;
-        if ( (_InterlockedExchangeAdd64(v18, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+        if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v18, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
           ExfTryToWakePushLock(v18);
         }

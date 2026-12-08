@@ -14,14 +14,14 @@ __int64 __fastcall std::vector<wil::com_ptr_t<IUnknown,wil::err_returncode_polic
         __int64 *a2,
         unsigned __int64 a3)
 {
-  __int64 *v3; // rbx
+  struct IControlChangeNotifyVtbl *v3; // rbx
   unsigned __int64 v4; // rdi
   __int64 *v7; // r8
   unsigned __int64 v8; // rbp
   __int64 *i; // rbp
   __int64 result; // rax
 
-  v3 = *(__int64 **)a1;
+  v3 = *(struct IControlChangeNotifyVtbl **)a1;
   v4 = a3;
   if ( a3 > (__int64)(*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) >> 3 )
   {
@@ -36,22 +36,24 @@ LABEL_11:
     goto LABEL_7;
   }
   v7 = *(__int64 **)(a1 + 8);
-  v8 = v7 - v3;
+  v8 = ((char *)v7 - (char *)v3) >> 3;
   if ( v4 > v8 )
   {
-    while ( v3 != v7 )
+    while ( v3 != (struct IControlChangeNotifyVtbl *)v7 )
     {
-      wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(v3, *a2);
+      wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(v3, (struct IControlChangeNotify *)*a2);
       v7 = *(__int64 **)(a1 + 8);
-      ++v3;
+      v3 = (struct IControlChangeNotifyVtbl *)((char *)v3 + 8);
       ++a2;
     }
     v4 -= v8;
     goto LABEL_11;
   }
-  for ( i = &v3[v4]; v4; --v4 )
+  for ( i = (__int64 *)(&v3->QueryInterface + v4); v4; --v4 )
   {
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(v3++, *a2++);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(v3, (struct IControlChangeNotify *)*a2);
+    v3 = (struct IControlChangeNotifyVtbl *)((char *)v3 + 8);
+    ++a2;
   }
   result = std::_Destroy_range<std::allocator<wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>>>(
              i,

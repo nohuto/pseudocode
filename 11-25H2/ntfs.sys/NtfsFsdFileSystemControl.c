@@ -47,7 +47,7 @@ __int64 __fastcall NtfsFsdFileSystemControl(__int64 a1, _IRP *a2)
     IsOperationSynchronous = 1;
   }
   KeEnterCriticalRegion();
-  VcbFromIrp = NtfsGetVcbFromIrp((__int64)a2);
+  VcbFromIrp = NtfsGetVcbFromIrp(a2);
   v14 = NtfsInitializeTopLevelIrp((__int64)v15, 0, VcbFromIrp);
   NtfsInitializeIrpContextInternal(a2, IsOperationSynchronous, 1, (__int64 *)&StartContext);
   v5 = (char *)StartContext;

@@ -23,14 +23,14 @@ void __fastcall CDragVisual::_OnAppWindowSizeChanged(CDragVisual *this, void *a2
   __int64 v9; // [rsp+40h] [rbp-40h] BYREF
   __int64 v10; // [rsp+48h] [rbp-38h] BYREF
   HWND hWnd; // [rsp+50h] [rbp-30h] BYREF
-  __int64 v12[2]; // [rsp+58h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+58h] [rbp-28h] BYREF
   tagRECT Rect; // [rsp+68h] [rbp-18h] BYREF
 
   if ( !*((_BYTE *)this + 279) && *((_QWORD *)this + 10) )
   {
     v9 = *((_QWORD *)this + 9);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v9);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v12, &v9, (__int64)&GUID_NULL, 0LL);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v12, &v9, (__int64)&GUID_NULL, 0LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v9);
     v4 = *((_QWORD *)this + 10);
     v10 = 0LL;
@@ -75,6 +75,6 @@ void __fastcall CDragVisual::_OnAppWindowSizeChanged(CDragVisual *this, void *a2
       }
     }
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v10);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v12);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v12);
   }
 }

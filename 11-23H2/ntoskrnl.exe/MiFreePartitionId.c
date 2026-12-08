@@ -36,7 +36,7 @@ void __fastcall MiFreePartitionId(unsigned __int16 a1)
   *(_QWORD *)(qword_140C67488 + 8 * v2) = 0LL;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C67448);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C67448);
   if ( CurrentThread->SpecialApcDisable++ == -1

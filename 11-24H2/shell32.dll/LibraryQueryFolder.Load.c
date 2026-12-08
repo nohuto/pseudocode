@@ -347,7 +347,7 @@ __int64 __fastcall LibraryQueryFolder::Load(LibraryQueryFolder *this, struct IPr
   }
   else
   {
-    if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_58933348>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_58933348>::GetImpl'::`2'::impl) )
+    if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_58933348>::__private_IsEnabled((wil::details *)`wil::Feature<__WilFeatureTraits_Feature_58933348>::GetImpl'::`2'::impl) )
     {
       v25 = *(_QWORD *)v21;
       v26 = *(__int64 (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, char *))(**(_QWORD **)v21 + 24LL);

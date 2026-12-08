@@ -25,9 +25,9 @@
  *     WfpReportSysErrorAsNtStatus
  */
 
-_QWORD *__fastcall IPsecAddRecvPacketToBatchingQueue(__int64 a1, int a2, ULONG a3, int a4, int a5)
+_QWORD *__fastcall IPsecAddRecvPacketToBatchingQueue(const NET_BUFFER_LIST *a1, int a2, ULONG a3, int a4, int a5)
 {
-  __int64 v6; // rsi
+  NET_BUFFER_LIST *v6; // rsi
   _DWORD *v7; // rdi
   bool v8; // r12
   bool v9; // r15
@@ -43,7 +43,7 @@ _QWORD *__fastcall IPsecAddRecvPacketToBatchingQueue(__int64 a1, int a2, ULONG a
   int v21; // r8d
   const char *v22; // rdx
   bool v23; // r13
-  __int64 v25; // rax
+  void *v25; // rax
   int IsSaTunnelMode; // eax
   __int64 InboundPacketContext; // rax
   __int64 v28; // rdx
@@ -55,17 +55,17 @@ _QWORD *__fastcall IPsecAddRecvPacketToBatchingQueue(__int64 a1, int a2, ULONG a
   __int64 v36; // [rsp+20h] [rbp-40h]
   __int64 v37; // [rsp+28h] [rbp-38h]
   ULONG v38; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v39; // [rsp+38h] [rbp-28h] BYREF
+  NET_BUFFER_LIST *v39; // [rsp+38h] [rbp-28h] BYREF
   volatile signed __int32 *v40; // [rsp+40h] [rbp-20h] BYREF
   _QWORD *v41; // [rsp+48h] [rbp-18h] BYREF
   PVOID Entry; // [rsp+50h] [rbp-10h] BYREF
-  _NET_BUFFER *v43; // [rsp+58h] [rbp-8h]
+  _NET_BUFFER *FirstNetBuffer; // [rsp+58h] [rbp-8h]
   int v45; // [rsp+B0h] [rbp+50h] BYREF
   _LOCK_STATE_EX v46; // [rsp+B8h] [rbp+58h] BYREF
 
   v38 = a3;
   v45 = a4;
-  v43 = 0LL;
+  FirstNetBuffer = 0LL;
   LODWORD(v39) = 0;
   *(_WORD *)&v46.OldIrql = 0;
   v6 = 0LL;
@@ -79,7 +79,7 @@ _QWORD *__fastcall IPsecAddRecvPacketToBatchingQueue(__int64 a1, int a2, ULONG a
   v10 = 0;
   if ( a4 == 17 )
   {
-    SpiFromIPsecHeader = (_QWORD *)IPsecSkipUdpHeaderForUdpEspNbl(a1, a2, &v45, &v38);
+    SpiFromIPsecHeader = (_QWORD *)IPsecSkipUdpHeaderForUdpEspNbl((__int64)a1, a2, &v45, &v38);
     if ( SpiFromIPsecHeader )
     {
       goto LABEL_28;
@@ -87,12 +87,12 @@ _QWORD *__fastcall IPsecAddRecvPacketToBatchingQueue(__int64 a1, int a2, ULONG a
     a4 = v45;
     v9 = v45 == 50;
   }
-  v43 = *(_NET_BUFFER **)(a1 + 8);
-  SpiFromIPsecHeader = (_QWORD *)IPsecGetSpiFromIPsecHeader(v43, a4, &v39);
+  FirstNetBuffer = a1->FirstNetBuffer;
+  SpiFromIPsecHeader = (_QWORD *)IPsecGetSpiFromIPsecHeader(FirstNetBuffer, a4, &v39);
   if ( !SpiFromIPsecHeader )
   {
     IPSecAcquireReadLockHashTable(&v46);
-    SpiFromIPsecHeader = (_QWORD *)IPSecLookupInboundSaBySPI(v39, (__int64 *)&v40);
+    SpiFromIPsecHeader = (_QWORD *)IPSecLookupInboundSaBySPI((int)v39, (__int64 *)&v40);
     if ( SpiFromIPsecHeader )
     {
       IPSecReleaseWriteLockHashTable(&v46);
@@ -140,7 +140,7 @@ _QWORD *__fastcall IPsecAddRecvPacketToBatchingQueue(__int64 a1, int a2, ULONG a
       }
     }
     v9 = 0;
-    v19 = NetioRetreatNetBuffer(v43, v38, 0);
+    v19 = NetioRetreatNetBuffer(FirstNetBuffer, v38, 0);
     if ( v19 )
     {
       v21 = v19;
@@ -153,16 +153,16 @@ LABEL_27:
     }
     LOBYTE(v37) = 0;
     LOBYTE(v36) = 1;
-    v6 = NetioAllocateAndReferenceVacantNetBufferList(a1, 0LL, 0LL, 0LL, v36, v37);
+    v6 = (NET_BUFFER_LIST *)NetioAllocateAndReferenceVacantNetBufferList((__int64)a1, 0LL, 0LL, 0LL, v36, v37);
     if ( !v6 )
     {
       v21 = -1073741670;
       v22 = "NetioAllocateAndReferenceVacantNetBufferList";
       goto LABEL_26;
     }
-    v25 = *(unsigned int *)(a1 + 208);
-    *(_QWORD *)(v6 + 144) = 0LL;
-    *(_QWORD *)(v6 + 208) = v25;
+    v25 = (void *)LODWORD(a1->NetBufferListInfo[8]);
+    v6->NetBufferListInfo[0] = 0LL;
+    v6->NetBufferListInfo[8] = v25;
     IsSaTunnelMode = IPSecIsSaTunnelMode((__int64)v40);
     InboundPacketContext = IPSecCreateInboundPacketContext(IsSaTunnelMode, (void **)&v41);
     v7 = v41;
@@ -211,8 +211,8 @@ LABEL_27:
           SpiFromIPsecHeader = (_QWORD *)IPSecInsertPacketToPacketBatchQueue(
                                            (__int64)v40,
                                            Entry,
-                                           (__int64)&IPsecRecvPacketQueueWorker,
-                                           (__int64)&IPsecRecvPacketQueueInlineWorker,
+                                           (__int64)IPsecRecvPacketQueueWorker,
+                                           (__int64)IPsecRecvPacketQueueInlineWorker,
                                            CurrentIrql >= 2u,
                                            0);
           if ( SpiFromIPsecHeader )
@@ -236,9 +236,9 @@ LABEL_28:
     return SpiFromIPsecHeader;
   }
 LABEL_29:
-  if ( v9 && v43 )
+  if ( v9 && FirstNetBuffer )
   {
-    NetioRetreatNetBuffer(v43, v38, 0);
+    NetioRetreatNetBuffer(FirstNetBuffer, v38, 0);
   }
   if ( v7 )
   {
@@ -292,7 +292,7 @@ LABEL_67:
   }
   if ( v6 )
   {
-    NetioDereferenceNetBufferList(v6, 1LL);
+    NetioDereferenceNetBufferList((__int64)v6, 1LL);
   }
   WfpReportErrorIPSec((int)SpiFromIPsecHeader, "IPsecAddRecvPacketToBatchingQueue", 8298LL);
   return SpiFromIPsecHeader;

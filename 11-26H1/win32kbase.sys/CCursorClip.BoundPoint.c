@@ -25,7 +25,7 @@ __int64 __fastcall CCursorClip::BoundPoint(
   __int64 v11; // rcx
   __int64 v12; // r8
   CCursorClip *v13; // rcx
-  POINT v14; // rdx
+  struct tagPOINT v14; // rdx
   __int128 v15; // xmm1
   __int128 v16; // xmm0
   __int128 v17; // xmm1
@@ -145,7 +145,7 @@ __int64 __fastcall CCursorClip::BoundPoint(
       *(_DWORD *)a2 = 2;
     }
   }
-  InputTraceLogging::Mouse::UpdateCursorPos(&v40, (int *)a6, a5, a4, *(_DWORD *)(a1 + 248));
+  InputTraceLogging::Mouse::UpdateCursorPos(&v40, a6, a5, a4, *(_DWORD *)(a1 + 248));
   CPushLock::ReleaseLock((PULONG_PTR)(a1 + 32));
   return a2;
 }

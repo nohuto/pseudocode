@@ -15,12 +15,17 @@ __int64 __fastcall _GetTileBackgroundColorForAppItem(struct IShellItem *a1, unsi
   int v4; // ebx
   struct _tagpropertykey v6; // [rsp+30h] [rbp-28h] BYREF
   LONG v7; // [rsp+68h] [rbp+10h] BYREF
-  __int64 v8; // [rsp+70h] [rbp+18h] BYREF
+  struct IShellItem v8; // [rsp+70h] [rbp+18h] BYREF
 
   *a2 = 0;
-  v8 = 0LL;
+  v8.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v8);
-  v4 = wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(&v8, a1, 8u, (__int64)&PKEY_Tile_Background, 1u);
+  v4 = wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(
+         (__int64 *)&v8,
+         a1,
+         8u,
+         (__int64)&PKEY_Tile_Background,
+         1u);
   if ( v4 >= 0 )
   {
     v7 = 0;
@@ -31,6 +36,6 @@ __int64 __fastcall _GetTileBackgroundColorForAppItem(struct IShellItem *a1, unsi
       *a2 = v7 | 0xFF000000;
     }
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v8);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v8);
   return (unsigned int)v4;
 }

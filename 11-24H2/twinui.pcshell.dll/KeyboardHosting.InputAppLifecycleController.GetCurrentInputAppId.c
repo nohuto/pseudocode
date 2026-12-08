@@ -23,7 +23,7 @@ _RTL_CRITICAL_SECTION *__fastcall KeyboardHosting::InputAppLifecycleController::
 
   v5 = a2;
   wil::EnterCriticalSection(&v5, (_RTL_CRITICAL_SECTION *)(a1 + 448));
-  std::wstring::wstring((__int64)a2, a1 + 416);
+  std::wstring::wstring((__int64)a2, (_RTL_CRITICAL_SECTION *)(a1 + 416));
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v5);
   return a2;
 }

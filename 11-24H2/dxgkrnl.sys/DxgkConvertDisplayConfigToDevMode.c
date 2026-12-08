@@ -63,7 +63,7 @@ __int64 __fastcall DxgkConvertDisplayConfigToDevMode(__int64 a1, struct _devicem
     }
     v7 = *(_DWORD *)(a1 + 112);
     v22.Numerator = 0;
-    v9 = DxgkConvertDisplayConfigCScalingToDdiScaling(v7, (struct _LUID *)(a1 + 16), (int *)&v22);
+    v9 = DxgkConvertDisplayConfigCScalingToDdiScaling(v7, (struct _LUID *)(a1 + 16), &v22);
     if ( v9 >= 0 )
     {
       v14 = (unsigned int)ConvertDisplayConfigToDmmRotation((enum DISPLAYCONFIG_ROTATION)*(_DWORD *)(a1 + 104), v8);

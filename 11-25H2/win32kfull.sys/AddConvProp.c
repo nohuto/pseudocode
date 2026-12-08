@@ -24,21 +24,21 @@ __int64 __fastcall AddConvProp(
   __int64 v15; // rcx
   __int64 v16; // rax
   char *v18; // [rsp+20h] [rbp-10h] BYREF
-  struct tagDDECONV *Prop; // [rsp+28h] [rbp-8h]
+  __int64 Prop; // [rsp+28h] [rbp-8h]
 
   v7 = a2;
   v9 = *(unsigned __int16 *)(W32GetUserSessionState(a1, a2) + 42536);
   v18 = (char *)a4 + 24;
-  Prop = (struct tagDDECONV *)GetProp((__int64)a1, v9, 1u);
+  Prop = GetProp((__int64)a1, v9, 1u);
   HMAssignmentLock((__int64)&v18, 0LL);
-  Prop = a1;
+  Prop = (__int64)a1;
   v18 = (char *)a4 + 40;
   HMAssignmentLock((__int64)&v18, 0LL);
-  Prop = v7;
+  Prop = (__int64)v7;
   v18 = (char *)a4 + 48;
   HMAssignmentLock((__int64)&v18, 0LL);
   v18 = (char *)a4 + 32;
-  Prop = a5;
+  Prop = (__int64)a5;
   HMAssignmentLock((__int64)&v18, 0LL);
   *((_QWORD *)a4 + 8) = 0LL;
   *((_QWORD *)a4 + 7) = 0LL;

@@ -31,9 +31,9 @@
  *     WfpQueryRealNextHopInterface
  */
 
-__int64 __fastcall WfpGetProfileIdFromInterface(int **a1, __int16 a2, __int64 a3, char *a4, __int64 a5)
+__int64 __fastcall WfpGetProfileIdFromInterface(int **a1, __int16 a2, __int64 a3, char *a4, NET_BUFFER_LIST *a5)
 {
-  __int64 v5; // rdx
+  int *v5; // rdx
   unsigned int v6; // r15d
   int v10; // r14d
   unsigned int v11; // ecx
@@ -65,23 +65,23 @@ __int64 __fastcall WfpGetProfileIdFromInterface(int **a1, __int16 a2, __int64 a3
   KIRQL CurrentIrql; // al
   int v38; // r14d
   IN6_ADDR *v39; // rcx
-  int v40; // eax
+  int RealNextHopInterface; // eax
   __int64 v41; // [rsp+30h] [rbp-28h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-20h] BYREF
   unsigned int v43; // [rsp+98h] [rbp+40h] BYREF
   PVOID Context; // [rsp+A8h] [rbp+50h] BYREF
 
   LOWORD(v43) = a2;
-  v5 = (__int64)a1[6];
+  v5 = a1[6];
   v6 = 0;
   Context = 0LL;
-  if ( *(_DWORD *)(v5 + 12) != 131 )
+  if ( v5[3] != 131 )
   {
     if ( a4 || !a5 )
     {
       return *((unsigned int *)a1 + 14);
     }
-    v10 = *(_DWORD *)(a5 + 272);
+    v10 = (int)a5->NetBufferListInfo[16];
     v11 = 0;
     v12 = 0;
     v13 = 0;
@@ -174,7 +174,11 @@ LABEL_22:
         {
           __fastfail(0xEu);
         }
-        IoQueueWorkItem((PIO_WORKITEM)i[10], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, i - 6);
+        IoQueueWorkItem(
+          (PIO_WORKITEM)i[10],
+          (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+          DelayedWorkQueue,
+          i - 6);
       }
       if ( v20 )
       {
@@ -260,7 +264,11 @@ LABEL_43:
         {
           __fastfail(0xEu);
         }
-        IoQueueWorkItem((PIO_WORKITEM)k[10], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, k - 6);
+        IoQueueWorkItem(
+          (PIO_WORKITEM)k[10],
+          (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+          DelayedWorkQueue,
+          k - 6);
       }
       if ( v30 )
       {
@@ -310,7 +318,7 @@ LABEL_52:
     {
       v35 = 0;
     }
-    v36 = *(_DWORD *)(v5 + 16);
+    v36 = v5[4];
     if ( v36 == 14 )
     {
       goto LABEL_70;
@@ -340,8 +348,8 @@ LABEL_78:
       }
     }
     LOBYTE(v43) = 0;
-    v40 = WfpQueryRealNextHopInterface(v36, (__int16 *)v39, v35, (__int64 *)&Context, &v43);
-    if ( v40 == -1073741275 )
+    RealNextHopInterface = WfpQueryRealNextHopInterface(v36, v39, v35, (__int64 *)&Context, (_LOCK_STATE_EX *)&v43);
+    if ( RealNextHopInterface == -1073741275 )
     {
       v38 = -1073741790;
 LABEL_71:
@@ -353,7 +361,7 @@ LABEL_71:
       }
       if ( v38 == -1073741802 || v38 == -1073741267 )
       {
-        IppInspectStartNeighborDiscovery(a4);
+        IppInspectStartNeighborDiscovery((__int64)a4);
       }
       if ( v34 )
       {
@@ -361,7 +369,7 @@ LABEL_71:
       }
       goto LABEL_78;
     }
-    if ( !v40 )
+    if ( !RealNextHopInterface )
     {
       if ( !(_BYTE)v43 )
       {
@@ -378,7 +386,7 @@ LABEL_70:
   }
   if ( a5 )
   {
-    return WfpGetProfileIdFromPacketInbound(a1, v5, a5);
+    return WfpGetProfileIdFromPacketInbound(a1, (__int64)v5, (__int64)a5);
   }
   else
   {

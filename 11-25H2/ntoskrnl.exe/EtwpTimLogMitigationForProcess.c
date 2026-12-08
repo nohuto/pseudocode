@@ -93,7 +93,7 @@ void __fastcall EtwpTimLogMitigationForProcess(int a1, int a2, const EVENT_DESCR
   v43 = v11;
   v45 = 0;
   v44 = v14;
-  EtwpQueryProcessCommandLine(a4, (__int64)P);
+  EtwpQueryProcessCommandLine(a4, (UNICODE_STRING *)P);
   v47 = 2LL;
   v46 = &v21;
   if ( LOWORD(P[0]) )
@@ -143,7 +143,13 @@ void __fastcall EtwpTimLogMitigationForProcess(int a1, int a2, const EVENT_DESCR
     v38 = v19;
     v39[1] = 0;
     v41 = 8LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E091E0, byte_14005559B, 0LL, 0LL, 9, v27);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E091E0,
+      (unsigned __int8 *)byte_14005559B,
+      0LL,
+      0LL,
+      9u,
+      (PEVENT_DATA_DESCRIPTOR)v27);
   }
   if ( v19 )
   {

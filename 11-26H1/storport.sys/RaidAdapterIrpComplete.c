@@ -6,7 +6,7 @@
  *     RaidpIsPerProcessorCompletionsFlushSet
  */
 
-char __fastcall RaidAdapterIrpComplete(__int64 a1, __int64 a2, ULONG a3)
+char __fastcall RaidAdapterIrpComplete(__int64 a1, _IRP *a2, ULONG a3)
 {
   int v3; // eax
   _SLIST_ENTRY *v5; // rdi
@@ -21,7 +21,7 @@ char __fastcall RaidAdapterIrpComplete(__int64 a1, __int64 a2, ULONG a3)
   {
     _InterlockedIncrement((volatile signed __int32 *)(a1 + 5152));
   }
-  v5 = (_SLIST_ENTRY *)((a2 + 135) & 0xFFFFFFFFFFFFFFF0uLL);
+  v5 = (_SLIST_ENTRY *)(((unsigned __int64)&a2->Tail.Overlay.DriverContext[1] + 7) & 0xFFFFFFFFFFFFFFF0uLL);
   if ( KeGetProcessorNumberFromIndex(a3, &ProcNumber) < 0 )
   {
     goto LABEL_11;

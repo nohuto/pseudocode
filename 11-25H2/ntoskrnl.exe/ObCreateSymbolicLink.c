@@ -52,7 +52,7 @@ __int64 __fastcall ObCreateSymbolicLink(_QWORD *a1, int a2, __int64 a3, __int64 
   Object = 0LL;
   IntegrityLevel = ObCreateObjectEx(
                      PreviousMode,
-                     ObpSymbolicLinkObjectType,
+                     (POBJECT_TYPE)ObpSymbolicLinkObjectType,
                      a3,
                      PreviousMode,
                      UserData,

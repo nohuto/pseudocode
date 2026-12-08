@@ -79,7 +79,7 @@ __int64 __fastcall GenerateDropEffectPlaceMode(__int64 a1, int a2, _QWORD *a3)
   v21 = 0LL;
   v10 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          v11,
          (__int64)a3,
          (const unsigned __int16 **)&v23,

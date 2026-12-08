@@ -16,15 +16,15 @@
  *     TxfQueueRmRestartWorkItem
  */
 
-__int64 __fastcall NtfsSetPersistentVolumeState(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsSetPersistentVolumeState(__int64 a1, PIRP a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rax
-  __int64 v6; // rsi
-  __int64 v7; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  PFILE_OBJECT FileObject; // rax
+  _QWORD *FsContext; // rsi
+  _WORD *FsContext2; // rax
   __int64 v8; // rsi
   int v9; // ecx
-  __int64 v10; // rbx
+  _IRP *MasterIrp; // rbx
   unsigned int v11; // ebx
   unsigned int v12; // r8d
   int v14; // r9d
@@ -38,16 +38,16 @@ __int64 __fastcall NtfsSetPersistentVolumeState(__int64 a1, _QWORD *a2)
   unsigned __int16 v22; // r9
   unsigned __int16 v23; // r9
 
-  v4 = a2[23];
-  v5 = *(_QWORD *)(v4 + 48);
-  v6 = *(_QWORD *)(v5 + 24);
-  if ( v6 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( FsContext )
   {
-    v7 = *(_QWORD *)(v5 + 32);
-    v8 = *(_QWORD *)(v6 + 192);
-    if ( v7 )
+    FsContext2 = FileObject->FsContext2;
+    v8 = FsContext[24];
+    if ( FsContext2 )
     {
-      v9 = *(unsigned __int8 *)(v7 + 88);
+      v9 = *((unsigned __int8 *)FsContext2 + 88);
     }
     else
     {
@@ -57,10 +57,10 @@ __int64 __fastcall NtfsSetPersistentVolumeState(__int64 a1, _QWORD *a2)
   else
   {
     v8 = 0LL;
-    v7 = 0LL;
+    FsContext2 = 0LL;
     v9 = 1;
   }
-  v10 = a2[3];
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   if ( v9 != 4 )
   {
     v11 = -1073741811;
@@ -78,9 +78,9 @@ LABEL_11:
     }
     return v11;
   }
-  if ( *(_DWORD *)(v4 + 16) >= 0x10u )
+  if ( CurrentStackLocation->Parameters.Create.Options >= 0x10 )
   {
-    if ( *(_DWORD *)(v10 + 8) != 1 )
+    if ( LODWORD(MasterIrp->MdlAddress) != 1 )
     {
       v11 = -1073741637;
       if ( NtfsStatusDebugFlags )
@@ -95,12 +95,12 @@ LABEL_11:
       }
       return v11;
     }
-    if ( (*(_WORD *)(v7 + 104) & 0x200) == 0 )
+    if ( (FsContext2[52] & 0x200) == 0 )
     {
       if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
         && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
       {
-        v14 = *(unsigned __int16 *)(v7 + 104);
+        v14 = (unsigned __int16)FsContext2[52];
         v15 = *(_QWORD *)(v8 + 248);
         v16 = *(_WORD *)(v15 + 6);
         if ( v16 > 0x40u || (v16 & 1) != 0 )
@@ -131,7 +131,7 @@ LABEL_11:
       }
       return v11;
     }
-    NtfsAcquireExclusiveVcb(a1, v8, 1);
+    NtfsAcquireExclusiveVcb((GUID *)a1, v8, 1);
     v17 = *(_DWORD *)(v8 + 4);
     if ( (v17 & 1) != 0 )
     {
@@ -155,7 +155,7 @@ LABEL_11:
         v18 = 1207364;
         goto LABEL_38;
       }
-      v19 = *(_DWORD *)(v10 + 4);
+      v19 = *(_DWORD *)(&MasterIrp->Size + 1);
       if ( (v19 & 0x51F) == 0 )
       {
         v11 = -1073741811;
@@ -178,7 +178,7 @@ LABEL_11:
           v18 = 1207417;
           goto LABEL_38;
         }
-        if ( (*(_DWORD *)v10 & 1) != 0 )
+        if ( (*(_DWORD *)&MasterIrp->Type & 1) != 0 )
         {
           NtfsSetVolumeInformationFlags(a1, v8, 0x80u, 0x80u, 0, 0LL);
           SetFlagInterlocked((unsigned int *)(v8 + 4), 0x80000000);
@@ -190,9 +190,9 @@ LABEL_11:
           ClearFlagInterlocked((unsigned int *)(v8 + 4), 0x80000000);
         }
       }
-      if ( (*(_DWORD *)(v10 + 4) & 2) != 0 )
+      if ( (*(_DWORD *)(&MasterIrp->Size + 1) & 2) != 0 )
       {
-        if ( (*(_DWORD *)v10 & 2) != 0 )
+        if ( (*(_DWORD *)&MasterIrp->Type & 2) != 0 )
         {
           v20 = 2048;
         }
@@ -202,9 +202,9 @@ LABEL_11:
         }
         NtfsSetVolumeInformationFlags(a1, v8, 0x800u, v20, 0, 0LL);
       }
-      if ( (*(_DWORD *)(v10 + 4) & 0x10) != 0 )
+      if ( (*(_DWORD *)(&MasterIrp->Size + 1) & 0x10) != 0 )
       {
-        if ( (*(_DWORD *)v10 & 0x10) != 0 )
+        if ( (*(_DWORD *)&MasterIrp->Type & 0x10) != 0 )
         {
           NtfsSetVolumeInformationFlags(a1, v8, 0x2000u, 0x2000u, 0, 0LL);
           SetFlagInterlocked((unsigned int *)(v8 + 24), 0x4000u);
@@ -217,10 +217,10 @@ LABEL_11:
           *(_DWORD *)(v8 + 8204) |= *(_DWORD *)(v8 + 8208);
         }
       }
-      if ( _bittest((const signed __int32 *)(v10 + 4), 8u) )
+      if ( _bittest((const signed __int32 *)(&MasterIrp->Size + 1), 8u) )
       {
         v21 = *(_DWORD *)(v8 + 24);
-        if ( _bittest((const signed __int32 *)v10, 8u) )
+        if ( _bittest((const signed __int32 *)&MasterIrp->Type, 8u) )
         {
           if ( (v21 & 0x100000) == 0 )
           {
@@ -246,9 +246,9 @@ LABEL_11:
         }
         NtfsSetVolumeInformationFlags(a1, v8, 0x400u, v22, 0, 0LL);
       }
-      if ( (*(_DWORD *)(v10 + 4) & 0x400) != 0 )
+      if ( (*(_DWORD *)(&MasterIrp->Size + 1) & 0x400) != 0 )
       {
-        if ( (*(_DWORD *)v10 & 0x400) != 0 )
+        if ( (*(_DWORD *)&MasterIrp->Type & 0x400) != 0 )
         {
           v23 = 0x4000;
         }
@@ -258,7 +258,7 @@ LABEL_11:
         }
         NtfsSetVolumeInformationFlags(a1, v8, 0x4000u, v23, 0, 0LL);
       }
-      a2[7] = 0LL;
+      a2->IoStatus.Information = 0LL;
       v11 = 0;
     }
     else

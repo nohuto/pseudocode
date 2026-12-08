@@ -16,9 +16,9 @@ bool __fastcall winrt::impl::invoke<winrt::Windows::Foundation::AsyncOperationCo
   unsigned int v4; // ebx
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v7; // [rsp+38h] [rbp+10h] BYREF
 
-  v7 = a2 + 16;
+  v7.lpVtbl = (struct IUnknownVtbl *)(a2 + 16);
   try
   {
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<bool>::operator()(a1, &v7, a3);

@@ -88,7 +88,7 @@ __int64 __fastcall MiChargeCommit(__int64 a1, unsigned __int64 a2, char a3)
   while ( 2 )
   {
     CurrentPrcb = KeGetCurrentPrcb();
-    if ( (_UNKNOWN *)a1 == &MiSystemPartition )
+    if ( (unsigned __int16 *)a1 == MiSystemPartition )
     {
       _m_prefetchw((const void *)&CurrentPrcb->CachedCommit);
       CachedCommit = CurrentPrcb->CachedCommit;
@@ -122,7 +122,7 @@ __int64 __fastcall MiChargeCommit(__int64 a1, unsigned __int64 a2, char a3)
         || (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) != 0 )
       {
         v10 = 64LL;
-        if ( (_UNKNOWN *)a1 != &MiSystemPartition && *(_QWORD *)(a1 + 17040) >> 6 < 0x40uLL )
+        if ( (unsigned __int16 *)a1 != MiSystemPartition && *(_QWORD *)(a1 + 17040) >> 6 < 0x40uLL )
         {
           v10 = *(_QWORD *)(a1 + 17040) >> 6;
         }
@@ -205,7 +205,7 @@ __int64 __fastcall MiChargeCommit(__int64 a1, unsigned __int64 a2, char a3)
         {
           KeReleaseInStackQueuedSpinLock(&LockHandle);
           ++*(_DWORD *)(a1 + 17900);
-          if ( (_UNKNOWN *)a1 != &MiSystemPartition )
+          if ( (unsigned __int16 *)a1 != MiSystemPartition )
           {
             return 0LL;
           }
@@ -313,7 +313,7 @@ LABEL_67:
             }
           }
         }
-        if ( (_UNKNOWN *)a1 == &MiSystemPartition )
+        if ( (unsigned __int16 *)a1 == MiSystemPartition )
         {
           if ( (v9 & 1) == 0 && v19 >= *(_QWORD *)(a1 + 16416) && v21 == *(_QWORD *)(a1 + 16392) )
           {
@@ -326,7 +326,7 @@ LABEL_67:
             v29 = 256 - v27 + v19;
             if ( v29 > v28 && v10 + v29 > v28 && v10 + v29 <= v21 )
             {
-              MiReplenishLocalCommit(a1, (__int64)CurrentPrcb, v28, 256 - v27);
+              MiReplenishLocalCommit(a1, CurrentPrcb, v28, 256 - v27);
             }
           }
         }

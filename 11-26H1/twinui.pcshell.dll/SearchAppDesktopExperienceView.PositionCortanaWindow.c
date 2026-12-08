@@ -360,7 +360,7 @@ LABEL_21:
     v52 = v18;
     rcSrc2 = *(tagRECT *)SearchAppDesktopExperienceView::ComputeCortanaWindowRect(
                            v30,
-                           (__int64)&v53,
+                           &v53,
                            v45,
                            v23,
                            v19,

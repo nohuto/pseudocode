@@ -28,11 +28,11 @@ __int64 __fastcall TxfFsctl(__int64 a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // r13
   PFILE_OBJECT FileObject; // r15
-  _QWORD *FsContext; // r14
-  __int64 MdlAddress; // rcx
+  PVOID FsContext; // r14
+  PMDL MdlAddress; // rcx
   _BYTE *FsContext2; // r15
   ULONGLONG v9; // r14
-  int v10; // eax
+  int Next_high; // eax
   int v11; // r12d
   unsigned int LowPart; // ebx
   GUID *MasterIrp; // r9
@@ -69,11 +69,11 @@ __int64 __fastcall TxfFsctl(__int64 a1, _IRP *a2)
   FsContext = FileObject->FsContext;
   if ( FsContext )
   {
-    MdlAddress = FsContext[24];
+    MdlAddress = (PMDL)*((_QWORD *)FsContext + 24);
     FsContext2 = FileObject->FsContext2;
-    v9 = FsContext[23];
-    v10 = *(_DWORD *)(MdlAddress + 4);
-    if ( (v10 & 1) == 0 && (!FsContext2 || FsContext2[88] != 4 || (v10 & 2) == 0) )
+    v9 = *((_QWORD *)FsContext + 23);
+    Next_high = HIDWORD(MdlAddress->Next);
+    if ( (Next_high & 1) == 0 && (!FsContext2 || FsContext2[88] != 4 || (Next_high & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, 0xC000026E, 0LL, 0LL, 0LL);
     }
@@ -112,7 +112,7 @@ __int64 __fastcall TxfFsctl(__int64 a1, _IRP *a2)
     }
     else
     {
-      if ( (*(_DWORD *)(MdlAddress + 24) & 0x100000) == 0 )
+      if ( ((__int64)MdlAddress->MappedSystemVa & 0x100000) == 0 )
       {
         goto LABEL_8;
       }
@@ -136,20 +136,20 @@ LABEL_8:
   MasterIrp = (GUID *)a2->AssociatedIrp.MasterIrp;
   if ( !MasterIrp )
   {
-    MdlAddress = (__int64)a2->MdlAddress;
+    MdlAddress = a2->MdlAddress;
     if ( !MdlAddress )
     {
       MasterIrp = 0LL;
       v14 = 0LL;
       goto LABEL_10;
     }
-    if ( (*(_BYTE *)(MdlAddress + 10) & 5) != 0 )
+    if ( (MdlAddress->MdlFlags & 5) != 0 )
     {
-      MasterIrp = *(GUID **)(MdlAddress + 24);
+      MasterIrp = (GUID *)MdlAddress->MappedSystemVa;
     }
     else
     {
-      MasterIrp = (GUID *)MmMapLockedPagesSpecifyCache((PMDL)MdlAddress, 0, MmCached, 0LL, 0, 0x40000010u);
+      MasterIrp = (GUID *)MmMapLockedPagesSpecifyCache(MdlAddress, 0, MmCached, 0LL, 0, 0x40000010u);
     }
     if ( !MasterIrp )
     {
@@ -214,9 +214,9 @@ LABEL_89:
           {
             MetadataInfo = TxfFsctlCreateMiniversion(
                              (_LIST_ENTRY *)a1,
-                             (__int64)CurrentStackLocation->FileObject,
+                             CurrentStackLocation->FileObject,
                              Length,
-                             (__int64)MasterIrp,
+                             MasterIrp,
                              &v40);
             goto LABEL_39;
           }
@@ -280,9 +280,9 @@ LABEL_39:
               {
                 MetadataInfo = TxfFsctlGetTransactedVersion(
                                  a1,
-                                 (__int64)CurrentStackLocation->FileObject,
+                                 CurrentStackLocation->FileObject,
                                  Length,
-                                 (__int64)MasterIrp,
+                                 MasterIrp,
                                  &v40);
                 goto LABEL_39;
               }
@@ -300,7 +300,7 @@ LABEL_39:
               }
               if ( v38 == 4 )
               {
-                MetadataInfo = TxfFsctlListTransactions(MdlAddress, v9, Length, MasterIrp, &v40);
+                MetadataInfo = TxfFsctlListTransactions((__int64)MdlAddress, v9, Length, MasterIrp, &v40);
                 goto LABEL_39;
               }
               goto LABEL_129;
@@ -308,7 +308,7 @@ LABEL_39:
 LABEL_68:
             MetadataInfo = TxfFsctlReadBackupInformation(
                              (_LIST_ENTRY *)a1,
-                             (__int64)CurrentStackLocation->FileObject,
+                             CurrentStackLocation->FileObject,
                              Length,
                              (unsigned __int16 *)MasterIrp,
                              &v40);
@@ -317,7 +317,7 @@ LABEL_68:
 LABEL_98:
           MetadataInfo = TxfFsctlWriteBackupInformation(
                            a1,
-                           (__int64)CurrentStackLocation->FileObject,
+                           CurrentStackLocation->FileObject,
                            Options,
                            (unsigned __int16 *)v14);
           goto LABEL_39;
@@ -333,11 +333,11 @@ LABEL_98:
         v19 = 2687496;
         goto LABEL_26;
       }
-      MdlAddress = *(_QWORD *)(v9 + 320);
-      if ( _InterlockedCompareExchange((volatile signed __int32 *)(MdlAddress + 132), 4, 4) != 2 )
+      MdlAddress = *(PMDL *)(v9 + 320);
+      if ( _InterlockedCompareExchange((volatile signed __int32 *)&MdlAddress[2].StartVa + 1, 4, 4) != 2 )
       {
-        MdlAddress = *(_QWORD *)(v9 + 320);
-        if ( _InterlockedCompareExchange((volatile signed __int32 *)(MdlAddress + 132), 4, 4) != 1 )
+        MdlAddress = *(PMDL *)(v9 + 320);
+        if ( _InterlockedCompareExchange((volatile signed __int32 *)&MdlAddress[2].StartVa + 1, 4, 4) != 1 )
         {
           if ( LowPart != 606604 )
           {
@@ -443,7 +443,7 @@ LABEL_129:
     }
     if ( v11 == 3 )
     {
-      MetadataInfo = TxfFsctlCreateSecondaryRm((_LIST_ENTRY *)a1, (__int64)CurrentStackLocation->FileObject, 0LL);
+      MetadataInfo = TxfFsctlCreateSecondaryRm((_LIST_ENTRY *)a1, CurrentStackLocation->FileObject, 0LL);
       goto LABEL_39;
     }
     v18 = -1073741811;

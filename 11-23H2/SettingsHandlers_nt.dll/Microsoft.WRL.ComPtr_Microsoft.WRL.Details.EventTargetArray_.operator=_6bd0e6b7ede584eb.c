@@ -12,17 +12,19 @@
 
 __int64 *__fastcall Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
         __int64 *a1,
-        volatile int *a2)
+        RTL_SRWLOCK *a2)
 {
   volatile int *v3; // rdx
   __int64 v4; // rcx
   __int64 v5; // r10
-  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  PVOID Ptr; // [rsp+30h] [rbp+8h] BYREF
 
-  if ( *a1 != *(_QWORD *)a2 )
+  if ( (PVOID)*a1 != a2->Ptr )
   {
-    v7 = *(_QWORD *)a2;
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef(&v7, a2);
+    Ptr = a2->Ptr;
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef(
+      (__int64 *)&Ptr,
+      (volatile int *)a2);
     v4 = *a1;
     *a1 = v5;
     if ( v4 )

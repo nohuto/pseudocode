@@ -16,10 +16,12 @@ char __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::def
 
   for ( i = 0LL; i < *(unsigned int *)(a1 + 4); ++i )
   {
-    if ( !Ndis::sortProtocolsByPointer(*(_QWORD *)(a1 + 8) + 8 * i, (__int64)a2) )
+    if ( !Ndis::sortProtocolsByPointer(
+            (wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *)(*(_QWORD *)(a1 + 8) + 8 * i),
+            (wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *)a2) )
     {
       return Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::insertAt(
-               a1,
+               (Ndis::BindStack *)a1,
                i,
                a2);
     }

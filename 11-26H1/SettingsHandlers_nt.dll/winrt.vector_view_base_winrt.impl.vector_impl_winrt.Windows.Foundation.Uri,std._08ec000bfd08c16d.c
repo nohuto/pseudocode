@@ -18,7 +18,7 @@ __int64 __fastcall winrt::vector_view_base<winrt::impl::vector_impl<winrt::Windo
   __int64 v6; // rcx
   unsigned int v8; // edi
   unsigned int v9; // ecx
-  __int64 *v10; // rsi
+  struct MenuItem *v10; // rsi
   __int64 *v11; // rbx
   __int64 *v12; // rbx
   unsigned int v13; // ebp
@@ -45,11 +45,11 @@ __int64 __fastcall winrt::vector_view_base<winrt::impl::vector_impl<winrt::Windo
   {
     v8 = v9;
   }
-  v10 = (__int64 *)(v4 + 8LL * a2);
+  v10 = (struct MenuItem *)(v4 + 8LL * a2);
   if ( v8 )
   {
     v11 = *(__int64 **)a3;
-    winrt::Windows::Foundation::IUnknown::operator=(*(__int64 **)a3, (__int64 *)(v4 + 8LL * a2));
+    winrt::Windows::Foundation::IUnknown::operator=(*(__int64 **)a3, (struct MenuItem *)(v4 + 8LL * a2));
     v12 = v11 + 1;
     v13 = v8 - 1;
     if ( v8 != 1 )

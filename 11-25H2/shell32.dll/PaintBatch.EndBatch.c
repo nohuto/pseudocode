@@ -27,7 +27,7 @@ void __fastcall PaintBatch::EndBatch(unsigned int **this)
   __int64 *v4; // rax
   __int64 v5; // rdx
   __int64 v6; // rcx
-  PaintBatch *v7; // rax
+  unsigned int **v7; // rax
   int v8; // ebx
   volatile signed __int32 *v9; // rdi
   int v10[2]; // [rsp+20h] [rbp-68h] BYREF
@@ -54,7 +54,7 @@ void __fastcall PaintBatch::EndBatch(unsigned int **this)
     if ( this )
     {
       (*((void (__fastcall **)(unsigned int **))*this + 1))(this);
-      v7 = (PaintBatch *)this;
+      v7 = this;
     }
     v8 = Windows::Internal::ComTaskPool::QueueTask__lambda_744280c6ae844e7dec77c0819aa49907___(
            v6,

@@ -38,7 +38,7 @@ LABEL_10:
     ;
   }
   if ( (PCREATE_THREAD_NOTIFY_ROUTINE)v4[1].Count != NotifyRoutine
-    || !ExCompareExchangeCallBack((signed __int64 *)&PspCreateThreadNotifyRoutine.Ptr + i, 0LL, (__int64)v4) )
+    || !ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspCreateThreadNotifyRoutine.Ptr + i, 0LL, (__int64)v4) )
   {
     ExDereferenceCallBackBlock((signed __int64 *)&PspCreateThreadNotifyRoutine.Ptr + i, v5);
     goto LABEL_10;

@@ -22,12 +22,12 @@ ULONG McTemplateU0qxxqx_EventWriteTransfer(__int64 a1, __int64 a2, __int64 a3, .
   __int64 v14; // [rsp+88h] [rbp+27h]
   int v15; // [rsp+C0h] [rbp+5Fh] BYREF
   __int64 v16; // [rsp+C8h] [rbp+67h] BYREF
-  va_list va; // [rsp+C8h] [rbp+67h]
-  __int64 v18; // [rsp+D0h] [rbp+6Fh] BYREF
-  va_list va1; // [rsp+D0h] [rbp+6Fh]
-  __int64 v20; // [rsp+D8h] [rbp+77h] BYREF
-  va_list va2; // [rsp+D8h] [rbp+77h]
+  __int64 v17; // [rsp+D0h] [rbp+6Fh] BYREF
+  __int64 v18; // [rsp+D8h] [rbp+77h] BYREF
   va_list va3; // [rsp+E0h] [rbp+7Fh] BYREF
+  va_list va; // [rsp+C8h] [rbp+67h]
+  va_list va1; // [rsp+D0h] [rbp+6Fh]
+  va_list va2; // [rsp+D8h] [rbp+77h]
 
   va_start(va3, a3);
   va_start(va2, a3);
@@ -35,9 +35,9 @@ ULONG McTemplateU0qxxqx_EventWriteTransfer(__int64 a1, __int64 a2, __int64 a3, .
   va_start(va, a3);
   v16 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v18 = va_arg(va2, _QWORD);
+  v17 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v20 = va_arg(va3, _QWORD);
+  v18 = va_arg(va3, _QWORD);
   v15 = a3;
   v6 = 4LL;
   v5 = &v15;

@@ -14,7 +14,7 @@ __int64 __fastcall wil::GetActivationFactory_Windows::System::ILauncherStatics__
   if ( (_DWORD)result )
   {
     *(_DWORD *)(a2 + 32) &= ~1u;
-    return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(*(__int64 **)(a2 + 48));
+    return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(*(HSTRING_HEADER **)(a2 + 48));
   }
   return result;
 }

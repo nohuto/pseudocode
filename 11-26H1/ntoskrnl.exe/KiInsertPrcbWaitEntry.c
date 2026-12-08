@@ -6,10 +6,10 @@
  *     HvlNotifyLongSpinWait
  */
 
-_QWORD *__fastcall KiInsertPrcbWaitEntry(_QWORD *a1, __int64 a2)
+_QWORD *__fastcall KiInsertPrcbWaitEntry(_QWORD *a1, struct _KPRCB *a2)
 {
   unsigned int v4; // edi
-  _QWORD *v5; // rcx
+  struct _LIST_ENTRY *Blink; // rcx
   __int64 i; // rcx
   __int64 v7; // rdx
   __int64 v8; // r9
@@ -17,7 +17,7 @@ _QWORD *__fastcall KiInsertPrcbWaitEntry(_QWORD *a1, __int64 a2)
 
   v4 = 0;
 LABEL_2:
-  if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 33872), 0LL) )
+  if ( _interlockedbittestandset64((volatile signed __int32 *)&a2->WaitLock, 0LL) )
   {
     while ( 1 )
     {
@@ -44,23 +44,23 @@ LABEL_18:
       }
       _mm_pause();
 LABEL_5:
-      if ( !*(_QWORD *)(a2 + 33872) )
+      if ( !a2->WaitLock )
       {
         goto LABEL_2;
       }
     }
   }
-  v5 = *(_QWORD **)(a2 + 33864);
-  if ( *v5 != a2 + 33856 )
+  Blink = a2->WaitListHead.Blink;
+  if ( Blink->Flink != &a2->WaitListHead )
   {
     __fastfail(3u);
   }
   result = a1 + 27;
-  a1[28] = v5;
-  a1[27] = a2 + 33856;
-  *v5 = a1 + 27;
-  *(_QWORD *)(a2 + 33864) = a1 + 27;
+  a1[28] = Blink;
+  a1[27] = &a2->WaitListHead;
+  Blink->Flink = (struct _LIST_ENTRY *)(a1 + 27);
+  a2->WaitListHead.Blink = (struct _LIST_ENTRY *)(a1 + 27);
   a1[89] = a2;
-  _InterlockedAnd64((volatile signed __int64 *)(a2 + 33872), 0LL);
+  _InterlockedAnd64((volatile signed __int64 *)&a2->WaitLock, 0LL);
   return result;
 }

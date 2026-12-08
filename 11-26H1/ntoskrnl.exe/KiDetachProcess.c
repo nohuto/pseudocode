@@ -21,7 +21,7 @@
  *     KiSetAddressPolicy
  */
 
-__int64 __fastcall KiDetachProcess(__int64 a1, char a2)
+__int64 __fastcall KiDetachProcess(PRKAPC_STATE a1, char a2)
 {
   struct _KTHREAD *CurrentThread; // rbx
   _KPROCESS *Process; // r13
@@ -32,7 +32,7 @@ __int64 __fastcall KiDetachProcess(__int64 a1, char a2)
   $4EE34C66A531187EEFAF0B42B79E8B53 *v9; // rcx
   struct _LIST_ENTRY *Flink; // rdx
   struct _KTHREAD *v11; // r8
-  struct _LIST_ENTRY *v12; // rdx
+  _KAPC_STATE *v12; // rdx
   struct _KPRCB *CurrentPrcb; // rax
   _KPROCESS *v14; // rcx
   __int64 Group; // r15
@@ -131,7 +131,7 @@ LABEL_10:
     {
       break;
     }
-    KiReleaseThreadLockLowerIrql(CurrentThread, 0LL);
+    KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 0);
     KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, &v44);
   }
   if ( !CurrentThread->ApcStateIndex
@@ -143,7 +143,7 @@ LABEL_10:
   }
   CurrentThread->MiscFlags |= 0x800u;
   v9 = &CurrentThread->600;
-  if ( ($4EE34C66A531187EEFAF0B42B79E8B53 *)a1 == &CurrentThread->600 )
+  if ( a1 == (PRKAPC_STATE)&CurrentThread->600 )
   {
     CurrentThread->ApcState.Process = CurrentThread->SavedApcState.Process;
     CurrentThread->ApcState.InProgressFlags = CurrentThread->SavedApcState.InProgressFlags;
@@ -165,32 +165,32 @@ LABEL_10:
       Blink->Flink = (struct _LIST_ENTRY *)v8;
     }
     v11 = (struct _KTHREAD *)CurrentThread->SavedApcState.ApcListHead[1].Flink;
-    v12 = &CurrentThread->ApcState.ApcListHead[1];
+    v12 = (_KAPC_STATE *)&CurrentThread->ApcStateFill[16];
     if ( v11 == (struct _KTHREAD *)&CurrentThread->SavedApcStateFill[16] )
     {
-      CurrentThread->ApcState.ApcListHead[1].Blink = v12;
-      v12->Flink = v12;
+      CurrentThread->ApcState.ApcListHead[1].Blink = (struct _LIST_ENTRY *)v12;
+      v12->ApcListHead[0].Flink = (struct _LIST_ENTRY *)v12;
       CurrentThread->ApcState.UserApcPendingAll = 0;
     }
     else
     {
       v21 = CurrentThread->SavedApcState.ApcListHead[1].Blink;
-      v12->Flink = (struct _LIST_ENTRY *)v11;
+      v12->ApcListHead[0].Flink = (struct _LIST_ENTRY *)v11;
       CurrentThread->ApcState.ApcListHead[1].Blink = v21;
-      v11->Header.WaitListHead.Flink = v12;
-      v21->Flink = v12;
+      v11->Header.WaitListHead.Flink = (struct _LIST_ENTRY *)v12;
+      v21->Flink = (struct _LIST_ENTRY *)v12;
     }
     CurrentThread->SavedApcState.Process = 0LL;
     CurrentThread->ApcStateIndex = 0;
   }
   else
   {
-    CurrentThread->ApcState.Process = *(_KPROCESS **)(a1 + 32);
-    CurrentThread->ApcState.InProgressFlags = *(_BYTE *)(a1 + 40);
-    CurrentThread->ApcState.KernelApcPending = *(_BYTE *)(a1 + 41);
-    CurrentThread->ApcState.UserApcPendingAll = *(_BYTE *)(a1 + 42);
-    v32 = *(struct _LIST_ENTRY **)a1;
-    if ( *(_QWORD *)a1 == a1 )
+    CurrentThread->ApcState.Process = a1->Process;
+    CurrentThread->ApcState.InProgressFlags = a1->InProgressFlags;
+    CurrentThread->ApcState.KernelApcPending = a1->KernelApcPending;
+    CurrentThread->ApcState.UserApcPendingAll = a1->UserApcPendingAll;
+    v32 = a1->ApcListHead[0].Flink;
+    if ( (PRKAPC_STATE)a1->ApcListHead[0].Flink == a1 )
     {
       CurrentThread->ApcState.ApcListHead[0].Blink = (struct _LIST_ENTRY *)v8;
       v8->ApcState.ApcListHead[0].Flink = (struct _LIST_ENTRY *)v8;
@@ -198,15 +198,15 @@ LABEL_10:
     }
     else
     {
-      v34 = *(struct _LIST_ENTRY **)(a1 + 8);
+      v34 = a1->ApcListHead[0].Blink;
       v8->ApcState.ApcListHead[0].Flink = v32;
       CurrentThread->ApcState.ApcListHead[0].Blink = v34;
       v32->Blink = (struct _LIST_ENTRY *)v8;
       v34->Flink = (struct _LIST_ENTRY *)v8;
     }
-    v12 = *(struct _LIST_ENTRY **)(a1 + 16);
+    v12 = (_KAPC_STATE *)a1->ApcListHead[1].Flink;
     v33 = &CurrentThread->ApcState.ApcListHead[1];
-    if ( v12 == (struct _LIST_ENTRY *)(a1 + 16) )
+    if ( v12 == (_KAPC_STATE *)&a1->ApcListHead[1] )
     {
       CurrentThread->ApcState.ApcListHead[1].Blink = v33;
       v33->Flink = v33;
@@ -214,10 +214,10 @@ LABEL_10:
     }
     else
     {
-      v35 = *(struct _LIST_ENTRY **)(a1 + 24);
-      v33->Flink = v12;
+      v35 = a1->ApcListHead[1].Blink;
+      v33->Flink = (struct _LIST_ENTRY *)v12;
       CurrentThread->ApcState.ApcListHead[1].Blink = v35;
-      v12->Blink = v33;
+      v12->ApcListHead[0].Blink = v33;
       v35->Flink = v33;
     }
   }

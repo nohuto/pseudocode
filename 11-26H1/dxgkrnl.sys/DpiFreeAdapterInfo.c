@@ -11,19 +11,19 @@ void __fastcall DpiFreeAdapterInfo(_BYTE *a1)
 {
   if ( *a1 )
   {
-    DxgkFreeUnicodeString((__int64)(a1 + 8));
-    DxgkFreeUnicodeString((__int64)(a1 + 24));
-    DxgkFreeUnicodeString((__int64)(a1 + 48));
-    DxgkFreeUnicodeString((__int64)(a1 + 80));
-    DxgkFreeUnicodeString((__int64)(a1 + 96));
-    DxgkFreeUnicodeString((__int64)(a1 + 64));
-    DxgkFreeUnicodeString((__int64)(a1 + 192));
-    DxgkFreeUnicodeString((__int64)(a1 + 208));
-    DxgkFreeUnicodeString((__int64)(a1 + 128));
-    DxgkFreeUnicodeString((__int64)(a1 + 152));
-    DxgkFreeUnicodeString((__int64)(a1 + 224));
-    DxgkFreeUnicodeString((__int64)(a1 + 240));
-    DxgkFreeUnicodeString((__int64)(a1 + 280));
-    DxgkFreeUnicodeString((__int64)(a1 + 296));
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)(a1 + 8));
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)(a1 + 24));
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)a1 + 3);
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)a1 + 5);
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)a1 + 6);
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)a1 + 4);
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)a1 + 12);
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)a1 + 13);
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)a1 + 8);
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)(a1 + 152));
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)a1 + 14);
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)a1 + 15);
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)(a1 + 280));
+    DxgkFreeUnicodeString((struct _UNICODE_STRING *)(a1 + 296));
   }
 }

@@ -19,8 +19,7 @@ bool __fastcall IsVerbRegistered(struct IQueryAssociations *a1, const unsigned _
   __int64 *v10; // rdi
   __int64 v12; // [rsp+30h] [rbp-38h] BYREF
   __int64 v13; // [rsp+38h] [rbp-30h] BYREF
-  __int64 v14; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v15; // [rsp+48h] [rbp-20h] BYREF
+  struct _GUID v14; // [rsp+40h] [rbp-28h] BYREF
 
   lpVtbl = a1->lpVtbl;
   v3 = 0;
@@ -36,7 +35,9 @@ bool __fastcall IsVerbRegistered(struct IQueryAssociations *a1, const unsigned _
   {
     v8 = v12;
     v9 = *(int (__fastcall **)(__int64, __int64, const unsigned __int16 *, GUID *, __int64 *))(*(_QWORD *)v12 + 64LL);
-    v10 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v13, &v15);
+    v10 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                        (__int64)&v13,
+                        (struct _GUID *)v14.Data4);
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v10);
     v3 = v9(v8, 35651598LL, a2, &GUID_d8f6ad5b_b44f_4bcc_88fd_eb3473db7502, v10) >= 0;
   }

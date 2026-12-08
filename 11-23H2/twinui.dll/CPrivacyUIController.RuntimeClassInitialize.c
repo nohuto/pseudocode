@@ -36,18 +36,14 @@ __int64 __fastcall CPrivacyUIController::RuntimeClassInitialize(
   __int64 v20; // [rsp+50h] [rbp+8h] BYREF
   __int64 v21; // [rsp+68h] [rbp+20h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_l(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0xFu,
-      (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
-      a3 != 0LL);
+    WPP_SF_l(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, a3 != 0LL);
   }
   ThreadpoolTimer = CreateThreadpoolTimer(
-                      lambda_17bc2b55e0aeae284309992fbacd8688_::_lambda_invoker_cdecl_,
+                      (PTP_TIMER_CALLBACK)lambda_17bc2b55e0aeae284309992fbacd8688_::_lambda_invoker_cdecl_,
                       CallbackContext,
                       0LL);
   CallbackContext[11] = (__int64)ThreadpoolTimer;
@@ -127,27 +123,19 @@ __int64 __fastcall CPrivacyUIController::RuntimeClassInitialize(
         }
       }
     }
-    else if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-           && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+           && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x11u,
-        (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
-        Instance);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, Instance);
     }
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v20);
   }
-  else if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-         && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+         && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x10u,
-      (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
-      Error);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, Error);
   }
   return (unsigned int)v7;
 }

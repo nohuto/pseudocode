@@ -128,7 +128,7 @@ LABEL_25:
       }
       result = RtlpFindActivationContextSection_FillOutReturnedData(
                  v9,
-                 (__int64)ReturnedData,
+                 ReturnedData,
                  v14,
                  (__int64)v20,
                  (__int64)v13,

@@ -21,7 +21,7 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::GetPo
   int inited; // eax
   unsigned int v5; // ebx
   void *v7; // rax
-  __int64 v8; // rbx
+  void *Ptr; // rbx
   int v9; // edi
   unsigned __int64 v10; // r9
   __int64 v11; // rdx
@@ -31,7 +31,7 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::GetPo
   int v15; // ebx
   int v16; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v18; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK v18; // [rsp+40h] [rbp+8h] BYREF
   void *v19; // [rsp+48h] [rbp+10h] BYREF
 
   *a2 = 0LL;
@@ -49,27 +49,27 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::GetPo
       return v5;
     }
   }
-  v18 = 0LL;
+  v18.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
-  v18 = 0LL;
+  v18.Ptr = 0LL;
   v7 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v19 = v7;
-  v8 = 0LL;
+  Ptr = 0LL;
   if ( v7 )
   {
-    v8 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v7);
+    Ptr = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v7);
     v19 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v19);
-  if ( v8 )
+  if ( Ptr )
   {
-    v18 = v8;
+    v18.Ptr = Ptr;
     v9 = 0;
   }
   else
   {
     v9 = -2147024882;
-    v8 = v18;
+    Ptr = v18.Ptr;
   }
   if ( v9 >= 0 )
   {
@@ -81,7 +81,7 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::GetPo
       {
         break;
       }
-      appended = SystemSettings::DataModel::AppendStringToVector(*(const WCHAR **)(v13 + 24 * v12), v8);
+      appended = SystemSettings::DataModel::AppendStringToVector(*(const WCHAR **)(v13 + 24 * v12), (__int64)Ptr);
       v15 = appended;
       if ( appended < 0 )
       {
@@ -94,12 +94,12 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::GetPo
         goto LABEL_20;
       }
       v12 = (unsigned int)(v12 + 1);
-      v8 = v18;
+      Ptr = v18.Ptr;
     }
     v16 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-            v8,
+            (__int64)Ptr,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-            a2);
+            (struct IInspectable *)a2);
     v9 = v16;
     if ( v16 >= 0 )
     {

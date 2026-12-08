@@ -31,7 +31,7 @@ __int64 __fastcall CThumbnailVisual::_UpdateAnimatedProperties(CThumbnailVisual 
   CBaseObject *v17; // rcx
   CThumbnailTransition *v18; // rcx
   int *v19; // rax
-  int v21; // [rsp+68h] [rbp+10h] BYREF
+  struct tagPOINT v21; // [rsp+68h] [rbp+10h] BYREF
 
   v2 = *((_QWORD *)this + 44);
   v3 = a2 & 0x30000;

@@ -8,16 +8,16 @@
  *     memset
  */
 
-__int64 __fastcall DpiFdoInitializeDP(__int64 a1)
+__int64 __fastcall DpiFdoInitializeDP(struct _DEVICE_OBJECT *a1)
 {
-  _QWORD *v1; // rsi
+  _QWORD *DeviceExtension; // rsi
   __int64 v2; // rdi
   int MiniportInterface; // eax
   int v5; // [rsp+20h] [rbp-18h]
 
-  v1 = *(_QWORD **)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   LODWORD(v2) = 0;
-  if ( !*((_WORD *)v1 + 2832) )
+  if ( !*((_WORD *)DeviceExtension + 2832) )
   {
     MiniportInterface = DpiQueryMiniportInterface(
                           a1,
@@ -25,17 +25,22 @@ __int64 __fastcall DpiFdoInitializeDP(__int64 a1)
                           72,
                           1,
                           v5,
-                          (__int64)(v1 + 708));
+                          (__int64)(DeviceExtension + 708));
     v2 = MiniportInterface;
     if ( MiniportInterface < 0 )
     {
-      memset(v1 + 708, 0, 0x48uLL);
+      memset(DeviceExtension + 708, 0, 0x48uLL);
       WdLogSingleEntry1(4LL, v2);
       WdLogGlobalForLineNumber = 14036;
     }
-    else if ( *((_WORD *)v1 + 2832) != 72 || !v1[712] || !v1[713] || !v1[714] || !v1[715] || !v1[716] )
+    else if ( *((_WORD *)DeviceExtension + 2832) != 72
+           || !DeviceExtension[712]
+           || !DeviceExtension[713]
+           || !DeviceExtension[714]
+           || !DeviceExtension[715]
+           || !DeviceExtension[716] )
     {
-      DpiFdoCleanupDP(v1);
+      DpiFdoCleanupDP(DeviceExtension);
       LODWORD(v2) = -1073741823;
       WdLogSingleEntry1(2LL, -1073741823LL);
       WdLogGlobalForLineNumber = 14028;

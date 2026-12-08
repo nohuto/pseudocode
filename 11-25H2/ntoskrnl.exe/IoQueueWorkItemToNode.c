@@ -17,7 +17,7 @@ char __fastcall IoQueueWorkItemToNode(__int64 a1, __int64 a2, unsigned int a3, _
   v8 = ExQueueWorkItemExFromIo(v7, a3, a5);
   if ( !v8 )
   {
-    IopQueueWorkItemNotInsertedEpilog(a1);
+    IopQueueWorkItemNotInsertedEpilog((PIO_WORKITEM)a1);
   }
   return v8;
 }

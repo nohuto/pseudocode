@@ -49,11 +49,11 @@ __int64 __fastcall CProcessNode::IsRightFormatSupported(
         v7 < 0) )
   {
 LABEL_15:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_c1831df7ab483f3d860eb31c248acfa4_Traceguids, v7);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_c1831df7ab483f3d860eb31c248acfa4_Traceguids, v7);
     }
     AudDGTraceLoggingErrorHelper("CProcessNode::IsRightFormatSupported", 288, v7);
     return (unsigned int)v7;

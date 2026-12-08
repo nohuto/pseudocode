@@ -21,7 +21,7 @@ void __fastcall KiProcessExpiredTimerList(__int64 a1, _DWORD *a2, __int64 a3, un
   int v7; // r12d
   __int64 v8; // r14
   int v9; // r13d
-  __int64 v10; // rbx
+  unsigned __int64 v10; // rbx
   char v11; // si
   unsigned __int64 v12; // r15
   ULONG_PTR v13; // rsi
@@ -48,10 +48,10 @@ void __fastcall KiProcessExpiredTimerList(__int64 a1, _DWORD *a2, __int64 a3, un
   v23 = a4;
   v24 = a3;
   v6 = *(_QWORD *)(a1 + 8);
-  v7 = BYTE4(PerfGlobalGroupMask) & 0x80;
+  v7 = BYTE4(PerfGlobalGroupMask[0]) & 0x80;
   v8 = 0LL;
   v26 = a2;
-  v9 = DWORD2(PerfGlobalGroupMask) & 0x20000;
+  v9 = DWORD2(PerfGlobalGroupMask[0]) & 0x20000;
   BugCheckParameter2 = 0LL;
   v29 = 0LL;
   v27 = v6;
@@ -86,20 +86,20 @@ void __fastcall KiProcessExpiredTimerList(__int64 a1, _DWORD *a2, __int64 a3, un
           *(_QWORD *)&v30 = 0LL;
         }
       }
-      v12 = KiTimerWaitTest(a1, v10, v4);
+      v12 = KiTimerWaitTest((struct _KPRCB *)a1, (PKTIMER)v10, v4);
       if ( v9 )
       {
         *((_QWORD *)&v29 + 1) = v10;
         BYTE8(v30) = *(_BYTE *)(v10 + 1) >> 2;
         v28[0] = &v29;
         v28[1] = 32LL;
-        EtwTraceKernelEvent((unsigned int)v28, 1, 1073872896, 3921, 1538);
+        EtwTraceKernelEvent((__int64)v28, 1u, 0x40020000u, 3921, 0x602u);
       }
       if ( v12 )
       {
         if ( *(_QWORD *)(a1 + 11656) )
         {
-          KiProcessThreadWaitList(a1, 1LL, 0LL, 2LL);
+          KiProcessThreadWaitList((struct _KPRCB *)a1, 1, 0, 2);
         }
         v13 = *(unsigned int *)(v27 + 484);
         v21 = *(_BYTE *)(v27 + 562);
@@ -144,6 +144,6 @@ void __fastcall KiProcessExpiredTimerList(__int64 a1, _DWORD *a2, __int64 a3, un
   *(_QWORD *)(a1 + 14560) = 0LL;
   if ( *(_QWORD *)(a1 + 11656) )
   {
-    KiProcessThreadWaitList(a1, 1LL, 0LL, 2LL);
+    KiProcessThreadWaitList((struct _KPRCB *)a1, 1, 0, 2);
   }
 }

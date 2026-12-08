@@ -9,7 +9,7 @@
  *     SepFoldAntiTamperRelaxationIfeo
  */
 
-__int64 __fastcall SeConstructAntiTamperPolicy(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4, _QWORD *a5)
+__int64 __fastcall SeConstructAntiTamperPolicy(__int64 a1, _KPROCESS *a2, __int64 a3, __int64 a4, _QWORD *a5)
 {
   __int64 result; // rax
   char v8; // r14
@@ -86,7 +86,7 @@ __int64 __fastcall SeConstructAntiTamperPolicy(__int64 a1, unsigned __int64 a2, 
 
   v78 = a5;
   *a5 = 0LL;
-  if ( a3 | a2 )
+  if ( a3 | (unsigned __int64)a2 )
   {
     v77 = 0LL;
     v8 = 0;
@@ -110,7 +110,7 @@ LABEL_139:
         return 3221225626LL;
       }
     }
-    if ( a2 && (*(_QWORD *)a2 & 3) == 1 )
+    if ( a2 && (*(_QWORD *)&a2->Header.Lock & 3) == 1 )
     {
       *Pool2 |= 1u;
     }
@@ -127,7 +127,7 @@ LABEL_139:
     SepFoldAntiTamperRelaxation(&v75, v76, v8, v10);
     if ( a2 )
     {
-      SepFoldAntiTamperRelaxationIfeo(&v75, v76, (*(_BYTE *)a2 >> 2) & 3, 1);
+      SepFoldAntiTamperRelaxationIfeo(&v75, v76, (a2->Header.Type >> 2) & 3, 1);
       v11 = 0;
     }
     if ( !a3 || (v12 = 1, (*(_DWORD *)(a3 + 8) & 1) == 0) )
@@ -141,7 +141,7 @@ LABEL_139:
       v15 = v13;
     }
     *(_DWORD *)(v14 + 8) = v15 | *(_DWORD *)(v14 + 8) & 0xFFFFFFFE;
-    if ( a2 && (((unsigned __int64)*(unsigned int *)a2 >> 14) & 3) == 1 )
+    if ( a2 && (((unsigned __int64)(unsigned int)a2->Header.Lock >> 14) & 3) == 1 )
     {
       *(_DWORD *)(v14 + 32) |= 1u;
     }
@@ -158,7 +158,7 @@ LABEL_139:
     SepFoldAntiTamperRelaxation(&v75, v76, v8, v16);
     if ( a2 )
     {
-      SepFoldAntiTamperRelaxationIfeo(&v75, v76, HIWORD(*(_DWORD *)a2) & 3, 1);
+      SepFoldAntiTamperRelaxationIfeo(&v75, v76, HIWORD(a2->Header.LockNV) & 3, 1);
       v17 = 0;
     }
     if ( !a3 || (v18 = 1, (*(_DWORD *)(a3 + 12) & 2) == 0) )
@@ -184,7 +184,7 @@ LABEL_139:
     SepFoldAntiTamperRelaxation(&v75, v76, v8, v26);
     if ( a2 )
     {
-      SepFoldAntiTamperRelaxationIfeo(&v75, v76, ((unsigned __int64)*(unsigned int *)a2 >> 18) & 3, 1);
+      SepFoldAntiTamperRelaxationIfeo(&v75, v76, ((unsigned __int64)(unsigned int)a2->Header.Lock >> 18) & 3, 1);
       v27 = 0;
     }
     if ( !a3 || (v28 = 1, (*(_DWORD *)(a3 + 12) & 4) == 0) )
@@ -209,7 +209,7 @@ LABEL_139:
     SepFoldAntiTamperRelaxation(&v75, v76, v8, v34);
     if ( a2 )
     {
-      SepFoldAntiTamperRelaxationIfeo(&v75, v76, ((unsigned __int64)*(unsigned int *)a2 >> 20) & 3, 1);
+      SepFoldAntiTamperRelaxationIfeo(&v75, v76, ((unsigned __int64)(unsigned int)a2->Header.Lock >> 20) & 3, 1);
       v35 = 0;
     }
     if ( !a3 || (v36 = 1, (*(_DWORD *)(a3 + 12) & 8) == 0) )
@@ -234,7 +234,7 @@ LABEL_139:
     SepFoldAntiTamperRelaxation(&v75, v76, v8, v41);
     if ( a2 )
     {
-      SepFoldAntiTamperRelaxationIfeo(&v75, v76, ((unsigned __int64)*(unsigned int *)a2 >> 22) & 3, 1);
+      SepFoldAntiTamperRelaxationIfeo(&v75, v76, ((unsigned __int64)(unsigned int)a2->Header.Lock >> 22) & 3, 1);
       v42 = 0;
     }
     if ( !a3 || (v43 = 1, (*(_DWORD *)(a3 + 12) & 0x10) == 0) )
@@ -248,7 +248,7 @@ LABEL_139:
       v40 = v44;
     }
     *(_DWORD *)(v45 + 32) = v40 | v39 & 0xFFFFFFEF;
-    if ( a2 && ((*(_BYTE *)a2 >> 4) & 3) == 1 )
+    if ( a2 && ((a2->Header.Type >> 4) & 3) == 1 )
     {
       *(_DWORD *)(v45 + 36) |= 1u;
     }
@@ -265,7 +265,7 @@ LABEL_139:
     SepFoldAntiTamperRelaxation(&v75, v76, v8, v46);
     if ( a2 )
     {
-      SepFoldAntiTamperRelaxationIfeo(&v75, v76, (*(_BYTE *)a2 >> 6) & 3, 0);
+      SepFoldAntiTamperRelaxationIfeo(&v75, v76, (a2->Header.Type >> 6) & 3, 0);
       v47 = 0;
     }
     if ( !a3 || (v48 = 1, (*(_DWORD *)(a3 + 16) & 2) == 0) )
@@ -290,7 +290,7 @@ LABEL_139:
     SepFoldAntiTamperRelaxation(&v75, v76, v8, v55);
     if ( a2 )
     {
-      SepFoldAntiTamperRelaxationIfeo(&v75, v76, BYTE1(*(_DWORD *)a2) & 3, 0);
+      SepFoldAntiTamperRelaxationIfeo(&v75, v76, BYTE1(a2->Header.LockNV) & 3, 0);
       v56 = 0;
     }
     if ( !a3 || (v57 = 1, (*(_DWORD *)(a3 + 16) & 4) == 0) )
@@ -331,7 +331,7 @@ LABEL_139:
       v71 = v69;
     }
     *(_DWORD *)(v70 + 40) = v67 & 0xFFFFFFFD | v71;
-    if ( a2 && (((unsigned __int64)*(unsigned int *)a2 >> 10) & 3) == 1 )
+    if ( a2 && (((unsigned __int64)(unsigned int)a2->Header.Lock >> 10) & 3) == 1 )
     {
       *(_DWORD *)(v70 + 52) |= 1u;
     }
@@ -339,7 +339,7 @@ LABEL_139:
     {
       *(_DWORD *)(v70 + 52) |= 1u;
     }
-    if ( a2 && (((unsigned __int64)*(unsigned int *)a2 >> 12) & 3) == 1 )
+    if ( a2 && (((unsigned __int64)(unsigned int)a2->Header.Lock >> 12) & 3) == 1 )
     {
       *(_DWORD *)(v70 + 52) |= 2u;
     }

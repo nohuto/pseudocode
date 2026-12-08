@@ -118,7 +118,7 @@ LABEL_8:
     goto LABEL_8;
   }
 LABEL_12:
-  SafeRelease<IUpdatableItemSet>((__int64 *)ppv);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)ppv);
   ILFree((LPITEMIDLIST)pidl);
   ILFree(v22);
   return (unsigned int)v16;

@@ -21,11 +21,11 @@ __int64 __fastcall MiGetNextAffinityWalker(__int64 a1, _OWORD *a2)
   int *v8; // rdx
   int *v9; // rsi
   unsigned int v10; // r9d
-  __int64 v11; // r14
+  unsigned __int64 Mask; // r14
   int FirstSetRightGroupAffinity; // r13d
   __int64 v13; // r15
   __int64 v14; // r15
-  __int64 v15; // r15
+  unsigned __int64 v15; // r15
   __int64 v16; // r13
   __int64 v17; // rcx
   __int64 v18; // rsi
@@ -58,7 +58,7 @@ __int64 __fastcall MiGetNextAffinityWalker(__int64 a1, _OWORD *a2)
   int v46; // [rsp+28h] [rbp-E0h]
   int v47; // [rsp+2Ch] [rbp-DCh]
   int v48; // [rsp+30h] [rbp-D8h]
-  __int128 v49; // [rsp+38h] [rbp-D0h] BYREF
+  _GROUP_AFFINITY v49; // [rsp+38h] [rbp-D0h] BYREF
   __int64 v50; // [rsp+48h] [rbp-C0h]
   int *v51; // [rsp+50h] [rbp-B8h]
   _OWORD *v52; // [rsp+58h] [rbp-B0h]
@@ -100,9 +100,9 @@ __int64 __fastcall MiGetNextAffinityWalker(__int64 a1, _OWORD *a2)
     {
       while ( 1 )
       {
-        v49 = *(_OWORD *)(*(_QWORD *)(v3 + 8) + 16LL * v10);
-        v11 = v49;
-        if ( (_QWORD)v49 )
+        v49 = *(_GROUP_AFFINITY *)(*(_QWORD *)(v3 + 8) + 16LL * v10);
+        Mask = v49.Mask;
+        if ( v49.Mask )
         {
           break;
         }
@@ -120,17 +120,17 @@ LABEL_27:
       }
       while ( 1 )
       {
-        FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((__int64)&v49);
+        FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity(&v49);
         v13 = KiProcessorBlock[FirstSetRightGroupAffinity];
         if ( *v9 == -1 || *(_DWORD *)(v13 + 34872) == *(_DWORD *)(v3 + 16) )
         {
           break;
         }
-        v11 &= ~*(_QWORD *)(v13 + 200);
-        *(_QWORD *)&v49 = v11;
+        Mask &= ~*(_QWORD *)(v13 + 200);
+        v49.Mask = Mask;
 LABEL_25:
         v8 = v9;
-        if ( !v11 )
+        if ( !Mask )
         {
 LABEL_26:
           v7 = v56[0];
@@ -138,8 +138,8 @@ LABEL_26:
           goto LABEL_27;
         }
       }
-      WORD4(v54) = WORD4(v49);
-      WORD4(v53) = WORD4(v49);
+      WORD4(v54) = v49.Group;
+      WORD4(v53) = v49.Group;
       if ( *(_DWORD *)(v3 + 32) )
       {
         v14 = *(_QWORD *)(v13 + 34912);
@@ -148,13 +148,13 @@ LABEL_26:
       {
         v14 = *(_QWORD *)(v13 + 200);
       }
-      v15 = v11 & v14;
+      v15 = Mask & v14;
       v46 = 0;
       *(_QWORD *)&v53 = v15;
       LODWORD(v16) = FirstSetRightGroupAffinity - 1;
-      v11 &= ~v15;
+      Mask &= ~v15;
       v17 = 0LL;
-      *(_QWORD *)&v49 = v11;
+      v49.Mask = Mask;
       v18 = 0LL;
       v19 = 0;
       v20 = 0;
@@ -194,7 +194,7 @@ LABEL_26:
         v46 = v20;
       }
       v30 = v53;
-      v31 = *(_QWORD *)(v3 + 8LL * WORD4(v49) + 48);
+      v31 = *(_QWORD *)(v3 + 8LL * v49.Group + 48);
       v32 = 4;
       v33 = 4LL;
       if ( v46 )
@@ -224,7 +224,7 @@ LABEL_26:
           *(_QWORD *)&v55[2] = *((_QWORD *)&v53 + 1);
           v18 = ~v31 & v17;
           *(_QWORD *)v55 = v18;
-          LODWORD(v16) = KeFindFirstSetRightGroupAffinity((__int64)v55);
+          LODWORD(v16) = KeFindFirstSetRightGroupAffinity((_GROUP_AFFINITY *)v55);
         }
       }
 LABEL_24:
@@ -233,7 +233,7 @@ LABEL_24:
       v9 = v51;
       v8 = v51;
       v35 = v54;
-      v55[2 * v34 + 4] = WORD4(v49);
+      v55[2 * v34 + 4] = v49.Group;
       v56[2 * v34] = v16;
       v56[2 * v34 + 9] = v32;
       *(_OWORD *)&v56[2 * v34 + 1] = v35;

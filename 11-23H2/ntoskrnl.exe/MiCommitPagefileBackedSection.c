@@ -23,8 +23,8 @@ __int64 __fastcall MiCommitPagefileBackedSection(
 {
   unsigned __int64 v9; // rax
   unsigned __int64 v11; // rsi
-  __int64 v13; // r15
-  __int64 v14; // rdi
+  unsigned __int64 v13; // r15
+  unsigned __int64 v14; // rdi
   __int64 *ProtoPteAddress; // r14
   BOOL v16; // eax
   __int64 *v17; // rbx

@@ -50,7 +50,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_RemoveAppByOrder(
       v9 = CLockScreenApplicationManagerBase::_RemoveAppByAppId(v12, a2, a3, pszName, a6);
       if ( v9 >= 0 )
       {
-        v9 = _AllocString<CTCoAllocPolicy>(v14, v13, pszName, a5);
+        v9 = _AllocString<CTCoAllocPolicy>(v14, v13, pszName, (HSTRING_HEADER *)a5);
         if ( v9 < 0 )
         {
           if ( a6 )

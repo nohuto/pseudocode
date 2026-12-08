@@ -22,11 +22,11 @@ void __fastcall CMergedFolder::~CMergedFolder(CMergedFolder *this)
   *((_QWORD *)this + 7) = &CMergedFolder::`vftable'{for `IObjectWithBackReferences'};
   *((_QWORD *)this + 8) = &CMergedFolder::`vftable'{for `ILocalizableItemParent'};
   *((_QWORD *)this + 9) = &CMergedFolder::`vftable'{for `IAliasedNamespace'};
-  DPA_EnumCallback(*((HDPA *)this + 12), CMergedFolder::_SetOwnerProc, 0LL);
+  DPA_EnumCallback(*((HDPA *)this + 12), (PFNDAENUMCALLBACK)CMergedFolder::_SetOwnerProc, 0LL);
   CMergedFolder::_FreeObjects(this);
-  SafeRelease<IViewSettings>((__int64 *)this + 18);
-  SafeRelease<IViewSettings>((__int64 *)this + 14);
+  SafeRelease<IViewSettings>((IUnknown *)this + 18);
+  SafeRelease<IViewSettings>((IUnknown *)this + 14);
   ILFree(*((LPITEMIDLIST *)this + 11));
-  DPA_DestroyCallback(*((HDPA *)this + 12), CMergedFolder::_DestroyNamespacesProc, 0LL);
+  DPA_DestroyCallback(*((HDPA *)this + 12), (PFNDAENUMCALLBACK)CMergedFolder::_DestroyNamespacesProc, 0LL);
   *((_QWORD *)this + 12) = 0LL;
 }

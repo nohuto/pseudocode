@@ -48,14 +48,14 @@ __int64 __fastcall DpiBrightnessIfSet(_QWORD *a1, unsigned __int8 a2)
     return 3221225659LL;
   }
   KeWaitForSingleObject((PVOID)(v2 + 4408), Executive, 0, 0, 0LL);
-  v8 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+  v8 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
   if ( v8 >= 0 )
   {
     v10 = *(_BYTE *)(v2 + 4401) == 0;
     *(_BYTE *)(v2 + 4403) = v4;
     if ( v10 )
     {
-      v8 = DpiCallDrvSetBrightness((__int64)a1, v4);
+      v8 = DpiCallDrvSetBrightness((struct _DEVICE_OBJECT *)a1, v4);
       if ( v8 >= 0 )
       {
         *(_BYTE *)(v2 + 4400) = v4;
@@ -80,7 +80,7 @@ __int64 __fastcall DpiBrightnessIfSet(_QWORD *a1, unsigned __int8 a2)
     {
       v8 = 0;
     }
-    DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v9);
+    DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v9);
   }
   KeReleaseMutex((PRKMUTEX)(v2 + 4408), 0);
   return (unsigned int)v8;

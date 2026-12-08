@@ -33,13 +33,13 @@ __int64 __fastcall SymCryptCrtGenerateForTwoCoprimes(
   _DWORD *v17; // r14
   __int64 v18; // rax
   char ValueLsbits32; // al
-  __int64 v20; // rcx
+  _KTIMER *v20; // rcx
   char v21; // bl
-  __int64 v22; // rcx
+  _KTIMER *v22; // rcx
   unsigned int v23; // esi
   char *v24; // r9
   void *v25; // r8
-  LONG *p_LockNV; // rdx
+  _KTIMER *v26; // rdx
   __int64 v28; // [rsp+20h] [rbp-88h]
   char *v29; // [rsp+50h] [rbp-58h]
   _KTIMER *v30; // [rsp+58h] [rbp-50h]
@@ -62,20 +62,20 @@ __int64 __fastcall SymCryptCrtGenerateForTwoCoprimes(
   v17 = SymCryptIntCreate((_DWORD *)((char *)a6 + v15), (unsigned int)v15, v14);
   v18 = SymCryptIntFromModulus((__int64)a1);
   ValueLsbits32 = SymCryptIntGetValueLsbits32(v18);
-  v20 = (__int64)a2;
+  v20 = a2;
   v21 = ValueLsbits32 & 1;
   v34 = ValueLsbits32 & 1;
   if ( (ValueLsbits32 & 1) == 0 )
   {
-    v20 = (__int64)a1;
+    v20 = a1;
   }
-  v31 = (_KTIMER *)SymCryptIntFromModulus(v20);
-  v22 = (__int64)a1;
+  v31 = (_KTIMER *)SymCryptIntFromModulus((__int64)v20);
+  v22 = a1;
   if ( !v21 )
   {
-    v22 = (__int64)a2;
+    v22 = a2;
   }
-  v30 = (_KTIMER *)SymCryptIntFromModulus(v22);
+  v30 = (_KTIMER *)SymCryptIntFromModulus((__int64)v22);
   if ( (unsigned int)SymCryptIntIsEqualUint32((__int64)v31, 0) || (SymCryptIntGetValueLsbits32((__int64)v30) & 1) == 0 )
   {
     return 32782;
@@ -90,15 +90,15 @@ __int64 __fastcall SymCryptCrtGenerateForTwoCoprimes(
     {
       SymCryptIntToModElement((__int64)v17, a2, a5, v24, v28);
       v25 = a4;
-      p_LockNV = &a1->Header.LockNV;
+      v26 = a1;
     }
     else
     {
       SymCryptIntToModElement((__int64)v17, a1, a4, v24, v28);
       v25 = a5;
-      p_LockNV = &a2->Header.LockNV;
+      v26 = a2;
     }
-    SymCryptIntToModElement((__int64)v16, p_LockNV, v25, &v29[v15], a7 - 2 * v15);
+    SymCryptIntToModElement((__int64)v16, v26, v25, &v29[v15], a7 - 2 * v15);
   }
   return v23;
 }

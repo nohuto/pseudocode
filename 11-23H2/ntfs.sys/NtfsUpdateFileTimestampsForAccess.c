@@ -9,7 +9,7 @@
  *     NtfsUpdateFileTimestampsFromNonpagedFcb
  */
 
-__int16 __fastcall NtfsUpdateFileTimestampsForAccess(__int64 a1, __int64 a2, __int64 a3)
+__int16 __fastcall NtfsUpdateFileTimestampsForAccess(PFILE_OBJECT a1, __int64 a2, __int64 a3)
 {
   __int16 v4; // si
   __int16 result; // ax
@@ -32,6 +32,6 @@ __int16 __fastcall NtfsUpdateFileTimestampsForAccess(__int64 a1, __int64 a2, __i
   {
     result = NtfsUpdateFileTimestampsFromNonpagedFcb(a2, 0LL);
   }
-  *(_DWORD *)(a1 + 80) |= 0x80000u;
+  a1->Flags |= 0x80000u;
   return result;
 }

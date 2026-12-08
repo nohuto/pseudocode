@@ -49,7 +49,7 @@ __int64 __fastcall NtfsPrepareForCriticalIo(__int64 a1, _IRP *a2, __int64 a3, __
   *(_QWORD *)v28 = 0LL;
   v29 = 0LL;
   Status = 0;
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(a3 + 184), a3, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a3 + 184), a3, 0);
   PoolWithTag = (_IRP *)ExAllocatePoolWithTag((POOL_TYPE)528, 0x108uLL, 'aFtN');
   v32 = PoolWithTag;
   *(_DWORD *)&PoolWithTag->Type = a6;
@@ -90,7 +90,7 @@ LABEL_11:
       CurrentStackLocation[-1].MajorFunction = 14;
       CurrentStackLocation[-1].FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
       v21 = a2->Tail.Overlay.CurrentStackLocation;
-      v21[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+      v21[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
       v21[-1].Context = v11;
       v21[-1].Control = 0;
       v21[-1].Control = 64;

@@ -34,7 +34,7 @@ __int64 __fastcall PopInvokeWin32Callout(int a1, __int64 a2, int a3, unsigned in
   __int64 v13; // rax
   int v14; // r14d
   unsigned int *p_SessionId; // r15
-  int v17; // [rsp+38h] [rbp-49h]
+  unsigned int v17; // [rsp+38h] [rbp-49h]
   int SessionId; // [rsp+3Ch] [rbp-45h] BYREF
   __int64 OutputBuffer; // [rsp+40h] [rbp-41h] BYREF
   _QWORD InputBuffer[18]; // [rsp+48h] [rbp-39h] BYREF
@@ -107,7 +107,7 @@ __int64 __fastcall PopInvokeWin32Callout(int a1, __int64 a2, int a3, unsigned in
         HIDWORD(InputBuffer[2]) = v17;
         InputBuffer[4] = KeGetCurrentThread();
         InputBuffer[10] = InputBuffer;
-        InputBuffer[9] = &PopWin32CalloutWatchdogCallback;
+        InputBuffer[9] = PopWin32CalloutWatchdogCallback;
         ZwPowerInformation(PowerInformationInternal, InputBuffer, 0x60u, 0LL, 0);
       }
       v7 = PsInvokeWin32Callout(a1, a2, v14, p_SessionId);

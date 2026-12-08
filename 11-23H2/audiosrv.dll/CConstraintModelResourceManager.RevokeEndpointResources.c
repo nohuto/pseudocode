@@ -24,10 +24,10 @@ __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResources(
   int v4; // esi
   const wchar_t *v5; // r9
   __int64 v6; // rcx
-  _QWORD *p_Type; // rbx
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rbx
   const struct ResourceHandleInfo *v8; // rax
   __int64 v9; // rcx
-  _QWORD *v11; // [rsp+30h] [rbp-D0h] BYREF
+  _RTL_CRITICAL_SECTION_DEBUG *v11; // [rsp+30h] [rbp-D0h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+38h] [rbp-C8h] BYREF
   char v13; // [rsp+40h] [rbp-C0h]
   _WORD v14[146]; // [rsp+50h] [rbp-B0h] BYREF
@@ -35,33 +35,27 @@ __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResources(
   __int64 v16; // [rsp+528h] [rbp+428h] BYREF
 
   v4 = 0;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v5 = a2;
     if ( !*a2 )
     {
       v5 = L"n/a";
     }
-    WPP_SF_SSd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0xCu,
-      (__int64)WPP_GLOBAL_Control,
-      v5,
-      a2 + 201,
-      *((_DWORD *)a2 + 231));
+    WPP_SF_SSd(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)WPP_GLOBAL_Control, v5, a2 + 201, *((_DWORD *)a2 + 231));
   }
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
     (__int64)&lpCriticalSection,
     this + 3);
-  p_Type = &this[4].DebugInfo->Type;
-  v11 = p_Type;
-  while ( p_Type )
+  DebugInfo = this[4].DebugInfo;
+  v11 = DebugInfo;
+  while ( DebugInfo )
   {
     v8 = (const struct ResourceHandleInfo *)ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(
                                               v6,
-                                              (__int64)p_Type);
+                                              (__int64)DebugInfo);
     ResourceHandleInfo::ResourceHandleInfo((ResourceHandleInfo *)v14, v8);
     if ( ExclusiveEndpointInfo::CompareTo<ResourceHandleInfo>((__int64)a2, v14) )
     {
@@ -69,23 +63,23 @@ __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResources(
       v15 = 1;
       ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::SetAt(
         v9,
-        (__int64)p_Type,
+        (__int64)DebugInfo,
         (__int64)v14);
     }
-    ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetNext(v9, &v11);
+    ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetNext(v9, (_QWORD **)&v11);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v16);
-    p_Type = v11;
+    DebugInfo = v11;
   }
   if ( v13 )
   {
     LeaveCriticalSection(lpCriticalSection);
   }
   CConstraintModelResourceManager::ProcessRevokedResources(this);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids, v4);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids, v4);
   }
   return 0LL;
 }

@@ -47,7 +47,7 @@ __int64 __fastcall EtwpAddLogHeaderToLogFile(__int64 a1, LARGE_INTEGER a2, int a
   char v23; // al
   int v24; // eax
   __int64 v25; // rcx
-  LARGE_INTEGER *v26; // rbx
+  char *v26; // rbx
   LARGE_INTEGER v27; // rax
   int PartitionRegistryInformationUm; // eax
   HANDLE v29; // r14
@@ -275,13 +275,13 @@ LABEL_37:
         v25 = Buffer[6].LowPart;
         if ( (unsigned int)(v25 + 80) <= Buffer->LowPart )
         {
-          v26 = (LARGE_INTEGER *)((char *)Buffer + v25);
-          v26->HighPart = 5242960;
-          v26->LowPart = -1073610750;
-          v26[1].LowPart = v54;
-          v26[1].HighPart = v53;
-          v26[3].LowPart = (__int64)v56 / v60;
-          v26[3].HighPart = *((_QWORD *)&v56 + 1) / (__int64)v60;
+          v26 = (char *)Buffer + v25;
+          *((_DWORD *)v26 + 1) = 5242960;
+          *(_DWORD *)v26 = -1073610750;
+          *((_DWORD *)v26 + 2) = v54;
+          *((_DWORD *)v26 + 3) = v53;
+          *((_DWORD *)v26 + 6) = (__int64)v56 / v60;
+          *((_DWORD *)v26 + 7) = *((_QWORD *)&v56 + 1) / (__int64)v60;
           if ( *(_DWORD *)(a1 + 16) == 2 )
           {
             v27 = *(LARGE_INTEGER *)&SharedUserData.SystemTime.LowPart;
@@ -296,13 +296,13 @@ LABEL_37:
             RtlQueryPerformanceCounter(&PerformanceCounter);
             v27 = PerformanceCounter;
           }
-          v26[2] = v27;
-          v26[4].LowPart = 0;
+          *((LARGE_INTEGER *)v26 + 2) = v27;
+          *((_DWORD *)v26 + 8) = 0;
           PartitionRegistryInformationUm = EtwpQueryPartitionRegistryInformationUm(
-                                             &v26[6],
-                                             &v26[4].HighPart,
-                                             (LARGE_INTEGER *)&v26[5].QuadPart,
-                                             &v26[8]);
+                                             (GUID *)v26 + 3,
+                                             (_DWORD *)v26 + 9,
+                                             (_QWORD *)v26 + 5,
+                                             (GUID *)v26 + 4);
           QuadPart = (char *)ByteOffset.QuadPart;
           if ( !PartitionRegistryInformationUm )
           {

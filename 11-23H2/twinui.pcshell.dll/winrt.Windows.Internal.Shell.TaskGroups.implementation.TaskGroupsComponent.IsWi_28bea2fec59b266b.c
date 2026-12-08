@@ -60,7 +60,7 @@ char __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   LONG top; // eax
   LONG left; // edx
   signed int v37; // eax
-  __int64 v38; // [rsp+20h] [rbp-D8h] BYREF
+  struct IObjectArray *v38; // [rsp+20h] [rbp-D8h] BYREF
   ApplicationViewHelpers *v39; // [rsp+28h] [rbp-D0h] BYREF
   int v40; // [rsp+30h] [rbp-C8h] BYREF
   unsigned int v41; // [rsp+34h] [rbp-C4h] BYREF
@@ -141,13 +141,13 @@ char __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
       v18 = *(__int64 **)(a1 + 160);
       v19 = *v18;
       v38 = 0LL;
-      v20 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v19 + 56))(v18, &v38);
+      v20 = (*(__int64 (__fastcall **)(__int64 *, struct IObjectArray **))(v19 + 56))(v18, &v38);
       if ( v20 < 0 )
       {
         winrt::throw_hresult(v20);
       }
       details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
-        (__int64)&v52,
+        &v52,
         v38);
       details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::Iterator(
         (__int64)&pv,
@@ -186,7 +186,7 @@ char __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
       Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(v51);
       Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(v45);
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v52.left);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v38);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v38);
       if ( !v15 )
       {
 LABEL_60:
@@ -217,12 +217,12 @@ LABEL_60:
     v28 = *(__int64 **)(a1 + 136);
     v29 = *v28;
     v38 = 0LL;
-    if ( (*(int (__fastcall **)(__int64 *, __int64, __int64 *))(v29 + 48))(v28, v27, &v38) >= 0 )
+    if ( (*(int (__fastcall **)(__int64 *, __int64, struct IObjectArray **))(v29 + 48))(v28, v27, &v38) >= 0 )
     {
       if ( !v23 )
       {
         *(_QWORD *)&v43 = 0LL;
-        v30 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v38 + 80LL))(v38, &v43);
+        v30 = ((__int64 (__fastcall *)(struct IObjectArray *, __int128 *))v38->lpVtbl[2].QueryInterface)(v38, &v43);
         if ( v30 < 0 )
         {
           winrt::throw_hresult(v30);
@@ -236,7 +236,7 @@ LABEL_60:
         if ( v48 != v40 )
         {
           wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v43);
-          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v38);
+          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v38);
           if ( !pv )
           {
             goto LABEL_60;
@@ -272,7 +272,7 @@ LABEL_59:
       }
       else
       {
-        v32 = (*(__int64 (__fastcall **)(__int64, struct tagRECT *))(*(_QWORD *)v38 + 128LL))(v38, &v52);
+        v32 = ((__int64 (__fastcall *)(struct IObjectArray *, struct tagRECT *))v38->lpVtbl[3].AddRef)(v38, &v52);
         if ( v32 < 0 )
         {
           winrt::throw_hresult(v32);
@@ -285,7 +285,7 @@ LABEL_48:
       }
       if ( left < right && top < bottom && Geometry::CRect::Intersects((Geometry::CRect *)&v53, &v52) )
       {
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v38);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v38);
         if ( !pv )
         {
           goto LABEL_60;
@@ -295,14 +295,17 @@ LABEL_48:
       if ( v14 )
       {
         v41 = 0;
-        v37 = (*(__int64 (__fastcall **)(__int64, __int64, unsigned int *))(*(_QWORD *)v15 + 24LL))(v15, v38, &v41);
+        v37 = (*(__int64 (__fastcall **)(__int64, struct IObjectArray *, unsigned int *))(*(_QWORD *)v15 + 24LL))(
+                v15,
+                v38,
+                &v41);
         if ( v37 < 0 )
         {
           winrt::throw_hresult(v37);
         }
         if ( !v41 )
         {
-          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v38);
+          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v38);
           if ( !pv )
           {
             goto LABEL_60;
@@ -311,7 +314,7 @@ LABEL_48:
         }
       }
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v38);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v38);
     v24 = pv;
 LABEL_62:
     v25 += 4;

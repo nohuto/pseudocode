@@ -14,7 +14,7 @@ NTSTATUS __fastcall DxgkEngNotifyDisplayChange(__int64 a1)
 
   if ( (_BYTE)a1 )
   {
-    v1 = *(_QWORD *)(*(_QWORD *)(SGDGetSessionState(a1) + 24) + 1928LL);
+    v1 = *(_QWORD *)(*(_QWORD *)(SGDGetSessionState() + 24) + 1928LL);
     if ( v1 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(v1 + 1573520));

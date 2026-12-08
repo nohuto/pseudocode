@@ -18,7 +18,7 @@ _EX_RUNDOWN_REF *__fastcall ExpWnfEnumerateScopeInstances(__int64 a1, _EX_RUNDOW
 {
   __int64 v4; // rbx
   _EX_RUNDOWN_REF *v6; // rbp
-  __int64 v7; // rax
+  _EJOB *v7; // rax
   _QWORD *CurrentServerSiloGlobals; // rax
   __int64 v9; // rdx
   signed __int64 *v10; // rdi
@@ -34,7 +34,7 @@ _EX_RUNDOWN_REF *__fastcall ExpWnfEnumerateScopeInstances(__int64 a1, _EX_RUNDOW
   }
   else
   {
-    v7 = PdcCreateWatchdogAroundClientCall(a1, a2, a3, a4);
+    v7 = (_EJOB *)PdcCreateWatchdogAroundClientCall(a1, a2, a3, a4);
     CurrentServerSiloGlobals = PsGetServerSiloGlobals(v7);
   }
   v9 = CurrentServerSiloGlobals[110];

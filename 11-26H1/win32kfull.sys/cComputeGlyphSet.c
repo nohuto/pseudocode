@@ -6,39 +6,39 @@
  *     <none>
  */
 
-__int64 __fastcall cComputeGlyphSet(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4, _DWORD *a5)
+__int64 __fastcall cComputeGlyphSet(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4, FD_GLYPHSET *a5)
 {
-  _DWORD *v5; // r10
-  _DWORD *v6; // rsi
+  HGLYPH *p_wcLow; // r10
+  HGLYPH *v6; // rsi
   __int64 v11; // rsi
-  int v12; // eax
+  FLONG v12; // eax
   unsigned int v13; // edi
   unsigned int v14; // r9d
   __int64 v15; // r8
   unsigned __int16 *v16; // rdx
   __int64 v18; // r15
   __int64 v19; // rdi
-  unsigned __int16 v20; // dx
-  _DWORD *v21; // rdx
+  USHORT v20; // dx
+  HGLYPH *v21; // rdx
   unsigned __int8 *v22; // rcx
-  int v23; // eax
+  HGLYPH v23; // eax
 
-  v5 = 0LL;
+  p_wcLow = 0LL;
   v6 = 0LL;
   if ( a5 )
   {
-    a5[2] = 0;
-    a5[3] = a4;
-    v11 = a3 + 4 + 4 * a4;
+    a5->cGlyphsSupported = 0;
+    a5->cRuns = a4;
+    v11 = 4 * (a3 + 4 + 4 * a4);
     v12 = 2;
-    *a5 = v11 * 4;
-    v6 = &a5[v11];
+    a5->cjThis = v11;
+    v6 = (ULONG *)((char *)&a5->cjThis + v11);
     if ( a3 == 256 )
     {
       v12 = 4;
     }
-    v5 = &a5[4 * a4 + 4];
-    a5[1] = v12;
+    p_wcLow = (HGLYPH *)&a5->awcrun[a4].wcLow;
+    a5->flAccel = v12;
   }
   v13 = 0;
   v14 = 0;
@@ -66,21 +66,21 @@ __int64 __fastcall cComputeGlyphSet(__int64 a1, __int64 a2, unsigned int a3, uns
         if ( v14 < a4 )
         {
           v18 = v13;
-          v19 = 2LL * v14;
-          LOWORD(a5[2 * v19 + 4]) = *(_WORD *)(a1 + 2 * v18);
+          v19 = v14;
+          a5->awcrun[v19].wcLow = *(_WORD *)(a1 + 2 * v18);
           v20 = *(_WORD *)(a1 + 2LL * (unsigned int)(v15 - 1)) - *(_WORD *)(a1 + 2 * v18) + 1;
-          *(_QWORD *)&a5[2 * v19 + 6] = v5;
-          HIWORD(a5[2 * v19 + 4]) = v20;
-          v21 = &v5[v20];
+          a5->awcrun[v19].phg = p_wcLow;
+          a5->awcrun[v19].cGlyphs = v20;
+          v21 = &p_wcLow[v20];
           if ( v21 <= v6 )
           {
             v22 = (unsigned __int8 *)(v18 + a2);
-            while ( v5 < v21 )
+            while ( p_wcLow < v21 )
             {
               v23 = *v22++;
-              *v5++ = v23;
+              *p_wcLow++ = v23;
             }
-            a5[2] += HIWORD(a5[4 * v14 + 4]);
+            a5->cGlyphsSupported += a5->awcrun[v14].cGlyphs;
           }
         }
       }

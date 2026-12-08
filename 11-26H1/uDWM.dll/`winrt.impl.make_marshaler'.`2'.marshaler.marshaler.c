@@ -11,20 +11,20 @@
 
 __int64 *__fastcall `winrt::impl::make_marshaler'::`2'::marshaler::marshaler(__int64 *a1, __int64 a2)
 {
-  __int64 *v2; // rdi
+  struct IUnknown *v2; // rdi
 
-  v2 = a1 + 1;
+  v2 = (struct IUnknown *)(a1 + 1);
   *a1 = (__int64)`winrt::impl::make_marshaler'::`2'::marshaler::`vftable';
   a1[1] = 0LL;
   `winrt::impl::make_marshaler'::`2'::marshaler::get_marshaler(a1 + 2);
   winrt::impl::atomic_ref_count::atomic_ref_count((winrt::impl::atomic_ref_count *)(a1 + 3));
-  if ( *v2 != a2 )
+  if ( v2->lpVtbl != (IUnknownVtbl *)a2 )
   {
-    if ( *v2 )
+    if ( v2->lpVtbl )
     {
       winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(v2);
     }
-    *v2 = a2;
+    v2->lpVtbl = (IUnknownVtbl *)a2;
     if ( a2 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);

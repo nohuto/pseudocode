@@ -33,7 +33,7 @@ __int64 __fastcall Microsoft::WRL::Details::CreateClassFactory<AvailableNetworks
     *(_DWORD *)(v15[0] + 20) = *a1;
     v12 = Microsoft::WRL::Details::RuntimeClassBaseT<6>::AsIID<Microsoft::WRL::ClassFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>>(
             v11,
-            a3,
+            (GUID *)a3,
             a4);
     v14 = v12;
     if ( (*(_BYTE *)a1 & 1) != 0 )

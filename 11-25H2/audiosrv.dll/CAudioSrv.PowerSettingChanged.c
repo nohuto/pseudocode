@@ -37,15 +37,11 @@ __int64 __fastcall CAudioSrv::PowerSettingChanged(CAudioSrv *this, UUID *Uuid1)
   {
     v7 = *(_DWORD *)&Uuid1[1].Data2;
     v8 = -1;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Fu,
-        (__int64)&WPP_8d79ed55255931a4755bb1ea7e19e384_Traceguids,
-        v7);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)&WPP_8d79ed55255931a4755bb1ea7e19e384_Traceguids, v7);
     }
     if ( v7 )
     {
@@ -66,12 +62,12 @@ __int64 __fastcall CAudioSrv::PowerSettingChanged(CAudioSrv *this, UUID *Uuid1)
   }
   else if ( Uuid1[1].Data1 == 4 && UuidEqual(Uuid1, &GUID_SYSTEM_AWAYMODE, &Status) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x20u,
         (__int64)&WPP_8d79ed55255931a4755bb1ea7e19e384_Traceguids,
         *(_DWORD *)&Uuid1[1].Data2);

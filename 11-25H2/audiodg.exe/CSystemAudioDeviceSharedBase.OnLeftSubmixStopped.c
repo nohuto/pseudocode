@@ -34,15 +34,11 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixStopped(
           (CSystemAudioDeviceSharedBase *)((char *)this - 160),
           a2) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Bu,
-        (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids,
-        a2);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x1Bu, (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids, a2);
     }
     goto LABEL_8;
   }
@@ -50,11 +46,11 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixStopped(
   v4 = 1;
   v5 = *((_DWORD *)this + 11) - 1;
   *((_DWORD *)this + 11) = v5;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids, v5);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids, v5);
   }
   if ( *((_DWORD *)this + 11) )
   {
@@ -64,12 +60,13 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixStopped(
   v11 = v10;
   EtwEventActivityIdControl(4u, &v11);
   v6 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 3) + 88LL))(*((_QWORD *)this + 3));
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0 )
   {
     v9 = ((v6 >> 31) & 0xFFFFFFFE) + 4;
-    if ( *((unsigned __int8 *)WPP_GLOBAL_Control + 25) >= (int)v9 )
+    if ( WPP_GLOBAL_Control->Level >= (int)v9 )
     {
-      WPP_SF_DDD(*((_QWORD *)WPP_GLOBAL_Control + 2), v9, v8, *((_DWORD *)this + 8), 1, v6, v10);
+      WPP_SF_DDD(WPP_GLOBAL_Control->Logger, v9, v8, *((_DWORD *)this + 8), 1, v6, v10);
     }
   }
   if ( v6 < 0 )

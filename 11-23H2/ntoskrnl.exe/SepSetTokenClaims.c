@@ -20,7 +20,7 @@ __int64 __fastcall SepSetTokenClaims(__int64 a1, __int64 a2, __int64 a3, unsigne
   PVOID v9; // rbx
   struct _KTHREAD *CurrentThread; // rax
   __int64 v11; // rcx
-  __int64 v12; // rsi
+  _EX_RUNDOWN_REF *v12; // rsi
   PVOID P[3]; // [rsp+30h] [rbp-18h] BYREF
 
   P[0] = 0LL;
@@ -46,12 +46,12 @@ __int64 __fastcall SepSetTokenClaims(__int64 a1, __int64 a2, __int64 a3, unsigne
         v6 = 1;
         *(PVOID *)(v11 + 112) = P[0];
       }
-      v12 = *(_QWORD *)(a1 + 216);
-      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v12 + 104), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      v12 = *(_EX_RUNDOWN_REF **)(a1 + 216);
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v12[13], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v12 + 104));
+        ExfTryToWakePushLock(v12 + 13);
       }
-      KeAbPostRelease(v12 + 104);
+      KeAbPostRelease((ULONG_PTR)&v12[13]);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
       v9 = P[0];
       if ( v6 )

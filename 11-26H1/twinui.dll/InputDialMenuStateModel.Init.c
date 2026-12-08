@@ -22,8 +22,9 @@ __int64 __fastcall InputDialMenuStateModel::Init(InputDialMenuStateModel *this)
   __int64 v4; // rdx
   _QWORD *v5; // r9
   int v6; // eax
-  _QWORD v8[2]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v9[3]; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v7; // rcx
+  __int64 v9[2]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v10[3]; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   InputDial::InputDialTraceProvider::Info(
@@ -31,8 +32,8 @@ __int64 __fastcall InputDialMenuStateModel::Init(InputDialMenuStateModel *this)
     "na",
     49,
     "Init");
-  std::make_shared<InputGlobalToolHandler,>(v9);
-  if ( std::operator==<InputGlobalToolHandler>(v9) )
+  std::make_shared<InputGlobalToolHandler,>(v10);
+  if ( std::operator==<InputGlobalToolHandler>(v10) )
   {
     v2 = -2147024882;
     v3 = 2147942414LL;
@@ -40,16 +41,16 @@ __int64 __fastcall InputDialMenuStateModel::Init(InputDialMenuStateModel *this)
   }
   else
   {
-    std::shared_ptr<ViewInfoAuto>::swap((__int64 *)this + 49, v9);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v8);
+    std::shared_ptr<ViewInfoAuto>::swap((__int64 *)this + 49, v10);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v9);
     std::_Ptr_base<SplashScreen::CSplashScreenConfiguration>::_Copy_construct_from<SplashScreen::CSplashScreenConfiguration>(
-      v8,
+      v9,
       v5);
-    v6 = AppCustomizedMenuMap::Initialize((__int64)this + 24, v8);
+    v6 = AppCustomizedMenuMap::Initialize((__int64)this + 24, v9);
     v2 = v6;
     if ( v6 >= 0 )
     {
-      *((_DWORD *)this + 338) = SHTaskPoolGetUniqueContext();
+      *((_DWORD *)this + 338) = SHTaskPoolGetUniqueContext(v7);
       v2 = 0;
       goto LABEL_7;
     }
@@ -62,6 +63,6 @@ __int64 __fastcall InputDialMenuStateModel::Init(InputDialMenuStateModel *this)
     (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
     (const char *)v3);
 LABEL_7:
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v9);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v10);
   return v2;
 }

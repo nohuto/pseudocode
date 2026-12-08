@@ -28,14 +28,14 @@ __int64 __fastcall SearchBoxOnTaskbarSearchAppPositioner::GetTaskbarSearchBoxRec
   struct MonitorInfo *v14; // [rsp+20h] [rbp-79h]
   struct tagRECT v15; // [rsp+40h] [rbp-59h] BYREF
   _BYTE v16[16]; // [rsp+50h] [rbp-49h] BYREF
-  __m128i v17[3]; // [rsp+60h] [rbp-39h] BYREF
+  RECT v17[3]; // [rsp+60h] [rbp-39h] BYREF
   int v18; // [rsp+98h] [rbp-1h]
   int v19; // [rsp+B0h] [rbp+17h]
 
-  (*(void (__fastcall **)(_QWORD, __m128i *))(**(_QWORD **)(a1 + 8) + 8LL))(*(_QWORD *)(a1 + 8), v17);
+  (*(void (__fastcall **)(_QWORD, RECT *))(**(_QWORD **)(a1 + 8) + 8LL))(*(_QWORD *)(a1 + 8), v17);
   v4 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 8) + 16LL))(*(_QWORD *)(a1 + 8));
   v5 = v19 == 2;
-  SearchBoxOnTaskbarSearchAppPositioner::GetSearchPaneWidthAndHeight(v6, &v15.left, v17, v19 == 2);
+  SearchBoxOnTaskbarSearchAppPositioner::GetSearchPaneWidthAndHeight(v6, &v15.left, (__m128i *)v17, v19 == 2);
   top = v15.top;
   left = v15.left;
   LODWORD(v13) = v15.left;
@@ -58,7 +58,7 @@ __int64 __fastcall SearchBoxOnTaskbarSearchAppPositioner::GetTaskbarSearchBoxRec
              v5);
     if ( anonymous_namespace_::IsAppRectCrossScreenRectOnSide(&v15, v17) )
     {
-      LODWORD(v14) = v17[0].m128i_i32[2] - v17[0].m128i_i32[0];
+      LODWORD(v14) = v17[0].right - v17[0].left;
       v15 = *SearchBoxOnTaskbarSearchAppPositioner::GetAppRectForSearchBoxOnTaskbar(
                v10,
                &v15,

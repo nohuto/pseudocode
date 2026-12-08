@@ -10,7 +10,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall BindCtx_AddObjectParam_3(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall BindCtx_AddObjectParam_3(LPBC a1, __int64 a2, __int64 a3)
 {
   CDummyUnknown *v3; // rbx
   unsigned int v6; // edi
@@ -21,7 +21,7 @@ __int64 __fastcall BindCtx_AddObjectParam_3(__int64 a1, __int64 a2, __int64 a3)
     || (v8 = (CDummyUnknown *)operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow)) != 0LL
     && (v3 = CDummyUnknown::CDummyUnknown(v8)) != 0LL )
   {
-    v6 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)a1 + 72LL))(a1, a2);
+    v6 = ((__int64 (__fastcall *)(LPBC, __int64))a1->lpVtbl->RegisterObjectParam)(a1, a2);
     if ( v3 )
     {
       if ( (int)--*((_DWORD *)v3 + 6) <= 0 )

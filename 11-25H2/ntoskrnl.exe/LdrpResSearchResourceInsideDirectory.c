@@ -13,7 +13,7 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
         __int64 a2,
         unsigned __int64 a3,
         unsigned __int64 a4,
-        __int64 a5,
+        PIMAGE_NT_HEADERS a5,
         __int16 a6,
         wchar_t **a7,
         int a8,
@@ -23,7 +23,7 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
         int a12,
         _WORD *a13)
 {
-  __int64 v14; // r10
+  unsigned __int64 v14; // r10
   unsigned int v16; // edx
   wchar_t **v17; // r11
   int v18; // r8d
@@ -69,14 +69,14 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   int v58; // edx
   int v59; // r8d
   int v60; // r8d
-  __int16 v61; // ax
-  unsigned int v62; // eax
+  unsigned __int16 Magic; // ax
+  unsigned int VirtualAddress; // eax
   __int64 v63; // rax
-  __int64 v64; // r8
+  _IMAGE_NT_HEADERS64 *v64; // r8
   __int64 v65; // r9
   unsigned __int64 v66; // r15
   __int64 v67; // rax
-  __int64 v68; // r8
+  _IMAGE_NT_HEADERS64 *v68; // r8
   __int64 v69; // r9
   __int64 v70; // r14
   __int64 v71; // rax
@@ -104,7 +104,7 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   wchar_t *Str1; // [rsp+88h] [rbp-A0h]
   unsigned int *v94; // [rsp+90h] [rbp-98h]
   __int64 v95; // [rsp+98h] [rbp-90h]
-  __int16 v96; // [rsp+A0h] [rbp-88h]
+  signed __int16 v96; // [rsp+A0h] [rbp-88h]
   unsigned __int64 v97; // [rsp+A8h] [rbp-80h]
   unsigned int *v98; // [rsp+B0h] [rbp-78h]
   unsigned int *v99; // [rsp+B8h] [rbp-70h]
@@ -298,30 +298,30 @@ LABEL_74:
       }
       if ( (a1 & 1) != 0 )
       {
-        v61 = *(_WORD *)(a5 + 24);
-        if ( v61 == 267 )
+        Magic = a5->OptionalHeader.Magic;
+        if ( Magic == 267 )
         {
-          v62 = *(_DWORD *)(a5 + 136);
+          VirtualAddress = a5->OptionalHeader.DataDirectory[0].VirtualAddress;
         }
-        else if ( v61 == 523 )
+        else if ( Magic == 523 )
         {
-          v62 = *(_DWORD *)(a5 + 152);
+          VirtualAddress = a5->OptionalHeader.DataDirectory[2].VirtualAddress;
         }
         else
         {
-          v62 = 0;
+          VirtualAddress = 0;
         }
-        if ( !v62 )
+        if ( !VirtualAddress )
         {
           v86 = 0LL;
           return (unsigned int)-1073741687;
         }
-        if ( v20 && (v62 + v50 < v50 || v62 + v50 < a4) )
+        if ( v20 && (VirtualAddress + v50 < v50 || VirtualAddress + v50 < a4) )
         {
           return (unsigned int)-1073741701;
         }
-        v51 = v62 + v50 - a4;
-        v63 = LdrpSectionTableFromVirtualAddress(v50, v14, a5, v49, v62, v104);
+        v51 = VirtualAddress + v50 - a4;
+        v63 = LdrpSectionTableFromVirtualAddress(v50, v14, a5, v49, VirtualAddress, v104);
         if ( !v63 )
         {
           goto LABEL_122;

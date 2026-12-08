@@ -17,27 +17,27 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStMapPhysicalRegion(
   __int64 v6; // rdi
   __int64 v7; // rbp
   __int64 v8; // rax
-  unsigned __int64 v9; // rdx
-  __int64 v10; // rcx
+  struct _MDL *v9; // rdx
+  __int64 MappedSystemVa; // rcx
 
   v5 = *(_QWORD *)(a1 + 6216);
   v6 = a2;
   v7 = a3;
   v8 = *(_QWORD *)(v5 + 8LL * a2);
-  v9 = v8 & 0xFFFFFFFFFFFFFFF8uLL;
+  v9 = (struct _MDL *)(v8 & 0xFFFFFFFFFFFFFFF8uLL);
   if ( (v8 & 3) != 0 )
   {
-    v10 = *(_QWORD *)(v9 + 24);
+    MappedSystemVa = (__int64)v9->MappedSystemVa;
   }
   else
   {
-    v10 = SmFpAllocate((LONG *)(a1 + 6608), 5, KeGetCurrentThread(), v9, a5 & 1);
-    if ( !v10 )
+    MappedSystemVa = SmFpAllocate((LONG *)(a1 + 6608), 5, KeGetCurrentThread(), v9, a5 & 1);
+    if ( !MappedSystemVa )
     {
-      return v10;
+      return MappedSystemVa;
     }
   }
   *(_QWORD *)(v5 + 8 * v6) |= ((a5 & 0x10) != 0) + 1LL;
-  v10 += v7;
-  return v10;
+  MappedSystemVa += v7;
+  return MappedSystemVa;
 }

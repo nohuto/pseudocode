@@ -19,7 +19,7 @@ void __fastcall lambda_a8ccc12249bcdc8d73e021d68a288587_::operator()(RTL_SRWLOCK
 {
   int v4; // ebx
   RTL_SRWLOCK *v5; // rsi
-  __int64 v6; // rbp
+  struct IWICBitmapSource *v6; // rbp
   _EVENT_DATA_DESCRIPTOR v7; // [rsp+30h] [rbp-28h] BYREF
 
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 0x100000) != 0 )
@@ -35,7 +35,7 @@ void __fastcall lambda_a8ccc12249bcdc8d73e021d68a288587_::operator()(RTL_SRWLOCK
   if ( v4 >= 0 )
   {
     v5 = *a1;
-    v6 = (__int64)a1[1];
+    v6 = (struct IWICBitmapSource *)a1[1];
     wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v7, *a1 + 8);
     if ( LOBYTE(v5[11].Ptr) )
     {
@@ -44,7 +44,7 @@ void __fastcall lambda_a8ccc12249bcdc8d73e021d68a288587_::operator()(RTL_SRWLOCK
     else
     {
       v4 = 0;
-      Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=((__int64 *)&v5[10], v6);
+      Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(v5 + 10, v6);
     }
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock((RTL_SRWLOCK **)&v7);
     if ( v4 >= 0 )

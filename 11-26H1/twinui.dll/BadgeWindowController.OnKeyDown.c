@@ -24,7 +24,7 @@
 __int64 __fastcall BadgeWindowController::OnKeyDown(BadgeWindowController *this, int a2)
 {
   int v4; // edi
-  __int64 *v5; // r14
+  __int64 *Ptr; // r14
   __int64 v6; // rcx
   int valid; // eax
   unsigned int v8; // edi
@@ -36,7 +36,7 @@ __int64 __fastcall BadgeWindowController::OnKeyDown(BadgeWindowController *this,
   int v14; // eax
   unsigned int v16; // [rsp+30h] [rbp-D0h] BYREF
   int v17; // [rsp+34h] [rbp-CCh] BYREF
-  _QWORD v18[3]; // [rsp+38h] [rbp-C8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v18; // [rsp+38h] [rbp-C8h] BYREF
   __int128 v19; // [rsp+50h] [rbp-B0h] BYREF
   _BYTE v20[48]; // [rsp+60h] [rbp-A0h] BYREF
   __int128 v21; // [rsp+90h] [rbp-70h] BYREF
@@ -47,7 +47,7 @@ __int64 __fastcall BadgeWindowController::OnKeyDown(BadgeWindowController *this,
 
   wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)this + 392,
-    v18);
+    &v18);
   if ( (*(unsigned __int8 (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 48LL))(*((_QWORD *)this + 2))
     || ((a2 - 37) & 0xFFFFFFFD) != 0 )
   {
@@ -57,7 +57,7 @@ __int64 __fastcall BadgeWindowController::OnKeyDown(BadgeWindowController *this,
       {
         (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 152LL))(*((_QWORD *)this + 2));
       }
-      (*(void (__fastcall **)(_QWORD))(**(_QWORD **)v18[0] + 48LL))(*(_QWORD *)v18[0]);
+      (*(void (__fastcall **)(_QWORD))(**(_QWORD **)v18.Ptr + 48LL))(*(_QWORD *)v18.Ptr);
       if ( **((_DWORD **)this + 41) == 1 )
       {
         EnterpriseChrome::EnterpriseChromeTelemetry::EnterpriseChromeEDPGlyphDrag::TransferToCurrentThread(
@@ -86,8 +86,8 @@ __int64 __fastcall BadgeWindowController::OnKeyDown(BadgeWindowController *this,
   DWORD2(v21) += v4;
   v22 = 0LL;
   v19 = v21;
-  v5 = (__int64 *)v18[0];
-  valid = BadgeWindowController::EnsureValidBadgeRect(v6, *(_QWORD *)v18[0], &v19, &v22);
+  Ptr = (__int64 *)v18.Ptr;
+  valid = BadgeWindowController::EnsureValidBadgeRect(v6, *(_QWORD *)v18.Ptr, &v19, &v22);
   v8 = valid;
   if ( valid >= 0 )
   {
@@ -121,9 +121,9 @@ __int64 __fastcall BadgeWindowController::OnKeyDown(BadgeWindowController *this,
     v11 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 72LL))(*((_QWORD *)this + 2));
     v12 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 64LL))(*((_QWORD *)this + 2));
     v13 = (*(__int64 (__fastcall **)(_QWORD, _BYTE *))(**((_QWORD **)this + 2) + 56LL))(*((_QWORD *)this + 2), v20);
-    if ( (int)BadgeWindowUtils::ComputeBadgeOffsetForView((__int64 *)*v5, v13, (int *)&v22, v12, v11, (int *)&v16) >= 0 )
+    if ( (int)BadgeWindowUtils::ComputeBadgeOffsetForView((__int64 *)*Ptr, v13, (int *)&v22, v12, v11, (int *)&v16) >= 0 )
     {
-      v14 = BadgeWindowController::PersistBadgeOffsetForView((__int64)this - 8, *v5, v16, 3LL);
+      v14 = BadgeWindowController::PersistBadgeOffsetForView((__int64)this - 8, *Ptr, v16, 3LL);
       if ( v14 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -145,6 +145,6 @@ LABEL_13:
     (__int64)"shell\\twinui\\enterprisechrome\\lib\\badgewindowcontroller.cpp",
     (const char *)(unsigned int)valid);
 LABEL_26:
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v18);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v18);
   return v8;
 }

@@ -31,7 +31,7 @@ __int64 __fastcall MagpClearDesktopMonitorInputTransforms(__int64 a1)
     result = ReleaseMagInputLock(v7, v6);
     if ( v5 )
     {
-      return PostMessage(-1LL, 805LL, 0LL, 0LL);
+      return PostMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, 0x325u, 0LL, 0LL);
     }
   }
   return result;

@@ -19,9 +19,9 @@ __int64 __fastcall TxfBuildNameWalkUpFunction(_LIST_ENTRY *a1, __int64 a2, __int
   unsigned __int16 v11; // si
   bool v12; // r15
   int v13; // edx
-  BOOL v14; // ecx
+  _BOOL8 v14; // rcx
   __int64 v16; // [rsp+38h] [rbp-40h]
-  _OWORD *PoolWithTag; // [rsp+A0h] [rbp+28h]
+  _QWORD *PoolWithTag; // [rsp+A0h] [rbp+28h]
 
   TxfFcb = *(_WORD **)(a2 + 328);
   v16 = a5[5];
@@ -66,11 +66,11 @@ __int64 __fastcall TxfBuildNameWalkUpFunction(_LIST_ENTRY *a1, __int64 a2, __int
   {
     NtfsAcquireExclusiveFcb((__int64)a1, a2, 0LL, 1);
   }
-  *PoolWithTag = 0LL;
-  PoolWithTag[1] = 0LL;
-  *((_QWORD *)PoolWithTag + 1) = a3;
-  *((_QWORD *)PoolWithTag + 2) = a2;
-  *(_QWORD *)PoolWithTag = a5[4];
+  *(_OWORD *)PoolWithTag = 0LL;
+  *((_OWORD *)PoolWithTag + 1) = 0LL;
+  PoolWithTag[1] = a3;
+  PoolWithTag[2] = a2;
+  *PoolWithTag = a5[4];
   a5[4] = PoolWithTag;
   if ( v11 )
   {
@@ -78,7 +78,14 @@ __int64 __fastcall TxfBuildNameWalkUpFunction(_LIST_ENTRY *a1, __int64 a2, __int
     *((_WORD *)PoolWithTag + 12) = v11;
   }
   v13 = *(_DWORD *)(a2 + 8);
-  v14 = v13 == 5 || *(_DWORD *)(*(_QWORD *)(a2 + 320) + 88LL) == v13;
+  if ( v13 == 5 )
+  {
+    LODWORD(v14) = 1;
+  }
+  else
+  {
+    v14 = *(_DWORD *)(*(_QWORD *)(a2 + 320) + 88LL) == v13;
+  }
   if ( !v14 && *((_QWORD *)TxfFcb + 3) != v16 )
   {
     if ( (*((_DWORD *)TxfFcb + 1) & 4) != 0 )

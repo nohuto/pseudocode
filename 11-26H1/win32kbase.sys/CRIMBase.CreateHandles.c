@@ -23,13 +23,12 @@ __int64 __fastcall CRIMBase::CreateHandles(
   char v9; // si
   __int64 v10; // rbp
   __int64 v11; // rdx
-  __int64 v12; // r8
   int DispatcherHandles; // r14d
-  void *v14; // rbp
-  void *v15; // rbx
-  __int64 v16; // rcx
-  int v17; // ebp
-  char v19; // bl
+  void *v13; // rbp
+  void *v14; // rbx
+  __int64 v15; // rcx
+  int v16; // ebp
+  char v18; // bl
   __int64 UserSessionState; // rax
 
   if ( a3 > 0x13 )
@@ -60,14 +59,14 @@ __int64 __fastcall CRIMBase::CreateHandles(
       {
         v9 = 0;
       }
-      v19 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      v18 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v11, v12);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v11);
         WPP_RECORDER_AND_TRACE_SF_d(
           WPP_GLOBAL_Control->Logger,
           v9,
-          v19,
+          v18,
           *(void **)(UserSessionState + 70512),
           2u,
           2u,
@@ -79,42 +78,42 @@ __int64 __fastcall CRIMBase::CreateHandles(
     }
     ++v8;
   }
-  v14 = (void *)*((_QWORD *)this + 23);
-  if ( !v14 )
+  v13 = (void *)*((_QWORD *)this + 23);
+  if ( !v13 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 208);
   }
-  v15 = (void *)*((_QWORD *)this + 44);
-  if ( !v15 )
+  v14 = (void *)*((_QWORD *)this + 44);
+  if ( !v14 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 211);
   }
-  v16 = *((_QWORD *)this + 30);
+  v15 = *((_QWORD *)this + 30);
   *((_QWORD *)this + 8) = (char *)this + 80;
   *((_QWORD *)this + 9) = (char *)this + 80;
-  v17 = RIMRegisterForInputWithCallbacks(
+  v16 = RIMRegisterForInputWithCallbacks(
           *((_DWORD *)this + 36),
           0LL,
           0,
           0LL,
           (__int64)gpWin32kDriverObject,
+          v13,
           v14,
           v15,
-          v16,
           (__int64)a5,
           (__int64)CBaseInput::_RIMCallBack,
           0LL,
           0,
           (HANDLE *)this + 1);
-  if ( v17 >= 0 )
+  if ( v16 >= 0 )
   {
     CPushLock::AcquireLockExclusive((PULONG_PTR)this + 19);
-    v17 = RawInputManagerObjectResolveHandle(*((char **)this + 1), 3u, 1, (PVOID *)this + 2);
-    if ( v17 < 0 )
+    v16 = RawInputManagerObjectResolveHandle(*((char **)this + 1), 3u, 1, (PVOID *)this + 2);
+    if ( v16 < 0 )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 239);
     }
     CPushLock::ReleaseLock((PULONG_PTR)this + 19);
   }
-  return (unsigned int)v17;
+  return (unsigned int)v16;
 }

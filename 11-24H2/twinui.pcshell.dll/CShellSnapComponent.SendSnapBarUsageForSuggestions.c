@@ -20,7 +20,7 @@ void __fastcall CShellSnapComponent::SendSnapBarUsageForSuggestions(
         struct tagRECT *a3,
         __int64 **a4)
 {
-  __int64 v7; // rbx
+  signed __int64 v7; // rbx
   __int64 *v8; // rdi
   __int64 *i; // rbx
   float *v10; // rax
@@ -28,7 +28,7 @@ void __fastcall CShellSnapComponent::SendSnapBarUsageForSuggestions(
   float v12; // xmm1_4
   LONG v13; // ecx
   struct tagRECT v14; // [rsp+20h] [rbp-E0h] BYREF
-  __int128 v15; // [rsp+30h] [rbp-D0h] BYREF
+  struct tagRECT v15; // [rsp+30h] [rbp-D0h] BYREF
   volatile signed __int32 *v16[42]; // [rsp+40h] [rbp-C0h] BYREF
 
   v7 = a4[1] - *a4;

@@ -32,7 +32,7 @@ __int64 __fastcall MiMarkRetpolineBits(__int64 a1, __int64 a2, int a3)
   {
     if ( (unsigned int)MiSplitBitmapPages(4u) )
     {
-      RtlSetBitsEx((__int64)&stru_140E2D510.WaitBlock[2].WaitListEntry.Blink, v5, v7 - v5);
+      RtlSetBitsEx((_RTL_BITMAP_EX *)&stru_140E2D510.WaitBlockFill11[104], v5, v7 - v5);
     }
     else
     {
@@ -41,7 +41,7 @@ __int64 __fastcall MiMarkRetpolineBits(__int64 a1, __int64 a2, int a3)
   }
   else
   {
-    RtlClearBitsEx((__int64)&stru_140E2D510.WaitBlock[2].WaitListEntry.Blink, v5, v7 - v5);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)&stru_140E2D510.WaitBlockFill11[104], v5, v7 - v5);
   }
   MmReleaseLoadLock(Lock);
   return v8;

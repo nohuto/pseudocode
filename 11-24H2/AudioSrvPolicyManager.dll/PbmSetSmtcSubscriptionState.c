@@ -33,11 +33,11 @@ __int64 __fastcall PbmSetSmtcSubscriptionState(void *a1, int a2, int a3)
 
   v3 = 0LL;
   v22 = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, &WPP_07b734c94d88371036da2903467df5b5_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_07b734c94d88371036da2903467df5b5_Traceguids, a2);
     v3 = v22;
   }
   if ( a2 < 2 )

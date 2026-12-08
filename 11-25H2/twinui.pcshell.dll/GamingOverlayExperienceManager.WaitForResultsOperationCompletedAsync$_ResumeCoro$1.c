@@ -28,7 +28,7 @@ void __fastcall GamingOverlayExperienceManager::WaitForResultsOperationCompleted
         __int64 a3)
 {
   _WORD *v4; // r14
-  HINSTANCE__ *v5; // rdx
+  IMAGE_DOS_HEADER *v5; // rdx
   __int64 v6; // rcx
   __int64 v7; // rcx
   winrt::impl::implements_delegate_base **v8; // rdx

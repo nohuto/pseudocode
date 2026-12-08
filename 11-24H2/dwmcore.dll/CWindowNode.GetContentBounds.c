@@ -75,7 +75,7 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, __int64 a2, 
   LONG **v46; // r14
   __int64 v47; // r15
   LONG *v48; // rax
-  __int64 (__fastcall *v49)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v49)(__int64, struct D2D_RECT_F *, __int64); // rax
   int v50; // eax
   int v51; // edx
   int v52; // ecx
@@ -133,11 +133,11 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, __int64 a2, 
     {
       if ( (char *)v9 == (char *)CShapeTree::GetBounds )
       {
-        Bounds = CShapeTree::GetBounds(v7, (float *)v8, (float *)a2);
+        Bounds = CShapeTree::GetBounds(v7, v8, (float *)a2);
       }
-      else if ( v9 == CNineGridBrush::GetBounds )
+      else if ( (char *)v9 == (char *)CNineGridBrush::GetBounds )
       {
-        Bounds = CNineGridBrush::GetBounds(v7, v8, a2);
+        Bounds = CNineGridBrush::GetBounds(v7, v8, (struct D2D_RECT_F *)a2);
       }
       else
       {
@@ -252,7 +252,7 @@ LABEL_10:
       {
         v48 = *v46;
         v81 = 0LL;
-        v49 = (__int64 (__fastcall *)(__int64, __int64, __int64))*((_QWORD *)v48 + 6);
+        v49 = (__int64 (__fastcall *)(__int64, struct D2D_RECT_F *, __int64))*((_QWORD *)v48 + 6);
         if ( v49 == CRegionShape::GetTightBounds )
         {
           v80 = 0LL;
@@ -266,7 +266,7 @@ LABEL_10:
         }
         else
         {
-          v73 = v49((__int64)v46, (__int64)&v81, 0LL);
+          v73 = v49((__int64)v46, (struct D2D_RECT_F *)&v81, 0LL);
           EffectiveBounds = v73;
           v74 = v73;
           if ( v73 < 0 )
@@ -373,7 +373,7 @@ LABEL_190:
     if ( (*((_BYTE *)this + 896) & 0x10) != 0 )
     {
       Flip = (__int64 *)CWindowNode::GetFlipExSurfaceClipShape((__int64)this, (__int64)&v82);
-      EffectiveBounds = CWindowNode::GetEffectiveBounds((__int64)this, *Flip, (int *)&v79, 0LL);
+      EffectiveBounds = CWindowNode::GetEffectiveBounds((__int64)this, *Flip, &v79, 0LL);
       CShapePtr::~CShapePtr((CRectanglesShape **)&v82);
       if ( (EffectiveBounds & 0x80000000) != 0 )
       {
@@ -506,7 +506,7 @@ LABEL_41:
         }
         goto LABEL_46;
       }
-      if ( (char *)v32 == (char *)CRegionShape::GetTightBounds )
+      if ( v32 == CRegionShape::GetTightBounds )
       {
         v80 = 0LL;
         if ( FastRegion::CRegion::GetBoundingRect((LONG **)v27 + 2, &v80) )

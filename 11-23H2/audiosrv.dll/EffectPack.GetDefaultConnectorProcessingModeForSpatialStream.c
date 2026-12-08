@@ -17,7 +17,7 @@ struct _GUID *__fastcall EffectPack::GetDefaultConnectorProcessingModeForSpatial
   __int64 *v5; // r11
   GUID v6; // xmm0
   struct _GUID *result; // rax
-  __int64 v8; // r11
+  struct _GUID *v8; // r11
 
   SupportedConnectorModesInternal = EffectPack::GetSupportedConnectorModesInternal((unsigned __int64 *)this, 0, 0, 0);
   if ( *(_DWORD *)(SupportedConnectorModesInternal + 8) )

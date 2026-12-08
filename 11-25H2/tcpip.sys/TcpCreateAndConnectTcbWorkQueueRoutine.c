@@ -24,7 +24,7 @@
 void __fastcall TcpCreateAndConnectTcbWorkQueueRoutine(_QWORD *a1)
 {
   _QWORD *v2; // rax
-  __int64 v3; // r13
+  _QWORD *v3; // r13
   _QWORD *v4; // rbx
   __int64 v5; // rcx
   _QWORD *v6; // rcx
@@ -117,7 +117,7 @@ void __fastcall TcpCreateAndConnectTcbWorkQueueRoutine(_QWORD *a1)
   do
   {
     v2 = a1;
-    v3 = (__int64)(a1 - 87);
+    v3 = a1 - 87;
     v4 = a1;
     v89 = a1 - 87;
     a1 = (_QWORD *)*a1;
@@ -205,7 +205,7 @@ void __fastcall TcpCreateAndConnectTcbWorkQueueRoutine(_QWORD *a1)
               0,
               0,
               v46,
-              v3,
+              (char)v3,
               0);
             v48 = *(v4 - 2);
           }
@@ -261,7 +261,7 @@ LABEL_12:
             0,
             0,
             *v57,
-            v3,
+            (char)v3,
             0);
         }
       }
@@ -378,7 +378,7 @@ LABEL_12:
         v90 = (unsigned __int64)v89;
         ProcessStartKey = PsGetProcessStartKey(v65);
         v68 = v63;
-        v3 = (__int64)v89;
+        v3 = v89;
         McTemplateK0qbr0qbr2qqqpx_EtwWriteTransfer(
           MICROSOFT_TCPIP_PROVIDER_Context,
           &TCP_CONNECT_TCB_FAILED_INSPECT_V1,
@@ -395,7 +395,7 @@ LABEL_12:
       }
       else
       {
-        v3 = (__int64)v89;
+        v3 = v89;
       }
       KeLowerIrql(v88);
       goto LABEL_45;
@@ -502,7 +502,7 @@ LABEL_38:
             0LL,
             0LL,
             (__int64)TcpCreateAndConnectTcbInspectConnectRequestComplete,
-            v3,
+            (__int64)v3,
             6,
             0LL,
             (SOCKADDR *)(*(v4 - 2) + 156LL),
@@ -542,7 +542,7 @@ LABEL_38:
     KeLowerIrql(v75);
 LABEL_45:
     TcpCreateAndConnectTcbInspectConnectRequestComplete(
-      v3,
+      (__int64)v3,
       Endpoint,
       *(_BYTE *)(*(v4 - 2) + 224LL),
       (__int128 *)(*(v4 - 2) + 156LL),

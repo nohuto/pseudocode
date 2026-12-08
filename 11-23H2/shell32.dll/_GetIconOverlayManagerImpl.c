@@ -10,12 +10,12 @@
  *     IconOverlayManagerInit
  */
 
-__int64 __fastcall GetIconOverlayManagerImpl(struct IUnknown *a1, _QWORD *a2)
+__int64 __fastcall GetIconOverlayManagerImpl(struct IUnknown *a1, struct IUnknown *a2)
 {
   char v3; // di
   unsigned int v4; // ebx
 
-  *a2 = 0LL;
+  a2->lpVtbl = 0LL;
   v3 = (char)a1;
   v4 = -2147467259;
   if ( (unsigned int)IconOverlayManagerInit(a1) )
@@ -26,7 +26,7 @@ __int64 __fastcall GetIconOverlayManagerImpl(struct IUnknown *a1, _QWORD *a2)
     }
     (*(void (__fastcall **)(__int64))(*(_QWORD *)qword_180828360 + 8LL))(qword_180828360);
     v4 = 0;
-    *a2 = qword_180828360;
+    a2->lpVtbl = (struct IUnknownVtbl *)qword_180828360;
   }
   return v4;
 }

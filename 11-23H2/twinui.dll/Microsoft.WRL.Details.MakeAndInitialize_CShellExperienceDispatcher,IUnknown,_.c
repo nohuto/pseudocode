@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CShellExperienceDi
   CShellExperienceDispatcher *v2; // rax
   CShellExperienceDispatcher *v3; // rbx
   int CanCastTo; // edi
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v7; // rcx
   CShellExperienceDispatcher *v8; // [rsp+40h] [rbp+8h] BYREF
   CShellExperienceDispatcher *v9; // [rsp+48h] [rbp+10h] BYREF

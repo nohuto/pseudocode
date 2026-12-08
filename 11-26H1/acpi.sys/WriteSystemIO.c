@@ -71,7 +71,7 @@ void __fastcall WriteSystemIO(unsigned int a1, unsigned int a2, unsigned int a3)
           Pool2[1] = (_DWORD)v4;
           Pool2[2] = i;
           *((_QWORD *)Pool2 + 2) = WorkItem;
-          IoQueueWorkItem(WorkItem, DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
+          IoQueueWorkItem(WorkItem, (PIO_WORKITEM_ROUTINE)DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
         }
         else
         {

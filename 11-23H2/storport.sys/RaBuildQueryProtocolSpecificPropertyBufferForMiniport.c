@@ -9,16 +9,16 @@
 
 __int64 __fastcall RaBuildQueryProtocolSpecificPropertyBufferForMiniport(
         _QWORD *a1,
-        __int64 a2,
+        _IRP *a2,
         _QWORD *a3,
         unsigned int *a4)
 {
-  _DWORD *v4; // r14
+  _IRP *MasterIrp; // r14
   _DWORD *v8; // r10
   unsigned int v9; // edi
   int v10; // ecx
   __int64 v11; // rsi
-  unsigned int v12; // r15d
+  unsigned int IrpCount; // r15d
   __int64 v13; // rbp
   unsigned int v14; // eax
   unsigned int v15; // ecx
@@ -26,14 +26,14 @@ __int64 __fastcall RaBuildQueryProtocolSpecificPropertyBufferForMiniport(
   char *Pool; // rax
   int v18; // eax
   __int64 result; // rax
-  int v20; // [rsp+50h] [rbp+8h]
+  int SystemBuffer_high; // [rsp+50h] [rbp+8h]
 
-  v4 = *(_DWORD **)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v8 = 0LL;
   v9 = 0;
   v11 = a1[8];
-  v12 = v4[6];
-  v20 = v4[7];
+  IrpCount = MasterIrp->AssociatedIrp.IrpCount;
+  SystemBuffer_high = HIDWORD(MasterIrp->AssociatedIrp.SystemBuffer);
   if ( *(_DWORD *)v11 == 1431193940 )
   {
     v13 = *(_QWORD *)(v11 + 24);
@@ -46,11 +46,11 @@ __int64 __fastcall RaBuildQueryProtocolSpecificPropertyBufferForMiniport(
   {
     v11 = 0LL;
   }
-  v10 = v4[7];
+  v10 = HIDWORD(MasterIrp->AssociatedIrp.SystemBuffer);
   v14 = v10 + 80;
-  if ( v12 >= 0x28 )
+  if ( IrpCount >= 0x28 )
   {
-    v15 = v12 - 40;
+    v15 = IrpCount - 40;
     if ( v14 < 0x50 )
     {
 LABEL_19:
@@ -92,15 +92,15 @@ LABEL_8:
     v8[6] = v9 - 28;
     v8[7] = 48;
     v8[8] = 48;
-    v8[9] = v4[2];
-    v8[10] = v4[3];
-    v8[11] = v4[4];
-    v8[12] = v4[5];
-    v8[16] = v4[9];
-    v8[17] = v4[10];
-    v8[18] = v4[11];
-    v8[13] = v12 >= 0x28 ? 0x2C : 0;
-    v8[14] = v20;
+    v8[9] = MasterIrp->MdlAddress;
+    v8[10] = HIDWORD(MasterIrp->MdlAddress);
+    v8[11] = MasterIrp->Flags;
+    v8[12] = *(&MasterIrp->Flags + 1);
+    v8[16] = HIDWORD(MasterIrp->ThreadListEntry.Flink);
+    v8[17] = MasterIrp->ThreadListEntry.Blink;
+    v8[18] = HIDWORD(MasterIrp->ThreadListEntry.Blink);
+    v8[13] = IrpCount >= 0x28 ? 0x2C : 0;
+    v8[14] = SystemBuffer_high;
   }
   else
   {

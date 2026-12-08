@@ -82,7 +82,7 @@ __int64 __fastcall NtfsTryOpenFcb(__int64 a1, __int64 a2, char a3, __int64 *a4, 
     return v8;
   }
   v12 = v11 << *(_DWORD *)(a2 + 492);
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(a2 + 48) + 184LL), *(_QWORD *)(a2 + 48), 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(a2 + 48) + 184LL), *(_QWORD *)(a2 + 48), 0);
   while ( 1 )
   {
     if ( v12 >= *(_QWORD *)(*(_QWORD *)(a2 + 48) + 32LL) )

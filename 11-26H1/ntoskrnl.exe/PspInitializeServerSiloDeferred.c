@@ -50,7 +50,7 @@ __int64 __fastcall PspInitializeServerSiloDeferred(_EJOB *Object)
   PVOID *v17; // rax
   unsigned __int8 v18; // [rsp+40h] [rbp+8h] BYREF
 
-  ServerSiloGlobals = PsGetServerSiloGlobals((__int64)Object);
+  ServerSiloGlobals = PsGetServerSiloGlobals(Object);
   RtlNlsInitState((__int64)ServerSiloGlobals);
   ApiSets = sub_1406E7744((__int64)Object);
   if ( ApiSets < 0 )
@@ -139,7 +139,7 @@ __int64 __fastcall PspInitializeServerSiloDeferred(_EJOB *Object)
   ApiSets = EtwpPreInitializeSiloState((__int64)Object, CurrentSiloMaxLoggers);
   if ( ApiSets < 0 || (ApiSets = EtwpInitializeSiloState(Object, 0LL), ApiSets < 0) )
   {
-    v17 = (PVOID *)PsGetServerSiloGlobals((__int64)Object);
+    v17 = (PVOID *)PsGetServerSiloGlobals(Object);
     EtwpCleanupSiloState(v17[104]);
 LABEL_25:
     ServerSiloGlobals[318] = 4;
@@ -147,7 +147,7 @@ LABEL_25:
     return (unsigned int)ApiSets;
   }
   v11 = PsAttachSiloToCurrentThread(Object);
-  v12 = PsGetServerSiloGlobals((__int64)Object);
+  v12 = PsGetServerSiloGlobals(Object);
   v12[117] = 0LL;
   v13 = DbgkpInitializePhase1SiloState((__int64)(v12 + 117));
   ApiSets = 0;

@@ -8,63 +8,63 @@
  *     HalDisableInterrupt
  */
 
-__int64 __fastcall KiDisconnectInterruptInternal(__int64 a1, _DWORD *a2)
+__int64 __fastcall KiDisconnectInterruptInternal(struct _KINTERRUPT *a1, _DWORD *a2)
 {
   char v2; // r9
   unsigned int v4; // r8d
-  __int64 v5; // rdi
-  _QWORD *v6; // rcx
-  __int64 v8; // r8
-  _QWORD *v9; // rdx
+  __int64 Vector; // rdi
+  struct _KINTERRUPT *p_Blink; // rcx
+  struct _LIST_ENTRY *v8; // r8
+  struct _LIST_ENTRY *Blink; // rdx
   __int64 v10; // rdx
-  _QWORD *v11; // rax
+  struct _LIST_ENTRY *Flink; // rax
 
   v2 = 0;
   v4 = -1073741585;
-  if ( *(_BYTE *)(a1 + 95) )
+  if ( a1->Connected )
   {
-    v5 = *(unsigned int *)(a1 + 88);
-    v6 = KeGetCurrentPrcb()->InterruptObject[v5];
-    if ( !*((_BYTE *)v6 + 93) )
+    Vector = a1->Vector;
+    p_Blink = (struct _KINTERRUPT *)KeGetCurrentPrcb()->InterruptObject[Vector];
+    if ( !p_Blink->SynchronizeIrql )
     {
-      v11 = (_QWORD *)v6[1];
-      if ( !v11 || v11 == v6 + 1 )
+      Flink = p_Blink->InterruptListEntry.Flink;
+      if ( !Flink || Flink == &p_Blink->InterruptListEntry )
       {
         v2 = 1;
       }
     }
-    if ( (__int64 (__fastcall *)(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, __int16))v6[10] != KiChainedDispatch
+    if ( (__int64 (__fastcall *)(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, __int16))p_Blink->DispatchAddress != KiChainedDispatch
       || v2 )
     {
       HalDisableInterrupt(a2);
-      KeGetCurrentPrcb()->InterruptObject[v5] = 0LL;
+      KeGetCurrentPrcb()->InterruptObject[Vector] = 0LL;
       v4 = 0;
     }
     else
     {
-      if ( (_QWORD *)a1 == v6 )
+      if ( a1 == p_Blink )
       {
-        v6 = (_QWORD *)(v6[1] - 8LL);
-        v6[10] = KiChainedDispatch;
-        KeGetCurrentPrcb()->InterruptObject[v5] = v6;
+        p_Blink = (struct _KINTERRUPT *)&p_Blink->InterruptListEntry.Flink[-1].Blink;
+        p_Blink->DispatchAddress = (void (__fastcall *)())KiChainedDispatch;
+        KeGetCurrentPrcb()->InterruptObject[Vector] = p_Blink;
       }
-      v8 = *(_QWORD *)(a1 + 8);
-      v9 = *(_QWORD **)(a1 + 16);
-      if ( *(_QWORD *)(v8 + 8) != a1 + 8 || *v9 != a1 + 8 )
+      v8 = a1->InterruptListEntry.Flink;
+      Blink = a1->InterruptListEntry.Blink;
+      if ( v8->Blink != &a1->InterruptListEntry || Blink->Flink != &a1->InterruptListEntry )
       {
         __fastfail(3u);
       }
-      *v9 = v8;
-      *(_QWORD *)(v8 + 8) = v9;
-      v10 = v6[1] - 8LL;
-      if ( v6 == (_QWORD *)v10 && *(_BYTE *)(v10 + 93) )
+      Blink->Flink = v8;
+      v8->Blink = Blink;
+      v10 = (__int64)&p_Blink->InterruptListEntry.Flink[-1].Blink;
+      if ( p_Blink == (struct _KINTERRUPT *)v10 && *(_BYTE *)(v10 + 93) )
       {
         *(_QWORD *)(v10 + 80) = KiInterruptDispatch;
-        KeGetCurrentPrcb()->InterruptObject[v5] = (void *)v10;
+        KeGetCurrentPrcb()->InterruptObject[Vector] = (void *)v10;
       }
       v4 = 296;
     }
-    *(_BYTE *)(a1 + 95) = 0;
+    a1->Connected = 0;
   }
   return v4;
 }

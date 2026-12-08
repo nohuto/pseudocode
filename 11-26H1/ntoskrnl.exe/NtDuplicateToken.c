@@ -72,11 +72,11 @@ NTSTATUS __stdcall NtDuplicateToken(
   {
     return STATUS_INVALID_PARAMETER;
   }
-  result = SeCaptureSecurityQos((__int64)ObjectAttributes, PreviousMode, (_BYTE *)&TokenInformation + 2, &v28);
+  result = SeCaptureSecurityQos(ObjectAttributes, PreviousMode, (_BYTE *)&TokenInformation + 2, &v28);
   if ( result >= 0 )
   {
     result = SeCaptureObjectAttributeSecurityDescriptorPresent(
-               (__int64)ObjectAttributes,
+               ObjectAttributes,
                PreviousMode,
                (_BYTE *)&TokenInformation + 3);
     if ( result >= 0 )

@@ -16,13 +16,13 @@ __int64 __fastcall MiWriteRepurposedTransitionPte(__int64 a1, __int64 a2)
   unsigned __int64 v4; // rax
   int v5; // esi
   int v6; // edi
-  _QWORD *v7; // rsi
+  __int64 *v7; // rsi
   bool v9; // zf
 
   v4 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(a1 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000);
   v5 = *(_DWORD *)(a1 + 8);
   v6 = 0;
-  v7 = (_QWORD *)(v4 + (v5 & 0xFFF));
+  v7 = (__int64 *)(v4 + (v5 & 0xFFF));
   if ( MiPteInShadowRange((unsigned __int64)v7) )
   {
     if ( MiPteHasShadow() )

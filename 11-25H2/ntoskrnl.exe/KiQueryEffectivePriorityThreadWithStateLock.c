@@ -7,17 +7,17 @@
  *     KiShouldPreemptionBeDeferred
  */
 
-__int64 __fastcall KiQueryEffectivePriorityThreadWithStateLock(__int64 a1)
+__int64 __fastcall KiQueryEffectivePriorityThreadWithStateLock(struct _KTHREAD *a1)
 {
-  unsigned int v1; // edx
+  unsigned int Priority; // edx
   __int64 v2; // rcx
   __int64 v3; // rcx
   struct _KPRCB *CurrentPrcb; // r8
   __int64 v5; // rax
   __int64 v6; // rcx
 
-  v1 = *(char *)(a1 + 195);
-  if ( *(_QWORD *)(a1 + 104) && KiIsThreadConstrainedBySchedulingGroup(a1) && !KiShouldPreemptionBeDeferred(v2) )
+  Priority = a1->Priority;
+  if ( a1->SchedulingGroup && KiIsThreadConstrainedBySchedulingGroup(a1) && !KiShouldPreemptionBeDeferred(v2) )
   {
     CurrentPrcb = KeGetCurrentPrcb();
     v5 = *(_QWORD *)(v3 + 104);
@@ -38,5 +38,5 @@ __int64 __fastcall KiQueryEffectivePriorityThreadWithStateLock(__int64 a1)
       v6 = *(_QWORD *)(v6 + 416);
     }
   }
-  return v1;
+  return Priority;
 }

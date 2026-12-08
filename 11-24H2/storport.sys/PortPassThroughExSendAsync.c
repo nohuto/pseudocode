@@ -156,7 +156,7 @@ LABEL_44:
         goto LABEL_45;
       }
       v19 = 0;
-      PortpPassThroughZeroUnusedBuffers((__int64)a2);
+      PortpPassThroughZeroUnusedBuffers(a2);
       if ( v18 )
       {
         if ( a3 )
@@ -280,7 +280,7 @@ LABEL_29:
           v32[-1].Context = v8;
           v32[-1].Control = -32;
           v33 = 259;
-          v19 = PortpEnableCancel((__int64)a2, (__int64)v8);
+          v19 = PortpEnableCancel(a2, (__int64)v8);
           if ( v19 == 259 )
           {
             v34 = Irp;
@@ -327,7 +327,7 @@ LABEL_52:
         v37 = PortPassThroughExValidate((__int64)DeviceObject, a2, a3, a5, a6, v39);
         if ( v37 >= 0 )
         {
-          PortPassThroughExGetDataBuffers((__int64)v39, (__int64)a2, a3, v51, &Irp);
+          PortPassThroughExGetDataBuffers((__int64)v39, a2, a3, v51, &Irp);
           if ( a3 )
           {
             v41 = a2->RequestorMode;
@@ -386,7 +386,7 @@ LABEL_52:
             v47[-1].Context = v14;
             v47[-1].Control = -32;
             v33 = 259;
-            v37 = PortpEnableCancel((__int64)a2, (__int64)v14);
+            v37 = PortpEnableCancel(a2, (__int64)v14);
             if ( v37 == 259 )
             {
               ExFreePoolWithTag(v39, 'iPlP');

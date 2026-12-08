@@ -106,12 +106,10 @@ LABEL_12:
         v15 = 0LL;
         (*(void (__fastcall **)(struct IApplicationFrame *))(*(_QWORD *)v9 + 16LL))(v9);
       }
-      if ( v4 >= 0
-        && (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( v4 >= 0 && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_d(
-          *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+          WPP_GLOBAL_Control->Logger,
           0xAu,
           &WPP_7977c949b5833dbdd5ce02d008d0522d_Traceguids,
           *((_DWORD *)this + 14));

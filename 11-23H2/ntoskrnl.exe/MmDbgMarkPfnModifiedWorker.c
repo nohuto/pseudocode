@@ -13,8 +13,8 @@
 void MmDbgMarkPfnModifiedWorker()
 {
   __int64 v0; // rdi
-  __int64 *v1; // r14
-  __int64 v2; // rsi
+  signed __int64 *v1; // r14
+  signed __int64 v2; // rsi
   __int64 v3; // rsi
   unsigned __int64 v4; // rbp
   unsigned __int64 v5; // rbx

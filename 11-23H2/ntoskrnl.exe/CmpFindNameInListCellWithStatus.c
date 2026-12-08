@@ -82,7 +82,7 @@ LABEL_35:
           v23 = v27;
           goto LABEL_15;
         }
-        v23 = -(int)CmpCompareCompressedName((__int64)&String2, *(unsigned __int8 **)(a4 + 8), *(_WORD *)a4, 0);
+        v23 = -(int)CmpCompareCompressedName(&String2, *(unsigned __int8 **)(a4 + 8), *(_WORD *)a4, 0);
       }
       else
       {

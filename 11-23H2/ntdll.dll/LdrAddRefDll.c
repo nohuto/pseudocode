@@ -40,7 +40,7 @@ NTSTATUS LdrAddRefDll(ULONG Flags, PVOID DllHandle)
     }
     else
     {
-      Count = LdrpPinModule((__int64)BaseAddress);
+      Count = LdrpPinModule((PLDR_DATA_TABLE_ENTRY)BaseAddress);
     }
     LoadedDllByHandle = Count;
     LdrpDereferenceModule(v5);

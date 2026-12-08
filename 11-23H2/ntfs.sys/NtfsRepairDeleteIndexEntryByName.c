@@ -50,7 +50,8 @@ char __fastcall NtfsRepairDeleteIndexEntryByName(
   Scb = 0LL;
   v23 = 0LL;
   v10 = 0;
-  *(_WORD *)v22 = 0;
+  v22[1] = 0;
+  v22[0] = 0;
   v21 = 0;
   v11 = 0LL;
   v24 = 0LL;

@@ -58,7 +58,7 @@ __int64 __fastcall MiMakePageAvoidRead(
         unsigned __int64 *a6,
         _DWORD *a7)
 {
-  __int64 v8; // r15
+  signed __int64 v8; // r15
   _QWORD *v9; // rbx
   struct _KPRCB *CurrentPrcb; // r8
   int NodeShiftedColor; // r9d
@@ -68,7 +68,7 @@ __int64 __fastcall MiMakePageAvoidRead(
   __int64 Page; // rax
   __int64 v16; // r14
   __int64 v17; // rcx
-  __int64 v18; // rdi
+  unsigned __int64 v18; // rdi
   int v19; // ebx
   BOOL v20; // esi
   signed __int64 v21; // rdx
@@ -215,7 +215,7 @@ __int64 __fastcall MiMakePageAvoidRead(
   void *Src; // [rsp+B0h] [rbp-108h] BYREF
   unsigned __int64 v165; // [rsp+B8h] [rbp-100h]
   _DWORD *v166; // [rsp+C0h] [rbp-F8h]
-  __int64 v167; // [rsp+C8h] [rbp-F0h]
+  unsigned __int64 v167; // [rsp+C8h] [rbp-F0h]
   __int64 v168; // [rsp+D0h] [rbp-E8h]
   __int64 v169; // [rsp+D8h] [rbp-E0h] BYREF
   __int128 v170; // [rsp+E0h] [rbp-D8h] BYREF

@@ -22,7 +22,7 @@ void __fastcall lambda_941eca72fc43b2c4835a5fc6680f0a4a_::operator()(
   __int64 v5; // rbx
   __int64 v6; // [rsp+20h] [rbp-18h] BYREF
   int v7; // [rsp+28h] [rbp-10h]
-  __int64 v8; // [rsp+60h] [rbp+28h] BYREF
+  struct IUnknown v8; // [rsp+60h] [rbp+28h] BYREF
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v9; // [rsp+68h] [rbp+30h]
   __int64 (__fastcall ****v10)(__int64, const wchar_t *, __int64 *); // [rsp+70h] [rbp+38h]
   __int64 v11; // [rsp+78h] [rbp+40h] BYREF
@@ -36,14 +36,14 @@ void __fastcall lambda_941eca72fc43b2c4835a5fc6680f0a4a_::operator()(
     v6 = (v5 + 32) & -(__int64)(v5 != 0);
     v7 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(v6, 1);
     *(_BYTE *)(v5 + 458) = 1;
-    v8 = 0LL;
+    v8.lpVtbl = 0LL;
     winrt::weak_ref<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource>::from_com_ref<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource const &>(
-      &v8,
+      (__int64 *)&v8,
       a3);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v5 + 296), &v8);
-    if ( v8 )
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v5 + 296), &v8);
+    if ( v8.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v8);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v8);
     }
     CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v6);
   }

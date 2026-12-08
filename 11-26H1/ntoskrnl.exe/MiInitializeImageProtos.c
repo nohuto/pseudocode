@@ -25,16 +25,16 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
   unsigned __int64 result; // rax
   char v4; // bp
   __int64 v5; // rbx
-  __int64 v6; // rsi
+  unsigned __int64 v6; // rsi
   unsigned __int8 v7; // r13
   __int64 v8; // r15
   unsigned __int64 v9; // rdi
   unsigned __int64 v10; // r14
   __int64 v11; // r9
-  unsigned __int64 v12; // r15
+  _KSCHEDULING_GROUP_POLICY v12; // r15
   __int64 PageForHeader; // r12
   PVOID v14; // r15
-  __int64 v15; // rbx
+  unsigned __int64 v15; // rbx
   _QWORD *v16; // rbx
   __int64 v17; // rax
   __int64 v18; // rbx
@@ -102,14 +102,14 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
           }
           if ( (*(_QWORD *)v9 & 1) != 0 || (*(_QWORD *)v9 & 0xC00LL) == 0x800 || (*(_QWORD *)v9 & 0x400LL) == 0 )
           {
-            v12 = v28;
+            v12 = (_KSCHEDULING_GROUP_POLICY)v28;
           }
           else
           {
             PageForHeader = MiGetPageForHeader(v21, (*(_DWORD *)(v2 + 56) >> 20) & 0x7F, 1, v11);
             if ( PageForHeader == -1 )
             {
-              v12 = v28;
+              v12 = (_KSCHEDULING_GROUP_POLICY)v28;
             }
             else
             {
@@ -121,14 +121,14 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
               {
                 v14 = MmMapLockedPagesSpecifyCache((PMDL)a2, 0, MmCached, 0LL, 0, 0xC0000020);
               }
-              v15 = MiMapPageInHyperSpaceWorker(PageForHeader, 0LL, 0x80000000LL);
+              v15 = MiMapPageInHyperSpaceWorker(PageForHeader, 0LL, 0x80000000);
               KeCopyPageNoOverride(v15, (__int64)v14 + v10);
-              v12 = v28;
+              v12 = (_KSCHEDULING_GROUP_POLICY)v28;
               if ( v28 > v22 )
               {
                 memset_0((void *)(v15 - (unsigned int)(v10 - v22 + 4096) + 4096), 0, (unsigned int)(v10 - v22 + 4096));
               }
-              v16 = (_QWORD *)((((v15 & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
+              v16 = (_QWORD *)((((v15 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
               v17 = 1LL;
               *(_QWORD *)KeGetCurrentPrcb()->MmInternal = 0LL;
               do
@@ -144,7 +144,7 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
               {
                 do
                 {
-                  KeYieldProcessorEx((unsigned int *)&v28);
+                  KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v28);
                 }
                 while ( *(__int64 *)(v18 + 24) < 0 );
               }
@@ -160,7 +160,7 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
           }
           result = v23;
           v9 += 8LL;
-          v10 = v12;
+          v10 = (unsigned __int64)v12;
         }
         v8 = 0LL;
 LABEL_36:

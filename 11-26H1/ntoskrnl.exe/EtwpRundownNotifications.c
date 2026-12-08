@@ -21,7 +21,7 @@ void __fastcall EtwpRundownNotifications(__int64 a1, PVOID a2, __int64 a3, struc
   void *v8; // rdx
   AutoBoost *v9; // rdi
   PVOID *v10; // rax
-  PVOID *v11; // rcx
+  PVOID **v11; // rcx
   PVOID **v12; // rdx
   _QWORD *v13; // rdx
   unsigned __int64 v14; // rax
@@ -60,12 +60,12 @@ void __fastcall EtwpRundownNotifications(__int64 a1, PVOID a2, __int64 a3, struc
     {
       do
       {
-        v11 = (PVOID *)*v10;
+        v11 = (PVOID **)*v10;
         if ( v10[3] == a2 )
         {
           if ( v11[1] != v10
             || (v12 = (PVOID **)v10[1], *v12 != v10)
-            || (*v12 = v11, v11[1] = v12, v13 = P[0], *((PVOID **)P[0] + 1) != P) )
+            || (*v12 = (PVOID *)v11, v11[1] = (PVOID *)v12, v13 = P[0], *((PVOID **)P[0] + 1) != P) )
           {
 LABEL_12:
             __fastfail(3u);
@@ -75,9 +75,9 @@ LABEL_12:
           v13[1] = v10;
           P[0] = v10;
         }
-        v10 = v11;
+        v10 = (PVOID *)v11;
       }
-      while ( v11 != (PVOID *)(v4 + 24) );
+      while ( v11 != (PVOID **)(v4 + 24) );
     }
     _m_prefetchw((const void *)(v4 + 16));
     v14 = *(_QWORD *)(v4 + 16);
@@ -90,7 +90,7 @@ LABEL_12:
       || (v16 = *(_QWORD *)(v4 + 16),
           v16 != _InterlockedCompareExchange64((volatile signed __int64 *)(v4 + 16), v15, v14)) )
     {
-      ExfReleasePushLock((_QWORD *)(v4 + 16));
+      ExfReleasePushLock((struct _LIST_ENTRY *)(v4 + 16));
     }
     KeAbPostRelease(v4 + 16);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

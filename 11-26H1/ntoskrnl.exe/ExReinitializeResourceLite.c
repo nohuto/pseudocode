@@ -64,7 +64,7 @@ NTSTATUS __stdcall ExReinitializeResourceLite(PERESOURCE Resource)
       }
       if ( OwnerThread )
       {
-        if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource)
+        if ( ExpResourceEnforcesOwnershipTransfer(Resource)
           && !v19
           && (struct _KTHREAD *)OwnerThread != KeGetCurrentThread() )
         {
@@ -112,7 +112,7 @@ LABEL_4:
   }
   if ( v7 )
   {
-    if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource) && !v9 && (struct _KTHREAD *)v7 != KeGetCurrentThread() )
+    if ( ExpResourceEnforcesOwnershipTransfer(Resource) && !v9 && (struct _KTHREAD *)v7 != KeGetCurrentThread() )
     {
       KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)KeGetCurrentThread(), v7, 4uLL);
     }

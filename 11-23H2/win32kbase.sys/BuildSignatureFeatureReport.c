@@ -54,7 +54,7 @@ __int64 __fastcall BuildSignatureFeatureReport(
   SIZE_T v33; // [rsp+68h] [rbp-A0h] BYREF
   __int64 v34; // [rsp+70h] [rbp-98h] BYREF
   __int64 *v35; // [rsp+78h] [rbp-90h] BYREF
-  struct _HIDP_CAPS **p_Tag; // [rsp+80h] [rbp-88h]
+  char ***p_Tag; // [rsp+80h] [rbp-88h]
   SIZE_T v37; // [rsp+88h] [rbp-80h] BYREF
   _KEVENT Event; // [rsp+90h] [rbp-78h] BYREF
   _IO_STATUS_BLOCK IoStatusBlock; // [rsp+A8h] [rbp-60h] BYREF
@@ -103,7 +103,7 @@ __int64 __fastcall BuildSignatureFeatureReport(
               (unsigned __int64 *)&a6) )
       {
         v35 = &v32;
-        p_Tag = (struct _HIDP_CAPS **)&Tag;
+        p_Tag = &Tag;
         OutputBuffer = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___(
                                   (__int64)v7,
                                   (__int64)&v35,
@@ -268,7 +268,7 @@ LABEL_73:
               if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1768321877, &v31) )
               {
                 v35 = &v34;
-                p_Tag = &v42;
+                p_Tag = (char ***)&v42;
                 Pool2 = (char *)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___(
                                   (__int64)v23,
                                   (__int64)&v35,

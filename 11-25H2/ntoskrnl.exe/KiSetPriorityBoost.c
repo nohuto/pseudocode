@@ -17,7 +17,7 @@
 unsigned __int64 __fastcall KiSetPriorityBoost(__int64 a1, __int64 a2, int a3, unsigned __int64 a4, unsigned int a5)
 {
   __int64 v7; // rdx
-  __int64 v8; // rcx
+  _KTHREAD *v8; // rcx
   int v9; // r9d
   __int64 *v10; // r10
   unsigned __int64 v11; // rax
@@ -30,7 +30,7 @@ unsigned __int64 __fastcall KiSetPriorityBoost(__int64 a1, __int64 a2, int a3, u
   }
   else
   {
-    KiUpdateThreadPriority(0LL, v7, a2, v9, 0);
+    KiUpdateThreadPriority(0LL, v7, (struct _KTHREAD *)a2, v9, 0);
   }
   v11 = *(_QWORD *)(a2 + 32);
   if ( a4 > v11 || (result = v11 - a4, result < a5) )

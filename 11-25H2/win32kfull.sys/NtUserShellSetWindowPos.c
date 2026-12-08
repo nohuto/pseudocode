@@ -75,9 +75,9 @@ __int64 __fastcall NtUserShellSetWindowPos(
   __int64 v42; // rcx
   __int64 v43; // rax
   char v44; // si
-  __int64 v45; // rax
+  void *v45; // r9
   char v46; // si
-  __int64 v47; // rax
+  void *v47; // r9
   __int64 v48; // rdx
   char v49; // si
   void *v50; // r9
@@ -127,7 +127,7 @@ __int64 __fastcall NtUserShellSetWindowPos(
   char v95; // [rsp+61h] [rbp-B7h]
   char v96; // [rsp+61h] [rbp-B7h]
   char v97; // [rsp+64h] [rbp-B4h]
-  int v98; // [rsp+68h] [rbp-B0h]
+  unsigned int v98; // [rsp+68h] [rbp-B0h]
   __int64 v101; // [rsp+98h] [rbp-80h]
   __int64 v102[3]; // [rsp+A0h] [rbp-78h] BYREF
   _BYTE v103[16]; // [rsp+B8h] [rbp-60h] BYREF
@@ -366,16 +366,8 @@ LABEL_19:
       v44 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v45 = W32GetUserSessionState(WPP_GLOBAL_Control, v35);
-        WPP_RECORDER_AND_TRACE_SF_qdqd(
-          WPP_GLOBAL_Control->Logger,
-          v9,
-          v44,
-          *(void **)(v45 + 56744),
-          v90,
-          v91,
-          0x42u,
-          v92);
+        v45 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v35) + 56744);
+        WPP_RECORDER_AND_TRACE_SF_qdqd(WPP_GLOBAL_Control->Logger, v9, v44, v45, v90, v91, 0x42u, v92);
       }
       goto LABEL_9;
     }
@@ -390,16 +382,8 @@ LABEL_19:
       v46 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v47 = W32GetUserSessionState(WPP_GLOBAL_Control, v35);
-        WPP_RECORDER_AND_TRACE_SF_qdqd(
-          WPP_GLOBAL_Control->Logger,
-          v9,
-          v46,
-          *(void **)(v47 + 56744),
-          v90,
-          v91,
-          0x43u,
-          v92);
+        v47 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v35) + 56744);
+        WPP_RECORDER_AND_TRACE_SF_qdqd(WPP_GLOBAL_Control->Logger, v9, v46, v47, v90, v91, 0x43u, v92);
       }
       goto LABEL_19;
     }

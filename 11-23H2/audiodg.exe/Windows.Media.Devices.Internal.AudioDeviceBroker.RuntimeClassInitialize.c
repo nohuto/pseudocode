@@ -20,7 +20,7 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBroker::Runtime
         void *a2)
 {
   void *v4; // rax
-  __int64 v5; // rbx
+  IUnknownVtbl *v5; // rbx
   __int64 v6; // rcx
   int v7; // esi
   void *v8; // rax
@@ -42,7 +42,7 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBroker::Runtime
   RTL_SRWLOCK *v25; // [rsp+80h] [rbp+30h] BYREF
   HANDLE v26; // [rsp+88h] [rbp+38h] BYREF
   __int64 v27; // [rsp+90h] [rbp+40h] BYREF
-  __int64 v28; // [rsp+98h] [rbp+48h] BYREF
+  struct IUnknown v28; // [rsp+98h] [rbp+48h] BYREF
 
   v26 = a2;
   v25 = 0LL;
@@ -53,15 +53,15 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBroker::Runtime
   v4 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
   if ( v4 )
   {
-    v5 = Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *>,Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>>::*)(Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_29cc984d3fc8a0f639482bc84a6e6ba6_,-1,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_29cc984d3fc8a0f639482bc84a6e6ba6_,-1,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>(
-           (__int64)v4,
-           (__int64)&v22);
+    v5 = (IUnknownVtbl *)Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *>,Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>>::*)(Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_29cc984d3fc8a0f639482bc84a6e6ba6_,-1,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_29cc984d3fc8a0f639482bc84a6e6ba6_,-1,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>(
+                           (__int64)v4,
+                           (__int64)&v22);
   }
   else
   {
     v5 = 0LL;
   }
-  v28 = v5;
+  v28.lpVtbl = v5;
   if ( !a2 )
   {
     v7 = -2147467261;
@@ -138,7 +138,7 @@ LABEL_27:
     goto LABEL_27;
   }
   v16 = v25;
-  v17 = (*((__int64 (__fastcall **)(RTL_SRWLOCK *, __int64, __int64 *))v25->Ptr + 8))(v25, v5, &v27);
+  v17 = (*((__int64 (__fastcall **)(RTL_SRWLOCK *, IUnknownVtbl *, __int64 *))v25->Ptr + 8))(v25, v5, &v27);
   v7 = v17;
   if ( v17 < 0 )
   {

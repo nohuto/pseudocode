@@ -245,7 +245,7 @@ LABEL_15:
   }
   if ( (v21 & 0x20) == 0 )
   {
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(a3 + 184), a3, 4);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a3 + 184), a3, 4);
     v80 = 1;
     if ( (*(_DWORD *)(a3 + 200) & 0x20) == 0 )
     {

@@ -124,7 +124,7 @@ __int64 __fastcall IppPacketizeDatagrams(__int64 a1, char a2)
   __int64 v75; // rdx
   __int64 (__fastcall *v76)(); // rax
   int v77; // eax
-  __int64 v78; // r14
+  _NET_BUFFER_LIST *v78; // r14
   int v79; // r15d
   _DWORD *IPHeaderFromNetBufferList; // rax
   int v81; // r13d
@@ -593,7 +593,7 @@ LABEL_13:
               }
               if ( v67 > v138 && (v144 & 4) != 0 )
               {
-                v78 = i;
+                v78 = (_NET_BUFFER_LIST *)i;
                 IPSecCleanupOutboundPacketState(i);
                 v79 = v147;
                 IPHeaderFromNetBufferList = IPSecGetIPHeaderFromNetBufferList(v78, v169, v147);
@@ -609,7 +609,7 @@ LABEL_13:
                                           v79,
                                           v155) )
                     {
-                      IPSecNlSendTunnelIcmpError(v78, v82, (__int64)v149, v79, v138 - v81);
+                      IPSecNlSendTunnelIcmpError((__int64)v78, v82, (__int64)v149, v79, v138 - v81);
                     }
                   }
                 }
@@ -821,7 +821,7 @@ LABEL_16:
   LODWORD(v147) = v20;
   if ( v9 && (_DWORD)v166 )
   {
-    IppTruncateTrailer(*(_QWORD *)(a1 + 8), (__int64)v19, (__int64)&v165);
+    IppTruncateTrailer(*(_QWORD *)(a1 + 8), v19, (__int64)&v165);
     v19 = v146;
     v20 = v147;
   }
@@ -978,15 +978,15 @@ LABEL_115:
     }
     if ( (char *)v76 == (char *)IppAddUdpEspHeader )
     {
-      v77 = IppAddUdpEspHeader(a1, v6, (__int64)v19);
+      v77 = IppAddUdpEspHeader(a1, v6, v19);
     }
     else if ( (char *)v76 == (char *)IppAddEspHeader )
     {
-      v77 = IppAddEspHeader(a1, v6, (__int64)v19, v21, (__int64)&v165);
+      v77 = IppAddEspHeader(a1, v6, v19, v21, (__int64)&v165);
     }
     else if ( (char *)v76 == (char *)Ipv6pAddHopByHopOptionsHeader )
     {
-      v77 = Ipv6pAddHopByHopOptionsHeader(a1, v6, (__int64)v19, v21);
+      v77 = Ipv6pAddHopByHopOptionsHeader(a1, v6, v19, v21);
     }
     else
     {

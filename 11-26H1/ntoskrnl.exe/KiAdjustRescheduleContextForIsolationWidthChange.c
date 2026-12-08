@@ -102,15 +102,14 @@ char __fastcall KiAdjustRescheduleContextForIsolationWidthChange(
         NewThread = a1->ProcessorEntries[v27].NewThread;
         v41[0] = 0LL;
         SmtIsolationThread = Prcb->SmtIsolationThread;
-        if ( (unsigned __int64)&NewThread[-1].Padding[4] + 7 <= 0xFFFFFFFFFFFFFFFCuLL
-          && !KiIsPrcbThread((__int64)NewThread) )
+        if ( (unsigned __int64)&NewThread[-1].Padding[4] + 7 <= 0xFFFFFFFFFFFFFFFCuLL && !KiIsPrcbThread(NewThread) )
         {
           if ( (*((_BYTE *)&a1->ProcessorEntries[v28].0 + 1) & 1) != 0 )
           {
             *(_DWORD *)(v33 + 116) |= 2u;
           }
           *(_BYTE *)(v33 + 565) = 1;
-          KiInsertDeferredReadyList(v41, v33);
+          KiInsertDeferredReadyList((struct _SINGLE_LIST_ENTRY *)v41, v33);
         }
         v34 = a1->ProcessorEntries[v28].AllCompareThreadStateFlags;
         a1->ProcessorEntries[v28].CompareThread = a3;
@@ -126,7 +125,7 @@ char __fastcall KiAdjustRescheduleContextForIsolationWidthChange(
         }
         *((_BYTE *)&a1->ProcessorEntries[v28].0 + 1) &= ~1u;
         a1->ProcessorEntries[v28].AllCompareThreadStateFlags = v38;
-        if ( !KiIsPrcbThread((__int64)SmtIsolationThread) )
+        if ( !KiIsPrcbThread(SmtIsolationThread) )
         {
           SmtIsolationThread->NextProcessor = *(_DWORD *)(v39 + 36);
         }

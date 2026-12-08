@@ -71,7 +71,7 @@ __int64 __fastcall WfpAlepAuthorizeReceive(
         int *a35,
         _DWORD *a36)
 {
-  __int64 v38; // r14
+  NET_BUFFER_LIST *v38; // r14
   int **v39; // r12
   __int64 v40; // rbx
   void *v41; // rsi
@@ -178,7 +178,7 @@ __int64 __fastcall WfpAlepAuthorizeReceive(
   _BYTE Source2[80]; // [rsp+1F0h] [rbp+B0h] BYREF
   __int128 v146; // [rsp+240h] [rbp+100h] BYREF
 
-  v38 = a23;
+  v38 = (NET_BUFFER_LIST *)a23;
   v39 = a6;
   v40 = a25;
   v125 = a12;
@@ -206,7 +206,7 @@ __int64 __fastcall WfpAlepAuthorizeReceive(
   v136 = 0LL;
   v138 = 0LL;
   v124 = a6;
-  v123 = v38;
+  v123 = (__int64)v38;
   v118 = 0LL;
   v132 = 0LL;
   v133 = 0LL;
@@ -221,7 +221,7 @@ __int64 __fastcall WfpAlepAuthorizeReceive(
   v141 = 0LL;
   v142 = 0LL;
   v130 = 0LL;
-  PacketInfo = (char *)FwppGetPacketInfo(v38);
+  PacketInfo = (char *)FwppGetPacketInfo((__int64)v38);
   v43 = PacketInfo;
   if ( v38 && PacketInfo && PacketInfo != MmBadPointer )
   {
@@ -340,7 +340,7 @@ LABEL_50:
       v72 = v105;
       goto LABEL_51;
     }
-    v38 = v123;
+    v38 = (NET_BUFFER_LIST *)v123;
     v39 = v124;
   }
   v51 = 0;
@@ -460,7 +460,7 @@ LABEL_26:
     v60,
     a3,
     (__int64)v39,
-    v38,
+    (__int64)v38,
     0LL,
     0LL,
     0LL,
@@ -596,7 +596,7 @@ LABEL_157:
   *(_OWORD *)(v46 + 162) = *(_OWORD *)(SpinLock[61] + 192);
   v102 = (_DWORD *)v146;
   *(_OWORD *)(v46 + 166) = *(_OWORD *)(SpinLock[61] + 208);
-  inserted = WfpAleClassify((unsigned __int16 *)&v140, (__int64)v46, v38, v67, v113, v102);
+  inserted = WfpAleClassify((unsigned __int16 *)&v140, (__int64)v46, (__int64)v38, v67, v113, v102);
   v70 = 1;
   if ( inserted )
   {

@@ -23,14 +23,14 @@ __int64 __fastcall RtlpHpHeapDestroy(__int64 a1)
   _QWORD *v7; // rdx
   unsigned __int64 v8; // rsi
   char v9; // al
-  unsigned __int64 v10; // r14
+  __int64 v10; // r14
   unsigned __int64 v11; // rdi
-  ULONG_PTR v12; // rax
+  __int64 v12; // rax
   int v13; // r8d
   __int128 v15; // [rsp+20h] [rbp-38h] BYREF
   __int128 v16[2]; // [rsp+30h] [rbp-28h] BYREF
   __int64 v17; // [rsp+60h] [rbp+8h] BYREF
-  ULONG_PTR v18; // [rsp+68h] [rbp+10h] BYREF
+  __int64 v18; // [rsp+68h] [rbp+10h] BYREF
 
   v17 = a1;
   v1 = a1 + 72;
@@ -113,7 +113,7 @@ LABEL_17:
     {
       v13 = 16809984;
     }
-    RtlpHpFreeVA((unsigned __int64 *)&v17, &v18, v13, v16);
+    RtlpHpFreeVA((unsigned __int64 *)&v17, (ULONG_PTR *)&v18, v13, v16);
   }
   else
   {

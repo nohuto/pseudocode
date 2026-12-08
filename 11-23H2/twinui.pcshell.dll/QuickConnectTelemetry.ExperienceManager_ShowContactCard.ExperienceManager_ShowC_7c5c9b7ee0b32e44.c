@@ -18,47 +18,49 @@ char __fastcall QuickConnectTelemetry::ExperienceManager_ShowContactCard::Experi
         int *a7,
         int *a8,
         int *a9,
-        int *a10)
+        int *a10,
+        __int64 a11)
 {
-  __int64 *v14; // rax
-  __int64 v15; // r9
-  __int64 v16; // r10
-  const GUID *v17; // r8
-  int v18; // xmm1_4
-  int v20; // [rsp+70h] [rbp-9h] BYREF
-  int v21; // [rsp+74h] [rbp-5h] BYREF
-  int v22; // [rsp+78h] [rbp-1h] BYREF
-  int v23; // [rsp+7Ch] [rbp+3h] BYREF
-  int v24; // [rsp+80h] [rbp+7h] BYREF
-  int v25; // [rsp+84h] [rbp+Bh] BYREF
-  int v26; // [rsp+88h] [rbp+Fh] BYREF
-  int v27; // [rsp+8Ch] [rbp+13h] BYREF
-  char v28; // [rsp+B0h] [rbp+37h] BYREF
+  __int64 *v15; // rax
+  __int64 v16; // r9
+  __int64 v17; // r10
+  const GUID *v18; // r8
+  int v19; // xmm1_4
+  int v21; // [rsp+70h] [rbp-9h] BYREF
+  int v22; // [rsp+74h] [rbp-5h] BYREF
+  int v23; // [rsp+78h] [rbp-1h] BYREF
+  int v24; // [rsp+7Ch] [rbp+3h] BYREF
+  int v25; // [rsp+80h] [rbp+7h] BYREF
+  int v26; // [rsp+84h] [rbp+Bh] BYREF
+  int v27; // [rsp+88h] [rbp+Fh] BYREF
+  int v28; // [rsp+8Ch] [rbp+13h] BYREF
+  char v29; // [rsp+B0h] [rbp+37h] BYREF
 
-  v14 = wil::details::static_lazy<QuickConnectLoggingProvider>::get(
+  v15 = wil::details::static_lazy<QuickConnectLoggingProvider>::get(
           a1,
           (void (__cdecl *)())_lambda_f050a8947b8d1270f7eda0e498aa88e8_::_lambda_invoker_cdecl_);
-  if ( *(_DWORD *)v14[1] > 5u )
+  if ( *(_DWORD *)v15[1] > 5u )
   {
-    LOBYTE(v14) = tlgKeywordOn(v14[1], 0x200000000000LL);
-    if ( (_BYTE)v14 )
+    LOBYTE(v15) = tlgKeywordOn(v15[1], 0x200000000000LL);
+    if ( (_BYTE)v15 )
     {
-      v17 = (const GUID *)(*(_QWORD *)(a1 + 48) + 8LL);
-      v20 = *a10;
-      v21 = *a9;
-      v22 = *a8;
-      v23 = *a7;
-      v24 = *a6;
-      v26 = *a4;
-      v18 = *a5;
-      v28 = *a2;
-      v25 = v18;
-      v27 = *a3;
-      LOBYTE(v14) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-                      v16,
-                      byte_18084F3A2,
+      v18 = (const GUID *)(*(_QWORD *)(a1 + 48) + 8LL);
+      v21 = *a10;
+      v22 = *a9;
+      v23 = *a8;
+      v24 = *a7;
+      v25 = *a6;
+      v27 = *a4;
+      v19 = *a5;
+      v29 = *a2;
+      v26 = v19;
+      v28 = *a3;
+      LOBYTE(v15) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
                       v17,
-                      v15,
+                      byte_18084F3A2,
+                      v18,
+                      v16,
+                      (__int64)&v29,
                       (__int64)&v28,
                       (__int64)&v27,
                       (__int64)&v26,
@@ -66,9 +68,8 @@ char __fastcall QuickConnectTelemetry::ExperienceManager_ShowContactCard::Experi
                       (__int64)&v24,
                       (__int64)&v23,
                       (__int64)&v22,
-                      (__int64)&v21,
-                      (__int64)&v20);
+                      (__int64)&v21);
     }
   }
-  return (char)v14;
+  return (char)v15;
 }

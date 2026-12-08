@@ -7,11 +7,11 @@
  *     PpmHvSetVirtualProcessorQos
  */
 
-void __fastcall PoSetProcessorQosForBugcheck(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall PoSetProcessorQosForBugcheck(struct _KPRCB *a1, __int64 a2, __int64 a3)
 {
-  __int64 v3; // rax
+  _PROC_PERF_DOMAIN *Domain; // rax
 
-  if ( *(_DWORD *)(a1 + 35548) )
+  if ( a1->PowerState.ResolvedQosClass )
   {
     if ( PpmPerfVmQosSupported )
     {
@@ -19,11 +19,11 @@ void __fastcall PoSetProcessorQosForBugcheck(__int64 a1, __int64 a2, __int64 a3)
     }
     else if ( PpmPerfSchedulerDirectedPerfStatesSupported )
     {
-      v3 = *(_QWORD *)(a1 + 35392);
-      if ( v3 )
+      Domain = a1->PowerState.CheckContext.Domain;
+      if ( Domain )
       {
         LOBYTE(a3) = 1;
-        guard_dispatch_icall_no_overrides(*(_QWORD *)(*(_QWORD *)(a1 + 35400) + 8LL), v3 + 872, a3);
+        guard_dispatch_icall_no_overrides(a1->PowerState.CheckContext.Constraint->PerfContext, Domain->QosSelection, a3);
       }
     }
   }

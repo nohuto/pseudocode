@@ -49,7 +49,7 @@ __int64 __fastcall GamingOverlayExperienceManager::RuntimeClassInitialize(
   int v18; // eax
   unsigned int v19; // ebx
   int v20[2]; // [rsp+20h] [rbp-48h] BYREF
-  Microsoft::WRL::Details **v21; // [rsp+28h] [rbp-40h] BYREF
+  __int64 *v21; // [rsp+28h] [rbp-40h] BYREF
   Microsoft::WRL::Details *v22; // [rsp+30h] [rbp-38h]
   __int64 v23[2]; // [rsp+38h] [rbp-30h] BYREF
   Microsoft::WRL::Details *v24; // [rsp+48h] [rbp-20h] BYREF
@@ -77,16 +77,16 @@ __int64 __fastcall GamingOverlayExperienceManager::RuntimeClassInitialize(
   v5 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
                     (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v21,
                     (const enum winrt::WindowsUdk::UI::Shell::ShellView *)v20);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 69, v5);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 69, v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
   v24 = 0LL;
-  v21 = &v24;
-  v6 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *((__int64 **)&v21);
+  v21 = (__int64 *)&v24;
+  v6 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v21);
   v7 = Microsoft::WRL::AsWeak<GamingOverlayExperienceManager>((volatile signed __int64 *)this, v6);
   v9 = v7;
   if ( v7 >= 0 )
   {
-    v21 = (Microsoft::WRL::Details **)this;
+    v21 = (__int64 *)this;
     v22 = v24;
     if ( v24 )
     {
@@ -116,7 +116,7 @@ __int64 __fastcall GamingOverlayExperienceManager::RuntimeClassInitialize(
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)v20);
     }
-    v21 = (Microsoft::WRL::Details **)this;
+    v21 = (__int64 *)this;
     v22 = v24;
     if ( v24 )
     {

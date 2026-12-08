@@ -15,8 +15,8 @@
 void __fastcall WbReleaseLeastRecentlyUsedHeapExecutedBlocks(__int64 a1, int a2)
 {
   int v2; // r15d
-  unsigned __int64 *v3; // rbp
-  unsigned __int64 *v5; // rdi
+  _EX_RUNDOWN_REF *v3; // rbp
+  _EX_RUNDOWN_REF *v5; // rdi
   _QWORD *v6; // r14
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v8; // rax
@@ -36,8 +36,8 @@ void __fastcall WbReleaseLeastRecentlyUsedHeapExecutedBlocks(__int64 a1, int a2)
   if ( a2 > 0 )
   {
     v2 = a2;
-    v3 = (unsigned __int64 *)(a1 + 48);
-    v5 = (unsigned __int64 *)(a1 + 80);
+    v3 = (_EX_RUNDOWN_REF *)(a1 + 48);
+    v5 = (_EX_RUNDOWN_REF *)(a1 + 80);
     v6 = (_QWORD *)(a1 + 64);
     do
     {
@@ -48,7 +48,7 @@ void __fastcall WbReleaseLeastRecentlyUsedHeapExecutedBlocks(__int64 a1, int a2)
       v9 = v8;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
       {
-        ExfAcquirePushLockExclusiveEx(v3, v8, (__int64)v3);
+        ExfAcquirePushLockExclusiveEx(&v3->Count, v8, (__int64)v3);
       }
       if ( v9 )
       {
@@ -58,7 +58,7 @@ void __fastcall WbReleaseLeastRecentlyUsedHeapExecutedBlocks(__int64 a1, int a2)
       v11 = v10;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
       {
-        ExfAcquirePushLockExclusiveEx(v5, v10, (__int64)v5);
+        ExfAcquirePushLockExclusiveEx(&v5->Count, v10, (__int64)v5);
       }
       if ( v11 )
       {
@@ -87,7 +87,7 @@ void __fastcall WbReleaseLeastRecentlyUsedHeapExecutedBlocks(__int64 a1, int a2)
       v15 = _InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v15 & 2) != 0 && (v15 & 4) == 0 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v5);
+        ExfTryToWakePushLock(v5);
       }
       KeAbPostRelease((ULONG_PTR)v5);
       if ( v14 )
@@ -102,7 +102,7 @@ void __fastcall WbReleaseLeastRecentlyUsedHeapExecutedBlocks(__int64 a1, int a2)
       v17 = _InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v17 & 2) != 0 && (v17 & 4) == 0 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v3);
+        ExfTryToWakePushLock(v3);
       }
       KeAbPostRelease((ULONG_PTR)v3);
       v18 = KeGetCurrentThread();

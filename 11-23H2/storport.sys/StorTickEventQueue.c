@@ -120,7 +120,7 @@ LABEL_29:
           {
             v23 = *(_QWORD *)(v22 + 24);
             *(_OWORD *)BugCheckParameter2 = 0LL;
-            RaidDriverGetName(*(_QWORD *)(v23 + 16), (__int64)BugCheckParameter2);
+            RaidDriverGetName(*(_QWORD *)(v23 + 16), (UNICODE_STRING *)BugCheckParameter2);
             if ( MiniportBugActionPolicy == 1 )
             {
               StorEtwMiniportBugResetBrokenEvent(

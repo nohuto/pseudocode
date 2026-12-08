@@ -42,7 +42,7 @@ void __fastcall __noreturn ExpWorkerFactoryManagerThread(PVOID StartContext)
         }
         ExpWorkerFactoryDeferredThreadCreation();
         KeRegisterObjectNotification(
-          (__int64)&ExpWorkerFactoryThreadCreationTimer,
+          &ExpWorkerFactoryThreadCreationTimer,
           (__int64)&ExpWorkerFactoryManagerQueue,
           (__int64)&ExpWorkerFactoryThreadCreationBlock);
       }
@@ -83,7 +83,7 @@ LABEL_18:
     else
     {
       v7 = 0;
-      KeRegisterObjectNotification((__int64)&v1[-9].Blink, (__int64)&ExpWorkerFactoryManagerQueue, (__int64)v1);
+      KeRegisterObjectNotification((_KTIMER *)&v1[-9].Blink, (__int64)&ExpWorkerFactoryManagerQueue, (__int64)v1);
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     if ( v7 )

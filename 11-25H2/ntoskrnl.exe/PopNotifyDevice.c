@@ -51,7 +51,7 @@ void __fastcall PopNotifyDevice(__int64 a1, __int64 a2)
   v12[-1].Control = -32;
   if ( (xmmword_140FC7B50 & 0x8000) != 0 )
   {
-    PopLogNotifyDevice(*(_QWORD *)(a2 + 48), a2, (__int64)v10);
+    PopLogNotifyDevice(*(_QWORD *)(a2 + 48), a2, v10);
   }
   if ( (unsigned __int8)(*(_BYTE *)a1 - 2) <= 1u && v8 > 1 )
   {

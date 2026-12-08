@@ -21,7 +21,7 @@ __int64 __fastcall SystemSettings::DataModel::CShareHistoryCountSetting::GetPoss
         SystemSettings::DataModel::CShareHistoryCountSetting *this,
         struct IInspectable **a2)
 {
-  __int64 *v4; // rdi
+  RTL_SRWLOCK *v4; // rdi
   _DWORD *v5; // rcx
   struct IInspectable *v6; // rax
   __int64 v7; // rbx
@@ -31,7 +31,7 @@ __int64 __fastcall SystemSettings::DataModel::CShareHistoryCountSetting::GetPoss
   struct IInspectable *v12; // [rsp+60h] [rbp+20h] BYREF
 
   *a2 = 0LL;
-  v4 = (__int64 *)((char *)this + 240);
+  v4 = (RTL_SRWLOCK *)((char *)this + 240);
   v5 = (_DWORD *)*((_QWORD *)this + 30);
   if ( v5 )
   {
@@ -40,7 +40,7 @@ __int64 __fastcall SystemSettings::DataModel::CShareHistoryCountSetting::GetPoss
   else
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v4);
-    *v4 = 0LL;
+    v4->Ptr = 0LL;
     v6 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v12 = v6;
     v7 = 0LL;
@@ -52,7 +52,7 @@ __int64 __fastcall SystemSettings::DataModel::CShareHistoryCountSetting::GetPoss
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v12);
     if ( v7 )
     {
-      *v4 = v7;
+      v4->Ptr = (PVOID)v7;
       v8 = 0;
     }
     else
@@ -77,7 +77,7 @@ __int64 __fastcall SystemSettings::DataModel::CShareHistoryCountSetting::GetPoss
         if ( v8 >= 0 )
         {
           v8 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                 *v4,
+                 (__int64)v4->Ptr,
                  0,
                  (__int64)v12,
                  1);
@@ -91,9 +91,9 @@ __int64 __fastcall SystemSettings::DataModel::CShareHistoryCountSetting::GetPoss
       }
     }
     return (unsigned int)Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                           *v4,
+                           (__int64)v4->Ptr,
                            &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                           a2);
+                           (struct IInspectable *)a2);
   }
   return (unsigned int)v8;
 }

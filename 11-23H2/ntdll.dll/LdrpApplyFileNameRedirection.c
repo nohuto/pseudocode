@@ -25,7 +25,7 @@ __int64 __fastcall LdrpApplyFileNameRedirection(
   UNICODE_STRING *v9; // rbp
   _BYTE *ApiSetMap; // rbx
   int v11; // eax
-  __int16 v12; // di
+  unsigned __int16 Length; // di
   int appended; // ebx
   __int16 v14; // ax
   char v15; // al
@@ -34,7 +34,7 @@ __int64 __fastcall LdrpApplyFileNameRedirection(
   const WCHAR *NtSystemRoot; // rax
   _RTL_USER_PROCESS_PARAMETERS *ProcessParameters; // rax
   bool v21; // zf
-  const void *v22[2]; // [rsp+50h] [rbp-58h] BYREF
+  UNICODE_STRING v22; // [rsp+50h] [rbp-58h] BYREF
   UNICODE_STRING DynamicString; // [rsp+60h] [rbp-48h] BYREF
   _UNICODE_STRING DestinationString; // [rsp+70h] [rbp-38h] BYREF
 
@@ -44,12 +44,12 @@ __int64 __fastcall LdrpApplyFileNameRedirection(
   ApiSetMap = v5->ApiSetMap;
   *a5 = 0;
   LdrpLogDllState(0LL, a2, 5328);
-  v11 = ApiSetResolveToHost(ApiSetMap, &v9->Length, (a1 + 88) & -(__int64)(a1 != 0), (char *)&a5, (__int64)v22);
-  v12 = (__int16)v22[0];
+  v11 = ApiSetResolveToHost(ApiSetMap, &v9->Length, (a1 + 88) & -(__int64)(a1 != 0), (char *)&a5, &v22);
+  Length = v22.Length;
   appended = v11;
   if ( v11 >= 0 && (_BYTE)a5 )
   {
-    if ( LOWORD(v22[0]) )
+    if ( v22.Length )
     {
       v14 = 5329;
     }
@@ -65,7 +65,7 @@ __int64 __fastcall LdrpApplyFileNameRedirection(
   LdrpLogDllState(0LL, &v9->Length, v14);
   if ( (_BYTE)a5 )
   {
-    if ( !v12 )
+    if ( !Length )
     {
       return (unsigned int)-1073740671;
     }
@@ -74,7 +74,7 @@ __int64 __fastcall LdrpApplyFileNameRedirection(
     RtlInitUnicodeString(&DestinationString, NtSystemRoot);
     LdrpAppendUnicodeStringToFilenameBuffer(a4, (const void **)&DestinationString);
     LdrpAppendUnicodeStringToFilenameBuffer(a4, (const void **)&SlashSystem32SlashString);
-    appended = LdrpAppendUnicodeStringToFilenameBuffer(a4, v22);
+    appended = LdrpAppendUnicodeStringToFilenameBuffer(a4, (const void **)&v22);
     if ( appended < 0 )
     {
       return (unsigned int)appended;
@@ -111,7 +111,7 @@ __int64 __fastcall LdrpApplyFileNameRedirection(
     {
       *v7 = 1;
       LdrpGetFullPath(&DynamicString.Length, (__int64)a4);
-      LdrpFreeUnicodeString((__int64)&DynamicString);
+      LdrpFreeUnicodeString(&DynamicString);
     }
     else if ( v16 == STATUS_SXS_KEY_NOT_FOUND )
     {

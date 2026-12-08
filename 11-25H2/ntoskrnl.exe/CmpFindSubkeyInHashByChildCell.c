@@ -47,7 +47,7 @@ __int64 __fastcall CmpFindSubkeyInHashByChildCell(
   __int64 *v24; // rsi
   signed __int32 v25; // eax
   signed __int32 v26; // ett
-  __int64 v27; // rdi
+  ULONG_PTR v27; // rdi
   __int64 i; // rcx
   ULONG_PTR v29; // rdi
   unsigned int v30; // eax
@@ -60,7 +60,7 @@ __int64 __fastcall CmpFindSubkeyInHashByChildCell(
   __int16 v38; // cx
   unsigned int v39; // eax
   unsigned int v40; // ecx
-  __int64 v41; // rcx
+  ULONG_PTR v41; // rcx
   __int16 v42; // cx
   __int16 v43; // cx
   __int16 v44; // ax

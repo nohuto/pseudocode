@@ -24,9 +24,7 @@ __int64 __fastcall CItemTile::_InitAlternateName(CItemTile *this)
   unsigned __int16 *v9; // rax
   unsigned __int16 *v10; // rdi
   __int64 v12; // [rsp+20h] [rbp-58h] BYREF
-  __int128 v13; // [rsp+28h] [rbp-50h] BYREF
-  __int128 v14; // [rsp+38h] [rbp-40h]
-  __int128 v15; // [rsp+48h] [rbp-30h]
+  struct CONFIRM_CONFLICT_ITEM v13; // [rsp+28h] [rbp-50h] BYREF
 
   v2 = -2147023728;
   v3 = StrToID((__int64)L"tileExplanation");
@@ -34,10 +32,11 @@ __int64 __fastcall CItemTile::_InitAlternateName(CItemTile *this)
   if ( Descendent )
   {
     v5 = *((_QWORD *)this + 26);
-    v13 = 0LL;
-    v14 = 0LL;
-    v15 = 0LL;
-    v2 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int128 *))(*(_QWORD *)v5 + 32LL))(v5, 0LL, &v13);
+    memset(&v13, 0, sizeof(v13));
+    v2 = (*(__int64 (__fastcall **)(__int64, _QWORD, struct CONFIRM_CONFLICT_ITEM *))(*(_QWORD *)v5 + 32LL))(
+           v5,
+           0LL,
+           &v13);
     if ( v2 >= 0 )
     {
       v12 = 0LL;
@@ -50,7 +49,7 @@ __int64 __fastcall CItemTile::_InitAlternateName(CItemTile *this)
         v10 = v9;
         if ( v9 )
         {
-          v2 = StringCchPrintfW(v9, v8, v7, (_QWORD)v14);
+          v2 = StringCchPrintfW(v9, v8, v7, v13.pszAlternateName);
           if ( v2 >= 0 )
           {
             v2 = _SetElement(Descendent, 0LL, v10);
@@ -59,7 +58,7 @@ __int64 __fastcall CItemTile::_InitAlternateName(CItemTile *this)
         }
         DirectUI::Value::Release(v12);
       }
-      FreeConfirmConflictItem((__int64 *)&v13);
+      FreeConfirmConflictItem(&v13);
     }
   }
   return (unsigned int)v2;

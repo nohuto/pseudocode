@@ -40,8 +40,8 @@ void __fastcall MiReplacePageTablePage(__int64 a1)
   __int128 v20; // [rsp+20h] [rbp-38h] BYREF
   __int128 v21; // [rsp+30h] [rbp-28h]
   unsigned __int64 v22; // [rsp+40h] [rbp-18h]
-  unsigned int v23; // [rsp+A0h] [rbp+48h] BYREF
-  unsigned int v24; // [rsp+A8h] [rbp+50h] BYREF
+  _KSCHEDULING_GROUP_POLICY v23; // [rsp+A0h] [rbp+48h] BYREF
+  _KSCHEDULING_GROUP_POLICY v24; // [rsp+A8h] [rbp+50h] BYREF
   unsigned __int64 *v25; // [rsp+B0h] [rbp+58h]
   __int64 v26; // [rsp+B8h] [rbp+60h]
 
@@ -68,7 +68,7 @@ void __fastcall MiReplacePageTablePage(__int64 a1)
   v8 = 48 * v1 - 0x220000000000LL;
   if ( (v7[2].m128i_i64[1] & 0xFFFFFFFFFFLL) == v3 )
   {
-    v23 = 1;
+    v23.Value = 1;
     if ( *(_DWORD *)(a1 + 64) == 1 )
     {
       v6 = *(_QWORD *)(*(_QWORD *)(a1 + 48) + 40LL) >> 12;
@@ -76,9 +76,9 @@ void __fastcall MiReplacePageTablePage(__int64 a1)
   }
   else
   {
-    v23 = 0;
+    v23.Value = 0;
   }
-  UltraMapping = MiGetUltraMapping(*(_QWORD *)(a1 + 16) + 96LL, 3LL, 1LL, 4LL);
+  UltraMapping = MiGetUltraMapping(*(_QWORD *)(a1 + 16) + 96LL, 3LL, 1LL, 4);
   v25 = (unsigned __int64 *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(4, v8);
   ValidPte = MiMakeValidPte(v11, v26, ProtectionPfnCompatible | 0xA0000000);
@@ -123,7 +123,7 @@ LABEL_30:
     return;
   }
   v13 = DWORD2(v20);
-  v24 = 0;
+  v24.Value = 0;
   if ( DWORD2(v20) )
   {
     while ( _interlockedbittestandset64(&v7[1].m128i_i32[2], 0x3FuLL) )
@@ -147,7 +147,7 @@ LABEL_30:
     }
   }
   v14 = v7[1].m128i_i64[1];
-  if ( !v23
+  if ( !v23.Value
     && (unsigned __int16)v14 != (unsigned __int64)(unsigned int)(v13 + v20 - HIDWORD(v20) - v21 - DWORD1(v20) + 1) )
   {
     v5 = 1;
@@ -162,7 +162,7 @@ LABEL_57:
     goto LABEL_57;
   }
   v15 = 48 * v3 - 0x220000000000LL;
-  v24 = 0;
+  v24.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
   {
     do
@@ -177,9 +177,9 @@ LABEL_57:
   MiCopyPageTablePageTransitionPtes((__int64)&v20, (_QWORD *)a1);
   MiCopyPageTablePageValidPtes((int *)&v20, (_QWORD *)a1);
   *v25 = 0LL;
-  if ( v23 )
+  if ( v23.Value )
   {
-    v23 = 0;
+    v23.Value = 0;
     while ( _interlockedbittestandset64(&v7[1].m128i_i32[2], 0x3FuLL) )
     {
       do
@@ -188,7 +188,7 @@ LABEL_57:
       }
       while ( v7[1].m128i_i64[1] < 0 );
     }
-    v23 = 0;
+    v23.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
     {
       do

@@ -10,12 +10,15 @@
  *     ?_Throw_tree_length_error@std@@YAXXZ
  */
 
-__int64 __fastcall std::map<int,std::wstring>::_Try_emplace<int const &,>(__int64 *a1, __int64 a2, int *a3)
+__int64 __fastcall std::map<int,std::wstring>::_Try_emplace<int const &,>(
+        __int64 *a1,
+        __int64 a2,
+        struct IInspectable *a3)
 {
   __int64 v3; // r9
   __int64 v6; // rdx
   __int64 v7; // rax
-  int v8; // ecx
+  int lpVtbl; // ecx
   _QWORD *v9; // rax
   __int64 v10; // rbx
   __int128 v12; // [rsp+30h] [rbp-48h] BYREF
@@ -29,11 +32,11 @@ __int64 __fastcall std::map<int,std::wstring>::_Try_emplace<int const &,>(__int6
   *(_QWORD *)&v14 = v7;
   if ( !*(_BYTE *)(v7 + 25) )
   {
-    v8 = *a3;
+    lpVtbl = (int)a3->lpVtbl;
     do
     {
       *(_QWORD *)&v14 = v7;
-      if ( *(_DWORD *)(v7 + 32) >= v8 )
+      if ( *(_DWORD *)(v7 + 32) >= lpVtbl )
       {
         v6 = v7;
         DWORD2(v14) = 1;
@@ -47,7 +50,7 @@ __int64 __fastcall std::map<int,std::wstring>::_Try_emplace<int const &,>(__int6
     }
     while ( !*(_BYTE *)(v7 + 25) );
   }
-  if ( *(_BYTE *)(v6 + 25) || *a3 < *(_DWORD *)(v6 + 32) )
+  if ( *(_BYTE *)(v6 + 25) || SLODWORD(a3->lpVtbl) < *(_DWORD *)(v6 + 32) )
   {
     if ( a1[1] == 0x38E38E38E38E38ELL )
     {

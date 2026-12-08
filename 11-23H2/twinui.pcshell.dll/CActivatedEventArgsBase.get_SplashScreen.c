@@ -18,7 +18,7 @@ __int64 __fastcall CActivatedEventArgsBase::get_SplashScreen(
   }
   AcquireSRWLockShared((PSRWLOCK)this + 18);
   *a2 = 0LL;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)this + 11);
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)((char *)this + 88));
   *a2 = (struct Windows::ApplicationModel::Activation::ISplashScreen *)*((_QWORD *)this + 11);
   if ( this != (CActivatedEventArgsBase *)-144LL )
   {

@@ -13,7 +13,7 @@ __int64 __fastcall MiRestoreIdealProcessorThread(int a1)
 
   if ( a1 != -1 )
   {
-    return KeSetIdealProcessorThreadEx((__int64)KeGetCurrentThread(), a1, 0LL);
+    return KeSetIdealProcessorThreadEx(KeGetCurrentThread(), a1, 0LL);
   }
   return result;
 }

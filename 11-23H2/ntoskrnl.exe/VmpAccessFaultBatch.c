@@ -29,7 +29,7 @@ __int64 __fastcall VmpAccessFaultBatch(
   __int64 v14; // rdi
   int v15; // r15d
   __int64 v16; // rcx
-  unsigned __int64 v17; // r13
+  _RTL_BALANCED_NODE *v17; // r13
   __int64 *v18; // r8
   unsigned __int64 v19; // rdx
   unsigned __int8 v20; // cl
@@ -91,7 +91,7 @@ LABEL_31:
     }
     v15 = 0;
     v16 = 2LL * (unsigned int)v10;
-    v17 = (unsigned __int64)&a2[v16];
+    v17 = &a2[v16];
     if ( a2 < &a2[v16] )
     {
       v18 = v33;
@@ -140,7 +140,7 @@ LABEL_31:
       return 0;
     }
     v10 = 0LL;
-    if ( (unsigned __int64)a2 >= v17 )
+    if ( a2 >= v17 )
     {
       return 0;
     }
@@ -167,7 +167,7 @@ LABEL_31:
       }
       v25 += 6;
     }
-    while ( (unsigned __int64)(v25 - 4) < v17 );
+    while ( v25 - 4 < (__int64 *)v17 );
     if ( !(_DWORD)v10 )
     {
       return 0;

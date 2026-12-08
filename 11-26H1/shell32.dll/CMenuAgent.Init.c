@@ -21,7 +21,7 @@ void __fastcall CMenuAgent::Init(
   {
     CMenuAgent::CancelMenu(this, qword_18072AAD8);
     SafeRelease<CTrackPopupBar>((CBaseBar **)&qword_18072AAC8);
-    SafeRelease<IUpdatableItemSet>(&qword_18072AAD0);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&qword_18072AAD0);
     qword_18072AAD8 = a2;
   }
   ((void (__fastcall *)(struct IMenuPopup *, unsigned __int64, __int64))a4->lpVtbl->SetSubMenu)(
@@ -37,8 +37,8 @@ void __fastcall CMenuAgent::Init(
   ++*((_DWORD *)a3 + 14);
   if ( !g_menuagent )
   {
-    g_menuagent = SetWindowsHookExW(-1, CMenuAgent::MsgHook, g_hinst, 0);
+    g_menuagent = SetWindowsHookExW(-1, (HOOKPROC)CMenuAgent::MsgHook, g_hinst, 0);
   }
   dword_18072AAE0 &= ~1u;
-  GetCursorPos((LPPOINT)&dword_18072AAF0);
+  GetCursorPos((LPPOINT)&qword_18072AAF0);
 }

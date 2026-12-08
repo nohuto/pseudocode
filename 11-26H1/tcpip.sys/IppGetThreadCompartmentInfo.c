@@ -17,9 +17,9 @@
  *     <none>
  */
 
-void __fastcall IppGetThreadCompartmentInfo(__int64 a1, __int64 a2)
+void __fastcall IppGetThreadCompartmentInfo(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
 {
-  int ThreadObjectCompartmentId; // esi
+  int Next_high; // esi
   KIRQL v5; // r15
   __int64 *v6; // rdx
   __int64 *i; // rdi
@@ -28,13 +28,13 @@ void __fastcall IppGetThreadCompartmentInfo(__int64 a1, __int64 a2)
   signed __int64 v10; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
-  *(_OWORD *)a2 = 0LL;
-  *(_QWORD *)(a2 + 16) = 0LL;
-  NdisGetThreadObjectCompartmentScope((__int64)KeGetCurrentThread(), a2, a2 + 4);
-  ThreadObjectCompartmentId = *(_DWORD *)(a2 + 4);
-  if ( !ThreadObjectCompartmentId )
+  a2->LockQueue = 0LL;
+  *(_QWORD *)&a2->OldIrql = 0LL;
+  NdisGetThreadObjectCompartmentScope((__int64)KeGetCurrentThread(), (__int64)a2, (__int64)&a2->LockQueue.Next + 4);
+  Next_high = HIDWORD(a2->LockQueue.Next);
+  if ( !Next_high )
   {
-    ThreadObjectCompartmentId = NdisGetThreadObjectCompartmentId((__int64)KeGetCurrentThread());
+    Next_high = NdisGetThreadObjectCompartmentId((__int64)KeGetCurrentThread());
   }
   v5 = KfRaiseIrql(2u);
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -46,8 +46,7 @@ void __fastcall IppGetThreadCompartmentInfo(__int64 a1, __int64 a2)
     _InterlockedIncrement((volatile signed __int32 *)(a1 + 19888));
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   }
-  v6 = (__int64 *)(*(_QWORD *)(a1 + 19872)
-                 + 16LL * (ThreadObjectCompartmentId & (unsigned int)(*(_DWORD *)(a1 + 19868) - 1)));
+  v6 = (__int64 *)(*(_QWORD *)(a1 + 19872) + 16LL * (Next_high & (unsigned int)(*(_DWORD *)(a1 + 19868) - 1)));
   for ( i = (__int64 *)*v6; ; i = (__int64 *)*i )
   {
     if ( i == v6 )
@@ -56,7 +55,7 @@ void __fastcall IppGetThreadCompartmentInfo(__int64 a1, __int64 a2)
       KeLowerIrql(v5);
       return;
     }
-    if ( *((_DWORD *)i - 12) == ThreadObjectCompartmentId )
+    if ( *((_DWORD *)i - 12) == Next_high )
     {
       break;
     }
@@ -69,7 +68,7 @@ void __fastcall IppGetThreadCompartmentInfo(__int64 a1, __int64 a2)
   KeLowerIrql(v5);
   if ( i != (__int64 *)48 )
   {
-    *(_OWORD *)(a2 + 8) = *(_OWORD *)((char *)i - 44);
+    *(_OWORD *)&a2->LockQueue.Lock = *(_OWORD *)((char *)i - 44);
     v8 = _InterlockedExchangeAdd64(i - 2, 0xFFFFFFFFFFFFFFFFuLL);
     v9 = v8 <= 1;
     v10 = v8 - 1;
@@ -79,7 +78,11 @@ void __fastcall IppGetThreadCompartmentInfo(__int64 a1, __int64 a2)
       {
         __fastfail(0xEu);
       }
-      IoQueueWorkItem((PIO_WORKITEM)i[10], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, i - 6);
+      IoQueueWorkItem(
+        (PIO_WORKITEM)i[10],
+        (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+        DelayedWorkQueue,
+        i - 6);
     }
   }
 }

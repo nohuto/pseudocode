@@ -125,7 +125,16 @@ __int64 __fastcall MulDrawStream(
   if ( v15 )
   {
     MULTISURF::MULTISURF((MULTISURF *)v80, v9);
-    v57 = EngDrawStream(v81, *(__int64 *)v79, (__int64)a3, (__int64)a4, v68, (int *)v67, a7, (_DWORD *)v66, a9);
+    v57 = EngDrawStream(
+            v81,
+            *(__int64 *)v79,
+            (__int64)a3,
+            (__int64)a4,
+            v68,
+            (struct _POINTL *)v67,
+            a7,
+            (_DWORD *)v66,
+            a9);
     v14 = v57;
     MULTISURF::~MULTISURF((MULTISURF *)v80);
   }

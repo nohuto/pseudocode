@@ -69,11 +69,10 @@ __int64 __fastcall InputDialMenuStateModel::ProcessEvent(__int64 a1, int a2, __i
   int v26; // ebx
   int v27; // ebx
   int v28; // ebx
-  _QWORD v29[2]; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v30; // [rsp+40h] [rbp-38h] BYREF
-  char v31[48]; // [rsp+48h] [rbp-30h] BYREF
+  HSTRING_HEADER v29; // [rsp+30h] [rbp-48h] BYREF
+  char v30[48]; // [rsp+48h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
-  __int64 v33; // [rsp+98h] [rbp+20h] BYREF
+  __int64 v32; // [rsp+98h] [rbp+20h] BYREF
 
   InputDial::InputDialTraceProvider::Info(
     "shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
@@ -315,14 +314,18 @@ LABEL_39:
     }
     return 0LL;
   }
-  v33 = *a3;
+  v32 = *a3;
   InputDial::InputDialTraceProvider::Info(
     "shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
     "na",
     1123,
     "_ProcessWindowDestroyedAsync");
-  std::shared_ptr<InputDialMenuStateModel>::shared_ptr<InputDialMenuStateModel>(v29, (_QWORD *)a1);
-  v12 = lambda_3f2721ac6dde9cf1b4a8952ec954cc17_::_lambda_3f2721ac6dde9cf1b4a8952ec954cc17__0(&v30, a1, v29, &v33);
+  std::shared_ptr<InputDialMenuStateModel>::shared_ptr<InputDialMenuStateModel>(&v29, (_QWORD *)a1);
+  v12 = lambda_3f2721ac6dde9cf1b4a8952ec954cc17_::_lambda_3f2721ac6dde9cf1b4a8952ec954cc17__0(
+          &v29.Reserved.Reserved2[16],
+          a1,
+          &v29,
+          &v32);
   v13 = *(_DWORD *)(a1 + 1352);
   v14 = operator new(48LL, (const struct std::nothrow_t *)&std::nothrow);
   v15 = v14;
@@ -347,8 +350,8 @@ LABEL_39:
   {
     (*(void (__fastcall **)(_QWORD *))(*v15 + 16LL))(v15);
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v31);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v29);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v30);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v29);
   if ( (v16 & 0x80000000) == 0 )
   {
     return 0LL;

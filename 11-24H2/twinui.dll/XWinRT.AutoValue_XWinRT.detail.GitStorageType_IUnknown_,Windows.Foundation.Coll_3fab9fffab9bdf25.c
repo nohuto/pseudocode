@@ -41,7 +41,7 @@ LABEL_18:
   if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface )
   {
     v7 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface(
-           (__int64)v5,
+           (struct IUnknown *)v5,
            &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
            &v15);
   }

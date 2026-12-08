@@ -17,13 +17,13 @@ __int64 __fastcall CCompSwapChain::ResetBackBuffer(CCompSwapChain *this)
   __int64 v3; // rcx
   unsigned __int64 v4; // rsi
   __int64 v5; // r15
-  __int64 (__fastcall *v6)(__int64, _QWORD, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, char *)); // rbx
+  __int64 (__fastcall *v6)(__int64, _QWORD, GUID *, struct ID3D11Texture2D **); // rbx
   signed __int32 v7; // eax
   unsigned int v8; // ebx
   signed __int32 v9; // eax
   __int64 v10; // rbx
   signed __int32 DeviceTextureTarget; // eax
-  __int64 (__fastcall ***v13)(_QWORD, GUID *, char *); // [rsp+60h] [rbp+8h] BYREF
+  struct ID3D11Texture2D *v13; // [rsp+60h] [rbp+8h] BYREF
 
   v2 = (__int64 *)((char *)this + 80);
   v3 = *((_QWORD *)this + 10);
@@ -39,7 +39,7 @@ __int64 __fastcall CCompSwapChain::ResetBackBuffer(CCompSwapChain *this)
   if ( v5 )
   {
     v13 = 0LL;
-    v6 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, char *)))(*(_QWORD *)v5 + 72LL);
+    v6 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, struct ID3D11Texture2D **))(*(_QWORD *)v5 + 72LL);
     wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)&v13);
     v7 = v6(v5, 0LL, &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c, &v13);
     v8 = v7;
@@ -50,7 +50,10 @@ __int64 __fastcall CCompSwapChain::ResetBackBuffer(CCompSwapChain *this)
     else
     {
       wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)this + 11);
-      v9 = (**v13)(v13, &GUID_dc8e63f3_d12b_4952_b47b_5e45026a862d, (char *)this + 88);
+      v9 = ((__int64 (__fastcall *)(struct ID3D11Texture2D *, GUID *, char *))v13->lpVtbl->QueryInterface)(
+             v13,
+             &GUID_dc8e63f3_d12b_4952_b47b_5e45026a862d,
+             (char *)this + 88);
       v8 = v9;
       if ( v9 < 0 )
       {
@@ -62,7 +65,7 @@ __int64 __fastcall CCompSwapChain::ResetBackBuffer(CCompSwapChain *this)
         wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset(v2);
         DeviceTextureTarget = CD3DDevice::CreateDeviceTextureTarget(
                                 v10,
-                                (__int64)v13,
+                                v13,
                                 *((_DWORD *)this + 28),
                                 *((_DWORD *)this + 29),
                                 *((_DWORD *)this + 32),

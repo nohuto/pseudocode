@@ -14,7 +14,7 @@ __int64 __fastcall HalpTimerClockArm(int a1, ULONG_PTR a2, unsigned __int64 *a3)
 {
   ULONG_PTR v3; // rdi
   struct _KPRCB *CurrentPrcb; // rcx
-  unsigned __int64 v7; // rsi
+  ULONG_PTR v7; // rsi
   unsigned __int64 v8; // rbx
   int v9; // ebp
   unsigned __int64 v10; // r9

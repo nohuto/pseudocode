@@ -20,7 +20,7 @@ __int64 __fastcall RtlpHpSegMgrCommitInitiate(
         PEX_SPIN_LOCK SpinLock,
         KIRQL *a6)
 {
-  unsigned __int16 v6; // di
+  volatile unsigned __int16 v6; // di
   int v7; // ebp
   KIRQL v8; // r12
   __int16 v11; // bx
@@ -29,18 +29,17 @@ __int64 __fastcall RtlpHpSegMgrCommitInitiate(
   bool v14; // zf
   signed __int16 v15; // ax
   unsigned int v16; // edx
-  unsigned __int16 v18; // bx
-  __int64 v19; // rdx
+  volatile unsigned __int16 v18; // bx
   struct _KTHREAD *CurrentThread; // rcx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v24; // eax
-  __int64 v25; // [rsp+60h] [rbp+8h]
-  char v26; // [rsp+78h] [rbp+20h]
+  int v23; // eax
+  __int64 v24; // [rsp+60h] [rbp+8h]
+  char v25; // [rsp+78h] [rbp+20h]
 
-  v26 = a4;
-  v25 = a1;
+  v25 = a4;
+  v24 = a1;
   v6 = *a2;
   v7 = 0;
   v8 = 0;
@@ -55,7 +54,7 @@ __int64 __fastcall RtlpHpSegMgrCommitInitiate(
 LABEL_5:
           v11 = v6;
 LABEL_6:
-          a1 = v25;
+          a1 = v24;
           v12 = a3 + v11;
           v13 = v6 >> 15;
           goto LABEL_7;
@@ -96,7 +95,7 @@ LABEL_7:
       v8 = RtlpHpAcquireLockExclusive(SpinLock, *(_DWORD *)(a1 + 40) & 1);
     }
     v15 = _InterlockedCompareExchange16(a2, v12, v6);
-    v14 = v6 == (unsigned __int16)v15;
+    v14 = v6 == (volatile unsigned __int16)v15;
     v6 = v15;
     if ( v14 )
     {
@@ -104,7 +103,7 @@ LABEL_7:
     }
     if ( v7 )
     {
-      if ( (*(_DWORD *)(v25 + 40) & 1) != 0 )
+      if ( (*(_DWORD *)(v24 + 40) & 1) != 0 )
       {
         ExReleaseSpinLockExclusiveFromDpcLevel(SpinLock);
         if ( (_DWORD)KiIrqlFlags )
@@ -114,12 +113,12 @@ LABEL_7:
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v24 = ~(unsigned __int16)(-1LL << (v8 + 1));
-            v14 = (v24 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v24;
+            v23 = ~(unsigned __int16)(-1LL << (v8 + 1));
+            v14 = (v23 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v23;
             if ( v14 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -129,7 +128,7 @@ LABEL_7:
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)SpinLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)SpinLock);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)SpinLock);
         }
         KeAbPostRelease((ULONG_PTR)SpinLock);
         CurrentThread = KeGetCurrentThread();
@@ -137,13 +136,13 @@ LABEL_7:
         if ( v14
           && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
         {
-          KiCheckForKernelApcDelivery(CurrentThread, v19);
+          KiCheckForKernelApcDelivery();
         }
       }
       v7 = 0;
     }
-    a1 = v25;
-    a4 = v26;
+    a1 = v24;
+    a4 = v25;
   }
   if ( a3 <= 0 )
   {

@@ -42,10 +42,10 @@ void __fastcall CLibrarySaveOperation::~CLibrarySaveOperation(CLibrarySaveOperat
       }
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 3);
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 3);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
   *(_QWORD *)this = &CTRefBase<CLibrarySaveOperation,IUnknown,CTRefBase_NoModuleLifetimePolicy>::`vftable';
 }

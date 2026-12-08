@@ -21,7 +21,7 @@ __int64 __fastcall CFileUpdateResult::RuntimeClassInitialize(
   __int64 (__fastcall *v8)(__int64, char *); // rsi
   __int64 v10; // [rsp+30h] [rbp+8h] BYREF
 
-  Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)this + 5, (__int64)a3);
+  Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)this + 5, a3);
   v5 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(struct Windows::Storage::Provider::IFileUpdateRequest *, GUID *, __int64 *), char *))(*a2)[8])(
          a2,
          (char *)this + 48);

@@ -87,7 +87,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Notify
             winrt::check_hresult((signed int *)(a1 + 208), v5, (unsigned int *)(a1 + 184));
             v6 = winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IPackagedUnifiedTileIdentifier<winrt::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier>::AppUserModelId(
                    (__int64 **)(a1 + 32),
-                   (_QWORD *)(a1 + 144));
+                   (struct IUnknown *)(a1 + 144));
             SystemSettings::Personalization::LockScreenWidgetSetting::GetWidgetInstanceFromCanvas(
               (__int64 *)(a1 + 152),
               v6);
@@ -153,6 +153,6 @@ LABEL_18:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

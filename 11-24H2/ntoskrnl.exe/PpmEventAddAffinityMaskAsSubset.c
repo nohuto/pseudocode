@@ -16,42 +16,42 @@
 
 __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
         _WORD *a1,
-        _WORD *a2,
+        struct _KAFFINITY_EX *a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
-        _DWORD *a6,
+        GUID *a6,
         _DWORD *a7,
         unsigned int *a8)
 {
-  _WORD *v8; // r11
+  struct _KAFFINITY_EX *v8; // r11
   unsigned __int16 v11; // r10
   unsigned int v12; // edx
   __int64 v13; // rbx
   __int64 v14; // rax
   unsigned __int16 *v15; // r9
-  int v16; // ecx
+  unsigned int v16; // ecx
   unsigned __int16 **v17; // rax
   __int64 result; // rax
   unsigned __int16 *v19; // r9
   __int64 v20; // rbp
-  int v21; // r10d
+  unsigned int v21; // r10d
   _QWORD *v22; // rax
   __int64 v23; // rcx
   __int64 v24; // r11
-  _WORD *v25; // r11
+  unsigned __int64 *v25; // r11
 
   v8 = a2;
   if ( a1 )
   {
-    v8 = a1;
+    v8 = (struct _KAFFINITY_EX *)a1;
   }
   v11 = 0;
   v12 = 0;
   v13 = (unsigned int)*a7;
   do
   {
-    if ( (unsigned __int16)v12 < *v8 && *(_QWORD *)&v8[4 * (unsigned __int16)v12 + 4] )
+    if ( (unsigned __int16)v12 < v8->Count && v8->Bitmap[(unsigned __int16)v12] )
     {
       v14 = (unsigned int)*a7;
       *(_WORD *)(a4 + 2 * v14) = v12;
@@ -61,7 +61,7 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
     ++v12;
   }
   while ( v12 < 0x20 );
-  v15 = (unsigned __int16 *)(a3 + 2LL * (unsigned int)*a6);
+  v15 = (unsigned __int16 *)(a3 + 2LL * a6->Data1);
   *v15 = v11;
   if ( !a1 )
   {
@@ -84,24 +84,24 @@ __int64 __fastcall PpmEventAddAffinityMaskAsSubset(
       *v22 = v19;
       v22[1] = 2LL;
       v24 = *v19;
-      if ( (unsigned __int16)v24 >= *a2 )
+      if ( (unsigned __int16)v24 >= a2->Count )
       {
-        v25 = &PpmEventEmptyMask;
+        v25 = (unsigned __int64 *)&PpmEventEmptyMask;
       }
       else
       {
-        v25 = &a2[4 * v24 + 4];
+        v25 = &a2->Bitmap[v24];
       }
       *(_QWORD *)v23 = v25;
       ++v19;
       *(_DWORD *)(v23 + 8) = 8;
-      result = (unsigned int)(v21 + 2);
+      result = v21 + 2;
       *(_DWORD *)(v23 + 12) = 0;
       *a8 = result;
       --v20;
     }
     while ( v20 );
   }
-  ++*a6;
+  ++a6->Data1;
   return result;
 }

@@ -11,7 +11,7 @@
 
 __int64 __fastcall SmcProcessListRequest(unsigned __int64 a1, int a2, _DWORD *a3, char a4)
 {
-  __int64 v8; // rcx
+  unsigned __int64 v8; // rcx
   __int64 v9; // rdx
   __int64 v10; // r9
   int v11; // r11d

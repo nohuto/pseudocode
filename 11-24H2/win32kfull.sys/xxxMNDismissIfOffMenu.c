@@ -24,7 +24,7 @@ __int64 __fastcall xxxMNDismissIfOffMenu(__int64 a1, int a2)
   __int64 v9; // rax
   __int64 v10; // rdx
   __int64 *v12[2]; // [rsp+50h] [rbp-20h] BYREF
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+60h] [rbp-10h] BYREF
+  RECT BugCheckParameter3; // [rsp+60h] [rbp-10h] BYREF
   int v14; // [rsp+80h] [rbp+10h] BYREF
 
   SmartObjStackRefBase<tagPOPUPMENU>::Init(v12, 0LL);
@@ -44,9 +44,9 @@ __int64 __fastcall xxxMNDismissIfOffMenu(__int64 a1, int a2)
         *v12[0])
     && *(_QWORD *)(*v12[0] + 8) )
   {
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, *(_QWORD *)(*v12[0] + 8));
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, *(_QWORD *)(*v12[0] + 8));
     xxxSendTransformableMessageTimeout(*(const struct tagTHREADINFO ***)(*v12[0] + 8), 31LL, 0LL, 0LL, 0, 0, 0LL, 1u, 1);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v10);
     SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)v12);
     return 1LL;
   }

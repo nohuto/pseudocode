@@ -36,7 +36,7 @@ __int64 __fastcall ndisSwitchMiniportReceiveFunction(int a1)
           && i->PeriodicReceiveQueue.BoundToIP
           && i->PeriodicReceiveQueue.State == PeriodicReceivesOff )
         {
-          ndisReceiveQueueingOn((__int64)i);
+          ndisReceiveQueueingOn(i);
         }
         i->PeriodicReceiveQueue.LockThread = 0LL;
         KeReleaseSpinLockFromDpcLevel(&i->PeriodicReceiveQueue.SpinLock);
@@ -55,7 +55,7 @@ __int64 __fastcall ndisSwitchMiniportReceiveFunction(int a1)
         NextMiniportBlock = v3->PeriodicReceiveQueue.NextMiniportBlock;
         KeAcquireSpinLockAtDpcLevel(&v3->PeriodicReceiveQueue.SpinLock);
         v3->PeriodicReceiveQueue.LockThread = KeGetCurrentThread();
-        ndisReceiveQueueingOff((__int64)v3);
+        ndisReceiveQueueingOff(v3);
         QueuedHead = v3->PeriodicReceiveQueue.QueuedHead;
         v3->PeriodicReceiveQueue.QueuedHead = 0LL;
         v3->PeriodicReceiveQueue.QueuedTail = 0LL;
@@ -69,11 +69,11 @@ __int64 __fastcall ndisSwitchMiniportReceiveFunction(int a1)
           KeReleaseSpinLockFromDpcLevel(&v3->PeriodicReceiveQueue.SpinLock);
           if ( BYTE1(dword_140125028) )
           {
-            ndisTracePeriodicReceivesStart((__int64)v3);
+            ndisTracePeriodicReceivesStart(v3);
             Clock = WmiGetClock(0LL, 0LL);
             v8 = ndisDoPeriodicReceivesIndication(v3, QueuedHead);
             v9 = WmiGetClock(0LL, 0LL);
-            ndisTracePeriodicReceivesEnd((__int64)v3, v9 - Clock, v8);
+            ndisTracePeriodicReceivesEnd(v3, v9 - Clock, v8);
           }
           else
           {

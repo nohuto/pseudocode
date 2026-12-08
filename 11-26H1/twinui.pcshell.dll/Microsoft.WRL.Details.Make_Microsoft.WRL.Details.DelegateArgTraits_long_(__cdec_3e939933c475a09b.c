@@ -15,22 +15,22 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::Deleg
         __int64 a2)
 {
   _QWORD *v4; // rax
-  char *v5; // rbx
+  __int64 v5; // rbx
   volatile int *v6; // rdx
   void *v8; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v4 = operator new(48LL, (const struct std::nothrow_t *)&std::nothrow);
   v8 = v4;
-  v5 = (char *)v4;
+  v5 = (__int64)v4;
   if ( v4 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IAsyncCallback>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IAsyncCallback>(v4);
     Microsoft::WRL::ComPtr<CFrameApplicationPresentation>::ComPtr<CFrameApplicationPresentation>(
-      (_QWORD *)v5 + 2,
+      (_QWORD *)(v5 + 16),
       (_QWORD *)a2);
     *(_OWORD *)(v5 + 24) = *(_OWORD *)(a2 + 8);
-    *((_QWORD *)v5 + 5) = *(_QWORD *)(a2 + 24);
+    *(_QWORD *)(v5 + 40) = *(_QWORD *)(a2 + 24);
     *(_QWORD *)v5 = &off_18076F618;
     if ( *a1 )
     {
@@ -38,7 +38,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::Deleg
         *a1,
         v6);
     }
-    *a1 = (__int64)v5;
+    *a1 = v5;
     v8 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____(&v8);

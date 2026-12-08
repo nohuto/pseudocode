@@ -193,7 +193,7 @@ LABEL_51:
   LoadedDllByHandle = LdrpFindLoadedDllByHandle(v9, (__int64 *)&BaseAddress, &v23);
   if ( LoadedDllByHandle >= 0 && (int)v23 < 5 && (NtCurrentTeb()->SameTebFlags & 0x1000) == 0 )
   {
-    LdrpDrainWorkQueue(0LL);
+    LdrpDrainWorkQueue(0);
     v20 = LoadedDllByHandle;
     if ( *(_DWORD *)(*((_QWORD *)BaseAddress + 19) + 56LL) != 9 )
     {
@@ -353,7 +353,7 @@ LABEL_29:
       {
         InformationActivationContextBasicInformation = RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation(
                                                          NotificationContext,
-                                                         (unsigned int *)v8,
+                                                         v8,
                                                          ActivationContextInformation,
                                                          ActivationContextInformationLength,
                                                          ReturnLength);

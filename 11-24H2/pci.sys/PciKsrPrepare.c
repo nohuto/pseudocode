@@ -109,7 +109,7 @@ __int64 PciKsrPrepare()
         v5 = v2;
       }
       qsort(v9 + 4, v5, 0x3ECuLL, (int (__cdecl *)(const void *, const void *))PciKsrCompareKsrDataOnBusAndSlot);
-      qsort(v6, v5, 8uLL, PciKsrCompareDeviceOnBusAndSlot);
+      qsort(v6, v5, 8uLL, (int (__cdecl *)(const void *, const void *))PciKsrCompareDeviceOnBusAndSlot);
       if ( v2 )
       {
         v16 = v6;

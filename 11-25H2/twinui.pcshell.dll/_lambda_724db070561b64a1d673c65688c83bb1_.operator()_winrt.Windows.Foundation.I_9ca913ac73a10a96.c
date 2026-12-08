@@ -81,7 +81,7 @@ void __fastcall lambda_724db070561b64a1d673c65688c83bb1_::operator()_winrt::Wind
     v11 = v9(v8, v10);
     winrt::check_hresult(&v25, v11, &v31);
     v12 = v6 + 32;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v6[32], &v30);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v6 + 32, &v30);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v30);
     v33 = 0LL;
     Ptr = v6[32].Ptr;
@@ -119,7 +119,7 @@ void __fastcall lambda_724db070561b64a1d673c65688c83bb1_::operator()_winrt::Wind
     v32 = 0LL;
     v21 = (*(__int64 (__fastcall **)(PVOID, int *))(*(_QWORD *)v20 + 64LL))(v20, &v26);
     winrt::check_hresult(&v25, v21, &v31);
-    v24[0] = winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete((__int64 *)&v6[32]);
+    v24[0] = winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete(v6 + 32);
     v25 = 1;
     MeetAndChatTelemetry::UserInitiatedInstall::InstallSucceeded<int,bool,int,bool,winrt::hresult,winrt::hresult>(
       (__int64)v36,
@@ -134,7 +134,7 @@ void __fastcall lambda_724db070561b64a1d673c65688c83bb1_::operator()_winrt::Wind
   else
   {
     v29 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v6[32], &v29);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v6 + 32, &v29);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
     v25 = 0;
     v28 = 0;

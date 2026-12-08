@@ -26,14 +26,14 @@
  *     KxWaitForSpinLockAndAcquire
  */
 
-__int64 __fastcall IopQueueThreadIrp(__int64 a1)
+__int64 __fastcall IopQueueThreadIrp(IRP *a1)
 {
-  __int64 v1; // rbx
-  _QWORD *v2; // rsi
-  __int64 *v3; // rdi
+  PETHREAD Thread; // rbx
+  LIST_ENTRY *p_ThreadListEntry; // rsi
+  struct _LIST_ENTRY *p_SystemCallNumber; // rdi
   volatile signed __int32 *v4; // rbx
   unsigned __int8 CurrentIrql; // bp
-  __int64 v6; // rax
+  struct _LIST_ENTRY *Flink; // rax
   __int64 result; // rax
   _DWORD *SchedulerAssist; // r8
   __int64 v9; // r9
@@ -44,10 +44,10 @@ __int64 __fastcall IopQueueThreadIrp(__int64 a1)
   bool v14; // zf
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
-  v1 = *(_QWORD *)(a1 + 152);
-  v2 = (_QWORD *)(a1 + 32);
-  v3 = (__int64 *)(v1 + 1280);
-  v4 = (volatile signed __int32 *)(v1 + 1496);
+  Thread = a1->Tail.Overlay.Thread;
+  p_ThreadListEntry = &a1->ThreadListEntry;
+  p_SystemCallNumber = (struct _LIST_ENTRY *)&Thread[1].SystemCallNumber;
+  v4 = (volatile signed __int32 *)&Thread[1].WaitBlockFill11[24];
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
@@ -63,7 +63,7 @@ __int64 __fastcall IopQueueThreadIrp(__int64 a1)
     }
     SchedulerAssist[5] |= v9;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     KiAcquireSpinLockInstrumented(v4);
   }
@@ -71,16 +71,16 @@ __int64 __fastcall IopQueueThreadIrp(__int64 a1)
   {
     KxWaitForSpinLockAndAcquire(v4);
   }
-  v6 = *v3;
-  if ( *(__int64 **)(*v3 + 8) != v3 )
+  Flink = p_SystemCallNumber->Flink;
+  if ( p_SystemCallNumber->Flink->Blink != p_SystemCallNumber )
   {
     __fastfail(3u);
   }
-  *v2 = v6;
-  v2[1] = v3;
-  *(_QWORD *)(v6 + 8) = v2;
-  *v3 = (__int64)v2;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  p_ThreadListEntry->Flink = Flink;
+  p_ThreadListEntry->Blink = p_SystemCallNumber;
+  Flink->Blink = p_ThreadListEntry;
+  p_SystemCallNumber->Flink = p_ThreadListEntry;
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     KiReleaseSpinLockInstrumented((volatile signed __int64 *)v4, retaddr);
   }
@@ -100,7 +100,7 @@ __int64 __fastcall IopQueueThreadIrp(__int64 a1)
       v12[5] &= v13;
       if ( v14 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

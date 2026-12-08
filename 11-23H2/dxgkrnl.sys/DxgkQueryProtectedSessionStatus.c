@@ -41,7 +41,7 @@ __int64 __fastcall DxgkQueryProtectedSessionStatus(ULONG64 a1)
   char v25; // [rsp+70h] [rbp-28h]
   __int64 v26; // [rsp+A8h] [rbp+10h]
 
-  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode() != 1 )
+  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode(a1) != 1 )
   {
     WdLogSingleEntry1(1LL, 459LL);
     DxgkLogInternalTriageEvent(

@@ -16,11 +16,11 @@
 void __fastcall WLGeneric_CloudPasswordExpiredReminder_Enter(struct _StateMachineCallContext *a1)
 {
   __int64 v1; // rbx
-  CUser *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   int v3; // ebx
   NTSTATUS PwdResetInfo; // eax
   int v5; // eax
-  CUser *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned __int16 v7; // dx
   __int64 v8; // rcx
   __int64 v9; // [rsp+30h] [rbp-48h] BYREF
@@ -35,11 +35,11 @@ void __fastcall WLGeneric_CloudPasswordExpiredReminder_Enter(struct _StateMachin
   v13 = 0LL;
   v12 = 0LL;
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x118u, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x118u, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
     v2 = WPP_GLOBAL_Control;
   }
   if ( *(_QWORD *)(v1 + 32) )
@@ -51,9 +51,9 @@ void __fastcall WLGeneric_CloudPasswordExpiredReminder_Enter(struct _StateMachin
     if ( v5 )
     {
       v6 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_21;
       }
@@ -69,22 +69,22 @@ void __fastcall WLGeneric_CloudPasswordExpiredReminder_Enter(struct _StateMachin
         goto LABEL_21;
       }
       v6 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_21;
       }
       v7 = 283;
     }
-    WPP_SF_d(*((_QWORD *)v6 + 2), v7, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids, v5);
+    WPP_SF_d(v6->Logger, v7, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids, v5);
     goto LABEL_21;
   }
   v3 = 1168;
   LODWORD(v9) = 1168;
-  if ( v2 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v2 + 7) & 0x1000) != 0 && *((_BYTE *)v2 + 25) >= 2u )
+  if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x1000) != 0 && v2->Level >= 2u )
   {
-    WPP_SF_(*((_QWORD *)v2 + 2), 0x119u, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
+    WPP_SF_(v2->Logger, 0x119u, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
   }
 LABEL_21:
   v14 = 0LL;

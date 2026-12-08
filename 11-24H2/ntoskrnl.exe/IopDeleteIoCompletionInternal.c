@@ -26,7 +26,7 @@ void __fastcall IopDeleteIoCompletionInternal(ULONG_PTR a1, char a2)
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 64), &LockHandle);
     *(_BYTE *)(a1 + 72) = 1;
   }
-  v4 = KeRundownQueueEx((char *)a1, a2 == 0);
+  v4 = KeRundownQueueEx((PRKQUEUE)a1, a2 == 0);
   v5 = (__int64)v4;
   if ( v4 )
   {

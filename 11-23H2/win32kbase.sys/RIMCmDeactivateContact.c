@@ -22,7 +22,7 @@ _QWORD *__fastcall RIMCmDeactivateContact(__int64 a1, __int64 a2)
   unsigned int v7; // edi
   __int64 v8; // rdx
   __int64 v9; // rcx
-  __int64 v10; // r14
+  _QWORD **v10; // r14
   int v11; // esi
   _QWORD *v12; // rdi
   __int64 v13; // rax
@@ -53,7 +53,7 @@ _QWORD *__fastcall RIMCmDeactivateContact(__int64 a1, __int64 a2)
       }
     }
   }
-  v10 = a1 + 976;
+  v10 = (_QWORD **)(a1 + 976);
   v11 = -__CFSHR__(*(_DWORD *)(a2 + 32), 3);
   if ( (*(_DWORD *)(a2 + 32) & 2) == 0 )
   {
@@ -96,13 +96,13 @@ _QWORD *__fastcall RIMCmDeactivateContact(__int64 a1, __int64 a2)
   result = memset((void *)a2, 0, 0xB30uLL);
   if ( !v11 )
   {
-    result = *(_QWORD **)v10;
-    if ( *(_QWORD *)(*(_QWORD *)v10 + 8LL) == v10 )
+    result = *v10;
+    if ( (_QWORD **)(*v10)[1] == v10 )
     {
       *v12 = result;
       *(_QWORD *)(a2 + 24) = v10;
       result[1] = v12;
-      *(_QWORD *)v10 = v12;
+      *v10 = v12;
       return result;
     }
 LABEL_28:

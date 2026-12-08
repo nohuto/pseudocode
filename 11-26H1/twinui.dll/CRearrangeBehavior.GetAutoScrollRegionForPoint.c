@@ -7,12 +7,12 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall CRearrangeBehavior::GetAutoScrollRegionForPoint(__int64 a1, int *a2, int *a3)
+__int64 __fastcall CRearrangeBehavior::GetAutoScrollRegionForPoint(__int64 a1, struct tagPOINT *a2, int *a3)
 {
   __int64 v3; // rcx
   unsigned int v6; // edi
   struct DirectUI::Element *TopLevel; // rax
-  int v8; // ecx
+  LONG x; // ecx
   int v9; // eax
   tagPOINT Points[2]; // [rsp+28h] [rbp-20h] BYREF
 
@@ -24,10 +24,10 @@ __int64 __fastcall CRearrangeBehavior::GetAutoScrollRegionForPoint(__int64 a1, i
   {
     return v6;
   }
-  v8 = *a2;
-  if ( *a2 >= CRearrangeBehavior::s_nAutoScrollRegionWidth )
+  x = a2->x;
+  if ( a2->x >= CRearrangeBehavior::s_nAutoScrollRegionWidth )
   {
-    if ( Points[1].x - Points[0].x - v8 >= CRearrangeBehavior::s_nAutoScrollRegionWidth )
+    if ( Points[1].x - Points[0].x - x >= CRearrangeBehavior::s_nAutoScrollRegionWidth )
     {
       if ( !a3 )
       {
@@ -40,7 +40,7 @@ __int64 __fastcall CRearrangeBehavior::GetAutoScrollRegionForPoint(__int64 a1, i
     {
       return v6;
     }
-    v9 = 100 * (CRearrangeBehavior::s_nAutoScrollRegionWidth + v8 - (Points[1].x - Points[0].x));
+    v9 = 100 * (CRearrangeBehavior::s_nAutoScrollRegionWidth + x - (Points[1].x - Points[0].x));
   }
   else
   {
@@ -49,7 +49,7 @@ __int64 __fastcall CRearrangeBehavior::GetAutoScrollRegionForPoint(__int64 a1, i
     {
       return v6;
     }
-    v9 = 100 * (CRearrangeBehavior::s_nAutoScrollRegionWidth - v8);
+    v9 = 100 * (CRearrangeBehavior::s_nAutoScrollRegionWidth - x);
   }
   *a3 = v9 / CRearrangeBehavior::s_nAutoScrollRegionWidth;
 LABEL_10:

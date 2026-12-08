@@ -20,7 +20,7 @@ BOOLEAN __fastcall AuthzBasepEqualUnicodeString(const void **a1, const UNICODE_S
 {
   if ( KeGetCurrentIrql() >= 2u )
   {
-    return AuthzBasepEqualUnicodeStringCaseSensitive(a1, (__int64)a2);
+    return AuthzBasepEqualUnicodeStringCaseSensitive(a1, a2);
   }
   else
   {

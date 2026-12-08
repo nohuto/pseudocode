@@ -29,13 +29,13 @@ __int64 PspInitializeSessionGlobals()
     {
       if ( PsIsCurrentThreadInServerSilo() )
       {
-        PspLockProcessListExclusive((__int64)CurrentThread);
+        PspLockProcessListExclusive(CurrentThread);
         if ( !*((_QWORD *)PsGetCurrentServerSiloGlobals() + 105) )
         {
           *((_QWORD *)PsGetCurrentServerSiloGlobals() + 105) = Process;
           ObfReferenceObjectWithTag(Process, 'sSmM');
         }
-        PspUnlockProcessListExclusive((__int64)CurrentThread);
+        PspUnlockProcessListExclusive(CurrentThread);
       }
       if ( !PspIsSessionLeaderProcess((__int64)Process) )
       {
@@ -44,15 +44,15 @@ __int64 PspInitializeSessionGlobals()
     }
     else
     {
-      PspLockProcessListExclusive((__int64)CurrentThread);
+      PspLockProcessListExclusive(CurrentThread);
       if ( PspSessionLeaderProcess )
       {
-        PspUnlockProcessListExclusive((__int64)CurrentThread);
+        PspUnlockProcessListExclusive(CurrentThread);
         return Process != (_KPROCESS *)PspSessionLeaderProcess ? 0xC000001C : 0;
       }
       PspSessionLeaderProcess = (__int64)Process;
       *((_QWORD *)PsGetServerSiloGlobals(0LL) + 105) = Process;
-      PspUnlockProcessListExclusive((__int64)CurrentThread);
+      PspUnlockProcessListExclusive(CurrentThread);
       ObfReferenceObjectWithTag(Process, 'sSmM');
     }
   }

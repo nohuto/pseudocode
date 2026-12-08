@@ -13,7 +13,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(void *a1, __int64 a2, __int64 a3, int a4, LPWSTR *a5)
+__int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(void *a1, IUnknown *a2, __int64 a3, int a4, LPWSTR *a5)
 {
   int v8; // ebp
   LPWSTR v9; // rdi
@@ -25,10 +25,10 @@ __int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(void *a1, __int64 a2, _
   __int64 v15; // rcx
   unsigned int CachedImageIndexW; // ebx
   __int64 v17; // r8
-  void *v19; // [rsp+30h] [rbp-58h] BYREF
+  struct tagSIZE v19; // [rsp+30h] [rbp-58h] BYREF
   LPWSTR pszIconFile; // [rsp+38h] [rbp-50h] BYREF
 
-  v19 = a1;
+  v19 = (struct tagSIZE)a1;
   *a5 = 0LL;
   pszIconFile = 0LL;
   v8 = CTLocalAllocPolicy::Alloc(a1, 64, 0x50uLL, (void **)&pszIconFile);
@@ -36,11 +36,11 @@ __int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(void *a1, __int64 a2, _
   {
     v9 = pszIconFile;
     v10 = pszIconFile + 36;
-    (*(void (__fastcall **)(__int64, LPWSTR))(*(_QWORD *)a2 + 72LL))(a2, pszIconFile + 36);
-    (*(void (__fastcall **)(__int64, LPWSTR))(*(_QWORD *)a2 + 48LL))(a2, v9 + 28);
-    (*(void (__fastcall **)(__int64, __int64, LPWSTR))(*(_QWORD *)a2 + 40LL))(a2, a3, v9 + 24);
+    ((void (__fastcall *)(IUnknown *, LPWSTR))a2->lpVtbl[3].QueryInterface)(a2, pszIconFile + 36);
+    ((void (__fastcall *)(IUnknown *, LPWSTR))a2->lpVtbl[2].QueryInterface)(a2, v9 + 28);
+    ((void (__fastcall *)(IUnknown *, __int64, LPWSTR))a2->lpVtbl[1].Release)(a2, a3, v9 + 24);
     v11 = (PCWSTR *)(v9 + 20);
-    if ( (*(int (__fastcall **)(__int64, __int64, LPWSTR))(*(_QWORD *)a2 + 24LL))(a2, a3, v9 + 20) >= 0 )
+    if ( ((int (__fastcall *)(IUnknown *, __int64, LPWSTR))a2->lpVtbl[1].QueryInterface)(a2, a3, v9 + 20) >= 0 )
     {
       *(_DWORD *)v9 = -1441927155;
       if ( StrChrW(*v11, 0x26u) )
@@ -58,11 +58,12 @@ __int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(void *a1, __int64 a2, _
     if ( a4 == 1 || _((_QWORD *)v9 + 7, &UICID_DefaultVerb) )
     {
       pszIconFile = 0LL;
-      if ( (*(unsigned int (__fastcall **)(__int64, __int64, LPWSTR *))(*(_QWORD *)a2 + 32LL))(a2, a3, &pszIconFile) )
+      if ( ((unsigned int (__fastcall *)(IUnknown *, __int64, LPWSTR *))a2->lpVtbl[1].AddRef)(a2, a3, &pszIconFile) )
       {
-        if ( (*(_BYTE *)v10 & 0x10) != 0 && (*((_QWORD *)v19 + 16) || (int)LoadShield((HBITMAP *)v19 + 16) >= 0) )
+        if ( (*(_BYTE *)v10 & 0x10) != 0
+          && (*(_QWORD *)(*(_QWORD *)&v19 + 128LL) || (int)LoadShield((HBITMAP *)(*(_QWORD *)&v19 + 128LL)) >= 0) )
         {
-          *((_QWORD *)v9 + 3) = *((_QWORD *)v19 + 16);
+          *((_QWORD *)v9 + 3) = *(_QWORD *)(*(_QWORD *)&v19 + 128LL);
         }
       }
       else
@@ -72,15 +73,15 @@ __int64 __fastcall CFolderMenu::_AllocFolderMenuItemData(void *a1, __int64 a2, _
         CachedImageIndexW = Shell_GetCachedImageIndexW(pszIconFile, v14, (v13 & 0x10) != 0 ? 512 : 1024);
         if ( CachedImageIndexW != -1 )
         {
-          LODWORD(v19) = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil(v15) + 56);
-          HIDWORD(v19) = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil((unsigned int)v19) + 60);
-          CreateBitmapFromIcon(0LL, CachedImageIndexW, v17, (LONG *)&v19, (_QWORD *)v9 + 3);
+          v19.cx = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil(v15) + 56);
+          v19.cy = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil((unsigned int)v19.cx) + 60);
+          CreateBitmapFromIcon(0LL, CachedImageIndexW, v17, &v19, (_QWORD *)v9 + 3);
         }
       }
       CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)&pszIconFile);
     }
     *((_QWORD *)v9 + 2) = a2;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+    ((void (__fastcall *)(IUnknown *))a2->lpVtbl->AddRef)(a2);
     *a5 = v9;
   }
   return (unsigned int)v8;

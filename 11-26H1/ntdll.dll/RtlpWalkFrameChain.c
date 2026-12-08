@@ -40,7 +40,7 @@ __int64 __fastcall RtlpWalkFrameChain(__int64 a1, unsigned int a2, int a3, unsig
   memset(MemoryInformation, 0, sizeof(MemoryInformation));
   v24 = 0LL;
   v8 = RtlRaiseExceptionForReturnAddressHijack;
-  if ( (((unsigned __int64)qword_1801E04F8 >> 60) & 3) != 1 )
+  if ( ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3) != 1 )
   {
     v8 = 0LL;
   }

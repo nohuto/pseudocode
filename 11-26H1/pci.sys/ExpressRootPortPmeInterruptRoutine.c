@@ -26,7 +26,7 @@ void __fastcall ExpressRootPortPmeInterruptRoutine(__int64 a1, _BYTE *a2, _BYTE 
   *a2 = 0;
   if ( ((*(_DWORD *)(*(_QWORD *)(v7 + 168) + 72LL) & 4) != 0
      || (PciSystemWideHackFlags & 0x80u) != 0LL
-     || (TestOscOverride & 4) != 0)
+     || (TestOscOverride[0] & 4) != 0)
     && *(_QWORD *)(a1 + 3056) - *(_QWORD *)(a1 + 3048) < 0x20uLL )
   {
     PciReadSlotConfig(

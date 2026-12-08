@@ -41,11 +41,11 @@ struct _KTHREAD *__fastcall ndisEmptyPeriodicReceivesQueue(struct _NDIS_MINIPORT
       KeReleaseSpinLockFromDpcLevel(&a1->PeriodicReceiveQueue.SpinLock);
       if ( BYTE1(dword_140125028) )
       {
-        ndisTracePeriodicReceivesStart((__int64)a1);
+        ndisTracePeriodicReceivesStart(a1);
         Clock = WmiGetClock(0LL, 0LL);
         v7 = ndisDoPeriodicReceivesIndication(a1, QueuedHead);
         v8 = WmiGetClock(0LL, 0LL);
-        ndisTracePeriodicReceivesEnd((__int64)a1, v8 - Clock, v7);
+        ndisTracePeriodicReceivesEnd(a1, v8 - Clock, v7);
       }
       else
       {

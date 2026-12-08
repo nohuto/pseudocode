@@ -18,7 +18,7 @@ void __fastcall MiAttachThreadDone(__int64 a1, int a2)
   __int64 v3; // rsi
   __int64 v4; // rbp
   KIRQL v5; // bl
-  __int64 v6; // rcx
+  _KGATE *v6; // rcx
 
   v3 = *(_QWORD *)(a1 + 16);
   v4 = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(a1 + 174));
@@ -31,7 +31,7 @@ void __fastcall MiAttachThreadDone(__int64 a1, int a2)
     v5 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v4 + 21384));
   }
   --*(_DWORD *)(v3 + 56);
-  v6 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 72LL);
+  v6 = *(_KGATE **)(*(_QWORD *)(a1 + 16) + 72LL);
   if ( v6 )
   {
     KeSignalGate(v6, 1);

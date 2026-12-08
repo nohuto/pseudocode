@@ -18,10 +18,11 @@ void __fastcall CServiceModule::Stop(CServiceModule *this)
   __int64 v4; // rcx
   void *v5; // rcx
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x58u,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::Stop");
@@ -56,10 +57,11 @@ void __fastcall CServiceModule::Stop(CServiceModule *this)
     *((_QWORD *)this + 9) = 0LL;
   }
   SH<void *,SH_HANDLE>::Reset((void **)this + 8);
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x59u,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::Stop");

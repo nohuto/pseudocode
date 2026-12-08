@@ -22,14 +22,7 @@
  *     SetLastNtError
  */
 
-ULONG_PTR __fastcall SfnINDEVICECHANGE(
-        __int64 *a1,
-        int a2,
-        ULONG_PTR a3,
-        unsigned int *a4,
-        __int64 a5,
-        __int64 a6,
-        char a7)
+ULONG_PTR SfnINDEVICECHANGE(__int64 *a1, int a2, ULONG_PTR a3, unsigned int *a4, __int64 a5, __int64 a6, char a7, ...)
 {
   __int64 v9; // rbx
   struct tagTHREADINFO *v10; // rax

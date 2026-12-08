@@ -16,7 +16,7 @@
 void __fastcall UwpAppEngagementPackageInfo::UpdateView(__int64 a1, __int64 a2, int a3)
 {
   __int64 v6; // rbx
-  _DWORD *v7; // rbx
+  int *v7; // rbx
   _QWORD *v8; // rax
   __int64 v9; // [rsp+20h] [rbp-30h] BYREF
   std::_Ref_count_base *v10; // [rsp+28h] [rbp-28h]
@@ -29,7 +29,9 @@ void __fastcall UwpAppEngagementPackageInfo::UpdateView(__int64 a1, __int64 a2, 
   v15 = a3;
   v14 = a2;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_61731871>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61731871>::GetImpl'::`2'::impl);
-  wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(&v13, a2);
+  wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
+    &v13,
+    (struct IInspectable *)a2);
   std::_Tree<std::_Tmap_traits<HWND__ *,std::shared_ptr<Win32AppEngagementViewInfo>,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,std::shared_ptr<Win32AppEngagementViewInfo>>>,0>>::_Find_lower_bound<HWND__ *>(
     (__int64 *)(a1 + 32),
     v11,
@@ -57,7 +59,7 @@ void __fastcall UwpAppEngagementPackageInfo::UpdateView(__int64 a1, __int64 a2, 
   }
   else
   {
-    v7 = *(_DWORD **)(v6 + 40);
+    v7 = *(int **)(v6 + 40);
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_61731871>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61731871>::GetImpl'::`2'::impl);
     *v7 = a3;
   }

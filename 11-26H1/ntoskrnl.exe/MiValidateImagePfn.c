@@ -62,7 +62,7 @@ __int64 __fastcall MiValidateImagePfn(
       return result;
     }
   }
-  v11 = MiReservePtes(&qword_140E369E8, 1LL);
+  v11 = MiReservePtes((__int64)&qword_140E369E8, 1u);
   if ( v11 )
   {
     v32 = 0;

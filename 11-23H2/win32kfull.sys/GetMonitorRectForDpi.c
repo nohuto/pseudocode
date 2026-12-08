@@ -32,7 +32,7 @@ __m128i *__fastcall GetMonitorRectForDpi(__m128i *a1, __int64 a2, unsigned __int
   if ( a3 )
   {
     v9 = ExpandMonitorSpaceVertex(a3, v6, a1->m128i_i64[0]);
-    ScaleDPIRect(a1, a1, a3, v7, v9, a1->m128i_i64[0]);
+    ScaleDPIRect((RECT *)a1, a1, a3, v7, v9, a1->m128i_i64[0]);
   }
   return a1;
 }

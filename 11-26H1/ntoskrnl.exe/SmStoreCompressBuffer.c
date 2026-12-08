@@ -26,7 +26,7 @@ __int64 __fastcall SmStoreCompressBuffer(
   __int64 v15; // rax
   int v16; // ebp
   unsigned int v17; // r12d
-  ULONG v18; // eax
+  int v18; // eax
   unsigned int v19; // ecx
   ULONG v20; // r10d
   ULONG CompressedBufferSize; // r8d
@@ -81,7 +81,7 @@ __int64 __fastcall SmStoreCompressBuffer(
         v16 = SmHwAcceleratorIssueRequest(a5, i, 0, (__int64)v12, v20, (__int64)v23, CompressedBufferSize);
         if ( v16 != 259 )
         {
-          goto LABEL_29;
+          goto LABEL_28;
         }
         ++v17;
       }
@@ -90,7 +90,7 @@ __int64 __fastcall SmStoreCompressBuffer(
         v16 = RtlCompressBuffer(v10, v12, v20, v23, CompressedBufferSize, 0, &v28[i], a4);
         if ( v16 < 0 )
         {
-LABEL_29:
+LABEL_28:
           v15 = a5;
           goto LABEL_5;
         }

@@ -112,7 +112,7 @@ LABEL_5:
       KdDebuggerLockMaxWaitTime = v7;
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    KiStartDebugAccumulation((__int64)CurrentPrcb);
+    KiStartDebugAccumulation(CurrentPrcb);
     LOBYTE(v9) = 1;
     ((void (__fastcall *)(__int64, _QWORD))off_140C01B48[0])(v9, 0LL);
     KiClockLatencyMeasurementEnabled = 0;
@@ -120,7 +120,7 @@ LABEL_5:
     {
       KiFreezeOwner = (__int64)CurrentPrcb;
       CurrentPrcb->IpiFrozen = 4;
-      KiSetDebuggerOwner((__int64)CurrentPrcb);
+      KiSetDebuggerOwner(CurrentPrcb);
       if ( !KiFreezeTimeout || PpmNonInterruptibleCount )
       {
         v10 = 20000;
@@ -132,7 +132,7 @@ LABEL_5:
       CurrentPrcb->ClockKeepAlive = 1;
       LODWORD(v24[0]) = 2097153;
       memset((char *)v24 + 4, 0, 0x104uLL);
-      KiCopyAffinityEx((__int64)v24, 0x20u, (unsigned __int16 *)KeActiveProcessors);
+      KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v24, 0x20u, (unsigned __int16 *)KeActiveProcessors);
       KeRemoveProcessorAffinityEx((unsigned __int16 *)v24, CurrentPrcb->Number);
       if ( !KiRecoveryInProgress && (KiBugCheckActive & 3) == 3 )
       {

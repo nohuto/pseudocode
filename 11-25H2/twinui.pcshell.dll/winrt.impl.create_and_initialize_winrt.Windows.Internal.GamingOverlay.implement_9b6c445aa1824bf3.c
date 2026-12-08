@@ -26,7 +26,9 @@ _QWORD *__fastcall winrt::impl::create_and_initialize<winrt::Windows::Internal::
 
   v6 = operator new(200LL);
   v13 = v6;
-  wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(&v13, *a3);
+  wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
+    &v13,
+    (struct IInspectable *)*a3);
   v7 = *a2;
   if ( *a2 )
   {

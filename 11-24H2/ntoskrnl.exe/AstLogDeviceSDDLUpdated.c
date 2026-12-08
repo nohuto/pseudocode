@@ -24,7 +24,7 @@ void __fastcall AstLogDeviceSDDLUpdated(SIZE_T a1)
   PCWSTR SourceString; // [rsp+38h] [rbp-51h] BYREF
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-49h] BYREF
   POOL_EXTENDED_PARAMETER ExtendedParameters; // [rsp+50h] [rbp-39h] BYREF
-  _BYTE v11[32]; // [rsp+60h] [rbp-29h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v11[2]; // [rsp+60h] [rbp-29h] BYREF
   PCWSTR *p_SourceString; // [rsp+80h] [rbp-9h]
   int v13; // [rsp+88h] [rbp-1h]
   int v14; // [rsp+8Ch] [rbp+3h]
@@ -100,7 +100,13 @@ void __fastcall AstLogDeviceSDDLUpdated(SIZE_T a1)
         v16 = 8;
         NumberOfBytes = a1;
         v19 = 2;
-        tlgWriteTransfer_EtwWriteTransfer(&dword_140E06F10, word_140046B8A, 0LL, 0LL, 6, v11);
+        tlgWriteTransfer_EtwWriteTransfer(
+          (__int64)&dword_140E06F10,
+          (unsigned __int8 *)word_140046B8A,
+          0LL,
+          0LL,
+          6u,
+          v11);
       }
     }
     if ( v4 )

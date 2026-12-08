@@ -35,7 +35,7 @@ _QWORD *__fastcall PsGetNextSession(_QWORD *Object)
     v4 = 0LL;
   }
   CurrentThread = KeGetCurrentThread();
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   if ( v4 )
   {
     v6 = *(__int64 **)(v4 + 80);
@@ -55,7 +55,7 @@ LABEL_14:
       }
       v6 = (__int64 *)*v6;
     }
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     if ( Object )
     {
       ObfDereferenceObjectWithTag(Object, 'yQsP');
@@ -69,7 +69,7 @@ LABEL_14:
     {
       goto LABEL_14;
     }
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     return 0LL;
   }
 }

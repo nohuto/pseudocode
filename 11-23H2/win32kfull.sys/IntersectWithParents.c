@@ -34,7 +34,7 @@ __int64 __fastcall IntersectWithParents(__int64 a1, RECT *a2)
         return 0LL;
       }
       rcSrc2 = *(RECT *)(v5 + 104);
-      PhysicalToLogicalInPlaceRect(v3, (unsigned int *)&rcSrc2);
+      PhysicalToLogicalInPlaceRect(v3, &rcSrc2);
       if ( !IntersectRect(a2, a2, &rcSrc2) )
       {
         return 0LL;

@@ -47,7 +47,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   int v14; // r14d
   __int64 v15; // r8
   struct CAudioSessionInstanceId *v16; // rdi
-  int v17; // r12d
+  __int64 v17; // r12
   int v18; // ebx
   unsigned int v19; // r14d
   int v20; // r12d
@@ -113,11 +113,11 @@ __int64 __fastcall CVADServer::InitializePolicy(
   unsigned int v81; // [rsp+68h] [rbp-31h]
   CVADServer *v82; // [rsp+70h] [rbp-29h]
   __m128i v83; // [rsp+78h] [rbp-21h]
-  const struct _GUID *v84; // [rsp+88h] [rbp-11h]
+  __m128i *v84; // [rsp+88h] [rbp-11h]
   __m128i v85; // [rsp+90h] [rbp-9h]
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+4Fh]
 
-  v84 = (const struct _GUID *)a4;
+  v84 = a4;
   v8 = a2;
   v77 = a2;
   v82 = this;
@@ -182,7 +182,7 @@ __int64 __fastcall CVADServer::InitializePolicy(
   v16 = (CVADServer *)((char *)this + 48);
   v80 = v16;
   v17 = v76 != 0;
-  LODWORD(v79) = v17;
+  LODWORD(v79) = v76 != 0;
   v18 = CAudioEndpointId::Initialize(v16, *((const unsigned __int16 **)v82 + 24), v15);
   v19 = -2147024809;
   if ( v18 < 0 )
@@ -254,7 +254,7 @@ LABEL_86:
         }
         *(_DWORD *)(v64 - 16) = v41;
         *(_WORD *)(*((_QWORD *)v21 + 1) + 2LL * (int)v41) = 0;
-        v17 = (int)v79;
+        LODWORD(v17) = (_DWORD)v79;
         v37 = v77;
 LABEL_89:
         v65 = (*(__int64 (__fastcall **)(struct IAudioProcess *))(*(_QWORD *)v37 + 80LL))(v37);
@@ -316,7 +316,7 @@ LABEL_99:
             {
               *(_DWORD *)(*(_QWORD *)v21 - 16LL) = v68;
               *(_WORD *)(*(_QWORD *)v21 + 2LL * (int)v68) = 0;
-              v17 = (int)v79;
+              LODWORD(v17) = (_DWORD)v79;
               v16 = v80;
               goto LABEL_22;
             }
@@ -492,10 +492,10 @@ LABEL_117:
         }
         if ( v20 )
         {
-          v74 = *(_QWORD *)&v84->Data1 - *(_QWORD *)&GUID_SystemSounds_AudioSessionId.Data1;
-          if ( *(_QWORD *)&v84->Data1 == *(_QWORD *)&GUID_SystemSounds_AudioSessionId.Data1 )
+          v74 = v84->m128i_i64[0] - *(_QWORD *)&GUID_SystemSounds_AudioSessionId.Data1;
+          if ( v84->m128i_i64[0] == *(_QWORD *)&GUID_SystemSounds_AudioSessionId.Data1 )
           {
-            v74 = *(_QWORD *)v84->Data4 - *(_QWORD *)GUID_SystemSounds_AudioSessionId.Data4;
+            v74 = v84->m128i_i64[1] - *(_QWORD *)GUID_SystemSounds_AudioSessionId.Data4;
           }
           v53 = v75;
           if ( !v74 )
@@ -517,15 +517,11 @@ LABEL_117:
         {
           CPolicyConfig::DisconnectAllRenderEndpoints();
         }
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_q(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xCu,
-            (__int64)&WPP_e08c6671025a3ef1e00a63cc30ffb72d_Traceguids,
-            v47);
+          WPP_SF_q(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_e08c6671025a3ef1e00a63cc30ffb72d_Traceguids, v47);
         }
         AudioSession = CAudioSessionManager::CreateAudioSession(
                          *((_RTL_RUN_ONCE **)v47 + 16),

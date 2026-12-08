@@ -18,7 +18,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::im
 {
   RTL_SRWLOCK *v6; // rsi
   DWORD LastError; // ebx
-  __int64 *XamlType; // rax
+  struct IUnknown *XamlType; // rax
   _QWORD v10[2]; // [rsp+28h] [rbp-50h] BYREF
   RTL_SRWLOCK *v11; // [rsp+38h] [rbp-40h]
 
@@ -40,11 +40,11 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::im
   v10[0] = 0LL;
   if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))a2, v10) )
   {
-    XamlType = winrt::impl::consume_Microsoft_UI_Xaml_Markup_IXamlMetadataProvider<winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider>::GetXamlType(
-                 (__int64 *)(a1 + 48),
-                 v10,
-                 a3);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, XamlType);
+    XamlType = (struct IUnknown *)winrt::impl::consume_Microsoft_UI_Xaml_Markup_IXamlMetadataProvider<winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider>::GetXamlType(
+                                    (__int64 *)(a1 + 48),
+                                    v10,
+                                    a3);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, XamlType);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v10);
   }
   return a2;

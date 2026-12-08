@@ -12,14 +12,14 @@ __int64 __fastcall ImmersiveApplicationLayout::ComputeAppViewState(
         struct tagRECT *a3,
         const struct tagRECT *a4)
 {
-  int v5; // r8d
-  int v7; // edi
-  int v8; // r9d
+  LONG v5; // r8d
+  LONG v7; // edi
+  LONG v8; // r9d
   int v9; // ebx
   int v10; // r10d
   int v11; // eax
   _DWORD *v12; // r11
-  _DWORD v14[4]; // [rsp+20h] [rbp-28h] BYREF
+  struct tagRECT v14; // [rsp+20h] [rbp-28h] BYREF
   _DWORD v15[6]; // [rsp+30h] [rbp-18h] BYREF
 
   v5 = *((_DWORD *)a2 + 2);
@@ -31,11 +31,11 @@ __int64 __fastcall ImmersiveApplicationLayout::ComputeAppViewState(
   v15[2] = *((_DWORD *)this + 2);
   v15[3] = *((_DWORD *)this + 3);
   v10 = v5 - *(_DWORD *)a2;
-  v14[0] = *(_DWORD *)a2;
-  v14[2] = v5;
-  v14[1] = v7;
-  v14[3] = v8;
-  if ( v5 - v14[0] < 320 * v9 / 100 || v10 >= 5 * v9 )
+  v14.left = *(_DWORD *)a2;
+  v14.right = v5;
+  v14.top = v7;
+  v14.bottom = v8;
+  if ( v5 - v14.left < 320 * v9 / 100 || v10 >= 5 * v9 )
   {
     if ( v10 < v8 - v7 )
     {
@@ -43,7 +43,7 @@ __int64 __fastcall ImmersiveApplicationLayout::ComputeAppViewState(
     }
     else
     {
-      v11 = ImmersiveApplicationLayout::ComputeRectAlignment(v15, v14, a3);
+      v11 = ImmersiveApplicationLayout::ComputeRectAlignment(v15, &v14, a3);
       *v12 = v11 != 1;
     }
   }

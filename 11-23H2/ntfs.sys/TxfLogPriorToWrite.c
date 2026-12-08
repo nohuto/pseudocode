@@ -24,16 +24,16 @@
 
 __int64 __fastcall TxfLogPriorToWrite(
         __int64 a1,
-        __int64 a2,
+        PFILE_OBJECT a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
-        __int64 a6,
+        _IRP *a6,
         int a7,
         int a8)
 {
   PVOID v11; // r15
-  __int64 v12; // r13
+  _QWORD *FsContext; // r13
   __int64 v13; // rbx
   __int64 v14; // rdx
   BOOL v15; // r11d
@@ -41,7 +41,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   unsigned int v18; // r14d
   unsigned __int64 v19; // r10
   unsigned __int64 v20; // r13
-  __int64 v21; // rdx
+  _QWORD *v21; // rdx
   __int64 v22; // r8
   int v23; // ecx
   __int64 v24; // rdx
@@ -101,7 +101,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   int v78; // [rsp+E4h] [rbp-234h]
   __int64 v79; // [rsp+E8h] [rbp-230h]
   __int64 v80; // [rsp+F0h] [rbp-228h]
-  __int64 v81; // [rsp+F8h] [rbp-220h]
+  _QWORD *v81; // [rsp+F8h] [rbp-220h]
   PVOID RestartKey; // [rsp+100h] [rbp-218h] BYREF
   unsigned __int64 v83; // [rsp+108h] [rbp-210h]
   __int64 v84; // [rsp+110h] [rbp-208h]
@@ -109,7 +109,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   int v86[2]; // [rsp+120h] [rbp-1F8h]
   _QWORD *v87; // [rsp+128h] [rbp-1F0h]
   __int64 v88; // [rsp+130h] [rbp-1E8h]
-  __int64 v89; // [rsp+140h] [rbp-1D8h]
+  _QWORD *v89; // [rsp+140h] [rbp-1D8h]
   _BYTE *v90; // [rsp+148h] [rbp-1D0h]
   unsigned __int64 v91; // [rsp+150h] [rbp-1C8h]
   _BYTE v92[64]; // [rsp+160h] [rbp-1B8h] BYREF
@@ -128,9 +128,9 @@ __int64 __fastcall TxfLogPriorToWrite(
   DeleteCount = 0;
   RestartKey = 0LL;
   v87 = MatchData;
-  v12 = *(_QWORD *)(a2 + 24);
-  v81 = v12;
-  v72 = *(_QWORD **)(v12 + 176);
+  FsContext = a2->FsContext;
+  v81 = FsContext;
+  v72 = (_QWORD *)FsContext[22];
   v13 = v72[40];
   v80 = v13;
   v84 = v13;
@@ -138,7 +138,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   v64[0] = 0;
   *(_QWORD *)v68 = 0LL;
   v67 = 0;
-  v89 = v12;
+  v89 = FsContext;
   memset(v92, 0, sizeof(v92));
   v90 = v92;
   v60 = 0;
@@ -160,7 +160,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   {
     goto LABEL_17;
   }
-  if ( (*(_DWORD *)(a6 + 16) & 2) == 0 )
+  if ( (a6->Flags & 2) == 0 )
   {
     v11 = NtfsMapUserBuffer(a6, 16);
     v15 = v62;
@@ -184,7 +184,7 @@ LABEL_17:
     *(_DWORD *)&v92[8] = 64;
     *(_QWORD *)&v92[32] = 0LL;
     *(_QWORD *)&v92[40] = 0x2000LL;
-    v11 = NtfsReservedMapBuffer(*(_QWORD *)(v12 + 184) + 5528LL, *(_MDL **)(a6 + 8), (_MDL *)v92, 0, a5);
+    v11 = NtfsReservedMapBuffer(FsContext[23] + 5528LL, a6->MdlAddress, (_MDL *)v92, 0, a5);
     v60 = 1;
   }
   v15 = v62;
@@ -200,7 +200,7 @@ LABEL_18:
     goto LABEL_19;
   }
   v21 = v81;
-  v22 = *(_QWORD *)(v81 + 32);
+  v22 = v81[4];
   if ( (__int64)(v16 + a4) > v22 )
   {
     if ( a4 >= v22 )
@@ -227,14 +227,14 @@ LABEL_19:
       v19 = v76;
       v21 = v81;
     }
-    v22 = *(_QWORD *)(v21 + 32);
+    v22 = v21[4];
     v16 = v22 - a4;
   }
   if ( a7 )
   {
-    if ( *(_BYTE *)(v21 + 444) )
+    if ( *((_BYTE *)v21 + 444) )
     {
-      v23 = *(_DWORD *)(v21 + 436);
+      v23 = *((_DWORD *)v21 + 109);
       v24 = -v23;
       a4 &= v24;
       v85 = a4;
@@ -316,7 +316,7 @@ LABEL_41:
         ExAcquireFastMutex(*(PFAST_MUTEX *)(a3 + 256));
         v33 = (unsigned int *)RtlEnumerateGenericTableLikeADirectory(
                                 (PRTL_AVL_TABLE)(a3 + 152),
-                                TxfMatchPageRange,
+                                (PRTL_AVL_MATCH_FUNCTION)TxfMatchPageRange,
                                 MatchData,
                                 0,
                                 &RestartKey,
@@ -602,7 +602,7 @@ LABEL_133:
   }
   if ( v60 )
   {
-    NtfsReservedUnmapBuffer(*(_QWORD *)(v81 + 184) + 5528LL, (__int64)v92);
+    NtfsReservedUnmapBuffer(v81[23] + 5528LL, (_MDL *)v92);
   }
   return v71;
 }

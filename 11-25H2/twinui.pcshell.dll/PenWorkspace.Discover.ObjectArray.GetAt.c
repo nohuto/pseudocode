@@ -9,7 +9,7 @@
 __int64 __fastcall PenWorkspace::Discover::ObjectArray::GetAt(
         PenWorkspace::Discover::ObjectArray *this,
         unsigned int a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   __int64 v4; // r10

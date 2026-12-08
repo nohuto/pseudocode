@@ -20,7 +20,7 @@ void __fastcall WmipCompleteGuidIrpWithError(__int64 a1)
   v2 = *(_QWORD *)(a1 + 72);
   if ( v2 )
   {
-    WmipClearIrpObjectList(v2);
+    WmipClearIrpObjectList((IRP *)v2);
     v2 &= -(__int64)(_InterlockedExchange64((volatile __int64 *)(v2 + 104), 0LL) != 0);
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);

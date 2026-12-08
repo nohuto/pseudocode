@@ -56,16 +56,12 @@ void __fastcall UserProcessDestroyCallout(struct _W32PROCESS *this, __int64 a2)
   __int64 v35; // r8
   __int64 *v36; // rcx
   __int64 *v37; // rbx
-  __int64 v38; // rdx
-  __int64 v39; // rcx
-  __int64 v40; // r8
-  __int64 v41; // r9
-  int (*v42)(void); // rax
-  __int64 v43; // r9
-  void (__fastcall *v44)(__int64); // rax
-  __int64 v45; // rdx
-  __int64 v46; // rcx
-  __int64 v47; // rax
+  __int64 v38; // rcx
+  int (*v39)(void); // rax
+  void (__fastcall *v40)(__int64); // rax
+  __int64 v41; // rdx
+  __int64 v42; // rcx
+  __int64 v43; // rax
 
   UserSessionState = W32GetUserSessionState(this, a2);
   v4 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
@@ -173,17 +169,17 @@ void __fastcall UserProcessDestroyCallout(struct _W32PROCESS *this, __int64 a2)
       while ( v37 != (__int64 *)(v34 + 24) );
     }
     GreUnlockVisRgn(*(_QWORD *)(v34 + 48));
-    v22 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v39, v38, v40, v41) + 48);
-    v42 = *(int (**)(void))(v22 + 6592);
-    if ( v42 )
+    v22 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v38) + 48);
+    v39 = *(int (**)(void))(v22 + 6592);
+    if ( v39 )
     {
-      if ( v42() >= 0 )
+      if ( v39() >= 0 )
       {
-        v21 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v22, v21, v23, v43) + 48);
-        v44 = *(void (__fastcall **)(__int64))(v21 + 6600);
-        if ( v44 )
+        v21 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v22) + 48);
+        v40 = *(void (__fastcall **)(__int64))(v21 + 6600);
+        if ( v40 )
         {
-          v44(1LL);
+          v40(1LL);
         }
       }
     }
@@ -191,10 +187,10 @@ void __fastcall UserProcessDestroyCallout(struct _W32PROCESS *this, __int64 a2)
     {
       if ( *(_QWORD *)(W32GetUserSessionState(v22, v21) + 17432) )
       {
-        v47 = W32GetUserSessionState(v46, v45);
-        InputExtensibilityCallout::CloseCoreMsgPort(*(InputExtensibilityCallout **)(v47 + 17432));
+        v43 = W32GetUserSessionState(v42, v41);
+        InputExtensibilityCallout::CloseCoreMsgPort(*(InputExtensibilityCallout **)(v43 + 17432));
       }
-      CBaseInput::RemoveInjectionDevicesForSessionUninitialize(v46, v45);
+      CBaseInput::RemoveInjectionDevicesForSessionUninitialize(v42, v41);
     }
   }
   --*(_DWORD *)(CurrentThreadWin32Thread + 28);

@@ -41,7 +41,7 @@ char __fastcall DCEHitTestWindow(
   v6 = 0;
   x = (float)a3->x;
   y = (float)a3->y;
-  BuildVertexList((__int64)v27, (__int64)a1, &a2->_11);
+  BuildVertexList((__int64)v27, a1, &a2->_11);
   v10 = 0;
   while ( 2 )
   {

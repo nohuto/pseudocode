@@ -23,11 +23,11 @@ __int64 __fastcall AccountsSettingsUI::Create(
   int v9; // edi
   unsigned __int16 *v10; // r12
   int v11; // eax
-  struct IPopupWindow *v12; // rbx
+  struct IPopupWindow *Ptr; // rbx
   AccountsSettingsUI *v13; // rax
   AccountsSettingsUI *v14; // rsi
   unsigned __int16 *v15[4]; // [rsp+30h] [rbp-48h] BYREF
-  struct IPopupWindow *v16; // [rsp+80h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v16; // [rsp+80h] [rbp+8h] BYREF
 
   *a4 = 0LL;
   if ( !a1 )
@@ -37,14 +37,14 @@ __int64 __fastcall AccountsSettingsUI::Create(
   memset(v15, 0, 24);
   v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
          (__int64)v15,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          a3 != 0 ? 11408 : 11402);
   if ( v9 >= 0 )
   {
     v10 = v15[0];
-    v16 = 0LL;
+    v16.Ptr = 0LL;
     v11 = CreateSettingsPopup((__int64)v15[0], (__int64)a2, &v16);
-    v12 = v16;
+    Ptr = (struct IPopupWindow *)v16.Ptr;
     v9 = v11;
     if ( v11 >= 0 )
     {
@@ -53,10 +53,10 @@ __int64 __fastcall AccountsSettingsUI::Create(
       if ( v13 )
       {
         AccountsSettingsUI::AccountsSettingsUI(v13);
-        v9 = AccountsSettingsUI::Initialize(v14, a1, v12, a3, v10);
+        v9 = AccountsSettingsUI::Initialize(v14, a1, Ptr, a3, v10);
         if ( v9 < 0
-          || (v9 = (*(__int64 (__fastcall **)(struct IPopupWindow *, AccountsSettingsUI *))(*(_QWORD *)v12 + 352LL))(
-                     v12,
+          || (v9 = (*(__int64 (__fastcall **)(struct IPopupWindow *, AccountsSettingsUI *))(*(_QWORD *)Ptr + 352LL))(
+                     Ptr,
                      v14),
               v9 < 0) )
         {
@@ -72,9 +72,9 @@ __int64 __fastcall AccountsSettingsUI::Create(
         v9 = -2147024882;
       }
     }
-    if ( v12 )
+    if ( Ptr )
     {
-      (*(void (__fastcall **)(struct IPopupWindow *))(*(_QWORD *)v12 + 16LL))(v12);
+      (*(void (__fastcall **)(struct IPopupWindow *))(*(_QWORD *)Ptr + 16LL))(Ptr);
     }
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v15);

@@ -19,7 +19,7 @@ __int64 __fastcall wil::com_ptr_t<CDCompTaskGroupThumbnail_Legacy,wil::err_retur
   _DWORD *v5; // r11
   int CanCastTo; // eax
   _QWORD *v7; // r8
-  _DWORD *v8; // r11
+  struct _GUID *v8; // r11
   unsigned int v9; // ebx
   __int64 v10; // r10
 

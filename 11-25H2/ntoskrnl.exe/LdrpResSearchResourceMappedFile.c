@@ -32,7 +32,7 @@ int __fastcall LdrpResSearchResourceMappedFile(
 {
   bool v11; // dl
   __int16 v12; // r12
-  int v13; // r14d
+  ULONG v13; // r14d
   __int16 *v14; // rdi
   int v15; // eax
   int v16; // esi
@@ -46,9 +46,9 @@ int __fastcall LdrpResSearchResourceMappedFile(
   unsigned int i; // r14d
   char v25; // r13
   unsigned __int16 *v26; // r11
-  int v27; // r10d
+  ULONG v27; // r10d
   unsigned __int64 *v28; // rax
-  PIMAGE_NT_HEADERS v29; // rdx
+  _IMAGE_NT_HEADERS64 *v29; // rdx
   PIMAGE_RESOURCE_DIRECTORY v30; // r9
   SIZE_T v31; // r8
   PVOID v32; // rcx
@@ -70,7 +70,7 @@ int __fastcall LdrpResSearchResourceMappedFile(
   SIZE_T v48; // [rsp+88h] [rbp-380h] BYREF
   PVOID BaseAddress; // [rsp+90h] [rbp-378h] BYREF
   unsigned __int64 *v50; // [rsp+98h] [rbp-370h]
-  int v51; // [rsp+A0h] [rbp-368h]
+  ULONG v51; // [rsp+A0h] [rbp-368h]
   int v52; // [rsp+A4h] [rbp-364h]
   SIZE_T Size; // [rsp+A8h] [rbp-360h]
   unsigned __int64 v54; // [rsp+B0h] [rbp-358h] BYREF
@@ -314,7 +314,7 @@ LABEL_29:
           0LL,
           v31,
           (unsigned __int64)v30,
-          (__int64)v29,
+          v29,
           0,
           (wchar_t **)v50,
           a5,

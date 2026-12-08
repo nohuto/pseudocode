@@ -13,11 +13,11 @@
 volatile signed __int32 *__fastcall ExReferenceHandleDebugInfo(__int64 a1)
 {
   struct _KTHREAD *CurrentThread; // rbp
-  volatile signed __int64 *v2; // rsi
+  _EX_RUNDOWN_REF *v2; // rsi
   volatile signed __int32 *v4; // rdi
 
   CurrentThread = KeGetCurrentThread();
-  v2 = (volatile signed __int64 *)(a1 + 56);
+  v2 = (_EX_RUNDOWN_REF *)(a1 + 56);
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 56), 0);
   v4 = *(volatile signed __int32 **)(a1 + 96);
@@ -25,7 +25,7 @@ volatile signed __int32 *__fastcall ExReferenceHandleDebugInfo(__int64 a1)
   {
     _InterlockedIncrement(v4);
   }
-  if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v2);
   }

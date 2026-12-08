@@ -73,7 +73,7 @@ char __fastcall IopCopyCompleteReadIrp(__int64 *a1, ULONG_PTR a2, int a3)
   }
   if ( (unsigned int)Feature_1042264378__private_IsEnabledDeviceUsageNoInline() )
   {
-    IopProcessBufferedIoCompletion(v3);
+    IopProcessBufferedIoCompletion((IRP *)v3);
   }
   if ( v9 )
   {
@@ -88,7 +88,7 @@ char __fastcall IopCopyCompleteReadIrp(__int64 *a1, ULONG_PTR a2, int a3)
     {
       KeInitializeApc(
         v3 + 120,
-        v9,
+        (struct _KTHREAD *)v9,
         *(char *)(v3 + 70),
         (__int64)IopCopyCompleteReadRequest,
         (__int64)IopCopyAbortCopyReadRequest,
@@ -109,7 +109,7 @@ LABEL_20:
       {
         KeInitializeApc(
           v3 + 120,
-          v9,
+          (struct _KTHREAD *)v9,
           *(char *)(v3 + 70),
           (__int64)IopCopyCompleteReadRequest,
           (__int64)IopCopyAbortCopyReadRequest,

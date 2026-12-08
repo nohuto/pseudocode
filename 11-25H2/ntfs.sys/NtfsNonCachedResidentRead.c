@@ -146,7 +146,7 @@ void __fastcall NtfsNonCachedResidentRead(_LIST_ENTRY *a1, __int64 a2, __int64 a
   *(_QWORD *)(a2 + 56) = (unsigned int)Length;
   if ( v9 )
   {
-    NtfsReservedUnmapBuffer((__int64)&Flink[340].Blink, (__int64)v20);
+    NtfsReservedUnmapBuffer((__int64)&Flink[340].Blink, (_MDL *)v20);
   }
   NtfsCleanupAttributeContext(v17, v19);
 }

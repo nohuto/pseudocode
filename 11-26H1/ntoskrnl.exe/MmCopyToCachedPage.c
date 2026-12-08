@@ -94,10 +94,10 @@ __int64 __fastcall MmCopyToCachedPage(
   __int64 v54; // [rsp+90h] [rbp-58h]
   __int64 v55; // [rsp+98h] [rbp-50h]
   __int64 v56; // [rsp+A0h] [rbp-48h]
-  unsigned int v59; // [rsp+100h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v59; // [rsp+100h] [rbp+18h] BYREF
   bool v60; // [rsp+108h] [rbp+20h]
 
-  v59 = a3;
+  v59.Value = a3;
   v6 = (void *)a2;
   v44 = 0;
   SystemCacheReverseMap = MiGetSystemCacheReverseMap(BugCheckParameter2);
@@ -220,7 +220,7 @@ LABEL_9:
           else
           {
             v6 = (void *)a2;
-            PageAvoidRead = MiMakePageAvoidRead((ULONG_PTR)i, a2, v59, a4, v12, &v47, &v44);
+            PageAvoidRead = MiMakePageAvoidRead((ULONG_PTR)i, a2, v59.Value, a4, v12, &v47, &v44);
             if ( !PageAvoidRead )
             {
               return v44;
@@ -403,7 +403,7 @@ LABEL_51:
         LOBYTE(v39) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v39);
       }
-      v59 = 0;
+      v59.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v40 + 24), 0x3FuLL) )
       {
         do

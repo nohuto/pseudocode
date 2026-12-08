@@ -9,10 +9,10 @@
 
 __int64 __fastcall CMVPToken::SetClientSite(CMVPToken *this, struct IOleClientSite *a2)
 {
-  _QWORD *v2; // rdi
+  struct IOleClientSite **v2; // rdi
 
-  v2 = (_QWORD *)((char *)this + 88);
-  SafeRelease<IViewSettings>((__int64 *)this + 11);
+  v2 = (struct IOleClientSite **)((char *)this + 88);
+  SafeRelease<IViewSettings>((IUnknown *)this + 11);
   if ( a2 )
   {
     *v2 = a2;

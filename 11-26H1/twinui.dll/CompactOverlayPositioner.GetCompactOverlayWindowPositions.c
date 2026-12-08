@@ -29,15 +29,15 @@ __int64 __fastcall CompactOverlayPositioner::GetCompactOverlayWindowPositions(
 {
   __int64 v8; // rdx
   __int64 v9; // rdi
-  __int64 (__fastcall *v10)(__int64, __int64, __int64, __int64 *); // rbx
+  __int64 (__fastcall *v10)(__int64, __int64, __int64, struct IObjectArray **); // rbx
   int v11; // eax
   unsigned int v12; // ebx
-  __int64 v13; // rcx
+  struct IObjectArray *v13; // rcx
   struct IUnknown *v15; // rbx
   ULONG (__cdecl *AddRef)(IUnknown *); // rdi
   int v17; // eax
   __int64 v18; // rdx
-  __int64 v19; // [rsp+30h] [rbp-69h] BYREF
+  struct IObjectArray *v19; // [rsp+30h] [rbp-69h] BYREF
   int v20; // [rsp+38h] [rbp-61h] BYREF
   __int64 v21; // [rsp+40h] [rbp-59h] BYREF
   struct IUnknown *v22; // [rsp+48h] [rbp-51h] BYREF
@@ -57,8 +57,8 @@ __int64 __fastcall CompactOverlayPositioner::GetCompactOverlayWindowPositions(
   }
   v19 = 0LL;
   v9 = *(_QWORD *)(a1 + 128);
-  v10 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64 *))(*(_QWORD *)v9 + 64LL);
-  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v19);
+  v10 = *(__int64 (__fastcall **)(__int64, __int64, __int64, struct IObjectArray **))(*(_QWORD *)v9 + 64LL);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
   v11 = v10(v9, 7LL, a2, &v19);
   v12 = v11;
   if ( v11 < 0 )
@@ -72,16 +72,16 @@ __int64 __fastcall CompactOverlayPositioner::GetCompactOverlayWindowPositions(
     if ( v19 )
     {
       v19 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+      ((void (__fastcall *)(struct IObjectArray *))v13->lpVtbl->Release)(v13);
     }
     return v12;
   }
   v20 = 0;
-  (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v19 + 24LL))(v19, &v20);
+  ((void (__fastcall *)(struct IObjectArray *, int *))v19->lpVtbl->GetCount)(v19, &v20);
   if ( !v20 )
   {
 LABEL_18:
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v19);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
     return 0LL;
   }
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>(
@@ -157,6 +157,6 @@ LABEL_23:
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v27);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v24);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v25);
-  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v19);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
   return v12;
 }

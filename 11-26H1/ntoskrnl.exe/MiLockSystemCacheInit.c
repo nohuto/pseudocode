@@ -7,13 +7,13 @@
  *     KeAbPreAcquire
  */
 
-__int64 __fastcall MiLockSystemCacheInit(__int64 a1, __int64 a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
+__int64 __fastcall MiLockSystemCacheInit(__int64 a1, struct _KTHREAD *a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
 {
   unsigned __int64 *v4; // rdi
   __int64 result; // rax
   __int64 v6; // rbx
 
-  --*(_WORD *)(a2 + 486);
+  --a2->SpecialApcDisable;
   v4 = (unsigned __int64 *)(a1 + 2760);
   result = KeAbPreAcquire(a1 + 2760, 0LL, 0LL, a4);
   v6 = result;

@@ -15,9 +15,9 @@
  *     MiUpdatePageAttributeStamp
  */
 
-__int64 __fastcall MiCopyHeaderIfResident(__int64 a1, ULONG_PTR a2)
+__int64 __fastcall MiCopyHeaderIfResident(PFILE_OBJECT a1, ULONG_PTR a2)
 {
-  _QWORD *v2; // rcx
+  SECTION_OBJECT_POINTERS *SectionObjectPointer; // rcx
   __int64 v4; // rax
   __int64 v5; // rdx
   __int64 v6; // rbx
@@ -26,7 +26,7 @@ __int64 __fastcall MiCopyHeaderIfResident(__int64 a1, ULONG_PTR a2)
   unsigned __int64 v10; // rax
   int v11; // esi
   ULONG_PTR v12; // rax
-  __int64 v13; // rdi
+  ULONG_PTR v13; // rdi
   KIRQL v14; // di
   unsigned __int8 v15; // al
   struct _KPRCB *v16; // rcx
@@ -47,9 +47,9 @@ __int64 __fastcall MiCopyHeaderIfResident(__int64 a1, ULONG_PTR a2)
   __int64 v31; // [rsp+70h] [rbp+40h] BYREF
   __int64 v32; // [rsp+78h] [rbp+48h] BYREF
 
-  v2 = *(_QWORD **)(a1 + 40);
+  SectionObjectPointer = a1->SectionObjectPointer;
   v30 = 0;
-  v4 = MiLockSectionControlArea(v2, 1, &v30);
+  v4 = MiLockSectionControlArea(SectionObjectPointer, 1, &v30);
   v6 = v4;
   if ( !v4 )
   {
@@ -75,7 +75,7 @@ __int64 __fastcall MiCopyHeaderIfResident(__int64 a1, ULONG_PTR a2)
         SchedulerAssist[5] &= v28;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -104,7 +104,7 @@ __int64 __fastcall MiCopyHeaderIfResident(__int64 a1, ULONG_PTR a2)
         v24[5] &= 0xFFFF0007;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(v23);
+          KiRemoveSystemWorkPriorityKick((__int64)v23);
         }
         v9 = v31;
       }
@@ -151,7 +151,7 @@ __int64 __fastcall MiCopyHeaderIfResident(__int64 a1, ULONG_PTR a2)
         v17[5] &= 0xFFFF0007;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(v16);
+          KiRemoveSystemWorkPriorityKick((__int64)v16);
         }
       }
     }
@@ -174,7 +174,7 @@ LABEL_33:
       v21[5] &= 0xFFFF0007;
       if ( v18 )
       {
-        KiRemoveSystemWorkPriorityKick(v20);
+        KiRemoveSystemWorkPriorityKick((__int64)v20);
       }
     }
   }

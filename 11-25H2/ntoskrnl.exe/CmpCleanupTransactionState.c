@@ -27,7 +27,7 @@
 void __fastcall CmpCleanupTransactionState(__int64 a1, _QWORD *a2, int a3, char a4)
 {
   _QWORD *v8; // rcx
-  void **v9; // rax
+  _QWORD **v9; // rax
   void *v10; // rcx
   __int64 v11; // rdx
   _KAPC_STATE ApcState; // [rsp+20h] [rbp-58h] BYREF
@@ -40,7 +40,7 @@ void __fastcall CmpCleanupTransactionState(__int64 a1, _QWORD *a2, int a3, char 
   CmpDetachFromRegistryProcess((__int64)&ApcState);
   LOCK_TRANSACTION_LIST();
   v8 = (_QWORD *)*a2;
-  if ( *(_QWORD **)(*a2 + 8LL) != a2 || (v9 = (void **)a2[1], *v9 != a2) )
+  if ( *(_QWORD **)(*a2 + 8LL) != a2 || (v9 = (_QWORD **)a2[1], *v9 != a2) )
   {
     __fastfail(3u);
   }

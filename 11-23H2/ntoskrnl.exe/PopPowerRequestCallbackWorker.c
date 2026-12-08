@@ -69,7 +69,7 @@ LABEL_28:
     v8 = *((_DWORD *)v2 + 4);
     *((_DWORD *)v2 + 5) = v8;
     *((_DWORD *)v2 + 6) = 2;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -86,7 +86,7 @@ LABEL_28:
         SchedulerAssist[5] &= v21;
         if ( v17 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -144,7 +144,7 @@ LABEL_28:
   {
     _InterlockedExchange(&dword_140C3F600, 0);
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
   v4 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -161,7 +161,7 @@ LABEL_28:
       v24[5] &= result;
       if ( v17 )
       {
-        result = KiRemoveSystemWorkPriorityKick(v23);
+        KiRemoveSystemWorkPriorityKick((__int64)v23);
       }
     }
   }

@@ -26,13 +26,13 @@ void __fastcall CAppArrangementSingleTransitionTarget::v_PrepareAppRects(
   int v14; // ecx
   int v15; // r8d
   int v16; // eax
-  __int64 v17; // [rsp+20h] [rbp-38h] BYREF
+  struct IUnknown v17; // [rsp+20h] [rbp-38h] BYREF
   __int128 v18; // [rsp+28h] [rbp-30h]
   __int64 v19; // [rsp+68h] [rbp+10h] BYREF
 
   CAppTransitionTargetBase::v_PrepareAppRects(this, a2, a3, a4);
   v7 = *(_QWORD *)a2;
-  v17 = 0LL;
+  v17.lpVtbl = 0LL;
   if ( !(*(unsigned int (__fastcall **)(struct IAppLayoutOperationItem *))(v7 + 80))(a2) )
   {
     v8 = *(int (__fastcall **)(struct IAppLayoutOperationItem *, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
@@ -75,5 +75,5 @@ void __fastcall CAppArrangementSingleTransitionTarget::v_PrepareAppRects(
       }
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
 }

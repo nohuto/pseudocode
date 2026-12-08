@@ -18,9 +18,9 @@ void __fastcall CShellFolderSetEnumTask::~CShellFolderSetEnumTask(CShellFolderSe
   *((_QWORD *)this + 4) = &CFrameTask::`vftable'{for `ITestRunnableTask'};
   ILFree(*((LPITEMIDLIST *)this + 10));
   ILFree(*((LPITEMIDLIST *)this + 11));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 14);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 15);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 16);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 14);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 15);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 16);
   CDPA<IShellItem,CTContainer_PolicyUnOwned<IShellItem>>::DestroyCallback((struct _DPA **)this + 17);
   CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>::~CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>((struct _DPA **)this + 17);
   CRunnableTask::~CRunnableTask(this);

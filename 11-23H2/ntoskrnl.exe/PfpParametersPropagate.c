@@ -51,7 +51,7 @@ void __fastcall PfpParametersPropagate(_DWORD *a1)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PfTGlobals, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PfTGlobals);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PfTGlobals);
   }
   KeAbPostRelease((ULONG_PTR)&PfTGlobals);
   KeLeaveCriticalRegion();

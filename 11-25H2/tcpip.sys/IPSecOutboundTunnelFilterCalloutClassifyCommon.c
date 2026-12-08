@@ -71,7 +71,7 @@ _DWORD *__fastcall IPSecOutboundTunnelFilterCalloutClassifyCommon(
   WPP_TRACE_CONTROL_BLOCK *v35; // rcx
   int v36; // eax
   int v37; // eax
-  unsigned __int16 *v38; // rdx
+  __int16 *v38; // rdx
   int *v39; // rcx
   int v40; // [rsp+68h] [rbp-A0h] BYREF
   int v41; // [rsp+6Ch] [rbp-9Ch] BYREF
@@ -217,7 +217,7 @@ LABEL_39:
     if ( (v32 & 0x800) == 0 )
     {
 LABEL_36:
-      TunnelEndpointsFromProviderContext = IpSecSetSecurityContext((__int64)a3, (__int64)v9);
+      TunnelEndpointsFromProviderContext = IpSecSetSecurityContext(a3, (__int64)v9);
       if ( !TunnelEndpointsFromProviderContext )
       {
         goto LABEL_13;
@@ -278,7 +278,7 @@ LABEL_40:
     v50 = 0LL;
     GetAddressAndPortsFromInFixedValues((unsigned __int16 *)a1, &v42, &v52, &v50, &v41, &v40);
     v36 = WfpErrorToNtStatus(TunnelEndpointsFromProviderContext);
-    IpsecReportPacketDropToPktMon((__int64)a3, v36, v42, 0, 0, &v52, &v50, v41, v40, 0, -536838132);
+    IpsecReportPacketDropToPktMon(a3, v36, v42, 0, 0, &v52, &v50, v41, v40, 0, -536838132);
   }
   if ( v30 && *(_DWORD *)(v30 + 88) )
   {
@@ -290,9 +290,9 @@ LABEL_40:
   {
     v37 = WfpErrorToNtStatus(TunnelEndpointsFromProviderContext);
     v39 = 0LL;
-    v38 = (unsigned __int16 *)a1;
+    v38 = a1;
   }
-  IPSecFireDiagEvent(v39, v38, *(_QWORD *)a4, 0, 0, v37, (__int64)a3);
+  IPSecFireDiagEvent(v39, (unsigned __int16 *)v38, *(_QWORD *)a4, 0, 0, v37, (__int64)a3);
   if ( a2 )
   {
     *(_BYTE *)(a2 + 392) = 1;

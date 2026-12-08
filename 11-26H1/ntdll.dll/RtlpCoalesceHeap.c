@@ -16,7 +16,7 @@
 unsigned __int64 __fastcall RtlpCoalesceHeap(__int64 a1)
 {
   __int64 *v1; // rdi
-  __int64 *v2; // r13
+  __int64 v2; // r13
   unsigned __int64 v3; // rsi
   bool v5; // zf
   unsigned __int64 v6; // r14
@@ -33,7 +33,7 @@ unsigned __int64 __fastcall RtlpCoalesceHeap(__int64 a1)
   unsigned __int64 v18; // [rsp+80h] [rbp+8h] BYREF
 
   v1 = *(__int64 **)(a1 + 344);
-  v2 = (__int64 *)(a1 + 336);
+  v2 = a1 + 336;
   v3 = 0LL;
   if ( (__int64 *)(a1 + 336) == v1 )
   {
@@ -122,7 +122,7 @@ LABEL_32:
       *(_DWORD *)(v8 + 8) ^= *(_DWORD *)(a1 + 136);
     }
   }
-  while ( v2 != v1 );
+  while ( (__int64 *)v2 != v1 );
   if ( v3 )
   {
     if ( *(_DWORD *)(a1 + 124) )

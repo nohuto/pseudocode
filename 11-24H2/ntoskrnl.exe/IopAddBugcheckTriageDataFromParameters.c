@@ -28,10 +28,10 @@ char __fastcall IopAddBugcheckTriageDataFromParameters(int a1, __int64 a2, __int
   __int64 v13; // rcx
   __int64 v14; // r8
   char v15; // dl
-  ULONG *v16; // rcx
+  __int64 v16; // rcx
   __int64 v17; // rbx
   __int64 v18; // rdx
-  unsigned __int64 v19; // rcx
+  __int64 v19; // rcx
   unsigned int v20; // r8d
   ULONG v22[20]; // [rsp+20h] [rbp-78h] BYREF
 
@@ -105,7 +105,7 @@ LABEL_21:
         PnpSaveGlobalsToMinidump();
         v14 = a4;
         v15 = 1;
-        v16 = (ULONG *)a3;
+        v16 = a3;
         break;
       case 160:
         if ( a2 == 1560 )
@@ -135,7 +135,7 @@ LABEL_21:
         PnpSaveGlobalsToMinidump();
         PnpInitializeTriageBlock(v22);
         v14 = MaxDataSize;
-        v16 = v22;
+        v16 = (__int64)v22;
         v15 = 0;
         break;
       default:
@@ -185,7 +185,7 @@ LABEL_21:
         LOBYTE(IsEnabledDeviceUsageNoInline) = IoAddTriageDumpDataBlock(v19, (PVOID)v18);
         return IsEnabledDeviceUsageNoInline;
     }
-    LOBYTE(IsEnabledDeviceUsageNoInline) = IopAddBugcheckPnpWatchdogTriageData((__int64)v16, v15, v14);
+    LOBYTE(IsEnabledDeviceUsageNoInline) = IopAddBugcheckPnpWatchdogTriageData(v16, v15, v14);
     return IsEnabledDeviceUsageNoInline;
   }
   if ( a3 )

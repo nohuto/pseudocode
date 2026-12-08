@@ -21,7 +21,7 @@
 
 __int64 __fastcall KeAbCrossThreadDelete(__int64 a1, struct _KTHREAD *a2)
 {
-  __int64 v3; // rsi
+  struct _KPRCB *v3; // rsi
   __int64 result; // rax
   _KLOCK_ENTRIES *KernelAbEntries; // r9
   unsigned int v7; // r8d
@@ -29,7 +29,7 @@ __int64 __fastcall KeAbCrossThreadDelete(__int64 a1, struct _KTHREAD *a2)
   int v9; // ecx
   __int64 v10; // r15
   char v11; // al
-  unsigned __int8 State; // r12
+  volatile unsigned __int8 State; // r12
   volatile __int64 *v13; // rdi
   unsigned __int64 v14; // rcx
   char v15; // al
@@ -62,7 +62,7 @@ __int64 __fastcall KeAbCrossThreadDelete(__int64 a1, struct _KTHREAD *a2)
   v32 = 0LL;
   memset(&Dpc, 0, 60);
   v28 = 0LL;
-  result = KeAbThreadAreAllEntriesFree((__int64)a2);
+  result = KeAbThreadAreAllEntriesFree(a2);
   if ( (_DWORD)result )
   {
     return result;
@@ -89,7 +89,7 @@ __int64 __fastcall KeAbCrossThreadDelete(__int64 a1, struct _KTHREAD *a2)
     v11 = *(_BYTE *)v10 | 1;
     goto LABEL_52;
   }
-  KiAcquireThreadLockRaiseToDpc((__int64)a2, &v34);
+  KiAcquireThreadLockRaiseToDpc(a2, &v34);
   while ( 1 )
   {
     while ( 1 )
@@ -110,9 +110,9 @@ LABEL_16:
           v3 = 0LL;
           if ( (int)NextProcessor >= 0 )
           {
-            v3 = KiProcessorBlock[NextProcessor];
+            v3 = (struct _KPRCB *)KiProcessorBlock[NextProcessor];
             KiAcquirePrcbLocksForIsolationUnit(v3, 0, (unsigned __int64 *)&v27);
-            if ( a2 == *(struct _KTHREAD **)(v3 + 8) )
+            if ( a2 == v3->CurrentThread )
             {
               goto LABEL_46;
             }
@@ -144,9 +144,9 @@ LABEL_16:
           v3 = 0LL;
           if ( (int)v17 >= 0 )
           {
-            v3 = KiProcessorBlock[v17];
+            v3 = (struct _KPRCB *)KiProcessorBlock[v17];
             KiAcquirePrcbLocksForIsolationUnit(v3, 0, (unsigned __int64 *)&v27);
-            if ( a2 == *(struct _KTHREAD **)(v3 + 16) )
+            if ( a2 == v3->NextThread )
             {
               goto LABEL_46;
             }
@@ -164,7 +164,7 @@ LABEL_16:
       {
         break;
       }
-      v3 = KiProcessorBlock[v18];
+      v3 = (struct _KPRCB *)KiProcessorBlock[v18];
       KiAcquirePrcbLocksForIsolationUnit(v3, 0, (unsigned __int64 *)&v27);
       if ( a2->WaitBlockFill6[68] == 1 && a2->NextProcessor == (_DWORD)v18 )
       {
@@ -236,13 +236,13 @@ LABEL_46:
   if ( State == 2 )
   {
     v24 = a2->NextProcessor;
-    KiReleaseThreadStateLock(v14, v3, &v27, v13, (volatile signed __int64 **)&v28);
-    KiReleaseThreadLockLowerIrql((__int64)a2, v34);
+    KiReleaseThreadStateLock(v14, (__int64)v3, &v27, v13, (volatile signed __int64 **)&v28);
+    KiReleaseThreadLockLowerIrql(a2, v34);
     *((_QWORD *)&v31 + 1) = a1;
     Dpc.DpcData = 0LL;
     *(_QWORD *)&v31 = (char *)&Object + 8;
     *((_QWORD *)&Object + 1) = (char *)&Object + 8;
-    Dpc.DeferredRoutine = (PKDEFERRED_ROUTINE)&KeAbCrossThreadDeleteDpcRoutine;
+    Dpc.DeferredRoutine = (PKDEFERRED_ROUTINE)KeAbCrossThreadDeleteDpcRoutine;
     Dpc.DeferredContext = &Object;
     *(_QWORD *)&v32 = v10;
     *((_QWORD *)&v32 + 1) = a2;
@@ -260,13 +260,13 @@ LABEL_46:
   Timeout = (PLARGE_INTEGER)&v28;
   if ( v8 )
   {
-    KiReleaseThreadStateLock(v14, v3, &v27, v13, (volatile signed __int64 **)Timeout);
-    KiReleaseThreadLockLowerIrql((__int64)a2, v34);
+    KiReleaseThreadStateLock(v14, (__int64)v3, &v27, v13, (volatile signed __int64 **)Timeout);
+    KiReleaseThreadLockLowerIrql(a2, v34);
   }
   else
   {
-    KiReleaseThreadStateLock(v14, v3, &v27, v13, (volatile signed __int64 **)Timeout);
-    KiReleaseThreadLockLowerIrql((__int64)a2, v34);
+    KiReleaseThreadStateLock(v14, (__int64)v3, &v27, v13, (volatile signed __int64 **)Timeout);
+    KiReleaseThreadLockLowerIrql(a2, v34);
     KeGenericCallDpcEx((KDEFERRED_ROUTINE *)KeAbCrossThreadDeleteNopDpcRoutine, 0LL);
   }
   v11 = *(_BYTE *)v10 | 1;

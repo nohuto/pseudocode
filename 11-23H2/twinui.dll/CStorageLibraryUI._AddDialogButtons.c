@@ -17,7 +17,7 @@ __int64 __fastcall CStorageLibraryUI::_AddDialogButtons(CStorageLibraryUI *this)
   memset(v5, 0, sizeof(v5));
   v2 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
          (__int64)v5,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          998LL);
   if ( v2 >= 0 )
   {
@@ -27,7 +27,7 @@ __int64 __fastcall CStorageLibraryUI::_AddDialogButtons(CStorageLibraryUI *this)
       memset(v4, 0, sizeof(v4));
       v2 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
              (__int64)v4,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              999LL);
       if ( v2 >= 0 )
       {

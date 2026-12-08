@@ -316,7 +316,7 @@ LABEL_41:
           }
         }
 LABEL_78:
-        KeSetUserAffinityThread((__int64)CurrentThread, (unsigned __int16 *)v49);
+        KeSetUserAffinityThread(CurrentThread, (unsigned __int16 *)v49);
       }
 LABEL_42:
       v3 = v39;

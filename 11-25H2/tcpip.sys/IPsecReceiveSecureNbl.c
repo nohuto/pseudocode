@@ -107,10 +107,10 @@ __int64 __fastcall IPsecReceiveSecureNbl(
     WfpReportSysErrorAsNtStatus(8LL, "IPsecReceiveSecureNbl", -1073741285);
 LABEL_32:
     NetioRetreatNetBuffer(NetBufferList->FirstNetBuffer, *(_DWORD *)v39, 0);
-    IpSecSetSecurityContext((__int64)NetBufferList, 0LL);
+    IpSecSetSecurityContext(NetBufferList, 0LL);
     return NdisReserved2;
   }
-  IppReceiveEspNbl((__int64)NetBufferList, a2, a2 != 2 ? 0x29 : 0, v38, a5, (__int64)v40, v39, &v36, (__int64)a10);
+  IppReceiveEspNbl(NetBufferList, a2, a2 != 2 ? 0x29 : 0, v38, a5, (__int64)v40, v39, &v36, (__int64)a10);
   Status = NetBufferList->Status;
   if ( !Status || Status == 261 )
   {
@@ -155,10 +155,7 @@ LABEL_32:
     }
     else
     {
-      IPHeaderFromNetBufferList = (char *)IPSecGetIPHeaderFromNetBufferList(
-                                            (__int64)NetBufferList,
-                                            v44,
-                                            *a10 != 4 ? 0x29 : 0);
+      IPHeaderFromNetBufferList = (char *)IPSecGetIPHeaderFromNetBufferList(NetBufferList, v44, *a10 != 4 ? 0x29 : 0);
       if ( *a10 == 4 )
       {
         *(_DWORD *)v42 = 4;

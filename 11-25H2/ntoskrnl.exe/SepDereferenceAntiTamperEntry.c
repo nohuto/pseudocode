@@ -53,7 +53,7 @@ __int64 __fastcall SepDereferenceAntiTamperEntry(unsigned int a1, __int64 a2)
     TokenSessionAntiTamperMapEntry = SepGetTokenSessionAntiTamperMapEntry(a1, 0, &BugCheckParameter2);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&AntiTamperSessionMapLock, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(&AntiTamperSessionMapLock);
+      ExfReleasePushLockShared((signed __int64 *)&AntiTamperSessionMapLock);
     }
     KeAbPostRelease((ULONG_PTR)&AntiTamperSessionMapLock);
     KeLeaveCriticalRegion();

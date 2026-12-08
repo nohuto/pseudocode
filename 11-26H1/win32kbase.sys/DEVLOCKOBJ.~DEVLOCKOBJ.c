@@ -78,7 +78,7 @@ void __fastcall DEVLOCKOBJ::~DEVLOCKOBJ(DEVLOCKOBJ *this)
   }
   else if ( (v7 & 0x80000) != 0 )
   {
-    CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread();
+    CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v3, v2);
     if ( CurrentThreadWin32Thread )
     {
       v9 = *CurrentThreadWin32Thread;
@@ -100,7 +100,7 @@ void __fastcall DEVLOCKOBJ::~DEVLOCKOBJ(DEVLOCKOBJ *this)
   {
     if ( (*((_DWORD *)this + 6) & 0x100000) != 0 )
     {
-      SessionState = W32GetSessionState();
+      SessionState = W32GetSessionState(v3);
       GreReleaseSemaphoreCommon<2,void (*)(HSEMAPHORE__ *)>(
         (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
         **(_QWORD **)(SessionState + 88) + 1144LL,
@@ -126,7 +126,7 @@ void __fastcall DEVLOCKOBJ::~DEVLOCKOBJ(DEVLOCKOBJ *this)
     }
     v13 = KeGetCurrentThread();
     v14 = 0LL;
-    if ( !(unsigned __int8)KeIsAttachedProcess()
+    if ( !(unsigned __int8)KeIsAttachedProcess(v3, v2, v4)
       || (CurrentWin32kSessionId = W32GetCurrentWin32kSessionId(),
           CurrentThreadProcess = PsGetCurrentThreadProcess(),
           CurrentWin32kSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)) )

@@ -56,7 +56,7 @@ __int64 __fastcall MiDeleteSystemPagableVm(
   char v11; // r13
   int v12; // eax
   unsigned __int64 valid; // rdi
-  char v14; // r8
+  __int64 v14; // r8
   int v15; // r9d
   unsigned __int64 v16; // r15
   unsigned __int8 v17; // bl
@@ -167,16 +167,16 @@ LABEL_3:
   v63 = 0;
   v66 = 0LL;
   v67 = 0LL;
-  if ( (a5 & 8) == 0 && (BYTE4(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (a5 & 8) == 0 && (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     v57[2] = (unsigned int)a4;
     v57[0] = 0LL;
     v57[1] = (__int64)(a3 << 25) >> 16;
-    if ( v14 == 4 )
+    if ( (_BYTE)v14 == 4 )
     {
       v57[0] = 6LL;
     }
-    else if ( v14 == 3 )
+    else if ( (_BYTE)v14 == 3 )
     {
       v57[0] = 4LL;
     }
@@ -188,11 +188,11 @@ LABEL_3:
     }
     v61[1] = 24LL;
     v61[0] = v57;
-    EtwTraceKernelEvent((unsigned int)v61, 1, 536870913, 633, 289413892);
+    EtwTraceKernelEvent((__int64)v61, 1u, 0x20000001u, 633, 289413892);
   }
   v16 = a3 + 8 * a4;
   v54 = v16;
-  v44 = MiLockWorkingSetShared(v9);
+  v44 = MiLockWorkingSetShared((_KPROCESS *)v9);
   v17 = v44;
   while ( a3 < v16 )
   {
@@ -202,7 +202,7 @@ LABEL_3:
       {
         goto LABEL_13;
       }
-      MiFlushTbList(&v62);
+      MiFlushTbList((__int64)&v62);
       v6[1] += MiTerminateWsleCluster((__int64)&v55);
       MiUnlockPageTableInternal(v9, valid);
     }
@@ -540,21 +540,21 @@ LABEL_31:
       valid = v47;
       if ( MiWorkingSetIsContended(v9) || (unsigned int)MiPageTableLockIsContended(v9, v47) || KeShouldYieldProcessor() )
       {
-        MiFlushTbList(&v62);
+        MiFlushTbList((__int64)&v62);
         v6[1] += MiTerminateWsleCluster((__int64)&v55);
         MiUnlockPageTableInternal(v9, v47);
         v17 = v44;
         MiUnlockWorkingSetShared(v9, v44);
         valid = 0LL;
         v47 = 0LL;
-        MiLockWorkingSetShared(v9);
+        MiLockWorkingSetShared((_KPROCESS *)v9);
         continue;
       }
     }
 LABEL_34:
     v17 = v44;
   }
-  MiFlushTbList(&v62);
+  MiFlushTbList((__int64)&v62);
   if ( valid )
   {
     v6[1] += MiTerminateWsleCluster((__int64)&v55);

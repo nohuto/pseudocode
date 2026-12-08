@@ -22,7 +22,7 @@ __int64 __fastcall CDrawingContext::PushColorTransformLayerForNode(
   signed __int32 v9; // eax
   __int64 v10; // r9
   signed __int32 v11; // eax
-  __int128 v13; // [rsp+30h] [rbp-38h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+30h] [rbp-38h] BYREF
   _OWORD v14[2]; // [rsp+40h] [rbp-28h] BYREF
   struct CLayer *v15; // [rsp+88h] [rbp+20h] BYREF
 
@@ -30,7 +30,7 @@ __int64 __fastcall CDrawingContext::PushColorTransformLayerForNode(
   v15 = 0LL;
   v14[0] = 0LL;
   v13 = 0LL;
-  CDrawingContext::GetClipBoundsWorld((__int64)this, (float *)&v13);
+  CDrawingContext::GetClipBoundsWorld((__int64)this, &v13);
   v7 = AlignRectFToPointAndSizeL((__int64)&v13, v14);
   v8 = v7;
   if ( v7 < 0 )

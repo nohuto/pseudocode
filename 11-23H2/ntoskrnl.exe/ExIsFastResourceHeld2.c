@@ -14,7 +14,7 @@ char __fastcall ExIsFastResourceHeld2(ULONG_PTR BugCheckParameter2)
   struct _KTHREAD *CurrentThread; // rbp
   unsigned __int8 CurrentIrql; // al
   __int64 v4; // r8
-  bool v5; // bl
+  char v5; // bl
   __int64 FastOwnerEntryForThread2; // rax
   struct _KPRCB *CurrentPrcb; // rcx
   __int64 v8; // rdi

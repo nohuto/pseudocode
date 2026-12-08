@@ -54,7 +54,7 @@ void __fastcall CmpTrimHive(__int64 a1)
       HvTrimHive(a1, v2, v6);
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 80));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 80));
       }
       KeAbPostRelease(a1 + 80);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 72), 0LL, 17LL) != 17 )

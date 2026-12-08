@@ -25,15 +25,15 @@ NTSTATUS McTemplateK0xqdtqi_EtwWriteTransfer(__int64 a1, __int64 a2, __int64 a3,
   va_list v16; // [rsp+A0h] [rbp+Fh]
   __int64 v17; // [rsp+A8h] [rbp+17h]
   __int64 v18; // [rsp+E8h] [rbp+57h] BYREF
-  va_list va; // [rsp+E8h] [rbp+57h]
-  __int64 v20; // [rsp+F0h] [rbp+5Fh] BYREF
-  va_list va1; // [rsp+F0h] [rbp+5Fh]
-  __int64 v22; // [rsp+F8h] [rbp+67h] BYREF
-  va_list va2; // [rsp+F8h] [rbp+67h]
-  __int64 v24; // [rsp+100h] [rbp+6Fh]
-  __int64 v25; // [rsp+108h] [rbp+77h] BYREF
-  va_list va3; // [rsp+108h] [rbp+77h]
+  __int64 v19; // [rsp+F0h] [rbp+5Fh] BYREF
+  __int64 v20; // [rsp+F8h] [rbp+67h] BYREF
+  __int64 v21; // [rsp+100h] [rbp+6Fh]
+  __int64 v22; // [rsp+108h] [rbp+77h] BYREF
   va_list va4; // [rsp+110h] [rbp+7Fh] BYREF
+  va_list va; // [rsp+E8h] [rbp+57h]
+  va_list va1; // [rsp+F0h] [rbp+5Fh]
+  va_list va2; // [rsp+F8h] [rbp+67h]
+  va_list va3; // [rsp+108h] [rbp+77h]
 
   va_start(va4, a3);
   va_start(va3, a3);
@@ -42,12 +42,12 @@ NTSTATUS McTemplateK0xqdtqi_EtwWriteTransfer(__int64 a1, __int64 a2, __int64 a3,
   va_start(va, a3);
   v18 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v20 = va_arg(va2, _QWORD);
+  v19 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v22 = va_arg(va3, _QWORD);
-  v24 = va_arg(va3, _QWORD);
+  v20 = va_arg(va3, _QWORD);
+  v21 = va_arg(va3, _QWORD);
   va_copy(va4, va3);
-  v25 = va_arg(va4, _QWORD);
+  v22 = va_arg(va4, _QWORD);
   v7 = 8LL;
   v4 = 0;
   va_copy(v6, va);

@@ -22,6 +22,6 @@ void __stdcall FsRtlInitExtraCreateParameterLookasideList(
   }
   else
   {
-    ExInitializePagedLookasideListInternal((__int64)Lookaside, 0LL, 0LL, 0, v4, Tag, 0, 0);
+    ExInitializePagedLookasideListInternal((_PAGED_LOOKASIDE_LIST *)Lookaside, 0LL, 0LL, 0, v4, Tag, 0, 0);
   }
 }

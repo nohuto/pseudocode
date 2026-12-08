@@ -139,7 +139,7 @@ __int64 __fastcall HUBFDO_EvtDeviceAdd(__int64 a1, __int64 a2)
   }
   LOBYTE(v35) = 7;
   LOBYTE(v8) = 27;
-  DeviceCapabilities = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(), __int64, __int64 *, int))(WdfFunctions_01015 + 584))(
+  DeviceCapabilities = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(__int64, __int64), __int64, __int64 *, int))(WdfFunctions_01015 + 584))(
                          WdfDriverGlobals,
                          v37,
                          TUNNEL_EvtIrpPreprocessQueryDevRelations,
@@ -413,7 +413,8 @@ LABEL_6:
           v41 = 0LL;
           v39 = 0LL;
           v40[0] = 0x100000001LL;
-          *(_OWORD *)&v40[1] = (unsigned __int64)v36;
+          v40[2] = 0LL;
+          v40[1] = v36;
           v38 = 0LL;
           LODWORD(v38) = 56;
           v23 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int128 *, __int64))(WdfFunctions_01015 + 104))(
@@ -426,7 +427,8 @@ LABEL_6:
             v41 = 0LL;
             v39 = 0LL;
             v40[0] = 0x100000001LL;
-            *(_OWORD *)&v40[1] = (unsigned __int64)v36;
+            v40[2] = 0LL;
+            v40[1] = v36;
             v38 = 0LL;
             LODWORD(v38) = 56;
             v27 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int128 *, __int64))(WdfFunctions_01015 + 2496))(

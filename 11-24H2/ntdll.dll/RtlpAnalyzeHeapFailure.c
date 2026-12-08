@@ -31,7 +31,7 @@
 
 void __fastcall RtlpAnalyzeHeapFailure(__int64 a1, unsigned __int64 a2)
 {
-  unsigned __int64 v4; // r9
+  __int64 v4; // r9
   unsigned int v5; // r8d
   int v6; // edx
   __int64 v7; // rax
@@ -47,7 +47,7 @@ void __fastcall RtlpAnalyzeHeapFailure(__int64 a1, unsigned __int64 a2)
   __int64 v17; // rax
   __int64 v18; // r9
   int v19; // ecx
-  unsigned __int64 v20; // [rsp+38h] [rbp-20h]
+  __int64 v20; // [rsp+38h] [rbp-20h]
 
   v4 = 0LL;
   v5 = 0;

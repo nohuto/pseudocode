@@ -36,7 +36,7 @@ __int64 __fastcall VirtualDesktopGestureWindow::SetBackdropBlurEffect(
   int v17; // esi
   _QWORD *v18; // rsi
   __int64 v19; // rcx
-  __int64 v20; // rax
+  struct IInspectable *v20; // rax
   __int64 (__fastcall ***v21)(_QWORD, GUID *, __int64 **); // rdi
   __int64 (__fastcall **v22)(_QWORD, GUID *, __int64 **); // rax
   int v23; // eax
@@ -184,7 +184,7 @@ LABEL_64:
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 16LL))(v19);
       }
     }
-    v20 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 5) + 96LL))(*((_QWORD *)this + 5));
+    v20 = (struct IInspectable *)(*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 5) + 96LL))(*((_QWORD *)this + 5));
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v52,
       v20);

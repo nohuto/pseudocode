@@ -17,7 +17,7 @@
  *     McGenEventWrite_EtwEventWriteTransfer
  */
 
-__int64 __fastcall CCalendarControl::v_GetValue(CCalendarControl *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CCalendarControl::v_GetValue(CCalendarControl *this, const struct _GUID *a2, void **a3)
 {
   int PropertyValue; // ebx
   __int64 v7; // rcx
@@ -109,7 +109,7 @@ LABEL_12:
                                 (__int64)&v19,
                                 4,
                                 v17,
-                                a2,
+                                (IID *)a2,
                                 a3);
               ((void (__fastcall *)(struct ICondition *))v17->lpVtbl->Release)(v17);
             }

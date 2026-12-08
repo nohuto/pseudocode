@@ -12,13 +12,13 @@ void __fastcall BadgeWindow::Destroy(BadgeWindow *this)
 {
   __int64 **v2; // rax
   HWND v3; // rcx
-  _QWORD v4[3]; // [rsp+20h] [rbp-18h] BYREF
+  tagTRACKMOUSEEVENT v4; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = (__int64 **)wil::locked_struct<EnterpriseChromeServiceProvider::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
                      (__int64)this + 32,
-                     v4);
+                     &v4);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(*v2);
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v4);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v4);
   v3 = (HWND)*((_QWORD *)this + 3);
   if ( v3 )
   {

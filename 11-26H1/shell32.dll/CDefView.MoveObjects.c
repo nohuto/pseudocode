@@ -53,7 +53,7 @@ __int64 __fastcall CDefView::MoveObjects(
                 v13 = v10++;
                 v9[v13] = (int)hMem[1];
               }
-              SafeRelease<IUpdatableItemSet>((__int64 *)hMem);
+              SafeRelease<IUpdatableItemSet>((IUnknown *)hMem);
               LODWORD(hMem[1]) = -1;
             }
             v11 = (unsigned int)(v11 + 1);

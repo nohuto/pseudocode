@@ -87,7 +87,7 @@ __int64 __fastcall CContent::Draw(
   signed __int32 v47; // eax
   __int64 v48; // rcx
   unsigned int ActiveLightCount; // eax
-  unsigned int v50; // ecx
+  int v50; // ecx
   __m128 v51; // xmm2
   float width; // xmm0_4
   FLOAT height; // xmm1_4

@@ -33,18 +33,17 @@ volatile signed __int32 *__fastcall SnapAssistState::MakeFilteredDataSource(
   __int64 v9; // r8
   __int64 v10; // rdx
   __int64 v11; // rcx
-  __int64 *v12; // rax
+  struct IUnknown *v12; // rax
   int NetworkConnectivityLevel; // ebx
-  __int64 v15; // [rsp+28h] [rbp-48h] BYREF
-  __int64 v16; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v17; // [rsp+38h] [rbp-38h] BYREF
-  __int128 v18; // [rsp+40h] [rbp-30h]
-  winrt::impl::implements_delegate_base **v19[4]; // [rsp+50h] [rbp-20h] BYREF
-  __int64 *v20; // [rsp+90h] [rbp+20h] BYREF
-  volatile signed __int32 *v21; // [rsp+98h] [rbp+28h] BYREF
-  __int64 *v22; // [rsp+A8h] [rbp+38h] BYREF
+  RECT v15; // [rsp+28h] [rbp-48h] BYREF
+  __int64 v16; // [rsp+38h] [rbp-38h] BYREF
+  __int128 v17; // [rsp+40h] [rbp-30h]
+  winrt::impl::implements_delegate_base **v18[4]; // [rsp+50h] [rbp-20h] BYREF
+  __int64 *v19; // [rsp+90h] [rbp+20h] BYREF
+  volatile signed __int32 *v20; // [rsp+98h] [rbp+28h] BYREF
+  __int64 *v21; // [rsp+A8h] [rbp+38h] BYREF
 
-  v21 = a2;
+  v20 = a2;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::GetImpl'::`2'::impl,
     1u,
@@ -58,60 +57,60 @@ volatile signed __int32 *__fastcall SnapAssistState::MakeFilteredDataSource(
   else
   {
     std::vector<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::vector<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>(
-      (__int64)v19,
+      (__int64)v18,
       (winrt::impl::implements_delegate_base ***)a1);
     winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
       (__int64 *)a3,
-      &v22);
-    LODWORD(v17) = 0;
-    v18 = 0LL;
-    v7 = (*(__int64 (__fastcall **)(__int64 *, _QWORD))(*v22 + 56))(v22, 0LL);
-    winrt::check_hresult((signed int *)&v20, v7, (unsigned int *)&v17);
+      &v21);
+    LODWORD(v16) = 0;
+    v17 = 0LL;
+    v7 = (*(__int64 (__fastcall **)(__int64 *, _QWORD))(*v21 + 56))(v21, 0LL);
+    winrt::check_hresult((signed int *)&v19, v7, (unsigned int *)&v16);
     std::vector<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::vector<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>(
-      (__int64)&v17,
-      v19);
-    v20 = &v17;
+      (__int64)&v16,
+      v18);
+    v19 = &v16;
     v8 = operator new(48LL);
     v8[2] = 1;
-    v9 = *((_QWORD *)&v18 + 1);
-    v10 = v18;
-    v18 = 0uLL;
-    v11 = v17;
-    v17 = 0LL;
+    v9 = *((_QWORD *)&v17 + 1);
+    v10 = v17;
+    v17 = 0uLL;
+    v11 = v16;
+    v16 = 0LL;
     *((_QWORD *)v8 + 2) = v11;
     *((_QWORD *)v8 + 3) = v10;
     *((_QWORD *)v8 + 4) = v9;
     _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
     *(_QWORD *)v8 = off_180955290;
-    v20 = (__int64 *)v8;
-    std::vector<winrt::Windows::Foundation::IAsyncAction>::~vector<winrt::Windows::Foundation::IAsyncAction>((__int64)&v17);
+    v19 = (__int64 *)v8;
+    std::vector<winrt::Windows::Foundation::IAsyncAction>::~vector<winrt::Windows::Foundation::IAsyncAction>((__int64)&v16);
     winrt::impl::consume_WindowsUdk_UI_Shell_IViewCoordinator<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::ViewVisibilityChanged(
-      &v22,
-      &v16,
-      (__int64 *)&v20);
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v20);
-    v20 = 0LL;
-    (*(void (__fastcall **)(__int64 *, void *, __int64 **))*v22)(
-      v22,
+      &v21,
+      &v15.right,
+      (__int64 *)&v19);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v19);
+    v19 = 0LL;
+    (*(void (__fastcall **)(__int64 *, void *, __int64 **))*v21)(
+      v21,
       &winrt::impl::guid_v<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>,
-      &v20);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)a2, (__int64 *)&v20);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
-    std::vector<winrt::Windows::Foundation::IAsyncAction>::~vector<winrt::Windows::Foundation::IAsyncAction>((__int64)v19);
+      &v19);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, (__int64 *)&v19);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v19);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
+    std::vector<winrt::Windows::Foundation::IAsyncAction>::~vector<winrt::Windows::Foundation::IAsyncAction>((__int64)v18);
   }
-  v12 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-          (__int64 *)a2,
-          &v15);
+  v12 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                             (RTL_SRWLOCK *)a2,
+                             &v15);
   NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v12);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
   if ( !NetworkConnectivityLevel )
   {
     *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::operator->(
                   (volatile signed __int32 **)(a1 + 200),
-                  (__int64 *)&v21)
+                  (__int64 *)&v20)
              + 284) = 1;
-    tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(&v21);
+    tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(&v20);
   }
   return a2;
 }

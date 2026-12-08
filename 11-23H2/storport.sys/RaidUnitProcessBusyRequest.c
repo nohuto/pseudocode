@@ -115,7 +115,7 @@ void __fastcall RaidUnitProcessBusyRequest(__int64 a1, __int64 a2, _BYTE *a3)
     {
       v17 = v14;
     }
-    if ( !(unsigned int)RaidStartIoPacket(a1, (__int64)v5, v17) )
+    if ( !(unsigned int)RaidStartIoPacket(a1, v5, v17) )
     {
       RaidRestartIoQueue(a1, 0);
     }

@@ -14,7 +14,7 @@
 
 __int64 __fastcall DpiFdoHandleQueryDeviceRelations(__int64 a1, _IRP *a2)
 {
-  int PowerRelations; // esi
+  NTSTATUS PowerRelations; // esi
   int v5; // r15d
   unsigned int v6; // r13d
   __int64 v7; // rbx
@@ -47,7 +47,7 @@ __int64 __fastcall DpiFdoHandleQueryDeviceRelations(__int64 a1, _IRP *a2)
   Length = CurrentStackLocation->Parameters.Read.Length;
   if ( Length == 2 )
   {
-    PowerRelations = DpiFdoHandleQueryPowerRelations(v7, (__int64)a2);
+    PowerRelations = DpiFdoHandleQueryPowerRelations(v7, a2);
   }
   else
   {
@@ -67,7 +67,7 @@ __int64 __fastcall DpiFdoHandleQueryDeviceRelations(__int64 a1, _IRP *a2)
       ExAcquireResourceSharedLite(*(PERESOURCE *)(v7 + 168), 1u);
       if ( (v10 & 1) == 0 && *(_DWORD *)(v7 + 236) == 2 && *(_DWORD *)(v7 + 4000) != 1 && *(_DWORD *)(v7 + 284) == 1 )
       {
-        DpiFdoInvalidateChildRelations(a1, 6u, (__int64)v23);
+        DpiFdoInvalidateChildRelations((PDEVICE_OBJECT)a1, 6u, (__int64)v23);
       }
       if ( *(_BYTE *)(v7 + 484) )
       {
@@ -143,7 +143,7 @@ __int64 __fastcall DpiFdoHandleQueryDeviceRelations(__int64 a1, _IRP *a2)
     }
     else
     {
-      PowerRelations = -1073741801;
+      PowerRelations = STATUS_NO_MEMORY;
       WdLogSingleEntry1(6LL, -1073741801LL);
     }
     _InterlockedAnd((volatile signed __int32 *)(v7 + 3660), 0xFFFFFFFE);
@@ -152,7 +152,7 @@ __int64 __fastcall DpiFdoHandleQueryDeviceRelations(__int64 a1, _IRP *a2)
   }
   if ( PowerRelations < 0 )
   {
-    if ( PowerRelations != -1073741637 )
+    if ( PowerRelations != STATUS_NOT_SUPPORTED )
     {
       a2->IoStatus.Status = PowerRelations;
       IofCompleteRequest(a2, 1);

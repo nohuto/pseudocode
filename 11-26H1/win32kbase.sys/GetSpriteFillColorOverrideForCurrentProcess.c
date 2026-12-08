@@ -208,7 +208,8 @@ LABEL_26:
              &KeyValueInformation,
              0x14u,
              ResultLength) >= 0
-        && *(_QWORD *)(&KeyValueInformation.MaximumLength + 1) == 0x400000004LL )
+        && *(_DWORD *)(&KeyValueInformation.MaximumLength + 1) == 4
+        && LODWORD(KeyValueInformation.Buffer) == 4 )
       {
         Buffer_high = HIDWORD(KeyValueInformation.Buffer);
         v1 = 1;

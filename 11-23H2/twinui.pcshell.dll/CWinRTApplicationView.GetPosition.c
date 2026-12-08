@@ -20,13 +20,13 @@ __int64 __fastcall CWinRTApplicationView::GetPosition(CWinRTApplicationView *thi
   volatile signed __int32 *v7; // [rsp+28h] [rbp-38h] BYREF
   IUnknown **p_punk; // [rsp+30h] [rbp-30h] BYREF
   CWinRTApplicationView *v9; // [rsp+38h] [rbp-28h] BYREF
-  __int128 v10; // [rsp+40h] [rbp-20h]
+  struct _GUID v10; // [rsp+40h] [rbp-20h]
   void **v11; // [rsp+50h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+8h]
 
   *a3 = 0LL;
   v9 = this;
-  v10 = (__int128)*a2;
+  v10 = *a2;
   v11 = a3;
   punk = 0LL;
   p_punk = &punk;

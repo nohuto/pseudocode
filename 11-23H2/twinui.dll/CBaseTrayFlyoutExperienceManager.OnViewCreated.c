@@ -38,8 +38,8 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewCreated(
   IUnknown *v15; // rax
   IUnknown *v16; // rbx
   int v17; // eax
-  __int64 v19; // [rsp+30h] [rbp-19h] BYREF
-  __int64 v20; // [rsp+38h] [rbp-11h] BYREF
+  _FILETIME v19; // [rsp+30h] [rbp-19h] BYREF
+  _FILETIME v20; // [rsp+38h] [rbp-11h] BYREF
   IUnknown *v21; // [rsp+40h] [rbp-9h] BYREF
   __int64 v22; // [rsp+48h] [rbp-1h] BYREF
   __int128 v23; // [rsp+50h] [rbp+7h] BYREF
@@ -112,17 +112,17 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewCreated(
       }
       *(_QWORD *)&v23 = v13;
       v20 = 0LL;
-      LODWORD(v19) = 2;
+      v19.dwLowDateTime = 2;
       v21 = v13;
-      Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v20);
+      Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)&v20);
       Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-        &v20,
+        (__int64 *)&v20,
         &GUID_8cecdf70_ced8_5bc7_84a7_d80615fedcdd,
         &v21,
-        (int *)&v19);
-      v14 = v20;
+        &v19);
+      v14 = (__int64)v20;
       v19 = v20;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v19);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v19);
       v15 = (IUnknown *)operator new(0x18uLL, (const struct std::nothrow_t *)&std::nothrow);
       v16 = v15;
       if ( v15 )
@@ -141,7 +141,7 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewCreated(
         v16 = 0LL;
       }
       v21 = v16;
-      Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v19);
+      Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)&v19);
       v17 = (*(__int64 (__fastcall **)(__int64, IUnknown *, char *))(*(_QWORD *)v22 + 80LL))(
               v22,
               v16,
@@ -150,7 +150,7 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewCreated(
       if ( v17 >= 0 )
       {
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
-        Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v20);
+        Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)&v20);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
         v10 = 0;
       }
@@ -162,7 +162,7 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewCreated(
           (__int64)"shell\\twinui\\experiencemanagers\\lib\\basetrayflyoutexperience.cpp",
           (const char *)(unsigned int)v17);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
-        Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v20);
+        Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)&v20);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
       }
     }

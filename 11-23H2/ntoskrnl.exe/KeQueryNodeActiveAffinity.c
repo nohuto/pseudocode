@@ -21,7 +21,7 @@
 void __stdcall KeQueryNodeActiveAffinity(USHORT NodeNumber, PGROUP_AFFINITY Affinity, PUSHORT Count)
 {
   __int64 NodePrimarySubNode; // rax
-  __int64 v4; // rdx
+  _GROUP_AFFINITY *v4; // rdx
   _WORD *v5; // r8
 
   if ( Affinity )

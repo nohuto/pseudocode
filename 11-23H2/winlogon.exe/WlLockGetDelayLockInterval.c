@@ -91,12 +91,12 @@ void __fastcall WlLockGetDelayLockInterval(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
     }
   }
 LABEL_17:
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_lllll(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xCu,
       (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids,
       v16,
@@ -117,11 +117,11 @@ LABEL_17:
     L"AllowDomainDelayLock",
     v13,
     (BYTE *)&v13);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids, v13);
+    WPP_SF_l(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids, v13);
   }
   if ( !v13 )
   {

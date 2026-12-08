@@ -132,7 +132,7 @@ LABEL_37:
       SockOptSs = InetGetSockOptSs(
                     (__int64 *)(a1 + 168),
                     *(_QWORD *)(a1 + 56),
-                    (__int64)&RawInetTransport,
+                    (__int64)RawInetTransport,
                     v14,
                     (v17 & 0x10) != 0,
                     a2,

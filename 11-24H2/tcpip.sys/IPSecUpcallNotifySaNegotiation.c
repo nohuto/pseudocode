@@ -71,7 +71,7 @@ __int64 __fastcall IPSecUpcallNotifySaNegotiation(volatile signed __int32 *a1, v
   }
   if ( v8 )
   {
-    IPSecDeRefSa(5LL, v4);
+    IPSecDeRefSa(5LL, (volatile signed __int32 **)v4);
   }
 LABEL_11:
   if ( v4 )

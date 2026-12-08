@@ -19,7 +19,7 @@
 
 __int64 __fastcall CDefView::NavigateToIDList(CDefView *this, const struct _ITEMIDLIST_ABSOLUTE *a2)
 {
-  BOOL v2; // ebp
+  _BOOL8 v2; // rbp
   int v5; // eax
   void *v6; // rcx
   struct IUnknown *v7; // rbx
@@ -31,7 +31,7 @@ __int64 __fastcall CDefView::NavigateToIDList(CDefView *this, const struct _ITEM
   GUID v14; // [rsp+38h] [rbp-40h] BYREF
   GUID v15; // [rsp+48h] [rbp-30h] BYREF
 
-  v2 = 0;
+  LODWORD(v2) = 0;
   if ( (*((_DWORD *)this + 204) & 0x20000) == 0 && *((_QWORD *)this + 154) && *((_QWORD *)this + 152) )
   {
     if ( IUnknown_QueryService(
@@ -40,7 +40,7 @@ __int64 __fastcall CDefView::NavigateToIDList(CDefView *this, const struct _ITEM
            &GUID_5d1e7c84_1596_49a2_a89f_4e3a431b0920,
            &ppvOut) < 0 )
     {
-      v2 = IDListsDifferOnlyByFilterOrStack(*((struct _ITEMIDLIST_ABSOLUTE **)this + 92), a2);
+      LODWORD(v2) = IDListsDifferOnlyByFilterOrStack(*((struct _ITEMIDLIST_ABSOLUTE **)this + 92), a2);
     }
     else
     {

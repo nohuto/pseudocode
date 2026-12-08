@@ -36,19 +36,19 @@ __int64 __fastcall DxgkGetDeviceStateInternal(ULONG64 a1, char a2, __int64 a3)
   __int64 ProcessDxgProcess; // rax
   struct DXGPROCESS *v10; // rdi
   struct DXGPROCESS *v11; // r13
-  _D3DKMT_GETDEVICESTATE *v12; // rbx
+  struct _D3DKMT_GETDEVICESTATE *v12; // rbx
   _D3DKMT_GETDEVICESTATE *v13; // rax
   __int64 v14; // rcx
   volatile signed __int32 *v15; // rdx
   struct DXGADAPTER *v16; // r8
-  D3DKMT_DEVICESTATE_TYPE v17; // ecx
-  D3DKMT_DEVICEPRESENT_STATE *p_PresentState; // rdx
+  unsigned int v17; // ecx
+  int *p_ExecutionState; // rdx
   unsigned int LastCompletedPresentIdDWM; // r13d
   int v20; // ecx
   __int64 v21; // rcx
   bool v22; // al
   int v23; // eax
-  D3DKMT_DEVICESTATE_TYPE v24; // eax
+  unsigned int v24; // eax
   CSERIALIZEDWORKQUEUE ****v25; // rbx
   __int64 v26; // rcx
   __int64 v27; // r8
@@ -57,18 +57,18 @@ __int64 __fastcall DxgkGetDeviceStateInternal(ULONG64 a1, char a2, __int64 a3)
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
-  D3DKMT_DEVICESTATE_TYPE StateType; // ecx
+  unsigned int StateType; // ecx
   __int64 v35; // rcx
   unsigned int CurrentProcessSessionId; // eax
   struct DXGSESSIONDATA *SessionDataForSpecifiedSession; // rax
-  D3DKMT_DEVICESTATE_TYPE v38; // eax
-  __int32 v39; // ecx
-  __int32 v40; // ecx
+  unsigned int v38; // eax
+  unsigned int v39; // ecx
+  unsigned int v40; // ecx
   __int64 v41; // r10
   __int64 v42; // rax
   __int64 VidPnSourceId; // rcx
   __int64 v44; // rax
-  UINT SyncRefreshCount; // eax
+  unsigned int SyncRefreshCount; // eax
   __int64 v46; // [rsp+20h] [rbp-148h]
   __int64 v47; // [rsp+28h] [rbp-140h]
   __int64 v48; // [rsp+30h] [rbp-138h]
@@ -176,7 +176,7 @@ LABEL_6:
   }
   else
   {
-    v12 = (_D3DKMT_GETDEVICESTATE *)a1;
+    v12 = (struct _D3DKMT_GETDEVICESTATE *)a1;
   }
   if ( !a2 || v12->StateType != D3DKMT_DEVICESTATE_RESET )
   {
@@ -232,7 +232,7 @@ LABEL_134:
       goto LABEL_15;
     }
     StateType = v12->StateType;
-    if ( ((StateType - 1) & 0xFFFFFFFA) != 0 || StateType == D3DKMT_DEVICESTATE_PRESENT )
+    if ( ((StateType - 1) & 0xFFFFFFFA) != 0 || StateType == 2 )
     {
       if ( *((_DWORD *)DXGGLOBAL::GetGlobal() + 442) < 0x20u )
       {
@@ -261,12 +261,12 @@ LABEL_134:
       }
 LABEL_15:
       v17 = v12->StateType;
-      if ( v17 == D3DKMT_DEVICESTATE_EXECUTION )
+      if ( v17 == 1 )
       {
-        p_PresentState = &v12->PresentState;
+        p_ExecutionState = (int *)&v12->ExecutionState;
         LastCompletedPresentIdDWM = 0;
         LODWORD(v55) = 0;
-        if ( v12 == (_D3DKMT_GETDEVICESTATE *)-8LL )
+        if ( v12 == (struct _D3DKMT_GETDEVICESTATE *)-8LL )
         {
           WdLogSingleEntry1(1LL, 10068LL);
           DxgkLogInternalTriageEvent(
@@ -279,7 +279,7 @@ LABEL_15:
             0LL,
             0LL,
             0LL);
-          p_PresentState = 0LL;
+          p_ExecutionState = 0LL;
         }
         v20 = *((_DWORD *)v53 + 152);
         if ( v20 == 1 )
@@ -297,7 +297,7 @@ LABEL_15:
                                           *((_QWORD *)v53 + 100),
                                           &v55);
             v21 = (unsigned int)v55;
-            p_PresentState = &v12->PresentState;
+            p_ExecutionState = (int *)&v12->ExecutionState;
           }
           v22 = (int)v21 < 0;
           LODWORD(v21) = v21 & 0x7FFFFFFF;
@@ -316,10 +316,10 @@ LABEL_15:
               case 9:
               case 10:
               case 11:
-                p_PresentState->VidPnSourceId = 5;
+                *p_ExecutionState = 5;
                 break;
               case 4:
-                p_PresentState->VidPnSourceId = 6;
+                *p_ExecutionState = 6;
                 break;
               case 5:
                 goto LABEL_120;
@@ -331,7 +331,7 @@ LABEL_15:
               case 16:
               case 17:
               case 22:
-                p_PresentState->VidPnSourceId = 7;
+                *p_ExecutionState = 7;
                 break;
               case 12:
               case 20:
@@ -359,7 +359,7 @@ LABEL_15:
           {
             v23 = 1;
 LABEL_26:
-            p_PresentState->VidPnSourceId = v23;
+            *p_ExecutionState = v23;
 LABEL_27:
             v15 = (volatile signed __int32 *)v54;
             goto LABEL_28;
@@ -376,7 +376,7 @@ LABEL_27:
               if ( (_DWORD)v21 == 1 )
               {
 LABEL_121:
-                p_PresentState->VidPnSourceId = 4;
+                *p_ExecutionState = 4;
               }
               else
               {
@@ -397,7 +397,7 @@ LABEL_121:
             else
             {
 LABEL_120:
-              p_PresentState->VidPnSourceId = 3;
+              *p_ExecutionState = 3;
             }
             goto LABEL_27;
           }
@@ -411,7 +411,7 @@ LABEL_120:
         v40 = v39 - 2;
         if ( v40 )
         {
-          v21 = (unsigned int)(v40 - 1);
+          v21 = v40 - 1;
           if ( (_DWORD)v21 )
           {
             if ( (_DWORD)v21 == 1 )
@@ -449,10 +449,11 @@ LABEL_120:
             {
               if ( DXGADAPTER::IsDxgmms2(*(DXGADAPTER **)(*((_QWORD *)v53 + 2) + 16LL)) )
               {
-                (*(void (__fastcall **)(_QWORD, D3DKMT_DEVICEPAGEFAULT_STATE *))(*(_QWORD *)(*(_QWORD *)(v41 + 736) + 8LL)
-                                                                               + 200LL))(
+                (*(void (__fastcall **)(_QWORD, D3DDDI_VIDEO_PRESENT_SOURCE_ID *))(*(_QWORD *)(*(_QWORD *)(v41 + 736)
+                                                                                             + 8LL)
+                                                                                 + 200LL))(
                   *((_QWORD *)v16 + 100),
-                  &v12->PageFaultState);
+                  &v12->PresentState.VidPnSourceId);
                 LastCompletedPresentIdDWM = v55;
                 goto LABEL_27;
               }
@@ -472,7 +473,7 @@ LABEL_28:
           if ( bTracingEnabled )
           {
             v24 = v12->StateType;
-            if ( v24 == D3DKMT_DEVICESTATE_EXECUTION )
+            if ( v24 == 1 )
             {
               if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) == 0 )
               {
@@ -489,7 +490,7 @@ LABEL_132:
               v15 = (volatile signed __int32 *)v54;
               goto LABEL_31;
             }
-            if ( v24 == D3DKMT_DEVICESTATE_PRESENT )
+            if ( v24 == 2 )
             {
               if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) == 0 )
               {
@@ -501,7 +502,7 @@ LABEL_132:
               SyncRefreshCount = v12->PresentState.PresentStats.SyncRefreshCount;
               goto LABEL_128;
             }
-            if ( v24 == D3DKMT_DEVICESTATE_PRESENT_DWM && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
+            if ( v24 == 4 && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
             {
               v52 = 1;
               SyncGPUTime.QuadPart = 0LL;
@@ -618,7 +619,7 @@ LABEL_77:
     v38 = v12->StateType;
     if ( *((_DWORD *)v16 + 50) == 1 )
     {
-      if ( v38 == D3DKMT_DEVICESTATE_EXECUTION )
+      if ( v38 == 1 )
       {
         if ( *((_DWORD *)DXGGLOBAL::GetGlobal() + 442) >= 0x20u )
         {
@@ -640,7 +641,7 @@ LABEL_77:
       }
       goto LABEL_27;
     }
-    if ( v38 == D3DKMT_DEVICESTATE_EXECUTION )
+    if ( v38 == 1 )
     {
       v12->PresentState.VidPnSourceId = 4;
       LastCompletedPresentIdDWM = v55;

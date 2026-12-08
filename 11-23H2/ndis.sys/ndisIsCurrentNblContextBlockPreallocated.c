@@ -6,12 +6,12 @@
  *     <none>
  */
 
-bool __fastcall ndisIsCurrentNblContextBlockPreallocated(__int64 a1)
+bool __fastcall ndisIsCurrentNblContextBlockPreallocated(PNET_BUFFER_LIST a1)
 {
   int v1; // edx
   __int64 v2; // rax
 
-  v1 = *(_DWORD *)(*(_QWORD *)(a1 + 32) + 44LL);
+  v1 = *((_DWORD *)a1->NdisPoolHandle + 11);
   if ( (v1 & 2) == 0 )
   {
     return 0;
@@ -21,5 +21,5 @@ bool __fastcall ndisIsCurrentNblContextBlockPreallocated(__int64 a1)
   {
     v2 = 560LL;
   }
-  return *(_QWORD *)(a1 + 16) == a1 + v2;
+  return a1->Context == (_NET_BUFFER_LIST_CONTEXT *)((char *)a1 + v2);
 }

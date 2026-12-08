@@ -83,7 +83,7 @@ NTSTATUS __stdcall NtSetInformationToken(
   ULONG v15; // ebx
   NTSTATUS v16; // eax
   NTSTATUS v17; // ebx
-  _WORD *v18; // rbx
+  ACL *v18; // rbx
   NTSTATUS v19; // edi
   int v20; // r12d
   struct _KTHREAD *v21; // rax
@@ -143,7 +143,7 @@ NTSTATUS __stdcall NtSetInformationToken(
   struct _KTHREAD *v75; // rax
   int v76; // ebx
   PVOID *v77; // rcx
-  int **v78; // rbx
+  _PS_PKG_CLAIM **v78; // rbx
   char ShouldSetDelinkFlags; // r12
   struct _KTHREAD *v80; // rcx
   int v81; // eax
@@ -346,7 +346,7 @@ NTSTATUS __stdcall NtSetInformationToken(
             }
             if ( v19 >= 0 )
             {
-              v78 = (int **)Sid1;
+              v78 = (_PS_PKG_CLAIM **)Sid1;
               ShouldSetDelinkFlags = SepShouldSetDelinkFlags(*((_DWORD **)Sid1 + 1), *(_QWORD *)Sid1);
               v80 = KeGetCurrentThread();
               --v80->KernelApcDisable;
@@ -1193,19 +1193,19 @@ LABEL_78:
     }
     if ( PreviousMode )
     {
-      v18 = (_WORD *)RtlReadULong64FromUser((__int64)TokenInformation);
+      v18 = (ACL *)RtlReadULong64FromUser((__int64)TokenInformation);
     }
     else
     {
-      v18 = *(_WORD **)TokenInformation;
+      v18 = *(ACL **)TokenInformation;
     }
     P = v18;
     if ( v18 )
     {
-      v19 = SeCaptureAcl(v18, PreviousMode, v12, v13, 1, (int)HandleInformation, (ACL **)&P, &v134);
+      v19 = SeCaptureAcl((unsigned __int16 *)v18, PreviousMode, v12, v13, 1, (int)HandleInformation, (ACL **)&P, &v134);
       v132 = v19;
       v20 = v134;
-      v18 = P;
+      v18 = (ACL *)P;
     }
     else
     {

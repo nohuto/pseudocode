@@ -11,13 +11,13 @@
 
 __int64 __fastcall _InitPropVariantFromParsedString(WCHAR *a1, struct tagPROPVARIANT *a2)
 {
-  unsigned __int16 *v2; // rsi
+  char *v2; // rsi
   unsigned __int64 v5; // rcx
   unsigned __int64 v6; // r9
   int v7; // eax
   int v8; // ebx
   int v9; // edi
-  const WCHAR *i; // rax
+  const WCHAR *v10; // rax
   PWSTR v11; // rax
   unsigned int v12; // r13d
   BYTE *v13; // r15
@@ -26,12 +26,12 @@ __int64 __fastcall _InitPropVariantFromParsedString(WCHAR *a1, struct tagPROPVAR
   PWSTR v16; // r14
   unsigned __int64 v17; // r9
   unsigned __int64 v18; // rbp
-  unsigned __int64 j; // rdi
+  unsigned __int64 i; // rdi
   int v21; // [rsp+20h] [rbp-278h]
   PCWSTR pszStart[2]; // [rsp+30h] [rbp-268h] BYREF
   char v23[528]; // [rsp+40h] [rbp-258h] BYREF
 
-  v2 = (unsigned __int16 *)v23;
+  v2 = v23;
   pszStart[0] = (PCWSTR)v23;
   *(_OWORD *)&a2->vt = 0LL;
   a2->bstrblobVal.pData = 0LL;
@@ -49,20 +49,26 @@ __int64 __fastcall _InitPropVariantFromParsedString(WCHAR *a1, struct tagPROPVAR
     }
     while ( a1[v6] );
     v7 = _AllocStringWorker<CTCoAllocPolicy>(v5, 260LL, a1, v6, v21, (char **)pszStart);
-    v2 = (unsigned __int16 *)pszStart[0];
+    v2 = (char *)pszStart[0];
   }
   v8 = v7;
   if ( v7 >= 0 )
   {
     v9 = 0;
-    for ( i = v2; i; i = v11 + 1 )
+    v10 = (const WCHAR *)v2;
+    if ( v2 )
     {
-      v11 = StrChrW(i, 0x3Bu);
-      if ( !v11 )
+      do
       {
-        break;
+        v11 = StrChrW(v10, 0x3Bu);
+        if ( !v11 )
+        {
+          break;
+        }
+        ++v9;
+        v10 = v11 + 1;
       }
-      ++v9;
+      while ( v10 );
     }
     v12 = v9 + 1;
     if ( v9 != -1 )
@@ -74,7 +80,7 @@ __int64 __fastcall _InitPropVariantFromParsedString(WCHAR *a1, struct tagPROPVAR
         if ( v8 >= 0 )
         {
           v13 = (BYTE *)pszStart[0];
-          v14 = v2;
+          v14 = (WCHAR *)v2;
           v15 = 0;
           while ( v14 )
           {
@@ -128,9 +134,9 @@ LABEL_24:
           }
 LABEL_27:
           v18 = v15;
-          for ( j = 0LL; j < v18; ++j )
+          for ( i = 0LL; i < v18; ++i )
           {
-            CoTaskMemFree(*(LPVOID *)&v13[8 * j]);
+            CoTaskMemFree(*(LPVOID *)&v13[8 * i]);
           }
           CoTaskMemFree(v13);
         }
@@ -142,7 +148,7 @@ LABEL_27:
     }
   }
 LABEL_31:
-  if ( v2 && v2 != (unsigned __int16 *)v23 )
+  if ( v2 && v2 != v23 )
   {
     CoTaskMemFree(v2);
   }

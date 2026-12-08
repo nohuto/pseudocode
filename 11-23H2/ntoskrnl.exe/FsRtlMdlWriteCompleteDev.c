@@ -16,6 +16,6 @@ BOOLEAN __stdcall FsRtlMdlWriteCompleteDev(
   {
     return 0;
   }
-  CcMdlWriteComplete2((__int64)FileObject, (__int64 *)FileOffset, MdlChain);
+  CcMdlWriteComplete2(FileObject, (__int64 *)FileOffset, MdlChain);
   return 1;
 }

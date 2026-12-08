@@ -7,12 +7,12 @@
  *     ?unref@?$KRef@UNDIS_BIND_PROTOCOL_DRIVER@@@@AEAAXXZ
  */
 
-void __fastcall KRef<NDIS_BIND_PROTOCOL_DRIVER>::reset(__int64 *a1, __int64 a2)
+void __fastcall KRef<NDIS_BIND_PROTOCOL_DRIVER>::reset(KRef<NDIS_BIND_PROTOCOL_DRIVER> *a1, __int64 a2)
 {
-  if ( a2 != *a1 )
+  if ( (KRef<NDIS_BIND_PROTOCOL_DRIVER>::KRefHolder *)a2 != a1->_p )
   {
     KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(a1);
-    *a1 = a2;
+    a1->_p = (KRef<NDIS_BIND_PROTOCOL_DRIVER>::KRefHolder *)a2;
     if ( a2 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(a2 + 64));

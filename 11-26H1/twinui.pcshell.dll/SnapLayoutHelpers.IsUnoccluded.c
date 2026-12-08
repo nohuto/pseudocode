@@ -71,7 +71,7 @@ __int64 __fastcall SnapLayoutHelpers::IsUnoccluded(
         }
         v24 = 0LL;
         v12 = *(__int64 (__fastcall **)(struct IApplicationView *, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-        v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v24);
+        v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v24);
         v14 = v12(a2, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v13);
         v8 = v14;
         if ( v14 < 0 )

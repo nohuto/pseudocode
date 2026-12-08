@@ -37,7 +37,7 @@ void __fastcall AlpcpQueueIoCompletionPort(__int64 a1, char a2, char a3, char a4
   __int64 v5; // rbx
   __int64 v6; // r13
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v12; // rdx
+  struct _KLOCK_ENTRY *v12; // rdx
   unsigned int v13; // edx
   _QWORD *v14; // rcx
   _BYTE *MiniCompletionPacket; // rsi
@@ -49,7 +49,7 @@ void __fastcall AlpcpQueueIoCompletionPort(__int64 a1, char a2, char a3, char a4
   __int64 v21; // rdi
   __int64 v22; // rbx
   unsigned int v23; // r15d
-  int v24; // ebp
+  __int64 v24; // rbp
   __int64 *v25; // r12
   __int64 v26; // rax
   _KTHREAD *CurrentThread; // rbx
@@ -63,11 +63,11 @@ void __fastcall AlpcpQueueIoCompletionPort(__int64 a1, char a2, char a3, char a4
   __int64 v35; // rdi
   bool v36; // cl
   __int64 v37; // rdx
-  char v38; // dl
+  char Value; // dl
   int v39; // ecx
   _QWORD *v40; // rax
   __int64 v41; // rdi
-  int v42; // ecx
+  unsigned int v42; // ecx
   char v43; // al
   __int64 *v44; // r14
   __int64 v45; // rax
@@ -77,12 +77,12 @@ void __fastcall AlpcpQueueIoCompletionPort(__int64 a1, char a2, char a3, char a4
   __int64 v49; // rax
   signed __int32 v50[8]; // [rsp+0h] [rbp-A8h] BYREF
   int v51; // [rsp+20h] [rbp-88h]
-  BOOL v52; // [rsp+30h] [rbp-78h]
+  unsigned int v52; // [rsp+30h] [rbp-78h]
   struct _KPRCB *CurrentPrcb; // [rsp+38h] [rbp-70h]
   __int64 v54; // [rsp+40h] [rbp-68h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-60h] BYREF
   __int64 retaddr; // [rsp+A8h] [rbp+0h]
-  unsigned int v57; // [rsp+B0h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v57; // [rsp+B0h] [rbp+8h] BYREF
 
   v5 = *(_QWORD *)(a1 + 48);
   v6 = *(_QWORD *)(a1 + 32);
@@ -99,9 +99,9 @@ void __fastcall AlpcpQueueIoCompletionPort(__int64 a1, char a2, char a3, char a4
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   LockHandle.OldIrql = CurrentIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v12 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v5, (__int64)&LockHandle);
+    v12 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)v5, (__int64)&LockHandle);
     if ( v12 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v12);
@@ -135,7 +135,7 @@ void __fastcall AlpcpQueueIoCompletionPort(__int64 a1, char a2, char a3, char a4
     {
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 352), 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(a1 + 352);
+        ExfReleasePushLockShared((unsigned __int64 *)(a1 + 352));
       }
       KeAbPostRelease(a1 + 352);
     }
@@ -148,7 +148,7 @@ void __fastcall AlpcpQueueIoCompletionPort(__int64 a1, char a2, char a3, char a4
   }
   MiniCompletionPacket = (_BYTE *)v14[1];
   *(_DWORD *)(v5 + 12) = v13 + 1;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _m_prefetchw(&LockHandle);
     Next = (__int64)LockHandle.LockQueue.Next;
@@ -162,7 +162,7 @@ void __fastcall AlpcpQueueIoCompletionPort(__int64 a1, char a2, char a3, char a4
       {
         goto LABEL_17;
       }
-      Next = KxWaitForLockChainValid((__int64 *)&LockHandle);
+      Next = KxWaitForLockChainValid(&LockHandle);
     }
     LockHandle.LockQueue.Next = 0LL;
     v18 = (volatile __int64 *)(Next + 8);
@@ -189,7 +189,7 @@ LABEL_17:
   {
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 352), 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(a1 + 352);
+      ExfReleasePushLockShared((unsigned __int64 *)(a1 + 352));
     }
     KeAbPostRelease(a1 + 352);
   }
@@ -199,7 +199,7 @@ LABEL_17:
   v24 = a4 != 0;
   if ( a5 )
   {
-    v24 = (a4 != 0) + 4;
+    LODWORD(v24) = (a4 != 0) + 4;
   }
   if ( MiniCompletionPacket || (MiniCompletionPacket = IopAllocateMiniCompletionPacket(1, 0)) != 0LL )
   {
@@ -221,7 +221,7 @@ LABEL_17:
     }
     CurrentPrcb = KeGetCurrentPrcb();
     CurrentThread = CurrentPrcb->CurrentThread;
-    if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+    if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
     {
       v28 = CurrentThread->WaitBlockFill6[68] == 2 && CurrentThread->NextProcessor == KeGetPcr()->Prcb.Number;
       EtwTraceEnqueueWork((__int64)CurrentThread, (__int64)MiniCompletionPacket, v28);
@@ -232,9 +232,9 @@ LABEL_17:
     {
       Object = &CurrentThread->Header.Lock;
     }
-    v30 = v24 && (*(_DWORD *)(Object[68] + 136LL) & 0x2000) != 0;
+    v30 = (_DWORD)v24 && (*(_DWORD *)(Object[68] + 136LL) & 0x2000) != 0;
     v31 = _interlockedbittestandset((volatile signed __int32 *)v6, 7u);
-    v57 = 0;
+    v57.Value = 0;
     if ( v31 )
     {
       do
@@ -267,7 +267,7 @@ LABEL_17:
         *v34 = v33;
         v33[1] = (__int64)v34;
         v35 = *(_QWORD *)(v32 + 24);
-        LOBYTE(v57) = 0;
+        LOBYTE(v57.Value) = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v35 + 64), 0LL) )
         {
           do
@@ -287,16 +287,16 @@ LABEL_17:
         }
         if ( *(_BYTE *)(v35 + 388) == 5 )
         {
-          v38 = KiSignalThread((__int64)CurrentPrcb, v35, (__int64)MiniCompletionPacket, v32);
+          Value = KiSignalThread((__int64)CurrentPrcb, v35, (__int64)MiniCompletionPacket, v32);
         }
         else
         {
-          v38 = v57;
+          Value = v57.Value;
         }
         v23 = 0;
         *(_QWORD *)(v35 + 64) = 0LL;
         ++*(_BYTE *)(v32 + 17);
-        if ( v38 )
+        if ( Value )
         {
           *(_QWORD *)MiniCompletionPacket = 0LL;
           goto LABEL_78;
@@ -337,7 +337,7 @@ LABEL_71:
           *v44 = v49;
           *(_QWORD *)(v49 + 8) = v44;
           *(_BYTE *)(v41 + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(v41 + 24), (_QWORD *)v41);
+          KiInsertQueueInternal(*(_QWORD *)(v41 + 24), (LIST_ENTRY *)v41);
         }
         else
         {
@@ -394,10 +394,10 @@ LABEL_78:
       v42 = 0;
       if ( (v24 & 4) != 0 )
       {
-        KiCompleteDirectSwitchThread(CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
+        KiCompleteDirectSwitchThread(CurrentPrcb, CurrentPrcb->CurrentThread);
         v42 = 6;
       }
     }
-    KiExitDispatcher((_DWORD)CurrentPrcb, v42, 1, v52, v54);
+    KiExitDispatcher(CurrentPrcb, (struct _KTHREAD *)v42, 1, v52, v54);
   }
 }

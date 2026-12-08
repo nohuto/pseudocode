@@ -27,21 +27,19 @@ NTSTATUS __fastcall ObpSetDeviceMap(PVOID Object, __int64 a2, void *a3, KPROCESS
   PVOID v10; // rsi
   HANDLE *Pool2; // rax
   PVOID v12; // rdi
-  NTSTATUS v13; // r15d
+  int v13; // r15d
   char *v14; // rsi
-  char *ServerSiloGlobals; // rax
+  _EX_RUNDOWN_REF *ServerSiloGlobals; // rax
   struct _KTHREAD *CurrentThread; // rcx
-  volatile signed __int64 *v17; // r15
+  _EX_RUNDOWN_REF *v17; // r15
   volatile signed __int64 *v18; // rbp
   PVOID v19; // rcx
   _QWORD *v20; // rdx
   __int64 v21; // rax
   unsigned __int64 v22; // rdx
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  struct _KTHREAD *v25; // rax
-  bool v26; // zf
-  int v27; // ebx
+  struct _KTHREAD *v23; // rax
+  bool v24; // zf
+  NTSTATUS v25; // ebx
   PVOID Objecta; // [rsp+40h] [rbp-28h] BYREF
 
   v6 = 0LL;
@@ -54,16 +52,16 @@ NTSTATUS __fastcall ObpSetDeviceMap(PVOID Object, __int64 a2, void *a3, KPROCESS
   v10 = Objecta;
   if ( (a5 & 4) == 0 && (*((_DWORD *)Objecta + 84) & 4) != 0 )
   {
-    v27 = -1073741811;
+    v25 = STATUS_INVALID_PARAMETER;
 LABEL_37:
     ObfDereferenceObject(v10);
-    return v27;
+    return v25;
   }
   Pool2 = (HANDLE *)ExAllocatePool2(POOL_FLAG_PAGED, 0x128uLL, 'mDbO');
   v12 = Pool2;
   if ( !Pool2 )
   {
-    v27 = -1073741670;
+    v25 = STATUS_INSUFFICIENT_RESOURCES;
     goto LABEL_37;
   }
   Pool2[30] = (HANDLE)1;
@@ -83,12 +81,12 @@ LABEL_37:
       *((_QWORD *)v12 + 2) = Object;
     }
     v14 = 0LL;
-    ServerSiloGlobals = (char *)PsGetServerSiloGlobals((__int64)Object);
+    ServerSiloGlobals = (_EX_RUNDOWN_REF *)PsGetServerSiloGlobals((__int64)Object);
     CurrentThread = KeGetCurrentThread();
-    v17 = (volatile signed __int64 *)ServerSiloGlobals;
+    v17 = ServerSiloGlobals;
     --CurrentThread->SpecialApcDisable;
-    v18 = (volatile signed __int64 *)(ServerSiloGlobals + 120);
-    ExAcquirePushLockExclusiveEx((PULONG_PTR)ServerSiloGlobals + 15, 0);
+    v18 = (volatile signed __int64 *)&ServerSiloGlobals[15];
+    ExAcquirePushLockExclusiveEx(&ServerSiloGlobals[15].Count, 0);
     v19 = Objecta;
     v20 = (char *)Objecta + 304;
     v21 = *((_QWORD *)Objecta + 38);
@@ -110,12 +108,12 @@ LABEL_37:
           __fastfail(0xEu);
         }
         v19 = Objecta;
-        *v17 = (signed __int64)v12 + 15;
+        v17->Count = (unsigned __int64)v12 + 15;
       }
       *v20 = v12;
       if ( (a5 & 2) != 0 )
       {
-        v22 = *v17 & 0xFFFFFFFFFFFFFFF0uLL;
+        v22 = v17->Count & 0xFFFFFFFFFFFFFFF0uLL;
         if ( v19 != *(PVOID *)v22 )
         {
           *((_QWORD *)v12 + 1) = *(_QWORD *)v22;
@@ -141,12 +139,12 @@ LABEL_37:
     {
       ExfTryToWakePushLock(v17 + 15);
     }
-    KeAbPostRelease((ULONG_PTR)(v17 + 15));
-    v25 = KeGetCurrentThread();
-    v26 = v25->SpecialApcDisable++ == -1;
-    if ( v26 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v25->ApcState.ApcListHead[0].Flink != &v25->152 )
+    KeAbPostRelease((ULONG_PTR)&v17[15]);
+    v23 = KeGetCurrentThread();
+    v24 = v23->SpecialApcDisable++ == -1;
+    if ( v24 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v23->ApcState.ApcListHead[0].Flink != &v23->152 )
     {
-      KiCheckForKernelApcDelivery(v24, v23);
+      KiCheckForKernelApcDelivery();
     }
     if ( v14 )
     {

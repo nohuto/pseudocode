@@ -244,9 +244,9 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
     543974477,
     SWORD4(v46),
     (__int64)&ExSystemLookasideListHead);
-  ExInitializeNPagedLookasideListInternal((__int64)&IopSafeCompletionLookasideList, 0LL, 0LL, 512, 32, 1934978889, 0, 0);
+  ExInitializeNPagedLookasideListInternal(&IopSafeCompletionLookasideList, 0LL, 0LL, 512, 32, 1934978889, 0, 0);
   FsRtlInitExtraCreateParameterLookasideList(&IopSymlinkInfoLookasideList, 0, 0x11EuLL, 'iSoI');
-  ExInitializeNPagedLookasideListInternal((__int64)&IopOplockFoExtLookasideList, 0LL, 0LL, 512, 48, 1950576719, 0, 0);
+  ExInitializeNPagedLookasideListInternal(&IopOplockFoExtLookasideList, 0LL, 0LL, 512, 48, 1950576719, 0, 0);
   ResultLength[0] = 0;
   ActiveProcessorCount = KeQueryActiveProcessorCountEx(0xFFFFu);
   if ( ActiveProcessorCount )
@@ -456,7 +456,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
     AstIsActive = 0;
   }
   EtwInitialize(1u, (__int64)Context);
-  result = EtwRegister(&IoTraceProvider, IopEtwEnableCallback, 0LL, &IoTraceHandle);
+  result = EtwRegister(&IoTraceProvider, (PETWENABLECALLBACK)IopEtwEnableCallback, 0LL, &IoTraceHandle);
   if ( result >= 0 )
   {
     result = McGenEventRegister_EtwRegister(
@@ -529,9 +529,9 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
           IoStatusBlockRangeTable.BalancedRoot.Parent = (_RTL_BALANCED_LINKS *)&IoStatusBlockRangeTable;
           IoStatusBlockRangeTable.CompareRoutine = (_RTL_GENERIC_COMPARE_RESULTS (__fastcall *)(_RTL_AVL_TABLE *, void *, void *))IopCompareIosbRanges;
           IoStatusBlockRangeTable.TableContext = 0LL;
-          IoStatusBlockRangeTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))&IopAllocateGenericTableEntry;
+          IoStatusBlockRangeTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))IopAllocateGenericTableEntry;
           IoStatusBlockRangeTableLock.Count = 1;
-          IoStatusBlockRangeTable.FreeRoutine = (void (__fastcall *)(_RTL_AVL_TABLE *, void *))&IopFreeGenericTableEntry;
+          IoStatusBlockRangeTable.FreeRoutine = (void (__fastcall *)(_RTL_AVL_TABLE *, void *))IopFreeGenericTableEntry;
           IoStatusBlockRangeTableLock.Event.Header.WaitListHead.Blink = &IoStatusBlockRangeTableLock.Event.Header.WaitListHead;
           IoStatusBlockRangeTableLock.Event.Header.WaitListHead.Flink = &IoStatusBlockRangeTableLock.Event.Header.WaitListHead;
           IoStatusBlockRangeTableLock.Owner = 0LL;
@@ -618,7 +618,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
                 IopIoRateExtensionHost = 0LL;
               }
               PsAltSystemCallRegistrationLock = 0LL;
-              PsAltSystemCallHandlers = (__int64)PsPicoAltSystemCallDispatch;
+              PsAltSystemCallHandlers[0] = (__int64)PsPicoAltSystemCallDispatch;
               IopReportBugCheckProgress = (__int64)HalSetEnvironmentVariableEx;
               if ( (Context[33] & 2) != 0 )
               {

@@ -24,7 +24,7 @@
 _QWORD *__fastcall FsRtlReleaseFileForCcFlush(PFILE_OBJECT FileObject)
 {
   char v2; // r15
-  PDEVICE_OBJECT RelatedDeviceObject; // rsi
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // rsi
   PDEVICE_OBJECT BaseFileSystemDeviceObject; // rbp
   __int64 v5; // r9
   struct _DRIVER_OBJECT *DriverObject; // rbx
@@ -62,7 +62,7 @@ _QWORD *__fastcall FsRtlReleaseFileForCcFlush(PFILE_OBJECT FileObject)
   if ( RelatedDeviceObject != BaseFileSystemDeviceObject || v9 )
   {
     v10 = v21;
-    FsFilterCtrlInit((__int64)v21, 250, (__int64)RelatedDeviceObject, v5, (__int64)FileObject, 0);
+    FsFilterCtrlInit((__int64)v21, 250, RelatedDeviceObject, v5, (__int64)FileObject, 0);
     v11 = FsFilterPerformCallbacks((__int64)v21, 0, 1, v20);
     v12 = v11;
     if ( v11 < 0 )

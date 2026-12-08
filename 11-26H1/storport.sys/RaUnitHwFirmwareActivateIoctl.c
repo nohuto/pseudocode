@@ -39,7 +39,7 @@ NTSTATUS __fastcall RaUnitHwFirmwareActivateIoctl(__int64 a1, __int64 a2)
   unsigned int v29; // eax
   int v30; // [rsp+20h] [rbp-A8h]
   char v31; // [rsp+60h] [rbp-68h]
-  int v32; // [rsp+64h] [rbp-64h]
+  NTSTATUS v32; // [rsp+64h] [rbp-64h]
   unsigned int v33; // [rsp+68h] [rbp-60h]
   GUID Guid; // [rsp+70h] [rbp-58h] BYREF
 

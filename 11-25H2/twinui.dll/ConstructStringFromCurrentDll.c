@@ -16,7 +16,7 @@ __int64 ConstructStringFromCurrentDll(PWSTR *a1, unsigned __int16 a2, ...)
 
   va_start(va, a2);
   va_copy(v5, va);
-  v3 = ConstructMessageStringW(&_ImageBase, (const WCHAR *)a2, &v5);
+  v3 = ConstructMessageStringW((HINSTANCE)&_ImageBase, (const WCHAR *)a2, &v5);
   *a1 = v3;
   return v3 == 0LL ? 0x80004005 : 0;
 }

@@ -136,7 +136,7 @@ LABEL_13:
         v12 = v15;
         if ( RowPropertyStoreFromRowsetLocate >= 0 && v15 )
         {
-          RowPropertyStoreFromRowsetLocate = AddContactServiceInformationToMap((__int64 *)v16, (__int64)v17);
+          RowPropertyStoreFromRowsetLocate = AddContactServiceInformationToMap(v16, (__int64)v17);
         }
         Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
         ++v13;

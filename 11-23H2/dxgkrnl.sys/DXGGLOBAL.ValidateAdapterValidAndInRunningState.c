@@ -10,8 +10,8 @@
 
 bool __fastcall DXGGLOBAL::ValidateAdapterValidAndInRunningState(struct _KTHREAD **this, struct DXGADAPTER *a2)
 {
-  char v2; // bl
-  struct DXGADAPTER *i; // rax
+  bool v2; // bl
+  struct _KTHREAD *i; // rax
 
   v2 = 0;
   if ( this[87] != KeGetCurrentThread() )
@@ -19,7 +19,7 @@ bool __fastcall DXGGLOBAL::ValidateAdapterValidAndInRunningState(struct _KTHREAD
     WdLogSingleEntry1(1LL, 6503LL);
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_AdapterListMutex.IsOwner()", 6503LL, 0LL, 0LL, 0LL, 0LL);
   }
-  for ( i = this[96]; i != (struct DXGADAPTER *)(this + 96) && i; i = *(struct DXGADAPTER **)i )
+  for ( i = this[96]; i != (struct _KTHREAD *)(this + 96) && i; i = *(struct _KTHREAD **)i )
   {
     if ( i == a2 )
     {

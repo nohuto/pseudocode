@@ -29,12 +29,12 @@ __int64 __fastcall MiMapLockedPagesInUserSpaceHelper(
   ULONG_PTR v10; // r15
   unsigned int v11; // ebp
   int v12; // ebx
-  __int64 v13; // rsi
+  _KPROCESS *v13; // rsi
   unsigned __int64 v14; // rdi
   unsigned __int8 v15; // r12
   unsigned int v16; // r14d
   char v18; // al
-  __int64 v20; // [rsp+68h] [rbp+10h]
+  unsigned __int64 v20; // [rsp+68h] [rbp+10h]
 
   Process = KeGetCurrentThread()->ApcState.Process;
   v10 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -51,7 +51,7 @@ __int64 __fastcall MiMapLockedPagesInUserSpaceHelper(
     v11 |= 8u;
   }
   v12 = a6;
-  v13 = (__int64)&Process[1].ActiveProcessors.StaticBitmap[26];
+  v13 = (_KPROCESS *)((char *)Process + 1664);
   if ( a6 )
   {
     MiInsertVad(a6, (__int64)Process, 0);
@@ -83,7 +83,7 @@ __int64 __fastcall MiMapLockedPagesInUserSpaceHelper(
       {
         goto LABEL_9;
       }
-      MiUnlockPageTableInternal(v13, v14);
+      MiUnlockPageTableInternal((__int64)v13, v14);
     }
     v14 = ((v10 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     MiMakeSystemAddressValid(v10, 0LL, v12, v15, 0);
@@ -91,10 +91,12 @@ LABEL_9:
     MiInsertPhysicalPteMapping(v10, *(_QWORD *)(v20 + v10), v16);
     v10 += 8LL;
     if ( (v10 & 0x78) == 0
-      && (MiWorkingSetIsContended(v13) || (unsigned int)MiPageTableLockIsContended(v13, v14) || KeShouldYieldProcessor()) )
+      && (MiWorkingSetIsContended((__int64)v13)
+       || (unsigned int)MiPageTableLockIsContended((__int64)v13, v14)
+       || KeShouldYieldProcessor()) )
     {
-      MiUnlockPageTableInternal(v13, v14);
-      MiUnlockWorkingSetShared(v13, v15);
+      MiUnlockPageTableInternal((__int64)v13, v14);
+      MiUnlockWorkingSetShared((__int64)v13, v15);
       v14 = 0LL;
       MiLockWorkingSetShared(v13);
     }
@@ -103,7 +105,7 @@ LABEL_9:
   while ( a5 );
   if ( v14 )
   {
-    MiUnlockPageTableInternal(v13, v14);
+    MiUnlockPageTableInternal((__int64)v13, v14);
   }
-  return MiUnlockWorkingSetShared(v13, v15);
+  return MiUnlockWorkingSetShared((__int64)v13, v15);
 }

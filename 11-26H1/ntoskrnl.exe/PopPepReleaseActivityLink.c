@@ -37,7 +37,7 @@ void __fastcall PopPepReleaseActivityLink(__int64 a1, _DWORD *a2, char a3, KIRQL
     {
       *(_BYTE *)(a1 + 125) = 0;
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *(_DWORD *)(a1 + 64) = 0;
     }
@@ -48,7 +48,7 @@ void __fastcall PopPepReleaseActivityLink(__int64 a1, _DWORD *a2, char a3, KIRQL
   }
   else
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *a2 = 0;
     }
@@ -56,19 +56,19 @@ void __fastcall PopPepReleaseActivityLink(__int64 a1, _DWORD *a2, char a3, KIRQL
     {
       ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(a2, retaddr);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _InterlockedAnd((volatile signed __int32 *)(a1 + 64), 0xBFFFFFFF);
       _InterlockedDecrement((volatile signed __int32 *)(a1 + 64));
     }
     else
     {
-      ExpReleaseSpinLockSharedFromDpcLevelInstrumented(a1 + 64, retaddr);
+      ExpReleaseSpinLockSharedFromDpcLevelInstrumented((volatile signed __int32 *)(a1 + 64), retaddr);
     }
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v4);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v4);
   }
   __writecr8(v4);
 }

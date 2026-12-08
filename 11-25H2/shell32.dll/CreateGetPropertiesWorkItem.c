@@ -69,7 +69,7 @@ __int64 __fastcall CreateGetPropertiesWorkItem(
         v24 = v23;
         if ( v23 >= 0 )
         {
-          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&a10);
+          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&a10);
           result = 0LL;
         }
         else
@@ -79,7 +79,7 @@ __int64 __fastcall CreateGetPropertiesWorkItem(
             1959LL,
             (__int64)"shell\\shell32\\statusbarmodule.cpp",
             (const char *)(unsigned int)v23);
-          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&a10);
+          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&a10);
           result = v24;
         }
       }
@@ -90,7 +90,7 @@ __int64 __fastcall CreateGetPropertiesWorkItem(
           1958LL,
           (__int64)"shell\\shell32\\statusbarmodule.cpp",
           (const char *)(unsigned int)v21);
-        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&a10);
+        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&a10);
         result = v22;
       }
     }
@@ -101,7 +101,7 @@ __int64 __fastcall CreateGetPropertiesWorkItem(
         1957LL,
         (__int64)"shell\\shell32\\statusbarmodule.cpp",
         (const char *)0x8007000ELL);
-      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&a10);
+      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&a10);
       result = 2147942414LL;
     }
   }
@@ -110,7 +110,7 @@ __int64 __fastcall CreateGetPropertiesWorkItem(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x7AA,
-                           (unsigned int)"shell\\shell32\\statusbarmodule.cpp",
+                           (__int64)"shell\\shell32\\statusbarmodule.cpp",
                            v19);
   }
   return result;

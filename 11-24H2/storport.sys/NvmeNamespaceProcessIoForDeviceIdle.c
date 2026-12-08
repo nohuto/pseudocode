@@ -133,7 +133,7 @@ void __fastcall NvmeNamespaceProcessIoForDeviceIdle(__int64 a1, _IRP *a2, unsign
     AttributionInformation.CurrentTime = KeQueryUnbiasedInterruptTimePrecise(&AttributionInformation.CurrentTime);
     IoRecordIoAttribution(v7, &AttributionInformation);
   }
-  StorPushRequestToDeviceQueue(*(_QWORD *)(a1 + 256), v3, (signed __int64)a2);
+  StorPushRequestToDeviceQueue(*(_QWORD *)(a1 + 256), v3, a2);
   _InterlockedOr(v77, 0);
   v8 = *(_QWORD *)(a1 + 128);
   if ( *(_BYTE *)(v8 + 1) == 1 && !*(_BYTE *)(*(_QWORD *)(v8 + 8) + 64LL) )
@@ -356,7 +356,7 @@ LABEL_73:
         v62 = *(_QWORD *)(v60 + 1144);
         v80 = v50;
         v84 = MajorFunction != 3;
-        v63 = (*(__int64 (__fastcall **)(__int64, __int64, _MDL *, _IO_STACK_LOCATION *, _DWORD, __int64 (__fastcall *)(), _SLIST_ENTRY *, _DWORD, unsigned __int16 *, _DWORD))(*(_QWORD *)(v62 + 8) + 112LL))(
+        v63 = (*(__int64 (__fastcall **)(__int64, __int64, _MDL *, _IO_STACK_LOCATION *, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), _SLIST_ENTRY *, _DWORD, unsigned __int16 *, _DWORD))(*(_QWORD *)(v62 + 8) + 112LL))(
                 v62,
                 v61,
                 MdlAddress,
@@ -372,7 +372,7 @@ LABEL_73:
         if ( v63 == -1073741789 )
         {
           LOBYTE(v81) = v84;
-          v19 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _IO_STACK_LOCATION *, _DWORD, __int64 (__fastcall *)(), __int64, _DWORD))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v91 + 128) + 1144LL) + 8LL) + 88LL))(
+          v19 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, _IO_STACK_LOCATION *, _DWORD, void (__fastcall *)(__int64, __int64, __int64, __int64), __int64, _DWORD))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v91 + 128) + 1144LL) + 8LL) + 88LL))(
                   *(_QWORD *)(*(_QWORD *)(v91 + 128) + 1144LL),
                   *(_QWORD *)(*(_QWORD *)(v91 + 128) + 8LL),
                   MdlAddress,
@@ -598,7 +598,7 @@ LABEL_83:
   if ( v85 )
   {
     FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(a1 + 16), QuadPart);
-    FreeNVMeChainedIoSplitContext(*(_QWORD *)(a1 + 16), v3, v89, (__int64)v11);
+    FreeNVMeChainedIoSplitContext(*(_QWORD *)(a1 + 16), v3, v89, v11);
     if ( FeatureFixFUAForReadIoPerf && IoGetIoPriorityHint(v11) > IoPriorityLow )
     {
       _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(a1 + 680) + 8 * v3));

@@ -16,21 +16,21 @@ __int64 *__fastcall std::_Insertion_sort_unchecked_winrt::com_ptr_IApplicationVi
 {
   __int64 *i; // rdi
   __int64 *v5; // r14
-  __int64 v6; // rax
+  void *v6; // rax
   FILETIME v7; // rcx
   __int64 *v8; // rcx
   __int64 *j; // rbx
   bool v11; // al
-  __int64 v12; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK v12; // [rsp+40h] [rbp+8h] BYREF
 
   if ( a1 != a2 )
   {
     for ( i = a1 + 1; i != a2; ++i )
     {
       v5 = i;
-      v6 = *i;
+      v6 = (void *)*i;
       *i = 0LL;
-      v12 = v6;
+      v12.Ptr = v6;
       if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()((FILETIME)a1, &v12, a1) )
       {
         std::_Move_backward_unchecked<winrt::com_ptr<IApplicationView> *,winrt::com_ptr<IApplicationView> *>(
@@ -52,8 +52,8 @@ __int64 *__fastcall std::_Insertion_sort_unchecked_winrt::com_ptr_IApplicationVi
           winrt::com_ptr<ITouchSwipe>::operator=(v5, j);
         }
       }
-      winrt::com_ptr<ITouchSwipe>::operator=(v8, &v12);
-      if ( v12 )
+      winrt::com_ptr<ITouchSwipe>::operator=(v8, (__int64 *)&v12);
+      if ( v12.Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v12);
       }

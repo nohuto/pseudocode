@@ -39,13 +39,13 @@
 
 _QWORD *__fastcall wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
         __int64 a1,
-        _QWORD *a2)
+        _EVENT_DATA_DESCRIPTOR *a2)
 {
   _RTL_CRITICAL_SECTION *v3; // rcx
 
-  *a2 = a1;
+  a2->Ptr = a1;
   v3 = (_RTL_CRITICAL_SECTION *)(a1 + 16);
-  a2[1] = v3;
+  *(_QWORD *)&a2->Size = v3;
   EnterCriticalSection(v3);
-  return a2;
+  return &a2->Ptr;
 }

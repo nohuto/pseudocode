@@ -18,7 +18,7 @@ __int64 __fastcall NtfsCommonDispatchOnNewStack(_LIST_ENTRY *a1, _IRP *a2, __int
   v8[1] = a2;
   v8[2] = a3;
   v9 = 0LL;
-  v5 = KeExpandKernelStackAndCalloutEx(NtfsCommonDispatchCallout, v8, 0x6000uLL, 0, 0LL);
+  v5 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)NtfsCommonDispatchCallout, v8, 0x6000uLL, 0, 0LL);
   if ( v5 < 0 )
   {
     if ( v5 == STATUS_NO_MEMORY )

@@ -10,5 +10,5 @@ void __fastcall CShellSearchExt::~CShellSearchExt(CShellSearchExt *this)
 {
   *(_QWORD *)this = &CShellSearchExt::`vftable'{for `IContextMenu'};
   *((_QWORD *)this + 1) = &CShellSearchExt::`vftable'{for `IObjectWithSite'};
-  SafeRelease<IViewSettings>((__int64 *)this + 3);
+  SafeRelease<IViewSettings>((IUnknown *)this + 3);
 }

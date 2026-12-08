@@ -41,7 +41,7 @@ __int64 __fastcall DmmRemovePathsFromVidPnSource(struct DXGDEVICE *a1, unsigned 
   struct DMMVIDPNPRESENTPATH *Path; // r14
   enum _D3DKMDT_VIDPN_PRESENT_PATH_SCALING v15; // eax
   int v16; // eax
-  struct DMMVIDPN *v17; // rbx
+  _LIST_ENTRY *Flink; // rbx
   struct DXGDEVICE *v18; // r13
   VIDPN_MGR *v19; // r14
   int v20; // eax
@@ -61,48 +61,47 @@ __int64 __fastcall DmmRemovePathsFromVidPnSource(struct DXGDEVICE *a1, unsigned 
   unsigned int v35; // [rsp+54h] [rbp-ACh] BYREF
   enum _D3DKMDT_VIDPN_PRESENT_PATH_SCALING v36; // [rsp+58h] [rbp-A8h] BYREF
   unsigned int v37; // [rsp+5Ch] [rbp-A4h] BYREF
-  struct DMMVIDPN *v38; // [rsp+60h] [rbp-A0h] BYREF
-  DMMVIDPNTOPOLOGY *v39; // [rsp+68h] [rbp-98h]
-  ADAPTER_DISPLAY *v40; // [rsp+70h] [rbp-90h]
-  VIDPN_MGR *v41; // [rsp+78h] [rbp-88h]
-  struct DXGDEVICE *v42; // [rsp+80h] [rbp-80h]
-  _BYTE v43[8]; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v44; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v45[24]; // [rsp+98h] [rbp-68h] BYREF
-  _DWORD v46[68]; // [rsp+B0h] [rbp-50h] BYREF
+  _LIST_ENTRY v38; // [rsp+60h] [rbp-A0h] BYREF
+  ADAPTER_DISPLAY *v39; // [rsp+70h] [rbp-90h]
+  VIDPN_MGR *v40; // [rsp+78h] [rbp-88h]
+  struct DXGDEVICE *v41; // [rsp+80h] [rbp-80h]
+  _BYTE v42[8]; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v43; // [rsp+90h] [rbp-70h] BYREF
+  _BYTE v44[24]; // [rsp+98h] [rbp-68h] BYREF
+  _DWORD v45[68]; // [rsp+B0h] [rbp-50h] BYREF
 
   v3 = *((_QWORD *)a1 + 235);
-  v42 = a1;
+  v41 = a1;
   v5 = a2;
   if ( !DXGADAPTER::IsCoreResourceExclusiveOwner((PERESOURCE *)v3) )
   {
     WdLogSingleEntry0(1LL);
   }
-  v40 = *(ADAPTER_DISPLAY **)(v3 + 2920);
-  v41 = (VIDPN_MGR *)*((_QWORD *)v40 + 13);
-  v6 = v41;
-  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v44, (__int64)v41);
-  WdLogSingleEntry2(7LL, v5, (__int64)v41);
-  v38 = 0LL;
-  if ( (int)VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(v41, (__int64 *)&v38) < 0 )
+  v39 = *(ADAPTER_DISPLAY **)(v3 + 2920);
+  v40 = (VIDPN_MGR *)*((_QWORD *)v39 + 13);
+  v6 = v40;
+  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v43, (__int64)v40);
+  WdLogSingleEntry2(7LL, v5, (__int64)v40);
+  v38.Flink = 0LL;
+  if ( (int)VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(v40, (__int64 *)&v38) < 0 )
   {
     WdLogSingleEntry1(2LL, (__int64)v6);
     goto LABEL_50;
   }
-  v39 = (struct DMMVIDPN *)((char *)v38 + 96);
+  v38.Blink = v38.Flink + 6;
   ApplyPermissionWithinThisScope::ApplyPermissionWithinThisScope(
-    (__int64)v45,
-    ((unsigned __int64)v38 + 152) & -(__int64)((struct DMMVIDPN *)((char *)v38 + 96) != 0LL),
+    (__int64)v44,
+    (__int64)&v38.Flink[9].Blink & -(__int64)(v38.Flink != (_LIST_ENTRY *)-96LL),
     2u,
     v7,
     v33,
-    *((_QWORD *)v38 + 17));
+    (__int64)v38.Flink[8].Blink);
   v35 = -1;
   if ( a3 )
   {
     v8 = *(ADAPTER_DISPLAY **)(v3 + 2920);
     v37 = 0;
-    ADAPTER_DISPLAY::GetPrimaryPath(v8, &v37, &v35, (enum _DXGK_PRIMARY_TARGET_TYPE *)v43);
+    ADAPTER_DISPLAY::GetPrimaryPath(v8, &v37, &v35, (enum _DXGK_PRIMARY_TARGET_TYPE *)v42);
     v9 = v35;
     if ( v37 != (_DWORD)v5 )
     {
@@ -116,7 +115,7 @@ __int64 __fastcall DmmRemovePathsFromVidPnSource(struct DXGDEVICE *a1, unsigned 
   for ( i = 0; ; ++i )
   {
     v36 = -1;
-    v13 = DMMVIDPNTOPOLOGY::EnumPathTargetsFromSource(v39, v5, i, (unsigned int *)&v36);
+    v13 = DMMVIDPNTOPOLOGY::EnumPathTargetsFromSource((DMMVIDPNTOPOLOGY *)v38.Blink, v5, i, (unsigned int *)&v36);
     if ( v13 < 0 )
     {
       if ( v13 == -1071774919 )
@@ -131,7 +130,7 @@ __int64 __fastcall DmmRemovePathsFromVidPnSource(struct DXGDEVICE *a1, unsigned 
     }
     if ( v36 == v10 )
     {
-      Path = DMMVIDPNTOPOLOGY::FindPath(v39, v5, v36);
+      Path = DMMVIDPNTOPOLOGY::FindPath((DMMVIDPNTOPOLOGY *)v38.Blink, v5, v36);
       if ( !Path )
       {
         WdLogSingleEntry0(1LL);
@@ -180,7 +179,7 @@ LABEL_30:
     }
     else
     {
-      if ( (int)DMMVIDPNTOPOLOGY::RemovePath(v39, v5, v36, 0LL) < 0 )
+      if ( (int)DMMVIDPNTOPOLOGY::RemovePath((DMMVIDPNTOPOLOGY *)v38.Blink, v5, v36, 0LL) < 0 )
       {
         WdLogSingleEntry0(1LL);
       }
@@ -189,56 +188,56 @@ LABEL_30:
       v34[0] = 1;
     }
   }
-  v17 = v38;
+  Flink = v38.Flink;
   if ( !v11 )
   {
-    v19 = v41;
-    v18 = v42;
+    v19 = v40;
+    v18 = v41;
 LABEL_39:
-    ClientCommittedVidPnRef = VIDPN_MGR::CacheLastClientCommittedVidPnRef(v19, v17);
+    ClientCommittedVidPnRef = VIDPN_MGR::CacheLastClientCommittedVidPnRef(v19, (struct DMMVIDPN *const)Flink);
     v25 = ClientCommittedVidPnRef;
     if ( ClientCommittedVidPnRef < 0 )
     {
       v26 = (_QWORD *)WdLogNewEntry5_WdTrace(v24);
-      v26[3] = v17;
+      v26[3] = Flink;
       v26[4] = v3;
       v26[5] = v25;
     }
-    v21 = v40;
-    v27 = ADAPTER_DISPLAY::DestroyCddAllocations(v40, v18, v5);
+    v21 = v39;
+    v27 = ADAPTER_DISPLAY::DestroyCddAllocations(v39, v18, v5);
     if ( v27 < 0 )
     {
       WdLogSingleEntry3(2LL, v5, v3, v27);
     }
     goto LABEL_43;
   }
-  memset(v46, 0, 0x104uLL);
-  v18 = v42;
-  v19 = v41;
+  memset(v45, 0, 0x104uLL);
+  v18 = v41;
+  v19 = v40;
   v34[0] = 0;
   v20 = VIDPN_MGR::SetTimingsFromVidPn(
-          v41,
+          v40,
           0,
           1,
-          (VIDPN_MGR **)v38,
-          (struct D3DKMT_VIDPN_SOURCE_MASKS *)v46,
+          (VIDPN_MGR **)v38.Flink,
+          (struct D3DKMT_VIDPN_SOURCE_MASKS *)v45,
           v34,
           0,
-          v42,
+          v41,
           0LL);
   if ( v20 < 0 )
   {
-    WdLogSingleEntry2(3LL, (__int64)v17, v20);
+    WdLogSingleEntry2(3LL, (__int64)Flink, v20);
     goto LABEL_35;
   }
-  v22 = v46[21];
+  v22 = v45[21];
   if ( !_bittest(&v22, v5) )
   {
     goto LABEL_39;
   }
-  WdLogSingleEntry3(3LL, (__int64)v17, v5, -1071774970LL);
+  WdLogSingleEntry3(3LL, (__int64)Flink, v5, -1071774970LL);
 LABEL_35:
-  v21 = v40;
+  v21 = v39;
 LABEL_43:
   v28 = *(_QWORD *)(v3 + 2928);
   if ( v28 )
@@ -271,9 +270,9 @@ LABEL_43:
       0LL,
       0LL);
   }
-  ApplyPermissionWithinThisScope::~ApplyPermissionWithinThisScope((ApplyPermissionWithinThisScope *)v45);
+  ApplyPermissionWithinThisScope::~ApplyPermissionWithinThisScope((ApplyPermissionWithinThisScope *)v44);
 LABEL_50:
-  auto_rc<DMMVIDPN>::reset((__int64 *)&v38, 0LL);
-  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v44 + 40));
+  auto_rc<DMMVIDPN>::reset(&v38, 0LL);
+  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v43 + 40));
   return 0LL;
 }

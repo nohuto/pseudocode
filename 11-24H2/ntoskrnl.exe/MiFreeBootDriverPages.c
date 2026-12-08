@@ -33,7 +33,7 @@ void __fastcall MiFreeBootDriverPages(__int64 a1, void *a2, unsigned __int64 a3,
   __int64 v14; // rbx
   ULONG_PTR v15; // rcx
   __int64 v16; // rsi
-  __int64 v17; // rdx
+  int v17; // edx
   __int64 v18; // r13
   unsigned __int8 CurrentIrql; // r12
   _BYTE *v20; // rsi
@@ -112,8 +112,7 @@ void __fastcall MiFreeBootDriverPages(__int64 a1, void *a2, unsigned __int64 a3,
         while ( v18 );
         if ( KiIrqlFlags )
         {
-          LOBYTE(v17) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v17);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
         MiFreeLargePageMemory(v25, v14, v13);

@@ -58,7 +58,9 @@ __int64 __fastcall EffectPack::GetFilteredProcessingModesForStreaming(
 LABEL_8:
     ++v10;
   }
-  if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(a5, (_OWORD *)(v15 + v12)) )
+  if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
+                       (struct _GUID *)a5,
+                       (_OWORD *)(v15 + v12)) )
   {
     v13 = *(_QWORD *)GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf.Data4;
     v7 = *(_QWORD *)&GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf.Data1;

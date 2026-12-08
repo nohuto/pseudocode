@@ -17,7 +17,7 @@ __int64 __fastcall FixupOverlayWindowAttributes(struct tagWND *a1)
   struct tagWND *v3; // rsi
   int v4; // eax
   int v5; // edi
-  BOOL v6; // ebp
+  _BOOL8 v6; // rbp
   struct tagBWL *v7; // rax
   __int64 v8; // rdx
   struct tagBWL *v9; // r14
@@ -50,7 +50,7 @@ __int64 __fastcall FixupOverlayWindowAttributes(struct tagWND *a1)
           v11 = HMValidateHandleNoSecure(*i, v8);
           if ( v11 && (*(_DWORD *)(v11 + 380) & 0x10000) != 0 )
           {
-            v6 = 1;
+            LODWORD(v6) = 1;
             break;
           }
         }

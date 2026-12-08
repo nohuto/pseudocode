@@ -20,7 +20,7 @@ void __fastcall Display_CPC(__int64 a1)
   unsigned __int8 *v6; // rsi
   unsigned int *v7; // rdx
   unsigned int i; // edi
-  char v9[8]; // [rsp+28h] [rbp-40h]
+  __int64 v9; // [rsp+28h] [rbp-40h]
   int v10; // [rsp+28h] [rbp-40h]
   unsigned int v11; // [rsp+70h] [rbp+8h] BYREF
   const char **v12; // [rsp+78h] [rbp+10h] BYREF
@@ -67,14 +67,14 @@ void __fastcall Display_CPC(__int64 a1)
           if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
             && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
           {
-            *(_DWORD *)v9 = *(_DWORD *)(a1 + 4);
+            LODWORD(v9) = *(_DWORD *)(a1 + 4);
             WPP_RECORDER_SF_d(
               WPP_GLOBAL_Control->AutoLogContext,
               5u,
               (ULONG)2,
               0x9Cu,
               (LPGUID)&WPP_ad03f161c8953f077410ebe7707aa7e8_Traceguids,
-              *(_QWORD *)v9);
+              v9);
           }
         }
       }

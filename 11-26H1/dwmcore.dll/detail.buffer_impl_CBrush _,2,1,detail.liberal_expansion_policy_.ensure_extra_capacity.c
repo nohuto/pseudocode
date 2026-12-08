@@ -23,11 +23,11 @@ void __fastcall detail::buffer_impl<CBrush *,2,1,detail::liberal_expansion_polic
   unsigned __int64 v7; // rbp
   LPVOID v8; // rsi
   __int64 v9; // rbx
-  _QWORD *v10; // rdi
+  void *v10; // rdi
   __int64 v11; // rdx
   void *v12; // rax
   _QWORD *v13; // rcx
-  _QWORD *v14; // rcx
+  __int64 v14; // rcx
   __int128 v15; // [rsp+20h] [rbp-58h] BYREF
   __int64 v16; // [rsp+30h] [rbp-48h]
   __int128 v17; // [rsp+40h] [rbp-38h] BYREF
@@ -52,7 +52,7 @@ void __fastcall detail::buffer_impl<CBrush *,2,1,detail::liberal_expansion_polic
     v8 = operator new[](saturated_mul(v7, 8uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v15, (__int64)v8, v5);
     v9 = a1[1];
-    v10 = (_QWORD *)*a1;
+    v10 = (void *)*a1;
     v11 = (v9 - *a1) >> 3;
     v17 = v15;
     v18 = v16;
@@ -66,9 +66,9 @@ void __fastcall detail::buffer_impl<CBrush *,2,1,detail::liberal_expansion_polic
       v13 = 0LL;
     }
     operator delete(v13);
-    v14 = (_QWORD *)*a1;
+    v14 = *a1;
     a1[1] = *a1 + 8 * v5;
-    a1[2] = &v14[v7];
+    a1[2] = v14 + 8 * v7;
     std::unique_ptr<detail::aligned_storage_for<tagCOMPOSITION_TARGET_ID_AND_STATS> [0],std::default_delete<detail::aligned_storage_for<tagCOMPOSITION_TARGET_ID_AND_STATS> [0]>>::~unique_ptr<detail::aligned_storage_for<tagCOMPOSITION_TARGET_ID_AND_STATS> [0],std::default_delete<detail::aligned_storage_for<tagCOMPOSITION_TARGET_ID_AND_STATS> [0]>>(&v19);
   }
 }

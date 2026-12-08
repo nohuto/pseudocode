@@ -26,7 +26,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::EventHandle
   volatile signed __int32 *v9[5]; // [rsp+20h] [rbp-28h] BYREF
   struct IUnknown v10; // [rsp+50h] [rbp+8h] BYREF
   __int64 *v11; // [rsp+60h] [rbp+18h] BYREF
-  volatile signed __int32 *v12; // [rsp+68h] [rbp+20h] BYREF
+  struct IUnknown v12; // [rsp+68h] [rbp+20h] BYREF
 
   v11 = a3;
   winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(
@@ -46,7 +46,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::EventHandle
              &v11,
              &v12);
       v5(Release, v7, v6);
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v12);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v12);
       winrt::handle_type<winrt::impl::hstring_traits>::close(v9);
     }
     if ( lpVtbl )

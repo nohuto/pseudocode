@@ -102,7 +102,7 @@ __int64 __fastcall PiDevCfgQueryDriverNode(
   const wchar_t *v76; // [rsp+1A0h] [rbp+A0h]
   char *v77; // [rsp+1A8h] [rbp+A8h]
   int v78; // [rsp+1B0h] [rbp+B0h]
-  __int64 (__fastcall *v79)(int, int, int, int, int, __int64); // [rsp+1C8h] [rbp+C8h]
+  __int64 (__fastcall *v79)(__int64, int, _QWORD *, int, int, _QWORD *); // [rsp+1C8h] [rbp+C8h]
   const wchar_t *v80; // [rsp+1D8h] [rbp+D8h]
   char *v81; // [rsp+1E0h] [rbp+E0h]
   int v82; // [rsp+208h] [rbp+108h]
@@ -202,7 +202,7 @@ LABEL_16:
         *((_QWORD *)Pool2 + 49) = Pool2 + 384;
         *((_QWORD *)Pool2 + 48) = Pool2 + 384;
         if ( RtlCreateUnicodeString((PUNICODE_STRING)(Pool2 + 40), SourceString)
-          && PnpDuplicateUnicodeString((__int64)(Pool2 + 56), (__int64)&UnicodeString)
+          && PnpDuplicateUnicodeString((UNICODE_STRING *)(Pool2 + 56), &UnicodeString)
           && RtlCreateUnicodeString((PUNICODE_STRING)(Pool2 + 72), a2)
           && (!i || RtlCreateUnicodeString((PUNICODE_STRING)Pool2 + 8, i)) )
         {

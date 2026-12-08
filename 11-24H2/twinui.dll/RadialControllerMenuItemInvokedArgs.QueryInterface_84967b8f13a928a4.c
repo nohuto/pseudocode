@@ -12,6 +12,6 @@ __int64 __fastcall RadialControllerMenuItemInvokedArgs::QueryInterface(__int64 t
 {
   return Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::Shell::IRadialControllerMenuItemInvokedArgs,Microsoft::WRL::FtmBase>>(
            this,
-           a2,
+           (GUID *)a2,
            a3);
 }

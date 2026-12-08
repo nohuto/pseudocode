@@ -12,13 +12,13 @@
  *     KiSetPriorityBoost
  */
 
-__int64 __fastcall KeSetPriorityBoost(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall KeSetPriorityBoost(_KTHREAD *a1, int a2, __int64 a3)
 {
   __int64 result; // rax
   char v6; // r12
   unsigned __int8 CurrentIrql; // bl
   struct _KPRCB *CurrentPrcb; // r14
-  unsigned __int64 v9; // r15
+  volatile unsigned __int64 CycleTime; // r15
   _DWORD *SchedulerAssist; // r9
   __int64 v11; // rax
   unsigned __int8 v12; // al
@@ -30,7 +30,7 @@ __int64 __fastcall KeSetPriorityBoost(__int64 a1, int a2, __int64 a3)
   __int64 v18; // [rsp+70h] [rbp+18h] BYREF
 
   result = (__int64)&KiInitialProcess;
-  if ( *(_UNKNOWN **)(a1 + 544) != &KiInitialProcess )
+  if ( a1->Process != (_KPROCESS *)&KiInitialProcess )
   {
     v18 = 0LL;
     v6 = 0;
@@ -44,34 +44,32 @@ __int64 __fastcall KeSetPriorityBoost(__int64 a1, int a2, __int64 a3)
       {
         v11 = (-1LL << (CurrentIrql + 1)) & 4;
       }
-      a3 = (unsigned int)v11 | SchedulerAssist[5];
-      SchedulerAssist[5] = a3;
+      SchedulerAssist[5] |= v11;
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    if ( *(char *)(a1 + 195) <= 0 || *(char *)(a1 + 195) >= a2 )
+    if ( a1->Priority <= 0 || a1->Priority >= a2 )
     {
       goto LABEL_25;
     }
-    v9 = *(_QWORD *)(a1 + 72);
+    CycleTime = a1->CycleTime;
     v17 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
     {
       do
       {
         KeYieldProcessorEx(&v17);
       }
-      while ( *(_QWORD *)(a1 + 64) );
+      while ( a1->ThreadLock );
     }
-    if ( *(char *)(a1 + 195) > 0 && *(char *)(a1 + 195) < a2 )
+    if ( a1->Priority > 0 && a1->Priority < a2 )
     {
       v6 = 1;
-      KiSetPriorityBoost((__int64)&v18, a1, a2, v9, KiLockQuantumTarget);
+      KiSetPriorityBoost((__int64)&v18, (__int64)a1, a2, CycleTime, KiLockQuantumTarget);
     }
-    *(_QWORD *)(a1 + 64) = 0LL;
+    a1->ThreadLock = 0LL;
     if ( v6 )
     {
-      LOBYTE(a3) = CurrentIrql;
-      return KiProcessDeferredReadyList(CurrentPrcb, &v18, a3);
+      KiProcessDeferredReadyList((__int64)CurrentPrcb, &v18, CurrentIrql);
     }
     else
     {
@@ -88,7 +86,7 @@ LABEL_25:
           v14[5] &= v15;
           if ( v16 )
           {
-            KiRemoveSystemWorkPriorityKick(v13);
+            KiRemoveSystemWorkPriorityKick((__int64)v13);
           }
         }
       }

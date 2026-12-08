@@ -21,13 +21,9 @@ char __fastcall DXGADAPTER_REFERENCE::AssignByHandle(struct DXGADAPTER **this, u
   __int64 v3; // rdi
   DXGADAPTER *v4; // rcx
   struct _KTHREAD **Current; // rax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
   __int64 CurrentProcess; // rax
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // rax
-  DXGADAPTER *v13[3]; // [rsp+50h] [rbp-18h] BYREF
+  __int64 v8; // rax
+  DXGADAPTER *v9[3]; // [rsp+50h] [rbp-18h] BYREF
 
   v3 = a2;
   v4 = *this;
@@ -39,35 +35,35 @@ char __fastcall DXGADAPTER_REFERENCE::AssignByHandle(struct DXGADAPTER **this, u
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
   if ( !Current )
   {
-    CurrentProcess = PsGetCurrentProcess(v7, v6);
+    CurrentProcess = PsGetCurrentProcess();
     WdLogSingleEntry1(2LL, CurrentProcess);
     WdLogGlobalForLineNumber = 12736;
-    v12 = PsGetCurrentProcess(v11, v10);
+    v8 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Current process 0x%I64x does not have DXGPROCESS.",
-      v12,
+      v8,
       0LL,
       0LL,
       0LL,
       0LL);
     return 0;
   }
-  DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v13, v3, Current, this, 1);
+  DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v9, v3, Current, this, 1);
   if ( !*this )
   {
     WdLogSingleEntry1(3LL, v3);
     WdLogGlobalForLineNumber = 12743;
-    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v13);
+    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v9);
     return 0;
   }
   _InterlockedIncrement64((volatile signed __int64 *)*this + 3);
   this[1] = (struct DXGADAPTER *)-1LL;
-  if ( v13[0] )
+  if ( v9[0] )
   {
-    DXGADAPTER::ReleaseReference(v13[0]);
+    DXGADAPTER::ReleaseReference(v9[0]);
   }
   return 1;
 }

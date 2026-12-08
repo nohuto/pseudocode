@@ -55,7 +55,7 @@ void PsUnregisterSiloMonitor(PSILO_MONITOR Monitor)
         {
           break;
         }
-        if ( (unsigned int)(*(_DWORD *)PspGetServerSiloStatePointer((__int64)NextSilo) - 1) <= 2 )
+        if ( (unsigned int)(*(_DWORD *)PspGetServerSiloStatePointer((_EJOB *)NextSilo) - 1) <= 2 )
         {
           guard_dispatch_icall_no_overrides(v11);
         }

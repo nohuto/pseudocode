@@ -15,9 +15,7 @@
  */
 
 // Hidden C++ exception states: #wind=3
-__int64 __fastcall CreateAndShowNotification__lambda_1b605fa1e472d82ae1d0d5576da59cf4_(
-        struct Windows::Internal::UI::SoftLanding::SOFTLANDING_NOTIFICATION *a1,
-        HSTRING a2)
+__int64 __fastcall CreateAndShowNotification__lambda_1b605fa1e472d82ae1d0d5576da59cf4_(__int64 a1, __int64 a2)
 {
   int v4; // eax
   unsigned int v5; // ebx
@@ -51,7 +49,21 @@ __int64 __fastcall CreateAndShowNotification__lambda_1b605fa1e472d82ae1d0d5576da
   {
     v15 = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
-    v6 = CreateNotification(a1, a2, v17, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, &v15);
+    v6 = CreateNotification(
+           (const struct Windows::Internal::UI::SoftLanding::SOFTLANDING_NOTIFICATION *)a1,
+           (HSTRING)a2,
+           v17,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           &v15);
     v5 = v6;
     if ( v6 >= 0 )
     {

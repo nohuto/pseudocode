@@ -18,7 +18,7 @@ __int64 *__fastcall winrt::impl::consume_Windows_UI_Notifications_IToastNotifica
   __int64 v7; // rdx
   __int64 v8; // rax
   signed int v9; // eax
-  __int64 v10; // rbx
+  __int64 *v10; // rbx
   __int64 *result; // rax
   __int64 *v12; // [rsp+20h] [rbp-48h] BYREF
   signed int v13; // [rsp+2Ch] [rbp-3Ch] BYREF
@@ -34,11 +34,11 @@ __int64 *__fastcall winrt::impl::consume_Windows_UI_Notifications_IToastNotifica
   v15 = 0LL;
   v9 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64 **))(v8 + 72))(v5, v7, &v12);
   winrt::check_hresult(&v13, v9, &v14);
-  v10 = (__int64)v12;
+  v10 = v12;
   winrt::weak_ref<winrt::Windows::UI::Notifications::IToastNotification>::weak_ref<winrt::Windows::UI::Notifications::IToastNotification>(
     a2,
     (void (__fastcall ****)(_QWORD, const char *, __int64 *))a1);
   result = a2;
-  a2[1] = v10;
+  a2[1] = (__int64)v10;
   return result;
 }

@@ -10,8 +10,8 @@
 
 __int64 MiLockKernelScpSection()
 {
-  PMDL Mdl; // rax
-  PMDL v1; // rbx
+  struct _MDL *Mdl; // rax
+  struct _MDL *v1; // rbx
   int v3; // edi
   _QWORD v4[3]; // [rsp+20h] [rbp-18h] BYREF
 
@@ -26,7 +26,7 @@ __int64 MiLockKernelScpSection()
     return 3221225626LL;
   }
   v4[0] = 0LL;
-  v3 = MiProbeAndLockPages((__int64)Mdl, v4);
+  v3 = MiProbeAndLockPages(Mdl, v4);
   if ( v3 < 0 )
   {
     ExFreePoolWithTag(v1, 0);

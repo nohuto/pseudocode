@@ -33,7 +33,7 @@ __int64 __fastcall WindowWrapperBase::ApplyPresenter(__int64 a1, int a2)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 200LL))(v3);
     v4 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                       v10,
+                       (struct tagRECT *)v10,
                        v2,
                        (__int64)&v13);
     CurrentThreadId = GetCurrentThreadId();

@@ -10,7 +10,7 @@
  *     <none>
  */
 
-char __fastcall PspIsSiloInSilo(__int64 a1, __int64 a2)
+char __fastcall PspIsSiloInSilo(_EJOB *a1, __int64 a2)
 {
   if ( !a2 )
   {
@@ -18,11 +18,11 @@ char __fastcall PspIsSiloInSilo(__int64 a1, __int64 a2)
   }
   while ( a1 )
   {
-    if ( a1 == a2 )
+    if ( a1 == (_EJOB *)a2 )
     {
       return 1;
     }
-    a1 = *(_QWORD *)(a1 + 1288);
+    a1 = a1->ParentJob;
   }
   return 0;
 }

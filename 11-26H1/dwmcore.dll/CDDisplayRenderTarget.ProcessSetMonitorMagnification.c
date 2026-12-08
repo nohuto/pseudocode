@@ -15,8 +15,8 @@ __int64 __fastcall CDDisplayRenderTarget::ProcessSetMonitorMagnification(
         const struct tagMILCMD_DDISPLAYRENDERTARGET_SETMONITORMAGNIFICATION *a3)
 {
   double v5; // xmm2_8
-  unsigned int v6; // xmm1_4
-  int v7; // xmm0_4
+  UINT32 v6; // xmm1_4
+  UINT32 v7; // xmm0_4
   _OWORD *v8; // rcx
   CMonitorTransform *v9; // r9
   _OWORD *v10; // r10

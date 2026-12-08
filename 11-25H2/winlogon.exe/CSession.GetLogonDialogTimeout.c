@@ -71,12 +71,12 @@ LABEL_13:
     WinStationFreePropertyValue();
   }
 LABEL_18:
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x40u,
       (__int64)&WPP_c7595c30cc18308e1f3ab649df192b79_Traceguids,
       LockScreenIdleTimeout);

@@ -28,14 +28,14 @@ __int64 __fastcall CAudioHistoryBufferManager::GetAudioHistoryControlForStream(
   EnterCriticalSection(lpCriticalSection);
   v10[1] = (__int64)lpCriticalSection;
   if ( ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::GetNode(
-         (__int64)&lpCriticalSection[1],
+         lpCriticalSection + 1,
          a2,
          &v13,
          &v12,
          v11) )
   {
     Node = ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::GetNode(
-             (__int64)&lpCriticalSection[1],
+             lpCriticalSection + 1,
              a2,
              &v13,
              &v12,
@@ -43,7 +43,7 @@ __int64 __fastcall CAudioHistoryBufferManager::GetAudioHistoryControlForStream(
     if ( !Node )
     {
       Node = ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::CreateNode(
-               (__int64)&lpCriticalSection[1],
+               lpCriticalSection + 1,
                a2,
                v13,
                v12);

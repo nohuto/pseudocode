@@ -18,7 +18,7 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromBackdropInput(
         const struct CBrushRenderingGraph::IntermediateConfigurationInputs *a1,
         struct CBrushRenderingGraph::IntermediateConfigurationOutputs *a2)
 {
-  int v2; // xmm0_4
+  float v2; // xmm0_4
   __int64 v3; // rax
   unsigned __int64 v4; // rbx
   __int64 v5; // rdi
@@ -83,7 +83,7 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromBackdropInput(
   float *v66; // rax
   __int64 v67; // [rsp+28h] [rbp-E0h] BYREF
   float *v68; // [rsp+30h] [rbp-D8h] BYREF
-  int v69; // [rsp+38h] [rbp-D0h]
+  float v69; // [rsp+38h] [rbp-D0h]
   int v70; // [rsp+3Ch] [rbp-CCh]
   float *v71; // [rsp+40h] [rbp-C8h]
   float v72[2]; // [rsp+48h] [rbp-C0h] BYREF
@@ -103,7 +103,7 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromBackdropInput(
   float v86; // [rsp+BCh] [rbp-4Ch]
   float v87; // [rsp+C0h] [rbp-48h]
 
-  v2 = *(_DWORD *)a1;
+  v2 = *(float *)a1;
   v3 = *(_QWORD *)a2;
   v4 = 0LL;
   v5 = *((_QWORD *)a1 + 2);
@@ -157,7 +157,11 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromBackdropInput(
   v87 = *(float *)(v5 + 80);
   v85 = (float)((float)((float)v14 * v25) + v26) + (float)(v87 * v16);
   v86 = (float)(v23 + (float)(v25 * 0.0)) + (float)(v87 * v17);
-  Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v82, (float *)a2 + 6, (float *)a2 + 7, (float *)&v68);
+  Matrix3x3::Get2DScaleDimensionsWithPerspective(
+    (__int64)&v82,
+    (struct D2D_SIZE_F *)a2 + 3,
+    (float *)a2 + 7,
+    (float *)&v68);
   v27 = *(float *)a1;
   v28 = *((float *)a1 + 1);
   if ( *(float *)(v5 + 84) == 0.0

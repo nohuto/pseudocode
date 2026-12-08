@@ -19,7 +19,7 @@ __int64 __fastcall MmQueryWorkingSetInformation(_QWORD *a1, _QWORD *a2, _QWORD *
 
   *a6 = 0;
   Process = KeGetCurrentThread()->ApcState.Process;
-  v11 = MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+  v11 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
   ContextSwitches = Process[2].ContextSwitches;
   *a1 = (__int64)Process[2].SwapListEntry.Next << 12;
   *a2 = Process[2].SchedulerAssistYieldBoostAllowedTime << 12;

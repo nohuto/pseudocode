@@ -18,7 +18,7 @@
  */
 
 // Hidden C++ exception states: #wind=5
-_QWORD *__fastcall PaintBatch::GetMonitorVisual(__int64 a1, _QWORD *a2, int a3)
+_QWORD *__fastcall PaintBatch::GetMonitorVisual(__int64 a1, struct IInspectable *a2, int a3)
 {
   __int64 v6; // rcx
   __int64 v7; // rax
@@ -115,5 +115,5 @@ _QWORD *__fastcall PaintBatch::GetMonitorVisual(__int64 a1, _QWORD *a2, int a3)
   {
     winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&i);
   }
-  return a2;
+  return &a2->lpVtbl;
 }

@@ -128,7 +128,7 @@ LABEL_26:
           }
           else
           {
-            Microsoft::WRL::ComPtr<IWICBitmapSource>::operator=((__int64 *)&v22, (__int64)a3);
+            Microsoft::WRL::ComPtr<IWICBitmapSource>::operator=((__int64 *)&v22, a3);
           }
           v25.Data1 = 0;
           *(_DWORD *)&v25.Data2 = 0;

@@ -62,7 +62,7 @@ __int64 __fastcall CAppLayoutItemEnum::GetNextItem(__int64 a1, int a2, __int64 a
           v11 = v21;
           v23 = 0LL;
           v12 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v21 + 48LL);
-          v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v23);
+          v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v23);
           v5 = v12(v11, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v13);
           if ( v5 >= 0 )
           {

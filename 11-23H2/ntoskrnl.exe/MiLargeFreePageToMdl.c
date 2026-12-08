@@ -62,7 +62,7 @@ __int64 __fastcall MiLargeFreePageToMdl(__int64 a1, __int64 a2, unsigned int a3,
           SchedulerAssist[5] &= v16;
           if ( v17 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

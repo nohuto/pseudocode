@@ -25,13 +25,13 @@ __int64 __fastcall BLTQUEUE::ProcessBltQueue(__int64 a1, int a2, __int64 a3)
   struct BLTQUEUE::__BLTWAITINFO *v4; // rbx
   int v5; // ebp
   int v7; // eax
-  __int64 *v8; // r15
+  struct _LIST_ENTRY *v8; // r15
   __int64 v9; // r8
-  __int64 *v10; // rax
+  _LIST_ENTRY *Flink; // rax
   char v11; // cl
   char v12; // al
   __int64 v14; // rbx
-  __int64 v15; // r13
+  __int64 p_Blink; // r13
   __int64 v16; // rdx
   __int64 v17; // r8
   __int64 v18; // rcx
@@ -66,7 +66,7 @@ __int64 __fastcall BLTQUEUE::ProcessBltQueue(__int64 a1, int a2, __int64 a3)
       *(_DWORD *)(a1 + 488) = v7 - 1;
     }
   }
-  v8 = (__int64 *)(a1 + 216);
+  v8 = (struct _LIST_ENTRY *)(a1 + 216);
   while ( 1 )
   {
     if ( *(_DWORD *)(a1 + 488) )
@@ -74,8 +74,8 @@ __int64 __fastcall BLTQUEUE::ProcessBltQueue(__int64 a1, int a2, __int64 a3)
       *(_DWORD *)v4 |= 2u;
     }
     KeWaitForSingleObject((PVOID)(a1 + 160), Executive, 0, 0, 0LL);
-    v10 = (__int64 *)*v8;
-    if ( (__int64 *)*v8 == v8 )
+    Flink = v8->Flink;
+    if ( v8->Flink == v8 )
     {
       KeReleaseMutex((PRKMUTEX)(a1 + 160), 0);
 LABEL_10:
@@ -107,43 +107,43 @@ LABEL_17:
       *(_DWORD *)(a1 + 40 * v14 + 880) = v5;
       goto LABEL_18;
     }
-    if ( (__int64 *)v10[1] != v8 || (v18 = *v10, *(__int64 **)(*v10 + 8) != v10) )
+    if ( Flink->Blink != v8 || (v18 = (__int64)Flink->Flink, Flink->Flink->Blink != Flink) )
     {
       __fastfail(3u);
     }
-    *v8 = v18;
+    v8->Flink = (_LIST_ENTRY *)v18;
     *(_QWORD *)(v18 + 8) = v8;
-    v15 = (__int64)(v10 - 1);
-    if ( v10 == (__int64 *)8 || (Microsoft_Windows_DxgKrnlEnableBits & 0x100) == 0 )
+    p_Blink = (__int64)&Flink[-1].Blink;
+    if ( Flink == (_LIST_ENTRY *)8 || (Microsoft_Windows_DxgKrnlEnableBits & 0x100) == 0 )
     {
       KeReleaseMutex((PRKMUTEX)(a1 + 160), 0);
-      if ( !v15 )
+      if ( !p_Blink )
       {
         goto LABEL_10;
       }
     }
     else
     {
-      LODWORD(v27) = *((_DWORD *)v10 + 13);
+      LODWORD(v27) = HIDWORD(Flink[3].Flink);
       LODWORD(Timeout) = *(_DWORD *)(a1 + 260);
       McTemplateK0pqq_EtwWriteTransfer(v18, &EventBltQueueRemoveEntry, v9, *(_QWORD *)(a1 + 248), Timeout, v27);
       KeReleaseMutex((PRKMUTEX)(a1 + 160), 0);
     }
-    v19 = (_DWORD *)(v15 + 520);
+    v19 = (_DWORD *)(p_Blink + 520);
     if ( v5 == 2 )
     {
       *v19 |= 1u;
-      BLTENTRY::ReleaseRenderingDoneEvent((BLTENTRY *)v15, v16, v17);
+      BLTENTRY::ReleaseRenderingDoneEvent((BLTENTRY *)p_Blink, v16, v17);
     }
     if ( (*v19 & 1) != 0 )
     {
       goto LABEL_35;
     }
-    v28 = *(_KEVENT **)(v15 + 40);
+    v28 = *(_KEVENT **)(p_Blink + 40);
     if ( KeReadStateEvent(v28) )
     {
       *v19 |= 1u;
-      BLTENTRY::ReleaseRenderingDoneEvent((BLTENTRY *)v15, v20, v21);
+      BLTENTRY::ReleaseRenderingDoneEvent((BLTENTRY *)p_Blink, v20, v21);
 LABEL_35:
       v4 = (struct BLTQUEUE::__BLTWAITINFO *)a3;
       goto LABEL_36;
@@ -151,7 +151,7 @@ LABEL_35:
     v4 = (struct BLTQUEUE::__BLTWAITINFO *)a3;
     *(_DWORD *)a3 |= 1u;
     *(_QWORD *)(a3 + 8) = v28;
-    if ( ++*(_DWORD *)(v15 + 524) > (unsigned int)(5 * *(_DWORD *)(a1 + 368)) / *(_DWORD *)(a1 + 372) )
+    if ( ++*(_DWORD *)(p_Blink + 524) > (unsigned int)(5 * *(_DWORD *)(a1 + 368)) / *(_DWORD *)(a1 + 372) )
     {
       *v19 |= 1u;
       *v19 |= 2u;
@@ -168,10 +168,10 @@ LABEL_35:
         0LL,
         0LL);
       *(_DWORD *)a3 &= ~1u;
-      BLTENTRY::ReleaseRenderingDoneEvent((BLTENTRY *)v15, v22, v23);
+      BLTENTRY::ReleaseRenderingDoneEvent((BLTENTRY *)p_Blink, v22, v23);
     }
 LABEL_36:
-    if ( v5 != 1 && (*v19 & 1) != 0 && !*(_DWORD *)(a1 + 488) && *(_DWORD *)(v15 + 56) && !*(_BYTE *)(a1 + 352) )
+    if ( v5 != 1 && (*v19 & 1) != 0 && !*(_DWORD *)(a1 + 488) && *(_DWORD *)(p_Blink + 56) && !*(_BYTE *)(a1 + 352) )
     {
       *(_DWORD *)v4 |= 2u;
     }
@@ -180,14 +180,14 @@ LABEL_36:
       break;
     }
     KeWaitForSingleObject((PVOID)(a1 + 264), Executive, 0, 0, 0LL);
-    BLTQUEUE::UpdatePresentStats((BLTQUEUE *)a1, (struct BLTENTRY *)v15, v4);
+    BLTQUEUE::UpdatePresentStats((BLTQUEUE *)a1, (struct BLTENTRY *)p_Blink, v4);
     if ( v5 == 1 )
     {
       BLTQUEUE::SignalVSyncEvent((BLTQUEUE *)a1);
     }
     if ( (*(_DWORD *)v4 & 2) != 0 )
     {
-      BLTQUEUE::InsertQueueHead(a1, v8, v15, 2LL);
+      BLTQUEUE::InsertQueueHead(a1, v8, p_Blink, 2LL);
       KeReleaseMutex((PRKMUTEX)(a1 + 264), 0);
       goto LABEL_12;
     }
@@ -195,22 +195,22 @@ LABEL_36:
     if ( (*((_DWORD *)DXGDODPRESENT::GetAdapter(*(DXGDODPRESENT **)a1) + 109) & 0x100) != 0 )
     {
       KeWaitForSingleObject((PVOID)(a1 + 2720), Executive, 0, 0, 0LL);
-      v3 = BLTENTRY::IndirectBlt((LARGE_INTEGER *)v15);
+      v3 = BLTENTRY::IndirectBlt((LARGE_INTEGER *)p_Blink);
       KeReleaseMutex((PRKMUTEX)(a1 + 2720), 0);
       v4 = (struct BLTQUEUE::__BLTWAITINFO *)a3;
     }
     else
     {
-      v3 = BLTENTRY::Blt((BLTENTRY *)v15);
-      BLTENTRY::ReleasePresentDoneEvent((BLTENTRY *)v15, 1);
+      v3 = BLTENTRY::Blt((BLTENTRY *)p_Blink);
+      BLTENTRY::ReleasePresentDoneEvent((BLTENTRY *)p_Blink, 1);
     }
     if ( v3 >= 0 )
     {
       v24 = *(_BYTE *)(a1 + 352) == 0;
-      *(_DWORD *)(a1 + 484) = *(_DWORD *)(v15 + 56);
+      *(_DWORD *)(a1 + 484) = *(_DWORD *)(p_Blink + 56);
       if ( v24 )
       {
-        v25 = *(_DWORD *)(v15 + 56);
+        v25 = *(_DWORD *)(p_Blink + 56);
       }
       else
       {
@@ -218,8 +218,8 @@ LABEL_36:
       }
       *(_DWORD *)(a1 + 488) = v25;
     }
-    DXGALLOCATIONREFERENCE::AssignNull((_EX_RUNDOWN_REF **)(v15 + 32));
-    BLTQUEUE::InsertQueueTail(a1, a1 + 232, v15, 1LL);
+    DXGALLOCATIONREFERENCE::AssignNull((_EX_RUNDOWN_REF **)(p_Blink + 32));
+    BLTQUEUE::InsertQueueTail(a1, a1 + 232, p_Blink, 1LL);
     if ( *(_BYTE *)(a1 + 574) )
     {
       *(_BYTE *)(a1 + 574) = 0;
@@ -233,7 +233,7 @@ LABEL_36:
       return (unsigned int)v3;
     }
   }
-  BLTQUEUE::InsertQueueHead(a1, v8, v15, 2LL);
+  BLTQUEUE::InsertQueueHead(a1, v8, p_Blink, 2LL);
 LABEL_12:
   if ( v5 == 1 )
   {

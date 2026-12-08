@@ -24,9 +24,9 @@ __int64 __fastcall MiAllocateThreadFaultClusterContext(
   __int64 ClusterContextFromBlock; // rbp
   unsigned int v6; // r12d
   AutoBoost *v9; // rdi
-  __int64 SListFaultAddress; // rcx
+  void *SListFaultAddress; // rcx
   bool v11; // zf
-  LIST_ENTRY *Flink; // rdi
+  struct _KTHREAD *Flink; // rdi
   unsigned int v14; // ebp
   struct _LIST_ENTRY *PoolMm; // rax
   __int64 v16; // r9
@@ -63,18 +63,19 @@ __int64 __fastcall MiAllocateThreadFaultClusterContext(
       *((_BYTE *)v9 + 10) = 1;
     }
   }
-  SListFaultAddress = (__int64)BugCheckParameter2->SListFaultAddress;
-  if ( !SListFaultAddress || (ClusterContextFromBlock = MiAllocateClusterContextFromBlock(SListFaultAddress)) == 0 )
+  SListFaultAddress = BugCheckParameter2->SListFaultAddress;
+  if ( !SListFaultAddress
+    || (ClusterContextFromBlock = MiAllocateClusterContextFromBlock((__int64)SListFaultAddress)) == 0 )
   {
-    Flink = BugCheckParameter2->Header.WaitListHead.Flink;
-    while ( Flink != &BugCheckParameter2->Header.WaitListHead )
+    Flink = (struct _KTHREAD *)BugCheckParameter2->Header.WaitListHead.Flink;
+    while ( Flink != (struct _KTHREAD *)&BugCheckParameter2->Header.WaitListHead )
     {
       ClusterContextFromBlock = MiAllocateClusterContextFromBlock((__int64)Flink);
       if ( ClusterContextFromBlock )
       {
         break;
       }
-      Flink = Flink->Flink;
+      Flink = *(struct _KTHREAD **)&Flink->Header.Lock;
       ++v6;
     }
   }

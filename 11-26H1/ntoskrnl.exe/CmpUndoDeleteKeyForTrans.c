@@ -28,7 +28,7 @@
 __int64 __fastcall CmpUndoDeleteKeyForTrans(ULONG_PTR BugCheckParameter3, __int64 a2, void *a3)
 {
   __int64 v4; // rcx
-  __int64 v5; // r12
+  struct _KLOCK_ENTRIES *v5; // r12
   __int64 v6; // r15
   __int64 v8; // rdx
   __int64 v9; // rcx
@@ -72,16 +72,16 @@ __int64 __fastcall CmpUndoDeleteKeyForTrans(ULONG_PTR BugCheckParameter3, __int6
   unsigned int v47[2]; // [rsp+58h] [rbp-20h] BYREF
   _DWORD *v48; // [rsp+60h] [rbp-18h]
   ULONG_PTR v49; // [rsp+C0h] [rbp+48h] BYREF
-  __int64 v50; // [rsp+C8h] [rbp+50h]
+  struct _KLOCK_ENTRIES *v50; // [rsp+C8h] [rbp+50h]
   void *Src; // [rsp+D0h] [rbp+58h]
   unsigned int v52; // [rsp+D8h] [rbp+60h]
 
   Src = a3;
-  v50 = a2;
+  v50 = (struct _KLOCK_ENTRIES *)a2;
   v46[0] = -1;
   v46[1] = 0;
   v4 = *(_QWORD *)(BugCheckParameter3 + 72);
-  v5 = a2;
+  v5 = (struct _KLOCK_ENTRIES *)a2;
   v47[0] = -1;
   v6 = 0LL;
   v47[1] = 0;
@@ -123,7 +123,7 @@ __int64 __fastcall CmpUndoDeleteKeyForTrans(ULONG_PTR BugCheckParameter3, __int6
   {
     return 3221225524LL;
   }
-  if ( *(_QWORD *)(BugCheckParameter3 + 288) == v5 )
+  if ( *(struct _KLOCK_ENTRIES **)(BugCheckParameter3 + 288) == v5 )
   {
     v15 = *(_DWORD *)(BugCheckParameter3 + 280);
     v16 = *(_DWORD *)(BugCheckParameter3 + 284);

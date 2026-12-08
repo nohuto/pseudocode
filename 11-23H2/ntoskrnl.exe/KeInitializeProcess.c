@@ -61,7 +61,7 @@ __int64 __fastcall KeInitializeProcess(
   *(_DWORD *)(a1 + 84) = 0;
   *(_DWORD *)(a1 + 80) = 2097153;
   memset((void *)(a1 + 88), 0, 0x100uLL);
-  KiCopyAffinityEx(a1 + 80, *(_WORD *)(a1 + 82), a4);
+  KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)(a1 + 80), *(_WORD *)(a1 + 82), a4);
   LODWORD(v11) = KiComputeGroupMask(a4);
   KeSetGroupMaskProcess(a1, v11);
   *(_DWORD *)(a1 + 840) = 0;

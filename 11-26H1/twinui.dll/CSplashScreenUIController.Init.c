@@ -33,26 +33,25 @@ __int64 __fastcall CSplashScreenUIController::Init(struct IUnknown *this, char a
   DWORD v11; // eax
   _QWORD *v12; // rax
   IUnknownVtbl *v13; // rbx
-  _QWORD v15[2]; // [rsp+30h] [rbp-30h] BYREF
-  _QWORD v16[2]; // [rsp+40h] [rbp-20h] BYREF
-  char v17; // [rsp+50h] [rbp-10h]
-  CAgileObjectContainer *v18; // [rsp+58h] [rbp-8h]
+  HSTRING_HEADER v15; // [rsp+30h] [rbp-30h] BYREF
+  char v16; // [rsp+50h] [rbp-10h]
+  CAgileObjectContainer *v17; // [rsp+58h] [rbp-8h]
   ULONG (__cdecl *AddRef)(IUnknown *); // [rsp+80h] [rbp+20h] BYREF
-  CAgileObjectContainer *v20; // [rsp+90h] [rbp+30h] BYREF
-  volatile signed __int32 *v21; // [rsp+98h] [rbp+38h] BYREF
+  CAgileObjectContainer *v19; // [rsp+90h] [rbp+30h] BYREF
+  volatile signed __int32 *v20; // [rsp+98h] [rbp+38h] BYREF
 
   lpVtbl = (int)this[5].lpVtbl;
   if ( lpVtbl == -2147024875 )
   {
     lpVtbl = CDUIResourceManager::InitThread(
-               (__int64)&g_resmgrSplashScreenDUI,
+               (__int64)g_resmgrSplashScreenDUI,
                HIDWORD(this[5].lpVtbl),
                (__int64)this[6].lpVtbl & 2);
     LODWORD(this[5].lpVtbl) = lpVtbl;
   }
   if ( lpVtbl >= 0 )
   {
-    ParserForThread = CDUIResourceManager::GetParserForThread((CDUIResourceManager *)&g_resmgrSplashScreenDUI);
+    ParserForThread = CDUIResourceManager::GetParserForThread((CDUIResourceManager *)g_resmgrSplashScreenDUI);
     lpVtbl = DirectUI::DUIXmlParser::CreateElement(
                (__int64)ParserForThread,
                (__int64)L"idImmersiveSplashLayout",
@@ -62,9 +61,9 @@ __int64 __fastcall CSplashScreenUIController::Init(struct IUnknown *this, char a
                (__int64)&this[8]);
     if ( lpVtbl >= 0 )
     {
-      v20 = 0LL;
-      Microsoft::WRL::ComPtr<CAgileObjectContainer>::InternalRelease(&v20);
-      lpVtbl = CAgileObjectContainer::CreateInstance<ISplashScreenUI>(this, &v20);
+      v19 = 0LL;
+      Microsoft::WRL::ComPtr<CAgileObjectContainer>::InternalRelease(&v19);
+      lpVtbl = CAgileObjectContainer::CreateInstance<ISplashScreenUI>(this, &v19);
       if ( lpVtbl < 0 )
       {
 LABEL_18:
@@ -85,33 +84,33 @@ LABEL_18:
           v13[8].AddRef = (ULONG (__cdecl *)(IUnknown *))this;
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&AddRef);
         }
-        Microsoft::WRL::ComPtr<CAgileObjectContainer>::InternalRelease(&v20);
+        Microsoft::WRL::ComPtr<CAgileObjectContainer>::InternalRelease(&v19);
         return (unsigned int)lpVtbl;
       }
-      std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v15);
+      std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(&v15);
       std::_Ptr_base<SplashScreen::CSplashScreenConfiguration>::_Copy_construct_from<SplashScreen::CSplashScreenConfiguration>(
-        v15,
+        &v15,
         &this[10].lpVtbl);
-      std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v16);
+      std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(&v15.Reserved.Reserved2[16]);
       std::_Ptr_base<SplashScreen::CSplashScreenConfiguration>::_Copy_construct_from<SplashScreen::CSplashScreenConfiguration>(
-        v16,
-        v15);
-      v17 = a2;
-      v18 = v20;
-      if ( v20 )
+        &v15.Reserved.Reserved2[16],
+        &v15);
+      v16 = a2;
+      v17 = v19;
+      if ( v19 )
       {
-        _InterlockedIncrement((volatile signed __int32 *)v20);
+        _InterlockedIncrement((volatile signed __int32 *)v19);
       }
       v7 = (unsigned int)this[22].lpVtbl;
       v8 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_55e4a70eac7ec79067a576c381433d79_____lambda_55e4a70eac7ec79067a576c381433d79___(
-             &v21,
-             (__int64)v16);
+             &v20,
+             (__int64)&v15.Reserved.Reserved2[16]);
       v9 = (__int64)*v8;
       *v8 = 0LL;
-      v10 = v21;
-      if ( v21 )
+      v10 = v20;
+      if ( v20 )
       {
-        v21 = 0LL;
+        v20 = 0LL;
         Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v10);
       }
       lpVtbl = SHTaskPoolQueueTask(3LL, 2LL, v7, 0LL, v9, 0LL);
@@ -119,7 +118,7 @@ LABEL_18:
       {
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
       }
-      lambda_55e4a70eac7ec79067a576c381433d79_::__lambda_55e4a70eac7ec79067a576c381433d79_((__int64)v16);
+      lambda_55e4a70eac7ec79067a576c381433d79_::__lambda_55e4a70eac7ec79067a576c381433d79_((__int64)&v15.Reserved.Reserved2[16]);
       LODWORD(AddRef) = 0;
       if ( (unsigned int)IsHighContrast() )
       {
@@ -129,13 +128,13 @@ LABEL_18:
       else
       {
         v12 = _lambda_a507778de687e4b032a352983cd46984_::_lambda_a507778de687e4b032a352983cd46984_(
-                v16,
+                &v15.Reserved.Reserved2[16],
                 (__int64)&AddRef,
                 (__int64)this);
         if ( (int)wil::ResultFromException__lambda_36d5b32da725862d742a37898a4a9aad___((__int64)v12) < 0 )
         {
 LABEL_17:
-          std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v15);
+          std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v15);
           goto LABEL_18;
         }
         v11 = (unsigned int)AddRef;

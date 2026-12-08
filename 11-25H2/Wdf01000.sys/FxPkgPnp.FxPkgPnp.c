@@ -153,10 +153,10 @@ void __fastcall FxPkgPnp::FxPkgPnp(
   this->m_SharedPower.m_WaitWakeIrp = 0LL;
   *(_WORD *)&this->m_SharedPower.m_WaitWakeOwner = 0;
   this->m_DeviceRemoveProcessed = 0LL;
-  this->m_IoConnectInterruptEx = (int (__fastcall *)(_IO_CONNECT_INTERRUPT_PARAMETERS *))unk_1400C7E80;
-  this->m_IoDisconnectInterruptEx = (int (__fastcall *)(_IO_DISCONNECT_INTERRUPT_PARAMETERS *))unk_1400C7E88;
-  this->m_IoReportInterruptActive = (void (__fastcall *)(_IO_REPORT_INTERRUPT_ACTIVE_STATE_PARAMETERS *))unk_1400C7E90;
-  this->m_IoReportInterruptInactive = (void (__fastcall *)(_IO_REPORT_INTERRUPT_ACTIVE_STATE_PARAMETERS *))unk_1400C7E98;
+  this->m_IoConnectInterruptEx = FxLibraryGlobals.IoConnectInterruptEx;
+  this->m_IoDisconnectInterruptEx = FxLibraryGlobals.IoDisconnectInterruptEx;
+  this->m_IoReportInterruptActive = FxLibraryGlobals.IoReportInterruptActive;
+  this->m_IoReportInterruptInactive = FxLibraryGlobals.IoReportInterruptInactive;
   this->m_ObjectFlags |= 0x800u;
   this->m_ReleaseHardwareAfterDescendantsOnFailure = 0;
   this->m_SleepStudy = 0LL;

@@ -8,11 +8,11 @@
  */
 
 signed int *__fastcall winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::BorderThickness(
-        __int64 *a1,
+        struct IUnknown *a1,
         __int128 *a2)
 {
   __int128 v2; // xmm1
-  __int64 v3; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   __int128 v4; // xmm0
   signed int v5; // eax
   unsigned int v7; // [rsp+20h] [rbp-48h] BYREF
@@ -21,12 +21,12 @@ signed int *__fastcall winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<win
   signed int v10; // [rsp+70h] [rbp+8h] BYREF
 
   v2 = a2[1];
-  v3 = *a1;
+  lpVtbl = a1->lpVtbl;
   v7 = 0;
   v8 = 0LL;
   v4 = *a2;
   v9[1] = v2;
   v9[0] = v4;
-  v5 = (*(__int64 (__fastcall **)(__int64, _OWORD *))(*(_QWORD *)v3 + 72LL))(v3, v9);
+  v5 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _OWORD *))lpVtbl->QueryInterface + 9))(lpVtbl, v9);
   return winrt::check_hresult(&v10, v5, &v7);
 }

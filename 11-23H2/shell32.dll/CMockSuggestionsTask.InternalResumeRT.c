@@ -60,7 +60,7 @@ LABEL_6:
     {
       ATL::CComQIPtr<IObjectArray,&__s_GUID const _GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9>::CComQIPtr<IObjectArray,&__s_GUID const _GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9>(
         &v13,
-        (__int64)v12);
+        (struct IObjectCollection *)v12);
       (*(void (__fastcall **)(LPVOID, _QWORD, _QWORD, __int64, char *))(*(_QWORD *)ppv + 24LL))(
         ppv,
         *((_QWORD *)this + 14),

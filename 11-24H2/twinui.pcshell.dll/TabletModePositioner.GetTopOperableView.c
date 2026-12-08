@@ -33,7 +33,7 @@ __int64 __fastcall TabletModePositioner::GetTopOperableView(
   __int64 v14; // rdx
   __int64 (__fastcall *v15)(CWin32ApplicationView *, struct _GUID *, void **); // rbx
   __int64 *v16; // rax
-  __int64 v17; // [rsp+20h] [rbp-50h] BYREF
+  struct IUnknown v17; // [rsp+20h] [rbp-50h] BYREF
   TabletModePositionerHelpers *v18; // [rsp+28h] [rbp-48h] BYREF
   __int64 v19; // [rsp+30h] [rbp-40h] BYREF
   int v20; // [rsp+38h] [rbp-38h]
@@ -133,20 +133,20 @@ LABEL_20:
     ++v21;
     details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::Iterator::GetCurrentObject(&v21);
   }
-  v17 = 0LL;
+  v17.lpVtbl = 0LL;
   v27 = 0;
   v15 = (*v10)[13];
   v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v17);
   if ( (int)v15((CWin32ApplicationView *)v10, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2, (void **)v16) < 0
-    || (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v17 + 32LL))(v17, &v27) < 0
+    || (*((int (__fastcall **)(IUnknownVtbl *, int *))v17.lpVtbl->QueryInterface + 4))(v17.lpVtbl, &v27) < 0
     || v27 == 1 )
   {
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
     goto LABEL_20;
   }
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v18);
   *a3 = v10;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v18);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v24);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)v22);

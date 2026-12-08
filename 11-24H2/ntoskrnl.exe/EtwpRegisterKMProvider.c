@@ -88,14 +88,14 @@ __int64 __fastcall EtwpRegisterKMProvider(
   v52 = a2;
   v48 = a5;
   *a7 = 0LL;
-  v11 = *(_QWORD *)a2 - SecurityProviderGuid;
-  v10 = *(_QWORD *)a2 == (_QWORD)SecurityProviderGuid;
+  v11 = *(_QWORD *)a2 - *(_QWORD *)&SecurityProviderGuid.Data1;
+  v10 = *(_QWORD *)a2 == *(_QWORD *)&SecurityProviderGuid.Data1;
   BugCheckParameter2 = 0LL;
   v49 = 0LL;
   memset(v51, 0, sizeof(v51));
   if ( v10 )
   {
-    v11 = *(_QWORD *)(a2 + 8) - *((_QWORD *)&SecurityProviderGuid + 1);
+    v11 = *(_QWORD *)(a2 + 8) - *(_QWORD *)SecurityProviderGuid.Data4;
   }
   if ( !v11 )
   {

@@ -11,7 +11,7 @@ void __fastcall CShellMenuCallbackWrapper::~CShellMenuCallbackWrapper(CShellMenu
 {
   *(_QWORD *)this = &CShellMenuCallbackWrapper::`vftable'{for `IShellMenuCallback'};
   *((_QWORD *)this + 1) = &CShellMenuCallbackWrapper::`vftable'{for `CObjectWithSite'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
 }

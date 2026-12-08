@@ -38,7 +38,7 @@ void __fastcall xxxCancelMouseMoveTracking(__int16 a1, HWND a2, int a3, __int16 
   v10 = a4 & a1;
   if ( v10 < 0 )
   {
-    PostMessage(a2, 675 - (unsigned int)(a3 != 1), 0LL, 0LL);
+    PostMessage((struct tagWND *)a2, 675 - (a3 != 1), 0LL, 0LL);
   }
   if ( (v10 & 0x40) != 0 )
   {

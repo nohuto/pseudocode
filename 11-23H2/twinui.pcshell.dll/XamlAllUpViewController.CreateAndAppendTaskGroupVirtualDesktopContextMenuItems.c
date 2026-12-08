@@ -69,7 +69,7 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
   __int64 v40; // rdi
   int v41; // eax
   __int64 v42; // [rsp+30h] [rbp-40h] BYREF
-  __int64 *v43; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v43; // [rsp+38h] [rbp-38h] BYREF
   __int64 v44; // [rsp+40h] [rbp-30h]
   void **v45; // [rsp+48h] [rbp-28h]
   __int64 v46; // [rsp+50h] [rbp-20h]
@@ -89,7 +89,7 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
   }
   if ( v7 && *(_QWORD *)(a1 + 200) )
   {
-    v43 = (__int64 *)(a1 + 216);
+    v43 = a1 + 216;
     LODWORD(v51) = 1;
     v8 = from_cx<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>(&v42, a2);
     IsVisibleOnDesktops = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupSwitchItemController<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupSwitchItemController>::IsVisibleOnDesktops(
@@ -130,7 +130,7 @@ void __fastcall XamlAllUpViewController::CreateAndAppendTaskGroupVirtualDesktopC
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
       }
       v17 = 0;
-      v18 = v43;
+      v18 = (__int64 *)v43;
       while ( v17 < (unsigned int)Windows::Foundation::Collections::IVectorView<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop __gc *>::Size::get(v16) )
       {
         v20 = Windows::Foundation::Collections::IVectorView<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop __gc *>::GetAt(

@@ -29,7 +29,7 @@ LABEL_3:
     *a5 = v11;
     return 1;
   }
-  result = CcPinFileData(a1, a2, a3, 1, 0, a4, &v11, a6, v10);
+  result = CcPinFileData((PFILE_OBJECT)a1, a2, a3, 1, 0, a4, &v11, a6, v10);
   if ( result )
   {
     goto LABEL_3;

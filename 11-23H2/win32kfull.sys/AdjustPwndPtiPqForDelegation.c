@@ -20,7 +20,7 @@ __int64 __fastcall AdjustPwndPtiPqForDelegation(
         __int64 *a2,
         struct tagTHREADINFO **a3,
         unsigned int a4,
-        _DWORD *a5,
+        struct tagINPUT_MESSAGE_SOURCE *a5,
         _DWORD *a6,
         int *a7)
 {
@@ -50,7 +50,7 @@ __int64 __fastcall AdjustPwndPtiPqForDelegation(
     && (*(_DWORD *)(v10 + 260) & 6) != 0
     && !*(_QWORD *)(*(_QWORD *)(v10 + 16) + 1320LL)
     && a5
-    && ((*a5 - 2) & 0xFFFFFFEF) == 0 )
+    && ((a5->deviceType - 2) & 0xFFFFFFEF) == 0 )
   {
     v18 = (v12 != 513) + 1;
     if ( !*(_QWORD *)(v11 + 144) )

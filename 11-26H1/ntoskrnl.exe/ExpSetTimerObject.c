@@ -41,7 +41,7 @@ __int64 __fastcall ExpSetTimerObject(
   unsigned int v11; // r15d
   _KPROCESS *Process; // r13
   __int64 CurrentIrql; // rbx
-  ULONG v14; // r12d
+  unsigned int v14; // r12d
   LARGE_INTEGER *v15; // r10
   LARGE_INTEGER v16; // rbx
   __int64 v17; // rax
@@ -370,7 +370,7 @@ LABEL_46:
     ExfTryToWakePushLock((volatile signed __int64 *)&ExpWakeTimerLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpWakeTimerLock);
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   if ( v18 )
   {
     PoDestroyReasonContext(v18);

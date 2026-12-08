@@ -98,7 +98,7 @@ __int64 __fastcall NvmeControllerGetCloudSSDLog(_SLIST_HEADER *SystemArgument2)
     }
   }
   SystemArgument2[8].Region |= 0x4000000000uLL;
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x200u, v12, v13, *((__int64 *)&v13 + 1));
   return (unsigned int)DmaBuffer;
 }

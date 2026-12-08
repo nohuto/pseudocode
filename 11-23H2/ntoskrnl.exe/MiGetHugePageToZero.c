@@ -88,7 +88,7 @@ __int64 __fastcall MiGetHugePageToZero(__int64 a1, __int64 a2)
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v6 + v7 + 23024), &LockHandle);
     if ( MiGetUltraHugeAlreadyActive(a2) )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -120,7 +120,7 @@ LABEL_6:
     v13 = (__int64)PoolMm;
     if ( !PoolMm )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -154,7 +154,7 @@ LABEL_17:
     {
       MiDecrementHugeContext((char *)v13, 0LL);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v18 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -186,7 +186,7 @@ LABEL_17:
     HugeRangeFromNode = 0xAAAAAAAAAAAAAAABuLL * ((v15 + 0x220000000000LL) >> 4);
     goto LABEL_17;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v16 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

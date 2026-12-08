@@ -12,7 +12,7 @@
 __int64 __fastcall IopInsertPassiveInterruptBlock(void *a1, _BYTE *a2)
 {
   __int64 PassiveInterruptBlockLocked; // rsi
-  _QWORD *v5; // rcx
+  void **v5; // rcx
   unsigned __int8 v6; // bl
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
@@ -28,7 +28,7 @@ __int64 __fastcall IopInsertPassiveInterruptBlock(void *a1, _BYTE *a2)
   if ( !PassiveInterruptBlockLocked )
   {
     _InterlockedIncrement((volatile signed __int32 *)a1 + 48);
-    v5 = qword_140C5D3E8;
+    v5 = (void **)qword_140C5D3E8;
     if ( *(__int64 **)qword_140C5D3E8 != &PassiveInterruptList )
     {
       __fastfail(3u);

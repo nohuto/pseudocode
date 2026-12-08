@@ -23,12 +23,12 @@ __int64 __fastcall CAppViewManager::_QueueOperation(CAppViewManager *this, struc
   int v5; // edi
   __int64 v6; // rdx
   __int64 v7; // rcx
-  CAppViewManager *v9; // [rsp+50h] [rbp+30h] BYREF
+  struct IAsyncCallback *v9; // [rsp+50h] [rbp+30h] BYREF
   unsigned __int64 v10; // [rsp+58h] [rbp+38h] BYREF
-  PSRWLOCK v11; // [rsp+60h] [rbp+40h] BYREF
+  CAppViewManager *v11; // [rsp+60h] [rbp+40h] BYREF
 
   v4 = CApplicationManagerUtility::g_pIAMGlobals;
-  v11 = CApplicationManagerUtility::g_pIAMGlobals;
+  v11 = (CAppViewManager *)CApplicationManagerUtility::g_pIAMGlobals;
   AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
   v10 = 0LL;
   v9 = a2;
@@ -42,11 +42,11 @@ __int64 __fastcall CAppViewManager::_QueueOperation(CAppViewManager *this, struc
          &v10);
   if ( v9 )
   {
-    (*(void (__fastcall **)(CAppViewManager *))(*(_QWORD *)v9 + 16LL))(v9);
+    (*(void (__fastcall **)(struct IAsyncCallback *))(*(_QWORD *)v9 + 16LL))(v9);
   }
   if ( v5 >= 0 )
   {
-    v11 = (PSRWLOCK)this;
+    v11 = this;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v11);
     v9 = this;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v9);

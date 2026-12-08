@@ -11,17 +11,17 @@ struct tagPROCESSINFO *__fastcall CTouchProcessor::GetInputProcessContext(CTouch
 {
   __int64 CurrentProcessWin32Process; // rax
   __int64 v4; // rdx
-  __int64 v5; // rbx
+  struct tagPROCESSINFO *v5; // rbx
   __int64 v6; // rax
   __int64 v7; // rcx
   __int64 v8; // rax
   __int64 v10; // rax
 
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(this);
-  v5 = CurrentProcessWin32Process;
+  v5 = (struct tagPROCESSINFO *)CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {
-    v5 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
+    v5 = (struct tagPROCESSINFO *)(-(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process);
   }
   LOBYTE(v4) = 19;
   v6 = HMValidateHandleNoSecure(a2, v4);
@@ -41,5 +41,5 @@ struct tagPROCESSINFO *__fastcall CTouchProcessor::GetInputProcessContext(CTouch
       }
     }
   }
-  return (struct tagPROCESSINFO *)v5;
+  return v5;
 }

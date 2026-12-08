@@ -97,7 +97,7 @@ void __fastcall DXGGLOBAL::~DXGGLOBAL(DXGGLOBAL *this)
       }
     }
   }
-  v9 = (DXGMMS_EXPORT **)&DXGGLOBAL::m_pDxgmmsExport;
+  v9 = (DXGMMS_EXPORT **)DXGGLOBAL::m_pDxgmmsExport;
   do
   {
     v10 = *v9;
@@ -233,7 +233,7 @@ void __fastcall DXGGLOBAL::~DXGGLOBAL(DXGGLOBAL *this)
   }
   if ( *((_DWORD *)this + 523) )
   {
-    McGenEventUnregister_EtwUnregister(&SLEEPSTUDY_ETW_PROVIDER_Context);
+    McGenEventUnregister_EtwUnregister(SLEEPSTUDY_ETW_PROVIDER_Context);
     *((_DWORD *)this + 523) = 0;
   }
   if ( !KeCancelTimer((PKTIMER)((char *)this + 1904)) )

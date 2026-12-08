@@ -43,7 +43,7 @@ LABEL_5:
         v6 = v8;
 LABEL_6:
         dword_14008BD48 = 0;
-        pszDest = 0;
+        pszDest[0] = 0;
         FreeDataBuffs((__int64)a3, 1uLL);
         goto LABEL_7;
       }

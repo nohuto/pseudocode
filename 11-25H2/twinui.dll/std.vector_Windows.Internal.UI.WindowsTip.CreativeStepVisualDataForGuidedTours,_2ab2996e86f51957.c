@@ -29,7 +29,7 @@ __int64 __fastcall std::vector<Windows::Internal::UI::WindowsTip::CreativeStepVi
   __int64 v13; // rsi
   __int64 *v14; // rdx
   volatile signed __int32 **v15; // r8
-  __int64 *v16; // rcx
+  volatile signed __int32 **v16; // rcx
   __int64 result; // rax
   volatile signed __int32 **v18; // [rsp+20h] [rbp-48h]
   volatile signed __int32 **v19; // [rsp+70h] [rbp+8h]
@@ -63,16 +63,22 @@ __int64 __fastcall std::vector<Windows::Internal::UI::WindowsTip::CreativeStepVi
     v19 = (volatile signed __int32 **)v13;
     v14 = *(__int64 **)(a1 + 8);
     v15 = v12;
-    v16 = *(__int64 **)a1;
+    v16 = *(volatile signed __int32 ***)a1;
     if ( a2 != v14 )
     {
-      std::_Uninitialized_move<Windows::Internal::UI::WindowsTip::CreativeStepVisualDataForGuidedTours *>(v16, a2, v12);
+      std::_Uninitialized_move<Windows::Internal::UI::WindowsTip::CreativeStepVisualDataForGuidedTours *>(
+        (__int64 *)v16,
+        a2,
+        v12);
       v19 = v12;
       v15 = (volatile signed __int32 **)(v13 + 112);
       v14 = *(__int64 **)(a1 + 8);
-      v16 = a2;
+      v16 = (volatile signed __int32 **)a2;
     }
-    std::_Uninitialized_move<Windows::Internal::UI::WindowsTip::CreativeStepVisualDataForGuidedTours *>(v16, v14, v15);
+    std::_Uninitialized_move<Windows::Internal::UI::WindowsTip::CreativeStepVisualDataForGuidedTours *>(
+      (__int64 *)v16,
+      v14,
+      v15);
     if ( *(_QWORD *)a1 )
     {
       std::_Destroy_range<std::allocator<Windows::Internal::UI::WindowsTip::CreativeStepVisualDataForGuidedTours>>(

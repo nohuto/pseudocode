@@ -9,38 +9,38 @@
  *     KxWaitForLockOwnerShip
  */
 
-__int64 __fastcall ExpIsResourceAcquiredSharedLite(__int64 a1)
+__int64 __fastcall ExpIsResourceAcquiredSharedLite(PERESOURCE a1)
 {
-  int v2; // eax
+  ULONG ActiveEntries; // eax
   struct _KTHREAD *CurrentThread; // rsi
   unsigned int v4; // edi
-  volatile __int64 *v6; // r14
+  KSPIN_LOCK *p_SpinLock; // r14
   __int64 ResourceIndex; // r15
   unsigned __int8 CurrentIrql; // bp
-  _QWORD *v9; // rdx
-  __int64 v10; // rcx
-  unsigned int v11; // r8d
-  unsigned int v12; // eax
+  struct _KLOCK_ENTRY *v9; // rdx
+  POWNER_ENTRY OwnerTable; // rcx
+  unsigned int TableSize; // r8d
+  struct _OWNER_ENTRY::$818A6BB8E639852A52D20A2B257A1D60::$E71B718CD8428E7C8AA4A0868051E710 v12; // eax
   unsigned int i; // edx
-  struct _KTHREAD *v14; // rax
-  __int64 v15; // r9
+  struct _KTHREAD *OwnerThread; // rax
+  POWNER_ENTRY v15; // r9
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
-  v2 = *(_DWORD *)(a1 + 64);
+  ActiveEntries = a1->ActiveEntries;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  if ( v2 )
+  if ( ActiveEntries )
   {
     CurrentThread = KeGetCurrentThread();
-    if ( *(struct _KTHREAD **)(a1 + 48) == CurrentThread )
+    if ( (struct _KTHREAD *)a1->OwnerEntry.OwnerThread == CurrentThread )
     {
-      return *(_DWORD *)(a1 + 56) >> 3;
+      return a1->OwnerEntry.TableSize >> 3;
     }
-    if ( *(char *)(a1 + 26) >= 0 )
+    if ( (a1->ReservedLowFlags & 0x80u) == 0 )
     {
       v4 = 0;
-      v6 = (volatile __int64 *)(a1 + 96);
+      p_SpinLock = &a1->SpinLock;
       ResourceIndex = CurrentThread->ResourceIndex;
-      LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)(a1 + 96);
+      LockHandle.LockQueue.Lock = &a1->SpinLock;
       LockHandle.LockQueue.Next = 0LL;
       CurrentIrql = KeGetCurrentIrql();
       if ( CurrentIrql != 2 )
@@ -54,7 +54,7 @@ __int64 __fastcall ExpIsResourceAcquiredSharedLite(__int64 a1)
       LockHandle.OldIrql = CurrentIrql;
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
-        v9 = (_QWORD *)_InterlockedExchange64(v6, (__int64)&LockHandle);
+        v9 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)p_SpinLock, (__int64)&LockHandle);
         if ( v9 )
         {
           KxWaitForLockOwnerShip((__int64)&LockHandle, v9);
@@ -62,28 +62,28 @@ __int64 __fastcall ExpIsResourceAcquiredSharedLite(__int64 a1)
       }
       else
       {
-        KiAcquireQueuedSpinLockInstrumented((__int64)&LockHandle, v6);
+        KiAcquireQueuedSpinLockInstrumented((__int64)&LockHandle, (volatile __int64 *)p_SpinLock);
       }
-      v10 = *(_QWORD *)(a1 + 16);
-      if ( v10 )
+      OwnerTable = a1->OwnerTable;
+      if ( OwnerTable )
       {
-        v11 = *(_DWORD *)(v10 + 8);
-        if ( (unsigned int)ResourceIndex < v11 && *(struct _KTHREAD **)(v10 + 16 * ResourceIndex) == CurrentThread )
+        TableSize = OwnerTable->TableSize;
+        if ( (unsigned int)ResourceIndex < TableSize
+          && (struct _KTHREAD *)OwnerTable[ResourceIndex].OwnerThread == CurrentThread )
         {
-          v12 = *(_DWORD *)(v10 + 16 * ResourceIndex + 8);
+          v12 = (struct _OWNER_ENTRY::$818A6BB8E639852A52D20A2B257A1D60::$E71B718CD8428E7C8AA4A0868051E710)OwnerTable[ResourceIndex].TableSize;
 LABEL_18:
-          v4 = v12 >> 3;
+          v4 = *(unsigned int *)&v12 >> 3;
         }
         else
         {
-          for ( i = 1; i < v11; ++i )
+          for ( i = 1; i < TableSize; ++i )
           {
-            v14 = *(struct _KTHREAD **)(v10 + 16);
-            v15 = v10;
-            v10 += 16LL;
-            if ( v14 == CurrentThread )
+            OwnerThread = (struct _KTHREAD *)OwnerTable[1].OwnerThread;
+            v15 = OwnerTable++;
+            if ( OwnerThread == CurrentThread )
             {
-              v12 = *(_DWORD *)(v15 + 24);
+              v12 = (struct _OWNER_ENTRY::$818A6BB8E639852A52D20A2B257A1D60::$E71B718CD8428E7C8AA4A0868051E710)v15[1].TableSize;
               goto LABEL_18;
             }
           }

@@ -21,35 +21,35 @@ void __fastcall TaskViewFrame::CreateFilteredItemCollection(
         TaskViewFrame *this,
         const struct winrt::Windows::Internal::ComposableShell::Multitasking::SwitchItemDataView *a2)
 {
-  __int64 *v3; // rax
+  struct IUnknown *v3; // rax
   __int64 v4; // r8
   __int64 *v5; // rax
   __int64 v6[2]; // [rsp+20h] [rbp-50h] BYREF
-  __int64 v7; // [rsp+30h] [rbp-40h] BYREF
+  struct IInspectable *v7; // [rsp+30h] [rbp-40h] BYREF
   winrt::impl::implements_delegate_base *v8; // [rsp+38h] [rbp-38h] BYREF
   winrt::impl::implements_delegate_base *v9; // [rsp+40h] [rbp-30h] BYREF
-  __int64 v10; // [rsp+48h] [rbp-28h] BYREF
+  struct IInspectable *v10; // [rsp+48h] [rbp-28h] BYREF
   __int64 v11; // [rsp+50h] [rbp-20h] BYREF
   winrt::impl::implements_delegate_base *v12; // [rsp+58h] [rbp-18h] BYREF
   winrt::impl::implements_delegate_base *v13; // [rsp+60h] [rbp-10h] BYREF
   __int64 v14; // [rsp+68h] [rbp-8h] BYREF
   __int64 v15; // [rsp+80h] [rbp+10h] BYREF
 
-  v3 = winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItemDataSource<winrt::Windows::Internal::ComposableShell::Multitasking::SwitchItemDataView>::CreateView(
-         (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a2,
-         &v15);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, v3);
+  v3 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItemDataSource<winrt::Windows::Internal::ComposableShell::Multitasking::SwitchItemDataView>::CreateView(
+                            (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a2,
+                            &v15);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 11, v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v7,
-    *((_QWORD *)this + 2));
+    *((struct IInspectable **)this + 2));
   v8 = (winrt::impl::implements_delegate_base *)*((_QWORD *)this + 13);
   winrt::Windows::Foundation::IUnknown::add_ref(&v8);
   v9 = (winrt::impl::implements_delegate_base *)*((_QWORD *)this + 14);
   winrt::Windows::Foundation::IUnknown::add_ref(&v9);
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v10,
-    *((_QWORD *)this + 4));
+    *((struct IInspectable **)this + 4));
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(&v11, v7);
   v12 = v8;
   winrt::Windows::Foundation::IUnknown::add_ref(&v12);
@@ -72,5 +72,5 @@ void __fastcall TaskViewFrame::CreateFilteredItemCollection(
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v15);
   }
-  lambda_fc64a3f3d8daf8e52ddcd1dfd57850ac_::__lambda_fc64a3f3d8daf8e52ddcd1dfd57850ac_(&v7);
+  lambda_fc64a3f3d8daf8e52ddcd1dfd57850ac_::__lambda_fc64a3f3d8daf8e52ddcd1dfd57850ac_((__int64 *)&v7);
 }

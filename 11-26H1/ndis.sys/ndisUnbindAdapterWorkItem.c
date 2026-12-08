@@ -13,6 +13,6 @@ void __fastcall ndisUnbindAdapterWorkItem(_QWORD *P)
 
   v1 = (struct _NDIS_OPEN_BLOCK *)P[4];
   ndisUnbindAdapterInner(v1);
-  ndisMDereferenceOpenUnlocked((__int64)v1, 0x12u);
+  ndisMDereferenceOpenUnlocked(v1, 0x12u);
   ExFreePoolWithTag(P, 0);
 }

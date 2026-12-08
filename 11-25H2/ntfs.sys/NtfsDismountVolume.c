@@ -69,7 +69,7 @@ __int64 __fastcall NtfsDismountVolume(__int64 a1, _IRP *a2)
   int v31; // ecx
   NTSTATUS v32; // eax
   __int64 v33; // rcx
-  NTSTATUS v34; // ebx
+  int v34; // ebx
   __int64 v35; // r13
   __int64 v36; // rcx
   __int64 v37; // rdi
@@ -141,7 +141,7 @@ __int64 __fastcall NtfsDismountVolume(__int64 a1, _IRP *a2)
   v66 = 0;
   FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
   v75 = FileObject;
-  NtfsDecodeFileObject(a1, (__int64)FileObject, &v67, &v70, &v77, &v68, 1);
+  NtfsDecodeFileObject(a1, FileObject, &v67, &v70, &v77, &v68, 1);
   if ( a1 && (ActivityIdThread = *(LPCGUID *)(a1 + 112)) != 0LL || (ActivityIdThread = IoGetActivityIdThread()) != 0LL )
   {
     v85 = *ActivityIdThread;
@@ -419,17 +419,17 @@ LABEL_53:
   if ( (*(_DWORD *)(v6 + 24) & 0x40000) != 0 )
   {
     KeClearEvent(*(PRKEVENT *)(v6 + 1432));
-    v32 = NtfsFlushVolume(a1);
+    v32 = NtfsFlushVolume((_LIST_ENTRY *)a1, v6, 0x447u);
     DismountStatus = v32;
     if ( (*(_DWORD *)(v6 + 24) & 0x40000) != 0
       && ((v33 = *(_QWORD *)(v6 + 64)) == 0 || (*(_DWORD *)(v33 + 200) & 0x20000) != 0)
       || v32 != STATUS_UNABLE_TO_DELETE_SECTION && !NtfsAreClustersDangling(a1, v6) )
     {
-      NtfsFlushVolume(a1);
+      NtfsFlushVolume((_LIST_ENTRY *)a1, v6, 0x8Fu);
       KeSetEvent(*(PRKEVENT *)(v6 + 1432), 0, 0);
       goto LABEL_91;
     }
-    NtfsFlushVolume(a1);
+    NtfsFlushVolume((_LIST_ENTRY *)a1, v6, 0x80u);
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(0LL, 0xC000049C, 0x1210EBu);
@@ -437,7 +437,7 @@ LABEL_53:
     DismountStatus = STATUS_DAX_MAPPING_EXISTS;
     local_unwind_0((__int64)v81, (__int64)&loc_1400D78F9);
   }
-  NtfsFlushVolume(a1);
+  NtfsFlushVolume((_LIST_ENTRY *)a1, v6, 0xFu);
 LABEL_91:
   NtfsPerformDismountOnVcb(a1, v6, 0, 0, 0, 0LL);
   SetFlagInterlocked((unsigned int *)(v6 + 4), 2u);
@@ -464,7 +464,7 @@ LABEL_93:
     NtfsUpdateDeleteNotificationVolumeSetting(*(__int64 *)v69, v35);
   }
   NtfsReleaseVcb(v37, v35);
-  if ( (int)(v34 + 0x80000000) >= 0 && v34 != STATUS_VOLUME_DISMOUNTED )
+  if ( (int)(v34 + 0x80000000) >= 0 && v34 != -1073741202 )
   {
     UnicodeString = 0LL;
     v67 = 0LL;
@@ -483,7 +483,7 @@ LABEL_93:
       v67 = v38 + 32;
     }
     NtfsFillVcbVolumeGuid(v37);
-    NtfsRepairGetVolumeId(v37, *(_QWORD *)(v37 + 96), 1, (__int64)&UnicodeString, &v61);
+    NtfsRepairGetVolumeId(v37, *(_QWORD *)(v37 + 96), 1, &UnicodeString, &v61);
     if ( (Microsoft_Windows_NtfsEnableBits & 0x1000000) != 0 )
     {
       v40 = *(_DWORD *)(v35 + 6660);

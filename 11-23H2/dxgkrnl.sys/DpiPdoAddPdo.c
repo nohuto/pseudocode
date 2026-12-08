@@ -213,10 +213,10 @@ LABEL_6:
       *((_QWORD *)DeviceExtension + 119) = WorkItem;
       if ( WorkItem )
       {
-        *((_QWORD *)DeviceExtension + 14) = &DpiPdoDispatchInternalIoctl;
+        *((_QWORD *)DeviceExtension + 14) = DpiPdoDispatchInternalIoctl;
         *((_QWORD *)DeviceExtension + 16) = DpiPdoDispatchPnp;
         *((_QWORD *)DeviceExtension + 17) = DpiPdoDispatchPower;
-        *((_QWORD *)DeviceExtension + 15) = &DpiPdoDispatchIoctl;
+        *((_QWORD *)DeviceExtension + 15) = DpiPdoDispatchIoctl;
         *((_QWORD *)DeviceExtension + 36) = DpiPdoHandleStartDevice;
         *((_QWORD *)DeviceExtension + 40) = DpiPdoHandleStopDevice;
         *((_QWORD *)DeviceExtension + 45) = DpiPdoHandleQueryCapabilities;
@@ -273,7 +273,7 @@ LABEL_6:
               v19 = PhysicalMonitor,
               PhysicalMonitor >= 0) )
         {
-          LODWORD(v19) = DpiPdoGetDeviceIdFromDescriptor((__int64)DeviceObject, (__int64)P);
+          LODWORD(v19) = DpiPdoGetDeviceIdFromDescriptor(DeviceObject, (__int64)P);
           if ( (int)v19 < 0 )
           {
             if ( *((_DWORD *)DeviceExtension + 124) != 1 )
@@ -282,7 +282,7 @@ LABEL_6:
             }
             LODWORD(v19) = 0;
           }
-          DpiPdoGetDeviceContainerIdFromDescriptor((__int64)DeviceObject);
+          DpiPdoGetDeviceContainerIdFromDescriptor(DeviceObject);
           _InterlockedAdd((volatile signed __int32 *)(a2 + 56), 1u);
           DeviceObject->Flags |= 4u;
           DeviceObject->Flags |= 0x2000u;

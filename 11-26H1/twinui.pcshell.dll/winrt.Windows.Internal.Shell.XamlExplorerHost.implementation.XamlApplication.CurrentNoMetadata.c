@@ -18,14 +18,14 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
   __int64 *v2; // rax
   signed int v3; // eax
   __int64 v5; // [rsp+20h] [rbp-40h] BYREF
-  _QWORD *v6; // [rsp+28h] [rbp-38h] BYREF
+  __int64 v6; // [rsp+28h] [rbp-38h] BYREF
   signed int v7; // [rsp+34h] [rbp-2Ch] BYREF
   unsigned int v8; // [rsp+38h] [rbp-28h] BYREF
   __int128 v9; // [rsp+40h] [rbp-20h]
   __int64 v10; // [rsp+50h] [rbp-10h] BYREF
 
-  v6 = a1;
-  v2 = winrt::make<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication,>((__int64 *)&v6);
+  v6 = (__int64)a1;
+  v2 = winrt::make<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication,>(&v6);
   winrt::impl::as<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplicationStatics,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
     &v5,
     (__int64 (__fastcall ***)(_QWORD, __int64 *, _QWORD **))*v2);

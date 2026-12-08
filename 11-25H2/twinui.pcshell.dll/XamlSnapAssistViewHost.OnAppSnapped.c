@@ -29,7 +29,7 @@ __int64 __fastcall XamlSnapAssistViewHost::OnAppSnapped(__int64 a1, __int64 a2, 
   __int64 v12; // r8
   __int64 v13; // r9
   __int64 v14; // rcx
-  CWin32ApplicationView *v15; // r14
+  struct IUnknown *v15; // r14
   CWin32ApplicationView *v16; // rdi
   __int64 v17; // r14
   CWin32ApplicationView *v18; // rsi
@@ -43,7 +43,7 @@ __int64 __fastcall XamlSnapAssistViewHost::OnAppSnapped(__int64 a1, __int64 a2, 
   int v26; // [rsp+60h] [rbp-28h] BYREF
   __int64 (__fastcall ***v27[4])(_QWORD, void *, CWin32ApplicationView **); // [rsp+68h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
-  CWin32ApplicationView *v31; // [rsp+A8h] [rbp+20h] BYREF
+  void *v31; // [rsp+A8h] [rbp+20h] BYREF
 
   try
   {
@@ -85,7 +85,7 @@ __int64 __fastcall XamlSnapAssistViewHost::OnAppSnapped(__int64 a1, __int64 a2, 
         wil::details::in1diag3::Log_CaughtException(
           retaddr,
           (void *)0x203,
-          (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
+          (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
           v10);
         v6 = a1;
         v4 = a3;
@@ -95,14 +95,14 @@ __int64 __fastcall XamlSnapAssistViewHost::OnAppSnapped(__int64 a1, __int64 a2, 
       SnapAssistState::ItemSnapped(*v8, (__int64)&v26, v22, &v21, &v25);
       if ( v26 == 1 )
       {
-        v15 = (CWin32ApplicationView *)__abi_winrt_cast_to(
-                                         0,
-                                         *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(v6 + 144),
-                                         (__int64)&_uuidof__AVSnapAssist_Switcher_Experiences_ComposableShell_WindowsInternal__);
+        v15 = (struct IUnknown *)__abi_winrt_cast_to(
+                                   0,
+                                   *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(v6 + 144),
+                                   (__int64)&_uuidof__AVSnapAssist_Switcher_Experiences_ComposableShell_WindowsInternal__);
         v31 = v15;
-        v16 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v15);
+        v16 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v15);
         v31 = v16;
-        __abi_winrt_ptr_dtor(v15);
+        __abi_winrt_ptr_dtor((CWin32ApplicationView *)v15);
         if ( v16 )
         {
           v17 = *v8;
@@ -134,7 +134,7 @@ __int64 __fastcall XamlSnapAssistViewHost::OnAppSnapped(__int64 a1, __int64 a2, 
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x21C,
-                           (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
+                           (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
                            v7);
   }
   return result;

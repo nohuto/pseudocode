@@ -220,7 +220,7 @@ void __fastcall PpmParkComputeUnparkMaskEx(
     KiCopyAffinityEx(v28, v28->Size, v29);
   }
   v59 = *((_BYTE *)v67 + *(_QWORD *)v64 + 498);
-  KeAndAffinityEx2(v84, v63, (__int64)v80);
+  KeAndAffinityEx2(v84, v63, v80);
   memset_0(&a9->8, 0, 8LL * a9->Count);
   v30 = v81;
   a9->Count = 1;
@@ -243,7 +243,7 @@ void __fastcall PpmParkComputeUnparkMaskEx(
     KeSubtractAffinityEx2(v71, v68, v71);
     KeSubtractAffinityEx2(v71, v70, v71);
     KiCopyAffinityEx(a9, a9->Size, v63);
-    if ( (unsigned int)KeAndAffinityEx2(a9, v69, (__int64)v23) )
+    if ( (unsigned int)KeAndAffinityEx2(a9, v69, v23) )
     {
       *a11 |= 0x200u;
       v18 = 0;
@@ -255,9 +255,9 @@ LABEL_24:
       memset_0(v32, 0, 8LL * v66->Count);
       v66->Count = 1;
       KiCopyAffinityEx(v22, v22->Size, v24);
-      KeAndAffinityEx2(v80, v83, (__int64)v85);
+      KeAndAffinityEx2(v80, v83, v85);
       KeSubtractAffinityEx2(v63, v80, v79);
-      KeAndAffinityEx2(v79, v83, (__int64)v79);
+      KeAndAffinityEx2(v79, v83, v79);
       v56 = -1;
       v55 = -1;
       v64[0] = 0;
@@ -269,7 +269,7 @@ LABEL_24:
           return;
         }
         v33 = v86;
-        KeAndAffinityEx2(v22, v85, (__int64)v86);
+        KeAndAffinityEx2(v22, v85, v86);
         if ( !(unsigned int)KeIsEmptyAffinityEx(&v33->Count) )
         {
           *v17 |= 0x20000u;
@@ -304,7 +304,7 @@ LABEL_24:
             v33 = v86;
           }
         }
-        KeAndAffinityEx2(v22, v79, (__int64)v33);
+        KeAndAffinityEx2(v22, v79, v33);
         if ( !(unsigned int)KeIsEmptyAffinityEx(&v33->Count) )
         {
           *v17 |= 0x1000u;
@@ -508,19 +508,19 @@ LABEL_90:
             {
               goto LABEL_105;
             }
-            if ( (unsigned int)KeAndAffinityEx2(a9, v69, (__int64)v23) )
+            if ( (unsigned int)KeAndAffinityEx2(a9, v69, v23) )
             {
               v52 = 512;
               goto LABEL_104;
             }
-            if ( (unsigned int)KeAndAffinityEx2(a9, v70, (__int64)v23) )
+            if ( (unsigned int)KeAndAffinityEx2(a9, v70, v23) )
             {
               v52 = 1024;
               goto LABEL_104;
             }
             if ( (PpmHeteroHgsContainmentState & 8) != 0 )
             {
-              if ( (unsigned int)KeAndAffinityEx2(a9, v94, (__int64)v23) )
+              if ( (unsigned int)KeAndAffinityEx2(a9, v94, v23) )
               {
                 v52 = 0x400000;
                 goto LABEL_104;
@@ -528,13 +528,13 @@ LABEL_90:
             }
             else
             {
-              if ( (unsigned int)KeAndAffinityEx2(a9, v71, (__int64)v23) )
+              if ( (unsigned int)KeAndAffinityEx2(a9, v71, v23) )
               {
                 v52 = 2048;
               }
               else
               {
-                if ( !(unsigned int)KeAndAffinityEx2(a9, v68, (__int64)v23) )
+                if ( !(unsigned int)KeAndAffinityEx2(a9, v68, v23) )
                 {
                   goto LABEL_105;
                 }
@@ -548,11 +548,11 @@ LABEL_105:
             KiCopyAffinityEx(v24, v24->Size, v23);
             if ( (unsigned int)KiAndAffinityExNoResult(v24, v65) )
             {
-              KeAndAffinityEx2(v24, v53, (__int64)v24);
+              KeAndAffinityEx2(v24, v53, v24);
             }
             if ( (unsigned int)KiAndAffinityExNoResult(v24, v66) )
             {
-              KeAndAffinityEx2(v24, v54, (__int64)v24);
+              KeAndAffinityEx2(v24, v54, v24);
             }
           }
           KiCopyAffinityEx(v22, v22->Size, v24);
@@ -563,7 +563,7 @@ LABEL_105:
         }
       }
     }
-    if ( (unsigned int)KeAndAffinityEx2(a9, v70, (__int64)v23) )
+    if ( (unsigned int)KeAndAffinityEx2(a9, v70, v23) )
     {
       v31 = 1024;
     }
@@ -578,19 +578,19 @@ LABEL_105:
           v28->Size,
           (struct _KAFFINITY_EX *)(264LL * *(int *)(*(_QWORD *)(v72 + 1280) + 4LL) + *(_QWORD *)(v72 + 1280) + 16LL));
       }
-      if ( !(unsigned int)KeAndAffinityEx2(a9, v28, (__int64)v23) )
+      if ( !(unsigned int)KeAndAffinityEx2(a9, v28, v23) )
       {
         goto LABEL_24;
       }
       v31 = 0x400000;
     }
-    else if ( (unsigned int)KeAndAffinityEx2(a9, v71, (__int64)v23) )
+    else if ( (unsigned int)KeAndAffinityEx2(a9, v71, v23) )
     {
       v31 = 2048;
     }
     else
     {
-      if ( !(unsigned int)KeAndAffinityEx2(a9, v68, (__int64)v23) )
+      if ( !(unsigned int)KeAndAffinityEx2(a9, v68, v23) )
       {
         goto LABEL_24;
       }

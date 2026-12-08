@@ -19,7 +19,7 @@ __int64 SbpAddTransportToInstance()
   PFILE_OBJECT v2; // rsi
   unsigned int Status; // ebx
   char *Pool2; // rax
-  PDEVICE_OBJECT v5; // rdx
+  struct _DEVICE_OBJECT *v5; // rdx
   IRP *v6; // rax
   IRP *v7; // rdx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
@@ -74,7 +74,7 @@ __int64 SbpAddTransportToInstance()
     Object.Header.SignalState = 0;
     v6 = IopBuildDeviceIoControlRequest(
            0x1401B0u,
-           (__int64)v5,
+           v5,
            (struct _NAMED_PIPE_CREATE_PARAMETERS *)Pool2,
            0xD0u,
            0LL,

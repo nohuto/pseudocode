@@ -13,14 +13,14 @@ __int64 __fastcall CPublishedItem::GetUserAt(HDPA *this, unsigned int a2, unsign
 {
   int String; // ebx
   PVOID Ptr; // rax
-  __int64 *v7; // [rsp+30h] [rbp-18h] BYREF
+  struct INamedPropertyStore *v7; // [rsp+30h] [rbp-18h] BYREF
 
   *a3 = 0LL;
   String = -2147467259;
   Ptr = DPA_GetPtr(this[11], a2);
   if ( Ptr )
   {
-    String = (*(__int64 (__fastcall **)(PVOID, _QWORD, _QWORD, GUID *, __int64 **))(*(_QWORD *)Ptr + 24LL))(
+    String = (*(__int64 (__fastcall **)(PVOID, _QWORD, _QWORD, GUID *, struct INamedPropertyStore **))(*(_QWORD *)Ptr + 24LL))(
                Ptr,
                0LL,
                0LL,
@@ -29,7 +29,7 @@ __int64 __fastcall CPublishedItem::GetUserAt(HDPA *this, unsigned int a2, unsign
     if ( String >= 0 )
     {
       String = INamedPropertyStore_GetString(v7, (__int64)L"s", a3);
-      (*(void (__fastcall **)(__int64 *))(*v7 + 16))(v7);
+      ((void (__fastcall *)(struct INamedPropertyStore *))v7->lpVtbl->Release)(v7);
     }
   }
   return (unsigned int)String;

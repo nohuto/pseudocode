@@ -79,7 +79,7 @@ void __fastcall ndisIndicateStatusInternal(struct _NDIS_MINIPORT_BLOCK *a1, stru
   int v25; // ebx
   _NDIS_IF_BLOCK *IfBlock; // rcx
   KIRQL v27; // dl
-  _NDIS_MINIPORT_BLOCK *v28; // rdi
+  struct _NDIS_MINIPORT_BLOCK *v28; // rdi
   __int64 v29; // r8
   struct _NDIS_MINIPORT_BLOCK *v30; // rax
   _NDIS_MINIPORT_BLOCK *BaseMiniport; // rsi
@@ -899,7 +899,7 @@ LABEL_182:
         a1->PnPFlags = PnPFlags | 0x10000000;
         ndisMSwapOpenHandlers(a1, 2u);
         a1->ReceivePathEnabled = 0;
-        a1->PacketIndicateHandler = ndisMDummyIndicatePacket;
+        a1->PacketIndicateHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMDummyIndicatePacket;
       }
     }
   }

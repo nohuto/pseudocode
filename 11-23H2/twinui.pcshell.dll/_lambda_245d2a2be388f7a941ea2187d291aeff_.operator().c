@@ -77,7 +77,7 @@ __int64 __fastcall lambda_245d2a2be388f7a941ea2187d291aeff_::operator()(__int64 
   __int64 v53; // [rsp+D8h] [rbp+20h] BYREF
 
   v2 = *(__int64 (**)(void))(**(_QWORD **)(*a1 + 48) + 96LL);
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(*a1 + 56));
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)(*a1 + 56));
   try
   {
     v3 = v2();

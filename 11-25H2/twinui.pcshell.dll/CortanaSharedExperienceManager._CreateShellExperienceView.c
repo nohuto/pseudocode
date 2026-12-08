@@ -34,7 +34,7 @@ __int64 __fastcall CortanaSharedExperienceManager::_CreateShellExperienceView(Co
   unsigned int v17; // esi
   __int64 v18; // [rsp+30h] [rbp-59h] BYREF
   struct IServiceProvider *v19; // [rsp+38h] [rbp-51h] BYREF
-  __int64 (__fastcall *v20)(CortanaSharedExperienceManager *__hidden, struct Windows::Internal::Shell::Experience::IShellExperienceView *, struct Windows::Internal::Shell::Experience::IShellExperienceViewChangedArg *); // [rsp+40h] [rbp-49h]
+  __int64 (__fastcall *v20)(__int64 (__fastcall ****)(ExperienceManagerUtils *, GUID *, LPVOID *), struct Windows::Internal::Shell::Experience::IShellExperienceView *, struct Windows::Internal::Shell::Experience::IShellExperienceViewChangedArg *); // [rsp+40h] [rbp-49h]
   int v21; // [rsp+48h] [rbp-41h]
   int v22; // [rsp+4Ch] [rbp-3Dh]
   __int64 v23; // [rsp+50h] [rbp-39h] BYREF

@@ -32,7 +32,7 @@ void __fastcall KiQueryCpuPartitionAffinityProcess(__int64 a1, struct _KAFFINITY
       v6 = *(v5 - 3);
       v5 = (_QWORD *)*v5;
       KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(v6 + 8));
-      RtlOrAffinityEx(a2, *(struct _KAFFINITY_EX **)v6, (__int64)a2);
+      RtlOrAffinityEx(a2, *(struct _KAFFINITY_EX **)v6, a2);
       KxReleaseSpinLock((PKSPIN_LOCK)(v6 + 8));
     }
     while ( v5 != v4 );

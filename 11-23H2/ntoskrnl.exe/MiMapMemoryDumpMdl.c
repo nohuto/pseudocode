@@ -17,20 +17,20 @@
  *     MiWritePteShadow
  */
 
-char __fastcall MiMapMemoryDumpMdl(unsigned __int64 a1, __int64 a2, __int64 a3, char a4)
+char __fastcall MiMapMemoryDumpMdl(unsigned __int64 a1, __int64 a2, PMDL a3, char a4)
 {
-  __int64 v6; // rdx
+  __int64 ByteOffset; // rdx
   __int64 v7; // r13
   unsigned __int64 v8; // r12
   _QWORD *v9; // r15
   __int64 v10; // rdi
   BOOL HasShadow; // edi
-  unsigned __int64 *v12; // r14
+  signed __int64 v12; // r14
   __int64 v13; // rdx
   unsigned int v14; // ecx
-  struct _KTHREAD *CurrentThread; // rax
+  unsigned __int64 CurrentThread; // rax
   __int64 v16; // r12
-  __int64 v17; // r15
+  char *v17; // r15
   int ProtectionPfnCompatible; // eax
   __int64 *v19; // r9
   unsigned __int64 ValidPte; // rdi
@@ -39,10 +39,10 @@ char __fastcall MiMapMemoryDumpMdl(unsigned __int64 a1, __int64 a2, __int64 a3, 
   _QWORD v26[24]; // [rsp+40h] [rbp-F8h] BYREF
 
   memset(v26, 0, 0xB8uLL);
-  v6 = *(unsigned int *)(a3 + 44);
-  v7 = ((unsigned int)(v6 + *(_DWORD *)(a3 + 40)) >> 12) + ((((_DWORD)v6 + *(_DWORD *)(a3 + 40)) & 0xFFF) != 0);
+  ByteOffset = a3->ByteOffset;
+  v7 = ((unsigned int)(ByteOffset + a3->ByteCount) >> 12) + ((((_DWORD)ByteOffset + a3->ByteCount) & 0xFFF) != 0);
   LODWORD(v26[1]) = 20;
-  *(_QWORD *)(a3 + 24) = a1 + v6;
+  a3->MappedSystemVa = (PVOID)(a1 + ByteOffset);
   v8 = a1 & 0xFFFFFFFFFFFFF000uLL;
   BYTE4(v26[0]) = 3;
   v26[3] = 0LL;
@@ -72,38 +72,36 @@ char __fastcall MiMapMemoryDumpMdl(unsigned __int64 a1, __int64 a2, __int64 a3, 
     --v7;
   }
   while ( v7 );
-  v12 = (unsigned __int64 *)(((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+  v12 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   if ( HIDWORD(v26[1]) )
   {
-    MiFlushTbList(v26);
+    MiFlushTbList((__int64)v26);
   }
-  v13 = *(unsigned int *)(a3 + 44);
-  v14 = v13 + *(_DWORD *)(a3 + 40);
-  LODWORD(CurrentThread) = (v14 & 0xFFF) != 0;
-  *(_QWORD *)(a3 + 24) = a1 + v13;
+  v13 = a3->ByteOffset;
+  v14 = v13 + a3->ByteCount;
+  CurrentThread = (v14 & 0xFFF) != 0;
+  a3->MappedSystemVa = (PVOID)(a1 + v13);
   v16 = (v14 >> 12) + (unsigned int)CurrentThread;
   if ( (a4 & 2) != 0 )
   {
-    *(_WORD *)(a3 + 10) &= 0xFFDEu;
-    return (char)CurrentThread;
+    a3->MdlFlags &= 0xFFDEu;
+    return CurrentThread;
   }
-  v17 = a3 - ((a1 >> 9) & 0x7FFFFFFFF8LL) + 0x98000000030LL;
+  v17 = (char *)&a3[0x32AAAAAAABLL].StartVa - ((a1 >> 9) & 0x7FFFFFFFF8LL);
   do
   {
     ProtectionPfnCompatible = 4;
     if ( (a4 & 1) != 0 )
     {
-      v19 = (__int64 *)((char *)v12 + v17);
+      v19 = (__int64 *)&v17[v12];
     }
     else
     {
-      ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(
-                                  4,
-                                  48 * *(unsigned __int64 *)((char *)v12 + v17) - 0x220000000000LL);
+      ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(4, 48LL * *(_QWORD *)&v17[v12] - 0x220000000000LL);
     }
-    ValidPte = MiMakeValidPte((unsigned __int64)v12, *v19, ProtectionPfnCompatible | 0xA0000000);
+    ValidPte = MiMakeValidPte(v12, *v19, ProtectionPfnCompatible | 0xA0000000);
     v21 = 0;
-    LODWORD(CurrentThread) = MiPteInShadowRange((unsigned __int64)v12);
+    LODWORD(CurrentThread) = MiPteInShadowRange(v12);
     if ( !(_DWORD)CurrentThread )
     {
       goto LABEL_25;
@@ -120,8 +118,8 @@ char __fastcall MiMapMemoryDumpMdl(unsigned __int64 a1, __int64 a2, __int64 a3, 
     }
     else
     {
-      CurrentThread = KeGetCurrentThread();
-      if ( (HIDWORD(CurrentThread->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) == 0 )
+      CurrentThread = (unsigned __int64)KeGetCurrentThread();
+      if ( (*(_DWORD *)(*(_QWORD *)(CurrentThread + 184) + 2172LL) & 0x1000) == 0 )
       {
         goto LABEL_25;
       }
@@ -132,15 +130,15 @@ char __fastcall MiMapMemoryDumpMdl(unsigned __int64 a1, __int64 a2, __int64 a3, 
       ValidPte |= 0x8000000000000000uLL;
     }
 LABEL_25:
-    *v12 = ValidPte;
+    *(_QWORD *)v12 = ValidPte;
     if ( v21 )
     {
-      LOBYTE(CurrentThread) = MiWritePteShadow((__int64)v12);
+      LOBYTE(CurrentThread) = MiWritePteShadow(v12);
     }
-    ++v12;
+    v12 += 8LL;
     --v16;
   }
   while ( v16 );
-  *(_WORD *)(a3 + 10) |= 0x11u;
-  return (char)CurrentThread;
+  a3->MdlFlags |= 0x11u;
+  return CurrentThread;
 }

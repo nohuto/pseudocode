@@ -26,7 +26,7 @@ __int64 __fastcall detail::vector_facade<CVisualTreePath::VisualTreePathUnit,det
   __int64 v4; // r15
   __int64 v7; // r12
   __int64 v8; // rdi
-  detail::liberal_expansion_policy *v9; // rcx
+  unsigned __int64 v9; // rcx
   unsigned __int64 v10; // rax
   __int64 v11; // r15
   signed __int64 v12; // rbx
@@ -37,11 +37,11 @@ __int64 __fastcall detail::vector_facade<CVisualTreePath::VisualTreePathUnit,det
   unsigned __int64 v17; // r12
   LPVOID v18; // r15
   __int64 v19; // rbx
-  char *v20; // rdi
+  detail::liberal_expansion_policy *v20; // rdi
   __int64 v21; // rdx
   void *v22; // rax
-  char *v23; // rdx
-  void *v24; // rcx
+  detail::liberal_expansion_policy *v23; // rdx
+  detail::liberal_expansion_policy *v24; // rcx
   __int128 v25; // [rsp+20h] [rbp-40h] BYREF
   __int64 v26; // [rsp+30h] [rbp-30h]
   __int128 v27; // [rsp+40h] [rbp-20h] BYREF
@@ -64,7 +64,7 @@ __int64 __fastcall detail::vector_facade<CVisualTreePath::VisualTreePathUnit,det
     v18 = operator new[](saturated_mul(v17, 0x10uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v27, (__int64)v18, v15);
     v19 = *((_QWORD *)a1 + 1);
-    v20 = *(char **)a1;
+    v20 = *(detail::liberal_expansion_policy **)a1;
     v21 = (v19 - *(_QWORD *)a1) >> 4;
     v25 = v27;
     v26 = v28;
@@ -72,10 +72,10 @@ __int64 __fastcall detail::vector_facade<CVisualTreePath::VisualTreePathUnit,det
                     &v25,
                     v21);
     std::_Uninitialized_copy_unchecked<CMegaRectBatchCommand * * *,CMegaRectBatchCommand * * *>(v20, v19, v22);
-    v23 = *(char **)a1;
+    v23 = *(detail::liberal_expansion_policy **)a1;
     v24 = 0LL;
     *(_QWORD *)a1 = v18;
-    if ( v23 != (char *)a1 + 24 )
+    if ( v23 != (detail::liberal_expansion_policy *)((char *)a1 + 24) )
     {
       v24 = v23;
     }
@@ -92,7 +92,7 @@ __int64 __fastcall detail::vector_facade<CVisualTreePath::VisualTreePathUnit,det
   v25 = v27;
   v26 = v28;
   stdext::checked_array_iterator<wil::com_ptr_t<CD2DBrush,wil::err_returncode_policy> *>::operator+=(&v25, a3);
-  v9 = (detail::liberal_expansion_policy *)(v8 - v4);
+  v9 = v8 - v4;
   v10 = v8 - v4;
   if ( a3 < v8 - v4 )
   {
@@ -111,9 +111,9 @@ __int64 __fastcall detail::vector_facade<CVisualTreePath::VisualTreePathUnit,det
     }
     while ( v3 != v14 );
     v4 = a2;
-    v9 = v29;
+    v9 = (unsigned __int64)v29;
   }
-  if ( (unsigned __int64)v9 <= a3 )
+  if ( v9 <= a3 )
   {
     v11 = 16 * v4;
   }

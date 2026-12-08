@@ -18,7 +18,7 @@ __int64 __fastcall AppSizeConstraintsCache_CreateInstance(const struct _GUID *a1
   _DWORD *v3; // rax
   volatile int *v4; // rdx
   _QWORD *v5; // rbx
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   volatile signed __int32 *v7; // rcx
   int v8; // ebx
   __int64 v10; // rdx

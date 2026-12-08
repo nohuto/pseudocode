@@ -38,7 +38,7 @@ __int64 __fastcall TabletModePositionerOperation::SwitchToCustomLayout(__int64 a
   int v18; // eax
   int v20[2]; // [rsp+30h] [rbp-49h] BYREF
   __int64 v21; // [rsp+38h] [rbp-41h] BYREF
-  __int64 v22; // [rsp+40h] [rbp-39h] BYREF
+  struct IUnknown v22; // [rsp+40h] [rbp-39h] BYREF
   __int64 v23; // [rsp+48h] [rbp-31h] BYREF
   int v24; // [rsp+50h] [rbp-29h]
   _BYTE v25[16]; // [rsp+60h] [rbp-19h] BYREF
@@ -85,7 +85,7 @@ __int64 __fastcall TabletModePositionerOperation::SwitchToCustomLayout(__int64 a
       if ( (a3 & 2) == 0 )
       {
         *(_QWORD *)v20 = 0LL;
-        v22 = 0LL;
+        v22.lpVtbl = 0LL;
         v12 = *(_QWORD *)(a1 - 112);
         v13 = *(int (__fastcall **)(__int64, _QWORD, __int64, GUID *, int *))(*(_QWORD *)v12 + 104LL);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v20);
@@ -109,7 +109,7 @@ __int64 __fastcall TabletModePositionerOperation::SwitchToCustomLayout(__int64 a
               (const char *)(unsigned int)v17);
           }
         }
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v22);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v22);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v20);
       }
     }

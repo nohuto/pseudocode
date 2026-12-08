@@ -33,7 +33,7 @@ __int64 __fastcall PiPnpRtlSetObjectProperty(
         unsigned int a3,
         void *a4,
         __int64 a5,
-        __int64 a6,
+        const DEVPROPKEY *a6,
         int a7,
         STRSAFE_PCNZWCH pszSrc,
         ULONG a9,
@@ -47,13 +47,13 @@ __int64 __fastcall PiPnpRtlSetObjectProperty(
   int v17; // ebx
   unsigned int v18; // esi
   __int64 v19; // rax
-  int v20; // eax
+  unsigned int v20; // eax
   unsigned int i; // edx
   __int64 v23; // r8
-  int v24; // ecx
+  unsigned int pid; // ecx
   __int64 v25; // rcx
   __int64 v26; // rdx
-  int v27; // eax
+  unsigned int v27; // eax
   __int64 v28; // rax
   __int64 v29; // rax
   __int64 v30; // rcx
@@ -112,12 +112,12 @@ __int64 __fastcall PiPnpRtlSetObjectProperty(
     for ( i = 0; i < 0x10; ++i )
     {
       v23 = *((_QWORD *)&PiPnpRtlDeviceReadOnlyProps + i);
-      if ( *(_DWORD *)(a6 + 16) == *(_DWORD *)(v23 + 16) )
+      if ( a6->pid == *(_DWORD *)(v23 + 16) )
       {
-        v30 = *(_QWORD *)a6 - *(_QWORD *)v23;
-        if ( *(_QWORD *)a6 == *(_QWORD *)v23 )
+        v30 = *(_QWORD *)&a6->fmtid.Data1 - *(_QWORD *)v23;
+        if ( *(_QWORD *)&a6->fmtid.Data1 == *(_QWORD *)v23 )
         {
-          v30 = *(_QWORD *)(a6 + 8) - *(_QWORD *)(v23 + 8);
+          v30 = *(_QWORD *)a6->fmtid.Data4 - *(_QWORD *)(v23 + 8);
         }
         if ( !v30 )
         {
@@ -125,29 +125,29 @@ __int64 __fastcall PiPnpRtlSetObjectProperty(
         }
       }
     }
-    v24 = *(_DWORD *)(a6 + 16);
-    if ( v24 == 12 )
+    pid = a6->pid;
+    if ( pid == 12 )
     {
       v26 = *(_QWORD *)&DEVPKEY_Device_ConfigFlags.fmtid.Data1;
       v25 = *(_QWORD *)DEVPKEY_Device_ConfigFlags.fmtid.Data4;
-      v40 = *(_QWORD *)a6 - *(_QWORD *)&DEVPKEY_Device_ConfigFlags.fmtid.Data1;
-      if ( *(_QWORD *)a6 == *(_QWORD *)&DEVPKEY_Device_ConfigFlags.fmtid.Data1 )
+      v40 = *(_QWORD *)&a6->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_ConfigFlags.fmtid.Data1;
+      if ( *(_QWORD *)&a6->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_ConfigFlags.fmtid.Data1 )
       {
-        v40 = *(_QWORD *)(a6 + 8) - *(_QWORD *)DEVPKEY_Device_ConfigFlags.fmtid.Data4;
+        v40 = *(_QWORD *)a6->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_ConfigFlags.fmtid.Data4;
       }
       if ( !v40 && (!pszSrc || a9 != 4) )
       {
         return (unsigned int)-1073741811;
       }
 LABEL_29:
-      v27 = *(_DWORD *)(a6 + 16);
+      v27 = a6->pid;
       switch ( v27 )
       {
-        case 10:
-          v36 = *(_QWORD *)a6 - *(_QWORD *)&DEVPKEY_Device_ClassGuid.fmtid.Data1;
-          if ( *(_QWORD *)a6 == *(_QWORD *)&DEVPKEY_Device_ClassGuid.fmtid.Data1 )
+        case 0xAu:
+          v36 = *(_QWORD *)&a6->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_ClassGuid.fmtid.Data1;
+          if ( *(_QWORD *)&a6->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_ClassGuid.fmtid.Data1 )
           {
-            v36 = *(_QWORD *)(a6 + 8) - *(_QWORD *)DEVPKEY_Device_ClassGuid.fmtid.Data4;
+            v36 = *(_QWORD *)a6->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_ClassGuid.fmtid.Data4;
           }
           if ( !v36 )
           {
@@ -157,11 +157,11 @@ LABEL_29:
             v47 = 1;
           }
           break;
-        case 12:
-          v41 = *(_QWORD *)a6 - v26;
-          if ( *(_QWORD *)a6 == v26 )
+        case 0xCu:
+          v41 = *(_QWORD *)&a6->fmtid.Data1 - v26;
+          if ( *(_QWORD *)&a6->fmtid.Data1 == v26 )
           {
-            v41 = *(_QWORD *)(a6 + 8) - v25;
+            v41 = *(_QWORD *)a6->fmtid.Data4 - v25;
           }
           if ( !v41 )
           {
@@ -181,11 +181,11 @@ LABEL_29:
             }
           }
           break;
-        case 5:
-          v28 = *(_QWORD *)a6 - DEVPKEY_Device_InstallError;
-          if ( *(_QWORD *)a6 == DEVPKEY_Device_InstallError )
+        case 5u:
+          v28 = *(_QWORD *)&a6->fmtid.Data1 - DEVPKEY_Device_InstallError;
+          if ( *(_QWORD *)&a6->fmtid.Data1 == DEVPKEY_Device_InstallError )
           {
-            v28 = *(_QWORD *)(a6 + 8) - 0x293B573F92A15394LL;
+            v28 = *(_QWORD *)a6->fmtid.Data4 - 0x293B573F92A15394LL;
           }
           if ( !v28 )
           {
@@ -224,26 +224,26 @@ LABEL_29:
       }
       goto LABEL_7;
     }
-    if ( v24 == 3 )
+    if ( pid == 3 )
     {
-      v29 = *(_QWORD *)a6 - *(_QWORD *)&DEVPKEY_Device_HardwareIds.fmtid.Data1;
-      if ( *(_QWORD *)a6 == *(_QWORD *)&DEVPKEY_Device_HardwareIds.fmtid.Data1 )
+      v29 = *(_QWORD *)&a6->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_HardwareIds.fmtid.Data1;
+      if ( *(_QWORD *)&a6->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_HardwareIds.fmtid.Data1 )
       {
-        v29 = *(_QWORD *)(a6 + 8) - *(_QWORD *)DEVPKEY_Device_HardwareIds.fmtid.Data4;
+        v29 = *(_QWORD *)a6->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_HardwareIds.fmtid.Data4;
       }
       if ( !v29 )
       {
         goto LABEL_128;
       }
     }
-    if ( v24 != 4 )
+    if ( pid != 4 )
     {
-      if ( v24 == 2 )
+      if ( pid == 2 )
       {
-        v39 = *(_QWORD *)a6 - DEVPKEY_Device_PanelId;
-        if ( *(_QWORD *)a6 == DEVPKEY_Device_PanelId )
+        v39 = *(_QWORD *)&a6->fmtid.Data1 - DEVPKEY_Device_PanelId;
+        if ( *(_QWORD *)&a6->fmtid.Data1 == DEVPKEY_Device_PanelId )
         {
-          v39 = *(_QWORD *)(a6 + 8) + 0x5292C1A216403965LL;
+          v39 = *(_QWORD *)a6->fmtid.Data4 + 0x5292C1A216403965LL;
         }
         if ( !v39 )
         {
@@ -282,10 +282,10 @@ LABEL_29:
       }
       goto LABEL_28;
     }
-    v34 = *(_QWORD *)a6 - *(_QWORD *)&DEVPKEY_Device_CompatibleIds.fmtid.Data1;
-    if ( *(_QWORD *)a6 == *(_QWORD *)&DEVPKEY_Device_CompatibleIds.fmtid.Data1 )
+    v34 = *(_QWORD *)&a6->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_CompatibleIds.fmtid.Data1;
+    if ( *(_QWORD *)&a6->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_CompatibleIds.fmtid.Data1 )
     {
-      v34 = *(_QWORD *)(a6 + 8) - *(_QWORD *)DEVPKEY_Device_CompatibleIds.fmtid.Data4;
+      v34 = *(_QWORD *)a6->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_CompatibleIds.fmtid.Data4;
     }
     if ( !v34 )
     {
@@ -309,12 +309,12 @@ LABEL_28:
     for ( j = 0; j < 5; ++j )
     {
       v32 = (__int64 *)PiPnpRtlContainerReadOnlyProps[j];
-      if ( *(_DWORD *)(a6 + 16) == *((_DWORD *)v32 + 4) )
+      if ( a6->pid == *((_DWORD *)v32 + 4) )
       {
-        v38 = *(_QWORD *)a6 - *v32;
-        if ( *(_QWORD *)a6 == *v32 )
+        v38 = *(_QWORD *)&a6->fmtid.Data1 - *v32;
+        if ( *(_QWORD *)&a6->fmtid.Data1 == *v32 )
         {
-          v38 = *(_QWORD *)(a6 + 8) - v32[1];
+          v38 = *(_QWORD *)a6->fmtid.Data4 - v32[1];
         }
         if ( !v38 )
         {
@@ -322,14 +322,14 @@ LABEL_28:
         }
       }
     }
-    if ( *(_DWORD *)(a6 + 16) != 105 )
+    if ( a6->pid != 105 )
     {
       goto LABEL_7;
     }
-    v33 = *(_QWORD *)a6 - *(_QWORD *)&DEVPKEY_DeviceContainer_ConfigFlags.fmtid.Data1;
-    if ( *(_QWORD *)a6 == *(_QWORD *)&DEVPKEY_DeviceContainer_ConfigFlags.fmtid.Data1 )
+    v33 = *(_QWORD *)&a6->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceContainer_ConfigFlags.fmtid.Data1;
+    if ( *(_QWORD *)&a6->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceContainer_ConfigFlags.fmtid.Data1 )
     {
-      v33 = *(_QWORD *)(a6 + 8) - *(_QWORD *)DEVPKEY_DeviceContainer_ConfigFlags.fmtid.Data4;
+      v33 = *(_QWORD *)a6->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceContainer_ConfigFlags.fmtid.Data4;
     }
     if ( v33 || a7 == 7 )
     {
@@ -337,12 +337,12 @@ LABEL_28:
     }
     return (unsigned int)-1073741811;
   }
-  if ( *(_DWORD *)(a6 + 16) == 256 )
+  if ( a6->pid == 256 )
   {
-    v14 = *(_QWORD *)a6 - *(_QWORD *)&DEVPKEY_Device_InstanceId.fmtid.Data1;
-    if ( *(_QWORD *)a6 == *(_QWORD *)&DEVPKEY_Device_InstanceId.fmtid.Data1 )
+    v14 = *(_QWORD *)&a6->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_InstanceId.fmtid.Data1;
+    if ( *(_QWORD *)&a6->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_InstanceId.fmtid.Data1 )
     {
-      v14 = *(_QWORD *)(a6 + 8) - *(_QWORD *)DEVPKEY_Device_InstanceId.fmtid.Data4;
+      v14 = *(_QWORD *)a6->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_InstanceId.fmtid.Data4;
     }
     if ( !v14 )
     {
@@ -351,17 +351,17 @@ LABEL_28:
   }
 LABEL_7:
   v15 = v55;
-  v16 = PnpSetObjectProperty(v55, a2, a3, (__int64)v54, v59, a6, a7, (__int64)pszSrc, a9, a10);
+  v16 = PnpSetObjectProperty(v55, a2, a3, (__int64)v54, v59, (__int64)a6, a7, (__int64)pszSrc, a9, a10);
   v17 = v16;
   v18 = a3 - 1;
   if ( v18 )
   {
-    if ( v18 == 2 && v16 >= 0 && *(_DWORD *)(a6 + 16) == 9 )
+    if ( v18 == 2 && v16 >= 0 && a6->pid == 9 )
     {
-      v19 = *(_QWORD *)a6 - *(_QWORD *)&DEVPKEY_Device_PhysicalDeviceLocation.fmtid.Data1;
-      if ( *(_QWORD *)a6 == *(_QWORD *)&DEVPKEY_Device_PhysicalDeviceLocation.fmtid.Data1 )
+      v19 = *(_QWORD *)&a6->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_PhysicalDeviceLocation.fmtid.Data1;
+      if ( *(_QWORD *)&a6->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_PhysicalDeviceLocation.fmtid.Data1 )
       {
-        v19 = *(_QWORD *)(a6 + 8) - *(_QWORD *)DEVPKEY_Device_PhysicalDeviceLocation.fmtid.Data4;
+        v19 = *(_QWORD *)a6->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_PhysicalDeviceLocation.fmtid.Data4;
       }
       if ( !v19 )
       {
@@ -370,13 +370,13 @@ LABEL_7:
     }
     goto LABEL_17;
   }
-  v20 = *(_DWORD *)(a6 + 16);
+  v20 = a6->pid;
   if ( v20 == 12 )
   {
-    v42 = *(_QWORD *)a6 - *(_QWORD *)&DEVPKEY_Device_ConfigFlags.fmtid.Data1;
-    if ( *(_QWORD *)a6 == *(_QWORD *)&DEVPKEY_Device_ConfigFlags.fmtid.Data1 )
+    v42 = *(_QWORD *)&a6->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_ConfigFlags.fmtid.Data1;
+    if ( *(_QWORD *)&a6->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_ConfigFlags.fmtid.Data1 )
     {
-      v42 = *(_QWORD *)(a6 + 8) - *(_QWORD *)DEVPKEY_Device_ConfigFlags.fmtid.Data4;
+      v42 = *(_QWORD *)a6->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_ConfigFlags.fmtid.Data4;
     }
     if ( !v42 && v46 && SeAuditingWithTokenForSubcategory(138, 0LL) )
     {
@@ -387,10 +387,10 @@ LABEL_7:
   }
   if ( v20 == 5 )
   {
-    v35 = *(_QWORD *)a6 - DEVPKEY_Device_InstallError;
-    if ( *(_QWORD *)a6 == DEVPKEY_Device_InstallError )
+    v35 = *(_QWORD *)&a6->fmtid.Data1 - DEVPKEY_Device_InstallError;
+    if ( *(_QWORD *)&a6->fmtid.Data1 == DEVPKEY_Device_InstallError )
     {
-      v35 = *(_QWORD *)(a6 + 8) - 0x293B573F92A15394LL;
+      v35 = *(_QWORD *)a6->fmtid.Data4 - 0x293B573F92A15394LL;
     }
     if ( !v35 && v46 && SeAuditingWithTokenForSubcategory(138, 0LL) )
     {

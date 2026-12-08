@@ -18,16 +18,16 @@ __int64 __fastcall CAccentAcrylicBlurBehind::GetLuminosityOpacityReference(__int
   unsigned int v4; // ebx
   int ActivationFactory; // eax
   int v6; // eax
-  __int64 v7; // rbx
-  __int64 (__fastcall *v8)(__int64, __int64, _QWORD); // rdi
+  PVOID Ptr; // rbx
+  __int64 (__fastcall *v8)(PVOID, __int64, RTL_SRWLOCK *); // rdi
   __int64 v9; // rdx
   int v10; // eax
   int v11; // eax
-  __int64 v12; // rax
-  __int64 (__fastcall ***v14)(_QWORD, GUID *, __int64 *); // [rsp+20h] [rbp-60h] BYREF
-  __int64 v15; // [rsp+28h] [rbp-58h] BYREF
-  __int64 v16; // [rsp+30h] [rbp-50h] BYREF
-  __int64 (__fastcall ***v17)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-48h] BYREF
+  PVOID v12; // rax
+  RTL_SRWLOCK v14; // [rsp+20h] [rbp-60h] BYREF
+  RTL_SRWLOCK v15; // [rsp+28h] [rbp-58h] BYREF
+  RTL_SRWLOCK v16; // [rsp+30h] [rbp-50h] BYREF
+  RTL_SRWLOCK v17; // [rsp+38h] [rbp-48h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+40h] [rbp-40h] BYREF
   __int64 v19; // [rsp+58h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
@@ -35,8 +35,8 @@ __int64 __fastcall CAccentAcrylicBlurBehind::GetLuminosityOpacityReference(__int
   if ( a3 )
   {
     *a3 = 0LL;
-    v17 = 0LL;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
+    v17.Ptr = 0LL;
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
     v19 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
       &hstringHeader,
@@ -47,29 +47,29 @@ __int64 __fastcall CAccentAcrylicBlurBehind::GetLuminosityOpacityReference(__int
     v4 = ActivationFactory;
     if ( ActivationFactory >= 0 )
     {
-      v15 = 0LL;
-      v6 = Microsoft::WRL::ComPtr<IInspectable>::As<Windows::Foundation::IPropertyValueStatics>(&v17, &v15);
+      v15.Ptr = 0LL;
+      v6 = Microsoft::WRL::ComPtr<IInspectable>::As<Windows::Foundation::IPropertyValueStatics>(&v17, (__int64 *)&v15);
       v4 = v6;
       if ( v6 >= 0 )
       {
-        v14 = 0LL;
-        v7 = v15;
-        v8 = *(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v15 + 120LL);
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
-        v10 = v8(v7, v9, &v14);
+        v14.Ptr = 0LL;
+        Ptr = v15.Ptr;
+        v8 = *(__int64 (__fastcall **)(PVOID, __int64, RTL_SRWLOCK *))(*(_QWORD *)v15.Ptr + 120LL);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
+        v10 = v8(Ptr, v9, &v14);
         v4 = v10;
         if ( v10 >= 0 )
         {
-          v16 = 0LL;
-          v11 = Microsoft::WRL::ComPtr<IInspectable>::As<Windows::Foundation::IReference<double>>(&v14, &v16);
+          v16.Ptr = 0LL;
+          v11 = Microsoft::WRL::ComPtr<IInspectable>::As<Windows::Foundation::IReference<double>>(&v14, (__int64 *)&v16);
           v4 = v11;
           if ( v11 >= 0 )
           {
-            v12 = v16;
-            v16 = 0LL;
-            *a3 = v12;
+            v12 = v16.Ptr;
+            v16.Ptr = 0LL;
+            *a3 = (__int64)v12;
             Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
-            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
             Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
             v4 = 0;
             goto LABEL_14;
@@ -89,7 +89,7 @@ __int64 __fastcall CAccentAcrylicBlurBehind::GetLuminosityOpacityReference(__int
             (__int64)"clientcore\\windows\\dwm\\udwm\\accent.cpp",
             (const char *)(unsigned int)v10);
         }
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
       }
       else
       {
@@ -110,7 +110,7 @@ __int64 __fastcall CAccentAcrylicBlurBehind::GetLuminosityOpacityReference(__int
         (const char *)(unsigned int)ActivationFactory);
     }
 LABEL_14:
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
     return v4;
   }
   v4 = -2147024809;

@@ -18,6 +18,6 @@ BOOLEAN __stdcall IoFastQueryNetworkAttributes(
            DesiredAccess,
            KeGetCurrentThread()->PreviousMode,
            OpenOptions,
-           (__int64)IoStatus,
+           IoStatus,
            (__int64)Buffer);
 }

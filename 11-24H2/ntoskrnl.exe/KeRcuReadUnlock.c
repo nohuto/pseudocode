@@ -25,28 +25,27 @@ void KeRcuReadUnlock(void)
   struct _KPRCB *CurrentPrcb; // rbx
   int v1; // esi
   unsigned __int64 DispatchPin; // rdi
-  __int64 v3; // rdx
-  bool v4; // r8
+  bool v3; // r8
   unsigned int NestingLevel; // eax
-  unsigned int v6; // eax
-  struct _KPRCB *v7; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v9; // eax
-  unsigned __int32 v10; // ett
-  signed __int32 v11[10]; // [rsp+0h] [rbp-28h] BYREF
+  unsigned int v5; // eax
+  struct _KPRCB *v6; // rcx
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v8; // eax
+  signed __int32 v9; // ett
+  signed __int32 v10[10]; // [rsp+0h] [rbp-28h] BYREF
 
   CurrentPrcb = KeGetCurrentPrcb();
   v1 = 0;
   DispatchPin = CurrentPrcb->RcuData.DispatchPin;
-  v4 = KeDisableInterrupts();
+  v3 = KeDisableInterrupts();
   NestingLevel = CurrentPrcb->RcuData.NestingLevel;
   if ( !NestingLevel )
   {
     __fastfail(0xEu);
   }
-  v6 = NestingLevel - 1;
-  CurrentPrcb->RcuData.NestingLevel = v6;
-  if ( !v6 )
+  v5 = NestingLevel - 1;
+  CurrentPrcb->RcuData.NestingLevel = v5;
+  if ( !v5 )
   {
     if ( CurrentPrcb->RcuData.IdleState < 0 )
     {
@@ -54,31 +53,29 @@ void KeRcuReadUnlock(void)
       if ( CurrentPrcb->RcuData.GracePeriodNeeded )
       {
         CurrentPrcb->RcuData.GracePeriodNeeded = 0;
-        _InterlockedOr(v11, 0);
+        _InterlockedOr(v10, 0);
         CurrentPrcb->RcuData.GraceSequenceQuiescent = qword_140F21E08;
       }
     }
     v1 = 1;
   }
-  if ( v4 )
+  if ( v3 )
   {
-    v7 = KeGetCurrentPrcb();
-    SchedulerAssist = (unsigned __int32 *)v7->SchedulerAssist;
+    v6 = KeGetCurrentPrcb();
+    SchedulerAssist = (signed __int32 *)v6->SchedulerAssist;
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
-      v9 = *SchedulerAssist;
+      v8 = *SchedulerAssist;
       do
       {
-        v3 = v9;
-        LODWORD(v3) = v9 & 0xFFDFFFFF;
-        v10 = v9;
-        v9 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v9 & 0xFFDFFFFF, v9);
+        v9 = v8;
+        v8 = _InterlockedCompareExchange(SchedulerAssist, v8 & 0xFFDFFFFF, v8);
       }
-      while ( v10 != v9 );
-      if ( (v9 & 0x200000) != 0 )
+      while ( v9 != v8 );
+      if ( (v8 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v7, v3, SchedulerAssist);
+        KiRemoveSystemWorkPriorityKick((__int64)v6);
       }
     }
     _enable();
@@ -87,14 +84,13 @@ void KeRcuReadUnlock(void)
   {
     if ( CurrentPrcb->RcuData.ExpediteReporting )
     {
-      KiRcuCheckQuiescent((__int64)KeGetCurrentPrcb());
+      KiRcuCheckQuiescent(KeGetCurrentPrcb());
     }
     if ( (unsigned __int8)DispatchPin < 2u )
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v3) = DispatchPin;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), DispatchPin);
       }
       __writecr8(DispatchPin);
     }

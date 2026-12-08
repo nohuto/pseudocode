@@ -6,24 +6,24 @@
  *     <none>
  */
 
-bool __fastcall KiIsNextScheduledScbThread(__int64 a1, unsigned int a2, int a3)
+bool __fastcall KiIsNextScheduledScbThread(struct _KPRCB *a1, unsigned int a2, int a3)
 {
-  __int64 v3; // r9
-  __int64 v4; // rax
+  _RTL_BALANCED_NODE *Min; // r9
+  unsigned __int64 v4; // rax
   int v6; // ecx
 
-  v3 = *(_QWORD *)(a1 + 33976);
-  if ( (v3 & 1) != 0 )
+  Min = a1->ScbQueue.Min;
+  if ( ((unsigned __int8)Min & 1) != 0 )
   {
-    if ( v3 == 1 )
+    if ( Min == (_RTL_BALANCED_NODE *)1 )
     {
       return 1;
     }
-    v4 = v3 ^ ((a1 + 33968) | 1);
+    v4 = (unsigned __int64)Min ^ ((unsigned __int64)&a1->ScbQueue | 1);
   }
   else
   {
-    v4 = *(_QWORD *)(a1 + 33976);
+    v4 = (unsigned __int64)a1->ScbQueue.Min;
   }
   if ( !v4 )
   {

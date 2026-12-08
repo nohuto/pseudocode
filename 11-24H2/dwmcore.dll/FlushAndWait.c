@@ -13,10 +13,10 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall FlushAndWait(__int64 *a1)
+__int64 __fastcall FlushAndWait(struct ID3D12CommandQueue *a1)
 {
-  __int64 v1; // rax
-  __int64 (__fastcall *v3)(__int64 *, GUID *, __int64 *); // rbx
+  struct ID3D12CommandQueueVtbl *lpVtbl; // rax
+  HRESULT (__stdcall *GetDevice)(ID3D12CommandQueue *, const IID *const, void **); // rbx
   int v4; // eax
   unsigned int LastError; // ebx
   __int64 v6; // rbx
@@ -33,11 +33,14 @@ __int64 __fastcall FlushAndWait(__int64 *a1)
   wil::details *v18; // [rsp+58h] [rbp+28h] BYREF
   __int64 v19; // [rsp+60h] [rbp+30h] BYREF
 
-  v1 = *a1;
+  lpVtbl = a1->lpVtbl;
   v19 = 0LL;
-  v3 = *(__int64 (__fastcall **)(__int64 *, GUID *, __int64 *))(v1 + 56);
+  GetDevice = lpVtbl->GetDevice;
   wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset(&v19);
-  v4 = v3(a1, &GUID_189819f1_1db6_4b57_be54_1821339b85f7, &v19);
+  v4 = ((__int64 (__fastcall *)(struct ID3D12CommandQueue *, GUID *, __int64 *))GetDevice)(
+         a1,
+         &GUID_189819f1_1db6_4b57_be54_1821339b85f7,
+         &v19);
   LastError = v4;
   if ( v4 >= 0 )
   {
@@ -60,7 +63,7 @@ LABEL_6:
       wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v17);
       goto LABEL_18;
     }
-    v8 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64))(*a1 + 112))(a1, v17, 1LL);
+    v8 = ((__int64 (__fastcall *)(struct ID3D12CommandQueue *, __int64, __int64))a1->lpVtbl->Signal)(a1, v17, 1LL);
     LastError = v8;
     if ( v8 < 0 )
     {

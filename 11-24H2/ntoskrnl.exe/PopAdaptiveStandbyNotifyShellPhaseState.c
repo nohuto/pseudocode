@@ -50,13 +50,13 @@ void __fastcall PopAdaptiveStandbyNotifyShellPhaseState(char a1)
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopAdaptiveStandbyLock);
     if ( a1 )
     {
-      PopAdaptiveStandbySessionStart((__int64)&PopAdaptiveStandbyContext, 0);
+      PopAdaptiveStandbySessionStart((__int64)PopAdaptiveStandbyContext, 0);
     }
     else
     {
-      PopAdaptiveStandbySessionStop((__int64)&PopAdaptiveStandbyContext, 1);
+      PopAdaptiveStandbySessionStop((__int64)PopAdaptiveStandbyContext, 1);
     }
-    PopReleaseRwLock(&PopAdaptiveStandbyLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopAdaptiveStandbyLock);
     if ( (unsigned int)dword_140E082E8 > 5 )
     {
       tlgWriteTransfer_EtwWriteTransfer(

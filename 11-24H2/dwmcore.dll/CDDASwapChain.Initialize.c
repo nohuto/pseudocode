@@ -13,17 +13,17 @@
 __int64 __fastcall CDDASwapChain::Initialize(CDDASwapChain *this, struct CD3DDevice *a2)
 {
   __int64 v2; // rdi
-  __int64 (__fastcall *v5)(__int64, _QWORD, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v5)(__int64, _QWORD, GUID *, struct ID3D11Texture2D **); // rbx
   int DeviceTextureTarget; // eax
   unsigned int v7; // ebx
   __int64 v8; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v11; // [rsp+50h] [rbp+8h] BYREF
+  struct ID3D11Texture2D *v11; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *((_QWORD *)this + 7);
   v11 = 0LL;
-  v5 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v2 + 72LL);
-  wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset(&v11);
+  v5 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, struct ID3D11Texture2D **))(*(_QWORD *)v2 + 72LL);
+  wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)&v11);
   DeviceTextureTarget = v5(v2, 0LL, &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c, &v11);
   v7 = DeviceTextureTarget;
   if ( DeviceTextureTarget >= 0 )
@@ -59,6 +59,6 @@ __int64 __fastcall CDDASwapChain::Initialize(CDDASwapChain *this, struct CD3DDev
     (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\hw\\global\\ddaswapchain.cpp",
     (const char *)(unsigned int)DeviceTextureTarget);
 LABEL_7:
-  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v11);
+  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v11);
   return v7;
 }

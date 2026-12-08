@@ -46,7 +46,7 @@ __int64 __fastcall CVirtualDesktopForegroundPolicy::GetNewForegroundViewForDeskt
   struct IApplicationView *v29; // [rsp+38h] [rbp-48h] BYREF
   struct IApplicationView *v30; // [rsp+40h] [rbp-40h] BYREF
   __int64 v31; // [rsp+48h] [rbp-38h] BYREF
-  CWin32ApplicationView *v32; // [rsp+50h] [rbp-30h] BYREF
+  struct IUnknown v32; // [rsp+50h] [rbp-30h] BYREF
   _QWORD v33[5]; // [rsp+58h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+38h]
   unsigned int v35; // [rsp+C0h] [rbp+40h] BYREF
@@ -167,15 +167,15 @@ LABEL_17:
   }
   do
   {
-    v32 = 0LL;
+    v32.lpVtbl = 0LL;
     v20 = v38;
     v21 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v38 + 32LL);
-    v22 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v32);
+    v22 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v32);
     v23 = v21(v20, v19, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v22);
     v24 = retaddr;
     if ( v23 >= 0 )
     {
-      v23 = lambda_3d7494e9d27b7fd2e8e892ddeaab5a34_::operator()((__int64)v33, v32);
+      v23 = lambda_3d7494e9d27b7fd2e8e892ddeaab5a34_::operator()((__int64)v33, (CWin32ApplicationView *)v32.lpVtbl);
       v24 = retaddr;
       if ( v23 >= 0 )
       {

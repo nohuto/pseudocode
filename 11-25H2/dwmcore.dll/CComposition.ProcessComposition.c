@@ -202,7 +202,7 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_VBLANK_LOOP_Start,
       a3,
       1u,
@@ -264,7 +264,7 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 4) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_WFVB_Start,
       v7,
       1u,
@@ -316,7 +316,7 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
     v100 = &v90;
     v102 = &v91;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_WFVB_Stop,
       v15.QuadPart,
       3u,
@@ -350,7 +350,7 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_SCHEDULE_PROCESS_FRAME_Start,
         v21,
         1u,
@@ -418,7 +418,7 @@ LABEL_34:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_SCHEDULE_RENDER_Start,
         v27,
         1u,
@@ -538,7 +538,7 @@ LABEL_34:
       v105 = &v89;
       v106 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_SCHEDULE_RENDER_Stop,
         v42,
         2u,
@@ -755,7 +755,7 @@ LABEL_175:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_VBLANK_LOOP_Stop,
       v47,
       1u,

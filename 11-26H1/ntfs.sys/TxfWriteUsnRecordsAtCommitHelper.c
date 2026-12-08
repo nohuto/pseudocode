@@ -33,8 +33,8 @@ __int64 __fastcall TxfWriteUsnRecordsAtCommitHelper(
         unsigned __int16 a4,
         _DWORD *a5)
 {
-  unsigned __int16 v5; // bx
-  __int64 v6; // r13
+  __int64 v5; // rbx
+  _QWORD *v6; // r13
   int v8; // esi
   __int64 v9; // r15
   __int64 v10; // rbx
@@ -57,8 +57,8 @@ __int64 __fastcall TxfWriteUsnRecordsAtCommitHelper(
 
   v28 = a4;
   v27 = a3;
-  v5 = a4;
-  v6 = (__int64)a3;
+  LOWORD(v5) = a4;
+  v6 = a3;
   v8 = 0;
   *(_QWORD *)v19 = 0LL;
   v9 = *(_QWORD *)(a1 + 104);
@@ -69,7 +69,7 @@ __int64 __fastcall TxfWriteUsnRecordsAtCommitHelper(
   v17 = 1;
   while ( 1 )
   {
-    if ( v5 < 0x48u )
+    if ( (unsigned __int16)v5 < 0x48u )
     {
 LABEL_38:
       if ( v8 == -1073741738 )
@@ -78,8 +78,8 @@ LABEL_38:
       }
       return (unsigned int)v8;
     }
-    v23 = v5;
-    if ( (unsigned __int64)*(unsigned int *)(v6 + 8) + 8 > v5 )
+    v23 = (unsigned __int16)v5;
+    if ( (unsigned __int64)*((unsigned int *)v6 + 2) + 8 > (unsigned __int16)v5 )
     {
       break;
     }
@@ -100,13 +100,13 @@ LABEL_23:
       goto LABEL_30;
     }
     *(_DWORD *)(a1 + 4) |= 0x10000u;
-    v8 = NtfsTryOpenFcb(a1, v9, 0, (__int64 *)v19, *(_QWORD *)(v6 + 16));
+    v8 = NtfsTryOpenFcb(a1, v9, 0, (__int64 *)v19, v6[2]);
     v21 = v8;
     *(_DWORD *)(a1 + 4) &= ~0x10000u;
     v17 = 0;
     if ( v8 >= 0 && (*(_DWORD *)(*(_QWORD *)v19 + 4LL) & 0x40000) != 0 )
     {
-      NtfsPurgeKernelEaWhenUsnIsDisabled(a1, *(__int64 *)v19, *(_DWORD *)(v6 + 48));
+      NtfsPurgeKernelEaWhenUsnIsDisabled(a1, *(__int64 *)v19, *((_DWORD *)v6 + 12));
       if ( (*(_DWORD *)(v9 + 4) & 0x80000) == 0 )
       {
         NtfsCheckpointCurrentTransaction(a1);
@@ -132,8 +132,8 @@ LABEL_23:
       {
         v10 = *(_QWORD *)(v9 + 40);
         NtfsAcquireExclusiveScbEx((_QWORD *)a1, v10, 0);
-        *(_DWORD *)(v6 + 48) |= 0x400000u;
-        NtfsWriteFcbUsnRecordToJournal((_QWORD *)a1, *(__int64 *)v19, (int *)(v6 + 8), v10, 0LL, 0LL);
+        *((_DWORD *)v6 + 12) |= 0x400000u;
+        NtfsWriteFcbUsnRecordToJournal((_QWORD *)a1, *(__int64 *)v19, (int *)v6 + 2, v10, 0LL, 0LL);
         if ( a2 == (const CLFS_LSN *)-384LL || (v13 = 1, (*(_DWORD *)(*(_QWORD *)v19 + 4LL) & 0x100000) != 0) )
         {
           v13 = 0;
@@ -154,13 +154,13 @@ LABEL_23:
           0LL);
         NtfsCheckpointCurrentTransaction(a1);
         ExAcquireFastMutex((PFAST_MUTEX)(*(_QWORD *)(*(_QWORD *)v19 + 104LL) + 8LL));
-        *(_QWORD *)(*(_QWORD *)v19 + 288LL) = *(_QWORD *)(v6 + 32);
+        *(_QWORD *)(*(_QWORD *)v19 + 288LL) = v6[4];
         ExReleaseFastMutex((PFAST_MUTEX)(*(_QWORD *)(*(_QWORD *)v19 + 104LL) + 8LL));
         if ( ExIsResourceAcquiredExclusiveLite((PERESOURCE)(*(_QWORD *)(*(_QWORD *)(v10 + 184) + 104LL) + 64LL)) )
         {
           NtfsReleaseFcbEx(a1, *(_QWORD *)(v10 + 184), 0);
         }
-        if ( v23 == *(unsigned int *)(v6 + 8) + 8LL )
+        if ( v23 == *((unsigned int *)v6 + 2) + 8LL )
         {
           NtOfsPostNewLength(a1, v10, 0LL);
         }
@@ -193,10 +193,10 @@ LABEL_30:
       NtfsReleaseVcb(a1, v9);
       HIBYTE(v18) = 0;
     }
-    v5 = -8 - *(_WORD *)(v6 + 8) + v28;
-    v28 = v5;
-    v6 = (__int64)v27 + *(unsigned int *)(v6 + 8) + 8;
-    v27 = (_QWORD *)v6;
+    v5 = (unsigned __int16)(-8 - *((_WORD *)v6 + 4) + v28);
+    v28 += -8 - *((_WORD *)v6 + 4);
+    v6 = (_QWORD *)((char *)v27 + *((unsigned int *)v6 + 2) + 8);
+    v27 = v6;
     ++*a5;
     NtfsCleanupIrpContext(a1, 0);
     *(_QWORD *)v19 = 0LL;

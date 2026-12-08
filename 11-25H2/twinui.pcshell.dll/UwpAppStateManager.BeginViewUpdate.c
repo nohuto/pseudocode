@@ -23,7 +23,7 @@ __int64 __fastcall UwpAppStateManager::BeginViewUpdate(UwpAppStateManager *this,
   v7 = ++*((_QWORD *)this + 9);
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v6,
-    (__int64)a2);
+    (struct IInspectable *)a2);
   std::map<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>,unsigned __int64>::_Insert_or_assign<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>,unsigned __int64 const &>(
     (__int64 *)this + 10,
     (__int64)v5,

@@ -71,6 +71,6 @@ void KeFlushQueuedDpcs(void)
         break;
       }
     }
-    KeGenericProcessorCallback((__int64 *)&v6, (__int64)KiFlushQueuedDpcsWorker, 0LL, 2);
+    KeGenericProcessorCallback(&v6, (__int64)KiFlushQueuedDpcsWorker, 0LL, 2);
   }
 }

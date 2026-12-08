@@ -239,7 +239,7 @@ LABEL_53:
                   (tip2::details *)"TypeToSearchTransitionReason::search_uncloak_failed",
                   v13);
           tip2::tip_test<tip2::details::merged_data<tip2::_tip_tip_test_dynamic_attributes,tip2::test_data_dynamic>>::complete_and_fail(
-            (__int64 *)&hstringHeader,
+            &hstringHeader,
             3,
             (__int64)v14);
         }
@@ -256,7 +256,7 @@ LABEL_53:
             (const char *)(unsigned int)v15);
           v17 = tip2::details::reason_string((tip2::details *)"TypeToSearchTransitionReason::start_hide_failed", v16);
           tip2::tip_test<tip2::details::merged_data<tip2::_tip_tip_test_dynamic_attributes,tip2::test_data_dynamic>>::complete_and_fail(
-            (__int64 *)&hstringHeader,
+            &hstringHeader,
             4,
             (__int64)v17);
           wil::details::in1diag3::Return_Hr(

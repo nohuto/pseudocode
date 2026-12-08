@@ -25,7 +25,7 @@ __int64 __fastcall KeSetIntervalProfile(int a1, int a2)
   v7 = 0LL;
   v8 = 0;
   v6 = 0LL;
-  if ( (WORD2(PerfGlobalGroupMask) & 0x402) != 0 )
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x402) != 0 )
   {
     result = KeQueryIntervalProfile(a2);
     v3 = result;
@@ -37,9 +37,9 @@ __int64 __fastcall KeSetIntervalProfile(int a1, int a2)
   else
   {
     v6 = __PAIR64__(a1, a2);
-    result = KeGenericProcessorCallback((__int64 *)&KeActiveProcessors, (__int64)KiSetIntervalWorker, (__int64)&v6, 1);
+    result = KeGenericProcessorCallback(&KeActiveProcessors, (__int64)KiSetIntervalWorker, (__int64)&v6, 1);
   }
-  if ( (WORD2(PerfGlobalGroupMask) & 0x402) != 0 )
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x402) != 0 )
   {
     result = KeQueryIntervalProfile(a2);
     if ( (_DWORD)result != v3 )
@@ -48,7 +48,7 @@ __int64 __fastcall KeSetIntervalProfile(int a1, int a2)
       v9[0] = &v7;
       v8 = v3;
       v9[1] = 12LL;
-      return EtwTraceKernelEvent((unsigned int)v9, 1, 536871938, 3912, 5249282);
+      EtwTraceKernelEvent((__int64)v9, 1u, 0x20000402u, 3912, 0x501902u);
     }
   }
   return result;

@@ -6,7 +6,7 @@
  *     main
  */
 
-NTSTATUS __fastcall NtProcessStartup_AfterSecurityCookieInitialized(__int64 a1)
+NTSTATUS __fastcall NtProcessStartup_AfterSecurityCookieInitialized(PDRIVER_OBJECT a1)
 {
   _RTL_USER_PROCESS_PARAMETERS *v2; // rcx
   PRTL_USER_PROCESS_PARAMETERS v3; // rax
@@ -41,7 +41,7 @@ NTSTATUS __fastcall NtProcessStartup_AfterSecurityCookieInitialized(__int64 a1)
   unsigned int DebugFlags; // [rsp+A0h] [rbp+18h]
   char *envp; // [rsp+A8h] [rbp+20h] BYREF
 
-  v2 = *(_RTL_USER_PROCESS_PARAMETERS **)(a1 + 32);
+  v2 = *(_RTL_USER_PROCESS_PARAMETERS **)&a1->DriverSize;
   envp = 0LL;
   DestinationString = 0LL;
   v3 = RtlNormalizeProcessParams(v2);
@@ -142,7 +142,7 @@ LABEL_17:
   }
   v18 = v17;
   v19 = 8 * v17 + v6;
-  Heap = (char **)RtlAllocateHeap(*(PVOID *)(a1 + 48), 0, v19);
+  Heap = (char **)RtlAllocateHeap(a1->DriverExtension, 0, v19);
   v21 = Heap;
   if ( Heap )
   {

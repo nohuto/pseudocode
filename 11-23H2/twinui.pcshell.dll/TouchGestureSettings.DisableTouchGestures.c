@@ -28,7 +28,7 @@ void __fastcall TouchGestureSettings::DisableTouchGestures(TouchGestureSettings 
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0xAF,
-        (unsigned int)"pcshell\\twinui\\touchgestures\\lib\\touchgesturesettings.cpp",
+        (__int64)"pcshell\\twinui\\touchgestures\\lib\\touchgesturesettings.cpp",
         v3);
     }
   }

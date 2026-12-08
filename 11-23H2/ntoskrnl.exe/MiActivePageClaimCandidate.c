@@ -418,7 +418,7 @@ __int64 __fastcall MiActivePageClaimCandidate(__int64 a1, __int64 a2, char a3, i
                         SchedulerAssist[5] &= v35;
                         if ( v36 )
                         {
-                          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                         }
                       }
                     }
@@ -514,7 +514,7 @@ __int64 __fastcall MiActivePageClaimCandidate(__int64 a1, __int64 a2, char a3, i
       }
       else
       {
-        if ( (*(_QWORD *)(a2 + 24) & 0x4000000000000000LL) == 0 && v13 != qword_140C65AE8 && v13 != qword_140C65AF0 )
+        if ( (*(_QWORD *)(a2 + 24) & 0x4000000000000000LL) == 0 && v13 != qword_140C65AE8[0] && v13 != qword_140C65AF0 )
         {
           if ( v7 && (v14 & 0x20000000000000LL) != 0 )
           {

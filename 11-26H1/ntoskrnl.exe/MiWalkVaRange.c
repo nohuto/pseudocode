@@ -54,7 +54,7 @@ __int64 __fastcall MiWalkVaRange(__int64 a1, __int64 a2, __int64 a3, int a4, __i
   int v23; // eax
   unsigned __int64 v24; // rbx
   unsigned __int64 v25; // rax
-  __int64 v26; // r15
+  _KPROCESS *v26; // r15
   unsigned __int64 v27; // rcx
   unsigned __int64 v28; // rdx
   __int64 v29; // rax
@@ -84,7 +84,7 @@ __int64 __fastcall MiWalkVaRange(__int64 a1, __int64 a2, __int64 a3, int a4, __i
   __int64 *v54; // [rsp+50h] [rbp-88h]
   struct _LIST_ENTRY **p_Blink; // [rsp+58h] [rbp-80h]
   __int64 v56; // [rsp+60h] [rbp-78h]
-  __int64 v57; // [rsp+68h] [rbp-70h] BYREF
+  _KSCHEDULING_GROUP_POLICY v57; // [rsp+68h] [rbp-70h] BYREF
   unsigned __int64 v58; // [rsp+70h] [rbp-68h]
   __int64 v59; // [rsp+78h] [rbp-60h] BYREF
   _KPROCESS *Process; // [rsp+80h] [rbp-58h]
@@ -110,7 +110,7 @@ __int64 __fastcall MiWalkVaRange(__int64 a1, __int64 a2, __int64 a3, int a4, __i
   v65 = v10;
   Process = KeGetCurrentThread()->ApcState.Process;
   p_Blink = &Process[2].ReadyListHead.Blink;
-  v11 = MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+  v11 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
   v50 = v11;
   v12 = 0LL;
   v56 = 0LL;
@@ -127,7 +127,7 @@ __int64 __fastcall MiWalkVaRange(__int64 a1, __int64 a2, __int64 a3, int a4, __i
       {
         goto LABEL_86;
       }
-      if ( !MiGetProtoPteAddress(a3, (unsigned __int64)((__int64)((v9 << 25) - v12) >> 16) >> 12, 8, &v57) )
+      if ( !MiGetProtoPteAddress(a3, (unsigned __int64)((__int64)((v9 << 25) - v12) >> 16) >> 12, 8, (__int64 *)&v57) )
       {
         v14 = v53;
 LABEL_86:
@@ -189,7 +189,11 @@ LABEL_6:
       }
       if ( (*(_DWORD *)(a3 + 48) & 0x80000) == 0 && *(_QWORD *)(a3 + 88) )
       {
-        ProtoPteAddress = MiGetProtoPteAddress(a3, (unsigned __int64)((__int64)((v9 << 25) - v56) >> 16) >> 12, 8, &v57);
+        ProtoPteAddress = MiGetProtoPteAddress(
+                            a3,
+                            (unsigned __int64)((__int64)((v9 << 25) - v56) >> 16) >> 12,
+                            8,
+                            (__int64 *)&v57);
         if ( ProtoPteAddress )
         {
           goto LABEL_51;
@@ -204,12 +208,12 @@ LABEL_11:
       {
         if ( v5 == 18 )
         {
-          LODWORD(v57) = 0;
+          v57.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)&v57);
+              KeYieldProcessorEx(&v57);
             }
             while ( *(__int64 *)(v7 + 24) < 0 );
           }
@@ -383,16 +387,16 @@ LABEL_40:
           MiReleaseProcessorFlushList();
           v54 = 0LL;
         }
-        v26 = (__int64)p_Blink;
+        v26 = (_KPROCESS *)p_Blink;
         if ( v58 )
         {
           MiUnlockPageTableInternal((__int64)p_Blink, v58);
           v58 = 0LL;
         }
-        MiUnlockWorkingSetShared(v26, v50);
+        MiUnlockWorkingSetShared((__int64)v26, v50);
         if ( v17 < 0 )
         {
-          MiCopyOnWriteCheckConditions(v26, v17, v59);
+          MiCopyOnWriteCheckConditions((__int64)v26, v17, v59);
         }
         goto LABEL_47;
       }
@@ -491,7 +495,7 @@ LABEL_34:
                                 a3,
                                 (unsigned __int64)((__int64)((v9 << 25) - v56) >> 16) >> 12,
                                 8,
-                                &v57),
+                                (__int64 *)&v57),
             LOBYTE(v47) = MiIsPrototypePteVadLookup(v18),
             !v47)
         && ProtoPteAddress != MiGetPrototypePteDirect(v18) )
@@ -538,10 +542,10 @@ LABEL_51:
       MiUnlockPageTableInternal((__int64)p_Blink, v58);
       v58 = 0LL;
     }
-    MiUnlockWorkingSetShared(p_Blink, v50);
+    MiUnlockWorkingSetShared((__int64)p_Blink, v50);
     MmAccessFault(2uLL, ProtoPteAddress, 0, 0LL);
     v5 = v51[0];
-    v26 = (__int64)p_Blink;
+    v26 = (_KPROCESS *)p_Blink;
     v64 = v51[0];
 LABEL_47:
     MiLockWorkingSetShared(v26);
@@ -549,6 +553,6 @@ LABEL_47:
     v12 = v56;
     v10 = v65;
   }
-  MiUnlockWorkingSetShared(p_Blink, v11);
+  MiUnlockWorkingSetShared((__int64)p_Blink, v11);
   return (unsigned int)ProtoLeafValid;
 }

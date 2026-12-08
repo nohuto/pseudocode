@@ -42,7 +42,7 @@ __int64 __fastcall MiTradePage(__int64 a1, ULONG_PTR a2, _DWORD *a3)
   ULONG_PTR v6; // rbx
   unsigned int v8; // edi
   __int64 v9; // r12
-  __int64 v10; // rsi
+  ULONG_PTR v10; // rsi
   __int64 v11; // rcx
   unsigned __int8 v12; // r15
   unsigned int v13; // r10d
@@ -74,7 +74,7 @@ __int64 __fastcall MiTradePage(__int64 a1, ULONG_PTR a2, _DWORD *a3)
   int v40; // [rsp+30h] [rbp-88h] BYREF
   __int64 v41; // [rsp+38h] [rbp-80h]
   __int64 v42; // [rsp+40h] [rbp-78h] BYREF
-  __int64 v43; // [rsp+48h] [rbp-70h]
+  ULONG_PTR v43; // [rsp+48h] [rbp-70h]
   __int64 v44; // [rsp+50h] [rbp-68h]
   __int64 v45; // [rsp+58h] [rbp-60h]
   _QWORD v46[11]; // [rsp+60h] [rbp-58h] BYREF
@@ -278,7 +278,7 @@ LABEL_98:
           if ( v13 == 3 )
           {
             v6 = a2;
-            if ( (v3 & 0x400000) != 0 || (unsigned int)MiUnlinkFreeOrZeroedPage(a2, 0LL, 256LL) )
+            if ( (v3 & 0x400000) != 0 || (unsigned int)MiUnlinkFreeOrZeroedPage(a2, 0LL, 256) )
             {
 LABEL_25:
               ++dword_140EF5424;
@@ -433,7 +433,7 @@ LABEL_142:
         }
 LABEL_39:
         *(_QWORD *)(v10 + 16) = CLFS_LSN_NULL_EXT;
-        MiSetOriginalPtePfnFromFreeList((__int64 *)(v10 + 16));
+        MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v10 + 16));
         if ( (v3 & 0x400000) == 0 )
         {
           _InterlockedOr(v39, 0);

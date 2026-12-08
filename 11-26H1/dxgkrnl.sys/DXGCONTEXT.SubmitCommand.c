@@ -32,7 +32,7 @@ __int64 __fastcall DXGCONTEXT::SubmitCommand(
         unsigned __int8 a8)
 {
   __int64 Flags; // rdx
-  int v11; // r14d
+  unsigned int v11; // r14d
   __int64 v12; // rax
   __int64 PrivateDriverDataSize; // rcx
   signed int BroadcastContextCount; // r13d
@@ -89,7 +89,7 @@ __int64 __fastcall DXGCONTEXT::SubmitCommand(
   Entry[2] = this;
   Flags = (unsigned int)a2->Flags;
   v11 = (Flags & 1 | 0x1000) << 15;
-  LODWORD(v57) = v11;
+  v57 = v11;
   HIDWORD(v57) = 32 * (Flags & 4);
   v12 = *((unsigned int *)this + 52);
   PrivateDriverDataSize = a2->PrivateDriverDataSize;

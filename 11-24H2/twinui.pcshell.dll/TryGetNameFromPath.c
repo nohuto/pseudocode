@@ -14,7 +14,7 @@ __int64 __fastcall TryGetNameFromPath(__int64 a1, const WCHAR *a2)
   const WCHAR *v6; // rcx
   const WCHAR *v7; // rcx
   LPWSTR FileNameW; // rax
-  WCHAR *v9; // rcx
+  const WCHAR *v9; // rcx
 
   v4 = *((_QWORD *)a2 + 2);
   if ( !v4 )
@@ -50,15 +50,15 @@ LABEL_14:
     v7 = *(const WCHAR **)a2;
   }
   FileNameW = PathFindFileNameW(v7);
-  v9 = (WCHAR *)a2;
+  v9 = a2;
   if ( *((_QWORD *)a2 + 3) > 7uLL )
   {
-    v9 = *(WCHAR **)a2;
+    v9 = *(const WCHAR **)a2;
   }
   if ( FileNameW == v9 )
   {
 LABEL_15:
-    std::wstring::wstring(a1, (__int64)a2);
+    std::wstring::wstring(a1, (_RTL_CRITICAL_SECTION *)a2);
     return a1;
   }
   std::wstring::wstring((char **)a1, FileNameW);

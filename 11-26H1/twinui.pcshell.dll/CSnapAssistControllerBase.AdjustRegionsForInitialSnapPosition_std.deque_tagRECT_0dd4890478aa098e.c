@@ -24,7 +24,7 @@ __int64 **__fastcall CSnapAssistControllerBase::AdjustRegionsForInitialSnapPosit
   int v8; // eax
   struct IImmersiveMonitor *v9; // rdx
   int v10; // r10d
-  unsigned int v11; // r9d
+  __int64 v11; // r9
   __int64 v12; // rdi
   unsigned int v13; // r8d
   __int64 v14; // rsi
@@ -77,7 +77,7 @@ __int64 **__fastcall CSnapAssistControllerBase::AdjustRegionsForInitialSnapPosit
   v11 = v10 + pvAttribute.top - DWORD1(v41) <= (unsigned int)(2 * v10);
   if ( v10 + pvAttribute.bottom - HIDWORD(v41) <= (unsigned int)(2 * v10) )
   {
-    v11 |= 4u;
+    LODWORD(v11) = v11 | 4;
   }
   v12 = a3[3];
   v13 = v11 | 2;

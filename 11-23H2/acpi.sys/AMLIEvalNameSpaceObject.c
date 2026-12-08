@@ -58,8 +58,8 @@ __int64 AMLIEvalNameSpaceObject(__int64 *a1, __int64 a2, unsigned int a3, ...)
   __int64 v17[5]; // [rsp+30h] [rbp-28h] BYREF
   __int64 v18; // [rsp+60h] [rbp+8h] BYREF
   __int64 v19; // [rsp+78h] [rbp+20h] BYREF
-  va_list va; // [rsp+78h] [rbp+20h]
   va_list va1; // [rsp+80h] [rbp+28h] BYREF
+  va_list va; // [rsp+78h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
@@ -68,7 +68,7 @@ __int64 AMLIEvalNameSpaceObject(__int64 *a1, __int64 a2, unsigned int a3, ...)
   v17[0] = 0LL;
   dword_1C006F938 = 0;
   v18 = 0LL;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( (gDebugger & 0x1000) != 0 )
   {
     ConPrintf("\nProcess AML Debugger Request.\n");

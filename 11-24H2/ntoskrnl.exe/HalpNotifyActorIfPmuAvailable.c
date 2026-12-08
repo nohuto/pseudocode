@@ -32,8 +32,8 @@ void __fastcall HalpNotifyActorIfPmuAvailable(PVOID *i, char a2)
   struct _KTHREAD *v9; // rax
   __int64 *v10; // rax
   __int64 *v11; // rbp
-  _QWORD *v12; // rcx
-  PVOID *v13; // rax
+  PVOID *v12; // rcx
+  PVOID **v13; // rax
   _QWORD *v14; // rdi
   _QWORD *v15; // rcx
 
@@ -143,10 +143,10 @@ LABEL_34:
       v2 = 0;
       goto LABEL_36;
     }
-    v12 = *i;
+    v12 = (PVOID *)*i;
     if ( *((PVOID **)*i + 1) == i )
     {
-      v13 = (PVOID *)i[1];
+      v13 = (PVOID **)i[1];
       if ( *v13 == i )
       {
         *v13 = v12;

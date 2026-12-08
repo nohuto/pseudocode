@@ -128,7 +128,7 @@ NTSTATUS NtCancelIoFile(HANDLE FileHandle, PIO_STATUS_BLOCK IoStatusBlock)
     }
     v13 = Object;
     IopCancelIrpsInFileObjectList(
-      (__int64)Object,
+      (struct _FILE_OBJECT *)Object,
       (__int64)KeGetCurrentThread()->ApcState.Process,
       0LL,
       (__int64)KeGetCurrentThread(),

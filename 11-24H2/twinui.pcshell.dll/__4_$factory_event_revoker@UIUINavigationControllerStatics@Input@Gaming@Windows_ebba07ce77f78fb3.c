@@ -16,17 +16,17 @@ __int64 *__fastcall __4__factory_event_revoker_UIUINavigationControllerStatics_I
   winrt::impl::implements_delegate_base *v2; // rax
   __int64 v4; // rdx
   winrt::impl::implements_delegate_base *v6; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v7; // [rsp+28h] [rbp-10h]
+  winrt::impl::implements_delegate_base *v7; // [rsp+28h] [rbp-10h]
   winrt::impl::implements_delegate_base *v8; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = *a2;
   *a2 = 0LL;
   v6 = v2;
-  v7 = (__int64)a2[1];
+  v7 = a2[1];
   std::swap<winrt::Windows::Internal::Shell::IRemoteSystemDataModelStatics,0>((__int64 *)&v6, a1);
   v4 = a1[1];
-  a1[1] = v7;
-  v7 = v4;
+  a1[1] = (__int64)v7;
+  v7 = (winrt::impl::implements_delegate_base *)v4;
   if ( v6 )
   {
     v8 = v6;

@@ -23,12 +23,12 @@ _DWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_Tran
         _QWORD *a6,
         __int64 a7,
         char a8,
-        _DWORD *a9)
+        POINT *a9)
 {
   signed int v10; // eax
 
   *a2 = 0;
-  v10 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, __int64, char, _DWORD, _DWORD *))(*(_QWORD *)*a1 + 56LL))(
+  v10 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, __int64, char, LONG, _DWORD *))(*(_QWORD *)*a1 + 56LL))(
           *a1,
           *a3,
           *a4,
@@ -36,7 +36,7 @@ _DWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_Tran
           *a6,
           a7,
           a8,
-          *a9,
+          a9->x,
           a2);
   if ( v10 < 0 )
   {

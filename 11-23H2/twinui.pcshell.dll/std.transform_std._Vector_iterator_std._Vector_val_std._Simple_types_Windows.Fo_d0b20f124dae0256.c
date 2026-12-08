@@ -8,7 +8,7 @@
  */
 
 _QWORD *__fastcall std::transform_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_Windows::Foundation::Rect______std::back_insert_iterator_std::vector_tagRECT_std::allocator_tagRECT_______lambda_4c658d99aeacf5e09ef3fae70976934f___(
-        _QWORD *a1,
+        struct tagRECT *a1,
         float *a2,
         float *a3,
         __int64 a4)
@@ -52,6 +52,6 @@ _QWORD *__fastcall std::transform_std::_Vector_iterator_std::_Vector_val_std::_S
     }
     while ( v7 - 2 != a3 );
   }
-  *a1 = a4;
-  return a1;
+  *(_QWORD *)&a1->left = a4;
+  return &a1->left;
 }

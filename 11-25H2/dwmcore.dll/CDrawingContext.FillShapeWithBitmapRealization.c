@@ -104,7 +104,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBitmapRealization(
   CSurfaceDrawListBrush *v60; // rdi
   _QWORD *v61; // rsi
   _QWORD *v62; // r13
-  __int64 v63; // rax
+  signed __int64 v63; // rax
   const void *v64; // rcx
   const void *v65; // rcx
   const void *v66; // rcx

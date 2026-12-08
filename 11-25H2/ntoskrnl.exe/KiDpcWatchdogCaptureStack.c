@@ -6,32 +6,33 @@
  *     RtlWalkFrameChain
  */
 
-void __fastcall KiDpcWatchdogCaptureStack(__int64 a1)
+void __fastcall KiDpcWatchdogCaptureStack(struct _KPRCB *a1)
 {
-  __int64 v2; // rcx
-  __int64 v3; // rsi
-  __int64 v4; // rdi
+  void **DpcWatchdogProfile; // rcx
+  void **DpcWatchdogProfileCurrentEmptyCapture; // rsi
+  void **v4; // rdi
   ULONG v5; // eax
   unsigned __int16 v6; // ax
 
-  v2 = *(_QWORD *)(a1 + 36520);
-  if ( v2 )
+  DpcWatchdogProfile = a1->DpcWatchdogProfile;
+  if ( DpcWatchdogProfile )
   {
-    v3 = *(_QWORD *)(a1 + 36528);
-    v4 = v3;
-    if ( (unsigned int)(*(_DWORD *)(a1 + 14556) - 416) < (unsigned __int64)(v3 - v2) )
+    DpcWatchdogProfileCurrentEmptyCapture = a1->DpcWatchdogProfileCurrentEmptyCapture;
+    v4 = DpcWatchdogProfileCurrentEmptyCapture;
+    if ( a1->DpcWatchdogProfileBufferSize - 416 < (unsigned __int64)((char *)DpcWatchdogProfileCurrentEmptyCapture
+                                                                   - (char *)DpcWatchdogProfile) )
     {
-      v4 = v2;
+      v4 = DpcWatchdogProfile;
     }
-    v5 = RtlWalkFrameChain((PVOID *)(v4 + 8), 0x32u, 0x200u);
+    v5 = RtlWalkFrameChain(v4 + 1, 0x32u, 0x200u);
     if ( v5 - 3 <= 0x31 )
     {
       v6 = v5 - 2;
       *(_WORD *)v4 = v6;
-      *(_WORD *)(v4 + 2) = *(_WORD *)(a1 + 33772);
-      *(_DWORD *)(v4 + 4) = *(_DWORD *)(a1 + 14528);
-      *(_QWORD *)(v4 + 8LL * v6 + 8) = v3;
-      *(_QWORD *)(a1 + 36528) = v4 + 8 * (v6 + 2LL);
+      *((_WORD *)v4 + 1) = a1->DpcWatchdogSequenceNumber;
+      *((_DWORD *)v4 + 1) = a1->LastTick;
+      v4[v6 + 1] = DpcWatchdogProfileCurrentEmptyCapture;
+      a1->DpcWatchdogProfileCurrentEmptyCapture = &v4[v6 + 2];
     }
   }
 }

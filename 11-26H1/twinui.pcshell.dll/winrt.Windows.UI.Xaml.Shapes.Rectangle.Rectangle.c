@@ -9,9 +9,9 @@
 
 struct IUnknown *__fastcall winrt::Windows::UI::Xaml::Shapes::Rectangle::Rectangle(struct IUnknown *this)
 {
-  void (__fastcall *v3)(__int64, __int64 *); // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *(__fastcall *v3)(struct IUnknown *, __int64 *); // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (void (__fastcall *)(__int64, __int64 *))&qword_18092FDF8;
+  v3 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&qword_18092FDF8;
   _InterlockedIncrement64(&qword_18092FDF8);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Shapes::Rectangle,winrt::Windows::Foundation::IActivationFactory> )
   {
@@ -23,11 +23,11 @@ struct IUnknown *__fastcall winrt::Windows::UI::Xaml::Shapes::Rectangle::Rectang
   else
   {
     _InterlockedDecrement64(&qword_18092FDF8);
-    v3 = (void (__fastcall *)(__int64, __int64 *))_lambda_d9e9c424cde1bb067c1645bccadee844_::_lambda_invoker_cdecl_;
+    v3 = _lambda_d9e9c424cde1bb067c1645bccadee844_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Shapes::Rectangle,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::UI::Xaml::Shapes::Rectangle (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       this,
       (__int64)this,
-      &v3);
+      (void (__fastcall **)(__int64, __int64 *))&v3);
   }
   return this;
 }

@@ -19,7 +19,7 @@ int __fastcall CUser::TracePwdExpiryNotfn(__int64 a1, int a2, int a3, const BYTE
   int v5; // r15d
   __int64 v9; // rcx
   __int64 v10; // r9
-  CUser **v11; // rax
+  WPP_TRACE_CONTROL_BLOCK **v11; // rax
   void *v12; // rcx
   DWORD LastError; // ebx
   __int64 v14; // rbx
@@ -215,12 +215,12 @@ LABEL_41:
     }
     LastError = GetLastError();
     v11 = &WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       LODWORD(v11) = WPP_SF_D(
-                       *((_QWORD *)WPP_GLOBAL_Control + 2),
+                       WPP_GLOBAL_Control->Logger,
                        0x18u,
                        (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
                        LastError);

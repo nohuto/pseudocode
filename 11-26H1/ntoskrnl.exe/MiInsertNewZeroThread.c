@@ -30,7 +30,7 @@ __int64 __fastcall MiInsertNewZeroThread(_QWORD *P)
   KIRQL v9; // r15
   _QWORD *v10; // rcx
   LONG *v11; // rcx
-  volatile void *v12; // r8
+  OBJECT_ATTRIBUTES *v12; // r8
   __int128 *v13; // rax
   __int128 *v14; // rcx
   KIRQL v15; // r15
@@ -105,7 +105,7 @@ LABEL_30:
   SpaceForConductorListZeroThread = PsCreateSystemThreadEx(
                                       (__int64)&Handle,
                                       0x1FFFFF,
-                                      (__int64)v12,
+                                      v12,
                                       v5,
                                       v12,
                                       (__int64)MiBackgroundZeroNodePages,

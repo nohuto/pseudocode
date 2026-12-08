@@ -37,15 +37,11 @@ __int64 __fastcall ShutdownWindowsWorker(int a1, int a2, unsigned int *a3)
       v5 = WluiFinishOperation(8, 0);
     }
     RecordBlackboxInfo(L"WluiFinishOperation", 0, (struct _WLSM_GLOBAL_CONTEXT *)&xGlobalContext);
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x36u,
-        (__int64)&WPP_c2d57ec0988b338126a396641b5cf85e_Traceguids,
-        v5);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x36u, (__int64)&WPP_c2d57ec0988b338126a396641b5cf85e_Traceguids, v5);
     }
   }
   ShutdownActionToFlags(a1, (int *)&v10, 0LL, a3);
@@ -55,11 +51,11 @@ __int64 __fastcall ShutdownWindowsWorker(int a1, int a2, unsigned int *a3)
   {
     v7 = v10 | 0x10000000;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x37u, (__int64)&WPP_c2d57ec0988b338126a396641b5cf85e_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x37u, (__int64)&WPP_c2d57ec0988b338126a396641b5cf85e_Traceguids);
   }
   return ShutdownWindowsWrapper((struct _WLSM_GLOBAL_CONTEXT *)&xGlobalContext, v7);
 }

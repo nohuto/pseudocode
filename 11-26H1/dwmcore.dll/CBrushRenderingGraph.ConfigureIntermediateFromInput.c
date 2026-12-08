@@ -18,13 +18,13 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromInput(
         const struct CBrushRenderingGraph::IntermediateConfigurationInputs *a2,
         struct CBrushRenderingGraph::IntermediateConfigurationOutputs *a3)
 {
-  float *v3; // rbx
+  struct D2D_SIZE_F *v3; // rbx
   __int64 v4; // rdi
   __int64 v6; // r15
   bool v8; // zf
   __int64 v9; // rcx
   __int64 v10; // rax
-  float *v11; // rdi
+  float *p_height; // rdi
   struct D2D_RECT_F *v12; // r9
   float v13; // xmm0_4
   float v14; // xmm2_4
@@ -44,7 +44,7 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromInput(
   float v28; // [rsp+78h] [rbp+17h]
   float v29; // [rsp+7Ch] [rbp+1Bh]
 
-  v3 = (float *)((char *)a3 + 24);
+  v3 = (struct D2D_SIZE_F *)((char *)a3 + 24);
   v4 = *((_QWORD *)a2 + 2);
   v6 = *(_QWORD *)a3;
   v24.right = *(FLOAT *)a2;
@@ -55,8 +55,8 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromInput(
   {
     if ( !(*(unsigned __int8 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(v4 + 56) + 8LL))(*(_QWORD *)(v4 + 56), 2LL) )
     {
-      v11 = v3 + 1;
-      *(_QWORD *)v3 = *((_QWORD *)a2 + 1);
+      p_height = &v3->height;
+      *v3 = *(struct D2D_SIZE_F *)((char *)a2 + 8);
       goto LABEL_6;
     }
     CSurfaceDrawListBrush::ComputeLocalToSourceTransform(*(CSurfaceDrawListBrush **)(v4 + 56), (struct Matrix3x3 *)v26);
@@ -76,16 +76,16 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromInput(
     v29 = 0.0 - (float)((float)SHIDWORD(v10) * 0.0);
     Matrix3x3::operator*((float *)(v4 + 48), v26, &v27.left);
   }
-  v11 = v3 + 1;
-  Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v26, v3, v3 + 1, &v24.left);
+  p_height = &v3->height;
+  Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v26, v3, &v3->height, &v24.left);
 LABEL_6:
-  v13 = fminf(*((float *)a2 + 2), *v3);
+  v13 = fminf(*((float *)a2 + 2), v3->width);
   v14 = *((float *)a3 + 4);
   v15 = *((float *)a3 + 5);
   *(_QWORD *)&v24.left = 0LL;
   *(_QWORD *)&v27.top = 0LL;
   v16 = fmaxf(v14, v13);
-  v17 = fminf(*((float *)a2 + 3), *v11);
+  v17 = fminf(*((float *)a2 + 3), *p_height);
   *((FLOAT *)a3 + 4) = v16;
   v18 = fmaxf(v15, v17);
   v27.left = v16;

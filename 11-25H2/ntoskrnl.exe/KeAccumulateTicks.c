@@ -64,10 +64,10 @@ void __fastcall KeAccumulateTicks(
   _KSINGLE_DPC_SOFT_TIMEOUT_EVENT_INFO *SingleDpcSoftTimeoutEventInfo; // r9
   _KDPC *volatile ActiveDpc; // r8
   _QWORD *p_DeferredRoutine; // rcx
-  int v45; // eax
+  unsigned int v45; // eax
   ULONG_PTR BugCheckParameter3; // [rsp+30h] [rbp-38h]
   ULONG_PTR *BugCheckParameter4; // [rsp+70h] [rbp+8h]
-  int v48; // [rsp+98h] [rbp+30h]
+  unsigned int v48; // [rsp+98h] [rbp+30h]
 
   if ( a6 != 4 )
   {
@@ -120,7 +120,7 @@ void __fastcall KeAccumulateTicks(
       CurrentThread->UserTime += v11;
     }
     ++a1->DpcWatchdogSequenceNumber;
-    KiDpcWatchdogCounterReset((__int64)a1);
+    KiDpcWatchdogCounterReset(a1);
     goto LABEL_39;
   }
   NestingLevel = a1->NestingLevel;
@@ -156,7 +156,7 @@ void __fastcall KeAccumulateTicks(
     ++a1->DpcWatchdogCount;
     goto LABEL_58;
   }
-  KiDpcWatchdogCounterReset((__int64)a1);
+  KiDpcWatchdogCounterReset(a1);
   ++a1->DpcWatchdogSequenceNumber;
   if ( v17 )
   {
@@ -192,7 +192,7 @@ LABEL_58:
       }
       if ( DpcWatchdogProfileCumulativeDpcThresholdTicks <= v24 )
       {
-        KiDpcWatchdogCaptureStack((__int64)a1);
+        KiDpcWatchdogCaptureStack(a1);
         EtwTraceDpcProfilingStack(a1->DpcWatchdogSequenceNumber, v24);
       }
       v25 = 0;
@@ -305,11 +305,11 @@ LABEL_81:
         KiDeferDpcWatchdogViolation();
 LABEL_109:
         a1->DpcTimeCount = 0;
-        KiResetGlobalDpcWatchdogProfiler((__int64)a1);
+        KiResetGlobalDpcWatchdogProfiler(a1);
 LABEL_110:
         if ( v34 )
         {
-          KiDpcWatchdogCounterReset((__int64)a1);
+          KiDpcWatchdogCounterReset(a1);
           ++a1->DpcWatchdogSequenceNumber;
         }
         goto LABEL_81;
@@ -355,7 +355,7 @@ LABEL_39:
   if ( !KiTickAccumulationFromAccountingPeriods
     && CurrentThread != a1->IdleThread
     && a1->NestingLevel <= 1u
-    && (int)KiQueryEffectivePriorityThread((__int64)CurrentThread, a1) < 8 )
+    && (int)KiQueryEffectivePriorityThread(CurrentThread, a1) < 8 )
   {
     a1->AvailableTime += v11;
   }

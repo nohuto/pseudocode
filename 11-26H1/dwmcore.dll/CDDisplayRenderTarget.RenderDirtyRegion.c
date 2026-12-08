@@ -47,7 +47,7 @@ __int64 __fastcall CDDisplayRenderTarget::RenderDirtyRegion(
   __int64 v9; // r15
   struct CVisualTree *v10; // rbx
   struct D2D_RECT_F *TreeBounds; // rax
-  struct CDrawingContext **v12; // xmm1_8
+  struct CComposeTop **v12; // xmm1_8
   int EffectiveDirectFlipMode; // eax
   __int64 v14; // rdx
   __int64 v15; // r8
@@ -93,7 +93,7 @@ __int64 __fastcall CDDisplayRenderTarget::RenderDirtyRegion(
   unsigned int v56; // [rsp+20h] [rbp-E0h]
   char v57; // [rsp+40h] [rbp-C0h]
   unsigned int v58; // [rsp+48h] [rbp-B8h] BYREF
-  struct CDrawingContext *v59; // [rsp+50h] [rbp-B0h] BYREF
+  struct CComposeTop *v59; // [rsp+50h] [rbp-B0h] BYREF
   struct COcclusionContext *OcclusionContext; // [rsp+58h] [rbp-A8h]
   struct _D3DCOLORVALUE v61; // [rsp+60h] [rbp-A0h] BYREF
   __m128 v62; // [rsp+70h] [rbp-90h] BYREF
@@ -102,7 +102,7 @@ __int64 __fastcall CDDisplayRenderTarget::RenderDirtyRegion(
   FastRegion::CRegion *v65; // [rsp+A0h] [rbp-60h] BYREF
   _DWORD v66[18]; // [rsp+A8h] [rbp-58h] BYREF
   _EVENT_DATA_DESCRIPTOR v67; // [rsp+F0h] [rbp-10h] BYREF
-  struct CDrawingContext **v68; // [rsp+100h] [rbp+0h]
+  struct CComposeTop **v68; // [rsp+100h] [rbp+0h]
   __int64 v69; // [rsp+108h] [rbp+8h]
   struct _D3DCOLORVALUE *v70; // [rsp+110h] [rbp+10h]
   __int64 v71; // [rsp+118h] [rbp+18h]
@@ -132,7 +132,7 @@ __int64 __fastcall CDDisplayRenderTarget::RenderDirtyRegion(
   {
     v58 = *v7;
     v61.r = 0.0;
-    v68 = (struct CDrawingContext **)&v62;
+    v68 = (struct CComposeTop **)&v62;
     v62.m128_u64[0] = (unsigned __int64)a2;
     v70 = &v61;
     v69 = 8LL;
@@ -140,7 +140,7 @@ __int64 __fastcall CDDisplayRenderTarget::RenderDirtyRegion(
     v71 = 4LL;
     v73 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_RENDEREVENT_Start,
       v8,
       4u,
@@ -148,7 +148,7 @@ __int64 __fastcall CDDisplayRenderTarget::RenderDirtyRegion(
   }
   v10 = (struct CVisualTree *)*((_QWORD *)this + 25);
   TreeBounds = (struct D2D_RECT_F *)CMonitorTransform::GetTreeBounds((__int64)this + 30056);
-  v12 = (struct CDrawingContext **)*((_QWORD *)this + 4043);
+  v12 = (struct CComposeTop **)*((_QWORD *)this + 4043);
   v67 = *(_EVENT_DATA_DESCRIPTOR *)((char *)this + 32328);
   v68 = v12;
   CDesktopTree::UpdateCVIRenderTargets(v10, (__int64)&v67, TreeBounds);
@@ -363,7 +363,7 @@ LABEL_42:
     v69 = 8LL;
     v68 = &v59;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_RENDEREVENT_Stop,
       v15,
       2u,

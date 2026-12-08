@@ -10,27 +10,27 @@
 
 void __fastcall WLGeneric_AccessNotify_Enter(struct _StateMachineCallContext *a1)
 {
-  CMachine *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   int v3; // r9d
   unsigned __int16 v4; // dx
   int started; // eax
 
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Bu, (__int64)&WPP_581b4337a48d3f27d198e0494b38b256_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Bu, (__int64)&WPP_581b4337a48d3f27d198e0494b38b256_Traceguids);
     v2 = WPP_GLOBAL_Control;
   }
   v3 = *(_DWORD *)(*(_QWORD *)(*((_QWORD *)a1 + 1) + 16LL) + 144LL);
   if ( (v3 & 0xFFFFFFFD) != 0 )
   {
-    if ( v2 != (CMachine *)&WPP_GLOBAL_Control && (*((_BYTE *)v2 + 28) & 1) != 0 && *((_BYTE *)v2 + 25) >= 3u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 1) != 0 && v2->Level >= 3u )
     {
       v4 = 61;
 LABEL_15:
-      WPP_SF_d(*((_QWORD *)v2 + 2), v4, (__int64)&WPP_581b4337a48d3f27d198e0494b38b256_Traceguids, v3);
+      WPP_SF_d(v2->Logger, v4, (__int64)&WPP_581b4337a48d3f27d198e0494b38b256_Traceguids, v3);
     }
   }
   else
@@ -39,9 +39,9 @@ LABEL_15:
     if ( started )
     {
       v2 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
         v4 = 60;
         v3 = started;

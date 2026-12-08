@@ -16,10 +16,10 @@ __int64 __fastcall CApplicationManager::OnSoftNonInteractiveAppsSwitchToHardNonI
 {
   CApplicationManager *v3; // rdi
   _RTL_CRITICAL_SECTION *v4; // rbx
-  PVOID v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   _QWORD *Next; // rax
   __int64 v7; // rdx
-  _QWORD *v9; // [rsp+40h] [rbp+8h] BYREF
+  CApplicationManager *v9; // [rsp+40h] [rbp+8h] BYREF
   _RTL_CRITICAL_SECTION *v10; // [rsp+50h] [rbp+18h] BYREF
 
   v9 = this;
@@ -28,16 +28,16 @@ __int64 __fastcall CApplicationManager::OnSoftNonInteractiveAppsSwitchToHardNonI
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
   v10 = v4;
   v5 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x36u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x36u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a2);
   }
-  v9 = (_QWORD *)*((_QWORD *)v3 + 9);
+  v9 = (CApplicationManager *)*((_QWORD *)v3 + 9);
   while ( v9 )
   {
-    Next = ATL::CAtlList<CApplication *,ATL::CElementTraits<CApplication *>>::GetNext((__int64)v5, &v9);
+    Next = ATL::CAtlList<CApplication *,ATL::CElementTraits<CApplication *>>::GetNext((__int64)v5, (_QWORD **)&v9);
     v7 = *Next;
     if ( *(_DWORD *)(*Next + 212LL) == a2 && *(_DWORD *)(v7 + 652) && *(_QWORD *)(v7 + 600) )
     {

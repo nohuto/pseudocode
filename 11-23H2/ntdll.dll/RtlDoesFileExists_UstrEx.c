@@ -12,45 +12,51 @@
  *     ZwQueryAttributesFile
  */
 
+// local variable allocation has failed, the output may be wrong!
 bool __fastcall RtlDoesFileExists_UstrEx(int a1, char a2)
 {
-  char v2; // bl
+  bool v2; // bl
   PVOID v4; // rsi
-  void *v5; // rax
+  HANDLE ContainingDirectory; // rax
   NTSTATUS v6; // edi
   PVOID BaseAddress[2]; // [rsp+40h] [rbp-49h] BYREF
-  __int128 v9; // [rsp+50h] [rbp-39h] BYREF
-  void *v10; // [rsp+60h] [rbp-29h]
-  PVOID v11; // [rsp+68h] [rbp-21h]
+  _RTL_RELATIVE_NAME_U v9; // [rsp+50h] [rbp-39h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+70h] [rbp-19h] BYREF
   _FILE_BASIC_INFORMATION FileInformation; // [rsp+A0h] [rbp+17h] BYREF
 
   v2 = 0;
-  if ( (int)RtlpDosPathNameToRelativeNtPathName(2, a1, 0, (unsigned int)BaseAddress, 0LL, 0LL, (__int64)&v9) < 0 )
+  if ( (int)RtlpDosPathNameToRelativeNtPathName(
+              2,
+              *(UNICODE_STRING **)&a1,
+              0LL,
+              (_UNICODE_STRING *)BaseAddress,
+              0LL,
+              0LL,
+              &v9) < 0 )
   {
     return 0;
   }
   v4 = BaseAddress[1];
-  if ( (_WORD)v9 )
+  if ( v9.RelativeName.Length )
   {
-    v5 = v10;
-    *(_OWORD *)BaseAddress = v9;
+    ContainingDirectory = v9.ContainingDirectory;
+    *(UNICODE_STRING *)BaseAddress = v9.RelativeName;
   }
   else
   {
-    v5 = 0LL;
-    v10 = 0LL;
+    ContainingDirectory = 0LL;
+    v9.ContainingDirectory = 0LL;
   }
-  ObjectAttributes.RootDirectory = v5;
+  ObjectAttributes.RootDirectory = ContainingDirectory;
   ObjectAttributes.Length = 48;
   ObjectAttributes.ObjectName = (PCUNICODE_STRING)BaseAddress;
   ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
   v6 = ZwQueryAttributesFile(&ObjectAttributes, &FileInformation);
-  if ( v11 && _InterlockedExchangeAdd((volatile signed __int32 *)v11, 0xFFFFFFFF) == 1 )
+  if ( v9.CurDirRef && _InterlockedExchangeAdd(&v9.CurDirRef->ReferenceCount, 0xFFFFFFFF) == 1 )
   {
-    NtClose(*((HANDLE *)v11 + 1));
-    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v11);
+    NtClose(v9.CurDirRef->DirectoryHandle);
+    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v9.CurDirRef);
   }
   RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v4);
   if ( v6 >= 0 )

@@ -65,7 +65,7 @@ __int64 __fastcall CVirtualDesktopManager::SetDesktopWallpaperInternal(
   struct IUnknown *v26; // [rsp+38h] [rbp-530h] BYREF
   HSTRING v27; // [rsp+40h] [rbp-528h]
   CVirtualDesktopManager *v28; // [rsp+48h] [rbp-520h]
-  struct IVirtualDesktop *v29; // [rsp+50h] [rbp-518h]
+  int (__fastcall ***v29)(struct IVirtualDesktop *, GUID *, __int64 *); // [rsp+50h] [rbp-518h]
   volatile signed __int32 *v30[42]; // [rsp+60h] [rbp-508h] BYREF
   HSTRING v31[44]; // [rsp+1B0h] [rbp-3B8h] BYREF
   _WORD v32[264]; // [rsp+310h] [rbp-258h] BYREF
@@ -75,7 +75,7 @@ __int64 __fastcall CVirtualDesktopManager::SetDesktopWallpaperInternal(
   v4 = a2;
   v5 = this;
   v28 = this;
-  v29 = (struct IVirtualDesktop *)a2;
+  v29 = a2;
   v27 = a3;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_VwUpdates>::__private_IsEnabledPreCheck(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_VwUpdates>::GetImpl'::`2'::impl,
@@ -167,7 +167,7 @@ LABEL_21:
           v16 = v22;
           v3 = v27;
           v5 = v28;
-          v4 = (int (__fastcall ***)(struct IVirtualDesktop *, GUID *, __int64 *))v29;
+          v4 = v29;
         }
 LABEL_36:
         memset_0(v32, 0, 0x208uLL);

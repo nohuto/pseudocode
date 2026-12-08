@@ -31,9 +31,9 @@ __int64 __fastcall CAppTransitionTargetManager::PrepareTaggingInfoForApp(
   IUnknownVtbl *lpVtbl; // rbx
   void *v21; // r8
   __int64 v22; // rdx
-  __int64 *v23; // rax
+  _EVENT_DATA_DESCRIPTOR *v23; // rax
   int v24; // [rsp+20h] [rbp-20h]
-  __int64 v25[2]; // [rsp+30h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v25; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
   IUnknown punk; // [rsp+70h] [rbp+30h] BYREF
 
@@ -124,8 +124,8 @@ LABEL_26:
     goto LABEL_26;
   }
   lpVtbl = punk.lpVtbl;
-  v25[0] = (__int64)punk.lpVtbl;
-  Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(v25);
+  v25.Ptr = (ULONGLONG)punk.lpVtbl;
+  Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v25);
   v22 = *((_QWORD *)this + 6);
   v16 = 0;
   if ( v22 != *((_QWORD *)this + 8)
@@ -135,18 +135,18 @@ LABEL_26:
                 v21),
         v16 >= 0) )
   {
-    v23 = (__int64 *)(*((_QWORD *)this + 5) + 8 * (*((_QWORD *)this + 6))++);
+    v23 = (_EVENT_DATA_DESCRIPTOR *)(*((_QWORD *)this + 5) + 8 * (*((_QWORD *)this + 6))++);
     if ( v23 )
     {
-      *v23 = 0LL;
-      if ( v23 != v25 )
+      v23->Ptr = 0LL;
+      if ( v23 != &v25 )
       {
-        v25[0] = 0LL;
-        *v23 = (__int64)lpVtbl;
+        v25.Ptr = 0LL;
+        v23->Ptr = (ULONGLONG)lpVtbl;
       }
     }
   }
-  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(v25);
+  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v25);
   if ( v16 < 0 )
   {
     v17 = (unsigned int)v16;

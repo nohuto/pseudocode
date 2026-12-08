@@ -34,7 +34,7 @@ __int64 __fastcall MiResolveProtoCombine(ULONG_PTR BugCheckParameter4, __int64 a
   unsigned __int64 ValidPte; // rax
   unsigned __int64 TransitionPteValid; // rax
   __int64 v20; // rcx
-  unsigned int v21; // [rsp+A8h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v21; // [rsp+A8h] [rbp+20h] BYREF
 
   if ( !MiLockProtoPoolPage((ULONG_PTR)a3, 0LL) )
   {
@@ -95,7 +95,7 @@ LABEL_5:
   v13 = 48 * v12 - 0x220000000000LL;
   v14 = *(_QWORD *)(v13 + 16);
   v15 = 48 * MiGetContainingPageTable(BugCheckParameter4) - 0x220000000000LL;
-  v21 = 0;
+  v21.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v15 + 24), 0x3FuLL) )
   {
     do

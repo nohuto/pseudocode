@@ -71,7 +71,13 @@ NTSTATUS __fastcall CarEtwWriteBugCheckEvent(
     v32 = &v20;
     v19 = a3;
     v20 = a6;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E08F10, byte_140055C3B, 0LL, 0LL, 9, v21);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E08F10,
+      (unsigned __int8 *)byte_140055C3B,
+      0LL,
+      0LL,
+      9u,
+      (PEVENT_DATA_DESCRIPTOR)v21);
     LOBYTE(v13) = 4;
   }
   if ( ((unsigned __int8)v13 & (unsigned __int8)Microsoft_Windows_Kernel_XDVEnableBits) != 0 )

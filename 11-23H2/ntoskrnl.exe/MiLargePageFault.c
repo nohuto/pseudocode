@@ -77,7 +77,7 @@ __int64 __fastcall MiLargePageFault(__int64 a1, unsigned __int64 a2)
         LODWORD(v25[0]) = 1;
         v25[1] = 20LL;
         MiInsertTbFlushEntry((__int64)v25, v10, 1LL, v4);
-        MiFlushTbList(v25);
+        MiFlushTbList((__int64)v25);
       }
     }
     if ( (*(_BYTE *)(a1 + 8) & 0x10) == 0 )

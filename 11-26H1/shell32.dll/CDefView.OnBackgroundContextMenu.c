@@ -17,7 +17,7 @@
  */
 
 // Hidden C++ exception states: #wind=3
-__int64 __fastcall CDefView::OnBackgroundContextMenu(CDefView *this, struct tagPOINT *a2)
+__int64 __fastcall CDefView::OnBackgroundContextMenu(CDefView *this, const struct tagPOINT *a2)
 {
   CDefView *v4; // rdi
   struct IItem *v5; // rdx
@@ -77,15 +77,15 @@ __int64 __fastcall CDefView::OnBackgroundContextMenu(CDefView *this, struct tagP
             }
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v10);
           }
-          SafeRelease<IUpdatableItemSet>((__int64 *)punk);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)punk);
           LODWORD(punk[1]) = -1;
           wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppunk);
         }
       }
     }
     CAutoWaitCursor::~CAutoWaitCursor(v7);
-    CDefView::DoBackgroundContextMenu(v4, a2, 0);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 45);
+    CDefView::DoBackgroundContextMenu(v4, (struct tagPOINT *)a2, 0);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 45);
   }
   return 0LL;
 }

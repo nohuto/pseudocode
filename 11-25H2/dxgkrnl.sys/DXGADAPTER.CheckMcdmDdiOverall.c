@@ -553,7 +553,7 @@ __int64 __fastcall DXGADAPTER::CheckMcdmDdiOverall(DXGADAPTER *this)
           0LL,
           0LL);
       }
-      if ( *((__int64 (__fastcall **)())this + 135) != W32kStub_GreSfmOpenTokenEvent )
+      if ( *((__int64 (**)())this + 135) != W32kStub_GreSfmOpenTokenEvent )
       {
         WdLogSingleEntry0(2LL);
         WdLogGlobalForLineNumber = 124;
@@ -868,7 +868,7 @@ __int64 __fastcall DXGADAPTER::CheckMcdmDdiOverall(DXGADAPTER *this)
           0LL,
           0LL);
       }
-      if ( *((int (**)(struct OUTPUTDUPL_MGR *, void *))this + 166) != W32kStub_UserRemoveWindowedSwapChain )
+      if ( *((__int64 (__fastcall **)(struct OUTPUTDUPL_MGR *, void *))this + 166) != W32kStub_UserRemoveWindowedSwapChain )
       {
         WdLogSingleEntry0(2LL);
         WdLogGlobalForLineNumber = 147;

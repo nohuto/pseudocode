@@ -17,7 +17,7 @@
 winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderPackageUninstallHandler *__fastcall winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderPackageUninstallHandler::RemoteDesktopProviderPackageUninstallHandler(
         winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderPackageUninstallHandler *this)
 {
-  __int64 *v2; // rax
+  __int64 (__fastcall ***v2)(__int64, __int64 *, __int64 *); // rax
   _DWORD *v3; // rax
   __int64 v4; // r8
   __int64 *v5; // rax
@@ -30,8 +30,8 @@ winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderPackageUni
   *(_QWORD *)this = 0LL;
   *((_QWORD *)this + 1) = 0LL;
   *((_QWORD *)this + 2) = 0LL;
-  v2 = (__int64 *)winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v10);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, v2);
+  v2 = winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v10);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this, (struct IUnknown *)v2);
   if ( v10 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v10);

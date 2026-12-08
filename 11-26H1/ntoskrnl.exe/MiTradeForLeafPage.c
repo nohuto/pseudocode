@@ -16,14 +16,14 @@ __int64 __fastcall MiTradeForLeafPage(__int64 a1)
 {
   int v2; // ecx
   int v3; // ecx
-  unsigned int v4; // edi
+  int v4; // edi
   __int64 v5; // rbp
   unsigned int v6; // esi
   int v7; // esi
   __int64 result; // rax
   __int64 v9; // rcx
   __int64 v10; // rbx
-  unsigned int v11; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v11; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *(_DWORD *)(a1 + 16);
   if ( (v2 & 0x100) == 0 )
@@ -82,7 +82,7 @@ __int64 __fastcall MiTradeForLeafPage(__int64 a1)
       return 1LL;
     }
     v9 = *(_QWORD *)(a1 + 256);
-    v11 = 0;
+    v11.Value = 0;
     *(_DWORD *)(v9 + 32) = *(_DWORD *)(v9 + 32) & 0xFFF8FFFF | 0x50000;
     *(_QWORD *)(*(_QWORD *)(a1 + 256) + 24LL) = *(_QWORD *)(*(_QWORD *)(a1 + 256) + 24LL) & 0xC000000000000000uLL | 1;
     v10 = *(_QWORD *)(a1 + 264);

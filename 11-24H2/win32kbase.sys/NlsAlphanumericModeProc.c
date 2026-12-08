@@ -52,7 +52,7 @@ __int64 __fastcall NlsAlphanumericModeProc(struct tagKE *a1, __int64 a2, __int64
       -1LL);
   }
   *((_WORD *)a1 + 1) |= 0xF0u;
-  if ( !*(_DWORD *)(W32GetUserSessionState(v7, v6, v8) + 15300) )
+  if ( !*(_DWORD *)(W32GetUserSessionState(v7, v6) + 15300) )
   {
     if ( (unsigned int)NlsTestKeyStateToggle(0x15u, v14, v15) )
     {

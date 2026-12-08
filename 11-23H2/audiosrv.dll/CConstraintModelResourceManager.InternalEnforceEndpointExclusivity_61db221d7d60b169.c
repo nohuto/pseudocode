@@ -22,9 +22,9 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
   const wchar_t *v12; // r9
   const wchar_t *v13; // rax
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v11 = L"Check";
     v12 = (const wchar_t *)a2;
@@ -41,7 +41,15 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
     {
       v12 = L"n/a";
     }
-    WPP_SF_SSddSS(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)v11, (__int64)L"n/a", v12, a3, a4, a5, v13, v11);
+    WPP_SF_SSddSS(WPP_GLOBAL_Control->Logger, (__int64)v11, (__int64)L"n/a", v12, a3, a4, a5, v13, v11);
   }
-  return CConstraintModelResourceManager::InternalEnforceEndpointExclusivity(a1, a2, (char *)a3, a4, a5, a6, a7, 0);
+  return CConstraintModelResourceManager::InternalEnforceEndpointExclusivity(
+           (_RTL_CRITICAL_SECTION *)a1,
+           a2,
+           (char *)a3,
+           a4,
+           a5,
+           a6,
+           a7,
+           0);
 }

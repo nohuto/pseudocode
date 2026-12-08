@@ -167,7 +167,7 @@ LABEL_38:
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter1 + 2848), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter1 + 2848));
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter1 + 2848));
         }
         KeAbPostRelease(BugCheckParameter1 + 2848);
       }

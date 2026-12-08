@@ -82,5 +82,5 @@ void __fastcall CSFToolbar::_FilterAndMergeDPA(CSFToolbar *this, struct _DPA *a2
     v11 = (*(__int64 (__fastcall **)(CSFToolbar *))(*(_QWORD *)this + 352LL))(this);
   }
   OrderList_Merge(a2, hdpaSrc, v11, (LPARAM)v15, v14, this);
-  SafeRelease<IUpdatableItemSet>(&v15[1]);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)&v15[1]);
 }

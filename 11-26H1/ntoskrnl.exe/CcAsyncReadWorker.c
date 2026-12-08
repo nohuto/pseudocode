@@ -178,7 +178,7 @@ LABEL_53:
           if ( (v40 & 2) != 0
             || (v42 = *v14, v42 != _InterlockedCompareExchange64((volatile signed __int64 *)v14, v41, v40)) )
           {
-            ExfReleasePushLock(v14);
+            ExfReleasePushLock((struct _LIST_ENTRY *)v14);
           }
           KeAbPostRelease((ULONG_PTR)v14);
           if ( v2 )
@@ -211,7 +211,7 @@ LABEL_50:
           if ( (v43 & 2) != 0
             || (v45 = *v14, v45 != _InterlockedCompareExchange64((volatile signed __int64 *)v14, v44, v43)) )
           {
-            ExfReleasePushLock(v14);
+            ExfReleasePushLock((struct _LIST_ENTRY *)v14);
           }
           KeAbPostRelease((ULONG_PTR)v14);
           CcShouldSpinAsyncReadWorkerThread(v61, (_QWORD *)v6, &v56, v58);
@@ -246,7 +246,7 @@ LABEL_50:
         if ( (v30 & 2) != 0
           || (v32 = *v14, v32 != _InterlockedCompareExchange64((volatile signed __int64 *)v14, v31, v30)) )
         {
-          ExfReleasePushLock(v14);
+          ExfReleasePushLock((struct _LIST_ENTRY *)v14);
         }
         KeAbPostRelease((ULONG_PTR)v14);
         if ( !CcAsyncReadPrefetch((__int64)NextWorkQueueEntry) )

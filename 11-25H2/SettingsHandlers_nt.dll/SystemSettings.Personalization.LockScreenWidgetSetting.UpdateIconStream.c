@@ -23,8 +23,8 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Upd
   unsigned int v7; // [rsp+20h] [rbp-28h] BYREF
   __int128 v8; // [rsp+28h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v10; // [rsp+58h] [rbp+10h] BYREF
-  __int64 v11; // [rsp+60h] [rbp+18h] BYREF
+  struct MenuItem v10; // [rsp+58h] [rbp+10h] BYREF
+  struct MenuItemVtbl *v11; // [rsp+60h] [rbp+18h] BYREF
 
   try
   {
@@ -33,9 +33,12 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Upd
     v3 = *((_QWORD *)this + 48);
     v7 = 0;
     v8 = 0LL;
-    v4 = (*(__int64 (__fastcall **)(__int64, bool, __int64 *))(*(_QWORD *)v3 + 104LL))(v3, (v2 & 0xFFFFFFFD) == 0, &v11);
+    v4 = (*(__int64 (__fastcall **)(__int64, bool, struct MenuItemVtbl **))(*(_QWORD *)v3 + 104LL))(
+           v3,
+           (v2 & 0xFFFFFFFD) == 0,
+           &v11);
     winrt::check_hresult((signed int *)&v10, v4, &v7);
-    v10 = v11;
+    v10.lpVtbl = v11;
     if ( !winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 35, &v10) )
     {
       winrt::Windows::Foundation::IUnknown::operator=((__int64 *)this + 35, &v10);

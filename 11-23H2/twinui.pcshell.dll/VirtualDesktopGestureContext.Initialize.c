@@ -30,7 +30,7 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(
   __int64 v7; // rcx
   int HideWallpaperIconsObject; // eax
   __int64 v9; // rdi
-  __int64 (__fastcall *v10)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v10)(__int64, struct IObjectArray **); // rbx
   int v11; // eax
   unsigned int v12; // edi
   __int64 v13; // rbx
@@ -52,21 +52,20 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(
   __int64 v29; // rsi
   VirtualDesktopGestureWindow *v31; // [rsp+40h] [rbp-79h] BYREF
   int v32; // [rsp+48h] [rbp-71h] BYREF
-  __int64 v33; // [rsp+50h] [rbp-69h] BYREF
+  struct IObjectArray *v33; // [rsp+50h] [rbp-69h] BYREF
   __int64 v34; // [rsp+58h] [rbp-61h] BYREF
-  __int64 v35; // [rsp+60h] [rbp-59h] BYREF
-  int v36; // [rsp+68h] [rbp-51h]
-  unsigned int v37; // [rsp+70h] [rbp-49h] BYREF
-  __int64 v38[2]; // [rsp+78h] [rbp-41h] BYREF
-  HMONITOR v39; // [rsp+88h] [rbp-31h] BYREF
-  int v40[2]; // [rsp+90h] [rbp-29h] BYREF
-  struct IApplicationViewCollection *v41; // [rsp+98h] [rbp-21h] BYREF
-  struct ISwitchThumbnailDeviceManager *v42; // [rsp+A0h] [rbp-19h] BYREF
-  struct IVirtualDesktopManagerInternal *v43[2]; // [rsp+A8h] [rbp-11h] BYREF
-  char v44; // [rsp+B8h] [rbp-1h]
+  struct tagRECT v35; // [rsp+60h] [rbp-59h] BYREF
+  unsigned int v36; // [rsp+70h] [rbp-49h] BYREF
+  __int64 v37[2]; // [rsp+78h] [rbp-41h] BYREF
+  HMONITOR v38; // [rsp+88h] [rbp-31h] BYREF
+  int v39[2]; // [rsp+90h] [rbp-29h] BYREF
+  struct IApplicationViewCollection *v40; // [rsp+98h] [rbp-21h] BYREF
+  struct ISwitchThumbnailDeviceManager *v41; // [rsp+A0h] [rbp-19h] BYREF
+  struct IVirtualDesktopManagerInternal *v42[2]; // [rsp+A8h] [rbp-11h] BYREF
+  char v43; // [rsp+B8h] [rbp-1h]
   __int128 pvParam; // [rsp+C0h] [rbp+7h] BYREF
-  __int64 v46; // [rsp+D0h] [rbp+17h]
-  struct tagRECT v47; // [rsp+D8h] [rbp+1Fh] BYREF
+  __int64 v45; // [rsp+D0h] [rbp+17h]
+  struct tagRECT v46; // [rsp+D8h] [rbp+1Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+118h] [rbp+5Fh]
 
   *((_DWORD *)this + 44) = a2;
@@ -93,8 +92,8 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(
   }
   v33 = 0LL;
   v9 = *((_QWORD *)this + 4);
-  v10 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v9 + 112LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v33);
+  v10 = *(__int64 (__fastcall **)(__int64, struct IObjectArray **))(*(_QWORD *)v9 + 112LL);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v33);
   v11 = v10(v9, &v33);
   v12 = v11;
   if ( v11 < 0 )
@@ -106,12 +105,12 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(
       (const char *)(unsigned int)v11);
     goto LABEL_46;
   }
-  v43[1] = this;
-  v44 = 1;
+  v42[1] = this;
+  v43 = 1;
   if ( a2 == 5 )
   {
     pvParam = 0LL;
-    v46 = 0LL;
+    v45 = 0LL;
     if ( SystemParametersInfoW(0xAEu, 0x18u, &pvParam, 0) )
     {
       *((_BYTE *)this + 66) = (unsigned __int8)(BYTE12(pvParam) & 8) >> 3;
@@ -119,29 +118,29 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(
   }
   (*(void (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 1) + 184LL))(*((_QWORD *)this + 1), 2LL);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
-    (__int64)&v35,
+    &v35,
     v33);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::Iterator(
-    (__int64)&v37,
+    (__int64)&v36,
     (__int64)&v35,
     0);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::Iterator(
     (__int64)&pvParam,
     (__int64)&v35,
-    v36);
+    v35.right);
   while ( 1 )
   {
-    if ( v37 == (_DWORD)pvParam && v38[1] == v46 )
+    if ( v36 == (_DWORD)pvParam && v37[1] == v45 )
     {
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&pvParam + 1);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v38);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v35);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v37);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v35.left);
       v6 = 0;
       v12 = 0;
       goto LABEL_42;
     }
-    v13 = v38[0];
-    v34 = v38[0];
+    v13 = v37[0];
+    v34 = v37[0];
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v34);
     v14 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v13 + 48LL))(v13, &v32);
     if ( v14 < 0 )
@@ -159,18 +158,18 @@ __int64 __fastcall VirtualDesktopGestureContext::Initialize(
     }
 LABEL_29:
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v34);
-    ++v37;
-    details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::GetCurrentObject(&v37);
+    ++v36;
+    details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::GetCurrentObject(&v36);
   }
-  v15 = (*(__int64 (__fastcall **)(__int64, HMONITOR *))(*(_QWORD *)v13 + 40LL))(v13, &v39);
+  v15 = (*(__int64 (__fastcall **)(__int64, HMONITOR *))(*(_QWORD *)v13 + 40LL))(v13, &v38);
   v12 = v15;
   if ( v15 < 0 )
   {
     v27 = 1330LL;
     goto LABEL_40;
   }
-  v47 = 0LL;
-  v15 = (*(__int64 (__fastcall **)(__int64, struct tagRECT *))(*(_QWORD *)v13 + 72LL))(v13, &v47);
+  v46 = 0LL;
+  v15 = (*(__int64 (__fastcall **)(__int64, struct tagRECT *))(*(_QWORD *)v13 + 72LL))(v13, &v46);
   v12 = v15;
   if ( v15 < 0 )
   {
@@ -183,18 +182,18 @@ LABEL_40:
       (const char *)(unsigned int)v15);
     goto LABEL_41;
   }
-  *(_QWORD *)v40 = *((_QWORD *)this + 5);
-  v41 = (struct IApplicationViewCollection *)*((_QWORD *)this + 2);
-  v42 = (struct ISwitchThumbnailDeviceManager *)*((_QWORD *)this + 1);
-  v43[0] = *(struct IVirtualDesktopManagerInternal **)this;
+  *(_QWORD *)v39 = *((_QWORD *)this + 5);
+  v40 = (struct IApplicationViewCollection *)*((_QWORD *)this + 2);
+  v41 = (struct ISwitchThumbnailDeviceManager *)*((_QWORD *)this + 1);
+  v42[0] = *(struct IVirtualDesktopManagerInternal **)this;
   Microsoft::WRL::Details::Make<VirtualDesktopGestureWindow,IVirtualDesktopManagerInternal *,ISwitchThumbnailDeviceManager *,IApplicationViewCollection *,IImmersiveSettingsCache *,Geometry::CRect &,HMONITOR__ * &>(
     (__int64)&v31,
-    v43,
-    &v42,
+    v42,
     &v41,
-    (struct IImmersiveSettingsCache **)v40,
-    &v47,
-    &v39);
+    &v40,
+    (struct IImmersiveSettingsCache **)v39,
+    &v46,
+    &v38);
   if ( !v31 )
   {
     v12 = -2147024882;
@@ -264,8 +263,8 @@ LABEL_35:
 LABEL_41:
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v34);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&pvParam + 1);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v38);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v35);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v37);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v35.left);
 LABEL_42:
   if ( v6 )
   {
@@ -278,6 +277,6 @@ LABEL_42:
     }
   }
 LABEL_46:
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v33);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v33);
   return v12;
 }

@@ -50,7 +50,7 @@ unsigned __int64 __fastcall MiAllocateContiguousMemory(
   unsigned int v21; // ebx
   _DWORD *v22; // r14
   unsigned int *v23; // r13
-  __int64 v24; // r10
+  volatile signed __int64 *v24; // r10
   int v25; // r12d
   unsigned __int64 v26; // rsi
   unsigned __int64 ContiguousHeapPool; // rax
@@ -151,7 +151,7 @@ LABEL_9:
   {
     v23 = v22 + 1;
   }
-  v24 = (__int64)a7;
+  v24 = a7;
   v57 = v23;
   if ( (v48 & 2) == 0 && a7 == (volatile signed __int64 *)&MiSystemPartition && !v17 && v16 == 1 && v15 <= 0x200 )
   {
@@ -175,7 +175,7 @@ LABEL_9:
       {
         v19 = v51;
         v13 = 0LL;
-        v24 = (__int64)a7;
+        v24 = a7;
         goto LABEL_12;
       }
     }
@@ -202,7 +202,7 @@ LABEL_12:
       v64 = qword_140E2DE60 & ~(v15 - 1);
     }
     ContiguousPages = MiFindContiguousPagesEx(
-                        v24,
+                        (__int64)v24,
                         v56,
                         v55,
                         v18,
@@ -231,7 +231,7 @@ LABEL_12:
     v19 = v51;
     v28 &= ~0x8000000u;
     v18 = a4;
-    v24 = (__int64)a7;
+    v24 = a7;
   }
   v26 = v15 << 12;
   v58 = v15;

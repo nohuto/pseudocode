@@ -28,7 +28,7 @@ __int64 __fastcall CAutoplayDeviceHandler::Initialize(CAutoplayDeviceHandler *th
   const unsigned __int16 **v9; // r13
   unsigned __int64 v10; // r15
   unsigned __int64 v11; // r9
-  BOOL v12; // ebx
+  _BOOL8 v12; // rbx
   __int64 v13; // rdx
   int v14; // r12d
   HDPA v15; // rbx

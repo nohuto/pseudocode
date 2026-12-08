@@ -24,7 +24,7 @@ void __fastcall MiFreeToSubAllocatedRegion(_QWORD *P, __int64 a2, unsigned __int
   unsigned int v13; // ebp
   __int64 v14; // rdi
   unsigned __int64 v15; // rsi
-  __int64 v16; // r15
+  unsigned __int64 v16; // r15
   unsigned __int64 v17; // rdx
   unsigned int v18; // ecx
   unsigned int v19; // edx
@@ -53,7 +53,7 @@ void __fastcall MiFreeToSubAllocatedRegion(_QWORD *P, __int64 a2, unsigned __int
   v15 = (unsigned __int64)(a4 + 4095) >> 12;
   v16 = VadEvent + 8;
   LOCK_PAGE_TABLE_COMMITMENT(v10, v11);
-  RtlClearBitsEx(v16, (a3 - ((v14 | ((unsigned __int64)v12 << 32)) << 12)) >> 12, v15);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)v16, (a3 - ((v14 | ((unsigned __int64)v12 << 32)) << 12)) >> 12, v15);
   v17 = *(unsigned int *)(v16 + 44);
   v18 = *(_DWORD *)(v16 + 40) - v15;
   *(_DWORD *)(v16 + 40) = v18;
@@ -127,5 +127,5 @@ LABEL_20:
     MiUnlockAndDereferenceVad(P);
     return;
   }
-  MiDeleteVad(P);
+  MiDeleteVad((unsigned int *)P, 0LL, 0);
 }

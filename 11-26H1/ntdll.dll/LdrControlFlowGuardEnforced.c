@@ -27,5 +27,5 @@
 
 ULONG LdrControlFlowGuardEnforced(void)
 {
-  return qword_1801E0508 && (byte_1801E04EC & 1) == 0;
+  return LdrSystemDllInitBlock.CfgBitMap && (LdrSystemDllInitBlock.Flags & 1) == 0;
 }

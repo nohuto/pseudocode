@@ -38,7 +38,7 @@
  *     tip_details_GetKernelBaseModuleHandle
  */
 
-_OWORD *__fastcall tip2::details::shared_data<0,0,0>::start(__int64 a1, _OWORD *a2)
+_OWORD *__fastcall tip2::details::shared_data<0,0,0>::start(__int64 a1, IID *a2)
 {
   _RTL_CRITICAL_SECTION *v4; // rsi
   __int64 v5; // r8
@@ -103,7 +103,7 @@ _OWORD *__fastcall tip2::details::shared_data<0,0,0>::start(__int64 a1, _OWORD *
   }
   *(_QWORD *)(a1 + 240) = v11;
   *(_DWORD *)(a1 + 184) = 1;
-  *a2 = *(_OWORD *)(a1 + 144);
+  *a2 = *(IID *)(a1 + 144);
   if ( pv )
   {
     CoTaskMemFree(pv);
@@ -112,5 +112,5 @@ _OWORD *__fastcall tip2::details::shared_data<0,0,0>::start(__int64 a1, _OWORD *
   {
     LeaveCriticalSection(v4);
   }
-  return a2;
+  return &a2->Data1;
 }

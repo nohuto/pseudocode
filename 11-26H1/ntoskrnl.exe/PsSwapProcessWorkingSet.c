@@ -81,6 +81,6 @@ __int64 __fastcall PsSwapProcessWorkingSet(PEPROCESS Process, char a2)
     v9 = PspChangeProcessExecutionStateLegacy(Process);
   }
   v11 = v9;
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   return v11;
 }

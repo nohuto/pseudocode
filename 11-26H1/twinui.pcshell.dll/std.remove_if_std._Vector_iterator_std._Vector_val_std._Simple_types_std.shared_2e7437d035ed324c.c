@@ -13,29 +13,37 @@ __int64 **__fastcall std::remove_if_std::_Vector_iterator_std::_Vector_val_std::
         __int64 *a3,
         __int64 *a4)
 {
-  __int64 *i; // rdi
-  __int64 *j; // rsi
+  HSTRING_HEADER *v6; // rdi
+  HSTRING_HEADER *i; // rsi
   __int64 **result; // rax
 
-  for ( i = a2; i != a3; i += 2 )
+  v6 = (HSTRING_HEADER *)a2;
+  if ( a2 != a3 )
   {
-    if ( lambda_d3d99d077aa6088e001c766fa29bfd0f_::operator()(a4, i) )
+    do
     {
-      break;
-    }
-  }
-  if ( i != a3 )
-  {
-    for ( j = i + 2; j != a3; j += 2 )
-    {
-      if ( !lambda_d3d99d077aa6088e001c766fa29bfd0f_::operator()(a4, j) )
+      if ( lambda_d3d99d077aa6088e001c766fa29bfd0f_::operator()(a4, v6) )
       {
-        std::shared_ptr<KBViewInfo>::operator=(i, j);
-        i += 2;
+        break;
+      }
+      v6 = (HSTRING_HEADER *)((char *)v6 + 16);
+    }
+    while ( v6 != (HSTRING_HEADER *)a3 );
+  }
+  if ( v6 != (HSTRING_HEADER *)a3 )
+  {
+    for ( i = (HSTRING_HEADER *)&v6->Reserved.Reserved2[16];
+          i != (HSTRING_HEADER *)a3;
+          i = (HSTRING_HEADER *)((char *)i + 16) )
+    {
+      if ( !lambda_d3d99d077aa6088e001c766fa29bfd0f_::operator()(a4, i) )
+      {
+        std::shared_ptr<KBViewInfo>::operator=(v6, i);
+        v6 = (HSTRING_HEADER *)((char *)v6 + 16);
       }
     }
   }
   result = a1;
-  *a1 = i;
+  *a1 = (__int64 *)v6;
   return result;
 }

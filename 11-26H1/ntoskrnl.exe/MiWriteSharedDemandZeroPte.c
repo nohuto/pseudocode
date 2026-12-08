@@ -25,7 +25,7 @@ __int64 __fastcall MiWriteSharedDemandZeroPte(_QWORD *a1, unsigned __int64 a2, _
   __int64 v13; // rbx
   __int64 result; // rax
   int v15; // ecx
-  unsigned int v16; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+50h] [rbp+8h] BYREF
 
   v3 = a1[1];
   v5 = a1[41];
@@ -51,7 +51,7 @@ __int64 __fastcall MiWriteSharedDemandZeroPte(_QWORD *a1, unsigned __int64 a2, _
   MiUpdateCloneReducedCommit(a2, 1);
   _InterlockedAnd64((volatile signed __int64 *)(a2 + 16), 0x7FFFFFFFFFFFFFFFuLL);
   PrototypePteDirect = MiMakePrototypePteDirect(a2);
-  v16 = 0;
+  v16.Value = 0;
   v13 = PrototypePteDirect | 8;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
   {

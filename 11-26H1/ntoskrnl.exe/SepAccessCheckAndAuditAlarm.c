@@ -127,14 +127,14 @@ __int64 __fastcall SepAccessCheckAndAuditAlarm(
   char v52; // r13
   PACCESS_TOKEN v53; // rcx
   struct _KTHREAD *CurrentThread; // rax
-  _DWORD *TokenTrustLevel; // rax
+  _DWORD *v55; // rax
   PERESOURCE *v56; // rbx
   char v57; // r11
   char v58; // si
   char v59; // r15
   int v60; // r13d
   char IsOwner; // al
-  __int16 *v62; // rcx
+  unsigned __int16 *v62; // rcx
   __int64 v63; // rax
   __int64 v64; // rax
   ACL *v65; // rcx
@@ -161,7 +161,7 @@ __int64 __fastcall SepAccessCheckAndAuditAlarm(
   int v86; // ecx
   unsigned int v87; // r9d
   int v88; // edx
-  unsigned int *v89; // r15
+  ACL *v89; // r15
   __int64 v90; // r13
   PVOID v91; // r8
   _QWORD *v92; // rax
@@ -283,7 +283,7 @@ __int64 __fastcall SepAccessCheckAndAuditAlarm(
   char v209; // [rsp+D1h] [rbp-227h] BYREF
   char v210[2]; // [rsp+D2h] [rbp-226h] BYREF
   char v211[4]; // [rsp+D4h] [rbp-224h] BYREF
-  unsigned int *v212; // [rsp+D8h] [rbp-220h]
+  int *v212; // [rsp+D8h] [rbp-220h]
   unsigned int v213; // [rsp+E0h] [rbp-218h]
   PVOID v214; // [rsp+E8h] [rbp-210h]
   struct _SECURITY_SUBJECT_CONTEXT v215; // [rsp+F0h] [rbp-208h] BYREF
@@ -291,7 +291,7 @@ __int64 __fastcall SepAccessCheckAndAuditAlarm(
   PVOID v217; // [rsp+118h] [rbp-1E0h] BYREF
   unsigned int *v218; // [rsp+120h] [rbp-1D8h]
   unsigned __int8 *v219; // [rsp+128h] [rbp-1D0h]
-  unsigned int *v220; // [rsp+130h] [rbp-1C8h]
+  int *v220; // [rsp+130h] [rbp-1C8h]
   __int64 v221; // [rsp+138h] [rbp-1C0h] BYREF
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+140h] [rbp-1B8h] BYREF
   unsigned __int16 *v223; // [rsp+160h] [rbp-198h]
@@ -330,14 +330,14 @@ __int64 __fastcall SepAccessCheckAndAuditAlarm(
   _DWORD v256[8]; // [rsp+280h] [rbp-78h] BYREF
   __int128 v257; // [rsp+2A0h] [rbp-58h] BYREF
 
-  v220 = (unsigned int *)a4;
+  v220 = a4;
   v227 = a1;
   v213 = a12;
   v236 = a1;
   v249 = a2;
   v225 = a3;
   v224 = a4;
-  v212 = (unsigned int *)a5;
+  v212 = a5;
   v18 = Source;
   v226 = Source;
   v223 = Source;
@@ -470,7 +470,7 @@ LABEL_23:
       ClientToken = SubjectContext.ClientToken;
     }
     v215.PrimaryToken = ClientToken;
-    if ( !SeCheckAuditPrivilege((__int64 *)&SubjectContext, AccessMode) )
+    if ( !SeCheckAuditPrivilege(&SubjectContext, AccessMode) )
     {
       if ( (a10 & 1) == 0 )
       {
@@ -543,11 +543,11 @@ LABEL_36:
     v216 = v21;
     if ( v21 >= 0 )
     {
-      v21 = SepProbeAndCaptureString_U(v220, (__int64)&v235);
+      v21 = SepProbeAndCaptureString_U((unsigned int *)v220, (__int64)&v235);
       v216 = v21;
       if ( v21 >= 0 )
       {
-        v21 = SepProbeAndCaptureString_U(v212, (__int64)&v244);
+        v21 = SepProbeAndCaptureString_U((unsigned int *)v212, (__int64)&v244);
         v216 = v21;
       }
     }
@@ -645,7 +645,7 @@ LABEL_36:
         v21 = SePrivilegePolicyCheck(
                 &a8,
                 (_DWORD *)&v215.ClientToken + 1,
-                (__int64 *)&SubjectContext,
+                &SubjectContext,
                 0LL,
                 (__int64)&P,
                 AccessMode);
@@ -678,7 +678,7 @@ LABEL_87:
               }
               v197 = 1;
               v47 = (int *)&Pool2[v201];
-              v212 = (unsigned int *)v47;
+              v212 = v47;
               v48 = 0;
               for ( i = v201; v48 < i; ++v48 )
               {
@@ -691,7 +691,7 @@ LABEL_87:
               v20 = &v206;
               v218 = &v206;
               v197 = 0;
-              v212 = (unsigned int *)&v203;
+              v212 = &v203;
             }
             v50 = a8;
             goto LABEL_95;
@@ -701,7 +701,7 @@ LABEL_87:
           v60 = 0;
           IsOwner = SepTokenIsOwner((__int64)v215.PrimaryToken, (__int64)v214);
           v196[2] = IsOwner;
-          v62 = (__int16 *)v226;
+          v62 = v226;
           if ( !SepRmEnforceCap || (*v226 & 0x10) == 0 )
           {
 LABEL_126:
@@ -713,7 +713,7 @@ LABEL_126:
             {
               goto LABEL_131;
             }
-            if ( *v62 >= 0 )
+            if ( (*v62 & 0x8000u) == 0 )
             {
               v65 = (ACL *)*((_QWORD *)v214 + 4);
             }
@@ -780,7 +780,7 @@ LABEL_157:
                   }
                   v197 = 1;
                   v74 = (int *)&v73[v201];
-                  v212 = (unsigned int *)v74;
+                  v212 = v74;
                   v75 = 0;
                   for ( j = v201; v75 < j; ++v75 )
                   {
@@ -811,7 +811,7 @@ LABEL_157:
                 v218 = &v206;
                 v80 = &v203;
               }
-              v212 = (unsigned int *)v80;
+              v212 = v80;
               v256[0] = v60;
               v81 = v215.PrimaryToken;
               SepAccessCheck(
@@ -834,7 +834,7 @@ LABEL_157:
                 &v217,
                 v196,
                 &v196[1]);
-              if ( SepRmEnforceCap && (*v212 & 0x80000000) == 0 && v200 )
+              if ( SepRmEnforceCap && *v212 >= 0 && v200 )
               {
                 if ( a17 )
                 {
@@ -850,12 +850,12 @@ LABEL_170:
                     v26 = v214;
                     goto LABEL_418;
                   }
-                  v220 = (unsigned int *)&v82[v77];
+                  v220 = &v82[v77];
                 }
                 else
                 {
                   v207 = &v247;
-                  v220 = (unsigned int *)&v241;
+                  v220 = &v241;
                 }
                 if ( v201 )
                 {
@@ -878,7 +878,7 @@ LABEL_170:
                   v87 = ClientToken_high;
                   v88 = v202 | ClientToken_high;
                   LODWORD(v225) = v202 | ClientToken_high;
-                  v89 = v227;
+                  v89 = (ACL *)v227;
                   while ( 1 )
                   {
                     v90 = *(_QWORD *)(v83 + 8 * v84 + 64);
@@ -890,7 +890,7 @@ LABEL_170:
                     if ( !v217 )
                     {
                       LODWORD(v77) = (unsigned __int8)v77;
-                      if ( (int)AuthzBasepInitializeResourceClaimsFromSacl((__int64)v89, &v217) < 0 )
+                      if ( (int)AuthzBasepInitializeResourceClaimsFromSacl(v89, &v217) < 0 )
                       {
                         LODWORD(v77) = 1;
                       }
@@ -1007,7 +1007,7 @@ LABEL_213:
                     AccessMode,
                     (unsigned int *)v207,
                     0LL,
-                    (int *)v220,
+                    v220,
                     a17,
                     v196[2],
                     (__int64)v256,
@@ -1026,7 +1026,7 @@ LABEL_213:
                   }
                   v199 = 1;
                   LOBYTE(v77) = (_BYTE)v236;
-                  v89 = v227;
+                  v89 = (ACL *)v227;
                   goto LABEL_224;
                 }
 LABEL_226:
@@ -1050,7 +1050,7 @@ LABEL_226:
                   SepConstrainByMandatory((__int64)&v251, v50, (int *)v20, v212, 0LL, a17 != 0 ? v213 : 0);
                 }
                 IsEnabledDeviceUsageNoInline = Feature_OutsideInProtection__private_IsEnabledDeviceUsageNoInline();
-                k = (int *)v212;
+                k = v212;
                 v112 = a17;
                 if ( IsEnabledDeviceUsageNoInline )
                 {
@@ -1070,7 +1070,7 @@ LABEL_226:
                   {
                     v116 = 0;
                     v117 = v201;
-                    for ( k = (int *)v212; v116 < v117; ++v116 )
+                    for ( k = v212; v116 < v117; ++v116 )
                     {
                       v20[v116] = v206;
                       k[v116] = v203;
@@ -1087,7 +1087,7 @@ LABEL_226:
               }
               v112 = a17;
 LABEL_241:
-              k = (int *)v212;
+              k = v212;
 LABEL_242:
               if ( !v109 )
               {
@@ -1129,7 +1129,7 @@ LABEL_244:
                 }
                 v197 = 1;
                 v122 = (int *)&v121[v201];
-                v212 = (unsigned int *)v122;
+                v212 = v122;
                 v123 = 0;
                 for ( m = v201; v123 < m; ++v123 )
                 {
@@ -1146,7 +1146,7 @@ LABEL_262:
               v20 = &v206;
               v218 = &v206;
               v197 = 0;
-              v212 = (unsigned int *)&v203;
+              v212 = &v203;
               v50 = v202;
 LABEL_96:
               v52 = 0;
@@ -1178,14 +1178,14 @@ LABEL_104:
                     CurrentThread = KeGetCurrentThread();
                     --CurrentThread->KernelApcDisable;
                     ExAcquireResourceSharedLite(*((PERESOURCE *)v53 + 6), 1u);
-                    TokenTrustLevel = SepLocateTokenTrustLevel((__int64 *)&SubjectContext);
+                    v55 = SepLocateTokenTrustLevel(&SubjectContext);
                     HandleInformation = v50 | v51;
                     v56 = (PERESOURCE *)v215.PrimaryToken;
                     SeLogAccessFailure(
                       (char *)v215.PrimaryToken,
                       0LL,
                       0LL,
-                      (ULONGLONG)TokenTrustLevel,
+                      (ULONGLONG)v55,
                       (__int64)v214,
                       HandleInformation,
                       v57);
@@ -1296,7 +1296,7 @@ LABEL_365:
               }
 LABEL_368:
               ClientToken_high |= v202;
-              v169 = (int *)v212;
+              v169 = v212;
               SepExamineSaclEx(
                 (__int64)v168,
                 (__int64)v166,
@@ -1305,7 +1305,7 @@ LABEL_368:
                 v221,
                 v201,
                 a17,
-                (int *)v212,
+                v212,
                 v20,
                 v219,
                 v196[2],
@@ -1445,7 +1445,7 @@ LABEL_384:
                 if ( a17 )
                 {
                   v230 = 0;
-                  v175 = (int *)v212;
+                  v175 = v212;
                   v176 = v199;
                   if ( v212 )
                   {
@@ -1542,7 +1542,7 @@ LABEL_383:
               v218 = &v206;
               v128 = &v203;
             }
-            v212 = (unsigned int *)v128;
+            v212 = v128;
             v256[0] = v60;
             v129 = v215.PrimaryToken;
             SepAccessCheck(
@@ -1565,7 +1565,7 @@ LABEL_383:
               &v217,
               v196,
               &v196[1]);
-            if ( SepRmEnforceCap && (*v212 & 0x80000000) == 0 && v200 )
+            if ( SepRmEnforceCap && *v212 >= 0 && v200 )
             {
               if ( a17 )
               {
@@ -1576,13 +1576,13 @@ LABEL_383:
                 {
                   goto LABEL_170;
                 }
-                v220 = (unsigned int *)&v130[v125];
+                v220 = &v130[v125];
               }
               else
               {
                 v27 = &v247;
                 v207 = &v247;
-                v220 = (unsigned int *)&v241;
+                v220 = &v241;
               }
               if ( v201 )
               {
@@ -1616,7 +1616,7 @@ LABEL_383:
                   if ( !v217 )
                   {
                     LODWORD(v125) = (unsigned __int8)v125;
-                    if ( (int)AuthzBasepInitializeResourceClaimsFromSacl((__int64)v227, &v217) < 0 )
+                    if ( (int)AuthzBasepInitializeResourceClaimsFromSacl((ACL *)v227, &v217) < 0 )
                     {
                       LODWORD(v125) = 1;
                     }
@@ -1735,7 +1735,7 @@ LABEL_314:
                   AccessMode,
                   (unsigned int *)v207,
                   0LL,
-                  (int *)v220,
+                  v220,
                   a17,
                   v196[2],
                   (__int64)v256,
@@ -1799,7 +1799,7 @@ LABEL_342:
                 {
                   v161 = 0;
                   v162 = v201;
-                  for ( k = (int *)v212; v161 < v162; ++v161 )
+                  for ( k = v212; v161 < v162; ++v161 )
                   {
                     v20[v161] = v206;
                     k[v161] = v203;
@@ -1818,13 +1818,13 @@ LABEL_342:
             v159 = a17;
 LABEL_341:
             v158 = v213;
-            k = (int *)v212;
+            k = v212;
             goto LABEL_342;
           }
           if ( KeGetCurrentIrql() >= 2u )
           {
 LABEL_125:
-            v62 = (__int16 *)v226;
+            v62 = v226;
             goto LABEL_126;
           }
           if ( (*v226 & 0x8000u) == 0 )
@@ -1846,7 +1846,7 @@ LABEL_124:
           v227 = v66;
           if ( v66 )
           {
-            ScopedPolicySid = (void *)SepGetScopedPolicySid((__int64)v66);
+            ScopedPolicySid = (void *)SepGetScopedPolicySid((ACL *)v66);
             if ( ScopedPolicySid )
             {
               v68 = (int)SepRmReferenceFindCap(ScopedPolicySid, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v233) < 0;

@@ -30,7 +30,7 @@ __int64 __fastcall CEndpointCharacteristics::SetCurrentEffectPackInternal(
   __int64 v5; // r9
   __int128 *v6; // rcx
   int v7; // r14d
-  unsigned int v8; // ebx
+  int v8; // ebx
   _DWORD *v9; // r8
   _QWORD *LockSemaphore; // rax
   GUID *v11; // rax
@@ -51,7 +51,7 @@ __int64 __fastcall CEndpointCharacteristics::SetCurrentEffectPackInternal(
   int EffectPackContexts; // eax
   int v27; // eax
   int v28; // [rsp+50h] [rbp-98h] BYREF
-  unsigned int v29; // [rsp+54h] [rbp-94h] BYREF
+  int v29; // [rsp+54h] [rbp-94h] BYREF
   _RTL_CRITICAL_SECTION *v30; // [rsp+58h] [rbp-90h] BYREF
   const wchar_t *v31; // [rsp+60h] [rbp-88h] BYREF
   GUID *v32; // [rsp+68h] [rbp-80h] BYREF
@@ -109,9 +109,7 @@ __int64 __fastcall CEndpointCharacteristics::SetCurrentEffectPackInternal(
       (CEndpointCharacteristics *)this,
       (struct _LAST_SET_EFFECTPACK_METADATA *)&Buf2);
     Buf1 = *(_OWORD *)*((_QWORD *)*a2 + 196);
-    if ( memcmp_0(&Buf1, &Buf2, 0x10uLL)
-      || v7 != LODWORD(v36[0])
-      || *(_QWORD *)((char *)v36 + 4) != (v8 | 0x100000000LL) )
+    if ( memcmp_0(&Buf1, &Buf2, 0x10uLL) || v7 != LODWORD(v36[0]) || v8 != HIDWORD(v36[0]) || LODWORD(v36[1]) != 1 )
     {
       v15 = CEndpointCharacteristics::ClearMixFormatCache((__int64)this, 0);
       if ( v15 < 0 )
@@ -225,7 +223,7 @@ __int64 __fastcall CEndpointCharacteristics::SetCurrentEffectPackInternal(
         (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
         (const char *)(unsigned int)v27);
     }
-    std::shared_ptr<EffectPack>::operator=(&this[9].LockSemaphore, a2);
+    std::shared_ptr<EffectPack>::operator=((_RTL_CRITICAL_SECTION *)((char *)this + 384), a2);
     CEndpointCharacteristics::PersistLastSetEffectPack((__int64)this, (__int64 *)a2);
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)g_policyConfigInternal + 56LL))(
       g_policyConfigInternal,
@@ -238,7 +236,7 @@ __int64 __fastcall CEndpointCharacteristics::SetCurrentEffectPackInternal(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x6AB,
-                           (unsigned int)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
+                           (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
                            v18);
   }
   return result;

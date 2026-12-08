@@ -93,7 +93,11 @@ LABEL_22:
     }
     *Pool = WorkItem;
     Pool[1] = Irp;
-    IoQueueWorkItem(WorkItem, RaidAdapterSendPowerToMiniportWorkItemRoutine, NormalWorkQueue, Pool);
+    IoQueueWorkItem(
+      WorkItem,
+      (PIO_WORKITEM_ROUTINE)RaidAdapterSendPowerToMiniportWorkItemRoutine,
+      NormalWorkQueue,
+      Pool);
     if ( StorEtwLoggingEnabled )
     {
       Guid = 0LL;
@@ -113,7 +117,7 @@ LABEL_22:
   }
   else
   {
-    Status = RaidPowerPassToMiniPort((__int64)DeviceObject, (__int64)Irp, (__int64)RaidAdapterDevicePowerUpSrbComplete);
+    Status = RaidPowerPassToMiniPort(DeviceObject, Irp, (__int64)RaidAdapterDevicePowerUpSrbComplete);
     if ( Status < 0 )
     {
       goto LABEL_22;

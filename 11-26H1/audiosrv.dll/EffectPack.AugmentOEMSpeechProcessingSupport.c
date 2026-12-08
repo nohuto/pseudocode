@@ -34,7 +34,7 @@ __int64 __fastcall EffectPack::AugmentOEMSpeechProcessingSupport(
   unsigned __int64 v4; // r15
   struct _tagpropertykey *v6; // rax
   BOOL v7; // ecx
-  unsigned __int64 *v8; // r12
+  _RTL_CRITICAL_SECTION *v8; // r12
   struct SystemEffectDescriptor *v9; // rax
   struct IPropertyStore *v10; // rdx
   int AECInsertionPolicy; // ebx
@@ -118,9 +118,9 @@ __int64 __fastcall EffectPack::AugmentOEMSpeechProcessingSupport(
     v45[0] = 0;
     memset_0(v52, 255, 0x44uLL);
     LODWORD(v52[0]) = 5;
-    v8 = (unsigned __int64 *)((char *)this + 1456);
+    v8 = (_RTL_CRITICAL_SECTION *)((char *)this + 1456);
     v9 = (struct SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                            (unsigned __int64 *)this + 182,
+                                            (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
                                             v4);
     v46 = *a3;
     AECInsertionPolicy = EffectPolicy::GetAECInsertionPolicy(
@@ -176,7 +176,7 @@ LABEL_8:
             v22 = 3234LL;
             goto LABEL_19;
           }
-          v8 = (unsigned __int64 *)((char *)this + 1456);
+          v8 = (_RTL_CRITICAL_SECTION *)((char *)this + 1456);
         }
         if ( v16 != 1 && v16 != 2 )
         {
@@ -302,7 +302,7 @@ LABEL_19:
           return (unsigned int)v21;
         }
         v23 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                          (unsigned __int64 *)this + 182,
+                                          (_RTL_CRITICAL_SECTION *)((char *)this + 1456),
                                           v4);
         v49 = 0LL;
         *(struct _GUID *)v45 = *a3;

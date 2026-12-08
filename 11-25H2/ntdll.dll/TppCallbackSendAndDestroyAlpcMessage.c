@@ -9,19 +9,19 @@
  *     ZwAlpcSendWaitReceivePort
  */
 
-__int64 __fastcall TppCallbackSendAndDestroyAlpcMessage(__int64 a1)
+__int64 __fastcall TppCallbackSendAndDestroyAlpcMessage(_TP_CALLBACK_INSTANCE *a1)
 {
   unsigned __int32 v2; // ebx
 
   v2 = ZwAlpcSendWaitReceivePort(
-         *(HANDLE *)(a1 + 216),
-         *(_DWORD *)(a1 + 224),
-         *(PPORT_MESSAGE *)(a1 + 208),
+         a1->DeferredWork.AlpcSendMessagePort,
+         a1->DeferredWork.AlpcSendMessageFlags,
+         a1->DeferredWork.AlpcSendMessage,
          0LL,
          0LL,
          0LL,
          0LL,
          0LL);
-  RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, *(PVOID *)(a1 + 208));
+  RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, a1->DeferredWork.AlpcSendMessage);
   return v2;
 }

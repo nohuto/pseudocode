@@ -26,11 +26,11 @@ __int64 __fastcall CPlaybackManager::ApplicationChanged(
   __int64 v11; // rcx
   _RTL_CRITICAL_SECTION *v12; // rcx
   unsigned __int64 k; // rax
-  __int64 v15; // rdi
+  HANDLE *v15; // rdi
   _RTL_CRITICAL_SECTION *v16; // rsi
-  __int64 (__fastcall ***LockSemaphore)(_QWORD, GUID *, __int64 *); // rsi
+  __int64 (__fastcall ***LockSemaphore)(HANDLE, GUID *, __int64 *); // rsi
   __int64 v18; // r15
-  __int64 (__fastcall *v19)(_QWORD, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v19)(HANDLE, GUID *, __int64 *); // rbx
   int v20; // ebx
   __int64 v21; // rcx
   __int64 v22; // rbx
@@ -87,7 +87,7 @@ __int64 __fastcall CPlaybackManager::ApplicationChanged(
             Pointer = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v33 + 24LL))(v33, &v43);
             if ( Pointer >= 0 )
             {
-              LockSemaphore = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a1[1].LockSemaphore;
+              LockSemaphore = (__int64 (__fastcall ***)(HANDLE, GUID *, __int64 *))a1[1].LockSemaphore;
               v18 = v43;
               v44[0] = &v39;
               v44[1] = &v40;
@@ -208,7 +208,7 @@ LABEL_13:
   {
     if ( *(_DWORD *)((char *)&unk_180422FF8 + k) == a3 )
     {
-      v15 = (__int64)&a1[-4].LockSemaphore;
+      v15 = &a1[-4].LockSemaphore;
       if ( LOBYTE(a1[4].LockCount) )
       {
         v16 = a1 + 3;
@@ -234,7 +234,7 @@ LABEL_13:
                 v31 = _lambda_69cb6301faf848a42c2f525668ff57c4_::_lambda_69cb6301faf848a42c2f525668ff57c4_(
                         v44,
                         (__int64)&Pointer,
-                        v15,
+                        (__int64)v15,
                         (__int64)&pv,
                         (__int64)&v34,
                         (__int64)&v45);

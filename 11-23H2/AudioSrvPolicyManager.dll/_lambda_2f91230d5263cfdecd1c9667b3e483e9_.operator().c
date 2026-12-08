@@ -37,16 +37,16 @@ void __fastcall lambda_2f91230d5263cfdecd1c9667b3e483e9_::operator()(__int64 a1,
     v6 = *(const wchar_t **)v6;
   }
   v7 = g_ApplicationManager;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v8 = "HAC_INTERACTIVE";
     if ( !v3 )
     {
       v8 = "HAC_NON_INTERACTIVE";
     }
-    WPP_SF_Sis(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)"HAC_NON_INTERACTIVE", a3, v6, v5, v8);
+    WPP_SF_Sis(WPP_GLOBAL_Control->Logger, (__int64)"HAC_NON_INTERACTIVE", a3, v6, v5, v8);
   }
   v9 = 0;
   v10 = 0LL;

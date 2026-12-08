@@ -23,7 +23,7 @@ void __fastcall CSharedStreamGroupProxy::RefreshAposEffectStates(_RTL_RUN_ONCE *
   int EffectsFromMFXInstantiatedForDiscovery; // eax
   __int64 *Ptr; // rsi
   __int64 v7; // r14
-  __int64 (__fastcall *v8)(__int64, _QWORD *, __int64 *, _RTL_RUN_ONCE); // rdi
+  __int64 (__fastcall *v8)(__int64, _QWORD *, signed __int64 *, _RTL_RUN_ONCE); // rdi
   _RTL_RUN_ONCE v9; // rbx
   int v10; // eax
   __int64 v11; // rbx
@@ -31,7 +31,7 @@ void __fastcall CSharedStreamGroupProxy::RefreshAposEffectStates(_RTL_RUN_ONCE *
   __int64 v13; // rax
   __int64 v14; // rdx
   __int64 v15; // r9
-  _QWORD *v16; // r8
+  _RTL_RUN_ONCE v16; // r8
   _QWORD *i; // rax
   __int64 v18; // rcx
   __int64 v19; // rax
@@ -43,7 +43,7 @@ void __fastcall CSharedStreamGroupProxy::RefreshAposEffectStates(_RTL_RUN_ONCE *
   __int128 v25; // [rsp+60h] [rbp-20h] BYREF
   __int64 v26; // [rsp+70h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
-  __int64 v28; // [rsp+B0h] [rbp+30h] BYREF
+  signed __int64 v28; // [rsp+B0h] [rbp+30h] BYREF
   __int64 v29; // [rsp+B8h] [rbp+38h] BYREF
   __int64 *v30; // [rsp+C0h] [rbp+40h] BYREF
 
@@ -92,7 +92,7 @@ void __fastcall CSharedStreamGroupProxy::RefreshAposEffectStates(_RTL_RUN_ONCE *
       v23[0] = 0LL;
       v23[1] = 0LL;
       LODWORD(v28) = 0;
-      v8 = *(__int64 (__fastcall **)(__int64, _QWORD *, __int64 *, _RTL_RUN_ONCE))(*(_QWORD *)v7 + 56LL);
+      v8 = *(__int64 (__fastcall **)(__int64, _QWORD *, signed __int64 *, _RTL_RUN_ONCE))(*(_QWORD *)v7 + 56LL);
       v9.Ptr = this[228].Ptr;
       wil::unique_any_array_ptr<AudioEffectInternal,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter>::reset((__int64)v23);
       v10 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))v8)(v7, v23, &v28, (_RTL_RUN_ONCE)v9.Ptr);
@@ -125,8 +125,8 @@ LABEL_11:
       v15 = 3 * v13;
       if ( *(_DWORD *)(v14 + 24 * v13 + 16) )
       {
-        v16 = this[35].Ptr;
-        for ( i = this[34].Ptr; i != v16; i += 2 )
+        v16.Ptr = this[35].Ptr;
+        for ( i = this[34].Ptr; i != v16.Ptr; i += 2 )
         {
           v18 = *i - *(_QWORD *)(v14 + 8 * v15);
           if ( *i == *(_QWORD *)(v14 + 8 * v15) )
@@ -138,7 +138,7 @@ LABEL_11:
             break;
           }
         }
-        if ( i == v16 )
+        if ( i == v16.Ptr )
         {
           v19 = v25;
           if ( (_QWORD)v25 == *((_QWORD *)&v25 + 1) )

@@ -64,9 +64,9 @@ __int64 __fastcall RtlpFindVersionResource(__int64 a1, unsigned __int64 a2)
   }
   if ( RtlpCheckBounds((unsigned __int64)&_ImageBase, v2, (unsigned __int64)&_ImageBase, v2)
     && RtlpCheckBounds(v4, 0x40uLL, v5, v6)
-    && LOWORD(_ImageBase.unused) == 23117
-    && (int)off_18000003C < v8
-    && RtlpCheckBounds((unsigned __int64)off_18000003C + v7, 0x108uLL, v7, v8)
+    && _ImageBase.e_magic == 23117
+    && _ImageBase.e_lfanew < v8
+    && RtlpCheckBounds(_ImageBase.e_lfanew + v7, 0x108uLL, v7, v8)
     && *(_DWORD *)v11 == 17744 )
   {
     v12 = *(unsigned __int16 *)(v11 + 20);

@@ -16,14 +16,13 @@ __int64 __fastcall CAppLayoutItem::Clone(CAppLayoutItem *this, struct IAppLayout
   __int64 *v5; // rbx
   int Instance_Clone; // ebx
   __int64 v8; // [rsp+30h] [rbp-28h]
-  struct IAppLayoutItem *v9; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v10; // [rsp+68h] [rbp+10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v9; // [rsp+60h] [rbp+8h] BYREF
 
   *a2 = 0LL;
   v4 = (RTL_SRWLOCK *)((char *)this + 24);
   AcquireSRWLockShared((PSRWLOCK)this + 3);
-  v9 = 0LL;
-  v5 = (__int64 *)*Microsoft::WRL::ComPtr<IImmersiveApplicationArrayService>::operator&((__int64)&v9, &v10);
+  v9.Ptr = 0LL;
+  v5 = (__int64 *)*Microsoft::WRL::ComPtr<IImmersiveApplicationArrayService>::operator&((__int64)&v9, &v9.Size);
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(v5);
   Instance_Clone = CAppLayoutItem::s_CreateInstance_Clone(
                      *((_DWORD *)this + 8),
@@ -36,8 +35,8 @@ __int64 __fastcall CAppLayoutItem::Clone(CAppLayoutItem *this, struct IAppLayout
                      v5);
   if ( Instance_Clone >= 0 )
   {
-    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v9);
-    *a2 = v9;
+    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v9);
+    *a2 = (struct IAppLayoutItem *)v9.Ptr;
     Instance_Clone = 0;
   }
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v9);

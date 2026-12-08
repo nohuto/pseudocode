@@ -14,7 +14,7 @@ __int64 __fastcall CAPOProcessingHostObject::RuntimeClassInitialize(
 {
   __int64 v3; // rcx
 
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)this + 3, (__int64)a2);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)this + 3, a2);
   v3 = *((_QWORD *)this + 4);
   *((_QWORD *)this + 4) = 0LL;
   if ( v3 )

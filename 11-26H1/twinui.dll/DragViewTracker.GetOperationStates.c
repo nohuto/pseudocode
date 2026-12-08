@@ -16,7 +16,7 @@ __int64 __fastcall DragViewTracker::GetOperationStates(
         struct _GUID *a2,
         enum DRAG_VIEW_OPERATION_STATES *a3)
 {
-  DragViewTracker *v4; // rbx
+  RTL_SRWLOCK *v4; // rbx
   unsigned int v5; // esi
   _QWORD *v7; // rcx
   _QWORD *v8; // rax
@@ -28,11 +28,11 @@ __int64 __fastcall DragViewTracker::GetOperationStates(
   RTL_SRWLOCK *v15; // [rsp+60h] [rbp+18h] BYREF
   __int64 v16; // [rsp+68h] [rbp+20h] BYREF
 
-  v4 = (DragViewTracker *)this;
+  v4 = this;
   v5 = 0;
   *(_DWORD *)a3 = 0;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&v15, this + 9);
-  v4 = (DragViewTracker *)((char *)v4 + 48);
+  v4 += 6;
   std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
     (__int64)v4,
     &v16);

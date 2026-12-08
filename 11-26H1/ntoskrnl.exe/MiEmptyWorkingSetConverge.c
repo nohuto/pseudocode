@@ -14,7 +14,7 @@
 __int64 __fastcall MiEmptyWorkingSetConverge(__int64 a1, __int16 a2)
 {
   _QWORD *v2; // rbp
-  __int64 v3; // rbx
+  _MMSUPPORT_FULL *v3; // rbx
   int v4; // r14d
   KIRQL v5; // si
   BOOL v6; // r15d
@@ -25,15 +25,15 @@ __int64 __fastcall MiEmptyWorkingSetConverge(__int64 a1, __int16 a2)
   __int64 v12; // rdx
   int v13; // ecx
   __int64 result; // rax
-  __int64 v15; // [rsp+20h] [rbp-58h]
+  __int64 AddedLeafPages; // [rsp+20h] [rbp-58h]
   __int64 v16; // [rsp+28h] [rbp-50h]
   int v17; // [rsp+80h] [rbp+8h]
   unsigned int v18; // [rsp+88h] [rbp+10h]
   int v19; // [rsp+90h] [rbp+18h]
-  __int64 v20; // [rsp+98h] [rbp+20h]
+  _MMWSL_INSTANCE *VmWorkingSetList; // [rsp+98h] [rbp+20h]
 
   v2 = *(_QWORD **)(a1 + 184);
-  v3 = *(_QWORD *)(a1 + 32);
+  v3 = *(_MMSUPPORT_FULL **)(a1 + 32);
   v4 = 0;
   v5 = *(_BYTE *)(a1 + 9);
   v18 = 0;
@@ -45,11 +45,11 @@ __int64 __fastcall MiEmptyWorkingSetConverge(__int64 a1, __int16 a2)
   {
     v2[1] = -1LL;
     v2[6] = -1LL;
-    v6 = (*(_DWORD *)(v3 + 184) & 0xF) != 0;
+    v6 = (v3->Instance.Flags.EntireFlags & 0xF) != 0;
   }
   v9 = a2 & 0x100;
-  v20 = *(_QWORD *)(v3 + 16);
-  v15 = *(_QWORD *)(v20 + 64);
+  VmWorkingSetList = v3->Instance.VmWorkingSetList;
+  AddedLeafPages = VmWorkingSetList->AddedLeafPages;
   while ( 1 )
   {
     v10 = v2[2];
@@ -63,7 +63,7 @@ __int64 __fastcall MiEmptyWorkingSetConverge(__int64 a1, __int16 a2)
       v12 = 1LL;
     }
     v18 = v12;
-    if ( v15 != *(_QWORD *)(v20 + 64) )
+    if ( AddedLeafPages != VmWorkingSetList->AddedLeafPages )
     {
       v13 = 1;
     }
@@ -97,12 +97,12 @@ LABEL_25:
         v4 = 1;
         break;
       }
-      if ( (*(_DWORD *)(v3 + 184) & 0xF) != 0 )
+      if ( (v3->Instance.Flags.EntireFlags & 0xF) != 0 )
       {
         break;
       }
       LOBYTE(v12) = v5;
-      MiUnlockWorkingSetShared(v3, v12);
+      MiUnlockWorkingSetShared((__int64)v3, v12);
       *(_DWORD *)a1 &= ~4u;
       MiLockWorkingSetExclusive(v3);
 LABEL_14:
@@ -117,19 +117,19 @@ LABEL_14:
     LOBYTE(v12) = v5;
     if ( (_DWORD)result )
     {
-      MiUnlockWorkingSetShared(v3, v12);
+      MiUnlockWorkingSetShared((__int64)v3, v12);
     }
     else
     {
       MiUnlockWorkingSetExclusive(v3, v5);
     }
-    MiEmptyWorkingSetInitiate(v3, 1, 0LL, -1LL);
-    return MiLockWorkingSetShared(v3);
+    MiEmptyWorkingSetInitiate((__int64)v3, 1, 0LL, -1LL);
+    return MiLockWorkingSetShared((_KPROCESS *)v3);
   }
   if ( !(_DWORD)result )
   {
     MiUnlockWorkingSetExclusive(v3, v5);
-    return MiLockWorkingSetShared(v3);
+    return MiLockWorkingSetShared((_KPROCESS *)v3);
   }
   return result;
 }

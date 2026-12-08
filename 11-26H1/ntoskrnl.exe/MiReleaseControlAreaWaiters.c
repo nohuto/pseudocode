@@ -88,7 +88,7 @@ void __fastcall MiReleaseControlAreaWaiters(__int64 *a1)
 LABEL_17:
       v1 = v2;
       _InterlockedAnd(v3, 0xFFFFFF7F);
-      KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 1, CurrentIrql);
+      KiExitDispatcher(CurrentPrcb, 0LL, 1, 1u, CurrentIrql);
       if ( !v2 )
       {
         return;
@@ -131,7 +131,7 @@ LABEL_15:
       if ( v10 == 2 )
       {
         *(_BYTE *)(v7 + 17) = 5;
-        KiInsertQueueInternal(*(_QWORD *)(v7 + 24), (_QWORD *)v7);
+        KiInsertQueueInternal(*(_QWORD *)(v7 + 24), (LIST_ENTRY *)v7);
         v12 = *((_DWORD *)v1 + 7) - 1;
         *((_DWORD *)v1 + 7) = v12;
         if ( !v12 )

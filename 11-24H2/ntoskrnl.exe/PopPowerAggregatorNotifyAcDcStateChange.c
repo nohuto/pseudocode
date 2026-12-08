@@ -17,6 +17,6 @@ void PopPowerAggregatorNotifyAcDcStateChange()
   PopSmartSuspendMakePredictions(3);
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerAggregatorLock);
   PopPowerAggregatorEvaluateDozeTimers();
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   PopReleasePolicyLock();
 }

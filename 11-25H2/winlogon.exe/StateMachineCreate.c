@@ -13,7 +13,7 @@ __int64 StateMachineCreate()
   _DWORD *v0; // rax
   _DWORD *v1; // rdi
   unsigned int v2; // ebx
-  CUser *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   unsigned __int16 v4; // dx
   LPVOID v5; // rax
   __int64 v6; // rcx
@@ -28,9 +28,9 @@ __int64 StateMachineCreate()
   {
     v2 = 14;
     v3 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_14;
     }
@@ -45,15 +45,15 @@ __int64 StateMachineCreate()
   {
     v2 = 14;
     v3 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_14;
     }
     v4 = 28;
 LABEL_6:
-    WPP_SF_(*((_QWORD *)v3 + 2), v4, (__int64)&WPP_594a98102e3c32663048a4264d574ee2_Traceguids);
+    WPP_SF_(v3->Logger, v4, (__int64)&WPP_594a98102e3c32663048a4264d574ee2_Traceguids);
     goto LABEL_14;
   }
   v7 = v9;

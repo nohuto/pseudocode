@@ -68,7 +68,7 @@ __int64 __fastcall RetailDemoExperienceManagerFactory::CreateInstance(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x333,
-                           (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\retaildemoexperiencemanager.cpp",
+                           (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\retaildemoexperiencemanager.cpp",
                            v8);
   }
   return result;

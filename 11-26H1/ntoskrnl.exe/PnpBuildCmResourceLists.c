@@ -124,7 +124,7 @@ void __fastcall PnpBuildCmResourceLists(unsigned __int64 a1, unsigned __int64 a2
               {
                 v17 = 0LL;
               }
-              v18 = PnpDetermineResourceListSize(*(int **)(v12 + 40));
+              v18 = PnpDetermineResourceListSize(*(PCM_RESOURCE_LIST *)(v12 + 40));
               IopWriteAllocatedResourcesToRegistry(v17, v16, v18);
             }
           }

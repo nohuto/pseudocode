@@ -8,18 +8,18 @@
  *     ObfDereferenceObjectWithTag
  */
 
-LONG_PTR __fastcall IopQueueWorkItemNotInsertedEpilog(__int64 a1)
+LONG_PTR __fastcall IopQueueWorkItemNotInsertedEpilog(PIO_WORKITEM a1)
 {
   LONG_PTR result; // rax
-  void *v3; // rcx
+  _ETHREAD *WorkOnBehalfThread; // rcx
 
-  *(_QWORD *)(a1 + 88) = 0LL;
-  result = ObfDereferenceObjectWithTag(*(PVOID *)(a1 + 40), 'tlfD');
-  v3 = *(void **)(a1 + 56);
-  if ( v3 )
+  a1->InsertTime = 0LL;
+  result = ObfDereferenceObjectWithTag(a1->IoObject, 'tlfD');
+  WorkOnBehalfThread = a1->WorkOnBehalfThread;
+  if ( WorkOnBehalfThread )
   {
-    result = ObfDereferenceObjectWithTag(v3, 'tlfD');
-    *(_QWORD *)(a1 + 56) = 0LL;
+    result = ObfDereferenceObjectWithTag(WorkOnBehalfThread, 'tlfD');
+    a1->WorkOnBehalfThread = 0LL;
   }
   return result;
 }

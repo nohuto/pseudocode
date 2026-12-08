@@ -10,10 +10,10 @@
 
 int __fastcall lambda_bb8c74dc12fedcc2a4c0331452efef3b_::operator()(__int64 a1)
 {
-  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v3; // [rsp+30h] [rbp+8h] BYREF
 
   std::chrono::steady_clock::now(&v3);
-  v3 = (v3 - *(_QWORD *)(a1 + 8)) / 1000000;
+  v3.Ptr = (PVOID)(((__int64)v3.Ptr - *(_QWORD *)(a1 + 8)) / 1000000);
   return WindowTabHostTelemetry::WindowTabHostThumbnailRequested<unsigned int const &,unsigned int const &,__int64>(
            (_DWORD *)a1,
            (int *)(a1 + 4),

@@ -45,7 +45,7 @@ void __fastcall DbgkpPostModuleMessages(_KPROCESS *Object, char *a2, PRKEVENT a3
   LODWORD(v32) = 0;
   if ( (Object->SecureState.SecureHandle & 1) != 0 )
   {
-    VslSendDebugAttachNotifications((__int64)Object, (__int64)a2, (__int64)a3);
+    VslSendDebugAttachNotifications(Object, (__int64)a2, (__int64)a3);
   }
   else
   {

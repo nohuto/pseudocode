@@ -10,7 +10,7 @@
  *     PopDiagGetDriverName
  */
 
-char __fastcall PopDiagTraceDIrpAfterSx(__int64 a1)
+char __fastcall PopDiagTraceDIrpAfterSx(PIRP a1)
 {
   char result; // al
   const size_t *v2; // r9
@@ -28,7 +28,9 @@ char __fastcall PopDiagTraceDIrpAfterSx(__int64 a1)
   _BYTE v14[16]; // [rsp+80h] [rbp-A8h] BYREF
   wchar_t v15[64]; // [rsp+90h] [rbp-98h] BYREF
 
-  result = PopDiagGetDriverName(*(_QWORD *)(*(_QWORD *)(a1 + 72LL * *(char *)(a1 + 66) + 200) + 232LL), v15);
+  result = PopDiagGetDriverName(
+             *(_QWORD *)(*((_QWORD *)&a1->Tail.CompletionKey + 9 * a1->StackCount + 10) + 232LL),
+             v15);
   if ( (unsigned int)dword_140C03950 > 5 )
   {
     result = tlgKeywordOn((__int64)&dword_140C03950, 0x400000000000LL);

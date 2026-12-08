@@ -24,9 +24,9 @@ __int64 __fastcall ADAPTER_DISPLAY::CreateProtectedSession(
 {
   DXGPROTECTEDSESSION *v11; // rax
   DXGPROTECTEDSESSION *v12; // rax
-  struct DXGPROTECTEDSESSION *v13; // rbx
+  DXGADAPTER *v13; // rbx
   int v14; // ebp
-  struct DXGPROTECTEDSESSION **v16; // rax
+  DXGADAPTER **v16; // rax
   DXGADAPTER *v17; // rcx
   _BYTE v18[16]; // [rsp+50h] [rbp-28h] BYREF
 

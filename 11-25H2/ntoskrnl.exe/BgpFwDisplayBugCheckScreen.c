@@ -19,7 +19,12 @@
  *     KeStallExecutionProcessor
  */
 
-__int64 __fastcall BgpFwDisplayBugCheckScreen(unsigned int a1, _QWORD *a2, unsigned __int16 *a3, _QWORD *a4, char a5)
+__int64 __fastcall BgpFwDisplayBugCheckScreen(
+        unsigned int a1,
+        _QWORD *a2,
+        unsigned __int16 *a3,
+        UNICODE_STRING *a4,
+        char a5)
 {
   unsigned int v8; // ebx
   signed int DisplayType; // edi
@@ -64,7 +69,7 @@ __int64 __fastcall BgpFwDisplayBugCheckScreen(unsigned int a1, _QWORD *a2, unsig
   v32[1] = DWORD1(BgInternal);
   v32[2] = HIDWORD(BgInternal);
   DisplayType = BcpGetDisplayType(v32);
-  v11 = 84LL * DisplayType;
+  v11 = 21LL * DisplayType;
   v12 = *(_QWORD *)(qword_140E3ED20 + 24);
   if ( a1 == 456 )
   {
@@ -72,10 +77,7 @@ __int64 __fastcall BgpFwDisplayBugCheckScreen(unsigned int a1, _QWORD *a2, unsig
   }
   BgpClearScreen(*(_DWORD *)(v12 + 40));
   IoSaveBugCheckProgress(133);
-  BcpSetCursorPosition(
-    *(_DWORD *)((char *)&unk_140E0F070 + v11 + 16),
-    *(_DWORD *)((char *)&unk_140E0F070 + v11 + 20),
-    (int *)((char *)&unk_140E0F070 + v11 + 20));
+  BcpSetCursorPosition(dword_140E0F070[v11 + 4], dword_140E0F070[v11 + 5], &dword_140E0F070[v11 + 5]);
   if ( (dword_140EF0630 & 0x20000) == 0 )
   {
     v14 = &qword_14000C3B8;
@@ -83,11 +85,11 @@ __int64 __fastcall BgpFwDisplayBugCheckScreen(unsigned int a1, _QWORD *a2, unsig
     {
       v14 = &qword_14000C580;
     }
-    BcpDisplayCriticalString(v14, *(_DWORD *)((char *)&unk_140E0F070 + v11 + 12), v13, DisplayType);
+    BcpDisplayCriticalString((UNICODE_STRING *)v14, dword_140E0F070[v11 + 3], v13, DisplayType);
   }
   BcpSetCursorPosition(
-    *(_DWORD *)((char *)&unk_140E0F070 + v11 + 16) + *(_DWORD *)((char *)&unk_140E0F070 + v11 + 32),
-    dword_140EF00F0 + *(_DWORD *)((char *)&unk_140E0F070 + v11 + 36),
+    dword_140E0F070[v11 + 4] + dword_140E0F070[v11 + 8],
+    dword_140EF00F0 + dword_140E0F070[v11 + 9],
     0LL);
   if ( a1 == 456 )
   {
@@ -101,8 +103,8 @@ __int64 __fastcall BgpFwDisplayBugCheckScreen(unsigned int a1, _QWORD *a2, unsig
       v17 = v16;
     }
   }
-  BcpDisplayCriticalString(v17, *(_DWORD *)((char *)&unk_140E0F070 + v11 + 8), v15, DisplayType);
-  BcpDisplayCriticalCharacter(v18, *(_DWORD *)((char *)&unk_140E0F070 + v11 + 8), v19);
+  BcpDisplayCriticalString(v17, dword_140E0F070[v11 + 2], v15, DisplayType);
+  BcpDisplayCriticalCharacter(v18, dword_140E0F070[v11 + 2], v19);
   v21 = 1;
   if ( a1 == 456 )
   {
@@ -129,7 +131,7 @@ __int64 __fastcall BgpFwDisplayBugCheckScreen(unsigned int a1, _QWORD *a2, unsig
       v22 = v23;
     }
   }
-  BcpDisplayCriticalString(v22, *(_DWORD *)((char *)&unk_140E0F070 + v11 + 8), v20, DisplayType);
+  BcpDisplayCriticalString(v22, dword_140E0F070[v11 + 2], v20, DisplayType);
 LABEL_25:
   v24 = 0;
   if ( !qword_140EF06B8
@@ -177,8 +179,8 @@ LABEL_25:
       BcpStartTicks = PerformanceCounter.QuadPart;
       BcpLastProgressUpdateTicks = PerformanceCounter.QuadPart;
     }
-    *a4 = &stru_140E3EC00;
-    a4[1] = &stru_140E3EC10;
+    *(_QWORD *)&a4->Length = &stru_140E3EC00;
+    a4->Buffer = (wchar_t *)&stru_140E3EC10;
   }
   return (unsigned int)ComponentOffsets;
 }

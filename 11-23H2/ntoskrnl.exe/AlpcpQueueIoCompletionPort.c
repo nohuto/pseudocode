@@ -48,7 +48,7 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
   v10 = *(_DWORD *)(v5 + 12);
   if ( v10 >= *(_DWORD *)(v5 + 8) )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -65,7 +65,7 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
         SchedulerAssist[5] &= v25;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -86,7 +86,7 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
       {
         ++*(_DWORD *)(v5 + 16);
       }
-      result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      result = (unsigned int)KxReleaseQueuedSpinLock(&LockHandle);
       v26 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -103,7 +103,7 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
           v28[5] &= result;
           if ( v18 )
           {
-            result = KiRemoveSystemWorkPriorityKick(v27);
+            KiRemoveSystemWorkPriorityKick((__int64)v27);
           }
         }
       }
@@ -127,7 +127,7 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
     }
     v12 = (_BYTE *)v11[1];
     *(_DWORD *)(v5 + 12) = v10 + 1;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v13 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -141,7 +141,7 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
         v16[5] &= v17;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(v15);
+          KiRemoveSystemWorkPriorityKick((__int64)v15);
         }
         v8 = a4;
       }

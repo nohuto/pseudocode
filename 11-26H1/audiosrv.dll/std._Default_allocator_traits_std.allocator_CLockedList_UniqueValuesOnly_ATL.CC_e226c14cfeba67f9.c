@@ -13,15 +13,18 @@ __int64 __fastcall std::_Default_allocator_traits<std::allocator<CLockedList_Uni
         __int64 a1,
         __int64 a2,
         __int64 *a3,
-        int *a4)
+        int *a4,
+        __int64 a5)
 {
-  int v4; // ebx
-  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  int v5; // ebx
+  struct IAudioEndpointVolumeCallback *v8; // [rsp+30h] [rbp+8h] BYREF
 
-  v7 = a1;
-  v4 = *a4;
-  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v7, *a3);
-  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>((_QWORD *)a2, v7);
-  *(_DWORD *)(a2 + 8) = v4;
-  return wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v7);
+  v8 = (struct IAudioEndpointVolumeCallback *)a1;
+  v5 = *a4;
+  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+    &v8,
+    (struct IAudioEndpointVolumeCallback *)*a3);
+  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>((_QWORD *)a2, v8);
+  *(_DWORD *)(a2 + 8) = v5;
+  return wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v8);
 }

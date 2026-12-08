@@ -14,6 +14,6 @@ __int64 __fastcall std::_Func_impl_no_alloc__lambda_0d9ce2845d1f8b30571a8bbc3525
 
   *a2 = off_180294C58;
   a2[1] = *(_QWORD *)(a1 + 8);
-  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef(a2 + 1);
+  Microsoft::WRL::ComPtr<SystemSettings::DataModel::CCursor>::InternalAddRef((HSTRING_HEADER *)(a2 + 1));
   return v2;
 }

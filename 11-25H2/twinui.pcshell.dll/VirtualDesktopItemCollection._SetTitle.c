@@ -23,7 +23,7 @@ void __fastcall VirtualDesktopItemCollection::_SetTitle(
   v3 = (_DWORD *)(*(__int64 (__fastcall **)(struct IVirtualDesktopItem *))(*(_QWORD *)a2 + 48LL))(a2);
   if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
               v5,
-              &_ImageBase,
+              (HMODULE)&_ImageBase,
               0x32D3u,
               (unsigned int)(*v3 + 1)) >= 0 )
   {

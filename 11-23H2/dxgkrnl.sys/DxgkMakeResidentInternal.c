@@ -52,7 +52,7 @@ __int64 __fastcall DxgkMakeResidentInternal(struct D3DDDI_MAKERESIDENT *a1, int 
   __int64 ProcessDxgProcess; // rax
   struct DXGPROCESS *v11; // rsi
   struct DXGPROCESS *v12; // rax
-  struct D3DDDI_MAKERESIDENT *v13; // rcx
+  __int128 *v13; // rcx
   struct D3DDDI_MAKERESIDENT *v14; // r12
   struct DXGPAGINGQUEUE *v15; // r14
   unsigned __int64 NumAllocations; // rsi
@@ -260,14 +260,14 @@ LABEL_7:
   v105 = 0LL;
   if ( v4 )
   {
-    v13 = a1;
+    v13 = (__int128 *)a1;
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
-      v13 = (struct D3DDDI_MAKERESIDENT *)MmUserProbeAddress;
+      v13 = (__int128 *)MmUserProbeAddress;
     }
-    v121 = *(_OWORD *)&v13->hPagingQueue;
-    v122 = *(_OWORD *)&v13->PriorityList;
-    v123 = *(_OWORD *)&v13->PagingFenceValue;
+    v121 = *v13;
+    v122 = v13[1];
+    v123 = v13[2];
     v14 = (struct D3DDDI_MAKERESIDENT *)&v121;
     v105 = (struct D3DDDI_MAKERESIDENT *)&v121;
     v12 = v108;

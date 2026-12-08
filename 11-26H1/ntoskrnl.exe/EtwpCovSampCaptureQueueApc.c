@@ -84,7 +84,7 @@ __int64 __fastcall EtwpCovSampCaptureQueueApc(__int64 a1)
     {
       if ( (CurrentThread->MiscFlags & 0x4000) != 0 )
       {
-        KeIsThreadRunning((__int64)CurrentThread);
+        KeIsThreadRunning(CurrentThread);
       }
       v5 = -1073741823;
       goto LABEL_21;

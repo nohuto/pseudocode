@@ -122,7 +122,7 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, ULONG_PTR a2, __int64 a3)
     return 0LL;
   }
   _InterlockedDecrement((volatile signed __int32 *)(v29 + 392));
-  v17 = DWORD1(PerfGlobalGroupMask) & 0x8000001;
+  v17 = DWORD1(PerfGlobalGroupMask[0]) & 0x8000001;
   v18 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
   {

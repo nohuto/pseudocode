@@ -95,7 +95,7 @@ void __fastcall TxfUndoCreateAttr(__int64 a1, LONGLONG a2, int *a3, char a4, CLF
   unsigned int v72; // [rsp+A0h] [rbp-D8h]
   __int64 v73; // [rsp+A8h] [rbp-D0h] BYREF
   __int64 v74; // [rsp+B0h] [rbp-C8h] BYREF
-  __int64 v75; // [rsp+B8h] [rbp-C0h] BYREF
+  PFILE_OBJECT v75; // [rsp+B8h] [rbp-C0h] BYREF
   int *v76; // [rsp+C0h] [rbp-B8h] BYREF
   __int64 v77; // [rsp+C8h] [rbp-B0h] BYREF
   UNICODE_STRING v78; // [rsp+D0h] [rbp-A8h] BYREF

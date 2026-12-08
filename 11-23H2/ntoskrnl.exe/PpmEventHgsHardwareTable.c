@@ -70,7 +70,7 @@ void __fastcall PpmEventHgsHardwareTable(char a1)
         p_MaximumProcessorCount = &MaximumProcessorCount;
         v25 = &v13;
         v27 = &v15;
-        v18[1] = (unsigned __int16 *)qword_140C0BE78;
+        v18[1] = (unsigned __int16 *)qword_140C0BE78[0];
         v18[0] = (unsigned __int16 *)&PpmCheckRegistered;
         v16 = (unsigned __int8)PpmHeteroHgsThreadEnabled;
         *(_QWORD *)&UserData.Size = 4LL;

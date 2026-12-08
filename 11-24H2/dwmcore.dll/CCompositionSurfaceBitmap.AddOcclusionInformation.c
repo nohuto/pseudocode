@@ -46,17 +46,17 @@
 __int64 __fastcall CCompositionSurfaceBitmap::AddOcclusionInformation(
         CCompositionSurfaceBitmap *this,
         struct COcclusionContext *a2,
-        struct D2D_SIZE_F *a3)
+        const struct D2D_SIZE_F *a3)
 {
   __m128 v3; // xmm2
   __int64 v4; // rax
-  CBitmapRealization *v5; // rdi
+  CCompositionSurfaceBitmap *v5; // rdi
   float *v6; // r15
   __int64 (__fastcall *v7)(CCompositionSurfaceBitmap *, float *, __int64); // rax
   signed __int32 Bounds; // eax
   signed __int32 v10; // esi
   CCompositionSurfaceBitmap *v11; // r13
-  bool (__fastcall *v12)(CCompositionSurfaceBitmap *); // rax
+  bool (__fastcall *v12)(CCompositionSurfaceBitmap *__hidden); // rax
   CCompositionSurfaceBitmap *v13; // rcx
   CGlobalCompositionSurfaceInfo *v15; // rcx
   bool (__fastcall *v16)(CGlobalCompositionSurfaceInfo *); // rax
@@ -107,7 +107,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::AddOcclusionInformation(
   signed __int32 CurrentRenderingRealization; // eax
   CBitmapRealization *v64; // rbx
   __int64 (__fastcall *v65)(CGDISectionBitmapRealization *, const struct _GUID *, void **); // rax
-  __int64 (__fastcall *v66)(CDxHandleBitmapRealization *__hidden, const struct _GUID *, void **); // rax
+  __int64 (__fastcall *v66)(CDxHandleBitmapRealization *, const struct _GUID *, void **); // rax
   void *v67; // rax
   _QWORD *v68; // rbx
   struct IBitmapRealization *(__fastcall *v69)(CGlobalCompositionSurfaceInfo *); // rax
@@ -185,7 +185,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::AddOcclusionInformation(
   v5 = this;
   v116 = this;
   v6 = (float *)a3;
-  v115 = a3;
+  v115 = (void *)a3;
   v7 = *(__int64 (__fastcall **)(CCompositionSurfaceBitmap *, float *, __int64))(v4 + 184);
   v128 = 0LL;
   if ( v7 == CCompositionSurfaceBitmap::GetBounds )
@@ -204,9 +204,9 @@ __int64 __fastcall CCompositionSurfaceBitmap::AddOcclusionInformation(
   }
   if ( v128.right > v128.left && v128.bottom > v128.top )
   {
-    v11 = (CBitmapRealization *)((char *)v5 + 72);
-    v12 = *(bool (__fastcall **)(CCompositionSurfaceBitmap *))(*((_QWORD *)v5 + 9) + 32LL);
-    v13 = (CBitmapRealization *)((char *)v5 + 72);
+    v11 = (CCompositionSurfaceBitmap *)((char *)v5 + 72);
+    v12 = *(bool (__fastcall **)(CCompositionSurfaceBitmap *__hidden))(*((_QWORD *)v5 + 9) + 32LL);
+    v13 = (CCompositionSurfaceBitmap *)((char *)v5 + 72);
     if ( v12 == CCompositionSurfaceBitmap::IsOpaque ? CCompositionSurfaceBitmap::IsOpaque(v13) : v12(v13) )
     {
       v15 = (CGlobalCompositionSurfaceInfo *)*((_QWORD *)v5 + 12);
@@ -531,7 +531,7 @@ LABEL_71:
           v10 = 0;
           goto LABEL_177;
         }
-        v66 = *(__int64 (__fastcall **)(CDxHandleBitmapRealization *__hidden, const struct _GUID *, void **))(*(_QWORD *)v64 + 40LL);
+        v66 = *(__int64 (__fastcall **)(CDxHandleBitmapRealization *, const struct _GUID *, void **))(*(_QWORD *)v64 + 40LL);
         if ( v66 == CDxHandleBitmapRealization::HrFindInterface )
         {
           if ( !operator==(&GUID_178d0f24_35be_4a99_bb8d_0ce831b03f8c, &GUID_475af409_d8b1_4ca5_8177_4562f6260b68) )

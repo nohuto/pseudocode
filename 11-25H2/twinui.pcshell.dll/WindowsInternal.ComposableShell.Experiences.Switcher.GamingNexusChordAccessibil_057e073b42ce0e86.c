@@ -18,7 +18,7 @@ _QWORD *__fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Gami
   _QWORD *v4; // rsi
   __int64 v5; // rdx
   CWin32ApplicationView *v7; // [rsp+20h] [rbp-28h]
-  CWin32ApplicationView *WeakReference; // [rsp+28h] [rbp-20h]
+  struct IUnknown *WeakReference; // [rsp+28h] [rbp-20h]
 
   Platform::Delegate::Delegate((__int64)(a1 + 2));
   *a1 = &WindowsInternal::ComposableShell::Experiences::Switcher::GamingNexusChordAccessibilityPressedEventHandler::`vftable'{for `__abi_IUnknown'};
@@ -34,9 +34,9 @@ _QWORD *__fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Gami
                                     0,
                                     a2,
                                     (__int64)&_uuidof__AUIWeakReferenceSource_Details_Platform__);
-    WeakReference = (CWin32ApplicationView *)Platform::Details::IWeakReferenceSource::GetWeakReference((__int64)v7, v5);
-    a1[6] = __abi_winrt_ptr_ctor((__int64)WeakReference);
-    __abi_winrt_ptr_dtor(WeakReference);
+    WeakReference = (struct IUnknown *)Platform::Details::IWeakReferenceSource::GetWeakReference((__int64)v7, v5);
+    a1[6] = __abi_winrt_ptr_ctor(WeakReference);
+    __abi_winrt_ptr_dtor((CWin32ApplicationView *)WeakReference);
     __abi_winrt_ptr_dtor(v7);
     a1[7] = WindowsInternal::ComposableShell::Experiences::Switcher::ISwitcherViewModel::SwitchItemInvoked::remove;
   }

@@ -10,16 +10,16 @@
  *     HalpAreDriversDmarCompatible
  */
 
-_QWORD *__fastcall HalpGetAdapter(__int64 a1, struct _DEVICE_OBJECT *a2, int *a3)
+_QWORD *__fastcall HalpGetAdapter(PDEVICE_DESCRIPTION a1, struct _DEVICE_OBJECT *a2, int *a3)
 {
   ULONG v3; // ebx
-  char v4; // bp
+  unsigned __int8 Reserved1; // bp
   _QWORD *result; // rax
-  unsigned int v9; // ecx
+  unsigned int Version; // ecx
 
   v3 = 0;
   *a3 = 0;
-  v4 = *(_BYTE *)(a1 + 10);
+  Reserved1 = a1->Reserved1;
   if ( a2 )
   {
     if ( HalpAreDriversDmarCompatible(a2) )
@@ -31,26 +31,26 @@ _QWORD *__fastcall HalpGetAdapter(__int64 a1, struct _DEVICE_OBJECT *a2, int *a3
       v3 = 2;
     }
   }
-  if ( (v4 & 4) != 0 && v3 != 3 )
+  if ( (Reserved1 & 4) != 0 && v3 != 3 )
   {
     return 0LL;
   }
-  v9 = *(_DWORD *)a1;
-  if ( *(_DWORD *)a1 > 2u )
+  Version = a1->Version;
+  if ( a1->Version > 2 )
   {
-    if ( v9 == 3 )
+    if ( Version == 3 )
     {
-      return HalGetAdapterV3(a1, (struct _NAMED_PIPE_CREATE_PARAMETERS *)a2, v3, a3);
+      return HalGetAdapterV3((__int64)a1, (struct _NAMED_PIPE_CREATE_PARAMETERS *)a2, v3, a3);
     }
   }
   else if ( !v3 )
   {
-    return (_QWORD *)HalGetAdapterV2(a1, a2, a3);
+    return (_QWORD *)HalGetAdapterV2((__int64)a1, a2, a3);
   }
   result = 0LL;
-  if ( v9 <= 2 && *(_BYTE *)(a1 + 4) && v3 )
+  if ( Version <= 2 && a1->Master && v3 )
   {
-    return HalGetAdapterV3(a1, (struct _NAMED_PIPE_CREATE_PARAMETERS *)a2, v3, a3);
+    return HalGetAdapterV3((__int64)a1, (struct _NAMED_PIPE_CREATE_PARAMETERS *)a2, v3, a3);
   }
   return result;
 }

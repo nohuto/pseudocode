@@ -37,7 +37,7 @@ void __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialControll
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+28h]
   int v16; // [rsp+58h] [rbp+38h] BYREF
   volatile signed __int32 *v17; // [rsp+60h] [rbp+40h] BYREF
-  volatile signed __int32 *v18; // [rsp+68h] [rbp+48h] BYREF
+  RTL_SRWLOCK v18; // [rsp+68h] [rbp+48h] BYREF
 
   InputDial::InputDialTraceProvider::Info(
     (const wchar_t *)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontroller.cpp",
@@ -74,8 +74,8 @@ void __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialControll
     if ( ToolIdFromSettingItem >= 0 )
     {
       v16 = 0;
-      v18 = v17;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v18);
+      v18.Ptr = (PVOID)v17;
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v18);
       ToolIdFromSettingItem = SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::GetToolIdFromSettingItem(
                                 (__int64 *)&v18,
                                 &v16);

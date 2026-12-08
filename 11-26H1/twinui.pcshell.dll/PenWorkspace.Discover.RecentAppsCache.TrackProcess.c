@@ -89,7 +89,7 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::TrackProcess(
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x1F0,
-        (unsigned int)"pcshell\\twinui\\penworkspace\\broker\\lib\\recentappscache.cpp",
+        (__int64)"pcshell\\twinui\\penworkspace\\broker\\lib\\recentappscache.cpp",
         v9);
     }
     AppID = 0;

@@ -37,7 +37,7 @@ __int64 __fastcall TemplateDownloadHelpers::GetLocalDirectoryPath(TemplateDownlo
     DownloadedDirectoryPath = PathCchCombine(pszPathOut, 0x104uLL, pszPathIn, L"Local");
     if ( DownloadedDirectoryPath >= 0 )
     {
-      DownloadedDirectoryPath = _AllocString<CTCoAllocPolicy>(v6, v5, pszPathOut, this);
+      DownloadedDirectoryPath = _AllocString<CTCoAllocPolicy>(v6, v5, pszPathOut, (HSTRING_HEADER *)this);
     }
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszPathIn);

@@ -15,7 +15,7 @@ __int64 __fastcall MmProbeAndLockPagesPrivate(__int64 a1)
 
   v2[1] = 0LL;
   v2[0] = 7LL;
-  result = MiProbeAndLockPages(a1, v2);
+  result = MiProbeAndLockPages((struct _MDL *)a1, v2);
   if ( (int)result < 0 )
   {
     RtlRaiseStatus(result);

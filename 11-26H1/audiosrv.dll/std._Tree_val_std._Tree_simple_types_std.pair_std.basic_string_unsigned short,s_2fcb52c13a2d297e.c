@@ -23,7 +23,7 @@ void __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring co
     std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *>>>(
       a1,
       a2,
-      v3[2]);
+      (void **)v3[2]);
     v6 = v3;
     v3 = (void **)*v3;
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v6 + 4);

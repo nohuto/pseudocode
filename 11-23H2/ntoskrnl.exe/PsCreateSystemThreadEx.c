@@ -86,7 +86,7 @@ __int64 __fastcall PsCreateSystemThreadEx(
   v14 = 0;
   if ( a4 )
   {
-    Thread = ObpReferenceObjectByHandleWithTag(a4, 2, (int)PsProcessType, 0, 'rCsP', (__int64)&v23, 0LL, 0LL);
+    Thread = ObpReferenceObjectByHandleWithTag(a4, 2, (__int64)PsProcessType, 0, 'rCsP', &v23, 0LL, 0LL);
     if ( Thread < 0 )
     {
       return (unsigned int)Thread;

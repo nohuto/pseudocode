@@ -35,13 +35,13 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
   {
     if ( (a4 & 1) != 0 )
     {
-      *((_DWORD *)IopAllocateIrpExtension(a2, 2) + 1) = v4;
+      *((_DWORD *)IopAllocateIrpExtension((IRP *)a2, 2) + 1) = v4;
     }
     return 0LL;
   }
   if ( (a4 & 2) != 0 && *(char *)(a1 + 71) >= 0 && (*(_BYTE *)(v4 + 2) & 1) != 0 )
   {
-    IrpExtension = IopAllocateIrpExtension(a2, 0);
+    IrpExtension = IopAllocateIrpExtension((IRP *)a2, 0);
     if ( !IrpExtension )
     {
       return 3221225626LL;
@@ -53,7 +53,7 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
     v9 = *(_QWORD *)(a1 + 200);
     if ( *(char *)(a1 + 71) < 0 || v9 && (*(_BYTE *)(v9 + 2) & 4) != 0 )
     {
-      *((_DWORD *)IopAllocateIrpExtension(a2, 2) + 1) = *(_DWORD *)(v4 + 4);
+      *((_DWORD *)IopAllocateIrpExtension((IRP *)a2, 2) + 1) = *(_DWORD *)(v4 + 4);
     }
   }
   if ( (a4 & 4) != 0 )
@@ -61,7 +61,7 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
     v10 = *(_QWORD *)(a1 + 200);
     if ( *(char *)(a1 + 71) >= 0 && v10 && (*(_BYTE *)(v10 + 2) & 0x20) != 0 )
     {
-      v18 = IopAllocateIrpExtension(a2, 5);
+      v18 = IopAllocateIrpExtension((IRP *)a2, 5);
       if ( !v18 )
       {
         return 3221225626LL;
@@ -108,7 +108,7 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
   {
     return 3221225485LL;
   }
-  v23 = IopAllocateIrpExtension(a2, 7);
+  v23 = IopAllocateIrpExtension((IRP *)a2, 7);
   if ( v23 )
   {
     *(_OWORD *)(v23 + 20) = *(_OWORD *)(v4 + 40);
@@ -123,7 +123,7 @@ LABEL_23:
     {
       return 0LL;
     }
-    v16 = IopAllocateIrpExtension(a2, 8);
+    v16 = IopAllocateIrpExtension((IRP *)a2, 8);
     if ( v16 )
     {
       *((_QWORD *)v16 + 7) = *(_QWORD *)(v4 + 56);

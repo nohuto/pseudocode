@@ -17,7 +17,7 @@ __int64 __fastcall NtfsUnlockVolumeInternal(unsigned int *a1, __int64 a2)
   __int64 v4; // r8
   unsigned int v5; // ebx
 
-  NtfsAcquireExclusiveVcb((__int64)a1, a2, 1);
+  NtfsAcquireExclusiveVcb((GUID *)a1, a2, 1);
   if ( (*(_DWORD *)(a2 + 4) & 0x8000) != 0 )
   {
     NtfsSendBeginDismountEvent((__int64)a1, a2, v4, 2);

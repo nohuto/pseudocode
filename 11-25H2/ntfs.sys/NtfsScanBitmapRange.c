@@ -21,7 +21,7 @@ char __fastcall NtfsScanBitmapRange(
   char v10; // r12
   signed __int64 v11; // r14
   unsigned int v12; // esi
-  __int64 v13; // rbx
+  signed __int64 v13; // rbx
   ULONG SizeOfBitMap; // ecx
   unsigned __int64 v15; // rax
   ULONG ClearRuns; // ecx

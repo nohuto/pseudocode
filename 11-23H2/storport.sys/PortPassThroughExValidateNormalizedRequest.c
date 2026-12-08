@@ -6,11 +6,11 @@
  *     <none>
  */
 
-__int64 __fastcall PortPassThroughExValidateNormalizedRequest(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall PortPassThroughExValidateNormalizedRequest(__int64 a1, _IRP *a2, char a3)
 {
-  __int64 v3; // rax
-  unsigned __int64 v6; // rsi
-  unsigned __int64 v7; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  unsigned __int64 Options; // rsi
+  unsigned __int64 Length; // rdi
   __int64 result; // rax
   unsigned int v9; // ecx
   int v10; // eax
@@ -30,14 +30,14 @@ __int64 __fastcall PortPassThroughExValidateNormalizedRequest(__int64 a1, __int6
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+30h] [rbp-30h] BYREF
   HANDLE KeyHandle; // [rsp+80h] [rbp+20h] BYREF
 
-  v3 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v15 = *(_BYTE *)(a1 + 56) == 72;
   KeyHandle = 0LL;
   DestinationString = 0LL;
   *(&ObjectAttributes.Length + 1) = 0;
   *(&ObjectAttributes.Attributes + 1) = 0;
-  v6 = *(unsigned int *)(v3 + 16);
-  v7 = *(unsigned int *)(v3 + 8);
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  Length = CurrentStackLocation->Parameters.Read.Length;
   if ( v15 )
   {
     RtlInitUnicodeString(&DestinationString, L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\MiniNT");
@@ -62,7 +62,7 @@ __int64 __fastcall PortPassThroughExValidateNormalizedRequest(__int64 a1, __int6
       return 3221225485LL;
     }
     v9 = v11 + v10;
-    if ( v11 + v10 > (unsigned int)v6 || v9 > (unsigned int)v7 || v9 < v11 )
+    if ( v11 + v10 > (unsigned int)Options || v9 > (unsigned int)Length || v9 < v11 )
     {
       return 3221225485LL;
     }
@@ -139,7 +139,7 @@ LABEL_23:
     }
     v17 = v16 + v12;
 LABEL_48:
-    v19 = v17 <= v6;
+    v19 = v17 <= Options;
     goto LABEL_49;
   }
   if ( v14 != 1 )
@@ -157,11 +157,11 @@ LABEL_48:
     {
       return 3221225485LL;
     }
-    if ( v20 + v12 > v6 )
+    if ( v20 + v12 > Options )
     {
       return 3221225485LL;
     }
-    if ( v20 + v12 > v7 )
+    if ( v20 + v12 > Length )
     {
       return 3221225485LL;
     }
@@ -175,7 +175,7 @@ LABEL_48:
       return 3221225485LL;
     }
     v17 = v13 + v21;
-    if ( v17 > v7 )
+    if ( v17 > Length )
     {
       return 3221225485LL;
     }
@@ -190,7 +190,7 @@ LABEL_48:
   {
     return 3221225485LL;
   }
-  v19 = v18 + v13 <= v7;
+  v19 = v18 + v13 <= Length;
 LABEL_49:
   if ( !v19 )
   {

@@ -38,7 +38,8 @@ void __fastcall KiAbThreadRemoveBoostsSlow(ULONG_PTR BugCheckParameter1, __int64
   int v19; // eax
   struct _KPRCB *CurrentPrcb; // r14
   __int64 *v21; // rsi
-  __int64 v22; // [rsp+38h] [rbp-40h] BYREF
+  unsigned __int8 v22; // [rsp+30h] [rbp-48h]
+  __int64 v23; // [rsp+38h] [rbp-40h] BYREF
 
   if ( a3 )
   {
@@ -57,15 +58,17 @@ void __fastcall KiAbThreadRemoveBoostsSlow(ULONG_PTR BugCheckParameter1, __int64
     if ( (a3 & 0x3FFFFFFF) != 0 )
     {
       v9 = 0;
-      v22 = 0LL;
+      v23 = 0LL;
+      v22 = -1;
       if ( a4 )
       {
         v10 = a4;
       }
       else
       {
-        v10 = &v22;
+        v10 = &v23;
         CurrentIrql = KeGetCurrentIrql();
+        v22 = CurrentIrql;
         __writecr8(2uLL);
         if ( KiIrqlFlags )
         {
@@ -106,10 +109,10 @@ void __fastcall KiAbThreadRemoveBoostsSlow(ULONG_PTR BugCheckParameter1, __int64
           *(_DWORD *)(BugCheckParameter1 + 856) = v18;
           if ( v18 < 1 << v15 && *(char *)(BugCheckParameter1 + 195) <= 31 )
           {
-            v19 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
+            v19 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
             if ( v19 < *(char *)(BugCheckParameter1 + 195) )
             {
-              KiSetPriorityThread(BugCheckParameter1, v10, v19);
+              KiSetPriorityThread((PKTHREAD)BugCheckParameter1, v10, v19);
             }
           }
         }
@@ -134,13 +137,13 @@ void __fastcall KiAbThreadRemoveBoostsSlow(ULONG_PTR BugCheckParameter1, __int64
             }
             if ( (v9 & 0xF) == 0 )
             {
-              KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+              KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
             }
           }
           while ( v21 );
         }
-        KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
-        KiCheckForThreadDispatch(CurrentPrcb);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
+        KiCheckForThreadDispatch(CurrentPrcb, v22);
       }
       v6 = a2;
     }

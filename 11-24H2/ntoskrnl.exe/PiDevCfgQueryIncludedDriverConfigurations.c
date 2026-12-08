@@ -199,7 +199,9 @@ LABEL_57:
       {
         break;
       }
-      if ( *(_QWORD *)(v18 + 296) && !*(_QWORD *)(v1 + 296) && !PnpDuplicateUnicodeString(v1 + 288, v18 + 288) )
+      if ( *(_QWORD *)(v18 + 296)
+        && !*(_QWORD *)(v1 + 296)
+        && !PnpDuplicateUnicodeString((UNICODE_STRING *)(v1 + 288), (UNICODE_STRING *)(v18 + 288)) )
       {
         DriverConfiguration = -1073741670;
         break;

@@ -179,7 +179,10 @@ LABEL_25:
     v17 = DXGK_GAMMA_RAMP::Initialize((DXGK_GAMMA_RAMP *)v12, (const struct _D3DKMDT_GAMMA_RAMP *)((char *)a2 + 16));
     if ( v17 >= 0 )
     {
-      MostCapableColorSpaceTransform = ColorSpaceTransformCombine(v15, (int *)v19 + 4, (__int64)(v12 + 8));
+      MostCapableColorSpaceTransform = ColorSpaceTransformCombine(
+                                         v15,
+                                         (struct _D3DKMDT_GAMMA_RAMP *)((char *)v19 + 16),
+                                         (struct _D3DKMDT_GAMMA_RAMP *)(v12 + 8));
       if ( MostCapableColorSpaceTransform >= 0 )
       {
         goto LABEL_12;

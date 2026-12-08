@@ -156,7 +156,7 @@ LABEL_10:
   *(_DWORD *)(a3 + 348) = 39;
   *(_WORD *)(a3 + 352) = 768;
   *(_DWORD *)(a3 + 392) = 3;
-  *(_OWORD *)(a3 + 360) = RECOVERY_INFO_SECTION_GUID;
+  *(GUID *)(a3 + 360) = RECOVERY_INFO_SECTION_GUID;
   v28 = a3 + 416;
   if ( HalpGetCpuVendor() != 2 )
   {
@@ -190,7 +190,7 @@ LABEL_26:
   v26 = v20 + 1397;
   *(_WORD *)(a3 + 424) = 768;
   *(_DWORD *)(a3 + 420) = 166;
-  *(_OWORD *)(a3 + 432) = MEMORY_ERROR_EXT_SECTION_INTEL_GUID;
+  *(GUID *)(a3 + 432) = MEMORY_ERROR_EXT_SECTION_INTEL_GUID;
   *(_DWORD *)(a3 + 464) = *(_DWORD *)(a2 + 20);
   v28 = a3 + 488;
 LABEL_27:

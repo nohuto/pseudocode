@@ -17,7 +17,7 @@ void __fastcall MiFlowThroughRemoveNode(__int64 a1)
   if ( v1 )
   {
     v3 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v1 + 200));
-    RtlAvlRemoveNode((unsigned __int64 *)(v1 + 208), a1 + 352);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)(v1 + 208), a1 + 352);
     MiReleaseSpinLockExclusive((_DWORD *)(v1 + 200), v3);
   }
 }

@@ -12,12 +12,12 @@
 
 __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExternalObjectVector<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest,Windows::Foundation::Collections::Internal::Vector<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *>>>(
         __int64 a1,
-        __int64 *a2)
+        HSTRING_HEADER *a2)
 {
   int ActivationFactory; // ebx
   __int64 v4; // rbx
-  __int64 v5; // rax
-  __int64 v7; // [rsp+20h] [rbp-E0h] BYREF
+  void *v5; // rax
+  void *v7; // [rsp+20h] [rbp-E0h] BYREF
   __int64 v8; // [rsp+28h] [rbp-D8h] BYREF
   const WCHAR *v9[2]; // [rsp+30h] [rbp-D0h] BYREF
   _QWORD v10[3]; // [rsp+40h] [rbp-C0h] BYREF
@@ -62,7 +62,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExt
   {
     v7 = 0LL;
     v4 = v8;
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v7);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v7);
     ActivationFactory =  Windows::Foundation::Collections::Detail::IVectorStatics::`vcall'{240,{flat}}(
                           v4,
                           (__int64)v10,
@@ -72,9 +72,9 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExt
       v5 = v7;
       v7 = 0LL;
       ActivationFactory = 0;
-      *a2 = v5;
+      a2->Reserved.Reserved1 = v5;
     }
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v7);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v7);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v8);
   return (unsigned int)ActivationFactory;

@@ -35,7 +35,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall TouchKeyboardExperienceManager::HideInputView(TouchKeyboardExperienceManager *this, int a2, char a3)
 {
-  unsigned int v4; // r15d
+  int v4; // r15d
   int ViewInfo; // eax
   unsigned int v7; // ebx
   __int64 v8; // rdx
@@ -48,14 +48,14 @@ __int64 __fastcall TouchKeyboardExperienceManager::HideInputView(TouchKeyboardEx
   RECT v15; // xmm0
   unsigned int v16; // ebx
   int v17; // eax
-  char v18; // al
+  __int64 v18; // rax
   volatile __int32 *v19; // rdi
   __int64 v20; // rdi
   __int64 (__fastcall *v21)(__int64, __int64 *); // rbx
   int v22; // eax
   __int64 v23; // rdx
   int v24; // eax
-  char v25; // al
+  __int64 v25; // rax
   __int64 v26; // r8
   char v28; // [rsp+20h] [rbp-39h] BYREF
   char v29; // [rsp+21h] [rbp-38h] BYREF
@@ -109,9 +109,9 @@ LABEL_7:
       goto LABEL_44;
     }
     TouchKeyboardExperienceManager::SetViewInfoCloakAndReportVisibilityChanged(this, v9, 1u);
-    v25 = *((_BYTE *)this + 937);
+    v25 = *((unsigned __int8 *)this + 937);
     *((_BYTE *)this + 937) = 0;
-    if ( v25 )
+    if ( (_BYTE)v25 )
     {
       v31 = 1;
       v32[0] = 0;
@@ -199,9 +199,9 @@ LABEL_7:
         (const char *)(unsigned int)v17);
     }
   }
-  v18 = *((_BYTE *)this + 936);
+  v18 = *((unsigned __int8 *)this + 936);
   *((_BYTE *)this + 936) = 0;
-  if ( v18 )
+  if ( (_BYTE)v18 )
   {
     v35 = 0LL;
     winrt::Windows::Foundation::IUnknown::operator=(

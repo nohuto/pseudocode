@@ -16,18 +16,19 @@
  *     <none>
  */
 
-HLOCAL __fastcall Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(__int64 a1)
+HLOCAL __fastcall Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(
+        HSTRING_HEADER *a1)
 {
-  void *v2; // rcx
+  PVOID Reserved1; // rcx
   HLOCAL result; // rax
 
-  v2 = *(void **)a1;
-  if ( v2 )
+  Reserved1 = a1->Reserved.Reserved1;
+  if ( Reserved1 )
   {
-    result = LocalFree(v2);
-    *(_QWORD *)a1 = 0LL;
+    result = LocalFree(Reserved1);
+    a1->Reserved.Reserved1 = 0LL;
   }
-  *(_QWORD *)(a1 + 8) = 0LL;
-  *(_QWORD *)(a1 + 16) = 0LL;
+  *(_QWORD *)&a1->Reserved.Reserved2[8] = 0LL;
+  *(_QWORD *)&a1->Reserved.Reserved2[16] = 0LL;
   return result;
 }

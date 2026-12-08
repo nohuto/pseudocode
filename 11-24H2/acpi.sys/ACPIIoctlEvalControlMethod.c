@@ -18,9 +18,9 @@
  *     FreeDataBuffs
  */
 
-__int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  int v3; // esi
+  unsigned int LowPart; // esi
   __int64 *v4; // r13
   PVOID v5; // r15
   PVOID v6; // rbx
@@ -30,9 +30,9 @@ __int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int64 a3
   int v12; // eax
   int v13; // edi
   void *v14; // r8
-  int v15; // esi
-  int v16; // esi
-  int v17; // esi
+  unsigned int v15; // esi
+  unsigned int v16; // esi
+  unsigned int v17; // esi
   char v18; // r8
   int v19; // eax
   char v20; // r8
@@ -42,7 +42,7 @@ __int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int64 a3
   KPRIORITY Priority; // [rsp+B0h] [rbp+58h]
   PVOID v27; // [rsp+B8h] [rbp+60h] BYREF
 
-  v3 = *(_DWORD *)(a3 + 24);
+  LowPart = a3->Parameters.Read.ByteOffset.LowPart;
   v4 = 0LL;
   v5 = 0LL;
   hHeap = 0LL;
@@ -65,51 +65,35 @@ __int64 __fastcall ACPIIoctlEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int64 a3
   {
     Priority = 0;
   }
-  switch ( v3 )
+  switch ( LowPart )
   {
-    case 3325956:
+    case 0x32C004u:
       v12 = ACPIIoctlEvalPreProcessingV1(
               a1,
               (__int64)a2,
-              a3,
+              (__int64)a3,
               v10,
               (volatile signed __int32 **)&hHeap,
               &v27,
               P,
               (unsigned int *)&v25);
       break;
-    case 3325976:
-      v12 = ACPIIoctlEvalPreProcessingV1Ex(
-              a1,
-              (__int64)a2,
-              a3,
-              v10,
-              (volatile signed __int32 **)&hHeap,
-              &v27,
-              P,
-              (unsigned int *)&v25);
+    case 0x32C018u:
+      v12 = ACPIIoctlEvalPreProcessingV1Ex(a1, a2, a3, v10, (volatile signed __int32 **)&hHeap, &v27, P, (LUID *)&v25);
       break;
-    case 3326012:
+    case 0x32C03Cu:
       v12 = ACPIIoctlEvalPreProcessingV2(
               a1,
               (__int64)a2,
-              a3,
+              (__int64)a3,
               v10,
               (volatile signed __int32 **)&hHeap,
               &v27,
               P,
               (unsigned int *)&v25);
       break;
-    case 3326020:
-      v12 = ACPIIoctlEvalPreProcessingV2Ex(
-              a1,
-              (__int64)a2,
-              a3,
-              v10,
-              (volatile signed __int32 **)&hHeap,
-              &v27,
-              P,
-              (unsigned int *)&v25);
+    case 0x32C044u:
+      v12 = ACPIIoctlEvalPreProcessingV2Ex(a1, a2, a3, v10, (volatile signed __int32 **)&hHeap, &v27, P, (LUID *)&v25);
       break;
     default:
       goto LABEL_14;
@@ -133,7 +117,7 @@ LABEL_14:
   }
   if ( v13 >= 0 )
   {
-    v15 = v3 - 3325956;
+    v15 = LowPart - 3325956;
     if ( v15 )
     {
       v16 = v15 - 20;
@@ -146,7 +130,7 @@ LABEL_14:
           {
 LABEL_28:
             dword_140089668 = 0;
-            pszDest = 0;
+            pszDest[0] = 0;
             FreeDataBuffs((__int64)v6, 1LL, v14);
             goto LABEL_29;
           }

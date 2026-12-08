@@ -73,7 +73,7 @@ __int64 __fastcall VfAllocateAdapterChannel(
     {
       AdapterInformationInternal[4].Flink = a2;
     }
-    a4 = &ViAdapterCallback;
+    a4 = ViAdapterCallback;
     v14 = (__int64)v6;
     INCREMENT_ADAPTER_CHANNELS((__int64)AdapterInformationInternal);
     ADD_MAP_REGISTERS((__int64)AdapterInformationInternal, a3, 0);

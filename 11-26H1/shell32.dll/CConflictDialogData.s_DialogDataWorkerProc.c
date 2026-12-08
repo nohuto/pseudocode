@@ -19,9 +19,9 @@ __int64 __fastcall CConflictDialogData::s_DialogDataWorkerProc(__int64 *lpThread
   __int64 *v6; // [rsp+38h] [rbp+10h] BYREF
 
   v5 = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x52u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x52u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
   }
   v6 = lpThreadParameter;
   v2 = lpThreadParameter[2];

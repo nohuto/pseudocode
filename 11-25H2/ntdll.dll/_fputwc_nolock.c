@@ -18,7 +18,7 @@ wint_t __cdecl fputwc_nolock(wchar_t Character, FILE *Stream)
     Stream->_cnt -= 2;
     if ( v3 )
     {
-      return flswbuf(Character, (__int64)Stream);
+      return flswbuf(Character, Stream);
     }
     else
     {

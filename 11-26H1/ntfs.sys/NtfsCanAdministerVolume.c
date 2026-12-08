@@ -36,7 +36,7 @@ BOOLEAN __fastcall NtfsCanAdministerVolume(__int64 a1, __int64 a2, __int64 a3, v
   {
     v9 = *a5;
   }
-  AccessMode = NtfsEffectiveMode(a2);
+  AccessMode = NtfsEffectiveMode((PIRP)a2);
   v11 = (_SECURITY_SUBJECT_CONTEXT *)(v8 + 32);
   SeLockSubjectContext((PSECURITY_SUBJECT_CONTEXT)(v8 + 32));
   if ( !a4 )

@@ -84,7 +84,7 @@ __int64 __fastcall VIDMM_GLOBAL::ProcessDeferredCommand(
         unsigned __int8 a7,
         struct VIDMM_ALLOC **a8)
 {
-  struct VIDMM_ALLOC **v8; // r10
+  DXGK_MULTIPLANE_OVERLAY_PLANE3 **v8; // r10
   bool *v9; // r11
   bool v10; // r15
   __int64 v11; // r8
@@ -357,7 +357,7 @@ __int64 __fastcall VIDMM_GLOBAL::ProcessDeferredCommand(
   __int128 v279; // [rsp+180h] [rbp+80h]
   _KAPC_STATE ApcState; // [rsp+190h] [rbp+90h] BYREF
 
-  v8 = a8;
+  v8 = (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)a8;
   v9 = a3;
   v10 = 0;
   v11 = 0LL;
@@ -400,7 +400,7 @@ __int64 __fastcall VIDMM_GLOBAL::ProcessDeferredCommand(
     WdLogSingleEntry5(0LL, 270LL, 64LL, (__int64)QuadPart, v18, v19);
     v17 = v246;
     v11 = 0LL;
-    v8 = NewAllocOwner;
+    v8 = (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)NewAllocOwner;
     v9 = a3;
     v12 = (struct _VIDSCH_SYNC_OBJECT *)v245;
   }
@@ -440,7 +440,7 @@ LABEL_12:
       {
         v15 = v247;
         v17 = v246;
-        v8 = NewAllocOwner;
+        v8 = (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)NewAllocOwner;
         v9 = a3;
         v12 = (struct _VIDSCH_SYNC_OBJECT *)v245;
         goto LABEL_14;
@@ -475,7 +475,7 @@ LABEL_14:
       DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v263);
       v17 = v246;
       v25 = -1LL;
-      v8 = NewAllocOwner;
+      v8 = (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)NewAllocOwner;
       v9 = a3;
       v12 = (struct _VIDSCH_SYNC_OBJECT *)v245;
     }
@@ -493,7 +493,7 @@ LABEL_14:
     updated = VIDMM_GLOBAL::CommitVirtualAddressRangeSystemCommand(
                 (VIDMM_GLOBAL *)v24,
                 (struct _VIDMM_DEFERRED_COMMAND *)((char *)v13 + 32),
-                (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v8);
+                v8);
     v30 = updated;
     if ( updated == -1073741267 )
     {
@@ -510,7 +510,10 @@ LABEL_14:
       {
         case 119:
           v31 = a3;
-          updated = VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(QuadPart, *((char **)v13 + 4), v8);
+          updated = VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
+                      QuadPart,
+                      *((char **)v13 + 4),
+                      (struct VIDMM_ALLOC **)v8);
           v30 = updated;
           if ( updated != -1073741267 )
           {
@@ -522,7 +525,7 @@ LABEL_14:
           if ( g_IsInternalReleaseOrDbg )
           {
             v154 = WdLogNewEntry5_WdTrace(v24);
-            v8 = NewAllocOwner;
+            v8 = (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)NewAllocOwner;
             v9 = a3;
             *(_QWORD *)(v154 + 24) = v15;
           }
@@ -542,7 +545,7 @@ LABEL_14:
                 {
                   WdLogNewEntry5_WdTrace(v137);
                   v137 = *(int **)(v16 + 552);
-                  v8 = NewAllocOwner;
+                  v8 = (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)NewAllocOwner;
                   v9 = a3;
                 }
                 if ( *(_QWORD *)(v16 + 120) )
@@ -559,7 +562,7 @@ LABEL_14:
                       (struct _VIDMM_GLOBAL_ALLOC *)v16);
                     VIDMM_GLOBAL::EvictAllocation(QuadPart, (__int64 **)v15);
                     VIDMM_GLOBAL::EvictAllReclaimedAllocation(QuadPart, v15);
-                    v8 = NewAllocOwner;
+                    v8 = (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)NewAllocOwner;
                     v9 = a3;
                   }
                 }

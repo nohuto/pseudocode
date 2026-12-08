@@ -10,7 +10,7 @@
 
 __int64 __fastcall GetKsMidiDeviceInfo(const unsigned __int16 *a1, unsigned __int16 **a2, unsigned int *a3)
 {
-  unsigned __int16 *v3; // rdi
+  struct IMMDeviceVtbl *v3; // rdi
   int ObjectProperties; // ebx
   __int64 Property; // rax
   _QWORD *v8; // rcx
@@ -21,10 +21,10 @@ __int64 __fastcall GetKsMidiDeviceInfo(const unsigned __int16 *a1, unsigned __in
   __int64 v13; // rcx
   __int64 v14; // rax
   unsigned int v15; // ecx
-  unsigned __int16 *v16; // rax
+  unsigned __int16 *lpVtbl; // rax
   unsigned int v18; // [rsp+40h] [rbp-59h] BYREF
   __int64 v19; // [rsp+48h] [rbp-51h] BYREF
-  unsigned __int16 *v20; // [rsp+50h] [rbp-49h] BYREF
+  IMMDevice v20; // [rsp+50h] [rbp-49h] BYREF
   DEVPROPKEY v21; // [rsp+60h] [rbp-39h] BYREF
   int v22; // [rsp+74h] [rbp-25h]
   __int64 v23; // [rsp+78h] [rbp-21h]
@@ -50,7 +50,7 @@ __int64 __fastcall GetKsMidiDeviceInfo(const unsigned __int16 *a1, unsigned __in
   v25 = 1;
   v29 = 2;
   v24 = DEVPKEY_KsMidiPort_KsFilterInterfaceId;
-  v20 = 0LL;
+  v20.lpVtbl = 0LL;
   v28 = DEVPKEY_KsMidiPort_KsPinId;
   ObjectProperties = DevGetObjectProperties(1LL, (__int64)a1, 0LL, 3LL, (__int64)&v21, (__int64)&v18, (__int64)&v19);
   if ( ObjectProperties >= 0 )
@@ -94,15 +94,15 @@ LABEL_18:
       {
         ObjectProperties = 0;
         v15 = **(_DWORD **)(v14 + 40);
-        v16 = v20;
+        lpVtbl = (unsigned __int16 *)v20.lpVtbl;
         *a3 = v15;
-        *a2 = v16;
+        *a2 = lpVtbl;
         goto LABEL_19;
       }
-      v3 = v20;
+      v3 = v20.lpVtbl;
       goto LABEL_18;
     }
-    v3 = v20;
+    v3 = v20.lpVtbl;
   }
 LABEL_19:
   CoTaskMemFree(v3);

@@ -23,7 +23,7 @@ void __fastcall CServiceModule::ServiceMain(unsigned int a1, unsigned __int16 **
   WPP_MAIN_CB = (__int64)&qword_18003F268;
   WPP_REGISTRATION_GUIDS = (__int64)&WPP_ThisDir_CTLGUID_ControlGuid;
   qword_18003F238 = (__int64)&WPP_ThisDir_CTLGUID_MobTabPerfTraceProvider;
-  WPP_GLOBAL_Control = (struct _GUID *)&WPP_MAIN_CB;
+  WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
   qword_18003F278 = 0LL;
   qword_18003F268 = 0LL;
   qword_18003F280 = 1LL;

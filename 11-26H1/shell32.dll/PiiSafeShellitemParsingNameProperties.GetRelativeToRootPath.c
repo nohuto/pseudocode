@@ -12,7 +12,7 @@ _QWORD *__fastcall PiiSafeShellitemParsingNameProperties::GetRelativeToRootPath(
         int a3,
         const char *a4)
 {
-  unsigned int v4; // r11d
+  int v4; // r11d
   char *v6; // rdx
   unsigned int v7; // r10d
   unsigned int v8; // edi

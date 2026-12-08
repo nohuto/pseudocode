@@ -20,7 +20,7 @@ void __fastcall LoggingUtil::AppIdCensorUtility::CensorUnescapedUrl(
         unsigned __int16 **a3)
 {
   unsigned __int16 *v5; // rax
-  __int128 v6; // [rsp+20h] [rbp-40h] BYREF
+  unsigned __int128 v6; // [rsp+20h] [rbp-40h] BYREF
   __int64 v7; // [rsp+30h] [rbp-30h]
   unsigned __int16 *v8[2]; // [rsp+38h] [rbp-28h] BYREF
   __int64 v9; // [rsp+48h] [rbp-18h]
@@ -45,7 +45,7 @@ void __fastcall LoggingUtil::AppIdCensorUtility::CensorUnescapedUrl(
   else
   {
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-      &v6,
+      (_EVENT_DATA_DESCRIPTOR *)&v6,
       (char *)L"FailedToParseWebDomain",
       0x16uLL);
   }

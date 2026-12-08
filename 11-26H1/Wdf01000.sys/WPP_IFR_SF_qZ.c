@@ -25,7 +25,7 @@ void __fastcall WPP_IFR_SF_qZ(
 
   v7 = id;
   v9 = 10LL;
-  if ( (*(_DWORD *)&word_1400C8D94 & 0x10000) == 0 || unk_1400C8D91 < 4u )
+  if ( (WPP_GLOBAL_WDF_Control[0].Control.Flags[0] & 0x10000) == 0 || WPP_GLOBAL_WDF_Control[0].Control.Level < 4u )
   {
     goto LABEL_12;
   }
@@ -52,7 +52,18 @@ void __fastcall WPP_IFR_SF_qZ(
 LABEL_10:
     v12 = (const _UNICODE_STRING *)&unk_1400B6FD4;
   }
-  FxWmiTraceMessage(unk_1400C8D80, 43LL, WPP_FxDriver_cpp_Traceguids, 0xFu, &flags, 8LL, v12, 2LL, Buffer, Length, 0LL);
+  FxWmiTraceMessage(
+    WPP_GLOBAL_WDF_Control[0].Control.Logger,
+    43LL,
+    WPP_FxDriver_cpp_Traceguids,
+    0xFu,
+    &flags,
+    8LL,
+    v12,
+    2LL,
+    Buffer,
+    Length,
+    0LL);
 LABEL_12:
   if ( !v7 )
   {

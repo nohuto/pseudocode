@@ -123,7 +123,7 @@ LABEL_18:
         (const WCHAR **)&v17);
     }
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 19) + 64LL))(*((_QWORD *)this + 19));
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 19);
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 19);
   }
   if ( this != (Win32AppStateManager *)-56LL )
   {

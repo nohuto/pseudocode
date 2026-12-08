@@ -38,11 +38,11 @@ __int64 __fastcall CCompositionMipmapSurface::ProcessSetSurfaces(
   __int64 v25; // rcx
   __int64 v26; // rax
   unsigned int v28; // [rsp+20h] [rbp-68h]
-  int v29; // [rsp+30h] [rbp-58h]
-  _DWORD v30[20]; // [rsp+38h] [rbp-50h] BYREF
-  int v31; // [rsp+90h] [rbp+8h]
-  int v33; // [rsp+A0h] [rbp+18h]
-  unsigned int v35; // [rsp+B0h] [rbp+28h]
+  LONG v29; // [rsp+30h] [rbp-58h]
+  struct tagRECT v30; // [rsp+38h] [rbp-50h] BYREF
+  LONG v31; // [rsp+90h] [rbp+8h]
+  LONG v33; // [rsp+A0h] [rbp+18h]
+  LONG v34; // [rsp+B0h] [rbp+28h]
 
   v7 = a2;
   v8 = *((_QWORD *)this + 13) - *((_QWORD *)this + 12);
@@ -104,14 +104,14 @@ LABEL_14:
     v15 = CResourceTable::GetResourceWithoutType(v7, a4[6 * v13 + 1]);
     v17 = (unsigned int)a4[2 * v16];
     v18 = v15;
-    v35 = a4[2 * v16 + 2];
-    v30[0] = v35;
+    v34 = a4[2 * v16 + 2];
+    v30.left = v34;
     v31 = a4[2 * v16 + 3];
-    v30[1] = v31;
+    v30.top = v31;
     v33 = a4[2 * v16 + 4];
-    v30[2] = v33;
+    v30.right = v33;
     v29 = a4[2 * v16 + 5];
-    v30[3] = v29;
+    v30.bottom = v29;
     if ( v15 )
     {
       v19 = *((_QWORD *)this + 12);
@@ -119,8 +119,8 @@ LABEL_14:
       v14 = v15;
       if ( *(struct CResource **)(v20 + v19) != v15
         || !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEquivalentTo(
-              (_DWORD *)(v20 + v19 + 8),
-              v30) )
+              (struct tagRECT *)(v20 + v19 + 8),
+              &v30) )
       {
         *(_BYTE *)(v20 + v19 + 24) = 1;
         *((_BYTE *)this + 160) = 1;
@@ -135,7 +135,7 @@ LABEL_22:
     v25 = 32 * v17;
     *(_QWORD *)(v25 + *((_QWORD *)this + 12)) = v14;
     v26 = *((_QWORD *)this + 12);
-    *(_DWORD *)(v25 + v26 + 8) = v35;
+    *(_DWORD *)(v25 + v26 + 8) = v34;
     *(_DWORD *)(v25 + v26 + 12) = v31;
     *(_DWORD *)(v25 + v26 + 16) = v33;
     *(_DWORD *)(v25 + v26 + 20) = v29;

@@ -33,7 +33,7 @@ __int64 __fastcall anonymous_namespace_::ProcessInputLambdaArgs::ProcessInputLam
   *(_DWORD *)(a1 + 40) = *(_DWORD *)(a2 + 40);
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
     (_QWORD *)(a1 + 48),
-    *(_QWORD *)(a2 + 48));
+    *(struct IUnknown **)(a2 + 48));
   v5 = *(_QWORD *)(a2 + 56);
   *(_QWORD *)(a1 + 56) = v5;
   if ( v5 )

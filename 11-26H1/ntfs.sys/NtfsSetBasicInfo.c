@@ -21,32 +21,32 @@
  *     TxfTransWriteLogArray
  */
 
-__int64 __fastcall NtfsSetBasicInfo(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
+__int64 __fastcall NtfsSetBasicInfo(__int64 a1, __int64 a2, PIRP a3, __int64 a4, __int64 a5)
 {
   unsigned int v6; // esi
   unsigned int v7; // r12d
   char v8; // r14
   __int64 v9; // r15
-  int *v10; // rbx
-  int v11; // eax
+  _IRP *MasterIrp; // rbx
+  int Flink; // eax
   int v12; // edx
   int v13; // r10d
   __int64 v14; // r8
-  __int64 v15; // rax
+  _IRP *v15; // rax
   int v16; // edx
   __int64 v17; // rcx
   char v18; // r9
-  __int64 v19; // rax
+  PMDL MdlAddress; // rax
   __int64 v20; // rax
   char v21; // bl
-  __int64 v22; // rcx
+  _IRP *v22; // rcx
   __int64 v23; // rcx
   __int64 v24; // rax
   int v25; // edx
   __int64 v26; // rcx
   int v27; // ecx
   int v28; // ecx
-  __int64 v29; // rcx
+  PMDL v29; // rcx
   int v30; // ecx
   int v31; // ecx
   unsigned int v32; // eax
@@ -57,7 +57,7 @@ __int64 __fastcall NtfsSetBasicInfo(__int64 a1, __int64 a2, __int64 a3, __int64 
   int v37; // eax
   int v38; // edx
   __int64 v40; // rax
-  __int64 v41; // rax
+  _IRP *v41; // rax
   char v42; // [rsp+50h] [rbp-1B8h]
   unsigned int v43; // [rsp+54h] [rbp-1B4h]
   char v44; // [rsp+58h] [rbp-1B0h]
@@ -71,7 +71,7 @@ __int64 __fastcall NtfsSetBasicInfo(__int64 a1, __int64 a2, __int64 a3, __int64 
   __int64 v52; // [rsp+80h] [rbp-188h]
   int v53; // [rsp+88h] [rbp-180h]
   int v54; // [rsp+8Ch] [rbp-17Ch]
-  __int64 v55; // [rsp+90h] [rbp-178h]
+  PIRP v55; // [rsp+90h] [rbp-178h]
   LONGLONG v56; // [rsp+98h] [rbp-170h]
   __int64 v57; // [rsp+A0h] [rbp-168h]
   __int64 v58; // [rsp+A8h] [rbp-160h]
@@ -105,16 +105,18 @@ __int64 __fastcall NtfsSetBasicInfo(__int64 a1, __int64 a2, __int64 a3, __int64 
   v65 = *(_OWORD *)(v9 + 160);
   v61 = v65;
   v62 = *(_QWORD *)(v9 + 176);
-  v10 = *(int **)(a3 + 24);
-  if ( (*(_DWORD *)(a5 + 4) & 0x20) != 0 || *((_QWORD *)v10 + 3) == -1LL )
+  MasterIrp = a3->AssociatedIrp.MasterIrp;
+  if ( (*(_DWORD *)(a5 + 4) & 0x20) != 0 || MasterIrp->AssociatedIrp.MasterIrp == (_IRP *)-1LL )
   {
     v42 = 1;
   }
   *(_DWORD *)(a1 + 272) = *(_DWORD *)(a5 + 100);
-  if ( v10[7] < 0 && (v41 = *((_QWORD *)v10 + 3), v41 != -1) && v41 != -2
-    || v10[1] < 0 && *(_QWORD *)v10 < 0xFFFFFFFFFFFFFFFEuLL
-    || v10[3] < 0 && *((_QWORD *)v10 + 1) < 0xFFFFFFFFFFFFFFFEuLL
-    || v10[5] < 0 && (v40 = *((_QWORD *)v10 + 2), v40 != -2) && v40 != -1 )
+  if ( SHIDWORD(MasterIrp->AssociatedIrp.SystemBuffer) < 0
+    && (v41 = MasterIrp->AssociatedIrp.MasterIrp, v41 != (_IRP *)-1LL)
+    && v41 != (_IRP *)-2LL
+    || *(int *)(&MasterIrp->Size + 1) < 0 && *(_QWORD *)&MasterIrp->Type < 0xFFFFFFFFFFFFFFFEuLL
+    || SHIDWORD(MasterIrp->MdlAddress) < 0 && MasterIrp->MdlAddress < (PMDL)0xFFFFFFFFFFFFFFFELL
+    || *((int *)&MasterIrp->Flags + 1) < 0 && (v40 = *(_QWORD *)&MasterIrp->Flags, v40 != -2) && v40 != -1 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -124,14 +126,14 @@ __int64 __fastcall NtfsSetBasicInfo(__int64 a1, __int64 a2, __int64 a3, __int64 
   }
   v52 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
   NtfsUpdateScbFromFileObject(a2, a4, 1);
-  v11 = v10[8];
-  if ( !v11 )
+  Flink = (int)MasterIrp->ThreadListEntry.Flink;
+  if ( !Flink )
   {
     goto LABEL_9;
   }
   if ( *(_DWORD *)(a4 + 256) == 128 )
   {
-    if ( (v11 & 0x10) == 0 )
+    if ( (Flink & 0x10) == 0 )
     {
       goto LABEL_76;
     }
@@ -142,7 +144,7 @@ __int64 __fastcall NtfsSetBasicInfo(__int64 a1, __int64 a2, __int64 a3, __int64 
   }
   else
   {
-    if ( (*(_DWORD *)(v9 + 176) & 0x10000000) == 0 || (v10[8] & 0x100) == 0 )
+    if ( (*(_DWORD *)(v9 + 176) & 0x10000000) == 0 || ((__int64)MasterIrp->ThreadListEntry.Flink & 0x100) == 0 )
     {
 LABEL_76:
       v34 = NtfsEffectiveMode(v55);
@@ -157,7 +159,7 @@ LABEL_76:
       {
         v37 = 1716519;
       }
-      v38 = v10[8] & v37 | v36;
+      v38 = (__int64)MasterIrp->ThreadListEntry.Flink & v37 | v36;
       *(_DWORD *)(v9 + 176) = v38;
       if ( v9 == *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v9 + 96) + 32LL) + 184LL) )
       {
@@ -171,7 +173,7 @@ LABEL_76:
         v43 = 4;
         v46 = 4;
         LODWORD(v55) = *(_DWORD *)(a4 + 512) & 0x100;
-        if ( ((_DWORD)v55 != 0) != (BYTE1(v10[8]) & 1) )
+        if ( ((_DWORD)v55 != 0) != (BYTE1(LODWORD(MasterIrp->ThreadListEntry.Flink)) & 1) )
         {
           v56 = *(_QWORD *)(v50 + 400);
           v44 = 1;
@@ -185,7 +187,7 @@ LABEL_76:
             v45[0] = 1;
             LOWORD(v66[0]) = 2;
             HIDWORD(v66[0]) = 8;
-            LODWORD(v66[13]) = v55;
+            LODWORD(v66[13]) = (_DWORD)v55;
             TxfAddFileIdentityToLogRec(v50, (__int64)v67, v45, (unsigned int *)&v49, (__int64)&v66[10], (_QWORD *)v9);
             HIDWORD(v66[12]) = *(_DWORD *)(a4 + 256);
             TxfAddUnicodeStringToLogRec(
@@ -212,17 +214,17 @@ LABEL_76:
         v13 = 0x8000;
         v48 = 0x8000;
 LABEL_10:
-        v15 = *((_QWORD *)v10 + 3);
+        v15 = MasterIrp->AssociatedIrp.MasterIrp;
         if ( v15 )
         {
-          if ( v15 == -2 )
+          if ( v15 == (_IRP *)-2LL )
           {
             v16 = 32;
             v47 = 32;
             v54 = 32;
 LABEL_12:
-            v17 = *(_QWORD *)v10;
-            if ( *(_QWORD *)v10 && (unsigned __int64)(v17 + 2) > 1 )
+            v17 = *(_QWORD *)&MasterIrp->Type;
+            if ( *(_QWORD *)&MasterIrp->Type && (unsigned __int64)(v17 + 2) > 1 )
             {
               if ( *(_QWORD *)(v9 + 128) != v17 )
               {
@@ -247,10 +249,10 @@ LABEL_12:
             {
               v18 = v42;
             }
-            v19 = *((_QWORD *)v10 + 1);
-            if ( v19 )
+            MdlAddress = MasterIrp->MdlAddress;
+            if ( MdlAddress )
             {
-              if ( v19 == -2 )
+              if ( MdlAddress == (PMDL)-2LL )
               {
                 v16 |= 0x40u;
                 v47 = v16;
@@ -260,10 +262,10 @@ LABEL_12:
               {
                 v7 |= 0x40u;
                 v53 = v7;
-                if ( v19 != -1 )
+                if ( MdlAddress != (PMDL)-1LL )
                 {
-                  v29 = *((_QWORD *)v10 + 1);
-                  if ( *(_QWORD *)(v9 + 192) != v29 )
+                  v29 = MasterIrp->MdlAddress;
+                  if ( *(PMDL *)(v9 + 192) != v29 )
                   {
                     v13 = 0x8000;
                   }
@@ -284,7 +286,7 @@ LABEL_12:
                 }
               }
             }
-            v20 = *((_QWORD *)v10 + 2);
+            v20 = *(_QWORD *)&MasterIrp->Flags;
             if ( v20 )
             {
               if ( v20 == -2 )
@@ -299,7 +301,7 @@ LABEL_12:
                 v53 = v7;
                 if ( v20 != -1 )
                 {
-                  v26 = *((_QWORD *)v10 + 2);
+                  v26 = *(_QWORD *)&MasterIrp->Flags;
                   if ( *(_QWORD *)(v9 + 136) != v26 )
                   {
                     v13 = 0x8000;
@@ -376,7 +378,7 @@ LABEL_12:
               if ( v44 )
               {
                 v31 = *(_DWORD *)(v57 + 80);
-                if ( (v10[8] & 0x100) != 0 )
+                if ( ((__int64)MasterIrp->ThreadListEntry.Flink & 0x100) != 0 )
                 {
                   *(_DWORD *)(v57 + 80) = v31 | 0x8000;
                   v32 = *(_DWORD *)(a4 + 512) | 0x100;
@@ -411,10 +413,10 @@ LABEL_12:
           v7 = 32;
           v53 = 32;
           v42 = 1;
-          if ( v15 != -1 )
+          if ( v15 != (_IRP *)-1LL )
           {
-            v22 = *((_QWORD *)v10 + 3);
-            if ( *(_QWORD *)(v9 + 144) != v22 )
+            v22 = MasterIrp->AssociatedIrp.MasterIrp;
+            if ( *(_IRP **)(v9 + 144) != v22 )
             {
               v13 = 0x8000;
             }

@@ -43,13 +43,13 @@ void __fastcall VirtualDesktopSwitcherHost::StartDismissAnimation(VirtualDesktop
   float QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ; // xmm6_4
   float v11; // xmm6_4
   __int64 v12; // r8
-  __int64 *CommitBatch; // rax
+  struct IUnknown *CommitBatch; // rax
   __int64 *v14; // rax
   __int64 v15; // rcx
   winrt *v16; // rbx
   CWin32ApplicationView *v17; // rbx
   float v18; // xmm1_4
-  __int64 *v19; // rax
+  struct IUnknown *v19; // rax
   __int64 *v20; // rax
   __int64 v21; // rcx
   winrt *v22; // rbx
@@ -179,11 +179,11 @@ LABEL_5:
         &v25,
         v12);
       LODWORD(v29) = 1;
-      CommitBatch = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::GetCommitBatch(
-                      &v23,
-                      &v31,
-                      (unsigned int *)&v29);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 53, CommitBatch);
+      CommitBatch = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::GetCommitBatch(
+                                         &v23,
+                                         &v31,
+                                         (unsigned int *)&v29);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 53, CommitBatch);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
       v14 = wil::com_ptr_t<IApplicationFrame,wil::err_exception_policy>::com_ptr_t<IApplicationFrame,wil::err_exception_policy>(
               &v31,
@@ -244,11 +244,11 @@ LABEL_5:
         &qword_1808414E0);
       __abi_winrt_ptr_dtor(v17);
       LODWORD(v29) = 1;
-      v19 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::GetCommitBatch(
-              &v23,
-              &v30,
-              (unsigned int *)&v29);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 53, v19);
+      v19 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::GetCommitBatch(
+                                 &v23,
+                                 &v30,
+                                 (unsigned int *)&v29);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 53, v19);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v30);
       v20 = wil::com_ptr_t<IApplicationFrame,wil::err_exception_policy>::com_ptr_t<IApplicationFrame,wil::err_exception_policy>(
               &v30,

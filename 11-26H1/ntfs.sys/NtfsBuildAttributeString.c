@@ -20,7 +20,7 @@ __int64 __fastcall NtfsBuildAttributeString(
   unsigned int v9; // edi
   int v10; // r15d
   SIZE_T v11; // rbp
-  wchar_t *PoolWithTag; // rax
+  WCHAR *PoolWithTag; // rax
   __int16 v13; // ax
   __int64 v15; // [rsp+20h] [rbp-88h]
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-68h] BYREF
@@ -41,7 +41,7 @@ __int64 __fastcall NtfsBuildAttributeString(
   }
   v10 = v6;
   v11 = (unsigned __int16)(DestinationString.Length + 2 * (v6 + 3));
-  PoolWithTag = (wchar_t *)ExAllocatePoolWithTag(PoolType, v11, 'cFtN');
+  PoolWithTag = (WCHAR *)ExAllocatePoolWithTag(PoolType, v11, 'cFtN');
   a4->Buffer = PoolWithTag;
   if ( PoolWithTag )
   {

@@ -42,7 +42,7 @@ void __fastcall PpmPerfAction(
   }
   if ( (v5 & 8) != 0 )
   {
-    PpmParkReportParkedCore((__int64)DeferredContext);
+    PpmParkReportParkedCore(DeferredContext);
   }
   if ( (v5 & 0x20) != 0 )
   {

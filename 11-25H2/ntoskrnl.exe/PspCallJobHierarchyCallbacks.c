@@ -29,10 +29,7 @@ __int64 __fastcall PspCallJobHierarchyCallbacks(
   int v12; // edi
   int v13; // eax
   _QWORD *i; // r14
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  _QWORD *v21; // rcx
+  _QWORD *v18; // rcx
   int ProcessIdListCallback; // eax
 
   CurrentThread = KeGetCurrentThread();
@@ -55,7 +52,7 @@ __int64 __fastcall PspCallJobHierarchyCallbacks(
     }
     else
     {
-      PspLockJobShared(a1, (__int64)CurrentThread);
+      PspLockJobShared((_EJOB *)a1, CurrentThread);
     }
   }
   if ( !a2
@@ -69,20 +66,20 @@ __int64 __fastcall PspCallJobHierarchyCallbacks(
     {
       for ( i = *(_QWORD **)(a1 + 40); i != (_QWORD *)(a1 + 40); i = (_QWORD *)*i )
       {
-        v21 = i - 107;
+        v18 = i - 107;
         if ( a4 == PspQueryProcessIdListCallback )
         {
-          ProcessIdListCallback = PspQueryProcessIdListCallback((__int64)v21, (__int64)a5);
+          ProcessIdListCallback = PspQueryProcessIdListCallback((__int64)v18, (__int64)a5);
         }
         else if ( (char *)a4 == (char *)PspEnforceLimitsProcessCallback )
         {
-          ProcessIdListCallback = PspEnforceLimitsProcessCallback(v21, a5);
+          ProcessIdListCallback = PspEnforceLimitsProcessCallback(v18, a5);
         }
         else
         {
           ProcessIdListCallback = a4 == PspQueryProcessAccountingInformationCallback
-                                ? PspQueryProcessAccountingInformationCallback((__int64)v21, (__int64)a5)
-                                : guard_dispatch_icall_no_overrides((__int64)v21, a5);
+                                ? PspQueryProcessAccountingInformationCallback((__int64)v18, (__int64)a5)
+                                : guard_dispatch_icall_no_overrides((__int64)v18, a5);
         }
         v12 = ProcessIdListCallback;
         if ( ProcessIdListCallback < 0 )
@@ -101,7 +98,7 @@ __int64 __fastcall PspCallJobHierarchyCallbacks(
       if ( CurrentThread->SpecialApcDisable++ == -1
         && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
-        KiCheckForKernelApcDelivery(1LL, v15, v16, v17);
+        KiCheckForKernelApcDelivery();
       }
     }
   }

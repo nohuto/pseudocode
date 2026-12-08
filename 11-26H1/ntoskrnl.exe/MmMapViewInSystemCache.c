@@ -35,7 +35,7 @@ __int64 __fastcall MmMapViewInSystemCache(
   __int64 v6; // rax
   unsigned __int64 v7; // rdi
   unsigned __int64 v8; // rbp
-  BOOL v9; // eax
+  _BOOL8 v9; // rax
   int v10; // ecx
   unsigned __int64 v11; // rbx
   __int64 v12; // r13
@@ -71,7 +71,7 @@ __int64 __fastcall MmMapViewInSystemCache(
   _QWORD *v42; // r14
   __int64 v43; // rcx
   _QWORD *v44; // rax
-  unsigned int *PagefileSubsection; // rax
+  unsigned int *v45; // rax
   _KPROCESS *v46; // rax
   unsigned __int64 KernelWaitTime; // rcx
   __int64 v48; // r8
@@ -84,7 +84,7 @@ __int64 __fastcall MmMapViewInSystemCache(
   __int64 v55; // rax
   __int64 v56; // [rsp+20h] [rbp-48h]
   __int64 v57; // [rsp+28h] [rbp-40h]
-  __int64 v58; // [rsp+70h] [rbp+8h] BYREF
+  unsigned __int64 v58; // [rsp+70h] [rbp+8h] BYREF
   unsigned __int64 *v59; // [rsp+80h] [rbp+18h]
 
   v59 = a3;
@@ -107,7 +107,7 @@ __int64 __fastcall MmMapViewInSystemCache(
   v10 = *a4 >> 12;
   v58 = *a3 >> 12;
   v11 = v58;
-  v12 = (unsigned int)(v9 + v10);
+  v12 = v9 + v10;
   if ( v11 >= MiGetControlAreaPtes(v7) )
   {
     SubsectionNode = 0LL;
@@ -136,9 +136,9 @@ __int64 __fastcall MmMapViewInSystemCache(
   }
   else
   {
-    PagefileSubsection = MiLocatePagefileSubsection((unsigned int *)(v7 + 128), (unsigned __int64 *)&v58);
+    v45 = MiLocatePagefileSubsection((unsigned int *)(v7 + 128), &v58);
     v11 = v58;
-    SubsectionNode = PagefileSubsection;
+    SubsectionNode = v45;
   }
   result = MiAddViewsForSection((LONG **)SubsectionNode, v11 + v12, 3);
   if ( (int)result < 0 )
@@ -175,7 +175,7 @@ __int64 __fastcall MmMapViewInSystemCache(
   v24 = v12 & 0x3F | SystemCacheReverseMap[4] & 0xC00000000000FFC0uLL | (*v59 >> 2) & 0x3FFFFFFFFFFF0000LL;
   v57 = (8 * v12) >> 3;
   v28 = v27 + (v26 & ((v25 & v19) >> 9));
-  a5 = MiLockWorkingSetShared(v58 + 22592);
+  a5 = MiLockWorkingSetShared((_KPROCESS *)(v58 + 22592));
   MiLockPageTableInternal(v56, v28, 0);
   SystemCacheReverseMap[4] = v24;
   SystemCacheReverseMap[2] &= 0xFFFFFFFFFFFFFFFCuLL;

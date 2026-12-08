@@ -35,9 +35,9 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_OnGlobalCheckboxClicke
 
   v4 = (a2 != *((struct CheckboxElement **)this + 38)) + 1;
   v5 = ((unsigned __int8)DirectUI::Element::GetSelected((__int64)a2) ^ 1) + 1;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x27u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, v4);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x27u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, v4);
   }
   v15 = this;
   v16 = 0;
@@ -81,13 +81,9 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_OnGlobalCheckboxClicke
   if ( v6 < 0 )
   {
 LABEL_12:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x28u,
-        (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids,
-        v6);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x28u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, v6);
     }
   }
   DirectUI::AutoDefer::EndDefer((DirectUI::AutoDefer *)&v15);

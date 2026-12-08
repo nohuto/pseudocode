@@ -12,7 +12,7 @@
 __int64 __fastcall KiAbTryIncrementIoWaiterCounts(unsigned __int8 *a1, __int64 a2)
 {
   unsigned __int8 v3; // dl
-  _BYTE *v4; // r11
+  unsigned __int8 *v4; // r11
   unsigned int v6; // r10d
   unsigned __int8 *v7; // r9
 

@@ -28,97 +28,95 @@ HDEV __fastcall DrvCreateCloneHDEV(char *a1)
   __int64 SessionState; // rax
   HDEV v4; // rdi
   __int64 v5; // r14
-  __int64 v7; // rcx
-  unsigned __int64 v8; // rsi
+  unsigned __int64 v7; // rsi
+  int (*v8)(void); // rax
   int (*v9)(void); // rax
-  __int64 v10; // rcx
-  int (*v11)(void); // rax
+  __int64 v10; // rax
+  __int64 v11; // rax
   __int64 v12; // rax
-  __int64 v13; // rax
-  __int64 v14; // rax
-  __int64 v15; // r8
-  _ERESOURCE *v16; // rdx
-  _BYTE v17[8]; // [rsp+40h] [rbp-30h] BYREF
-  __int64 v18[5]; // [rsp+48h] [rbp-28h] BYREF
-  __int64 v19; // [rsp+A0h] [rbp+30h] BYREF
-  char *v20; // [rsp+B0h] [rbp+40h] BYREF
-  _ERESOURCE *v21; // [rsp+B8h] [rbp+48h] BYREF
+  __int64 v13; // r8
+  _ERESOURCE *v14; // rdx
+  _BYTE v15[8]; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v16[5]; // [rsp+48h] [rbp-28h] BYREF
+  __int64 v17; // [rsp+A0h] [rbp+30h] BYREF
+  char *v18; // [rsp+B0h] [rbp+40h] BYREF
+  _ERESOURCE *v19; // [rsp+B8h] [rbp+48h] BYREF
 
   WdLogSingleEntry2(4LL, (__int64)a1, 1LL);
   WdLogGlobalForLineNumber = 20195;
   SessionState = W32GetSessionState(v2);
   v4 = 0LL;
-  v20 = a1;
+  v18 = a1;
   v5 = *(_QWORD *)(SessionState + 88);
   if ( !a1 )
   {
     return 0LL;
   }
-  SPRITELOCK::SPRITELOCK((SPRITELOCK *)v17, (struct PDEVOBJ *)&v20);
-  PDEVOBJ::PDEVOBJ((PDEVOBJ *)&v19, a1);
-  if ( v19 )
+  SPRITELOCK::SPRITELOCK((SPRITELOCK *)v15, (struct PDEVOBJ *)&v18);
+  PDEVOBJ::PDEVOBJ((PDEVOBJ *)&v17, a1);
+  if ( v17 )
   {
-    v8 = PALLOCMEM(0x880uLL, 0x706D7447u);
-    if ( v8 )
+    v7 = PALLOCMEM(0x880uLL, 0x706D7447u);
+    if ( v7 )
     {
-      v9 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v7) + 24) + 912LL);
-      if ( v9 )
+      v8 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 912LL);
+      if ( v8 )
       {
-        if ( v9() >= 0 && (unsigned int)bSpEnableSprites(v19) )
+        if ( v8() >= 0 && (unsigned int)bSpEnableSprites(v17) )
         {
-          v11 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v10) + 24) + 928LL);
-          if ( v11 && v11() >= 0 )
+          v9 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 928LL);
+          if ( v9 && v9() >= 0 )
           {
-            vEnableSynchronize(v19);
+            vEnableSynchronize(v17);
           }
-          *(_QWORD *)(v8 + 976) = v8 + 544;
-          *(_DWORD *)(v8 + 728) = 0;
-          *(_DWORD *)(v8 + 720) = 0xFFFFFF;
-          v12 = *(_QWORD *)(v8 + 976);
-          *(_DWORD *)(v8 + 120) = 0;
-          *(_QWORD *)(v12 + 248) = 0LL;
-          v13 = HmgShareLock(v5, *(_QWORD *)(v5 + 144), 16, 0);
-          HmgShareLockResult<BRUSH>::HmgShareLockResult<BRUSH>((__int64)v18, v13);
-          v14 = v19;
-          *(_QWORD *)(v19 + 1592) = 0LL;
-          *(_QWORD *)(v14 + 1568) = 0LL;
-          *(_DWORD *)(v14 + 1576) = 0;
+          *(_QWORD *)(v7 + 976) = v7 + 544;
+          *(_DWORD *)(v7 + 728) = 0;
+          *(_DWORD *)(v7 + 720) = 0xFFFFFF;
+          v10 = *(_QWORD *)(v7 + 976);
+          *(_DWORD *)(v7 + 120) = 0;
+          *(_QWORD *)(v10 + 248) = 0LL;
+          v11 = HmgShareLock(v5, *(_QWORD *)(v5 + 144), 16, 0);
+          HmgShareLockResult<BRUSH>::HmgShareLockResult<BRUSH>((__int64)v16, v11);
+          v12 = v17;
+          *(_QWORD *)(v17 + 1592) = 0LL;
+          *(_QWORD *)(v12 + 1568) = 0LL;
+          *(_DWORD *)(v12 + 1576) = 0;
           EBRUSHOBJ::vInitBrush(
-            (int *)(v19 + 1560),
-            v8,
-            v18[0],
+            (int *)(v17 + 1560),
+            v7,
+            v16[0],
             *(_QWORD *)(v5 + 3872),
-            *(_QWORD *)(*(_QWORD *)(v19 + 2544) + 128LL),
-            *(_QWORD *)(v19 + 2544),
+            *(_QWORD *)(*(_QWORD *)(v17 + 2544) + 128LL),
+            *(_QWORD *)(v17 + 2544),
             1u);
-          HmgShareLockResult<BRUSH>::~HmgShareLockResult<BRUSH>((__int64)v18);
-          SEMOBJ<19>::SEMOBJ<19>(&v21, (_ERESOURCE **)v5);
-          v16 = v21;
+          HmgShareLockResult<BRUSH>::~HmgShareLockResult<BRUSH>((__int64)v16);
+          SEMOBJ<19>::SEMOBJ<19>(&v19, (_ERESOURCE **)v5);
+          v14 = v19;
           --*((_DWORD *)a1 + 3);
-          if ( v16 )
+          if ( v14 )
           {
             GreReleaseSemaphoreCommon<19,void (*)(HSEMAPHORE__ *)>(
               (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
-              (__int64)v16,
-              v15);
+              (__int64)v14,
+              v13);
           }
-          PDEVOBJ::vUnreferencePdev((HDEV *)&v20, (struct Gre::Base::SESSION_GLOBALS *)v5);
-          PDEVOBJ::bDisabled((PDEVOBJ *)&v19, *((_DWORD *)a1 + 10) & 0x400);
-          v4 = (HDEV)v19;
+          PDEVOBJ::vUnreferencePdev((HDEV *)&v18, (struct Gre::Base::SESSION_GLOBALS *)v5);
+          PDEVOBJ::bDisabled((PDEVOBJ *)&v17, *((_DWORD *)a1 + 10) & 0x400);
+          v4 = (HDEV)v17;
           goto LABEL_15;
         }
       }
     }
-    PDEVOBJ::vClearSurface((PDEVOBJ *)&v19);
-    PDEVOBJ::vUnreferencePdev((HDEV *)&v19, (struct Gre::Base::SESSION_GLOBALS *)v5);
-    if ( v8 )
+    PDEVOBJ::vClearSurface((PDEVOBJ *)&v17);
+    PDEVOBJ::vUnreferencePdev((HDEV *)&v17, (struct Gre::Base::SESSION_GLOBALS *)v5);
+    if ( v7 )
     {
 LABEL_15:
-      GreDeleteFastMutex((char *)v8);
+      GreDeleteFastMutex((char *)v7);
     }
   }
   WdLogSingleEntry1(5LL, (__int64)v4);
   WdLogGlobalForLineNumber = 20306;
-  SPRITELOCK::~SPRITELOCK((SPRITELOCK *)v17);
+  SPRITELOCK::~SPRITELOCK((SPRITELOCK *)v15);
   return v4;
 }

@@ -76,7 +76,7 @@ LABEL_6:
     v6 = v9 - 1;
     v5 = 0LL;
   }
-  RtlClearBitsEx(a1 + 24, v11, 1uLL);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)(a1 + 24), v11, 1uLL);
   v12 = v11 + 1;
   v13 = *(_QWORD *)(a1 + 8) + (v11 << 30);
   *(_QWORD *)(a1 + 16) = v12;

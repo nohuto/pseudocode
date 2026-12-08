@@ -22,20 +22,20 @@ __int64 __fastcall xxxSetMenuInfo(__int64 **a1, __int64 a2)
   int v5; // r13d
   int v6; // eax
   unsigned int v7; // r12d
-  __int64 v8; // rcx
+  __int64 *v8; // rcx
   unsigned int v9; // r14d
   __int64 v10; // rsi
   unsigned int v11; // edx
   __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // rcx
+  __int64 *v13; // rcx
+  __int64 *v14; // rcx
   __int64 v15; // rax
   __int64 v17; // rcx
   __int64 v18; // rdx
   __int64 v19; // rcx
   __int64 v20; // r8
   __int64 v21[2]; // [rsp+20h] [rbp-40h] BYREF
-  __int64 v22[3]; // [rsp+30h] [rbp-30h] BYREF
+  __int64 *v22[3]; // [rsp+30h] [rbp-30h] BYREF
   __int128 v23; // [rsp+48h] [rbp-18h] BYREF
   __int64 v24; // [rsp+58h] [rbp-8h]
 
@@ -75,13 +75,13 @@ __int64 __fastcall xxxSetMenuInfo(__int64 **a1, __int64 a2)
   }
   if ( *(int *)(a2 + 4) < 0 )
   {
-    v8 = (__int64)a1[2];
+    v8 = a1[2];
     v9 = 0;
     if ( !v8 )
     {
-      v8 = **a1;
+      v8 = (__int64 *)**a1;
     }
-    v10 = MNGetpItemFromIndex(v8, 0);
+    v10 = MNGetpItemFromIndex((__int64)v8, 0);
     if ( *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) > v11 )
     {
       do
@@ -99,15 +99,15 @@ __int64 __fastcall xxxSetMenuInfo(__int64 **a1, __int64 a2)
           ThreadLock(v17, (__int64)&v23);
           xxxSetMenuInfo(v22, a2);
           ThreadUnlock1(v19, v18, v20);
-          SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v22);
+          SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>((__int64 *)v22);
         }
-        v13 = (__int64)a1[2];
+        v13 = a1[2];
         ++v9;
         if ( !v13 )
         {
-          v13 = **a1;
+          v13 = (__int64 *)**a1;
         }
-        v10 = MNGetpItemFromIndex(v13, v9);
+        v10 = MNGetpItemFromIndex((__int64)v13, v9);
       }
       while ( v9 < *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) );
     }
@@ -121,12 +121,12 @@ __int64 __fastcall xxxSetMenuInfo(__int64 **a1, __int64 a2)
   {
     goto LABEL_26;
   }
-  v14 = (__int64)a1[2];
+  v14 = a1[2];
   if ( !v14 )
   {
-    v14 = **a1;
+    v14 = (__int64 *)**a1;
   }
-  v15 = MNGetPopupFromMenu(v14, 0LL);
+  v15 = MNGetPopupFromMenu((__int64)v14, 0LL);
   SmartObjStackRefBase<tagPOPUPMENU>::operator=(v21, v15);
   if ( *(_QWORD *)v21[0] )
   {

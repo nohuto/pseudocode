@@ -87,15 +87,11 @@ LABEL_10:
     v13 = ShellExecuteW(0LL, 0LL, (LPCWSTR)v10, Parameters, 0LL, 5);
     if ( (__int64)v13 <= 32 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(lpDirectory) = (_DWORD)v13;
-        WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x1Eu,
-          &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids,
-          v10,
-          lpDirectory);
+        WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x1Eu, &WPP_b2dc2e71979d39f20ca732ac2f7d3a6f_Traceguids, v10, lpDirectory);
       }
       v14 = (char *)v13 - 2;
       if ( !v14 || (v15 = v14 - 1) == 0LL || v15 == (char *)8 )

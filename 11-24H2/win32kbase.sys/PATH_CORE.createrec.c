@@ -16,9 +16,9 @@
 bool __fastcall PATH_CORE::createrec(__int64 this, const struct EXFORMOBJR *a2, __int64 a3, const struct _POINTFIX *a4)
 {
   struct PATHALLOC *v4; // r14
-  struct PATHDATAL *v5; // rdi
+  __int64 v5; // rdi
   const struct EXFORMOBJR *v7; // r10
-  PATH_CORE *v8; // rbx
+  __int64 v8; // rbx
   unsigned __int64 v9; // rax
   int v10; // r9d
   unsigned int v11; // r15d
@@ -36,10 +36,10 @@ bool __fastcall PATH_CORE::createrec(__int64 this, const struct EXFORMOBJR *a2, 
   _QWORD *v23; // rax
 
   v4 = *(struct PATHALLOC **)this;
-  v5 = (struct PATHDATAL *)a3;
+  v5 = a3;
   LODWORD(a3) = 0;
   v7 = a2;
-  v8 = (PATH_CORE *)this;
+  v8 = this;
   if ( *(_QWORD *)this )
   {
     this = *((_QWORD *)v4 + 1) + 24LL;
@@ -49,14 +49,14 @@ bool __fastcall PATH_CORE::createrec(__int64 this, const struct EXFORMOBJR *a2, 
       a3 = (__int64)(v9 - this) >> 3;
     }
   }
-  v10 = *((_DWORD *)v5 + 8);
-  v11 = *((_DWORD *)v8 + 12) & 1;
+  v10 = *(_DWORD *)(v5 + 32);
+  v11 = *(_DWORD *)(v8 + 48) & 1;
   if ( (v10 & 0x10) != 0 && (_DWORD)a3 )
   {
     this = ((unsigned int)a3 - v11) % 3;
     LODWORD(a3) = 3 * (((unsigned int)a3 - v11) / 3) + v11;
   }
-  if ( (unsigned int)a3 < v11 + *((_DWORD *)v5 + 9) && (unsigned int)a3 < 8 )
+  if ( (unsigned int)a3 < v11 + *(_DWORD *)(v5 + 36) && (unsigned int)a3 < 8 )
   {
     v4 = newpathalloc(this);
     if ( !v4 )
@@ -69,7 +69,7 @@ LABEL_11:
     v7 = a2;
     *(_QWORD *)v4 = *(_QWORD *)v8;
     *(_QWORD *)v8 = v4;
-    v10 = *((_DWORD *)v5 + 8);
+    v10 = *(_DWORD *)(v5 + 32);
     LODWORD(a3) = (unsigned int)((_DWORD)v4 + *((_DWORD *)v4 + 4) - *((_DWORD *)v4 + 2) - 24) >> 3;
     if ( (v10 & 0x10) != 0 )
     {
@@ -77,7 +77,7 @@ LABEL_11:
     }
   }
   v13 = *((_QWORD *)v4 + 1);
-  v14 = v11 + *((_DWORD *)v5 + 9);
+  v14 = v11 + *(_DWORD *)(v5 + 36);
   if ( (unsigned int)a3 <= (unsigned int)v14 )
   {
     v14 = (unsigned int)a3;
@@ -86,17 +86,17 @@ LABEL_11:
   *(_QWORD *)v13 = 0LL;
   *(_DWORD *)(v13 + 16) = v15;
   *(_DWORD *)(v13 + 20) = v14;
-  *(_QWORD *)(v13 + 8) = *((_QWORD *)v8 + 2);
+  *(_QWORD *)(v13 + 8) = *(_QWORD *)(v8 + 16);
   if ( v11 )
   {
     v14 = (unsigned int)(v14 - 1);
-    *(_QWORD *)(v13 + 24) = *((_QWORD *)v8 + 5);
-    *(_DWORD *)(v13 + 16) = v15 | *((_DWORD *)v8 + 12) & 5;
-    *((_DWORD *)v8 + 12) &= 0xFFFFFFFA;
+    *(_QWORD *)(v13 + 24) = *(_QWORD *)(v8 + 40);
+    *(_DWORD *)(v13 + 16) = v15 | *(_DWORD *)(v8 + 48) & 5;
+    *(_DWORD *)(v8 + 48) &= 0xFFFFFFFA;
   }
   else
   {
-    v16 = *((_QWORD *)v8 + 2);
+    v16 = *(_QWORD *)(v8 + 16);
     if ( v16 )
     {
       *(_DWORD *)(v16 + 16) &= ~2u;
@@ -104,39 +104,39 @@ LABEL_11:
   }
   if ( a4 )
   {
-    vOffsetPoints(v13 + 8 * (v11 + 3LL), (__int64)v5, v14, a4->x, a4->y);
+    vOffsetPoints(v13 + 8 * (v11 + 3LL), v5, v14, a4->x, a4->y);
   }
   else if ( v7 )
   {
-    EXFORMOBJR::bXformRound((__int64)v7, v5, (unsigned int *)(v13 + 8 * (v11 + 3LL)), (unsigned int)v14);
+    EXFORMOBJR::bXformRound((__int64)v7, (_QWORD *)v5, (struct _POINTFIX *)(v13 + 8 * (v11 + 3LL)), (unsigned int)v14);
   }
   else
   {
-    umptr_r<_POINTL>::read<_POINTFIX>((__int64)v5, (void *)(v13 + 8 * (v11 + 3LL)), (unsigned int)v14);
+    umptr_r<_POINTL>::read<_POINTFIX>(v5, (void *)(v13 + 8 * (v11 + 3LL)), (unsigned int)v14);
   }
-  if ( *((_BYTE *)v5 + 25) || *((_BYTE *)v5 + 24) )
+  if ( *(_BYTE *)(v5 + 25) || *(_BYTE *)(v5 + 24) )
   {
     goto LABEL_11;
   }
-  *((_DWORD *)v5 + 9) -= v14;
-  v17 = *((_QWORD *)v5 + 2);
-  if ( v17 > 0x7FFFFFFFFFFFFFFFLL || (v18 = v17 + v14, v17 + v14 > 0x7FFFFFFFFFFFFFFFLL) || v18 > *((_QWORD *)v5 + 1) )
+  *(_DWORD *)(v5 + 36) -= v14;
+  v17 = *(_QWORD *)(v5 + 16);
+  if ( v17 > 0x7FFFFFFFFFFFFFFFLL || (v18 = v17 + v14, v17 + v14 > 0x7FFFFFFFFFFFFFFFLL) || v18 > *(_QWORD *)(v5 + 8) )
   {
-    *((_BYTE *)v5 + 24) = 1;
+    *(_BYTE *)(v5 + 24) = 1;
   }
   else
   {
-    *((_QWORD *)v5 + 2) = v18;
+    *(_QWORD *)(v5 + 16) = v18;
   }
-  *((_DWORD *)v5 + 8) &= 0xFFFFFFFA;
+  *(_DWORD *)(v5 + 32) &= 0xFFFFFFFA;
   v19 = (struct _POINTFIX *)(v13 + 24);
-  v20 = (PATH_CORE *)((char *)v8 + 24);
-  if ( !*((_QWORD *)v8 + 2) )
+  v20 = (ERECTFX *)(v8 + 24);
+  if ( !*(_QWORD *)(v8 + 16) )
   {
     *(_DWORD *)v20 = v19->x;
-    *((_DWORD *)v8 + 8) = v19->x;
-    *((_DWORD *)v8 + 7) = *(_DWORD *)(v13 + 28);
-    *((_DWORD *)v8 + 9) = *(_DWORD *)(v13 + 28);
+    *(_DWORD *)(v8 + 32) = v19->x;
+    *(_DWORD *)(v8 + 28) = *(_DWORD *)(v13 + 28);
+    *(_DWORD *)(v8 + 36) = *(_DWORD *)(v13 + 28);
   }
   if ( v11 + (_DWORD)v14 )
   {
@@ -147,16 +147,16 @@ LABEL_11:
     }
     while ( v22 != 1 );
   }
-  v23 = (_QWORD *)*((_QWORD *)v8 + 2);
+  v23 = *(_QWORD **)(v8 + 16);
   if ( v23 )
   {
     *v23 = v13;
   }
   else
   {
-    *((_QWORD *)v8 + 1) = v13;
+    *(_QWORD *)(v8 + 8) = v13;
   }
-  *((_QWORD *)v8 + 2) = v13;
+  *(_QWORD *)(v8 + 16) = v13;
   result = 1;
   *((_QWORD *)v4 + 1) = v13 + 8 * (*(unsigned int *)(v13 + 20) + 3LL);
   return result;

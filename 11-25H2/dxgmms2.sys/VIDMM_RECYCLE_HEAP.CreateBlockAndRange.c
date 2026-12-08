@@ -25,9 +25,9 @@ struct VIDMM_RECYCLE_MULTIRANGE *__fastcall VIDMM_RECYCLE_HEAP::CreateBlockAndRa
   __int64 v8; // rdi
   struct VIDMM_RECYCLE_RANGE *Range; // rbx
   __int64 v10; // r9
-  _QWORD *Multirange; // rax
+  _LOOKASIDE_LIST_EX *Multirange; // rax
   __int64 v12; // r8
-  _QWORD *v13; // rbp
+  struct VIDMM_RECYCLE_MULTIRANGE *v13; // rbp
   __int64 v14; // rdx
   __int64 v15; // rcx
   __int64 v16; // r8
@@ -64,16 +64,21 @@ struct VIDMM_RECYCLE_MULTIRANGE *__fastcall VIDMM_RECYCLE_HEAP::CreateBlockAndRa
   v10 = *(_QWORD *)(v8 + 40);
   *(_QWORD *)(v8 + 80) = (char *)Range + 120;
   *(_QWORD *)(v8 + 72) = (char *)Range + 120;
-  Multirange = VIDMM_RECYCLE_HEAP_MGR::CreateMultirange((__int64)this[1], 0, v8, v10, *(_QWORD *)(v8 + 48));
-  v13 = Multirange;
+  Multirange = (_LOOKASIDE_LIST_EX *)VIDMM_RECYCLE_HEAP_MGR::CreateMultirange(
+                                       (__int64)this[1],
+                                       0,
+                                       v8,
+                                       v10,
+                                       *(_QWORD *)(v8 + 48));
+  v13 = (struct VIDMM_RECYCLE_MULTIRANGE *)Multirange;
   if ( !Multirange )
   {
     VIDMM_RECYCLE_HEAP_MGR::DestroyRange((PLOOKASIDE_LIST_EX *)this[1], Range, v12);
     return 0LL;
   }
-  Multirange[8] = Range;
-  Multirange[9] = Range;
-  VIDMM_RECYCLE_HEAP::AddMultirangeToTree(*(_QWORD **)(v8 + 32), 2, (__int64)Multirange);
+  Multirange->L.ListEntry.Flink = (_LIST_ENTRY *)Range;
+  Multirange->L.ListEntry.Blink = (_LIST_ENTRY *)Range;
+  VIDMM_RECYCLE_HEAP::AddMultirangeToTree(*(_QWORD **)(v8 + 32), 2, Multirange);
   *((_QWORD *)Range + 17) = v13;
   if ( (byte_140082202 & 4) != 0 )
   {
@@ -91,5 +96,5 @@ struct VIDMM_RECYCLE_MULTIRANGE *__fastcall VIDMM_RECYCLE_HEAP::CreateBlockAndRa
       *(_DWORD *)this,
       *((_DWORD *)Range + 16));
   }
-  return (struct VIDMM_RECYCLE_MULTIRANGE *)v13;
+  return v13;
 }

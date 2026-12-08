@@ -12,19 +12,19 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v3; // rcx
+  GUID *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r11
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   _QWORD *v7; // r8
   __int64 v8; // r11
   __int64 v9; // rax
-  _DWORD *v10; // rcx
+  GUID *v10; // rcx
   __int64 v11; // r11
   __int64 result; // rax
   __int64 v13; // r11
 
-  if ( InlineIsEqualGUID(a2, &GUID_37d84f60_42cb_11ce_8135_00aa004bb851) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_37d84f60_42cb_11ce_8135_00aa004bb851) )
   {
     *v4 = v5;
   }
@@ -48,7 +48,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
       {
         return result;
       }
-      if ( !InlineIsEqualGUID(a2, &GUID_e35b4b2e_00da_4bc1_9f13_38bc11f5d417) )
+      if ( !InlineIsEqualGUID((GUID *)a2, &GUID_e35b4b2e_00da_4bc1_9f13_38bc11f5d417) )
       {
         return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>>::CanCastTo(
                  v13 + 40,

@@ -16,7 +16,7 @@ __int64 __fastcall CLauncherOptions::get_FallbackUri(
   v4 = (RTL_SRWLOCK *)((char *)this + 224);
   AcquireSRWLockShared((PSRWLOCK)this + 28);
   *a2 = 0LL;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 34);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)this + 34);
   *a2 = (struct Windows::Foundation::IUriRuntimeClass *)*((_QWORD *)this + 34);
   if ( v4 )
   {

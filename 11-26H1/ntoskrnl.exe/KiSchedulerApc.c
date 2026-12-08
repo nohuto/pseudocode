@@ -34,11 +34,13 @@ void __fastcall KiSchedulerApc(struct _KLOCK_ENTRY *a1)
   bool v11; // zf
   unsigned __int8 v12; // dl
   unsigned __int8 v13[4]; // [rsp+30h] [rbp-99h] BYREF
-  unsigned int v14[7]; // [rsp+34h] [rbp-95h] BYREF
-  _DWORD v15[2]; // [rsp+50h] [rbp-79h] BYREF
-  _BYTE v16[152]; // [rsp+58h] [rbp-71h] BYREF
+  _KSCHEDULING_GROUP_POLICY v14; // [rsp+34h] [rbp-95h] BYREF
+  int v15; // [rsp+3Ch] [rbp-8Dh]
+  int v16; // [rsp+40h] [rbp-89h]
+  _DWORD v17[2]; // [rsp+50h] [rbp-79h] BYREF
+  _BYTE v18[152]; // [rsp+58h] [rbp-71h] BYREF
 
-  memset_0(v15, 0, 0x98uLL);
+  memset_0(v17, 0, 0x98uLL);
   v3 = *(_DWORD *)&a1[1].TreeNode.0 & 0x8000;
   v13[0] = 0;
   if ( (*(_DWORD *)&a1[1].TreeNode.0 & 0x400) != 0 && !v3 )
@@ -91,17 +93,17 @@ void __fastcall KiSchedulerApc(struct _KLOCK_ENTRY *a1)
   if ( v3 )
   {
     v7 = *(_DWORD *)&a1[1].TreeNode.0;
-    v14[1] = -1073741523;
-    v14[2] = -1073739996;
-    v14[3] = -1073739995;
+    v14.AllFlags = -1073741523;
+    v15 = -1073739996;
+    v16 = -1073739995;
     v8 = v7 & 0xC0000;
     if ( v8 )
     {
-      memset_0(v16, 0, 0x90uLL);
-      v15[1] = 1;
-      v15[0] = v14[v8 >> 18];
-      DbgkForwardException((__int64)v15, 1, 1);
-      DbgkForwardException((__int64)v15, 0, 1);
+      memset_0(v18, 0, 0x90uLL);
+      v17[1] = 1;
+      v17[0] = *(&v14.Value + (v8 >> 18));
+      DbgkForwardException((__int64)v17, 1, 1);
+      DbgkForwardException((__int64)v17, 0, 1);
     }
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
@@ -114,12 +116,12 @@ void __fastcall KiSchedulerApc(struct _KLOCK_ENTRY *a1)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, (int)v2);
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    v14[0] = 0;
+    v14.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->WaiterTree.8, 0LL) )
     {
       do
       {
-        KeYieldProcessorEx(v14);
+        KeYieldProcessorEx(&v14);
       }
       while ( a1->WaiterTree.Min );
     }
@@ -134,10 +136,10 @@ void __fastcall KiSchedulerApc(struct _KLOCK_ENTRY *a1)
       }
       BYTE2(a1[8].TreeNode.Right) = 1;
       KiInsertQueueApc((__int64)&a1[7].TreeNode.16);
-      KiSignalThreadForApc((__int64)CurrentPrcb, (__int64)&a1[7].TreeNode.16, CurrentIrql, 0);
+      KiSignalThreadForApc(CurrentPrcb, (__int64)&a1[7].TreeNode.16, CurrentIrql, 0);
     }
     a1->WaiterTree.Min = 0LL;
-    KiExitDispatcher((__int64)CurrentPrcb, 0LL, 1, 0, CurrentIrql);
+    KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, CurrentIrql);
   }
   if ( (a1[5].EntryLock & 4) != 0 )
   {

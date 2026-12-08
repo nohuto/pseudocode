@@ -233,7 +233,7 @@ LABEL_45:
       v27 = 0;
       dword_140E09228 = TelemetryCoverageStringHashInternal(off_140E09220, &v27);
     }
-    EtwTelemetryCoverageReport(&off_140E09220);
+    EtwTelemetryCoverageReport((__int64)&off_140E09220);
   }
   if ( EtwpCoverageCoreTracingEnabled && dword_140E09244 < SharedUserData.TelemetryCoverageRound )
   {
@@ -242,7 +242,7 @@ LABEL_45:
       v27 = 0;
       dword_140E09240 = TelemetryCoverageStringHashInternal(off_140E09238, &v27);
     }
-    EtwTelemetryCoverageReport(&off_140E09238);
+    EtwTelemetryCoverageReport((__int64)&off_140E09238);
   }
   v0 = 0;
   if ( v4 )

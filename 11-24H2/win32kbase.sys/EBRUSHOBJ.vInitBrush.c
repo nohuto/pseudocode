@@ -26,7 +26,7 @@ __int64 __fastcall EBRUSHOBJ::vInitBrush(
         unsigned int a7)
 {
   __int64 v11; // rax
-  int v12; // ebx
+  unsigned int v12; // ebx
   __int64 v13; // rcx
   __int64 v14; // rax
   unsigned int v15; // r15d

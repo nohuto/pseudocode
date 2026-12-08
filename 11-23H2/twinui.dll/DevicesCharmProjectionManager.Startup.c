@@ -29,14 +29,14 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
   __int64 v6; // r8
   bool v7; // zf
   unsigned __int8 v8; // al
-  PVOID *v9; // rcx
-  PVOID *v10; // rdx
-  PVOID *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK **v10; // rdx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   int v12; // r9d
   __int64 v13; // rbx
   __int64 v14; // rcx
   _BYTE v16[16]; // [rsp+30h] [rbp-30h] BYREF
-  _QWORD v17[4]; // [rsp+40h] [rbp-20h] BYREF
+  HSTRING_HEADER v17; // [rsp+40h] [rbp-20h] BYREF
   volatile signed __int32 *v18; // [rsp+A0h] [rbp+40h] BYREF
   RTL_SRWLOCK *v19; // [rsp+A8h] [rbp+48h] BYREF
   _RTL_CRITICAL_SECTION *v20; // [rsp+B0h] [rbp+50h] BYREF
@@ -44,12 +44,12 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
   AvailableDisplayInformation = 0;
   EnterCriticalSection(&DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock);
   v20 = &DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x1Eu,
       (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids,
       *((_DWORD *)CallbackContext + 12));
@@ -70,11 +70,11 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
   CallbackContext[80] = v5;
   if ( v5 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x22u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x22u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     *(_WORD *)(CallbackContext + 81) = 0;
     CallbackContext[83] = 0;
@@ -84,13 +84,13 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
       v4);
     goto LABEL_32;
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x1Fu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x1Fu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
   }
-  memset(v17, 0, 24);
+  memset(&v17, 0, sizeof(v17));
   AvailableDisplayInformation = GetAvailableDisplayInformation(
                                   (bool *)CallbackContext + 81,
                                   (bool *)&v19,
@@ -103,23 +103,19 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
       v8 = 0;
     }
     CallbackContext[83] = v8;
-    v9 = (PVOID *)WPP_GLOBAL_Control;
+    v9 = WPP_GLOBAL_Control;
     v10 = &WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      if ( (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        WPP_SF_l(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
-          0x20u,
-          (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids,
-          v8);
-        v9 = (PVOID *)WPP_GLOBAL_Control;
+        WPP_SF_l(WPP_GLOBAL_Control[2].Logger, 0x20u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids, v8);
+        v9 = WPP_GLOBAL_Control;
       }
-      if ( v9 != &WPP_GLOBAL_Control && (*((_BYTE *)v9 + 108) & 1) != 0 && *((_BYTE *)v9 + 105) >= 4u )
+      if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9[2].Flags[0] & 1) != 0 && v9[2].Level >= 4u )
       {
         WPP_SF_lSl(
-          (TRACEHANDLE)v9[12],
+          v9[2].Logger,
           (__int64)v10,
           v6,
           (unsigned __int8)CallbackContext[81],
@@ -128,7 +124,7 @@ __int64 __fastcall DevicesCharmProjectionManager::Startup(char *CallbackContext)
       }
     }
   }
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v17);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v17);
   if ( AvailableDisplayInformation >= 0 )
   {
 LABEL_32:
@@ -136,21 +132,21 @@ LABEL_32:
     {
       goto LABEL_43;
     }
-    v11 = (PVOID *)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    v11 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x23u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
-      v11 = (PVOID *)WPP_GLOBAL_Control;
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x23u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      v11 = WPP_GLOBAL_Control;
     }
     if ( *((_QWORD *)CallbackContext + 11) )
     {
       goto LABEL_43;
     }
-    if ( v11 != &WPP_GLOBAL_Control && (*((_BYTE *)v11 + 108) & 1) != 0 && *((_BYTE *)v11 + 105) >= 4u )
+    if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11[2].Flags[0] & 1) != 0 && v11[2].Level >= 4u )
     {
-      WPP_SF_((__int64)v11[12], 0x24u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(v11[2].Logger, 0x24u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     AvailableDisplayInformation = DevicesCharmProjectionManager::RegisterForWnfNotificationsUnderLock((PWNF_USER_SUBSCRIPTION *)CallbackContext);
     if ( AvailableDisplayInformation >= 0 )
@@ -158,15 +154,11 @@ LABEL_32:
 LABEL_43:
       v12 = *((_DWORD *)CallbackContext + 12) + 1;
       *((_DWORD *)CallbackContext + 12) = v12;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
-          0x25u,
-          (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids,
-          v12);
+        WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0x25u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids, v12);
       }
     }
   }
@@ -174,11 +166,11 @@ LABEL_43:
   Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v20);
   if ( v13 != v3 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x26u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x26u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     v18 = 0LL;
     AcquireSRWLockExclusive((PSRWLOCK)CallbackContext + 8);

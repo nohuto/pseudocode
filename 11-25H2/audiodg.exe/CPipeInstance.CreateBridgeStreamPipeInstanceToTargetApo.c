@@ -28,7 +28,7 @@ __int64 __fastcall CPipeInstance::CreateBridgeStreamPipeInstanceToTargetApo(
         struct SYSTEM_AUDIO_STREAM *a6,
         struct CPipeInstance **a7)
 {
-  BOOL v8; // r15d
+  _BOOL8 v8; // r15
   float v9; // xmm6_4
   struct CPipeInstance **v10; // r12
   struct tWAVEFORMATEX *v11; // r13
@@ -137,7 +137,7 @@ __int64 __fastcall CPipeInstance::CreateBridgeStreamPipeInstanceToTargetApo(
     {
       ATL::AtlComPtrAssign((struct IUnknown **)v18 + 19, 0LL);
     }
-    ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v18 + 30, (__int64)a1);
+    ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v18 + 30, (struct IAudioMediaType *)a1);
     *(_QWORD *)v18 = 0LL;
     *((_DWORD *)v18 + 2) = 1;
     ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::AddHeadList(

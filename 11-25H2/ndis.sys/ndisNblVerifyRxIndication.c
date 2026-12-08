@@ -29,7 +29,7 @@ void __fastcall ndisNblVerifyRxIndication(
   unsigned __int16 v15; // cx
   __int16 v16; // ax
   __int16 v17; // r8
-  ULONG_PTR v18; // r14
+  const struct _NET_BUFFER_LIST *Alignment; // r14
   __int16 v19; // di
   unsigned __int16 v20; // bx
   __int16 v21; // si
@@ -72,7 +72,7 @@ void __fastcall ndisNblVerifyRxIndication(
   v15 = 0;
   v16 = 0;
   v17 = 0;
-  v18 = (ULONG_PTR)v8;
+  Alignment = v8;
   if ( v8 )
   {
     v19 = 0;
@@ -81,10 +81,10 @@ void __fastcall ndisNblVerifyRxIndication(
     do
     {
       ++v12;
-      verifySingleRxNbl(v18, (ULONG_PTR)a5);
+      verifySingleRxNbl(Alignment, (ULONG_PTR)a5);
       v25 = 0;
       LOBYTE(v28) = 0;
-      if ( ndisParseReceivedNBL(a6, (const struct _NET_BUFFER_LIST *)v18, &v25, (unsigned __int8 *)&v28) && (_BYTE)v28 )
+      if ( ndisParseReceivedNBL(a6, Alignment, &v25, (unsigned __int8 *)&v28) && (_BYTE)v28 )
       {
         v13 |= v25;
         v14 |= ~v25;
@@ -93,16 +93,16 @@ void __fastcall ndisNblVerifyRxIndication(
       {
         v11 = 1;
       }
-      v22 = (*(_DWORD *)(v18 + 176) >> 4) & 0xFFF;
+      v22 = (LODWORD(Alignment->NetBufferListInfo[4]) >> 4) & 0xFFF;
       v20 |= v22;
       v19 |= ~v22;
-      v23 = *(_WORD *)(v18 + 258);
-      v18 = *(_QWORD *)v18;
+      v23 = WORD1(Alignment->NetBufferListInfo[14]);
+      Alignment = (const struct _NET_BUFFER_LIST *)Alignment->Link.Alignment;
       v17 = v23 | v26;
       v26 |= v23;
       v21 |= ~v23;
     }
-    while ( v18 );
+    while ( Alignment );
     v24 = v19;
     v16 = v19;
     v7 = v29;

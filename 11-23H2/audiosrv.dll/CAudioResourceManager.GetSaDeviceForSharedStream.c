@@ -57,7 +57,7 @@ __int64 __fastcall CAudioResourceManager::GetSaDeviceForSharedStream(
   CEndpointStoreCache *v16; // rcx
   int EndpointStore; // eax
   unsigned int v18; // ebx
-  struct CEndpointStore *v20; // rbx
+  _RTL_CRITICAL_SECTION *v20; // rbx
   int v21; // eax
   unsigned int v22; // edi
   bool v23; // r14
@@ -140,7 +140,7 @@ LABEL_4:
   }
   v62 = 0LL;
   v63 = 0LL;
-  v20 = v68;
+  v20 = (_RTL_CRITICAL_SECTION *)v68;
   v21 = (*(__int64 (__fastcall **)(_QWORD, __int128 *))(**((_QWORD **)v68 + 13) + 88LL))(*((_QWORD *)v68 + 13), &v62);
   v22 = v21;
   if ( v21 < 0 )
@@ -159,7 +159,7 @@ LABEL_4:
       v62 = 0LL;
       v63 = 0LL;
     }
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v20);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v20);
     return v22;
   }
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_Microsoft::WRL::ComPtr_ISaDeviceProxy_________lambda_8ca1e289a39bec89671b15596d0b6f7f___(
@@ -178,7 +178,7 @@ LABEL_4:
     v62 = 0LL;
     v63 = 0LL;
   }
-  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v20);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v20);
   v14 = v70;
   v26 = !v23;
   v15 = v71[0];
@@ -210,16 +210,12 @@ LABEL_14:
               a12);
     }
     v22 = v27;
-    v24 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    v24 = (CAudioResourceManager *)WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xCu,
-        (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids,
-        v27);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids, v27);
     }
   }
   if ( v22 == -2005139364 )
@@ -292,11 +288,11 @@ LABEL_132:
     std::vector<Microsoft::WRL::ComPtr<IProcessSubmixProxy>>::~vector<Microsoft::WRL::ComPtr<IProcessSubmixProxy>>((__int64)&v66);
     goto LABEL_4;
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_P(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, v32, (__int64)(*((_QWORD *)&v66 + 1) - v66) >> 3);
+    WPP_SF_P(WPP_GLOBAL_Control->Logger, 0xDu, v32, (__int64)(*((_QWORD *)&v66 + 1) - v66) >> 3);
   }
   v61 = 0LL;
   v33 = 0;
@@ -332,12 +328,12 @@ LABEL_132:
         {
           v33 = 1;
         }
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           v41 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*i + 32LL))(*i);
-          WPP_SF_i(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, v42, v41);
+          WPP_SF_i(WPP_GLOBAL_Control->Logger, 0xEu, v42, v41);
         }
         Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)&v61, i);
         v43 = abs64((*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*i + 32LL))(*i) - *((_QWORD *)a4 + 4));
@@ -389,12 +385,12 @@ LABEL_72:
     v46 = 1;
     goto LABEL_72;
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v49 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*v47 + 32LL))(*v47);
-    WPP_SF_i(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, v50, v49);
+    WPP_SF_i(WPP_GLOBAL_Control->Logger, 0xFu, v50, v49);
   }
   Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=(&v64, v47);
   v51 = v64;
@@ -471,11 +467,11 @@ LABEL_80:
     *((_QWORD **)&v62 + 1),
     &v69);
   Microsoft::WRL::ComPtr<IProcessSubmixProxy>::~ComPtr<IProcessSubmixProxy>((__int64 *)&v72);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids);
   }
   std::vector<Microsoft::WRL::ComPtr<ISaDeviceProxy>>::clear((__int64 **)&v66);
   Microsoft::WRL::ComPtr<IStreamGroupProxy>::InternalRelease(&v64);
@@ -491,11 +487,11 @@ LABEL_80:
           0LL,
           0LL,
           a12);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids, v18);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids, v18);
   }
   if ( (v18 & 0x80000000) != 0 )
   {
@@ -510,15 +506,11 @@ LABEL_80:
             0LL,
             0LL,
             v71);
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x13u,
-        (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids,
-        v57);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x13u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids, v57);
     }
     if ( v57 >= 0 )
     {
@@ -533,15 +525,11 @@ LABEL_80:
               0LL,
               0LL,
               &v70);
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x14u,
-          (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids,
-          v58);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x14u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids, v58);
       }
       if ( v58 >= 0 )
       {
@@ -588,7 +576,7 @@ LABEL_80:
       v66 = 0LL;
       v67 = 0LL;
     }
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v45);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v45);
     return v18;
   }
   std::for_each_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_Microsoft::WRL::ComPtr_IStreamGroupProxy_________lambda_7800ae632c03a9c3e8babfed67b18905___(
@@ -596,11 +584,11 @@ LABEL_80:
     (_QWORD *)v62,
     *((_QWORD **)&v62 + 1),
     a12);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x12u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids);
   }
   if ( (_QWORD)v62 )
   {
@@ -628,6 +616,6 @@ LABEL_101:
     v66 = 0LL;
     v67 = 0LL;
   }
-  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v45);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v45);
   return 0LL;
 }

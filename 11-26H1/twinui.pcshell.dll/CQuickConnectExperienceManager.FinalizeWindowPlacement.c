@@ -59,7 +59,7 @@ LABEL_2:
       if ( !v10 || v14[v10 + 1] != v9 )
       {
         v12 = v14[v10 + 1];
-        CQuickConnectExperienceManager::ValidateBoundary((float *)this, v12, v11, a3, (__int64)a4, &v13);
+        CQuickConnectExperienceManager::ValidateBoundary((float *)this, v12, v11, a3, a4, &v13);
         if ( (_BYTE)v13 )
         {
           *((_DWORD *)this + 92) = v12;

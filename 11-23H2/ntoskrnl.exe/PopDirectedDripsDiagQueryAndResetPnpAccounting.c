@@ -78,7 +78,7 @@ __int64 __fastcall PopDirectedDripsDiagQueryAndResetPnpAccounting(__int64 a1, _Q
       SchedulerAssist[5] &= result;
       if ( v17 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -39,7 +39,7 @@ LABEL_14:
               (volatile signed __int64 *)&IommupSystemContextListPushLock,
               0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&IommupSystemContextListPushLock);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&IommupSystemContextListPushLock);
       }
       KeAbPostRelease((ULONG_PTR)&IommupSystemContextListPushLock);
       return 0LL;
@@ -91,7 +91,7 @@ LABEL_14:
   v8 = _InterlockedExchangeAdd64((volatile signed __int64 *)&IommupSystemContextListPushLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v8 & 2) != 0 && (v8 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&IommupSystemContextListPushLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&IommupSystemContextListPushLock);
   }
   KeAbPostRelease((ULONG_PTR)&IommupSystemContextListPushLock);
   return v5;

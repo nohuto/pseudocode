@@ -46,7 +46,7 @@ void __fastcall HalpDmaQueueAdapter(__int64 a1)
   *(_QWORD *)(a1 + 176) = v5;
   *v5 = v3;
   *(_QWORD *)(v4 + 8) = v3;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

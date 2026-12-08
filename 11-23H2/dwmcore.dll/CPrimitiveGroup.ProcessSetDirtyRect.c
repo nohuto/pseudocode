@@ -24,7 +24,7 @@ __int64 __fastcall CPrimitiveGroup::ProcessSetDirtyRect(
   char v9; // di
   int v10; // esi
   bool v11; // al
-  float *v12; // rdx
+  char *v12; // rdx
   int *v13; // rax
   int v14; // r9d
   int v15; // r10d
@@ -47,10 +47,10 @@ __int64 __fastcall CPrimitiveGroup::ProcessSetDirtyRect(
     while ( 1 )
     {
       v11 = 0;
-      v12 = (float *)&a4[16 * v10];
-      if ( *v12 >= -16777216.0 && v12[1] >= -16777216.0 && v12[2] <= 16777216.0 )
+      v12 = &a4[16 * v10];
+      if ( *(float *)v12 >= -16777216.0 && *((float *)v12 + 1) >= -16777216.0 && *((float *)v12 + 2) <= 16777216.0 )
       {
-        v11 = v12[3] <= 16777216.0;
+        v11 = *((float *)v12 + 3) <= 16777216.0;
       }
       if ( !v11 )
       {
@@ -58,7 +58,7 @@ __int64 __fastcall CPrimitiveGroup::ProcessSetDirtyRect(
       }
       v20[0] = 0;
       v19 = v20;
-      v13 = PixelAlign(v24, v12);
+      v13 = PixelAlign(v24, (_EVENT_DATA_DESCRIPTOR *)v12);
       v14 = v13[2];
       v15 = *v13;
       v16 = v13[3];

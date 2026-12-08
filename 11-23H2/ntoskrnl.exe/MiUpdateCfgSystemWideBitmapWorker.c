@@ -116,7 +116,7 @@ LABEL_14:
             }
             else
             {
-              RtlSetBitsEx((__int64)&BitMapHeader, 2 * ((unsigned __int64)v15 >> 4), 2uLL);
+              RtlSetBitsEx(&BitMapHeader, 2 * ((unsigned __int64)v15 >> 4), 2uLL);
             }
 LABEL_15:
             ++HIDWORD(BugCheckParameter3);

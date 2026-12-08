@@ -16,7 +16,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CPlaybackManager,I
   void *v2; // rax
   CPlaybackManager *v4; // rbx
   int v5; // esi
-  __int64 (__fastcall *v6)(__int64, __int64, __int64 *); // rax
+  __int64 (__fastcall *v6)(__int64, GUID *, __int64 *); // rax
   unsigned int Interface; // eax
   unsigned int v8; // edi
   void *v9; // [rsp+30h] [rbp+8h] BYREF
@@ -32,17 +32,17 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CPlaybackManager,I
            &CLSID_ImmersivePlaybackManager);
     if ( v5 >= 0 )
     {
-      v6 = **(__int64 (__fastcall ***)(__int64, __int64, __int64 *))v4;
+      v6 = **(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))v4;
       if ( v6 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::FtmBase,IImmersiveApplicationNotification,IImmersiveAppCrusherNotification,IHostedApplicationNotification,IBackStackApplicationNotification,IImmersiveSessionIdleNotification>::QueryInterface )
       {
         Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::FtmBase,IImmersiveApplicationNotification,IImmersiveAppCrusherNotification,IHostedApplicationNotification,IBackStackApplicationNotification,IImmersiveSessionIdleNotification>::QueryInterface(
                       (__int64)v4,
-                      (__int64)&GUID_00000000_0000_0000_c000_000000000046,
+                      &GUID_00000000_0000_0000_c000_000000000046,
                       a1);
       }
       else
       {
-        Interface = v6((__int64)v4, (__int64)&GUID_00000000_0000_0000_c000_000000000046, a1);
+        Interface = v6((__int64)v4, &GUID_00000000_0000_0000_c000_000000000046, a1);
       }
       v8 = Interface;
       (*(void (__fastcall **)(CPlaybackManager *))(*(_QWORD *)v4 + 16LL))(v4);

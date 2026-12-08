@@ -13,11 +13,11 @@
 _QWORD *__fastcall ExQueryHandleExceptionsPermanency(__int64 a1, _BYTE *a2, _BYTE *a3)
 {
   struct _KTHREAD *CurrentThread; // r15
-  volatile signed __int64 *v4; // rsi
+  _EX_RUNDOWN_REF *v4; // rsi
   __int64 v8; // rax
 
   CurrentThread = KeGetCurrentThread();
-  v4 = (volatile signed __int64 *)(a1 + 56);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 56);
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 56), 0);
   v8 = *(_QWORD *)(a1 + 96);
@@ -36,7 +36,7 @@ _QWORD *__fastcall ExQueryHandleExceptionsPermanency(__int64 a1, _BYTE *a2, _BYT
     *a2 = 0;
   }
   *a3 = v8;
-  if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v4);
   }

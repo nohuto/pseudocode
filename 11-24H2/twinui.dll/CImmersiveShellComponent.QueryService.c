@@ -19,7 +19,7 @@ HRESULT __fastcall CImmersiveShellComponent::QueryService(
         void **a4)
 {
   IUnknown **v8; // rdi
-  __int64 (__fastcall *v9)(CImmersiveShellComponent *__hidden, const struct _GUID *, const struct _GUID *, void **); // rax
+  __int64 (__fastcall *v9)(CImmersiveShellComponent *, const struct _GUID *, const struct _GUID *, void **); // rax
   HRESULT result; // eax
   unsigned __int64 v11; // rbx
   __int64 i; // rcx
@@ -27,12 +27,12 @@ HRESULT __fastcall CImmersiveShellComponent::QueryService(
   __int64 v14; // rax
   __int64 (__fastcall ***v15)(CInputHostLayout *, const struct _GUID *, void **); // rbx
   __int64 (__fastcall *v16)(CInputHostLayout *, const struct _GUID *, void **); // rax
-  int Interface; // eax
-  int v18; // edi
-  __int64 (__fastcall *lpVtbl)(CImmersiveShellComponentWithSite *__hidden, const struct _GUID *, const struct _GUID *, void **); // rax
+  HRESULT Interface; // eax
+  HRESULT v18; // edi
+  HRESULT (__fastcall *lpVtbl)(IUnknown **, const struct _GUID *, const struct _GUID *, void **); // rax
 
   v8 = (IUnknown **)((char *)this - 8);
-  v9 = *(__int64 (__fastcall **)(CImmersiveShellComponent *__hidden, const struct _GUID *, const struct _GUID *, void **))(*((_QWORD *)this - 1) + 72LL);
+  v9 = *(__int64 (__fastcall **)(CImmersiveShellComponent *, const struct _GUID *, const struct _GUID *, void **))(*((_QWORD *)this - 1) + 72LL);
   if ( v9 == CImmersiveShellComponent::v_QueryService )
   {
     v11 = 0LL;
@@ -51,14 +51,14 @@ HRESULT __fastcall CImmersiveShellComponent::QueryService(
   {
     if ( v11 >= *((_QWORD *)this + 3) )
     {
-      lpVtbl = (__int64 (__fastcall *)(CImmersiveShellComponentWithSite *__hidden, const struct _GUID *, const struct _GUID *, void **))(*v8)[12].lpVtbl;
+      lpVtbl = (HRESULT (__fastcall *)(IUnknown **, const struct _GUID *, const struct _GUID *, void **))(*v8)[12].lpVtbl;
       if ( lpVtbl == CImmersiveShellComponentWithSite::v_DelegatingQueryService )
       {
         return IUnknown_QueryService(*(v8 - 1), a2, a3, a4);
       }
       else
       {
-        return lpVtbl((CImmersiveShellComponentWithSite *)v8, a2, a3, a4);
+        return lpVtbl(v8, a2, a3, a4);
       }
     }
     v13 = *((_QWORD *)this + 2);

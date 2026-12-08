@@ -6,11 +6,11 @@
  *     KiInsertQueueDpc
  */
 
-__int64 __fastcall KiRegisterBugcheckRecoveryCallback(__int64 a1)
+__int64 __fastcall KiRegisterBugcheckRecoveryCallback(PKBUGCHECK_REASON_CALLBACK_RECORD a1)
 {
   __int64 result; // rax
 
-  if ( *(_DWORD *)(a1 + 40) == 1023 )
+  if ( a1->Reason == 1023 )
   {
     result = (unsigned int)_InterlockedIncrement(&KiRecoveryCallbackCount);
     if ( (_DWORD)result == 1 )

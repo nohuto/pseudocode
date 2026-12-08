@@ -21,7 +21,7 @@ __int64 __fastcall ReplaceSearchIDListScope(
         int a2,
         int a3,
         const WCHAR *a4,
-        _QWORD *a5,
+        IUnknown *a5,
         __int64 *a6,
         ITEMIDLIST **a7)
 {
@@ -29,7 +29,7 @@ __int64 __fastcall ReplaceSearchIDListScope(
   const struct _GUID *v11; // rdx
   const unsigned __int16 *v12; // rcx
   HRESULT v13; // ebx
-  __int64 v14; // rax
+  struct IUnknownVtbl *lpVtbl; // rax
   __int64 v15; // rax
   HRESULT v16; // eax
   LPVOID pv; // [rsp+38h] [rbp-C8h] BYREF
@@ -42,7 +42,7 @@ __int64 __fastcall ReplaceSearchIDListScope(
   int v26; // [rsp+7Ch] [rbp-84h]
   int v27; // [rsp+80h] [rbp-80h]
   void *v28; // [rsp+C8h] [rbp-38h] BYREF
-  _QWORD *v29; // [rsp+D0h] [rbp-30h] BYREF
+  IUnknown *v29; // [rsp+D0h] [rbp-30h] BYREF
   __int64 v30[5]; // [rsp+D8h] [rbp-28h] BYREF
 
   v9 = 0LL;
@@ -56,9 +56,9 @@ __int64 __fastcall ReplaceSearchIDListScope(
     v27 = -1;
     if ( a5 )
     {
-      v14 = *a5;
+      lpVtbl = a5->lpVtbl;
       v29 = a5;
-      (*(void (__fastcall **)(_QWORD *))(v14 + 8))(a5);
+      ((void (__fastcall *)(IUnknown *))lpVtbl->AddRef)(a5);
     }
     if ( a6 )
     {

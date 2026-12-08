@@ -20,6 +20,6 @@ void __fastcall CRegistryVerbArray::~CRegistryVerbArray(CRegistryVerbArray *this
     *(_QWORD *)this = 0LL;
   }
   std::vector<std::wstring>::_Tidy((__int64)this + 40);
-  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)this + 2);
+  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)this + 1);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 1);
 }

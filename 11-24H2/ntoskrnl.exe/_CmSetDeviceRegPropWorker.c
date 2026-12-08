@@ -27,7 +27,7 @@ __int64 __fastcall CmSetDeviceRegPropWorker(
         __int16 a8)
 {
   int v8; // ebx
-  __int64 v12; // r12
+  _QWORD *v12; // r12
   _DWORD *v13; // rbp
   bool v14; // zf
   int v15; // eax
@@ -42,7 +42,7 @@ __int64 __fastcall CmSetDeviceRegPropWorker(
 
   v8 = 0;
   Handle[0] = 0LL;
-  v12 = a1;
+  v12 = (_QWORD *)a1;
   if ( a8 )
   {
     return (unsigned int)-1073741811;
@@ -252,7 +252,7 @@ LABEL_16:
     goto LABEL_31;
   }
 LABEL_22:
-  if ( a3 || (v8 = CmOpenDeviceRegKey(v12, (_DWORD)a2, 16, 0, 33554434, 0, (__int64)Handle, 0LL), v8 >= 0) )
+  if ( a3 || (v8 = CmOpenDeviceRegKey(v12, a2, 16, 0, 33554434, 0, (__int64)Handle, 0LL), v8 >= 0) )
   {
     if ( a4 == 8 )
     {
@@ -303,7 +303,7 @@ LABEL_41:
       {
         v23 = a3;
       }
-      CmRaisePropertyChangeEvent(v12, a2, 1, (__int64)v23, a4);
+      CmRaisePropertyChangeEvent((__int64)v12, a2, 1, (__int64)v23, a4);
       goto LABEL_31;
     }
 LABEL_52:

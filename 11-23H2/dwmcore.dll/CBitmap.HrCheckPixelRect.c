@@ -16,15 +16,14 @@ __int64 __fastcall CBitmap::HrCheckPixelRect(__int64 a1, int *a2, int *a3)
   int v3; // eax
   unsigned int v4; // ebx
   int v5; // ecx
-  int v7; // eax
+  LONG v7; // eax
   __int64 v8; // rcx
   int v9; // r8d
-  unsigned int v10; // r8d
+  unsigned __int32 v10; // r8d
   int v11; // eax
-  unsigned int v12; // eax
+  unsigned __int32 v12; // eax
   unsigned int v14; // [rsp+20h] [rbp-38h]
-  int v15[3]; // [rsp+30h] [rbp-28h] BYREF
-  unsigned int v16; // [rsp+3Ch] [rbp-1Ch]
+  struct tagRECT v15; // [rsp+30h] [rbp-28h] BYREF
 
   v3 = *(_DWORD *)(a1 + 104);
   v4 = 0;
@@ -38,10 +37,10 @@ __int64 __fastcall CBitmap::HrCheckPixelRect(__int64 a1, int *a2, int *a3)
     return v4;
   }
   v7 = *a2;
-  v16 = 0;
+  v15.bottom = 0;
   v8 = (unsigned int)a2[1];
-  v15[0] = v7;
-  v15[1] = v8;
+  v15.left = v7;
+  v15.top = v8;
   if ( v7 < 0 )
   {
     v14 = 377;
@@ -64,7 +63,7 @@ __int64 __fastcall CBitmap::HrCheckPixelRect(__int64 a1, int *a2, int *a3)
     v14 = 380;
     goto LABEL_22;
   }
-  v15[2] = v10;
+  v15.right = v10;
   if ( (int)v8 < 0 )
   {
     v14 = 382;
@@ -90,10 +89,10 @@ LABEL_22:
     MilInstrumentationCheckHR_MaybeFailFast(v8, 0LL, 0, 0x80070216, v14, 0LL);
     return v4;
   }
-  v16 = v12;
-  TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IntersectUnsafe(a3, v15);
-  if ( !TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEmpty(v15)
-    && TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEquivalentTo(v15, a3) )
+  v15.bottom = v12;
+  TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IntersectUnsafe(a3, &v15.left);
+  if ( !TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEmpty(&v15)
+    && TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEquivalentTo(&v15, (struct tagRECT *)a3) )
   {
     return v4;
   }

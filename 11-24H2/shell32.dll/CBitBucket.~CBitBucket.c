@@ -49,5 +49,5 @@ void __fastcall CBitBucket::~CBitBucket(CBitBucket *this)
   LocalFree(*i);
   *i = 0LL;
   ILFree(*((LPITEMIDLIST *)this + 11));
-  SafeRelease<IViewSettings>((__int64 *)this + 18);
+  SafeRelease<IViewSettings>((IUnknown *)this + 18);
 }

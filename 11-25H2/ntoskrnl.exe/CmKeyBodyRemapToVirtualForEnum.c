@@ -64,7 +64,7 @@ __int64 __fastcall CmKeyBodyRemapToVirtualForEnum(__int64 *a1, char a2, int a3, 
   __int64 v27; // rax
   int v28; // edx
   int v29; // r15d
-  _DWORD *v30; // rdi
+  _GENERIC_MAPPING *v30; // rdi
   __int64 v31; // r9
   int v32; // eax
   int v33; // eax
@@ -101,14 +101,14 @@ __int64 __fastcall CmKeyBodyRemapToVirtualForEnum(__int64 *a1, char a2, int a3, 
   __int128 v65; // [rsp+2A8h] [rbp+1A0h]
   __int128 v66; // [rsp+2B8h] [rbp+1B0h]
   _KAPC_STATE ApcState; // [rsp+2C8h] [rbp+1C0h] BYREF
-  _QWORD v68[20]; // [rsp+2F8h] [rbp+1F0h] BYREF
+  struct _ACCESS_STATE v68; // [rsp+2F8h] [rbp+1F0h] BYREF
   _QWORD v69[28]; // [rsp+398h] [rbp+290h] BYREF
 
   HIDWORD(TokenInformation) = a3;
   v44 = a1;
   DestinationString = 0LL;
   v45 = a4;
-  memset_0(v68, 0, sizeof(v68));
+  memset_0(&v68, 0, sizeof(v68));
   memset_0(v69, 0, sizeof(v69));
   v6 = 0;
   v38 = 0;
@@ -281,14 +281,14 @@ LABEL_59:
     v28 = 4104;
   }
   v58 = *(_QWORD *)(*v44 + 56);
-  v30 = (_DWORD *)CmKeyObjectType + 19;
+  v30 = (_GENERIC_MAPPING *)((char *)CmKeyObjectType + 76);
   v56[0] = v28;
   if ( v13 )
   {
     PsReferenceSiloContext(v13);
   }
   PsReferenceSiloContext(Object_8[1]);
-  v16 = SepCreateAccessStateFromSubjectContext(&Object, v68, v69, v29, v30);
+  v16 = SepCreateAccessStateFromSubjectContext(&Object, &v68, v69, v29, v30);
   if ( v16 < 0 )
   {
     if ( v13 )
@@ -309,7 +309,7 @@ LABEL_59:
   }
   v51 = v32;
   p_DestinationString = &DestinationString;
-  v33 = CmObReferenceObjectByName((__int64)v48, (__int64)v68, SHIDWORD(TokenInformation), v31, 0, (__int64)v56, &v39);
+  v33 = CmObReferenceObjectByName((__int64)v48, (__int64)&v68, SHIDWORD(TokenInformation), v31, 0, (__int64)v56, &v39);
   v16 = v33;
   if ( v33 >= 0 )
   {
@@ -329,7 +329,7 @@ LABEL_59:
       v39 = 0LL;
       v16 = 0;
 LABEL_98:
-      SeDeleteAccessState((__int64)v68);
+      SeDeleteAccessState((__int64)&v68);
       goto LABEL_23;
     }
     if ( v8 )
@@ -396,7 +396,7 @@ LABEL_23:
   while ( v20 != ActiveProcessors );
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(LODWORD(Object_8[1]) - 48);
+    ObpPushStackInfo((__int64)Object_8[1] - 48, 0, 1u, 0x75536553u);
   }
 LABEL_31:
   if ( Object )

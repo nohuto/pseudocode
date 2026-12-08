@@ -204,7 +204,7 @@ void __fastcall KeResumeClockTimerFromIdle(_DWORD *a1, volatile signed __int32 *
           v14 = v37;
           SchedulerAssist[5] |= v24;
         }
-        KiSetClockTimer((__int64)CurrentPrcb, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 3, 1, 0);
+        KiSetClockTimer(CurrentPrcb, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 3, 1, 0);
         KiSetClockTimerKTimerDeadlines((__int64)CurrentPrcb, 1);
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -330,7 +330,7 @@ LABEL_20:
         }
         v31[5] |= v5;
       }
-      KiSetClockTimer((__int64)CurrentPrcb, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 3, 1, 0);
+      KiSetClockTimer(CurrentPrcb, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 3, 1, 0);
       a2 = (volatile signed __int32 *)CurrentPrcb->ClockOwner;
       if ( (_BYTE)a2 || !KiSerializeTimerExpiration )
       {

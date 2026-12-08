@@ -73,7 +73,7 @@ __int64 __fastcall CWindowNode::CollectOcclusion(
       *(_QWORD *)v17 = 0LL;
       v18 = 0;
       CWindowNode::GetFlipExSurfaceClipShape((CWindowNode *)this, (CShape **)v17);
-      if ( (int)CWindowNode::GetEffectiveBounds((__int64)this, 1, (__int64 *)v17, v19.m128i_i32, &v26) >= 0 )
+      if ( (int)CWindowNode::GetEffectiveBounds((__int64)this, 1, (__int64 *)v17, (struct D2D_RECT_F *)&v19, &v26) >= 0 )
       {
         v11 = *(CShape **)v17;
         v20 = v19;
@@ -125,7 +125,12 @@ __int64 __fastcall CWindowNode::CollectOcclusion(
       if ( !*((_BYTE *)this + 745)
         && (*((_BYTE *)this + 764) & 2) == 0
         && (int)CWindowNode::EnsureEffectiveSpriteClip((CWindowNode *)this) >= 0
-        && (int)CWindowNode::GetEffectiveBounds((__int64)this, 0, (__int64 *)this + 110, v19.m128i_i32, &v26) >= 0 )
+        && (int)CWindowNode::GetEffectiveBounds(
+                  (__int64)this,
+                  0,
+                  (__int64 *)this + 110,
+                  (struct D2D_RECT_F *)&v19,
+                  &v26) >= 0 )
       {
         v14 = 0LL;
         if ( !v26 )

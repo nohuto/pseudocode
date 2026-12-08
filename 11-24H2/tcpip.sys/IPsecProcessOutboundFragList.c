@@ -18,7 +18,7 @@ __int64 __fastcall IPsecProcessOutboundFragList(int a1, __int64 a2, __int64 a3)
   SecurityContext = (_DWORD *)IpSecGetSecurityContext(a2);
   if ( SecurityContext && (unsigned int)IPSecIsInboundContextTunnel(SecurityContext) )
   {
-    return (unsigned int)IpSecOutboundPktTunnelProcessingCommon(a1, 0, a3, 0);
+    return (unsigned int)IpSecOutboundPktTunnelProcessingCommon(a1, 0, (NET_BUFFER_LIST *)a3, 0);
   }
   return v5;
 }

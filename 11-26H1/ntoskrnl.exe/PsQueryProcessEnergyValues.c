@@ -121,7 +121,7 @@ LABEL_11:
   a2[106] = *(_DWORD *)(v5 + 424);
   a2[107] = *(_DWORD *)(v5 + 428);
   CurrentThread = KeGetCurrentThread();
-  PspLockProcessThreadListShared((__int64)a1, (__int64)CurrentThread);
+  PspLockProcessThreadListShared((__int64)a1, CurrentThread);
   v22 = a1 + 110;
   *(_OWORD *)a2 = *(_OWORD *)v5;
   *((_OWORD *)a2 + 1) = *(_OWORD *)(v5 + 16);

@@ -26,36 +26,36 @@
 
 __int64 __fastcall MiInsertPartitionPages(unsigned __int16 *a1, unsigned __int16 *a2, __int64 a3, unsigned __int64 a4)
 {
-  unsigned __int64 *v7; // r12
+  struct _LIST_ENTRY *v7; // r12
   int v8; // eax
   int updated; // esi
-  _DWORD *v10; // rdi
-  _QWORD *v11; // rax
-  _QWORD *i; // rbx
+  int *v10; // rdi
+  struct _LIST_ENTRY *Flink; // rax
+  _QWORD *p_Flink; // rbx
   _QWORD **v13; // rax
   __int64 v14; // r10
   _QWORD *v15; // rcx
   _QWORD *v16; // rcx
   int v17; // ecx
-  _DWORD *v18; // rbx
+  __int64 v18; // rbx
   unsigned __int16 *v19; // rcx
   int v20; // r8d
   int v21; // eax
   unsigned __int64 v22; // rdi
   unsigned __int16 *v23; // rcx
   int v24; // eax
-  _QWORD *v25; // rax
-  _QWORD *v26; // rcx
-  _QWORD *j; // rbx
+  struct _LIST_ENTRY *v25; // rax
+  struct _LIST_ENTRY *v26; // rcx
+  _QWORD *i; // rbx
   __m128i v28; // xmm0
   __int64 v29; // xmm1_8
-  _QWORD *v30; // rax
+  struct _LIST_ENTRY *v30; // rax
   _QWORD **v31; // rax
   __int64 v32; // rdi
   _QWORD *v33; // rcx
   _QWORD *v34; // rcx
-  _QWORD *v35; // rax
-  _QWORD *k; // rbx
+  struct _LIST_ENTRY *v35; // rax
+  _QWORD *j; // rbx
   _QWORD **v37; // rax
   __int64 v38; // r15
   _QWORD *v39; // rcx
@@ -77,69 +77,69 @@ __int64 __fastcall MiInsertPartitionPages(unsigned __int16 *a1, unsigned __int16
   v52 = a2;
   memset_0(v44, 0, 0x48uLL);
   memset_0(v46, 0, 0x48uLL);
-  v7 = *(unsigned __int64 **)a3;
+  v7 = *(struct _LIST_ENTRY **)a3;
   v8 = *(_DWORD *)(a3 + 24);
   updated = 0;
   v51 = 0LL;
   v44[0].m128i_i64[1] = (__int64)a1;
-  v10 = (_DWORD *)(a3 + 24);
+  v10 = (int *)(a3 + 24);
   v44[0].m128i_i64[0] = (__int64)a2;
   if ( (v8 & 0x14) == 4 )
   {
-    if ( !(unsigned int)MiDuplicatePartitionNodeTree(&v51, (_QWORD **)v7) )
+    if ( !(unsigned int)MiDuplicatePartitionNodeTree(&v51, v7) )
     {
 LABEL_3:
       updated = -1073741670;
       goto LABEL_79;
     }
-    v10 = (_DWORD *)(a3 + 24);
+    v10 = (int *)(a3 + 24);
   }
   if ( (*(_DWORD *)(a3 + 24) & 2) != 0 )
   {
-    v11 = (_QWORD *)*v7;
-    i = 0LL;
-    v10 = (_DWORD *)(a3 + 24);
-    if ( *v7 )
+    Flink = v7->Flink;
+    p_Flink = 0LL;
+    v10 = (int *)(a3 + 24);
+    if ( v7->Flink )
     {
       do
       {
-        i = v11;
-        v11 = (_QWORD *)*v11;
+        p_Flink = &Flink->Flink;
+        Flink = Flink->Flink;
       }
-      while ( v11 );
-      v10 = (_DWORD *)(a3 + 24);
+      while ( Flink );
+      v10 = (int *)(a3 + 24);
     }
-    if ( i )
+    if ( p_Flink )
     {
       do
       {
-        v13 = (_QWORD **)i[1];
-        v14 = (__int64)i;
-        v15 = i;
+        v13 = (_QWORD **)p_Flink[1];
+        v14 = (__int64)p_Flink;
+        v15 = p_Flink;
         if ( v13 )
         {
           v16 = *v13;
-          for ( i = (_QWORD *)i[1]; v16; v16 = (_QWORD *)*v16 )
+          for ( p_Flink = (_QWORD *)p_Flink[1]; v16; v16 = (_QWORD *)*v16 )
           {
-            i = v16;
+            p_Flink = v16;
           }
         }
         else
         {
           while ( 1 )
           {
-            i = (_QWORD *)(i[2] & 0xFFFFFFFFFFFFFFFCuLL);
-            if ( !i || (_QWORD *)*i == v15 )
+            p_Flink = (_QWORD *)(p_Flink[2] & 0xFFFFFFFFFFFFFFFCuLL);
+            if ( !p_Flink || (_QWORD *)*p_Flink == v15 )
             {
               break;
             }
-            v15 = i;
+            v15 = p_Flink;
           }
         }
         MiActOnPartitionNodePages(v14, 0xAu, 0, (unsigned __int16 **)v44);
       }
-      while ( i );
-      v10 = (_DWORD *)(a3 + 24);
+      while ( p_Flink );
+      v10 = (int *)(a3 + 24);
     }
   }
   v17 = *(_DWORD *)(a3 + 24) & 0x20;
@@ -147,7 +147,7 @@ LABEL_3:
   {
     if ( v17 )
     {
-      updated = MiUpdatePartitionLargePfnBitMap(a1, (_QWORD **)v7);
+      updated = MiUpdatePartitionLargePfnBitMap(a1, v7);
       if ( updated < 0 )
       {
         goto LABEL_79;
@@ -156,7 +156,7 @@ LABEL_3:
   }
   else
   {
-    v18 = v10;
+    v18 = (__int64)v10;
     if ( v17 )
     {
       if ( !(unsigned int)MiInitializeHugePfnDatabase() )
@@ -166,14 +166,14 @@ LABEL_3:
       v19 = v52;
       v20 = *(_DWORD *)(a3 + 24) | 4;
       *v10 = v20;
-      updated = MiFreePartitionTree(v19, v7, v20, 1);
+      updated = MiFreePartitionTree(v19, (unsigned __int64 *)v7, v20, 1);
       if ( updated < 0 )
       {
-        MiFreePartitionTree(a1, v7, 2049, 1);
+        MiFreePartitionTree(a1, (unsigned __int64 *)v7, 2049, 1);
         goto LABEL_79;
       }
       v52 = 0LL;
-      v18 = (_DWORD *)(a3 + 24);
+      v18 = a3 + 24;
       v7 = 0LL;
     }
     v21 = *v10;
@@ -188,20 +188,20 @@ LABEL_3:
     {
       if ( (v21 & 0x20) == 0 )
       {
-        MiClearPartitionPageBitMap((__int64)a1, (_QWORD **)v7);
+        MiClearPartitionPageBitMap((__int64)a1, v7);
       }
       v22 = v53;
       MiReduceCommitLimits((__int64)a1, v53, v53);
       MiReturnCommit((__int64)a1, v22, 16);
     }
-    v10 = v18;
+    v10 = (int *)v18;
   }
   v23 = v52;
   if ( v52 != (unsigned __int16 *)&MiSystemPartition )
   {
     goto LABEL_59;
   }
-  updated = MiFreePartitionTree(v52, v7, *v10, 1);
+  updated = MiFreePartitionTree(v52, (unsigned __int64 *)v7, *v10, 1);
   if ( (*v10 & 4) != 0 )
   {
     MiRemovePhysicalMemoryBatchComplete();
@@ -211,18 +211,18 @@ LABEL_3:
     v24 = *v10;
     if ( (*v10 & 0x20) != 0 )
     {
-      v25 = (_QWORD *)*v7;
+      v25 = v7->Flink;
       v26 = 0LL;
       while ( v25 )
       {
         v26 = v25;
-        v25 = (_QWORD *)*v25;
+        v25 = v25->Flink;
       }
-      MiInsertHugeRangeInPartition(v26[3] & 0x3FFFFFFFFFFFFFFFLL, 0);
+      MiInsertHugeRangeInPartition((__int64)v26[1].Blink & 0x3FFFFFFFFFFFFFFFLL, 0);
       goto LABEL_79;
     }
     v23 = a1;
-    j = 0LL;
+    i = 0LL;
     v46[1] = (unsigned __int16 *)v44[0].m128i_i64[0];
     v47 = v44[1];
     v28 = v44[3];
@@ -232,38 +232,38 @@ LABEL_3:
     *v10 = v24 & 0xFFFFFFFB;
     v49 = v28;
     v50 = v29;
-    v30 = (_QWORD *)*v7;
+    v30 = v7->Flink;
     v52 = a1;
     while ( v30 )
     {
-      j = v30;
-      v30 = (_QWORD *)*v30;
+      i = &v30->Flink;
+      v30 = v30->Flink;
     }
-    if ( j )
+    if ( i )
     {
       do
       {
-        v31 = (_QWORD **)j[1];
-        v32 = (__int64)j;
-        v33 = j;
+        v31 = (_QWORD **)i[1];
+        v32 = (__int64)i;
+        v33 = i;
         if ( v31 )
         {
           v34 = *v31;
-          for ( j = (_QWORD *)j[1]; v34; v34 = (_QWORD *)*v34 )
+          for ( i = (_QWORD *)i[1]; v34; v34 = (_QWORD *)*v34 )
           {
-            j = v34;
+            i = v34;
           }
         }
         else
         {
           while ( 1 )
           {
-            j = (_QWORD *)(j[2] & 0xFFFFFFFFFFFFFFFCuLL);
-            if ( !j || (_QWORD *)*j == v33 )
+            i = (_QWORD *)(i[2] & 0xFFFFFFFFFFFFFFFCuLL);
+            if ( !i || (_QWORD *)*i == v33 )
             {
               break;
             }
-            v33 = j;
+            v33 = i;
           }
         }
         RtlNumberOfSetBitsEx((__int64 *)(v32 + 32));
@@ -272,44 +272,44 @@ LABEL_3:
           MiActOnPartitionNodePages(v32, 0xAu, 0, v46);
         }
       }
-      while ( j );
+      while ( i );
       v23 = v52;
     }
 LABEL_59:
     if ( v23 )
     {
-      v35 = (_QWORD *)*v7;
-      k = 0LL;
+      v35 = v7->Flink;
+      j = 0LL;
       while ( v35 )
       {
-        k = v35;
-        v35 = (_QWORD *)*v35;
+        j = &v35->Flink;
+        v35 = v35->Flink;
       }
-      if ( k )
+      if ( j )
       {
         do
         {
-          v37 = (_QWORD **)k[1];
-          v38 = (__int64)k;
-          v39 = k;
+          v37 = (_QWORD **)j[1];
+          v38 = (__int64)j;
+          v39 = j;
           if ( v37 )
           {
             v40 = *v37;
-            for ( k = (_QWORD *)k[1]; v40; v40 = (_QWORD *)*v40 )
+            for ( j = (_QWORD *)j[1]; v40; v40 = (_QWORD *)*v40 )
             {
-              k = v40;
+              j = v40;
             }
           }
           else
           {
             while ( 1 )
             {
-              k = (_QWORD *)(k[2] & 0xFFFFFFFFFFFFFFFCuLL);
-              if ( !k || (_QWORD *)*k == v39 )
+              j = (_QWORD *)(j[2] & 0xFFFFFFFFFFFFFFFCuLL);
+              if ( !j || (_QWORD *)*j == v39 )
               {
                 break;
               }
-              v39 = k;
+              v39 = j;
             }
           }
           RtlAvlRemoveNode(v7, v38);
@@ -324,7 +324,7 @@ LABEL_59:
             }
           }
         }
-        while ( k );
+        while ( j );
         v23 = v52;
       }
       if ( (*(_DWORD *)(a3 + 24) & 0x10) == 0 )

@@ -37,7 +37,7 @@ void __fastcall PopOrphanPowerLimitExtension(unsigned __int64 *a1)
           PopDiagTracePowerLimitRequest(i, (const EVENT_DESCRIPTOR *)POP_ETW_EVENT_POWER_LIMIT_REQUEST_REMOVE);
         }
       }
-      *(_QWORD *)(PopGetDope(a1[7]) + 72) = 0LL;
+      *(_QWORD *)(PopGetDope((PDEVICE_OBJECT)a1[7]) + 72) = 0LL;
       v4 = *a1;
       if ( *(unsigned __int64 **)(*a1 + 8) != a1 || (v5 = (unsigned __int64 **)a1[1], *v5 != a1) )
       {
@@ -48,7 +48,7 @@ void __fastcall PopOrphanPowerLimitExtension(unsigned __int64 *a1)
       *a1 = 0LL;
       a1[7] = 0LL;
     }
-    PopReleaseRwLock((signed __int64 *)a1 + 4);
-    PopReleaseRwLock(&PopPowerLimitExtensionLock);
+    PopReleaseRwLock((UNICODE_STRING *)a1 + 2);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPowerLimitExtensionLock);
   }
 }

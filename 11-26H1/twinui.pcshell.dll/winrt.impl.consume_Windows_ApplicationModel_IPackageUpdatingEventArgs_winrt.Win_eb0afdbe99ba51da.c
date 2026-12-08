@@ -12,20 +12,20 @@
  */
 
 char __fastcall winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete(
-        __int64 *a1)
+        RTL_SRWLOCK *a1)
 {
-  __int64 v1; // rcx
+  PVOID Ptr; // rcx
   signed int v2; // eax
   unsigned int v4; // [rsp+20h] [rbp-28h] BYREF
   __int128 v5; // [rsp+28h] [rbp-20h]
   char v6; // [rsp+50h] [rbp+8h] BYREF
   signed int v7; // [rsp+58h] [rbp+10h] BYREF
 
-  v1 = *a1;
+  Ptr = a1->Ptr;
   v6 = 0;
   v4 = 0;
   v5 = 0LL;
-  v2 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v1 + 80LL))(v1, &v6);
+  v2 = (*(__int64 (__fastcall **)(PVOID, char *))(*(_QWORD *)Ptr + 80LL))(Ptr, &v6);
   winrt::check_hresult(&v7, v2, &v4);
   return v6;
 }

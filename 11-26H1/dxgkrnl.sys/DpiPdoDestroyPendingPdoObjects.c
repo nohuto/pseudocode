@@ -7,14 +7,14 @@
  *     <none>
  */
 
-__int64 __fastcall DpiPdoDestroyPendingPdoObjects(__int64 a1)
+__int64 __fastcall DpiPdoDestroyPendingPdoObjects(PDEVICE_OBJECT a1)
 {
   _IO_REMOVE_LOCK **v1; // rdi
   _IO_REMOVE_LOCK *v2; // rbx
   __int64 v3; // rax
   NTSTATUS v4; // eax
 
-  v1 = (_IO_REMOVE_LOCK **)(*(_QWORD *)(a1 + 64) + 3808LL);
+  v1 = (_IO_REMOVE_LOCK **)((char *)a1->DeviceExtension + 3808);
   while ( 1 )
   {
     v2 = *v1;
@@ -35,7 +35,7 @@ __int64 __fastcall DpiPdoDestroyPendingPdoObjects(__int64 a1)
       IoReleaseRemoveLockAndWaitEx(v2 + 2, DpiPdoDestroyPendingPdoObjects, 0x20u);
       IoQueueWorkItem(
         (PIO_WORKITEM)v2[29].Common.RemoveEvent.Header.WaitListHead.Blink,
-        DpiPdoDestroyPdo,
+        (PIO_WORKITEM_ROUTINE)DpiPdoDestroyPdo,
         DelayedWorkQueue,
         0LL);
     }

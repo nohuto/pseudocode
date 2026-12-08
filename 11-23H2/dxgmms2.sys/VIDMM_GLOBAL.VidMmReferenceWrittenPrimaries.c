@@ -41,14 +41,14 @@ __int64 __fastcall VIDMM_GLOBAL::VidMmReferenceWrittenPrimaries(
   int v31; // r9d
   __int64 v32; // rcx
   __int64 v33; // r8
-  struct VIDSCH_HW_QUEUE *v37; // [rsp+C0h] [rbp+38h]
+  struct VIDSCH_HW_QUEUE *v36; // [rsp+C0h] [rbp+38h]
 
   Current = DXGPROCESS::GetCurrent();
   v9 = 0;
   v10 = Current;
   v11 = 0;
   v12 = (struct DXGPROCESS *)((char *)Current + 248);
-  v37 = (struct DXGPROCESS *)((char *)Current + 248);
+  v36 = (struct DXGPROCESS *)((char *)Current + 248);
   if ( Current != (struct DXGPROCESS *)-248LL && *((struct _KTHREAD **)Current + 32) == KeGetCurrentThread() )
   {
     WdLogSingleEntry1(1LL, 1453LL);
@@ -170,7 +170,7 @@ LABEL_34:
       _InterlockedExchangeAdd((volatile signed __int32 *)(*((_QWORD *)a6 + ++v9) + 104LL), -a5);
     }
     while ( v9 < *(_DWORD *)a6 );
-    v12 = v37;
+    v12 = v36;
   }
 LABEL_20:
   _InterlockedDecrement((volatile signed __int32 *)v12 + 4);

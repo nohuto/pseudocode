@@ -237,7 +237,7 @@ __int64 __fastcall UserKSTInitialize(void *a1, void *a2)
           v34 = IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
                   *(IOCPDispatcher **)(v48 + 20408),
                   v46,
-                  lambda_b25d21656dc2463c654c6dd90cfb67a0_::_lambda_invoker_cdecl_,
+                  (void (*)(void *))lambda_b25d21656dc2463c654c6dd90cfb67a0_::_lambda_invoker_cdecl_,
                   0LL);
           if ( v34 >= 0 )
           {
@@ -306,7 +306,7 @@ LABEL_49:
   IOCPDispatcher::RegisterThreadDispatcherObjectWithCallback(
     *(IOCPDispatcher **)(v74 + 20408),
     v72,
-    lambda_b25d21656dc2463c654c6dd90cfb67a0_::_lambda_invoker_cdecl_,
+    (void (*)(void *))lambda_b25d21656dc2463c654c6dd90cfb67a0_::_lambda_invoker_cdecl_,
     0LL);
   v77 = *(_QWORD *)(W32GetUserSessionState(v76, v75) + 3104);
   v78 = *(void **)(v77 + 80);

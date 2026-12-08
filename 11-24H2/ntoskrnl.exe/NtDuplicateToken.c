@@ -81,11 +81,11 @@ NTSTATUS __stdcall NtDuplicateToken(
   {
     v11 = TokenType;
   }
-  result = SeCaptureSecurityQos((__int64)ObjectAttributes, PreviousMode, (_BYTE *)&TokenInformation + 2, (__int64)&v28);
+  result = SeCaptureSecurityQos(ObjectAttributes, PreviousMode, (_BYTE *)&TokenInformation + 2, (__int64)&v28);
   if ( result >= 0 )
   {
     result = SeCaptureObjectAttributeSecurityDescriptorPresent(
-               (__int64)ObjectAttributes,
+               ObjectAttributes,
                PreviousMode,
                (_BYTE *)&TokenInformation + 3);
     if ( result >= 0 )

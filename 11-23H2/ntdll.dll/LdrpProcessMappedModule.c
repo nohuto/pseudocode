@@ -61,14 +61,14 @@ __int64 __fastcall LdrpProcessMappedModule(__int64 a1, int a2, int a3)
   {
     v14 = 0LL;
     v10 = LdrpGenRandom();
-    inited = LdrInitSecurityCookie(v3, *(_DWORD *)(a1 + 64), 0LL, v10 ^ (unsigned int)dword_18019C3A8, &v14);
+    inited = LdrInitSecurityCookie(v3, *(_DWORD *)(a1 + 64), 0LL, v10 ^ unk_18019C3A8, &v14);
     if ( v3 == (char *)0x180000000LL
       || !*(_QWORD *)(a1 + 56)
       || (OutHeaders->OptionalHeader.MajorSubsystemVersion != 6 || OutHeaders->OptionalHeader.MinorSubsystemVersion < 3u)
       && OutHeaders->OptionalHeader.MajorSubsystemVersion < 7u
       || inited )
     {
-      Config = LdrpCfgProcessLoadConfig(a1, (unsigned __int16 *)OutHeaders, v14);
+      Config = LdrpCfgProcessLoadConfig(a1, OutHeaders, v14);
       if ( Config < 0 )
       {
         return (unsigned int)Config;

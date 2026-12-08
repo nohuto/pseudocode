@@ -166,7 +166,7 @@ LABEL_14:
     || (v24 = *(_QWORD *)(v5 + 4368),
         v24 != _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 4368), v23, v22)) )
   {
-    ExfReleasePushLock((_QWORD *)(v5 + 4368));
+    ExfReleasePushLock((struct _LIST_ENTRY *)(v5 + 4368));
   }
   KeAbPostRelease(v5 + 4368);
   KeLeaveCriticalRegion();

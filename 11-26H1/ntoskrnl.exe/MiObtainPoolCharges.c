@@ -21,7 +21,7 @@ __int64 __fastcall MiObtainPoolCharges(unsigned __int64 a1, int a2, __int64 a3, 
   {
     return 1LL;
   }
-  if ( (unsigned int)MiChargeCommit(&MiSystemPartition, a1, 1LL, a4) )
+  if ( (unsigned int)MiChargeCommit(&MiSystemPartition, a1, 1) )
   {
     CurrentPrcb = KeGetCurrentPrcb();
     CachedResidentAvailable = CurrentPrcb->CachedResidentAvailable;

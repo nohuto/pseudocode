@@ -13,7 +13,7 @@
 _QWORD *__fastcall winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Windows::Data::Xml::Dom::IXmlElement>::AppendChild(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
         _QWORD *a2,
-        _QWORD *a3)
+        struct IUnknown *a3)
 {
   __int64 (__fastcall ***v5)(_QWORD, void *, __int64 *); // rcx
   signed int v6; // eax
@@ -45,7 +45,7 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Data_Xml_Dom_IXmlNode<winrt::Win
   winrt::check_hresult((signed int *)&v13, v6, &v11);
   v11 = 0;
   v12 = 0LL;
-  v8 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v7 + 176LL))(v7, *a3, &v14);
+  v8 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *, __int64 *))(*(_QWORD *)v7 + 176LL))(v7, a3->lpVtbl, &v14);
   winrt::check_hresult((signed int *)&v13, v8, &v11);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   *a2 = v14;

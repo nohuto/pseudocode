@@ -59,7 +59,7 @@ PVOID __fastcall ExEnterPriorityRegionAndAcquireResourceShared(
   }
   else
   {
-    ExpAcquireResourceSharedLite(BugCheckParameter2, 1);
+    ExpAcquireResourceSharedLite((PERESOURCE)BugCheckParameter2, 1);
   }
   return CurrentThread->WaitBlock[2].SparePtr;
 }

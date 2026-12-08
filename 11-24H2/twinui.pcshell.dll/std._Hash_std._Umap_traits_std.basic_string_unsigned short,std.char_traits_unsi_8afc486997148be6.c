@@ -38,7 +38,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,__int64,std::_Uhash
   float v23; // xmm1_4
   __int64 v24; // rax
   unsigned __int64 v25; // rax
-  _QWORD *v26; // [rsp+20h] [rbp-38h] BYREF
+  float *v26; // [rsp+20h] [rbp-38h] BYREF
   _QWORD *v27; // [rsp+28h] [rbp-30h]
   __int64 v28[5]; // [rsp+30h] [rbp-28h] BYREF
 
@@ -109,7 +109,7 @@ LABEL_23:
     v26 = a1 + 2;
     v19 = std::_Allocate<16,std::_Default_allocate_traits,0>(56LL);
     v27 = v19;
-    std::wstring::wstring((__int64)(v19 + 2), (__int64)a3);
+    std::wstring::wstring((__int64)(v19 + 2), (_RTL_CRITICAL_SECTION *)a3);
     v19[6] = 0LL;
     v20 = *((_QWORD *)a1 + 2) + 1LL;
     if ( v20 < 0 )

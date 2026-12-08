@@ -25,7 +25,7 @@ __int64 __fastcall AddFrameToWICBitmap(
   __int64 v12; // rax
   int v13; // eax
   __int64 v14; // rcx
-  struct IWICBitmapSource v15; // rax
+  struct IWICBitmapSourceVtbl *lpVtbl; // rax
   enum WICBitmapDitherType v16; // r9d
   __int64 v18; // [rsp+30h] [rbp-71h] BYREF
   unsigned int v19; // [rsp+38h] [rbp-69h] BYREF
@@ -87,10 +87,10 @@ LABEL_9:
   v11 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v18 + 24LL))(v18, v21);
   if ( v11 >= 0 )
   {
-    v15.lpVtbl = a3->lpVtbl;
+    lpVtbl = a3->lpVtbl;
     v19 = 0;
     v20 = 0;
-    v11 = ((__int64 (__fastcall *)(struct IWICBitmapSource *, unsigned int *, unsigned int *))v15.lpVtbl->GetSize)(
+    v11 = ((__int64 (__fastcall *)(struct IWICBitmapSource *, unsigned int *, unsigned int *))lpVtbl->GetSize)(
             a3,
             &v19,
             &v20);
@@ -107,8 +107,8 @@ LABEL_9:
           if ( !memcmp_0(&v26, a4, 0x10uLL) )
           {
             Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-              (__int64 *)&v22,
-              (__int64)a3);
+              (RTL_SRWLOCK *)&v22,
+              a3);
           }
           else
           {

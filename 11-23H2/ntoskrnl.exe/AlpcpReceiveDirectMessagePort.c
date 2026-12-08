@@ -23,7 +23,7 @@ __int64 __fastcall AlpcpReceiveDirectMessagePort(__int64 *a1, int a2, int a3, UL
   int v10; // ebx
   volatile signed __int64 *v11; // rsi
   int v12; // eax
-  volatile signed __int64 *v13; // r14
+  _EX_RUNDOWN_REF *v13; // r14
   unsigned int v14; // r8d
   int v15; // edx
   ULONG_PTR v16; // rbx
@@ -76,7 +76,7 @@ LABEL_32:
       {
         if ( v10 )
         {
-          v13 = (volatile signed __int64 *)(v6 + 136);
+          v13 = (_EX_RUNDOWN_REF *)(v6 + 136);
           ExAcquirePushLockExclusiveEx((PULONG_PTR)(v6 + 136), 0);
           *(_DWORD *)(v8 + 40) &= ~0x20000u;
           **(_QWORD **)(v8 + 88) = *(_QWORD *)(v8 + 80);
@@ -85,7 +85,7 @@ LABEL_32:
         }
         else
         {
-          v13 = (volatile signed __int64 *)(v6 + 200);
+          v13 = (_EX_RUNDOWN_REF *)(v6 + 200);
           ExAcquirePushLockExclusiveEx((PULONG_PTR)(v6 + 200), 0);
           --*(_DWORD *)(v6 + 460);
           *(_DWORD *)(v8 + 40) &= 0xFFFFFFF8;
@@ -112,7 +112,7 @@ LABEL_32:
         }
         --*(_WORD *)(v8 - 30);
 LABEL_17:
-        if ( (_InterlockedExchangeAdd64(v13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+        if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
           ExfTryToWakePushLock(v13);
         }

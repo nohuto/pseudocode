@@ -142,7 +142,7 @@ LABEL_28:
 LABEL_30:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopPdcDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PopPdcDeviceListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopPdcDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopPdcDeviceListLock);
   KeLeaveCriticalRegion();

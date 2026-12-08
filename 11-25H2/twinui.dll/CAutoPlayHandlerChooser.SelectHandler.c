@@ -28,8 +28,8 @@ __int64 __fastcall CAutoPlayHandlerChooser::SelectHandler(CAutoPlayHandlerChoose
     if ( v7 )
     {
       Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-        (__int64 *)this + 30,
-        (__int64)v7);
+        (RTL_SRWLOCK *)this + 30,
+        (struct IWICBitmapSource *)v7);
       (*(void (__fastcall **)(struct IAutoplayHandler *))(*(_QWORD *)v5 + 16LL))(v5);
     }
     (*(void (__fastcall **)(AutoPlayTile *))(*(_QWORD *)v4 + 168LL))(v4);

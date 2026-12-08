@@ -23,7 +23,7 @@
 PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObject)
 {
   unsigned __int8 CurrentIrql; // di
-  volatile __int64 **v3; // rcx
+  _KLOCK_QUEUE_HANDLE *v3; // rcx
   _QWORD *v4; // rdx
   struct _DEVICE_OBJECT *i; // rax
   _DWORD *SchedulerAssist; // r8
@@ -49,17 +49,17 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
     }
     SchedulerAssist[5] |= v8;
   }
-  v3 = (volatile __int64 **)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  v3 = (_KLOCK_QUEUE_HANDLE *)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)v3, v3[1]);
+    KiAcquireQueuedSpinLockInstrumented((__int64)v3, (volatile __int64 *)v3->LockQueue.Lock);
   }
   else
   {
-    v4 = (_QWORD *)_InterlockedExchange64(v3[1], (__int64)v3);
+    v4 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v3->LockQueue.Lock, (__int64)v3);
     if ( v4 )
     {
-      KxWaitForLockOwnerShip((__int64)v3, v4);
+      KxWaitForLockOwnerShip(v3, v4);
     }
   }
   for ( i = DeviceObject->AttachedDevice; i; i = i->AttachedDevice )
@@ -68,10 +68,10 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
   }
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo((_DWORD)DeviceObject - 48);
+    ObpPushStackInfo((_SINGLE_LIST_ENTRY *)&DeviceObject[-1].DeviceLock.Header.WaitListHead, 1, 1, 1953261124);
   }
   ObpIncrPointerCount((volatile signed __int64 *)&DeviceObject[-1].DeviceLock.Header.WaitListHead);
-  KxReleaseQueuedSpinLock((signed __int64)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
+  KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160));
   if ( (_DWORD)KiIrqlFlags )
   {
     v9 = KeGetCurrentIrql();
@@ -84,7 +84,7 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
       v11[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

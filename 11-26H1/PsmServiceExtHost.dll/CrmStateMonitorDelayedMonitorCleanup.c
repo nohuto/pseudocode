@@ -9,11 +9,11 @@
 
 void __fastcall CrmStateMonitorDelayedMonitorCleanup(__int64 a1)
 {
-  void *v2; // rcx
+  _RTL_SRWLOCK *v2; // rcx
 
   if ( *(_DWORD *)a1 == 27 )
   {
-    v2 = qword_1800E4890;
+    v2 = (_RTL_SRWLOCK *)qword_1800E4890;
   }
   else
   {
@@ -21,11 +21,11 @@ void __fastcall CrmStateMonitorDelayedMonitorCleanup(__int64 a1)
     {
       return;
     }
-    v2 = (void *)qword_1800E49A8;
+    v2 = (_RTL_SRWLOCK *)qword_1800E49A8;
   }
   if ( *(_QWORD *)(a1 + 88) != a1 + 88 )
   {
-    CrmStateMonitorListenerRemove(v2);
+    CrmStateMonitorListenerRemove(v2, a1 + 80);
   }
   if ( *(_QWORD *)(a1 + 104) )
   {

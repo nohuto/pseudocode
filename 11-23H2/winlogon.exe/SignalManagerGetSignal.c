@@ -8,7 +8,7 @@
  *     WPP_SF_dd
  */
 
-CUser **__fastcall SignalManagerGetSignal(
+WPP_TRACE_CONTROL_BLOCK **__fastcall SignalManagerGetSignal(
         PRTL_CRITICAL_SECTION CriticalSection,
         unsigned int a2,
         __int64 a3,
@@ -28,7 +28,7 @@ CUser **__fastcall SignalManagerGetSignal(
   bool v19; // zf
   __int64 i; // r9
   __int64 v21; // r8
-  CUser **result; // rax
+  WPP_TRACE_CONTROL_BLOCK **result; // rax
   _QWORD *v23; // r8
   _DWORD *OwningThread; // rax
   _QWORD *LockSemaphore; // rax
@@ -37,11 +37,11 @@ CUser **__fastcall SignalManagerGetSignal(
   int v28; // [rsp+20h] [rbp-38h]
   int v29; // [rsp+68h] [rbp+10h]
 
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids);
   }
   *(_OWORD *)a6 = 0LL;
   *(_QWORD *)(a6 + 16) = 0LL;
@@ -72,13 +72,13 @@ CUser **__fastcall SignalManagerGetSignal(
     *a5 = v10;
     if ( (v13 & 2) != 0 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         v27 = v12;
         WPP_SF_dd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x1Eu,
           (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids,
           v11,
@@ -118,13 +118,13 @@ CUser **__fastcall SignalManagerGetSignal(
         *(_QWORD *)(a6 + 16) = 0LL;
         --OwningThread[v11];
       }
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         v28 = v12;
         WPP_SF_dd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x1Fu,
           (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids,
           v11,
@@ -139,7 +139,7 @@ CUser **__fastcall SignalManagerGetSignal(
       v21 = 4 * i;
       i = (unsigned int)(i + 1);
     }
-    result = (CUser **)*(&CriticalSection[1].SpinCount + LODWORD(CriticalSection[3].OwningThread));
+    result = (WPP_TRACE_CONTROL_BLOCK **)*(&CriticalSection[1].SpinCount + LODWORD(CriticalSection[3].OwningThread));
     *((_DWORD *)result + v11) = v29;
     if ( ++LODWORD(CriticalSection[3].OwningThread) == 8 )
     {
@@ -151,14 +151,14 @@ CUser **__fastcall SignalManagerGetSignal(
 LABEL_30:
     RtlLeaveCriticalSection(CriticalSection);
     result = &WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      return (CUser **)WPP_SF_(
-                         *((_QWORD *)WPP_GLOBAL_Control + 2),
-                         0x20u,
-                         (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids);
+      return (WPP_TRACE_CONTROL_BLOCK **)WPP_SF_(
+                                           WPP_GLOBAL_Control->Logger,
+                                           0x20u,
+                                           (__int64)&WPP_6352de8e852d39dc2999ab350b3ac855_Traceguids);
     }
   }
   return result;

@@ -28,7 +28,7 @@ struct tagCURSOR *__fastcall xxxQueryDropObject(struct tagWND *a1, struct tagDRO
   __int64 v11; // rdx
   struct tagCURSOR *result; // rax
   __int64 v13; // rdx
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-10h] BYREF
+  RECT BugCheckParameter3; // [rsp+50h] [rbp-10h] BYREF
   struct tagPOINT v15; // [rsp+90h] [rbp+30h] BYREF
   __int64 DropObject; // [rsp+98h] [rbp+38h] BYREF
 
@@ -54,9 +54,9 @@ struct tagCURSOR *__fastcall xxxQueryDropObject(struct tagWND *a1, struct tagDRO
     {
       if ( v10 != a1 )
       {
-        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v10);
+        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)v10);
         DropObject = (__int64)xxxQueryDropObject(v10, a2);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v11);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v11);
         result = (struct tagCURSOR *)DropObject;
         if ( DropObject )
         {

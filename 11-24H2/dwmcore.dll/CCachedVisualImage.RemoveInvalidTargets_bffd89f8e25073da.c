@@ -14,7 +14,7 @@ char __fastcall CCachedVisualImage::RemoveInvalidTargets(CCachedVisualImage *thi
   char v4; // di
   CCachedVisualImage::CCachedTarget **v5; // rbx
   CCachedVisualImage::CCachedTarget *v6; // r14
-  __int64 v8; // [rsp+48h] [rbp+10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+48h] [rbp+10h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_HDRSnapshot22Ext>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_HDRSnapshot22Ext>::GetImpl'::`2'::impl);
   v4 = 0;

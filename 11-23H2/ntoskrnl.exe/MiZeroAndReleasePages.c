@@ -25,7 +25,7 @@
 
 volatile signed __int32 *__fastcall MiZeroAndReleasePages(__int64 a1, int a2)
 {
-  char *v3; // rdi
+  __int64 v3; // rdi
   int v4; // r13d
   __int64 v5; // r15
   __int64 v6; // r14
@@ -37,7 +37,7 @@ volatile signed __int32 *__fastcall MiZeroAndReleasePages(__int64 a1, int a2)
   unsigned int v12; // edx
   __int64 v13; // rcx
   __int64 *v14; // rdx
-  char *v15; // rax
+  __int64 v15; // rax
   unsigned __int64 v16; // r13
   unsigned int v17; // r9d
   volatile signed __int32 *result; // rax
@@ -137,21 +137,21 @@ volatile signed __int32 *__fastcall MiZeroAndReleasePages(__int64 a1, int a2)
       if ( v3 )
       {
 LABEL_12:
-        v12 = *((_DWORD *)v3 + 7) % *((_DWORD *)v3 + 6);
-        ++*((_DWORD *)v3 + 7);
+        v12 = *(_DWORD *)(v3 + 28) % *(_DWORD *)(v3 + 24);
+        ++*(_DWORD *)(v3 + 28);
         v13 = 5LL * v12;
-        v14 = *(__int64 **)&v3[8 * v13 + 136];
-        v15 = &v3[8 * v13 + 128];
-        if ( (char *)*v14 != v15 )
+        v14 = *(__int64 **)(v3 + 8 * (v13 + 16) + 8);
+        v15 = v3 + 8 * (v13 + 16);
+        if ( *v14 != v15 )
         {
           goto LABEL_114;
         }
         *(_QWORD *)v7 = v15;
         *(_QWORD *)(v7 + 8) = v14;
         *v14 = v7;
-        *((_QWORD *)v15 + 1) = v7;
-        *(_QWORD *)&v3[8 * v13 + 120] += v10;
-        *(_QWORD *)&v3[8 * ((unsigned __int64)*(unsigned __int8 *)(v7 + 34) >> 6) + 32] += v10;
+        *(_QWORD *)(v15 + 8) = v7;
+        *(_QWORD *)(v3 + 8 * v13 + 120) += v10;
+        *(_QWORD *)(v3 + 8 * ((unsigned __int64)*(unsigned __int8 *)(v7 + 34) >> 6) + 32) += v10;
       }
       else
       {
@@ -160,7 +160,7 @@ LABEL_12:
           v45 = *(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(v7 + 40) >> 43) & 0x3FFLL));
           v46 = MiSearchNumaNodeTable(0xAAAAAAAAAAAAAAABuLL * (v11 >> 4));
           PageChains = MiCreatePageChains(v45, *((_DWORD *)v46 + 2), 3);
-          v3 = PageChains;
+          v3 = (__int64)PageChains;
           if ( PageChains )
           {
             *((_DWORD *)PageChains + 4) = 9;
@@ -196,7 +196,7 @@ LABEL_114:
   while ( (unsigned int)v5 < 4 );
   if ( v3 )
   {
-    MiProcessPageGroupInfo(v3, v67, 0LL);
+    MiProcessPageGroupInfo(v3, (__int64)v67, 0);
   }
   v16 = 0LL;
   v17 = 0;
@@ -296,7 +296,7 @@ LABEL_26:
               }
               KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v28 + 16424), &LockHandle);
               v32 = MiRestockOverCommit(v28, v25);
-              KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+              KxReleaseQueuedSpinLock(&LockHandle);
               OldIrql = LockHandle.OldIrql;
               if ( (_DWORD)KiIrqlFlags )
               {
@@ -310,7 +310,7 @@ LABEL_26:
                   v57[5] &= v58;
                   if ( v31 )
                   {
-                    KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                    KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                   }
                 }
               }
@@ -319,7 +319,7 @@ LABEL_26:
               {
 LABEL_33:
                 v38 = v25;
-                if ( (_UNKNOWN *)v28 == &MiSystemPartition )
+                if ( (unsigned __int16 *)v28 == MiSystemPartition )
                 {
                   goto LABEL_34;
                 }
@@ -327,7 +327,7 @@ LABEL_33:
               else
               {
 LABEL_117:
-                if ( (_UNKNOWN *)v28 != &MiSystemPartition
+                if ( (unsigned __int16 *)v28 != MiSystemPartition
                   || (v33 = KeGetCurrentPrcb(),
                       _m_prefetchw((const void *)&v33->CachedCommit),
                       CachedCommit = v33->CachedCommit,
@@ -412,7 +412,7 @@ LABEL_37:
                 v61[5] &= v62;
                 if ( v31 )
                 {
-                  KiRemoveSystemWorkPriorityKick(v60);
+                  KiRemoveSystemWorkPriorityKick((__int64)v60);
                 }
               }
             }

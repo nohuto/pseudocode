@@ -34,7 +34,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   _DWORD *v7; // rdx
   int CanCastTo; // ebx
   __int64 v9; // r11
-  _DWORD *v10; // rcx
+  GUID *v10; // rcx
   _QWORD *v11; // r8
   __int64 v12; // r9
   char *v13; // r8
@@ -42,7 +42,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID((_DWORD *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     AsSite = CSourceViewSizePreference::GetAsSite(v6);
     *a3 = AsSite;
@@ -53,7 +53,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                   v6,
-                  (_DWORD *)a2,
+                  (struct _GUID *)a2,
                   v5);
     if ( CanCastTo == -2147467262 )
     {
@@ -62,7 +62,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                     v7);
       if ( CanCastTo == -2147467262 )
       {
-        if ( InlineIsEqualGUID((_DWORD *)a2, &GUID_4e982fed_d14b_440c_b8d6_bb386453d386) )
+        if ( InlineIsEqualGUID((GUID *)a2, &GUID_4e982fed_d14b_440c_b8d6_bb386453d386) )
         {
           *v11 = v12;
           CanCastTo = 0;

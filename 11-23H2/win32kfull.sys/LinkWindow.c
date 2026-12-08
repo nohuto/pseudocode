@@ -27,8 +27,8 @@
 void __fastcall LinkWindow(struct tagWND *a1, struct tagWND *a2, __int64 *a3)
 {
   char v3; // si
-  struct tagWND **v4; // rdi
-  struct tagWND *LastTopMostWindow; // r15
+  __int64 *v4; // rdi
+  _QWORD *LastTopMostWindow; // r15
   unsigned int v8; // ebx
   __int64 v9; // rax
   __int64 v10; // r8
@@ -47,7 +47,7 @@ void __fastcall LinkWindow(struct tagWND *a1, struct tagWND *a2, __int64 *a3)
   unsigned int v23; // edx
   int v24; // ecx
   _DWORD *v25; // rax
-  struct tagWND *v26; // r8
+  _QWORD *v26; // r8
   _DWORD *v27; // r11
   unsigned int v28; // edx
   int v29; // ecx
@@ -68,10 +68,10 @@ void __fastcall LinkWindow(struct tagWND *a1, struct tagWND *a2, __int64 *a3)
   __int64 v44; // rax
   __int64 v45; // rcx
   __int64 v46; // rax
-  struct tagWND ***v47; // rcx
+  __int64 **v47; // rcx
   __int64 v48; // rcx
   __int64 v49; // rax
-  struct tagWND *v50; // r8
+  __int64 v50; // r8
   __int64 v51; // rcx
   __int64 v52; // rax
   int v53; // ecx
@@ -119,10 +119,10 @@ void __fastcall LinkWindow(struct tagWND *a1, struct tagWND *a2, __int64 *a3)
   __int64 v95; // rsi
   __int64 v96; // rcx
   void *v97; // rax
-  struct tagWND **v98; // [rsp+40h] [rbp-99h] BYREF
+  __int64 *v98; // [rsp+40h] [rbp-99h] BYREF
   struct tagWND *v99; // [rsp+48h] [rbp-91h]
   char *v100; // [rsp+50h] [rbp-89h] BYREF
-  struct tagWND *v101; // [rsp+58h] [rbp-81h]
+  _QWORD *v101; // [rsp+58h] [rbp-81h]
   _QWORD *v102; // [rsp+60h] [rbp-79h] BYREF
   struct tagWND *v103; // [rsp+68h] [rbp-71h]
   _QWORD v104[2]; // [rsp+70h] [rbp-69h] BYREF
@@ -133,11 +133,11 @@ void __fastcall LinkWindow(struct tagWND *a1, struct tagWND *a2, __int64 *a3)
   int v109; // [rsp+C8h] [rbp-11h]
   __int64 v110; // [rsp+CCh] [rbp-Dh]
   __int64 v111; // [rsp+D4h] [rbp-5h]
-  struct tagWND *v112; // [rsp+DCh] [rbp+3h]
+  _QWORD *v112; // [rsp+DCh] [rbp+3h]
   int v113; // [rsp+E4h] [rbp+Bh]
 
   v3 = 0;
-  v4 = (struct tagWND **)(a3 + 14);
+  v4 = a3 + 14;
   LastTopMostWindow = a2;
   v8 = 0;
   if ( (struct tagWND *)a3[14] == a1 )
@@ -170,7 +170,7 @@ void __fastcall LinkWindow(struct tagWND *a1, struct tagWND *a2, __int64 *a3)
     {
       if ( a3 == (__int64 *)GetDesktopWindow((__int64)a1) )
       {
-        LastTopMostWindow = (struct tagWND *)GetLastTopMostWindow((__int64)a1);
+        LastTopMostWindow = (_QWORD *)GetLastTopMostWindow((__int64)a1);
       }
       else
       {
@@ -248,14 +248,14 @@ void __fastcall LinkWindow(struct tagWND *a1, struct tagWND *a2, __int64 *a3)
   }
   if ( LastTopMostWindow )
   {
-    if ( LastTopMostWindow == (struct tagWND *)1 )
+    if ( LastTopMostWindow == (_QWORD *)1 )
     {
-      LastTopMostWindow = *v4;
-      if ( *v4 && (*(_BYTE *)(*((_QWORD *)LastTopMostWindow + 5) + 20LL) & 0x20) == 0 )
+      LastTopMostWindow = (_QWORD *)*v4;
+      if ( *v4 && (*(_BYTE *)(LastTopMostWindow[5] + 20LL) & 0x20) == 0 )
       {
         while ( 1 )
         {
-          v22 = *((_QWORD *)LastTopMostWindow + 11);
+          v22 = LastTopMostWindow[11];
           if ( !v22 )
           {
             break;
@@ -308,14 +308,14 @@ void __fastcall LinkWindow(struct tagWND *a1, struct tagWND *a2, __int64 *a3)
           {
             break;
           }
-          LastTopMostWindow = (struct tagWND *)*((_QWORD *)LastTopMostWindow + 11);
+          LastTopMostWindow = (_QWORD *)LastTopMostWindow[11];
         }
         if ( !v20 )
         {
           goto LABEL_118;
         }
 LABEL_62:
-        if ( (unsigned int)GetBandOrdinal(*(_DWORD *)(*((_QWORD *)LastTopMostWindow + 5) + 236LL)) >= v8 )
+        if ( (unsigned int)GetBandOrdinal(*(_DWORD *)(LastTopMostWindow[5] + 236LL)) >= v8 )
         {
           goto LABEL_118;
         }
@@ -326,7 +326,7 @@ LABEL_62:
       if ( !v20 )
       {
 LABEL_118:
-        if ( *(char *)(*((_QWORD *)LastTopMostWindow + 5) + 19LL) < 0 )
+        if ( *(char *)(LastTopMostWindow[5] + 19LL) < 0 )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3293);
         }
@@ -334,8 +334,8 @@ LABEL_118:
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3294);
         }
-        v38 = *((_QWORD *)LastTopMostWindow + 11);
-        v39 = (struct tagWND **)((char *)LastTopMostWindow + 88);
+        v38 = LastTopMostWindow[11];
+        v39 = (struct tagWND **)(LastTopMostWindow + 11);
         if ( v38 )
         {
           v40 = *(_QWORD *)(v38 + 40);
@@ -353,26 +353,26 @@ LABEL_118:
           {
             *(_QWORD *)(*((_QWORD *)a1 + 5) + 72LL) = 0LL;
           }
-          v98 = (struct tagWND **)((char *)a1 + 88);
+          v98 = (__int64 *)((char *)a1 + 88);
           v99 = v42;
           HMAssignmentLock((__int64)&v98, 0LL);
         }
         v43 = *((_QWORD *)a1 + 5);
-        v44 = *((_QWORD *)LastTopMostWindow + 6);
+        v44 = LastTopMostWindow[6];
         v100 = (char *)a1 + 96;
         v101 = LastTopMostWindow;
         *(_QWORD *)(v43 + 80) = v44;
         HMAssignmentLock((__int64)&v100, 0LL);
-        v45 = *((_QWORD *)LastTopMostWindow + 5);
+        v45 = LastTopMostWindow[5];
         v46 = *((_QWORD *)a1 + 6);
-        v102 = (_QWORD *)((char *)LastTopMostWindow + 88);
+        v102 = LastTopMostWindow + 11;
         v103 = a1;
         *(_QWORD *)(v45 + 72) = v46;
-        v47 = (struct tagWND ***)&v102;
+        v47 = &v102;
         goto LABEL_134;
       }
       v31 = 0;
-      v32 = *(_DWORD *)(*((_QWORD *)LastTopMostWindow + 5) + 236LL);
+      v32 = *(_DWORD *)(LastTopMostWindow[5] + 236LL);
       v33 = &gazbidOrder;
       while ( *v33 != v32 )
       {
@@ -412,7 +412,7 @@ LABEL_118:
       {
         while ( 1 )
         {
-          v34 = *((_QWORD *)LastTopMostWindow + 11);
+          v34 = LastTopMostWindow[11];
           if ( !v34 )
           {
             goto LABEL_118;
@@ -458,40 +458,40 @@ LABEL_118:
           {
             goto LABEL_118;
           }
-          LastTopMostWindow = (struct tagWND *)*((_QWORD *)LastTopMostWindow + 11);
+          LastTopMostWindow = (_QWORD *)LastTopMostWindow[11];
         }
       }
       while ( 1 )
       {
-        LastTopMostWindow = (struct tagWND *)*((_QWORD *)LastTopMostWindow + 12);
+        LastTopMostWindow = (_QWORD *)LastTopMostWindow[12];
         if ( !LastTopMostWindow )
         {
           break;
         }
-        if ( v8 <= (unsigned int)GetBandOrdinal(*(_DWORD *)(*((_QWORD *)LastTopMostWindow + 5) + 236LL)) )
+        if ( v8 <= (unsigned int)GetBandOrdinal(*(_DWORD *)(LastTopMostWindow[5] + 236LL)) )
         {
           goto LABEL_118;
         }
       }
     }
   }
-  v26 = *v4;
+  v26 = (_QWORD *)*v4;
   if ( *v4 )
   {
     if ( v20 )
     {
-      if ( (unsigned int)GetBandOrdinal(*(_DWORD *)(*((_QWORD *)v26 + 5) + 236LL)) > v8 )
+      if ( (unsigned int)GetBandOrdinal(*(_DWORD *)(v26[5] + 236LL)) > v8 )
       {
         do
         {
           LastTopMostWindow = v26;
-          v26 = (struct tagWND *)*((_QWORD *)v26 + 11);
+          v26 = (_QWORD *)v26[11];
           if ( !v26 )
           {
             break;
           }
           v28 = 0;
-          v29 = *(_DWORD *)(*((_QWORD *)v26 + 5) + 236LL);
+          v29 = *(_DWORD *)(v26[5] + 236LL);
           v30 = v27;
           while ( *v30 != v29 )
           {
@@ -533,26 +533,26 @@ LABEL_118:
       }
       LastTopMostWindow = 0LL;
     }
-    v48 = *((_QWORD *)v26 + 5);
+    v48 = v26[5];
     v49 = *((_QWORD *)a1 + 6);
-    v102 = (_QWORD *)((char *)v26 + 96);
+    v102 = v26 + 12;
     v103 = a1;
     *(_QWORD *)(v48 + 80) = v49;
     HMAssignmentLock((__int64)&v102, 0LL);
     v50 = *v4;
     if ( *v4 )
     {
-      *(_QWORD *)(*((_QWORD *)a1 + 5) + 72LL) = *((_QWORD *)v50 + 6);
+      *(_QWORD *)(*((_QWORD *)a1 + 5) + 72LL) = *(_QWORD *)(v50 + 48);
     }
     else
     {
       *(_QWORD *)(*((_QWORD *)a1 + 5) + 72LL) = 0LL;
     }
     v100 = (char *)a1 + 88;
-    v101 = v50;
+    v101 = (_QWORD *)v50;
     HMAssignmentLock((__int64)&v100, 0LL);
   }
-  v51 = (__int64)*(v4 - 9);
+  v51 = *(v4 - 9);
   v52 = *((_QWORD *)a1 + 6);
   v98 = v4;
   v99 = a1;
@@ -562,15 +562,19 @@ LABEL_134:
   HMAssignmentLock((__int64)v47, 0LL);
   *((_DWORD *)a1 + 80) |= 0x1000000u;
   v53 = 0;
-  v54 = *v4;
-  while ( v54 )
+  v54 = (struct tagWND *)*v4;
+  if ( *v4 )
   {
-    v55 = v54 == a1;
-    v54 = (struct tagWND *)*((_QWORD *)v54 + 11);
-    if ( v55 )
+    do
     {
-      v53 = 1;
+      v55 = v54 == a1;
+      v54 = (struct tagWND *)*((_QWORD *)v54 + 11);
+      if ( v55 )
+      {
+        v53 = 1;
+      }
     }
+    while ( v54 );
   }
   v56 = *((_DWORD *)a1 + 80) | 0x2000000;
   if ( !v53 )
@@ -721,7 +725,7 @@ LABEL_159:
         v84 = *(_DWORD *)(*((_QWORD *)a1 + 5) + 236LL);
         if ( (unsigned __int64)LastTopMostWindow - 2 <= 0xFFFFFFFFFFFFFFFBuLL )
         {
-          LastTopMostWindow = *(struct tagWND **)LastTopMostWindow;
+          LastTopMostWindow = (_QWORD *)*LastTopMostWindow;
         }
         v85 = *a3;
         v86 = *(_QWORD *)a1;

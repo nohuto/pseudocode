@@ -84,7 +84,7 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmAsyncReadQueueWorker(__int64 a1)
   __writecr8(v9);
 LABEL_9:
   v15 = KeQueryPerformanceCounter(&PerformanceFrequency);
-  SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(v1[4] & 0xFFFFFFFFFFFFFFF8uLL, (__int64)(v1 - 5), 0);
+  SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(v1[4] & 0xFFFFFFFFFFFFFFF8uLL, (struct _IO_STATUS_BLOCK *)(v1 - 5), 0);
   v16 = 1000000 * (*(_QWORD *)&KeQueryPerformanceCounter(0LL) - v15.QuadPart) / PerformanceFrequency.QuadPart;
   if ( v16 < v5 )
   {

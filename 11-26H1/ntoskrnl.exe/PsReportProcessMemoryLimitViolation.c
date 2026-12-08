@@ -21,13 +21,13 @@ _QWORD *PsReportProcessMemoryLimitViolation()
   v3 = result[128];
   if ( v3 && (*(_DWORD *)(v3 + 256) & 0x100) != 0 )
   {
-    PspLockJobMemoryLimitsShared(result[128], (__int64)CurrentThread);
+    PspLockJobMemoryLimitsShared(result[128], CurrentThread);
     if ( *(_QWORD *)(v3 + 552) && (*(_DWORD *)(v3 + 1104) & 0x200) != 0 && (Process[1].DirectoryTableBase & 0x24) == 4 )
     {
       _InterlockedOr((volatile signed __int32 *)&Process[1].DirectoryTableBase, 0x20u);
       PspSendJobNotification(v3, 9LL, (__int64)Process[1].Header.WaitListHead.Flink, 1);
     }
-    return PspUnlockJobMemoryLimitsShared(v3, (__int64)CurrentThread);
+    return PspUnlockJobMemoryLimitsShared(v3, CurrentThread);
   }
   return result;
 }

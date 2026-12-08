@@ -1684,8 +1684,8 @@ __int64 __fastcall ScanForInstalledSpatialAudioSubtypeAppServices(
   __int64 v1637; // [rsp+520h] [rbp+420h] BYREF
   __int64 v1638; // [rsp+528h] [rbp+428h] BYREF
   __int64 v1639; // [rsp+530h] [rbp+430h] BYREF
-  __int64 v1640; // [rsp+538h] [rbp+438h] BYREF
-  _QWORD v1641[2]; // [rsp+540h] [rbp+440h] BYREF
+  struct _GUID v1640; // [rsp+538h] [rbp+438h] BYREF
+  __int64 v1641; // [rsp+548h] [rbp+448h]
   _DWORD *pullResult_4; // [rsp+550h] [rbp+450h] BYREF
   __int64 v1643; // [rsp+558h] [rbp+458h] BYREF
   unsigned __int64 v1644; // [rsp+560h] [rbp+460h]
@@ -2453,7 +2453,7 @@ LABEL_153:
   *(_QWORD *)&v1648[2] = v123;
   v1648[0] = 0;
   LODWORD(pullResult_4) = 0;
-  v1641[1] = 0LL;
+  v1641 = 0LL;
   pcchLength[1] = *(_QWORD *)&v1648[2];
   v87 = RtlULongLongAdd(*(ULONGLONG *)&v1648[2], 4uLL, (ULONGLONG *)&pullResult_4);
   v1493 = v87;
@@ -4689,7 +4689,7 @@ LABEL_362:
   {
     v1598 = 0LL;
     dword_1801D43EC = v99;
-    ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+    ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
     if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
     {
       goto LABEL_1255;
@@ -9439,7 +9439,7 @@ LABEL_1668:
         {
           v1241 = (char *)packageFamilyName;
           v1242 = wil::com_ptr_t<IInspectable,wil::err_returncode_policy>::com_ptr_t<IInspectable,wil::err_returncode_policy>(
-                    v1641,
+                    v1640.Data4,
                     &v1638);
           v1231 = ProcessSpatialAudioFormatElement(v1242, v1241, v1200, v1243, v1199);
           MediaComponentPackageInfo = v1231;

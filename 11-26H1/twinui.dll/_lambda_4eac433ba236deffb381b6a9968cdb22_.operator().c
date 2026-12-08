@@ -23,7 +23,7 @@ __int64 __fastcall lambda_4eac433ba236deffb381b6a9968cdb22_::operator()(__int64 
 
   details::ObjectArrayAdapterImpl<IEnterpriseIdChangeNotification,Microsoft::WRL::ComPtr<IEnterpriseIdChangeNotification>>::ObjectArrayAdapterImpl<IEnterpriseIdChangeNotification,Microsoft::WRL::ComPtr<IEnterpriseIdChangeNotification>>(
     (__int64)&v4,
-    *a1);
+    (struct IObjectArray *)*a1);
   details::ObjectArrayAdapterImpl<IEnterpriseIdChangeNotification,Microsoft::WRL::ComPtr<IEnterpriseIdChangeNotification>>::Iterator::Iterator(
     (__int64)&v6,
     (__int64)&v4,

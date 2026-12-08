@@ -94,7 +94,7 @@ __int64 __fastcall NtUserCreateWindowEx(
   ULONG_PTR BugCheckParameter3[2]; // [rsp+110h] [rbp-78h] BYREF
   ULONG_PTR v67[3]; // [rsp+120h] [rbp-68h] BYREF
   __int64 v68[10]; // [rsp+138h] [rbp-50h] BYREF
-  int v72; // [rsp+1D8h] [rbp+50h]
+  unsigned int v72; // [rsp+1D8h] [rbp+50h]
 
   v17 = a4;
   v18 = a3;

@@ -7,7 +7,7 @@
  *     sqrtf_0
  */
 
-char __fastcall CBitmapRealization::GetScaledLetterboxingMargins(__int64 a1, __int64 a2)
+char __fastcall CBitmapRealization::GetScaledLetterboxingMargins(__int64 a1, struct D2D_RECT_F *a2)
 {
   float v4; // xmm1_4
   float v5; // xmm0_4
@@ -17,7 +17,7 @@ char __fastcall CBitmapRealization::GetScaledLetterboxingMargins(__int64 a1, __i
   float v9; // xmm10_4
   float v10; // xmm8_4
   float v11; // xmm0_4
-  float v12; // xmm1_4
+  FLOAT v12; // xmm1_4
 
   if ( (*(_DWORD *)(a1 + 240) & 0x8000) == 0 )
   {
@@ -28,23 +28,23 @@ char __fastcall CBitmapRealization::GetScaledLetterboxingMargins(__int64 a1, __i
   v6 = *(float *)(a1 + 184);
   v7 = *(float *)(a1 + 188);
   v8 = *(float *)(a1 + 200);
-  *(float *)a2 = v8;
-  *(_DWORD *)(a2 + 4) = *(_DWORD *)(a1 + 204);
+  a2->left = v8;
+  a2->top = *(FLOAT *)(a1 + 204);
   v9 = *(float *)(a1 + 208);
-  *(float *)(a2 + 8) = v9;
-  *(_DWORD *)(a2 + 12) = *(_DWORD *)(a1 + 212);
+  a2->right = v9;
+  a2->bottom = *(FLOAT *)(a1 + 212);
   v10 = sqrtf_0((float)(v5 * v5) + (float)(v4 * v4));
   v11 = sqrtf_0((float)(v7 * v7) + (float)(v6 * v6));
   if ( COERCE_FLOAT(LODWORD(v10) & _xmm) >= 0.0000011920929 )
   {
-    *(float *)a2 = v8 / v10;
-    *(float *)(a2 + 8) = v9 / v10;
+    a2->left = v8 / v10;
+    a2->right = v9 / v10;
   }
   if ( COERCE_FLOAT(LODWORD(v11) & _xmm) >= 0.0000011920929 )
   {
-    v12 = *(float *)(a2 + 12) / v11;
-    *(float *)(a2 + 4) = *(float *)(a2 + 4) / v11;
-    *(float *)(a2 + 12) = v12;
+    v12 = a2->bottom / v11;
+    a2->top = a2->top / v11;
+    a2->bottom = v12;
   }
   return 1;
 }

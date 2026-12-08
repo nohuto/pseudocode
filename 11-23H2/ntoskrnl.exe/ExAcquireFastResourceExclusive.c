@@ -138,7 +138,7 @@ char __fastcall ExAcquireFastResourceExclusive(ULONG_PTR BugCheckParameter2, __i
       goto LABEL_61;
     }
   }
-  v22 = KeAbPreAcquire(BugCheckParameter2, 0LL, a3 == 0);
+  v22 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   v8 = v22;
   if ( v22 )
   {
@@ -158,7 +158,7 @@ char __fastcall ExAcquireFastResourceExclusive(ULONG_PTR BugCheckParameter2, __i
     *(_QWORD *)(a2 + 64) = v23;
     *v23 = v24;
     *(_QWORD *)(BugCheckParameter2 + 56) = v24;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     ExpAddFastOwnerEntryToThreadList(v45, v25, 0LL, a2);
   }
   else
@@ -204,7 +204,7 @@ char __fastcall ExAcquireFastResourceExclusive(ULONG_PTR BugCheckParameter2, __i
           *(_QWORD *)&v41 = &v41;
           *(_QWORD *)(BugCheckParameter2 + 40) = &v41;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         ExpAddFastOwnerEntryToThreadList(v45, v35, 0LL, a2);
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -218,16 +218,16 @@ char __fastcall ExAcquireFastResourceExclusive(ULONG_PTR BugCheckParameter2, __i
             v38[5] &= v39;
             if ( v30 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
         __writecr8(v15);
-        ExpWaitForResource((_DWORD *)BugCheckParameter2, (__int64)&v41, 66084, 0LL);
+        ExpWaitForResource((PERESOURCE)BugCheckParameter2, (__int64)&v41, 66084, 0LL);
         *(_BYTE *)(a2 + 19) = 0;
         if ( v8 )
         {
-          KeAbPreAcquire(BugCheckParameter2, v8, 0LL);
+          KeAbPreAcquire(BugCheckParameter2, v8);
         }
         v21 = 1;
         goto LABEL_56;
@@ -238,7 +238,7 @@ LABEL_61:
     *(_BYTE *)(a2 + 17) &= 0xFAu;
     *(_BYTE *)(a2 + 16) = 0;
     *(_QWORD *)(a2 + 24) = 0LL;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
   }
   v18 = 2;
 LABEL_31:
@@ -254,7 +254,7 @@ LABEL_31:
       v28[5] &= v29;
       if ( v30 )
       {
-        KiRemoveSystemWorkPriorityKick(v27);
+        KiRemoveSystemWorkPriorityKick((__int64)v27);
       }
     }
   }

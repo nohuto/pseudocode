@@ -155,7 +155,7 @@ LABEL_36:
           LODWORD(v5) = v22;
           goto LABEL_40;
         }
-        RtlAvlRemoveNode((unsigned __int64 *)(BugCheckParameter1 + 1920), (__int64)v18);
+        RtlAvlRemoveNode((struct _LIST_ENTRY *)(BugCheckParameter1 + 1920), (__int64)v18);
         ExFreePoolWithTag(v18, 0);
       }
       v7 = a2;

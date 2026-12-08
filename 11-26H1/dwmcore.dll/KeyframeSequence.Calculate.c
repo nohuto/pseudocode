@@ -42,7 +42,7 @@ void __fastcall KeyframeSequence::Calculate(KeyframeSequence *this, struct CExpr
   __int64 v23; // rdi
   __int64 v24; // rsi
   __int64 v25; // rdx
-  __int16 *v26; // r8
+  IMAGE_DOS_HEADER *v26; // r8
   int v27; // ecx
   int v28; // eax
   __int64 *v29; // r14
@@ -307,7 +307,7 @@ LABEL_29:
         }
         v86 = 11;
         *(_QWORD *)&v82 = v29;
-        (*(void (__fastcall **)(__int64 *, __int64, __int16 *, _QWORD))(*v29 + 8))(v29, v25, &_ImageBase, 0LL);
+        (*(void (__fastcall **)(__int64 *, __int64, IMAGE_DOS_HEADER *, _QWORD))(*v29 + 8))(v29, v25, &_ImageBase, 0LL);
         break;
       case 31:
         CExpressionValue::DestroyCurrent((CExpressionValue *)&v82);
@@ -544,7 +544,7 @@ LABEL_138:
       v36 = *v34;
       if ( (_DWORD)v21 == 11 )
       {
-        (*(void (__fastcall **)(_QWORD, __int64, __int16 *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
+        (*(void (__fastcall **)(_QWORD, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
       }
       LODWORD(v79) = v36;
       v81 = 18;
@@ -552,7 +552,7 @@ LABEL_138:
     case 35:
       if ( (_DWORD)v21 == 11 )
       {
-        (*(void (__fastcall **)(_QWORD, __int64, __int16 *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
+        (*(void (__fastcall **)(_QWORD, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
       }
       v81 = 35;
       *(_QWORD *)&v79 = *(_QWORD *)v34;
@@ -564,7 +564,7 @@ LABEL_138:
     case 0:
       if ( (_DWORD)v21 == 11 )
       {
-        (*(void (__fastcall **)(_QWORD, __int64, __int16 *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
+        (*(void (__fastcall **)(_QWORD, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
         v81 = 0;
       }
       else
@@ -577,7 +577,7 @@ LABEL_96:
       v77 = *(_BYTE *)v34;
       if ( (_DWORD)v21 == 11 )
       {
-        (*(void (__fastcall **)(_QWORD, __int64, __int16 *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
+        (*(void (__fastcall **)(_QWORD, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
       }
       v81 = 17;
       LOBYTE(v79) = v77;
@@ -590,7 +590,7 @@ LABEL_44:
         case 0:
           if ( (_DWORD)v21 == 11 )
           {
-            (*(void (__fastcall **)(_QWORD, __int64, __int16 *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
+            (*(void (__fastcall **)(_QWORD, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
           }
           if ( !v34 )
           {
@@ -598,7 +598,7 @@ LABEL_44:
           }
           v81 = 11;
           *(_QWORD *)&v79 = v34;
-          (*(void (__fastcall **)(int *, __int64, __int16 *))(*(_QWORD *)v34 + 8LL))(v34, v25, v26);
+          (*(void (__fastcall **)(int *, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v34 + 8LL))(v34, v25, v26);
           break;
         case 31:
           CExpressionValue::DestroyCurrent((CExpressionValue *)&v79);
@@ -608,7 +608,7 @@ LABEL_44:
         case 41:
           if ( (_DWORD)v21 == 11 )
           {
-            (*(void (__fastcall **)(_QWORD, __int64, __int16 *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
+            (*(void (__fastcall **)(_QWORD, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
           }
           v81 = 52;
           *(_QWORD *)&v79 = *(_QWORD *)v34;
@@ -622,7 +622,7 @@ LABEL_44:
         case 59:
           if ( (_DWORD)v21 == 11 )
           {
-            (*(void (__fastcall **)(_QWORD, __int64, __int16 *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
+            (*(void (__fastcall **)(_QWORD, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
           }
           v81 = 70;
           v79 = *(_OWORD *)v34;
@@ -635,7 +635,7 @@ LABEL_44:
         case 93:
           if ( (_DWORD)v21 == 11 )
           {
-            (*(void (__fastcall **)(_QWORD, __int64, __int16 *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
+            (*(void (__fastcall **)(_QWORD, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
           }
           v81 = 104;
           v79 = *(_OWORD *)v34;
@@ -644,7 +644,7 @@ LABEL_44:
         case 254:
           if ( (_DWORD)v21 == 11 )
           {
-            (*(void (__fastcall **)(_QWORD, __int64, __int16 *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
+            (*(void (__fastcall **)(_QWORD, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v79 + 16LL))(v79, v25, &_ImageBase);
           }
           v81 = 265;
           v79 = *(_OWORD *)v34;

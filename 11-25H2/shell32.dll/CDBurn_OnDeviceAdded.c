@@ -54,10 +54,10 @@ __int64 __fastcall CDBurn_OnDeviceAdded(int a1)
   v1 = a1;
   LODWORD(v21) = a1;
   IsIMAPISupported = CCDBurn::_IsIMAPISupported();
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     WPP_SF_Dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x20u,
       (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
       v1,
@@ -92,12 +92,12 @@ __int64 __fastcall CDBurn_OnDeviceAdded(int a1)
               v8 = v20;
               CCDBurn::_SetCachedDriveInfo(v25, v20, v19, v6);
               CCDBurn::_SetCachedStagingInfo(v25, 1);
-              if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
               {
                 LODWORD(v18) = v7;
                 LODWORD(v17) = v8;
-                WPP_SF_SDD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x21u, v9, v25, v17, v18);
+                WPP_SF_SDD(WPP_GLOBAL_Control->Logger, 0x21u, v9, v25, v17, v18);
               }
               if ( v7 )
               {

@@ -48,12 +48,12 @@ __int64 __fastcall MULTIPANSURFLOCK::bTryLockShadowR(MULTIPANSURFLOCK *this, str
   __int64 v36; // rcx
   struct _PANDEV *v37; // rcx
   signed __int32 v38[8]; // [rsp+0h] [rbp-50h] BYREF
-  __int128 v39; // [rsp+30h] [rbp-20h] BYREF
-  int v40[4]; // [rsp+40h] [rbp-10h] BYREF
+  struct _RECTL v39; // [rsp+30h] [rbp-20h] BYREF
+  _DWORD v40[4]; // [rsp+40h] [rbp-10h] BYREF
   __int64 v41; // [rsp+90h] [rbp+40h]
   __int64 v42; // [rsp+A0h] [rbp+50h]
 
-  v39 = (__int128)*a2;
+  v39 = *a2;
   ERECTL::vOrder((ERECTL *)&v39);
   v4 = *((_QWORD *)this + 4);
   v5 = v4;
@@ -72,7 +72,7 @@ __int64 __fastcall MULTIPANSURFLOCK::bTryLockShadowR(MULTIPANSURFLOCK *this, str
   v40[1] = 0;
   v40[3] = v6;
   v40[2] = *(_DWORD *)(v8 + 32);
-  ERECTL::operator*=((int *)&v39, v40);
+  ERECTL::operator*=(&v39.left, (XLATEOBJ *)v40);
   if ( ERECTL::bEmpty((ERECTL *)&v39) )
   {
     return 1LL;
@@ -82,26 +82,26 @@ __int64 __fastcall MULTIPANSURFLOCK::bTryLockShadowR(MULTIPANSURFLOCK *this, str
   {
     v9 = *((_QWORD *)this + 5);
   }
-  v10 = (unsigned int)v39 / *(_DWORD *)(v9 + 768);
+  v10 = v39.left / *(_DWORD *)(v9 + 768);
   v11 = v4;
   v12 = v10;
   if ( !v4 )
   {
     v11 = *((_QWORD *)this + 5);
   }
-  v13 = DWORD2(v39) / *(_DWORD *)(v11 + 768);
+  v13 = v39.right / *(_DWORD *)(v11 + 768);
   v14 = v4;
   v15 = v13;
   if ( !v4 )
   {
     v14 = *((_QWORD *)this + 5);
   }
-  v16 = DWORD1(v39) / *(_DWORD *)(v14 + 772);
+  v16 = v39.top / *(_DWORD *)(v14 + 772);
   if ( !v4 )
   {
     v4 = *((_QWORD *)this + 5);
   }
-  v17 = HIDWORD(v39) / *(_DWORD *)(v4 + 772);
+  v17 = v39.bottom / *(_DWORD *)(v4 + 772);
   *((_BYTE *)this + 48) = 1;
   v18 = v17 + 1;
   memset_0((char *)this + 50, 0, 0x51uLL);

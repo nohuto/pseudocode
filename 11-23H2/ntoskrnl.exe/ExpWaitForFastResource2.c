@@ -36,7 +36,7 @@ NTSTATUS __fastcall ExpWaitForFastResource2(_DWORD *a1, __int64 a2, int a3)
       break;
     }
     ++v6;
-    if ( (DWORD1(PerfGlobalGroupMask) & 0x20000) != 0 )
+    if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
     {
       PerfLogExecutiveResourceWait(a3, (__int64)a1, v6);
     }

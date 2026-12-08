@@ -16,29 +16,39 @@ __int64 __fastcall DevicesUI::_ProjectPopulateUI(DevicesUI *this)
   __int64 v2; // r8
   __int64 v3; // r8
   int v4; // eax
-  __int64 v6[3]; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v7[3]; // [rsp+48h] [rbp-18h] BYREF
+  HSTRING_HEADER v6; // [rsp+30h] [rbp-30h] BYREF
+  HSTRING_HEADER v7; // [rsp+48h] [rbp-18h] BYREF
   unsigned __int16 v8; // [rsp+70h] [rbp+10h] BYREF
   unsigned __int16 *v9; // [rsp+78h] [rbp+18h] BYREF
 
   DirectUI::Element::SetLayoutPos(*((_QWORD *)this + 63), 4294967293LL);
-  memset(v7, 0, sizeof(v7));
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x2562u, v2, (const unsigned __int16 **)&v9, &v8)
+  memset(&v7, 0, sizeof(v7));
+  if ( Windows::Internal::ResourceString::FindAndSize(
+         (HINSTANCE)&_ImageBase,
+         0x2562u,
+         v2,
+         (const unsigned __int16 **)&v9,
+         &v8)
     && (int)Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
-              (__int64)v7,
+              (__int64)&v7,
               (char *)v9,
               v8) >= 0 )
   {
-    DirectUI::Element::SetContentString(*((_QWORD *)this + 64), v7[0]);
+    DirectUI::Element::SetContentString(*((_QWORD *)this + 64), (__int64)v7.Reserved.Reserved1);
   }
-  memset(v6, 0, sizeof(v6));
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x2596u, v3, (const unsigned __int16 **)&v9, &v8)
+  memset(&v6, 0, sizeof(v6));
+  if ( Windows::Internal::ResourceString::FindAndSize(
+         (HINSTANCE)&_ImageBase,
+         0x2596u,
+         v3,
+         (const unsigned __int16 **)&v9,
+         &v8)
     && (int)Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
-              (__int64)v6,
+              (__int64)&v6,
               (char *)v9,
               v8) >= 0 )
   {
-    DirectUI::Element::SetContentString(*((_QWORD *)this + 65), v6[0]);
+    DirectUI::Element::SetContentString(*((_QWORD *)this + 65), (__int64)v6.Reserved.Reserved1);
   }
   v4 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 93) + 80LL))(
          *((_QWORD *)this + 93),
@@ -50,13 +60,13 @@ __int64 __fastcall DevicesUI::_ProjectPopulateUI(DevicesUI *this)
       DevicesUI::_AddSecondScreenTile(this);
     }
   }
-  else if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-         && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+         && WPP_GLOBAL_Control[2].Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xBu, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids, v4);
+    WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0xBu, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids, v4);
   }
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v6);
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v7);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v6);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v7);
   return 0LL;
 }

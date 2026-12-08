@@ -81,7 +81,7 @@ void __fastcall KiScanInterruptObjectList()
   _enable();
   if ( *(_DWORD *)(v0 - 96) )
   {
-    KiEntropyQueueDpc((__int64)KeGetCurrentPrcb());
+    KiEntropyQueueDpc(KeGetCurrentPrcb());
   }
   v13 = v1 + 8;
   v14 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;

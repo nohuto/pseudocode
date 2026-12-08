@@ -6,12 +6,12 @@
  *     memset_0
  */
 
-__int64 __fastcall RaidGetStorageAdapterCryptoProperty(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall RaidGetStorageAdapterCryptoProperty(__int64 a1, _IRP *a2, _QWORD *a3)
 {
   unsigned int v3; // ebx
   __int64 v4; // rsi
-  _DWORD *v6; // rdi
-  size_t v7; // rdx
+  _IRP *MasterIrp; // rdi
+  size_t Length; // rdx
   int v8; // eax
   unsigned int v9; // ebp
   unsigned int v10; // r9d
@@ -20,43 +20,43 @@ __int64 __fastcall RaidGetStorageAdapterCryptoProperty(__int64 a1, __int64 a2, _
 
   v3 = 0;
   v4 = *(_QWORD *)(a1 + 5544);
-  v6 = *(_DWORD **)(a2 + 24);
-  v7 = *(unsigned int *)(*(_QWORD *)(a2 + 184) + 8LL);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  Length = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length;
   if ( v4 )
   {
     v8 = *(unsigned __int16 *)(v4 + 10);
     *a3 = 0LL;
     v9 = 24 * v8 + 16;
-    if ( (unsigned int)v7 >= v9 )
+    if ( (unsigned int)Length >= v9 )
     {
-      memset_0(v6, 0, v7);
-      *v6 = 1;
+      memset_0(MasterIrp, 0, Length);
+      *(_DWORD *)&MasterIrp->Type = 1;
       v10 = 0;
-      v6[1] = v9;
+      *(_DWORD *)(&MasterIrp->Size + 1) = v9;
       *a3 = v9;
-      v6[2] = *(unsigned __int16 *)(v4 + 8);
-      for ( v6[3] = *(unsigned __int16 *)(v4 + 10);
+      LODWORD(MasterIrp->MdlAddress) = *(unsigned __int16 *)(v4 + 8);
+      for ( HIDWORD(MasterIrp->MdlAddress) = *(unsigned __int16 *)(v4 + 10);
             v10 < *(unsigned __int16 *)(v4 + 10);
-            v6[2 * v12 + 9] = *(unsigned __int16 *)(v4 + 20 * v11 + 22) )
+            *((_DWORD *)&MasterIrp->ThreadListEntry.Flink + 2 * v12 + 1) = *(unsigned __int16 *)(v4 + 20 * v11 + 22) )
       {
         v11 = v10++;
         v12 = 3 * v11;
-        v6[2 * v12 + 4] = 1;
-        v6[2 * v12 + 5] = 24;
-        v6[2 * v12 + 6] = *(unsigned __int16 *)(v4 + 20 * v11 + 20);
-        v6[2 * v12 + 7] = *(_DWORD *)(v4 + 20 * v11 + 24);
-        v6[2 * v12 + 8] = *(_DWORD *)(v4 + 20 * v11 + 28);
+        *(&MasterIrp->Flags + 2 * v12) = 1;
+        *(&MasterIrp->Flags + 2 * v12 + 1) = 24;
+        *(&MasterIrp->AssociatedIrp.IrpCount + 2 * v12) = *(unsigned __int16 *)(v4 + 20 * v11 + 20);
+        *((_DWORD *)&MasterIrp->AssociatedIrp.SystemBuffer + 2 * v12 + 1) = *(_DWORD *)(v4 + 20 * v11 + 24);
+        *((_DWORD *)&MasterIrp->ThreadListEntry.Flink + 2 * v12) = *(_DWORD *)(v4 + 20 * v11 + 28);
       }
     }
-    else if ( (unsigned int)v7 < 8 )
+    else if ( (unsigned int)Length < 8 )
     {
       return (unsigned int)-1073741789;
     }
     else
     {
       *a3 = 8LL;
-      *v6 = 1;
-      v6[1] = v9;
+      *(_DWORD *)&MasterIrp->Type = 1;
+      *(_DWORD *)(&MasterIrp->Size + 1) = v9;
     }
   }
   else

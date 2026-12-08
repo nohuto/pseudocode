@@ -473,7 +473,7 @@ LABEL_77:
                 64LL,
                 0LL,
                 0,
-                (__int64)CmKeyObjectType,
+                (POBJECT_TYPE)CmKeyObjectType,
                 0,
                 (__int64)v68,
                 &Object);

@@ -30,11 +30,11 @@
  *     ?RtlpOrAffinityExNoResult@@YAKPEAU_KAFFINITY_EX@@0@Z
  */
 
-__int64 __fastcall RtlOrAffinityEx(struct _KAFFINITY_EX *a1, struct _KAFFINITY_EX *a2, __int64 a3)
+__int64 __fastcall RtlOrAffinityEx(struct _KAFFINITY_EX *a1, struct _KAFFINITY_EX *a2, struct _KAFFINITY_EX *a3)
 {
   unsigned __int16 Count; // ax
   struct _KAFFINITY_EX *v6; // rbp
-  unsigned __int16 v7; // r11
+  unsigned __int16 Size; // r11
   unsigned __int16 v8; // cx
   unsigned __int16 v9; // r8
   unsigned int v10; // r10d
@@ -50,7 +50,7 @@ __int64 __fastcall RtlOrAffinityEx(struct _KAFFINITY_EX *a1, struct _KAFFINITY_E
   }
   Count = a1->Count;
   v6 = a2;
-  v7 = *(_WORD *)(a3 + 2);
+  Size = a3->Size;
   v8 = Count;
   v9 = a2->Count;
   if ( Count >= a2->Count )
@@ -60,44 +60,44 @@ __int64 __fastcall RtlOrAffinityEx(struct _KAFFINITY_EX *a1, struct _KAFFINITY_E
     v9 = Count;
   }
   v10 = 0;
-  *(_WORD *)a3 = v9;
-  if ( v9 > v7 )
+  a3->Count = v9;
+  if ( v9 > Size )
   {
-    *(_WORD *)a3 = v7;
+    a3->Count = Size;
   }
-  v11 = v7;
-  if ( v8 <= v7 )
+  v11 = Size;
+  if ( v8 <= Size )
   {
     v11 = v8;
   }
-  if ( v9 <= v7 )
+  if ( v9 <= Size )
   {
-    v7 = v9;
+    Size = v9;
   }
   for ( i = 0; i < v11; ++i )
   {
     v13 = (a2->Bitmap[i] | a1->Bitmap[i]) == 0;
-    *(_QWORD *)(a3 + 8LL * i + 8) = a2->Bitmap[i] | a1->Bitmap[i];
+    a3->Bitmap[i] = a2->Bitmap[i] | a1->Bitmap[i];
     if ( !v13 )
     {
       v10 = 1;
     }
   }
-  while ( i < v7 )
+  while ( i < Size )
   {
     v16 = v6->Bitmap[i];
-    *(_QWORD *)(a3 + 8LL * i + 8) = v16;
+    a3->Bitmap[i] = v16;
     if ( v16 )
     {
       v10 = 1;
     }
     ++i;
   }
-  *(_DWORD *)(a3 + 4) = 0;
-  while ( i < *(_WORD *)(a3 + 2) )
+  a3->Reserved = 0;
+  while ( i < a3->Size )
   {
     v14 = i++;
-    *(_QWORD *)(a3 + 8 * v14 + 8) = 0LL;
+    a3->Bitmap[v14] = 0LL;
   }
   return v10;
 }

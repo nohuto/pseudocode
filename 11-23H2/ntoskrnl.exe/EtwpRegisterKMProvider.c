@@ -40,7 +40,7 @@ __int64 __fastcall EtwpRegisterKMProvider(
   ULONG_PTR v15; // rdi
   int v16; // edx
   ULONG_PTR v17; // rbx
-  __int128 *v18; // rdi
+  __int64 v18; // rdi
   __int64 v19; // rcx
   __int64 v20; // rcx
   __int64 v21; // r8
@@ -69,14 +69,14 @@ __int64 __fastcall EtwpRegisterKMProvider(
   v40 = a5;
   BugCheckParameter2 = 0LL;
   *a7 = 0LL;
-  v11 = *(_QWORD *)a2 - SecurityProviderGuid;
-  v10 = *(_QWORD *)a2 == (_QWORD)SecurityProviderGuid;
+  v11 = *(_QWORD *)a2 - *(_QWORD *)&SecurityProviderGuid.Data1;
+  v10 = *(_QWORD *)a2 == *(_QWORD *)&SecurityProviderGuid.Data1;
   v36 = 0LL;
   v38 = 0LL;
   v39 = 0LL;
   if ( v10 )
   {
-    v11 = *(_QWORD *)(a2 + 8) - *((_QWORD *)&SecurityProviderGuid + 1);
+    v11 = *(_QWORD *)(a2 + 8) - *(_QWORD *)SecurityProviderGuid.Data4;
   }
   if ( !v11 )
   {
@@ -113,23 +113,23 @@ __int64 __fastcall EtwpRegisterKMProvider(
     v12 = BugCheckParameter2;
     if ( (BugCheckParameter2 & 0x80000000) == 0LL )
     {
-      v18 = v36;
+      v18 = (__int64)v36;
       *((_QWORD *)v36 + 6) = a6;
-      *a7 = v18;
+      *a7 = (__int128 *)v18;
       if ( *(_DWORD *)(v17 + 96) )
       {
-        EtwpUpdateEnableMask(v17, (*((_BYTE *)v18 + 98) & 8) != 0, 0, 0, (_BYTE *)v18 + 100);
+        EtwpUpdateEnableMask(v17, (*(_BYTE *)(v18 + 98) & 8) != 0, 0, 0, (_BYTE *)(v18 + 100));
       }
       v19 = *(_QWORD *)(v13 + 400);
       if ( v19 && *(_DWORD *)(v19 + 96) )
       {
-        EtwpUpdateEnableMask(v19, (*((_BYTE *)v18 + 98) & 8) != 0, 1, 0, (_BYTE *)v18 + 102);
+        EtwpUpdateEnableMask(v19, (*(_BYTE *)(v18 + 98) & 8) != 0, 1, 0, (_BYTE *)(v18 + 102));
       }
-      EtwpComputeRegEntryEnableInfo((__int64)v18, (__int64)&v38);
-      EtwpTrackProviderRegistration((__int64)v18);
+      EtwpComputeRegEntryEnableInfo(v18, (__int64)&v38);
+      EtwpTrackProviderRegistration(v18);
       if ( a4 )
       {
-        if ( (*((_BYTE *)v18 + 98) & 8) != 0 )
+        if ( (*(_BYTE *)(v18 + 98) & 8) != 0 )
         {
           if ( (*(_BYTE *)(v17 + 91) & 1) != 0 )
           {
@@ -151,7 +151,7 @@ __int64 __fastcall EtwpRegisterKMProvider(
           Pool2 = 0LL;
           v36 = 0LL;
           v43 = 0LL;
-          SchematizedFilterSize = EtwpGetSchematizedFilterSize(v17, *((_BYTE *)v18 + 100));
+          SchematizedFilterSize = EtwpGetSchematizedFilterSize(v17, *(_BYTE *)(v18 + 100));
           v32 = SchematizedFilterSize;
           if ( SchematizedFilterSize )
           {
@@ -160,7 +160,7 @@ __int64 __fastcall EtwpRegisterKMProvider(
             {
               *(_QWORD *)&v43 = Pool2;
               *((_QWORD *)&v43 + 1) = v32 | 0x8000000000000000uLL;
-              v34 = *((_BYTE *)v18 + 100);
+              v34 = *(_BYTE *)(v18 + 100);
               v36 = &v43;
               EtwpCopySchematizedFilters(Pool2, v17, v34);
             }

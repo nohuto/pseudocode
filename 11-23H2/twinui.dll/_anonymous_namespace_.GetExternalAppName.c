@@ -8,17 +8,17 @@
  *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
  */
 
-__int64 __fastcall anonymous_namespace_::GetExternalAppName(__int64 a1)
+__int64 __fastcall anonymous_namespace_::GetExternalAppName(_EVENT_DATA_DESCRIPTOR *a1)
 {
   int v1; // eax
   unsigned int v2; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( *(_QWORD *)a1 )
+  if ( a1->Ptr )
   {
-    **(_WORD **)a1 = 0;
+    *(_WORD *)a1->Ptr = 0;
   }
-  *(_QWORD *)(a1 + 8) = 0LL;
+  *(_QWORD *)&a1->Size = 0LL;
   v1 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
          (BYTE **)a1,
          HKEY_LOCAL_MACHINE,

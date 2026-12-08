@@ -11,7 +11,7 @@
 
 __int64 __fastcall CPublishedItemsFolder::QueryObject(
         CPublishedItemsFolder *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         const struct _GUID *a3,
         void **a4)
 {

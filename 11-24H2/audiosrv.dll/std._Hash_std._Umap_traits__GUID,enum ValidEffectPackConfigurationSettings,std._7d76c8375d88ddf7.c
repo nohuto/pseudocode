@@ -21,7 +21,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfig
 {
   unsigned __int64 v5; // rdi
   unsigned __int64 size_of; // rax
-  _QWORD *v7; // rbp
+  CLSID *v7; // rbp
   __int64 v8; // rcx
   unsigned __int64 v9; // rdx
   float v10; // xmm0_4
@@ -31,18 +31,18 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfig
   __int64 v14; // rcx
   __int64 v15; // rcx
   __int64 *v17; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD *v18; // [rsp+28h] [rbp-20h]
-  __int128 v19; // [rsp+30h] [rbp-18h] BYREF
+  CLSID *v18; // [rsp+28h] [rbp-20h]
+  PROPVARIANT v19; // [rsp+30h] [rbp-18h] BYREF
 
   v5 = *a3 ^ a3[1] ^ a3[2] ^ (unsigned __int64)a3[3];
   std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfigurationSettings,std::_Uhash_compare<_GUID,std::hash<_GUID>,std::equal_to<_GUID>>,std::allocator<std::pair<_GUID const,enum ValidEffectPackConfigurationSettings>>,0>>::_Find_last<_GUID>(
     a1,
     &v19,
-    a3,
+    (CLSID *)a3,
     v5);
-  if ( *((_QWORD *)&v19 + 1) )
+  if ( v19.hVal.QuadPart )
   {
-    *(_QWORD *)a2 = *((_QWORD *)&v19 + 1);
+    *(_QWORD *)a2 = v19.hVal.QuadPart;
     *(_BYTE *)(a2 + 8) = 0;
   }
   else
@@ -53,11 +53,11 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfig
     }
     v17 = &qword_1801D5E88;
     size_of = std::_Get_size_of_n<40>(1uLL);
-    v7 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
+    v7 = (CLSID *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
     v18 = v7;
     std::_Default_allocator_traits<std::allocator<CProcessingModeParameters::AudioEffectState>>::construct<CProcessingModeParameters::AudioEffectState,CProcessingModeParameters::AudioEffectState const &>(
       v8,
-      (__int64)(v7 + 2),
+      (__int64)&v7[1],
       (__int64)a3);
     v9 = qword_1801D5E90 + 1;
     if ( qword_1801D5E90 + 1 < 0 )
@@ -87,17 +87,17 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfig
       std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfigurationSettings,std::_Uhash_compare<_GUID,std::hash<_GUID>,std::equal_to<_GUID>>,std::allocator<std::pair<_GUID const,enum ValidEffectPackConfigurationSettings>>,0>>::_Forced_rehash(
         v14,
         v13);
-      v19 = *(_OWORD *)std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfigurationSettings,std::_Uhash_compare<_GUID,std::hash<_GUID>,std::equal_to<_GUID>>,std::allocator<std::pair<_GUID const,enum ValidEffectPackConfigurationSettings>>,0>>::_Find_last<_GUID>(
-                         v15,
-                         &v19,
-                         v7 + 2,
-                         v5);
+      *(_OWORD *)&v19.vt = *(_OWORD *)std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfigurationSettings,std::_Uhash_compare<_GUID,std::hash<_GUID>,std::equal_to<_GUID>>,std::allocator<std::pair<_GUID const,enum ValidEffectPackConfigurationSettings>>,0>>::_Find_last<_GUID>(
+                                        v15,
+                                        &v19,
+                                        v7 + 1,
+                                        v5);
     }
     v18 = 0LL;
     *(_QWORD *)a2 = std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfigurationSettings,std::_Uhash_compare<_GUID,std::hash<_GUID>,std::equal_to<_GUID>>,std::allocator<std::pair<_GUID const,enum ValidEffectPackConfigurationSettings>>,0>>::_Insert_new_node_before(
                       v11,
                       v5,
-                      v19,
+                      *(__int64 *)&v19.vt,
                       v7);
     *(_BYTE *)(a2 + 8) = 1;
     std::_Alloc_construct_ptr<std::allocator<std::_List_node<std::pair<_GUID const,enum ValidEffectPackConfigurationSettings>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_List_node<std::pair<_GUID const,enum ValidEffectPackConfigurationSettings>,void *>>>((__int64)&v17);

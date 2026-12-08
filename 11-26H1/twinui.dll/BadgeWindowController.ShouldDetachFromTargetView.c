@@ -18,7 +18,7 @@
 char __fastcall BadgeWindowController::ShouldDetachFromTargetView(BadgeWindowController *this)
 {
   char v2; // si
-  _QWORD *v3; // r15
+  _QWORD *Ptr; // r15
   __int64 v4; // rdi
   int (__fastcall *v5)(__int64, struct IApplicationView **); // rbx
   struct IApplicationView *v6; // rdi
@@ -26,7 +26,7 @@ char __fastcall BadgeWindowController::ShouldDetachFromTargetView(BadgeWindowCon
   char v8; // bl
   __int64 v9; // rdi
   int (__fastcall *v10)(__int64, __int64 *); // rbx
-  _QWORD v12[2]; // [rsp+20h] [rbp-30h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+20h] [rbp-30h] BYREF
   __int64 v13; // [rsp+30h] [rbp-20h] BYREF
   __int64 v14; // [rsp+38h] [rbp-18h]
   __int64 v15; // [rsp+40h] [rbp-10h]
@@ -42,11 +42,11 @@ char __fastcall BadgeWindowController::ShouldDetachFromTargetView(BadgeWindowCon
   v16 = 0;
   wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)this + 400,
-    v12);
+    &v12);
   if ( !*((_BYTE *)this + 40) )
   {
-    v3 = (_QWORD *)v12[0];
-    if ( *(_QWORD *)v12[0] )
+    Ptr = (_QWORD *)v12.Ptr;
+    if ( *(_QWORD *)v12.Ptr )
     {
       if ( !(*(unsigned __int8 (__fastcall **)(_QWORD))(**((_QWORD **)this + 3) + 128LL))(*((_QWORD *)this + 3)) )
       {
@@ -75,14 +75,14 @@ char __fastcall BadgeWindowController::ShouldDetachFromTargetView(BadgeWindowCon
               goto LABEL_15;
             }
           }
-          v9 = *v3;
-          v10 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)*v3 + 376LL);
+          v9 = *Ptr;
+          v10 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)*Ptr + 376LL);
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);
           v14 = -1LL;
           v15 = -1LL;
           if ( v10(v9, &v13) < 0
             || !v13
-            || (*(int (__fastcall **)(_QWORD, int *))(*(_QWORD *)*v3 + 384LL))(*v3, &v16) < 0
+            || (*(int (__fastcall **)(_QWORD, int *))(*(_QWORD *)*Ptr + 384LL))(*Ptr, &v16) < 0
             || !v16 )
           {
 LABEL_15:
@@ -92,7 +92,7 @@ LABEL_15:
       }
     }
   }
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v12);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v12);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v17);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);
   return v2;

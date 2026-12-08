@@ -828,7 +828,7 @@ LABEL_66:
               break;
             }
             CachedView = UwpWindowEventDispatcher::GetCachedView((__int64)v159, &v152, v65);
-            wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)v157, CachedView);
+            wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)v157, CachedView);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v152);
             v4 = v157[0];
             if ( !v157[0] )
@@ -888,7 +888,7 @@ LABEL_92:
                   (*(void (__fastcall **)(std::_Ref_count_base *, HSTRING))(*(_QWORD *)v4 + 240LL))(v4, v162);
                   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
                     v149,
-                    *((_QWORD *)v69 + 38));
+                    *((struct IInspectable **)v69 + 38));
                   v74 = *(_QWORD *)v149;
                   v75 = *(void (__fastcall **)(__int64, _QWORD, _QWORD))(**(_QWORD **)v149 + 64LL);
                   v76 = (*(__int64 (__fastcall **)(std::_Ref_count_base *))(*(_QWORD *)v4 + 456LL))(v4);
@@ -1085,7 +1085,7 @@ LABEL_96:
                 else
                 {
                   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-                    *((__int64 **)v171 + 47),
+                    *((HSTRING_HEADER **)v171 + 47),
                     (__int64 *)&v153);
                   *((_QWORD *)v88 + 47) += 8LL;
                 }

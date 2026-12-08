@@ -28,7 +28,7 @@ __int64 __fastcall MiRemoveUnusedSegment(__int64 a1)
     v3 = *((_QWORD *)qword_140E2EF88 + (*(_DWORD *)(a1 + 60) & 0x3FF));
     ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v3 + 2112));
     result = MiUnlinkUnusedControlArea(a1);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       *(_DWORD *)(v3 + 2112) = 0;

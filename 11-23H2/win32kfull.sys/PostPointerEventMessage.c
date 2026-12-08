@@ -18,7 +18,7 @@ __int64 __fastcall PostPointerEventMessage(__int64 a1, __int64 a2, unsigned __in
   __int64 result; // rax
   _DWORD *v9; // rdx
   __int64 v10; // r8
-  _QWORD *v11; // rdi
+  __int64 v11; // rdi
   _QWORD *v12; // rbx
   struct tagWND *v13; // rcx
   __int64 v14; // rsi
@@ -33,14 +33,14 @@ __int64 __fastcall PostPointerEventMessage(__int64 a1, __int64 a2, unsigned __in
   v5 = a3;
   v6 = a2;
   result = SGDGetUserSessionState(a1, a2, a3);
-  v11 = (_QWORD *)(result + 16360);
+  v11 = result + 16360;
   v12 = *(_QWORD **)(result + 16360);
   if ( !a4 )
   {
     result = PHIDTtoPT(a1);
     v5 = (int)result;
   }
-  while ( v12 != v11 )
+  while ( v12 != (_QWORD *)v11 )
   {
     v13 = (struct tagWND *)*(v12 - 2);
     v14 = *((_QWORD *)v13 + 2);

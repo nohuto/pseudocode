@@ -78,7 +78,7 @@ __int64 __fastcall MiDeleteVaTail(__int64 a1)
     }
     else
     {
-      MiUnlockWorkingSetExclusive(*(_QWORD *)(v3 + 32), *(_BYTE *)(v3 + 101));
+      MiUnlockWorkingSetExclusive(*(_MMSUPPORT_FULL **)(v3 + 32), *(_BYTE *)(v3 + 101));
     }
     *(_BYTE *)(v3 + 101) = 17;
   }

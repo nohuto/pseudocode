@@ -14,5 +14,5 @@ __int64 PopClearSystemShutdownMarker()
   BYTE8(PopBsdPowerTransition) &= ~8u;
   LOBYTE(PopBsdPowerTransitionExtension) = -1;
   PopBsdHandleRequest(11);
-  return PopReleaseRwLock(&PopBsdUpdateLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
 }

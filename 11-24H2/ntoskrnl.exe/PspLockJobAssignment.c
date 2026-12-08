@@ -9,14 +9,14 @@
  *     KeAbPreAcquire
  */
 
-char *__fastcall PspLockJobAssignment(__int64 a1)
+char *__fastcall PspLockJobAssignment(struct _KTHREAD *a1)
 {
   char *result; // rax
   char *v2; // rbx
 
   if ( a1 )
   {
-    --*(_WORD *)(a1 + 486);
+    --a1->SpecialApcDisable;
   }
   result = (char *)KeAbPreAcquire((__int64)&PspJobAssignmentLock, 0LL);
   v2 = result;

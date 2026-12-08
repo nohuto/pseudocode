@@ -22,7 +22,7 @@ unsigned __int64 __fastcall NtfsRemoveClustersFromTPMap(
   unsigned __int64 v13; // r8
   unsigned __int64 v14; // r9
   unsigned __int64 v15; // rdx
-  unsigned int v16; // esi
+  __int64 v16; // rsi
   unsigned __int64 v17; // rcx
   int v18; // r13d
   unsigned __int64 v19; // r8
@@ -33,7 +33,7 @@ unsigned __int64 __fastcall NtfsRemoveClustersFromTPMap(
   int v24; // r10d
   unsigned int v25; // edi
   unsigned int v26; // eax
-  signed __int64 v28; // [rsp+88h] [rbp+30h]
+  signed __int64 *v28; // [rsp+88h] [rbp+30h]
 
   if ( a4 && a5 )
   {
@@ -53,11 +53,11 @@ unsigned __int64 __fastcall NtfsRemoveClustersFromTPMap(
     v13 = *(_QWORD *)(a1 + 8184);
     v14 = result << v12;
     v15 = a2 << v12;
-    v28 = result;
+    v28 = (signed __int64 *)result;
     if ( v15 > v13 )
     {
       result = (v15 - 1 + *(_QWORD *)(a1 + 8152) - v13) / *(_QWORD *)(a1 + 8152);
-      v16 = (v13 != 0) + (_DWORD)result;
+      LODWORD(v16) = (v13 != 0) + (_DWORD)result;
     }
     else
     {
@@ -68,7 +68,7 @@ unsigned __int64 __fastcall NtfsRemoveClustersFromTPMap(
       result = (v14 - v13) / *(_QWORD *)(a1 + 8152);
       v17 = v13 != 0;
       v18 = v17 + result;
-      if ( (int)v17 + (int)result > v16 )
+      if ( (int)v17 + (int)result > (unsigned int)v16 )
       {
         if ( (Microsoft_Windows_NtfsLog_d96b2cd0aac43352b4764fab0b846be5EnableBits & 0x40) != 0 )
         {
@@ -76,11 +76,11 @@ unsigned __int64 __fastcall NtfsRemoveClustersFromTPMap(
         }
         if ( a4 && a5 )
         {
-          if ( v16 )
+          if ( (_DWORD)v16 )
           {
             v17 = *(unsigned int *)(a1 + 356);
             v19 = *(_QWORD *)(a1 + 8184) / v17
-                + *(unsigned int *)(a1 + 8160) * (unsigned __int64)(v16 - (*(_QWORD *)(a1 + 8184) != 0LL));
+                + *(unsigned int *)(a1 + 8160) * (unsigned __int64)((unsigned int)v16 - (*(_QWORD *)(a1 + 8184) != 0LL));
           }
           else
           {
@@ -117,7 +117,7 @@ unsigned __int64 __fastcall NtfsRemoveClustersFromTPMap(
           {
             v21 = 0LL;
           }
-          if ( v21 < v28 )
+          if ( v21 < (__int64)v28 )
           {
             v22 = a2 - v21 + a3;
             *a6 = v21;
@@ -137,10 +137,10 @@ unsigned __int64 __fastcall NtfsRemoveClustersFromTPMap(
           }
         }
         v23 = 704LL * (HIDWORD(KeGetPcr()[1].LockArray) % NtfsNumberProcessors);
-        *(_QWORD *)(v23 + *(_QWORD *)(a1 + 808) + 640) += v18 - v16;
+        *(_QWORD *)(v23 + *(_QWORD *)(a1 + 808) + 640) += (unsigned int)(v18 - v16);
         v24 = *(_DWORD *)(a1 + 8160);
         v25 = (v18 - v16) * v24;
-        if ( !v16 )
+        if ( !(_DWORD)v16 )
         {
           v25 += *(_QWORD *)(a1 + 8184) / (unsigned __int64)*(unsigned int *)(a1 + 356) - v24;
         }

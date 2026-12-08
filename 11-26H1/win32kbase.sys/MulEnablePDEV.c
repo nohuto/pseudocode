@@ -104,7 +104,7 @@ struct HDEV__ *__fastcall MulEnablePDEV(
   void *v84; // [rsp+70h] [rbp-81h]
   char *v85; // [rsp+78h] [rbp-79h]
   HDEV v86; // [rsp+80h] [rbp-71h]
-  char *v87; // [rsp+88h] [rbp-69h]
+  struct HDEV__ *v87; // [rsp+88h] [rbp-69h]
   __int64 *v88; // [rsp+98h] [rbp-59h] BYREF
 
   v9 = -1;
@@ -123,8 +123,8 @@ struct HDEV__ *__fastcall MulEnablePDEV(
     return 0LL;
   }
   v13 = (char **)&v88;
-  v87 = (char *)EngAllocMem(1u, 80 * *(_DWORD *)&a1->dmDeviceName[10] + 112, 0x76645647u);
-  v14 = (struct HDEV__ *)v87;
+  v87 = (struct HDEV__ *)EngAllocMem(1u, 80 * *(_DWORD *)&a1->dmDeviceName[10] + 112, 0x76645647u);
+  v14 = v87;
   if ( !v87 )
   {
     return 0LL;
@@ -136,8 +136,8 @@ LABEL_59:
     EngFreeMem(v14);
     return 0LL;
   }
-  v15 = v87 + 112;
-  *((_DWORD *)v87 + 4) = *(_DWORD *)&a1->dmDeviceName[10];
+  v15 = (char *)(v87 + 28);
+  *(_DWORD *)(v87 + 4) = *(_DWORD *)(struct HDEV__ *)&a1->dmDeviceName[10];
   *((_DWORD *)v14 + 18) = 0x7FFFFFFF;
   v16 = 0;
   *((_DWORD *)v14 + 19) = 0x7FFFFFFF;
@@ -463,7 +463,7 @@ LABEL_59:
       ++v61;
     }
     while ( v61 < v59 );
-    v14 = (struct HDEV__ *)v87;
+    v14 = v87;
   }
   v72 = pv;
   for ( i = 0; i < v59; ++i )

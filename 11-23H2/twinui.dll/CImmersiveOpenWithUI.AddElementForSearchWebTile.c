@@ -36,7 +36,7 @@ __int64 __fastcall CImmersiveOpenWithUI::AddElementForSearchWebTile(CImmersiveOp
   v19 = 0LL;
   pv = 0LL;
   v4 = TResourceStringAllocCopyEx<unsigned short *>(
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          0xC3Cu,
          a3,
          (__int64 (__fastcall *)(_QWORD, size_t, char **))&ResourceStringAllocCopyExCoAlloc,

@@ -25,7 +25,7 @@ PIMAGE_NT_HEADERS __fastcall LdrpGetImportDescriptorForSnap(__int64 a1)
   {
     v4 = 0LL;
   }
-  if ( v1 == LdrpImageEntry && (((unsigned __int64)qword_18019C3B8 >> 44) & 3) == 1 )
+  if ( v1 == LdrpImageEntry && ((unk_18019C3B8 >> 44) & 3) == 1 )
   {
     RtlImageNtHeaderEx(3u, *(PVOID *)(v1 + 48), 0LL, &OutHeaders);
     if ( (LdrpCheckPagesForTampering((__int64)&OutHeaders->OptionalHeader.DataDirectory[1], 8LL)

@@ -14,8 +14,8 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,enum SystemSettings
         __int64 a3)
 {
   __int64 v6; // rsi
-  _QWORD *v7; // r13
-  _QWORD *v8; // r12
+  __int64 *v7; // r13
+  __int64 *v8; // r12
   const unsigned __int8 *v9; // rax
   __int64 v10; // rdx
   __int64 v11; // rcx
@@ -31,9 +31,9 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,enum SystemSettings
   __int64 v21; // r14
   __int64 v22; // r13
   bool v23; // bl
-  _QWORD *v24; // rax
+  __int64 *v24; // rax
   _QWORD *v26; // [rsp+20h] [rbp-20h] BYREF
-  _QWORD *v27; // [rsp+28h] [rbp-18h]
+  __int64 *v27; // [rsp+28h] [rbp-18h]
   __int64 v28; // [rsp+30h] [rbp-10h]
   __int64 v30; // [rsp+88h] [rbp+48h]
   __int64 v31; // [rsp+90h] [rbp+50h]
@@ -41,8 +41,8 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,enum SystemSettings
   if ( a2 != a3 )
   {
     v6 = a1[3];
-    v7 = *(_QWORD **)(a2 + 8);
-    v8 = (_QWORD *)a1[1];
+    v7 = *(__int64 **)(a2 + 8);
+    v8 = (__int64 *)a1[1];
     v26 = a1 + 1;
     v27 = v7;
     v28 = a2;

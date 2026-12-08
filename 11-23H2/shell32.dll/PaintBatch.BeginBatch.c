@@ -21,7 +21,7 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall PaintBatch::BeginBatch(PaintBatch *this, int a2, const struct tagRECT *a3)
 {
-  _QWORD *v6; // rbx
+  tagRECT *v6; // rbx
   __int64 v7; // rcx
   _QWORD *v8; // rax
   __int64 *v9; // rax
@@ -36,7 +36,7 @@ void __fastcall PaintBatch::BeginBatch(PaintBatch *this, int a2, const struct ta
   std::_Ref_count_base *v18; // [rsp+98h] [rbp+1Fh]
 
   v14[0] = a2;
-  v6 = (_QWORD *)((char *)this + 48);
+  v6 = (tagRECT *)((char *)this + 48);
   v7 = *((_QWORD *)this + 6);
   if ( v7 && tip::details::test_common_data<1>::has_ever_started(v7 + 8) )
   {

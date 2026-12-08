@@ -72,7 +72,7 @@ __int64 __fastcall PropertySetFeatureValue(PIRP Irp, __int64 a2, _LIST_ENTRY *a3
     }
     return (unsigned int)v8;
   }
-  if ( DeviceRequestPowerUp((__int64)v7->Context) < 0 )
+  if ( DeviceRequestPowerUp((PKSDEVICE)v7->Context) < 0 )
   {
     return 3221225635LL;
   }

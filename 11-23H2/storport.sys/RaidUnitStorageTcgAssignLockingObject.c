@@ -36,7 +36,7 @@ __int64 __fastcall RaidUnitStorageTcgAssignLockingObject(__int64 a1, PIRP Irp)
   int v24; // [rsp+B0h] [rbp-88h]
   int v25; // [rsp+B8h] [rbp-80h]
   int MdlAddress; // [rsp+C0h] [rbp-78h]
-  __int128 v27; // [rsp+C8h] [rbp-70h] BYREF
+  UNICODE_STRING v27; // [rsp+C8h] [rbp-70h] BYREF
   _OWORD pszDest[2]; // [rsp+D8h] [rbp-60h] BYREF
 
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
@@ -154,7 +154,7 @@ LABEL_30:
   if ( v5 )
   {
     v24 = *(_DWORD *)(a1 + 96);
-    RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), (__int64)&v27);
+    RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), &v27);
     v18 = *(_QWORD *)(a1 + 24);
     if ( (byte_1C0093A07 & 4) != 0 )
     {
@@ -176,7 +176,7 @@ LABEL_30:
         SBYTE2(v24),
         a1 + 2024,
         v20,
-        *((const wchar_t **)&v27 + 1),
+        v27.Buffer,
         (const char *)(a1 + 160),
         (const char *)(a1 + 169),
         (const char *)(a1 + 186),

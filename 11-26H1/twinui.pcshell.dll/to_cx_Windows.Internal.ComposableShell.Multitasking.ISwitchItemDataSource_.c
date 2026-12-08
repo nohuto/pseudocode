@@ -19,18 +19,18 @@ __int64 __fastcall to_cx<Windows::Internal::ComposableShell::Multitasking::ISwit
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *))
 {
   __int64 (__fastcall ***v1)(_QWORD, void *, __int64 *); // rcx
-  __int64 v2; // rdi
+  struct IUnknown *v2; // rdi
   int v3; // eax
   __int64 v4; // rbx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+38h] [rbp+10h]
+  struct IUnknown *v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *v7; // [rsp+38h] [rbp+10h]
 
   v1 = *a1;
   v2 = 0LL;
   v6 = 0LL;
   if ( v1 )
   {
-    v3 = (**v1)(v1, &_uuidof__AUISwitchItemDataSource_Multitasking_ComposableShell_Internal_Windows__, &v6);
+    v3 = (**v1)(v1, &_uuidof__AUISwitchItemDataSource_Multitasking_ComposableShell_Internal_Windows__, (__int64 *)&v6);
     __abi_ThrowIfFailed(v3);
     v2 = v6;
   }

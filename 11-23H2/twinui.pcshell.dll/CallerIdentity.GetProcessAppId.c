@@ -166,7 +166,7 @@ LABEL_16:
               v20,
               v19,
               0LL,
-              (unsigned int)v29,
+              (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(unsigned int)v29,
               (__int64)ReturnLength,
               (void **)&TokenInformationLength);
       LastError = v21;

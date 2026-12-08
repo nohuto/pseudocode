@@ -14,13 +14,13 @@ __int64 __fastcall GetBridgeSourceEndpoint(__int64 a1, struct IBridgeSourceEndpo
   _QWORD *v4; // r14
   __int64 v5; // r15
   unsigned int v6; // esi
-  int (__fastcall ***v7)(_QWORD, GUID *, struct IBridgeSourceEndpointControl **); // rbx
+  int (__fastcall ***v7)(_QWORD, GUID *, struct IUnknown *); // rbx
   __int64 v8; // rcx
   int v9; // eax
-  int (__fastcall *v10)(_QWORD, GUID *, struct IBridgeSourceEndpointControl **); // rdi
-  struct IBridgeSourceEndpointControl *v12; // rax
-  struct IBridgeSourceEndpointControl *v13; // [rsp+70h] [rbp+50h] BYREF
-  int (__fastcall ***v14)(_QWORD, GUID *, struct IBridgeSourceEndpointControl **); // [rsp+78h] [rbp+58h] BYREF
+  int (__fastcall *v10)(_QWORD, GUID *, struct IUnknown *); // rdi
+  struct IBridgeSourceEndpointControl *lpVtbl; // rax
+  struct IUnknown v13; // [rsp+70h] [rbp+50h] BYREF
+  int (__fastcall ***v14)(_QWORD, GUID *, struct IUnknown *); // [rsp+78h] [rbp+58h] BYREF
 
   EnterCriticalSection(&g_lockBridgeEndpointRegistry);
   v4 = (_QWORD *)g_bridgeEndpointRegistry;
@@ -51,19 +51,19 @@ __int64 __fastcall GetBridgeSourceEndpoint(__int64 a1, struct IBridgeSourceEndpo
         }
         if ( v9 >= 0 && v7 )
         {
-          v13 = 0LL;
+          v13.lpVtbl = 0LL;
           v10 = **v7;
-          Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v13);
+          Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v13);
           if ( v10(v7, &GUID_ed9309d0_76d3_430a_a5b4_6ee21020fca5, &v13) >= 0 )
           {
-            v12 = v13;
-            v13 = 0LL;
-            *a2 = v12;
-            Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v13);
+            lpVtbl = (struct IBridgeSourceEndpointControl *)v13.lpVtbl;
+            v13.lpVtbl = 0LL;
+            *a2 = lpVtbl;
+            Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v13);
             Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
             goto LABEL_14;
           }
-          Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v13);
+          Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v13);
         }
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
       }

@@ -27,7 +27,7 @@ __int64 __fastcall CompactOverlayPositioner::GetCompactOverlayWindowPositions(
         __int64 *a4)
 {
   __int64 v7; // rdi
-  __int64 (__fastcall *v8)(__int64, __int64, __int64, __int64 *); // rbx
+  __int64 (__fastcall *v8)(__int64, __int64, __int64, struct IObjectArray **); // rbx
   int v9; // eax
   unsigned int v10; // ebx
   struct IUnknown *v11; // rbx
@@ -35,7 +35,7 @@ __int64 __fastcall CompactOverlayPositioner::GetCompactOverlayWindowPositions(
   int v13; // eax
   __int64 v15; // rdx
   __int64 v16; // [rsp+30h] [rbp-69h] BYREF
-  __int64 v17; // [rsp+38h] [rbp-61h] BYREF
+  struct IObjectArray *v17; // [rsp+38h] [rbp-61h] BYREF
   int v18; // [rsp+40h] [rbp-59h] BYREF
   struct IUnknown *v19; // [rsp+48h] [rbp-51h] BYREF
   __int64 v20; // [rsp+50h] [rbp-49h] BYREF
@@ -55,8 +55,8 @@ __int64 __fastcall CompactOverlayPositioner::GetCompactOverlayWindowPositions(
   }
   v17 = 0LL;
   v7 = *(_QWORD *)(a1 + 128);
-  v8 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64 *))(*(_QWORD *)v7 + 64LL);
-  Microsoft::WRL::ComPtr<IObjectArray>::InternalRelease(&v17);
+  v8 = *(__int64 (__fastcall **)(__int64, __int64, __int64, struct IObjectArray **))(*(_QWORD *)v7 + 64LL);
+  Microsoft::WRL::ComPtr<IObjectArray>::InternalRelease((__int64 *)&v17);
   v9 = v8(v7, 6LL, a2, &v17);
   v10 = v9;
   if ( v9 < 0 )
@@ -68,11 +68,11 @@ __int64 __fastcall CompactOverlayPositioner::GetCompactOverlayWindowPositions(
       (const char *)(unsigned int)v9);
     goto LABEL_22;
   }
-  (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v17 + 24LL))(v17, &v18);
+  ((void (__fastcall *)(struct IObjectArray *, int *))v17->lpVtbl->GetCount)(v17, &v18);
   if ( !v18 )
   {
 LABEL_16:
-    Microsoft::WRL::ComPtr<IObjectArray>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<IObjectArray>::InternalRelease((__int64 *)&v17);
     return 0LL;
   }
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>(
@@ -150,6 +150,6 @@ LABEL_21:
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)v23);
   Microsoft::WRL::ComPtr<IObjectArray>::InternalRelease(&v20);
 LABEL_22:
-  Microsoft::WRL::ComPtr<IObjectArray>::InternalRelease(&v17);
+  Microsoft::WRL::ComPtr<IObjectArray>::InternalRelease((__int64 *)&v17);
   return v10;
 }

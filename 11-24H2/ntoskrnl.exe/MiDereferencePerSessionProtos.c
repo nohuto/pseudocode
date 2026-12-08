@@ -27,14 +27,10 @@ _QWORD *__fastcall MiDereferencePerSessionProtos(__int64 *a1, unsigned int a2)
   unsigned __int64 *v6; // rbx
   __int64 *v7; // rax
   __int64 *v8; // rdi
-  __int64 i; // rdi
+  __int64 *i; // rdi
   _QWORD *result; // rax
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  _QWORD *v16; // rbx
-  void *v17; // rcx
+  _QWORD *v12; // rbx
+  void *v13; // rcx
   PVOID P; // [rsp+40h] [rbp+8h] BYREF
 
   CurrentThread = KeGetCurrentThread();
@@ -52,9 +48,9 @@ _QWORD *__fastcall MiDereferencePerSessionProtos(__int64 *a1, unsigned int a2)
   {
     *((_BYTE *)v8 + 10) = 1;
   }
-  for ( i = (__int64)(a1 + 16); i; i = *(_QWORD *)(i + 16) )
+  for ( i = a1 + 16; i; i = (__int64 *)i[2] )
   {
-    MiDereferenceSubsectionProtos(i, a2, (__int64 *)&P);
+    MiDereferenceSubsectionProtos((__int64)i, a2, (__int64 *)&P);
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
@@ -66,22 +62,22 @@ _QWORD *__fastcall MiDereferencePerSessionProtos(__int64 *a1, unsigned int a2)
     result = &CurrentThread->152;
     if ( (_QWORD *)*result != result )
     {
-      result = (_QWORD *)KiCheckForKernelApcDelivery(v12, v11, v13, v14);
+      result = (_QWORD *)KiCheckForKernelApcDelivery();
     }
   }
-  v16 = P;
+  v12 = P;
   while ( 1 )
   {
-    v17 = v16;
-    if ( v16 )
+    v13 = v12;
+    if ( v12 )
     {
-      v16 = (_QWORD *)*v16;
+      v12 = (_QWORD *)*v12;
     }
-    if ( !v17 )
+    if ( !v13 )
     {
       break;
     }
-    result = (_QWORD *)MiDeletePerSessionProtos(v17);
+    result = (_QWORD *)MiDeletePerSessionProtos(v13);
   }
   return result;
 }

@@ -27,7 +27,7 @@ __int64 __fastcall PspImplicitAssignProcessToJob(PESILO Silo, unsigned __int64 a
   __int64 i; // rax
 
   CurrentThread = KeGetCurrentThread();
-  PspLockJobChain(Silo, (__int64)CurrentThread, 0);
+  PspLockJobChain(Silo, CurrentThread, 0);
   if ( (a3 & 0x400) != 0 )
   {
     EffectiveServerSilo = PsGetEffectiveServerSilo(Silo);
@@ -89,7 +89,7 @@ LABEL_5:
     v8 = -1073741637;
     goto LABEL_5;
   }
-  v8 = PspValidateJobChainLimits((__int64)EffectiveServerSilo, 0LL, a2, a3);
+  v8 = PspValidateJobChainLimits(EffectiveServerSilo, 0LL, a2, a3);
   if ( v8 < 0 )
   {
     goto LABEL_5;
@@ -104,8 +104,8 @@ LABEL_5:
   {
     goto LABEL_5;
   }
-  PspIncrementJobChainProcessCounts((__int64)EffectiveServerSilo, 0LL, a2, a3);
-  PspApplyJobChainLimitsToProcess((__int64)EffectiveServerSilo, 0LL, a2);
+  PspIncrementJobChainProcessCounts(EffectiveServerSilo, 0LL, a2, a3);
+  PspApplyJobChainLimitsToProcess(EffectiveServerSilo, 0LL, a2);
   if ( (EffectiveServerSilo->JobFlags & 0x1000) != 0 )
   {
     for ( i = 0LL; i != 7; ++i )

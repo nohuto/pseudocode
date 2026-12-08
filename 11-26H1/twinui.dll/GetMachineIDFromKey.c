@@ -50,7 +50,7 @@ __int64 __fastcall GetMachineIDFromKey(HKEY a1, unsigned __int16 **a2)
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            &v14,
            (__int64)pvData,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v4 = v5;
     if ( v5 >= 0 )
     {

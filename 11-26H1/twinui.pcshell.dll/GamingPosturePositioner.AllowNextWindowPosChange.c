@@ -66,7 +66,7 @@ void __fastcall GamingPosturePositioner::AllowNextWindowPosChange(
     }
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 116,
-      (__int64)a2);
+      (struct IUnknown *)a2);
     v10 = a3->top;
     v11 = a3->right;
     v12 = a3->bottom;

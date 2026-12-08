@@ -17,10 +17,10 @@ __int64 __fastcall LegacyAutoBoost::KiAbThreadInsertList(
         struct _SINGLE_LIST_ENTRY *a4)
 {
   unsigned int v4; // edi
-  unsigned int v9; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+50h] [rbp+8h] BYREF
 
   v4 = 0;
-  v9 = 0;
+  v9.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)this + 16, 0LL) )
   {
     do

@@ -225,7 +225,7 @@ __int64 __fastcall CDrawingContext::PushLocalSpaceClipAndAlphaInternal(
   bool v185; // [rsp+48h] [rbp-B8h] BYREF
   bool v186; // [rsp+49h] [rbp-B7h] BYREF
   CRoundedRectangleShape *v187; // [rsp+50h] [rbp-B0h] BYREF
-  _EVENT_DATA_DESCRIPTOR *v188; // [rsp+58h] [rbp-A8h]
+  __int64 v188; // [rsp+58h] [rbp-A8h]
   _BYTE *v189; // [rsp+60h] [rbp-A0h]
   struct tagRECT v190; // [rsp+68h] [rbp-98h] BYREF
   struct D2D_RECT_F v191; // [rsp+78h] [rbp-88h] BYREF
@@ -236,12 +236,12 @@ __int64 __fastcall CDrawingContext::PushLocalSpaceClipAndAlphaInternal(
   v5 = 0;
   v7 = (_EVENT_DATA_DESCRIPTOR *)a2;
   v189 = (_BYTE *)a4;
-  v188 = (_EVENT_DATA_DESCRIPTOR *)a2;
+  v188 = a2;
   v9 = 0LL;
   v187 = 0LL;
   if ( *(_QWORD *)(a3 + 8) )
   {
-    v10 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start);
+    v10 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start);
     v11 = CRoundedRectangleShape::IsRectangles;
     v12 = CRectanglesShape::IsRectangles;
     v13 = CRegionShape::IsRectangles;
@@ -936,7 +936,7 @@ LABEL_312:
                       return v5;
                     }
                   }
-                  v7 = v188;
+                  v7 = (_EVENT_DATA_DESCRIPTOR *)v188;
                   goto LABEL_58;
                 }
                 v136 = CDrawingContext::GetD2DAntialiasMode(this);
@@ -1132,7 +1132,7 @@ LABEL_163:
         bottom = (float)v130;
         goto LABEL_159;
       }
-      if ( (char *)v60 == (char *)CRegionShape::GetTightBounds )
+      if ( v60 == CRegionShape::GetTightBounds )
       {
         v190 = 0LL;
         if ( !FastRegion::CRegion::GetBoundingRect((LONG **)v58 + 2, &v190) )

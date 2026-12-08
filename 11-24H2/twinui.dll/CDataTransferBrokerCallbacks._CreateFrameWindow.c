@@ -17,7 +17,7 @@ __int64 __fastcall CDataTransferBrokerCallbacks::_CreateFrameWindow(
         HWND *a3,
         struct IPopupWindow **a4)
 {
-  HRESULT v8; // edi
+  int v8; // edi
   __int64 *v9; // rax
   LPVOID v10; // rbx
   __int64 (__fastcall *v11)(LPVOID, __int64, __int64, __int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD)); // rdi
@@ -26,7 +26,7 @@ __int64 __fastcall CDataTransferBrokerCallbacks::_CreateFrameWindow(
   struct IAgileReference *v14; // rcx
   void *v15; // rdx
   struct IPopupWindow *v16; // rax
-  __int64 v17; // rbx
+  HWND v17; // rbx
   char *v18; // rax
   __int64 v19; // rdx
   __int64 v20; // r8
@@ -117,14 +117,14 @@ LABEL_14:
     }
   }
 LABEL_18:
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    v17 = (__int64)*a3;
+    v17 = *a3;
     v18 = DebugStringPopupHwnd((struct IAgileReference **)this + 29);
     LODWORD(ppv) = v8;
-    WPP_SF_qdsq(*((_QWORD *)WPP_GLOBAL_Control + 12), v19, v20, this, ppv, v18, v17);
+    WPP_SF_qdsq(WPP_GLOBAL_Control[2].Logger, v19, v20, this, ppv, v18, v17);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v23);
   return (unsigned int)v8;

@@ -30,7 +30,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
     v3 = *((_QWORD *)this + 8);
     *((_QWORD *)this + 8) = 0LL;
     v5 = v3;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 8, &v6);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 8, &v6);
     v4 = winrt::weak_ref<winrt::Microsoft::UI::Xaml::Hosting::IDesktopWindowXamlSource>::get(&v5, &v7);
     _revoke_impl___event_revoker_UIPackageCatalog_ApplicationModel_Windows_winrt___MP8type___abi_UIPackageCatalog_ApplicationModel_Windows_winrt__X_impl_4_EAAHUevent_token_4___E1___95674__BGI_AA_impl_winrt__AEAAXUIPackageCatalog_ApplicationModel_Windows_3__Z(
       (__int64)this + 64,

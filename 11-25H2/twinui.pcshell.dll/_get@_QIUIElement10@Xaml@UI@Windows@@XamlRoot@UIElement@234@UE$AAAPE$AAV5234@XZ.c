@@ -19,7 +19,7 @@ __int64 __fastcall _get__QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_U
   int v2; // eax
   int v3; // ebx
   __int64 v4; // rbx
-  CWin32ApplicationView *v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *v6; // [rsp+30h] [rbp+8h] BYREF
   CWin32ApplicationView *v7; // [rsp+38h] [rbp+10h] BYREF
   CWin32ApplicationView *v8; // [rsp+40h] [rbp+18h]
 
@@ -33,10 +33,10 @@ __int64 __fastcall _get__QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_U
     v1 = v7;
   }
   v8 = v1;
-  v3 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, CWin32ApplicationView **))(*(_QWORD *)v1 + 64LL))(v1, &v6);
+  v3 = (*(__int64 (__fastcall **)(CWin32ApplicationView *, struct IUnknown **))(*(_QWORD *)v1 + 64LL))(v1, &v6);
   __abi_winrt_ptr_dtor(v1);
   __abi_ThrowIfFailed(v3);
-  v4 = __abi_winrt_ptr_ctor((__int64)v6);
-  __abi_winrt_ptr_dtor(v6);
+  v4 = __abi_winrt_ptr_ctor(v6);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v6);
   return v4;
 }

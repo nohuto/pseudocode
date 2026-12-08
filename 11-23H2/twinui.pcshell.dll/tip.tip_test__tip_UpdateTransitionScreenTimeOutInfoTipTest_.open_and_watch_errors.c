@@ -34,7 +34,7 @@ __int64 __fastcall tip::tip_test<_tip_UpdateTransitionScreenTimeOutInfoTipTest>:
                                       &v10);
   v8 = (__int64)updated + 16;
   v9 = updated;
-  std::shared_ptr<KBViewInfo>::operator=(a1, &v8);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, &v8);
   if ( v9 )
   {
     std::_Ref_count_base::_Decref(v9);

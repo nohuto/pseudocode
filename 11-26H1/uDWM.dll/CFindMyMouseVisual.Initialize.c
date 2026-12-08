@@ -417,7 +417,7 @@ LABEL_3:
     LODWORD(v47) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x7C,
-                     (unsigned int)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp",
+                     (__int64)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp",
                      v27);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v41);
     return (unsigned int)v47;

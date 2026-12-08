@@ -20,7 +20,7 @@ __int64 __fastcall AlpcpQuerySidMessage(__int64 a1, __int64 a2, void *a3, unsign
   memset(&ClientContext, 0, 0x44uLL);
   v12 = 0LL;
   v11[0] = 0;
-  result = AlpcpGetEffectiveTokenMessage(a1, a2, &v12, (__int64)&ClientContext, v11);
+  result = AlpcpGetEffectiveTokenMessage(a1, a2, &v12, &ClientContext, v11);
   if ( (int)result >= 0 )
   {
     SidToken = AlpcpQuerySidToken(v12, a3, a4, a5);

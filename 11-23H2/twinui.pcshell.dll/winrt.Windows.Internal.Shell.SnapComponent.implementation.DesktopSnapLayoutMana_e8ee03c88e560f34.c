@@ -43,13 +43,13 @@ volatile signed __int32 *__fastcall winrt::Windows::Internal::Shell::SnapCompone
   _DWORD *v14; // rcx
   __int64 v15; // rdx
   __int64 v16; // rdx
-  volatile signed __int32 *v17; // rdi
+  PVOID Ptr; // rdi
   __int64 v18; // rdx
   IUnknown *v19; // rbx
   struct winrt::Windows::Internal::Shell::SnapComponent::implementation::ExtensionCache *Instance; // rax
   winrt::Windows::Foundation::IUnknown *v21; // rax
   volatile signed __int32 *v23; // [rsp+28h] [rbp-79h] BYREF
-  volatile signed __int32 *v24; // [rsp+30h] [rbp-71h] BYREF
+  RTL_SRWLOCK v24; // [rsp+30h] [rbp-71h] BYREF
   DWORD dwProcessId; // [rsp+38h] [rbp-69h] BYREF
   IUnknown *pUnk[2]; // [rsp+40h] [rbp-61h] BYREF
   _BYTE v27[56]; // [rsp+50h] [rbp-51h] BYREF
@@ -96,7 +96,7 @@ volatile signed __int32 *__fastcall winrt::Windows::Internal::Shell::SnapCompone
         std::wstring::assign(v8, v9, v29);
       }
       tip2::test_data_control<tip2::details::merged_data<_tip_OutOfProcDesktopSnapLayoutManagerTest,_tip_OutOfProcDesktopSnapLayoutManagerTest>>::~test_data_control<tip2::details::merged_data<_tip_OutOfProcDesktopSnapLayoutManagerTest,_tip_OutOfProcDesktopSnapLayoutManagerTest>>(
-        &v24,
+        (volatile signed __int32 **)&v24,
         v7);
     }
     v10 = (int)(float)(a2[1] + a2[3]);
@@ -111,10 +111,10 @@ volatile signed __int32 *__fastcall winrt::Windows::Internal::Shell::SnapCompone
     v14[77] = v12;
     v14[78] = v10;
     tip2::test_data_control<tip2::details::merged_data<_tip_OutOfProcDesktopSnapLayoutManagerTest,_tip_OutOfProcDesktopSnapLayoutManagerTest>>::~test_data_control<tip2::details::merged_data<_tip_OutOfProcDesktopSnapLayoutManagerTest,_tip_OutOfProcDesktopSnapLayoutManagerTest>>(
-      &v24,
+      (volatile signed __int32 **)&v24,
       v15);
-    winrt::guid::convert<1,_GUID>((__int64)&v31, (int *)&CLSID_ImmersiveShell);
-    winrt::create_instance<IServiceProvider>((LPVOID *)&v24, &v31);
+    winrt::guid::convert<1,_GUID>((__int64)&v31, &CLSID_ImmersiveShell);
+    winrt::create_instance<IServiceProvider>(&v24.Ptr, &v31);
     *(_BYTE *)(*tip2::test_watcher<tip2::details::merged_data<_tip_OutOfProcDesktopSnapLayoutManagerTest,_tip_OutOfProcDesktopSnapLayoutManagerTest>>::operator->(
                   (__int64)v27,
                   pUnk)
@@ -122,8 +122,8 @@ volatile signed __int32 *__fastcall winrt::Windows::Internal::Shell::SnapCompone
     tip2::test_data_control<tip2::details::merged_data<_tip_OutOfProcDesktopSnapLayoutManagerTest,_tip_OutOfProcDesktopSnapLayoutManagerTest>>::~test_data_control<tip2::details::merged_data<_tip_OutOfProcDesktopSnapLayoutManagerTest,_tip_OutOfProcDesktopSnapLayoutManagerTest>>(
       (volatile signed __int32 **)pUnk,
       v16);
-    v17 = v24;
-    v23 = v24;
+    Ptr = v24.Ptr;
+    v23 = (volatile signed __int32 *)v24.Ptr;
     winrt::capture<winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,winrt::guid const &>(
       pUnk,
       (__int64 (__fastcall *)(_QWORD, __int64, __int128 *, __int64 *))IUnknown_QueryService,
@@ -148,9 +148,9 @@ volatile signed __int32 *__fastcall winrt::Windows::Internal::Shell::SnapCompone
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)pUnk);
     }
-    if ( v17 )
+    if ( Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v24);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v24);
     }
     std::wstring::_Tidy_deallocate((__int64)Src);
     tip2::test_watcher<tip2::details::merged_data<_tip_OutOfProcDesktopSnapLayoutManagerTest,_tip_OutOfProcDesktopSnapLayoutManagerTest>>::~test_watcher<tip2::details::merged_data<_tip_OutOfProcDesktopSnapLayoutManagerTest,_tip_OutOfProcDesktopSnapLayoutManagerTest>>((__int64)v27);

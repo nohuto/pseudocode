@@ -70,7 +70,7 @@ __int64 __fastcall CAuthenticationManager::_GetAuthContext(CAuthenticationManage
         Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&hstringHeader);
         Request = Windows::Foundation::Collections::Internal::detail::CreateExternalObjectVector<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest,Windows::Foundation::Collections::Internal::Vector<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *>>>(
                     v7,
-                    (__int64 *)&hstringHeader);
+                    &hstringHeader);
         if ( Request >= 0 )
         {
           v8 = (__int64 (__fastcall ***)(PVOID, GUID *, __int64 *))hstringHeader.Reserved.Reserved1;

@@ -34,7 +34,7 @@ _QWORD *__fastcall SystemSettings::Personalization::GetAppNameFromAumid(_QWORD *
 {
   unsigned int v4; // r12d
   void **v5; // rax
-  const unsigned __int16 *v6; // rcx
+  unsigned __int16 *v6; // rcx
   __int64 **PackagesForUser; // rax
   winrt *v8; // rax
   unsigned int v9; // r15d
@@ -52,7 +52,7 @@ _QWORD *__fastcall SystemSettings::Personalization::GetAppNameFromAumid(_QWORD *
   signed int v21; // eax
   const WCHAR *v22; // rax
   unsigned __int16 *v24; // [rsp+20h] [rbp-59h] BYREF
-  __int64 v25; // [rsp+28h] [rbp-51h] BYREF
+  struct IUnknown v25; // [rsp+28h] [rbp-51h] BYREF
   volatile signed __int32 *v26; // [rsp+30h] [rbp-49h] BYREF
   int v27; // [rsp+38h] [rbp-41h]
   __int64 v28; // [rsp+40h] [rbp-39h] BYREF
@@ -60,7 +60,7 @@ _QWORD *__fastcall SystemSettings::Personalization::GetAppNameFromAumid(_QWORD *
   __int64 v30; // [rsp+50h] [rbp-29h] BYREF
   __int128 v31; // [rsp+58h] [rbp-21h]
   _QWORD v32[2]; // [rsp+70h] [rbp-9h] BYREF
-  __int64 v33; // [rsp+80h] [rbp+7h] BYREF
+  RTL_SRWLOCK v33; // [rsp+80h] [rbp+7h] BYREF
   __int128 v34; // [rsp+88h] [rbp+Fh]
   volatile signed __int32 *v35; // [rsp+E8h] [rbp+6Fh] BYREF
   HSTRING v36; // [rsp+F0h] [rbp+77h] BYREF
@@ -79,13 +79,13 @@ LABEL_15:
   v6 = a2;
   if ( *((_QWORD *)a2 + 3) > 7uLL )
   {
-    v6 = *(const unsigned __int16 **)a2;
+    v6 = *(unsigned __int16 **)a2;
   }
   if ( (int)ParseAppUserModelId(v6, (char **)v5, 0LL) >= 0 )
   {
     winrt::Windows::Management::Deployment::PackageManager::PackageManager(&v29);
     winrt::param::hstring::hstring((winrt::param::hstring *)&v30, v24);
-    v33 = 0LL;
+    v33.Ptr = 0LL;
     PackagesForUser = (__int64 **)winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
                                     (__int64 **)&v29,
                                     &v35,
@@ -98,7 +98,7 @@ LABEL_15:
     if ( _lambda_4e5520e07e2a58037a4a6cdfef71092b_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7 *)&v25) )
     {
       v8 = winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::Current(
-             &v25,
+             (__int64 *)&v25,
              (winrt *)&v37);
       winrt::impl::consume_Windows_ApplicationModel_IPackage8<winrt::Windows::ApplicationModel::Package>::GetAppListEntries(
         (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v8,
@@ -106,7 +106,7 @@ LABEL_15:
       winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v37);
       v9 = 0;
       LODWORD(v35) = 0;
-      LODWORD(v33) = 0;
+      LODWORD(v33.Ptr) = 0;
       v34 = 0LL;
       v10 = v28;
       v11 = (*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v28 + 56LL))(v28, &v35);
@@ -143,7 +143,7 @@ LABEL_15:
                   v37,
                   v32);
           winrt::check_hresult((signed int *)&v35, v20, (unsigned int *)&v30);
-          v33 = v32[0];
+          v33.Ptr = (PVOID)v32[0];
           v26 = 0LL;
           LODWORD(v30) = 0;
           v31 = 0LL;

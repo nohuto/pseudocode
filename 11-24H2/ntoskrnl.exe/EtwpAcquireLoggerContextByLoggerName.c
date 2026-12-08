@@ -22,7 +22,7 @@ unsigned int *__fastcall EtwpAcquireLoggerContextByLoggerName(__int64 a1, const 
   {
     for ( i = 0; i < *(_DWORD *)(a1 + 16); ++i )
     {
-      v7 = EtwpAcquireLoggerContextByLoggerId(a1, i, 0);
+      v7 = EtwpAcquireLoggerContextByLoggerId((struct _ETW_SILODRIVERSTATE *)a1, i, 0);
       v8 = v7;
       if ( v7 )
       {

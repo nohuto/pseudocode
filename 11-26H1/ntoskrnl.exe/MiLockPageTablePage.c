@@ -40,7 +40,7 @@ __int64 __fastcall MiLockPageTablePage(__int64 BugCheckParameter2, int a2)
   signed __int32 v20; // edx
   bool v21; // zf
   signed __int32 v22; // eax
-  unsigned int v23; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v23; // [rsp+68h] [rbp+10h] BYREF
   __int64 v24; // [rsp+70h] [rbp+18h]
 
   v3 = BugCheckParameter2;
@@ -71,7 +71,7 @@ LABEL_4:
     {
       if ( (*(_QWORD *)(v3 + 24) & 0x3FFFFFFFFFFF0000LL) != 0 )
       {
-        v23 = 0;
+        v23.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
         {
           do

@@ -20,7 +20,7 @@ unsigned __int8 *__fastcall USBParseGetUnit(unsigned __int16 *a1, char *a2, int 
   if ( DescriptorInConfiguration )
   {
     for ( i = (unsigned __int8 *)USBParseFindDescriptor(
-                                   (__int64)a1,
+                                   (struct _USB_CONFIGURATION_DESCRIPTOR *)a1,
                                    DescriptorInConfiguration,
                                    *(unsigned __int16 *)&DescriptorInConfiguration[2].bDescriptorType,
                                    &DescriptorInConfiguration->bLength + DescriptorInConfiguration->bLength);

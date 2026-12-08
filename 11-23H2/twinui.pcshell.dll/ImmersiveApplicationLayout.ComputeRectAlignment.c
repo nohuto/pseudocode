@@ -8,21 +8,21 @@
  *     <none>
  */
 
-__int64 __fastcall ImmersiveApplicationLayout::ComputeRectAlignment(_DWORD *a1, _DWORD *a2, _DWORD *a3)
+__int64 __fastcall ImmersiveApplicationLayout::ComputeRectAlignment(_DWORD *a1, struct tagRECT *a2, struct tagRECT *a3)
 {
   __int64 result; // rax
   char v4; // r9
   char v5; // r10
-  int v6; // ecx
+  LONG v6; // ecx
 
   result = 0LL;
   v4 = 1;
-  if ( *a3 > *a1 || (v5 = 1, *a1 > *a2) )
+  if ( a3->left > *a1 || (v5 = 1, *a1 > a2->left) )
   {
     v5 = 0;
   }
   v6 = a1[2];
-  if ( a2[2] > v6 || v6 > a3[2] )
+  if ( a2->right > v6 || v6 > a3->right )
   {
     v4 = 0;
   }

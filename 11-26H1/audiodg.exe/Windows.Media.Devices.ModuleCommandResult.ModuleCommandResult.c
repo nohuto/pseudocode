@@ -29,6 +29,8 @@ __int64 __fastcall Windows::Media::Devices::ModuleCommandResult::ModuleCommandRe
   *(_QWORD *)(a1 + 16) = &Windows::Media::Devices::ModuleCommandResult::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
   *(_QWORD *)(a1 + 72) = 0LL;
   *(_DWORD *)(a1 + 64) = a2;
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)(a1 + 72), a3);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    (__int64 *)(a1 + 72),
+    (struct IAudioProcessingObject *)a3);
   return a1;
 }

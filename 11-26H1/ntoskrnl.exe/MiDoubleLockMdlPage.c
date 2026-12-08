@@ -18,10 +18,10 @@ __int64 __fastcall MiDoubleLockMdlPage(__int64 a1, struct _KPRCB *CurrentPrcb)
   unsigned __int8 CurrentIrql; // r14
   unsigned int v4; // esi
   unsigned int v5; // ebx
-  unsigned __int64 v6; // r9
-  bool v8; // si
-  __int64 v9; // rcx
-  ULONG_PTR *v10; // r15
+  bool v7; // si
+  __int64 v8; // rcx
+  ULONG_PTR *v9; // r15
+  struct _KPRCB *v10; // rdx
   signed __int32 CachedResidentAvailable; // eax
   signed __int32 v12; // ett
   unsigned int v13; // ebp
@@ -33,8 +33,7 @@ __int64 __fastcall MiDoubleLockMdlPage(__int64 a1, struct _KPRCB *CurrentPrcb)
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(CurrentPrcb) = 2;
-    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, (int)CurrentPrcb);
+    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   v4 = 0;
   v5 = 1;
@@ -65,33 +64,32 @@ __int64 __fastcall MiDoubleLockMdlPage(__int64 a1, struct _KPRCB *CurrentPrcb)
   }
   if ( *(__int64 *)(a1 + 40) < 0 && (*(_DWORD *)(a1 + 16) & 0x400LL) != 0 )
   {
-    v8 = 1;
+    v7 = 1;
   }
   else
   {
-    v6 = 0x8000000000000000uLL;
-    v8 = 0;
+    v7 = 0;
     if ( (*(_QWORD *)(a1 + 8) | 0x8000000000000000uLL) <= 0xFFFFF6BFFFFFFF78uLL
       && (*(_QWORD *)(a1 + 8) | 0x8000000000000000uLL) >= 0xFFFFF68000000000uLL )
     {
-      v8 = (*(_BYTE *)(a1 + 35) & 0x20) != 0;
+      v7 = (*(_BYTE *)(a1 + 35) & 0x20) != 0;
     }
   }
-  v9 = (*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL;
-  v10 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + v9);
-  if ( v8 && !(unsigned int)MiChargeCommit(*((_QWORD *)qword_140E2EF88 + v9), 1LL, 8LL, v6) )
+  v8 = (*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL;
+  v9 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + v8);
+  if ( v7 && !(unsigned int)MiChargeCommit(*((ULONG_PTR **)qword_140E2EF88 + v8), 1uLL, 8) )
   {
     goto LABEL_31;
   }
-  if ( v10 == &MiSystemPartition )
+  if ( v9 == &MiSystemPartition )
   {
-    CurrentPrcb = KeGetCurrentPrcb();
-    CachedResidentAvailable = CurrentPrcb->CachedResidentAvailable;
+    v10 = KeGetCurrentPrcb();
+    CachedResidentAvailable = v10->CachedResidentAvailable;
     while ( (unsigned int)(CachedResidentAvailable - 1) <= 0xFFFFFFFD )
     {
       v12 = CachedResidentAvailable;
       CachedResidentAvailable = _InterlockedCompareExchange(
-                                  (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
+                                  (volatile signed __int32 *)&v10->CachedResidentAvailable,
                                   CachedResidentAvailable - 1,
                                   CachedResidentAvailable);
       if ( v12 == CachedResidentAvailable )
@@ -100,18 +98,17 @@ __int64 __fastcall MiDoubleLockMdlPage(__int64 a1, struct _KPRCB *CurrentPrcb)
       }
     }
   }
-  v13 = MiChargePartitionResidentAvailable((__int64)v10, 1uLL, 0LL);
-  if ( !v13 && v8 )
+  v13 = MiChargePartitionResidentAvailable((__int64)v9, 1uLL, 0LL);
+  if ( !v13 && v7 )
   {
-    MiReturnCommit((__int64)v10, 1uLL, 0);
+    MiReturnCommit((__int64)v9, 1uLL, 0);
   }
   v5 = v13;
 LABEL_26:
   if ( v5 )
   {
 LABEL_13:
-    CurrentPrcb = (struct _KPRCB *)((*(_DWORD *)(a1 + 32) + 1) ^ (*(_DWORD *)(a1 + 32) ^ (*(_DWORD *)(a1 + 32) + 1)) & 0xFFFF0000);
-    *(_DWORD *)(a1 + 32) = (_DWORD)CurrentPrcb;
+    *(_DWORD *)(a1 + 32) = (*(_DWORD *)(a1 + 32) + 1) ^ (*(_DWORD *)(a1 + 32) ^ (*(_DWORD *)(a1 + 32) + 1)) & 0xFFFF0000;
   }
   else
   {
@@ -123,8 +120,7 @@ LABEL_31:
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(CurrentPrcb) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentPrcb);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }

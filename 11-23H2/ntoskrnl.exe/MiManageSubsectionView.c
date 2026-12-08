@@ -39,13 +39,11 @@ int __fastcall MiManageSubsectionView(__int64 *a1, _QWORD *a2, int a3)
   _QWORD *v19; // rax
   struct _KTHREAD *v20; // rdi
   $BE8551F3C114A96E87D3A3CCB9AD3082 *v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  signed __int32 v25; // eax
-  signed __int32 v26; // ett
-  __int64 v27; // rcx
-  _QWORD *v28; // rax
-  unsigned int v30; // [rsp+50h] [rbp+8h]
+  signed __int32 v23; // eax
+  signed __int32 v24; // ett
+  __int64 v25; // rcx
+  __int64 *v26; // rax
+  unsigned int v28; // [rsp+50h] [rbp+8h]
 
   CurrentThread = KeGetCurrentThread();
   v5 = *a1;
@@ -54,30 +52,30 @@ int __fastcall MiManageSubsectionView(__int64 *a1, _QWORD *a2, int a3)
   v9 = 0LL;
   _disable();
   AbEntrySummary = v8->AbEntrySummary;
-  if ( v8->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)a1, (__int64)v8)) != 0 )
+  if ( v8->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)a1, v8)) != 0 )
   {
     _BitScanForward(&v11, AbEntrySummary);
-    v30 = v11;
+    v28 = v11;
     v8->AbEntrySummary = AbEntrySummary & ~(1 << v11);
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
-      v25 = *SchedulerAssist;
+      v23 = *SchedulerAssist;
       do
       {
-        v26 = v25;
-        v25 = _InterlockedCompareExchange(SchedulerAssist, v25 & 0xFFDFFFFF, v25);
+        v24 = v23;
+        v23 = _InterlockedCompareExchange(SchedulerAssist, v23 & 0xFFDFFFFF, v23);
       }
-      while ( v26 != v25 );
-      if ( (v25 & 0x200000) != 0 )
+      while ( v24 != v23 );
+      if ( (v23 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
-    v9 = (__int64)(&v8[1].Process + 12 * v30);
+    v9 = (__int64)(&v8[1].Process + 12 * v28);
     if ( (unsigned __int64)(v5 + 104 - qword_140C65AA8) < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)v8->ApcState.Process);
@@ -91,7 +89,7 @@ int __fastcall MiManageSubsectionView(__int64 *a1, _QWORD *a2, int a3)
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 104), 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v5 + 104, v9, v5 + 104);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v5 + 104), (__int64 *)v9, v5 + 104);
   }
   if ( v9 )
   {
@@ -100,9 +98,9 @@ int __fastcall MiManageSubsectionView(__int64 *a1, _QWORD *a2, int a3)
   v15 = a3 - 1;
   if ( !v15 )
   {
-    v27 = a1[10];
-    v28 = a1 + 10;
-    if ( *(__int64 **)(v27 + 8) != a1 + 10 )
+    v25 = a1[10];
+    v26 = a1 + 10;
+    if ( *(__int64 **)(v25 + 8) != a1 + 10 )
     {
       goto FatalListEntryError_1;
     }
@@ -120,17 +118,17 @@ int __fastcall MiManageSubsectionView(__int64 *a1, _QWORD *a2, int a3)
     {
       goto LABEL_18;
     }
-    v27 = *(_QWORD *)(v5 + 8);
-    v28 = (_QWORD *)(v5 + 8);
-    if ( *(_QWORD *)(v27 + 8) != v5 + 8 )
+    v25 = *(_QWORD *)(v5 + 8);
+    v26 = (__int64 *)(v5 + 8);
+    if ( *(_QWORD *)(v25 + 8) != v5 + 8 )
     {
       goto FatalListEntryError_1;
     }
 LABEL_28:
-    *a2 = v27;
-    a2[1] = v28;
-    *(_QWORD *)(v27 + 8) = a2;
-    *v28 = a2;
+    *a2 = v25;
+    a2[1] = v26;
+    *(_QWORD *)(v25 + 8) = a2;
+    *v26 = (__int64)a2;
     goto LABEL_18;
   }
   if ( v17 == 1 && (*(_DWORD *)(v5 + 56) & 0x400) == 0 )
@@ -151,7 +149,7 @@ LABEL_18:
   v20 = KeGetCurrentThread();
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v5 + 104), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(v5 + 104));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v5 + 104));
   }
   LODWORD(v21) = KeAbPostRelease(v5 + 104);
   if ( v20->SpecialApcDisable++ == -1 )
@@ -159,7 +157,7 @@ LABEL_18:
     v21 = &v20->152;
     if ( ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v21->ApcState.ApcListHead[0].Flink != v21 )
     {
-      LODWORD(v21) = KiCheckForKernelApcDelivery(v23, v22);
+      KiCheckForKernelApcDelivery();
     }
   }
   return (int)v21;

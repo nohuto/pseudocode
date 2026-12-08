@@ -10,15 +10,15 @@
 
 __int64 __fastcall ObDereferenceObjectEx(ULONG_PTR BugCheckParameter2, int a2)
 {
-  signed __int64 v2; // rdi
+  ULONG_PTR v2; // rdi
   __int64 v3; // rsi
-  signed __int64 BugCheckParameter4; // rbx
+  __int64 BugCheckParameter4; // rbx
 
   v2 = BugCheckParameter2 - 48;
   v3 = a2;
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(BugCheckParameter2 - 48);
+    ObpPushStackInfo((LIST_ENTRY *)(BugCheckParameter2 - 48), 0, a2, 0x746C6644u);
   }
   BugCheckParameter4 = _InterlockedExchangeAdd64((volatile signed __int64 *)v2, -(int)v3) - v3;
   if ( BugCheckParameter4 <= 0 )
@@ -36,7 +36,7 @@ __int64 __fastcall ObDereferenceObjectEx(ULONG_PTR BugCheckParameter2, int a2)
     {
       KeBugCheckEx(0x18u, 0LL, BugCheckParameter2, 5uLL, BugCheckParameter4);
     }
-    ObpDeferObjectDeletion(v2);
+    ObpDeferObjectDeletion((LIST_ENTRY *)v2);
   }
   return BugCheckParameter4;
 }

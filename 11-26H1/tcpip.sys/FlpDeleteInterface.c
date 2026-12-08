@@ -17,7 +17,7 @@ void __fastcall FlpDeleteInterface(PRTL_DYNAMIC_HASH_TABLE_ENTRY Entry)
 {
   _LIST_ENTRY *Flink; // rbx
   _LIST_ENTRY *v3; // rsi
-  void (__fastcall *v4)(__int64 *); // [rsp+40h] [rbp-18h] BYREF
+  void *v4; // [rsp+40h] [rbp-18h] BYREF
   ULONG_PTR Signature; // [rsp+48h] [rbp-10h]
   _LOCK_STATE_EX v6; // [rsp+80h] [rbp+28h] BYREF
 
@@ -46,12 +46,12 @@ void __fastcall FlpDeleteInterface(PRTL_DYNAMIC_HASH_TABLE_ENTRY Entry)
   RtlRemoveEntryHashTable((PRTL_DYNAMIC_HASH_TABLE)&Flink[13], Entry, 0LL);
   RtlRemoveEntryHashTable((PRTL_DYNAMIC_HASH_TABLE)&Flink[15].Blink, Entry + 1, 0LL);
   FlpInterfaceReleaseReadLock((__int64)Flink, &v6);
-  v4 = (void (__fastcall *)(__int64 *))RawNlClientAddInterface;
+  v4 = RawNlClientAddInterface;
   Signature = (ULONG_PTR)Entry[6].Linkage.Flink;
-  ((void (__fastcall *)(_QWORD))v3[13].Blink->Blink[2].Blink)(&v4);
+  ((void (__fastcall *)(void **))v3[13].Blink->Blink[2].Blink)(&v4);
   v4 = FlDeleteInterfaceComplete;
   Signature = Entry[5].Signature;
-  if ( ((unsigned int (__fastcall *)(_QWORD))v3[13].Blink->Blink[1].Flink)(&v4) != 259 )
+  if ( ((unsigned int (__fastcall *)(void **))v3[13].Blink->Blink[1].Flink)(&v4) != 259 )
   {
     FlpDeleteInterfaceComplete((__int64)Entry);
   }

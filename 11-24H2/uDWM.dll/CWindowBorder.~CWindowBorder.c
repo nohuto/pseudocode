@@ -18,8 +18,8 @@ void __fastcall CWindowBorder::~CWindowBorder(CWindowBorder *this)
   {
     std::_Ref_count_base::_Decref(v2);
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 29);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 28);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 29);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 28);
   Microsoft::WRL::ComPtr<CAtlasedImage>::InternalRelease((CBaseObject **)this + 27);
   Microsoft::WRL::ComPtr<CAtlasedImage>::InternalRelease((CBaseObject **)this + 26);
   Microsoft::WRL::ComPtr<CAtlasedImage>::InternalRelease((CBaseObject **)this + 25);

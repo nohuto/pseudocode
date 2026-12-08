@@ -38,7 +38,7 @@ void *__fastcall RtlUpdateSwapReference(__int64 a1, char a2)
     KeRemoveProcessorAffinityEx(&v10.Count, KeGetPcr()->Prcb.Number);
     if ( !(unsigned int)KeIsEmptyAffinityEx(&v10.Count) )
     {
-      KeGenericProcessorCallback((__int64 *)&v10, (char (__fastcall *)(__int64, __int64))xHalTimerWatchdogStop, 0LL, 0);
+      KeGenericProcessorCallback(&v10, (char (__fastcall *)(__int64, __int64))xHalTimerWatchdogStop, 0LL, 0);
     }
     v6 = (void **)(a1 + 8);
     v7 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 8), v5);

@@ -307,10 +307,10 @@ LABEL_50:
             v30 = Handle;
 LABEL_51:
             v31 = PiDrvDbOverlayCopyKeys(
-                    (_DWORD)KeyHandle,
-                    (_DWORD)Pool2,
-                    (_DWORD)v47,
-                    (_DWORD)Pool2,
+                    (__int64)KeyHandle,
+                    (const WCHAR *)Pool2,
+                    (__int64)v47,
+                    (const WCHAR *)Pool2,
                     0,
                     (unsigned __int64)P & -(__int64)(v22 != 0),
                     v22,

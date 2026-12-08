@@ -38,31 +38,29 @@ __int64 __fastcall MiUpdatePrivateDemandZeroView(__int64 a1, __int64 a2, int a3)
   unsigned __int64 v23; // rdi
   unsigned int v24; // ebp
   __int64 DemandZeroPte; // rbx
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  unsigned __int8 v28; // r13
-  __int64 v29; // rdx
-  __int64 v30; // rbx
-  __int64 v31; // rcx
-  _QWORD *v33; // [rsp+20h] [rbp-78h]
-  __int64 v34; // [rsp+28h] [rbp-70h]
-  __int64 v35; // [rsp+38h] [rbp-60h]
-  unsigned __int64 v36; // [rsp+40h] [rbp-58h]
-  unsigned __int8 v37; // [rsp+A0h] [rbp+8h]
-  __int64 v40; // [rsp+B8h] [rbp+20h] BYREF
+  __int64 v26; // rcx
+  unsigned __int8 v27; // r13
+  __int64 v28; // rbx
+  __int64 v29; // rcx
+  _QWORD *v31; // [rsp+20h] [rbp-78h]
+  _KPROCESS *v32; // [rsp+28h] [rbp-70h]
+  __int64 v33; // [rsp+38h] [rbp-60h]
+  unsigned __int64 v34; // [rsp+40h] [rbp-58h]
+  unsigned __int8 v35; // [rsp+A0h] [rbp+8h]
+  __int64 v38; // [rsp+B8h] [rbp+20h] BYREF
 
   v3 = *(unsigned int *)(a2 + 24);
   v4 = *(unsigned __int8 *)(a2 + 32);
-  v40 = 0LL;
-  v34 = a1 + 1024;
+  v38 = 0LL;
+  v32 = (_KPROCESS *)(a1 + 1024);
   v6 = 0LL;
   v7 = v3 | (v4 << 32);
   v8 = *(unsigned int *)(a2 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a2 + 33) << 32);
-  ProtoPteAddress = (_QWORD *)MiGetProtoPteAddress(a2, v7, 6, &v40);
-  v33 = ProtoPteAddress;
+  ProtoPteAddress = (_QWORD *)MiGetProtoPteAddress(a2, v7, 6, &v38);
+  v31 = ProtoPteAddress;
   v10 = *(_QWORD *)(a2 + 80) + 8 * (v8 - v7);
-  v36 = v10;
-  v11 = v40;
+  v34 = v10;
+  v11 = v38;
   v12 = 8 * (v7 & 0xFFFFFFFFFLL) - 0x98000000000LL;
   while ( 1 )
   {
@@ -77,36 +75,36 @@ __int64 __fastcall MiUpdatePrivateDemandZeroView(__int64 a1, __int64 a2, int a3)
       v13 = *(_QWORD *)(v11 + 8) + 8 * (*(unsigned int *)(v11 + 44) - 1LL);
     }
     if ( (*(_DWORD *)(v11 + 32) & 0x20000) != 0
-      || ((*(_DWORD *)(v40 + 32) >> 1) & 5) != 5 && ((*(_DWORD *)(v40 + 32) >> 1) & 4) != 0 )
+      || ((*(_DWORD *)(v38 + 32) >> 1) & 5) != 5 && ((*(_DWORD *)(v38 + 32) >> 1) & 4) != 0 )
     {
 LABEL_45:
-      v15 = v40;
+      v15 = v38;
       goto LABEL_46;
     }
-    v15 = v40;
-    v16 = *(_DWORD *)(v40 + 40);
+    v15 = v38;
+    v16 = *(_DWORD *)(v38 + 40);
     v17 = v16
-        ? *(_QWORD *)(v40 + 8) + 8LL + 8 * ((unsigned __int64)(unsigned int)((v16 << 9) - 1) >> 12)
-        : *(_QWORD *)(v40 + 8);
+        ? *(_QWORD *)(v38 + 8) + 8LL + 8 * ((unsigned __int64)(unsigned int)((v16 << 9) - 1) >> 12)
+        : *(_QWORD *)(v38 + 8);
     if ( v17 <= v13 )
     {
       break;
     }
 LABEL_46:
-    v31 = 8LL * (unsigned int)((__int64)(v13 - (_QWORD)ProtoPteAddress + 8) >> 3);
-    ProtoPteAddress = (_QWORD *)((char *)ProtoPteAddress + v31);
-    v12 += v31;
-    v33 = ProtoPteAddress;
+    v29 = 8LL * (unsigned int)((__int64)(v13 - (_QWORD)ProtoPteAddress + 8) >> 3);
+    ProtoPteAddress = (_QWORD *)((char *)ProtoPteAddress + v29);
+    v12 += v29;
+    v31 = ProtoPteAddress;
     if ( (unsigned __int64)ProtoPteAddress > v10 )
     {
       return v6;
     }
     v11 = *(_QWORD *)(v15 + 16);
-    v40 = v11;
+    v38 = v11;
   }
   if ( (unsigned __int64)ProtoPteAddress < v17 )
   {
-    v33 = (_QWORD *)v17;
+    v31 = (_QWORD *)v17;
     v18 = v17 - (_QWORD)ProtoPteAddress;
     ProtoPteAddress = (_QWORD *)v17;
     v12 += 8 * (v18 >> 3);
@@ -121,7 +119,7 @@ LABEL_46:
         v20 = *ProtoPteAddress;
         if ( (*ProtoPteAddress & 1) != 0 )
         {
-          LODWORD(v21) = *(_DWORD *)(v40 + 32) >> 1;
+          LODWORD(v21) = *(_DWORD *)(v38 + 32) >> 1;
         }
         else
         {
@@ -139,30 +137,30 @@ LABEL_46:
         ++ProtoPteAddress;
       }
       while ( (unsigned __int64)ProtoPteAddress <= v13 );
-      v15 = v40;
-      v33 = ProtoPteAddress;
+      v15 = v38;
+      v31 = ProtoPteAddress;
     }
     v6 += v19;
     if ( (*(_BYTE *)(v15 + 32) & 0xA) == 0xA )
     {
       v6 = v14;
     }
-    v35 = v6;
+    v33 = v6;
     if ( !a3 || !(_DWORD)v19 )
     {
       v12 += 8 * v19;
       goto LABEL_45;
     }
-    v22 = (*(_DWORD *)(v40 + 32) >> 1) & 0x1F;
-    if ( ((*(_DWORD *)(v40 + 32) >> 1) & 4) != 0 )
+    v22 = (*(_DWORD *)(v38 + 32) >> 1) & 0x1F;
+    if ( ((*(_DWORD *)(v38 + 32) >> 1) & 4) != 0 )
     {
-      LOBYTE(v22) = (*(_DWORD *)(v40 + 32) >> 1) & 2 | 4;
+      LOBYTE(v22) = (*(_DWORD *)(v38 + 32) >> 1) & 2 | 4;
     }
     v23 = 0LL;
     v24 = 0;
     DemandZeroPte = MiMakeDemandZeroPte(v22);
-    v28 = MiLockWorkingSetShared(v34);
-    v37 = v28;
+    v27 = MiLockWorkingSetShared(v32);
+    v35 = v27;
     while ( 2 )
     {
       if ( v23 )
@@ -171,23 +169,22 @@ LABEL_46:
         {
           if ( v24 )
           {
-            MiIncreaseUsedPtes(v27, v23, v24, 2);
+            MiIncreaseUsedPtes(v26, v23, v24, 2);
             v24 = 0;
           }
-          MiUnlockPageTable(v34, v23);
+          MiUnlockPageTable((__int64)v32, v23);
           goto LABEL_33;
         }
       }
       else
       {
 LABEL_33:
-        if ( (unsigned int)MiWorkingSetIsContended(v34, 0) || KeShouldYieldProcessor() )
+        if ( (unsigned int)MiWorkingSetIsContended((__int64)v32, 0) || KeShouldYieldProcessor() )
         {
-          LOBYTE(v29) = v28;
-          MiUnlockWorkingSetShared(v34, v29);
-          MiLockWorkingSetShared(v34);
+          MiUnlockWorkingSetShared((__int64)v32, v27);
+          MiLockWorkingSetShared(v32);
         }
-        MiMakeSystemAddressValid(v12, (*(_DWORD *)(a2 + 48) >> 12) & 0x7F, v28, 0);
+        MiMakeSystemAddressValid(v12, (*(_DWORD *)(a2 + 48) >> 12) & 0x7F, v27, 0);
         v23 = ((v12 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       }
       *(_QWORD *)v12 = DemandZeroPte;
@@ -196,24 +193,23 @@ LABEL_33:
       LODWORD(v19) = v19 - 1;
       if ( !(_DWORD)v19 )
       {
-        ProtoPteAddress = v33;
-        v6 = v35;
+        ProtoPteAddress = v31;
+        v6 = v33;
         if ( v23 )
         {
           if ( v24 )
           {
-            MiIncreaseUsedPtes(v27, v23, v24, 2);
+            MiIncreaseUsedPtes(v26, v23, v24, 2);
           }
-          v30 = v34;
-          MiUnlockPageTable(v34, v23);
+          v28 = (__int64)v32;
+          MiUnlockPageTable((__int64)v32, v23);
         }
         else
         {
-          v30 = v34;
+          v28 = (__int64)v32;
         }
-        LOBYTE(v26) = v37;
-        MiUnlockWorkingSetShared(v30, v26);
-        v10 = v36;
+        MiUnlockWorkingSetShared(v28, v35);
+        v10 = v34;
         goto LABEL_45;
       }
       continue;

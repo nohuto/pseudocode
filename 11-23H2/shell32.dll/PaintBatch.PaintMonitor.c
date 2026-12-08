@@ -27,7 +27,7 @@ void __fastcall PaintBatch::PaintMonitor(
 {
   _QWORD *v10; // rax
   float DpiScaleFactor; // xmm6_4
-  __int128 v12; // xmm0
+  struct tagRECT v12; // xmm0
   bool v13; // cl
   __int64 v14; // rdx
   __int64 v15; // rax
@@ -36,7 +36,7 @@ void __fastcall PaintBatch::PaintMonitor(
   int v18; // [rsp+50h] [rbp-81h] BYREF
   __int64 v19; // [rsp+58h] [rbp-79h] BYREF
   int v20; // [rsp+60h] [rbp-71h]
-  __int128 v21; // [rsp+64h] [rbp-6Dh]
+  struct tagRECT v21; // [rsp+64h] [rbp-6Dh]
   float v22; // [rsp+74h] [rbp-5Dh]
   bool v23; // [rsp+78h] [rbp-59h]
   int v24; // [rsp+80h] [rbp-51h] BYREF
@@ -64,8 +64,8 @@ void __fastcall PaintBatch::PaintMonitor(
     &a6);
   PaintBatch::ConvertGdiBitsToWicBitmap((__int64)this, &v19, a2);
   v20 = a3;
-  v12 = (__int128)*a4;
-  v21 = (__int128)*a4;
+  v12 = *a4;
+  v21 = *a4;
   v22 = DpiScaleFactor;
   v13 = a6;
   v23 = a6;
@@ -83,7 +83,7 @@ void __fastcall PaintBatch::PaintMonitor(
     v19 = 0LL;
     *(_QWORD *)v14 = v15;
     *(_DWORD *)(v14 + 8) = a3;
-    *(_OWORD *)(v14 + 12) = v12;
+    *(struct tagRECT *)(v14 + 12) = v12;
     *(float *)(v14 + 28) = DpiScaleFactor;
     *(_BYTE *)(v14 + 32) = v13;
     *((_QWORD *)this + 11) += 40LL;

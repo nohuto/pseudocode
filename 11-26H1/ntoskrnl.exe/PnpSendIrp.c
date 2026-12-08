@@ -19,10 +19,10 @@ __int64 __fastcall PnpSendIrp(_QWORD *a1, __int128 *a2, __int64 a3, IO_COMPLETIO
   _GROUP_AFFINITY PreviousAffinity; // [rsp+30h] [rbp-38h] BYREF
 
   PreviousAffinity = 0LL;
-  v8 = PnpSetDeviceAffinityThread((__int64)a1, &PreviousAffinity);
+  v8 = PnpSetDeviceAffinityThread((PDEVICE_OBJECT)a1, &PreviousAffinity);
   if ( a4 )
   {
-    v9 = PnpAsynchronousCall(a1, a2, a4, a5);
+    v9 = PnpAsynchronousCall((PDEVICE_OBJECT)a1, a2, a4, a5);
   }
   else
   {

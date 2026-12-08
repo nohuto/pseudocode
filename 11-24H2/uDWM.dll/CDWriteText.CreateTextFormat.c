@@ -18,7 +18,7 @@ __int64 __fastcall CDWriteText::CreateTextFormat(CDWriteText *this)
 {
   int v2; // r12d
   __int64 v3; // rbx
-  __int64 (__fastcall *v4)(__int64, __int64 *); // rdi
+  __int64 (__fastcall *v4)(__int64, RTL_SRWLOCK *); // rdi
   int v5; // eax
   unsigned int v6; // edi
   int UserDefaultLocaleName; // esi
@@ -26,13 +26,13 @@ __int64 __fastcall CDWriteText::CreateTextFormat(CDWriteText *this)
   unsigned int v9; // r14d
   int v10; // r15d
   float v11; // xmm6_4
-  __int64 v12; // rdi
-  int (__fastcall *v13)(__int64, char *, __int64 *); // rbx
-  __int64 v14; // rdi
-  __int64 (__fastcall *v15)(__int64, __int64 *); // rbx
+  PVOID v12; // rdi
+  int (__fastcall *v13)(PVOID, char *, RTL_SRWLOCK *); // rbx
+  PVOID v14; // rdi
+  __int64 (__fastcall *v15)(PVOID, RTL_SRWLOCK *); // rbx
   int v16; // eax
-  __int64 v17; // rdi
-  __int64 (__fastcall *v18)(__int64, __int64 *); // rbx
+  PVOID v17; // rdi
+  __int64 (__fastcall *v18)(PVOID, RTL_SRWLOCK *); // rbx
   int v19; // eax
   int v20; // eax
   __int64 v21; // rdx
@@ -46,37 +46,37 @@ __int64 __fastcall CDWriteText::CreateTextFormat(CDWriteText *this)
   __int64 (__fastcall *v29)(__int64, __int128 *, _QWORD, _QWORD, int, int, _DWORD, WCHAR *, char *); // rbx
   __int128 *v30; // rdx
   int v31; // eax
-  __int64 v32; // rcx
-  __int64 v33; // rcx
-  __int64 v34; // rcx
-  __int64 v35; // rcx
-  __int64 v37; // rcx
-  __int64 v38; // rcx
-  __int64 v39; // rcx
-  __int64 v40; // rcx
-  __int64 v41; // rcx
-  __int64 v42; // rcx
-  __int64 v43; // rcx
-  __int64 v44; // rcx
-  __int64 v45; // rcx
-  __int64 v46; // rcx
-  __int64 v47; // rcx
-  __int64 v48; // rcx
-  __int64 v49; // rcx
-  __int64 v50; // rcx
-  __int64 v51; // rcx
-  __int64 v52; // rcx
-  __int64 v53; // rcx
+  PVOID v32; // rcx
+  PVOID v33; // rcx
+  PVOID v34; // rcx
+  PVOID v35; // rcx
+  PVOID Ptr; // rcx
+  PVOID v38; // rcx
+  PVOID v39; // rcx
+  PVOID v40; // rcx
+  PVOID v41; // rcx
+  PVOID v42; // rcx
+  PVOID v43; // rcx
+  PVOID v44; // rcx
+  PVOID v45; // rcx
+  PVOID v46; // rcx
+  PVOID v47; // rcx
+  PVOID v48; // rcx
+  PVOID v49; // rcx
+  PVOID v50; // rcx
+  PVOID v51; // rcx
+  PVOID v52; // rcx
+  PVOID v53; // rcx
   __int128 *v54; // rdi
   __int64 i; // rcx
-  __int64 v56; // [rsp+58h] [rbp-B0h] BYREF
-  __int64 v57; // [rsp+60h] [rbp-A8h] BYREF
-  __int64 v58; // [rsp+68h] [rbp-A0h] BYREF
-  __int64 v59; // [rsp+70h] [rbp-98h] BYREF
+  RTL_SRWLOCK v56; // [rsp+58h] [rbp-B0h] BYREF
+  RTL_SRWLOCK v57; // [rsp+60h] [rbp-A8h] BYREF
+  RTL_SRWLOCK v58; // [rsp+68h] [rbp-A0h] BYREF
+  RTL_SRWLOCK v59; // [rsp+70h] [rbp-98h] BYREF
   unsigned int v60; // [rsp+78h] [rbp-90h] BYREF
   int v61; // [rsp+7Ch] [rbp-8Ch] BYREF
   unsigned int v62; // [rsp+80h] [rbp-88h] BYREF
-  __int64 v63; // [rsp+88h] [rbp-80h] BYREF
+  RTL_SRWLOCK v63; // [rsp+88h] [rbp-80h] BYREF
   __int128 v64; // [rsp+90h] [rbp-78h] BYREF
   __m128i si128; // [rsp+A0h] [rbp-68h]
   __int128 v66; // [rsp+B0h] [rbp-58h] BYREF
@@ -88,9 +88,9 @@ __int64 __fastcall CDWriteText::CreateTextFormat(CDWriteText *this)
   wil::details::in1diag3 *retaddr; // [rsp+1E0h] [rbp+D8h]
 
   v2 = 0;
-  v58 = 0LL;
+  v58.Ptr = 0LL;
   v3 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 31);
-  v4 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v3 + 136LL);
+  v4 = *(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v3 + 136LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v58);
   v5 = v4(v3, &v58);
   v6 = v5;
@@ -101,17 +101,17 @@ __int64 __fastcall CDWriteText::CreateTextFormat(CDWriteText *this)
       239LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\dwritetext.cpp",
       (const char *)(unsigned int)v5);
-    v37 = v58;
-    if ( v58 )
+    Ptr = v58.Ptr;
+    if ( v58.Ptr )
     {
-      v58 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v37 + 16LL))(v37);
+      v58.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
     }
     return v6;
   }
-  v56 = 0LL;
-  v59 = 0LL;
-  v57 = 0LL;
+  v56.Ptr = 0LL;
+  v59.Ptr = 0LL;
+  v57.Ptr = 0LL;
   UserDefaultLocaleName = GetUserDefaultLocaleName(LocaleName, 85);
   v64 = 0LL;
   si128 = 0LL;
@@ -119,13 +119,13 @@ __int64 __fastcall CDWriteText::CreateTextFormat(CDWriteText *this)
   v9 = 400;
   v10 = 5;
   v11 = (float)*((double *)CDesktopManager::s_pDesktopManagerInstance + 52) * 12.0;
-  v12 = v58;
-  v13 = *(int (__fastcall **)(__int64, char *, __int64 *))(*(_QWORD *)v58 + 24LL);
+  v12 = v58.Ptr;
+  v13 = *(int (__fastcall **)(PVOID, char *, RTL_SRWLOCK *))(*(_QWORD *)v58.Ptr + 24LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v56);
   if ( v13(v12, (char *)this + 224, &v56) >= 0 )
   {
-    v14 = v56;
-    v15 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v56 + 24LL);
+    v14 = v56.Ptr;
+    v15 = *(__int64 (__fastcall **)(PVOID, RTL_SRWLOCK *))(*(_QWORD *)v56.Ptr + 24LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v59);
     v16 = v15(v14, &v59);
     v6 = v16;
@@ -142,34 +142,34 @@ __int64 __fastcall CDWriteText::CreateTextFormat(CDWriteText *this)
       }
       si128 = _mm_load_si128((const __m128i *)&_xmm);
       LOWORD(v64) = 0;
-      v50 = v57;
-      if ( v57 )
+      v50 = v57.Ptr;
+      if ( v57.Ptr )
       {
-        v57 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v50 + 16LL))(v50);
+        v57.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v50 + 16LL))(v50);
       }
-      v51 = v59;
-      if ( v59 )
+      v51 = v59.Ptr;
+      if ( v59.Ptr )
       {
-        v59 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v51 + 16LL))(v51);
+        v59.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v51 + 16LL))(v51);
       }
-      v52 = v56;
-      if ( v56 )
+      v52 = v56.Ptr;
+      if ( v56.Ptr )
       {
-        v56 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v52 + 16LL))(v52);
+        v56.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v52 + 16LL))(v52);
       }
-      v53 = v58;
-      if ( v58 )
+      v53 = v58.Ptr;
+      if ( v58.Ptr )
       {
-        v58 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v53 + 16LL))(v53);
+        v58.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v53 + 16LL))(v53);
       }
       return v6;
     }
-    v17 = v59;
-    v18 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v59 + 48LL);
+    v17 = v59.Ptr;
+    v18 = *(__int64 (__fastcall **)(PVOID, RTL_SRWLOCK *))(*(_QWORD *)v59.Ptr + 48LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v57);
     v19 = v18(v17, &v57);
     v6 = v19;
@@ -186,29 +186,29 @@ __int64 __fastcall CDWriteText::CreateTextFormat(CDWriteText *this)
       }
       si128 = _mm_load_si128((const __m128i *)&_xmm);
       LOWORD(v64) = 0;
-      v46 = v57;
-      if ( v57 )
+      v46 = v57.Ptr;
+      if ( v57.Ptr )
       {
-        v57 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v46 + 16LL))(v46);
+        v57.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v46 + 16LL))(v46);
       }
-      v47 = v59;
-      if ( v59 )
+      v47 = v59.Ptr;
+      if ( v59.Ptr )
       {
-        v59 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v47 + 16LL))(v47);
+        v59.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v47 + 16LL))(v47);
       }
-      v48 = v56;
-      if ( v56 )
+      v48 = v56.Ptr;
+      if ( v56.Ptr )
       {
-        v56 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v48 + 16LL))(v48);
+        v56.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v48 + 16LL))(v48);
       }
-      v49 = v58;
-      if ( v58 )
+      v49 = v58.Ptr;
+      if ( v58.Ptr )
       {
-        v58 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v49 + 16LL))(v49);
+        v58.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v49 + 16LL))(v49);
       }
       return v6;
     }
@@ -216,8 +216,8 @@ __int64 __fastcall CDWriteText::CreateTextFormat(CDWriteText *this)
     v61 = 0;
     if ( UserDefaultLocaleName )
     {
-      v22 = (*(__int64 (__fastcall **)(__int64, WCHAR *, unsigned int *, int *))(*(_QWORD *)v57 + 32LL))(
-              v57,
+      v22 = (*(__int64 (__fastcall **)(PVOID, WCHAR *, unsigned int *, int *))(*(_QWORD *)v57.Ptr + 32LL))(
+              v57.Ptr,
               LocaleName,
               &v60,
               &v61);
@@ -242,8 +242,8 @@ LABEL_93:
         goto LABEL_11;
       }
     }
-    v20 = (*(__int64 (__fastcall **)(__int64, const wchar_t *, unsigned int *, int *))(*(_QWORD *)v57 + 32LL))(
-            v57,
+    v20 = (*(__int64 (__fastcall **)(PVOID, const wchar_t *, unsigned int *, int *))(*(_QWORD *)v57.Ptr + 32LL))(
+            v57.Ptr,
             L"en-us",
             &v60,
             &v61);
@@ -261,29 +261,29 @@ LABEL_93:
       }
       si128 = _mm_load_si128((const __m128i *)&_xmm);
       LOWORD(v64) = 0;
-      v42 = v57;
-      if ( v57 )
+      v42 = v57.Ptr;
+      if ( v57.Ptr )
       {
-        v57 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v42 + 16LL))(v42);
+        v57.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v42 + 16LL))(v42);
       }
-      v43 = v59;
-      if ( v59 )
+      v43 = v59.Ptr;
+      if ( v59.Ptr )
       {
-        v59 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v43 + 16LL))(v43);
+        v59.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v43 + 16LL))(v43);
       }
-      v44 = v56;
-      if ( v56 )
+      v44 = v56.Ptr;
+      if ( v56.Ptr )
       {
-        v56 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v44 + 16LL))(v44);
+        v56.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v44 + 16LL))(v44);
       }
-      v45 = v58;
-      if ( v58 )
+      v45 = v58.Ptr;
+      if ( v58.Ptr )
       {
-        v58 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v45 + 16LL))(v45);
+        v58.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v45 + 16LL))(v45);
       }
       return v6;
     }
@@ -298,7 +298,7 @@ LABEL_11:
       v60 = 0;
     }
     v62 = 0;
-    v23 = (*(__int64 (__fastcall **)(__int64, __int64, unsigned int *))(*(_QWORD *)v57 + 56LL))(v57, v21, &v62);
+    v23 = (*(__int64 (__fastcall **)(PVOID, __int64, unsigned int *))(*(_QWORD *)v57.Ptr + 56LL))(v57.Ptr, v21, &v62);
     v6 = v23;
     if ( v23 < 0 )
     {
@@ -313,29 +313,29 @@ LABEL_11:
       }
       si128 = _mm_load_si128((const __m128i *)&_xmm);
       LOWORD(v64) = 0;
-      v38 = v57;
-      if ( v57 )
+      v38 = v57.Ptr;
+      if ( v57.Ptr )
       {
-        v57 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v38 + 16LL))(v38);
+        v57.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v38 + 16LL))(v38);
       }
-      v39 = v59;
-      if ( v59 )
+      v39 = v59.Ptr;
+      if ( v59.Ptr )
       {
-        v59 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v39 + 16LL))(v39);
+        v59.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v39 + 16LL))(v39);
       }
-      v40 = v56;
-      if ( v56 )
+      v40 = v56.Ptr;
+      if ( v56.Ptr )
       {
-        v56 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v40 + 16LL))(v40);
+        v56.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v40 + 16LL))(v40);
       }
-      v41 = v58;
-      if ( v58 )
+      v41 = v58.Ptr;
+      if ( v58.Ptr )
       {
-        v58 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v41 + 16LL))(v41);
+        v58.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v41 + 16LL))(v41);
       }
       return v6;
     }
@@ -371,11 +371,15 @@ LABEL_11:
       {
         v26 = (__int128 *)v66;
       }
-      (*(void (__fastcall **)(__int64, _QWORD, __int128 *, _QWORD))(*(_QWORD *)v57 + 64LL))(v57, v60, v26, v62 + 1);
+      (*(void (__fastcall **)(PVOID, _QWORD, __int128 *, _QWORD))(*(_QWORD *)v57.Ptr + 64LL))(
+        v57.Ptr,
+        v60,
+        v26,
+        v62 + 1);
     }
-    v9 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v56 + 32LL))(v56);
-    v10 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v56 + 40LL))(v56);
-    v2 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v56 + 48LL))(v56);
+    v9 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v56.Ptr + 32LL))(v56.Ptr);
+    v10 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v56.Ptr + 40LL))(v56.Ptr);
+    v2 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v56.Ptr + 48LL))(v56.Ptr);
     if ( *((_DWORD *)this + 56) )
     {
       v27 = (float)*((int *)this + 56);
@@ -383,7 +387,7 @@ LABEL_11:
       {
         v69 = 0LL;
         v70 = 0;
-        (*(void (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v56 + 88LL))(v56, &v69);
+        (*(void (__fastcall **)(PVOID, __int128 *))(*(_QWORD *)v56.Ptr + 88LL))(v56.Ptr, &v69);
         v11 = v27 / (float)((float)(WORD1(v69) + WORD2(v69)) / (float)(unsigned __int16)v69);
       }
       else
@@ -399,10 +403,10 @@ LABEL_11:
     v68 = 7LL;
     LOWORD(v66) = 0;
   }
-  v63 = 0LL;
+  v63.Ptr = 0LL;
   v28 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 31);
   v29 = *(__int64 (__fastcall **)(__int64, __int128 *, _QWORD, _QWORD, int, int, _DWORD, WCHAR *, char *))(*(_QWORD *)v28 + 120LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 22);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 22);
   v30 = &v64;
   if ( si128.m128i_i64[1] > 7uLL )
   {
@@ -426,29 +430,29 @@ LABEL_11:
   }
   si128 = _mm_load_si128((const __m128i *)&_xmm);
   LOWORD(v64) = 0;
-  v32 = v57;
-  if ( v57 )
+  v32 = v57.Ptr;
+  if ( v57.Ptr )
   {
-    v57 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v32 + 16LL))(v32);
+    v57.Ptr = 0LL;
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v32 + 16LL))(v32);
   }
-  v33 = v59;
-  if ( v59 )
+  v33 = v59.Ptr;
+  if ( v59.Ptr )
   {
-    v59 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v33 + 16LL))(v33);
+    v59.Ptr = 0LL;
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v33 + 16LL))(v33);
   }
-  v34 = v56;
-  if ( v56 )
+  v34 = v56.Ptr;
+  if ( v56.Ptr )
   {
-    v56 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v34 + 16LL))(v34);
+    v56.Ptr = 0LL;
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v34 + 16LL))(v34);
   }
-  v35 = v58;
-  if ( v58 )
+  v35 = v58.Ptr;
+  if ( v58.Ptr )
   {
-    v58 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v35 + 16LL))(v35);
+    v58.Ptr = 0LL;
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v35 + 16LL))(v35);
   }
   return 0LL;
 }

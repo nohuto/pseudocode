@@ -15,7 +15,7 @@
  *     ZwRaiseException
  */
 
-LONG __fastcall LdrpLogFatalUserCallbackException(_EXCEPTION_RECORD *a1, __int64 a2)
+LONG __fastcall LdrpLogFatalUserCallbackException(_EXCEPTION_RECORD *a1, PCONTEXT a2)
 {
   __int64 (__fastcall *v4)(_EXCEPTION_POINTERS *); // rax
   LONG result; // eax
@@ -35,7 +35,7 @@ LONG __fastcall LdrpLogFatalUserCallbackException(_EXCEPTION_RECORD *a1, __int64
   v10 = 0;
   RegHandle = 0LL;
   ExceptionPointers.ExceptionRecord = a1;
-  ExceptionPointers.ContextRecord = (PCONTEXT)a2;
+  ExceptionPointers.ContextRecord = a2;
   v4 = (__int64 (__fastcall *)(_EXCEPTION_POINTERS *))RtlDecodePointer(RtlpUnhandledExceptionFilter);
   if ( v4 )
   {
@@ -57,16 +57,16 @@ LONG __fastcall LdrpLogFatalUserCallbackException(_EXCEPTION_RECORD *a1, __int64
       Length = ProcessParameters->ImagePathName.Length;
       v14[2] = Buffer;
       v16 = 0;
-      EtwpEventWriteFull(RegHandle, (__int64)&FatalUserCallbackException, 0LL, 0, 0, 0LL, 0LL, 2u, (__int64)v14);
+      EtwpEventWriteFull(RegHandle, &FatalUserCallbackException, 0LL, 0, 0, 0LL, 0LL, 2u, (__int64)v14);
       EtwNotificationUnregister(RegHandle, 0LL);
     }
-    ExceptionRecord.ExceptionAddress = *(void **)(a2 + 248);
+    ExceptionRecord.ExceptionAddress = (void *)a2->Rip;
     v8 = a1->ExceptionFlags | 1;
     ExceptionRecord.ExceptionCode = -1073740771;
     ExceptionRecord.ExceptionFlags = v8;
     ExceptionRecord.ExceptionRecord = a1;
     ExceptionRecord.NumberParameters = 0;
-    v9 = ZwRaiseException(&ExceptionRecord, (PCONTEXT)a2, 0);
+    v9 = ZwRaiseException(&ExceptionRecord, a2, 0);
     RtlRaiseStatus(v9);
   }
   return result;

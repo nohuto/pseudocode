@@ -11,7 +11,7 @@
 void __fastcall UwpWindowEventDispatcher::BoostShellPriority(RTL_SRWLOCK *a1, int a2)
 {
   RTL_SRWLOCK *v2; // rdi
-  int *v5; // rcx
+  RTL_SRWLOCK *v5; // rcx
   HANDLE CurrentProcess; // rax
   NTSTATUS v7; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
@@ -19,10 +19,10 @@ void __fastcall UwpWindowEventDispatcher::BoostShellPriority(RTL_SRWLOCK *a1, in
 
   v2 = a1 + 59;
   AcquireSRWLockExclusive(a1 + 59);
-  v5 = (int *)&a1[61];
+  v5 = a1 + 61;
   if ( !a2 )
   {
-    ++*(_QWORD *)v5;
+    ++v5->Ptr;
   }
   ViewManagerInteropTraceLogging::ShellPriorityChanged<unsigned __int64 &>(v5);
   ProcessInformation = 1;

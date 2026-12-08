@@ -21,9 +21,9 @@ __int64 __fastcall TouchEdgeGripperHost::XamlHostThreadProc(TouchEdgeGripperHost
 {
   HANDLE CurrentThread; // rax
   HRESULT v3; // eax
-  __int64 *v4; // rax
-  __int64 *v5; // rax
-  __int64 *v6; // rax
+  struct IUnknown *v4; // rax
+  struct IUnknown *v5; // rax
+  struct IUnknown *v6; // rax
   void *v7; // rdx
   const char *v8; // r9
   DWORD v9; // ebx
@@ -34,8 +34,8 @@ __int64 __fastcall TouchEdgeGripperHost::XamlHostThreadProc(TouchEdgeGripperHost
   HANDLE pHandles[3]; // [rsp+40h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
   DWORD dwindex; // [rsp+68h] [rbp+10h] BYREF
-  __int64 v19; // [rsp+70h] [rbp+18h] BYREF
-  __int64 v20; // [rsp+78h] [rbp+20h] BYREF
+  struct IUnknown v19; // [rsp+70h] [rbp+18h] BYREF
+  struct IUnknown v20; // [rsp+78h] [rbp+20h] BYREF
 
   TouchEdgeGestureTelemetry::XamlHostThreadStarted((__int64)this);
   CurrentThread = GetCurrentThread();
@@ -50,18 +50,18 @@ __int64 __fastcall TouchEdgeGripperHost::XamlHostThreadProc(TouchEdgeGripperHost
   }
   dwindex = 0;
   v13 = 0LL;
-  v20 = 0LL;
-  v19 = 0LL;
+  v20.lpVtbl = 0LL;
+  v19.lpVtbl = 0LL;
   try
   {
-    v4 = winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication::Current(&v14);
+    v4 = (struct IUnknown *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication::Current(&v14);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v13, v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
-    v5 = winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(&v14);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v20, v5);
+    v5 = (struct IUnknown *)winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(&v14);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v20, v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
-    v6 = winrt::Windows::System::DispatcherQueue::GetForCurrentThread(&v14);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v19, v6);
+    v6 = (struct IUnknown *)winrt::Windows::System::DispatcherQueue::GetForCurrentThread(&v14);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v19, v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
     wil::AcquireSRWLockExclusive(&v14, (RTL_SRWLOCK *)this + 29);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 10, &v20);

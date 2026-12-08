@@ -21,10 +21,10 @@ __int64 __fastcall RaidGetTcgConfigInformation(int *a1, __int64 a2, char *a3)
   unsigned int v14; // eax
   int v15; // ecx
   int v16; // edx
-  int *v17; // rax
+  __int64 v17; // rax
   unsigned int v18; // edx
   int v19; // ecx
-  int *v20; // rdx
+  _DWORD *v20; // rdx
   unsigned int v21; // ecx
   int v22; // eax
   PVOID P; // [rsp+68h] [rbp+20h] BYREF
@@ -60,7 +60,7 @@ __int64 __fastcall RaidGetTcgConfigInformation(int *a1, __int64 a2, char *a3)
       *(_DWORD *)(a2 + 12) = v15;
       *(_DWORD *)(a2 + 12) = v15 ^ ((unsigned __int8)v15 ^ (unsigned __int8)(4 * *(_BYTE *)(v9 + 97))) & 4;
       v16 = *(_DWORD *)(a2 + 16) ^ (*(_DWORD *)(a2 + 16) ^ *(unsigned __int8 *)(v9 + 149)) & 1;
-      v17 = (int *)(a2 + 16);
+      v17 = a2 + 16;
       *(_DWORD *)(a2 + 16) = v16;
       if ( !*(_BYTE *)(v9 + 149) )
       {
@@ -70,22 +70,22 @@ __int64 __fastcall RaidGetTcgConfigInformation(int *a1, __int64 a2, char *a3)
         }
         else
         {
-          v17 = (int *)(a2 + 16);
+          v17 = a2 + 16;
         }
       }
       v18 = v13 | v16 & 0xFFFFFFFD;
       *v12 = v18;
       v19 = v18 ^ ((unsigned __int8)v18 ^ (unsigned __int8)(4 * *(_BYTE *)(v9 + 53))) & 4;
-      v20 = v17;
+      v20 = (_DWORD *)v17;
       *v12 = v19;
       if ( *(_BYTE *)(v9 + 53) )
       {
         v19 |= 8u;
-        v20 = (int *)(a2 + 16);
+        v20 = (_DWORD *)(a2 + 16);
         *v12 = v19;
         if ( *(_BYTE *)(v9 + 152) )
         {
-          v20 = v17;
+          v20 = (_DWORD *)v17;
           if ( *(_BYTE *)(v9 + 153) )
           {
             if ( *(_BYTE *)(v9 + 134) )

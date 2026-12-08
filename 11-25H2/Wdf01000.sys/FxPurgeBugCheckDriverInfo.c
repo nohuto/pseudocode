@@ -11,38 +11,41 @@ void __fastcall FxPurgeBugCheckDriverInfo(_FX_DRIVER_GLOBALS *FxDriverGlobals)
   KIRQL v2; // al
   __int64 BugCheckDriverInfoIndex; // rbx
   KIRQL v4; // si
-  _FX_DRIVER_GLOBALS **v5; // rcx
+  _FX_DUMP_DRIVER_INFO_ENTRY *v5; // rcx
   __int64 v6; // rax
 
-  v2 = KeAcquireSpinLockRaiseToDpc(&qword_1400C7FD0);
+  v2 = KeAcquireSpinLockRaiseToDpc(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock);
   BugCheckDriverInfoIndex = FxDriverGlobals->BugCheckDriverInfoIndex;
   v4 = v2;
   if ( (_DWORD)BugCheckDriverInfoIndex )
   {
-    if ( qword_1400C7FF0 )
+    if ( FxLibraryGlobals.BugCheckDriverInfo )
     {
-      if ( (unsigned int)BugCheckDriverInfoIndex < unk_1400C7FE8 )
+      if ( (unsigned int)BugCheckDriverInfoIndex < FxLibraryGlobals.BugCheckDriverInfoIndex )
       {
-        v5 = (_FX_DRIVER_GLOBALS **)((char *)qword_1400C7FF0 + 56 * BugCheckDriverInfoIndex);
-        if ( *v5 == FxDriverGlobals )
+        v5 = &FxLibraryGlobals.BugCheckDriverInfo[BugCheckDriverInfoIndex];
+        if ( v5->FxDriverGlobals == FxDriverGlobals )
         {
-          if ( unk_1400C7FE8 - (_DWORD)BugCheckDriverInfoIndex != 1 )
+          if ( FxLibraryGlobals.BugCheckDriverInfoIndex - (_DWORD)BugCheckDriverInfoIndex != 1 )
           {
-            memmove(v5, v5 + 7, 56LL * (unsigned int)(unk_1400C7FE8 - BugCheckDriverInfoIndex - 1));
+            memmove(
+              v5,
+              &v5[1],
+              56LL * (unsigned int)(FxLibraryGlobals.BugCheckDriverInfoIndex - BugCheckDriverInfoIndex - 1));
           }
-          if ( (unsigned int)BugCheckDriverInfoIndex < --unk_1400C7FE8 )
+          if ( (unsigned int)BugCheckDriverInfoIndex < --FxLibraryGlobals.BugCheckDriverInfoIndex )
           {
             do
             {
               v6 = (unsigned int)BugCheckDriverInfoIndex;
               LODWORD(BugCheckDriverInfoIndex) = BugCheckDriverInfoIndex + 1;
-              --*(_DWORD *)(*((_QWORD *)qword_1400C7FF0 + 7 * v6) + 356LL);
+              --FxLibraryGlobals.BugCheckDriverInfo[v6].FxDriverGlobals->BugCheckDriverInfoIndex;
             }
-            while ( (unsigned int)BugCheckDriverInfoIndex < unk_1400C7FE8 );
+            while ( (unsigned int)BugCheckDriverInfoIndex < FxLibraryGlobals.BugCheckDriverInfoIndex );
           }
         }
       }
     }
   }
-  KeReleaseSpinLock(&qword_1400C7FD0, v4);
+  KeReleaseSpinLock(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock, v4);
 }

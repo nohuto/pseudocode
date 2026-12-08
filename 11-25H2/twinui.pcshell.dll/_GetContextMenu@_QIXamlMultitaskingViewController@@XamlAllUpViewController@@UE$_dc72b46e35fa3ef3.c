@@ -40,11 +40,11 @@ void __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpView
 {
   char v5; // si
   __int64 *v6; // r13
-  CWin32ApplicationView *v7; // rbx
+  struct IUnknown *v7; // rbx
   struct IUnknown *v8; // r15
   HSTRING v9; // rax
   CWin32ApplicationView *v10; // rbx
-  __int64 v11; // rcx
+  struct IUnknown *v11; // rcx
   CWin32ApplicationView *v12; // r14
   __int64 v13; // rbx
   TabletModeHelpers *v14; // rcx
@@ -78,18 +78,18 @@ void __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpView
   LODWORD(string) = 0;
   v6 = (__int64 *)(a1 + 208);
   __abi_winrt_ptr_assign((_QWORD *)(a1 + 208), a3);
-  v7 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(a2);
+  v7 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(a2);
   string = (HSTRING)v7;
-  v8 = (struct IUnknown *)__abi_winrt_ptr_ctor((__int64)v7);
+  v8 = (struct IUnknown *)__abi_winrt_ptr_ctor(v7);
   v36[1] = (__int64)v8;
-  __abi_winrt_ptr_dtor(v7);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v7);
   string = (HSTRING)Platform::Details::Heap::Allocate(136LL, 176LL);
   v9 = (HSTRING)Platform::Collections::Vector<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,std::equal_to<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>,1>::Vector<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,std::equal_to<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>,1>((__int64)string);
   v10 = (CWin32ApplicationView *)v9;
   string = v9;
   if ( v9 )
   {
-    v11 = (__int64)(v9 + 2);
+    v11 = (struct IUnknown *)(v9 + 2);
   }
   else
   {

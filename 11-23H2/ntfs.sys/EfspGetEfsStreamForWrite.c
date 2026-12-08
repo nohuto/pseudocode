@@ -24,7 +24,7 @@ __int64 __fastcall EfspGetEfsStreamForWrite(_DWORD *a1, unsigned int a2, _QWORD 
   result = EfspGetHeaderType(a1, a2, &v8, &v9);
   if ( (int)result >= 0 && v9 )
   {
-    result = EfspAquirePFileStream(a1, a3);
+    result = EfspAquirePFileStream((UUID *)a1, a3);
     if ( (int)result >= 0 )
     {
       *a4 -= 32;

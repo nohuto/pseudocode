@@ -24,7 +24,7 @@ __int64 __fastcall CDCompTaskGroupThumbnail_Legacy::RuntimeClassInitialize(
   __int64 v13; // [rsp+40h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
-  updated = CDCompMultiWindowThumbnail::RuntimeClassInitialize((__int64)this, a2, (__int64)a3, a4, a5, a6, a7, 1, v13);
+  updated = CDCompMultiWindowThumbnail::RuntimeClassInitialize((__int64)this, a2, a3, a4, a5, a6, a7, 1, v13);
   if ( updated < 0 )
   {
     v11 = 2843LL;

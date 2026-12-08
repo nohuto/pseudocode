@@ -12,15 +12,15 @@
  *     ObfDereferenceObjectWithTag
  */
 
-__int64 __fastcall IopDequeueIrpFromFileObject(__int64 a1, __int64 a2)
+__int64 __fastcall IopDequeueIrpFromFileObject(IRP *a1, __int64 a2)
 {
   volatile signed __int64 *v2; // rsi
   KIRQL v4; // al
-  _QWORD *v5; // rdx
+  LIST_ENTRY *p_ThreadListEntry; // rdx
   unsigned __int64 v6; // rbx
-  __int64 v7; // rcx
-  _QWORD *v8; // rax
-  __int64 v9; // rcx
+  struct _LIST_ENTRY *Flink; // rcx
+  struct _LIST_ENTRY *Blink; // rax
+  PIO_APC_ROUTINE UserApcRoutine; // rcx
   __int64 result; // rax
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -28,21 +28,21 @@ __int64 __fastcall IopDequeueIrpFromFileObject(__int64 a1, __int64 a2)
 
   v2 = (volatile signed __int64 *)(a2 + 184);
   v4 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a2 + 184));
-  v5 = (_QWORD *)(a1 + 32);
+  p_ThreadListEntry = &a1->ThreadListEntry;
   v6 = v4;
-  v7 = *(_QWORD *)(a1 + 32);
-  v8 = *(_QWORD **)(a1 + 40);
-  if ( *(_QWORD *)(v7 + 8) != a1 + 32 || (_QWORD *)*v8 != v5 )
+  Flink = a1->ThreadListEntry.Flink;
+  Blink = a1->ThreadListEntry.Blink;
+  if ( Flink->Blink != &a1->ThreadListEntry || Blink->Flink != p_ThreadListEntry )
   {
     __fastfail(3u);
   }
-  *v8 = v7;
-  *(_QWORD *)(v7 + 8) = v8;
-  v9 = *(_QWORD *)(a1 + 88);
-  *(_QWORD *)(a1 + 40) = a1 + 32;
-  *v5 = v5;
-  ObfDereferenceObjectWithTag((PVOID)(v9 & 0xFFFFFFFFFFFFFFF9uLL), 'pCoI');
-  *(_DWORD *)(a1 + 16) = *(_DWORD *)(a1 + 16) & 0xFFFF5FFF | 0x8000;
+  Blink->Flink = Flink;
+  Flink->Blink = Blink;
+  UserApcRoutine = a1->Overlay.AsynchronousParameters.UserApcRoutine;
+  a1->ThreadListEntry.Blink = &a1->ThreadListEntry;
+  p_ThreadListEntry->Flink = p_ThreadListEntry;
+  ObfDereferenceObjectWithTag((PVOID)((unsigned __int64)UserApcRoutine & 0xFFFFFFFFFFFFFFF9uLL), 'pCoI');
+  a1->Flags = a1->Flags & 0xFFFF5FFF | 0x8000;
   result = KxReleaseSpinLock(v2);
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -59,7 +59,7 @@ __int64 __fastcall IopDequeueIrpFromFileObject(__int64 a1, __int64 a2)
       SchedulerAssist[5] &= result;
       if ( v13 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

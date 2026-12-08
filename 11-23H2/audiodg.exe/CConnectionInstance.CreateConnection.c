@@ -70,11 +70,11 @@ LABEL_7:
   }
   if ( v6 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_5af45e929a4337b0b73e98b99732a783_Traceguids, v6);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_5af45e929a4337b0b73e98b99732a783_Traceguids, v6);
     }
     AudDGTraceLoggingErrorHelper("CConnectionInstance::CreateConnection", 98, v6);
   }

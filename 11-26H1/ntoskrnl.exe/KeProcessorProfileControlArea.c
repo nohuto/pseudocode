@@ -49,7 +49,7 @@ __int64 __fastcall KeProcessorProfileControlArea(__int64 a1, int a2, char a3)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  if ( KiIsIntelPebsSupported((__int64)KeGetCurrentPrcb(), v8) )
+  if ( KiIsIntelPebsSupported(KeGetCurrentPrcb(), v8) )
   {
     if ( v5 )
     {

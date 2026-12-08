@@ -63,7 +63,7 @@ __int64 __fastcall MiInitializeSystemImageRegion(__int64 a1)
       {
         return 0LL;
       }
-      RtlClearBitsEx((__int64)&qword_140E2F170, i, 0x8000uLL);
+      RtlClearBitsEx((_RTL_BITMAP_EX *)&qword_140E2F170, i, 0x8000uLL);
     }
     v7 += 4096LL;
     ++v8;

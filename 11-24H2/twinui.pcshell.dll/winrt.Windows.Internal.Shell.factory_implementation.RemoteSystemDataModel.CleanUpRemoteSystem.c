@@ -52,7 +52,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
         &v10,
         v4);
       winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Remove(
-        (__int64 *)this + 19,
+        (struct IUnknown *)this + 19,
         &v10);
       winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper::DeleteWindow(
         *((winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper **)this + 4),

@@ -88,7 +88,7 @@ LABEL_32:
   VirtualStoreRoot = CmRealKCBToVirtualPath(BugCheckParameter2, 0LL, a2, &DestinationString);
   if ( VirtualStoreRoot >= 0 )
   {
-    if ( (int)CmpBuildVirtualReplicationStack(BugCheckParameter2, (__int64)&DestinationString, &v22, &P) >= 0 )
+    if ( (int)CmpBuildVirtualReplicationStack(BugCheckParameter2, &DestinationString, &v22, &P) >= 0 )
     {
       v11 = v22;
       v12 = (char *)P;

@@ -111,7 +111,7 @@ void __fastcall NtfsTelemetryPeriodicDeleteFileSummary(__int64 a1, __int64 a2)
     {
       v13 = *(_WORD *)(v14 + 1476);
       v5 = (KeQueryUnbiasedInterruptTime() - qword_1400994D8) / 0xA / 0x3E8 / 0x3E8;
-      NtfsRepairGetVolumeId(a1, a2, 1, (__int64)&UnicodeString, v12);
+      NtfsRepairGetVolumeId(a1, a2, 1, &UnicodeString, v12);
       v6 = v14;
       v7 = *(_DWORD *)(v14 + 1480)
          + *(_DWORD *)(v14 + 1484)

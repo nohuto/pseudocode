@@ -70,7 +70,7 @@ void __fastcall NtfsRestartUsnJournalWorker(__int64 a1)
   }
   NtfsExtendedCompleteRequestInternal(a1, 0LL, v6, 1, 1);
   *(_DWORD *)(a1 + 12) &= ~0x10000u;
-  NtfsAcquireExclusiveVcb(a1, v2, 0);
+  NtfsAcquireExclusiveVcb((GUID *)a1, v2, 0);
   _InterlockedDecrement((volatile signed __int32 *)(v2 + 284));
   NtfsReleaseVcbCheckDelete(a1, v2);
   NtfsCleanupIrpContext(a1, 1);

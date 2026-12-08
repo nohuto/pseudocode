@@ -104,7 +104,18 @@ NTSTATUS __stdcall ObOpenObjectByPointer(
         }
         PassedAccessState = (PACCESS_STATE)v17;
       }
-      v15 = ObpCreateHandle(1LL, Object, 0LL, PassedAccessState, 0, HandleAttributes, AccessMode, 0LL, 0, 0LL, Handle);
+      v15 = ObpCreateHandle(
+              1u,
+              (char *)Object,
+              0,
+              (__int64)PassedAccessState,
+              0,
+              HandleAttributes,
+              AccessMode,
+              0LL,
+              0,
+              0LL,
+              (__int64 *)Handle);
       if ( v15 < 0 )
       {
         ObfDereferenceObjectWithTag(Object, 'nHbO');

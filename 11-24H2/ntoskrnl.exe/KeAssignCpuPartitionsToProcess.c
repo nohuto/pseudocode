@@ -126,8 +126,8 @@ LABEL_37:
       while ( (unsigned int)v16 < (unsigned int)v4 );
     }
     KiAdjustProcessCpuSetsAfterCpuPartitionChange(a3, v9, v8, v33, (__int64)v35);
-    KiUpdateProcessAvailableCpuState(a3, 1);
-    KiNotifyAvailableCpusChangeProcess(a3);
+    KiUpdateProcessAvailableCpuState((struct _KPROCESS *)a3, 1);
+    KiNotifyAvailableCpusChangeProcess((struct _KPROCESS *)a3);
     KiReleaseCpuPartitionAssignmentLock(v37);
     *v11 = 0LL;
   }

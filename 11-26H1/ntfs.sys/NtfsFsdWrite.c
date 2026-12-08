@@ -212,7 +212,7 @@ LABEL_18:
       }
       if ( (*((_BYTE *)v4 + 33) & 4) != 0 )
       {
-        v19 = NtfsCompleteMdl((__int64)v4, (__int64)a2);
+        v19 = NtfsCompleteMdl((__int64)v4, a2);
       }
       else
       {
@@ -226,7 +226,7 @@ LABEL_18:
         IoGetStackLimits(&LowLimit, &HighLimit);
         if ( (unsigned __int64)&HighLimit - LowLimit <= v18 )
         {
-          v19 = NtfsCommonWriteOnNewStack((__int64)v4, (__int64)a2, (__int64)v5, v30);
+          v19 = NtfsCommonWriteOnNewStack((__int64)v4, a2, (__int64)v5, v30);
         }
         else
         {

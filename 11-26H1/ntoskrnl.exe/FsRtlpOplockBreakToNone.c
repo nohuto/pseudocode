@@ -21,7 +21,7 @@
 
 __int64 __fastcall FsRtlpOplockBreakToNone(
         __int64 a1,
-        __int64 a2,
+        struct _IO_STACK_LOCATION *a2,
         __int64 a3,
         int a4,
         int a5,
@@ -98,8 +98,7 @@ __int64 __fastcall FsRtlpOplockBreakToNone(
       *(_QWORD *)a1 = 0LL;
       *(_DWORD *)(a1 + 144) |= 0x200u;
 LABEL_14:
-      if ( (a4 & 8) != 0
-        || !FsRtlpOplockKeysEqual(*(struct _FILE_OBJECT **)(a2 + 48), *(struct _FILE_OBJECT **)(a1 + 8), 0) )
+      if ( (a4 & 8) != 0 || !FsRtlpOplockKeysEqual(a2->FileObject, *(struct _FILE_OBJECT **)(a1 + 8), 0) )
       {
         if ( (a4 & 1) != 0 )
         {
@@ -111,7 +110,7 @@ LABEL_14:
           FsRtlpModifyThreadPriorities(a1, 0LL, 1);
           FsRtlpOplockSendModernAppTermination(a1, 0LL);
           *a8 = 0;
-          return FsRtlpWaitOnIrp(a1, a3, a6, a7, &v21, 0, a9);
+          return FsRtlpWaitOnIrp(a1, (IRP *)a3, a6, a7, &v21, 0, a9);
         }
         return 3221227785LL;
       }

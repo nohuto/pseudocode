@@ -48,7 +48,7 @@ char __fastcall Rtl::KArray<KRef<NDIS_BIND_PROTOCOL_DRIVER>,1>::reserve(unsigned
           {
             do
             {
-              KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)*v8 + v5++);
+              KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((KRef<NDIS_BIND_PROTOCOL_DRIVER> *)*v8 + v5++);
             }
             while ( v5 < a1[1] );
             v8 = (PVOID *)(a1 + 2);

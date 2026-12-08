@@ -75,11 +75,11 @@ __int64 __fastcall DpiPanelBufferingSetAutomaticPolicy(__int64 a1, unsigned int 
         }
         return 3221225659LL;
       }
-      v9 = DpiAcquireCoreSyncAccessSafe(a1, 1);
+      v9 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1);
       if ( (v9 & 0xC0000000) != 0xC0000000 )
       {
         v13 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD))(v10 + 6512))(*(_QWORD *)(v10 + 6464), a2, v3);
-        DpiReleaseCoreSyncAccessSafe(a1, 1, v14);
+        DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1, v14);
         DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v19);
         if ( v21 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
         {

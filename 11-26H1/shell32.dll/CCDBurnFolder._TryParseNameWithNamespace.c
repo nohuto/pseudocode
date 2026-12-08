@@ -67,10 +67,10 @@ __int64 __fastcall CCDBurnFolder::_TryParseNameWithNamespace(
         return (unsigned int)v13;
       }
     }
-    v13 = BindCtx_AddObjectParam_1((__int64)ppbc);
+    v13 = BindCtx_AddObjectParam_1(ppbc);
     if ( v13 < 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)&ppbc);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&ppbc);
       return (unsigned int)v13;
     }
     v15 = *(__int64 **)a2;

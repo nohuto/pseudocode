@@ -82,20 +82,20 @@ __int64 __fastcall SetPointerShapeForDisplaySource(
   void *v43; // rcx
   UINT v44; // eax
   void *v45; // rcx
-  int v46; // r11d
-  int v47; // ecx
+  __int32 v46; // r11d
+  __int32 v47; // ecx
   __m128i v48; // xmm0
   int v49; // r8d
   int v50; // r10d
   bool v51; // zf
-  int v52; // r15d
-  int v53; // r9d
+  __int32 v52; // r15d
+  __int32 v53; // r9d
   signed int v54; // r12d
   signed int v55; // r15d
-  int v56; // eax
+  __int32 v56; // eax
   const struct _DXGKARG_SETPOINTERPOSITION *v57; // rcx
   int v58; // r9d
-  int v59; // eax
+  __int32 v59; // eax
   int v60; // eax
   __int64 v61; // rdx
   int v62; // r10d
@@ -103,15 +103,15 @@ __int64 __fastcall SetPointerShapeForDisplaySource(
   INT v64; // r8d
   INT v65; // edx
   UINT v66; // r8d
-  int v67; // r9d
+  __int32 v67; // r9d
   __int64 v68; // r8
   struct _DXGKARG_SETPOINTERSHAPE *v69; // rax
   const struct _DXGKARG_SETPOINTERSHAPE *v70; // r15
   __int64 v71; // r8
   __int64 v72; // rcx
   __int64 v73; // r8
-  char v74; // al
-  struct DISPLAY_SOURCE *PrimaryDisplaySource; // r15
+  __int8 v74; // al
+  __m128i *PrimaryDisplaySource; // r15
   struct _DXGKARG_SETPOINTERSHAPE *v76; // rax
   struct _DXGKARG_SETPOINTERSHAPE *v77; // rbx
   void *v78; // rcx
@@ -129,10 +129,10 @@ __int64 __fastcall SetPointerShapeForDisplaySource(
   char v91; // [rsp+50h] [rbp-B0h] BYREF
   char v92; // [rsp+51h] [rbp-AFh] BYREF
   int v93; // [rsp+54h] [rbp-ACh]
-  int v94; // [rsp+58h] [rbp-A8h]
+  __int32 v94; // [rsp+58h] [rbp-A8h]
   int v95; // [rsp+5Ch] [rbp-A4h] BYREF
   _BYTE v96[16]; // [rsp+60h] [rbp-A0h] BYREF
-  int v97; // [rsp+70h] [rbp-90h]
+  __int32 v97; // [rsp+70h] [rbp-90h]
   int v98; // [rsp+74h] [rbp-8Ch]
   int v99; // [rsp+78h] [rbp-88h]
   INT v100; // [rsp+7Ch] [rbp-84h]
@@ -596,7 +596,7 @@ LABEL_101:
   {
     goto LABEL_114;
   }
-  PrimaryDisplaySource = SESSION_VIEW::GetPrimaryDisplaySource(v104);
+  PrimaryDisplaySource = (__m128i *)SESSION_VIEW::GetPrimaryDisplaySource(v104);
   ADAPTER_DISPLAY::SavePointerInfo(
     *(ADAPTER_DISPLAY **)(v14 + 3168),
     v110.VidPnSourceId,
@@ -624,7 +624,7 @@ LABEL_101:
     v77->XHot = a3->XHot;
     v77->YHot = a3->YHot;
   }
-  if ( this == (__m128i *)PrimaryDisplaySource )
+  if ( this == PrimaryDisplaySource )
   {
     DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v96);
     COREADAPTERACCESS::Release((COREADAPTERACCESS *)v111);

@@ -26,8 +26,8 @@ __int64 __fastcall CEndpointCharacteristics::SetCurrentEffectPackInternal(
   _RTL_CRITICAL_SECTION *v4; // rbx
   __int64 v5; // r8
   __int64 v6; // r9
-  _QWORD *p_Type; // rbx
-  _QWORD *v8; // r14
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rbx
+  _RTL_CRITICAL_SECTION_DEBUG *v8; // r14
   _DWORD *v9; // rcx
   _QWORD *LockSemaphore; // rax
   PROPVARIANT *p_pvar; // rax
@@ -49,11 +49,11 @@ __int64 __fastcall CEndpointCharacteristics::SetCurrentEffectPackInternal(
   v4 = this + 8;
   EnterCriticalSection(this + 8);
   v18 = v4;
-  p_Type = &this[9].DebugInfo->Type;
-  v8 = *(_QWORD **)&this[9].LockCount;
-  while ( p_Type != v8 )
+  DebugInfo = this[9].DebugInfo;
+  v8 = *(_RTL_CRITICAL_SECTION_DEBUG **)&this[9].LockCount;
+  while ( DebugInfo != v8 )
   {
-    std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(&v21, p_Type);
+    std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(&v21, DebugInfo);
     Buf1 = *(_OWORD *)*((_QWORD *)v21 + 196);
     if ( !memcmp_0(&Buf1, Buf2, 0x10uLL) )
     {
@@ -138,7 +138,7 @@ __int64 __fastcall CEndpointCharacteristics::SetCurrentEffectPackInternal(
     {
       std::_Ref_count_base::_Decref(v22);
     }
-    p_Type += 2;
+    DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)((char *)DebugInfo + 16);
   }
   v17 = *(_DWORD **)&this[207].LockCount;
   if ( *v17 > 5u )

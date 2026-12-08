@@ -36,13 +36,13 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsPackageInstalled(
   __int64 v11; // rcx
   signed int v12; // eax
   bool v13; // bl
-  __int64 *v14; // rax
-  __int64 *v15; // [rsp+20h] [rbp-98h] BYREF
+  struct IUnknown *v14; // rax
+  RTL_SRWLOCK v15; // [rsp+20h] [rbp-98h] BYREF
   volatile signed __int32 *v16; // [rsp+28h] [rbp-90h] BYREF
   __int64 *v17; // [rsp+30h] [rbp-88h] BYREF
   __int64 v18; // [rsp+38h] [rbp-80h] BYREF
-  __int64 v19; // [rsp+40h] [rbp-78h] BYREF
-  __int64 v20; // [rsp+48h] [rbp-70h] BYREF
+  struct IUnknown v19; // [rsp+40h] [rbp-78h] BYREF
+  struct IUnknown v20; // [rsp+48h] [rbp-70h] BYREF
   unsigned __int64 v21; // [rsp+50h] [rbp-68h] BYREF
   __int64 v22; // [rsp+58h] [rbp-60h] BYREF
   __int128 v23; // [rsp+60h] [rbp-58h]
@@ -65,7 +65,7 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsPackageInstalled(
   if ( *(_DWORD *)a3 || *((_WORD *)a3 + 2) || *((_WORD *)a3 + 3) )
   {
     winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::begin(
-      &v15,
+      (__int64 **)&v15,
       &v26);
     v18 = 0LL;
     while ( !winrt::Windows::Foundation::operator==(&v26, &v18) )
@@ -88,9 +88,9 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsPackageInstalled(
       _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v19);
       if ( v13 )
       {
-        v14 = winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
-                &v17,
-                &v20);
+        v14 = (struct IUnknown *)winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
+                                   &v17,
+                                   &v20);
         winrt::impl::consume_Windows_ApplicationModel_IPackageId<winrt::Windows::ApplicationModel::IPackageId>::Version(
           v14,
           &v21);
@@ -116,7 +116,7 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsPackageInstalled(
   {
     v25.lpVtbl = 0LL;
     v7 = winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::begin(
-           &v15,
+           (__int64 **)&v15,
            &v26);
     v8 = winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v7, &v25) ^ 1;
     _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v26);

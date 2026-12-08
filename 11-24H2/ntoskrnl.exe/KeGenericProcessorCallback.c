@@ -25,11 +25,12 @@
  *     memset_0
  */
 
-__int64 __fastcall KeGenericProcessorCallback(
-        __int64 *a1,
+__int64 KeGenericProcessorCallback(
+        struct _KAFFINITY_EX *a1,
         char (__fastcall *a2)(__int64 a1, __int64 a2),
         __int64 a3,
-        int a4)
+        int a4,
+        ...)
 {
   _KTHREAD *CurrentThread; // rsi
   _GROUP_AFFINITY *p_PreviousAffinity; // r12
@@ -37,34 +38,36 @@ __int64 __fastcall KeGenericProcessorCallback(
   KPRIORITY v10; // r15d
   unsigned __int64 v11; // rdx
   unsigned __int16 v12; // r8
-  unsigned int v13; // ecx
+  unsigned int Count; // ecx
   unsigned __int64 v14; // rcx
   unsigned __int8 CurrentIrql; // di
-  __int64 v19; // [rsp+38h] [rbp-C8h]
-  unsigned __int16 v20; // [rsp+40h] [rbp-C0h]
+  __int64 v16; // rdx
+  __int64 result; // rax
+  __int64 v20; // [rsp+38h] [rbp-C8h]
+  unsigned __int16 v21; // [rsp+40h] [rbp-C0h]
   _GROUP_AFFINITY Affinity; // [rsp+48h] [rbp-B8h] BYREF
   _GROUP_AFFINITY PreviousAffinity; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v23; // [rsp+70h] [rbp-90h] BYREF
-  _QWORD v24[33]; // [rsp+78h] [rbp-88h] BYREF
+  __int64 v24; // [rsp+70h] [rbp-90h] BYREF
+  _QWORD v25[33]; // [rsp+78h] [rbp-88h] BYREF
 
   Affinity = 0LL;
-  memset_0(&v23, 0, 0x108uLL);
-  v20 = 0;
+  memset_0(&v24, 0, 0x108uLL);
+  v21 = 0;
   PreviousAffinity = 0LL;
   if ( !a1 )
   {
-    v23 = 2097153LL;
-    a1 = &v23;
-    memset_0(v24, 0, 0x100uLL);
-    if ( (_WORD)v23 )
+    v24 = 2097153LL;
+    a1 = (struct _KAFFINITY_EX *)&v24;
+    memset_0(v25, 0, 0x100uLL);
+    if ( (_WORD)v24 )
     {
 LABEL_3:
-      v24[0] |= 1uLL;
+      v25[0] |= 1uLL;
       goto LABEL_4;
     }
-    if ( WORD1(v23) )
+    if ( WORD1(v24) )
     {
-      LOWORD(v23) = 1;
+      LOWORD(v24) = 1;
       goto LABEL_3;
     }
   }
@@ -83,19 +86,19 @@ LABEL_4:
     }
     else
     {
-      KeSetPriorityBoost((__int64)CurrentThread, 15);
+      KeSetPriorityBoost(CurrentThread, 15);
     }
   }
-  v11 = a1[1];
+  v11 = a1->Bitmap[0];
 LABEL_8:
-  v12 = v20;
+  v12 = v21;
   if ( a1 )
   {
-    v13 = *(unsigned __int16 *)a1;
+    Count = a1->Count;
   }
   else
   {
-    v13 = v20 + 1;
+    Count = v21 + 1;
   }
   while ( 1 )
   {
@@ -103,7 +106,7 @@ LABEL_8:
     {
       _BitScanForward64(&v14, v11);
       Affinity.Group = v12;
-      v19 = v11 & ~(1LL << v14);
+      v20 = v11 & ~(1LL << v14);
       Affinity.Mask = 1LL << v14;
       KeSetSystemGroupAffinityThread(&Affinity, p_PreviousAffinity);
       CurrentPrcb = KeGetCurrentPrcb();
@@ -116,15 +119,15 @@ LABEL_8:
       {
         guard_dispatch_icall_no_overrides(CurrentPrcb);
       }
-      v11 = v19;
+      v11 = v20;
       goto LABEL_8;
     }
-    v20 = ++v12;
-    if ( v12 >= v13 )
+    v21 = ++v12;
+    if ( v12 >= Count )
     {
       break;
     }
-    v11 = a1[v12 + 1];
+    v11 = a1->Bitmap[v12];
   }
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -146,6 +149,8 @@ LABEL_8:
     }
   }
   KeRevertToUserGroupAffinityThread(&PreviousAffinity);
+  LOBYTE(v16) = CurrentIrql;
   CurrentPrcb->DpcRoutineActive = 0;
-  return KiCheckForThreadDispatch(CurrentPrcb);
+  LOBYTE(result) = KiCheckForThreadDispatch(CurrentPrcb, v16);
+  return result;
 }

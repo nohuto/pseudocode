@@ -23,11 +23,11 @@ unsigned __int64 __fastcall detail::buffer_impl<CVisualTree *,16,1,detail::liber
   unsigned __int64 v8; // rbp
   LPVOID v9; // rsi
   __int64 v10; // rbx
-  _QWORD *v11; // rdi
+  void *v11; // rdi
   __int64 v12; // rdx
   void *v13; // rax
   _QWORD *v14; // rcx
-  _QWORD *v15; // rcx
+  __int64 v15; // rcx
   __int128 v16; // [rsp+20h] [rbp-58h] BYREF
   __int64 v17; // [rsp+30h] [rbp-48h]
   __int128 v18; // [rsp+40h] [rbp-38h] BYREF
@@ -52,7 +52,7 @@ unsigned __int64 __fastcall detail::buffer_impl<CVisualTree *,16,1,detail::liber
     v9 = operator new[](saturated_mul(v8, 8uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v16, (__int64)v9, v6);
     v10 = a1[1];
-    v11 = (_QWORD *)*a1;
+    v11 = (void *)*a1;
     v12 = (v10 - *a1) >> 3;
     v18 = v16;
     v19 = v17;
@@ -65,9 +65,9 @@ unsigned __int64 __fastcall detail::buffer_impl<CVisualTree *,16,1,detail::liber
       v14 = 0LL;
     }
     operator delete(v14);
-    v15 = (_QWORD *)*a1;
+    v15 = *a1;
     a1[1] = *a1 + 8 * v6;
-    result = (unsigned __int64)&v15[v8];
+    result = v15 + 8 * v8;
     a1[2] = result;
   }
   return result;

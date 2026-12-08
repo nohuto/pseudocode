@@ -22,7 +22,7 @@
 __int64 __fastcall PnpGetRelatedTargetDevice(PFILE_OBJECT FileObject, _QWORD *a2)
 {
   KIRQL v4; // bl
-  PDEVICE_OBJECT RelatedDeviceObject; // rdi
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // rdi
   int v6; // ebx
   int v7; // edi
   __int64 v8; // rbx
@@ -30,7 +30,7 @@ __int64 __fastcall PnpGetRelatedTargetDevice(PFILE_OBJECT FileObject, _QWORD *a2
   PVOID P; // [rsp+30h] [rbp-29h] BYREF
   __int16 v12; // [rsp+38h] [rbp-21h] BYREF
   int v13; // [rsp+40h] [rbp-19h]
-  PDEVICE_OBJECT v14; // [rsp+60h] [rbp+7h]
+  struct _DEVICE_OBJECT *v14; // [rsp+60h] [rbp+7h]
   PFILE_OBJECT v15; // [rsp+68h] [rbp+Fh]
   _GROUP_AFFINITY PreviousAffinity; // [rsp+80h] [rbp+27h] BYREF
 
@@ -47,7 +47,7 @@ __int64 __fastcall PnpGetRelatedTargetDevice(PFILE_OBJECT FileObject, _QWORD *a2
     v14 = RelatedDeviceObject;
     PreviousAffinity = 0LL;
     v15 = FileObject;
-    v6 = PnpSetDeviceAffinityThread((__int64)RelatedDeviceObject, &PreviousAffinity);
+    v6 = PnpSetDeviceAffinityThread(RelatedDeviceObject, &PreviousAffinity);
     v7 = IopSynchronousCall(RelatedDeviceObject, (__int64)&v12, STATUS_NOT_SUPPORTED, 0LL, &P);
     if ( v6 )
     {

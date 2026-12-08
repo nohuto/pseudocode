@@ -57,7 +57,7 @@ __int64 __fastcall IvtDrainSvmPageRequests(__int64 a1, unsigned __int16 a2, char
   IvtIommuSendCommand(a1, (unsigned __int64)&v18, v7);
   IvtIommuSendCommand(a1, (unsigned __int64)&v17, v7);
   IvtIommuWaitCommand(a1, v7, v7);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   if ( (_DWORD)KiIrqlFlags )
   {
     v10 = KeGetCurrentIrql();

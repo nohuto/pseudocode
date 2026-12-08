@@ -118,7 +118,7 @@ __int64 __fastcall LfsOpenLogFile(
   }
   else
   {
-    *((_QWORD *)restarted + 69) = &unk_140098D48;
+    *((_QWORD *)restarted + 69) = qword_140098D48;
   }
   *((_QWORD *)restarted + 71) = a8;
   *((_QWORD *)restarted + 72) = TxfFlushTxfLsnForNtfsLsn;

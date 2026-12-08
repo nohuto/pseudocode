@@ -22,7 +22,7 @@ struct IInspectable __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost
   v2 = winrt::impl::create_and_initialize<WASDKInitializationWrapper,>();
   v5 = v2;
   winrt::impl::as<winrt::Windows::Foundation::IInspectable,WASDKInitializationWrapper,0>(&v4, v2);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v4);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v4);
   if ( v4 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v4);

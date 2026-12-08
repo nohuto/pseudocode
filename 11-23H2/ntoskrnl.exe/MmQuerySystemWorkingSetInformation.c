@@ -59,8 +59,8 @@ _UNKNOWN **__fastcall MmQuerySystemWorkingSetInformation(int a1, _QWORD *a2)
   }
   v9 = (unsigned int)(v8 - 2);
   v10 = *(_QWORD *)(qword_140C67488 + 8LL * *(unsigned __int16 *)(AnyMultiplexedVm + 174));
-  v11 = MiLockWorkingSetShared(AnyMultiplexedVm);
-  SharedVm = (LONG *)MiGetSharedVm(AnyMultiplexedVm);
+  v11 = MiLockWorkingSetShared((_KPROCESS *)AnyMultiplexedVm);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)AnyMultiplexedVm);
   ExAcquireSpinLockExclusiveAtDpcLevel(SharedVm + 16);
   *a2 = *(_QWORD *)(AnyMultiplexedVm + 128);
   a2[1] = *(_QWORD *)(AnyMultiplexedVm + 160);
@@ -76,7 +76,7 @@ _UNKNOWN **__fastcall MmQuerySystemWorkingSetInformation(int a1, _QWORD *a2)
     *((_DWORD *)a2 + 15) |= 1u;
   }
   a2[6] = *(_QWORD *)(v10 + 8 * v9 + 6984);
-  v13 = (LONG *)MiGetSharedVm(AnyMultiplexedVm);
+  v13 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)AnyMultiplexedVm);
   ExReleaseSpinLockExclusiveFromDpcLevel(v13 + 16);
   MiUnlockWorkingSetShared(AnyMultiplexedVm, v11);
   StandbyRepurposed = MiGetStandbyRepurposed(v10, 1u);

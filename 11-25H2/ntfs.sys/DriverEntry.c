@@ -402,7 +402,12 @@ LABEL_24:
   }
   Parameter = retaddr;
   v56 = 0LL;
-  KeExpandKernelStackAndCalloutEx(NtfsMeasureExpandedStackCalloutDepthCallout, &Parameter, 0x6000uLL, 0, 0LL);
+  KeExpandKernelStackAndCalloutEx(
+    (PEXPAND_STACK_CALLOUT)NtfsMeasureExpandedStackCalloutDepthCallout,
+    &Parameter,
+    0x6000uLL,
+    0,
+    0LL);
   NtfsFramesToSkipOnSwappedStack = v56;
   RtlInitUnicodeString(&DeviceName, L"\\Ntfs");
   CalloutStack = IoCreateDevice(DriverObject, 0, &DeviceName, FILE_DEVICE_DISK_FILE_SYSTEM, 0, 0, &DeviceObject);

@@ -22,39 +22,35 @@ __int64 __fastcall anonymous_namespace_::GetTelephoneNumberUri(
   __int64 v9; // rbx
   __int64 (__fastcall *v10)(__int64, HSTRING *); // rdi
   PCWSTR StringRawBuffer; // rax
-  __int64 v12; // rax
-  __int64 v14; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v15; // [rsp+28h] [rbp-18h]
-  __int64 v16; // [rsp+30h] [rbp-10h]
-  __int64 v17; // [rsp+60h] [rbp+20h] BYREF
+  PVOID Reserved1; // rax
+  HSTRING_HEADER v14; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v15; // [rsp+60h] [rbp+20h] BYREF
   HSTRING string; // [rsp+68h] [rbp+28h] BYREF
-  HSTRING v19; // [rsp+70h] [rbp+30h] BYREF
+  HSTRING v17; // [rsp+70h] [rbp+30h] BYREF
 
   *a2 = 0LL;
   v3 = *a1;
-  v17 = 0LL;
+  v15 = 0LL;
   v5 = *v3;
-  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v17);
-  v6 = v5(a1, &GUID_c2df14c7_30eb_41c6_b3bc_5b1694f9dab3, &v17);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v15);
+  v6 = v5(a1, &GUID_c2df14c7_30eb_41c6_b3bc_5b1694f9dab3, &v15);
   if ( v6 >= 0 )
   {
-    v7 = v17;
-    v8 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v17 + 48LL);
+    v7 = v15;
+    v8 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v15 + 48LL);
     WindowsDeleteString(0LL);
-    v19 = 0LL;
-    v6 = v8(v7, &v19);
+    v17 = 0LL;
+    v6 = v8(v7, &v17);
     if ( v6 >= 0 )
     {
-      v9 = v17;
-      v10 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v17 + 56LL);
+      v9 = v15;
+      v10 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v15 + 56LL);
       WindowsDeleteString(0LL);
       string = 0LL;
       v6 = v10(v9, &string);
       if ( v6 >= 0 )
       {
-        v14 = 0LL;
-        v15 = 0LL;
-        v16 = 0LL;
+        memset(&v14, 0, sizeof(v14));
         StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
         v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
                &v14,
@@ -62,18 +58,16 @@ __int64 __fastcall anonymous_namespace_::GetTelephoneNumberUri(
                StringRawBuffer);
         if ( v6 >= 0 )
         {
-          v12 = v14;
-          v14 = 0LL;
-          v16 = 0LL;
-          v15 = 0LL;
-          *a2 = v12;
+          Reserved1 = v14.Reserved.Reserved1;
+          memset(&v14, 0, sizeof(v14));
+          *a2 = Reserved1;
         }
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
       }
       WindowsDeleteString(string);
     }
-    WindowsDeleteString(v19);
+    WindowsDeleteString(v17);
   }
-  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v17);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v15);
   return (unsigned int)v6;
 }

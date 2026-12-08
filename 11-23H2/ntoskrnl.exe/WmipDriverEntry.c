@@ -28,7 +28,7 @@ int __fastcall WmipDriverEntry(PDRIVER_OBJECT DriverObject)
   DeviceName = 0LL;
   SymbolicLinkName = 0LL;
   DestinationString = 0LL;
-  KiInitializeMutant((__int64)&WmipSMMutex, 0, 1, 0);
+  KiInitializeMutant(&WmipSMMutex, 0, 1, 0);
   WmipInitializeRegistration(0);
   WmipEventWorkQueueItem.Parameter = 0LL;
   WmipEventWorkQueueItem.List.Flink = 0LL;

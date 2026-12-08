@@ -16,7 +16,7 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall UwpWindowEventDispatcher::CacheWindowWrapper(__int64 a1, __int64 *a2, __int128 *a3, const char *a4)
 {
-  _QWORD *v7; // rcx
+  __int64 v7; // rcx
   __int64 v8; // rax
   __int64 v9; // rdx
   _DWORD *v10; // rbx
@@ -34,7 +34,7 @@ void __fastcall UwpWindowEventDispatcher::CacheWindowWrapper(__int64 a1, __int64
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindoweventdispatcher.cpp",
       a4);
   }
-  v7 = (_QWORD *)*a2;
+  v7 = *a2;
   v8 = *(_QWORD *)*a2;
   v12 = 0LL;
   v9 = *((_QWORD *)a3 + 1);
@@ -43,7 +43,7 @@ void __fastcall UwpWindowEventDispatcher::CacheWindowWrapper(__int64 a1, __int64
     _InterlockedIncrement((volatile signed __int32 *)(v9 + 8));
   }
   v12 = *a3;
-  (*(void (__fastcall **)(_QWORD *, __int128 *, _QWORD))(v8 + 304))(v7, &v12, (unsigned int)a4);
+  (*(void (__fastcall **)(__int64, __int128 *, _QWORD))(v8 + 304))(v7, &v12, (unsigned int)a4);
   if ( *(_QWORD *)(a1 + 392) == *(_QWORD *)(a1 + 400) )
   {
     std::vector<wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>>::_Emplace_reallocate<wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy> const &>(
@@ -54,7 +54,7 @@ void __fastcall UwpWindowEventDispatcher::CacheWindowWrapper(__int64 a1, __int64
   else
   {
     wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-      *(__int64 **)(a1 + 392),
+      *(HSTRING_HEADER **)(a1 + 392),
       a2);
     *(_QWORD *)(a1 + 392) += 8LL;
   }

@@ -11,31 +11,31 @@
  *     KiUpdatePriorityMatrixForRunningTransition
  */
 
-_KTHREAD *__fastcall KiIdleSchedule(__int64 a1)
+_KTHREAD *__fastcall KiIdleSchedule(struct _KPRCB *a1)
 {
   _KTHREAD *v2; // rdi
   char v3; // cl
   unsigned __int64 v4; // rdx
   unsigned __int8 *v5; // rax
   __int64 *v6; // r8
-  __int64 v7; // rdx
+  _KTHREAD *IdleThread; // rdx
   __int64 v9; // [rsp+30h] [rbp+8h] BYREF
 
   v9 = 0LL;
   KiAcquirePrcbLocksForIsolationUnit(a1, 1, &v9);
-  *(_BYTE *)(a1 + 14651) = 0;
-  if ( *(_QWORD *)(a1 + 16) == *(_QWORD *)(a1 + 24) )
+  a1->IdleSchedule = 0;
+  if ( a1->NextThread == a1->IdleThread )
   {
-    *(_QWORD *)(a1 + 16) = 0LL;
+    a1->NextThread = 0LL;
   }
-  v2 = KiSearchForNewThread((struct _KPRCB *)a1, 1, &v9);
+  v2 = KiSearchForNewThread(a1, 1, &v9);
   if ( !v2 )
   {
     goto LABEL_4;
   }
-  KiCaptureTotalCyclesCurrentThread(a1, *(_QWORD *)(a1 + 24));
-  *(_QWORD *)(a1 + 16) = 0LL;
-  KiUpdatePriorityMatrixForRunningTransition(a1, (__int64)v2);
+  KiCaptureTotalCyclesCurrentThread(a1, (__int64)a1->IdleThread);
+  a1->NextThread = 0LL;
+  KiUpdatePriorityMatrixForRunningTransition(a1, v2);
   v3 = v9;
   v4 = v9 & 0xFFFFFFFFFFFFFFFEuLL;
   v9 &= ~1uLL;
@@ -60,18 +60,18 @@ LABEL_9:
     goto LABEL_9;
   }
 LABEL_10:
-  v7 = *(_QWORD *)(a1 + 24);
-  if ( v2 != (_KTHREAD *)v7 )
+  IdleThread = a1->IdleThread;
+  if ( v2 != IdleThread )
   {
     return v2;
   }
   v2 = 0LL;
   LOBYTE(v6) = 1;
-  KiResumeThreadCycleAccumulation(a1, v7, (__int64)v6);
+  KiResumeThreadCycleAccumulation((__int64)a1, (__int64)IdleThread, (__int64)v6);
 LABEL_4:
   if ( KeHeteroSystem && !KeHeteroSystemVirtual )
   {
-    KiSendHeteroRescheduleIntRequest((_QWORD *)a1);
+    KiSendHeteroRescheduleIntRequest(a1);
   }
   return v2;
 }

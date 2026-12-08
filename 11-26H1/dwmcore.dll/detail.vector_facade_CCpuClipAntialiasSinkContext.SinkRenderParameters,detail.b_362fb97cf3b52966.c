@@ -40,7 +40,7 @@ __int64 __fastcall detail::vector_facade<CCpuClipAntialiasSinkContext::SinkRende
   CCpuClipAntialiasSinkContext::SinkRenderParameters *v17; // rdi
   __int64 result; // rax
   __int64 v19; // r15
-  __int64 v20; // r13
+  unsigned __int64 v20; // r13
   __int64 v21; // rax
   unsigned __int64 v22; // r13
   unsigned __int64 v23; // r8

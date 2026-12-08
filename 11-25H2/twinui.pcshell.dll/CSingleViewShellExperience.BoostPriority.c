@@ -87,7 +87,7 @@ LABEL_5:
       goto LABEL_7;
     }
     ThreadpoolTimer = CreateThreadpoolTimer(
-                        lambda_f62b3a71585d8e99528b898d8f489509_::_lambda_invoker_cdecl_,
+                        (PTP_TIMER_CALLBACK)lambda_f62b3a71585d8e99528b898d8f489509_::_lambda_invoker_cdecl_,
                         (PVOID)a1,
                         0LL);
     v12 = *(_TP_TIMER **)(a1 + 152);
@@ -117,6 +117,6 @@ LABEL_8:
            &v19,
            &v18,
            (char *)(a1 + 149),
-           (int *)&pftDueTime,
+           &pftDueTime,
            (char *)(a1 + 148));
 }

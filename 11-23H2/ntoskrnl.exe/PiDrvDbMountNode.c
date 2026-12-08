@@ -41,7 +41,7 @@ __int64 __fastcall PiDrvDbMountNode(PCWSTR SourceString)
         appended = RtlAppendUnicodeStringToString(&DestinationString, &Source);
         if ( appended >= 0 )
         {
-          appended = PiDrvDbQueryHiveFileName((__int64)&DestinationString, &UnicodeString);
+          appended = PiDrvDbQueryHiveFileName(&DestinationString, &UnicodeString);
           if ( appended >= 0 )
           {
             appended = PiDrvDbRegisterNode(SourceString, 24, 0LL, DestinationString.Buffer, UnicodeString.Buffer);

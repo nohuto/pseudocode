@@ -46,25 +46,24 @@ void __fastcall DrvSetWddmDeviceMonitorPowerState(__int64 a1, int a2, char a3, _
   __int64 v26; // r8
   __int64 v27; // rdx
   __int64 v28; // rcx
-  __int64 v29; // r8
-  unsigned int v30; // r14d
-  char *v31; // rbx
-  int v32; // eax
-  int v33; // r15d
+  unsigned int v29; // r14d
+  char *v30; // rbx
+  int v31; // eax
+  int v32; // r15d
   _QWORD *UserSessionState; // rbx
-  __int64 v35; // rax
-  __int64 v36; // rcx
-  __int64 v37; // rdx
-  __int64 v38; // r8
+  __int64 v34; // rax
+  __int64 v35; // rcx
+  __int64 v36; // rdx
+  __int64 v37; // r8
   __int64 j; // rbx
   __int64 k; // rax
-  int v41; // eax
-  int v42; // edi
-  unsigned int v43; // [rsp+50h] [rbp-19h] BYREF
-  char v44; // [rsp+58h] [rbp-11h]
-  __int128 *v45; // [rsp+60h] [rbp-9h] BYREF
+  int v40; // eax
+  int v41; // edi
+  unsigned int v42; // [rsp+50h] [rbp-19h] BYREF
+  char v43; // [rsp+58h] [rbp-11h]
+  __int128 *v44; // [rsp+60h] [rbp-9h] BYREF
   int InputBuffer; // [rsp+68h] [rbp-1h] BYREF
-  __int128 v47; // [rsp+6Ch] [rbp+3h]
+  __int128 v46; // [rsp+6Ch] [rbp+3h]
 
   v5 = a2;
   v8 = *(_QWORD *)(W32GetSessionState(a1) + 88);
@@ -77,22 +76,22 @@ void __fastcall DrvSetWddmDeviceMonitorPowerState(__int64 a1, int a2, char a3, _
       UserDisableRecalc(0);
     }
     v13 = 0LL;
-    v44 = 0;
-    v45 = 0LL;
+    v43 = 0;
+    v44 = 0LL;
     if ( a4 )
     {
-      v44 = DisplayScenarioContextFindAndAddRef(a4, (__int64)&v45);
-      v13 = v45;
+      v43 = DisplayScenarioContextFindAndAddRef(a4, (__int64)&v44);
+      v13 = v44;
     }
     InputBuffer = v5;
-    v47 = 0LL;
+    v46 = 0LL;
     if ( v13 )
     {
-      v47 = *v13;
+      v46 = *v13;
     }
     else
     {
-      v47 = 0LL;
+      v46 = 0LL;
     }
     WdLogSingleEntry2(5LL, a1, v5);
     WdLogGlobalForLineNumber = 7010;
@@ -143,47 +142,47 @@ void __fastcall DrvSetWddmDeviceMonitorPowerState(__int64 a1, int a2, char a3, _
         UserResetMonitorPowerWaiterEvent(v16);
         *(_BYTE *)(W32GetUserGdiSessionState(v23) + 1) = 1;
         UserSessionSwitchLeaveCritWithNonPaged(v25, v24, v26);
-        v30 = 0;
+        v29 = 0;
         if ( (_DWORD)v19 )
         {
-          v31 = v17;
+          v30 = v17;
           do
           {
-            DrvDxgkLogCodePointPacket(90LL, v30, v19, 0);
-            v32 = GreDeviceIoControlImpl(*(PDEVICE_OBJECT *)v31, 0x23200Fu, &InputBuffer, 0x14u, 0LL, 0, &v43, 1u, 1);
-            v33 = v32;
-            if ( v32 < 0 )
+            DrvDxgkLogCodePointPacket(90LL, v29, v19, 0);
+            v31 = GreDeviceIoControlImpl(*(PDEVICE_OBJECT *)v30, 0x23200Fu, &InputBuffer, 0x14u, 0LL, 0, &v42, 1u, 1);
+            v32 = v31;
+            if ( v31 < 0 )
             {
-              WdLogSingleEntry2(2LL, *(_QWORD *)v31, v32);
+              WdLogSingleEntry2(2LL, *(_QWORD *)v30, v31);
               WdLogGlobalForLineNumber = 7131;
             }
-            ObfDereferenceObject(*((PVOID *)v31 + 1));
-            DrvDxgkLogCodePointPacket(91LL, v33, 0, 0);
-            ++v30;
-            v31 += 24;
+            ObfDereferenceObject(*((PVOID *)v30 + 1));
+            DrvDxgkLogCodePointPacket(91LL, v32, 0, 0);
+            ++v29;
+            v30 += 24;
           }
-          while ( v30 < (unsigned int)v19 );
+          while ( v29 < (unsigned int)v19 );
         }
-        UserSessionState = (_QWORD *)W32GetUserSessionState(v28, v27, v29);
-        v35 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
+        UserSessionState = (_QWORD *)W32GetUserSessionState(v28, v27);
+        v34 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
                 UserSessionState,
                 1,
                 0,
                 (void (__fastcall *)(_QWORD, __int64))_lambda_63b61c2369133a205197eda5bd671ee7_::_lambda_invoker_cdecl_);
-        UserSessionState[2] = v35;
-        if ( v35 && UserCritInternal::_anonymous_namespace_::IsValidGuiContext(v35) )
+        UserSessionState[2] = v34;
+        if ( v34 && UserCritInternal::_anonymous_namespace_::IsValidGuiContext(v34) )
         {
-          DestroySharedUserCritDeferredUnlockList((__int64)(UserSessionState + 2607), v37, v38);
+          DestroySharedUserCritDeferredUnlockList((__int64)(UserSessionState + 2607), v36, v37);
           DestroyDeferredUnlockObjectAssignmentList(UserSessionState + 2614);
           DestroyDeferredUnlockObjectAssignmentList(UserSessionState + 2612);
         }
-        *(_BYTE *)(W32GetUserGdiSessionState(v36) + 1) = 0;
+        *(_BYTE *)(W32GetUserGdiSessionState(v35) + 1) = 0;
         UserSetMonitorPowerWaiterEvent(0LL, 0);
         GreDeleteFastMutex(v17);
 LABEL_42:
-        if ( v44 )
+        if ( v43 )
         {
-          DisplayScenarioContextRelease((__int64)&v45);
+          DisplayScenarioContextRelease((__int64)&v44);
         }
         return;
       }
@@ -204,23 +203,23 @@ LABEL_42:
         if ( k == j )
         {
           DrvDxgkLogCodePointPacket(90LL, 0, 0, 0);
-          v41 = GreDeviceIoControlImpl(
+          v40 = GreDeviceIoControlImpl(
                   *(PDEVICE_OBJECT *)(j + 136),
                   0x23200Fu,
                   &InputBuffer,
                   0x14u,
                   0LL,
                   0,
-                  &v43,
+                  &v42,
                   1u,
                   1);
-          v42 = v41;
-          if ( v41 < 0 )
+          v41 = v40;
+          if ( v40 < 0 )
           {
-            WdLogSingleEntry2(2LL, j, v41);
+            WdLogSingleEntry2(2LL, j, v40);
             WdLogGlobalForLineNumber = 7219;
           }
-          DrvDxgkLogCodePointPacket(91LL, v42, 0, 0);
+          DrvDxgkLogCodePointPacket(91LL, v41, 0, 0);
         }
       }
     }

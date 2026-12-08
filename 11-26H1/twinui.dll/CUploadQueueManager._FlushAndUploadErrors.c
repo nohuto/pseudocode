@@ -26,7 +26,7 @@ __int64 __fastcall CUploadQueueManager::_FlushAndUploadErrors(RTL_SRWLOCK *this)
 {
   int CookieValue; // edi
   const struct ERROR_QUEUE_ENTRY **Ptr; // r15
-  unsigned __int64 v4; // r13
+  PVOID v4; // r13
   DWORD v5; // edx
   INTERNET_COOKIE2 *v6; // rcx
   __int64 v7; // r8
@@ -62,7 +62,7 @@ __int64 __fastcall CUploadQueueManager::_FlushAndUploadErrors(RTL_SRWLOCK *this)
   CookieValue = 0;
   wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&string, this + 5);
   Ptr = (const struct ERROR_QUEUE_ENTRY **)this[6].Ptr;
-  v4 = (unsigned __int64)this[7].Ptr;
+  v4 = this[7].Ptr;
   v32[2] = this[8].Ptr;
   v32[3] = this[9].Ptr;
   v36 = Ptr;
@@ -90,7 +90,7 @@ LABEL_27:
     else
     {
       v8 = 0;
-      while ( v8 < v4 )
+      while ( v8 < (unsigned __int64)v4 )
       {
         v34 = 0LL;
         v9 = 0;
@@ -113,7 +113,7 @@ LABEL_27:
             if ( CookieValue >= 0 )
             {
               StringLen = WindowsGetStringLen(string);
-              while ( v8 < v4 && StringLen < 0x186A0 )
+              while ( v8 < (unsigned __int64)v4 && StringLen < 0x186A0 )
               {
                 CookieValue = CUploadQueueManager::_AddErrorEventToXml((CJsonSerializer **)this, Ptr[v8], v34);
                 if ( CookieValue < 0

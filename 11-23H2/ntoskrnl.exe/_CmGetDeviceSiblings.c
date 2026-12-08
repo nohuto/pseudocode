@@ -15,7 +15,7 @@
 
 __int64 __fastcall CmGetDeviceSiblings(__int64 a1, const WCHAR *a2, _WORD *a3, unsigned int *a4)
 {
-  void *v5; // r12
+  _WORD *v5; // r12
   unsigned int v8; // r15d
   int DeviceParent; // ebx
   wchar_t *v10; // rdi

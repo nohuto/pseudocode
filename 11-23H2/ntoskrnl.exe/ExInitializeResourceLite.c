@@ -127,7 +127,7 @@ NTSTATUS __stdcall ExInitializeResourceLite(PERESOURCE Resource)
     }
     SchedulerAssist[5] |= v12;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented(&ExpResourceSpinLock, CurrentIrql);
   }
@@ -156,7 +156,7 @@ NTSTATUS __stdcall ExInitializeResourceLite(PERESOURCE Resource)
   Resource->SystemResourcesList.Blink = v4;
   v4->Flink = &Resource->SystemResourcesList;
   qword_140C2D6B8 = (__int64)Resource;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(&ExpResourceSpinLock, retaddr);
   }
@@ -176,13 +176,13 @@ NTSTATUS __stdcall ExInitializeResourceLite(PERESOURCE Resource)
       v15[5] &= v16;
       if ( v17 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(CurrentIrql);
   __incgsdword(0x8A58u);
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x20000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
     PerfLogExecutiveResourceInitialize(65544, (__int64)Resource, 0, 0);
   }

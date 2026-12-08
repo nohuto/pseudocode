@@ -61,7 +61,7 @@ LABEL_13:
     {
       break;
     }
-    FsRtlRemoveNodeFromTunnel((__int64)Cache, v2, v7, &v8);
+    FsRtlRemoveNodeFromTunnel(Cache, v2, v7, &v8);
     v2 = v6;
   }
   while ( v6 );

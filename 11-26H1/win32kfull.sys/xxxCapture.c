@@ -50,8 +50,9 @@ void __fastcall xxxCapture(struct tagTHREADINFO *a1, struct tagWND *a2, int a3)
   struct tagQ *v22; // rbx
   __int64 v23; // rax
   int v24; // ecx
-  __int64 v25; // rdx
-  __int64 v26; // rbx
+  __int64 v25; // r9
+  __int64 v26; // rdx
+  __int64 v27; // rbx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-38h] BYREF
 
   v3 = (const struct tagQ **)((char *)a1 + 464);
@@ -149,7 +150,7 @@ LABEL_43:
   {
     if ( !v6 )
     {
-LABEL_54:
+LABEL_56:
       zzzEndDeferWinEventNotify();
       return;
     }
@@ -192,7 +193,7 @@ LABEL_54:
 LABEL_46:
   if ( !v6 || *(__int16 *)(v6[5] + 42) < 0 )
   {
-    goto LABEL_54;
+    goto LABEL_56;
   }
   if ( *((_QWORD *)a1 + 80) && v5 )
   {
@@ -200,12 +201,17 @@ LABEL_46:
   }
   Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v6);
   zzzEndDeferWinEventNotify();
-  xxxSendMessageCallback((struct tagWND *)v6, 0x215u, 0LL, 0, 0, 0, 1);
-  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v25);
-  v26 = *((_QWORD *)a1 + 58);
-  if ( !v26 )
+  v25 = 0LL;
+  if ( v5 )
+  {
+    v25 = *v5;
+  }
+  xxxSendMessageCallback((struct tagTHREADINFO **)v6, 0x215uLL, 0LL, v25, 0LL, 0LL, 0, 0, 1);
+  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v26);
+  v27 = *((_QWORD *)a1 + 58);
+  if ( !v27 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 374);
   }
-  *(_DWORD *)(v26 + 556) &= ~0x100000u;
+  *(_DWORD *)(v27 + 556) &= ~0x100000u;
 }

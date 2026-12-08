@@ -369,7 +369,7 @@ LABEL_57:
   v37 = a1;
   *(_QWORD *)&v53 = (char *)&Object + 8;
   *((_QWORD *)&Object + 1) = (char *)&Object + 8;
-  *((_QWORD *)&v56 + 1) = &KeAbCrossThreadDeleteDpcRoutine;
+  *((_QWORD *)&v56 + 1) = KeAbCrossThreadDeleteDpcRoutine;
   *(_QWORD *)&v57 = &Object;
   v59 = v23;
   *((_QWORD *)&v53 + 1) = a1;

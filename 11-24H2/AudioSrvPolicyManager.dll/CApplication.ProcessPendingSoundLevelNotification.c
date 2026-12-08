@@ -20,11 +20,11 @@ void __fastcall CApplication::ProcessPendingSoundLevelNotification(CApplication 
   _DWORD *v3; // rdi
   DWORD CurrentThreadId; // eax
   int v5; // r14d
-  void *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   __int64 *Next; // rax
   __int64 v8; // rdx
   __int64 v9; // r15
-  void *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   __int64 v11; // [rsp+28h] [rbp-30h]
   _QWORD *v12; // [rsp+60h] [rbp+8h] BYREF
 
@@ -60,11 +60,11 @@ void __fastcall CApplication::ProcessPendingSoundLevelNotification(CApplication 
     }
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 32));
     v6 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, v5);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids, v5);
     }
     v12 = (_QWORD *)*((_QWORD *)this + 9);
     while ( v12 )
@@ -74,13 +74,13 @@ void __fastcall CApplication::ProcessPendingSoundLevelNotification(CApplication 
       if ( (*(_BYTE *)(*Next + 488) & 1) != 0 && !*(_DWORD *)(v9 + 456) )
       {
         v10 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           LODWORD(v11) = *(_DWORD *)(v9 + 160);
           WPP_SF_SSd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xEu,
             &WPP_779210261cfa344ddffcdd5800459f11_Traceguids,
             L"SoundLevelChanged",

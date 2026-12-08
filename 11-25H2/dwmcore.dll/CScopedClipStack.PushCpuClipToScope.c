@@ -1617,9 +1617,9 @@ LABEL_104:
   {
     TightBounds = CRoundedRectangleShape::GetTightBounds(a2, &v285, (CMILMatrix *)&v259);
   }
-  else if ( (char *)v58 == (char *)CRegionShape::GetTightBounds )
+  else if ( v58 == CRegionShape::GetTightBounds )
   {
-    TightBounds = CRegionShape::GetTightBounds((__int64)a2, (__int64)&v285, (__int64)&v259);
+    TightBounds = CRegionShape::GetTightBounds((__int64)a2, &v285, (__int64)&v259);
   }
   else
   {

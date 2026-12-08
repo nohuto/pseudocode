@@ -41,7 +41,7 @@ __int64 __fastcall LdrpPreprocessDllName(UNICODE_STRING *a1, UNICODE_STRING *a2,
   UNICODE_STRING *v15; // r14
   bool v16; // r14
   __int64 Length; // rcx
-  unsigned __int16 *Buffer; // rdx
+  wchar_t *Buffer; // rdx
   unsigned __int64 v19; // rax
   unsigned __int16 v20; // si
   int appended; // ebx
@@ -65,20 +65,20 @@ __int64 __fastcall LdrpPreprocessDllName(UNICODE_STRING *a1, UNICODE_STRING *a2,
   __int64 v39; // rsi
   __int64 v40; // rax
   char v41; // al
-  const UNICODE_STRING *v42; // rdx
+  UNICODE_STRING *v42; // rdx
   char v43; // r14
-  unsigned __int64 v44; // rdx
+  wchar_t *v44; // rdx
   UNICODE_STRING *v45; // r14
   _WORD *v46; // rax
   int v47; // eax
   int v48; // edx
-  unsigned __int64 v49; // rdx
+  wchar_t *v49; // rdx
   __int16 *v50; // rcx
   __int16 v51; // ax
   int v52; // edx
-  unsigned __int64 v54; // rcx
+  wchar_t *v54; // rcx
   __int64 v55; // rdx
-  _WORD *i; // rax
+  wchar_t *i; // rax
   NTSTATUS v57; // esi
   UNICODE_STRING *v58; // r15
   SIZE_T FullPathName_Ustr; // rbx
@@ -86,27 +86,27 @@ __int64 __fastcall LdrpPreprocessDllName(UNICODE_STRING *a1, UNICODE_STRING *a2,
   int v61; // ecx
   _RTL_USER_PROCESS_PARAMETERS *ProcessParameters; // rax
   wchar_t *v63; // r14
-  UNICODE_STRING *v64; // rcx
+  wchar_t *v64; // rcx
   int v65; // ebx
-  unsigned __int16 *v66; // rdx
+  UNICODE_STRING *v66; // rdx
   unsigned int v67; // ebx
   PVOID v68; // rsi
   int v69; // r12d
-  unsigned __int16 *v70; // rdx
+  UNICODE_STRING *v70; // rdx
   unsigned int v71; // r12d
   wchar_t *Atom; // r15
   int v73; // r14d
-  unsigned __int16 *v74; // rdx
+  UNICODE_STRING *v74; // rdx
   unsigned int v75; // r14d
   wchar_t *v76; // rax
   int v77; // r14d
-  unsigned __int16 *v78; // rdx
+  UNICODE_STRING *v78; // rdx
   unsigned int v79; // r14d
   PVOID v80; // rbx
   PVOID v81; // rbx
   _BYTE *v82; // rcx
   int v83; // ebx
-  unsigned __int16 *v84; // rdx
+  UNICODE_STRING *v84; // rdx
   unsigned int v85; // ebx
   PVOID v86; // rsi
   PULONG NewFlags; // [rsp+30h] [rbp-50h]
@@ -178,7 +178,7 @@ __int64 __fastcall LdrpPreprocessDllName(UNICODE_STRING *a1, UNICODE_STRING *a2,
       v19 = *(_QWORD *)Buffer & 0xFFFFFFDFFFDFFFDFuLL;
       if ( v19 == 0x2D004900500041LL || v19 == 0x2D005400580045LL )
       {
-        v35 = (unsigned __int16 *)((char *)Buffer + Length);
+        v35 = (wchar_t *)((char *)Buffer + Length);
         v36 = a1->Length;
         do
         {
@@ -348,13 +348,13 @@ LABEL_42:
       goto LABEL_43;
     }
     v69 = v30 + 65;
-    v70 = a2->Buffer;
+    v70 = (UNICODE_STRING *)a2->Buffer;
     v71 = v69 & 0xFFFFFFC0;
     if ( v71 > 0xFFFE )
     {
       v71 = 65534;
     }
-    if ( v70 != (unsigned __int16 *)&a2[1] )
+    if ( v70 != &a2[1] )
     {
       Atom = (wchar_t *)NtdllpReallocateStringRoutine(v71, v70);
       if ( !Atom )
@@ -392,13 +392,13 @@ LABEL_44:
   if ( (unsigned int)(v31 + 22) <= 0xFFFE )
   {
     v73 = v31 + 85;
-    v74 = a2->Buffer;
+    v74 = (UNICODE_STRING *)a2->Buffer;
     v75 = v73 & 0xFFFFFFC0;
     if ( v75 > 0xFFFE )
     {
       v75 = 65534;
     }
-    if ( v74 == (unsigned __int16 *)&a2[1] )
+    if ( v74 == &a2[1] )
     {
       v81 = RtlpAllocateAtom(v75);
       if ( v81 )
@@ -433,13 +433,13 @@ LABEL_45:
       goto LABEL_64;
     }
     v77 = v34 + 65;
-    v78 = a2->Buffer;
+    v78 = (UNICODE_STRING *)a2->Buffer;
     v79 = v77 & 0xFFFFFFC0;
     if ( v79 > 0xFFFE )
     {
       v79 = 65534;
     }
-    if ( v78 == (unsigned __int16 *)&a2[1] )
+    if ( v78 == &a2[1] )
     {
       v80 = RtlpAllocateAtom(v79);
       if ( !v80 )
@@ -526,8 +526,8 @@ LABEL_63:
       {
         break;
       }
-      v64 = (UNICODE_STRING *)a2->Buffer;
-      if ( v58 != v64 )
+      v64 = a2->Buffer;
+      if ( v58 != (UNICODE_STRING *)v64 )
       {
         RtlpSysVolFree(v64);
       }
@@ -582,12 +582,12 @@ LABEL_67:
     v45 = a2;
     goto LABEL_78;
   }
-  v44 = (unsigned __int64)v7->Buffer;
+  v44 = v7->Buffer;
   v45 = v7;
-  v46 = (_WORD *)(v44 + v7->Length);
+  v46 = (wchar_t *)((char *)v44 + v7->Length);
   do
   {
-    if ( (unsigned __int64)--v46 < v44 )
+    if ( --v46 < v44 )
     {
       *v5 |= 0x20u;
       appended = 0;
@@ -604,13 +604,13 @@ LABEL_67:
       if ( (unsigned int)(v48 + 2) <= 0xFFFE )
       {
         v65 = v48 + 65;
-        v66 = a2->Buffer;
+        v66 = (UNICODE_STRING *)a2->Buffer;
         v67 = v65 & 0xFFFFFFC0;
         if ( v67 > 0xFFFE )
         {
           v67 = 65534;
         }
-        if ( v66 == (unsigned __int16 *)&a2[1] )
+        if ( v66 == &a2[1] )
         {
           v68 = RtlpAllocateAtom(v67);
           if ( !v68 )
@@ -656,27 +656,27 @@ LABEL_78:
     appended = LdrpAppendUnicodeStringToFilenameBuffer(&a2->Length, &v7->Length);
     goto LABEL_78;
   }
-  appended = LdrpGetFullPath((__m128i *)v7, (__int64)a2);
+  appended = LdrpGetFullPath((__m128i *)v7, a2);
   if ( appended < 0 )
   {
     goto LABEL_87;
   }
   *v5 |= 0x600u;
 LABEL_79:
-  v49 = (unsigned __int64)v45->Buffer;
-  v50 = (__int16 *)(v49 + v45->Length);
+  v49 = v45->Buffer;
+  v50 = (__int16 *)((char *)v49 + v45->Length);
   do
   {
-    if ( (unsigned __int64)--v50 < v49 )
+    if ( --v50 < (__int16 *)v49 )
     {
       break;
     }
     v51 = *v50;
     if ( *v50 == 46 )
     {
-      v54 = (unsigned __int64)a2->Buffer;
+      v54 = a2->Buffer;
       v55 = a2->Length;
-      for ( i = (_WORD *)(v54 + v55 - 2); (unsigned __int64)i >= v54; a2->Length = v55 )
+      for ( i = (wchar_t *)((char *)v54 + v55 - 2); i >= v54; a2->Length = v55 )
       {
         if ( *i != 46 )
         {
@@ -699,13 +699,13 @@ LABEL_79:
       goto LABEL_86;
     }
     v83 = v52 + 73;
-    v84 = a2->Buffer;
+    v84 = (UNICODE_STRING *)a2->Buffer;
     v85 = v83 & 0xFFFFFFC0;
     if ( v85 > 0xFFFE )
     {
       v85 = 65534;
     }
-    if ( v84 == (unsigned __int16 *)&a2[1] )
+    if ( v84 == &a2[1] )
     {
       v86 = RtlpAllocateAtom(v85);
       if ( !v86 )

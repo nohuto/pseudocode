@@ -122,5 +122,5 @@ __int64 __fastcall DXGCONTEXT::PresentMultiPlaneOverlay2(
     while ( PresentPlaneCount );
   }
   *(_QWORD *)&v19[32] = v20;
-  return DXGCONTEXT::PresentMultiPlaneOverlay3(this, (struct _D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 *)v19, a3, a4);
+  return DXGCONTEXT::PresentMultiPlaneOverlay3(this, (const struct _D3DKMT_PRESENT_MULTIPLANE_OVERLAY3 *)v19, a3, a4);
 }

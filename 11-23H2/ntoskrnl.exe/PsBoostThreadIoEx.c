@@ -186,7 +186,7 @@ LABEL_10:
           SchedulerAssist[5] &= v28;
           if ( v12 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -232,9 +232,9 @@ LABEL_13:
       v29[5] |= v30;
     }
     v19 = KeGetCurrentPrcb();
-    if ( (unsigned int)KiAbThreadInsertList(a1, &v19->AbPropagateBoostsList.Next, (_QWORD *)(a1 + 808)) )
+    if ( (unsigned int)KiAbThreadInsertList(a1, &v19->AbPropagateBoostsList, (_QWORD *)(a1 + 808)) )
     {
-      KiAbQueueAutoBoostDpc((__int64)v19);
+      KiAbQueueAutoBoostDpc(v19);
     }
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -248,7 +248,7 @@ LABEL_13:
         v33[5] &= v34;
         if ( v12 )
         {
-          KiRemoveSystemWorkPriorityKick(v32);
+          KiRemoveSystemWorkPriorityKick((__int64)v32);
         }
       }
     }

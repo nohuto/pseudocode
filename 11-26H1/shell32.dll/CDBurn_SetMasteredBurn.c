@@ -19,9 +19,9 @@ void __fastcall CDBurn_SetMasteredBurn(unsigned int a1, const wchar_t *lpData, _
   HKEY hKey[2]; // [rsp+30h] [rbp-238h] BYREF
   wchar_t pszDest[264]; // [rsp+40h] [rbp-228h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_dS(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)lpData, a3, a1, lpData);
+    WPP_SF_dS(WPP_GLOBAL_Control->Logger, (__int64)lpData, a3, a1, lpData);
   }
   if ( (int)_GetVolumeNameForDriveIndex(a1, pszDest) >= 0 )
   {
@@ -36,10 +36,11 @@ void __fastcall CDBurn_SetMasteredBurn(unsigned int a1, const wchar_t *lpData, _
       while ( lpData[v5] );
       v6 = hKey[0];
       RegSetValueExW(hKey[0], L"Disc Label", 0, 1u, (const BYTE *)lpData, 2 * v5 + 2);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         WPP_SF_SS(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x3Fu,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"Disc Label",
@@ -47,11 +48,12 @@ void __fastcall CDBurn_SetMasteredBurn(unsigned int a1, const wchar_t *lpData, _
       }
       LODWORD(hKey[0]) = 1;
       RegSetValueExW(v6, L"Mastered", 0, 4u, (const BYTE *)hKey, 4u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(lpDataa) = hKey[0];
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x40u,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"Mastered",

@@ -10,52 +10,50 @@
 
 LONG __fastcall CmpSortedValueEnumStackValueCompareFunction(__int64 *a1, __int64 *a2)
 {
-  __int64 v2; // rax
+  unsigned __int16 *v2; // rax
   __int64 v3; // rcx
   unsigned __int64 v4; // rdx
   unsigned __int64 v5; // r8
-  unsigned __int8 *v6; // r11
-  __int16 v7; // r9
+  wchar_t *v6; // r11
+  unsigned __int16 v7; // r9
   _BYTE *v8; // rcx
   __int16 v9; // r9
-  __int128 v11; // [rsp+30h] [rbp-28h] BYREF
-  _WORD v12[2]; // [rsp+40h] [rbp-18h] BYREF
-  int v13; // [rsp+44h] [rbp-14h]
-  unsigned __int8 *v14; // [rsp+48h] [rbp-10h]
+  UNICODE_STRING v11; // [rsp+30h] [rbp-28h] BYREF
+  UNICODE_STRING v12; // [rsp+40h] [rbp-18h] BYREF
 
-  v2 = *a1;
+  v2 = (unsigned __int16 *)*a1;
   v3 = *a2;
   v11 = 0LL;
-  v4 = *(unsigned __int16 *)(v2 + 2);
+  v4 = v2[1];
   v5 = *(unsigned __int16 *)(v3 + 2);
-  v6 = (unsigned __int8 *)(v3 + 20);
-  v7 = *(_WORD *)(v2 + 16);
+  v6 = (wchar_t *)(v3 + 20);
+  v7 = v2[8];
   v8 = (_BYTE *)(v3 + 16);
-  *((_QWORD *)&v11 + 1) = v2 + 20;
-  LOWORD(v11) = v4;
-  WORD1(v11) = v4;
-  v13 = 0;
-  v14 = v6;
-  v12[0] = v5;
-  v12[1] = v5;
+  v11.Buffer = v2 + 10;
+  v11.Length = v4;
+  v11.MaximumLength = v4;
+  *(_DWORD *)(&v12.MaximumLength + 1) = 0;
+  v12.Buffer = v6;
+  v12.Length = v5;
+  v12.MaximumLength = v5;
   v9 = v7 & 1;
   if ( v9 )
   {
     if ( (*v8 & 1) != 0 )
     {
-      return CmpCompareTwoCompressedNames((unsigned __int8 *)(v2 + 20), v4, v6, v5);
+      return CmpCompareTwoCompressedNames((unsigned __int8 *)v2 + 20, v4, (unsigned __int8 *)v6, v5);
     }
   }
   else if ( (*v8 & 1) != 0 )
   {
-    return CmpCompareCompressedName((__int64)&v11, v6, v5, 0);
+    return CmpCompareCompressedName(&v11, (unsigned __int8 *)v6, v5, 0);
   }
   if ( v9 )
   {
-    return -(int)CmpCompareCompressedName((__int64)v12, (unsigned __int8 *)(v2 + 20), v4, 0);
+    return -(int)CmpCompareCompressedName(&v12, (unsigned __int8 *)v2 + 20, v4, 0);
   }
   else
   {
-    return RtlCompareUnicodeStrings((PCWCH)(v2 + 20), v4 >> 1, (PCWCH)v6, v5 >> 1, 1u);
+    return RtlCompareUnicodeStrings(v2 + 10, v4 >> 1, v6, v5 >> 1, 1u);
   }
 }

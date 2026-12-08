@@ -26,16 +26,16 @@
  *     memset_0
  */
 
-__int64 __fastcall KiCompleteKernelInit(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall KiCompleteKernelInit(struct _KPRCB *a1, __int64 a2, int a3)
 {
   char v3; // si
-  __int64 v5; // r15
+  struct _KTHREAD *v5; // r15
   unsigned __int8 CurrentIrql; // cl
-  __int64 v8; // rdi
-  __int16 v9; // ax
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rdi
+  __int16 Group; // ax
   unsigned __int64 v10; // rax
-  __int64 v11; // rax
-  __int64 v12; // r8
+  unsigned __int64 Mask; // rax
+  unsigned __int64 GroupSetMember; // r8
   __int64 v13; // rbx
   __int64 v14; // rdx
   LARGE_INTEGER PerformanceFrequency[2]; // [rsp+30h] [rbp-39h] BYREF
@@ -44,13 +44,13 @@ __int64 __fastcall KiCompleteKernelInit(__int64 a1, __int64 a2, int a3)
 
   v3 = 0;
   PerformanceFrequency[0].QuadPart = 0LL;
-  v5 = a2;
+  v5 = (struct _KTHREAD *)a2;
   v17[0] = 0LL;
   if ( !a3 )
   {
-    *(_DWORD *)(a1 + 14504) = KiMaximumDpcQueueDepth;
-    *(_DWORD *)(a1 + 14512) = KiMinimumDpcRate;
-    *(_DWORD *)(a1 + 34388) = KiAdjustDpcThreshold;
+    a1->MaximumDpcQueueDepth = KiMaximumDpcQueueDepth;
+    a1->MinimumDpcRate = KiMinimumDpcRate;
+    a1->AdjustDpcThreshold = KiAdjustDpcThreshold;
   }
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -93,34 +93,34 @@ __int64 __fastcall KiCompleteKernelInit(__int64 a1, __int64 a2, int a3)
         (PUCHAR)"KeIntSteer");
     }
   }
-  KiInitializeProcessorXSaveStructures(a1);
-  v8 = *(_QWORD *)(a1 + 192);
-  _interlockedbittestandset64((volatile signed __int32 *)(v8 + 80), *(unsigned __int8 *)(a1 + 209));
-  _interlockedbittestandset64((volatile signed __int32 *)(v8 + 112), *(unsigned __int8 *)(a1 + 209));
+  KiInitializeProcessorXSaveStructures((__int64)a1);
+  SchedulerSubNode = a1->SchedulerSubNode;
+  _interlockedbittestandset64((volatile signed __int32 *)&SchedulerSubNode->NonParkedSet, a1->GroupIndex);
+  _interlockedbittestandset64((volatile signed __int32 *)&SchedulerSubNode->NonIsrTargetedSet, a1->GroupIndex);
   memset_0(v18, 0, sizeof(v18));
-  v9 = *(unsigned __int8 *)(a1 + 208);
+  Group = a1->Group;
   *(_OWORD *)&PerformanceFrequency[0].LowPart = 0LL;
-  LOWORD(PerformanceFrequency[1].LowPart) = v9;
-  PerformanceFrequency[0] = *(LARGE_INTEGER *)(a1 + 36472);
+  LOWORD(PerformanceFrequency[1].LowPart) = Group;
+  PerformanceFrequency[0] = (LARGE_INTEGER)a1->GroupModuleProcessorSet;
   KiAcquirePrcbLocksForGroupAffinity((__int128 *)PerformanceFrequency);
-  v10 = ~*(_QWORD *)(a1 + 36448);
-  *(_BYTE *)(a1 + 35) = 1;
-  _InterlockedAnd64((volatile signed __int64 *)(v8 + 24), v10);
-  v11 = *(_QWORD *)(v8 + 128);
-  v12 = *(_QWORD *)(a1 + 200);
-  v13 = v12 | v11 & ~*(_QWORD *)(v8 + 16);
-  KiBuildShareCountListForSubNodeByAffinity(v18, *(_WORD *)(v8 + 136), v11 | v12, v13, 1);
-  KiWriteRankListMembersUnderLock((unsigned __int8 *)(v8 + 512), (__int64)v18, *(_QWORD *)(a1 + 36448));
+  v10 = ~a1->CoreProcessorSet;
+  a1->IdleState = 1;
+  _InterlockedAnd64((volatile signed __int64 *)&SchedulerSubNode->IdleSmtSet, v10);
+  Mask = SchedulerSubNode->Affinity.Mask;
+  GroupSetMember = a1->GroupSetMember;
+  v13 = GroupSetMember | Mask & ~SchedulerSubNode->IdleCpuSet;
+  KiBuildShareCountListForSubNodeByAffinity(v18, SchedulerSubNode->Affinity.Group, Mask | GroupSetMember, v13, 1);
+  KiWriteRankListMembersUnderLock(SchedulerSubNode->CoreShareCounts.Ranks, (__int64)v18, a1->CoreProcessorSet);
   KiBuildShareCountListForSubNodeByAffinity(
     v18,
-    *(_WORD *)(v8 + 136),
-    *(_QWORD *)(a1 + 200) | *(_QWORD *)(v8 + 128),
+    SchedulerSubNode->Affinity.Group,
+    a1->GroupSetMember | SchedulerSubNode->Affinity.Mask,
     v13,
     2);
-  KiWriteRankListMembersUnderLock((unsigned __int8 *)(v8 + 576), (__int64)v18, *(_QWORD *)(a1 + 36472));
+  KiWriteRankListMembersUnderLock(SchedulerSubNode->ModuleShareCounts.Ranks, (__int64)v18, a1->GroupModuleProcessorSet);
   KiReleasePrcbLocksForGroupAffinity((__int64)PerformanceFrequency);
   KiAcquirePrcbLocksForIsolationUnit(a1, 0, (unsigned __int64 *)v17);
-  if ( !*(_QWORD *)(a1 + 16) )
+  if ( !a1->NextThread )
   {
     v3 = 1;
     KiSetProcessorIdle(a1, 1, 1);
@@ -128,6 +128,6 @@ __int64 __fastcall KiCompleteKernelInit(__int64 a1, __int64 a2, int a3)
   }
   KiUpdateThreadPriority(a1, v14, v5, 0, v3);
   KiReleasePrcbLocksForIsolationUnit(v17);
-  KiAddCpuToSystemCpuPartition(a1);
-  return KiCreateCpuSetForProcessor(a1);
+  KiAddCpuToSystemCpuPartition((__int64)a1);
+  return KiCreateCpuSetForProcessor((__int64)a1);
 }

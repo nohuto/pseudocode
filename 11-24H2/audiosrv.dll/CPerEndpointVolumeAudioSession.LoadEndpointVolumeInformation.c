@@ -152,11 +152,11 @@ LABEL_45:
   v34 = this + 20;
   v18 = v32;
   *(float *)&this[21].DebugInfo = v32;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_g(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x25u, v17, v18);
+    WPP_SF_g(WPP_GLOBAL_Control->Logger, 0x25u, v17, v18);
   }
   v19 = v30;
   LODWORD(this[23].SpinCount) = v30;
@@ -204,11 +204,11 @@ LABEL_45:
       do
       {
         *((float *)&this[24].DebugInfo->Type + v5) = *((float *)&this[24].DebugInfo->Type + v5) / v27;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_dg(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x26u, v26, v5, *((float *)&this[24].DebugInfo->Type + v5));
+          WPP_SF_dg(WPP_GLOBAL_Control->Logger, 0x26u, v26, v5, *((float *)&this[24].DebugInfo->Type + v5));
         }
         ++v5;
       }

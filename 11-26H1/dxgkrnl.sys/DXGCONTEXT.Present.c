@@ -413,7 +413,7 @@ __int64 __fastcall DXGCONTEXT::Present(
   struct _DXGKARG_PRESENT *v322; // [rsp+20h] [rbp-100h]
   struct _DXGKARG_PRESENT *v323; // [rsp+20h] [rbp-100h]
   union _LARGE_INTEGER *v324; // [rsp+28h] [rbp-F8h]
-  union _LARGE_INTEGER *v325; // [rsp+28h] [rbp-F8h]
+  __int64 v325; // [rsp+28h] [rbp-F8h]
   __int64 v326; // [rsp+28h] [rbp-F8h]
   __int64 v327; // [rsp+30h] [rbp-F0h]
   __int64 v328; // [rsp+38h] [rbp-E8h]
@@ -728,7 +728,7 @@ LABEL_22:
     v112 = L"Device 0x%p does not match allocation 0x%p owner, returning 0x%I64x";
     v328 = 0LL;
     v327 = -1073741811LL;
-    v325 = (union _LARGE_INTEGER *)v346;
+    v325 = (__int64)v346;
     v321 = *((_QWORD *)this + 2);
     goto LABEL_169;
   }
@@ -742,7 +742,7 @@ LABEL_22:
     v328 = (__int64)v346;
     WdLogGlobalForLineNumber = 4148;
     v327 = *(_QWORD *)(*((_QWORD *)v346 + 6) + 16LL);
-    v325 = (union _LARGE_INTEGER *)this;
+    v325 = (__int64)this;
     v321 = (__int64)v27;
     goto LABEL_169;
   }
@@ -2394,7 +2394,7 @@ LABEL_595:
         v330 = *((unsigned int *)a2 + 5);
         v328 = *((_QWORD *)v346 + 6);
         v327 = (__int64)v346;
-        v325 = (union _LARGE_INTEGER *)this;
+        v325 = (__int64)this;
         v321 = -1073741811LL;
         goto LABEL_169;
       }
@@ -2437,7 +2437,7 @@ LABEL_595:
       v330 = *((unsigned int *)a2 + 5);
       v328 = *((_QWORD *)v346 + 6);
       v327 = (__int64)v346;
-      v325 = (union _LARGE_INTEGER *)this;
+      v325 = (__int64)this;
       v321 = -1073741811LL;
       goto LABEL_169;
     }
@@ -3326,7 +3326,7 @@ LABEL_69:
     v330 = *((unsigned int *)a2 + 6);
     v328 = *((_QWORD *)v347 + 6);
     v327 = (__int64)v347;
-    v325 = (union _LARGE_INTEGER *)this;
+    v325 = (__int64)this;
     v321 = -1073741811LL;
     goto LABEL_169;
   }
@@ -3372,7 +3372,7 @@ LABEL_69:
       v330 = *((unsigned int *)a2 + 6);
       v328 = *((unsigned int *)a2 + 5);
       v327 = (__int64)v346;
-      v325 = (union _LARGE_INTEGER *)this;
+      v325 = (__int64)this;
       v321 = -1073741811LL;
       goto LABEL_169;
     }
@@ -3388,7 +3388,7 @@ LABEL_69:
       WdLogGlobalForLineNumber = 4275;
       v328 = (*(_DWORD *)(*((_QWORD *)v346 + 6) + 4LL) >> 6) & 0xF;
       v327 = (__int64)v346;
-      v325 = (union _LARGE_INTEGER *)this;
+      v325 = (__int64)this;
       v321 = -1073741811LL;
       goto LABEL_169;
     }
@@ -3409,7 +3409,7 @@ LABEL_69:
       v330 = *((int *)a2 + 15);
       v328 = *((int *)a2 + 14);
       v327 = *((int *)a2 + 13);
-      v325 = (union _LARGE_INTEGER *)*((int *)a2 + 12);
+      v325 = *((int *)a2 + 12);
       v321 = -1073741811LL;
       goto LABEL_169;
     }
@@ -3489,7 +3489,7 @@ LABEL_69:
         v328 = (__int64)v347;
         WdLogGlobalForLineNumber = 4355;
         v327 = *((unsigned int *)a2 + 22);
-        v325 = (union _LARGE_INTEGER *)this;
+        v325 = (__int64)this;
         v321 = -1073741811LL;
         goto LABEL_169;
       }
@@ -3617,11 +3617,11 @@ LABEL_471:
   v330 = *(int *)((char *)v255 + v257 + 12);
   v328 = *(int *)((char *)v255 + v257 + 8);
   v327 = *(int *)((char *)v255 + v257 + 4);
-  v325 = (union _LARGE_INTEGER *)*(int *)((char *)v255 + v257);
+  v325 = *(int *)((char *)v255 + v257);
   v112 = L"SubRect 0x%I64x is invalid 0x%I64x 0x%I64x 0x%I64x 0x%I64x";
   v321 = v256;
 LABEL_169:
-  DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v112, v321, (__int64)v325, v327, v328, v330);
+  DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v112, v321, v325, v327, v328, v330);
 LABEL_38:
   DXGALLOCATIONREFERENCE::~DXGALLOCATIONREFERENCE(&v348);
   DXGALLOCATIONREFERENCE::~DXGALLOCATIONREFERENCE((_EX_RUNDOWN_REF **)&v347);

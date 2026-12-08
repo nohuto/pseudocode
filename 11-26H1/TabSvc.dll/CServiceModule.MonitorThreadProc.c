@@ -65,10 +65,11 @@ __int64 __fastcall CServiceModule::MonitorThreadProc(void *a1)
   __int64 v35; // [rsp+E8h] [rbp+37h]
   wil::details::in1diag3 *retaddr; // [rsp+110h] [rbp+5Fh]
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x93u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::MonitorThreadProc");
@@ -201,11 +202,11 @@ __int64 __fastcall CServiceModule::MonitorThreadProc(void *a1)
           }
           else
           {
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
             {
               WPP_SF_s(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x97u,
                 (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
                 "PENSERVICE_CServiceModule::MonitorThreadProc");
@@ -240,10 +241,11 @@ LABEL_47:
       }
       else
       {
-        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
         {
           WPP_SF_s(
-            *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+            WPP_GLOBAL_Control->Logger,
             0x96u,
             (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
             "PENSERVICE_CServiceModule::MonitorThreadProc");
@@ -252,10 +254,10 @@ LABEL_47:
       }
     }
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x94u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::MonitorThreadProc");
@@ -278,10 +280,11 @@ LABEL_59:
       wil::details::in1diag3::_Log_Hr(retaddr, 3353LL, v20, (const char *)(unsigned int)v19);
     }
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x98u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::MonitorThreadProc");

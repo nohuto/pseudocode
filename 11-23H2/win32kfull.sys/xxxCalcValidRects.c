@@ -45,9 +45,9 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1, HWND *a2)
   unsigned __int64 *v14; // rbx
   int v15; // edi
   unsigned __int64 v16; // rsi
-  ULONG_PTR v17; // r13
+  __int64 v17; // r13
   __int64 v18; // rdi
-  ULONG_PTR *v19; // r14
+  __int64 *v19; // r14
   bool v20; // zf
   unsigned __int64 v21; // rcx
   int v22; // edi
@@ -55,18 +55,18 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1, HWND *a2)
   int v24; // r12d
   int v25; // r14d
   int v26; // edi
-  ULONG_PTR v27; // r10
+  unsigned __int64 *v27; // r10
   int v28; // r14d
   int v29; // r8d
   int v30; // edx
-  ULONG_PTR v31; // r12
+  __int64 v31; // r12
   __int64 v32; // rcx
   __int64 v33; // rax
   _QWORD *v34; // r15
-  ULONG_PTR v35; // rdi
-  ULONG_PTR v36; // r10
-  ULONG_PTR v37; // rsi
-  ULONG_PTR v38; // r14
+  __int64 v35; // rdi
+  __int64 v36; // r10
+  __int64 v37; // rsi
+  __int64 v38; // r14
   int v39; // edx
   int v40; // eax
   const struct tagWND *v41; // rcx
@@ -83,21 +83,21 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1, HWND *a2)
   int v52; // edx
   _QWORD *v53; // r12
   unsigned int v54; // edx
-  ULONG_PTR v55; // rdx
+  __int64 v55; // rdx
   int v56; // edx
-  ULONG_PTR v57; // r8
+  __int64 v57; // r8
   char v58; // cl
-  ULONG_PTR v59; // r9
-  ULONG_PTR v60; // r11
+  __int64 v59; // r9
+  __int64 v60; // r11
   int v61; // ecx
   __int64 v62; // rcx
   __int64 v63; // rax
-  _DWORD *v64; // r14
+  LONG *v64; // r14
   __int64 v65; // rcx
   int v66; // edi
   int v67; // esi
   int v68; // r15d
-  int v69; // ecx
+  LONG v69; // ecx
   int v70; // edx
   const struct tagWND *v71; // r8
   __int64 v72; // rax
@@ -115,9 +115,9 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1, HWND *a2)
   __int64 v84; // rcx
   __int128 v85; // xmm1
   unsigned __int64 v86; // xmm0_8
-  unsigned int v87; // esi
+  LONG left; // esi
   int v88; // r14d
-  unsigned int v89; // r15d
+  LONG top; // r15d
   int v90; // r12d
   int v91; // eax
   unsigned __int64 v92; // rcx
@@ -125,8 +125,8 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1, HWND *a2)
   __int64 v94; // r8
   __int64 v95; // rdx
   int v96; // eax
-  int v97; // r11d
-  int v98; // r14d
+  LONG v97; // r11d
+  LONG v98; // r14d
   int v99; // r9d
   int v100; // ecx
   char v101; // al
@@ -149,8 +149,8 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1, HWND *a2)
   __int64 v118; // rdi
   __int64 v119; // rdi
   void *v120; // rax
-  ULONG_PTR v121; // rax
-  ULONG_PTR v122; // r8
+  __int64 v121; // rax
+  __int64 v122; // r8
   __int64 AppCompatFlags; // rax
   bool v124; // cf
   int v125; // eax
@@ -159,19 +159,19 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1, HWND *a2)
   __int64 v128; // rdx
   __int64 v129; // rcx
   __int64 v130; // r8
-  struct tagWND *BugCheckParameter2; // [rsp+50h] [rbp-B0h]
+  unsigned __int64 *BugCheckParameter2; // [rsp+50h] [rbp-B0h]
   ULONG_PTR BugCheckParameter2a; // [rsp+50h] [rbp-B0h]
   int v133; // [rsp+58h] [rbp-A8h]
-  ULONG_PTR v134; // [rsp+60h] [rbp-A0h]
-  ULONG_PTR v135; // [rsp+68h] [rbp-98h]
+  __int64 v134; // [rsp+60h] [rbp-A0h]
+  __int64 v135; // [rsp+68h] [rbp-98h]
   int v136; // [rsp+70h] [rbp-90h]
   int v137; // [rsp+74h] [rbp-8Ch]
   _QWORD *v138; // [rsp+78h] [rbp-88h]
-  ULONG_PTR v139; // [rsp+80h] [rbp-80h]
+  __int64 v139; // [rsp+80h] [rbp-80h]
   int v140; // [rsp+88h] [rbp-78h]
   int v141; // [rsp+8Ch] [rbp-74h]
   int v142; // [rsp+90h] [rbp-70h]
-  ULONG_PTR v143; // [rsp+98h] [rbp-68h]
+  __int64 v143; // [rsp+98h] [rbp-68h]
   int v144; // [rsp+A0h] [rbp-60h]
   const struct tagWND *v145; // [rsp+A8h] [rbp-58h]
   int v146; // [rsp+B4h] [rbp-4Ch]
@@ -180,10 +180,10 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1, HWND *a2)
   int v149; // [rsp+D0h] [rbp-30h]
   int v150; // [rsp+D4h] [rbp-2Ch]
   __int64 v151; // [rsp+D8h] [rbp-28h]
-  ULONG_PTR v152; // [rsp+E0h] [rbp-20h]
-  ULONG_PTR v153; // [rsp+E8h] [rbp-18h]
+  __int64 v152; // [rsp+E0h] [rbp-20h]
+  __int64 v153; // [rsp+E8h] [rbp-18h]
   RECT v154; // [rsp+F0h] [rbp-10h] BYREF
-  __int64 v155; // [rsp+100h] [rbp+0h] BYREF
+  unsigned __int64 v155; // [rsp+100h] [rbp+0h] BYREF
   HWND *v156; // [rsp+108h] [rbp+8h]
   __int128 v157; // [rsp+110h] [rbp+10h] BYREF
   __int128 v158; // [rsp+120h] [rbp+20h]
@@ -193,9 +193,9 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1, HWND *a2)
   __int64 v162; // [rsp+158h] [rbp+58h]
   __int128 v163; // [rsp+160h] [rbp+60h] BYREF
   __int64 v164; // [rsp+170h] [rbp+70h]
-  __int128 v165; // [rsp+178h] [rbp+78h]
-  __int128 v166; // [rsp+188h] [rbp+88h] BYREF
-  __int128 v167; // [rsp+198h] [rbp+98h] BYREF
+  RECT v165; // [rsp+178h] [rbp+78h] BYREF
+  RECT v166; // [rsp+188h] [rbp+88h] BYREF
+  RECT v167; // [rsp+198h] [rbp+98h] BYREF
   __int128 *v168; // [rsp+1A8h] [rbp+A8h]
 
   v156 = a2;
@@ -274,7 +274,7 @@ LABEL_105:
   if ( (unsigned __int64)(unsigned __int16)v16 < *(_QWORD *)(gpsi + 8LL) )
   {
     v18 = gSharedInfo[1] + LODWORD(gSharedInfo[2]) * (unsigned int)(unsigned __int16)v16;
-    v19 = (ULONG_PTR *)HMPkheFromPhe(v18);
+    v19 = (__int64 *)HMPkheFromPhe(v18);
     v12 = v16 >> 16;
     LOWORD(v12) = WORD1(v16) & 0x7FFF;
     if ( ((WORD1(v16) & 0x7FFF) == *(_WORD *)(v18 + 26)
@@ -287,7 +287,7 @@ LABEL_105:
       if ( v20 )
       {
         v17 = *v19;
-        BugCheckParameter2 = (struct tagWND *)*v19;
+        BugCheckParameter2 = (unsigned __int64 *)*v19;
       }
     }
     else
@@ -319,10 +319,10 @@ LABEL_105:
     v24 = v14[4] & 4;
     v25 = v22 & 0xFD0000;
     v26 = v14[4] & 0x40;
-    if ( (*(_DWORD *)(gptiCurrent + 1280LL) & 0x40000) == 0 || gptiCurrent == *((_QWORD *)BugCheckParameter2 + 2) )
+    if ( (*(_DWORD *)(gptiCurrent + 1280LL) & 0x40000) == 0 || gptiCurrent == BugCheckParameter2[2] )
     {
       _InterlockedIncrement(&glSendMessage);
-      xxxSendTransformableMessageTimeout((ULONG_PTR)BugCheckParameter2, 0, 0, 0LL, 1, 0);
+      xxxSendTransformableMessageTimeout(BugCheckParameter2, 0x46u, 0LL, (__int128 *)v14, 0, 0, 0LL, 1, 0);
     }
     else
     {
@@ -334,31 +334,31 @@ LABEL_105:
           if ( *(_QWORD *)(v116 + 16) == gptiCurrent )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 424);
-            v27 = (ULONG_PTR)BugCheckParameter2;
+            v27 = BugCheckParameter2;
           }
-          if ( *(_QWORD *)(*(_QWORD *)(gptiCurrent + 1448LL) + 16LL) == *(_QWORD *)(v27 + 16) )
+          if ( *(_QWORD *)(*(_QWORD *)(gptiCurrent + 1448LL) + 16LL) == v27[2] )
           {
             goto LABEL_24;
           }
         }
       }
       v155 = 0LL;
-      xxxSendTransformableMessageTimeout(v27, 2, 100, (__int64)&v155, 1, 0);
+      xxxSendTransformableMessageTimeout(v27, 0x46u, 0LL, (__int128 *)v14, 2u, 0x64u, &v155, 1, 0);
     }
-    v27 = (ULONG_PTR)BugCheckParameter2;
+    v27 = BugCheckParameter2;
 LABEL_24:
     v28 = *((_DWORD *)v14 + 8) | v25;
     *((_DWORD *)v14 + 8) = v28;
     if ( v26 && (v28 & 0x40) == 0 )
     {
-      NotifyShell::CuratedWindowHidden(v27);
-      v27 = (ULONG_PTR)BugCheckParameter2;
+      NotifyShell::CuratedWindowHidden((__int64)v27);
+      v27 = BugCheckParameter2;
     }
     v29 = *((_DWORD *)v14 + 8);
     v30 = *((_DWORD *)v14 + 39);
     if ( (v14[4] & 3) != 3 && (v30 & 0x20) == 0 )
     {
-      v14[16] = *(_QWORD *)(*(_QWORD *)(v27 + 40) + 256LL);
+      v14[16] = *(_QWORD *)(v27[5] + 256);
       *((_DWORD *)v14 + 39) = v30 | 0x20;
     }
     *v14 = v16;
@@ -373,15 +373,15 @@ LABEL_24:
     if ( *((_WORD *)v14 + 4) == (_WORD)v23 && v14[1] < 0xFFFFFFFFFFFFFFFEuLL )
     {
 LABEL_28:
-      v17 = (ULONG_PTR)BugCheckParameter2;
+      v17 = (__int64)BugCheckParameter2;
     }
     else
     {
       v82 = CheckTopmost((struct tagWINDOWPOS *)v14);
-      v17 = (ULONG_PTR)BugCheckParameter2;
-      if ( v82 && *(_DWORD *)(*((_QWORD *)BugCheckParameter2 + 5) + 236LL) == 1 )
+      v17 = (__int64)BugCheckParameter2;
+      if ( v82 && *(_DWORD *)(BugCheckParameter2[5] + 236) == 1 )
       {
-        SetTopmostEnum(BugCheckParameter2, v82 == 1, (*((_DWORD *)v14 + 8) >> 9) & 1);
+        SetTopmostEnum((struct tagWND *)BugCheckParameter2, v82 == 1, (*((_DWORD *)v14 + 8) >> 9) & 1);
       }
     }
   }
@@ -722,7 +722,7 @@ LABEL_81:
       }
     }
 LABEL_90:
-    v64 = v14 + 2;
+    v64 = (LONG *)(v14 + 2);
     goto LABEL_91;
   }
 LABEL_175:
@@ -736,7 +736,7 @@ LABEL_175:
   {
     v110 = 0;
   }
-  v64 = v14 + 2;
+  v64 = (LONG *)(v14 + 2);
   v111 = *((_DWORD *)v14 + 5);
   v154.left = *((_DWORD *)v14 + 4);
   v154.right = *((_DWORD *)v14 + 6) + v154.left;
@@ -755,7 +755,7 @@ LABEL_175:
                                                                            (struct tagWND *)v17,
                                                                            v126,
                                                                            &v154,
-                                                                           (_DWORD *)v14 + 34) << 7)) & 0x80;
+                                                                           (struct tagRECT *)(v14 + 17)) << 7)) & 0x80;
       }
     }
   }
@@ -783,20 +783,20 @@ LABEL_91:
   v157 = *(_OWORD *)v14;
   v86 = v14[4];
   v168 = &v157;
-  LODWORD(v165) = *v64;
-  DWORD2(v165) = *((_DWORD *)v14 + 6) + v165;
-  DWORD1(v165) = *((_DWORD *)v14 + 5);
-  HIDWORD(v165) = *((_DWORD *)v14 + 7) + DWORD1(v165);
+  v165.left = *v64;
+  v165.right = *((_DWORD *)v14 + 6) + v165.left;
+  v165.top = *((_DWORD *)v14 + 5);
+  v165.bottom = *((_DWORD *)v14 + 7) + v165.top;
   v158 = v85;
   v159 = v86;
-  GetRect((const struct tagWND *)v17, (__int64)&v166, 66);
-  GetRect((const struct tagWND *)v17, (__int64)&v167, 65);
-  v87 = v167;
-  v88 = DWORD2(v167) - v167;
-  v89 = DWORD1(v167);
-  v90 = HIDWORD(v167) - DWORD1(v167);
+  GetRect((const struct tagWND *)v17, &v166, 66);
+  GetRect((const struct tagWND *)v17, &v167, 65);
+  left = v167.left;
+  v88 = v167.right - v167.left;
+  top = v167.top;
+  v90 = v167.bottom - v167.top;
   _InterlockedIncrement(&glSendMessage);
-  v91 = xxxSendTransformableMessageTimeout(v17, 0, 0, 0LL, 1, 0);
+  v91 = xxxSendTransformableMessageTimeout((unsigned __int64 *)v17, 0x83u, 1LL, (__int128 *)&v165.left, 0, 0, 0LL, 1, 0);
   v92 = v14[1];
   v93 = v91;
   if ( v92 < 2 || v92 == -2LL || v92 == -1LL || (v80 = HMValidateHandleNoSecure(v92, 1) != 0) )
@@ -808,20 +808,20 @@ LABEL_91:
     }
     if ( (*(_BYTE *)(*v138 + 26LL) & 0x40) != 0 )
     {
-      v94 = (unsigned int)(DWORD2(v166) - DWORD2(v167));
+      v94 = (unsigned int)(v166.right - v167.right);
     }
     else
     {
-      v94 = (unsigned int)(v166 - v167);
+      v94 = (unsigned int)(v166.left - v167.left);
     }
     *((_DWORD *)v14 + 18) = v94;
-    *((_DWORD *)v14 + 19) = DWORD1(v166) - DWORD1(v167);
-    v14[5] = v165;
-    v95 = (unsigned int)(DWORD2(v165) - v165);
+    *((_DWORD *)v14 + 19) = v166.top - v167.top;
+    v14[5] = *(_QWORD *)&v165.left;
+    v95 = (unsigned int)(v165.right - v165.left);
     *((_DWORD *)v14 + 12) = v95;
-    v96 = HIDWORD(v165) - DWORD1(v165);
-    *((_DWORD *)v14 + 13) = HIDWORD(v165) - DWORD1(v165);
-    if ( __PAIR64__(v89, v87) != (_QWORD)v165 )
+    v96 = v165.bottom - v165.top;
+    *((_DWORD *)v14 + 13) = v165.bottom - v165.top;
+    if ( __PAIR64__(top, left) != *(_QWORD *)&v165.left )
     {
       *((_DWORD *)v14 + 8) &= ~0x1000u;
     }
@@ -851,12 +851,12 @@ LABEL_167:
             v4 = (HWND)v151;
             goto LABEL_105;
           }
-          v97 = v166;
-          v76 = (unsigned int)(DWORD2(v166) - v166);
-          v98 = DWORD1(v166);
-          v99 = HIDWORD(v166) - DWORD1(v166);
-          v100 = DWORD2(v167) - v167;
-          v74 = (unsigned int)(HIDWORD(v167) - DWORD1(v167));
+          v97 = v166.left;
+          v76 = (unsigned int)(v166.right - v166.left);
+          v98 = v166.top;
+          v99 = v166.bottom - v166.top;
+          v100 = v167.right - v167.left;
+          v74 = (unsigned int)(v167.bottom - v167.top);
           v101 = *(_BYTE *)(*v138 + 26LL) & 0x40;
           if ( (v101 != 0) != ((v93 & 0x80u) != 0) )
           {
@@ -868,24 +868,24 @@ LABEL_167:
             {
               v127 = v76 - v100;
             }
-            v97 = v127 + v166;
-            LODWORD(v166) = v127 + v166;
+            v97 = v127 + v166.left;
+            v166.left += v127;
           }
           if ( (v93 & 0x40) != 0 )
           {
-            v98 = HIDWORD(v166) - v74;
-            DWORD1(v166) = HIDWORD(v166) - v74;
+            v98 = v166.bottom - v74;
+            v166.top = v166.bottom - v74;
           }
           if ( v100 < (int)v76 )
           {
-            DWORD2(v166) = v97 + v100;
+            v166.right = v97 + v100;
           }
           if ( (int)v74 < v99 )
           {
-            HIDWORD(v166) = v98 + v74;
+            v166.bottom = v98 + v74;
           }
           v75 = 0LL;
-          *(_OWORD *)(v14 + 7) = v166;
+          *(RECT *)(v14 + 7) = v166;
           if ( *(_QWORD *)v139 )
           {
             v102 = *(_QWORD *)(*(_QWORD *)v139 + 8LL);
@@ -906,7 +906,7 @@ LABEL_167:
           goto LABEL_104;
         }
         v67 = DWORD1(v148);
-        v64 = v14 + 2;
+        v64 = (LONG *)(v14 + 2);
         v66 = v148;
         v59 = v134;
         v60 = v135;

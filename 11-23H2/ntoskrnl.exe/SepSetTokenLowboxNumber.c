@@ -96,7 +96,7 @@ __int64 __fastcall SepSetTokenLowboxNumber(__int64 a1, __int64 a2)
     }
     if ( (_InterlockedExchangeAdd64(v14, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)PushLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)PushLock);
     }
     KeAbPostRelease((ULONG_PTR)PushLock);
     KeLeaveCriticalRegion();
@@ -116,7 +116,7 @@ __int64 __fastcall SepSetTokenLowboxNumber(__int64 a1, __int64 a2)
     }
     if ( (_InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)PushLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)PushLock);
     }
     KeAbPostRelease((ULONG_PTR)PushLock);
     KeLeaveCriticalRegion();
@@ -126,7 +126,7 @@ LABEL_10:
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&LowboxSessionMapLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&LowboxSessionMapLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&LowboxSessionMapLock);
     }
     goto LABEL_28;
   }

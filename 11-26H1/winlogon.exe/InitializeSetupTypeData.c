@@ -13,7 +13,7 @@ void InitializeSetupTypeData()
   int SetupDWORDValue; // eax
   bool v1; // zf
   int v2; // eax
-  CMachine *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   int Data; // [rsp+40h] [rbp+8h] BYREF
 
   if ( dword_1400E1714 )
@@ -23,12 +23,12 @@ void InitializeSetupTypeData()
   Data = 0;
   SetupDWORDValue = QuerySetupDWORDValue(L"Respecialize", (LPBYTE)&Data);
   if ( SetupDWORDValue
-    && WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xDu,
       (__int64)&WPP_bfc59072de923c5882e3e7322dd6de84_Traceguids,
       SetupDWORDValue);
@@ -42,23 +42,18 @@ void InitializeSetupTypeData()
     goto LABEL_12;
   }
   v3 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_bfc59072de923c5882e3e7322dd6de84_Traceguids, v2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_bfc59072de923c5882e3e7322dd6de84_Traceguids, v2);
 LABEL_12:
     v3 = WPP_GLOBAL_Control;
   }
   dword_1400E1700 = Data;
   dword_1400E1714 = 1;
-  if ( v3 != (CMachine *)&WPP_GLOBAL_Control && (*((_BYTE *)v3 + 28) & 1) != 0 && *((_BYTE *)v3 + 25) >= 4u )
+  if ( v3 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v3->Flags[0] & 1) != 0 && v3->Level >= 4u )
   {
-    WPP_SF_DD(
-      *((_QWORD *)v3 + 2),
-      0x13u,
-      (__int64)&WPP_bfc59072de923c5882e3e7322dd6de84_Traceguids,
-      Data,
-      dword_1400E1710);
+    WPP_SF_DD(v3->Logger, 0x13u, (__int64)&WPP_bfc59072de923c5882e3e7322dd6de84_Traceguids, Data, dword_1400E1710);
   }
 }

@@ -46,8 +46,8 @@ unsigned __int64 *__fastcall MiBuildMappedCluster(_QWORD *a1, unsigned __int64 *
   int v30; // ecx
   unsigned __int64 v31; // rdx
   unsigned __int64 v32; // rcx
-  char *Pool; // rax
-  char *v34; // rbx
+  unsigned __int64 *Pool; // rax
+  unsigned __int64 *v34; // rbx
   unsigned __int64 *v35; // rsi
   unsigned __int64 *v36; // r14
   __int64 v37; // rcx
@@ -60,7 +60,7 @@ unsigned __int64 *__fastcall MiBuildMappedCluster(_QWORD *a1, unsigned __int64 *
   unsigned __int64 v44; // rax
   int v45; // eax
   unsigned __int64 v46; // rsi
-  unsigned __int64 v47; // rsi
+  unsigned __int64 *v47; // rsi
   unsigned __int64 *v48; // r15
   __int64 v49; // rbx
   unsigned __int64 v50; // r14
@@ -80,7 +80,7 @@ unsigned __int64 *__fastcall MiBuildMappedCluster(_QWORD *a1, unsigned __int64 *
   _DWORD *v64; // r9
   int v65; // eax
   unsigned __int64 v66; // [rsp+28h] [rbp-59h]
-  char *v67; // [rsp+28h] [rbp-59h]
+  unsigned __int64 *v67; // [rsp+28h] [rbp-59h]
   unsigned __int64 v68; // [rsp+28h] [rbp-59h]
   unsigned __int64 v69; // [rsp+30h] [rbp-51h]
   unsigned __int64 *v70; // [rsp+30h] [rbp-51h]
@@ -286,7 +286,7 @@ LABEL_20:
       {
         if ( v74 > v4 + 6 )
         {
-          v47 = (unsigned __int64)v79;
+          v47 = v79;
           v48 = v74;
           do
           {
@@ -315,7 +315,7 @@ LABEL_20:
             }
             __writecr8(v50);
           }
-          while ( (unsigned __int64)v48 > v47 );
+          while ( v48 > v47 );
           v46 = v68;
           v8 = v82;
           v17 = v76;
@@ -375,17 +375,17 @@ LABEL_24:
   {
     goto LABEL_29;
   }
-  Pool = (char *)MiAllocatePool(64LL, 8 * ((__int64)(v19 - v8) >> 3) + 48, 0x65576D4Du);
+  Pool = (unsigned __int64 *)MiAllocatePool(64LL, 8 * ((__int64)(v19 - v8) >> 3) + 48, 0x65576D4Du);
   v67 = Pool;
   v34 = Pool;
   if ( !Pool )
   {
     goto LABEL_29;
   }
-  v35 = (unsigned __int64 *)(Pool + 48);
+  v35 = Pool + 6;
   v36 = v79;
   v70 = v79;
-  v81 = (unsigned __int64 *)(Pool + 48);
+  v81 = Pool + 6;
   v37 = a1[5] & 0xFFFFFFFFFFLL;
   v85 = 1;
   v38 = MiMapPageInHyperSpaceWorker(v37, &v86, 0x80000000);
@@ -399,7 +399,7 @@ LABEL_24:
       *v35 = v44;
       goto LABEL_75;
     }
-    if ( v85 != 3 || (__int64)(((char *)v35 - v34 - 48) & 0xFFFFFFFFFFFFFFF8uLL) < 128 )
+    if ( v85 != 3 || (__int64)(((char *)v35 - (char *)v34 - 48) & 0xFFFFFFFFFFFFFFF8uLL) < 128 )
     {
       v40 = *(_QWORD *)v39;
       if ( (*(_QWORD *)v39 & 0xC01LL) == 0x800 )
@@ -467,7 +467,7 @@ LABEL_75:
     {
       goto LABEL_85;
     }
-    v58 = ((char *)v35 - v34 - 48) >> 3;
+    v58 = ((char *)v35 - (char *)v34 - 48) >> 3;
     v80 = v58;
     if ( v58 )
     {
@@ -517,8 +517,8 @@ LABEL_76:
     MiUnmapPageInHyperSpaceWorker(v38, v86);
   }
 LABEL_85:
-  v4 = (unsigned __int64 *)v34;
-  v23 = ((char *)v35 - v34 - 48) >> 3;
+  v4 = v34;
+  v23 = ((char *)v35 - (char *)v34 - 48) >> 3;
 LABEL_29:
   v24 = v23 << 12;
   *v4 = 0LL;

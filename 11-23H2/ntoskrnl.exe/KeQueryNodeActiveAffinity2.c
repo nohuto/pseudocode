@@ -50,10 +50,7 @@ NTSTATUS KeQueryNodeActiveAffinity2(
       {
         _BitScanForward(&v12, v7);
         _bittestandreset((int *)&v7, (unsigned __int16)v12);
-        KiQuerySubNodeActiveAffinity(
-          *(_QWORD *)(v6 + 8LL * (unsigned __int16)v12 + 24),
-          (__int64)GroupAffinities++,
-          0LL);
+        KiQuerySubNodeActiveAffinity(*(_QWORD *)(v6 + 8LL * (unsigned __int16)v12 + 24), GroupAffinities++, 0LL);
         --v11;
       }
       while ( v11 );

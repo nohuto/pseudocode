@@ -13,9 +13,9 @@
 
 void __fastcall ndisRemoveNblContextTerminator(ULONG_PTR NetBufferList, struct _NDIS_OBJECT_HEADER *a2)
 {
-  PNET_BUFFER_LIST i; // rbx
+  _NET_BUFFER_LIST *i; // rbx
 
-  for ( i = (PNET_BUFFER_LIST)NetBufferList; i; i = (PNET_BUFFER_LIST)i->Link.Alignment )
+  for ( i = (_NET_BUFFER_LIST *)NetBufferList; i; i = (_NET_BUFFER_LIST *)i->Link.Alignment )
   {
     if ( *(struct _NDIS_OBJECT_HEADER **)&i->Context->ContextData[i->Context->Offset] != a2 )
     {

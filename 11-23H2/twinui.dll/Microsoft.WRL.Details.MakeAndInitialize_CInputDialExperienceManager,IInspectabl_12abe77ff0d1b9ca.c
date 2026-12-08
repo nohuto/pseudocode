@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CInputDialExperien
   volatile signed __int64 *v4; // rax
   CInputDialExperienceManager *v5; // rsi
   int CanCastTo; // edi
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   _DWORD *v8; // rdx
   volatile signed __int64 *v10; // [rsp+40h] [rbp+8h] BYREF
   volatile signed __int64 *v11; // [rsp+50h] [rbp+18h] BYREF

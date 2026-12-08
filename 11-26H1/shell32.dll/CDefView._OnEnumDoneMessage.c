@@ -31,7 +31,7 @@ void __fastcall CDefView::_OnEnumDoneMessage(CDefView *this)
   int v8; // eax
   __int64 v9; // rdx
   __int64 v10; // rdi
-  void *ppvOut[2]; // [rsp+30h] [rbp-178h] BYREF
+  _EVENT_DATA_DESCRIPTOR ppvOut; // [rsp+30h] [rbp-178h] BYREF
   volatile signed __int32 *v12[42]; // [rsp+40h] [rbp-168h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1A8h] [rbp+0h]
 
@@ -40,13 +40,13 @@ void __fastcall CDefView::_OnEnumDoneMessage(CDefView *this)
     && !*((_BYTE *)this + 1960)
     && !*((_BYTE *)this + 1360) )
   {
-    ppvOut[0] = 0LL;
+    ppvOut.Ptr = 0LL;
     if ( IUnknown_QueryService(
            *((IUnknown **)this + 18),
            &GUID_3dec5f26_8322_497c_b1a9_d76f2646b3cc,
            &GUID_0048b6a1_b872_4f55_98b5_b4b2e7058340,
-           ppvOut) >= 0
-      && (*(unsigned int (__fastcall **)(void *))(*(_QWORD *)ppvOut[0] + 32LL))(ppvOut[0]) )
+           (void **)&ppvOut) >= 0
+      && (*(unsigned int (__fastcall **)(ULONGLONG))(*(_QWORD *)ppvOut.Ptr + 32LL))(ppvOut.Ptr) )
     {
       CDefView::FireViewFinishedDisplayingEvent(this);
       FileExplorerTelemetry::UIItemsView_ViewModeTransition::TransferToCurrentThread(
@@ -58,7 +58,7 @@ void __fastcall CDefView::_OnEnumDoneMessage(CDefView *this)
       }
       FileExplorerTelemetry::UIItemsView_ViewModeTransition::~UIItemsView_ViewModeTransition(v12);
     }
-    wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)ppvOut);
+    wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&ppvOut);
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61202788>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61202788>::GetImpl'::`2'::impl) )
   {

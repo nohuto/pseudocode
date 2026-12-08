@@ -12,10 +12,10 @@
 __int64 __fastcall CUser::StartWinlogonRegistryKeyListener(__int64 Context, RTL_SRWLOCK **a2)
 {
   unsigned int LastError; // ebx
-  CUser *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned __int16 v7; // dx
   HANDLE EventW; // rax
-  CUser *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   unsigned __int16 v10; // dx
 
   if ( *(_DWORD *)(Context + 640) != 1 )
@@ -30,9 +30,9 @@ __int64 __fastcall CUser::StartWinlogonRegistryKeyListener(__int64 Context, RTL_
     if ( LastError )
     {
       v6 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_31;
       }
@@ -58,22 +58,22 @@ __int64 __fastcall CUser::StartWinlogonRegistryKeyListener(__int64 Context, RTL_
           return LastError;
         }
         v6 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_31;
         }
         v7 = 247;
 LABEL_30:
-        WPP_SF_d(*((_QWORD *)v6 + 2), v7, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, LastError);
+        WPP_SF_d(v6->Logger, v7, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, LastError);
         goto LABEL_31;
       }
       LastError = GetLastError();
       v9 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v10 = 246;
         goto LABEL_22;
@@ -83,13 +83,13 @@ LABEL_30:
     {
       LastError = GetLastError();
       v9 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v10 = 245;
 LABEL_22:
-        WPP_SF_d(*((_QWORD *)v9 + 2), v10, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, LastError);
+        WPP_SF_d(v9->Logger, v10, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, LastError);
       }
     }
     if ( !LastError )
@@ -100,11 +100,11 @@ LABEL_31:
     CUser::StopWinlogonRegistryKeyListener(Context, a2);
     return LastError;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xF3u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xF3u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
   }
   return 0LL;
 }

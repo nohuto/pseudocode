@@ -16,7 +16,7 @@ __int64 __fastcall CreativeFramework::Actions::SwapStartTileService::CreateTarge
   if ( (_DWORD)result )
   {
     *(_DWORD *)(a2 + 48) &= ~1u;
-    return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(*(__int64 **)(a2 + 72));
+    return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(*(HSTRING_HEADER **)(a2 + 72));
   }
   return result;
 }

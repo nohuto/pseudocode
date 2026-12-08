@@ -10,7 +10,7 @@
 
 void __fastcall FxIFRStop(_FX_DRIVER_GLOBALS *FxDriverGlobals)
 {
-  if ( !unk_1400C8098
+  if ( !FxLibraryGlobals.IfrDisabled
     && FxDriverGlobals
     && FxDriverGlobals->WdfLogHeader
     && _InterlockedExchangeAdd(&FxDriverGlobals->WdfLogHeaderRefCount, 0xFFFFFFFF) == 1 )

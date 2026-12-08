@@ -10,7 +10,7 @@
  *     IsEqualGUID
  */
 
-__int64 __fastcall CPropertyControlBase::GetValue(CPropertyControlBase *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CPropertyControlBase::GetValue(CPropertyControlBase *this, const struct _GUID *a2, void **a3)
 {
   __int64 *v3; // r14
   int v7; // ebx
@@ -46,9 +46,9 @@ __int64 __fastcall CPropertyControlBase::GetValue(CPropertyControlBase *this, st
         }
         FilterConditionFromPropertyValue = CreateFilterConditionFromPropertyValue(
                                              *((_QWORD *)this + 3),
-                                             (__int64)v14,
+                                             v14,
                                              v12,
-                                             a2,
+                                             (IID *)a2,
                                              a3);
       }
       v7 = FilterConditionFromPropertyValue;

@@ -167,7 +167,7 @@ LABEL_132:
           *(_DWORD *)(SchedulerAssist + 20) = a2;
           if ( v18 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -425,7 +425,7 @@ LABEL_121:
         v16[5] &= v17;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(v15);
+          KiRemoveSystemWorkPriorityKick((__int64)v15);
         }
       }
     }

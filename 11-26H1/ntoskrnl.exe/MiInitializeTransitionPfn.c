@@ -103,7 +103,7 @@ __int64 __fastcall MiInitializeTransitionPfn(__int64 a1, __int64 *a2, __int64 a3
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v23);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v23);
     }
     while ( *(__int64 *)(v18 + 24) < 0 );
   }

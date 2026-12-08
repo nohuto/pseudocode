@@ -11,7 +11,7 @@
 
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall std::for_each_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_Microsoft::WRL::ComPtr_IStreamGroupProxy_________lambda_a9265c2b0a49d3f20e09ec52dc71670a___(
-        _QWORD *a1,
+        struct _GUID *a1,
         _QWORD *a2,
         _QWORD *a3,
         __int64 *a4)
@@ -27,18 +27,14 @@ _QWORD *__fastcall std::for_each_std::_Vector_iterator_std::_Vector_val_std::_Si
            *i,
            *a4);
     if ( v8 < 0
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Cu,
-        (__int64)&WPP_daca5094cf6f3a807ee356ced4461672_Traceguids,
-        v8);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Cu, (__int64)&WPP_daca5094cf6f3a807ee356ced4461672_Traceguids, v8);
     }
   }
   Microsoft::WRL::ComPtr<ISaDeviceProxy>::ComPtr<ISaDeviceProxy>(a1, a4);
   Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(a4);
-  return a1;
+  return &a1->Data1;
 }

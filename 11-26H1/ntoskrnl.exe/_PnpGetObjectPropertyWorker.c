@@ -22,7 +22,7 @@ __int64 __fastcall PnpGetObjectPropertyWorker(
         int a3,
         HANDLE a4,
         __int64 a5,
-        __int64 a6,
+        const DEVPROPKEY *a6,
         int *a7,
         __int64 *a8,
         ULONG a9,
@@ -58,7 +58,7 @@ __int64 __fastcall PnpGetObjectPropertyWorker(
   __int64 v40; // [rsp+D0h] [rbp-40h]
   wchar_t pszDest[4]; // [rsp+E0h] [rbp-30h] BYREF
   __int64 v42; // [rsp+E8h] [rbp-28h]
-  __int64 v43; // [rsp+F0h] [rbp-20h]
+  const DEVPROPKEY *v43; // [rsp+F0h] [rbp-20h]
   int *v44; // [rsp+F8h] [rbp-18h]
   __int64 *v45; // [rsp+100h] [rbp-10h]
   ULONG v46; // [rsp+108h] [rbp-8h]
@@ -152,18 +152,18 @@ LABEL_16:
             0LL,
             0x800u,
             L"{%08lx-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x}\\%04lX",
-            *(_DWORD *)a6,
-            *(unsigned __int16 *)(a6 + 4),
-            *(unsigned __int16 *)(a6 + 6),
-            *(unsigned __int8 *)(a6 + 8),
-            *(unsigned __int8 *)(a6 + 9),
-            *(unsigned __int8 *)(a6 + 10),
-            *(unsigned __int8 *)(a6 + 11),
-            *(unsigned __int8 *)(a6 + 12),
-            *(unsigned __int8 *)(a6 + 13),
-            *(unsigned __int8 *)(a6 + 14),
-            *(unsigned __int8 *)(a6 + 15),
-            *(_DWORD *)(a6 + 16),
+            a6->fmtid.Data1,
+            a6->fmtid.Data2,
+            a6->fmtid.Data3,
+            a6->fmtid.Data4[0],
+            a6->fmtid.Data4[1],
+            a6->fmtid.Data4[2],
+            a6->fmtid.Data4[3],
+            a6->fmtid.Data4[4],
+            a6->fmtid.Data4[5],
+            a6->fmtid.Data4[6],
+            a6->fmtid.Data4[7],
+            a6->pid,
             v31);
     if ( v15 < 0 )
     {

@@ -19,11 +19,11 @@ char __fastcall winrt::Windows::Internal::Shell::DesktopTaskGroups::implementati
         const struct winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem *a2,
         const struct winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop *a3)
 {
-  __int64 v5; // rbx
+  PVOID Ptr; // rbx
   struct IVirtualDesktop *v6; // rdi
   _QWORD *v7; // rax
   char IsGroupVisibleOnDesktop; // di
-  __int64 v10; // [rsp+20h] [rbp-10h] BYREF
+  RTL_SRWLOCK v10; // [rsp+20h] [rbp-10h] BYREF
   __int64 v11; // [rsp+28h] [rbp-8h] BYREF
   __int64 v12; // [rsp+60h] [rbp+30h] BYREF
   __int64 v13; // [rsp+68h] [rbp+38h] BYREF
@@ -31,8 +31,10 @@ char __fastcall winrt::Windows::Internal::Shell::DesktopTaskGroups::implementati
   winrt::impl::as<IVirtualDesktopInternal,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
     &v10,
     *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a3);
-  v5 = v10;
-  v6 = *(struct IVirtualDesktop **)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v10 + 24LL))(v10, &v11);
+  Ptr = v10.Ptr;
+  v6 = *(struct IVirtualDesktop **)(*(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)v10.Ptr + 24LL))(
+                                     v10.Ptr,
+                                     &v11);
   v7 = winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItem<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::Data(
          (__int64 *)a2,
          &v13);
@@ -52,7 +54,7 @@ char __fastcall winrt::Windows::Internal::Shell::DesktopTaskGroups::implementati
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v13);
   }
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v11);
-  if ( v5 )
+  if ( Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
   }

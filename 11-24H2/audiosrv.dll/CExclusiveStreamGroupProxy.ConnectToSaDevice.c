@@ -35,7 +35,7 @@ __int64 __fastcall CExclusiveStreamGroupProxy::ConnectToSaDevice(__int64 a1, __i
   LARGE_INTEGER PerformanceCount; // [rsp+40h] [rbp-C0h] BYREF
   _BYTE v20[32]; // [rsp+130h] [rbp+30h] BYREF
   __int64 v21; // [rsp+150h] [rbp+50h]
-  __int64 v22; // [rsp+158h] [rbp+58h]
+  struct IAudioMediaType *v22; // [rsp+158h] [rbp+58h]
   int v23[316]; // [rsp+640h] [rbp+540h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B78h] [rbp+A78h]
 
@@ -93,7 +93,7 @@ __int64 __fastcall CExclusiveStreamGroupProxy::ConnectToSaDevice(__int64 a1, __i
           if ( v16 >= 0 )
           {
             CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);
-            Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)(a1 + 88), (__int64)a2);
+            Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)(a1 + 88), (struct IPropertyStore *)a2);
             CBaseStreamGroupProxy::ConnectToSaDevice_Base((CBaseStreamGroupProxy *)a1);
             SystemAudioStream::~SystemAudioStream((SystemAudioStream *)v20);
             v11 = 0;

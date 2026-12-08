@@ -17,7 +17,7 @@
 
 __int64 __fastcall MiReserveUserMemoryFinishVad(__int64 *a1)
 {
-  ULONG_PTR v1; // rdi
+  __int64 v1; // rdi
   __int64 v3; // rsi
   ULONG_PTR v4; // rbp
   int VadFlags; // eax

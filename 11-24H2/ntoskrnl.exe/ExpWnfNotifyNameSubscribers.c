@@ -25,7 +25,7 @@
 
 void __fastcall ExpWnfNotifyNameSubscribers(__int64 a1, int a2, int a3, unsigned int a4)
 {
-  unsigned int v4; // r14d
+  int v4; // r14d
   signed __int64 *v5; // r13
   char v6; // si
   int v8; // r12d
@@ -33,7 +33,7 @@ void __fastcall ExpWnfNotifyNameSubscribers(__int64 a1, int a2, int a3, unsigned
   int v10; // edi
   __int64 *v11; // rbx
   __int64 v12; // rbx
-  __int64 *v13; // rax
+  __int64 v13; // rax
   __int64 *v14; // r15
   __int64 v15; // rax
   __int64 v16; // rsi
@@ -68,9 +68,9 @@ void __fastcall ExpWnfNotifyNameSubscribers(__int64 a1, int a2, int a3, unsigned
     *((_BYTE *)v11 + 10) = 1;
   }
   v12 = a1;
-  v13 = (__int64 *)(a1 + 120);
+  v13 = a1 + 120;
   v14 = *(__int64 **)(a1 + 120);
-  if ( v14 != v13 )
+  if ( v14 != (__int64 *)v13 )
   {
     do
     {
@@ -195,7 +195,7 @@ LABEL_24:
       {
         v4 = 1;
       }
-      ExpWnfNotifyNameSubscribers(v12, 8LL, v4, v9);
+      ExpWnfNotifyNameSubscribers(v12, 8, v4, v9);
     }
   }
   else

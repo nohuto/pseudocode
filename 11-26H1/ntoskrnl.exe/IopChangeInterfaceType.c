@@ -12,7 +12,7 @@ char __fastcall IopChangeInterfaceType(__int64 a1, int **a2)
 {
   char v4; // bl
   int v5; // r8d
-  unsigned __int64 v6; // rdx
+  __int64 v6; // rdx
   unsigned __int64 v7; // rcx
   unsigned __int64 v8; // rax
   int *v9; // rdi
@@ -57,7 +57,7 @@ char __fastcall IopChangeInterfaceType(__int64 a1, int **a2)
     v9 = *a2;
     if ( *a2 )
     {
-      v10 = (unsigned int)PnpDetermineResourceListSize(*a2);
+      v10 = (unsigned int)PnpDetermineResourceListSize((PCM_RESOURCE_LIST)*a2);
       Pool2 = (int *)ExAllocatePool2(POOL_FLAG_PAGED, v10, '  pP');
       v12 = Pool2;
       if ( Pool2 )

@@ -28,7 +28,7 @@ EXCEPTION_DISPOSITION __cdecl _C_specific_handler(
   __int128 v19; // [rsp+30h] [rbp-58h] BYREF
 
   v19 = 0LL;
-  _except_validate_context_record((__int64)ContextRecord);
+  _except_validate_context_record(ContextRecord);
   ImageBase = DispatcherContext->ImageBase;
   HandlerData = (DWORD *)DispatcherContext->HandlerData;
   v10 = DispatcherContext->ControlPc - ImageBase;

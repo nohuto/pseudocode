@@ -9,10 +9,10 @@
 
 __int64 __fastcall CKeywordStringWordSink::PutWord(CKeywordStringWordSink *this, unsigned int a2, unsigned __int16 *a3)
 {
-  _QWORD *v3; // rbx
+  PROPVARIANT *v3; // rbx
   __int64 result; // rax
 
-  v3 = (_QWORD *)((char *)this + 24);
+  v3 = (PROPVARIANT *)((char *)this + 24);
   result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
              (_QWORD *)this + 3,
              a3,

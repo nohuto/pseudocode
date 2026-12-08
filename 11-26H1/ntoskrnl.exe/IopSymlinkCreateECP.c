@@ -8,19 +8,19 @@
  *     memmove
  */
 
-__int64 __fastcall IopSymlinkCreateECP(IRP *a1, __int64 a2, unsigned __int16 *a3, __int16 a4, _QWORD *a5)
+__int64 __fastcall IopSymlinkCreateECP(IRP *a1, struct _FILE_OBJECT *a2, unsigned __int16 *a3, __int16 a4, _QWORD *a5)
 {
   unsigned int v6; // r8d
   char v7; // bp
-  __int64 v9; // rbx
+  struct _FILE_OBJECT *RelatedFileObject; // rbx
   _QWORD *v10; // r14
   __int64 result; // rax
-  __int16 v12; // bx
+  unsigned __int16 v12; // bx
   _QWORD *v13; // rsi
   size_t v14; // r8
   const void *v15; // rdx
   char *v16; // rcx
-  __int64 v17; // rbx
+  _QWORD *FileObjectExtension; // rbx
   int v18; // r8d
   __int64 v19; // rbx
   int v20; // esi
@@ -36,9 +36,9 @@ __int64 __fastcall IopSymlinkCreateECP(IRP *a1, __int64 a2, unsigned __int16 *a3
     v7 = 1;
     *a3 = v6;
   }
-  v9 = *(_QWORD *)(a2 + 64);
+  RelatedFileObject = a2->RelatedFileObject;
   v10 = a5;
-  if ( !v9 )
+  if ( !RelatedFileObject )
   {
     result = IopSymlinkAllocateAndAddECP(a1, &EcpContext, v6);
     if ( (int)result < 0 )
@@ -61,13 +61,13 @@ __int64 __fastcall IopSymlinkCreateECP(IRP *a1, __int64 a2, unsigned __int16 *a3
     *((_WORD *)v13 + 8) += v12;
     goto LABEL_7;
   }
-  v17 = *(_QWORD *)(v9 + 208);
-  if ( !v17 )
+  FileObjectExtension = RelatedFileObject->FileObjectExtension;
+  if ( !FileObjectExtension )
   {
     LOWORD(v18) = *a3;
     goto LABEL_15;
   }
-  v19 = *(_QWORD *)(v17 + 48);
+  v19 = FileObjectExtension[6];
   v18 = *a3;
   if ( !v19 )
   {

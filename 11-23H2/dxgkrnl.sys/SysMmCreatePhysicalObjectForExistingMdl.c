@@ -8,16 +8,16 @@
 
 __int64 __fastcall SysMmCreatePhysicalObjectForExistingMdl(
         struct SYSMM_ADAPTER *a1,
-        __int64 a2,
+        struct _MDL *a2,
         __int64 a3,
         int a4,
         ULONG_PTR **a5,
         ULONG_PTR **a6)
 {
-  __int64 v7; // r8
-  __int64 v9; // [rsp+68h] [rbp+10h] BYREF
+  __int64 ByteCount; // r8
+  struct _MDL *v9; // [rsp+68h] [rbp+10h] BYREF
 
-  v7 = *(unsigned int *)(a2 + 40);
+  ByteCount = a2->ByteCount;
   v9 = a2;
-  return SmmCreatePhysicalObject(a1, 2, v7, &v9, 3, 1, a3, a4, a5, a6);
+  return SmmCreatePhysicalObject(a1, 2, ByteCount, &v9, 3, 1, a3, a4, a5, a6);
 }

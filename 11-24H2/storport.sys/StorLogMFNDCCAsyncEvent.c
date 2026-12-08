@@ -8,100 +8,100 @@
  *     RaidDriverGetName
  */
 
-__int16 __fastcall StorLogMFNDCCAsyncEvent(__int64 a1, __int64 a2)
+__int16 __fastcall StorLogMFNDCCAsyncEvent(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  __int128 v4; // xmm0
-  __int64 v5; // rcx
-  int v6; // eax
-  __int64 v7; // r11
-  __int16 *v8; // rcx
-  __int16 v9; // r14
-  __int16 v10; // r15
-  __int64 v11; // rsi
-  const wchar_t *v12; // rsi
-  __int64 v13; // r11
-  unsigned int v14; // edx
-  __int128 v16; // [rsp+B0h] [rbp-80h] BYREF
-  __int128 v17; // [rsp+C0h] [rbp-70h] BYREF
-  __int64 v18; // [rsp+D0h] [rbp-60h] BYREF
-  char v19; // [rsp+D8h] [rbp-58h]
-  __int128 v20; // [rsp+E0h] [rbp-50h] BYREF
-  int v21; // [rsp+F0h] [rbp-40h]
-  char v22; // [rsp+F4h] [rbp-3Ch]
-  __int128 v23; // [rsp+F8h] [rbp-38h] BYREF
-  __int128 v24; // [rsp+108h] [rbp-28h]
-  __int64 v25; // [rsp+118h] [rbp-18h]
-  char v26; // [rsp+120h] [rbp-10h]
+  __int128 v6; // xmm0
+  __int64 v7; // rcx
+  int v8; // eax
+  __int64 v9; // r11
+  __int16 *v10; // rcx
+  __int16 v11; // r14
+  __int16 v12; // r15
+  __int64 v13; // rsi
+  const wchar_t *v14; // rsi
+  __int64 v15; // r11
+  unsigned int v16; // edx
+  __int128 v18; // [rsp+B0h] [rbp-80h] BYREF
+  __int128 v19; // [rsp+C0h] [rbp-70h] BYREF
+  __int64 v20; // [rsp+D0h] [rbp-60h] BYREF
+  char v21; // [rsp+D8h] [rbp-58h]
+  __int128 v22; // [rsp+E0h] [rbp-50h] BYREF
+  int v23; // [rsp+F0h] [rbp-40h]
+  char v24; // [rsp+F4h] [rbp-3Ch]
+  __int128 v25; // [rsp+F8h] [rbp-38h] BYREF
+  __int128 v26; // [rsp+108h] [rbp-28h]
+  __int64 v27; // [rsp+118h] [rbp-18h]
+  char v28; // [rsp+120h] [rbp-10h]
 
   if ( StorEtwLoggingEnabled )
   {
-    v21 = 0;
-    v16 = 0LL;
-    v22 = 0;
-    v23 = 0LL;
-    v25 = 0LL;
-    v24 = 0LL;
-    v26 = 0;
-    v4 = *(_OWORD *)(a1 + 5064);
-    v5 = *(_QWORD *)(a1 + 16);
+    v23 = 0;
     v18 = 0LL;
-    v17 = v4;
-    v19 = 0;
+    v24 = 0;
+    v25 = 0LL;
+    v27 = 0LL;
+    v26 = 0LL;
+    v28 = 0;
+    v6 = *(_OWORD *)(a1 + 5064);
+    v7 = *(_QWORD *)(a1 + 16);
     v20 = 0LL;
-    LOWORD(v6) = RaidDriverGetName(v5, (__int64)&v16);
-    v8 = *(__int16 **)(a1 + 6000);
-    if ( v8 )
+    v19 = v6;
+    v21 = 0;
+    v22 = 0LL;
+    LOWORD(v8) = RaidDriverGetName(v7, (__int64)&v18);
+    v10 = *(__int16 **)(a1 + 6000);
+    if ( v10 )
     {
-      v23 = *(_OWORD *)(v8 + 12);
-      v24 = *(_OWORD *)(v8 + 20);
-      v25 = *((_QWORD *)v8 + 7);
-      v18 = *((_QWORD *)v8 + 8);
-      v20 = *(_OWORD *)(v8 + 2);
-      v6 = *((_DWORD *)v8 + 5);
-      v21 = v6;
+      v25 = *(_OWORD *)(v10 + 12);
+      v26 = *(_OWORD *)(v10 + 20);
+      v27 = *((_QWORD *)v10 + 7);
+      v20 = *((_QWORD *)v10 + 8);
+      v22 = *(_OWORD *)(v10 + 2);
+      v8 = *((_DWORD *)v10 + 5);
+      v23 = v8;
     }
     if ( (byte_140176529 & 1) != 0 )
     {
-      if ( v8 )
+      if ( v10 )
       {
-        v9 = v8[1];
-        v10 = *v8;
+        v11 = v10[1];
+        v12 = *v10;
       }
       else
       {
-        LOBYTE(v9) = 0;
-        LOBYTE(v10) = 0;
+        LOBYTE(v11) = 0;
+        LOBYTE(v12) = 0;
       }
-      v11 = *(_QWORD *)(a1 + 6160);
-      if ( !v11 || (v12 = *(const wchar_t **)(v11 + 24)) == 0LL )
+      v13 = *(_QWORD *)(a1 + 6160);
+      if ( !v13 || (v14 = *(const wchar_t **)(v13 + 24)) == 0LL )
       {
-        v12 = (const wchar_t *)&unk_1401552E8;
+        v14 = (const wchar_t *)&unk_1401552E8;
       }
-      v13 = 2 * v7;
-      v14 = *(unsigned __int8 *)(a2 + 8 * v13 + 17);
-      LOWORD(v6) = McTemplateK0qjzszhhsshtttttqqq_EtwWriteTransfer(
-                     *(unsigned __int8 *)(a2 + 8 * v13 + 16),
-                     (v14 >> 1) & 1,
-                     (v14 >> 2) & 1,
+      v15 = 2 * v9;
+      v16 = *(unsigned __int8 *)(a2 + 8 * v15 + 17);
+      LOWORD(v8) = McTemplateK0qjzszhhsshtttttqqq_EtwWriteTransfer(
+                     *(unsigned __int8 *)(a2 + 8 * v15 + 16),
+                     (v16 >> 1) & 1,
+                     (v16 >> 2) & 1,
                      *(_DWORD *)(a1 + 56),
-                     (__int64)&v17,
-                     *((const wchar_t **)&v16 + 1),
-                     (const char *)&v20,
+                     (__int64)&v19,
+                     *((const wchar_t **)&v18 + 1),
+                     (const char *)&v22,
+                     v14,
                      v12,
-                     v10,
-                     v9,
-                     (const char *)&v23,
-                     (const char *)&v18,
-                     *(_BYTE *)(a2 + 8 * v13 + 16),
-                     v14 & 1,
-                     (v14 & 2) != 0,
-                     (v14 & 4) != 0,
-                     (v14 & 8) != 0,
-                     (v14 & 0x10) != 0,
-                     *(_DWORD *)(a2 + 8 * v13 + 20),
-                     *(_DWORD *)(a2 + 8 * v13 + 24),
-                     *(_DWORD *)(a2 + 8 * v13 + 28));
+                     v11,
+                     (const char *)&v25,
+                     (const char *)&v20,
+                     *(_BYTE *)(a2 + 8 * v15 + 16),
+                     v16 & 1,
+                     (v16 & 2) != 0,
+                     (v16 & 4) != 0,
+                     (v16 & 8) != 0,
+                     (v16 & 0x10) != 0,
+                     *(_DWORD *)(a2 + 8 * v15 + 20),
+                     *(_DWORD *)(a2 + 8 * v15 + 24),
+                     *(_DWORD *)(a2 + 8 * v15 + 28));
     }
   }
-  return v6;
+  return v8;
 }

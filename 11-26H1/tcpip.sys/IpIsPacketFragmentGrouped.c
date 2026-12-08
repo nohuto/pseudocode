@@ -11,7 +11,7 @@
  *     _guard_dispatch_icall
  */
 
-char __fastcall IpIsPacketFragmentGrouped(int a1, __int64 a2)
+char __fastcall IpIsPacketFragmentGrouped(int a1, NET_BUFFER_LIST *a2)
 {
   bool v2; // zf
   char v4; // cl
@@ -56,7 +56,7 @@ char __fastcall IpIsPacketFragmentGrouped(int a1, __int64 a2)
   {
     v8 = word_1402243C8;
   }
-  DataBuffer = NdisGetDataBuffer(*(PNET_BUFFER *)(a2 + 8), v8, Storage, 1u, 0);
+  DataBuffer = NdisGetDataBuffer(a2->FirstNetBuffer, v8, Storage, 1u, 0);
   v10 = off_14021DA78;
   if ( a1 )
   {
@@ -64,7 +64,7 @@ char __fastcall IpIsPacketFragmentGrouped(int a1, __int64 a2)
   }
   return v10(
            (int)v5,
-           a2,
+           (int)a2,
            (int)DataBuffer,
            (int)&v16,
            (__int64)&v15,

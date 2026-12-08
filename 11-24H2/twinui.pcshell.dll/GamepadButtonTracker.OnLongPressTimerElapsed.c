@@ -26,7 +26,7 @@ void __fastcall GamepadButtonTracker::OnLongPressTimerElapsed(
   bool v3; // di
   __int64 v4; // rdx
   __int64 v5; // r8
-  RTL_SRWLOCK *v6; // [rsp+20h] [rbp-28h] BYREF
+  struct IUnknown v6; // [rsp+20h] [rbp-28h] BYREF
   RTL_SRWLOCK *v7; // [rsp+28h] [rbp-20h] BYREF
 
   v7 = 0LL;
@@ -39,8 +39,8 @@ void __fastcall GamepadButtonTracker::OnLongPressTimerElapsed(
   if ( *((_QWORD *)this + 1) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 1);
-    v6 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 1, (__int64 *)&v6);
+    v6.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 1, &v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   }
   *((_BYTE *)this + 24) = 0;
@@ -51,8 +51,8 @@ void __fastcall GamepadButtonTracker::OnLongPressTimerElapsed(
   {
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Gamepad_LongPressRumble>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Gamepad_LongPressRumble>::GetImpl'::`2'::impl) )
     {
-      v6 = 0LL;
-      Microsoft::WRL::Wrappers::SRWLock::LockShared(&v6, (RTL_SRWLOCK *)this);
+      v6.lpVtbl = 0LL;
+      Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)&v6, (RTL_SRWLOCK *)this);
       v5 = *((_QWORD *)this + 6);
       if ( *((_QWORD *)this + 17) )
       {
@@ -62,7 +62,7 @@ void __fastcall GamepadButtonTracker::OnLongPressTimerElapsed(
       {
         GamepadButtonTracker::CreateRumbleEffectXInput((__int64)this, v4, v5);
       }
-      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v6);
+      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)&v6);
     }
     std::_Func_class<void,APP_LOCAL_DEVICE_ID const &,enum GamepadButtonEventKind>::operator()(
       (__int64)this + 56,

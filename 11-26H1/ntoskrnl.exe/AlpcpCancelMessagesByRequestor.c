@@ -45,7 +45,7 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(
   struct _KLOCK_ENTRIES *v23; // r9
   void *v24; // rdx
   AutoBoost *v25; // rbp
-  struct _KTHREAD *v26; // r8
+  unsigned __int64 *v26; // r8
   unsigned __int64 *v27; // rcx
   __int64 v28; // rax
   int v29; // ebp
@@ -165,7 +165,7 @@ LABEL_19:
         {
           goto LABEL_42;
         }
-        v26 = (struct _KTHREAD *)(a2 + 17);
+        v26 = a2 + 17;
       }
       else if ( v5 == 3 )
       {
@@ -174,7 +174,7 @@ LABEL_19:
         {
           goto LABEL_42;
         }
-        v26 = (struct _KTHREAD *)v16;
+        v26 = (unsigned __int64 *)v16;
         v27 = (unsigned __int64 *)v16;
       }
       else
@@ -184,10 +184,10 @@ LABEL_19:
         {
           goto LABEL_42;
         }
-        v26 = (struct _KTHREAD *)(a2 + 25);
+        v26 = a2 + 25;
         v27 = a2 + 25;
       }
-      ExfAcquirePushLockExclusiveEx(v27, v25, v26);
+      ExfAcquirePushLockExclusiveEx(v27, v25, (struct _KTHREAD *)v26);
 LABEL_42:
       if ( v25 )
       {
@@ -316,7 +316,7 @@ LABEL_83:
         {
           if ( _InterlockedExchange64((volatile __int64 *)(v39 + 1464), 0LL) == v12 )
           {
-            KeReleaseSemaphoreEx(*(_QWORD *)(v12 + 32) + 1304LL, 1, 1, v21, 0, 0LL);
+            KeReleaseSemaphoreEx((_KSEMAPHORE *)(*(_QWORD *)(v12 + 32) + 1304LL), 1, 1, v21, 0, 0LL);
             *(_WORD *)(v12 - 30) -= 3;
             *(_QWORD *)(v12 + 32) = 0LL;
             goto LABEL_91;

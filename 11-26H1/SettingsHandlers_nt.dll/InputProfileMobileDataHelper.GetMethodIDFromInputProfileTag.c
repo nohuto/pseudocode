@@ -36,12 +36,11 @@ __int64 __fastcall InputProfileMobileDataHelper::GetMethodIDFromInputProfileTag(
   int InputProfileTagFromLanguageTag; // ebx
   const char *v13; // rax
   const char *v14; // rax
-  InputProfileMobileDataHelper *v15; // rax
-  bool v16; // r9
-  __int128 v17; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v18; // [rsp+40h] [rbp-30h]
-  _BYTE v19[16]; // [rsp+48h] [rbp-28h] BYREF
-  unsigned __int64 v20; // [rsp+58h] [rbp-18h]
+  const WCHAR *v15; // rax
+  __int128 v16; // [rsp+30h] [rbp-40h] BYREF
+  __int64 v17; // [rsp+40h] [rbp-30h]
+  _BYTE v18[16]; // [rsp+48h] [rbp-28h] BYREF
+  unsigned __int64 v19; // [rsp+58h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+18h]
 
   v3 = (char)a3;
@@ -52,27 +51,27 @@ __int64 __fastcall InputProfileMobileDataHelper::GetMethodIDFromInputProfileTag(
     {
       return 2147943568LL;
     }
-    std::wstring::wstring((__int64)v19, (__int64)this);
-    if ( std::wstring::find((__int64)v19, (__int64)L"-k0-windows-") != -1 )
+    std::wstring::wstring((__int64)v18, (__int64)this);
+    if ( std::wstring::find((__int64)v18, (__int64)L"-k0-windows-") != -1 )
     {
-      v8 = std::wstring::find((__int64)v19, (__int64)L"-t-");
-      if ( v20 < v8 )
+      v8 = std::wstring::find((__int64)v18, (__int64)L"-t-");
+      if ( v19 < v8 )
       {
         std::_String_val<std::_Simple_types<wchar_t>>::_Xran();
         JUMPOUT(0x180275F26LL);
       }
-      v20 = v8;
-      v9 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v19);
+      v19 = v8;
+      v9 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v18);
       *(_WORD *)(v9 + 2 * v10) = 0;
+      v16 = 0LL;
       v17 = 0LL;
-      v18 = 0LL;
-      v11 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v19);
+      v11 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v18);
       InputProfileTagFromLanguageTag = InputProfileMobileDataHelper::GetInputProfileTagFromLanguageTag(
                                          v11,
-                                         (__int64 *)&v17);
+                                         (__int64 *)&v16);
       if ( InputProfileTagFromLanguageTag < 0 )
       {
-        v13 = (const char *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v19);
+        v13 = (const char *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v18);
         wil::details::in1diag3::Return_HrMsg(
           retaddr,
           246LL,
@@ -82,21 +81,21 @@ __int64 __fastcall InputProfileMobileDataHelper::GetMethodIDFromInputProfileTag(
           v13);
         goto LABEL_14;
       }
-      if ( (_QWORD)v17 != *((_QWORD *)&v17 + 1) )
+      if ( (_QWORD)v16 != *((_QWORD *)&v16 + 1) )
       {
-        v15 = (InputProfileMobileDataHelper *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v17);
-        InputProfileTagFromLanguageTag = InputProfileMobileDataHelper::GetMethodIDFromInputProfileTag(v15, a2, 0LL, v16);
+        v15 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v16);
+        InputProfileTagFromLanguageTag = InputProfileMobileDataHelper::GetMethodIDFromInputProfileTag(v15, a2, 0LL);
 LABEL_14:
-        if ( (_QWORD)v17 )
+        if ( (_QWORD)v16 )
         {
-          std::_Destroy_range<std::allocator<std::wstring>>(v17, *((__int64 *)&v17 + 1));
-          std::_Deallocate<16>((void *)v17, (v18 - v17) & 0xFFFFFFFFFFFFFFE0uLL);
+          std::_Destroy_range<std::allocator<std::wstring>>(v16, *((__int64 *)&v16 + 1));
+          std::_Deallocate<16>((void *)v16, (v17 - v16) & 0xFFFFFFFFFFFFFFE0uLL);
+          v16 = 0LL;
           v17 = 0LL;
-          v18 = 0LL;
         }
         goto LABEL_12;
       }
-      v14 = (const char *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v19);
+      v14 = (const char *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v18);
       wil::details::in1diag3::Return_HrMsg(
         retaddr,
         249LL,
@@ -104,17 +103,17 @@ LABEL_14:
         (const char *)0x80070490LL,
         (unsigned __int64)"LangTag : %ws",
         v14);
-      if ( (_QWORD)v17 )
+      if ( (_QWORD)v16 )
       {
-        std::_Destroy_range<std::allocator<std::wstring>>(v17, *((__int64 *)&v17 + 1));
-        std::_Deallocate<16>((void *)v17, (v18 - v17) & 0xFFFFFFFFFFFFFFE0uLL);
+        std::_Destroy_range<std::allocator<std::wstring>>(v16, *((__int64 *)&v16 + 1));
+        std::_Deallocate<16>((void *)v16, (v17 - v16) & 0xFFFFFFFFFFFFFFE0uLL);
+        v16 = 0LL;
         v17 = 0LL;
-        v18 = 0LL;
       }
     }
     InputProfileTagFromLanguageTag = -2147023728;
 LABEL_12:
-    std::wstring::_Tidy_deallocate((__int64)v19);
+    std::wstring::_Tidy_deallocate((__int64)v18);
     return (unsigned int)InputProfileTagFromLanguageTag;
   }
   *(_DWORD *)a2 = *((unsigned __int16 *)InputProfile + 4)

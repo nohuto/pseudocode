@@ -60,10 +60,10 @@ __int64 __fastcall UwpWindowWrapper::UwpWindowWrapper(
   int v38; // [rsp+20h] [rbp-50h]
   _QWORD v39[8]; // [rsp+30h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
-  PCWSTR StringRawBuffer; // [rsp+B0h] [rbp+40h] BYREF
+  const WCHAR *StringRawBuffer; // [rsp+B0h] [rbp+40h] BYREF
   __int64 v42; // [rsp+B8h] [rbp+48h] BYREF
 
-  StringRawBuffer = (PCWSTR)a1;
+  StringRawBuffer = (const WCHAR *)a1;
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>((_QWORD *)a1);
   *(_QWORD *)a1 = &UwpWindowWrapper::`vftable';
   *(_QWORD *)(a1 + 8) = &UwpWindowWrapper::`vftable'{for `INtUserViewWrapper'};

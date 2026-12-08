@@ -17,8 +17,8 @@ __int64 __fastcall PciBridgeStart(__int64 *a1, __int64 a2, __int64 a3)
   __int64 result; // rax
   __int64 v9; // rcx
   __int64 v10; // rdx
-  unsigned __int64 v11; // rcx
-  unsigned __int64 v12; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rdx
   unsigned __int64 v13; // rcx
   __int64 v14; // rcx
 
@@ -30,7 +30,11 @@ __int64 __fastcall PciBridgeStart(__int64 *a1, __int64 a2, __int64 a3)
   {
     memset(a1 + 97, 0, 0x78uLL);
     if ( !a2
-      || (result = PciBridgeProcessStartResources(v9, (__int128 *)(a2 + 20), *(_DWORD *)(a2 + 16), a1 + 97),
+      || (result = PciBridgeProcessStartResources(
+                     v9,
+                     (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)(a2 + 20),
+                     *(_DWORD *)(a2 + 16),
+                     a1 + 97),
           (int)result >= 0) )
     {
       v10 = a1[115];

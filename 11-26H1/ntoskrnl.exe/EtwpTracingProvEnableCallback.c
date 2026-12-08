@@ -131,7 +131,7 @@ void __fastcall EtwpTracingProvEnableCallback(
         || (v21 = *(_QWORD *)(v24 + 664),
             v21 != _InterlockedCompareExchange64((volatile signed __int64 *)(v24 + 664), v20, v19)) )
       {
-        ExfReleasePushLock((_QWORD *)(v24 + 664));
+        ExfReleasePushLock((struct _LIST_ENTRY *)(v24 + 664));
       }
       KeAbPostRelease(v24 + 664);
       KeLeaveCriticalRegion();
@@ -199,7 +199,7 @@ void __fastcall EtwpTracingProvEnableCallback(
         }
         if ( (v36 & 2) != 0 || (v38 = v40[83], v38 != _InterlockedCompareExchange64(v40 + 83, v37, v36)) )
         {
-          ExfReleasePushLock(v40 + 83);
+          ExfReleasePushLock((struct _LIST_ENTRY *)(v40 + 83));
         }
         KeAbPostRelease((ULONG_PTR)(v40 + 83));
         KeLeaveCriticalRegion();

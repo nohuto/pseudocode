@@ -127,7 +127,7 @@ LABEL_23:
     ExfReleasePushLockShared(&KiDpcWatchdogConfigurationLock);
   }
   KeAbPostRelease((ULONG_PTR)&KiDpcWatchdogConfigurationLock);
-  KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+  KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
   if ( PreviousMode )
   {
     RtlCopyToUser(Destination, &Source, v5);

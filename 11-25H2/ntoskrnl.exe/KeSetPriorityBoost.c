@@ -15,7 +15,7 @@
  *     KiSetPriorityBoost
  */
 
-__int64 __fastcall KeSetPriorityBoost(__int64 a1, int a2)
+__int64 __fastcall KeSetPriorityBoost(_KTHREAD *a1, int a2)
 {
   __int64 result; // rax
   char v5; // di
@@ -23,12 +23,12 @@ __int64 __fastcall KeSetPriorityBoost(__int64 a1, int a2)
   unsigned __int8 CurrentIrql; // r13
   struct _KPRCB *CurrentPrcb; // rbp
   unsigned int v9; // esi
-  unsigned __int64 v10; // r12
+  volatile unsigned __int64 CycleTime; // r12
   __int64 *v11; // rbx
   __int64 *v12; // [rsp+60h] [rbp+8h] BYREF
 
   result = (__int64)&KiInitialProcess;
-  if ( *(_UNKNOWN **)(a1 + 544) != &KiInitialProcess )
+  if ( a1->Process != (_KPROCESS *)&KiInitialProcess )
   {
     v5 = 0;
     v6 = 0;
@@ -40,13 +40,13 @@ __int64 __fastcall KeSetPriorityBoost(__int64 a1, int a2)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    if ( *(char *)(a1 + 195) <= 0 || *(char *)(a1 + 195) >= a2 )
+    if ( a1->Priority <= 0 || a1->Priority >= a2 )
     {
       goto LABEL_25;
     }
     v9 = 0;
-    v10 = *(_QWORD *)(a1 + 72);
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+    CycleTime = a1->CycleTime;
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
     {
       do
       {
@@ -61,14 +61,14 @@ __int64 __fastcall KeSetPriorityBoost(__int64 a1, int a2)
           _mm_pause();
         }
       }
-      while ( *(_QWORD *)(a1 + 64) );
+      while ( a1->ThreadLock );
     }
-    if ( *(char *)(a1 + 195) > 0 && *(char *)(a1 + 195) < a2 )
+    if ( a1->Priority > 0 && a1->Priority < a2 )
     {
       v6 = 1;
-      KiSetPriorityBoost((__int64)&v12, a1, (char)a2, v10, KiLockQuantumTarget);
+      KiSetPriorityBoost((__int64)&v12, (__int64)a1, (char)a2, CycleTime, KiLockQuantumTarget);
     }
-    *(_QWORD *)(a1 + 64) = 0LL;
+    a1->ThreadLock = 0LL;
     if ( v6 )
     {
       v11 = v12;
@@ -86,13 +86,13 @@ __int64 __fastcall KeSetPriorityBoost(__int64 a1, int a2)
           }
           if ( (v5 & 0xF) == 0 )
           {
-            KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+            KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
           }
         }
         while ( v11 );
       }
-      KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
-      return KiCheckForThreadDispatch(CurrentPrcb);
+      KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
+      LOBYTE(result) = KiCheckForThreadDispatch(CurrentPrcb, CurrentIrql);
     }
     else
     {

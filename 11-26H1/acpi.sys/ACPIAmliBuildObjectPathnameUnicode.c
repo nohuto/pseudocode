@@ -22,7 +22,7 @@
  *     ACPIAmliBuildObjectPathname
  */
 
-__int64 __fastcall ACPIAmliBuildObjectPathnameUnicode(__int64 *a1, __int64 a2, char a3)
+__int64 __fastcall ACPIAmliBuildObjectPathnameUnicode(__int64 *a1, UNICODE_STRING *a2, char a3)
 {
   __int64 result; // rax
   unsigned int v5; // ebx
@@ -53,7 +53,7 @@ __int64 __fastcall ACPIAmliBuildObjectPathnameUnicode(__int64 *a1, __int64 a2, c
 LABEL_3:
   if ( v9 >= 2 )
   {
-    *(_WORD *)a2 = v7 - 2;
+    a2->Length = v7 - 2;
     v16 = v7;
     goto LABEL_27;
   }
@@ -160,11 +160,11 @@ LABEL_42:
   }
 LABEL_40:
   Pool2 = 0LL;
-  *(_OWORD *)a2 = 0LL;
+  *a2 = 0LL;
   v16 = 0;
 LABEL_27:
-  *(_WORD *)(a2 + 2) = v16;
-  *(_QWORD *)(a2 + 8) = Pool2;
+  a2->MaximumLength = v16;
+  a2->Buffer = (wchar_t *)Pool2;
   if ( v6 )
   {
     ExFreePoolWithTag(v6, 'SpcA');

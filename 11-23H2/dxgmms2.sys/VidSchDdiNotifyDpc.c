@@ -57,7 +57,7 @@ NTSTATUS __fastcall VidSchDdiNotifyDpc(__int64 a1, __int64 a2, __int64 a3)
   {
     v23 = 0;
   }
-  DxgCoreInterface[79]((ADAPTER_DISPLAY *)&v21, (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)5043);
+  ((void (__fastcall *)(int *, __int64, __int64))DxgCoreInterface[79])(&v21, 5043LL, a3);
   if ( (DpiGetSchedulerCallbackState(a1) & 1) != 0 )
   {
     memset(&LockHandle, 0, sizeof(LockHandle));

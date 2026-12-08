@@ -38,31 +38,32 @@
 
 NTSTATUS __stdcall EtwUnregister(REGHANDLE RegHandle)
 {
+  struct _KLOCK_ENTRIES *v1; // r9
   struct _KTHREAD *CurrentThread; // rax
-  struct _KTHREAD *v3; // rsi
-  AutoBoost *v4; // rax
-  void *v5; // rdx
-  AutoBoost *v6; // rdi
-  struct _KTHREAD *v7; // rax
-  struct _KTHREAD *v8; // rsi
-  AutoBoost *v9; // rax
-  void *v10; // rdx
-  AutoBoost *v11; // rdi
-  __int64 v12; // rcx
-  _QWORD *v13; // rax
-  __int64 v14; // rdx
-  _QWORD *v15; // rcx
-  signed __int64 *v16; // rdi
-  signed __int64 v17; // rax
-  signed __int64 v18; // r8
-  signed __int64 v19; // rtt
-  __int64 v20; // rax
-  signed __int64 *v21; // rdi
-  signed __int64 v22; // rax
-  signed __int64 v23; // r8
-  signed __int64 v24; // rtt
-  _QWORD *v25; // rcx
-  ULONG v27; // r9d
+  unsigned __int64 *v4; // rsi
+  AutoBoost *v5; // rax
+  void *v6; // rdx
+  AutoBoost *v7; // rdi
+  struct _KTHREAD *v8; // rax
+  unsigned __int64 *v9; // rsi
+  AutoBoost *v10; // rax
+  void *v11; // rdx
+  AutoBoost *v12; // rdi
+  __int64 v13; // rcx
+  _QWORD *v14; // rax
+  __int64 v15; // rdx
+  _QWORD *v16; // rcx
+  struct _LIST_ENTRY *v17; // rdi
+  signed __int64 Flink; // rax
+  signed __int64 v19; // r8
+  struct _LIST_ENTRY *v20; // rtt
+  __int64 v21; // rax
+  struct _LIST_ENTRY *v22; // rdi
+  signed __int64 v23; // rax
+  signed __int64 v24; // r8
+  struct _LIST_ENTRY *v25; // rtt
+  _QWORD *v26; // rcx
+  ULONG v28; // r9d
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+30h] [rbp-48h] BYREF
 
   if ( !RegHandle )
@@ -77,109 +78,113 @@ NTSTATUS __stdcall EtwUnregister(REGHANDLE RegHandle)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v3 = (struct _KTHREAD *)(*(_QWORD *)(RegHandle + 40) + 664LL);
-    v4 = (AutoBoost *)KeAbPreAcquire(v3, 0LL);
-    v6 = v4;
-    if ( _interlockedbittestandset64(&v3->Header.Lock, 0LL) )
+    v4 = (unsigned __int64 *)(*(_QWORD *)(RegHandle + 40) + 664LL);
+    v5 = (AutoBoost *)KeAbPreAcquire((__int64)v4, 0LL, 0LL, v1);
+    v7 = v5;
+    if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v3, v4, v3);
+      ExfAcquirePushLockExclusiveEx(v4, v5, (struct _KTHREAD *)v4);
     }
-    if ( v6 )
+    if ( v7 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        AutoBoost::KiAbpPostAcquire(v6, v5);
+        AutoBoost::KiAbpPostAcquire(v7, v6);
       }
       else
       {
-        *((_BYTE *)v6 + 10) = 1;
+        *((_BYTE *)v7 + 10) = 1;
       }
     }
     *(_QWORD *)(*(_QWORD *)(RegHandle + 40) + 672LL) = KeGetCurrentThread();
   }
-  v7 = KeGetCurrentThread();
-  --v7->KernelApcDisable;
-  v8 = (struct _KTHREAD *)(*(_QWORD *)(RegHandle + 32) + 664LL);
-  v9 = (AutoBoost *)KeAbPreAcquire(v8, 0LL);
-  v11 = v9;
-  if ( _interlockedbittestandset64(&v8->Header.Lock, 0LL) )
+  v8 = KeGetCurrentThread();
+  --v8->KernelApcDisable;
+  v9 = (unsigned __int64 *)(*(_QWORD *)(RegHandle + 32) + 664LL);
+  v10 = (AutoBoost *)KeAbPreAcquire((__int64)v9, 0LL, 0LL, v1);
+  v12 = v10;
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v8, v9, v8);
+    ExfAcquirePushLockExclusiveEx(v9, v10, (struct _KTHREAD *)v9);
   }
-  if ( v11 )
+  if ( v12 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v11, v10);
+      AutoBoost::KiAbpPostAcquire(v12, v11);
     }
     else
     {
-      *((_BYTE *)v11 + 10) = 1;
+      *((_BYTE *)v12 + 10) = 1;
     }
   }
   *(_QWORD *)(*(_QWORD *)(RegHandle + 32) + 672LL) = KeGetCurrentThread();
-  v12 = *(_QWORD *)RegHandle;
+  v13 = *(_QWORD *)RegHandle;
   if ( *(_QWORD *)(*(_QWORD *)RegHandle + 8LL) != RegHandle
-    || (v13 = *(_QWORD **)(RegHandle + 8), *v13 != RegHandle)
-    || (*v13 = v12, *(_QWORD *)(v12 + 8) = v13,
-                    v14 = *(_QWORD *)(RegHandle + 16),
-                    *(_QWORD *)(v14 + 8) != RegHandle + 16)
-    || (v15 = *(_QWORD **)(RegHandle + 24), *v15 != RegHandle + 16) )
+    || (v14 = *(_QWORD **)(RegHandle + 8), *v14 != RegHandle)
+    || (*v14 = v13, *(_QWORD *)(v13 + 8) = v14,
+                    v15 = *(_QWORD *)(RegHandle + 16),
+                    *(_QWORD *)(v15 + 8) != RegHandle + 16)
+    || (v16 = *(_QWORD **)(RegHandle + 24), *v16 != RegHandle + 16) )
   {
     __fastfail(3u);
   }
-  *v15 = v14;
-  *(_QWORD *)(v14 + 8) = v15;
+  *v16 = v15;
+  *(_QWORD *)(v15 + 8) = v16;
   *(_QWORD *)(*(_QWORD *)(RegHandle + 32) + 672LL) = 0LL;
-  v16 = (signed __int64 *)(*(_QWORD *)(RegHandle + 32) + 664LL);
-  _m_prefetchw(v16);
-  v17 = *v16;
-  v18 = *v16 - 16;
-  if ( (unsigned __int64)*v16 >> 4 <= 1 )
+  v17 = (struct _LIST_ENTRY *)(*(_QWORD *)(RegHandle + 32) + 664LL);
+  _m_prefetchw(v17);
+  Flink = (signed __int64)v17->Flink;
+  v19 = (signed __int64)&v17->Flink[-1];
+  if ( (unsigned __int64)v17->Flink >> 4 <= 1 )
   {
-    v18 = 0LL;
+    v19 = 0LL;
   }
-  if ( (v17 & 2) != 0 || (v19 = *v16, v19 != _InterlockedCompareExchange64(v16, v18, v17)) )
+  if ( (Flink & 2) != 0
+    || (v20 = v17->Flink,
+        v20 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v17, v19, Flink)) )
   {
-    ExfReleasePushLock(v16);
+    ExfReleasePushLock(v17);
   }
-  KeAbPostRelease((ULONG_PTR)v16);
+  KeAbPostRelease((ULONG_PTR)v17);
   KeLeaveCriticalRegion();
-  v20 = *(_QWORD *)(RegHandle + 40);
-  if ( v20 )
+  v21 = *(_QWORD *)(RegHandle + 40);
+  if ( v21 )
   {
-    *(_QWORD *)(v20 + 672) = 0LL;
-    v21 = (signed __int64 *)(*(_QWORD *)(RegHandle + 40) + 664LL);
-    _m_prefetchw(v21);
-    v22 = *v21;
-    v23 = *v21 - 16;
-    if ( (unsigned __int64)*v21 >> 4 <= 1 )
+    *(_QWORD *)(v21 + 672) = 0LL;
+    v22 = (struct _LIST_ENTRY *)(*(_QWORD *)(RegHandle + 40) + 664LL);
+    _m_prefetchw(v22);
+    v23 = (signed __int64)v22->Flink;
+    v24 = (signed __int64)&v22->Flink[-1];
+    if ( (unsigned __int64)v22->Flink >> 4 <= 1 )
     {
-      v23 = 0LL;
+      v24 = 0LL;
     }
-    if ( (v22 & 2) != 0 || (v24 = *v21, v24 != _InterlockedCompareExchange64(v21, v23, v22)) )
+    if ( (v23 & 2) != 0
+      || (v25 = v22->Flink,
+          v25 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v22, v24, v23)) )
     {
-      ExfReleasePushLock(v21);
+      ExfReleasePushLock(v22);
     }
-    KeAbPostRelease((ULONG_PTR)v21);
+    KeAbPostRelease((ULONG_PTR)v22);
     KeLeaveCriticalRegion();
   }
   if ( EtwEventEnabled(EtwpEventTracingProvRegHandle, &ETW_EVENT_PROVIDER_UNREGISTERS) )
   {
-    v27 = 0;
+    v28 = 0;
     if ( *(_QWORD *)(RegHandle + 32) != -40LL )
     {
       UserData.Ptr = *(_QWORD *)(RegHandle + 32) + 40LL;
-      v27 = 1;
+      v28 = 1;
       *(_QWORD *)&UserData.Size = 16LL;
     }
-    EtwWrite(EtwpEventTracingProvRegHandle, &ETW_EVENT_PROVIDER_UNREGISTERS, 0LL, v27, &UserData);
+    EtwWrite(EtwpEventTracingProvRegHandle, &ETW_EVENT_PROVIDER_UNREGISTERS, 0LL, v28, &UserData);
   }
   EtwpUnreferenceGuidEntry(*(_QWORD **)(RegHandle + 32));
-  v25 = *(_QWORD **)(RegHandle + 40);
-  if ( v25 )
+  v26 = *(_QWORD **)(RegHandle + 40);
+  if ( v26 )
   {
-    EtwpUnreferenceGuidEntry(v25);
+    EtwpUnreferenceGuidEntry(v26);
   }
   EtwpReleaseProviderTraitsReference(RegHandle);
   ExFreePoolWithTag((PVOID)RegHandle, 0);

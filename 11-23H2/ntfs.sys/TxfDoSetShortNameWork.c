@@ -124,7 +124,7 @@ __int64 __fastcall TxfDoSetShortNameWork(
   int v83; // eax
   __int16 v84; // ax
   unsigned __int16 v85; // ax
-  void *v86; // rcx
+  __int64 v86; // rcx
   __int16 *v87; // rax
   const CLFS_LSN *v88; // rdi
   __int16 *v89; // rax
@@ -148,12 +148,12 @@ __int64 __fastcall TxfDoSetShortNameWork(
   void *Src[2]; // [rsp+B0h] [rbp-1B8h] BYREF
   _QWORD v109[2]; // [rsp+C0h] [rbp-1A8h] BYREF
   __int64 v110; // [rsp+D0h] [rbp-198h]
-  ULONGLONG v111; // [rsp+D8h] [rbp-190h] BYREF
+  CLFS_LSN v111; // [rsp+D8h] [rbp-190h] BYREF
   void *v112; // [rsp+E0h] [rbp-188h] BYREF
   _QWORD *v113; // [rsp+E8h] [rbp-180h]
   _QWORD *v114; // [rsp+F0h] [rbp-178h] BYREF
   HANDLE *v115; // [rsp+F8h] [rbp-170h]
-  void *v116; // [rsp+100h] [rbp-168h]
+  __int64 v116; // [rsp+100h] [rbp-168h]
   __int64 v117; // [rsp+108h] [rbp-160h]
   __int128 v118; // [rsp+110h] [rbp-158h]
   __m128i v119; // [rsp+120h] [rbp-148h]
@@ -550,16 +550,16 @@ LABEL_146:
             v122.ByteLength = 80;
             v123 = a3 + 80;
             v124 = *(_DWORD *)(a3 + 64) - 80;
-            v111 = TxfTransWriteLogArray(
-                     (LONGLONG)v103,
-                     &v122,
-                     2u,
-                     ~(unsigned __int8)(LODWORD(v103[2].Internal) >> 3) & 4,
-                     a1,
-                     0,
-                     1,
-                     0,
-                     0LL);
+            v111.Internal = TxfTransWriteLogArray(
+                              (LONGLONG)v103,
+                              &v122,
+                              2u,
+                              ~(unsigned __int8)(LODWORD(v103[2].Internal) >> 3) & 4,
+                              a1,
+                              0,
+                              1,
+                              0,
+                              0LL);
             TxfDoTempTxLock(*(_QWORD *)(*(_QWORD *)v75 + 328LL), &v103[42].Internal);
             goto LABEL_156;
           }
@@ -569,7 +569,7 @@ LABEL_146:
         {
           Internal = v104->Internal;
         }
-        v111 = Internal;
+        v111.Internal = Internal;
 LABEL_156:
         TxfUpdateTxfDataAttributeMembers(
           (_LIST_ENTRY *)a1,
@@ -672,12 +672,12 @@ LABEL_156:
             }
             else
             {
-              v86 = (void *)(a3 + *(unsigned __int16 *)(a3 + 102));
+              v86 = a3 + *(unsigned __int16 *)(a3 + 102);
             }
             v116 = v86;
             LOWORD(v104) = 0;
             WORD1(v104) = (unsigned __int8)(v85 >> 1);
-            v105 = v86;
+            v105 = (void *)v86;
             v87 = TxfLookupIsoName(*(_QWORD *)(v69 + 512), &v104, 0, 0LL, &v102);
             v88 = v103;
             if ( (v103[2].Internal & 8) == 0 )

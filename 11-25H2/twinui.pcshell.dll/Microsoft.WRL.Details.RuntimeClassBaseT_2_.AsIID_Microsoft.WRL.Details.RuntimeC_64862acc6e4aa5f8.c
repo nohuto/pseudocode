@@ -11,7 +11,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktopHotkeyHandlerPrivate,IVirtualDesktopHotkeyHandler,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::ChainInterfaces<IVirtualDesktopHotkeyHandlerPrivate2,IVirtualDesktopHotkeyHandlerPrivate,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>>(
         __int64 a1,
-        __int64 a2,
+        GUID *a2,
         __int64 *a3)
 {
   int CanCastTo; // ebx
@@ -20,10 +20,9 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   const struct _GUID *v9; // rcx
 
   *a3 = 0LL;
-  if ( !*(_DWORD *)a2
-    && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  if ( *(_QWORD *)&a2->Data1 == __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
     *a3 = a1;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
@@ -33,12 +32,12 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   {
     CanCastTo = Microsoft::WRL::ChainInterfaces<IVirtualDesktopHotkeyHandlerPrivate,IVirtualDesktopHotkeyHandler,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
                   a1,
-                  a2,
+                  (__int64)a2,
                   a3);
     if ( CanCastTo < 0 )
     {
       v8 = a1 + 8;
-      if ( InlineIsEqualGUID((const struct _GUID *)a2, &GUID_d9644dc1_ee57_4f37_8bf2_58f489243230)
+      if ( InlineIsEqualGUID(a2, &GUID_d9644dc1_ee57_4f37_8bf2_58f489243230)
         || InlineIsEqualGUID(v9, &GUID_6109bc11_9cd9_4c61_b840_97ee12fba4b2) )
       {
         *v7 = v8;

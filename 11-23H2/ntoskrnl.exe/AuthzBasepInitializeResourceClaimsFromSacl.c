@@ -22,13 +22,13 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall AuthzBasepInitializeResourceClaimsFromSacl(__int64 a1, __int64 a2)
+__int64 __fastcall AuthzBasepInitializeResourceClaimsFromSacl(ACL *a1, __int64 a2)
 {
   int v3; // ebx
   unsigned int *v4; // rdi
   _DWORD *v5; // rax
   _DWORD *v6; // rsi
-  __int64 v7; // r14
+  ACL *v7; // r14
   _QWORD *v8; // rax
   unsigned int v9; // r12d
   int v11; // eax
@@ -37,13 +37,13 @@ __int64 __fastcall AuthzBasepInitializeResourceClaimsFromSacl(__int64 a1, __int6
   int SecurityAttributesToken; // eax
   size_t v15; // [rsp+20h] [rbp-E0h]
   SIZE_T NumberOfBytes; // [rsp+30h] [rbp-D0h] BYREF
-  int v17; // [rsp+38h] [rbp-C8h] BYREF
+  _PS_PKG_CLAIM v17; // [rsp+38h] [rbp-C8h] BYREF
   __int128 v18; // [rsp+40h] [rbp-C0h] BYREF
   _QWORD *v19; // [rsp+50h] [rbp-B0h]
   unsigned int P[64]; // [rsp+60h] [rbp-A0h] BYREF
 
   v19 = (_QWORD *)a2;
-  v17 = 2;
+  v17.Flags = 2;
   NumberOfBytes = 256LL;
   v3 = 0;
   v18 = 0LL;
@@ -55,7 +55,7 @@ __int64 __fastcall AuthzBasepInitializeResourceClaimsFromSacl(__int64 a1, __int6
     return (unsigned int)-1073741801;
   }
   *v5 = 0;
-  v7 = a1 + 8;
+  v7 = a1 + 1;
   v8 = v5 + 2;
   v6[6] = 0;
   v9 = 0;
@@ -63,7 +63,7 @@ __int64 __fastcall AuthzBasepInitializeResourceClaimsFromSacl(__int64 a1, __int6
   *v8 = v8;
   *((_QWORD *)v6 + 5) = v6 + 8;
   *((_QWORD *)v6 + 4) = v6 + 8;
-  if ( !*(_WORD *)(a1 + 4) )
+  if ( !a1->AceCount )
   {
     goto LABEL_12;
   }
@@ -75,14 +75,14 @@ __int64 __fastcall AuthzBasepInitializeResourceClaimsFromSacl(__int64 a1, __int6
     }
     LODWORD(NumberOfBytes) = 256;
     v4 = P;
-    if ( *(_BYTE *)v7 != 18 || (*(_BYTE *)(v7 + 1) & 8) != 0 )
+    if ( v7->AclRevision != 18 || (v7->Sbz1 & 8) != 0 )
     {
       goto LABEL_7;
     }
-    v11 = 4 * *(unsigned __int8 *)(v7 + 9);
-    v12 = *(unsigned __int16 *)(v7 + 2) - v11;
+    v11 = 4 * v7[1].Sbz1;
+    v12 = v7->AclSize - v11;
     v3 = AuthzBasepConvertRelativeToAbsoluteTokenAttribute(
-           (unsigned int *)(v7 + 8 + (unsigned int)(v11 + 8)),
+           (unsigned int *)((char *)&v7[1] + (unsigned int)(v11 + 8)),
            v12 - 16,
            P,
            (unsigned int *)&NumberOfBytes);
@@ -98,7 +98,7 @@ LABEL_29:
         return (unsigned int)v3;
       }
       v3 = AuthzBasepConvertRelativeToAbsoluteTokenAttribute(
-             (unsigned int *)(v7 + 4 * (*(unsigned __int8 *)(v7 + 9) + 4LL)),
+             (unsigned int *)&v7[2] + v7[1].Sbz1,
              v12 - 16,
              v4,
              (unsigned int *)&NumberOfBytes);
@@ -137,9 +137,9 @@ LABEL_29:
     }
 LABEL_7:
     ++v9;
-    v7 += *(unsigned __int16 *)(v7 + 2);
+    v7 = (ACL *)((char *)v7 + v7->AclSize);
   }
-  while ( v9 < *(unsigned __int16 *)(a1 + 4) );
+  while ( v9 < a1->AceCount );
   if ( v4 && v4 != P )
   {
     ExFreePoolWithTag(v4, 0);

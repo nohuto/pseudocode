@@ -9,10 +9,10 @@
  *     ExFreeToNPagedLookasideList
  */
 
-__int64 __fastcall IoSetOplockKeyContext(__int64 a1, __int128 *a2, unsigned __int16 a3)
+__int64 __fastcall IoSetOplockKeyContext(PFILE_OBJECT a1, __int128 *a2, unsigned __int16 a3)
 {
   int v3; // r15d
-  __int64 *v6; // rdi
+  __int64 *FileObjectExtension; // rdi
   unsigned int v7; // ebx
   _OWORD *v8; // rax
   __int128 v9; // xmm0
@@ -25,26 +25,26 @@ __int64 __fastcall IoSetOplockKeyContext(__int64 a1, __int128 *a2, unsigned __in
   {
     return 3221225485LL;
   }
-  v6 = *(__int64 **)(a1 + 208);
+  FileObjectExtension = (__int64 *)a1->FileObjectExtension;
   v7 = 0;
-  if ( v6 )
+  if ( FileObjectExtension )
   {
-    if ( v6 != qword_140014C50 )
+    if ( FileObjectExtension != qword_140014C50 )
     {
       goto LABEL_4;
     }
     return (unsigned int)-1073741670;
   }
   Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x60uLL, 'EFoI');
-  v6 = Pool2;
+  FileObjectExtension = Pool2;
   v13 = Pool2 == 0LL ? 0xC000009A : 0;
-  if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 208), (signed __int64)Pool2, 0LL) )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)&a1->FileObjectExtension, (signed __int64)Pool2, 0LL) )
   {
     if ( Pool2 && Pool2 != qword_140014C50 )
     {
       ExFreePoolWithTag(Pool2, 0);
     }
-    v6 = *(__int64 **)(a1 + 208);
+    FileObjectExtension = (__int64 *)a1->FileObjectExtension;
   }
   if ( !Pool2 )
   {
@@ -85,7 +85,7 @@ LABEL_4:
   *((_WORD *)v8 + 1) |= 2u;
   *(_OWORD *)((char *)v8 + 20) = v10;
 LABEL_12:
-  if ( _InterlockedCompareExchange64(v6 + 7, (signed __int64)v8, 0LL) )
+  if ( _InterlockedCompareExchange64(FileObjectExtension + 7, (signed __int64)v8, 0LL) )
   {
     v7 = -1073741823;
     ExFreeToNPagedLookasideList(&IopOplockFoExtLookasideList, v8);

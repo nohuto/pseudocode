@@ -15,47 +15,48 @@
 __int64 __fastcall std::map<winrt::com_ptr<IApplicationView>,std::shared_ptr<SnapInteraction::InteractionRecord>>::_Insert_or_assign<winrt::com_ptr<IApplicationView> const &,std::shared_ptr<SnapInteraction::InteractionRecord> &>(
         __int64 *a1,
         __int64 a2,
-        unsigned __int64 *a3)
+        unsigned __int64 *a3,
+        __int64 a4)
 {
-  _QWORD *v5; // r10
-  _QWORD *v6; // r11
-  __int64 v7; // rbx
-  _QWORD *v8; // rax
-  __int64 v9; // rbx
-  _QWORD v11[2]; // [rsp+30h] [rbp-38h] BYREF
-  __int128 v12; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v13; // [rsp+50h] [rbp-18h]
+  _QWORD *v6; // r10
+  _QWORD *v7; // r11
+  __int64 v8; // rbx
+  _QWORD *v9; // rax
+  __int64 v10; // rbx
+  _QWORD v12[2]; // [rsp+30h] [rbp-38h] BYREF
+  __int128 v13; // [rsp+40h] [rbp-28h] BYREF
+  __int64 v14; // [rsp+50h] [rbp-18h]
 
   std::_Tree<std::_Tmap_traits<winrt::com_ptr<IApplicationView>,std::shared_ptr<SnapInteraction::InteractionRecord>,std::less<winrt::com_ptr<IApplicationView>>,std::allocator<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>>,0>>::_Find_lower_bound<winrt::com_ptr<IApplicationView>>(
     a1,
-    (__int64)&v12,
+    (__int64)&v13,
     a3);
-  v7 = v13;
-  if ( *(_BYTE *)(v13 + 25) || *v5 < *(_QWORD *)(v13 + 32) )
+  v8 = v14;
+  if ( *(_BYTE *)(v14 + 25) || *v6 < *(_QWORD *)(v14 + 32) )
   {
     if ( a1[1] == 0x492492492492492LL )
     {
       std::_Throw_tree_length_error();
     }
-    v8 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>,void *>>>(
-           v11,
+    v9 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>,void *>>>(
+           v12,
            (__int64)a1,
            *a1,
-           v5,
-           v6);
-    v9 = v8[1];
-    v8[1] = 0LL;
-    std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>,void *>>>((__int64)v11);
+           v6,
+           v7);
+    v10 = v9[1];
+    v9[1] = 0LL;
+    std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>,void *>>>((__int64)v12);
     *(_QWORD *)a2 = std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>::_Insert_node(
                       a1,
-                      (__int64)&v12,
-                      v9);
+                      (__int64)&v13,
+                      v10);
     *(_BYTE *)(a2 + 8) = 1;
   }
   else
   {
-    std::shared_ptr<SnapInteraction::InteractionRecord>::operator=((_QWORD *)(v13 + 40), v6);
-    *(_QWORD *)a2 = v7;
+    std::shared_ptr<SnapInteraction::InteractionRecord>::operator=((_QWORD *)(v14 + 40), v7);
+    *(_QWORD *)a2 = v8;
     *(_BYTE *)(a2 + 8) = 0;
   }
   return a2;

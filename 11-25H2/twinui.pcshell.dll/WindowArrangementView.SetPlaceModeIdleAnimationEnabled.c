@@ -22,16 +22,16 @@ void __fastcall WindowArrangementView::SetPlaceModeIdleAnimationEnabled(WindowAr
   int v8; // eax
   char v9; // bl
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  volatile int *v11; // [rsp+40h] [rbp+18h] BYREF
-  volatile int *v12; // [rsp+48h] [rbp+20h] BYREF
+  WindowArrangementView *v11; // [rsp+40h] [rbp+18h] BYREF
+  WindowArrangementView *v12; // [rsp+48h] [rbp+20h] BYREF
 
   v2 = (__int64 *)((char *)this + 136);
   if ( (_BYTE)a2 )
   {
-    v12 = (volatile int *)this;
+    v12 = this;
     Microsoft::WRL::ComPtr<WindowArrangementView>::InternalAddRef((__int64 *)&v12, a2);
     v4 = *((_DWORD *)this + 77);
-    v11 = (volatile int *)this;
+    v11 = this;
     Microsoft::WRL::ComPtr<WindowArrangementView>::InternalAddRef((__int64 *)&v11, v5);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v2);
     v7 = 3000;
@@ -57,12 +57,12 @@ void __fastcall WindowArrangementView::SetPlaceModeIdleAnimationEnabled(WindowAr
         (const char *)(unsigned int)v8);
       v9 = 0;
     }
-    Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v11);
+    Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease((volatile int **)&v11);
     if ( v9 )
     {
       *((_DWORD *)this + 74) = 1;
     }
-    Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v12);
+    Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease((volatile int **)&v12);
   }
   else
   {

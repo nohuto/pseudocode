@@ -30,11 +30,11 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
   void *ArbitraryUserPointer; // rax
   __int64 v4; // rcx
   volatile __int64 *v5; // rdx
-  _QWORD *v6; // rax
-  volatile signed __int64 **v7; // rsi
-  __int64 v8; // rcx
+  struct _KLOCK_ENTRY *v6; // rax
+  _KLOCK_QUEUE_HANDLE *v7; // rsi
+  __int64 Next; // rcx
   volatile __int64 *v9; // rcx
-  __int64 v10; // rax
+  __int64 Lock; // rax
   signed __int32 v12[10]; // [rsp+0h] [rbp-28h] BYREF
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
@@ -50,9 +50,9 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
   ArbitraryUserPointer = KeGetPcr()->NtTib.ArbitraryUserPointer;
   v4 = (__int64)ArbitraryUserPointer + 160;
   v5 = (volatile __int64 *)*((_QWORD *)ArbitraryUserPointer + 21);
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v6 = (_QWORD *)_InterlockedExchange64(v5, v4);
+    v6 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v5, v4);
     if ( v6 )
     {
       KxWaitForLockOwnerShip(v4, v6);
@@ -67,23 +67,26 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
     ;
   }
   ObfReferenceObjectWithTag(DeviceObject, 'tlfD');
-  v7 = (volatile signed __int64 **)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  v7 = (_KLOCK_QUEUE_HANDLE *)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _m_prefetchw(v7);
-    v8 = (__int64)*v7;
-    if ( !*v7 )
+    Next = (__int64)v7->LockQueue.Next;
+    if ( !v7->LockQueue.Next )
     {
-      if ( v7 == (volatile signed __int64 **)_InterlockedCompareExchange64(v7[1], 0LL, (signed __int64)v7) )
+      if ( v7 == (_KLOCK_QUEUE_HANDLE *)_InterlockedCompareExchange64(
+                                          (volatile signed __int64 *)v7->LockQueue.Lock,
+                                          0LL,
+                                          (signed __int64)v7) )
       {
         goto LABEL_16;
       }
-      v8 = KxWaitForLockChainValid((__int64 *)v7);
+      Next = KxWaitForLockChainValid(v7);
     }
-    *v7 = 0LL;
-    v9 = (volatile __int64 *)(v8 + 8);
-    v10 = (__int64)v7[1];
-    if ( (((unsigned __int8)v10 ^ (unsigned __int8)_InterlockedExchange64(v9, v10)) & 4) != 0 )
+    v7->LockQueue.Next = 0LL;
+    v9 = (volatile __int64 *)(Next + 8);
+    Lock = (__int64)v7->LockQueue.Lock;
+    if ( (((unsigned __int8)Lock ^ (unsigned __int8)_InterlockedExchange64(v9, Lock)) & 4) != 0 )
     {
       _InterlockedOr(v12, 0);
       KiWakeAddressAll((unsigned __int64)v9);
@@ -91,7 +94,7 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
   }
   else
   {
-    KiReleaseQueuedSpinLockInstrumented(v7, retaddr);
+    KiReleaseQueuedSpinLockInstrumented((volatile signed __int64 **)v7, retaddr);
   }
 LABEL_16:
   if ( KiIrqlFlags )

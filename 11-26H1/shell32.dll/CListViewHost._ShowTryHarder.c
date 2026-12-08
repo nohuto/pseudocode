@@ -76,7 +76,7 @@ __int64 __fastcall CListViewHost::_ShowTryHarder(
           }
           CoTaskMemFree((LPVOID)v16.Ptr);
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)&punk);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&punk);
       }
       if ( ++v5 >= a4 )
       {

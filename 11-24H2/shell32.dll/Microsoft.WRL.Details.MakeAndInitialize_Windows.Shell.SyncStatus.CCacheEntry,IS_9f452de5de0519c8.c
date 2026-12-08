@@ -23,7 +23,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Shell::Sy
   struct IShellItem *v10; // rdx
   volatile signed __int32 *v11; // rbx
   int v12; // esi
-  _DWORD *v13; // rcx
+  GUID *v13; // rcx
   int v14; // edi
   void *v15; // [rsp+30h] [rbp+8h] BYREF
 

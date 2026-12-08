@@ -9,11 +9,11 @@
  *     PnpBiosResourcesToNtResources
  */
 
-__int64 __fastcall TranslateEjectInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall TranslateEjectInterface(ULONG_PTR a1, _IRP *a2)
 {
   __int64 *DeviceExtension; // r14
-  __int64 v5; // rsi
-  int v6; // ebx
+  _LARGE_INTEGER ByteOffset; // rsi
+  int Status; // ebx
   unsigned int v7; // r8d
   unsigned int v8; // r9d
   char *v9; // rdx
@@ -29,13 +29,13 @@ __int64 __fastcall TranslateEjectInterface(ULONG_PTR a1, __int64 a2)
   v14 = 0;
   v16 = 0LL;
   DeviceExtension = (__int64 *)ACPIInternalGetDeviceExtension(a1);
-  v5 = *(_QWORD *)(*(_QWORD *)(a2 + 184) + 24LL);
+  ByteOffset = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset;
   if ( (int)ACPIGet(DeviceExtension, 1397900127, 268501000, 0LL, 0, 0LL, 0LL, (__int64)P, (__int64)&v14) < 0 )
   {
     goto LABEL_11;
   }
-  v6 = PnpBiosResourcesToNtResources(a1, (_BYTE *)P[0], 1LL, (__int64 *)&v15);
-  if ( v6 < 0 )
+  Status = PnpBiosResourcesToNtResources(a1, (_BYTE *)P[0], 1LL, (__int64 *)&v15);
+  if ( Status < 0 )
   {
     goto LABEL_12;
   }
@@ -65,31 +65,31 @@ __int64 __fastcall TranslateEjectInterface(ULONG_PTR a1, __int64 a2)
     {
       *Pool2 = DeviceExtension[95];
       Pool2[3] = v15;
-      v6 = BuildTranslatorRanges((__int64)Pool2, (_DWORD *)Pool2 + 2, Pool2 + 2);
-      if ( v6 < 0 )
+      Status = BuildTranslatorRanges((__int64)Pool2, (_DWORD *)Pool2 + 2, Pool2 + 2);
+      if ( Status < 0 )
       {
         ExFreePoolWithTag(v12, 0);
       }
       else
       {
-        *(_DWORD *)v5 = 65584;
-        *(_QWORD *)(v5 + 16) = PciConfigPinToLine;
-        v6 = 0;
-        *(_QWORD *)(v5 + 24) = PciConfigPinToLine;
-        *(_QWORD *)(v5 + 32) = &TranslateBridgeResources;
-        *(_QWORD *)(v5 + 40) = &TranslateBridgeRequirements;
-        *(_QWORD *)(v5 + 8) = v12;
+        *(_DWORD *)ByteOffset.QuadPart = 65584;
+        *(_QWORD *)(ByteOffset.QuadPart + 16) = PciConfigPinToLine;
+        Status = 0;
+        *(_QWORD *)(ByteOffset.QuadPart + 24) = PciConfigPinToLine;
+        *(_QWORD *)(ByteOffset.QuadPart + 32) = TranslateBridgeResources;
+        *(_QWORD *)(ByteOffset.QuadPart + 40) = TranslateBridgeRequirements;
+        *(_QWORD *)(ByteOffset.QuadPart + 8) = v12;
       }
     }
     else
     {
-      v6 = -1073741670;
+      Status = -1073741670;
     }
   }
   else
   {
 LABEL_11:
-    v6 = *(_DWORD *)(a2 + 48);
+    Status = a2->IoStatus.Status;
   }
 LABEL_12:
   if ( P[0] )
@@ -100,5 +100,5 @@ LABEL_12:
   {
     ExFreePoolWithTag(v15, 0);
   }
-  return (unsigned int)v6;
+  return (unsigned int)Status;
 }

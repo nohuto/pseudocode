@@ -28,7 +28,11 @@ __int64 __fastcall CMultitaskingViewFrameElement::RemoveChild(
 
   v14 = *((_QWORD *)this + 61);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v14);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v13, &v14, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v13,
+    &v14,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
   if ( ElementHelpers::IsSameElement(a2, *((struct IUnknown **)this + 34), v6) )
   {

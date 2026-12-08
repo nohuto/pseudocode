@@ -100,7 +100,7 @@ struct _LDEV *__fastcall ldevLoadImageInternal(PCWSTR Source, unsigned int a2, i
     {
       if ( v7 )
       {
-        FreeSystemRelativePath((__int64)&String2);
+        FreeSystemRelativePath(&String2);
         if ( !(unsigned int)MakeSystemRelativePath(Source, &String2, v11) )
         {
           goto LABEL_56;
@@ -109,7 +109,7 @@ struct _LDEV *__fastcall ldevLoadImageInternal(PCWSTR Source, unsigned int a2, i
       break;
     }
     v16 = 0;
-    FreeSystemRelativePath((__int64)&String2);
+    FreeSystemRelativePath(&String2);
     if ( !(unsigned int)MakeSystemDriversRelativePath(Source, &String2, v11) )
     {
       break;
@@ -159,7 +159,7 @@ LABEL_22:
       if ( v23 )
       {
         v23 = 0;
-        FreeSystemRelativePath((__int64)&String2);
+        FreeSystemRelativePath(&String2);
         if ( (unsigned int)MakeSystemDriversRelativePath(Source, &String2, v50) )
         {
           continue;
@@ -279,7 +279,7 @@ LABEL_23:
   }
   v5 = 0LL;
 LABEL_56:
-  FreeSystemRelativePath((__int64)&String2);
+  FreeSystemRelativePath(&String2);
 LABEL_57:
   WdLogSingleEntry1(5LL, (__int64)v5);
   result = v5;

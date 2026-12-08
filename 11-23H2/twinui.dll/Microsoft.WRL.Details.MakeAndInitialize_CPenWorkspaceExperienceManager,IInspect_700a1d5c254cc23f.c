@@ -22,9 +22,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CPenWorkspaceExper
   CPenWorkspaceExperienceManager *v4; // rax
   CPenWorkspaceExperienceManager *v5; // rbx
   int CanCastTo; // esi
-  _DWORD *v7; // rcx
-  _DWORD *v8; // r9
-  _DWORD *v9; // rcx
+  GUID *v7; // rcx
+  GUID *v8; // r9
+  GUID *v9; // rcx
   _DWORD *v11; // r9
   CPenWorkspaceExperienceManager *v12; // [rsp+40h] [rbp+8h] BYREF
   CPenWorkspaceExperienceManager *v13; // [rsp+50h] [rbp+18h] BYREF

@@ -76,7 +76,7 @@ void __fastcall MiZeroHugeRangeWorker(PRTL_BITMAP BitMapHeader)
         SchedulerAssist[5] &= v12;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -129,7 +129,7 @@ void __fastcall MiZeroHugeRangeWorker(PRTL_BITMAP BitMapHeader)
           v18[5] &= v19;
           if ( v13 )
           {
-            KiRemoveSystemWorkPriorityKick(v17);
+            KiRemoveSystemWorkPriorityKick((__int64)v17);
           }
         }
       }

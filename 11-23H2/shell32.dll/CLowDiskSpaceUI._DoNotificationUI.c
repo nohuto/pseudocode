@@ -80,7 +80,7 @@ void __fastcall CLowDiskSpaceUI::_DoNotificationUI(CLowDiskSpaceUI *this)
         Shell32LoggingTelemetry::WinOldLowStorageNotify<unsigned long &,enum LOWDISK_STATE &,long &>(
           (char *)&v12,
           (int *)this + 8,
-          (int *)&v14);
+          &v14);
       }
       else if ( v5 == 8 )
       {
@@ -114,7 +114,7 @@ void __fastcall CLowDiskSpaceUI::_DoNotificationUI(CLowDiskSpaceUI *this)
         Shell32LoggingTelemetry::StorageToastCloudConsentNotify<unsigned long &,enum LOWDISK_STATE &,long &>(
           (char *)&v12,
           (int *)this + 8,
-          (int *)&v14);
+          &v14);
       }
       else if ( v5 == 9 )
       {
@@ -155,7 +155,7 @@ void __fastcall CLowDiskSpaceUI::_DoNotificationUI(CLowDiskSpaceUI *this)
         Shell32LoggingTelemetry::StorageToastBackupReminderNotify<unsigned long &,enum LOWDISK_STATE &,long &>(
           (char *)&v12,
           v3,
-          (int *)&v14);
+          &v14);
       }
       else if ( v5 <= 3 )
       {

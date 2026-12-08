@@ -25,7 +25,7 @@ __int64 __fastcall VirtualDesktopThumbnailWindowFilter_CreateInstance(
   unsigned __int64 v8; // r9
   __int64 v9; // rdx
   _DWORD *v10; // rcx
-  _DWORD *v11; // r9
+  GUID *v11; // r9
   _DWORD *v12; // rdx
   volatile int *v13; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]

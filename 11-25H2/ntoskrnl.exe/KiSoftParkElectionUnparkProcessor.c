@@ -108,7 +108,7 @@ void __fastcall KiSoftParkElectionUnparkProcessor(struct _KPRCB *a1, __int64 a2,
   {
     v37 = *(_QWORD *)(a2 + 200);
     _InterlockedXor64((volatile signed __int64 *)(v7 + 80), v37);
-    KiAdjustReadyQueueScanOwnerOnParkingChange(a2, v7, 0LL);
+    KiAdjustReadyQueueScanOwnerOnParkingChange((struct _KPRCB *)a2, v7, 0LL);
     v39 = v38 + 1;
     LOBYTE(v40) = *(_BYTE *)(a2 + 35) & 0xCF;
     if ( ((unsigned __int8)v40 & (unsigned __int8)(v38 + 1)) != 0 )
@@ -131,13 +131,13 @@ void __fastcall KiSoftParkElectionUnparkProcessor(struct _KPRCB *a1, __int64 a2,
         v44 = v38 + 1;
       }
     }
-    KiUpdateThreadPriority(a2, v40, *(_QWORD *)(a2 + 24), 0, v41);
+    KiUpdateThreadPriority((struct _KPRCB *)a2, v40, *(struct _KTHREAD **)(a2 + 24), 0, v41);
     _InterlockedAdd16((volatile signed __int16 *)(MmWriteableSharedUserData + 874), v15);
     v45 = v15;
     if ( v41 )
     {
       memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
-      KiStartRescheduleContext((__int64)StaticRescheduleContext, &v42, 0LL);
+      KiStartRescheduleContext(StaticRescheduleContext, &v42, 0LL);
       KiSearchForNewThreadsForRescheduleContext(&StaticRescheduleContext->ProcessorCount, v6);
       v5 = 0;
       v16 = 0LL;
@@ -234,7 +234,7 @@ LABEL_49:
 LABEL_34:
       if ( (StaticRescheduleContext->ProcessorEntries[j].___u6[0] & 2) != 0 )
       {
-        EtwTraceScheduleThread((__int64)StaticRescheduleContext->ProcessorEntries[j].NewThread, (__int64)Prcb, 0LL);
+        EtwTraceScheduleThread((__int64)StaticRescheduleContext->ProcessorEntries[j].NewThread, Prcb, 0LL);
       }
       if ( (StaticRescheduleContext->ProcessorEntries[j].___u6[0] & 4) != 0 )
       {
@@ -308,7 +308,7 @@ LABEL_44:
     if ( v45 )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(a3 + 120));
-      EtwTraceParkTransition(a2, 0, 2);
+      EtwTraceParkTransition((struct _KPRCB *)a2, 0, 2);
       ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(a3 + 120));
     }
   }

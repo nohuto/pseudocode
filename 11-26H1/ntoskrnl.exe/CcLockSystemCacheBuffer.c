@@ -18,7 +18,7 @@ PVOID __fastcall CcLockSystemCacheBuffer(__int64 a1, struct _MDL **a2, unsigned 
   char v7; // bp
   struct _MDL *Mdl; // rax
   struct _MDL *v9; // rbx
-  int v10; // eax
+  NTSTATUS v10; // eax
 
   MappedSystemVa = 0LL;
   *a5 = 0;

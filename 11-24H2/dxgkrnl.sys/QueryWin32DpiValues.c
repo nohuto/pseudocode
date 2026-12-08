@@ -20,7 +20,7 @@ __int64 __fastcall QueryWin32DpiValues(unsigned int *a1, struct _DPI_SCALE_FACTO
   __int64 v10; // rax
   int v11; // [rsp+50h] [rbp-18h] BYREF
   int v12; // [rsp+54h] [rbp-14h]
-  unsigned int *v13; // [rsp+58h] [rbp-10h]
+  void *v13; // [rsp+58h] [rbp-10h]
 
   v4 = -1073741275;
   Current = DXGPROCESS::GetCurrent();
@@ -46,7 +46,7 @@ __int64 __fastcall QueryWin32DpiValues(unsigned int *a1, struct _DPI_SCALE_FACTO
           v8 = *(__int64 (__fastcall **)(int *))(v6 + 368);
           v11 = 1;
           v12 = 32;
-          v13 = (unsigned int *)a2;
+          v13 = a2;
           v4 = v8(&v11);
           if ( v4 >= 0 )
           {

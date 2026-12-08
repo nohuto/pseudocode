@@ -12,33 +12,33 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall CTaskWindow::EnsurePositionOffset(CTaskWindow *this)
 {
-  __int64 (__fastcall ***v1)(__int64, int *, __int64); // rbx
-  __int64 (__fastcall *v2)(__int64, int *, __int64); // rdi
+  _QWORD **v1; // rbx
+  void (__fastcall *v2)(_QWORD **, GUID *, __int64 *); // rdi
   unsigned int v3; // ebx
   __int64 v4; // rcx
   __int64 v6; // [rsp+30h] [rbp+8h] BYREF
 
   v6 = 0LL;
-  v1 = (__int64 (__fastcall ***)(__int64, int *, __int64))*((_QWORD *)this + 6);
-  v2 = **v1;
+  v1 = (_QWORD **)*((_QWORD *)this + 6);
+  v2 = (void (__fastcall *)(_QWORD **, GUID *, __int64 *))**v1;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v6);
-  if ( v2 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+  if ( (char *)v2 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
       (__int64)v1,
       (int *)&GUID_9230a21d_831d_414f_87f1_f0131a16a75a,
       (__int64)&v6);
   }
-  else if ( v2 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+  else if ( (char *)v2 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
       (__int64)v1,
-      (int *)&GUID_9230a21d_831d_414f_87f1_f0131a16a75a,
+      &GUID_9230a21d_831d_414f_87f1_f0131a16a75a,
       (__int64)&v6);
   }
   else
   {
-    v2((__int64)v1, (int *)&GUID_9230a21d_831d_414f_87f1_f0131a16a75a, (__int64)&v6);
+    v2(v1, &GUID_9230a21d_831d_414f_87f1_f0131a16a75a, &v6);
   }
   v3 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v6 + 72LL))(v6);
   v4 = v6;

@@ -50,7 +50,7 @@ winrt::Windows::Internal::Shell::implementation::CloudPCComponent *__fastcall wi
   __int64 v14; // rcx
   __int64 v15; // rdx
   std::_Ref_count_base *v16; // rcx
-  __int64 *v17; // rax
+  struct IUnknown *v17; // rax
   volatile signed __int32 *v19[2]; // [rsp+20h] [rbp-2E8h] BYREF
   __int128 v20; // [rsp+30h] [rbp-2D8h] BYREF
   winrt::Windows::Internal::Shell::implementation::CloudPCComponent *v21; // [rsp+40h] [rbp-2C8h]
@@ -157,14 +157,16 @@ winrt::Windows::Internal::Shell::implementation::CloudPCComponent *__fastcall wi
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x4A,
-        (unsigned int)"pcshell\\twinui\\cloudpc\\lib\\cloudpccomponent.cpp",
+        (__int64)"pcshell\\twinui\\cloudpc\\lib\\cloudpccomponent.cpp",
         v13);
       v2 = (__int64 *)v19[0];
       v1 = v21;
       v3 = (int *)v20;
     }
   }
-  v17 = winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManagerFactory::CreateInstance(&v20, *v3);
+  v17 = (struct IUnknown *)winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManagerFactory::CreateInstance(
+                             &v20,
+                             *v3);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v2, v17);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
   v23 = GUID_7e72904e_3243_439d_919c_c6d5ca5d49e7;

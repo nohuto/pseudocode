@@ -115,14 +115,15 @@ char __fastcall SetOrClrWF(int a1, struct tagWND *a2, unsigned __int16 a3, int a
   int v16; // edi
   int v17; // ebx
   __int64 v18; // r13
-  void *v19; // r12
-  __int64 v20; // rcx
-  _OWORD v22[2]; // [rsp+20h] [rbp-40h] BYREF
-  __int64 v23; // [rsp+40h] [rbp-20h]
-  int v24; // [rsp+48h] [rbp-18h]
-  __int64 v25; // [rsp+4Ch] [rbp-14h]
-  int v26; // [rsp+54h] [rbp-Ch]
-  int v27; // [rsp+58h] [rbp-8h]
+  __int64 v19; // rcx
+  void *v20; // r12
+  __int64 v21; // rcx
+  _OWORD v23[2]; // [rsp+20h] [rbp-40h] BYREF
+  __int64 v24; // [rsp+40h] [rbp-20h]
+  int v25; // [rsp+48h] [rbp-18h]
+  __int64 v26; // [rsp+4Ch] [rbp-14h]
+  int v27; // [rsp+54h] [rbp-Ch]
+  int v28; // [rsp+58h] [rbp-8h]
 
   v4 = 0;
   v5 = (char *)a2 + 40;
@@ -196,20 +197,20 @@ LABEL_15:
 LABEL_18:
       DirtyVisRgnTrackers((__int64)a2);
       v18 = *(_QWORD *)a2;
-      v19 = (void *)ReferenceDwmApiPort();
-      _InterlockedIncrement64((volatile signed __int64 *)(*(_QWORD *)(SGDGetSessionState(v20) + 32) + 13248LL));
-      if ( v19 )
+      v20 = (void *)ReferenceDwmApiPort(v19);
+      _InterlockedIncrement64((volatile signed __int64 *)(*(_QWORD *)(SGDGetSessionState(v21) + 32) + 13248LL));
+      if ( v20 )
       {
-        v27 = v12;
-        memset(v22, 0, sizeof(v22));
-        LODWORD(v22[0]) = 3932180;
-        v23 = 0LL;
-        WORD2(v22[0]) = 0x8000;
-        v24 = 1073741846;
-        v25 = v18;
-        v26 = v17;
-        LpcRequestPort((__int64)v19, (__int64)v22);
-        ObfDereferenceObject(v19);
+        v28 = v12;
+        memset(v23, 0, sizeof(v23));
+        LODWORD(v23[0]) = 3932180;
+        v24 = 0LL;
+        WORD2(v23[0]) = 0x8000;
+        v25 = 1073741846;
+        v26 = v18;
+        v27 = v17;
+        LpcRequestPort((__int64)v20, (__int64)v23);
+        ObfDereferenceObject(v20);
       }
       goto LABEL_15;
     }

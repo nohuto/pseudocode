@@ -50,7 +50,7 @@ __int64 __fastcall RIMDeliverDeviceResetRequest(char *OutputBuffer)
   v3 = ZwDeviceIoControlFile(
          *((HANDLE *)OutputBuffer + 28),
          0LL,
-         rimDeviceResetApc,
+         (PIO_APC_ROUTINE)rimDeviceResetApc,
          OutputBuffer,
          (PIO_STATUS_BLOCK)(OutputBuffer + 168),
          0xB0233u,

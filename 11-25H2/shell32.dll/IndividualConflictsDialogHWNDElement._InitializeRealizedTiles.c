@@ -21,7 +21,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_InitializeRealizedTile
   unsigned int v5; // ecx
   int v6; // eax
   IndividualConflictsDialogHWNDElement *v7; // rcx
-  _UNKNOWN **v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   unsigned int v9; // esi
   int v10; // eax
   IndividualConflictsDialogHWNDElement *v11; // rcx
@@ -42,9 +42,9 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_InitializeRealizedTile
       v6 = v5;
     }
     *(_DWORD *)(a1 + 412) = v6;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x30u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x30u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids);
     }
     v4 = IndividualConflictsDialogHWNDElement::_CreateAndAddTile(a1, 0xFFFFFFFF, a2, (__int64 *)(a1 + 344));
     if ( v4 < 0 )
@@ -59,16 +59,16 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_InitializeRealizedTile
     {
       goto LABEL_29;
     }
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    v8 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
       WPP_SF_Dd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x31u,
         (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids,
         *(_DWORD *)(a1 + 412),
         *(_DWORD *)(a1 + 408));
-      v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+      v8 = WPP_GLOBAL_Control;
     }
     v9 = 0;
     if ( *(_DWORD *)(a1 + 412) )
@@ -83,7 +83,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_InitializeRealizedTile
           {
             break;
           }
-          v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+          v8 = WPP_GLOBAL_Control;
           goto LABEL_17;
         }
       }
@@ -91,9 +91,9 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_InitializeRealizedTile
     else
     {
 LABEL_17:
-      if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 8) != 0 )
+      if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 8) != 0 )
       {
-        WPP_SF_((__int64)v8[2], 0x32u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids);
+        WPP_SF_(v8->Logger, 0x32u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids);
       }
       v4 = IndividualConflictsDialogHWNDElement::_CreateAndAddTile(a1, 0xFFFFFFFF, a2, (__int64 *)(a1 + 360));
       if ( v4 >= 0 )
@@ -139,13 +139,10 @@ LABEL_17:
     if ( v4 < 0 )
     {
 LABEL_29:
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x33u,
-          (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids,
-          v4);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x33u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, v4);
       }
     }
   }

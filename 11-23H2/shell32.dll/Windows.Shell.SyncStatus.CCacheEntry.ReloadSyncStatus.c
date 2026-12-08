@@ -27,7 +27,7 @@ __int64 __fastcall Windows::Shell::SyncStatus::CCacheEntry::ReloadSyncStatus(LPC
   const wchar_t *v11; // [rsp+28h] [rbp-28h] BYREF
   __int64 v12; // [rsp+30h] [rbp-20h]
   __int64 v13; // [rsp+38h] [rbp-18h]
-  __int64 v14; // [rsp+40h] [rbp-10h] BYREF
+  struct _GUID v14; // [rsp+40h] [rbp-10h] BYREF
 
   v2 = Windows::Shell::SyncStatus::CCacheEntry::Reset((Windows::Shell::SyncStatus::CCacheEntry *)this);
   if ( v2 < 0 )

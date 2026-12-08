@@ -15,7 +15,7 @@ unsigned __int8 __fastcall FxCompanionTarget::Dispose(FxCompanionTarget *this, u
 {
   const void *_a1; // rcx
   IDeviceCompanion *m_RdDeviceCompanion; // rdx
-  FxCompanionLibrary *v5; // rbx
+  FxCompanionLibrary *CompanionLibrary; // rbx
   FxCREvent eventOnStack; // [rsp+40h] [rbp-28h] BYREF
 
   FxCREvent::FxCREvent(&eventOnStack, a2);
@@ -37,9 +37,9 @@ unsigned __int8 __fastcall FxCompanionTarget::Dispose(FxCompanionTarget *this, u
   this->m_DisposeEvent = 0LL;
   if ( m_RdDeviceCompanion )
   {
-    v5 = qword_1400C8090;
-    ((void (__fastcall *)(ICompanionLibrary *))qword_1400C8090->m_RdCompanionLibrary->UnloadCompanion)(qword_1400C8090->m_RdCompanionLibrary);
-    FxCompanionLibrary::CloseCompanionLibraryInterface(v5);
+    CompanionLibrary = FxLibraryGlobals.CompanionLibrary;
+    ((void (__fastcall *)(ICompanionLibrary *))FxLibraryGlobals.CompanionLibrary->m_RdCompanionLibrary->UnloadCompanion)(FxLibraryGlobals.CompanionLibrary->m_RdCompanionLibrary);
+    FxCompanionLibrary::CloseCompanionLibraryInterface(CompanionLibrary);
     this->m_RdDeviceCompanion = 0LL;
   }
   return 0;

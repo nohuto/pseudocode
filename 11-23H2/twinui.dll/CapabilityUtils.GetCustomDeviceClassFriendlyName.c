@@ -111,7 +111,7 @@ __int64 __fastcall CapabilityUtils::GetCustomDeviceClassFriendlyName(
             v34 = 0LL;
             v28 = 0LL;
             if ( Windows::Internal::ResourceString::FindAndSize(
-                   &_ImageBase,
+                   (HINSTANCE)&_ImageBase,
                    0x15CCu,
                    v15,
                    &StringSid,

@@ -370,24 +370,24 @@ LABEL_61:
         {
           if ( !SendNetBufferListsCompleteHandler )
           {
-            FilterDriverCharacteristics->SendNetBufferListsCompleteHandler = SendNetBufferListsCompleteDummyHandler;
+            FilterDriverCharacteristics->SendNetBufferListsCompleteHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int))SendNetBufferListsCompleteDummyHandler;
           }
         }
         else if ( SendNetBufferListsCompleteHandler )
         {
-          FilterDriverCharacteristics->SendNetBufferListsHandler = SendNetBufferListsDummyHandler;
+          FilterDriverCharacteristics->SendNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int))SendNetBufferListsDummyHandler;
         }
         ReturnNetBufferListsHandler = FilterDriverCharacteristics->ReturnNetBufferListsHandler;
         if ( FilterDriverCharacteristics->ReceiveNetBufferListsHandler )
         {
           if ( !ReturnNetBufferListsHandler )
           {
-            FilterDriverCharacteristics->ReturnNetBufferListsHandler = ReturnNetBufferListsDummyHandler;
+            FilterDriverCharacteristics->ReturnNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int))ReturnNetBufferListsDummyHandler;
           }
         }
         else if ( ReturnNetBufferListsHandler )
         {
-          FilterDriverCharacteristics->ReceiveNetBufferListsHandler = IndicateReceiveNetBufferListsDummyHandler;
+          FilterDriverCharacteristics->ReceiveNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int))IndicateReceiveNetBufferListsDummyHandler;
         }
       }
       memmove(&v22->DefaultFilterCharacteristics, FilterDriverCharacteristics, (unsigned int)Size);

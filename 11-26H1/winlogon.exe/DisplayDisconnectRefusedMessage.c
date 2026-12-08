@@ -62,12 +62,12 @@ __int64 __fastcall DisplayDisconnectRefusedMessage(struct _WLSM_GLOBAL_CONTEXT *
       v5 = UserDisplayName;
       if ( UserDisplayName )
       {
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x129u,
             (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids,
             UserDisplayName);

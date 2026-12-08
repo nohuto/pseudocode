@@ -847,10 +847,7 @@ LABEL_40:
       p_QueueListEntry = &CurrentThread->QueueListEntry;
       if ( v22 )
       {
-        KiActivateWaiterQueueWithNoLocks(
-          (__int64)CurrentThread,
-          (unsigned __int64)v22,
-          &CurrentThread->QueueListEntry.Flink);
+        KiActivateWaiterQueueWithNoLocks(CurrentThread, (unsigned __int64)v22, &CurrentThread->QueueListEntry.Flink);
       }
       CurrentThread->Queue = &Queue->Header;
       _InterlockedIncrement((volatile signed __int32 *)&Queue->CurrentCount);
@@ -981,7 +978,7 @@ LABEL_149:
     _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
     v110 = 0LL;
     CurrentThread->WaitBlockCount = 1;
-    v54 = (_LIST_ENTRY *)KiCommitThreadWait((ULONG_PTR)CurrentThread, v46, v49, v48, v11, v110);
+    v54 = (_LIST_ENTRY *)KiCommitThreadWait(CurrentThread, v46, v49, v48, v11, v110);
     LOBYTE(v11) = 0;
     CurrentThread->WaitReason = 0;
     if ( v54 != (_LIST_ENTRY *)256 )

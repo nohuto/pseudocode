@@ -8,14 +8,14 @@
  */
 
 __int64 __fastcall lambda_547110194625afb30e1346eed892b91c_::_lambda_547110194625afb30e1346eed892b91c_(
-        __int64 a1,
+        IID *a1,
         _DWORD *a2,
         __int64 a3)
 {
   __int64 result; // rax
 
-  *(_DWORD *)a1 = *a2;
-  result = a1;
-  *(_QWORD *)(a1 + 8) = a3;
+  a1->Data1 = *a2;
+  result = (__int64)a1;
+  *(_QWORD *)a1->Data4 = a3;
   return result;
 }

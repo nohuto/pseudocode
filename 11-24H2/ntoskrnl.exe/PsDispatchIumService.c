@@ -72,7 +72,7 @@
 
 void __fastcall PsDispatchIumService(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  GUID *RelatedActivityId; // rsi
+  void (__fastcall *RelatedActivityId)(__int128 *, ULONG, UCHAR, ULONGLONG, ULONGLONG, PEVENT_FILTER_DESCRIPTOR, PVOID); // rsi
   unsigned int v6; // ecx
   unsigned int v7; // ecx
   unsigned int v8; // ecx
@@ -463,7 +463,7 @@ LABEL_121:
         }
         if ( *(_QWORD *)(a1 + 48) || *(_QWORD *)(a1 + 56) )
         {
-          RelatedActivityId = (GUID *)(a1 + 48);
+          RelatedActivityId = (void (__fastcall *)(__int128 *, ULONG, UCHAR, ULONGLONG, ULONGLONG, PEVENT_FILTER_DESCRIPTOR, PVOID))(a1 + 48);
         }
         PartitionState = EtwWriteEx(
                            *(_QWORD *)(a1 + 8),
@@ -471,7 +471,7 @@ LABEL_121:
                            0LL,
                            0,
                            v38,
-                           RelatedActivityId,
+                           (LPCGUID)RelatedActivityId,
                            *(_DWORD *)(a1 + 64),
                            *(PEVENT_DATA_DESCRIPTOR *)(a1 + 72));
       }
@@ -499,7 +499,7 @@ LABEL_121:
             v36 = *(void **)(a1 + 24);
             if ( v36 )
             {
-              RelatedActivityId = (GUID *)VslIumEtwEnableCallback;
+              RelatedActivityId = VslIumEtwEnableCallback;
             }
             v37 = EtwRegister((LPCGUID)(a1 + 8), (PETWENABLECALLBACK)RelatedActivityId, v36, &RegHandle);
             *(_QWORD *)(a1 + 16) = RegHandle;
@@ -695,7 +695,7 @@ LABEL_91:
     {
       if ( *(_QWORD *)(a1 + 16) )
       {
-        RelatedActivityId = (GUID *)(a1 + 24);
+        RelatedActivityId = (void (__fastcall *)(__int128 *, ULONG, UCHAR, ULONGLONG, ULONGLONG, PEVENT_FILTER_DESCRIPTOR, PVOID))(a1 + 24);
       }
       PartitionState = KeWaitForAlertByThreadId(*(_BYTE *)(a1 + 8), RelatedActivityId, 0LL);
     }

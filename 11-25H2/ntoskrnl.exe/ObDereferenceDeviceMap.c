@@ -54,7 +54,7 @@ void __fastcall ObDereferenceDeviceMap(volatile signed __int64 *P, unsigned int 
   {
     __fastfail(0xEu);
   }
-  ServerSiloGlobals = (char *)PsGetServerSiloGlobals(*((_QWORD *)P + 2));
+  ServerSiloGlobals = (char *)PsGetServerSiloGlobals(*((_EJOB **)P + 2));
   CurrentThread = KeGetCurrentThread();
   v9 = (unsigned __int64 *)(ServerSiloGlobals + 120);
   --CurrentThread->SpecialApcDisable;

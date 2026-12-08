@@ -13,7 +13,7 @@
 
 void __fastcall MiFreePageFileHashPfns(_SLIST_HEADER *a1)
 {
-  __int64 Region; // rbp
+  unsigned __int64 Region; // rbp
   unsigned __int64 v2; // rdi
   PSLIST_ENTRY v3; // rsi
   _SLIST_ENTRY *Next; // r15

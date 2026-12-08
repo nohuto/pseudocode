@@ -54,7 +54,7 @@ void __fastcall NtfsPerformHotFix(__int64 a1)
 {
   unsigned int Status; // r15d
   _MDL *v3; // r13
-  void *v4; // rsi
+  _FILE_OBJECT *v4; // rsi
   _OWORD *v5; // rax
   const GUID *v6; // rcx
   __int64 v7; // rcx
@@ -128,7 +128,7 @@ void __fastcall NtfsPerformHotFix(__int64 a1)
   __int64 v76; // [rsp+1A0h] [rbp-150h]
   __int64 v77; // [rsp+1A8h] [rbp-148h]
   _IRP *v78; // [rsp+1B0h] [rbp-140h]
-  void *v79; // [rsp+1B8h] [rbp-138h]
+  _FILE_OBJECT *v79; // [rsp+1B8h] [rbp-138h]
   int v80[2]; // [rsp+1C0h] [rbp-130h] BYREF
   __int64 i; // [rsp+1C8h] [rbp-128h]
   LONGLONG QuadPart; // [rsp+1D0h] [rbp-120h]
@@ -163,7 +163,7 @@ void __fastcall NtfsPerformHotFix(__int64 a1)
   v3 = 0LL;
   Mdl = 0LL;
   v47 = 0;
-  v4 = *(void **)(a1 + 104);
+  v4 = *(_FILE_OBJECT **)(a1 + 104);
   Object = v4;
   v79 = v4;
   memset(&v93[12], 0, 24);
@@ -192,7 +192,7 @@ void __fastcall NtfsPerformHotFix(__int64 a1)
   *(_QWORD *)(a1 + 144) = a1 + 144;
   v9 = NtfsInitializeTopLevelIrp((__int64)&v90, 1, 0LL);
   NtfsUpdateIrpContextWithTopLevel(a1, v9);
-  NtfsDecodeFileObject(a1, (__int64)v4, &v61, &v57, &v60, &v85, 0);
+  NtfsDecodeFileObject(a1, v4, &v61, &v57, &v60, &v85, 0);
   v10 = v61;
   v58 = *(_QWORD *)(v61 + 88);
   v87 = v58;

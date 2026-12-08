@@ -43,7 +43,7 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
         struct IUnknown *a2)
 {
   unsigned int v4; // esi
-  struct IUnknown v5; // rdi
+  IUnknownVtbl *lpVtbl; // rdi
   __int64 (__fastcall *v6)(IUnknownVtbl *, void **); // rbx
   void **v7; // rax
   signed int v8; // eax
@@ -64,7 +64,7 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
   __int64 v23; // r8
   __int64 *v24; // rax
   void (__fastcall ****v25)(_QWORD, const char *, __int64 *); // rdi
-  volatile signed __int32 *v26; // rax
+  IUnknownVtbl *v26; // rax
   int v27; // esi
   void (__fastcall ***v28)(_QWORD, const char *, __int64 *); // rcx
   signed int v29; // eax
@@ -86,7 +86,7 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
   _BYTE v45[56]; // [rsp+B0h] [rbp-29h] BYREF
   __int64 v46; // [rsp+E8h] [rbp+Fh]
   wil::details::in1diag3 *retaddr; // [rsp+138h] [rbp+5Fh]
-  volatile signed __int32 *v48; // [rsp+140h] [rbp+67h] BYREF
+  struct IUnknown v48; // [rsp+140h] [rbp+67h] BYREF
   struct IUnknown *v49; // [rsp+148h] [rbp+6Fh]
   int v50; // [rsp+150h] [rbp+77h]
   __int64 *v51; // [rsp+158h] [rbp+7Fh] BYREF
@@ -95,20 +95,20 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
   v41[0] = 0LL;
   v4 = 1;
   v50 = 1;
-  v5.lpVtbl = a2->lpVtbl;
+  lpVtbl = a2->lpVtbl;
   *(_DWORD *)v37 = 0;
   *(_OWORD *)&v37[8] = 0LL;
-  v6 = (__int64 (__fastcall *)(IUnknownVtbl *, void **))*((_QWORD *)v5.lpVtbl->QueryInterface + 8);
+  v6 = (__int64 (__fastcall *)(IUnknownVtbl *, void **))*((_QWORD *)lpVtbl->QueryInterface + 8);
   v7 = winrt::put_abi((winrt *)v41, a2);
-  v8 = v6(v5.lpVtbl, v7);
+  v8 = v6(lpVtbl, v7);
   winrt::check_hresult((signed int *)&v48, v8, (unsigned int *)v37);
   v9 = 0;
-  LODWORD(v48) = 0;
+  LODWORD(v48.lpVtbl) = 0;
   *(_DWORD *)v37 = 0;
   *(_OWORD *)&v37[8] = 0LL;
-  v10 = (*(__int64 (__fastcall **)(_QWORD, volatile signed __int32 **))(*(_QWORD *)v41[0] + 56LL))(v41[0], &v48);
+  v10 = (*(__int64 (__fastcall **)(_QWORD, struct IUnknown *))(*(_QWORD *)v41[0] + 56LL))(v41[0], &v48);
   winrt::check_hresult((signed int *)&v51, v10, (unsigned int *)v37);
-  while ( v9 != (_DWORD)v48 )
+  while ( v9 != LODWORD(v48.lpVtbl) )
   {
     v40[0] = 0LL;
     v12 = v4 | 4;
@@ -174,9 +174,9 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
     }
     v19 = v18 | 8;
     v50 = v19;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)*a1 + 50, (__int64 *)&v48);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)*a1 + 50, &v48);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v48);
-    v48 = 0LL;
+    v48.lpVtbl = 0LL;
     if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))*a1 + 50, &v48) )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -197,7 +197,7 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
     *((_QWORD *)v21 + 4) = v39;
     _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
     *(_QWORD *)v21 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Devices::Enumeration::DeviceWatcher,winrt::Windows::Devices::Enumeration::DeviceInformation>,_lambda_3133a8492a9d011bd8a30cde8e6796be_>::`vftable';
-    v48 = v21;
+    v48.lpVtbl = (IUnknownVtbl *)v21;
     v22 = v19 | 0x20;
     v50 = v22;
     v24 = winrt::impl::consume_Windows_Devices_Enumeration_IDeviceWatcher<winrt::Windows::Devices::Enumeration::IDeviceWatcher>::Added(
@@ -209,7 +209,7 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
       (__int64 *)*a1 + 51,
       v24);
     __1__event_revoker_UIDeviceWatcher_Enumeration_Devices_Windows_winrt___MP8type___abi_UIDeviceWatcher_Enumeration_Devices_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ((__int64 *)v37);
-    if ( v48 )
+    if ( v48.lpVtbl )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v48);
     }
@@ -218,13 +218,13 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
     *(_QWORD *)&v37[8] = winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager::OnDeviceRemoved;
     *(_DWORD *)&v37[16] = 0;
     *(_DWORD *)&v37[20] = (unsigned __int64)winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager::OnDeviceRemoved >> 32;
-    v26 = (volatile signed __int32 *)operator new(40LL);
-    v48 = v26;
-    *((_DWORD *)v26 + 2) = 1;
-    *((_OWORD *)v26 + 1) = *(_OWORD *)v37;
-    *((_QWORD *)v26 + 4) = *(_QWORD *)&v37[16];
+    v26 = (IUnknownVtbl *)operator new(40LL);
+    v48.lpVtbl = v26;
+    LODWORD(v26->AddRef) = 1;
+    *(_OWORD *)&v26->Release = *(_OWORD *)v37;
+    v26[1].AddRef = *(ULONG (__cdecl **)(IUnknown *))&v37[16];
     _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-    *(_QWORD *)v26 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Devices::Enumeration::DeviceWatcher,winrt::Windows::Devices::Enumeration::DeviceInformationUpdate>,_lambda_8a4318f28517b5652962213ade900f11_>::`vftable';
+    v26->QueryInterface = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))&winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Devices::Enumeration::DeviceWatcher,winrt::Windows::Devices::Enumeration::DeviceInformationUpdate>,_lambda_8a4318f28517b5652962213ade900f11_>::`vftable';
     *(_QWORD *)v37 = v26;
     v27 = v22 | 0x40;
     v50 = v27;
@@ -232,7 +232,7 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
     v28 = *v25;
     LODWORD(v42) = 0;
     v43 = 0LL;
-    v29 = ((__int64 (__fastcall *)(_QWORD, volatile signed __int32 *, __int64 **))(*v28)[10])(v28, v26, &v51);
+    v29 = ((__int64 (__fastcall *)(_QWORD, IUnknownVtbl *, __int64 **))(*v28)[10])(v28, v26, &v51);
     winrt::check_hresult((signed int *)&v48, v29, (unsigned int *)&v42);
     v30 = v51;
     winrt::weak_ref<winrt::WindowsUdk::UI::StartScreen::Implementation::IDockedStartController2>::weak_ref<winrt::WindowsUdk::UI::StartScreen::Implementation::IDockedStartController2>(
@@ -266,8 +266,8 @@ void __fastcall lambda_aa297103944b40500ac49b04ee807ad8_::operator()(
       tip2::test_data_control<tip2::details::merged_data<_tip_DiscoverabilityManagerTipTest,_tip_DiscoverabilityManagerTipTest>>::test_data_control<tip2::details::merged_data<_tip_DiscoverabilityManagerTipTest,_tip_DiscoverabilityManagerTipTest>>(
         (__int64 *)&v48,
         &v44);
-      *((_DWORD *)v48 + 80) = 3;
-      tip2::test_data_control<tip2::details::merged_data<_tip_DiscoverabilityManagerTipTest,_tip_DiscoverabilityManagerTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DiscoverabilityManagerTipTest,_tip_DiscoverabilityManagerTipTest>>(&v48);
+      LODWORD(v48.lpVtbl[13].AddRef) = 3;
+      tip2::test_data_control<tip2::details::merged_data<_tip_DiscoverabilityManagerTipTest,_tip_DiscoverabilityManagerTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DiscoverabilityManagerTipTest,_tip_DiscoverabilityManagerTipTest>>((volatile signed __int32 **)&v48);
       tip2::test_watcher<tip2::details::merged_data<_tip_DiscoverabilityManagerTipTest,_tip_DiscoverabilityManagerTipTest>>::~test_watcher<tip2::details::merged_data<_tip_DiscoverabilityManagerTipTest,_tip_DiscoverabilityManagerTipTest>>((__int64)&v42);
     }
     winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager::LaunchActionCenterNotification(*a1, v36);

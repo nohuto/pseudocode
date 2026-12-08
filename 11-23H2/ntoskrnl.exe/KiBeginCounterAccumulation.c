@@ -16,9 +16,9 @@
  *     <none>
  */
 
-__int64 __fastcall KiBeginCounterAccumulation(__int64 a1, char a2)
+__int64 __fastcall KiBeginCounterAccumulation(PKTHREAD a1, char a2)
 {
-  __int64 v2; // r8
+  _QWORD *SparePtr; // r8
   __int64 v3; // rdi
   __int64 v4; // r9
   unsigned int *v5; // r10
@@ -26,16 +26,16 @@ __int64 __fastcall KiBeginCounterAccumulation(__int64 a1, char a2)
   _QWORD *v7; // r11
   __int64 result; // rax
 
-  v2 = *(_QWORD *)(a1 + 360);
-  v3 = *(_QWORD *)(v2 + 32);
+  SparePtr = a1->WaitBlock[0].SparePtr;
+  v3 = SparePtr[4];
   if ( v3 )
   {
     v4 = 1LL;
     if ( KiHwCountersCount )
     {
-      v5 = (unsigned int *)&KiHwCounters;
+      v5 = KiHwCounters;
       v6 = (unsigned int)KiHwCountersCount;
-      v7 = (_QWORD *)(v2 + 48);
+      v7 = SparePtr + 6;
       do
       {
         if ( (v3 & v4) != 0 )
@@ -50,14 +50,14 @@ __int64 __fastcall KiBeginCounterAccumulation(__int64 a1, char a2)
       while ( v6 );
     }
   }
-  result = *(unsigned int *)(v2 + 16);
+  result = *((unsigned int *)SparePtr + 4);
   if ( (result & 1) != 0 )
   {
     if ( a2 )
     {
-      ++*(_DWORD *)(v2 + 20);
-      result = *(unsigned __int8 *)(a1 + 643);
-      *(_QWORD *)v2 |= 1LL << result;
+      ++*((_DWORD *)SparePtr + 5);
+      result = a1->WaitReason;
+      *SparePtr |= 1LL << result;
     }
   }
   return result;

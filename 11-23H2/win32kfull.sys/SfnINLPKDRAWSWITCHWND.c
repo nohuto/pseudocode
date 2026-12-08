@@ -43,8 +43,8 @@ unsigned __int8 *__fastcall SfnINLPKDRAWSWITCHWND(_QWORD *a1, int a2, __int64 *a
   __int64 v28; // r8
   __int64 v29; // rcx
   HDC v30; // rdx
-  __int64 *v31; // rcx
-  __int64 v32; // rdi
+  unsigned __int8 **v31; // rcx
+  unsigned __int8 *v32; // rdi
   _BYTE v33[4]; // [rsp+30h] [rbp-388h] BYREF
   int v34; // [rsp+34h] [rbp-384h] BYREF
   int v35; // [rsp+38h] [rbp-380h]
@@ -56,7 +56,7 @@ unsigned __int8 *__fastcall SfnINLPKDRAWSWITCHWND(_QWORD *a1, int a2, __int64 *a
   __int64 v41; // [rsp+80h] [rbp-338h]
   __int128 v42; // [rsp+88h] [rbp-330h] BYREF
   __int64 v43; // [rsp+98h] [rbp-320h]
-  __int64 v44; // [rsp+A0h] [rbp-318h]
+  unsigned __int8 *v44; // [rsp+A0h] [rbp-318h]
   __int128 v45; // [rsp+C0h] [rbp-2F8h] BYREF
   __int64 v46; // [rsp+D0h] [rbp-2E8h]
   unsigned __int8 v47[112]; // [rsp+E0h] [rbp-2D8h] BYREF
@@ -159,10 +159,10 @@ unsigned __int8 *__fastcall SfnINLPKDRAWSWITCHWND(_QWORD *a1, int a2, __int64 *a
   }
   if ( v34 == 24 )
   {
-    v31 = (__int64 *)v39;
+    v31 = (unsigned __int8 **)v39;
     if ( v39 + 8 < v39 || v39 + 8 > MmUserProbeAddress )
     {
-      v31 = (__int64 *)MmUserProbeAddress;
+      v31 = (unsigned __int8 **)MmUserProbeAddress;
     }
     v32 = *v31;
     v44 = *v31;
@@ -181,5 +181,5 @@ LABEL_24:
     }
     PopAndFreeAlwaysW32ThreadLock((__int64)&v42);
   }
-  return (unsigned __int8 *)v32;
+  return v32;
 }

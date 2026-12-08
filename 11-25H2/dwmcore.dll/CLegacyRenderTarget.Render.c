@@ -35,7 +35,7 @@ __int64 __fastcall CLegacyRenderTarget::Render(CLegacyRenderTarget *this, struct
   __int64 (*v14)(void); // rax
   __int64 *BackBuffer; // rax
   signed __int32 v16; // eax
-  __int64 (__fastcall *v17)(CLegacyRenderTarget *, struct CDrawingContext *, struct CComposeTop *); // rax
+  __int64 (__fastcall *v17)(CLegacyRenderTarget *__hidden, struct CDrawingContext *, struct CComposeTop *); // rax
   int v18; // eax
   __int64 v19; // rdx
   __int64 v20; // r8
@@ -97,7 +97,7 @@ __int64 __fastcall CLegacyRenderTarget::Render(CLegacyRenderTarget *this, struct
     return v3;
   }
   if ( *((_DWORD *)this + 7708)
-    && ((v17 = *(__int64 (__fastcall **)(CLegacyRenderTarget *, struct CDrawingContext *, struct CComposeTop *))(*(_QWORD *)this + 240LL),
+    && ((v17 = *(__int64 (__fastcall **)(CLegacyRenderTarget *__hidden, struct CDrawingContext *, struct CComposeTop *))(*(_QWORD *)this + 240LL),
          v17 != CLegacyRenderTarget::RenderDirtyRegion)
       ? (v18 = v17(this, a2, (struct CComposeTop *)v6))
       : (v18 = CLegacyRenderTarget::RenderDirtyRegion(this, a2, (struct CComposeTop *)v6)),

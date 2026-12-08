@@ -50,7 +50,7 @@ unsigned __int64 __fastcall MiRemoveListSentinel(__int64 *a1, _QWORD *a2)
     v6 = a2 + 4;
     if ( v5 == a2 )
     {
-      RtlAvlRemoveNode(a1, (__int64)v5);
+      RtlAvlRemoveNode((struct _LIST_ENTRY *)a1, (__int64)v5);
       v7 = (_QWORD *)*v6;
       if ( (_QWORD *)*v6 != v6 )
       {
@@ -118,7 +118,7 @@ unsigned __int64 __fastcall MiRemoveListSentinel(__int64 *a1, _QWORD *a2)
                 v18 = v13;
               }
             }
-            RtlAvlInsertNodeEx(a1, (unsigned __int64)v18, v14, v19);
+            RtlAvlInsertNodeEx((LIST_ENTRY *)a1, (unsigned __int64)v18, v14, v19);
             return v2;
           }
         }

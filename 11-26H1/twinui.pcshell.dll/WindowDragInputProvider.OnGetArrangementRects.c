@@ -40,13 +40,13 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(
   __int64 (__fastcall ****v8)(_QWORD, void *, __int64 *); // r14
   float *v9; // rax
   float v10; // xmm2_4
-  float v11; // xmm0_4
+  int v11; // edx
   float v12; // xmm1_4
   unsigned int v13; // eax
   const char *v14; // r9
   float *v15; // rax
   float v16; // xmm2_4
-  float v17; // xmm0_4
+  int v17; // edx
   int v18; // ecx
   __int64 *v19; // rdi
   __int64 v20; // rax
@@ -94,7 +94,7 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(
                                               &pv,
                                               (const struct tagPOINT *)a2);
     *(_QWORD *)&pv.left = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 7, (__int64 *)&pv.left);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 7, (struct IUnknown *)&pv);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&pv);
     goto LABEL_20;
   }
@@ -104,19 +104,19 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(
   v7 = (**v30)(v30, &winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>, &pv);
   winrt::check_hresult(&pvParam, v7, &v31);
   v8 = (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))((char *)this + 56);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 7, (__int64 *)&pv.left);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 7, (struct IUnknown *)&pv);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&pv);
   *((_DWORD *)a2 + 9) = 1;
   v9 = (float *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
                   (__int64 *)this + 7,
                   &pv);
   v10 = v9[1];
-  v11 = v10 + v9[3];
+  v11 = (int)(float)(v10 + v9[3]);
   v12 = *v9 + v9[2];
   *((_DWORD *)a2 + 10) = (int)*v9;
   *((_DWORD *)a2 + 11) = (int)v10;
   *((_DWORD *)a2 + 12) = (int)v12;
-  *((_DWORD *)a2 + 13) = (int)v11;
+  *((_DWORD *)a2 + 13) = v11;
   v13 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction((__int64 *)this + 7);
   if ( v13 > 2 )
   {
@@ -133,12 +133,12 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(
                      (__int64 *)this + 7,
                      &pv);
     v16 = v15[1];
-    v17 = v16 + v15[3];
+    v17 = (int)(float)(v16 + v15[3]);
     v18 = (int)(float)(*v15 + v15[2]);
     *((_DWORD *)a2 + 5) = (int)*v15;
     *((_DWORD *)a2 + 6) = (int)v16;
     *((_DWORD *)a2 + 7) = v18;
-    *((_DWORD *)a2 + 8) = (int)v17;
+    *((_DWORD *)a2 + 8) = v17;
   }
   if ( winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsActive((__int64 *)this + 7) )
   {
@@ -167,7 +167,7 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(
 LABEL_11:
   v22 = *(_DWORD *)(winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult2<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>::SuggestedWindowPositions(
                       v8,
-                      (__int64)&pv)
+                      &pv)
                   + 8);
   v23 = *(winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **)&pv.left;
   if ( *(_QWORD *)&pv.left )

@@ -15,7 +15,7 @@ __int64 __fastcall PiDmObjectGetCachedObjectProperty(
         _WORD *a2,
         __int64 a3,
         __int64 a4,
-        __int64 a5,
+        const DEVPROPKEY *a5,
         _DWORD *a6,
         GUID *a7,
         unsigned int a8,
@@ -24,7 +24,7 @@ __int64 __fastcall PiDmObjectGetCachedObjectProperty(
   GUID *v11; // rbp
   int Object; // edi
   unsigned int v13; // r14d
-  __int64 v14; // rbx
+  const DEVPROPKEY *v14; // rbx
   __int64 v16; // rax
   __int64 v17; // r9
   char *v18; // rbx
@@ -50,14 +50,14 @@ __int64 __fastcall PiDmObjectGetCachedObjectProperty(
     if ( Object >= 0 )
     {
       v14 = a5;
-      if ( a1 != 3 || *(_DWORD *)(a5 + 16) != 2 )
+      if ( a1 != 3 || a5->pid != 2 )
       {
         goto LABEL_7;
       }
-      v16 = *(_QWORD *)a5 - *(_QWORD *)&DEVPKEY_Device_ContainerId.fmtid.Data1;
-      if ( *(_QWORD *)a5 == *(_QWORD *)&DEVPKEY_Device_ContainerId.fmtid.Data1 )
+      v16 = *(_QWORD *)&a5->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_ContainerId.fmtid.Data1;
+      if ( *(_QWORD *)&a5->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_ContainerId.fmtid.Data1 )
       {
-        v16 = *(_QWORD *)(a5 + 8) - *(_QWORD *)DEVPKEY_Device_ContainerId.fmtid.Data4;
+        v16 = *(_QWORD *)a5->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_ContainerId.fmtid.Data4;
       }
       if ( !v16
         && (int)PiDmObjectGetCachedObjectReference(
@@ -67,7 +67,7 @@ __int64 __fastcall PiDmObjectGetCachedObjectProperty(
                   (__int64)&DEVPKEY_Device_InstanceId,
                   (unsigned __int64 *)&v20) >= 0 )
       {
-        v17 = v14;
+        v17 = (__int64)v14;
         v18 = (char *)v20;
         Object = PiDmObjectGetCachedObjectPropertyData(
                    *((_DWORD *)v20 + 7),
@@ -83,7 +83,7 @@ __int64 __fastcall PiDmObjectGetCachedObjectProperty(
       else
       {
 LABEL_7:
-        Object = PiDmObjectGetCachedObjectPropertyData(a1, a2, (unsigned __int64 *)P[0], v14, a6, v11, v13, a9);
+        Object = PiDmObjectGetCachedObjectPropertyData(a1, a2, (unsigned __int64 *)P[0], (__int64)v14, a6, v11, v13, a9);
       }
       PiDmObjectRelease((char *)P[0]);
     }

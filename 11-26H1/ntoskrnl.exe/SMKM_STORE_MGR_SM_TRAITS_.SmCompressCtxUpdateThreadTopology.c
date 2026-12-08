@@ -15,7 +15,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxUpdateThreadTopology(
   volatile unsigned int IdealProcessor; // eax
 
   v2 = *(_QWORD *)(a1 + 8);
-  KeSetUserAffinityThread((__int64)a2, (struct _KAFFINITY_EX *)(v2 + 328));
+  KeSetUserAffinityThread(a2, (struct _KAFFINITY_EX *)(v2 + 328));
   IdealProcessor = SMKM_STORE_MGR<SM_TRAITS>::SmCompressManagerGetIdealProcessor(v2, *(_DWORD *)(a1 + 168), 1);
   return KeSetIdealProcessorThreadEx(a2, IdealProcessor, 0LL);
 }

@@ -31,9 +31,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<HostedApplication,
   int v15; // eax
   int CanCastTo; // esi
   volatile int *v17; // rdx
-  _DWORD *v18; // rcx
-  _DWORD *v19; // r9
-  _DWORD *v20; // rcx
+  struct _GUID *v18; // rcx
+  GUID *v19; // r9
+  struct _GUID *v20; // rcx
   HostedApplication *v21; // r8
   _DWORD *v22; // r9
   HostedApplication *v23; // [rsp+20h] [rbp-18h] BYREF

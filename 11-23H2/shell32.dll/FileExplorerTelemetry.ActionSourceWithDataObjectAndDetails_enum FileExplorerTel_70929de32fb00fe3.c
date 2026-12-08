@@ -9,7 +9,7 @@
  */
 
 char __fastcall FileExplorerTelemetry::ActionSourceWithDataObjectAndDetails<enum FileExplorerTelemetryBase::NavigationSource,IUnknown * &,IDataObject * &,FileExplorerTelemetry::ContextMenuActionDetails &>(
-        int *a1,
+        struct _POINTL *a1,
         IUnknown **a2,
         __int64 *a3,
         __int64 a4)
@@ -24,7 +24,7 @@ char __fastcall FileExplorerTelemetry::ActionSourceWithDataObjectAndDetails<enum
     wil::details::static_lazy<FileExplorerTelemetry>::get(
       v9,
       (void (__cdecl *)())_lambda_a0871f4b3064dc2dd0e20915b0e7aa0d_::_lambda_invoker_cdecl_);
-    return FileExplorerTelemetry::ActionSourceWithDataObjectAndDetails_(v10, *a1, *a2, *a3, a4);
+    return FileExplorerTelemetry::ActionSourceWithDataObjectAndDetails_(v10, a1->x, *a2, *a3, a4);
   }
   return result;
 }

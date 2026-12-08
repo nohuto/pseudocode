@@ -7,16 +7,12 @@
  *     RaidAllocatePool
  */
 
-__int64 __fastcall RaBuildQueryTemperaturePropertyBufferForMiniport(
-        _QWORD *a1,
-        __int64 a2,
-        _QWORD *a3,
-        unsigned int *a4)
+__int64 __fastcall RaBuildQueryTemperaturePropertyBufferForMiniport(_QWORD *a1, _IRP *a2, _QWORD *a3, unsigned int *a4)
 {
   unsigned int v4; // ebx
   __int64 v5; // rdi
   _DWORD *v8; // r10
-  int v9; // r14d
+  unsigned int Length; // r14d
   __int64 v10; // rbp
   unsigned int v11; // esi
   char *Pool; // rax
@@ -26,7 +22,7 @@ __int64 __fastcall RaBuildQueryTemperaturePropertyBufferForMiniport(
   v4 = 0;
   v5 = a1[8];
   v8 = 0LL;
-  v9 = *(_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL);
+  Length = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length;
   if ( *(_DWORD *)v5 == 1431193940 )
   {
     v10 = *(_QWORD *)(v5 + 24);
@@ -35,7 +31,7 @@ __int64 __fastcall RaBuildQueryTemperaturePropertyBufferForMiniport(
   {
     v10 = a1[8];
   }
-  v11 = v9 + 28;
+  v11 = Length + 28;
   if ( *(_DWORD *)v5 != 1431193940 )
   {
     v5 = 0LL;
@@ -65,7 +61,7 @@ __int64 __fastcall RaBuildQueryTemperaturePropertyBufferForMiniport(
       v8[3] = v13;
       v8[7] = 40;
       v8[8] = 40;
-      v8[6] = v9;
+      v8[6] = Length;
     }
     else
     {

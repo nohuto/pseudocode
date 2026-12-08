@@ -18,9 +18,9 @@ void __fastcall ExpWnfDeleteScopeById(__int64 a1, const void *a2, unsigned int a
   __int64 v5; // rdx
   __int64 v6; // r9
   __int64 v7; // r14
-  volatile signed __int32 *v8; // rbx
-  __int64 v9; // rax
-  __int64 v10; // rdi
+  _EX_RUNDOWN_REF *v8; // rbx
+  __int64 *v9; // rax
+  __int64 *v10; // rdi
   _EX_RUNDOWN_REF *ScopeInstance; // rax
   _EX_RUNDOWN_REF *v12; // rdi
   _EX_RUNDOWN_REF *v13; // rcx
@@ -31,16 +31,16 @@ void __fastcall ExpWnfDeleteScopeById(__int64 a1, const void *a2, unsigned int a
   if ( v6 )
   {
     v7 = v6 + 24 * v5;
-    v8 = (volatile signed __int32 *)(v6 + 8 * (3 * v5 + 4));
-    v9 = KeAbPreAcquire(v8, 0LL, 0LL);
+    v8 = (_EX_RUNDOWN_REF *)(v6 + 8 * (3 * v5 + 4));
+    v9 = (__int64 *)KeAbPreAcquire((__int64)v8, 0LL);
     v10 = v9;
-    if ( _interlockedbittestandset64(v8, 0LL) )
+    if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(v8, v9, v8);
+      ExfAcquirePushLockExclusiveEx(&v8->Count, v9, (__int64)v8);
     }
     if ( v10 )
     {
-      *(_BYTE *)(v10 + 18) = 1;
+      *((_BYTE *)v10 + 18) = 1;
     }
     ScopeInstance = (_EX_RUNDOWN_REF *)ExpWnfFindScopeInstance((_QWORD **)(v7 + 40), a2, a3);
     v12 = ScopeInstance;
@@ -59,7 +59,7 @@ void __fastcall ExpWnfDeleteScopeById(__int64 a1, const void *a2, unsigned int a
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v8);
+      ExfTryToWakePushLock(v8);
     }
     KeAbPostRelease((ULONG_PTR)v8);
     if ( v12 )

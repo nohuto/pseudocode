@@ -94,7 +94,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::PerformDelayedInitialization(CI
   {
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    v11 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 40, &v18);
+    v11 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 5, &v18);
     v12 = IUnknown_QueryService(
             *v11,
             &IID_IImmersiveWindowMessageService,

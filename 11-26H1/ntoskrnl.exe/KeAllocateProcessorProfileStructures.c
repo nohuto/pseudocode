@@ -32,7 +32,7 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
   __int64 v17; // r8
   _PROCESSOR_PROFILE_CONTROL_AREA *v18; // rax
   __int64 v19; // rdx
-  unsigned __int64 i; // r8
+  _PROCESSOR_PROFILE_CONTROL_AREA *i; // r8
   __int64 v21; // rcx
   __int64 v22; // rax
 
@@ -90,7 +90,7 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    if ( KiIsIntelPebsSupported((__int64)KeGetCurrentPrcb(), v16) )
+    if ( KiIsIntelPebsSupported(KeGetCurrentPrcb(), v16) )
     {
       v18 = *(_PROCESSOR_PROFILE_CONTROL_AREA **)(v17 + 36696);
       if ( v18 )
@@ -101,14 +101,16 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
       else
       {
         v19 = 0LL;
-        for ( i = a2 * v5 + v14; (unsigned int)v19 < (unsigned int)v5; *(_QWORD *)(i + v22 + 32) = v14 + v21 )
+        for ( i = (_PROCESSOR_PROFILE_CONTROL_AREA *)(a2 * v5 + v14);
+              (unsigned int)v19 < (unsigned int)v5;
+              i[v22].PebsDsSaveArea.As32Bit.PebsGpCounterReset[0] = v14 + v21 )
         {
           v21 = a2 * (unsigned int)v19;
-          v22 = 160 * v19;
+          v22 = v19;
           v19 = (unsigned int)(v19 + 1);
         }
         v14 = 0LL;
-        *a3 = (_PROCESSOR_PROFILE_CONTROL_AREA *)i;
+        *a3 = i;
         v15 = 0;
       }
     }

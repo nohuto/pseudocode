@@ -26,7 +26,7 @@ void __fastcall MiRemoveMappedPtes(__int64 a1, __int64 a2)
   unsigned __int64 v9; // rbx
   unsigned __int64 v10; // r13
   unsigned __int64 v11; // rbx
-  BOOL v12; // ebp
+  _BOOL8 v12; // rbp
   KIRQL v13; // r15
   __int64 v14; // rcx
   unsigned __int64 v15; // rdx

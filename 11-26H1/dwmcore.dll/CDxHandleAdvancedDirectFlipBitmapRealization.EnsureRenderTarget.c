@@ -19,7 +19,7 @@ __int64 __fastcall CDxHandleAdvancedDirectFlipBitmapRealization::EnsureRenderTar
   int *v6; // rax
   int v7; // edi
   int v8; // ebx
-  __int64 v9; // rax
+  struct ID3D11Texture2D *v9; // rax
   signed __int32 DeviceTextureTarget; // eax
   char v12; // [rsp+60h] [rbp+8h] BYREF
 
@@ -37,9 +37,10 @@ __int64 __fastcall CDxHandleAdvancedDirectFlipBitmapRealization::EnsureRenderTar
     v6 = (int *)(*(__int64 (__fastcall **)(char *, char *))(*((_QWORD *)this + 10) + 56LL))((char *)this + 80, &v12);
     v7 = *((_DWORD *)this + 38);
     v8 = *v6;
-    v9 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)(*((_QWORD *)this + 47) + 72LL) + 120LL))(
-           *((_QWORD *)this + 47) + 72LL,
-           0LL);
+    v9 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)(*((_QWORD *)this + 47) + 72LL)
+                                                                              + 120LL))(
+                                     *((_QWORD *)this + 47) + 72LL,
+                                     0LL);
     DeviceTextureTarget = CD3DDevice::CreateDeviceTextureTarget(v5, v9, 3u, v7, v8, 0, 0, (unsigned __int64 *)this + 51);
     v4 = DeviceTextureTarget;
     if ( DeviceTextureTarget < 0 )

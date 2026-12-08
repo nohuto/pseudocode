@@ -13,11 +13,11 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
         _QWORD *a3)
 {
   unsigned int v3; // ebx
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   _QWORD *v5; // r8
   __int64 v6; // r9
-  _DWORD *v7; // rcx
-  _DWORD *v8; // rcx
+  GUID *v7; // rcx
+  GUID *v8; // rcx
   _QWORD *v9; // r8
   __int64 v10; // r9
   __int64 v11; // rax
@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
 
   v3 = 0;
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v4, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     if ( InlineIsEqualGUID(v7, &GUID_4f33a9a0_5cf4_47a4_b16f_d7faaf17457e) )

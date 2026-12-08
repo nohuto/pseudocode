@@ -486,10 +486,10 @@ LABEL_71:
         CurrentThread->PriorityFloorSummary = v69;
         if ( v69 < 1 << WobPriority && CurrentThread->Priority <= 31 )
         {
-          v70 = KiComputeThreadPriority((__int64)CurrentThread, 0, 0);
+          v70 = KiComputeThreadPriority(CurrentThread, 0, 0);
           if ( v70 < CurrentThread->Priority )
           {
-            KiSetPriorityThread((__int64)CurrentThread, &v104, v70);
+            KiSetPriorityThread(CurrentThread, &v104, v70);
           }
         }
       }
@@ -592,10 +592,10 @@ LABEL_71:
           CurrentThread->PriorityFloorSummary = v66;
           if ( v66 < 1 << v40 && CurrentThread->Priority <= 31 )
           {
-            v67 = KiComputeThreadPriority((__int64)CurrentThread, 0, 0);
+            v67 = KiComputeThreadPriority(CurrentThread, 0, 0);
             if ( v67 < CurrentThread->Priority )
             {
-              KiSetPriorityThread((__int64)CurrentThread, &v104, v67);
+              KiSetPriorityThread(CurrentThread, &v104, v67);
             }
           }
         }
@@ -756,10 +756,7 @@ LABEL_40:
       p_QueueListEntry = &CurrentThread->QueueListEntry;
       if ( v22 )
       {
-        KiActivateWaiterQueueWithNoLocks(
-          (__int64)CurrentThread,
-          (unsigned __int64)v22,
-          &CurrentThread->QueueListEntry.Flink);
+        KiActivateWaiterQueueWithNoLocks(CurrentThread, (unsigned __int64)v22, &CurrentThread->QueueListEntry.Flink);
       }
       CurrentThread->Queue = &Queue->Header;
       _InterlockedIncrement((volatile signed __int32 *)&Queue->CurrentCount);
@@ -890,7 +887,7 @@ LABEL_149:
     _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
     v102 = 0LL;
     CurrentThread->WaitBlockCount = 1;
-    v54 = (_LIST_ENTRY *)KiCommitThreadWait((ULONG_PTR)CurrentThread, v46, v49, v48, v11, v102);
+    v54 = (_LIST_ENTRY *)KiCommitThreadWait(CurrentThread, v46, v49, v48, v11, v102);
     v11 = 0;
     CurrentThread->WaitReason = 0;
     if ( v54 != (_LIST_ENTRY *)256 )

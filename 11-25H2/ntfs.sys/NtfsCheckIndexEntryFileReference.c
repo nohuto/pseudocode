@@ -24,8 +24,12 @@ __int64 __fastcall NtfsCheckIndexEntryFileReference(_LIST_ENTRY *a1, __int64 a2,
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141639u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a3 + 184) + 8, *(_QWORD *)(a3 + 184), 1316409LL);
-      JUMPOUT(0x14006166ALL);
+      NtfsRaiseStatusInternal(
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a3 + 184) + 8LL),
+        *(_LIST_ENTRY **)(a3 + 184),
+        1316409LL);
     }
   }
   return result;

@@ -30,7 +30,7 @@ __int64 __fastcall SmpLoadSubSystem(
 {
   __int64 v7; // r14
   PWCH Buffer; // rbx
-  int Session; // edi
+  int v11; // edi
   int v12; // edx
   _DWORD *KnownSubSys; // rax
   __int64 v14; // rsi
@@ -58,7 +58,7 @@ __int64 __fastcall SmpLoadSubSystem(
       {
         Buffer = NtImagePathName->Buffer;
       }
-      Session = -1073741801;
+      v11 = -1073741801;
       v12 = 10467;
       goto LABEL_5;
     }
@@ -67,22 +67,21 @@ __int64 __fastcall SmpLoadSubSystem(
     SmpAddKnownSubSys((__int64)&v21, (_DWORD *)v14);
     SmpUnlockKnownSubSysList((__int64)&v21);
     v16 = SmpExecuteImage(NtImagePathName, CurrentDirectory, CommandLine, v15, 0LL, a6 | 0x20u, &ProcessInformation);
-    Session = v16;
+    v11 = v16;
     if ( v16 >= 0 )
     {
       *(_QWORD *)(v14 + 32) = ProcessInformation.ProcessHandle;
       *(CLIENT_ID *)(v14 + 48) = ProcessInformation.ClientId;
       if ( ProcessInformation.ImageInformation.SubSystemType == 1
-        || (Session = SmpSbCreateSession(v7, (void *)0xFFFFFFFFFFFFFFFFLL, (__int128 *)&ProcessInformation, v17, 0LL),
-            Session >= 0) )
+        || (v11 = SmpSbCreateSession(v7, (void *)0xFFFFFFFFFFFFFFFFLL, &ProcessInformation, v17, 0LL), v11 >= 0) )
       {
         v18 = NtResumeThread(ProcessInformation.ThreadHandle, 0LL);
-        Session = v18;
+        v11 = v18;
         if ( v18 >= 0 )
         {
           NtClose(ProcessInformation.ThreadHandle);
           v20 = SmpWaitForSingleSubSys(v14);
-          Session = v20;
+          v11 = v20;
           if ( v20 < 0 )
           {
             SmLogFailureInt((__int64)"SmpLoadSubSystem", 10559, v7, 0LL, v20);
@@ -94,7 +93,7 @@ __int64 __fastcall SmpLoadSubSystem(
           SmpLogFailure((__int64)"SmpLoadSubSystem", 10538, v18);
         }
       }
-      NtTerminateProcess(ProcessInformation.ProcessHandle, Session);
+      NtTerminateProcess(ProcessInformation.ProcessHandle, v11);
       NtClose(ProcessInformation.ThreadHandle);
     }
     else
@@ -104,16 +103,16 @@ __int64 __fastcall SmpLoadSubSystem(
 LABEL_17:
     SmpDeleteSubSys((char *)v14);
     SmpDereferenceKnownSubSys((_BYTE *)v14);
-    return (unsigned int)Session;
+    return (unsigned int)v11;
   }
   Buffer = 0LL;
   if ( NtImagePathName )
   {
     Buffer = NtImagePathName->Buffer;
   }
-  Session = -1073741772;
+  v11 = -1073741772;
   v12 = 10451;
 LABEL_5:
-  SmpLogFailureString((__int64)"SmpLoadSubSystem", v12, (__int64)Buffer, Session);
-  return (unsigned int)Session;
+  SmpLogFailureString((__int64)"SmpLoadSubSystem", v12, (__int64)Buffer, v11);
+  return (unsigned int)v11;
 }

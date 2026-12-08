@@ -28,7 +28,7 @@ __int64 __fastcall CDefaultUILangugageCache::GetCachedDefaultUILanguage(
   if ( qword_1804D4218[0] && *(_WORD *)qword_1804D4218[0] )
   {
     return (unsigned int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                           (__int64 *)qword_1804D4218,
+                           (RTL_SRWLOCK *)qword_1804D4218,
                            a2);
   }
   AcquireSRWLockExclusive(&s_defaultUILanguageCache);
@@ -97,7 +97,7 @@ LABEL_18:
   if ( Error >= 0 )
   {
     return (unsigned int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                           (__int64 *)qword_1804D4218,
+                           (RTL_SRWLOCK *)qword_1804D4218,
                            a2);
   }
   return (unsigned int)Error;

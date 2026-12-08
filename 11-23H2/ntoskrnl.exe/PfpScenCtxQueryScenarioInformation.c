@@ -26,7 +26,7 @@ _QWORD *__fastcall PfpScenCtxQueryScenarioInformation(ULONG_PTR BugCheckParamete
   KeResetEvent(*(PRKEVENT *)(BugCheckParameter2 + 64));
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
   }
   KeAbPostRelease(BugCheckParameter2);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

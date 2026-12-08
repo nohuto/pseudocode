@@ -14,7 +14,7 @@ __int64 __fastcall XamlAllUpViewController::HandleMoveToCommand_::_1_::dtor_5(__
   if ( (_DWORD)result )
   {
     *(_DWORD *)(a2 + 32) &= ~4u;
-    return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*(_QWORD *)(a2 + 40));
+    return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*(struct IUnknown **)(a2 + 40));
   }
   return result;
 }

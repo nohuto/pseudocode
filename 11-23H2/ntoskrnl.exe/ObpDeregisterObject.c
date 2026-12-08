@@ -54,7 +54,7 @@ void __fastcall ObpDeregisterObject(__int64 a1)
           }
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ObpStackTraceLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)&ObpStackTraceLock);
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ObpStackTraceLock);
           }
           KeAbPostRelease((ULONG_PTR)&ObpStackTraceLock);
           v9 = KeGetCurrentThread();
@@ -71,7 +71,7 @@ void __fastcall ObpDeregisterObject(__int64 a1)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ObpStackTraceLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ObpStackTraceLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ObpStackTraceLock);
     }
     KeAbPostRelease((ULONG_PTR)&ObpStackTraceLock);
     v6 = KeGetCurrentThread();

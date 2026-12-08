@@ -7,7 +7,7 @@
  */
 
 __int64 __fastcall ExpQuerySystemMemoryNumaInformation(
-        __int64 *a1,
+        PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX a1,
         unsigned int a2,
         _OWORD *a3,
         unsigned int a4,
@@ -27,8 +27,8 @@ __int64 __fastcall ExpQuerySystemMemoryNumaInformation(
   v9 = 0;
   if ( a1
     && a2 >= 0xC
-    && (v8 = *a1, (unsigned int)*a1 == 1)
-    && !*((_DWORD *)a1 + 2)
+    && (v8 = *(_QWORD *)&a1->Relationship, (unsigned int)*(_QWORD *)&a1->Relationship == 1)
+    && !a1->NumaNode.NodeNumber
     && HIDWORD(v8) < (unsigned __int16)KeNumberNodes
     && (a3 || !a4) )
   {

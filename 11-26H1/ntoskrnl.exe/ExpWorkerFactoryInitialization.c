@@ -21,7 +21,7 @@ __int64 ExpWorkerFactoryInitialization()
   int v5; // [rsp+5Ch] [rbp-Dh]
   int v6; // [rsp+64h] [rbp-5h]
   int v7; // [rsp+6Ch] [rbp+3h]
-  void *v8; // [rsp+80h] [rbp+17h]
+  char (__fastcall *v8)(__int64, ULONG_PTR, __int64, __int64); // [rsp+80h] [rbp+17h]
   void (__fastcall *v9)(PVOID *); // [rsp+88h] [rbp+1Fh]
   HANDLE ThreadHandle; // [rsp+D0h] [rbp+67h] BYREF
 
@@ -68,13 +68,13 @@ __int64 ExpWorkerFactoryInitialization()
   ExpWorkerFactoryThreadCreationTimer.DueTime.QuadPart = 0LL;
   ExpWorkerFactoryThreadCreationTimer.Period = 0;
   KeRegisterObjectNotification(
-    (__int64)&ExpWorkerFactoryThreadCreationTimer,
+    &ExpWorkerFactoryThreadCreationTimer,
     (__int64)&ExpWorkerFactoryManagerQueue,
     (__int64)&ExpWorkerFactoryThreadCreationBlock);
   ExpWorkerFactoryThreadCreationState = 0;
   memset_0(v3, 0, 0x78uLL);
   LOWORD(v3[0]) = 120;
-  v8 = &ExpCloseWorkerFactory;
+  v8 = ExpCloseWorkerFactory;
   v3[2] = 256;
   v9 = ExpDeleteWorkerFactory;
   v6 = 512;

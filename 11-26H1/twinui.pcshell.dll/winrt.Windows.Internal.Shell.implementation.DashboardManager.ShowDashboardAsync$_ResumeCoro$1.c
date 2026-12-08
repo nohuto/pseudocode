@@ -95,7 +95,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   float v34; // xmm7_4
   __int64 v35; // rbx
   __int64 **v36; // rax
-  __int64 *v37; // r13
+  RTL_SRWLOCK *v37; // r13
   void **v38; // rdx
   __int64 v39; // r9
   _QWORD *v40; // rdi
@@ -355,13 +355,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
             v36 = (__int64 **)winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
                                 v6,
                                 (_QWORD *)v1 + 64);
-            v37 = winrt::impl::consume_Windows_Internal_UI_Shell_IWindowTabView<winrt::Windows::Internal::UI::Shell::IWindowTabView>::IconFontFamily(
-                    v36,
-                    (_QWORD *)v1 + 65);
+            v37 = (RTL_SRWLOCK *)winrt::impl::consume_Windows_Internal_UI_Shell_IWindowTabView<winrt::Windows::Internal::UI::Shell::IWindowTabView>::IconFontFamily(
+                                   v36,
+                                   (_QWORD *)v1 + 65);
             tip2::tip_test<tip2::details::merged_data<_tip_ToggleDashboardThroughSVC,_tip_ToggleDashboardThroughSVC>>::operator->(
               (volatile signed __int32 **)v1 + 5,
               (volatile signed __int32 **)v1 + 63);
-            winrt::hstring::operator std::basic_string_view<unsigned short>(v37, (_QWORD *)v1 + 100);
+            winrt::hstring::operator std::basic_string_view<unsigned short>(v37, (HSTRING_HEADER *)(v1 + 400));
             std::wstring::assign((void **)(*(_QWORD *)v39 + 280LL), *v38, *((_QWORD *)v1 + 101));
             tip2::test_data_control<tip2::details::merged_data<_tip_ToggleDashboardThroughSVC,_tip_ToggleDashboardThroughSVC>>::~test_data_control<tip2::details::merged_data<_tip_ToggleDashboardThroughSVC,_tip_ToggleDashboardThroughSVC>>((volatile signed __int32 **)v1 + 63);
             winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v1 + 65);
@@ -383,7 +383,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
               wil::details::in1diag3::Log_CaughtException(
                 retaddr,
                 (void *)0x7A5,
-                (unsigned int)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
+                (__int64)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
                 v44);
               v55 = 1;
               v43 = v67;
@@ -497,7 +497,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
           wil::details::in1diag3::Log_CaughtException(
             retaddr,
             (void *)0x7D8,
-            (unsigned int)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
+            (__int64)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
             v52);
           v4 = v65;
           v1 = v63;
@@ -534,6 +534,6 @@ LABEL_55:
   catch ( ... )
   {
     v63[4] = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

@@ -26,9 +26,9 @@ char __fastcall KiStartIdleThread(__int64 a1, struct _KPRCB *a2, __int64 a3)
   v10 = 2;
   v9 = SchedulerSubNode->Affinity.Reserved[0];
   KiInitializeContextThread(a1, (__int64)v8);
-  KiStartPrcbThread(a1, (__int64)a2);
+  KiStartPrcbThread(a1, a2);
   *(_BYTE *)(a1 + 388) = 2;
   *(_BYTE *)(a1 + 113) = 1;
-  KeInterlockedSetProcessorAffinityEx(qword_140FD0F80, a2->Number);
+  KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)qword_140FD0F80, a2->Number);
   return KiInitializePriorityState(&a2->PriorityState->AllFields, a2, a1);
 }

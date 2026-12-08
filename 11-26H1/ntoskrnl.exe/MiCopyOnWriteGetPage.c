@@ -54,18 +54,18 @@ __int64 __fastcall MiCopyOnWriteGetPage(__int64 a1, __int64 *a2)
                                                                 1u);
   if ( (*(_DWORD *)(*(_QWORD *)(a1 + 72) + 184LL) & 0xF) != 0 )
   {
-    return MiGetPage(*(_QWORD *)(a1 + 96), v14, 1LL);
+    return MiGetPage(*(_QWORD *)(a1 + 96), v14, 1u);
   }
   v15 = KeGetCurrentThread();
   if ( (v15[1].SavedApcStateFill[15] == 0xFF || (BYTE2(v15[1].Queue) & 1) != 0)
     && BYTE6(v15->ApcState.Process[3].PerProcessorCycleTimes) == 0xFF )
   {
-    return MiGetPage(*(_QWORD *)(a1 + 96), v14, 1LL);
+    return MiGetPage(*(_QWORD *)(a1 + 96), v14, 1u);
   }
   result = MiGetSlabPage(*(_QWORD *)(a1 + 96), 8, v14, 16, a2, 0);
   if ( result == -1 && !*a2 )
   {
-    return MiGetPage(*(_QWORD *)(a1 + 96), v14, 1LL);
+    return MiGetPage(*(_QWORD *)(a1 + 96), v14, 1u);
   }
   return result;
 }

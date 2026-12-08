@@ -19,7 +19,7 @@ void __fastcall CTransferConfirmation::~CTransferConfirmation(CTransferConfirmat
 
   *(_QWORD *)this = &CTransferConfirmation::`vftable'{for `CAConfirmCommonDlg'};
   *((_QWORD *)this + 1) = &CTransferConfirmation::`vftable'{for `CConfirmationDlgBase'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 56);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 56);
   CTransferConfirmation::_FreeDialogSettings(this);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)this + 59);
   `eh vector destructor iterator'(
@@ -28,9 +28,9 @@ void __fastcall CTransferConfirmation::~CTransferConfirmation(CTransferConfirmat
     2LL,
     (void (__fastcall *)(char *))ConfirmationUIUtils::CConfirmItemInfo::~CConfirmItemInfo);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)this + 38);
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 280);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 280));
   LocalFree(*((HLOCAL *)this + 34));
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 248);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 248));
   CConfirmationDlgBase::~CConfirmationDlgBase((CTransferConfirmation *)((char *)this + 8), v2);
   *(_QWORD *)this = &CAConfirmCommonDlg::`vftable';
 }

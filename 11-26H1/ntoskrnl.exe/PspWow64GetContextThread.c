@@ -25,7 +25,7 @@
  *     RtlWow64GetCpuAreaEnabledFeatures
  */
 
-__int64 __fastcall PspWow64GetContextThread(__int64 a1, __int64 a2, int a3, char a4)
+__int64 __fastcall PspWow64GetContextThread(PETHREAD a1, __int64 a2, int a3, char a4)
 {
   ULONG64 CpuAreaEnabledFeatures; // r12
   int ExtendedContextLength2; // ebx
@@ -67,7 +67,7 @@ __int64 __fastcall PspWow64GetContextThread(__int64 a1, __int64 a2, int a3, char
   ULONG_PTR BugCheckParameter1; // [rsp+80h] [rbp+30h]
   __int64 v46; // [rsp+88h] [rbp+38h]
   struct _CONTEXT_EX *v47; // [rsp+90h] [rbp+40h]
-  __int64 v48; // [rsp+98h] [rbp+48h]
+  PETHREAD v48; // [rsp+98h] [rbp+48h]
   PCONTEXT_EX v49; // [rsp+A0h] [rbp+50h] BYREF
   struct _CONTEXT_EX v50; // [rsp+A8h] [rbp+58h] BYREF
 
@@ -80,7 +80,7 @@ __int64 __fastcall PspWow64GetContextThread(__int64 a1, __int64 a2, int a3, char
     ExtendedContextLength2 = -1073741820;
     goto LABEL_28;
   }
-  BugCheckParameter1 = *(_QWORD *)(a1 + 544);
+  BugCheckParameter1 = (ULONG_PTR)a1->Process;
   if ( PsWow64GetProcessMachine(BugCheckParameter1) != 332 )
   {
     ExtendedContextLength2 = -1073741811;
@@ -159,11 +159,11 @@ __int64 __fastcall PspWow64GetContextThread(__int64 a1, __int64 a2, int a3, char
                                CpuAreaEnabledFeatures);
     if ( ExtendedContextLength2 >= 0 )
     {
-      if ( (struct _KTHREAD *)a1 != KeGetCurrentThread() )
+      if ( a1 != KeGetCurrentThread() )
       {
         CurrentThread = KeGetCurrentThread();
         --CurrentThread->KernelApcDisable;
-        if ( (int)PspSuspendThread(a1, 0, 0LL, 0LL) < 0 )
+        if ( (int)PspSuspendThread((__int64)a1, 0, 0LL, 0LL) < 0 )
         {
           KeLeaveCriticalRegion();
         }
@@ -202,7 +202,7 @@ __int64 __fastcall PspWow64GetContextThread(__int64 a1, __int64 a2, int a3, char
           RtlInitializeExtendedContext2((PCONTEXT)&v37, ContextFlags, &v49, v22);
           ExtendedContextLength2 = PspWow64ReadOrWriteThreadCpuArea(
                                      (_KPROCESS *)BugCheckParameter1,
-                                     a1,
+                                     (__int64)a1,
                                      1,
                                      &v37,
                                      v16,
@@ -256,7 +256,7 @@ LABEL_25:
                 if ( !BYTE1(v37)
                   || (v29 = PspWow64ReadOrWriteThreadCpuArea(
                               (_KPROCESS *)BugCheckParameter1,
-                              a1,
+                              (__int64)a1,
                               0,
                               (int *)&v21->All,
                               ContextLength,
@@ -295,7 +295,7 @@ LABEL_25:
 LABEL_28:
   if ( BYTE2(v37) )
   {
-    PsMultiResumeThread(a1, 0LL, 1u);
+    PsMultiResumeThread((__int64)a1, 0LL, 1u);
     KeLeaveCriticalRegion();
   }
   return (unsigned int)ExtendedContextLength2;

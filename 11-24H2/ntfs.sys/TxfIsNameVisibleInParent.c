@@ -23,7 +23,7 @@ char __fastcall TxfIsNameVisibleInParent(_LIST_ENTRY *a1, __int64 a2, int *a3, c
   __int16 *i; // rax
   int v15; // [rsp+20h] [rbp-88h]
   __int64 v16; // [rsp+48h] [rbp-60h] BYREF
-  __int64 v17; // [rsp+50h] [rbp-58h]
+  char *v17; // [rsp+50h] [rbp-58h]
   int v18; // [rsp+58h] [rbp-50h] BYREF
   __int16 *v19; // [rsp+60h] [rbp-48h] BYREF
   PVOID v20; // [rsp+68h] [rbp-40h] BYREF
@@ -62,7 +62,7 @@ char __fastcall TxfIsNameVisibleInParent(_LIST_ENTRY *a1, __int64 a2, int *a3, c
         ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)(v12 + 64) + 136LL), 1u);
         LOWORD(v16) = 4;
         WORD1(v16) = *((unsigned __int8 *)a3 + 64);
-        v17 = (__int64)a3 + 66;
+        v17 = (char *)a3 + 66;
         for ( i = TxfLookupIsoName(*((_QWORD *)Scb + 66), &v16, 0, &v20, &v19);
               i;
               i = TxfLookupNextIsoName(*((_QWORD *)Scb + 66), &v16, 0, &v20, &v19) )

@@ -44,7 +44,7 @@ __int64 __fastcall CDropFeedback::_FindItem(CDropFeedback *this, int a2, struct 
         v7 = 0;
         if ( a3 )
         {
-          Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v13);
+          Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&v13);
           *a3 = v13;
         }
       }

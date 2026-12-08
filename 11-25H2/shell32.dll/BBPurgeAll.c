@@ -99,7 +99,7 @@ __int64 __fastcall BBPurgeAll(struct IShellItem *a1, char a2, __int64 a3)
         {
           v8 = 1;
         }
-        SafeRelease<IViewSettings>((__int64 *)v23);
+        SafeRelease<IViewSettings>((IUnknown *)v23);
       }
       if ( v8 )
       {

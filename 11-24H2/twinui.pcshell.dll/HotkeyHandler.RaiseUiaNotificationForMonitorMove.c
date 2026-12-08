@@ -92,7 +92,7 @@ void __fastcall HotkeyHandler::RaiseUiaNotificationForMonitorMove(__int64 a1, __
           memset(v23, 0, sizeof(v23));
           if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                       (__int64)v23,
-                      &_ImageBase,
+                      (HMODULE)&_ImageBase,
                       a3,
                       v18,
                       v24[0]) >= 0 )

@@ -109,9 +109,9 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
   CpuVendor = a4->CpuVendor;
   if ( CpuVendor == 2 || ((CpuVendor - 1) & 0xFD) == 0 )
   {
-    KiSetHardwareSpeculationControlFeatures((__int64)a4, a4->FeatureBits);
+    KiSetHardwareSpeculationControlFeatures(a4, a4->FeatureBits);
   }
-  KiCheckMicrocode((__int64)a4);
+  KiCheckMicrocode(a4);
   memset(v63, 0, sizeof(v63));
   _fxsave(v63);
   if ( a5 )
@@ -189,8 +189,8 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
         __writecr3(v36);
       }
     }
-    KiConfigureInitialNodes((__int64)a4);
-    KiConfigureProcessorBlock((__int64)a4);
+    KiConfigureInitialNodes(a4);
+    KiConfigureProcessorBlock(a4);
     KiInitializeTopologyStructures((__int64)a4);
     v9 = 65471;
     v30 = 65471;
@@ -266,14 +266,14 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
     }
     if ( a4->CpuVendor == 2 && a4->CpuType == 6 && a4->CpuModel == 23 && a4->CpuStepping == 10 )
     {
-      KeGetTopologyIdForProcessor((__int64)a4, 4);
+      KeGetTopologyIdForProcessor(a4, 4);
       v43 = 0LL;
       if ( (_DWORD)KeNumberProcessors_0 )
       {
         v44 = 0x140000000uLL;
         while ( 1 )
         {
-          TopologyIdForProcessor = KeGetTopologyIdForProcessor(*(_QWORD *)(v44 + 8 * v43 + 13764992), 4);
+          TopologyIdForProcessor = KeGetTopologyIdForProcessor(*(struct _KPRCB **)(v44 + 8 * v43 + 13764992), 4);
           if ( v47 == TopologyIdForProcessor )
           {
             break;
@@ -442,7 +442,7 @@ LABEL_127:
   }
   if ( a5 )
   {
-    KiStartPrcbThreads((__int64)a4);
+    KiStartPrcbThreads(a4);
     if ( !HalpInitSystemPhase1(0LL) )
     {
       KeBugCheck(0x5Cu);
@@ -452,7 +452,7 @@ LABEL_127:
   {
     InitBootProcessor(v24);
   }
-  KiCompleteKernelInit((__int64)a4, v52, a5);
+  KiCompleteKernelInit(a4, v52, a5);
   *(_QWORD *)(v24 + 136) = 0LL;
   LODWORD(v51) = 0;
   while ( 1 )

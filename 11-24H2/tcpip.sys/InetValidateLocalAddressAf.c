@@ -14,7 +14,7 @@
 PVOID *__fastcall InetValidateLocalAddressAf(__int64 a1, __int64 a2)
 {
   __int64 v2; // rax
-  __int64 (__fastcall *v4)(); // rax
+  char (__fastcall *v4)(_QWORD *); // rax
   __int64 v5; // rcx
   char v6; // al
   PVOID *v8; // r8
@@ -32,7 +32,7 @@ PVOID *__fastcall InetValidateLocalAddressAf(__int64 a1, __int64 a2)
   v13 = 0LL;
   v14 = (PVOID *)a2;
   v15 = 0LL;
-  v4 = *(__int64 (__fastcall **)())(v2 + 160);
+  v4 = *(char (__fastcall **)(_QWORD *))(v2 + 160);
   if ( v4 == IpNlpValidateLocalAddress )
   {
     if ( (*(_BYTE *)(a2 + 56) & 0x20) != 0 )
@@ -46,7 +46,7 @@ PVOID *__fastcall InetValidateLocalAddressAf(__int64 a1, __int64 a2)
       {
         v9 = *(_QWORD **)(a2 + 8);
         if ( *(_DWORD *)(v9[6] + 12LL) == 24
-          && IppIsEphemeralAddressCandidate(*(int **)(*v9 + 40LL), **(int ***)(a2 + 16)) )
+          && IppIsEphemeralAddressCandidate(*(int **)(*v9 + 40LL), **(IN_ADDR ***)(a2 + 16)) )
         {
           IppFindOrCreateLocalEphemeralAddress(v11, v10, &AddressInScope);
           v8 = AddressInScope;
@@ -80,7 +80,7 @@ PVOID *__fastcall InetValidateLocalAddressAf(__int64 a1, __int64 a2)
   }
   else
   {
-    v6 = ((__int64 (__fastcall *)(_QWORD **))v4)(&v12);
+    v6 = v4(&v12);
   }
   if ( v6 )
   {

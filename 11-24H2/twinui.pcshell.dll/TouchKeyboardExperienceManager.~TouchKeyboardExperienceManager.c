@@ -61,7 +61,7 @@ void __fastcall TouchKeyboardExperienceManager::~TouchKeyboardExperienceManager(
   __int64 v28; // rdx
   __int64 v29; // rcx
   Concurrency::details::_RefCounter *v30; // rcx
-  __int64 v31; // [rsp+60h] [rbp+8h] BYREF
+  struct IUnknown v31; // [rsp+60h] [rbp+8h] BYREF
   __int64 v32; // [rsp+68h] [rbp+10h] BYREF
   __int64 v33; // [rsp+70h] [rbp+18h] BYREF
 
@@ -103,11 +103,11 @@ void __fastcall TouchKeyboardExperienceManager::~TouchKeyboardExperienceManager(
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 102);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 99);
-  v31 = 0LL;
+  v31.lpVtbl = 0LL;
   v6 = *((_QWORD *)this + 273);
   *((_QWORD *)this + 273) = 0LL;
   v32 = v6;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 273, &v31);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 273, &v31);
   v7 = winrt::weak_ref<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSetting>::get(&v32, &v33);
   _revoke_impl___event_revoker_UIDesktopWindowXamlSource_Hosting_Xaml_UI_Windows_winrt___MP8type___abi_UIDesktopWindowXamlSource_Hosting_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__AEAAXUIDesktopWindowXamlSource_Hosting_Xaml_UI_Windows_3__Z(
     (__int64)this + 2184,
@@ -116,9 +116,9 @@ void __fastcall TouchKeyboardExperienceManager::~TouchKeyboardExperienceManager(
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v32);
   }
-  if ( v31 )
+  if ( v31.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v31);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v31);
   }
   TouchKeyboardExperienceManager::UnsubscribeTouchKeyboardWnfNotifications(this);
   v8 = (Concurrency::details::_RefCounter *)*((_QWORD *)this + 295);

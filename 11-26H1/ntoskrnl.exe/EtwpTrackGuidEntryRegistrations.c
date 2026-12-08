@@ -43,10 +43,10 @@ __int64 __fastcall EtwpTrackGuidEntryRegistrations(_DWORD *a1, _QWORD *a2, char 
   __int64 v26; // rcx
   _EJOB *ProcessServerSilo; // rax
   _EJOB *v28; // rbx
-  signed __int64 *v29; // rbx
-  signed __int64 v30; // rax
+  struct _LIST_ENTRY *v29; // rbx
+  signed __int64 Flink; // rax
   signed __int64 v31; // r8
-  signed __int64 v32; // rtt
+  struct _LIST_ENTRY *v32; // rtt
   _OWORD v33[3]; // [rsp+20h] [rbp-78h] BYREF
 
   CurrentThread = KeGetCurrentThread();
@@ -126,15 +126,17 @@ __int64 __fastcall EtwpTrackGuidEntryRegistrations(_DWORD *a1, _QWORD *a2, char 
         if ( a3 == 2 )
         {
           *(_QWORD *)(*(_QWORD *)(v21 + 32) + 672LL) = 0LL;
-          v29 = (signed __int64 *)(*(_QWORD *)(v21 + 32) + 664LL);
+          v29 = (struct _LIST_ENTRY *)(*(_QWORD *)(v21 + 32) + 664LL);
           _m_prefetchw(v29);
-          v30 = *v29;
-          v31 = *v29 - 16;
-          if ( (unsigned __int64)*v29 >> 4 <= 1 )
+          Flink = (signed __int64)v29->Flink;
+          v31 = (signed __int64)&v29->Flink[-1];
+          if ( (unsigned __int64)v29->Flink >> 4 <= 1 )
           {
             v31 = 0LL;
           }
-          if ( (v30 & 2) != 0 || (v32 = *v29, v32 != _InterlockedCompareExchange64(v29, v31, v30)) )
+          if ( (Flink & 2) != 0
+            || (v32 = v29->Flink,
+                v32 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v29, v31, Flink)) )
           {
             ExfReleasePushLock(v29);
           }
@@ -156,7 +158,7 @@ __int64 __fastcall EtwpTrackGuidEntryRegistrations(_DWORD *a1, _QWORD *a2, char 
   }
   if ( (v15 & 2) != 0 || (v17 = a2[83], v17 != _InterlockedCompareExchange64(a2 + 83, v16, v15)) )
   {
-    ExfReleasePushLock(a2 + 83);
+    ExfReleasePushLock((struct _LIST_ENTRY *)(a2 + 83));
   }
   KeAbPostRelease((ULONG_PTR)(a2 + 83));
   KeLeaveCriticalRegion();

@@ -13,7 +13,7 @@ HRESULT __fastcall COpenFileLocationMenu::Initialize(
         struct IDataObject *a3,
         HKEY a4)
 {
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
   if ( a3 )
   {
     *((_BYTE *)this + 24) = IsRemoteFileFromDataObject(a3);

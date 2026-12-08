@@ -14,7 +14,7 @@
 __int64 __fastcall ndisMDirectOidRequest(struct _NDIS_OPEN_BLOCK *a1, struct _NDIS_OID_REQUEST *a2)
 {
   unsigned int v4; // edi
-  struct _NDIS_MINIPORT_BLOCK *MiniportHandle; // rdx
+  _NDIS_MINIPORT_BLOCK *MiniportHandle; // rdx
   char v7[4]; // [rsp+38h] [rbp-10h]
 
   v4 = -1073741823;
@@ -31,7 +31,7 @@ __int64 __fastcall ndisMDirectOidRequest(struct _NDIS_OPEN_BLOCK *a1, struct _ND
   }
   if ( IsOidRequestDirectOid(a2->DATA.QUERY_INFORMATION.Oid) )
   {
-    if ( (unsigned __int8)ndisReferenceOpenByHandle((__int64)a1, 6u) )
+    if ( (unsigned __int8)ndisReferenceOpenByHandle(a1, 6u) )
     {
       if ( !a1->ProtocolHandle->DirectOidRequestCompleteHandler )
       {

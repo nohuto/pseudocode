@@ -67,7 +67,7 @@ __int64 __fastcall CBrushRenderingGraph::RenderSubgraphs(
   __int64 v26; // rcx
   __int64 v27; // rbx
   __int64 v28; // rcx
-  CDirtyRegionAnnotation *v29; // rbx
+  char *v29; // rbx
   __int64 v30; // r12
   __int64 v31; // r15
   __int64 v32; // rdi
@@ -205,7 +205,7 @@ __int64 __fastcall CBrushRenderingGraph::RenderSubgraphs(
     v91 = v82;
     v90 = HIDWORD(v80);
     v92 = HIDWORD(v82);
-    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v87, (float *)&v84[1], &v84[1].height, (float *)&v76);
+    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v87, &v84[1], &v84[1].height, (float *)&v76);
   }
   v96 = 0LL;
   v95 = 0LL;
@@ -288,7 +288,7 @@ LABEL_77:
       ((void (*)(void))`gsl::details::get_terminate_handler'::`2'::handler)();
       __debugbreak();
     }
-    v29 = (CDirtyRegionAnnotation *)v104;
+    v29 = v104;
     v30 = *(_QWORD *)(*((_QWORD *)this + 18) + 8 * v10);
     v103 = 0LL;
     v31 = 4LL;
@@ -299,13 +299,13 @@ LABEL_77:
       --v32;
       if ( EffectInput::EffectInput == CDirtyRegionAnnotation::CDirtyRegionAnnotation )
       {
-        CDirtyRegionAnnotation::CDirtyRegionAnnotation(v29);
+        CDirtyRegionAnnotation::CDirtyRegionAnnotation((CDirtyRegionAnnotation *)v29);
       }
       else
       {
-        EffectInput::EffectInput(v29);
+        EffectInput::EffectInput((EffectInput *)v29);
       }
-      v29 = (CDirtyRegionAnnotation *)((char *)v29 + 112);
+      v29 += 112;
     }
     while ( v32 );
     v103 = (unsigned int)v10;

@@ -254,7 +254,7 @@ LABEL_24:
   a1->MiniportThread = 0LL;
   KeReleaseSpinLock(&a1->Lock, v24);
   ndisNsiSyncMiniportOperStatusNotification(a1);
-  ndisNsiSyncMiniportMediaConnectStateNotification((__int64)a1);
+  ndisNsiSyncMiniportMediaConnectStateNotification(a1);
   ndisIfGetRcvAddressFromMiniport(a1);
   if ( ifDeviceWakeUpEnable != a2->ifDeviceWakeUpEnable )
   {

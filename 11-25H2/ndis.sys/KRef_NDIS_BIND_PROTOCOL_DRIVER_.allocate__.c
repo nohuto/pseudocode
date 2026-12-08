@@ -30,14 +30,14 @@ char __fastcall KRef<NDIS_BIND_PROTOCOL_DRIVER>::allocate<>(__int64 *a1)
   }
   if ( *a1 )
   {
-    KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(a1);
+    KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((KRef<NDIS_BIND_PROTOCOL_DRIVER> *)a1);
     *a1 = 0LL;
   }
   if ( !v3 )
   {
     return 0;
   }
-  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(a1);
+  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((KRef<NDIS_BIND_PROTOCOL_DRIVER> *)a1);
   *a1 = v3;
   return 1;
 }

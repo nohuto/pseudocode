@@ -26,7 +26,7 @@ __int64 PopThermalSxEntry()
   {
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopSystemThermalInfo);
     PopThermalStandbyEndTracking(4LL);
-    PopReleaseRwLock(&PopSystemThermalInfo);
+    PopReleaseRwLock((UNICODE_STRING *)&PopSystemThermalInfo);
     PopAcquireRwLockShared(&PopPolicyDeviceLock);
     for ( i = (PVOID *)PopThermal; i != &PopThermal; i = (PVOID *)*i )
     {
@@ -43,14 +43,14 @@ __int64 PopThermalSxEntry()
         PopTraceThermalZoneActiveActivity((__int64)i);
       }
       *((_BYTE *)i + 504) = 1;
-      PopReleaseRwLock((signed __int64 *)i + 54);
+      PopReleaseRwLock((UNICODE_STRING *)i + 27);
     }
-    PopReleaseRwLock(&PopPolicyDeviceLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
     PopCoolingSxTransition(1);
     PopPowerLimitSxTransition(1);
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopThermalStateTransitionContext);
     byte_140F0BE50 = 0;
-    return PopReleaseRwLock(&PopThermalStateTransitionContext);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopThermalStateTransitionContext);
   }
   return result;
 }

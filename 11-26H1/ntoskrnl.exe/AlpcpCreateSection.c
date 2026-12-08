@@ -31,7 +31,7 @@ __int64 __fastcall AlpcpCreateSection(char *SiloContext, char a2, char a3, void 
   PVOID v6; // r13
   char *Pool2; // rax
   char *v11; // rdi
-  _QWORD *v12; // rsi
+  PVOID *v12; // rsi
   _QWORD *v13; // rbx
   __int64 v14; // r8
   __int64 v15; // rdx
@@ -66,7 +66,7 @@ __int64 __fastcall AlpcpCreateSection(char *SiloContext, char a2, char a3, void 
     return 3221225626LL;
   }
   *((_WORD *)Pool2 + 8) = 1024;
-  v12 = Pool2 + 48;
+  v12 = (PVOID *)(Pool2 + 48);
   *(_DWORD *)(Pool2 + 18) = 0;
   *((_WORD *)Pool2 + 11) = 0;
   *((_QWORD *)Pool2 + 5) = 0LL;

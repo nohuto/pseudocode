@@ -21,10 +21,10 @@ __int64 __fastcall ___CallAndWaitForCompletion_UIStorageItem_Storage_Windows__W4
   int v8; // r8d
   int v10; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v12; // [rsp+38h] [rbp+10h] BYREF
 
-  v12 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
+  v12.Reserved.Reserved1 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
   v6 =  Windows::Storage::IStorageItem::`vcall'{72,{flat}}(a1, *a3, (__int64)&v12, v5);
   if ( v6 < 0 )
   {
@@ -35,6 +35,6 @@ __int64 __fastcall ___CallAndWaitForCompletion_UIStorageItem_Storage_Windows__W4
       (const char *)(unsigned int)v6,
       v10);
   }
-  wil::wait_for_completion<Windows::Foundation::IAsyncAction>(v12, v7, v8);
-  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
+  wil::wait_for_completion<Windows::Foundation::IAsyncAction>(v12.Reserved.Reserved1, v7, v8);
+  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
 }

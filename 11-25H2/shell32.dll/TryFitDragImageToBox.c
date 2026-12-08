@@ -239,6 +239,6 @@ LABEL_30:
     (__int64)"shell\\shell32\\dragdrop.cpp",
     (const char *)(unsigned int)v13);
 LABEL_41:
-  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&ppv);
+  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&ppv);
   return v14;
 }

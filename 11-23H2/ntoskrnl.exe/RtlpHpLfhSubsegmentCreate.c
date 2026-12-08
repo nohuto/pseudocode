@@ -35,23 +35,22 @@ __int64 __fastcall RtlpHpLfhSubsegmentCreate(__int64 a1, __int64 a2, unsigned in
   unsigned int v20; // ebx
   unsigned int v21; // ecx
   __int64 v22; // r14
-  __int64 v23; // rdx
   struct _KTHREAD *CurrentThread; // rcx
-  bool v25; // zf
+  bool v24; // zf
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v30; // edx
-  unsigned int v31; // [rsp+80h] [rbp+8h]
-  int v32; // [rsp+88h] [rbp+10h] BYREF
-  int v33; // [rsp+90h] [rbp+18h] BYREF
-  int v34; // [rsp+98h] [rbp+20h]
+  int v29; // edx
+  unsigned int v30; // [rsp+80h] [rbp+8h]
+  int v31; // [rsp+88h] [rbp+10h] BYREF
+  int v32; // [rsp+90h] [rbp+18h] BYREF
+  int v33; // [rsp+98h] [rbp+20h]
 
+  v31 = 0;
   v32 = 0;
-  v33 = 0;
   v6 = *(unsigned __int8 *)(a2 + 1);
   v7 = (unsigned __int16)RtlpBucketBlockSizes[v6];
-  v31 = v7;
+  v30 = v7;
   v8 = (RtlpHpLfhPerfFlags & 1) != 0 && RtlpHpLfhBucketSubsegmentStatsUpdate((volatile signed __int64 *)(a1 + 64), v6);
   v9 = RtlpHpLfhBucketComputeNewSubsegmentBlockCount(a2, v8);
   v10 = (8 * (((unsigned __int64)(unsigned int)(2 * v9) + 63) >> 6) + 63) & 0xFFFFFFF0;
@@ -86,22 +85,22 @@ __int64 __fastcall RtlpHpLfhSubsegmentCreate(__int64 a1, __int64 a2, unsigned in
           *(_QWORD *)a1,
           v14,
           a3,
-          &v33,
-          &v32);
+          &v32,
+          &v31);
   if ( v19 )
   {
-    if ( v8 && (RtlpHpLfhPerfFlags & 2) != 0 || (v33 & 1) != 0 )
+    if ( v8 && (RtlpHpLfhPerfFlags & 2) != 0 || (v32 & 1) != 0 )
     {
       v20 = v14;
     }
     else
     {
-      v20 = 2 * v31;
-      v34 = 0;
+      v20 = 2 * v30;
+      v33 = 0;
       if ( ((v20 - 1) & v20) != 0 )
       {
         _BitScanReverse(&v21, v20);
-        v34 = v21 + 1;
+        v33 = v21 + 1;
         v20 = 1 << (v21 + 1);
       }
       if ( v20 <= 0x1000 )
@@ -127,7 +126,7 @@ __int64 __fastcall RtlpHpLfhSubsegmentCreate(__int64 a1, __int64 a2, unsigned in
     }
     else
     {
-      RtlpHpLfhSubsegmentInitialize(v19, v14, v20, v31, a1);
+      RtlpHpLfhSubsegmentInitialize(v19, v14, v20, v30, a1);
       _InterlockedAdd64((volatile signed __int64 *)(a2 + 64), 1uLL);
       _InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 56), *(unsigned __int16 *)(v19 + 34));
       v22 = v19;
@@ -149,12 +148,12 @@ __int64 __fastcall RtlpHpLfhSubsegmentCreate(__int64 a1, __int64 a2, unsigned in
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v30 = ~(unsigned __int16)(-1LL << (v18 + 1));
-          v25 = (v30 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v30;
-          if ( v25 )
+          v29 = ~(unsigned __int16)(-1LL << (v18 + 1));
+          v24 = (v29 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v29;
+          if ( v24 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -168,11 +167,11 @@ __int64 __fastcall RtlpHpLfhSubsegmentCreate(__int64 a1, __int64 a2, unsigned in
       }
       KeAbPostRelease(a1 + 72);
       CurrentThread = KeGetCurrentThread();
-      v25 = CurrentThread->SpecialApcDisable++ == -1;
-      if ( v25
+      v24 = CurrentThread->SpecialApcDisable++ == -1;
+      if ( v24
         && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
-        KiCheckForKernelApcDelivery(CurrentThread, v23);
+        KiCheckForKernelApcDelivery();
       }
     }
   }

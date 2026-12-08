@@ -12,9 +12,9 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::ImeContextMe
         winrt::Windows::Internal::Shell::implementation::ImeContextMenuManager *this,
         struct IImeContextMenuExperienceManagerCallback *a2)
 {
-  _QWORD *v3; // rdi
+  struct IImeContextMenuExperienceManagerCallback **v3; // rdi
 
-  v3 = (_QWORD *)((char *)this + 96);
+  v3 = (struct IImeContextMenuExperienceManagerCallback **)((char *)this + 96);
   if ( *((struct IImeContextMenuExperienceManagerCallback **)this + 12) != a2 )
   {
     if ( *v3 )

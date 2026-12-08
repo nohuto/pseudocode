@@ -9,7 +9,7 @@
  */
 
 char __fastcall ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::PinningEvent<enum ProgrammableTaskbarTelemetry::PinningEventType,unsigned int &,unsigned short const *>(
-        _BYTE *a1,
+        struct IShellItem *a1,
         _BYTE *a2,
         __int64 *a3)
 {
@@ -34,7 +34,7 @@ char __fastcall ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvid
     {
       v14 = *a3;
       LOBYTE(v15) = *a2;
-      LOBYTE(v12) = *a1;
+      LOBYTE(v12) = a1->lpVtbl;
       v13 = 0x1000000LL;
       LOBYTE(v6) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
                      v8,

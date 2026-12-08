@@ -44,7 +44,7 @@ __int64 __fastcall xxxWindowHitTestWithTargeting(
   unsigned int v22; // r8d
   int v23; // eax
   _DWORD *v24; // r15
-  int Prop; // r12d
+  unsigned int Prop; // r12d
   __int64 UserSessionState; // rax
   _OWORD *v27; // rax
   struct tagRECT *v28; // r8
@@ -64,7 +64,7 @@ __int64 __fastcall xxxWindowHitTestWithTargeting(
   int v43; // [rsp+58h] [rbp-21h]
   int v44; // [rsp+5Ch] [rbp-1Dh] BYREF
   struct tagWND *v45; // [rsp+60h] [rbp-19h]
-  struct tagRECT v46; // [rsp+68h] [rbp-11h] BYREF
+  RECT v46; // [rsp+68h] [rbp-11h] BYREF
   ULONG_PTR BugCheckParameter3[4]; // [rsp+78h] [rbp-1h] BYREF
   int v48; // [rsp+D8h] [rbp+5Fh] BYREF
   struct tagPOINT v49; // [rsp+E0h] [rbp+67h] BYREF
@@ -201,15 +201,7 @@ LABEL_57:
       if ( v32 )
       {
         v46 = *v50;
-        v31 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD))xxxTargetingHitTest)(
-                v5,
-                a2,
-                v8,
-                a3,
-                &v39,
-                &v46,
-                Prop,
-                a5);
+        v31 = (__int64)xxxTargetingHitTest(v5, a2, v8, a3, &v39, &v46, Prop, a5);
       }
       if ( !v9 && v31 )
       {

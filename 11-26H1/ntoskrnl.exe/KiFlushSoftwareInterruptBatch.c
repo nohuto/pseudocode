@@ -54,16 +54,16 @@
  *     PoInitiateProcessorWake
  */
 
-__int64 __fastcall KiFlushSoftwareInterruptBatch(char *a1)
+__int64 __fastcall KiFlushSoftwareInterruptBatch(_KSOFTWARE_INTERRUPT_BATCH *a1)
 {
   __int64 result; // rax
-  char v3; // r8
+  unsigned __int8 Level; // r8
   unsigned int v4; // edx
   struct _KPRCB *CurrentPrcb; // rax
-  unsigned __int16 *v6; // r14
+  _KAFFINITY_EX *p_MultipleTargetAffinity; // r14
   unsigned int v7; // edi
   struct _KPRCB *v8; // rax
-  int v9; // edx
+  int Count; // edx
   unsigned __int16 i; // cx
   unsigned __int16 v11; // ax
   unsigned __int16 v12; // cx
@@ -82,28 +82,28 @@ __int64 __fastcall KiFlushSoftwareInterruptBatch(char *a1)
   __int64 v25; // [rsp+58h] [rbp-B0h] BYREF
   _QWORD v26[33]; // [rsp+60h] [rbp-A8h] BYREF
 
-  result = (unsigned __int8)a1[1];
+  result = a1->TargetType;
   if ( (_BYTE)result )
   {
     if ( (_BYTE)result == 1 )
     {
-      v3 = *a1;
+      Level = a1->Level;
       v4 = 31;
       CurrentPrcb = KeGetCurrentPrcb();
-      *(_DWORD *)&v24[8] = *((_DWORD *)a1 + 1);
+      *(_DWORD *)&v24[8] = a1->SingleTargetIndex;
       *(_QWORD *)v24 = 6LL;
       *(_QWORD *)&v24[12] = 0LL;
       ++CurrentPrcb->SynchCounters.IpiSendSoftwareInterruptCount;
-      if ( v3 != 1 )
+      if ( Level != 1 )
       {
         v4 = 47;
       }
       result = HalpInterruptSendIpi((__int64)v24, v4);
       goto LABEL_6;
     }
-    v6 = (unsigned __int16 *)(a1 + 8);
+    p_MultipleTargetAffinity = &a1->MultipleTargetAffinity;
     v7 = 31;
-    if ( *a1 != 1 )
+    if ( a1->Level != 1 )
     {
       v7 = 47;
     }
@@ -115,17 +115,17 @@ __int64 __fastcall KiFlushSoftwareInterruptBatch(char *a1)
     memset_0(v26, 0, 0x100uLL);
     v25 = 2097153LL;
     result = (__int64)memset_0(v26, 0, 0x100uLL);
-    if ( v6 )
+    if ( p_MultipleTargetAffinity )
     {
-      v9 = *v6;
+      Count = p_MultipleTargetAffinity->Count;
       for ( i = 0; ; ++i )
       {
-        if ( i >= (unsigned __int16)v9 )
+        if ( i >= (unsigned __int16)Count )
         {
           goto LABEL_6;
         }
         result = i;
-        if ( *(_QWORD *)&a1[8 * i + 16] )
+        if ( a1->MultipleTargetAffinity.Bitmap[i] )
         {
           break;
         }
@@ -134,14 +134,14 @@ __int64 __fastcall KiFlushSoftwareInterruptBatch(char *a1)
       v12 = 0;
       HIDWORD(v25) = 0;
       v13 = WORD1(v25);
-      if ( (unsigned __int16)v9 <= WORD1(v25) )
+      if ( (unsigned __int16)Count <= WORD1(v25) )
       {
-        v13 = v9;
+        v13 = Count;
       }
       LOWORD(v25) = v13;
       if ( v13 )
       {
-        memmove(v26, a1 + 16, 8LL * v13);
+        memmove(v26, &a1->MultipleTargetAffinity.8, 8LL * v13);
         v11 = WORD1(v25);
         v12 = v13;
       }
@@ -161,8 +161,8 @@ __int64 __fastcall KiFlushSoftwareInterruptBatch(char *a1)
       }
       if ( KiIrqlFlags )
       {
-        LOBYTE(v9) = 15;
-        KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v9);
+        LOBYTE(Count) = 15;
+        KiRaiseIrqlProcessIrqlFlags(CurrentIrql, Count);
       }
       Number = KeGetPcr()->Prcb.Number;
       v17 = 0;
@@ -218,13 +218,13 @@ LABEL_34:
       }
     }
 LABEL_6:
-    if ( a1[1] == 2 )
+    if ( a1->TargetType == 2 )
     {
-      *((_QWORD *)a1 + 1) = 2097153LL;
-      result = (__int64)memset_0(a1 + 16, 0, 0x100uLL);
+      *(_QWORD *)&a1->MultipleTargetAffinity.Count = 2097153LL;
+      result = (__int64)memset_0(&a1->MultipleTargetAffinity.8, 0, sizeof(a1->MultipleTargetAffinity.8));
     }
-    a1[1] = 0;
-    *((_DWORD *)a1 + 1) = 0xFFFF;
+    a1->TargetType = 0;
+    a1->SingleTargetIndex = 0xFFFF;
   }
   return result;
 }

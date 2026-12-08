@@ -303,7 +303,7 @@ LABEL_63:
 LABEL_13:
   if ( v16 != -1LL )
   {
-    RtlClearBitsEx((__int64)BitMapHeader, v16, NumberToFind);
+    RtlClearBitsEx(BitMapHeader, v16, NumberToFind);
   }
   return v16;
 }

@@ -13,7 +13,7 @@ char __fastcall ObAuditInheritedHandleProcedure(
         unsigned __int64 a3,
         __int64 *a4)
 {
-  __int64 v4; // rbx
+  volatile signed __int64 v4; // rbx
 
   v4 = *a2;
   ExUnlockHandleTableEntry(a1, a2);

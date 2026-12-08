@@ -171,7 +171,7 @@ LABEL_43:
       {
         if ( a3 )
         {
-          RtlWriteULong64ToUser((_QWORD *)a2 + 1, *(_QWORD *)(*((_QWORD *)v6 + 60) + 800LL));
+          RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)(a2 + 2), *(_QWORD *)(*((_QWORD *)v6 + 60) + 800LL));
         }
         else
         {

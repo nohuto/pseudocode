@@ -129,7 +129,7 @@ void __fastcall MiChangePageAttributeBatch(__int64 a1, int a2, __int64 a3)
               SchedulerAssist[5] &= v23;
               if ( v24 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }

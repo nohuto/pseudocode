@@ -40,7 +40,7 @@ __int64 **__fastcall std::vector<wil::com_ptr_t<IUnknown,wil::err_returncode_pol
     while ( v6 != v5 )
     {
       wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-        v7++,
+        (struct _GUID *)v7++,
         *v6++);
     }
     std::_Destroy_range<std::allocator<wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>>>(v7, v7);

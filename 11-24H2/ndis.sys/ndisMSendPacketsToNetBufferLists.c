@@ -11,13 +11,13 @@
 
 void __fastcall ndisMSendPacketsToNetBufferLists(_QWORD *a1, struct _NDIS_PACKET **a2, unsigned int a3)
 {
-  __int64 v3; // r9
+  struct _NDIS_PACKET *v3; // r9
   unsigned int v7; // r10d
   __int64 v8; // rax
   __int64 v9; // rbp
   bool v10; // al
   __int64 v11; // r8
-  __int64 v12; // rdi
+  struct _NET_BUFFER_LIST *v12; // rdi
   bool v13; // bl
   unsigned int v14; // esi
   __int64 v15; // rax
@@ -30,9 +30,9 @@ void __fastcall ndisMSendPacketsToNetBufferLists(_QWORD *a1, struct _NDIS_PACKET
   __int64 v22; // [rsp+54h] [rbp-24h]
   int v23; // [rsp+5Ch] [rbp-1Ch]
 
-  v3 = (__int64)*a2;
+  v3 = *a2;
   memset(v20, 0, sizeof(v20));
-  v7 = *(_DWORD *)(v3 - 4);
+  v7 = *(_DWORD *)&v3[-1].ProtocolReserved[4];
   v22 = 0LL;
   v23 = 0;
   if ( v7 >= ndisPacketStackSize )
@@ -41,7 +41,7 @@ void __fastcall ndisMSendPacketsToNetBufferLists(_QWORD *a1, struct _NDIS_PACKET
   }
   else
   {
-    v8 = v3 + 48 * (v7 - (unsigned __int64)ndisPacketStackSize);
+    v8 = (__int64)v3 + 48 * (v7 - (unsigned __int64)ndisPacketStackSize);
   }
   v9 = *(_QWORD *)v8;
   v18[0] = *(_QWORD *)v8;
@@ -51,7 +51,7 @@ void __fastcall ndisMSendPacketsToNetBufferLists(_QWORD *a1, struct _NDIS_PACKET
   do
   {
     v10 = ndisXlateSendPacketArrayToNetBufferLists((struct _NDIS_PKT_ARRAY_TO_NBLS *)v18);
-    v12 = *(_QWORD *)&v20[1];
+    v12 = *(struct _NET_BUFFER_LIST **)&v20[1];
     v13 = v10;
     if ( *(_QWORD *)&v20[1] )
     {
@@ -76,7 +76,7 @@ void __fastcall ndisMSendPacketsToNetBufferLists(_QWORD *a1, struct _NDIS_PACKET
           }
         }
       }
-      ((void (__fastcall *)(_QWORD *, __int64, _QWORD, _QWORD))a1[82])(a1, v12, 0LL, v14);
+      ((void (__fastcall *)(_QWORD *, struct _NET_BUFFER_LIST *, _QWORD, _QWORD))a1[82])(a1, v12, 0LL, v14);
     }
   }
   while ( v13 );

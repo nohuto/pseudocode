@@ -19,7 +19,7 @@ void __fastcall winrt::impl::promise_base_std::experimental::coroutine_traits_wi
         __int64 a1,
         __int64 **a2)
 {
-  __int64 *v4; // rax
+  winrt::impl::implements_delegate_base **v4; // rax
   const struct winrt::impl::slim_source_location *v5; // rax
   _BYTE pExceptionObject[24]; // [rsp+20h] [rbp-38h] BYREF
   _BYTE v7[32]; // [rsp+38h] [rbp-20h] BYREF
@@ -52,10 +52,8 @@ void __fastcall winrt::impl::promise_base_std::experimental::coroutine_traits_wi
   }
   else
   {
-    v4 = (__int64 *)winrt::impl::make_agile_delegate<winrt::Windows::Foundation::AsyncActionCompletedHandler>(
-                      &v9,
-                      (IUnknown **)a2);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 80), v4);
+    v4 = winrt::impl::make_agile_delegate<winrt::Windows::Foundation::AsyncActionCompletedHandler>(&v9, (IUnknown **)a2);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 80), (struct IUnknown *)v4);
     if ( v9 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);

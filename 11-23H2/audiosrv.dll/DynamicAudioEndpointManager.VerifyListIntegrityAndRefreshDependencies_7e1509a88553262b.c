@@ -30,9 +30,7 @@ char __fastcall DynamicAudioEndpointManager::VerifyListIntegrityAndRefreshDepend
   __int64 v16; // rbx
   _QWORD *v18; // [rsp+30h] [rbp-38h] BYREF
   __int64 v19; // [rsp+38h] [rbp-30h] BYREF
-  int v20; // [rsp+70h] [rbp+8h]
 
-  v20 = a1;
   if ( a4 > 8 || a3 > 1 )
   {
     return 0;
@@ -67,13 +65,7 @@ char __fastcall DynamicAudioEndpointManager::VerifyListIntegrityAndRefreshDepend
           if ( (unsigned int)v10 <= 7 )
           {
             ATL::CAtlList<IPolicyRule *,ATL::CElementTraits<IPolicyRule *>>::AddHead(a6, &v19, v15);
-            if ( !(unsigned __int8)DynamicAudioEndpointManager::VerifyListIntegrityAndRefreshDependencies(
-                                     v20,
-                                     a2,
-                                     a3,
-                                     v16,
-                                     a5,
-                                     (__int64)a6) )
+            if ( !DynamicAudioEndpointManager::VerifyListIntegrityAndRefreshDependencies(a1, a2, a3, v16, a5, a6) )
             {
               return 0;
             }

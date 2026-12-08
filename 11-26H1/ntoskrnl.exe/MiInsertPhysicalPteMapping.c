@@ -29,7 +29,7 @@ __int64 __fastcall MiInsertPhysicalPteMapping(__int64 a1)
   __int64 v10; // rbx
   __int64 result; // rax
   int v12; // eax
-  unsigned int v13; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)(a1 + 8);
   v3 = *(_QWORD *)(a1 + 16);
@@ -100,7 +100,7 @@ LABEL_11:
   *(_QWORD *)v2 = MiMakeValidPte(v2, v3, v7);
   MiIncreaseUsedPtes(v8, ((v2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, 1u, 2);
   ContainingPageTable = MiGetContainingPageTable(v2);
-  v13 = 0;
+  v13.Value = 0;
   v10 = 48 * ContainingPageTable;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
   {

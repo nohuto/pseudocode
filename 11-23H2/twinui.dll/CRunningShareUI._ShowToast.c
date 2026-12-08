@@ -67,7 +67,7 @@ LABEL_35:
     memset(v29, 0, sizeof(v29));
     SystemToastPrompt = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                           (__int64)v29,
-                          &_ImageBase,
+                          (HINSTANCE)&_ImageBase,
                           9546LL);
     if ( SystemToastPrompt >= 0 )
     {
@@ -161,7 +161,7 @@ LABEL_25:
           {
             v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                     (__int64)&hstringHeader,
-                    &_ImageBase,
+                    (HINSTANCE)&_ImageBase,
                     9548LL,
                     (_QWORD)v32);
           }
@@ -169,7 +169,7 @@ LABEL_25:
           {
             v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                     (__int64)&hstringHeader,
-                    &_ImageBase,
+                    (HINSTANCE)&_ImageBase,
                     9547LL,
                     v9[7].Ptr,
                     (_QWORD)v32);
@@ -181,21 +181,21 @@ LABEL_25:
       }
       v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
               (__int64)&hstringHeader,
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               9549LL);
     }
     else if ( LODWORD(v9->Ptr) == 3 )
     {
       v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
               (__int64)&hstringHeader,
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               9551LL);
     }
     else
     {
       v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
               (__int64)&hstringHeader,
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               9550LL,
               v9[7].Ptr);
     }

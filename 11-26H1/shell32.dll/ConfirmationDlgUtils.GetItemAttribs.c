@@ -19,12 +19,12 @@ __int64 __fastcall ConfirmationDlgUtils::GetItemAttribs(
   int v6; // ebx
   LPITEMIDLIST pidl; // [rsp+30h] [rbp-20h] BYREF
   __int64 v9; // [rsp+38h] [rbp-18h] BYREF
-  __int64 v10; // [rsp+40h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+40h] [rbp-10h] BYREF
 
   a2->lpVtbl = 0LL;
   v9 = 0LL;
   pidl = 0LL;
-  v10 = 0LL;
+  v10.Ptr = 0LL;
   ParentAndChildIDListFromItem = GetParentAndChildIDListFromItem(
                                    (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this,
                                    (__int64)&GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1,
@@ -33,7 +33,7 @@ __int64 __fastcall ConfirmationDlgUtils::GetItemAttribs(
   if ( ParentAndChildIDListFromItem >= 0 )
   {
     ParentAndChildIDListFromItem = CreateInfoTipFromItem2(
-                                     v10,
+                                     v10.Ptr,
                                      (__int64)pidl,
                                      (__int64)&PKEY_PropList_FileOperationPrompt,
                                      0LL,
@@ -41,7 +41,7 @@ __int64 __fastcall ConfirmationDlgUtils::GetItemAttribs(
                                      (__int64)&v9);
     ILFree(pidl);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v10);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v10);
   if ( ParentAndChildIDListFromItem >= 0
     || (v6 = (*(__int64 (__fastcall **)(ConfirmationDlgUtils *, _QWORD, const GUID *, GUID *, __int64 *))(*(_QWORD *)this + 24LL))(
                this,

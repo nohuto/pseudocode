@@ -19,14 +19,14 @@
  *     KxWaitForLockOwnerShip
  */
 
-__int64 __fastcall IopCheckVpbMounted(__int64 a1, ULONG_PTR a2, _WORD *a3, int *a4)
+__int64 __fastcall IopCheckVpbMounted(__int64 a1, struct _DEVICE_OBJECT *a2, UNICODE_STRING *a3, int *a4)
 {
   KIRQL CurrentIrql; // si
   char *v9; // rcx
   volatile __int64 *v10; // rdx
   _QWORD *v11; // rax
-  ULONG_PTR v12; // rdi
-  __int16 v13; // ax
+  PVPB Vpb; // rdi
+  USHORT Flags; // ax
   int v14; // eax
   volatile signed __int64 **v15; // rbx
   __int64 v16; // rax
@@ -35,7 +35,7 @@ __int64 __fastcall IopCheckVpbMounted(__int64 a1, ULONG_PTR a2, _WORD *a3, int *
   char *v19; // rcx
   volatile __int64 *v20; // rdx
   _QWORD *v21; // rax
-  int v22; // eax
+  LONG v22; // eax
   volatile signed __int64 **v23; // rbx
   __int64 result; // rax
   __int64 v25; // rax
@@ -43,9 +43,9 @@ __int64 __fastcall IopCheckVpbMounted(__int64 a1, ULONG_PTR a2, _WORD *a3, int *
   char v27; // r9
   UCHAR v28; // dl
   int v29; // eax
-  __int64 v30; // rcx
-  __int64 v31; // rcx
-  __int64 v32; // rcx
+  __int64 DeviceObject; // rcx
+  __int64 DriverObject; // rcx
+  struct _DRIVER_OBJECT *v32; // rcx
   __int64 retaddr; // [rsp+58h] [rbp+0h]
   __int64 v34; // [rsp+68h] [rbp+10h] BYREF
 
@@ -71,35 +71,35 @@ __int64 __fastcall IopCheckVpbMounted(__int64 a1, ULONG_PTR a2, _WORD *a3, int *
   }
   while ( 1 )
   {
-    v12 = *(_QWORD *)(a2 + 56);
-    v13 = *(_WORD *)(v12 + 4);
-    if ( (v13 & 1) != 0 )
+    Vpb = a2->Vpb;
+    Flags = Vpb->Flags;
+    if ( (Flags & 1) != 0 )
     {
-      if ( (v13 & 2) != 0 )
+      if ( (Flags & 2) != 0 )
       {
         *a4 = -1073741790;
-        v12 = 0LL;
+        Vpb = 0LL;
       }
       else
       {
-        v14 = *(_DWORD *)(v12 + 28) + 1;
-        *(_DWORD *)(v12 + 28) = v14;
+        v14 = Vpb->ReferenceCount + 1;
+        Vpb->ReferenceCount = v14;
         if ( v14 <= 0 )
         {
-          v30 = *(_QWORD *)(v12 + 8);
-          if ( v30 )
+          DeviceObject = (__int64)Vpb->DeviceObject;
+          if ( DeviceObject )
           {
-            IoAddTriageDumpDataBlock(v30, (PVOID)0x150);
-            v31 = *(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL);
-            if ( v31 )
+            IoAddTriageDumpDataBlock(DeviceObject, (PVOID)0x150);
+            DriverObject = (__int64)Vpb->DeviceObject->DriverObject;
+            if ( DriverObject )
             {
-              IoAddTriageDumpDataBlock(v31, (PVOID)0x150);
+              IoAddTriageDumpDataBlock(DriverObject, (PVOID)0x150);
               IoAddTriageDumpDataBlock(
-                *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL) + 64LL),
-                (PVOID)*(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL) + 56LL));
+                (__int64)Vpb->DeviceObject->DriverObject->DriverName.Buffer,
+                (PVOID)Vpb->DeviceObject->DriverObject->DriverName.Length);
             }
           }
-          KeBugCheckEx(0x18u, 0LL, v12, 7uLL, *(unsigned int *)(v12 + 28));
+          KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)Vpb, 7uLL, Vpb->ReferenceCount);
         }
       }
       v15 = (volatile signed __int64 **)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 144);
@@ -132,9 +132,9 @@ LABEL_17:
         KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
-      if ( v12 )
+      if ( Vpb )
       {
-        return v12;
+        return (__int64)Vpb;
       }
       v18 = KeGetCurrentIrql();
       __writecr8(2uLL);
@@ -156,24 +156,24 @@ LABEL_17:
       {
         KiAcquireQueuedSpinLockInstrumented((__int64)v19, v20);
       }
-      v22 = *(_DWORD *)(a2 + 4) - 1;
-      *(_DWORD *)(a2 + 4) = v22;
+      v22 = a2->ReferenceCount - 1;
+      a2->ReferenceCount = v22;
       if ( v22 < 0 )
       {
-        v32 = *(_QWORD *)(a2 + 8);
+        v32 = a2->DriverObject;
         if ( v32 )
         {
-          IoAddTriageDumpDataBlock(v32, (PVOID)0x150);
+          IoAddTriageDumpDataBlock((__int64)v32, (PVOID)0x150);
           IoAddTriageDumpDataBlock(
-            *(_QWORD *)(*(_QWORD *)(a2 + 8) + 64LL),
-            (PVOID)*(unsigned __int16 *)(*(_QWORD *)(a2 + 8) + 56LL));
+            (__int64)a2->DriverObject->DriverName.Buffer,
+            (PVOID)a2->DriverObject->DriverName.Length);
         }
-        KeBugCheckEx(0x18u, 0LL, a2, 6uLL, *(int *)(a2 + 4));
+        KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)a2, 6uLL, a2->ReferenceCount);
       }
-      if ( !v22 && (*(_DWORD *)(*(_QWORD *)(a2 + 312) + 32LL) & 7) != 0 )
+      if ( !v22 && (a2->DeviceObjectExtension->ExtensionFlags & 7) != 0 )
       {
-        IopCompleteUnloadOrDelete(a2, 0, v18);
-        return v12;
+        IopCompleteUnloadOrDelete((ULONG_PTR)a2, 0, v18);
+        return (__int64)Vpb;
       }
       v23 = (volatile signed __int64 **)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
@@ -185,7 +185,7 @@ LABEL_30:
           KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v18);
         }
         __writecr8(v18);
-        return v12;
+        return (__int64)Vpb;
       }
       _m_prefetchw(v23);
       v25 = (__int64)*v23;
@@ -208,7 +208,7 @@ LABEL_30:
     KeReleaseQueuedSpinLock(9uLL, CurrentIrql);
     v27 = (*(_DWORD *)(a1 + 64) & 0x10) != 0;
     v34 = 0LL;
-    v28 = !*a3 && !*(_QWORD *)(a1 + 40);
+    v28 = !a3->Length && !*(_QWORD *)(a1 + 40);
     v29 = IopMountVolume((char *)a2, v28, 0, v27, (ULONG_PTR *)&v34);
     *a4 = v29;
     if ( v29 < 0 || v29 == 257 || v29 == 192 )
@@ -222,7 +222,7 @@ LABEL_30:
     }
     CurrentIrql = KeAcquireQueuedSpinLock(9uLL);
   }
-  IopDecrementDeviceObjectRef(a2, 0, 0);
+  IopDecrementDeviceObjectRef((ULONG_PTR)a2, 0, 0);
   result = 0LL;
   if ( *a4 >= 0 )
   {

@@ -26,10 +26,9 @@ void __fastcall IopLiveDumpProcessCorralStateChange(__int64 a1, __int64 a2, __in
   int v12; // eax
   int v13; // eax
   struct _KPRCB *CurrentPrcb; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v16; // eax
-  __int64 v17; // rdx
-  unsigned __int32 v18; // ett
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v16; // eax
+  signed __int32 v17; // ett
 
   v4 = 0;
   while ( *(_DWORD *)(a1 + 12) == *(_DWORD *)(a2 + 4) )
@@ -84,7 +83,7 @@ void __fastcall IopLiveDumpProcessCorralStateChange(__int64 a1, __int64 a2, __in
           else if ( *(_BYTE *)(a2 + 8) )
           {
             CurrentPrcb = KeGetCurrentPrcb();
-            SchedulerAssist = (unsigned __int32 *)CurrentPrcb->SchedulerAssist;
+            SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
             if ( SchedulerAssist )
             {
               _m_prefetchw(SchedulerAssist);
@@ -92,14 +91,12 @@ void __fastcall IopLiveDumpProcessCorralStateChange(__int64 a1, __int64 a2, __in
               do
               {
                 v17 = v16;
-                LODWORD(v17) = v16 & 0xFFDFFFFF;
-                v18 = v16;
-                v16 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v16 & 0xFFDFFFFF, v16);
+                v16 = _InterlockedCompareExchange(SchedulerAssist, v16 & 0xFFDFFFFF, v16);
               }
-              while ( v18 != v16 );
+              while ( v17 != v16 );
               if ( (v16 & 0x200000) != 0 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb, v17, SchedulerAssist);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
             _enable();

@@ -43,7 +43,7 @@ void __fastcall PermissionsToggleController::OnListenedEvent(
           else if ( v7 < 0 )
           {
             DirectUI::Element::SetEnabled(*((_QWORD *)this + 3), 0LL);
-            LoadStringW(&_ImageBase, 0x1599u, Buffer, 128);
+            LoadStringW((HINSTANCE)&_ImageBase, 0x1599u, Buffer, 128);
             PermissionsToggleController::_ShowErrorText(this, Buffer);
           }
         }

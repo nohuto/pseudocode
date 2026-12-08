@@ -40,7 +40,7 @@ __int64 __fastcall OrderList_SaveToStream(struct IStream *pstream, HDPA hdpa, st
       ((void (__fastcall *)(struct IShellFolder *))a3->lpVtbl->AddRef)(a3);
     }
     LODWORD(lParam[0]) = 0;
-    DPA_Sort(v6, OrderItem_Compare, (LPARAM)lParam);
+    DPA_Sort(v6, (PFNDACOMPARE)OrderItem_Compare, (LPARAM)lParam);
     pv[1] = 2;
     pv[0] = 8;
     v5 = IStream_Write(pstream, pv, 8u);
@@ -54,9 +54,9 @@ __int64 __fastcall OrderList_SaveToStream(struct IStream *pstream, HDPA hdpa, st
           pvInstData);
       }
       v5 = DPA_SaveStream(v6, v7, pstream, pvInstData[0]);
-      SafeRelease<IUpdatableItemSet>((__int64 *)pvInstData);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)pvInstData);
     }
-    SafeRelease<IUpdatableItemSet>(&lParam[1]);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&lParam[1]);
     DPA_Destroy(v6);
   }
   return (unsigned int)v5;

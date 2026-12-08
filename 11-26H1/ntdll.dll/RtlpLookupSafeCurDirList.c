@@ -21,7 +21,7 @@ __int64 RtlpLookupSafeCurDirList()
   __int64 result; // rax
   _QWORD *Heap_0; // rax
   _QWORD *v2; // rbx
-  signed __int64 v3; // rdi
+  __int64 v3; // rdi
   _QWORD *v4; // r8
   __int64 v5; // rax
   HANDLE v6; // rcx
@@ -104,7 +104,7 @@ __int64 RtlpLookupSafeCurDirList()
         && ResultLength == 16
         && HIDWORD(KeyValueInformation) == 1
         || RtlQueryEnvironmentVariable_U(0LL, &stru_180174D30, &Value) >= 0
-        && (int)RtlpEnsureTailingSlashAndAddToList((__int64)v2, (__int64)&Value) >= 0 )
+        && (int)RtlpEnsureTailingSlashAndAddToList((__int64)v2, &Value) >= 0 )
       {
         v9 = KeyHandle;
         if ( KeyHandle != (HANDLE)-1LL )
@@ -141,7 +141,7 @@ __int64 RtlpLookupSafeCurDirList()
                       }
                       p_Value = &Destination;
                     }
-                    RtlpEnsureTailingSlashAndAddToList((__int64)v2, (__int64)p_Value);
+                    RtlpEnsureTailingSlashAndAddToList((__int64)v2, p_Value);
                   }
                 }
               }

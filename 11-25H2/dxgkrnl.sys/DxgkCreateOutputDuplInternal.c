@@ -105,7 +105,7 @@ __int64 __fastcall DxgkCreateOutputDuplInternal(
   struct DXGPROCESS *Current; // [rsp+B0h] [rbp-50h]
   unsigned __int64 v69; // [rsp+B8h] [rbp-48h] BYREF
   unsigned __int64 v70; // [rsp+C0h] [rbp-40h] BYREF
-  _BYTE v71[24]; // [rsp+C8h] [rbp-38h] BYREF
+  char v71[24]; // [rsp+C8h] [rbp-38h] BYREF
   char v72[8]; // [rsp+E0h] [rbp-20h] BYREF
   struct DXGPROCESS *v73; // [rsp+E8h] [rbp-18h]
   char v74; // [rsp+F0h] [rbp-10h]

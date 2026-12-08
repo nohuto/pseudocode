@@ -55,14 +55,14 @@ __int64 __fastcall CVisual::CalcRootBounds(CVisual *this, float *a2)
   struct D2D_RECT_F *v23; // rcx
   unsigned __int64 v24; // rdi
   __int64 v25; // rcx
-  __int64 (__fastcall *v26)(); // rax
+  bool (__fastcall *v26)(__int64, int); // rax
   signed __int32 Bounds; // eax
   __int64 v28; // rax
   _BYTE *v29; // rdx
   unsigned int i; // ecx
   CTransform3D **v31; // r14
   CTransform3D *v32; // r14
-  __int64 (__fastcall *v33)(); // rax
+  bool (__fastcall *v33)(__int64, int); // rax
   signed __int32 TightBounds; // eax
   CPolygonShape *(__fastcall *v35)(CPolygonShape *, char); // rax
   float v36; // xmm5_4
@@ -82,7 +82,7 @@ __int64 __fastcall CVisual::CalcRootBounds(CVisual *this, float *a2)
   struct CTreeEffect *(__fastcall *v50)(CLayerVisual *); // rax
   __int64 *TreeEffect; // rax
   signed __int32 v52; // eax
-  __int64 (__fastcall *v53)(); // rax
+  bool (__fastcall *v53)(__int64, int); // rax
   __m128 *Matrix; // rax
   __int64 v55; // r14
   FLOAT v56; // [rsp+30h] [rbp-D0h] BYREF
@@ -146,7 +146,7 @@ LABEL_13:
   v11 = (*(__int64 (__fastcall **)(CVisual *))(v10 + 224))(this);
   if ( EffectInternal )
   {
-    v26 = *(__int64 (__fastcall **)())(*(_QWORD *)EffectInternal + 64LL);
+    v26 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)EffectInternal + 64LL);
     if ( v26 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
     {
       if ( !CEffectGeneratedT<CEffect,CPropertyChangeResource>::IsOfType((__int64)EffectInternal, 59) )
@@ -154,7 +154,7 @@ LABEL_13:
         goto LABEL_16;
       }
     }
-    else if ( !((unsigned __int8 (__fastcall *)(struct CEffect *, __int64))v26)(EffectInternal, 59LL) )
+    else if ( !v26((__int64)EffectInternal, 59) )
     {
       goto LABEL_16;
     }
@@ -218,7 +218,7 @@ LABEL_16:
     v31 = (CTransform3D **)((char *)v15 + 8LL * i - (((_BYTE)v28 + 15) & 7) + v28 + 15);
   }
   v32 = *v31;
-  v33 = *(__int64 (__fastcall **)())(*(_QWORD *)v32 + 64LL);
+  v33 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v32 + 64LL);
   if ( v33 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
   {
     if ( CEffectGeneratedT<CEffect,CPropertyChangeResource>::IsOfType((__int64)v32, 171) )
@@ -228,13 +228,12 @@ LABEL_43:
       goto LABEL_17;
     }
   }
-  else if ( ((unsigned __int8 (__fastcall *)(CTransform3D *, __int64))v33)(v32, 171LL) )
+  else if ( v33((__int64)v32, 171) )
   {
     goto LABEL_43;
   }
-  v53 = *(__int64 (__fastcall **)())(*(_QWORD *)v32 + 64LL);
-  if ( v53 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType
-    || ((unsigned __int8 (__fastcall *)(CTransform3D *, __int64))v53)(v32, 56LL) )
+  v53 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v32 + 64LL);
+  if ( v53 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType || v53((__int64)v32, 56) )
   {
     v12 = (CTransform3D *)*((_QWORD *)v32 + 11);
   }
@@ -306,7 +305,7 @@ LABEL_50:
       }
       goto LABEL_28;
     }
-    if ( (char *)v22 == (char *)CRegionShape::GetTightBounds )
+    if ( v22 == CRegionShape::GetTightBounds )
     {
       v66 = 0LL;
       if ( FastRegion::CRegion::GetBoundingRect((LONG **)v58 + 2, &v66) )

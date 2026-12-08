@@ -55,7 +55,7 @@ __int64 __fastcall IopReleaseDeviceResources(__int64 a1, int a2)
   result = IopLegacyResourceAllocation(-1, PnpDriverObject, *(_QWORD *)(a1 + 32), 0LL, 0LL);
   if ( (int)result >= 0 )
   {
-    PnpRequestDeviceAction(0LL, 0LL, 0LL, 0LL);
+    PnpRequestDeviceAction(0LL, 0, 0, 0LL, 0LL, 0LL, 0LL);
     if ( a2 && (*v3 & 1) == 0 )
     {
       v9 = *(const wchar_t **)(a1 + 48);

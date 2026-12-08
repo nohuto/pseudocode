@@ -8,7 +8,7 @@
  *     StringCchPrintfW
  */
 
-__int64 __fastcall AdtpBuildHexInt64String(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4, int a5, _BYTE *a6)
+__int64 __fastcall AdtpBuildHexInt64String(_QWORD *a1, UNICODE_STRING *a2, __int64 a3, __int64 a4, int a5, _BYTE *a6)
 {
   wchar_t *Pool2; // rax
   wchar_t *v9; // rbx
@@ -30,10 +30,10 @@ __int64 __fastcall AdtpBuildHexInt64String(_QWORD *a1, __int64 a2, __int64 a3, _
       ++v11;
     }
     while ( v9[v11] );
-    *(_WORD *)(a2 + 2) = 38;
-    *(_WORD *)a2 = 2 * v11;
+    a2->MaximumLength = 38;
+    a2->Length = 2 * v11;
     result = 0LL;
-    *(_QWORD *)(a2 + 8) = v9;
+    a2->Buffer = v9;
   }
   else
   {

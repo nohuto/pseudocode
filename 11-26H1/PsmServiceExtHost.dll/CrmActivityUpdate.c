@@ -19,7 +19,7 @@ void __fastcall CrmActivityUpdate(__int64 a1, __int64 a2, unsigned int a3, __int
   __int64 v7; // rax
   __int64 (__fastcall *v9)(_QWORD, __int64); // rax
   unsigned int v10; // r14d
-  int v11; // r15d
+  _BOOL8 v11; // r15
   _BOOL8 v12; // r12
   unsigned int v13; // edi
   unsigned int v14; // r13d

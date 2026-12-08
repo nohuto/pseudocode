@@ -24,8 +24,8 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Gaming::Inpu
   __int64 (__fastcall *v5)(__int64, __int64 *, __int64 *); // rax
   __int64 *v7; // [rsp+20h] [rbp-39h] BYREF
   signed int v8; // [rsp+28h] [rbp-31h] BYREF
-  _QWORD *v9; // [rsp+30h] [rbp-29h] BYREF
-  _QWORD *v10; // [rsp+38h] [rbp-21h] BYREF
+  __int64 v9; // [rsp+30h] [rbp-29h] BYREF
+  __int64 v10; // [rsp+38h] [rbp-21h] BYREF
   signed int v11; // [rsp+44h] [rbp-15h] BYREF
   __int64 v12[3]; // [rsp+48h] [rbp-11h] BYREF
   unsigned int v13; // [rsp+60h] [rbp+7h] BYREF
@@ -33,7 +33,7 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Gaming::Inpu
   __int64 v15[4]; // [rsp+78h] [rbp+1Fh] BYREF
   __int64 *v16; // [rsp+98h] [rbp+3Fh] BYREF
 
-  v10 = a2;
+  v10 = (__int64)a2;
   v12[0] = (__int64)L"Windows.Gaming.Input.RawGameController";
   v12[1] = 38LL;
   winrt::param::hstring::hstring((__int64)v15, v12);
@@ -58,16 +58,16 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Gaming::Inpu
     winrt::impl::implements_delegate_winrt::Windows::Foundation::EventHandler_winrt::Windows::Internal::Shell::RemoteSystemStateChangedEventArgs___lambda_53ea64103a5ee5a01c6a5b7fcd6eb594___::QueryInterface(
       (__int64)v16,
       &winrt::impl::guid_v<winrt::impl::IAgileObject>,
-      (__int64 *)&v9);
+      &v9);
   }
   else
   {
-    v5((__int64)v16, &winrt::impl::guid_v<winrt::impl::IAgileObject>, (__int64 *)&v9);
+    v5((__int64)v16, &winrt::impl::guid_v<winrt::impl::IAgileObject>, &v9);
   }
   v10 = v9;
   if ( v9 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v10);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v10);
     v12[2] = (__int64)&qword_1809472B8;
     _InterlockedIncrement64(&qword_1809472B8);
     if ( !_InterlockedCompareExchange64(

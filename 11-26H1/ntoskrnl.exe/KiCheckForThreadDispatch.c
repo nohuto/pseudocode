@@ -39,7 +39,7 @@ void __fastcall KiCheckForThreadDispatch(__int64 a1, struct _KTHREAD *a2)
   struct _KPRCB *CurrentPrcb; // rsi
   __int64 v5; // rbp
   bool v6; // zf
-  __int64 NextThread; // rdi
+  _KTHREAD *NextThread; // rdi
   struct _KTHREAD *v8; // rdx
   struct LegacyAutoBoost::_KI_AB_TREE_LOCK_HANDLE *v9; // r8
   bool v10; // al
@@ -95,15 +95,15 @@ void __fastcall KiCheckForThreadDispatch(__int64 a1, struct _KTHREAD *a2)
     if ( v2 )
     {
       KiAbProcessPreContextSwitch(*(struct _KLOCK_ENTRY **)(a1 + 8), a2);
-      KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v16);
-      NextThread = (__int64)CurrentPrcb->NextThread;
+      KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 0, &v16);
+      NextThread = CurrentPrcb->NextThread;
       CurrentPrcb->NextThread = 0LL;
-      KiCaptureTotalCyclesCurrentThread((__int64)CurrentPrcb, v5);
-      KiUpdatePriorityMatrixForRunningTransition((__int64)CurrentPrcb, NextThread);
+      KiCaptureTotalCyclesCurrentThread(CurrentPrcb, v5);
+      KiUpdatePriorityMatrixForRunningTransition(CurrentPrcb, NextThread);
       *(_BYTE *)(v5 + 643) = 32;
       *(_BYTE *)(v5 + 390) = v3;
       KiQueueReadyThread(CurrentPrcb, &v16, (__int64 *)v5, 0);
-      LOBYTE(NextThread) = ((__int64 (__fastcall *)(__int64, __int64, _QWORD))KiSwapContext)(
+      LOBYTE(NextThread) = ((__int64 (__fastcall *)(__int64, _KTHREAD *, _QWORD))KiSwapContext)(
                              v5,
                              NextThread,
                              (unsigned __int8)v3);
@@ -118,16 +118,15 @@ void __fastcall KiCheckForThreadDispatch(__int64 a1, struct _KTHREAD *a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(a2) = 1;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
       }
       __writecr8(1uLL);
       *(_DWORD *)(v5 + 116) &= ~0x40u;
-      KiDeliverApc(0LL, 0LL, 0LL);
+      KiDeliverApc(0, 0LL, 0LL);
     }
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v3);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
     }
     __writecr8(v3);
   }

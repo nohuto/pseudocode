@@ -15,7 +15,7 @@ void __fastcall DirtyPageRoutine(
         _LIST_ENTRY *Context1,
         LARGE_INTEGER *Context2)
 {
-  __int64 QuadPart; // r13
+  LONGLONG QuadPart; // r13
   _DWORD *v12; // rax
   ULONG v13; // edi
   ULONG i; // esi
@@ -23,7 +23,7 @@ void __fastcall DirtyPageRoutine(
   unsigned __int16 *v16; // r8
   ULONG v17; // ebp
   __int64 v18; // rdx
-  int v19; // eax
+  ULONG v19; // eax
   LONGLONG v20; // r8
   void *v21; // rcx
   PSECTION_OBJECT_POINTERS Context2a; // [rsp+80h] [rbp+38h]

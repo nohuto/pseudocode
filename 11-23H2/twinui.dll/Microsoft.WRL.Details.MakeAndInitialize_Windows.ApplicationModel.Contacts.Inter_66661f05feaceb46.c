@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Applicati
   Windows::ApplicationModel::Contacts::Internal::CallActionControlItem *v13; // rax
   int CanCastTo; // esi
   Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemBase *v15; // rbx
-  _DWORD *v16; // rcx
+  GUID *v16; // rcx
   _DWORD *v17; // rcx
   Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemBase *v19; // [rsp+50h] [rbp-28h] BYREF
   Windows::ApplicationModel::Contacts::Internal::CallActionControlItem *v20; // [rsp+80h] [rbp+8h] BYREF

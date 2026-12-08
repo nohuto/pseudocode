@@ -29,7 +29,7 @@ __int64 __fastcall CSpatialAudioTechHRTF::IsTechnologySupported(
         struct WAVEFORMATEXTENSIBLE *a8)
 {
   int *v8; // r13
-  unsigned __int64 v9; // r12
+  struct WAVEFORMATEXTENSIBLE *v9; // r12
   const struct tWAVEFORMATEX *v11; // r14
   __int64 v14; // rax
   unsigned int v15; // r11d
@@ -60,12 +60,12 @@ __int64 __fastcall CSpatialAudioTechHRTF::IsTechnologySupported(
   int v40; // edx
   int v41; // eax
   struct _GUID *v42; // rax
-  _QWORD *v43; // rcx
+  __int64 v43; // rcx
   __int64 v44; // rax
   __int64 result; // rax
   __int128 v46; // xmm1
   __int64 v47; // xmm0_8
-  __int64 v48; // r11
+  struct _GUID *v48; // r11
   _QWORD *v49; // r9
   __int64 v50; // r8
   unsigned int v51; // [rsp+30h] [rbp-D0h]
@@ -81,7 +81,7 @@ __int64 __fastcall CSpatialAudioTechHRTF::IsTechnologySupported(
   _DWORD v61[6]; // [rsp+E8h] [rbp-18h] BYREF
 
   v8 = v60;
-  v9 = (unsigned __int64)a8;
+  v9 = a8;
   v60[0] = 48000;
   LOBYTE(v11) = 0;
   *a6 = 0;
@@ -223,7 +223,7 @@ LABEL_29:
           if ( IsFormatSupportedOnHostConnector )
           {
 LABEL_64:
-            v9 = (unsigned __int64)a8;
+            v9 = a8;
             LOBYTE(v11) = IsFormatSupportedOnHostConnector;
             if ( IsFormatSupportedOnHostConnector )
             {
@@ -231,8 +231,8 @@ LABEL_64:
             }
             break;
           }
-          v31 = 2 * v9;
-          if ( word_180187E08[2 * v9] == v54.Format.wBitsPerSample
+          v31 = 2LL * (_QWORD)v9;
+          if ( word_180187E08[2 * (_QWORD)v9] == v54.Format.wBitsPerSample
             && (!(_BYTE)v8 || word_180187E08[v31 + 1] == v54.Samples.wValidBitsPerSample) )
           {
             v54.Samples.wValidBitsPerSample = word_180187E08[v31 + 1];
@@ -386,16 +386,16 @@ LABEL_55:
               {
                 while ( 1 )
                 {
-                  v43 = *(_QWORD **)&a4->wFormatTag;
+                  v43 = *(_QWORD *)&a4->wFormatTag;
                   v44 = **(_QWORD **)&a4->wFormatTag - *(_QWORD *)&v55.Data1;
                   if ( !v44 )
                   {
-                    v44 = v43[1] - *(_QWORD *)v55.Data4;
+                    v44 = *(_QWORD *)(v43 + 8) - *(_QWORD *)v55.Data4;
                   }
                   if ( !v44 )
                   {
-                    a3 = (const struct tWAVEFORMATEX *)v43[2];
-                    v11 = (const struct tWAVEFORMATEX *)v43[3];
+                    a3 = *(const struct tWAVEFORMATEX **)(v43 + 16);
+                    v11 = *(const struct tWAVEFORMATEX **)(v43 + 24);
                     if ( a3 != v11 )
                     {
                       break;
@@ -436,7 +436,7 @@ LABEL_106:
             }
           }
 LABEL_63:
-          v9 = (unsigned int)(v9 + 1);
+          v9 = (struct WAVEFORMATEXTENSIBLE *)(unsigned int)((_DWORD)v9 + 1);
           if ( (unsigned int)v9 >= 4 )
           {
             goto LABEL_64;
@@ -449,7 +449,7 @@ LABEL_63:
       LOBYTE(v8) = 0;
       if ( v27 == 1 || v27 == 3 )
       {
-        FillHrtfDesiredFormat(a4->nChannels, a4->wBitsPerSample, a4->wBitsPerSample, v25, (__int64)&v54);
+        FillHrtfDesiredFormat(a4->nChannels, a4->wBitsPerSample, a4->wBitsPerSample, v25, &v54);
         goto LABEL_29;
       }
     }
@@ -471,7 +471,7 @@ LABEL_72:
       {
         break;
       }
-      FillHrtfDesiredFormat(a5, a4->wFormatTag, a4->nChannels, *v8, (__int64)&v54);
+      FillHrtfDesiredFormat(a5, a4->wFormatTag, a4->nChannels, *v8, &v54);
       LOBYTE(v11) = EffectPack::IsFormatSupportedOnHostConnector(a2, &v54);
       if ( !(_BYTE)v11 )
       {
@@ -493,9 +493,9 @@ LABEL_109:
 LABEL_65:
   result = (unsigned __int8)v11;
   v46 = *(_OWORD *)&v54.Format.cbSize;
-  *(_OWORD *)v9 = *(_OWORD *)&v54.Format.wFormatTag;
+  *(_OWORD *)&v9->Format.wFormatTag = *(_OWORD *)&v54.Format.wFormatTag;
   v47 = *(_QWORD *)v54.SubFormat.Data4;
-  *(_OWORD *)(v9 + 16) = v46;
-  *(_QWORD *)(v9 + 32) = v47;
+  *(_OWORD *)&v9->Format.cbSize = v46;
+  *(_QWORD *)v9->SubFormat.Data4 = v47;
   return result;
 }

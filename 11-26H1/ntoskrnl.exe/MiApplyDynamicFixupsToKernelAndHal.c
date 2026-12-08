@@ -32,7 +32,7 @@ int __fastcall MiApplyDynamicFixupsToKernelAndHal(__int64 a1)
   __int64 v15; // r9
   unsigned int v16; // r8d
   int v17; // ecx
-  __int64 (__fastcall *v18)(); // rsi
+  _BOOL8 (__fastcall *v18)(unsigned __int64); // rsi
   __int64 *v19; // rbx
   unsigned int i; // edi
   unsigned int v21; // [rsp+28h] [rbp-A1h]
@@ -90,7 +90,7 @@ int __fastcall MiApplyDynamicFixupsToKernelAndHal(__int64 a1)
     v8 = *(void **)(v1 + 48);
     OutHeaders = 0LL;
     RtlImageNtHeaderEx(1u, v8, 0LL, &OutHeaders);
-    v9 = RtlLookupImageSectionByName((__int64)OutHeaders, "INITKDBG");
+    v9 = RtlLookupImageSectionByName(OutHeaders, "INITKDBG");
     v10 = 1;
     v11 = 0LL;
     v12 = *((_DWORD *)v9 + 3);
@@ -99,7 +99,7 @@ int __fastcall MiApplyDynamicFixupsToKernelAndHal(__int64 a1)
     while ( !(_DWORD)v11 )
     {
       v13 = *(_QWORD *)&v26[8 * v11 - 8];
-      v14 = RtlLookupImageSectionByName((__int64)OutHeaders, "MINIEX");
+      v14 = RtlLookupImageSectionByName(OutHeaders, "MINIEX");
       v15 = *(_QWORD *)&stru_140E2D510.WaitBlockFill11[64];
       v16 = *(_DWORD *)(v13 + 64);
       v17 = *((_DWORD *)v14 + 3);

@@ -21,7 +21,7 @@ __int64 __fastcall wil::details::WaitForCompletion<Windows::Foundation::IAsyncOp
   int v8; // ebx
   __int64 v9; // rdx
   __int64 (__fastcall *v11)(_QWORD, GUID *, __int64 *); // rbx
-  __int64 v12; // [rsp+30h] [rbp-30h] BYREF
+  IUnknown v12; // [rsp+30h] [rbp-30h] BYREF
   int v13; // [rsp+38h] [rbp-28h] BYREF
   __int64 v14; // [rsp+40h] [rbp-20h] BYREF
   DWORD dwindex; // [rsp+48h] [rbp-18h] BYREF
@@ -32,9 +32,9 @@ __int64 __fastcall wil::details::WaitForCompletion<Windows::Foundation::IAsyncOp
   {
     *a4 = 0;
   }
-  v12 = 0LL;
+  v12.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v12);
-  v7 = ___MakeAndInitialize_VCompletionDelegate__1____WaitForCompletion_PEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows___details_wil__YAJPEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__KPEA_N_Z_V1_1____WaitForCompletion_PEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows___23_YAJ01K2_Z___V_Details_WRL_Microsoft__YAJPEAPEAVCompletionDelegate__1____WaitForCompletion_PEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows___details_wil__YAJPEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__KPEA_N_Z__Z(&v12);
+  v7 = ___MakeAndInitialize_VCompletionDelegate__1____WaitForCompletion_PEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows___details_wil__YAJPEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__KPEA_N_Z_V1_1____WaitForCompletion_PEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows___23_YAJ01K2_Z___V_Details_WRL_Microsoft__YAJPEAPEAVCompletionDelegate__1____WaitForCompletion_PEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows___details_wil__YAJPEAU__IAsyncOperation_PEAUIRandomAccessStreamWithContentType_Streams_Storage_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__KPEA_N_Z__Z((__int64 *)&v12);
   v8 = v7;
   if ( v7 < 0 )
   {
@@ -47,14 +47,16 @@ LABEL_7:
       (const char *)(unsigned int)v7);
     goto LABEL_12;
   }
-  v7 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), __int64))(*a1)[6])(a1, v12);
+  v7 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), struct IUnknownVtbl *))(*a1)[6])(
+         a1,
+         v12.lpVtbl);
   v8 = v7;
   if ( v7 < 0 )
   {
     v9 = 1627LL;
     goto LABEL_7;
   }
-  pHandles = *(HANDLE *)(v12 + 56);
+  pHandles = v12.lpVtbl[2].AddRef;
   dwindex = 0;
   v7 = CoWaitForMultipleHandles(8u, a3, 1u, &pHandles, &dwindex);
   v8 = v7;
@@ -68,7 +70,7 @@ LABEL_7:
     v9 = 1639LL;
     goto LABEL_7;
   }
-  if ( *(_DWORD *)(v12 + 48) == 1 )
+  if ( LODWORD(v12.lpVtbl[2].QueryInterface) == 1 )
   {
 LABEL_11:
     v8 = 0;

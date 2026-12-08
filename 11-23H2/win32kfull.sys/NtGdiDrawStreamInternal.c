@@ -29,7 +29,7 @@ __int64 __fastcall NtGdiDrawStreamInternal(
   __int64 right; // rdx
   LONG bottom; // r10d
   __int64 top; // r8
-  __int64 v16; // rax
+  DC *v16; // rax
   __int64 v17; // rcx
   LONG v18; // r15d
   LONG v19; // r14d
@@ -38,7 +38,7 @@ __int64 __fastcall NtGdiDrawStreamInternal(
   int v22; // eax
   int v23; // eax
   int v24; // eax
-  __int64 v25; // r9
+  DC *v25; // r9
   __int64 v26; // r12
   __int64 v27; // rcx
   int v28; // eax
@@ -49,7 +49,7 @@ __int64 __fastcall NtGdiDrawStreamInternal(
   signed int v33; // edx
   signed int v34; // r8d
   int v35; // r10d
-  char *v36; // r12
+  int *v36; // r12
   __int64 v37; // r9
   __int64 v38; // rcx
   __int64 v39; // r13
@@ -58,17 +58,17 @@ __int64 __fastcall NtGdiDrawStreamInternal(
   int v42; // r14d
   int v43; // esi
   __int64 v44; // r12
-  char *v45; // rax
+  unsigned __int64 v45; // rax
   struct ECLIPOBJ *v46; // rdx
   __m128i v47; // xmm1
   XDCOBJ *v48; // rsi
-  __int64 (__fastcall *v49)(int, int, int, int, int, __int64, int, __int64, __int64); // rdi
+  __int64 (__fastcall *v49)(struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, int, struct _POINTL *, unsigned int, char *, struct _DRAWSTREAMINFO *); // rdi
   __int64 v50; // rax
   bool v51; // al
   __int64 v52; // r14
   bool v53; // zf
   __int64 v54; // rdx
-  __int64 v55; // rdx
+  struct _SURFOBJ *v55; // rdx
   struct REGION *v57; // rax
   unsigned int v58; // r10d
   char *v59; // rcx
@@ -79,7 +79,7 @@ __int64 __fastcall NtGdiDrawStreamInternal(
   __int64 v64; // [rsp+50h] [rbp-91h] BYREF
   int v65; // [rsp+58h] [rbp-89h]
   char *v66; // [rsp+60h] [rbp-81h]
-  char *v67; // [rsp+68h] [rbp-79h]
+  unsigned __int64 v67; // [rsp+68h] [rbp-79h]
   char *v68; // [rsp+70h] [rbp-71h]
   _QWORD v69[3]; // [rsp+78h] [rbp-69h] BYREF
   XDCOBJ *v70[2]; // [rsp+90h] [rbp-51h] BYREF
@@ -102,11 +102,11 @@ __int64 __fastcall NtGdiDrawStreamInternal(
   v64 = 0LL;
   v69[0] = a3;
   top = (unsigned int)a5->top;
-  v16 = *(_QWORD *)a1;
+  v16 = *(DC **)a1;
   v73.m128i_i32[1] = a5->top;
   v71 = a9;
   v72 = a4;
-  v17 = *(_QWORD *)(v16 + 496);
+  v17 = *((_QWORD *)v16 + 62);
   v18 = a6->left;
   LODWORD(v16) = *(_DWORD *)(v17 + 116);
   v19 = a6->top;
@@ -116,7 +116,8 @@ __int64 __fastcall NtGdiDrawStreamInternal(
   HIDWORD(v74) = v19;
   v75 = v20;
   v76 = v21;
-  if ( ((v16 & 8) != 0 || *(_QWORD *)(v17 + 224)) && _bittest16((const signed __int16 *)(v17 + 102), 9u) )
+  if ( (((unsigned __int8)v16 & 8) != 0 || *(_QWORD *)(v17 + 224))
+    && _bittest16((const signed __int16 *)(v17 + 102), 9u) )
   {
     goto LABEL_73;
   }
@@ -163,8 +164,8 @@ LABEL_68:
   }
   else
   {
-    v67 = &v68[v65];
-    if ( v68 < v67 )
+    v67 = (unsigned __int64)&v68[v65];
+    if ( (unsigned __int64)v68 < v67 )
     {
       v59 = v68 + 36;
       v66 = v68 + 36;
@@ -179,7 +180,7 @@ LABEL_68:
         }
         v59 = v61 + 60;
         v66 = v59;
-        if ( v59 - 36 >= v67 )
+        if ( (unsigned __int64)(v59 - 36) >= v67 )
         {
           goto LABEL_68;
         }
@@ -218,24 +219,24 @@ LABEL_68:
   }
   if ( left != (_DWORD)right && (_DWORD)top != bottom )
   {
-    v25 = *(_QWORD *)a1;
+    v25 = *(DC **)a1;
     v26 = 1024LL;
-    v67 = (char *)v25;
+    v67 = (unsigned __int64)v25;
     v27 = 1024LL;
-    if ( (*(_DWORD *)(v25 + 40) & 1) == 0 )
+    if ( (*((_DWORD *)v25 + 10) & 1) == 0 )
     {
       v27 = 1016LL;
     }
-    v74 = *(_QWORD *)(v25 + 496);
-    LODWORD(v64) = *(_DWORD *)(v27 + v25) + v64;
-    v28 = *(_DWORD *)(v27 + v25 + 4);
+    v74 = *((_QWORD *)v25 + 62);
+    LODWORD(v64) = *(_DWORD *)((char *)v25 + v27) + v64;
+    v28 = *(_DWORD *)((char *)v25 + v27 + 4);
     v29 = 1024LL;
     HIDWORD(v64) += v28;
-    if ( (*(_DWORD *)(v25 + 40) & 1) == 0 )
+    if ( (*((_DWORD *)v25 + 10) & 1) == 0 )
     {
       v29 = 1016LL;
     }
-    v30 = (_DWORD *)(v25 + v29);
+    v30 = (_DWORD *)((char *)v25 + v29);
     LODWORD(v66) = *v30;
     v10 = 0;
     if ( (unsigned __int64)((int)v66 + (__int64)left + 0x80000000LL) <= 0xFFFFFFFF
@@ -252,16 +253,16 @@ LABEL_68:
         *(__int64 *)((char *)v73.m128i_i64 + 4) = __PAIR64__(v33, v34);
         v35 = v30[1] + bottom;
         v73.m128i_i32[3] = v35;
-        if ( (*((_DWORD *)v67 + 10) & 1) == 0 )
+        if ( (*(_DWORD *)(v67 + 40) & 1) == 0 )
         {
           v26 = 1016LL;
         }
-        v36 = &v67[v26];
-        v37 = *(int *)v36;
+        v36 = (int *)(v67 + v26);
+        v37 = *v36;
         if ( (unsigned __int64)(v37 + v18 + 0x80000000LL) <= 0xFFFFFFFF
           && (unsigned __int64)(v37 + v20 + 0x80000000LL) <= 0xFFFFFFFF )
         {
-          v38 = *((int *)v36 + 1);
+          v38 = v36[1];
           v39 = v74;
           if ( (unsigned __int64)(v38 + v19 + 0x80000000LL) <= 0xFFFFFFFF
             && (unsigned __int64)(v38 + v21 + 0x80000000LL) <= 0xFFFFFFFF )
@@ -278,12 +279,12 @@ LABEL_68:
             else
             {
               v45 = v67;
-              if ( *((_DWORD *)v67 + 250) <= v40
-                && *((_DWORD *)v67 + 252) >= v41
-                && *((_DWORD *)v67 + 251) <= v42
-                && *((_DWORD *)v67 + 253) >= v43 )
+              if ( *(_DWORD *)(v67 + 1000) <= v40
+                && *(_DWORD *)(v67 + 1008) >= v41
+                && *(_DWORD *)(v67 + 1004) <= v42
+                && *(_DWORD *)(v67 + 1012) >= v43 )
               {
-                ERECTL::operator*=(v73.m128i_i32, (int *)v67 + 250);
+                ERECTL::operator*=(v73.m128i_i32, (XLATEOBJ *)(v67 + 1000));
                 v47 = v73;
                 v48 = v70[0];
 LABEL_45:
@@ -300,18 +301,18 @@ LABEL_45:
                     XDCOBJ::vAccumulateTight(v48, v46, (__m128i *)v70);
                   }
                   ++*(_DWORD *)(v39 + 92);
-                  v49 = EngDrawStream;
+                  v49 = (__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, int, struct _POINTL *, unsigned int, char *, struct _DRAWSTREAMINFO *))EngDrawStream;
                   v50 = *(_QWORD *)(v39 + 48);
                   if ( *(_QWORD *)(v50 + 3384) )
                   {
-                    v49 = *(__int64 (__fastcall **)(int, int, int, int, int, __int64, int, __int64, __int64))(v50 + 3384);
+                    v49 = *(__int64 (__fastcall **)(struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, int, struct _POINTL *, unsigned int, char *, struct _DRAWSTREAMINFO *))(v50 + 3384);
                   }
                   v51 = (*(_DWORD *)(*(_QWORD *)v48 + 36LL) & 0x200) != 0
                      && v50
                      && (*(_DWORD *)(v50 + 40) & 0x20000) != 0;
                   if ( *(int *)(v39 + 112) >= 0 && (!v51 || *(_WORD *)(v39 + 100) != 3) )
                   {
-                    v49 = EngDrawStream;
+                    v49 = (__int64 (__fastcall *)(struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, int, struct _POINTL *, unsigned int, char *, struct _DRAWSTREAMINFO *))EngDrawStream;
                   }
                   v52 = v69[0];
                   v53 = v69[0] == 0LL;
@@ -327,18 +328,18 @@ LABEL_45:
                     v55 = 0LL;
                     if ( v52 )
                     {
-                      v55 = v52 + 24;
+                      v55 = (struct _SURFOBJ *)(v52 + 24);
                     }
                     if ( (unsigned int)v49(
-                                         v39 + 24,
+                                         (struct _SURFOBJ *)(v39 + 24),
                                          v55,
-                                         v44,
-                                         (int)v72,
+                                         (struct _CLIPOBJ *)v44,
+                                         v72,
                                          (int)&v73,
-                                         (__int64)&v64,
+                                         (struct _POINTL *)&v64,
                                          v65,
-                                         (__int64)v68,
-                                         (__int64)v71) )
+                                         v68,
+                                         v71) )
                     {
                       v10 = 1;
                     }
@@ -349,7 +350,7 @@ LABEL_45:
               }
             }
             v48 = v70[0];
-            v44 = (__int64)(v45 + 1768);
+            v44 = v45 + 1768;
             v57 = XDCOBJ::prgnEffRao((DC **)v70[0]);
             XCLIPOBJ::vSetup(v44, (__int64)v57, (__int64)&v73, v58);
             v47 = *(__m128i *)(v44 + 4);

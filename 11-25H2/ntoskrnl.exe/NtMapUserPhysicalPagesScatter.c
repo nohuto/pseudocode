@@ -32,7 +32,7 @@ NTSTATUS NtMapUserPhysicalPagesScatter(PVOID *VirtualAddresses, SIZE_T NumberOfP
   ULONG_PTR v15; // r15
   _QWORD *AweNode; // rax
   __int64 v17; // r12
-  __int64 v18; // r15
+  _KPROCESS *v18; // r15
   int v19; // ebx
   __int64 v20; // rcx
   __int64 v21; // r8
@@ -133,7 +133,7 @@ LABEL_22:
   AweNode = MiGetAweNode(v14);
   if ( AweNode && (AweNode[5] & 3) == 0 )
   {
-    v18 = AweNode[4];
+    v18 = (_KPROCESS *)AweNode[4];
     v30 = (__int64)AweNode;
     v19 = *(_DWORD *)(AweNode[3] + 48LL) & 0x4200000;
     v20 = MiPageChainCount(v18);
@@ -160,7 +160,7 @@ LABEL_22:
         || v25 > (((*(unsigned int *)(v21 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v21 + 33) << 32)) << 12) | 0xFFF) )
       {
         v27 = MiGetAweNode(v24);
-        if ( !v27 || (v27[5] & 3) != 0 || v27[4] != v18 )
+        if ( !v27 || (v27[5] & 3) != 0 || (_KPROCESS *)v27[4] != v18 )
         {
 LABEL_51:
           v13 = v23;
@@ -188,7 +188,7 @@ LABEL_51:
       }
       v20 = v34;
     }
-    v29 = MiLockAwePagesShared(v18, (__int64)CurrentThread);
+    v29 = MiLockAwePagesShared((__int64)v18, CurrentThread);
     if ( IsEnabledDeviceUsageNoInline )
     {
       if ( (unsigned __int64)v12 <= 1 )
@@ -203,13 +203,20 @@ LABEL_44:
       goto LABEL_44;
     }
     v17 = v30;
-    v13 = MiReferenceIncomingPhysicalPages(v18, (__int64)v12, NumberOfPages, (__int64)Pool, (__int64)&v35, v30, 0LL);
+    v13 = MiReferenceIncomingPhysicalPages(
+            (__int64)v18,
+            (__int64)v12,
+            NumberOfPages,
+            (__int64)Pool,
+            (__int64)&v35,
+            v30,
+            0LL);
     if ( v13 < 0 )
     {
 LABEL_46:
       if ( v29 )
       {
-        MiUnlockAweVadsShared((__int64)CurrentThread, v29);
+        MiUnlockAweVadsShared(CurrentThread, v29);
       }
       goto LABEL_53;
     }
@@ -226,7 +233,7 @@ LABEL_54:
   }
   if ( v15 )
   {
-    MiUnlockAweVadsShared((__int64)CurrentThread, v15);
+    MiUnlockAweVadsShared(CurrentThread, v15);
   }
   if ( Pool != (unsigned __int64 *)P )
   {

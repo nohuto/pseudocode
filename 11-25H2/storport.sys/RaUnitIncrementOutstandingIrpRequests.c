@@ -8,11 +8,11 @@
  *     RaUnitDecrementOutstandingIrpRequests
  */
 
-__int64 __fastcall RaUnitIncrementOutstandingIrpRequests(__int64 a1, __int64 a2, unsigned int a3)
+__int64 __fastcall RaUnitIncrementOutstandingIrpRequests(__int64 a1, _IRP *a2, unsigned int a3)
 {
   __int64 v3; // r12
   __int64 v4; // r14
-  signed __int32 **v6; // r8
+  __int64 v6; // r8
   __int64 v7; // r12
   signed __int32 **v8; // rsi
   signed __int32 v10; // eax
@@ -24,9 +24,9 @@ __int64 __fastcall RaUnitIncrementOutstandingIrpRequests(__int64 a1, __int64 a2,
   KIRQL v17; // r8
   signed __int32 v18; // r13d
   __int64 v19; // rax
-  _QWORD *v20; // rdx
-  _QWORD *v21; // rcx
-  __int64 v22; // rax
+  _LIST_ENTRY *v20; // rdx
+  _LIST_ENTRY *p_ListEntry; // rcx
+  _LIST_ENTRY *v22; // rax
   int v23; // eax
   __int64 v24; // rcx
   int v25; // esi
@@ -43,7 +43,7 @@ __int64 __fastcall RaUnitIncrementOutstandingIrpRequests(__int64 a1, __int64 a2,
 
   v3 = a3;
   v4 = a3;
-  v6 = (signed __int32 **)(a1 + 32);
+  v6 = a1 + 32;
   v7 = v3 << 6;
   v8 = (signed __int32 **)(a1 + 32);
   v35 = 0LL;
@@ -57,14 +57,14 @@ __int64 __fastcall RaUnitIncrementOutstandingIrpRequests(__int64 a1, __int64 a2,
       if ( v11 == v10 )
       {
 LABEL_9:
-        v13 = RaUnitCheckRemoveState(a1, a2);
+        v13 = RaUnitCheckRemoveState(a1, (__int64)a2);
         if ( v13 < 0 )
         {
           RaUnitDecrementOutstandingIrpRequests(a1, v4);
         }
         return (unsigned int)v13;
       }
-      v8 = v6;
+      v8 = (signed __int32 **)v6;
     }
     v12 = **v8;
     while ( 1 )
@@ -91,23 +91,23 @@ LABEL_9:
     if ( (v18 & 1) == 0 )
     {
       KeReleaseSpinLock((PKSPIN_LOCK)(v19 + 24), v17);
-      v6 = (signed __int32 **)(a1 + 32);
+      v6 = a1 + 32;
       continue;
     }
     break;
   }
-  v20 = *(_QWORD **)(v19 + 40);
-  v21 = (_QWORD *)(a2 + 168);
-  v22 = v19 + 32;
-  if ( *v20 != v22 )
+  v20 = *(_LIST_ENTRY **)(v19 + 40);
+  p_ListEntry = &a2->Tail.Overlay.ListEntry;
+  v22 = (_LIST_ENTRY *)(v19 + 32);
+  if ( v20->Flink != v22 )
   {
 LABEL_34:
     __fastfail(3u);
   }
-  *(_QWORD *)(a2 + 176) = v20;
-  *v21 = v22;
-  *v20 = v21;
-  *(_QWORD *)(v22 + 8) = v21;
+  a2->Tail.Overlay.ListEntry.Blink = v20;
+  p_ListEntry->Flink = v22;
+  v20->Flink = p_ListEntry;
+  v22->Blink = p_ListEntry;
   KeReleaseSpinLock((PKSPIN_LOCK)(*(_QWORD *)(a1 + 32) + 24LL), v17);
   if ( v18 == 1 )
   {
@@ -180,7 +180,7 @@ LABEL_34:
       *(_QWORD *)(v24 + 72) = 0LL;
       IoQueueWorkItem(
         *(PIO_WORKITEM *)(*(_QWORD *)(a1 + 32) + 64LL),
-        RaAcquirePowerRefWorkRoutine,
+        (PIO_WORKITEM_ROUTINE)RaAcquirePowerRefWorkRoutine,
         CriticalWorkQueue,
         (PVOID)(*(_QWORD *)(a1 + 32) + 64LL));
     }

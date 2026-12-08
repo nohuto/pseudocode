@@ -102,7 +102,7 @@ __int64 __fastcall WinLogonBootShell(int a1)
             *(_OWORD *)&ProcessInformation.hThread = 0LL;
             if ( InitOnceExecuteOnce(
                    &InitOnce,
-                   lambda_7541624f7ef672258654b98c68450f40_::_lambda_invoker_cdecl_,
+                   (PINIT_ONCE_FN)lambda_7541624f7ef672258654b98c68450f40_::_lambda_invoker_cdecl_,
                    0LL,
                    0LL)
               && (lpStartupInfo.cb = 104,
@@ -165,7 +165,7 @@ __int64 __fastcall WinLogonBootShell(int a1)
           if ( v9
             && InitOnceExecuteOnce(
                  &InitOnce,
-                 lambda_7541624f7ef672258654b98c68450f40_::_lambda_invoker_cdecl_,
+                 (PINIT_ONCE_FN)lambda_7541624f7ef672258654b98c68450f40_::_lambda_invoker_cdecl_,
                  0LL,
                  0LL)
             && !gUmfdHostThreadProcExecuted )
@@ -178,30 +178,22 @@ __int64 __fastcall WinLogonBootShell(int a1)
             LeaveCriticalSection(&g_csNamedEscape);
           }
         }
-        else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-               && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-               && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+        else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+               && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+               && WPP_GLOBAL_Control->Level >= 3u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x39u,
-            (__int64)&WPP_c2d57ec0988b338126a396641b5cf85e_Traceguids,
-            v3);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x39u, (__int64)&WPP_c2d57ec0988b338126a396641b5cf85e_Traceguids, v3);
         }
       }
     }
   }
   else
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 3u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x38u,
-        (__int64)&WPP_c2d57ec0988b338126a396641b5cf85e_Traceguids,
-        v3);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x38u, (__int64)&WPP_c2d57ec0988b338126a396641b5cf85e_Traceguids, v3);
     }
     v4 = a1 != 0;
   }

@@ -16,28 +16,27 @@ __int64 __fastcall CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>
         CScenePbrMaterial *this,
         __int64 *a2)
 {
-  int v2; // eax
+  ULONG v2; // eax
   __int64 v4; // rdx
   __int64 v5; // r8
   int v6; // eax
-  __int64 v7; // rax
+  ULONGLONG Ptr; // rax
   struct ISpectreMaterial *v8; // rdx
-  __int64 v10; // [rsp+20h] [rbp-28h] BYREF
-  int v11; // [rsp+28h] [rbp-20h]
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+20h] [rbp-28h] BYREF
 
   v2 = *((_DWORD *)a2 + 2);
-  v10 = *a2;
-  v11 = v2;
+  v10.Ptr = *a2;
+  v10.Size = v2;
   if ( operator!=((float *)&v10, (float *)this + 26) )
   {
     v6 = *(_DWORD *)(v5 + 8);
     *(_QWORD *)v4 = *(_QWORD *)v5;
     *(_DWORD *)(v4 + 8) = v6;
-    v7 = **((_QWORD **)this + 10);
-    v10 = v7;
-    while ( v7 != *((_QWORD *)this + 10) )
+    Ptr = **((_QWORD **)this + 10);
+    v10.Ptr = Ptr;
+    while ( Ptr != *((_QWORD *)this + 10) )
     {
-      v8 = *(struct ISpectreMaterial **)(v7 + 40);
+      v8 = *(struct ISpectreMaterial **)(Ptr + 40);
       if ( v8 )
       {
         CScenePbrMaterial::ApplyEmissiveFactorToSpectreResource(this, v8);
@@ -48,7 +47,7 @@ __int64 __fastcall CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>
         (*(void (__fastcall **)(CScenePbrMaterial *, _QWORD, _QWORD))(*(_QWORD *)this + 80LL))(this, 0LL, 0LL);
       }
       std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v10);
-      v7 = v10;
+      Ptr = v10.Ptr;
     }
   }
   return 0LL;

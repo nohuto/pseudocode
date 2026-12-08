@@ -20,7 +20,7 @@
 NTSTATUS __fastcall CmpQueryNameString(void *a1, UNICODE_STRING *a2)
 {
   NTSTATUS result; // eax
-  int v4; // ebx
+  NTSTATUS v4; // ebx
   SIZE_T i; // rbp
   UNICODE_STRING *Pool2; // rax
   UNICODE_STRING *v7; // rdi
@@ -78,7 +78,7 @@ NTSTATUS __fastcall CmpQueryNameString(void *a1, UNICODE_STRING *a2)
         }
         else
         {
-          v4 = -1073741801;
+          v4 = STATUS_NO_MEMORY;
         }
 LABEL_9:
         if ( v7 )

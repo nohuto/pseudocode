@@ -31,7 +31,7 @@ void __fastcall CCommandModuleInner::~CCommandModuleInner(CCommandModuleInner *t
     *((_DWORD *)this + 91) = 0;
     CCommandModuleInner::_EndRefreshEvent(this);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 35);
+  SafeRelease<IViewSettings>((IUnknown *)this + 35);
   v3 = (CCommandModuleSite *)*((_QWORD *)this + 36);
   *((_QWORD *)this + 36) = 0LL;
   if ( v3 )
@@ -39,8 +39,8 @@ void __fastcall CCommandModuleInner::~CCommandModuleInner(CCommandModuleInner *t
     CCommandModuleSite::Release(v3);
   }
   CDPA<ParserForResID,CTContainer_PolicyUnOwned<ParserForResID>>::DestroyCallback((struct _DPA **)this + 31);
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 336);
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 312);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)this + 14);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)this + 13);
   CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>::~CDPA_Base<NEWOBJECTINFO,CTContainer_PolicyUnOwned<NEWOBJECTINFO>>((struct _DPA **)this + 31);
   CDPA_Base<VIEWSTATE_POSITION __unaligned,CTContainer_PolicyUnOwned<VIEWSTATE_POSITION __unaligned>>::~CDPA_Base<VIEWSTATE_POSITION __unaligned,CTContainer_PolicyUnOwned<VIEWSTATE_POSITION __unaligned>>(v2);
   *(_QWORD *)this = &CElementWithSite::`vftable'{for `DirectUI::Element'};

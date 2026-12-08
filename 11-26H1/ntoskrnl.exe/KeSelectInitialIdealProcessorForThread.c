@@ -7,23 +7,23 @@
  *     KeSelectIdealProcessor
  */
 
-__int64 __fastcall KeSelectInitialIdealProcessorForThread(__int64 a1, __int64 a2)
+__int64 __fastcall KeSelectInitialIdealProcessorForThread(_KPROCESS *a1, __int64 a2)
 {
-  __int64 v2; // r8
+  _KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *IdealProcessorAssignmentBlock; // r8
   __int64 v3; // rcx
-  __int64 v4; // r9
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  unsigned __int64 v4; // r9
+  unsigned __int64 v6; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = *(_QWORD *)(a1 + 184);
+  IdealProcessorAssignmentBlock = a1->IdealProcessorAssignmentBlock;
   v3 = *(unsigned __int16 *)(a2 + 8);
-  if ( (unsigned __int16)v3 >= *(_WORD *)(v2 + 208) )
+  if ( (unsigned __int16)v3 >= IdealProcessorAssignmentBlock->IdealProcessorSets.Count )
   {
     v4 = 0LL;
   }
   else
   {
-    v4 = *(_QWORD *)(v2 + 8 * v3 + 216);
+    v4 = IdealProcessorAssignmentBlock->IdealProcessorSets.Bitmap[v3];
   }
   v6 = v4;
-  return KeSelectIdealProcessor(a2, (_WORD *)(v2 + 16 + 2 * v3), (__int64)&v6, 1u);
+  return KeSelectIdealProcessor((_GROUP_AFFINITY *)a2, &IdealProcessorAssignmentBlock->ThreadSeed[v3], (__int64)&v6, 1u);
 }

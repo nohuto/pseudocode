@@ -125,6 +125,6 @@ LABEL_9:
     ExFreePoolWithTag(v8, 0);
   }
 LABEL_11:
-  PnpUnicodeStringToWstrFree(v9, (__int64)ReferenceString);
+  PnpUnicodeStringToWstrFree(v9, ReferenceString);
   return inited;
 }

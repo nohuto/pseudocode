@@ -14,7 +14,7 @@ struct AutoPlayTile *__fastcall CAutoPlayHandlerChooser::_TileFromID(
         CAutoPlayHandlerChooser *this,
         const unsigned __int16 *a2)
 {
-  __int64 v2; // rdi
+  struct AutoPlayTile *v2; // rdi
   __int64 *v3; // r13
   unsigned int v4; // r12d
   CAutoPlayHandlerChooser *v5; // rax
@@ -34,7 +34,7 @@ struct AutoPlayTile *__fastcall CAutoPlayHandlerChooser::_TileFromID(
   int v20; // ebx
   const WCHAR *v21; // r8
   __int64 v22; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v23; // [rsp+28h] [rbp-50h]
+  struct AutoPlayTile *v23; // [rsp+28h] [rbp-50h]
   unsigned int v26; // [rsp+90h] [rbp+18h]
   PCWSTR psz2; // [rsp+98h] [rbp+20h] BYREF
 
@@ -47,7 +47,7 @@ struct AutoPlayTile *__fastcall CAutoPlayHandlerChooser::_TileFromID(
   {
     if ( v2 )
     {
-      return (struct AutoPlayTile *)v2;
+      return v2;
     }
     v6 = *((_QWORD *)v5 + 29);
     v7 = StrToID(*v3);
@@ -95,7 +95,7 @@ LABEL_19:
         {
           v20 = StrCmpIW(a2, psz2);
           CoTaskMemFree((LPVOID)psz2);
-          v2 = v17;
+          v2 = (struct AutoPlayTile *)v17;
           if ( v20 )
           {
             v2 = v23;
@@ -106,7 +106,7 @@ LABEL_19:
       v21 = *(const WCHAR **)(v17 + 424);
       if ( v21 )
       {
-        v19 = _AllocString<CTCoAllocPolicy>(0LL, v10, v21, &psz2);
+        v19 = _AllocString<CTCoAllocPolicy>(0LL, v10, v21, (HSTRING_HEADER *)&psz2);
         goto LABEL_19;
       }
     }
@@ -125,5 +125,5 @@ LABEL_7:
     v26 = v4;
   }
   while ( v4 < 6 );
-  return (struct AutoPlayTile *)v2;
+  return v2;
 }

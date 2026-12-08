@@ -235,7 +235,7 @@ LABEL_16:
   }
   if ( v7 && *(int *)(v7 + 4) >= 0 )
   {
-    v24 = TxfSetupTransactionContextFromCcb((__int64)a1, *(_QWORD *)(a3 + 32), 0, 0, 0LL);
+    v24 = TxfSetupTransactionContextFromCcb((__int64)a1, *(PFILE_OBJECT *)(a3 + 32), 0, 0, 0LL);
     if ( v24 )
     {
       goto LABEL_80;

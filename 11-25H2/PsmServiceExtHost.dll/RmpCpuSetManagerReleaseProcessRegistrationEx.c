@@ -22,7 +22,7 @@ void __fastcall RmpCpuSetManagerReleaseProcessRegistrationEx(
         char a3)
 {
   RmpCpuSetManagerInvalidateProcessRegistration(a1, P);
-  CempListEntryRemoveAndClear((_QWORD *)P + 9);
+  CempListEntryRemoveAndClear((_LIST_ENTRY *)((char *)P + 72));
   RmpObjectRelease((char *)P);
   RmpObjectTableRemoveObject((_RTL_SRWLOCK *)a1 + 6, P);
   RmpObjectRelease((char *)P);

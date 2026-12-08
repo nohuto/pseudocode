@@ -87,7 +87,7 @@ __int64 __fastcall NvmeRegisterForRuntimePowerManagement(_DEVICE_OBJECT *a1, int
   __int64 v72; // [rsp+A8h] [rbp-58h]
   __int64 *v73; // [rsp+B0h] [rbp-50h]
   __int64 v74; // [rsp+B8h] [rbp-48h]
-  char *v75; // [rsp+C0h] [rbp-40h]
+  __int64 *v75; // [rsp+C0h] [rbp-40h]
   __int64 v76; // [rsp+C8h] [rbp-38h]
   int **v77; // [rsp+D0h] [rbp-30h]
   __int64 v78; // [rsp+D8h] [rbp-28h]
@@ -247,10 +247,10 @@ LABEL_32:
   {
     if ( !v8 )
     {
-      *((_QWORD *)v28 + 4) = &NvmeNamespaceIdleState;
+      *((_QWORD *)v28 + 4) = NvmeNamespaceIdleState;
     }
     *((_QWORD *)v28 + 2) = NvmeNamespaceActiveConditionStep1;
-    *((_QWORD *)v28 + 3) = &NvmeNamespaceIdleCondition;
+    *((_QWORD *)v28 + 3) = NvmeNamespaceIdleCondition;
     *((_QWORD *)v28 + 6) = NvmeNamespacePowerNotRequiredStep1;
     *((_QWORD *)v28 + 5) = NvmeNamespacePowerRequiredStep1;
     *((_QWORD *)v28 + 7) = NvmeAdapterPowerControl;
@@ -269,10 +269,10 @@ LABEL_32:
   {
     if ( !v8 )
     {
-      *((_QWORD *)v28 + 4) = &NvmeAdapterIdleState;
+      *((_QWORD *)v28 + 4) = NvmeAdapterIdleState;
     }
     *((_QWORD *)v28 + 2) = NvmeAdapterActiveCondition;
-    *((_QWORD *)v28 + 3) = &NvmeAdapterIdleCondition;
+    *((_QWORD *)v28 + 3) = NvmeAdapterIdleCondition;
     *((_QWORD *)v28 + 6) = NvmeAdapterPowerNotRequiredStep1;
     *((_QWORD *)v28 + 5) = NvmeAdapterPowerRequiredStep1;
     *((_QWORD *)v28 + 7) = NvmeAdapterPowerControl;
@@ -311,7 +311,7 @@ LABEL_44:
           v54 = *(unsigned int *)(*(_QWORD *)(v52 + 128) + 56LL);
           v73 = (__int64 *)&v67;
           v59 = v6[100];
-          v75 = &v59;
+          v75 = (__int64 *)&v59;
           v60 = v6[101];
           v77 = (int **)&v60;
           v58 = v6[102];
@@ -351,7 +351,7 @@ LABEL_44:
       LODWORD(v63) = v7[2];
       v73 = &v63;
       LODWORD(v62) = v61;
-      v75 = (char *)&v62;
+      v75 = &v62;
       LODWORD(v66) = v7[3];
       v77 = &v66;
       v79 = &Handle;

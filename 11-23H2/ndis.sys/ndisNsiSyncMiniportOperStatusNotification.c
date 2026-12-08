@@ -14,7 +14,7 @@
 
 void __fastcall ndisNsiSyncMiniportOperStatusNotification(struct _NDIS_MINIPORT_BLOCK *a1)
 {
-  _NDIS_IF_BLOCK *IfBlock; // rcx
+  struct _NDIS_IF_BLOCK *IfBlock; // rcx
   _DWORD v2[2]; // [rsp+20h] [rbp-28h] BYREF
   _NET_IF_OPER_STATUS *p_ifOperStatus; // [rsp+28h] [rbp-20h]
   int v4; // [rsp+30h] [rbp-18h]
@@ -26,5 +26,5 @@ void __fastcall ndisNsiSyncMiniportOperStatusNotification(struct _NDIS_MINIPORT_
   v4 = 8;
   v5 = 536;
   p_ifOperStatus = &IfBlock->ifOperStatus;
-  ndisNsiNotifyClientInterfaceChange((__int64)IfBlock, 0, (__int64)v2, 1);
+  ndisNsiNotifyClientInterfaceChange(IfBlock, 0, (__int64)v2, 1);
 }

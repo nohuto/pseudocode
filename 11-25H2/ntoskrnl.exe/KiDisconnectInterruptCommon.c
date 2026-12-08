@@ -85,10 +85,10 @@ __int64 __fastcall KiDisconnectInterruptCommon(int a1, __int64 a2, _KEVENT *a3)
     {
       if ( !a1 )
       {
-        v7 = KiDisconnectInterruptInternal(a2, a3);
+        v7 = KiDisconnectInterruptInternal((struct _KINTERRUPT *)a2, a3);
         goto LABEL_11;
       }
-      v7 = KiDisconnectSecondaryInterruptInternal(a2);
+      v7 = KiDisconnectSecondaryInterruptInternal((struct _KINTERRUPT *)a2);
 LABEL_24:
       HalpReleaseHighLevelLock((volatile signed __int64 *)v10, CurrentIrql);
       goto LABEL_14;

@@ -19,7 +19,7 @@ void __fastcall OlmWorkQueueRoutine(__int64 *a1)
   KIRQL v5; // r12
   int v6; // r14d
   __int64 *v7; // rdi
-  __int64 v8; // r15
+  __int64 *v8; // r15
   __int64 v9; // rdi
   __int64 *v10; // rsi
   KSPIN_LOCK *v11; // rcx
@@ -57,18 +57,18 @@ void __fastcall OlmWorkQueueRoutine(__int64 *a1)
     {
       v7 = a1 - 11;
       OlmReferenceAfInfo((__int64)(a1 - 11));
-      v8 = (__int64)(a1 - 10);
+      v8 = a1 - 10;
     }
     else if ( (v4 & 2) != 0 )
     {
       v7 = a1 - 8;
       OlmReferenceAfInfo((__int64)(a1 - 8));
-      v8 = (__int64)(a1 - 7);
+      v8 = a1 - 7;
     }
     else
     {
       v7 = 0LL;
-      v8 = 8LL;
+      v8 = (__int64 *)8;
     }
     KeReleaseSpinLock((PKSPIN_LOCK)a1 - 12, v5);
     if ( !v6 )
@@ -92,7 +92,7 @@ void __fastcall OlmWorkQueueRoutine(__int64 *a1)
       BYTE7(v31) = (v13 >> 2) & 3;
       LODWORD(v30) = 1704832;
       KeReleaseSpinLock((PKSPIN_LOCK)a1 - 12, v12);
-      v28 = *(_QWORD *)v8;
+      v28 = *v8;
       v25 = 36LL;
       v24 = &v30;
       v14 = *v7;

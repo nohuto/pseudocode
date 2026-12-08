@@ -81,7 +81,7 @@ __int64 __fastcall RaUnitPnpIrp(__int64 a1, __int64 a2)
 
   Guid = 0LL;
   v4 = 0;
-  v6 = RaUnitAcquireRemoveLock(a1, a2, 1);
+  v6 = RaUnitAcquireRemoveLock(a1, (_IRP *)a2, 1);
   v46 = v6;
   v7 = *(unsigned __int8 *)(*(_QWORD *)(a2 + 184) + 1LL);
   if ( StorEtwLoggingEnabled )
@@ -367,7 +367,7 @@ LABEL_74:
           goto LABEL_127;
         }
 LABEL_110:
-        PnpDeviceStateIrp = RaUnitIgnorePnpIrp((__int64)v32, a2);
+        PnpDeviceStateIrp = RaUnitIgnorePnpIrp((__int64)v32, (PIRP)a2);
         goto LABEL_127;
       }
       if ( StorEtwLoggingEnabled && (byte_140176512 & 0x20) != 0 )
@@ -452,7 +452,7 @@ LABEL_92:
       }
       if ( v7 - 10 <= 1 )
       {
-        PnpDeviceStateIrp = RaUnitSucceedPnpIrp((__int64)v32, a2);
+        PnpDeviceStateIrp = RaUnitSucceedPnpIrp((__int64)v32, (PIRP)a2);
         goto LABEL_127;
       }
       goto LABEL_110;

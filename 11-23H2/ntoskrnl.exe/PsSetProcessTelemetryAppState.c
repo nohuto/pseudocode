@@ -18,7 +18,7 @@
 __int64 __fastcall PsSetProcessTelemetryAppState(unsigned __int64 *BugCheckParameter1, int a2)
 {
   struct _KTHREAD *CurrentThread; // r12
-  unsigned __int64 *v3; // r14
+  _EX_RUNDOWN_REF *v3; // r14
   unsigned __int64 v6; // r15
   unsigned int v7; // edi
   unsigned __int64 v8; // rcx
@@ -30,7 +30,7 @@ __int64 __fastcall PsSetProcessTelemetryAppState(unsigned __int64 *BugCheckParam
   __int64 v15; // [rsp+70h] [rbp-10h]
 
   CurrentThread = KeGetCurrentThread();
-  v3 = BugCheckParameter1 + 135;
+  v3 = (_EX_RUNDOWN_REF *)(BugCheckParameter1 + 135);
   v15 = 0LL;
   v10 = 0LL;
   v11 = 0LL;
@@ -43,7 +43,7 @@ __int64 __fastcall PsSetProcessTelemetryAppState(unsigned __int64 *BugCheckParam
     v6 = *((_QWORD *)&v10 + 1) - v11 - BugCheckParameter1[289];
     --CurrentThread->KernelApcDisable;
     v7 = 0;
-    ExAcquirePushLockExclusiveEx(v3, 0);
+    ExAcquirePushLockExclusiveEx(&v3->Count, 0);
     v8 = BugCheckParameter1[292];
     if ( v8 >> 61 != 3 && BugCheckParameter1[291] <= (unsigned __int64)v10 )
     {
@@ -60,7 +60,7 @@ __int64 __fastcall PsSetProcessTelemetryAppState(unsigned __int64 *BugCheckParam
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v3);
+      ExfTryToWakePushLock(v3);
     }
     KeAbPostRelease((ULONG_PTR)v3);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);

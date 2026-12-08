@@ -29,7 +29,7 @@ unsigned __int64 __fastcall MiUpdateBootHpatPagesInUse(__int64 a1, _QWORD *a2, _
   unsigned __int64 v16; // r9
   unsigned int v17; // edx
   PVOID v18; // rax
-  unsigned int v19; // [rsp+68h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v19; // [rsp+68h] [rbp+20h] BYREF
 
   if ( !dword_140E36934 )
   {
@@ -66,7 +66,7 @@ unsigned __int64 __fastcall MiUpdateBootHpatPagesInUse(__int64 a1, _QWORD *a2, _
     while ( a2 < v12 )
     {
       v14 = 48 * ((*a2 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-      v19 = 0;
+      v19.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 + 24), 0x3FuLL) )
       {
         do

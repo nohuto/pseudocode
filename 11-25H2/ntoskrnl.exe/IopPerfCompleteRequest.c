@@ -58,8 +58,8 @@ __int64 __fastcall IopPerfCompleteRequest(__int64 BugCheckParameter1, unsigned _
     if ( *((_QWORD *)v8 + 5) )
     {
       if ( (IopPerfStatus & 2) != 0
-        && IopIrpHasExtensionType(BugCheckParameter1, 1u)
-        && !IopIrpHasExtensionType(BugCheckParameter1, 4u) )
+        && IopIrpHasExtensionType((PIRP)BugCheckParameter1, 1u)
+        && !IopIrpHasExtensionType((PIRP)BugCheckParameter1, 4u) )
       {
         IopProcessIoTracking(
           *(_QWORD *)&SharedUserData.SystemTime.LowPart - *(_QWORD *)(*(_QWORD *)(BugCheckParameter1 + 200) + 40LL),

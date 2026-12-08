@@ -50,7 +50,7 @@ __int64 __fastcall HalpDmaAllocateContiguousPagesFromContiguousPoolV3(
     v11 = *(_DWORD *)(a2 + 212);
     if ( v10 <= v11 )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&v29);
+      KxReleaseQueuedSpinLock(&v29);
       OldIrql = v29.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -105,7 +105,7 @@ LABEL_11:
     }
   }
 LABEL_21:
-  KxReleaseQueuedSpinLock((signed __int64)&v29);
+  KxReleaseQueuedSpinLock(&v29);
   v21 = v29.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

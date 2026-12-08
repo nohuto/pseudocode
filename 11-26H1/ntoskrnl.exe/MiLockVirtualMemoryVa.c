@@ -33,7 +33,7 @@ __int64 __fastcall MiLockVirtualMemoryVa(__int64 a1, __int64 a2)
   __int64 v15; // rax
   int v16; // eax
   unsigned int EffectivePagePriorityThread; // ebx
-  unsigned int v18; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v18; // [rsp+80h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)(a1 + 104);
   v4 = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(v2 + 174));
@@ -91,7 +91,7 @@ LABEL_6:
   if ( !v16 )
   {
     EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)KeGetCurrentThread());
-    v18 = 0;
+    v18.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
     {
       do

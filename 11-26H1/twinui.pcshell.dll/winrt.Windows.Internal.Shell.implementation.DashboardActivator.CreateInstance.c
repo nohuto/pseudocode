@@ -53,7 +53,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardAct
   int v28[2]; // [rsp+20h] [rbp-C8h] BYREF
   void (__fastcall ***v29)(_QWORD, __int64 *, __int64 *); // [rsp+28h] [rbp-C0h] BYREF
   signed int v30; // [rsp+30h] [rbp-B8h] BYREF
-  void (__fastcall ***v31)(_QWORD, __int64 *, __int64 *); // [rsp+38h] [rbp-B0h] BYREF
+  struct IUnknown v31; // [rsp+38h] [rbp-B0h] BYREF
   int v32[2]; // [rsp+40h] [rbp-A8h] BYREF
   __int64 v33; // [rsp+48h] [rbp-A0h]
   unsigned int v34; // [rsp+50h] [rbp-98h] BYREF

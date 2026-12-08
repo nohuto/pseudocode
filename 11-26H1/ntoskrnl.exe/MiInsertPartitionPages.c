@@ -26,33 +26,33 @@
 __int64 __fastcall MiInsertPartitionPages(ULONG_PTR *a1, ULONG_PTR *a2, __int64 a3, unsigned __int64 a4)
 {
   ULONG_PTR *v5; // r15
-  __int64 *v8; // r12
+  struct _LIST_ENTRY *v8; // r12
   char v9; // al
   int updated; // edi
-  _QWORD *v11; // rax
-  _QWORD *v12; // rbx
-  _QWORD *v13; // rax
-  _QWORD *v14; // rcx
-  _QWORD *v15; // rax
+  struct _LIST_ENTRY *Flink; // rax
+  struct _LIST_ENTRY *v12; // rbx
+  struct _LIST_ENTRY *Blink; // rax
+  struct _LIST_ENTRY *v14; // rcx
+  struct _LIST_ENTRY *v15; // rax
   int v16; // ecx
   int v17; // eax
   int v18; // eax
-  _QWORD *v19; // rax
-  _QWORD *v20; // rcx
-  _QWORD *v21; // rbx
+  struct _LIST_ENTRY *v19; // rax
+  struct _LIST_ENTRY *v20; // rcx
+  struct _LIST_ENTRY *v21; // rbx
   __m128i v22; // xmm0
   __int64 v23; // xmm1_8
-  _QWORD *v24; // rax
-  _QWORD *v25; // rax
-  _QWORD *v26; // r14
-  _QWORD *v27; // rax
-  _QWORD *v28; // rax
-  _QWORD *v29; // rbx
-  _QWORD *v30; // rax
-  _QWORD *v31; // r13
-  _QWORD *v32; // r15
-  _QWORD *v33; // rax
-  __int64 v34; // r15
+  struct _LIST_ENTRY *v24; // rax
+  struct _LIST_ENTRY *v25; // rax
+  struct _LIST_ENTRY *v26; // r14
+  struct _LIST_ENTRY *v27; // rax
+  struct _LIST_ENTRY *v28; // rax
+  struct _LIST_ENTRY *v29; // rbx
+  struct _LIST_ENTRY *v30; // rax
+  struct _LIST_ENTRY *v31; // r13
+  struct _LIST_ENTRY *v32; // r15
+  struct _LIST_ENTRY *v33; // rax
+  struct _LIST_ENTRY *v34; // r15
   int inserted; // eax
   __m128i v37[4]; // [rsp+20h] [rbp-79h] BYREF
   __int64 v38; // [rsp+60h] [rbp-39h]
@@ -68,39 +68,39 @@ __int64 __fastcall MiInsertPartitionPages(ULONG_PTR *a1, ULONG_PTR *a2, __int64 
   v5 = a2;
   memset_0(v37, 0, 0x48uLL);
   memset_0(v39, 0, 0x48uLL);
-  v8 = *(__int64 **)a3;
+  v8 = *(struct _LIST_ENTRY **)a3;
   v9 = *(_DWORD *)(a3 + 24) & 0xC;
   v44 = 0LL;
   v37[0].m128i_i64[1] = (__int64)a1;
   v37[0].m128i_i64[0] = (__int64)v5;
-  if ( v9 == 4 && !(unsigned int)MiDuplicatePartitionNodeTree(&v44, (_QWORD **)v8) )
+  if ( v9 == 4 && !(unsigned int)MiDuplicatePartitionNodeTree(&v44, v8) )
   {
     goto LABEL_3;
   }
   updated = 0;
   if ( (*(_DWORD *)(a3 + 24) & 2) != 0 )
   {
-    v11 = (_QWORD *)*v8;
+    Flink = v8->Flink;
     v12 = 0LL;
-    while ( v11 )
+    while ( Flink )
     {
-      v12 = v11;
-      v11 = (_QWORD *)*v11;
+      v12 = Flink;
+      Flink = Flink->Flink;
     }
     while ( v12 )
     {
-      v13 = (_QWORD *)v12[1];
+      Blink = v12->Blink;
       v14 = v12;
-      if ( v13 )
+      if ( Blink )
       {
-        v12 = (_QWORD *)v12[1];
-        if ( *v13 )
+        v12 = v12->Blink;
+        if ( Blink->Flink )
         {
           do
           {
-            v12 = (_QWORD *)*v12;
+            v12 = v12->Flink;
           }
-          while ( *v12 );
+          while ( v12->Flink );
         }
       }
       else
@@ -108,9 +108,9 @@ __int64 __fastcall MiInsertPartitionPages(ULONG_PTR *a1, ULONG_PTR *a2, __int64 
         do
         {
           v15 = v12;
-          v12 = (_QWORD *)(v12[2] & 0xFFFFFFFFFFFFFFFCuLL);
+          v12 = (struct _LIST_ENTRY *)((unsigned __int64)v12[1].Flink & 0xFFFFFFFFFFFFFFFCuLL);
         }
-        while ( v12 && (_QWORD *)*v12 != v15 );
+        while ( v12 && v12->Flink != v15 );
       }
       MiActOnPartitionNodePages(v14, 0xAu, 0, (__int64)v37);
     }
@@ -120,7 +120,7 @@ __int64 __fastcall MiInsertPartitionPages(ULONG_PTR *a1, ULONG_PTR *a2, __int64 
   {
     if ( v16 )
     {
-      updated = MiUpdatePartitionLargePfnBitMap((__int64)a1, (_QWORD **)v8);
+      updated = MiUpdatePartitionLargePfnBitMap((__int64)a1, v8);
       if ( updated < 0 )
       {
         goto LABEL_73;
@@ -138,10 +138,10 @@ LABEL_3:
         goto LABEL_73;
       }
       *(_DWORD *)(a3 + 24) |= 4u;
-      updated = MiFreePartitionTree((__int64)v5, v8, *(_DWORD *)(a3 + 24), 1);
+      updated = MiFreePartitionTree((__int64)v5, (__int64 *)v8, *(_DWORD *)(a3 + 24), 1);
       if ( updated < 0 )
       {
-        MiFreePartitionTree((__int64)a1, v8, 1025, 1);
+        MiFreePartitionTree((__int64)a1, (__int64 *)v8, 1025, 1);
         goto LABEL_73;
       }
       v5 = 0LL;
@@ -160,7 +160,7 @@ LABEL_3:
     {
       if ( (v17 & 0x10) == 0 )
       {
-        MiClearPartitionPageBitMap((__int64)a1, (_QWORD **)v8);
+        MiClearPartitionPageBitMap((__int64)a1, v8);
       }
       MiReflectCommitRemovedFromPartition((__int64)a1, a4);
     }
@@ -169,7 +169,7 @@ LABEL_3:
   {
     goto LABEL_54;
   }
-  updated = MiFreePartitionTree((__int64)v5, v8, *(_DWORD *)(a3 + 24), 1);
+  updated = MiFreePartitionTree((__int64)v5, (__int64 *)v8, *(_DWORD *)(a3 + 24), 1);
   if ( (*(_DWORD *)(a3 + 24) & 4) != 0 )
   {
     MiRemovePhysicalMemoryBatchComplete();
@@ -179,14 +179,14 @@ LABEL_3:
     v18 = *(_DWORD *)(a3 + 24);
     if ( (v18 & 0x10) != 0 )
     {
-      v19 = (_QWORD *)*v8;
+      v19 = v8->Flink;
       v20 = 0LL;
       while ( v19 )
       {
         v20 = v19;
-        v19 = (_QWORD *)*v19;
+        v19 = v19->Flink;
       }
-      MiInsertHugeRangeInPartition(v20[3] & 0x3FFFFFFFFFFFFFFFLL, 0);
+      MiInsertHugeRangeInPartition((__int64)v20[1].Blink & 0x3FFFFFFFFFFFFFFFLL, 0);
       goto LABEL_73;
     }
     v5 = a1;
@@ -200,27 +200,27 @@ LABEL_3:
     *(_DWORD *)(a3 + 24) = v18 & 0xFFFFFFFB;
     v42 = v22;
     v43 = v23;
-    v24 = (_QWORD *)*v8;
+    v24 = v8->Flink;
     v45 = a1;
     while ( v24 )
     {
       v21 = v24;
-      v24 = (_QWORD *)*v24;
+      v24 = v24->Flink;
     }
     while ( v21 )
     {
-      v25 = (_QWORD *)v21[1];
+      v25 = v21->Blink;
       v26 = v21;
       if ( v25 )
       {
-        v21 = (_QWORD *)v21[1];
-        if ( *v25 )
+        v21 = v21->Blink;
+        if ( v25->Flink )
         {
           do
           {
-            v21 = (_QWORD *)*v21;
+            v21 = v21->Flink;
           }
-          while ( *v21 );
+          while ( v21->Flink );
         }
       }
       else
@@ -228,11 +228,11 @@ LABEL_3:
         do
         {
           v27 = v21;
-          v21 = (_QWORD *)(v21[2] & 0xFFFFFFFFFFFFFFFCuLL);
+          v21 = (struct _LIST_ENTRY *)((unsigned __int64)v21[1].Flink & 0xFFFFFFFFFFFFFFFCuLL);
         }
-        while ( v21 && (_QWORD *)*v21 != v27 );
+        while ( v21 && v21->Flink != v27 );
       }
-      RtlNumberOfSetBitsEx(v26 + 4);
+      RtlNumberOfSetBitsEx((__int64 *)&v26[2]);
       if ( (*(_DWORD *)(a3 + 24) & 2) != 0 )
       {
         MiActOnPartitionNodePages(v26, 0xAu, 0, (__int64)v39);
@@ -241,30 +241,30 @@ LABEL_3:
 LABEL_54:
     if ( v5 )
     {
-      v28 = (_QWORD *)*v8;
+      v28 = v8->Flink;
       v29 = 0LL;
       while ( v28 )
       {
         v29 = v28;
-        v28 = (_QWORD *)*v28;
+        v28 = v28->Flink;
       }
       if ( v29 )
       {
         do
         {
-          v30 = (_QWORD *)v29[1];
+          v30 = v29->Blink;
           v31 = v29;
           v32 = v29;
           if ( v30 )
           {
-            v29 = (_QWORD *)v29[1];
-            if ( *v30 )
+            v29 = v29->Blink;
+            if ( v30->Flink )
             {
               do
               {
-                v29 = (_QWORD *)*v29;
+                v29 = v29->Flink;
               }
-              while ( *v29 );
+              while ( v29->Flink );
             }
           }
           else
@@ -272,19 +272,19 @@ LABEL_54:
             do
             {
               v33 = v29;
-              v29 = (_QWORD *)(v29[2] & 0xFFFFFFFFFFFFFFFCuLL);
+              v29 = (struct _LIST_ENTRY *)((unsigned __int64)v29[1].Flink & 0xFFFFFFFFFFFFFFFCuLL);
             }
-            while ( v29 && (_QWORD *)*v29 != v33 );
+            while ( v29 && v29->Flink != v33 );
           }
           RtlAvlRemoveNode(v8, (__int64)v31);
-          v34 = v32[3];
+          v34 = v32[1].Blink;
           inserted = MiInsertPartitionPageNodes(v45, a3, v31, &v44);
           if ( inserted < 0 && updated >= 0 )
           {
             updated = inserted;
             if ( (*(_DWORD *)(a3 + 24) & 0x10) != 0 )
             {
-              MiInsertHugeRangeInPartition(v34 & 0x3FFFFFFFFFFFFFFFLL, 0);
+              MiInsertHugeRangeInPartition((unsigned __int64)v34 & 0x3FFFFFFFFFFFFFFFLL, 0);
             }
           }
         }

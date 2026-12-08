@@ -59,7 +59,7 @@ __int64 __fastcall CSnapComponentTelemetry::SendSnapFillTypeEvent(int *a1, int a
     }
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
   }
-  v11 = !Geometry::operator==(a1 + 8, a1 + 4) + 1;
+  v11 = !Geometry::operator==(a1 + 8, (struct tagRECT *)a1 + 1) + 1;
   if ( a3 )
   {
     v12 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a3 + 80LL))(a3);

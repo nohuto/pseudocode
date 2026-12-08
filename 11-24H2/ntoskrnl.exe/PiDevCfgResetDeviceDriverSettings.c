@@ -22,7 +22,7 @@
 
 __int64 __fastcall PiDevCfgResetDeviceDriverSettings(__int64 a1, __int64 a2, _QWORD *a3, void *a4, PGUID Guid)
 {
-  __int64 *v5; // rbx
+  const DEVPROPKEY **v5; // rbx
   __int64 v8; // rdi
   wchar_t *Buffer; // r12
   int v10; // r15d
@@ -53,7 +53,7 @@ __int64 __fastcall PiDevCfgResetDeviceDriverSettings(__int64 a1, __int64 a2, _QW
   UNICODE_STRING DestinationString; // [rsp+B0h] [rbp-11h] BYREF
   __int128 Source2; // [rsp+C0h] [rbp-1h] BYREF
 
-  v5 = (__int64 *)&off_140FD9E20;
+  v5 = (const DEVPROPKEY **)&off_140FD9E20;
   v35 = a4;
   v30 = a1;
   Handle = 0LL;

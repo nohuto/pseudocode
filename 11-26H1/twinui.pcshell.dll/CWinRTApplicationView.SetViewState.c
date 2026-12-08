@@ -19,11 +19,11 @@ __int64 __fastcall CWinRTApplicationView::SetViewState(CWinRTApplicationView *th
   int v6; // eax
   unsigned int v7; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v10; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v10; // [rsp+40h] [rbp+8h] BYREF
   HWND hWnd; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = a2;
-  v10 = 0LL;
+  v10.lpVtbl = 0LL;
   v3 = *((_QWORD *)this + 26);
   v4 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v3 + 24LL);
   v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v10);
@@ -32,7 +32,7 @@ __int64 __fastcall CWinRTApplicationView::SetViewState(CWinRTApplicationView *th
   if ( v6 >= 0 )
   {
     hWnd = 0LL;
-    (*(void (__fastcall **)(__int64, HWND *))(*(_QWORD *)v10 + 32LL))(v10, &hWnd);
+    (*((void (__fastcall **)(IUnknownVtbl *, HWND *))v10.lpVtbl->QueryInterface + 4))(v10.lpVtbl, &hWnd);
     PostMessageW(hWnd, 0x112u, v2, 0LL);
     v7 = 0;
   }
@@ -44,6 +44,6 @@ __int64 __fastcall CWinRTApplicationView::SetViewState(CWinRTApplicationView *th
       (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
       (const char *)(unsigned int)v6);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
   return v7;
 }

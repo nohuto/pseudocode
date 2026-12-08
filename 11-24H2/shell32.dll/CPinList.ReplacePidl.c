@@ -46,12 +46,12 @@ __int64 __fastcall CPinList::ReplacePidl(
   int v19; // edi
   __int128 v20; // xmm1
   int v21; // ebx
-  struct _DSA *v22; // rcx
+  HDSA v22; // rcx
   int v23; // eax
   const ITEMIDLIST **ItemPtr; // rax
   int TimestampFromPidl; // eax
   int v26; // ecx
-  struct _DSA *v27; // rcx
+  HDSA v27; // rcx
   int v28; // eax
   int v29; // r14d
   int v30; // eax

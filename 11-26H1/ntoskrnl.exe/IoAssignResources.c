@@ -37,7 +37,7 @@ NTSTATUS __stdcall IoAssignResources(
   __int64 v27; // rcx
   __int64 v28; // r8
   SIZE_T v29; // r9
-  PIO_RESOURCE_REQUIREMENTS_LIST v30; // r9
+  struct _IO_RESOURCE_REQUIREMENTS_LIST *v30; // r9
 
   if ( DeviceObject )
   {
@@ -131,10 +131,5 @@ NTSTATUS __stdcall IoAssignResources(
   {
     *AllocatedResources = 0LL;
   }
-  return IopLegacyResourceAllocation(
-           2,
-           DriverObject,
-           (__int64)DeviceObject,
-           (__int64)v30,
-           (const void **)AllocatedResources);
+  return IopLegacyResourceAllocation(2, DriverObject, (__int64)DeviceObject, v30, (const void **)AllocatedResources);
 }

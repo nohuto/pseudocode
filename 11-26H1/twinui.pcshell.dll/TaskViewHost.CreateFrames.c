@@ -33,21 +33,21 @@ __int64 __fastcall TaskViewHost::CreateFrames(TaskViewHost *this)
   int v10; // esi
   struct IImmersiveMonitor *v11; // rbx
   int FrameForMonitor; // eax
-  __int64 v14[2]; // [rsp+20h] [rbp-40h] BYREF
+  struct tagRECT v14; // [rsp+20h] [rbp-40h] BYREF
   unsigned int v15; // [rsp+30h] [rbp-30h] BYREF
   __int64 v16[2]; // [rsp+38h] [rbp-28h] BYREF
   unsigned int v17; // [rsp+48h] [rbp-18h] BYREF
   __int128 v18; // [rsp+50h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+28h]
   struct IImmersiveMonitor *v20; // [rsp+90h] [rbp+30h] BYREF
-  __int64 v21; // [rsp+98h] [rbp+38h] BYREF
+  struct IObjectArray *v21; // [rsp+98h] [rbp+38h] BYREF
   struct IImmersiveMonitor *v22; // [rsp+A0h] [rbp+40h] BYREF
 
   v21 = 0LL;
   v2 = (__int64 *)*((_QWORD *)this + 29);
   v3 = *v2;
   v21 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v3 + 112))(v2, &v21);
+  v4 = (*(__int64 (__fastcall **)(__int64 *, struct IObjectArray **))(v3 + 112))(v2, &v21);
   v5 = v4;
   if ( v4 < 0 )
   {
@@ -99,7 +99,7 @@ LABEL_14:
     MicrosoftTelemetryAssertTriggeredNoArgs();
   }
   v10 = 0;
-  v4 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v21 + 24LL))(v21, (char *)this + 744);
+  v4 = ((__int64 (__fastcall *)(struct IObjectArray *, char *))v21->lpVtbl->GetCount)(v21, (char *)this + 744);
   v5 = v4;
   if ( v4 < 0 )
   {
@@ -107,13 +107,13 @@ LABEL_14:
     goto LABEL_14;
   }
   details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-    (__int64)v14,
+    &v14,
     v21);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::begin(
-    (__int64)v14,
+    (__int64)&v14,
     (__int64)&v15);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::end(
-    (__int64)v14,
+    (__int64)&v14,
     (__int64)&v17);
   while ( 1 )
   {
@@ -121,8 +121,8 @@ LABEL_14:
     {
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v16);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v14);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14.left);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v21);
       return 0LL;
     }
     details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::Iterator::operator*(
@@ -160,8 +160,8 @@ LABEL_14:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v16);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v14);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14.left);
 LABEL_26:
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v21);
   return v5;
 }

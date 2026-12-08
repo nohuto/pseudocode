@@ -42,7 +42,7 @@ void __fastcall MiUnlockControlAreaSectionExtend(ULONG_PTR a1, __int64 a2)
       v8 = (__int64 *)*v6;
       if ( v6 != (__int64 *)a2 )
       {
-        KeSignalGate((__int64)(v6 + 3), 1);
+        KeSignalGate((_KGATE *)v6 + 1, 1);
       }
       v6 = v8;
     }

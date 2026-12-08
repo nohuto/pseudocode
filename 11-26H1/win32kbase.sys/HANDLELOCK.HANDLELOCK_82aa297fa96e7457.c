@@ -20,7 +20,7 @@ __int64 *__fastcall HANDLELOCK::HANDLELOCK(__int64 *a1, unsigned int a2, char a3
   __int64 v10; // rbx
   __int64 v11; // rsi
   __int64 v12; // r14
-  unsigned int *v13; // rax
+  __int64 v13; // rax
   __int64 v14; // rax
   unsigned int v15; // ebx
   ThreadRestrictNewHandlesRegion *v17; // rcx
@@ -50,9 +50,9 @@ __int64 *__fastcall HANDLELOCK::HANDLELOCK(__int64 *a1, unsigned int a2, char a3
   {
     v12 = 0LL;
   }
-  v13 = (unsigned int *)a1[2];
+  v13 = a1[2];
   *((_DWORD *)a1 + 2) = 1;
-  v14 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)v13 + 1) + 40LL))(*((_QWORD *)v13 + 1), a2);
+  v14 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(v13 + 8) + 40LL))(*(_QWORD *)(v13 + 8), a2);
   *a1 = v14;
   if ( v14 )
   {

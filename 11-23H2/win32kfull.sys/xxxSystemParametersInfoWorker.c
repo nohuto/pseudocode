@@ -96,7 +96,7 @@ __int64 __fastcall xxxSystemParametersInfoWorker(__int64 a1, unsigned int a2, RE
   int updated; // r12d
   unsigned int v11; // r13d
   unsigned __int32 v12; // r15d
-  unsigned int PointerDeviceSettingsFull; // esi
+  __int64 v13; // rsi
   Gre::Base *v15; // rcx
   int v16; // eax
   __int64 v17; // r10
@@ -157,8 +157,8 @@ __int64 __fastcall xxxSystemParametersInfoWorker(__int64 a1, unsigned int a2, RE
   __int64 v72; // rax
   unsigned int v73; // ebx
   unsigned int v74; // r14d
-  int v75; // edi
-  int v76; // ecx
+  signed int v75; // edi
+  signed int v76; // ecx
   __int32 v77; // ecx
   __int64 v78; // rax
   __int64 v79; // rcx
@@ -193,134 +193,133 @@ __int64 __fastcall xxxSystemParametersInfoWorker(__int64 a1, unsigned int a2, RE
   char v108; // dl
   __int64 v109; // rdx
   __int64 v110; // rcx
-  __int64 v111; // r8
   __int64 DispInfo; // rax
-  struct CMonitorTopology *v113; // rdx
-  __int64 v114; // r9
-  char v115; // dl
+  struct CMonitorTopology *v112; // rdx
+  __int64 v113; // r9
+  char v114; // dl
+  __int64 v115; // rax
   __int64 v116; // rax
-  __int64 v117; // rax
-  RECT *v118; // rdi
-  unsigned int v119; // eax
-  RECT *v120; // rbx
-  LONG v121; // ecx
-  int v122; // edx
-  struct tagMOUSEKEYS *v123; // rbx
-  LONG v124; // edx
-  unsigned int v125; // eax
-  int v126; // edx
-  struct _UNICODE_STRING *v127; // rdi
-  __int64 v128; // rdx
-  __int64 v129; // r8
+  RECT *v117; // rdi
+  unsigned int v118; // eax
+  RECT *v119; // rbx
+  LONG v120; // ecx
+  int v121; // edx
+  struct tagMOUSEKEYS *v122; // rbx
+  LONG v123; // edx
+  unsigned int v124; // eax
+  int v125; // edx
+  struct _UNICODE_STRING *v126; // rdi
+  __int64 v127; // rdx
+  __int64 v128; // r8
   __int64 dwFlags; // rcx
-  __int64 v131; // rdi
-  __int64 v132; // rdx
-  __int64 v133; // rcx
-  __int64 v134; // r8
-  __int16 v135; // bx
-  __int64 v136; // rdx
-  __int64 v137; // rcx
-  __int64 v138; // r8
-  RECT *v139; // rdx
-  _OWORD *v140; // rax
-  unsigned __int16 *v141; // rcx
-  unsigned int v142; // ecx
+  __int64 v130; // rdi
+  __int64 v131; // rdx
+  __int64 v132; // rcx
+  __int64 v133; // r8
+  __int16 v134; // bx
+  __int64 v135; // rdx
+  __int64 v136; // rcx
+  __int64 v137; // r8
+  RECT *v138; // rdx
+  _OWORD *v139; // rax
+  unsigned __int16 *v140; // rcx
+  unsigned int v141; // ecx
+  const wchar_t *v142; // r9
   const wchar_t *v143; // r9
-  const wchar_t *v144; // r9
-  RECT *v145; // rbx
-  LONG v146; // edx
-  unsigned int v147; // eax
-  LONG v148; // edx
-  struct _UNICODE_STRING *v149; // rdi
-  unsigned int v150; // r14d
-  __int64 v151; // rax
-  __int64 v152; // rdi
-  const wchar_t *v153; // rbx
-  const wchar_t *v154; // r9
-  int v155; // r12d
-  unsigned int v156; // eax
-  RECT *v157; // rcx
-  int v158; // ecx
-  InteractiveControlManager *v159; // rax
-  __int64 v160; // r8
-  __int64 v161; // r9
-  InteractiveControlManager *v162; // rax
-  __int64 v163; // r9
-  int v164; // edi
-  LONG v165; // r8d
-  BOOL v166; // edx
-  int v167; // ecx
-  __int64 v168; // rcx
-  const wchar_t *v169; // rcx
-  int v170; // eax
+  RECT *v144; // rbx
+  LONG v145; // edx
+  unsigned int v146; // eax
+  LONG v147; // edx
+  struct _UNICODE_STRING *v148; // rdi
+  unsigned int v149; // r14d
+  __int64 v150; // rax
+  __int64 v151; // rdi
+  const wchar_t *v152; // rbx
+  const wchar_t *v153; // r9
+  int v154; // r12d
+  unsigned int v155; // eax
+  RECT *v156; // rcx
+  int v157; // ecx
+  InteractiveControlManager *v158; // rax
+  __int64 v159; // r8
+  __int64 v160; // r9
+  InteractiveControlManager *v161; // rax
+  __int64 v162; // r9
+  int v163; // edi
+  LONG v164; // r8d
+  BOOL v165; // edx
+  int v166; // ecx
+  __int64 v167; // rcx
+  const wchar_t *v168; // rcx
+  int v169; // eax
   unsigned int ProfileValue; // eax
-  unsigned int v172; // r13d
-  int v173; // edx
-  int *v174; // rcx
+  unsigned int v171; // r13d
+  int v172; // edx
+  int *v173; // rcx
+  int v174; // eax
   int v175; // eax
-  int v176; // eax
-  int v177; // edx
+  int v176; // edx
+  CursorApiRouter *v177; // rcx
   CursorApiRouter *v178; // rcx
-  CursorApiRouter *v179; // rcx
+  __int64 v179; // rax
   __int64 v180; // rax
-  __int64 v181; // rax
-  void *v182; // rax
-  __int64 v183; // rax
-  __int64 v184; // rbx
-  __int64 v185; // rax
-  int v186; // ebx
-  _DWORD *v187; // rax
-  int v188; // ebx
-  __int64 v189; // rcx
-  unsigned int *v190; // rax
-  char v191; // r14
-  char v192; // r15
-  BOOL v193; // ebx
-  int *v194; // [rsp+20h] [rbp-488h]
+  void *v181; // rax
+  __int64 v182; // rax
+  __int64 v183; // rbx
+  __int64 v184; // rax
+  int v185; // ebx
+  _DWORD *v186; // rax
+  int v187; // ebx
+  __int64 v188; // rcx
+  unsigned int *v189; // rax
+  char v190; // r14
+  char v191; // r15
+  _BOOL8 v192; // rbx
+  int *v193; // [rsp+20h] [rbp-488h]
   __int64 MessageFlags; // [rsp+28h] [rbp-480h]
   __int64 MessageFlagsa; // [rsp+28h] [rbp-480h]
-  __int64 v197; // [rsp+30h] [rbp-478h]
+  __int64 v196; // [rsp+30h] [rbp-478h]
   LPGUID MessageGuid; // [rsp+38h] [rbp-470h]
-  unsigned int v199; // [rsp+90h] [rbp-418h]
+  unsigned int v198; // [rsp+90h] [rbp-418h]
   RECT *lprcSrc1; // [rsp+98h] [rbp-410h] BYREF
-  int v201; // [rsp+A0h] [rbp-408h] BYREF
-  int v202; // [rsp+A4h] [rbp-404h] BYREF
-  __int64 v203; // [rsp+A8h] [rbp-400h] BYREF
-  wchar_t *v204; // [rsp+B0h] [rbp-3F8h] BYREF
-  __m128i v205; // [rsp+B8h] [rbp-3F0h] BYREF
-  __int128 v206; // [rsp+C8h] [rbp-3E0h] BYREF
-  __int64 v207; // [rsp+D8h] [rbp-3D0h]
-  __int32 v208; // [rsp+E0h] [rbp-3C8h] BYREF
-  _QWORD *v209; // [rsp+E8h] [rbp-3C0h] BYREF
-  int v210; // [rsp+F0h] [rbp-3B8h] BYREF
-  int v211; // [rsp+F8h] [rbp-3B0h] BYREF
-  __int64 v212; // [rsp+100h] [rbp-3A8h] BYREF
-  LONG v213; // [rsp+108h] [rbp-3A0h] BYREF
-  LONG v214; // [rsp+10Ch] [rbp-39Ch] BYREF
-  int v215; // [rsp+110h] [rbp-398h] BYREF
-  int v216; // [rsp+114h] [rbp-394h] BYREF
-  int v217; // [rsp+118h] [rbp-390h] BYREF
-  int v218; // [rsp+11Ch] [rbp-38Ch] BYREF
-  __int64 v219; // [rsp+120h] [rbp-388h] BYREF
-  __int128 v220; // [rsp+130h] [rbp-378h]
-  __int128 v221; // [rsp+140h] [rbp-368h]
-  __m128i v222; // [rsp+158h] [rbp-350h] BYREF
+  int v200; // [rsp+A0h] [rbp-408h] BYREF
+  int v201; // [rsp+A4h] [rbp-404h] BYREF
+  __int64 v202; // [rsp+A8h] [rbp-400h] BYREF
+  wchar_t *v203; // [rsp+B0h] [rbp-3F8h] BYREF
+  __m128i v204; // [rsp+B8h] [rbp-3F0h] BYREF
+  __int128 v205; // [rsp+C8h] [rbp-3E0h] BYREF
+  __int64 v206; // [rsp+D8h] [rbp-3D0h]
+  __int32 v207; // [rsp+E0h] [rbp-3C8h] BYREF
+  _QWORD *v208; // [rsp+E8h] [rbp-3C0h] BYREF
+  int v209; // [rsp+F0h] [rbp-3B8h] BYREF
+  int v210; // [rsp+F8h] [rbp-3B0h] BYREF
+  __int64 v211; // [rsp+100h] [rbp-3A8h] BYREF
+  LONG v212; // [rsp+108h] [rbp-3A0h] BYREF
+  LONG v213; // [rsp+10Ch] [rbp-39Ch] BYREF
+  int v214; // [rsp+110h] [rbp-398h] BYREF
+  int v215; // [rsp+114h] [rbp-394h] BYREF
+  int v216; // [rsp+118h] [rbp-390h] BYREF
+  int v217; // [rsp+11Ch] [rbp-38Ch] BYREF
+  __int64 v218; // [rsp+120h] [rbp-388h] BYREF
+  __int128 v219; // [rsp+130h] [rbp-378h]
+  __int128 v220; // [rsp+140h] [rbp-368h]
+  __m128i v221; // [rsp+158h] [rbp-350h] BYREF
   tagRECT rcDst; // [rsp+168h] [rbp-340h] BYREF
   RECT rcSrc2; // [rsp+180h] [rbp-328h] BYREF
-  RECT v225; // [rsp+190h] [rbp-318h] BYREF
-  __int128 v226; // [rsp+1A0h] [rbp-308h]
-  unsigned __int16 v227[40]; // [rsp+1B0h] [rbp-2F8h] BYREF
-  _WORD v228[40]; // [rsp+200h] [rbp-2A8h] BYREF
-  _BYTE v229[528]; // [rsp+250h] [rbp-258h] BYREF
+  RECT v224; // [rsp+190h] [rbp-318h] BYREF
+  __int128 v225; // [rsp+1A0h] [rbp-308h]
+  unsigned __int16 v226[40]; // [rsp+1B0h] [rbp-2F8h] BYREF
+  _WORD v227[40]; // [rsp+200h] [rbp-2A8h] BYREF
+  _BYTE v228[528]; // [rsp+250h] [rbp-258h] BYREF
 
-  v205.m128i_i32[0] = a4;
+  v204.m128i_i32[0] = a4;
   v5 = a1;
-  v199 = a1;
-  v211 = a1;
+  v198 = a1;
+  v210 = a1;
   lprcSrc1 = a3;
   CurrentProcessWin32Process = (_QWORD *)PsGetCurrentProcessWin32Process(a1);
   v8 = (__int64)CurrentProcessWin32Process;
-  v209 = CurrentProcessWin32Process;
+  v208 = CurrentProcessWin32Process;
   v9 = 0LL;
   if ( CurrentProcessWin32Process )
   {
@@ -328,20 +327,20 @@ __int64 __fastcall xxxSystemParametersInfoWorker(__int64 a1, unsigned int a2, RE
     {
       v8 = 0LL;
     }
-    v209 = (_QWORD *)v8;
+    v208 = (_QWORD *)v8;
   }
   updated = 0;
-  v201 = 0;
-  v11 = v205.m128i_i8[0] & 1;
-  v12 = ((unsigned __int32)v205.m128i_i32[0] >> 1) & 1;
-  LODWORD(v212) = v12;
-  PointerDeviceSettingsFull = !(v205.m128i_i8[0] & 1);
-  v202 = PointerDeviceSettingsFull;
-  v205.m128i_i32[0] = v205.m128i_i16[0] & 0x8000;
-  HIDWORD(v203) = 0;
+  v200 = 0;
+  v11 = v204.m128i_i8[0] & 1;
+  v12 = ((unsigned __int32)v204.m128i_i32[0] >> 1) & 1;
+  LODWORD(v211) = v12;
+  LODWORD(v13) = !(v204.m128i_i8[0] & 1);
+  v201 = v13;
+  v204.m128i_i32[0] = v204.m128i_i16[0] & 0x8000;
+  HIDWORD(v202) = 0;
+  v205 = 0LL;
   v206 = 0LL;
-  v207 = 0LL;
-  v228[0] = 0;
+  v227[0] = 0;
   switch ( v5 )
   {
     case 7u:
@@ -367,7 +366,7 @@ __int64 __fastcall xxxSystemParametersInfoWorker(__int64 a1, unsigned int a2, RE
     case 0x56u:
       return 1LL;
     default:
-      v210 = v5 & 1;
+      v209 = v5 & 1;
       if ( (v5 & 1) == 0 || v5 != 8193 || *(int *)(v8 + 12) < 0 )
       {
         goto LABEL_12;
@@ -378,7 +377,7 @@ LABEL_253:
         UserSetLastError(87);
         return 0LL;
       }
-      v8 = (__int64)v209;
+      v8 = (__int64)v208;
 LABEL_12:
       v15 = (Gre::Base *)gpepCSRSS;
       if ( *(_QWORD *)v8 != gpepCSRSS )
@@ -389,7 +388,7 @@ LABEL_19:
           if ( (v5 & 0x3000) == 0 || (v5 & 1) == 0 )
           {
 LABEL_22:
-            LODWORD(v203) = 2;
+            LODWORD(v202) = 2;
             if ( RtlAreAllAccessesGranted(*(_DWORD *)(v8 + 680), 2u) )
             {
               v16 = 1;
@@ -403,8 +402,8 @@ LABEL_22:
             {
 LABEL_26:
               v17 = 2LL;
-              v8 = (__int64)v209;
-              if ( (_DWORD)v203 != 2 )
+              v8 = (__int64)v208;
+              if ( (_DWORD)v202 != 2 )
               {
                 goto LABEL_30;
               }
@@ -483,7 +482,7 @@ LABEL_26:
               goto LABEL_19;
           }
         }
-        LODWORD(v203) = 16;
+        LODWORD(v202) = 16;
         if ( (unsigned int)CheckWinstaAttributeAccess(16LL) )
         {
           goto LABEL_26;
@@ -492,8 +491,8 @@ LABEL_26:
       }
       v17 = 2LL;
 LABEL_29:
-      v202 = 1;
-      PointerDeviceSettingsFull = 1;
+      v201 = 1;
+      LODWORD(v13) = 1;
 LABEL_30:
       if ( v5 <= 0x1026 )
       {
@@ -514,11 +513,11 @@ LABEL_30:
             case 2u:
               if ( v11 )
               {
-                RtlLoadStringOrError(105 - (unsigned int)(a2 != 0), (__int64)v227, 10LL, 0LL);
-                updated = FastUpdateWinIni(0LL, 11LL, 9LL, (__int64)v227);
-                PointerDeviceSettingsFull = updated;
+                RtlLoadStringOrError(105 - (unsigned int)(a2 != 0), (__int64)v226, 10LL, 0LL);
+                updated = FastUpdateWinIni(0LL, 11LL, 9LL, (__int64)v226);
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -542,13 +541,13 @@ LABEL_30:
               {
                 goto LABEL_69;
               }
-              ProfileUserName = CreateProfileUserName((__int64)&v206);
-              HIDWORD(v203) = UpdateWinIniInt(ProfileUserName, 0xCu, 0xAu, (unsigned int)lprcSrc1->left);
+              ProfileUserName = CreateProfileUserName((__int64)&v205);
+              HIDWORD(v202) = UpdateWinIniInt(ProfileUserName, 0xCu, 0xAu, (unsigned int)lprcSrc1->left);
               v26 = UpdateWinIniInt(ProfileUserName, 0xCu, 0xBu, (unsigned int)lprcSrc1->top);
               v27 = UpdateWinIniInt(ProfileUserName, 0xCu, 0xCu, (unsigned int)lprcSrc1->right);
-              LODWORD(v203) = v27;
-              v30 = HIDWORD(v203);
-              if ( !HIDWORD(v203) )
+              LODWORD(v202) = v27;
+              v30 = HIDWORD(v202);
+              if ( !HIDWORD(v202) )
               {
                 goto LABEL_64;
               }
@@ -558,7 +557,7 @@ LABEL_30:
               }
               else
               {
-                v31 = SGDGetUserSessionState(HIDWORD(v203), v28, v29);
+                v31 = SGDGetUserSessionState(HIDWORD(v202), v28, v29);
                 UpdateWinIniInt(ProfileUserName, 0xCu, 0xAu, *(unsigned int *)(v31 + 15936));
 LABEL_64:
                 if ( v26 )
@@ -566,16 +565,16 @@ LABEL_64:
                   v32 = SGDGetUserSessionState(v30, v28, v29);
                   UpdateWinIniInt(ProfileUserName, 0xCu, 0xBu, *(unsigned int *)(v32 + 15940));
                 }
-                if ( (_DWORD)v203 )
+                if ( (_DWORD)v202 )
                 {
                   v33 = MouseAccelerationEnabled();
                   UpdateWinIniInt(ProfileUserName, 0xCu, 0xCu, v33);
                 }
               }
-              PointerDeviceSettingsFull = updated;
-              FreeProfileUserName(ProfileUserName, (__int64)&v206);
+              LODWORD(v13) = updated;
+              FreeProfileUserName(ProfileUserName, (__int64)&v205);
 LABEL_69:
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -603,25 +602,25 @@ LABEL_69:
               }
               if ( v40 == (__int64)*(int *)(GetDPIServerInfo() + 4) )
               {
-                PointerDeviceSettingsFull = 1;
+                LODWORD(v13) = 1;
                 v18 = v12;
               }
               else
               {
-                v41 = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v206);
+                v41 = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v205);
                 v42 = v41;
                 if ( v11 )
                 {
                   updated = SetWindowMetricInt(v41, 0x88u, v40);
-                  PointerDeviceSettingsFull = updated;
+                  LODWORD(v13) = updated;
                 }
-                if ( PointerDeviceSettingsFull )
+                if ( (_DWORD)v13 )
                 {
                   xxxSetAndDrawNCMetrics(v42, v40, 0LL);
                   ProcessDpiServerInfo = GetProcessDpiServerInfo();
                   bSetDevDragWidth(*(_QWORD *)(gpDispInfo + 40LL), *(_DWORD *)(ProcessDpiServerInfo + 4) + 3);
                 }
-                FreeProfileUserName((__int64)v42, (__int64)&v206);
+                FreeProfileUserName((__int64)v42, (__int64)&v205);
                 v18 = v12;
               }
               goto LABEL_696;
@@ -638,9 +637,9 @@ LABEL_69:
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 0xDu, 0xDu, v45);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -691,9 +690,9 @@ LABEL_69:
               if ( v11 )
               {
                 updated = SetWindowMetricInt(0LL, 0x40u, v64);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -706,52 +705,52 @@ LABEL_69:
               v18 = v12;
               goto LABEL_696;
             case 0xFu:
-              v204 = (wchar_t *)giScreenSaveTimeOutMs;
+              v203 = (wchar_t *)giScreenSaveTimeOutMs;
               if ( gfSwitchInProgress )
               {
                 return 0LL;
               }
-              if ( gdwRITdaemonLockState && !v205.m128i_i32[0] )
+              if ( gdwRITdaemonLockState && !v204.m128i_i32[0] )
               {
                 goto LABEL_223;
               }
               v75 = 1000 * a2;
-              LODWORD(v203) = v75;
+              LODWORD(v202) = v75;
               v76 = 1000 * GetEasTimeout();
-              v208 = v76;
+              v207 = v76;
               if ( v76 )
               {
-                if ( (HIDWORD(v203) = 1, *(int *)v204 > 0) && v76 < v75 || v75 <= 0 )
+                if ( (HIDWORD(v202) = 1, *(int *)v203 > 0) && v76 < v75 || v75 <= 0 )
                 {
                   UserSetLastError(1260);
                   v11 = 0;
-                  PointerDeviceSettingsFull = 0;
-                  v202 = 0;
+                  LODWORD(v13) = 0;
+                  v201 = 0;
                 }
               }
               if ( !(unsigned int)CheckDesktopPolicy(0LL, 99LL) )
               {
                 goto LABEL_177;
               }
-              if ( !HIDWORD(v203) )
+              if ( !HIDWORD(v202) )
               {
                 goto LABEL_176;
               }
-              v205.m128i_i32[0] = 0;
+              v204.m128i_i32[0] = 0;
               LODWORD(MessageFlags) = 2;
-              v75 = v203;
-              if ( (unsigned int)FastGetProfileIntFromID(0LL, 4LL, 99LL, 0LL, (__int64)&v205, MessageFlags) )
+              v75 = v202;
+              if ( (unsigned int)FastGetProfileIntFromID(0LL, 4LL, 99LL, 0LL, (__int64)&v204, MessageFlags) )
               {
-                v77 = 1000 * v205.m128i_i32[0];
-                v205.m128i_i32[0] = v77;
+                v77 = 1000 * v204.m128i_i32[0];
+                v204.m128i_i32[0] = v77;
                 if ( v77 )
                 {
-                  if ( v77 < v208 && *(int *)v204 > 0 && v77 < (int)v203 )
+                  if ( v77 < v207 && *(int *)v203 > 0 && v77 < (int)v202 )
                   {
                     UserSetLastError(1260);
 LABEL_176:
-                    v202 = 0;
-                    PointerDeviceSettingsFull = 0;
+                    v201 = 0;
+                    LODWORD(v13) = 0;
                     v11 = 0;
                   }
                 }
@@ -760,11 +759,11 @@ LABEL_177:
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0x63u, v75 / 0x3E8u);
+                v200 = updated;
+                LODWORD(v13) = updated;
                 v201 = updated;
-                PointerDeviceSettingsFull = updated;
-                v202 = updated;
               }
-              if ( PointerDeviceSettingsFull )
+              if ( (_DWORD)v13 )
               {
                 if ( !gbBlockSendInputResets )
                 {
@@ -773,14 +772,14 @@ LABEL_177:
                     (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
                    * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64,
                     7LL);
-                  updated = v201;
-                  PointerDeviceSettingsFull = v202;
+                  updated = v200;
+                  LODWORD(v13) = v201;
                 }
-                if ( *(int *)v204 < 0 && !HIDWORD(v203) )
+                if ( *(int *)v203 < 0 && !HIDWORD(v202) )
                 {
                   v75 = -v75;
                 }
-                *(_DWORD *)v204 = v75;
+                *(_DWORD *)v203 = v75;
               }
               v18 = v12;
               goto LABEL_696;
@@ -794,7 +793,7 @@ LABEL_177:
               {
                 return 0LL;
               }
-              if ( gdwRITdaemonLockState && !v205.m128i_i32[0] )
+              if ( gdwRITdaemonLockState && !v204.m128i_i32[0] )
               {
                 goto LABEL_223;
               }
@@ -806,17 +805,17 @@ LABEL_177:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 100LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
-                v202 = 0;
+                LODWORD(v13) = 0;
+                v201 = 0;
               }
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0x64u, a2);
+                v200 = updated;
+                LODWORD(v13) = updated;
                 v201 = updated;
-                PointerDeviceSettingsFull = updated;
-                v202 = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -827,8 +826,8 @@ LABEL_177:
                   (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
                  * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64,
                   7LL);
-                updated = v201;
-                PointerDeviceSettingsFull = v202;
+                updated = v200;
+                LODWORD(v13) = v201;
               }
               if ( giScreenSaveTimeOutMs >= 0 )
               {
@@ -852,11 +851,11 @@ LABEL_219:
               v18 = v12;
               goto LABEL_696;
             case 0x14u:
-              v83 = CreateProfileUserName((__int64)&v206);
+              v83 = CreateProfileUserName((__int64)&v205);
               if ( (unsigned int)CheckDesktopPolicy(v83, 67LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( !v11 )
               {
@@ -864,17 +863,17 @@ LABEL_219:
               }
               if ( a2 == -1 )
               {
-                PointerDeviceSettingsFull = 1;
+                LODWORD(v13) = 1;
               }
               else
               {
-                LODWORD(v197) = 8;
+                LODWORD(v196) = 8;
                 LODWORD(MessageFlags) = 260;
-                FastGetProfileStringFromIDW(v83, 4LL, 67LL, (__int64)word_1C031336C, (__int64)v229, MessageFlags, v197);
+                FastGetProfileStringFromIDW(v83, 4LL, 67LL, (__int64)word_1C031336C, (__int64)v228, MessageFlags, v196);
                 updated = FastUpdateWinIni(v83, 4LL, 67LL, (__int64)lprcSrc1);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
 LABEL_238:
-                if ( !PointerDeviceSettingsFull )
+                if ( !(_DWORD)v13 )
                 {
                   goto LABEL_247;
                 }
@@ -890,43 +889,43 @@ LABEL_238:
                 {
                   goto LABEL_247;
                 }
-                FastUpdateWinIni(v83, 4LL, 67LL, (__int64)v229);
+                FastUpdateWinIni(v83, 4LL, 67LL, (__int64)v228);
               }
-              PointerDeviceSettingsFull = 0;
+              LODWORD(v13) = 0;
               updated = 0;
               goto LABEL_247;
             case 0x15u:
-              v204 = (wchar_t *)lprcSrc1;
+              v203 = (wchar_t *)lprcSrc1;
               if ( a2 == -1 && lprcSrc1 )
               {
                 goto LABEL_253;
               }
-              v84 = CreateProfileUserName((__int64)&v206);
-              v212 = v84;
+              v84 = CreateProfileUserName((__int64)&v205);
+              v211 = v84;
               if ( (unsigned int)CheckDesktopPolicy(v84, 2LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
-              if ( v11 && v204 )
+              if ( v11 && v203 )
               {
-                LODWORD(v197) = 0;
+                LODWORD(v196) = 0;
                 LODWORD(MessageFlags) = 260;
-                FastGetProfileStringFromIDW(v84, 4LL, 2LL, (__int64)word_1C031336C, (__int64)v229, MessageFlags, v197);
-                updated = FastUpdateWinIni(v84, 4LL, 2LL, (__int64)v204);
-                PointerDeviceSettingsFull = updated;
+                FastGetProfileStringFromIDW(v84, 4LL, 2LL, (__int64)word_1C031336C, (__int64)v228, MessageFlags, v196);
+                updated = FastUpdateWinIni(v84, 4LL, 2LL, (__int64)v203);
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_268;
               }
-              if ( !(unsigned int)SetDesktopPattern(v84, v204) )
+              if ( !(unsigned int)SetDesktopPattern(v84, v203) )
               {
-                if ( v11 && v204 )
+                if ( v11 && v203 )
                 {
-                  FastUpdateWinIni(v84, 4LL, 2LL, (__int64)v229);
+                  FastUpdateWinIni(v84, 4LL, 2LL, (__int64)v228);
                 }
-                FreeProfileUserName(v84, (__int64)&v206);
+                FreeProfileUserName(v84, (__int64)&v205);
                 return 0LL;
               }
               xxxSendNotifyMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, 0x15u, 0LL, 0LL, 1);
@@ -937,7 +936,7 @@ LABEL_238:
               }
               xxxInternalInvalidate(v9, (HRGN)1, 0x10485u);
 LABEL_268:
-              FreeProfileUserName(v212, (__int64)&v206);
+              FreeProfileUserName(v211, (__int64)&v205);
               v18 = v12;
               goto LABEL_696;
             case 0x16u:
@@ -948,9 +947,9 @@ LABEL_268:
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 0xDu, 0x6Au, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1006,9 +1005,9 @@ LABEL_105:
               if ( v11 )
               {
                 updated = SetWindowMetricInt(0LL, 0x41u, v73);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1024,9 +1023,9 @@ LABEL_105:
               if ( v11 )
               {
                 updated = SetWindowMetricInt(0LL, 0x42u, a2 != 0);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1051,9 +1050,9 @@ LABEL_105:
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 0xCu, 0x61u, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1064,9 +1063,9 @@ LABEL_105:
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 0xCu, 0x62u, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1082,9 +1081,9 @@ LABEL_105:
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 0xCu, 6u, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1095,9 +1094,9 @@ LABEL_105:
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 0xCu, 5u, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1118,17 +1117,17 @@ LABEL_105:
               {
                 return 0LL;
               }
-              v88 = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v206);
-              v89 = xxxSetSPIMetrics(v88, v5, (struct tagMINIMIZEDMETRICS *)lprcSrc1, v11, &v201);
-              FreeProfileUserName((__int64)v88, (__int64)&v206);
-              updated = v201;
+              v88 = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v205);
+              v89 = xxxSetSPIMetrics(v88, v5, (struct tagMINIMIZEDMETRICS *)lprcSrc1, v11, &v200);
+              FreeProfileUserName((__int64)v88, (__int64)&v205);
+              updated = v200;
               if ( !v89 )
               {
                 goto LABEL_304;
               }
               if ( v11 )
               {
-                PointerDeviceSettingsFull = v201;
+                LODWORD(v13) = v200;
               }
               v18 = v12;
               goto LABEL_696;
@@ -1142,15 +1141,15 @@ LABEL_105:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 107LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( v11 )
               {
                 LOBYTE(v9) = a2 == 1;
                 updated = UpdateWinIniInt(0LL, 4u, 0x6Bu, (unsigned int)v9);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1180,20 +1179,20 @@ LABEL_105:
             case 0x2Cu:
             case 0x2Eu:
             case 0x49u:
-              v99 = xxxSetSPIMetrics(0LL, v5, (struct tagMINIMIZEDMETRICS *)lprcSrc1, v11, &v201);
-              updated = v201;
+              v99 = xxxSetSPIMetrics(0LL, v5, (struct tagMINIMIZEDMETRICS *)lprcSrc1, v11, &v200);
+              updated = v200;
               if ( v99 )
               {
                 if ( v11 )
                 {
-                  PointerDeviceSettingsFull = v201;
+                  LODWORD(v13) = v200;
                 }
               }
               else
               {
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
-              RtlLoadStringOrError(135LL, (__int64)v228, 40LL, 0LL);
+              RtlLoadStringOrError(135LL, (__int64)v227, 40LL, 0LL);
               v18 = v12;
               goto LABEL_696;
             case 0x2Bu:
@@ -1230,10 +1229,10 @@ LABEL_105:
               }
               else
               {
-                v101 = *(const wchar_t **)(GetDispInfo(v15, v8, v7) + 96);
+                v101 = *(const wchar_t **)(GetDispInfo(v15, v8) + 96);
               }
-              v204 = (wchar_t *)v101;
-              rcSrc2 = (RECT)*GetMonitorRect(&v205, (__int64)v101);
+              v203 = (wchar_t *)v101;
+              rcSrc2 = (RECT)*GetMonitorRect(&v204, (__int64)v101);
               p_rcSrc2 = &rcSrc2;
               if ( lprcSrc1 )
               {
@@ -1245,8 +1244,8 @@ LABEL_105:
               {
                 goto LABEL_253;
               }
-              v225 = (RECT)*GetMonitorWorkRect(&v222, (__int64)v204);
-              if ( *(_QWORD *)&v225.left != *(_QWORD *)&rcDst.left || *(_QWORD *)&v225.right != *(_QWORD *)&rcDst.right )
+              v224 = (RECT)*GetMonitorWorkRect(&v221, (__int64)v203);
+              if ( *(_QWORD *)&v224.left != *(_QWORD *)&rcDst.left || *(_QWORD *)&v224.right != *(_QWORD *)&rcDst.right )
               {
                 _InterlockedIncrement((volatile signed __int32 *)qword_1C0364368);
                 v103 = qword_1C0364368;
@@ -1254,7 +1253,7 @@ LABEL_105:
                 {
                   return 0LL;
                 }
-                v201 = 1;
+                v200 = 1;
                 if ( (W32GetCurrentThreadDpiAwarenessContext() & 0xF) != 2
                   && *((_QWORD *)PtiCurrentShared() + 58)
                   && (*(_DWORD *)(**(_QWORD **)(*((_QWORD *)PtiCurrentShared() + 58) + 8LL) + 64LL) & 1) != 0 )
@@ -1264,48 +1263,48 @@ LABEL_105:
                     (__int64)&rcDst,
                     (__int64)&rcDst,
                     CurrentThreadDpiAwarenessContext,
-                    (__int64)&v204);
+                    (__int64)&v203);
                 }
-                v105 = v204;
-                v106 = *((_QWORD *)v204 + 5);
-                v220 = *(_OWORD *)(v106 + 44);
-                v221 = *(_OWORD *)(v106 + 28);
+                v105 = v203;
+                v106 = *((_QWORD *)v203 + 5);
+                v219 = *(_OWORD *)(v106 + 44);
+                v220 = *(_OWORD *)(v106 + 28);
                 if ( (unsigned int)dword_1C035F0A0 > 4 && tlgKeywordOn((__int64)&dword_1C035F0A0, 32LL) )
                 {
                   LOBYTE(v9) = a2 != 0;
-                  v208 = (int)v9;
-                  v203 = *(_QWORD *)&rcDst.right;
-                  v213 = rcDst.top;
-                  v214 = rcDst.left;
-                  v215 = HIDWORD(v220);
-                  v216 = DWORD2(v220);
-                  v217 = DWORD1(v220);
-                  v218 = v220;
-                  LODWORD(v209) = HIDWORD(v221);
-                  v210 = DWORD2(v221);
-                  v211 = DWORD1(v221);
-                  LODWORD(v212) = v221;
-                  v219 = *(_QWORD *)v105;
+                  v207 = (int)v9;
+                  v202 = *(_QWORD *)&rcDst.right;
+                  v212 = rcDst.top;
+                  v213 = rcDst.left;
+                  v214 = HIDWORD(v219);
+                  v215 = DWORD2(v219);
+                  v216 = DWORD1(v219);
+                  v217 = v219;
+                  LODWORD(v208) = HIDWORD(v220);
+                  v209 = DWORD2(v220);
+                  v210 = DWORD1(v220);
+                  LODWORD(v211) = v220;
+                  v218 = *(_QWORD *)v105;
                   _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
                     (__int64)&dword_1C035F0A0,
                     byte_1C0321193,
                     v107,
                     (__int64)v105,
-                    (__int64)&v219,
-                    (__int64)&v212,
+                    (__int64)&v218,
                     (__int64)&v211,
                     (__int64)&v210,
                     (__int64)&v209,
-                    (__int64)&v218,
+                    (__int64)&v208,
                     (__int64)&v217,
                     (__int64)&v216,
                     (__int64)&v215,
                     (__int64)&v214,
                     (__int64)&v213,
-                    (__int64)&v203,
-                    (__int64)&v203 + 4,
-                    (__int64)&v208);
-                  v105 = v204;
+                    (__int64)&v212,
+                    (__int64)&v202,
+                    (__int64)&v202 + 4,
+                    (__int64)&v207);
+                  v105 = v203;
                 }
                 *(tagRECT *)(*((_QWORD *)v105 + 5) + 44LL) = rcDst;
                 v108 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -1318,48 +1317,48 @@ LABEL_105:
                     v108,
                     *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
                     gFullLog,
-                    (__int64)v194,
+                    (__int64)v193,
                     7u,
                     0xAu,
                     (GUID *)&WPP_de8dbbd74b6f3353e3dc754537999fe8_Traceguids);
                 }
                 CTopologyManager::UpdateCurrent();
-                DispInfo = GetDispInfo(v110, v109, v111);
-                if ( v204 == *(wchar_t **)(DispInfo + 96) && *(_DWORD *)*gpDispInfo )
+                DispInfo = GetDispInfo(v110, v109);
+                if ( v203 == *(wchar_t **)(DispInfo + 96) && *(_DWORD *)*gpDispInfo )
                 {
                   UpdateDesktopMonitorNavigationOrder();
                 }
                 if ( a2 )
                 {
-                  LOBYTE(v113) = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  LOBYTE(v112) = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                               && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
                               && WPP_GLOBAL_Control->Level >= 4u;
-                  if ( (_BYTE)v113 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+                  if ( (_BYTE)v112 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
                   {
                     WPP_RECORDER_AND_TRACE_SF_(
                       WPP_GLOBAL_Control->Logger,
-                      (char)v113,
+                      (char)v112,
                       *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
-                      v114,
+                      v113,
                       4u,
                       7u,
                       0xBu,
                       (LPGUID)&WPP_de8dbbd74b6f3353e3dc754537999fe8_Traceguids);
                   }
-                  DesktopRecalc::OnWorkAreaChanged(v103, v113);
+                  DesktopRecalc::OnWorkAreaChanged(v103, v112);
                 }
                 else
                 {
-                  v115 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  v114 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                       && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
                       && WPP_GLOBAL_Control->Level >= 3u;
-                  if ( v115 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+                  if ( v114 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
                   {
                     WPP_RECORDER_AND_TRACE_SF_(
                       WPP_GLOBAL_Control->Logger,
-                      v115,
-                      *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
                       v114,
+                      *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
+                      v113,
                       3u,
                       7u,
                       0xCu,
@@ -1370,37 +1369,37 @@ LABEL_105:
                 {
                   Win32FreePool(v103);
                 }
-                updated = v201;
+                updated = v200;
               }
-              PointerDeviceSettingsFull = 1;
+              LODWORD(v13) = 1;
               v18 = v12;
               goto LABEL_696;
             case 0x30u:
-              v100 = GetDispInfo(v15, v8, v7);
-              *lprcSrc1 = *(RECT *)GetMonitorWorkRect((__m128i *)&v225, *(_QWORD *)(v100 + 96));
+              v100 = GetDispInfo(v15, v8);
+              *lprcSrc1 = *(RECT *)GetMonitorWorkRect((__m128i *)&v224, *(_QWORD *)(v100 + 96));
               v18 = v12;
               goto LABEL_696;
             case 0x36u:
-              v120 = lprcSrc1;
+              v119 = lprcSrc1;
               if ( a2 && a2 != 28 || !lprcSrc1 || lprcSrc1->left != 28 )
               {
                 return 0LL;
               }
               memmove(&lprcSrc1->top, &gMouseKeys->dwFlags, 0x18uLL);
-              v121 = lprcSrc1->top & 0x4CFFFFFF;
-              lprcSrc1->top = v121;
+              v120 = lprcSrc1->top & 0x4CFFFFFF;
+              lprcSrc1->top = v120;
               if ( gbMKMouseMode )
               {
-                v121 |= 0x80000000;
-                v120->top = v121;
+                v120 |= 0x80000000;
+                v119->top = v120;
               }
-              v122 = v121 | ((gwMKButtonState & 3) << 24);
-              v120->top = v122;
-              v120->top = v122 | ((gwMKCurrentButton & 3) << 28);
+              v121 = v120 | ((gwMKButtonState & 3) << 24);
+              v119->top = v121;
+              v119->top = v121 | ((gwMKCurrentButton & 3) << 28);
               v18 = v12;
               goto LABEL_696;
             case 0x37u:
-              v123 = (struct tagMOUSEKEYS *)lprcSrc1;
+              v122 = (struct tagMOUSEKEYS *)lprcSrc1;
               if ( a2 && a2 != 28 )
               {
                 return 0LL;
@@ -1413,50 +1412,50 @@ LABEL_105:
               {
                 return 0LL;
               }
-              v124 = lprcSrc1->top & 0x4CFFFFFF;
-              lprcSrc1->top = v124;
-              if ( (unsigned __int8)v124 != v124 )
+              v123 = lprcSrc1->top & 0x4CFFFFFF;
+              lprcSrc1->top = v123;
+              if ( (unsigned __int8)v123 != v123 )
               {
                 return 0LL;
               }
-              v125 = v124 & 0xFFFFFFFD;
-              v126 = v124 | 2;
+              v124 = v123 & 0xFFFFFFFD;
+              v125 = v123 | 2;
               if ( (gMouseKeys->dwFlags & 2) == 0 )
               {
-                v126 = v125;
+                v125 = v124;
               }
-              v123->dwFlags = v126;
-              if ( v123->iMaxSpeed - 10 > 0x15E || v123->iTimeToMaxSpeed - 1000 > 0xFA0 )
+              v122->dwFlags = v125;
+              if ( v122->iMaxSpeed - 10 > 0x15E || v122->iTimeToMaxSpeed - 1000 > 0xFA0 )
               {
                 return 0LL;
               }
               if ( v11 )
               {
-                v127 = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v206);
-                updated = SetMouseKeys(v127, v123);
-                PointerDeviceSettingsFull = updated;
+                v126 = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v205);
+                updated = SetMouseKeys(v126, v122);
+                LODWORD(v13) = updated;
                 if ( !updated )
                 {
-                  SetMouseKeys(v127, gMouseKeys);
+                  SetMouseKeys(v126, gMouseKeys);
                 }
-                FreeProfileUserName((__int64)v127, (__int64)&v206);
+                FreeProfileUserName((__int64)v126, (__int64)&v205);
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
-              memmove(gMouseKeys, v123, v123->cbSize);
+              memmove(gMouseKeys, v122, v122->cbSize);
               LODWORD(gMouseKeys) = 28;
               CalculateMouseTable();
               dwFlags = gMouseKeys->dwFlags;
               if ( (dwFlags & 1) != 0 )
               {
-                v131 = SGDGetUserSessionState(dwFlags, v128, v129);
-                v135 = *(_WORD *)(SGDGetUserSessionState(v133, v132, v134) + 13776);
+                v130 = SGDGetUserSessionState(dwFlags, v127, v128);
+                v134 = *(_WORD *)(SGDGetUserSessionState(v132, v131, v133) + 13776);
                 LOBYTE(v9) = ((unsigned __int8)(1 << (2
-                                                    * (*(_WORD *)(SGDGetUserSessionState(v137, v136, v138) + 13776) & 3)
-                                                    + 1)) & *(_BYTE *)(((unsigned __int64)(unsigned __int8)v135 >> 2)
-                                                                     + v131
+                                                    * (*(_WORD *)(SGDGetUserSessionState(v136, v135, v137) + 13776) & 3)
+                                                    + 1)) & *(_BYTE *)(((unsigned __int64)(unsigned __int8)v134 >> 2)
+                                                                     + v130
                                                                      + 14000)) != 0;
                 gbMKMouseMode = ((gMouseKeys->dwFlags >> 7) & 1) != (_DWORD)v9;
                 MKShowMouseCursor();
@@ -1481,11 +1480,11 @@ LABEL_105:
               if ( v11 )
               {
                 LOBYTE(v9) = a2 == 1;
-                RtlStringCchPrintfW(v227, 0x28uLL, (size_t *)L"%d", (unsigned int)v9);
-                updated = FastWriteProfileStringW(0LL, 20LL, (__int64)L"On", (__int64)v227);
-                PointerDeviceSettingsFull = updated;
+                RtlStringCchPrintfW(v226, 0x28uLL, (size_t *)L"%d", (unsigned int)v9);
+                updated = FastWriteProfileStringW(0LL, 20LL, (__int64)L"On", (__int64)v226);
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1510,7 +1509,7 @@ LABEL_105:
               v18 = v12;
               goto LABEL_696;
             case 0x41u:
-              v145 = lprcSrc1;
+              v144 = lprcSrc1;
               if ( a2 && a2 != 56 )
               {
                 return 0LL;
@@ -1523,65 +1522,65 @@ LABEL_105:
               {
                 return 0LL;
               }
-              v146 = lprcSrc1->top;
-              if ( (v146 & 7) != v146 || lprcSrc1[2].left > 3u || lprcSrc1->right || lprcSrc1[1].top )
+              v145 = lprcSrc1->top;
+              if ( (v145 & 7) != v145 || lprcSrc1[2].left > 3u || lprcSrc1->right || lprcSrc1[1].top )
               {
                 return 0LL;
               }
-              v147 = v146 & 0xFFFFFFFD;
-              v148 = v146 | 2;
+              v146 = v145 & 0xFFFFFFFD;
+              v147 = v145 | 2;
               if ( (gSoundSentry->dwFlags & 2) == 0 )
               {
-                v148 = v147;
+                v147 = v146;
               }
-              lprcSrc1->top = v148;
+              lprcSrc1->top = v147;
               if ( v11 )
               {
-                v149 = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v206);
-                updated = SetSoundSentry(v149, (struct tagSOUNDSENTRYW *)v145);
-                PointerDeviceSettingsFull = updated;
+                v148 = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v205);
+                updated = SetSoundSentry(v148, (struct tagSOUNDSENTRYW *)v144);
+                LODWORD(v13) = updated;
                 if ( !updated )
                 {
-                  SetSoundSentry(v149, gSoundSentry);
+                  SetSoundSentry(v148, gSoundSentry);
                 }
-                FreeProfileUserName((__int64)v149, (__int64)&v206);
+                FreeProfileUserName((__int64)v148, (__int64)&v205);
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
-              memmove(gSoundSentry, v145, (unsigned int)v145->left);
+              memmove(gSoundSentry, v144, (unsigned int)v144->left);
               LODWORD(gSoundSentry) = 56;
               SetAccessEnabledFlag();
               v18 = v12;
               goto LABEL_696;
             case 0x42u:
-              v139 = lprcSrc1;
+              v138 = lprcSrc1;
               lprcSrc1->top = gHighContrast[1];
-              v140 = *(_OWORD **)&v139->right;
-              v141 = gHighContrastDefaultScheme;
+              v139 = *(_OWORD **)&v138->right;
+              v140 = gHighContrastDefaultScheme;
               do
               {
-                *v140 = *(_OWORD *)v141;
-                v140[1] = *((_OWORD *)v141 + 1);
-                v140[2] = *((_OWORD *)v141 + 2);
-                v140[3] = *((_OWORD *)v141 + 3);
-                v140[4] = *((_OWORD *)v141 + 4);
-                v140[5] = *((_OWORD *)v141 + 5);
-                v140[6] = *((_OWORD *)v141 + 6);
-                v140 += 8;
-                *(v140 - 1) = *((_OWORD *)v141 + 7);
-                v141 += 64;
+                *v139 = *(_OWORD *)v140;
+                v139[1] = *((_OWORD *)v140 + 1);
+                v139[2] = *((_OWORD *)v140 + 2);
+                v139[3] = *((_OWORD *)v140 + 3);
+                v139[4] = *((_OWORD *)v140 + 4);
+                v139[5] = *((_OWORD *)v140 + 5);
+                v139[6] = *((_OWORD *)v140 + 6);
+                v139 += 8;
+                *(v139 - 1) = *((_OWORD *)v140 + 7);
+                v140 += 64;
                 --v17;
               }
               while ( v17 );
-              v142 = v199;
+              v141 = v198;
               v18 = v12;
               goto LABEL_697;
             case 0x43u:
-              updated = SetHighContrastWorker((struct tagINTERNALSETHIGHCONTRAST *)lprcSrc1, v11, (unsigned int *)&v202);
+              updated = SetHighContrastWorker((struct tagINTERNALSETHIGHCONTRAST *)lprcSrc1, v11, (unsigned int *)&v201);
               v18 = v12;
-              PointerDeviceSettingsFull = v202;
+              LODWORD(v13) = v201;
               goto LABEL_696;
             case 0x44u:
               lprcSrc1->left = (gdwPUDFlags >> 17) & 1;
@@ -1590,15 +1589,15 @@ LABEL_105:
             case 0x45u:
               if ( v11 )
               {
-                v143 = L"1";
+                v142 = L"1";
                 if ( !a2 )
                 {
-                  v143 = L"0";
+                  v142 = L"0";
                 }
-                updated = FastWriteProfileStringW(0LL, 27LL, (__int64)L"On", (__int64)v143);
-                PointerDeviceSettingsFull = updated;
+                updated = FastWriteProfileStringW(0LL, 27LL, (__int64)L"On", (__int64)v142);
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1619,15 +1618,15 @@ LABEL_105:
             case 0x47u:
               if ( v11 )
               {
-                v144 = L"1";
+                v143 = L"1";
                 if ( !a2 )
                 {
-                  v144 = L"0";
+                  v143 = L"0";
                 }
-                updated = FastWriteProfileStringW(0LL, 28LL, (__int64)L"On", (__int64)v144);
-                PointerDeviceSettingsFull = updated;
+                updated = FastWriteProfileStringW(0LL, 28LL, (__int64)L"On", (__int64)v143);
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1659,15 +1658,15 @@ LABEL_105:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 200LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               v44 = a2 != 0 ? 2 : 0;
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0xC8u, v44);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1678,14 +1677,14 @@ LABEL_105:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 198LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0xC6u, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1696,14 +1695,14 @@ LABEL_105:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 199LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0xC7u, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1711,11 +1710,11 @@ LABEL_105:
               v18 = v12;
               goto LABEL_696;
             case 0x57u:
-              v83 = CreateProfileUserName((__int64)&v206);
+              v83 = CreateProfileUserName((__int64)&v205);
               xxxUpdateSystemCursorsFromRegistry(v83, 2);
               goto LABEL_247;
             case 0x58u:
-              v83 = CreateProfileUserName((__int64)&v206);
+              v83 = CreateProfileUserName((__int64)&v205);
               xxxUpdateSystemIconsFromRegistry(v83);
               goto LABEL_247;
             case 0x59u:
@@ -1733,7 +1732,7 @@ LABEL_105:
               {
                 return 0LL;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1747,11 +1746,11 @@ LABEL_105:
             case 0x5Du:
               if ( v11 )
               {
-                RtlStringCchPrintfW(v227, 0x28uLL, (size_t *)L"%d", a2);
-                updated = FastUpdateWinIni(0LL, 12LL, 613LL, (__int64)v227);
-                PointerDeviceSettingsFull = updated;
+                RtlStringCchPrintfW(v226, 0x28uLL, (size_t *)L"%d", a2);
+                updated = FastUpdateWinIni(0LL, 12LL, 613LL, (__int64)v226);
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1778,9 +1777,9 @@ LABEL_105:
               {
                 LOBYTE(v9) = a2 != 0;
                 updated = UpdateWinIniInt(0LL, 0xCu, 7u, (unsigned int)v9);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_78;
               }
@@ -1804,9 +1803,9 @@ LABEL_78:
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 0xCu, 0x5Bu, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1821,9 +1820,9 @@ LABEL_78:
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 0xCu, 0x5Cu, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1835,25 +1834,25 @@ LABEL_78:
               v18 = v12;
               goto LABEL_696;
             case 0x67u:
-              v150 = 10;
+              v149 = 10;
               if ( a2 >= 0xA )
               {
-                v150 = a2;
+                v149 = a2;
               }
-              if ( v150 > 0x7FFFFFFF )
+              if ( v149 > 0x7FFFFFFF )
               {
-                v150 = 0x7FFFFFFF;
+                v149 = 0x7FFFFFFF;
               }
               if ( v11 )
               {
-                updated = UpdateWinIniInt(0LL, 0xCu, 0x5Du, v150);
-                PointerDeviceSettingsFull = updated;
+                updated = UpdateWinIniInt(0LL, 0xCu, 0x5Du, v149);
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
-              *(_DWORD *)(SGDGetUserSessionState(v15, v8, v7) + 15932) = v150;
+              *(_DWORD *)(SGDGetUserSessionState(v15, v8, v7) + 15932) = v149;
               v18 = v12;
               goto LABEL_696;
             case 0x6Au:
@@ -1864,14 +1863,14 @@ LABEL_78:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 94LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0x5Eu, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1886,14 +1885,14 @@ LABEL_78:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 15LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0xFu, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1907,9 +1906,9 @@ LABEL_78:
               goto LABEL_696;
             case 0x6Fu:
               LOBYTE(v9) = a2 != 0;
-              PointerDeviceSettingsFull = xxxSetIMEShowStatus((unsigned int)v9, v11, &v201);
+              LODWORD(v13) = xxxSetIMEShowStatus((unsigned int)v9, v11, &v200);
               v18 = v12;
-              updated = v201;
+              updated = v200;
               goto LABEL_696;
             case 0x70u:
               lprcSrc1->left = GetMouseSensitivity(0LL);
@@ -1922,11 +1921,11 @@ LABEL_78:
               }
               if ( v11 )
               {
-                RtlStringCchPrintfW(v227, 0x28uLL, (size_t *)L"%d", lprcSrc1);
-                updated = FastUpdateWinIni(0LL, 12LL, 608LL, (__int64)v227);
-                PointerDeviceSettingsFull = updated;
+                RtlStringCchPrintfW(v226, 0x28uLL, (size_t *)L"%d", lprcSrc1);
+                updated = FastUpdateWinIni(0LL, 12LL, 608LL, (__int64)v226);
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -1952,10 +1951,10 @@ LABEL_78:
               }
               else
               {
-                v83 = CreateProfileUserName((__int64)&v206);
+                v83 = CreateProfileUserName((__int64)&v205);
                 LoadWallpaperFilenameFromRegistry(v83, (unsigned __int16 *)lprcSrc1, 0x104u);
 LABEL_247:
-                FreeProfileUserName(v83, (__int64)&v206);
+                FreeProfileUserName(v83, (__int64)&v205);
                 v18 = v12;
               }
               goto LABEL_696;
@@ -1974,31 +1973,31 @@ LABEL_247:
               }
               if ( v11 )
               {
-                v151 = CreateProfileUserName((__int64)&v206);
-                v152 = v151;
+                v150 = CreateProfileUserName((__int64)&v205);
+                v151 = v150;
+                v152 = L"1";
                 v153 = L"1";
-                v154 = L"1";
                 if ( !lprcSrc1->top )
                 {
-                  v154 = L"0";
+                  v153 = L"0";
                 }
-                v155 = FastWriteProfileStringW(v151, 48LL, (__int64)L"On", (__int64)v154);
-                RtlStringCchPrintfW(v227, 0x28uLL, (size_t *)L"%d", (unsigned int)lprcSrc1->right);
-                updated = FastWriteProfileStringW(v152, 48LL, (__int64)L"Locale", (__int64)v227) & v155;
-                PointerDeviceSettingsFull = updated;
+                v154 = FastWriteProfileStringW(v150, 48LL, (__int64)L"On", (__int64)v153);
+                RtlStringCchPrintfW(v226, 0x28uLL, (size_t *)L"%d", (unsigned int)lprcSrc1->right);
+                updated = FastWriteProfileStringW(v151, 48LL, (__int64)L"Locale", (__int64)v226) & v154;
+                LODWORD(v13) = updated;
                 if ( !updated )
                 {
                   if ( !HIDWORD(gAudioDescription) )
                   {
-                    v153 = L"0";
+                    v152 = L"0";
                   }
-                  FastWriteProfileStringW(v152, 48LL, (__int64)L"On", (__int64)v153);
-                  RtlStringCchPrintfW(v227, 0x28uLL, (size_t *)L"%d", *((unsigned int *)&gAudioDescription + 2));
-                  FastWriteProfileStringW(v152, 48LL, (__int64)L"Locale", (__int64)v227);
+                  FastWriteProfileStringW(v151, 48LL, (__int64)L"On", (__int64)v152);
+                  RtlStringCchPrintfW(v226, 0x28uLL, (size_t *)L"%d", *((unsigned int *)&gAudioDescription + 2));
+                  FastWriteProfileStringW(v151, 48LL, (__int64)L"Locale", (__int64)v226);
                 }
-                FreeProfileUserName(v152, (__int64)&v206);
+                FreeProfileUserName(v151, (__int64)&v205);
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -2011,24 +2010,24 @@ LABEL_247:
               v18 = v12;
               goto LABEL_696;
             case 0x77u:
-              if ( gdwRITdaemonLockState && !v205.m128i_i32[0] )
+              if ( gdwRITdaemonLockState && !v204.m128i_i32[0] )
               {
                 goto LABEL_223;
               }
               if ( (unsigned int)CheckDesktopPolicy(0LL, 618LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
-                v202 = 0;
+                LODWORD(v13) = 0;
+                v201 = 0;
               }
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0x26Au, a2 != 0);
+                v200 = updated;
+                LODWORD(v13) = updated;
                 v201 = updated;
-                PointerDeviceSettingsFull = updated;
-                v202 = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -2040,8 +2039,8 @@ LABEL_247:
               {
                 _InterlockedAnd(gpsi, 0xFFFFFDFF);
               }
-              PointerDeviceSettingsFull = v202;
-              updated = v201;
+              LODWORD(v13) = v201;
+              updated = v200;
               v18 = v12;
               goto LABEL_696;
             case 0x78u:
@@ -2052,14 +2051,14 @@ LABEL_247:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 621LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0x26Du, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -2074,14 +2073,14 @@ LABEL_247:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 622LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 4u, 0x26Eu, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -2096,14 +2095,14 @@ LABEL_247:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 623LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( v11 )
               {
                 updated = UpdateWinIniInt(0LL, 0x34u, 0x26Fu, a2);
-                PointerDeviceSettingsFull = updated;
+                LODWORD(v13) = updated;
               }
-              if ( !PointerDeviceSettingsFull )
+              if ( !(_DWORD)v13 )
               {
                 goto LABEL_40;
               }
@@ -2130,14 +2129,9 @@ LABEL_247:
             case 0x8Fu:
             case 0x90u:
             case 0x91u:
-              v156 = WindowArrangementSPI::ArrangementParameterInfo(
-                       v5,
-                       a2,
-                       &lprcSrc1->left,
-                       v11,
-                       PointerDeviceSettingsFull != 0);
-              updated = v156 & 1;
-              PointerDeviceSettingsFull = (v156 >> 1) & 1;
+              v155 = WindowArrangementSPI::ArrangementParameterInfo(v5, a2, &lprcSrc1->left, v11, (_DWORD)v13 != 0);
+              updated = v155 & 1;
+              LODWORD(v13) = (v155 >> 1) & 1;
               v18 = v12;
               goto LABEL_696;
             case 0x94u:
@@ -2145,7 +2139,7 @@ LABEL_247:
             case 0x98u:
             case 0x9Au:
             case 0x9Cu:
-              PointerDeviceSettingsFull = ReadPointerDeviceSettingsFull(v5, (size_t)lprcSrc1, v7);
+              LODWORD(v13) = ReadPointerDeviceSettingsFull(v5, (size_t)lprcSrc1, v7);
               v18 = v12;
               goto LABEL_696;
             case 0x95u:
@@ -2159,21 +2153,21 @@ LABEL_247:
             case 0x9Eu:
             case 0xA5u:
             case 0xA7u:
+              v224 = 0LL;
               v225 = 0LL;
-              v226 = 0LL;
-              if ( (int)DrvDisplayConfigGetScaleFactorOverrides((__int64)&v225, 1LL) < 0 )
+              if ( (int)DrvDisplayConfigGetScaleFactorOverrides((__int64)&v224, 1LL) < 0 )
               {
                 return 0LL;
               }
               if ( a2 == 158 )
               {
-                lprcSrc1->left = DWORD2(v226);
+                lprcSrc1->left = DWORD2(v225);
               }
               else
               {
-                v157 = lprcSrc1;
-                *(_QWORD *)&lprcSrc1->left = *(_QWORD *)((char *)&v226 + 4);
-                v157->right = HIDWORD(v226);
+                v156 = lprcSrc1;
+                *(_QWORD *)&lprcSrc1->left = *(_QWORD *)((char *)&v225 + 4);
+                v156->right = HIDWORD(v225);
               }
               v18 = v12;
               goto LABEL_696;
@@ -2186,33 +2180,33 @@ LABEL_247:
               if ( (unsigned int)CheckDesktopPolicy(0LL, 628LL) )
               {
                 v11 = 0;
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
               }
               if ( !v11 )
               {
                 goto LABEL_40;
               }
-              v225 = 0LL;
-              LODWORD(v226) = 0;
-              DWORD1(v226) = a2;
-              v205.m128i_i32[0] = a2 != 159;
-              if ( (int)DrvDisplayConfigSetScaleFactorOverride((__int64)&v225, (__int64)&v205) < 0 )
+              v224 = 0LL;
+              LODWORD(v225) = 0;
+              DWORD1(v225) = a2;
+              v204.m128i_i32[0] = a2 != 159;
+              if ( (int)DrvDisplayConfigSetScaleFactorOverride((__int64)&v224, (__int64)&v204) < 0 )
               {
 LABEL_304:
-                PointerDeviceSettingsFull = 0;
+                LODWORD(v13) = 0;
                 v18 = v12;
               }
               else
               {
                 if ( a2 == 159 )
                 {
-                  TraceLoggingSPISetModernDPIOverrideEvent(v158);
+                  TraceLoggingSPISetModernDPIOverrideEvent(v157);
                 }
                 else
                 {
-                  TraceLoggingSPISetDesktopDPIOverrideEvent(v158);
+                  TraceLoggingSPISetDesktopDPIOverrideEvent(v157);
                 }
-                PointerDeviceSettingsFull = 1;
+                LODWORD(v13) = 1;
                 v18 = v12;
               }
               goto LABEL_696;
@@ -2221,12 +2215,12 @@ LABEL_304:
               v18 = v12;
               goto LABEL_696;
             case 0xA1u:
-              PointerDeviceSettingsFull = 1;
+              LODWORD(v13) = 1;
               v18 = v12;
               goto LABEL_696;
             case 0xA2u:
-              v116 = GetDispInfo(v15, v8, v7);
-              *lprcSrc1 = *GetMonitorMenuRect(&v225, *(struct tagMONITOR **)(v116 + 96));
+              v115 = GetDispInfo(v15, v8);
+              *lprcSrc1 = *GetMonitorMenuRect(&v224, *(struct tagMONITOR **)(v115 + 96));
               v18 = v12;
               goto LABEL_696;
             case 0xA3u:
@@ -2237,22 +2231,22 @@ LABEL_304:
                 {
                   return 0LL;
                 }
-                v117 = MonitorFromRect(lprcSrc1, 1u, 0);
+                v116 = MonitorFromRect(lprcSrc1, 1u, 0);
               }
               else
               {
-                v117 = *(_QWORD *)(GetDispInfo(v15, v8, v7) + 96);
+                v116 = *(_QWORD *)(GetDispInfo(v15, v8) + 96);
               }
-              v205.m128i_i64[0] = v117;
-              v225 = (RECT)*GetMonitorRect((__m128i *)&v225, v117);
-              v118 = &v225;
+              v204.m128i_i64[0] = v116;
+              v224 = (RECT)*GetMonitorRect((__m128i *)&v224, v116);
+              v117 = &v224;
               if ( lprcSrc1 )
               {
-                v118 = lprcSrc1;
+                v117 = lprcSrc1;
               }
-              if ( !IntersectRect(&rcSrc2, v118, &v225)
-                || *(_QWORD *)&rcSrc2.left != *(_QWORD *)&v118->left
-                || *(_QWORD *)&rcSrc2.right != *(_QWORD *)&v118->right )
+              if ( !IntersectRect(&rcSrc2, v117, &v224)
+                || *(_QWORD *)&rcSrc2.left != *(_QWORD *)&v117->left
+                || *(_QWORD *)&rcSrc2.right != *(_QWORD *)&v117->right )
               {
                 goto LABEL_253;
               }
@@ -2260,13 +2254,13 @@ LABEL_304:
                 && *((_QWORD *)PtiCurrentShared() + 58)
                 && (*(_DWORD *)(**(_QWORD **)(*((_QWORD *)PtiCurrentShared() + 58) + 8LL) + 64LL) & 1) != 0 )
               {
-                v119 = W32GetCurrentThreadDpiAwarenessContext();
-                LogicalToPhysicalDPIRect(v205.m128i_i64[0] + 112, (__int64)&rcSrc2, v119, (__int64)&v205);
+                v118 = W32GetCurrentThreadDpiAwarenessContext();
+                LogicalToPhysicalDPIRect(v204.m128i_i64[0] + 112, (__int64)&rcSrc2, v118, (__int64)&v204);
                 v18 = v12;
               }
               else
               {
-                *(RECT *)(v205.m128i_i64[0] + 112) = rcSrc2;
+                *(RECT *)(v204.m128i_i64[0] + 112) = rcSrc2;
                 v18 = v12;
               }
               goto LABEL_696;
@@ -2279,7 +2273,7 @@ LABEL_304:
               {
                 return 0LL;
               }
-              if ( gdwRITdaemonLockState && !v205.m128i_i32[0] )
+              if ( gdwRITdaemonLockState && !v204.m128i_i32[0] )
               {
 LABEL_223:
                 UserSetLastError(329);
@@ -2292,7 +2286,7 @@ LABEL_223:
                 goto LABEL_40;
               }
               updated = UpdateWinIniInt(0LL, 4u, 0xCDu, a2);
-              PointerDeviceSettingsFull = updated;
+              LODWORD(v13) = updated;
               v18 = v12;
               break;
             case 0xAAu:
@@ -2321,21 +2315,21 @@ LABEL_223:
               v18 = v12;
               goto LABEL_696;
             case 0xACu:
-              v159 = InteractiveControlManager::Instance((__int64)v15, v8, (__int64)v7);
-              PointerDeviceSettingsFull = (int)InteractiveControlManager::GetExternalParameters(
-                                                 v159,
-                                                 (struct tagINTERACTIVECTRL_PARAMETERS *)lprcSrc1,
-                                                 v160,
-                                                 v161) >= 0;
+              v158 = InteractiveControlManager::Instance((__int64)v15, v8, (__int64)v7);
+              v13 = (int)InteractiveControlManager::GetExternalParameters(
+                           v158,
+                           (struct tagINTERACTIVECTRL_PARAMETERS *)lprcSrc1,
+                           v159,
+                           v160) >= 0;
               v18 = v12;
               goto LABEL_696;
             case 0xADu:
-              v162 = InteractiveControlManager::Instance((__int64)v15, v8, (__int64)v7);
+              v161 = InteractiveControlManager::Instance((__int64)v15, v8, (__int64)v7);
               LOBYTE(updated) = (int)InteractiveControlManager::SetExternalParameters(
-                                       v162,
+                                       v161,
                                        (struct tagINTERACTIVECTRL_PARAMETERS *)lprcSrc1,
                                        v11,
-                                       v163) >= 0;
+                                       v162) >= 0;
               v18 = v12;
               goto LABEL_696;
             default:
@@ -2347,21 +2341,21 @@ LABEL_223:
       switch ( v5 )
       {
         case 0x1027u:
-          v193 = a2 != 0;
+          v192 = a2 != 0;
           if ( (unsigned int)CheckDesktopPolicy(0LL, 112LL) )
           {
             v11 = 0;
-            PointerDeviceSettingsFull = 0;
+            LODWORD(v13) = 0;
           }
           if ( v11 )
           {
             updated = UpdateWinIniInt(0LL, 4u, 0x70u, a2 != 0);
-            PointerDeviceSettingsFull = updated;
+            LODWORD(v13) = updated;
           }
           v18 = v12;
-          if ( PointerDeviceSettingsFull )
+          if ( (_DWORD)v13 )
           {
-            gbBlockSendInputResets = v193;
+            gbBlockSendInputResets = v192;
           }
           goto LABEL_696;
         case 0x2024u:
@@ -2382,9 +2376,9 @@ LABEL_685:
           if ( v11 )
           {
             updated = UpdateWinIniInt(0LL, 3u, 0x60u, a2);
-            PointerDeviceSettingsFull = updated;
+            LODWORD(v13) = updated;
           }
-          if ( PointerDeviceSettingsFull )
+          if ( (_DWORD)v13 )
           {
             LOBYTE(v9) = a2 != 0;
             *(_DWORD *)(gpsi + 2056LL) = (_DWORD)v9;
@@ -2400,13 +2394,13 @@ LABEL_592:
         UserSetLastError(1439);
         return 0LL;
       }
-      v164 = v5 & 0x3000;
-      if ( !v210 )
+      v163 = v5 & 0x3000;
+      if ( !v209 )
       {
-        if ( v164 == 4096 )
+        if ( v163 == 4096 )
         {
+          v164 = 0;
           v165 = 0;
-          v166 = 0;
           if ( v5 < 0x103E )
           {
             if ( (int)gpdwCPUserPreferencesMask < 0 )
@@ -2418,16 +2412,16 @@ LABEL_592:
                 case 0x1014u:
                 case 0x1018u:
                 case 0x101Au:
-                  v166 = gbDisableAlpha != 0;
+                  v165 = gbDisableAlpha != 0;
                   break;
                 case 0x100Au:
-                  v165 = (gdwPUDFlags >> 17) & 1;
-                  v166 = v165;
+                  v164 = (gdwPUDFlags >> 17) & 1;
+                  v165 = v164;
                   break;
                 case 0x1024u:
                   if ( gbDisableAlpha || gcOverlays )
                   {
-                    v166 = 1;
+                    v165 = 1;
                   }
                   break;
                 default:
@@ -2438,18 +2432,18 @@ LABEL_592:
             {
               if ( v5 == 4106 )
               {
+                v164 = 1;
                 v165 = 1;
-                v166 = 1;
               }
               else if ( v5 != 4108 && v5 != 4124 )
               {
-                v166 = v5 != 4126;
+                v165 = v5 != 4126;
               }
             }
           }
-          if ( v166 )
+          if ( v165 )
           {
-            lprcSrc1->left = v165;
+            lprcSrc1->left = v164;
             v18 = v12;
           }
           else if ( v5 == 4158 && gProtocolType && !(unsigned int)IsWDAGContainer() )
@@ -2460,18 +2454,18 @@ LABEL_592:
           }
           else
           {
-            v167 = *((_DWORD *)&gpdwCPUserPreferencesMask + ((unsigned __int64)(v5 - 4096) >> 6));
-            LOBYTE(v9) = _bittest(&v167, (unsigned __int8)(((v5 - 4096) >> 1) - 32 * ((v5 - 4096) >> 6)));
+            v166 = *((_DWORD *)&gpdwCPUserPreferencesMask + ((unsigned __int64)(v5 - 4096) >> 6));
+            LOBYTE(v9) = _bittest(&v166, (unsigned __int8)(((v5 - 4096) >> 1) - 32 * ((v5 - 4096) >> 6)));
             lprcSrc1->left = (int)v9;
             v18 = v12;
           }
           goto LABEL_696;
         }
-        v168 = *(unsigned int *)UPDWORDPointer(v5);
-        lprcSrc1->left = v168;
-        if ( v5 == 8204 && !(_DWORD)v168 )
+        v167 = *(unsigned int *)UPDWORDPointer(v5);
+        lprcSrc1->left = v167;
+        if ( v5 == 8204 && !(_DWORD)v167 )
         {
-          lprcSrc1->left = *(_DWORD *)(*(_QWORD *)(SGDGetSessionState(v168) + 32) + 8584LL);
+          lprcSrc1->left = *(_DWORD *)(*(_QWORD *)(SGDGetSessionState(v167) + 32) + 8584LL);
           v18 = v12;
           goto LABEL_696;
         }
@@ -2479,71 +2473,71 @@ LABEL_40:
         v18 = v12;
         goto LABEL_696;
       }
-      v169 = (const wchar_t *)CreateProfileUserName((__int64)&v206);
-      v204 = (wchar_t *)v169;
-      if ( v164 == 4096 )
+      v168 = (const wchar_t *)CreateProfileUserName((__int64)&v205);
+      v203 = (wchar_t *)v168;
+      if ( v163 == 4096 )
       {
         if ( *((_DWORD *)&gpviCPUserPreferences + 1) == 4 )
         {
-          v170 = CheckDesktopPolicy((__int64)v169, *((_QWORD *)&gpviCPUserPreferences + 1));
-          v169 = v204;
-          if ( v170 )
+          v169 = CheckDesktopPolicy((__int64)v168, *((_QWORD *)&gpviCPUserPreferences + 1));
+          v168 = v203;
+          if ( v169 )
           {
             v11 = 0;
-            PointerDeviceSettingsFull = 0;
+            LODWORD(v13) = 0;
           }
         }
         if ( v11 )
         {
-          LODWORD(v197) = 0;
+          LODWORD(v196) = 0;
           LODWORD(MessageFlags) = 8;
           ProfileValue = FastGetProfileValue(
-                           (__int64)v169,
+                           (__int64)v168,
                            *((unsigned int *)&gpviCPUserPreferences + 1),
                            *((_QWORD *)&gpviCPUserPreferences + 1),
                            0LL,
-                           (__int64)&v205,
+                           (__int64)&v204,
                            MessageFlags,
-                           v197);
-          memmove(&v205.m128i_i8[ProfileValue], (char *)&gpdwCPUserPreferencesMask + ProfileValue, 8LL - ProfileValue);
-          v172 = v5 - 4096;
-          v173 = 1 << (((v5 - 4096) >> 1) - 32 * ((v5 - 4096) >> 6));
-          v174 = &v205.m128i_i32[(unsigned __int64)(v5 - 4096) >> 6];
-          v175 = *v174;
+                           v196);
+          memmove(&v204.m128i_i8[ProfileValue], (char *)&gpdwCPUserPreferencesMask + ProfileValue, 8LL - ProfileValue);
+          v171 = v5 - 4096;
+          v172 = 1 << (((v5 - 4096) >> 1) - 32 * ((v5 - 4096) >> 6));
+          v173 = &v204.m128i_i32[(unsigned __int64)(v5 - 4096) >> 6];
+          v174 = *v173;
           if ( lprcSrc1 )
           {
-            v176 = v173 | v175;
+            v175 = v172 | v174;
           }
           else
           {
-            v176 = ~v173 & v175;
+            v175 = ~v172 & v174;
           }
-          *v174 = v176;
+          *v173 = v175;
           LODWORD(MessageFlagsa) = 8;
           updated = FastWriteProfileValue(
-                      (__int64)v204,
+                      (__int64)v203,
                       *((unsigned int *)&gpviCPUserPreferences + 1),
                       *((_QWORD *)&gpviCPUserPreferences + 1),
                       3LL,
-                      (__int64)&v205,
+                      (__int64)&v204,
                       MessageFlagsa);
-          PointerDeviceSettingsFull = updated;
+          LODWORD(v13) = updated;
         }
         else
         {
-          v172 = v5 - 4096;
+          v171 = v5 - 4096;
         }
-        if ( PointerDeviceSettingsFull )
+        if ( (_DWORD)v13 )
         {
-          v177 = 1 << ((v172 >> 1) - 32 * (v172 >> 6));
-          v178 = (CursorApiRouter *)((unsigned __int64)v172 >> 6);
+          v176 = 1 << ((v171 >> 1) - 32 * (v171 >> 6));
+          v177 = (CursorApiRouter *)((unsigned __int64)v171 >> 6);
           if ( lprcSrc1 )
           {
-            *((_DWORD *)&gpdwCPUserPreferencesMask + (_QWORD)v178) |= v177;
+            *((_DWORD *)&gpdwCPUserPreferencesMask + (_QWORD)v177) |= v176;
           }
           else
           {
-            *((_DWORD *)&gpdwCPUserPreferencesMask + (_QWORD)v178) &= ~v177;
+            *((_DWORD *)&gpdwCPUserPreferencesMask + (_QWORD)v177) &= ~v176;
           }
           switch ( v5 )
           {
@@ -2562,33 +2556,33 @@ LABEL_40:
               v18 = v12;
               break;
             case 0x101Bu:
-              LOBYTE(v178) = 1;
-              SetPointerInternal(v178, 6);
+              LOBYTE(v177) = 1;
+              SetPointerInternal(v177, 6);
               v18 = v12;
               break;
             case 0x1023u:
-              v181 = *(_QWORD *)(gptiCurrent + 464LL);
-              if ( v181 )
-              {
-                v9 = *(struct tagWND **)(*(_QWORD *)(v181 + 8) + 24LL);
-              }
-              goto LABEL_638;
-            case 0x1025u:
-              v182 = (void *)ReferenceDwmApiPort(v178);
-              DwmAsyncNotifyWindowShadowChange(v182);
-              v18 = v12;
-              break;
-            case 0x103Fu:
-              v179 = (CursorApiRouter *)*(unsigned int *)(gpsi + 7004LL);
-              *(_DWORD *)(gpsi + 7004LL) = (unsigned int)v179 ^ ((unsigned int)gpdwCPUserPreferencesMask ^ *(_DWORD *)(gpsi + 7004LL)) & 0x80000000;
-              LOBYTE(v179) = 1;
-              SetPointerInternal(v179, 6);
-LABEL_636:
-              CreateBitmapStrip((__int64)v178);
               v180 = *(_QWORD *)(gptiCurrent + 464LL);
               if ( v180 )
               {
                 v9 = *(struct tagWND **)(*(_QWORD *)(v180 + 8) + 24LL);
+              }
+              goto LABEL_638;
+            case 0x1025u:
+              v181 = (void *)ReferenceDwmApiPort(v177);
+              DwmAsyncNotifyWindowShadowChange(v181);
+              v18 = v12;
+              break;
+            case 0x103Fu:
+              v178 = (CursorApiRouter *)*(unsigned int *)(gpsi + 7004LL);
+              *(_DWORD *)(gpsi + 7004LL) = (unsigned int)v178 ^ ((unsigned int)gpdwCPUserPreferencesMask ^ *(_DWORD *)(gpsi + 7004LL)) & 0x80000000;
+              LOBYTE(v178) = 1;
+              SetPointerInternal(v178, 6);
+LABEL_636:
+              CreateBitmapStrip((__int64)v177);
+              v179 = *(_QWORD *)(gptiCurrent + 464LL);
+              if ( v179 )
+              {
+                v9 = *(struct tagWND **)(*(_QWORD *)(v179 + 8) + 24LL);
               }
 LABEL_638:
               xxxInternalInvalidate(v9, (HRGN)1, 0x10485u);
@@ -2616,11 +2610,11 @@ LABEL_649:
       {
         if ( *(_DWORD *)(UPDWORDPointer(v5) + 4) == 4 )
         {
-          v183 = UPDWORDPointer(v5);
-          if ( (unsigned int)CheckDesktopPolicy((__int64)v204, *(_QWORD *)(v183 + 8)) )
+          v182 = UPDWORDPointer(v5);
+          if ( (unsigned int)CheckDesktopPolicy((__int64)v203, *(_QWORD *)(v182 + 8)) )
           {
             v11 = 0;
-            PointerDeviceSettingsFull = 0;
+            LODWORD(v13) = 0;
           }
         }
         v18 = v12;
@@ -2633,78 +2627,78 @@ LABEL_649:
                     (DesktopRecalcSettings *)v5,
                     (unsigned int)lprcSrc1) )
             {
-              PointerDeviceSettingsFull = 0;
+              LODWORD(v13) = 0;
               v11 = 0;
             }
           }
           if ( v11 )
           {
-            v184 = *(_QWORD *)(UPDWORDPointer(v5) + 8);
-            v185 = UPDWORDPointer(v199);
+            v183 = *(_QWORD *)(UPDWORDPointer(v5) + 8);
+            v184 = UPDWORDPointer(v198);
             LODWORD(MessageFlags) = 4;
             updated = FastWriteProfileValue(
-                        (__int64)v204,
-                        *(unsigned int *)(v185 + 4),
-                        v184,
+                        (__int64)v203,
+                        *(unsigned int *)(v184 + 4),
+                        v183,
                         4LL,
                         (__int64)&lprcSrc1,
                         MessageFlags);
-            PointerDeviceSettingsFull = updated;
-            v5 = v199;
+            LODWORD(v13) = updated;
+            v5 = v198;
           }
         }
         UPDWORDPointer(v5);
-        if ( PointerDeviceSettingsFull )
+        if ( (_DWORD)v13 )
         {
-          v186 = (int)lprcSrc1;
-          *(_DWORD *)UPDWORDPointer(v199) = v186;
-          switch ( v199 )
+          v185 = (int)lprcSrc1;
+          *(_DWORD *)UPDWORDPointer(v198) = v185;
+          switch ( v198 )
           {
             case 0x2001u:
-              v191 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              v190 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                   && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
                   && WPP_GLOBAL_Control->Level >= 4u;
-              v192 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-              if ( v191 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+              v191 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+              if ( v190 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
               {
-                UPDWORDPointer(v199);
+                UPDWORDPointer(v198);
                 WPP_RECORDER_AND_TRACE_SF_Dd(
                   WPP_GLOBAL_Control->Logger,
+                  v190,
                   v191,
-                  v192,
                   gFullLog,
-                  (__int64)v194,
+                  (__int64)v193,
                   MessageFlags,
-                  v197,
+                  v196,
                   (__int64)MessageGuid);
               }
               break;
             case 0x2007u:
-              *(_DWORD *)(gpsi + 7008LL) = *(_DWORD *)UPDWORDPointer(v199);
+              *(_DWORD *)(gpsi + 7008LL) = *(_DWORD *)UPDWORDPointer(v198);
               break;
             case 0x200Bu:
-              v187 = (_DWORD *)UPDWORDPointer(v199);
-              GreSetFontEnumeration((Gre::Base *)(8 * (*v187 & 2 | 4u)));
+              v186 = (_DWORD *)UPDWORDPointer(v198);
+              GreSetFontEnumeration((Gre::Base *)(8 * (*v186 & 2 | 4u)));
               break;
             case 0x200Du:
-              v188 = *(_DWORD *)UPDWORDPointer(v199);
-              *(_DWORD *)(*(_QWORD *)(SGDGetSessionState(v189) + 32) + 8584LL) = v188;
+              v187 = *(_DWORD *)UPDWORDPointer(v198);
+              *(_DWORD *)(*(_QWORD *)(SGDGetSessionState(v188) + 32) + 8584LL) = v187;
               break;
             case 0x200Fu:
-              if ( *(_DWORD *)UPDWORDPointer(v199) )
+              if ( *(_DWORD *)UPDWORDPointer(v198) )
               {
-                *(_DWORD *)(gpsi + 2228LL) = *(_DWORD *)UPDWORDPointer(v199);
+                *(_DWORD *)(gpsi + 2228LL) = *(_DWORD *)UPDWORDPointer(v198);
               }
               break;
             case 0x2011u:
-              if ( *(_DWORD *)UPDWORDPointer(v199) )
+              if ( *(_DWORD *)UPDWORDPointer(v198) )
               {
-                *(_DWORD *)(gpsi + 2232LL) = *(_DWORD *)UPDWORDPointer(v199);
+                *(_DWORD *)(gpsi + 2232LL) = *(_DWORD *)UPDWORDPointer(v198);
               }
               break;
             case 0x2013u:
-              v190 = (unsigned int *)UPDWORDPointer(v199);
-              GreSetLCDOrientation(*v190);
+              v189 = (unsigned int *)UPDWORDPointer(v198);
+              GreSetLCDOrientation(*v189);
               break;
             case 0x201Du:
               TraceLoggingMouseWheelRoutingModeChange();
@@ -2720,17 +2714,17 @@ LABEL_649:
           }
         }
       }
-      FreeProfileUserName((__int64)v204, (__int64)&v206);
+      FreeProfileUserName((__int64)v203, (__int64)&v205);
 LABEL_696:
-      v142 = v199;
+      v141 = v198;
 LABEL_697:
       if ( updated )
       {
         if ( v18 )
         {
-          EditionxxxBroadcastSPIChange(v142, (__int64)v228, 1);
+          EditionxxxBroadcastSPIChange(v141, (__int64)v227, 1);
         }
       }
-      return PointerDeviceSettingsFull;
+      return (unsigned int)v13;
   }
 }

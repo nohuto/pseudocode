@@ -83,7 +83,7 @@ __int64 __fastcall CAutoPlayUI::ToastPromptForChkDsk(CAutoPlayUI *this, const un
         SystemToastPrompt = v15(v13, v24, 1LL, string[0]);
         if ( SystemToastPrompt >= 0 )
         {
-          SystemToastPrompt = SHFormatResMessageArgAlloc(&_ImageBase, 0x270Bu, (WCHAR *)&pv);
+          SystemToastPrompt = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x270Bu, (WCHAR *)&pv);
           if ( SystemToastPrompt >= 0 )
           {
             v16 = *(__int64 (__fastcall **)(struct ISystemToastPrompt *, __int64, __int64, HSTRING))(*(_QWORD *)v13 + 56LL);

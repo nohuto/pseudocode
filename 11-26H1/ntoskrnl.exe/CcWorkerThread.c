@@ -48,12 +48,12 @@ char __fastcall CcWorkerThread(__int64 a1)
   struct _KTHREAD *v18; // rax
   int v19; // r9d
   __int64 v20; // rax
-  _QWORD *v21; // rax
+  __int64 *v21; // rax
   _QWORD *v22; // rax
   _QWORD *v23; // r10
   __int64 v24; // rcx
   __int64 *v25; // r10
-  _QWORD *v26; // rax
+  __int64 *v26; // rax
   _QWORD *v27; // rax
   int v29; // eax
   _QWORD *v30; // rax
@@ -357,7 +357,7 @@ LABEL_17:
 LABEL_46:
   if ( v7 == 2 )
   {
-    v26 = *(_QWORD **)(v39 + 144);
+    v26 = *(__int64 **)(v39 + 144);
     if ( *v26 != v5 + 136 )
     {
       goto LABEL_48;
@@ -370,7 +370,7 @@ LABEL_46:
   }
   else
   {
-    v21 = *(_QWORD **)(v39 + 64);
+    v21 = *(__int64 **)(v39 + 64);
     if ( *v21 != v5 + 56 )
     {
       goto LABEL_48;

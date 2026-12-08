@@ -23,7 +23,7 @@ __int64 __fastcall RtlDecompressBufferLZNT1(
   int v6; // esi
   __int64 v9; // r15
   __int64 v10; // rbx
-  unsigned __int64 v11; // r13
+  __int16 *v11; // r13
   __int16 v12; // bx
   __int64 v13; // r14
   struct _LIST_ENTRY *v14; // rbp
@@ -53,11 +53,11 @@ __int64 __fastcall RtlDecompressBufferLZNT1(
     v6 = -1073741246;
     goto LABEL_26;
   }
-  v11 = (unsigned __int64)a3 + v10;
+  v11 = (__int16 *)((char *)a3 + v10);
   v12 = *a3;
   v26 = 0;
   v13 = (v12 & 0xFFFu) + 3;
-  if ( (unsigned __int64)a3 + v13 > v11 )
+  if ( (__int16 *)((char *)a3 + v13) > v11 )
   {
 LABEL_24:
     v21 = a6;
@@ -84,7 +84,7 @@ LABEL_25:
         v18 = (unsigned int)((_DWORD)v15 - (_DWORD)v14);
         v26 = (_DWORD)v15 - (_DWORD)v14;
       }
-      if ( (unsigned __int64)a3 + v18 + 2 > v11 )
+      if ( (__int16 *)((char *)a3 + v18 + 2) > v11 )
       {
         goto LABEL_24;
       }
@@ -124,7 +124,7 @@ LABEL_17:
     {
       break;
     }
-    if ( (unsigned __int64)a3 > v11 - 2 )
+    if ( a3 > v11 - 1 )
     {
       break;
     }
@@ -145,13 +145,13 @@ LABEL_17:
       v14 = v20;
     }
     v13 = (v12 & 0xFFFu) + 3;
-    if ( (unsigned __int64)a3 + v13 > v11 )
+    if ( (__int16 *)((char *)a3 + v13) > v11 )
     {
       goto LABEL_24;
     }
   }
   v21 = a6;
-  if ( (unsigned __int64)a3 > v11 )
+  if ( a3 > v11 )
   {
     goto LABEL_25;
   }

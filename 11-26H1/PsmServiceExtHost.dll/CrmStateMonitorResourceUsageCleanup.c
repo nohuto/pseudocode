@@ -11,7 +11,7 @@ void __fastcall CrmStateMonitorResourceUsageCleanup(__int64 a1)
 {
   if ( *(_QWORD *)(a1 + 72) != a1 + 72 )
   {
-    CrmStateMonitorListenerRemove(qword_1800E48B0);
+    CrmStateMonitorListenerRemove((_RTL_SRWLOCK *)qword_1800E48B0, a1 + 64);
   }
   if ( *(_QWORD *)(a1 + 88) )
   {

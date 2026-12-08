@@ -53,13 +53,13 @@ void __fastcall lambda_de295fbb3a8b8f22692faabe0885dace_::operator()_winrt::Wind
   _QWORD *v6; // rax
   __int64 *v7; // rcx
   __int64 v8; // r14
-  __int64 *v9; // rbx
+  char *v9; // rbx
   int v10; // eax
   __int64 v11; // rcx
   __int64 v12; // rdx
   __int64 v13; // r8
   int *v14; // r9
-  _QWORD *v15; // rbx
+  tagRECT *v15; // rbx
   __int64 *v16; // rax
   __int64 *v17; // rax
   std::_Ref_count_base *v18; // rcx
@@ -135,7 +135,7 @@ void __fastcall lambda_de295fbb3a8b8f22692faabe0885dace_::operator()_winrt::Wind
           (_QWORD *)a1 + 3,
           v6);
         v8 = *v7;
-        v9 = (__int64 *)(a1 + 16);
+        v9 = a1 + 16;
         if ( !*v7 )
         {
           goto LABEL_51;
@@ -149,7 +149,7 @@ void __fastcall lambda_de295fbb3a8b8f22692faabe0885dace_::operator()_winrt::Wind
                v13,
                v14) )
         {
-          v15 = (_QWORD *)(v8 + 72);
+          v15 = (tagRECT *)(v8 + 72);
           if ( tip::tip_test<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>::operator bool((__int64 *)(v8 + 72)) )
           {
             v16 = tip::tip_test<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>::operator->(
@@ -158,7 +158,7 @@ void __fastcall lambda_de295fbb3a8b8f22692faabe0885dace_::operator()_winrt::Wind
             *(_BYTE *)(tip::test_data_control<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>::operator->(v16)
                      + 16) = 1;
             tip::test_data_control<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>::~test_data_control<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>((__int64 *)a1 + 6);
-            v15 = (_QWORD *)(v8 + 72);
+            v15 = (tagRECT *)(v8 + 72);
             tip::tip_test<_tip_LoadCustomVDWallpaperWithGesturePerfTest>::complete((__int64 *)(v8 + 72));
           }
           if ( !v50 )
@@ -192,7 +192,7 @@ void __fastcall lambda_de295fbb3a8b8f22692faabe0885dace_::operator()_winrt::Wind
                   v22) )
           {
             v23 = tip::start<tip::tip_test<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest>>((_QWORD *)a1 + 14);
-            std::shared_ptr<KBViewInfo>::operator=((_QWORD *)a1 + 12, v23);
+            std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1 + 6, v23);
             v24 = (std::_Ref_count_base *)*((_QWORD *)a1 + 15);
             if ( v24 )
             {
@@ -330,10 +330,10 @@ LABEL_38:
           {
             std::_Ref_count_base::_Decref(v46);
           }
-          v9 = (__int64 *)(a1 + 16);
+          v9 = a1 + 16;
           goto LABEL_51;
         }
-        v9 = (__int64 *)(a1 + 16);
+        v9 = a1 + 16;
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TouchKeyboardButtonToShowTest>::__private_IsEnabled(
                `wil::Feature<__WilFeatureTraits_Feature_TouchKeyboardButtonToShowTest>::GetImpl'::`2'::impl,
                v20,
@@ -348,10 +348,10 @@ LABEL_38:
                    + 17) = 1;
           tip::test_data_control<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>::~test_data_control<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>((__int64 *)a1 + 42);
           tip::tip_test<_tip_LoadCustomVDWallpaperWithGesturePerfTest>::complete((__int64 *)(v8 + 72));
-          v9 = (__int64 *)(a1 + 16);
+          v9 = a1 + 16;
         }
 LABEL_51:
-        v2 = v9;
+        v2 = (__int64 *)v9;
         v47 = (std::_Ref_count_base *)*((_QWORD *)a1 + 4);
         if ( v47 )
         {

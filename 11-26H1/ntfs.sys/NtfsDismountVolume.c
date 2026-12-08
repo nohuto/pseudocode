@@ -36,9 +36,9 @@
  *     TxfShutdownVolume
  */
 
-__int64 __fastcall NtfsDismountVolume(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall NtfsDismountVolume(__int64 a1, PIRP a2, __int64 a3)
 {
-  _FILE_OBJECT *v4; // r13
+  PFILE_OBJECT v4; // r13
   _QWORD *FsContext; // rdi
   _BYTE *FsContext2; // r15
   __int64 v7; // rdi
@@ -116,8 +116,8 @@ __int64 __fastcall NtfsDismountVolume(__int64 a1, __int64 a2, __int64 a3)
   __int128 v80; // [rsp+1C8h] [rbp-D8h]
   __int128 v81; // [rsp+1D8h] [rbp-C8h]
   __int64 v82; // [rsp+1E8h] [rbp-B8h] BYREF
-  __int64 v83; // [rsp+1F0h] [rbp-B0h]
-  __int64 v84; // [rsp+1F8h] [rbp-A8h]
+  PIRP v83; // [rsp+1F0h] [rbp-B0h]
+  PIRP v84; // [rsp+1F8h] [rbp-A8h]
   __int64 *v85; // [rsp+200h] [rbp-A0h]
   __int128 v86; // [rsp+208h] [rbp-98h]
   __int128 v87; // [rsp+218h] [rbp-88h]
@@ -140,7 +140,7 @@ __int64 __fastcall NtfsDismountVolume(__int64 a1, __int64 a2, __int64 a3)
   v89 = 0LL;
   UnbiasedInterruptTime = 0LL;
   v68 = 0;
-  v4 = *(_FILE_OBJECT **)(*(_QWORD *)(a2 + 184) + 48LL);
+  v4 = a2->Tail.Overlay.CurrentStackLocation->FileObject;
   FileObject = v4;
   FsContext = v4->FsContext;
   if ( FsContext )
@@ -276,9 +276,9 @@ __int64 __fastcall NtfsDismountVolume(__int64 a1, __int64 a2, __int64 a3)
   while ( 1 )
   {
     NtfsPurgeFileRecordCache(a1);
-    NtfsAcquireCheckpointSynchronization(a1, v7, 80LL);
+    NtfsAcquireCheckpointSynchronization(a1, v7, 80);
     v66 = 1;
-    NtfsAcquireExclusiveVcb(a1, v7, 1);
+    NtfsAcquireExclusiveVcb((GUID *)a1, v7, 1);
     v65 = 1;
     v16 = *(_DWORD *)(v7 + 4);
     if ( *(_DWORD *)(v7 + 280) )
@@ -446,17 +446,17 @@ LABEL_60:
   if ( (*(_DWORD *)(v7 + 24) & 0x40000) != 0 )
   {
     KeClearEvent(*(PRKEVENT *)(v7 + 1432));
-    v31 = NtfsFlushVolume(a1);
+    v31 = NtfsFlushVolume((unsigned int *)a1, v7, 0x447u);
     DismountStatus = v31;
     if ( (*(_DWORD *)(v7 + 24) & 0x40000) != 0
       && ((v32 = *(_QWORD *)(v7 + 64)) == 0 || (*(_DWORD *)(v32 + 200) & 0x20000) != 0)
       || v31 != STATUS_UNABLE_TO_DELETE_SECTION && !NtfsAreClustersDangling(a1, v7) )
     {
-      NtfsFlushVolume(a1);
+      NtfsFlushVolume((unsigned int *)a1, v7, 0x8Fu);
       KeSetEvent(*(PRKEVENT *)(v7 + 1432), 0, 0);
       goto LABEL_97;
     }
-    NtfsFlushVolume(a1);
+    NtfsFlushVolume((unsigned int *)a1, v7, 0x80u);
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(0LL, 0xC000049C, 0x1210C8u);
@@ -464,7 +464,7 @@ LABEL_60:
     DismountStatus = STATUS_DAX_MAPPING_EXISTS;
     local_unwind_0((__int64)v85, (__int64)&loc_1402760D6);
   }
-  NtfsFlushVolume(a1);
+  NtfsFlushVolume((unsigned int *)a1, v7, 0xFu);
 LABEL_97:
   NtfsPerformDismountOnVcb((unsigned int *)a1, v7, 0, 0, 0, 0LL);
   SetFlagInterlocked((unsigned int *)(v7 + 4), 2u);
@@ -496,7 +496,7 @@ LABEL_99:
     UnicodeString = 0LL;
     v64 = 0;
     NtfsFillVcbVolumeGuid((__int64)v36);
-    NtfsRepairGetVolumeId((__int64)v36, *((_QWORD *)v36 + 13), 1, (__int64)&UnicodeString, &v64);
+    NtfsRepairGetVolumeId((__int64)v36, *((_QWORD *)v36 + 13), 1, &UnicodeString, &v64);
     if ( (Microsoft_Windows_NtfsEnableBits & 0x80000) != 0 )
     {
       v37 = &word_140066E08;
@@ -588,6 +588,6 @@ LABEL_99:
   {
     NtfsStatusTraceAndDebugInternal((__int64)v36, v33, 0x121176u);
   }
-  NtfsExtendedCompleteRequestInternal((__int64)v36, v84, v33, v83 != 0, v33 >= 0);
+  NtfsExtendedCompleteRequestInternal((__int64)v36, (__int64)v84, v33, v83 != 0LL, v33 >= 0);
   return (unsigned int)v33;
 }

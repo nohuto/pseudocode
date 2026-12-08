@@ -37,7 +37,7 @@ __int64 __fastcall NvmeControllerEssentialInitialize(PHYSICAL_ADDRESS *DeferredC
   __int64 v18; // r9
   PHYSICAL_ADDRESS v19; // rax
   unsigned __int64 QuadPart_high; // rcx
-  int v21; // eax
+  unsigned int v21; // eax
   unsigned int v22; // edx
   PHYSICAL_ADDRESS v23; // rax
   unsigned int v24; // ecx
@@ -57,8 +57,7 @@ __int64 __fastcall NvmeControllerEssentialInitialize(PHYSICAL_ADDRESS *DeferredC
   {
     return 3221225860LL;
   }
-  WORD2(DeferredContext[117].QuadPart) = *(_WORD *)(v5 + 8);
-  HIWORD(DeferredContext[117].QuadPart) = *(_WORD *)(v5 + 10);
+  DeferredContext[117].HighPart = *(_DWORD *)(v5 + 8);
   LOBYTE(DeferredContext[118].LowPart) = *(_BYTE *)(v5 + 16);
   RtlStringCbPrintfA(
     pszDest,

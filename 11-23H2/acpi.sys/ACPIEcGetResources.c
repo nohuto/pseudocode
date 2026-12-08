@@ -6,11 +6,11 @@
  *     <none>
  */
 
-__int64 __fastcall ACPIEcGetResources(_DWORD *a1, _DWORD *a2, __int64 a3)
+__int64 __fastcall ACPIEcGetResources(_IO_SECURITY_CONTEXT *a1, _DWORD *a2, __int64 a3)
 {
   int v3; // r9d
   unsigned int v6; // r11d
-  _DWORD *v7; // rdx
+  unsigned int *p_FullCreateOptions; // rdx
   __int64 v8; // r10
   unsigned int v9; // ecx
   _DWORD *i; // rax
@@ -20,19 +20,19 @@ __int64 __fastcall ACPIEcGetResources(_DWORD *a1, _DWORD *a2, __int64 a3)
   {
     return 2147483674LL;
   }
-  if ( !*a1 )
+  if ( !LODWORD(a1->SecurityQos) )
   {
     return 3221225473LL;
   }
   v6 = 0;
-  if ( a1[4] )
+  if ( a1->DesiredAccess )
   {
-    v7 = a1 + 5;
+    p_FullCreateOptions = &a1->FullCreateOptions;
     do
     {
-      if ( *(_BYTE *)v7 == 1 )
+      if ( *(_BYTE *)p_FullCreateOptions == 1 )
       {
-        v8 = (unsigned int)v7[1];
+        v8 = p_FullCreateOptions[1];
         if ( v6 )
         {
           if ( v6 == 1 )
@@ -46,15 +46,15 @@ __int64 __fastcall ACPIEcGetResources(_DWORD *a1, _DWORD *a2, __int64 a3)
           *(_QWORD *)(a3 + 24) = v8;
         }
       }
-      if ( *(_BYTE *)v7 == 2 && !*(_DWORD *)(a3 + 900) )
+      if ( *(_BYTE *)p_FullCreateOptions == 2 && !*(_DWORD *)(a3 + 900) )
       {
-        *(_DWORD *)(a3 + 900) = v7[2];
+        *(_DWORD *)(a3 + 900) = p_FullCreateOptions[2];
         *(_BYTE *)(a3 + 804) = 1;
       }
       ++v6;
-      v7 += 5;
+      p_FullCreateOptions += 5;
     }
-    while ( v6 < a1[4] );
+    while ( v6 < a1->DesiredAccess );
   }
   if ( *a2 )
   {

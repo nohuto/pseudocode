@@ -20,7 +20,7 @@ __int64 __fastcall NtfsQueryUsnJournal(__int64 a1, _IRP *a2)
   PMDL MdlAddress; // rcx
   unsigned int v7; // esi
   unsigned int v8; // r8d
-  __int64 v9; // r15
+  ULONG_PTR v9; // r15
   int v10; // r11d
   __int64 v11; // r9
   unsigned __int16 v12; // cx
@@ -98,14 +98,7 @@ LABEL_56:
     v8 = 2823138;
     goto LABEL_56;
   }
-  v10 = NtfsDecodeFileObject(
-          a1,
-          (__int64)CurrentStackLocation->FileObject,
-          (__int64)&v16,
-          &v19,
-          (__int64)&v18,
-          (__int64)&v17,
-          1);
+  v10 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v16, &v19, (__int64)&v18, (__int64)&v17, 1);
   if ( !v17 )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0

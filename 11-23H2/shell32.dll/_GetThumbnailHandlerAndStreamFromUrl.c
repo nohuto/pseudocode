@@ -38,8 +38,7 @@ __int64 __fastcall _GetThumbnailHandlerAndStreamFromUrl(
   {
     ppURI = 0LL;
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppURI);
-    if ( CreateUri(a2, 4u, 0LL, &ppURI) >= 0
-      || (v8 = BindCtx_AddObjectParam_13((__int64)ppbc, v9, (__int64)a1), v8 >= 0) )
+    if ( CreateUri(a2, 4u, 0LL, &ppURI) >= 0 || (v8 = BindCtx_AddObjectParam_13(ppbc, v9, (__int64)a1), v8 >= 0) )
     {
       ppv = 0LL;
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);

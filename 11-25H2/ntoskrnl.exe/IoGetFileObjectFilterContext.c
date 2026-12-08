@@ -7,14 +7,14 @@
  *     IopAllocateFileObjectExtension
  */
 
-__int64 __fastcall IoGetFileObjectFilterContext(__int64 a1, _QWORD *a2, char a3)
+__int64 __fastcall IoGetFileObjectFilterContext(PFILE_OBJECT a1, _QWORD *a2, char a3)
 {
-  __int64 v5; // rax
+  _QWORD *FileObjectExtension; // rax
   __int64 v6; // rcx
   __int64 result; // rax
   __int64 *v8; // [rsp+30h] [rbp+8h] BYREF
 
-  if ( *(_QWORD *)(a1 + 208) )
+  if ( a1->FileObjectExtension )
   {
     goto LABEL_2;
   }
@@ -29,10 +29,10 @@ LABEL_5:
       return result;
     }
 LABEL_2:
-    v5 = *(_QWORD *)(a1 + 208);
-    if ( v5 )
+    FileObjectExtension = a1->FileObjectExtension;
+    if ( FileObjectExtension )
     {
-      v6 = *(_QWORD *)(v5 + 32);
+      v6 = FileObjectExtension[4];
     }
     else
     {

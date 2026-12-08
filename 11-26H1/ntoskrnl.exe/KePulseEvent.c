@@ -31,7 +31,7 @@ LONG __stdcall KePulseEvent(PRKEVENT Event, KPRIORITY Increment, BOOLEAN Wait)
   char v14; // al
   __int64 v15; // r8
   LIST_ENTRY *i; // rax
-  LIST_ENTRY *v18; // rsi
+  struct _LIST_ENTRY *v18; // rsi
   struct _LIST_ENTRY *Blink; // rcx
   char v20; // cl
   LONG v21; // eax
@@ -77,7 +77,7 @@ LONG __stdcall KePulseEvent(PRKEVENT Event, KPRIORITY Increment, BOOLEAN Wait)
         if ( v14 == 2 )
         {
           *(_BYTE *)(v13 + 17) = 5;
-          KiInsertQueueInternal((__int64)v12[1].Blink, (_QWORD *)v13);
+          KiInsertQueueInternal((__int64)v12[1].Blink, (LIST_ENTRY *)v13);
         }
         else if ( v14 == 4 )
         {
@@ -142,6 +142,6 @@ LABEL_11:
 LABEL_13:
   Event->Header.SignalState = 0;
   _InterlockedAnd(&Event->Header.Lock, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)CurrentPrcb, Wait != 0 ? 3 : 0, 1, v5, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, Wait != 0 ? (struct _KTHREAD *)3 : 0, 1, v5, CurrentIrql);
   return SignalState;
 }

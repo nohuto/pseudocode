@@ -148,13 +148,13 @@ LABEL_11:
       v15[1] = P;
       v16 = (unsigned __int64)v14[2];
       v17 = (((((v16 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-      v18 = MiLockWorkingSetShared(v2 + 22592);
+      v18 = MiLockWorkingSetShared((_KPROCESS *)(v2 + 22592));
       MiLockPageTableInternal(v2 + 22592, v17, 0);
       MiSetSystemCacheReverseMap(v19, v16, 0LL);
       MiUnlockPageTableInternal(v2 + 22592, v17);
       MiUnlockWorkingSetShared(v2 + 22592, v18);
       _InterlockedDecrement((volatile signed __int32 *)(v2 + 2768));
-      MiReturnSystemVa(v16, v16 + 0x200000, 7LL);
+      MiReturnSystemVa(v16, v16 + 0x200000, 7);
       ExFreePoolWithTag(v14, 0);
       v14 = (PVOID *)P[0];
     }

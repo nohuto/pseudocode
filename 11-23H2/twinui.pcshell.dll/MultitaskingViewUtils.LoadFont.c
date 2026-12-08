@@ -21,13 +21,13 @@ char __fastcall MultitaskingViewUtils::LoadFont(
 
   *((_BYTE *)this + 26) = 5;
   v6 = (int)a2;
-  if ( LoadStringW(&_ImageBase, a3, (LPWSTR)this + 14, 32) <= 0 )
+  if ( LoadStringW((HINSTANCE)&_ImageBase, a3, (LPWSTR)this + 14, 32) <= 0 )
   {
     return 0;
   }
   v12 = 0;
   *(_OWORD *)Buffer = 0LL;
-  if ( LoadStringW(&_ImageBase, a4, Buffer, 10) <= 0 )
+  if ( LoadStringW((HINSTANCE)&_ImageBase, a4, Buffer, 10) <= 0 )
   {
     return 0;
   }
@@ -37,7 +37,7 @@ char __fastcall MultitaskingViewUtils::LoadFont(
     return 0;
   }
   *(_DWORD *)this = -MulDiv(v8, v6, 72);
-  if ( LoadStringW(&_ImageBase, uID, Buffer, 10) <= 0 )
+  if ( LoadStringW((HINSTANCE)&_ImageBase, uID, Buffer, 10) <= 0 )
   {
     return 0;
   }

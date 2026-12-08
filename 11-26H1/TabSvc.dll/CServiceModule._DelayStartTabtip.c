@@ -112,7 +112,7 @@ char __fastcall CServiceModule::_DelayStartTabtip(CServiceModule *this, unsigned
           if ( RegisterWaitForSingleObject(
                  (PHANDLE)(*((_QWORD *)this + 70) + 8LL + v18),
                  EventInSession,
-                 CServiceModule::s_LogonCallback,
+                 (WAITORTIMERCALLBACK)CServiceModule::s_LogonCallback,
                  v15,
                  0xEA60u,
                  8u) )

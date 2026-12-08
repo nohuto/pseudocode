@@ -74,8 +74,10 @@ __int64 __fastcall PciBridgeInterface_Constructor(__int64 a1, __int64 a2, __int6
   memset(a5, 0, 0x618uLL);
   *(_DWORD *)a5 = 132632;
   *((_QWORD *)a5 + 1) = a1;
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 2, (__int64)PciRefDereferenceNoop);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 3, v8);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+    (__int64)PciRefDereferenceNoop);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 24), v8);
   a5[312] = *(_BYTE *)(a1 + 58);
   a5[313] = *(_BYTE *)(a1 + 64);
   v9 = (4LL * *(_QWORD *)(a1 + 1688)) ^ (*((_QWORD *)a5 + 55) ^ (4LL * *(_QWORD *)(a1 + 1688))) & 0xFFFFFFFFFFFFFFF7uLL;
@@ -190,19 +192,35 @@ __int64 __fastcall PciBridgeInterface_Constructor(__int64 a1, __int64 a2, __int6
     *((_DWORD *)v21 + 18) = *(_DWORD *)(v22 + 72);
     if ( (*(_BYTE *)(*(_QWORD *)(a1 + 216) + 40LL) & 0xFu) >= 2 )
     {
-      PciGetDriverProxyEndpoint((_QWORD *)a5 + 180, (__int64)PciBridgeInterface_GetPowerParameters);
-      PciGetDriverProxyEndpoint((_QWORD *)a5 + 181, (__int64)PciBridgeInterface_AriForwardingEnable);
-      PciGetDriverProxyEndpoint((_QWORD *)a5 + 182, (__int64)PciBridgeInterface_ObffControl);
-      PciGetDriverProxyEndpoint((_QWORD *)a5 + 186, (__int64)PciBridgeInterface_SetLtrEnable);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1440),
+        (__int64)PciBridgeInterface_GetPowerParameters);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1448),
+        (__int64)PciBridgeInterface_AriForwardingEnable);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)a5 + 26,
+        (__int64)PciBridgeInterface_ObffControl);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1488),
+        (__int64)PciBridgeInterface_SetLtrEnable);
     }
-    PciGetDriverProxyEndpoint((_QWORD *)a5 + 187, (__int64)PciBridgeInterface_SetExternalFacingPort);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1496),
+      (__int64)PciBridgeInterface_SetExternalFacingPort);
     if ( _bittest64((const signed __int64 *)(a1 + 1688), 0x28u) )
     {
       a5[322] = 1;
     }
-    PciGetDriverProxyEndpoint((_QWORD *)a5 + 188, (__int64)&PciBridgeQueryFpgaControlInterface);
-    PciGetDriverProxyEndpoint((_QWORD *)a5 + 189, (__int64)PciBridgeInterface_ControlErrorReporting);
-    PciGetDriverProxyEndpoint((_QWORD *)a5 + 190, (__int64)PciBridgeQueryNpemControlInterface);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1504),
+      (__int64)PciBridgeQueryFpgaControlInterface);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)a5 + 27,
+      (__int64)PciBridgeInterface_ControlErrorReporting);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1520),
+      (__int64)PciBridgeQueryNpemControlInterface);
     if ( _bittest64((const signed __int64 *)(a1 + 1688), 0x39u) )
     {
       *((_QWORD *)a5 + 55) |= 0x20000000uLL;
@@ -218,17 +236,35 @@ __int64 __fastcall PciBridgeInterface_Constructor(__int64 a1, __int64 a2, __int6
       {
         a5[322] = 1;
       }
-      PciGetDriverProxyEndpoint((_QWORD *)a5 + 187, (__int64)PciBridgeInterface_SetExternalFacingPort);
-      PciGetDriverProxyEndpoint((_QWORD *)a5 + 190, (__int64)PciBridgeQueryNpemControlInterface);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1496),
+        (__int64)PciBridgeInterface_SetExternalFacingPort);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1520),
+        (__int64)PciBridgeQueryNpemControlInterface);
     }
   }
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 183, (__int64)PciBridgeInterface_GetDelayTime);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 184, (__int64)PciBridgeInterface_Delay);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 185, (__int64)PciBridgeInterface_Stall);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 191, (__int64)PciBridgeQueryDeviceCustomSettings);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 192, (__int64)PciBridgeLogDStateTransition);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 193, (__int64)PciBridgeRestoreAriForwarding);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 194, (__int64)PciBridgeSaveRestoreConfigSpace);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1464),
+    (__int64)PciBridgeInterface_GetDelayTime);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1472),
+    (__int64)PciBridgeInterface_Delay);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1480),
+    (__int64)PciBridgeInterface_Stall);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1528),
+    (__int64)PciBridgeQueryDeviceCustomSettings);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1536),
+    (__int64)PciBridgeLogDStateTransition);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1544),
+    (__int64)PciBridgeRestoreAriForwarding);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 1552),
+    (__int64)PciBridgeSaveRestoreConfigSpace);
   if ( (*(_BYTE *)(a1 + 1688) & 2) != 0 )
   {
     a5[408] = *(_BYTE *)(a1 + 1360);

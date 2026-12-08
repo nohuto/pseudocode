@@ -13,7 +13,7 @@ void __fastcall SystemEffectDescriptor::~SystemEffectDescriptor(SystemEffectDesc
   std::_Ref_count_base *v2; // rcx
 
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 56));
-  ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll((__int64)this + 32);
+  ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll((PROPVARIANT *)((char *)this + 32));
   v2 = (std::_Ref_count_base *)*((_QWORD *)this + 3);
   if ( v2 )
   {

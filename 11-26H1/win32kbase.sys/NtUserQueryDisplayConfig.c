@@ -36,7 +36,7 @@ __int64 __fastcall NtUserQueryDisplayConfig(
   __int64 v14; // rdx
   __int64 v15; // rcx
   __int64 v16; // r8
-  int v17; // r15d
+  unsigned int v17; // r15d
   __int64 v18; // rcx
   __int64 CurrentProcessWow64Process; // rax
   __int64 v20; // rcx
@@ -56,7 +56,7 @@ __int64 __fastcall NtUserQueryDisplayConfig(
   unsigned int ULongFromUser; // [rsp+34h] [rbp-C4h] BYREF
   int v36; // [rsp+38h] [rbp-C0h] BYREF
   int v37; // [rsp+3Ch] [rbp-BCh]
-  int v38; // [rsp+40h] [rbp-B8h]
+  unsigned int v38; // [rsp+40h] [rbp-B8h]
   ULONG_PTR BugCheckParameter2[2]; // [rsp+68h] [rbp-90h] BYREF
   void (__fastcall *v40)(char *); // [rsp+78h] [rbp-80h]
   _DWORD *v41; // [rsp+80h] [rbp-78h]

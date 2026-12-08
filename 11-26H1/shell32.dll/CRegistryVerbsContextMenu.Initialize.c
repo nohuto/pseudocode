@@ -51,7 +51,7 @@ __int64 __fastcall CRegistryVerbsContextMenu::Initialize(
       }
     }
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
   if ( a3 )
   {
     ((void (__fastcall *)(struct IDataObject *, GUID *, char *))a3->lpVtbl->QueryInterface)(
@@ -59,6 +59,6 @@ __int64 __fastcall CRegistryVerbsContextMenu::Initialize(
       &GUID_0000010e_0000_0000_c000_000000000046,
       (char *)this + 104);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 14);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 14);
   return (unsigned int)v4;
 }

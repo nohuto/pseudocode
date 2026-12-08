@@ -35,7 +35,7 @@ __int64 __fastcall CUndoManager::DiscardFrom(CUndoManager *this, struct IOleUndo
   }
   if ( a2 )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 27);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 27);
     if ( v5 == -2147024809 )
     {
       v5 = CCommonParentUndoUnit::DiscardFrom((int **)this + 2, a2);
@@ -49,7 +49,7 @@ __int64 __fastcall CUndoManager::DiscardFrom(CUndoManager *this, struct IOleUndo
   {
     if ( v6 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 27);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 27);
     }
     if ( !*((_DWORD *)this + 22) )
     {
@@ -63,7 +63,7 @@ __int64 __fastcall CUndoManager::DiscardFrom(CUndoManager *this, struct IOleUndo
         }
         ((void (__fastcall *)(struct IOleUndoUnit *))v7->lpVtbl->Release)(v7);
       }
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 7);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 7);
       *((_DWORD *)this + 22) = 0;
     }
     if ( !*((_DWORD *)this + 44) )
@@ -78,7 +78,7 @@ __int64 __fastcall CUndoManager::DiscardFrom(CUndoManager *this, struct IOleUndo
         }
         ((void (__fastcall *)(struct IOleUndoUnit *))v8->lpVtbl->Release)(v8);
       }
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 18);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 18);
       *((_DWORD *)this + 44) = 0;
     }
     v5 = 0;

@@ -31,7 +31,7 @@ void __fastcall CServiceModule::ServiceMain(unsigned int a1, unsigned __int16 **
   qword_18004A010 = 1LL;
   WPP_REGISTRATION_GUIDS = (__int64)&WPP_ThisDir_CTLGUID_ControlGuid;
   qword_180049FC8 = (__int64)&WPP_ThisDir_CTLGUID_MobTabPerfTraceProvider;
-  WPP_GLOBAL_Control = (struct _GUID *)&WPP_MAIN_CB;
+  WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
   WppInitUm();
   v5 = CServiceModule::Init((CServiceModule *)&_Module, v4, a1, a2);
   try

@@ -16,11 +16,11 @@
 
 int __fastcall MiApplyDynamicFixupsToKernelAndHal(__int64 a1)
 {
-  __int64 (__fastcall *v2)(); // r12
+  __int64 (__fastcall *v2)(unsigned __int64); // r12
   __int64 v3; // rcx
   unsigned int v4; // ebx
   int result; // eax
-  PIMAGE_NT_HEADERS v6; // rsi
+  _IMAGE_NT_HEADERS64 *v6; // rsi
   const char *v7; // rax
   __int64 v8; // rdi
   int v9; // ecx
@@ -68,7 +68,7 @@ LABEL_7:
     v2 = MiIsBootImageTargetFullyRetpolined;
     RtlImageNtHeaderEx(1u, *(PVOID *)(v20 + 48), 0LL, &OutHeaders);
     v6 = OutHeaders;
-    v7 = RtlLookupImageSectionByName((__int64)OutHeaders, "INITKDBG");
+    v7 = RtlLookupImageSectionByName(OutHeaders, "INITKDBG");
     v8 = 0LL;
     v9 = *((_DWORD *)v7 + 3);
     v10 = 1;
@@ -77,7 +77,7 @@ LABEL_7:
     while ( !(_DWORD)v8 )
     {
       v11 = *(&v20 + v8);
-      v12 = RtlLookupImageSectionByName((__int64)v6, "MINIEX");
+      v12 = RtlLookupImageSectionByName(v6, "MINIEX");
       v13 = (unsigned int *)Base;
       v14 = *(_DWORD *)(v11 + 64);
       v15 = *((_DWORD *)v12 + 3);

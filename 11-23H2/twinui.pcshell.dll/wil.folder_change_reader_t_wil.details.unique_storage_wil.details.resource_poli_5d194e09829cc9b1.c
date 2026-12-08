@@ -15,7 +15,7 @@ void __fastcall wil::folder_change_reader_t<wil::details::unique_storage<wil::de
         PVOID Overlapped,
         ULONG IoResult)
 {
-  char *v5; // rbx
+  RTL_SRWLOCK *v5; // rbx
   char v6[528]; // [rsp+20h] [rbp-228h] BYREF
 
   if ( IoResult )
@@ -28,17 +28,17 @@ void __fastcall wil::folder_change_reader_t<wil::details::unique_storage<wil::de
   }
   else
   {
-    v5 = (char *)&Context[23];
+    v5 = Context + 23;
     while ( v5 )
     {
-      StringCchCopyNW(v6, 260LL, v5 + 12, (unsigned __int64)*((unsigned int *)v5 + 2) >> 1);
+      StringCchCopyNW(v6, 260LL, (char *)&v5[1].Ptr + 4, (unsigned __int64)LODWORD(v5[1].Ptr) >> 1);
       wistd::function<void (enum wil::FolderChangeEvent,unsigned short const *)>::operator()(
         (__int64)Context,
-        *((_DWORD *)v5 + 1),
+        HIDWORD(v5->Ptr),
         (__int64)v6);
-      if ( *(_DWORD *)v5 )
+      if ( LODWORD(v5->Ptr) )
       {
-        v5 += *(unsigned int *)v5;
+        v5 = (RTL_SRWLOCK *)((char *)v5 + LODWORD(v5->Ptr));
       }
       else
       {

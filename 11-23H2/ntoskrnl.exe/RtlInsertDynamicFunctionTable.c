@@ -18,10 +18,10 @@ __int64 __fastcall RtlInsertDynamicFunctionTable(__int64 a1)
   unsigned __int64 v2; // rax
   unsigned __int64 v3; // rax
   unsigned int v4; // eax
-  __int64 v6; // r13
+  unsigned __int64 v6; // r13
   unsigned int v7; // ebx
   struct _KTHREAD *CurrentThread; // r12
-  char *v9; // rdi
+  char *Count; // rdi
   unsigned int v10; // esi
   unsigned int v11; // ecx
   unsigned int v12; // r9d
@@ -36,7 +36,7 @@ __int64 __fastcall RtlInsertDynamicFunctionTable(__int64 a1)
   int v21; // [rsp+24h] [rbp-44h]
   unsigned __int64 v22; // [rsp+28h] [rbp-40h]
   unsigned __int64 v23; // [rsp+30h] [rbp-38h]
-  _KPROCESS *Process; // [rsp+78h] [rbp+10h]
+  _EX_RUNDOWN_REF *Process; // [rsp+78h] [rbp+10h]
 
   if ( (a1 & 3) != 0 )
   {
@@ -64,14 +64,14 @@ __int64 __fastcall RtlInsertDynamicFunctionTable(__int64 a1)
   v6 = 0LL;
   v7 = 0;
   CurrentThread = KeGetCurrentThread();
-  Process = CurrentThread->Process;
+  Process = (_EX_RUNDOWN_REF *)CurrentThread->Process;
   --CurrentThread->SpecialApcDisable;
-  ExAcquirePushLockExclusiveEx((PULONG_PTR)&Process[1].UserCetLogging, 0);
-  v9 = *(char **)&Process[1].PrimaryGroup;
-  if ( v9 )
+  ExAcquirePushLockExclusiveEx(&Process[266].Count, 0);
+  Count = (char *)Process[265].Count;
+  if ( Count )
   {
-    v10 = *(_DWORD *)v9;
-    v11 = *((_DWORD *)v9 + 1);
+    v10 = *(_DWORD *)Count;
+    v11 = *((_DWORD *)Count + 1);
   }
   else
   {
@@ -89,9 +89,9 @@ __int64 __fastcall RtlInsertDynamicFunctionTable(__int64 a1)
   }
   else
   {
-    v6 = *(_QWORD *)&Process[1].PrimaryGroup;
+    v6 = Process[265].Count;
     Pool2 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, (unsigned int)v17, 'FDtR');
-    v9 = Pool2;
+    Count = Pool2;
     if ( Pool2 )
     {
       v19 = Pool2 + 16;
@@ -105,15 +105,15 @@ __int64 __fastcall RtlInsertDynamicFunctionTable(__int64 a1)
         *((_QWORD *)Pool2 + 4) = 0LL;
         v10 = 1;
       }
-      *(_DWORD *)v9 = v10;
-      *((_DWORD *)v9 + 1) = v16;
-      v9[12] = 0;
-      *(_QWORD *)&Process[1].PrimaryGroup = v9;
+      *(_DWORD *)Count = v10;
+      *((_DWORD *)Count + 1) = v16;
+      Count[12] = 0;
+      Process[265].Count = (unsigned __int64)Count;
 LABEL_11:
       v12 = 1;
       if ( v10 > 1 )
       {
-        v13 = (unsigned __int64 *)(v9 + 48);
+        v13 = (unsigned __int64 *)(Count + 48);
         do
         {
           if ( v22 < *v13 )
@@ -125,8 +125,8 @@ LABEL_11:
         }
         while ( v12 < v10 );
       }
-      if ( *(_QWORD *)&v9[24 * v12] + (unsigned __int64)*(unsigned int *)&v9[24 * v12 + 8] > v22
-        || v12 < v10 && *(_QWORD *)&v9[24 * v12 + 24] < v23 )
+      if ( *(_QWORD *)&Count[24 * v12] + (unsigned __int64)*(unsigned int *)&Count[24 * v12 + 8] > v22
+        || v12 < v10 && *(_QWORD *)&Count[24 * v12 + 24] < v23 )
       {
         v7 = -1073741800;
       }
@@ -135,13 +135,13 @@ LABEL_11:
         v14 = 24LL * v12;
         if ( v12 != v10 )
         {
-          memmove(&v9[16 * v12 + 40 + 8 * v12], &v9[v14 + 16], 24LL * (v10 - v12));
+          memmove(&Count[16 * v12 + 40 + 8 * v12], &Count[v14 + 16], 24LL * (v10 - v12));
         }
-        *(_QWORD *)&v9[v14 + 16] = a1;
-        *(_QWORD *)&v9[v14 + 24] = v22;
-        *(_DWORD *)&v9[v14 + 32] = v21;
-        *(_DWORD *)&v9[v14 + 36] = v20;
-        *(_DWORD *)v9 = v10 + 1;
+        *(_QWORD *)&Count[v14 + 16] = a1;
+        *(_QWORD *)&Count[v14 + 24] = v22;
+        *(_DWORD *)&Count[v14 + 32] = v21;
+        *(_DWORD *)&Count[v14 + 36] = v20;
+        *(_DWORD *)Count = v10 + 1;
       }
       goto LABEL_21;
     }
@@ -149,11 +149,11 @@ LABEL_11:
     v6 = 0LL;
   }
 LABEL_21:
-  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&Process[1].UserCetLogging, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&Process[266], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&Process[1].UserCetLogging);
+    ExfTryToWakePushLock(Process + 266);
   }
-  KeAbPostRelease((ULONG_PTR)&Process[1].UserCetLogging);
+  KeAbPostRelease((ULONG_PTR)&Process[266]);
   v15 = CurrentThread->SpecialApcDisable++ == -1;
   if ( v15 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {

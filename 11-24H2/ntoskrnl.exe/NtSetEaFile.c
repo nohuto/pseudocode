@@ -131,7 +131,7 @@ NTSTATUS NtSetEaFile(HANDLE FileHandle, PIO_STATUS_BLOCK IoStatusBlock, PVOID Bu
         KeInitializeEvent(Pool2, SynchronizationEvent, 0);
         v31[0] = 0;
 LABEL_15:
-        IopResetEvent((__int64)v12);
+        IopResetEvent(v12);
         DeviceObject = IoGetRelatedDeviceObject(v12);
         v19 = (IRP *)IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, 0);
         Irp = v19;

@@ -13,16 +13,16 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
 {
   __int64 v3; // rcx
   __int64 v4; // rax
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v6; // [rsp+30h] [rbp+8h] BYREF
   __int64 v7; // [rsp+38h] [rbp+10h] BYREF
 
   *a2 = 0LL;
   v3 = (a1 - 16) & -(__int64)(a1 != 0);
-  v6 = (v3 & -(__int64)(v3 != -40)) + 24;
+  v6.Ptr = (PVOID)((v3 & -(__int64)(v3 != -40)) + 24);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)&v7,
     &v6);
-  v6 = 0LL;
+  v6.Ptr = 0LL;
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)&v6);
   v4 = v7;
   v7 = 0LL;

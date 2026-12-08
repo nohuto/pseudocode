@@ -36,20 +36,20 @@ __int64 __fastcall KeUpdateThreadTag(__int64 a1, int a2)
   unsigned __int64 ProcessorCount; // rcx
   int v11; // ecx
   _KCORE_CONTROL_BLOCK *CoreControlBlock; // rax
-  __int64 *Prcbs; // r15
+  struct _KPRCB **Prcbs; // r15
   __int64 v14; // r13
-  __int64 v15; // r8
+  struct _KPRCB *v15; // r8
   __int64 result; // rax
   char v17; // r15
   char v18; // cl
   int v19; // r12d
-  __int64 v20; // rbx
+  struct _KPRCB *v20; // rbx
   int v21; // ecx
-  _BYTE *v22; // rax
+  _KCORE_CONTROL_BLOCK *v22; // rax
   unsigned int v23; // ecx
-  __int64 *v24; // r15
+  struct _KPRCB **v24; // r15
   __int64 v25; // r13
-  __int64 v26; // rcx
+  struct _KPRCB *v26; // rcx
   unsigned __int64 v27; // rcx
   __int64 v28; // rbx
   unsigned int v29; // r8d
@@ -62,19 +62,19 @@ __int64 __fastcall KeUpdateThreadTag(__int64 a1, int a2)
   signed __int32 v36; // eax
   signed __int32 v37; // ett
   int v38; // ecx
-  _BYTE *v39; // rax
+  _KCORE_CONTROL_BLOCK *v39; // rax
   unsigned int v40; // ecx
-  __int64 *v41; // r15
+  struct _KPRCB **v41; // r15
   __int64 v42; // r13
-  __int64 v43; // rcx
+  struct _KPRCB *v43; // rcx
   char v44; // [rsp+31h] [rbp-CFh]
   unsigned __int8 v45[6]; // [rsp+32h] [rbp-CEh] BYREF
   __int64 v46; // [rsp+38h] [rbp-C8h] BYREF
   struct _KPRCB *v47; // [rsp+40h] [rbp-C0h] BYREF
   volatile __int64 *v48; // [rsp+48h] [rbp-B8h] BYREF
   struct _KPRCB *v49; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v50; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v51; // [rsp+60h] [rbp-A0h] BYREF
+  struct _KPRCB *v50; // [rsp+58h] [rbp-A8h] BYREF
+  struct _KPRCB *v51; // [rsp+60h] [rbp-A0h] BYREF
   __int128 v52; // [rsp+68h] [rbp-98h] BYREF
   __int128 v53; // [rsp+78h] [rbp-88h] BYREF
   __int64 v54; // [rsp+88h] [rbp-78h]
@@ -91,7 +91,7 @@ __int64 __fastcall KeUpdateThreadTag(__int64 a1, int a2)
   v48 = 0LL;
   v47 = 0LL;
   v46 = 0LL;
-  KiAcquireThreadLockRaiseToDpc(a1, v45);
+  KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)a1, v45);
   if ( *(unsigned __int8 *)(a1 + 124) == v59 )
   {
     *(_QWORD *)(a1 + 64) = 0LL;
@@ -113,7 +113,7 @@ __int64 __fastcall KeUpdateThreadTag(__int64 a1, int a2)
       _interlockedbittestandreset((volatile signed __int32 *)a1, 0x14u);
     }
     *(_BYTE *)(a1 + 124) = v6;
-    KiStartThreadCycleAccumulation((__int64)CurrentPrcb, a1, 0);
+    KiStartThreadCycleAccumulation(CurrentPrcb, a1, 0);
     v7 = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)v7->SchedulerAssist;
     if ( SchedulerAssist )
@@ -139,7 +139,7 @@ __int64 __fastcall KeUpdateThreadTag(__int64 a1, int a2)
     }
     v56 = 0LL;
     v47 = CurrentPrcb;
-    KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 1, (unsigned __int64 *)&v46);
+    KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 1, (unsigned __int64 *)&v46);
     *(_BYTE *)(a1 + 516) = v9;
     if ( !CurrentPrcb->NextThread )
     {
@@ -154,7 +154,7 @@ __int64 __fastcall KeUpdateThreadTag(__int64 a1, int a2)
         }
         CoreControlBlock = CurrentPrcb->CoreControlBlock;
         ProcessorCount = CoreControlBlock->ProcessorCount;
-        Prcbs = (__int64 *)CoreControlBlock->Prcbs;
+        Prcbs = CoreControlBlock->Prcbs;
         if ( !CoreControlBlock->ProcessorCount )
         {
           goto LABEL_14;
@@ -162,14 +162,14 @@ __int64 __fastcall KeUpdateThreadTag(__int64 a1, int a2)
       }
       else
       {
-        Prcbs = (__int64 *)&v49;
+        Prcbs = &v49;
         LODWORD(ProcessorCount) = 1;
       }
       v14 = (unsigned int)ProcessorCount;
       do
       {
         v15 = *Prcbs;
-        *(_BYTE *)(*(_QWORD *)(*Prcbs + 56) + 64LL) ^= (*(_BYTE *)(a1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*Prcbs + 56) + 64LL)) & 7;
+        (*Prcbs)->PriorityState[64].AllFields ^= (*(_BYTE *)(a1 + 516) ^ (*Prcbs)->PriorityState[64].AllFields) & 7;
         KiUpdateThreadQosGroupingSummaries(v15);
         ++Prcbs;
         --v14;
@@ -183,7 +183,7 @@ LABEL_15:
     Feature_Servicing_DeadlineQosReschedule__private_ReportDeviceUsage();
     if ( v9 == 4 )
     {
-      if ( (unsigned int)KiCheckPreferredHeteroProcessor(a1, (__int64)CurrentPrcb, 1) )
+      if ( (unsigned int)KiCheckPreferredHeteroProcessor(a1, CurrentPrcb, 1) )
       {
         CurrentPrcb->QuantumEnd = 1;
         v5 = 1;
@@ -201,14 +201,14 @@ LABEL_15:
     }
     if ( v3 )
     {
-      KeCheckAndApplyBamQos((__int64)CurrentPrcb, a1);
+      KeCheckAndApplyBamQos(CurrentPrcb, a1);
     }
     goto LABEL_20;
   }
   v17 = 0;
   v52 = 0LL;
   v44 = KiAcquireThreadStateLockForWrite(
-          a1,
+          (struct _KTHREAD *)a1,
           (__int64 *)&v47,
           (unsigned __int64 *)&v46,
           &v48,
@@ -256,8 +256,8 @@ LABEL_43:
   *(_QWORD *)&v53 = a1;
   v55 = KiIpiUpdateThreadTag;
   v54 = 0LL;
-  KiIpiSendRequest((__int64)KeGetCurrentPrcb(), 0, (char *)&v57, &v53, 5LL);
-  KiIpiStallOnPacketTargetsPrcb(v34, (__int64)KeGetCurrentPrcb());
+  KiIpiSendRequest(KeGetCurrentPrcb(), 0, (_KSTATIC_AFFINITY_BLOCK *)&v57, &v53, 5LL);
+  KiIpiStallOnPacketTargetsPrcb(v34, KeGetCurrentPrcb());
   if ( KiIrqlFlags )
   {
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 2u);
@@ -265,7 +265,7 @@ LABEL_43:
   __writecr8(2uLL);
 LABEL_28:
   v19 = KiComputeThreadQos(a1);
-  v20 = (__int64)v47;
+  v20 = v47;
   if ( v19 == *(unsigned __int8 *)(a1 + 516) )
   {
     goto LABEL_37;
@@ -273,7 +273,7 @@ LABEL_28:
   *(_BYTE *)(a1 + 516) = v19;
   if ( v44 == 2 )
   {
-    if ( *(_QWORD *)(v20 + 16) )
+    if ( v20->NextThread )
     {
       goto LABEL_37;
     }
@@ -288,7 +288,7 @@ LABEL_33:
       do
       {
         v26 = *v24;
-        *(_BYTE *)(*(_QWORD *)(*v24 + 56) + 64LL) ^= (*(_BYTE *)(a1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v24 + 56) + 64LL)) & 7;
+        (*v24)->PriorityState[64].AllFields ^= (*(_BYTE *)(a1 + 516) ^ (*v24)->PriorityState[64].AllFields) & 7;
         KiUpdateThreadQosGroupingSummaries(v26);
         ++v24;
         --v25;
@@ -298,10 +298,10 @@ LABEL_35:
       v17 = 0;
       goto LABEL_37;
     }
-    v22 = *(_BYTE **)(v20 + 36440);
-    v23 = (unsigned __int8)*v22;
-    v24 = (__int64 *)(v22 + 8);
-    if ( *v22 )
+    v22 = v20->CoreControlBlock;
+    v23 = v22->ProcessorCount;
+    v24 = v22->Prcbs;
+    if ( v22->ProcessorCount )
     {
       goto LABEL_33;
     }
@@ -313,10 +313,10 @@ LABEL_35:
     v50 = v20;
     if ( (v38 & 1) != 0 )
     {
-      v39 = *(_BYTE **)(v20 + 36440);
-      v40 = (unsigned __int8)*v39;
-      v41 = (__int64 *)(v39 + 8);
-      if ( !*v39 )
+      v39 = v20->CoreControlBlock;
+      v40 = v39->ProcessorCount;
+      v41 = v39->Prcbs;
+      if ( !v39->ProcessorCount )
       {
 LABEL_36:
         v17 = 0;
@@ -332,7 +332,7 @@ LABEL_36:
     do
     {
       v43 = *v41;
-      *(_BYTE *)(*(_QWORD *)(*v41 + 56) + 64LL) ^= (*(_BYTE *)(a1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v41 + 56) + 64LL)) & 7;
+      (*v41)->PriorityState[64].AllFields ^= (*(_BYTE *)(a1 + 516) ^ (*v41)->PriorityState[64].AllFields) & 7;
       KiUpdateThreadQosGroupingSummaries(v43);
       ++v41;
       --v42;
@@ -347,16 +347,16 @@ LABEL_37:
     v35 = KiCheckPreferredHeteroProcessor(a1, v20, 1);
     if ( KeHeteroSystemQos || v35 )
     {
-      *(_BYTE *)(v20 + 14521) = 1;
+      v20->QuantumEnd = 1;
       v17 = 1;
     }
   }
-  KiReleaseThreadStateLock(v27, v20, &v46, v48, (volatile signed __int64 **)&v52);
+  KiReleaseThreadStateLock(v27, (__int64)v20, &v46, v48, (volatile signed __int64 **)&v52);
   *(_QWORD *)(a1 + 64) = 0LL;
   Feature_Servicing_DeadlineQosReschedule__private_ReportDeviceUsage();
   if ( v17 )
   {
-    KiSendSoftwareInterrupt(*(_DWORD *)(v20 + 36), 2);
+    KiSendSoftwareInterrupt(v20->Number, 2);
   }
 LABEL_20:
   if ( KiIrqlFlags )

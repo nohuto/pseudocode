@@ -16,8 +16,8 @@ __int64 __fastcall CHybridPropertyStore::GetValue(
 {
   _RTL_CRITICAL_SECTION *v3; // rsi
   int v7; // ebx
-  __int64 i; // rcx
-  __int64 v9; // rcx
+  const struct _tagpropertykey *i; // rcx
+  const struct _tagpropertykey *v9; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   _RTL_CRITICAL_SECTION *v12; // [rsp+40h] [rbp+8h] BYREF
 
@@ -33,9 +33,9 @@ __int64 __fastcall CHybridPropertyStore::GetValue(
          a3);
   if ( v7 < 0 || !a3->vt )
   {
-    for ( i = *((_QWORD *)this + 4); ; i = v9 + 20 )
+    for ( i = (const struct _tagpropertykey *)*((_QWORD *)this + 4); ; i = v9 + 1 )
     {
-      if ( i == *((_QWORD *)this + 5) )
+      if ( i == *((const struct _tagpropertykey **)this + 5) )
       {
         v7 = (*(__int64 (__fastcall **)(_QWORD, const struct _tagpropertykey *, struct tagPROPVARIANT *))(**((_QWORD **)this + 2) + 40LL))(
                *((_QWORD *)this + 2),
@@ -44,7 +44,7 @@ __int64 __fastcall CHybridPropertyStore::GetValue(
         Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::~SyncLockCriticalSection(&v12);
         return (unsigned int)v7;
       }
-      if ( (unsigned int)operator==(i, (__int64)a2) )
+      if ( (unsigned int)operator==(i, a2) )
       {
         break;
       }

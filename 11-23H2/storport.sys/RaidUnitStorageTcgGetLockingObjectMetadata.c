@@ -30,7 +30,7 @@ __int64 __fastcall RaidUnitStorageTcgGetLockingObjectMetadata(__int64 a1, _IRP *
   int v18; // r9d
   const wchar_t *v19; // r8
   int v21; // [rsp+B0h] [rbp-78h]
-  __int128 v22; // [rsp+B8h] [rbp-70h] BYREF
+  UNICODE_STRING v22; // [rsp+B8h] [rbp-70h] BYREF
   char v23[32]; // [rsp+C8h] [rbp-60h] BYREF
 
   MasterIrp = a2->AssociatedIrp.MasterIrp;
@@ -78,7 +78,7 @@ LABEL_23:
     if ( v4 )
     {
       v21 = *(_DWORD *)(a1 + 96);
-      RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), (__int64)&v22);
+      RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), &v22);
       v15 = *(_QWORD *)(a1 + 24);
       if ( (byte_1C0093A07 & 4) != 0 )
       {
@@ -100,7 +100,7 @@ LABEL_23:
           SBYTE2(v21),
           a1 + 2024,
           v17,
-          *((const wchar_t **)&v22 + 1),
+          v22.Buffer,
           (const char *)(a1 + 160),
           (const char *)(a1 + 169),
           (const char *)(a1 + 186),

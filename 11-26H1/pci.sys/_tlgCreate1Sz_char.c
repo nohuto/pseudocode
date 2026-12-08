@@ -9,7 +9,7 @@
  *     <none>
  */
 
-__int64 __fastcall tlgCreate1Sz_char(__int64 a1, const CHAR *a2)
+__int64 __fastcall tlgCreate1Sz_char(_EVENT_DATA_DESCRIPTOR *a1, const CHAR *a2)
 {
   __int64 v2; // rax
   __int64 result; // rax
@@ -29,8 +29,8 @@ __int64 __fastcall tlgCreate1Sz_char(__int64 a1, const CHAR *a2)
     a2 = File;
     result = 1LL;
   }
-  *(_QWORD *)a1 = a2;
-  *(_DWORD *)(a1 + 8) = result;
-  *(_DWORD *)(a1 + 12) = 0;
+  a1->Ptr = (unsigned __int64)a2;
+  a1->Size = result;
+  a1->Reserved = 0;
   return result;
 }

@@ -146,22 +146,22 @@ LABEL_22:
       (GUID *)&WPP_90ca24460f11391c342118b171f1ef2d_Traceguids);
     goto LABEL_22;
   }
-  EndpointOffloadInformationForIndex = USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 0);
+  EndpointOffloadInformationForIndex = USBD_GetEndpointOffloadInformationForIndex(Urb, 0);
   *((_WORD *)EndpointOffloadInformationForIndex + 2) = v18;
   if ( *(_DWORD *)(v8 + 868) == 2 )
   {
-    *(unsigned int *)((char *)USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 0) + 6) = *(_DWORD *)(v6 + 224);
+    *(unsigned int *)((char *)USBD_GetEndpointOffloadInformationForIndex(Urb, 0) + 6) = *(_DWORD *)(v6 + 224);
   }
   v11 = 1;
   if ( v4 > 1 )
   {
     if ( *(_QWORD *)(v6 + 176) )
     {
-      v19 = USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 1u);
+      v19 = USBD_GetEndpointOffloadInformationForIndex(Urb, 1u);
       *((_WORD *)v19 + 2) = v20;
       if ( *(_DWORD *)(v8 + 868) == 2 )
       {
-        *(unsigned int *)((char *)USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 1u) + 6) = *(_DWORD *)(v6 + 228);
+        *(unsigned int *)((char *)USBD_GetEndpointOffloadInformationForIndex(Urb, 1u) + 6) = *(_DWORD *)(v6 + 228);
       }
     }
   }
@@ -199,7 +199,7 @@ LABEL_11:
     goto LABEL_93;
   }
   USBHwFreeOffloadInformation(a1);
-  v23 = USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 0);
+  v23 = USBD_GetEndpointOffloadInformationForIndex(Urb, 0);
   v24 = v23;
   if ( !v23 )
   {
@@ -248,7 +248,7 @@ LABEL_66:
   memmove(v26, v24, *v24);
   if ( *(_QWORD *)(v6 + 176) )
   {
-    v28 = USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 1u);
+    v28 = USBD_GetEndpointOffloadInformationForIndex(Urb, 1u);
     v29 = v28;
     if ( !v28 )
     {

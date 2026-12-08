@@ -35,10 +35,10 @@ __int64 __fastcall CPinnedList::GetPinnedItemForAppID(
       v5 = v8 == 0LL ? 0x8007000E : 0;
     }
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)&hdsa[1]);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)&hdsa[1]);
   if ( hdsa[0] )
   {
-    DSA_DestroyCallback(hdsa[0], PINENTRY::DestroyCallback, 0LL);
+    DSA_DestroyCallback(hdsa[0], (PFNDAENUMCALLBACK)PINENTRY::DestroyCallback, 0LL);
   }
   return (unsigned int)v5;
 }

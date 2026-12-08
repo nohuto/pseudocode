@@ -12,16 +12,16 @@
 
 __int64 __fastcall CShape::ClipWithRect(const struct CShape *a1, const struct tagRECT *a2, struct CShape **a3)
 {
-  __int128 v3; // xmm0
+  struct tagRECT v3; // xmm0
   __int64 v6; // rdx
   signed __int32 v7; // eax
   unsigned __int32 v8; // ebx
-  __int128 v10; // [rsp+30h] [rbp-88h] BYREF
+  struct tagRECT v10; // [rsp+30h] [rbp-88h] BYREF
   _QWORD v11[3]; // [rsp+40h] [rbp-78h] BYREF
   int v12; // [rsp+58h] [rbp-60h] BYREF
   __int64 v13; // [rsp+98h] [rbp-20h]
 
-  v3 = (__int128)*a2;
+  v3 = *a2;
   v11[1] = 0LL;
   v11[0] = &CRegionShape::`vftable';
   v11[2] = &v12;

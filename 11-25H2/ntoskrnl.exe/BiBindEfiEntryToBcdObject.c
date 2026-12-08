@@ -19,7 +19,7 @@ __int64 __fastcall BiBindEfiEntryToBcdObject(__int64 a1, GUID *a2)
   GUID v5; // xmm0
   PCWSTR SourceString; // [rsp+30h] [rbp-40h] BYREF
   HANDLE BcdObjectHandle; // [rsp+38h] [rbp-38h] BYREF
-  unsigned int v9[2]; // [rsp+40h] [rbp-30h] BYREF
+  _BCD_OBJECT_DESCRIPTION v9; // [rsp+40h] [rbp-30h] BYREF
   UNICODE_STRING DestinationString; // [rsp+48h] [rbp-28h] BYREF
   GUID Guid; // [rsp+58h] [rbp-18h] BYREF
 
@@ -34,9 +34,9 @@ __int64 __fastcall BiBindEfiEntryToBcdObject(__int64 a1, GUID *a2)
   }
   else
   {
-    v9[1] = 270532607;
-    v9[0] = 1;
-    KeyName = BiCreateObject(a1, 0LL, v9, 1LL, &BcdObjectHandle);
+    v9.Type = 270532607;
+    v9.Version = 1;
+    KeyName = BiCreateObject(a1, 0LL, &v9, 1LL, &BcdObjectHandle);
     if ( KeyName >= 0 )
     {
       KeyName = BiGetKeyName(BcdObjectHandle, &SourceString);

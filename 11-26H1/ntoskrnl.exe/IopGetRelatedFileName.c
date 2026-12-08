@@ -10,7 +10,7 @@
  *     ObQueryNameStringMode
  */
 
-__int64 __fastcall IopGetRelatedFileName(__int64 a1, __int64 a2, unsigned __int16 a3, _WORD *a4)
+__int64 __fastcall IopGetRelatedFileName(__int64 a1, UNICODE_STRING *a2, unsigned __int16 a3, _WORD *a4)
 {
   const void **v4; // rsi
   int v5; // r15d
@@ -22,7 +22,7 @@ __int64 __fastcall IopGetRelatedFileName(__int64 a1, __int64 a2, unsigned __int1
   unsigned int j; // ebx
   int FileInformation; // eax
   SIZE_T v16; // rdx
-  PVOID v17; // rax
+  wchar_t *v17; // rax
   _DWORD v19[18]; // [rsp+30h] [rbp-48h] BYREF
 
   v4 = 0LL;
@@ -87,14 +87,14 @@ __int64 __fastcall IopGetRelatedFileName(__int64 a1, __int64 a2, unsigned __int1
       v16 = *(_DWORD *)&v13->Type + v5 + (unsigned int)*(unsigned __int16 *)v4;
       if ( (unsigned int)v16 < 0xFFFF )
       {
-        *(_WORD *)(a2 + 2) = v13->Type + v5 + *(_WORD *)v4;
-        *(_WORD *)a2 = v16 - v5;
-        v17 = ExAllocatePool2(POOL_FLAG_PAGED, v16, 'cFoI');
-        *(_QWORD *)(a2 + 8) = v17;
+        a2->MaximumLength = v13->Type + v5 + *(_WORD *)v4;
+        a2->Length = v16 - v5;
+        v17 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v16, 'cFoI');
+        a2->Buffer = v17;
         if ( v17 )
         {
           memmove(v17, v4[1], *(unsigned __int16 *)v4);
-          memmove((void *)(*(_QWORD *)(a2 + 8) + *(unsigned __int16 *)v4), &v13->Size + 1, *(unsigned int *)&v13->Type);
+          memmove((char *)a2->Buffer + *(unsigned __int16 *)v4, &v13->Size + 1, *(unsigned int *)&v13->Type);
         }
         else
         {

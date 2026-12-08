@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall KeGetTopologyIdForProcessor(__int64 a1, int a2)
+__int64 __fastcall KeGetTopologyIdForProcessor(struct _KPRCB *a1, int a2)
 {
-  return *(unsigned int *)(a1 + 4LL * a2 + 36568);
+  return *(&a1->ProcessorId + a2);
 }

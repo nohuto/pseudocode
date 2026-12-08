@@ -17,8 +17,8 @@ void __fastcall SmHwAcceleratorMgrPartitionUnregister(ULONG_PTR BugCheckParamete
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v5; // rax
   __int64 *v6; // rbp
-  __int64 v7; // rcx
-  _QWORD *v8; // rax
+  _QWORD *v7; // rcx
+  _QWORD **v8; // rax
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
@@ -32,13 +32,13 @@ void __fastcall SmHwAcceleratorMgrPartitionUnregister(ULONG_PTR BugCheckParamete
   {
     *((_BYTE *)v6 + 10) = 1;
   }
-  v7 = *a2;
-  if ( *(_QWORD **)(*a2 + 8LL) != a2 || (v8 = (_QWORD *)a2[1], (_QWORD *)*v8 != a2) )
+  v7 = (_QWORD *)*a2;
+  if ( *(_QWORD **)(*a2 + 8LL) != a2 || (v8 = (_QWORD **)a2[1], *v8 != a2) )
   {
     __fastfail(3u);
   }
   *v8 = v7;
-  *(_QWORD *)(v7 + 8) = v8;
+  v7[1] = v8;
   a2[2] = 0LL;
   if ( *(_QWORD *)(BugCheckParameter2 + 8) == BugCheckParameter2 + 8
     && (unsigned int)(*(_DWORD *)(BugCheckParameter2 + 1304) - 1) <= 0xFFFFFFFD )

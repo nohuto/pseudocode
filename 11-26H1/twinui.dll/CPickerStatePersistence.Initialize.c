@@ -23,7 +23,7 @@ __int64 __fastcall CPickerStatePersistence::Initialize(
   __int64 v14; // rcx
   __int64 v15; // rax
   __int64 v16; // rcx
-  unsigned __int64 v17; // rbx
+  struct _TOKEN_SECURITY_ATTRIBUTE_V1 *v17; // rbx
   const WCHAR *v18; // rcx
   __int64 v19; // rdx
   __int64 v20; // rcx
@@ -35,19 +35,21 @@ __int64 __fastcall CPickerStatePersistence::Initialize(
   if ( a2[1] )
   {
     CoTaskMemFree(*this);
-    result = _AllocString<CTCoAllocPolicy>(v9, v8, a2[1], this);
+    result = _AllocString<CTCoAllocPolicy>(v9, v8, a2[1], (HSTRING_HEADER *)this);
     if ( (int)result >= 0 )
     {
       if ( !a2[3]
-        || (CoTaskMemFree(this[1]), result = _AllocString<CTCoAllocPolicy>(v12, v11, a2[3], this + 1), (int)result >= 0) )
+        || (CoTaskMemFree(this[1]),
+            result = _AllocString<CTCoAllocPolicy>(v12, v11, a2[3], (HSTRING_HEADER *)(this + 1)),
+            (int)result >= 0) )
       {
         CoTaskMemFree(this[2]);
-        result = _AllocString<CTCoAllocPolicy>(v14, v13, a3, this + 2);
+        result = _AllocString<CTCoAllocPolicy>(v14, v13, a3, (HSTRING_HEADER *)(this + 2));
 LABEL_15:
         if ( (int)result >= 0 )
         {
           CoTaskMemFree(this[3]);
-          return _AllocString<CTCoAllocPolicy>(v23, v22, a4, this + 3);
+          return _AllocString<CTCoAllocPolicy>(v23, v22, a4, (HSTRING_HEADER *)this + 1);
         }
       }
     }
@@ -61,7 +63,7 @@ LABEL_15:
       ++v16;
     }
     while ( a3[v16] );
-    v17 = v16 + 1;
+    v17 = (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(v16 + 1);
     v18 = a2[5];
     if ( v18 )
     {
@@ -70,7 +72,7 @@ LABEL_15:
         ++v15;
       }
       while ( v18[v15] );
-      v17 += v15;
+      v17 = (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)((char *)v17 + v15);
     }
     CoTaskMemFree(this[2]);
     result = _AllocStringWorker<CTCoAllocPolicy>(v20, v19, 0LL, v17, v24, this + 2);
@@ -81,7 +83,7 @@ LABEL_15:
       {
         v21 = a2[5];
       }
-      result = StringCchPrintfW((unsigned __int16 *)this[2], v17, L"%s%s", v21, a3);
+      result = StringCchPrintfW((unsigned __int16 *)this[2], (__int64)v17, L"%s%s", v21, a3);
       goto LABEL_15;
     }
   }

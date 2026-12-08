@@ -34,7 +34,7 @@ BOOLEAN __fastcall CmpDoAccessCheckOnKCB(__int64 a1, __int64 a2, int a3, char a4
   memset(v19, 0, sizeof(v19));
   v7 = 0;
   Object = 0LL;
-  if ( (int)ObCreateObjectEx(a4, CmKeyObjectType, 0LL, a4, v15, 112, 0, 0, &Object, 0LL) < 0 )
+  if ( (int)ObCreateObjectEx(a4, (POBJECT_TYPE)CmKeyObjectType, 0LL, a4, v15, 112, 0, 0, &Object, 0LL) < 0 )
   {
     return 0;
   }

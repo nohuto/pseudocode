@@ -294,7 +294,7 @@ LABEL_42:
         while ( v32 < v31 );
         v24 = v44;
       }
-      MiInsertPageInFreeOrZeroedList(v3);
+      MiInsertPageInFreeOrZeroedList(v3, 2);
       _InterlockedAnd64((volatile signed __int64 *)(v30 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }
     else
@@ -314,7 +314,7 @@ LABEL_42:
         do
         {
           MiSetPfnContainingFrame(v27, 0LL);
-          MiInsertPageInFreeOrZeroedList(v3);
+          MiInsertPageInFreeOrZeroedList(v3, 2);
           if ( v6 != 1 )
           {
             v37 = v38;

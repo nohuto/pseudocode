@@ -19,59 +19,59 @@
 
 // Hidden C++ exception states: #wind=3
 void __fastcall winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::remove(
-        __int64 a1,
+        RTL_SRWLOCK *a1,
         PVOID a2)
 {
-  __int64 v4; // rsi
+  PVOID v4; // rsi
   RTL_SRWLOCK *v5; // r14
-  __int64 v6; // rcx
+  PVOID Ptr; // rcx
   unsigned int v7; // r12d
   __int64 v8; // rbx
   bool v9; // al
-  __int64 v10; // rax
+  void *v10; // rax
   __int64 *v11; // rax
-  __int64 v12; // rcx
+  PVOID v12; // rcx
   PVOID *v13; // r13
   __int64 *v14; // r14
   __int64 v15; // [rsp+20h] [rbp-10h] BYREF
-  PVOID v16; // [rsp+28h] [rbp-8h] BYREF
+  RTL_SRWLOCK *v16; // [rsp+28h] [rbp-8h] BYREF
   char v17; // [rsp+70h] [rbp+40h]
   PVOID *v18; // [rsp+80h] [rbp+50h] BYREF
-  __int64 v19; // [rsp+88h] [rbp+58h] BYREF
+  PVOID v19; // [rsp+88h] [rbp+58h] BYREF
 
   v4 = 0LL;
   v19 = 0LL;
-  v5 = (RTL_SRWLOCK *)(a1 + 16);
-  v16 = (PVOID)(a1 + 16);
-  _Platform_AcquireSRWLockExclusive((PSRWLOCK)(a1 + 16));
-  v6 = *(_QWORD *)a1;
-  if ( !*(_QWORD *)a1 )
+  v5 = a1 + 2;
+  v16 = a1 + 2;
+  _Platform_AcquireSRWLockExclusive(a1 + 2);
+  Ptr = a1->Ptr;
+  if ( !a1->Ptr )
   {
     ReleaseSRWLockExclusive_0(v5);
     return;
   }
-  v7 = *(_DWORD *)(v6 + 4) - 1;
+  v7 = *((_DWORD *)Ptr + 1) - 1;
   v8 = 0LL;
   v15 = 0LL;
   v17 = 0;
   if ( !v7 )
   {
-    v9 = WINRT_IMPL_EncodePointer(*(PVOID *)(v6 + 8)) == a2;
+    v9 = WINRT_IMPL_EncodePointer(*((PVOID *)Ptr + 1)) == a2;
 LABEL_4:
     if ( v9 )
     {
-      _Platform_AcquireSRWLockExclusive((PSRWLOCK)(a1 + 8));
-      v4 = *(_QWORD *)a1;
-      *(_QWORD *)a1 = 0LL;
-      if ( (__int64 *)a1 != &v15 )
+      _Platform_AcquireSRWLockExclusive(a1 + 1);
+      v4 = a1->Ptr;
+      a1->Ptr = 0LL;
+      if ( a1 != (RTL_SRWLOCK *)&v15 )
       {
-        v10 = v8;
+        v10 = (void *)v8;
         v8 = 0LL;
         v15 = 0LL;
-        *(_QWORD *)a1 = v10;
+        a1->Ptr = v10;
       }
       v19 = v4;
-      ReleaseSRWLockExclusive_0((PSRWLOCK)(a1 + 8));
+      ReleaseSRWLockExclusive_0(a1 + 1);
     }
     goto LABEL_8;
   }
@@ -86,9 +86,9 @@ LABEL_4:
     winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v18);
   }
   v8 = v15;
-  v12 = *(_QWORD *)a1;
-  v13 = (PVOID *)(*(_QWORD *)a1 + 8LL);
-  v18 = (PVOID *)(*(_QWORD *)a1 + 8 * (*(unsigned int *)(*(_QWORD *)a1 + 4LL) + 1LL));
+  v12 = a1->Ptr;
+  v13 = (PVOID *)((char *)a1->Ptr + 8);
+  v18 = (PVOID *)((char *)a1->Ptr + 8 * *((unsigned int *)a1->Ptr + 1) + 8);
   if ( v13 != v18 )
   {
     v9 = 0;
@@ -100,8 +100,8 @@ LABEL_4:
         goto LABEL_22;
       }
       if ( a2 != *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
-                    v12,
-                    &v16,
+                    (__int64)v12,
+                    (PVOID *)&v16,
                     v13) )
       {
         break;
@@ -112,7 +112,7 @@ LABEL_24:
       if ( ++v13 == v18 )
       {
 LABEL_25:
-        v5 = (RTL_SRWLOCK *)(a1 + 16);
+        v5 = a1 + 2;
         goto LABEL_4;
       }
     }
@@ -135,6 +135,6 @@ LABEL_8:
   ReleaseSRWLockExclusive_0(v5);
   if ( v4 )
   {
-    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref(&v19);
+    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v19);
   }
 }

@@ -28,7 +28,7 @@ __int64 __fastcall CPropertySet::NotifyPropertyValue(unsigned int *a1, unsigned 
   signed __int32 v12; // eax
   __int128 *v13; // rax
   signed __int32 v14; // eax
-  __int64 *v15; // rax
+  struct D2D_VECTOR_3F *v15; // rax
   signed __int32 v16; // eax
   __int64 *v17; // rax
   signed __int32 v18; // eax
@@ -72,9 +72,9 @@ __int64 __fastcall CPropertySet::NotifyPropertyValue(unsigned int *a1, unsigned 
       }
       break;
     case 52:
-      v15 = (__int64 *)PropertySetStorage<DynArrayNoZero,PropertySetUserModeAllocator>::GetPropertyValue<D2DQuaternion>(
-                         (__int64)(a1 + 22),
-                         a2);
+      v15 = (struct D2D_VECTOR_3F *)PropertySetStorage<DynArrayNoZero,PropertySetUserModeAllocator>::GetPropertyValue<D2DQuaternion>(
+                                      (__int64)(a1 + 22),
+                                      a2);
       v16 = CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)a1, a2, v15);
       v7 = v16;
       if ( v16 < 0 )

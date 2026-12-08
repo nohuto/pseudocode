@@ -105,7 +105,7 @@ LONG __fastcall MiWriteComplete(__int64 a1, int *a2, int a3)
   v8 = 0;
   if ( _bittest16(&v3->MdlFlags, 9u) )
   {
-    MiRetardMdl((__int64)v3);
+    MiRetardMdl(v3);
   }
   if ( (v3->MdlFlags & 1) != 0 )
   {

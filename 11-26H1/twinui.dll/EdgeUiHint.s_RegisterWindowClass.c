@@ -15,7 +15,7 @@ void EdgeUiHint::s_RegisterWindowClass(void)
   memset_0(&v1.style, 0, 0x4CuLL);
   v1.style = 3;
   v1.lpfnWndProc = (WNDPROC)EdgeUiHint::s_WndProc;
-  v1.hInstance = &_ImageBase;
+  v1.hInstance = (HINSTANCE)&_ImageBase;
   CursorW = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   v1.hbrBackground = 0LL;
   v1.hCursor = CursorW;

@@ -23,7 +23,7 @@ __int64 __fastcall PspProcessDynamicEnforcedAddressRanges(
         unsigned __int16 a4,
         unsigned int *a5)
 {
-  unsigned __int64 *v5; // r15
+  _EX_RUNDOWN_REF *v5; // r15
   unsigned int v7; // r14d
   unsigned int v8; // ebx
   unsigned int v10; // esi
@@ -46,7 +46,7 @@ __int64 __fastcall PspProcessDynamicEnforcedAddressRanges(
   _EX_RUNDOWN_REF *RunRef; // [rsp+40h] [rbp-88h]
   _OWORD v30[3]; // [rsp+50h] [rbp-78h] BYREF
 
-  v5 = a2 + 1;
+  v5 = (_EX_RUNDOWN_REF *)(a2 + 1);
   memset(v30, 0, sizeof(v30));
   v7 = 0;
   v8 = a4;
@@ -118,7 +118,7 @@ LABEL_17:
         KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v30);
         v12 = 3;
       }
-      ExAcquirePushLockExclusiveEx(v5, 0);
+      ExAcquirePushLockExclusiveEx(&v5->Count, 0);
       if ( v8 )
       {
         v19 = (int *)(a3 + 16);
@@ -167,7 +167,7 @@ LABEL_33:
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)v5);
+          ExfTryToWakePushLock(v5);
         }
         KeAbPostRelease((ULONG_PTR)v5);
       }

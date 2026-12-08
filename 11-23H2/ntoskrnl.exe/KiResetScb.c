@@ -14,7 +14,7 @@ char __fastcall KiResetScb(__int64 a1, _RTL_RB_TREE *a2)
   __int64 v4; // rbx
   __int64 v5; // rax
   int v6; // eax
-  __int64 v7; // r8
+  _RTL_RB_TREE *v7; // r8
 
   LOBYTE(v2) = *(_BYTE *)(a1 + 112) & 0xF1;
   *(_QWORD *)a1 = 0LL;
@@ -52,9 +52,9 @@ char __fastcall KiResetScb(__int64 a1, _RTL_RB_TREE *a2)
     v7 = 0LL;
     if ( !v6 )
     {
-      v7 = (__int64)a2;
+      v7 = a2;
     }
-    LOBYTE(v2) = KiMoveScbThreadsToNewReadylist(v4, a1 & -(__int64)(v6 != 0), v7, 0LL);
+    LOBYTE(v2) = KiMoveScbThreadsToNewReadylist(v4, a1 & -(__int64)(v6 != 0), (__int64)v7, 0LL);
     if ( (*(_BYTE *)(v4 + 112) & 1) != 0 )
     {
       v2 = *(_QWORD *)(v4 + 392);

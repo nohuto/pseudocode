@@ -28,7 +28,7 @@ __int64 __fastcall CmGetMatchingFilteredDeviceInterfaceList(
         _DWORD *a9,
         int a10)
 {
-  __int64 v13; // rcx
+  _QWORD *v13; // rcx
   __int64 (__fastcall *v14)(void *, unsigned __int16 *, volatile signed __int64 *, int, int, __int64); // r10
   int v15; // eax
   unsigned int v16; // ebx
@@ -50,7 +50,7 @@ __int64 __fastcall CmGetMatchingFilteredDeviceInterfaceList(
   int v34; // [rsp+B0h] [rbp-21h]
 
   memset_0(v25, 0, 0x58uLL);
-  v13 = (__int64)a1;
+  v13 = a1;
   v33 = a9;
   v32 = a8;
   v14 = (__int64 (__fastcall *)(void *, unsigned __int16 *, volatile signed __int64 *, int, int, __int64))a1[63];
@@ -88,14 +88,14 @@ __int64 __fastcall CmGetMatchingFilteredDeviceInterfaceList(
       }
       v18 = v24;
     }
-    v13 = (__int64)a1;
+    v13 = a1;
   }
   else
   {
     v18 = 0LL;
   }
   MatchingFilteredDeviceInterfaceListWorker = CmGetMatchingFilteredDeviceInterfaceListWorker(
-                                                v13,
+                                                (__int64)v13,
                                                 v26,
                                                 v27,
                                                 v28,

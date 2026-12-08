@@ -21,7 +21,7 @@ __int64 __fastcall CTaskbandPin::_TryDestinationViaAppID(
   int AppPathFromShortcut; // ebx
   __int64 v9; // rdx
   void *v10; // rcx
-  unsigned __int64 v11; // r9
+  __int64 v11; // r9
   struct IShellItem *v13; // [rsp+30h] [rbp-D0h] BYREF
   LPVOID pv; // [rsp+38h] [rbp-C8h] BYREF
   struct IShellLinkW *v15; // [rsp+40h] [rbp-C0h] BYREF
@@ -65,7 +65,13 @@ __int64 __fastcall CTaskbandPin::_TryDestinationViaAppID(
             ++v11;
           }
           while ( v16[v11] );
-          AppPathFromShortcut = _AllocStringWorker<CTCoAllocPolicy>(v10, v9, v16, v11, (__int64)&v15, (void **)a6);
+          AppPathFromShortcut = _AllocStringWorker<CTCoAllocPolicy>(
+                                  v10,
+                                  v9,
+                                  v16,
+                                  (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)v11,
+                                  (__int64)&v15,
+                                  (void **)a6);
           if ( AppPathFromShortcut >= 0 )
           {
             if ( a4 )

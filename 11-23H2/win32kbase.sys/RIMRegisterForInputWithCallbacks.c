@@ -53,7 +53,7 @@ __int64 __fastcall RIMRegisterForInputWithCallbacks(
         HANDLE *a13)
 {
   ULONG v13; // r10d
-  __int64 v14; // r9
+  unsigned __int64 *v14; // r9
   char v16; // dl
   int v17; // eax
   void *KernelSemaphore; // rbx
@@ -168,7 +168,7 @@ __int64 __fastcall RIMRegisterForInputWithCallbacks(
   v98 = a4;
   v13 = a3;
   v90 = a3;
-  v14 = (__int64)a2;
+  v14 = a2;
   v99 = a2;
   v115[1] = a2;
   v102 = v98;
@@ -200,7 +200,7 @@ __int64 __fastcall RIMRegisterForInputWithCallbacks(
       1u,
       0xBu,
       (GUID *)&WPP_f9e9c6706b933e49bdb016a372583459_Traceguids);
-    v14 = (__int64)v99;
+    v14 = v99;
     v13 = v90;
   }
   if ( (a1 & 0xFFFFFFC0) != 0 )
@@ -252,7 +252,7 @@ __int64 __fastcall RIMRegisterForInputWithCallbacks(
           WPP_GLOBAL_Control->Logger,
           v55,
           WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED,
-          v14,
+          (__int64)v14,
           (int)TableContext,
           v83,
           v84,
@@ -443,9 +443,9 @@ LABEL_14:
           *((_QWORD *)v30 + 135) = v30 + 1080;
           RtlInitializeGenericTableAvl(
             (PRTL_AVL_TABLE)v30 + 9,
-            rimUserMemAllocNodeCompare,
-            rimUserMemAllocNodeAlloc,
-            rimUserMemAllocNodeFree,
+            (PRTL_AVL_COMPARE_ROUTINE)rimUserMemAllocNodeCompare,
+            (PRTL_AVL_ALLOCATE_ROUTINE)rimUserMemAllocNodeAlloc,
+            (PRTL_AVL_FREE_ROUTINE)rimUserMemAllocNodeFree,
             0LL);
           v34 = v90;
           *((_DWORD *)v30 + 22) = v90;

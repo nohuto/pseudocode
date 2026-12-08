@@ -155,7 +155,7 @@ char __fastcall NtfsPrepareComplexBuffers(
   __int64 v128; // [rsp+B0h] [rbp-D8h] BYREF
   PIRP Irp; // [rsp+B8h] [rbp-D0h]
   LONGLONG v130; // [rsp+C0h] [rbp-C8h]
-  LONGLONG v131; // [rsp+C8h] [rbp-C0h]
+  __int64 v131; // [rsp+C8h] [rbp-C0h]
   __int64 v132; // [rsp+D0h] [rbp-B8h]
   signed __int64 v133; // [rsp+D8h] [rbp-B0h]
   __int64 v134; // [rsp+E0h] [rbp-A8h]
@@ -311,8 +311,7 @@ char __fastcall NtfsPrepareComplexBuffers(
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v65, 0x1D0ADCu);
         v65 = v125;
       }
-      NtfsRaiseStatusInternal(a1, v65, 0, 0, 1903324LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, v65, 0LL, 0LL, 1903324LL);
     }
     v18 = v117;
   }
@@ -330,7 +329,7 @@ LABEL_8:
         *(_QWORD *)(a1 + 16 * (*(unsigned int *)(a1 + 288) + 19LL)) = 0LL;
       }
     }
-    NtfsAcquireExclusiveScbEx(a1, a3, 0LL);
+    NtfsAcquireExclusiveScbEx((_QWORD *)a1, a3, 0);
     *(_BYTE *)(a7 + 107) = 1;
     v18 = v117;
   }
@@ -594,7 +593,7 @@ LABEL_17:
       {
         v98 = Irp;
         Irp->MdlAddress->ByteCount = v27;
-        NtfsDeleteMdlAndBuffer(*(_QWORD *)(a3 + 192), (__int64)v98->MdlAddress, *(void **)(v9 + 32));
+        NtfsDeleteMdlAndBuffer(*(_QWORD *)(a3 + 192), v98->MdlAddress, *(void **)(v9 + 32));
         v99 = Irp;
         Irp->MdlAddress = *(PMDL *)(v9 + 48);
         v99->UserBuffer = *(PVOID *)(v9 + 56);
@@ -715,7 +714,14 @@ LABEL_39:
                                                                            - 1LL
                                                                            + (unsigned int)v11)) >> *(_BYTE *)(v132 + 488) )
     {
-      NtfsDeleteAllocation(a1, v38 + v22 - 1, 1, 0);
+      NtfsDeleteAllocation(
+        (_LIST_ENTRY *)a1,
+        Irp->Tail.Overlay.CurrentStackLocation->FileObject,
+        (_CC_FILE_SIZES *)a3,
+        v131,
+        v38 + v22 - 1,
+        1,
+        0);
       v39 = 0LL;
       v33 = *(_QWORD *)v120;
     }
@@ -734,7 +740,7 @@ LABEL_39:
     if ( v24 >= v82 )
     {
       v122 = *(_DWORD *)(v9 + 176) - v82;
-      NtfsAllocateCompressionBuffer((_LIST_ENTRY *)a1, a3, (__int64)Irp, v9, &v122, 1);
+      NtfsAllocateCompressionBuffer((_LIST_ENTRY *)a1, a3, Irp, v9, &v122, 1);
       *(_DWORD *)(v9 + 76) = v122 & -*(_DWORD *)(v23 + 364);
       v39 = v130;
     }
@@ -764,7 +770,7 @@ LABEL_39:
         v86 = v84 + v83 - v24;
       }
       v122 = v85;
-      NtfsAllocateCompressionBuffer((_LIST_ENTRY *)a1, a3, (__int64)Irp, v9, &v122, 0);
+      NtfsAllocateCompressionBuffer((_LIST_ENTRY *)a1, a3, Irp, v9, &v122, 0);
       v87 = v128;
       NtfsPrepareSparseWriteBuffer(
         a1,
@@ -787,8 +793,7 @@ LABEL_39:
           {
             NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000810, 0xC1A29u);
           }
-          NtfsRaiseStatusInternal(a1, -1073739760, 0, 0, 793129LL);
-          __debugbreak();
+          NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000810, 0LL, 0LL, 793129LL);
         }
       }
       if ( v116 )
@@ -896,8 +901,7 @@ LABEL_53:
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v72, 0x1D0927u);
     }
-    NtfsRaiseStatusInternal(a1, v72, 0, 0, 1902887LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, v72, 0LL, 0LL, 1902887LL);
   }
 LABEL_79:
   NtfsReallocateRange((_LIST_ENTRY *)a1, a3, v131, v39, v22, v40, 0LL, 0, *(_BYTE *)(v9 + 105));

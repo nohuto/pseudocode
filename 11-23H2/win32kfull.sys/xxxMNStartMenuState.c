@@ -158,7 +158,7 @@ LABEL_16:
     **(_DWORD **)v21[0] = **(_DWORD **)v21[0] & 0xFFBFFFFF | ((*(_BYTE *)(v15 + 25) & 0x20) << 17);
   }
   ThreadLockAlways((__int64)a1, (__int64)&v25);
-  xxxSendMessage(a1, 529LL, 0LL);
+  xxxSendMessage((unsigned __int64 *)a1, 0x211u, 0LL, 0LL);
   ThreadUnlock1(v18, v17, v19);
   v20 = v27;
   if ( !v27 || (unsigned int)xxxUnlockMenuState(v27) )

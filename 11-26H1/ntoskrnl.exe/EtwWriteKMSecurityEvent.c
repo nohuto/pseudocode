@@ -11,16 +11,16 @@
 __int64 __fastcall EtwWriteKMSecurityEvent(__int64 a1)
 {
   _QWORD *CurrentServerSiloGlobals; // rax
-  int v3; // r8d
-  __int64 v4; // r9
+  unsigned int v3; // r8d
+  PEVENT_DATA_DESCRIPTOR v4; // r9
 
   CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
   return EtwpEventWriteFull(
-           (unsigned int)CurrentServerSiloGlobals[104] + 24,
+           CurrentServerSiloGlobals[104] + 24LL,
            *(unsigned __int16 *)(CurrentServerSiloGlobals[104] + 4336LL),
            0,
            0,
-           a1,
+           (PCEVENT_DESCRIPTOR)a1,
            0,
            0,
            0LL,

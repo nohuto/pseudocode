@@ -8,16 +8,16 @@
  */
 
 char __fastcall winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::TryInsertAfterWindow(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         __int64 a2)
 {
-  __int64 v2; // rcx
+  PVOID Ptr; // rcx
   signed int v3; // eax
   char v5; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = *a1;
+  Ptr = a1->Ptr;
   v5 = 0;
-  v3 = (*(__int64 (__fastcall **)(__int64, __int64, char *))(*(_QWORD *)v2 + 64LL))(v2, a2, &v5);
+  v3 = (*(__int64 (__fastcall **)(PVOID, __int64, char *))(*(_QWORD *)Ptr + 64LL))(Ptr, a2, &v5);
   if ( v3 < 0 )
   {
     winrt::throw_hresult(v3);

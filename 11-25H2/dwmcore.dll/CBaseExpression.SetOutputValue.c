@@ -46,7 +46,7 @@ __int64 __fastcall CBaseExpression::SetOutputValue(
   __int64 v11; // r15
   __int64 v12; // rax
   unsigned int v13; // r13d
-  __int64 (__fastcall *v14)(CVisual *__hidden, unsigned int, struct CExpressionValue *); // rax
+  __int64 (__fastcall *v14)(CComponentTransform3D *, int, struct CExpressionValue *); // rax
   DWORD v15; // r14d
   signed __int32 Property; // eax
   signed __int32 v17; // ebx
@@ -73,7 +73,7 @@ __int64 __fastcall CBaseExpression::SetOutputValue(
   unsigned int v39; // ebx
   float *v40; // r12
   unsigned int v41; // esi
-  __int64 (__fastcall *v42)(__int64, int, int, FLOAT *); // r10
+  __int64 (__fastcall *v42)(__int64, int, int, float *); // r10
   const struct AnimationHelper::AnimatedProperty *v43; // rax
   float v44; // xmm0_4
   signed __int32 v45; // eax
@@ -187,7 +187,7 @@ LABEL_11:
           v12 = *(_QWORD *)v11;
           v13 = *((_DWORD *)this + 47);
           Buf1 = 0LL;
-          v14 = *(__int64 (__fastcall **)(CVisual *__hidden, unsigned int, struct CExpressionValue *))(v12 + 136);
+          v14 = *(__int64 (__fastcall **)(CComponentTransform3D *, int, struct CExpressionValue *))(v12 + 136);
           v15 = -2147024809;
           v92 = 0LL;
           v93 = 0;
@@ -257,13 +257,13 @@ LABEL_11:
           {
             if ( v14 != CComponentTransform3D::GetProperty )
             {
-              if ( v14 == CPropertySet::GetProperty )
+              if ( (char *)v14 == (char *)CPropertySet::GetProperty )
               {
                 Property = CPropertySet::GetProperty((CPropertySet *)v11, v13, (struct CExpressionValue *)&Buf1);
               }
               else
               {
-                Property = v14((CVisual *)v11, v13, (struct CExpressionValue *)&Buf1);
+                Property = v14((CComponentTransform3D *)v11, v13, (struct CExpressionValue *)&Buf1);
               }
               v17 = Property;
 LABEL_17:
@@ -524,8 +524,8 @@ LABEL_63:
                 {
                   v40 = (float *)v98;
                 }
-                v42 = *(__int64 (__fastcall **)(__int64, int, int, FLOAT *))(*(_QWORD *)v11 + 96LL);
-                if ( (char *)v42 == (char *)&CComponentTransform2D::SetProperty )
+                v42 = *(__int64 (__fastcall **)(__int64, int, int, float *))(*(_QWORD *)v11 + 96LL);
+                if ( v42 == CComponentTransform2D::SetProperty )
                 {
                   LODWORD(v86) = 0;
                   if ( v41 == 5 && v39 == 18 )

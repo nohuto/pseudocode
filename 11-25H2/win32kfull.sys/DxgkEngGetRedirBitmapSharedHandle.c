@@ -21,7 +21,7 @@ __int64 __fastcall DxgkEngGetRedirBitmapSharedHandle(Gre::Base *a1, _QWORD *a2)
   _OWORD v14[3]; // [rsp+68h] [rbp+1Fh] BYREF
   int v15; // [rsp+B8h] [rbp+6Fh] BYREF
   int v16; // [rsp+C0h] [rbp+77h] BYREF
-  __int64 v17; // [rsp+C8h] [rbp+7Fh] BYREF
+  struct _LUID v17; // [rsp+C8h] [rbp+7Fh] BYREF
 
   v12 = 0LL;
   v10 = 0;

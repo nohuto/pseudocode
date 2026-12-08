@@ -16,7 +16,7 @@ void __fastcall NlShimFillFwEdgeInfo(_QWORD *a1, __int64 a2)
   __int64 v5; // r8
   __int64 v6; // rcx
   char *v7; // rsi
-  _WORD *v8; // rdx
+  const IN6_ADDR *v8; // rdx
   __int64 v9; // rax
   int v10; // ecx
   KIRQL CurrentIrql; // al
@@ -52,7 +52,7 @@ LABEL_4:
   v6 = a1[2];
   Context = 0LL;
   v7 = (char *)a1[7];
-  v8 = (_WORD *)a1[4];
+  v8 = (const IN6_ADDR *)a1[4];
   v9 = *(_QWORD *)(v6 + 48);
   if ( *(_DWORD *)(v9 + 12) != 131 )
   {
@@ -63,7 +63,7 @@ LABEL_4:
   v10 = *(_DWORD *)(v9 + 16);
   if ( !v8 )
   {
-    v8 = (_WORD *)*MEMORY[0x10];
+    v8 = (const IN6_ADDR *)*MEMORY[0x10];
   }
   if ( (unsigned int)(v10 - 13) > 1 )
   {
@@ -71,10 +71,10 @@ LABEL_4:
     {
       goto LABEL_10;
     }
-    if ( *v8 == in6addr_6to4prefix.u.Word[0] )
+    if ( v8->u.Word[0] == in6addr_6to4prefix.u.Word[0] )
     {
       LOBYTE(v14) = 0;
-      if ( !(unsigned int)WfpQueryRealNextHopInterface(11, (__int64)v8, 0, (__int64 *)&Context, &v14) )
+      if ( !(unsigned int)WfpQueryRealNextHopInterface(11, v8, 0, (__int64 *)&Context, (_LOCK_STATE_EX *)&v14) )
       {
         if ( !(_BYTE)v14 )
         {

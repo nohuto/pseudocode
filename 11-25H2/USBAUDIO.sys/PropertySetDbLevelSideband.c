@@ -28,7 +28,7 @@ __int64 __fastcall PropertySetDbLevelSideband(__int64 a1, __int64 a2, _DWORD *a3
   v14 = *a6;
   if ( *(_DWORD *)(v13 + 536) != 1 )
   {
-    v12 = DeviceRequestPowerUp(a1);
+    v12 = DeviceRequestPowerUp((PKSDEVICE)a1);
     if ( v12 < 0 )
     {
       return 3221225635LL;

@@ -34,7 +34,7 @@ __int64 __fastcall detail::vector_facade<COverlayContext::OverlayPlaneInfo,detai
   __int64 v8; // rbx
   __int64 v9; // rsi
   unsigned __int64 v10; // rax
-  __int64 v11; // rdi
+  unsigned __int64 v11; // rdi
   char *v12; // rdi
   char *v13; // rbx
   __int64 v14; // r14

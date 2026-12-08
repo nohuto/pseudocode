@@ -14,40 +14,41 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_SystemSettings::Personalizatio
         __int64 *a1,
         _QWORD *a2,
         _QWORD *a3,
-        _WORD **a4)
+        _WORD **a4,
+        __int64 a5)
 {
-  void *v8; // rax
-  __int64 v9; // rdi
-  _QWORD *v10; // rax
-  __int64 v11; // rax
-  void *v13[4]; // [rsp+30h] [rbp-81h] BYREF
-  _QWORD v14[8]; // [rsp+50h] [rbp-61h] BYREF
-  _QWORD v15[8]; // [rsp+90h] [rbp-21h] BYREF
-  _QWORD v16[5]; // [rsp+D0h] [rbp+1Fh] BYREF
+  void *v9; // rax
+  __int64 v10; // rdi
+  _QWORD *v11; // rax
+  __int64 v12; // rax
+  void *v14[4]; // [rsp+30h] [rbp-81h] BYREF
+  _QWORD v15[8]; // [rsp+50h] [rbp-61h] BYREF
+  _QWORD v16[8]; // [rsp+90h] [rbp-21h] BYREF
+  _QWORD v17[5]; // [rsp+D0h] [rbp+1Fh] BYREF
 
   *a1 = 0LL;
-  v8 = operator new(376LL, (const struct std::nothrow_t *)&std::nothrow);
-  v9 = (__int64)v8;
-  v13[0] = v8;
-  v13[1] = v8;
-  if ( v8 )
+  v9 = operator new(376LL, (const struct std::nothrow_t *)&std::nothrow);
+  v10 = (__int64)v9;
+  v14[0] = v9;
+  v14[1] = v9;
+  if ( v9 )
   {
-    v13[2] = v8;
-    v10 = std::wstring::wstring(v16, *a4);
-    v14[0] = off_1802F73E0;
-    v14[1] = *a3;
-    v14[7] = v14;
-    v15[0] = off_1802F73B0;
-    v15[1] = *a2;
+    v14[2] = v9;
+    v11 = std::wstring::wstring(v17, *a4);
+    v15[0] = off_1802F73E0;
+    v15[1] = *a3;
     v15[7] = v15;
-    v11 = SystemSettings::Personalization::Background_StickersDialogHandler::Background_StickersDialogHandler(
-            v9,
+    v16[0] = off_1802F73B0;
+    v16[1] = *a2;
+    v16[7] = v16;
+    v12 = SystemSettings::Personalization::Background_StickersDialogHandler::Background_StickersDialogHandler(
+            v10,
+            (__int64)v16,
             (__int64)v15,
-            (__int64)v14,
-            (__int64)v10);
-    Microsoft::WRL::ComPtr<SystemSettings::RadialControllerSettings::CCustomAppToolCollection>::Attach(a1, v11);
-    v13[0] = 0LL;
+            (__int64)v11);
+    Microsoft::WRL::ComPtr<SystemSettings::RadialControllerSettings::CCustomAppToolCollection>::Attach(a1, v12);
+    v14[0] = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(v13);
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(v14);
   return a1;
 }

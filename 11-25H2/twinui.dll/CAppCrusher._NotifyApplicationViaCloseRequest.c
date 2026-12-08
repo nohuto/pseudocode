@@ -70,7 +70,7 @@ __int64 __fastcall CAppCrusher::_NotifyApplicationViaCloseRequest(
     if ( AgileReference >= 0 )
     {
       AgileReference = wil::details::RunWhenComplete_Microsoft::WRL::FtmBase_Windows::Foundation::IAsyncOperation_enum_Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult_____lambda_85233daced2754a7fddcd112f49ee5d9____(
-                         (__int64)ppAgileReference,
+                         ppAgileReference,
                          (__int64 *)&v11);
     }
     v9 = ppAgileReference;

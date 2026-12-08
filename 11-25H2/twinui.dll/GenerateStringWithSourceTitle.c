@@ -82,7 +82,7 @@ LABEL_14:
     v17 = 0;
     v12 = -2147467259;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             v13,
             (__int64)a3,
             (const unsigned __int16 **)&v18,
@@ -120,7 +120,7 @@ LABEL_17:
 LABEL_18:
   if ( uID )
   {
-    if ( (unsigned int)(LoadStringW(&_ImageBase, uID, Buffer, 255) - 1) <= 0xFE )
+    if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, uID, Buffer, 255) - 1) <= 0xFE )
     {
       v12 = StringCchPrintfW(a6, 255LL, Buffer, v19);
     }

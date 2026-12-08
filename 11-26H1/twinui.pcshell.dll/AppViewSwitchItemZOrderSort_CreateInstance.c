@@ -19,13 +19,13 @@ __int64 __fastcall AppViewSwitchItemZOrderSort_CreateInstance(const struct _GUID
   __int64 result; // rax
   int v8; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  volatile int *v10; // [rsp+30h] [rbp+8h] BYREF
+  const struct _GUID *v10; // [rsp+30h] [rbp+8h] BYREF
 
-  v10 = (volatile int *)a1;
+  v10 = a1;
   *a2 = 0LL;
   try
   {
-    wil::MakeAndInitializeOrThrow<AppViewSwitchItemZOrderSort,>(&v10);
+    wil::MakeAndInitializeOrThrow<AppViewSwitchItemZOrderSort,>((volatile int **)&v10);
     v3 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::ComposableShell::Multitasking::ISwitchItemSort,Microsoft::WRL::FtmBase>>(
            (__int64)v10,
            &GUID_3ea18911_63f7_4926_87cc_9bd8a30403db,
@@ -39,7 +39,7 @@ __int64 __fastcall AppViewSwitchItemZOrderSort_CreateInstance(const struct _GUID
         (const char *)(unsigned int)v3,
         v8);
     }
-    v6 = v10;
+    v6 = (volatile int *)v10;
     if ( v10 )
     {
       v10 = 0LL;

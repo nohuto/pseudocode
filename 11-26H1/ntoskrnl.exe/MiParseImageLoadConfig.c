@@ -81,8 +81,8 @@ __int64 __fastcall MiParseImageLoadConfig(__int64 a1, char *a2, __int64 a3, unsi
   int v59; // [rsp+258h] [rbp-280h]
   unsigned int v60[8]; // [rsp+260h] [rbp-278h] BYREF
   _DWORD Src[8]; // [rsp+280h] [rbp-258h] BYREF
-  __int64 (__fastcall *v62)(); // [rsp+2A0h] [rbp-238h]
-  __int64 (__fastcall *v63)(); // [rsp+2A8h] [rbp-230h]
+  __int64 (__fastcall *v62)(__int64, __int64, int *); // [rsp+2A0h] [rbp-238h]
+  __int64 (__fastcall *v63)(_DWORD *, unsigned int **, int *); // [rsp+2A8h] [rbp-230h]
   __int64 v64; // [rsp+2C8h] [rbp-210h]
   __int64 v65; // [rsp+2D0h] [rbp-208h]
   __m128i v66[21]; // [rsp+340h] [rbp-198h] BYREF

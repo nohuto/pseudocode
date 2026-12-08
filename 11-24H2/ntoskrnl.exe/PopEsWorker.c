@@ -74,14 +74,14 @@ __int64 PopEsWorker()
         PopEsUpdateSetting();
       }
       PopEsUpdateState(v0);
-      result = PopReleaseRwLock(&PopEsLock);
+      result = PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
     }
     else
     {
       PopEsPublishStateV2(1);
       PopAcquireRwLockExclusive((unsigned __int64 *)&PopEsLock);
       PopEsStartTelemetry();
-      PopReleaseRwLock(&PopEsLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
       ExSubscribeWnfStateChange(
         &PopEsWnfSubscriptionOverride,
         &WNF_PO_ENERGY_SAVER_OVERRIDE,

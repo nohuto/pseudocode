@@ -22,16 +22,14 @@ void __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, unsigned __int64 a2
   int v3; // r12d
   unsigned __int64 *v6; // rbp
   struct _KTHREAD *CurrentThread; // rsi
-  __int64 v8; // rax
-  __int64 v9; // rdi
+  __int64 *v8; // rax
+  __int64 *v9; // rdi
   unsigned __int64 *v10; // rdi
   int v11; // eax
   _QWORD *v12; // rdi
   bool v13; // r8
   _QWORD *v14; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  bool v17; // zf
+  bool v15; // zf
 
   v3 = a3;
   v6 = 0LL;
@@ -43,15 +41,15 @@ void __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, unsigned __int64 a2
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v8 = KeAbPreAcquire(&xmmword_140C69908, 0LL, a3);
+    v8 = (__int64 *)KeAbPreAcquire((__int64)&xmmword_140C69908, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&xmmword_140C69908, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(&xmmword_140C69908, v8, &xmmword_140C69908);
+      ExfAcquirePushLockExclusiveEx(&xmmword_140C69908, v8, (__int64)&xmmword_140C69908);
     }
     if ( v9 )
     {
-      *(_BYTE *)(v9 + 18) = 1;
+      *((_BYTE *)v9 + 18) = 1;
     }
   }
   v10 = (unsigned __int64 *)*a1;
@@ -112,13 +110,13 @@ void __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, unsigned __int64 a2
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&xmmword_140C69908, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&xmmword_140C69908);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&xmmword_140C69908);
     }
     KeAbPostRelease((ULONG_PTR)&xmmword_140C69908);
-    v17 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v17 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v15 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v15 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v16, v15);
+      KiCheckForKernelApcDelivery();
     }
   }
   if ( v6 )

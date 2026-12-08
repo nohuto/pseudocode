@@ -80,7 +80,7 @@ void __fastcall NtfsAllocateBitmapRun(_DWORD *a1, __int64 a2, __int64 a3, __int6
   __int64 v62; // [rsp+78h] [rbp-C0h]
   bool v63; // [rsp+80h] [rbp-B8h]
   PVOID Bcb; // [rsp+88h] [rbp-B0h] BYREF
-  __int64 v65; // [rsp+90h] [rbp-A8h] BYREF
+  unsigned __int64 v65; // [rsp+90h] [rbp-A8h] BYREF
   _QWORD *v66; // [rsp+98h] [rbp-A0h]
   _QWORD *v67; // [rsp+A0h] [rbp-98h]
   unsigned __int64 v68; // [rsp+A8h] [rbp-90h]
@@ -192,14 +192,14 @@ void __fastcall NtfsAllocateBitmapRun(_DWORD *a1, __int64 a2, __int64 a3, __int6
     HIDWORD(v65) = v33;
     v7 = a2;
     NtfsWriteLog(
-      (_DWORD)a1,
-      *(_QWORD *)(a2 + 72),
-      (_DWORD)Bcb,
+      (__int64)a1,
+      *(_CC_FILE_SIZES **)(a2 + 72),
+      Bcb,
       21,
-      (__int64)&v65,
+      &v65,
       8,
       22,
-      (__int64)&v65,
+      &v65,
       8,
       v14 >> 3,
       0,

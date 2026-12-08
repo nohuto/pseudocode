@@ -21,68 +21,70 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CMultitaskingViewManager::Destroy(CMultitaskingViewManager *this)
 {
-  SwitcherCommandingBridge *v2; // rcx
-  __int64 v3; // rcx
-  SwitcherCommandingBridge *v4; // rdx
+  __int64 v2; // rcx
+  SwitcherCommandingBridge *v3; // rcx
+  __int64 v4; // rcx
+  SwitcherCommandingBridge *v5; // rdx
   unsigned __int64 i; // rdi
-  signed __int64 v7; // [rsp+20h] [rbp-10h] BYREF
-  int v8; // [rsp+28h] [rbp-8h]
-  __int64 v9; // [rsp+40h] [rbp+10h] BYREF
+  signed __int64 v8; // [rsp+20h] [rbp-10h] BYREF
+  int v9; // [rsp+28h] [rbp-8h]
+  __int64 v10; // [rsp+40h] [rbp+10h] BYREF
 
-  v7 = ((unsigned __int64)this + 40) & -(__int64)(this != 0LL);
-  v8 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(v7, 1);
+  v8 = ((unsigned __int64)this + 40) & -(__int64)(this != 0LL);
+  v9 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(v8, 1);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60761441>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60761441>::GetImpl'::`2'::impl) )
   {
-    if ( *((_QWORD *)this + 36) )
-    {
-      UnregisterGamingFullScreenExperienceChangeNotification();
-      *((_QWORD *)this + 36) = 0LL;
-    }
-    v2 = (SwitcherCommandingBridge *)*((_QWORD *)this + 35);
+    v2 = *((_QWORD *)this + 36);
     if ( v2 )
     {
-      SwitcherCommandingBridge::Uninitialize(v2);
-      v4 = (SwitcherCommandingBridge *)*((_QWORD *)this + 35);
+      UnregisterGamingFullScreenExperienceChangeNotification(v2);
+      *((_QWORD *)this + 36) = 0LL;
+    }
+    v3 = (SwitcherCommandingBridge *)*((_QWORD *)this + 35);
+    if ( v3 )
+    {
+      SwitcherCommandingBridge::Uninitialize(v3);
+      v5 = (SwitcherCommandingBridge *)*((_QWORD *)this + 35);
       *((_QWORD *)this + 35) = 0LL;
-      if ( v4 )
+      if ( v5 )
       {
-        std::default_delete<SwitcherCommandingBridge>::operator()(v3, v4);
+        std::default_delete<SwitcherCommandingBridge>::operator()(v4, v5);
       }
     }
   }
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 45);
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 47);
-  v9 = 0LL;
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 49, &v9);
-  if ( v9 )
+  v10 = 0LL;
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 49, &v10);
+  if ( v10 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v9);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
   }
-  v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 44, &v9);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
-  v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 56, &v9);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
+  v10 = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 44, &v10);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
+  v10 = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 56, &v10);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 51);
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 53);
-  v9 = 0LL;
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 55, &v9);
-  if ( v9 )
+  v10 = 0LL;
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 55, &v10);
+  if ( v10 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v9);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
   }
-  v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 50, &v9);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
-  v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 57, &v9);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
+  v10 = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 50, &v10);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
+  v10 = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 57, &v10);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 11);
   for ( i = *((_QWORD *)this + 38); i; CMultitaskingViewManager::_DestroyMTVHost(this, i) )
   {
     --i;
   }
-  CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v7);
+  CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v8);
   return 0LL;
 }

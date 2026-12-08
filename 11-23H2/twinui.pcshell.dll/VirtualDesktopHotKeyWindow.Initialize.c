@@ -95,7 +95,7 @@ __int64 __fastcall VirtualDesktopHotKeyWindow::Initialize(VirtualDesktopHotKeyWi
   __int64 v66; // [rsp+88h] [rbp-39h] BYREF
   VirtualDesktopHotKeyWindow *v67; // [rsp+90h] [rbp-31h] BYREF
   char v68; // [rsp+98h] [rbp-29h]
-  __int64 v69[2]; // [rsp+A0h] [rbp-21h] BYREF
+  _EVENT_DATA_DESCRIPTOR v69; // [rsp+A0h] [rbp-21h] BYREF
   tagRECT Rect; // [rsp+B0h] [rbp-11h] BYREF
   __int64 v71; // [rsp+C0h] [rbp-1h] BYREF
   int v72; // [rsp+C8h] [rbp+7h]
@@ -114,7 +114,7 @@ __int64 __fastcall VirtualDesktopHotKeyWindow::Initialize(VirtualDesktopHotKeyWi
     v68 = 1;
     v60 = *((_QWORD *)this + 5);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v60);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v69, &v60, (__int64)&GUID_NULL, 0LL);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v69, &v60, (__int64)&GUID_NULL, 0LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v60);
     v4 = *((_QWORD *)this + 5);
     v5 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, __int64 *))(*(_QWORD *)v4 + 56LL);
@@ -130,7 +130,7 @@ __int64 __fastcall VirtualDesktopHotKeyWindow::Initialize(VirtualDesktopHotKeyWi
         (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktophotkeywindow.cpp",
         (const char *)(unsigned int)v8);
 LABEL_73:
-      DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v69);
+      DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v69);
       wil::details::ScopeExitFn__lambda_ebaee64c5eb606435877d909d4d156fa___::_ScopeExitFn__lambda_ebaee64c5eb606435877d909d4d156fa___(&v67);
       return (unsigned int)v3;
     }

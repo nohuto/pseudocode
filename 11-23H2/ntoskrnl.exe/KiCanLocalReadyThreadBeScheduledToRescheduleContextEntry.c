@@ -87,7 +87,7 @@ LABEL_13:
     v21 = *(_QWORD *)(a2 + 104);
     if ( !v21
       || !(*(unsigned int *)(v4 + 216) + v21)
-      || !KiIsThreadConstrainedBySchedulingGroup(a2)
+      || !KiIsThreadConstrainedBySchedulingGroup((struct _KTHREAD *)a2)
       || !KiCheckForMaxOverQuotaScb(v22)
       || KiShouldPreemptionBeDeferred(a2) )
     {

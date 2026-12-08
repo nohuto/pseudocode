@@ -20,19 +20,20 @@
 
 __int64 __fastcall LdrpReleaseLoaderLock(__int64 a1, unsigned __int8 a2, int a3)
 {
+  __int64 v3; // rsi
   _BYTE *v5; // rbp
   unsigned __int32 v6; // edi
   _BYTE *v7; // rbx
   _DWORD *SharedData; // rdx
   _BYTE *v9; // rcx
   _DWORD *v10; // rcx
-  int v12; // r8d
-  char *v13; // rcx
+  char *v12; // rcx
 
+  v3 = a3;
   v5 = (_BYTE *)(&SharedUserData + 901);
   v6 = RtlLeaveCriticalSection(&LdrpLoaderLock);
   v7 = (_BYTE *)(&SharedUserData + 900);
-  if ( a3 < 0 )
+  if ( (int)v3 < 0 )
   {
     SharedData = NtCurrentPeb()->SharedData;
     if ( SharedData && *SharedData )
@@ -45,13 +46,12 @@ __int64 __fastcall LdrpReleaseLoaderLock(__int64 a1, unsigned __int8 a2, int a3)
     }
     if ( *v9 && (NtCurrentPeb()->TracingFlags & 4) != 0 )
     {
-      v13 = RtlGetCurrentServiceSessionId()
+      v12 = RtlGetCurrentServiceSessionId()
           ? (char *)NtCurrentPeb()->SharedData + 555
           : (_BYTE *)(&SharedUserData + 901);
-      if ( (*v13 & 0x20) != 0 )
+      if ( (*v12 & 0x20) != 0 )
       {
-        LOBYTE(v12) = -94;
-        LdrpLogEtwEvent(5284, a3, v12, a2, 0LL, 0LL);
+        LdrpLogEtwEvent(5284, v3, 162, a2, 0LL, 0LL);
       }
     }
   }
@@ -68,7 +68,7 @@ __int64 __fastcall LdrpReleaseLoaderLock(__int64 a1, unsigned __int8 a2, int a3)
     }
     if ( (*v5 & 0x20) != 0 )
     {
-      LdrpLogEtwEvent(5282, 0, 0, a2, 0LL, 0LL);
+      LdrpLogEtwEvent(5282, 0LL, 0, a2, 0LL, 0LL);
     }
   }
   return v6;

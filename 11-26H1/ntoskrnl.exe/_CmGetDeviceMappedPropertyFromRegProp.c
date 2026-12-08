@@ -23,7 +23,7 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
         __int64 a1,
         const wchar_t *a2,
         void *a3,
-        __int64 a4,
+        const DEVPROPKEY *a4,
         _DWORD *a5,
         wchar_t *a6,
         unsigned int a7,
@@ -96,12 +96,12 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
   {
     v12 = 3LL * v10;
     v13 = (__int64)*(&CmDeviceRegPropMap + 3 * v10);
-    if ( *(_DWORD *)(a4 + 16) == *(_DWORD *)(v13 + 16) )
+    if ( a4->pid == *(_DWORD *)(v13 + 16) )
     {
-      v16 = *(_QWORD *)a4 - *(_QWORD *)v13;
-      if ( *(_QWORD *)a4 == *(_QWORD *)v13 )
+      v16 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)v13;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)v13 )
       {
-        v16 = *(_QWORD *)(a4 + 8) - *(_QWORD *)(v13 + 8);
+        v16 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)(v13 + 8);
       }
       if ( !v16 )
       {

@@ -22,9 +22,9 @@ __int64 __fastcall CSnappedWindow::_GetArrangementBasedViewState(
   unsigned int v7; // ebx
   __int64 v8; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v11; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v11; // [rsp+30h] [rbp+8h] BYREF
 
-  v11 = 0LL;
+  v11.lpVtbl = 0LL;
   v3 = *((_QWORD *)this + 4);
   v4 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v3 + 104LL);
   v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v11);
@@ -32,7 +32,9 @@ __int64 __fastcall CSnappedWindow::_GetArrangementBasedViewState(
   v7 = v6;
   if ( v6 >= 0 )
   {
-    v6 = (*(__int64 (__fastcall **)(__int64, enum ARRANGEMENT_BASED_VIEW_STATE *))(*(_QWORD *)v11 + 32LL))(v11, a2);
+    v6 = (*((__int64 (__fastcall **)(IUnknownVtbl *, enum ARRANGEMENT_BASED_VIEW_STATE *))v11.lpVtbl->QueryInterface + 4))(
+           v11.lpVtbl,
+           a2);
     v7 = v6;
     if ( v6 >= 0 )
     {
@@ -51,6 +53,6 @@ __int64 __fastcall CSnappedWindow::_GetArrangementBasedViewState(
     (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snappedwindow.cpp",
     (const char *)(unsigned int)v6);
 LABEL_7:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
   return v7;
 }

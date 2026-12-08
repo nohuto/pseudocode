@@ -13,7 +13,7 @@
 
 __int64 __fastcall StorEtwMiniportLogByteStream(
         __int64 a1,
-        __int64 a2,
+        _MDL *a2,
         int a3,
         int a4,
         __int64 a5,
@@ -36,7 +36,7 @@ __int64 __fastcall StorEtwMiniportLogByteStream(
   __int64 v22; // rcx
   __int64 v23; // rax
   int v24; // ecx
-  const wchar_t *v25; // rax
+  wchar_t *Buffer; // rax
   const int *v26; // rcx
   __int64 v27; // rax
   int v28; // eax
@@ -48,7 +48,7 @@ __int64 __fastcall StorEtwMiniportLogByteStream(
   NTSTATUS v34; // eax
   int v36; // [rsp+40h] [rbp-C0h] BYREF
   int v37; // [rsp+44h] [rbp-BCh] BYREF
-  __int128 v38; // [rsp+48h] [rbp-B8h] BYREF
+  UNICODE_STRING v38; // [rsp+48h] [rbp-B8h] BYREF
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+58h] [rbp-A8h] BYREF
   __int128 v40; // [rsp+68h] [rbp-98h] BYREF
   __int128 v41; // [rsp+78h] [rbp-88h] BYREF
@@ -64,7 +64,7 @@ __int64 __fastcall StorEtwMiniportLogByteStream(
   __int64 v51; // [rsp+E8h] [rbp-18h]
   __int128 *v52; // [rsp+F0h] [rbp-10h]
   __int64 v53; // [rsp+F8h] [rbp-8h]
-  const wchar_t *v54; // [rsp+100h] [rbp+0h]
+  wchar_t *v54; // [rsp+100h] [rbp+0h]
   int v55; // [rsp+108h] [rbp+8h]
   int v56; // [rsp+10Ch] [rbp+Ch]
   const int *v57; // [rsp+110h] [rbp+10h]
@@ -101,16 +101,16 @@ __int64 __fastcall StorEtwMiniportLogByteStream(
   v40 = 0LL;
   if ( a2 )
   {
-    if ( *(_WORD *)a2 != 1 )
+    if ( LOWORD(a2->Next) != 1 )
     {
       return (unsigned int)-1056964602;
     }
-    if ( *(_DWORD *)(a2 + 4) < 4u )
+    if ( HIDWORD(a2->Next) < 4 )
     {
       return (unsigned int)-1056964602;
     }
-    LOWORD(v36) = *(_WORD *)(a2 + 8);
-    BYTE2(v36) = *(_BYTE *)(a2 + 10);
+    LOWORD(v36) = a2->Size;
+    BYTE2(v36) = a2->MdlFlags;
     Unit = RaidAdapterFindUnit(a1, v36);
     FirstUnit = (__int64)Unit;
     if ( !Unit )
@@ -224,7 +224,7 @@ LABEL_37:
   Keyword = StorEtwMiniportGetKeyword(a6, EventDescriptor.Keyword);
   v22 = *(_QWORD *)(a1 + 16);
   EventDescriptor.Keyword = Keyword;
-  RaidDriverGetName(v22, (__int64)&v38);
+  RaidDriverGetName(v22, &v38);
   v44 = &v36;
   *(_QWORD *)&UserData.Size = 4LL;
   v46 = (char *)&v36 + 1;
@@ -237,14 +237,14 @@ LABEL_37:
   v49 = 1LL;
   v51 = 16LL;
   v53 = 16LL;
-  if ( *((_QWORD *)&v38 + 1) )
+  if ( v38.Buffer )
   {
     v23 = -1LL;
     do
     {
       ++v23;
     }
-    while ( *(_WORD *)(*((_QWORD *)&v38 + 1) + 2 * v23) );
+    while ( v38.Buffer[v23] );
     v24 = 2 * v23 + 2;
   }
   else
@@ -252,14 +252,14 @@ LABEL_37:
     v24 = 10;
   }
   v55 = v24;
-  v25 = L"NULL";
+  Buffer = L"NULL";
   v56 = 0;
-  if ( *((_QWORD *)&v38 + 1) )
+  if ( v38.Buffer )
   {
-    v25 = (const wchar_t *)*((_QWORD *)&v38 + 1);
+    Buffer = v38.Buffer;
   }
   v26 = (const int *)(FirstUnit + 160);
-  v54 = v25;
+  v54 = Buffer;
   if ( FirstUnit )
   {
     v27 = -1LL;

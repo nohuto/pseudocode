@@ -7,23 +7,23 @@
  *     memset
  */
 
-void __fastcall AslUnicodeStringFree(__int64 a1)
+void __fastcall AslUnicodeStringFree(UNICODE_STRING *a1)
 {
-  void *v2; // rcx
-  void *v3; // rcx
+  wchar_t *Buffer; // rcx
+  wchar_t *v3; // rcx
 
   if ( a1 )
   {
-    v2 = *(void **)(a1 + 8);
-    if ( v2 )
+    Buffer = a1->Buffer;
+    if ( Buffer )
     {
-      memset(v2, 66, *(unsigned __int16 *)(a1 + 2));
-      v3 = *(void **)(a1 + 8);
+      memset(Buffer, 66, a1->MaximumLength);
+      v3 = a1->Buffer;
       if ( v3 )
       {
         ExFreePoolWithTag(v3, 'tpPA');
       }
     }
-    *(_OWORD *)a1 = 0LL;
+    *a1 = 0LL;
   }
 }

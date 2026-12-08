@@ -23,11 +23,12 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall EffectPack::GetSupportedConnectorModesInternal(
+__int64 EffectPack::GetSupportedConnectorModesInternal(
         LPCRITICAL_SECTION a1,
         _RTL_CRITICAL_SECTION *a2,
         __int64 a3,
-        __int64 a4)
+        __int64 a4,
+        ...)
 {
   int v4; // ebx
   int v5; // edi
@@ -48,7 +49,7 @@ __int64 __fastcall EffectPack::GetSupportedConnectorModesInternal(
   int v20; // esi
   __int64 v21; // r15
   SystemEffectChainDescriptor **j; // r12
-  volatile signed __int32 **v23; // rdi
+  volatile signed __int32 **p_LockCount; // rdi
   __int64 v24; // rsi
   volatile signed __int32 *v25; // rbx
   _RTL_CRITICAL_SECTION *v26; // r13
@@ -76,7 +77,7 @@ __int64 __fastcall EffectPack::GetSupportedConnectorModesInternal(
   int v48; // esi
   __int64 v49; // r12
   __int64 v50; // rax
-  char *v51; // rcx
+  PRTL_CRITICAL_SECTION_DEBUG *v51; // rcx
   __int64 v52; // rax
   __int64 v53; // rsi
   SystemEffectChainDescriptor **v54; // r15
@@ -90,15 +91,15 @@ __int64 __fastcall EffectPack::GetSupportedConnectorModesInternal(
   int v63; // eax
   int v64; // eax
   int v65; // eax
-  char *Block; // [rsp+20h] [rbp-30h]
-  char *Blocka; // [rsp+20h] [rbp-30h]
+  _RTL_CRITICAL_SECTION *Block; // [rsp+20h] [rbp-30h]
+  _RTL_CRITICAL_SECTION *Blocka; // [rsp+20h] [rbp-30h]
   _RTL_CRITICAL_SECTION *Blockb; // [rsp+20h] [rbp-30h]
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+28h] [rbp-28h]
   LPCRITICAL_SECTION lpCriticalSectiona; // [rsp+28h] [rbp-28h]
-  LPCRITICAL_SECTION lpCriticalSectionb; // [rsp+28h] [rbp-28h]
+  _RTL_CRITICAL_SECTION *lpCriticalSectionb; // [rsp+28h] [rbp-28h]
   PROPVARIANT pvar; // [rsp+38h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+38h]
-  _RTL_CRITICAL_SECTION *v74; // [rsp+90h] [rbp+40h]
+  LPCRITICAL_SECTION v74; // [rsp+90h] [rbp+40h]
   int v75; // [rsp+98h] [rbp+48h]
 
   v75 = (int)a2;
@@ -148,17 +149,17 @@ LABEL_9:
         {
           if ( v20 >= v12 )
           {
-            a1 = (LPCRITICAL_SECTION)Block;
+            a1 = Block;
             if ( Block )
             {
               if ( v12 > 0 )
               {
-                v23 = (volatile signed __int32 **)(Block + 8);
+                p_LockCount = (volatile signed __int32 **)&Block->LockCount;
                 v24 = (unsigned int)v12;
                 do
                 {
-                  v25 = *v23;
-                  if ( *v23 )
+                  v25 = *p_LockCount;
+                  if ( *p_LockCount )
                   {
                     if ( _InterlockedExchangeAdd(v25 + 2, 0xFFFFFFFF) == 1 )
                     {
@@ -169,11 +170,11 @@ LABEL_9:
                       }
                     }
                   }
-                  v23 += 2;
+                  p_LockCount += 2;
                   --v24;
                 }
                 while ( v24 );
-                a1 = (LPCRITICAL_SECTION)Block;
+                a1 = Block;
               }
               free(a1);
             }
@@ -201,7 +202,7 @@ LABEL_122:
                 v60,
                 (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\systemeffect.cpp",
                 (const char *)v59);
-              ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll((__int64)&pvar);
+              ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll(&pvar);
               v26 = (_RTL_CRITICAL_SECTION *)(v9 + 56);
               if ( v9 == -56 )
               {
@@ -250,7 +251,7 @@ LABEL_126:
                             v62,
                             (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\systemeffect.cpp",
                             (const char *)v61);
-                          ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll((__int64)&pvar);
+                          ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll(&pvar);
                           v43 = (_RTL_CRITICAL_SECTION *)(v27 + 56);
                           if ( v27 == -56 )
                           {
@@ -265,7 +266,7 @@ LABEL_76:
                             {
                               goto LABEL_108;
                             }
-                            lpCriticalSectionb = (LPCRITICAL_SECTION)(v44 + 56);
+                            lpCriticalSectionb = (_RTL_CRITICAL_SECTION *)(v44 + 56);
                             EnterCriticalSection((LPCRITICAL_SECTION)(v44 + 56));
                             v45 = 0LL;
                             *(_OWORD *)&pvar.vt = 0uLL;
@@ -304,7 +305,7 @@ LABEL_115:
                                     501LL,
                                     (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\systemeffect.cpp",
                                     (const char *)0x8007000ELL);
-                                  ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll((__int64)&pvar);
+                                  ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll(&pvar);
                                   a1 = (LPCRITICAL_SECTION)(v44 + 56);
                                   if ( v44 == -56 )
                                   {
@@ -314,7 +315,7 @@ LABEL_108:
                                       return (__int64)v74[43].DebugInfo + 16 * v75;
                                     }
 LABEL_137:
-                                    _o_terminate(a1, a2, a3, a4);
+                                    _o_terminate(a1, a2);
                                     __debugbreak();
                                     JUMPOUT(0x1800107E0LL);
                                   }
@@ -326,18 +327,18 @@ LABEL_107:
                                 *(_QWORD *)&pvar.vt = v50;
                                 a2 = Blockb;
                               }
-                              v51 = &v45[16 * v46];
+                              v51 = (PRTL_CRITICAL_SECTION_DEBUG *)&v45[16 * v46];
                               if ( v51 )
                               {
-                                *(_QWORD *)v51 = 0LL;
-                                *((_QWORD *)v51 + 1) = 0LL;
+                                *v51 = 0LL;
+                                v51[1] = 0LL;
                                 v52 = *(_QWORD *)&a2->LockCount;
                                 if ( v52 )
                                 {
                                   _InterlockedIncrement((volatile signed __int32 *)(v52 + 8));
                                 }
-                                *(_QWORD *)v51 = a2->DebugInfo;
-                                *((_QWORD *)v51 + 1) = *(_QWORD *)&a2->LockCount;
+                                *v51 = a2->DebugInfo;
+                                v51[1] = *(PRTL_CRITICAL_SECTION_DEBUG *)&a2->LockCount;
                               }
                               pvar.lVal = ++v46;
                               ++v48;
@@ -361,7 +362,7 @@ LABEL_107:
                                     507LL,
                                     (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\systemeffect.cpp",
                                     (const char *)(unsigned int)v65);
-                                  ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll((__int64)&pvar);
+                                  ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll(&pvar);
                                   a1 = (LPCRITICAL_SECTION)(v44 + 56);
                                   if ( v44 == -56 )
                                   {
@@ -417,12 +418,12 @@ LABEL_75:
                       ++v38;
                       v39 += 2;
                     }
-                    a1 = (LPCRITICAL_SECTION)Blocka;
+                    a1 = Blocka;
                     if ( Blocka )
                     {
                       if ( v29 > 0 )
                       {
-                        v40 = (volatile signed __int32 **)(Blocka + 8);
+                        v40 = (volatile signed __int32 **)&Blocka->LockCount;
                         v41 = (unsigned int)v29;
                         do
                         {
@@ -442,7 +443,7 @@ LABEL_75:
                           --v41;
                         }
                         while ( v41 );
-                        a1 = (LPCRITICAL_SECTION)Blocka;
+                        a1 = Blocka;
                       }
                       free(a1);
                     }
@@ -473,7 +474,7 @@ LABEL_75:
                       v30 = 1;
                     }
                     if ( v30 > 0x7FFFFFFuLL
-                      || (v34 = _o__recalloc(v28, v30, 16LL), v28 = v34, (Blocka = (char *)v34) == 0LL) )
+                      || (v34 = _o__recalloc(v28, v30, 16LL), v28 = v34, (Blocka = (_RTL_CRITICAL_SECTION *)v34) == 0LL) )
                     {
 LABEL_113:
                       v61 = 2147942414LL;
@@ -542,7 +543,8 @@ LABEL_134:
         {
           v13 = 1;
         }
-        if ( v13 > 0x7FFFFFFuLL || (v17 = _o__recalloc(v11, v13, 16LL), v11 = v17, (Block = (char *)v17) == 0LL) )
+        if ( v13 > 0x7FFFFFFuLL
+          || (v17 = _o__recalloc(v11, v13, 16LL), v11 = v17, (Block = (_RTL_CRITICAL_SECTION *)v17) == 0LL) )
         {
 LABEL_111:
           v59 = 2147942414LL;

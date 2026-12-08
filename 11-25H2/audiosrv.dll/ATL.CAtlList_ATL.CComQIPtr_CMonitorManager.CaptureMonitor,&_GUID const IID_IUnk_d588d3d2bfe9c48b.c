@@ -14,19 +14,21 @@ _QWORD *__fastcall ATL::CAtlList<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,
         _QWORD *a2)
 {
   __int64 *v2; // rdi
-  __int64 v5; // rax
+  __int64 *v5; // rax
 
   v2 = *a1;
   if ( !*a1 )
   {
     ATL::AtlThrowImpl(-2147467259);
   }
-  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(a2, v2[2]);
-  v5 = *v2;
+  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+    a2,
+    (struct IAudioEndpointVolumeCallback *)v2[2]);
+  v5 = (__int64 *)*v2;
   *a1 = (__int64 *)*v2;
   if ( v5 )
   {
-    *(_QWORD *)(v5 + 8) = 0LL;
+    v5[1] = 0LL;
   }
   else
   {

@@ -16,23 +16,23 @@ void __fastcall winrt::event_revoker<winrt::Windows::Internal::Shell::CloudDeskt
         __int64 a1)
 {
   __int64 v2; // rbx
-  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v3; // [rsp+30h] [rbp+8h] BYREF
   __int64 v4; // [rsp+38h] [rbp+10h] BYREF
   __int64 v5; // [rsp+40h] [rbp+18h] BYREF
 
-  v3 = 0LL;
+  v3.lpVtbl = 0LL;
   v2 = *(_QWORD *)a1;
   *(_QWORD *)a1 = 0LL;
   v4 = v2;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)a1, &v3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v3);
   winrt::weak_ref<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::get(&v4, &v5);
   if ( v2 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v4);
   }
-  if ( v3 )
+  if ( v3.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v3);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v3);
   }
   if ( v5 )
   {

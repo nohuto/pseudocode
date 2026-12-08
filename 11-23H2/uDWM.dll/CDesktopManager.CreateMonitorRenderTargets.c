@@ -530,7 +530,7 @@ LABEL_83:
   v81 = 0LL;
   v48 = *(__int64 (__fastcall ****)(_QWORD, GUID *, CBaseObject **))(v42 + 32);
   v49 = **v48;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v81);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v81);
   v50 = v49(v48, &GUID_6083f66a_8533_4f7e_a37e_6c222134280b, &v81);
   v6 = v50;
   if ( v50 >= 0 )
@@ -547,12 +547,12 @@ LABEL_83:
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v55, 0x5B1u);
       goto LABEL_94;
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v81);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v81);
     goto LABEL_78;
   }
   MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v50, 0x5AEu);
 LABEL_94:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v81);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v81);
 LABEL_74:
   Microsoft::WRL::ComPtr<Windows::UI::Composition::ICompositionProjectedShadowCasterCollection>::~ComPtr<Windows::UI::Composition::ICompositionProjectedShadowCasterCollection>((__int64 *)&v71);
 LABEL_108:

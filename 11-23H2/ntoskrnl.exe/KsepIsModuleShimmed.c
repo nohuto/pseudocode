@@ -43,7 +43,7 @@ __int64 __fastcall KsepIsModuleShimmed(__int64 a1, __int64 a2, _QWORD *a3)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C64E20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C64E20);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C64E20);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C64E20);
   KeLeaveCriticalRegion();

@@ -119,7 +119,7 @@ LABEL_11:
     ZwAlpcCancelMessage(PopAlpcServerPort, 0, MessageContext);
     return 0;
   }
-  v6 = PopUmpoProcessPowerMessage((__int64)&PortMessage[1], a3);
+  v6 = PopUmpoProcessPowerMessage(PortMessage + 1, a3);
   if ( v6 >= 0 )
   {
     return 0;

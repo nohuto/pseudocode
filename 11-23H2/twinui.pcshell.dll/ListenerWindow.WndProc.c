@@ -14,7 +14,7 @@ LRESULT __fastcall ListenerWindow::WndProc(HWND a1, UINT a2, WPARAM a3, LPARAM a
 {
   RTL_SRWLOCK *WindowLongPtrW; // rax
   RTL_SRWLOCK *v8; // r15
-  __int64 v9; // rbx
+  LRESULT v9; // rbx
   HWND Ptr; // rcx
   const char *v12; // r9
   _QWORD v13[3]; // [rsp+20h] [rbp-68h] BYREF

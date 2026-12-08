@@ -66,12 +66,14 @@ __int64 __fastcall CAPOWrapperSrv::InitializeAPORemote(
   __int128 v39; // [rsp+90h] [rbp-70h] BYREF
   int v40; // [rsp+A0h] [rbp-60h]
   int v41; // [rsp+A4h] [rbp-5Ch]
-  _OWORD v42[2]; // [rsp+A8h] [rbp-58h]
-  APOInitSystemEffects2 v43; // [rsp+D0h] [rbp-30h] BYREF
-  __int128 v44; // [rsp+130h] [rbp+30h] BYREF
-  int v45; // [rsp+140h] [rbp+40h]
+  __int128 v42; // [rsp+A8h] [rbp-58h]
+  void *pReserved; // [rsp+B8h] [rbp-48h]
+  IMMDeviceCollection *v44; // [rsp+C0h] [rbp-40h]
+  APOInitSystemEffects2 v45; // [rsp+D0h] [rbp-30h] BYREF
+  __int128 v46; // [rsp+130h] [rbp+30h] BYREF
+  int v47; // [rsp+140h] [rbp+40h]
   IPropertyStore *pAPOEndpointProperties; // [rsp+148h] [rbp+48h]
-  __int64 v47; // [rsp+150h] [rbp+50h]
+  __int64 v49; // [rsp+150h] [rbp+50h]
   IMMDeviceCollection *pDeviceCollection; // [rsp+158h] [rbp+58h]
   UINT nSoftwareIoDeviceInCollection; // [rsp+160h] [rbp+60h]
   UINT nSoftwareIoConnectorIndex; // [rsp+164h] [rbp+64h]
@@ -173,29 +175,29 @@ LABEL_46:
         }
       }
     }
-    memset_0(&v43, 0, sizeof(v43));
+    memset_0(&v45, 0, sizeof(v45));
     v37 = *a4;
-    v17 = FillAPOInitSystemEffectsStructure(v33, v30, &v37, a5, a6, &v43);
+    v17 = FillAPOInitSystemEffectsStructure(v33, v30, &v37, a5, a6, &v45);
     v11 = v17;
     if ( v17 < 0 )
     {
       v18 = 191LL;
       goto LABEL_15;
     }
-    *(_QWORD *)&v37.Data1 = &v43;
+    *(_QWORD *)&v37.Data1 = &v45;
     v37.Data4[0] = 1;
     if ( v31 )
     {
-      memset_0((char *)&v44 + 4, 0, 0x4CuLL);
-      v44 = *(_OWORD *)&v43.APOInit.cbSize;
-      v45 = *(_DWORD *)&v43.APOInit.clsid.Data4[4];
-      LODWORD(v44) = 80;
-      pAPOEndpointProperties = v43.pAPOEndpointProperties;
-      pDeviceCollection = v43.pDeviceCollection;
-      nSoftwareIoDeviceInCollection = v43.nSoftwareIoDeviceInCollection;
-      nSoftwareIoConnectorIndex = v43.nSoftwareIoConnectorIndex;
-      AudioProcessingMode = v43.AudioProcessingMode;
-      InitializeForDiscoveryOnly = v43.InitializeForDiscoveryOnly;
+      memset_0((char *)&v46 + 4, 0, 0x4CuLL);
+      v46 = *(_OWORD *)&v45.APOInit.cbSize;
+      v47 = *(_DWORD *)&v45.APOInit.clsid.Data4[4];
+      LODWORD(v46) = 80;
+      pAPOEndpointProperties = v45.pAPOEndpointProperties;
+      pDeviceCollection = v45.pDeviceCollection;
+      nSoftwareIoDeviceInCollection = v45.nSoftwareIoDeviceInCollection;
+      nSoftwareIoConnectorIndex = v45.nSoftwareIoConnectorIndex;
+      AudioProcessingMode = v45.AudioProcessingMode;
+      InitializeForDiscoveryOnly = v45.InitializeForDiscoveryOnly;
       v35 = 0LL;
       v19 = *((_QWORD *)this + 11);
       v20 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v19 + 56LL);
@@ -213,14 +215,14 @@ LABEL_23:
           (const char *)(unsigned int)v22);
         wil::com_ptr_t<CPrivateAPO,wil::err_returncode_policy>::~com_ptr_t<CPrivateAPO,wil::err_returncode_policy>(&v35);
 LABEL_24:
-        wil::details::lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___::_lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___((__int64)&v37);
+        wil::details::lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___::_lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___(&v37);
         goto LABEL_16;
       }
-      v47 = v35;
+      v49 = v35;
       v22 = (*(__int64 (__fastcall **)(char *, __int64, __int128 *))(*((_QWORD *)this + 1) + 48LL))(
               (char *)this + 8,
               80LL,
-              &v44);
+              &v46);
       v11 = v22;
       if ( v22 < 0 )
       {
@@ -239,7 +241,7 @@ LABEL_24:
       v24 = (*(__int64 (__fastcall **)(char *, __int64, APOInitSystemEffects2 *))(*((_QWORD *)this + 1) + 48LL))(
               (char *)this + 8,
               88LL,
-              &v43);
+              &v45);
       v11 = v24;
       if ( v24 < 0 )
       {
@@ -256,11 +258,12 @@ LABEL_37:
     else if ( v34 )
     {
       v41 = 0;
-      v39 = *(_OWORD *)&v43.APOInit.cbSize;
-      v40 = *(_DWORD *)&v43.APOInit.clsid.Data4[4];
+      v39 = *(_OWORD *)&v45.APOInit.cbSize;
+      v40 = *(_DWORD *)&v45.APOInit.clsid.Data4[4];
       LODWORD(v39) = 56;
-      v42[0] = *(_OWORD *)&v43.pAPOEndpointProperties;
-      v42[1] = *(_OWORD *)&v43.pReserved;
+      v42 = *(_OWORD *)&v45.pAPOEndpointProperties;
+      pReserved = v45.pReserved;
+      v44 = v45.pDeviceCollection;
       v24 = (*(__int64 (__fastcall **)(char *, __int64, __int128 *))(*((_QWORD *)this + 1) + 48LL))(
               (char *)this + 8,
               56LL,
@@ -326,7 +329,7 @@ LABEL_30:
     *((_DWORD *)a8 + 4) = v30 != 0LL;
     wil::com_ptr_t<IAudioVirtualProtectedOutput,wil::err_returncode_policy>::~com_ptr_t<IAudioVirtualProtectedOutput,wil::err_returncode_policy>((__int64 *)&v30);
     *((_DWORD *)a8 + 5) = v31 != 0;
-    wil::details::lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___::_lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___((__int64)&v37);
+    wil::details::lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___::_lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___(&v37);
     goto LABEL_46;
   }
   v11 = -2147024809;

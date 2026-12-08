@@ -16,7 +16,7 @@ __int64 __fastcall CVirtualAddressAllocator::RecommitVirtualAddressRanges(
         __int64 a2,
         struct VIDMM_ALLOC **a3)
 {
-  char *v3; // rbx
+  struct _KTHREAD **v3; // rbx
   __int64 v4; // r8
   struct _KTHREAD **v5; // r14
   __int64 v6; // rcx
@@ -30,7 +30,7 @@ __int64 __fastcall CVirtualAddressAllocator::RecommitVirtualAddressRanges(
   int v14; // edx
   __int64 *v15; // r8
   __int64 v16; // rsi
-  unsigned int v17; // r12d
+  int v17; // r12d
   unsigned __int64 v18; // r15
   unsigned __int64 v19; // rdi
   int v20; // eax
@@ -55,15 +55,15 @@ __int64 __fastcall CVirtualAddressAllocator::RecommitVirtualAddressRanges(
   __int64 v40; // [rsp+28h] [rbp-A0h]
   __int64 v41; // [rsp+30h] [rbp-98h]
   struct _KTHREAD **v42; // [rsp+60h] [rbp-68h]
-  char *v43; // [rsp+68h] [rbp-60h]
+  struct _KTHREAD **v43; // [rsp+68h] [rbp-60h]
   __int128 v44; // [rsp+70h] [rbp-58h] BYREF
   char v48; // [rsp+E8h] [rbp+20h]
 
-  v3 = (char *)(this + 8);
+  v3 = this + 8;
   v4 = a2;
   v5 = this;
   v48 = 0;
-  v43 = (char *)(this + 8);
+  v43 = this + 8;
   if ( this[9] != KeGetCurrentThread() )
   {
     KeEnterCriticalRegion();
@@ -80,7 +80,7 @@ __int64 __fastcall CVirtualAddressAllocator::RecommitVirtualAddressRanges(
       ExAcquirePushLockExclusiveEx((PULONG_PTR)v3, 0);
     }
     v4 = a2;
-    *((_QWORD *)v3 + 1) = KeGetCurrentThread();
+    v3[1] = KeGetCurrentThread();
     v48 = 1;
   }
   v9 = (struct _KTHREAD **)v5[4];
@@ -241,12 +241,12 @@ LABEL_18:
             *((_QWORD *)&v44 + 1) = v16;
           }
           v20 = CVirtualAddressAllocator::CommitVirtualAddressRange(
-                  v5,
+                  (__int64)v5,
                   k - 8,
                   v10,
                   v17,
                   v13[10],
-                  &v44,
+                  (struct _DXGK_ADL *)&v44,
                   0,
                   a3,
                   0LL,
@@ -314,7 +314,7 @@ LABEL_17:
 LABEL_60:
   if ( v48 )
   {
-    *((_QWORD *)v3 + 1) = 0LL;
+    v3[1] = 0LL;
     ExReleasePushLockExclusiveEx((PULONG_PTR)v3, 0);
     KeLeaveCriticalRegion();
   }

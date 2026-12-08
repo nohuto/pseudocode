@@ -110,7 +110,7 @@ LABEL_30:
       if ( v13 >= 0 )
       {
         SepAdtSecurityDescriptorChangedAuditAlarm(
-          (__int64 *)&SubjectContext,
+          &SubjectContext,
           (unsigned __int16 *)&SeSubsystemName,
           v6,
           0LL,

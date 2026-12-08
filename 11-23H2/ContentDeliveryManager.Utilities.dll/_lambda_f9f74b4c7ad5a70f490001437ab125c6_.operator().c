@@ -9,19 +9,21 @@
 
 __int64 __fastcall _lambda_f9f74b4c7ad5a70f490001437ab125c6_::operator()(_QWORD **a1)
 {
-  __int64 (__fastcall ***v2)(_QWORD, GUID *, __int64 *); // rdi
-  __int64 (__fastcall *v3)(_QWORD, GUID *, __int64 *); // rbx
+  __int64 (__fastcall ***v2)(_QWORD, GUID *, HSTRING_HEADER *); // rdi
+  __int64 (__fastcall *v3)(_QWORD, GUID *, HSTRING_HEADER *); // rbx
   int v4; // ebx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v6; // [rsp+30h] [rbp+8h] BYREF
 
-  v6 = 0LL;
-  v2 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))(*a1)[5];
+  v6.Reserved.Reserved1 = 0LL;
+  v2 = (__int64 (__fastcall ***)(_QWORD, GUID *, HSTRING_HEADER *))(*a1)[5];
   v3 = **v2;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v6);
   v4 = v3(v2, &GUID_92652873_ecf5_51b5_bcb7_ff37be967dae, &v6);
   if ( v4 >= 0 )
   {
-    v4 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v6 + 48LL))(v6, *a1[1]);
+    v4 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v6.Reserved.Reserved1 + 48LL))(
+           v6.Reserved.Reserved1,
+           *a1[1]);
   }
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v6);
   return (unsigned int)v4;

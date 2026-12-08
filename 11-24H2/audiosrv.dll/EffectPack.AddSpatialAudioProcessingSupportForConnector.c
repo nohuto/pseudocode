@@ -43,7 +43,7 @@ __int64 __fastcall EffectPack::AddSpatialAudioProcessingSupportForConnector(Effe
   __int64 v12; // rax
   int v13; // ebx
   _DWORD *v14; // rax
-  __int64 v15; // rax
+  struct _GUID *v15; // rax
   __int64 v16; // r8
   __int64 v17; // r9
   __int64 v18; // rdx
@@ -69,7 +69,7 @@ __int64 __fastcall EffectPack::AddSpatialAudioProcessingSupportForConnector(Effe
   int v39; // eax
   __int64 v40; // rax
   __int64 v41; // rax
-  __int64 v42; // rax
+  struct _GUID *v42; // rax
   __int64 v43; // rax
   __int64 v44; // r8
   __int64 v45; // r9
@@ -180,7 +180,9 @@ __int64 __fastcall EffectPack::AddSpatialAudioProcessingSupportForConnector(Effe
                              v41,
                              &GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3) != -1 )
         {
-          v42 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 214, v2);
+          v42 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                                  (unsigned __int64 *)this + 214,
+                                  v2);
           if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
                                 v42,
                                 &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf) )
@@ -354,7 +356,7 @@ LABEL_60:
           &GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3);
   v14 = (_DWORD *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 214, v5);
   ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(v14);
-  v15 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 214, v5);
+  v15 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 214, v5);
   if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
                         v15,
                         &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf) )

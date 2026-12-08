@@ -30,7 +30,7 @@ ULONG_PTR __fastcall DxgGetHandleDataCB(unsigned int *a1)
   unsigned int v7; // ebx
   int IsEnabledDeviceUsage; // eax
   unsigned int v9; // edx
-  BOOL v10; // ecx
+  _BOOL8 v10; // rcx
   unsigned int v11; // eax
   __int64 v12; // r8
   __int64 v13; // rdx
@@ -42,7 +42,7 @@ ULONG_PTR __fastcall DxgGetHandleDataCB(unsigned int *a1)
   unsigned int v19; // ebx
   int v20; // eax
   unsigned int v21; // edx
-  BOOL v22; // ecx
+  _BOOL8 v22; // rcx
   unsigned int v23; // eax
   __int64 v24; // r8
   __int64 v25; // rdx

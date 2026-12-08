@@ -88,7 +88,7 @@ __int64 __fastcall TxfFsctlModifyRm(__int64 a1, ULONGLONG a2, unsigned int a3, i
   __int64 v64; // [rsp+D0h] [rbp-B8h] BYREF
   int v65[2]; // [rsp+D8h] [rbp-B0h] BYREF
   __int64 v66[2]; // [rsp+E0h] [rbp-A8h] BYREF
-  _DWORD *v67; // [rsp+F0h] [rbp-98h]
+  int *v67; // [rsp+F0h] [rbp-98h]
   __int64 v68; // [rsp+F8h] [rbp-90h]
   __int64 v69; // [rsp+100h] [rbp-88h] BYREF
   __int64 v70; // [rsp+108h] [rbp-80h]
@@ -113,7 +113,7 @@ __int64 __fastcall TxfFsctlModifyRm(__int64 a1, ULONGLONG a2, unsigned int a3, i
   v6 = *(_QWORD *)(a2 + 320);
   v68 = v6;
   v70 = v6;
-  v50 = 0;
+  v50[0] = 0;
   v52 = 0;
   v49 = 0;
   v54 = 0;
@@ -310,13 +310,7 @@ LABEL_27:
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x8000000) != 0 )
     {
-      McTemplateU0spjj_EtwWriteTransfer(
-        v18,
-        (const EVENT_DESCRIPTOR *)&txfctrl_c1120,
-        "TxfFsctlModifyRm",
-        v6,
-        &v75,
-        v6 + 672);
+      McTemplateU0spjj_EtwWriteTransfer(v18, &txfctrl_c1120, "TxfFsctlModifyRm", v6, &v75, v6 + 672);
     }
   }
   if ( (*v56 & 4) != 0 )
@@ -724,10 +718,10 @@ LABEL_184:
     v40 = v69;
     while ( 1 )
     {
-      if ( !v50 )
+      if ( !v50[0] )
       {
         ExAcquireResourceSharedLite(*(PERESOURCE *)(v6 + 160), 1u);
-        v50 = 1;
+        v50[0] = 1;
       }
       if ( v40 )
       {
@@ -740,7 +734,7 @@ LABEL_184:
         v40 = v41;
         v69 = v41;
         v42 = v41;
-        v67 = (_DWORD *)v41;
+        v67 = (int *)v41;
         NewSizeInContainers = v41;
       }
       else
@@ -749,7 +743,7 @@ LABEL_184:
         v69 = v40;
         v41 = v40;
         v42 = v40;
-        v67 = (_DWORD *)v40;
+        v67 = (int *)v40;
         NewSizeInContainers = v40;
       }
       if ( !v41 )
@@ -760,14 +754,14 @@ LABEL_184:
       ++v67[1];
       v52 = 1;
       if ( (*(_DWORD *)(NewSizeInContainers + 16) & 0x20000) == 0
-        || (v55 = 1, TxfWaitForEnlistmentCompletion(0LL, v40, &v55, v6 + 144, &v50), v55) )
+        || (v55[0] = 1, TxfWaitForEnlistmentCompletion(0LL, v40, v55, v6 + 144, v50), v55[0]) )
       {
         ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(v42 + 24) + 80LL));
       }
-      if ( v50 )
+      if ( v50[0] )
       {
         ExReleaseResourceLite(*(PERESOURCE *)(v6 + 160));
-        v50 = 0;
+        v50[0] = 0;
       }
       if ( v66[0] )
       {
@@ -785,7 +779,7 @@ LABEL_184:
             LODWORD(plsn1) = v43;
             McTemplateU0spjpjd_EtwWriteTransfer(
               v6 + 672,
-              (const EVENT_DESCRIPTOR *)&txfctrl_c1700,
+              &txfctrl_c1700,
               "TxfFsctlModifyRm",
               v6,
               v6 + 672,
@@ -824,7 +818,7 @@ LABEL_183:
   NewRMGuid = 0;
   v51 = 0;
 LABEL_219:
-  if ( v50 )
+  if ( v50[0] )
   {
     ExReleaseResourceLite(*(PERESOURCE *)(v6 + 160));
   }

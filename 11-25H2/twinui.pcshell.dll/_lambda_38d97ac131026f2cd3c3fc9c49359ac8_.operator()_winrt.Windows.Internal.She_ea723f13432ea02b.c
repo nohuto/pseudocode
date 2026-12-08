@@ -17,17 +17,17 @@ void __fastcall lambda_38d97ac131026f2cd3c3fc9c49359ac8_::operator()_winrt::Wind
         __int64 a2,
         __int64 *a3)
 {
-  CWin32ApplicationView *v4; // rbx
+  struct IUnknown *v4; // rbx
   CWin32ApplicationView *v5; // rdi
   __int64 v6; // rbx
   __int64 v7; // rdx
   int v8; // eax
 
-  v4 = (CWin32ApplicationView *)Platform::Details::ResolveWeakReference(
-                                  (__int64)&_uuidof__AUIXamlSwitcherWindowInteractionEvents__,
-                                  a1);
-  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v4);
-  __abi_winrt_ptr_dtor(v4);
+  v4 = (struct IUnknown *)Platform::Details::ResolveWeakReference(
+                            (__int64)&_uuidof__AUIXamlSwitcherWindowInteractionEvents__,
+                            a1);
+  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v4);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v4);
   if ( v5 )
   {
     v6 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::AppWindow(a3);

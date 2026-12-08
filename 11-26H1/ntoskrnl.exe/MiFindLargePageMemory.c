@@ -44,10 +44,10 @@ __int64 __fastcall MiFindLargePageMemory(__int64 a1, __int64 *a2)
   unsigned __int64 v17; // rbx
   unsigned __int64 v18; // r12
   _DWORD *v19; // r14
-  __int64 *v20; // rcx
+  LIST_ENTRY *v20; // rcx
   bool v21; // r8
-  _QWORD *v22; // rdx
-  _QWORD *v23; // rax
+  struct _LIST_ENTRY *Flink; // rdx
+  struct _LIST_ENTRY *Blink; // rax
   _QWORD *j; // rbx
   _QWORD *v25; // rax
   _QWORD *v26; // rcx
@@ -65,7 +65,7 @@ __int64 __fastcall MiFindLargePageMemory(__int64 a1, __int64 *a2)
   _DWORD *v38; // [rsp+A8h] [rbp-58h]
   __int64 *v39; // [rsp+B0h] [rbp-50h]
   __int64 v40; // [rsp+B8h] [rbp-48h]
-  _QWORD v41[12]; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v41[12]; // [rsp+C0h] [rbp-40h] BYREF
   __int64 v42[12]; // [rsp+120h] [rbp+20h] BYREF
 
   v39 = a2;
@@ -170,19 +170,19 @@ __int64 __fastcall MiFindLargePageMemory(__int64 a1, __int64 *a2)
             v13 = LargestPageIndex;
             v5 = v37;
           }
-          v20 = v39;
+          v20 = (LIST_ENTRY *)v39;
           v21 = 0;
           *(_QWORD *)PoolMm = v16;
           PoolMm[2] = v13;
-          v22 = (_QWORD *)*v20;
-          if ( *v20 )
+          Flink = v20->Flink;
+          if ( v20->Flink )
           {
             while ( 1 )
             {
-              if ( v16 >= *(v22 - 2) )
+              if ( (struct _LIST_ENTRY *)v16 >= Flink[-1].Flink )
               {
-                v23 = (_QWORD *)v22[1];
-                if ( !v23 )
+                Blink = Flink->Blink;
+                if ( !Blink )
                 {
                   v21 = 1;
                   break;
@@ -190,16 +190,16 @@ __int64 __fastcall MiFindLargePageMemory(__int64 a1, __int64 *a2)
               }
               else
               {
-                v23 = (_QWORD *)*v22;
-                if ( !*v22 )
+                Blink = Flink->Flink;
+                if ( !Flink->Flink )
                 {
                   break;
                 }
               }
-              v22 = v23;
+              Flink = Blink;
             }
           }
-          RtlAvlInsertNodeEx(v20, (unsigned __int64)v22, v21, (_QWORD *)PoolMm + 2);
+          RtlAvlInsertNodeEx(v20, (unsigned __int64)Flink, v21, (_QWORD *)PoolMm + 2);
           if ( !v6 )
           {
             goto LABEL_41;

@@ -25,8 +25,8 @@ char __fastcall SepQueueWorkItem(__int64 a1, __int64 a2, _BYTE *a3)
   _ERESOURCE *v11; // r15
   __int64 v12; // rax
   __int64 (__fastcall *v13)(__int64); // rax
-  _QWORD *v14; // rax
-  _QWORD *v16; // rcx
+  __int64 *v14; // rax
+  __int64 *v16; // rcx
   unsigned __int64 OldIrql; // rdi
   unsigned __int8 v18; // al
   struct _KPRCB *CurrentPrcb; // r9
@@ -38,7 +38,7 @@ char __fastcall SepQueueWorkItem(__int64 a1, __int64 a2, _BYTE *a3)
   memset(&LockHandle, 0, sizeof(LockHandle));
   v6 = 0;
   v7 = 0;
-  if ( (unsigned int)PsGetServerSiloState(*(_QWORD *)(a2 + 56)) == 1 )
+  if ( (unsigned int)PsGetServerSiloState(*(_EJOB **)(a2 + 56)) == 1 )
   {
     if ( v8 )
     {
@@ -76,7 +76,7 @@ char __fastcall SepQueueWorkItem(__int64 a1, __int64 a2, _BYTE *a3)
 LABEL_15:
         if ( CurrentIrql == 2 )
         {
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           OldIrql = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -90,7 +90,7 @@ LABEL_15:
               SchedulerAssist[5] &= v21;
               if ( v22 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }
@@ -118,7 +118,7 @@ LABEL_15:
     *(_DWORD *)(a2 + 52) = _InterlockedIncrement((volatile signed __int32 *)(a1 + 180));
     if ( CurrentIrql == 2 )
     {
-      v16 = *(_QWORD **)(a1 + 24);
+      v16 = *(__int64 **)(a1 + 24);
       if ( *v16 == a1 + 16 )
       {
         *(_QWORD *)a2 = a1 + 16;
@@ -135,7 +135,7 @@ LABEL_13:
     }
     else
     {
-      v14 = *(_QWORD **)(a1 + 8);
+      v14 = *(__int64 **)(a1 + 8);
       if ( *v14 == a1 )
       {
         *(_QWORD *)a2 = a1;

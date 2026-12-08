@@ -6,33 +6,33 @@
  *     LdrControlFlowGuardEnforcedWithExportSuppression
  */
 
-__int64 LdrpCfgDispatchRoutineCallback()
+ULONG64 LdrpCfgDispatchRoutineCallback()
 {
   __int16 v0; // dx
   __int64 (__fastcall **v1)(); // r8
-  __int64 result; // rax
-  __int64 (__fastcall *v3)(); // rcx
-  __int64 (__fastcall *v4)(); // rdx
+  ULONG64 result; // rax
+  __int64 (__fastcall *ScpCfgDispatchFunction)(); // rcx
+  __int64 (__fastcall *ScpCfgDispatchESFunction)(); // rdx
 
   if ( LdrControlFlowGuardEnforcedWithExportSuppression() && (v0 & 0x4000) != 0 )
   {
-    result = qword_1801F0558;
-    v4 = LdrpDispatchUserCallTargetES;
-    if ( qword_1801F0558 )
+    result = LdrSystemDllInitBlock.ScpCfgDispatchESFunction;
+    ScpCfgDispatchESFunction = LdrpDispatchUserCallTargetES;
+    if ( LdrSystemDllInitBlock.ScpCfgDispatchESFunction )
     {
-      v4 = (__int64 (__fastcall *)())qword_1801F0558;
+      ScpCfgDispatchESFunction = (__int64 (__fastcall *)())LdrSystemDllInitBlock.ScpCfgDispatchESFunction;
     }
-    *v1 = v4;
+    *v1 = ScpCfgDispatchESFunction;
   }
   else
   {
-    result = qword_1801F0550;
-    v3 = LdrpDispatchUserCallTarget;
-    if ( qword_1801F0550 )
+    result = LdrSystemDllInitBlock.ScpCfgDispatchFunction;
+    ScpCfgDispatchFunction = LdrpDispatchUserCallTarget;
+    if ( LdrSystemDllInitBlock.ScpCfgDispatchFunction )
     {
-      v3 = (__int64 (__fastcall *)())qword_1801F0550;
+      ScpCfgDispatchFunction = (__int64 (__fastcall *)())LdrSystemDllInitBlock.ScpCfgDispatchFunction;
     }
-    *v1 = v3;
+    *v1 = ScpCfgDispatchFunction;
   }
   return result;
 }

@@ -51,7 +51,7 @@ __int64 __fastcall FindNextIndexEntry2(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
   __int64 v11; // r9
   __int64 v12; // rdx
   bool v14; // si
-  __int64 *v15; // rax
+  _BYTE *v15; // rax
   PVOID *v16; // rdi
   WCHAR *v17; // rbx
   __int64 v18; // rax
@@ -82,7 +82,7 @@ __int64 __fastcall FindNextIndexEntry2(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
   int v43; // [rsp+20h] [rbp-79h]
   int v44; // [rsp+50h] [rbp-49h]
   WCHAR *UpcaseTable; // [rsp+58h] [rbp-41h]
-  __int64 *v46; // [rsp+60h] [rbp-39h]
+  _BYTE *v46; // [rsp+60h] [rbp-39h]
   UNICODE_STRING Name; // [rsp+68h] [rbp-31h] BYREF
   UNICODE_STRING Expression; // [rsp+78h] [rbp-21h] BYREF
   __int64 v49; // [rsp+88h] [rbp-11h]
@@ -90,7 +90,7 @@ __int64 __fastcall FindNextIndexEntry2(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
   int v51; // [rsp+F0h] [rbp+57h]
   unsigned int Blink_high; // [rsp+F8h] [rbp+5Fh]
   char v54; // [rsp+108h] [rbp+6Fh]
-  BOOLEAN v55[8]; // [rsp+110h] [rbp+77h]
+  BOOLEAN v55; // [rsp+110h] [rbp+77h]
 
   Blink = 0LL;
   v51 = 0;
@@ -102,19 +102,19 @@ __int64 __fastcall FindNextIndexEntry2(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
   UpcaseTable = (WCHAR *)v11;
   v54 = a5 & 1;
   v44 = a5 & 2;
-  v55[0] = v44 != 0;
+  v55 = v44 != 0;
   v14 = (a5 & 4) != 0;
   if ( ((unsigned __int8)Flink & 8) != 0 && a1[8].Blink == a1 && a1[6].Blink )
   {
     Blink = a1[6].Blink;
   }
-  v15 = (__int64 *)&a6;
+  v15 = &a6;
   if ( a6 )
   {
     v15 = a6;
   }
   v46 = v15;
-  *(_BYTE *)v15 = 0;
+  *v15 = 0;
   if ( *(_DWORD *)(a4 + 312) == *(_DWORD *)(a2 + 676) )
   {
     v16 = *(PVOID **)(a4 + 304);
@@ -127,7 +127,7 @@ __int64 __fastcall FindNextIndexEntry2(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
       FindMoveableIndexRoot((int)a1, a2, (_QWORD *)a4);
       if ( v16[5] != *(PVOID *)(*(_QWORD *)(a4 + 8) + 8LL) )
       {
-        *(_BYTE *)v46 = 1;
+        *v46 = 1;
         return 3221226021LL;
       }
       goto LABEL_6;
@@ -163,12 +163,11 @@ LABEL_6:
               NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141735u);
             }
             NtfsRaiseStatusInternal(
-              (_DWORD)a1,
-              -1073741566,
-              *(_QWORD *)(a2 + 184) + 8,
-              *(_QWORD *)(a2 + 184),
+              a1,
+              0xC0000102,
+              (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+              *(_LIST_ENTRY **)(a2 + 184),
               1316661LL);
-            __debugbreak();
           }
           v17 = (WCHAR *)((char *)v17 + v18);
           v19 = (unsigned __int64)v16[2];
@@ -191,12 +190,11 @@ LABEL_6:
               NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141740u);
             }
             NtfsRaiseStatusInternal(
-              (_DWORD)a1,
-              -1073741566,
-              *(_QWORD *)(a2 + 184) + 8,
-              *(_QWORD *)(a2 + 184),
+              a1,
+              0xC0000102,
+              (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+              *(_LIST_ENTRY **)(a2 + 184),
               1316672LL);
-            __debugbreak();
           }
           while ( 1 )
           {
@@ -216,12 +214,11 @@ LABEL_6:
                 NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141753u);
               }
               NtfsRaiseStatusInternal(
-                (_DWORD)a1,
-                -1073741566,
-                *(_QWORD *)(a2 + 184) + 8,
-                *(_QWORD *)(a2 + 184),
+                a1,
+                0xC0000102,
+                (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+                *(_LIST_ENTRY **)(a2 + 184),
                 1316691LL);
-              __debugbreak();
             }
             if ( *v16 )
             {
@@ -254,12 +251,11 @@ LABEL_6:
               NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141765u);
             }
             NtfsRaiseStatusInternal(
-              (_DWORD)a1,
-              -1073741566,
-              *(_QWORD *)(a2 + 184) + 8,
-              *(_QWORD *)(a2 + 184),
+              a1,
+              0xC0000102,
+              (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+              *(_LIST_ENTRY **)(a2 + 184),
               1316709LL);
-            __debugbreak();
           }
           if ( v16 != *(PVOID **)(a4 + 96) && (*((_BYTE *)v16[2] + *(unsigned int *)v16[2] + 12) & 2) != 0 )
           {
@@ -279,12 +275,11 @@ LABEL_6:
               NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141777u);
             }
             NtfsRaiseStatusInternal(
-              (_DWORD)a1,
-              -1073741566,
-              *(_QWORD *)(a2 + 184) + 8,
-              *(_QWORD *)(a2 + 184),
+              a1,
+              0xC0000102,
+              (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+              *(_LIST_ENTRY **)(a2 + 184),
               1316727LL);
-            __debugbreak();
           }
         }
         while ( (v17[6] & 2) != 0 )
@@ -302,7 +297,7 @@ LABEL_6:
               FindMoveableIndexRoot((int)a1, a2, (_QWORD *)a4);
               if ( v16[5] != *(PVOID *)(*(_QWORD *)(a4 + 8) + 8LL) )
               {
-                *(_BYTE *)v46 = 1;
+                *v46 = 1;
                 return 3221226021LL;
               }
             }
@@ -331,12 +326,11 @@ LABEL_6:
               NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x1417C8u);
             }
             NtfsRaiseStatusInternal(
-              (_DWORD)a1,
-              -1073741566,
-              *(_QWORD *)(a2 + 184) + 8,
-              *(_QWORD *)(a2 + 184),
+              a1,
+              0xC0000102,
+              (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+              *(_LIST_ENTRY **)(a2 + 184),
               1316808LL);
-            JUMPOUT(0x1402D5B44LL);
           }
         }
         if ( (*(_DWORD *)(a2 + 512) & 4) != 0 )
@@ -416,7 +410,7 @@ LABEL_6:
         Expression.Buffer = v17 + 41;
         if ( v44 )
         {
-          IsNameInUnUpcasedExpression = FsRtlAreNamesEqual(&Name, &Expression, v55[0], UpcaseTable);
+          IsNameInUnUpcasedExpression = FsRtlAreNamesEqual(&Name, &Expression, v55, UpcaseTable);
           goto LABEL_21;
         }
         if ( v35 != v34 )
@@ -505,12 +499,12 @@ LABEL_25:
         Name.MaximumLength = 2 * *((unsigned __int8 *)v17 + 80);
         Name.Length = Name.MaximumLength;
         Name.Buffer = v17 + 41;
-        IsNameInUnUpcasedExpression = FsRtlIsNameInUnUpcasedExpression(&Expression, &Name, v55[0], UpcaseTable);
+        IsNameInUnUpcasedExpression = FsRtlIsNameInUnUpcasedExpression(&Expression, &Name, v55, UpcaseTable);
       }
       else
       {
 LABEL_81:
-        IsNameInUnUpcasedExpression = v22(UpcaseTable, a3, (__int64)v17, v55[0]);
+        IsNameInUnUpcasedExpression = v22(UpcaseTable, a3, (__int64)v17, v55);
       }
 LABEL_21:
       if ( IsNameInUnUpcasedExpression )
@@ -521,6 +515,6 @@ LABEL_21:
     }
   }
 LABEL_73:
-  *(_BYTE *)v46 = 1;
+  *v46 = 1;
   return 3221226021LL;
 }

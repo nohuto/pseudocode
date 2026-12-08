@@ -31,7 +31,7 @@ __int64 __fastcall CPreviewThumbnailDevirtualizeSelectionWorkItem::_Initialize(
   v7 = 1;
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 9);
   return Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-           (__int64 *)this + 9,
+           (struct IUnknown *)this + 9,
            &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
            &v6,
            &v7);

@@ -13,59 +13,57 @@ __int64 __fastcall MiComparePteProtections(ULONG_PTR a1, unsigned __int64 a2, un
 {
   unsigned int v5; // ebx
   _KPROCESS *Process; // rsi
-  __int64 v11; // rdx
-  unsigned __int8 v12; // r15
-  int v13; // eax
-  int v14; // ecx
-  bool v15; // zf
-  int v17; // [rsp+50h] [rbp-10h] BYREF
-  unsigned __int64 v18; // [rsp+58h] [rbp-8h] BYREF
-  __int16 v19; // [rsp+A8h] [rbp+48h] BYREF
-  int v20; // [rsp+B0h] [rbp+50h] BYREF
+  unsigned __int8 v11; // r15
+  int v12; // eax
+  int v13; // ecx
+  bool v14; // zf
+  int v16; // [rsp+50h] [rbp-10h] BYREF
+  unsigned __int64 v17; // [rsp+58h] [rbp-8h] BYREF
+  __int16 v18; // [rsp+A8h] [rbp+48h] BYREF
+  int v19; // [rsp+B0h] [rbp+50h] BYREF
 
   v5 = 0;
-  v18 = 0LL;
-  v20 = 0;
-  v17 = 0;
+  v17 = 0LL;
   v19 = 0;
+  v16 = 0;
+  v18 = 0;
   Process = KeGetCurrentThread()->ApcState.Process;
-  v12 = MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+  v11 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
   while ( a2 <= a3 )
   {
-    v13 = MiQueryAddressState(a2, a3, v12, a1, 0LL, &v20, &v17, &v19, &v18);
-    v14 = v20;
-    if ( v13 == 0x2000 )
+    v12 = MiQueryAddressState(a2, a3, v11, a1, 0LL, &v19, &v16, &v18, &v17);
+    v13 = v19;
+    if ( v12 == 0x2000 )
     {
-      if ( v20 )
+      if ( v19 )
       {
         goto LABEL_5;
       }
-      v14 = (*(_DWORD *)(a1 + 48) >> 7) & 0x1F;
-      v20 = v14;
+      v13 = (*(_DWORD *)(a1 + 48) >> 7) & 0x1F;
+      v19 = v13;
     }
-    if ( !v14 )
+    if ( !v13 )
     {
       goto LABEL_12;
     }
 LABEL_5:
     if ( a5 )
     {
-      if ( v14 != a4 )
+      if ( v13 != a4 )
       {
         goto LABEL_12;
       }
     }
-    else if ( v14 == -1
-           || (v14 & 0xFFFFFFF8) == 0x10
-           || (a4 != 1 ? (v15 = (v14 & 4) == 0) : (v15 = (v14 & 7) == 0), v15) )
+    else if ( v13 == -1
+           || (v13 & 0xFFFFFFF8) == 0x10
+           || (a4 != 1 ? (v14 = (v13 & 4) == 0) : (v14 = (v13 & 7) == 0), v14) )
     {
 LABEL_12:
       v5 = -1073741755;
       break;
     }
-    a2 = v18;
+    a2 = v17;
   }
-  LOBYTE(v11) = v12;
-  MiUnlockWorkingSetShared(&Process[2].ReadyListHead.Blink, v11);
+  MiUnlockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink, v11);
   return v5;
 }

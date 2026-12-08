@@ -12,7 +12,7 @@
  *     RtlpQueryRegistryValues
  */
 
-__int64 __fastcall WmipGetGuidSecurityDescriptor(__int64 a1, PVOID *a2)
+__int64 __fastcall WmipGetGuidSecurityDescriptor(UNICODE_STRING *a1, PVOID *a2)
 {
   ULONG BufferLengthIn; // esi
   WCHAR *Pool2; // rdi
@@ -25,12 +25,12 @@ __int64 __fastcall WmipGetGuidSecurityDescriptor(__int64 a1, PVOID *a2)
   PVOID P; // [rsp+48h] [rbp-B8h] BYREF
   PSECURITY_DESCRIPTOR SecurityDescriptor[2]; // [rsp+50h] [rbp-B0h] BYREF
   int v15[2]; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v16; // [rsp+70h] [rbp-90h]
+  wchar_t *Buffer; // [rsp+70h] [rbp-90h]
   PSECURITY_DESCRIPTOR *v17; // [rsp+78h] [rbp-88h]
   int v18; // [rsp+80h] [rbp-80h]
   PSECURITY_DESCRIPTOR *v19; // [rsp+88h] [rbp-78h]
   ULONG v20; // [rsp+90h] [rbp-70h]
-  void *v21; // [rsp+98h] [rbp-68h]
+  __int64 (__fastcall *v21)(__int64, int, void *, ULONG, __int64, _QWORD *); // [rsp+98h] [rbp-68h]
   int v22; // [rsp+A0h] [rbp-60h]
   const wchar_t *v23; // [rsp+A8h] [rbp-58h]
   PVOID *p_P; // [rsp+B0h] [rbp-50h]
@@ -45,12 +45,12 @@ __int64 __fastcall WmipGetGuidSecurityDescriptor(__int64 a1, PVOID *a2)
   Pool2 = 0LL;
   memset_0(v15, 0, 0xA8uLL);
   v22 = 0;
-  *(_QWORD *)v15 = &WmipSDRegistryQueryRoutine;
+  *(_QWORD *)v15 = WmipSDRegistryQueryRoutine;
   v18 = 3;
   v17 = SecurityDescriptor;
-  v16 = *(_QWORD *)(a1 + 8);
+  Buffer = a1->Buffer;
   p_P = &P;
-  v21 = &WmipSDRegistryQueryRoutine;
+  v21 = WmipSDRegistryQueryRoutine;
   v25 = 3;
   v23 = L"00000000-0000-0000-0000-000000000000";
   RegistryValues = RtlpQueryRegistryValues(2, L"WMI\\Security", (__int64)v15, 0LL, TargetPath, 1);

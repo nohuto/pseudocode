@@ -11,18 +11,19 @@ __int64 __fastcall std::move_backward<std::move_iterator<PrimitiveUVDesc *>,stde
         __int64 a1,
         const void *a2,
         __int64 a3,
-        _QWORD *a4)
+        _QWORD *a4,
+        __int64 a5)
 {
-  size_t v5; // rbx
+  size_t v6; // rbx
   __int64 result; // rax
-  __int64 v9; // xmm1_8
+  __int64 v10; // xmm1_8
 
-  v5 = a3 - (_QWORD)a2;
+  v6 = a3 - (_QWORD)a2;
   stdext::checked_array_iterator<char *>::_Verify_offset((__int64)a4, 0x9249249249249249uLL * ((a3 - (__int64)a2) >> 3));
-  a4[2] = 0x6DB6DB6DB6DB6DB7LL * (((__int64)memmove_0((void *)(*a4 + 56LL * a4[2] - v5), a2, v5) - *a4) >> 3);
+  a4[2] = 0x6DB6DB6DB6DB6DB7LL * (((__int64)memmove_0((void *)(*a4 + 56LL * a4[2] - v6), a2, v6) - *a4) >> 3);
   result = a1;
-  v9 = a4[2];
+  v10 = a4[2];
   *(_OWORD *)a1 = *(_OWORD *)a4;
-  *(_QWORD *)(a1 + 16) = v9;
+  *(_QWORD *)(a1 + 16) = v10;
   return result;
 }

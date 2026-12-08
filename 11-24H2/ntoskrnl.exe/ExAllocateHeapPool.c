@@ -297,7 +297,7 @@ ULONG_PTR __fastcall ExAllocateHeapPool(
   __int16 v235; // r14
   ULONG_PTR v236; // rdx
   __int16 v237; // ax
-  int v238; // esi
+  unsigned int v238; // esi
   ULONG_PTR v239; // rbx
   __int64 v240; // rdi
   struct _KPROCESS *v241; // rdi
@@ -626,7 +626,7 @@ ULONG_PTR __fastcall ExAllocateHeapPool(
   __int128 v579; // [rsp+1E8h] [rbp+E8h]
   __int64 v580; // [rsp+200h] [rbp+100h]
   __int64 v581; // [rsp+210h] [rbp+110h]
-  _UNKNOWN *retaddr; // [rsp+268h] [rbp+168h]
+  __int64 retaddr; // [rsp+268h] [rbp+168h]
   unsigned int v583; // [rsp+270h] [rbp+170h]
   __int64 v584; // [rsp+270h] [rbp+170h]
   unsigned __int8 v585; // [rsp+270h] [rbp+170h]
@@ -2457,7 +2457,7 @@ LABEL_54:
     {
       v578 = 0LL;
       v579 = 0LL;
-      RtlpHpVaMgrCtxQuery((__int64)&unk_140E68758, v19, (__int64)&v578);
+      RtlpHpVaMgrCtxQuery((__int64)dword_140E68758, v19, (__int64)&v578);
       v581 = v579;
       v571 = DWORD2(v579);
       v59 = *(_QWORD *)v579;
@@ -2469,7 +2469,7 @@ LABEL_54:
     }
     if ( ExpSpecialAllocations )
     {
-      for ( k = &qword_140EEF040; (__int64)k < (__int64)qword_140EEF060; ++k )
+      for ( k = qword_140EEF040; (__int64)k < (__int64)qword_140EEF060; ++k )
       {
         if ( v59 == *k )
         {
@@ -2713,7 +2713,7 @@ LABEL_647:
           }
           if ( ObpTraceFlags )
           {
-            ObpPushStackInfo((_DWORD)v241 - 48);
+            ObpPushStackInfo((LIST_ENTRY *)&v241[-1].ExtendedFeatureDisableMask, 0, 1u, v238);
           }
           v255 = _InterlockedExchangeAdd64(
                    (volatile signed __int64 *)&v241[-1].ExtendedFeatureDisableMask,
@@ -2735,7 +2735,7 @@ LABEL_647:
             {
               KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)v241, 4uLL, v257);
             }
-            ObpDeferObjectDeletion((signed __int64)&v241[-1].ExtendedFeatureDisableMask);
+            ObpDeferObjectDeletion((LIST_ENTRY *)&v241[-1].ExtendedFeatureDisableMask);
             v159 = v19 - 16;
           }
           else
@@ -2976,7 +2976,7 @@ LABEL_260:
         }
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(v260 - 48);
+          ObpPushStackInfo((LIST_ENTRY *)(v260 - 48), 0, 1u, v162);
         }
         v308 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v260 - 48), 0xFFFFFFFFFFFFFFFFuLL);
         v256 = v308 <= 1;
@@ -2996,7 +2996,7 @@ LABEL_260:
           {
             KeBugCheckEx(0x18u, 0LL, v260, 4uLL, v309);
           }
-          ObpDeferObjectDeletion(v260 - 48);
+          ObpDeferObjectDeletion((LIST_ENTRY *)(v260 - 48));
         }
       }
       v169 = BugCheckParameter3;

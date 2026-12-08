@@ -50,7 +50,7 @@ __int64 __fastcall NtfsCommonSetSecurityInfo(__int64 a1, PIRP Irp)
   bool v30; // sf
   unsigned int v32; // r8d
   char v33; // [rsp+50h] [rbp-58h]
-  __int64 v34; // [rsp+C0h] [rbp+18h]
+  _FILE_OBJECT *v34; // [rsp+C0h] [rbp+18h]
   _IO_STACK_LOCATION *CurrentStackLocation; // [rsp+C8h] [rbp+20h]
 
   v33 = 0;
@@ -58,7 +58,7 @@ __int64 __fastcall NtfsCommonSetSecurityInfo(__int64 a1, PIRP Irp)
   v5 = 0LL;
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   FileObject = CurrentStackLocation->FileObject;
-  v34 = (__int64)FileObject;
+  v34 = FileObject;
   FsContext = (__int64)FileObject->FsContext;
   if ( !FsContext )
   {

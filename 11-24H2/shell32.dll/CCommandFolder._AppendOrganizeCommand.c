@@ -46,7 +46,7 @@ __int64 __fastcall CCommandFolder::_AppendOrganizeCommand(CCommandFolder *this, 
         CTSimpleArray<CCommandFolder::CExplorerCommandInfo,4294967294,CTPolicyCoTaskMem<CCommandFolder::CExplorerCommandInfo>,CSimpleArrayStandardCompareHelper<CCommandFolder::CExplorerCommandInfo>,CSimpleArrayStandardMergeHelper<CCommandFolder::CExplorerCommandInfo>>::_InternalSetAtIndex<CCommandFolder::CExplorerCommandInfo const &>(
           (_QWORD *)this + 9,
           v5,
-          (__int64 *)&v8);
+          &v8);
       }
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v8);
     }

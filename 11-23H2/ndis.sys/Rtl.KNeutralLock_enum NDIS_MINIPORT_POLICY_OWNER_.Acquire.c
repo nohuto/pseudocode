@@ -9,7 +9,9 @@
  *     ?Wait@?$KWaitEventBase@U?$integral_constant@W4_EVENT_TYPE@@$0A@@wistd@@@@QEAAXXZ
  */
 
-char __fastcall Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire(__int64 a1, int a2)
+char __fastcall Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire(
+        Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER> *a1,
+        int a2)
 {
   char result; // al
 
@@ -20,7 +22,7 @@ char __fastcall Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire(__in
     {
       break;
     }
-    KWaitEventBase<wistd::integral_constant<enum _EVENT_TYPE,0>>::Wait((void *)(a1 + 16));
+    KWaitEventBase<wistd::integral_constant<enum _EVENT_TYPE,0>>::Wait(&a1->m_isUnowned);
   }
   return result;
 }

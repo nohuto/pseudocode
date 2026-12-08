@@ -39,7 +39,7 @@ char __fastcall HUBDESC_InternalValidateEndpointDescriptor(
   int v22; // ecx
   __int64 v23; // rdx
   _QWORD *v24; // r15
-  _QWORD *v25; // r13
+  __int64 v25; // r13
   __int64 v26; // rcx
   void (__fastcall **v27)(_QWORD, __int64); // r13
   _QWORD *v28; // r15
@@ -59,7 +59,7 @@ char __fastcall HUBDESC_InternalValidateEndpointDescriptor(
   unsigned __int8 v43; // al
   unsigned __int8 v44; // al
   __int64 v45; // rdx
-  void (__fastcall **v46)(_QWORD, __int64); // r13
+  __int64 v46; // r13
   int v47; // ecx
   int v48; // ecx
   int v49; // ecx
@@ -73,10 +73,10 @@ char __fastcall HUBDESC_InternalValidateEndpointDescriptor(
   __int64 v57; // [rsp+40h] [rbp-58h]
   int v58; // [rsp+50h] [rbp-48h] BYREF
   unsigned __int8 v59; // [rsp+A0h] [rbp+8h]
-  _QWORD *v60; // [rsp+A8h] [rbp+10h]
-  void (__fastcall **v61)(_QWORD, __int64); // [rsp+A8h] [rbp+10h]
-  _QWORD *v62; // [rsp+A8h] [rbp+10h]
-  void (__fastcall **v63)(_QWORD, __int64); // [rsp+B0h] [rbp+18h]
+  __int64 v60; // [rsp+A8h] [rbp+10h]
+  __int64 v61; // [rsp+A8h] [rbp+10h]
+  __int64 v62; // [rsp+A8h] [rbp+10h]
+  __int64 v63; // [rsp+B0h] [rbp+18h]
 
   v5 = a4;
   v58 = 0;
@@ -258,11 +258,11 @@ LABEL_28:
                 v27 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
                 v28 = (_QWORD *)(a2 + 40);
               }
-              v60 = v28;
+              v60 = (__int64)v28;
               if ( *((_WORD *)a1 + 2) > 8u )
               {
                 *v5 = 2;
-                v60 = v28;
+                v60 = (__int64)v28;
                 if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
                 {
                   LODWORD(v55) = v9;
@@ -275,7 +275,7 @@ LABEL_28:
                     &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids,
                     v54,
                     v55);
-                  v60 = (_QWORD *)(a2 + 40);
+                  v60 = a2 + 40;
                 }
                 v27 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
                 (*(void (__fastcall **)(_QWORD, __int64, __int64, __int64))(a2 + 24))(*v28, 110LL, v11, v18);
@@ -283,12 +283,12 @@ LABEL_28:
               }
               if ( *((_WORD *)a1 + 2) )
               {
-                v28 = v60;
+                v28 = (_QWORD *)v60;
               }
               else
               {
                 *v5 = 2;
-                v63 = v27;
+                v63 = (__int64)v27;
                 if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
                 {
                   LODWORD(v55) = v9;
@@ -301,11 +301,11 @@ LABEL_28:
                     &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids,
                     v54,
                     v55);
-                  v28 = v60;
-                  v63 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
+                  v28 = (_QWORD *)v60;
+                  v63 = a2 + 24;
                 }
                 ((void (__fastcall *)(_QWORD, __int64, __int64, __int64))*v27)(*v28, 110LL, v11, v18);
-                v27 = v63;
+                v27 = (void (__fastcall **)(_QWORD, __int64))v63;
               }
               if ( !a1[6] )
               {
@@ -367,7 +367,7 @@ LABEL_28:
               if ( *((_WORD *)a1 + 2) > 0x40u )
               {
                 *v5 = 2;
-                v25 = v24;
+                v25 = (__int64)v24;
                 if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
                 {
                   LODWORD(v55) = v9;
@@ -380,10 +380,10 @@ LABEL_28:
                     &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids,
                     v54,
                     v55);
-                  v25 = (_QWORD *)(a2 + 40);
+                  v25 = a2 + 40;
                 }
                 (*(void (__fastcall **)(_QWORD, __int64, __int64, __int64))(a2 + 24))(*v24, 110LL, v11, v18);
-                v24 = v25;
+                v24 = (_QWORD *)v25;
               }
               if ( a1[6] )
               {
@@ -665,10 +665,10 @@ LABEL_160:
         WPP_RECORDER_SF_dD(AutoLogContext, 2u, 5u, v35, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids, v54, v55);
         goto LABEL_160;
       }
-      v61 = v15;
+      v61 = (__int64)v15;
       if ( !*(_BYTE *)(a2 + 81) )
       {
-        v61 = v15;
+        v61 = (__int64)v15;
         if ( v19 )
         {
           if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -687,7 +687,7 @@ LABEL_160:
           ((void (__fastcall *)(_QWORD, __int64, __int64, __int64))*v15)(*v16, 233LL, v11, v18);
           v15 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
           v18 = 0LL;
-          v61 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
+          v61 = a2 + 24;
           v16 = (_QWORD *)(a2 + 40);
         }
       }
@@ -859,7 +859,7 @@ LABEL_200:
           }
           v15 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
           v16 = (_QWORD *)(a2 + 40);
-          v61 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
+          v61 = a2 + 24;
           (*(void (__fastcall **)(_QWORD, __int64, __int64, __int64))(a2 + 24))(*(_QWORD *)(a2 + 40), 113LL, v11, v18);
         }
         v44 = a1[6];
@@ -869,7 +869,7 @@ LABEL_200:
           {
             goto LABEL_132;
           }
-          v15 = v61;
+          v15 = (void (__fastcall **)(_QWORD, __int64))v61;
         }
         if ( HUBDESC_ShouldEnforceWin8ValidationMutable(a2) )
         {
@@ -902,21 +902,21 @@ LABEL_268:
       if ( *(_BYTE *)(a2 + 15) )
       {
         *v5 = 2;
-        v62 = (_QWORD *)(a2 + 40);
-        v46 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
+        v62 = a2 + 40;
+        v46 = a2 + 24;
       }
       else
       {
-        v46 = v15;
-        v62 = v16;
+        v46 = (__int64)v15;
+        v62 = (__int64)v16;
       }
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         LODWORD(v55) = v9;
         LODWORD(v54) = a1[3];
         WPP_RECORDER_SF_dD(AutoLogContext, 2u, 5u, 0x28u, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids, v54, v55);
-        v16 = v62;
-        v15 = v46;
+        v16 = (_QWORD *)v62;
+        v15 = (void (__fastcall **)(_QWORD, __int64))v46;
       }
       ((void (__fastcall *)(_QWORD, __int64, __int64, __int64))*v15)(*v16, 67LL, v11, v18);
     }

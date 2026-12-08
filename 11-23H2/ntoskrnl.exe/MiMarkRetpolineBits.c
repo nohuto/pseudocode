@@ -33,11 +33,11 @@ __int64 __fastcall MiMarkRetpolineBits(__int64 a1)
     {
       return 3221225495LL;
     }
-    RtlSetBitsEx((__int64)&qword_140C65910, v2, v6);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)&qword_140C65910, v2, v6);
   }
   else
   {
-    RtlClearBitsEx((__int64)&qword_140C65910, v2, v6);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)&qword_140C65910, v2, v6);
   }
   return 0LL;
 }

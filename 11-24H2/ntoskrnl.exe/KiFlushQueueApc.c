@@ -19,19 +19,19 @@ _QWORD *__fastcall KiFlushQueueApc(__int64 a1, char a2)
   v8 = 0;
   if ( a2 == 1 )
   {
-    KiAcquireThreadLockRaiseToDpc(a1, &v8);
+    KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)a1, &v8);
     if ( (_QWORD *)*v3 != v3 )
     {
       goto LABEL_4;
     }
-    KiReleaseThreadLockLowerIrql(a1, v8);
+    KiReleaseThreadLockLowerIrql((struct _KTHREAD *)a1, v8);
     return 0LL;
   }
   if ( (_QWORD *)*v3 == v3 )
   {
     return 0LL;
   }
-  KiAcquireThreadLockRaiseToDpc(a1, &v8);
+  KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)a1, &v8);
 LABEL_4:
   v4 = (_QWORD *)*v3;
   if ( (_QWORD *)*v3 == v3 )
@@ -56,6 +56,6 @@ LABEL_4:
     v3[1] = v3;
     *v3 = v3;
   }
-  KiReleaseThreadLockLowerIrql(a1, v8);
+  KiReleaseThreadLockLowerIrql((struct _KTHREAD *)a1, v8);
   return v4;
 }

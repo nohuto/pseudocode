@@ -19,7 +19,7 @@ void __fastcall TppSetTimer(__int64 a1, _RTL_SRWLOCK *a2, __int64 *a3, int a4, i
   __int64 *v5; // rbx
   unsigned __int64 v6; // rbp
   char v8; // bp
-  __int64 v11; // rsi
+  char *v11; // rsi
   __int64 v12; // rax
   _BYTE *v13; // rcx
   __int64 v14; // rcx
@@ -30,7 +30,7 @@ void __fastcall TppSetTimer(__int64 a1, _RTL_SRWLOCK *a2, __int64 *a3, int a4, i
   *(_DWORD *)(a1 + 348) = a4;
   v8 = v6 ^ 1;
   *(_DWORD *)(a1 + 344) = a5;
-  v11 = (__int64)&a2[16] + (-(__int64)(v8 != 0) & 0xFFFFFFFFFFFFFF88uLL);
+  v11 = (char *)&a2[16] + (-(__int64)(v8 != 0) & 0xFFFFFFFFFFFFFF88uLL);
   if ( v8 )
   {
     *(_BYTE *)(a1 + 354) |= 2u;
@@ -69,10 +69,10 @@ void __fastcall TppSetTimer(__int64 a1, _RTL_SRWLOCK *a2, __int64 *a3, int a4, i
   }
   if ( *v13 )
   {
-    TppETWTimerSet(v11, a1);
+    TppETWTimerSet((__int64)v11, a1);
   }
   RtlAcquireSRWLockExclusive(a2);
-  TppEnqueueTimer(v11, a1);
-  TppUpdateSubQueueTimer(v11, v8);
+  TppEnqueueTimer((__int64)v11, a1);
+  TppUpdateSubQueueTimer((__int64)v11, v8);
   RtlReleaseSRWLockExclusive(a2);
 }

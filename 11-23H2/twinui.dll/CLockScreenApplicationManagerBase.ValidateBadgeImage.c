@@ -21,7 +21,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::ValidateBadgeImage(
   int Instance_0; // ebx
   CLockScreenApplicationManagerBase *v4; // rcx
   CLockScreenApplicationManagerBase *v5; // rcx
-  _QWORD *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   USHORT v7; // dx
   LPVOID *ppv; // [rsp+20h] [rbp-40h]
   LPVOID pv; // [rsp+40h] [rbp-20h] BYREF
@@ -47,10 +47,11 @@ __int64 __fastcall CLockScreenApplicationManagerBase::ValidateBadgeImage(
                    (LPVOID *)&v12);
     if ( Instance_0 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x23u,
           (__int64)&WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
           Instance_0);
@@ -60,11 +61,12 @@ __int64 __fastcall CLockScreenApplicationManagerBase::ValidateBadgeImage(
     Instance_0 = LoadImageWithWIC(v12, (__int64)pv, 0, &v11);
     if ( Instance_0 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         LODWORD(ppv) = Instance_0;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x22u,
           &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
           (const wchar_t *)pv,
@@ -76,7 +78,8 @@ __int64 __fastcall CLockScreenApplicationManagerBase::ValidateBadgeImage(
     if ( Instance_0 < 0 )
     {
       v6 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
       {
         goto LABEL_13;
       }
@@ -90,14 +93,15 @@ __int64 __fastcall CLockScreenApplicationManagerBase::ValidateBadgeImage(
         goto LABEL_13;
       }
       v6 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
       {
         goto LABEL_13;
       }
       v7 = 32;
     }
     LODWORD(ppv) = Instance_0;
-    WPP_SF_Sd(v6[2], v7, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, (const wchar_t *)pv, ppv);
+    WPP_SF_Sd(v6->Logger, v7, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, (const wchar_t *)pv, ppv);
 LABEL_13:
     ((void (__fastcall *)(struct IWICBitmapSource *))v11->lpVtbl->Release)(v11);
 LABEL_17:

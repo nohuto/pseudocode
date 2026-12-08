@@ -11,21 +11,21 @@
  *     memcmp_0
  */
 
-__int64 __fastcall GetPCSettingsCommandStringFromItem(__int64 a1, __int64 *a2, _QWORD *a3)
+__int64 __fastcall GetPCSettingsCommandStringFromItem(__int64 a1, struct IShellItem2 *a2, _QWORD *a3)
 {
-  __int64 v5; // rax
+  struct IShellItem2Vtbl *lpVtbl; // rax
   int v6; // ebx
-  __int64 v7; // rax
-  __int64 (__fastcall *v8)(__int64 *, __int128 *, void **); // rbx
+  struct IShellItem2Vtbl *v7; // rax
+  HRESULT (__stdcall *GetString)(IShellItem2 *, const PROPERTYKEY *const, LPWSTR *); // rbx
   char v9; // si
-  __int64 v10; // rax
-  __int64 (__fastcall *v11)(__int64 *, __int128 *, void **); // rbx
+  struct IShellItem2Vtbl *v10; // rax
+  HRESULT (__stdcall *v11)(IShellItem2 *, const PROPERTYKEY *const, LPWSTR *); // rbx
   int v12; // eax
   __int64 v13; // rcx
   wchar_t *PCSettingsFormatString; // rax
   int v15; // eax
-  __int64 v16; // rax
-  __int64 (__fastcall *v17)(__int64 *, const struct _tagpropertykey *, void **); // rbx
+  struct IShellItem2Vtbl *v16; // rax
+  HRESULT (__stdcall *v17)(IShellItem2 *, const PROPERTYKEY *const, LPWSTR *); // rbx
   int v18; // eax
   __int64 v19; // rcx
   wchar_t *v20; // rax
@@ -47,9 +47,12 @@ __int64 __fastcall GetPCSettingsCommandStringFromItem(__int64 a1, __int64 *a2, _
   GUID Buf1; // [rsp+80h] [rbp+7h] BYREF
 
   *a3 = 0LL;
-  v5 = *a2;
+  lpVtbl = a2->lpVtbl;
   Buf1 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(__int64 *, __int128 *, GUID *))(v5 + 112))(a2, &PKEY_Setting_HostID, &Buf1);
+  v6 = ((__int64 (__fastcall *)(struct IShellItem2 *, __int128 *, GUID *))lpVtbl->GetCLSID)(
+         a2,
+         &PKEY_Setting_HostID,
+         &Buf1);
   if ( v6 == -2147023728 )
   {
     v6 = 0;
@@ -57,15 +60,15 @@ __int64 __fastcall GetPCSettingsCommandStringFromItem(__int64 a1, __int64 *a2, _
   }
   if ( v6 >= 0 )
   {
-    v7 = *a2;
+    v7 = a2->lpVtbl;
     v28 = 0LL;
     v29 = 0LL;
     v30 = 0LL;
-    v8 = *(__int64 (__fastcall **)(__int64 *, __int128 *, void **))(v7 + 136);
+    GetString = v7->GetString;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&v28);
     v29 = -1LL;
     v30 = -1LL;
-    v6 = v8(a2, &PKEY_Setting_PageID, &v28);
+    v6 = ((__int64 (__fastcall *)(struct IShellItem2 *, __int128 *, void **))GetString)(a2, &PKEY_Setting_PageID, &v28);
     if ( v6 < 0 )
     {
 LABEL_24:
@@ -80,15 +83,15 @@ LABEL_24:
     {
       v9 = 1;
     }
-    v10 = *a2;
+    v10 = a2->lpVtbl;
     v31 = 0LL;
     v32 = 0LL;
     v33 = 0LL;
-    v11 = *(__int64 (__fastcall **)(__int64 *, __int128 *, void **))(v10 + 136);
+    v11 = v10->GetString;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&v31);
     v32 = -1LL;
     v33 = -1LL;
-    v12 = v11(a2, &PKEY_Setting_SettingID, &v31);
+    v12 = ((__int64 (__fastcall *)(struct IShellItem2 *, __int128 *, void **))v11)(a2, &PKEY_Setting_SettingID, &v31);
     v6 = v12;
     if ( v9 )
     {
@@ -131,15 +134,18 @@ LABEL_23:
     {
       goto LABEL_18;
     }
-    v16 = *a2;
+    v16 = a2->lpVtbl;
     v34 = 0LL;
     v35 = 0LL;
     v36 = 0LL;
-    v17 = *(__int64 (__fastcall **)(__int64 *, const struct _tagpropertykey *, void **))(v16 + 136);
+    v17 = v16->GetString;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&v34);
     v35 = -1LL;
     v36 = -1LL;
-    v18 = v17(a2, &PKEY_Setting_GroupID, &v34);
+    v18 = ((__int64 (__fastcall *)(struct IShellItem2 *, const struct _tagpropertykey *, void **))v17)(
+            a2,
+            &PKEY_Setting_GroupID,
+            &v34);
     v6 = v18;
     if ( v18 == -2147023728 )
     {

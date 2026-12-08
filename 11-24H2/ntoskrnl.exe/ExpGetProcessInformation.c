@@ -101,7 +101,7 @@ NTSTATUS __fastcall ExpGetProcessInformation(__int64 a1, unsigned int a2, unsign
   NTSTATUS result; // eax
   int v73; // eax
   signed __int32 v74[8]; // [rsp+0h] [rbp-638h] BYREF
-  int v75; // [rsp+30h] [rbp-608h]
+  NTSTATUS v75; // [rsp+30h] [rbp-608h]
   unsigned int v76; // [rsp+34h] [rbp-604h]
   NTSTATUS v77; // [rsp+38h] [rbp-600h]
   char v78; // [rsp+3Ch] [rbp-5FCh]
@@ -320,7 +320,7 @@ LABEL_102:
       }
       if ( v12 > a2 )
       {
-        v75 = -1073741820;
+        v75 = STATUS_INFO_LENGTH_MISMATCH;
         if ( !v80 )
         {
           goto LABEL_204;
@@ -393,7 +393,7 @@ LABEL_102:
     }
     else
     {
-      v75 = -1073741820;
+      v75 = STATUS_INFO_LENGTH_MISMATCH;
       v15 = v80;
       if ( !v80 )
       {
@@ -433,7 +433,7 @@ LABEL_102:
         v79 += v87;
         if ( v12 > a2 )
         {
-          v75 = -1073741820;
+          v75 = STATUS_INFO_LENGTH_MISMATCH;
           if ( !v15 )
           {
             goto LABEL_204;
@@ -441,7 +441,7 @@ LABEL_102:
         }
         else
         {
-          KeQueryValuesThread((__int64)Object, (__int64)v106);
+          KeQueryValuesThread((PETHREAD)Object, (__int64)v106);
           if ( BYTE8(v106[0]) == 4 )
           {
             v79 -= v87;
@@ -605,7 +605,7 @@ LABEL_87:
         }
         else
         {
-          v75 = -1073741820;
+          v75 = STATUS_INFO_LENGTH_MISMATCH;
           v66 = v80;
           if ( !v80 )
           {
@@ -645,7 +645,7 @@ LABEL_87:
           }
           else
           {
-            v75 = -1073741820;
+            v75 = STATUS_INFO_LENGTH_MISMATCH;
             if ( !v66 )
             {
               goto LABEL_204;
@@ -676,7 +676,7 @@ LABEL_87:
           v79 += Size;
           if ( v12 > a2 )
           {
-            v75 = -1073741820;
+            v75 = STATUS_INFO_LENGTH_MISMATCH;
             v41 = v80;
             if ( !v80 )
             {
@@ -777,7 +777,7 @@ LABEL_122:
               }
               else
               {
-                v75 = -1073741820;
+                v75 = STATUS_INFO_LENGTH_MISMATCH;
                 if ( !v41 )
                 {
                   goto LABEL_204;

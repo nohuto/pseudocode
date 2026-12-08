@@ -11,10 +11,10 @@
 void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager::LaunchSnappedWindowsInternalAsync_::_34_::_parameters_::__parameters_(
         __int64 a1)
 {
-  __int64 *v2; // rcx
+  RTL_SRWLOCK *v2; // rcx
 
-  v2 = (__int64 *)(a1 + 24);
-  if ( *v2 )
+  v2 = (RTL_SRWLOCK *)(a1 + 24);
+  if ( v2->Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v2);
   }

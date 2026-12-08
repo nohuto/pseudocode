@@ -56,10 +56,10 @@ __int64 __fastcall SnapFlyoutHost::StartXamlExplorerHostThread(__int64 a1, __int
   v10 = 0;
   v11 = 0LL;
   v7 = SHCreateThreadWithHandle(
-         lambda_bfb9c683e4ebe68c910af62690c76974_::_lambda_invoker_cdecl_,
+         (LPTHREAD_START_ROUTINE)lambda_bfb9c683e4ebe68c910af62690c76974_::_lambda_invoker_cdecl_,
          pData,
          0xC000u,
-         lambda_0c8890f986995415a854c044c041a5fc_::_lambda_invoker_cdecl_,
+         (LPTHREAD_START_ROUTINE)lambda_0c8890f986995415a854c044c041a5fc_::_lambda_invoker_cdecl_,
          &pHandle);
   try
   {
@@ -75,7 +75,7 @@ __int64 __fastcall SnapFlyoutHost::StartXamlExplorerHostThread(__int64 a1, __int
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x253,
-      (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapflyouthost.cpp",
+      (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapflyouthost.cpp",
       v8);
     *((_DWORD *)v13 + 42) = 0;
     *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::operator->(
@@ -83,7 +83,7 @@ __int64 __fastcall SnapFlyoutHost::StartXamlExplorerHostThread(__int64 a1, __int
                   (__int64 *)&v13)
              + 278) = 1;
     tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(&v13);
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)v14);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)v14);
     v3 = v14;
   }
   return wil::com_ptr_t<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>,wil::err_returncode_policy>(v3);

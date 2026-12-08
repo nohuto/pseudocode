@@ -18,21 +18,21 @@
 
 __int64 __fastcall MmEnforceWorkingSetLimit(_KPROCESS *a1, char a2)
 {
-  __int64 v2; // rbp
+  _MMSUPPORT_FULL *v2; // rbp
   char v3; // si
   int v4; // r14d
   char v5; // di
   LONG *SharedVm; // rbx
   KIRQL v7; // al
   unsigned __int8 v8; // r15
-  int v9; // ecx
-  BOOL v10; // edx
+  _MMSUPPORT_FLAGS Flags; // ecx
+  _BOOL8 v10; // rdx
   unsigned int v11; // ebx
-  __int16 v13; // [rsp+20h] [rbp-88h]
+  unsigned __int16 u1; // [rsp+20h] [rbp-88h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+28h] [rbp-80h] BYREF
   _OWORD v15[3]; // [rsp+40h] [rbp-68h] BYREF
 
-  v2 = (__int64)&a1[1].ActiveProcessors.StaticBitmap[26];
+  v2 = (_MMSUPPORT_FULL *)&a1[1].ActiveProcessors.StaticBitmap[26];
   v3 = 0;
   *(_QWORD *)&LockHandle.OldIrql = 0LL;
   v4 = 0;
@@ -63,29 +63,29 @@ __int64 __fastcall MmEnforceWorkingSetLimit(_KPROCESS *a1, char a2)
   SharedVm[1] = 0;
   v8 = v7;
   KeAcquireInStackQueuedSpinLockAtDpcLevel(&qword_140C69880, &LockHandle);
-  v9 = *(_DWORD *)(v2 + 184);
-  v13 = v9;
+  Flags = v2->Instance.Flags;
+  u1 = Flags.u1;
   if ( (v5 & 8) != 0 )
   {
-    LOBYTE(v9) = v9 & 0x7F;
-    LOBYTE(v13) = v9;
+    *(_BYTE *)&Flags.0 &= ~0x80u;
+    LOBYTE(u1) = Flags.0;
   }
   v10 = (v5 & 8) != 0;
   if ( (v5 & 2) != 0 )
   {
-    LOBYTE(v9) = v9 & 0xBF;
-    v10 = 1;
-    LOBYTE(v13) = v9;
+    *(_BYTE *)&Flags.0 &= ~0x40u;
+    LODWORD(v10) = 1;
+    LOBYTE(u1) = Flags.0;
   }
-  if ( (v9 & 0x80) != 0 )
+  if ( (*(_BYTE *)&Flags.0 & 0x80) != 0 )
   {
     v3 |= 0x80u;
   }
-  if ( (v9 & 0x40) != 0 )
+  if ( (*(_BYTE *)&Flags.0 & 0x40) != 0 )
   {
     v3 |= 0x40u;
   }
-  if ( v3 < 0 && (v3 & 0x40) != 0 && (unsigned __int64)(*(_QWORD *)(v2 + 112) + 6LL) >= *(_QWORD *)(v2 + 120) )
+  if ( v3 < 0 && (v3 & 0x40) != 0 && v2->Instance.MinimumWorkingSetSize + 6 >= v2->Instance.MaximumWorkingSetSize )
   {
     v11 = -1073741748;
     goto LABEL_21;
@@ -93,9 +93,9 @@ __int64 __fastcall MmEnforceWorkingSetLimit(_KPROCESS *a1, char a2)
   v11 = 0;
   if ( (v5 & 4) != 0 )
   {
-    LOBYTE(v9) = v9 | 0x80;
-    v10 = 1;
-    LOBYTE(v13) = v9;
+    *(_BYTE *)&Flags.0 |= 0x80u;
+    LODWORD(v10) = 1;
+    LOBYTE(u1) = Flags.0;
   }
   if ( (v5 & 1) == 0 )
   {
@@ -106,11 +106,11 @@ LABEL_21:
     }
     goto LABEL_22;
   }
-  LOBYTE(v13) = v9 | 0x40;
+  LOBYTE(u1) = *(_BYTE *)&Flags.0 | 0x40;
 LABEL_22:
-  *(_WORD *)(v2 + 184) = v13;
+  v2->Instance.Flags.u1 = u1;
 LABEL_23:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   MiUnlockWorkingSetExclusive(v2, v8);
   if ( v4 )
   {

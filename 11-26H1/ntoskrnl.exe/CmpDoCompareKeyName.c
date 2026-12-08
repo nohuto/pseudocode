@@ -27,7 +27,7 @@ __int64 __fastcall CmpDoCompareKeyName(ULONG_PTR a1, unsigned __int16 *a2, __int
   WCHAR v16; // bx
   unsigned int v17; // ecx
   int v18; // eax
-  __int128 v19; // [rsp+30h] [rbp-38h] BYREF
+  UNICODE_STRING v19; // [rsp+30h] [rbp-38h] BYREF
   unsigned int v20; // [rsp+70h] [rbp+8h] BYREF
   int v21; // [rsp+74h] [rbp+Ch]
 
@@ -104,12 +104,12 @@ __int64 __fastcall CmpDoCompareKeyName(ULONG_PTR a1, unsigned __int16 *a2, __int
   else
   {
     v17 = *(unsigned __int16 *)(CellPaged + 72);
-    LOWORD(v19) = v17;
-    WORD1(v19) = v17;
-    *((_QWORD *)&v19 + 1) = CellPaged + 76;
+    v19.Length = v17;
+    v19.MaximumLength = v17;
+    v19.Buffer = (wchar_t *)(CellPaged + 76);
     if ( a3 )
     {
-      v13 = -(int)CmpCompareCompressedName((__int64)&v19, *(unsigned __int8 **)(a3 + 8), *(_WORD *)a3, 0);
+      v13 = -(int)CmpCompareCompressedName(&v19, *(unsigned __int8 **)(a3 + 8), *(_WORD *)a3, 0);
       goto LABEL_9;
     }
     v18 = RtlCompareUnicodeStrings(

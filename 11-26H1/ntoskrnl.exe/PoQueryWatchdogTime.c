@@ -18,7 +18,7 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   BOOLEAN v3; // r14
   _QWORD *DeviceNode; // rsi
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v7; // rdx
+  struct _KLOCK_ENTRY *v7; // rdx
   __int64 v8; // rdx
   __int64 v9; // rdx
   __int64 v11; // rdi
@@ -54,7 +54,7 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v7 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&PopIrpLock, (__int64)&LockHandle);
+    v7 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&PopIrpLock, (__int64)&LockHandle);
     if ( v7 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v7);

@@ -108,7 +108,7 @@ LABEL_26:
   {
     *((_DWORD *)v37 + 24) = 1048577;
     v6 = (unsigned int *)v37;
-    WowTrapFrame = PspGetContextThreadInternal((__int64)KeGetCurrentThread(), (__int64)v37 + 48, 0, 1, 1);
+    WowTrapFrame = PspGetContextThreadInternal(KeGetCurrentThread(), (__int64)v37 + 48, 0, 1, 1);
     if ( WowTrapFrame < 0 )
     {
       goto LABEL_9;
@@ -181,7 +181,7 @@ LABEL_17:
     --CurrentThread->SpecialApcDisable;
     *((_DWORD *)v37 + 24) = 1048577;
     v6 = (unsigned int *)v37;
-    ContextThreadInternal = PspGetContextThreadInternal((__int64)KeGetCurrentThread(), (__int64)v37 + 48, 0, 1, 1);
+    ContextThreadInternal = PspGetContextThreadInternal(KeGetCurrentThread(), (__int64)v37 + 48, 0, 1, 1);
     if ( ContextThreadInternal >= 0 )
     {
       *((PVOID *)v6 + 37) = P_8[1];

@@ -15,8 +15,8 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IApplicationView,wil::err_excepti
         __int64 *a2,
         __int64 *a3)
 {
-  __int64 v5; // r14
-  __int64 v6; // rax
+  signed __int64 v5; // r14
+  signed __int64 v6; // rax
   unsigned __int64 v7; // rbx
   unsigned __int64 v8; // r15
   unsigned __int64 v9; // rcx

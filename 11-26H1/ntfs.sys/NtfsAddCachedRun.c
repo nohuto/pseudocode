@@ -22,7 +22,7 @@ char __fastcall NtfsAddCachedRun(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   __int64 v10; // rcx
   _QWORD *v11; // r15
   __int64 v12; // rax
-  _QWORD *v13; // rcx
+  __int64 v13; // rcx
   _QWORD *v14; // rsi
   bool v15; // r13
   _QWORD *v16; // rbx
@@ -32,7 +32,7 @@ char __fastcall NtfsAddCachedRun(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   __int64 v20; // rdx
   __int64 v21; // rcx
   __int64 v22; // r9
-  _QWORD *v23; // r10
+  __int64 v23; // r10
   char v24; // r8
   _QWORD *v25; // rax
   __int64 v26; // r15
@@ -44,7 +44,7 @@ char __fastcall NtfsAddCachedRun(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   _QWORD *v32; // rcx
   __int64 v33; // rcx
   __int64 v34; // rbp
-  _QWORD *v36; // r15
+  __int64 v36; // r15
   _QWORD *v37; // rbx
   __int64 v38; // rax
   _QWORD *v39; // r13
@@ -94,7 +94,7 @@ char __fastcall NtfsAddCachedRun(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
         if ( v11 != (_QWORD *)(a2 + 512) )
         {
           v12 = a4 + a3 - 1;
-          v13 = (_QWORD *)(a2 + 512);
+          v13 = a2 + 512;
           v49 = v12;
           do
           {
@@ -165,18 +165,18 @@ LABEL_50:
                 v18 = v49;
                 v15 = 0;
               }
-              v13 = (_QWORD *)(a2 + 512);
+              v13 = a2 + 512;
             }
             v11 = (_QWORD *)*v11;
           }
-          while ( v11 != v13 );
+          while ( v11 != (_QWORD *)v13 );
         }
       }
     }
   }
   else if ( a4 )
   {
-    v36 = (_QWORD *)(a2 + 512);
+    v36 = a2 + 512;
     v37 = *(_QWORD **)(a2 + 512);
     if ( v37 != (_QWORD *)(a2 + 512) )
     {
@@ -251,11 +251,11 @@ LABEL_73:
         }
         v37 = (_QWORD *)*v37;
       }
-      while ( v37 != v36 );
+      while ( v37 != (_QWORD *)v36 );
     }
   }
 LABEL_30:
-  v23 = (_QWORD *)(a2 + 512);
+  v23 = a2 + 512;
   v24 = 0;
   v25 = *(_QWORD **)(a2 + 512);
   if ( v25 != (_QWORD *)(a2 + 512) )
@@ -317,7 +317,7 @@ LABEL_33:
       }
       v25 = (_QWORD *)*v25;
     }
-    while ( v25 != v23 );
+    while ( v25 != (_QWORD *)v23 );
   }
   return v24;
 }

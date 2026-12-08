@@ -16,7 +16,7 @@ __int64 __fastcall MiAllocateAweInfo(__int64 a1, int a2, char a3, KPROCESSOR_MOD
 {
   char v7; // bp
   int AweInfoBitMap; // edi
-  __int64 Pool; // rax
+  _QWORD *Pool; // rax
   __int64 v11; // rbx
   int v12; // eax
 
@@ -26,34 +26,34 @@ __int64 __fastcall MiAllocateAweInfo(__int64 a1, int a2, char a3, KPROCESSOR_MOD
   {
     return (unsigned int)-1073741585;
   }
-  Pool = MiAllocatePool(0x48uLL, 0x80uLL);
-  v11 = Pool;
+  Pool = MiAllocatePool(0x48uLL, 0x80uLL, 2000776525);
+  v11 = (__int64)Pool;
   if ( !Pool )
   {
     return (unsigned int)-1073741670;
   }
   if ( (a3 & 2) != 0 )
   {
-    *(_QWORD *)(Pool + 16) = 512LL;
+    Pool[2] = 512LL;
   }
   else if ( (a3 & 4) != 0 )
   {
-    *(_QWORD *)(Pool + 16) = 0x40000LL;
+    Pool[2] = 0x40000LL;
   }
   else
   {
-    *(_QWORD *)(Pool + 16) = (a3 & 1) != 0 ? 16LL : 1LL;
+    Pool[2] = (a3 & 1) != 0 ? 16LL : 1LL;
   }
   if ( (a3 & 0x40) != 0 )
   {
-    *(_DWORD *)(Pool + 8) |= 8u;
+    *((_DWORD *)Pool + 2) |= 8u;
   }
-  *(_QWORD *)Pool = 399680LL;
+  *Pool = 399680LL;
   if ( (v7 & 1) != 0 )
   {
-    *(_DWORD *)(Pool + 8) |= 1u;
+    *((_DWORD *)Pool + 2) |= 1u;
   }
-  v12 = *(_DWORD *)(Pool + 8);
+  v12 = *((_DWORD *)Pool + 2);
   if ( (v12 & 8) == 0 )
   {
     *(_DWORD *)(v11 + 8) = v12 | 0x10;
@@ -69,7 +69,7 @@ __int64 __fastcall MiAllocateAweInfo(__int64 a1, int a2, char a3, KPROCESSOR_MOD
   *(_QWORD *)(v11 + 40) = a1;
   if ( (a3 & 8) != 0 )
   {
-    if ( (*(_DWORD *)(MiGetAweInfoPartition(v11) + 4) & 0x20) == 0 )
+    if ( (*(_DWORD *)(MiGetAweInfoPartition((_KPROCESS *)v11) + 4) & 0x20) == 0 )
     {
       AweInfoBitMap = -1073741637;
 LABEL_22:

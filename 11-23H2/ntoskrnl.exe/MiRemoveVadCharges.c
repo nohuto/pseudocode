@@ -63,7 +63,7 @@ void __fastcall MiRemoveVadCharges(__int64 a1, ULONG_PTR a2)
     {
       goto LABEL_6;
     }
-    SharedVm = MiGetSharedVm(a2 + 1664);
+    SharedVm = MiGetSharedVm((_MMSUPPORT_FULL *)(a2 + 1664));
     v12 = SharedVm[1];
     if ( v12 )
     {

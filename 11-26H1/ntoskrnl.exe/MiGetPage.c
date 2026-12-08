@@ -73,16 +73,16 @@
 
 __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, unsigned int a3)
 {
-  unsigned int v3; // r12d
+  unsigned int Value; // r12d
   __int64 v4; // r10
   unsigned int v5; // r14d
   unsigned int v6; // edi
   unsigned __int64 v7; // r13
   unsigned int v8; // ebx
-  int v9; // esi
+  unsigned int AllFlags; // esi
   unsigned int v10; // ebx
   unsigned int v11; // ecx
-  char v12; // r8
+  unsigned __int8 v12; // r8
   unsigned int v13; // r15d
   unsigned int v14; // r9d
   __int64 v15; // rdx
@@ -101,7 +101,7 @@ __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, unsigned int a3)
   bool v28; // zf
   int v29; // edx
   unsigned int v30; // esi
-  int v31; // ecx
+  unsigned int v31; // ecx
   unsigned __int64 BestPageFromNode; // rax
   unsigned __int64 v33; // r9
   __int64 v34; // r13
@@ -123,7 +123,7 @@ __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, unsigned int a3)
   int v51; // r14d
   int v52; // eax
   int v53; // eax
-  int v54; // ecx
+  __int64 v54; // rcx
   int v55; // ebx
   __int64 v56; // r15
   unsigned __int64 v57; // rdi
@@ -192,7 +192,7 @@ __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, unsigned int a3)
   unsigned int v120; // [rsp+34h] [rbp-65h]
   int v121; // [rsp+38h] [rbp-61h]
   unsigned int v122; // [rsp+3Ch] [rbp-5Dh]
-  unsigned int v123; // [rsp+40h] [rbp-59h] BYREF
+  _KSCHEDULING_GROUP_POLICY v123; // [rsp+40h] [rbp-59h] BYREF
   __int64 v124; // [rsp+48h] [rbp-51h]
   __int64 v125; // [rsp+50h] [rbp-49h]
   int v126; // [rsp+58h] [rbp-41h]
@@ -200,22 +200,21 @@ __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, unsigned int a3)
   unsigned __int64 PageSlist; // [rsp+60h] [rbp-39h]
   __int64 v129; // [rsp+68h] [rbp-31h]
   int v130; // [rsp+70h] [rbp-29h]
-  int v131; // [rsp+74h] [rbp-25h] BYREF
-  int v132; // [rsp+78h] [rbp-21h]
-  __int64 *v133; // [rsp+80h] [rbp-19h]
-  __int64 v134; // [rsp+88h] [rbp-11h]
-  unsigned int v135; // [rsp+90h] [rbp-9h]
-  unsigned int v136; // [rsp+94h] [rbp-5h]
-  __int64 v137; // [rsp+98h] [rbp-1h]
-  unsigned __int64 v138; // [rsp+A0h] [rbp+7h]
-  int v139; // [rsp+A8h] [rbp+Fh] BYREF
-  __int16 v140; // [rsp+ACh] [rbp+13h]
+  _KSCHEDULING_GROUP_POLICY v131; // [rsp+74h] [rbp-25h] BYREF
+  __int64 *v132; // [rsp+80h] [rbp-19h]
+  __int64 v133; // [rsp+88h] [rbp-11h]
+  unsigned int v134; // [rsp+90h] [rbp-9h]
+  unsigned int v135; // [rsp+94h] [rbp-5h]
+  __int64 v136; // [rsp+98h] [rbp-1h]
+  unsigned __int64 v137; // [rsp+A0h] [rbp+7h]
+  int v138; // [rsp+A8h] [rbp+Fh] BYREF
+  __int16 v139; // [rsp+ACh] [rbp+13h]
 
-  v3 = 0;
+  Value = 0;
   v129 = a1;
   v4 = a1;
-  v135 = a3;
-  v138 = 0LL;
+  v134 = a3;
+  v137 = 0LL;
   v5 = a3;
   v6 = a2;
   v7 = 0LL;
@@ -227,8 +226,8 @@ __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, unsigned int a3)
   {
     v8 = BYTE2(a2) & 0xC;
   }
-  v9 = a2 & 0x30000;
-  v132 = a2 & 0x30000;
+  AllFlags = a2 & 0x30000;
+  v131.AllFlags = a2 & 0x30000;
   v10 = (v8 >> 2) & 3 | v8;
   if ( (a3 & 0x40000) != 0 )
   {
@@ -243,25 +242,25 @@ __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, unsigned int a3)
     }
   }
   v12 = byte_140E2DAD8;
-  v139 = 0;
+  v138 = 0;
   v13 = (a2 >> 9) & 0x3F;
   v127 = v11;
-  v136 = v13;
+  v135 = v13;
   PageSlist = 0LL;
-  v140 = 0;
+  v139 = 0;
   v119[0] = byte_140E2DAD8;
-  HIBYTE(v139) = byte_140E2DAD8;
+  HIBYTE(v138) = byte_140E2DAD8;
   if ( (unsigned __int8)byte_140E2DAD8 <= 1u )
   {
     v12 = 1;
     v119[0] = 1;
-    HIBYTE(v139) = 1;
+    HIBYTE(v138) = 1;
   }
   v14 = a2 >> 8;
   LOBYTE(v14) = BYTE1(a2) & 1;
-  v123 = 0;
+  v123.Value = 0;
   v122 = v14;
-  LOBYTE(v140) = BYTE1(a2) & 1;
+  LOBYTE(v139) = BYTE1(a2) & 1;
   if ( dword_140E2F0A8 )
   {
     do
@@ -274,16 +273,16 @@ __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, unsigned int a3)
     v11 = v127;
     v4 = v129;
   }
-  v134 = 0LL;
+  v133 = 0LL;
   v130 = 16;
   while ( 1 )
   {
-    v123 = v3;
-    if ( v3 >= v11 )
+    v123.Value = Value;
+    if ( Value >= v11 )
     {
       break;
     }
-    v15 = *(unsigned int *)(qword_140E2DA50 + 4LL * (v3 + v13 * (unsigned __int16)KeNumberNodes));
+    v15 = *(unsigned int *)(qword_140E2DA50 + 4LL * (Value + v13 * (unsigned __int16)KeNumberNodes));
     v16 = 56320 * v15 + *(_QWORD *)(v4 + 16);
     v125 = v16;
     v6 ^= ((unsigned __int16)((_WORD)v15 << 9) ^ (unsigned __int16)v6) & 0x7E00;
@@ -294,72 +293,72 @@ __int64 __fastcall MiGetPage(__int64 a1, unsigned int a2, unsigned int a3)
       v17 = v6;
       if ( v16 )
       {
-        BYTE2(v139) = 0;
-        if ( (unsigned __int8)v12 > 1u )
+        BYTE2(v138) = 0;
+        if ( v12 > 1u )
         {
-          HIBYTE(v140) = (*(_BYTE *)(v16 + 14096) & 1) == 0;
-          LOWORD(v139) = *(_WORD *)(v16 + 14145);
+          HIBYTE(v139) = (*(_BYTE *)(v16 + 14096) & 1) == 0;
+          LOWORD(v138) = *(_WORD *)(v16 + 14145);
           if ( (v5 & 0x2000) != 0 )
           {
             v112 = v14;
-            v113 = (char *)&v139;
+            v113 = (char *)&v138;
             v114 = 0;
             while ( 1 )
             {
               v115 = *v113;
               *v113 = v112;
-              v122 = (unsigned __int8)v140;
-              if ( v115 == (_BYTE)v140 )
+              v122 = (unsigned __int8)v139;
+              if ( v115 == (_BYTE)v139 )
               {
                 break;
               }
               v112 = v115;
               ++v113;
               ++v114;
-              v119[0] = HIBYTE(v139);
-              if ( v114 >= HIBYTE(v139) )
+              v119[0] = HIBYTE(v138);
+              if ( v114 >= HIBYTE(v138) )
               {
                 goto LABEL_14;
               }
             }
-            v119[0] = HIBYTE(v139);
+            v119[0] = HIBYTE(v138);
           }
         }
       }
       else
       {
+        v138 = 0;
+        HIBYTE(v138) = byte_140E2DAD8;
         v139 = 0;
-        HIBYTE(v139) = byte_140E2DAD8;
-        v140 = 0;
         v119[0] = byte_140E2DAD8;
         if ( (unsigned __int8)byte_140E2DAD8 <= 1u )
         {
           v119[0] = 1;
-          HIBYTE(v139) = 1;
+          HIBYTE(v138) = 1;
         }
         v49 = v6 >> 8;
         LOBYTE(v49) = BYTE1(v6) & 1;
         v122 = v49;
-        LOBYTE(v140) = BYTE1(v6) & 1;
+        LOBYTE(v139) = BYTE1(v6) & 1;
       }
 LABEL_14:
-      v18 = v134;
-      if ( !_bittest64(&v18, v3) )
+      v18 = v133;
+      if ( !_bittest64(&v18, Value) )
       {
         v19 = 14112LL;
-        if ( v9 == 196608 )
+        if ( AllFlags == 196608 )
         {
           v19 = 14104LL;
         }
-        _bittestandset64(&v18, v3);
-        v134 = v18;
+        _bittestandset64(&v18, Value);
+        v133 = v18;
         v7 = *(_QWORD *)(v16 + v19);
-        v138 = v7;
+        v137 = v7;
       }
       v20 = v10 & 3;
       v21 = HIWORD(v6) & 3;
       v121 = HIWORD(v6) & 3;
-      v133 = (__int64 *)(v16 + (v21 << 10));
+      v132 = (__int64 *)(v16 + (v21 << 10));
       v22 = (v6 >> 15) & 1;
       LODWORD(v124) = (v6 >> 15) & 1;
       if ( (v6 & 0x30000) == 0x30000 )
@@ -479,7 +478,7 @@ LABEL_117:
       {
         v67 = 0LL;
       }
-      if ( !v133[3 * v67 + 3 + v66] && !(unsigned __int16)*(_QWORD *)(v16 + 14112) )
+      if ( !v132[3 * v67 + 3 + v66] && !(unsigned __int16)*(_QWORD *)(v16 + 14112) )
       {
         for ( j = 0; j <= (unsigned int)v21; ++j )
         {
@@ -557,10 +556,10 @@ LABEL_117:
       }
 LABEL_118:
       v6 = v126;
-      v5 = v135;
-      v13 = v136;
-      v3 = v123;
-      v7 = v138;
+      v5 = v134;
+      v13 = v135;
+      Value = v123.Value;
+      v7 = v137;
       if ( (v10 & 0xF0) == 0x70 )
       {
         goto LABEL_119;
@@ -572,8 +571,8 @@ LABEL_32:
       v121 = v10 >> 2;
       v6 = v17 ^ ((v10 << 18) ^ v17) & 0xC0000;
       v31 = v10 & 3;
-      v123 = v31;
-      v131 = (v10 >> 2) & 3;
+      v123.Value = v31;
+      v131.Value = (v10 >> 2) & 3;
       while ( 2 )
       {
         BestPageFromNode = MiGetBestPageFromNode(v125, v6, v31, v5);
@@ -585,8 +584,8 @@ LABEL_32:
           if ( BestPageFromNode != 1 )
           {
 LABEL_133:
-            v81 = BYTE2(v139) + 1;
-            BYTE2(v139) = v81;
+            v81 = BYTE2(v138) + 1;
+            BYTE2(v138) = v81;
             if ( v81 >= v119[0] )
             {
               v108 = v122;
@@ -597,7 +596,7 @@ LABEL_133:
               v6 = v80 ^ ((unsigned __int16)(v108 << 8) ^ (unsigned __int16)v80) & 0x100;
               break;
             }
-            m = *((_BYTE *)&v139 + v81);
+            m = *((_BYTE *)&v138 + v81);
             if ( m == 2 )
             {
               v83 = qword_140E38090 + 56320LL * ((v6 >> 9) & 0x3F);
@@ -622,7 +621,7 @@ LABEL_133:
             }
 LABEL_137:
             v84 = m;
-            v31 = v123;
+            v31 = v123.Value;
             v6 = v80 ^ ((unsigned __int16)(v84 << 8) ^ (unsigned __int16)v80) & 0x100;
             continue;
           }
@@ -632,7 +631,7 @@ LABEL_137:
             v92 = v125;
             v93 = v5;
             v94 = *(_QWORD *)(v125 + 13896);
-            v133 = (__int64 *)(v125 + 13896);
+            v132 = (__int64 *)(v125 + 13896);
             v124 = v94;
             if ( (v6 & 0x30000) == 0x30000 )
             {
@@ -657,7 +656,7 @@ LABEL_137:
           v93 = v5;
           v126 = 1;
           v80 = v6;
-          v133 = (__int64 *)(v125 + 13896);
+          v132 = (__int64 *)(v125 + 13896);
           v94 = *(_QWORD *)(v125 + 13896);
           v124 = v94;
 LABEL_167:
@@ -740,14 +739,14 @@ LABEL_178:
             v99 = v125;
             v100 = v97;
             v101 = *(_QWORD *)(v125 + 13896);
-            v137 = v101;
+            v136 = v101;
             if ( (v98 & 0x30000) == 0x30000 )
             {
               goto LABEL_179;
             }
             goto LABEL_180;
           }
-          PageSlist = MiPreemptivePageDemote(v129, v6, v97, v131);
+          PageSlist = MiPreemptivePageDemote(v129, v6, v97, v131.Value);
           if ( PageSlist )
           {
             goto LABEL_35;
@@ -756,8 +755,8 @@ LABEL_178:
           v100 = v124;
           v99 = v125;
           v126 = 1;
-          v101 = *v133;
-          v137 = *v133;
+          v101 = *v132;
+          v136 = *v132;
 LABEL_179:
           if ( (v6 & 0xC0000) == 0x40000 )
           {
@@ -766,7 +765,7 @@ LABEL_179:
             if ( !PageSlist )
             {
               v97 = v124;
-              v101 = v137;
+              v101 = v136;
               goto LABEL_180;
             }
           }
@@ -790,7 +789,7 @@ LABEL_180:
                 {
                   goto LABEL_186;
                 }
-                v103 = MiRemovePageAnyColor(v137, v6, v100 | 0x400u, 1);
+                v103 = MiRemovePageAnyColor(v136, v6, v100 | 0x400u, 1);
                 PageSlist = (unsigned __int64)v103;
                 v33 = (unsigned __int64)v103;
                 if ( v103 == (PSLIST_ENTRY)2 )
@@ -820,7 +819,7 @@ LABEL_198:
                     }
                     PageSlist = 0LL;
                   }
-                  v107 = *(_QWORD *)(*v133 + 22464);
+                  v107 = *(_QWORD *)(*v132 + 22464);
                   if ( v107 )
                   {
                     --v107;
@@ -830,7 +829,7 @@ LABEL_198:
                     CurrentThread = KeGetCurrentThread();
                     if ( (*((_DWORD *)&CurrentThread[1].SwapListEntry + 3) & 0xC) != 8 )
                     {
-                      v111 = *(_DWORD *)(*v133 + 4);
+                      v111 = *(_DWORD *)(*v132 + 4);
                       if ( v107 < 0x20 && (v111 & 4) != 0 )
                       {
                         return -1LL;
@@ -864,31 +863,31 @@ LABEL_35:
         LOBYTE(v14) = v122;
         break;
       }
-      v10 ^= ((unsigned __int8)(v10 | (16 << v123)) ^ (unsigned __int8)v10) & 0xF0;
+      v10 ^= ((unsigned __int8)(v10 | (16 << SLOBYTE(v123.Value))) ^ (unsigned __int8)v10) & 0xF0;
       if ( (v10 & 0xF0) != 0x70 )
       {
-        --v3;
+        --Value;
         goto LABEL_140;
       }
 LABEL_119:
       if ( (v5 & 2) == 0 )
       {
         v74 = 14112LL;
-        v131 = 0;
-        if ( v132 == 196608 )
+        v131.Value = 0;
+        if ( v131.AllFlags == 196608 )
         {
           v74 = 14104LL;
         }
         v75 = (unsigned __int64 *)(v125 + v74);
         for ( n = *v75; (unsigned __int16)*v75; n = *v75 )
         {
-          KeYieldProcessorEx((unsigned int *)&v131);
+          KeYieldProcessorEx(&v131);
         }
         if ( n >> 16 != v7 >> 16 )
         {
           v7 = n;
-          v138 = n;
-          --v3;
+          v137 = n;
+          --Value;
           v77 = (v10 ^ ((unsigned __int8)(v10 >> 2) ^ (unsigned __int8)v10) & 3) & 0xFFFFFF0F;
 LABEL_139:
           v10 = v77;
@@ -904,11 +903,11 @@ LABEL_139:
       v10 = v77 | (16 * (~(unsigned __int8)(1 << ((v85 >> 2) & 3)) & 7));
 LABEL_140:
       LOBYTE(v14) = v122;
-      v9 = v132;
+      AllFlags = v131.AllFlags;
       v4 = v129;
 LABEL_141:
       v12 = v119[0];
-      ++v3;
+      ++Value;
       v11 = v127;
     }
     else
@@ -926,7 +925,7 @@ LABEL_141:
       v11 = v127;
       v10 = (v10 ^ ((unsigned __int8)(v10 >> 2) ^ (unsigned __int8)v10) & 3) & 0xFFFFFF0F | (16
                                                                                            * (~(unsigned __int8)(v109 << (((v10 ^ ((unsigned __int8)(v10 >> 2) ^ (unsigned __int8)v10) & 3) >> 2) & 3)) & 7));
-      ++v3;
+      ++Value;
     }
   }
   v34 = PageSlist;
@@ -1009,7 +1008,7 @@ LABEL_39:
       v39 = 0;
     }
     v40 = v122;
-    if ( v39 != (_BYTE)v122 && !HIBYTE(v140) )
+    if ( v39 != (_BYTE)v122 && !HIBYTE(v139) )
     {
       goto LABEL_255;
     }
@@ -1027,7 +1026,7 @@ LABEL_255:
     v34 = 48 * v35 - 0x220000000000LL;
   }
   if ( ((v5 & 0x1000) == 0 || (unsigned int)MiPageToNode(v35) == v13)
-    && ((v5 & 0x2000) == 0 || MiPageToChannel(v35) == (_BYTE)v122 || HIBYTE(v140)) )
+    && ((v5 & 0x2000) == 0 || MiPageToChannel(v35) == (_BYTE)v122 || HIBYTE(v139)) )
   {
 LABEL_48:
     v41 = v10 >> 2;
@@ -1060,7 +1059,7 @@ LABEL_68:
         }
         v53 = (*(_DWORD *)(v34 + 32) >> 22) & 3;
         v54 = v53 != v43;
-        LODWORD(v124) = v54;
+        LODWORD(v124) = v53 != v43;
         if ( (v50 & 1) != 0 )
         {
           if ( v53 == v43 )
@@ -1078,26 +1077,26 @@ LABEL_68:
             v56 = (v34 + 0x220000000000LL) / 48;
             v57 = 48 * v56 - 0x220000000000LL;
             v58 = (*(_DWORD *)(v57 + 32) >> 22) & 3;
-            v134 = v57;
-            v123 = v58;
+            v133 = v57;
+            v123.Value = v58;
             if ( !v55 )
             {
-              v134 = 48 * v56 - 0x220000000000LL;
+              v133 = 48 * v56 - 0x220000000000LL;
               v130 = 0;
             }
             v59 = *(_DWORD *)(qword_140E2DA78
                             + 384LL * (unsigned int)MiPageToNode(48 * v56 / 48)
                             + 4 * (v43 + 4LL * ((*(_DWORD *)(48 * v56 - 0x220000000000LL + 32) >> 22) & 3))
                             + 120);
-            v131 = v59;
-            if ( v59 != v123 )
+            v131.Value = v59;
+            if ( v59 != v123.Value )
             {
               MiChangePageAttribute(48 * v56 - 0x220000000000LL, v59, v130);
             }
             v119[0] = 17;
             if ( KeGetCurrentPrcb()->MmInternal )
             {
-              v60 = MiMapPageInHyperSpaceWorker((v34 + 0x220000000000LL) / 48, v119, 0x80000000LL);
+              v60 = MiMapPageInHyperSpaceWorker((v34 + 0x220000000000LL) / 48, v119, 0x80000000);
               KeZeroPages((__m128i *)v60, 0x1000uLL);
               v61 = v119[0];
               v62 = (_QWORD *)((((v60 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
@@ -1113,7 +1112,7 @@ LABEL_68:
               {
                 if ( KiIrqlFlags )
                 {
-                  KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v61);
+                  KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v61);
                 }
                 __writecr8(v61);
               }
@@ -1127,9 +1126,9 @@ LABEL_68:
               KeZeroPages((__m128i *)Phase0Mapping, 0x1000uLL);
               *v117 = 0LL;
               MiFlushSingleTbEntry(Phase0Mapping, 2, 1);
-              v57 = v134;
+              v57 = v133;
             }
-            if ( v131 != v58 && v131 != v43 )
+            if ( v131.Value != v58 && v131.Value != v43 )
             {
               MiChangePageAttribute(v57, v58, v130);
             }
@@ -1139,10 +1138,10 @@ LABEL_68:
           {
             MiZeroLargePage(0LL, v34, HIWORD(v6) & 3, v43, v55 != 0);
           }
-          v54 = v124;
+          LODWORD(v54) = v124;
           *(_QWORD *)(v34 + 16) &= 0xFFFFFFFFFFFFFC1FuLL;
         }
-        if ( v54 )
+        if ( (_DWORD)v54 )
         {
           MiChangePageAttribute(v34, v43, v51);
         }

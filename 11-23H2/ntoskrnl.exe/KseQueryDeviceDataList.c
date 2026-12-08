@@ -25,7 +25,7 @@ __int64 __fastcall KseQueryDeviceDataList(wchar_t *SourceString, char *a2, unsig
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int64 *v10; // rcx
   void **v11; // rax
-  volatile signed __int64 *v12; // rsi
+  _EX_RUNDOWN_REF *v12; // rsi
   void **v13; // rbx
   void **v15; // [rsp+20h] [rbp-78h] BYREF
   _QWORD v16[10]; // [rsp+30h] [rbp-68h] BYREF
@@ -70,7 +70,7 @@ LABEL_13:
     {
       RegistryDeviceDataList = KsepDbCacheQueryDeviceDataList((__int64)v11, a2, a3, a4, (__int64)v15);
     }
-    v12 = (volatile signed __int64 *)qword_140C64E38;
+    v12 = (_EX_RUNDOWN_REF *)qword_140C64E38;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)qword_140C64E38, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v12);

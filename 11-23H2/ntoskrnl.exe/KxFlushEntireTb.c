@@ -58,14 +58,7 @@ __int64 __fastcall KxFlushEntireTb(int a1)
   {
     if ( KxSetTimeStampBusy(&KiTbFlushTimeStamp) )
     {
-      KiIpiSendRequestEx(
-        (__int64)KeGetCurrentPrcb(),
-        1,
-        0LL,
-        0LL,
-        v2,
-        (void (__fastcall *)(__int64))KiFlushCurrentTbWorker,
-        0LL);
+      KiIpiSendRequestEx(KeGetCurrentPrcb(), 1, 0LL, 0LL, v2, (void (__fastcall *)(__int64))KiFlushCurrentTbWorker, 0LL);
       _InterlockedAdd(&KiTbFlushTimeStamp, 1u);
     }
   }
@@ -80,12 +73,12 @@ __int64 __fastcall KxFlushEntireTb(int a1)
       0,
       sizeof(CurrentPrcb->StaticAffinity.KeSyncContextAffinity.8));
     KiCopyAffinityEx(
-      (__int64)&CurrentPrcb->StaticAffinity,
+      &CurrentPrcb->StaticAffinity,
       CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Size,
       &Process->ActiveProcessors.Count);
     KeRemoveProcessorAffinityEx(&CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Count, CurrentPrcb->Number);
     KiIpiSendRequestEx(
-      (__int64)CurrentPrcb,
+      CurrentPrcb,
       0,
       &CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Count,
       0LL,
@@ -105,7 +98,7 @@ __int64 __fastcall KxFlushEntireTb(int a1)
       v11[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(v10);
+        KiRemoveSystemWorkPriorityKick((__int64)v10);
       }
     }
   }

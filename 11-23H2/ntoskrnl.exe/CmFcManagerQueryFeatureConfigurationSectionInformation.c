@@ -32,7 +32,7 @@ __int64 __fastcall CmFcManagerQueryFeatureConfigurationSectionInformation(
   PVOID *v14; // r14
   NTSTATUS v15; // ebp
   __int64 *v16; // rdx
-  _QWORD *v17; // rcx
+  __int64 *v17; // rcx
   __int64 v18; // r10
   __int64 v19; // rax
   HANDLE *v20; // rbx
@@ -99,8 +99,8 @@ __int64 __fastcall CmFcManagerQueryFeatureConfigurationSectionInformation(
       v18 = 3LL;
       do
       {
-        *(v17 - 2) = *(_QWORD *)((char *)v17 + (char *)v25 - (char *)a3 - 24);
-        *v17 = *(_QWORD *)((char *)v17 + (char *)&v25[2] - (char *)a3 - 24);
+        *(v17 - 2) = *(__int64 *)((char *)v17 + (char *)v25 - (char *)a3 - 24);
+        *v17 = *(__int64 *)((char *)v17 + (char *)&v25[2] - (char *)a3 - 24);
         v17 += 3;
         v19 = *v16;
         *v16++ = 0LL;

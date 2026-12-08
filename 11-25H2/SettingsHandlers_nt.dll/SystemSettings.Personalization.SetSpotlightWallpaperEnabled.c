@@ -70,7 +70,7 @@ LABEL_3:
     }
     LODWORD(hKey) = 1;
     winrt::impl::consume_WindowsUdk_System_UserProfile_IUserProfilePersonalizationSettings<winrt::WindowsUdk::System::UserProfile::IUserProfilePersonalizationSettings>::DesktopSpotlightStatus(
-      (__int64 *)&v15,
+      &v15,
       (unsigned int *)&hKey);
     hKey = (HKEY)ppv;
     if ( ppv )
@@ -111,7 +111,7 @@ LABEL_3:
       {
         LODWORD(hKey) = 0;
         winrt::impl::consume_WindowsUdk_System_UserProfile_IUserProfilePersonalizationSettings<winrt::WindowsUdk::System::UserProfile::IUserProfilePersonalizationSettings>::DesktopSpotlightStatus(
-          (__int64 *)&v15,
+          &v15,
           (unsigned int *)&hKey);
       }
       winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v15);

@@ -11,7 +11,7 @@ __int64 __fastcall CTopLevelWindow3D::OnGlobalTimeUpdated(CTopLevelWindow3D *thi
 {
   int *v1; // rax
   CVisual *v2; // r8
-  int v4; // [rsp+38h] [rbp+10h] BYREF
+  struct tagPOINT v4; // [rsp+38h] [rbp+10h] BYREF
 
   v1 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v4);
   CVisual::SetDirtyFlags(v2, *v1);

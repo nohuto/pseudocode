@@ -21,7 +21,7 @@ WCHAR *__fastcall wil::GetActivationFactory<IInspectable>(WCHAR *a1)
   v5[2] = a1;
   v5[0] = L"Windows.Internal.Security.Authentication.Web.TokenBrokerInternal";
   *(_QWORD *)a1 = 0LL;
-  wil::com_ptr_t<IInspectable,wil::err_exception_policy>::reset((__int64 *)a1);
+  wil::com_ptr_t<IInspectable,wil::err_exception_policy>::reset((struct IUnknown *)a1);
   v2 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v6, v5);
   ActivationFactory = RoGetActivationFactory(
                         (__int64)v2[1].Reserved.Reserved1,

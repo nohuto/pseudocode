@@ -12,7 +12,7 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std:
         const wchar_t *a3)
 {
   *a2 = std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Find<std::wstring>(
-          a1,
+          (RTL_SRWLOCK *)a1,
           a3);
   return a2;
 }

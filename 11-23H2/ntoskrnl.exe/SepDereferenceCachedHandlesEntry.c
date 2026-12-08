@@ -41,7 +41,7 @@ __int64 __fastcall SepDereferenceCachedHandlesEntry(__int64 a1, __int64 a2)
     v10 = _InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v10 & 2) != 0 && (v10 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v3);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v3);
     }
     KeAbPostRelease(v3);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -66,7 +66,7 @@ __int64 __fastcall SepDereferenceCachedHandlesEntry(__int64 a1, __int64 a2)
     v7 = _InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v7 & 2) != 0 && (v7 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v3);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v3);
     }
     KeAbPostRelease(v3);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

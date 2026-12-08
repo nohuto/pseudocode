@@ -24,7 +24,7 @@ __int64 __fastcall xxxClientLoadMenu(__int64 a1, char **a2)
   unsigned __int8 *v7; // rbx
   __int64 v8; // rdx
   __int64 v9; // rcx
-  unsigned __int16 v10; // ax
+  __int16 v10; // ax
   int v11; // esi
   __int64 v12; // rdx
   __int64 v13; // rsi

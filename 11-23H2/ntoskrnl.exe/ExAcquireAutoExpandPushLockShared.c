@@ -16,7 +16,7 @@
 
 ULONG_PTR __fastcall ExAcquireAutoExpandPushLockShared(ULONG_PTR BugCheckParameter2, ULONG_PTR BugCheckParameter1)
 {
-  unsigned int v2; // r14d
+  char v2; // r14
   __int64 v4; // rdi
   int v5; // esi
   struct _KTHREAD *CurrentThread; // rbp
@@ -32,7 +32,7 @@ ULONG_PTR __fastcall ExAcquireAutoExpandPushLockShared(ULONG_PTR BugCheckParamet
   unsigned __int64 v17; // r9
   unsigned int v18; // eax
   unsigned int v19; // ecx
-  volatile signed __int64 *v20; // rbp
+  signed __int64 *v20; // rbp
   unsigned int v21; // [rsp+68h] [rbp+10h]
 
   v2 = BugCheckParameter1;
@@ -48,7 +48,7 @@ ULONG_PTR __fastcall ExAcquireAutoExpandPushLockShared(ULONG_PTR BugCheckParamet
     _disable();
     AbEntrySummary = CurrentThread->AbEntrySummary;
     if ( CurrentThread->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, (__int64)CurrentThread)) != 0 )
+      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(BugCheckParameter2, CurrentThread)) != 0 )
     {
       _BitScanForward(&v8, AbEntrySummary);
       v21 = v8;
@@ -67,7 +67,7 @@ ULONG_PTR __fastcall ExAcquireAutoExpandPushLockShared(ULONG_PTR BugCheckParamet
         while ( v16 != v15 );
         if ( (v15 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
@@ -90,13 +90,13 @@ ULONG_PTR __fastcall ExAcquireAutoExpandPushLockShared(ULONG_PTR BugCheckParamet
     v17 = v12;
     v18 = (v12 >> 13) & 0x3FFFF;
     _BitScanReverse(&v19, v18);
-    v20 = (volatile signed __int64 *)(*(_QWORD *)(*((_QWORD *)KeGetCurrentPrcb()->ExSaPageArray + v19 - 2)
-                                                + 8LL * (v18 ^ (1 << v19))
-                                                + 8)
-                                    + 8 * ((v17 >> 4) & 0x1FF));
+    v20 = (signed __int64 *)(*(_QWORD *)(*((_QWORD *)KeGetCurrentPrcb()->ExSaPageArray + v19 - 2)
+                                       + 8LL * (v18 ^ (1 << v19))
+                                       + 8)
+                           + 8 * ((v17 >> 4) & 0x1FF));
     if ( _InterlockedCompareExchange64(v20, 17LL, 0LL) )
     {
-      ExfAcquirePushLockSharedEx(v20, v2, v4, BugCheckParameter2);
+      ExfAcquirePushLockSharedEx(v20, v2, (__int64 *)v4, BugCheckParameter2);
     }
     v13 = (ULONG_PTR)v20;
   }
@@ -104,7 +104,7 @@ ULONG_PTR __fastcall ExAcquireAutoExpandPushLockShared(ULONG_PTR BugCheckParamet
   {
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 17LL, 0LL) )
     {
-      ExfAcquirePushLockSharedEx(BugCheckParameter2, v2, v4, BugCheckParameter2);
+      ExfAcquirePushLockSharedEx((signed __int64 *)BugCheckParameter2, v2, (__int64 *)v4, BugCheckParameter2);
     }
     v13 = BugCheckParameter2 | 1;
   }

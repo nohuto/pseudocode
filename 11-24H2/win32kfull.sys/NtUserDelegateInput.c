@@ -101,6 +101,6 @@ LABEL_19:
     goto LABEL_20;
   }
 LABEL_18:
-  UserSessionSwitchLeaveCrit();
+  UserSessionSwitchLeaveCrit(v11, v10);
   return v12;
 }

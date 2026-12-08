@@ -9,5 +9,5 @@
 __int64 __fastcall wil::vector_range_nothrow<Windows::Foundation::Collections::IVectorView<Windows::Devices::Display::Core::DisplayTarget *>>::~vector_range_nothrow<Windows::Foundation::Collections::IVectorView<Windows::Devices::Display::Core::DisplayTarget *>>(
         __int64 a1)
 {
-  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 32));
+  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)(a1 + 32));
 }

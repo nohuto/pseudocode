@@ -124,7 +124,7 @@ __int64 __fastcall IopXxxControlFile(
   __int16 v58; // ax
   unsigned __int64 v59; // rdi
   int v60; // eax
-  PDEVICE_OBJECT v61; // rbx
+  struct _DEVICE_OBJECT *v61; // rbx
   _DWORD *v62; // rdi
   __int64 v63; // rdx
   void *v64; // r8
@@ -157,7 +157,7 @@ __int64 __fastcall IopXxxControlFile(
   unsigned __int8 v91; // [rsp+50h] [rbp-E8h]
   char v92; // [rsp+51h] [rbp-E7h] BYREF
   BOOLEAN IsSandboxedToken; // [rsp+52h] [rbp-E6h]
-  NTSTATUS v94; // [rsp+54h] [rbp-E4h]
+  int v94; // [rsp+54h] [rbp-E4h]
   KPROCESSOR_MODE v95; // [rsp+58h] [rbp-E0h]
   char v96; // [rsp+59h] [rbp-DFh]
   ULONG v97; // [rsp+5Ch] [rbp-DCh]
@@ -313,7 +313,7 @@ LABEL_123:
   {
     goto LABEL_26;
   }
-  SupportedFeatures = IopSetFileObjectExtensionFlag((__int64)FileObject, 0x10u);
+  SupportedFeatures = IopSetFileObjectExtensionFlag(FileObject, 0x10u);
   v94 = SupportedFeatures;
   v71 = SupportedFeatures < 0;
 LABEL_124:
@@ -523,7 +523,7 @@ LABEL_32:
   Source = 0LL;
   if ( (MmVerifierData & 0x10) != 0 && (DriverObject = v29->DriverObject, MmIsDriverVerifying(DriverObject)) )
   {
-    v33 = VfFastIoSnapState((__int64)DriverObject);
+    v33 = VfFastIoSnapState(DriverObject);
   }
   else
   {
@@ -586,15 +586,7 @@ LABEL_32:
     }
     if ( v61 && a4 )
     {
-      v83 = IoSetIoCompletionEx2(
-              (__int64)v61,
-              *(_QWORD *)&v110,
-              a4,
-              Source,
-              *((__int64 *)&Source + 1),
-              1,
-              0LL,
-              (int)&Source);
+      v83 = IoSetIoCompletionEx2(v61, *(_QWORD *)&v110, a4, Source, *((__int64 *)&Source + 1), 1, 0LL, (int)&Source);
       v84 = Source;
       if ( v83 < 0 )
       {
@@ -616,7 +608,7 @@ LABEL_32:
   else
   {
 LABEL_50:
-    IopResetEvent((__int64)v23);
+    IopResetEvent(v23);
     Irp = IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, v92);
     v37 = (IRP *)Irp;
     Object = Irp;
@@ -808,7 +800,7 @@ LABEL_80:
           if ( (MmTrackLockedPages & 1) != 0 )
           {
             MmUpdateMdlTracker(
-              (unsigned __int64)v111,
+              v111,
               (struct _LIST_ENTRY *)DeviceObject->DriverObject->MajorFunction[Next_low],
               (struct _LIST_ENTRY *)DeviceObject);
           }
@@ -849,7 +841,7 @@ LABEL_174:
         return (unsigned int)v94;
       }
 LABEL_190:
-      v94 = STATUS_INSUFFICIENT_RESOURCES;
+      v94 = -1073741670;
       goto LABEL_174;
     }
     IopAllocateIrpCleanup(v23, v24, v36);

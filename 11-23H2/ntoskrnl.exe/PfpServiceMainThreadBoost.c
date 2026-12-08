@@ -55,7 +55,7 @@ __int64 __fastcall PfpServiceMainThreadBoost(__int64 a1, ULONG_PTR *a2)
         SchedulerAssist[5] &= v12;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

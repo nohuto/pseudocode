@@ -21,7 +21,7 @@ __int64 __fastcall DesktopData::Deserialize(DesktopData *this, struct IStream *a
   char v10; // [rsp+40h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
-  v4 = StreamHelper_Read<int>((__int64)this + 96, (__int64)a2);
+  v4 = StreamHelper_Read<int>((__int64)this + 96, a2);
   Workspaces = v4;
   if ( v4 < 0 )
   {

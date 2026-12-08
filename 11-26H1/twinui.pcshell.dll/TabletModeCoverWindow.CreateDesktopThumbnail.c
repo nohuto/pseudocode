@@ -36,18 +36,19 @@ __int64 __fastcall TabletModeCoverWindow::CreateDesktopThumbnail(TabletModeCover
   DWORD SysColor; // eax
   __int64 v17; // rdx
   __int64 v19; // [rsp+40h] [rbp-40h] BYREF
-  __int64 v20[3]; // [rsp+48h] [rbp-38h] BYREF
-  char v21; // [rsp+60h] [rbp-20h]
-  __int64 v22; // [rsp+68h] [rbp-18h] BYREF
-  int v23; // [rsp+70h] [rbp-10h]
-  int v24; // [rsp+74h] [rbp-Ch]
+  _EVENT_DATA_DESCRIPTOR v20; // [rsp+48h] [rbp-38h] BYREF
+  TabletModeCoverWindow *v21; // [rsp+58h] [rbp-28h]
+  char v22; // [rsp+60h] [rbp-20h]
+  __int64 v23; // [rsp+68h] [rbp-18h] BYREF
+  int v24; // [rsp+70h] [rbp-10h]
+  int v25; // [rsp+74h] [rbp-Ch]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
 
   v3 = (TabletModeCoverWindow *)*winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
                                    &v19,
                                    (__int64)this);
-  v20[2] = (__int64)v3;
-  v21 = 1;
+  v21 = v3;
+  v22 = 1;
   ppv = (LPVOID *)(v2 + 168);
   if ( !*(_QWORD *)(v2 + 168) )
   {
@@ -90,7 +91,7 @@ LABEL_20:
   }
   v19 = (__int64)*v8;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v19);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v20, &v19, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v20, &v19, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
   TabletModeCoverWindow::DestroyDesktopThumbnail(this);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 15);
@@ -110,16 +111,16 @@ LABEL_19:
       v12,
       (__int64)"pcshell\\twinui\\tabletmode\\lib\\tabletmodecoverwindow.cpp",
       (const char *)(unsigned int)DesktopBackgroundThumbnail);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v20);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v20);
     goto LABEL_20;
   }
-  v22 = 0LL;
-  v23 = *((_DWORD *)this + 53) - *((_DWORD *)this + 51);
-  v24 = *((_DWORD *)this + 54) - *((_DWORD *)this + 52);
+  v23 = 0LL;
+  v24 = *((_DWORD *)this + 53) - *((_DWORD *)this + 51);
+  v25 = *((_DWORD *)this + 54) - *((_DWORD *)this + 52);
   DesktopBackgroundThumbnail = (*(__int64 (__fastcall **)(_QWORD, __int64 *, _QWORD, _QWORD))(**((_QWORD **)this + 15)
                                                                                             + 24LL))(
                                  *((_QWORD *)this + 15),
-                                 &v22,
+                                 &v23,
                                  0LL,
                                  0LL);
   v6 = DesktopBackgroundThumbnail;
@@ -154,7 +155,7 @@ LABEL_19:
   }
   DesktopBackgroundThumbnail = (*(__int64 (__fastcall **)(__int64, __int64 *, _QWORD, _QWORD))(*(_QWORD *)*v15 + 24LL))(
                                  *v15,
-                                 &v22,
+                                 &v23,
                                  0LL,
                                  0LL);
   v6 = DesktopBackgroundThumbnail;
@@ -163,6 +164,6 @@ LABEL_19:
     v12 = 332LL;
     goto LABEL_19;
   }
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v20);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v20);
   return 0LL;
 }

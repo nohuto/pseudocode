@@ -38,7 +38,7 @@ __int64 __fastcall TxfTransMgrCheckpoint(
         char a9,
         char a10)
 {
-  __int64 v14; // r13
+  char *v14; // r13
   int v15; // eax
   CLFS_LSN *v16; // r14
   char *v17; // r12
@@ -91,7 +91,7 @@ __int64 __fastcall TxfTransMgrCheckpoint(
   v55 = a2;
   plsn1 = a3;
   v50 = a5;
-  v14 = (__int64)a7;
+  v14 = a7;
   v47 = a7;
   plsnNext.Internal = 0LL;
   memset(pvRestartBuffer, 0, sizeof(pvRestartBuffer));
@@ -120,12 +120,12 @@ __int64 __fastcall TxfTransMgrCheckpoint(
   if ( (*(_DWORD *)(a2 + 136) & 0x20000) != 0 && a8 && ClfsLsnGreater(a4, (const CLFS_LSN *)(a2 + 416)) )
   {
     _InterlockedAnd(v57, 0xFFFDFFFF);
-    v14 = (__int64)v47;
+    v14 = v47;
   }
   v17 = &v45;
   if ( v14 )
   {
-    v17 = (char *)v14;
+    v17 = v14;
   }
   v47 = v17;
   plsn = (CLFS_LSN *)(a2 + 408);

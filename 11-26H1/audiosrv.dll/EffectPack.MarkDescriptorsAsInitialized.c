@@ -9,16 +9,16 @@
 void __fastcall EffectPack::MarkDescriptorsAsInitialized(EffectPack *this)
 {
   unsigned __int64 v1; // rbx
-  unsigned __int64 *v2; // rsi
-  unsigned __int64 *v3; // rbp
-  unsigned __int64 *v4; // r14
+  _RTL_CRITICAL_SECTION *v2; // rsi
+  _RTL_CRITICAL_SECTION *v3; // rbp
+  _RTL_CRITICAL_SECTION *v4; // r14
   __int64 v5; // rdi
   __int64 v6; // rax
 
   v1 = 0LL;
-  v2 = (unsigned __int64 *)((char *)this + 1440);
-  v3 = (unsigned __int64 *)((char *)this + 1456);
-  v4 = (unsigned __int64 *)((char *)this + 1472);
+  v2 = (_RTL_CRITICAL_SECTION *)((char *)this + 1440);
+  v3 = (_RTL_CRITICAL_SECTION *)((char *)this + 1456);
+  v4 = (_RTL_CRITICAL_SECTION *)((char *)this + 1472);
   v5 = 5LL;
   do
   {

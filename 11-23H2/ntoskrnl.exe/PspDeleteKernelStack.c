@@ -20,7 +20,7 @@ void __fastcall PspDeleteKernelStack(__int64 a1, __int64 a2)
   {
     v3 = 2;
   }
-  MmDeleteKernelStackEx(*(_QWORD *)a2, v3, a1);
+  MmDeleteKernelStackEx(*(_QWORD *)a2, v3, (struct _KTHREAD *)a1);
   v4 = *(_QWORD *)(a2 + 48);
   if ( v4 )
   {

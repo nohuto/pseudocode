@@ -27,12 +27,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
   __int64 v6; // rax
   unsigned int NetworkConnectivityLevel; // esi
   RTL_SRWLOCK *v8; // rdi
-  int (__fastcall *v9)(RTL_SRWLOCK *, __int64, __int64 *); // rbx
+  int (__fastcall *v9)(RTL_SRWLOCK *, __int64, RTL_SRWLOCK *); // rbx
   __int64 *v10; // [rsp+20h] [rbp-20h] BYREF
   __int64 v11; // [rsp+28h] [rbp-18h] BYREF
   __int64 v12; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
-  __int64 v14; // [rsp+70h] [rbp+30h] BYREF
+  RTL_SRWLOCK v14; // [rsp+70h] [rbp+30h] BYREF
   __int64 v15; // [rsp+80h] [rbp+40h] BYREF
   __int64 v16; // [rsp+88h] [rbp+48h] BYREF
 
@@ -62,7 +62,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
   if ( v15 == v4 )
   {
     winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetRemoteSystem(&v10, a2);
-    v14 = 0LL;
+    v14.Ptr = 0LL;
     if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))&v10, &v14) )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -82,13 +82,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
         &v16,
         &v12,
         NetworkConnectivityLevel);
-      v14 = 0LL;
+      v14.Ptr = 0LL;
       v8 = this[3];
-      v9 = (int (__fastcall *)(RTL_SRWLOCK *, __int64, __int64 *))*((_QWORD *)v8->Ptr + 6);
+      v9 = (int (__fastcall *)(RTL_SRWLOCK *, __int64, RTL_SRWLOCK *))*((_QWORD *)v8->Ptr + 6);
       winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(&v14);
       if ( v9(v8, v12, &v14) >= 0 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 48LL))(v14);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v14.Ptr + 48LL))(v14.Ptr);
         winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(&v14);
         break;
       }

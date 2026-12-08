@@ -9,13 +9,13 @@
 void __fastcall TcpSendTrackerUnInit(_RTL_RB_TREE *a1)
 {
   PRTL_BALANCED_NODE Min; // rax
-  __int64 v3; // rbx
+  unsigned __int64 v3; // rbx
   _QWORD *i; // rdi
   _QWORD *v5; // rax
   __int64 v6; // rcx
   _QWORD *v7; // rax
   _QWORD *v8; // rdx
-  PRTL_BALANCED_NODE v9; // rbp
+  _RTL_BALANCED_NODE *v9; // rbp
   unsigned __int64 v10; // r8
   _LOOKASIDE_LIST_EX *v11; // rbx
 
@@ -30,7 +30,7 @@ void __fastcall TcpSendTrackerUnInit(_RTL_RB_TREE *a1)
   }
   else
   {
-    v3 = (__int64)a1[3].Min;
+    v3 = (unsigned __int64)a1[3].Min;
   }
   if ( v3 )
   {
@@ -70,7 +70,7 @@ void __fastcall TcpSendTrackerUnInit(_RTL_RB_TREE *a1)
         *(_QWORD *)(v3 + 32) = v7;
         *v7 = v7;
       }
-      v9 = (PRTL_BALANCED_NODE)(v3 - 16);
+      v9 = (_RTL_BALANCED_NODE *)(v3 - 16);
       if ( a1[2].Root == (PRTL_BALANCED_NODE)(v3 - 16) )
       {
         a1[2].Root = 0LL;
@@ -90,7 +90,7 @@ void __fastcall TcpSendTrackerUnInit(_RTL_RB_TREE *a1)
       {
         break;
       }
-      v3 = (__int64)i;
+      v3 = (unsigned __int64)i;
     }
   }
 }

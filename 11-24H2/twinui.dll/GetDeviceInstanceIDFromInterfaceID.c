@@ -10,7 +10,7 @@
 
 __int64 __fastcall GetDeviceInstanceIDFromInterfaceID(const unsigned __int16 *a1, unsigned __int16 **a2)
 {
-  unsigned __int16 *v2; // rdi
+  unsigned __int16 *Reserved1; // rdi
   int ObjectProperties; // eax
   __int64 v5; // rdx
   int v6; // ebx
@@ -18,24 +18,20 @@ __int64 __fastcall GetDeviceInstanceIDFromInterfaceID(const unsigned __int16 *a1
   int v8; // eax
   unsigned int v10; // [rsp+48h] [rbp-9h] BYREF
   __int64 v11; // [rsp+50h] [rbp-1h] BYREF
-  unsigned __int16 *v12; // [rsp+58h] [rbp+7h] BYREF
-  __int64 v13; // [rsp+60h] [rbp+Fh]
-  __int64 v14; // [rsp+68h] [rbp+17h]
-  DEVPROPKEY v15; // [rsp+70h] [rbp+1Fh] BYREF
-  int v16; // [rsp+84h] [rbp+33h]
-  __int64 v17; // [rsp+88h] [rbp+37h]
+  HSTRING_HEADER v12; // [rsp+58h] [rbp+7h] BYREF
+  DEVPROPKEY v13; // [rsp+70h] [rbp+1Fh] BYREF
+  int v14; // [rsp+84h] [rbp+33h]
+  __int64 v15; // [rsp+88h] [rbp+37h]
 
-  v2 = 0LL;
+  Reserved1 = 0LL;
   *a2 = 0LL;
-  v13 = 0LL;
-  v14 = 0LL;
   v10 = 0;
   v11 = 0LL;
-  v16 = 0;
-  v17 = 0LL;
-  v15 = DEVPKEY_Device_InstanceId;
-  v12 = 0LL;
-  ObjectProperties = DevGetObjectProperties(1LL, (__int64)a1, 0LL, 1LL, (__int64)&v15, (__int64)&v10, (__int64)&v11);
+  v14 = 0;
+  v15 = 0LL;
+  v13 = DEVPKEY_Device_InstanceId;
+  memset(&v12, 0, sizeof(v12));
+  ObjectProperties = DevGetObjectProperties(1LL, (__int64)a1, 0LL, 1LL, (__int64)&v13, (__int64)&v10, (__int64)&v11);
   v5 = v11;
   v6 = ObjectProperties;
   if ( ObjectProperties >= 0 )
@@ -57,7 +53,7 @@ __int64 __fastcall GetDeviceInstanceIDFromInterfaceID(const unsigned __int16 *a1
              0xFFFFFFFFFFFFFFFFuLL);
       v5 = v11;
       v6 = v8;
-      v2 = v12;
+      Reserved1 = (unsigned __int16 *)v12.Reserved.Reserved1;
     }
     else
     {
@@ -72,11 +68,9 @@ LABEL_9:
   }
   if ( v6 >= 0 )
   {
-    v12 = 0LL;
-    v14 = 0LL;
-    v13 = 0LL;
-    *a2 = v2;
+    memset(&v12, 0, sizeof(v12));
+    *a2 = Reserved1;
   }
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&v12);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v12);
   return (unsigned int)v6;
 }

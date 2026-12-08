@@ -22,7 +22,7 @@ void __fastcall tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_Se
   const unsigned __int16 *v8; // [rsp+70h] [rbp+18h] BYREF
 
   v4 = *(_BYTE *)(a2 + 40);
-  winrt::guid::convert<1,_GUID>((__int64)v5, (int *)(a2 + 20));
+  winrt::guid::convert<1,_GUID>((__int64)v5, (GUID *)(a2 + 20));
   winrt::to_hstring((winrt::hstring *)&v7, v5);
   if ( (v4 & 0xFB) != 0 )
   {

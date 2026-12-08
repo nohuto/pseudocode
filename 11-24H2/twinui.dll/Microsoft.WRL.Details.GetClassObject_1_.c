@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::GetClassObject<1>(
   __int64 v13; // rbx
   __int64 (__fastcall *v14)(__int64 *, __int64, __int64, __int64); // rax
   int v15; // edi
-  PVOID v16; // rdi
+  void *v16; // rdi
   RTL_SRWLOCK *v17; // rsi
   void *v18; // rcx
   int v20; // eax
@@ -164,7 +164,7 @@ LABEL_12:
           if ( v18 )
           {
             v16 = DecodePointer(v18);
-            (*(void (__fastcall **)(PVOID))(*(_QWORD *)v16 + 8LL))(v16);
+            (*(void (__fastcall **)(void *))(*(_QWORD *)v16 + 8LL))(v16);
           }
           else
           {

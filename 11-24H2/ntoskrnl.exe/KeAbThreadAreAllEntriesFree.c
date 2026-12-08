@@ -7,20 +7,20 @@
  *     <none>
  */
 
-_BOOL8 __fastcall KeAbThreadAreAllEntriesFree(__int64 a1)
+_BOOL8 __fastcall KeAbThreadAreAllEntriesFree(struct _KTHREAD *a1)
 {
-  __int64 v1; // rax
+  _KLOCK_ENTRIES *UserAbEntries; // rax
   BOOL v2; // eax
 
-  v1 = *(_QWORD *)(a1 + 1144);
-  if ( v1 )
+  UserAbEntries = a1->UserAbEntries;
+  if ( UserAbEntries )
   {
-    v2 = (unsigned int)(1LL << *(_BYTE *)(v1 + 12)) - 1 == (*(unsigned __int16 *)(v1 + 8) | *(unsigned __int16 *)(v1 + 10));
+    v2 = (unsigned int)(1LL << UserAbEntries->EntryCount) - 1 == (UserAbEntries->AvailableEntryBitmap | UserAbEntries->OrphanedEntryBitmap);
   }
   else
   {
     v2 = 1;
   }
-  return (unsigned int)(1LL << *(_BYTE *)(*(_QWORD *)(a1 + 1136) + 12LL)) - 1 == (*(unsigned __int16 *)(*(_QWORD *)(a1 + 1136) + 8LL) | *(unsigned __int16 *)(*(_QWORD *)(a1 + 1136) + 10LL))
+  return (unsigned int)(1LL << a1->KernelAbEntries->EntryCount) - 1 == (a1->KernelAbEntries->AvailableEntryBitmap | a1->KernelAbEntries->OrphanedEntryBitmap)
       && v2;
 }

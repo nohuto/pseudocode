@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   unsigned int v3; // ebx
   int v4; // eax
   int CanCastTo; // edi
-  _DWORD *v6; // r9
+  struct _GUID *v6; // r9
   __int64 v8; // r10
   int v9; // r11d
 

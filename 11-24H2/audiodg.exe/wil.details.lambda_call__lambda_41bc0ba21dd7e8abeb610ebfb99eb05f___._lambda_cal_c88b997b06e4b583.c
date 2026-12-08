@@ -12,7 +12,7 @@
 void __fastcall wil::details::lambda_call__lambda_41bc0ba21dd7e8abeb610ebfb99eb05f___::_lambda_call__lambda_41bc0ba21dd7e8abeb610ebfb99eb05f___(
         _QWORD **a1)
 {
-  __int64 v1; // rbx
+  _QWORD *v1; // rbx
   __int64 v2; // rdi
   _QWORD ***Prev; // rax
   CConnectionInstance **Next; // rax
@@ -22,7 +22,7 @@ void __fastcall wil::details::lambda_call__lambda_41bc0ba21dd7e8abeb610ebfb99eb0
   if ( *((_BYTE *)a1 + 16) )
   {
     *((_BYTE *)a1 + 16) = 0;
-    v1 = (__int64)*a1;
+    v1 = *a1;
     v2 = *a1[1];
     v6 = (*a1)[9];
     while ( v6 )
@@ -35,7 +35,7 @@ void __fastcall wil::details::lambda_call__lambda_41bc0ba21dd7e8abeb610ebfb99eb0
         Next = (CConnectionInstance **)ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::GetNext(
                                          (__int64)a1,
                                          &v5);
-        CConnectionInstance::RemoveConnections(*Next, *(struct IAudioProcessor **)(v1 + 152), v2);
+        CConnectionInstance::RemoveConnections(*Next, (struct IAudioProcessor *)v1[19], v2);
       }
     }
   }

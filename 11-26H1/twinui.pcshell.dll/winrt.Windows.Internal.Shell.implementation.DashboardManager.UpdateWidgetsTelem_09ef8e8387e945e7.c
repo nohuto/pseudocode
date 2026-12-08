@@ -63,7 +63,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   const WCHAR *v17; // rax
   __int64 *DashboardExtension; // rax
   winrt::hstring *DashboardExtensionName; // rax
-  char *v20; // rcx
+  __int64 *v20; // rcx
   unsigned __int32 v21; // eax
   bool *v24; // [rsp+80h] [rbp-108h]
   _DWORD *v25; // [rsp+88h] [rbp-100h]
@@ -173,7 +173,7 @@ LABEL_14:
               wil::details::in1diag3::Log_CaughtException(
                 retaddr,
                 (void *)0x63A,
-                (unsigned int)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
+                (__int64)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
                 v9);
               v7 = (int *)(v3 + 13);
               v3 = a1;
@@ -267,10 +267,10 @@ LABEL_14:
             *((_BYTE *)v3 + 429) = 0;
             DashboardExtensionName = anonymous_namespace_::GetDashboardExtensionName((winrt::hstring *)(v3 + 55));
             v3[54] = (__int64)winrt::hstring::c_str(DashboardExtensionName);
-            v20 = (char *)(v3 + 15);
+            v20 = v3 + 15;
             if ( (unsigned __int64)v3[18] > 7 )
             {
-              v20 = (char *)v3[15];
+              v20 = (__int64 *)v3[15];
             }
             v3[56] = (__int64)v20;
             *((_BYTE *)v3 + 456) = winrt::Windows::Internal::Shell::implementation::DashboardManager::IsDashboardExtensionPresent();
@@ -330,6 +330,6 @@ LABEL_42:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

@@ -16,7 +16,7 @@ __int64 __fastcall PciAgpTargetInterface_Constructor(
 {
   __int64 v6; // rbx
   _DWORD *v7; // r8
-  _QWORD *v8; // rcx
+  _DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *v8; // rcx
   __int64 v9; // r8
   __int64 v10; // r8
   __int64 v11; // r8
@@ -40,14 +40,20 @@ __int64 __fastcall PciAgpTargetInterface_Constructor(
 LABEL_7:
     PciReadDeviceConfig(v6, (unsigned __int8 *)&v14, *(unsigned __int8 *)(v6 + 57), 2u);
     v7 = a5;
-    v8 = a5 + 4;
+    v8 = (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 4);
     *a5 = 65592;
     *((_QWORD *)v7 + 1) = v6;
     PciGetDriverProxyEndpoint(v8, (__int64)PciAgpTargetInterface_Reference);
-    PciGetDriverProxyEndpoint((_QWORD *)(v9 + 24), (__int64)PciAgpTargetInterface_Dereference);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v9 + 24),
+      (__int64)PciAgpTargetInterface_Dereference);
     *(_BYTE *)(v10 + 48) = v14;
-    PciGetDriverProxyEndpoint((_QWORD *)(v10 + 40), (__int64)PciBusInterface_GetBusData);
-    PciGetDriverProxyEndpoint((_QWORD *)(v11 + 32), (__int64)PciBusInterface_SetBusData);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v10 + 40),
+      (__int64)PciBusInterface_GetBusData);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v11 + 32),
+      (__int64)PciBusInterface_SetBusData);
     return 0LL;
   }
   v12 = *(_QWORD *)(a1 + 144);

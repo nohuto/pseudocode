@@ -58,7 +58,7 @@ void __fastcall EtwpTraceThreadRundownWithStack(ULONG_PTR BugCheckParameter1, __
     *v5 = 0;
     PriorityThread = KeQueryPriorityThread(CurrentThread);
     v7 = KeQueryPriorityThread((PKTHREAD)BugCheckParameter1);
-    if ( *(__int64 (__fastcall **)())(BugCheckParameter1 + 1376) == MiBackgroundZeroNodePages
+    if ( *(void (__fastcall **)(__int64))(BugCheckParameter1 + 1376) == MiBackgroundZeroNodePages
       || !*(_BYTE *)(BugCheckParameter1 + 563) )
     {
       goto LABEL_26;
@@ -81,7 +81,7 @@ void __fastcall EtwpTraceThreadRundownWithStack(ULONG_PTR BugCheckParameter1, __
     {
       return;
     }
-    if ( !(unsigned __int8)KeRemoveQueueApc(v13) )
+    if ( !KeRemoveQueueApc((__int64)v13) )
     {
       KeWaitForSingleObject(&Object, WrExecutive, 0, 0, 0LL);
       return;
@@ -104,7 +104,7 @@ void __fastcall EtwpTraceThreadRundownWithStack(ULONG_PTR BugCheckParameter1, __
       }
       v15[1] = 16LL;
       v15[0] = &v14;
-      EtwTraceKernelEvent((unsigned int)v15, 1, 2, 1384, 256);
+      EtwTraceKernelEvent((__int64)v15, 1u, 2u, 1384, 0x100u);
     }
   }
   else if ( (unsigned int)Feature_EtwThreadStackRundownPriority__private_IsEnabledDeviceUsageNoInline() )

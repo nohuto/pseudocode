@@ -91,7 +91,7 @@ void __fastcall DeviceHierarchy::_LaunchTapSend(DeviceHierarchy *this, __int64 a
           if ( (int)_AllocString<CTCoAllocPolicy>(v10, v9, v8, &v27) >= 0 )
           {
             v28 = 0LL;
-            if ( (unsigned int)(LoadStringW(&_ImageBase, 0x2535u, Buffer, 255) - 1) <= 0xFE
+            if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x2535u, Buffer, 255) - 1) <= 0xFE
               && (int)_AllocString<CTCoAllocPolicy>(v12, v11, Buffer, &v28) >= 0
               && (int)_AllocString<CTCoAllocPolicy>(v14, v13, *((const WCHAR **)this + 36), &v29) >= 0 )
             {
@@ -154,7 +154,7 @@ LABEL_26:
   }
   v19 = 9541;
 LABEL_27:
-  if ( (unsigned int)(LoadStringW(&_ImageBase, v19, Buffer, 255) - 1) <= 0xFE )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v19, Buffer, 255) - 1) <= 0xFE )
   {
     DeviceHierarchy::_ShowDevicesUIError(this, v20, Buffer);
   }

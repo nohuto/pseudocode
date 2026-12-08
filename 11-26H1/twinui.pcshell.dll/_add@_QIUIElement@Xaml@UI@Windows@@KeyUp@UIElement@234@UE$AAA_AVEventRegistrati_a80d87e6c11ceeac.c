@@ -14,23 +14,23 @@ _QWORD *__fastcall _add__QIUIElement_Xaml_UI_Windows__KeyUp_UIElement_234_UE_AAA
         _QWORD *a2,
         __int64 a3)
 {
-  __int64 v5; // rdi
+  struct IUnknown *v5; // rdi
   int v6; // eax
   int v7; // ebx
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v10; // [rsp+38h] [rbp+10h]
+  struct IUnknown *v9; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *v10; // [rsp+38h] [rbp+10h]
 
   *a2 = 0LL;
   v5 = 0LL;
   v9 = 0LL;
   if ( a1 )
   {
-    v6 = (**a1)(a1, &_uuidof__AUIUIElement_Xaml_UI_Windows__, &v9);
+    v6 = (**a1)(a1, &_uuidof__AUIUIElement_Xaml_UI_Windows__, (__int64 *)&v9);
     __abi_ThrowIfFailed(v6);
     v5 = v9;
   }
   v10 = v5;
-  v7 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD *))(*(_QWORD *)v5 + 328LL))(v5, a3, a2);
+  v7 = ((__int64 (__fastcall *)(struct IUnknown *, __int64, _QWORD *))v5->lpVtbl[13].Release)(v5, a3, a2);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v5);
   __abi_ThrowIfFailed(v7);
   return a2;

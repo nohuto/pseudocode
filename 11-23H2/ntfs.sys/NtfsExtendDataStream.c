@@ -181,7 +181,7 @@ LABEL_10:
       &FileOffset,
       *(_DWORD *)(a2 + 40) - v21.LowPart,
       &IoStatus);
-    return NtfsNormalizeAndCleanupTransaction(a1, &IoStatus);
+    return NtfsNormalizeAndCleanupTransaction((__int64)a1, (NTSTATUS *)&IoStatus.0);
   }
   return result;
 }

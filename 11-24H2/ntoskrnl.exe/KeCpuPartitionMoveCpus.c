@@ -36,10 +36,10 @@ __int64 __fastcall KeCpuPartitionMoveCpus(__int64 a1, __int64 a2, struct _KAFFIN
   _QWORD *v14; // rbp
   _QWORD *v15; // r15
   unsigned __int16 v16; // si
-  __int64 v17; // rbx
+  struct _KPROCESS *v17; // rbx
   _QWORD *v18; // r15
   unsigned __int16 v19; // si
-  __int64 v20; // rbx
+  struct _KPROCESS *v20; // rbx
   unsigned __int8 v22[4]; // [rsp+30h] [rbp-38h] BYREF
   __int16 v23; // [rsp+34h] [rbp-34h]
 
@@ -75,7 +75,7 @@ __int64 __fastcall KeCpuPartitionMoveCpus(__int64 a1, __int64 a2, struct _KAFFIN
       KxReleaseSpinLock((volatile signed __int64 *)(v5 + 8));
       KxAcquireSpinLock((PKSPIN_LOCK)(a1 + 8));
       KeOrAffinityEx2(*(struct _KAFFINITY_EX **)a1, a3, *(struct _KAFFINITY_EX **)a1);
-      KiCpuPartitionUpdatePrcbs(a1, (__int64)a3);
+      KiCpuPartitionUpdatePrcbs(a1, a3);
       if ( a1 == KiSystemCpuPartition )
       {
         v7 = KiModifySystemAllowedCpuSetsWithLock(0, 0LL, &a3->Count, 0, 1);
@@ -89,9 +89,9 @@ __int64 __fastcall KeCpuPartitionMoveCpus(__int64 a1, __int64 a2, struct _KAFFIN
         v16 = v23;
         do
         {
-          v17 = *(v15 - 2);
+          v17 = (struct _KPROCESS *)*(v15 - 2);
           v15 = (_QWORD *)*v15;
-          KiAdjustProcessCpuSetsAfterCpuPartitionChange(v17, v12, Pool2, v16, 0LL);
+          KiAdjustProcessCpuSetsAfterCpuPartitionChange((__int64)v17, v12, Pool2, v16, 0LL);
           KiUpdateProcessAvailableCpuState(v17, 1);
           KiNotifyAvailableCpusChangeProcess(v17);
         }
@@ -104,9 +104,9 @@ __int64 __fastcall KeCpuPartitionMoveCpus(__int64 a1, __int64 a2, struct _KAFFIN
         v19 = v23;
         do
         {
-          v20 = *(v18 - 2);
+          v20 = (struct _KPROCESS *)*(v18 - 2);
           v18 = (_QWORD *)*v18;
-          KiAdjustProcessCpuSetsAfterCpuPartitionChange(v20, v12, Pool2, v19, 0LL);
+          KiAdjustProcessCpuSetsAfterCpuPartitionChange((__int64)v20, v12, Pool2, v19, 0LL);
           KiUpdateProcessAvailableCpuState(v20, 1);
           KiNotifyAvailableCpusChangeProcess(v20);
         }
@@ -117,7 +117,7 @@ __int64 __fastcall KeCpuPartitionMoveCpus(__int64 a1, __int64 a2, struct _KAFFIN
       if ( v5 == KiSystemCpuPartition || a1 == KiSystemCpuPartition )
       {
         KiUpdateSystemAvailableCpuState();
-        KiNotifyAvailableCpusChangeCpuPartition(KiSystemCpuPartition);
+        KiNotifyAvailableCpusChangeCpuPartition((_KCPU_PARTITION *volatile)KiSystemCpuPartition);
       }
       goto LABEL_24;
     }

@@ -16,7 +16,7 @@
 struct IUnknown *__fastcall winrt::WindowsUdk::System::UserProfile::UserProfilePersonalizationSettings::UserProfilePersonalizationSettings(
         struct IUnknown *this)
 {
-  __int64 (__fastcall *v3)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown *(__fastcall *v3)(struct IUnknown *, __int64 *); // [rsp+38h] [rbp+10h] BYREF
 
   _InterlockedIncrement64(&qword_18042D4A8);
   if ( winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::UserProfile::UserProfilePersonalizationSettings,winrt::Windows::Foundation::IActivationFactory> )

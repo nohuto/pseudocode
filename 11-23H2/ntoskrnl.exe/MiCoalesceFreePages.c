@@ -66,7 +66,7 @@ __int64 __fastcall MiCoalesceFreePages(__int64 a1)
   LONG *v36; // r14
   unsigned int i; // ebx
   ULONG_PTR v39; // r11
-  unsigned __int64 *v40; // rcx
+  _SLIST_ENTRY *v40; // rcx
   signed __int32 v41; // eax
   signed __int32 v42; // ett
   int v43; // r9d
@@ -172,7 +172,7 @@ LABEL_14:
   {
     goto LABEL_15;
   }
-  AbEntrySummary = KiAbTryReclaimOrphanedEntries(v6, (__int64)CurrentThread);
+  AbEntrySummary = KiAbTryReclaimOrphanedEntries(v6, CurrentThread);
   v16 = (volatile signed __int64 *)(v5 + 216);
   if ( AbEntrySummary )
   {
@@ -195,7 +195,7 @@ LABEL_15:
       while ( v42 != v41 );
       if ( (v41 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         CurrentThread = v47;
         v16 = (volatile signed __int64 *)(v5 + 216);
       }
@@ -232,14 +232,14 @@ LABEL_15:
   {
     if ( v22 == v2 )
     {
-      v40 = (unsigned __int64 *)(v22 + 16);
+      v40 = (_SLIST_ENTRY *)(v22 + 16);
       if ( (*(_BYTE *)(v22 + 34) & 7) != 0 )
       {
         MiSetOriginalPtePfnFromFreeList(v40);
       }
       else
       {
-        *v40 &= 0xFFFFFFFFFFFFFC1FuLL;
+        v40->Next = (_SLIST_ENTRY *)((unsigned __int64)v40->Next & 0xFFFFFFFFFFFFFC1FuLL);
       }
       goto LABEL_35;
     }
@@ -276,7 +276,7 @@ LABEL_35:
       goto LABEL_36;
     }
   }
-  MiReturnFreeZeroPage(v22, 512LL);
+  MiReturnFreeZeroPage(v22);
 LABEL_106:
   _InterlockedAnd64((volatile signed __int64 *)(v22 + 24), 0x7FFFFFFFFFFFFFFFuLL);
 LABEL_87:
@@ -286,7 +286,7 @@ LABEL_87:
     {
       if ( v7 != v2 )
       {
-        MiReturnFreeZeroPage(v7, 512LL);
+        MiReturnFreeZeroPage(v7);
         _InterlockedAnd64((volatile signed __int64 *)(v7 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       }
     }

@@ -12,18 +12,18 @@
  *     ?_GetMonitorFromHandle@MONITOR_MGR@@SAJPEAUHDXGMONITOR__@@PEAPEAVDXGMONITOR@@@Z
  */
 
-_QWORD *__fastcall MONITOR_MGR::AcquireMonitorExclusive(_QWORD *a1, struct HDXGMONITOR__ *a2)
+_QWORD *__fastcall MONITOR_MGR::AcquireMonitorExclusive(struct _GUID *a1, struct HDXGMONITOR__ *a2)
 {
   struct DXGMONITOR *v4; // [rsp+40h] [rbp+18h] BYREF
 
   v4 = 0LL;
   if ( (int)MONITOR_MGR::_GetMonitorFromHandle(a2, &v4) < 0 )
   {
-    *a1 = 0LL;
+    *(_QWORD *)&a1->Data1 = 0LL;
   }
   else
   {
     RESOURCE_LOCK<DXGMONITOR>::RESOURCE_LOCK<DXGMONITOR>(a1, (__int64)v4, 1);
   }
-  return a1;
+  return &a1->Data1;
 }

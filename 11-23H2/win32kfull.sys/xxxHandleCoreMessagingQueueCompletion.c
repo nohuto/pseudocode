@@ -10,21 +10,24 @@
  *     xxxSendMessage
  */
 
-ULONG64 __fastcall xxxHandleCoreMessagingQueueCompletion(__int64 a1, ULONG64 *a2, int a3)
+ULONG64 __fastcall xxxHandleCoreMessagingQueueCompletion(__int64 a1, _FILE_IO_COMPLETION_INFORMATION *a2, int a3)
 {
   __int64 v5; // rdi
   __int64 *v6; // rsi
   __int64 *v7; // rcx
   __int64 v8; // r14
-  struct tagQMSG *v9; // rax
-  ULONG64 v10; // rbx
+  unsigned __int64 v9; // rax
+  _QWORD *KeyContext; // rbx
   _QWORD *v11; // rcx
   ULONG64 result; // rax
-  __int128 v13; // [rsp+50h] [rbp-38h] BYREF
-  __int64 v14; // [rsp+60h] [rbp-28h]
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // r8
+  __int128 v16; // [rsp+50h] [rbp-38h] BYREF
+  __int64 v17; // [rsp+60h] [rbp-28h]
 
-  v13 = 0LL;
-  v14 = 0LL;
+  v16 = 0LL;
+  v17 = 0LL;
   v5 = 0LL;
   v6 = (__int64 *)((char *)KeGetPcr()->NtTib.Self[45].StackLimit + 8);
   v7 = v6;
@@ -36,7 +39,7 @@ ULONG64 __fastcall xxxHandleCoreMessagingQueueCompletion(__int64 a1, ULONG64 *a2
   if ( a3 && !v8 )
   {
     v9 = _PostTransformableMessageExtended(*(struct tagWND **)(a1 + 1512), 0x60u, 1uLL, 0LL, 0LL, 1);
-    if ( v9 < MmSystemRangeStart )
+    if ( v9 < (unsigned __int64)MmSystemRangeStart )
     {
       if ( (_DWORD)v9 )
       {
@@ -47,23 +50,23 @@ ULONG64 __fastcall xxxHandleCoreMessagingQueueCompletion(__int64 a1, ULONG64 *a2
     {
       goto LABEL_7;
     }
-    ThreadLock(*(_QWORD *)(a1 + 1512), (__int64)&v13);
-    xxxSendMessage(*(_QWORD *)(a1 + 1512), 96LL, 2LL);
-    ThreadUnlock1();
+    ThreadLock(*(_QWORD *)(a1 + 1512), (__int64)&v16);
+    xxxSendMessage(*(unsigned __int64 **)(a1 + 1512), 0x60u, 2LL, 0LL);
+    ThreadUnlock1(v14, v13, v15);
   }
 LABEL_7:
-  v10 = *a2;
+  KeyContext = a2->KeyContext;
   if ( !PsGetCurrentProcessWow64Process() )
   {
     v5 = 3LL;
   }
-  if ( (v5 & *a2) != 0 )
+  if ( (v5 & (__int64)a2->KeyContext) != 0 )
   {
     ExRaiseDatatypeMisalignment();
   }
-  v11 = (_QWORD *)v10;
+  v11 = KeyContext;
   result = MmUserProbeAddress;
-  if ( v10 >= MmUserProbeAddress )
+  if ( (unsigned __int64)KeyContext >= MmUserProbeAddress )
   {
     v11 = (_QWORD *)MmUserProbeAddress;
   }
@@ -72,6 +75,6 @@ LABEL_7:
   {
     v6 = (__int64 *)MmUserProbeAddress;
   }
-  *v6 = v10;
+  *v6 = (__int64)KeyContext;
   return result;
 }

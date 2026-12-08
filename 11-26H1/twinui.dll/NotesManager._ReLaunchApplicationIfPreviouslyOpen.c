@@ -30,7 +30,7 @@ __int64 __fastcall NotesManager::_ReLaunchApplicationIfPreviouslyOpen(NotesManag
   _WORD *v6; // rdx
   __int64 v7; // rcx
   char v9[8]; // [rsp+28h] [rbp-E0h] BYREF
-  _QWORD v10[4]; // [rsp+30h] [rbp-D8h] BYREF
+  RTL_SRWLOCK v10[4]; // [rsp+30h] [rbp-D8h] BYREF
   __int64 v11; // [rsp+50h] [rbp-B8h]
   const wchar_t *v12; // [rsp+58h] [rbp-B0h]
   _BYTE v13[40]; // [rsp+60h] [rbp-A8h] BYREF

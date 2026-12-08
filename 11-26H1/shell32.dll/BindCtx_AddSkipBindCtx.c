@@ -27,7 +27,7 @@ __int64 __fastcall BindCtx_AddSkipBindCtx(struct IBindCtx *a1, const struct _GUI
       BindCtx = SHAddSkipBindCtx(*a3, (struct IUnknown *)(((unsigned __int64)v8 + 8) & -(__int64)(v8 != 0LL)));
       if ( BindCtx < 0 )
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)a3);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)a3);
       }
     }
     CDummyUnknown::Release(v8);

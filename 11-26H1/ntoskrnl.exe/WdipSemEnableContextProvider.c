@@ -101,7 +101,7 @@ LABEL_14:
     || (v18 = qword_140F06FE8,
         v18 != _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140F06FE8, v17, qword_140F06FE8)) )
   {
-    ExfReleasePushLock(&qword_140F06FE8);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&qword_140F06FE8);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140F06FE8);
   KeLeaveCriticalRegion();

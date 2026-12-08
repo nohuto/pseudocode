@@ -10,11 +10,11 @@ void __fastcall CPrivacyUIController::_CloseAndWaitTimer(CPrivacyUIController *t
 {
   _TP_TIMER *v2; // rcx
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x25u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x25u, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids);
   }
   v2 = (_TP_TIMER *)*((_QWORD *)this + 11);
   if ( v2 )

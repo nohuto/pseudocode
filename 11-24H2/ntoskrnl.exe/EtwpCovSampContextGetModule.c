@@ -50,7 +50,7 @@ __int64 __fastcall EtwpCovSampContextGetModule(
   size_t v21; // rdx
   __int64 v22; // rax
   int v23; // eax
-  int v24; // ecx
+  __int64 v24; // rcx
   unsigned int v25; // r8d
   unsigned int v26; // r8d
   unsigned int v27; // edi
@@ -129,7 +129,7 @@ __int64 __fastcall EtwpCovSampContextGetModule(
   __m128i v101; // [rsp+D8h] [rbp-50h]
   unsigned __int64 v104; // [rsp+150h] [rbp+28h]
   unsigned __int64 v105; // [rsp+150h] [rbp+28h]
-  char *v106; // [rsp+150h] [rbp+28h]
+  __int64 v106; // [rsp+150h] [rbp+28h]
   int v107; // [rsp+150h] [rbp+28h]
   __int64 m; // [rsp+150h] [rbp+28h]
   __int64 v109; // [rsp+150h] [rbp+28h]
@@ -201,7 +201,7 @@ __int64 __fastcall EtwpCovSampContextGetModule(
     ProcessForExeModule(a1, a3, *a6, v79);
     if ( _InterlockedCompareExchange64(v16, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(a1 + 1176);
+      ExfReleasePushLockShared((signed __int64 *)(a1 + 1176));
     }
     KeAbPostRelease(a1 + 1176);
     KeLeaveCriticalRegion();
@@ -217,7 +217,7 @@ __int64 __fastcall EtwpCovSampContextGetModule(
   v90 = v19;
   if ( _InterlockedCompareExchange64(v16, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(a1 + 1176);
+    ExfReleasePushLockShared((signed __int64 *)(a1 + 1176));
   }
   KeAbPostRelease(a1 + 1176);
   KeLeaveCriticalRegion();
@@ -265,7 +265,7 @@ LABEL_21:
   v23 = v79;
   if ( !v79 )
   {
-    v24 = 0;
+    LODWORD(v24) = 0;
     goto LABEL_42;
   }
 LABEL_34:
@@ -279,25 +279,25 @@ LABEL_34:
   v25 = *(_DWORD *)(a1 + 1624);
   if ( v25 )
   {
-    v24 = EtwpCovSampCheckForSegments(v96, a1 + 1304, v25);
+    LODWORD(v24) = EtwpCovSampCheckForSegments(v96, a1 + 1304, v25);
   }
   else
   {
-    v24 = v84;
+    LODWORD(v24) = v84;
   }
-  if ( v24 )
+  if ( (_DWORD)v24 )
   {
     v26 = *(_DWORD *)(a1 + 1628);
     if ( v26 )
     {
-      v24 = EtwpCovSampCheckForSegments(v96, a1 + 1464, v26) == 0;
+      v24 = (unsigned int)EtwpCovSampCheckForSegments(v96, a1 + 1464, v26) == 0;
     }
   }
   v23 = v79;
 LABEL_42:
-  if ( v24 || v23 )
+  if ( (_DWORD)v24 || v23 )
   {
-    *((_DWORD *)v10 + 30) ^= (*((_DWORD *)v10 + 30) ^ (v24 << 16)) & 0x10000;
+    *((_DWORD *)v10 + 30) ^= (*((_DWORD *)v10 + 30) ^ ((_DWORD)v24 << 16)) & 0x10000;
     v27 = *((_DWORD *)v10 + 10);
     LODWORD(v104) = *((_DWORD *)v10 + 9);
     HIDWORD(v104) = *((_DWORD *)v10 + 8);
@@ -332,11 +332,11 @@ LABEL_42:
   v34 = KeGetCurrentThread();
   --v34->KernelApcDisable;
   v35 = (char *)KeAbPreAcquire((__int64)v16, 0LL);
-  v106 = v35;
+  v106 = (__int64)v35;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v16, 0LL) )
   {
     ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v16, v35, (__int64)v16);
-    v35 = v106;
+    v35 = (char *)v106;
   }
   if ( v35 )
   {

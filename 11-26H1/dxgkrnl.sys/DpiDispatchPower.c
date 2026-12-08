@@ -32,7 +32,7 @@ __int64 __fastcall DpiDispatchPower(__int64 a1, _IRP *a2)
 
   if ( bTracingEnabled )
   {
-    EtwStackLocation = LoadEtwStackLocation(v16, (__int64)a2);
+    EtwStackLocation = LoadEtwStackLocation(v16, a2);
     v17 = *(_OWORD *)EtwStackLocation;
     v18 = *((_OWORD *)EtwStackLocation + 1);
     v19 = *((_OWORD *)EtwStackLocation + 2);

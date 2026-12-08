@@ -21,7 +21,7 @@ __int64 *__fastcall JointResize::TryGetTileIdForApplicationView(__int64 a1, __in
   _QWORD *v4; // rax
   unsigned __int64 v5; // rdx
   __int64 v6; // rbx
-  __int64 *v7; // rax
+  struct IUnknown *v7; // rax
   __int64 v8; // rcx
   __int64 v10; // [rsp+20h] [rbp-58h] BYREF
   unsigned __int16 *v11; // [rsp+28h] [rbp-50h] BYREF
@@ -55,9 +55,9 @@ LABEL_8:
     try
     {
       winrt::param::hstring::hstring((winrt::param::hstring *)v14, v11);
-      v7 = (__int64 *)winrt::WindowsUdk::UI::StartScreen::TileId::FromAppUserModelId(
-                        (const struct winrt::param::hstring *)v12,
-                        v14);
+      v7 = (struct IUnknown *)winrt::WindowsUdk::UI::StartScreen::TileId::FromAppUserModelId(
+                                (const struct winrt::param::hstring *)v12,
+                                v14);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v10, v7);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v12);
     }

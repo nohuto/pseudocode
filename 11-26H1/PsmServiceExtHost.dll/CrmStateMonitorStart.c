@@ -384,6 +384,6 @@ LABEL_100:
   {
     v4 = ready;
   }
-  CrmLogStateMonitorStart((int *)CallbackContext, (__int64)v42, v4);
+  CrmLogStateMonitorStart(CallbackContext, (__int64)v42, v4);
   return v4;
 }

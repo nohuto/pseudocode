@@ -1973,7 +1973,7 @@ LABEL_117:
                   }
                   v1219 = 0LL;
                   dword_1801E9368 = v94;
-                  ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+                  ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
                   v110 = 0LL;
                   if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
                   {

@@ -8,7 +8,7 @@
  *     KeYieldProcessorEx
  */
 
-__int64 __fastcall KiCpuPartitionUpdatePrcbs(__int64 a1, __int64 a2)
+__int64 __fastcall KiCpuPartitionUpdatePrcbs(__int64 a1, struct _KAFFINITY_EX *a2)
 {
   unsigned __int16 *v2; // rax
   __int64 Prcb; // rbx
@@ -20,13 +20,13 @@ __int64 __fastcall KiCpuPartitionUpdatePrcbs(__int64 a1, __int64 a2)
   unsigned int v10; // [rsp+68h] [rbp+28h] BYREF
   int v11; // [rsp+70h] [rbp+30h] BYREF
 
-  v2 = *(unsigned __int16 **)(a2 + 8);
+  v2 = (unsigned __int16 *)a2->Bitmap[0];
   v8 = 0;
   v9 = 0;
   v10 = 0;
   v7 = 0;
   v6[1] = v2;
-  v6[0] = (unsigned __int16 *)a2;
+  v6[0] = &a2->Count;
   while ( 1 )
   {
     result = KeEnumerateNextProcessor(&v10, v6);

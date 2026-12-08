@@ -28,7 +28,7 @@ __int64 __fastcall PublishApoTelemetry(CEndpointStoreCache *a1, struct _GUID *a2
   unsigned int v5; // ebx
   struct CEndpointStore *v6; // rcx
   __int64 v7; // r8
-  _QWORD *v9; // rax
+  IMMDevice *v9; // rax
   __int64 v10; // rdx
   __int64 v11; // rcx
   int v12; // eax
@@ -60,7 +60,7 @@ __int64 __fastcall PublishApoTelemetry(CEndpointStoreCache *a1, struct _GUID *a2
   if ( !_InterlockedCompareExchange((volatile signed __int32 *)v16 + 65, 1, 0) )
   {
     v17 = 0LL;
-    v9 = (_QWORD *)wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::put(&v17);
+    v9 = (IMMDevice *)wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::put(&v17);
     v12 = _AllocString<CTCoAllocPolicy>(v11, v10, (const WCHAR *)a1, v9);
     v5 = v12;
     if ( v12 >= 0 )

@@ -98,7 +98,10 @@ __int64 __fastcall EmonAddProfileSource(unsigned __int8 *a1, _DWORD *a2)
     v24 = -1073741823;
     if ( v27 && *(_DWORD *)(v27 + 304) == *(_DWORD *)(v12 + 304) )
     {
-      RtlOrAffinityEx((struct _KAFFINITY_EX *)(v27 + 32), (struct _KAFFINITY_EX *)(v12 + 32), v27 + 32);
+      RtlOrAffinityEx(
+        (struct _KAFFINITY_EX *)(v27 + 32),
+        (struct _KAFFINITY_EX *)(v12 + 32),
+        (struct _KAFFINITY_EX *)(v27 + 32));
       if ( a2 )
       {
         *a2 = *v23;

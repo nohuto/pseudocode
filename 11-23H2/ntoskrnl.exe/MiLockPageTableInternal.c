@@ -73,7 +73,7 @@ __int64 __fastcall MiLockPageTableInternal(__int64 a1, unsigned __int64 a2, char
   unsigned int v5; // esi
   char v6; // dl
   signed __int64 v8; // rcx
-  unsigned int v9; // ebx
+  int v9; // ebx
   unsigned __int64 v10; // rdx
   int v11; // ebp
   unsigned __int64 v12; // rdx
@@ -141,7 +141,7 @@ __int64 __fastcall MiLockPageTableInternal(__int64 a1, unsigned __int64 a2, char
     }
     SelfmapLockHandle->LockQueue.Lock = v22;
     SelfmapLockHandle->LockQueue.Next = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
     {
       KiAcquireQueuedSpinLockInstrumented((__int64)SelfmapLockHandle, (volatile __int64 *)v22);
       return 1LL;
@@ -149,7 +149,7 @@ __int64 __fastcall MiLockPageTableInternal(__int64 a1, unsigned __int64 a2, char
     v24 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v22, (__int64)SelfmapLockHandle);
     if ( v24 )
     {
-      KxWaitForLockOwnerShip((__int64)SelfmapLockHandle, v24);
+      KxWaitForLockOwnerShip(SelfmapLockHandle, v24);
       return 1LL;
     }
     return 1LL;
@@ -281,7 +281,7 @@ LABEL_3:
               && (HvlEnlightenments & 0x40) != 0
               && KiCheckVpBackingLongSpinWaitHypercall() )
             {
-              HvlNotifyLongSpinWait(v9);
+              HvlNotifyLongSpinWait();
             }
             else
             {

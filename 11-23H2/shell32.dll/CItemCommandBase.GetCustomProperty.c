@@ -19,7 +19,7 @@ __int64 __fastcall CItemCommandBase::GetCustomProperty(
   __int64 (__fastcall *v8)(char *, HSTRING, __int64 *); // rdi
   __int64 *v9; // rbx
   __int64 v11; // [rsp+70h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+80h] [rbp+18h] BYREF
+  struct _GUID v12; // [rsp+80h] [rbp+18h] BYREF
 
   *a3 = 0LL;
   v3 = (char *)this - 64;

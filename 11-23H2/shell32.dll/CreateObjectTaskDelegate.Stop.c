@@ -30,7 +30,7 @@ __int64 __fastcall CreateObjectTaskDelegate::Stop(CreateObjectTaskDelegate *this
   v5 = v4;
   if ( v4 >= 0 )
   {
-    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this + 2);
+    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this + 2);
     wil::ActivityBase<CoCreateInstanceAsSystemTaskServerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
       (__int64 *)v8,
       v6);

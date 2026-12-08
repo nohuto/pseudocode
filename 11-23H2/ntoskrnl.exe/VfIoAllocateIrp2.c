@@ -14,7 +14,7 @@ __int64 __fastcall VfIoAllocateIrp2(unsigned __int64 a1, _OWORD *a2)
   result = (unsigned int)VfIoDisabled;
   if ( !VfIoDisabled )
   {
-    result = (__int64)VfPacketCreateAndLock(a1);
+    result = (__int64)VfPacketCreateAndLock((IRP *)a1);
     if ( result )
     {
       _InterlockedIncrement((volatile signed __int32 *)(result + 20));

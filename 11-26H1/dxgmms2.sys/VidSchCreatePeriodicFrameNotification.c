@@ -176,7 +176,7 @@ LABEL_22:
       }
       v25 = v39;
       v29 = VidSchCalculatePeriodicMonitoredFenceTimerDueTime(*(_QWORD *)(v9 + 44368), v39, Pool2[2], -1);
-      Timer = ExAllocateTimer(VidSchPeriodicMonitoredFenceTimerCallback, Pool2, 4u);
+      Timer = ExAllocateTimer((PEXT_CALLBACK)VidSchPeriodicMonitoredFenceTimerCallback, Pool2, 4u);
       Pool2[5] = Timer;
       if ( !Timer )
       {

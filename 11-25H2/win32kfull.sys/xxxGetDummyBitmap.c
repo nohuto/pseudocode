@@ -15,8 +15,8 @@
 
 HSURF __fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLIPBDATA *a2)
 {
-  __int64 v4; // rbx
-  __int64 ClipboardData; // rbp
+  void *v4; // rbx
+  void *ClipboardData; // rbp
   struct tagCLIP *ClipFormat; // rax
   HSURF result; // rax
   struct tagCLIP *v8; // rax
@@ -31,15 +31,15 @@ HSURF __fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   ClipboardData = 0LL;
   if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 21056) + 7004LL) & 1) != 0 )
   {
-    ClipboardData = xxxGetClipboardData(a1, 9u);
+    ClipboardData = xxxGetClipboardData((struct tagTHREADINFO **)a1, 9u, (__int64)a2);
   }
   ClipFormat = FindClipFormat(a1, 0x11u, 1);
   if ( ClipFormat )
   {
     if ( *((_QWORD *)ClipFormat + 1) != 2LL )
     {
-      result = (HSURF)xxxGetClipboardData(a1, 0x11u);
-      v4 = (__int64)result;
+      result = (HSURF)xxxGetClipboardData((struct tagTHREADINFO **)a1, 0x11u, (__int64)a2);
+      v4 = result;
       if ( result )
       {
         *(_DWORD *)a2 = 17;
@@ -51,7 +51,7 @@ HSURF __fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   v8 = FindClipFormat(a1, 8u, 1);
   if ( v8 && *((_QWORD *)v8 + 1) != 2LL )
   {
-    v4 = xxxGetClipboardData(a1, 8u);
+    v4 = xxxGetClipboardData((struct tagTHREADINFO **)a1, 8u, (__int64)a2);
   }
   if ( !v4 )
   {
@@ -59,7 +59,7 @@ HSURF __fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   }
   BugCheckParameter3[1] = 0LL;
   BugCheckParameter3[0] = -1LL;
-  v9 = HMValidateHandleNoRip(v4, 6);
+  v9 = HMValidateHandleNoRip((__int64)v4, 6);
   if ( !v9 )
   {
     Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3);
@@ -67,7 +67,7 @@ HSURF __fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   }
   v10 = PtiCurrent();
   Win32HM_LockIntoThread<1>((__int64)v10, v9, (__int64 *)BugCheckParameter3);
-  v11 = xxxDIBtoBMP((struct tagBITMAPINFO *)(v9 + 20), ClipboardData, *(_DWORD *)(v9 + 16));
+  v11 = xxxDIBtoBMP((struct tagBITMAPINFO *)(v9 + 20), (__int64)ClipboardData, *(_DWORD *)(v9 + 16));
   if ( v11 )
   {
     v12 = FindClipFormat(a1, 2u, 1);

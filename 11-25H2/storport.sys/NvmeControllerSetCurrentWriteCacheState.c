@@ -49,6 +49,6 @@ __int64 __fastcall NvmeControllerSetCurrentWriteCacheState(_SLIST_HEADER *System
   {
     v5 = -1073741637;
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)v4);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, v4);
   return v5;
 }

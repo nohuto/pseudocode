@@ -34,9 +34,9 @@ __int64 __fastcall BroadcastDVRComponent::SetMicrophoneCaptureState(
   char v19; // [rsp+40h] [rbp-10h]
   char v20; // [rsp+41h] [rbp-Fh]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
-  volatile signed __int32 *v22; // [rsp+70h] [rbp+20h] BYREF
+  BroadcastDVRComponent *v22; // [rsp+70h] [rbp+20h] BYREF
 
-  v22 = (volatile signed __int32 *)this;
+  v22 = this;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v22);
   if ( *((_BYTE *)this + 432) && IsAllowedSku() && BroadcastDVRComponent::IsMRPInstalled(v8) )
   {
@@ -47,11 +47,11 @@ __int64 __fastcall BroadcastDVRComponent::SetMicrophoneCaptureState(
     v20 = a4;
     v9 = *((_DWORD *)this + 60);
     v10 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_5bb7faa24d55580d837ad648107af7b9_____lambda_5bb7faa24d55580d837ad648107af7b9___(
-            &v22,
+            (volatile signed __int32 **)&v22,
             (__int64)v18);
     v11 = (__int64)*v10;
     *v10 = 0LL;
-    v12 = v22;
+    v12 = (volatile signed __int32 *)v22;
     if ( v22 )
     {
       v22 = 0LL;

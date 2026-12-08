@@ -14,7 +14,7 @@ __int64 __fastcall GetWindowIcon(__int64 a1, int a2)
   __int64 v5; // rcx
   struct tagCURSOR *v6; // rax
   __int64 v7; // rax
-  struct tagCURSOR *v8; // rax
+  __int64 *v8; // rax
 
   v2 = *(_QWORD *)(a1 + 40);
   if ( a2 == 1 )
@@ -31,9 +31,9 @@ __int64 __fastcall GetWindowIcon(__int64 a1, int a2)
        ? (v6 = *(struct tagCURSOR **)(v7 + 112))
        : (v6 = *(struct tagCURSOR **)(v7 + 80)),
          v6 || (v6 = (struct tagCURSOR *)qword_1C035FD30) != 0LL))
-    && (v8 = _DuplicateCursor(v6)) != 0LL )
+    && (v8 = (__int64 *)_DuplicateCursor(v6)) != 0LL )
   {
-    return *(_QWORD *)v8;
+    return *v8;
   }
   else
   {

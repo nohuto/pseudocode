@@ -26,8 +26,8 @@ __int64 __fastcall CAccent::ValidateVisual(CAccent *this)
   int v7; // edx
   signed __int32 updated; // ebp
   unsigned int v10; // eax
-  int v11; // [rsp+58h] [rbp+10h] BYREF
-  int v12; // [rsp+60h] [rbp+18h] BYREF
+  struct tagPOINT v11; // [rsp+58h] [rbp+10h] BYREF
+  struct tagPOINT v12; // [rsp+60h] [rbp+18h] BYREF
 
   v2 = (char *)this + 32;
   if ( CAccent::_IsAcrylicBlurEnabledAndAllowed(this) )

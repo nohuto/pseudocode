@@ -128,7 +128,7 @@ LABEL_21:
               {
                 if ( *((_DWORD *)DeviceExtension + 126) )
                 {
-                  v14 = DpiLdaPowerUpAdapterInChain((__int64)v5, (__int64)Irp);
+                  v14 = DpiLdaPowerUpAdapterInChain(v5, Irp);
                 }
                 else
                 {
@@ -292,7 +292,7 @@ LABEL_108:
         {
           DpiSetDevicePowerTransitionStateAtPassiveLevel(v18, 0, 1);
         }
-        DpiRequestIoPowerState(*(_QWORD *)(v18 + 24), 4, v29, 0);
+        DpiRequestIoPowerState(*(PDEVICE_OBJECT *)(v18 + 24), 4, v29, 0);
         DxgkCompletePnPTransition(started);
         if ( (char *)v18 != DeviceExtension )
         {
@@ -354,7 +354,7 @@ LABEL_53:
   if ( LowPart > 1 && !DpiIsPowerRuntimeDStateTransition((__int64)DeviceExtension) )
   {
     v36.QuadPart = -300000000LL;
-    DpiFdoStopMiracastSession((__int64)v5, 1, &v36, 0x83u);
+    DpiFdoStopMiracastSession(v5, 1, &v36, 0x83u);
   }
   KeEnterCriticalRegion();
   if ( DeviceExtension[484] )
@@ -364,7 +364,7 @@ LABEL_53:
   ExAcquireResourceExclusiveLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
   if ( LowPart <= *((_DWORD *)DeviceExtension + 71)
     || (*((_DWORD *)DeviceExtension + 126)
-      ? (v8 = DpiLdaPowerDownAllAdaptersInChain((__int64)v5, (__int64)Irp))
+      ? (v8 = DpiLdaPowerDownAllAdaptersInChain(v5, Irp))
       : (v8 = DpiFdoSetAdapterPowerState(
                 v5,
                 (POWER_STATE)LowPart,

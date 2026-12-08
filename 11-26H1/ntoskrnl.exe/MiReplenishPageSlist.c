@@ -44,7 +44,7 @@ unsigned __int64 __fastcall MiReplenishPageSlist(__int64 a1, int a2, unsigned in
   __int64 v23; // r8
   __int64 BugCheckParameter4; // r12
   unsigned __int64 v25; // rsi
-  int v26; // edi
+  unsigned int v26; // edi
   __int64 v27; // rbp
   __int64 v28; // rdx
   _WORD *v29; // rdi
@@ -86,7 +86,7 @@ unsigned __int64 __fastcall MiReplenishPageSlist(__int64 a1, int a2, unsigned in
   _WORD *v65; // [rsp+50h] [rbp-A8h]
   unsigned int v66; // [rsp+58h] [rbp-A0h]
   PSLIST_ENTRY ListEntry; // [rsp+60h] [rbp-98h]
-  __int64 v68; // [rsp+68h] [rbp-90h]
+  unsigned __int64 v68; // [rsp+68h] [rbp-90h]
   __int64 *v69; // [rsp+70h] [rbp-88h]
   __int64 v70; // [rsp+78h] [rbp-80h]
   __int64 v71; // [rsp+80h] [rbp-78h]
@@ -417,11 +417,11 @@ unsigned __int64 __fastcall MiReplenishPageSlist(__int64 a1, int a2, unsigned in
           result = v68;
           if ( v20 == 1 )
           {
-            _InterlockedDecrement64((volatile signed __int64 *)&v29[(unsigned __int64)v68 / 2]);
+            _InterlockedDecrement64((volatile signed __int64 *)&v29[v68 / 2]);
           }
           else
           {
-            _InterlockedAdd64((volatile signed __int64 *)&v29[(unsigned __int64)v68 / 2], v40);
+            _InterlockedAdd64((volatile signed __int64 *)&v29[v68 / 2], v40);
           }
           _InterlockedAdd64((volatile signed __int64 *)(v33 + 8 * v39 + 3080), v40);
           if ( (unsigned __int8)byte_140E2DAD8 > 1u )

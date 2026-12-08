@@ -19,11 +19,11 @@ void __fastcall CScopeDialog::~CScopeDialog(CScopeDialog *this)
   *((_QWORD *)this + 2) = &CScopeDialog::`vftable'{for `IServiceProvider'};
   *((_QWORD *)this + 3) = &CScopeDialog::`vftable'{for `ICommDlgBrowser'};
   *((_QWORD *)this + 4) = &CScopeDialog::`vftable'{for `INameSpaceTreeAccessible'};
-  SafeRelease<IViewSettings>((__int64 *)this + 23);
+  SafeRelease<IViewSettings>((IUnknown *)this + 23);
   CoTaskMemFree(*((LPVOID *)this + 12));
   CoTaskMemFree(*((LPVOID *)this + 13));
-  SafeRelease<IViewSettings>((__int64 *)this + 18);
-  SafeRelease<IViewSettings>((__int64 *)this + 19);
+  SafeRelease<IViewSettings>((IUnknown *)this + 18);
+  SafeRelease<IViewSettings>((IUnknown *)this + 19);
   v2 = *((_QWORD *)this + 27);
   *((_QWORD *)this + 27) = 0LL;
   if ( v2 )

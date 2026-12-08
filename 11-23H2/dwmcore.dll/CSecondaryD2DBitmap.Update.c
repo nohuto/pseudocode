@@ -140,7 +140,7 @@ LABEL_6:
   {
     PixelFormatSize = GetPixelFormatSize(v14);
     McTemplateU0qqqq_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_BITMAPCOPYEVENT,
       (unsigned int)(v32.right - v32.left),
       v32.bottom - v32.top,

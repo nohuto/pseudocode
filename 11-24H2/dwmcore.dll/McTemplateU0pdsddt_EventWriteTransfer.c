@@ -72,7 +72,7 @@ ULONG __fastcall McTemplateU0pdsddt_EventWriteTransfer(
   v24 = &a8;
   v25 = 4LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_EFFECT_COMPILE_Info,
            0LL,
            7u,

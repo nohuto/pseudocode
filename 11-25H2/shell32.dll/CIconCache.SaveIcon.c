@@ -43,7 +43,7 @@ __int64 __fastcall CIconCache::SaveIcon(CIconCache *this, int a2, unsigned int a
   int v30; // eax
   bool v31; // [rsp+30h] [rbp-79h] BYREF
   HBITMAP v32; // [rsp+38h] [rbp-71h] BYREF
-  LONG v33[2]; // [rsp+40h] [rbp-69h] BYREF
+  struct tagSIZE v33; // [rsp+40h] [rbp-69h] BYREF
   __int64 v34; // [rsp+48h] [rbp-61h] BYREF
   ICONINFO piconinfo; // [rsp+50h] [rbp-59h] BYREF
   LPITEMIDLIST pidl[2]; // [rsp+70h] [rbp-39h] BYREF
@@ -184,9 +184,9 @@ LABEL_11:
         }
         else
         {
-          v33[0] = a3;
-          v33[1] = a3;
-          v29 = CreateBitmapFromIcon(a4, 0, v22, v33, &v32);
+          v33.cx = a3;
+          v33.cy = a3;
+          v29 = CreateBitmapFromIcon(a4, 0, v22, &v33, &v32);
         }
         v21 = v32;
         ThreadIconCache = v29;

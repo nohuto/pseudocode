@@ -19,9 +19,9 @@
 void __fastcall winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager::InitializeDeviceLoading(
         winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager *this)
 {
-  __int64 *v2; // rdi
+  RTL_SRWLOCK *v2; // rdi
   __int64 *AllAsync; // rax
-  __int64 v4; // rcx
+  RTL_SRWLOCK v4; // rcx
   signed int v5; // eax
   const char *v6; // r9
   __int64 v7; // [rsp+20h] [rbp-28h] BYREF
@@ -31,7 +31,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::Discoverability
   __int64 v11; // [rsp+58h] [rbp+10h] BYREF
 
   v10 = 0LL;
-  v2 = (__int64 *)((char *)this + 440);
+  v2 = (RTL_SRWLOCK *)((char *)this + 440);
   if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 55, &v10) )
   {
     winrt::param::hstring::hstring(
@@ -50,10 +50,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::Discoverability
       winrt::Windows::Foundation::AsyncOperationCompletedHandler_winrt::Windows::Devices::Enumeration::DeviceInformationCollection_::AsyncOperationCompletedHandler_winrt::Windows::Devices::Enumeration::DeviceInformationCollection___lambda_aa297103944b40500ac49b04ee807ad8___(
         &v11,
         (__int64)this);
-      v4 = *v2;
+      v4.Ptr = v2->Ptr;
       LODWORD(v7) = 0;
       v8 = 0LL;
-      v5 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v4 + 48LL))(v4, v11);
+      v5 = (*(__int64 (__fastcall **)(RTL_SRWLOCK, __int64))(*(_QWORD *)v4.Ptr + 48LL))(v4, v11);
       winrt::check_hresult((signed int *)&v10, v5, (unsigned int *)&v7);
       if ( v11 )
       {
@@ -65,7 +65,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::Discoverability
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x1AB,
-        (unsigned int)"pcshell\\twinui\\discoverabilitymanager\\lib\\discoverabilitymanager.cpp",
+        (__int64)"pcshell\\twinui\\discoverabilitymanager\\lib\\discoverabilitymanager.cpp",
         v6);
     }
   }

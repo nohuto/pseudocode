@@ -35,15 +35,15 @@ char __fastcall KiDetectKvaLeakage(__int64 a1)
   v4 = (KiFeatureSettings & 0x20000000) != 0;
   v5 = (KiFeatureSimulations & 0x10) != 0;
   v12 = 0LL;
-  KiDetectHardwareSpecControlFeatures(a1, 0LL, &v11, 0LL);
+  KiDetectHardwareSpecControlFeatures((struct _KPRCB *)a1, 0LL, &v11, 0LL);
   v6 = 1;
   v8 = (v11 & 0x8000) != 0
-    && KiIsBranchConfusionMitigationDesired(a1, &v11)
+    && KiIsBranchConfusionMitigationDesired((struct _KPRCB *)a1, &v11)
     && KiIsBranchConfusionMitigationSupported(v7, &v11);
   v12 = 0LL;
   v11 = 0LL;
-  KiDetectHardwareSpecControlFeatures(a1, 0LL, &v11, 0LL);
-  if ( (v11 & 0x8000000) == 0 || !KiIsTsaMitigationDesired() || !KiIsTsaMitigationSupported(a1) )
+  KiDetectHardwareSpecControlFeatures((struct _KPRCB *)a1, 0LL, &v11, 0LL);
+  if ( (v11 & 0x8000000) == 0 || !KiIsTsaMitigationDesired() || !KiIsTsaMitigationSupported((struct _KPRCB *)a1) )
   {
     v6 = 0;
   }

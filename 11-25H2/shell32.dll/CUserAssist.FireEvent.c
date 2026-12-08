@@ -70,13 +70,17 @@ __int64 __fastcall CUserAssist::FireEvent(ULONGLONG a1, struct _GUID *a2, __int6
       while ( v11 < 4 )
       {
         ppszPath.Ptr = 0LL;
-        if ( SHGetKnownFolderPath((const KNOWNFOLDERID *const)&unk_18075E120 + v11, 0x5000u, 0LL, (PWSTR *)&ppszPath) >= 0 )
+        if ( SHGetKnownFolderPath(
+               (const KNOWNFOLDERID *const)&qword_18075E120[2 * v11],
+               0x5000u,
+               0LL,
+               (PWSTR *)&ppszPath) >= 0 )
         {
           v12 = PathCommonPrefixW_0((LPCWSTR)ppszPath.Ptr, pszFile2, 0LL);
           v13 = v12;
           if ( v12 && v12 == lstrlenW_0((LPCWSTR)ppszPath.Ptr) )
           {
-            StringFromGUID2((const GUID *const)&unk_18075E120 + v11, sz, 2084);
+            StringFromGUID2((const GUID *const)&qword_18075E120[2 * v11], sz, 2084);
             StringCchCatW(sz, 2084LL, (char *)&pszFile2[v13]);
             v9 = 1;
           }

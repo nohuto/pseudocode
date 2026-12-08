@@ -15,7 +15,7 @@ __int64 __fastcall RaidAdapterQuerySystemPowerCompletionRoutine(__int64 a1, __in
   NTSTATUS v5; // ebx
   PIRP *Irp; // [rsp+28h] [rbp-10h]
 
-  RaidAdapter = GetRaidAdapter(a1);
+  RaidAdapter = GetRaidAdapter((_DEVICE_OBJECT *)a1);
   v4 = RaidAdapter;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
@@ -38,7 +38,7 @@ __int64 __fastcall RaidAdapterQuerySystemPowerCompletionRoutine(__int64 a1, __in
                *((PDEVICE_OBJECT *)v4 + 1),
                3u,
                DevicePowerStateTable[*(int *)(*(_QWORD *)(a2 + 184) + 24LL)],
-               RaidAdapterQueryDevicePowerCompletionRoutine,
+               (PREQUEST_POWER_COMPLETE)RaidAdapterQueryDevicePowerCompletionRoutine,
                (PVOID)a2,
                0LL),
         v5 < 0) )

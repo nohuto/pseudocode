@@ -11,7 +11,7 @@
  *     memcpy_0
  */
 
-__int64 __fastcall CIDLNode::_GetKid(__int64 a1, _WORD *a2)
+__int64 __fastcall CIDLNode::_GetKid(__int64 a1, ITEMIDLIST *a2)
 {
   unsigned __int64 v3; // rcx
   unsigned __int64 v4; // rcx
@@ -26,10 +26,10 @@ __int64 __fastcall CIDLNode::_GetKid(__int64 a1, _WORD *a2)
   __int64 **v14; // [rsp+40h] [rbp+10h] BYREF
   __int64 v15; // [rsp+48h] [rbp+18h]
 
-  if ( *a2 >= 2u )
+  if ( a2->mkid.cb >= 2u )
   {
-    v3 = (unsigned __int16)*a2 + 17LL;
-    if ( v3 < (unsigned __int64)(unsigned __int16)*a2 + 2 )
+    v3 = a2->mkid.cb + 17LL;
+    if ( v3 < (unsigned __int64)a2->mkid.cb + 2 )
     {
       v3 = 0xFFFFFFFFFFFFFF0LL;
     }
@@ -39,7 +39,7 @@ __int64 __fastcall CIDLNode::_GetKid(__int64 a1, _WORD *a2)
     v13 = v12;
     if ( v12 )
     {
-      memcpy_0(v12, a2, (unsigned __int16)*a2);
+      memcpy_0(v12, a2, a2->mkid.cb);
       *(_WORD *)((char *)v12 + LOWORD(v12[0])) = 0;
       v14 = (__int64 **)(a1 + 32);
       v15 = 0LL;

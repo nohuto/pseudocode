@@ -58,7 +58,7 @@ void __fastcall IommupHvFlushDomainTbs(__int64 a1, unsigned __int64 a2, __int64 
       if ( (_DWORD)v10 )
       {
         LOBYTE(v16) = 1;
-        ((void (__fastcall *)(_QWORD, __int64, _QWORD, __int64 *, int))qword_140C62658)(0LL, v10, v5, v18, v16);
+        qword_140C62658(0LL, v10, v5, v18, v16);
       }
       else if ( !v9 )
       {

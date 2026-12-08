@@ -16,7 +16,7 @@ __int64 __fastcall CImageDownloader::SetImageDownloadedCallback(
   RTL_SRWLOCK *v5; // [rsp+30h] [rbp+8h] BYREF
 
   wil::AcquireSRWLockExclusive(&v5, (RTL_SRWLOCK *)this + 8);
-  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 12, (__int64)a2);
+  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((RTL_SRWLOCK *)this + 12, (struct INamedPropertyStore *)a2);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v5);
   return 0LL;
 }

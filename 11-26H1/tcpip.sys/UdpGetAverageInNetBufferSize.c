@@ -27,8 +27,8 @@ unsigned __int64 UdpGetAverageInNetBufferSize()
   MaximumProcessorCount = KeQueryMaximumProcessorCountEx(0xFFFFu);
   v2 = 0LL;
   v3 = 0LL;
-  v4 = InetFindAndReferenceAf((__int64)&UdpInetTransport, 2u);
-  v5 = InetFindAndReferenceAf((__int64)&UdpInetTransport, 0x17u);
+  v4 = InetFindAndReferenceAf((__int64)UdpInetTransport, 2u);
+  v5 = InetFindAndReferenceAf((__int64)UdpInetTransport, 0x17u);
   v6 = 0;
   for ( i = v5; v6 < MaximumProcessorCount; ++v6 )
   {

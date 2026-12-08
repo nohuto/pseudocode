@@ -34,10 +34,10 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
         __int64 a2)
 {
   int v3; // esi
-  void (__fastcall ***v4)(_QWORD, __int64 *, __int64 *); // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   char v5; // di
   int v6; // esi
-  void (__fastcall ***v7)(_QWORD, __int64 *, __int64 *); // rax
+  IUnknownVtbl *v7; // rax
   _OWORD *v8; // rax
   __int64 v9; // rcx
   float *v10; // r12
@@ -53,23 +53,23 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowMoveRes
   __int128 v20; // [rsp+48h] [rbp-29h] BYREF
   __int128 v21; // [rsp+58h] [rbp-19h] BYREF
   _OWORD v22[3]; // [rsp+68h] [rbp-9h] BYREF
-  void (__fastcall ***v23)(_QWORD, __int64 *, __int64 *); // [rsp+D8h] [rbp+67h] BYREF
-  void (__fastcall ***v24)(_QWORD, __int64 *, __int64 *); // [rsp+E0h] [rbp+6Fh] BYREF
-  void (__fastcall ***v25)(_QWORD, __int64 *, __int64 *); // [rsp+E8h] [rbp+77h] BYREF
+  struct IUnknown v23; // [rsp+D8h] [rbp+67h] BYREF
+  struct IUnknown v24; // [rsp+E0h] [rbp+6Fh] BYREF
+  IUnknownVtbl *v25; // [rsp+E8h] [rbp+77h] BYREF
 
-  LODWORD(v23) = 0;
+  LODWORD(v23.lpVtbl) = 0;
   UDwmTrace::WindowMoveResizeCrossfadeBeginPostTransition((__int64)this, a2);
-  v24 = 0LL;
+  v24.lpVtbl = 0LL;
   v3 = 1;
-  LODWORD(v23) = 1;
+  LODWORD(v23.lpVtbl) = 1;
   if ( !winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 3, &v24)
     || !winrt::impl::consume_Udwm_Transitions_ITransitionState<winrt::Udwm::Transitions::ITransitionState>::AnimationsEnabled((__int64 **)this + 3) )
   {
-    v4 = v23;
+    lpVtbl = v23.lpVtbl;
     goto LABEL_6;
   }
-  v4 = 0LL;
-  v23 = 0LL;
+  lpVtbl = 0LL;
+  v23.lpVtbl = 0LL;
   v3 = 3;
   if ( !winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 4, &v23) )
   {
@@ -82,9 +82,9 @@ LABEL_7:
   if ( (v3 & 2) != 0 )
   {
     v3 &= ~2u;
-    if ( v4 )
+    if ( lpVtbl )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v23);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v23);
     }
   }
   if ( (v3 & 1) != 0 )
@@ -97,8 +97,8 @@ LABEL_7:
       (__int64)this,
       &v23);
     v6 = v3 | 8;
-    v7 = v23;
-    v23 = 0LL;
+    v7 = v23.lpVtbl;
+    v23.lpVtbl = 0LL;
     v25 = v7;
     winrt::Udwm::Transitions::AnimationCompletedHandler::AnimationCompletedHandler__winrt::Udwm::Transitions::Private::implementation::WindowMoveResizeCrossfadeTransition::PostTransition_::_5_::_lambda_1___(
       &v24,
@@ -106,13 +106,13 @@ LABEL_7:
     winrt::impl::consume_Udwm_Transitions_ITopLevelWindow3DWrapper<winrt::Udwm::Transitions::ITopLevelWindow3DWrapper>::AnimationComplete(
       (__int64 **)this + 4,
       (__int64 *)&v24);
-    if ( v24 )
+    if ( v24.lpVtbl )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v24);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v24);
     }
-    if ( v23 )
+    if ( v23.lpVtbl )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v23);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v23);
     }
     winrt::impl::consume_Udwm_Transitions_ITopLevelWindow3DWrapper<winrt::Udwm::Transitions::ITopLevelWindow3DWrapper>::GetAbsoluteWindowRect(
       (__int64 *)this + 4,
@@ -149,7 +149,7 @@ LABEL_7:
               (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 4,
               &v24);
       v6 |= 4u;
-      LODWORD(v23) = v6;
+      LODWORD(v23.lpVtbl) = v6;
       v16 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v15 + 56LL))(*v15);
       McTemplateU0pdddd_EtwEventWriteTransfer(
         (unsigned int)(int)v11,
@@ -162,7 +162,7 @@ LABEL_7:
     }
     if ( (v6 & 4) != 0 )
     {
-      if ( v24 )
+      if ( v24.lpVtbl )
       {
         winrt::com_ptr<IBitmapManager>::unconditional_release_ref((__int64 *)&v24);
       }

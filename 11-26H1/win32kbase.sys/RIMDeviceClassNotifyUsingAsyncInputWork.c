@@ -26,22 +26,20 @@ __int64 __fastcall RIMDeviceClassNotifyUsingAsyncInputWork(__int64 a1, __int64 a
   char v11; // di
   char v12; // si
   __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // rax
-  char v16; // bl
-  char v17; // si
-  __int64 v18; // rax
-  char *v19; // rax
-  __int64 v20; // rdx
-  __int64 v21; // r8
-  const wchar_t *v23; // rbx
+  __int64 v14; // rax
+  char v15; // bl
+  char v16; // si
+  __int64 v17; // rax
+  char *v18; // rax
+  __int64 v19; // rdx
+  const wchar_t *v21; // rbx
   __int64 UserSessionState; // rax
-  char v25; // r12
-  __int64 v26; // rax
+  char v23; // r12
+  __int64 v24; // rax
   PCUNICODE_STRING SourceString; // [rsp+28h] [rbp-130h]
-  _BYTE v28[192]; // [rsp+70h] [rbp-E8h] BYREF
+  _BYTE v26[192]; // [rsp+70h] [rbp-E8h] BYREF
 
-  CTempW32ThreadNonPaged::CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v28);
+  CTempW32ThreadNonPaged::CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v26);
   v7 = *(void **)a2;
   v8 = 0;
   v9 = *(_DWORD *)(a2 + 8);
@@ -52,8 +50,8 @@ __int64 __fastcall RIMDeviceClassNotifyUsingAsyncInputWork(__int64 a1, __int64 a
   v12 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v11 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v23 = *(const wchar_t **)(*(_QWORD *)(a1 + 40) + 8LL);
-    UserSessionState = W32GetUserSessionState(v4, WPP_GLOBAL_Control, v5);
+    v21 = *(const wchar_t **)(*(_QWORD *)(a1 + 40) + 8LL);
+    UserSessionState = W32GetUserSessionState(v4, WPP_GLOBAL_Control);
     WPP_RECORDER_AND_TRACE_SF_S(
       WPP_GLOBAL_Control->Logger,
       v11,
@@ -63,38 +61,38 @@ __int64 __fastcall RIMDeviceClassNotifyUsingAsyncInputWork(__int64 a1, __int64 a
       1u,
       0xDu,
       (GUID *)&WPP_c0340dd3147d303657ef2ca4cfed9609_Traceguids,
-      v23);
+      v21);
   }
   InputTraceLogging::RIM::RimDeviceClassNotification(
     (const struct _GUID *)(a1 + 4),
     *(const struct _UNICODE_STRING **)(a1 + 40),
     v5,
     v6);
-  v15 = *(_QWORD *)(a1 + 4) - *(_QWORD *)&GUID_DEVICE_INTERFACE_ARRIVAL.Data1;
+  v14 = *(_QWORD *)(a1 + 4) - *(_QWORD *)&GUID_DEVICE_INTERFACE_ARRIVAL.Data1;
   if ( *(_QWORD *)(a1 + 4) == *(_QWORD *)&GUID_DEVICE_INTERFACE_ARRIVAL.Data1 )
   {
-    v15 = *(_QWORD *)(a1 + 12) - *(_QWORD *)GUID_DEVICE_INTERFACE_ARRIVAL.Data4;
+    v14 = *(_QWORD *)(a1 + 12) - *(_QWORD *)GUID_DEVICE_INTERFACE_ARRIVAL.Data4;
   }
-  if ( !v15 )
+  if ( !v14 )
   {
-    v16 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v15 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
        && WPP_GLOBAL_Control->Level >= 4u;
-    v17 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v16 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v16 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v15 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v18 = W32GetUserSessionState(WPP_GLOBAL_Control, v13, v14);
+      v17 = W32GetUserSessionState(WPP_GLOBAL_Control, v13);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
+        v15,
         v16,
-        v17,
-        *(void **)(v18 + 20504),
+        *(void **)(v17 + 20504),
         4u,
         1u,
         0xEu,
         (GUID *)&WPP_c0340dd3147d303657ef2ca4cfed9609_Traceguids);
     }
-    v19 = RIMAllocateAsyncInputWorkItem(
+    v18 = RIMAllocateAsyncInputWorkItem(
             v7,
             0LL,
             v9,
@@ -103,9 +101,9 @@ __int64 __fastcall RIMDeviceClassNotifyUsingAsyncInputWork(__int64 a1, __int64 a
             *(PCUNICODE_STRING *)(a1 + 40),
             0,
             0);
-    if ( v19 )
+    if ( v18 )
     {
-      RIMQueueAndSignalAsyncWorkItem((struct RawInputManagerObject *)v7, (char **)v19);
+      RIMQueueAndSignalAsyncWorkItem((struct RawInputManagerObject *)v7, (char **)v18);
     }
     else
     {
@@ -116,15 +114,15 @@ __int64 __fastcall RIMDeviceClassNotifyUsingAsyncInputWork(__int64 a1, __int64 a
       {
         v10 = 0;
       }
-      v25 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      v23 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v10 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v26 = W32GetUserSessionState(WPP_GLOBAL_Control, v20, v21);
+        v24 = W32GetUserSessionState(WPP_GLOBAL_Control, v19);
         WPP_RECORDER_AND_TRACE_SF_qqqDSd(
           WPP_GLOBAL_Control->Logger,
           v10,
-          v25,
-          *(void **)(v26 + 20504),
+          v23,
+          *(void **)(v24 + 20504),
           2u,
           (__int64)SourceString,
           0xFu,
@@ -132,6 +130,6 @@ __int64 __fastcall RIMDeviceClassNotifyUsingAsyncInputWork(__int64 a1, __int64 a
       }
     }
   }
-  CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v28);
+  CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v26);
   return v8;
 }

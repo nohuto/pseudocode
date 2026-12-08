@@ -101,7 +101,7 @@ LABEL_39:
         {
           KeInitializeEvent(&Event, SynchronizationEvent, 0);
           CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-          CurrentStackLocation[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&SmKmGenericCompletion;
+          CurrentStackLocation[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)SmKmGenericCompletion;
           CurrentStackLocation[-1].Context = &Event;
           CurrentStackLocation[-1].Control = -32;
           v21 = Irp->Tail.Overlay.CurrentStackLocation;
@@ -127,7 +127,7 @@ LABEL_39:
           }
           if ( ((_BYTE)v6 == 8 || (_BYTE)v6 == 11) && Status >= 0 && Irp->IoStatus.Information > 0x18 )
           {
-            WmipTranslatePDOInstanceNames((__int64)Irp, v6, a5, v10);
+            WmipTranslatePDOInstanceNames(Irp, v6, a5, v10);
           }
           WmipUnreferenceRegEntry(v10);
         }

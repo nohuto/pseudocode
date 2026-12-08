@@ -56,7 +56,7 @@ void CmpMountPreloadedHives()
   __int64 v7; // r8
   __int64 v8; // r9
   int v9; // eax
-  __int64 v10; // rax
+  _EJOB *v10; // rax
   const WCHAR *v11; // rdx
   int SystemPartition; // ebx
   int v13; // eax
@@ -141,7 +141,7 @@ void CmpMountPreloadedHives()
       v9 = *(_DWORD *)(v2 - 1464);
       if ( (v9 & 0x1000) != 0 )
       {
-        v10 = HalSystemVectorDispatchEntry(4096LL, v6, v7, v8);
+        v10 = (_EJOB *)HalSystemVectorDispatchEntry(4096LL, v6, v7, v8);
         Source[0] = **((_WORD **)PsGetServerSiloGlobals(v10) + 155);
         RtlAppendUnicodeToString(&Destination, L"\\??\\");
         RtlAppendUnicodeToString(&Destination, Source);
@@ -343,7 +343,7 @@ LABEL_38:
     *(_DWORD *)(v2 + 2496) |= 8u;
     if ( v29 )
     {
-      TmEnableCallbacks(v29[7], CmKtmNotification, v29);
+      TmEnableCallbacks(v29[7], (PTM_RM_NOTIFICATION)CmKtmNotification, v29);
       CmRmFinalizeRecovery(*(_QWORD *)(v2 + 2536));
     }
     v0 = Pool2;

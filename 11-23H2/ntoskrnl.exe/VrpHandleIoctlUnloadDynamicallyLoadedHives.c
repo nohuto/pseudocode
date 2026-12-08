@@ -30,11 +30,11 @@ __int64 __fastcall VrpHandleIoctlUnloadDynamicallyLoadedHives(
   NTSTATUS PermanentSiloContext; // eax
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int64 *v9; // r13
-  unsigned __int64 *v10; // rdi
+  _EX_RUNDOWN_REF *v10; // rdi
   char *v11; // rcx
   __int64 *v12; // rax
   __int64 *v13; // rsi
-  PVOID v14; // r14
+  _EX_RUNDOWN_REF *v14; // r14
   unsigned __int64 v15; // rcx
   unsigned __int64 i; // rsi
   __int64 *v17; // rax
@@ -81,20 +81,20 @@ LABEL_20:
   {
     CurrentThread = KeGetCurrentThread();
     v9 = (unsigned __int64 *)ReturnedSiloContext;
-    v10 = (unsigned __int64 *)((char *)ReturnedSiloContext + 16);
+    v10 = (_EX_RUNDOWN_REF *)((char *)ReturnedSiloContext + 16);
     v11 = (char *)ReturnedSiloContext + 16;
     --CurrentThread->KernelApcDisable;
     v12 = (__int64 *)KeAbPreAcquire((__int64)v11, 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(v10, v12, (__int64)v10);
+      ExfAcquirePushLockExclusiveEx(&v10->Count, v12, (__int64)v10);
     }
     if ( v13 )
     {
       *((_BYTE *)v13 + 18) = 1;
     }
-    v14 = ReturnedSiloContext;
+    v14 = (_EX_RUNDOWN_REF *)ReturnedSiloContext;
     if ( !*((_DWORD *)ReturnedSiloContext + 21) )
     {
       v15 = v9[6];
@@ -117,7 +117,7 @@ LABEL_20:
           TargetKey.ObjectName = (PUNICODE_STRING)(v18 + 24);
           TargetKey.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
           ZwUnloadKey2(&TargetKey, 1u);
-          VrpDestroyNamespaceNode((unsigned __int64 *)v14, v18);
+          VrpDestroyNamespaceNode(&v14->Count, v18);
         }
         else
         {
@@ -128,7 +128,7 @@ LABEL_20:
       v19 = _InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v19 & 2) != 0 && (v19 & 4) == 0 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v10);
+        ExfTryToWakePushLock(v10);
       }
       KeAbPostRelease((ULONG_PTR)v10);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -137,9 +137,9 @@ LABEL_20:
     JobSilo = -1073741738;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)ReturnedSiloContext + 2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v14 + 2);
+      ExfTryToWakePushLock(v14 + 2);
     }
-    KeAbPostRelease((ULONG_PTR)v14 + 16);
+    KeAbPostRelease((ULONG_PTR)&v14[2]);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
   }
 LABEL_21:

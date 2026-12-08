@@ -29,12 +29,12 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
 {
   _RTL_CRITICAL_SECTION *v3; // rdi
   __int64 v4; // rcx
-  struct CEndpointStore *v5; // rcx
+  _RTL_CRITICAL_SECTION *v5; // rcx
   _RTL_CRITICAL_SECTION **v6; // rbx
   _QWORD *CurrentEffectPack; // rax
   _RTL_CRITICAL_SECTION *v8; // rbx
   __int64 v9; // rcx
-  struct CEndpointStore *v10; // rcx
+  _RTL_CRITICAL_SECTION *v10; // rcx
   _RTL_CRITICAL_SECTION **v11; // r14
   _QWORD *v12; // rax
   int v13; // eax
@@ -96,13 +96,16 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
       {
         if ( v27 )
         {
-          v5 = v45;
+          v5 = (_RTL_CRITICAL_SECTION *)v45;
           v45 = 0LL;
           if ( v5 )
           {
-            Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v5);
+            Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v5);
           }
-          if ( (int)CEndpointStoreCache::GetEndpointStore(v5, *(const unsigned __int16 **)(a1 + 56), &v45) >= 0 )
+          if ( (int)CEndpointStoreCache::GetEndpointStore(
+                      (CEndpointStoreCache *)v5,
+                      *(const unsigned __int16 **)(a1 + 56),
+                      &v45) >= 0 )
           {
             v6 = (_RTL_CRITICAL_SECTION **)(*(__int64 (__fastcall **)(_QWORD, LPCRITICAL_SECTION *))(**((_QWORD **)v45 + 13) + 120LL))(
                                              *((_QWORD *)v45 + 13),
@@ -143,13 +146,16 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
       {
         if ( v46 )
         {
-          v10 = v43;
+          v10 = (_RTL_CRITICAL_SECTION *)v43;
           v43 = 0LL;
           if ( v10 )
           {
-            Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v10);
+            Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v10);
           }
-          if ( (int)CEndpointStoreCache::GetEndpointStore(v10, *(const unsigned __int16 **)(a1 + 48), &v43) >= 0 )
+          if ( (int)CEndpointStoreCache::GetEndpointStore(
+                      (CEndpointStoreCache *)v10,
+                      *(const unsigned __int16 **)(a1 + 48),
+                      &v43) >= 0 )
           {
             v11 = (_RTL_CRITICAL_SECTION **)(*(__int64 (__fastcall **)(_QWORD, LPCRITICAL_SECTION *))(**((_QWORD **)v43 + 13) + 120LL))(
                                               *((_QWORD *)v43 + 13),
@@ -202,7 +208,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v32);
       if ( v43 )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v43);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v43);
       }
       if ( v8 )
       {
@@ -216,7 +222,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
       wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v34);
       if ( v45 )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v45);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v45);
       }
       if ( v3 )
       {
@@ -253,7 +259,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v32);
         if ( v43 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v43);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v43);
         }
         if ( v8 )
         {
@@ -267,7 +273,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v34);
         if ( v45 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v45);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v45);
         }
         if ( v3 )
         {
@@ -306,7 +312,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v32);
         if ( v43 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v43);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v43);
         }
         if ( v8 )
         {
@@ -320,7 +326,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v34);
         if ( v45 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v45);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v45);
         }
         if ( v3 )
         {
@@ -359,7 +365,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v32);
         if ( v43 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v43);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v43);
         }
         if ( v8 )
         {
@@ -373,7 +379,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v34);
         if ( v45 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v45);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v45);
         }
         if ( v3 )
         {
@@ -413,7 +419,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v32);
         if ( v43 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v43);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v43);
         }
         if ( v8 )
         {
@@ -427,7 +433,7 @@ __int64 __fastcall CBtLeAudioResourceManager::RefreshStreamsOnDevice(__int64 a1,
         wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v34);
         if ( v45 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v45);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v45);
         }
         if ( v3 )
         {

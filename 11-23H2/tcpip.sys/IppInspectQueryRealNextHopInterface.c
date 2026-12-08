@@ -71,6 +71,6 @@ LABEL_9:
       _InterlockedAdd((volatile signed __int32 *)(a1 + 4), 1u);
     }
   }
-  IoQueueWorkItem(v13, IppInspectQueryRealNextHopInterfaceWorker, v14, Pool2);
+  IoQueueWorkItem(v13, (PIO_WORKITEM_ROUTINE)IppInspectQueryRealNextHopInterfaceWorker, v14, Pool2);
   return 259LL;
 }

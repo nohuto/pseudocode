@@ -77,7 +77,7 @@ __int64 __fastcall HalpTimerConfigureInterrupt(
   LOBYTE(v42[1]) = a3;
   LODWORD(v42[5]) = a6 & 0x3FFFFFFF | v42[5] & 0xC0000000 | 0x40000000;
   *(_OWORD *)&v42[3] = v11;
-  FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((__int64)a7);
+  FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((_GROUP_AFFINITY *)a7);
   v40 = &v41;
   v13 = -1073741637;
   LODWORD(v41) = a6 & 0x3FFFFFFF;

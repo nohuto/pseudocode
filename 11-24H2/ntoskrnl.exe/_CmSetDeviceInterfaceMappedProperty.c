@@ -57,7 +57,13 @@ __int64 __fastcall CmSetDeviceInterfaceMappedProperty(
             v18 = a1[62];
             if ( v18 )
             {
-              PnpInterfaceRaisePropertyChangeEventWorker((__int64)a1, (__int64)a2, (__int64)a3, 0LL, a5, v18);
+              PnpInterfaceRaisePropertyChangeEventWorker(
+                (__int64)a1,
+                (__int64)a2,
+                (__int64)a3,
+                0LL,
+                (const DEVPROPKEY *)a5,
+                v18);
             }
             return v11;
           }

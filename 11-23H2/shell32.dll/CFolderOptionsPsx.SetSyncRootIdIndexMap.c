@@ -22,10 +22,10 @@ void __fastcall CFolderOptionsPsx::SetSyncRootIdIndexMap(CFolderOptionsPsx *this
   unsigned __int64 v10; // r8
   _BYTE v11[16]; // [rsp+20h] [rbp-48h] BYREF
   LPWSTR lpDst; // [rsp+30h] [rbp-38h] BYREF
-  int v13; // [rsp+38h] [rbp-30h] BYREF
+  struct IInspectable v13; // [rsp+38h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
-  v13 = a2;
+  LODWORD(v13.lpVtbl) = a2;
   v5 = ExpandEnvironmentStringsW(a3, 0LL, 0);
   wil::make_unique_string<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
     &lpDst,

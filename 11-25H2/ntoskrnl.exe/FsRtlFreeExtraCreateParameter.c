@@ -20,18 +20,18 @@
 
 void __stdcall FsRtlFreeExtraCreateParameter(PVOID EcpContext)
 {
-  void (__cdecl *v1)(PVOID, LPCGUID); // rax
+  void (__fastcall *v1)(__int64, LPCGUID); // rax
   __int64 v2; // rdi
   _NPAGED_LOOKASIDE_LIST *v4; // rcx
   char *v5; // rdx
 
-  v1 = (void (__cdecl *)(PVOID, LPCGUID))*((_QWORD *)EcpContext - 4);
+  v1 = (void (__fastcall *)(__int64, LPCGUID))*((_QWORD *)EcpContext - 4);
   v2 = 0LL;
   if ( v1 )
   {
     if ( v1 == IopSymlinkCleanupECP )
     {
-      IopSymlinkFreeRelatedMountPointChain((__int64)EcpContext);
+      IopSymlinkFreeRelatedMountPointChain((UNICODE_STRING *)EcpContext);
     }
     else
     {

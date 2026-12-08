@@ -261,7 +261,7 @@ LABEL_22:
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)(a1 + 568));
       }
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
-        (__int64 *)(*(_QWORD *)(a1 + 528) + 104LL),
+        (RTL_SRWLOCK *)(*(_QWORD *)(a1 + 528) + 104LL),
         (__int64 *)(a1 + 504));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 504));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 400));

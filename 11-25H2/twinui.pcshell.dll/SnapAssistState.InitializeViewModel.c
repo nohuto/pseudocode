@@ -85,7 +85,9 @@ void __fastcall SnapAssistState::InitializeViewModel(__int64 a1, __int64 a2, __i
   v22 = *(volatile signed __int32 **)(a1 + 160);
   lParam = a1 + 96;
   *(_QWORD *)&v19 = &v22;
-  EnumWindows(EnumWindowsHelpers::LambdaEnumWindowsProc__lambda_e153033c267a3414dd193f619d51719c___, (LPARAM)&lParam);
+  EnumWindows(
+    (WNDENUMPROC)EnumWindowsHelpers::LambdaEnumWindowsProc__lambda_e153033c267a3414dd193f619d51719c___,
+    (LPARAM)&lParam);
   v13 = *(char **)(a1 + 56);
   for ( j = *(_DWORD **)(a1 + 48); j != (_DWORD *)v13 && j[6] != 2; j += 8 )
   {

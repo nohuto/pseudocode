@@ -23,7 +23,7 @@ __int64 __fastcall EfsResetStreamTransition(_LIST_ENTRY *a1, __int64 a2)
   __int64 v5; // rcx
   int EfsStreamInfo; // ebx
   unsigned __int16 *v7; // r15
-  BOOL v8; // r14d
+  _BOOL8 v8; // r14
   __int64 v9; // r8
   int v11; // [rsp+44h] [rbp-94h] BYREF
   unsigned int v12; // [rsp+48h] [rbp-90h] BYREF
@@ -62,7 +62,7 @@ __int64 __fastcall EfsResetStreamTransition(_LIST_ENTRY *a1, __int64 a2)
       EfsStreamInfo = EfsGetEfsStreamInfo((unsigned __int16 *)P, (unsigned int)Size, 11, &v16, 8);
       if ( EfsStreamInfo >= 0 )
       {
-        v8 = 1;
+        LODWORD(v8) = 1;
         if ( (_DWORD)v16 == 1 && (v16 & 0x300000000LL) != 0 )
         {
           EfsStreamInfo = EfsGetEfsStreamInfo(v7, (unsigned int)Size, 10, &v19, 48);

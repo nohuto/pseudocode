@@ -24,7 +24,7 @@ _QWORD *CmpUnlockContextList()
     || (v1 = CmpContextListLock,
         v1 != _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, v0, CmpContextListLock)) )
   {
-    ExfReleasePushLock(&CmpContextListLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&CmpContextListLock);
   }
   KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

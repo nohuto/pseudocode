@@ -12,14 +12,14 @@ void __fastcall CDBurn_SetUserSelectedBurnMode(int a1, __int64 a2, __int64 a3)
   const char *v4; // r9
   int pvData; // [rsp+30h] [rbp-18h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v4 = "Mastered";
     if ( !a1 )
     {
       v4 = "LiveFS";
     }
-    WPP_SF_s(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Du, a3, v4);
+    WPP_SF_s(WPP_GLOBAL_Control->Logger, 0x3Du, a3, v4);
   }
   pvData = a1;
   SHSetValueW(

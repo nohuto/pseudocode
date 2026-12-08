@@ -39,7 +39,7 @@ void __fastcall RaUnitStartResetIo(__int64 a1, __int64 a2, __int64 a3)
   __int64 v5; // rax
   __int64 v8; // r15
   __int64 v9; // rsi
-  __int64 v10; // rdx
+  _IRP *v10; // rdx
   int v11; // r12d
   __int64 v12; // rcx
   __int64 v13; // r8

@@ -27,7 +27,7 @@ __int64 __fastcall InternalScrollDC(
         struct tagRECT *a9,
         int a10)
 {
-  struct tagPOINT *v10; // r13
+  _OWORD *p_left; // r13
   __int64 v11; // r14
   HRGN v12; // rdi
   __int64 UserSessionState; // rax
@@ -35,7 +35,7 @@ __int64 __fastcall InternalScrollDC(
   __int64 v16; // rcx
   __int64 y; // r8
   unsigned int ClipBox; // r15d
-  struct tagPOINT *v19; // rcx
+  struct tagRECT *v19; // rcx
   __m128i v20; // xmm1
   unsigned int v21; // esi
   unsigned int v22; // r14d
@@ -111,7 +111,7 @@ __int64 __fastcall InternalScrollDC(
   tagRECT rcDst; // [rsp+140h] [rbp+40h] BYREF
   struct tagPOINT v96[2]; // [rsp+150h] [rbp+50h] BYREF
 
-  v10 = (struct tagPOINT *)a9;
+  p_left = &a9->left;
   v11 = 0LL;
   v12 = a8;
   v80 = a7;
@@ -148,13 +148,13 @@ LABEL_157:
     v46 = 0LL;
     goto LABEL_78;
   }
-  v19 = v92;
+  v19 = (struct tagRECT *)v92;
   if ( a5 )
   {
-    v19 = (struct tagPOINT *)a5;
+    v19 = a5;
   }
-  v20 = *(__m128i *)&v19->x;
-  Buf1 = *(__m128i *)&v19->x;
+  v20 = *(__m128i *)v19;
+  Buf1 = *(__m128i *)v19;
   if ( a6 )
   {
     *(struct tagRECT *)&v96[0].x = *a6;
@@ -788,7 +788,7 @@ LABEL_78:
         goto LABEL_16;
       }
     }
-    v10 = v82;
+    p_left = v82;
     *(_OWORD *)&v92[0].x = 0LL;
     goto LABEL_147;
   }
@@ -850,7 +850,7 @@ LABEL_215:
     }
     goto LABEL_215;
   }
-  v10 = v82;
+  p_left = v82;
 LABEL_148:
   if ( a8 && !(unsigned int)SetEmptyRgn((__int64)a8) )
   {
@@ -859,9 +859,9 @@ LABEL_216:
     v46 = 0LL;
     goto LABEL_76;
   }
-  if ( v10 )
+  if ( p_left )
   {
-    *(_OWORD *)&v10->x = 0LL;
+    *p_left = 0LL;
   }
   if ( v81 )
   {

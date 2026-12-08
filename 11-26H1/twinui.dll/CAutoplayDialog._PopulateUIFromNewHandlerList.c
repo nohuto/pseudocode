@@ -23,7 +23,7 @@ __int64 __fastcall CAutoplayDialog::_PopulateUIFromNewHandlerList(
 
   CAutoPlayHandlerChooser::RemoveAllGroups(this);
   hMem = 0LL;
-  Instance = SHFormatResMessageArgAlloc(&_ImageBase, 0x26B1u, (WCHAR *)&hMem);
+  Instance = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26B1u, (WCHAR *)&hMem);
   if ( Instance >= 0 )
   {
     ppv = 0LL;
@@ -57,7 +57,7 @@ __int64 __fastcall CAutoplayDialog::_PopulateUIFromNewHandlerList(
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
     if ( Instance >= 0 )
     {
-      Instance = SHFormatResMessageArgAlloc(&_ImageBase, 0x26B2u, (WCHAR *)&hMem);
+      Instance = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26B2u, (WCHAR *)&hMem);
       if ( Instance >= 0 )
       {
         Instance = CAutoPlayHandlerChooser::AddHandlerGroup((__int64)this, (__int64 *)a2, (__int64)hMem, 2);

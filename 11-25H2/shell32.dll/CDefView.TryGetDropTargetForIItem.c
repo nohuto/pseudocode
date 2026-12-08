@@ -54,7 +54,7 @@ __int64 __fastcall CDefView::TryGetDropTargetForIItem(
     {
       v17 = 0LL;
       v11 = *(__int64 (__fastcall **)(struct IItem *, GUID *, struct IItem **))(*(_QWORD *)a2 + 80LL);
-      wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)&v17);
+      wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)&v17);
       v12 = v11(a2, &GUID_aecc1438_059c_44ad_a2b4_e87f4d3a4987, &v17);
       v9 = v12;
       if ( v12 < 0 )

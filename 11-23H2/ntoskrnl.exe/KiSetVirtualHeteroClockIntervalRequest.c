@@ -61,7 +61,7 @@ __int64 __fastcall KiSetVirtualHeteroClockIntervalRequest(char a1)
       v6[5] &= v7;
       if ( v8 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -22,15 +22,15 @@
 void __fastcall EtwpApcPoolThunk(__int64 a1, _QWORD *a2, char *a3, _DWORD *a4, _DWORD *a5)
 {
   struct _KTHREAD *CurrentThread; // r15
-  __int64 v7; // rcx
+  _DWORD *v7; // rcx
   unsigned int **v10; // rbx
-  __int64 (__fastcall *v11)(int, int, int, int, __int64); // rbp
+  __int64 (__fastcall *v11)(__int16 **, __int64, unsigned __int8 *, _DWORD *, _DWORD *); // rbp
   unsigned __int8 CurrentIrql; // si
   struct _KTHREAD *v13; // rbp
   __int64 v14; // rsi
   char v15; // di
   signed __int32 v16[8]; // [rsp+0h] [rbp-3A8h] BYREF
-  __int64 v17; // [rsp+20h] [rbp-388h]
+  _DWORD *v17; // [rsp+20h] [rbp-388h]
   __int64 v18; // [rsp+90h] [rbp-318h] BYREF
   _DWORD *v19; // [rsp+98h] [rbp-310h]
   _BYTE v20[40]; // [rsp+A0h] [rbp-308h] BYREF
@@ -45,10 +45,10 @@ void __fastcall EtwpApcPoolThunk(__int64 a1, _QWORD *a2, char *a3, _DWORD *a4, _
   __int64 retaddr; // [rsp+3A8h] [rbp+0h]
 
   CurrentThread = KeGetCurrentThread();
-  v7 = (__int64)a5;
+  v7 = a5;
   v19 = a5;
   v10 = *(unsigned int ***)(a1 + 128);
-  v11 = *(__int64 (__fastcall **)(int, int, int, int, __int64))(a1 + 136);
+  v11 = *(__int64 (__fastcall **)(__int16 **, __int64, unsigned __int8 *, _DWORD *, _DWORD *))(a1 + 136);
   *a2 = 0LL;
   _InterlockedOr(v16, 0);
   if ( !(*v10)[80] )
@@ -63,7 +63,7 @@ void __fastcall EtwpApcPoolThunk(__int64 a1, _QWORD *a2, char *a3, _DWORD *a4, _
     {
       if ( _interlockedbittestandset64((volatile signed __int32 *)v10 + 2, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)v10 + 2);
+        KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)(v10 + 1));
       }
     }
     else
@@ -83,7 +83,7 @@ void __fastcall EtwpApcPoolThunk(__int64 a1, _QWORD *a2, char *a3, _DWORD *a4, _
       KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
-    v7 = (__int64)v19;
+    v7 = v19;
   }
   if ( v11 == EtwpStackWalkApc )
   {
@@ -106,11 +106,11 @@ void __fastcall EtwpApcPoolThunk(__int64 a1, _QWORD *a2, char *a3, _DWORD *a4, _
         v24 = -1;
         si128 = _mm_load_si128((const __m128i *)&_xmm);
         EtwpEventWriteFull(
-          (unsigned int)v20,
-          1,
+          (__int64)v20,
+          1u,
           0,
           0,
-          (__int64)ETW_EVENT_USER_STACK_TRACE,
+          (PCEVENT_DESCRIPTOR)ETW_EVENT_USER_STACK_TRACE,
           0,
           0,
           0LL,

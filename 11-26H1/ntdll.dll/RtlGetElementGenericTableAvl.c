@@ -13,7 +13,7 @@ PVOID RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
   PRTL_AVL_TABLE v3; // r9
   unsigned int NumberGenericTableElements; // edx
   unsigned int WhichOrderedElement; // r10d
-  _QWORD *OrderedPointer; // rcx
+  _RTL_BALANCED_LINKS *OrderedPointer; // rcx
   int v8; // r10d
   int v9; // r10d
   unsigned int v10; // edx
@@ -32,12 +32,12 @@ PVOID RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
     return 0LL;
   }
   WhichOrderedElement = Table->WhichOrderedElement;
-  OrderedPointer = Table->OrderedPointer;
+  OrderedPointer = (_RTL_BALANCED_LINKS *)Table->OrderedPointer;
   if ( !OrderedPointer )
   {
-    for ( OrderedPointer = &v3->BalancedRoot.RightChild->Parent;
-          OrderedPointer[1];
-          OrderedPointer = (_QWORD *)OrderedPointer[1] )
+    for ( OrderedPointer = v3->BalancedRoot.RightChild;
+          OrderedPointer->LeftChild;
+          OrderedPointer = OrderedPointer->LeftChild )
     {
       ;
     }
@@ -52,9 +52,9 @@ PVOID RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
       v10 = NumberGenericTableElements - v2;
       if ( v2 - WhichOrderedElement > v10 )
       {
-        for ( OrderedPointer = &v3->BalancedRoot.RightChild->Parent;
-              OrderedPointer[2];
-              OrderedPointer = (_QWORD *)OrderedPointer[2] )
+        for ( OrderedPointer = v3->BalancedRoot.RightChild;
+              OrderedPointer->RightChild;
+              OrderedPointer = OrderedPointer->RightChild )
         {
           ;
         }
@@ -62,7 +62,7 @@ PVOID RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
         {
           do
           {
-            OrderedPointer = (_QWORD *)RealPredecessor(OrderedPointer);
+            OrderedPointer = (_RTL_BALANCED_LINKS *)RealPredecessor(OrderedPointer);
           }
           while ( v12 != 1 );
         }
@@ -71,16 +71,16 @@ PVOID RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
       {
         do
         {
-          OrderedPointer = (_QWORD *)RealSuccessor(OrderedPointer);
+          OrderedPointer = (_RTL_BALANCED_LINKS *)RealSuccessor(OrderedPointer);
         }
         while ( v11 != 1 );
       }
     }
     else if ( v2 < WhichOrderedElement >> 1 )
     {
-      for ( OrderedPointer = &v3->BalancedRoot.RightChild->Parent;
-            OrderedPointer[1];
-            OrderedPointer = (_QWORD *)OrderedPointer[1] )
+      for ( OrderedPointer = v3->BalancedRoot.RightChild;
+            OrderedPointer->LeftChild;
+            OrderedPointer = OrderedPointer->LeftChild )
       {
         ;
       }
@@ -88,7 +88,7 @@ PVOID RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
       {
         do
         {
-          OrderedPointer = (_QWORD *)RealSuccessor(OrderedPointer);
+          OrderedPointer = (_RTL_BALANCED_LINKS *)RealSuccessor(OrderedPointer);
         }
         while ( v9 != 1 );
       }
@@ -97,12 +97,12 @@ PVOID RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
     {
       do
       {
-        OrderedPointer = (_QWORD *)RealPredecessor(OrderedPointer);
+        OrderedPointer = (_RTL_BALANCED_LINKS *)RealPredecessor(OrderedPointer);
       }
       while ( v8 != 1 );
     }
     v3->OrderedPointer = OrderedPointer;
     v3->WhichOrderedElement = v2;
   }
-  return OrderedPointer + 4;
+  return &OrderedPointer[1];
 }

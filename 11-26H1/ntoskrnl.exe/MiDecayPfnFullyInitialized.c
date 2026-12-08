@@ -19,12 +19,12 @@ __int64 __fastcall MiDecayPfnFullyInitialized(PSLIST_ENTRY ListEntry, __int64 a2
   unsigned __int8 CurrentIrql; // di
   int v4; // esi
   __int64 result; // rax
-  unsigned int v6; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v6; // [rsp+38h] [rbp+10h] BYREF
 
   if ( (_DWORD)a2 )
   {
     CurrentIrql = 17;
-    v6 = 0;
+    v6.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&ListEntry[1].Next + 2, 0x3FuLL) )
     {
       do
@@ -37,7 +37,6 @@ __int64 __fastcall MiDecayPfnFullyInitialized(PSLIST_ENTRY ListEntry, __int64 a2
   else
   {
     CurrentIrql = KeGetCurrentIrql();
-    a2 = 2LL;
     if ( CurrentIrql != 2 )
     {
       __writecr8(2uLL);
@@ -46,7 +45,7 @@ __int64 __fastcall MiDecayPfnFullyInitialized(PSLIST_ENTRY ListEntry, __int64 a2
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v6 = 0;
+    v6.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&ListEntry[1].Next + 2, 0x3FuLL) )
     {
       do
@@ -70,8 +69,7 @@ __int64 __fastcall MiDecayPfnFullyInitialized(PSLIST_ENTRY ListEntry, __int64 a2
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(a2) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);

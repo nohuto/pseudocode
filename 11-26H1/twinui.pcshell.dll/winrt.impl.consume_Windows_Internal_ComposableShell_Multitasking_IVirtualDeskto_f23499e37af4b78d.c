@@ -12,7 +12,7 @@ __int64 *__fastcall winrt::impl::consume_Windows_Internal_ComposableShell_Multit
         void (__fastcall ****a1)(_QWORD, const char *, __int64 *),
         __int64 *a2,
         char a3,
-        _QWORD *a4)
+        struct IUnknown *a4)
 {
   void (__fastcall ***v6)(_QWORD, const char *, __int64 *); // rcx
   signed int v7; // eax
@@ -27,7 +27,7 @@ __int64 *__fastcall winrt::impl::consume_Windows_Internal_ComposableShell_Multit
   v6 = *a1;
   v10 = 0;
   v11 = 0LL;
-  v7 = ((__int64 (__fastcall *)(_QWORD, _QWORD, __int64 *))(*v6)[8])(v6, *a4, &v12);
+  v7 = ((__int64 (__fastcall *)(_QWORD, IUnknownVtbl *, __int64 *))(*v6)[8])(v6, a4->lpVtbl, &v12);
   winrt::check_hresult(&v13, v7, &v10);
   v8 = v12;
   *a2 = 0LL;

@@ -15,10 +15,10 @@
  *     SepUpdateSiloInClientSecurity
  */
 
-__int64 __fastcall SeCreateClientSecurityEx(__int64 a1, __int64 a2, char a3, __int64 a4)
+__int64 __fastcall SeCreateClientSecurityEx(struct _KTHREAD *a1, __int64 a2, char a3, _SECURITY_CLIENT_CONTEXT *a4)
 {
   struct _KTHREAD *CurrentThread; // rax
-  __int64 Process; // rsi
+  _KPROCESS *Process; // rsi
   _EJOB *v10; // rbp
   int v11; // r12d
   char v12; // r13
@@ -39,15 +39,15 @@ __int64 __fastcall SeCreateClientSecurityEx(__int64 a1, __int64 a2, char a3, __i
   v18 = 0;
   v21 = 0LL;
   CurrentThread = KeGetCurrentThread();
-  if ( (struct _KTHREAD *)a1 == CurrentThread )
+  if ( a1 == CurrentThread )
   {
-    Process = (__int64)CurrentThread->ApcState.Process;
+    Process = CurrentThread->ApcState.Process;
   }
   else
   {
-    Process = *(_QWORD *)(a1 + 544);
+    Process = a1->Process;
   }
-  v10 = (_EJOB *)PsReferenceImpersonationTokenEx(a1, 0, 0x63436553u, v19, (bool *)&v17, &v20, &v22);
+  v10 = (_EJOB *)PsReferenceImpersonationTokenEx((__int64)a1, 0, 0x63436553u, v19, (bool *)&v17, &v20, &v22);
   if ( v10 )
   {
     v12 = v17;
@@ -55,20 +55,31 @@ __int64 __fastcall SeCreateClientSecurityEx(__int64 a1, __int64 a2, char a3, __i
   }
   else
   {
-    v10 = (_EJOB *)PsReferencePrimaryTokenWithTag(Process, 0x63436553u);
+    v10 = (_EJOB *)PsReferencePrimaryTokenWithTag((__int64)Process, 0x63436553u);
     v11 = 1;
     v12 = 0;
-    v22 = *(_BYTE *)(Process + 2170);
+    v22 = BYTE2(Process[2].Header.WaitListHead.Flink);
   }
   SepReconcileTrustSidWithProcessProtection(v10->WakeInfo.WakeCounters[0], &v22, &v18, &v21);
-  result = SepCreateClientSecurityEx(v10, a2, a3, v11, v12, v20, 1, a1, v18, (unsigned __int8 *)v21, a4);
+  result = SepCreateClientSecurityEx(
+             v10,
+             a2,
+             a3,
+             v11,
+             v12,
+             v20,
+             1,
+             (__int64)a1,
+             v18,
+             (unsigned __int8 *)v21,
+             (__int64)a4);
   v14 = result;
-  if ( (int)result < 0 || !*(_BYTE *)(a4 + 8) )
+  if ( (int)result < 0 || !a4->SecurityQos.ContextTrackingMode )
   {
     ObfDereferenceObjectWithTag(v10, 'cCeS');
     return v14;
   }
-  if ( *(PEPROCESS *)(a1 + 544) != PsInitialSystemProcess )
+  if ( a1->Process != PsInitialSystemProcess )
   {
     return result;
   }
@@ -77,7 +88,7 @@ __int64 __fastcall SeCreateClientSecurityEx(__int64 a1, __int64 a2, char a3, __i
   {
     return v14;
   }
-  result = SepUpdateSiloInClientSecurity(a4, CurrentServerSilo);
+  result = SepUpdateSiloInClientSecurity((__int64)a4, CurrentServerSilo);
   v16 = result;
   if ( (int)result < 0 )
   {

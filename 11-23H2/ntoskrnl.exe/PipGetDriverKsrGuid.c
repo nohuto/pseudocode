@@ -11,9 +11,9 @@
  *     ZwOpenKey
  */
 
-__int64 __fastcall PipGetDriverKsrGuid(__int64 a1, GUID *a2)
+__int64 __fastcall PipGetDriverKsrGuid(PDRIVER_OBJECT a1, GUID *a2)
 {
-  UNICODE_STRING *v3; // rcx
+  UNICODE_STRING *p_ServiceKeyName; // rcx
   int v4; // eax
   HANDLE v5; // rdi
   int DriverKsrGuidRegistryValue; // ebx
@@ -22,11 +22,11 @@ __int64 __fastcall PipGetDriverKsrGuid(__int64 a1, GUID *a2)
   HANDLE KeyHandle; // [rsp+90h] [rbp+20h] BYREF
   HANDLE Handle; // [rsp+A0h] [rbp+30h] BYREF
 
-  v3 = (UNICODE_STRING *)(*(_QWORD *)(a1 + 48) + 24LL);
+  p_ServiceKeyName = &a1->DriverExtension->ServiceKeyName;
   KeyHandle = (HANDLE)-1LL;
   Handle = (HANDLE)-1LL;
   v8 = 0LL;
-  v4 = PipOpenServiceEnumKeys(v3, 0x20019u, &Handle, 0LL, 0);
+  v4 = PipOpenServiceEnumKeys(p_ServiceKeyName, 0x20019u, &Handle, 0LL, 0);
   v5 = Handle;
   DriverKsrGuidRegistryValue = v4;
   if ( v4 >= 0 )

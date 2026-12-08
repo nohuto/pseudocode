@@ -27,7 +27,7 @@ BOOLEAN __stdcall KeSynchronizeExecution(
   if ( !(_BYTE)SynchronizeIrql )
   {
     return KiSynchronizePassiveInterruptExecution(
-             (__int64)Interrupt,
+             Interrupt,
              (__int64 (__fastcall *)(__int64))SynchronizeRoutine,
              (__int64)SynchronizeContext);
   }

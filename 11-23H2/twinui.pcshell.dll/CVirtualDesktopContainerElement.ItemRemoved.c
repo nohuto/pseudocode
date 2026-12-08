@@ -24,7 +24,7 @@ void __fastcall CVirtualDesktopContainerElement::ItemRemoved(
         struct IObservableObjectArray *a2,
         struct IObservableItem *a3)
 {
-  struct IUnknown *v3; // r13
+  struct IObservableItem *v3; // r13
   int v5; // r14d
   char *v6; // r15
   const struct _GUID *v7; // r9
@@ -50,24 +50,23 @@ void __fastcall CVirtualDesktopContainerElement::ItemRemoved(
   void *v27; // [rsp+38h] [rbp-41h] BYREF
   __int64 v28; // [rsp+40h] [rbp-39h] BYREF
   __int64 (__fastcall ***v29)(_QWORD, GUID *, __int64 *); // [rsp+48h] [rbp-31h] BYREF
-  __int128 v30; // [rsp+50h] [rbp-29h] BYREF
-  __int64 v31[2]; // [rsp+60h] [rbp-19h] BYREF
-  __int64 v32[2]; // [rsp+70h] [rbp-9h] BYREF
-  __int128 v33; // [rsp+80h] [rbp+7h]
-  char v34; // [rsp+90h] [rbp+17h]
+  _EVENT_DATA_DESCRIPTOR v30; // [rsp+50h] [rbp-29h] BYREF
+  _EVENT_DATA_DESCRIPTOR v31; // [rsp+60h] [rbp-19h] BYREF
+  _EVENT_DATA_DESCRIPTOR v32[2]; // [rsp+70h] [rbp-9h] BYREF
+  char v33; // [rsp+90h] [rbp+17h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
-  __int64 v36; // [rsp+E0h] [rbp+67h] BYREF
-  struct IObservableItem *v37; // [rsp+F0h] [rbp+77h]
-  __int64 v38; // [rsp+F8h] [rbp+7Fh] BYREF
+  __int64 v35; // [rsp+E0h] [rbp+67h] BYREF
+  struct IObservableItem *v36; // [rsp+F0h] [rbp+77h]
+  __int64 v37; // [rsp+F8h] [rbp+7Fh] BYREF
 
-  v37 = a3;
-  v3 = (struct IUnknown *)a3;
+  v36 = a3;
+  v3 = a3;
   v5 = 0;
-  LODWORD(v38) = 0;
-  v36 = *((_QWORD *)this + 4);
-  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v36);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v32, &v36, (__int64)&GUID_NULL, 0LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v36);
+  LODWORD(v37) = 0;
+  v35 = *((_QWORD *)this + 4);
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v35);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v32, &v35, (__int64)&GUID_NULL, 0LL);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v35);
   v27 = 0LL;
   v6 = (char *)this - 208;
   ElementHelpers::GetAncestorElementOfType(&v26, (__int64)this - 208);
@@ -93,10 +92,10 @@ void __fastcall CVirtualDesktopContainerElement::ItemRemoved(
         (const char *)(unsigned int)v8);
     }
   }
-  *(_QWORD *)&v30 = &v26;
-  *((_QWORD *)&v30 + 1) = &v27;
-  v33 = v30;
-  v34 = 1;
+  v30.Ptr = (ULONGLONG)&v26;
+  *(_QWORD *)&v30.Size = &v27;
+  v32[1] = v30;
+  v33 = 1;
   v9 = 0;
   if ( *((_QWORD *)this + 74) )
   {
@@ -111,10 +110,10 @@ void __fastcall CVirtualDesktopContainerElement::ItemRemoved(
       v14 = 0;
       if ( (int)Microsoft::WRL::ComPtr<IMultitaskingViewElement>::As<IVirtualDesktopItemElement>(&v29, &v28) >= 0 )
       {
-        v13 = (struct IUnknown **)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v28 + 24LL))(v28, &v36);
+        v13 = (struct IUnknown **)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v28 + 24LL))(v28, &v35);
         v5 |= 1u;
-        LODWORD(v38) = v5;
-        if ( (unsigned int)SHIsSameObject(*v13, v3) )
+        LODWORD(v37) = v5;
+        if ( (unsigned int)SHIsSameObject(*v13, (struct IUnknown *)v3) )
         {
           v14 = 1;
         }
@@ -122,7 +121,7 @@ void __fastcall CVirtualDesktopContainerElement::ItemRemoved(
       if ( (v5 & 1) != 0 )
       {
         v5 &= ~1u;
-        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v36);
+        Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v35);
       }
       if ( v14 )
       {
@@ -132,48 +131,50 @@ void __fastcall CVirtualDesktopContainerElement::ItemRemoved(
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v29);
       v11 = ++v9;
       v10 = (_QWORD *)((char *)this + 584);
-      v3 = (struct IUnknown *)v37;
+      v3 = v36;
       if ( (unsigned __int64)v9 >= *((_QWORD *)this + 74) )
       {
         goto LABEL_28;
       }
     }
-    v38 = *((_QWORD *)this + 4);
-    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v38);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v31, &v38, (__int64)&GUID_NULL, 0LL);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v38);
+    v37 = *((_QWORD *)this + 4);
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v37);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v31, &v37, (__int64)&GUID_NULL, 0LL);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v37);
     CTSimpleArray<Microsoft::WRL::ComPtr<WeakReference::IWeakReference>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<WeakReference::IWeakReference>>,ComPtrCompareHelper,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<WeakReference::IWeakReference>>>::RemoveAt(
       (_QWORD *)this + 73,
       v11);
     if ( *((_QWORD *)this + 74) == 1LL )
     {
       *((_BYTE *)this + 616) = 0;
-      LOBYTE(v38) = 1;
-      ObservableProperty<bool>::operator=((__int64)this + 624, &v38);
+      LOBYTE(v37) = 1;
+      ObservableProperty<bool>::operator=((__int64)this + 624, &v37);
     }
     if ( ElementHelpers::IsSameElement((struct IUnknown *)v12, *((struct IUnknown **)this - 5), v15) )
     {
       v16 = *(void (__fastcall **)(char *, _QWORD))(*(_QWORD *)v6 + 288LL);
       v17 = (_QWORD *)(*(__int64 (__fastcall **)(char *, __int64 *, _QWORD, __int64, _DWORD))(*(_QWORD *)v6 + 272LL))(
                         (char *)this - 208,
-                        &v38,
+                        &v37,
                         *((_QWORD *)this - 5),
                         5LL,
                         0);
       v16((char *)this - 208, *v17);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v38);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v37);
     }
-    LOBYTE(v36) = 1;
-    v18 = (*(__int64 (__fastcall **)(char *, __int128 *))(*(_QWORD *)v6 + 384LL))((char *)this - 208, &v30);
+    LOBYTE(v35) = 1;
+    v18 = (*(__int64 (__fastcall **)(char *, _EVENT_DATA_DESCRIPTOR *))(*(_QWORD *)v6 + 384LL))(
+            (char *)this - 208,
+            &v30);
     v19 = v5 | 2;
-    LODWORD(v38) = v19;
+    LODWORD(v37) = v19;
     v20 = *(_QWORD *)v18;
     v21 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), __int64 *))(**(_QWORD **)v18 + 32LL);
     v22 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v12)[50])(v12);
-    v23 = v21(v20, v22, v12, &v36);
+    v23 = v21(v20, v22, v12, &v35);
     if ( v23 >= 0 )
     {
-      if ( !(_BYTE)v36 )
+      if ( !(_BYTE)v35 )
       {
         v25 = 0;
         goto LABEL_23;
@@ -202,7 +203,7 @@ LABEL_23:
         v24);
       ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v12)[10])(v12);
     }
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v31);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v31);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v28);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v29);
   }

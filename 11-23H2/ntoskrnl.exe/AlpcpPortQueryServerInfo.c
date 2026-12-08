@@ -31,7 +31,7 @@ NTSTATUS __fastcall AlpcpPortQueryServerInfo(
   void *v7; // rcx
   NTSTATUS result; // eax
   const void **v9; // rdi
-  int PortNameInformation; // esi
+  NTSTATUS PortNameInformation; // esi
   ULONG_PTR v11; // r14
   __int64 v12; // r13
   PVOID *v13; // r12
@@ -85,7 +85,7 @@ NTSTATUS __fastcall AlpcpPortQueryServerInfo(
     v21 = 0;
     v25 = 0LL;
     PortNameInformation = AlpcpReferenceMessageByWaitingThread((__int64)Object, &BugCheckParameter2);
-    if ( PortNameInformation == -1073741275 )
+    if ( PortNameInformation == STATUS_NOT_FOUND )
     {
       v11 = 0LL;
       PortNameInformation = 0;
@@ -203,13 +203,13 @@ LABEL_40:
     {
       v20 = *((unsigned __int16 *)v9 + 1) + 32;
     }
-    else if ( PortNameInformation == -1073741820 )
+    else if ( PortNameInformation == STATUS_INFO_LENGTH_MISMATCH )
     {
       v20 = v28 + 16;
     }
     if ( v5 < v20 )
     {
-      PortNameInformation = -1073741820;
+      PortNameInformation = STATUS_INFO_LENGTH_MISMATCH;
     }
     if ( PortNameInformation >= 0 )
     {
@@ -228,7 +228,7 @@ LABEL_40:
         *(_QWORD *)(a2 + 24) = 0LL;
       }
     }
-    if ( v30 && ((int)(PortNameInformation + 0x80000000) < 0 || PortNameInformation == -1073741820) )
+    if ( v30 && ((int)(PortNameInformation + 0x80000000) < 0 || PortNameInformation == STATUS_INFO_LENGTH_MISMATCH) )
     {
       *v30 = v20;
     }

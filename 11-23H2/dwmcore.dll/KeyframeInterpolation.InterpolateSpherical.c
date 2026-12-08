@@ -17,7 +17,12 @@
  *     sin_0
  */
 
-__int64 __fastcall KeyframeInterpolation::InterpolateSpherical(double a1, int a2, __int64 a3, __int64 a4, __int64 a5)
+__int64 __fastcall KeyframeInterpolation::InterpolateSpherical(
+        double a1,
+        int a2,
+        struct _D3DCOLORVALUE *a3,
+        struct _D3DCOLORVALUE *a4,
+        __int64 a5)
 {
   __int64 v9; // r14
   float v10; // xmm8_4
@@ -28,9 +33,9 @@ __int64 __fastcall KeyframeInterpolation::InterpolateSpherical(double a1, int a2
   double v15; // xmm0_8
   __int128 v16; // xmm1
   float v17; // xmm2_4
-  __int32 v18; // eax
-  unsigned __int64 v19; // xmm0_8
-  int v20; // eax
+  D3DVALUE b; // eax
+  __int64 v19; // xmm0_8
+  D3DVALUE v20; // eax
   float v21; // xmm0_4
   unsigned __int64 v22; // xmm1_8
   float v23; // xmm1_4
@@ -81,8 +86,8 @@ __int64 __fastcall KeyframeInterpolation::InterpolateSpherical(double a1, int a2
   {
     if ( a2 == 35 )
     {
-      v22 = *(_QWORD *)a4;
-      *(_QWORD *)&v52 = *(_QWORD *)a3;
+      v22 = *(_QWORD *)&a4->r;
+      *(_QWORD *)&v52 = *(_QWORD *)&a3->r;
       v51.m128_u64[0] = v22;
       D3DXVec2Normalize((struct D2DVector2 *)&v52, (const struct D2DVector2 *)&v52);
       D3DXVec2Normalize((struct D2DVector2 *)&v51, (const struct D2DVector2 *)&v51);
@@ -98,21 +103,21 @@ __int64 __fastcall KeyframeInterpolation::InterpolateSpherical(double a1, int a2
       switch ( a2 )
       {
         case '4':
-          v18 = *(_DWORD *)(a3 + 8);
-          v51.m128_u64[0] = *(_QWORD *)a3;
-          v19 = *(_QWORD *)a4;
-          v51.m128_i32[2] = v18;
-          v20 = *(_DWORD *)(a4 + 8);
+          b = a3->b;
+          v51.m128_u64[0] = *(_QWORD *)&a3->r;
+          v19 = *(_QWORD *)&a4->r;
+          v51.m128_f32[2] = b;
+          v20 = a4->b;
           *(_QWORD *)&v52 = v19;
-          DWORD2(v52) = v20;
+          *((D3DVALUE *)&v52 + 2) = v20;
           D3DXVec3Normalize((struct D2DVector3 *)&v51, (const struct D2DVector3 *)&v51);
           D3DXVec3Normalize((struct D2DVector3 *)&v52, (const struct D2DVector3 *)&v52);
           v17 = (float)((float)(*(float *)&v52 * v51.m128_f32[0]) + (float)(v51.m128_f32[1] * *((float *)&v52 + 1)))
               + (float)(v51.m128_f32[2] * *((float *)&v52 + 2));
           break;
         case 'E':
-          v16 = *(_OWORD *)a4;
-          v51 = *(__m128 *)a3;
+          v16 = *(_OWORD *)&a4->r;
+          v51 = *(__m128 *)&a3->r;
           v52 = v16;
           D3DXVec4Normalize((struct D2DVector4 *)&v51, (const struct D2DVector4 *)&v51);
           D3DXVec4Normalize((struct D2DVector4 *)&v52, (const struct D2DVector4 *)&v52);
@@ -176,34 +181,32 @@ LABEL_22:
       {
         case '#':
           v58 = 35;
-          v47 = (float)((float)(v29.m128_f32[0] * *(float *)a4) + (float)((float)(v31.m128_f32[0] * *(float *)a3) * v10))
+          v47 = (float)((float)(v29.m128_f32[0] * a4->r) + (float)((float)(v31.m128_f32[0] * a3->r) * v10))
               * (float)(1.0 / v27);
-          v48 = (float)((float)(v29.m128_f32[0] * *(float *)(a4 + 4))
-                      + (float)((float)(v31.m128_f32[0] * *(float *)(a3 + 4)) * v10))
+          v48 = (float)((float)(v29.m128_f32[0] * a4->g) + (float)((float)(v31.m128_f32[0] * a3->g) * v10))
               * (float)(1.0 / v27);
           v53 = v47;
           v54 = v48;
           break;
         case '4':
           v58 = 52;
-          v43 = v31.m128_f32[0] * *(float *)(a3 + 4);
-          v44 = (float)((float)(v31.m128_f32[0] * *(float *)a3) * v10) + (float)(v29.m128_f32[0] * *(float *)a4);
-          v45 = v29.m128_f32[0] * *(float *)(a4 + 4);
-          v46 = (float)((float)(v31.m128_f32[0] * *(float *)(a3 + 8)) * v10)
-              + (float)(v29.m128_f32[0] * *(float *)(a4 + 8));
+          v43 = v31.m128_f32[0] * a3->g;
+          v44 = (float)((float)(v31.m128_f32[0] * a3->r) * v10) + (float)(v29.m128_f32[0] * a4->r);
+          v45 = v29.m128_f32[0] * a4->g;
+          v46 = (float)((float)(v31.m128_f32[0] * a3->b) * v10) + (float)(v29.m128_f32[0] * a4->b);
           v53 = v44 * (float)(1.0 / v27);
           v55 = v46 * (float)(1.0 / v27);
           v54 = (float)((float)(v43 * v10) + v45) * (float)(1.0 / v27);
           break;
         case 'E':
-          v35 = *(__m128 *)a3;
+          v35 = *(__m128 *)&a3->r;
           v58 = 69;
           v36 = _mm_mul_ps(v35, v31);
           v51 = v36;
           v37 = v36;
           v51.m128_f32[0] = v36.m128_f32[0] * v10;
           v51.m128_f32[2] = _mm_shuffle_ps(v36, v36, 170).m128_f32[0] * v10;
-          v38 = *(__m128 *)a4;
+          v38 = *(__m128 *)&a4->r;
           v51.m128_f32[1] = _mm_shuffle_ps(v37, v37, 85).m128_f32[0] * v10;
           v39 = _mm_mul_ps(v38, v29);
           v51.m128_f32[3] = _mm_shuffle_ps(v37, v37, 255).m128_f32[0] * v10;
@@ -226,7 +229,7 @@ LABEL_22:
         default:
           for ( i = 0LL; i < 4; ++i )
           {
-            v51.m128_f32[i] = v31.m128_f32[0] * *(float *)(a3 + 4 * i);
+            v51.m128_f32[i] = v31.m128_f32[0] * *(&a3->r + i);
           }
           for ( j = 0LL; j < 4; ++j )
           {
@@ -234,7 +237,7 @@ LABEL_22:
           }
           do
           {
-            v51.m128_f32[v9] = v29.m128_f32[0] * *(float *)(a4 + 4 * v9);
+            v51.m128_f32[v9] = v29.m128_f32[0] * *(&a4->r + v9);
             ++v9;
           }
           while ( v9 < 4 );
@@ -249,15 +252,15 @@ LABEL_39:
       v59 = 1;
       goto LABEL_40;
     }
-    v49 = v31.m128_f32[0] * *(float *)a3;
+    v49 = v31.m128_f32[0] * a3->r;
     v58 = 18;
-    v34 = (float)((float)(v49 * v10) + (float)(v29.m128_f32[0] * *(float *)a4)) / v27;
+    v34 = (float)((float)(v49 * v10) + (float)(v29.m128_f32[0] * a4->r)) / v27;
 LABEL_38:
     v53 = v34;
     goto LABEL_39;
   }
   v26 = a1;
-  KeyframeInterpolation::ExpressionValueLerp(a2, v26, a3, a4, (__int64)&v53);
+  KeyframeInterpolation::ExpressionValueLerp(a2, v26, (__int64)a3, (__int64)a4, (__int64)&v53);
 LABEL_40:
   CExpressionValue::operator=(a5, (__int64)&v53);
   return Microsoft::WRL::ComPtr<ID2D1PathGeometry>::InternalRelease(&v57);

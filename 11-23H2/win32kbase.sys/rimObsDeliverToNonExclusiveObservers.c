@@ -48,7 +48,7 @@ void __fastcall rimObsDeliverToNonExclusiveObservers(__int64 a1)
       v12 = v6 - 2;
       if ( (unsigned int)rimObsIsObserverTarget_0((_DWORD *)v6 - 4, a1) )
       {
-        if ( (unsigned int)rimObsIsRegisteredObserverAllowed((__int64)v13) )
+        if ( (unsigned int)rimObsIsRegisteredObserverAllowed(v13) )
         {
           v16 = *((_DWORD *)v12 + 30);
           v17 = 0;

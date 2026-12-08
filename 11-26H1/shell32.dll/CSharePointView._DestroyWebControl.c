@@ -26,5 +26,5 @@ void __fastcall CSharePointView::_DestroyWebControl(CSharePointView *this)
     DestroyWindow(v3);
     *((_QWORD *)this + 228) = 0LL;
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 234);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 234);
 }

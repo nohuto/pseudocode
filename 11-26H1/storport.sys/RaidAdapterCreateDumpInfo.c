@@ -15,7 +15,7 @@ __int64 __fastcall RaidAdapterCreateDumpInfo(__int64 a1, __int64 a2, _QWORD *a3,
 {
   _QWORD *v6; // r15
   _BYTE *v7; // r12
-  _QWORD *v10; // r9
+  __int64 v10; // r9
   _QWORD *v11; // rcx
   unsigned int v14; // esi
   _QWORD *v15; // r14
@@ -41,7 +41,7 @@ __int64 __fastcall RaidAdapterCreateDumpInfo(__int64 a1, __int64 a2, _QWORD *a3,
   _DEVICE_OBJECT *v35; // rcx
   __int64 v36; // rax
   UNICODE_STRING *v37; // rax
-  UNICODE_STRING **v38; // rcx
+  _QWORD *v38; // rcx
   UNICODE_STRING *v39; // rax
   UNICODE_STRING *v41; // [rsp+20h] [rbp-10h] BYREF
   PVOID v42; // [rsp+28h] [rbp-8h] BYREF
@@ -53,7 +53,7 @@ __int64 __fastcall RaidAdapterCreateDumpInfo(__int64 a1, __int64 a2, _QWORD *a3,
   v6 = a5;
   v7 = a6;
   *a4 = 0;
-  v10 = (_QWORD *)(a2 + 40);
+  v10 = a2 + 40;
   v43 = 0;
   v11 = *(_QWORD **)(a2 + 40);
   v41 = 0LL;
@@ -84,7 +84,7 @@ __int64 __fastcall RaidAdapterCreateDumpInfo(__int64 a1, __int64 a2, _QWORD *a3,
       v18 = 0LL;
       v19 = 0LL;
     }
-    while ( v11 != v10 );
+    while ( v11 != (_QWORD *)v10 );
     if ( v18 )
     {
       *v6 = v19[7];
@@ -206,7 +206,7 @@ __int64 __fastcall RaidAdapterCreateDumpInfo(__int64 a1, __int64 a2, _QWORD *a3,
 LABEL_38:
         v37 = v41;
         v14 = 0;
-        v38 = (UNICODE_STRING **)a5;
+        v38 = a5;
         v21[6] = v24;
         v24 = 0LL;
         v21[7] = v37;

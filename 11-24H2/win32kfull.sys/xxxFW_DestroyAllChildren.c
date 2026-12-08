@@ -59,7 +59,7 @@ void __fastcall xxxFW_DestroyAllChildren(struct tagWND *a1, __int64 a2)
     v9 = (struct tagQ **)*((_QWORD *)v6 + 2);
     if ( v9 == (struct tagQ **)v5 )
     {
-      xxxFreeWindow(v5, v6, (ULONG_PTR)BugCheckParameter3);
+      xxxFreeWindow(v5, v6, BugCheckParameter3);
     }
     else
     {

@@ -34,7 +34,7 @@ __int64 SepRmReferenceCapTable()
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&SepRmCapTableLock, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(&SepRmCapTableLock);
+    ExfReleasePushLockShared((signed __int64 *)&SepRmCapTableLock);
   }
   KeAbPostRelease((ULONG_PTR)&SepRmCapTableLock);
   KeLeaveCriticalRegion();

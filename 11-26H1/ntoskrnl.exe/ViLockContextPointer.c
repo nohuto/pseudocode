@@ -12,9 +12,9 @@ char __fastcall ViLockContextPointer(signed __int64 *a1)
 {
   signed __int64 v2; // rax
   signed __int64 v3; // rtt
-  unsigned int v5; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v5; // [rsp+30h] [rbp+8h] BYREF
 
-  v5 = 0;
+  v5.Value = 0;
   do
   {
     while ( 1 )

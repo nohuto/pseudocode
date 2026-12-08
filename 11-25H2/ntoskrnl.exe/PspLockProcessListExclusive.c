@@ -25,12 +25,12 @@
  *     KeAbPreAcquire
  */
 
-char *__fastcall PspLockProcessListExclusive(__int64 a1)
+char *__fastcall PspLockProcessListExclusive(struct _KTHREAD *a1)
 {
   char *result; // rax
   char *v2; // rbx
 
-  --*(_WORD *)(a1 + 486);
+  --a1->SpecialApcDisable;
   result = (char *)KeAbPreAcquire((__int64)&PspActiveProcessLock, 0LL);
   v2 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&PspActiveProcessLock, 0LL) )

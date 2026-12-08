@@ -62,7 +62,7 @@ void __fastcall TxfNewFileCreate(
   _WORD v39[2]; // [rsp+70h] [rbp-148h] BYREF
   char v40; // [rsp+74h] [rbp-144h]
   unsigned int v41; // [rsp+78h] [rbp-140h] BYREF
-  ULONGLONG v42; // [rsp+80h] [rbp-138h] BYREF
+  CLFS_LSN v42; // [rsp+80h] [rbp-138h] BYREF
   __int64 v43; // [rsp+88h] [rbp-130h] BYREF
   unsigned __int16 *v44; // [rsp+90h] [rbp-128h]
   LONGLONG v45; // [rsp+98h] [rbp-120h] BYREF
@@ -197,16 +197,16 @@ LABEL_9:
   v58[v24].ByteLength = v22;
   v58[v24].Buffer = (PVOID)(v17 + 7);
   v39[0] = v23 + 1;
-  v42 = TxfTransWriteLogArray(
-          v45,
-          v58,
-          (unsigned __int16)(v23 + 1),
-          0,
-          a1,
-          1,
-          1,
-          (*(_BYTE *)PoolWithTag & 2) != 0 ? v19 : 0,
-          0LL);
+  v42.Internal = TxfTransWriteLogArray(
+                   v45,
+                   v58,
+                   (unsigned __int16)(v23 + 1),
+                   0,
+                   a1,
+                   1,
+                   1,
+                   (*(_BYTE *)PoolWithTag & 2) != 0 ? v19 : 0,
+                   0LL);
   ExFreePoolWithTag(PoolWithTag, 0);
   v47 = 0LL;
   v25 = *(_WORD *)(v12 + 32);
@@ -235,7 +235,7 @@ LABEL_9:
   v29 = v54;
   if ( *(_DWORD *)(v54 + 256) == 128 && *(_WORD *)(v54 + 264) )
   {
-    v42 = TxfWriteAttributeLogRecord(a1, (_QWORD *)v12, 128, (unsigned __int16 *)(v54 + 264), 0LL, 0, 1, 1, 17);
+    v42.Internal = TxfWriteAttributeLogRecord(a1, (_QWORD *)v12, 128, (unsigned __int16 *)(v54 + 264), 0LL, 0, 1, 1, 17);
     TxfUpdateTxfDataAttributeMembers(
       (_LIST_ENTRY *)a1,
       v12,

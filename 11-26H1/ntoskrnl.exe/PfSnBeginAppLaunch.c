@@ -23,7 +23,7 @@
 
 __int64 __fastcall PfSnBeginAppLaunch(_DWORD *a1, unsigned __int16 *a2, int a3)
 {
-  void *v3; // rdi
+  unsigned __int16 *v3; // rdi
   int v7; // ebx
   int v8; // eax
   __int64 v9; // rcx

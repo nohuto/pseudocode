@@ -9,5 +9,5 @@
 void __fastcall std::pair<__int64,std::shared_ptr<ViewInfoAuto>>::~pair<__int64,std::shared_ptr<ViewInfoAuto>>(
         __int64 a1)
 {
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(a1 + 8);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)(a1 + 8));
 }

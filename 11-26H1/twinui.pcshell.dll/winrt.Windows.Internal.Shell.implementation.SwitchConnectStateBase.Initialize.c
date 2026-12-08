@@ -29,5 +29,5 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnec
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);
     }
   }
-  return winrt::com_ptr<IUnknown>::copy_ref(a1 + 3, *a3);
+  return winrt::com_ptr<IUnknown>::copy_ref(a1 + 3, (struct IUnknown *)*a3);
 }

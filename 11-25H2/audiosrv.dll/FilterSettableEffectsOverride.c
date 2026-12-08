@@ -67,7 +67,7 @@ __int64 __fastcall FilterSettableEffectsOverride(_QWORD **a1, __int128 **a2, __i
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x73B,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\devicegraphmanagement.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\devicegraphmanagement.cpp",
                            a4);
   }
   return result;

@@ -77,7 +77,7 @@ void __fastcall ExSwapinWorkerThreads(BOOLEAN a1)
           {
             KeInitializeApc(
               (__int64)v11,
-              (__int64)NextProcessThread,
+              NextProcessThread,
               0,
               (__int64)ExpSetSwappingKernelApc,
               0LL,

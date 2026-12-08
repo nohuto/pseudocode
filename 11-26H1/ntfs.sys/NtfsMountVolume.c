@@ -168,7 +168,7 @@ __int64 __fastcall NtfsMountVolume(__int64 a1, PIRP Irp, char **a3, _MDL *a4)
   __int64 v43; // rdx
   __int64 v44; // r8
   const void **v45; // rbx
-  unsigned __int16 v46; // ax
+  __int64 v46; // rax
   PVOID v47; // rax
   unsigned int v48; // edx
   unsigned int v49; // r9d
@@ -851,9 +851,9 @@ LABEL_53:
     v263 = 0x1B80046071ALL;
     v45 = (const void **)P;
     *((_WORD *)v15 + 3928) = *(_WORD *)P;
-    v46 = *(_WORD *)v45 + 2;
+    v46 = (unsigned __int16)(*(_WORD *)v45 + 2);
     *((_WORD *)v15 + 3929) = v46;
-    v47 = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v46, 'oMtN');
+    v47 = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned __int16)v46, 'oMtN');
     *((_QWORD *)v15 + 983) = v47;
     memmove(v47, v45[1], *(unsigned __int16 *)v45);
     *(_WORD *)(*((_QWORD *)v15 + 983) + 2 * ((unsigned __int64)*((unsigned __int16 *)v15 + 3928) >> 1)) = 0;
@@ -912,7 +912,7 @@ LABEL_99:
       }
     }
     v55 = *((_QWORD *)v15 + 689);
-    if ( *((_DWORD *)v15 + 89) > *(_DWORD *)(v55 + 144) && (_UNKNOWN *)v55 == &unk_140099BD8 )
+    if ( *((_DWORD *)v15 + 89) > *(_DWORD *)(v55 + 144) && (char *)v55 == byte_140099BD8 )
     {
       v10 = NtfsReallocateReservedUsaBuffer(a1, (__int64)v15);
       v270 = v10;
@@ -1094,7 +1094,7 @@ LABEL_458:
             NtfsFillVcbVolumeName(a1, (__int64)v15, 0);
             if ( v279 && v10 != -1073741608 && v10 != -1073741432 )
             {
-              NtfsRepairGetVolumeId(a1, (__int64)v15, 1, (__int64)&UnicodeString, v262);
+              NtfsRepairGetVolumeId(a1, (__int64)v15, 1, &UnicodeString, v262);
               if ( (Microsoft_Windows_NtfsEnableBits & 0x80000) != 0 )
               {
                 v210 = (*((_DWORD *)v15 + 6) >> 6) & 1;
@@ -1162,7 +1162,7 @@ LABEL_458:
                   (const wchar_t *)Src,
                   v286[0],
                   (const wchar_t *)FileOffset.QuadPart,
-                  (const wchar_t *)TargetDevice,
+                  TargetDevice,
                   v307,
                   v291,
                   (__int64)(v15 + 7808),
@@ -1207,7 +1207,7 @@ LABEL_458:
         }
         if ( v280[0] )
         {
-          NtfsReleaseVcbCheckDelete(a1, v15);
+          NtfsReleaseVcbCheckDelete(a1, (__int64)v15);
           if ( v222 )
           {
             v15 = 0LL;
@@ -1235,7 +1235,7 @@ LABEL_458:
           0,
           *(PVOID *)(*((_QWORD *)v15 + 6) + 280LL),
           DriverObject,
-          NtfsPnpCallbackRoutine,
+          (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)NtfsPnpCallbackRoutine,
           v15,
           (PVOID *)v15 + 999);
         if ( dword_140096174
@@ -1295,7 +1295,7 @@ LABEL_458:
         v302 = 0;
         v306 = 0;
         NtfsFillVcbVolumeGuid(a1);
-        NtfsRepairGetVolumeId(a1, (__int64)v15, 0, (__int64)&UnicodeString, v262);
+        NtfsRepairGetVolumeId(a1, (__int64)v15, 0, &UnicodeString, v262);
         MemoryDescriptorList[0] = 0LL;
         v230 = 1;
         LODWORD(v281) = 1;
@@ -1474,7 +1474,7 @@ LABEL_458:
           v268 = 0;
           ExReleaseResourceLite((PERESOURCE)(v15 + 6800));
           v264 = 0;
-          NtfsShutdownVolume((PVOID)a1);
+          NtfsShutdownVolume((unsigned int *)a1, (__int64)v15, 0);
           ExAcquireResourceExclusiveLite((PERESOURCE)(v15 + 6800), 1u);
           v264 = 1;
           ExAcquireResourceExclusiveLite(&Resource, 1u);
@@ -2295,7 +2295,7 @@ LABEL_222:
     KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v15 + 576));
     v263 = 0x1DF00460C67LL;
     *(_DWORD *)(a1 + 392) = 11;
-    NtfsCheckpointVolume((PVOID)a1, restarted, 0, *((_QWORD *)v15 + 103));
+    NtfsCheckpointVolume((unsigned int *)a1, (__int64)v15, 0, restarted, restarted, 0, *((_QWORD *)v15 + 103));
     v263 = 0x1E000460C78LL;
     NtfsPerformPrefetch(*(PFILE_OBJECT *)(*((_QWORD *)v15 + 6) + 280LL), 0LL, 32 * *((_DWORD *)v15 + 90));
     v352[5] = KeQueryUnbiasedInterruptTime();
@@ -2385,7 +2385,7 @@ LABEL_222:
     if ( (v318 + 1) << v15[488] != *(_QWORD *)(*((_QWORD *)v15 + 26) + 24LL)
       || v133 > *(_QWORD *)(*((_QWORD *)v15 + 26) + 32LL) )
     {
-      NtfsRepairGetVolumeId(a1, (__int64)v15, 1, (__int64)&UnicodeString, v262);
+      NtfsRepairGetVolumeId(a1, (__int64)v15, 1, &UnicodeString, v262);
       if ( (Microsoft_Windows_NtfsEnableBits & 1) != 0 )
       {
         v135 = &word_140066E08;
@@ -2876,7 +2876,12 @@ LABEL_323:
           if ( (*((_DWORD *)v15 + 1) & 0x100000) != 0 )
           {
             v263 = 0x209004611BBLL;
-            NtfsPostSpecial(a1, (__int64)v15, NtfsDeleteUsnSpecial, (_QWORD *)v15 + 268, 13);
+            NtfsPostSpecial(
+              a1,
+              (__int64)v15,
+              (__int64 (__fastcall *)(int))NtfsDeleteUsnSpecial,
+              (_QWORD *)v15 + 268,
+              13);
           }
           if ( !_bittest((const signed __int32 *)v15 + 1, 0x19u)
             && (unsigned __int8)v15[778] >= 3u
@@ -2894,7 +2899,7 @@ LABEL_323:
           if ( (v261[0] & 0x20) != 0 )
           {
             v263 = 0x20C004611F0LL;
-            NtfsPostSpecial(a1, (__int64)v15, NtfsRepairObjectId, 0LL, 14);
+            NtfsPostSpecial(a1, (__int64)v15, (__int64 (__fastcall *)(int))NtfsRepairObjectId, 0LL, 14);
           }
           v189 = *(_MDL **)(*((_QWORD *)v15 + 6) + 280LL);
           Mdl->Next = v189;

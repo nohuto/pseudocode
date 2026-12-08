@@ -12,30 +12,36 @@
 void __fastcall DXGADAPTER::NotifyMultiPlaneOverlayDisable(DXGADAPTER *this, int a2)
 {
   _QWORD *Pool2; // rax
-  void *v5; // rbx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // r8
+  __int64 v8; // r9
+  void *v9; // rbx
   KIRQL CurrentIrql; // al
-  _DEVICE_OBJECT *v7; // rcx
-  __int64 v8; // rdx
-  __int64 v9; // r8
+  _DEVICE_OBJECT *v11; // rcx
+  __int64 v12; // rdx
+  __int64 v13; // r8
   _IO_WORKITEM *WorkItem; // rdi
+  __int64 v15; // [rsp+20h] [rbp-48h]
+  __int64 v16; // [rsp+28h] [rbp-40h]
 
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x10uLL, 'KgxD');
-  v5 = Pool2;
+  v9 = Pool2;
   if ( Pool2 )
   {
     *Pool2 = this;
     *((_DWORD *)Pool2 + 2) = a2;
-    *((_DWORD *)Pool2 + 3) = PsGetCurrentProcessSessionId();
+    *((_DWORD *)Pool2 + 3) = PsGetCurrentProcessSessionId(v6, v5, v7, v8, v15, v16);
     CurrentIrql = KeGetCurrentIrql();
-    v7 = (_DEVICE_OBJECT *)*((_QWORD *)this + 27);
+    v11 = (_DEVICE_OBJECT *)*((_QWORD *)this + 27);
     if ( CurrentIrql >= 2u )
     {
-      WorkItem = IoAllocateWorkItem(v7);
+      WorkItem = IoAllocateWorkItem(v11);
       if ( WorkItem )
       {
         WdLogSingleEntry0(4LL);
         WdLogGlobalForLineNumber = 2522;
-        IoQueueWorkItemEx(WorkItem, (PIO_WORKITEM_ROUTINE_EX)HandleAdapterMultiPlaneDisableEvent, DelayedWorkQueue, v5);
+        IoQueueWorkItemEx(WorkItem, (PIO_WORKITEM_ROUTINE_EX)HandleAdapterMultiPlaneDisableEvent, DelayedWorkQueue, v9);
       }
       else
       {
@@ -55,7 +61,7 @@ void __fastcall DXGADAPTER::NotifyMultiPlaneOverlayDisable(DXGADAPTER *this, int
     }
     else
     {
-      HandleAdapterMultiPlaneDisableEvent(v7, (__int64 *)v5, 0LL);
+      HandleAdapterMultiPlaneDisableEvent(v11, (__int64 *)v9, 0LL);
     }
   }
   else
@@ -66,8 +72,8 @@ void __fastcall DXGADAPTER::NotifyMultiPlaneOverlayDisable(DXGADAPTER *this, int
     {
       McTemplateK0zqqzxxxxx_EtwWriteTransfer(
         2498LL,
-        v8,
-        v9,
+        v12,
+        v13,
         0LL,
         1,
         -1,

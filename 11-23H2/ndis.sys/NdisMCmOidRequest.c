@@ -46,7 +46,7 @@ NDIS_STATUS __stdcall NdisMCmOidRequest(
                *((_QWORD *)NdisAfHandle + 47),
                v11,
                v9,
-               (__int64)NdisOidRequest);
+               NdisOidRequest);
   }
   else
   {

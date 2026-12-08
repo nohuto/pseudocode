@@ -33,7 +33,7 @@ __int64 __fastcall NtfsZeroEndOfSectorNonCached(__int64 a1, _IRP *a2, unsigned _
   IO_PRIORITY_HINT IoPriorityHint; // eax
   __int64 v20; // rax
   int v21; // edx
-  NTSTATUS Status; // ecx
+  int Status; // ecx
   int v23; // edx
   int v24; // r12d
   __int64 v25; // rcx
@@ -55,9 +55,9 @@ __int64 __fastcall NtfsZeroEndOfSectorNonCached(__int64 a1, _IRP *a2, unsigned _
   __int64 v41; // [rsp+90h] [rbp-88h] BYREF
   __int64 v42; // [rsp+98h] [rbp-80h] BYREF
   __int64 v43; // [rsp+A0h] [rbp-78h]
-  __int64 MdlAddress; // [rsp+A8h] [rbp-70h]
+  _MDL *MdlAddress; // [rsp+A8h] [rbp-70h]
   __int64 v45; // [rsp+B0h] [rbp-68h]
-  __int64 v46; // [rsp+B8h] [rbp-60h]
+  _MDL *v46; // [rsp+B8h] [rbp-60h]
   int v47[22]; // [rsp+C0h] [rbp-58h] BYREF
   int v48; // [rsp+130h] [rbp+18h] BYREF
 
@@ -66,7 +66,7 @@ __int64 __fastcall NtfsZeroEndOfSectorNonCached(__int64 a1, _IRP *a2, unsigned _
   v45 = v9;
   v48 = *(_DWORD *)(v9 + 364);
   v38 = 0LL;
-  MdlAddress = (__int64)a2->MdlAddress;
+  MdlAddress = a2->MdlAddress;
   v46 = MdlAddress;
   v34 = 0LL;
   v40 = 0LL;
@@ -185,7 +185,7 @@ __int64 __fastcall NtfsZeroEndOfSectorNonCached(__int64 a1, _IRP *a2, unsigned _
          || (v30 & 0x2000000) != 0 && *(_QWORD *)(a3 + 632) > v25
          || (v30 & 0x4000000) != 0 && *(_QWORD *)(a3 + 632) <= v25) )
       {
-        ((void (__fastcall *)(char *, __int64 *, _QWORD))qword_140099940)(v34, &v37, *(unsigned int *)(v9 + 364));
+        qword_140099940(v34, &v37, *(unsigned int *)(v9 + 364));
       }
     }
     a2->IoStatus.Information = 0LL;
@@ -201,12 +201,7 @@ __int64 __fastcall NtfsZeroEndOfSectorNonCached(__int64 a1, _IRP *a2, unsigned _
          || (v31 & 0x2000000) != 0 && *(_QWORD *)(a3 + 632) > v37
          || (v31 & 0x4000000) != 0 && *(_QWORD *)(a3 + 632) <= v37) )
       {
-        ((void (__fastcall *)(char *, char *, __int64 *, _QWORD, _QWORD))qword_140099948)(
-          v34,
-          v34,
-          &v37,
-          *(unsigned int *)(v9 + 364),
-          *(_QWORD *)(a3 + 504));
+        qword_140099948(v34, v34, &v37, *(unsigned int *)(v9 + 364), *(_QWORD *)(a3 + 504));
       }
     }
     LODWORD(BytesRead) = *(_DWORD *)(v9 + 364);
@@ -241,9 +236,9 @@ __int64 __fastcall NtfsZeroEndOfSectorNonCached(__int64 a1, _IRP *a2, unsigned _
     {
       *(_DWORD *)(a1 + 12) &= ~1u;
     }
-    NtfsDeleteMdlAndBuffer(v9, (__int64)v38, v34);
-    result = MdlAddress;
-    a2->MdlAddress = (PMDL)MdlAddress;
+    NtfsDeleteMdlAndBuffer(v9, v38, v34);
+    result = (__int64)MdlAddress;
+    a2->MdlAddress = MdlAddress;
   }
   if ( (v47[0] & 3) != 0 )
   {

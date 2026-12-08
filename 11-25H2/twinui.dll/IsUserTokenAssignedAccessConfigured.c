@@ -14,7 +14,7 @@ __int64 __fastcall IsUserTokenAssignedAccessConfigured(void *a1, _DWORD *a2)
   unsigned int v3; // ebx
   int SidStringFromToken; // eax
   __int64 v6; // rdx
-  HLOCAL hMem[5]; // [rsp+20h] [rbp-28h] BYREF
+  HSTRING_HEADER hMem; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   int v9; // [rsp+50h] [rbp+8h] BYREF
 
@@ -29,8 +29,8 @@ __int64 __fastcall IsUserTokenAssignedAccessConfigured(void *a1, _DWORD *a2)
       (const char *)0x80004003LL);
     return v3;
   }
-  memset(hMem, 0, 24);
-  SidStringFromToken = GetSidStringFromToken(a1, (LPWSTR *)hMem);
+  memset(&hMem, 0, sizeof(hMem));
+  SidStringFromToken = GetSidStringFromToken(a1, (LPWSTR *)&hMem);
   v3 = SidStringFromToken;
   if ( SidStringFromToken < 0 )
   {
@@ -41,12 +41,12 @@ LABEL_8:
       v6,
       (__int64)"shellcommondesktopbase\\base\\embedded\\sys\\lockdown\\config\\lib\\assignedaccessconfig.cpp",
       (const char *)(unsigned int)SidStringFromToken);
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)hMem);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&hMem);
     return v3;
   }
   v9 = 0;
   SidStringFromToken = GetAssignedAccessTypeForUser_0(
-                         (unsigned __int16 *)hMem[0],
+                         (unsigned __int16 *)hMem.Reserved.Reserved1,
                          0,
                          (enum Windows::Internal::AssignedAccess::AssignedAccessType *)&v9);
   v3 = SidStringFromToken;
@@ -56,9 +56,9 @@ LABEL_8:
     goto LABEL_8;
   }
   *a2 = (unsigned int)(v9 - 1) <= 2;
-  if ( hMem[0] )
+  if ( hMem.Reserved.Reserved1 )
   {
-    LocalFree(hMem[0]);
+    LocalFree(hMem.Reserved.Reserved1);
   }
   return 0LL;
 }

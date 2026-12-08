@@ -353,7 +353,7 @@ LABEL_19:
   while ( (unsigned int)v22 < 8 );
   if ( (_DWORD)v22 == 8 || !v126[v22] )
   {
-    if ( qword_1801EF508 && (dword_1801EF4EC & 1) == 0 )
+    if ( LdrSystemDllInitBlock.CfgBitMap && (LdrSystemDllInitBlock.Flags & 1) == 0 )
     {
       v97 = 0LL;
       v98 = 0LL;
@@ -876,7 +876,7 @@ LABEL_97:
     {
       appended = 0;
       v73 = (void *)v48->OptionalHeader.ImageBase;
-      if ( qword_1801EF508 && (dword_1801EF4EC & 1) == 0 )
+      if ( LdrSystemDllInitBlock.CfgBitMap && (LdrSystemDllInitBlock.Flags & 1) == 0 )
       {
         v97 = 0LL;
         v98 = 0LL;

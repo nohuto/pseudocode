@@ -18,24 +18,24 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeyboardExperienceManager *this)
 {
-  char v2; // al
+  __int64 v2; // rax
   RTL_SRWLOCK *v3; // rsi
   unsigned int *v4; // r14
   int v5; // eax
   __int64 v6; // rdx
   int v7; // eax
   unsigned int v8; // eax
-  char v9; // al
+  __int64 v9; // rax
   unsigned int v10; // eax
   std::_Ref_count_base *v11[2]; // [rsp+20h] [rbp-20h] BYREF
   struct tagRECT v12; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
-  __int64 v14; // [rsp+60h] [rbp+20h] BYREF
+  struct IUnknown v14; // [rsp+60h] [rbp+20h] BYREF
   char v15; // [rsp+68h] [rbp+28h] BYREF
 
-  v2 = *((_BYTE *)this + 744);
+  v2 = *((unsigned __int8 *)this + 744);
   *((_BYTE *)this + 744) = 0;
-  if ( v2 )
+  if ( (_BYTE)v2 )
   {
     *(_OWORD *)v11 = 0LL;
     v3 = (RTL_SRWLOCK *)((char *)this - 184);
@@ -52,9 +52,9 @@ void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeybo
     if ( *((_QWORD *)this + 80) )
     {
       winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-        (__int64 *)this + 80,
+        (struct IUnknown *)this + 80,
         v6);
-      v14 = 0LL;
+      v14.lpVtbl = 0LL;
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 80, &v14);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
     }
@@ -72,7 +72,7 @@ void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeybo
         (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
         (const char *)(unsigned int)v7);
     }
-    LOBYTE(v14) = 0;
+    LOBYTE(v14.lpVtbl) = 0;
     v15 = 1;
     TouchKeyboardExperienceTelemetryLogger::StoryboardCompleted<std::atomic<unsigned int> &,bool,bool>(
       v4,
@@ -89,11 +89,11 @@ void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeybo
       std::_Ref_count_base::_Decref(v11[1]);
     }
   }
-  v9 = *((_BYTE *)this + 745);
+  v9 = *((unsigned __int8 *)this + 745);
   *((_BYTE *)this + 745) = 0;
-  if ( v9 )
+  if ( (_BYTE)v9 )
   {
-    LOBYTE(v14) = 0;
+    LOBYTE(v14.lpVtbl) = 0;
     v15 = 0;
     TouchKeyboardExperienceTelemetryLogger::StoryboardCompleted<std::atomic<unsigned int> &,bool,bool>(
       (unsigned int *)this + 185,

@@ -10,7 +10,10 @@
  *     ?reserve@?$KArray@V?$unique_ptr@UNDIS_BIND_FILTER_LINK@@U?$default_delete@UNDIS_BIND_FILTER_LINK@@@wistd@@@wistd@@$00@Rtl@@QEAA_N_K@Z
  */
 
-__int64 __fastcall Ndis::BindStack::AddStaticFilterBinding(Ndis::BindStack *this, struct _GUID *a2, unsigned int a3)
+__int64 __fastcall Ndis::BindStack::AddStaticFilterBinding(
+        Ndis::BindStack *this,
+        const struct _GUID *a2,
+        unsigned int a3)
 {
   NDIS_BIND_FILTER_LINK *v4; // rsi
   unsigned __int64 m_bufferSize; // rdx

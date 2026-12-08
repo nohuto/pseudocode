@@ -12,7 +12,7 @@ __int64 __fastcall Microsoft::Internal::UI::Composition::Effects::CrossFadeEffec
         struct Windows::Graphics::Effects::IGraphicsEffectSource **a3)
 {
   unsigned int v3; // edi
-  __int64 *v5; // rbx
+  struct IShellItem *v5; // rbx
 
   v3 = 0;
   if ( a2 )
@@ -21,13 +21,13 @@ __int64 __fastcall Microsoft::Internal::UI::Composition::Effects::CrossFadeEffec
     {
       return (unsigned int)-2147024809;
     }
-    v5 = (__int64 *)((char *)this + 48);
+    v5 = (struct IShellItem *)((char *)this + 48);
   }
   else
   {
-    v5 = (__int64 *)((char *)this + 40);
+    v5 = (struct IShellItem *)((char *)this + 40);
   }
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v5);
-  *a3 = (struct Windows::Graphics::Effects::IGraphicsEffectSource *)*v5;
+  *a3 = (struct Windows::Graphics::Effects::IGraphicsEffectSource *)v5->lpVtbl;
   return v3;
 }

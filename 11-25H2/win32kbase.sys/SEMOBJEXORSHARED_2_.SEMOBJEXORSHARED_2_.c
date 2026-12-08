@@ -14,15 +14,18 @@ __int64 __fastcall SEMOBJEXORSHARED<2>::SEMOBJEXORSHARED<2>(__int64 a1, _ERESOUR
   _ERESOURCE *v4; // rcx
   struct _KTHREAD *CurrentThread; // rbp
   __int64 v6; // rdi
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // r8
   __int64 *ThreadWin32Thread; // rax
-  __int64 *v8; // rbx
-  __int64 v9; // rdx
-  char v10; // cl
+  __int64 *v11; // rbx
+  __int64 v12; // rdx
+  char v13; // cl
   int CurrentWin32kSessionId; // ebx
   __int64 CurrentThreadProcess; // rax
-  unsigned __int64 v14; // rcx
-  int v15; // r8d
-  int v16; // eax
+  unsigned __int64 v17; // rcx
+  int v18; // r8d
+  int v19; // eax
 
   v4 = *a2 + 11;
   *(_QWORD *)a1 = v4;
@@ -38,7 +41,7 @@ __int64 __fastcall SEMOBJEXORSHARED<2>::SEMOBJEXORSHARED<2>(__int64 a1, _ERESOUR
     GreAcquireSemaphoreInternal(v4);
     CurrentThread = KeGetCurrentThread();
     v6 = 0LL;
-    if ( !(unsigned __int8)KeIsAttachedProcess()
+    if ( !(unsigned __int8)KeIsAttachedProcess(v8, v7, v9)
       || (CurrentWin32kSessionId = W32GetCurrentWin32kSessionId(),
           CurrentThreadProcess = PsGetCurrentThreadProcess(),
           CurrentWin32kSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)) )
@@ -49,35 +52,35 @@ __int64 __fastcall SEMOBJEXORSHARED<2>::SEMOBJEXORSHARED<2>(__int64 a1, _ERESOUR
         v6 = *ThreadWin32Thread;
       }
     }
-    v8 = (__int64 *)((v6 + 8) & -(__int64)(v6 != 0));
-    if ( v8 )
+    v11 = (__int64 *)((v6 + 8) & -(__int64)(v6 != 0));
+    if ( v11 )
     {
-      v9 = *v8;
-      if ( (*v8 & 0xFFFFFFFFFFFFFFFCuLL) != 0 && (*v8 & 4) == 0 )
+      v12 = *v11;
+      if ( (*v11 & 0xFFFFFFFFFFFFFFFCuLL) != 0 && (*v11 & 4) == 0 )
       {
-        v14 = 0LL;
-        v15 = 37;
+        v17 = 0LL;
+        v18 = 37;
         do
         {
-          v16 = v14;
-          if ( !_bittest64(&v9, v14) )
+          v19 = v17;
+          if ( !_bittest64(&v12, v17) )
           {
-            v16 = v15;
+            v19 = v18;
           }
-          ++v14;
-          v15 = v16;
+          ++v17;
+          v18 = v19;
         }
-        while ( v14 < 0x40 );
-        if ( v16 > 2 )
+        while ( v17 < 0x40 );
+        if ( v19 > 2 )
         {
-          MicrosoftTelemetryAssertTriggeredNoArgsKM(v14, v9, (unsigned int)v16);
+          MicrosoftTelemetryAssertTriggeredNoArgsKM(v17, v12, (unsigned int)v19);
         }
       }
-      v10 = *(_BYTE *)(((v6 + 8) & -(__int64)(v6 != 0)) + 0xA);
-      *(_BYTE *)(((v6 + 8) & -(__int64)(v6 != 0)) + 0xA) = v10 + 1;
-      if ( !v10 )
+      v13 = *(_BYTE *)(((v6 + 8) & -(__int64)(v6 != 0)) + 0xA);
+      *(_BYTE *)(((v6 + 8) & -(__int64)(v6 != 0)) + 0xA) = v13 + 1;
+      if ( !v13 )
       {
-        *v8 |= 4uLL;
+        *v11 |= 4uLL;
       }
     }
   }

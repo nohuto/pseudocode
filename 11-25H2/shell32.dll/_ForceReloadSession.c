@@ -6,7 +6,7 @@
  *     _GetGrpLog
  */
 
-void __fastcall _ForceReloadSession(struct _GUID *a1)
+void __fastcall _ForceReloadSession(const struct _GUID *a1)
 {
   struct CUADBLog * near *GrpLog; // rax
 

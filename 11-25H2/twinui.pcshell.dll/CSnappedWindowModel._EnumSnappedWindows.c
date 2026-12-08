@@ -63,13 +63,13 @@ __int64 __fastcall CSnappedWindowModel::_EnumSnappedWindows(__int64 a1, int a2, 
   int Instance; // eax
   struct IObjectArray *v12; // rbx
   int v13; // eax
-  __int64 (__fastcall *v14)(__int64, int *, __int64 *); // rdx
+  __int64 (__fastcall *v14)(__int64, struct _GUID *, __int64 *); // rdx
   __int64 (__fastcall *v15)(CWin32ApplicationView *, struct _GUID *, void **); // r8
   struct IUnknown *v16; // rbx
   CWin32ApplicationView *v17; // rdi
   HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   int Interface; // eax
-  __int64 (__fastcall *v20)(__int64, int *, __int64 *); // rax
+  __int64 (__fastcall *v20)(CWin32ApplicationView *, struct _GUID *, void **); // rax
   int v21; // eax
   int v22; // edi
   void (*v23)(void); // rax
@@ -85,7 +85,7 @@ __int64 __fastcall CSnappedWindowModel::_EnumSnappedWindows(__int64 a1, int a2, 
   struct IImmersiveMonitor *v33; // rdx
   unsigned int v34; // r14d
   char v35; // di
-  __int64 (__fastcall *v36)(CEnumerableObjectCollection *, struct IUnknown *); // rax
+  __int64 (__fastcall *v36)(CEnumerableObjectCollection *__hidden, struct IUnknown *); // rax
   int v37; // eax
   unsigned int v38; // edi
   SnapRectHelpers *v39; // rcx
@@ -282,7 +282,7 @@ __int64 __fastcall CSnappedWindowModel::_EnumSnappedWindows(__int64 a1, int a2, 
     v93 = v83;
     if ( v83 )
     {
-      ((void (__fastcall *)(struct IUnknown *, __int64 (__fastcall *)(__int64, int *, __int64 *), __int64 (__fastcall *)(CWin32ApplicationView *, struct _GUID *, void **)))v83->lpVtbl->AddRef)(
+      ((void (__fastcall *)(struct IUnknown *, __int64 (__fastcall *)(__int64, struct _GUID *, __int64 *), __int64 (__fastcall *)(CWin32ApplicationView *, struct _GUID *, void **)))v83->lpVtbl->AddRef)(
         v83,
         Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface,
         CWin32ApplicationView::QueryInterface);
@@ -310,7 +310,7 @@ __int64 __fastcall CSnappedWindowModel::_EnumSnappedWindows(__int64 a1, int a2, 
       else if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
       {
         Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface(
-                      (__int64)v16,
+                      v16,
                       &GUID_00000000_0000_0000_c000_000000000046,
                       &v78[1]);
       }
@@ -318,7 +318,7 @@ __int64 __fastcall CSnappedWindowModel::_EnumSnappedWindows(__int64 a1, int a2, 
       {
         Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
                       (__int64)v16,
-                      (int *)&GUID_00000000_0000_0000_c000_000000000046,
+                      &GUID_00000000_0000_0000_c000_000000000046,
                       &v78[1]);
       }
       else
@@ -332,28 +332,28 @@ __int64 __fastcall CSnappedWindowModel::_EnumSnappedWindows(__int64 a1, int a2, 
       {
         goto LABEL_24;
       }
-      v20 = **(__int64 (__fastcall ***)(__int64, int *, __int64 *))v17;
-      if ( (char *)v20 == (char *)CWin32ApplicationView::QueryInterface )
+      v20 = **(__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v17;
+      if ( v20 == CWin32ApplicationView::QueryInterface )
       {
         v21 = CWin32ApplicationView::QueryInterface(v17, &GUID_00000000_0000_0000_c000_000000000046, (void **)&v74);
       }
-      else if ( v20 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
+      else if ( (char *)v20 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
       {
         v21 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface(
+                (struct IUnknown *)v17,
+                &GUID_00000000_0000_0000_c000_000000000046,
+                (__int64 *)&v74);
+      }
+      else if ( (char *)v20 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface )
+      {
+        v21 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
                 (__int64)v17,
                 &GUID_00000000_0000_0000_c000_000000000046,
                 (__int64 *)&v74);
       }
-      else if ( v20 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface )
-      {
-        v21 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
-                (__int64)v17,
-                (int *)&GUID_00000000_0000_0000_c000_000000000046,
-                (__int64 *)&v74);
-      }
       else
       {
-        v21 = v20((__int64)v17, (int *)&GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v74);
+        v21 = v20(v17, &GUID_00000000_0000_0000_c000_000000000046, (void **)&v74);
       }
       v22 = v21;
       if ( v21 >= 0 )
@@ -417,7 +417,7 @@ LABEL_24:
 LABEL_32:
     if ( v16 )
     {
-      ((void (__fastcall *)(struct IUnknown *, __int64 (__fastcall *)(__int64, int *, __int64 *), __int64 (__fastcall *)(CWin32ApplicationView *, struct _GUID *, void **)))v16->lpVtbl->Release)(
+      ((void (__fastcall *)(struct IUnknown *, __int64 (__fastcall *)(__int64, struct _GUID *, __int64 *), __int64 (__fastcall *)(CWin32ApplicationView *, struct _GUID *, void **)))v16->lpVtbl->Release)(
         v16,
         v14,
         v15);
@@ -679,7 +679,7 @@ LABEL_49:
     v79,
     v35,
     v31);
-  v36 = *(__int64 (__fastcall **)(CEnumerableObjectCollection *, struct IUnknown *))(*(_QWORD *)v77 + 40LL);
+  v36 = *(__int64 (__fastcall **)(CEnumerableObjectCollection *__hidden, struct IUnknown *))(*(_QWORD *)v77 + 40LL);
   if ( v36 == CEnumerableObjectCollection::AddObject )
   {
     v37 = CEnumerableObjectCollection::AddObject(v77, v16);

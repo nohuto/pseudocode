@@ -36,7 +36,7 @@ __int64 __fastcall MmCreateSection(
   int v14; // esi
   void *v15; // r14
   char v16; // di
-  int SessionId; // eax
+  int SessionId; // [rsp+60h] [rbp-41h]
   __int128 v19; // [rsp+78h] [rbp-29h] BYREF
   __int64 v20[10]; // [rsp+88h] [rbp-19h] BYREF
   __int64 v23; // [rsp+100h] [rbp+5Fh]

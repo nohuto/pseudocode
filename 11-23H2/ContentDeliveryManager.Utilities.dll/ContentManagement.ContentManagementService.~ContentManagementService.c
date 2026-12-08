@@ -24,10 +24,10 @@ void __fastcall ContentManagement::ContentManagementService::~ContentManagementS
   *((_QWORD *)this + 11) = &ContentManagement::ContentManagementService::`vftable'{for `ContentManagement::ILockScreenRegistrySettingProvider'};
   *((_QWORD *)this + 12) = &ContentManagement::ContentManagementService::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,ContentManagement::ITaskBarAppProperties>'};
   ContentManagement::ContentManagementService::CloseConnection(this);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 20);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 19);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 18);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 16);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)((char *)this + 160));
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)((char *)this + 152));
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)this + 6);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)((char *)this + 128));
   Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,ContentManagement::IProcessCreativeEvent,ContentManagement::IProcessLockScreenEvent,ContentManagement::IProcessStartMenuEvent,ContentManagement::IProcessContextualSuggestionsEvent,ContentManagement::ILayoutResolver,ContentManagement::ILockScreenRegistrySettingProvider,ContentManagement::ITaskBarAppProperties>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,ContentManagement::IProcessCreativeEvent,ContentManagement::IProcessLockScreenEvent,ContentManagement::IProcessStartMenuEvent,ContentManagement::IProcessContextualSuggestionsEvent,ContentManagement::ILayoutResolver,ContentManagement::ILockScreenRegistrySettingProvider,ContentManagement::ITaskBarAppProperties>(
     (__int64)this,
     v2);

@@ -13,18 +13,19 @@
 __int64 __fastcall CObservableItemCollectionSink::OnCollectionChanged(unsigned __int8 *a1, int a2, __int64 a3)
 {
   int v3; // edi
-  void *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   int v9; // [rsp+28h] [rbp-40h]
   int v10; // [rsp+30h] [rbp-38h]
   _EVENT_DATA_DESCRIPTOR v11; // [rsp+40h] [rbp-28h] BYREF
 
   v3 = a3;
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
   {
     v10 = a1[109];
     v9 = a3;
-    WPP_SF_qddd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, a3, (__int64)a1, a2, v9, v10);
+    WPP_SF_qddd(WPP_GLOBAL_Control->Logger, 0xCu, a3, (__int64)a1, a2, v9, v10);
   }
   if ( v3 != 1 )
   {

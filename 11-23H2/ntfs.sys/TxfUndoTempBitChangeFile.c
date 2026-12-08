@@ -27,8 +27,8 @@ char TxfUndoTempBitChangeFile(_LIST_ENTRY *a1, __int64 a2, __int64 a3, ...)
   _UNKNOWN *retaddr; // [rsp+78h] [rbp+0h] BYREF
   __int64 v20; // [rsp+90h] [rbp+18h] BYREF
   __int64 v21; // [rsp+98h] [rbp+20h] BYREF
-  va_list va; // [rsp+98h] [rbp+20h]
   va_list va1; // [rsp+A0h] [rbp+28h] BYREF
+  va_list va; // [rsp+98h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);

@@ -42,7 +42,7 @@ __int64 __fastcall CEdgeUiManager::_TryShowEdgeHint(
   __int64 v20; // r9
   bool v21; // bl
   int v22; // eax
-  struct IUnknown *v23; // rbx
+  IUnknown *v23; // rbx
   struct IUnknown *v25; // [rsp+30h] [rbp-50h] BYREF
   struct IUnknown *v26; // [rsp+38h] [rbp-48h] BYREF
   struct IImmersiveApplication *v27; // [rsp+40h] [rbp-40h] BYREF

@@ -646,7 +646,7 @@ LABEL_109:
                     0x5C1u,
                     v111,
                     0LL,
-                    VirtualDesktopGestureWindow::s_GetTrayBitmapResult,
+                    (SENDASYNCPROC)VirtualDesktopGestureWindow::s_GetTrayBitmapResult,
                     v111) )
             {
               VirtualDesktopGestureWindow::GetTrayBitmapCallbackData::`scalar deleting destructor'((VirtualDesktopGestureWindow::GetTrayBitmapCallbackData *)v111);

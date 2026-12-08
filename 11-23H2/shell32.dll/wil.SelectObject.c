@@ -10,14 +10,14 @@
  *     <none>
  */
 
-_OWORD *__fastcall wil::SelectObject(_OWORD *a1, HDC a2, void *a3)
+_OWORD *__fastcall wil::SelectObject(tagRECT *a1, HDC a2, void *a3)
 {
   _OWORD *result; // rax
-  __int128 v6; // [rsp+20h] [rbp-18h]
+  tagRECT v6; // [rsp+20h] [rbp-18h]
 
-  *(_QWORD *)&v6 = SelectObject(a2, a3);
-  result = a1;
-  *((_QWORD *)&v6 + 1) = a2;
+  *(_QWORD *)&v6.left = SelectObject(a2, a3);
+  result = &a1->left;
+  *(_QWORD *)&v6.right = a2;
   *a1 = v6;
   return result;
 }

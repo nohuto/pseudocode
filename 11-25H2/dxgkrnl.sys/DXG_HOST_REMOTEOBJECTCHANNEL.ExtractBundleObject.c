@@ -53,7 +53,7 @@ __int64 __fastcall DXG_HOST_REMOTEOBJECTCHANNEL::ExtractBundleObject(
     return 3221225485LL;
   }
   v9 = *((_QWORD *)this + 3);
-  if ( PsGetCurrentProcess(this, a2) != v9 && (unsigned __int8)PsGetProcessExitProcessCalled(v9) )
+  if ( PsGetCurrentProcess() != v9 && (unsigned __int8)PsGetProcessExitProcessCalled(v9) )
   {
     WdLogSingleEntry2(3LL, *((_QWORD *)this + 3), -1073741558LL);
     result = 3221225738LL;

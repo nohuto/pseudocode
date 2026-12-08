@@ -41,7 +41,7 @@ __int64 FsRtlInitializeOplockPerf()
     byte_140E65DE1 = v2;
     IsEnabledDeviceUsageNoInline = Feature_697728313__private_IsEnabledDeviceUsageNoInline();
     ExInitializeNPagedLookasideListInternal(
-      (__int64)&g_OplockAckTimeoutLookaside,
+      &g_OplockAckTimeoutLookaside,
       0LL,
       0LL,
       IsEnabledDeviceUsageNoInline != 0 ? 512 : 528,

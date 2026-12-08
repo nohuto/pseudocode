@@ -112,7 +112,7 @@ LABEL_13:
             _InterlockedDecrement((volatile signed __int32 *)(a1 + 768));
             if ( (*(_DWORD *)(v13 + 40) & 1) != 0 )
             {
-              MiLockPartitionMappedWriter(a1, (__int64)CurrentThread);
+              MiLockPartitionMappedWriter(a1, CurrentThread);
               v15 = *(__int64 **)(a1 + 784);
               if ( (_QWORD **)*v15 != v8 )
               {
@@ -122,7 +122,7 @@ LABEL_13:
               *(_QWORD *)(v13 + 8) = v15;
               *v15 = v13;
               *(_QWORD *)(a1 + 784) = v13;
-              MiUnlockPartitionMappedWriter(a1, (__int64)CurrentThread);
+              MiUnlockPartitionMappedWriter(a1, CurrentThread);
             }
             else
             {
@@ -133,7 +133,7 @@ LABEL_13:
           goto LABEL_4;
         }
       }
-      MiLockPartitionMappedWriter(a1, (__int64)CurrentThread);
+      MiLockPartitionMappedWriter(a1, CurrentThread);
       v20 = *v8;
       if ( *v8 == v8 )
       {
@@ -150,7 +150,7 @@ LABEL_18:
         v13 = (__int64)v20;
         v22[1] = v8;
       }
-      MiUnlockPartitionMappedWriter(a1, (__int64)CurrentThread);
+      MiUnlockPartitionMappedWriter(a1, CurrentThread);
       if ( !v13 )
       {
         *(_QWORD *)&v23 = a1 + 88;

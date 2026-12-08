@@ -26,102 +26,100 @@ __int64 __fastcall CInputConfig::_CreateLegacyInputSpace(CInputConfig *this, __i
   unsigned int *v6; // rsi
   __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  _QWORD *v10; // rcx
-  __int64 v11; // r8
+  _QWORD *v9; // rcx
+  __int64 v10; // r8
   __int64 i; // rbx
-  __int64 v13; // rdi
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int16 v17; // cx
-  __int64 v18; // rax
-  __int64 v19; // rcx
-  int v20; // edi
+  __int64 v12; // rdi
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int16 v15; // cx
+  __int64 v16; // rax
+  __int64 v17; // rcx
+  int v18; // edi
   unsigned int j; // ebx
-  const struct DISPLAYCONFIG_PATH_INFO_INTERNAL *v22; // rdi
-  CInputConfig *v23; // rcx
-  struct CInputSpaceRegion *v24; // rcx
-  __int128 *v25; // r8
-  __int64 v26; // rax
+  const struct DISPLAYCONFIG_PATH_INFO_INTERNAL *v20; // rdi
+  CInputConfig *v21; // rcx
+  struct CInputSpaceRegion *v22; // rcx
+  __int128 *v23; // r8
+  __int64 v24; // rax
+  __int128 v25; // xmm0
+  __int128 v26; // xmm1
   __int128 v27; // xmm0
   __int128 v28; // xmm1
   __int128 v29; // xmm0
   __int128 v30; // xmm1
   __int128 v31; // xmm0
   __int128 v32; // xmm1
-  __int128 v33; // xmm0
+  __int64 v33; // rax
   __int128 v34; // xmm1
-  __int64 v35; // rax
+  __int128 v35; // xmm0
   __int128 v36; // xmm1
-  __int128 v37; // xmm0
-  __int128 v38; // xmm1
-  struct CInputSpaceRegion *v40; // [rsp+38h] [rbp-D0h] BYREF
-  int v41; // [rsp+40h] [rbp-C8h]
-  __int128 v42; // [rsp+48h] [rbp-C0h] BYREF
-  __int128 v43; // [rsp+58h] [rbp-B0h] BYREF
-  BOOL v44; // [rsp+68h] [rbp-A0h]
-  __int16 v45; // [rsp+6Ch] [rbp-9Ch]
-  __int16 v46; // [rsp+6Eh] [rbp-9Ah]
-  __int64 v47; // [rsp+70h] [rbp-98h] BYREF
-  _DWORD v48[172]; // [rsp+78h] [rbp-90h] BYREF
-  unsigned __int64 v49; // [rsp+328h] [rbp+220h] BYREF
-  int v50; // [rsp+330h] [rbp+228h]
-  __int64 v51; // [rsp+338h] [rbp+230h]
-  _BYTE v52[712]; // [rsp+340h] [rbp+238h] BYREF
-  _BYTE v53[716]; // [rsp+608h] [rbp+500h] BYREF
-  int v54; // [rsp+8D4h] [rbp+7CCh]
-  _QWORD v55[2]; // [rsp+8D8h] [rbp+7D0h] BYREF
+  struct CInputSpaceRegion *v38; // [rsp+38h] [rbp-D0h] BYREF
+  int v39; // [rsp+40h] [rbp-C8h]
+  __int128 v40; // [rsp+48h] [rbp-C0h] BYREF
+  __int128 v41; // [rsp+58h] [rbp-B0h] BYREF
+  BOOL v42; // [rsp+68h] [rbp-A0h]
+  __int16 v43; // [rsp+6Ch] [rbp-9Ch]
+  __int16 v44; // [rsp+6Eh] [rbp-9Ah]
+  __int64 v45; // [rsp+70h] [rbp-98h] BYREF
+  _DWORD v46[172]; // [rsp+78h] [rbp-90h] BYREF
+  unsigned __int64 v47; // [rsp+328h] [rbp+220h] BYREF
+  int v48; // [rsp+330h] [rbp+228h]
+  __int64 v49; // [rsp+338h] [rbp+230h]
+  _BYTE v50[712]; // [rsp+340h] [rbp+238h] BYREF
+  _BYTE v51[716]; // [rsp+608h] [rbp+500h] BYREF
+  int v52; // [rsp+8D4h] [rbp+7CCh]
+  _QWORD v53[2]; // [rsp+8D8h] [rbp+7D0h] BYREF
 
   if ( !CInputConfig::LockExclusivelyHeld((__int64)this, a2, a3) )
   {
-    LODWORD(v40) = 0x20000;
+    LODWORD(v38) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 502);
   }
-  v51 = 0LL;
+  v49 = 0LL;
+  v38 = 0LL;
+  v39 = 0;
+  CInputSpaceRegion::CInputSpaceRegion((CInputSpaceRegion *)v50);
+  CInputSpaceRegion::CInputSpaceRegion((CInputSpaceRegion *)v51);
+  v51[712] = 1;
+  v52 = 0;
+  v53[1] = v53;
+  v48 = 0;
+  v53[0] = v53;
+  v47 = 0xFFFFFFFE00000000uLL;
   v40 = 0LL;
-  v41 = 0;
-  CInputSpaceRegion::CInputSpaceRegion((CInputSpaceRegion *)v52);
-  CInputSpaceRegion::CInputSpaceRegion((CInputSpaceRegion *)v53);
-  v53[712] = 1;
-  v54 = 0;
-  v55[1] = v55;
-  v50 = 0;
-  v55[0] = v55;
-  v49 = 0xFFFFFFFE00000000uLL;
-  v42 = 0LL;
-  v6 = RIMGetQDCActivePathsData((unsigned int *)&v42, v4, v5);
-  v10 = *(_QWORD **)(W32GetUserSessionState(v8, v7, v9) + 58104);
-  if ( *(_DWORD *)*v10 )
+  v6 = RIMGetQDCActivePathsData((unsigned int *)&v40, v4, v5);
+  v9 = *(_QWORD **)(W32GetUserSessionState(v8, v7) + 58104);
+  if ( *(_DWORD *)*v9 )
   {
-    for ( i = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v10, *v10, v11) + 58104) + 104LL); i; i = *(_QWORD *)(i + 56) )
+    for ( i = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v9, *v9) + 58104) + 104LL); i; i = *(_QWORD *)(i + 56) )
     {
-      v13 = *(_QWORD *)(i + 40);
-      if ( (*(_DWORD *)(v13 + 24) & 1) != 0 )
+      v12 = *(_QWORD *)(i + 40);
+      if ( (*(_DWORD *)(v12 + 24) & 1) != 0 )
       {
-        CInputSpaceRegion::CInputSpaceRegion((CInputSpaceRegion *)&v43);
-        v43 = *(_OWORD *)(v13 + 28);
-        v44 = i == *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v15, v14, v16) + 58104) + 96LL);
-        v17 = *(_WORD *)(*(_QWORD *)(i + 40) + 60LL);
-        v46 = *(_WORD *)(i + 72);
-        v18 = *(_QWORD *)(i + 88);
-        v45 = v17;
-        if ( v18 )
+        CInputSpaceRegion::CInputSpaceRegion((CInputSpaceRegion *)&v41);
+        v41 = *(_OWORD *)(v12 + 28);
+        v42 = i == *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v14, v13) + 58104) + 96LL);
+        v15 = *(_WORD *)(*(_QWORD *)(i + 40) + 60LL);
+        v44 = *(_WORD *)(i + 72);
+        v16 = *(_QWORD *)(i + 88);
+        v43 = v15;
+        if ( v16 )
         {
-          if ( (*(_DWORD *)(v18 + 40) & 0x20000) == 0 )
+          if ( (*(_DWORD *)(v16 + 40) & 0x20000) == 0 )
           {
-            v19 = *(_QWORD *)(v18 + 2568);
-            if ( v19 )
+            v17 = *(_QWORD *)(v16 + 2568);
+            if ( v17 )
             {
-              if ( v19 != -4 && (*(_DWORD *)(v19 + 160) & 0x800000) != 0 )
+              if ( v17 != -4 && (*(_DWORD *)(v17 + 160) & 0x800000) != 0 )
               {
-                DrvGetAdapterInfoFromGraphicsDevice(v19, &v47, v48);
+                DrvGetAdapterInfoFromGraphicsDevice(v17, &v45, v46);
               }
             }
           }
         }
-        v20 = CInputSpace::AddRegion((CInputSpace *)&v49, (const struct CInputSpaceRegion *)&v43, 0LL);
-        if ( v20 < 0 )
+        v18 = CInputSpace::AddRegion((CInputSpace *)&v47, (const struct CInputSpaceRegion *)&v41, 0LL);
+        if ( v18 < 0 )
         {
           goto LABEL_26;
         }
@@ -132,69 +130,69 @@ __int64 __fastcall CInputConfig::_CreateLegacyInputSpace(CInputConfig *this, __i
   {
     for ( j = 0; j < *v6; ++j )
     {
-      v22 = (const struct DISPLAYCONFIG_PATH_INFO_INTERNAL *)(*((_QWORD *)v6 + 1) + 216LL * j);
-      InputTraceLogging::InputConfig::DisplayPath(v22);
-      v40 = 0LL;
+      v20 = (const struct DISPLAYCONFIG_PATH_INFO_INTERNAL *)(*((_QWORD *)v6 + 1) + 216LL * j);
+      InputTraceLogging::InputConfig::DisplayPath(v20);
+      v38 = 0LL;
       if ( CInputConfig::_FindRegionForDisplay(
-             v23,
-             v22,
-             (const struct CInputSpace *)&v49,
+             v21,
+             v20,
+             (const struct CInputSpace *)&v47,
              (const struct tagQDC_DATA *)v6,
-             &v40) )
+             &v38) )
       {
-        v24 = v40;
-        if ( *((_BYTE *)v40 + 488) )
+        v22 = v38;
+        if ( *((_BYTE *)v38 + 488) )
         {
-          v25 = &v43;
-          v26 = 5LL;
+          v23 = &v41;
+          v24 = 5LL;
           do
           {
-            v27 = *(_OWORD *)v24;
-            v28 = *((_OWORD *)v24 + 1);
-            v24 = (struct CInputSpaceRegion *)((char *)v24 + 128);
-            *v25 = v27;
-            v29 = *((_OWORD *)v24 - 6);
-            v25[1] = v28;
-            v30 = *((_OWORD *)v24 - 5);
-            v25[2] = v29;
-            v31 = *((_OWORD *)v24 - 4);
-            v25[3] = v30;
-            v32 = *((_OWORD *)v24 - 3);
-            v25[4] = v31;
-            v33 = *((_OWORD *)v24 - 2);
-            v25[5] = v32;
-            v34 = *((_OWORD *)v24 - 1);
-            v25[6] = v33;
-            v25 += 8;
-            *(v25 - 1) = v34;
-            --v26;
+            v25 = *(_OWORD *)v22;
+            v26 = *((_OWORD *)v22 + 1);
+            v22 = (struct CInputSpaceRegion *)((char *)v22 + 128);
+            *v23 = v25;
+            v27 = *((_OWORD *)v22 - 6);
+            v23[1] = v26;
+            v28 = *((_OWORD *)v22 - 5);
+            v23[2] = v27;
+            v29 = *((_OWORD *)v22 - 4);
+            v23[3] = v28;
+            v30 = *((_OWORD *)v22 - 3);
+            v23[4] = v29;
+            v31 = *((_OWORD *)v22 - 2);
+            v23[5] = v30;
+            v32 = *((_OWORD *)v22 - 1);
+            v23[6] = v31;
+            v23 += 8;
+            *(v23 - 1) = v32;
+            --v24;
           }
-          while ( v26 );
-          v35 = *((_QWORD *)v24 + 8);
-          v36 = *((_OWORD *)v24 + 1);
-          *v25 = *(_OWORD *)v24;
-          v37 = *((_OWORD *)v24 + 2);
-          v25[1] = v36;
-          v38 = *((_OWORD *)v24 + 3);
-          v25[2] = v37;
-          v25[3] = v38;
-          *((_QWORD *)v25 + 8) = v35;
-          CInputSpace::AddRegion((CInputSpace *)&v49, (const struct CInputSpaceRegion *)&v43, &v40);
-          v24 = v40;
+          while ( v24 );
+          v33 = *((_QWORD *)v22 + 8);
+          v34 = *((_OWORD *)v22 + 1);
+          *v23 = *(_OWORD *)v22;
+          v35 = *((_OWORD *)v22 + 2);
+          v23[1] = v34;
+          v36 = *((_OWORD *)v22 + 3);
+          v23[2] = v35;
+          v23[3] = v36;
+          *((_QWORD *)v23 + 8) = v33;
+          CInputSpace::AddRegion((CInputSpace *)&v47, (const struct CInputSpaceRegion *)&v41, &v38);
+          v22 = v38;
         }
-        if ( v24 )
+        if ( v22 )
         {
-          CInputSpaceRegion::MapToDisplayPath(v24, v22);
+          CInputSpaceRegion::MapToDisplayPath(v22, v20);
         }
       }
     }
   }
-  v20 = CInputConfig::_ConfigureInputSpace(this, (struct CInputSpace *)&v49, v11);
+  v18 = CInputConfig::_ConfigureInputSpace(this, (struct CInputSpace *)&v47, v10);
 LABEL_26:
   RIMFreeQDCActivePathsData((__int64)v6);
-  if ( v20 < 0 )
+  if ( v18 < 0 )
   {
-    CInputSpace::FreeRegions((CInputSpace *)&v49);
+    CInputSpace::FreeRegions((CInputSpace *)&v47);
   }
   return 0LL;
 }

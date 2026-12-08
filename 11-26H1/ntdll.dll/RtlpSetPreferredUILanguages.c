@@ -43,104 +43,99 @@ __int64 __fastcall RtlpSetPreferredUILanguages(unsigned int a1, char *a2, _DWORD
   unsigned int v8; // r15d
   PVOID v9; // rcx
   int InstallUILanguage; // ebx
-  int v11; // eax
-  int v12; // edx
-  int v13; // ecx
+  unsigned int v11; // eax
+  __int16 v12; // dx
+  __int16 v13; // cx
   int v14; // eax
   __int64 Buffer; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rdx
+  __int64 v16; // rdx
   wchar_t *Heap_0; // rax
-  wchar_t *v20; // r12
-  PVOID v21; // r15
-  unsigned __int64 v22; // r15
-  int v23; // eax
-  SIZE_T v24; // r10
-  char *v25; // r12
-  int v26; // r13d
-  const WCHAR *v27; // rcx
-  int v28; // eax
-  unsigned __int16 v29; // r14
-  BOOLEAN v30; // al
-  __int64 v31; // rax
-  BOOLEAN v32; // al
-  int v33; // r8d
+  wchar_t *v18; // r12
+  PVOID v19; // r15
+  unsigned __int64 v20; // r15
+  int v21; // eax
+  SIZE_T v22; // r10
+  char *v23; // r12
+  __int64 v24; // r13
+  unsigned int v25; // r8d
+  const WCHAR *v26; // rcx
+  unsigned int v27; // eax
+  unsigned __int16 v28; // r14
+  __int64 v29; // rax
+  unsigned int v30; // r8d
   int FallbackInstalledLanguageInfoByLangId; // eax
-  _WORD *v35; // rcx
-  _QWORD *v36; // r14
-  int InstalledLanguageIndexByName; // eax
-  __int64 v38; // rax
-  unsigned int v39; // r14d
-  PVOID v40; // rax
-  _WORD *v41; // r14
-  unsigned int v42; // r15d
-  int v43; // eax
-  __int64 v44; // rcx
+  _WORD *v32; // rcx
+  _QWORD *v33; // r14
+  __int64 v34; // rax
+  unsigned int v35; // r14d
+  PVOID v36; // rax
+  _WORD *v37; // r14
+  unsigned int v38; // r15d
+  __int64 v39; // rcx
+  __int64 v40; // rax
+  __int16 v41; // r14
+  __int64 v42; // rdx
+  char *v43; // rcx
+  HANDLE v44; // rcx
   __int64 v45; // rax
-  __int16 v46; // r14
-  __int64 v47; // rdx
-  char *v48; // rcx
-  HANDLE v49; // rcx
-  __int64 v50; // rax
-  NTSTATUS v51; // eax
-  char *v52; // rcx
-  __int64 v53; // rax
-  _WORD v55[2]; // [rsp+30h] [rbp-D0h] BYREF
-  _WORD v56[2]; // [rsp+34h] [rbp-CCh] BYREF
-  unsigned int v57; // [rsp+38h] [rbp-C8h]
-  unsigned int v58; // [rsp+3Ch] [rbp-C4h]
+  NTSTATUS v46; // eax
+  char *v47; // rcx
+  __int64 v48; // rax
+  _WORD v50[2]; // [rsp+30h] [rbp-D0h] BYREF
+  _WORD v51[2]; // [rsp+34h] [rbp-CCh] BYREF
+  unsigned int v52; // [rsp+38h] [rbp-C8h]
+  unsigned int v53; // [rsp+3Ch] [rbp-C4h]
   _UNICODE_STRING String; // [rsp+40h] [rbp-C0h] BYREF
   ULONG Value; // [rsp+50h] [rbp-B0h] BYREF
-  unsigned int v61; // [rsp+54h] [rbp-ACh] BYREF
-  unsigned int v62; // [rsp+58h] [rbp-A8h]
-  unsigned int v63; // [rsp+5Ch] [rbp-A4h]
-  PVOID v64; // [rsp+60h] [rbp-A0h] BYREF
+  unsigned int v56; // [rsp+54h] [rbp-ACh] BYREF
+  unsigned int v57; // [rsp+58h] [rbp-A8h]
+  unsigned int v58; // [rsp+5Ch] [rbp-A4h]
+  PVOID v59; // [rsp+60h] [rbp-A0h] BYREF
   LANGID InstallUILanguageId[2]; // [rsp+68h] [rbp-98h] BYREF
-  int v66; // [rsp+6Ch] [rbp-94h]
+  unsigned int v61; // [rsp+6Ch] [rbp-94h]
   PVOID Data[2]; // [rsp+70h] [rbp-90h] BYREF
-  int v68; // [rsp+80h] [rbp-80h]
+  int v63; // [rsp+80h] [rbp-80h]
   _UNICODE_STRING DestinationString; // [rsp+90h] [rbp-70h] BYREF
   HANDLE Handle; // [rsp+A0h] [rbp-60h] BYREF
-  PVOID v71; // [rsp+A8h] [rbp-58h]
-  int v72; // [rsp+B0h] [rbp-50h]
-  _BYTE *v73; // [rsp+B8h] [rbp-48h]
+  PVOID v66; // [rsp+A8h] [rbp-58h]
+  unsigned int v67; // [rsp+B0h] [rbp-50h]
+  _BYTE *v68; // [rsp+B8h] [rbp-48h]
   PVOID BaseAddress; // [rsp+C0h] [rbp-40h]
-  HANDLE v75; // [rsp+C8h] [rbp-38h] BYREF
-  HANDLE v76; // [rsp+D0h] [rbp-30h] BYREF
-  HANDLE v77; // [rsp+D8h] [rbp-28h] BYREF
-  int v78; // [rsp+E0h] [rbp-20h]
-  int v79; // [rsp+E4h] [rbp-1Ch]
-  const WCHAR *v80; // [rsp+E8h] [rbp-18h]
+  HANDLE v70; // [rsp+C8h] [rbp-38h] BYREF
+  HANDLE v71; // [rsp+D0h] [rbp-30h] BYREF
+  HANDLE v72; // [rsp+D8h] [rbp-28h] BYREF
+  unsigned int v73; // [rsp+E0h] [rbp-20h]
+  unsigned int v74; // [rsp+E4h] [rbp-1Ch]
+  const WCHAR *v75; // [rsp+E8h] [rbp-18h]
   PCWSTR CultureNames; // [rsp+F0h] [rbp-10h] BYREF
   HANDLE KeyHandle; // [rsp+F8h] [rbp-8h] BYREF
-  wchar_t *v83; // [rsp+100h] [rbp+0h]
-  _DWORD *v84; // [rsp+108h] [rbp+8h]
-  _OWORD v85[2]; // [rsp+110h] [rbp+10h] BYREF
+  wchar_t *v78; // [rsp+100h] [rbp+0h]
+  _DWORD *v79; // [rsp+108h] [rbp+8h]
+  _OWORD v80[2]; // [rsp+110h] [rbp+10h] BYREF
 
-  v84 = a3;
-  v77 = 0LL;
-  v76 = 0LL;
-  v75 = 0LL;
+  v79 = a3;
+  v72 = 0LL;
+  v71 = 0LL;
+  v70 = 0LL;
   Handle = 0LL;
   v4 = a2;
-  v63 = 0;
-  v5 = 0LL;
   v58 = 0;
+  v5 = 0LL;
+  v53 = 0;
   v6 = 0;
-  v62 = 0;
+  v57 = 0;
   v7 = 0;
-  v61 = 0;
+  v56 = 0;
   v8 = 0;
-  v55[0] = 0;
+  v50[0] = 0;
   v9 = 0LL;
   Value = 0;
-  v56[0] = 0;
-  v64 = 0LL;
+  v51[0] = 0;
+  v59 = 0LL;
   CultureNames = 0LL;
   InstallUILanguageId[0] = 0;
   KeyHandle = 0LL;
-  memset(v85, 0, 28);
+  memset(v80, 0, 28);
   String = 0LL;
   DestinationString = 0LL;
   *(_OWORD *)Data = 0LL;
@@ -176,43 +171,43 @@ LABEL_2:
   {
     v13 = v12;
   }
-  a1 = v13 | 0x800;
+  LOWORD(a1) = v13 | 0x800;
   if ( (v13 & 0x1C00) != 0 )
   {
-    a1 = v13;
+    LOWORD(a1) = v13;
   }
   if ( (a1 & 0x80u) == 0 )
   {
-    v14 = RtlpCreateProcessRegistryInfo(&v64);
+    v14 = RtlpCreateProcessRegistryInfo(&v59);
   }
   else
   {
-    v14 = RtlpInitializeLangRegistryInfo(&v64);
+    v14 = RtlpInitializeLangRegistryInfo(&v59);
   }
   InstallUILanguage = v14;
   if ( v14 >= 0 )
   {
-    v71 = 0LL;
+    v66 = 0LL;
     BaseAddress = 0LL;
-    v83 = 0LL;
+    v78 = 0LL;
     if ( !v4 )
     {
-      LOWORD(v26) = 4;
+      LOWORD(v24) = 4;
       LODWORD(Data[0]) = 262146;
-      v25 = (char *)&unk_18018E20C;
+      v23 = (char *)&unk_18018E20C;
       Data[1] = &unk_18018E20C;
-      v46 = 2;
+      v41 = 2;
       goto LABEL_109;
     }
     if ( (a1 & 4) != 0 )
     {
-      v18 = 4LL;
+      v16 = 4LL;
     }
     else
     {
-      v18 = 85LL;
+      v16 = 85LL;
     }
-    if ( (int)RtlpCheckMuiMultiStringSafe(v4, v18) < 0 )
+    if ( (int)RtlpCheckMuiMultiStringSafe(v4, v16) < 0 )
     {
       DbgPrint(
         "*** ASSERT FAILED: Input parameter: %s, for function: %s is not a valid multi-string!\n",
@@ -227,8 +222,8 @@ LABEL_2:
         goto LABEL_170;
       }
       Heap_0 = (wchar_t *)RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, 8u, 0x20AuLL);
-      v83 = Heap_0;
-      v20 = Heap_0;
+      v78 = Heap_0;
+      v18 = Heap_0;
       if ( !Heap_0 )
       {
         InstallUILanguage = -1073741801;
@@ -240,97 +235,96 @@ LABEL_2:
       if ( !RtlLCIDToCultureName(InstallUILanguageId[0], &String) )
       {
         InstallUILanguage = -1073741811;
-        v21 = 0LL;
+        v19 = 0LL;
         goto LABEL_166;
       }
-      v22 = (unsigned __int64)String.Length >> 1;
+      v20 = (unsigned __int64)String.Length >> 1;
       if ( (a1 & 4) != 0 )
       {
-        LOBYTE(v23) = RtlpConvertLCIDsToCultureNames((PCWSTR)v4, &CultureNames);
-        InstallUILanguage = v23;
-        if ( v23 < 0 )
+        LOBYTE(v21) = RtlpConvertLCIDsToCultureNames((PCWSTR)v4, &CultureNames);
+        InstallUILanguage = v21;
+        if ( v21 < 0 )
         {
           goto LABEL_163;
         }
         v4 = (char *)CultureNames;
-        a1 = a1 & 0xFFFFFFF3 | 8;
+        LOWORD(a1) = a1 & 0xFFF3 | 8;
       }
-      InstallUILanguage = RtlpGetMultiStringLength(v4, v55, 0LL);
+      InstallUILanguage = RtlpGetMultiStringLength(v4, v50, 0LL);
       if ( InstallUILanguage < 0 )
       {
         goto LABEL_163;
       }
-      memmove(&v20[v22 + 1], v4, 2LL * ((unsigned int)v55[0] + 1));
-      InstallUILanguage = RtlpAutoCompleteLanguageFallback((__int64)v64, v20);
+      memmove(&v18[v20 + 1], v4, 2LL * ((unsigned int)v50[0] + 1));
+      InstallUILanguage = RtlpAutoCompleteLanguageFallback((__int64)v59, v18);
       if ( InstallUILanguage < 0 )
       {
         goto LABEL_163;
       }
-      v4 = (char *)v20;
+      v4 = (char *)v18;
     }
-    InstallUILanguage = RtlpGetMultiStringLength(v4, Data, &v61);
+    InstallUILanguage = RtlpGetMultiStringLength(v4, Data, &v56);
     if ( InstallUILanguage < 0 )
     {
       goto LABEL_163;
     }
-    v8 = v61;
-    v25 = v4;
+    v8 = v56;
+    v23 = v4;
     Data[1] = v4;
     LOWORD(Data[0]) *= 2;
-    v68 = LOWORD(Data[0]);
-    LOWORD(v26) = LOWORD(Data[0]) + 2;
+    v63 = LOWORD(Data[0]);
+    LOWORD(v24) = LOWORD(Data[0]) + 2;
     WORD1(Data[0]) = LOWORD(Data[0]) + 2;
-    if ( v61 - 1 > 2 )
+    if ( v56 - 1 > 2 )
     {
       goto LABEL_85;
     }
-    BaseAddress = RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, 8u, v24);
+    BaseAddress = RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, 8u, v22);
     if ( !BaseAddress )
     {
       InstallUILanguage = -1073741801;
       goto LABEL_163;
     }
-    v73 = 0LL;
-    v16 = 0LL;
-    v57 = 0;
+    v68 = 0LL;
+    v25 = 0;
+    v52 = 0;
     Buffer = a1 & 0x10;
-    v72 = a1 & 0x10;
-    v27 = (const WCHAR *)v4;
-    v78 = a1 & 0x800;
-    v28 = a1 & 4;
-    v79 = v28;
-    v17 = 0LL;
+    v67 = a1 & 0x10;
+    v26 = (const WCHAR *)v4;
+    v73 = a1 & 0x800;
+    v27 = a1 & 4;
+    v74 = v27;
     while ( 1 )
     {
-      v66 = v16;
-      v80 = v27;
-      if ( (unsigned int)v16 >= v8 )
+      v61 = v25;
+      v75 = v26;
+      if ( v25 >= v8 )
       {
-        if ( !v28 || v72 )
+        if ( !v27 || v67 )
         {
           goto LABEL_108;
         }
-        v39 = v57 + 1;
-        v57 = v39;
-        if ( v39 <= 0xFFFF )
+        v35 = v52 + 1;
+        v52 = v35;
+        if ( v35 <= 0xFFFF )
         {
-          v40 = RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, 8u, 2LL * v39);
-          v71 = v40;
-          if ( !v40 )
+          v36 = RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, 8u, 2LL * v35);
+          v66 = v36;
+          if ( !v36 )
           {
 LABEL_90:
             InstallUILanguage = -1073741670;
             goto LABEL_163;
           }
-          Data[1] = v40;
-          v26 = (unsigned __int16)(2 * v39);
-          v25 = (char *)v40;
-          v41 = v40;
-          v68 = v26;
-          LOWORD(Data[0]) = v26;
-          v42 = 0;
-          WORD1(Data[0]) = v26;
-          while ( v42 < v61 )
+          Data[1] = v36;
+          v24 = (unsigned __int16)(2 * v35);
+          v23 = (char *)v36;
+          v37 = v36;
+          v63 = v24;
+          LOWORD(Data[0]) = v24;
+          v38 = 0;
+          WORD1(Data[0]) = v24;
+          while ( v38 < v56 )
           {
             RtlInitUnicodeString(&DestinationString, (PCWSTR)v4);
             if ( RtlUnicodeStringToInteger(&DestinationString, 0x10u, &Value) < 0 )
@@ -343,50 +337,48 @@ LABEL_90:
             {
               goto LABEL_85;
             }
-            v43 = RtlStringCchCatW(v41, v57, DestinationString.Buffer);
-            v16 = 0LL;
-            if ( v43 < 0 )
+            if ( (int)RtlStringCchCatW(v37, v52, DestinationString.Buffer) < 0 )
             {
               goto LABEL_90;
             }
             Buffer = -1LL;
-            v44 = -1LL;
+            v39 = -1LL;
             do
             {
-              ++v44;
+              ++v39;
             }
-            while ( v41[v44] );
-            v57 += -1 - v44;
-            if ( v41 )
+            while ( v37[v39] );
+            v52 += -1 - v39;
+            if ( v37 )
             {
-              v41 += v44 + 1;
+              v37 += v39 + 1;
             }
             else
             {
-              v41 = 0LL;
+              v37 = 0LL;
             }
             if ( v4 )
             {
-              v45 = -1LL;
+              v40 = -1LL;
               Buffer = 0LL;
               do
               {
-                ++v45;
+                ++v40;
               }
-              while ( *(_WORD *)&v4[2 * v45] );
-              v4 += 2 * v45 + 2;
+              while ( *(_WORD *)&v4[2 * v40] );
+              v4 += 2 * v40 + 2;
             }
             else
             {
               v4 = 0LL;
             }
-            ++v42;
+            ++v38;
           }
-          v8 = v61;
-          v4 = v25;
-          *v41 = 0;
+          v8 = v56;
+          v4 = v23;
+          *v37 = 0;
 LABEL_108:
-          v46 = v68;
+          v41 = v63;
 LABEL_109:
           if ( (a1 & 0x400) != 0 )
           {
@@ -395,106 +387,106 @@ LABEL_109:
             if ( InstallUILanguage >= 0 )
             {
               RtlInitUnicodeString(&String, L"InstallLanguageFallback");
-              v47 = -1LL;
+              v42 = -1LL;
               do
               {
-                ++v47;
+                ++v42;
               }
-              while ( *(_WORD *)&v25[2 * v47] );
-              WORD1(Data[0]) = -2 - 2 * v47 + v26;
-              v48 = v25 ? &v25[2 * v47 + 2] : 0LL;
-              Data[1] = v48;
-              InstallUILanguage = RtlpGetMultiStringLength(v48, Data, &v61);
+              while ( *(_WORD *)&v23[2 * v42] );
+              WORD1(Data[0]) = -2 - 2 * v42 + v24;
+              v43 = v23 ? &v23[2 * v42 + 2] : 0LL;
+              Data[1] = v43;
+              InstallUILanguage = RtlpGetMultiStringLength(v43, Data, &v56);
               if ( InstallUILanguage >= 0 )
               {
-                v46 = (__int16)Data[0];
-                v25 = (char *)Data[1];
+                v41 = (__int16)Data[0];
+                v23 = (char *)Data[1];
                 InstallUILanguage = ZwSetValueKey(KeyHandle, &String, 0, 7u, Data[1], 2 * LOWORD(Data[0]));
                 if ( InstallUILanguage >= 0 )
                 {
-                  v8 = v61;
-                  LOWORD(v26) = WORD1(Data[0]);
-                  v62 = v61;
+                  v8 = v56;
+                  LOWORD(v24) = WORD1(Data[0]);
+                  v57 = v56;
                   goto LABEL_120;
                 }
               }
             }
 LABEL_163:
-            v21 = BaseAddress;
+            v19 = BaseAddress;
             if ( CultureNames )
             {
               RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, (PVOID)CultureNames);
             }
-            v20 = v83;
-            if ( v83 )
+            v18 = v78;
+            if ( v78 )
             {
 LABEL_166:
-              RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v20);
+              RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v18);
             }
-            if ( v21 )
+            if ( v19 )
             {
-              RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v21);
+              RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v19);
             }
-            v7 = v62;
-            v5 = v71;
+            v7 = v57;
+            v5 = v66;
 LABEL_170:
             if ( Handle )
             {
               NtClose(Handle);
               Handle = 0LL;
             }
-            if ( v75 )
+            if ( v70 )
             {
-              NtClose(v75);
-              v75 = 0LL;
+              NtClose(v70);
+              v70 = 0LL;
             }
-            if ( v76 )
+            if ( v71 )
             {
-              NtClose(v76);
-              v76 = 0LL;
+              NtClose(v71);
+              v71 = 0LL;
             }
-            if ( v77 )
+            if ( v72 )
             {
-              NtClose(v77);
-              v77 = 0LL;
+              NtClose(v72);
+              v72 = 0LL;
             }
             if ( v5 )
             {
               RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v5);
             }
-            LODWORD(v5) = v63;
-            v6 = v58;
+            LODWORD(v5) = v58;
+            v6 = v53;
 LABEL_181:
-            v9 = v64;
+            v9 = v59;
 LABEL_182:
             if ( (a1 & 0x80u) != 0 && v9 )
             {
               RtlpMuiFreeLangRegistryInfo(v9);
             }
-            *v84 = (_DWORD)v5 + v6 + v7;
+            *v79 = (_DWORD)v5 + v6 + v7;
             return (unsigned int)InstallUILanguage;
           }
 LABEL_120:
           if ( (a1 & 0x10) != 0 )
           {
-            InstallUILanguage = RtlpSetInstallLanguage(a1, v4, v16, v17);
+            InstallUILanguage = RtlpSetInstallLanguage(a1, (const WCHAR *)v4);
             if ( InstallUILanguage < 0 )
             {
               goto LABEL_163;
             }
-            v62 = v8;
+            v57 = v8;
           }
           if ( (a1 & 0x4000) == 0 )
           {
             goto LABEL_138;
           }
-          InstallUILanguage = OpenGlobalizationUserSettingsKey(0x2000000u, Buffer, &v77);
+          InstallUILanguage = OpenGlobalizationUserSettingsKey(0x2000000u, Buffer, &v72);
           if ( InstallUILanguage < 0 )
           {
             goto LABEL_163;
           }
           RtlInitUnicodeString(&String, L"Control Panel\\Desktop");
-          InstallUILanguage = LdrpOpenKey(&String, v77, 0xF003Fu, &v75);
+          InstallUILanguage = LdrpOpenKey(&String, v72, 0xF003Fu, &v70);
           if ( InstallUILanguage < 0 )
           {
             goto LABEL_163;
@@ -502,13 +494,13 @@ LABEL_120:
           if ( (a1 & 0x800) != 0 )
           {
             RtlInitUnicodeString(&String, L"PreferredUILanguagesPending");
-            v49 = v75;
+            v44 = v70;
             goto LABEL_136;
           }
           if ( v8 >= 2 )
           {
             RtlInitUnicodeString(&String, L"LanguageConfigurationPending");
-            InstallUILanguage = LdrpCreateKey(&String, v75, 0, 0xF003Fu, &Handle);
+            InstallUILanguage = LdrpCreateKey(&String, v70, 0, 0xF003Fu, &Handle);
             if ( InstallUILanguage < 0 )
             {
               goto LABEL_163;
@@ -516,31 +508,31 @@ LABEL_120:
             RtlInitUnicodeString(&String, (PCWSTR)v4);
             if ( v4 )
             {
-              v50 = -1LL;
+              v45 = -1LL;
               do
               {
-                ++v50;
+                ++v45;
               }
-              while ( *(_WORD *)&v4[2 * v50] );
-              v25 = &v4[2 * v50 + 2];
-              Data[1] = v25;
+              while ( *(_WORD *)&v4[2 * v45] );
+              v23 = &v4[2 * v45 + 2];
+              Data[1] = v23;
             }
             else
             {
-              v25 = 0LL;
+              v23 = 0LL;
               Data[1] = 0LL;
             }
-            LOWORD(v26) = v26 - String.MaximumLength;
-            v49 = Handle;
-            WORD1(Data[0]) = v26;
-            LOWORD(Data[0]) = v46 - String.MaximumLength;
+            LOWORD(v24) = v24 - String.MaximumLength;
+            v44 = Handle;
+            WORD1(Data[0]) = v24;
+            LOWORD(Data[0]) = v41 - String.MaximumLength;
 LABEL_136:
-            InstallUILanguage = ZwSetValueKey(v49, &String, 0, 7u, v25, (unsigned __int16)v26);
+            InstallUILanguage = ZwSetValueKey(v44, &String, 0, 7u, v23, (unsigned __int16)v24);
             if ( InstallUILanguage < 0 )
             {
               goto LABEL_163;
             }
-            v63 = v8;
+            v58 = v8;
 LABEL_138:
             if ( Handle )
             {
@@ -550,8 +542,8 @@ LABEL_138:
             if ( (a1 & 0x8000) != 0 && (a1 & 0x800) != 0 )
             {
               DestinationString = *(_UNICODE_STRING *)Data;
-              InstallUILanguage = RtlpSetMachineUILanguagesImmediate((__int64)&DestinationString);
-              v58 = v8;
+              InstallUILanguage = RtlpSetMachineUILanguagesImmediate(&DestinationString);
+              v53 = v8;
             }
             if ( (a1 & 0x2000) == 0 && ((a1 & 0x8000) == 0 || (a1 & 0x1000) == 0) )
             {
@@ -571,7 +563,7 @@ LABEL_160:
               goto LABEL_163;
             }
             RtlInitUnicodeString(&String, L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\MUI\\Settings");
-            InstallUILanguage = LdrpCreateKey(&String, 0LL, 0, 0xF003Fu, &v76);
+            InstallUILanguage = LdrpCreateKey(&String, 0LL, 0, 0xF003Fu, &v71);
             if ( InstallUILanguage < 0 )
             {
               goto LABEL_163;
@@ -579,37 +571,37 @@ LABEL_160:
             if ( (a1 & 0x800) != 0 )
             {
               RtlInitUnicodeString(&String, L"PreferredUILanguages");
-              v51 = ZwSetValueKey(v76, &String, 0, 7u, v25, (unsigned __int16)v26);
+              v46 = ZwSetValueKey(v71, &String, 0, 7u, v23, (unsigned __int16)v24);
 LABEL_158:
-              InstallUILanguage = v51;
-              if ( v51 < 0 )
+              InstallUILanguage = v46;
+              if ( v46 < 0 )
               {
                 goto LABEL_163;
               }
-              v58 = v8;
+              v53 = v8;
               goto LABEL_160;
             }
             if ( v8 >= 2 )
             {
               RtlInitUnicodeString(&String, L"LanguageConfiguration");
-              InstallUILanguage = LdrpCreateKey(&String, v76, 0, 0xF003Fu, &Handle);
+              InstallUILanguage = LdrpCreateKey(&String, v71, 0, 0xF003Fu, &Handle);
               if ( InstallUILanguage < 0 )
               {
                 goto LABEL_163;
               }
               RtlInitUnicodeString(&String, (PCWSTR)v4);
-              v52 = 0LL;
+              v47 = 0LL;
               if ( v4 )
               {
-                v53 = -1LL;
+                v48 = -1LL;
                 do
                 {
-                  ++v53;
+                  ++v48;
                 }
-                while ( *(_WORD *)&v4[2 * v53] );
-                v52 = &v4[2 * v53 + 2];
+                while ( *(_WORD *)&v4[2 * v48] );
+                v47 = &v4[2 * v48 + 2];
               }
-              v51 = ZwSetValueKey(Handle, &String, 0, 7u, v52, (unsigned __int16)(v26 - String.MaximumLength));
+              v46 = ZwSetValueKey(Handle, &String, 0, 7u, v47, (unsigned __int16)(v24 - String.MaximumLength));
               goto LABEL_158;
             }
           }
@@ -618,132 +610,121 @@ LABEL_85:
         InstallUILanguage = -1073741811;
         goto LABEL_163;
       }
-      if ( v28 )
+      if ( v27 )
       {
-        RtlInitUnicodeString(&DestinationString, v27);
+        RtlInitUnicodeString(&DestinationString, v26);
         if ( RtlUnicodeStringToInteger(&DestinationString, 0x10u, &Value) < 0 )
         {
           goto LABEL_85;
         }
-        v29 = Value;
+        v28 = Value;
         if ( ((Value - 4096) & 0xFFFFFBFF) == 0 )
         {
           goto LABEL_85;
         }
         DestinationString.Buffer = (wchar_t *)BaseAddress;
         *(_DWORD *)&DestinationString.Length = 11141120;
-        v30 = RtlLCIDToCultureName(Value, &DestinationString);
-        v17 = 0LL;
-        if ( !v30 )
+        if ( !RtlLCIDToCultureName(Value, &DestinationString) )
         {
           goto LABEL_85;
         }
         Buffer = (__int64)DestinationString.Buffer;
-        v31 = -1LL;
+        v29 = -1LL;
         do
         {
-          ++v31;
+          ++v29;
         }
-        while ( DestinationString.Buffer[v31] );
-        v57 += v31 + 1;
+        while ( DestinationString.Buffer[v29] );
+        v52 += v29 + 1;
       }
       else
       {
-        RtlInitUnicodeString(&DestinationString, v27);
-        v32 = RtlCultureNameToLCID(&DestinationString, &Value);
-        v17 = 0LL;
-        if ( !v32 )
+        RtlInitUnicodeString(&DestinationString, v26);
+        if ( !RtlCultureNameToLCID(&DestinationString, &Value) )
         {
           goto LABEL_85;
         }
-        v29 = Value;
+        v28 = Value;
         if ( ((Value - 4096) & 0xFFFFFBFF) == 0 )
         {
           goto LABEL_85;
         }
         Buffer = (__int64)DestinationString.Buffer;
       }
-      v33 = v66;
-      if ( v66 )
+      v30 = v61;
+      if ( v61 )
       {
-        if ( v66 == 1 )
+        if ( v61 == 1 )
         {
-          if ( v78 || v72 || (*v73 & 1) != 0 )
+          if ( v73 || v67 || (*v68 & 1) != 0 )
           {
             goto LABEL_85;
           }
-          if ( (*v73 & 2) != 0 )
+          if ( (*v68 & 2) != 0 )
           {
-            v35 = v55;
+            v32 = v50;
           }
           else
           {
-            if ( (*v73 & 4) == 0 || v8 > 2 )
+            if ( (*v68 & 4) == 0 || v8 > 2 )
             {
               goto LABEL_85;
             }
-            v35 = v56;
+            v32 = v51;
           }
           FallbackInstalledLanguageInfoByLangId = RtlpMuiRegGetFallbackInstalledLanguageInfoByLangId(
-                                                    (__int64)v64,
-                                                    (__int64)v73,
-                                                    v29,
-                                                    v85,
-                                                    v35);
+                                                    (__int64)v59,
+                                                    (__int64)v68,
+                                                    v28,
+                                                    v80,
+                                                    v32);
         }
         else
         {
-          if ( v66 != 2 )
+          if ( v61 != 2 )
           {
             goto LABEL_79;
           }
           FallbackInstalledLanguageInfoByLangId = RtlpMuiRegGetFallbackInstalledLanguageInfoByLangId(
-                                                    (__int64)v64,
-                                                    (__int64)v73,
-                                                    v29,
-                                                    v85,
-                                                    v55);
+                                                    (__int64)v59,
+                                                    (__int64)v68,
+                                                    v28,
+                                                    v80,
+                                                    v50);
         }
-        v17 = 0LL;
         if ( FallbackInstalledLanguageInfoByLangId < 0 )
         {
           goto LABEL_85;
         }
-        v73 = v85;
+        v68 = v80;
       }
       else
       {
-        v36 = v64;
-        InstalledLanguageIndexByName = RtlpMuiRegGetInstalledLanguageIndexByName(
-                                         (__int64)v64,
-                                         (wchar_t *)Buffer,
-                                         1,
-                                         v56);
-        v17 = 0LL;
-        if ( InstalledLanguageIndexByName < 0 )
+        v33 = v59;
+        if ( (int)RtlpMuiRegGetInstalledLanguageIndexByName((__int64)v59, (wchar_t *)Buffer, 1, v51) < 0 )
         {
           goto LABEL_85;
         }
-        v73 = (_BYTE *)(*(_QWORD *)(v36[3] + 16LL) + 28LL * v56[0]);
+        v68 = (_BYTE *)(*(_QWORD *)(v33[3] + 16LL) + 28LL * v51[0]);
       }
-      v33 = v66;
+      v30 = v61;
 LABEL_79:
-      if ( v80 )
+      if ( v75 )
       {
-        v38 = -1LL;
+        v34 = -1LL;
         do
         {
-          ++v38;
+          ++v34;
         }
-        while ( v80[v38] );
-        v27 = &v80[v38 + 1];
+        while ( v75[v34] );
+        v26 = &v75[v34 + 1];
       }
       else
       {
-        v27 = 0LL;
+        v26 = 0LL;
       }
-      v28 = v79;
-      v16 = (unsigned int)(v33 + 1);
+      v27 = v74;
+      v25 = v30 + 1;
     }
   }
   return (unsigned int)InstallUILanguage;

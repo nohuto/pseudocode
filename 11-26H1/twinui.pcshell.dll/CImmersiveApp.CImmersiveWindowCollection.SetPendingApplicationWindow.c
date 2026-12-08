@@ -57,11 +57,10 @@ __int64 __fastcall CImmersiveApp::CImmersiveWindowCollection::SetPendingApplicat
       v11 = *(_QWORD *)(*(_QWORD *)(a1 + 160) + 8 * v9);
       (*(void (__fastcall **)(__int64, _QWORD, __int64))(*(_QWORD *)v11 + 208LL))(v11, 0LL, 2LL);
       CImmersiveApp::CImmersiveWindowCollection::ReconcileVisibility((CImmersiveApp::CImmersiveWindowCollection *)a1);
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_q(
-          *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+          WPP_GLOBAL_Control->Logger,
           0x1Au,
           &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
           *(_QWORD *)(a1 + 128));

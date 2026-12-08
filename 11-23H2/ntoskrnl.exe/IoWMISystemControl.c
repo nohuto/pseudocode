@@ -54,11 +54,11 @@ __int64 __fastcall IoWMISystemControl(__int64 a1, __int64 a2, IRP *a3)
   void *Src[2]; // [rsp+40h] [rbp-28h] BYREF
   __int128 v42; // [rsp+50h] [rbp-18h] BYREF
   __int64 v43; // [rsp+B0h] [rbp+48h] BYREF
-  void *v44; // [rsp+B8h] [rbp+50h]
+  __int64 v44; // [rsp+B8h] [rbp+50h]
   unsigned __int16 *v45; // [rsp+C0h] [rbp+58h] BYREF
   __int64 *v46; // [rsp+C8h] [rbp+60h]
 
-  v44 = (void *)a2;
+  v44 = a2;
   v43 = a1;
   p_OutboundQuota = 0LL;
   CurrentStackLocation = a3->Tail.Overlay.CurrentStackLocation;
@@ -100,7 +100,7 @@ __int64 __fastcall IoWMISystemControl(__int64 a1, __int64 a2, IRP *a3)
     }
     v7 = v43;
     v8 = (unsigned int)v45;
-    v6 = (__int64)v44;
+    v6 = v44;
 LABEL_10:
     v12 = MinorFunction;
     if ( MinorFunction <= 5 )
@@ -115,7 +115,7 @@ LABEL_10:
         {
           if ( v7 > 1 )
           {
-            v13 = v44;
+            v13 = (void *)v44;
 LABEL_16:
             if ( v8 )
             {
@@ -164,7 +164,7 @@ LABEL_16:
       {
         if ( v7 > 1 )
         {
-          v39 = v44;
+          v39 = (void *)v44;
         }
         else
         {

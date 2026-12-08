@@ -39,7 +39,7 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
         Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v8);
         v8 = *(_QWORD *)(a1 + 24);
         *(_QWORD *)(a1 + 24) = a2;
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v8);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v8);
       }
       _InterlockedOr(v7, 0);
       _InterlockedAdd((volatile signed __int32 *)(a1 + 32), 1u);

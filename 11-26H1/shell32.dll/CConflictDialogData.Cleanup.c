@@ -13,9 +13,9 @@ __int64 __fastcall CConflictDialogData::Cleanup(CConflictDialogData *this)
   char v2; // al
   __int64 result; // rax
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x66u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x66u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
   }
   *((_BYTE *)this + 37) = 0;
   CConflictDialogData::_ScheduleWorkItem((__int64)this - 8, 2, 0);
@@ -26,13 +26,9 @@ __int64 __fastcall CConflictDialogData::Cleanup(CConflictDialogData *this)
     return 0LL;
   }
   result = 2147483662LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x67u,
-      (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-      -2147483634);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x67u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, -2147483634);
     return 2147483662LL;
   }
   return result;

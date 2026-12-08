@@ -184,24 +184,23 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
 {
   __int16 v4; // bp
   char v9; // r13
-  __int64 v10; // rdx
-  void *v11; // r8
-  _QWORD *v12; // r9
-  NTSTATUS v13; // r14d
-  char v14; // al
+  void *v10; // r8
+  _QWORD *v11; // r9
+  NTSTATUS v12; // r14d
+  char v13; // al
   unsigned int CurrentRunTime; // r14d
-  char v16; // r14
+  char v15; // r14
   unsigned __int8 CurrentIrql; // r12
-  int v18; // edx
+  int v17; // edx
   struct _KTHREAD *CurrentThread; // rsi
-  unsigned __int8 v20; // cl
+  unsigned __int8 v19; // cl
   unsigned int SecureThreadCookie; // eax
-  __int64 v22; // rdx
+  __int64 v21; // rdx
   char PreviousMode; // r14
-  char v24; // di
-  char v25; // [rsp+30h] [rbp-58h]
-  char v26; // [rsp+31h] [rbp-57h]
-  unsigned int v27; // [rsp+34h] [rbp-54h]
+  char v23; // di
+  char v24; // [rsp+30h] [rbp-58h]
+  char v25; // [rsp+31h] [rbp-57h]
+  unsigned int v26; // [rsp+34h] [rbp-54h]
 
   v4 = a1;
   if ( !*(_QWORD *)&HvlpVsmVtlCallVa )
@@ -211,20 +210,20 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
   *(_BYTE *)a4 = a1;
   *(_WORD *)(a4 + 2) = a2;
   CurrentRunTime = KeGetCurrentThread()[1].CurrentRunTime;
-  v27 = CurrentRunTime;
+  v26 = CurrentRunTime;
   if ( a1 > 2u )
   {
     if ( (BYTE4(xmmword_140FC1C10) & 8) != 0 )
     {
-      v24 = 1;
+      v23 = 1;
       EtwTraceEnterVtl1(a1, a2);
     }
     else
     {
-      v24 = 0;
+      v23 = 0;
     }
     ((void (__fastcall *)(_QWORD, __int64, _QWORD))HvlSwitchToVsmVtl1)(0LL, a4, CurrentRunTime);
-    if ( v24 )
+    if ( v23 )
     {
       EtwTraceExitVtl1(v4, a2);
     }
@@ -236,8 +235,8 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
     return 0LL;
   }
   v9 = 0;
-  v26 = 0;
-  v16 = 0;
+  v25 = 0;
+  v15 = 0;
   CurrentIrql = 15;
   if ( !KeAreInterruptsEnabled() && VslVsmEnabled )
   {
@@ -248,12 +247,12 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(v18) = 15;
-      KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v18);
+      LOBYTE(v17) = 15;
+      KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v17);
     }
   }
   CurrentThread = KeGetCurrentThread();
-  v20 = KeGetCurrentIrql();
+  v19 = KeGetCurrentIrql();
   if ( (_BYTE)v4 == 1 )
   {
     *(_DWORD *)(a4 + 4) = a3;
@@ -264,7 +263,7 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
     {
       *(_DWORD *)(a4 + 4) = a3;
     }
-    else if ( v20 >= 2u )
+    else if ( v19 >= 2u )
     {
       *(_DWORD *)(a4 + 4) = 0;
       a3 = 1;
@@ -282,7 +281,7 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
         *(_DWORD *)(a4 + 4) = 0;
         if ( VslVsmEnabled )
         {
-          v16 = 1;
+          v15 = 1;
         }
       }
     }
@@ -291,13 +290,13 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
       v9 = 1;
     }
   }
-  if ( v20 == 1 )
+  if ( v19 == 1 )
   {
     v9 = 1;
   }
   else
   {
-    if ( v20 >= 2u )
+    if ( v19 >= 2u )
     {
       v9 = 0;
       goto LABEL_9;
@@ -309,48 +308,48 @@ __int64 __fastcall VslpEnterIumSecureMode(unsigned __int8 a1, __int16 a2, int a3
   }
   --CurrentThread->KernelApcDisable;
 LABEL_9:
-  if ( !v16 )
+  if ( !v15 )
   {
     goto LABEL_10;
   }
-  v13 = KeWaitForSingleObject(&VslpIumThreadSemaphore, Executive, 0, 0, 0LL);
-  if ( v13 < 0 )
+  v12 = KeWaitForSingleObject(&VslpIumThreadSemaphore, Executive, 0, 0, 0LL);
+  if ( v12 < 0 )
   {
     goto LABEL_22;
   }
-  v26 = 1;
+  v25 = 1;
   while ( 1 )
   {
 LABEL_10:
     if ( (BYTE4(xmmword_140FC1C10) & 8) != 0 )
     {
-      v25 = 1;
+      v24 = 1;
       EtwTraceEnterVtl1(v4, a2);
     }
     else
     {
-      v25 = 0;
+      v24 = 0;
     }
-    ((void (__fastcall *)(_QWORD, __int64, _QWORD))HvlSwitchToVsmVtl1)(0LL, a4, v27);
-    v12 = (_QWORD *)(a4 + 8);
-    v13 = *(_DWORD *)(a4 + 8);
-    if ( v25 )
+    ((void (__fastcall *)(_QWORD, __int64, _QWORD))HvlSwitchToVsmVtl1)(0LL, a4, v26);
+    v11 = (_QWORD *)(a4 + 8);
+    v12 = *(_DWORD *)(a4 + 8);
+    if ( v24 )
     {
       EtwTraceExitVtl1(v4, a2);
-      v12 = (_QWORD *)(a4 + 8);
+      v11 = (_QWORD *)(a4 + 8);
     }
-    v14 = *(_BYTE *)(a4 + 1);
-    if ( v14 < 0 )
+    v13 = *(_BYTE *)(a4 + 1);
+    if ( v13 < 0 )
     {
       __debugbreak();
       *(_BYTE *)(a4 + 1) &= ~0x80u;
-      v14 = *(_BYTE *)(a4 + 1);
+      v13 = *(_BYTE *)(a4 + 1);
     }
-    if ( v14 == 6 )
+    if ( v13 == 6 )
     {
       break;
     }
-    if ( v14 == 1 )
+    if ( v13 == 1 )
     {
       goto LABEL_20;
     }
@@ -358,35 +357,35 @@ LABEL_10:
     {
       CurrentThread->SecureThreadCookie = *(_DWORD *)(a4 + 4);
     }
-    v22 = *(unsigned __int8 *)(a4 + 1);
+    v21 = *(unsigned __int8 *)(a4 + 1);
     switch ( *(_BYTE *)(a4 + 1) )
     {
       case 0:
 LABEL_58:
-        PsDispatchIumService(a4, v22, v11, (__int64)v12);
+        PsDispatchIumService(a4, v21, v10, (__int64)v11);
         break;
       case 2:
         if ( !CurrentThread->PreviousMode )
         {
-          *v12 = -1073741776LL;
+          *v11 = -1073741776LL;
           break;
         }
 LABEL_42:
         if ( *(unsigned __int16 *)(a4 + 2) >= (unsigned int)dword_1412018D0 )
         {
-          *v12 = -1073741796LL;
+          *v11 = -1073741796LL;
         }
         else
         {
           PreviousMode = CurrentThread->PreviousMode;
-          if ( (_BYTE)v22 == 3 )
+          if ( (_BYTE)v21 == 3 )
           {
             CurrentThread->PreviousMode = 0;
           }
           *(_QWORD *)(a4 + 8) = (int)VslpDispatchIumSyscall(
                                        (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))(KeServiceDescriptorTable
                                                                                               + (*(int *)(KeServiceDescriptorTable + 4LL * *(unsigned __int16 *)(a4 + 2)) >> 4)),
-                                       v12,
+                                       v11,
                                        *(_BYTE *)(KeServiceDescriptorTable + 4LL * *(unsigned __int16 *)(a4 + 2)) & 0xF);
           CurrentThread->PreviousMode = PreviousMode;
         }
@@ -405,11 +404,11 @@ LABEL_42:
   }
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0LL);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0);
   }
   __writecr8(0LL);
 LABEL_20:
-  if ( v26 )
+  if ( v25 )
   {
     KeReleaseSemaphore(&VslpIumThreadSemaphore, 0, 1, 0);
   }
@@ -422,10 +421,9 @@ LABEL_22:
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v10) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }
-  return (unsigned int)v13;
+  return (unsigned int)v12;
 }

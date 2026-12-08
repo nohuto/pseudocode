@@ -58,14 +58,14 @@ void __fastcall TcpTcbFastDatagram(
   ULONG v18; // r8d
   ULONG v19; // ecx
   ULONG v20; // edx
-  PKSPIN_LOCK v21; // r9
+  LARGE_INTEGER *v21; // r9
   bool v22; // cc
   unsigned int v23; // ecx
   LONG v24; // eax
   bool v25; // zf
   ULONG v26; // ecx
   __int64 v27; // rdx
-  PKSPIN_LOCK v28; // r8
+  LARGE_INTEGER *v28; // r8
   __int64 v29; // r14
   __int64 v30; // rcx
   char *v31; // rdx
@@ -92,7 +92,7 @@ void __fastcall TcpTcbFastDatagram(
   ULONG v52; // ecx
   __int64 v53; // r9
   _QWORD *v54; // r8
-  PKSPIN_LOCK p_QuadPart; // rdx
+  LARGE_INTEGER *v55; // rdx
   __int64 v56; // rcx
   unsigned int v57; // ecx
   unsigned int v58; // r13d
@@ -100,7 +100,7 @@ void __fastcall TcpTcbFastDatagram(
   ULONG v60; // r11d
   unsigned int *p_HighPart; // r12
   char v62; // r10
-  PKSPIN_LOCK v63; // r15
+  LARGE_INTEGER *v63; // r15
   unsigned __int8 v64; // al
   unsigned int v65; // edx
   unsigned int v66; // edx
@@ -116,7 +116,7 @@ void __fastcall TcpTcbFastDatagram(
   __int64 v76; // rsi
   __int64 v77; // rcx
   __int64 v78; // rcx
-  unsigned __int32 v79; // ecx
+  ULONG v79; // ecx
   unsigned __int64 v80; // rcx
   int v81; // r13d
   char *v82; // rdx
@@ -127,22 +127,22 @@ void __fastcall TcpTcbFastDatagram(
   __int64 v87; // rax
   int v88; // eax
   __int16 v89; // ax
-  KSPIN_LOCK v90; // r9
-  KSPIN_LOCK v91; // r8
+  LARGE_INTEGER v90; // r9
+  LARGE_INTEGER v91; // r8
   unsigned __int64 v92; // rcx
   unsigned int v93; // r14d
   unsigned __int64 v94; // rdx
   unsigned int v95; // r15d
   LONG v96; // r12d
   ULONG v97; // eax
-  int v98; // eax
+  LONG v98; // eax
   ULONG v99; // ecx
-  KSPIN_LOCK v100; // r9
-  KSPIN_LOCK v101; // r8
+  LARGE_INTEGER v100; // r9
+  LARGE_INTEGER v101; // r8
   unsigned __int64 v102; // rcx
   ULONG v103; // edx
   char *v104; // r8
-  PKSPIN_LOCK v105; // rdx
+  LARGE_INTEGER *v105; // rdx
   unsigned __int64 v106; // rcx
   __int64 v107; // r9
   unsigned int v108; // r8d
@@ -440,19 +440,19 @@ void __fastcall TcpTcbFastDatagram(
                       __fastfail(0xEu);
                     }
                     v54 = qword_140230818;
-                    p_QuadPart = (PKSPIN_LOCK)&SpinLock[88].QuadPart;
+                    v55 = SpinLock + 88;
                     SpinLock[15].LowPart |= 0x400000u;
                     v56 = v53 << 6;
                     SpinLock[88].QuadPart = 0LL;
                     if ( v54[8 * v53 + 1] )
                     {
-                      **(_QWORD **)((char *)v54 + v56 + 16) = p_QuadPart;
+                      **(_QWORD **)((char *)v54 + v56 + 16) = v55;
                     }
                     else
                     {
-                      *(_QWORD *)((char *)v54 + v56 + 8) = p_QuadPart;
+                      *(_QWORD *)((char *)v54 + v56 + 8) = v55;
                     }
-                    *(_QWORD *)((char *)v54 + v56 + 16) = p_QuadPart;
+                    *(_QWORD *)((char *)v54 + v56 + 16) = v55;
                     TcpScheduleFlushDelay(v53);
                   }
                 }
@@ -586,12 +586,12 @@ LABEL_100:
                       }
                       if ( !WORD2(SpinLock[101].QuadPart) )
                       {
-                        v100 = SpinLock[4].QuadPart;
-                        if ( !v100
-                          || (v101 = SpinLock[115].QuadPart) == 0
+                        v100 = SpinLock[4];
+                        if ( !v100.QuadPart
+                          || (v101 = SpinLock[115], !v101.QuadPart)
                           || (v102 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4,
-                              *(_DWORD *)(v100 + 32) != (_DWORD)v102)
-                          || *(_DWORD *)(v101 + 32) != (_DWORD)v102 )
+                              *(_DWORD *)(v100.QuadPart + 32) != (_DWORD)v102)
+                          || *(_DWORD *)(v101.QuadPart + 32) != (_DWORD)v102 )
                         {
                           v103 = SpinLock[15].LowPart;
                           SpinLock[15].LowPart = v103 | 0x10000;
@@ -602,7 +602,7 @@ LABEL_100:
                               __fastfail(0xEu);
                             }
                             v104 = (char *)qword_140230818;
-                            v105 = (PKSPIN_LOCK)&SpinLock[88].QuadPart;
+                            v105 = SpinLock + 88;
                             SpinLock[15].LowPart |= 0x400000u;
                             v106 = (unsigned __int64)v93 << 6;
                             SpinLock[88].QuadPart = 0LL;
@@ -708,13 +708,13 @@ LABEL_39:
                   if ( *((_DWORD *)a2 + 8) + *((_DWORD *)a2 + 11) - SpinLock[67].HighPart > 0
                     && !WORD2(SpinLock[101].QuadPart) )
                   {
-                    v90 = SpinLock[4].QuadPart;
+                    v90 = SpinLock[4];
                     SpinLock[67].HighPart = SpinLock[66].LowPart + SpinLock[68].LowPart;
-                    if ( !v90
-                      || (v91 = SpinLock[115].QuadPart) == 0
+                    if ( !v90.QuadPart
+                      || (v91 = SpinLock[115], !v91.QuadPart)
                       || (v92 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4,
-                          *(_DWORD *)(v90 + 32) != (_DWORD)v92)
-                      || *(_DWORD *)(v91 + 32) != (_DWORD)v92 )
+                          *(_DWORD *)(v90.QuadPart + 32) != (_DWORD)v92)
+                      || *(_DWORD *)(v91.QuadPart + 32) != (_DWORD)v92 )
                     {
                       SpinLock[15].LowPart |= 0x10000u;
                       TcpTcbDelay((__int64)SpinLock, *v6);
@@ -960,7 +960,7 @@ LABEL_99:
                     goto LABEL_100;
                   }
                   SpinLock[21].LowPart = v120;
-                  v63 = (PKSPIN_LOCK)&SpinLock[25].QuadPart;
+                  v63 = SpinLock + 25;
                 }
                 else
                 {
@@ -972,7 +972,7 @@ LABEL_99:
                   v60 = SpinLock[20].LowPart;
                   p_HighPart = (unsigned int *)&SpinLock[24].HighPart;
                   v62 = 0;
-                  v63 = (PKSPIN_LOCK)&SpinLock[25].QuadPart;
+                  v63 = SpinLock + 25;
                   v64 = BYTE4(SpinLock[21].QuadPart);
                   do
                   {
@@ -987,7 +987,7 @@ LABEL_99:
                     }
                     v66 = *p_HighPart;
                     v67 = TcpBackLogRange[v59];
-                    if ( *p_HighPart < v67 + (v67 >> 2) && (v66 >= *(_DWORD *)v63 || v66 < v67 - (v67 >> 2)) )
+                    if ( *p_HighPart < v67 + (v67 >> 2) && (v66 >= v63->LowPart || v66 < v67 - (v67 >> 2)) )
                     {
                       break;
                     }
@@ -1017,7 +1017,7 @@ LABEL_99:
                     *p_HighPart,
                     SpinLock[20].LowPart,
                     SpinLock[56].LowPart,
-                    *(_DWORD *)v63);
+                    v63->LowPart);
                 }
                 SpinLock[15].LowPart |= 0x8000u;
                 TcpTcbDelay((__int64)SpinLock, v58);
@@ -1032,7 +1032,7 @@ LABEL_99:
               v20 = *((_DWORD *)a2 + 10);
               if ( (int)(v18 - v19) > 0 )
               {
-                v21 = (PKSPIN_LOCK)&SpinLock[20].QuadPart;
+                v21 = SpinLock + 20;
               }
               else
               {
@@ -1040,7 +1040,7 @@ LABEL_99:
                 {
                   goto LABEL_26;
                 }
-                v21 = (PKSPIN_LOCK)&SpinLock[20].QuadPart;
+                v21 = SpinLock + 20;
                 v22 = v20 <= SpinLock[20].LowPart;
                 if ( v20 == SpinLock[20].LowPart )
                 {
@@ -1067,7 +1067,7 @@ LABEL_26:
                           __fastfail(0xEu);
                         }
                         SpinLock[15].LowPart |= 0x400000u;
-                        v28 = (PKSPIN_LOCK)&SpinLock[88].QuadPart;
+                        v28 = SpinLock + 88;
                         SpinLock[88].QuadPart = 0LL;
                         v29 = v27;
                         v30 = v27 << 6;
@@ -1127,7 +1127,7 @@ LABEL_26:
               }
               v23 = SpinLock[20].HighPart;
               v24 = v20;
-              *(_DWORD *)v21 = v20;
+              v21->LowPart = v20;
               SpinLock[19].LowPart = v18;
               if ( v20 <= v23 )
               {

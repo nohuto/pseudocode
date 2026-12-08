@@ -47,6 +47,6 @@ __int64 __fastcall MiRelinkStandbyPage(ULONG_PTR a1, int a2)
   BYTE2(v7) = BYTE2(v7) & 0xF8 | 5;
   *(_DWORD *)(a1 + 32) = v7;
   *(_QWORD *)(a1 + 24) |= 0x4000000000000000uLL;
-  MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4));
+  MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4), 2);
   return 0LL;
 }

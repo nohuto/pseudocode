@@ -64,7 +64,7 @@ __int64 __fastcall MiGetPfnPageSizeIndexUnsynchronized(__int64 a1, int *a2, int 
         SchedulerAssist[5] &= v15;
         if ( v16 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

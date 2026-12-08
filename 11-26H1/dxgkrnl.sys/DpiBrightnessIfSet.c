@@ -73,14 +73,14 @@ LABEL_26:
     }
   }
   KeWaitForSingleObject((PVOID)(v2 + 4544), Executive, 0, 0, 0LL);
-  v10 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+  v10 = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
   if ( v10 >= 0 )
   {
     v12 = *(_BYTE *)(v2 + 4540) == 0;
     *(_BYTE *)(v2 + 4542) = v5;
     if ( v12 )
     {
-      v10 = DpiCallDrvSetBrightness((__int64)a1, v5);
+      v10 = DpiCallDrvSetBrightness((struct _DEVICE_OBJECT *)a1, v5);
       if ( v10 >= 0 )
       {
         *(_DWORD *)(v2 + 4536) = v5;
@@ -105,7 +105,7 @@ LABEL_26:
     {
       v10 = 0;
     }
-    DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v11);
+    DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v11);
   }
   KeReleaseMutex((PRKMUTEX)(v2 + 4544), 0);
   return (unsigned int)v10;

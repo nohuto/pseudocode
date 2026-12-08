@@ -140,12 +140,12 @@ __int64 __fastcall TcpGetConnectionObject(int a1, __int64 a2)
   unsigned int SynTcbConnectionObject; // r14d
   __int64 v92; // rax
   __int64 v93; // rcx
-  __int64 (__fastcall *v94)(); // rax
+  void (__fastcall *v94)(__int64 *); // rax
   __int64 v95; // r8
   _QWORD *v96; // rdi
   __int64 v97; // rcx
   __int64 v98; // rax
-  __int64 (__fastcall *v99)(); // rax
+  __int64 (__fastcall *v99)(__int64 *); // rax
   PIO_WORKITEM *v100; // rax
   __int64 v101; // r8
   char *MulticastAddressOnInterfaceUnderLock; // rax
@@ -252,7 +252,7 @@ __int64 __fastcall TcpGetConnectionObject(int a1, __int64 a2)
     _InterlockedIncrement(dword_1C0222198);
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&v161);
   }
-  v5 = *((_QWORD *)&TcpInetTransport + sin6_family + 59);
+  v5 = TcpInetTransport[sin6_family + 59];
   v136 = (_QWORD *)v5;
   if ( v5
     && (v6 = *(_QWORD *)(v5 + 16),
@@ -373,7 +373,7 @@ LABEL_22:
     {
       v174 = 1;
       v129 = 2;
-      v25 = InetFindAndReferenceAf((__int64)&TcpInetTransport, 2u);
+      v25 = InetFindAndReferenceAf((__int64)TcpInetTransport, 2u);
       v24 = 2;
       v106 = 20LL;
       v23 = 1;
@@ -687,7 +687,7 @@ LABEL_92:
                   {
                     IoQueueWorkItem(
                       *((PIO_WORKITEM *)v139 + 16),
-                      IppCleanupCompartmentWorkerRoutine,
+                      (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
                       DelayedWorkQueue,
                       v139);
                     v24 = v129;
@@ -997,7 +997,7 @@ LABEL_107:
     }
     else
     {
-      v72 = InetFindAndReferenceAf((__int64)&TcpInetTransport, 2u);
+      v72 = InetFindAndReferenceAf((__int64)TcpInetTransport, 2u);
     }
     if ( v19[1].sin6_family != 23 )
     {
@@ -1207,7 +1207,7 @@ LABEL_130:
   v169 = 0LL;
   v170 = v70;
   v171 = 0LL;
-  v94 = *(__int64 (__fastcall **)())(v92 + 152);
+  v94 = *(void (__fastcall **)(__int64 *))(v92 + 152);
   if ( v94 == IpNlpDereferenceLocalAddress )
   {
     if ( _InterlockedExchangeAdd(
@@ -1236,7 +1236,7 @@ LABEL_130:
   }
   else
   {
-    ((void (__fastcall *)(__int64 *))v94)(&v168);
+    v94(&v168);
   }
   if ( v72 != v133 )
   {
@@ -1252,7 +1252,7 @@ LABEL_130:
   v98 = v96[6];
   v167[2] = 0LL;
   v167[0] = v97;
-  v99 = *(__int64 (__fastcall **)())(v98 + 224);
+  v99 = *(__int64 (__fastcall **)(__int64 *))(v98 + 224);
   if ( v99 == IpNlpDereferenceCompartment )
   {
     if ( _InterlockedExchangeAdd(
@@ -1268,12 +1268,12 @@ LABEL_130:
     }
     if ( _InterlockedExchangeAdd((volatile signed __int32 *)v158 + 8, 0xFFFFFFFF) == 1 )
     {
-      IoQueueWorkItem(v100[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v100);
+      IoQueueWorkItem(v100[16], (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v100);
     }
   }
   else
   {
-    ((void (__fastcall *)(_QWORD *))v99)(v167);
+    v99(v167);
   }
   v101 = v96[2];
   if ( (_InterlockedExchangeAdd64(

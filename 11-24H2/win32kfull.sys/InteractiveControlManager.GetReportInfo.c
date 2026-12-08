@@ -28,7 +28,7 @@ __int64 __fastcall InteractiveControlManager::GetReportInfo(
   __int64 v15; // rsi
   __int64 CurrentProcessWin32Process; // rax
   int v18; // [rsp+40h] [rbp-30h] BYREF
-  unsigned int v19; // [rsp+44h] [rbp-2Ch] BYREF
+  int v19; // [rsp+44h] [rbp-2Ch] BYREF
   struct InteractiveControlDevice *v20; // [rsp+48h] [rbp-28h] BYREF
   struct InteractiveControlInput *v21; // [rsp+50h] [rbp-20h] BYREF
   __int64 DPITransformationMonitor; // [rsp+58h] [rbp-18h] BYREF

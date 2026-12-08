@@ -33,7 +33,7 @@ void __fastcall AlpcpFreeCompletionPacketLookaside(KSPIN_LOCK *P)
   {
     v2 = 1;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v9);
+  KxReleaseQueuedSpinLock(&v9);
   OldIrql = v9.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

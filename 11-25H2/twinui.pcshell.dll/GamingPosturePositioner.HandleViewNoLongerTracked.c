@@ -40,7 +40,10 @@ void __fastcall GamingPosturePositioner::HandleViewNoLongerTracked(
   v14 = a3;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_59045145>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59045145>::GetImpl'::`2'::impl);
   v13 = 0LL;
-  RootSwitchableView = GamingPosturePositioner::GetRootSwitchableView(v6, (__int64 *)&WindowForView, (__int64)a2);
+  RootSwitchableView = GamingPosturePositioner::GetRootSwitchableView(
+                         v6,
+                         (__int64 *)&WindowForView,
+                         (struct IUnknown *)a2);
   wil::com_ptr_t<Windows::Internal::Shell::TaskFlow::DataEngine::ISnapSignalData,wil::err_exception_policy>::operator=(
     (__int64 *)&v13,
     RootSwitchableView);

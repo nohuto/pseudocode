@@ -15,11 +15,11 @@
  *     DxgkDiagCalcDuration1us
  */
 
-__int64 __fastcall DpiFdoInvalidateChildRelations(__int64 a1, unsigned int a2, __int64 a3)
+__int64 __fastcall DpiFdoInvalidateChildRelations(PDEVICE_OBJECT a1, unsigned int a2, __int64 a3)
 {
   __int64 v3; // r14
   int v5; // r15d
-  __int64 v6; // rdi
+  char *DeviceExtension; // rdi
   ULONG64 v7; // rbx
   int v8; // r13d
   int v9; // ecx
@@ -52,11 +52,11 @@ __int64 __fastcall DpiFdoInvalidateChildRelations(__int64 a1, unsigned int a2, _
   __int64 v37; // [rsp+80h] [rbp+7h]
 
   v3 = a2;
-  v5 = a1;
-  v6 = *(_QWORD *)(a1 + 64);
+  v5 = (int)a1;
+  DeviceExtension = (char *)a1->DeviceExtension;
   TickCountQuad = SharedUserData.TickCountQuad;
   KeEnterCriticalRegion();
-  ExAcquireResourceExclusiveLite((PERESOURCE)(v6 + 3320), 1u);
+  ExAcquireResourceExclusiveLite((PERESOURCE)(DeviceExtension + 3320), 1u);
   v7 = KeQueryTimeIncrement() * SharedUserData.TickCountQuad;
   v8 = v3 & 1;
   v9 = (v3 & 0xFFFFFFFE) - 1;
@@ -64,38 +64,40 @@ __int64 __fastcall DpiFdoInvalidateChildRelations(__int64 a1, unsigned int a2, _
   {
     v9 = v3 & 0xFFFFFFFE;
   }
-  if ( *(_DWORD *)(v6 + 3568) < v9 || (__int64)(v7 - *(_QWORD *)(v6 + 3576)) >= 10000000 || (v3 & 8) != 0 )
+  if ( *((_DWORD *)DeviceExtension + 892) < v9
+    || (__int64)(v7 - *((_QWORD *)DeviceExtension + 447)) >= 10000000
+    || (v3 & 8) != 0 )
   {
-    v10 = *(_QWORD *)(v6 + 48);
-    v11 = *(_QWORD *)(v6 + 40);
+    v10 = *((_QWORD *)DeviceExtension + 6);
+    v11 = *((_QWORD *)DeviceExtension + 5);
     v20[1] = 0;
     v26 = 0;
-    *(_DWORD *)(v6 + 3568) = v9;
+    *((_DWORD *)DeviceExtension + 892) = v9;
     v20[0] = (v8 << 28) | 0x2000000;
-    *(_QWORD *)(v6 + 3576) = v7;
+    *((_QWORD *)DeviceExtension + 447) = v7;
     v21 = a3;
     v22 = (v3 & 4) != 0;
     v23 = (v3 & 2) != 0;
     v25 = (v3 & 8) != 0;
     v24 = 1;
-    v12 = DpiDxgkDdiDisplayDetectControl(v6, v11, v10, v20);
+    v12 = DpiDxgkDdiDisplayDetectControl((__int64)DeviceExtension, v11, v10, v20);
     v13 = v12;
     if ( v12 < 0 )
     {
-      WdLogSingleEntry2(2LL, *(_QWORD *)(*(_QWORD *)(v6 + 40) + 1128LL), v12);
+      WdLogSingleEntry2(2LL, *(_QWORD *)(*((_QWORD *)DeviceExtension + 5) + 1128LL), v12);
     }
-    ExReleaseResourceLite((PERESOURCE)(v6 + 3320));
+    ExReleaseResourceLite((PERESOURCE)(DeviceExtension + 3320));
     KeLeaveCriticalRegion();
-    *(_BYTE *)(v6 + 3529) = 0;
+    DeviceExtension[3529] = 0;
   }
   else
   {
-    ExReleaseResourceLite((PERESOURCE)(v6 + 3320));
+    ExReleaseResourceLite((PERESOURCE)(DeviceExtension + 3320));
     KeLeaveCriticalRegion();
     v13 = 1075708985;
     v18 = (_QWORD *)WdLogNewEntry5_WdTrace(v17);
     v18[3] = DpiFdoInvalidateChildRelations;
-    v19 = *(int *)(v6 + 3568);
+    v19 = *((int *)DeviceExtension + 892);
     v18[6] = v3;
     v18[4] = v19;
     v18[5] = v7;
@@ -103,7 +105,7 @@ __int64 __fastcall DpiFdoInvalidateChildRelations(__int64 a1, unsigned int a2, _
   }
   memset(v29, 0, sizeof(v29));
   v32 = 0;
-  v14 = *(_QWORD *)(v6 + 2672);
+  v14 = *((_QWORD *)DeviceExtension + 334);
   v15 = DxgkDiagCalcDuration1us(&TickCountQuad);
   v28[0] = 30;
   v28[1] = 72;
@@ -115,6 +117,6 @@ __int64 __fastcall DpiFdoInvalidateChildRelations(__int64 a1, unsigned int a2, _
   v35 = v15;
   v36 = v13;
   v37 = v14;
-  DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v28, *(_QWORD *)(v6 + 5744));
+  DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v28, *((_QWORD *)DeviceExtension + 718));
   return v13;
 }

@@ -26,7 +26,7 @@ __int64 __fastcall lambda_04248051689ef0e7d1c638f5bd4b2530_::_lambda_04248051689
   __int64 v16; // rdx
   __int64 v17; // rcx
   __int64 v18; // rax
-  __int64 v19; // rdx
+  struct IInspectable *v19; // rdx
 
   wil::com_ptr_t<VirtualDesktopGestureWindow,wil::err_returncode_policy>::com_ptr_t<VirtualDesktopGestureWindow,wil::err_returncode_policy>(
     (_QWORD *)a1,
@@ -44,7 +44,7 @@ __int64 __fastcall lambda_04248051689ef0e7d1c638f5bd4b2530_::_lambda_04248051689
   *a7 = 0LL;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 64),
-    *a8);
+    (struct IInspectable *)*a8);
   *(_QWORD *)(a1 + 72) = *a9;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)(a1 + 72));
   *(_QWORD *)(a1 + 80) = 0LL;
@@ -56,7 +56,7 @@ __int64 __fastcall lambda_04248051689ef0e7d1c638f5bd4b2530_::_lambda_04248051689
   }
   *(_QWORD *)(a1 + 80) = *a10;
   *(_QWORD *)(a1 + 88) = a10[1];
-  v19 = *a12;
+  v19 = (struct IInspectable *)*a12;
   *(_DWORD *)(a1 + 96) = a11;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 104),

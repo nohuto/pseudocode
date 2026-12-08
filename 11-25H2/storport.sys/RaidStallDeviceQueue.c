@@ -28,7 +28,7 @@ void __fastcall RaidStallDeviceQueue(__int64 a1, int a2, unsigned int a3, __int6
   __int64 v16; // rdx
   __int16 v17; // cx
   __int64 v18; // rcx
-  unsigned int v19; // r9d
+  int v19; // r9d
   __int64 v20; // [rsp+20h] [rbp-59h]
   KIRQL OldIrql; // [rsp+40h] [rbp-39h]
   _OWORD v22[2]; // [rsp+48h] [rbp-31h] BYREF

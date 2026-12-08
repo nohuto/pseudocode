@@ -28,7 +28,7 @@ __int64 __fastcall GetAudioSessionManager(__int64 a1, const unsigned __int16 *a2
   CEndpointStoreCache *v13; // rcx
   int EndpointStore; // eax
   unsigned int v15; // ebx
-  __int64 (__fastcall *v16)(struct IAudioPolicyManager *, __int64, __int64 *); // rbx
+  __int64 (__fastcall *v16)(struct IAudioPolicyManager *, __int64, struct IAudioEndpointVolumeCallback **); // rbx
   int v17; // eax
   __int64 v18; // r9
   __int64 v19; // rdx
@@ -36,9 +36,9 @@ __int64 __fastcall GetAudioSessionManager(__int64 a1, const unsigned __int16 *a2
   volatile int *v21; // rdx
   _QWORD *v22; // rbx
   struct CEndpointStore *v23; // rcx
-  __int64 v24; // r8
+  struct IAudioEndpointVolumeCallback *v24; // r8
   __int64 v25; // rcx
-  __int64 v27; // [rsp+30h] [rbp-20h] BYREF
+  struct IAudioEndpointVolumeCallback *v27; // [rsp+30h] [rbp-20h] BYREF
   struct CEndpointStore *v28; // [rsp+38h] [rbp-18h] BYREF
   void *v29[2]; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
@@ -72,8 +72,8 @@ __int64 __fastcall GetAudioSessionManager(__int64 a1, const unsigned __int16 *a2
     goto LABEL_13;
   }
   v27 = 0LL;
-  v16 = *(__int64 (__fastcall **)(struct IAudioPolicyManager *, __int64, __int64 *))(*(_QWORD *)g_PolicyManager + 32LL);
-  wil::com_ptr_t<IAudioProcess,wil::err_returncode_policy>::reset(&v27);
+  v16 = *(__int64 (__fastcall **)(struct IAudioPolicyManager *, __int64, struct IAudioEndpointVolumeCallback **))(*(_QWORD *)g_PolicyManager + 32LL);
+  wil::com_ptr_t<IAudioProcess,wil::err_returncode_policy>::reset((__int64 *)&v27);
   v17 = v16(g_PolicyManager, a1, &v27);
   v15 = v17;
   if ( v17 < 0 )
@@ -86,7 +86,7 @@ LABEL_12:
       v19,
       (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
       (const char *)v18);
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v27);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v27);
     goto LABEL_13;
   }
   v20 = operator new(0x18uLL, (const struct std::nothrow_t *)&std::nothrow);
@@ -107,10 +107,10 @@ LABEL_12:
   }
   ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(v22 + 1, v24);
   *((_BYTE *)v22 + 16) = 0;
-  v25 = v27;
+  v25 = (__int64)v27;
   *a3 = v22;
   *a4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v25 + 112LL))(v25) == 0;
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v27);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v27);
   v15 = 0;
 LABEL_13:
   wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v28);

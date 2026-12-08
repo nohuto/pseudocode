@@ -19,43 +19,47 @@
 
 void __fastcall TppJobpExecuteCallback(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  __int64 v4; // rbx
+  _TP_WAIT *v4; // rbx
   _RTL_SRWLOCK *v9; // r14
   signed __int64 v10; // rax
   __int64 v11; // rbp
   _BYTE *v12; // rbx
   _BYTE *v13; // rcx
   __int64 v14; // rdx
-  void (__fastcall *v15)(__int64, LOGICAL (__fastcall *)(__int64), LOGICAL (__fastcall *)(_QWORD *)); // rax
-  void (__fastcall *v16)(__int64); // rax
+  void (__fastcall *Free)(_TPP_CLEANUP_GROUP_MEMBER *); // rax
+  void (__fastcall *v16)(_TPP_CLEANUP_GROUP_MEMBER *); // rax
   __int64 v17; // [rsp+78h] [rbp+10h] BYREF
 
   v17 = 0LL;
-  v4 = a2 + 72;
+  v4 = (_TP_WAIT *)(a2 + 72);
   _InterlockedIncrement((volatile signed __int32 *)(a2 + 72));
   v9 = (_RTL_SRWLOCK *)(a2 + 128);
   TppBarrierAdjust((_RTL_SRWLOCK *)(a2 + 128), 1, 0);
   v10 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 280), 2uLL) + 2;
   if ( (v10 & 1) != 0 )
   {
-    if ( (v10 & 0xFFFFFFFFFFFFFFFEuLL) == 0 && _InterlockedExchangeAdd((volatile signed __int32 *)v4, 0xFFFFFFFF) == 1 )
+    if ( (v10 & 0xFFFFFFFFFFFFFFFEuLL) == 0
+      && _InterlockedExchangeAdd(&v4->Timer.Work.CleanupGroupMember.Refcount.Refcount, 0xFFFFFFFF) == 1 )
     {
-      v15 = **(void (__fastcall ***)(__int64, LOGICAL (__fastcall *)(__int64), LOGICAL (__fastcall *)(_QWORD *)))(v4 + 8);
-      if ( (char *)v15 == (char *)TppSimplepFree )
+      Free = v4->Timer.Work.CleanupGroupMember.VFuncs->Free;
+      if ( (char *)Free == (char *)TppSimplepFree )
       {
-        TppSimplepFree((_QWORD *)v4);
+        TppSimplepFree(v4);
       }
-      else if ( (char *)v15 == (char *)TppFreeWait )
+      else if ( (char *)Free == (char *)TppFreeWait )
       {
-        TppFreeWait(v4);
+        TppFreeWait((__int64)v4);
       }
-      else if ( (char *)v15 == (char *)TppAlpcpFree )
+      else if ( (char *)Free == (char *)TppAlpcpFree )
       {
-        TppAlpcpFree(v4);
+        TppAlpcpFree((__int64)v4);
       }
       else
       {
-        v15(v4, TppFreeWait, TppSimplepFree);
+        ((void (__fastcall *)(_TP_WAIT *, LOGICAL (__fastcall *)(__int64), LOGICAL (__fastcall *)(_QWORD *)))Free)(
+          v4,
+          TppFreeWait,
+          TppSimplepFree);
       }
     }
   }
@@ -119,24 +123,24 @@ LABEL_3:
     }
   }
   TppBarrierAdjust(v9, -1, 0);
-  if ( !_InterlockedDecrement((volatile signed __int32 *)v4) )
+  if ( _InterlockedExchangeAdd(&v4->Timer.Work.CleanupGroupMember.Refcount.Refcount, 0xFFFFFFFF) == 1 )
   {
-    v16 = **(void (__fastcall ***)(__int64))(v4 + 8);
+    v16 = v4->Timer.Work.CleanupGroupMember.VFuncs->Free;
     if ( (char *)v16 == (char *)TppSimplepFree )
     {
-      TppSimplepFree((_QWORD *)v4);
+      TppSimplepFree(v4);
     }
     else if ( (char *)v16 == (char *)TppFreeWait )
     {
-      TppFreeWait(v4);
+      TppFreeWait((__int64)v4);
     }
     else if ( (char *)v16 == (char *)TppAlpcpFree )
     {
-      TppAlpcpFree(v4);
+      TppAlpcpFree((__int64)v4);
     }
     else
     {
-      v16(v4);
+      v16(&v4->Timer.Work.CleanupGroupMember);
     }
   }
 }

@@ -36,14 +36,14 @@ __int64 __fastcall CLauncherTipContextMenu::_CheckLinkHash(
   __int64 v11; // r9
   __int64 v12; // r9
   __int64 v13; // rax
-  LONGLONG v14; // rsi
+  struct _TOKEN_SECURITY_ATTRIBUTE_V1 *v14; // rsi
   __int64 v15; // rdx
   void *v16; // rcx
   unsigned __int16 *v17; // rbx
-  LONGLONG v18; // rcx
+  struct _TOKEN_SECURITY_ATTRIBUTE_V1 *v18; // rcx
   unsigned __int16 *v19; // rax
-  LONGLONG v20; // r8
-  LONGLONG v21; // rcx
+  struct _TOKEN_SECURITY_ATTRIBUTE_V1 *v20; // r8
+  char *v21; // rcx
   char *v22; // rdx
   __int64 v23; // r9
   signed __int64 v24; // r8
@@ -167,7 +167,7 @@ __int64 __fastcall CLauncherTipContextMenu::_CheckLinkHash(
         ++v13;
       }
       while ( *(_WORD *)&v39[2 * v13] );
-      v14 = propvarIn.hVal.QuadPart + v13 + v12 + 61;
+      v14 = (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(propvarIn.hVal.QuadPart + v13 + v12 + 61);
       lpSrcStr = 0LL;
       v46 = 0LL;
       CoTaskMemFree(0LL);
@@ -178,11 +178,11 @@ __int64 __fastcall CLauncherTipContextMenu::_CheckLinkHash(
       {
         if ( !*(_QWORD *)&propvarIn.vt
           || !**(_WORD **)&propvarIn.vt
-          || (FailIf = StringCchCopyW((wchar_t *)lpSrcStr, v14, *(const wchar_t **)&propvarIn.vt), FailIf >= 0) )
+          || (FailIf = StringCchCopyW((wchar_t *)lpSrcStr, (__int64)v14, *(const wchar_t **)&propvarIn.vt), FailIf >= 0) )
         {
-          if ( !v43 || (FailIf = StringCchCatW(v17, v14, (char *)v43), FailIf >= 0) )
+          if ( !v43 || (FailIf = StringCchCatW(v17, (__int64)v14, (char *)v43), FailIf >= 0) )
           {
-            if ( (unsigned __int64)(v14 - 1) > 0x7FFFFFFE )
+            if ( (unsigned __int64)&v14[-1].Values.OctetString + 7 > 0x7FFFFFFE )
             {
               FailIf = -2147024809;
             }
@@ -197,13 +197,13 @@ __int64 __fastcall CLauncherTipContextMenu::_CheckLinkHash(
                   break;
                 }
                 ++v19;
-                --v18;
+                v18 = (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)((char *)v18 - 1);
               }
               while ( v18 );
-              FailIf = v18 == 0 ? 0x80070057 : 0;
+              FailIf = v18 == 0LL ? 0x80070057 : 0;
               if ( v18 )
               {
-                v20 = v14 - v18;
+                v20 = (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)((char *)v14 - (char *)v18);
               }
               else
               {
@@ -211,8 +211,8 @@ __int64 __fastcall CLauncherTipContextMenu::_CheckLinkHash(
               }
               if ( v18 )
               {
-                v21 = v14 - v20;
-                v22 = (char *)&v17[v20];
+                v21 = (char *)((char *)v14 - (char *)v20);
+                v22 = (char *)&v17[(_QWORD)v20];
                 if ( v14 != v20 )
                 {
                   v23 = 2147483646LL;
@@ -241,7 +241,7 @@ __int64 __fastcall CLauncherTipContextMenu::_CheckLinkHash(
                   v26 = v22;
                 }
                 *(_WORD *)v26 = 0;
-                FailIf = v21 == 0 ? 0x8007007A : 0;
+                FailIf = v21 == 0LL ? 0x8007007A : 0;
               }
             }
           }
@@ -251,7 +251,7 @@ __int64 __fastcall CLauncherTipContextMenu::_CheckLinkHash(
       if ( FailIf >= 0 )
       {
         lpSrcStr = 0LL;
-        FailIf = StringCchLengthW(v17, v14, (unsigned __int64 *)&lpSrcStr);
+        FailIf = StringCchLengthW(v17, (unsigned __int64)v14, (unsigned __int64 *)&lpSrcStr);
         if ( FailIf >= 0 )
         {
           v27 = (int)lpSrcStr;

@@ -71,7 +71,7 @@ char __fastcall ProcLibTraceSummary2(__int64 a1, char a2)
                                                               (__int64)v6,
                                                               (__int64)v3,
                                                               (__int64)&v30,
-                                                              (__int64)&UserData);
+                                                              &UserData);
   v8 = EventDescriptorAndProcessorId;
   if ( EventDescriptorAndProcessorId )
   {

@@ -18,16 +18,16 @@ void __fastcall Win81::HeuristicallyPickScaleFactorsForInternalEdidlessBdd(
   __int64 v7; // r8
   int v8; // r9d
   __int64 v9; // r10
-  __int64 v10; // [rsp+40h] [rbp+18h]
-  __int64 v11; // [rsp+48h] [rbp+20h] BYREF
+  struct tagSIZE v10; // [rsp+40h] [rbp+18h]
+  struct tagSIZE v11; // [rsp+48h] [rbp+20h] BYREF
 
   v4 = 100 * (_DWORD)this;
   v5 = &unk_1C00EC658;
   v6 = 100 * HIDWORD(this);
   do
   {
-    LODWORD(v10) = v4 / *v5;
-    HIDWORD(v10) = v6 / *v5;
+    v10.cx = v4 / *v5;
+    v10.cy = v6 / *v5;
     v11 = v10;
     if ( Win81::operator>=(&v11, dword_1C008DA08) )
     {

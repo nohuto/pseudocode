@@ -17,7 +17,7 @@ void __fastcall MiReduceMappedFileReadAhead(unsigned __int64 *a1, unsigned __int
   unsigned __int64 v10; // [rsp+40h] [rbp+8h] BYREF
 
   v10 = 0LL;
-  RtlSetBitsEx((__int64)a1, a2, 1uLL);
+  RtlSetBitsEx((_RTL_BITMAP_EX *)a1, a2, 1uLL);
   v6 = *a1;
   do
   {
@@ -35,9 +35,9 @@ void __fastcall MiReduceMappedFileReadAhead(unsigned __int64 *a1, unsigned __int
       v8 = a3;
       v10 = v6;
     }
-    RtlSetBitsEx((__int64)a1, v6, v8);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)a1, v6, v8);
     a3 -= v8;
   }
   while ( a3 );
-  RtlClearBitsEx((__int64)a1, a2, 1uLL);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)a1, a2, 1uLL);
 }

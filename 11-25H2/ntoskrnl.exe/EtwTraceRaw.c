@@ -21,7 +21,7 @@ __int64 __fastcall EtwTraceRaw(unsigned __int16 a1, void *a2, unsigned int a3, c
   size_t v5; // r13
   int ReserveTraceBufferStatus; // ebx
   unsigned int v7; // r12d
-  __int64 v8; // r14
+  struct _ETW_SILODRIVERSTATE *v8; // r14
   __int64 v9; // rax
   ULONG_PTR v10; // rsi
   void *v11; // rax
@@ -43,13 +43,13 @@ __int64 __fastcall EtwTraceRaw(unsigned __int16 a1, void *a2, unsigned int a3, c
   v7 = a1;
   if ( a4 )
   {
-    v8 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
+    v8 = (struct _ETW_SILODRIVERSTATE *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
   }
   else
   {
-    v8 = EtwpHostSiloState;
+    v8 = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState;
   }
-  if ( v7 < *(_DWORD *)(v8 + 16) )
+  if ( v7 < v8->MaxLoggers )
   {
     v9 = EtwpOpenLogger(v7, v8, a4, &v16);
     v10 = v9;

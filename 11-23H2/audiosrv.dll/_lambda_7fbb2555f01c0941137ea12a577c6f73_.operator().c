@@ -26,7 +26,7 @@ __int64 __fastcall lambda_7fbb2555f01c0941137ea12a577c6f73_::operator()(int *a1)
   _QWORD *v8; // r8
   int v9; // ebp
   unsigned __int64 v10; // rdx
-  __int64 v11; // rax
+  struct _GUID *v11; // rax
   __int64 v12; // rdx
   __int64 v13; // rcx
   __int64 v14; // rdx
@@ -38,7 +38,7 @@ __int64 __fastcall lambda_7fbb2555f01c0941137ea12a577c6f73_::operator()(int *a1)
   __int64 *v21; // rax
   __int64 v22; // rax
   __int64 v23; // rdx
-  __int64 v24; // rax
+  struct _GUID *v24; // rax
   __int64 v25; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
@@ -126,7 +126,7 @@ __int64 __fastcall lambda_7fbb2555f01c0941137ea12a577c6f73_::operator()(int *a1)
       goto LABEL_28;
     }
     *(_DWORD *)(v8[165] + 4 * v10) = 1;
-    v11 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v8 + 174, v10);
+    v11 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v8 + 174, v10);
     ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(v11);
     if ( v5 == -1 )
     {
@@ -162,9 +162,9 @@ LABEL_9:
       }
     }
   }
-  v24 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
-          (unsigned __int64 *)(*((_QWORD *)a1 + 3) + 1392LL),
-          *a1);
+  v24 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                          (unsigned __int64 *)(*((_QWORD *)a1 + 3) + 1392LL),
+                          *a1);
   if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
                         v24,
                         &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf) )

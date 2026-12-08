@@ -68,38 +68,40 @@ __int64 __fastcall xxxSnapWindow(__int64 a1, __int64 a2)
   __int64 v37; // rdx
   __int64 v38; // rcx
   __int64 v39; // rdx
+  __int64 v40; // rcx
+  __int64 v41; // rdx
   LONG left; // [rsp+60h] [rbp-39h]
   tagRECT rcDst; // [rsp+68h] [rbp-31h] BYREF
   ULONG_PTR BugCheckParameter2[2]; // [rsp+78h] [rbp-21h] BYREF
-  __int64 v43; // [rsp+88h] [rbp-11h]
+  __int64 v45; // [rsp+88h] [rbp-11h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+90h] [rbp-9h] BYREF
-  struct tagTHREADINFO *v45; // [rsp+A0h] [rbp+7h]
+  struct tagTHREADINFO *v47; // [rsp+A0h] [rbp+7h]
   RECT rcSrc2; // [rsp+A8h] [rbp+Fh] BYREF
-  __int64 v47; // [rsp+B8h] [rbp+1Fh]
-  int v48; // [rsp+108h] [rbp+6Fh]
-  ULONG_PTR v49; // [rsp+110h] [rbp+77h] BYREF
-  void *v50; // [rsp+118h] [rbp+7Fh] BYREF
+  __int64 v49; // [rsp+B8h] [rbp+1Fh]
+  int v50; // [rsp+108h] [rbp+6Fh]
+  ULONG_PTR v51; // [rsp+110h] [rbp+77h] BYREF
+  void *v52; // [rsp+118h] [rbp+7Fh] BYREF
 
-  v48 = a2;
+  v50 = a2;
   BugCheckParameter3[0] = -1LL;
   CompatibleDC = 0LL;
-  v49 = 0LL;
+  v51 = 0LL;
   v3 = (__int64 *)a1;
   BugCheckParameter3[1] = 0LL;
-  v47 = 0LL;
+  v49 = 0LL;
   *(_OWORD *)BugCheckParameter2 = 0LL;
-  v43 = -1LL;
+  v45 = -1LL;
   v4 = PtiCurrent(a1, a2);
-  v45 = v4;
+  v47 = v4;
   v6 = *(_QWORD *)(W32GetUserSessionState(v5) + 20328);
   if ( v6 == *(_QWORD *)(W32GetUserSessionState(v7) + 50488)
-    || ReferenceWindowStation(KeGetCurrentThread(), 0LL, 0x200u, &v49, 1) < 0
-    || (v9 = (struct tagWINDOWSTATION *)v49, (*(_DWORD *)(v49 + 64) & 4) != 0)
-    || *(_QWORD *)(v3[3] + 40) != v49 )
+    || ReferenceWindowStation(KeGetCurrentThread(), 0LL, 0x200u, &v51, 1) < 0
+    || (v9 = (struct tagWINDOWSTATION *)v51, (*(_DWORD *)(v51 + 64) & 4) != 0)
+    || *(_QWORD *)(v3[3] + 40) != v51 )
   {
 LABEL_5:
     Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v8);
-    if ( v43 != -1 )
+    if ( v45 != -1 )
     {
       PopAndFreeW32ThreadLock(BugCheckParameter2, v10);
     }
@@ -142,12 +144,12 @@ LABEL_43:
     v21 = rcDst.right - rcDst.left;
     v22 = rcDst.bottom - rcDst.top;
     left = rcDst.left;
-    LODWORD(v50) = rcDst.top;
+    LODWORD(v52) = rcDst.top;
     if ( v3 != (__int64 *)GetDesktopWindow((__int64)v3) )
     {
       v26 = v3[5];
       v27 = v23 - *(_DWORD *)(v26 + 88);
-      LODWORD(v50) = v25 - *(_DWORD *)(v26 + 92);
+      LODWORD(v52) = v25 - *(_DWORD *)(v26 + 92);
       left = v27;
     }
     DCEx = _GetDCEx(v24, 0LL, 0x10001u);
@@ -166,43 +168,43 @@ LABEL_43:
           (v35 = (char *)Bitmap) != 0LL || (v35 = (char *)GreCreateBitmap(v21, v22, 1LL, 1LL, 0LL)) != 0LL) )
     {
       *(_QWORD *)&rcDst.left = GreSelectBitmap(CompatibleDC, (__int64)v35);
-      if ( !v48
-        && v3 == *(__int64 **)(*(_QWORD *)(*((_QWORD *)v45 + 62) + 8LL) + 24LL)
+      if ( !v50
+        && v3 == *(__int64 **)(*(_QWORD *)(*((_QWORD *)v47 + 62) + 8LL) + 24LL)
         && (unsigned int)UserIsCurrentProcessImmersiveAppContainer() )
       {
-        LOBYTE(v49) = 1;
+        LOBYTE(v51) = 1;
         GreEnableAppContainerRestriction(0LL, v36);
       }
       else
       {
-        LOBYTE(v49) = 0;
+        LOBYTE(v51) = 0;
       }
       if ( (unsigned int)IsWindowDesktopComposed((__int64)v3) )
       {
-        UserSessionSwitchLeaveCrit();
-        v17 = GreBitBltInternal(CompatibleDC, 0, 0, v21, v22, (__int64)v31, left, (unsigned int)v50, 0x40CC0020u, 0, 4);
+        UserSessionSwitchLeaveCrit(v38, v37);
+        v17 = GreBitBltInternal(CompatibleDC, 0, 0, v21, v22, (__int64)v31, left, (unsigned int)v52, 0x40CC0020u, 0, 4);
         EnterCrit(1LL, 0LL);
       }
       else
       {
-        v17 = GreBitBltInternal(CompatibleDC, 0, 0, v21, v22, (__int64)v31, left, (unsigned int)v50, 0x40CC0020u, 0, 0);
+        v17 = GreBitBltInternal(CompatibleDC, 0, 0, v21, v22, (__int64)v31, left, (unsigned int)v52, 0x40CC0020u, 0, 0);
       }
-      if ( (_BYTE)v49 )
+      if ( (_BYTE)v51 )
       {
-        GreEnableAppContainerRestriction(1LL, v37);
+        GreEnableAppContainerRestriction(1LL, v39);
       }
       GreSelectBitmap(CompatibleDC, *(__int64 *)&rcDst.left);
       if ( v17 )
       {
         SetClipboardData(2LL, v35, 0, 1);
-        if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v38) + 21056) + 7004LL) & 1) != 0 )
+        if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v40) + 21056) + 7004LL) & 1) != 0 )
         {
-          v50 = 0LL;
-          v49 = 0LL;
-          if ( (int)CreateScreenPalette((__int64)v31, &v50, (__int64 *)&v49) >= 0 )
+          v52 = 0LL;
+          v51 = 0LL;
+          if ( (int)CreateScreenPalette((__int64)v31, &v52, (__int64 *)&v51) >= 0 )
           {
-            SetClipboardData(9LL, (char *)v49, 0, 1);
-            Win32FreePool(v50);
+            SetClipboardData(9LL, (char *)v51, 0, 1);
+            Win32FreePool(v52);
           }
         }
         v17 = 1;
@@ -233,9 +235,9 @@ LABEL_46:
     xxxPlayEventSound(13LL, v16);
   }
   Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v16);
-  if ( v43 != -1 )
+  if ( v45 != -1 )
   {
-    PopAndFreeW32ThreadLock(BugCheckParameter2, v39);
+    PopAndFreeW32ThreadLock(BugCheckParameter2, v41);
   }
   return v17;
 }

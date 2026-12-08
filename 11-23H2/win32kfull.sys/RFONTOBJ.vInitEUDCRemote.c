@@ -62,7 +62,7 @@ void __fastcall RFONTOBJ::vInitEUDCRemote(RFONTOBJ *this, struct XDCOBJ *a2)
   __int64 v35; // rdx
   __int64 v36; // r8
   void *v37; // rcx
-  __int64 v38; // rcx
+  Gre::Base *v38; // rcx
   __int64 v39; // r8
   __int64 v40; // rdx
   __int64 *v41; // rdi
@@ -243,13 +243,13 @@ LABEL_74:
       }
       if ( (unsigned int)Feature_4090920250__private_IsEnabledDeviceUsage() )
       {
-        v38 = *(_QWORD *)this;
+        v38 = *(Gre::Base **)this;
         if ( (unsigned int)v14 <= 0xA )
         {
           if ( (_DWORD)v14 )
           {
             v39 = (unsigned int)v14;
-            *(_QWORD *)(v38 + 744) = v38 + 752;
+            *((_QWORD *)v38 + 93) = (char *)v38 + 752;
             v40 = v3;
             do
             {
@@ -261,12 +261,12 @@ LABEL_74:
           }
           else
           {
-            *(_QWORD *)(v38 + 744) = v3;
+            *((_QWORD *)v38 + 93) = v3;
           }
         }
         else
         {
-          *(_QWORD *)(v38 + 744) = v13;
+          *((_QWORD *)v38 + 93) = v13;
           v13 = (__int64 *)v3;
         }
       }

@@ -79,7 +79,7 @@ __int64 __fastcall NtfsSetSfioReservation(
       CurrentStackLocation[-1].MajorFunction = 14;
       CurrentStackLocation[-1].FileObject = a3;
       v15 = a2->Tail.Overlay.CurrentStackLocation;
-      v15[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+      v15[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
       v15[-1].Context = v13;
       v15[-1].Control = 0;
       v15[-1].Control = 64;

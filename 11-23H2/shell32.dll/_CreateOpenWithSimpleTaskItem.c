@@ -26,12 +26,12 @@ __int64 __fastcall _CreateOpenWithSimpleTaskItem(
         struct CSimpleTaskItem **a6,
         unsigned int *a7)
 {
-  const unsigned __int16 *v9; // r15
+  unsigned __int16 *v9; // r15
   int v10; // eax
   int Error; // ebx
   HMENU PopupMenu; // rdi
-  unsigned int MenuDefaultItem; // eax
-  unsigned int v14; // r14d
+  UINT MenuDefaultItem; // eax
+  UINT v14; // r14d
   int v15; // eax
   WCHAR *v16; // rcx
   struct CSimpleTaskItem *v17; // rax

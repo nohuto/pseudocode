@@ -8,15 +8,15 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall InitPropVariantFromStringEx(__int16 *a1, __int64 a2, __int64 a3)
+__int64 __fastcall InitPropVariantFromStringEx(__int16 *a1, __int64 a2, PROPVARIANT *a3)
 {
   int v5; // ebx
   IStream *v6; // rax
   __int64 v7; // rcx
   IStream *v8; // rsi
 
-  *(_OWORD *)a3 = 0LL;
-  *(_QWORD *)(a3 + 16) = 0LL;
+  *(_OWORD *)&a3->vt = 0LL;
+  a3->bstrblobVal.pData = 0LL;
   v5 = -2147024809;
   if ( *a1 )
   {
@@ -27,15 +27,15 @@ __int64 __fastcall InitPropVariantFromStringEx(__int16 *a1, __int64 a2, __int64 
       v5 = TextToBinary(v7, a1, v6);
       if ( v5 >= 0 )
       {
-        v5 = ((__int64 (__fastcall *)(IStream *, GUID *, __int64))v8->lpVtbl->QueryInterface)(
+        v5 = ((__int64 (__fastcall *)(IStream *, GUID *, ULONG *))v8->lpVtbl->QueryInterface)(
                v8,
                &GUID_0000000c_0000_0000_c000_000000000046,
-               a3 + 8);
+               &a3->ulVal);
       }
       ((void (__fastcall *)(IStream *))v8->lpVtbl->Release)(v8);
       if ( v5 >= 0 )
       {
-        *(_WORD *)a3 = 66;
+        a3->vt = 66;
         return (unsigned int)v5;
       }
     }
@@ -44,7 +44,7 @@ __int64 __fastcall InitPropVariantFromStringEx(__int16 *a1, __int64 a2, __int64 
       v5 = -2147024882;
     }
   }
-  *(_OWORD *)a3 = 0LL;
-  *(_QWORD *)(a3 + 16) = 0LL;
+  *(_OWORD *)&a3->vt = 0LL;
+  a3->bstrblobVal.pData = 0LL;
   return (unsigned int)v5;
 }

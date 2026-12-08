@@ -21,7 +21,7 @@ __m128 __fastcall CalcOvehead(__int128 *a1, float *a2)
   float v11; // xmm1_4
   float v12; // xmm9_4
   float v13; // xmm7_4
-  __int128 v14; // xmm2
+  __m128 v14; // xmm2
   __int128 v16; // [rsp+20h] [rbp-88h] BYREF
   __int128 v17; // [rsp+30h] [rbp-78h]
 
@@ -29,7 +29,9 @@ __m128 __fastcall CalcOvehead(__int128 *a1, float *a2)
   v16 = v2;
   v3 = *(float *)&v2;
   v17 = v2;
-  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)&v16, a2);
+  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+    (_EVENT_DATA_DESCRIPTOR *)&v16,
+    (_EVENT_DATA_DESCRIPTOR *)a2);
   if ( *v4 > *(float *)&v2 )
   {
     v3 = *v4;
@@ -63,13 +65,13 @@ __m128 __fastcall CalcOvehead(__int128 *a1, float *a2)
     v3 = 0.0;
     v13 = 0.0;
   }
-  v14 = DWORD2(v16);
-  *(float *)&v14 = fmaxf(
-                     (float)((float)(*((float *)&v16 + 2) - *(float *)&v16)
-                           * (float)(*((float *)&v16 + 3) - *((float *)&v16 + 1)))
-                   - (float)((float)((float)((float)(v5[3] - v5[1]) * (float)(v5[2] - *v5))
-                                   + (float)((float)(v10 - *v4) * (float)(v12 - v7)))
-                           - (float)((float)(v9 - v3) * (float)(v13 - v6))),
-                     0.0);
-  return (__m128)v14;
+  v14 = (__m128)DWORD2(v16);
+  v14.m128_f32[0] = fmaxf(
+                      (float)((float)(*((float *)&v16 + 2) - *(float *)&v16)
+                            * (float)(*((float *)&v16 + 3) - *((float *)&v16 + 1)))
+                    - (float)((float)((float)((float)(v5[3] - v5[1]) * (float)(v5[2] - *v5))
+                                    + (float)((float)(v10 - *v4) * (float)(v12 - v7)))
+                            - (float)((float)(v9 - v3) * (float)(v13 - v6))),
+                      0.0);
+  return v14;
 }

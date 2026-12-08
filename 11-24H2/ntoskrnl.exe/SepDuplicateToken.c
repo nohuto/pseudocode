@@ -157,7 +157,7 @@ LABEL_11:
   {
     v18 = ObCreateObjectEx(
             a6,
-            SeTokenObjectType,
+            (POBJECT_TYPE)SeTokenObjectType,
             a2,
             a6,
             v57,

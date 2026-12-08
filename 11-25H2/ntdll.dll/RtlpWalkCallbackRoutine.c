@@ -25,7 +25,7 @@ __int64 __fastcall RtlpWalkCallbackRoutine(__int64 a1, _QWORD **a2)
   char *DebugInfo; // rcx
   _QWORD *v18; // rax
   __int64 v19; // rdx
-  __int64 v20; // rcx
+  _QWORD *v20; // rcx
   ULONG_PTR RegionSize; // [rsp+50h] [rbp+8h] BYREF
   PVOID BaseAddress; // [rsp+58h] [rbp+10h] BYREF
 
@@ -111,13 +111,13 @@ LABEL_17:
       return 0LL;
     case 2:
       v19 = *((unsigned int *)a2 + 4);
-      v20 = (__int64)&a2[1][12 * v19 + 1];
+      v20 = &a2[1][12 * v19 + 1];
       *((_DWORD *)a2 + 4) = v19 + 1;
       result = 0LL;
-      a2[3] = (_QWORD *)v20;
+      a2[3] = v20;
       break;
     case 3:
-      DebugInfo = RtlpCommitQueryDebugInfo(*a2, 0x20u);
+      DebugInfo = RtlpCommitQueryDebugInfo((PRTL_DEBUG_INFORMATION)*a2, 0x20u);
       if ( !DebugInfo )
       {
         return 3221225495LL;
@@ -140,7 +140,7 @@ LABEL_17:
       {
         return 0LL;
       }
-      v15 = RtlpCommitQueryDebugInfo(*a2, 0x20u);
+      v15 = RtlpCommitQueryDebugInfo((PRTL_DEBUG_INFORMATION)*a2, 0x20u);
       if ( !v15 )
       {
         return 3221225495LL;

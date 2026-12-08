@@ -107,7 +107,7 @@ __int64 __fastcall CLibrarySaveOperation::CreateForNewLibrary(__int64 a1, __int6
                   }
                   else
                   {
-                    SafeRelease<IUpdatableItemSet>((__int64 *)&ppbc);
+                    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppbc);
                   }
                 }
                 CoTaskMemFree(v8);

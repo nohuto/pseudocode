@@ -61,7 +61,7 @@ __int64 __fastcall LdrpLoadPatchImage(const void *a1)
       a1,
       v4);
   }
-  LdrpFreeUnicodeString((__int64)v7);
+  LdrpFreeUnicodeString((UNICODE_STRING *)v7);
   if ( v9 )
   {
     RtlReleasePath(Path[0]);

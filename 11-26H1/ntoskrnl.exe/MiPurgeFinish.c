@@ -12,12 +12,12 @@
 __int64 __fastcall MiPurgeFinish(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 v3; // rdi
-  unsigned int v7; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+38h] [rbp+10h] BYREF
 
   v3 = *(_QWORD *)(a2 + 24);
   MiInsertPurgedPages(a1);
   MiUnlockAllBatchPages(a1, 0LL);
-  v7 = 0;
+  v7.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
   {
     do

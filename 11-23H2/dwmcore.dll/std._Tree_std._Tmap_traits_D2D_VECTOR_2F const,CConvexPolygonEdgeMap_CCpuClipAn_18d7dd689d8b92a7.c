@@ -14,50 +14,52 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolyg
         __int64 *a1,
         __int64 a2,
         _QWORD *a3,
-        __int64 a4)
+        __int64 a4,
+        __int64 a5,
+        __int64 a6)
 {
-  __int64 v4; // rdi
-  __int64 *v9; // r14
-  __int64 v10; // r9
-  __int64 v11; // rax
-  __int128 v12; // xmm6
-  __int128 v14; // [rsp+20h] [rbp-68h] BYREF
-  __int64 v15; // [rsp+30h] [rbp-58h]
-  char v16[32]; // [rsp+40h] [rbp-48h] BYREF
+  __int64 v6; // rdi
+  __int64 *v11; // r14
+  __int64 v12; // r9
+  __int64 v13; // rax
+  __int128 v14; // xmm6
+  __int128 v16; // [rsp+20h] [rbp-68h] BYREF
+  __int64 v17; // [rsp+30h] [rbp-58h]
+  char v18[32]; // [rsp+40h] [rbp-48h] BYREF
 
-  v4 = *a1;
+  v6 = *a1;
   std::_Tree_temp_node_alloc<std::allocator<std::_Tree_node<std::pair<std::wstring const * const,unsigned int>,void *>>>::_Tree_temp_node_alloc<std::allocator<std::_Tree_node<std::pair<std::wstring const * const,unsigned int>,void *>>>(
-    &v14,
+    &v16,
     (__int64)a1);
-  v9 = (__int64 *)*((_QWORD *)&v14 + 1);
-  v10 = *((_QWORD *)&v14 + 1) + 28LL;
-  *(_QWORD *)(*((_QWORD *)&v14 + 1) + 28LL) = *a3;
-  *(_QWORD *)(v10 + 8) = *(_QWORD *)a4;
-  *(_DWORD *)(v10 + 16) = *(_DWORD *)(a4 + 8);
-  *v9 = v4;
-  v9[1] = v4;
-  v9[2] = v4;
-  *((_WORD *)v9 + 12) = 0;
-  v11 = std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>,0>>::_Find_hint<D2D_VECTOR_2F>(
+  v11 = (__int64 *)*((_QWORD *)&v16 + 1);
+  v12 = *((_QWORD *)&v16 + 1) + 28LL;
+  *(_QWORD *)(*((_QWORD *)&v16 + 1) + 28LL) = *a3;
+  *(_QWORD *)(v12 + 8) = *(_QWORD *)a4;
+  *(_DWORD *)(v12 + 16) = *(_DWORD *)(a4 + 8);
+  *v11 = v6;
+  v11[1] = v6;
+  v11[2] = v6;
+  *((_WORD *)v11 + 12) = 0;
+  v13 = std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>,0>>::_Find_hint<D2D_VECTOR_2F>(
           a1,
-          (__int64)v16,
+          (__int64)v18,
           a2,
-          (float *)v10);
-  v12 = *(_OWORD *)v11;
-  v15 = *(_QWORD *)(v11 + 16);
-  v14 = v12;
-  if ( (_BYTE)v15 )
+          (float *)v12);
+  v14 = *(_OWORD *)v13;
+  v17 = *(_QWORD *)(v13 + 16);
+  v16 = v14;
+  if ( (_BYTE)v17 )
   {
-    std::_Deallocate<16,0>(v9, 0x30uLL);
-    return v14;
+    std::_Deallocate<16,0>(v11, 0x30uLL);
+    return v16;
   }
   else
   {
     std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>,0>>::_Check_grow_by_1((__int64)a1);
-    v14 = v12;
+    v16 = v14;
     return std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>>::_Insert_node(
              a1,
-             (__int64)&v14,
-             (__int64)v9);
+             (__int64)&v16,
+             (__int64)v11);
   }
 }

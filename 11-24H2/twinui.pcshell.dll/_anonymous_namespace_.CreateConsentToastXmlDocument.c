@@ -31,7 +31,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   __int64 *v12; // rcx
   __int64 v13; // rcx
   __int64 *v14; // rcx
-  __int64 (__fastcall *lpVtbl)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+38h] [rbp-D0h] BYREF
+  IUnknownVtbl *lpVtbl; // [rsp+38h] [rbp-D0h] BYREF
   __int64 v17; // [rsp+40h] [rbp-C8h]
   void (__fastcall ***v18)(__int64 *, void *, __int64 **); // [rsp+48h] [rbp-C0h] BYREF
   void (__fastcall ***v19)(__int64 *, void *, __int64 **); // [rsp+50h] [rbp-B8h] BYREF
@@ -58,7 +58,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   __int64 v40; // [rsp+148h] [rbp+40h] BYREF
   __int64 v41; // [rsp+150h] [rbp+48h] BYREF
   _QWORD v42[2]; // [rsp+158h] [rbp+50h] BYREF
-  __int64 (__fastcall *v43)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+168h] [rbp+60h] BYREF
+  IUnknownVtbl *v43; // [rsp+168h] [rbp+60h] BYREF
   __int64 *v44; // [rsp+170h] [rbp+68h] BYREF
   __int64 *v45; // [rsp+178h] [rbp+70h] BYREF
   __int64 *v46; // [rsp+180h] [rbp+78h] BYREF
@@ -86,7 +86,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   else
   {
     _InterlockedDecrement64(&qword_180949648);
-    lpVtbl = _lambda_e39067982572d3667926157dc9eb0f0a_::_lambda_invoker_cdecl_;
+    lpVtbl = (IUnknownVtbl *)_lambda_e39067982572d3667926157dc9eb0f0a_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::Data::Xml::Dom::XmlDocument,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Data::Xml::Dom::XmlDocument (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       (__int64)a1,
       (__int64)a1,
@@ -174,7 +174,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   {
     v44 = 0LL;
     (**v9)(v9, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v44);
-    lpVtbl = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v44;
+    lpVtbl = (IUnknownVtbl *)v44;
   }
   else
   {
@@ -191,7 +191,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   {
     v45 = 0LL;
     (**v22)((__int64 *)v22, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v45);
-    lpVtbl = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v45;
+    lpVtbl = (IUnknownVtbl *)v45;
   }
   else
   {
@@ -223,7 +223,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   {
     v46 = 0LL;
     (**v10)(v10, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v46);
-    lpVtbl = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v46;
+    lpVtbl = (IUnknownVtbl *)v46;
   }
   else
   {
@@ -240,7 +240,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   {
     v47 = 0LL;
     (**v21)((__int64 *)v21, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v47);
-    lpVtbl = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v47;
+    lpVtbl = (IUnknownVtbl *)v47;
   }
   else
   {
@@ -256,7 +256,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   {
     v48 = 0LL;
     (**v18)((__int64 *)v18, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v48);
-    lpVtbl = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v48;
+    lpVtbl = (IUnknownVtbl *)v48;
   }
   else
   {
@@ -272,7 +272,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   {
     v49 = 0LL;
     (**v25)(v25, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, (__int64 *)&v49);
-    lpVtbl = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v49;
+    lpVtbl = (IUnknownVtbl *)v49;
   }
   else
   {
@@ -289,7 +289,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
     (__int64 **)a1,
     &v20,
     v24);
-  lpVtbl = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))a1->lpVtbl;
+  lpVtbl = a1->lpVtbl;
   winrt::Windows::Foundation::IUnknown::add_ref((winrt::impl::implements_delegate_base **)&lpVtbl);
   v12 = *lambda_2b4736168c23780831e980beacfbaf99_::operator()(v11, &v37, (__int64 **)&lpVtbl, 0x38A5u, L"allow");
   if ( v12 )
@@ -299,7 +299,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
       v12,
       &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>,
       &v50);
-    v43 = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v50;
+    v43 = (IUnknownVtbl *)v50;
   }
   else
   {
@@ -312,7 +312,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v36);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v43);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v37);
-  v43 = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))a1->lpVtbl;
+  v43 = a1->lpVtbl;
   winrt::Windows::Foundation::IUnknown::add_ref((winrt::impl::implements_delegate_base **)&v43);
   v14 = *lambda_2b4736168c23780831e980beacfbaf99_::operator()(v13, &v39, (__int64 **)&v43, 0x38A6u, L"deny");
   if ( v14 )
@@ -322,7 +322,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
       v14,
       &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>,
       &v51);
-    lpVtbl = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v51;
+    lpVtbl = (IUnknownVtbl *)v51;
   }
   else
   {
@@ -339,7 +339,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   {
     v52 = 0LL;
     (**v20)(v20, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, (__int64 *)&v52);
-    v43 = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v52;
+    v43 = (IUnknownVtbl *)v52;
   }
   else
   {
@@ -355,7 +355,7 @@ struct IUnknown *__fastcall anonymous_namespace_::CreateConsentToastXmlDocument(
   {
     v53 = 0LL;
     (**v19)((__int64 *)v19, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlNode>, &v53);
-    v43 = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v53;
+    v43 = (IUnknownVtbl *)v53;
   }
   else
   {

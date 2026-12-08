@@ -29,7 +29,7 @@ void __fastcall PopFxDispatchPluginWorkOnce(ULONG_PTR BugCheckParameter3, char a
   int v13; // [rsp+C4h] [rbp-44h]
   int v14; // [rsp+C8h] [rbp-40h]
   __int64 v15; // [rsp+D8h] [rbp-30h]
-  void (__fastcall __noreturn *v16)(); // [rsp+E0h] [rbp-28h]
+  void (__fastcall __noreturn *v16)(__int64, ULONG_PTR); // [rsp+E0h] [rbp-28h]
   ULONG_PTR *v17; // [rsp+E8h] [rbp-20h]
   __int64 v18; // [rsp+100h] [rbp-8h]
   _BYTE *v19; // [rsp+108h] [rbp+0h]

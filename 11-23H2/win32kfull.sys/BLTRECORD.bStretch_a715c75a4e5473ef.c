@@ -81,7 +81,7 @@ __int64 __fastcall BLTRECORD::bStretch(BLTRECORD *this, DC **a2, struct DCOBJ *a
   int v58; // r9d
   __int64 v59; // r11
   __int16 v60; // cx
-  __int64 v61; // r14
+  char *v61; // r14
   char *v62; // rax
   char v63; // [rsp+70h] [rbp-90h]
   unsigned int v64; // [rsp+74h] [rbp-8Ch] BYREF
@@ -385,7 +385,7 @@ LABEL_102:
   v58 = *((_DWORD *)this + 52);
   v59 = *((_QWORD *)this + 12);
   v60 = *((_WORD *)*a2 + 89);
-  v61 = (__int64)*a2 + 1192;
+  v61 = (char *)*a2 + 1192;
   v62 = (char *)v57 + 176;
   if ( v60 >= 0 )
   {
@@ -396,7 +396,7 @@ LABEL_102:
   {
     v10 = *(_QWORD *)v53 + 24LL;
   }
-  return ((__int64 (__fastcall *)(__int64, __int64, __int64, _BYTE *, __int64, char *, __int64, struct ERECTL *, char *, char *, _DWORD, __int64, int))v51)(
+  return ((__int64 (__fastcall *)(__int64, __int64, __int64, _BYTE *, __int64, char *, char *, struct ERECTL *, char *, char *, _DWORD, __int64, int))v51)(
            (*((_QWORD *)this + 8) + 24LL) & -(__int64)(*((_QWORD *)this + 8) != 0LL),
            (*((_QWORD *)this + 9) + 24LL) & -(__int64)(*((_QWORD *)this + 9) != 0LL),
            v10,

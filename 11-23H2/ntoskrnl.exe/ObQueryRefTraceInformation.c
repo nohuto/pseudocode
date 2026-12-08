@@ -115,7 +115,7 @@ __int64 __fastcall ObQueryRefTraceInformation(char *Address, SIZE_T Length, unsi
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ObpStackTraceLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ObpStackTraceLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ObpStackTraceLock);
   }
   KeAbPostRelease((ULONG_PTR)&ObpStackTraceLock);
   v16 = KeGetCurrentThread();

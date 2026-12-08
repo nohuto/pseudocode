@@ -50,6 +50,6 @@ __int64 __fastcall CEncryptionContextMenu::_OnInvokeCommand(
       CFolderContentsInfo::Release(v6);
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 12);
+  SafeRelease<IViewSettings>((IUnknown *)this + 12);
   return (unsigned int)FolderContentsInfo;
 }

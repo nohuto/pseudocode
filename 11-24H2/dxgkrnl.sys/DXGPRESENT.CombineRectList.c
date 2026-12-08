@@ -32,13 +32,13 @@ __int64 __fastcall DXGPRESENT::CombineRectList(
   LONG v16; // r8d
   LONG v17; // edx
   int bottom_low; // eax
-  unsigned int i; // edx
-  unsigned int top; // ecx
+  unsigned __int32 i; // edx
+  unsigned __int32 top; // ecx
   __int64 v21; // rax
   __int64 v22; // rax
   unsigned __int64 v23; // rdi
-  unsigned int j; // r14d
-  unsigned int v25; // ecx
+  unsigned __int32 j; // r14d
+  unsigned __int32 v25; // ecx
   LONG v26; // r10d
   LONG v27; // r9d
   LONG v28; // r11d
@@ -51,7 +51,7 @@ __int64 __fastcall DXGPRESENT::CombineRectList(
   int v35; // edi
   LONG v36; // r14d
   unsigned __int32 v37; // eax
-  const struct tagRECT *v38; // r11
+  struct tagRECT *v38; // r11
   const struct tagRECT *v39; // r12
   __int64 v40; // rcx
   LONG v41; // r8d
@@ -109,7 +109,7 @@ __int64 __fastcall DXGPRESENT::CombineRectList(
   __int64 v93; // [rsp+70h] [rbp-90h]
   __int128 v94; // [rsp+70h] [rbp-90h]
   int v95; // [rsp+80h] [rbp-80h]
-  int v96; // [rsp+84h] [rbp-7Ch]
+  LONG v96; // [rsp+84h] [rbp-7Ch]
   LONG v97; // [rsp+88h] [rbp-78h]
   LONG v98; // [rsp+8Ch] [rbp-74h]
   LONG v99; // [rsp+90h] [rbp-70h]

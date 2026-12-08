@@ -14,16 +14,16 @@
 void __fastcall Ipv6pUpdateSitePrefix(
         int a1,
         volatile signed __int64 *a2,
-        __int64 a3,
+        IN6_ADDR *a3,
         unsigned __int8 a4,
         int a5,
         int a6)
 {
   volatile signed __int64 v6; // rbx
-  char v7; // bp
+  unsigned __int8 v7; // bp
   __int64 v9; // rdx
   __int64 v10; // rax
-  char v12; // cl
+  UCHAR v12; // cl
   KSPIN_LOCK *v13; // r14
   __int64 v14; // rbx
   unsigned __int64 v15; // rsi
@@ -47,7 +47,7 @@ void __fastcall Ipv6pUpdateSitePrefix(
   {
     if ( (unsigned int)v10 < (unsigned int)v9 )
     {
-      v12 = *(_BYTE *)(a3 + v10);
+      v12 = a3->u.Byte[v10];
     }
     else
     {
@@ -59,7 +59,7 @@ void __fastcall Ipv6pUpdateSitePrefix(
   while ( (unsigned int)v10 < 0x10 );
   if ( (a4 & 7) != 0 )
   {
-    *((_BYTE *)&v25 + v9) = *(_BYTE *)(v9 + a3) & (-1 << (8 - (a4 & 7)));
+    *((_BYTE *)&v25 + v9) = a3->u.Byte[v9] & (-1 << (8 - (a4 & 7)));
   }
   v13 = (KSPIN_LOCK *)(v6 + 736);
   NewIrql = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v6 + 736));

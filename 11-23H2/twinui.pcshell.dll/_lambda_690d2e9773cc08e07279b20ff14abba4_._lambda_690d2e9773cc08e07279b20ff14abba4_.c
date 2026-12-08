@@ -14,12 +14,12 @@ __int64 __fastcall lambda_690d2e9773cc08e07279b20ff14abba4_::_lambda_690d2e9773c
 {
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)a1,
-    a2);
+    (RTL_SRWLOCK *)a2);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)(a1 + 8),
-    a3);
+    (RTL_SRWLOCK *)a3);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)(a1 + 16),
-    a4);
+    (RTL_SRWLOCK *)a4);
   return a1;
 }

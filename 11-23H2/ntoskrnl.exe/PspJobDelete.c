@@ -78,7 +78,7 @@ _QWORD *__fastcall PspJobDelete(__int64 a1)
   v3 = (__int64 *)(a1 + 1528);
   if ( *(_QWORD *)(a1 + 1224) || *v3 )
   {
-    PspLockRootJobExclusive(a1, (__int64)CurrentThread, &v21);
+    PspLockRootJobExclusive(a1, CurrentThread, &v21);
     PspLockJobConditionally(a1, &v21);
     if ( *(_QWORD *)(a1 + 1224) )
     {
@@ -94,19 +94,19 @@ _QWORD *__fastcall PspJobDelete(__int64 a1)
       PspRemoveRateControl(a1);
     }
     PspUnlockJobConditionally(a1, &v21);
-    PspUnlockJob(v21, (__int64)CurrentThread);
+    PspUnlockJob(v21, CurrentThread);
   }
   PspJobIoRateControlDisable((_EX_RUNDOWN_REF *)a1);
   if ( *(_QWORD *)(a1 + 1568) )
   {
-    PspLockRootJobExclusive(a1, (__int64)CurrentThread, &v21);
+    PspLockRootJobExclusive(a1, CurrentThread, &v21);
     PspLockJobConditionally(a1, &v21);
     if ( *(_QWORD *)(a1 + 1568) )
     {
       PspRemoveIoAttribution((PRTL_BALANCED_NODE *)a1);
     }
     PspUnlockJobConditionally(a1, &v21);
-    PspUnlockJob(v21, (__int64)CurrentThread);
+    PspUnlockJob(v21, CurrentThread);
   }
   LODWORD(v21) = *(_DWORD *)(a1 + 576);
   if ( (unsigned int)v21 <= 0xFFFFFFFD )
@@ -114,9 +114,9 @@ _QWORD *__fastcall PspJobDelete(__int64 a1)
     *(_QWORD *)&v22 = a1;
     DWORD2(v22) = 2;
     v23 = 0LL;
-    PspLockJobExclusive(a1, (__int64)CurrentThread);
+    PspLockJobExclusive(a1, CurrentThread);
     PsInvokeWin32Callout(6, (__int64)&v22, 1, (unsigned int *)&v21);
-    PspUnlockJob(a1, (__int64)CurrentThread);
+    PspUnlockJob(a1, CurrentThread);
   }
   v4 = *(void **)(a1 + 552);
   *(_DWORD *)(a1 + 256) = 0;
@@ -146,7 +146,7 @@ _QWORD *__fastcall PspJobDelete(__int64 a1)
   }
   *v7 = v6;
   *(_QWORD *)(v6 + 8) = v7;
-  PspUnlockJobListExclusive((__int64)CurrentThread);
+  PspUnlockJobListExclusive(CurrentThread);
   v8 = *(void **)(a1 + 1200);
   if ( v8 )
   {
@@ -165,7 +165,7 @@ _QWORD *__fastcall PspJobDelete(__int64 a1)
     ZwDeleteWnfStateName((PCWNF_STATE_NAME)(a1 + 1096));
   }
   PspGetJobLockHierarchyForDeletion(a1, (__int64)v26);
-  PspLockJobsAndProcessExclusive((unsigned int *)v26, 0LL, (__int64)CurrentThread, 0);
+  PspLockJobsAndProcessExclusive((unsigned int *)v26, 0LL, CurrentThread, 0);
   v10 = (_QWORD *)(a1 + 1256);
   v11 = *(_QWORD *)(a1 + 1256);
   if ( v11 != a1 + 1256 )
@@ -188,7 +188,7 @@ LABEL_40:
     __fastfail(3u);
   }
 LABEL_19:
-  PspUnlockJobsAndProcessExclusive((int *)v26, 0LL, (__int64)CurrentThread);
+  PspUnlockJobsAndProcessExclusive((int *)v26, 0LL, CurrentThread);
   ExDeleteResourceLite((PERESOURCE)(a1 + 56));
   if ( *(_QWORD *)(a1 + 1320) )
   {

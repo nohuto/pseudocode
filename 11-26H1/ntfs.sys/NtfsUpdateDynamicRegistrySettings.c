@@ -55,7 +55,7 @@ void __fastcall NtfsUpdateDynamicRegistrySettings(__int64 a1)
   unsigned int v29; // edi
   unsigned int v30; // edi
   int v31; // esi
-  int v32; // edi
+  __int64 v32; // rdi
   unsigned int v33; // ecx
   int v34; // ecx
   int v35; // ecx
@@ -1003,7 +1003,7 @@ LABEL_226:
         {
           v31 = *(_DWORD *)((char *)P + *((unsigned int *)P + 2));
         }
-        v32 = Feature_NTFS_DirectoryChangeNotifyListDirectoryAccessCheck__private_IsEnabledDeviceUsageNoInline() != 0;
+        v32 = (unsigned int)Feature_NTFS_DirectoryChangeNotifyListDirectoryAccessCheck__private_IsEnabledDeviceUsageNoInline() != 0;
         v56.Buffer = L"EnforceDirectoryChangeNotificationPermissionCheck";
         *(_DWORD *)&v56.Length = 6553698;
         v6 = NtfsQueryValueKey(&v90, &v56, &v53, &P, v52);
@@ -1011,7 +1011,7 @@ LABEL_226:
         if ( v6 >= 0
           || (v6 = NtfsQueryValueKeyWithFallBack(&DestinationString, &v71, &v56, &v53, &P, v52), v54 = v6, v6 >= 0) )
         {
-          v32 = *(_DWORD *)((char *)P + *((unsigned int *)P + 2));
+          LODWORD(v32) = *(_DWORD *)((char *)P + *((unsigned int *)P + 2));
         }
         ExAcquireResourceExclusiveLite(&Resource, 1u);
         v63 = 1;
@@ -1284,7 +1284,7 @@ LABEL_320:
         dword_140099E78 = v113;
         word_140099E7C = v87;
         byte_140099E56 = v31 != 0;
-        byte_140099E7E = v32 != 0;
+        byte_140099E7E = (_DWORD)v32 != 0;
         ExReleaseResourceLite(&Resource);
         v63 = 0;
         if ( a1 )

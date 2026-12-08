@@ -98,7 +98,7 @@ LABEL_16:
   }
   qword_140C6A3F0 -= a3;
   --qword_140C6A3F8;
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v20);
+  result = (__int64)KxReleaseQueuedSpinLock(&v20);
   OldIrql = v20.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -115,7 +115,7 @@ LABEL_16:
       SchedulerAssist[5] &= result;
       if ( v19 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

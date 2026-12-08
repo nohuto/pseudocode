@@ -6,7 +6,7 @@
  *     ViThunkFindExportAddress
  */
 
-char *__fastcall ViThunkFindAllExportAddresses(__int64 a1, __int64 a2, __int64 a3)
+char *__fastcall ViThunkFindAllExportAddresses(__int64 a1, __int64 a2, RTL_BITMAP *a3)
 {
   char *result; // rax
   unsigned int v4; // edi
@@ -42,7 +42,7 @@ char *__fastcall ViThunkFindAllExportAddresses(__int64 a1, __int64 a2, __int64 a
     *(_QWORD *)(i + 24) = result;
     if ( !v9 )
     {
-      *(_BYTE *)(((unsigned __int64)v4 >> 3) + *(_QWORD *)(a3 + 8)) &= ~(1 << (v4 & 7));
+      *((_BYTE *)a3->Buffer + ((unsigned __int64)v4 >> 3)) &= ~(1 << (v4 & 7));
       *(_DWORD *)(i + 32) |= 2u;
       result = 0LL;
     }

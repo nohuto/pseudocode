@@ -159,7 +159,7 @@ LABEL_34:
 LABEL_11:
       AlpcpUnlockMessage(v16);
       *(_QWORD *)&v30 = 0LL;
-      v11 = PsOpenProcess(&v28, DesiredAccess, (__int64)Destination, (__int128 *)((char *)&v29 + 8), 0, PreviousMode);
+      v11 = PsOpenProcess(&v28, DesiredAccess, Destination, (__int128 *)((char *)&v29 + 8), 0, PreviousMode);
       ObfDereferenceObjectWithTag(v19, 'cplA');
       ObfDereferenceObject(v13);
       if ( v11 >= 0 )

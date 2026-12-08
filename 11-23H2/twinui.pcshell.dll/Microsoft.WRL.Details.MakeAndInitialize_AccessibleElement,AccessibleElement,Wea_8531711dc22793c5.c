@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<AccessibleElement,
   AccessibleElement *v10; // rax
   int v11; // edi
   AccessibleElement *v12; // rsi
-  __int64 v13; // rdx
+  struct IWeakReference *v13; // rdx
   int v14; // ebx
   volatile int *v15; // rdx
   AccessibleElement *v17; // [rsp+50h] [rbp+8h] BYREF
@@ -34,7 +34,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<AccessibleElement,
     v10 = AccessibleElement::AccessibleElement(v9);
     v11 = *a4;
     v12 = v10;
-    v13 = *a2;
+    v13 = (struct IWeakReference *)*a2;
     v14 = *a3;
     v17 = v10;
     Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)v10 + 14, v13);

@@ -16,7 +16,7 @@ __int64 __fastcall PspCheckCpuPartitionCreateAccess(char a1)
   unsigned int v3; // [rsp+60h] [rbp-A0h] BYREF
   unsigned int v4[3]; // [rsp+64h] [rbp-9Ch] BYREF
   _QWORD v5[4]; // [rsp+70h] [rbp-90h] BYREF
-  _BYTE v6[128]; // [rsp+90h] [rbp-70h] BYREF
+  struct _SECURITY_SUBJECT_CONTEXT v6[4]; // [rsp+90h] [rbp-70h] BYREF
   _QWORD v7[28]; // [rsp+110h] [rbp+10h] BYREF
 
   memset_0(v5, 0, 0xA0uLL);
@@ -34,12 +34,12 @@ __int64 __fastcall PspCheckCpuPartitionCreateAccess(char a1)
     SeAccessCheckWithHint(
       PsCpuPartitionDefaultSd,
       7,
-      (__int64)v6,
+      v6,
       0,
       0x2000000,
       0,
       0LL,
-      &PsCpuPartitionType->TypeInfo.GenericMapping.GenericRead,
+      &PsCpuPartitionType->TypeInfo.GenericMapping,
       a1,
       v4,
       (int *)&v3);

@@ -26,12 +26,12 @@ __int64 __fastcall CompareIDsImpl(
         ITEMIDLIST *a3,
         const struct _ITEMIDLIST_RELATIVE *a4)
 {
-  unsigned int v7; // ebx
+  __int64 v7; // rbx
   const struct _ITEMIDLIST_RELATIVE *v8; // r9
   __int64 v9; // r8
   __int64 v10; // r9
   struct _ITEMID_CHILD *v11; // r14
-  struct _ITEMID_CHILD *v12; // r13
+  void *v12; // r13
   int v13; // eax
   struct _ITEMID_CHILD *v14; // r15
   int v15; // eax
@@ -44,28 +44,29 @@ __int64 __fastcall CompareIDsImpl(
   _BYTE v23[24]; // [rsp+70h] [rbp-9h] BYREF
 
   v20 = a2;
-  v7 = -2147024809;
+  LODWORD(v7) = -2147024809;
   if ( a3 && a4 && !(unsigned int)ILIsEmpty((const struct _ITEMIDLIST_RELATIVE *)a3) && !(unsigned int)ILIsEmpty(v8) )
   {
     if ( v9 == v10 )
     {
-      return 0;
+      LODWORD(v7) = 0;
+      return (unsigned int)v7;
     }
     v11 = 0LL;
     v19 = 0LL;
     if ( (unsigned int)ILIsChild((const struct _ITEMIDLIST_RELATIVE *)a3) )
     {
-      v12 = (struct _ITEMID_CHILD *)a3;
+      v12 = a3;
     }
     else
     {
       v13 = SHILCloneFirst(a3, &v19);
       v11 = v19;
-      v7 = v13;
+      LODWORD(v7) = v13;
       v12 = v19;
       if ( v13 < 0 )
       {
-        return v7;
+        return (unsigned int)v7;
       }
     }
     v14 = 0LL;
@@ -78,26 +79,26 @@ __int64 __fastcall CompareIDsImpl(
     {
       v15 = SHILCloneFirst((const ITEMIDLIST *)a4, &v19);
       v14 = v19;
-      v7 = v15;
+      LODWORD(v7) = v15;
       if ( v15 < 0 )
       {
 LABEL_30:
         CoTaskMemFree(v11);
-        return v7;
+        return (unsigned int)v7;
       }
     }
-    v7 = ((__int64 (__fastcall *)(struct IShellFolder2 *, _QWORD, _BYTE *))a1->lpVtbl->MapColumnToSCID)(
-           a1,
-           (unsigned __int16)v20,
-           v23);
-    if ( (v7 & 0x80000000) == 0 )
+    LODWORD(v7) = ((__int64 (__fastcall *)(struct IShellFolder2 *, _QWORD, _BYTE *))a1->lpVtbl->MapColumnToSCID)(
+                    a1,
+                    (unsigned __int16)v20,
+                    v23);
+    if ( (int)v7 >= 0 )
     {
       v16 = 0;
       if ( (unsigned int)IsAppCompatModeEnabled(25LL) )
       {
         v16 = SHCoInitialize();
       }
-      if ( ((int (__fastcall *)(struct IShellFolder2 *, struct _ITEMID_CHILD *, _BYTE *, VARIANT *))a1->lpVtbl->GetDetailsEx)(
+      if ( ((int (__fastcall *)(struct IShellFolder2 *, void *, _BYTE *, VARIANT *))a1->lpVtbl->GetDetailsEx)(
              a1,
              v12,
              v23,
@@ -126,12 +127,12 @@ LABEL_30:
         }
         else
         {
-          v7 = 0xFFFF;
+          LODWORD(v7) = 0xFFFF;
         }
       }
       else
       {
-        v7 = ILCompareRelIDs((__int64)a1, &a3->mkid.cb, (unsigned __int16 *)a4, v20);
+        LODWORD(v7) = ILCompareRelIDs(a1, &a3->mkid.cb, (unsigned __int16 *)a4, v20);
       }
       VariantClear(&var2);
       VariantClear(&var1);
@@ -139,5 +140,5 @@ LABEL_30:
     CoTaskMemFree(v14);
     goto LABEL_30;
   }
-  return v7;
+  return (unsigned int)v7;
 }

@@ -68,19 +68,11 @@ struct _LIST_ENTRY *__fastcall MiObtainReferencedVadEx(unsigned __int64 a1, char
   struct _LIST_ENTRY *Address; // rbx
   unsigned __int64 v10; // rsi
   int v11; // ebp
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  bool v16; // zf
-  __int64 *v18; // rax
-  __int64 *v19; // r15
-  int v20; // eax
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  int v25; // eax
+  bool v12; // zf
+  __int64 *v14; // rax
+  __int64 *v15; // r15
+  int v16; // eax
+  int v17; // eax
 
   *a3 = 0;
   CurrentThread = KeGetCurrentThread();
@@ -90,23 +82,23 @@ struct _LIST_ENTRY *__fastcall MiObtainReferencedVadEx(unsigned __int64 a1, char
   Address = MiLocateAddress(a1);
   if ( !Address )
   {
-    v20 = -1073741558;
+    v16 = -1073741558;
     if ( (Process[1].DirectoryTableBase & 0x2000000000LL) == 0 )
     {
-      v20 = -1073741664;
+      v16 = -1073741664;
     }
     goto LABEL_25;
   }
   if ( (a2 & 1) == 0 && (Process[1].DirectoryTableBase & 0x2000000000LL) != 0 )
   {
-    v20 = -1073741558;
+    v16 = -1073741558;
 LABEL_25:
-    *a3 = v20;
+    *a3 = v16;
     MiUnlockVadTree(0, v8);
-    v16 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v16 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v12 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v12 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v22, v21, v23, v24);
+      KiCheckForKernelApcDelivery();
     }
     return 0LL;
   }
@@ -119,7 +111,7 @@ LABEL_25:
   {
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v8);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
     }
     __writecr8(v8);
   }
@@ -132,22 +124,22 @@ LABEL_25:
   else
   {
     --CurrentThread->SpecialApcDisable;
-    v18 = KeAbPreAcquire((__int64)&Address[2].Blink, 0LL);
-    v19 = v18;
+    v14 = KeAbPreAcquire((__int64)&Address[2].Blink, 0LL);
+    v15 = v14;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&Address[2].Blink, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)&Address[2].Blink, (char *)v18, (__int64)&Address[2].Blink);
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)&Address[2].Blink, (char *)v14, (__int64)&Address[2].Blink);
     }
-    if ( v19 )
+    if ( v15 )
     {
-      *((_BYTE *)v19 + 10) = 1;
+      *((_BYTE *)v15 + 10) = 1;
     }
     LODWORD(CurrentThread[1].Queue) |= 0x80u;
   }
-  v16 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v16 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v12 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v12 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
-    KiCheckForKernelApcDelivery(v13, v12, v14, v15);
+    KiCheckForKernelApcDelivery();
   }
   if ( ((__int64)Address[3].Flink & 4) != 0 )
   {
@@ -158,12 +150,12 @@ LABEL_25:
     }
     MiWaitForVadDeletion((__int64)Address);
     MiUnlockAndDereferenceVad((ULONG_PTR)Address);
-    v25 = -1073741558;
+    v17 = -1073741558;
     if ( (Process[1].DirectoryTableBase & 0x2000000000LL) == 0 )
     {
-      v25 = -1073741664;
+      v17 = -1073741664;
     }
-    *a3 = v25;
+    *a3 = v17;
   }
   else
   {

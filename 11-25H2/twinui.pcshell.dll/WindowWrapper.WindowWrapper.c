@@ -38,9 +38,9 @@ __int64 __fastcall WindowWrapper::WindowWrapper(
   int v23; // [rsp+20h] [rbp-58h]
   const WCHAR *v24[2]; // [rsp+50h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
-  PCWSTR StringRawBuffer; // [rsp+80h] [rbp+8h] BYREF
+  const WCHAR *StringRawBuffer; // [rsp+80h] [rbp+8h] BYREF
 
-  StringRawBuffer = (PCWSTR)a1;
+  StringRawBuffer = (const WCHAR *)a1;
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,WindowWrapperBase,IUAPViewWrapper,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,WindowWrapperBase,IUAPViewWrapper,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>((_QWORD *)a1);
   *(_QWORD *)a1 = &WindowWrapper::`vftable';
   *(_QWORD *)(a1 + 8) = &WindowWrapper::`vftable'{for `Microsoft::WRL::Details::Selector<WindowWrapperBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<WindowWrapperBase>,IWeakReferenceSource,IUAPViewWrapper,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>>'};
@@ -71,7 +71,7 @@ __int64 __fastcall WindowWrapper::WindowWrapper(
   v15 = wil::com_ptr_t<Windows::Internal::ApplicationModel::WindowManagement::IAppModel,wil::err_exception_policy>::query<Windows::Internal::ApplicationModel::WindowManagement::IUniversalAppModel>(
           (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))(a1 + 328),
           v24);
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)(a1 + 600), v15);
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)(a1 + 600), v15);
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v24);
   v16 = *(_QWORD *)(a1 + 600);
   v17 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v16 + 528LL);

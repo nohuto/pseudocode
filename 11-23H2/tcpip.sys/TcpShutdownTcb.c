@@ -70,7 +70,7 @@ __int64 __fastcall TcpShutdownTcb(PKSPIN_LOCK SpinLock, unsigned int a2, int a3,
   __int64 v13; // rdx
   unsigned __int8 v14; // r15
   char *v15; // r12
-  int v16; // esi
+  signed int v16; // esi
   PKSPIN_LOCK v17; // r15
   char v18; // r8
   char v19; // r12
@@ -139,7 +139,7 @@ __int64 __fastcall TcpShutdownTcb(PKSPIN_LOCK SpinLock, unsigned int a2, int a3,
   __int64 v82; // rax
   __int64 v83; // rdx
   KSPIN_LOCK v84; // rax
-  int v85; // ebx
+  unsigned int v85; // ebx
   __int64 v86; // rdx
   KSPIN_LOCK v87; // rax
   KSPIN_LOCK v88; // rax
@@ -151,7 +151,7 @@ __int64 __fastcall TcpShutdownTcb(PKSPIN_LOCK SpinLock, unsigned int a2, int a3,
   KSPIN_LOCK v94; // rcx
   __int64 v95; // rcx
   KSPIN_LOCK v96; // rax
-  int v97; // r12d
+  unsigned int v97; // r12d
   KSPIN_LOCK v98; // rax
   unsigned __int64 i; // rbx
   _RTL_BALANCED_NODE *v100; // rdx

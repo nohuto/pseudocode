@@ -21,7 +21,7 @@ __int64 __fastcall AtmosCheck::OnDeviceStateChanged(AtmosCheck *this, char *a2, 
   __int64 *v6; // rax
   __int64 v7; // rdx
   __int64 v8; // rcx
-  _QWORD v10[2]; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v10[2]; // [rsp+20h] [rbp-38h] BYREF
   __int64 v11[5]; // [rsp+30h] [rbp-28h] BYREF
   void *v12; // [rsp+78h] [rbp+20h] BYREF
 
@@ -39,7 +39,7 @@ __int64 __fastcall AtmosCheck::OnDeviceStateChanged(AtmosCheck *this, char *a2, 
       (__int64 *)&v12);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&v12);
     wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-      &v12,
+      (struct _GUID *)&v12,
       (__int64)this - 8);
     v6 = lambda_cf36cba31473282de82baf7d5186d2af_::_lambda_cf36cba31473282de82baf7d5186d2af_(v11, (__int64 *)&v12, v10);
     Windows::Internal::ComTaskPool::QueueTask__lambda_cf36cba31473282de82baf7d5186d2af___(

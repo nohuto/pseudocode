@@ -60,7 +60,7 @@ LABEL_11:
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&pszPath);
     return (unsigned int)AllowedOverrideFolderParsingName;
   }
-  v5 = BindCtx_AddObjectParam_3((__int64)pbc, (__int64)L"BindApplicationAsFolder", v6);
+  v5 = BindCtx_AddObjectParam_3(pbc, (__int64)L"BindApplicationAsFolder", v6);
   AllowedOverrideFolderParsingName = v5;
   if ( v5 < 0 )
   {

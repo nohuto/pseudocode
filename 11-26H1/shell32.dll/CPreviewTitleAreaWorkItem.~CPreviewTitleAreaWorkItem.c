@@ -13,9 +13,9 @@ void __fastcall CPreviewTitleAreaWorkItem::~CPreviewTitleAreaWorkItem(CPreviewTi
   __int64 v2; // rcx
 
   *(_QWORD *)this = &CPreviewTitleAreaWorkItem::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 20);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 20);
   CoTaskMemFree(*((LPVOID *)this + 15));
   CoTaskMemFree(*((LPVOID *)this + 16));
   ILFree(*((LPITEMIDLIST *)this + 18));
@@ -31,7 +31,7 @@ void __fastcall CPreviewTitleAreaWorkItem::~CPreviewTitleAreaWorkItem(CPreviewTi
         1LL);
     }
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 9);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 8);
   *(_QWORD *)this = &CFrameWorkItem::`vftable';

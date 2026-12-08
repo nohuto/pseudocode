@@ -21,7 +21,7 @@ __int64 __fastcall CmGetDeviceMappedPropertyKeys(
   unsigned int *v7; // rbx
   _QWORD *v11; // r11
   unsigned int i; // edi
-  __int64 v13; // rsi
+  const DEVPROPKEY *v13; // rsi
   unsigned int DeviceMappedPropertyFromRegProp; // eax
   unsigned int v15; // r10d
   __int64 v16; // rax
@@ -49,7 +49,7 @@ __int64 __fastcall CmGetDeviceMappedPropertyKeys(
   LODWORD(a7) = 0;
   for ( i = 0; i < 0x21; ++i )
   {
-    v13 = (__int64)*(&CmDeviceRegPropMap + 3 * i);
+    v13 = *(&CmDeviceRegPropMap + 3 * i);
     if ( v13 )
     {
       if ( a4
@@ -73,8 +73,8 @@ __int64 __fastcall CmGetDeviceMappedPropertyKeys(
           if ( (unsigned int)v16 < a6 )
           {
             v17 = 5 * v16;
-            *(_OWORD *)(a5 + 4 * v17) = *(_OWORD *)v13;
-            *(_DWORD *)(a5 + 4 * v17 + 16) = *(_DWORD *)(v13 + 16);
+            *(_GUID *)(a5 + 4 * v17) = v13->fmtid;
+            *(_DWORD *)(a5 + 4 * v17 + 16) = v13->pid;
           }
         }
         v18 = *v7 + 1;

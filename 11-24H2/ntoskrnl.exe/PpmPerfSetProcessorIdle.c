@@ -59,7 +59,7 @@ char __fastcall PpmPerfSetProcessorIdle(__int64 a1, char *a2)
           v13 = v12 | 0x100;
 LABEL_16:
           *(_DWORD *)(a1 + 236) = v13;
-          KeUpdatePendingQosRequest(a1);
+          KeUpdatePendingQosRequest((struct _KPRCB *)a1);
           goto LABEL_17;
         }
         goto LABEL_17;
@@ -68,7 +68,7 @@ LABEL_16:
       *(_BYTE *)(a1 + 35342) = v10 >= 2 * v11;
     }
     *(_DWORD *)(a1 + 35392) = 5;
-    PpmPerfArbitratorApplyProcessorState(a1, 1u, 0);
+    PpmPerfArbitratorApplyProcessorState((struct _KPRCB *)a1, 1u, 0);
     *(_BYTE *)(a1 + 236) = 5;
   }
   v14 = *(_DWORD *)(a1 + 236);

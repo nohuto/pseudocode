@@ -15,7 +15,7 @@
  */
 
 BOOLEAN __fastcall IopCreateSecurityCheck(
-        __int64 a1,
+        struct _DEVICE_OBJECT *a1,
         void *a2,
         struct _ACCESS_STATE *a3,
         int a4,
@@ -24,33 +24,33 @@ BOOLEAN __fastcall IopCreateSecurityCheck(
         PACCESS_MASK GrantedAccess,
         PUNICODE_STRING AbsoluteObjectName,
         PUNICODE_STRING ObjectTypeName,
-        __int64 a10,
+        struct _KTHREAD *a10,
         char a11)
 {
   int v11; // ebx
-  __int64 v16; // r13
+  struct _KTHREAD *v16; // r13
   PACCESS_MASK v17; // rsi
   BOOLEAN v18; // bp
-  int v20; // eax
+  ULONG Characteristics; // eax
   NTSTATUS AccessStatus; // [rsp+98h] [rbp+20h] BYREF
 
   AccessStatus = 0;
   v11 = 0;
   if ( a5 != 1 )
   {
-    v20 = *(_DWORD *)(a1 + 52);
-    if ( (v20 & 0x40001) != 0 || IopRequireDeviceAccessCheck && (v20 & 0x100000) != 0 )
+    Characteristics = a1->Characteristics;
+    if ( (Characteristics & 0x40001) != 0 || IopRequireDeviceAccessCheck && (Characteristics & 0x100000) != 0 )
     {
       v11 = 2;
     }
   }
   v16 = a10;
-  --*(_WORD *)(a10 + 484);
+  --a10->KernelApcDisable;
   ExAcquireResourceSharedLite(&IopSecurityResource, 1u);
   SeLockSubjectContext(&a3->SubjectSecurityContext);
   v17 = GrantedAccess;
   v18 = SeAccessCheck(
-          *(PSECURITY_DESCRIPTOR *)(a1 + 272),
+          a1->SecurityDescriptor,
           &a3->SubjectSecurityContext,
           1u,
           a4 | v11,
@@ -80,7 +80,7 @@ BOOLEAN __fastcall IopCreateSecurityCheck(
       ObjectTypeName,
       a2,
       AbsoluteObjectName,
-      *(PSECURITY_DESCRIPTOR *)(a1 + 272),
+      a1->SecurityDescriptor,
       a3,
       0,
       v18,
@@ -89,6 +89,6 @@ BOOLEAN __fastcall IopCreateSecurityCheck(
   }
   SeUnlockSubjectContext(&a3->SubjectSecurityContext);
   ExReleaseResourceLite(&IopSecurityResource);
-  KeLeaveCriticalRegionThread(v16);
+  KeLeaveCriticalRegionThread((__int64)v16);
   return v18;
 }

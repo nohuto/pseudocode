@@ -17,7 +17,7 @@ Concurrency::details::_RefCounter **__fastcall SystemSettings::DataModel::CResto
         Concurrency::details::_RefCounter **this)
 {
   Concurrency::details::_RefCounter **v2; // rdx
-  __int64 v4; // [rsp+20h] [rbp-49h] BYREF
+  RTL_SRWLOCK *v4; // [rsp+20h] [rbp-49h] BYREF
   __int64 v5[2]; // [rsp+28h] [rbp-41h] BYREF
   Concurrency::details::_RefCounter *v6; // [rsp+38h] [rbp-31h] BYREF
   _BYTE v7[8]; // [rsp+40h] [rbp-29h] BYREF
@@ -41,7 +41,7 @@ Concurrency::details::_RefCounter **__fastcall SystemSettings::DataModel::CResto
   _Mtx_init_in_situ((_Mtx_t)(this + 33), 2);
   wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
     &v4,
-    (__int64)this);
+    (RTL_SRWLOCK *)this);
   wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
     v5,
     v4);
@@ -71,6 +71,6 @@ Concurrency::details::_RefCounter **__fastcall SystemSettings::DataModel::CResto
   }
   wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>(&v6);
   wistd::function<bool (unsigned short const *)>::~function<bool (unsigned short const *)>((__int64)v7);
-  wil::com_ptr_t<IEnumSpObjectTokens,wil::err_exception_policy>::~com_ptr_t<IEnumSpObjectTokens,wil::err_exception_policy>(&v4);
+  wil::com_ptr_t<IEnumSpObjectTokens,wil::err_exception_policy>::~com_ptr_t<IEnumSpObjectTokens,wil::err_exception_policy>((__int64 *)&v4);
   return this;
 }

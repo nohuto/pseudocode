@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CCachedFileUpdater
   int CanCastTo; // ebx
   CCachedFileUpdaterActivatedEventArgs *v8; // rdi
   int v9; // ebx
-  _DWORD *v10; // rcx
+  GUID *v10; // rcx
   _DWORD *v11; // rdx
   CCachedFileUpdaterActivatedEventArgs *v13; // [rsp+20h] [rbp-28h] BYREF
   __int64 v14; // [rsp+50h] [rbp+8h] BYREF

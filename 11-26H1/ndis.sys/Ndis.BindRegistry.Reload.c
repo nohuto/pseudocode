@@ -38,8 +38,8 @@ __int64 __fastcall Ndis::BindRegistry::Reload(
   {
     KeEnterCriticalRegion();
     ExAcquirePushLockExclusiveEx((PULONG_PTR)&this->BindEngine.m_lock, 0);
-    Ndis::BindRegistry::UpdateProtocols(this, (__int64)&this->Bindings, (__int64)&v9, v4);
-    Ndis::BindRegistry::UpdateFilters(this, &this->Bindings.Filters.m_bufferSize, (__int64)&v9.Filters, v4);
+    Ndis::BindRegistry::UpdateProtocols(this, &this->Bindings, &v9, v4);
+    Ndis::BindRegistry::UpdateFilters(this, &this->Bindings.Filters.m_bufferSize, &v9.Filters, v4);
     ++this->Bindings.ChangeEpoch;
     Ndis::BindEngine::EndPolicyUpdates(&this->BindEngine, v7);
     Ndis::BindEngine::ApplyBindChanges(&this->BindEngine, RunSynchronous, 0);

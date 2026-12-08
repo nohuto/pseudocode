@@ -25,7 +25,7 @@ void LdrpDetectDetour()
     v0 = &LdrpThunkSignature;
     for ( i = 0; i < 5; ++i )
     {
-      v2 = *(&LdrpCriticalLoaderFunctions + i);
+      v2 = (_QWORD *)LdrpCriticalLoaderFunctions[i];
       v3 = *v0 - *v2;
       if ( *v0 == *v2 )
       {

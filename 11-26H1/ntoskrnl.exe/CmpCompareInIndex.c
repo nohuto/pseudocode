@@ -68,7 +68,7 @@ __int64 __fastcall CmpCompareInIndex(
   int v50; // eax
   unsigned __int8 *v51; // [rsp+30h] [rbp-20h]
   __int64 v52; // [rsp+38h] [rbp-18h]
-  __int128 v53; // [rsp+40h] [rbp-10h] BYREF
+  UNICODE_STRING v53; // [rsp+40h] [rbp-10h] BYREF
   WCHAR *v55; // [rsp+A0h] [rbp+50h]
   WCHAR *v56; // [rsp+A0h] [rbp+50h]
 
@@ -186,12 +186,12 @@ LABEL_68:
     else
     {
       v49 = *(unsigned __int16 *)(CellPaged + 72);
-      LOWORD(v53) = v49;
-      WORD1(v53) = v49;
-      *((_QWORD *)&v53 + 1) = CellPaged + 76;
+      v53.Length = v49;
+      v53.MaximumLength = v49;
+      v53.Buffer = (wchar_t *)(CellPaged + 76);
       if ( a3 )
       {
-        v44 = -(int)CmpCompareCompressedName((__int64)&v53, a3[1], *(_WORD *)a3, 0);
+        v44 = -(int)CmpCompareCompressedName(&v53, a3[1], *(_WORD *)a3, 0);
         goto LABEL_68;
       }
       v50 = RtlCompareUnicodeStrings(
@@ -305,12 +305,12 @@ LABEL_43:
       else
       {
         v47 = *(unsigned __int16 *)(CellFlat + 72);
-        LOWORD(v53) = v47;
-        WORD1(v53) = v47;
-        *((_QWORD *)&v53 + 1) = CellFlat + 76;
+        v53.Length = v47;
+        v53.MaximumLength = v47;
+        v53.Buffer = (wchar_t *)(CellFlat + 76);
         if ( a3 )
         {
-          v34 = -(int)CmpCompareCompressedName((__int64)&v53, a3[1], *(_WORD *)a3, 0);
+          v34 = -(int)CmpCompareCompressedName(&v53, a3[1], *(_WORD *)a3, 0);
           goto LABEL_43;
         }
         v48 = RtlCompareUnicodeStrings(

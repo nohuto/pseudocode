@@ -7,14 +7,14 @@
  *     <none>
  */
 
-void __fastcall RtlpApplyAclToObject(__int64 a1, _DWORD *a2)
+void __fastcall RtlpApplyAclToObject(__int64 a1, const GENERIC_MAPPING *a2)
 {
   unsigned int v4; // r9d
   unsigned __int8 *v5; // rax
   int v6; // ebx
   unsigned int v7; // r8d
   int v8; // edx
-  int v9; // ecx
+  ACCESS_MASK v9; // ecx
 
   if ( a1 )
   {
@@ -31,28 +31,28 @@ void __fastcall RtlpApplyAclToObject(__int64 a1, _DWORD *a2)
           v8 = *((_DWORD *)v5 + 1);
           if ( v8 < 0 )
           {
-            v8 |= *a2;
+            v8 |= a2->GenericRead;
           }
           if ( (v8 & 0x40000000) != 0 )
           {
-            v8 |= a2[1];
+            v8 |= a2->GenericWrite;
           }
           if ( (v8 & 0x20000000) != 0 )
           {
-            v8 |= a2[2];
+            v8 |= a2->GenericExecute;
           }
           if ( (v8 & 0x10000000) != 0 )
           {
-            v8 |= a2[3];
+            v8 |= a2->GenericAll;
           }
           *((_DWORD *)v5 + 1) = v8 & 0xFFFFFFF;
           if ( (unsigned __int8)v7 <= 0xAu && _bittest(&v6, v7) )
           {
-            v9 = v8 & a2[3] & 0xFFFFFFF;
+            v9 = v8 & a2->GenericAll & 0xFFFFFFF;
           }
           else
           {
-            v9 = v8 & (a2[3] & 0xEFFFFFF | 0x1000000);
+            v9 = v8 & (a2->GenericAll & 0xEFFFFFF | 0x1000000);
           }
           *((_DWORD *)v5 + 1) = v9;
         }

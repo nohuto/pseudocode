@@ -42,6 +42,6 @@ NTSTATUS PoSetThermalPassiveCooling(PVOID ThermalRequest, UCHAR Throttle)
   {
     v3 = STATUS_TOO_LATE;
   }
-  PopReleaseRwLock((signed __int64 *)(v2 + 32));
+  PopReleaseRwLock((UNICODE_STRING *)(v2 + 32));
   return v3;
 }

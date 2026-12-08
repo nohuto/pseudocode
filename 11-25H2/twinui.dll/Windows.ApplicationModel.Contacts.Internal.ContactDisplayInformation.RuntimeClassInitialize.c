@@ -22,7 +22,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactDisplay
   struct IContactVtbl *lpVtbl; // rax
   HRESULT (__stdcall *QueryInterface)(IContact *, const IID *const, void **); // rbx
   __int64 v11; // [rsp+20h] [rbp-28h] BYREF
-  const unsigned __int16 *v12[4]; // [rsp+28h] [rbp-20h] BYREF
+  HSTRING_HEADER v12; // [rsp+28h] [rbp-20h] BYREF
 
   v7 = Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation::_InitializeContactInfo(
          (Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation *)a1,
@@ -48,18 +48,18 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactDisplay
       {
         if ( WindowsIsStringEmpty(a1[6]) )
         {
-          memset(v12, 0, 24);
+          memset(&v12, 0, sizeof(v12));
           v7 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::InitializeResMessage(
-                 (__int64)v12,
-                 &_ImageBase,
+                 (__int64)&v12,
+                 (HINSTANCE)&_ImageBase,
                  11313LL);
           if ( v7 >= 0 )
           {
             v7 = Microsoft::WRL::Wrappers::HString::Set<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>(
                    a1 + 6,
-                   v12);
+                   (const unsigned __int16 **)&v12);
           }
-          Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v12);
+          Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v12);
         }
       }
     }

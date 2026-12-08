@@ -88,7 +88,7 @@ __int64 __fastcall MmCommitSessionMappedView(unsigned __int64 a1, __int64 a2)
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C68600, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C68600);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C68600);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C68600);
     v23 = CurrentThread->SpecialApcDisable++ == -1;
@@ -107,7 +107,7 @@ __int64 __fastcall MmCommitSessionMappedView(unsigned __int64 a1, __int64 a2)
 LABEL_24:
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C68600, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C68600);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C68600);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C68600);
     v23 = CurrentThread->SpecialApcDisable++ == -1;
@@ -135,7 +135,7 @@ LABEL_24:
   v22 = MiChargeSegmentCommit(v17, v19, v8);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C68600, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C68600);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C68600);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C68600);
   v23 = CurrentThread->SpecialApcDisable++ == -1;

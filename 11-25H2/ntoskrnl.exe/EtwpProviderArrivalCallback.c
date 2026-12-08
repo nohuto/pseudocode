@@ -47,7 +47,7 @@ __int64 __fastcall EtwpProviderArrivalCallback(__int64 a1, char a2, __int64 a3)
     v17.Buffer = (wchar_t *)v18;
     if ( a2 )
     {
-      FileNameForAddress = MmGetFileNameForAddress(v4, (__int64)&v17);
+      FileNameForAddress = MmGetFileNameForAddress(v4, &v17);
     }
     else
     {

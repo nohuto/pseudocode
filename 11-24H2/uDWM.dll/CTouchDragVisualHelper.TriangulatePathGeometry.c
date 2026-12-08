@@ -105,7 +105,7 @@ __int64 __fastcall CTouchDragVisualHelper::TriangulatePathGeometry(
   __int128 v84; // [rsp+78h] [rbp-90h] BYREF
   struct D2D_VECTOR_3F v85; // [rsp+88h] [rbp-80h] BYREF
   struct D2D_VECTOR_3F v86; // [rsp+98h] [rbp-70h] BYREF
-  _QWORD *v87; // [rsp+A8h] [rbp-60h]
+  __int64 v87; // [rsp+A8h] [rbp-60h]
   struct D2D_VECTOR_3F v88; // [rsp+B0h] [rbp-58h] BYREF
   __int64 v89; // [rsp+C0h] [rbp-48h] BYREF
   int v90; // [rsp+C8h] [rbp-40h]
@@ -158,7 +158,7 @@ __int64 __fastcall CTouchDragVisualHelper::TriangulatePathGeometry(
   v6 = a4;
   v83 = a3;
   v7 = (_QWORD *)a2;
-  v87 = (_QWORD *)a2;
+  v87 = a2;
   v9 = 0;
   v79 = *(_DWORD *)(a2 + 24);
   v10 = (float)(a3[3] - a3[1]) / (float)(int)(v79 - 1);
@@ -503,7 +503,7 @@ LABEL_29:
     ++v13;
     v6 = a4;
     v12 = v79;
-    v7 = v87;
+    v7 = (_QWORD *)v87;
   }
   v26 = DynArrayImpl<0>::AddMultipleAndSet(v19, 8u, 2, &v84);
   v9 = v26;

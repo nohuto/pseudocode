@@ -14,7 +14,7 @@ __int64 __fastcall MiMirrorVerify(__int64 a1)
   {
     return 0LL;
   }
-  result = MiWalkAllBitmapRanges(&qword_140E2F0B8, (__int64)MiVerifyMirrorPacketPages, a1);
+  result = MiWalkAllBitmapRanges(qword_140E2F0B8, (__int64)MiVerifyMirrorPacketPages, a1);
   if ( (int)result >= 0 )
   {
     return MiWalkAllBitmapRanges((unsigned __int64 *)&unk_140E2F0D8, (__int64)MiVerifyMirrorPacketPages, a1);

@@ -34,7 +34,7 @@ __int64 __fastcall CreateObjectTaskServer::CreateInstance(
     CoCreateInstanceAsSystemTelemetry::WatchCurrentThread((wil::ActivityThreadWatcher *)v12, "CreateObjectHandler");
     if ( !*((_QWORD *)this + 3) )
     {
-      wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this + 3);
+      wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this + 3);
       Object = Microsoft::WRL::Details::MakeAndInitialize<CreateObjectHandler,ICreateObject,>((CreateObjectHandler **)this + 3);
       v7 = Object;
       if ( Object < 0 )

@@ -28,7 +28,7 @@ __int64 __fastcall DpiFdoHandleQueryDeviceRelations(__int64 a1, _IRP *a2)
   SIZE_T v15; // r15
   _DWORD *Pool2; // rax
   _DWORD *v17; // rbp
-  int PowerRelations; // edi
+  NTSTATUS PowerRelations; // edi
   __int64 *v20; // r15
   _QWORD *v21; // rcx
   _QWORD *v22; // rax
@@ -46,7 +46,7 @@ __int64 __fastcall DpiFdoHandleQueryDeviceRelations(__int64 a1, _IRP *a2)
   Length = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length;
   if ( Length == 2 )
   {
-    PowerRelations = DpiFdoHandleQueryPowerRelations(*(_QWORD *)(a1 + 64), (__int64)a2);
+    PowerRelations = DpiFdoHandleQueryPowerRelations(*(_QWORD *)(a1 + 64), a2);
   }
   else
   {
@@ -80,7 +80,7 @@ LABEL_20:
       ExAcquireResourceSharedLite(*(PERESOURCE *)(v5 + 168), 1u);
       if ( (v10 & 1) == 0 && *(_DWORD *)(v5 + 236) == 2 && *(_DWORD *)(v5 + 4120) != 1 && *(_DWORD *)(v5 + 284) == 1 )
       {
-        DpiFdoInvalidateChildRelations(a1, 6u, v7);
+        DpiFdoInvalidateChildRelations((PDEVICE_OBJECT)a1, 6u, v7);
       }
       if ( *(_BYTE *)(v5 + 484) )
       {
@@ -155,7 +155,7 @@ LABEL_20:
     }
     else
     {
-      PowerRelations = -1073741801;
+      PowerRelations = STATUS_NO_MEMORY;
       WdLogSingleEntry1(6LL, -1073741801LL);
       WdLogGlobalForLineNumber = 8872;
     }
@@ -168,7 +168,7 @@ LABEL_20:
     a2->IoStatus.Status = PowerRelations;
     goto LABEL_20;
   }
-  if ( PowerRelations == -1073741637 )
+  if ( PowerRelations == STATUS_NOT_SUPPORTED )
   {
     goto LABEL_20;
   }

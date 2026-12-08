@@ -58,7 +58,7 @@ BOOL NtUserGetMenuItemRect(HWND WindowHandle, HMENU MenuHandle, ULONG MenuIndex,
       else
       {
         Win32HMThreadLockAlways<tagMENU>::Win32HMThreadLockAlways<tagMENU>(v21, v8, (__int64)v19);
-        MenuItemRect = xxxGetMenuItemRect((__int64)WindowHandle, v19, MenuIndex, (__int64)&v22);
+        MenuItemRect = xxxGetMenuItemRect((__int64)WindowHandle, v19, MenuIndex, &v22);
         CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext();
         if ( (unsigned __int8)ShouldVirtualizeWindowRect((__int64)WindowHandle, CurrentThreadDpiAwarenessContext) )
         {

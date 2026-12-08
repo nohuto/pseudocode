@@ -125,7 +125,7 @@ __int64 __fastcall UndockedSearchAppExperienceManager::Hide(UndockedSearchAppExp
                   &v43)
     + 265) = 1;
     tip2::test_data_control<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::~test_data_control<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>(&v43);
-    tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)this + 106);
+    tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)this + 106);
     tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::reset((volatile signed __int32 **)this + 106);
   }
   v5 = (_QWORD *)((char *)this + 864);
@@ -331,7 +331,7 @@ __int64 __fastcall UndockedSearchAppExperienceManager::Hide(UndockedSearchAppExp
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x55B,
-                           (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
+                           (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
                            v32);
   }
   return result;

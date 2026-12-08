@@ -47,26 +47,25 @@ __int64 __fastcall CD2DContext::FlushDrawList(CD2DContext *this, __int64 a2, __i
   __int64 v10; // rcx
   int v11; // ebx
   int v12; // ebx
-  void *(__fastcall *v13)(CDrawListEntryBatch *__hidden, unsigned int); // rax
-  __int64 v14; // r8
+  CDrawListEntryBatch *(__fastcall *v13)(CDrawListEntryBatch *, char); // rax
   unsigned int i; // r14d
-  __int64 v16; // rbx
-  __int64 v17; // r8
-  __int64 v18; // rdx
-  int v19; // [rsp+30h] [rbp-A8h] BYREF
-  int v20; // [rsp+38h] [rbp-A0h] BYREF
-  int v21; // [rsp+40h] [rbp-98h] BYREF
-  int v22; // [rsp+48h] [rbp-90h] BYREF
-  _EVENT_DATA_DESCRIPTOR v23; // [rsp+50h] [rbp-88h] BYREF
-  int *v24; // [rsp+60h] [rbp-78h]
-  __int64 v25; // [rsp+68h] [rbp-70h]
-  int *v26; // [rsp+70h] [rbp-68h]
-  __int64 v27; // [rsp+78h] [rbp-60h]
-  _EVENT_DATA_DESCRIPTOR v28; // [rsp+80h] [rbp-58h] BYREF
-  int *v29; // [rsp+90h] [rbp-48h]
-  __int64 v30; // [rsp+98h] [rbp-40h]
-  int *v31; // [rsp+A0h] [rbp-38h]
-  __int64 v32; // [rsp+A8h] [rbp-30h]
+  __int64 v15; // rbx
+  __int64 v16; // r8
+  __int64 v17; // rdx
+  int v18; // [rsp+30h] [rbp-A8h] BYREF
+  int v19; // [rsp+38h] [rbp-A0h] BYREF
+  int v20; // [rsp+40h] [rbp-98h] BYREF
+  int v21; // [rsp+48h] [rbp-90h] BYREF
+  _EVENT_DATA_DESCRIPTOR v22; // [rsp+50h] [rbp-88h] BYREF
+  int *v23; // [rsp+60h] [rbp-78h]
+  __int64 v24; // [rsp+68h] [rbp-70h]
+  int *v25; // [rsp+70h] [rbp-68h]
+  __int64 v26; // [rsp+78h] [rbp-60h]
+  _EVENT_DATA_DESCRIPTOR v27; // [rsp+80h] [rbp-58h] BYREF
+  int *v28; // [rsp+90h] [rbp-48h]
+  __int64 v29; // [rsp+98h] [rbp-40h]
+  int *v30; // [rsp+A0h] [rbp-38h]
+  __int64 v31; // [rsp+A8h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+0h]
 
   if ( *((_QWORD *)this + 17) )
@@ -89,53 +88,56 @@ __int64 __fastcall CD2DContext::FlushDrawList(CD2DContext *this, __int64 a2, __i
       {
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
         {
-          v20 = 0;
-          v24 = &v19;
-          v19 = 16;
-          v26 = &v20;
-          v25 = 4LL;
-          v27 = 4LL;
+          v19 = 0;
+          v23 = &v18;
+          v18 = 16;
+          v25 = &v19;
+          v24 = 4LL;
+          v26 = 4LL;
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_ETWGUID_DRAWEVENT_Start,
             a3,
             3u,
-            &v23);
+            &v22);
         }
-        (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 25) + 384LL))(*((_QWORD *)this + 25));
+        (*(void (__fastcall **)(_QWORD, __int64, __int64))(**((_QWORD **)this + 25) + 384LL))(
+          *((_QWORD *)this + 25),
+          a2,
+          a3);
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
         {
-          v22 = 0;
-          v29 = &v21;
-          v21 = 16;
-          v31 = &v22;
-          v30 = 4LL;
-          v32 = 4LL;
+          v21 = 0;
+          v28 = &v20;
+          v20 = 16;
+          v30 = &v21;
+          v29 = 4LL;
+          v31 = 4LL;
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             (const EVENT_DESCRIPTOR *)"3",
-            v14,
+            a3,
             3u,
-            &v28);
+            &v27);
         }
-        for ( i = 0; i < *((_DWORD *)this + 88); v6 = v16 )
+        for ( i = 0; i < *((_DWORD *)this + 88); v6 = v15 )
         {
-          v16 = *(_QWORD *)(*((_QWORD *)this + 41) + 8LL * i);
+          v15 = *(_QWORD *)(*((_QWORD *)this + 41) + 8LL * i);
           if ( v6 )
           {
             *(_BYTE *)(v6 + 78) = 0;
           }
-          if ( !*(_BYTE *)(v16 + 78) )
+          if ( !*(_BYTE *)(v15 + 78) )
           {
-            v17 = *(_QWORD *)(v16 + 40);
-            v18 = *(_QWORD *)(v16 + 32);
-            *(_QWORD *)(v16 + 16) = this;
+            v16 = *(_QWORD *)(v15 + 40);
+            v17 = *(_QWORD *)(v15 + 32);
+            *(_QWORD *)(v15 + 16) = this;
             (*(void (__fastcall **)(_QWORD, __int64, __int64))(**((_QWORD **)this + 26) + 56LL))(
               *((_QWORD *)this + 26),
-              v18,
-              v17);
-            *(_BYTE *)(v16 + 78) = 1;
-            CD2DTarget::ApplyCurrentClip((CD2DTarget *)v16);
+              v17,
+              v16);
+            *(_BYTE *)(v15 + 78) = 1;
+            CD2DTarget::ApplyCurrentClip((CD2DTarget *)v15);
           }
           ++i;
         }
@@ -143,7 +145,7 @@ __int64 __fastcall CD2DContext::FlushDrawList(CD2DContext *this, __int64 a2, __i
       }
       v10 = *((_QWORD *)this + 26);
       *((_BYTE *)this + 438) = 1;
-      (*(void (__fastcall **)(__int64, volatile signed __int32 *))(*(_QWORD *)v10 + 120LL))(v10, v9);
+      (*(void (__fastcall **)(__int64, volatile signed __int32 *, __int64))(*(_QWORD *)v10 + 120LL))(v10, v9, a3);
       v11 = _InterlockedDecrement(v9 + 2);
       if ( v11 < -1 )
       {
@@ -183,7 +185,7 @@ __int64 __fastcall CD2DContext::FlushDrawList(CD2DContext *this, __int64 a2, __i
               (__int64)"onecoreuap\\windows\\dwm\\common\\shared\\refcountbase.cpp",
               (const char *)0x8007029CLL);
           }
-          v13 = *(void *(__fastcall **)(CDrawListEntryBatch *__hidden, unsigned int))(*(_QWORD *)v9 + 32LL);
+          v13 = *(CDrawListEntryBatch *(__fastcall **)(CDrawListEntryBatch *, char))(*(_QWORD *)v9 + 32LL);
           if ( v13 == CDrawListEntryBatch::`scalar deleting destructor' )
           {
             CDrawListEntryBatch::~CDrawListEntryBatch((CDrawListEntryBatch *)v9);
@@ -191,7 +193,7 @@ __int64 __fastcall CD2DContext::FlushDrawList(CD2DContext *this, __int64 a2, __i
           }
           else
           {
-            v13((CDrawListEntryBatch *)v9, 1u);
+            v13((CDrawListEntryBatch *)v9, 1);
           }
         }
       }

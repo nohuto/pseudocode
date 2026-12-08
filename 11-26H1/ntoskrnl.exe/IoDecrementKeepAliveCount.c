@@ -86,7 +86,7 @@ NTSTATUS IoDecrementKeepAliveCount(PFILE_OBJECT FileObject, PEPROCESS Process)
     }
     else if ( qword_140F866C0 )
     {
-      KeAlertThread(qword_140F866C0, 0);
+      KeAlertThread((struct _KTHREAD *)qword_140F866C0, 0);
     }
     KeReleaseSpinLock(&qword_140F86690, v12);
   }

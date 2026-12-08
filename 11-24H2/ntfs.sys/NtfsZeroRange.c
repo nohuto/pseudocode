@@ -13,7 +13,7 @@
 
 __int64 __fastcall NtfsZeroRange(__int64 a1, _IRP *a2)
 {
-  int Flags; // ebx
+  ULONG Flags; // ebx
   _IO_STACK_LOCATION *CurrentStackLocation; // rdx
   unsigned int Options; // eax
   int v7; // ebx
@@ -76,14 +76,7 @@ __int64 __fastcall NtfsZeroRange(__int64 a1, _IRP *a2)
           goto LABEL_47;
         }
       }
-      else if ( (unsigned int)NtfsDecodeFileObject(
-                                a1,
-                                (__int64)CurrentStackLocation->FileObject,
-                                &v13,
-                                &v16,
-                                &v15,
-                                &v14,
-                                1) == 2 )
+      else if ( (unsigned int)NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, &v13, &v16, &v15, &v14, 1) == 2 )
       {
         if ( (*(_DWORD *)(v13 + 4) & 0x2000000) != 0 )
         {

@@ -21,7 +21,7 @@ __int64 __fastcall UwpWindowWrapperBase::SetDehydrationPolicy(__int64 a1, int a2
 
   v10 = a2;
   v2 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v7,
+                     (struct tagRECT *)v7,
                      a1 - 40,
                      (__int64)&v10);
   v3 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_a9026d8f2ae046375b7e2fa4cf491289___(v2);

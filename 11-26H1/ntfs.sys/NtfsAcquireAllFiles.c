@@ -65,7 +65,7 @@ void __fastcall NtfsAcquireAllFiles(__int64 a1, __int64 a2, char a3)
   v32 = a3 & 0x20;
   v7 = 0;
   v8 = a3 & 0x10;
-  NtfsAcquireExclusiveVcb(a1, a2, 1);
+  NtfsAcquireExclusiveVcb((GUID *)a1, a2, 1);
   v9 = 0LL;
   while ( !v3 )
   {
@@ -168,7 +168,7 @@ LABEL_51:
             }
             else
             {
-              NtfsAcquireSharedFcb(a1, v10, 0LL, 1);
+              NtfsAcquireSharedFcb((GUID *)a1, v10, 0LL, 1);
               ExAcquireFastMutex((PFAST_MUTEX)(*(_QWORD *)(v10 + 104) + 8LL));
               v26 = 0LL;
               do

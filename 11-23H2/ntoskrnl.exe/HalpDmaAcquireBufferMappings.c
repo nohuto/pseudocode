@@ -144,7 +144,7 @@ LABEL_32:
       }
       while ( v23 < dword_140D19078 );
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v16 = *(PSLIST_ENTRY *)(qword_140C70C98 + 8LL * (unsigned int)v16);
     goto LABEL_31;
   }

@@ -18,7 +18,7 @@ __int64 __fastcall ACPIBusIrpQueryCompatibleId(wchar_t **a1, SIZE_T *a2, __int64
   void *v6; // r15
   wchar_t *v7; // rax
   wchar_t *v8; // rsi
-  size_t v9; // rbx
+  SIZE_T v9; // rbx
   __int64 v10; // r9
   __int64 v11; // rdi
   __int64 v12; // rcx

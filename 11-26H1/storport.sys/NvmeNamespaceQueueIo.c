@@ -45,7 +45,7 @@ char __fastcall NvmeNamespaceQueueIo(__int64 a1, _IRP *a2, unsigned int a3)
     AttributionInformation.CurrentTime = KeQueryUnbiasedInterruptTimePrecise(&AttributionInformation.CurrentTime);
     IoRecordIoAttribution(v8, &AttributionInformation);
   }
-  StorPushRequestToDeviceQueue(*(_QWORD *)(a1 + 256), v6, (signed __int64)a2);
+  StorPushRequestToDeviceQueue(*(_QWORD *)(a1 + 256), v6, a2);
   _InterlockedOr(v14, 0);
   v9 = _InterlockedCompareExchange(*(volatile signed __int32 **)(*(_QWORD *)(a1 + 256) + 8 * v6 + 24), 1, 0);
   if ( !v9 )

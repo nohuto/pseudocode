@@ -40,24 +40,21 @@ PFFMEMOBJ *__fastcall PFFMEMOBJ::PFFMEMOBJ(
   unsigned int v23; // ebx
   __int64 v24; // rax
   __int64 v25; // rax
-  __int64 v26; // rdx
-  __int64 v27; // rdx
-  __int64 v28; // rcx
+  __int64 v26; // rcx
   __int64 SessionState; // rax
+  __int64 v28; // rcx
+  __int64 v29; // rbx
   __int64 v30; // rcx
-  __int64 v31; // rbx
-  __int64 v32; // rcx
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  unsigned int v35; // edx
-  int v36; // ecx
-  _QWORD *v37; // rax
-  __int64 v38; // rax
-  unsigned int v40; // [rsp+58h] [rbp+10h]
+  __int64 v31; // rcx
+  unsigned int v32; // edx
+  int v33; // ecx
+  _QWORD *v34; // rax
+  __int64 v35; // rax
+  unsigned int v37; // [rsp+58h] [rbp+10h]
 
   v18 = 8LL * a2;
   v19 = a4;
-  v40 = 0;
+  v37 = 0;
   *(_QWORD *)this = 0LL;
   *((_WORD *)this + 8) = 0;
   *((_DWORD *)this + 5) = a13;
@@ -73,7 +70,7 @@ PFFMEMOBJ *__fastcall PFFMEMOBJ::PFFMEMOBJ(
   }
   if ( a3 && v22 )
   {
-    v40 = v21;
+    v37 = v21;
     if ( v21 + ((2 * a4 + 3) & 0xFFFFFFFC) < v21 )
     {
       v21 = -1;
@@ -121,75 +118,75 @@ PFFMEMOBJ *__fastcall PFFMEMOBJ::PFFMEMOBJ(
     *(_QWORD *)(*(_QWORD *)this + 136LL) = a11;
     *(_DWORD *)(*(_QWORD *)this + 36LL) = a5;
     *(_DWORD *)(*(_QWORD *)this + 32LL) = v19;
-    v28 = *(_QWORD *)(W32GetSessionState(a5, v26) + 96);
-    if ( a9 == *(HDEV *)(v28 + 24136) )
+    v26 = *(_QWORD *)(W32GetSessionState(a5) + 96);
+    if ( a9 == *(HDEV *)(v26 + 24136) )
     {
       *(_QWORD *)(a8 + 8) = *(_QWORD *)this;
     }
-    SessionState = W32GetSessionState(v28, v27);
-    v30 = *(_QWORD *)this;
-    v31 = *(_QWORD *)(SessionState + 96);
+    SessionState = W32GetSessionState(v26);
+    v28 = *(_QWORD *)this;
+    v29 = *(_QWORD *)(SessionState + 96);
     if ( (_DWORD)v19 )
     {
-      *(_QWORD *)(v30 + 24) = v30 + v40;
+      *(_QWORD *)(v28 + 24) = v28 + v37;
       memmove(*(void **)(*(_QWORD *)this + 24LL), a3, 2 * v19);
     }
     else
     {
-      *(_QWORD *)(v30 + 24) = 0LL;
+      *(_QWORD *)(v28 + 24) = 0LL;
     }
     *(_DWORD *)(*(_QWORD *)this + 48LL) = Size;
-    v32 = *(_QWORD *)this;
+    v30 = *(_QWORD *)this;
     if ( Size )
     {
-      *(_QWORD *)(v32 + 40) = v32 + v21;
+      *(_QWORD *)(v30 + 40) = v30 + v21;
       memmove(*(void **)(*(_QWORD *)this + 40LL), Src, Size);
     }
     else
     {
-      *(_QWORD *)(v32 + 40) = 0LL;
+      *(_QWORD *)(v30 + 40) = 0LL;
     }
-    if ( *(_DWORD *)(W32GetUserGdiSessionState() + 24)
-      && *(_BYTE *)(v31 + 13496)
-      && *(_BYTE *)(*(_QWORD *)(W32GetSessionState(v34, v33) + 96) + 19604LL) )
+    if ( *(_DWORD *)(W32GetUserGdiSessionState(v30) + 24)
+      && *(_BYTE *)(v29 + 13496)
+      && *(_BYTE *)(*(_QWORD *)(W32GetSessionState(v31) + 96) + 19604LL) )
     {
-      v35 = a12;
+      v32 = a12;
     }
     else
     {
-      v35 = a12 | 0x200;
+      v32 = a12 | 0x200;
     }
-    v36 = v35 | 0x1000;
+    v33 = v32 | 0x1000;
     *(_QWORD *)(*(_QWORD *)this + 208LL) = a15;
     if ( !a17 )
     {
-      v36 = v35;
+      v33 = v32;
     }
     *(_DWORD *)(*(_QWORD *)this + 216LL) = 0;
     *(_DWORD *)(*(_QWORD *)this + 68LL) = 0;
-    *(_DWORD *)(*(_QWORD *)this + 52LL) = v36;
+    *(_DWORD *)(*(_QWORD *)this + 52LL) = v33;
     *(_QWORD *)(*(_QWORD *)this + 112LL) = 0LL;
     *(_QWORD *)(*(_QWORD *)this + 120LL) = 0LL;
     *(_QWORD *)(*(_QWORD *)this + 128LL) = 0LL;
-    v37 = (_QWORD *)(*(_QWORD *)this + 72LL);
-    v37[1] = v37;
-    *v37 = v37;
+    v34 = (_QWORD *)(*(_QWORD *)this + 72LL);
+    v34[1] = v34;
+    *v34 = v34;
     *(_QWORD *)(*(_QWORD *)this + 152LL) = 0LL;
-    v38 = *(_QWORD *)this;
+    v35 = *(_QWORD *)this;
     if ( (a13 & 0x1C) != 0 )
     {
-      *(_DWORD *)(v38 + 56) = 0;
+      *(_DWORD *)(v35 + 56) = 0;
       *(_DWORD *)(*(_QWORD *)this + 60LL) = 0;
       PFFOBJ::bAddPvtData(this, a13);
     }
     else if ( (a13 & 0x20) != 0 )
     {
-      *(_DWORD *)(v38 + 56) = 0;
+      *(_DWORD *)(v35 + 56) = 0;
       *(_DWORD *)(*(_QWORD *)this + 60LL) = 1;
     }
     else
     {
-      *(_DWORD *)(v38 + 56) = 1;
+      *(_DWORD *)(v35 + 56) = 1;
       *(_DWORD *)(*(_QWORD *)this + 60LL) = 0;
     }
     *(_QWORD *)(*(_QWORD *)this + 160LL) = 0LL;

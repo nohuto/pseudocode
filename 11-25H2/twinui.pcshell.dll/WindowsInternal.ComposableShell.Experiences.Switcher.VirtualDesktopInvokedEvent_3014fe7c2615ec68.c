@@ -16,7 +16,7 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Virt
 {
   __int64 v4; // rdx
   _QWORD *v5; // rdi
-  CWin32ApplicationView *WeakReference; // [rsp+20h] [rbp-38h]
+  struct IUnknown *WeakReference; // [rsp+20h] [rbp-38h]
   __int128 v8; // [rsp+28h] [rbp-30h]
 
   Platform::Delegate::Delegate(a1 + 16);
@@ -31,11 +31,11 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Virt
     *(_QWORD *)&v8 = IXamlMultitaskingViewController::VirtualDesktopInvoked;
     DWORD2(v8) = 16;
     *v5 = &`WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler::VirtualDesktopInvokedEventHandler'::`2'::__abi_PointerToMemberWeakRefCapture::`vftable';
-    WeakReference = (CWin32ApplicationView *)Platform::Details::IWeakReferenceSource::GetWeakReference(
-                                               (a2 + 152) & -(__int64)(a2 != 0),
-                                               v4);
-    *(_QWORD *)(a1 + 48) = __abi_winrt_ptr_ctor((__int64)WeakReference);
-    __abi_winrt_ptr_dtor(WeakReference);
+    WeakReference = (struct IUnknown *)Platform::Details::IWeakReferenceSource::GetWeakReference(
+                                         (a2 + 152) & -(__int64)(a2 != 0),
+                                         v4);
+    *(_QWORD *)(a1 + 48) = __abi_winrt_ptr_ctor(WeakReference);
+    __abi_winrt_ptr_dtor((CWin32ApplicationView *)WeakReference);
     *(_OWORD *)(a1 + 56) = v8;
   }
   *(_QWORD *)(a1 + 296) = v5;

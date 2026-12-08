@@ -26,16 +26,16 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
   int v15; // ebx
   int v16; // r15d
   HBITMAP CompatibleBitmap; // rax
-  LONG v18; // ebx
+  __int32 v18; // ebx
   int SystemMetrics; // eax
-  LONG v20; // r15d
-  int v21; // ebx
+  __int32 v20; // r15d
+  __int32 v21; // ebx
   int v22; // eax
   LONG top; // r9d
   LONG cy; // ecx
-  int v25; // r12d
-  int i; // r15d
-  int j; // ebx
+  __int32 v25; // r12d
+  __int32 i; // r15d
+  __int32 j; // ebx
   BOOL v28; // eax
   int y1; // r11d
   int x1; // edi
@@ -55,7 +55,7 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
   int x; // [rsp+5Ch] [rbp-55h] BYREF
   HGDIOBJ h; // [rsp+60h] [rbp-51h]
   HGDIOBJ v47; // [rsp+68h] [rbp-49h]
-  RECT pv[2]; // [rsp+70h] [rbp-41h] BYREF
+  RECT pv; // [rsp+70h] [rbp-41h] BYREF
   RECT rc; // [rsp+90h] [rbp-21h] BYREF
 
   h = a4;
@@ -78,12 +78,12 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
     v47 = SelectObject(CompatibleDC, a2);
     if ( v47 )
     {
-      memset(pv, 0, sizeof(pv));
-      if ( GetObjectW(a2, 32, pv) == 32 )
+      memset(&pv, 0, 32);
+      if ( GetObjectW(a2, 32, &pv) == 32 )
       {
         x = 0;
         y = 0;
-        CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, a3, (__int64)pv, v10, 0, &x, &y);
+        CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, (RECT *)a3, &pv, v10, 0, &x, &y);
         v13 = CreateCompatibleDC(0LL);
         if ( v13 )
         {
@@ -107,32 +107,23 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
                 v20 = a3->m128i_i32[1];
                 v21 = v18 - SystemMetrics;
                 v22 = GetSystemMetrics(77);
-                top = pv[0].top;
-                cy = pv[0].right;
-                v25 = a3->m128i_i32[0] - v21 % pv[0].top;
-                for ( i = v20 - (v20 - v22) % pv[0].right; i < a3->m128i_i32[3]; i += cy )
+                top = pv.top;
+                cy = pv.right;
+                v25 = a3->m128i_i32[0] - v21 % pv.top;
+                for ( i = v20 - (v20 - v22) % pv.right; i < a3->m128i_i32[3]; i += cy )
                 {
-                  for ( j = v25; j < a3->m128i_i32[2]; j += pv[0].top )
+                  for ( j = v25; j < a3->m128i_i32[2]; j += pv.top )
                   {
                     v28 = BitBlt(v13, j - a3->m128i_i32[0], i - a3->m128i_i32[1], top, cy, hdcSrc, 0, 0, 0xCC0020u);
-                    top = pv[0].top;
-                    cy = pv[0].right;
+                    top = pv.top;
+                    cy = pv.right;
                     v9 = v28;
                   }
                 }
               }
               else if ( v10 == 5 )
               {
-                v9 = BitBlt(
-                       v13,
-                       x - a3->m128i_i32[0],
-                       y - a3->m128i_i32[1],
-                       pv[0].top,
-                       pv[0].right,
-                       hdcSrc,
-                       0,
-                       0,
-                       0xCC0020u);
+                v9 = BitBlt(v13, x - a3->m128i_i32[0], y - a3->m128i_i32[1], pv.top, pv.right, hdcSrc, 0, 0, 0xCC0020u);
               }
               else
               {
@@ -162,14 +153,14 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
                 {
                   v32 = y;
                 }
-                if ( v16 - v31 >= pv[0].right + v32 )
+                if ( v16 - v31 >= pv.right + v32 )
                 {
                   v35 = 0;
                   if ( y < 0 )
                   {
                     v35 = y;
                   }
-                  v34 = v35 + pv[0].right;
+                  v34 = v35 + pv.right;
                 }
                 else
                 {
@@ -190,14 +181,14 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
                 {
                   v37 = x;
                 }
-                if ( v15 - v36 >= pv[0].top + v37 )
+                if ( v15 - v36 >= pv.top + v37 )
                 {
                   v40 = 0;
                   if ( x < 0 )
                   {
                     v40 = x;
                   }
-                  v39 = v40 + pv[0].top;
+                  v39 = v40 + pv.top;
                 }
                 else
                 {

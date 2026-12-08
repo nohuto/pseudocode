@@ -71,7 +71,7 @@ LABEL_11:
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)PushLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)PushLock);
     }
     KeAbPostRelease((ULONG_PTR)PushLock);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

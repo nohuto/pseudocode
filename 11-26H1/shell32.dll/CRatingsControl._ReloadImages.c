@@ -53,7 +53,7 @@ __int64 __fastcall CRatingsControl::_ReloadImages(CRatingsControl *this)
     }
     *((_QWORD *)this + 18) = &v6[32 * v5];
     ImageList_Destroy(*((HIMAGELIST *)this + 16));
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 17);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 17);
     ShellStyleHInstance = GetShellStyleHInstance(0LL);
     v8 = ShellStyleHInstance;
     if ( ShellStyleHInstance )

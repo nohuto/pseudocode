@@ -29,7 +29,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CreateGuidedTourNotificati
   __int64 v11; // rax
   __int64 v12; // rdx
   unsigned int v13; // edi
-  __int64 (__fastcall *v14)(PCWSTR, _QWORD, Windows::Internal::UI::WindowsTip **); // rbx
+  __int64 (__fastcall *v14)(const WCHAR *, _QWORD, Windows::Internal::UI::WindowsTip **); // rbx
   int updated; // eax
   HSTRING v16; // r9
   unsigned int v17; // ebx
@@ -46,7 +46,7 @@ __int64 __fastcall Windows::Internal::UI::WindowsTip::CreateGuidedTourNotificati
   Windows::Internal::UI::WindowsTip *v29; // [rsp+40h] [rbp-61h] BYREF
   __int64 v30; // [rsp+48h] [rbp-59h] BYREF
   Windows::Internal::UI::WindowsTip *v31; // [rsp+50h] [rbp-51h] BYREF
-  PCWSTR StringRawBuffer; // [rsp+58h] [rbp-49h] BYREF
+  const WCHAR *StringRawBuffer; // [rsp+58h] [rbp-49h] BYREF
   struct Windows::Internal::UI::WindowsTip::CreativeVisualDataForGuidedTours *v33; // [rsp+60h] [rbp-41h]
   struct tagRECT *v34; // [rsp+68h] [rbp-39h]
   HSTRING_HEADER hstringHeader; // [rsp+70h] [rbp-31h] BYREF
@@ -80,7 +80,7 @@ LABEL_25:
     v13 = 1;
   }
   v31 = 0LL;
-  v14 = *(__int64 (__fastcall **)(PCWSTR, _QWORD, Windows::Internal::UI::WindowsTip **))(*(_QWORD *)a4 + 64LL);
+  v14 = *(__int64 (__fastcall **)(const WCHAR *, _QWORD, Windows::Internal::UI::WindowsTip **))(*(_QWORD *)a4 + 64LL);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v31);
   updated = v14(StringRawBuffer, v13, &v31);
   v17 = updated;

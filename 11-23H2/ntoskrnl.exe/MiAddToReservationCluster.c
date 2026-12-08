@@ -27,7 +27,7 @@ __int64 __fastcall MiAddToReservationCluster(
   struct _KPRCB *v14; // r10
   _DWORD *v15; // r9
   int v16; // eax
-  unsigned __int64 v17; // r9
+  __int64 v17; // r9
   unsigned __int64 v18; // r9
   unsigned __int8 v19; // al
   struct _KPRCB *v20; // r9

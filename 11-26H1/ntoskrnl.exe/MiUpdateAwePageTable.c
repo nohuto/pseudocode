@@ -23,7 +23,7 @@ __int64 __fastcall MiUpdateAwePageTable(__int64 *a1, __int64 a2, signed int a3)
   unsigned int v11; // eax
   unsigned __int64 v13; // rax
   __int64 v14; // rax
-  unsigned int v15; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v15; // [rsp+70h] [rbp+8h] BYREF
 
   PteShadow = *a1;
   v6 = a1;
@@ -34,7 +34,7 @@ __int64 __fastcall MiUpdateAwePageTable(__int64 *a1, __int64 a2, signed int a3)
   v7 = 48 * ((PteShadow >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
   if ( a2 )
   {
-    v15 = 0;
+    v15.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
     {
       do

@@ -34,15 +34,15 @@
  *     <none>
  */
 
-__int64 __fastcall MiSetOriginalPtePfnFromFreeList(__int64 *a1)
+__int64 __fastcall MiSetOriginalPtePfnFromFreeList(_SLIST_ENTRY *a1)
 {
   __int64 result; // rax
   unsigned __int64 v2; // rdx
 
   result = 128LL;
-  if ( *a1 )
+  if ( a1->Next )
   {
-    v2 = *a1 & 0xFFFFFFFFFFFFFC9FuLL;
+    v2 = (unsigned __int64)a1->Next & 0xFFFFFFFFFFFFFC9FuLL;
     goto LABEL_7;
   }
   v2 = qword_140E2DE00;
@@ -57,6 +57,6 @@ LABEL_7:
     result = v2 | 0x80;
   }
 LABEL_5:
-  *a1 = result;
+  a1->Next = (_SLIST_ENTRY *)result;
   return result;
 }

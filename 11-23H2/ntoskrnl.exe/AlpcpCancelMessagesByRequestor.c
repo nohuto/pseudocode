@@ -23,7 +23,7 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(__int64 a1, unsigned __int64 *
   __int64 v9; // r14
   unsigned __int64 *v10; // rcx
   ULONG_PTR v11; // rdi
-  volatile signed __int64 *v12; // r14
+  _EX_RUNDOWN_REF *v12; // r14
   unsigned __int64 *v13; // rcx
   ULONG_PTR *i; // rax
   int v15; // r14d
@@ -34,7 +34,7 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(__int64 a1, unsigned __int64 *
   __int64 v20; // rcx
   int v21; // ebp
   int v22; // ebp
-  volatile signed __int64 *v23; // rdi
+  _EX_RUNDOWN_REF *v23; // rdi
   ULONG_PTR BugCheckParameter2; // [rsp+80h] [rbp+18h]
 
   v6 = 0;
@@ -84,7 +84,7 @@ LABEL_36:
             {
               if ( _InterlockedExchange64((volatile __int64 *)(v17 + 1400), 0LL) == v11 )
               {
-                KeReleaseSemaphoreEx(*(_QWORD *)(v11 + 32) + 1240LL, 1, 1);
+                KeReleaseSemaphoreEx((_KSEMAPHORE *)(*(_QWORD *)(v11 + 32) + 1240LL), 1, 1);
                 *(_WORD *)(v11 - 30) -= 3;
                 *(_QWORD *)(v11 + 32) = 0LL;
                 goto LABEL_44;
@@ -134,17 +134,17 @@ LABEL_44:
       {
         if ( a4 == 1 || a4 == 2 )
         {
-          v12 = (volatile signed __int64 *)(a2 + 17);
+          v12 = (_EX_RUNDOWN_REF *)(a2 + 17);
         }
         else if ( a4 == 3 )
         {
-          v12 = (volatile signed __int64 *)(a2 + 22);
+          v12 = (_EX_RUNDOWN_REF *)(a2 + 22);
         }
         else
         {
-          v12 = (volatile signed __int64 *)(a2 + 25);
+          v12 = (_EX_RUNDOWN_REF *)(a2 + 25);
         }
-        if ( (_InterlockedExchangeAdd64(v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+        if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
           ExfTryToWakePushLock(v12);
         }
@@ -192,18 +192,18 @@ LABEL_10:
   {
     if ( v22 == 1 )
     {
-      v23 = (volatile signed __int64 *)(a2 + 22);
+      v23 = (_EX_RUNDOWN_REF *)(a2 + 22);
     }
     else
     {
-      v23 = (volatile signed __int64 *)(a2 + 25);
+      v23 = (_EX_RUNDOWN_REF *)(a2 + 25);
     }
   }
   else
   {
-    v23 = (volatile signed __int64 *)(a2 + 17);
+    v23 = (_EX_RUNDOWN_REF *)(a2 + 17);
   }
-  if ( (_InterlockedExchangeAdd64(v23, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v23, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v23);
   }

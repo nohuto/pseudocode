@@ -41,7 +41,7 @@ __int64 __fastcall VirtualDesktopCollection::Initialize(
   struct _GUID *v17; // [rsp+20h] [rbp-B8h]
   struct IVirtualDesktop *v18; // [rsp+30h] [rbp-A8h] BYREF
   RTL_SRWLOCK *v19; // [rsp+38h] [rbp-A0h] BYREF
-  __int128 v20; // [rsp+40h] [rbp-98h] BYREF
+  struct tagRECT v20; // [rsp+40h] [rbp-98h] BYREF
   unsigned int v21; // [rsp+50h] [rbp-88h] BYREF
   struct IVirtualDesktop *v22[2]; // [rsp+58h] [rbp-80h] BYREF
   int v23; // [rsp+68h] [rbp-70h] BYREF
@@ -51,12 +51,12 @@ __int64 __fastcall VirtualDesktopCollection::Initialize(
   _BYTE v27[64]; // [rsp+98h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+0h]
   void *v29; // [rsp+F0h] [rbp+18h] BYREF
-  __int64 v30; // [rsp+F8h] [rbp+20h] BYREF
+  struct IObjectArray *v30; // [rsp+F8h] [rbp+20h] BYREF
 
   Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v19, (RTL_SRWLOCK *)this + 38);
-  *(_QWORD *)&v20 = (char *)this - 24;
-  *((_QWORD *)&v20 + 1) = &v19;
-  *(_OWORD *)v25 = v20;
+  *(_QWORD *)&v20.left = (char *)this - 24;
+  *(_QWORD *)&v20.right = &v19;
+  *(struct tagRECT *)v25 = v20;
   v26 = 1;
   wil::com_ptr_t<IVirtualDesktopManagerInternal,wil::err_returncode_policy>::operator=(
     (__int64 *)this + 11,
@@ -90,7 +90,9 @@ LABEL_15:
   }
   v10 = *(_QWORD *)a2;
   v30 = 0LL;
-  v11 = (*(__int64 (__fastcall **)(struct IVirtualDesktopManagerInternal *, __int64 *))(v10 + 56))(a2, &v30);
+  v11 = (*(__int64 (__fastcall **)(struct IVirtualDesktopManagerInternal *, struct IObjectArray **))(v10 + 56))(
+          a2,
+          &v30);
   v9 = v11;
   if ( v11 < 0 )
   {
@@ -99,11 +101,11 @@ LABEL_15:
       136LL,
       (__int64)"pcshell\\twinui\\virtualdesktopdatasource\\lib\\virtualdesktopcollection.cpp",
       (const char *)(unsigned int)v11);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v30);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v30);
     goto LABEL_15;
   }
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
-    (__int64)&v20,
+    &v20,
     v30);
   details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::Iterator(
     (__int64)&v21,
@@ -112,15 +114,15 @@ LABEL_15:
   details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::Iterator(
     (__int64)&v23,
     (__int64)&v20,
-    SDWORD2(v20));
+    v20.right);
   while ( 1 )
   {
     if ( v21 == v23 && v22[1] == (struct IVirtualDesktop *)v24[1] )
     {
       Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(v24);
       Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)v22);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v20);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v30);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v20.left);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v30);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v19);
       return 0LL;
     }
@@ -154,8 +156,8 @@ LABEL_15:
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v18);
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(v24);
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)v22);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v20);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v30);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v20.left);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v30);
   v16 = v25[0];
 LABEL_17:
   VirtualDesktopCollection::UninitializeInternal(v16, v15);

@@ -181,7 +181,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Han
       }
       winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
         (winrt::Windows::Foundation::IUnknown *)(a1 + 496),
-        (_QWORD *)(a1 + 1145));
+        (RTL_SRWLOCK *)(a1 + 1145));
       *(_OWORD *)(a1 + 1008) = *PinRequestContext::RequestorBestAvailableAppId(*v3, (_OWORD *)(a1 + 504));
       anonymous_namespace_::CreateTileInStoreIfNeeded((volatile signed __int32 *)(a1 + 520), (void **)(a1 + 1008), v12);
       v13 = (_QWORD *)(a1 + 568);

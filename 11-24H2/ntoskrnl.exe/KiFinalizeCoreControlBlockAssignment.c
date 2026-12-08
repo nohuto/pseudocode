@@ -23,11 +23,11 @@ void __fastcall KiFinalizeCoreControlBlockAssignment(ULONG_PTR a1, char a2)
 {
   unsigned int v3; // edi
   unsigned int i; // ecx
-  __int64 v5; // rbx
+  struct _KPRCB *v5; // rbx
   unsigned __int8 CurrentIrql; // r15
   struct _KPRCB *CurrentPrcb; // rbp
   _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r14
-  unsigned __int8 *v9; // rbx
+  unsigned __int8 *p_ProcessorCount; // rbx
   __int64 v10; // r8
   __int64 v11; // [rsp+50h] [rbp+8h] BYREF
   int v12; // [rsp+58h] [rbp+10h] BYREF
@@ -38,8 +38,8 @@ void __fastcall KiFinalizeCoreControlBlockAssignment(ULONG_PTR a1, char a2)
   v11 = 0LL;
   for ( i = 0; i < *(_DWORD *)(a1 + 36); ++i )
   {
-    v5 = KiProcessorBlock[i];
-    if ( *(_DWORD *)(v5 + 36380) == *(_DWORD *)(a1 + 36380) )
+    v5 = (struct _KPRCB *)KiProcessorBlock[i];
+    if ( v5->CoreId == *(_DWORD *)(a1 + 36380) )
     {
       CurrentIrql = KeGetCurrentIrql();
       __writecr8(2uLL);
@@ -60,15 +60,19 @@ void __fastcall KiFinalizeCoreControlBlockAssignment(ULONG_PTR a1, char a2)
         }
         while ( *(_QWORD *)(a1 + 48) );
       }
-      KiStartRescheduleContext((__int64)StaticRescheduleContext, &v11, 0LL);
-      v9 = *(unsigned __int8 **)(v5 + 36440);
+      KiStartRescheduleContext(StaticRescheduleContext, &v11, 0LL);
+      p_ProcessorCount = &v5->CoreControlBlock->ProcessorCount;
       KiRemoveProcessorFromCoreControlBlock(a1);
-      KiAddProcessorToCoreControlBlock(v9, a1);
+      KiAddProcessorToCoreControlBlock(p_ProcessorCount, (struct _KPRCB *)a1);
       KiAdjustRescheduleContextForProcessorAddition(&StaticRescheduleContext->ProcessorCount, (struct _KPRCB *)a1, v10);
       v13.Next = 0LL;
-      LOBYTE(v9) = KiCommitRescheduleContext(&StaticRescheduleContext->ProcessorCount, CurrentPrcb, 0, &v13);
+      LOBYTE(p_ProcessorCount) = KiCommitRescheduleContext(
+                                   &StaticRescheduleContext->ProcessorCount,
+                                   CurrentPrcb,
+                                   0,
+                                   &v13);
       KiReleasePrcbLocksForIsolationUnit(&v11);
-      if ( (_BYTE)v9 )
+      if ( (_BYTE)p_ProcessorCount )
       {
         if ( StaticRescheduleContext->ProcessorCount )
         {
@@ -85,7 +89,7 @@ void __fastcall KiFinalizeCoreControlBlockAssignment(ULONG_PTR a1, char a2)
           }
           while ( v3 < StaticRescheduleContext->ProcessorCount );
         }
-        KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
       KiProcessDeferredReadyList(CurrentPrcb, &v13, CurrentIrql);
       return;

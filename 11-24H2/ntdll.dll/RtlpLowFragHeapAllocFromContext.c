@@ -60,7 +60,7 @@ __int64 __fastcall RtlpLowFragHeapAllocFromContext(__int64 a1, unsigned __int16 
   __int128 *Next; // rcx
   int v33; // r14d
   signed __int64 v34; // rbx
-  _QWORD *v35; // r15
+  _SLIST_ENTRY *v35; // r15
   _SLIST_HEADER *v36; // rbp
   PSLIST_ENTRY v37; // rsi
   signed __int32 v38; // eax
@@ -333,7 +333,7 @@ LABEL_10:
         if ( v67 >= 0x40 )
         {
           v80 = (_QWORD *)(v69 + 8 * ((v67 - 1) >> 6));
-          v70 = (_QWORD *)(v69 + 8 * ((unsigned __int64)(unsigned int)(v18 >> 16) >> 6));
+          v70 = (_QWORD *)(v69 + 8 * ((unsigned __int64)(unsigned int)SHIWORD(v18) >> 6));
           do
           {
             if ( *v70 != -1LL )
@@ -349,7 +349,7 @@ LABEL_10:
               ++v70;
             }
           }
-          while ( v70 != (_QWORD *)(v69 + 8 * ((unsigned __int64)(unsigned int)(v18 >> 16) >> 6)) );
+          while ( v70 != (_QWORD *)(v69 + 8 * ((unsigned __int64)(unsigned int)SHIWORD(v18) >> 6)) );
           if ( v70 == v80 && (v67 & 0x3F) != 0 && (*(_QWORD *)(v62 + 32) & 0x3FuLL) < v65 )
           {
             LODWORD(v65) = v67 & 0x3F;
@@ -586,7 +586,7 @@ LABEL_339:
           v34 = (signed __int64)v37;
           if ( !v33 )
           {
-            v35 = &v37->Next;
+            v35 = v37;
           }
           ++v33;
 LABEL_333:

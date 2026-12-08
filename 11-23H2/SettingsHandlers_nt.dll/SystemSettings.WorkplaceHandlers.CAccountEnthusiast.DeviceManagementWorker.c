@@ -21,13 +21,13 @@ __int64 __fastcall SystemSettings::WorkplaceHandlers::CAccountEnthusiast::Device
   unsigned int v3; // ebx
   __int64 v5; // rsi
   __int64 v6; // rbx
-  __int64 (__fastcall *v7)(__int64, __int64, __int64, int (__fastcall ****)(_QWORD, GUID *, __int64 *)); // rdi
+  __int64 (__fastcall *v7)(__int64, __int64, __int64, __int64 *); // rdi
   int v8; // eax
   int v9; // edx
   __int64 v10; // r8
   int v11; // eax
   __int64 v12; // [rsp+30h] [rbp-50h] BYREF
-  int (__fastcall ***v13)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-48h] BYREF
+  __int64 v13; // [rsp+38h] [rbp-48h] BYREF
   char v14; // [rsp+41h] [rbp-3Fh]
   __int64 v15; // [rsp+48h] [rbp-38h]
   HSTRING string; // [rsp+50h] [rbp-30h] BYREF
@@ -70,8 +70,8 @@ __int64 __fastcall SystemSettings::WorkplaceHandlers::CAccountEnthusiast::Device
   v13 = 0LL;
   v5 = *(_QWORD *)(SystemSettings::WorkplaceHandlers::CEnrollmentHelper::spAccountEnthusiastSingleton + 8);
   v6 = v12;
-  v7 = *(__int64 (__fastcall **)(__int64, __int64, __int64, int (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)v12 + 48LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
+  v7 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64 *))(*(_QWORD *)v12 + 48LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
   v8 = v7(v6, v5, v15, &v13);
   v3 = v8;
   if ( v8 < 0 )
@@ -81,7 +81,7 @@ __int64 __fastcall SystemSettings::WorkplaceHandlers::CAccountEnthusiast::Device
       278LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\workplace\\src\\accountenthusiast.cpp",
       (const char *)(unsigned int)v8);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
     SystemSettings::DataModel::CCorpDeviceNotificationSingletonInstance::NotifyBusyState(
       (SystemSettings::DataModel::CCorpDeviceNotificationSingletonInstance *)&SystemSettings::DataModel::CCorpDeviceNotificationSingleton::_corpDeviceNotificationInstance,
@@ -89,7 +89,7 @@ __int64 __fastcall SystemSettings::WorkplaceHandlers::CAccountEnthusiast::Device
     return v3;
   }
   v11 = WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Internal::Management::Provision::SessionResult *>,Windows::Foundation::IAsyncOperation<Windows::Internal::Management::Provision::SessionResult *>>(
-          v13,
+          (int (__fastcall ***)(_QWORD, GUID *, __int64 *))v13,
           v9,
           v10);
   v3 = v11;
@@ -100,14 +100,14 @@ __int64 __fastcall SystemSettings::WorkplaceHandlers::CAccountEnthusiast::Device
       281LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\workplace\\src\\accountenthusiast.cpp",
       (const char *)(unsigned int)v11);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
     SystemSettings::DataModel::CCorpDeviceNotificationSingletonInstance::NotifyBusyState(
       (SystemSettings::DataModel::CCorpDeviceNotificationSingletonInstance *)&SystemSettings::DataModel::CCorpDeviceNotificationSingleton::_corpDeviceNotificationInstance,
       0);
     return v3;
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
   SystemSettings::DataModel::CCorpDeviceNotificationSingletonInstance::NotifyBusyState(
     (SystemSettings::DataModel::CCorpDeviceNotificationSingletonInstance *)&SystemSettings::DataModel::CCorpDeviceNotificationSingleton::_corpDeviceNotificationInstance,

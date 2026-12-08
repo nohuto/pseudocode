@@ -28,7 +28,7 @@
 
 __int64 __fastcall NtfsLockVolumeInternal(char *Context1, __int64 a2, __int64 a3, __int64 a4, _DWORD *a5)
 {
-  unsigned int v8; // r12d
+  _BOOL8 v8; // r12
   int v9; // r14d
   unsigned int v10; // r15d
   __int64 v11; // r8
@@ -119,7 +119,9 @@ __int64 __fastcall NtfsLockVolumeInternal(char *Context1, __int64 a2, __int64 a3
     }
     v14 = *(_DWORD *)(a2 + 4);
     v15 = 1;
-    if ( (v14 & 1) == 0 || *(_DWORD *)(a2 + 280) || *(_DWORD *)(a2 + 256) > v12 + v8 + *(_DWORD *)(a2 + 276) )
+    if ( (v14 & 1) == 0
+      || *(_DWORD *)(a2 + 280)
+      || *(_DWORD *)(a2 + 256) > (unsigned int)(v12 + v8 + *(_DWORD *)(a2 + 276)) )
     {
       if ( (!Context1 || (*((_DWORD *)Context1 + 4) & 0x100000) == 0)
         && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x20) != 0 )
@@ -257,7 +259,7 @@ LABEL_85:
     }
     v16 = *(_DWORD *)(a2 + 260);
     v17 = *(_DWORD *)(a2 + 268);
-    if ( v16 - v17 <= v8 )
+    if ( v16 - v17 <= (unsigned int)v8 )
     {
       v60 = 7;
       if ( (*(_DWORD *)(a2 + 24) & 0x40000) != 0 )

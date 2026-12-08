@@ -179,7 +179,7 @@ LABEL_37:
 LABEL_38:
       if ( !(unsigned int)OffFillPath(
                             (__int64 (__fastcall *)(SURFOBJ *, struct _PATHOBJ *, CLIPOBJ *, BRUSHOBJ *, POINTL *, MIX, FLONG))v23,
-                            (int *)&v27,
+                            &v27,
                             v11,
                             this,
                             v20,

@@ -17,26 +17,26 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDeferredCollectio
         struct IItemCollection **a2,
         struct IUnknown **a3)
 {
-  void *v6; // rax
+  struct IShellItemVtbl *v6; // rax
   int v7; // ebx
-  CDeferredCollectionSink *v8; // rsi
-  CDeferredCollectionSink *v10; // [rsp+40h] [rbp+8h] BYREF
-  void *v11; // [rsp+58h] [rbp+20h] BYREF
+  struct IShellItemVtbl *v8; // rsi
+  struct IShellItem v10; // [rsp+40h] [rbp+8h] BYREF
+  struct IShellItemVtbl *v11; // [rsp+58h] [rbp+20h] BYREF
 
   *a1 = 0LL;
-  v6 = operator new(0x60uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v6 = (struct IShellItemVtbl *)operator new(0x60uLL, (const struct std::nothrow_t *)&std::nothrow);
   v11 = v6;
-  v10 = (CDeferredCollectionSink *)v6;
+  v10.lpVtbl = v6;
   if ( v6 )
   {
-    v8 = CDeferredCollectionSink::CDeferredCollectionSink((CDeferredCollectionSink *)v6);
-    v10 = v8;
+    v8 = (struct IShellItemVtbl *)CDeferredCollectionSink::CDeferredCollectionSink((CDeferredCollectionSink *)v6);
+    v10.lpVtbl = v8;
     v11 = 0LL;
-    v7 = CDeferredCollectionSink::RuntimeClassInitialize(v8, *a2, *a3);
+    v7 = CDeferredCollectionSink::RuntimeClassInitialize((CDeferredCollectionSink *)v8, *a2, *a3);
     if ( v7 >= 0 )
     {
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v10);
-      *a1 = v8;
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v10);
+      *a1 = (CDeferredCollectionSink *)v8;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
       v7 = 0;
     }
@@ -49,6 +49,6 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDeferredCollectio
   {
     v7 = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>(&v11);
+  Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>((void **)&v11);
   return (unsigned int)v7;
 }

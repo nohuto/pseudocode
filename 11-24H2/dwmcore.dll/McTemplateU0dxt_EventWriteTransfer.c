@@ -18,8 +18,8 @@ ULONG McTemplateU0dxt_EventWriteTransfer(__int64 a1, __int64 a2, __int64 a3, ...
   __int64 v10; // [rsp+68h] [rbp-18h]
   int v11; // [rsp+A0h] [rbp+20h] BYREF
   __int64 v12; // [rsp+A8h] [rbp+28h] BYREF
-  va_list va; // [rsp+A8h] [rbp+28h]
   va_list va1; // [rsp+B0h] [rbp+30h] BYREF
+  va_list va; // [rsp+A8h] [rbp+28h]
 
   va_start(va1, a3);
   va_start(va, a3);

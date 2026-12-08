@@ -348,19 +348,19 @@
  *     ?unconditional_release_ref@?$com_ptr@UAppBackupListener@implementation@Shell@Internal@Windows@winrt@@@winrt@@AEAAXXZ
  */
 
-__int64 *__fastcall winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(__int64 *a1, __int64 *a2)
+__int64 *__fastcall winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(RTL_SRWLOCK *a1, struct IUnknown *a2)
 {
-  __int64 v4; // rax
+  IUnknownVtbl *lpVtbl; // rax
 
-  if ( a1 != a2 )
+  if ( a1 != (RTL_SRWLOCK *)a2 )
   {
-    if ( *a1 )
+    if ( a1->Ptr )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(a1);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)a1);
     }
-    v4 = *a2;
-    *a2 = 0LL;
-    *a1 = v4;
+    lpVtbl = a2->lpVtbl;
+    a2->lpVtbl = 0LL;
+    a1->Ptr = lpVtbl;
   }
-  return a1;
+  return (__int64 *)a1;
 }

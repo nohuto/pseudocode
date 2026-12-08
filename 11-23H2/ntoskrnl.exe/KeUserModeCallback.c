@@ -71,7 +71,7 @@ __int64 __fastcall KeUserModeCallback(int a1, const void *a2, unsigned int a3, _
     goto LABEL_17;
   }
   ProcessorNodeNumberByIndex = (unsigned __int16)KeGetProcessorNodeNumberByIndex(CurrentThread->IdealProcessor);
-  KernelStack = MmCreateKernelStack(16, ProcessorNodeNumberByIndex, (unsigned __int64)CurrentThread);
+  KernelStack = MmCreateKernelStack(16, ProcessorNodeNumberByIndex, CurrentThread);
   v6 = KernelStack;
   v26 = KernelStack;
   if ( !KernelStack )
@@ -86,7 +86,7 @@ __int64 __fastcall KeUserModeCallback(int a1, const void *a2, unsigned int a3, _
   *(_QWORD *)(KernelStack - 40) = CurrentThread->InitialStack;
   if ( (_BYTE)KiKernelCetEnabled )
   {
-    v17 = MmCreateKernelShadowStack((unsigned __int64)CurrentThread, 2, 16, ProcessorNodeNumberByIndex, &v24, &v23);
+    v17 = MmCreateKernelShadowStack(CurrentThread, 2, 16, ProcessorNodeNumberByIndex, &v24, &v23);
     if ( v17 < 0 )
     {
       goto LABEL_17;
@@ -147,7 +147,7 @@ LABEL_17:
   --CurrentThread->CallbackNestingLevel;
   if ( v6 )
   {
-    MmDeleteKernelStackEx(v6, 4, (__int64)CurrentThread);
+    MmDeleteKernelStackEx(v6, 4, CurrentThread);
   }
   if ( v23 )
   {

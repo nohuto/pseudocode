@@ -24,7 +24,7 @@
  *     ObReferenceObjectByPointer
  */
 
-__int64 __fastcall EtwpStopTrace(__int64 a1, _DWORD *a2, char a3)
+__int64 __fastcall EtwpStopTrace(struct _ETW_SILODRIVERSTATE *a1, _DWORD *a2, char a3)
 {
   __int64 result; // rax
   __int16 v7; // dx
@@ -45,7 +45,7 @@ __int64 __fastcall EtwpStopTrace(__int64 a1, _DWORD *a2, char a3)
   {
     CurrentThread = KeGetCurrentThread();
     CurrentThread->KernelApcDisable += v7;
-    LoggerInfoFromContext = EtwpAcquireLoggerContext(a1, (__int64)a2, (unsigned int **)&P);
+    LoggerInfoFromContext = EtwpAcquireLoggerContext((__int64)a1, (__int64)a2, (unsigned int **)&P);
     if ( LoggerInfoFromContext >= 0 )
     {
       v10 = (unsigned int *)P;
@@ -70,16 +70,12 @@ LABEL_4:
           ObReferenceObjectByPointer(v12, 0x100000u, (POBJECT_TYPE)PsThreadType, 0);
           KeResetEvent((PRKEVENT)v10 + 19);
           v13 = (unsigned int)v11;
-          if ( ExAcquireRundownProtectionCacheAwareEx(
-                 *(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(a1 + 704) + 8 * v11),
-                 1u) )
+          if ( ExAcquireRundownProtectionCacheAwareEx(a1->EtwpLoggerRundown[v11], 1u) )
           {
             LoggerInfoFromContext = EtwpStopLoggerInstance((__int64)v10);
             if ( LoggerInfoFromContext < 0 )
             {
-              ExReleaseRundownProtectionCacheAwareEx(
-                *(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(a1 + 704) + 8 * v13),
-                1u);
+              ExReleaseRundownProtectionCacheAwareEx(a1->EtwpLoggerRundown[v13], 1u);
             }
           }
           else
@@ -108,9 +104,7 @@ LABEL_4:
                 EtwpEventWriteTemplateSession(v14, &ETW_EVENT_STOP_TRACE, (__int64)v10);
               }
             }
-            ExReleaseRundownProtectionCacheAwareEx(
-              *(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(a1 + 704) + 8 * v13),
-              1u);
+            ExReleaseRundownProtectionCacheAwareEx(a1->EtwpLoggerRundown[v13], 1u);
           }
           KeLeaveCriticalRegion();
           if ( LoggerInfoFromContext >= 0 )

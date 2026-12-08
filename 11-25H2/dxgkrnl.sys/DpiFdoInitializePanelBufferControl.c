@@ -61,14 +61,14 @@ __int64 __fastcall DpiFdoInitializePanelBufferControl(struct _DEVICE_OBJECT *a1)
     v4 = g_OSTestSigningEnabled != 0;
   }
   v8 = 0;
-  DpiIsFeatureEnabled((__int64)a1, 0x2Eu, 0, &v8);
+  DpiIsFeatureEnabled(a1, 0x2Eu, 0, &v8);
   if ( (v8 & 0x10000) == 0 && !v3 && !v4 )
   {
     return 0LL;
   }
   v5 = DeviceExtension + 6456;
   if ( (int)DpiQueryMiniportInterface(
-              (__int64)a1,
+              a1,
               (__int128 *)&GUID_WDDM_INTERFACE_PANEL_BUFFER_CONTROL,
               64,
               1,

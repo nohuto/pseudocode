@@ -13,7 +13,7 @@
 
 void __fastcall HalpDmaGrowScatterMapBuffers(PHYSICAL_ADDRESS *a1, unsigned int a2)
 {
-  PMDL v3; // rax
+  struct _MDL *v3; // rax
   struct _MDL *v4; // rbx
   PVOID BaseAddress; // [rsp+50h] [rbp+18h] BYREF
 

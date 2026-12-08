@@ -15,7 +15,7 @@ void __fastcall CAccent::SetClipRegion(CBaseObject **this, struct CBaseGeometryP
 {
   int *v4; // rax
   CBaseObject *v5; // rcx
-  int v6; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v6; // [rsp+30h] [rbp+8h] BYREF
 
   if ( a2 != this[35] )
   {

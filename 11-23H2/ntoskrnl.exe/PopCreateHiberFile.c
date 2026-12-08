@@ -169,12 +169,12 @@ LABEL_8:
   if ( v5 >= 0 )
   {
     v5 = ObpReferenceObjectByHandleWithTag(
-           (int)FileHandle,
+           (ULONG_PTR)FileHandle,
            3,
-           (int)IoFileObjectType,
+           (__int64)IoFileObjectType,
            0,
            'bHoP',
-           (__int64)&FileObject,
+           &FileObject,
            0LL,
            0LL);
     if ( v5 < 0 )
@@ -217,7 +217,7 @@ LABEL_8:
             {
               KeWaitForSingleObject(&v1->Event, Executive, 0, 0, 0LL);
             }
-            v5 = PopSanityCheckHiberFile(FileHandle, (__int64)v1, &AllocationSize, (__int64 **)&P, &NumberOfBytes);
+            v5 = PopSanityCheckHiberFile(FileHandle, v1, &AllocationSize, (__int64 **)&P, &NumberOfBytes);
             if ( v5 >= 0 )
             {
               v5 = PopSetHiberFileMcb(P, (unsigned int)NumberOfBytes);

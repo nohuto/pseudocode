@@ -37,14 +37,14 @@ __int64 __fastcall KeSetEventBoostPriorityEx(__int64 a1, __int64 *a2, int *a3, s
   __int64 v20; // rbp
   int v21; // eax
   bool v22; // bl
-  int v23; // eax
+  signed int v23; // eax
   int *v25; // rcx
   int v26; // eax
   struct _SINGLE_LIST_ENTRY *Next; // rcx
   unsigned __int16 v28; // [rsp+30h] [rbp-58h]
   unsigned int v29; // [rsp+34h] [rbp-54h]
   __int64 v30; // [rsp+38h] [rbp-50h]
-  char v31; // [rsp+40h] [rbp-48h]
+  unsigned __int8 v31; // [rsp+40h] [rbp-48h]
   char v32; // [rsp+90h] [rbp+8h]
   __int64 *v33; // [rsp+98h] [rbp+10h]
 
@@ -116,7 +116,7 @@ __int64 __fastcall KeSetEventBoostPriorityEx(__int64 a1, __int64 *a2, int *a3, s
               v25 = *(int **)(v15 + 32);
               if ( (*(_BYTE *)v25 & 0x7F) == 2 )
               {
-                KiWaitSatisfyMutant(v25, v20, (__int64)CurrentPrcb);
+                KiWaitSatisfyMutant(v25, (struct _KTHREAD *)v20, CurrentPrcb);
               }
             }
           }
@@ -140,7 +140,7 @@ __int64 __fastcall KeSetEventBoostPriorityEx(__int64 a1, __int64 *a2, int *a3, s
         break;
       case 2:
         *(_BYTE *)(v15 + 17) = 5;
-        KiInsertQueueInternal(*(_QWORD *)(v15 + 24), (_QWORD *)v15);
+        KiInsertQueueInternal(*(_QWORD *)(v15 + 24), (LIST_ENTRY *)v15);
         v26 = *(_DWORD *)(a1 + 4) - 1;
         *(_DWORD *)(a1 + 4) = v26;
         if ( !v26 )
@@ -185,7 +185,7 @@ LABEL_22:
     }
     goto LABEL_26;
   }
-  v23 = KiRemoveBoostThread(CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
+  v23 = KiRemoveBoostThread(CurrentPrcb, CurrentPrcb->CurrentThread);
   if ( !a3 )
   {
 LABEL_47:
@@ -207,6 +207,6 @@ LABEL_26:
   v23 = a5;
   v10 = 1;
 LABEL_27:
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, v10, v23, v31);
+  KiExitDispatcher(CurrentPrcb, 0LL, v10, v23, v31);
   return v29;
 }

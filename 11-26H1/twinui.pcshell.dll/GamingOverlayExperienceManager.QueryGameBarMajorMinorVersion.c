@@ -13,7 +13,7 @@ _WORD *__fastcall GamingOverlayExperienceManager::QueryGameBarMajorMinorVersion(
 {
   _QWORD *v3; // rax
   _WORD *result; // rax
-  __int64 v5; // [rsp+20h] [rbp-28h] BYREF
+  struct tagRECT v5; // [rsp+20h] [rbp-28h] BYREF
   _WORD v6[2]; // [rsp+30h] [rbp-18h] BYREF
   __int16 v7; // [rsp+34h] [rbp-14h] BYREF
 

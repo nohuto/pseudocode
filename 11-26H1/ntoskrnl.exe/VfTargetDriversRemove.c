@@ -34,23 +34,24 @@ void __fastcall VfTargetDriversRemove(__int64 a1)
   __int128 v9; // xmm1
   __int128 v10; // xmm0
   __int128 v11; // xmm1
-  unsigned __int64 v12; // rbx
-  __int64 v13; // rbx
+  void *v12; // rax
+  unsigned __int64 v13; // rbx
+  __int64 v14; // rbx
   _QWORD Buffer[2]; // [rsp+20h] [rbp-49h] BYREF
-  __int128 v15; // [rsp+30h] [rbp-39h] BYREF
-  __int64 v16; // [rsp+40h] [rbp-29h]
-  _OWORD v17[4]; // [rsp+50h] [rbp-19h] BYREF
-  void *v18; // [rsp+90h] [rbp+27h]
+  __int128 v16; // [rsp+30h] [rbp-39h] BYREF
+  __int64 v17; // [rsp+40h] [rbp-29h]
+  _OWORD v18[4]; // [rsp+50h] [rbp-19h] BYREF
+  void *v19; // [rsp+90h] [rbp+27h]
 
-  memset_0(v17, 0, 0x48uLL);
+  memset_0(v18, 0, 0x48uLL);
   if ( !VfSafeMode && ViTargetInitialized )
   {
     v2 = *(_QWORD *)(a1 + 48);
     v3 = 0LL;
-    v15 = 0LL;
     v16 = 0LL;
-    BYTE12(v15) = 4;
-    v4 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v15, v2, 1LL);
+    v17 = 0LL;
+    BYTE12(v16) = 4;
+    v4 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v16, v2, 1LL);
     v6 = v4;
     if ( v4 )
     {
@@ -70,15 +71,15 @@ void __fastcall VfTargetDriversRemove(__int64 a1)
         *(_QWORD *)(v6 + 48) = 0LL;
       }
       v9 = *(_OWORD *)(v6 + 16);
-      v17[0] = *(_OWORD *)v6;
+      v18[0] = *(_OWORD *)v6;
       v10 = *(_OWORD *)(v6 + 32);
-      v17[1] = v9;
+      v18[1] = v9;
       v11 = *(_OWORD *)(v6 + 48);
-      v17[2] = v10;
-      *(_QWORD *)&v10 = *(_QWORD *)(v6 + 64);
-      v17[3] = v11;
-      v18 = (void *)v10;
-      if ( (_QWORD)v10 )
+      v18[2] = v10;
+      v12 = *(void **)(v6 + 64);
+      v18[3] = v11;
+      v19 = v12;
+      if ( v12 )
       {
         --dword_140F09680;
       }
@@ -86,28 +87,28 @@ void __fastcall VfTargetDriversRemove(__int64 a1)
       Buffer[1] = 1LL;
       if ( dword_140F09678 == 1 )
       {
-        v12 = 0LL;
+        v13 = 0LL;
       }
       else
       {
-        v12 = (v2 >> 12) % (unsigned int)dword_140F09678;
+        v13 = (v2 >> 12) % (unsigned int)dword_140F09678;
       }
-      ViAvlRaiseIrqlSafe((__int64)&v15);
-      v13 = 192 * v12;
-      ViAvlAcquireTableLockAtDpcLevelSafe(v13 + qword_140F09670, (__int64)&v15);
-      RtlDeleteElementGenericTableAvl((PRTL_AVL_TABLE)(v13 + qword_140F09670), Buffer);
+      ViAvlRaiseIrqlSafe((__int64)&v16);
+      v14 = 192 * v13;
+      ViAvlAcquireTableLockAtDpcLevelSafe(v14 + qword_140F09670, (__int64)&v16);
+      RtlDeleteElementGenericTableAvl((PRTL_AVL_TABLE)(v14 + qword_140F09670), Buffer);
       _InterlockedDecrement64(&qword_140F09668);
-      v3 = *(_SLIST_ENTRY **)(v13 + qword_140F09670 + 112);
-      *(_QWORD *)(v13 + qword_140F09670 + 112) = 0LL;
-      ViAvlReleaseTableLockFromDpcLevel(v13 + qword_140F09670, (__int64)&v15);
+      v3 = *(_SLIST_ENTRY **)(v14 + qword_140F09670 + 112);
+      *(_QWORD *)(v14 + qword_140F09670 + 112) = 0LL;
+      ViAvlReleaseTableLockFromDpcLevel(v14 + qword_140F09670, (__int64)&v16);
     }
-    VfAvlCleanupLockContext((__int64)&v15, v5);
+    VfAvlCleanupLockContext((__int64)&v16, v5);
     if ( v3 )
     {
-      VfThunkRemoveTargetNotify((void **)v17);
-      if ( v18 )
+      VfThunkRemoveTargetNotify((void **)v18);
+      if ( v19 )
       {
-        ViTargetDriversFreeVerifiedData(v18);
+        ViTargetDriversFreeVerifiedData(v19);
       }
       if ( dword_140F0967C == 1 )
       {

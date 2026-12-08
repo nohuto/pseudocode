@@ -86,7 +86,7 @@ __int64 __fastcall CProjectionManager::_DoStartProjecting(
   __int64 *v51; // rcx
   char v52; // di
   __int64 v53; // rdx
-  __int64 (__fastcall *v54)(struct IImmersiveApplication *, struct IImmersiveMonitor **); // rdi
+  __int64 (__fastcall *v54)(struct IImmersiveApplication *, IUnknown **); // rdi
   __int64 v55; // rdx
   int v56; // eax
   __int64 v57; // rdx
@@ -98,7 +98,7 @@ __int64 __fastcall CProjectionManager::_DoStartProjecting(
   struct IUnknown *v64; // [rsp+40h] [rbp-C0h] BYREF
   struct IImmersiveMonitor *v65; // [rsp+48h] [rbp-B8h] BYREF
   struct IImmersiveMonitor *v66; // [rsp+50h] [rbp-B0h] BYREF
-  struct IImmersiveMonitor *v67; // [rsp+58h] [rbp-A8h] BYREF
+  IUnknown *v67; // [rsp+58h] [rbp-A8h] BYREF
   void *v68; // [rsp+60h] [rbp-A0h] BYREF
   int v69; // [rsp+68h] [rbp-98h] BYREF
   int CachedScreenMode; // [rsp+6Ch] [rbp-94h] BYREF
@@ -115,7 +115,7 @@ __int64 __fastcall CProjectionManager::_DoStartProjecting(
 
   v8 = (struct IImmersiveApplication *)a2;
   v71 = (struct IImmersiveApplication *)a2;
-  v67 = a4;
+  v67 = (IUnknown *)a4;
   wil::ActivityBase<ProjectionManagerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<ProjectionManagerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
     (struct wil::details::IFailureCallback *)v79,
     (__int64)"_DoStartProjectingActivity");
@@ -260,7 +260,7 @@ LABEL_25:
     v65 = 0LL;
     if ( !a3 )
     {
-      Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)&v65, (__int64)v67);
+      Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)&v65, v67);
       goto LABEL_62;
     }
     v34 = *(__int64 (__fastcall **)(struct IImmersiveApplication *, struct IImmersiveMonitor **))(*(_QWORD *)a3 + 232LL);
@@ -470,13 +470,13 @@ LABEL_62:
     ProjectionManagerTelemetry::TraceDbgMsg<unsigned short const (&)[97]>(L"CProjectionManager::_DoStartProjecting - speci"
                                                                            "fiedTargetDisplay != nullptr");
     v67 = 0LL;
-    v54 = *(__int64 (__fastcall **)(struct IImmersiveApplication *, struct IImmersiveMonitor **))(*(_QWORD *)v8 + 232LL);
+    v54 = *(__int64 (__fastcall **)(struct IImmersiveApplication *, IUnknown **))(*(_QWORD *)v8 + 232LL);
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v67);
     Monitor = v54(v8, &v67);
     if ( Monitor >= 0 )
     {
       v78[0] = 0;
-      Monitor = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *, struct IImmersiveMonitor *, _DWORD *))(*(_QWORD *)v67 + 96LL))(
+      Monitor = ((__int64 (__fastcall *)(IUnknown *, struct IImmersiveMonitor *, _DWORD *))v67->lpVtbl[4].QueryInterface)(
                   v67,
                   v66,
                   v78);

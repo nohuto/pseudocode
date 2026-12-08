@@ -45,22 +45,22 @@ __int64 __fastcall RtlpNewSecurityObject(
         unsigned int a5,
         char a6,
         unsigned int a7,
-        __int64 a8,
+        PSECURITY_SUBJECT_CONTEXT a8,
         GENERIC_MAPPING *a9,
         __int64 a10)
 {
-  unsigned __int8 *v10; // r12
-  unsigned __int8 *v11; // rbx
+  ACL *v10; // r12
+  ACL *v11; // rbx
   _OWORD *v12; // r11
-  unsigned __int8 *v13; // r10
-  unsigned __int8 *v14; // r15
-  unsigned __int8 *v15; // r13
+  ACL *v13; // r10
+  ACL *v14; // r15
+  ACL *v15; // r13
   char v16; // r9
   __int16 v17; // ax
   char v18; // di
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v20; // r8
-  __int64 v21; // rdx
+  unsigned int *ClientToken; // r8
+  unsigned int *PrimaryToken; // rdx
   unsigned __int8 *v22; // rdi
   unsigned __int16 *v23; // r14
   unsigned __int8 *v24; // rsi
@@ -79,12 +79,12 @@ __int64 __fastcall RtlpNewSecurityObject(
   char *v37; // r13
   __int64 v38; // rax
   __int64 v39; // r8
-  unsigned __int8 *v40; // r12
+  ACL *v40; // r12
   __int64 v41; // r8
   __int16 v42; // cx
   char *v43; // rdx
   unsigned int *v44; // rax
-  unsigned __int8 *v45; // rdx
+  ACL *v45; // rdx
   __int64 v46; // r15
   char *v47; // rax
   char v48; // r13
@@ -107,7 +107,7 @@ __int64 __fastcall RtlpNewSecurityObject(
   __int16 v65; // dx
   int v66; // r9d
   int v67; // r8d
-  unsigned __int8 *v68; // r15
+  ACL *v68; // r15
   UCHAR *v69; // rdi
   int v70; // esi
   unsigned __int8 v71; // r13
@@ -173,7 +173,7 @@ __int64 __fastcall RtlpNewSecurityObject(
   _OWORD *v131; // rdx
   int v132; // r14d
   __int16 v133; // si
-  unsigned __int8 *v134; // r12
+  ACL *v134; // r12
   UCHAR *v135; // rdi
   int v136; // esi
   char *v137; // r9
@@ -228,15 +228,15 @@ __int64 __fastcall RtlpNewSecurityObject(
   GENERIC_MAPPING *GenericMapping; // rsi
   __int16 v188; // cx
   unsigned int v189; // ecx
-  char *v190; // rdx
+  ACL *v190; // rdx
   char v191; // al
   __int64 v192; // rax
   __int16 v193; // ax
   __int64 v194; // rax
   __int16 v195; // ax
   __int64 v196; // rax
-  PGENERIC_MAPPING v197; // r8
-  PGENERIC_MAPPING v198; // r8
+  GENERIC_MAPPING *v197; // r8
+  GENERIC_MAPPING *v198; // r8
   int v199; // ecx
   int v200; // eax
   __int64 v201; // rax
@@ -291,15 +291,15 @@ __int64 __fastcall RtlpNewSecurityObject(
   int v250; // [rsp+108h] [rbp-8h] BYREF
   _OWORD *v251; // [rsp+110h] [rbp+0h]
   PGENERIC_MAPPING v252; // [rsp+118h] [rbp+8h]
-  unsigned __int8 *v253; // [rsp+120h] [rbp+10h]
+  ACL *v253; // [rsp+120h] [rbp+10h]
   PSECURITY_SUBJECT_CONTEXT SubjectSecurityContext; // [rsp+128h] [rbp+18h]
   __int64 v255; // [rsp+130h] [rbp+20h]
   PVOID SecurityDescriptor; // [rsp+138h] [rbp+28h] BYREF
-  unsigned __int8 *v257; // [rsp+140h] [rbp+30h]
+  __int64 v257; // [rsp+140h] [rbp+30h]
   PSID Sid1; // [rsp+148h] [rbp+38h]
   __int64 v259; // [rsp+150h] [rbp+40h]
   ACL *p_Acl; // [rsp+158h] [rbp+48h]
-  unsigned __int8 *v261; // [rsp+160h] [rbp+50h]
+  ACL *v261; // [rsp+160h] [rbp+50h]
   PVOID v262; // [rsp+168h] [rbp+58h] BYREF
   PVOID v263; // [rsp+170h] [rbp+60h]
   PVOID v264; // [rsp+178h] [rbp+68h] BYREF
@@ -344,7 +344,7 @@ __int64 __fastcall RtlpNewSecurityObject(
   p_Acl = &Acl;
   v251 = a2;
   v255 = a1;
-  SubjectSecurityContext = (PSECURITY_SUBJECT_CONTEXT)a8;
+  SubjectSecurityContext = a8;
   P = 0LL;
   v225 = 0LL;
   v250 = 0;
@@ -393,32 +393,32 @@ __int64 __fastcall RtlpNewSecurityObject(
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)(a8 + 16) + 48LL), 1u);
-    if ( *(_QWORD *)a8 )
+    ExAcquireResourceSharedLite(*((PERESOURCE *)a8->PrimaryToken + 6), 1u);
+    if ( a8->ClientToken )
     {
       v103 = KeGetCurrentThread();
       --v103->KernelApcDisable;
-      ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)a8 + 48LL), 1u);
+      ExAcquireResourceSharedLite(*((PERESOURCE *)a8->ClientToken + 6), 1u);
     }
-    v20 = *(_QWORD *)a8;
-    if ( *(_QWORD *)a8 )
+    ClientToken = (unsigned int *)a8->ClientToken;
+    if ( a8->ClientToken )
     {
-      if ( *(_DWORD *)(a8 + 8) == 1 )
+      if ( a8->ImpersonationLevel == SecurityIdentification )
       {
         v224 = 1;
       }
     }
     else
     {
-      v20 = *(_QWORD *)(a8 + 16);
+      ClientToken = (unsigned int *)a8->PrimaryToken;
     }
-    v21 = *(_QWORD *)(a8 + 16);
-    v22 = *(unsigned __int8 **)(v20 + 168);
-    v23 = *(unsigned __int16 **)(v20 + 184);
-    v24 = *(unsigned __int8 **)(v21 + 168);
-    v25 = *(unsigned __int8 **)(*(_QWORD *)(v20 + 152) + 16LL * *(unsigned int *)(v20 + 144));
-    v26 = *(unsigned __int8 **)(*(_QWORD *)(v21 + 152) + 16LL * *(unsigned int *)(v21 + 144));
-    TokenIntegrity = (unsigned __int8 **)SepLocateTokenIntegrity(v20);
+    PrimaryToken = (unsigned int *)a8->PrimaryToken;
+    v22 = (unsigned __int8 *)*((_QWORD *)ClientToken + 21);
+    v23 = (unsigned __int16 *)*((_QWORD *)ClientToken + 23);
+    v24 = (unsigned __int8 *)*((_QWORD *)PrimaryToken + 21);
+    v25 = *(unsigned __int8 **)(*((_QWORD *)ClientToken + 19) + 16LL * ClientToken[36]);
+    v26 = *(unsigned __int8 **)(*((_QWORD *)PrimaryToken + 19) + 16LL * PrimaryToken[36]);
+    TokenIntegrity = (unsigned __int8 **)SepLocateTokenIntegrity((__int64)ClientToken);
     if ( TokenIntegrity )
     {
       v28 = *TokenIntegrity;
@@ -427,7 +427,7 @@ __int64 __fastcall RtlpNewSecurityObject(
     {
       v28 = (unsigned __int8 *)SepDefaultMandatorySid;
     }
-    TokenTrustLevel = SepLocateTokenTrustLevel((__int64 *)SubjectSecurityContext);
+    TokenTrustLevel = SepLocateTokenTrustLevel(SubjectSecurityContext);
     v30 = (unsigned __int8 *)TokenTrustLevel;
     if ( TokenTrustLevel )
     {
@@ -477,14 +477,14 @@ __int64 __fastcall RtlpNewSecurityObject(
     Sid1 = v37;
     memmove(v37, v28, v36);
     v38 = v28[1];
-    v14 = (unsigned __int8 *)&v37[4 * v38 + 8];
+    v14 = (ACL *)&v37[4 * v38 + 8];
     v253 = v14;
     if ( v30 )
     {
       v39 = v30[1];
       v265 = &v37[4 * v38 + 8];
       memmove(v265, v30, 4 * v39 + 8);
-      v14 += 4 * v30[1] + 8;
+      v14 = (ACL *)((char *)v14 + 4 * v30[1] + 8);
       v253 = v14;
       v15 = 0LL;
     }
@@ -497,7 +497,7 @@ __int64 __fastcall RtlpNewSecurityObject(
     {
       v11 = v14;
       memmove(v14, v22, 4LL * v22[1] + 8);
-      v14 += 4 * v22[1] + 8;
+      v14 = (ACL *)((char *)v14 + 4 * v22[1] + 8);
       v253 = v14;
     }
     else
@@ -505,15 +505,15 @@ __int64 __fastcall RtlpNewSecurityObject(
       v11 = 0LL;
     }
     memmove(v14, v26, 4LL * v26[1] + 8);
-    v40 = &v14[4 * v26[1] + 8];
+    v40 = (ACL *)((char *)v14 + 4 * v26[1] + 8);
     v261 = v40;
     if ( v24 )
     {
       v41 = v24[1];
-      v257 = v40;
+      v257 = (__int64)v40;
       v15 = v40;
       memmove(v40, v24, 4 * v41 + 8);
-      v40 += 4 * v24[1] + 8;
+      v40 = (ACL *)((char *)v40 + 4 * v24[1] + 8);
       v261 = v40;
     }
     else
@@ -540,7 +540,7 @@ __int64 __fastcall RtlpNewSecurityObject(
     v12 = v251;
     v16 = v229;
     v18 = v224;
-    v13 = (unsigned __int8 *)v263;
+    v13 = (ACL *)v263;
   }
   v42 = *((_WORD *)v12 + 1);
   if ( v42 < 0 )
@@ -648,7 +648,7 @@ LABEL_43:
   }
   if ( *(__int16 *)(v46 + 2) >= 0 )
   {
-    v11 = *(unsigned __int8 **)(v46 + 16);
+    v11 = *(ACL **)(v46 + 16);
   }
   else
   {
@@ -657,7 +657,7 @@ LABEL_43:
     {
       goto LABEL_436;
     }
-    v11 = (unsigned __int8 *)(v46 + v204);
+    v11 = (ACL *)(v46 + v204);
   }
 LABEL_46:
   v249 = v11;
@@ -701,14 +701,14 @@ LABEL_47:
   {
     if ( v42 >= 0 )
     {
-      v10 = (unsigned __int8 *)*((_QWORD *)v12 + 3);
+      v10 = (ACL *)*((_QWORD *)v12 + 3);
     }
     else
     {
       v105 = *((unsigned int *)v12 + 3);
       if ( (_DWORD)v105 )
       {
-        v10 = (unsigned __int8 *)v12 + v105;
+        v10 = (ACL *)((char *)v12 + v105);
       }
     }
   }
@@ -765,7 +765,7 @@ LABEL_56:
             (char *)v248,
             (__int64)v249,
             (__int64)v253,
-            (__int64)v257,
+            v257,
             (__int64)v252,
             2,
             v259,
@@ -894,14 +894,14 @@ LABEL_70:
   {
     if ( v65 >= 0 )
     {
-      v68 = (unsigned __int8 *)*((_QWORD *)v12 + 3);
+      v68 = (ACL *)*((_QWORD *)v12 + 3);
     }
     else
     {
       v106 = *((unsigned int *)v12 + 3);
       if ( (_DWORD)v106 )
       {
-        v68 = (unsigned __int8 *)v12 + v106;
+        v68 = (ACL *)((char *)v12 + v106);
       }
       else
       {
@@ -964,7 +964,7 @@ LABEL_78:
               (char *)v248,
               (__int64)v249,
               (__int64)v253,
-              (__int64)v257,
+              v257,
               (__int64)v252,
               2,
               v259,
@@ -1490,7 +1490,7 @@ LABEL_176:
               }
               v59 = RtlpInheritAcl2(
                       v116,
-                      (unsigned __int8 *)v114,
+                      v114,
                       v83,
                       a6,
                       1u,
@@ -1498,7 +1498,7 @@ LABEL_176:
                       (char *)v248,
                       (__int64)v249,
                       (__int64)v253,
-                      (__int64)v257,
+                      v257,
                       (__int64)v252,
                       3,
                       v259,
@@ -1549,7 +1549,7 @@ LABEL_185:
           v122 = (ACL *)P;
           v123 = RtlpCombineAcls(
                    (unsigned __int8 *)P,
-                   (unsigned __int8 *)v120,
+                   v120,
                    (unsigned __int8 *)v225,
                    (unsigned __int8 *)v225,
                    (unsigned __int8 *)v264,
@@ -1644,14 +1644,14 @@ LABEL_487:
           {
             if ( v133 >= 0 )
             {
-              v134 = (unsigned __int8 *)*((_QWORD *)v251 + 4);
+              v134 = (ACL *)*((_QWORD *)v251 + 4);
             }
             else
             {
               v192 = *((unsigned int *)v251 + 4);
               if ( (_DWORD)v192 )
               {
-                v134 = (unsigned __int8 *)v251 + v192;
+                v134 = (ACL *)((char *)v251 + v192);
               }
               else
               {
@@ -1714,7 +1714,7 @@ LABEL_210:
                       (char *)v248,
                       (__int64)v249,
                       (__int64)v253,
-                      (__int64)v257,
+                      v257,
                       (__int64)v252,
                       1,
                       v259,
@@ -1853,7 +1853,7 @@ LABEL_231:
               RequiredPrivileges.PrivilegeCount = 1;
               RequiredPrivileges.Control = 1;
               v215 = SePrivilegeCheck(&RequiredPrivileges, v143, 1);
-              SePrivilegedServiceAuditAlarm(0LL, (__int64 *)v143, &RequiredPrivileges.PrivilegeCount, v215);
+              SePrivilegedServiceAuditAlarm(0LL, v143, &RequiredPrivileges.PrivilegeCount, v215);
               if ( !v215 )
               {
                 v166 = (unsigned __int16 *)v223;
@@ -1877,7 +1877,7 @@ LABEL_231:
               RequiredPrivileges.Control = 1;
               RequiredPrivileges.Privilege[0].Attributes = 0;
               v216 = SePrivilegeCheck(&RequiredPrivileges, v143, 1);
-              SePrivilegedServiceAuditAlarm(0LL, (__int64 *)v143, &RequiredPrivileges.PrivilegeCount, v216);
+              SePrivilegedServiceAuditAlarm(0LL, v143, &RequiredPrivileges.PrivilegeCount, v216);
               if ( !v216 )
               {
                 v166 = (unsigned __int16 *)v223;
@@ -2169,14 +2169,14 @@ LABEL_488:
           AccessStatus = 0;
           v59 = RtlpNewSecurityObject(
                   v255,
-                  0,
-                  (unsigned int)&SecurityDescriptor,
+                  0LL,
+                  &SecurityDescriptor,
                   v259,
                   a5,
                   a6,
                   v128 | 1,
-                  (__int64)SubjectSecurityContext,
-                  (__int64)v252,
+                  SubjectSecurityContext,
+                  v252,
                   v266);
           if ( v59 >= 0 )
           {
@@ -2185,14 +2185,14 @@ LABEL_488:
             {
               if ( v188 >= 0 )
               {
-                v190 = (char *)*((_QWORD *)SecurityDescriptor + 4);
+                v190 = (ACL *)*((_QWORD *)SecurityDescriptor + 4);
               }
               else
               {
                 v189 = *((_DWORD *)SecurityDescriptor + 4);
                 if ( v189 )
                 {
-                  v190 = (char *)SecurityDescriptor + v189;
+                  v190 = (ACL *)((char *)SecurityDescriptor + v189);
                 }
                 else
                 {
@@ -2204,7 +2204,7 @@ LABEL_488:
             {
               v190 = 0LL;
             }
-            v191 = RtlpOwnerAcesPresent(0x10u, (__int64)v190);
+            v191 = RtlpOwnerAcesPresent(0x10u, v190);
             v144 = AccessMode;
             if ( v191
               && !SeAccessCheck(

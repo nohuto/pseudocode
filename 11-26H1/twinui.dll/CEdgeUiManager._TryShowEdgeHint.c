@@ -27,7 +27,7 @@ __int64 __fastcall CEdgeUiManager::_TryShowEdgeHint(
         struct tagPOINT Point,
         struct IUnknown *a6)
 {
-  bool *v8; // r12
+  struct IUnknown *v8; // r12
   bool v9; // r14
   HWND v10; // rax
   int TargetApplicationFromPoint; // eax
@@ -43,7 +43,7 @@ __int64 __fastcall CEdgeUiManager::_TryShowEdgeHint(
   __int64 v21; // r9
   int v22; // ebx
   int v23; // eax
-  struct IUnknown *v25; // rbx
+  IUnknown *v25; // rbx
   struct IImmersiveApplication *v26; // rcx
   struct IUnknown *v27; // [rsp+30h] [rbp-50h] BYREF
   struct IImmersiveApplication *v28; // [rsp+38h] [rbp-48h] BYREF
@@ -58,7 +58,7 @@ __int64 __fastcall CEdgeUiManager::_TryShowEdgeHint(
   int v37; // [rsp+D8h] [rbp+58h] BYREF
 
   LOBYTE(v37) = a4;
-  v8 = (bool *)a6;
+  v8 = a6;
   LOBYTE(a6->lpVtbl) = 0;
   v9 = 0;
   v28 = 0LL;
@@ -225,11 +225,11 @@ LABEL_39:
     goto LABEL_39;
   }
 LABEL_40:
-  *v8 = v9;
+  LOBYTE(v8->lpVtbl) = v9;
   if ( v25 )
   {
     v27 = 0LL;
-    ((void (__fastcall *)(struct IUnknown *))v25->lpVtbl->Release)(v25);
+    ((void (__fastcall *)(IUnknown *))v25->lpVtbl->Release)(v25);
   }
   v26 = v28;
   if ( v28 )

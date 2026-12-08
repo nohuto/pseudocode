@@ -52,8 +52,8 @@ __int64 __fastcall EfsFileControl(
         PVOID *a26)
 {
   _UNKNOWN **v26; // rax
-  unsigned __int64 v28; // rsi
-  unsigned __int64 v29; // r14
+  PDEVICE_OBJECT v28; // rsi
+  PDEVICE_OBJECT v29; // r14
   bool *v30; // r15
   unsigned int v31; // r9d
   unsigned int v32; // r8d
@@ -65,10 +65,10 @@ __int64 __fastcall EfsFileControl(
   bool v38; // si
   __int64 *v39; // rcx
   int v40; // eax
-  _QWORD *v41; // rcx
-  __int64 *v42; // rcx
+  _DRIVER_OBJECT *v41; // rcx
+  __int64 *p_DriverObject; // rcx
   int fixed; // eax
-  _QWORD *v44; // rcx
+  _DRIVER_OBJECT *DriverObject; // rcx
   char v45; // di
   int v46; // esi
   void *v47; // r14
@@ -81,12 +81,12 @@ __int64 __fastcall EfsFileControl(
   __int128 v55; // [rsp+88h] [rbp-70h]
   __int128 v56; // [rsp+98h] [rbp-60h]
   int v57; // [rsp+A8h] [rbp-50h]
-  unsigned __int64 v58; // [rsp+B0h] [rbp-48h]
+  PDEVICE_OBJECT v58; // [rsp+B0h] [rbp-48h]
   _UNKNOWN *retaddr; // [rsp+F8h] [rbp+0h] BYREF
   char v60; // [rsp+100h] [rbp+8h]
 
   v26 = &retaddr;
-  v28 = (unsigned __int64)a1;
+  v28 = a1;
   memset(Size, 0, sizeof(Size));
   v52 = 0;
   v54 = 0LL;
@@ -126,7 +126,7 @@ LABEL_126:
     EfspTraceLogAssert((__int64)a1, 5, v32, v31);
     goto LABEL_127;
   }
-  v33 = EfspValidateAndParseFsctl(v28, a2, &v49, (__int64)&v54);
+  v33 = EfspValidateAndParseFsctl((unsigned __int64)v28, a2, &v49, (__int64)&v54);
   if ( v33 < 0 )
   {
     goto LABEL_127;
@@ -136,7 +136,7 @@ LABEL_126:
   {
     v29 = v28;
     v58 = v28;
-    LOBYTE(a1) = *(_BYTE *)(v28 + 6);
+    LOBYTE(a1) = BYTE2(v28->ReferenceCount);
     *a22 = (char)a1;
   }
   v36 = DWORD2(v54);
@@ -299,10 +299,10 @@ LABEL_115:
       }
       if ( (unsigned int)Feature_EfsLibMemoryLeaks__private_IsEnabledDeviceUsageNoInline() )
       {
-        v42 = (__int64 *)(v29 + 8);
+        p_DriverObject = (__int64 *)&v29->DriverObject;
         if ( !v29 )
         {
-          v42 = 0LL;
+          p_DriverObject = 0LL;
         }
         fixed = SetEfsData_Ge_Fix_EfsLibMemoryLeaks(
                   (__int64)&v54,
@@ -310,7 +310,7 @@ LABEL_115:
                   a5,
                   a9,
                   a11,
-                  v42,
+                  p_DriverObject,
                   a20,
                   DeviceObject,
                   a24,
@@ -321,13 +321,13 @@ LABEL_115:
       {
         if ( v29 )
         {
-          v44 = *(_QWORD **)(v29 + 8);
+          DriverObject = v29->DriverObject;
         }
         else
         {
-          v44 = 0LL;
+          DriverObject = 0LL;
         }
-        fixed = SetEfsData((__int64)&v54, a7, a5, a9, a11, v44, a20, DeviceObject, a24, a25, a26);
+        fixed = SetEfsData((__int64)&v54, a7, a5, a9, a11, DriverObject, a20, DeviceObject, a24, a25, a26);
       }
       v33 = fixed;
 LABEL_79:
@@ -336,11 +336,9 @@ LABEL_79:
       {
         *a22 = 0;
       }
-      if ( (unsigned int)Feature_EfsLibMemoryLeaks__private_IsEnabledDeviceUsageNoInline()
-        && v29
-        && *(_QWORD *)(v29 + 8) )
+      if ( (unsigned int)Feature_EfsLibMemoryLeaks__private_IsEnabledDeviceUsageNoInline() && v29 && v29->DriverObject )
       {
-        FreeContextDataBlock((PVOID *)(v29 + 8));
+        FreeContextDataBlock((PVOID *)&v29->DriverObject);
       }
       goto LABEL_127;
     }
@@ -357,7 +355,7 @@ LABEL_47:
         }
         if ( (unsigned int)Feature_EfsLibMemoryLeaks__private_IsEnabledDeviceUsageNoInline() )
         {
-          v39 = (__int64 *)(v29 + 8);
+          v39 = (__int64 *)&v29->DriverObject;
           if ( !v29 )
           {
             v39 = 0LL;
@@ -379,7 +377,7 @@ LABEL_47:
         {
           if ( v29 )
           {
-            v41 = *(_QWORD **)(v29 + 8);
+            v41 = v29->DriverObject;
           }
           else
           {

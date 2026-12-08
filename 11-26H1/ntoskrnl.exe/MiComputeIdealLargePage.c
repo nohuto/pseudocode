@@ -21,7 +21,7 @@ char __fastcall MiComputeIdealLargePage(__int64 a1, unsigned __int64 a2, unsigne
   unsigned __int64 v12; // r12
   unsigned __int64 v13; // r13
   __int64 v14; // r11
-  __int64 p_Blink; // rbp
+  _KPROCESS *v15; // rbp
   __int64 v16; // rbx
   volatile signed __int64 *v17; // r9
   __int64 v18; // r8
@@ -64,10 +64,10 @@ char __fastcall MiComputeIdealLargePage(__int64 a1, unsigned __int64 a2, unsigne
       v28 = v6;
       if ( VadPte != v27 || a3 < v13 )
       {
-        p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
+        v15 = (_KPROCESS *)((char *)Process + 1024);
         v16 = -1LL;
-        v30 = MiLockWorkingSetShared(p_Blink);
-        v17 = MiLockLowestValidPageTableEx(p_Blink, VadPte, v29, 0);
+        v30 = MiLockWorkingSetShared(v15);
+        v17 = MiLockLowestValidPageTableEx((__int64)v15, VadPte, v29, 0);
         if ( v17 == (volatile signed __int64 *)(((VadPte >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) )
         {
           v18 = 128LL;
@@ -114,9 +114,9 @@ char __fastcall MiComputeIdealLargePage(__int64 a1, unsigned __int64 a2, unsigne
           }
         }
 LABEL_24:
-        MiUnlockPageTableInternal(p_Blink, (unsigned __int64)v17);
+        MiUnlockPageTableInternal((__int64)v15, (unsigned __int64)v17);
         LOBYTE(v24) = v30;
-        LOBYTE(v6) = MiUnlockWorkingSetShared(p_Blink, v24);
+        MiUnlockWorkingSetShared((__int64)v15, v24);
         if ( v16 != -1 )
         {
           LOBYTE(v6) = v26;

@@ -1940,7 +1940,7 @@ LABEL_33:
       {
         As = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                v24,
-               &_ImageBase,
+               (HMODULE)&_ImageBase,
                v1512);
         goto LABEL_36;
       }
@@ -3408,7 +3408,7 @@ LABEL_164:
                                           }
                                           v1616 = 0LL;
                                           g_WarbirdNotificationInformation = v1487;
-                                          ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+                                          ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
                                           v127 = 0LL;
                                           if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
                                           {
@@ -9589,7 +9589,7 @@ LABEL_95:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x4F9,
-      (unsigned int)"pcshell\\twinui\\launchertipcontextmenu\\lib\\launchertipcontextmenu.cpp",
+      (__int64)"pcshell\\twinui\\launchertipcontextmenu\\lib\\launchertipcontextmenu.cpp",
       v6);
   }
 }

@@ -13,21 +13,21 @@
 
 int __fastcall StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
         char *a1,
-        int *a2)
+        _EVENT_DATA_DESCRIPTOR *a2)
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
   __int64 v6; // r9
-  int v7; // edx
+  int Ptr; // edx
   char v9; // [rsp+50h] [rbp+18h] BYREF
   int v10; // [rsp+58h] [rbp+20h] BYREF
 
   v4 = FileExplorerLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v4 > 5u )
   {
-    v7 = *a2;
+    Ptr = a2->Ptr;
     v9 = *a1;
-    v10 = v7;
+    v10 = Ptr;
     LODWORD(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<4>>(
                     (__int64)v4,
                     byte_1806A1D9B,

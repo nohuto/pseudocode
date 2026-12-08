@@ -10,7 +10,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf39856c2___(__int64 a1)
+__int64 __fastcall wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf39856c2___(HSTRING_HEADER *a1)
 {
   __int64 *v2; // rbx
   unsigned __int64 v3; // rdi
@@ -26,9 +26,9 @@ __int64 __fastcall wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf398
   unsigned __int64 v14; // rdi
   __int64 v15; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = (__int64 *)(*(_QWORD *)a1 + 216LL);
-  v3 = *(_QWORD *)(a1 + 8);
-  if ( v3 >= *(_QWORD *)(*(_QWORD *)a1 + 224LL) || *v2 > v3 )
+  v2 = (__int64 *)((char *)a1->Reserved.Reserved1 + 216);
+  v3 = *(_QWORD *)&a1->Reserved.Reserved2[8];
+  if ( v3 >= *((_QWORD *)a1->Reserved.Reserved1 + 28) || *v2 > v3 )
   {
     v4 = 0LL;
     v5 = 0;
@@ -38,7 +38,7 @@ __int64 __fastcall wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf398
     v5 = 1;
     v4 = 0LL;
   }
-  v6 = *(_QWORD *)(*(_QWORD *)a1 + 232LL);
+  v6 = *((_QWORD *)a1->Reserved.Reserved1 + 29);
   if ( v5 )
   {
     v14 = 0xCCCCCCCCCCCCCCCDuLL * ((__int64)(v3 - *v2) >> 3);
@@ -93,6 +93,6 @@ __int64 __fastcall wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf398
     }
   }
   v2[1] += 40LL;
-  ***(_QWORD ***)(a1 + 16) = *(_QWORD *)(*(_QWORD *)a1 + 296LL);
+  ***(_QWORD ***)&a1->Reserved.Reserved2[16] = *((_QWORD *)a1->Reserved.Reserved1 + 37);
   return 0LL;
 }

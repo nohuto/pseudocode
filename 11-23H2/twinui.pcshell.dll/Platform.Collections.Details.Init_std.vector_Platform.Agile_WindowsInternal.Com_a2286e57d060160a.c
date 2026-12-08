@@ -27,7 +27,7 @@ void __fastcall Platform::Collections::Details::Init<std::vector<Platform::Agile
   try
   {
     v4 = std::make_shared<unsigned int,int>(&v9, &Exception);
-    std::shared_ptr<KBViewInfo>::operator=(a1, v4);
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, v4);
     if ( v10 )
     {
       std::_Ref_count_base::_Decref(v10);

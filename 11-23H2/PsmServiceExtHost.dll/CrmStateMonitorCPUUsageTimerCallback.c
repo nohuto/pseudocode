@@ -52,7 +52,7 @@ void __fastcall CrmStateMonitorCPUUsageTimerCallback(
   }
   LODWORD(Context[2].Ptr) = 0;
   RtlReleaseSRWLockExclusive(Context + 1);
-  CrmLogStateMonitorStateSet((int *)Context, (__int64)v11);
+  CrmLogStateMonitorStateSet(Context, (__int64)v11);
   Context[14].Ptr = SystemInformation;
   Context[13].Ptr = (PVOID)InterruptTime;
 }

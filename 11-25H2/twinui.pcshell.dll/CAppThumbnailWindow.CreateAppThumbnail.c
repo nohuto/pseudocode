@@ -225,7 +225,7 @@ LABEL_129:
   v24 = winrt::com_ptr<Windows::UI::Composition::ICompositor>::as<winrt::Windows::UI::Composition::Compositor>(
           v54,
           &v51);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 48, v24);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 48, v24);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v51);
   v43 = 0LL;
   v25 = (*(__int64 (__fastcall **)(_QWORD, char **))(*(_QWORD *)*v11 + 104LL))(*v11, &v43);
@@ -270,7 +270,7 @@ LABEL_95:
   v27 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(
           (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v43,
           &v51);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 51, v27);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 51, v27);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v51);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_3FingerAnimationSwitchApps>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_3FingerAnimationSwitchApps>::GetImpl'::`2'::impl,
@@ -366,7 +366,7 @@ LABEL_95:
       goto LABEL_95;
     }
     v34 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(&v52, lParam);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 53, v34);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 53, v34);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
     v53 = 0LL;
     v35 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))(**((_QWORD **)this + 54)
@@ -418,7 +418,7 @@ LABEL_95:
       goto LABEL_95;
     }
     v36 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(&v53, lParam);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 55, v36);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 55, v36);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
     v51 = 0LL;
     v37 = (*(__int64 (__fastcall **)(_QWORD, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))(**((_QWORD **)this + 56)
@@ -474,7 +474,7 @@ LABEL_95:
       goto LABEL_95;
     }
     v38 = winrt::com_ptr<IDCompositionVisual2>::as<winrt::Windows::UI::Composition::Visual>(&v51, lParam);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 57, v38);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 57, v38);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
     if ( v51 )
     {
@@ -492,7 +492,7 @@ LABEL_95:
   PropertySet = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreatePropertySet(
                   (__int64 **)this + 48,
                   lParam);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 49, PropertySet);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 49, PropertySet);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)lParam);
   if ( v43 )
   {

@@ -14,6 +14,6 @@ void __fastcall CCommandFolderEnum::~CCommandFolderEnum(CCommandFolderEnum *this
   *((_QWORD *)this + 2) = &CCommandFolderEnum::`vftable'{for `CObjectWithSite'};
   CCommandFolder::Release(*((CCommandFolder **)this + 4));
   *((_QWORD *)this + 2) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
   *(_QWORD *)this = &CEnumAny<IEnumIDList,_ITEMID_CHILD *>::`vftable';
 }

@@ -21,61 +21,51 @@ __int64 __fastcall QueryStringSerializer::SerializeDirectQuery(
   __int64 v9; // r15
   __int64 v10; // r14
   int v11; // ebx
-  __int64 v12; // rax
-  int v14; // [rsp+20h] [rbp-60h]
-  int v16; // [rsp+30h] [rbp-50h]
-  __int64 v17; // [rsp+50h] [rbp-30h] BYREF
-  __int64 v18; // [rsp+58h] [rbp-28h]
-  __int64 v19; // [rsp+60h] [rbp-20h]
-  LPWSTR v20; // [rsp+68h] [rbp-18h] BYREF
-  __int64 v21; // [rsp+70h] [rbp-10h]
-  __int64 v22; // [rsp+78h] [rbp-8h]
+  PVOID Reserved1; // rax
+  HSTRING_HEADER v14; // [rsp+50h] [rbp-30h] BYREF
+  LPWSTR v15; // [rsp+68h] [rbp-18h] BYREF
+  __int64 v16; // [rsp+70h] [rbp-10h]
+  __int64 v17; // [rsp+78h] [rbp-8h]
 
-  v20 = 0LL;
-  v21 = 0LL;
-  v22 = 0LL;
+  v15 = 0LL;
+  v16 = 0LL;
+  v17 = 0LL;
   *a7 = 0LL;
   v9 = a1;
   v10 = a2;
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v20);
-  v21 = -1LL;
-  v22 = -1LL;
-  v11 = UrlEncode(a3, &v20);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v15);
+  v16 = -1LL;
+  v17 = -1LL;
+  v11 = UrlEncode(a3, &v15);
   if ( v11 >= 0 )
   {
-    v17 = 0LL;
-    v18 = 0LL;
-    v19 = 0LL;
-    v16 = -1;
-    v14 = a4;
+    memset(&v14, 0, sizeof(v14));
     v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-            &v17,
+            &v14,
             L"QS=%s&PQ=%s&SC=%d-%d&SP=%d&SK=%s&CVID=%s",
             L"n",
-            v20,
-            v14,
+            v15,
+            a4,
             a5,
-            v16,
+            -1,
             &pszDefault,
             a6);
     if ( v11 >= 0 )
     {
       v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
-              &v17,
+              &v14,
               L"&form=WB%s%s",
               off_180403970[v9],
               off_180403958[v10]);
       if ( v11 >= 0 )
       {
-        v12 = v17;
-        v17 = 0LL;
-        v19 = 0LL;
-        v18 = 0LL;
-        *a7 = v12;
+        Reserved1 = v14.Reserved.Reserved1;
+        memset(&v14, 0, sizeof(v14));
+        *a7 = Reserved1;
       }
     }
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v17);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v20);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v15);
   return (unsigned int)v11;
 }

@@ -16,10 +16,10 @@ __int64 __fastcall CPreviewMetadataInner::_OnMetadataInteractionEvent(__int64 a1
   __int64 result; // rax
   int v7; // esi
   int v8; // r8d
-  int v9; // r8d
+  __int64 v9; // r8
   int v10; // r8d
   int v11; // r8d
-  int v12; // r8d
+  __int64 v12; // r8
   __int64 v13; // rcx
   __int64 v14; // rcx
   __int64 v15; // rcx
@@ -56,10 +56,10 @@ LABEL_29:
   {
     goto LABEL_29;
   }
-  v9 = v8 - 1;
-  if ( !v9 )
+  v9 = (unsigned int)(v8 - 1);
+  if ( !(_DWORD)v9 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 360LL))(a1);
+    (*(void (__fastcall **)(__int64, __int64, __int64, const WCHAR *))(*(_QWORD *)a1 + 360LL))(a1, a2, v9, a4);
 LABEL_26:
     Window = 0LL;
     v18 = 0LL;
@@ -86,10 +86,10 @@ LABEL_27:
     }
     goto LABEL_26;
   }
-  v12 = v11 - 1;
-  if ( v12 )
+  v12 = (unsigned int)(v11 - 1);
+  if ( (_DWORD)v12 )
   {
-    if ( v12 == 1 )
+    if ( (_DWORD)v12 == 1 )
     {
       SHInvokeCommandOnBackgroundThread(0LL, *(IUnknown **)(a1 + 216), *(IUnknown **)(a1 + 288), 0, 0, a4, 0LL);
     }
@@ -109,7 +109,11 @@ LABEL_27:
       v15 = *(_QWORD *)(v14 + 248);
       if ( v15 )
       {
-        v16 = (HWND)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v15 + 360LL))(v15);
+        v16 = (HWND)(*(__int64 (__fastcall **)(__int64, __int64, __int64, const WCHAR *))(*(_QWORD *)v15 + 360LL))(
+                      v15,
+                      a2,
+                      v12,
+                      a4);
       }
       else
       {

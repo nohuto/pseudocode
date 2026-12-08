@@ -25,7 +25,7 @@ __int64 __fastcall CDefView::_OnCollectionCreated(CDefView *this)
   __int64 v5; // rcx
 
   *((_DWORD *)this + 336) = 0;
-  if ( !(unsigned int)IListControl_GetItemCount(*((_QWORD *)this + 162), 0LL) )
+  if ( !(unsigned int)IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 162), 0LL) )
   {
     CDefView::_OnContentsChanged((__int64)this, 0);
   }

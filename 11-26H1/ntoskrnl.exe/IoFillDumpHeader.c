@@ -24,13 +24,13 @@ __int64 __fastcall IoFillDumpHeader(
         __int64 a5,
         __int64 a6,
         __int64 a7,
-        __int64 a8)
+        struct _KTHREAD *a8)
 {
-  char *v12; // r9
+  _DWORD *v12; // r9
   unsigned __int64 v13; // rcx
   __int64 v14; // rdx
   __int64 v15; // r8
-  unsigned __int64 v16; // rcx
+  unsigned __int64 DirectoryTableBase; // rcx
   size_t v17; // r8
   PPHYSICAL_MEMORY_RANGE PhysicalMemoryRanges; // rax
   PPHYSICAL_MEMORY_RANGE v19; // rdi
@@ -44,22 +44,22 @@ __int64 __fastcall IoFillDumpHeader(
   if ( ((unsigned __int8)a1 & 4) != 0 )
   {
     *a1 = 1162297680;
-    v12 = (char *)(a1 + 1);
+    v12 = a1 + 1;
     v13 = 1023LL;
-    v14 = 8184LL;
+    v14 = 2046LL;
     v15 = 1LL;
   }
   else
   {
-    v12 = (char *)a1;
+    v12 = a1;
     v13 = 1024LL;
     v15 = 0LL;
-    v14 = 8188LL;
+    v14 = 2047LL;
   }
   memset64(v12, 0x4547415045474150uLL, v13);
   if ( v15 )
   {
-    *(_DWORD *)&v12[v14] = 1162297680;
+    v12[v14] = 1162297680;
   }
   *((_QWORD *)a1 + 9) = a5;
   *((_QWORD *)a1 + 10) = a6;
@@ -69,13 +69,13 @@ __int64 __fastcall IoFillDumpHeader(
   *((_QWORD *)a1 + 8) = a4;
   if ( a8 )
   {
-    v16 = *(_QWORD *)(*(_QWORD *)(a8 + 184) + 40LL);
+    DirectoryTableBase = a8->ApcState.Process->DirectoryTableBase;
   }
   else
   {
-    v16 = __readcr3();
+    DirectoryTableBase = __readcr3();
   }
-  *((_QWORD *)a1 + 2) = v16 & 0xFFFFFFFFFFFFF000uLL;
+  *((_QWORD *)a1 + 2) = DirectoryTableBase & 0xFFFFFFFFFFFFF000uLL;
   *((_BYTE *)a1 + 4174) = 4;
   a1[12] = 34404;
   a1[998] = a2;

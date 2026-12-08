@@ -60,7 +60,11 @@ __int64 __fastcall ATL::IOleObjectImpl<CShellFolderViewOC>::DoVerb(
       return (unsigned int)v8;
     case 0xFFFFFFFD:
       v12 = v9 & -(__int64)(v9 != -264);
-      (*(void (**)(void))(*(_QWORD *)(v12 + 0x118) + 48LL))();
+      (*(void (__fastcall **)(__int64, const struct tagRECT *, __int64, __int64))(*(_QWORD *)(v12 + 0x118) + 48LL))(
+        v12 + 280,
+        a2,
+        v9,
+        a4);
       v13 = *(HWND *)(v12 + 184);
       if ( v13 )
       {

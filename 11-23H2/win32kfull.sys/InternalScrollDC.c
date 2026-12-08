@@ -50,7 +50,7 @@ __int64 __fastcall InternalScrollDC(
   __int64 v32; // r9
   __int64 v33; // rdi
   BOOL v34; // eax
-  struct tagRECT v35; // xmm0
+  tagRECT v35; // xmm0
   __int64 v36; // rdx
   __int64 v37; // rcx
   __int64 v38; // r8

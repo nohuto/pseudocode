@@ -7,7 +7,7 @@
  *     memmove
  */
 
-__int64 __fastcall ACPIIoctlQueryDeviceBiosName(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlQueryDeviceBiosName(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
   int v5; // esi
   unsigned int v6; // ecx
@@ -20,7 +20,7 @@ __int64 __fastcall ACPIIoctlQueryDeviceBiosName(ULONG_PTR a1, _IRP *a2, __int64 
   if ( v5 >= 0 )
   {
     v6 = Src.Length + 2;
-    if ( *(_DWORD *)(a3 + 8) >= v6 )
+    if ( a3->Parameters.Read.Length >= v6 )
     {
       v7 = v6;
       memmove(a2->AssociatedIrp.MasterIrp, Src.Buffer, v6);

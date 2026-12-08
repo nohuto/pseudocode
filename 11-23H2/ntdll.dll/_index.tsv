@@ -80,7 +80,7 @@ RtlULongLongSub	0x761C	.text	RtlULongLongSub.c	a379bda43b231862
 LdrResFallbackLangList	0x7644	.text	LdrResFallbackLangList.c	8ebfea6ec92a1f82
 RtlpResUltimateFallbackInfo	0x7A14	.text	RtlpResUltimateFallbackInfo.c	507afd2d7a7bef0c
 LdrpCompareServiceChecksum	0x7B3C	.text	LdrpCompareServiceChecksum.c	579a44b0acfc3ccd
-LdrResGetRCConfig	0x7BB0	.text	LdrResGetRCConfig.c	48f539d702a1308e
+LdrResGetRCConfig	0x7BB0	.text	LdrResGetRCConfig.c	f4781b601bd16248
 LdrpVerifyAlternateResourceModuleEx	0x8020	.text	LdrpVerifyAlternateResourceModuleEx.c	5e653c307eb417ff
 LdrpGetRcConfig	0x8148	.text	LdrpGetRcConfig.c	e79850b827dfec3d
 RtlClearBits	0x8260	.text	RtlClearBits.c	3f65a41fd1b07dd7
@@ -281,7 +281,7 @@ RtlAppendUnicodeStringToString	0x192F0	.text	RtlAppendUnicodeStringToString.c	0a
 RtlGetFullPathName_UEx	0x19390	.text	RtlGetFullPathName_UEx.c	a8cbcd69e45a29e8
 RtlGetFullPathName_UstrEx	0x19420	.text	RtlGetFullPathName_UstrEx.c	abe974e95e6a7d2d
 LdrpPreprocessDllName	0x196B0	.text	LdrpPreprocessDllName.c	8c5a44fc04029aa9
-LdrpApplyFileNameRedirection	0x198D4	.text	LdrpApplyFileNameRedirection.c	6dbd417ba2d526e2
+LdrpApplyFileNameRedirection	0x198D4	.text	LdrpApplyFileNameRedirection.c	c2277d0c0d24f81a
 LdrpLogDllState	0x19AB4	.text	LdrpLogDllState.c	fd4efadedcafeeba
 LdrpAppendUnicodeStringToFilenameBuffer	0x19B28	.text	LdrpAppendUnicodeStringToFilenameBuffer.c	1e1947eb6b3ed1bb
 ApiSetResolveToHost	0x19BC0	.text	ApiSetResolveToHost.c	8be68fc6df99357a
@@ -316,9 +316,9 @@ RtlpLocateActivationContextSection	0x1DC40	.text	RtlpLocateActivationContextSect
 RtlpFindActivationContextSection_CheckParameters	0x1DDF0	.text	RtlpFindActivationContextSection_CheckParameters.c	e569883cb393e52f
 RtlFindCharInUnicodeString	0x1DE70	.text	RtlFindCharInUnicodeString.c	fe22fb3ba60bf235
 RtlDoesFileExists_UstrEx	0x1E0B8	.text	RtlDoesFileExists_UstrEx.c	e6635031b1642902
-RtlpWalkFrameChain	0x1E1EC	.text	RtlpWalkFrameChain.c	5b556b5b82d98563
+RtlpWalkFrameChain	0x1E1EC	.text	RtlpWalkFrameChain.c	6f210996cf9ac19b
 RtlpLookupFunctionEntryForStackWalks	0x1E4F4	.text	RtlpLookupFunctionEntryForStackWalks.c	5a85ac342b6c707e
-RtlDispatchException	0x1E680	.text	RtlDispatchException.c	3946131aed171bd1
+RtlDispatchException	0x1E680	.text	RtlDispatchException.c	222a165391fecb73
 RtlpIsFrameInBounds	0x1EA40	.text	RtlpIsFrameInBounds.c	7fcda7dc29d325d1
 GetLCIDFromLangListNodeWithLICCheck	0x1EA5C	.text	GetLCIDFromLangListNodeWithLICCheck.c	46880dce9093cb59
 RtlQueryEnvironmentVariable	0x1EB90	.text	RtlQueryEnvironmentVariable.c	b09853f8f6e5f9e8
@@ -327,7 +327,7 @@ LdrpSetThreadPreferredLangList	0x1F014	.text	LdrpSetThreadPreferredLangList.c	10
 RtlpCreateProcessRegistryInfo	0x1F190	.text	RtlpCreateProcessRegistryInfo.c	fbd7a12e52eb0036
 LdrpLoadResourceFromAlternativeModule	0x1F218	.text	LdrpLoadResourceFromAlternativeModule.c	dccd1a0d6df86f30
 LdrLoadAlternateResourceModuleEx	0x1F750	.text	LdrLoadAlternateResourceModuleEx.c	4e535c007a599f93
-RtlUnwindEx	0x1FF80	.text	RtlUnwindEx.c	6e2bb8bbb4b98a52
+RtlUnwindEx	0x1FF80	.text	RtlUnwindEx.c	ce7c8fb7000c2e03
 RtlpSanitizeContext	0x20430	.text	RtlpSanitizeContext.c	12e8b485dcdb71ff
 RtlpCopyContext	0x20568	.text	RtlpCopyContext.c	1d6f5a119e5311c8
 RtlLookupFunctionEntry	0x20780	.text	RtlLookupFunctionEntry.c	67bacba0ce16f9dc
@@ -337,7 +337,7 @@ RtlpxVirtualUnwind	0x20E30	.text	RtlpxVirtualUnwind.c	7504266c496f6083
 RtlpUnwindPrologue	0x214D0	.text	RtlpUnwindPrologue.c	f5efc063974ca332
 LdrAccessResource	0x219B0	.text	LdrAccessResource.c	6b66bf42901e9038
 RtlpImageDirectoryEntryToDataEx	0x219BC	.text	RtlpImageDirectoryEntryToDataEx.c	6fa4d3d30b7c04bf
-LdrControlFlowGuardEnforcedWithExportSuppression	0x21AD0	.text	LdrControlFlowGuardEnforcedWithExportSuppression.c	e36f809551b4d0b4
+LdrControlFlowGuardEnforcedWithExportSuppression	0x21AD0	.text	LdrControlFlowGuardEnforcedWithExportSuppression.c	559020b4945a0068
 LdrpShouldModuleImportBeRedirected	0x21B00	.text	LdrpShouldModuleImportBeRedirected.c	510f4a704ddf6463
 RtlEnterCriticalSection	0x21B30	.text	RtlEnterCriticalSection.c	cf885d2f04da1bb7
 RtlpEnterCriticalSectionContended	0x21B80	.text	RtlpEnterCriticalSectionContended.c	6cd26a56f1bef6bc
@@ -351,7 +351,7 @@ LdrpGetProcedureAddress	0x22CD0	.text	LdrpGetProcedureAddress.c	7db8bda74789a3b1
 LdrpGetFromMUIMemCache	0x22F48	.text	LdrpGetFromMUIMemCache.c	7b6643c5c6f24d70
 LdrpHandleProtectedDelayload	0x23120	.text	LdrpHandleProtectedDelayload.c	dedf308c0c962d8f
 LdrpAccessResourceDataNoMultipleLanguage	0x23940	.text	LdrpAccessResourceDataNoMultipleLanguage.c	f0c929331a12aaa2
-LdrpSnapModule	0x23EA0	.text	LdrpSnapModule.c	6d410b528cf96e37
+LdrpSnapModule	0x23EA0	.text	LdrpSnapModule.c	dfe8fadc0ea54f8e
 RtlImageNtHeaderEx	0x24950	.text	RtlImageNtHeaderEx.c	1c633208917fc941
 LdrpMapAndSnapDependency	0x24A58	.text	LdrpMapAndSnapDependency.c	3e3cf608001391f4
 LdrpLoadDependentModuleA	0x24D30	.text	LdrpLoadDependentModuleA.c	9e9463c2dc76885c
@@ -404,7 +404,7 @@ RtlAddressInSectionTable	0x2B0F0	.text	RtlAddressInSectionTable.c	a1871ba9466d46
 LdrpGetNtPathFromDosPath	0x2B124	.text	LdrpGetNtPathFromDosPath.c	d764a80126960e08
 LdrpAllocateUnicodeString	0x2B200	.text	LdrpAllocateUnicodeString.c	8774d5475f473af2
 LdrpPrepareImportAddressTableForSnap	0x2B270	.text	LdrpPrepareImportAddressTableForSnap.c	e1881e747da66ab1
-LdrpProcessMappedModule	0x2B3C4	.text	LdrpProcessMappedModule.c	b7265fdd71800415
+LdrpProcessMappedModule	0x2B3C4	.text	LdrpProcessMappedModule.c	9fadb79f589c420d
 LdrpValidateEntrySection	0x2B5C8	.text	LdrpValidateEntrySection.c	0144fdd382fbea9e
 LdrpGenRandom	0x2B614	.text	LdrpGenRandom.c	1ce3d56adf24262f
 LdrInitSecurityCookie	0x2B654	.text	LdrInitSecurityCookie.c	b69db1a82246ae3e
@@ -420,8 +420,8 @@ RtlInsertInvertedFunctionTable	0x2C14C	.text	RtlInsertInvertedFunctionTable.c	45
 RtlCaptureImageExceptionValues	0x2C1BC	.text	RtlCaptureImageExceptionValues.c	1cb3a23106dc766e
 LdrpSignalModuleMapped	0x2C214	.text	LdrpSignalModuleMapped.c	2e407c2317339d14
 RtlpInsertInvertedFunctionTableEntry	0x2C284	.text	RtlpInsertInvertedFunctionTableEntry.c	92054b6a81cbbb80
-LdrControlFlowGuardXfgEnabled	0x2C368	.text	LdrControlFlowGuardXfgEnabled.c	89af796af2f03a28
-LdrControlFlowGuardEnforced	0x2C3A0	.text	LdrControlFlowGuardEnforced.c	13babfd7c94acb7c
+LdrControlFlowGuardXfgEnabled	0x2C368	.text	LdrControlFlowGuardXfgEnabled.c	9954b2b03370ae54
+LdrControlFlowGuardEnforced	0x2C3A0	.text	LdrControlFlowGuardEnforced.c	97eb7eb7b5c030d3
 LdrpFindKnownDll	0x2C3C4	.text	LdrpFindKnownDll.c	fa57608d7a655645
 LdrpMinimalMapModule	0x2C524	.text	LdrpMinimalMapModule.c	60b5060af6655adc
 LdrpMapDllWithSectionHandle	0x2C7AC	.text	LdrpMapDllWithSectionHandle.c	ade1bf300d8fb97c
@@ -492,7 +492,7 @@ EtwpFreeRegistration	0x2FF34	.text	EtwpFreeRegistration.c	f69b33c657c507d9
 EtwEventProviderEnabled	0x2FF80	.text	EtwEventProviderEnabled.c	1bb311368d59195a
 EtwNotificationUnregister	0x30010	.text	EtwNotificationUnregister.c	03816d5a91b22b88
 EtwEventWrite	0x30140	.text	EtwEventWrite.c	abdbf6d21f950590
-EtwpEventWriteFull	0x30178	.text	EtwpEventWriteFull.c	ce9e8b0b1d2a1708
+EtwpEventWriteFull	0x30178	.text	EtwpEventWriteFull.c	4f9708e72132cc48
 EtwEventWriteTransfer	0x30320	.text	EtwEventWriteTransfer.c	af3fb291512f260e
 ProviderHandleLookup	0x30550	.text	ProviderHandleLookup.c	a86bb2975a57426b
 ProviderHandleRemove	0x305B0	.text	ProviderHandleRemove.c	43f1661392caa732
@@ -531,7 +531,7 @@ TppCancelTimer	0x32B28	.text	TppCancelTimer.c	9deba9f8400b01f7
 TpSetTimerEx	0x32C50	.text	TpSetTimerEx.c	ad9881056d4a6992
 RtlReleasePath	0x32D60	.text	RtlReleasePath.c	583f001edbfd58d9
 LdrpChangeMrdataProtection	0x32DD4	.text	LdrpChangeMrdataProtection.c	9629fd80dcecf127
-LdrProtectMrdata	0x32E40	.text	LdrProtectMrdata.c	1111a0c5a5840cac
+LdrProtectMrdata	0x32E40	.text	LdrProtectMrdata.c	89a91370ec583dbb
 TppSimplepFree	0x32EC0	.text	TppSimplepFree.c	84edaf5c68595403
 TpSimpleTryPost	0x32F00	.text	TpSimpleTryPost.c	0730e8cc4dde2de8
 TppCleanupGroupMemberDestroy	0x33038	.text	TppCleanupGroupMemberDestroy.c	16ac845c324551ce
@@ -861,10 +861,10 @@ RtlStringVPrintfWorkerW	0x543B4	.text	RtlStringVPrintfWorkerW.c	3b210e19b3f170ad
 RtlStringCopyWorkerW	0x54438	.text	RtlStringCopyWorkerW.c	7f4003c8b248f0a4
 RtlWow64GetCurrentMachine	0x544C0	.text	RtlWow64GetCurrentMachine.c	2a937b4308c70733
 RtlCopyContext	0x54510	.text	RtlCopyContext.c	9cbdae9af85ad87d
-RtlUnwind	0x54680	.text	RtlUnwind.c	577d0cf5eaa18424
+RtlUnwind	0x54680	.text	RtlUnwind.c	ce0bebc0df8720a3
 RtlInitializeExtendedContext	0x54780	.text	RtlInitializeExtendedContext.c	a63b42a78efd1b7f
 RtlGetExtendedContextLength	0x547F0	.text	RtlGetExtendedContextLength.c	77f07f9237361ea6
-RtlRaiseException	0x54840	.text	RtlRaiseException.c	836863893ad45111
+RtlRaiseException	0x54840	.text	RtlRaiseException.c	2f2dd6d31a4da6fd
 RtlWow64GetCurrentCpuArea	0x54A00	.text	RtlWow64GetCurrentCpuArea.c	e5e51609f242b17e
 RtlWow64GetCpuAreaInfo	0x54A80	.text	RtlWow64GetCpuAreaInfo.c	d1f3fedee092b6ef
 RtlpGetContextFlagsLocation	0x54B2C	.text	RtlpGetContextFlagsLocation.c	274a9a31110f467e
@@ -926,7 +926,7 @@ RtlTimeFieldsToTime	0x59380	.text	RtlTimeFieldsToTime.c	5af53f2e341971dc
 RtlpTimeFieldsToTime	0x59390	.text	RtlpTimeFieldsToTime.c	78d2c4a89e73de3d
 RtlpTimeFieldsToTimeNoLeapSeconds	0x5949C	.text	RtlpTimeFieldsToTimeNoLeapSeconds.c	f041423877f4505a
 RtlTimeToTimeFields	0x596B0	.text	RtlTimeToTimeFields.c	2adae8ed044637bf
-RtlpTimeToTimeFields	0x596C0	.text	RtlpTimeToTimeFields.c	824f503cdc38e89b
+RtlpTimeToTimeFields	0x596C0	.text	RtlpTimeToTimeFields.c	ef1567c81205f01d
 RtlExpandEnvironmentStrings_U	0x599B0	.text	RtlExpandEnvironmentStrings_U.c	44b061d4f149f97d
 RtlExpandEnvironmentStrings	0x59A30	.text	RtlExpandEnvironmentStrings.c	bd858e93e1a68312
 RtlUpcaseUnicodeChar	0x59BD0	.text	RtlUpcaseUnicodeChar.c	25f1e0991dd04fe6
@@ -976,7 +976,7 @@ EtwpAddLogHeaderToLogFile	0x5D0A4	.text	EtwpAddLogHeaderToLogFile.c	0c61b56aaca6
 EtwpGetCpuSpeed	0x5D650	.text	EtwpGetCpuSpeed.c	e9ca00ab6528ebbd
 EtwpGetCpuSpeedFromRegistry	0x5D65C	.text	EtwpGetCpuSpeedFromRegistry.c	0eb8970f21dd9851
 EtwpGetRegDwordValue	0x5D744	.text	EtwpGetRegDwordValue.c	7e7ad73d289c17fd
-EtwpQueryPartitionRegistryInformationUm	0x5D8AC	.text	EtwpQueryPartitionRegistryInformationUm.c	53efccd7f0b17f69
+EtwpQueryPartitionRegistryInformationUm	0x5D8AC	.text	EtwpQueryPartitionRegistryInformationUm.c	c14d848a0896189e
 StringToGuidNoBrackets	0x5D9F4	.text	StringToGuidNoBrackets.c	ba62e0ff848347e6
 EtwpQueryRegString	0x5DA34	.text	EtwpQueryRegString.c	4b8ff715ebc15000
 EtwRegisterTraceGuidsA	0x5DB70	.text	EtwRegisterTraceGuidsA.c	3637c50fa4935f0a
@@ -989,7 +989,7 @@ RtlQueryTimeZoneInformation	0x5E100	.text	RtlQueryTimeZoneInformation.c	bd5d6c74
 RtlpQueryTimeZoneInformationWorker	0x5E110	.text	RtlpQueryTimeZoneInformationWorker.c	0948cc89854ec304
 RtlpGetTimeZoneInfoHandle	0x5E310	.text	RtlpGetTimeZoneInfoHandle.c	b627fa5dc46de12d
 EtwpAddProviderTrackingInfo	0x5E3DC	.text	EtwpAddProviderTrackingInfo.c	097ecb2dab3dd76c
-EtwpSendSessionNotification	0x5E45C	.text	EtwpSendSessionNotification.c	d8dc5b36486181cb
+EtwpSendSessionNotification	0x5E45C	.text	EtwpSendSessionNotification.c	4bae770970a1720a
 EtwpDisableTraceProviders	0x5E51C	.text	EtwpDisableTraceProviders.c	b067cc3730f47a81
 EtwpNotificationThread	0x5E6A0	.text	EtwpNotificationThread.c	e6114d724aedade3
 EtwDeliverDataBlock	0x5E7E0	.text	EtwDeliverDataBlock.c	e4b2f2b9b5a7d27c
@@ -1196,7 +1196,7 @@ RtlpComputeSearchPath	0x6A100	.text	RtlpComputeSearchPath.c	a7821facadecdfd6
 RtlpComputeExePath	0x6A1C0	.text	RtlpComputeExePath.c	815d272572500902
 RtlpComputeDllPathWithOptions	0x6A250	.text	RtlpComputeDllPathWithOptions.c	585bb47b195ea95e
 RtlpComputeDllPath	0x6A390	.text	RtlpComputeDllPath.c	321fb1987c0105fc
-RtlpComputePath	0x6A470	.text	RtlpComputePath.c	699a10b38a52c914
+RtlpComputePath	0x6A470	.text	RtlpComputePath.c	f9472f0a6e1338fd
 RtlpGetDirPath	0x6AAF0	.text	RtlpGetDirPath.c	e865cb348369f374
 RtlpLookupCurDirSetting	0x6AB88	.text	RtlpLookupCurDirSetting.c	f1efe2fc68e997ce
 LdrpWriteBackProtectedDelayLoad	0x6AC64	.text	LdrpWriteBackProtectedDelayLoad.c	88b23a631769d2a5
@@ -1250,7 +1250,7 @@ LdrpInitializeGraphRecurse	0x6D42C	.text	LdrpInitializeGraphRecurse.c	52e21afe97
 LdrpInitializeNode	0x6D4F4	.text	LdrpInitializeNode.c	2faa1e192a5cea69
 RtlpLookupDynamicFunctionEntry	0x6D7E8	.text	RtlpLookupDynamicFunctionEntry.c	f472dd68f35be1aa
 RtlpHpVsSubsegmentCommitPages	0x6D96C	.text	RtlpHpVsSubsegmentCommitPages.c	abcd2c813a1e7200
-RtlGuardRestoreContext	0x6DA50	.text	RtlGuardRestoreContext.c	56f0f6b55ebdc0c2
+RtlGuardRestoreContext	0x6DA50	.text	RtlGuardRestoreContext.c	41fb4f79f7e05b6b
 RtlGuardIsValidStackPointer	0x6DB48	.text	RtlGuardIsValidStackPointer.c	c5948afccd2d7e27
 RtlGuardCheckLongJumpTarget	0x6DBC0	.text	RtlGuardCheckLongJumpTarget.c	1ca23228c495236f
 RtlGuardCheckExceptionHandler	0x6DCC0	.text	RtlGuardCheckExceptionHandler.c	01eb22af9e9d7469
@@ -1322,7 +1322,7 @@ RtlFlsFree	0x71980	.text	RtlFlsFree.c	d4f1d4e655511b1b
 RtlpFlsFree	0x71990	.text	RtlpFlsFree.c	ec38b57b18b4fd6e
 ?SlotFree@?$RTL_BINARY_ARRAY@URTLP_FLS_CALLBACK_ENTRY@@$07$03@@SAXPEAU1@K@Z	0x71B78	.text	RTL_BINARY_ARRAY_RTLP_FLS_CALLBACK_ENTRY,8,4_.SlotFree.c	26df39d7f73ed731
 LdrpFindDllActivationContext	0x71BB0	.text	LdrpFindDllActivationContext.c	2f63e1cb0e3cd171
-RtlpHpVsContextGrowInPlace	0x71CF4	.text	RtlpHpVsContextGrowInPlace.c	237a51c090782dae
+RtlpHpVsContextGrowInPlace	0x71CF4	.text	RtlpHpVsContextGrowInPlace.c	35ad16b6b0a422f2
 RtlpHpVsCalculateChunkRequiredSize	0x71F7C	.text	RtlpHpVsCalculateChunkRequiredSize.c	3e8ddc92f9c88897
 RtlpHpVsChunkSetUnusedBytes	0x71F9C	.text	RtlpHpVsChunkSetUnusedBytes.c	243f8eb9f9c98fb3
 LdrRemoveLoadAsDataTable	0x71FE0	.text	LdrRemoveLoadAsDataTable.c	17b0a75bf5f49e26
@@ -1401,7 +1401,7 @@ RtlpValidateActivationContextData	0x76258	.text	RtlpValidateActivationContextDat
 RtlpGetStackLimits	0x7632C	.text	RtlpGetStackLimits.c	bcee7134f88c6a25
 RtlTryAcquireSRWLockExclusive	0x76370	.text	RtlTryAcquireSRWLockExclusive.c	1d0f772498050486
 LdrpQuerySxSMUIFile	0x76384	.text	LdrpQuerySxSMUIFile.c	825baa783d0b450c
-LdrpGetImportDescriptorForSnap	0x7648C	.text	LdrpGetImportDescriptorForSnap.c	57871a2f4a6b2b91
+LdrpGetImportDescriptorForSnap	0x7648C	.text	LdrpGetImportDescriptorForSnap.c	98cd8f0d1e1e493a
 RtlGetUserInfoHeap	0x76510	.text	RtlGetUserInfoHeap.c	73288e3d8f9e2632
 RtlpHpGetUserInfo	0x7685C	.text	RtlpHpGetUserInfo.c	08c3a5aabd8cec6b
 RtlpProbeUserBufferSafe	0x768C4	.text	RtlpProbeUserBufferSafe.c	92362b1d63cc3754
@@ -1587,7 +1587,7 @@ RtlUpcaseUnicodeToMultiByteN	0x7EC70	.text	RtlUpcaseUnicodeToMultiByteN.c	1d152d
 UpcaseUnicodeToSingleByteNHelper	0x7ECD0	.text	UpcaseUnicodeToSingleByteNHelper.c	0d24a4c2ffa87fc8
 LdrpLogRelativePathWithAlteredSearchError	0x7ED74	.text	LdrpLogRelativePathWithAlteredSearchError.c	931be5474a1ce107
 RtlInitializeBitMap	0x7EE20	.text	RtlInitializeBitMap.c	e50f3e87a9b872e7
-LdrpInitializeNtdllDataTableEntry	0x7EE30	.text	LdrpInitializeNtdllDataTableEntry.c	42c9f30571e3ccb9
+LdrpInitializeNtdllDataTableEntry	0x7EE30	.text	LdrpInitializeNtdllDataTableEntry.c	2e4b8c285473eaed
 LdrpInsertModuleToIndex	0x7EF9C	.text	LdrpInsertModuleToIndex.c	ef62440f625acc5a
 RtlWow64GetProcessMachines	0x7EFF0	.text	RtlWow64GetProcessMachines.c	340d78680519ffbb
 RtlpCheckDynamicTimeZoneInformation	0x7F100	.text	RtlpCheckDynamicTimeZoneInformation.c	2ef48d64749c996d
@@ -2005,7 +2005,7 @@ LdrpCorValidateImage	0x8EBD8	.text	LdrpCorValidateImage.c	b5caab19e3ae3b65
 RtlFormatMessage	0x8EC20	.text	RtlFormatMessage.c	61d80761627ab6f3
 WinSqmStartSqmOptinListener	0x8EC80	.text	WinSqmStartSqmOptinListener.c	5a1d9e8c0a27f9f9
 UninitUser32Proc	0x8ECA0	.text	UninitUser32Proc.c	31a267571b2e04d6
-RtlInitializeNtUserPfn	0x8ECE0	.text	RtlInitializeNtUserPfn.c	59669d7f39fa529e
+RtlInitializeNtUserPfn	0x8ECE0	.text	RtlInitializeNtUserPfn.c	faa16ec9ac545aee
 RtlResetNtUserPfn	0x8EE00	.text	RtlResetNtUserPfn.c	0e76ab5b227a690f
 RtlRetrieveNtUserPfn	0x8EE80	.text	RtlRetrieveNtUserPfn.c	538884fb32ce1fbe
 _invalid_parameter	0x8EEB8	.text	_invalid_parameter.c	03db16692a7c3f53
@@ -2018,13 +2018,13 @@ _guard_check_icall_nop	0x8F1E0	.text	_guard_check_icall_nop.c	b18472cd70672b4c
 RtlpEnclaveCallDispatchFilter	0x8F200	.text	RtlpEnclaveCallDispatchFilter.c	1ae05b1efcc71c70
 LdrpHandleInvalidUserCallTarget	0x8F220	.text	LdrpHandleInvalidUserCallTarget.c	056400c3bd388f2e
 LdrpICallHandler	0x8F2D0	.text	LdrpICallHandler.c	73db70b55eabfd39
-LdrpValidateUserCallTarget	0x8F2F0	.text	LdrpValidateUserCallTarget.c	7570a3c5c0eff0f0
-LdrpValidateUserCallTargetES	0x8F340	.text	LdrpValidateUserCallTargetES.c	7570a3c5c0eff0f0
-LdrpValidateUserCallTargetXFG	0x8F390	.text	LdrpValidateUserCallTargetXFG.c	cd047675c649e146
-LdrpDispatchUserCallTarget	0x8F430	.text	LdrpDispatchUserCallTarget.c	05e3eb73a8203732
-LdrpDispatchUserCallTargetES	0x8F490	.text	LdrpDispatchUserCallTargetES.c	05e3eb73a8203732
-LdrpDispatchUserCallTargetXFG	0x8F4F0	.text	LdrpDispatchUserCallTargetXFG.c	721e4c0fe995b9ad
-LdrpTableDispatchUserCallTargetXFG	0x8F600	.text	LdrpTableDispatchUserCallTargetXFG.c	a6d0bf2183708eeb
+LdrpValidateUserCallTarget	0x8F2F0	.text	LdrpValidateUserCallTarget.c	a78a1844faeb4d9a
+LdrpValidateUserCallTargetES	0x8F340	.text	LdrpValidateUserCallTargetES.c	a78a1844faeb4d9a
+LdrpValidateUserCallTargetXFG	0x8F390	.text	LdrpValidateUserCallTargetXFG.c	cbade1defaae167c
+LdrpDispatchUserCallTarget	0x8F430	.text	LdrpDispatchUserCallTarget.c	b193fa311bd04878
+LdrpDispatchUserCallTargetES	0x8F490	.text	LdrpDispatchUserCallTargetES.c	b193fa311bd04878
+LdrpDispatchUserCallTargetXFG	0x8F4F0	.text	LdrpDispatchUserCallTargetXFG.c	957f55b98ee9afd8
+LdrpTableDispatchUserCallTargetXFG	0x8F600	.text	LdrpTableDispatchUserCallTargetXFG.c	3824ebac5adfe85f
 RtlHeapZero	0x8F720	.text	RtlHeapZero.c	0947bde0aa8fcbf1
 RtlpHeapZeroFastString	0x8F7B0	.text	RtlpHeapZeroFastString.c	d71c8551400a24b4
 __C_specific_handler	0x8F7F0	.text	__C_specific_handler.c	e0f7c961e91ffa51
@@ -2955,8 +2955,8 @@ RtlpCaptureContext	0xA5150	.text	RtlpCaptureContext.c	27e4878276a236b8
 RtlCaptureContext	0xA51D0	.text	RtlCaptureContext.c	3f50ae3f56d43535
 RtlpCaptureContext2	0xA5290	.text	RtlpCaptureContext2.c	05ccaa212963af6d
 RtlCaptureContext2	0xA5310	.text	RtlCaptureContext2.c	2d8747ac8dedc64a
-RtlRestoreContext	0xA5420	.text	RtlRestoreContext.c	02b066f207306e3d
-RcFrameConsolidation	0xA57B0	.text	RcFrameConsolidation.c	40a17e3a79b6125e
+RtlRestoreContext	0xA5420	.text	RtlRestoreContext.c	9fa9fc347c3a7c09
+RcFrameConsolidation	0xA57B0	.text	RcFrameConsolidation.c	fc720a9e40f5758e
 RtlpGuardSynchronizeRestorePc	0xA5990	.text	RtlpGuardSynchronizeRestorePc.c	595efb99c85abc01
 RtlRaiseNoncontinuableException	0xA59A0	.text	RtlRaiseNoncontinuableException.c	2c01fa488a6d3f43
 RtlCompareMemory	0xA5A20	.text	RtlCompareMemory.c	ae43f1be7866cc4d
@@ -3006,9 +3006,9 @@ LdrpEventAddUnicodeString	0xAF3FE	.text	LdrpEventAddUnicodeString.c	14fd75182314
 LdrpLogNewDllLoadInternal	0xAF46E	.text	LdrpLogNewDllLoadInternal.c	a244c1613bb37fca
 RtlStringCchCopyExW	0xAF580	.text	RtlStringCchCopyExW.c	1c632473381862d7
 RtlStringCopyWorkerW_0	0xAF616	.text	RtlStringCopyWorkerW_0.c	7a920a22555ad81a
-InitSecurityCookie	0xAF690	.text	InitSecurityCookie.c	dece0c359a7092ba
+InitSecurityCookie	0xAF690	.text	InitSecurityCookie.c	769942a0bebad56f
 InitSpecialMachineFrames	0xAF708	.text	InitSpecialMachineFrames.c	7609feb330f51960
-LdrpPayloadRestrictionMitigationsEnabled	0xAF77E	.text	LdrpPayloadRestrictionMitigationsEnabled.c	56c37369bf22cb4b
+LdrpPayloadRestrictionMitigationsEnabled	0xAF77E	.text	LdrpPayloadRestrictionMitigationsEnabled.c	1aed571c102f8330
 LdrpCaptureCriticalThunks	0xAF864	.text	LdrpCaptureCriticalThunks.c	63cacdd6e8ec143a
 LdrpFusionManifestCodePages	0xAF938	.text	LdrpFusionManifestCodePages.c	e0213659b1b7e38c
 LdrpInitializeHotPatching	0xAFA3C	.text	LdrpInitializeHotPatching.c	303968104da7706d
@@ -3047,7 +3047,7 @@ RtlpSaveX87State	0xB0D1C	.text	RtlpSaveX87State.c	62ed474f1ccb501b
 RtlNotifyFeatureUsage	0xB0D90	.text	RtlNotifyFeatureUsage.c	7b19e8b5f3ebc302
 RtlpFcChangeRegistrationCallback	0xB0E20	.text	RtlpFcChangeRegistrationCallback.c	ec269253be34309a
 RtlpFcWnfCallback	0xB0E70	.text	RtlpFcWnfCallback.c	762d35595af1dfa1
-RtlpInitRandomExVector	0xB0EF0	.text	RtlpInitRandomExVector.c	92f66f3e00dfd6e2
+RtlpInitRandomExVector	0xB0EF0	.text	RtlpInitRandomExVector.c	016e349eaf36bbb2
 RtlpGetModifiedProcessCookie	0xB0FC8	.text	RtlpGetModifiedProcessCookie.c	03bc61f90ac2b489
 RtlHpInitializeHeapManager	0xB1040	.text	RtlHpInitializeHeapManager.c	07fdf6a6c2ca1a1d
 RtlpGetFirstBlockAddress	0xB10C8	.text	RtlpGetFirstBlockAddress.c	03442057bacea1e3
@@ -3137,7 +3137,7 @@ LdrpLogDbgPrint	0xD90D0	.text	LdrpLogDbgPrint.c	32b2bed98dedb4c8
 LdrpTryAcquireLoaderLock	0xD91DC	.text	LdrpTryAcquireLoaderLock.c	b45afe3755ca0689
 StringCbPrintfA	0xD93AC	.text	StringCbPrintfA.c	13dc551edf18ceb2
 LdrGetFailureData	0xD9420	.text	LdrGetFailureData.c	0edcf7a0ac0cdeae
-LdrHotPatchNotify	0xD9440	.text	LdrHotPatchNotify.c	f9c9a068701ae948
+LdrHotPatchNotify	0xD9440	.text	LdrHotPatchNotify.c	258b9648e88b1b27
 LdrIsModuleSxsRedirected	0xD95B0	.text	LdrIsModuleSxsRedirected.c	fc5e8a8cd43966b0
 LdrQueryModuleInfoFromLdrEntry32	0xD95F0	.text	LdrQueryModuleInfoFromLdrEntry32.c	a0ce3ce37b680193
 LdrQueryModuleServiceTags	0xD96F0	.text	LdrQueryModuleServiceTags.c	ec1bcc8aa036a3d5
@@ -3200,7 +3200,7 @@ LdrpInitializeCriticalSectionExceptionGlobalMitigation	0xDD260	.text	LdrpInitial
 LdrpInitializeExceptionTable	0xDD320	.text	LdrpInitializeExceptionTable.c	2c1c4fb5fbff5ccd
 LdrpInitializeExecutionOptions	0xDD3AC	.text	LdrpInitializeExecutionOptions.c	7961a67bf580fd41
 LdrpInitializeNlsInfo	0xDDB38	.text	LdrpInitializeNlsInfo.c	62b341bc99ada876
-LdrpInitializeProcess	0xDDBD0	.text	LdrpInitializeProcess.c	7b35097b13d04c73
+LdrpInitializeProcess	0xDDBD0	.text	LdrpInitializeProcess.c	38bb4d1074d4bfed
 LdrpInitializeProcessHeap	0xDFB48	.text	LdrpInitializeProcessHeap.c	f0e15a9e3fbb0626
 LdrpInitializeProcessWrapperFilter	0xDFD8C	.text	LdrpInitializeProcessWrapperFilter.c	35757c187505c00e
 LdrpIsSubstringFound	0xDFE20	.text	LdrpIsSubstringFound.c	221f010d09f9a8fe
@@ -3306,7 +3306,7 @@ AVrfpSetProcessVerifierOptions	0xE6A40	.text	AVrfpSetProcessVerifierOptions.c	ff
 AVrfpSnapAlreadyLoadedDlls	0xE6AA4	.text	AVrfpSnapAlreadyLoadedDlls.c	8de02194943e2482
 AVrfpSnapDllImports	0xE6B30	.text	AVrfpSnapDllImports.c	4ceaa559b7f4c768
 AVrfpVerifierStopInitialize	0xE6D28	.text	AVrfpVerifierStopInitialize.c	722a3913bae1f343
-AvrfMiniLoadDll	0xE6DE8	.text	AvrfMiniLoadDll.c	23d76b6e92a52f15
+AvrfMiniLoadDll	0xE6DE8	.text	AvrfMiniLoadDll.c	5897d597a72dfbbc
 RtlApplicationVerifierStop	0xE7770	.text	RtlApplicationVerifierStop.c	7f2c04cedca4dd16
 RtlpPageHeapStop	0xE786C	.text	RtlpPageHeapStop.c	08a655a4a2f116cd
 RtlQueueApcWow64Thread	0xE7960	.text	RtlQueueApcWow64Thread.c	bcdf82ee22beebc9
@@ -3432,7 +3432,7 @@ LdrpCompareResourceNamesWithValidation	0xECEBC	.text	LdrpCompareResourceNamesWit
 LdrpGetAlternateResourceModuleHandleEx	0xECFCC	.text	LdrpGetAlternateResourceModuleHandleEx.c	d45faac2bdb76729
 LdrpGetMappingFromCacheEntry	0xED158	.text	LdrpGetMappingFromCacheEntry.c	b669539bf4316dc8
 LdrpMUIEtwOutput	0xED230	.text	LdrpMUIEtwOutput.c	b3094d23e27b1549
-LdrpTraceLoadMUIDll	0xED41C	.text	LdrpTraceLoadMUIDll.c	e974c697db20e564
+LdrpTraceLoadMUIDll	0xED41C	.text	LdrpTraceLoadMUIDll.c	53a33aacb6afb6ed
 RtlCalculateUserShadowStackSizes	0xED4F4	.text	RtlCalculateUserShadowStackSizes.c	fb5ee174b0f78ce0
 RtlCreateUserFiberShadowStack	0xED5B0	.text	RtlCreateUserFiberShadowStack.c	1c2099453660f11f
 RtlCreateUserProcess	0xED630	.text	RtlCreateUserProcess.c	ba926492149d7ea0
@@ -3807,11 +3807,11 @@ RtlDisableXfgOnTarget	0x10B738	.text	RtlDisableXfgOnTarget.c	083f870c31a19d34
 RtlGetReturnAddressHijackTarget	0x10B7E0	.text	RtlGetReturnAddressHijackTarget.c	b06ab9e1582bfe11
 RtlGuardGrantSuppressedCallAccess	0x10B7F0	.text	RtlGuardGrantSuppressedCallAccess.c	97ff3942621691c1
 RtlGuardIsExportSuppressedAddress	0x10B864	.text	RtlGuardIsExportSuppressedAddress.c	fa7b0638119811bf
-RtlValidateUserCallTarget	0x10B894	.text	RtlValidateUserCallTarget.c	bc868f7dc4c6a087
+RtlValidateUserCallTarget	0x10B894	.text	RtlValidateUserCallTarget.c	9cdda25527fabbfb
 RtlpGetTargetRvaFlag	0x10B930	.text	RtlpGetTargetRvaFlag.c	220a4030cbc33dcc
 RtlpGuardGrantSuppressedCallAccess	0x10BA44	.text	RtlpGuardGrantSuppressedCallAccess.c	2d1bb33cb0346243
 RtlpGuardIsSuppressedAddress	0x10BAE8	.text	RtlpGuardIsSuppressedAddress.c	9d67ab015065939b
-RtlpHandleInvalidUserCallTarget	0x10BB20	.text	RtlpHandleInvalidUserCallTarget.c	2b6129a18e814c97
+RtlpHandleInvalidUserCallTarget	0x10BB20	.text	RtlpHandleInvalidUserCallTarget.c	f0c4687c9fea0a93
 RtlpUnsuppressForwardReferencingCallTarget	0x10BC44	.text	RtlpUnsuppressForwardReferencingCallTarget.c	b5882bd32875611c
 RtlHeapTrkInitialize	0x10BDD0	.text	RtlHeapTrkInitialize.c	64b863cfde297cc4
 RtlpHeapTrkAllocCacheAligned	0x10C184	.text	RtlpHeapTrkAllocCacheAligned.c	80c3d40def57d3eb

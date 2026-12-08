@@ -23,10 +23,10 @@ unsigned __int8 *__fastcall xxxClientLoadUMenu(__int64 a1, unsigned __int16 *a2)
   struct tagTHREADINFO *v7; // rax
   unsigned __int16 v8; // ax
   int v9; // ebx
-  __int64 v10; // rbx
+  unsigned __int8 *v10; // rbx
   PVOID *v11; // rdx
   int v12; // [rsp+30h] [rbp-2A8h] BYREF
-  __int64 Destination; // [rsp+38h] [rbp-2A0h] BYREF
+  unsigned __int8 *Destination; // [rsp+38h] [rbp-2A0h] BYREF
   ULONG_PTR RegionSize; // [rsp+40h] [rbp-298h] BYREF
   volatile void *Source; // [rsp+48h] [rbp-290h] BYREF
   __int128 v16; // [rsp+50h] [rbp-288h] BYREF
@@ -85,8 +85,8 @@ LABEL_12:
       Destination = 0LL;
       RtlCopyFromUser(&Destination, Source, 8uLL);
       v10 = Destination;
-      v18 = Destination;
-      if ( !Destination || HMValidateHandleNoRip(Destination, 24) )
+      v18 = (__int64)Destination;
+      if ( !Destination || HMValidateHandleNoRip((__int64)Destination, 24) )
       {
         goto LABEL_17;
       }
@@ -110,5 +110,5 @@ LABEL_17:
     }
     PopAndFreeAlwaysW32ThreadLock((__int64)&v16, (__int64)v11);
   }
-  return (unsigned __int8 *)v10;
+  return v10;
 }

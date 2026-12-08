@@ -24,26 +24,25 @@ __int64 __fastcall lambda_c47bb9b9fd372ce0eb3d51b99b54e8d0_::operator()(
   IRecordInfo *v10; // xmm1_8
   VARIANT newValue; // [rsp+20h] [rbp-60h] BYREF
   VARIANT oldValue; // [rsp+40h] [rbp-40h] BYREF
-  struct HWND__ ppProvider[2]; // [rsp+60h] [rbp-20h] BYREF
-  IRawElementProviderSimple *pProvider; // [rsp+68h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR ppProvider; // [rsp+60h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
 
   v3 = *a1;
-  pProvider = 0LL;
+  *(_QWORD *)&ppProvider.Size = 0LL;
   RawElementProviderFromWindow = AccessibilityHelpers::GetRawElementProviderFromWindow(
                                    *(HWND *)(v3 + 1288),
-                                   &pProvider,
+                                   (IRawElementProviderSimple **)&ppProvider.Size,
                                    a3);
   v5 = RawElementProviderFromWindow;
   if ( RawElementProviderFromWindow >= 0 )
   {
-    UiaRaiseAutomationEvent(pProvider, 20008);
+    UiaRaiseAutomationEvent(*(IRawElementProviderSimple **)&ppProvider.Size, 20008);
     if ( *(_WORD *)(v3 + 1352) )
     {
-      *(_QWORD *)&ppProvider[0].unused = 0LL;
+      ppProvider.Ptr = 0LL;
       v7 = AccessibilityHelpers::GetRawElementProviderFromWindow(
              *(HWND *)(v3 + 1128),
-             (IRawElementProviderSimple **)ppProvider,
+             (IRawElementProviderSimple **)&ppProvider,
              v6);
       v5 = v7;
       if ( v7 < 0 )
@@ -53,7 +52,7 @@ __int64 __fastcall lambda_c47bb9b9fd372ce0eb3d51b99b54e8d0_::operator()(
           2877LL,
           (__int64)"shell\\shell32\\autocomp.cpp",
           (const char *)(unsigned int)v7);
-        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&ppProvider[0].unused);
+        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&ppProvider);
         goto LABEL_8;
       }
       v8 = *(IRecordInfo **)(v3 + 1344);
@@ -63,14 +62,10 @@ __int64 __fastcall lambda_c47bb9b9fd372ce0eb3d51b99b54e8d0_::operator()(
       v10 = *(IRecordInfo **)(v3 + 1368);
       *(_OWORD *)&oldValue.vt = v9;
       oldValue.pRecInfo = v10;
-      UiaRaiseAutomationPropertyChangedEvent(
-        *(IRawElementProviderSimple **)&ppProvider[0].unused,
-        30104,
-        &oldValue,
-        &newValue);
+      UiaRaiseAutomationPropertyChangedEvent((IRawElementProviderSimple *)ppProvider.Ptr, 30104, &oldValue, &newValue);
       VariantClear((VARIANTARG *)(v3 + 1352));
       VariantInit((VARIANTARG *)(v3 + 1352));
-      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&ppProvider[0].unused);
+      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&ppProvider);
     }
     v5 = 0;
     goto LABEL_8;
@@ -81,6 +76,6 @@ __int64 __fastcall lambda_c47bb9b9fd372ce0eb3d51b99b54e8d0_::operator()(
     (__int64)"shell\\shell32\\autocomp.cpp",
     (const char *)(unsigned int)RawElementProviderFromWindow);
 LABEL_8:
-  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&pProvider);
+  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&ppProvider.Size);
   return v5;
 }

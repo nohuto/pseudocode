@@ -38,7 +38,7 @@
 
 void __fastcall CmpDrainDelayDerefContext(_QWORD *a1, char a2)
 {
-  _QWORD *v4; // rax
+  _QWORD **v4; // rax
   __int64 v5; // rcx
   ULONG_PTR v6; // rbp
   _QWORD *v7; // r15
@@ -51,12 +51,12 @@ void __fastcall CmpDrainDelayDerefContext(_QWORD *a1, char a2)
   {
     while ( 1 )
     {
-      v4 = (_QWORD *)*a1;
+      v4 = (_QWORD **)*a1;
       if ( (_QWORD *)*a1 == a1 )
       {
         break;
       }
-      if ( (_QWORD *)v4[1] != a1 || (v5 = *v4, *(_QWORD **)(*v4 + 8LL) != v4) )
+      if ( v4[1] != a1 || (v5 = (__int64)*v4, (_QWORD **)(*v4)[1] != v4) )
       {
         __fastfail(3u);
       }
@@ -66,7 +66,7 @@ void __fastcall CmpDrainDelayDerefContext(_QWORD *a1, char a2)
       v4[1] = v4;
       *v4 = v4;
       *((_BYTE *)v4 - 160) &= ~1u;
-      v7 = (_QWORD *)*(v4 - 24);
+      v7 = *(v4 - 24);
       v8 = *((_DWORD *)v4 - 52);
       CmpLockHashEntryExclusiveByKcb((ULONG_PTR)(v4 - 28));
       CmpLockKcbExclusive(v6);

@@ -50,7 +50,7 @@ __int64 __fastcall IppCommitSetAllMfeParameters(
   SCOPE_ID *inserted; // rdi
   __int64 v23; // rsi
   int *v24; // r14
-  ULONG v25; // eax
+  int v25; // eax
   _DWORD *InterfaceByIndexUnderLock; // rax
   void *v27; // r15
   __int64 i; // rax

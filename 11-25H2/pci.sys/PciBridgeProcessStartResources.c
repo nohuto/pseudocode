@@ -9,13 +9,17 @@
  *     PciIsVgaResource
  */
 
-__int64 __fastcall PciBridgeProcessStartResources(__int64 a1, __int128 *a2, unsigned int a3, _OWORD *a4)
+__int64 __fastcall PciBridgeProcessStartResources(
+        __int64 a1,
+        _CM_PARTIAL_RESOURCE_DESCRIPTOR *a2,
+        unsigned int a3,
+        _OWORD *a4)
 {
   unsigned int v4; // ebp
   __int64 v5; // rbx
-  unsigned __int64 v8; // r8
-  char v9; // cl
-  __int16 v10; // ax
+  _CM_PARTIAL_RESOURCE_DESCRIPTOR *v8; // r8
+  unsigned __int8 Type; // cl
+  unsigned __int16 Flags; // ax
   __int128 v11; // xmm0
   __int64 v12; // rax
   __int64 v13; // rcx
@@ -23,43 +27,43 @@ __int64 __fastcall PciBridgeProcessStartResources(__int64 a1, __int128 *a2, unsi
   v4 = 0;
   v5 = a3;
   memset(a4, 0, 0x78uLL);
-  v8 = (unsigned __int64)a2 + 20 * v5;
-  while ( (unsigned __int64)a2 < v8 )
+  v8 = &a2[v5];
+  while ( a2 < v8 )
   {
-    v9 = *(_BYTE *)a2;
-    if ( ((*(_BYTE *)a2 - 1) & 0xF9) == 0 && v9 != 5 && *((_DWORD *)a2 + 3) )
+    Type = a2->Type;
+    if ( ((a2->Type - 1) & 0xF9) == 0 && Type != 5 && a2->u.Generic.Length )
     {
-      if ( ((v9 - 3) & 0xFB) != 0 || (v10 = *((_WORD *)a2 + 1), (v10 & 0x40) == 0) )
+      if ( ((Type - 3) & 0xFB) != 0 || (Flags = a2->Flags, (Flags & 0x40) == 0) )
       {
-        if ( v9 == 1 && *((char *)a2 + 2) < 0 )
+        if ( Type == 1 && SLOBYTE(a2->Flags) < 0 )
         {
-          *(_OWORD *)((char *)a4 + 40) = *a2;
-          *((_DWORD *)a4 + 14) = *((_DWORD *)a2 + 4);
+          *(_OWORD *)((char *)a4 + 40) = *(_OWORD *)&a2->Type;
+          *((_DWORD *)a4 + 14) = *((_DWORD *)&a2->u.Memory48 + 3);
         }
         else if ( PciIsVgaResource((char *)a2) && v4 < 3 )
         {
           v12 = v4++ + 3LL;
           v13 = 5 * v12;
-          *(_OWORD *)((char *)a4 + 4 * v13) = *a2;
-          *((_DWORD *)a4 + v13 + 4) = *((_DWORD *)a2 + 4);
+          *(_OWORD *)((char *)a4 + 4 * v13) = *(_OWORD *)&a2->Type;
+          *((_DWORD *)a4 + v13 + 4) = *((_DWORD *)&a2->u.Memory48 + 3);
         }
       }
       else
       {
-        v11 = *a2;
-        if ( (v10 & 4) != 0 )
+        v11 = *(_OWORD *)&a2->Type;
+        if ( (Flags & 4) != 0 )
         {
           *(_OWORD *)((char *)a4 + 20) = v11;
-          *((_DWORD *)a4 + 9) = *((_DWORD *)a2 + 4);
+          *((_DWORD *)a4 + 9) = *((_DWORD *)&a2->u.Memory48 + 3);
         }
         else
         {
           *a4 = v11;
-          *((_DWORD *)a4 + 4) = *((_DWORD *)a2 + 4);
+          *((_DWORD *)a4 + 4) = *((_DWORD *)&a2->u.Memory48 + 3);
         }
       }
     }
-    a2 = (__int128 *)((char *)a2 + 20);
+    ++a2;
   }
   return 0LL;
 }

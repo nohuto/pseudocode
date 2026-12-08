@@ -46,7 +46,7 @@ void __fastcall NtfsFspDispatch(char *StartContext)
   __int64 v3; // rcx
   char *v4; // rbx
   NTSTATUS v5; // edi
-  unsigned __int64 v6; // r15
+  __int64 v6; // r15
   int v7; // eax
   char v8; // r13
   _OWORD *v9; // rax
@@ -93,7 +93,7 @@ void __fastcall NtfsFspDispatch(char *StartContext)
   _QWORD *v50; // rax
   unsigned int v51; // eax
   KIRQL *v52; // rdi
-  void (__fastcall *v53)(_QWORD, _QWORD); // rbx
+  void (__fastcall *v53)(_QWORD, __int64); // rbx
   __int64 v54; // [rsp+0h] [rbp-70h]
   char v55; // [rsp+10h] [rbp-60h] BYREF
   ULONG_PTR BugCheckParameter4; // [rsp+60h] [rbp-10h]
@@ -116,7 +116,7 @@ void __fastcall NtfsFspDispatch(char *StartContext)
   int v73; // [rsp+B8h] [rbp+48h]
   char *v74; // [rsp+C0h] [rbp+50h]
   ULONG_PTR v75; // [rsp+C8h] [rbp+58h]
-  unsigned __int64 v76; // [rsp+D0h] [rbp+60h]
+  __int64 v76; // [rsp+D0h] [rbp+60h]
   char *v77; // [rsp+D8h] [rbp+68h]
   _KEVENT Event; // [rsp+E0h] [rbp+70h] BYREF
   unsigned __int64 v79; // [rsp+F8h] [rbp+88h]
@@ -311,7 +311,7 @@ void __fastcall NtfsFspDispatch(char *StartContext)
               }
               goto LABEL_73;
             }
-            NtfsCommonQuerySecurityInfo((__int64)StartContext, v6);
+            NtfsCommonQuerySecurityInfo((__int64)StartContext, (PIRP)v6);
           }
           else
           {
@@ -335,7 +335,7 @@ void __fastcall NtfsFspDispatch(char *StartContext)
           v28 = v17 - 7;
           if ( !v28 )
           {
-            NtfsCommonQueryEa((_LIST_ENTRY *)StartContext, v6);
+            NtfsCommonQueryEa((_LIST_ENTRY *)StartContext, (PIRP)v6);
             goto LABEL_81;
           }
           v29 = v28 - 1;
@@ -402,7 +402,7 @@ void __fastcall NtfsFspDispatch(char *StartContext)
             if ( (*((_DWORD *)StartContext + 4) & 0x100000) == 0
               && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x800) != 0 )
             {
-              McTemplateU0_EtwWriteTransfer(v18, (const EVENT_DESCRIPTOR *)&fspdisp_c407);
+              McTemplateU0_EtwWriteTransfer(v18, &fspdisp_c407);
             }
             KeBugCheckEx(0x24u, 0xB20013019BuLL, 0LL, 0LL, 0LL);
           }
@@ -525,7 +525,7 @@ LABEL_108:
         BugCheckParameter2 = (ULONG_PTR)(v46 - 18);
         v6 = *(v46 - 5);
         v76 = v6;
-        if ( NtfsSetCancelRoutine(v6, 0LL, 0LL, 0) )
+        if ( NtfsSetCancelRoutine((PIRP)v6, 0LL, 0LL, 0) )
         {
           --v47->Data1;
           v49 = *v46;

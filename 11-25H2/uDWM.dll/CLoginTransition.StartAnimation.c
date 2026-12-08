@@ -90,7 +90,7 @@ __int64 __fastcall CLoginTransition::StartAnimation(
   if ( (Microsoft_Windows_Dwm_UdwmEnableBits & 1) != 0 )
   {
     McGenEventWrite_EtwEventWriteTransfer(
-      &Microsoft_Windows_Dwm_Udwm_Provider_Context,
+      Microsoft_Windows_Dwm_Udwm_Provider_Context,
       &UdwmLoginTransition_Start,
       v9,
       1u,

@@ -11,7 +11,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall winrt::immersive_shell_component::register_service_information(__int64 a1, __int64 a2)
+void __fastcall winrt::immersive_shell_component::register_service_information(__int64 a1, GUID *a2)
 {
   RTL_SRWLOCK *v4; // rsi
 
@@ -20,8 +20,8 @@ void __fastcall winrt::immersive_shell_component::register_service_information(_
   std::vector<winrt::immersive_shell_component::service_description>::_Insert_range<winrt::immersive_shell_component::service_description const *>(
     (__int64 *)(a1 + 48),
     *(__int64 **)(a1 + 56),
-    *(char **)a2,
-    (char *)(*(_QWORD *)a2 + 32LL * *(unsigned int *)(a2 + 8)));
+    *(char **)&a2->Data1,
+    (char *)(*(_QWORD *)&a2->Data1 + 32LL * *(unsigned int *)a2->Data4));
   if ( v4 )
   {
     ReleaseSRWLockExclusive(v4);

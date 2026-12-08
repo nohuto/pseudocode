@@ -21,8 +21,8 @@ __int64 __fastcall CDetailsContainer::LayoutInitialized(IUnknown **this)
   unsigned __int16 v2; // bx
   unsigned __int16 v3; // r14
   CDetailsContainer *v4; // rbp
-  char *v5; // rbx
-  char *v6; // rsi
+  IUnknown **v5; // rbx
+  IUnknown **v6; // rsi
   unsigned int v8; // [rsp+20h] [rbp-38h] BYREF
   unsigned int v9; // [rsp+24h] [rbp-34h] BYREF
   struct IStream *v10; // [rsp+28h] [rbp-30h] BYREF
@@ -46,16 +46,16 @@ __int64 __fastcall CDetailsContainer::LayoutInitialized(IUnknown **this)
     v2);
   if ( ((_BYTE)this[9] & 1) != 0 && ((_DWORD)this[9] & 0x20000) != 0 )
   {
-    v5 = (char *)(this + 10);
+    v5 = this + 10;
     CPaneState<&_GUID const POLID_NoReadingPane,&_GUID const EP_PreviewPane,0>::OverrideVisible((__int64)(this + 10), 0);
     *((_DWORD *)this + 25) = 131074;
     *((_DWORD *)this + 26) = 131074;
-    v6 = (char *)(this + 10);
+    v6 = this + 10;
   }
   else
   {
-    v5 = (char *)(this + 10);
-    v6 = (char *)(this + 10);
+    v5 = this + 10;
+    v6 = this + 10;
     CPaneState<&_GUID const POLID_NoReadingPane,&_GUID const EP_PreviewPane,0>::Update(
       (__int64)(this + 10),
       *(this - 1),
@@ -67,7 +67,7 @@ __int64 __fastcall CDetailsContainer::LayoutInitialized(IUnknown **this)
   if ( ((_BYTE)this[9] & 1) != 0 )
   {
     CPaneState<&_GUID const POLID_NoPreviewPane,&_GUID const EP_DetailsPane,0>::_RefreshCurrentVisible((__int64)v5);
-    if ( (v5[24] & 1) != 0 )
+    if ( ((_BYTE)v5[3] & 1) != 0 )
     {
       CPaneState<&_GUID const POLID_NoReadingPane,&_GUID const EP_PreviewPane,0>::OverrideVisible((__int64)v6, 0);
     }

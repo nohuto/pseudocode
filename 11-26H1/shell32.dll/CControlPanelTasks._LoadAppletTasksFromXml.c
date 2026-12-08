@@ -268,7 +268,7 @@ LABEL_36:
             }
           }
 LABEL_65:
-          SafeRelease<IUpdatableItemSet>((__int64 *)&v58);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)&v58);
           CoTaskMemFree(v55);
           CoTaskMemFree(v57);
           goto LABEL_66;

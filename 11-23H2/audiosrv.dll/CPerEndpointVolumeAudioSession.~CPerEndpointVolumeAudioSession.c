@@ -18,15 +18,11 @@ void __fastcall CPerEndpointVolumeAudioSession::~CPerEndpointVolumeAudioSession(
   *((_QWORD *)this + 4) = &CPerEndpointVolumeAudioSession::`vftable'{for `IAudioSessionDuckingControl'};
   *((_QWORD *)this + 5) = &CPerEndpointVolumeAudioSession::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IInspectable>'};
   *((_QWORD *)this + 115) = &CPerEndpointVolumeAudioSession::`vftable';
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x2Bu,
-      (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x2Bu, (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids, this);
   }
   CAudioSession::FinalRelease(this);
   wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)this + 121);

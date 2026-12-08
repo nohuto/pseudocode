@@ -98,7 +98,7 @@ void __fastcall TaskViewFrame::DismissAnimated(__int64 a1, __int64 a2)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xDD,
-      (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewframe.cpp",
+      (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewframe.cpp",
       v11);
     v3 = v15;
   }

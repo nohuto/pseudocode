@@ -91,14 +91,14 @@ LABEL_17:
     goto LABEL_17;
   }
 LABEL_18:
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(lpcbData) = v7;
     LODWORD(phkResult) = v13;
     WPP_SF_lllll(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x68u,
       (__int64)&WPP_8db7074c3a363144fa3225136116bd81_Traceguids,
       v4,

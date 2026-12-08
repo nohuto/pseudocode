@@ -12,8 +12,8 @@
 
 void UpdateVersionString(void)
 {
-  struct _GUID *v0; // rcx
-  __int64 v1; // r8
+  WPP_TRACE_CONTROL_BLOCK *v0; // rcx
+  TRACEHANDLE Logger; // r8
   LSTATUS v2; // eax
   const struct _GUID *v3; // rcx
   LSTATUS v4; // ebx
@@ -22,7 +22,7 @@ void UpdateVersionString(void)
   __int64 v7; // rcx
   __int64 v8; // r8
   __int64 v9; // r9
-  struct _GUID *v10; // r10
+  WPP_TRACE_CONTROL_BLOCK *v10; // r10
   __int64 v11; // r8
   __int64 v12; // r9
   __int64 v13; // r8
@@ -33,16 +33,16 @@ void UpdateVersionString(void)
   const char *v18; // [rsp+80h] [rbp+30h] BYREF
 
   v0 = WPP_GLOBAL_Control;
-  v1 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
-  if ( v1 )
+  Logger = WPP_GLOBAL_Control[1].Logger;
+  if ( Logger )
   {
-    PrivateTraceEvent(WPP_GLOBAL_Control, 1558, v1, 1);
+    PrivateTraceEvent((const struct _GUID *)WPP_GLOBAL_Control, 1558, Logger, 1);
     v0 = WPP_GLOBAL_Control;
   }
-  if ( v0 != (struct _GUID *)&WPP_GLOBAL_Control && (v0[1].Data4[4] & 0x10) != 0 )
+  if ( v0 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v0->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v0[1].Data1,
+      v0->Logger,
       0xAu,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_UpdateVersionString");
@@ -65,11 +65,12 @@ void UpdateVersionString(void)
     v6 = v5;
     if ( v5 )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         LODWORD(lpDataa) = v5;
         WPP_SF_sd(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0xBu,
           (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
           "PENSERVICE_UpdateVersionString",
@@ -92,11 +93,12 @@ void UpdateVersionString(void)
     goto LABEL_21;
   }
   v10 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     LODWORD(lpData) = v2;
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xCu,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_UpdateVersionString",
@@ -117,16 +119,16 @@ void UpdateVersionString(void)
 LABEL_21:
     v10 = WPP_GLOBAL_Control;
   }
-  if ( v10 != (struct _GUID *)&WPP_GLOBAL_Control && (v10[1].Data4[4] & 0x10) != 0 )
+  if ( v10 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v10[1].Data1,
+      v10->Logger,
       0xDu,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_UpdateVersionString");
     v10 = WPP_GLOBAL_Control;
   }
-  v13 = *(_QWORD *)v10[3].Data4;
+  v13 = v10[1].Logger;
   if ( v13 )
   {
     PrivateTraceEvent(v3, 1558, v13, 2);

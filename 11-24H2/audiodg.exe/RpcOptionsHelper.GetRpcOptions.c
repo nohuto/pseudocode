@@ -12,25 +12,26 @@ __int64 __fastcall RpcOptionsHelper::GetRpcOptions(struct IUnknown *a1, __int64 
 {
   int v5; // ebx
   HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rbx
-  struct IRpcOptions *v7; // rax
-  struct IRpcOptions *v9; // [rsp+40h] [rbp+8h] BYREF
+  struct IRpcOptions *lpVtbl; // rax
+  struct IUnknown v9; // [rsp+40h] [rbp+8h] BYREF
   __int64 v10; // [rsp+50h] [rbp+18h] BYREF
 
   *a3 = 0LL;
   if ( a1 )
   {
-    v9 = 0LL;
+    v9.lpVtbl = 0LL;
     QueryInterface = a1->lpVtbl->QueryInterface;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v9);
-    v5 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, struct IRpcOptions **))QueryInterface)(
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
+    v5 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, struct IUnknown *))QueryInterface)(
            a1,
            &GUID_00000144_0000_0000_c000_000000000046,
            &v9);
     if ( v5 >= 0 )
     {
       v10 = 0LL;
-      v5 = ((__int64 (__fastcall *)(struct IRpcOptions *, struct IUnknown *, __int64, __int64 *))v9->lpVtbl->Query)(
-             v9,
+      v5 = (*((__int64 (__fastcall **)(IUnknownVtbl *, struct IUnknown *, __int64, __int64 *))v9.lpVtbl->QueryInterface
+            + 4))(
+             v9.lpVtbl,
              a1,
              2LL,
              &v10);
@@ -39,9 +40,9 @@ __int64 __fastcall RpcOptionsHelper::GetRpcOptions(struct IUnknown *a1, __int64 
         if ( v10 == 1 )
         {
           v5 = 0;
-          v7 = v9;
-          v9 = 0LL;
-          *a3 = v7;
+          lpVtbl = (struct IRpcOptions *)v9.lpVtbl;
+          v9.lpVtbl = 0LL;
+          *a3 = lpVtbl;
         }
         else
         {
@@ -49,7 +50,7 @@ __int64 __fastcall RpcOptionsHelper::GetRpcOptions(struct IUnknown *a1, __int64 
         }
       }
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v9);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
   }
   else
   {

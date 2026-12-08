@@ -155,7 +155,7 @@ LABEL_30:
               Status = STATUS_INSUFFICIENT_RESOURCES;
               goto LABEL_30;
             }
-            MultiSZ = PnpStringFromGuid(*(int **)(*(_QWORD *)DeviceExtension + 40LL), Pool2);
+            MultiSZ = PnpStringFromGuid(*(const GUID **)(*(_QWORD *)DeviceExtension + 40LL), Pool2);
             goto LABEL_29;
           }
           v26 = (_WORD *)v11[2];
@@ -212,7 +212,7 @@ LABEL_28:
         }
         v35 = v33 | v34;
         v36 = (v35 & 8) != 0 && (v35 & 0x40) == 0;
-        PiSwProcessRemove((__int64)SiloContext, v36);
+        PiSwProcessRemove(SiloContext, v36);
         goto LABEL_45;
       }
       v49 = (GUID *)ExAllocatePool2(POOL_FLAG_PAGED, 0x18uLL, 'WpnP');
@@ -299,7 +299,7 @@ LABEL_46:
     v37 = DeviceExtension[2];
     DeviceExtension[2] = v37 | 2;
     v38 = (v37 & 8) != 0 && (v37 & 0x40) == 0;
-    PiSwProcessRemove((__int64)SiloContext, v38);
+    PiSwProcessRemove(SiloContext, v38);
     if ( !v38 )
     {
       PiSwDestroyDeviceObject(SiloContext);

@@ -30,7 +30,7 @@ __int64 __fastcall lambda_7c0a3712486623e6fb291edc7c031103_::operator()(_QWORD *
   __int64 v9; // rdx
   __int64 v11; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v12; // [rsp+48h] [rbp-B8h] BYREF
-  _QWORD v13[2]; // [rsp+50h] [rbp-B0h] BYREF
+  struct _GUID v13; // [rsp+50h] [rbp-B0h] BYREF
   __int128 v14; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v15; // [rsp+70h] [rbp-90h]
   __int64 v16; // [rsp+78h] [rbp-88h]
@@ -72,11 +72,11 @@ __int64 __fastcall lambda_7c0a3712486623e6fb291edc7c031103_::operator()(_QWORD *
         *((const struct _tlgProvider_t **)v5 + 1),
         "BridgeStreamInstance_Create",
         0LL);
-      AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList(v13, (__int64 **)a1[2]);
+      AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList(&v13, (__int64 **)a1[2]);
       v7 = AudioPumpDspResourceTokenFromTokenList[1];
       AudioPumpDspResourceTokenFromTokenList[1] = 0LL;
       v12 = v7;
-      AudioPumpDspResourceTokenPair::~AudioPumpDspResourceTokenPair((AudioPumpDspResourceTokenPair *)v13);
+      AudioPumpDspResourceTokenPair::~AudioPumpDspResourceTokenPair((AudioPumpDspResourceTokenPair *)&v13);
       v14 = 0LL;
       v15 = 0LL;
       v16 = 0LL;

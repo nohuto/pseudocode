@@ -102,7 +102,7 @@ __int64 __fastcall IopWriteFile(
       DriverObject = DeviceObject->DriverObject;
       if ( MmIsDriverVerifying(DriverObject) )
       {
-        v15 = VfFastIoSnapState((__int64)DriverObject);
+        v15 = VfFastIoSnapState(DriverObject);
       }
     }
     v19 = guard_dispatch_icall_no_overrides(BugCheckParameter2);

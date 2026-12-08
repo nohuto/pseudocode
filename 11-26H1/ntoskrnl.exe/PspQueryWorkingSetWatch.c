@@ -314,7 +314,7 @@ LABEL_62:
       }
       v15 = -2147483622;
 LABEL_13:
-      KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+      KiLeaveCriticalRegionUnsafe(CurrentThread);
     }
     else
     {

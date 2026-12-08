@@ -44,7 +44,7 @@ __int64 __fastcall PiGetDriverMutableStateDirectory(unsigned __int16 *a1, __int6
     v11 = DestinationString.Length + *a1 + 4 + 2 * v10;
     if ( v11 <= 0xFFFE )
     {
-      StateRootPath = IopAllocateUnicodeString((__int64)&UnicodeString, v11);
+      StateRootPath = IopAllocateUnicodeString(&UnicodeString, v11);
       if ( StateRootPath >= 0 )
       {
         StateRootPath = RtlUnicodeStringPrintfEx(

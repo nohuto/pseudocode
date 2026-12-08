@@ -19,8 +19,8 @@ __int64 __fastcall CSecondarySysmemBitmap::Update(__int64 a1, struct tagRECT *a2
   _DWORD *v7; // rdx
   __int64 v8; // rcx
   int v9; // r15d
-  __int64 (__fastcall ***v10)(_QWORD, _BYTE *); // rcx
-  unsigned int v11; // r12d
+  char *v10; // rcx
+  unsigned __int32 v11; // r12d
   signed __int32 v12; // eax
   __int64 v13; // rcx
   unsigned int v15; // [rsp+20h] [rbp-68h]
@@ -36,8 +36,8 @@ __int64 __fastcall CSecondarySysmemBitmap::Update(__int64 a1, struct tagRECT *a2
     goto LABEL_13;
   }
   v9 = *(_DWORD *)(a1 + 132);
-  v10 = (__int64 (__fastcall ***)(_QWORD, _BYTE *))((char *)a3 + *(int *)(a3[1] + 8LL) + 8);
-  if ( *(_DWORD *)(**v10)(v10, v17) != v9 )
+  v10 = (char *)a3 + *(int *)(a3[1] + 8LL) + 8;
+  if ( *(_DWORD *)(**(__int64 (__fastcall ***)(char *, _BYTE *))v10)(v10, v17) != v9 )
   {
     v6 = -2003292288;
     v15 = 175;

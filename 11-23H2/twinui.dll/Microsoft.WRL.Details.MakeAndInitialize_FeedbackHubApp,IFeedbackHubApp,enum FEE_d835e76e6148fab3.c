@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<FeedbackHubApp,IFe
   const unsigned __int16 *v13; // r9
   __int64 v14; // rbx
   volatile int *v15; // rdx
-  _DWORD *v17; // rcx
+  GUID *v17; // rcx
   volatile int *v18; // rdx
   unsigned int v19; // edi
   FeedbackHubApp *v20; // [rsp+30h] [rbp-18h] BYREF

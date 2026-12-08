@@ -16,7 +16,7 @@ __int64 *__fastcall std::pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shar
 
   Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease(a1);
   *(_OWORD *)v3 = 0LL;
-  std::shared_ptr<KBViewInfo>::operator=(a1 + 1, (__int64 *)v3);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)(a1 + 1), (__int64 *)v3);
   if ( v3[1] )
   {
     std::_Ref_count_base::_Decref(v3[1]);

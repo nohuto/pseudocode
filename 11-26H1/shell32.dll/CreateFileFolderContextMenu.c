@@ -21,7 +21,7 @@ __int64 __fastcall CreateFileFolderContextMenu(
         void **ppv)
 {
   struct IUnknownVtbl *lpVtbl; // rax
-  HRESULT v9; // edi
+  int v9; // edi
   CDefBackgroundMenuCB *v10; // rax
   const struct _GUID *v11; // rdx
   IContextMenuCB *v12; // rbx
@@ -58,7 +58,7 @@ __int64 __fastcall CreateFileFolderContextMenu(
         v9 = SHCreateDefaultContextMenu(&pdcm, a4, ppv);
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ExplorerCrash_HKCR_Key>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ExplorerCrash_HKCR_Key>::GetImpl'::`2'::impl) )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)&pdcm.punkAssociationInfo);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)&pdcm.punkAssociationInfo);
         }
         else
         {

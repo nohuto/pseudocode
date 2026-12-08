@@ -81,7 +81,11 @@ LABEL_10:
   if ( v10 )
   {
     v10 = 0LL;
-    (*(void (__fastcall **)(__int64))(*((_QWORD *)v8 + 71) + 16LL))((__int64)v8 + 568);
+    (*(void (__fastcall **)(__int64, struct IPropertyStore *, _QWORD *, __int64))(*((_QWORD *)v8 + 71) + 16LL))(
+      (__int64)v8 + 568,
+      a2,
+      a3,
+      a4);
   }
   return (unsigned int)v5;
 }

@@ -382,17 +382,17 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(__int64 *a1)
+__int64 __fastcall Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(HSTRING_HEADER *a1)
 {
   __int64 result; // rax
-  __int64 v3; // rcx
+  PVOID Reserved1; // rcx
 
   result = 0LL;
-  v3 = *a1;
-  if ( v3 )
+  Reserved1 = a1->Reserved.Reserved1;
+  if ( Reserved1 )
   {
-    *a1 = 0LL;
-    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+    a1->Reserved.Reserved1 = 0LL;
+    return (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)Reserved1 + 16LL))(Reserved1);
   }
   return result;
 }

@@ -269,7 +269,7 @@ LABEL_61:
         v51 = 0;
         v42 = v26;
       }
-      RtlAvlRemoveNode((unsigned __int64 *)v7 - 2, (__int64)v12);
+      RtlAvlRemoveNode((struct _LIST_ENTRY *)v7 - 1, (__int64)v12);
       if ( (unsigned int)MiIsPageInIoHugeRangeTransition(v12[3]) )
       {
         _InterlockedDecrement64(v7);

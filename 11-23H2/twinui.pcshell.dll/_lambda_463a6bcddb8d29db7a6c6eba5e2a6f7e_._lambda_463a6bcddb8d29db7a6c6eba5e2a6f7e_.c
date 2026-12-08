@@ -11,11 +11,11 @@
  */
 
 __int64 *__fastcall lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_::_lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_(
-        __int64 *a1,
+        _EVENT_DATA_DESCRIPTOR *a1,
         __int64 *a2)
 {
-  *a1 = *a2;
+  a1->Ptr = *a2;
   Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(a1);
-  a1[1] = a2[1];
-  return a1;
+  *(_QWORD *)&a1->Size = a2[1];
+  return (__int64 *)a1;
 }

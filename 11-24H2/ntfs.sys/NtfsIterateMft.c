@@ -30,7 +30,7 @@
 __int64 __fastcall NtfsIterateMft(
         __int64 a1,
         __int64 a2,
-        __int64 *a3,
+        _LIST_ENTRY *a3,
         char a4,
         __int64 (__fastcall *a5)(_LIST_ENTRY *a1, __int64 a2, __int64 a3),
         __int64 a6)
@@ -59,7 +59,7 @@ __int64 __fastcall NtfsIterateMft(
   v29 = 0LL;
   v25 = 0;
   v26 = 0;
-  v30 = (*a3 & 0xFFFFFFFFFFFFLL) << *(_BYTE *)(a2 + 492);
+  v30 = ((__int64)a3->Flink & 0xFFFFFFFFFFFFLL) << *(_BYTE *)(a2 + 492);
   v28 = 0x40000 - (v30 & 0x3FFFF);
   while ( !PsIsThreadTerminating(KeGetCurrentThread()) )
   {
@@ -97,7 +97,7 @@ __int64 __fastcall NtfsIterateMft(
         *(_DWORD *)(a1 + 12) = v15 | 0x10000;
         v26 = 1;
       }
-      v30 = *a3 & 0xFFFFFFFFFFFFLL;
+      v30 = (__int64)a3->Flink & 0xFFFFFFFFFFFFLL;
       v16 = v30 << *(_BYTE *)(a2 + 492);
       v30 = v16;
       if ( v28 || (v16 & 0x3FFFF) == 0 )
@@ -110,7 +110,7 @@ __int64 __fastcall NtfsIterateMft(
         NtfsPerformPrefetch(*(PFILE_OBJECT *)(*(_QWORD *)(a2 + 48) + 280LL), v16, v19);
         v28 = 0;
       }
-      v17 = NtfsTryOpenFcb(a1, a2, a4, &v29, *a3);
+      v17 = NtfsTryOpenFcb(a1, a2, a4, &v29, (__int64)a3->Flink);
       v27 = v17;
       if ( v17 >= 0 )
       {
@@ -190,7 +190,7 @@ __int64 __fastcall NtfsIterateMft(
       {
         goto LABEL_42;
       }
-      ++*a3;
+      ++a3->Flink;
 LABEL_42:
       *(_DWORD *)(a1 + 4) |= 0x40400u;
       NtfsExtendedCompleteRequestInternal(a1, 0LL, 0, 0, 1);

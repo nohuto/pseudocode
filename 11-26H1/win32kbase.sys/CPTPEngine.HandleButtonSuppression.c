@@ -12,9 +12,9 @@
 void __fastcall CPTPEngine::HandleButtonSuppression(struct tagPOINT *this, struct PTPInput *a2)
 {
   LONG *p_y; // r14
-  int v3; // eax
+  LONG v3; // eax
   struct tagPOINT *v4; // r15
-  unsigned int x; // ecx
+  LONG x; // ecx
   int v8; // ecx
   bool v9; // si
   int v10; // eax

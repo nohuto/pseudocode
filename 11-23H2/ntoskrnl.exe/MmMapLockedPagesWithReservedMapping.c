@@ -89,7 +89,7 @@ PVOID __stdcall MmMapLockedPagesWithReservedMapping(
       SchedulerAssist[5] &= v24;
       if ( v25 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

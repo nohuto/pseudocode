@@ -23,7 +23,7 @@
 
 __int64 __fastcall CMountPoint::_VolumeAddedOrUpdated(__int64 a1, struct tagVOLUMEINFO2 *a2, __int64 a3)
 {
-  struct tagVOLUMEINFO2 *v3; // r14
+  ULONGLONG v3; // r14
   int v4; // esi
   struct CVolume *v5; // rbx
   CVolume *Ptr; // rdi
@@ -62,7 +62,7 @@ __int64 __fastcall CMountPoint::_VolumeAddedOrUpdated(__int64 a1, struct tagVOLU
   WCHAR pszStr2[264]; // [rsp+480h] [rbp+380h] BYREF
   WCHAR pszStr1[264]; // [rsp+690h] [rbp+590h] BYREF
 
-  v3 = a2;
+  v3 = (ULONGLONG)a2;
   v37.Ptr = (ULONGLONG)a2;
   v4 = a1;
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
@@ -77,7 +77,7 @@ __int64 __fastcall CMountPoint::_VolumeAddedOrUpdated(__int64 a1, struct tagVOLU
   v34 = 0;
   if ( v4 )
   {
-    CMountPoint::_CreateEventForVolumeArrival(v3, Name, a3);
+    CMountPoint::_CreateEventForVolumeArrival((struct tagVOLUMEINFO2 *)v3, Name, a3);
   }
   v8 = (_RTL_RUN_ONCE *)Global_WindowsStorage_Untyped_MountPoint(a1);
   CCritSecDelayInitBase::Enter(v8 + 7);
@@ -87,12 +87,15 @@ __int64 __fastcall CMountPoint::_VolumeAddedOrUpdated(__int64 a1, struct tagVOLU
   v33 = -2147024882;
   if ( v9 )
   {
-    v33 = CMtPtLocal::_GetAndRemoveVolumeAndItsMtPts((LPCWSTR)v3 + 41, (LPCWSTR **)&v35, v9);
+    v33 = CMtPtLocal::_GetAndRemoveVolumeAndItsMtPts((LPCWSTR)(v3 + 82), (LPCWSTR **)&v35, v9);
     v11 = v33;
     if ( v33 >= 0 )
     {
-      CMtPtLocal::_UpdateVolumeRegInfo2(v3);
-      VolumeFromVOLUMEINFO2 = CMtPtLocal::_CreateVolumeFromVOLUMEINFO2(v3, (struct CVolume **)&v36, v13);
+      CMtPtLocal::_UpdateVolumeRegInfo2((const struct tagVOLUMEINFO2 *)v3);
+      VolumeFromVOLUMEINFO2 = CMtPtLocal::_CreateVolumeFromVOLUMEINFO2(
+                                (struct tagVOLUMEINFO2 *)v3,
+                                (struct CVolume **)&v36,
+                                v13);
       Ptr = (CVolume *)v36.Ptr;
       v11 = VolumeFromVOLUMEINFO2;
       v33 = VolumeFromVOLUMEINFO2;
@@ -189,7 +192,7 @@ __int64 __fastcall CMountPoint::_VolumeAddedOrUpdated(__int64 a1, struct tagVOLU
           }
           while ( v24 < v18 );
         }
-        v3 = (struct tagVOLUMEINFO2 *)v37.Ptr;
+        v3 = v37.Ptr;
       }
       if ( !v5 )
       {
@@ -213,7 +216,7 @@ LABEL_46:
   }
   if ( v34 )
   {
-    CMountPoint::_MediaArrivalRemovalHelper((LPCWSTR)v3 + 41, v7);
+    CMountPoint::_MediaArrivalRemovalHelper((LPCWSTR)(v3 + 82), v7);
   }
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
   {

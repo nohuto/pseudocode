@@ -123,7 +123,7 @@ __int64 __fastcall IppFindNextHopAtDpc(
   int NeighborReachability; // eax
   int v59; // r11d
   PVOID *v60; // r10
-  __int64 v61; // rcx
+  volatile signed __int32 *v61; // rcx
   __int64 v62; // rax
   int v63; // eax
   PVOID v65; // rbx
@@ -168,7 +168,7 @@ __int64 __fastcall IppFindNextHopAtDpc(
   char v104; // al
   __int64 v105; // rax
   __int64 v106; // rbx
-  __int64 (__fastcall *v107)(int, int, int, int, __int64, __int64); // rax
+  __int64 (__fastcall *v107)(__int64, unsigned __int16, __int64 *, char *, _DWORD **, char *); // rax
   _DWORD *v108; // r9
   char v109; // dl
   char v110; // r8
@@ -205,7 +205,7 @@ __int64 __fastcall IppFindNextHopAtDpc(
   char v141; // al
   __int64 v142; // rax
   __int64 v143; // rbx
-  __int64 (__fastcall *v144)(int, int, int, int, __int64, __int64); // rax
+  __int64 (__fastcall *v144)(__int64, unsigned __int16, volatile signed __int32 **, char *, _DWORD **, char *); // rax
   volatile signed __int32 *v145; // r9
   char v146; // dl
   char v147; // r8
@@ -275,7 +275,7 @@ __int64 __fastcall IppFindNextHopAtDpc(
   char v211; // al
   void *v212; // rcx
   PVOID v213; // rcx
-  __int64 v214; // rax
+  volatile signed __int32 *v214; // rax
   int v215; // eax
   __int64 v216; // rax
   int v217; // eax
@@ -333,7 +333,7 @@ __int64 __fastcall IppFindNextHopAtDpc(
   __int64 v271; // [rsp+178h] [rbp+38h]
   volatile signed __int64 *v272; // [rsp+180h] [rbp+40h]
   __int64 v273; // [rsp+188h] [rbp+48h]
-  _DWORD *v274; // [rsp+190h] [rbp+50h] BYREF
+  __int64 v274; // [rsp+190h] [rbp+50h] BYREF
   int v275; // [rsp+198h] [rbp+58h]
   int v276; // [rsp+19Ch] [rbp+5Ch] BYREF
   unsigned int v277; // [rsp+1A0h] [rbp+60h]
@@ -417,7 +417,7 @@ __int64 __fastcall IppFindNextHopAtDpc(
   v16 = *(_QWORD *)(a1 + 576);
   v260 = a1;
   v17 = *(_QWORD **)(a1 + 40);
-  v274 = (_DWORD *)v16;
+  v274 = v16;
   v299 = 0LL;
   v238[0] = 0;
   v269 = 0LL;
@@ -637,9 +637,9 @@ LABEL_19:
       }
     }
   }
-  for ( i = PtGetLongestMatch((__int64)v274, (__int64)v347, (__int64)&v269);
+  for ( i = PtGetLongestMatch(v274, (__int64)v347, (__int64)&v269);
         i >= 0;
-        i = PtGetNextShorterMatch((__int64)v274, (__int64)v269, (__int64)&v269) )
+        i = PtGetNextShorterMatch(v274, (__int64)v269, (__int64)&v269) )
   {
     PtGetKey((__int64)v269, (__int64)&v299, (__int64)v238);
     v39 = v238[0];
@@ -805,7 +805,7 @@ LABEL_188:
       }
       else
       {
-        if ( IppIsEphemeralAddressCandidate((int *)v262, (int *)Address) )
+        if ( IppIsEphemeralAddressCandidate((int *)v262, (IN_ADDR *)Address) )
         {
           v199 = *(_QWORD *)v54;
           memset(&v309, 0, sizeof(v309));
@@ -957,7 +957,7 @@ LABEL_48:
 LABEL_189:
       v60 = v292;
 LABEL_50:
-      v61 = (__int64)v250;
+      v61 = v250;
       NeighborAtDpc = (volatile signed __int64 *)v60;
       if ( v250 )
       {
@@ -979,13 +979,13 @@ LABEL_50:
         }
         if ( (v13 & 0xFFFFFFF) != v63 )
         {
-          v61 = (__int64)v250;
+          v61 = v250;
 LABEL_103:
           if ( (unk_1402339C5 & 0x20) != 0 )
           {
             v98 = scopeid_unspecified.0;
             memset(v320, 0, sizeof(v320));
-            LODWORD(v298) = 9 - (v61 != 0);
+            LODWORD(v298) = 9 - (v61 != 0LL);
             v99 = *(_QWORD *)(v49 + 40);
             memset(v319, 0, sizeof(v319));
             memset(v312, 0, sizeof(v312));
@@ -1059,8 +1059,8 @@ LABEL_103:
                 }
                 v106 = v100[2];
                 PtGetKey((__int64)v40, (__int64)&v291, (__int64)&v254);
-                v107 = *(__int64 (__fastcall **)(int, int, int, int, __int64, __int64))(v102 + 192);
-                if ( v107 == Ipv4pParseRouteKey )
+                v107 = *(__int64 (__fastcall **)(__int64, unsigned __int16, __int64 *, char *, _DWORD **, char *))(v102 + 192);
+                if ( (char *)v107 == (char *)Ipv4pParseRouteKey )
                 {
                   v108 = v291;
                   v109 = v254;
@@ -1087,7 +1087,7 @@ LABEL_103:
                   }
                   else
                   {
-                    v107((int)v291, v254, (int)&v286, (int)&v239, (__int64)&v287, (__int64)&v240);
+                    v107((__int64)v291, v254, &v286, &v239, &v287, &v240);
                   }
                   v111 = v287;
                   v108 = (_DWORD *)v286;
@@ -1823,7 +1823,7 @@ LABEL_146:
   }
   if ( v235 || v134 || v135 || (_BYTE)v136 )
   {
-    LongestMatch = PtGetLongestMatch((__int64)v274, (__int64)v347, (__int64)&v269);
+    LongestMatch = PtGetLongestMatch(v274, (__int64)v347, (__int64)&v269);
     v197 = v13 & 0xFFFFFFF;
 LABEL_394:
     if ( LongestMatch < 0 || (PtGetKey((__int64)v269, (__int64)&v299, (__int64)v238), v238[0] < v266) )
@@ -1896,7 +1896,7 @@ LABEL_523:
         goto LABEL_471;
       }
     }
-    v214 = (__int64)v250;
+    v214 = v250;
     if ( v250 )
     {
       if ( v250 != *((volatile signed __int32 **)v206 + 7) )
@@ -1924,14 +1924,14 @@ LABEL_523:
           goto LABEL_490;
         }
       }
-      v214 = (__int64)v250;
+      v214 = v250;
     }
     if ( !v235 )
     {
 LABEL_478:
       if ( v214 )
       {
-        if ( v214 != *((_QWORD *)v206 + 7) )
+        if ( v214 != *((volatile signed __int32 **)v206 + 7) )
         {
           goto LABEL_523;
         }
@@ -2105,7 +2105,7 @@ LABEL_471:
         IppDereferenceNeighbor((volatile signed __int64 *)v262);
       }
     }
-    v214 = (__int64)v250;
+    v214 = v250;
     goto LABEL_478;
   }
 LABEL_159:
@@ -2137,35 +2137,35 @@ LABEL_159:
         }
         v143 = v139[2];
         PtGetKey((__int64)v249, (__int64)&v274, (__int64)&v244);
-        v144 = *(__int64 (__fastcall **)(int, int, int, int, __int64, __int64))(v140 + 192);
-        if ( v144 == Ipv4pParseRouteKey )
+        v144 = *(__int64 (__fastcall **)(__int64, unsigned __int16, volatile signed __int32 **, char *, _DWORD **, char *))(v140 + 192);
+        if ( (char *)v144 == (char *)Ipv4pParseRouteKey )
         {
-          v145 = v274;
+          v145 = (volatile signed __int32 *)v274;
           v146 = v244;
-          v250 = v274;
+          v250 = (volatile signed __int32 *)v274;
           if ( v244 > 0x20u )
           {
             v146 = 32;
           }
           v147 = v244 - 32;
-          v148 = v274 + 1;
+          v148 = (_DWORD *)(v274 + 4);
           v241 = v146;
           if ( v244 <= 0x20u )
           {
             v147 = 0;
           }
-          v280 = v274 + 1;
+          v280 = (_DWORD *)(v274 + 4);
           v242 = v147;
         }
         else
         {
           if ( (char *)v144 == (char *)Ipv6pParseRouteKey )
           {
-            Ipv6pParseRouteKey((__int64)v274, v244, &v250, &v241, &v280, &v242);
+            Ipv6pParseRouteKey(v274, v244, &v250, &v241, &v280, &v242);
           }
           else
           {
-            v144((int)v274, v244, (int)&v250, (int)&v241, (__int64)&v280, (__int64)&v242);
+            v144(v274, v244, &v250, &v241, &v280, &v242);
           }
           v148 = v280;
           v145 = v250;

@@ -163,7 +163,7 @@ LABEL_35:
       *DeviceObject = (PDEVICE_OBJECT)Object;
       return Vpb;
     }
-    Vpb = ObCreateObjectEx(0, (_DWORD *)IoDeviceObjectType, (__int64)v34, 0, v25, v12, 0, 0, &Object, 0LL);
+    Vpb = ObCreateObjectEx(0, (POBJECT_TYPE)IoDeviceObjectType, (__int64)v34, 0, v25, v12, 0, 0, &Object, 0LL);
     if ( Vpb < 0 )
     {
       goto LABEL_35;
@@ -234,7 +234,7 @@ LABEL_17:
       AstLogDeviceCreated((__int64)Object, v9, DeviceCharacteristics);
       PsReferenceSiloContext(DriverObject);
       *((_QWORD *)Object + 1) = DriverObject;
-      IopInsertRemoveDevice((__int64)DriverObject, (__int64)Object, 1);
+      IopInsertRemoveDevice(DriverObject, (__int64)Object, 1);
       if ( *((_QWORD *)Object + 7) )
       {
         PoVolumeDevice((__int64)Object);
@@ -259,7 +259,7 @@ LABEL_17:
     }
     v12 = Size;
   }
-  Vpb = IopCreateVpb((__int64)Object);
+  Vpb = IopCreateVpb((PDEVICE_OBJECT)Object);
   if ( Vpb >= 0 )
   {
     KeInitializeEvent((PRKEVENT)((char *)Object + 280), SynchronizationEvent, 1u);

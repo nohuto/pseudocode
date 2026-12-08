@@ -43,10 +43,10 @@ void __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementati
       goto LABEL_24;
     case 2:
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        (__int64 *)(a1 + 16),
+        (HSTRING_HEADER *)(a1 + 16),
         *(__int64 **)(a1 + 201));
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        (__int64 *)(a1 + 24),
+        (HSTRING_HEADER *)(a1 + 24),
         *(__int64 **)(a1 + 209));
       v3 = *(_DWORD **)(a1 + 217);
       *(_DWORD *)(a1 + 32) = *v3;

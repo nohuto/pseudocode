@@ -13,7 +13,7 @@
 void __fastcall NtfsPostProcessEncryptedCreate(__int64 a1, _FILE_OBJECT *a2, int a3, int a4)
 {
   char v4; // r14
-  __int64 FsContext; // rsi
+  char *FsContext; // rsi
   char v8; // al
   __int64 *v9; // rdi
   _QWORD *FsContext2; // r15
@@ -32,7 +32,7 @@ void __fastcall NtfsPostProcessEncryptedCreate(__int64 a1, _FILE_OBJECT *a2, int
     return;
   }
   v4 = a3;
-  FsContext = (__int64)a2->FsContext;
+  FsContext = (char *)a2->FsContext;
   v8 = 1;
   v9 = (__int64 *)(FsContext + 184);
   if ( FsContext )
@@ -52,11 +52,11 @@ void __fastcall NtfsPostProcessEncryptedCreate(__int64 a1, _FILE_OBJECT *a2, int
   v12 = a3 & 5;
   if ( (a3 & 5) != 0 || (a3 & 0x10002) == 0x10002 )
   {
-    NtfsAcquireExclusiveFcb(a1, *v9, FsContext, 0);
-    if ( (*(_DWORD *)(FsContext + 512) & 0x1010000) == 0 )
+    NtfsAcquireExclusiveFcb(a1, *v9, (__int64)FsContext, 0);
+    if ( (*((_DWORD *)FsContext + 128) & 0x1010000) == 0 )
     {
       v13 = FsContext2[9];
-      v14 = (*(_DWORD *)(FsContext + 200) & 0x10000000) == 0;
+      v14 = (*((_DWORD *)FsContext + 50) & 0x10000000) == 0;
       v18 = v13;
       if ( v14 )
       {
@@ -64,7 +64,7 @@ void __fastcall NtfsPostProcessEncryptedCreate(__int64 a1, _FILE_OBJECT *a2, int
         {
           if ( v12 == 0 && (*((_BYTE *)FsContext2 + 4) & 2) == 0 )
           {
-            SetFlagInterlocked((unsigned int *)(FsContext + 200), 2u);
+            SetFlagInterlocked((unsigned int *)FsContext + 50, 2u);
           }
           else
           {

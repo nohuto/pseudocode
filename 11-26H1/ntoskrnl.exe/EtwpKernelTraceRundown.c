@@ -173,7 +173,7 @@ LABEL_38:
                 v20 = a1 + 16;
                 if ( (*(_DWORD *)(a1 + 16) & 0x8000) != 0 )
                 {
-                  PopExecuteOnTargetProcessors((__int64)&KeActiveProcessors, (__int64)PpmTracePerfIdleRundown, 0LL, 0LL);
+                  PopExecuteOnTargetProcessors(&KeActiveProcessors, (__int64)PpmTracePerfIdleRundown, 0LL, 0LL);
                   goto LABEL_56;
                 }
               }

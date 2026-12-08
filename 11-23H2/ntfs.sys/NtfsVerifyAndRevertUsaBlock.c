@@ -17,18 +17,18 @@
 char __fastcall NtfsVerifyAndRevertUsaBlock(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
+        PIRP a3,
         char *a4,
         unsigned int a5,
         unsigned int a6,
         __int64 a7)
 {
   __int64 v8; // r15
-  char *v10; // rsi
+  char *MappedSystemVa; // rsi
   char v11; // r13
-  __int64 v12; // rcx
+  PMDL MdlAddress; // rcx
   char *v13; // rbx
-  __int64 v14; // rax
+  PMDL v14; // rax
   ULONG v15; // edi
   unsigned int v16; // edx
   ULONG v17; // r14d
@@ -44,7 +44,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   __int16 v27; // ax
   char v28; // bl
   _MDL *v30; // rdx
-  unsigned __int16 *v31; // rax
+  char *v31; // rax
   __int64 v32; // rcx
   bool v33; // cf
   __int64 v34; // rax
@@ -52,7 +52,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   char v36; // si
   char v37; // [rsp+40h] [rbp-A1h]
   char v38; // [rsp+41h] [rbp-A0h]
-  ULONG v39; // [rsp+44h] [rbp-9Dh]
+  unsigned int v39; // [rsp+44h] [rbp-9Dh]
   char *v40; // [rsp+48h] [rbp-99h]
   __int64 v44; // [rsp+70h] [rbp-71h] BYREF
   __int64 v45; // [rsp+78h] [rbp-69h]
@@ -60,7 +60,7 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   _BYTE v47[64]; // [rsp+90h] [rbp-51h] BYREF
 
   v8 = *(_QWORD *)(a2 + 184);
-  v10 = a4;
+  MappedSystemVa = a4;
   v40 = a4;
   v39 = a6;
   memset(v47, 0, sizeof(v47));
@@ -72,30 +72,30 @@ char __fastcall NtfsVerifyAndRevertUsaBlock(
   {
     goto LABEL_5;
   }
-  v12 = *(_QWORD *)(a3 + 8);
-  if ( v12 )
+  MdlAddress = a3->MdlAddress;
+  if ( MdlAddress )
   {
-    if ( (*(_BYTE *)(v12 + 10) & 5) == 0 )
+    if ( (MdlAddress->MdlFlags & 5) == 0 )
     {
-      v40 = (char *)MmMapLockedPagesSpecifyCache((PMDL)v12, 0, MmCached, 0LL, 0, 0x40000020u);
-      v10 = v40;
+      v40 = (char *)MmMapLockedPagesSpecifyCache(MdlAddress, 0, MmCached, 0LL, 0, 0x40000020u);
+      MappedSystemVa = v40;
       goto LABEL_5;
     }
-    v10 = *(char **)(v12 + 24);
+    MappedSystemVa = (char *)MdlAddress->MappedSystemVa;
   }
   else
   {
-    v10 = *(char **)(a3 + 112);
+    MappedSystemVa = (char *)a3->UserBuffer;
   }
-  v40 = v10;
+  v40 = MappedSystemVa;
 LABEL_5:
-  if ( v10 )
+  if ( MappedSystemVa )
   {
-    v13 = &v10[a5];
+    v13 = &MappedSystemVa[a5];
   }
   else
   {
-    v30 = *(_MDL **)(a3 + 8);
+    v30 = a3->MdlAddress;
     *(_QWORD *)&v47[32] = 0LL;
     *(_DWORD *)&v47[8] = 64;
     *(_QWORD *)&v47[40] = 0x2000LL;
@@ -104,10 +104,10 @@ LABEL_5:
   }
   if ( a3 )
   {
-    v14 = *(_QWORD *)(a3 + 8);
+    v14 = a3->MdlAddress;
     if ( v14 )
     {
-      if ( !_bittest16((const signed __int16 *)(v14 + 10), 0xEu) )
+      if ( !_bittest16(&v14->MdlFlags, 0xEu) )
       {
         if ( *(_WORD *)a2 != 1797 )
         {
@@ -143,7 +143,7 @@ LABEL_5:
   }
   if ( v11 )
   {
-    NtfsReservedUnmapBuffer(v8 + 5464, (__int64)v47);
+    NtfsReservedUnmapBuffer(v8 + 5464, (_MDL *)v47);
     v11 = 0;
   }
   if ( v15 )
@@ -153,16 +153,16 @@ LABEL_5:
     while ( 1 )
     {
       v18 = a6 + a5 - v16;
-      if ( v10 )
+      if ( MappedSystemVa )
       {
-        v19 = &v10[v18];
+        v19 = &MappedSystemVa[v18];
       }
       else
       {
-        v31 = (unsigned __int16 *)NtfsReservedMapBuffer(v8 + 5464, *(_MDL **)(a3 + 8), (_MDL *)v47, v18, v15);
+        v31 = (char *)NtfsReservedMapBuffer(v8 + 5464, a3->MdlAddress, (_MDL *)v47, v18, v15);
         v16 = v39;
         v11 = 1;
-        v19 = (char *)v31;
+        v19 = v31;
       }
       v20 = *(_DWORD *)v19;
       if ( (unsigned int)(*(_DWORD *)v19 - 1) > 0xFFFFFFFD )
@@ -196,7 +196,7 @@ LABEL_5:
           v44 = 0LL;
           if ( v11 )
           {
-            NtfsReservedUnmapBuffer(v8 + 5464, (__int64)v47);
+            NtfsReservedUnmapBuffer(v8 + 5464, (_MDL *)v47);
             v34 = a2;
             v19 = 0LL;
             v11 = 0;
@@ -204,7 +204,7 @@ LABEL_5:
           v36 = NtfsLookupRealAllocationInternal(a1, v34, 0, v35, &v46, &v44, 0LL, 0LL);
           if ( !v40 )
           {
-            v19 = (char *)NtfsReservedMapBuffer(v8 + 5464, *(_MDL **)(a3 + 8), (_MDL *)v47, v18, v15);
+            v19 = (char *)NtfsReservedMapBuffer(v8 + 5464, a3->MdlAddress, (_MDL *)v47, v18, v15);
             v11 = 1;
           }
           if ( v36 || v44 < (__int64)(v15 + (unsigned __int64)*(unsigned int *)(v8 + 480)) >> *(_BYTE *)(v8 + 488) )
@@ -213,7 +213,7 @@ LABEL_5:
           }
           *(_DWORD *)v19 = HoleSignature;
 LABEL_30:
-          v10 = v40;
+          MappedSystemVa = v40;
         }
 LABEL_31:
         v28 = v37;
@@ -267,14 +267,14 @@ LABEL_66:
         NtfsLogTornWrite(a1, v32, v45, v18, v17 - v22, v26, *v24, (__int64)v19);
       }
 LABEL_68:
-      v10 = v40;
+      MappedSystemVa = v40;
       *(_DWORD *)v19 = BaadSignature;
       v28 = 0;
       v37 = 0;
 LABEL_32:
       if ( v11 )
       {
-        NtfsReservedUnmapBuffer(v8 + 5464, (__int64)v47);
+        NtfsReservedUnmapBuffer(v8 + 5464, (_MDL *)v47);
         v11 = 0;
       }
       a7 += v15;

@@ -8,8 +8,8 @@
 
 void __fastcall DUI_SendNotificationToUnknown(struct IUnknown *a1, __int64 a2)
 {
-  __int64 v3; // rcx
-  __int64 v4; // rcx
+  TRACEHANDLE Logger; // rcx
+  TRACEHANDLE v4; // rcx
   __int16 v5; // [rsp+20h] [rbp-40h] BYREF
   __int128 v6; // [rsp+22h] [rbp-3Eh]
   _BYTE v7[34]; // [rsp+32h] [rbp-2Eh]
@@ -22,8 +22,8 @@ void __fastcall DUI_SendNotificationToUnknown(struct IUnknown *a1, __int64 a2)
          &GUID_1d3293bc_ec01_400f_8179_8de5d53abeb7,
          &v10) >= 0 )
   {
-    v3 = *((_QWORD *)WPP_GLOBAL_Control + 7);
-    if ( v3 )
+    Logger = WPP_GLOBAL_Control[1].Logger;
+    if ( Logger )
     {
       v5 = 56;
       *(_OWORD *)&v7[16] = 0LL;
@@ -35,11 +35,11 @@ void __fastcall DUI_SendNotificationToUnknown(struct IUnknown *a1, __int64 a2)
       BYTE2(v6) = 1;
       *(_OWORD *)&v7[6] = ShellDuiTraceGuid;
       WORD2(v6) = 5;
-      EtwLogTraceEvent(v3, (__int64)&v5);
+      EtwLogTraceEvent(Logger, (__int64)&v5);
     }
     (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v10 + 32LL))(v10, a2);
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
-    v4 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+    v4 = WPP_GLOBAL_Control[1].Logger;
     if ( v4 )
     {
       v5 = 56;

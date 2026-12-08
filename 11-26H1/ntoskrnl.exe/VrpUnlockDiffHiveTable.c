@@ -25,7 +25,7 @@ void VrpUnlockDiffHiveTable()
     || (v1 = gLoadedDiffHivesLock,
         v1 != _InterlockedCompareExchange64((volatile signed __int64 *)&gLoadedDiffHivesLock, v0, gLoadedDiffHivesLock)) )
   {
-    ExfReleasePushLock(&gLoadedDiffHivesLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&gLoadedDiffHivesLock);
   }
   KeAbPostRelease((ULONG_PTR)&gLoadedDiffHivesLock);
   KeLeaveCriticalRegion();

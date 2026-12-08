@@ -19,7 +19,7 @@ __int64 __fastcall EtwpAddBinaryInfoEvents(__int64 a1, __int64 a2, int a3, char 
   unsigned __int64 *v7; // rbx
   __int64 *v8; // rax
   __int64 *v9; // rdi
-  __int64 *v10; // r14
+  __int64 v10; // r14
   __int64 *v11; // rdi
   __int64 v12; // r13
   unsigned int v13; // edx
@@ -46,7 +46,7 @@ __int64 __fastcall EtwpAddBinaryInfoEvents(__int64 a1, __int64 a2, int a3, char 
       *((_BYTE *)v9 + 10) = 1;
     }
   }
-  v10 = (__int64 *)(v6 + 1304);
+  v10 = v6 + 1304;
   v11 = *(__int64 **)(v6 + 1304);
   if ( v11 != (__int64 *)(v6 + 1304) )
   {
@@ -91,7 +91,7 @@ LABEL_12:
         v5 -= v16;
       }
       v11 = (__int64 *)*v11;
-      if ( v11 == v10 )
+      if ( v11 == (__int64 *)v10 )
       {
         goto LABEL_12;
       }

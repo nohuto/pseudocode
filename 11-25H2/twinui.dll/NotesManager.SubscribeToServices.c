@@ -13,7 +13,7 @@ __int64 __fastcall NotesManager::SubscribeToServices(NotesManager *this, struct 
 
   v2 = (RTL_SRWLOCK *)((char *)this + 328);
   AcquireSRWLockExclusive((PSRWLOCK)this + 41);
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 42, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 42, a2);
   if ( v2 )
   {
     ReleaseSRWLockExclusive(v2);

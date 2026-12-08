@@ -25,9 +25,9 @@ struct tagTHREADINFO *__fastcall xxxDrawItemUnderline(
   struct tagTHREADINFO *result; // rax
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // r12
+  struct tagTHREADINFO *v14; // r12
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v16; // rcx
+  __int64 *v16; // rcx
   __int64 v17; // rdx
   __int64 v18; // rcx
   __int64 v19; // r8
@@ -36,7 +36,7 @@ struct tagTHREADINFO *__fastcall xxxDrawItemUnderline(
   LONG v22; // r15d
   unsigned int v23; // r8d
   WCHAR *v24; // r10
-  __int64 v25; // rcx
+  __int64 *v25; // rcx
   __int64 v26; // rdx
   __int64 v27; // rcx
   __int64 v28; // r8
@@ -46,7 +46,7 @@ struct tagTHREADINFO *__fastcall xxxDrawItemUnderline(
   struct tagSIZE v32[5]; // [rsp+30h] [rbp-28h] BYREF
 
   result = PtiCurrentShared();
-  v14 = (__int64)result;
+  v14 = result;
   if ( a7 == 0xFFFF )
   {
     return result;
@@ -68,15 +68,15 @@ LABEL_6:
     if ( a7 )
     {
       v32[0] = 0LL;
-      if ( (unsigned int)CALL_LPK(v14) )
+      if ( (unsigned int)CALL_LPK((__int64)v14) )
       {
         xxxClientGetTextExtentPointW(a3, SourceString, a7, v32);
-        v16 = (__int64)a1[2];
+        v16 = a1[2];
         if ( !v16 )
         {
-          v16 = **a1;
+          v16 = (__int64 *)**a1;
         }
-        result = (struct tagTHREADINFO *)MNGetpItemIndex(v16, a2);
+        result = (struct tagTHREADINFO *)MNGetpItemIndex((__int64)v16, a2);
         if ( (_DWORD)result == -1 )
         {
           return result;
@@ -110,15 +110,15 @@ LABEL_23:
                                      15728673);
   }
   v32[0] = 0LL;
-  if ( (unsigned int)CALL_LPK(v14) )
+  if ( (unsigned int)CALL_LPK((__int64)v14) )
   {
     xxxClientGetTextExtentPointW(a3, v24, v23, v32);
-    v25 = (__int64)a1[2];
+    v25 = a1[2];
     if ( !v25 )
     {
-      v25 = **a1;
+      v25 = (__int64 *)**a1;
     }
-    result = (struct tagTHREADINFO *)MNGetpItemIndex(v25, a2);
+    result = (struct tagTHREADINFO *)MNGetpItemIndex((__int64)v25, a2);
     v29 = (_DWORD)result == -1;
   }
   else

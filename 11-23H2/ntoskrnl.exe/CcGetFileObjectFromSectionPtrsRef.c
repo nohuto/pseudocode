@@ -30,7 +30,7 @@ PFILE_OBJECT __stdcall CcGetFileObjectFromSectionPtrsRef(PSECTION_OBJECT_POINTER
     v2 = (struct _FILE_OBJECT *)(SharedCacheMap[12] & 0xFFFFFFFFFFFFFFF0uLL);
     ObfReferenceObjectWithTag(v2, 'tlfD');
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

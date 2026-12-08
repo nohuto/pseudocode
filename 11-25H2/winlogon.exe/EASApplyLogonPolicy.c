@@ -35,7 +35,7 @@ __int64 __fastcall EASApplyLogonPolicy(
   int v17; // r15d
   int v18; // esi
   unsigned int v19; // ebx
-  CUser *v20; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v20; // rcx
   unsigned __int16 v21; // dx
   int v22; // [rsp+38h] [rbp-B9h]
   int v23; // [rsp+60h] [rbp-91h] BYREF
@@ -83,12 +83,12 @@ __int64 __fastcall EASApplyLogonPolicy(
                                    &v24);
       if ( LockoutUserInfoFromToken )
       {
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x27u,
             (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
             LockoutUserInfoFromToken);
@@ -114,11 +114,11 @@ LABEL_19:
     v18 = v23;
     if ( !v23 && !(unsigned int)GetMaxDevicePasswordFailedAttempts(v30, v14, v16) )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Au, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Au, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids);
       }
       goto LABEL_27;
     }
@@ -128,15 +128,15 @@ LABEL_19:
       if ( v19 )
       {
         v20 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_28;
         }
         v21 = 60;
 LABEL_40:
-        WPP_SF_d(*((_QWORD *)v20 + 2), v21, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v19);
+        WPP_SF_d(v20->Logger, v21, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v19);
         goto LABEL_28;
       }
     }
@@ -146,9 +146,9 @@ LABEL_40:
       if ( v19 )
       {
         v20 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_28;
         }
@@ -163,11 +163,11 @@ LABEL_28:
     CAutoPtr<unsigned short *,&void FreeHeap<unsigned short *>(unsigned short *)>::Free((void **)&v25);
     return v19;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x39u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, a6);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x39u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, a6);
   }
   return 0LL;
 }

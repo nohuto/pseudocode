@@ -22,7 +22,7 @@ char __fastcall MiGetHardFaultPages(
         __int64 a7,
         __int64 a8)
 {
-  __int64 v8; // r11
+  _EX_RUNDOWN_REF *v8; // r11
   _DWORD *v11; // rdi
   unsigned int v12; // ebx
   unsigned int v13; // r9d
@@ -37,7 +37,7 @@ char __fastcall MiGetHardFaultPages(
   __int64 v22; // rax
   char v23; // al
   __int64 v24; // rdx
-  __int64 v25; // rcx
+  __int64 *v25; // rcx
   _QWORD v27[3]; // [rsp+30h] [rbp-69h] BYREF
   int v28; // [rsp+48h] [rbp-51h]
   unsigned int v29; // [rsp+4Ch] [rbp-4Dh]
@@ -52,7 +52,7 @@ char __fastcall MiGetHardFaultPages(
   __int64 v38; // [rsp+98h] [rbp-1h]
   __int64 v40; // [rsp+F8h] [rbp+5Fh] BYREF
 
-  v8 = (__int64)a3;
+  v8 = a3;
   LODWORD(v40) = 0;
   v11 = *(_DWORD **)(a6 + 192);
   v12 = v11[8];
@@ -76,7 +76,7 @@ char __fastcall MiGetHardFaultPages(
   v13 = (*(_DWORD *)(a8 + 8) >> 9) & 0x3F;
   LODWORD(a6) = (v12 >> 1) & 0x1F;
   v14 = 1;
-  if ( (unsigned int)MiUseSlabAllocator(v8, v11, a7, v13, (int *)&v40) )
+  if ( (unsigned int)MiUseSlabAllocator((__int64)v8, v11, a7, v13, (int *)&v40) )
   {
     v16 = v40;
     if ( (_DWORD)v40 == 5 )
@@ -150,10 +150,10 @@ char __fastcall MiGetHardFaultPages(
       }
       if ( v40 )
       {
-        v25 = (__int64)a5;
+        v25 = a5;
         a5[16] = v40;
-        *(_QWORD *)(v25 + 144) = a2 - *(_QWORD *)(a1 + 16);
-        *(_QWORD *)(v25 + 136) = a3;
+        v25[18] = a2 - *(_QWORD *)(a1 + 16);
+        v25[17] = (__int64)a3;
         LOBYTE(AvailablePagesBelowPriority) = ExAcquireRundownProtection_0(a3 + 2769);
         return AvailablePagesBelowPriority;
       }

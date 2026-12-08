@@ -40,7 +40,7 @@ __int64 __fastcall MiHandleSpecialPurposeMemoryCachedFault(
   unsigned int v16; // edi
   int v17; // ebx
   __int64 Page; // r14
-  __int64 v19; // rax
+  ULONG_PTR v19; // rax
   __int64 v20; // rcx
   volatile signed __int32 *v21; // rdi
   __int64 v22; // rbx
@@ -151,7 +151,7 @@ LABEL_28:
     if ( (unsigned int)MiReplaceTransitionPage(a4, 48 * Page - 0x220000000000LL, 9, 3) )
     {
       *(_QWORD *)(a4 + 16) = CLFS_LSN_NULL_EXT;
-      MiSetOriginalPtePfnFromFreeList((__int64 *)(a4 + 16));
+      MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(a4 + 16));
       MiReleaseFreshPageLocked(a4);
       _InterlockedAnd64((volatile signed __int64 *)v21, 0x7FFFFFFFFFFFFFFFuLL);
       MiInsertPageInList(48 * Page - 0x220000000000LL, 4u);

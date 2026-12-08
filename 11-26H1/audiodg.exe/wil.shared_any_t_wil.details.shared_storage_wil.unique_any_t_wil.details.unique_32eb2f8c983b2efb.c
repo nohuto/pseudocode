@@ -9,21 +9,21 @@
  */
 
 __int64 __fastcall wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::put(
-        _QWORD *a1)
+        PROPVARIANT *a1)
 {
-  std::_Ref_count_base *v2; // rcx
+  std::_Ref_count_base *QuadPart; // rcx
   _DWORD *v4; // [rsp+20h] [rbp-18h] BYREF
   std::_Ref_count_base *v5; // [rsp+28h] [rbp-10h]
   _DWORD *v6; // [rsp+40h] [rbp+8h]
 
-  *a1 = 0LL;
-  v2 = (std::_Ref_count_base *)a1[1];
-  a1[1] = 0LL;
-  if ( v2 )
+  *(_QWORD *)&a1->vt = 0LL;
+  QuadPart = (std::_Ref_count_base *)a1->hVal.QuadPart;
+  a1->hVal.QuadPart = 0LL;
+  if ( QuadPart )
   {
-    std::_Ref_count_base::_Decref(v2);
+    std::_Ref_count_base::_Decref(QuadPart);
   }
-  if ( !*a1 )
+  if ( !*(_QWORD *)&a1->vt )
   {
     v6 = operator new(24LL);
     *(_OWORD *)v6 = 0LL;
@@ -39,5 +39,5 @@ __int64 __fastcall wil::shared_any_t<wil::details::shared_storage<wil::unique_an
       std::_Ref_count_base::_Decref(v5);
     }
   }
-  return *a1;
+  return *(_QWORD *)&a1->vt;
 }

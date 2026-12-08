@@ -28,7 +28,7 @@ void __fastcall CAppThumbnailWindow::SetupTriggersForDragDirectionChange(CAppThu
   __int64 *v4; // rax
   __int64 *v5; // rax
   __int64 *v6; // rax
-  __int64 *PackagesForUser; // rax
+  struct IUnknown *PackagesForUser; // rax
   __int64 v8[5]; // [rsp+20h] [rbp-28h] BYREF
   volatile signed __int32 *v9; // [rsp+70h] [rbp+28h] BYREF
   __int64 *v10; // [rsp+78h] [rbp+30h] BYREF
@@ -81,11 +81,11 @@ void __fastcall CAppThumbnailWindow::SetupTriggersForDragDirectionChange(CAppThu
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>(
     (__int64)v8,
     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v2);
-  PackagesForUser = winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
-                      &v10,
-                      &v9,
-                      &v11,
-                      v8);
+  PackagesForUser = (struct IUnknown *)winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
+                                         &v10,
+                                         &v9,
+                                         &v11,
+                                         (HSTRING_HEADER *)v8);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 62, PackagesForUser);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::~iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>((__int64)v8);

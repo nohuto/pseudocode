@@ -93,5 +93,5 @@ LABEL_12:
     invalid_parameter_noinfo();
     goto LABEL_9;
   }
-  ATL::CSimpleStringT<unsigned short,0>::Empty((__int64 *)a1);
+  ATL::CSimpleStringT<unsigned short,0>::Empty((_LIST_ENTRY *)a1);
 }

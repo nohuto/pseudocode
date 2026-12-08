@@ -18,11 +18,11 @@ char __fastcall CopilotHotkeyManager::IsCopilotPWAInstalled(CopilotHotkeyManager
   char IsManagedByOrganization; // bl
   __int64 v4[4]; // [rsp+20h] [rbp-40h] BYREF
   _QWORD v5[4]; // [rsp+40h] [rbp-20h] BYREF
-  CopilotHotkeyManager *v6; // [rsp+70h] [rbp+10h] BYREF
+  struct IUnknown v6; // [rsp+70h] [rbp+10h] BYREF
   struct IUnknown v7; // [rsp+78h] [rbp+18h] BYREF
   __int64 v8; // [rsp+80h] [rbp+20h] BYREF
 
-  v6 = this;
+  v6.lpVtbl = (IUnknownVtbl *)this;
   winrt::Windows::Management::Deployment::PackageManager::PackageManager(&v7);
   winrt::param::hstring::hstring((winrt::param::hstring *)v4, L"Microsoft.Copilot_8wekyb3d8bbwe");
   v5[0] = 0LL;
@@ -30,7 +30,7 @@ char __fastcall CopilotHotkeyManager::IsCopilotPWAInstalled(CopilotHotkeyManager
                                   (__int64 **)&v7,
                                   &v8,
                                   v5,
-                                  v4);
+                                  (HSTRING_HEADER *)v4);
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
     PackagesForUser,
     &v6);

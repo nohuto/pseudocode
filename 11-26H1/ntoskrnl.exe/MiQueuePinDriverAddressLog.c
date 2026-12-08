@@ -57,7 +57,7 @@ void __fastcall MiQueuePinDriverAddressLog(__int64 a1, __int64 a2, unsigned int 
         {
           break;
         }
-        if ( (unsigned int)RtlInterlockedSetClearRun((__int64)&BitMapHeader, ClearBits, 1u) )
+        if ( (unsigned int)RtlInterlockedSetClearRun(&BitMapHeader, ClearBits, 1u) )
         {
           if ( (unsigned int)v8 >= 0x800 )
           {
@@ -138,7 +138,6 @@ void __fastcall MiQueuePinDriverAddressLog(__int64 a1, __int64 a2, unsigned int 
           {
             LODWORD(v17) = v12 | 4;
           }
-          v16 = (char *)MiPinDriverAddressLog;
           MiPinDriverAddressLog[v8] = v17;
           goto LABEL_35;
         }
@@ -155,8 +154,7 @@ LABEL_35:
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v16) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v16);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
     }

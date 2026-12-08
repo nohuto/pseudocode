@@ -86,7 +86,7 @@ LABEL_12:
     {
       v1[v9] = a1;
       v11 = v9 + 1;
-      qsort_s(v10, v11, 8uLL, WheapPfnComparisonHelper, 0LL);
+      qsort_s(v10, v11, 8uLL, (int (__cdecl *)(void *, const void *, const void *))WheapPfnComparisonHelper, 0LL);
       if ( (unsigned int)WheapCountBadPageExtents(v1, v11) <= 0x40 )
       {
         v3 = BcdSetElementData(v4, 0x1700000Au, v1, v6 + 8);

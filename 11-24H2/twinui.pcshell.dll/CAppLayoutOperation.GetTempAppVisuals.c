@@ -18,7 +18,7 @@ __int64 __fastcall CAppLayoutOperation::GetTempAppVisuals(
   result = 2147943568LL;
   if ( *((_QWORD *)this + 8) )
   {
-    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)this + 8);
+    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)this + 4);
     *a2 = *v2;
     return 0LL;
   }

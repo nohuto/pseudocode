@@ -67,7 +67,7 @@ __int64 __fastcall CSnapAssistControllerBase::_SnapAssistTriggered(
   const char *v29; // r9
   GuidedSnapAssistControl *v30; // rbx
   _QWORD *v31; // rax
-  __int64 v32; // [rsp+30h] [rbp-98h] BYREF
+  struct IUnknown v32; // [rsp+30h] [rbp-98h] BYREF
   __int64 v33; // [rsp+38h] [rbp-90h] BYREF
   volatile signed __int32 *v34; // [rsp+40h] [rbp-88h] BYREF
   _QWORD **v35; // [rsp+48h] [rbp-80h] BYREF
@@ -79,7 +79,7 @@ __int64 __fastcall CSnapAssistControllerBase::_SnapAssistTriggered(
 
   v35 = (_QWORD **)a4;
   v34 = a2;
-  v32 = a5;
+  v32.lpVtbl = (IUnknownVtbl *)a5;
   v11 = a8;
   v12 = (__int64)(*(_QWORD *)(a4 + 8) - *(_QWORD *)a4) >> 3;
   if ( CSnapComponentTelemetry::IsEnabled(a5) )
@@ -132,7 +132,7 @@ __int64 __fastcall CSnapAssistControllerBase::_SnapAssistTriggered(
           (CSnapAssistControllerBase *)a1,
           v20,
           v35,
-          v32,
+          (__int64)v32.lpVtbl,
           (void **)v39);
   v23 = v21;
   if ( v21 < 0 )
@@ -152,7 +152,7 @@ LABEL_29:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v39);
     return 0LL;
   }
-  v32 = 0LL;
+  v32.lpVtbl = 0LL;
   v24 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v32);
   Instance = ApplicationViewFilteredCollection_CreateInstance(
                *(struct IApplicationViewCollection **)(a1 + 72),
@@ -168,7 +168,7 @@ LABEL_29:
       886LL,
       (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
       (const char *)(unsigned int)Instance);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
     goto LABEL_16;
   }
   std::make_shared<GuidedSnapAssistData,std::vector<Microsoft::WRL::ComPtr<ISnappedWindow>> const &,std::deque<tagRECT> &,Geometry::CRect const &,int &>(
@@ -192,7 +192,7 @@ LABEL_29:
     v30 = *(GuidedSnapAssistControl **)(a1 + 288);
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v33,
-      v32);
+      (struct IInspectable *)v32.lpVtbl);
     v31 = std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(&v37, &v35);
     GuidedSnapAssistControl::Show(v30, v31, &v33, v14);
     wil::com_ptr_t<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)(a1 + 240));
@@ -205,7 +205,7 @@ LABEL_29:
     {
       std::_Ref_count_base::_Decref(v36);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
     goto LABEL_29;
   }
   *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::operator->(
@@ -222,7 +222,7 @@ LABEL_29:
     {
       std::_Ref_count_base::_Decref(v36);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v39);
     result = 0LL;
   }
@@ -237,7 +237,7 @@ LABEL_29:
     {
       std::_Ref_count_base::_Decref(v36);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v39);
     return (unsigned int)v33;
   }

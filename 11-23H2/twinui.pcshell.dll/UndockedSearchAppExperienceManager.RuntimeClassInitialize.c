@@ -112,7 +112,7 @@ __int64 __fastcall UndockedSearchAppExperienceManager::RuntimeClassInitialize(
       byte_1808548DE,
       0LL);
   }
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 7, a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 7, a2);
   winrt::Windows::Foundation::IUnknown::operator=((UndockedSearchAppExperienceManager *)((char *)this + 296), a4);
   v15 = *a3;
   if ( *((_QWORD *)this + 6) != *a3 )

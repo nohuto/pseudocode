@@ -11,36 +11,36 @@
  *     memmove
  */
 
-void __fastcall IopProcessBufferedIoCompletion(__int64 a1)
+void __fastcall IopProcessBufferedIoCompletion(IRP *a1)
 {
-  _DWORD *v2; // rbx
-  int v3; // eax
-  int v4; // eax
-  void *v5; // rcx
-  const void *v6; // rdx
+  ULONG *p_Flags; // rbx
+  ULONG Flags; // eax
+  NTSTATUS Status; // eax
+  struct _IRP *UserBuffer; // rcx
+  struct _IRP *MasterIrp; // rdx
 
-  v2 = (_DWORD *)(a1 + 16);
-  v3 = *(_DWORD *)(a1 + 16);
-  if ( (v3 & 0x10) != 0 )
+  p_Flags = &a1->Flags;
+  Flags = a1->Flags;
+  if ( (Flags & 0x10) != 0 )
   {
-    if ( (v3 & 0x40) != 0 )
+    if ( (Flags & 0x40) != 0 )
     {
-      v4 = *(_DWORD *)(a1 + 48);
-      if ( v4 != -2147483626 && (v4 & 0xC0000000) != 0xC0000000 )
+      Status = a1->IoStatus.Status;
+      if ( Status != STATUS_VERIFY_REQUIRED && (Status & 0xC0000000) != 0xC0000000 )
       {
-        v5 = *(void **)(a1 + 112);
-        v6 = *(const void **)(a1 + 24);
-        if ( v5 != v6 )
+        UserBuffer = (struct _IRP *)a1->UserBuffer;
+        MasterIrp = a1->AssociatedIrp.MasterIrp;
+        if ( UserBuffer != MasterIrp )
         {
-          memmove(v5, v6, *(_QWORD *)(a1 + 56));
+          memmove(UserBuffer, MasterIrp, a1->IoStatus.Information);
         }
       }
     }
-    if ( (*v2 & 0x20) != 0 )
+    if ( (*p_Flags & 0x20) != 0 )
     {
-      ExFreePoolWithTag(*(PVOID *)(a1 + 24), 0);
-      *(_QWORD *)(a1 + 24) = 0LL;
+      ExFreePoolWithTag(a1->AssociatedIrp.MasterIrp, 0);
+      a1->AssociatedIrp.MasterIrp = 0LL;
     }
   }
-  *v2 &= 0xFFFFFFCF;
+  *p_Flags &= 0xFFFFFFCF;
 }

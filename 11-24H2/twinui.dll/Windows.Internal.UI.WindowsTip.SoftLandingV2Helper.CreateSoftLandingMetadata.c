@@ -65,7 +65,7 @@ void (__fastcall ***__fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2H
   __int64 v42; // [rsp+B0h] [rbp-58h] BYREF
   unsigned __int16 *v43; // [rsp+C0h] [rbp-48h]
   _QWORD v44[2]; // [rsp+C8h] [rbp-40h] BYREF
-  _QWORD v45[4]; // [rsp+D8h] [rbp-30h] BYREF
+  __int64 v45[4]; // [rsp+D8h] [rbp-30h] BYREF
   __int64 v46[4]; // [rsp+F8h] [rbp-10h] BYREF
   wchar_t Buffer[32]; // [rsp+118h] [rbp+10h] BYREF
   wchar_t v48[64]; // [rsp+158h] [rbp+50h] BYREF
@@ -96,7 +96,7 @@ void (__fastcall ***__fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2H
   v36 = 0LL;
   LODWORD(v37) = 0;
   v38 = 0LL;
-  v23 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD, void (__fastcall **)(__int64, __int64 *)))v35.lpVtbl->QueryInterface
+  v23 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64, void (__fastcall **)(__int64, __int64 *)))v35.lpVtbl->QueryInterface
          + 9))(
           v35.lpVtbl,
           v45[0],

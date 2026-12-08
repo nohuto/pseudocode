@@ -116,7 +116,7 @@ void __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionCont
                       v22 = WindowsGetStringRawBuffer(v21, 0LL);
                       if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                                   (__int64)v33,
-                                  &_ImageBase,
+                                  (HINSTANCE)&_ImageBase,
                                   *(unsigned int *)((char *)&unk_18040ACCC + v19 * 8),
                                   v22) >= 0 )
                       {

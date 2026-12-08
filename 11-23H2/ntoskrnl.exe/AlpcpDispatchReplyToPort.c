@@ -111,7 +111,7 @@ LABEL_38:
       *(_DWORD *)(v4 + 416) &= ~8u;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v4 + 352), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v4 + 352));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v4 + 352));
       }
       KeAbPostRelease(v4 + 352);
     }

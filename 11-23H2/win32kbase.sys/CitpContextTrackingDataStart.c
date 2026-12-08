@@ -65,7 +65,7 @@ __int64 __fastcall CitpContextTrackingDataStart(struct _CIT_IMPACT_CONTEXT *a1, 
   {
     return v2;
   }
-  v5 = 96LL * xmmword_1C028BD04;
+  v5 = 96LL * (unsigned int)xmmword_1C028BD04;
   if ( v5 > 0xFFFFFFFF )
   {
     v29 = 3221225621LL;
@@ -168,9 +168,9 @@ LABEL_74:
     goto LABEL_76;
   }
 LABEL_28:
-  v15 = xmmword_1C028BD04;
+  v15 = (unsigned int)xmmword_1C028BD04;
   a2 = 0LL;
-  if ( xmmword_1C028BD04 )
+  if ( (_DWORD)xmmword_1C028BD04 )
   {
     v16 = (char *)a1 + 8;
     do
@@ -192,9 +192,9 @@ LABEL_28:
       *((_QWORD *)v18 + 1) = v19;
       *v19 = v18;
       *((_QWORD *)a1 + 2) = v18;
-      v15 = xmmword_1C028BD04;
+      v15 = (unsigned int)xmmword_1C028BD04;
     }
-    while ( (unsigned int)a2 < xmmword_1C028BD04 );
+    while ( (unsigned int)a2 < (unsigned int)xmmword_1C028BD04 );
   }
   *((_DWORD *)a1 + 14) = v15;
   *((_DWORD *)a1 + 17) = v15 - ((unsigned int)v15 >> 2);

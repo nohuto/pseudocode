@@ -16,7 +16,7 @@
  */
 
 void __fastcall SepAdtSecurityDescriptorChangedAuditAlarm(
-        __int64 *a1,
+        struct _SECURITY_SUBJECT_CONTEXT *a1,
         unsigned __int16 *a2,
         unsigned __int16 *a3,
         unsigned __int16 *a4,
@@ -32,7 +32,7 @@ void __fastcall SepAdtSecurityDescriptorChangedAuditAlarm(
   int v16; // edx
   int v17; // edx
   int v18; // eax
-  __int64 v19; // rax
+  _QWORD *ClientToken; // rax
   int v20; // eax
   int v21; // eax
   __int64 v22; // rcx
@@ -44,45 +44,44 @@ void __fastcall SepAdtSecurityDescriptorChangedAuditAlarm(
   int Src; // [rsp+48h] [rbp-C0h] BYREF
   int v29; // [rsp+4Ch] [rbp-BCh]
   int v30; // [rsp+50h] [rbp-B8h]
-  __int16 v31; // [rsp+58h] [rbp-B0h]
-  __int16 v32; // [rsp+5Ah] [rbp-AEh]
-  int v33; // [rsp+60h] [rbp-A8h]
-  int v34; // [rsp+64h] [rbp-A4h]
-  __int64 v35; // [rsp+78h] [rbp-90h]
-  int v36; // [rsp+80h] [rbp-88h]
-  int v37; // [rsp+84h] [rbp-84h]
-  unsigned __int16 *v38; // [rsp+98h] [rbp-70h]
-  int v39; // [rsp+A0h] [rbp-68h]
-  int v40; // [rsp+A4h] [rbp-64h]
-  __int64 v41; // [rsp+A8h] [rbp-60h]
-  int v42; // [rsp+C0h] [rbp-48h]
-  int v43; // [rsp+C4h] [rbp-44h]
-  unsigned __int16 *v44; // [rsp+D8h] [rbp-30h]
-  int v45; // [rsp+E0h] [rbp-28h]
-  int v46; // [rsp+E4h] [rbp-24h]
-  unsigned __int16 *v47; // [rsp+F8h] [rbp-10h]
-  int v48; // [rsp+100h] [rbp-8h]
-  int v49; // [rsp+104h] [rbp-4h]
-  unsigned __int16 *v50; // [rsp+118h] [rbp+10h]
-  int v51; // [rsp+120h] [rbp+18h]
-  int v52; // [rsp+124h] [rbp+1Ch]
-  unsigned __int64 v53; // [rsp+128h] [rbp+20h]
-  int v54; // [rsp+140h] [rbp+38h]
-  int v55; // [rsp+144h] [rbp+3Ch]
-  __int64 v56; // [rsp+148h] [rbp+40h]
-  __int64 v57; // [rsp+150h] [rbp+48h]
-  __int64 v58; // [rsp+158h] [rbp+50h]
-  int v59; // [rsp+160h] [rbp+58h]
-  int v60; // [rsp+164h] [rbp+5Ch]
-  __int64 v61; // [rsp+168h] [rbp+60h]
-  __int64 v62; // [rsp+170h] [rbp+68h]
-  __int64 v63; // [rsp+178h] [rbp+70h]
-  int v64; // [rsp+180h] [rbp+78h]
-  int v65; // [rsp+184h] [rbp+7Ch]
-  struct _LIST_ENTRY *v66; // [rsp+188h] [rbp+80h]
-  int v67; // [rsp+1A0h] [rbp+98h]
-  int v68; // [rsp+1A4h] [rbp+9Ch]
-  PVOID v69; // [rsp+1B8h] [rbp+B0h]
+  __int16 v31[4]; // [rsp+58h] [rbp-B0h]
+  int v32; // [rsp+60h] [rbp-A8h]
+  int v33; // [rsp+64h] [rbp-A4h]
+  __int64 v34; // [rsp+78h] [rbp-90h]
+  int v35; // [rsp+80h] [rbp-88h]
+  int v36; // [rsp+84h] [rbp-84h]
+  unsigned __int16 *v37; // [rsp+98h] [rbp-70h]
+  int v38; // [rsp+A0h] [rbp-68h]
+  int v39; // [rsp+A4h] [rbp-64h]
+  __int64 v40; // [rsp+A8h] [rbp-60h]
+  int v41; // [rsp+C0h] [rbp-48h]
+  int v42; // [rsp+C4h] [rbp-44h]
+  unsigned __int16 *v43; // [rsp+D8h] [rbp-30h]
+  int v44; // [rsp+E0h] [rbp-28h]
+  int v45; // [rsp+E4h] [rbp-24h]
+  unsigned __int16 *v46; // [rsp+F8h] [rbp-10h]
+  int v47; // [rsp+100h] [rbp-8h]
+  int v48; // [rsp+104h] [rbp-4h]
+  unsigned __int16 *v49; // [rsp+118h] [rbp+10h]
+  int v50; // [rsp+120h] [rbp+18h]
+  int v51; // [rsp+124h] [rbp+1Ch]
+  unsigned __int64 v52; // [rsp+128h] [rbp+20h]
+  int v53; // [rsp+140h] [rbp+38h]
+  int v54; // [rsp+144h] [rbp+3Ch]
+  __int64 v55; // [rsp+148h] [rbp+40h]
+  __int64 v56; // [rsp+150h] [rbp+48h]
+  __int64 v57; // [rsp+158h] [rbp+50h]
+  int v58; // [rsp+160h] [rbp+58h]
+  int v59; // [rsp+164h] [rbp+5Ch]
+  __int64 v60; // [rsp+168h] [rbp+60h]
+  __int64 v61; // [rsp+170h] [rbp+68h]
+  __int64 v62; // [rsp+178h] [rbp+70h]
+  int v63; // [rsp+180h] [rbp+78h]
+  int v64; // [rsp+184h] [rbp+7Ch]
+  struct _LIST_ENTRY *v65; // [rsp+188h] [rbp+80h]
+  int v66; // [rsp+1A0h] [rbp+98h]
+  int v67; // [rsp+1A4h] [rbp+9Ch]
+  PVOID v68; // [rsp+1B8h] [rbp+B0h]
 
   P = 0LL;
   v26 = a9;
@@ -116,62 +115,62 @@ void __fastcall SepAdtSecurityDescriptorChangedAuditAlarm(
       v15 = 142;
     }
     v16 = *a2;
-    v31 = v15;
+    v31[0] = v15;
     v17 = v16 + 16;
-    v32 = 8;
+    v31[1] = 8;
     v18 = *(unsigned __int8 *)(a6 + 1);
-    v33 = 4;
-    v35 = a6;
-    v36 = 1;
-    v37 = v17;
-    v34 = 4 * v18 + 8;
-    v19 = *a1;
-    v38 = a2;
-    v39 = 5;
-    v40 = 8;
-    if ( v19 )
+    v32 = 4;
+    v34 = a6;
+    v35 = 1;
+    v36 = v17;
+    v33 = 4 * v18 + 8;
+    ClientToken = a1->ClientToken;
+    v37 = a2;
+    v38 = 5;
+    v39 = 8;
+    if ( ClientToken )
     {
-      v41 = *(_QWORD *)(v19 + 24);
+      v40 = ClientToken[3];
     }
     else
     {
-      v41 = *(_QWORD *)(a1[2] + 24);
+      v40 = *((_QWORD *)a1->PrimaryToken + 3);
     }
     v20 = *a3 + 16;
-    v42 = 1;
-    v43 = v17;
-    v44 = a2;
-    v45 = 1;
-    v46 = v20;
-    v47 = a3;
+    v41 = 1;
+    v42 = v17;
+    v43 = a2;
+    v44 = 1;
+    v45 = v20;
+    v46 = a3;
     if ( a4 )
     {
       v24 = *a4;
-      v48 = 2;
-      v49 = v24 + 16;
-      v50 = a4;
+      v47 = 2;
+      v48 = v24 + 16;
+      v49 = a4;
     }
-    v51 = 11;
-    v52 = 8;
-    v53 = ObNormalizeHandleValue(a5);
-    v54 = 24;
+    v50 = 11;
+    v51 = 8;
+    v52 = ObNormalizeHandleValue(a5);
+    v53 = 24;
     v21 = SepSecurityDescriptorStrictLength(a7);
-    v57 = 4LL;
-    v55 = v21;
-    v58 = a7;
-    v56 = a8;
-    v59 = 24;
-    v60 = SepSecurityDescriptorStrictLength(v26);
-    v63 = v22;
-    v66 = Flink;
-    v69 = P;
-    v61 = a8;
+    v56 = 4LL;
+    v54 = v21;
+    v57 = a7;
+    v55 = a8;
+    v58 = 24;
+    v59 = SepSecurityDescriptorStrictLength(v26);
+    v62 = v22;
+    v65 = Flink;
+    v68 = P;
+    v60 = a8;
     v23 = *(unsigned __int16 *)P + 16;
-    v62 = 4LL;
-    v68 = v23;
-    v64 = 11;
-    v65 = 8;
-    v67 = 2;
+    v61 = 4LL;
+    v67 = v23;
+    v63 = 11;
+    v64 = 8;
+    v66 = 2;
     v30 = 11;
     SepAdtLogAuditRecord(&Src);
   }

@@ -20,10 +20,10 @@ _QWORD *__fastcall PsSessionSetUnloadAddress(__int64 a1)
     v1 = 1LL;
   }
   CycleTime = CurrentThread->ApcState.Process[1].CycleTime;
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   if ( !*(_QWORD *)(CycleTime + 120) )
   {
     *(_QWORD *)(CycleTime + 120) = v1;
   }
-  return PspUnlockProcessListExclusive((__int64)CurrentThread);
+  return PspUnlockProcessListExclusive(CurrentThread);
 }

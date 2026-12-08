@@ -20,7 +20,7 @@ TouchEdgeGestureProcessor *__fastcall TouchEdgeGestureProcessor::TouchEdgeGestur
   __int64 v5; // rdx
   __int64 v6; // r8
   __int64 v7; // r9
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v9; // [rsp+38h] [rbp+10h] BYREF
 
   *(_QWORD *)this = 0LL;
   *((_QWORD *)this + 1) = 0LL;
@@ -37,10 +37,10 @@ TouchEdgeGestureProcessor *__fastcall TouchEdgeGestureProcessor::TouchEdgeGestur
     0,
     a4);
   winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator::Create(&v9, v5, v6, v7);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 14, &v9);
-  if ( v9 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 14, &v9);
+  if ( v9.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_59213768>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59213768>::GetImpl'::`2'::impl) )
   {

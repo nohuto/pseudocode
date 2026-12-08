@@ -33,23 +33,19 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::GetEndpointBufferSize(
   v8 = v7;
   if ( v7 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x12u,
-        (__int64)&WPP_8627ec98682b3064b061eb6c0d785635_Traceguids,
-        v7);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_8627ec98682b3064b061eb6c0d785635_Traceguids, v7);
     }
     AudDGTraceLoggingErrorHelper("CSystemAudioDeviceSharedBase::GetEndpointBufferSize", 265, v8);
   }
-  else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-         && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+         && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)&WPP_8627ec98682b3064b061eb6c0d785635_Traceguids, *a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_8627ec98682b3064b061eb6c0d785635_Traceguids, *a2);
   }
   CSAutoLock<1>::~CSAutoLock<1>(&v10);
   EtwEventActivityIdControl(4u, &ActivityId);

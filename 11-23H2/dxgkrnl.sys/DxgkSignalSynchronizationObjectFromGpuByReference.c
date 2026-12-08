@@ -37,7 +37,7 @@ __int64 __fastcall DxgkSignalSynchronizationObjectFromGpuByReference(int *a1, un
   __int64 v8; // r9
   int v9; // eax
   struct DXGGLOBAL *Global; // rax
-  __int64 v11; // rsi
+  int *v11; // rsi
   int DxgAdapterSyncObject; // eax
   __int64 v13; // rsi
   const wchar_t *v14; // r9
@@ -102,11 +102,11 @@ __int64 __fastcall DxgkSignalSynchronizationObjectFromGpuByReference(int *a1, un
     }
     if ( (*((_DWORD *)Current + 106) & 0x180) != 0 )
     {
-      v11 = (__int64)a1;
+      v11 = a1;
     }
     else
     {
-      v11 = *(_QWORD *)a1;
+      v11 = *(int **)a1;
       if ( (*(_DWORD *)(*(_QWORD *)a1 + 284LL) & 2) != 0 )
       {
         v7 = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSignalFenceNtSharedByRef(
@@ -123,7 +123,7 @@ LABEL_23:
         goto LABEL_25;
       }
     }
-    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v22, (struct DXGFASTMUTEX *const)(v11 + 32), 0);
+    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v22, (struct DXGFASTMUTEX *const)(v11 + 8), 0);
     DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v22);
     DxgAdapterSyncObject = DXGSYNCOBJECT::GetDxgAdapterSyncObject(
                              (DXGSYNCOBJECT *)v11,
@@ -171,7 +171,7 @@ LABEL_23:
         }
         goto LABEL_21;
       }
-      WdLogSingleEntry1(2LL, v11);
+      WdLogSingleEntry1(2LL, (__int64)v11);
       Current = (struct DXGPROCESS *)v11;
       v14 = L"0x%p sync object adapter state is destroyed, thus it cannot be signaled.";
       v15 = 0LL;

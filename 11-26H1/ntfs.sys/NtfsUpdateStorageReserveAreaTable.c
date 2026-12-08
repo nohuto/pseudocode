@@ -18,12 +18,12 @@
 __int64 __fastcall NtfsUpdateStorageReserveAreaTable(__int64 a1, __int64 a2)
 {
   char v4; // si
-  unsigned __int64 v5; // r14
+  __int64 v5; // r14
   UCHAR *v6; // rdi
   unsigned int v7; // r12d
   __int64 v8; // rcx
   unsigned int v9; // eax
-  int v10; // esi
+  unsigned int v10; // esi
   unsigned int v11; // ebx
   unsigned int v12; // r8d
   bool v13; // zf
@@ -33,7 +33,7 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(__int64 a1, __int64 a2)
   char v18[8]; // [rsp+38h] [rbp-D0h]
   unsigned __int64 HighLimit; // [rsp+58h] [rbp-B0h] BYREF
   unsigned __int64 LowLimit[2]; // [rsp+60h] [rbp-A8h] BYREF
-  int *v21[19]; // [rsp+70h] [rbp-98h] BYREF
+  PVOID v21[19]; // [rsp+70h] [rbp-98h] BYREF
   unsigned int v22; // [rsp+118h] [rbp+10h] BYREF
   PVOID Bcb; // [rsp+120h] [rbp+18h] BYREF
   void *Source2; // [rsp+128h] [rbp+20h] BYREF
@@ -58,15 +58,17 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(__int64 a1, __int64 a2)
     v4 = 1;
   }
   NtfsAcquireExclusiveFcb(a1, v5, 0LL, 0);
-  if ( (unsigned __int8)NtfsLookupInFileRecord(
-                          a1,
-                          v5,
-                          (PCUNICODE_STRING)&NtfsStorageReserveAreaTableName,
-                          0LL,
-                          0,
-                          0LL,
-                          0,
-                          (__int64)v21) )
+  if ( NtfsLookupInFileRecord(
+         a1,
+         (CLFS_LSN *)v5,
+         (_DWORD *)(v5 + 8),
+         128LL,
+         (PCUNICODE_STRING)&NtfsStorageReserveAreaTableName,
+         0LL,
+         0,
+         0LL,
+         0,
+         (__int64)v21) )
   {
     if ( v4 )
     {
@@ -74,7 +76,7 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(__int64 a1, __int64 a2)
       {
         do
         {
-          NtfsDeleteAttributeRecord(a1, v5, 7, v21);
+          NtfsDeleteAttributeRecord(a1, v5, 7, (int **)v21);
           if ( v21[5] )
           {
             *(_DWORD *)v18 = 0;
@@ -93,7 +95,9 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(__int64 a1, __int64 a2)
           {
             v14 = NtfsLookupInFileRecord(
                     a1,
-                    v5,
+                    (CLFS_LSN *)v5,
+                    0LL,
+                    128LL,
                     (PCUNICODE_STRING)&NtfsStorageReserveAreaTableName,
                     0LL,
                     0,
@@ -106,12 +110,12 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(__int64 a1, __int64 a2)
       }
       else
       {
-        NtfsDeleteAttributeRecord(a1, v5, 7, v21);
+        NtfsDeleteAttributeRecord(a1, v5, 7, (int **)v21);
       }
     }
     else
     {
-      NtfsMapAttributeValue(a1, v5, &Source2, &v22, &Bcb, v21);
+      NtfsMapAttributeValue(a1, v5, &Source2, &v22, &Bcb, (LARGE_INTEGER)v21);
       v9 = v22;
       if ( v7 < v22 )
       {
@@ -138,7 +142,7 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(__int64 a1, __int64 a2)
       }
       else
       {
-        v21[2] = (int *)Bcb;
+        v21[2] = Bcb;
         Bcb = 0LL;
       }
       v13 = v7 == v12;
@@ -151,7 +155,7 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(__int64 a1, __int64 a2)
         v13 = v7 == v12;
       }
       LODWORD(Length) = v11;
-      NtfsChangeAttributeValue(a1, v5, v10, (_DWORD)v6 + v10, Length, !v13, 1, 0, 0, v21);
+      NtfsChangeAttributeValue((_DWORD *)a1, (LARGE_INTEGER *)v5, v10, &v6[v10], Length, !v13, 1, 0, 0, v21);
     }
   }
   else if ( !v4 )
@@ -159,7 +163,17 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(__int64 a1, __int64 a2)
     NtfsCleanupAttributeContext(v8, v21);
     memset(v21, 0, 0x58uLL);
     LODWORD(Size) = v7;
-    NtfsCreateAttributeWithValue(a1, v5, 128, (int)&NtfsStorageReserveAreaTableName, (__int64)v6, Size, 0, 0LL, 1, v21);
+    NtfsCreateAttributeWithValue(
+      (_DWORD *)a1,
+      v5,
+      128,
+      (const UNICODE_STRING *)&NtfsStorageReserveAreaTableName,
+      v6,
+      Size,
+      0,
+      0LL,
+      1,
+      v21);
   }
   if ( (unsigned int)dword_1400961B8 <= 5 )
   {

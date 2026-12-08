@@ -10,19 +10,19 @@
 
 void __fastcall CEditElement::OnDestroy(CEditElement *this)
 {
-  __int64 *v1; // rdi
+  IUnknown *v1; // rdi
   IUnknown *v3; // rcx
 
-  v1 = (__int64 *)((char *)this + 376);
+  v1 = (IUnknown *)((char *)this + 376);
   *((_BYTE *)this + 424) = 1;
   v3 = (IUnknown *)*((_QWORD *)this + 47);
   if ( v3 )
   {
     IUnknown_SetSite(v3, 0LL);
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)*v1 + 104LL))(*v1);
+    (*((void (__fastcall **)(struct IUnknownVtbl *))v1->lpVtbl->QueryInterface + 13))(v1->lpVtbl);
     SafeRelease<IUpdatableItemSet>(v1);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 46);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 45);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 46);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 45);
   HWNDFloat::OnDestroy((HWND *)this);
 }

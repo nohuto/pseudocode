@@ -10,7 +10,7 @@
  *     RtlReleaseSRWLockShared
  */
 
-char __fastcall RtlPosixBarrier(__int64 a1, int a2)
+char __fastcall RtlPosixBarrier(PRTL_BARRIER a1, int a2)
 {
   unsigned __int64 v2; // rbx
   int v4; // edi
@@ -24,7 +24,7 @@ char __fastcall RtlPosixBarrier(__int64 a1, int a2)
   signed __int32 v12[8]; // [rsp+0h] [rbp-38h] BYREF
   __int64 v13; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = (a1 + 7) & 0xFFFFFFFFFFFFFFF8uLL;
+  v2 = ((unsigned __int64)&a1->Reserved2 + 3) & 0xFFFFFFFFFFFFFFF8uLL;
   if ( !v2 )
   {
     return 0;

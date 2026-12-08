@@ -60,7 +60,7 @@ LABEL_16:
       goto LABEL_16;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v12);
+  KxReleaseQueuedSpinLock(&v12);
   OldIrql = v12.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

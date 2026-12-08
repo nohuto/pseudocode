@@ -179,9 +179,9 @@ char __fastcall PpmHeteroHgsDetectContainmentPresence(unsigned __int16 *a1, char
           do
           {
             v20 = v6;
-            v6 = *(_BYTE *)(KeGetPrcb(v19) + 35432);
-            LOBYTE(IsEqualAffinity) = v6;
-            if ( v3 > v6 )
+            LOBYTE(IsEqualAffinity) = *(_BYTE *)(KeGetPrcb(v19) + 35432);
+            v6 = IsEqualAffinity;
+            if ( v3 > (unsigned __int8)IsEqualAffinity )
             {
               LOBYTE(IsEqualAffinity) = v3;
             }

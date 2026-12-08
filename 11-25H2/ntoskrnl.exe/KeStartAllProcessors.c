@@ -74,7 +74,7 @@ __int64 KeStartAllProcessors()
   __int64 IndependentPages; // rax
   _OWORD *v13; // r13
   __int64 v14; // rax
-  __int64 v15; // rbx
+  struct _KPRCB *v15; // rbx
   _OWORD *v16; // rdi
   __int64 v17; // rdx
   __int64 v18; // r8
@@ -85,8 +85,8 @@ __int64 KeStartAllProcessors()
   __int128 v23; // xmm1
   SIZE_T v24; // rdx
   MEMORY_CACHING_TYPE v25; // r8d
-  __int64 v26; // r8
-  unsigned int v27; // edx
+  __int64 GroupIndex; // r8
+  unsigned int Group; // edx
   _OWORD *v28; // rbx
   _OWORD *v29; // rax
   _OWORD *v30; // rdx
@@ -207,21 +207,21 @@ __int64 KeStartAllProcessors()
       }
       v13 = (_OWORD *)*((_QWORD *)&KeNodeBlock + (unsigned __int16)v42);
       v14 = KiInitializeProcessorState(BugCheckParameter1, (_QWORD *)KeLoaderBlock_0, (__int64)v50);
-      v15 = v14;
+      v15 = (struct _KPRCB *)v14;
       if ( !v14 )
       {
         goto LABEL_70;
       }
       v16 = (_OWORD *)*((_QWORD *)&KeNodeBlock + (unsigned __int16)v42);
       KiRcuProcessorInitialize(v14, 1);
-      if ( (unsigned int)HvlInitializeProcessor(v15, v11, v43)
+      if ( (unsigned int)HvlInitializeProcessor((__int64)v15, v11, v43)
         || !(unsigned int)MmInitializeProcessor(v15)
         || (int)KiInitializePrcbContext(v15, (unsigned __int16)v42) < 0
         || (int)KeInitializeTimerTable(v15) < 0
         || (int)EtwInitializeProcessor(v15) < 0
-        || (int)KiAllocatePrcbThreads((_QWORD *)v15, v17, v18, v19) < 0
-        || (int)KiAllocateLocalSharedReadyQueue(v15) < 0
-        || (int)KiAllocateStaticRescheduleContext(v15) < 0
+        || (int)KiAllocatePrcbThreads(v15, v17, v18, v19) < 0
+        || (int)KiAllocateLocalSharedReadyQueue((__int64)v15) < 0
+        || (int)KiAllocateStaticRescheduleContext((__int64)v15) < 0
         || (int)KiAllocateIdleSearchStructures(v15) < 0
         || (int)KiAllocateForceParkingData(v15) < 0
         || (int)VmInitializeProcessor(v15) < 0 )
@@ -258,23 +258,23 @@ __int64 KeStartAllProcessors()
         v22[2] = v16[2];
         *((_QWORD *)v22 + 6) = *((_QWORD *)v16 + 6);
         *((_QWORD *)&KeNodeBlock + (unsigned __int16)v42) = v13;
-        KiRcuProcessorInitialize(v15, 0);
-        KiFreeForceParkingData(v15);
-        KiFreeIdleSearchStructures(v15);
-        KiFreeStaticRescheduleContext(v15);
-        KiFreeLocalSharedReadyQueue(v15);
-        KiFreePrcbThreads(v15);
-        HvlDeleteProcessor((struct _KPRCB *)v15, v24, v25);
-        MmDeleteProcessor(v15);
-        EtwDeleteProcessor(v15);
+        KiRcuProcessorInitialize((__int64)v15, 0);
+        KiFreeForceParkingData((__int64)v15);
+        KiFreeIdleSearchStructures((__int64)v15);
+        KiFreeStaticRescheduleContext((__int64)v15);
+        KiFreeLocalSharedReadyQueue((__int64)v15);
+        KiFreePrcbThreads((__int64)v15);
+        HvlDeleteProcessor(v15, v24, v25);
+        MmDeleteProcessor((__int64)v15);
+        EtwDeleteProcessor((__int64)v15);
         ExDeletePoolTagTable(v11);
-        KiUnshadowProcessorAllocation(v15, (__int64)BugCheckParameter1, v50);
+        KiUnshadowProcessorAllocation((__int64)v15, (__int64)BugCheckParameter1, v50);
         v0 = 0;
-        v26 = *(unsigned __int8 *)(v15 + 209);
-        v27 = *(unsigned __int8 *)(v15 + 208);
-        *((_DWORD *)KiGlobalState + *(unsigned int *)(v15 + 36)) = 0;
-        *((_DWORD *)qword_140F23608 + 64 * (unsigned __int64)v27 + v26) = 0;
-        *(_QWORD *)(v15 + 192) = 0LL;
+        GroupIndex = v15->GroupIndex;
+        Group = v15->Group;
+        *((_DWORD *)KiGlobalState + v15->Number) = 0;
+        *((_DWORD *)qword_140F23608 + 64 * (unsigned __int64)Group + GroupIndex) = 0;
+        v15->SchedulerSubNode = 0LL;
         KiFreeProcessorStateInitializationParameters((__int64)v50);
         break;
       }
@@ -285,7 +285,7 @@ __int64 KeStartAllProcessors()
         KeYieldProcessorEx((_DWORD *)&v47 + 1);
       }
       KiConfigureProcessorBlock(v15);
-      KiUpdateProcessorCount(v11, *(unsigned __int8 *)(v15 + 208));
+      KiUpdateProcessorCount(v11, v15->Group);
     }
   }
   if ( (unsigned __int16)KeNumberNodes <= 1u )

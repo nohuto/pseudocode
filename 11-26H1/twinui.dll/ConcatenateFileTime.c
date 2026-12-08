@@ -41,7 +41,7 @@ __int64 __fastcall ConcatenateFileTime(const SYSTEMTIME *a1, _QWORD *a2)
     }
     while ( v10[v7] );
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-           a2,
+           (HSTRING_HEADER *)a2,
            (char *)v10,
            v7);
     if ( v5 >= 0 )

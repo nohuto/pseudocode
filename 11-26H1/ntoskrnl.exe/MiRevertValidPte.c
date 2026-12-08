@@ -25,9 +25,9 @@ void __fastcall MiRevertValidPte(__int64 a1, unsigned __int64 a2, unsigned int a
   unsigned int v5; // r12d
   __int64 v8; // rbp
   __int64 v9; // r14
-  int v10; // ecx
+  unsigned int v10; // ecx
   ULONG_PTR v11; // rsi
-  int v12; // ebp
+  unsigned int v12; // ebp
   unsigned __int64 ValidPte; // rax
   __int64 v14; // rbx
   int v15; // r14d
@@ -134,7 +134,7 @@ LABEL_32:
         {
           do
           {
-            KeYieldProcessorEx((unsigned int *)&BugCheckParameter2);
+            KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&BugCheckParameter2);
           }
           while ( *(__int64 *)(v11 + 24) < 0 );
         }
@@ -224,7 +224,11 @@ LABEL_11:
     ++v17;
     if ( v32 <= 1 )
     {
-      MiRewritePteWithLockBit(&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink, 0LL, a2 + 8 * v16, v14);
+      MiRewritePteWithLockBit(
+        (__int64)&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink,
+        0,
+        a2 + 8 * v16,
+        v14);
     }
     else
     {

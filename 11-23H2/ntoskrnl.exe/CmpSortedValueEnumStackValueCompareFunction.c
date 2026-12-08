@@ -43,7 +43,7 @@ LONG __fastcall CmpSortedValueEnumStackValueCompareFunction(_QWORD *a1, __int64 
   else if ( (*(_BYTE *)(v3 + 16) & 1) != 0 )
   {
     return CmpCompareCompressedName(
-             (__int64)&String1,
+             &String1,
              (unsigned __int8 *)(v3 + 20),
              v5,
              0,
@@ -52,7 +52,7 @@ LONG __fastcall CmpSortedValueEnumStackValueCompareFunction(_QWORD *a1, __int64 
   }
   if ( v7 )
   {
-    return -(int)CmpCompareCompressedName((__int64)&String2, (unsigned __int8 *)v2 + 20, v4, 0);
+    return -(int)CmpCompareCompressedName(&String2, (unsigned __int8 *)v2 + 20, v4, 0);
   }
   else
   {

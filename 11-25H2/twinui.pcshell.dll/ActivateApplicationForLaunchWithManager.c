@@ -70,7 +70,7 @@ __int64 __fastcall ActivateApplicationForLaunchWithManager(
     if ( *(CImmersiveWindowFactory **)(v9 + 160) != v10 )
     {
       a8 = v10;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&a8);
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&a8);
       a8 = *(CImmersiveWindowFactory **)(v9 + 160);
       *(_QWORD *)(v9 + 160) = v10;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&a8);

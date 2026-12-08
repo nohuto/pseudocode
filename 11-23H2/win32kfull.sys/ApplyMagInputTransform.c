@@ -21,11 +21,11 @@ void __fastcall ApplyMagInputTransform(POINT *a1, POINT *a2)
   {
     if ( PtInRect(v4 + 1, *a1) )
     {
-      MagnificationTransformPoint((__int128 *)&v5->left, (int *)a1);
+      MagnificationTransformPoint((__int128 *)&v5->left, a1);
     }
     if ( PtInRect(v5 + 1, *a2) )
     {
-      MagnificationTransformPoint((__int128 *)&v5->left, (int *)a2);
+      MagnificationTransformPoint((__int128 *)&v5->left, a2);
     }
   }
   _InterlockedExchange64(&gpMagInputLock, 0LL);

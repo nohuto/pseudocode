@@ -40,14 +40,14 @@ _BOOL8 MiDecommitLargePte(__int64 a1, unsigned __int64 a2, unsigned __int64 a3, 
   __int64 v27; // [rsp+30h] [rbp-58h]
   unsigned __int64 v29; // [rsp+A0h] [rbp+18h]
   __int64 v30; // [rsp+A8h] [rbp+20h] BYREF
-  va_list va; // [rsp+A8h] [rbp+20h]
-  __int64 v32; // [rsp+B0h] [rbp+28h]
+  __int64 v31; // [rsp+B0h] [rbp+28h]
   va_list va1; // [rsp+B8h] [rbp+30h] BYREF
+  va_list va; // [rsp+A8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v30 = va_arg(va1, _QWORD);
-  v32 = va_arg(va1, _QWORD);
+  v31 = va_arg(va1, _QWORD);
   v3 = *(unsigned int *)(a1 + 48);
   v5 = 16LL;
   v6 = (v3 >> 19) & 3;
@@ -128,12 +128,12 @@ LABEL_20:
   {
     if ( v8 )
     {
-      MiInsertLargeTbFlushEntry(v32, v8, a2);
+      MiInsertLargeTbFlushEntry(v31, v8, a2);
     }
     else
     {
       LeafVa = MiGetLeafVa(a2);
-      MiInsertTbFlushEntry(v32, LeafVa, v27, 0);
+      MiInsertTbFlushEntry(v31, LeafVa, v27, 0);
     }
   }
   v19 = 48 * v16;

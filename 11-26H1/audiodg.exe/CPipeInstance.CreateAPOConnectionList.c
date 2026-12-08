@@ -29,12 +29,12 @@ __int64 __fastcall CPipeInstance::CreateAPOConnectionList(CPipeInstance *this)
   __int64 v4; // r13
   __int64 **v5; // rsi
   int v6; // eax
-  __int64 v7; // rdx
+  struct IAudioMediaType *v7; // rdx
   __int64 **v8; // rax
   __int64 **v9; // rsi
   __int64 **v10; // r14
   int v11; // eax
-  __int64 v12; // rdx
+  struct IAudioMediaType *v12; // rdx
   __int64 *v13; // rcx
   __int64 *v14; // rax
   __int64 **v15; // rax
@@ -190,7 +190,7 @@ __int64 __fastcall CPipeInstance::CreateAPOConnectionList(CPipeInstance *this)
         throw (long *)&v60;
       }
       v6 = *(_DWORD *)(v4 + 24);
-      v7 = *((_QWORD *)this + 30);
+      v7 = (struct IAudioMediaType *)*((_QWORD *)this + 30);
       v5[6] = 0LL;
       v5[7] = 0LL;
       v5[8] = 0LL;
@@ -411,7 +411,7 @@ LABEL_15:
         throw (long *)&v58;
       }
       v11 = *(_DWORD *)(v4 + 24);
-      v12 = *((_QWORD *)this + 30);
+      v12 = (struct IAudioMediaType *)*((_QWORD *)this + 30);
       v10[6] = 0LL;
       v10[7] = 0LL;
       v10[8] = 0LL;
@@ -466,15 +466,11 @@ LABEL_41:
       {
         CConnectionInstance::`scalar deleting destructor'(v70);
       }
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x23u,
-          (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids,
-          v69);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x23u, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids, v69);
       }
       AudDGTraceLoggingErrorHelper("CPipeInstance::CreateAPOConnectionList", 2805, v69);
     }

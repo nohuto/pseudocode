@@ -76,7 +76,7 @@ __int64 *__fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListe
   RTL_SRWLOCK *v46; // [rsp+90h] [rbp-C8h] BYREF
   int v47; // [rsp+98h] [rbp-C0h] BYREF
   unsigned int v48; // [rsp+9Ch] [rbp-BCh]
-  LPCWSTR v49; // [rsp+A0h] [rbp-B8h] BYREF
+  const WCHAR *v49; // [rsp+A0h] [rbp-B8h] BYREF
   void *Src; // [rsp+A8h] [rbp-B0h] BYREF
   void *v51; // [rsp+B0h] [rbp-A8h] BYREF
   HWND v52[2]; // [rsp+B8h] [rbp-A0h] BYREF
@@ -88,7 +88,7 @@ __int64 *__fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListe
   wil::details::in1diag3 *retaddr; // [rsp+158h] [rbp+0h]
 
   v48 = a3;
-  v49 = (LPCWSTR)a1;
+  v49 = (const WCHAR *)a1;
   v56 = a2;
   v53 = a3;
   v45 = 0;
@@ -182,7 +182,7 @@ __int64 *__fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListe
     {
       wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
         &v41,
-        (__int64)a4);
+        (struct IInspectable *)a4);
       std::map<wil::com_ptr_t<IApplicationView,wil::err_exception_policy>,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::AppViewInfoValue,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::ApplicationViewComparator,std::allocator<std::pair<wil::com_ptr_t<IApplicationView,wil::err_exception_policy> const,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::AppViewInfoValue>>>::try_emplace<>(
         (__int64 *)v8,
         (__int64)&Src,
@@ -256,7 +256,7 @@ LABEL_21:
   while ( pszPath[v21] );
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v41,
-    (__int64)a4);
+    (struct IInspectable *)a4);
   std::map<wil::com_ptr_t<IApplicationView,wil::err_exception_policy>,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::AppViewInfoValue,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::ApplicationViewComparator,std::allocator<std::pair<wil::com_ptr_t<IApplicationView,wil::err_exception_policy> const,Windows::Internal::Shell::TaskFlow::DataEngine::AppViewInfoCache::AppViewInfoValue>>>::try_emplace<>(
     (__int64 *)v8,
     (__int64)&v54,

@@ -11,7 +11,7 @@ _QWORD *__fastcall KiActivateWaiterPriQueue(ULONG_PTR a1, __int64 a2)
 {
   _QWORD *result; // rax
   _QWORD *v4; // rdi
-  ULONG_PTR v5; // rcx
+  _QWORD **v5; // rcx
   int v6; // [rsp+38h] [rbp+10h] BYREF
   int v7; // [rsp+3Ch] [rbp+14h]
 
@@ -30,16 +30,16 @@ _QWORD *__fastcall KiActivateWaiterPriQueue(ULONG_PTR a1, __int64 a2)
         if ( !(_BYTE)result )
         {
           ++*(_DWORD *)(a1 + 4);
-          v5 = a1 + 16LL * v6 + 24;
-          result = *(_QWORD **)v5;
-          if ( *(_QWORD *)(*(_QWORD *)v5 + 8LL) != v5 )
+          v5 = (_QWORD **)(a1 + 16LL * v6 + 24);
+          result = *v5;
+          if ( (_QWORD **)(*v5)[1] != v5 )
           {
             __fastfail(3u);
           }
           *v4 = result;
           v4[1] = v5;
           result[1] = v4;
-          *(_QWORD *)v5 = v4;
+          *v5 = v4;
         }
       }
     }

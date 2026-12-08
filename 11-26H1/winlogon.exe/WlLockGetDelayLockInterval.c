@@ -20,7 +20,7 @@ void __fastcall WlLockGetDelayLockInterval(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
   unsigned int v5; // r13d
   unsigned int v6; // edi
   int Policies; // eax
-  __int64 *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   unsigned __int16 v9; // dx
   int v10; // r9d
   CMachine *v11; // rcx
@@ -28,7 +28,7 @@ void __fastcall WlLockGetDelayLockInterval(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
   unsigned int v13; // esi
   unsigned int v14; // ebx
   struct _tagEASPolicy *v15; // rsi
-  CMachine *v16; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v16; // rcx
   __int64 v17; // rax
   __int64 dwTime; // rbx
   ULONGLONG v19; // rcx
@@ -80,11 +80,11 @@ void __fastcall WlLockGetDelayLockInterval(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
         if ( *(_DWORD *)((char *)v15 + v17) == 7 && *(_WORD *)((char *)v15 + v17 + 8) == 19 )
         {
           v6 = *(_DWORD *)((char *)v15 + v17 + 16);
-          if ( v16 != (CMachine *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)v16 + 7) & 0x20000) != 0
-            && *((_BYTE *)v16 + 25) >= 4u )
+          if ( v16 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (v16->Flags[0] & 0x20000) != 0
+            && v16->Level >= 4u )
           {
-            WPP_SF_d(*((_QWORD *)v16 + 2), 0x10u, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v6);
+            WPP_SF_d(v16->Logger, 0x10u, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v6);
             v16 = WPP_GLOBAL_Control;
           }
         }
@@ -98,15 +98,15 @@ void __fastcall WlLockGetDelayLockInterval(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
   }
   else if ( Policies == -1073283051 )
   {
-    v8 = (__int64 *)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    v8 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 3u )
     {
       v9 = 14;
       v10 = -1073283051;
 LABEL_7:
-      WPP_SF_d(v8[2], v9, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v10);
+      WPP_SF_d(v8->Logger, v9, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v10);
       CMachine::RegQueryDWORD(
         v11,
         L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
@@ -118,10 +118,10 @@ LABEL_7:
   }
   else
   {
-    v8 = (__int64 *)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    v8 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 3u )
     {
       v9 = 15;
       v10 = Policies;
@@ -206,13 +206,13 @@ LABEL_39:
 LABEL_43:
   v21 = 0;
 LABEL_44:
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(v25) = v27;
     WPP_SF_lllll(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xCu,
       (__int64)&WPP_9f4c699c4d9d30a0994ae527a51f7fc4_Traceguids,
       v6,
@@ -233,11 +233,11 @@ LABEL_44:
     L"AllowDomainDelayLock",
     v28,
     (BYTE *)&v28);
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_9f4c699c4d9d30a0994ae527a51f7fc4_Traceguids, v28);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_9f4c699c4d9d30a0994ae527a51f7fc4_Traceguids, v28);
   }
   if ( !v28 )
   {

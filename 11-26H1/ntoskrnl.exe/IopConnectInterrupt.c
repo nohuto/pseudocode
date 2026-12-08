@@ -31,7 +31,7 @@
 
 __int64 __fastcall IopConnectInterrupt(
         _QWORD *a1,
-        ULONG_PTR a2,
+        PDEVICE_OBJECT a2,
         __int64 (__fastcall *a3)(struct _KINTERRUPT *a1, void *a2),
         __int64 a4,
         __int64 a5,
@@ -51,7 +51,7 @@ __int64 __fastcall IopConnectInterrupt(
   struct _KTHREAD *CurrentThread; // rax
   __int64 v22; // r8
   SIZE_T v23; // r9
-  __int64 v24; // rax
+  _DWORD *DeviceNode; // rax
   _OWORD *v25; // rax
   _OWORD *v26; // rdx
   __int64 v27; // rdi
@@ -70,12 +70,12 @@ __int64 __fastcall IopConnectInterrupt(
   _SLIST_ENTRY *v41; // rcx
   __int64 v42; // r8
   SIZE_T v43; // r9
-  __int64 v44; // rcx
-  _WORD *v45; // rcx
+  struct _DRIVER_OBJECT *DriverObject; // rcx
+  UNICODE_STRING *p_DriverName; // rcx
   __int64 v46; // r8
   SIZE_T v47; // r9
-  __int64 v48; // rax
-  __int64 v49; // rsi
+  struct _DEVOBJ_EXTENSION *DeviceObjectExtension; // rax
+  _QWORD *v49; // rsi
   __int64 v50; // r8
   SIZE_T v51; // r9
   __int64 v52; // r8
@@ -99,7 +99,7 @@ __int64 __fastcall IopConnectInterrupt(
   __int64 v70; // [rsp+C0h] [rbp-48h]
   signed __int32 v71[6]; // [rsp+C8h] [rbp-40h] BYREF
   PVOID Object; // [rsp+E0h] [rbp-28h]
-  bool v76; // [rsp+190h] [rbp+88h]
+  char v76; // [rsp+190h] [rbp+88h]
   char v77; // [rsp+190h] [rbp+88h]
   char v78; // [rsp+1A0h] [rbp+98h]
   char v79; // [rsp+1A8h] [rbp+A0h]
@@ -244,58 +244,58 @@ LABEL_40:
       }
       if ( a2 )
       {
-        v24 = *(_QWORD *)(*(_QWORD *)(a2 + 312) + 40LL);
-        if ( !v24 || (*(_DWORD *)(v24 + 396) & 0x20000) != 0 )
+        DeviceNode = a2->DeviceObjectExtension->DeviceNode;
+        if ( !DeviceNode || (DeviceNode[99] & 0x20000) != 0 )
         {
-          IoAddTriageDumpDataBlock(a2, (PVOID)*(unsigned __int16 *)(a2 + 2), v22, v23);
-          v44 = *(_QWORD *)(a2 + 8);
-          if ( v44 )
+          IoAddTriageDumpDataBlock((__int64)a2, (PVOID)a2->Size, v22, v23);
+          DriverObject = a2->DriverObject;
+          if ( DriverObject )
           {
-            IoAddTriageDumpDataBlock(v44, (PVOID)(unsigned int)*(__int16 *)(v44 + 2), v42, v43);
-            v45 = (_WORD *)(*(_QWORD *)(a2 + 8) + 56LL);
-            if ( *v45 )
+            IoAddTriageDumpDataBlock((__int64)DriverObject, (PVOID)(unsigned int)DriverObject->Size, v42, v43);
+            p_DriverName = &a2->DriverObject->DriverName;
+            if ( p_DriverName->Length )
             {
-              IoAddTriageDumpDataBlock((__int64)v45, (PVOID)2, v42, v43);
+              IoAddTriageDumpDataBlock((__int64)p_DriverName, (PVOID)2, v42, v43);
               IoAddTriageDumpDataBlock(
-                *(_QWORD *)(*(_QWORD *)(a2 + 8) + 64LL),
-                (PVOID)*(unsigned __int16 *)(*(_QWORD *)(a2 + 8) + 56LL),
+                (__int64)a2->DriverObject->DriverName.Buffer,
+                (PVOID)a2->DriverObject->DriverName.Length,
                 v46,
                 v47);
             }
           }
-          v48 = *(_QWORD *)(a2 + 312);
-          v49 = *(_QWORD *)(v48 + 40);
+          DeviceObjectExtension = a2->DeviceObjectExtension;
+          v49 = DeviceObjectExtension->DeviceNode;
           if ( v49 )
           {
-            IoAddTriageDumpDataBlock(*(_QWORD *)(v48 + 40), (PVOID)0x388, v42, v43);
-            if ( *(_WORD *)(v49 + 40) )
+            IoAddTriageDumpDataBlock((__int64)DeviceObjectExtension->DeviceNode, (PVOID)0x388, v42, v43);
+            if ( *((_WORD *)v49 + 20) )
             {
-              IoAddTriageDumpDataBlock(v49 + 40, (PVOID)2, v50, v51);
-              IoAddTriageDumpDataBlock(*(_QWORD *)(v49 + 48), (PVOID)*(unsigned __int16 *)(v49 + 40), v52, v53);
+              IoAddTriageDumpDataBlock((__int64)(v49 + 5), (PVOID)2, v50, v51);
+              IoAddTriageDumpDataBlock(v49[6], (PVOID)*((unsigned __int16 *)v49 + 20), v52, v53);
             }
-            v54 = (_WORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 312) + 40LL) + 56LL);
+            v54 = (char *)a2->DeviceObjectExtension->DeviceNode + 56;
             if ( *v54 )
             {
               IoAddTriageDumpDataBlock((__int64)v54, (PVOID)2, v50, v51);
               IoAddTriageDumpDataBlock(
-                *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 312) + 40LL) + 64LL),
-                (PVOID)*(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(a2 + 312) + 40LL) + 56LL),
+                *((_QWORD *)a2->DeviceObjectExtension->DeviceNode + 8),
+                (PVOID)*((unsigned __int16 *)a2->DeviceObjectExtension->DeviceNode + 28),
                 v55,
                 v56);
             }
-            v57 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 312) + 40LL) + 16LL);
+            v57 = *((_QWORD *)a2->DeviceObjectExtension->DeviceNode + 2);
             if ( v57 && *(_WORD *)(v57 + 56) )
             {
               IoAddTriageDumpDataBlock(v57 + 56, (PVOID)2, v50, v51);
-              v58 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 312) + 40LL) + 16LL);
+              v58 = *((_QWORD *)a2->DeviceObjectExtension->DeviceNode + 2);
               IoAddTriageDumpDataBlock(*(_QWORD *)(v58 + 64), (PVOID)*(unsigned __int16 *)(v58 + 56), v59, v60);
             }
           }
-          KeBugCheckEx(0xCAu, 2uLL, a2, 0LL, 0LL);
+          KeBugCheckEx(0xCAu, 2uLL, (ULONG_PTR)a2, 0LL, 0LL);
         }
-        ObfReferenceObjectWithTag((PVOID)a2, 'TpnP');
+        ObfReferenceObjectWithTag(a2, 'TpnP');
         *((_QWORD *)v32 + 62) = a2;
-        _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(a2 + 312) + 96LL));
+        _InterlockedIncrement((volatile signed __int32 *)&a2->DeviceObjectExtension->VerifierContext);
       }
       v25 = (_OWORD *)*((_QWORD *)v32 + 63);
       v26 = v32 + 112;

@@ -28,7 +28,7 @@ __int64 __fastcall CObservableItem::_ConfigureGroupCollectionImageManager(
   __int64 (__fastcall *v14)(__int64, const struct _GUID *, GUID *, __int64 *); // rdi
   __int64 v15; // rbx
   __int64 (__fastcall *v16)(__int64, const struct _GUID *, GUID *, __int64 *); // rdi
-  struct IItemCollection *v18; // [rsp+30h] [rbp-40h] BYREF
+  struct IShellItem v18; // [rsp+30h] [rbp-40h] BYREF
   __int64 v19; // [rsp+38h] [rbp-38h] BYREF
   int v20; // [rsp+40h] [rbp-30h] BYREF
   __int64 v21; // [rsp+48h] [rbp-28h] BYREF
@@ -76,8 +76,8 @@ __int64 __fastcall CObservableItem::_ConfigureGroupCollectionImageManager(
       if ( v7 >= 0 )
       {
         v21 = 0LL;
-        v18 = a2;
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v18);
+        v18.lpVtbl = (struct IShellItemVtbl *)a2;
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v18);
         v12 = **(__int64 (__fastcall ***)(struct IItemCollection *, GUID *, __int64 *))a2;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
         v7 = v12(a2, &GUID_a6087428_3be3_4d73_b308_7c04a540bf1a, &v21);

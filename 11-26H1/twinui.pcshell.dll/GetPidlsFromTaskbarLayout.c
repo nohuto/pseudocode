@@ -82,7 +82,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
   volatile signed __int32 *v20; // rdx
   __int64 *v21; // rax
   __int64 *v22; // rax
-  __int64 *EnterprisePinDataFromRegistry; // rax
+  struct IUnknown *EnterprisePinDataFromRegistry; // rax
   const char *v24; // rdx
   tip2::details *v25; // rax
   _QWORD *v26; // r9
@@ -320,9 +320,9 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
       }
       if ( v18 && v19 )
       {
-        EnterprisePinDataFromRegistry = (__int64 *)GetEnterprisePinDataFromRegistry(
-                                                     (volatile signed __int32 *)&v102,
-                                                     (volatile signed __int32 **)&pv);
+        EnterprisePinDataFromRegistry = (struct IUnknown *)GetEnterprisePinDataFromRegistry(
+                                                             (volatile signed __int32 *)&v102,
+                                                             (volatile signed __int32 **)&pv);
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v127, EnterprisePinDataFromRegistry);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v102);
       }
@@ -396,7 +396,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
         if ( v5[1] > (unsigned __int64)v119 )
         {
           LODWORD(v118.lpVtbl) = 4;
-          ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>((char *)&v118);
+          ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>(&v118);
           wil::com_ptr_t<tip2::details::merged_data<PinnedListTip::_tip_TaskbarEnterprisePinTest_attributes,tip2::test_data_basic>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PinnedListTip::_tip_TaskbarEnterprisePinTest_attributes,tip2::test_data_basic>,wil::err_returncode_policy>(
             (volatile signed __int32 **)&pv,
             v33);

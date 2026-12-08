@@ -31,7 +31,7 @@ KIRQL __stdcall KeAcquireInterruptSpinLock(PKINTERRUPT Interrupt)
   {
     if ( _interlockedbittestandset64((volatile signed __int32 *)ActualLock, 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)ActualLock);
+      KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)ActualLock);
     }
   }
   else

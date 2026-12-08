@@ -53,7 +53,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetCustomizeBut
   int v7; // eax
   const unsigned __int16 *v8; // r8
   unsigned int v9; // ebx
-  __int64 *v11; // rsi
+  volatile signed __int32 **v11; // rsi
   __int64 v12; // rbx
   __int64 (__fastcall *v13)(__int64, HSTRING *); // rdi
   int v14; // eax
@@ -138,7 +138,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetCustomizeBut
     goto LABEL_34;
   }
   *((_BYTE *)this + 256) = 1;
-  v11 = (__int64 *)(this + 31);
+  v11 = this + 31;
   if ( this + 31 != &v45 )
   {
     if ( *v11 )
@@ -268,7 +268,7 @@ LABEL_34:
   v32 = Instance;
   if ( Instance >= 0 )
   {
-    v33 = *v11;
+    v33 = (__int64)*v11;
     v34 = *tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::ensure_data(this + 33);
     v44 = v34;
     if ( v34 )

@@ -28,7 +28,7 @@ __int64 __fastcall GetBootSystemTime(__int64 *a1, ULONGLONG *a2)
   int v15; // eax
   __int64 v16; // rcx
   __int64 result; // rax
-  __int128 v18; // [rsp+20h] [rbp-10h] BYREF
+  TIME_FIELDS v18; // [rsp+20h] [rbp-10h] BYREF
   ULONGLONG pullResult; // [rsp+70h] [rbp+40h] BYREF
   unsigned __int64 v20; // [rsp+78h] [rbp+48h] BYREF
 
@@ -65,7 +65,7 @@ __int64 __fastcall GetBootSystemTime(__int64 *a1, ULONGLONG *a2)
       pullResult = v14 - *(_QWORD *)(*((_QWORD *)PsGetCurrentServerSiloGlobals() + 153) + 440LL);
     }
     RtlpTimeToTimeFields((__int64 *)&pullResult, &v18);
-    v3 = HalSetRealTimeClock((__int16 *)&v18);
+    v3 = HalSetRealTimeClock(&v18.Year);
     v13 = 1;
 LABEL_20:
     v6 = 0;
@@ -76,7 +76,7 @@ LABEL_20:
     v3 = HalQueryRealTimeClock(&v18);
     if ( v3 )
     {
-      v3 = RtlpTimeFieldsToTime((__int16 *)&v18, (__int64 *)&pullResult);
+      v3 = RtlpTimeFieldsToTime(&v18.Year, (__int64 *)&pullResult);
       if ( v3 )
       {
         if ( ExpRealTimeIsUniversal )

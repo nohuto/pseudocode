@@ -43,7 +43,7 @@ void __fastcall CTouchProcessor::ProcessInput(
   char *v18; // r12
   bool i; // cc
   char *v20; // rbp
-  __int64 v21; // rcx
+  char *v21; // rcx
   __int64 v22; // rdx
   __int64 v23; // r8
   __int64 v24; // r9
@@ -119,9 +119,9 @@ void __fastcall CTouchProcessor::ProcessInput(
   {
     InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v54, "ProcessTouchOrPenInput", 0LL);
     v20 = a3;
-    v21 = (__int64)a3;
+    v21 = a3;
     a3 += *(unsigned int *)a3;
-    if ( ApiSetSanitizeRIMCOMPLETEFRAME(v21, v22, v23, v24) )
+    if ( ApiSetSanitizeRIMCOMPLETEFRAME((__int64)v21, v22, v23, v24) )
     {
       PerformanceCounter = KeQueryPerformanceCounter(0LL);
       v34 = isChildPartition(v31, v30, v32) ? 0x48 : 0;

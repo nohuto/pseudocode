@@ -20,7 +20,7 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceFilters(
   __int64 v9; // rcx
 
   *a5 = 0;
-  result = PiPnpRtlIsDeviceValidForSession(a1, a2, a3, (__int64)a4, a5);
+  result = PiPnpRtlIsDeviceValidForSession(a1, a2, a3, a4, a5);
   if ( (int)result < 0 || *a5 && (result = PiPnpRtlIsDeviceEnumerableForUser(v9, a2, a3, a4, a5), (int)result < 0) )
   {
     *a5 = 0;

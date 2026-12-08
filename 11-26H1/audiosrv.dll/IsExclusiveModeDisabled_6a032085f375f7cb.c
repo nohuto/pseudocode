@@ -23,22 +23,22 @@ __int64 __fastcall IsExclusiveModeDisabled(const unsigned __int16 *a1, __int64 a
       LOBYTE(v3) = pvar.iVal == 0;
     }
   }
-  else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-         && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+         && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x17u,
       (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids,
       PropertyStoreProperty);
   }
   PropVariantClear(&pvar);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids, v3);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_d97cd75b7e523f6e3aab445bd1885f2d_Traceguids, v3);
   }
   return v3;
 }

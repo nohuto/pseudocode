@@ -24,7 +24,7 @@ void ndisEtwRundownMiniportDrivers()
     if ( ndisReferenceRefEx(&v1->Ref.SpinLock, 0xCu, (enum _NDIS_REFERENCE_STATUS *)&v3) )
     {
       KeReleaseSpinLock(&ndisMiniDriverListLock, v2);
-      ndisEtwWriteMiniportDriverRundown((__int64)v1);
+      ndisEtwWriteMiniportDriverRundown(v1);
       v2 = KeAcquireSpinLockRaiseToDpc(&ndisMiniDriverListLock);
       ndisDereferenceDriver(v1, 1, 0xCu);
     }

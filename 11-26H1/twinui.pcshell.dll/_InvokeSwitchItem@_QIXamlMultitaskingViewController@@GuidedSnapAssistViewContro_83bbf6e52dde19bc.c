@@ -16,25 +16,29 @@ __int64 __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__GuidedSn
         __int64 a1,
         __int64 a2)
 {
-  __int64 v3; // rdi
-  __int64 v4; // rsi
+  struct IUnknown *v3; // rdi
+  struct IUnknown *v4; // rsi
   volatile int *v5; // rbx
   int v6; // eax
   _QWORD v8[3]; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v9[3]; // [rsp+38h] [rbp-18h] BYREF
+  struct IUnknown *v9[3]; // [rsp+38h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
-  __int64 v11; // [rsp+70h] [rbp+20h] BYREF
+  struct IUnknown *v11; // [rsp+70h] [rbp+20h] BYREF
   __int64 v12; // [rsp+78h] [rbp+28h] BYREF
 
   v12 = a2;
-  v3 = __abi_winrt_ptr_ctor(a2);
-  v12 = v3;
+  v3 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)a2);
+  v12 = (__int64)v3;
   if ( !*(_BYTE *)(*(_QWORD *)(a1 + 384) + 176LL) )
   {
     *(_BYTE *)(a1 + 368) = 1;
-    v4 = __abi_winrt_ptr_ctor(a1);
+    v4 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)a1);
     v11 = v4;
-    lambda_6bd17a0f38fc15379b652e4a7dca1691_::_lambda_6bd17a0f38fc15379b652e4a7dca1691__0(v9, &v11, &v12, a1);
+    lambda_6bd17a0f38fc15379b652e4a7dca1691_::_lambda_6bd17a0f38fc15379b652e4a7dca1691__0(
+      (__int64 *)v9,
+      (__int64 *)&v11,
+      &v12,
+      a1);
     v5 = *(volatile int **)(a1 + 88);
     v8[0] = __abi_winrt_ptr_ctor(v9[0]);
     v8[1] = __abi_winrt_ptr_ctor(v9[1]);
@@ -49,7 +53,7 @@ __int64 __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__GuidedSn
         (const char *)(unsigned int)v6,
         v8[0]);
     }
-    lambda_6bd17a0f38fc15379b652e4a7dca1691_::__lambda_6bd17a0f38fc15379b652e4a7dca1691_(v9);
+    lambda_6bd17a0f38fc15379b652e4a7dca1691_::__lambda_6bd17a0f38fc15379b652e4a7dca1691_((__int64 *)v9);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v4);
   }
   return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);

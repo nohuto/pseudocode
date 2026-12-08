@@ -39,7 +39,7 @@ __int64 __fastcall MiVerifyImageHeader(_QWORD *a1)
       return 3221225595LL;
     }
     v2 = a1[18];
-    MiCaptureImageOptionalHeader(v2, a1[15]);
+    MiCaptureImageOptionalHeader(v2, (PIMAGE_NT_HEADERS)a1[15]);
     if ( *(_DWORD *)&stru_140E2D510.WaitBlockFill11[136]
       && *(_QWORD *)&stru_140E2D510.WaitBlockFill11[140] == __PAIR64__(*(_DWORD *)(v2 + 16), *(_DWORD *)(v2 + 64)) )
     {

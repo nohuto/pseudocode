@@ -38,11 +38,11 @@ __int64 __fastcall CColorKeyBitmap::ApplyColorKeyToBuffer(
   switch ( *v10 )
   {
     case 2:
-      ApplyRangeColorKey<_D3DCOLORVALUE>((__int64)a2, a3, v12, (__int64)a5, (float *)this + 25, (float *)this + 33);
+      ApplyRangeColorKey<_D3DCOLORVALUE>(a2, a3, v12, (__int64)a5, (float *)this + 25, (float *)this + 33);
       break;
     case 0xA:
       ApplyRangeColorKey<GpCCRf16>(
-        (__int64)a2,
+        a2,
         a3,
         v12,
         (__int64)a5,
@@ -58,7 +58,7 @@ __int64 __fastcall CColorKeyBitmap::ApplyColorKeyToBuffer(
         v15 = 0LL;
       }
       ApplyRangeColorKey<GpCCR>(
-        (__int64)a2,
+        a2,
         a3,
         v12,
         (__int64)a5,
@@ -77,7 +77,7 @@ __int64 __fastcall CColorKeyBitmap::ApplyColorKeyToBuffer(
           v14 = 0LL;
         }
         ApplyRangeColorKey<GpCC>(
-          (__int64)a2,
+          a2,
           a3,
           (__int64)this + 84,
           (__int64)a5,

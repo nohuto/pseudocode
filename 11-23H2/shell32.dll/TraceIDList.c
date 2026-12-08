@@ -19,10 +19,11 @@ void __fastcall TraceIDList(const unsigned __int16 *a1, LPCITEMIDLIST pidl, unsi
 
   if ( SHCreateItemFromIDList(pidl, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &ppv) < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 )
     {
       WPP_SF_SS(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
+        WPP_GLOBAL_Control[2].Logger,
         0xBu,
         (__int64)&WPP_d9605569035f3340592fde30b771c74c_Traceguids,
         a1,

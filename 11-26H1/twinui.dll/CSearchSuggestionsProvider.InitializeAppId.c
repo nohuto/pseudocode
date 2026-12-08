@@ -39,7 +39,7 @@ __int64 __fastcall CSearchSuggestionsProvider::InitializeAppId(
     PackageFamilyNameFromAppId = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                                    &v13,
                                    (__int64)a2,
-                                   0xFFFFFFFFFFFFFFFFuLL);
+                                   (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( PackageFamilyNameFromAppId >= 0 )
     {
       v10 = 0LL;

@@ -20,7 +20,7 @@ __int64 __fastcall CShellDriveProps::Init(void **this, struct IShellItem *a2)
   HRESULT (__stdcall *QueryInterface)(IShellItem *, const IID *const, void **); // rbx
   void *v10; // rcx
   void *v11; // rcx
-  char *v12; // [rsp+20h] [rbp-28h] BYREF
+  void **v12; // [rsp+20h] [rbp-28h] BYREF
   LPITEMIDLIST v13; // [rsp+28h] [rbp-20h] BYREF
   char v14; // [rsp+30h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
@@ -58,7 +58,7 @@ LABEL_3:
     v7 = 140LL;
     goto LABEL_3;
   }
-  v12 = (char *)(this + 5);
+  v12 = this + 5;
   v13 = 0LL;
   v14 = 1;
   v11 = this[4];
@@ -70,7 +70,7 @@ LABEL_3:
   ParentAndChildIDListFromItem = GetParentAndChildIDListFromItem(
                                    (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this[3],
                                    (__int64)&GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1,
-                                   this + 4,
+                                   (_EVENT_DATA_DESCRIPTOR *)this + 2,
                                    &v13,
                                    v12);
   wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v12);

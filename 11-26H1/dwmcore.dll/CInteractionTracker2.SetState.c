@@ -140,8 +140,8 @@ LABEL_35:
       if ( *(char *)(a1 + 828) >= 0 )
       {
         (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
-        if ( (*(int (__fastcall **)(_QWORD, __int64 (__fastcall *)(void *), __int64, __int64))(**(_QWORD **)(*(_QWORD *)(a1 + 24) + 5720LL)
-                                                                                             + 152LL))(
+        if ( (*(int (__fastcall **)(_QWORD, __int64 (__fastcall *)(_QWORD *), __int64, __int64))(**(_QWORD **)(*(_QWORD *)(a1 + 24) + 5720LL)
+                                                                                               + 152LL))(
                *(_QWORD *)(*(_QWORD *)(a1 + 24) + 5720LL),
                CInteractionTracker2::s_OnIdleAtFrameBegin,
                a1,

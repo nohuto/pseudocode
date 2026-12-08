@@ -22,7 +22,7 @@ NTSTATUS __fastcall VslLoadEnclaveData(
   __int64 v7; // r15
   __int64 v9; // r14
   NTSTATUS result; // eax
-  int v11; // ebx
+  NTSTATUS v11; // ebx
   __int64 *v12[10]; // [rsp+28h] [rbp-A9h] BYREF
   _BYTE v13[8]; // [rsp+78h] [rbp-59h] BYREF
   __int64 v14; // [rsp+80h] [rbp-51h]
@@ -40,7 +40,7 @@ NTSTATUS __fastcall VslLoadEnclaveData(
   v9 = a4;
   memset_0(v13, 0, 0x68uLL);
   memset_0(v12, 0, 0x48uLL);
-  if ( !a5 || (result = VslpLockMdlForTransfer((__int64)v12, a5, 0), result >= 0) )
+  if ( !a5 || (result = VslpLockMdlForTransfer((__int64)v12, (struct _MDL *)a5, 0), result >= 0) )
   {
     v16 = v21;
     v20 = v12[7];

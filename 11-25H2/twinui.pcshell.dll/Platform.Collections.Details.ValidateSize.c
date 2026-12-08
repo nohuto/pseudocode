@@ -13,12 +13,12 @@
 void __fastcall Platform::Collections::Details::ValidateSize(Platform::Collections::Details *this)
 {
   __int64 pExceptionObject; // [rsp+30h] [rbp+8h] BYREF
-  __int64 Exception; // [rsp+38h] [rbp+10h]
+  struct IUnknown *Exception; // [rsp+38h] [rbp+10h]
 
   if ( (unsigned __int64)this > 0x7FFFFFFF )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::OutOfMemoryException::OutOfMemoryException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::OutOfMemoryException::OutOfMemoryException((__int64)Exception);
     pExceptionObject = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::OutOfMemoryException **)&pExceptionObject;
   }

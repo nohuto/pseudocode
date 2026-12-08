@@ -93,7 +93,7 @@ LABEL_12:
     {
       KeBugCheckEx(0x1Au, 0x5231uLL, v14, BugCheckParameter3, BugCheckParameter4);
     }
-    RtlAvlRemoveNode((__int64 *)qword_140E2C978, v14);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)qword_140E2C978, v14);
     goto LABEL_31;
   }
   v11 = (_QWORD *)qword_140E2C978[0];
@@ -119,7 +119,7 @@ LABEL_19:
   }
   v12 = 1;
 LABEL_21:
-  RtlAvlInsertNodeEx((__int64 *)qword_140E2C978, (unsigned __int64)v11, v12, v7);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)qword_140E2C978, (unsigned __int64)v11, v12, v7);
   v14 = 0LL;
 LABEL_31:
   if ( v10 == 17 )

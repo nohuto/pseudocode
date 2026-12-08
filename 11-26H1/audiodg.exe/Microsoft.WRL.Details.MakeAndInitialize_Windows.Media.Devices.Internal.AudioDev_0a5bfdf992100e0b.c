@@ -32,7 +32,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Media::De
     {
       v7 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice,Microsoft::WRL::FtmBase>>(
              (__int64)v5,
-             (__int64)&GUID_79cc8d75_9666_4c7d_90b9_56de0ec14239,
+             &GUID_79cc8d75_9666_4c7d_90b9_56de0ec14239,
              a1);
     }
     if ( v5 )

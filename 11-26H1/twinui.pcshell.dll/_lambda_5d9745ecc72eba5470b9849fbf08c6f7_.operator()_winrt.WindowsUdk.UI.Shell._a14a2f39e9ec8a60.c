@@ -55,7 +55,7 @@ __int64 __fastcall lambda_5d9745ecc72eba5470b9849fbf08c6f7_::operator()_winrt::W
       (const char *)(unsigned int)v5);
 LABEL_3:
     winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-      a3,
+      (struct IUnknown *)a3,
       0LL);
     return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
   }
@@ -97,7 +97,7 @@ LABEL_3:
   }
   LOBYTE(v18) = v20;
   winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-    a3,
+    (struct IUnknown *)a3,
     v18);
   winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run(&v22);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);

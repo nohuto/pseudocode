@@ -158,7 +158,7 @@ LABEL_8:
   if ( a2 != 4352 )
   {
     v45 = Src;
-    if ( KeExpandKernelStackAndCallout(iOpenGLExtEscapeHelper, Parameter, 0x11800uLL) >= 0 )
+    if ( KeExpandKernelStackAndCallout((PEXPAND_STACK_CALLOUT)iOpenGLExtEscapeHelper, Parameter, 0x11800uLL) >= 0 )
     {
       v10 = v48;
     }
@@ -286,7 +286,7 @@ LABEL_60:
       }
       ++*(_DWORD *)(*(_QWORD *)(*(_QWORD *)a1 + 496LL) + 92LL);
       v45 = v19;
-      if ( KeExpandKernelStackAndCallout(iOpenGLExtEscapeHelper, Parameter, 0x11800uLL) >= 0 )
+      if ( KeExpandKernelStackAndCallout((PEXPAND_STACK_CALLOUT)iOpenGLExtEscapeHelper, Parameter, 0x11800uLL) >= 0 )
       {
         v10 = v48;
         if ( (*((_DWORD *)v19 + 1) & 4) != 0 )

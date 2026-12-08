@@ -11,16 +11,16 @@ int __fastcall DefViewTelemetry::DVDropTargetDragEnter<unsigned long &,int,unsig
         int *a1,
         int *a2,
         int *a3,
-        int *a4,
+        struct _POINTL *a4,
         unsigned int *a5,
         __int64 *a6)
 {
   const struct _tlgProvider_t *v10; // rax
-  int v11; // ecx
+  LONG x; // ecx
   __int64 v12; // r11
   __int64 v13; // r8
   int v15; // [rsp+50h] [rbp-28h] BYREF
-  int v16; // [rsp+54h] [rbp-24h] BYREF
+  LONG v16; // [rsp+54h] [rbp-24h] BYREF
   int v17; // [rsp+58h] [rbp-20h] BYREF
   int v18; // [rsp+5Ch] [rbp-1Ch] BYREF
   int v19; // [rsp+60h] [rbp-18h] BYREF
@@ -29,12 +29,12 @@ int __fastcall DefViewTelemetry::DVDropTargetDragEnter<unsigned long &,int,unsig
   v10 = FileExplorerLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v10 > 5u )
   {
-    v11 = *a4;
+    x = a4->x;
     v18 = *a2;
     v12 = *a6;
     v13 = *a5;
     v19 = *a1;
-    v16 = v11;
+    v16 = x;
     v17 = *a3;
     v20 = v12;
     v15 = v13;

@@ -115,7 +115,7 @@ LABEL_6:
       SHComputeDPI(this[109], &v27, 0LL);
       DesktopIconLayoutTelemetry::UpdateIconSpacing<int const &,float const &,int &,int &,int &>(
         &lpMem,
-        (int *)&v26,
+        &v26,
         (unsigned int *)&v27,
         (unsigned int *)v23,
         (int *)&v28);

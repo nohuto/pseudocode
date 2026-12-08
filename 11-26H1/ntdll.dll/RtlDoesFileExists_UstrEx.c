@@ -12,50 +12,59 @@
  *     ZwQueryAttributesFile
  */
 
+// local variable allocation has failed, the output may be wrong!
 bool __fastcall RtlDoesFileExists_UstrEx(int a1, char a2)
 {
   PVOID v3; // rsi
-  PVOID v4; // rax
+  HANDLE ContainingDirectory; // rax
   NTSTATUS v5; // eax
-  HANDLE *v6; // rbx
+  PRTLP_CURDIR_REF CurDirRef; // rbx
   int v7; // edi
   PVOID BaseAddress[2]; // [rsp+40h] [rbp-49h] BYREF
-  __int128 v10; // [rsp+50h] [rbp-39h] BYREF
-  PVOID v11[2]; // [rsp+60h] [rbp-29h]
+  _RTL_RELATIVE_NAME_U v10; // [rsp+50h] [rbp-39h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+70h] [rbp-19h] BYREF
   _FILE_BASIC_INFORMATION FileInformation; // [rsp+A0h] [rbp+17h] BYREF
 
   memset(&ObjectAttributes, 0, 44);
   *(_OWORD *)BaseAddress = 0LL;
-  v10 = 0LL;
-  *(_OWORD *)v11 = 0LL;
+  memset(&v10, 0, sizeof(v10));
   memset(&FileInformation, 0, sizeof(FileInformation));
-  if ( (int)RtlpDosPathNameToRelativeNtPathName(2, a1, 0, (unsigned int)BaseAddress, 0LL, 0LL, (__int64)&v10) < 0 )
+  if ( (int)RtlpDosPathNameToRelativeNtPathName(
+              2,
+              *(__m128i **)&a1,
+              0LL,
+              (unsigned __int16 *)BaseAddress,
+              0LL,
+              0LL,
+              &v10) < 0 )
   {
     return 0;
   }
   v3 = BaseAddress[1];
-  if ( (_WORD)v10 )
+  if ( v10.RelativeName.Length )
   {
-    *(_OWORD *)BaseAddress = v10;
-    v4 = v11[0];
+    LOWORD(BaseAddress[0]) = v10.RelativeName.Length;
+    *(_DWORD *)((char *)BaseAddress + 2) = *(_DWORD *)&v10.RelativeName.MaximumLength;
+    HIWORD(BaseAddress[0]) = *(&v10.RelativeName.MaximumLength + 2);
+    BaseAddress[1] = v10.RelativeName.Buffer;
+    ContainingDirectory = v10.ContainingDirectory;
   }
   else
   {
-    v4 = 0LL;
+    ContainingDirectory = 0LL;
   }
-  ObjectAttributes.RootDirectory = v4;
+  ObjectAttributes.RootDirectory = ContainingDirectory;
   ObjectAttributes.Length = 48;
   ObjectAttributes.ObjectName = (PCUNICODE_STRING)BaseAddress;
   ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
   v5 = ZwQueryAttributesFile(&ObjectAttributes, &FileInformation);
-  v6 = (HANDLE *)v11[1];
+  CurDirRef = v10.CurDirRef;
   v7 = v5;
-  if ( v11[1] && _InterlockedExchangeAdd((volatile signed __int32 *)v11[1], 0xFFFFFFFF) == 1 )
+  if ( v10.CurDirRef && _InterlockedExchangeAdd(&v10.CurDirRef->ReferenceCount, 0xFFFFFFFF) == 1 )
   {
-    NtClose(v6[1]);
-    RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v6);
+    NtClose(CurDirRef->DirectoryHandle);
+    RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, CurDirRef);
   }
   RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v3);
   if ( v7 >= 0 )

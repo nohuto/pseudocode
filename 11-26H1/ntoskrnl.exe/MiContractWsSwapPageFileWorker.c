@@ -43,10 +43,10 @@ void __fastcall MiContractWsSwapPageFileWorker(__int64 a1)
   Object = 0;
   v11 = 6;
   v12 = 0;
-  MiLockWsSwapExclusive((__int64)CurrentThread, a1);
+  MiLockWsSwapExclusive(CurrentThread, a1);
   MiQueuePageFileExtension((__int64)v6, 0x11u);
   KeWaitForSingleObject(&Object, Executive, 0, 0, 0LL);
-  MiUnlockWsSwapExclusive((__int64)CurrentThread, a1);
+  MiUnlockWsSwapExclusive(CurrentThread, a1);
   _InterlockedExchange((volatile __int32 *)(a1 + 1288), 0);
   PsDereferencePartition(*(_QWORD *)(a1 + 256));
 }

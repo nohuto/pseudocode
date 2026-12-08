@@ -16,14 +16,14 @@
  *     <none>
  */
 
-__int16 __fastcall NtfsUpdateScbFromFileObject(__int64 a1, __int64 a2, char a3)
+__int16 __fastcall NtfsUpdateScbFromFileObject(PFILE_OBJECT a1, __int64 a2, char a3)
 {
   __int64 v3; // rbx
   unsigned int v5; // r11d
   __int64 v6; // r13
-  unsigned int *v7; // rdx
-  unsigned int v8; // eax
-  __int64 v9; // rax
+  ULONG *p_Flags; // rdx
+  ULONG v8; // eax
+  PVOID FsContext2; // rax
   int v10; // r8d
   char v11; // di
   char v12; // r14
@@ -61,23 +61,23 @@ __int16 __fastcall NtfsUpdateScbFromFileObject(__int64 a1, __int64 a2, char a3)
       *(_QWORD *)(v3 + 160) = v21;
       *(_DWORD *)(v3 + 184) |= 0x40000000u;
     }
-    v7 = (unsigned int *)(a1 + 80);
-    if ( (*(_DWORD *)(a1 + 80) & 0x2000) != 0 )
+    p_Flags = &a1->Flags;
+    if ( (a1->Flags & 0x2000) != 0 )
     {
       v5 = 4;
     }
   }
   else
   {
-    v7 = (unsigned int *)(a1 + 80);
-    if ( (*(_DWORD *)(a1 + 80) & 0x2000) != 0 )
+    p_Flags = &a1->Flags;
+    if ( (a1->Flags & 0x2000) != 0 )
     {
       *(_DWORD *)(a2 + 512) |= 0x800u;
       v5 = 4;
     }
   }
-  v8 = *v7 & 0xFFFFDFFF;
-  *v7 = v8;
+  v8 = *p_Flags & 0xFFFFDFFF;
+  *p_Flags = v8;
   if ( !a3 || (v8 & 0x4000) != 0 )
   {
     v22 = *(_QWORD *)(v3 + 104);
@@ -116,20 +116,20 @@ __int16 __fastcall NtfsUpdateScbFromFileObject(__int64 a1, __int64 a2, char a3)
   }
   else
   {
-    v9 = *(_QWORD *)(a1 + 32);
+    FsContext2 = a1->FsContext2;
     v10 = 0;
     v11 = 0;
     v12 = 0;
     v13 = 1;
-    if ( v9 )
+    if ( FsContext2 )
     {
-      v10 = *(_DWORD *)(v9 + 4);
+      v10 = *((_DWORD *)FsContext2 + 1);
       if ( (v10 & 0x2700000) != 0 )
       {
-        _InterlockedAnd((volatile signed __int32 *)(v9 + 4), 0xFD8FFFFF);
+        _InterlockedAnd((volatile signed __int32 *)FsContext2 + 1, 0xFD8FFFFF);
       }
     }
-    if ( (*v7 & 0x1000) != 0 )
+    if ( (*p_Flags & 0x1000) != 0 )
     {
       v11 = 1;
       v14 = 1;
@@ -137,7 +137,7 @@ __int16 __fastcall NtfsUpdateScbFromFileObject(__int64 a1, __int64 a2, char a3)
     }
     else
     {
-      v14 = (*v7 & 0x80000) != 0;
+      v14 = (*p_Flags & 0x80000) != 0;
       if ( (v10 & 0x200000) != 0 )
       {
         v11 = 1;
@@ -257,8 +257,8 @@ __int16 __fastcall NtfsUpdateScbFromFileObject(__int64 a1, __int64 a2, char a3)
       }
       *(_DWORD *)(v3 + 184) |= 0x20000000u;
     }
-    v8 = *(_DWORD *)(a1 + 80) & 0xFFFFEFFF;
-    *(_DWORD *)(a1 + 80) = v8;
+    v8 = a1->Flags & 0xFFFFEFFF;
+    a1->Flags = v8;
   }
   if ( v5 )
   {

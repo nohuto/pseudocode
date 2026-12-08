@@ -15,23 +15,23 @@
 // Hidden C++ exception states: #wind=7
 void __fastcall TaskViewHost::HandleCrossMonitorTabbing(TaskViewHost *this, HWND a2, unsigned int a3)
 {
-  __int64 v5; // rbx
+  PVOID v5; // rbx
   __int64 v6; // r9
   __int64 v7; // r9
   __int64 *v8; // rdi
   __int64 *v9; // rsi
-  __int64 v10; // rdi
+  PVOID Reserved1; // rdi
   __int64 *v11; // rdi
   __int64 *v12; // rsi
   __int64 v13; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v14; // [rsp+28h] [rbp-18h] BYREF
+  PVOID v14; // [rsp+28h] [rbp-18h] BYREF
   signed __int64 v15; // [rsp+30h] [rbp-10h] BYREF
   int v16; // [rsp+38h] [rbp-8h]
-  __int64 v17; // [rsp+70h] [rbp+30h] BYREF
+  HSTRING_HEADER v17; // [rsp+70h] [rbp+30h] BYREF
   __int64 v18; // [rsp+88h] [rbp+48h] BYREF
 
   v5 = 0LL;
-  LODWORD(v17) = 0;
+  LODWORD(v17.Reserved.Reserved1) = 0;
   v15 = ((unsigned __int64)this - 96) & -(__int64)(this != (TaskViewHost *)120);
   v16 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(v15, 1);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_CrossMonitorFix>::ReportUsage(
@@ -53,19 +53,19 @@ void __fastcall TaskViewHost::HandleCrossMonitorTabbing(TaskViewHost *this, HWND
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
         &v17,
         v8);
-      v10 = v17;
+      Reserved1 = v17.Reserved.Reserved1;
       goto LABEL_7;
     }
     ++v8;
   }
-  v10 = 0LL;
+  Reserved1 = 0LL;
 LABEL_7:
-  v17 = 0LL;
-  v14 = v10;
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v17);
-  if ( v10 )
+  v17.Reserved.Reserved1 = 0LL;
+  v14 = Reserved1;
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v17);
+  if ( Reserved1 )
   {
-    (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v10 + 40LL))(v10, &v13);
+    (*(void (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)Reserved1 + 40LL))(Reserved1, &v13);
     TaskViewHost::GetImmersiveMonitorForNavigate((_QWORD *)this - 15, &v18, v13, a3);
     v11 = (__int64 *)*((_QWORD *)this + 25);
     v12 = (__int64 *)*((_QWORD *)this + 26);
@@ -76,18 +76,18 @@ LABEL_7:
         wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
           &v17,
           v11);
-        v5 = v17;
+        v5 = v17.Reserved.Reserved1;
         goto LABEL_14;
       }
       ++v11;
     }
-    v17 = 0LL;
+    v17.Reserved.Reserved1 = 0LL;
 LABEL_14:
-    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v5 + 120LL))(v5, a3);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v17);
+    (*(void (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v5 + 120LL))(v5, a3);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v17);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v18);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v13);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v14);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v14);
   CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v15);
 }

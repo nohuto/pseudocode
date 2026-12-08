@@ -46,7 +46,7 @@ NTSTATUS FsRtlCheckUpperOplock(
   PVOID v26; // [rsp+80h] [rbp-148h] BYREF
   __int64 v27[3]; // [rsp+88h] [rbp-140h] BYREF
   _QWORD v28[2]; // [rsp+A0h] [rbp-128h] BYREF
-  _BYTE v29[80]; // [rsp+B0h] [rbp-118h] BYREF
+  struct _IO_STACK_LOCATION v29; // [rsp+B0h] [rbp-118h] BYREF
   struct _EVENT_DATA_DESCRIPTOR v30; // [rsp+100h] [rbp-C8h] BYREF
   NTSTATUS *v31; // [rsp+120h] [rbp-A8h]
   __int64 v32; // [rsp+128h] [rbp-A0h]
@@ -74,7 +74,7 @@ NTSTATUS FsRtlCheckUpperOplock(
   v21 = 0;
   v9 = 0;
   v10 = 0;
-  memset_0(v29, 0, 0x48uLL);
+  memset_0(&v29, 0, sizeof(v29));
   v11 = 0;
   if ( !v6 )
   {
@@ -115,14 +115,14 @@ NTSTATUS FsRtlCheckUpperOplock(
           v15 = 1;
           v9 = 28672;
 LABEL_20:
-          memset_0(v29, 0, 0x48uLL);
-          v29[0] = 3;
+          memset_0(&v29, 0, sizeof(v29));
+          v29.MajorFunction = 3;
           v27[0] = (__int64)v26;
           v27[1] = (__int64)v25;
           v27[2] = (__int64)v24;
           if ( v8 )
           {
-            v16 = FsRtlpOplockBreakToII((__int64)v6, (__int64)v29, 0LL, Flags, v19, v27, 0LL, &v20, 0LL);
+            v16 = FsRtlpOplockBreakToII((__int64)v6, &v29, 0LL, Flags, v19, v27, 0LL, &v20, 0LL);
           }
           else
           {
@@ -133,7 +133,7 @@ LABEL_32:
               {
                 v17 = FsRtlpOplockBreakByCacheFlags(
                         (__int64)v6,
-                        (__int64)v29,
+                        (__int64)&v29,
                         0LL,
                         Flags | v10,
                         0,
@@ -178,7 +178,7 @@ LABEL_32:
                   }
                   v11 = FsRtlpOplockBreakByCacheFlags(
                           (__int64)v6,
-                          (__int64)v29,
+                          (__int64)&v29,
                           0LL,
                           Flags,
                           0,
@@ -194,7 +194,7 @@ LABEL_32:
               }
               goto LABEL_38;
             }
-            v16 = FsRtlpOplockBreakToNone((__int64)v6, (__int64)v29, 0LL, Flags, v19, v27, 0LL, &v20, 0LL);
+            v16 = FsRtlpOplockBreakToNone((__int64)v6, &v29, 0LL, Flags, v19, v27, 0LL, &v20, 0LL);
           }
           v22 = v16;
           v11 = v16;

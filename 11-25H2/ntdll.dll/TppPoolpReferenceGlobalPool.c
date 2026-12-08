@@ -30,7 +30,7 @@ __int64 __fastcall TppPoolpReferenceGlobalPool(
   unsigned int ActiveProcessorCount; // edx
   unsigned int SelectedCpuSetCount; // edx
   unsigned int v12; // edx
-  NTSTATUS v13; // [rsp+20h] [rbp-28h]
+  int v13; // [rsp+20h] [rbp-28h]
   PTP_POOL Pool; // [rsp+68h] [rbp+20h] BYREF
 
   if ( !a3 || !a1 || !a2 || NtCurrentPeb()->Ldr->ShutdownInProgress )
@@ -114,7 +114,7 @@ __int64 __fastcall TppPoolpReferenceGlobalPool(
               v12 = 384;
             }
           }
-          TpSetPoolMaxThreadsSoftLimit((__int64)v8, v12);
+          TpSetPoolMaxThreadsSoftLimit(v8, v12);
         }
         if ( TppPoolpGlobalPoolStackSize )
         {

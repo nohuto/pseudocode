@@ -37,12 +37,12 @@ void __fastcall FlowUIBase::_ActivateRunningShare(FlowUIBase *this, const struct
   volatile signed __int32 *v18; // [rsp+90h] [rbp+48h] BYREF
   volatile signed __int32 *v19; // [rsp+98h] [rbp+50h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v4 = RsiRepA(a2);
-    WPP_SF_s(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xCu, v5, v4);
+    WPP_SF_s(WPP_GLOBAL_Control[2].Logger, 0xCu, v5, v4);
   }
   v16 = 0LL;
   v6 = *((_QWORD *)this + 28);
@@ -105,15 +105,11 @@ void __fastcall FlowUIBase::_ActivateRunningShare(FlowUIBase *this, const struct
   if ( v8 < 0 )
   {
 LABEL_19:
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
-        0xDu,
-        (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids,
-        v8);
+      WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0xDu, (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids, v8);
     }
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v16);

@@ -21,7 +21,7 @@ NTSTATUS NtAlpcRevokeSecurityContext(HANDLE PortHandle, ULONG Flags, ALPC_HANDLE
   PVOID v6; // rbp
   ULONG_PTR v7; // rax
   ULONG_PTR v8; // rsi
-  volatile signed __int64 *v9; // rbp
+  _EX_RUNDOWN_REF *v9; // rbp
   int v10; // eax
   PVOID Object; // [rsp+58h] [rbp+20h] BYREF
 
@@ -45,7 +45,7 @@ NTSTATUS NtAlpcRevokeSecurityContext(HANDLE PortHandle, ULONG Flags, ALPC_HANDLE
       {
         if ( v6 == *(PVOID *)(v7 + 24) )
         {
-          v9 = (volatile signed __int64 *)(v7 - 16);
+          v9 = (_EX_RUNDOWN_REF *)(v7 - 16);
           ExAcquirePushLockExclusiveEx((PULONG_PTR)(v7 - 16), 0);
           v10 = *(_DWORD *)(v8 + 104);
           if ( (v10 & 2) != 0 )
@@ -57,7 +57,7 @@ NTSTATUS NtAlpcRevokeSecurityContext(HANDLE PortHandle, ULONG Flags, ALPC_HANDLE
             *(_DWORD *)(v8 + 104) = v10 | 1;
             v5 = 0;
           }
-          if ( (_InterlockedExchangeAdd64(v9, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v9, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
             ExfTryToWakePushLock(v9);
           }

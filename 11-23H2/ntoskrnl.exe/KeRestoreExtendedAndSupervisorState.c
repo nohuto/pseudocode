@@ -13,15 +13,15 @@
  *     RtlXRestoreS
  */
 
-void __fastcall KeRestoreExtendedAndSupervisorState(__int64 a1)
+void __fastcall KeRestoreExtendedAndSupervisorState(PXSTATE_SAVE a1)
 {
   unsigned __int8 CurrentIrql; // r10
   struct _KTHREAD *CurrentThread; // r9
   __int16 v4; // r11
   unsigned __int8 v5; // al
-  ULONG_PTR v6; // rcx
-  ULONG_PTR v7; // r8
-  unsigned __int64 v8; // rdx
+  ULONG_PTR Level; // rcx
+  _KTHREAD *Thread; // r8
+  unsigned __int64 Mask; // rdx
   unsigned __int64 EnabledFeatures; // rax
   bool v10; // zf
 
@@ -40,22 +40,22 @@ void __fastcall KeRestoreExtendedAndSupervisorState(__int64 a1)
   {
     v5 = 0;
   }
-  v6 = *(unsigned __int8 *)(a1 + 16);
-  if ( (_BYTE)v6 != v5 )
+  Level = a1->Level;
+  if ( (_BYTE)Level != v5 )
   {
-    KeBugCheckEx(0x131u, 4uLL, v6, v5, 0LL);
+    KeBugCheckEx(0x131u, 4uLL, Level, v5, 0LL);
   }
-  v7 = *(_QWORD *)(a1 + 8);
-  if ( (struct _KTHREAD *)v7 != CurrentThread )
+  Thread = a1->Thread;
+  if ( Thread != CurrentThread )
   {
-    KeBugCheckEx(0x131u, 3uLL, v7, (ULONG_PTR)CurrentThread, 0LL);
+    KeBugCheckEx(0x131u, 3uLL, (ULONG_PTR)Thread, (ULONG_PTR)CurrentThread, 0LL);
   }
   if ( !CurrentIrql )
   {
     --CurrentThread->SpecialApcDisable;
   }
-  CurrentThread->WaitBlock[1].SparePtr = *(PVOID *)a1;
-  v8 = *(_QWORD *)(a1 + 24);
+  CurrentThread->WaitBlock[1].SparePtr = a1->Prev;
+  Mask = a1->XStateContext.Mask;
   if ( (KeFeatureBits & 0x800000) != 0 )
   {
     if ( CurrentIrql == 2 && (SharedUserData.XState.ControlFlags & 2) != 0 )
@@ -66,24 +66,24 @@ void __fastcall KeRestoreExtendedAndSupervisorState(__int64 a1)
     {
       EnabledFeatures = SharedUserData.XState.EnabledFeatures;
     }
-    v10 = (~EnabledFeatures & v8) == 0;
+    v10 = (~EnabledFeatures & Mask) == 0;
   }
   else
   {
-    v10 = (v8 & 0xFFFFFFFFFFFFFFFCuLL) == 0;
+    v10 = (Mask & 0xFFFFFFFFFFFFFFFCuLL) == 0;
   }
   if ( !v10 )
   {
-    KeBugCheckEx(0x131u, 0LL, KeFeatureBits & 0x800000, (unsigned int)v8, HIDWORD(v8));
+    KeBugCheckEx(0x131u, 0LL, KeFeatureBits & 0x800000, (unsigned int)Mask, HIDWORD(Mask));
   }
-  if ( v8 && (KeFeatureBits & 0x800000) != 0 )
+  if ( Mask && (KeFeatureBits & 0x800000) != 0 )
   {
     if ( CurrentIrql == 2 && (SharedUserData.XState.ControlFlags & 2) != 0 )
     {
-      RtlXRestoreS(*(_QWORD *)(a1 + 40), v8);
+      RtlXRestoreS((__int64)a1->XStateContext.Area, Mask);
       goto LABEL_22;
     }
-    RtlXRestore(*(_QWORD *)(a1 + 40), v8);
+    RtlXRestore((__int64)a1->XStateContext.Area, Mask);
   }
   if ( CurrentIrql < (unsigned __int8)v4 )
   {
@@ -95,8 +95,8 @@ void __fastcall KeRestoreExtendedAndSupervisorState(__int64 a1)
     }
   }
 LABEL_22:
-  if ( *(_QWORD *)(a1 + 48) )
+  if ( a1->XStateContext.Buffer )
   {
-    KeFreeXStateContext(a1 + 24);
+    KeFreeXStateContext((__int64)&a1->XStateContext);
   }
 }

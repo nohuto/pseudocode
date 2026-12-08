@@ -30,7 +30,7 @@ __int64 __fastcall KeSetPriorityAndQuantumProcess(__int64 a1, unsigned int a2, c
   __int64 result; // rax
   int v7; // edx
   __int64 v9; // r15
-  int v10; // edi
+  signed int v10; // edi
   int v11; // r14d
   int v12; // r12d
   char v13; // si
@@ -166,11 +166,11 @@ LABEL_53:
         }
         if ( a5 )
         {
-          KiSetForegroundBoost((__int64)(v16 - 95));
+          KiSetForegroundBoost((struct _KTHREAD *)(v16 - 95));
         }
         else if ( a4 )
         {
-          KiClearForegroundBoost((__int64)(v16 - 95));
+          KiClearForegroundBoost((struct _KTHREAD *)(v16 - 95));
         }
         BasePriority = v17->BasePriority;
         if ( BasePriority <= v48 || BasePriority < 16 )
@@ -240,7 +240,7 @@ LABEL_51:
         }
         _enable();
       }
-      v27 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)(v16 - 95));
+      v27 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((struct _KTHREAD *)(v16 - 95));
       if ( (*((_DWORD *)&v17->0 + 1) & 0x20) != 0 )
       {
         _interlockedbittestandreset((volatile signed __int32 *)&v17->116 + 1, 5u);
@@ -250,7 +250,7 @@ LABEL_51:
       v17->QuantumTarget = v27;
       if ( v20 != BasePriority )
       {
-        KiSetBasePriorityAndClearDecrement((__int64)(v16 - 95), &v46);
+        KiSetBasePriorityAndClearDecrement((PKTHREAD)(v16 - 95), &v46);
         v22 = 1;
       }
       v12 = KiComputeThreadPriority((struct _KTHREAD *)(v16 - 95), 0, 0);
@@ -266,7 +266,7 @@ LABEL_51:
         p_Lock = &v17->Queue->Lock;
         if ( p_Lock && (*(_BYTE *)p_Lock & 0x7F) == 0x15 )
         {
-          KiPriQueueThreadPriorityChanged(p_Lock, (__int64)(v16 - 95));
+          KiPriQueueThreadPriorityChanged(p_Lock, (PKTHREAD)(v16 - 95));
           v20 = v46;
 LABEL_50:
           if ( v50 )
@@ -332,13 +332,13 @@ LABEL_49:
       }
       if ( a5 )
       {
-        KiSetForegroundBoost((__int64)(v16 - 95));
+        KiSetForegroundBoost((struct _KTHREAD *)(v16 - 95));
         v36 = 31;
         v34 = 16;
       }
       else if ( a4 )
       {
-        KiClearForegroundBoost((__int64)(v16 - 95));
+        KiClearForegroundBoost((struct _KTHREAD *)(v16 - 95));
       }
       v37 = v32->Saturation;
       if ( v37 )
@@ -385,13 +385,13 @@ LABEL_49:
         }
         _enable();
       }
-      v44 = v40 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)(v16 - 95));
+      v44 = v40 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((struct _KTHREAD *)(v16 - 95));
       if ( (*((_DWORD *)&v32->0 + 1) & 0x20) != 0 )
       {
         _interlockedbittestandreset((volatile signed __int32 *)&v32->116 + 1, 5u);
       }
       v32->QuantumTarget = v44;
-      KiSetBasePriorityAndClearDecrement((__int64)(v16 - 95), &v46);
+      KiSetBasePriorityAndClearDecrement((PKTHREAD)(v16 - 95), &v46);
       v12 = KiComputeThreadPriority((struct _KTHREAD *)(v16 - 95), 0, 0);
       Priority = v32->Priority;
       v13 = 1;
@@ -403,7 +403,7 @@ LABEL_49:
       v45 = &v32->Queue->Lock;
       if ( v45 && (*(_BYTE *)v45 & 0x7F) == 0x15 )
       {
-        KiPriQueueThreadPriorityChanged(v45, (__int64)(v16 - 95));
+        KiPriQueueThreadPriorityChanged(v45, (PKTHREAD)(v16 - 95));
         v35 = v46;
         goto LABEL_82;
       }
@@ -438,7 +438,7 @@ LABEL_52:
   }
   if ( a3 )
   {
-    KeSetQuantumProcess(a1, a3);
+    KeSetQuantumProcess((struct _KPROCESS *)a1, a3);
   }
   return a2;
 }

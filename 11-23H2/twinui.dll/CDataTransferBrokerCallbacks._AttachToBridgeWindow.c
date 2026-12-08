@@ -20,8 +20,8 @@ __int64 __fastcall CDataTransferBrokerCallbacks::_AttachToBridgeWindow(
   int v7; // ebx
   __int64 (__fastcall **v8)(struct IHostedApplicationFrameWindow *, GUID *, IUnknown **); // rax
   __int64 (__fastcall *v9)(struct IHostedApplicationFrameWindow *, GUID *, IUnknown **); // rbx
-  __int64 (__fastcall **v10)(struct IHostedApplicationFrameWindow *, GUID *, __int64 *); // rax
-  __int64 (__fastcall *v11)(struct IHostedApplicationFrameWindow *, GUID *, __int64 *); // rbx
+  __int64 (__fastcall **v10)(struct IHostedApplicationFrameWindow *, GUID *, IUnknown **); // rax
+  __int64 (__fastcall *v11)(struct IHostedApplicationFrameWindow *, GUID *, IUnknown **); // rbx
   int v13; // [rsp+20h] [rbp-30h]
   __int64 v14; // [rsp+30h] [rbp-20h] BYREF
   __int64 v15; // [rsp+38h] [rbp-18h] BYREF
@@ -46,11 +46,14 @@ __int64 __fastcall CDataTransferBrokerCallbacks::_AttachToBridgeWindow(
       v7 = ((__int64 (__fastcall *)(IUnknown *, __int64))punk->lpVtbl[5].AddRef)(punk, v15);
       if ( v7 >= 0 )
       {
-        v10 = (__int64 (__fastcall **)(struct IHostedApplicationFrameWindow *, GUID *, __int64 *))*a2;
+        v10 = *a2;
         v14 = 0LL;
         v11 = *v10;
         Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v14);
-        v7 = v11((struct IHostedApplicationFrameWindow *)a2, &GUID_b53e8611_37c6_47ad_8744_b85076e475d6, &v14);
+        v7 = v11(
+               (struct IHostedApplicationFrameWindow *)a2,
+               &GUID_b53e8611_37c6_47ad_8744_b85076e475d6,
+               (IUnknown **)&v14);
         if ( v7 >= 0 )
         {
           v16 = 0LL;
@@ -70,17 +73,12 @@ __int64 __fastcall CDataTransferBrokerCallbacks::_AttachToBridgeWindow(
     }
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&punk);
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v13 = v7;
-    WPP_SF_qd(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
-      0xCu,
-      (__int64)&WPP_ab7181d4fbd83b89b987dc9e04421267_Traceguids,
-      this,
-      v13);
+    WPP_SF_qd(WPP_GLOBAL_Control[2].Logger, 0xCu, (__int64)&WPP_ab7181d4fbd83b89b987dc9e04421267_Traceguids, this, v13);
   }
   Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease(&v15);
   return (unsigned int)v7;

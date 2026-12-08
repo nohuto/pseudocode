@@ -10,24 +10,24 @@
  */
 
 char __fastcall TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEquivalentTo(
-        unsigned int *a1,
+        RECT *a1,
         _DWORD *a2)
 {
-  unsigned int v2; // r10d
-  _DWORD *v3; // r9
+  unsigned __int32 right; // r10d
+  LONG *p_top; // r9
   char v4; // r8
 
-  if ( *a1 == *a2 && a1[1] == a2[1] && a1[2] == a2[2] && a1[3] == a2[3] )
+  if ( a1->left == *a2 && a1->top == a2[1] && a1->right == a2[2] && a1->bottom == a2[3] )
   {
     return 1;
   }
-  v2 = a1[2];
-  v3 = a1 + 1;
-  if ( (v2 <= *a1 || a1[3] <= *v3) && (a2[2] <= *a2 || a2[3] <= a2[1]) )
+  right = a1->right;
+  p_top = &a1->top;
+  if ( (right <= a1->left || a1->bottom <= (unsigned int)*p_top) && (a2[2] <= *a2 || a2[3] <= a2[1]) )
   {
     return 1;
   }
-  if ( (v4 = 0, v2 == -1) && !*a1 || !*v3 && a1[3] == -1 )
+  if ( (v4 = 0, right == -1) && !a1->left || !*p_top && a1->bottom == -1 )
   {
     if ( TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsInfinite(a2) )
     {

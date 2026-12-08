@@ -262,7 +262,7 @@ LABEL_27:
     wil::details::in1diag3::FailFast_CaughtException(
       retaddr,
       (void *)0x1BB,
-      (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapflyoutinstance.cpp",
+      (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapflyoutinstance.cpp",
       v8);
   }
   return result;

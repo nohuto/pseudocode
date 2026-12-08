@@ -20,7 +20,7 @@
 void __fastcall CRectanglesShape::Copy(CRectanglesShape **this, const struct CRectanglesShape *a2)
 {
   const struct CRectanglesShape *v2; // r15
-  CRectanglesShape *v3; // rdi
+  CRectanglesShape **v3; // rdi
   detail::liberal_expansion_policy *v4; // rcx
   __int64 v5; // rax
   __int64 v6; // rsi
@@ -28,7 +28,7 @@ void __fastcall CRectanglesShape::Copy(CRectanglesShape **this, const struct CRe
   __int64 (__fastcall *v8)(CResource *); // rax
   unsigned __int64 v9; // r12
   CResourceWeakRef *v10; // r9
-  __int64 v11; // rdx
+  CRectanglesShape *v11; // rdx
   CRectanglesShape *v12; // r13
   detail::liberal_expansion_policy *v13; // r14
   __int64 v14; // rbx
@@ -36,9 +36,9 @@ void __fastcall CRectanglesShape::Copy(CRectanglesShape **this, const struct CRe
   __int64 v16; // r10
   unsigned __int64 v17; // r8
   char *v18; // rsi
-  __int64 v19; // rax
+  signed __int64 v19; // rax
   unsigned __int64 v20; // rdx
-  char *v21; // r11
+  CRectanglesShape *v21; // r11
   __int128 v22; // xmm0
   detail::liberal_expansion_policy *v23; // xmm1_8
   _OWORD *v24; // rbx
@@ -47,11 +47,11 @@ void __fastcall CRectanglesShape::Copy(CRectanglesShape **this, const struct CRe
   unsigned __int64 v27; // r13
   unsigned __int64 v28; // rsi
   CRectanglesShape *v29; // rdi
-  __int64 v30; // r8
+  CRectanglesShape *v30; // r8
   CRectanglesShape *v31; // rdx
-  CRectanglesShape *v32; // rcx
-  CRectanglesShape *v33; // rdx
-  char *v34; // r13
+  CRectanglesShape **v32; // rcx
+  CRectanglesShape **v33; // rdx
+  CRectanglesShape *v34; // r13
   char *v35; // rax
   __int128 v36; // [rsp+20h] [rbp-39h] BYREF
   detail::liberal_expansion_policy *v37; // [rsp+30h] [rbp-29h]
@@ -62,16 +62,16 @@ void __fastcall CRectanglesShape::Copy(CRectanglesShape **this, const struct CRe
   CResourceWeakRef *v43; // [rsp+C8h] [rbp+6Fh] BYREF
 
   v2 = (const struct CRectanglesShape *)*((_QWORD *)a2 + 2);
-  v3 = (CRectanglesShape *)this;
+  v3 = this;
   v4 = this[3];
-  v5 = ((__int64)v4 - *((_QWORD *)v3 + 2)) >> 4;
+  v5 = (v4 - v3[2]) >> 4;
   v6 = (__int64)(*((_QWORD *)a2 + 3) - (_QWORD)v2) >> 4;
   if ( v5 )
   {
     v4 = (detail::liberal_expansion_policy *)((char *)v4 - 16 * v5);
-    *((_QWORD *)v3 + 3) = v4;
+    v3[3] = v4;
   }
-  v7 = (__int64 *)*((_QWORD *)v3 + 7);
+  v7 = (__int64 *)v3[7];
   if ( v7 )
   {
     v8 = *(__int64 (__fastcall **)(CResource *))(*v7 + 16);
@@ -93,9 +93,9 @@ void __fastcall CRectanglesShape::Copy(CRectanglesShape **this, const struct CRe
     }
     else
     {
-      v8(*((CResource **)v3 + 7));
+      v8(v3[7]);
     }
-    *((_QWORD *)v3 + 7) = 0LL;
+    v3[7] = 0LL;
   }
   v9 = (unsigned int)v6;
   if ( !v2 && (_DWORD)v6 )
@@ -106,16 +106,16 @@ LABEL_36:
       a2);
     __debugbreak();
   }
-  v10 = (CResourceWeakRef *)*((_QWORD *)v3 + 2);
-  v11 = *((_QWORD *)v3 + 4);
-  v12 = (CRectanglesShape *)*((_QWORD *)v3 + 3);
+  v10 = v3[2];
+  v11 = v3[4];
+  v12 = v3[3];
   v13 = (const struct CRectanglesShape *)((char *)v2 + 16 * (unsigned int)v6);
   v14 = (v12 - v10) >> 4;
   *(_QWORD *)&v38 = v2;
   *((_QWORD *)&v38 + 1) = v13;
   v39 = v2;
   v43 = v10;
-  if ( (v11 - (__int64)v12) >> 4 < (unsigned __int64)(unsigned int)v6 )
+  if ( (v11 - v12) >> 4 < (unsigned __int64)(unsigned int)v6 )
   {
     v27 = (v12 - v10) >> 4;
     if ( (unsigned int)v6 + v27 < v27 )
@@ -124,11 +124,11 @@ LABEL_36:
       __debugbreak();
       goto LABEL_42;
     }
-    v28 = detail::liberal_expansion_policy::expand(v4, (v11 - (__int64)v10) >> 4, (unsigned int)v6 + v27);
+    v28 = detail::liberal_expansion_policy::expand(v4, (v11 - v10) >> 4, (unsigned int)v6 + v27);
     *(_QWORD *)&v36 = operator new[](saturated_mul(v28, 0x10uLL));
     *((_QWORD *)&v36 + 1) = v27;
     v29 = (CRectanglesShape *)v36;
-    v30 = (__int64)this[3];
+    v30 = this[3];
     v31 = this[2];
     v37 = 0LL;
     v40 = v36;
@@ -136,13 +136,13 @@ LABEL_36:
     std::move<std::move_iterator<TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POINTANDSIZE_F,RectUniqueness::NotNeeded> *>,stdext::checked_array_iterator<TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POINTANDSIZE_F,RectUniqueness::NotNeeded> *>>(
       (__int64)&v36,
       v31,
-      v30,
+      (__int64)v30,
       &v40);
     v32 = 0LL;
-    v33 = this[2];
+    v33 = (CRectanglesShape **)this[2];
     this[2] = v29;
-    v3 = (CRectanglesShape *)this;
-    if ( v33 != (CRectanglesShape *)(this + 5) )
+    v3 = this;
+    if ( v33 != this + 5 )
     {
       v32 = v33;
     }
@@ -167,10 +167,10 @@ LABEL_36:
   {
     v19 = v9;
   }
-  v21 = (char *)v12 - 16 * v19;
-  if ( v12 != (CRectanglesShape *)v21 )
+  v21 = (CRectanglesShape *)((char *)v12 - 16 * v19);
+  if ( v12 != v21 )
   {
-    v34 = (char *)v12 - 16;
+    v34 = (CRectanglesShape *)((char *)v12 - 16);
     v35 = &v18[16 * v9];
     if ( v18 )
     {
@@ -187,7 +187,7 @@ LABEL_36:
         {
           goto LABEL_18;
         }
-        v34 -= 16;
+        v34 = (CRectanglesShape *)((char *)v34 - 16);
       }
     }
     goto LABEL_24;
@@ -234,7 +234,7 @@ LABEL_42:
 LABEL_26:
   v22 = v38;
   v23 = v39;
-  *((_QWORD *)v3 + 3) += 16 * v9;
+  v3[3] = (CRectanglesShape *)((char *)v3[3] + 16 * v9);
   v36 = v22;
   v4 = (detail::liberal_expansion_policy *)*((_QWORD *)&v22 + 1);
   a2 = (const struct CRectanglesShape *)v22;

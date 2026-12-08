@@ -30,11 +30,11 @@ void __fastcall MiMarkBootKernelStack(unsigned __int64 a1, unsigned __int64 a2)
   __int64 v10; // rcx
   __int64 v11; // r15
   char v12; // [rsp+70h] [rbp+8h]
-  unsigned int v13; // [rsp+78h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+78h] [rbp+10h] BYREF
 
   v3 = a1;
   v4 = MiVaToFlushVm(a1);
-  v5 = MiLockWorkingSetShared((__int64)v4);
+  v5 = MiLockWorkingSetShared((_KPROCESS *)v4);
   v12 = v5;
   if ( v3 < a2 )
   {
@@ -60,7 +60,7 @@ void __fastcall MiMarkBootKernelStack(unsigned __int64 a1, unsigned __int64 a2)
       v9 = *(_QWORD *)v3;
       v10 = 0xFFFFFFFFFFLL;
       v11 = 48 * ((*(_QWORD *)v3 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-      v13 = 0;
+      v13.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 24), 0x3FuLL) )
       {
         do

@@ -12,7 +12,7 @@
  *     KiTraceSetTimer
  */
 
-char __fastcall KiAdjustTimerDueTimes(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall KiAdjustTimerDueTimes(struct _KPRCB *a1, __int64 a2, __int64 a3)
 {
   __int64 v3; // r10
   unsigned int i; // esi
@@ -25,14 +25,14 @@ char __fastcall KiAdjustTimerDueTimes(__int64 a1, __int64 a2, __int64 a3)
   char v12; // r8
   _QWORD *v13; // r14
   _QWORD *v14; // rax
-  __int64 v15; // rbx
+  _KTIMER *v15; // rbx
   __int64 v16; // rdx
   _QWORD *v17; // rcx
   __int64 v18; // rcx
-  unsigned __int64 v19; // rdx
+  unsigned __int64 QuadPart; // rdx
   unsigned __int64 v20; // rax
   __int64 v21; // rdi
-  unsigned __int64 v22; // rdi
+  struct _KDPC *v22; // rdi
   char *v24; // [rsp+20h] [rbp-50h]
   int v25; // [rsp+30h] [rbp-40h] BYREF
   volatile signed __int64 *v26; // [rsp+38h] [rbp-38h] BYREF
@@ -101,7 +101,7 @@ char __fastcall KiAdjustTimerDueTimes(__int64 a1, __int64 a2, __int64 a3)
   {
     while ( 1 )
     {
-      v15 = (__int64)(v10 - 4);
+      v15 = (_KTIMER *)(v10 - 4);
       v16 = *v10;
       if ( *(_QWORD **)(*v10 + 8LL) != v10 )
       {
@@ -115,28 +115,28 @@ char __fastcall KiAdjustTimerDueTimes(__int64 a1, __int64 a2, __int64 a3)
       *v17 = v16;
       *(_QWORD *)(v16 + 8) = v17;
       v18 = *(_QWORD *)(a3 + 24);
-      v19 = *(_QWORD *)(v15 + 24);
-      v20 = v19 - v18;
+      QuadPart = v15->DueTime.QuadPart;
+      v20 = QuadPart - v18;
       if ( v18 >= 0 )
       {
-        if ( v20 > v19 )
+        if ( v20 > QuadPart )
         {
           v20 = 0LL;
         }
       }
-      else if ( v20 < v19 )
+      else if ( v20 < QuadPart )
       {
         v20 = -1LL;
       }
-      v21 = __ROL8__(KiWaitNever ^ *(_QWORD *)(v15 + 48), KiWaitNever);
+      v21 = __ROL8__(KiWaitNever ^ (__int64)v15->Dpc, KiWaitNever);
       v29 = 0LL;
-      v22 = KiWaitAlways ^ _byteswap_uint64(v15 ^ v21);
-      *(_DWORD *)v15 |= 0x80u;
-      *(_QWORD *)(v15 + 24) = v20;
+      v22 = (struct _KDPC *)(KiWaitAlways ^ _byteswap_uint64((unsigned __int64)v15 ^ v21));
+      v15->Header.LockNV |= 0x80u;
+      v15->DueTime.QuadPart = v20;
       v30 = 0LL;
-      LODWORD(v29) = *(_DWORD *)v15;
+      LODWORD(v29) = v15->Header.LockNV;
       BYTE2(v29) = v20 >> 18;
-      *(_DWORD *)v15 = v29;
+      v15->Header.LockNV = v29;
       if ( *(_BYTE *)(a3 + 32) )
       {
         v24 = &v33;
@@ -149,11 +149,11 @@ char __fastcall KiAdjustTimerDueTimes(__int64 a1, __int64 a2, __int64 a3)
       {
         if ( _bittest((_DWORD *)PerfGlobalGroupMask + 2, 0x11u) )
         {
-          KiTraceSetTimer(v15, v22, 0);
+          KiTraceSetTimer(v15, (__int64)v22, 0);
         }
         else
         {
-          _InterlockedAnd((volatile signed __int32 *)v15, 0xFFFFFF7F);
+          _InterlockedAnd(&v15->Header.Lock, 0xFFFFFF7F);
         }
       }
       else
@@ -170,7 +170,7 @@ LABEL_40:
     __fastfail(3u);
   }
 LABEL_9:
-  if ( *(_BYTE *)(a1 + 33) || *(_BYTE *)(a3 + 32) )
+  if ( a1->ClockOwner || *(_BYTE *)(a3 + 32) )
   {
     LOBYTE(v10) = KiAdjustTimer2DueTimes(a3);
   }

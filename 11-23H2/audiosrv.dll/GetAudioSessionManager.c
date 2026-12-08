@@ -31,7 +31,7 @@ __int64 __fastcall GetAudioSessionManager(__int64 a1, const unsigned __int16 *a2
   _QWORD *v16; // rax
   volatile int *v17; // rdx
   _QWORD *v18; // rdi
-  volatile signed __int32 *v19; // rbx
+  _RTL_CRITICAL_SECTION *v19; // rbx
   __int64 v20; // r10
   __int64 v21; // rcx
   __int64 v23; // r9
@@ -88,12 +88,12 @@ LABEL_13:
     v23 = 2147942414LL;
     goto LABEL_13;
   }
-  v19 = (volatile signed __int32 *)v26;
+  v19 = (_RTL_CRITICAL_SECTION *)v26;
   v20 = v25;
   *v16 = v26;
   if ( v19 )
   {
-    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v19 + 3), v17);
+    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)&v19->RecursionCount, v17);
   }
   wil::com_ptr_t<IAudioProcess,wil::err_returncode_policy>::com_ptr_t<IAudioProcess,wil::err_returncode_policy>(
     v18 + 1,

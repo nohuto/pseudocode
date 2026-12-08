@@ -32,7 +32,7 @@ void __fastcall ServiceMain(unsigned int a1, LPCWSTR *a2)
   qword_1801D5420 = 1LL;
   WPP_REGISTRATION_GUIDS = (__int64)&WPP_ThisDir_CTLGUID_AudioTrace;
   qword_1801D5418 = 0LL;
-  WPP_GLOBAL_Control = &WPP_MAIN_CB;
+  WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
   WPP_MAIN_CB = 0LL;
   WppInitUm();
   sshStatusHandle = RegisterServiceCtrlHandlerExW(*a2, (LPHANDLER_FUNCTION_EX)ServiceCtrl, 0LL);

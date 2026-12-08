@@ -52,11 +52,11 @@ __int64 __fastcall MprConvertSmartCardToInteractive(
 
   v40 = a4;
   v39 = a3;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
   }
   v35 = 0LL;
   hKey = 0LL;
@@ -199,11 +199,11 @@ __int64 __fastcall MprConvertSmartCardToInteractive(
         }
       }
     }
-    else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-           && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+           && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
     }
   }
 LABEL_48:

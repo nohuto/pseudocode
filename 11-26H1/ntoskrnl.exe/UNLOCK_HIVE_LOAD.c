@@ -38,8 +38,8 @@ _QWORD *UNLOCK_HIVE_LOAD()
     || (v2 = CmpLoadHiveLock,
         v2 != _InterlockedCompareExchange64((volatile signed __int64 *)&CmpLoadHiveLock, v1, CmpLoadHiveLock)) )
   {
-    ExfReleasePushLock(&CmpLoadHiveLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&CmpLoadHiveLock);
   }
   KeAbPostRelease((ULONG_PTR)&CmpLoadHiveLock);
-  return KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  return KiLeaveCriticalRegionUnsafe(CurrentThread);
 }

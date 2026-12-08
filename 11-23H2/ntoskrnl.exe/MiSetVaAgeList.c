@@ -147,11 +147,11 @@ __int64 __fastcall MiSetVaAgeList(__int64 a1, unsigned __int64 a2, unsigned int 
   if ( a4 == 8 )
   {
     v78 = 1;
-    SharedVm = (LONG *)MiGetSharedVm(a1);
+    SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     ExAcquireSpinLockExclusiveAtDpcLevel(SharedVm + 16);
     if ( *(_QWORD *)(a1 + 112) < (unsigned __int64)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 32LL) + v5 + 6) )
     {
-      v46 = (LONG *)MiGetSharedVm(a1);
+      v46 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
       ExReleaseSpinLockExclusiveFromDpcLevel(v46 + 16);
       if ( v80 )
       {
@@ -221,7 +221,7 @@ __int64 __fastcall MiSetVaAgeList(__int64 a1, unsigned __int64 a2, unsigned int 
       {
         v16 = (LONG *)(a1 + 256);
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
       {
         LOBYTE(v11) = -1;
         ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v16, v11);
@@ -249,7 +249,7 @@ __int64 __fastcall MiSetVaAgeList(__int64 a1, unsigned __int64 a2, unsigned int 
     else
     {
       v78 = 1;
-      v40 = (LONG *)MiGetSharedVm(a1);
+      v40 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
       ExAcquireSpinLockExclusiveAtDpcLevel(v40 + 16);
     }
 LABEL_16:
@@ -386,7 +386,7 @@ LABEL_175:
                 *v59 = v56;
                 *(_QWORD *)(v76 + 16936) = v56;
               }
-              KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+              KxReleaseQueuedSpinLock(&LockHandle);
             }
           }
         }
@@ -518,7 +518,7 @@ LABEL_30:
                   *(_QWORD *)(v65 + 8) = v62;
                   *v73 = (__int64)v62;
                 }
-                KxReleaseQueuedSpinLock((signed __int64)&v84);
+                KxReleaseQueuedSpinLock(&v84);
               }
             }
           }
@@ -535,7 +535,7 @@ LABEL_30:
   }
   if ( v78 )
   {
-    v37 = (LONG *)MiGetSharedVm(a1);
+    v37 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     ExReleaseSpinLockExclusiveFromDpcLevel(v37 + 16);
   }
   else
@@ -544,7 +544,7 @@ LABEL_30:
     {
       v12 = (volatile signed __int32 *)(a1 + 256);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
       ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v12, retaddr);
     }

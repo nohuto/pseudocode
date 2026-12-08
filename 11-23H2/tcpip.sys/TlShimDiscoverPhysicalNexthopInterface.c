@@ -41,20 +41,19 @@ __int64 __fastcall TlShimDiscoverPhysicalNexthopInterface(__int64 a1, __int16 a2
   int v23; // eax
   unsigned int v24; // eax
   unsigned int v25; // eax
-  __int64 v26; // r8
-  _QWORD *v27; // [rsp+30h] [rbp-18h] BYREF
-  __int64 v28; // [rsp+38h] [rbp-10h] BYREF
-  _LOCK_STATE_EX v30; // [rsp+98h] [rbp+50h] BYREF
-  int v31; // [rsp+A0h] [rbp+58h]
+  _QWORD *v26; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v27; // [rsp+38h] [rbp-10h] BYREF
+  _LOCK_STATE_EX v29; // [rsp+98h] [rbp+50h] BYREF
+  int v30; // [rsp+A0h] [rbp+58h]
   PVOID Context; // [rsp+A8h] [rbp+60h] BYREF
 
-  v31 = a3;
+  v30 = a3;
   v4 = *(_QWORD *)a4;
   v5 = (unsigned __int8 *)(a4 + 24);
   v6 = *(_QWORD *)(a4 + 24);
   Context = 0LL;
   v8 = *(_QWORD *)(a4 + 32);
-  v27 = 0LL;
+  v26 = 0LL;
   if ( v4 )
   {
     v10 = *(_DWORD *)(*(_QWORD *)(v4 + 8) + 8LL);
@@ -84,8 +83,8 @@ __int64 __fastcall TlShimDiscoverPhysicalNexthopInterface(__int64 a1, __int16 a2
     default:
       return (unsigned int)-1073741822;
   }
-  v30.OldIrql = 0;
-  v16 = WfpQueryRealNextHopInterface(v11, (__int64)v12, v10, &Context, &v30);
+  v29.OldIrql = 0;
+  v16 = WfpQueryRealNextHopInterface(v11, v12, v10, &Context, &v29);
   if ( v16 == -1073741275 )
   {
     v13 = -1073741790;
@@ -95,16 +94,16 @@ __int64 __fastcall TlShimDiscoverPhysicalNexthopInterface(__int64 a1, __int16 a2
   {
 LABEL_8:
     CurrentIrql = KeGetCurrentIrql();
-    v28 = 0LL;
+    v27 = 0LL;
     v13 = IppInspectQueryRealNextHopInterfaceInternal(
             v6,
             0LL,
             (volatile signed __int32 **)&Context,
-            &v28,
+            &v27,
             CurrentIrql < 2u);
     goto LABEL_19;
   }
-  if ( v30.OldIrql )
+  if ( v29.OldIrql )
   {
     IppDereferenceInterface(Context);
     goto LABEL_8;
@@ -118,15 +117,15 @@ LABEL_19:
   if ( v13 == -1073741802 || v13 == -1073741267 )
   {
     v17 = *(unsigned int *)(a4 + 96);
-    *(_WORD *)&v30.OldIrql = 0;
-    v30.Flags = 0;
-    v18 = WfpPoolAllocNonPaged(*(unsigned int *)(a4 + 80) + 192LL + v17, 'cntT', &v27);
+    *(_WORD *)&v29.OldIrql = 0;
+    v29.Flags = 0;
+    v18 = WfpPoolAllocNonPaged(*(unsigned int *)(a4 + 80) + 192LL + v17, 'cntT', &v26);
     if ( !v18 )
     {
-      v19 = (__int64)v27;
+      v19 = (__int64)v26;
       v20 = *(unsigned int **)v5;
-      v21 = (char *)(v27 + 24);
-      *v27 = *(_QWORD *)v5;
+      v21 = (char *)(v26 + 24);
+      *v26 = *(_QWORD *)v5;
       IpNlpReferenceNextHop(v20);
       *(_DWORD *)(v19 + 48) = a2 != 2 ? 0x29 : 0;
       v22 = 4LL;
@@ -138,7 +137,7 @@ LABEL_19:
       *(_QWORD *)(v19 + 72) = *(_QWORD *)(a4 + 48);
       NetioReferenceNetBufferList(*(_QWORD *)(a4 + 48));
       *(_DWORD *)(v19 + 80) = ***(_DWORD ***)(a4 + 32);
-      v23 = v31;
+      v23 = v30;
       *(_DWORD *)(v19 + 84) = 1;
       *(_DWORD *)(v19 + 96) = v23;
       *(_QWORD *)(v19 + 88) = a1;
@@ -164,11 +163,10 @@ LABEL_19:
         Context = 0LL;
         WfpUpdateHash(v5, 8u, &Context);
         *(_QWORD *)(v19 + 24) = ((_QWORD)Context << gAleNumHashEntryBits) | 5LL;
-        WfpAcquireFastWriteLock(&gAleHashtableLock, &v30);
+        WfpAcquireFastWriteLock(&gAleHashtableLock, &v29);
         WfpHashtableInsert(&gAleMasterHashTable, (_RTL_DYNAMIC_HASH_TABLE_ENTRY *)(v19 + 8));
-        WfpReleaseFastWriteLock(&gAleHashtableLock, &v30);
-        LOBYTE(v26) = 1;
-        IppResolveNeighbor(*(_QWORD *)v5, 0LL, v26, 0LL);
+        WfpReleaseFastWriteLock(&gAleHashtableLock, &v29);
+        IppResolveNeighbor(*(_QWORD *)v5, 0LL, 1, 0);
         return 259;
       }
       LODWORD(v18) = WfpQueryOutgoingPhysicalInterfaceForTunnel(

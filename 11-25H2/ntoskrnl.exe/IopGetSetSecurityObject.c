@@ -116,7 +116,7 @@ __int64 __fastcall IopGetSetSecurityObject(
             }
             DeviceObject[34] = v40;
             ExReleaseResourceLite(&IopSecurityResource);
-            KiLeaveCriticalRegionUnsafe(CurrentThread);
+            KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
           }
         }
         return FinalStatus;
@@ -146,7 +146,7 @@ __int64 __fastcall IopGetSetSecurityObject(
           __fastfail(0xEu);
         }
         ExReleaseResourceLite(&IopSecurityResource);
-        KiLeaveCriticalRegionUnsafe(v31);
+        KiLeaveCriticalRegionUnsafe((__int64)v31);
         v33 = Length;
         v34 = a3;
         goto LABEL_44;
@@ -194,7 +194,7 @@ __int64 __fastcall IopGetSetSecurityObject(
     KeInitializeEvent(&Event, SynchronizationEvent, 0);
     v16 = 0;
   }
-  IopResetEvent((__int64)v13);
+  IopResetEvent(v13);
   RelatedDeviceObject = IoGetRelatedDeviceObject(v13);
   Irp = IopAllocateIrpExReturn((__int64)RelatedDeviceObject, RelatedDeviceObject->StackSize, v16 ^ 1u);
   v19 = (IRP *)Irp;
@@ -280,7 +280,7 @@ __int64 __fastcall IopGetSetSecurityObject(
           __fastfail(0xEu);
         }
         ExReleaseResourceLite(&IopSecurityResource);
-        KiLeaveCriticalRegionUnsafe(v36);
+        KiLeaveCriticalRegionUnsafe((__int64)v36);
         v33 = v23;
         v34 = v44;
 LABEL_44:

@@ -54,14 +54,14 @@ void __fastcall NtOfsPutData(__int64 a1, __int64 a2, __int64 QuadPart, unsigned 
   int v25; // edx
   signed __int64 v26; // r8
   bool v27; // zf
-  char *v28; // r15
+  unsigned __int64 *v28; // r15
   PVOID v29; // rcx
   char *v30; // rdx
-  signed __int64 v31; // rdi
+  __int64 v31; // rdi
   unsigned int v32; // r14d
-  signed __int64 v33; // rcx
-  void *v34; // r9
-  unsigned int v35; // r8d
+  __int64 v33; // rcx
+  unsigned __int64 *v34; // r9
+  int v35; // r8d
   signed __int64 v36; // rdi
   int v37; // edx
   signed __int64 *v38; // rcx
@@ -71,7 +71,7 @@ void __fastcall NtOfsPutData(__int64 a1, __int64 a2, __int64 QuadPart, unsigned 
   PVOID v42; // [rsp+78h] [rbp-E0h] BYREF
   char v43; // [rsp+80h] [rbp-D8h]
   char v44; // [rsp+81h] [rbp-D7h]
-  signed __int64 v45; // [rsp+88h] [rbp-D0h]
+  __int64 v45; // [rsp+88h] [rbp-D0h]
   void *v46; // [rsp+90h] [rbp-C8h] BYREF
   unsigned int v47; // [rsp+98h] [rbp-C0h]
   signed __int64 v48; // [rsp+A0h] [rbp-B8h]
@@ -81,7 +81,7 @@ void __fastcall NtOfsPutData(__int64 a1, __int64 a2, __int64 QuadPart, unsigned 
   __int128 v52; // [rsp+E0h] [rbp-78h]
   __int128 v53; // [rsp+F0h] [rbp-68h]
   __int64 v54; // [rsp+100h] [rbp-58h]
-  char *v55; // [rsp+110h] [rbp-48h]
+  unsigned __int64 *v55; // [rsp+110h] [rbp-48h]
   LARGE_INTEGER FileOffset; // [rsp+168h] [rbp+10h] BYREF
   LARGE_INTEGER v57; // [rsp+170h] [rbp+18h] BYREF
   int v58; // [rsp+178h] [rbp+20h]
@@ -113,15 +113,17 @@ void __fastcall NtOfsPutData(__int64 a1, __int64 a2, __int64 QuadPart, unsigned 
     v52 = 0LL;
     v53 = 0LL;
     v54 = 0LL;
-    if ( !(unsigned __int8)NtfsLookupInFileRecord(
-                             a1,
-                             *(_QWORD *)(a2 + 184),
-                             (PCUNICODE_STRING)(a2 + 264),
-                             0LL,
-                             0,
-                             0LL,
-                             0,
-                             (__int64)&v49)
+    if ( !NtfsLookupInFileRecord(
+            a1,
+            *(CLFS_LSN **)(a2 + 184),
+            (_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL),
+            *(unsigned int *)(a2 + 256),
+            (PCUNICODE_STRING)(a2 + 264),
+            0LL,
+            0,
+            0LL,
+            0,
+            (__int64)&v49)
       && (*(_DWORD *)(a2 + 512) & 4) == 0 )
     {
       NtfsAttachCorruption_BadOrOrphanFRS(
@@ -188,20 +190,20 @@ void __fastcall NtOfsPutData(__int64 a1, __int64 a2, __int64 QuadPart, unsigned 
     {
       v20 = *(unsigned int *)(v18 + 8);
     }
-    *(_QWORD *)(v15 + 8) = NtfsWriteLog(
-                             a1,
-                             *(_QWORD *)(v45 + 48),
-                             Bcb[0],
-                             7,
-                             (__int64)Src,
-                             v5,
-                             7,
-                             v49 + v17,
-                             v5,
-                             v20 << v19,
-                             (unsigned __int16)v49 - WORD4(v49),
-                             v17,
-                             *(_DWORD *)(v45 + 360));
+    *(LARGE_INTEGER *)(v15 + 8) = NtfsWriteLog(
+                                    a1,
+                                    *(_CC_FILE_SIZES **)(v45 + 48),
+                                    Bcb[0],
+                                    7,
+                                    (unsigned __int64 *)Src,
+                                    v5,
+                                    7,
+                                    (unsigned __int64 *)(v49 + v17),
+                                    v5,
+                                    v20 << v19,
+                                    (unsigned __int16)v49 - WORD4(v49),
+                                    v17,
+                                    *(_DWORD *)(v45 + 360));
     v43 = 0;
     v21 = (_DWORD *)(v15 + v16);
     if ( (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 2) != 0 )
@@ -326,11 +328,11 @@ LABEL_47:
     }
     if ( v30 )
     {
-      v28 = &v30[v33 - QuadPart];
+      v28 = (unsigned __int64 *)&v30[v33 - QuadPart];
       v55 = v28;
     }
     NtfsPinStream(a1, a2, (LARGE_INTEGER)v31, v32, &v42, &v46);
-    v34 = v46;
+    v34 = (unsigned __int64 *)v46;
     if ( !LOBYTE(FileOffset.LowPart) || v46 >= v28 || (v30 = Src) == 0LL )
     {
       v35 = v32;
@@ -341,13 +343,13 @@ LABEL_47:
       }
       NtfsWriteLog(
         a1,
-        a2,
-        (_DWORD)v42,
+        (_CC_FILE_SIZES *)a2,
+        v42,
         8,
-        (__int64)v28,
+        v28,
         v32,
         8 * (v41 ^ 1),
-        (__int64)v34,
+        v34,
         v35,
         v31 & 0xFFFFFFFFFFFFF000uLL,
         v31 & 0xFFF,

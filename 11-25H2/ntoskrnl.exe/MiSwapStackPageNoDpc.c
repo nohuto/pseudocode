@@ -85,7 +85,7 @@ __int64 __fastcall MiSwapStackPageNoDpc(__int64 a1, __int64 a2)
     v10 = *(_DWORD *)(a2 + 32);
     BYTE2(v10) = BYTE2(v10) & 0xF8 | 5;
     *(_DWORD *)(a2 + 32) = v10;
-    MiSetOriginalPtePfnFromFreeList((__int64 *)(a2 + 16));
+    MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(a2 + 16));
     MiSetPfnIdentity(a2, 0);
     _InterlockedAnd64((volatile signed __int64 *)(a2 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   }

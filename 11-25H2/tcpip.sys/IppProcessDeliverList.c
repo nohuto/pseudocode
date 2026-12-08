@@ -29,7 +29,7 @@ void __fastcall IppProcessDeliverList(__int64 a1, int a2, __int64 a3, __int64 a4
   PIO_WORKITEM *v11; // rbx
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 (__fastcall *v14)(); // rax
+  void (__fastcall *v14)(__int128 *); // rax
   __int64 v15; // r12
   __int64 v16; // rbx
   __int64 v17; // rdi
@@ -238,20 +238,20 @@ LABEL_50:
     v13 = (__int64)v11[4];
     v71 = (unsigned __int64)v13;
     v72 = v12;
-    v14 = (__int64 (__fastcall *)())*((_QWORD *)v11[5] + 2);
+    v14 = (void (__fastcall *)(__int128 *))*((_QWORD *)v11[5] + 2);
     if ( v14 )
     {
-      if ( v14 == TcpNlClientReceiveDatagrams )
+      if ( (char *)v14 == (char *)TcpNlClientReceiveDatagrams )
       {
         TcpReceive(v13, v12, 1, 0LL);
       }
-      else if ( v14 == RawNlClientReceiveDatagrams )
+      else if ( (char *)v14 == (char *)RawNlClientReceiveDatagrams )
       {
         RawReceiveDatagrams(v13, v12);
       }
       else
       {
-        ((void (__fastcall *)(__int128 *))v14)(&v71);
+        v14(&v71);
       }
     }
     if ( _InterlockedExchangeAdd(

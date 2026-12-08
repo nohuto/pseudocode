@@ -30,19 +30,19 @@
 void __fastcall MiActOnPartitionNodePages(__int64 a1, unsigned int a2, __int16 a3, __int16 **a4)
 {
   __int16 v5; // r10
-  int v6; // r13d
+  unsigned int v6; // r13d
   __int64 v7; // r12
   __int64 v8; // rax
-  unsigned __int64 *v9; // rsi
+  _RTL_BITMAP_EX *v9; // rsi
   unsigned __int64 v10; // r14
   unsigned __int64 v11; // r14
   unsigned __int64 v12; // rbx
   unsigned __int64 v13; // r8
-  unsigned __int64 v14; // r10
-  unsigned __int64 v15; // rsi
+  unsigned __int64 SizeOfBitMap; // r10
+  unsigned __int64 *Buffer; // rsi
   unsigned __int64 v16; // r9
   unsigned __int64 v17; // r8
-  _QWORD *v18; // rbx
+  unsigned __int64 *v18; // rbx
   __int64 i; // rax
   unsigned __int64 v20; // r8
   unsigned __int64 v21; // r11
@@ -59,7 +59,7 @@ void __fastcall MiActOnPartitionNodePages(__int64 a1, unsigned int a2, __int16 a
   __int64 v32; // r15
   ULONG_PTR v33; // r15
   int v34; // ecx
-  ULONG_PTR *v35; // rax
+  __int16 *v35; // rax
   unsigned __int64 v36; // rdx
   unsigned __int64 v37; // r8
   unsigned __int16 *v38; // rcx
@@ -74,22 +74,22 @@ void __fastcall MiActOnPartitionNodePages(__int64 a1, unsigned int a2, __int16 a
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *v48; // r9
   int v49; // eax
-  unsigned __int64 *v50; // rsi
+  _RTL_BITMAP_EX *v50; // rsi
   unsigned __int64 v51; // rdx
   unsigned __int64 v52; // rcx
-  unsigned __int64 *v53; // r12
-  _QWORD *v54; // r13
+  _RTL_BITMAP_EX *v53; // r12
+  _QWORD *p_Buffer; // r13
   unsigned __int64 v55; // rbx
   unsigned __int64 v56; // rdx
-  unsigned __int64 *v57; // rax
-  unsigned __int64 *v58; // rcx
+  _RTL_BITMAP_EX *v57; // rax
+  _RTL_BITMAP_EX *v58; // rcx
   unsigned __int64 v59; // rcx
-  __int64 *v60; // r8
-  __int64 v61; // r9
-  __int64 *v62; // rdx
+  unsigned __int64 *v60; // r8
+  unsigned __int64 v61; // r9
+  unsigned __int64 *v62; // rdx
   bool v63; // zf
   bool k; // zf
-  unsigned __int64 *v65; // rbx
+  unsigned __int64 *p_SizeOfBitMap; // rbx
   __int16 *v66; // rdx
   bool v67; // r8
   __int16 *v68; // rax
@@ -108,8 +108,8 @@ void __fastcall MiActOnPartitionNodePages(__int64 a1, unsigned int a2, __int16 a
   __int64 v81; // [rsp+40h] [rbp-38h] BYREF
   int v82; // [rsp+48h] [rbp-30h]
   int v83; // [rsp+4Ch] [rbp-2Ch] BYREF
-  unsigned __int64 *v84; // [rsp+50h] [rbp-28h]
-  unsigned __int64 *v85; // [rsp+58h] [rbp-20h]
+  _RTL_BITMAP_EX *v84; // [rsp+50h] [rbp-28h]
+  __int64 v85; // [rsp+58h] [rbp-20h]
   ULONG_PTR v86; // [rsp+60h] [rbp-18h] BYREF
   unsigned __int64 v87; // [rsp+68h] [rbp-10h]
   int v91; // [rsp+D8h] [rbp+60h]
@@ -130,17 +130,17 @@ void __fastcall MiActOnPartitionNodePages(__int64 a1, unsigned int a2, __int16 a
       *(_QWORD *)(a1 + 24) = v8 & 0xBFFFFFFFFFFFFFFFuLL;
     }
   }
-  v9 = (unsigned __int64 *)(a1 + 32);
+  v9 = (_RTL_BITMAP_EX *)(a1 + 32);
   v10 = 0LL;
-  v85 = (unsigned __int64 *)(a1 + 32);
+  v85 = a1 + 32;
   while ( 1 )
   {
     if ( *(__int64 *)(v7 + 24) >= 0 )
     {
-      v14 = *v9;
-      v15 = v9[1];
-      v16 = v10 & -(__int64)(v10 < v14);
-      v17 = v14 - 1;
+      SizeOfBitMap = v9->SizeOfBitMap;
+      Buffer = v9->Buffer;
+      v16 = v10 & -(__int64)(v10 < SizeOfBitMap);
+      v17 = SizeOfBitMap - 1;
       while ( 1 )
       {
         v82 = 0;
@@ -148,16 +148,16 @@ void __fastcall MiActOnPartitionNodePages(__int64 a1, unsigned int a2, __int16 a
         {
           goto LABEL_9;
         }
-        v18 = (_QWORD *)(v15 + 8 * (v16 >> 6));
+        v18 = &Buffer[v16 >> 6];
         for ( i = ((1LL << (v16 & 0x3F)) - 1) | ~*v18; i == -1; i = ~*v18 )
         {
-          if ( (unsigned __int64)++v18 > v15 + 8 * (v17 >> 6) )
+          if ( ++v18 > &Buffer[v17 >> 6] )
           {
             goto LABEL_9;
           }
         }
         _BitScanForward64((unsigned __int64 *)&i, ~i);
-        v12 = i + ((__int64)((__int64)v18 - v15) >> 3 << 6);
+        v12 = i + ((v18 - Buffer) << 6);
         v82 = i;
         if ( v12 > v17 )
         {
@@ -173,9 +173,9 @@ LABEL_9:
           break;
         }
         v20 = v10 + 1;
-        if ( v10 + 1 > v14 )
+        if ( v10 + 1 > SizeOfBitMap )
         {
-          v20 = v14;
+          v20 = SizeOfBitMap;
         }
         v17 = v20 - 1;
         v16 = 0LL;
@@ -190,8 +190,8 @@ LABEL_9:
       {
         goto LABEL_39;
       }
-      v22 = v15 + 8 * ((v21 - 1) >> 6);
-      v23 = (__int64 *)(v15 + 8 * (v12 >> 6));
+      v22 = (unsigned __int64)&Buffer[(v21 - 1) >> 6];
+      v23 = (__int64 *)&Buffer[v12 >> 6];
       v24 = v23 + 1;
       for ( j = ((1LL << (v12 & 0x3F)) - 1) | *v23; ; j = *v23 )
       {
@@ -208,7 +208,7 @@ LABEL_9:
         ++v24;
       }
       _BitScanForward64((unsigned __int64 *)&v27, v26);
-      v28 = (unsigned int)v27 + ((__int64)((__int64)v23 - v15) >> 3 << 6);
+      v28 = (unsigned int)v27 + (((char *)v23 - (char *)Buffer) >> 3 << 6);
       if ( v28 > v21 )
       {
 LABEL_28:
@@ -228,7 +228,7 @@ LABEL_28:
       }
       _BitScanForward64((unsigned __int64 *)&v30, v29);
 LABEL_35:
-      v31 = v30 + ((__int64)((__int64)v23 - v15) >> 3 << 6);
+      v31 = v30 + (((char *)v23 - (char *)Buffer) >> 3 << 6);
       if ( v31 > v21 )
       {
         v31 = *(_QWORD *)(v7 + 32);
@@ -241,12 +241,12 @@ LABEL_39:
         v28 = *(_QWORD *)(v7 + 32);
       }
       v5 = a3;
-      v9 = (unsigned __int64 *)(v7 + 32);
+      v9 = (_RTL_BITMAP_EX *)(v7 + 32);
       v11 = v28 - v12;
     }
     else
     {
-      v11 = *v9;
+      v11 = v9->SizeOfBitMap;
       v12 = 0LL;
       v13 = 0LL;
     }
@@ -255,7 +255,7 @@ LABEL_39:
     v87 = v13 + v12 + v11;
     v33 = v12 + (v32 & 0x3FFFFFFFFFFFFFFFLL);
     v34 = 0;
-    if ( (unsigned int)(v6 - 11) > 1 )
+    if ( v6 - 11 > 1 )
     {
       if ( v33 > qword_140C65C60 || !_bittest64((const signed __int64 *)(48 * v33 - 0x21FFFFFFFFD8LL), 0x36u) )
       {
@@ -263,14 +263,14 @@ LABEL_39:
       }
       switch ( v6 )
       {
-        case 7:
+        case 7u:
           goto LABEL_166;
-        case 8:
-          v35 = (ULONG_PTR *)&a4[8][8 * ((_QWORD)a4[5] + 1)];
-          *v35 = v33;
-          v35[1] = v11;
+        case 8u:
+          v35 = &a4[8][8 * ((_QWORD)a4[5] + 1)];
+          *(_QWORD *)v35 = v33;
+          *((_QWORD *)v35 + 1) = v11;
           goto LABEL_166;
-        case 0:
+        case 0u:
           MiFreePartitionPageRun(*a4, v33, v11, v91);
           goto LABEL_166;
       }
@@ -293,13 +293,13 @@ LABEL_39:
     {
       return;
     }
-    RtlClearBitsEx((__int64)v9, v12, v11);
+    RtlClearBitsEx(v9, v12, v11);
     *(_QWORD *)(v7 + 24) &= ~0x8000000000000000uLL;
 LABEL_166:
     a4[6] = (__int16 *)((char *)a4[6] + v11);
     v10 = v87;
     a4[5] = (__int16 *)((char *)a4[5] + 1);
-    if ( v10 >= *v9 )
+    if ( v10 >= v9->SizeOfBitMap )
     {
       return;
     }
@@ -307,7 +307,7 @@ LABEL_166:
   }
   switch ( v6 )
   {
-    case 4:
+    case 4u:
       if ( !v34 )
       {
         v36 = (v33 + 511) & 0xFFFFFFFFFFFFFE00uLL;
@@ -318,13 +318,13 @@ LABEL_166:
         }
       }
       goto LABEL_166;
-    case 5:
+    case 5u:
       if ( !(unsigned int)MiSplitPfnBitMapsForPartitionHierarchy((__int64)*a4, v33, v11) )
       {
         *((_DWORD *)a4 + 6) = -1073741670;
       }
       goto LABEL_166;
-    case 6:
+    case 6u:
       if ( !v34 )
       {
         MiUpdateLargePageBitMap(
@@ -336,7 +336,7 @@ LABEL_166:
       }
       MiTransferPartitionPageRun((__int64)a4[1], (unsigned __int16 *)*a4, v33, v11, *((_BYTE *)a4 + 16));
       goto LABEL_166;
-    case 10:
+    case 0xAu:
       if ( v34 )
       {
         MiSetHugeRangePartitionId((unsigned __int16 *)*a4, (__int64)a4[1], v33, v11);
@@ -400,7 +400,7 @@ LABEL_166:
           v48[5] &= v49;
           if ( v63 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -409,10 +409,10 @@ LABEL_166:
 LABEL_132:
       v6 = a2;
       v7 = a1;
-      v9 = v85;
+      v9 = (_RTL_BITMAP_EX *)v85;
       goto LABEL_166;
   }
-  if ( v6 != 2 && (unsigned int)(v6 - 11) > 1 )
+  if ( v6 != 2 && v6 - 11 > 1 )
   {
     if ( v6 == 13 )
     {
@@ -421,7 +421,7 @@ LABEL_132:
     }
     *((_QWORD *)*a4 + 2130) -= v11;
     *((_BYTE *)*a4 + 12) = 1;
-    v50 = (unsigned __int64 *)*((_QWORD *)*a4 + 3);
+    v50 = (_RTL_BITMAP_EX *)*((_QWORD *)*a4 + 3);
     if ( !v50 )
     {
       goto LABEL_100;
@@ -429,47 +429,47 @@ LABEL_132:
     v51 = *(_QWORD *)(v7 + 24) & 0x3FFFFFFFFFFFFFFFLL;
     do
     {
-      v52 = v50[3] & 0x3FFFFFFFFFFFFFFFLL;
+      v52 = (__int64)v50[1].Buffer & 0x3FFFFFFFFFFFFFFFLL;
       if ( v51 >= v52 )
       {
-        if ( v51 < v50[4] + v52 )
+        if ( v51 < v50[2].SizeOfBitMap + v52 )
         {
           goto LABEL_100;
         }
-        v50 = (unsigned __int64 *)v50[1];
+        v50 = (_RTL_BITMAP_EX *)v50->Buffer;
       }
       else
       {
-        v50 = (unsigned __int64 *)*v50;
+        v50 = (_RTL_BITMAP_EX *)v50->SizeOfBitMap;
       }
     }
     while ( v50 );
     do
     {
 LABEL_100:
-      v53 = v50 + 4;
+      v53 = v50 + 2;
       v84 = v50;
-      v54 = v50 + 3;
+      p_Buffer = &v50[1].Buffer;
       v55 = v11;
-      v56 = v33 - (v50[3] & 0x3FFFFFFFFFFFFFFFLL);
-      if ( v50[4] - v56 <= v11 )
+      v56 = v33 - ((__int64)v50[1].Buffer & 0x3FFFFFFFFFFFFFFFLL);
+      if ( v50[2].SizeOfBitMap - v56 <= v11 )
       {
-        v55 = v50[4] - v56;
+        v55 = v50[2].SizeOfBitMap - v56;
       }
-      RtlClearBitsEx((__int64)(v50 + 4), v56, v55);
+      RtlClearBitsEx(v50 + 2, v56, v55);
       v33 += v55;
-      *v54 &= ~0x8000000000000000uLL;
+      *p_Buffer &= ~0x8000000000000000uLL;
       v11 -= v55;
       if ( v11 )
       {
-        v57 = (unsigned __int64 *)v50[1];
+        v57 = (_RTL_BITMAP_EX *)v50->Buffer;
         v58 = v50;
         if ( v57 )
         {
           do
           {
             v50 = v57;
-            v57 = (unsigned __int64 *)*v57;
+            v57 = (_RTL_BITMAP_EX *)v57->SizeOfBitMap;
           }
           while ( v57 );
         }
@@ -477,8 +477,8 @@ LABEL_100:
         {
           while ( 1 )
           {
-            v50 = (unsigned __int64 *)(v50[2] & 0xFFFFFFFFFFFFFFFCuLL);
-            if ( !v50 || (unsigned __int64 *)*v50 == v58 )
+            v50 = (_RTL_BITMAP_EX *)(v50[1].SizeOfBitMap & 0xFFFFFFFFFFFFFFFCuLL);
+            if ( !v50 || (_RTL_BITMAP_EX *)v50->SizeOfBitMap == v58 )
             {
               break;
             }
@@ -486,20 +486,20 @@ LABEL_100:
           }
         }
       }
-      v59 = *v53;
-      if ( !*v53 )
+      v59 = v53->SizeOfBitMap;
+      if ( !v53->SizeOfBitMap )
       {
         continue;
       }
       if ( v59 <= 1 )
       {
-        if ( v59 != 1 || _bittest64((const signed __int64 *)v53[1], 0) )
+        if ( v59 != 1 || _bittest64((const signed __int64 *)v53->Buffer, 0) )
         {
           continue;
         }
 LABEL_122:
-        v65 = v84;
-        RtlAvlRemoveNode((unsigned __int64 *)*a4 + 3, v84);
+        p_SizeOfBitMap = &v84->SizeOfBitMap;
+        RtlAvlRemoveNode((unsigned __int64 *)*a4 + 3, &v84->SizeOfBitMap);
         v66 = a4[4];
         v67 = 0;
         if ( !v66 )
@@ -508,14 +508,18 @@ LABEL_122:
         }
         while ( 1 )
         {
-          if ( (*v54 & 0x3FFFFFFFFFFFFFFFuLL) >= (*((_QWORD *)v66 + 3) & 0x3FFFFFFFFFFFFFFFuLL) )
+          if ( (*p_Buffer & 0x3FFFFFFFFFFFFFFFuLL) >= (*((_QWORD *)v66 + 3) & 0x3FFFFFFFFFFFFFFFuLL) )
           {
             v68 = (__int16 *)*((_QWORD *)v66 + 1);
             if ( !v68 )
             {
               v67 = 1;
 LABEL_129:
-              RtlAvlInsertNodeEx((unsigned __int64 *)a4 + 4, (unsigned __int64)v66, v67, (unsigned __int64)v65);
+              RtlAvlInsertNodeEx(
+                (unsigned __int64 *)a4 + 4,
+                (unsigned __int64)v66,
+                v67,
+                (unsigned __int64)p_SizeOfBitMap);
               goto LABEL_130;
             }
           }
@@ -531,7 +535,7 @@ LABEL_129:
           v66 = v68;
         }
       }
-      v60 = (__int64 *)v53[1];
+      v60 = v53->Buffer;
       v61 = *v60;
       v62 = &v60[(v59 - 1) >> 6];
       if ( v60 == v62 )
@@ -631,11 +635,11 @@ LABEL_130:
   }
   if ( v69 == v11 )
   {
-    v9 = (unsigned __int64 *)(v7 + 32);
+    v9 = (_RTL_BITMAP_EX *)(v7 + 32);
     goto LABEL_166;
   }
   *((_DWORD *)a4 + 6) = -1073741823;
-  RtlClearBitsEx(v7 + 32, v12 + v69, *(_QWORD *)(v7 + 32) - v12 - v69);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)(v7 + 32), v12 + v69, *(_QWORD *)(v7 + 32) - v12 - v69);
   if ( v69 )
   {
     a4[5] = (__int16 *)((char *)a4[5] + 1);

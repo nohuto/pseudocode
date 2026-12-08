@@ -18,7 +18,7 @@ __int64 __fastcall MiCleanVad(ULONG_PTR BugCheckParameter2)
   v2 = 0;
   if ( (unsigned int)MiVadDeleted(BugCheckParameter2) )
   {
-    MiWaitForVadDeletion();
+    MiWaitForVadDeletion(v3);
     MiUnlockAndDereferenceVad(BugCheckParameter2);
     return 1;
   }

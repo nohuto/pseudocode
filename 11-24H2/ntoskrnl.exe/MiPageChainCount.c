@@ -18,7 +18,7 @@
  *     <none>
  */
 
-__int64 __fastcall MiPageChainCount(__int64 a1)
+__int64 MiPageChainCount(_KPROCESS *a1, ...)
 {
-  return *(_QWORD *)(a1 + 16);
+  return (__int64)a1->Header.WaitListHead.Blink;
 }

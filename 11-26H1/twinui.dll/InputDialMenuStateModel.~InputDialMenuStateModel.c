@@ -19,7 +19,7 @@ void __fastcall InputDialMenuStateModel::~InputDialMenuStateModel(InputDialMenuS
   InputDial::InputDialTelemetry::MenuActivationToShownActivity::~MenuActivationToShownActivity((volatile signed __int32 **)this + 83);
   InputDialMenuStateModel::SelectedToolUsageInfo::~SelectedToolUsageInfo((InputDialMenuStateModel *)((char *)this + 536));
   InputDialMenuStateModel::SelectedToolUsageInfo::~SelectedToolUsageInfo((InputDialMenuStateModel *)((char *)this + 408));
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)this + 392);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)((char *)this + 392));
   AppCustomizedMenuMap::~AppCustomizedMenuMap((InputDialMenuStateModel *)((char *)this + 24));
   std::_Ptr_base<InputDialMenuStateModel>::_Decwref((__int64)this);
 }

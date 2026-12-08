@@ -32,22 +32,22 @@ __int64 CAppViewManager::_GetViewForSwitchInternal(CAppViewManager *a1, int a2, 
   __int64 v19; // [rsp+40h] [rbp-10h] BYREF
   RTL_SRWLOCK *v20; // [rsp+48h] [rbp-8h] BYREF
   __int64 v21; // [rsp+98h] [rbp+48h] BYREF
-  va_list va; // [rsp+98h] [rbp+48h]
-  struct IUnknown *v23; // [rsp+A0h] [rbp+50h] BYREF
-  va_list va1; // [rsp+A0h] [rbp+50h]
+  struct IUnknown *v22; // [rsp+A0h] [rbp+50h] BYREF
   va_list va2; // [rsp+A8h] [rbp+58h] BYREF
+  va_list va; // [rsp+98h] [rbp+48h]
+  va_list va1; // [rsp+A0h] [rbp+50h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v21 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v23 = va_arg(va2, struct IUnknown *);
-  v6 = v23;
-  v23->lpVtbl = 0LL;
+  v22 = va_arg(va2, struct IUnknown *);
+  v6 = v22;
+  v22->lpVtbl = 0LL;
   v7 = 0LL;
   v18 = 0LL;
-  v23 = 0LL;
+  v22 = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)va1);
   MostRecentlyUsedViewForApp = CAppViewManager::_GetMostRecentlyUsedViewForApp(
                                  a1,
@@ -76,17 +76,17 @@ __int64 CAppViewManager::_GetViewForSwitchInternal(CAppViewManager *a1, int a2, 
         }
         else
         {
-          if ( !(unsigned int)SHIsSameObject(v23, v17) )
+          if ( !(unsigned int)SHIsSameObject(v22, v17) )
           {
             (*(void (__fastcall **)(_QWORD, HWND, struct IUnknown *, struct IUnknown *, _QWORD))(**((_QWORD **)a1 + 15)
                                                                                                + 96LL))(
               *((_QWORD *)a1 + 15),
               v13,
               v17,
-              v23,
+              v22,
               0LL);
           }
-          ((void (__fastcall *)(struct IUnknown *, HWND, __int64))v23->lpVtbl[4].Release)(v23, v13, 2LL);
+          ((void (__fastcall *)(struct IUnknown *, HWND, __int64))v22->lpVtbl[4].Release)(v22, v13, 2LL);
         }
       }
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
@@ -103,18 +103,18 @@ __int64 CAppViewManager::_GetViewForSwitchInternal(CAppViewManager *a1, int a2, 
   if ( MostRecentlyUsedViewForApp >= 0 )
   {
 LABEL_14:
-    v14 = v23;
+    v14 = v22;
     v15 = 0LL;
-    v23 = 0LL;
+    v22 = 0LL;
     v6->lpVtbl = (IUnknownVtbl *)v14;
   }
   else
   {
-    v15 = v23;
+    v15 = v22;
   }
   if ( v15 )
   {
-    v23 = 0LL;
+    v22 = 0LL;
     ((void (__fastcall *)(struct IUnknown *))v15->lpVtbl->Release)(v15);
   }
   if ( v7 )

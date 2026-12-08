@@ -39,7 +39,7 @@ __int64 __fastcall MiAddPartitionHugeRange(unsigned __int16 *a1, __int64 a2, int
   v7 = v4 + *(_QWORD *)(a2 + 40);
   if ( !a4 )
   {
-    MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
   }
   if ( (unsigned int)MiMemoryRangeAlreadyExists(v4, v7) )
   {
@@ -52,7 +52,7 @@ __int64 __fastcall MiAddPartitionHugeRange(unsigned __int16 *a1, __int64 a2, int
   {
     if ( !a4 )
     {
-      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
     }
     return 3221225626LL;
   }
@@ -109,7 +109,7 @@ LABEL_12:
 LABEL_38:
     if ( !a4 )
     {
-      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
     }
     return 3221225496LL;
   }
@@ -130,7 +130,7 @@ LABEL_24:
   do
   {
     MiLockHugePfnInternal((__int64)v20, 0);
-    RtlSetBitsEx((__int64)&qword_140E2EFB0, v10 & 0x3FFFFF, 1uLL);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)&qword_140E2EFB0, v10 & 0x3FFFFF, 1uLL);
     *v20 = v21;
     if ( a3 == 3 )
     {
@@ -159,7 +159,7 @@ LABEL_24:
   }
   if ( !a4 )
   {
-    MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
   }
   return 0LL;
 }

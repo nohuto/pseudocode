@@ -32,7 +32,7 @@ void __fastcall SmmClosePhysicalObject(struct SYSMM_ADAPTER_OBJECT *a1, __int64 
   }
   if ( (dword_14016D780 & 0x20) != 0 && **((_QWORD **)v3 + 3) != *((_QWORD *)v3 + 3) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 154;
     DxgkLogInternalTriageEvent(
       0LL,

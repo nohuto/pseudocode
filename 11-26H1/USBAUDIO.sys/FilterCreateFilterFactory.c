@@ -6,23 +6,23 @@
  *     FilterInitComponentId
  */
 
-__int64 __fastcall FilterCreateFilterFactory(__int64 a1)
+__int64 __fastcall FilterCreateFilterFactory(struct _KSDEVICE *a1)
 {
-  __int64 v1; // rbx
+  char *Context; // rbx
   int inited; // edx
   PKSFILTERFACTORY FilterFactory; // [rsp+50h] [rbp+8h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 16);
+  Context = (char *)a1->Context;
   FilterFactory = 0LL;
-  inited = FilterInitComponentId(a1, v1 + 232);
+  inited = FilterInitComponentId((__int64)a1, (__int64)(Context + 232));
   if ( inited >= 0 )
   {
-    *(_QWORD *)(v1 + 224) = v1 + 232;
-    if ( !*(_DWORD *)(v1 + 868) || *(_DWORD *)(v1 + 1008) )
+    *((_QWORD *)Context + 28) = Context + 232;
+    if ( !*((_DWORD *)Context + 217) || *((_DWORD *)Context + 252) )
     {
       inited = KsCreateFilterFactory(
-                 *(PDEVICE_OBJECT *)(a1 + 24),
-                 (const KSFILTER_DESCRIPTOR *)(v1 + 128),
+                 a1->FunctionalDeviceObject,
+                 (const KSFILTER_DESCRIPTOR *)(Context + 128),
                  (PWSTR)L"GLOBAL",
                  0LL,
                  8u,
@@ -31,7 +31,7 @@ __int64 __fastcall FilterCreateFilterFactory(__int64 a1)
                  &FilterFactory);
       if ( inited >= 0 )
       {
-        *(_QWORD *)(v1 + 120) = FilterFactory;
+        *((_QWORD *)Context + 15) = FilterFactory;
       }
     }
   }

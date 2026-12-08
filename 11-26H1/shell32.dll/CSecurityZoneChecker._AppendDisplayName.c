@@ -13,12 +13,18 @@ __int64 __fastcall CSecurityZoneChecker::_AppendDisplayName(__int64 a1, _WORD *a
 
   if ( Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(a3) )
   {
-    return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(a3, a2);
+    return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
+             (PROPVARIANT *)a3,
+             a2);
   }
-  result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(a3, L"\n");
+  result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
+             (PROPVARIANT *)a3,
+             L"\n");
   if ( (int)result >= 0 )
   {
-    return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(a3, a2);
+    return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
+             (PROPVARIANT *)a3,
+             a2);
   }
   return result;
 }

@@ -78,7 +78,7 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
     _InterlockedOr(v11, 0);
     memset_0(&v13.8, 0, sizeof(v13.8));
     RtlpCopyAffinityEx(&v13, v13.Size, &KiForceIdleUnparkRestoreMask);
-    RtlOrAffinityEx(&v13, (struct _KAFFINITY_EX *)KiForceIdleSoftParkRestoreMask, (__int64)&v13);
+    RtlOrAffinityEx(&v13, (struct _KAFFINITY_EX *)KiForceIdleSoftParkRestoreMask, &v13);
   }
   if ( !v3 )
   {
@@ -96,7 +96,7 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   for ( KiForceIdlePendingDpcCount = v5; v6 < (unsigned int)KeNumberProcessors_0; ++v6 )
   {
     Prcb = KeGetPrcb(v6);
-    if ( KiCheckPrcbAffinityEx(&v13, Prcb) )
+    if ( KiCheckPrcbAffinityEx(&v13, (struct _KPRCB *)Prcb) )
     {
       if ( v8 == KeGetCurrentPrcb() )
       {
@@ -115,7 +115,7 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
       {
         do
         {
-          KeYieldProcessorEx(v12);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)v12);
         }
         while ( *(_QWORD *)(Prcb + 48) );
       }

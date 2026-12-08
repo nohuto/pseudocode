@@ -17,7 +17,7 @@ _QWORD *__fastcall xxxRedrawForSetLPITEMInfo(__int64 **a1, __int64 *a2)
 {
   __int64 v4; // rdi
   __int64 *ThreadWin32Thread; // rax
-  __int64 v6; // rcx
+  __int64 *v6; // rcx
   __int64 v7; // rdi
   __int64 v8; // rbx
   __int64 *v9; // rax
@@ -27,7 +27,7 @@ _QWORD *__fastcall xxxRedrawForSetLPITEMInfo(__int64 **a1, __int64 *a2)
   int v13; // edi
   __int64 v14; // rbx
   void *v15; // rax
-  __int64 v16; // rcx
+  __int64 *v16; // rcx
   __int64 v17; // [rsp+20h] [rbp-10h] BYREF
   __int64 v18; // [rsp+28h] [rbp-8h] BYREF
 
@@ -40,12 +40,12 @@ _QWORD *__fastcall xxxRedrawForSetLPITEMInfo(__int64 **a1, __int64 *a2)
   v17 = gSmartObjNullRef;
   v18 = *(_QWORD *)(v4 + 1520);
   *(_QWORD *)(v4 + 1520) = &v18;
-  v6 = (__int64)a1[2];
+  v6 = a1[2];
   if ( !v6 )
   {
-    v6 = **a1;
+    v6 = (__int64 *)**a1;
   }
-  v7 = MNGetPopupFromMenu(v6, 0LL);
+  v7 = MNGetPopupFromMenu((__int64)v6, 0LL);
   if ( v7 != *(_QWORD *)v17 )
   {
     if ( v17 != gSmartObjNullRef && !--*(_DWORD *)(v17 + 8) )
@@ -68,12 +68,12 @@ _QWORD *__fastcall xxxRedrawForSetLPITEMInfo(__int64 **a1, __int64 *a2)
   if ( *(_QWORD *)v17 )
   {
     xxxMNUpdateShownMenu(&v17, a2, 1u);
-    v16 = (__int64)a1[2];
+    v16 = a1[2];
     if ( !v16 )
     {
-      v16 = **a1;
+      v16 = (__int64 *)**a1;
     }
-    if ( (unsigned int)MNGetpItemIndex(v16, (__int64)a2) == -1 )
+    if ( (unsigned int)MNGetpItemIndex((__int64)v16, (__int64)a2) == -1 )
     {
       return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(&v17);
     }

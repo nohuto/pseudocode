@@ -35,7 +35,7 @@ __int64 __fastcall CListViewHost::OnSettingsSave(CListViewHost *this, struct IPr
     v11 = "OnSettingsSave";
     v12 = 2455;
     wil::ThreadErrorContext::ThreadErrorContext((wil::ThreadErrorContext *)v7);
-    Microsoft::WRL::ComPtr<IPropertyBag>::operator=((__int64 *)this + 45, (__int64)a2);
+    Microsoft::WRL::ComPtr<IPropertyBag>::operator=((__int64 *)this + 45, a2);
     v5 = IconLayoutEngine::FlushDataModelAndSave((CListViewHost *)((char *)this + 136));
     v6 = v5;
     if ( v5 >= 0 )

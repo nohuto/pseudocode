@@ -187,7 +187,7 @@ LABEL_3:
               v25 = RtlQueryWnfStateData(
                       &ChangeStamp,
                       WNF_SHEL_APPLICATION_SPATIAL_INFO_UPDATE,
-                      CExclusiveModeListener::SpatialApplicationInfoUpdateCallback,
+                      (PWNF_USER_CALLBACK)CExclusiveModeListener::SpatialApplicationInfoUpdateCallback,
                       this,
                       0LL);
               updated = v25 | 0x10000000;
@@ -197,7 +197,7 @@ LABEL_3:
                         (PWNF_USER_SUBSCRIPTION *)this + 44,
                         WNF_SHEL_APPLICATION_SPATIAL_INFO_UPDATE,
                         ChangeStamp,
-                        CExclusiveModeListener::SpatialApplicationInfoUpdateCallback,
+                        (PWNF_USER_CALLBACK)CExclusiveModeListener::SpatialApplicationInfoUpdateCallback,
                         this,
                         0LL,
                         0,
@@ -209,7 +209,7 @@ LABEL_3:
                   v27 = RtlQueryWnfStateData(
                           &ChangeStamp,
                           WNF_HOLO_SHELL_STATE_INTERACTIVE_USER,
-                          CExclusiveModeListener::HoloshellStateChangeCallback,
+                          (PWNF_USER_CALLBACK)CExclusiveModeListener::HoloshellStateChangeCallback,
                           this,
                           0LL);
                   updated = v27 | 0x10000000;
@@ -219,7 +219,7 @@ LABEL_3:
                             (PWNF_USER_SUBSCRIPTION *)this + 45,
                             WNF_HOLO_SHELL_STATE_INTERACTIVE_USER,
                             ChangeStamp,
-                            CExclusiveModeListener::HoloshellStateChangeCallback,
+                            (PWNF_USER_CALLBACK)CExclusiveModeListener::HoloshellStateChangeCallback,
                             this,
                             0LL,
                             0,

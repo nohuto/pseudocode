@@ -78,7 +78,7 @@ __int64 __fastcall MiChargeCommit(ULONG_PTR *a1, unsigned __int64 a2, char a3)
         }
       }
     }
-    v9 = MiChargeCommitSlow((__int64)a1, a2, a3, (__int64)CurrentPrcb);
+    v9 = MiChargeCommitSlow((__int64)a1, a2, a3, CurrentPrcb);
     if ( v9 >= 0 )
     {
       return 1LL;

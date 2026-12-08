@@ -17,14 +17,5 @@ __int64 __fastcall RtlpLogSetLastWin32ErrorEvent(int a1)
   v3 = a1;
   v2[1] = 4LL;
   v2[0] = &v3;
-  return EtwpEventWriteFull(
-           g_hUserDiagnosticProvider,
-           (__int64)&SetLastWin32ErrorEvent,
-           0LL,
-           0,
-           0,
-           0LL,
-           0LL,
-           1u,
-           (__int64)v2);
+  return EtwpEventWriteFull(g_hUserDiagnosticProvider, &SetLastWin32ErrorEvent, 0LL, 0, 0, 0LL, 0LL, 1u, (__int64)v2);
 }

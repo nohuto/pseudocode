@@ -390,7 +390,7 @@ LABEL_34:
           }
           if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
           {
-            ObpDeferObjectDeletion(v34);
+            ObpDeferObjectDeletion((LIST_ENTRY *)v34);
           }
           else
           {
@@ -428,7 +428,7 @@ LABEL_34:
     v41 = 0;
   }
   v90 = v41;
-  IopResetEvent((__int64)v19);
+  IopResetEvent(v19);
   if ( v10 != FileTrackingInformation )
   {
     v42 = (IRP *)IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, v41 ^ 1u);
@@ -581,7 +581,7 @@ LABEL_34:
           }
           if ( *(_WORD *)(v60 + 20) == 92 || *(_QWORD *)(v60 + 8) )
           {
-            v72 = IopOpenLinkOrRenameTarget(&Handle, v43, v60, (struct _FILE_OBJECT *)SiloContext);
+            v72 = IopOpenLinkOrRenameTarget(&Handle, (IRP *)v43, v60, (struct _FILE_OBJECT *)SiloContext);
             v18 = v72;
             v55 = v90;
             if ( v72 < 0 )
@@ -757,7 +757,7 @@ LABEL_101:
           {
             v83 = v82 + 1;
             v103 = 0LL;
-            v18 = IopAllocateFileObjectExtension((__int64)SiloContext, &v103, 0);
+            v18 = IopAllocateFileObjectExtension((PFILE_OBJECT)SiloContext, &v103, 0);
             if ( v18 >= 0 )
             {
               *((_DWORD *)v103 + 22) = v83;
@@ -798,7 +798,7 @@ LABEL_102:
               v58 = v95;
               goto LABEL_112;
             }
-            v18 = IopWaitForSynchronousIo((PIRP)v43, (unsigned int *)SiloContext, v56);
+            v18 = IopWaitForSynchronousIo((PIRP)v43, (PFILE_OBJECT)SiloContext, v56);
           }
           else
           {

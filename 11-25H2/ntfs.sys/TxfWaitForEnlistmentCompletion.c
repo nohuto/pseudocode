@@ -18,9 +18,9 @@ __int64 __fastcall TxfWaitForEnlistmentCompletion(__int64 a1, __int64 a2, _BYTE 
   unsigned __int32 v11; // ebx
   _BYTE *v12; // rdi
   _DWORD *v13; // rax
-  __int64 v15; // [rsp+48h] [rbp+10h] BYREF
+  CLFS_WRITE_ENTRY v15; // [rsp+48h] [rbp+10h] BYREF
 
-  v15 = a2;
+  v15.Buffer = (PVOID)a2;
   if ( !*(_QWORD *)(a2 + 392) )
   {
     PoolWithTag = (_KEVENT *)ExAllocatePoolWithTag(NonPagedPoolNx, 0x18uLL, 'WfxT');

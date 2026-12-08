@@ -10,7 +10,7 @@
  *     ??$_Traits_find@U?$char_traits@G@std@@@std@@YA_KQEBG_K101@Z
  */
 
-__int64 __fastcall std::wstring::find(_QWORD *a1, unsigned __int16 *a2)
+__int64 __fastcall std::wstring::find(struct _SP_DEVINFO_DATA *a1, unsigned __int16 *a2)
 {
   unsigned __int64 v2; // rax
   unsigned __int64 v3; // r10
@@ -21,10 +21,10 @@ __int64 __fastcall std::wstring::find(_QWORD *a1, unsigned __int16 *a2)
     ++v2;
   }
   while ( a2[v2] );
-  v3 = a1[2];
-  if ( a1[3] > 7uLL )
+  v3 = *(_QWORD *)&a1->ClassGuid.Data4[4];
+  if ( a1->Reserved > 7 )
   {
-    a1 = (_QWORD *)*a1;
+    a1 = *(struct _SP_DEVINFO_DATA **)&a1->cbSize;
   }
   return std::_Traits_find<std::char_traits<unsigned short>>((__int64)a1, v3, 0LL, a2, v2);
 }

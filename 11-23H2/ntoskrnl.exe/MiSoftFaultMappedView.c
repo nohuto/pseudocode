@@ -24,7 +24,7 @@ void __fastcall MiSoftFaultMappedView(__int64 a1)
   __int64 v4; // rax
   __int64 v5; // r12
   int v6; // r14d
-  unsigned __int64 *v7; // rdx
+  _KPROCESS *v7; // rdx
   __int64 v8; // rcx
   __int64 v9; // rax
   __int64 *v10; // rdi
@@ -32,7 +32,7 @@ void __fastcall MiSoftFaultMappedView(__int64 a1)
   ULONG_PTR v12; // rsi
   unsigned __int64 v13; // rcx
   unsigned __int64 v14; // rbx
-  _DWORD *v15; // rax
+  unsigned __int64 *v15; // rax
   ULONG_PTR v16; // rax
   __int64 v17; // r8
   ULONG_PTR v18; // rbx
@@ -54,7 +54,7 @@ void __fastcall MiSoftFaultMappedView(__int64 a1)
   unsigned __int64 v34; // [rsp+40h] [rbp-C0h]
   __int128 v35; // [rsp+48h] [rbp-B8h] BYREF
   ULONG_PTR v36; // [rsp+58h] [rbp-A8h]
-  unsigned __int64 *v37; // [rsp+60h] [rbp-A0h]
+  _KPROCESS *v37; // [rsp+60h] [rbp-A0h]
   ULONG_PTR v38; // [rsp+68h] [rbp-98h]
   __int64 v39[16]; // [rsp+70h] [rbp-90h] BYREF
 
@@ -76,7 +76,7 @@ void __fastcall MiSoftFaultMappedView(__int64 a1)
   }
   v5 = *(_QWORD *)(*(_QWORD *)v4 + 32LL);
   v6 = 0;
-  v7 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+  v7 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
   v32 = 0;
   v34 = 0LL;
   v37 = v7;
@@ -96,7 +96,7 @@ void __fastcall MiSoftFaultMappedView(__int64 a1)
   v14 = 8 * v13 - 0x98000000000LL;
   v38 = v14;
   *(_QWORD *)&v35 = v7;
-  BYTE12(v35) = MiLockWorkingSetShared((__int64)v7);
+  BYTE12(v35) = MiLockWorkingSetShared(v7);
   if ( v12 > v14 )
   {
     goto LABEL_65;
@@ -112,8 +112,10 @@ LABEL_59:
     }
     if ( v6
       && (v6 & 8) == 0
-      && ((v37[23] & 7) == 2 ? (v15 = &unk_140C6A240) : (v15 = v37 + 24),
-          (*v15 & 0x40000000) != 0 || KeShouldYieldProcessor()) )
+      && ((v37->Affinity.StaticBitmap[12] & 7) == 2
+        ? (v15 = (unsigned __int64 *)&unk_140C6A240)
+        : (v15 = &v37->Affinity.StaticBitmap[13]),
+          (*(_DWORD *)v15 & 0x40000000) != 0 || KeShouldYieldProcessor()) )
     {
       v24 = 1;
     }
@@ -155,7 +157,7 @@ LABEL_48:
     {
       MiUnlockFaultWorkingSet((__int64)&v35, v25);
       v26 = (*(_DWORD *)(a1 + 48) >> 12) & 0x7F;
-      MiLockWorkingSetShared((__int64)v37);
+      MiLockWorkingSetShared(v37);
     }
     else
     {

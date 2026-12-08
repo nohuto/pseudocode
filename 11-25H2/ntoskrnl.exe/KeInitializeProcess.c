@@ -39,7 +39,7 @@ __int64 __fastcall KeInitializeProcess(
   unsigned __int16 *v9; // rsi
   __int64 v11; // rcx
   __int64 v12; // r15
-  __int64 v14; // rbx
+  unsigned __int64 v14; // rbx
   char *v15; // rcx
   __int16 v16; // ax
   _KPROCESS_AVAILABLE_CPU_STATE *v17; // r13
@@ -51,7 +51,7 @@ __int64 __fastcall KeInitializeProcess(
   __int64 v23; // rcx
   _KAB_UM_PROCESS_TREE *v24; // r13
   __int64 v25; // r8
-  __int128 v26; // xmm1
+  struct _GROUP_AFFINITY v26; // xmm1
   unsigned __int16 v27; // dx
   unsigned __int64 v28; // r8
   int SecureProcess; // r12d
@@ -73,9 +73,9 @@ __int64 __fastcall KeInitializeProcess(
   unsigned __int64 v46; // rcx
   int v47; // [rsp+20h] [rbp-50h] BYREF
   size_t Size; // [rsp+28h] [rbp-48h]
-  __int128 v49; // [rsp+30h] [rbp-40h] BYREF
-  __int128 v50; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v51; // [rsp+50h] [rbp-20h] BYREF
+  struct _GROUP_AFFINITY v49; // [rsp+30h] [rbp-40h] BYREF
+  struct _GROUP_AFFINITY v50; // [rsp+40h] [rbp-30h] BYREF
+  struct _GROUP_AFFINITY v51; // [rsp+50h] [rbp-20h] BYREF
 
   v9 = a5;
   v11 = (unsigned __int16)KiMaximumGroups;
@@ -86,7 +86,7 @@ __int64 __fastcall KeInitializeProcess(
   v14 = 8 * v11 + 8;
   LOWORD(v47) = v11;
   Size = 8 * v11;
-  *(_QWORD *)&v49 = v14;
+  v49.Mask = v14;
   a1->BasePriority = a2;
   if ( (a8 & 1) != 0 )
   {
@@ -111,13 +111,13 @@ __int64 __fastcall KeInitializeProcess(
   v20 = Size;
   a1->AvailableCpuState = v17;
   v21 = (struct _KAFFINITY_EX *)&v17[1];
-  v22 = (_KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *)((char *)&v17[1] + v49);
+  v22 = (_KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *)((char *)&v17[1] + v49.Mask);
   v21->Reserved = 0;
   v21->Count = 1;
   v21->Size = v19;
   memset_0(&v21->8, 0, v20);
   KiCopyAffinityEx(v21, v21->Size, a4);
-  KiInitializeProcessAvailableCpuState((__int64)a1->AvailableCpuState, (__int64)v21, (__int64)a1);
+  KiInitializeProcessAvailableCpuState(a1->AvailableCpuState, (__int64)v21, (__int64)a1);
   v23 = (__int64)v22;
   a1->IdealProcessorAssignmentBlock = v22;
   v24 = (_KAB_UM_PROCESS_TREE *)&v22[1];
@@ -141,7 +141,7 @@ __int64 __fastcall KeInitializeProcess(
     v26 = v51;
   }
   v49 = v26;
-  KeSetGroupMaskProcess((__int64)a1, &v49);
+  KeSetGroupMaskProcess(a1, &v49);
   a1->PrimaryGroup = v12;
   a1->ProfileListHead.Blink = &a1->ProfileListHead;
   a1->ProfileListHead.Flink = &a1->ProfileListHead;
@@ -154,7 +154,7 @@ __int64 __fastcall KeInitializeProcess(
   if ( !a5 )
   {
     v49 = 0LL;
-    WORD4(v49) = v12;
+    v49.Group = v12;
     if ( (unsigned __int16)v12 >= a4->Count )
     {
       v46 = v28;
@@ -163,8 +163,8 @@ __int64 __fastcall KeInitializeProcess(
     {
       v46 = a4->Bitmap[v12];
     }
-    *(_QWORD *)&v49 = v46;
-    v9 = (unsigned __int16 *)KeSelectNodeForAffinity((__int64)&v49);
+    v49.Mask = v46;
+    v9 = (unsigned __int16 *)KeSelectNodeForAffinity(&v49);
   }
   SecureProcess = 0;
   a1->IdealGlobalNode = *v9;
@@ -179,17 +179,17 @@ __int64 __fastcall KeInitializeProcess(
       v49 = 0LL;
       v32 = *((_QWORD *)&KeNodeBlock + NextNode);
       KeAndGroupMasks((__int128 *)(v32 + 16), &v50, &v49);
-      if ( !(unsigned int)KeIsEmptyGroupMask((unsigned __int64 *)&v49)
+      if ( !(unsigned int)KeIsEmptyGroupMask(&v49.Mask)
         && ((*(_BYTE *)(v32 + 10) & 1) == v30 || (unsigned __int16 *)v32 == v9) )
       {
-        while ( !(unsigned int)KeIsEmptyGroupMask((unsigned __int64 *)&v49) )
+        while ( !(unsigned int)KeIsEmptyGroupMask(&v49.Mask) )
         {
           FirstSetRightGroupMask = KeFindFirstSetRightGroupMask((__int64 *)&v49);
-          KiSetIdealNodeProcessByGroup((__int64)a1, (_WORD *)v32, FirstSetRightGroupMask);
+          KiSetIdealNodeProcessByGroup(a1, (_WORD *)v32, FirstSetRightGroupMask);
           KeClearBitGroupMask((signed __int64 *)&v49, FirstSetRightGroupMask);
           KeClearBitGroupMask((signed __int64 *)&v50, v34);
         }
-        if ( (unsigned int)KeIsEmptyGroupMask((unsigned __int64 *)&v50) )
+        if ( (unsigned int)KeIsEmptyGroupMask(&v50.Mask) )
         {
           break;
         }
@@ -197,7 +197,7 @@ __int64 __fastcall KeInitializeProcess(
       NextNode = MmGetNextNode(*v9, &v47);
     }
     while ( NextNode != -1 );
-    if ( (unsigned int)KeIsEmptyGroupMask((unsigned __int64 *)&v50) )
+    if ( (unsigned int)KeIsEmptyGroupMask(&v50.Mask) )
     {
       break;
     }

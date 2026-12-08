@@ -14,7 +14,7 @@ int __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_46c2733e2687
   __int64 v4; // r9
   DWORD dwindex; // [rsp+48h] [rbp+10h] BYREF
 
-  v2 = SetWindowsHookExW(13, HostAppEnvironment::s_LowLevelKeyboardProc, &_ImageBase, 0);
+  v2 = SetWindowsHookExW(13, HostAppEnvironment::s_LowLevelKeyboardProc, (HINSTANCE)&_ImageBase, 0);
   v3 = v2;
   if ( v2 )
   {

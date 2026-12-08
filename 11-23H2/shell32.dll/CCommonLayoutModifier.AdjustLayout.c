@@ -173,7 +173,7 @@ __int64 __fastcall CCommonLayoutModifier::AdjustLayout(
               pv = v26;
               if ( v26 )
               {
-                v15 = (void *)CStreamWithLayoutType::CStreamWithLayoutType((__int64)v26, v31, (__int64)v25);
+                v15 = (void *)CStreamWithLayoutType::CStreamWithLayoutType((__int64)v26, v31, v25);
               }
               if ( v15 )
               {

@@ -85,7 +85,7 @@ __int64 __fastcall RedirDrawStream(
       }
     }
   }
-  v19 = EngDrawStream(a1, (__int64)a2, a3, (__int64)a4, (int)a5, (int *)a6, a7, (__int64)a8, v13);
+  v19 = EngDrawStream(a1, (__int64)a2, a3, (__int64)a4, (int)a5, a6, a7, (__int64)a8, v13);
   REDIROPEN::~REDIROPEN(&v23);
   REDIROPEN::~REDIROPEN(&v24);
   return v19;

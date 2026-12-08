@@ -29,12 +29,12 @@ NTSTATUS TpAllocWait(
   unsigned int Flags; // r9d
   _TP_POOL *Pool; // rcx
   int v12; // eax
-  __int64 v13; // r15
+  _TP_POOL *v13; // r15
   unsigned __int8 *p_IdealProcessor; // r12
   unsigned __int8 Number; // cl
   int v16; // r13d
   unsigned __int16 Group; // r9
-  unsigned int ActiveProcessorCount; // eax
+  unsigned int SelectedCpuSetCount; // eax
   unsigned int i; // edx
   __int64 v20; // rax
   __int64 v21; // rax
@@ -99,7 +99,7 @@ NTSTATUS TpAllocWait(
       {
         TppCleanupGroupAddMember((__int64)Heap);
       }
-      v13 = (__int64)Heap->Timer.Work.CleanupGroupMember.Pool;
+      v13 = Heap->Timer.Work.CleanupGroupMember.Pool;
       Heap->Direct.Callback = (void (__fastcall *)(_TP_CALLBACK_INSTANCE *, _TP_DIRECT *, void *, _IO_STATUS_BLOCK *))TppWaitCompletion;
       WaitCompletionPacket = 0;
       p_IdealProcessor = &Heap->Direct.IdealProcessor;
@@ -109,23 +109,23 @@ NTSTATUS TpAllocWait(
         v16 = TppNumberNodes;
         LOBYTE(WorkerFactoryInformation) = Number;
         Group = NtCurrentTeb()->CurrentIdealProcessor.Group;
-        ActiveProcessorCount = *(_DWORD *)(v13 + 440);
+        SelectedCpuSetCount = v13->SelectedCpuSetCount;
         v25 = Group;
-        if ( !ActiveProcessorCount )
+        if ( !SelectedCpuSetCount )
         {
-          ActiveProcessorCount = SharedUserData.ActiveProcessorCount;
+          SelectedCpuSetCount = SharedUserData.ActiveProcessorCount;
         }
-        if ( *(_DWORD *)(v13 + 424) != ActiveProcessorCount )
+        if ( v13->LastProcCount != SelectedCpuSetCount )
         {
-          RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(v13 + 72));
+          RtlAcquireSRWLockExclusive(&v13->Lock);
           TppAdjustRunningThreadGoalWithLock(v13);
-          RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(v13 + 72));
+          RtlReleaseSRWLockExclusive(&v13->Lock);
           Number = WorkerFactoryInformation;
           Group = v25;
         }
         for ( i = 0; i < TppNumberNodes; ++i )
         {
-          v20 = *(_QWORD *)(v13 + 48) + 16LL * (TppMaximumGroups * i + Group);
+          v20 = (__int64)&v13->ProximityInfo[TppMaximumGroups * i + Group];
           if ( *(_WORD *)(v20 + 8) == Group )
           {
             v21 = *(_QWORD *)v20;

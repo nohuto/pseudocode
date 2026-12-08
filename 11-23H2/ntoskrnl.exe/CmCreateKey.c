@@ -29,7 +29,7 @@
 __int64 __fastcall CmCreateKey(
         HANDLE *a1,
         int a2,
-        ULONG_PTR a3,
+        POBJECT_ATTRIBUTES a3,
         __int64 a4,
         __m128i *a5,
         int a6,
@@ -45,13 +45,13 @@ __int64 __fastcall CmCreateKey(
   unsigned __int16 v16; // dx
   __int64 v17; // rax
   __int64 v18; // rcx
-  unsigned __int64 v19; // rcx
+  unsigned __int64 ObjectName; // rcx
   unsigned __int64 v20; // rdx
   unsigned __int16 v21; // ax
   struct _PRIVILEGE_SET *TransientPoolWithQuota; // rax
   struct _PRIVILEGE_SET *v23; // r14
   int v24; // ebx
-  void *v25; // rax
+  HANDLE RootDirectory; // rax
   POBJECT_TYPE *v26; // rbx
   _EJOB *CurrentSilo; // rax
   _QWORD *v28; // rax
@@ -65,14 +65,14 @@ __int64 __fastcall CmCreateKey(
   PVOID Object; // [rsp+58h] [rbp-220h] BYREF
   PPRIVILEGE_SET Privileges; // [rsp+60h] [rbp-218h]
   size_t Size; // [rsp+68h] [rbp-210h]
-  __m128i v40; // [rsp+70h] [rbp-208h] BYREF
+  UNICODE_STRING v40; // [rsp+70h] [rbp-208h] BYREF
   __int64 v41; // [rsp+80h] [rbp-1F8h]
   HANDLE *v42; // [rsp+88h] [rbp-1F0h]
   __m128i v43; // [rsp+90h] [rbp-1E8h]
   __m128i v44; // [rsp+A0h] [rbp-1D8h]
   void *Src; // [rsp+B0h] [rbp-1C8h]
   HANDLE *v46; // [rsp+B8h] [rbp-1C0h]
-  ULONG_PTR v47; // [rsp+C0h] [rbp-1B8h]
+  POBJECT_ATTRIBUTES v47; // [rsp+C0h] [rbp-1B8h]
   _DWORD *v48; // [rsp+C8h] [rbp-1B0h]
   __m128i v49; // [rsp+D0h] [rbp-1A8h]
   _OWORD v50[19]; // [rsp+E0h] [rbp-198h] BYREF
@@ -174,21 +174,21 @@ __int64 __fastcall CmCreateKey(
         }
         *(_DWORD *)v18 = *(_DWORD *)v18;
       }
-      if ( (a3 & 3) != 0 )
+      if ( ((unsigned __int8)a3 & 3) != 0 )
       {
         ExRaiseDatatypeMisalignment();
       }
-      v19 = *(_QWORD *)(a3 + 16);
-      v42 = (HANDLE *)v19;
+      ObjectName = (unsigned __int64)a3->ObjectName;
+      v42 = (HANDLE *)ObjectName;
       v49 = 0LL;
-      if ( v19 >= 0x7FFFFFFF0000LL )
+      if ( ObjectName >= 0x7FFFFFFF0000LL )
       {
-        v19 = 0x7FFFFFFF0000LL;
+        ObjectName = 0x7FFFFFFF0000LL;
       }
-      v49.m128i_i32[0] = *(_DWORD *)v19;
-      v20 = *(_QWORD *)(v19 + 8);
+      v49.m128i_i32[0] = *(_DWORD *)ObjectName;
+      v20 = *(_QWORD *)(ObjectName + 8);
       v49.m128i_i64[1] = v20;
-      v40 = v49;
+      v40 = (UNICODE_STRING)v49;
       v21 = _mm_cvtsi128_si32(v49);
       if ( v21 )
       {
@@ -201,14 +201,14 @@ __int64 __fastcall CmCreateKey(
           MEMORY[0x7FFFFFFF0000] = 0;
         }
       }
-      if ( (v40.m128i_i8[0] & 1) != 0 )
+      if ( (v40.Length & 1) != 0 )
       {
         v24 = -1073741811;
         v12 = v34;
         goto LABEL_45;
       }
-      v25 = *(void **)(a3 + 8);
-      Handle = v25;
+      RootDirectory = a3->RootDirectory;
+      Handle = RootDirectory;
     }
     else
     {
@@ -216,13 +216,13 @@ __int64 __fastcall CmCreateKey(
       {
         v43 = *a5;
       }
-      v40 = *(__m128i *)*(_QWORD *)(a3 + 16);
-      v25 = *(void **)(a3 + 8);
-      Handle = v25;
+      v40 = *a3->ObjectName;
+      RootDirectory = a3->RootDirectory;
+      Handle = RootDirectory;
     }
     if ( CmpTraceRoutine )
     {
-      if ( v25 )
+      if ( RootDirectory )
       {
         v31 = KeGetCurrentThread()->PreviousMode;
         Object = 0LL;
@@ -242,7 +242,15 @@ __int64 __fastcall CmCreateKey(
       *((_QWORD *)&v50[4] + 1) = a8;
       v26 = CmKeyObjectType;
       CurrentSilo = PsGetCurrentSilo();
-      v24 = ObOpenObjectByNameEx(a3, (__int64)v26, PreviousMode, 0LL, v11, (__int64)v50, CurrentSilo, &Handle);
+      v24 = ObOpenObjectByNameEx(
+              (__int64)a3,
+              (POBJECT_TYPE)v26,
+              PreviousMode,
+              0LL,
+              v11,
+              (__int64)v50,
+              CurrentSilo,
+              &Handle);
       if ( v24 >= 0 )
       {
         *v10 = Handle;
@@ -263,7 +271,7 @@ __int64 __fastcall CmCreateKey(
   {
     if ( HvShutdownComplete && (PopShutdownCleanly & 8) != 0 )
     {
-      KeBugCheckEx(0x51u, 0xEuLL, 1uLL, a3, 0LL);
+      KeBugCheckEx(0x51u, 0xEuLL, 1uLL, (ULONG_PTR)a3, 0LL);
     }
     v24 = -1073741431;
   }

@@ -100,7 +100,7 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::GetF
   }
   else
   {
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 66);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)this + 66);
     *v6 = 0LL;
     v7 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v57 = v7;

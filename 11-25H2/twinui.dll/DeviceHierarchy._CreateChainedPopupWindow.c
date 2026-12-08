@@ -34,7 +34,7 @@ __int64 __fastcall DeviceHierarchy::_CreateChainedPopupWindow(
     v5 = v7(v6, 0LL, &v9);
     if ( v5 >= 0 )
     {
-      if ( (unsigned int)(LoadStringW(&_ImageBase, 0x2535u, Buffer, 255) - 1) <= 0xFE )
+      if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x2535u, Buffer, 255) - 1) <= 0xFE )
       {
         v5 = (*(__int64 (__fastcall **)(struct IPopupWindow *, WCHAR *))(*(_QWORD *)v9 + 32LL))(v9, Buffer);
         if ( v5 >= 0 )

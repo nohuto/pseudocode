@@ -185,7 +185,7 @@ __int64 __fastcall CDrawingContext::PushLocalSpaceClipAndAlphaInternal(
   {
     goto LABEL_30;
   }
-  if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start) )
+  if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start) )
   {
     v63 = *(__int64 **)(v7 + 8);
     if ( v63 )

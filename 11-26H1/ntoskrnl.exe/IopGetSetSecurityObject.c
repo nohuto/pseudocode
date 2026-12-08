@@ -109,7 +109,7 @@ LABEL_40:
             }
             *(_QWORD *)(v13 + 272) = ObjectsSecurityDescriptor;
             ExReleaseResourceLite(&IopSecurityResource);
-            KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+            KiLeaveCriticalRegionUnsafe(CurrentThread);
           }
         }
         return FinalStatus;
@@ -139,7 +139,7 @@ LABEL_40:
           __fastfail(0xEu);
         }
         ExReleaseResourceLite(&IopSecurityResource);
-        KiLeaveCriticalRegionUnsafe((__int64)v37);
+        KiLeaveCriticalRegionUnsafe(v37);
         v39 = Length;
         goto LABEL_46;
     }
@@ -203,7 +203,7 @@ LABEL_40:
     LOBYTE(ObjectsSecurityDescriptor) = 0;
     v18 = 1;
   }
-  IopResetEvent((__int64)v12);
+  IopResetEvent(v12);
   RelatedDeviceObject = IoGetRelatedDeviceObject(v12);
   Irp = IopAllocateIrpExReturn((__int64)RelatedDeviceObject, RelatedDeviceObject->StackSize, v18);
   v23 = (IRP *)Irp;
@@ -289,7 +289,7 @@ LABEL_40:
         __fastfail(0xEu);
       }
       ExReleaseResourceLite(&IopSecurityResource);
-      KiLeaveCriticalRegionUnsafe((__int64)v41);
+      KiLeaveCriticalRegionUnsafe(v41);
       v39 = v26;
 LABEL_46:
       FinalStatus = SeQuerySecurityDescriptorInfo(a3, a4, v39, &ObjectsSecurityDescriptor);

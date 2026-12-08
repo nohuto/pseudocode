@@ -13,5 +13,5 @@ void __fastcall CLayoutFolderEnum::~CLayoutFolderEnum(CLayoutFolderEnum *this)
   *((_QWORD *)this + 1) = &CLayoutFolderEnum::`vftable'{for `CObjectWithSite'};
   CLayoutFolder::Release(*((CLayoutFolder **)this + 4));
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
 }

@@ -49,34 +49,30 @@ __int64 __fastcall PfpVolumePrefetchMetadata(_QWORD *a1, unsigned int a2)
   __int64 v34; // [rsp+70h] [rbp-49h]
   ULONG_PTR v35[2]; // [rsp+80h] [rbp-39h] BYREF
   __int128 v36; // [rsp+90h] [rbp-29h] BYREF
-  _OWORD v37[2]; // [rsp+A0h] [rbp-19h] BYREF
-  __int64 v38; // [rsp+C0h] [rbp+7h]
-  int v39; // [rsp+C8h] [rbp+Fh]
-  unsigned int v40; // [rsp+120h] [rbp+67h]
-  int v42; // [rsp+130h] [rbp+77h] BYREF
-  __int64 v43; // [rsp+138h] [rbp+7Fh] BYREF
+  OBJECT_ATTRIBUTES v37[2]; // [rsp+A0h] [rbp-19h] BYREF
+  unsigned int v38; // [rsp+120h] [rbp+67h]
+  int v40; // [rsp+130h] [rbp+77h] BYREF
+  __int64 v41; // [rsp+138h] [rbp+7Fh] BYREF
 
-  v42 = 0;
-  LODWORD(v43) = 0;
-  v38 = 0LL;
-  v39 = 0;
+  v40 = 0;
+  LODWORD(v41) = 0;
   v3 = 5LL * a2;
   *(_OWORD *)v35 = 0LL;
   v4 = 0LL;
   v36 = 0LL;
   v32 = 0LL;
-  memset(v37, 0, sizeof(v37));
+  memset(v37, 0, 44);
   v5 = (unsigned int *)a1[3];
   v6 = *(_QWORD *)(*a1 + 32LL);
   v33 = a2;
   v7 = *(unsigned __int16 *)(*a1 + 30LL);
   *v5 = 3;
-  v40 = v7;
+  v38 = v7;
   v34 = v3;
   *((_QWORD *)v5 + 1) = (8 * (v7 & 7)) | (unsigned __int64)(*(_DWORD *)(*a1 + 28LL) & 7);
   if ( (*(_DWORD *)(*a1 + 80LL) & 4) != 0 )
   {
-    MmQueryMemoryListInformation((void **)0xFFFFFFFFFFFFFFFFLL, (_OWORD *)a1 + 3, 0xB0u, a2, &v43);
+    MmQueryMemoryListInformation((void **)0xFFFFFFFFFFFFFFFFLL, (_OWORD *)a1 + 3, 0xB0u, a2, &v41);
   }
   v8 = 0LL;
   if ( (*(_DWORD *)(v6 + 8 * v3 + 12) & 0xFFFFFFFE) != 0 )
@@ -151,7 +147,7 @@ LABEL_31:
     {
       v20 = *a1;
       v21 = 0;
-      v43 = 0LL;
+      v41 = 0LL;
       ++*(_DWORD *)(v20 + 88);
       if ( *(_DWORD *)(v4 + 16) )
       {
@@ -162,7 +158,7 @@ LABEL_31:
           {
             break;
           }
-          v22 = v43;
+          v22 = v41;
           v23 = (unsigned int *)(a1 + 4);
           v24 = 0;
           v25 = 0;
@@ -207,7 +203,7 @@ LABEL_42:
             ++v21;
           }
           while ( v21 < *(_DWORD *)(v4 + 16) );
-          v43 = v22;
+          v41 = v22;
           v3 = v34;
           if ( !v25 )
           {
@@ -215,7 +211,7 @@ LABEL_42:
           }
           if ( (unsigned int)PfpCheckPrefetchAbort(a1)
             || (*(_DWORD *)(*a1 + 80LL) & 4) != 0
-            && (unsigned __int64)(a1[6] + a1[7] + PfpGetPageListCount((__int64)(a1 + 11), 0, v40)) < 0x80 )
+            && (unsigned __int64)(a1[6] + a1[7] + PfpGetPageListCount((__int64)(a1 + 11), 0, v38)) < 0x80 )
           {
             goto LABEL_31;
           }
@@ -257,7 +253,7 @@ LABEL_42:
       v13 = (_DWORD *)(*(_QWORD *)(v6 + 8 * v3 + 16) + 48 * v12);
       if ( (*v13 & 2) != 0 )
       {
-        PfpFileSetupObjectAttributes((__int64)a1, (__int64)v13, a2, (__int64)&v36, (__int64)v37, &v42);
+        PfpFileSetupObjectAttributes((__int64)a1, (__int64)v13, a2, (__int64)&v36, v37, &v40);
         v16 = PfpPrefetchDirectoryStream(a1, a1[2] + (v33 << 6), (__int64)v13);
         v14 = v16;
         if ( v16 < 0 )

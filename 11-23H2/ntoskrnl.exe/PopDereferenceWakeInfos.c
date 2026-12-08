@@ -35,7 +35,7 @@ void __fastcall PopDereferenceWakeInfos(unsigned int a1, __int64 *a2)
     }
     while ( v2 );
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v11);
+  KxReleaseQueuedSpinLock(&v11);
   OldIrql = v11.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -49,7 +49,7 @@ void __fastcall PopDereferenceWakeInfos(unsigned int a1, __int64 *a2)
       SchedulerAssist[5] &= v9;
       if ( v10 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

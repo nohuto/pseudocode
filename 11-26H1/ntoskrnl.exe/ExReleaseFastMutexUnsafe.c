@@ -146,7 +146,7 @@ void __stdcall ExReleaseFastMutexUnsafe(PFAST_MUTEX FastMutex)
   signed __int32 v44; // ett
   char Priority; // [rsp+88h] [rbp+10h]
   unsigned __int16 v47; // [rsp+90h] [rbp+18h]
-  __int64 v48; // [rsp+98h] [rbp+20h]
+  struct _KPRCB *v48; // [rsp+98h] [rbp+20h]
 
   v2 = FastMutex;
   FastMutex->Owner = 0LL;
@@ -180,7 +180,7 @@ void __stdcall ExReleaseFastMutexUnsafe(PFAST_MUTEX FastMutex)
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
       }
       CurrentPrcb = KeGetCurrentPrcb();
-      v48 = (__int64)CurrentPrcb;
+      v48 = CurrentPrcb;
       KiAcquireKobjectLockSafe(&p_Event->Header.Lock);
       p_WaitListHead = &v2->Event.Header.WaitListHead;
       v2->Event.Header.SignalState = 1;
@@ -199,7 +199,7 @@ LABEL_27:
               KeAbPreWakeupThread((AutoBoost *)&Next[-27], (struct _KTHREAD *)v2, v10);
             }
           }
-          KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 1, CurrentIrql);
+          KiExitDispatcher(CurrentPrcb, 0LL, 1, 1u, CurrentIrql);
           goto LABEL_29;
         }
         v13 = *(_QWORD *)Flink;
@@ -217,7 +217,7 @@ LABEL_27:
         if ( v15 == 2 )
         {
           *(_BYTE *)(Flink + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(Flink + 24), (_QWORD *)Flink);
+          KiInsertQueueInternal(*(_QWORD *)(Flink + 24), (LIST_ENTRY *)Flink);
 LABEL_26:
           v19 = v2->Event.Header.SignalState - 1;
           v2->Event.Header.SignalState = v19;
@@ -264,19 +264,19 @@ LABEL_23:
       }
       if ( *(_BYTE *)(v17 + 388) == 5 )
       {
-        v16 = KiSignalThread(v48, v17, v47, Flink);
+        v16 = KiSignalThread((__int64)v48, v17, v47, Flink);
         if ( v16 )
         {
           v39 = *(int **)(Flink + 32);
           if ( (*(_BYTE *)v39 & 0x7F) == 2 )
           {
-            KiWaitSatisfyMutant(v39, v17, v48);
+            KiWaitSatisfyMutant(v39, (struct _KTHREAD *)v17, v48);
           }
         }
       }
       v2 = FastMutex;
       *(_QWORD *)(v17 + 64) = 0LL;
-      CurrentPrcb = (struct _KPRCB *)v48;
+      CurrentPrcb = v48;
       ++*(_BYTE *)(Flink + 17);
       if ( !v16 )
       {
@@ -355,7 +355,7 @@ LABEL_29:
         while ( v42 != v41 );
         if ( (v41 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v30);
+          KiRemoveSystemWorkPriorityKick((__int64)v30);
         }
       }
       _enable();
@@ -413,7 +413,7 @@ LABEL_53:
         while ( v44 != v43 );
         if ( (v43 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v37);
+          KiRemoveSystemWorkPriorityKick((__int64)v37);
         }
       }
       _enable();
@@ -427,7 +427,11 @@ LABEL_53:
 LABEL_60:
     if ( (_DWORD)v20 )
     {
-      AutoBoost::KiAbpUnboostThread(*(_QWORD *)(v27 - 48LL * (*(_BYTE *)(v27 + 36) & 0x7F) - 16), v2, v20);
+      AutoBoost::KiAbpUnboostThread(
+        *(volatile signed __int32 **)(v27 - 48LL * (*(_BYTE *)(v27 + 36) & 0x7F) - 16),
+        (__int64)v2,
+        v20,
+        0LL);
     }
   }
   else

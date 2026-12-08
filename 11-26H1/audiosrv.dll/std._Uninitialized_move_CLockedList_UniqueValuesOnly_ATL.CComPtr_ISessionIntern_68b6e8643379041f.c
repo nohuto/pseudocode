@@ -27,7 +27,9 @@ _QWORD *__fastcall std::_Uninitialized_move<CLockedList_UniqueValuesOnly<ATL::CC
     v7 = (char *)a3 - (char *)a1;
     do
     {
-      ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(v3, *v5);
+      ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+        v3,
+        (struct IAudioEndpointVolumeCallback *)*v5);
       v8 = (char *)v5 + v7;
       v3 += 2;
       v9 = *(_DWORD *)((char *)v5 + v7 + v6 + 8);

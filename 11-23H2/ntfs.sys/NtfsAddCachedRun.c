@@ -17,6 +17,7 @@
  *     NtfsTieredLcnLength
  */
 
+// local variable allocation has failed, the output may be wrong!
 char __fastcall NtfsAddCachedRun(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int64 a4, int a5, char a6)
 {
   __int64 v6; // r15
@@ -82,8 +83,7 @@ LABEL_9:
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x4236Au);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, -1073741774, 0, 0, 271210LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal(a1, 0xC0000032, 0LL, 0LL, 271210LL);
   }
   return 0;
 }

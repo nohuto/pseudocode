@@ -36,12 +36,12 @@ __int64 __fastcall CVisual::ProcessInsertChild(
   _QWORD *v10; // r14
   _DWORD *v11; // r15
   _QWORD *v12; // r12
-  CVisual **v13; // r13
+  CMaskBrush ***v13; // r13
   unsigned int v14; // edx
   unsigned __int64 *v15; // r11
-  CVisual *v16; // r12
+  CMaskBrush **v16; // r12
   char v17; // di
-  CMaskBrush *v18; // rbx
+  unsigned __int64 v18; // rbx
   unsigned __int64 v19; // r8
   unsigned __int64 v20; // rcx
   unsigned __int64 *v21; // rax
@@ -51,22 +51,22 @@ __int64 __fastcall CVisual::ProcessInsertChild(
   DWORD v25; // ebx
   DWORD v26; // r15d
   unsigned __int64 v27; // r9
-  CVisual *v28; // rsi
-  __int64 v29; // rbx
+  CMaskBrush **v28; // rsi
+  CMaskBrush *v29; // rbx
   __int64 v30; // r8
   unsigned __int64 *v31; // rdi
   unsigned __int64 v32; // rdx
   int v33; // r8d
   int v34; // eax
-  CVisual *v35; // rax
+  CMaskBrush **v35; // rax
   __int64 (__fastcall *v36)(CResource *); // rax
-  CVisual *v37; // r8
+  CMaskBrush **v37; // r8
   __int64 v38; // rax
   _BYTE *v39; // rdx
   __int64 i; // rcx
   _QWORD ***v41; // rax
   _QWORD **v42; // rax
-  CMaskBrush *v43; // rax
+  unsigned __int64 v43; // rax
   unsigned __int64 v44; // rdx
   __int64 (__fastcall *v45)(__int64, __int64, __int64); // r8
   struct CProcessAttribution *(__fastcall *v46)(CWindowNode *); // rax
@@ -77,7 +77,7 @@ __int64 __fastcall CVisual::ProcessInsertChild(
   CMaskBrush *v51; // rax
   unsigned __int64 v52; // rax
   struct CProcessAttribution *(__fastcall *v53)(CWindowNode *); // rax
-  CVisual *v54; // rax
+  CMaskBrush **v54; // rax
   __int64 v55; // r14
   __int64 v56; // rbx
   char v57; // al
@@ -86,7 +86,7 @@ __int64 __fastcall CVisual::ProcessInsertChild(
   __int64 v60; // rax
   __int64 v61; // rax
   __int64 v62; // rax
-  __int64 v63; // rbx
+  CMaskBrush *v63; // rbx
   __int64 v64; // rcx
   __int64 v65; // rbx
   int v66; // r8d
@@ -115,17 +115,17 @@ __int64 __fastcall CVisual::ProcessInsertChild(
   unsigned __int64 v90; // rdi
   __int64 v91; // rsi
   __int64 v92; // rbx
-  CMaskBrush *v93; // rcx
-  CVisual **v94; // rcx
+  unsigned __int64 v93; // rcx
+  CMaskBrush ***v94; // rcx
   unsigned __int64 v95; // rax
-  void (__fastcall *v96)(CVisual **, _QWORD, CMaskBrush **); // rax
+  CMaskBrush *v96; // rax
   unsigned int v97; // edx
   __int64 v98; // rsi
   unsigned __int64 v99; // rdi
   __int64 v100; // rbx
   unsigned __int64 v101; // rcx
   CResource *v102; // rcx
-  void (__fastcall *v103)(CResource *, __int64, CVisual **); // rax
+  void (__fastcall *v103)(CResource *, __int64, CMaskBrush ***); // rax
   unsigned int v104; // edx
   _QWORD *j; // rcx
   __int64 v106; // r13
@@ -136,8 +136,8 @@ __int64 __fastcall CVisual::ProcessInsertChild(
   bool (__fastcall *v111)(__int64, int); // rax
   bool v112; // al
   unsigned __int64 v113; // rbx
-  CVisual *v114; // rcx
-  CVisual *v115; // rcx
+  CMaskBrush **v114; // rcx
+  CMaskBrush **v115; // rcx
   struct CProcessAttribution *ProcessAttributionNoRef; // rax
   __int64 ProjectedShadowCasters; // rax
   CProjectedShadowCaster **v118; // rdi
@@ -145,7 +145,7 @@ __int64 __fastcall CVisual::ProcessInsertChild(
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
   __int64 v122; // [rsp+88h] [rbp+10h] BYREF
   __int64 v123; // [rsp+90h] [rbp+18h]
-  CVisual **v124; // [rsp+98h] [rbp+20h]
+  CMaskBrush ***v124; // [rsp+98h] [rbp+20h]
 
   v4 = CKeyframeAnimation::IsOfType;
   v5 = *((_DWORD *)a3 + 2);
@@ -193,7 +193,7 @@ __int64 __fastcall CVisual::ProcessInsertChild(
             goto LABEL_5;
           }
         }
-        v13 = *(CVisual ***)(v106 + 8);
+        v13 = *(CMaskBrush ****)(v106 + 8);
         v7 = (unsigned int *)((char *)a2 + 28);
         goto LABEL_8;
       }
@@ -265,23 +265,23 @@ LABEL_12:
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x88980403, 0xC9Du, 0LL);
     return v26;
   }
-  v16 = (CVisual *)this;
+  v16 = this;
   v17 = *((_BYTE *)a3 + 16);
-  if ( v13[11] == (CVisual *)this )
+  if ( v13[11] == this )
   {
     v26 = -2147024809;
     v89 = 560;
     v25 = -2147024809;
     goto LABEL_173;
   }
-  v18 = this[10];
-  if ( ((unsigned __int8)v18 & 2) != 0 )
+  v18 = (unsigned __int64)this[10];
+  if ( (v18 & 2) != 0 )
   {
-    v19 = *(_QWORD *)((unsigned __int64)v18 & 0xFFFFFFFFFFFFFFFCuLL);
+    v19 = *(_QWORD *)(v18 & 0xFFFFFFFFFFFFFFFCuLL);
   }
   else
   {
-    v19 = (unsigned __int8)v18 & 1;
+    v19 = v18 & 1;
   }
   if ( v15 )
   {
@@ -290,7 +290,7 @@ LABEL_12:
       goto LABEL_219;
     }
     v20 = v19 - 1;
-    v21 = (unsigned __int64 *)((unsigned __int64)v18 & 0xFFFFFFFFFFFFFFFCuLL);
+    v21 = (unsigned __int64 *)(v18 & 0xFFFFFFFFFFFFFFFCuLL);
     v4 = (bool (__fastcall *)(__int64, int))(8 * v19 + 8);
     while ( 1 )
     {
@@ -300,11 +300,11 @@ LABEL_12:
       }
       else
       {
-        v22 = (unsigned __int8)v18 & 1;
+        v22 = v18 & 1;
       }
       if ( v20 >= v22 )
       {
-        v21 = (unsigned __int64 *)((unsigned __int64)v18 & 0xFFFFFFFFFFFFFFFCuLL);
+        v21 = (unsigned __int64 *)(v18 & 0xFFFFFFFFFFFFFFFCuLL);
       }
       else
       {
@@ -359,31 +359,31 @@ LABEL_173:
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v25, 0xCA0u, 0LL);
     return v26;
   }
-  (*((void (__fastcall **)(CVisual **))*v13 + 1))(v13);
+  ((void (__fastcall *)(CMaskBrush ***))(*v13)[1])(v13);
   v28 = v13[11];
   if ( !v28 )
   {
     goto LABEL_45;
   }
-  v29 = *((_QWORD *)v28 + 10);
-  v30 = v29 & 2;
-  if ( (v29 & 2) != 0 )
+  v29 = v28[10];
+  v30 = (unsigned __int8)v29 & 2;
+  if ( ((unsigned __int8)v29 & 2) != 0 )
   {
-    v31 = (unsigned __int64 *)(v29 & 0xFFFFFFFFFFFFFFFCuLL);
-    v32 = *(_QWORD *)(v29 & 0xFFFFFFFFFFFFFFFCuLL);
+    v31 = (unsigned __int64 *)((unsigned __int64)v29 & 0xFFFFFFFFFFFFFFFCuLL);
+    v32 = *(_QWORD *)((unsigned __int64)v29 & 0xFFFFFFFFFFFFFFFCuLL);
   }
   else
   {
-    v32 = v29 & 1;
-    v31 = (unsigned __int64 *)(v29 & 0xFFFFFFFFFFFFFFFCuLL);
+    v32 = (unsigned __int8)v29 & 1;
+    v31 = (unsigned __int64 *)((unsigned __int64)v29 & 0xFFFFFFFFFFFFFFFCuLL);
   }
   if ( v32 == 1 )
   {
-    if ( v13 != (CVisual **)v31 )
+    if ( v13 != (CMaskBrush ***)v31 )
     {
       goto LABEL_45;
     }
-    *((_QWORD *)v28 + 10) = 0LL;
+    v28[10] = 0LL;
   }
   else
   {
@@ -395,7 +395,7 @@ LABEL_173:
     v85 = 0LL;
     do
     {
-      if ( v13 == (CVisual **)v31[v85 + 2] )
+      if ( v13 == (CMaskBrush ***)v31[v85 + 2] )
       {
         break;
       }
@@ -407,13 +407,13 @@ LABEL_173:
     {
       goto LABEL_45;
     }
-    if ( (v29 & 2) != 0 )
+    if ( ((unsigned __int8)v29 & 2) != 0 )
     {
       v86 = *v31;
     }
     else
     {
-      v86 = v29 & 1;
+      v86 = (unsigned __int8)v29 & 1;
     }
     if ( v84 < v86 )
     {
@@ -428,7 +428,7 @@ LABEL_173:
         {
           operator delete(v31);
         }
-        *((_QWORD *)v28 + 10) = 0LL;
+        v28[10] = 0LL;
       }
       else
       {
@@ -437,7 +437,7 @@ LABEL_173:
         {
           v113 = v31[(v87 & (v27 - 1)) + 2];
           operator delete(v31);
-          *((_QWORD *)v28 + 10) = v113 | 1;
+          v28[10] = (CMaskBrush *)(v113 | 1);
         }
         else
         {
@@ -452,7 +452,7 @@ LABEL_173:
   }
   if ( (*((_BYTE *)v13 + 106) & 0x40) != 0 )
   {
-    CVisual::DirtyForInvisibleChild(v28, (struct CVisual *)v13, v30, (const char *)v27);
+    CVisual::DirtyForInvisibleChild((CVisual *)v28, (struct CVisual *)v13, v30, (const char *)v27);
     v33 = *((_DWORD *)v13 + 66) + 1;
     if ( (*((_BYTE *)v13 + 107) & 1) == 0 )
     {
@@ -474,13 +474,13 @@ LABEL_173:
         {
           break;
         }
-        v28 = (CVisual *)*((_QWORD *)v28 + 11);
+        v28 = (CMaskBrush **)v28[11];
         if ( v115 )
         {
-          v115 = (CVisual *)*((_QWORD *)v115 + 11);
+          v115 = (CMaskBrush **)v115[11];
           if ( v115 )
           {
-            v115 = (CVisual *)*((_QWORD *)v115 + 11);
+            v115 = (CMaskBrush **)v115[11];
           }
         }
       }
@@ -489,7 +489,7 @@ LABEL_173:
   }
   v35 = *v13;
   v13[11] = 0LL;
-  v36 = (__int64 (__fastcall *)(CResource *))*((_QWORD *)v35 + 2);
+  v36 = (__int64 (__fastcall *)(CResource *))v35[2];
   if ( v36 == CMILCOMBaseWeakRefSource<CResourceDeleter>::InternalRelease )
   {
     CMILCOMBaseWeakRefSource<CResourceDeleter>::InternalRelease((CResource *)v13);
@@ -499,14 +499,14 @@ LABEL_173:
     v36((CResource *)v13);
   }
 LABEL_45:
-  v13[11] = (CVisual *)this;
+  v13[11] = this;
   CVisual::OnOuterTransformChanged((CVisual *)v13);
   *((_BYTE *)v13 + 466) = 1;
   v37 = v13[29];
   if ( *(int *)v37 < 0 )
   {
     v38 = *((unsigned int *)v37 + 1);
-    v39 = (char *)v37 + 8;
+    v39 = v37 + 1;
     for ( i = 0LL; (unsigned int)i < (unsigned int)v38; ++v39 )
     {
       if ( *v39 == 1 )
@@ -545,14 +545,14 @@ LABEL_45:
   {
     return v26;
   }
-  v43 = this[4];
-  if ( ((unsigned __int8)v43 & 2) != 0 )
+  v43 = (unsigned __int64)this[4];
+  if ( (v43 & 2) != 0 )
   {
-    v43 = *(CMaskBrush **)((unsigned __int64)v43 & 0xFFFFFFFFFFFFFFFCuLL);
+    v43 = *(_QWORD *)(v43 & 0xFFFFFFFFFFFFFFFCuLL);
   }
   else
   {
-    LODWORD(v43) = (unsigned __int8)v43 & 1;
+    LODWORD(v43) = v43 & 1;
   }
   v44 = (unsigned __int64)CCachedVisualImage::NotifyOnChanged;
   v45 = CCaptureRenderTarget::NotifyOnChanged;
@@ -563,16 +563,16 @@ LABEL_45:
     v92 = 16LL;
     do
     {
-      v93 = this[4];
-      if ( ((unsigned __int8)v93 & 2) != 0 )
+      v93 = (unsigned __int64)this[4];
+      if ( (v93 & 2) != 0 )
       {
-        v94 = (CVisual **)((unsigned __int64)v93 & 0xFFFFFFFFFFFFFFFCuLL);
+        v94 = (CMaskBrush ***)(v93 & 0xFFFFFFFFFFFFFFFCuLL);
         v95 = (unsigned __int64)*v94;
       }
       else
       {
         v95 = (unsigned __int64)this[4] & 1;
-        v94 = (CVisual **)((unsigned __int64)v93 & 0xFFFFFFFFFFFFFFFCuLL);
+        v94 = (CMaskBrush ***)(v93 & 0xFFFFFFFFFFFFFFFCuLL);
       }
       if ( v90 >= v95 )
       {
@@ -581,31 +581,31 @@ LABEL_45:
       else if ( v95 != 1 )
       {
         _mm_lfence();
-        v94 = *(CVisual ***)(((unsigned __int64)this[4] & 0xFFFFFFFFFFFFFFFCuLL) + v92);
+        v94 = *(CMaskBrush ****)(((unsigned __int64)this[4] & 0xFFFFFFFFFFFFFFFCuLL) + v92);
       }
-      if ( v94 != (CVisual **)this[11] )
+      if ( v94 != (CMaskBrush ***)this[11] )
       {
-        v96 = (void (__fastcall *)(CVisual **, _QWORD, CMaskBrush **))*((_QWORD *)*v94 + 10);
-        if ( (char *)v96 == (char *)CVisualSurface::NotifyOnChanged )
+        v96 = (*v94)[10];
+        if ( v96 == (CMaskBrush *)CVisualSurface::NotifyOnChanged )
         {
           v97 = 6;
-          if ( this != (CMaskBrush **)v94[9] )
+          if ( this != v94[9] )
           {
             v97 = 0;
           }
           CResource::NotifyOnChanged((CResource *)v94, v97, (CMaskBrush *)this);
         }
-        else if ( (char *)v96 == (char *)CCachedVisualImage::NotifyOnChanged )
+        else if ( v96 == (CMaskBrush *)CCachedVisualImage::NotifyOnChanged )
         {
           CResource::NotifyOnChanged((CResource *)v94, 0, (CMaskBrush *)this);
         }
-        else if ( (char *)v96 == (char *)CCaptureRenderTarget::NotifyOnChanged )
+        else if ( v96 == (CMaskBrush *)CCaptureRenderTarget::NotifyOnChanged )
         {
           CCaptureRenderTarget::NotifyOnChanged((__int64)v94, 0LL, (__int64)this);
         }
         else
         {
-          v96(v94, 0LL, this);
+          ((void (__fastcall *)(CMaskBrush ***, _QWORD, CMaskBrush **))v96)(v94, 0LL, this);
         }
         v45 = CCaptureRenderTarget::NotifyOnChanged;
         v44 = (unsigned __int64)CCachedVisualImage::NotifyOnChanged;
@@ -740,7 +740,7 @@ LABEL_113:
       {
         v26 = v122;
         v13 = v124;
-        v16 = (CVisual *)this;
+        v16 = this;
         goto LABEL_63;
       }
     }
@@ -785,13 +785,13 @@ LABEL_65:
         _mm_lfence();
         v102 = *(CResource **)(((unsigned __int64)v13[4] & 0xFFFFFFFFFFFFFFFCuLL) + v100);
       }
-      if ( v102 != v13[11] )
+      if ( v102 != (CResource *)v13[11] )
       {
-        v103 = *(void (__fastcall **)(CResource *, __int64, CVisual **))(*(_QWORD *)v102 + 80LL);
+        v103 = *(void (__fastcall **)(CResource *, __int64, CMaskBrush ***))(*(_QWORD *)v102 + 80LL);
         if ( (char *)v103 == (char *)CVisualSurface::NotifyOnChanged )
         {
           v104 = 6;
-          if ( v13 != *((CVisual ***)v102 + 9) )
+          if ( v13 != *((CMaskBrush ****)v102 + 9) )
           {
             v104 = 1;
           }
@@ -817,9 +817,9 @@ LABEL_65:
     }
     while ( v98 );
     v26 = v122;
-    v16 = (CVisual *)this;
+    v16 = this;
   }
-  v53 = (struct CProcessAttribution *(__fastcall *)(CWindowNode *))*((_QWORD *)*v13 + 20);
+  v53 = (struct CProcessAttribution *(__fastcall *)(CWindowNode *))(*v13)[20];
   if ( v53 != CResource::GetProcessAttributionNoRef )
   {
     if ( v53 == CWindowNode::GetProcessAttributionNoRef )
@@ -828,7 +828,7 @@ LABEL_65:
     }
     else
     {
-      ProcessAttributionNoRef = (struct CProcessAttribution *)((__int64 (__fastcall *)(CVisual **, unsigned __int64, _QWORD))v53)(
+      ProcessAttributionNoRef = (struct CProcessAttribution *)((__int64 (__fastcall *)(CMaskBrush ***, unsigned __int64, _QWORD))v53)(
                                                                 v13,
                                                                 v44,
                                                                 v45);
@@ -846,7 +846,7 @@ LABEL_71:
   v54 = v13[7];
   if ( v54 )
   {
-    v55 = *((_QWORD *)v54 + 8);
+    v55 = (__int64)v54[8];
     goto LABEL_71;
   }
   *((_BYTE *)v13 + 96) |= 4u;
@@ -862,7 +862,7 @@ LABEL_73:
       {
 LABEL_86:
         v26 = v122;
-        v16 = (CVisual *)this;
+        v16 = this;
         goto LABEL_87;
       }
       *(_BYTE *)(v56 + 96) = v57 | 0x80;
@@ -976,14 +976,14 @@ LABEL_82:
 LABEL_87:
   if ( (*((_BYTE *)v13 + 105) & 0x20) != 0 )
   {
-    v63 = *((_QWORD *)v16 + 3);
+    v63 = v16[3];
     v122 = 0LL;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v122);
-    v64 = *(_QWORD *)(v63 + 680);
+    v64 = *((_QWORD *)v63 + 85);
     if ( v64 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v64 + 8LL))(v64);
-      v65 = *(_QWORD *)(v63 + 680);
+      v65 = *((_QWORD *)v63 + 85);
       if ( v65 )
       {
         CManipulationManager::QueueMidManipulationUpdate(v65, 2u, (__int64)v13);
@@ -1012,13 +1012,13 @@ LABEL_87:
       {
         break;
       }
-      v16 = (CVisual *)*((_QWORD *)v16 + 11);
+      v16 = (CMaskBrush **)v16[11];
       if ( v114 )
       {
-        v114 = (CVisual *)*((_QWORD *)v114 + 11);
+        v114 = (CMaskBrush **)v114[11];
         if ( v114 )
         {
-          v114 = (CVisual *)*((_QWORD *)v114 + 11);
+          v114 = (CMaskBrush **)v114[11];
         }
       }
     }

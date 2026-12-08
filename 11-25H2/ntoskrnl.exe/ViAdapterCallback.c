@@ -25,7 +25,7 @@ __int64 __fastcall ViAdapterCallback(__int64 a1, __int64 a2, __int64 a3, _DWORD 
   _SLIST_ENTRY *v14; // rdx
   KIRQL v15; // al
   __int64 v16; // r9
-  _QWORD *v17; // r8
+  _DWORD **v17; // r8
 
   v4 = *((_QWORD *)a4 + 7);
   v6 = a3;
@@ -77,11 +77,11 @@ __int64 __fastcall ViAdapterCallback(__int64 a1, __int64 a2, __int64 a3, _DWORD 
     }
     v15 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v4 + 176));
     v16 = *((_QWORD *)a4 + 9);
-    if ( *(_DWORD **)(v16 + 8) != a4 + 18 || (v17 = (_QWORD *)*((_QWORD *)a4 + 10), (_DWORD *)*v17 != a4 + 18) )
+    if ( *(_DWORD **)(v16 + 8) != a4 + 18 || (v17 = (_DWORD **)*((_QWORD *)a4 + 10), *v17 != a4 + 18) )
     {
       __fastfail(3u);
     }
-    *v17 = v16;
+    *v17 = (_DWORD *)v16;
     *(_QWORD *)(v16 + 8) = v17;
     KeReleaseSpinLock((PKSPIN_LOCK)(v4 + 176), v15);
     ExFreeToNPagedLookasideList(&ViHalWaitBlockLookaside, a4);

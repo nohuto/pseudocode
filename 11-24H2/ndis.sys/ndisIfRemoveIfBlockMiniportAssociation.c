@@ -41,7 +41,7 @@ void __fastcall ndisIfRemoveIfBlockMiniportAssociation(
   if ( v7->MediaConnectState )
   {
     v7->MediaConnectState = MediaConnectStateUnknown;
-    ndisNsiSyncMiniportMediaConnectStateNotification((__int64)a2);
+    ndisNsiSyncMiniportMediaConnectStateNotification(a2);
   }
   ndisIfDetachMiniportBlock(a2);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

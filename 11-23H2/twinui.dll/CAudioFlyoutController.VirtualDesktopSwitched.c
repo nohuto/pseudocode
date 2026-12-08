@@ -142,7 +142,7 @@ LABEL_31:
       StringRawBuffer = WindowsGetStringRawBuffer(v15, 0LL);
       if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
                   (__int64)&v32,
-                  &_ImageBase,
+                  (HINSTANCE)&_ImageBase,
                   14117LL,
                   StringRawBuffer) >= 0 )
       {
@@ -180,7 +180,7 @@ LABEL_31:
       v20 = WindowsGetStringRawBuffer(v15, 0LL);
       if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
                   (__int64)&v32,
-                  &_ImageBase,
+                  (HINSTANCE)&_ImageBase,
                   14118LL,
                   v20) >= 0 )
       {

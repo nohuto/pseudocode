@@ -47,7 +47,7 @@ char __fastcall TxfCreateBackupAttr(_LIST_ENTRY *a1, LONGLONG a2, __int64 a3, _Q
   int v27; // [rsp+20h] [rbp-B8h]
   int v28; // [rsp+20h] [rbp-B8h]
   PFILE_OBJECT FileObject; // [rsp+70h] [rbp-68h] BYREF
-  ULONGLONG v30; // [rsp+78h] [rbp-60h] BYREF
+  CLFS_LSN v30; // [rsp+78h] [rbp-60h] BYREF
   volatile signed __int32 *v31; // [rsp+80h] [rbp-58h]
   _WORD *v32; // [rsp+88h] [rbp-50h]
   __int16 *v33; // [rsp+90h] [rbp-48h]
@@ -112,7 +112,7 @@ char __fastcall TxfCreateBackupAttr(_LIST_ENTRY *a1, LONGLONG a2, __int64 a3, _Q
     TxfPrepareToMoveAttribute(a1, a3, a5, (int **)a4, a7);
     v34 = *a4;
     v35.Buffer = (PWCH)(v34 + *(unsigned __int16 *)(v34 + 10));
-    v30 = TxfWriteMoveAttrLogRecord((__int64)a1, a2, (_QWORD *)a3, (_QWORD *)(a5 + 312), v34, 0LL);
+    v30.Internal = TxfWriteMoveAttrLogRecord((__int64)a1, a2, (_QWORD *)a3, (_QWORD *)(a5 + 312), v34, 0LL);
     if ( a6 )
     {
       NtfsAcquireQuotaControl((__int64)a1, *(_QWORD *)(a3 + 120));
@@ -159,7 +159,7 @@ char __fastcall TxfCreateBackupAttr(_LIST_ENTRY *a1, LONGLONG a2, __int64 a3, _Q
     }
     if ( !*(_QWORD *)(v16 + 112) )
     {
-      TxfAttachBackupAttributeToTxfVscb(v16, (__int64)FileObject);
+      TxfAttachBackupAttributeToTxfVscb(v16, FileObject);
       FileObject = 0LL;
     }
     _InterlockedOr((volatile signed __int32 *)(v16 + 8), 4u);

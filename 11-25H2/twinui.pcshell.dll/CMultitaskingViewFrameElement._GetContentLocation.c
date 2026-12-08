@@ -11,7 +11,7 @@
 
 tagRECT *__fastcall CMultitaskingViewFrameElement::_GetContentLocation(__int64 a1, tagRECT *a2, _DWORD *a3)
 {
-  int v5; // edx
+  LONG v5; // edx
   int v6; // edx
   LONG top; // eax
   _DWORD v9[6]; // [rsp+20h] [rbp-18h] BYREF
@@ -20,7 +20,7 @@ tagRECT *__fastcall CMultitaskingViewFrameElement::_GetContentLocation(__int64 a
   v9[1] = a3[1];
   v9[2] = a3[2];
   v9[3] = a3[3];
-  RelativeMargins::ApplyMargins((double *)(a1 + 304), (__int64)a2, v9);
+  RelativeMargins::ApplyMargins((double *)(a1 + 304), a2, v9);
   v5 = *(_DWORD *)(a1 + 336);
   if ( v5 > 0 && a2->right - a2->left > v5 )
   {

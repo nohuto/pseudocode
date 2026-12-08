@@ -109,7 +109,7 @@ LABEL_20:
     else if ( v6 == 5 )
     {
       v10 = 13304;
-      v11 = &unk_180438FDC;
+      v11 = word_180438FDC;
     }
     else if ( v6 )
     {
@@ -127,7 +127,7 @@ LABEL_20:
               goto LABEL_20;
             }
             v10 = 13303;
-            v11 = &unk_180438FE0;
+            v11 = word_180438FE0;
           }
           else
           {
@@ -138,22 +138,22 @@ LABEL_20:
         else
         {
           v10 = 13305;
-          v11 = &unk_180438FD8;
+          v11 = word_180438FD8;
         }
       }
       else
       {
         v10 = 13301;
-        v11 = &unk_18041B578;
+        v11 = word_18041B578;
       }
     }
     else
     {
       v10 = 13302;
-      v11 = &unk_180438F8C;
+      v11 = word_180438F8C;
     }
     memset_0(Buffer, 0, 0x208uLL);
-    if ( !LoadStringW(&_ImageBase, v10, Buffer, 260) )
+    if ( !LoadStringW((HINSTANCE)&_ImageBase, v10, Buffer, 260) )
     {
       return wil::details::in1diag3::Return_GetLastError(
                retaddr,
@@ -220,7 +220,7 @@ LABEL_20:
       return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                              retaddr,
                              (void *)0x788,
-                             (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
+                             (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
                              v19);
     }
 LABEL_35:

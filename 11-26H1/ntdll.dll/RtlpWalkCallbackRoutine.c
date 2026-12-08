@@ -113,7 +113,7 @@ LABEL_17:
       *((_DWORD *)a2 + 4) = v19 + 1;
       return 0LL;
     case 3:
-      DebugInfo = RtlpCommitQueryDebugInfo(*a2, 0x20u);
+      DebugInfo = RtlpCommitQueryDebugInfo((PRTL_DEBUG_INFORMATION)*a2, 0x20u);
       if ( !DebugInfo )
       {
         return 3221225495LL;
@@ -136,7 +136,7 @@ LABEL_17:
       {
         return 0LL;
       }
-      v15 = RtlpCommitQueryDebugInfo(*a2, 0x20u);
+      v15 = RtlpCommitQueryDebugInfo((PRTL_DEBUG_INFORMATION)*a2, 0x20u);
       if ( !v15 )
       {
         return 3221225495LL;

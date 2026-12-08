@@ -32,7 +32,7 @@ __int64 __fastcall CExtractConstIcon::GetIconLocation(
   void *ppv; // [rsp+40h] [rbp-20h] BYREF
   LPVOID pv; // [rsp+48h] [rbp-18h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+50h] [rbp-10h]
-  __int64 v22; // [rsp+B0h] [rbp+50h] BYREF
+  struct IPropertyStore *v22; // [rsp+B0h] [rbp+50h] BYREF
   unsigned int v23; // [rsp+B8h] [rbp+58h]
 
   v23 = a4;
@@ -61,7 +61,7 @@ __int64 __fastcall CExtractConstIcon::GetIconLocation(
             {
               goto LABEL_19;
             }
-            if ( (*(int (__fastcall **)(void *, const struct _tagpropertykey *, __int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)ppv + 80LL))(
+            if ( (*(int (__fastcall **)(void *, const struct _tagpropertykey *, __int64, _QWORD, GUID *, struct IPropertyStore **))(*(_QWORD *)ppv + 80LL))(
                    ppv,
                    &PKEY_IconPath,
                    1LL,
@@ -82,11 +82,11 @@ __int64 __fastcall CExtractConstIcon::GetIconLocation(
               }
               CoTaskMemFree(pv);
             }
-            (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);
+            ((void (__fastcall *)(struct IPropertyStore *))v22->lpVtbl->Release)(v22);
             if ( String < 0 )
             {
 LABEL_14:
-              String = (*(__int64 (__fastcall **)(void *, void *, __int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)ppv + 80LL))(
+              String = (*(__int64 (__fastcall **)(void *, void *, __int64, _QWORD, GUID *, struct IPropertyStore **))(*(_QWORD *)ppv + 80LL))(
                          ppv,
                          &PKEY_IconSecondaryStreamName,
                          1LL,
@@ -104,7 +104,7 @@ LABEL_14:
                              (unsigned __int16 *)pv);
                   CoTaskMemFree(pv);
                 }
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);
+                ((void (__fastcall *)(struct IPropertyStore *))v22->lpVtbl->Release)(v22);
               }
             }
             (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);

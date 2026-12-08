@@ -15,7 +15,10 @@
  */
 
 // Hidden C++ exception states: #wind=1
-_QWORD *__fastcall CSecondaryWindowRepresentation::CreateVisualBrushForAnimation(__int64 a1, _QWORD *a2, char a3)
+_QWORD *__fastcall CSecondaryWindowRepresentation::CreateVisualBrushForAnimation(
+        __int64 a1,
+        struct tagRECT *a2,
+        char a3)
 {
   struct CVisual *RootVisualNoAddRef; // rsi
   int TLWRootVisualType; // eax
@@ -67,10 +70,10 @@ _QWORD *__fastcall CSecondaryWindowRepresentation::CreateVisualBrushForAnimation
   *(_BYTE *)(a1 + 257) = v11;
   v12 = v15;
   *(_QWORD *)&v15 = 0LL;
-  *a2 = v12;
+  *(_QWORD *)&a2->left = v12;
   v13 = *((_QWORD *)&v15 + 1);
   *((_QWORD *)&v15 + 1) = 0LL;
-  a2[1] = v13;
+  *(_QWORD *)&a2->right = v13;
   CVisualBrush::~CVisualBrush((CVisualBrush *)&v15);
-  return a2;
+  return &a2->left;
 }

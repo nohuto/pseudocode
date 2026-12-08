@@ -15,5 +15,5 @@ __int64 __fastcall PopCurrentSystemPowerSourceState(__int64 a1)
   *(_OWORD *)(a1 + 32) = xmmword_140F0C768;
   *(_OWORD *)(a1 + 48) = xmmword_140F0C778;
   *(_DWORD *)(a1 + 64) = dword_140F0C788;
-  return PopReleaseRwLock((signed __int64 *)&xmmword_140F0C738);
+  return PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F0C738);
 }

@@ -43,7 +43,7 @@ __int64 __fastcall PiDevCfgQueryIncludedDriverConfigurations(__int64 a1)
   __int64 v22; // rax
   PVOID v23; // rdi
   PVOID *v24; // rax
-  _QWORD *v26; // [rsp+30h] [rbp-28h]
+  __int64 v26; // [rsp+30h] [rbp-28h]
   _QWORD *v27; // [rsp+38h] [rbp-20h] BYREF
   PVOID P; // [rsp+40h] [rbp-18h]
   __int64 v30; // [rsp+A8h] [rbp+50h] BYREF
@@ -66,7 +66,7 @@ __int64 __fastcall PiDevCfgQueryIncludedDriverConfigurations(__int64 a1)
     goto LABEL_55;
   }
   v3 = (_QWORD *)(v1 + 368);
-  v26 = (_QWORD *)(v1 + 368);
+  v26 = v1 + 368;
   do
   {
 LABEL_5:
@@ -175,7 +175,7 @@ LABEL_5:
           v18 = (_QWORD *)*v18;
           v20 = 0LL;
         }
-        while ( v18 != v26 );
+        while ( v18 != (_QWORD *)v26 );
         v4 = v32;
         v1 = a1;
         if ( v20 )
@@ -201,7 +201,9 @@ LABEL_60:
       {
         break;
       }
-      if ( *(_QWORD *)(v19 + 280) && !*(_QWORD *)(v1 + 280) && !PnpDuplicateUnicodeString(v1 + 272, v19 + 272) )
+      if ( *(_QWORD *)(v19 + 280)
+        && !*(_QWORD *)(v1 + 280)
+        && !PnpDuplicateUnicodeString((UNICODE_STRING *)(v1 + 272), (UNICODE_STRING *)(v19 + 272)) )
       {
         DriverConfiguration = -1073741670;
         break;

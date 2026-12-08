@@ -49,9 +49,9 @@ void __fastcall lambda_2da415b89f76c27a0f54e8c02bb30f50_::operator()(
     {
       v8 = *a1;
       v14 = v8;
-      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v14);
+      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&v14);
       v14 = v8;
-      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v14);
+      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&v14);
       v10 = Windows::Internal::ComTaskPool::QueueTask__lambda_c6ba9d0e3b7f29cae293d336d79dd692___(
               v9,
               (volatile signed __int32 *)&v14);

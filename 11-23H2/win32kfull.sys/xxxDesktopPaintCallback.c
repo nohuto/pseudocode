@@ -22,7 +22,7 @@ _BOOL8 __fastcall xxxDesktopPaintCallback(__int64 a1, HDC a2, const RECT *a3, __
   __int64 v13; // r9
   __int64 v14; // rdx
   __int64 v15; // rcx
-  BOOL v16; // edi
+  _BOOL8 v16; // rdi
   __int64 v17; // rdx
   __int64 v18; // rcx
   __int64 v19; // rdx
@@ -102,7 +102,7 @@ _BOOL8 __fastcall xxxDesktopPaintCallback(__int64 a1, HDC a2, const RECT *a3, __
   }
   else if ( gbDesktopLocked )
   {
-    v16 = 0;
+    LODWORD(v16) = 0;
   }
   else
   {

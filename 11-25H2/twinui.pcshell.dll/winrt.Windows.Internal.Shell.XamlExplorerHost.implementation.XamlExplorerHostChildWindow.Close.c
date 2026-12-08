@@ -14,11 +14,11 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
         __int64 a2,
         __int64 a3)
 {
-  __int64 *v3; // rbx
+  RTL_SRWLOCK *v3; // rbx
   __int64 v4; // [rsp+30h] [rbp-48h] BYREF
   MSG Msg; // [rsp+38h] [rbp-40h] BYREF
 
-  v3 = (__int64 *)((char *)this + 32);
+  v3 = (RTL_SRWLOCK *)((char *)this + 32);
   if ( *((_QWORD *)this + 4) )
   {
     winrt::impl::consume_Windows_Foundation_IClosable<winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource>::Close(

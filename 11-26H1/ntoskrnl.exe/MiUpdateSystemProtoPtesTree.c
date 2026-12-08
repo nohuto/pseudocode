@@ -88,7 +88,7 @@ void __fastcall MiUpdateSystemProtoPtesTree(_QWORD *a1, char a2)
   }
   if ( (a2 & 1) == 0 )
   {
-    RtlAvlRemoveNode((__int64 *)&stru_140E2D510.CycleTime, v3);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&stru_140E2D510.CycleTime, v3);
     *v4 &= ~8uLL;
     goto LABEL_22;
   }

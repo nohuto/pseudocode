@@ -12,13 +12,13 @@
  *     memset_0
  */
 
-_QWORD *__fastcall KiStartPrcbThread(__int64 a1, __int64 a2)
+_QWORD *__fastcall KiStartPrcbThread(__int64 a1, struct _KPRCB *a2)
 {
   unsigned __int16 *v4; // rbx
   unsigned __int16 *v5; // rbx
   struct _KAFFINITY_EX *v6; // rcx
   struct _KAFFINITY_EX *v7; // r8
-  int v8; // eax
+  unsigned int Number; // eax
   _QWORD *v9; // rsi
   _QWORD *result; // rax
   struct _KAFFINITY_EX v11; // [rsp+20h] [rbp-138h] BYREF
@@ -35,17 +35,17 @@ _QWORD *__fastcall KiStartPrcbThread(__int64 a1, __int64 a2)
   v5 = *(unsigned __int16 **)(a1 + 552);
   memset_0(v5 + 4, 0, 8LL * *v5);
   *v5 = 1;
-  KeAddProcessorAffinityEx(*(unsigned __int16 **)(a1 + 552), *(_DWORD *)(a2 + 36));
+  KeAddProcessorAffinityEx(*(unsigned __int16 **)(a1 + 552), a2->Number);
   v6 = *(struct _KAFFINITY_EX **)(a1 + 576);
   v7 = *(struct _KAFFINITY_EX **)(a1 + 552);
-  *(_WORD *)(a1 + 560) = *(unsigned __int8 *)(a2 + 208);
-  *(_DWORD *)(a1 + 196) = *(_DWORD *)(a2 + 36);
+  *(_WORD *)(a1 + 560) = a2->Group;
+  *(_DWORD *)(a1 + 196) = a2->Number;
   KiCopyAffinityEx(v6, v6->Size, v7);
-  *(_WORD *)(a1 + 584) = *(unsigned __int8 *)(a2 + 208);
-  *(_DWORD *)(a1 + 588) = *(_DWORD *)(a2 + 36);
-  v8 = *(_DWORD *)(a2 + 36);
+  *(_WORD *)(a1 + 584) = a2->Group;
+  *(_DWORD *)(a1 + 588) = a2->Number;
+  Number = a2->Number;
   *(_DWORD *)(a1 + 116) |= 8u;
-  *(_DWORD *)(a1 + 536) = v8;
+  *(_DWORD *)(a1 + 536) = Number;
   *(_BYTE *)(a1 + 195) = 63;
   v9 = (_QWORD *)(a1 + 1400);
   result = (_QWORD *)qword_140FD1278;

@@ -9,27 +9,34 @@
  *     _tlgWriteTransfer_EtwWriteTransfer
  */
 
-__int64 __fastcall KiSetClockTimerDeadlineNoWake(__int64 a1, int a2)
+__int64 __fastcall KiSetClockTimerDeadlineNoWake(struct _KPRCB *a1, int a2)
 {
   __int64 result; // rax
-  _QWORD v3[2]; // [rsp+30h] [rbp-68h] BYREF
-  _BYTE v4[32]; // [rsp+40h] [rbp-58h] BYREF
-  char *v5; // [rsp+60h] [rbp-38h]
-  __int64 v6; // [rsp+68h] [rbp-30h]
-  _QWORD *v7; // [rsp+70h] [rbp-28h]
-  __int64 v8; // [rsp+78h] [rbp-20h]
+  char v3; // [rsp+30h] [rbp-68h] BYREF
+  int v4; // [rsp+34h] [rbp-64h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v5[2]; // [rsp+40h] [rbp-58h] BYREF
+  int *v6; // [rsp+60h] [rbp-38h]
+  __int64 v7; // [rsp+68h] [rbp-30h]
+  char *v8; // [rsp+70h] [rbp-28h]
+  __int64 v9; // [rsp+78h] [rbp-20h]
 
   result = 2LL * a2;
-  *(_BYTE *)(a1 + 16LL * a2 + 38308) &= ~2u;
+  a1->ClockTimerState.ClockTimerEntries[a2].TypeFlags &= ~2u;
   if ( (unsigned int)dword_140E070A0 > 5 )
   {
-    HIDWORD(v3[0]) = a2;
-    v5 = (char *)v3 + 4;
-    v6 = 4LL;
-    LOBYTE(v3[0]) = 0;
-    v7 = v3;
-    v8 = 1LL;
-    return tlgWriteTransfer_EtwWriteTransfer(&dword_140E070A0, &word_14004829E, 0LL, 0LL, 4, v4, v3[0]);
+    v4 = a2;
+    v6 = &v4;
+    v7 = 4LL;
+    v3 = 0;
+    v8 = &v3;
+    v9 = 1LL;
+    LODWORD(result) = tlgWriteTransfer_EtwWriteTransfer(
+                        (__int64)&dword_140E070A0,
+                        (unsigned __int8 *)&word_14004829E,
+                        0LL,
+                        0LL,
+                        4u,
+                        v5);
   }
   return result;
 }

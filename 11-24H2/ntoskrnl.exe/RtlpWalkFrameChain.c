@@ -48,7 +48,7 @@ __int64 __fastcall RtlpWalkFrameChain(__int64 a1, unsigned int a2, char a3, unsi
   int v27; // esi
   _QWORD *v28; // r12
   unsigned __int64 v29; // rbx
-  unsigned int *v30; // rax
+  _CONTEXT_EX *v30; // rax
   char v31; // al
   __int64 v32; // r9
   char *v33; // r8
@@ -335,7 +335,7 @@ LABEL_25:
         v27 = v71;
       }
 LABEL_29:
-      v30 = RtlpLookupFunctionEntryForStackWalks(v100.m128i_u64[1], (__int64)&v104);
+      v30 = (_CONTEXT_EX *)RtlpLookupFunctionEntryForStackWalks(v100.m128i_u64[1], (__int64)&v104);
       if ( __PAIR128__(*((unsigned __int64 *)&v104 + 1), (unsigned __int64)v30) == 0 )
       {
         goto LABEL_189;
@@ -349,7 +349,7 @@ LABEL_29:
                   *((__int64 *)&v104 + 1),
                   v100.m128i_u64[1],
                   v30,
-                  (__int64)v67,
+                  (PCONTEXT)v67,
                   &v69,
                   &v102,
                   &v101,

@@ -12,12 +12,12 @@ _QWORD *__fastcall lambda_f85305330639c289329e0f73b8204bb6_::_lambda_f8530533063
         __int64 *a3)
 {
   __int64 v3; // rax
-  __int64 *v5; // rcx
+  _EVENT_DATA_DESCRIPTOR *v5; // rcx
 
   v3 = *a3;
   *a1 = a2;
-  v5 = a1 + 1;
-  *v5 = v3;
+  v5 = (_EVENT_DATA_DESCRIPTOR *)(a1 + 1);
+  v5->Ptr = v3;
   Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(v5);
   return a1;
 }

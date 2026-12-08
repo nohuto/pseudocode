@@ -20,7 +20,7 @@ BOOLEAN __fastcall MiRebuildLargePagesThread(ULONG_PTR *a1)
   __int64 v3; // rcx
   ULONG_PTR *v4; // r14
   __int64 v5; // rcx
-  char *v6; // rdx
+  ULONG_PTR *v6; // rdx
   NTSTATUS v7; // eax
   __int64 v8; // rax
   __int64 v9; // r12
@@ -34,7 +34,7 @@ BOOLEAN __fastcall MiRebuildLargePagesThread(ULONG_PTR *a1)
   __int64 i; // rbx
   BOOLEAN result; // al
   signed __int32 v19[8]; // [rsp+0h] [rbp-100h] BYREF
-  unsigned int v20; // [rsp+40h] [rbp-C0h] BYREF
+  _KSCHEDULING_GROUP_POLICY v20; // [rsp+40h] [rbp-C0h] BYREF
   unsigned __int64 QpcTimeStamp; // [rsp+48h] [rbp-B8h] BYREF
   PVOID Object; // [rsp+50h] [rbp-B0h] BYREF
   __int128 v23; // [rsp+58h] [rbp-A8h]
@@ -65,13 +65,13 @@ BOOLEAN __fastcall MiRebuildLargePagesThread(ULONG_PTR *a1)
   while ( v2 != 3 );
   v4 = a1 + 2108;
   LODWORD(v5) = 0;
-  v6 = (char *)(a1 + 2108);
+  v6 = a1 + 2108;
   Object = a1 + 11;
   do
   {
     v5 = (unsigned int)(v5 + 1);
     *(&Object + v5) = v6;
-    v6 += 48;
+    v6 += 6;
   }
   while ( (unsigned int)v5 < 3 );
   v7 = KeWaitForMultipleObjects(4u, &Object, WaitAny, Executive, 0, 0, 0LL, &WaitBlockArray);
@@ -82,14 +82,14 @@ BOOLEAN __fastcall MiRebuildLargePagesThread(ULONG_PTR *a1)
     {
       break;
     }
-    v20 = 0;
+    v20.Value = 0;
     while ( dword_140E2F0A8 )
     {
       KeYieldProcessorEx(&v20);
     }
     v8 = (unsigned int)(v16 - 1);
     v9 = v16;
-    v20 = v16 - 1;
+    v20.Value = v16 - 1;
     v10 = (_KEVENT *)*(&Object + v16);
     v11 = (_KEVENT *)&v27[8 * v8];
     v12 = 6 * v8;
@@ -113,7 +113,7 @@ BOOLEAN __fastcall MiRebuildLargePagesThread(ULONG_PTR *a1)
     a1[v12 + 2111] = -2LL;
     _InterlockedOr(v19, 0);
     KeResetEvent(v10);
-    MiProcessLargeCoalesceCandidates(a1, v20, 0LL);
+    MiProcessLargeCoalesceCandidates(a1, v20.Value, 0LL);
     a1[v12 + 2111] = -1LL;
     *v13 = KeQueryUnbiasedInterruptTimePrecise(&QpcTimeStamp);
 LABEL_10:

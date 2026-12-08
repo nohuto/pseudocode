@@ -113,7 +113,7 @@ __int64 __fastcall CShellSnapComponent::SubscribeToServices(CShellSnapComponent 
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
   QueryService = (__int64 (*)(void))a2->lpVtbl->QueryService;
-  IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 22);
+  IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 22);
   try
   {
     v5 = QueryService();
@@ -304,7 +304,7 @@ __int64 __fastcall CShellSnapComponent::SubscribeToServices(CShellSnapComponent 
                                 *(_QWORD *)v60 = &SnapMigrationHandler::`vftable';
                                 v90 = ((unsigned __int64)v60 + 16) & -(__int64)(v60 != 0LL);
                                 winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
-                                  (__int64 *)this + 110,
+                                  (RTL_SRWLOCK *)this + 110,
                                   (__int64 *)&v90);
                                 if ( v90 )
                                 {

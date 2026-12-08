@@ -10,13 +10,13 @@
  *     KeClockInterruptNotify
  */
 
-char __fastcall HalpTimerClockIpiRoutine(__int64 a1)
+char __fastcall HalpTimerClockIpiRoutine(struct _KINTERRUPT *a1)
 {
   __int64 v1; // rdi
   struct _KPRCB *CurrentPrcb; // rax
   _QWORD *v3; // rbx
 
-  KeClockInterruptNotify(*(_QWORD *)(a1 + 136), *(_BYTE *)(*(_QWORD *)(a1 + 136) + 41LL), 2u);
+  KeClockInterruptNotify(a1->TrapFrame, a1->TrapFrame->PreviousIrql, 2u);
   CurrentPrcb = KeGetCurrentPrcb();
   if ( HalpWatchdogTimer && CurrentPrcb->ClockOwner )
   {

@@ -76,15 +76,15 @@ __int64 __fastcall CControlPanelTasks::_LoadAppletTasksFromXml(
   __int64 v45; // rcx
   unsigned __int64 v46; // r9
   __int64 v47; // rdx
-  unsigned __int16 *v48; // rax
+  WCHAR *v48; // rax
   __int64 v49; // r8
   signed int v50; // ecx
   __int64 v51; // rcx
-  unsigned __int16 *v52; // rdx
+  WCHAR *v52; // rdx
   __int64 v53; // rax
   char *v54; // r8
-  unsigned __int16 v55; // r9
-  unsigned __int16 *v56; // rax
+  WCHAR v55; // r9
+  WCHAR *v56; // rax
   __int64 v57; // rdx
   __int64 v58; // rcx
   unsigned __int64 v59; // r9
@@ -505,7 +505,7 @@ LABEL_130:
                             {
                               break;
                             }
-                            v55 = *(unsigned __int16 *)((char *)v52 + (_QWORD)v54);
+                            v55 = *(WCHAR *)((char *)v52 + (_QWORD)v54);
                             if ( !v55 )
                             {
                               break;

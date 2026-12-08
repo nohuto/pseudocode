@@ -25,7 +25,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatFall
         __int64 a3)
 {
   _WORD *v4; // r14
-  HINSTANCE__ *v5; // rdx
+  IMAGE_DOS_HEADER *v5; // rdx
   __int64 v6; // rax
   _QWORD *Async; // rax
   const struct winrt::impl::slim_source_location *v8; // rax
@@ -82,7 +82,7 @@ LABEL_9:
         }
         *(_QWORD *)(a1 + 64) = v10;
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
-          (__int64 *)(*(_QWORD *)(a1 + 129) + 48LL),
+          (RTL_SRWLOCK *)(*(_QWORD *)(a1 + 129) + 48LL),
           (__int64 *)(a1 + 64));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 64));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 56));

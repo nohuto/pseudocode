@@ -21,9 +21,9 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestWTSSessionNotification
   int Error; // edi
   void *v9; // r8
   _QWORD *v10; // rsi
-  int v11; // ebx
+  unsigned int v11; // ebx
   __int64 v12; // rdx
-  _DWORD *v14; // rdx
+  unsigned int *v14; // rdx
 
   v6 = (_RTL_CRITICAL_SECTION *)(((unsigned __int64)this + 56) & -(__int64)(this != (CImmersiveWindowMessageService *)104));
   v7 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread((__int64)v6);
@@ -51,7 +51,7 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestWTSSessionNotification
                         v9),
               Error >= 0) )
         {
-          v14 = (_DWORD *)(*v10 + 4 * v10[1]++);
+          v14 = (unsigned int *)(*v10 + 4 * v10[1]++);
           if ( v14 )
           {
             *v14 = v11;

@@ -28,7 +28,7 @@ __int64 __fastcall IopPnPDispatch(struct _DEVICE_OBJECT *SiloContext, IRP *a2)
   int v12; // r8d
   int v13; // r8d
   int v14; // r8d
-  NTSTATUS *v15; // r12
+  IO_STATUS_BLOCK *p_IoStatus; // r12
   const wchar_t **v16; // rdi
   ULONG Length; // ecx
   ULONG v18; // ecx
@@ -266,7 +266,7 @@ LABEL_127:
     v25 = 0;
     v26 = 4;
 LABEL_39:
-    RootDevices = PnpGetDeviceResourcesFromRegistry((__int64)SiloContext, v25, v26, v56, &NumberOfBytes);
+    RootDevices = PnpGetDeviceResourcesFromRegistry(SiloContext, v25, v26, v56, &NumberOfBytes);
     if ( RootDevices != STATUS_OBJECT_NAME_NOT_FOUND )
     {
       goto LABEL_37;
@@ -295,13 +295,13 @@ LABEL_5:
       RootDevices = a2->IoStatus.Status;
       goto LABEL_6;
     }
-    v15 = (NTSTATUS *)&a2->IoStatus.0;
+    p_IoStatus = &a2->IoStatus;
     if ( SiloContext == *((struct _DEVICE_OBJECT **)IopRootDeviceNode + 4)
-      || (RootDevices = *v15, *v15 >= 0) && a2->IoStatus.Information )
+      || (RootDevices = p_IoStatus->Status, p_IoStatus->Status >= 0) && a2->IoStatus.Information )
     {
 LABEL_54:
       Information = (wchar_t *)a2->IoStatus.Information;
-      RootDevices = *v15;
+      RootDevices = p_IoStatus->Status;
       goto LABEL_6;
     }
     if ( SiloContext )

@@ -36,7 +36,7 @@ XamlLauncher *__fastcall XamlLauncher::XamlLauncher(XamlLauncher *this)
   volatile signed __int32 **v10; // rax
   int v12; // [rsp+30h] [rbp-28h] BYREF
   char v13; // [rsp+34h] [rbp-24h]
-  __int128 v14; // [rsp+38h] [rbp-20h] BYREF
+  GUID v14; // [rsp+38h] [rbp-20h] BYREF
 
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IImmersiveLauncher,IImmersiveLauncherTrayNotify,IImmersiveShellHookNotification,IServiceProvider,IImmersiveShellComponent,IImmersiveLauncherCortana,IXamlLauncherStateCallback,IPrivilegedOperationsConsumer,IImmersiveLauncherInternal>>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IImmersiveLauncher,IImmersiveLauncherTrayNotify,IImmersiveShellHookNotification,IServiceProvider,IImmersiveShellComponent,IImmersiveLauncherCortana,IXamlLauncherStateCallback,IPrivilegedOperationsConsumer,IImmersiveLauncherInternal>>(this);
   *(_QWORD *)this = &XamlLauncher::`vftable'{for `Microsoft::WRL::Details::Selector<CWRLObjectWithSite,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IImmersiveLauncher,IImmersiveLauncherTrayNotify,IImmersiveShellHookNotification,IServiceProvider,IImmersiveShellComponent,IImmersiveLauncherCortana,IXamlLauncherStateCallback,IPrivilegedOperationsConsumer,IImmersiveLauncherInternal>>>'};
@@ -95,7 +95,7 @@ XamlLauncher *__fastcall XamlLauncher::XamlLauncher(XamlLauncher *this)
   *((_QWORD *)this + 57) = 0LL;
   *((_QWORD *)this + 58) = 0LL;
   *((_QWORD *)this + 59) = 0LL;
-  *(_QWORD *)&v14 = (char *)this + 480;
+  *(_QWORD *)&v14.Data1 = (char *)this + 480;
   winrt::impl::resume_apartment_context::resume_apartment_context((LPVOID *)this + 60);
   v12 = 0;
   if ( (int)SHRegGetBOOLWithREGSAM(
@@ -125,7 +125,7 @@ XamlLauncher *__fastcall XamlLauncher::XamlLauncher(XamlLauncher *this)
   }
   wil::reg::try_get_value<unsigned int>((__int64)&v12, v5);
   wil::reg::try_get_value<unsigned int>((__int64)&v14, v7);
-  if ( v13 && v12 == 1 && !BYTE4(v14) )
+  if ( v13 && v12 == 1 && !LOBYTE(v14.Data2) )
   {
     StartWindowTelemetry::AutomaticInvokeSkipped_LaunchingRecall((__int64)v8);
     *((_BYTE *)this + 356) = 0;
@@ -139,7 +139,7 @@ XamlLauncher *__fastcall XamlLauncher::XamlLauncher(XamlLauncher *this)
     }
     v10 = tip2::tip_test<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::ensure_data((volatile signed __int32 **)this + 16);
     tip2::details::shared_data<1,0,0>::start((__int64)(*v10 + 2), &v14);
-    *(_OWORD *)((char *)this + 136) = v14;
+    *(GUID *)((char *)this + 136) = v14;
   }
   XamlLauncher::s_pLauncher = this;
   StartDocked::PrecreateStartMenuConfigRegKey(v8);

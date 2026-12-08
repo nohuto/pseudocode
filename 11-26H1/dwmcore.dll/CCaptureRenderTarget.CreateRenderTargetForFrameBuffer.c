@@ -57,7 +57,7 @@ __int64 __fastcall CCaptureRenderTarget::CreateRenderTargetForFrameBuffer(CCaptu
   __int64 v32; // rax
   unsigned int v33; // eax
   unsigned int v34; // [rsp+20h] [rbp-49h]
-  __int64 *v35; // [rsp+40h] [rbp-29h] BYREF
+  struct ID3D11Texture2D *v35; // [rsp+40h] [rbp-29h] BYREF
   __int64 v36; // [rsp+48h] [rbp-21h] BYREF
   struct IDXGIResource *v37; // [rsp+50h] [rbp-19h] BYREF
   __int64 v38[3]; // [rsp+58h] [rbp-11h] BYREF
@@ -102,7 +102,7 @@ __int64 __fastcall CCaptureRenderTarget::CreateRenderTargetForFrameBuffer(CCaptu
   {
 LABEL_25:
     CurrentFrameBuffer = CCaptureRenderTarget::GetCurrentFrameBuffer(this);
-    v15 = ((__int64 (__fastcall *)(struct IDXGIResource *, GUID *, __int64 **))CurrentFrameBuffer->lpVtbl->QueryInterface)(
+    v15 = ((__int64 (__fastcall *)(struct IDXGIResource *, GUID *, struct ID3D11Texture2D **))CurrentFrameBuffer->lpVtbl->QueryInterface)(
             CurrentFrameBuffer,
             &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c,
             &v35);
@@ -333,7 +333,7 @@ LABEL_14:
   }
   if ( v35 )
   {
-    (*(void (__fastcall **)(__int64 *))(*v35 + 16))(v35);
+    ((void (__fastcall *)(struct ID3D11Texture2D *))v35->lpVtbl->Release)(v35);
   }
   return v9;
 }

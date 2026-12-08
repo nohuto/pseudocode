@@ -76,7 +76,7 @@ __int64 __fastcall VoiceAssistantPositioner::CreateAppViewOperationToUpdateView(
   struct IApplicationView *v48; // [rsp+E8h] [rbp-B0h]
   __int64 v49; // [rsp+F0h] [rbp-A8h] BYREF
   struct tagRECT v50; // [rsp+100h] [rbp-98h] BYREF
-  VoiceAssistantPositionerTelemetry *v51; // [rsp+110h] [rbp-88h]
+  VoiceAssistantPositioner *v51; // [rsp+110h] [rbp-88h]
   RECT v52; // [rsp+120h] [rbp-78h] BYREF
   RECT rc; // [rsp+130h] [rbp-68h] BYREF
   __int128 v54; // [rsp+140h] [rbp-58h] BYREF
@@ -202,7 +202,7 @@ LABEL_9:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x2E4,
-      (unsigned int)"pcshell\\twinui\\shellpositioners\\lib\\voiceassistantpositioner.cpp",
+      (__int64)"pcshell\\twinui\\shellpositioners\\lib\\voiceassistantpositioner.cpp",
       v17);
     v6 = v49;
     v4 = v51;

@@ -11,7 +11,7 @@ __int64 __fastcall IconLayoutEngine::PhysicalToGridPositionOnWorkArea(
         __int64 a2,
         _DWORD *a3,
         int a4,
-        _DWORD *a5)
+        struct tagPOINT *a5)
 {
   float v7; // xmm1_4
   bool v8; // zf
@@ -20,11 +20,11 @@ __int64 __fastcall IconLayoutEngine::PhysicalToGridPositionOnWorkArea(
   float v11; // xmm7_4
   __int64 result; // rax
 
-  v7 = (float)(*a5 - (*(_DWORD *)(a1 + 152) * a3[4] / 96 - *(_DWORD *)(a1 + 172) * a3[4] / 96) / 2 - *a3)
+  v7 = (float)(a5->x - (*(_DWORD *)(a1 + 152) * a3[4] / 96 - *(_DWORD *)(a1 + 172) * a3[4] / 96) / 2 - *a3)
      / (float)(*(_DWORD *)(a1 + 152) * a3[4] / 96);
   v8 = *(_BYTE *)(a1 + 196) == 0;
   v9 = (float)(*(_DWORD *)(a1 + 156) * a3[4] / 96);
-  v10 = (float)(a5[1] - a3[1]);
+  v10 = (float)(a5->y - a3[1]);
   *(float *)a2 = v7;
   v11 = v10 / v9;
   *(float *)(a2 + 4) = v11;

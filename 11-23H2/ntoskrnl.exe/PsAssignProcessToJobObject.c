@@ -19,7 +19,7 @@ __int64 __fastcall PsAssignProcessToJobObject(_EJOB *Object, ULONG_PTR BugCheckP
   v8 = 0;
   for ( i = 0; i <= 0xA; ++i )
   {
-    if ( (int)PspGetJobAssignmentDisposition((__int64)Object, BugCheckParameter1, (__int64)a3, &v8) < 0 )
+    if ( (int)PspGetJobAssignmentDisposition(Object, BugCheckParameter1, (__int64)a3, &v8) < 0 )
     {
       return 3221225506LL;
     }

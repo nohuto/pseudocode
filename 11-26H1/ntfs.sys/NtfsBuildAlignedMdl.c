@@ -11,14 +11,14 @@
 
 _QWORD *__fastcall NtfsBuildAlignedMdl(
         __int64 a1,
-        __int64 a2,
+        PIRP a2,
         __int64 a3,
         __int64 a4,
         unsigned int a5,
         int a6,
         _QWORD *a7)
 {
-  _MDL *v9; // r13
+  PMDL MdlAddress; // r13
   _QWORD *v10; // rbx
   __int64 v11; // r14
   unsigned __int64 v12; // r8
@@ -36,7 +36,7 @@ _QWORD *__fastcall NtfsBuildAlignedMdl(
   CSHORT v24; // ax
   PVOID v25; // rax
   MM_MDL_PAGE_CONTENTS_STATE v26; // edx
-  __int64 v27; // rcx
+  PIRP v27; // rcx
   _QWORD *result; // rax
   __int64 v29; // [rsp+0h] [rbp-E8h] BYREF
   unsigned __int64 v30; // [rsp+30h] [rbp-B8h]
@@ -51,7 +51,7 @@ _QWORD *__fastcall NtfsBuildAlignedMdl(
   char *PoolWithTag; // [rsp+70h] [rbp-78h]
   SIZE_T v40; // [rsp+78h] [rbp-70h]
   PMDL MemoryDescriptorList; // [rsp+80h] [rbp-68h]
-  __int64 v42; // [rsp+88h] [rbp-60h]
+  PIRP v42; // [rsp+88h] [rbp-60h]
   __int64 v43; // [rsp+90h] [rbp-58h]
   _QWORD *v44; // [rsp+98h] [rbp-50h]
   __int64 *v45; // [rsp+A0h] [rbp-48h]
@@ -62,8 +62,8 @@ _QWORD *__fastcall NtfsBuildAlignedMdl(
   v37 = 0LL;
   v36 = 0LL;
   v35 = 0LL;
-  v9 = *(_MDL **)(a2 + 8);
-  MemoryDescriptorList = v9;
+  MdlAddress = a2->MdlAddress;
+  MemoryDescriptorList = MdlAddress;
   v44 = a7;
   *a7 = 0LL;
   v10 = ExAllocateFromLookasideListEx(&NtfsAlignedMdlContextLookasideList);
@@ -84,19 +84,19 @@ LABEL_38:
     }
     NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 797742LL);
   }
-  if ( (v9->MdlFlags & 5) != 0 )
+  if ( (MdlAddress->MdlFlags & 5) != 0 )
   {
-    MappedSystemVa = (unsigned __int64)v9->MappedSystemVa;
+    MappedSystemVa = (unsigned __int64)MdlAddress->MappedSystemVa;
   }
   else
   {
     MappedSystemVa = (unsigned __int64)MmMapLockedPagesSpecifyCache(
-                                         v9,
+                                         MdlAddress,
                                          0,
                                          MmCached,
                                          0LL,
                                          0,
-                                         ((v9->MdlFlags & 0x40) != 0 ? 32 : 16) | 0x40000000u);
+                                         ((MdlAddress->MdlFlags & 0x40) != 0 ? 32 : 16) | 0x40000000u);
     v12 = v30;
   }
   if ( !MappedSystemVa )
@@ -220,8 +220,8 @@ LABEL_17:
   v10[1] = PoolWithTag;
   *v10 = Mdl;
   v27 = v42;
-  v10[2] = *(_QWORD *)(v42 + 8);
-  v10[3] = *(_QWORD *)(v27 + 112);
+  v10[2] = v42->MdlAddress;
+  v10[3] = v27->UserBuffer;
   v10[4] = v43;
   *((_DWORD *)v10 + 10) = v33;
   *((_DWORD *)v10 + 11) = v34;

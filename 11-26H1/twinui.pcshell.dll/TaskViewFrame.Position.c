@@ -12,7 +12,7 @@ struct tagRECT *__fastcall TaskViewFrame::Position(TaskViewFrame *this, struct t
   struct tagRECT v3; // xmm0
   struct tagRECT *result; // rax
   __int128 v5; // [rsp+20h] [rbp-38h] BYREF
-  __int128 v6; // [rsp+30h] [rbp-28h] BYREF
+  struct tagRECT v6; // [rsp+30h] [rbp-28h] BYREF
   _DWORD v7[6]; // [rsp+40h] [rbp-18h] BYREF
 
   v5 = *winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(

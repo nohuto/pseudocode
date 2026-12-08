@@ -109,7 +109,7 @@ BOOLEAN CcCopyReadEx(
     }
   }
   v25 = CcMapAndCopyFromCache(
-          (__int64)FileObject,
+          FileObject,
           FileOffset->QuadPart,
           v8,
           v15,
@@ -128,7 +128,7 @@ BOOLEAN CcCopyReadEx(
       {
         CcScheduleReadAheadNuma(FileObject, (int *)FileOffset, v8, IoIssuerThread, PrivateCacheMap);
       }
-      CcUpdateReadHistory((__int64)FileObject, (__int64 *)FileOffset, v8);
+      CcUpdateReadHistory(FileObject, (__int64 *)FileOffset, v8);
     }
     v21 = IoStatus;
     IoStatus->Status = 0;

@@ -57,7 +57,7 @@ __int64 __fastcall WfpTlShimInspectRecvTcpDatagram(
   int v21; // eax
   __int64 v23; // rcx
   __int64 ProfileIdFromInterface; // rax
-  unsigned int v25; // r15d
+  int v25; // r15d
   __int64 v26; // rcx
   int v27; // ebx
   int v28; // r8d
@@ -99,7 +99,7 @@ __int64 __fastcall WfpTlShimInspectRecvTcpDatagram(
   _WORD *v64; // [rsp+28h] [rbp-D8h]
   int v65; // [rsp+38h] [rbp-C8h]
   char v67; // [rsp+62h] [rbp-9Eh]
-  unsigned int v68; // [rsp+64h] [rbp-9Ch]
+  int v68; // [rsp+64h] [rbp-9Ch]
   int v70; // [rsp+6Ch] [rbp-94h] BYREF
   char v71; // [rsp+70h] [rbp-90h]
   _BYTE v72[15]; // [rsp+71h] [rbp-8Fh] BYREF
@@ -208,7 +208,7 @@ LABEL_10:
                                v14,
                                *(_QWORD *)(a6 + 32),
                                0LL,
-                               *(_QWORD *)(a6 + 8));
+                               *(NET_BUFFER_LIST **)(a6 + 8));
     v25 = ProfileIdFromInterface;
   }
   else
@@ -470,7 +470,7 @@ LABEL_84:
     goto LABEL_85;
   }
   v41 = a3;
-  if ( TlShimDirectClassify((__int64)SpinLock, a2, v55, 6, a3, a4, a6, 0LL, a8, v40, 0, (int *)&v72[3]) )
+  if ( TlShimDirectClassify((__int64)SpinLock, a2, v55, 6, a3, a4, a6, 0LL, a8, v40, 0, (SCOPE_ID *)&v72[3]) )
   {
     TlShimReleaseLayerCache((__int64)&v72[7]);
     v16 = *(_DWORD *)&v72[3];

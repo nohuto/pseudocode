@@ -13,7 +13,10 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CHostExperienceManager::QueryInterface(CHostExperienceManager *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CHostExperienceManager::QueryInterface(
+        CHostExperienceManager *this,
+        const struct _GUID *a2,
+        void **a3)
 {
   unsigned int v3; // ebx
   _QWORD *v4; // r8
@@ -32,14 +35,14 @@ __int64 __fastcall CHostExperienceManager::QueryInterface(CHostExperienceManager
     && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
   {
     *a3 = this;
-    (*(void (__fastcall **)(CHostExperienceManager *, struct _GUID *, void **, struct _GUID *))(*(_QWORD *)this + 8LL))(
+    (*(void (__fastcall **)(CHostExperienceManager *, const struct _GUID *, void **, const struct _GUID *))(*(_QWORD *)this + 8LL))(
       this,
       a2,
       a3,
       a2);
     return v3;
   }
-  if ( InlineIsEqualGUID(a2, &GUID_2410129c_64a0_4b85_9e61_12caec38d6ef) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_2410129c_64a0_4b85_9e61_12caec38d6ef) )
   {
     *v4 = v6;
     CanCastTo = 0;

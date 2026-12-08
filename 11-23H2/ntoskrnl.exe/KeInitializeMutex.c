@@ -12,5 +12,5 @@
 
 void __stdcall KeInitializeMutex(PRKMUTEX Mutex, ULONG Level)
 {
-  KiInitializeMutant((__int64)Mutex, 0, 1, 0);
+  KiInitializeMutant(Mutex, 0, 1, 0);
 }

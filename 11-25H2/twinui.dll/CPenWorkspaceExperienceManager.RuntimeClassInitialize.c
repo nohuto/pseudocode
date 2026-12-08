@@ -265,7 +265,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::RuntimeClassInitialize(
   Microsoft::WRL::ComPtr<ISwitchThumbnailDeviceManager>::operator=((__int64 *)this + 14, (__int64)this);
   v62 = 0;
   qword_1804D24D0 = this;
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 70, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 70, a2);
   v28 = a2->lpVtbl->QueryService;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 77);
   v29 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, char *))v28)(
@@ -399,7 +399,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::RuntimeClassInitialize(
     *(_DWORD *)&v63.Reserved.Reserved2[8] = 0;
     *(_OWORD *)&hstringHeader.Reserved.Reserved1 = *(_OWORD *)&v63.Reserved.Reserved1;
     Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,CPenWorkspaceExperienceManager,Windows::Internal::Shell::Experience::ICortanaExperienceManager *,IInspectable *>(
-      (__int64 *)&v63,
+      &v63,
       (__int64)this,
       (__int128 *)&hstringHeader);
     Reserved1 = v63.Reserved.Reserved1;

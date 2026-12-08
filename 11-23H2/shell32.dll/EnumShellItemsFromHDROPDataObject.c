@@ -10,9 +10,9 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall EnumShellItemsFromHDROPDataObject(__int64 *a1, void **a2)
+__int64 __fastcall EnumShellItemsFromHDROPDataObject(struct IDataObject *a1, void **a2)
 {
-  __int64 v3; // rax
+  struct IDataObjectVtbl *lpVtbl; // rax
   int v4; // edi
   _QWORD *v5; // rax
   void *v6; // rbx
@@ -28,10 +28,10 @@ __int64 __fastcall EnumShellItemsFromHDROPDataObject(__int64 *a1, void **a2)
   v9 = 15;
   v10 = 0LL;
   v12 = -1;
-  v3 = *a1;
+  lpVtbl = a1->lpVtbl;
   v11 = 1;
   v13 = 1;
-  v4 = (*(__int64 (__fastcall **)(__int64 *, __int16 *, STGMEDIUM *))(v3 + 24))(a1, &v9, &v8);
+  v4 = ((__int64 (__fastcall *)(struct IDataObject *, __int16 *, STGMEDIUM *))lpVtbl->GetData)(a1, &v9, &v8);
   if ( v4 >= 0 )
   {
     v4 = -2147024882;

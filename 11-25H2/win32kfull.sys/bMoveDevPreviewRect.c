@@ -14,7 +14,7 @@
  *     GreUpdateSprite
  */
 
-__int64 __fastcall bMoveDevPreviewRect(Gre::Base *a1, __int64 a2, char a3, __int64 a4, __int64 a5)
+__int64 __fastcall bMoveDevPreviewRect(Gre::Base *a1, struct tagRECT *a2, char a3, __int64 a4, __int64 a5)
 {
   int v5; // r12d
   struct Gre::Base::SESSION_GLOBALS *v9; // rbx
@@ -35,7 +35,7 @@ __int64 __fastcall bMoveDevPreviewRect(Gre::Base *a1, __int64 a2, char a3, __int
   struct tagSIZE v25; // [rsp+88h] [rbp-19h] BYREF
   char v26[8]; // [rsp+90h] [rbp-11h] BYREF
   __int64 v27; // [rsp+98h] [rbp-9h] BYREF
-  __int128 v28; // [rsp+A0h] [rbp-1h] BYREF
+  struct tagRECT v28; // [rsp+A0h] [rbp-1h] BYREF
 
   v24 = a1;
   v5 = a3 & 1;
@@ -51,8 +51,8 @@ __int64 __fastcall bMoveDevPreviewRect(Gre::Base *a1, __int64 a2, char a3, __int
   {
     v14 = (unsigned int)(*((_DWORD *)v24 + 317) - *((_DWORD *)v24 + 315));
     v15 = (unsigned int)(*((_DWORD *)v24 + 318) - *((_DWORD *)v24 + 316));
-    v16 = *(_DWORD *)(a2 + 8) - *(_DWORD *)a2;
-    v17 = (unsigned int)(*(_DWORD *)(a2 + 12) - *(_DWORD *)(a2 + 4));
+    v16 = a2->right - a2->left;
+    v17 = (unsigned int)(a2->bottom - a2->top);
     v25.cx = v16;
     v25.cy = v17;
     if ( *((_DWORD *)v24 + 299) )
@@ -67,13 +67,13 @@ __int64 __fastcall bMoveDevPreviewRect(Gre::Base *a1, __int64 a2, char a3, __int
         v18 = (void *)UserReferenceDwmApiPort(v15, v14, v11, v17);
         v19 = 0LL;
       }
-      v20 = (int)DwmAsyncSendWindowArrangingData(v18, v19, a4, (__int128 *)a2, a5) >= 0;
+      v20 = (int)DwmAsyncSendWindowArrangingData(v18, v19, a4, (__int128 *)&a2->left, a5) >= 0;
     }
     else
     {
       if ( v16 == (_DWORD)v14 && (_DWORD)v17 == (_DWORD)v15 )
       {
-        v28 = *(_OWORD *)a2;
+        v28 = *a2;
         updated = GreUpdateSprite(
                     a1,
                     0LL,
@@ -100,7 +100,7 @@ __int64 __fastcall bMoveDevPreviewRect(Gre::Base *a1, __int64 a2, char a3, __int
     }
     if ( v20 )
     {
-      *(_OWORD *)((char *)v12 + 1260) = *(_OWORD *)a2;
+      *(struct tagRECT *)((char *)v12 + 1260) = *a2;
     }
     SPRITELOCK::~SPRITELOCK((__int64)v26);
     if ( v10 )

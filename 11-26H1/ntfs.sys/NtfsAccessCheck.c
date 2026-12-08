@@ -23,19 +23,19 @@ void __fastcall NtfsAccessCheck(
         __int64 a2,
         _QWORD *a3,
         _QWORD *a4,
-        __int64 a5,
+        PIRP a5,
         int a6,
         char a7,
         char a8,
         char a9)
 {
   unsigned int v11; // edi
-  __int64 v12; // r15
+  _IO_STACK_LOCATION *CurrentStackLocation; // r15
   _ACCESS_STATE *AccessState; // rbx
   unsigned int v14; // r12d
-  char *v15; // rcx
-  char v16; // al
-  char v17; // si
+  _IO_STACK_LOCATION *v15; // rcx
+  UCHAR MajorFunction; // al
+  char RequestorMode; // si
   char v18; // si
   __int64 v19; // rax
   PGENERIC_MAPPING FileObjectGenericMapping; // rax
@@ -45,12 +45,12 @@ void __fastcall NtfsAccessCheck(
   int v24; // ecx
   BOOLEAN v25; // al
   BOOLEAN AccessGranted; // r12
-  __int64 v27; // rcx
+  PFILE_OBJECT FileObject; // rcx
   unsigned __int16 *p_Length; // rdx
-  __int16 v29; // ax
+  USHORT Length; // ax
   bool v30; // r12
-  __int64 v31; // r8
-  int Length; // ecx
+  _FILE_OBJECT *RelatedFileObject; // r8
+  int v32; // ecx
   int v33; // r8d
   _QWORD *v34; // rcx
   int v35; // eax
@@ -75,7 +75,7 @@ void __fastcall NtfsAccessCheck(
   char v54; // al
   __int64 v55; // rax
   PGENERIC_MAPPING v56; // rax
-  __int64 v57; // rax
+  _DWORD *FsContext2; // rax
   BOOLEAN IsResourceAcquiredExclusiveLite; // al
   _SECURITY_SUBJECT_CONTEXT *p_SubjectSecurityContext; // rcx
   ULONG IsResourceAcquiredSharedLite; // eax
@@ -86,15 +86,15 @@ void __fastcall NtfsAccessCheck(
   _KTRANSACTION *v65; // r8
   int v66; // eax
   unsigned int v67; // ecx
-  __int64 v68; // rdx
-  const UNICODE_STRING *v69; // rdx
+  _FILE_OBJECT *v68; // rdx
+  const UNICODE_STRING *p_FileName; // rdx
   bool v70; // al
   void *v71; // r8
   __int64 v72; // rdx
   __int64 v73; // rcx
   __int64 v74; // rcx
   char *AuxData; // rax
-  int v76; // edx
+  ULONG Options; // edx
   unsigned __int64 v77; // rax
   __int64 v78; // r8
   char AccessMode; // [rsp+80h] [rbp-1C8h]
@@ -137,7 +137,7 @@ void __fastcall NtfsAccessCheck(
   PCUNICODE_STRING v116; // [rsp+118h] [rbp-130h]
   PVOID P[2]; // [rsp+120h] [rbp-128h] BYREF
   int v118; // [rsp+130h] [rbp-118h]
-  __int64 v119; // [rsp+138h] [rbp-110h]
+  _IO_STACK_LOCATION *v119; // [rsp+138h] [rbp-110h]
   _OWORD *v120; // [rsp+140h] [rbp-108h]
   _DWORD v121[2]; // [rsp+148h] [rbp-100h]
   int v122; // [rsp+150h] [rbp-F8h]
@@ -160,9 +160,9 @@ void __fastcall NtfsAccessCheck(
   *(_QWORD *)&DestinationString.Length = 0LL;
   v92 = 0;
   memset(v128, 0, sizeof(v128));
-  v12 = *(_QWORD *)(a5 + 184);
-  v119 = v12;
-  AccessState = *(_ACCESS_STATE **)(*(_QWORD *)(v12 + 8) + 8LL);
+  CurrentStackLocation = a5->Tail.Overlay.CurrentStackLocation;
+  v119 = CurrentStackLocation;
+  AccessState = *(_ACCESS_STATE **)(CurrentStackLocation->Parameters.WMI.ProviderId + 8);
   v126 = AccessState;
   if ( !a3[26] )
   {
@@ -178,30 +178,30 @@ void __fastcall NtfsAccessCheck(
   v14 = a6 & ~AccessState->PreviouslyGrantedAccess;
   v80 = v14 == 0;
   v95 = v14 & 0x2000000;
-  v118 = *(_DWORD *)(*(_QWORD *)(v12 + 8) + 20LL) & 0x1000;
-  v15 = *(char **)(a5 + 184);
-  v16 = *v15;
-  if ( !*v15 )
+  v118 = *(_DWORD *)(CurrentStackLocation->Parameters.WMI.ProviderId + 20) & 0x1000;
+  v15 = a5->Tail.Overlay.CurrentStackLocation;
+  MajorFunction = v15->MajorFunction;
+  if ( !v15->MajorFunction )
   {
-    if ( (v15[2] & 1) != 0 )
+    if ( (v15->Flags & 1) != 0 )
     {
       AccessMode = 1;
       goto LABEL_7;
     }
     goto LABEL_5;
   }
-  if ( v16 == 13 )
+  if ( MajorFunction == 13 )
   {
-    if ( !*(_BYTE *)(a5 + 64) && v15[1] == 4 )
+    if ( !a5->RequestorMode && v15->MinorFunction == 4 )
     {
       AccessMode = 0;
       goto LABEL_7;
     }
     goto LABEL_261;
   }
-  if ( v16 != 6 )
+  if ( MajorFunction != 6 )
   {
-    if ( v16 != 5 || *((_DWORD *)v15 + 4) != 71 || (v15[2] & 1) == 0 )
+    if ( MajorFunction != 5 || v15->Parameters.Create.Options != 71 || (v15->Flags & 1) == 0 )
     {
       goto LABEL_5;
     }
@@ -209,23 +209,22 @@ LABEL_261:
     AccessMode = 1;
     goto LABEL_7;
   }
-  v76 = *((_DWORD *)v15 + 4);
-  if ( v76 == 10
-    || (v77 = (unsigned int)(v76 - 11), (unsigned int)v77 <= 0x3D)
-    && (v78 = 0x2040000000000001LL, _bittest64(&v78, v77)) )
+  Options = v15->Parameters.Create.Options;
+  if ( Options == 10
+    || (v77 = Options - 11, (unsigned int)v77 <= 0x3D) && (v78 = 0x2040000000000001LL, _bittest64(&v78, v77)) )
   {
-    v17 = (v15[2] & 1) == 0;
+    RequestorMode = (v15->Flags & 1) == 0;
     goto LABEL_6;
   }
-  if ( v76 == 71 && (v15[2] & 1) != 0 )
+  if ( Options == 71 && (v15->Flags & 1) != 0 )
   {
     AccessMode = 1;
     goto LABEL_7;
   }
 LABEL_5:
-  v17 = *(_BYTE *)(a5 + 64);
+  RequestorMode = a5->RequestorMode;
 LABEL_6:
-  AccessMode = v17;
+  AccessMode = RequestorMode;
 LABEL_7:
   v81 = SeAuditingAnyFileEventsWithContextEx(
           (PSECURITY_DESCRIPTOR)(a3[26] + 28LL),
@@ -620,26 +619,26 @@ LABEL_26:
     AccessGranted = v80;
     goto LABEL_230;
   }
-  v27 = *(_QWORD *)(v119 + 48);
-  p_Length = (unsigned __int16 *)(v27 + 88);
-  Source = (PCUNICODE_STRING)(v27 + 88);
-  v29 = *(_WORD *)(v27 + 88);
-  v30 = v29 != 0;
-  v89 = v29 != 0;
-  if ( !v29 && (*(_DWORD *)(v119 + 16) & 0x2000) != 0 )
+  FileObject = v119->FileObject;
+  p_Length = &FileObject->FileName.Length;
+  Source = &FileObject->FileName;
+  Length = FileObject->FileName.Length;
+  v30 = Length != 0;
+  v89 = Length != 0;
+  if ( !Length && (v119->Parameters.Create.Options & 0x2000) != 0 )
   {
     SeUnlockSubjectContext(&AccessState->SubjectSecurityContext);
     goto LABEL_125;
   }
-  v31 = *(_QWORD *)(v27 + 64);
-  if ( v31 )
+  RelatedFileObject = FileObject->RelatedFileObject;
+  if ( RelatedFileObject )
   {
-    v57 = *(_QWORD *)(v31 + 32);
-    if ( v57 )
+    FsContext2 = RelatedFileObject->FsContext2;
+    if ( FsContext2 )
     {
-      if ( (*(_DWORD *)(v57 + 4) & 8) != 0 )
+      if ( (FsContext2[1] & 8) != 0 )
       {
-        IsResourceAcquiredExclusiveLite = ExIsResourceAcquiredExclusiveLite((PERESOURCE)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v31 + 24) + 184LL) + 104LL)
+        IsResourceAcquiredExclusiveLite = ExIsResourceAcquiredExclusiveLite((PERESOURCE)(*(_QWORD *)(*((_QWORD *)RelatedFileObject->FsContext + 23) + 104LL)
                                                                                        + 64LL));
         p_SubjectSecurityContext = &AccessState->SubjectSecurityContext;
         if ( IsResourceAcquiredExclusiveLite )
@@ -648,12 +647,12 @@ LABEL_26:
           v18 = 0;
           NtfsBuildNormalizedNameWithTxfIsolation(
             a1,
-            *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v119 + 48) + 64LL) + 24LL) + 184LL),
+            *((_QWORD *)v119->FileObject->RelatedFileObject->FsContext + 23),
             0LL,
             0,
             0LL,
             0LL,
-            P);
+            (UNICODE_STRING *)P);
           if ( v30 )
           {
             NtfsAppendNameToParent(0LL, (unsigned __int16 *)P, (const void **)Source);
@@ -667,7 +666,7 @@ LABEL_26:
         SeUnlockSubjectContext(p_SubjectSecurityContext);
 LABEL_125:
         v18 = 0;
-        NtfsBuildNormalizedNameWithTxfIsolation(a1, (__int64)a3, 0LL, 0, 0LL, 0LL, P);
+        NtfsBuildNormalizedNameWithTxfIsolation(a1, (__int64)a3, 0LL, 0, 0LL, 0LL, (UNICODE_STRING *)P);
 LABEL_126:
         v89 = 1;
         p_Length = (unsigned __int16 *)P;
@@ -693,9 +692,9 @@ LABEL_32:
     p_Length = &Source->Length;
   }
   SourceString = (PCUNICODE_STRING)(a3[12] + 7856LL);
-  Length = SourceString->Length;
+  v32 = SourceString->Length;
   v33 = *p_Length;
-  if ( ((v33 + Length + 4) & 0xFFFF0000) != 0 )
+  if ( ((v33 + v32 + 4) & 0xFFFF0000) != 0 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -703,7 +702,7 @@ LABEL_32:
     }
     NtfsRaiseStatusInternal(a1, -1073741773, 0, 0, 2034562LL);
   }
-  v61 = v33 + Length + 4;
+  v61 = v33 + v32 + 4;
   DestinationString.MaximumLength = v61;
   if ( v89 && **((_WORD **)p_Length + 1) == 92 )
   {
@@ -712,23 +711,23 @@ LABEL_32:
   else
   {
     v94 = 0;
-    v68 = *(_QWORD *)(*(_QWORD *)(v119 + 48) + 64LL);
+    v68 = v119->FileObject->RelatedFileObject;
     if ( v68 )
     {
-      v69 = (const UNICODE_STRING *)(v68 + 88);
-      v116 = v69;
-      v127 = v69;
+      p_FileName = &v68->FileName;
+      v116 = p_FileName;
+      v127 = p_FileName;
     }
     else
     {
-      v69 = v116;
+      p_FileName = v116;
     }
-    v70 = v69 && v69->Length;
+    v70 = p_FileName && p_FileName->Length;
     v92 = v70;
     v107 = v70;
     if ( v70 )
     {
-      v61 += v69->Length;
+      v61 += p_FileName->Length;
       DestinationString.MaximumLength = v61;
     }
   }

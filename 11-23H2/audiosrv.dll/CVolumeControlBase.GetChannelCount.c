@@ -18,17 +18,12 @@ __int64 __fastcall CVolumeControlBase::GetChannelCount(CVolumeControlBase *this,
   {
     v3 = *((_DWORD *)this + 29);
     *a2 = v3;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v5 = v3;
-      WPP_SF_qd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x13u,
-        (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
-        this,
-        v5);
+      WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x13u, (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids, this, v5);
     }
   }
   else

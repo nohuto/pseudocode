@@ -11,14 +11,12 @@
  *     KiCheckForKernelApcDelivery
  */
 
-void __fastcall MiUnlockAweVadsExclusive(__int64 a1)
+void __fastcall MiUnlockAweVadsExclusive(struct _KTHREAD *a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-
-  ExReleaseAutoExpandPushLockExclusive(*(_QWORD *)(*(_QWORD *)(a1 + 184) + 1680LL) + 392LL, 0LL);
-  if ( (*(_WORD *)(a1 + 486))++ == 0xFFFF && *(_QWORD *)(a1 + 152) != a1 + 152 )
+  ExReleaseAutoExpandPushLockExclusive(a1->ApcState.Process[1].ActiveProcessors.StaticBitmap[28] + 392, 0LL);
+  if ( a1->SpecialApcDisable++ == -1
+    && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)a1->ApcState.ApcListHead[0].Flink != &a1->152 )
   {
-    KiCheckForKernelApcDelivery(v3, v2);
+    KiCheckForKernelApcDelivery();
   }
 }

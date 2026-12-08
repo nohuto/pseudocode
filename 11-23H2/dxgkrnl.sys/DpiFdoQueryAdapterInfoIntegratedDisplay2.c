@@ -38,7 +38,7 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 
 
   v3 = *(_QWORD *)(a1 + 64);
   v25 = *(_DWORD *)(a2 + 24);
-  v5 = DpiAcquireCoreSyncAccessSafe(a1, 0);
+  v5 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
   v7 = v5;
   if ( v5 < 0 )
   {
@@ -54,7 +54,7 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 
   v24.InputDataSize = 4;
   v24.OutputDataSize = 128;
   v7 = (int)DXGADAPTER::DdiQueryAdapterInfo(*(DXGADAPTER **)(v3 + 3912), &v24, v6);
-  DpiReleaseCoreSyncAccessSafe(a1, 0, v9);
+  DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v9);
   if ( (int)v7 < 0 )
   {
     goto LABEL_2;
@@ -85,14 +85,14 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 
     *(_QWORD *)&v23.Flags.0 = 0LL;
     HIDWORD(v23.hKmdProcessHandle) = 0;
     v23.OutputDataSize = 16;
-    v16 = DpiAcquireCoreSyncAccessSafe(a1, 0);
+    v16 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
     v7 = v16;
     if ( v16 < 0 )
     {
       goto LABEL_2;
     }
     v7 = (int)DXGADAPTER::DdiQueryAdapterInfo(*(DXGADAPTER **)(v3 + 3912), &v23, v17);
-    DpiReleaseCoreSyncAccessSafe(a1, 0, v18);
+    DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v18);
 LABEL_8:
     if ( (int)v7 >= 0 )
     {

@@ -44,7 +44,7 @@ __int64 __fastcall SetEfsData(
   int v18; // r8d
   unsigned int v19; // edi
   int **v21; // r12
-  __int64 v22; // r14
+  _QWORD *v22; // r14
   PVOID *v23; // rdi
   int v24; // eax
   _LIST_ENTRY *v25; // r12
@@ -53,6 +53,7 @@ __int64 __fastcall SetEfsData(
   __int64 v28; // rcx
   __int16 *v29; // rdi
   __int64 v30; // r8
+  _BOOL8 v31; // rcx
   int v32; // ecx
   _QWORD *v33; // r14
   _DWORD *v34; // r14
@@ -143,22 +144,22 @@ LABEL_6:
           }
           return 0LL;
         }
-        v22 = (__int64)a6;
+        v22 = a6;
         if ( a6 && !v21[1] )
         {
           a6[5] = *v21 + 20;
-          *(_DWORD *)(v22 + 48) = **v21;
-          *(_QWORD *)(v22 + 56) = *((_QWORD *)*v21 + 7);
-          *(_QWORD *)(v22 + 64) = *((_QWORD *)*v21 + 8);
-          *(_DWORD *)(v22 + 72) = 512;
-          *(_DWORD *)(v22 + 76) = (*v21)[1];
-          *(_DWORD *)(v22 + 80) = (*v21)[6];
-          *(_QWORD *)(v22 + 32) = v22 + 40;
-          *(_QWORD *)v22 = *v21;
-          *(_QWORD *)(v22 + 8) = v22 + 16;
+          *((_DWORD *)v22 + 12) = **v21;
+          v22[7] = *((_QWORD *)*v21 + 7);
+          v22[8] = *((_QWORD *)*v21 + 8);
+          *((_DWORD *)v22 + 18) = 512;
+          *((_DWORD *)v22 + 19) = (*v21)[1];
+          *((_DWORD *)v22 + 20) = (*v21)[6];
+          v22[4] = v22 + 5;
+          *v22 = *v21;
+          v22[1] = v22 + 2;
           v23 = a11;
           ExFreePoolWithTag(*a11, 'msfE');
-          *v23 = (PVOID)v22;
+          *v23 = v22;
         }
         v12 = v51;
         v11 = v52;
@@ -371,7 +372,15 @@ LABEL_98:
     v29 = v47;
     NtOfsSetLength(v25, (__int64)v47, v41);
     NtOfsPutData((__int64)v25, (__int64)v29, 0LL, v41, v48);
-    if ( !v29 || (unsigned __int8)XboxCryptoSupported() || (unsigned __int16)(*v29 - 1795) > 2u )
+    if ( !v29 || (unsigned __int8)XboxCryptoSupported() )
+    {
+      LODWORD(v31) = 1;
+    }
+    else
+    {
+      v31 = (unsigned __int16)(*v29 - 1795) > 2u;
+    }
+    if ( v31 )
     {
       NtOfsFlushAttribute(v25, (__int64)v29, 0);
     }

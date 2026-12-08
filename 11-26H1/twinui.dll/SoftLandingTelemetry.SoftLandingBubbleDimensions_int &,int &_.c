@@ -9,7 +9,7 @@
  *     _tlgKeywordOn
  */
 
-char __fastcall SoftLandingTelemetry::SoftLandingBubbleDimensions<int &,int &>(int *a1, int *a2)
+char __fastcall SoftLandingTelemetry::SoftLandingBubbleDimensions<int &,int &>(POINT *a1, int *a2)
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
@@ -17,7 +17,7 @@ char __fastcall SoftLandingTelemetry::SoftLandingBubbleDimensions<int &,int &>(i
   int v7; // ecx
   __int64 v9[3]; // [rsp+40h] [rbp-18h] BYREF
   int v10; // [rsp+70h] [rbp+18h] BYREF
-  int v11; // [rsp+78h] [rbp+20h] BYREF
+  LONG x; // [rsp+78h] [rbp+20h] BYREF
 
   v4 = SoftLandingLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v4 > 5u )
@@ -26,7 +26,7 @@ char __fastcall SoftLandingTelemetry::SoftLandingBubbleDimensions<int &,int &>(i
     if ( (_BYTE)v4 )
     {
       v7 = *a2;
-      v11 = *a1;
+      x = a1->x;
       v10 = v7;
       v9[0] = 0x1000000LL;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
@@ -34,7 +34,7 @@ char __fastcall SoftLandingTelemetry::SoftLandingBubbleDimensions<int &,int &>(i
                      byte_180471647,
                      v5,
                      v6,
-                     (__int64)&v11,
+                     (__int64)&x,
                      (__int64)&v10,
                      (__int64)v9);
     }

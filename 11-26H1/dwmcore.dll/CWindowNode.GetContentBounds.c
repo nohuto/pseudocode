@@ -26,16 +26,16 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, float *a2)
   __int64 i; // rax
   signed __int32 SpriteClipShape; // eax
   __int64 j; // rax
-  float v12; // xmm1_4
+  FLOAT v12; // xmm1_4
   __m128i v13; // xmm0
-  float v14; // xmm1_4
+  FLOAT v14; // xmm1_4
   signed __int32 v15; // edi
   signed __int32 v16; // eax
   unsigned int v18; // [rsp+20h] [rbp-50h]
   CShape *v19; // [rsp+30h] [rbp-40h] BYREF
   char v20; // [rsp+38h] [rbp-38h]
   float v21[4]; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v22; // [rsp+50h] [rbp-20h] BYREF
+  struct D2D_RECT_F v22; // [rsp+50h] [rbp-20h] BYREF
 
   ContentBounds = CVisual::GetContentBounds(this, (__int64)a2);
   v5 = ContentBounds;
@@ -57,7 +57,7 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, float *a2)
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v7, 0x200u, 0LL);
         return v5;
       }
-      EffectiveBounds = CWindowNode::GetEffectiveBounds((__int64)this, 0, (__int64 *)this + 110, (int *)&v22, 0LL);
+      EffectiveBounds = CWindowNode::GetEffectiveBounds((__int64)this, 0, (__int64 *)this + 110, &v22, 0LL);
       v5 = EffectiveBounds;
       if ( EffectiveBounds < 0 )
       {
@@ -66,7 +66,7 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, float *a2)
       }
       for ( i = 0LL; i < 16; i += 4LL )
       {
-        *(float *)((char *)&v19 + i) = (float)*(int *)((char *)&v22 + i);
+        *(float *)((char *)&v19 + i) = (float)*(int *)((char *)&v22.left + i);
       }
       TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(a2, (float *)&v19);
     }
@@ -75,7 +75,7 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, float *a2)
       v19 = 0LL;
       v20 = 0;
       CWindowNode::GetFlipExSurfaceClipShape(this, &v19);
-      SpriteClipShape = CWindowNode::GetEffectiveBounds((__int64)this, 1, (__int64 *)&v19, (int *)&v22, 0LL);
+      SpriteClipShape = CWindowNode::GetEffectiveBounds((__int64)this, 1, (__int64 *)&v19, &v22, 0LL);
       v5 = SpriteClipShape;
       if ( SpriteClipShape < 0 )
       {
@@ -84,7 +84,7 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, float *a2)
       }
       for ( j = 0LL; j < 4; ++j )
       {
-        v21[j] = (float)*(int *)((char *)&v22 + j * 4);
+        v21[j] = (float)*(int *)((char *)&v22.left + j * 4);
       }
       TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(a2, v21);
       CShapePtr::~CShapePtr((CShapePtr *)&v19);
@@ -96,14 +96,14 @@ __int64 __fastcall CWindowNode::GetContentBounds(CWindowNode *this, float *a2)
     if ( !*((_QWORD *)this + 101) )
     {
       v12 = (float)*((int *)this + 177);
-      *(float *)&v22 = (float)*((int *)this + 176);
+      v22.left = (float)*((int *)this + 176);
       v13 = _mm_cvtsi32_si128(*((_DWORD *)this + 178));
-      *((float *)&v22 + 1) = v12;
+      v22.top = v12;
       v14 = (float)*((int *)this + 179);
-      DWORD2(v22) = _mm_cvtepi32_ps(v13).m128_u32[0];
-      *((float *)&v22 + 3) = v14;
+      LODWORD(v22.right) = _mm_cvtepi32_ps(v13).m128_u32[0];
+      v22.bottom = v14;
 LABEL_29:
-      TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(a2, (float *)&v22);
+      TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(a2, &v22.left);
       return v5;
     }
     v19 = 0LL;
@@ -114,7 +114,10 @@ LABEL_29:
     {
       v15 = -2003304309;
       if ( v19
-        && (v16 = (*(__int64 (__fastcall **)(CShape *, __int128 *, _QWORD))(*(_QWORD *)v19 + 48LL))(v19, &v22, 0LL),
+        && (v16 = (*(__int64 (__fastcall **)(CShape *, struct D2D_RECT_F *, _QWORD))(*(_QWORD *)v19 + 48LL))(
+                    v19,
+                    &v22,
+                    0LL),
             v15 = v16,
             v5 = v16,
             v16 < 0) )

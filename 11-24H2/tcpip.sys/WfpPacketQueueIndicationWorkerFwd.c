@@ -16,9 +16,9 @@ int __fastcall WfpPacketQueueIndicationWorkerFwd(void *a1, __int64 a2)
   __int64 v6; // rcx
   IF_INDEX subInterfaceIndex; // [rsp+28h] [rbp-30h]
   NET_BUFFER_LIST *v9; // [rsp+30h] [rbp-28h]
-  PVOID v10; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v10; // [rsp+60h] [rbp+8h] BYREF
 
-  v10 = a1;
+  v10 = (__int64)a1;
   v2 = qword_140230F58;
   if ( *(_WORD *)(a2 + 24) == 2 )
   {
@@ -27,7 +27,7 @@ int __fastcall WfpPacketQueueIndicationWorkerFwd(void *a1, __int64 a2)
   v9 = *(NET_BUFFER_LIST **)(a2 + 16);
   subInterfaceIndex = *(_DWORD *)(a2 + 32);
   interfaceIndex = *(_DWORD *)(a2 + 28);
-  v10 = (PVOID)a2;
+  v10 = a2;
   LODWORD(v5) = FwpsInjectNetworkReceiveAsync0(
                   v2,
                   0LL,
@@ -36,7 +36,7 @@ int __fastcall WfpPacketQueueIndicationWorkerFwd(void *a1, __int64 a2)
                   interfaceIndex,
                   subInterfaceIndex,
                   v9,
-                  WfpQueueInjectionComplete,
+                  (FWPS_INJECT_COMPLETE0)WfpQueueInjectionComplete,
                   (HANDLE)a2);
   if ( (_DWORD)v5 )
   {
@@ -45,7 +45,7 @@ int __fastcall WfpPacketQueueIndicationWorkerFwd(void *a1, __int64 a2)
     {
       WfpFirePacketQueueDiagEvent(0, *(_WORD *)(a2 + 24), *(_QWORD *)(a2 + 16), v5);
       FwpsFreeCloneNetBufferList0(*(NET_BUFFER_LIST **)(a2 + 16), 0);
-      LODWORD(v5) = WfpNamedPoolFree('qpwF', &v10);
+      LODWORD(v5) = WfpNamedPoolFree('qpwF', (PVOID *)&v10);
       ++dword_140230F9C;
     }
   }

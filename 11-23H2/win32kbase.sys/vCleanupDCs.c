@@ -42,7 +42,7 @@ void __fastcall vCleanupDCs(__int64 a1)
 
   v1 = (unsigned int)a1;
   EntryObject = 0LL;
-  v2 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v2 = *(_QWORD *)(SGDGetSessionState() + 24);
   if ( (unsigned int)HmgIsProcessCleanupRequiredByW32Pid(v1) )
   {
     GreAcquireHmgrSemaphore();

@@ -49,7 +49,7 @@ _QWORD *__fastcall MiGetPageSlist(__int64 a1, unsigned int a2, __int16 a3)
           v10[1].Next = (_SLIST_ENTRY *)ZeroPte;
           if ( i )
           {
-            MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)&v10[1]);
+            MiSetOriginalPtePfnFromFreeList(v10 + 1);
           }
           else if ( (MiFlags & 0x80u) != 0LL && (++dword_140C68020 & MmPageValidationFrequency) == 0 )
           {

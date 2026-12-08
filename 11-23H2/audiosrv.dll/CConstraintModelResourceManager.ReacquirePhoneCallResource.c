@@ -27,7 +27,7 @@ __int64 __fastcall CConstraintModelResourceManager::ReacquirePhoneCallResource(
 {
   int v3; // ebx
   int v5; // r14d
-  CAudioSessionManager *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   CConstraintModel *v8; // rcx
   unsigned int v9; // r14d
   _RTL_CRITICAL_SECTION *v10; // r13
@@ -39,7 +39,7 @@ __int64 __fastcall CConstraintModelResourceManager::ReacquirePhoneCallResource(
   __int64 v16; // r8
   unsigned __int64 v17; // rsi
   __int64 v18; // rcx
-  unsigned __int64 v19; // rax
+  __int64 DebugInfo; // rax
   const struct ResourceHandleInfo *v20; // rax
   __int64 v21; // r8
   __int64 v22; // rcx
@@ -54,22 +54,20 @@ __int64 __fastcall CConstraintModelResourceManager::ReacquirePhoneCallResource(
   char v32; // [rsp+68h] [rbp-98h]
   LPCRITICAL_SECTION v33; // [rsp+70h] [rbp-90h] BYREF
   char v34; // [rsp+78h] [rbp-88h]
-  __int128 v35; // [rsp+80h] [rbp-80h] BYREF
-  __int64 v36; // [rsp+90h] [rbp-70h]
-  __int128 v37; // [rsp+98h] [rbp-68h]
-  int v38; // [rsp+A8h] [rbp-58h]
-  _QWORD v39[155]; // [rsp+B0h] [rbp-50h] BYREF
-  __int64 v40; // [rsp+588h] [rbp+488h] BYREF
+  _RTL_CRITICAL_SECTION v35; // [rsp+80h] [rbp-80h] BYREF
+  int v36; // [rsp+A8h] [rbp-58h]
+  _QWORD v37[155]; // [rsp+B0h] [rbp-50h] BYREF
+  __int64 v38; // [rsp+588h] [rbp+488h] BYREF
 
   v26 = a2;
   v3 = 0;
   v5 = a2;
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_dI(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, (__int64)a3, a2, *a3);
+    WPP_SF_dI(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)a3, a2, *a3);
     v7 = WPP_GLOBAL_Control;
   }
   if ( *a3 )
@@ -86,11 +84,9 @@ __int64 __fastcall CConstraintModelResourceManager::ReacquirePhoneCallResource(
     v28 = 0LL;
     if ( (int)CConstraintModel::GetPhoneCallResourceConsumption(v8, v5 != 0, v25, &v28) >= 0 && (v9 = v25[0]) != 0 )
     {
-      v36 = 0LL;
-      v38 = 10;
+      v36 = 10;
       v10 = (_RTL_CRITICAL_SECTION *)((char *)this + 120);
-      v35 = 0LL;
-      v37 = 0LL;
+      memset(&v35, 0, sizeof(v35));
       ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
         (__int64)&lpCriticalSection,
         (_RTL_CRITICAL_SECTION *)this + 3);
@@ -102,14 +98,16 @@ __int64 __fastcall CConstraintModelResourceManager::ReacquirePhoneCallResource(
         v14 = (const struct ResourceHandleInfo *)ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(
                                                    v11,
                                                    (__int64)v13);
-        ResourceHandleInfo::ResourceHandleInfo((ResourceHandleInfo *)v39, v14);
-        if ( *a3 == v39[0] )
+        ResourceHandleInfo::ResourceHandleInfo((ResourceHandleInfo *)v37, v14);
+        if ( *a3 == v37[0] )
         {
           ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::AddHead(
             (__int64 *)&v35,
-            (const struct ResourceHandleInfo *)v39,
+            (const struct ResourceHandleInfo *)v37,
             v16);
-          ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAt((_QWORD *)this + 20, v13);
+          ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAt(
+            (LPCRITICAL_SECTION)this + 4,
+            v13);
           v13 = (_QWORD *)*v12;
           *(_QWORD *)v25 = *v12;
         }
@@ -118,7 +116,7 @@ __int64 __fastcall CConstraintModelResourceManager::ReacquirePhoneCallResource(
           ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetNext(v15, (_QWORD **)v25);
           v13 = *(_QWORD **)v25;
         }
-        wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v40);
+        wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v38);
       }
       if ( v30 )
       {
@@ -132,29 +130,29 @@ __int64 __fastcall CConstraintModelResourceManager::ReacquirePhoneCallResource(
         ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
           (__int64)&lpCriticalSection,
           v10);
-        v19 = v35;
-        v27 = v35;
-        while ( v19 )
+        DebugInfo = (__int64)v35.DebugInfo;
+        v27 = (unsigned __int64)v35.DebugInfo;
+        while ( DebugInfo )
         {
           v20 = (const struct ResourceHandleInfo *)ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(
                                                      v18,
-                                                     v19);
-          ResourceHandleInfo::ResourceHandleInfo((ResourceHandleInfo *)v39, v20);
-          v39[0] = v17;
+                                                     DebugInfo);
+          ResourceHandleInfo::ResourceHandleInfo((ResourceHandleInfo *)v37, v20);
+          v37[0] = v17;
           ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::AddHead(
             v12,
-            (const struct ResourceHandleInfo *)v39,
+            (const struct ResourceHandleInfo *)v37,
             v21);
           ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetNext(v22, (_QWORD **)&v27);
-          wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v40);
-          v19 = v27;
+          wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v38);
+          DebugInfo = v27;
         }
         if ( v30 )
         {
           LeaveCriticalSection(lpCriticalSection);
         }
       }
-      ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll((__int64)&v35);
+      ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll(&v35);
     }
     else
     {
@@ -177,12 +175,10 @@ __int64 __fastcall CConstraintModelResourceManager::ReacquirePhoneCallResource(
     v5 = v26;
     v7 = WPP_GLOBAL_Control;
   }
-  if ( v7 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)v7 + 7) & 0x100) != 0
-    && *((_BYTE *)v7 + 25) >= 4u )
+  if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x100) != 0 && v7->Level >= 4u )
   {
     LODWORD(v24) = v3;
-    WPP_SF_dID(*((_QWORD *)v7 + 2), a2, (__int64)a3, v5, *a3, v24);
+    WPP_SF_dID(v7->Logger, a2, (__int64)a3, v5, *a3, v24);
   }
   return (unsigned int)v3;
 }

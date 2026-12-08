@@ -15,8 +15,8 @@ void __fastcall RtlpHpExtrasSetPresent(_RTL_SRWLOCK *a1, unsigned __int64 a2)
 {
   int v4; // eax
   __int64 v5; // r9
-  unsigned __int64 *v6; // rcx
-  unsigned __int64 v7; // r10
+  _RTL_SRWLOCK *v6; // rcx
+  unsigned __int64 Value; // r10
   unsigned __int64 v8; // r8
   char v9; // cl
   unsigned __int64 v10; // rdx
@@ -48,10 +48,10 @@ void __fastcall RtlpHpExtrasSetPresent(_RTL_SRWLOCK *a1, unsigned __int64 a2)
     v4 = v18 - 1;
   }
   v5 = 24LL * v4;
-  v6 = (unsigned __int64 *)&a1[v5 + 40];
-  v7 = *v6;
-  v8 = a2 & *v6;
-  if ( (unsigned __int64 *)(RtlpHpHeapGlobals ^ *(_QWORD *)(v8 + 0x10) ^ v8) != v6
+  v6 = &a1[v5 + 40];
+  Value = v6->Value;
+  v8 = a2 & v6->Value;
+  if ( (_RTL_SRWLOCK *)(RtlpHpHeapGlobals ^ *(_QWORD *)(v8 + 0x10) ^ v8) != v6
     || (v9 = (char)a1[v5 + 41].0,
         v10 = v8 + 32 * ((unsigned __int64)(unsigned int)(a2 - v8) >> v9),
         v11 = v10 - 32LL * *(unsigned __int8 *)(v10 + 26),
@@ -67,7 +67,7 @@ void __fastcall RtlpHpExtrasSetPresent(_RTL_SRWLOCK *a1, unsigned __int64 a2)
     v14 = v13 & 0x1C;
     if ( v14 == 8 )
     {
-      v15 = v11 & v7;
+      v15 = v11 & Value;
       v16 = (unsigned int)((__int64)(v11 - v15) >> 5) << *(_BYTE *)&a1[v5 + 41].0;
       v17 = (unsigned __int16)qword_1801C3EC8 ^ (unsigned __int64)(unsigned __int16)(*(_WORD *)(v15 + v16 + 40) ^ ((v15 + v16) >> 12));
       *(_WORD *)(v17 + a2 - 2) |= 0x4000u;

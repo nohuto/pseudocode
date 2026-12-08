@@ -55,7 +55,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Win
                   &v10,
                   i);
         winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::remove(
-          (__int64)a1,
+          a1,
           *token);
       }
     }

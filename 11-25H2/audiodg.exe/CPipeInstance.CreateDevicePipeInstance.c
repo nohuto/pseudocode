@@ -63,7 +63,7 @@ __int64 __fastcall CPipeInstance::CreateDevicePipeInstance(
   int v33; // eax
   int v34; // eax
   CPipeInstance *v35; // rcx
-  _UNKNOWN **v36; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v36; // rcx
   int v38; // eax
   int v39; // eax
   struct CDeviceProcessNode *v40; // [rsp+40h] [rbp-128h] BYREF
@@ -115,11 +115,11 @@ __int64 __fastcall CPipeInstance::CreateDevicePipeInstance(
     v6 = 0;
     LODWORD(v42) = 0;
     v60 = 0LL;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids);
     }
     FxPropertyStore = TryGetFxPropertyStore(*(const unsigned __int16 **)(a3 + 56), &v60);
     if ( FxPropertyStore < 0 )
@@ -223,7 +223,7 @@ __int64 __fastcall CPipeInstance::CreateDevicePipeInstance(
             {
               ATL::AtlComPtrAssign((struct IUnknown **)v15 + 19, a1);
             }
-            ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v16 + 30, a2);
+            ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v16 + 30, (struct IAudioMediaType *)a2);
             v17 = *((_QWORD *)&v61 + 1);
             while ( v17 )
             {
@@ -255,15 +255,11 @@ __int64 __fastcall CPipeInstance::CreateDevicePipeInstance(
                       / 10000000.0
                       + 0.5);
             *((_DWORD *)v16 + 37) = v31;
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
-              WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0xBu,
-                (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids,
-                v31);
+              WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids, v31);
             }
             goto LABEL_105;
           }
@@ -453,19 +449,19 @@ LABEL_105:
     goto LABEL_94;
   }
 LABEL_62:
-  v36 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v36 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids, v30);
-    v36 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids, v30);
+    v36 = WPP_GLOBAL_Control;
   }
   if ( v30 < 0 )
   {
-    if ( v36 != &WPP_GLOBAL_Control && (*((_DWORD *)v36 + 7) & 0x20000) != 0 && *((_BYTE *)v36 + 25) >= 2u )
+    if ( v36 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v36->Flags[0] & 0x20000) != 0 && v36->Level >= 2u )
     {
-      WPP_SF_d((__int64)v36[2], 0xDu, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids, v30);
+      WPP_SF_d(v36->Logger, 0xDu, (__int64)&WPP_ece7ed133f5c32246e9f73031954d020_Traceguids, v30);
     }
     AudDGTraceLoggingErrorHelper("CPipeInstance::CreateDevicePipeInstance", 326, v30);
   }

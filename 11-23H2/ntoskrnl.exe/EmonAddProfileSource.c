@@ -88,7 +88,7 @@ __int64 __fastcall EmonAddProfileSource(unsigned __int8 *a1, _DWORD *a2)
   *(_DWORD *)(v14 + 304) = v17 | (v18 << 8);
   *(_QWORD *)(v14 + 32) = 2097153LL;
   memset((void *)(v14 + 40), 0, 0x100uLL);
-  KiCopyAffinityEx(v14 + 32, *(_WORD *)(v14 + 34), (unsigned __int16 *)a1 + 8);
+  KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)(v14 + 32), *(_WORD *)(v14 + 34), (unsigned __int16 *)a1 + 8);
   *(_QWORD *)(v14 + 296) = v9;
   v19 = HalpAcquireHighLevelLock(&HalpProfileSourceDescriptorListLock);
   if ( HalpInsertProfileSource(v14, v20, 37, &v34) )

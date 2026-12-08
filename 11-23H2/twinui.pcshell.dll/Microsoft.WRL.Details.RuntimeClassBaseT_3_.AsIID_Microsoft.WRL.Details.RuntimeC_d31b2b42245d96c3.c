@@ -10,8 +10,8 @@
  */
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IVirtualTouchpadExperienceManager,IApplicationFrameEventHandler,IScaleChangeSink,Windows::Foundation::IClosable>>(
-        __int64 a1,
-        _DWORD *a2,
+        IUnknown *a1,
+        GUID *a2,
         _QWORD *a3)
 {
   _DWORD *v3; // rcx
@@ -21,29 +21,28 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
   int v7; // ebx
 
   *a3 = 0LL;
-  if ( (*a2
-     || a2[1] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-     || a2[2] != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-     || a2[3] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4])
-    && (*a2 != -1350114592
-     || a2[1] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-     || a2[2] != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
-     || a2[3] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4]) )
+  if ( (*(_QWORD *)&a2->Data1 != __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+     || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+     || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4])
+    && (a2->Data1 != -1350114592
+     || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+     || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
+     || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4]) )
   {
-    if ( *a2 == 398781585
-      && a2[1] == *(_DWORD *)&GUID_17c4ec91_62df_486d_aa0d_6a11c725e414.Data2
-      && a2[2] == *(_DWORD *)GUID_17c4ec91_62df_486d_aa0d_6a11c725e414.Data4
-      && a2[3] == *(_DWORD *)&GUID_17c4ec91_62df_486d_aa0d_6a11c725e414.Data4[4] )
+    if ( a2->Data1 == 398781585
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_17c4ec91_62df_486d_aa0d_6a11c725e414.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_17c4ec91_62df_486d_aa0d_6a11c725e414.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_17c4ec91_62df_486d_aa0d_6a11c725e414.Data4[4] )
     {
       *a3 = a1;
       goto LABEL_15;
     }
-    if ( *a2 == 56
-      && a2[1] == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data2
-      && a2[2] == *(_DWORD *)_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4
-      && a2[3] == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4[4] )
+    if ( a2->Data1 == 56
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4[4] )
     {
-      *a3 = a1 + 8;
+      *a3 = a1 + 1;
 LABEL_15:
       v7 = 0;
       goto LABEL_16;
@@ -73,6 +72,6 @@ LABEL_16:
     return (unsigned int)v7;
   }
   *a3 = a1;
-  (*(void (__fastcall **)(__int64, _DWORD *, _QWORD *, _DWORD *))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a2);
+  ((void (__fastcall *)(IUnknown *, GUID *, _QWORD *, GUID *))a1->lpVtbl->AddRef)(a1, a2, a3, a2);
   return 0LL;
 }

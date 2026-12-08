@@ -15,7 +15,7 @@ __int64 __fastcall MiUpdateVadBits(unsigned __int64 a1, unsigned __int64 a2)
   struct _KTHREAD *CurrentThread; // rcx
   unsigned __int64 v5; // rdi
   __int64 result; // rax
-  unsigned __int64 v7; // rbx
+  __int64 v7; // rbx
 
   v2 = a2 < a1;
   CurrentThread = KeGetCurrentThread();

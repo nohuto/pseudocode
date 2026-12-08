@@ -77,7 +77,7 @@ void __stdcall CcPrepareMdlWrite(
   v35 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   SharedCacheMap = (char *)FileObject->SectionObjectPointer->SharedCacheMap;
-  if ( (FileObject->Flags & 0x10) == 0 && CcForceWriteThrough((__int64)FileObject, Length, (__int64)SharedCacheMap, 0) )
+  if ( (FileObject->Flags & 0x10) == 0 && CcForceWriteThrough(FileObject, Length, (__int64)SharedCacheMap, 0) )
   {
     RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
   }
@@ -196,7 +196,7 @@ LABEL_17:
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v22 + 768), &LockHandle);
   ++*((_DWORD *)SharedCacheMap + 1);
   ++*((_DWORD *)SharedCacheMap + 136);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -23,7 +23,7 @@ __int64 __fastcall CCopyThread::DoAsyncCopy(CCopyThread *this)
   v7 = 1;
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 5);
   v2 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-         (__int64 *)this + 5,
+         (struct IUnknown *)this + 5,
          &GUID_0000010e_0000_0000_c000_000000000046,
          &v6,
          &v7);
@@ -31,8 +31,8 @@ __int64 __fastcall CCopyThread::DoAsyncCopy(CCopyThread *this)
   {
     SafeRelease<IDataObject>((__int64 *)this + 4);
     Microsoft::WRL::Details::SafeUnknownIncrementReference((CCopyThread *)((char *)this + 12), v3);
-    if ( SHCreateThread(CCopyThread::s_CopyThreadProc, this, 0xAu, 0LL)
-      || GetLastError() == 87 && SHCreateThread(CCopyThread::s_CopyThreadProc, this, 8u, 0LL) )
+    if ( SHCreateThread((LPTHREAD_START_ROUTINE)CCopyThread::s_CopyThreadProc, this, 0xAu, 0LL)
+      || GetLastError() == 87 && SHCreateThread((LPTHREAD_START_ROUTINE)CCopyThread::s_CopyThreadProc, this, 8u, 0LL) )
     {
       return 0;
     }

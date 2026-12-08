@@ -23,13 +23,13 @@ void __fastcall RIMIDERemoveInjectionDevice(__int64 a1)
   int v2; // ebp
   __int64 v3; // rbx
   __int64 v4; // rdi
-  __int64 v5; // r8
-  int v6; // eax
-  char v7; // r14
+  int v5; // eax
+  char v6; // r14
   __int64 UserSessionState; // rax
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // r9
   __int64 v12; // rdx
   __int64 v13; // r8
   char v14; // si
@@ -38,8 +38,7 @@ void __fastcall RIMIDERemoveInjectionDevice(__int64 a1)
   __int64 v17; // rax
   __int64 v18; // rdx
   __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // rax
+  __int64 v20; // rax
 
   v2 = 1;
   if ( (*(_DWORD *)(a1 + 240) & 0x2000) == 0 || (*(_DWORD *)(a1 + 256) & 4) != 0 )
@@ -59,8 +58,8 @@ void __fastcall RIMIDERemoveInjectionDevice(__int64 a1)
   if ( (*(_DWORD *)(((a1 + 72) & -(__int64)(a1 != 0)) + 0xA8) & 0x20) == 0
     && *(_DWORD *)(((a1 + 72) & -(__int64)(a1 != 0)) + 0x30) != 3 )
   {
-    v6 = *(_DWORD *)(((a1 + 72) & -(__int64)(a1 != 0)) + 0xAC);
-    if ( (v6 & 8) != 0 || *(_QWORD *)(((a1 + 72) & -(__int64)(a1 != 0)) + 0xB0) || (v6 & 0x10) != 0 )
+    v5 = *(_DWORD *)(((a1 + 72) & -(__int64)(a1 != 0)) + 0xAC);
+    if ( (v5 & 8) != 0 || *(_QWORD *)(((a1 + 72) & -(__int64)(a1 != 0)) + 0xB0) || (v5 & 0x10) != 0 )
     {
       *(_DWORD *)(v4 + 184) |= 1u;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -69,14 +68,14 @@ void __fastcall RIMIDERemoveInjectionDevice(__int64 a1)
       {
         LOBYTE(v2) = 0;
       }
-      v7 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      v6 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( (_BYTE)v2 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, v5);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
         WPP_RECORDER_AND_TRACE_SF_q(
           WPP_GLOBAL_Control->Logger,
           v2,
-          v7,
+          v6,
           *(void **)(UserSessionState + 20520),
           4u,
           1u,
@@ -90,15 +89,16 @@ void __fastcall RIMIDERemoveInjectionDevice(__int64 a1)
   RIMUnlockExclusive((unsigned __int64 *)(v3 + 760));
   if ( v2 )
   {
-    if ( (*(_QWORD *)(v3 + 832) || *(_DWORD *)(v3 + 1056)) && *(_QWORD *)(v3 + 32) != PsGetCurrentProcess()
+    if ( (*(_QWORD *)(v3 + 832) || *(_DWORD *)(v3 + 1056))
+      && *(_QWORD *)(v3 + 32) != PsGetCurrentProcess(v9, v8, v10, v11)
       || *(_BYTE *)(v3 + 82) )
     {
       *(_DWORD *)(a1 + 240) |= 0x100000u;
-      v17 = W32GetUserSessionState(v10, v9, v11);
+      v17 = W32GetUserSessionState(v9, v8);
       RIMLockExclusive((PULONG_PTR)(v17 + 48));
       *(_DWORD *)(a1 + 256) |= 4u;
-      v21 = W32GetUserSessionState(v19, v18, v20);
-      RIMUnlockExclusive((unsigned __int64 *)(v21 + 48));
+      v20 = W32GetUserSessionState(v19, v18);
+      RIMUnlockExclusive((unsigned __int64 *)(v20 + 48));
       *(_DWORD *)(a1 + 240) |= 0x800000u;
       ZwSetEvent(*(HANDLE *)(v3 + 344), 0LL);
     }
@@ -116,7 +116,7 @@ void __fastcall RIMIDERemoveInjectionDevice(__int64 a1)
         v15 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
         if ( v14 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          v16 = W32GetUserSessionState(WPP_GLOBAL_Control, v12, v13);
+          v16 = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v14,

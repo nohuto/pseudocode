@@ -59,17 +59,17 @@ __int64 __fastcall LdrpPreprocessDllName(UNICODE_STRING *OriginalName, UNICODE_S
   wchar_t *v32; // rax
   size_t v33; // rsi
   unsigned int v34; // edx
-  const void **v35; // r14
+  wchar_t **v35; // r14
   unsigned __int16 v36; // si
-  _WORD *v37; // rax
+  wchar_t *v37; // rax
   _RTL_USER_PROCESS_PARAMETERS *ProcessParameters; // rax
-  const UNICODE_STRING *v39; // rdx
+  UNICODE_STRING *v39; // rdx
   bool v40; // r15
   __int64 Length; // rcx
   wchar_t *Buffer; // rdx
   unsigned __int64 v43; // rax
   _DWORD *v44; // rcx
-  int v45; // ecx
+  __int16 v45; // cx
   UNICODE_STRING *v46; // r14
   wchar_t *v47; // rdx
   _WORD *v48; // rax
@@ -77,15 +77,15 @@ __int64 __fastcall LdrpPreprocessDllName(UNICODE_STRING *OriginalName, UNICODE_S
   unsigned int v50; // edx
   unsigned __int64 v51; // rcx
   wchar_t *v52; // rax
-  unsigned __int64 v53; // rdx
+  wchar_t *v53; // rdx
   __int16 *v54; // rax
   __int16 v55; // cx
   unsigned int v56; // ecx
   unsigned __int64 v57; // rcx
   wchar_t *v58; // rax
-  unsigned __int64 v59; // rcx
+  wchar_t *v59; // rcx
   __int64 v60; // rdx
-  _WORD *i; // rax
+  wchar_t *i; // rax
   const char *v63; // rax
   int v64; // eax
   NTSTATUS v65; // r14d
@@ -96,23 +96,23 @@ __int64 __fastcall LdrpPreprocessDllName(UNICODE_STRING *OriginalName, UNICODE_S
   __int64 v70; // rax
   __int64 v71; // rcx
   unsigned int v72; // ebx
-  unsigned __int16 *v73; // rdx
+  UNICODE_STRING *v73; // rdx
   unsigned int v74; // ebx
   PVOID v75; // rsi
   unsigned int v76; // r14d
   PVOID v77; // r12
   wchar_t *v78; // rsi
-  unsigned __int16 *v79; // rcx
+  UNICODE_STRING *v79; // rcx
   unsigned int v80; // r14d
-  unsigned __int16 *v81; // rdx
+  UNICODE_STRING *v81; // rdx
   unsigned int v82; // r14d
   wchar_t *v83; // rax
   PVOID Atom; // r15
   unsigned int v85; // ebx
-  unsigned __int16 *v86; // rdx
+  UNICODE_STRING *v86; // rdx
   PVOID v87; // rsi
   char *v88; // rcx
-  unsigned __int16 *v89; // rdx
+  UNICODE_STRING *v89; // rdx
   unsigned int v90; // r14d
   PVOID v91; // rsi
   PULONG NewFlags; // [rsp+30h] [rbp-39h]
@@ -160,7 +160,7 @@ __int64 __fastcall LdrpPreprocessDllName(UNICODE_STRING *OriginalName, UNICODE_S
           : (_BYTE *)(&SharedUserData + 901);
       if ( (*v88 & 0x20) != 0 )
       {
-        LdrpLogEtwEvent(5328, 0, 0, 0, (__int64)v7, 0LL);
+        LdrpLogEtwEvent(5328, 0LL, 0, 0, v7, 0LL);
       }
     }
     if ( *(_BYTE *)ApiSetMap == 7 )
@@ -254,7 +254,7 @@ LABEL_37:
         {
           v45 = 5329;
 LABEL_176:
-          LdrpLogEtwEvent(v45, 0, 0, 0, (__int64)v7, 0LL);
+          LdrpLogEtwEvent(v45, 0LL, 0, 0, v7, 0LL);
         }
       }
 LABEL_14:
@@ -315,13 +315,13 @@ LABEL_24:
         if ( v24 <= 0xFFFE )
         {
           v80 = v24 + 63;
-          v81 = a2->Buffer;
+          v81 = (UNICODE_STRING *)a2->Buffer;
           v82 = v80 & 0xFFFFFFC0;
           if ( v82 > 0xFFFE )
           {
             v82 = 65534;
           }
-          if ( v81 == (unsigned __int16 *)&a2[1] )
+          if ( v81 == &a2[1] )
           {
             Atom = RtlpAllocateAtom(v82);
             if ( Atom )
@@ -375,9 +375,9 @@ LABEL_26:
           v85 = 65534;
           p_MaximumLength = &a2->MaximumLength;
         }
-        v86 = a2->Buffer;
+        v86 = (UNICODE_STRING *)a2->Buffer;
         p_Buffer = (const void **)&a2->Buffer;
-        if ( v86 != (unsigned __int16 *)&a2[1] )
+        if ( v86 != &a2[1] )
         {
           v87 = NtdllpReallocateStringRoutine(v85, v86);
           if ( !v87 )
@@ -408,7 +408,7 @@ LABEL_27:
       v34 = a2->Length + LOWORD(Src[0]) + 2;
       if ( v34 <= *p_MaximumLength )
       {
-        v35 = p_Buffer;
+        v35 = (wchar_t **)p_Buffer;
 LABEL_29:
         memmove((char *)*v35 + a2->Length, Src[1], v33);
         v36 = a2->Length + v33;
@@ -472,8 +472,8 @@ LABEL_85:
             {
               break;
             }
-            v79 = a2->Buffer;
-            if ( &a2[1] != (UNICODE_STRING *)v79 )
+            v79 = (UNICODE_STRING *)a2->Buffer;
+            if ( &a2[1] != v79 )
             {
               RtlpSysVolFree(v79);
             }
@@ -539,7 +539,7 @@ LABEL_127:
         }
       }
       a2->MaximumLength = v76;
-      v35 = (const void **)&a2->Buffer;
+      v35 = &a2->Buffer;
       *p_Buffer = v77;
       goto LABEL_29;
     }
@@ -614,13 +614,13 @@ LABEL_51:
         goto LABEL_62;
       }
       v72 = v50 + 63;
-      v73 = a2->Buffer;
+      v73 = (UNICODE_STRING *)a2->Buffer;
       v74 = v72 & 0xFFFFFFC0;
       if ( v74 > 0xFFFE )
       {
         v74 = 65534;
       }
-      if ( v73 == (unsigned __int16 *)&a2[1] )
+      if ( v73 == &a2[1] )
       {
         v75 = RtlpAllocateAtom(v74);
         if ( !v75 )
@@ -682,11 +682,11 @@ LABEL_62:
     goto LABEL_109;
   }
 LABEL_63:
-  v53 = (unsigned __int64)v46->Buffer;
-  v54 = (__int16 *)(v53 + v46->Length);
+  v53 = v46->Buffer;
+  v54 = (__int16 *)((char *)v53 + v46->Length);
   while ( 2 )
   {
-    if ( (unsigned __int64)--v54 < v53 )
+    if ( --v54 < (__int16 *)v53 )
     {
 LABEL_68:
       FullPath = 0;
@@ -706,13 +706,13 @@ LABEL_69:
         FullPath = -1073741562;
         goto LABEL_73;
       }
-      v89 = a2->Buffer;
+      v89 = (UNICODE_STRING *)a2->Buffer;
       v90 = (a2->Length + 73) & 0xFFFFFFC0;
       if ( v90 > 0xFFFE )
       {
         v90 = 65534;
       }
-      if ( v89 == (unsigned __int16 *)&a2[1] )
+      if ( v89 == &a2[1] )
       {
         v91 = RtlpAllocateAtom(v90);
         if ( !v91 )
@@ -749,9 +749,9 @@ LABEL_183:
     }
     break;
   }
-  v59 = (unsigned __int64)a2->Buffer;
+  v59 = a2->Buffer;
   v60 = a2->Length;
-  for ( i = (_WORD *)(v60 + v59 - 2); (unsigned __int64)i >= v59; a2->Length = v60 )
+  for ( i = (wchar_t *)((char *)v59 + v60 - 2); i >= v59; a2->Length = v60 )
   {
     if ( *i != 46 )
     {

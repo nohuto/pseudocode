@@ -54,7 +54,7 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
   __int64 v9; // r9
   unsigned __int64 first_of; // rbx
   __int64 v11; // r8
-  __int64 *v12; // rdx
+  const void *v12; // rdx
   int v13; // ebx
   signed int v14; // eax
   __int64 *v15; // rax
@@ -72,7 +72,7 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
   void **v27; // rax
   unsigned __int16 *v28; // rax
   __int64 v29; // r8
-  char *v30; // rbx
+  _RTL_CRITICAL_SECTION *v30; // rbx
   void **v31; // r14
   void **v32; // rax
   __int64 v33; // rcx
@@ -222,10 +222,10 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
     {
       first_of = *(_QWORD *)(a3 + 16);
     }
-    v12 = (__int64 *)a3;
+    v12 = (const void *)a3;
     if ( *(_QWORD *)(a3 + 24) > 7uLL )
     {
-      v12 = *(__int64 **)a3;
+      v12 = *(const void **)a3;
     }
     std::wstring::_Construct<1,unsigned short const *>(&v54, v12, first_of);
     std::wstring::operator=((__int64)&v64, (__int64)&v54);
@@ -317,57 +317,57 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
         v28 = (unsigned __int16 *)winrt::hstring::c_str((winrt::hstring *)&v46);
         std::wstring::assign((void **)&v67, v28);
         std::wstring::operator=((char *)v69, (char *)&v54, v29);
-        v30 = (char *)v51[0];
+        v30 = (_RTL_CRITICAL_SECTION *)v51[0];
         v31 = v51[1];
-        while ( v30 != (char *)v31 )
+        while ( v30 != (_RTL_CRITICAL_SECTION *)v31 )
         {
           pv[0] = v44;
           v44[0] = v48;
           winrt::Windows::Foundation::IUnknown::add_ref(v44);
-          v32 = (void **)std::wstring::wstring((__int64)v52, (__int64)v30);
+          v32 = (void **)std::wstring::wstring((__int64)v52, v30);
           CopilotHotkeyManager::GetTargetAppExtensionHelper(
             v33,
             v59,
             v32,
             (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v44);
-          if ( std::wstring::_Equal(v30, (char *)L"PressAndHoldStart") )
+          if ( std::wstring::_Equal((char *)v30, (char *)L"PressAndHoldStart") )
           {
             std::wstring::operator=((char *)&v72, v59[0].m128i_i8, v34);
             LOBYTE(v75) = v60;
             HIDWORD(v75) = v61;
           }
-          else if ( std::wstring::_Equal(v30, (char *)L"PressAndHoldStop") )
+          else if ( std::wstring::_Equal((char *)v30, (char *)L"PressAndHoldStop") )
           {
             std::wstring::operator=((char *)v76, v59[0].m128i_i8, v35);
             LOBYTE(v77) = v60;
             HIDWORD(v77) = v61;
           }
-          else if ( std::wstring::_Equal(v30, (char *)L"SingleTap") )
+          else if ( std::wstring::_Equal((char *)v30, (char *)L"SingleTap") )
           {
             std::wstring::operator=((char *)v70, v59[0].m128i_i8, v36);
             LOBYTE(v71) = v60;
             HIDWORD(v71) = v61;
           }
-          else if ( std::wstring::_Equal(v30, (char *)L"PenButtonSingleClick") )
+          else if ( std::wstring::_Equal((char *)v30, (char *)L"PenButtonSingleClick") )
           {
             std::wstring::operator=((char *)&v78, v59[0].m128i_i8, v37);
             LOBYTE(v81) = v60;
             HIDWORD(v81) = v61;
           }
-          else if ( std::wstring::_Equal(v30, (char *)L"PenButtonDoubleClick") )
+          else if ( std::wstring::_Equal((char *)v30, (char *)L"PenButtonDoubleClick") )
           {
             std::wstring::operator=((char *)v82, v59[0].m128i_i8, v38);
             LOBYTE(v83) = v60;
             HIDWORD(v83) = v61;
           }
-          else if ( std::wstring::_Equal(v30, (char *)L"PenButtonPressAndHold") )
+          else if ( std::wstring::_Equal((char *)v30, (char *)L"PenButtonPressAndHold") )
           {
             std::wstring::operator=((char *)&v84, v59[0].m128i_i8, v39);
             LOBYTE(v87) = v60;
             HIDWORD(v87) = v61;
           }
           std::wstring::_Tidy_deallocate((void **)v59);
-          v30 += 32;
+          v30 = (_RTL_CRITICAL_SECTION *)((char *)v30 + 32);
         }
       }
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v48);

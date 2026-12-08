@@ -11,7 +11,7 @@
 int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierModifierKeyOptions160KeyJapaneseLayout2__()
 {
   std::wstring::wstring(
-    (__int64)&unk_1803A43E0,
+    (__int64)byte_1803A43E0,
     (__int64)L"SystemSettings_Accessibility_Magnifier_ModifierKey_CtrlAlt2");
   dword_1803A4400 = 1;
   byte_1803A4404 = 1;
@@ -33,5 +33,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierModifierKeyO
     (__int64)L"SystemSettings_Accessibility_Magnifier_ModifierKey_106JapaneseKeyboard_Convert");
   dword_1803A44A0 = 8;
   byte_1803A44A4 = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierModifierKeyOptions160KeyJapaneseLayout2__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierModifierKeyOptions160KeyJapaneseLayout2__);
 }

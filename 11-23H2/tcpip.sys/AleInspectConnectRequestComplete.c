@@ -21,7 +21,7 @@ __int64 __fastcall AleInspectConnectRequestComplete(
         __int64 a6)
 {
   SOCKADDR *v6; // rbx
-  __int64 v7; // rsi
+  SOCKADDR *v7; // rsi
   int v11; // r15d
   SOCKADDR *v12; // rax
   SOCKADDR *v13; // rcx
@@ -29,7 +29,7 @@ __int64 __fastcall AleInspectConnectRequestComplete(
   SOCKADDR v15; // xmm1
   __int64 *v16; // r14
   ULONG_PTR *v17; // rsi
-  __int64 v18; // rax
+  SOCKADDR *v18; // rax
   __int64 v19; // r9
   SOCKADDR *v20; // rax
   __int64 v21; // rdx
@@ -38,15 +38,15 @@ __int64 __fastcall AleInspectConnectRequestComplete(
   __int64 *v24; // r9
   bool v25; // zf
   __int64 v27; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v28; // [rsp+68h] [rbp-98h] BYREF
+  SOCKADDR *v28; // [rsp+68h] [rbp-98h] BYREF
   __int64 v29; // [rsp+70h] [rbp-90h] BYREF
   SOCKADDR BugCheckParameter1[21]; // [rsp+80h] [rbp-80h] BYREF
   _OWORD v31[2]; // [rsp+1D0h] [rbp+D0h] BYREF
   __int64 v32; // [rsp+1F0h] [rbp+F0h]
 
   v6 = *(SOCKADDR **)(a1 + 88);
-  v7 = (__int64)a5;
-  v28 = (__int64)a5;
+  v7 = a5;
+  v28 = a5;
   v29 = a4;
   v32 = 0LL;
   v11 = 0;
@@ -123,7 +123,7 @@ LABEL_24:
       v19 = v29;
       if ( v18 )
       {
-        v19 = v18;
+        v19 = (__int64)v18;
       }
       v11 = KfdClassify(*a2, (__int64)a2, a3, v19, a1, (__int64)v31);
       if ( v11 < 0 )
@@ -138,7 +138,7 @@ LABEL_24:
       if ( *v17 )
       {
         v21 = 2LL;
-        v28 = *v17;
+        v28 = (SOCKADDR *)*v17;
         v22 = BugCheckParameter1;
         do
         {
@@ -171,7 +171,7 @@ LABEL_23:
       v7 = v28;
       goto LABEL_24;
     }
-    v24 = &v28;
+    v24 = (__int64 *)&v28;
     if ( !v28 )
     {
       v24 = &v29;
@@ -183,7 +183,7 @@ LABEL_23:
       {
         goto LABEL_32;
       }
-      v7 = *v17;
+      v7 = (SOCKADDR *)*v17;
       if ( v7 )
       {
         v28 = v7;
@@ -195,7 +195,7 @@ LABEL_23:
 LABEL_29:
   *(_DWORD *)&v6[2].sa_data[6] = v11;
   v25 = (_BYTE)v27 == 0;
-  v6[2].sa_data[10] = v28 != 0;
+  v6[2].sa_data[10] = v28 != 0LL;
   if ( !v25 )
   {
     v6[3] = BugCheckParameter1[0];

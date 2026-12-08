@@ -200,7 +200,7 @@ __int64 __fastcall KxReleaseSpinLock(volatile signed __int64 *a1)
   __int64 result; // rax
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     result = (unsigned int)PopHibernateInProgress;
     if ( !PopHibernateInProgress )

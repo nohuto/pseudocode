@@ -74,7 +74,7 @@ void __fastcall UndockedSearchAppExperienceManager::~UndockedSearchAppExperience
   {
     wil::details::delete_wnf_subscription_state(v5, v3);
   }
-  __1__event_revoker_UITaskbarLayout_Shell_UI_WindowsUdk_winrt___MP8type___abi_UITaskbarLayout_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BGI_AA_impl_winrt__QEAA_XZ((__int64 *)this + 117);
+  __1__event_revoker_UITaskbarLayout_Shell_UI_WindowsUdk_winrt___MP8type___abi_UITaskbarLayout_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BGI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)this + 39);
   v6 = (_TP_TIMER *)*((_QWORD *)this + 115);
   if ( v6 )
   {

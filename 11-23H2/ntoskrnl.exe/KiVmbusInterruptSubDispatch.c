@@ -73,7 +73,7 @@ __int64 __fastcall KiVmbusInterruptSubDispatch()
   _enable();
   if ( *(_DWORD *)(v0 - 96) )
   {
-    KiEntropyQueueDpc((__int64)KeGetCurrentPrcb());
+    KiEntropyQueueDpc(KeGetCurrentPrcb());
   }
   v11 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
   *(_BYTE *)(v0 + 243) = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) != 0;

@@ -197,7 +197,12 @@ LABEL_77:
           v14 = STATUS_INSUFFICIENT_RESOURCES;
           goto LABEL_18;
         }
-        NameStringMode = ObQueryNameStringMode(*(_QWORD *)(v36 + 8), (_DWORD)Pool2, v32, (unsigned int)&v65, 0);
+        NameStringMode = ObQueryNameStringMode(
+                           *(struct _FILE_OBJECT **)(v36 + 8),
+                           (__int64)Pool2,
+                           v32,
+                           (ULONG *)&v65,
+                           0);
         v17 = 0;
         v14 = NameStringMode;
         if ( NameStringMode >= 0 )
@@ -272,10 +277,10 @@ LABEL_21:
       goto LABEL_38;
     }
 LABEL_22:
-    RelatedMountPoint = IopSymlinkGetRelatedMountPoint((__int64)v11, v20);
+    RelatedMountPoint = IopSymlinkGetRelatedMountPoint(v11, v20);
     if ( !RelatedMountPoint )
     {
-      RelatedMountPoint = IopSymlinkGetMostRecentlyUsedName((__int64)v11);
+      RelatedMountPoint = IopSymlinkGetMostRecentlyUsedName(v11);
     }
     v23 = *(unsigned __int16 *)(RelatedMountPoint + 16);
     if ( (_BYTE)v62 == v17 )
@@ -312,7 +317,7 @@ LABEL_25:
             }
             if ( *a3 == -1610612733 )
             {
-              updated = IopSymlinkRememberJunction(*((_WORD *)a3 + 3), v29, (__int64)Irp, v11);
+              updated = IopSymlinkRememberJunction(*((_WORD *)a3 + 3), v29, Irp, v11);
             }
             else
             {
@@ -337,10 +342,10 @@ LABEL_25:
           {
             v11 = (UNICODE_STRING *)EcpContext;
 LABEL_98:
-            MostRecentlyUsedName = IopSymlinkGetRelatedMountPoint((__int64)v11, *((_WORD *)a3 + 3));
+            MostRecentlyUsedName = IopSymlinkGetRelatedMountPoint(v11, *((_WORD *)a3 + 3));
             if ( !MostRecentlyUsedName )
             {
-              MostRecentlyUsedName = IopSymlinkGetMostRecentlyUsedName((__int64)v11);
+              MostRecentlyUsedName = IopSymlinkGetMostRecentlyUsedName(v11);
             }
             v14 = IopSymlinkApplyToOpenedName(v63, MostRecentlyUsedName, (unsigned __int16 *)a3, Irp, v27, (__int16)v28);
             goto LABEL_39;

@@ -13,9 +13,9 @@
  *     NtfsWriteFileSizes
  */
 
-__int64 __fastcall NtfsSetValidDataLengthInfo(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall NtfsSetValidDataLengthInfo(__int64 a1, PIRP a2, __int64 a3, __int64 a4)
 {
-  __int64 v4; // rbp
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbp
   unsigned int v7; // ebx
   unsigned int v8; // r8d
   unsigned int v9; // r8d
@@ -28,9 +28,9 @@ __int64 __fastcall NtfsSetValidDataLengthInfo(__int64 a1, __int64 a2, __int64 a3
   signed __int64 v17; // r8
   signed __int64 v18; // rcx
 
-  v4 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( !_bittest16((const signed __int16 *)(a4 + 104), 9u)
-    && (*(_BYTE *)(a2 + 64) || *(_BYTE *)(v4 + 1) != 4)
+    && (a2->RequestorMode || CurrentStackLocation->MinorFunction != 4)
     && (*(__int16 *)(a3 + 460) >= 0 || (*(_DWORD *)(a3 + 200) & 8) == 0 && *(_QWORD *)(a3 + 472)) )
   {
     v7 = -1073741727;
@@ -43,7 +43,7 @@ LABEL_42:
     }
     return v7;
   }
-  if ( *(_BYTE *)(a3 + 460) && *(_BYTE *)(v4 + 1) != 4 )
+  if ( *(_BYTE *)(a3 + 460) && CurrentStackLocation->MinorFunction != 4 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -60,7 +60,7 @@ LABEL_38:
     if ( !v10 || !*(_QWORD *)(*(_QWORD *)(v10 + 64) + 24LL) )
     {
       v11 = *(_QWORD *)(a3 + 40);
-      v12 = **(_QWORD **)(a2 + 24);
+      v12 = *(_QWORD *)a2->AssociatedIrp.MasterIrp;
       if ( v12 < v11 || v12 > *(_QWORD *)(a3 + 32) || v12 < 0 )
       {
         if ( NtfsStatusDebugFlags )
@@ -122,8 +122,8 @@ LABEL_33:
         *(_QWORD *)(a3 + 464) = v12;
       }
       NtfsWriteFileSizes(a1, a3, 0LL, 1, 1, 1);
-      NtfsUpdateScbFromFileObject(*(_QWORD *)(v4 + 48), a3, 0);
-      NtfsSetBothCacheSizes(a1, *(_FILE_OBJECT **)(v4 + 48), (_CC_FILE_SIZES *)(a3 + 24), a3);
+      NtfsUpdateScbFromFileObject(CurrentStackLocation->FileObject, a3, 0);
+      NtfsSetBothCacheSizes(a1, CurrentStackLocation->FileObject, (_CC_FILE_SIZES *)(a3 + 24), a3);
       ClearFlagInterlocked((unsigned int *)(a3 + 200), 4);
       NtfsPostUsnChangeWithOverrideOption(a1, a3, 1, 0, v14, v12 - v14, 0LL);
       return 0LL;

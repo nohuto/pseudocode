@@ -34,13 +34,13 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestHotkeys(
   void *v17; // r8
   int v18; // ecx
   __int64 v19; // rdx
-  unsigned __int64 *v20; // rdx
+  _QWORD *v20; // rdx
   LPCRITICAL_SECTION v22; // [rsp+38h] [rbp-50h] BYREF
   int v23; // [rsp+40h] [rbp-48h]
   __int128 v24; // [rsp+48h] [rbp-40h] BYREF
   __int64 v25; // [rsp+58h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
-  unsigned __int64 v27; // [rsp+90h] [rbp+8h] BYREF
+  __int64 (__fastcall ***v27)(_QWORD, __int64); // [rsp+90h] [rbp+8h] BYREF
   const struct IMMERSIVE_WINDOW_MESSAGE_SERVICE_HOTKEY_REGISTRATION *v28; // [rsp+A0h] [rbp+18h]
 
   v28 = a3;
@@ -60,15 +60,17 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestHotkeys(
     {
       v24 = 0LL;
       v25 = 0LL;
-      v27 = a2;
+      v27 = (__int64 (__fastcall ***)(_QWORD, __int64))a2;
       if ( a2 )
       {
-        std::vector<IMMERSIVE_WINDOW_MESSAGE_SERVICE_HOTKEY_REGISTRATION const *>::_Reallocate<0>((__int64)&v24, &v27);
+        std::vector<IMMERSIVE_WINDOW_MESSAGE_SERVICE_HOTKEY_REGISTRATION const *>::_Reallocate<0>(
+          (__int64)&v24,
+          (unsigned __int64 *)&v27);
       }
       v13 = (HotKeyRegistrationFilter *)operator new(16LL);
       v14 = HotKeyRegistrationFilter::HotKeyRegistrationFilter(v13, *((_BYTE *)this + 249), *((_BYTE *)this + 250));
       v27 = 0LL;
-      std::unique_ptr<std::_Facet_base>::~unique_ptr<std::_Facet_base>((__int64 (__fastcall ****)(_QWORD, __int64))&v27);
+      std::unique_ptr<std::_Facet_base>::~unique_ptr<std::_Facet_base>(&v27);
       (*(void (__fastcall **)(HotKeyRegistrationFilter *, _QWORD, const struct IMMERSIVE_WINDOW_MESSAGE_SERVICE_HOTKEY_REGISTRATION *, __int128 *))(*(_QWORD *)v14 + 16LL))(
         v14,
         a2,
@@ -92,7 +94,7 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestHotkeys(
                     v19 + 1,
                     v17) >= 0 )
         {
-          v20 = (unsigned __int64 *)(*((_QWORD *)this + 19) + 8 * (*((_QWORD *)this + 20))++);
+          v20 = (_QWORD *)(*((_QWORD *)this + 19) + 8 * (*((_QWORD *)this + 20))++);
           if ( v20 )
           {
             *v20 = v27;
@@ -116,7 +118,7 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestHotkeys(
     LODWORD(v27) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x172,
-                     (unsigned int)"shell\\twinui\\windowmessageservice\\lib\\windowmessageservice.cpp",
+                     (__int64)"shell\\twinui\\windowmessageservice\\lib\\windowmessageservice.cpp",
                      v11);
     CThreadUseDetector::~CThreadUseDetector(&v22);
     return (unsigned int)v27;

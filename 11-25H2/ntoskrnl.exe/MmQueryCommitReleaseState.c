@@ -77,7 +77,7 @@ char __fastcall MmQueryCommitReleaseState(__int64 a1, _DWORD *a2, _QWORD *a3, _Q
       if ( v18 )
       {
         KeForceAttachProcess((_KPROCESS *)a1, v27, 0);
-        v20 = MiLockWorkingSetShared(v6);
+        v20 = MiLockWorkingSetShared((_KPROCESS *)v6);
         v22 = *(_DWORD *)(v6 + 184);
         if ( (HIBYTE(v22) & 0x30) == 0x20 )
         {

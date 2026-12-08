@@ -29,11 +29,11 @@ __int64 __fastcall PiUEventHandleIoctl(PIRP Irp, __int64 a2, __int64 a3, __int64
       break;
     case 0x470804u:
       Event = PiUEventHandleGetEvent(
-                (__int64)CurrentStackLocation->FileObject,
+                CurrentStackLocation->FileObject,
                 &Irp->AssociatedIrp.MasterIrp->Type,
                 a3,
                 CurrentStackLocation->Parameters.Read.Length,
-                (__int64)&Irp->IoStatus);
+                &Irp->IoStatus);
       break;
     case 0x470808u:
       Event = PiUEventHandleVetoEvent(
@@ -44,7 +44,7 @@ __int64 __fastcall PiUEventHandleIoctl(PIRP Irp, __int64 a2, __int64 a3, __int64
                 (__int64)&Irp->IoStatus);
       break;
     case 0x47080Cu:
-      Event = PiUEventHandleUnregisterClient((__int64)CurrentStackLocation->FileObject);
+      Event = PiUEventHandleUnregisterClient(CurrentStackLocation->FileObject);
       break;
     default:
       v7 = -1073741637;

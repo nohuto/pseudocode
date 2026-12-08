@@ -28,8 +28,8 @@ __int64 __fastcall CExplorerCommandBase::GetTitle(
   v4 = *((_DWORD *)this + 7);
   if ( v4 )
   {
-    Resource = FindResourceExW(&_ImageBase, (LPCWSTR)6, (LPCWSTR)(unsigned __int16)((v4 >> 4) + 1), 0);
-    if ( Resource && (v8 = LoadResource(&_ImageBase, Resource)) != 0LL )
+    Resource = FindResourceExW((HMODULE)&_ImageBase, (LPCWSTR)6, (LPCWSTR)(unsigned __int16)((v4 >> 4) + 1), 0);
+    if ( Resource && (v8 = LoadResource((HMODULE)&_ImageBase, Resource)) != 0LL )
     {
       v9 = (unsigned __int16 *)LockResource(v8);
       if ( !v9 )

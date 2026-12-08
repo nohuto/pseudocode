@@ -131,7 +131,7 @@ LABEL_22:
         v18);
       pExecInfo.cbSize = 112;
       memset_0(&pExecInfo.fMask, 0, 0x6CuLL);
-      v4 = ICIX2SEI((__int64)v24, (__int64)&pExecInfo);
+      v4 = ICIX2SEI((__int64)v24, &pExecInfo);
       if ( v4 >= 0 )
       {
         v4 = SHGetIDListFromObject(*((IUnknown **)this + 10), &ppidl);

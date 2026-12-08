@@ -12,12 +12,12 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-char *__fastcall KeRundownQueueEx(char *SystemArgument1, char a2)
+char *__fastcall KeRundownQueueEx(PRKQUEUE SystemArgument1, char a2)
 {
   unsigned __int8 CurrentIrql; // si
-  char *v5; // rax
-  char *v6; // rdi
-  char **v8; // rcx
+  LIST_ENTRY *p_EntryListHead; // rax
+  _KQUEUE *Flink; // rdi
+  struct _LIST_ENTRY *Blink; // rcx
 
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -25,37 +25,37 @@ char *__fastcall KeRundownQueueEx(char *SystemArgument1, char a2)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)SystemArgument1);
-  v5 = SystemArgument1 + 24;
-  v6 = (char *)*((_QWORD *)SystemArgument1 + 3);
-  if ( v6 == SystemArgument1 + 24 )
+  KiAcquireKobjectLockSafe(&SystemArgument1->Header.Lock);
+  p_EntryListHead = &SystemArgument1->EntryListHead;
+  Flink = (_KQUEUE *)SystemArgument1->EntryListHead.Flink;
+  if ( Flink == (_KQUEUE *)&SystemArgument1->EntryListHead )
   {
-    v6 = 0LL;
+    Flink = 0LL;
   }
   else
   {
-    *((_DWORD *)SystemArgument1 + 1) = 0;
-    v8 = (char **)*((_QWORD *)SystemArgument1 + 4);
-    if ( *((char **)v6 + 1) != v5 || *v8 != v5 )
+    SystemArgument1->Header.SignalState = 0;
+    Blink = SystemArgument1->EntryListHead.Blink;
+    if ( Flink->Header.WaitListHead.Flink != p_EntryListHead || Blink->Flink != p_EntryListHead )
     {
       __fastfail(3u);
     }
-    *v8 = v6;
-    *((_QWORD *)v6 + 1) = v8;
-    *((_QWORD *)SystemArgument1 + 4) = SystemArgument1 + 24;
-    *(_QWORD *)v5 = v5;
+    Blink->Flink = (struct _LIST_ENTRY *)Flink;
+    Flink->Header.WaitListHead.Flink = Blink;
+    SystemArgument1->EntryListHead.Blink = &SystemArgument1->EntryListHead;
+    p_EntryListHead->Flink = p_EntryListHead;
   }
   KeRundownQueueCommon(
-    (volatile signed __int32 *)SystemArgument1,
-    (volatile signed __int32 **)SystemArgument1 + 6,
-    (_DWORD *)SystemArgument1 + 10,
+    &SystemArgument1->Header.Lock,
+    (volatile signed __int32 **)&SystemArgument1->ThreadListHead,
+    &SystemArgument1->CurrentCount,
     1u,
     a2);
-  _InterlockedAnd((volatile signed __int32 *)SystemArgument1, 0xFFFFFF7F);
+  _InterlockedAnd(&SystemArgument1->Header.Lock, 0xFFFFFF7F);
   if ( a2 )
   {
     KiAcquireReleaseObjectRundownLockExclusive((unsigned __int64)SystemArgument1);
   }
-  KiExitDispatcher((unsigned __int64)KeGetCurrentPrcb(), 0, 1, 0, CurrentIrql);
-  return v6;
+  KiExitDispatcher(KeGetCurrentPrcb(), 0, 1, 0, CurrentIrql);
+  return (char *)Flink;
 }

@@ -91,7 +91,7 @@ NTSTATUS RtlSetProcessDebugInformation(HANDLE UniqueProcessId, ULONG Flags, PRTL
     return STATUS_NO_MEMORY;
   }
   Handle = 0LL;
-  result = RtlpChangeQueryDebugBufferTarget((__int64)Buffer, UniqueProcessId, 0, &Handle);
+  result = RtlpChangeQueryDebugBufferTarget(Buffer, UniqueProcessId, 0, &Handle);
   if ( result < 0 )
   {
     return result;

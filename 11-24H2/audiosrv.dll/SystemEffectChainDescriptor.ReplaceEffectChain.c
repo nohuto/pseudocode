@@ -16,25 +16,25 @@ __int64 __fastcall SystemEffectChainDescriptor::ReplaceEffectChain(
         unsigned int a4,
         const struct _GUID *a5)
 {
-  char *v5; // r14
-  _DWORD *v7; // rsi
+  struct _GUID *v5; // r14
+  struct _GUID *v7; // rsi
   unsigned int i; // ebx
   __int64 v11; // rdx
   unsigned int j; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  v5 = (char *)this + 40;
-  v7 = (_DWORD *)((char *)this + 56);
+  v5 = (struct _GUID *)((char *)this + 40);
+  v7 = (struct _GUID *)((char *)this + 56);
   ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((_DWORD *)this + 10);
   ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(v7);
   for ( i = 0; i < a2; ++i )
   {
-    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)v5, &a3[i].Data1) )
+    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(v5, &a3[i].Data1) )
     {
       v11 = 69LL;
       goto LABEL_8;
     }
-    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)v7, &a3[i].Data1) )
+    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(v7, &a3[i].Data1) )
     {
       v11 = 71LL;
 LABEL_8:
@@ -48,7 +48,7 @@ LABEL_8:
   }
   for ( j = 0; j < a4; ++j )
   {
-    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)v7, &a5[j].Data1) )
+    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(v7, &a5[j].Data1) )
     {
       v11 = 76LL;
       goto LABEL_8;

@@ -36,7 +36,7 @@ __int64 __fastcall RtlpConvertRelativeToAbsoluteSecurityAttribute(
   int v26; // r11d
   int v27; // eax
   unsigned int v28; // r9d
-  _DWORD *v29; // rdx
+  unsigned int *v29; // rdx
   unsigned int v30; // ebx
   int v31; // ecx
   char *v32; // rdx
@@ -188,7 +188,7 @@ LABEL_44:
       if ( (_DWORD)v13 )
       {
         v29 = a1 + 4;
-        while ( (unsigned int)v5 >= *v29 && (unsigned int)(v5 - *v29) >= 8 )
+        while ( (unsigned int)v5 >= *v29 && (unsigned int)v5 - *v29 >= 8 )
         {
           ++v28;
           ++v29;

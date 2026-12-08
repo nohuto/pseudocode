@@ -24,7 +24,7 @@ __int64 __fastcall EtwpFindUserBufferSpace(__int64 a1, __int64 a2, int a3, PVOID
   NextAlignedForwardRunClear = RtlFindNextAlignedForwardRunClear((int *)(a2 + 96), a2, (unsigned int)RegionSize >> 12);
   v9 = NextAlignedForwardRunClear;
   if ( NextAlignedForwardRunClear != -1
-    && (unsigned int)RtlInterlockedSetClearRun(a2 + 96, NextAlignedForwardRunClear, v7) )
+    && (unsigned int)RtlInterlockedSetClearRun((RTL_BITMAP *)(a2 + 96), NextAlignedForwardRunClear, v7) )
   {
     *a4 = (PVOID)(*(_QWORD *)(a2 + 112) + (v9 << 12));
   }

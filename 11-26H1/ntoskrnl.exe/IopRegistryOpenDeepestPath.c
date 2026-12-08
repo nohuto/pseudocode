@@ -6,12 +6,12 @@
  *     ZwOpenKey
  */
 
-__int64 __fastcall IopRegistryOpenDeepestPath(__int128 *a1, HANDLE *a2, bool *a3)
+__int64 __fastcall IopRegistryOpenDeepestPath(UNICODE_STRING *a1, HANDLE *a2, bool *a3)
 {
-  __int128 v3; // xmm0
+  UNICODE_STRING v3; // xmm0
   NTSTATUS v7; // r8d
   unsigned __int16 i; // dx
-  __int128 v10; // [rsp+20h] [rbp-48h] BYREF
+  UNICODE_STRING v10; // [rsp+20h] [rbp-48h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+30h] [rbp-38h] BYREF
   HANDLE KeyHandle; // [rsp+A0h] [rbp+38h] BYREF
 
@@ -20,7 +20,7 @@ __int64 __fastcall IopRegistryOpenDeepestPath(__int128 *a1, HANDLE *a2, bool *a3
   v10 = v3;
 LABEL_2:
   *(_QWORD *)&ObjectAttributes.Length = 48LL;
-  ObjectAttributes.ObjectName = (PUNICODE_STRING)&v10;
+  ObjectAttributes.ObjectName = &v10;
   *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
   ObjectAttributes.RootDirectory = 0LL;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
@@ -28,15 +28,15 @@ LABEL_2:
   if ( v7 >= 0 )
   {
     *a2 = KeyHandle;
-    *a3 = (_WORD)v10 == *(_WORD *)a1;
+    *a3 = v10.Length == a1->Length;
   }
   else
   {
-    for ( i = v10; i; LOWORD(v10) = i )
+    for ( i = v10.Length; i; v10.Length = i )
     {
-      if ( *(_WORD *)(*((_QWORD *)&v10 + 1) + 2 * ((unsigned __int64)i >> 1) - 2) == 92 )
+      if ( v10.Buffer[((unsigned __int64)i >> 1) - 1] == 92 )
       {
-        LOWORD(v10) = i - 2;
+        v10.Length = i - 2;
         if ( i != 2 )
         {
           goto LABEL_2;

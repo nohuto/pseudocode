@@ -59,13 +59,13 @@ __int64 __fastcall ndisSetMiniportRSSParameters(struct _NDIS_MINIPORT_BLOCK *a1,
         a2,
         -1073676268);
     }
-    goto LABEL_39;
+    goto LABEL_38;
   }
   InformationBuffer = a2->DATA.QUERY_INFORMATION.InformationBuffer;
   v10 = InformationBuffer[1];
   if ( v10 < 2u )
   {
-    goto LABEL_21;
+    goto LABEL_20;
   }
   v11 = *((_WORD *)InformationBuffer + 1);
   if ( v11 < 0x28u )
@@ -98,13 +98,13 @@ LABEL_14:
       }
 LABEL_15:
       v8 = -1073676268;
-      goto LABEL_39;
+      goto LABEL_38;
     }
     v13 = 44;
   }
   if ( InformationBufferLength >= v13 )
   {
-LABEL_21:
+LABEL_20:
     v14 = ndisCalculateRssParametersSize(
             (struct _NDIS_RECEIVE_SCALE_PARAMETERS *)a2->DATA.QUERY_INFORMATION.InformationBuffer,
             &v21);
@@ -113,11 +113,11 @@ LABEL_21:
     {
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        goto LABEL_39;
+        goto LABEL_38;
       }
       v16 = 130;
       v20 = v14;
-      goto LABEL_24;
+      goto LABEL_23;
     }
     if ( *((_WORD *)InformationBuffer + 6) <= 0x200u )
     {
@@ -127,17 +127,17 @@ LABEL_21:
         if ( v15 >= v21 )
         {
           v7 = 0;
-          goto LABEL_39;
+          goto LABEL_38;
         }
         a2->DATA.QUERY_INFORMATION.BytesNeeded = v21;
         v8 = -1073676268;
         if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          goto LABEL_39;
+          goto LABEL_38;
         }
         v16 = 133;
         v20 = -1073676268;
-LABEL_24:
+LABEL_23:
         WPP_RECORDER_SF_qqL(
           WPP_GLOBAL_Control->AutoLogContext,
           2u,
@@ -147,18 +147,18 @@ LABEL_24:
           a1,
           a2,
           v20);
-        goto LABEL_39;
+        goto LABEL_38;
       }
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         v17 = 132;
-        goto LABEL_28;
+        goto LABEL_27;
       }
     }
     else if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       v17 = 131;
-LABEL_28:
+LABEL_27:
       WPP_RECORDER_SF_qqL(
         WPP_GLOBAL_Control->AutoLogContext,
         2u,
@@ -170,7 +170,7 @@ LABEL_28:
         0);
     }
     v8 = -1073676267;
-    goto LABEL_39;
+    goto LABEL_38;
   }
   a2->DATA.QUERY_INFORMATION.BytesNeeded = v13;
   v8 = -1073676268;
@@ -186,7 +186,7 @@ LABEL_28:
       a2,
       -1073676268);
   }
-LABEL_39:
+LABEL_38:
   *a3 = v8;
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {

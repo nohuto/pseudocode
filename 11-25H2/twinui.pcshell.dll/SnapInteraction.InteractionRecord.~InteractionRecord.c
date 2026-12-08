@@ -16,9 +16,9 @@ void __fastcall SnapInteraction::InteractionRecord::~InteractionRecord(RTL_SRWLO
   RTL_SRWLOCK *v2; // rbx
   const char *v3; // r9
   __int64 Ptr; // rdi
-  RTL_SRWLOCK v5; // rax
+  void *v5; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  RTL_SRWLOCK v7; // [rsp+30h] [rbp+8h] BYREF
+  PVOID v7; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (RTL_SRWLOCK *)((unsigned __int64)&this[5] & -(__int64)(TryAcquireSRWLockExclusive(this + 5) != 0));
   if ( !v2 )
@@ -36,9 +36,9 @@ void __fastcall SnapInteraction::InteractionRecord::~InteractionRecord(RTL_SRWLO
     {
       std::_Throw_bad_optional_access();
     }
-    v5.Ptr = v7.Ptr;
-    this[4].Ptr = (char *)this[4].Ptr + (char *)v7.Ptr - (char *)this[2].Ptr;
-    this[2].Ptr = v5.Ptr;
+    v5 = v7;
+    this[4].Ptr = (char *)this[4].Ptr + (_BYTE *)v7 - (char *)this[2].Ptr;
+    this[2].Ptr = v5;
     if ( !LOBYTE(this[3].Ptr) )
     {
       LOBYTE(this[3].Ptr) = 1;
@@ -47,7 +47,7 @@ void __fastcall SnapInteraction::InteractionRecord::~InteractionRecord(RTL_SRWLO
   Ptr = (__int64)this[4].Ptr;
   if ( Ptr > 1000000000 )
   {
-    v7.Ptr = this->Ptr;
+    v7 = this->Ptr;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v7);
     SnapInteraction::SendTelemetryAsync((__int64 *)&v7, Ptr);
   }

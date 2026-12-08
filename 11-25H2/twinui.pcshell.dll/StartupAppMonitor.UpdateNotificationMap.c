@@ -30,7 +30,7 @@ __int64 __fastcall StartupAppMonitor::UpdateNotificationMap(STARTUPAPPINFO *a1)
   {
     v8 = a1;
     std::_Mutex_base::lock((std::_Mutex_base *)&StartupAppMonitor::s_showNotificationMapMutex);
-    std::wstring::wstring((__int64)v9, (__int64)a1 + 40);
+    std::wstring::wstring((__int64)v9, (_RTL_CRITICAL_SECTION *)a1 + 1);
     std::map<std::wstring,STARTUPAPPINFO>::_Insert_or_assign<std::wstring,STARTUPAPPINFO>(
       v2,
       (__int64)v7,
@@ -47,7 +47,7 @@ __int64 __fastcall StartupAppMonitor::UpdateNotificationMap(STARTUPAPPINFO *a1)
     v6 = wil::details::in1diag3::Return_CaughtException(
            retaddr,
            (void *)0x150,
-           (unsigned int)"pcshell\\twinui\\startupappmonitor\\lib\\startupappmonitorimpl.cpp",
+           (__int64)"pcshell\\twinui\\startupappmonitor\\lib\\startupappmonitorimpl.cpp",
            v4);
     STARTUPAPPINFO::~STARTUPAPPINFO(v8);
     return v6;

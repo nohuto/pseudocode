@@ -16,13 +16,13 @@
 
 __int64 __fastcall MiLockDownWorkingSet(_KPROCESS *a1, int a2)
 {
-  __int64 p_Blink; // rbp
+  _MMSUPPORT_FULL *p_Blink; // rbp
   unsigned __int8 v4; // r14
   __int64 v5; // rbx
   unsigned int v6; // edi
   _OWORD v8[3]; // [rsp+20h] [rbp-58h] BYREF
 
-  p_Blink = (__int64)&a1[2].ReadyListHead.Blink;
+  p_Blink = (_MMSUPPORT_FULL *)&a1[2].ReadyListHead.Blink;
   memset(v8, 0, sizeof(v8));
   KiStackAttachProcess(a1, 0, (__int64)v8);
   v4 = MiLockWorkingSetExclusive(p_Blink);

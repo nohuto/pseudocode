@@ -13,7 +13,7 @@
 
 _BOOL8 __fastcall NtUserSendInteractiveControlHapticsReport(unsigned __int16 a1, int a2, __int128 *a3)
 {
-  BOOL v5; // ebx
+  _BOOL8 v5; // rbx
   __int64 v6; // rdx
   __int64 v7; // rcx
   __int64 v8; // rdx
@@ -36,7 +36,7 @@ _BOOL8 __fastcall NtUserSendInteractiveControlHapticsReport(unsigned __int16 a1,
   }
   else
   {
-    v5 = 0;
+    LODWORD(v5) = 0;
     UserSetLastError(87);
   }
   UserSessionSwitchLeaveCrit(v7, v6);

@@ -22,7 +22,7 @@
 // Hidden C++ exception states: #wind=12
 void __fastcall VirtualDesktopSwitcherHost::StartInvokeAnimation(VirtualDesktopSwitcherHost *this)
 {
-  __int64 (__fastcall ***v2)(_QWORD, void *, __int64 *); // r15
+  struct IUnknown *v2; // r15
   int v3; // ebx
   volatile signed __int32 *v4; // rsi
   char v5; // r14
@@ -33,7 +33,7 @@ void __fastcall VirtualDesktopSwitcherHost::StartInvokeAnimation(VirtualDesktopS
   float QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ; // xmm6_4
   float v11; // xmm6_4
   winrt *v12; // rbx
-  __int64 (__fastcall ***v13)(_QWORD, void *, __int64 *); // rbx
+  struct IUnknown *v13; // rbx
   float v14; // xmm1_4
   winrt *v15; // rbx
   __int64 v16; // [rsp+40h] [rbp-40h] BYREF
@@ -45,11 +45,10 @@ void __fastcall VirtualDesktopSwitcherHost::StartInvokeAnimation(VirtualDesktopS
   char v22; // [rsp+D8h] [rbp+58h] BYREF
 
   LODWORD(v19) = 0;
-  v2 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))__abi_winrt_cast_to(
-                                                              0,
-                                                              *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this
-                                                              + 21),
-                                                              (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
+  v2 = (struct IUnknown *)__abi_winrt_cast_to(
+                            0,
+                            *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 21),
+                            (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
   v21 = (__int64)v2;
   v3 = 1;
   LODWORD(v19) = 1;
@@ -77,11 +76,11 @@ LABEL_6:
   {
     v3 &= ~2u;
     LODWORD(v19) = v3;
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v4);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v4);
   }
   if ( (v3 & 1) != 0 )
   {
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v2);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v2);
   }
   if ( v5 )
   {
@@ -142,7 +141,7 @@ LABEL_6:
         v11 = _get__QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ(v8);
         LODWORD(QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ) = LODWORD(v11) ^ _xmm;
       }
-      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v8);
+      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v8);
       *(float *)&v19 = QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ;
       v21 = 3000000LL;
       VirtualDesktopSwitcherHost::CreateAnimation(
@@ -175,11 +174,10 @@ LABEL_6:
     else
     {
       v20 = 3000000LL;
-      v13 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))__abi_winrt_cast_to(
-                                                                   0,
-                                                                   *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this
-                                                                   + 21),
-                                                                   (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
+      v13 = (struct IUnknown *)__abi_winrt_cast_to(
+                                 0,
+                                 *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 21),
+                                 (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
       v21 = (__int64)v13;
       v14 = _get__QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ(v13);
       *(float *)&v19 = v14;
@@ -192,7 +190,7 @@ LABEL_6:
         (__int64)&unk_18081F3D8,
         (unsigned int *)&unk_18081F3D0,
         (unsigned int *)&unk_18081F3C8);
-      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v13);
+      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v13);
       v15 = from_cx<winrt::Windows::UI::Xaml::UIElement>((winrt *)&v21, *((struct IUnknown **)this + 21));
       v19 = 0LL;
       if ( v17 )

@@ -31,7 +31,7 @@ NTSTATUS __stdcall NtAdjustPrivilegesToken(
   void *v10; // rdi
   char PreviousMode; // bl
   NTSTATUS result; // eax
-  PTOKEN_PRIVILEGES v13; // r14
+  struct _TOKEN_PRIVILEGES *v13; // r14
   int v14; // esi
   PERESOURCE *v15; // rsi
   struct _KTHREAD *CurrentThread; // rax
@@ -124,7 +124,7 @@ NTSTATUS __stdcall NtAdjustPrivilegesToken(
       DisableAllPrivileges,
       ULongFromUser,
       (__int64)v10,
-      (__int64)v13,
+      v13,
       (int *)&v25,
       &v26,
       &v31,
@@ -162,7 +162,7 @@ LABEL_10:
               DisableAllPrivileges,
               ULongFromUser,
               (__int64)v10,
-              (__int64)v13,
+              v13,
               (int *)&v25,
               &v26,
               &v31,

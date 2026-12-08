@@ -22,9 +22,9 @@ signed __int32 __fastcall ExpInsertLowLevelTableIntoFreeList(
   __m128i v10; // xmm3
   unsigned int v11; // eax
   __m128i v12; // xmm1
-  unsigned __int64 v13; // rsi
+  _QWORD *v13; // rsi
   signed __int32 result; // eax
-  unsigned __int64 v15; // rdi
+  _QWORD *v15; // rdi
   __m128i v16; // [rsp+20h] [rbp-18h]
 
   v5 = _mm_unpacklo_epi64((__m128i)(unsigned __int64)a2, (__m128i)(unsigned __int64)a2);
@@ -51,31 +51,31 @@ signed __int32 __fastcall ExpInsertLowLevelTableIntoFreeList(
       *(v8 - 2) = _mm_srli_si128(v12, 8).m128i_u64[0];
     }
     while ( v7 < 0xFF );
-    v13 = (unsigned __int64)(a2 + 510);
+    v13 = a2 + 510;
     a2[510] = 0LL;
     a2[511] = 0LL;
   }
   else
   {
-    v13 = (unsigned __int64)(a2 + 510);
+    v13 = a2 + 510;
   }
   result = _InterlockedExchangeAdd(a1, 0x400u);
   if ( a4 )
   {
     ExAcquirePushLockExclusiveEx(a3, 0);
-    v15 = (unsigned __int64)(a2 + 2);
+    v15 = a2 + 2;
     if ( a3[1] )
     {
       *(_QWORD *)(a3[2] + 8) = v15;
     }
     else
     {
-      a3[1] = v15;
+      a3[1] = (unsigned __int64)v15;
     }
-    a3[2] = v13;
+    a3[2] = (unsigned __int64)v13;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)a3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)a3);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a3);
     }
     return KeAbPostRelease((ULONG_PTR)a3);
   }

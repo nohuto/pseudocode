@@ -30,8 +30,8 @@ __int64 __fastcall ValidateDestroyAllocation(
   __int64 v11; // rcx
   __int64 v12; // r8
   int v13; // r9d
-  char *v14; // r12
-  unsigned int *v15; // r13
+  struct _KTHREAD **v14; // r12
+  struct _KTHREAD **v15; // r13
   unsigned int v16; // esi
   __int64 v17; // r8
   int v18; // edx
@@ -131,12 +131,12 @@ __int64 __fastcall ValidateDestroyAllocation(
   v73 = -1073741811LL;
   if ( (_DWORD)v8 )
   {
-    v14 = (char *)(a1 + 35);
-    v15 = (unsigned int *)(v14 + 16);
+    v14 = a1 + 35;
+    v15 = v14 + 2;
     v16 = ((unsigned int)v8 >> 6) & 0xFFFFFF;
     if ( v16 < *((_DWORD *)v14 + 4) )
     {
-      v17 = *(_QWORD *)v14 + 16LL * v16;
+      v17 = (__int64)*v14 + 16 * v16;
       if ( (((unsigned int)v8 >> 25) & 0x60) == (*(_BYTE *)(v17 + 8) & 0x60) && (*(_DWORD *)(v17 + 8) & 0x2000) == 0 )
       {
         v18 = *(_DWORD *)(v17 + 8) & 0x1F;
@@ -163,8 +163,8 @@ LABEL_27:
               goto LABEL_97;
             }
             if ( (unsigned int)Feature_1344054585__private_IsEnabledDeviceUsage()
-              && v16 < *v15
-              && (*(_DWORD *)(*(_QWORD *)v14 + 16LL * v16 + 8) & 0x4000) != 0 )
+              && v16 < *(_DWORD *)v15
+              && (*((_DWORD *)*v14 + 4 * v16 + 2) & 0x4000) != 0 )
             {
               WdLogSingleEntry3(3LL, (__int64)a2, v8, -1073741267LL);
               goto LABEL_27;
@@ -179,14 +179,14 @@ LABEL_27:
               v20 = v65;
               goto LABEL_27;
             }
-            if ( v16 < *v15 )
+            if ( v16 < *(_DWORD *)v15 )
             {
-              v23 = *(_DWORD *)(*(_QWORD *)v14 + 16LL * v16 + 8);
-              if ( (((unsigned int)v8 >> 25) & 0x60) == (*(_BYTE *)(*(_QWORD *)v14 + 16LL * v16 + 8) & 0x60)
+              v23 = *((_DWORD *)*v14 + 4 * v16 + 2);
+              if ( (((unsigned int)v8 >> 25) & 0x60) == (*((_BYTE *)*v14 + 16 * v16 + 8) & 0x60)
                 && (v23 & 0x2000) == 0
                 && (v23 & 0x1F) != 0 )
               {
-                *(_DWORD *)(*(_QWORD *)v14 + 16LL * (((unsigned int)v8 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
+                *((_DWORD *)*v14 + 4 * (((unsigned int)v8 >> 6) & 0xFFFFFF) + 2) |= 0x2000u;
               }
             }
             if ( v68 == 1 )
@@ -226,14 +226,14 @@ LABEL_39:
                   if ( v30 )
                   {
                     v31 = (v30 >> 6) & 0xFFFFFF;
-                    if ( (unsigned int)v31 < *v15 )
+                    if ( (unsigned int)v31 < *(_DWORD *)v15 )
                     {
-                      v32 = *(_DWORD *)(*(_QWORD *)v14 + 16 * v31 + 8);
-                      if ( ((v30 >> 25) & 0x60) == (*(_BYTE *)(*(_QWORD *)v14 + 16 * v31 + 8) & 0x60)
+                      v32 = *((_DWORD *)*v14 + 4 * v31 + 2);
+                      if ( ((v30 >> 25) & 0x60) == (*((_BYTE *)*v14 + 16 * v31 + 8) & 0x60)
                         && (v32 & 0x2000) == 0
                         && (v32 & 0x1F) != 0 )
                       {
-                        *(_DWORD *)(*(_QWORD *)v14 + 16LL * ((v30 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
+                        *((_DWORD *)*v14 + 4 * ((v30 >> 6) & 0xFFFFFF) + 2) |= 0x2000u;
                       }
                     }
                   }
@@ -281,8 +281,8 @@ LABEL_39:
     goto LABEL_111;
   }
   v36 = a4;
-  v14 = (char *)(a1 + 35);
-  v15 = (unsigned int *)(a1 + 37);
+  v14 = a1 + 35;
+  v15 = a1 + 37;
   v71 = a4;
   v72 = a6;
   while ( 1 )
@@ -291,11 +291,11 @@ LABEL_39:
     v38 = *v36;
     v70 = v35;
     v39 = (v38 >> 6) & 0xFFFFFF;
-    if ( v39 >= *v15 )
+    if ( v39 >= *(_DWORD *)v15 )
     {
       goto LABEL_64;
     }
-    v40 = *(_QWORD *)v14 + 16LL * v39;
+    v40 = (__int64)*v14 + 16 * v39;
     if ( (((unsigned int)v37 >> 25) & 0x60) != (*(_BYTE *)(v40 + 8) & 0x60) )
     {
       goto LABEL_64;
@@ -326,8 +326,8 @@ LABEL_65:
       goto LABEL_95;
     }
     if ( (unsigned int)Feature_1344054585__private_IsEnabledDeviceUsage()
-      && v39 < *v15
-      && (*(_DWORD *)(*(_QWORD *)v14 + 16LL * v39 + 8) & 0x4000) != 0 )
+      && v39 < *(_DWORD *)v15
+      && (*((_DWORD *)*v14 + 4 * v39 + 2) & 0x4000) != 0 )
     {
       v49 = -1073741267LL;
 LABEL_95:
@@ -384,12 +384,12 @@ LABEL_97:
           v53 = *v51;
           v54 = *v22;
           v55 = (*v51 >> 6) & 0xFFFFFF;
-          if ( (unsigned int)v55 < *v15
-            && ((v53 >> 25) & 0x60) == (*(_BYTE *)(*(_QWORD *)v14 + 16 * v55 + 8) & 0x60)
-            && (*(_DWORD *)(*(_QWORD *)v14 + 16 * v55 + 8) & 0x1F) != 0 )
+          if ( (unsigned int)v55 < *(_DWORD *)v15
+            && ((v53 >> 25) & 0x60) == (*((_BYTE *)*v14 + 16 * v55 + 8) & 0x60)
+            && (*((_DWORD *)*v14 + 4 * v55 + 2) & 0x1F) != 0 )
           {
             v56 = 2LL * ((v53 >> 6) & 0xFFFFFF);
-            if ( (*(_DWORD *)(*(_QWORD *)v14 + 16LL * ((v53 >> 6) & 0xFFFFFF) + 8) & 0x2000) == 0 )
+            if ( (*((_DWORD *)*v14 + 4 * ((v53 >> 6) & 0xFFFFFF) + 2) & 0x2000) == 0 )
             {
               WdLogSingleEntry1(1LL, 222LL);
               DxgkLogInternalTriageEvent(
@@ -403,7 +403,7 @@ LABEL_97:
                 0LL,
                 0LL);
             }
-            *(_DWORD *)(*(_QWORD *)v14 + 8 * v56 + 8) &= ~0x2000u;
+            *((_DWORD *)*v14 + 2 * v56 + 2) &= ~0x2000u;
             v51 = a4;
           }
           if ( (*((_DWORD *)v54 + 18) & 0x100000) != 0 )
@@ -426,14 +426,14 @@ LABEL_97:
       goto LABEL_126;
     }
 LABEL_78:
-    if ( v39 < *v15 )
+    if ( v39 < *(_DWORD *)v15 )
     {
-      v46 = *(_DWORD *)(*(_QWORD *)v14 + 16LL * v39 + 8);
-      if ( (((unsigned int)v37 >> 25) & 0x60) == (*(_BYTE *)(*(_QWORD *)v14 + 16LL * v39 + 8) & 0x60)
+      v46 = *((_DWORD *)*v14 + 4 * v39 + 2);
+      if ( (((unsigned int)v37 >> 25) & 0x60) == (*((_BYTE *)*v14 + 16 * v39 + 8) & 0x60)
         && (v46 & 0x2000) == 0
         && (v46 & 0x1F) != 0 )
       {
-        *(_DWORD *)(*(_QWORD *)v14 + 16LL * (((unsigned int)v37 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
+        *((_DWORD *)*v14 + 4 * (((unsigned int)v37 >> 6) & 0xFFFFFF) + 2) |= 0x2000u;
         v43 = v62;
       }
     }

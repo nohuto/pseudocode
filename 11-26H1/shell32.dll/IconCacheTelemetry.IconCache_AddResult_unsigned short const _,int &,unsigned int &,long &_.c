@@ -8,7 +8,7 @@
  */
 
 int __fastcall IconCacheTelemetry::IconCache_AddResult<unsigned short const *,int &,unsigned int &,long &>(
-        __int64 *a1,
+        _EVENT_DATA_DESCRIPTOR *a1,
         int *a2,
         unsigned int *a3,
         unsigned int *a4)
@@ -20,7 +20,7 @@ int __fastcall IconCacheTelemetry::IconCache_AddResult<unsigned short const *,in
   int v13; // [rsp+40h] [rbp-48h] BYREF
   int v14; // [rsp+44h] [rbp-44h] BYREF
   __int64 v15; // [rsp+48h] [rbp-40h] BYREF
-  __int64 v16; // [rsp+50h] [rbp-38h] BYREF
+  __int64 Ptr; // [rsp+50h] [rbp-38h] BYREF
 
   v8 = IconCacheLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v8 > 5u )
@@ -28,7 +28,7 @@ int __fastcall IconCacheTelemetry::IconCache_AddResult<unsigned short const *,in
     v9 = *a2;
     v10 = *a4;
     v11 = *a3;
-    v16 = *a1;
+    Ptr = a1->Ptr;
     LODWORD(v15) = v9;
     v13 = v10;
     v14 = v11;
@@ -37,7 +37,7 @@ int __fastcall IconCacheTelemetry::IconCache_AddResult<unsigned short const *,in
                     byte_18069C220,
                     v11,
                     v10,
-                    (const WCHAR **)&v16,
+                    (const WCHAR **)&Ptr,
                     (__int64)&v15,
                     (__int64)&v14,
                     (__int64)&v13);

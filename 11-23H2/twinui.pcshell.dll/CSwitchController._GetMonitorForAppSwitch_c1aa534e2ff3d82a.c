@@ -22,15 +22,15 @@ __int64 __fastcall CSwitchController::_GetMonitorForAppSwitch(
   int (__fastcall *v9)(struct IImmersiveApplication *, __int64 *); // rbx
   __int64 *AddressOf; // rax
   void *v11; // rbx
-  __int64 (__fastcall *v12)(void *, _QWORD, GUID *, GUID *, struct IImmersiveMonitor **); // rdi
-  struct IImmersiveMonitor *v13; // rax
-  struct IImmersiveMonitor *v15; // [rsp+30h] [rbp-10h] BYREF
+  __int64 (__fastcall *v12)(void *, _QWORD, GUID *, GUID *, RTL_SRWLOCK *); // rdi
+  struct IImmersiveMonitor *Ptr; // rax
+  RTL_SRWLOCK v15; // [rsp+30h] [rbp-10h] BYREF
   __int64 v16; // [rsp+38h] [rbp-8h] BYREF
   int v17; // [rsp+80h] [rbp+40h] BYREF
   void *ppvOut; // [rsp+88h] [rbp+48h] BYREF
 
   *a4 = 0LL;
-  v15 = 0LL;
+  v15.Ptr = 0LL;
   v8 = -2147023728;
   (*(void (__fastcall **)(struct IImmersiveApplication *, int *))(*(_QWORD *)a3 + 64LL))(a3, &v17);
   if ( !v17 && a2 )
@@ -55,12 +55,12 @@ __int64 __fastcall CSwitchController::_GetMonitorForAppSwitch(
   if ( a2 )
   {
 LABEL_9:
-    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)&v15, (__int64)a2);
+    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=(&v15, (__int64)a2);
     v8 = 0;
 LABEL_13:
-    v13 = v15;
-    v15 = 0LL;
-    *a4 = v13;
+    Ptr = (struct IImmersiveMonitor *)v15.Ptr;
+    v15.Ptr = 0LL;
+    *a4 = Ptr;
     goto LABEL_14;
   }
   ppvOut = 0LL;
@@ -73,8 +73,7 @@ LABEL_13:
   if ( v8 >= 0 )
   {
     v11 = ppvOut;
-    v12 = *(__int64 (__fastcall **)(void *, _QWORD, GUID *, GUID *, struct IImmersiveMonitor **))(*(_QWORD *)ppvOut
-                                                                                                + 72LL);
+    v12 = *(__int64 (__fastcall **)(void *, _QWORD, GUID *, GUID *, RTL_SRWLOCK *))(*(_QWORD *)ppvOut + 72LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v15);
     v8 = v12(v11, 0LL, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &v15);
   }

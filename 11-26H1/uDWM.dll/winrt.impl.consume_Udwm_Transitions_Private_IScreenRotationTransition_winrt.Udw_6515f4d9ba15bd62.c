@@ -20,7 +20,7 @@ __int64 __fastcall winrt::impl::consume_Udwm_Transitions_Private_IScreenRotation
   const char *v6; // [rsp+28h] [rbp-18h]
   __int64 v7; // [rsp+30h] [rbp-10h]
   signed int v8; // [rsp+50h] [rbp+10h] BYREF
-  __int64 v9; // [rsp+58h] [rbp+18h] BYREF
+  struct IUnknown v9; // [rsp+58h] [rbp+18h] BYREF
 
   v8 = 0;
   winrt::impl::try_as_with_reason<winrt::Udwm::Transitions::Private::IScreenRotationTransition,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
@@ -37,7 +37,7 @@ __int64 __fastcall winrt::impl::consume_Udwm_Transitions_Private_IScreenRotation
   v5 = 22;
   v6 = "clientcore\\windows\\dwm\\udwm\\objfre\\amd64\\winrt\\Udwm.Transitions.Private.h";
   v7 = 0LL;
-  v2 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v9 + 48LL))(v9);
+  v2 = (*((__int64 (__fastcall **)(IUnknownVtbl *))v9.lpVtbl->QueryInterface + 6))(v9.lpVtbl);
   if ( v2 < 0 )
   {
     winrt::throw_hresult(v2, &v5, v3);

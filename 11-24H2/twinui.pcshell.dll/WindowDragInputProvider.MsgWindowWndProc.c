@@ -15,7 +15,7 @@ LRESULT __fastcall WindowDragInputProvider::MsgWindowWndProc(HWND a1, UINT a2, W
 {
   RTL_SRWLOCK *WindowLongPtrW; // rcx
   volatile signed __int32 *v9; // r8
-  __int64 v10; // rbx
+  LRESULT v10; // rbx
   LONG_PTR v11; // rdi
   const char *v12; // r9
   RTL_SRWLOCK *v13; // [rsp+20h] [rbp-18h] BYREF

@@ -104,8 +104,8 @@ LABEL_22:
       {
         v4 = -1073741661;
       }
-      PopReleaseRwLock((signed __int64 *)&PopCB);
-      PopReleaseRwLock(&PopPolicyDeviceLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopCB);
+      PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
     }
     else
     {

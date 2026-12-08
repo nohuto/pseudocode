@@ -21,7 +21,7 @@ __int64 __fastcall NtUserDrawCaption(__int64 a1, Gre::Base *a2, volatile void *a
   unsigned int v13; // esi
   __int64 v14; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-68h] BYREF
-  __int128 v17; // [rsp+60h] [rbp-58h] BYREF
+  struct tagRECT v17; // [rsp+60h] [rbp-58h] BYREF
   RECT v18; // [rsp+70h] [rbp-48h] BYREF
 
   v18 = 0LL;

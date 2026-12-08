@@ -22,7 +22,7 @@ void __fastcall TouchEdgeGestureProcessor::InputGestureOperationEnded(
     *((_DWORD *)this + 22) = 0;
     v5 = 0LL;
     *((_QWORD *)this + 12) = 0LL;
-    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 1, &v5);
+    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 1, &v5);
     if ( v5 )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v5);

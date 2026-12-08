@@ -8,24 +8,25 @@
  *     EtwpLogKernelEvent
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall EtwLogPfnInfoRundown(__int64 a1, int a2, int a3, __int64 *a4)
 {
+  _SLIST_ENTRY *v5; // rbp
   __int64 v6; // rax
   __int64 *v7; // rbx
   unsigned __int64 v8; // rdi
-  _QWORD *v9; // rsi
+  __int64 *v9; // rsi
   __int64 result; // rax
   __int64 v11; // rax
-  __int64 *v12; // [rsp+30h] [rbp-68h] BYREF
-  int v13; // [rsp+38h] [rbp-60h]
-  int v14; // [rsp+3Ch] [rbp-5Ch]
-  _QWORD *v15; // [rsp+40h] [rbp-58h]
+  struct _EVENT_DATA_DESCRIPTOR v12; // [rsp+30h] [rbp-68h] BYREF
+  __int64 *v13; // [rsp+40h] [rbp-58h]
   int i; // [rsp+48h] [rbp-50h]
-  int v17; // [rsp+4Ch] [rbp-4Ch]
-  _QWORD *v18; // [rsp+50h] [rbp-48h]
-  int v19; // [rsp+58h] [rbp-40h]
-  int v20; // [rsp+5Ch] [rbp-3Ch]
+  int v15; // [rsp+4Ch] [rbp-4Ch]
+  __int64 *v16; // [rsp+50h] [rbp-48h]
+  int v17; // [rsp+58h] [rbp-40h]
+  int v18; // [rsp+5Ch] [rbp-3Ch]
 
+  v5 = *(_SLIST_ENTRY **)&a2;
   if ( a1 )
   {
     v6 = *(unsigned int *)(a1 + 464);
@@ -38,26 +39,26 @@ __int64 __fastcall EtwLogPfnInfoRundown(__int64 a1, int a2, int a3, __int64 *a4)
   v7 = a4 + 1;
   v8 = a4[1];
   v9 = a4 + 2;
-  v14 = 0;
+  v12.Reserved = 0;
   result = 8LL;
-  v17 = 0;
-  v12 = a4;
-  v13 = 8;
-  v15 = a4 + 1;
+  v15 = 0;
+  v12.Ptr = (ULONGLONG)a4;
+  v12.Size = 8;
+  v13 = a4 + 1;
   for ( i = 8; v8; v8 -= *v7 )
   {
     v11 = v8;
-    v18 = v9;
+    v16 = v9;
     if ( v8 > 0x7FC )
     {
       v11 = 2044LL;
     }
-    v20 = 0;
+    v18 = 0;
     *v7 = v11;
-    v19 = 32 * v11;
-    EtwpLogKernelEvent((unsigned int)&v12, a2, a3, 3, 644, 5249026);
+    v17 = 32 * v11;
+    EtwpLogKernelEvent(&v12, v5, a3, 3u, 644, 5249026);
     result = 32 * *v7;
-    v9 = (_QWORD *)((char *)v9 + result);
+    v9 = (__int64 *)((char *)v9 + result);
   }
   return result;
 }

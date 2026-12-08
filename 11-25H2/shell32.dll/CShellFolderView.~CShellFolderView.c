@@ -30,7 +30,7 @@ void __fastcall CShellFolderView::~CShellFolderView(CShellFolderView *this)
   }
   CConnectionPoint::~CConnectionPoint((HLOCAL *)this + 18);
   *((_QWORD *)this + 8) = &CImpIDispatch::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 12);
+  SafeRelease<IViewSettings>((IUnknown *)this + 12);
   *((_QWORD *)this + 5) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
 }

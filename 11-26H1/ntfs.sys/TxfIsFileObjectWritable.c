@@ -6,7 +6,7 @@
  *     <none>
  */
 
-char __fastcall TxfIsFileObjectWritable(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall TxfIsFileObjectWritable(PFILE_OBJECT a1, __int64 a2, __int64 a3)
 {
   __int64 v3; // r10
   char v5; // r9
@@ -39,7 +39,7 @@ char __fastcall TxfIsFileObjectWritable(__int64 a1, __int64 a2, __int64 a3)
           v10 = *v9;
           if ( v10 )
           {
-            if ( *(_QWORD *)(a1 + 40) == v10 + 16 )
+            if ( a1->SectionObjectPointer == (PSECTION_OBJECT_POINTERS)(v10 + 16) )
             {
               return 0;
             }

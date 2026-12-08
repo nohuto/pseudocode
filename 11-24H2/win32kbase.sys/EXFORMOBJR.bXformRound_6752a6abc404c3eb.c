@@ -14,10 +14,10 @@
  *     umptr_r__POINTL_::enumerate__POINTFIX__EXFORMOBJR::bXformRound_::_8_::_lambda_1___
  */
 
-char __fastcall EXFORMOBJR::bXformRound(__int64 a1, _QWORD *a2, unsigned int *a3, unsigned __int64 a4)
+char __fastcall EXFORMOBJR::bXformRound(__int64 a1, _QWORD *a2, struct _POINTFIX *a3, unsigned __int64 a4)
 {
   int v8; // r14d
-  unsigned int *v10; // rcx
+  struct _POINTFIX *v10; // rcx
 
   if ( !a4 )
   {
@@ -41,12 +41,12 @@ char __fastcall EXFORMOBJR::bXformRound(__int64 a1, _QWORD *a2, unsigned int *a3
   }
   if ( *(_BYTE *)(a1 + 8) )
   {
-    v10 = &a3[2 * a4];
+    v10 = &a3[a4];
     while ( a3 < v10 )
     {
-      *a3 = (*a3 + 8) & 0xFFFFFFF0;
-      a3[1] = (a3[1] + 8) & 0xFFFFFFF0;
-      a3 += 2;
+      a3->x = (a3->x + 8) & 0xFFFFFFF0;
+      a3->y = (a3->y + 8) & 0xFFFFFFF0;
+      ++a3;
     }
   }
   return v8 != 0;

@@ -21,7 +21,7 @@ __int64 __fastcall EtwpGetMicroarchitecturalPmcAffinity(__int64 a1, unsigned __i
   int v11; // edx
   _DWORD v12[4]; // [rsp+20h] [rbp-38h]
 
-  result = KeQueryActiveProcessorAffinity2((__int64)a2);
+  result = KeQueryActiveProcessorAffinity2((struct _KAFFINITY_EX *)a2);
   v5 = 0;
   v6 = result;
   if ( (_DWORD)result )

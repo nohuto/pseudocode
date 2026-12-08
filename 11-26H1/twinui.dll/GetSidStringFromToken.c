@@ -36,7 +36,7 @@ __int64 __fastcall GetSidStringFromToken(HANDLE TokenHandle, LPWSTR *StringSid)
     }
     if ( GetTokenInformation(TokenHandle, TokenUser, v4, cb, (PDWORD)&cb) )
     {
-      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)StringSid);
+      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)StringSid);
       StringSid[1] = (LPWSTR)-1LL;
       StringSid[2] = (LPWSTR)-1LL;
       if ( ConvertSidToStringSidW(*v4, StringSid) )

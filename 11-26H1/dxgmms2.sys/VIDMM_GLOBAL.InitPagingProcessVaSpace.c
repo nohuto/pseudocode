@@ -429,7 +429,7 @@ LABEL_46:
     {
       v42 = *(_QWORD *)(v16 + 336);
       memset(v92, 0, 48);
-      HwQueue = VidSchCreateHwQueue(0LL, *(_QWORD *)(v42 + 8LL * (unsigned int)v14), (__int64)v92, v41, 0LL);
+      HwQueue = VidSchCreateHwQueue(0LL, *(_QWORD *)(v42 + 8LL * (unsigned int)v14), v92, v41, 0LL);
       if ( HwQueue < 0 )
       {
         goto LABEL_56;

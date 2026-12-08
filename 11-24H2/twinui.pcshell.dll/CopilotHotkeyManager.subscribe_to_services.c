@@ -57,7 +57,7 @@ void __fastcall CopilotHotkeyManager::subscribe_to_services(CopilotHotkeyManager
   int v20; // eax
   __int64 v21; // rbx
   __int64 v22; // rcx
-  __int64 *v23; // rax
+  const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *(__fastcall **v23)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *, __int64 *); // rax
   __int64 v24; // rbx
   __int64 (__fastcall *v25)(__int64, __int64, __int64); // rsi
   int v26; // eax
@@ -170,7 +170,7 @@ void __fastcall CopilotHotkeyManager::subscribe_to_services(CopilotHotkeyManager
   tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>(&v49);
   if ( !CopilotHotkeyManager::SendPressAndHoldStopSignalIfNeeded((CopilotHotkeyManager *)((char *)this - 16)) )
   {
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)this + 69);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)this + 69);
     wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)this + 69);
     v46 = 0LL;
     wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::operator=(
@@ -249,8 +249,8 @@ void __fastcall CopilotHotkeyManager::subscribe_to_services(CopilotHotkeyManager
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v21 + 16LL))(v21);
     }
-    v23 = (__int64 *)winrt::Windows::System::DispatcherQueue::GetForCurrentThread(&v47);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 77, v23);
+    v23 = winrt::Windows::System::DispatcherQueue::GetForCurrentThread(&v47);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 77, (struct IUnknown *)v23);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v47);
   }
   else

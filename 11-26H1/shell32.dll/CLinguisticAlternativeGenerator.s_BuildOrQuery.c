@@ -26,7 +26,7 @@ __int64 __fastcall CLinguisticAlternativeGenerator::s_BuildOrQuery(
   __int64 v13; // rax
   int v14; // ebx
   unsigned int v15; // edi
-  LPVOID v17[5]; // [rsp+20h] [rbp-28h] BYREF
+  PROPVARIANT v17; // [rsp+20h] [rbp-28h] BYREF
 
   v7 = a2;
   v8 = a1;
@@ -58,19 +58,19 @@ __int64 __fastcall CLinguisticAlternativeGenerator::s_BuildOrQuery(
         v10 += v13 + 6;
       }
     }
-    memset(v17, 0, 24);
+    memset(&v17, 0, sizeof(v17));
     v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCapacity(
-            v17,
+            (LPVOID *)&v17,
             v10 + 1);
     if ( v14 >= 0 )
     {
-      v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(v17, L"(");
+      v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(&v17, L"(");
       if ( v14 >= 0 )
       {
-        v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(v17, v8);
+        v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(&v17, v8);
         if ( v14 >= 0 )
         {
-          v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(v17, L")");
+          v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(&v17, L")");
           if ( v14 >= 0 )
           {
             v15 = 0;
@@ -81,17 +81,17 @@ __int64 __fastcall CLinguisticAlternativeGenerator::s_BuildOrQuery(
                 if ( a4[v15] )
                 {
                   v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
-                          v17,
+                          &v17,
                           L" OR (");
                   if ( v14 >= 0 )
                   {
                     v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
-                            v17,
+                            &v17,
                             a4[v15]);
                     if ( v14 >= 0 )
                     {
                       v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(
-                              v17,
+                              &v17,
                               L")");
                     }
                   }
@@ -109,14 +109,14 @@ __int64 __fastcall CLinguisticAlternativeGenerator::s_BuildOrQuery(
               break;
             }
             v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::DetachInitializeIfEmpty(
-                    (__int64 *)v17,
+                    (__int64 *)&v17,
                     a5);
           }
         }
       }
     }
 LABEL_28:
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(v17);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v17);
   }
   else
   {

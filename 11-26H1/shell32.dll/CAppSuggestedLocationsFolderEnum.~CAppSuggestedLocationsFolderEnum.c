@@ -21,9 +21,9 @@ void __fastcall CAppSuggestedLocationsFolderEnum::~CAppSuggestedLocationsFolderE
   v2 = (struct _DSA *)*((_QWORD *)this + 4);
   if ( v2 )
   {
-    DSA_DestroyCallback(v2, CAppSuggestedLocationsFolderEnum::s_DestroyDPFEITEM, 0LL);
+    DSA_DestroyCallback(v2, (PFNDAENUMCALLBACK)CAppSuggestedLocationsFolderEnum::s_DestroyDPFEITEM, 0LL);
     *((_QWORD *)this + 4) = 0LL;
   }
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
 }

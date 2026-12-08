@@ -13,10 +13,10 @@ __int64 __fastcall MiPreparePfnDatabasePageForFree(_QWORD *a1, int a2, int a3)
   __int64 v6; // rax
   unsigned __int64 DemandZeroPte; // rax
   __int64 result; // rax
-  unsigned int v9; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+38h] [rbp+10h] BYREF
 
   v5 = 48 * ((*a1 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-  v9 = 0;
+  v9.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
   {
     do

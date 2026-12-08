@@ -20,7 +20,7 @@ __int64 __fastcall SwitchItemCloseAnimationCoordinator_CreateInstance(
   int v5; // ebx
   unsigned __int64 v6; // r9
   __int64 v7; // rdx
-  _DWORD *v8; // rcx
+  GUID *v8; // rcx
   volatile int *v9; // rcx
   volatile int *v10; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]

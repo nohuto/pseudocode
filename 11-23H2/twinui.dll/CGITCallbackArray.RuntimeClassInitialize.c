@@ -78,7 +78,7 @@ LABEL_16:
           *v21 = *v15;
           if ( v22 )
           {
-            (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 8LL))(v22);
+            (*(void (__fastcall **)(__int64, __int64 *, IMalloc *))(*(_QWORD *)v22 + 8LL))(v22, v21, a3);
           }
         }
         if ( v18 < 0 )

@@ -28,7 +28,7 @@ __int64 __fastcall MiZeroPageFileFirstPage(struct _FILE_OBJECT *a1)
   v6 = 0LL;
   memset(&MemoryDescriptorList.MdlFlags + 1, 0, 28);
   KeInitializeEvent(&Event, NotificationEvent, 0);
-  v2 = MiSynchronousPageWrite(a1, (__int64)&MemoryDescriptorList, &v4, (_SLIST_ENTRY *)&Event, 0, 0LL, (__int64)&v6);
+  v2 = MiSynchronousPageWrite(a1, &MemoryDescriptorList, &v4, (_SLIST_ENTRY *)&Event, 0, 0LL, (__int64)&v6);
   if ( v2 >= 0 )
   {
     KeWaitForSingleObject(&Event, WrVirtualMemory, 0, 0, 0LL);

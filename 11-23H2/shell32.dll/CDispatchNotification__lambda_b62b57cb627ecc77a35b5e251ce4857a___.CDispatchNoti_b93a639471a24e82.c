@@ -21,7 +21,7 @@ __int64 __fastcall CDispatchNotification__lambda_b62b57cb627ecc77a35b5e251ce4857
   *(_DWORD *)(a1 + 20) = *(_DWORD *)(a2 + 4);
   *(_DWORD *)(a1 + 24) = *(_DWORD *)(a2 + 8);
   *(_QWORD *)(a1 + 32) = *(_QWORD *)(a2 + 16);
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 32));
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 32));
   v4 = *(_QWORD *)(a2 + 24);
   *(_QWORD *)(a1 + 40) = v4;
   if ( v4 )

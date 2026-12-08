@@ -65,7 +65,7 @@ void __stdcall CcPrepareMdlWrite(
   SharedCacheMap = (char *)FileObject->SectionObjectPointer->SharedCacheMap;
   v26 = SharedCacheMap;
   if ( (FileObject->Flags & 0x10) == 0
-    && (unsigned __int8)CcForceWriteThrough((__int64)FileObject, Length, (__int64)SharedCacheMap, 0) )
+    && (unsigned __int8)CcForceWriteThrough(FileObject, Length, (__int64)SharedCacheMap, 0) )
   {
     RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
   }
@@ -123,7 +123,7 @@ void __stdcall CcPrepareMdlWrite(
     BYTE5(KeGetCurrentThread()[1].Queue) = 1;
     v27 = 2uLL;
     v30[0] = 2uLL;
-    v17 = MiProbeAndLockPages((__int64)Mdl, v30);
+    v17 = MiProbeAndLockPages(Mdl, v30);
     if ( v17 < 0 )
     {
       RtlRaiseStatus(v17);

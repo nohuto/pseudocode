@@ -72,13 +72,13 @@ __int64 __fastcall MmAccessFault(
 {
   ULONG_PTR v5; // r14
   ULONG_PTR v6; // rdi
-  ULONG_PTR v7; // rbx
+  unsigned __int64 v7; // rbx
   int v8; // ecx
   unsigned int v9; // r15d
   int FileExtents; // ebx
   ULONG_PTR v11; // rdx
   unsigned __int64 v12; // rdx
-  __int64 v13; // rdi
+  _MMSUPPORT_FULL *v13; // rdi
   char v14; // al
   struct _KTHREAD *CurrentThread; // rax
   int v17; // eax
@@ -103,7 +103,7 @@ __int64 __fastcall MmAccessFault(
   ULONG_PTR v36[2]; // [rsp+30h] [rbp-89h] BYREF
   unsigned __int64 v37[2]; // [rsp+40h] [rbp-79h] BYREF
   ULONG_PTR v38; // [rsp+50h] [rbp-69h]
-  ULONG_PTR v39; // [rsp+58h] [rbp-61h]
+  unsigned __int64 v39; // [rsp+58h] [rbp-61h]
   unsigned __int64 v40; // [rsp+60h] [rbp-59h]
   unsigned __int64 v41; // [rsp+68h] [rbp-51h]
   __int64 v42; // [rsp+70h] [rbp-49h]
@@ -195,7 +195,7 @@ __int64 __fastcall MmAccessFault(
     {
       v23 = v37[0];
       if ( v37[0] < 0xFFFF800000000000uLL
-        && P[1] != (PVOID)qword_140C65AE8
+        && P[1] != (PVOID)qword_140C65AE8[0]
         && (!qword_140C65AF0 || P[1] != (PVOID)qword_140C65AF0) )
       {
         v24 = P[0];
@@ -255,7 +255,7 @@ __int64 __fastcall MmAccessFault(
       P[1] = 0LL;
     }
     v12 = v44;
-    v13 = v43;
+    v13 = (_MMSUPPORT_FULL *)v43;
     if ( (_QWORD)v44 )
     {
       if ( WORD5(v43) )
@@ -263,7 +263,7 @@ __int64 __fastcall MmAccessFault(
         MiEmptyDeferredWorkingSetEntries((__int64)&v43);
         v12 = v44;
       }
-      MiUnlockPageTableInternal(v13, v12);
+      MiUnlockPageTableInternal((__int64)v13, v12);
       v14 = BYTE13(v43) | 2;
       *(_QWORD *)&v44 = 0LL;
       BYTE13(v43) |= 2u;
@@ -278,7 +278,7 @@ __int64 __fastcall MmAccessFault(
     }
     else
     {
-      MiUnlockWorkingSetShared(v13, BYTE12(v43));
+      MiUnlockWorkingSetShared((__int64)v13, BYTE12(v43));
     }
 LABEL_18:
     if ( (BYTE8(v44) & 1) != 0 )

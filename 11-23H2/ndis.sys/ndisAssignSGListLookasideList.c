@@ -6,17 +6,17 @@
  *     ?NDIS_ACQUIRE_MINIPORT_SPIN_LOCK@@YAXPEAU_NDIS_MINIPORT_BLOCK@@PEAE@Z
  */
 
-void __fastcall ndisAssignSGListLookasideList(__int64 a1, __int64 a2)
+void __fastcall ndisAssignSGListLookasideList(_NDIS_SG_DMA_BLOCK *a1, __int64 a2)
 {
-  __int64 v4; // rcx
+  _NDIS_MINIPORT_BLOCK *Miniport; // rcx
   KIRQL v5; // dl
   KIRQL NewIrql; // [rsp+30h] [rbp+8h] BYREF
 
   NewIrql = 0;
-  NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(*(struct _NDIS_MINIPORT_BLOCK **)(a1 + 8), &NewIrql);
-  v4 = *(_QWORD *)(a1 + 8);
+  NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(a1->Miniport, &NewIrql);
+  Miniport = a1->Miniport;
   v5 = NewIrql;
-  *(_QWORD *)(a1 + 80) = a2;
-  *(_QWORD *)(v4 + 520) = 0LL;
-  KeReleaseSpinLock((PKSPIN_LOCK)(v4 + 96), v5);
+  a1->SGListLookasideList = (void *)a2;
+  Miniport->MiniportThread = 0LL;
+  KeReleaseSpinLock(&Miniport->Lock, v5);
 }

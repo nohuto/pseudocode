@@ -48,6 +48,6 @@ __int64 __fastcall NvmeGetIdentifyNamespaceData(
   *(_QWORD *)(v11 + 24) = a3;
   *(_BYTE *)(v11 + 40) = 0;
   v12 = NvmeControllerProcessCommandSync((volatile signed __int32 *)SystemArgument2, v9, 1);
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)v9);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, v9);
   return v12;
 }

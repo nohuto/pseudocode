@@ -50,7 +50,7 @@ __int64 __fastcall COcclusionContext::PostSubgraph(COcclusionContext *this, cons
   __int64 v16; // rax
   int v17; // r15d
   __int64 v18; // rdx
-  void (__fastcall *v19)(CWindowOcclusionInfo *__hidden, int); // rax
+  void (__fastcall *v19)(CWindowOcclusionInfo *, int); // rax
   __int64 v20; // r11
   bool (__fastcall *v21)(CVisual *); // rax
   float *v22; // rcx
@@ -120,7 +120,7 @@ __int64 __fastcall COcclusionContext::PostSubgraph(COcclusionContext *this, cons
   float v87; // xmm15_4
   float v88; // xmm3_4
   __m128 v89; // xmm7
-  bool (__fastcall *v90)(CWindowNode *__hidden); // rax
+  bool (__fastcall *v90)(CWindowNode *); // rax
   bool v91; // r13
   CCursorVisual *v92; // rcx
   __int64 (*v93)(void); // rax
@@ -136,14 +136,14 @@ __int64 __fastcall COcclusionContext::PostSubgraph(COcclusionContext *this, cons
   bool (__fastcall *v103)(CRenderData *); // rdx
   unsigned __int8 (__fastcall *v104)(float *, _QWORD, int *, _QWORD *); // rax
   int v105; // eax
-  __int64 (__fastcall *v106)(); // rax
+  char (__fastcall *v106)(__int64); // rax
   char v107; // al
   signed __int32 v108; // eax
   int v109; // eax
   int v110; // eax
   int v111; // eax
   int v112; // eax
-  __int64 (__fastcall *v113)(); // rax
+  bool (__fastcall *v113)(__int64, int); // rax
   __int64 *v114; // rbx
   _QWORD *v115; // r10
   _QWORD *v116; // r11
@@ -193,7 +193,7 @@ __int64 __fastcall COcclusionContext::PostSubgraph(COcclusionContext *this, cons
   __int64 *v160; // [rsp+50h] [rbp-B8h] BYREF
   bool *v161; // [rsp+58h] [rbp-B0h]
   __int64 *v162; // [rsp+60h] [rbp-A8h]
-  unsigned int *v163; // [rsp+68h] [rbp-A0h]
+  char *v163; // [rsp+68h] [rbp-A0h]
   struct CVisualTree *v164; // [rsp+70h] [rbp-98h]
   __int64 v165; // [rsp+78h] [rbp-90h] BYREF
   __m128 v166; // [rsp+80h] [rbp-88h] BYREF
@@ -261,7 +261,7 @@ LABEL_3:
     if ( (*v13)[8] == (_DWORD)v12 )
     {
       v11 = *v13;
-      v163 = *v13;
+      v163 = (char *)*v13;
       break;
     }
     ++v13;
@@ -295,7 +295,7 @@ LABEL_3:
   v17 = *((_DWORD *)this + 418);
   v18 = *((unsigned int *)this + 417);
   v157 = v17;
-  v19 = *(void (__fastcall **)(CWindowOcclusionInfo *__hidden, int))(v16 + 8);
+  v19 = *(void (__fastcall **)(CWindowOcclusionInfo *, int))(v16 + 8);
   if ( v19 == CWindowOcclusionInfo::SetZ )
   {
     v11[10] = v18;
@@ -496,9 +496,9 @@ LABEL_164:
   v23 = HasNonEmptyContent;
 LABEL_16:
   if ( !*((_BYTE *)this + 1526)
-    || ((v106 = *(__int64 (__fastcall **)())(*(_QWORD *)v5 + 272LL),
+    || ((v106 = *(char (__fastcall **)(__int64))(*(_QWORD *)v5 + 272LL),
          v106 != CWindowNodeGeneratedT<CWindowNode,CVisual>::IsCursor)
-      ? (v107 = ((__int64 (__fastcall *)(__int64))v106)(v5))
+      ? (v107 = v106(v5))
       : (v107 = *(_BYTE *)(v5 + 754)),
         !v107) )
   {
@@ -666,7 +666,7 @@ LABEL_27:
               v32 = CLegacyRenderTarget::GetMonitorTransform;
               if ( v30 == v31 )
               {
-                v11 = v163;
+                v11 = (unsigned int *)v163;
                 v8 = v162;
                 v17 = v157;
                 break;
@@ -767,7 +767,7 @@ LABEL_157:
               }
               else
               {
-                v90 = *(bool (__fastcall **)(CWindowNode *__hidden))(*(_QWORD *)v5 + 280LL);
+                v90 = *(bool (__fastcall **)(CWindowNode *))(*(_QWORD *)v5 + 280LL);
                 if ( v90 != CWindowNode::IsLegacyInvertedCursor )
                 {
                   IsMaskInvert = v90((CWindowNode *)v5);
@@ -971,7 +971,7 @@ LABEL_30:
       v165 = 0x100000000LL;
       v140 = &v165;
 LABEL_285:
-      v163 = (unsigned int *)v140;
+      v163 = (char *)v140;
       if ( v140 == (__int64 *)&v166 )
       {
 LABEL_302:
@@ -995,7 +995,7 @@ LABEL_67:
       {
         if ( v141 >= (unsigned int)CVisual::GetLightsCount((_QWORD *)v5, v18) )
         {
-          v140 = (__int64 *)(v163 + 1);
+          v140 = (__int64 *)(v163 + 4);
           goto LABEL_285;
         }
         v144 = (_DWORD)v18
@@ -1130,7 +1130,7 @@ LABEL_31:
   {
     goto LABEL_47;
   }
-  v113 = *(__int64 (__fastcall **)())(*(_QWORD *)v39 + 64LL);
+  v113 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v39 + 64LL);
   if ( v113 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
   {
     if ( !CEffectGeneratedT<CEffect,CPropertyChangeResource>::IsOfType(v39, 59) )
@@ -1141,7 +1141,7 @@ LABEL_176:
     --*((_DWORD *)this + 419);
     goto LABEL_49;
   }
-  if ( ((unsigned __int8 (__fastcall *)(__int64, __int64))v113)(v39, 59LL) )
+  if ( v113(v39, 59) )
   {
     goto LABEL_176;
   }

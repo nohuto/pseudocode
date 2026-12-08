@@ -35,7 +35,7 @@ __int64 __fastcall DXGSYNCOBJECT::Initialize(
   struct DXGPROCESS *v15; // rax
   bool v17; // zf
   int v18; // eax
-  unsigned __int64 v19; // rax
+  struct DXGPROCESS *v19; // rax
   int v20; // ecx
   __int64 v21; // rcx
   int v22; // eax
@@ -238,15 +238,15 @@ LABEL_8:
     WdLogGlobalForLineNumber = 1845;
     goto LABEL_9;
   }
-  v19 = (unsigned __int64)DXGPROCESS::GetCurrent();
-  v20 = *(_DWORD *)(v19 + 408);
+  v19 = DXGPROCESS::GetCurrent();
+  v20 = *((_DWORD *)v19 + 102);
   if ( (v20 & 0x100) != 0 )
   {
-    v21 = *(_QWORD *)(v19 + 592);
+    v21 = *((_QWORD *)v19 + 74);
   }
   else
   {
-    v21 = v19 & -(__int64)((v20 & 0x80u) != 0);
+    v21 = (unsigned __int64)v19 & -(__int64)((v20 & 0x80u) != 0);
   }
   *((_DWORD *)this + 20) = DXGPROCESS::AllocHandleSafe(v21, (__int64)this, 8);
 LABEL_18:

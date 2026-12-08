@@ -76,7 +76,7 @@ LABEL_14:
   }
   if ( DefaultSaveLocationFromItem < 0 )
   {
-    StagingPathOrNormalPath = CDBurn_GetStagingPathOrNormalPath((__int64 *)a1, a2);
+    StagingPathOrNormalPath = CDBurn_GetStagingPathOrNormalPath(a1, a2);
     goto LABEL_14;
   }
 LABEL_15:

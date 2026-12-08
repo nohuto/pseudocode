@@ -76,7 +76,7 @@ void __fastcall ExpFastResourceLegacyRelease2(_QWORD *BugCheckParameter2, __int6
       v15[5] &= v16;
       if ( v17 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

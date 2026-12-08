@@ -60,7 +60,7 @@ void __fastcall GamingOverlayExperienceManager::OnXInputSystemButtonsChanged(
   }
   *(_OWORD *)v28 = 0LL;
   v12 = this;
-  v22[0] = (std::_Ref_count_base *)&GamingOverlayExperienceManager::HandleNexusButtonEvent;
+  v22[0] = (std::_Ref_count_base *)GamingOverlayExperienceManager::HandleNexusButtonEvent;
   LODWORD(v22[1]) = 0;
   v13 = *(_OWORD *)v22;
   v9 = std::bind<void (GamingOverlayExperienceManager::*)(APP_LOCAL_DEVICE_ID const &,enum GamepadButtonEventKind),GamingOverlayExperienceManager *,std::_Ph<1> const &,std::_Ph<2> const &>(
@@ -84,7 +84,7 @@ void __fastcall GamingOverlayExperienceManager::OnXInputSystemButtonsChanged(
     v14);
   *(_OWORD *)v22 = 0LL;
   v12 = this;
-  *(_QWORD *)&v13 = &GamingOverlayExperienceManager::HandleShareButtonEvent;
+  *(_QWORD *)&v13 = GamingOverlayExperienceManager::HandleShareButtonEvent;
   DWORD2(v13) = 0;
   v10 = std::bind<void (GamingOverlayExperienceManager::*)(APP_LOCAL_DEVICE_ID const &,enum GamepadButtonEventKind),GamingOverlayExperienceManager *,std::_Ph<1> const &,std::_Ph<2> const &>(
           &v21,

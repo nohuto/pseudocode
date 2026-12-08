@@ -64,7 +64,7 @@ __int64 __fastcall CListViewHost::ShowContextMenuForSpotlight(
         &v18.bottom,
         &v18.left,
         &v18.right,
-        (int *)&Points,
+        &Points,
         &Points.y,
         v14);
       MapWindowPoints(*((HWND *)this + 107), 0LL, &Points, 1u);

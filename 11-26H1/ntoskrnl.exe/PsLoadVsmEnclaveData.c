@@ -104,7 +104,7 @@ __int64 __fastcall PsLoadVsmEnclaveData(__int64 a1, unsigned __int64 a2, unsigne
           v18 = v20;
         }
       }
-      RtlAvlInsertNodeEx((__int64 *)(a1 + 104), (unsigned __int64)v18, v19, Pool2);
+      RtlAvlInsertNodeEx((LIST_ENTRY *)(a1 + 104), (unsigned __int64)v18, v19, Pool2);
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 112), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 112));

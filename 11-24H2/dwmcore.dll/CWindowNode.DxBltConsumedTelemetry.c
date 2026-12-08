@@ -79,7 +79,7 @@ void __fastcall CWindowNode::DxBltConsumedTelemetry(
           v30 = 4LL;
           v32 = 16LL;
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &Windowed_Dx_Blt_Consumed,
             v5,
             v8 + 8,

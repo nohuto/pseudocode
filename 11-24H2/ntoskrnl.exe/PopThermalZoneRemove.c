@@ -58,7 +58,7 @@ void __fastcall PopThermalZoneRemove(__int64 a1)
         HIBYTE(word_140F0BEB0) = 0;
       }
     }
-    PopReleaseRwLock(&PopSystemThermalInfo);
+    PopReleaseRwLock((UNICODE_STRING *)&PopSystemThermalInfo);
   }
   if ( *(_BYTE *)(a1 + 73) )
   {

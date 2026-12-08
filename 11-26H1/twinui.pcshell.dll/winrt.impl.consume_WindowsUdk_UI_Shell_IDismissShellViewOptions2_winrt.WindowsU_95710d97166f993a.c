@@ -10,7 +10,7 @@
 
 void __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewOptions2<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions>::AnimationProperties(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
-        _QWORD *a2)
+        struct IUnknown *a2)
 {
   __int64 (__fastcall ***v3)(_QWORD, void *, __int64 *); // rcx
   signed int v4; // eax
@@ -40,7 +40,7 @@ void __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewOption
   winrt::check_hresult((signed int *)&v9, v4, &v7);
   v7 = 0;
   v8 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v5 + 56LL))(v5, *a2);
+  v6 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *))(*(_QWORD *)v5 + 56LL))(v5, a2->lpVtbl);
   winrt::check_hresult((signed int *)&v9, v6, &v7);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
 }

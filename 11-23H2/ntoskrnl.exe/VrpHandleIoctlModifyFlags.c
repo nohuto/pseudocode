@@ -24,7 +24,7 @@ __int64 __fastcall VrpHandleIoctlModifyFlags(__int64 a1, unsigned int a2, char a
   char *v12; // rcx
   __int64 *v13; // rax
   __int64 *v14; // r14
-  volatile signed __int64 *v15; // rax
+  _EX_RUNDOWN_REF *v15; // rax
   ULONG_PTR v16; // rsi
   PVOID ReturnedSiloContext; // [rsp+78h] [rbp+38h] BYREF
 
@@ -62,11 +62,11 @@ __int64 __fastcall VrpHandleIoctlModifyFlags(__int64 a1, unsigned int a2, char a
           {
             *((_BYTE *)v14 + 18) = 1;
           }
-          v15 = (volatile signed __int64 *)ReturnedSiloContext;
+          v15 = (_EX_RUNDOWN_REF *)ReturnedSiloContext;
           *((_DWORD *)ReturnedSiloContext + 20) = ~*(_DWORD *)(a1 + 12) & (*(_DWORD *)(a1 + 8) | *((_DWORD *)ReturnedSiloContext
                                                                                                  + 20));
-          v16 = (ULONG_PTR)(v15 + 2);
-          if ( (_InterlockedExchangeAdd64(v15 + 2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          v16 = (ULONG_PTR)&v15[2];
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v15[2], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
             ExfTryToWakePushLock(v15 + 2);
           }

@@ -22,7 +22,7 @@ __int64 __fastcall IppProcessMulticastDiscoveryQuery(
         __int64 a5,
         unsigned int a6)
 {
-  KSPIN_LOCK v6; // rax
+  __int64 v6; // rax
   __int64 v9; // rdi
   __int64 v11; // rcx
   __int64 v12; // r8

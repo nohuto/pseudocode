@@ -11,17 +11,17 @@
 void __fastcall ExpWnfSpecializeSecurityDescriptor(_BYTE *a1)
 {
   NTSTATUS DaclSecurityDescriptor; // eax
-  PACL v3; // rbx
+  ACL *v3; // rbx
   __int16 v4; // cx
   __int64 v5; // rax
   BOOLEAN v6; // [rsp+40h] [rbp+8h] BYREF
   BOOLEAN v7; // [rsp+48h] [rbp+10h] BYREF
-  __int64 v8; // [rsp+50h] [rbp+18h] BYREF
+  PACL v8; // [rsp+50h] [rbp+18h] BYREF
 
   v6 = 0;
   v8 = 0LL;
-  DaclSecurityDescriptor = RtlGetDaclSecurityDescriptor(a1, &v6, (PACL *)&v8, &v7);
-  v3 = (PACL)v8;
+  DaclSecurityDescriptor = RtlGetDaclSecurityDescriptor(a1, &v6, &v8, &v7);
+  v3 = v8;
   if ( DaclSecurityDescriptor >= 0 && v6 && v8 )
   {
     RtlpApplyAclToObject(v8, &ExpWnfNotificationMapping);
@@ -33,14 +33,14 @@ void __fastcall ExpWnfSpecializeSecurityDescriptor(_BYTE *a1)
     {
       if ( v4 >= 0 )
       {
-        v3 = (PACL)*((_QWORD *)a1 + 3);
+        v3 = (ACL *)*((_QWORD *)a1 + 3);
       }
       else
       {
         v5 = *((unsigned int *)a1 + 3);
         if ( (_DWORD)v5 )
         {
-          v3 = (PACL)&a1[v5];
+          v3 = (ACL *)&a1[v5];
         }
         else
         {
@@ -52,7 +52,7 @@ void __fastcall ExpWnfSpecializeSecurityDescriptor(_BYTE *a1)
     {
       if ( v3 )
       {
-        RtlpApplyAclToObject((__int64)v3, &ExpWnfNotificationMapping);
+        RtlpApplyAclToObject(v3, &ExpWnfNotificationMapping);
       }
     }
   }

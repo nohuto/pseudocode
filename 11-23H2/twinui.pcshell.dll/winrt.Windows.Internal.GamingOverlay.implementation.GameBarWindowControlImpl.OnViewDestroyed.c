@@ -54,7 +54,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
     v4 = v3;
     if ( v3 >= 0 )
     {
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 5);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 5);
       winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl::UpdateWindowState(
         (__int64)this,
         v7,

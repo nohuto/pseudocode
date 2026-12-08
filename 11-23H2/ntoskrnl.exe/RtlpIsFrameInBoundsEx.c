@@ -18,7 +18,7 @@ char __fastcall RtlpIsFrameInBoundsEx(
   _KTHREAD *CurrentThread; // r10
   unsigned int v11; // r9d
   char *v12; // rcx
-  char *v13; // rdx
+  unsigned __int64 v13; // rdx
   char v14; // al
   char v15; // r8
   int v16; // ecx
@@ -59,11 +59,11 @@ char __fastcall RtlpIsFrameInBoundsEx(
     if ( (KeGetPcr()->Prcb.DpcRequestSummary & 1) != 0 && CurrentThread != KeGetCurrentPrcb()->IdleThread )
     {
       v12 = (char *)KeGetPcr()->Prcb.DpcStack + 80;
-      v13 = &v12[-(unsigned int)KeKernelStackSize];
-      if ( (unsigned __int64)v13 <= a2 && a2 < (unsigned __int64)v12 )
+      v13 = (unsigned __int64)&v12[-(unsigned int)KeKernelStackSize];
+      if ( v13 <= a2 && a2 < (unsigned __int64)v12 )
       {
         *a3 = (unsigned __int64)v12;
-        *a1 = (unsigned __int64)v13;
+        *a1 = v13;
         return 1;
       }
     }

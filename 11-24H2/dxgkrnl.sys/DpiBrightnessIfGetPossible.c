@@ -36,7 +36,7 @@ __int64 __fastcall DpiBrightnessIfGetPossible(_QWORD *a1, unsigned int a2, unsig
     return 3221225659LL;
   }
   KeWaitForSingleObject((PVOID)(v4 + 4544), Executive, 0, 0, 0LL);
-  v11 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+  v11 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
   if ( v11 >= 0 )
   {
     if ( v7 && (v12 = *(__int64 (__fastcall **)(__int64, _QWORD, unsigned __int8 *, unsigned __int8 *))(v7 + 32)) != 0LL )
@@ -49,7 +49,7 @@ __int64 __fastcall DpiBrightnessIfGetPossible(_QWORD *a1, unsigned int a2, unsig
       v13 = *(_QWORD *)(v8 + 8);
     }
     v11 = v12(v13, a2, a3, a4);
-    DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v14);
+    DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v14);
   }
   KeReleaseMutex((PRKMUTEX)(v4 + 4544), 0);
   return (unsigned int)v11;

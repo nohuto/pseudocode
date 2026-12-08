@@ -19,17 +19,17 @@
  *     NtfsWriteUsnJournalChanges
  */
 
-__int64 __fastcall NtfsCreateOrGetObjectId(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsCreateOrGetObjectId(__int64 a1, PIRP a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // r15
-  __int64 v6; // rbx
-  __int64 v7; // r15
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  PFILE_OBJECT FileObject; // r15
+  __int64 FsContext; // rbx
+  __int64 FsContext2; // r15
   __int64 v8; // rcx
   __int64 v9; // r13
   int v10; // eax
   int v11; // eax
-  _OWORD *v12; // r14
+  _OWORD *p_Type; // r14
   unsigned int ObjectIdInternal; // eax
   unsigned int v14; // ebx
   __int64 v15; // r14
@@ -39,41 +39,41 @@ __int64 __fastcall NtfsCreateOrGetObjectId(__int64 a1, _QWORD *a2)
   unsigned int v19; // r8d
   unsigned int v21; // r8d
   unsigned int v22; // r8d
-  __int64 v23; // rcx
+  PMDL MdlAddress; // rcx
   unsigned int v24; // [rsp+34h] [rbp-A4h]
   __int64 v25; // [rsp+38h] [rbp-A0h]
-  __int64 v26; // [rsp+48h] [rbp-90h]
+  _IO_STACK_LOCATION *v26; // [rsp+48h] [rbp-90h]
   __int64 v27; // [rsp+50h] [rbp-88h]
   UUID Uuid[4]; // [rsp+60h] [rbp-78h] BYREF
 
   memset(Uuid, 0, sizeof(Uuid));
-  v4 = a2[23];
-  v26 = v4;
-  v5 = *(_QWORD *)(v4 + 48);
-  v6 = *(_QWORD *)(v5 + 24);
-  v27 = v6;
-  if ( v6 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v26 = CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = (__int64)FileObject->FsContext;
+  v27 = FsContext;
+  if ( FsContext )
   {
-    v7 = *(_QWORD *)(v5 + 32);
-    v8 = *(_QWORD *)(v6 + 192);
+    FsContext2 = (__int64)FileObject->FsContext2;
+    v8 = *(_QWORD *)(FsContext + 192);
     v25 = v8;
-    v9 = *(_QWORD *)(v6 + 184);
+    v9 = *(_QWORD *)(FsContext + 184);
     v10 = *(_DWORD *)(v8 + 4);
-    if ( (v10 & 1) == 0 && (!v7 || *(_BYTE *)(v7 + 88) != 4 || (v10 & 2) == 0) )
+    if ( (v10 & 1) == 0 && (!FsContext2 || *(_BYTE *)(FsContext2 + 88) != 4 || (v10 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
     }
-    if ( !v7 )
+    if ( !FsContext2 )
     {
       goto LABEL_75;
     }
-    v11 = *(unsigned __int8 *)(v7 + 88);
+    v11 = *(unsigned __int8 *)(FsContext2 + 88);
   }
   else
   {
     v8 = 0LL;
     v25 = 0LL;
-    v7 = 0LL;
+    FsContext2 = 0LL;
     v9 = 0LL;
     v11 = 1;
   }
@@ -92,7 +92,7 @@ LABEL_75:
     v22 = 3474231;
     goto LABEL_74;
   }
-  if ( v7 && (*(_DWORD *)(v7 + 4) & 0x2000) != 0 )
+  if ( FsContext2 && (*(_DWORD *)(FsContext2 + 4) & 0x2000) != 0 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -123,13 +123,13 @@ LABEL_72:
     NtfsStatusTraceAndDebugInternal(0LL, v14, v21);
     return v14;
   }
-  v12 = (_OWORD *)a2[3];
-  if ( v12 )
+  p_Type = &a2->AssociatedIrp.MasterIrp->Type;
+  if ( p_Type )
   {
     goto LABEL_10;
   }
-  v23 = a2[1];
-  if ( !v23 )
+  MdlAddress = a2->MdlAddress;
+  if ( !MdlAddress )
   {
     v14 = -1073741592;
     if ( NtfsStatusDebugFlags )
@@ -144,16 +144,16 @@ LABEL_72:
     v21 = 3474279;
     goto LABEL_72;
   }
-  if ( (*(_BYTE *)(v23 + 10) & 5) != 0 )
+  if ( (MdlAddress->MdlFlags & 5) != 0 )
   {
-    v12 = *(_OWORD **)(v23 + 24);
+    p_Type = MdlAddress->MappedSystemVa;
   }
   else
   {
-    v12 = MmMapLockedPagesSpecifyCache((PMDL)v23, 0, MmCached, 0LL, 0, 0x40000010u);
-    v4 = v26;
+    p_Type = MmMapLockedPagesSpecifyCache(MdlAddress, 0, MmCached, 0LL, 0, 0x40000010u);
+    CurrentStackLocation = v26;
   }
-  if ( !v12 )
+  if ( !p_Type )
   {
     v14 = -1073741670;
     if ( NtfsStatusDebugFlags )
@@ -169,7 +169,7 @@ LABEL_72:
     goto LABEL_72;
   }
 LABEL_10:
-  if ( *(_DWORD *)(v4 + 8) < 0x40u )
+  if ( CurrentStackLocation->Parameters.Read.Length < 0x40 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -185,9 +185,9 @@ LABEL_74:
     NtfsStatusTraceAndDebugInternal(0LL, 0xC000000D, v22);
     return 3221225485LL;
   }
-  *(_DWORD *)(a1 + 272) = *(_DWORD *)(v7 + 100);
-  NtfsAcquireFcbWithPaging(a1, v9, v6, 0);
-  if ( (*(_DWORD *)(v6 + 512) & 0x10000) != 0 )
+  *(_DWORD *)(a1 + 272) = *(_DWORD *)(FsContext2 + 100);
+  NtfsAcquireFcbWithPaging(a1, v9, FsContext, 0);
+  if ( (*(_DWORD *)(FsContext + 512) & 0x10000) != 0 )
   {
     v14 = -1073741202;
     if ( NtfsStatusDebugFlags )
@@ -197,11 +197,11 @@ LABEL_74:
     }
     goto LABEL_51;
   }
-  ObjectIdInternal = NtfsGetObjectIdInternal((_QWORD *)a1, v9, 1, v12);
+  ObjectIdInternal = NtfsGetObjectIdInternal((_QWORD *)a1, v9, 1, p_Type);
   v14 = ObjectIdInternal;
   if ( ObjectIdInternal != -1073741072 )
   {
-    if ( !ObjectIdInternal && RtlCompareMemory(v12 + 1, VirtualAddress, 0x30uLL) == 48 )
+    if ( !ObjectIdInternal && RtlCompareMemory(p_Type + 1, VirtualAddress, 0x30uLL) == 48 )
     {
       if ( (*(_DWORD *)(v25 + 4) & 0x2000000) != 0 )
       {
@@ -213,12 +213,12 @@ LABEL_74:
         }
         goto LABEL_51;
       }
-      v12[1] = *(_OWORD *)(v25 + 4944);
-      v12[2] = *v12;
-      v14 = NtfsSetObjectIdExtendedInfoInternal((_QWORD *)a1, v9, v25, v12 + 1);
+      p_Type[1] = *(_OWORD *)(v25 + 4944);
+      p_Type[2] = *p_Type;
+      v14 = NtfsSetObjectIdExtendedInfoInternal((_QWORD *)a1, v9, v25, p_Type + 1);
       if ( !v14 )
       {
-        NtfsUpdateFileTimestampsForChange(v9, v7, 0);
+        NtfsUpdateFileTimestampsForChange(v9, FsContext2, 0);
       }
     }
 LABEL_15:
@@ -271,7 +271,7 @@ LABEL_15:
       v19 = 3474373;
       goto LABEL_43;
     }
-    v14 = NtfsGetObjectIdInternal((_QWORD *)a1, v9, 1, v12);
+    v14 = NtfsGetObjectIdInternal((_QWORD *)a1, v9, 1, p_Type);
     if ( v14 == -1073741072 )
     {
       break;
@@ -295,11 +295,11 @@ LABEL_34:
     v14 = NtfsSetObjectIdInternal(a1, v9, v25, Uuid, 1);
     if ( !v14 )
     {
-      *v12 = Uuid[0];
-      v12[1] = Uuid[1];
-      v12[2] = Uuid[2];
-      v12[3] = Uuid[3];
-      NtfsUpdateFileTimestampsForChange(v9, v7, 0);
+      *p_Type = Uuid[0];
+      p_Type[1] = Uuid[1];
+      p_Type[2] = Uuid[2];
+      p_Type[3] = Uuid[3];
+      NtfsUpdateFileTimestampsForChange(v9, FsContext2, 0);
     }
     goto LABEL_34;
   }

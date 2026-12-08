@@ -133,7 +133,7 @@ char __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, char a2, char a3, cha
         }
         if ( (v13 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
         }
       }
       while ( v12 );

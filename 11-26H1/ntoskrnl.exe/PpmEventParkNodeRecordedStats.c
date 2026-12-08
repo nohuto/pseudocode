@@ -113,7 +113,16 @@ LABEL_15:
         *(_QWORD *)&v6->Size = 2LL;
         v6->Ptr = (ULONGLONG)&v45;
         v24 = 1;
-        PpmEventAddAffinityMaskAsSubset(0LL, a2, (__int64)&v25, (__int64)v43, (__int64)v6, &v27, &v26, &v24, v23);
+        PpmEventAddAffinityMaskAsSubset(
+          0LL,
+          (struct _KAFFINITY_EX *)a2,
+          (__int64)&v25,
+          (__int64)v43,
+          (__int64)v6,
+          &v27,
+          &v26,
+          &v24,
+          v23);
         v14 = v24;
         v15 = v24;
         v6[v15].Ptr = (ULONGLONG)&v46;

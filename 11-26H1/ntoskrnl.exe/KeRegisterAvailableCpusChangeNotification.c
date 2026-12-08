@@ -37,7 +37,7 @@ __int64 __fastcall KeRegisterAvailableCpusChangeNotification(
   AutoBoost *v18; // rbx
   ULONGLONG *v19; // rcx
   ULONGLONG **v20; // rdx
-  volatile signed __int64 *v21; // rbx
+  ULONGLONG *v21; // rbx
   char v22; // r14
   AutoBoost *v23; // rax
   void *v24; // rdx
@@ -62,7 +62,7 @@ __int64 __fastcall KeRegisterAvailableCpusChangeNotification(
   --CurrentThread->KernelApcDisable;
   if ( !Object )
   {
-    v21 = (volatile signed __int64 *)&KiSystemAvailableCpusSubscriptionLock;
+    v21 = &KiSystemAvailableCpusSubscriptionLock;
     v23 = (AutoBoost *)KeAbPreAcquire((__int64)&KiSystemAvailableCpusSubscriptionLock, 0LL, 0LL, v12);
     v25 = _interlockedbittestandset64((volatile signed __int32 *)&KiSystemAvailableCpusSubscriptionLock, 0LL);
     v26 = v23;
@@ -129,12 +129,12 @@ LABEL_19:
   *((_QWORD *)v10 + 1) = v19 + 5;
   *v20 = (ULONGLONG *)(v10 + 8);
   v19[6] = (ULONGLONG)(v10 + 8);
-  v21 = (volatile signed __int64 *)(Object[56] + 4);
-  v22 = _InterlockedExchangeAdd64(v21, 0xFFFFFFFFFFFFFFFFuLL);
+  v21 = Object[56] + 4;
+  v22 = _InterlockedExchangeAdd64((volatile signed __int64 *)v21, 0xFFFFFFFFFFFFFFFFuLL);
 LABEL_21:
   if ( (v22 & 6) == 2 )
   {
-    ExfTryToWakePushLock(v21);
+    ExfTryToWakePushLock((volatile signed __int64 *)v21);
   }
   KeAbPostRelease((ULONG_PTR)v21);
   KeLeaveCriticalRegion();
@@ -145,7 +145,7 @@ LABEL_21:
     {
       if ( Object[56][1] != KiCpuSetSequence || Object[56][2] != KiForceParkingSequence )
       {
-        KiUpdateProcessAvailableCpuState((__int64)Object, 0);
+        KiUpdateProcessAvailableCpuState((_KPROCESS *)Object, 0);
       }
       v28 = *Object[56];
     }

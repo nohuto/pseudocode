@@ -33,7 +33,7 @@ __int64 __fastcall CAssocShellVerbElement::_GetSupportedProtocols(HKEY *this, ch
   int SupportedProtocols; // eax
   char v10; // cl
   unsigned __int64 v11; // rbx
-  int v12; // eax
+  int String; // eax
   __int64 v13; // rdx
   __int64 v14; // rcx
   unsigned __int64 v15; // r9
@@ -122,9 +122,9 @@ __int64 __fastcall CAssocShellVerbElement::_GetSupportedProtocols(HKEY *this, ch
   if ( !v44[0] )
   {
     hKey = 0LL;
-    v12 = CAssocShellVerbElement::QueryString(this + 1, 33619975LL, 0LL, &hKey);
-    v32 = v12;
-    if ( v12 >= 0 || v12 == -2147024894 || (LOBYTE(v14) = 1, v12 == -2147023741) )
+    String = CAssocShellVerbElement::QueryString((__int64)(this + 1), 33619975, 0LL, (LPWSTR *)&hKey);
+    v32 = String;
+    if ( String >= 0 || String == -2147024894 || (LOBYTE(v14) = 1, String == -2147023741) )
     {
       LOBYTE(v14) = 0;
     }
@@ -134,10 +134,10 @@ __int64 __fastcall CAssocShellVerbElement::_GetSupportedProtocols(HKEY *this, ch
         retaddr,
         2902LL,
         (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\assocelem.cpp",
-        (const char *)(unsigned int)v12);
-      v12 = v32;
+        (const char *)(unsigned int)String);
+      String = v32;
     }
-    if ( v12 < 0 )
+    if ( String < 0 )
     {
       goto LABEL_37;
     }

@@ -8,14 +8,14 @@
  *     EtwWriteEx
  */
 
-char __fastcall PpmEventProcessorVetoRequest(__int64 a1, int a2, int a3, char a4)
+char __fastcall PpmEventProcessorVetoRequest(struct _KPRCB *a1, int a2, int a3, char a4)
 {
   const EVENT_DESCRIPTOR *v4; // rax
   const EVENT_DESCRIPTOR *v5; // rbx
-  __int16 v7; // ax
+  __int16 Group; // ax
   __int16 v9; // [rsp+48h] [rbp-9h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+58h] [rbp+7h] BYREF
-  __int64 v11; // [rsp+68h] [rbp+17h]
+  unsigned __int8 *p_GroupIndex; // [rsp+68h] [rbp+17h]
   int v12; // [rsp+70h] [rbp+1Fh]
   int v13; // [rsp+74h] [rbp+23h]
   int *v14; // [rsp+78h] [rbp+27h]
@@ -40,14 +40,14 @@ char __fastcall PpmEventProcessorVetoRequest(__int64 a1, int a2, int a3, char a4
     LOBYTE(v4) = EtwEventEnabled(PpmEtwHandle, v5);
     if ( (_BYTE)v4 )
     {
-      v7 = *(unsigned __int8 *)(a1 + 208);
+      Group = a1->Group;
       UserData.Reserved = 0;
       v13 = 0;
       v16 = 0;
       v19 = 0;
-      v9 = v7;
+      v9 = Group;
       UserData.Ptr = (ULONGLONG)&v9;
-      v11 = a1 + 209;
+      p_GroupIndex = &a1->GroupIndex;
       v14 = &v20;
       v17 = &v21;
       v15 = 4;

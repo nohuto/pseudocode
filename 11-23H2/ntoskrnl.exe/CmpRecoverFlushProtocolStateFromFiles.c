@@ -51,7 +51,7 @@ __int64 __fastcall CmpRecoverFlushProtocolStateFromFiles(ULONG_PTR BugCheckParam
     v5 = HvCheckAndUpdateHiveBackupTimeStamp(BugCheckParameter2);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter2 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter2 + 80));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter2 + 80));
     }
     KeAbPostRelease(BugCheckParameter2 + 80);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(BugCheckParameter2 + 72), 0LL, 17LL) != 17 )

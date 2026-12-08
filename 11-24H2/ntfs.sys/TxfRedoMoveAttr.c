@@ -73,7 +73,7 @@ void __fastcall TxfRedoMoveAttr(__int64 a1, __int64 a2, __int64 a3, CLFS_LSN *a4
   __int64 v44; // r9
   __int64 v45; // rcx
   __int64 v46; // r8
-  _QWORD *v47; // rcx
+  CLFS_LSN *v47; // rcx
   __int64 v48; // r8
   __int64 v49; // r9
   int v50; // eax
@@ -452,7 +452,7 @@ LABEL_194:
         TxfMoveAttrInternal((_LIST_ENTRY *)a1, v11, v46, (_DWORD *)v13, (__int64 *)v93, 0, &v85);
         NtfsConditionallyFixupQuota((_LIST_ENTRY *)a1, (__int64 *)v13);
         NtfsConditionallyFixupQuota((_LIST_ENTRY *)a1, (__int64 *)v11);
-        v47 = (_QWORD *)((unsigned __int64)v40 & -(__int64)(ClfsLsnLess((const CLFS_LSN *)(v13 + 256), v40) != 0));
+        v47 = (CLFS_LSN *)((unsigned __int64)v40 & -(__int64)(ClfsLsnLess((const CLFS_LSN *)(v13 + 256), v40) != 0));
         if ( !v40 || (v50 = 1, (*(_DWORD *)(v13 + 4) & 0x100000) != 0) )
         {
           v50 = 0;
@@ -472,7 +472,7 @@ LABEL_194:
           0,
           v28,
           v40,
-          (_QWORD *)((unsigned __int64)v40 & -(__int64)(v51 != 0)),
+          (CLFS_LSN *)((unsigned __int64)v40 & -(__int64)(v51 != 0)),
           0LL,
           0LL,
           0LL,

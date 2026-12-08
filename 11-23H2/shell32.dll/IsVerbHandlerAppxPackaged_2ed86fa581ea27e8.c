@@ -20,7 +20,9 @@ bool __fastcall IsVerbHandlerAppxPackaged(const unsigned __int16 *a1, const unsi
 
   v3 = 0;
   v7 = 0LL;
-  v4 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v7, &v8);
+  v4 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                     (__int64)&v7,
+                     (struct _GUID *)&v8);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v4);
   clsid = CLSID_QueryAssociations;
   if ( AssocCreate(&clsid, &GUID_c46ca590_3c3f_11d2_bee6_0000f805ca57, (void **)v4) >= 0

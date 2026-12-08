@@ -56,13 +56,13 @@ char __fastcall NtfsVerifyAndFixAllocationsForBadFRS(_LIST_ENTRY *a1, __int64 a2
   unsigned __int64 v45; // [rsp+90h] [rbp-68h]
   void *Src; // [rsp+98h] [rbp-60h]
   __int64 v47; // [rsp+A0h] [rbp-58h]
-  __int64 v48; // [rsp+A8h] [rbp-50h]
+  _LIST_ENTRY *v48; // [rsp+A8h] [rbp-50h]
   __int64 v49; // [rsp+B0h] [rbp-48h]
   __int64 v50; // [rsp+100h] [rbp+8h]
   unsigned int v51; // [rsp+108h] [rbp+10h]
 
   Flink = a1[6].Flink;
-  v48 = (__int64)Flink;
+  v48 = Flink;
   v51 = 0;
   for ( i = a2 + *(unsigned __int16 *)(a2 + 20); *(_DWORD *)i != -1; i += *(unsigned int *)(i + 4) )
   {

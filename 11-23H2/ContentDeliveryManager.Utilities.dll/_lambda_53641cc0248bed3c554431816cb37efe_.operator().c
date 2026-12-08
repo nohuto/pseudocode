@@ -23,7 +23,7 @@ char __fastcall lambda_53641cc0248bed3c554431816cb37efe_::operator()(
   __int64 (__fastcall ***v11)(_QWORD, GUID *, __int64); // [rsp+40h] [rbp+18h] BYREF
 
   v11 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v11);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v11);
   TriggerRegistrationFromSetting = Windows::Services::TargetedContent::Internal::CreateTriggerRegistrationFromSetting(
                                      a2,
                                      (struct CreativeFramework::Triggers::PropertySetHelper *)&v11,
@@ -53,6 +53,6 @@ char __fastcall lambda_53641cc0248bed3c554431816cb37efe_::operator()(
       (const char *)(unsigned int)v7,
       v9);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v11);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v11);
   return 1;
 }

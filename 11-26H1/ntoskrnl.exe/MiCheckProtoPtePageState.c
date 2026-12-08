@@ -169,12 +169,12 @@ LABEL_10:
       {
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v20);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v20);
         }
         __writecr8(v20);
       }
 LABEL_41:
-      MmAccessFault(2, a2);
+      MmAccessFault(2uLL, a2, 0, 0LL);
       v11 = *v4;
       v7 = a1;
       continue;
@@ -189,7 +189,7 @@ LABEL_31:
     {
       if ( KiIrqlFlags )
       {
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v20);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v20);
       }
       __writecr8(v20);
     }
@@ -234,7 +234,7 @@ LABEL_35:
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL));
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL));
       }
       while ( *(__int64 *)(v21 + 24) < 0 );
     }

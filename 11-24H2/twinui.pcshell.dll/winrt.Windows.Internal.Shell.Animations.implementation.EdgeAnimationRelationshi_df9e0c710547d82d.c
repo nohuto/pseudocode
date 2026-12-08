@@ -41,7 +41,7 @@ void __fastcall winrt::Windows::Internal::Shell::Animations::implementation::Edg
         int a3,
         __int64 a4)
 {
-  __int64 *v8; // rax
+  struct IUnknown *v8; // rax
   POINT v9; // rcx
   int TaskbarEdgeLocation; // eax
   int v11; // eax
@@ -49,7 +49,7 @@ void __fastcall winrt::Windows::Internal::Shell::Animations::implementation::Edg
   __int64 (__fastcall ****v13)(_QWORD, void *, __int64 *); // rax
   __int64 v14; // r8
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v15; // rbx
-  __int64 *v16; // rax
+  struct IUnknown *v16; // rax
   __int64 v17; // rax
   __int64 (__fastcall ***v18)(_QWORD, void *, __int64 *); // [rsp+28h] [rbp-69h] BYREF
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v19[2]; // [rsp+30h] [rbp-61h] BYREF
@@ -73,8 +73,8 @@ void __fastcall winrt::Windows::Internal::Shell::Animations::implementation::Edg
     a4);
   if ( !*(_QWORD *)(a1 + 216) )
   {
-    v8 = (__int64 *)winrt::Windows::UI::Composition::Compositor::Compositor(&v29);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 216), v8);
+    v8 = winrt::Windows::UI::Composition::Compositor::Compositor(&v29);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 216), v8);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
   }
   v19[0] = *a2;
@@ -147,12 +147,12 @@ LABEL_11:
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>(
     (__int64)v19,
     &v22);
-  v16 = winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
-          &v23,
-          &v30,
-          &v18,
-          (__int64 *)v19);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 224), v16);
+  v16 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
+                             &v23,
+                             &v30,
+                             &v18,
+                             (__int64 *)v19);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 224), v16);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v30);
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::~iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>((__int64)v19);
   winrt::impl::root_implements<winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager,winrt::Windows::Internal::Shell::Animations::EdgeAnimationRelationshipManager>::get_weak<winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager>(

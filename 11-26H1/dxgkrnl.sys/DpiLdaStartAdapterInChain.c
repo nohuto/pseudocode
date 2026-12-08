@@ -8,7 +8,7 @@
  */
 
 __int64 __fastcall DpiLdaStartAdapterInChain(
-        __int64 a1,
+        struct _DEVICE_OBJECT *a1,
         char a2,
         char *a3,
         struct _DXGK_DISPLAY_SCENARIO_CONTEXT *a4,
@@ -28,7 +28,7 @@ __int64 __fastcall DpiLdaStartAdapterInChain(
   __int64 v19; // rbp
   _DEVICE_OBJECT *v20; // rcx
 
-  DeviceExtension = *(PVOID *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   if ( *((_BYTE *)DeviceExtension + 508) == 1 )
   {
     v11 = (struct _DEVICE_OBJECT *)*((_QWORD *)DeviceExtension + 3);
@@ -39,7 +39,7 @@ __int64 __fastcall DpiLdaStartAdapterInChain(
     if ( !v11 )
     {
       started = 1075708986;
-      WdLogSingleEntry1(3LL, a1);
+      WdLogSingleEntry1(3LL, (__int64)a1);
       WdLogGlobalForLineNumber = 745;
       return (unsigned int)started;
     }
@@ -65,7 +65,7 @@ __int64 __fastcall DpiLdaStartAdapterInChain(
       if ( (unsigned int)(*(_DWORD *)(v17 + 236) - 1) > 1 )
       {
         started = 1075708986;
-        WdLogSingleEntry1(3LL, a1);
+        WdLogSingleEntry1(3LL, (__int64)a1);
         WdLogGlobalForLineNumber = 809;
         return (unsigned int)started;
       }
@@ -110,7 +110,7 @@ LABEL_28:
   else
   {
     started = 1075708986;
-    WdLogSingleEntry1(3LL, a1);
+    WdLogSingleEntry1(3LL, (__int64)a1);
     WdLogGlobalForLineNumber = 766;
   }
   return (unsigned int)started;

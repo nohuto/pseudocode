@@ -51,13 +51,13 @@ __int64 __fastcall TouchKeyboardExperienceManager::HideInputView(
   const struct tagRECT *v15; // rdx
   unsigned int v16; // ebx
   int v17; // eax
-  char v18; // al
+  __int64 v18; // rax
   unsigned int v19; // eax
   __int64 v20; // rdi
-  __int64 (__fastcall *v21)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v21)(__int64, struct IUnknown *); // rbx
   __int64 v22; // rdx
   int v23; // eax
-  char v24; // al
+  __int64 v24; // rax
   unsigned int v25; // eax
   __int64 v26; // r8
   bool IsAppDefaultView; // al
@@ -66,14 +66,14 @@ __int64 __fastcall TouchKeyboardExperienceManager::HideInputView(
   __int64 (__fastcall *v30)(__int64, __int64); // rax
   char v31; // [rsp+20h] [rbp-50h] BYREF
   char v32[7]; // [rsp+21h] [rbp-4Fh] BYREF
-  __int64 v33; // [rsp+28h] [rbp-48h] BYREF
+  struct IUnknown v33; // [rsp+28h] [rbp-48h] BYREF
   HWND hwnd; // [rsp+30h] [rbp-40h] BYREF
   KBViewInfo *v35[2]; // [rsp+38h] [rbp-38h] BYREF
   RECT v36; // [rsp+48h] [rbp-28h] BYREF
   struct tagRECT v37; // [rsp+58h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
 
-  LODWORD(v33) = a2;
+  LODWORD(v33.lpVtbl) = a2;
   *(_OWORD *)v35 = 0LL;
   ViewInfo = TouchKeyboardExperienceManager::FindViewInfo((RTL_SRWLOCK *)this, a2, v35);
   if ( ViewInfo < 0 )
@@ -112,9 +112,9 @@ LABEL_11:
       goto LABEL_3;
     }
     TouchKeyboardExperienceManager::SetViewInfoCloakAndReportVisibilityChanged(this, v9, 1u);
-    v24 = *((_BYTE *)this + 929);
+    v24 = *((unsigned __int8 *)this + 929);
     *((_BYTE *)this + 929) = 0;
-    if ( v24 )
+    if ( (_BYTE)v24 )
     {
       v32[0] = 1;
       v31 = 0;
@@ -129,15 +129,15 @@ LABEL_11:
   }
   if ( *((_DWORD *)this + 151) != *((_DWORD *)v9 + 26) )
   {
-    v33 = 0LL;
+    v33.lpVtbl = 0LL;
     v20 = *((_QWORD *)v9 + 1);
-    v21 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v20 + 32LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+    v21 = *(__int64 (__fastcall **)(__int64, struct IUnknown *))(*(_QWORD *)v20 + 32LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     ViewInfo = v21(v20, &v33);
     if ( ViewInfo >= 0 )
     {
       hwnd = 0LL;
-      ViewInfo = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v33 + 24LL))(v33, &hwnd);
+      ViewInfo = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v33.lpVtbl->QueryInterface + 3))(v33.lpVtbl, &hwnd);
       if ( ViewInfo >= 0 )
       {
         v23 = TouchKeyboardExperienceManager::AnimateInputView(this, v9, hwnd, 0);
@@ -149,7 +149,7 @@ LABEL_11:
             (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
             (const char *)(unsigned int)v23);
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
         goto LABEL_39;
       }
       v22 = 1366LL;
@@ -163,7 +163,7 @@ LABEL_11:
       v22,
       (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
       (const char *)(unsigned int)ViewInfo);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     goto LABEL_4;
   }
   v37 = 0LL;
@@ -183,7 +183,7 @@ LABEL_11:
   {
     KeyboardHosting::AnimationCoordinationHelper::ComputePrimaryViewAnimationDurations(&hwnd, 0, v14, &v36);
     v16 = (unsigned int)hwnd;
-    LODWORD(v33) = (_DWORD)hwnd;
+    LODWORD(v33.lpVtbl) = (_DWORD)hwnd;
     v31 = 0;
     TouchKeyboardExperienceTelemetryLogger::PrimaryViewAnimationStarting<bool,unsigned int const &>(&v31, (int *)&v33);
     v17 = KeyboardHosting::TabTipAdapter::NotifyPrimaryViewAnimationStarting(*((RTL_SRWLOCK **)this + 72), &v37, v16);
@@ -196,11 +196,11 @@ LABEL_11:
         (const char *)(unsigned int)v17);
     }
   }
-  v18 = *((_BYTE *)this + 928);
+  v18 = *((unsigned __int8 *)this + 928);
   *((_BYTE *)this + 928) = 0;
-  if ( v18 )
+  if ( (_BYTE)v18 )
   {
-    v33 = 0LL;
+    v33.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 103, &v33);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v33);
     v31 = 1;

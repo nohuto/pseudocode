@@ -25,134 +25,133 @@
 void __fastcall vForceClientRgnUpdate(Gre::Base *a1)
 {
   struct Gre::Base::SESSION_GLOBALS *v1; // rax
-  __int64 v2; // rdx
-  __int64 v3; // rcx
+  __int64 v2; // rcx
   __int64 i; // rsi
-  int v5; // eax
+  int v4; // eax
   __int64 j; // rdi
-  int v7; // eax
-  __int64 v8; // rcx
-  _DWORD *v9; // r14
+  int v6; // eax
+  __int64 v7; // rcx
+  _DWORD *v8; // r14
   __int64 ClientRgn; // rax
-  __int64 v11; // rbx
-  __int64 v12; // rcx
-  __int64 v13; // rax
-  int v14; // edx
-  int v15; // ecx
-  BOOL v16; // ebx
-  __int64 v17; // rdx
-  __int64 v18; // rbx
+  __int64 v10; // rbx
+  __int64 v11; // rcx
+  __int64 v12; // rax
+  int v13; // edx
+  int v14; // ecx
+  BOOL v15; // ebx
+  __int64 v16; // rdx
+  __int64 v17; // rbx
   const wchar_t *GlobalLockName; // rax
-  struct _GRETHREAD *v20; // rax
-  bool v21; // zf
-  __int64 v22; // rbx
-  const wchar_t *v23; // rax
-  struct _GRETHREAD *v24; // rax
-  __int64 v25; // rbx
-  const wchar_t *v26; // rax
-  struct _GRETHREAD *v27; // rax
-  __int64 v28; // [rsp+28h] [rbp-49h] BYREF
-  __int64 v29; // [rsp+30h] [rbp-41h] BYREF
-  _QWORD v30[2]; // [rsp+38h] [rbp-39h] BYREF
-  struct _POINTL v31[2]; // [rsp+48h] [rbp-29h] BYREF
-  __int64 v32; // [rsp+58h] [rbp-19h] BYREF
-  _QWORD v33[7]; // [rsp+60h] [rbp-11h] BYREF
-  __int128 v34; // [rsp+98h] [rbp+27h] BYREF
+  struct _GRETHREAD *v19; // rax
+  bool v20; // zf
+  __int64 v21; // rbx
+  const wchar_t *v22; // rax
+  struct _GRETHREAD *v23; // rax
+  __int64 v24; // rbx
+  const wchar_t *v25; // rax
+  struct _GRETHREAD *v26; // rax
+  __int64 v27; // [rsp+28h] [rbp-49h] BYREF
+  __int64 v28; // [rsp+30h] [rbp-41h] BYREF
+  _QWORD v29[2]; // [rsp+38h] [rbp-39h] BYREF
+  struct _POINTL v30[2]; // [rsp+48h] [rbp-29h] BYREF
+  __int64 v31; // [rsp+58h] [rbp-19h] BYREF
+  _QWORD v32[7]; // [rsp+60h] [rbp-11h] BYREF
+  __int128 v33; // [rsp+98h] [rbp+27h] BYREF
 
   v1 = Gre::Base::Globals(a1);
-  SEMOBJ<33>::SEMOBJ<33>(&v32, v1);
-  for ( i = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(v3, v2) + 96) + 4824LL); i; i = *(_QWORD *)(i + 8) )
+  SEMOBJ<33>::SEMOBJ<33>(&v31, v1);
+  for ( i = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(v2) + 96) + 4824LL); i; i = *(_QWORD *)(i + 8) )
   {
-    v5 = *(_DWORD *)(i + 48);
-    if ( (v5 & 0x40000000) != 0 )
+    v4 = *(_DWORD *)(i + 48);
+    if ( (v4 & 0x40000000) != 0 )
     {
-      *(_DWORD *)(i + 48) = v5 & 0x3FFFFFFF | 0x80000000;
+      *(_DWORD *)(i + 48) = v4 & 0x3FFFFFFF | 0x80000000;
       for ( j = *(_QWORD *)(i + 24); j; j = *(_QWORD *)(j + 160) )
       {
-        v7 = *(_DWORD *)(j + 184);
-        if ( (v7 & 0x40000000) != 0 )
+        v6 = *(_DWORD *)(j + 184);
+        if ( (v6 & 0x40000000) != 0 )
         {
-          *(_DWORD *)(j + 184) = v7 & 0x3FFFFFFF | 0x80000000;
-          v8 = *(_QWORD *)(j + 176);
-          if ( v8 )
+          *(_DWORD *)(j + 184) = v6 & 0x3FFFFFFF | 0x80000000;
+          v7 = *(_QWORD *)(j + 176);
+          if ( v7 )
           {
-            v9 = (_DWORD *)(j + 184);
-            ClientRgn = (__int64)UserGetClientRgn(v8, &v34, *(_DWORD *)(j + 184) & 0x20);
+            v8 = (_DWORD *)(j + 184);
+            ClientRgn = (__int64)UserGetClientRgn(v7, &v33, *(_DWORD *)(j + 184) & 0x20);
           }
           else
           {
-            v34 = *(_OWORD *)(i + 52);
-            ClientRgn = GreCreateRectRgnIndirect((__int64)&v34);
-            v9 = (_DWORD *)(j + 184);
+            v33 = *(_OWORD *)(i + 52);
+            ClientRgn = GreCreateRectRgnIndirect((__int64)&v33);
+            v8 = (_DWORD *)(j + 184);
           }
-          v11 = ClientRgn;
+          v10 = ClientRgn;
           if ( !ClientRgn )
           {
             goto LABEL_47;
           }
           GreSetRegionOwner(ClientRgn, 0LL);
-          RGNOBJAPI::RGNOBJAPI((__int64)v33, v11, 0LL, 0LL);
-          if ( v33[0] )
+          RGNOBJAPI::RGNOBJAPI((__int64)v32, v10, 0LL, 0LL);
+          if ( v32[0] )
           {
-            if ( (*v9 & 0x100) == 0 )
+            if ( (*v8 & 0x100) == 0 )
             {
-              v12 = *(_QWORD *)(*(_QWORD *)(j + 168) + 32LL);
-              v13 = *(_QWORD *)(v12 + 48);
-              if ( v13 )
+              v11 = *(_QWORD *)(*(_QWORD *)(j + 168) + 32LL);
+              v12 = *(_QWORD *)(v11 + 48);
+              if ( v12 )
               {
-                if ( v12 == *(_QWORD *)(v13 + 2544) )
+                if ( v11 == *(_QWORD *)(v12 + 2544) )
                 {
-                  v14 = *(_DWORD *)(v13 + 2576);
-                  v31[0].x = -v14;
-                  v15 = *(_DWORD *)(v13 + 2580);
-                  v31[0].y = -v15;
-                  if ( v14 || v15 )
+                  v13 = *(_DWORD *)(v12 + 2576);
+                  v30[0].x = -v13;
+                  v14 = *(_DWORD *)(v12 + 2580);
+                  v30[0].y = -v14;
+                  if ( v13 || v14 )
                   {
-                    RGNOBJ::bOffset((__int64)v33, (__int64)v31);
-                    ERECTL::bOffsetAdd((ERECTL *)&v34, v31, 0);
+                    RGNOBJ::bOffset((__int64)v32, (__int64)v30);
+                    ERECTL::bOffsetAdd((ERECTL *)&v33, v30, 0);
                   }
                 }
               }
-              RGNMEMOBJTMP::RGNMEMOBJTMP((RGNMEMOBJTMP *)&v29);
               RGNMEMOBJTMP::RGNMEMOBJTMP((RGNMEMOBJTMP *)&v28);
-              if ( v29 )
+              RGNMEMOBJTMP::RGNMEMOBJTMP((RGNMEMOBJTMP *)&v27);
+              if ( v28 )
               {
-                if ( v28 )
+                if ( v27 )
                 {
-                  RGNOBJ::vSet((__int64)&v28, i + 52);
-                  RGNOBJ::bCopy((__int64)&v29, (__int64)v33);
-                  RGNOBJAPI::iCombine((__int64)v33, (__int64)&v29, (__int64)&v28, 1LL);
-                  if ( (unsigned int)RGNOBJ::iCombine((__int64)&v29, (__int64)v33, (__int64)&v28, 1LL) )
+                  RGNOBJ::vSet((__int64)&v27, i + 52);
+                  RGNOBJ::bCopy((__int64)&v28, (__int64)v32);
+                  RGNOBJAPI::iCombine((__int64)v32, (__int64)&v28, (__int64)&v27, 1LL);
+                  if ( (unsigned int)RGNOBJ::iCombine((__int64)&v28, (__int64)v32, (__int64)&v27, 1LL) )
                   {
-                    RGNOBJAPI::bSwap((__int64)v33, (__int64)&v29);
+                    RGNOBJAPI::bSwap((__int64)v32, (__int64)&v28);
                   }
                 }
               }
+              RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v27);
               RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v28);
-              RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v29);
             }
-            RGNMEMOBJTMP::RGNMEMOBJTMP((RGNMEMOBJTMP *)v30);
-            v16 = 0;
-            if ( (*v9 & 0x200) != 0 && v30[0] )
+            RGNMEMOBJTMP::RGNMEMOBJTMP((RGNMEMOBJTMP *)v29);
+            v15 = 0;
+            if ( (*v8 & 0x200) != 0 && v29[0] )
             {
-              v16 = RGNOBJ::bCopy((__int64)v30, (__int64)v33) != 0;
+              v15 = RGNOBJ::bCopy((__int64)v29, (__int64)v32) != 0;
             }
-            SEMOBJ<34>::SEMOBJ<34>(&v28, j);
-            if ( v16 )
+            SEMOBJ<34>::SEMOBJ<34>(&v27, j);
+            if ( v15 )
             {
-              v31[0] = *(struct _POINTL *)(j + 192);
-              if ( v31[0] )
+              v30[0] = *(struct _POINTL *)(j + 192);
+              if ( v30[0] )
               {
-                RGNOBJ::vSwap((__int64)v30, (__int64)v31);
-                *(struct _POINTL *)(j + 192) = v31[0];
+                RGNOBJ::vSwap((__int64)v29, (__int64)v30);
+                *(struct _POINTL *)(j + 192) = v30[0];
               }
             }
-            RGNOBJAPI::bSwap((__int64)v33, (j + 56) & ((unsigned __int128)-(__int128)(unsigned __int64)j >> 64));
+            RGNOBJAPI::bSwap((__int64)v32, (j + 56) & ((unsigned __int128)-(__int128)(unsigned __int64)j >> 64));
             REGION::vStamp(*(_QWORD *)(j + 56));
-            v17 = *(_QWORD *)(j + 56);
-            *(_OWORD *)&v31[0].x = v34;
-            EWNDOBJ::vSetClip(j, v17, v31);
-            RGNOBJAPI::bDeleteRGNOBJAPI((__int64)v33);
+            v16 = *(_QWORD *)(j + 56);
+            *(_OWORD *)&v30[0].x = v33;
+            EWNDOBJ::vSetClip(j, v16, v30);
+            RGNOBJAPI::bDeleteRGNOBJAPI((__int64)v32);
             if ( (*(_DWORD *)(i + 48) & 1) != 0 )
             {
               TRACKOBJ::vUpdateDrvDelta((TRACKOBJ *)i, (struct EWNDOBJ *)j);
@@ -162,42 +161,42 @@ void __fastcall vForceClientRgnUpdate(Gre::Base *a1)
               TRACKOBJ::vUpdateDrv((TRACKOBJ *)i, (struct EWNDOBJ *)j, 2u);
             }
             vSpWndobjChange(*(HDEV *)(*(_QWORD *)(i + 32) + 48LL), (struct EWNDOBJ *)j);
-            v18 = v28;
-            if ( v28 )
+            v17 = v27;
+            if ( v27 )
             {
               GlobalLockName = GrepGetGlobalLockName(34);
-              EtwTraceGreLockReleaseSemaphore((__int64)GlobalLockName, v18);
-              v20 = GreGetCurrentThreadCrossSessionCheck();
-              if ( v20 )
+              EtwTraceGreLockReleaseSemaphore((__int64)GlobalLockName, v17);
+              v19 = GreGetCurrentThreadCrossSessionCheck();
+              if ( v19 )
               {
-                v21 = (*(_QWORD *)v20 & 0xFFFFFFFBFFFFFFFFuLL) == 0;
-                *(_QWORD *)v20 &= ~0x400000000uLL;
-                if ( v21 )
+                v20 = (*(_QWORD *)v19 & 0xFFFFFFFBFFFFFFFFuLL) == 0;
+                *(_QWORD *)v19 &= ~0x400000000uLL;
+                if ( v20 )
                 {
                   GrepOnAllLocksReleased();
                 }
               }
-              GreReleaseSemaphoreExclusiveInternal(v18);
+              GreReleaseSemaphoreExclusiveInternal(v17);
             }
-            RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)v30);
+            RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)v29);
           }
-          RGNOBJAPI::~RGNOBJAPI((RGNOBJAPI *)v33);
-          v22 = v32;
-          if ( v32 )
+          RGNOBJAPI::~RGNOBJAPI((RGNOBJAPI *)v32);
+          v21 = v31;
+          if ( v31 )
           {
-            v23 = GrepGetGlobalLockName(33);
-            EtwTraceGreLockReleaseSemaphore((__int64)v23, v22);
-            v24 = GreGetCurrentThreadCrossSessionCheck();
-            if ( v24 )
+            v22 = GrepGetGlobalLockName(33);
+            EtwTraceGreLockReleaseSemaphore((__int64)v22, v21);
+            v23 = GreGetCurrentThreadCrossSessionCheck();
+            if ( v23 )
             {
-              v21 = (*(_QWORD *)v24 & 0xFFFFFFFDFFFFFFFFuLL) == 0;
-              *(_QWORD *)v24 &= ~0x200000000uLL;
-              if ( v21 )
+              v20 = (*(_QWORD *)v23 & 0xFFFFFFFDFFFFFFFFuLL) == 0;
+              *(_QWORD *)v23 &= ~0x200000000uLL;
+              if ( v20 )
               {
                 GrepOnAllLocksReleased();
               }
             }
-            GreReleaseSemaphoreExclusiveInternal(v22);
+            GreReleaseSemaphoreExclusiveInternal(v21);
           }
           GreClientRgnUpdated((Gre::Base *)1);
           return;
@@ -207,21 +206,21 @@ void __fastcall vForceClientRgnUpdate(Gre::Base *a1)
     }
   }
 LABEL_47:
-  v25 = v32;
-  if ( v32 )
+  v24 = v31;
+  if ( v31 )
   {
-    v26 = GrepGetGlobalLockName(33);
-    EtwTraceGreLockReleaseSemaphore((__int64)v26, v25);
-    v27 = GreGetCurrentThreadCrossSessionCheck();
-    if ( v27 )
+    v25 = GrepGetGlobalLockName(33);
+    EtwTraceGreLockReleaseSemaphore((__int64)v25, v24);
+    v26 = GreGetCurrentThreadCrossSessionCheck();
+    if ( v26 )
     {
-      v21 = (*(_QWORD *)v27 & 0xFFFFFFFDFFFFFFFFuLL) == 0;
-      *(_QWORD *)v27 &= ~0x200000000uLL;
-      if ( v21 )
+      v20 = (*(_QWORD *)v26 & 0xFFFFFFFDFFFFFFFFuLL) == 0;
+      *(_QWORD *)v26 &= ~0x200000000uLL;
+      if ( v20 )
       {
         GrepOnAllLocksReleased();
       }
     }
-    GreReleaseSemaphoreExclusiveInternal(v25);
+    GreReleaseSemaphoreExclusiveInternal(v24);
   }
 }

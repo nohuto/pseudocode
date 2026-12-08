@@ -18,7 +18,7 @@
 
 void __fastcall SmHwAcceleratorPartitionMgrFreeDescriptor(
         __int64 a1,
-        __int64 a2,
+        PSLIST_ENTRY a2,
         __int64 a3,
         struct _KLOCK_ENTRIES *a4)
 {
@@ -32,7 +32,7 @@ void __fastcall SmHwAcceleratorPartitionMgrFreeDescriptor(
   int v13; // ebp
   __int64 v14; // [rsp+70h] [rbp+8h] BYREF
 
-  v4 = *(_QWORD *)(a2 + 8);
+  v4 = *((_QWORD *)&a2->Next + 1);
   v5 = (unsigned __int64 *)(a1 + 24);
   CurrentThread = KeGetCurrentThread();
   v7 = 0LL;
@@ -56,14 +56,14 @@ void __fastcall SmHwAcceleratorPartitionMgrFreeDescriptor(
     }
   }
   v12 = a1 + 8 * v10;
-  v13 = *(_DWORD *)a2 & 1;
-  if ( (*(_DWORD *)(*(_QWORD *)(a2 + 8) + 64LL) & 1) != 0 )
+  v13 = (__int64)a2->Next & 1;
+  if ( (*(_DWORD *)(*((_QWORD *)&a2->Next + 1) + 64LL) & 1) != 0 )
   {
     ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(v4 + 48));
   }
   else
   {
-    RtlpInterlockedPushEntrySList((PSLIST_HEADER)(v4 + 16), (PSLIST_ENTRY)a2);
+    RtlpInterlockedPushEntrySList((PSLIST_HEADER)(v4 + 16), a2);
     if ( *(_QWORD *)(v12 + 56) )
     {
       v7 = _InterlockedExchange64((volatile __int64 *)(v12 + 56), 0LL);

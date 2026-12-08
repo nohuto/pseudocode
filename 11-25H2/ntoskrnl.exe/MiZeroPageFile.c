@@ -85,7 +85,7 @@ LABEL_13:
       if ( _bittest16((const signed __int16 *)(v2 + 172), 0xBu) )
       {
         MemoryDescriptorList.ByteCount = v4 << 12;
-        MiTransferMemoryPagefileData(v2, (__int64)&MemoryDescriptorList, v13, 0);
+        MiTransferMemoryPagefileData(v2, &MemoryDescriptorList, v13, 0);
       }
       else
       {

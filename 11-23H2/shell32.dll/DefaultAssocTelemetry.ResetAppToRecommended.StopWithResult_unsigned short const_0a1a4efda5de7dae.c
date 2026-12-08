@@ -13,7 +13,7 @@ void __fastcall DefaultAssocTelemetry::ResetAppToRecommended::StopWithResult<uns
         RTL_SRWLOCK *a3,
         const unsigned __int16 **a4,
         int *a5,
-        int *a6,
+        struct _FILETIME *a6,
         int *a7,
         bool *a8)
 {
@@ -21,5 +21,5 @@ void __fastcall DefaultAssocTelemetry::ResetAppToRecommended::StopWithResult<uns
     (__int64)this,
     a2,
     a3);
-  DefaultAssocTelemetry::ResetAppToRecommended::Stop(this, &pszStart, *a4, *a5, *a6, *a7, *a8);
+  DefaultAssocTelemetry::ResetAppToRecommended::Stop(this, &pszStart, *a4, *a5, a6->dwLowDateTime, *a7, *a8);
 }

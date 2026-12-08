@@ -33,7 +33,7 @@ __int64 __fastcall CAppListTileFactory::PopulateElementWithExtensionTiles(
   v9 = MapExtensionsToAppItemsSorted(a2, 0LL, 0, &v12);
   if ( v9 >= 0 )
   {
-    v9 = CAppListTileFactory::_PopulateElementWithExtensionTiles(a1 - 8, (__int64 *)v12, v5, a4);
+    v9 = CAppListTileFactory::_PopulateElementWithExtensionTiles(a1 - 8, v12, v5, a4);
   }
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {

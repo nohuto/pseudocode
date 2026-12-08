@@ -40,7 +40,7 @@ __int64 __fastcall MiFinishLastForkPageTable(_KPROCESS *BugCheckParameter1, __in
   unsigned __int64 v17; // rdi
   char v18; // si
   __int64 v19; // rdx
-  unsigned int v20; // [rsp+40h] [rbp-68h] BYREF
+  _KSCHEDULING_GROUP_POLICY v20; // [rsp+40h] [rbp-68h] BYREF
   _OWORD v21[3]; // [rsp+48h] [rbp-60h] BYREF
 
   memset(v21, 0, sizeof(v21));
@@ -63,7 +63,7 @@ __int64 __fastcall MiFinishLastForkPageTable(_KPROCESS *BugCheckParameter1, __in
     LOBYTE(v6) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v6);
   }
-  v20 = 0;
+  v20.Value = 0;
   while ( _interlockedbittestandset64(&v5[1].m128i_i32[2], 0x3FuLL) )
   {
     do
@@ -131,7 +131,7 @@ LABEL_17:
     ValidPte = MiMakeValidPte(v7, a2, -2147483644);
     KiStackAttachProcess(BugCheckParameter1, 0, (__int64)v21);
     v17 = ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v18 = MiLockWorkingSetShared((__int64)&BugCheckParameter1[2].ReadyListHead.Blink);
+    v18 = MiLockWorkingSetShared((_KPROCESS *)((char *)BugCheckParameter1 + 1024));
     MiLockPageTableInternal((__int64)&BugCheckParameter1[2].ReadyListHead.Blink, v17, 0);
     MiAllocateWsle((__int64)&BugCheckParameter1[2].ReadyListHead.Blink, v7, v5, 0, ValidPte, 0, 0LL);
     MiUnlockPageTableInternal((__int64)&BugCheckParameter1[2].ReadyListHead.Blink, v17);

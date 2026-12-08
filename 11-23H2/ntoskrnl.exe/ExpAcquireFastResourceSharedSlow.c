@@ -153,7 +153,7 @@ char __fastcall ExpAcquireFastResourceSharedSlow(
       while ( v19 != v18 );
       if ( (v18 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -220,7 +220,7 @@ char __fastcall ExpAcquireFastResourceSharedSlow(
           v25[5] &= v26;
           if ( v27 )
           {
-            KiRemoveSystemWorkPriorityKick(v24);
+            KiRemoveSystemWorkPriorityKick((__int64)v24);
           }
         }
       }
@@ -278,7 +278,7 @@ LABEL_42:
       while ( v43 != v42 );
       if ( (v42 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v40);
+        KiRemoveSystemWorkPriorityKick((__int64)v40);
       }
     }
     _enable();
@@ -448,7 +448,7 @@ LABEL_42:
       while ( v70 != v69 );
       if ( (v69 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v66);
+        KiRemoveSystemWorkPriorityKick((__int64)v66);
       }
     }
     _enable();
@@ -475,7 +475,7 @@ LABEL_42:
       v73[5] &= v74;
       if ( v27 )
       {
-        KiRemoveSystemWorkPriorityKick(v72);
+        KiRemoveSystemWorkPriorityKick((__int64)v72);
       }
     }
   }
@@ -485,7 +485,7 @@ LABEL_42:
   *(_BYTE *)(a2 + 37) &= ~4u;
   if ( v7 )
   {
-    KeAbPreAcquire(BugCheckParameter2, v7, 0LL);
+    KeAbPreAcquire(BugCheckParameter2, (__int64)v7);
   }
   v10 = 1;
 LABEL_43:
@@ -528,7 +528,7 @@ LABEL_43:
         v34[5] &= v35;
         if ( v27 )
         {
-          KiRemoveSystemWorkPriorityKick(v33);
+          KiRemoveSystemWorkPriorityKick((__int64)v33);
         }
       }
     }

@@ -9,7 +9,7 @@
  *     memmove
  */
 
-void *__fastcall KeCopyExceptionRecord(__int64 a1, __int64 a2)
+void *__fastcall KeCopyExceptionRecord(__int64 a1, PEXCEPTION_RECORD a2)
 {
   *(_OWORD *)a1 = 0LL;
   *(_OWORD *)(a1 + 16) = 0LL;
@@ -21,8 +21,8 @@ void *__fastcall KeCopyExceptionRecord(__int64 a1, __int64 a2)
   *(_OWORD *)(a1 + 112) = 0LL;
   *(_OWORD *)(a1 + 128) = 0LL;
   *(_QWORD *)(a1 + 144) = 0LL;
-  *(_OWORD *)a1 = *(_OWORD *)a2;
-  *(_QWORD *)(a1 + 16) = *(_QWORD *)(a2 + 16);
-  *(_DWORD *)(a1 + 24) = *(_DWORD *)(a2 + 24);
-  return memmove((void *)(a1 + 32), (const void *)(a2 + 32), 8LL * *(unsigned int *)(a2 + 24));
+  *(_OWORD *)a1 = *(_OWORD *)&a2->ExceptionCode;
+  *(_QWORD *)(a1 + 16) = a2->ExceptionAddress;
+  *(_DWORD *)(a1 + 24) = a2->NumberParameters;
+  return memmove((void *)(a1 + 32), a2->ExceptionInformation, 8LL * a2->NumberParameters);
 }

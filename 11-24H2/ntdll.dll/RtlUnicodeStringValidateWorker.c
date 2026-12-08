@@ -7,18 +7,21 @@
  *     <none>
  */
 
-__int64 __fastcall RtlUnicodeStringValidateWorker(__int64 a1)
+__int64 __fastcall RtlUnicodeStringValidateWorker(UNICODE_STRING *a1)
 {
   __int64 result; // rax
-  unsigned __int16 v2; // dx
+  unsigned __int16 MaximumLength; // dx
 
   result = 0LL;
-  if ( (*(_BYTE *)a1 & 1) != 0 )
+  if ( (a1->Length & 1) != 0 )
   {
     return 3221225485LL;
   }
-  v2 = *(_WORD *)(a1 + 2);
-  if ( (v2 & 1) != 0 || *(_WORD *)a1 > v2 || v2 == 0xFFFF || !*(_QWORD *)(a1 + 8) && (*(_WORD *)a1 || v2) )
+  MaximumLength = a1->MaximumLength;
+  if ( (MaximumLength & 1) != 0
+    || a1->Length > MaximumLength
+    || MaximumLength == 0xFFFF
+    || !a1->Buffer && (a1->Length || MaximumLength) )
   {
     return 3221225485LL;
   }

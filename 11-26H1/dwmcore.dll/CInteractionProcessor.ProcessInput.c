@@ -29,7 +29,7 @@ __int64 __fastcall CInteractionProcessor::ProcessInput(
         struct IManipulationResource *a7,
         bool *a8)
 {
-  const struct tagPOINTER_INFO_UNION *v8; // r15
+  const GUID *v8; // r15
   int v11; // edx
   __int64 v12; // r8
   unsigned int started; // r14d
@@ -69,7 +69,7 @@ __int64 __fastcall CInteractionProcessor::ProcessInput(
   __int64 *v49; // [rsp+D0h] [rbp-19h]
   __int64 v50; // [rsp+D8h] [rbp-11h]
 
-  v8 = (const struct tagPOINTER_INFO_UNION *)a4;
+  v8 = a4;
   LODWORD(a4) = 0;
   if ( (unsigned int)dword_1803F78C0 > 4 && tlgKeywordOn((__int64)&dword_1803F78C0, 2LL) )
   {
@@ -150,14 +150,14 @@ __int64 __fastcall CInteractionProcessor::ProcessInput(
       return (unsigned int)CInputTypeContext<DwmTouchInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypeTouchPrimitiveType::FlagsEnum>,enum DwmInteractionTypeTouchPrimitiveType::FlagsEnum>::ProcessInput(
                              this,
                              (int *)this + 196,
-                             (__int64)a3,
+                             a3,
                              (__int64)v8,
                              (__int64)this + 1272);
     case 3:
       return (unsigned int)CInputTypeContext<DwmTouchpadInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypeTouchpadPrimitiveType::FlagsEnum>,enum DwmInteractionTypeTouchpadPrimitiveType::FlagsEnum>::ProcessInput(
                              (_QWORD *)this + 20,
                              (int *)this + 196,
-                             (__int64)a3,
+                             a3,
                              (__int64)v8,
                              (__int64)this + 1272);
     case 4:
@@ -166,7 +166,7 @@ __int64 __fastcall CInteractionProcessor::ProcessInput(
         return (unsigned int)CInputTypeContext<DwmPenInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypePenPrimitiveType::FlagsEnum>,enum DwmInteractionTypePenPrimitiveType::FlagsEnum>::ProcessInput(
                                (_QWORD *)this + 40,
                                (int *)this + 196,
-                               (__int64)a3,
+                               a3,
                                (__int64)v8,
                                (__int64)this + 1272);
       }
@@ -175,7 +175,7 @@ __int64 __fastcall CInteractionProcessor::ProcessInput(
       return (unsigned int)CInputTypeContext<DwmMousewheelInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypeMousewheelPrimitiveType::FlagsEnum>,enum DwmInteractionTypeMousewheelPrimitiveType::FlagsEnum>::ProcessInput(
                              (_QWORD *)this + 60,
                              (int *)this + 196,
-                             (__int64)a3,
+                             a3,
                              (__int64)v8,
                              (__int64)this + 1272);
   }

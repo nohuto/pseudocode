@@ -29,7 +29,7 @@ const struct _ITEMID_CHILD *__fastcall _BFSFUpdateISHCache(struct BFSF *a1, stru
       return (const struct _ITEMID_CHILD *)ILFindLastID(a3);
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)a1 + 12);
+  SafeRelease<IViewSettings>((IUnknown *)a1 + 12);
   if ( v6 )
   {
     v7 = (const ITEMIDLIST *)_BFSFGetIDListFromTreeItem(*((HWND *)a1 + 9), v6);

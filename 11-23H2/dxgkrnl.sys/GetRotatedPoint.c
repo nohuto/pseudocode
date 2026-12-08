@@ -16,7 +16,7 @@ void __fastcall GetRotatedPoint(
         unsigned int a7)
 {
   unsigned int v11; // eax
-  int v12; // ecx
+  unsigned int v12; // ecx
   unsigned int v13; // ecx
 
   if ( a5 != D3DKMDT_VPPR_IDENTITY )

@@ -299,7 +299,7 @@ LABEL_19:
   }
   else
   {
-    v26 = NtfsSetTopLevelWithoutIrpContext((__int64)v23);
+    v26 = NtfsSetTopLevelWithoutIrpContext(v23);
   }
   v40 = 0LL;
   v41 = 0LL;

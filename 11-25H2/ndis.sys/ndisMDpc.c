@@ -11,76 +11,76 @@
  *     _guard_dispatch_icall
  */
 
-void __fastcall ndisMDpc(__int64 a1, __int64 a2)
+void __fastcall ndisMDpc(__int64 a1, _NDIS_MINIPORT_INTERRUPT *a2)
 {
-  struct _NDIS_MINIPORT_BLOCK *v2; // rbx
+  _NDIS_MINIPORT_BLOCK *Miniport; // rbx
   __int64 Clock; // r14
-  void (__fastcall *v5)(void *); // r15
+  void (__fastcall *MiniportDpc)(void *); // r15
   char v6; // si
   struct _KTHREAD *CurrentThread; // rcx
   PKINTERRUPT *p_InterruptObject; // rcx
   KSYNCHRONIZE_ROUTINE *EnableInterruptHandler; // rdx
   __int64 v10; // rax
 
-  v2 = *(struct _NDIS_MINIPORT_BLOCK **)(a2 + 104);
+  Miniport = a2->Miniport;
   Clock = 0LL;
-  v5 = *(void (__fastcall **)(void *))(a2 + 32);
+  MiniportDpc = a2->MiniportDpc;
   if ( HIBYTE(dword_140133278) )
   {
     v6 = 1;
-    ndisTraceDpcStart(v2, 1);
+    ndisTraceDpcStart(Miniport, 1);
     Clock = WmiGetClock(0LL, 0LL);
   }
   else
   {
     v6 = 0;
   }
-  NDIS_ACQUIRE_MINIPORT_SPIN_LOCK_DPC(v2);
-  if ( *(_BYTE *)(a2 + 8) )
+  NDIS_ACQUIRE_MINIPORT_SPIN_LOCK_DPC(Miniport);
+  if ( a2->IsDeregistered )
   {
-    if ( _InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 112), 0xFFFFFFFF) == 1 )
+    if ( _InterlockedExchangeAdd(&a2->DpcCount, 0xFFFFFFFF) == 1 )
     {
-      KeSetEvent((PRKEVENT)(a2 + 120), 0, 0);
+      KeSetEvent(&a2->DpcsCompletedEvent, 0, 0);
     }
   }
   else
   {
-    while ( v2->LockAcquired )
+    while ( Miniport->LockAcquired )
     {
-      v2->MiniportThread = 0LL;
-      KeReleaseSpinLockFromDpcLevel(&v2->Lock);
+      Miniport->MiniportThread = 0LL;
+      KeReleaseSpinLockFromDpcLevel(&Miniport->Lock);
       KeStallExecutionProcessor(1u);
-      NDIS_ACQUIRE_MINIPORT_SPIN_LOCK_DPC(v2);
+      NDIS_ACQUIRE_MINIPORT_SPIN_LOCK_DPC(Miniport);
     }
-    v2->LockAcquired = 1;
+    Miniport->LockAcquired = 1;
     CurrentThread = KeGetCurrentThread();
-    v2->MiniportThread = 0LL;
-    v2->LockThread = CurrentThread;
-    KeReleaseSpinLockFromDpcLevel(&v2->Lock);
-    v5(v2->MiniportAdapterContext);
-    NDIS_ACQUIRE_MINIPORT_SPIN_LOCK_DPC(v2);
-    if ( _InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 112), 0xFFFFFFFF) == 1 && *(_BYTE *)(a2 + 8) )
+    Miniport->MiniportThread = 0LL;
+    Miniport->LockThread = CurrentThread;
+    KeReleaseSpinLockFromDpcLevel(&Miniport->Lock);
+    MiniportDpc(Miniport->MiniportAdapterContext);
+    NDIS_ACQUIRE_MINIPORT_SPIN_LOCK_DPC(Miniport);
+    if ( _InterlockedExchangeAdd(&a2->DpcCount, 0xFFFFFFFF) == 1 && a2->IsDeregistered )
     {
-      KeSetEvent((PRKEVENT)(a2 + 120), 0, 0);
+      KeSetEvent(&a2->DpcsCompletedEvent, 0, 0);
     }
-    p_InterruptObject = &v2->Interrupt->InterruptObject;
+    p_InterruptObject = &Miniport->Interrupt->InterruptObject;
     if ( p_InterruptObject )
     {
-      EnableInterruptHandler = (KSYNCHRONIZE_ROUTINE *)v2->EnableInterruptHandler;
+      EnableInterruptHandler = (KSYNCHRONIZE_ROUTINE *)Miniport->EnableInterruptHandler;
       if ( EnableInterruptHandler )
       {
-        KeSynchronizeExecution(*p_InterruptObject, EnableInterruptHandler, v2->MiniportAdapterContext);
+        KeSynchronizeExecution(*p_InterruptObject, EnableInterruptHandler, Miniport->MiniportAdapterContext);
       }
     }
-    ndisMProcessDeferred(v2);
-    v2->LockThread = 0LL;
-    v2->LockAcquired = 0;
+    ndisMProcessDeferred(Miniport);
+    Miniport->LockThread = 0LL;
+    Miniport->LockAcquired = 0;
   }
-  v2->MiniportThread = 0LL;
-  KeReleaseSpinLockFromDpcLevel(&v2->Lock);
+  Miniport->MiniportThread = 0LL;
+  KeReleaseSpinLockFromDpcLevel(&Miniport->Lock);
   if ( v6 )
   {
     v10 = WmiGetClock(0LL, 0LL);
-    ndisTraceDpcEnd(v2, 1, v10 - Clock);
+    ndisTraceDpcEnd(Miniport, 1, v10 - Clock);
   }
 }

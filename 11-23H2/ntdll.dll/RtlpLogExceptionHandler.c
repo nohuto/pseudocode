@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall RtlpLogExceptionHandler(__int64 a1, _OWORD *a2, __int64 a3, __int64 a4)
+__int64 __fastcall RtlpLogExceptionHandler(PEXCEPTION_RECORD a1, _OWORD *a2, __int64 a3, __int64 a4)
 {
   __int64 v8; // rdx
   unsigned int v9; // r8d
@@ -47,16 +47,16 @@ __int64 __fastcall RtlpLogExceptionHandler(__int64 a1, _OWORD *a2, __int64 a3, _
     *(_DWORD *)(v8 + 1396) = -1;
     v15 = (_OWORD *)(v8 + 160);
     *(_DWORD *)(v8 + 1392) = 2;
-    *(_OWORD *)v8 = *(_OWORD *)a1;
-    *(_OWORD *)(v8 + 16) = *(_OWORD *)(a1 + 16);
-    *(_OWORD *)(v8 + 32) = *(_OWORD *)(a1 + 32);
-    *(_OWORD *)(v8 + 48) = *(_OWORD *)(a1 + 48);
-    *(_OWORD *)(v8 + 64) = *(_OWORD *)(a1 + 64);
-    *(_OWORD *)(v8 + 80) = *(_OWORD *)(a1 + 80);
-    *(_OWORD *)(v8 + 96) = *(_OWORD *)(a1 + 96);
-    *(_OWORD *)(v8 + 112) = *(_OWORD *)(a1 + 112);
-    *(_OWORD *)(v8 + 128) = *(_OWORD *)(a1 + 128);
-    *(_QWORD *)(v8 + 144) = *(_QWORD *)(a1 + 144);
+    *(_OWORD *)v8 = *(_OWORD *)&a1->ExceptionCode;
+    *(_OWORD *)(v8 + 16) = *(_OWORD *)&a1->ExceptionAddress;
+    *(_OWORD *)(v8 + 32) = *(_OWORD *)a1->ExceptionInformation;
+    *(_OWORD *)(v8 + 48) = *(_OWORD *)&a1->ExceptionInformation[2];
+    *(_OWORD *)(v8 + 64) = *(_OWORD *)&a1->ExceptionInformation[4];
+    *(_OWORD *)(v8 + 80) = *(_OWORD *)&a1->ExceptionInformation[6];
+    *(_OWORD *)(v8 + 96) = *(_OWORD *)&a1->ExceptionInformation[8];
+    *(_OWORD *)(v8 + 112) = *(_OWORD *)&a1->ExceptionInformation[10];
+    *(_OWORD *)(v8 + 128) = *(_OWORD *)&a1->ExceptionInformation[12];
+    *(_QWORD *)(v8 + 144) = a1->ExceptionInformation[14];
     v16 = 9LL;
     do
     {

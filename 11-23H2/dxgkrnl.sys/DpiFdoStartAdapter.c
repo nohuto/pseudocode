@@ -248,7 +248,7 @@ __int64 __fastcall DpiFdoStartAdapter(
     v9 = (__int64)DeviceExtension;
     if ( *(_BYTE *)(v11 + 134)
       && (int)DpiQueryMiniportInterface(
-                *((_QWORD *)DeviceExtension + 3),
+                *((struct _DEVICE_OBJECT **)DeviceExtension + 3),
                 (__int128 *)&GUID_DEVINTERFACE_INDIRECT_DISP_KMD,
                 112,
                 3,
@@ -273,7 +273,7 @@ LABEL_9:
       }
       memset(v147, 0, sizeof(v147));
       if ( (int)DpiQueryMiniportInterface(
-                  *((_QWORD *)DeviceExtension + 3),
+                  *((struct _DEVICE_OBJECT **)DeviceExtension + 3),
                   (__int128 *)&GUID_DEVINTERFACE_DOD_EXTENDED,
                   80,
                   1,
@@ -335,7 +335,7 @@ LABEL_9:
   }
   if ( DeviceExtension[1152] == 1 )
   {
-    if ( DeviceExtension[1156] == 1 && v7 && byte_1C0140495 && !DpiFdoIsCompatibleWithHighResolutionBoot((__int64)a1) )
+    if ( DeviceExtension[1156] == 1 && v7 && byte_1C0140495 && !DpiFdoIsCompatibleWithHighResolutionBoot(a1) )
     {
       v135 = -1;
       v136 = 0LL;
@@ -408,7 +408,7 @@ LABEL_9:
       if ( SavedAdapterState < 0
         || (v127 = 0,
             v139 = 0LL,
-            SavedAdapterState = DpiKsrGetSavedAdapterState((__int64)a1, (__int64)&v127, (__int64)&v139),
+            SavedAdapterState = DpiKsrGetSavedAdapterState(a1, (__int64)&v127, (__int64)&v139),
             SavedAdapterState < 0) )
       {
         WdLogSingleEntry1(2LL, SavedAdapterState);
@@ -498,9 +498,9 @@ LABEL_84:
 LABEL_86:
   Pool2[1] = v38;
   *((_QWORD *)Pool2 + 2) = DpEvalAcpiMethod;
-  *((_QWORD *)Pool2 + 3) = &DpGetDeviceInformation;
+  *((_QWORD *)Pool2 + 3) = DpGetDeviceInformation;
   *((_QWORD *)Pool2 + 4) = DpIndicateChildStatus;
-  *((_QWORD *)Pool2 + 5) = &DpMapMemory;
+  *((_QWORD *)Pool2 + 5) = DpMapMemory;
   *((_QWORD *)Pool2 + 6) = DpQueueDpc;
   *((_QWORD *)Pool2 + 7) = DpQueryServices;
   *((_QWORD *)Pool2 + 8) = DpReadDeviceSpace;
@@ -520,7 +520,7 @@ LABEL_86:
   *((_QWORD *)Pool2 + 22) = DpExcludeAdapterAccess;
   *((_QWORD *)Pool2 + 23) = DxgCreateContextAllocationCB;
   *((_QWORD *)Pool2 + 24) = DxgDestroyContextAllocationCB;
-  *((_QWORD *)Pool2 + 25) = &DxgSetPowerComponentActiveCB;
+  *((_QWORD *)Pool2 + 25) = DxgSetPowerComponentActiveCB;
   *((_QWORD *)Pool2 + 26) = DxgSetPowerComponentIdleCB;
   *((_QWORD *)Pool2 + 28) = DxgkPowerRuntimeControlRequestCB;
   *((_QWORD *)Pool2 + 29) = DxgkSetPowerComponentLatencyCB;
@@ -645,7 +645,7 @@ LABEL_29:
   }
   if ( *(_DWORD *)(v9 + 2680) )
   {
-    v43 = DpiFdoEnumChildDevices((__int64)a1);
+    v43 = DpiFdoEnumChildDevices(a1);
     started = v43;
     if ( v43 < 0 )
     {
@@ -807,8 +807,8 @@ LABEL_153:
       goto LABEL_9;
     }
   }
-  DpiFdoInitializeMipiDsi((__int64)a1);
-  RelatedObjects = DpiFdoCreateRelatedObjects((__int64)a1, *(_DWORD *)(v9 + 2684), (__int64)v129, v132);
+  DpiFdoInitializeMipiDsi(a1);
+  RelatedObjects = DpiFdoCreateRelatedObjects(a1, *(_DWORD *)(v9 + 2684), (__int64)v129, v132);
   started = RelatedObjects;
   if ( RelatedObjects < 0 )
   {
@@ -816,10 +816,10 @@ LABEL_27:
     v24 = started;
     goto LABEL_28;
   }
-  if ( (*v44 & 1) != 0 && (int)DpiAcquireCoreSyncAccessSafe((__int64)a1, 1) >= 0 )
+  if ( (*v44 & 1) != 0 && (int)DpiAcquireCoreSyncAccessSafe(a1, 1) >= 0 )
   {
     MonitorInitializeAdapterDone(*(PERESOURCE **)(v9 + 3912), v132);
-    DpiReleaseCoreSyncAccessSafe((__int64)a1, 1, v61);
+    DpiReleaseCoreSyncAccessSafe(a1, 1, v61);
   }
   v16 = 1;
   if ( *(_DWORD *)(v9 + 3240) != -1 )
@@ -885,7 +885,7 @@ LABEL_27:
         *(unsigned int *)(*(_QWORD *)(v9 + 4880) + 4LL));
     }
   }
-  v69 = DpiFdoInitializeGpuVirtualization((__int64)a1);
+  v69 = DpiFdoInitializeGpuVirtualization(a1);
   started = v69;
   if ( v69 < 0 )
   {
@@ -905,8 +905,8 @@ LABEL_27:
     }
   }
   DpiBrightnessStartDevice(a1);
-  DpiFdoInitializeDP((__int64)a1);
-  DpiFdoInitializeDisplayDiagnostics((__int64)a1);
+  DpiFdoInitializeDP(a1);
+  DpiFdoInitializeDisplayDiagnostics(a1);
 LABEL_194:
   v73 = DpiFdoOpenDeviceFileObjectIfNeeded((__int64)DeviceExtension);
   started = v73;
@@ -1053,7 +1053,7 @@ LABEL_11:
       DpiFdoCleanupDisplayDiagnostics(v9);
       if ( v16 == 1 )
       {
-        DpiFdoDestroyRelatedObjects((__int64)a1, v132);
+        DpiFdoDestroyRelatedObjects(a1, v132);
       }
       if ( v129 )
       {
@@ -1097,7 +1097,7 @@ LABEL_11:
         DxgkReleaseAdapterFdoReference(*(DXGADAPTER **)(v9 + 3912));
         *(_QWORD *)(v9 + 3912) = 0LL;
       }
-      DpiFdoRemoveChildDescriptors((__int64)a1);
+      DpiFdoRemoveChildDescriptors(a1);
     }
     if ( v124 == 1 && v11 )
     {
@@ -1105,7 +1105,7 @@ LABEL_11:
       {
         goto LABEL_258;
       }
-      v127 = DpiFdoStopDeviceAndReleasePostDisplayOwnership((__int64)a1);
+      v127 = DpiFdoStopDeviceAndReleasePostDisplayOwnership(a1);
       v93 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 0x48uLL, 'trpD');
       v94 = v93;
       if ( v93 )
@@ -1146,7 +1146,7 @@ LABEL_258:
     }
     if ( v122 == 1 )
     {
-      DpiFdoDisconnectInterrupt((__int64)a1);
+      DpiFdoDisconnectInterrupt(a1);
     }
     if ( !DeviceExtension[1163] )
     {

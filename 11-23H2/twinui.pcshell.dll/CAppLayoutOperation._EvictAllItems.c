@@ -151,7 +151,7 @@ LABEL_16:
   if ( v13 >= 0 )
   {
 LABEL_25:
-    v13 = CAppLayoutOperation::_FinalizeLayout(a1, 1LL);
+    v13 = CAppLayoutOperation::_FinalizeLayout((CAppLayoutOperation *)a1, 1);
     if ( v13 < 0 )
     {
       v20 = 352LL;

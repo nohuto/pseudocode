@@ -31,7 +31,7 @@ __int64 __fastcall VirtualDesktopSwitcherHook::VirtualDesktopSwitcherHook(
       (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\virtualdesktopswitcherhost.cpp",
       a4);
   }
-  v10 = SetWindowsHookExW(13, VirtualDesktopSwitcherHook::VirtualDesktopSwitcherHostHookProc, &_ImageBase, 0);
+  v10 = SetWindowsHookExW(13, VirtualDesktopSwitcherHook::VirtualDesktopSwitcherHostHookProc, (HINSTANCE)&_ImageBase, 0);
   v11 = operator new(32LL);
   v6 = (std::_Ref_count_base *)std::_Ref_count_obj2<VirtualDesktopSwitcherHookData>::_Ref_count_obj2<VirtualDesktopSwitcherHookData>(
                                  (__int64)v11,

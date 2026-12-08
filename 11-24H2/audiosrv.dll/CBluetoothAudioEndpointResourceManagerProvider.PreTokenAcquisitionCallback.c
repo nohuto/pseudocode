@@ -25,8 +25,8 @@ _BYTE *CBluetoothAudioEndpointResourceManagerProvider::PreTokenAcquisitionCallba
   _QWORD v10[4]; // [rsp+30h] [rbp-20h] BYREF
   _BYTE **v11; // [rsp+78h] [rbp+28h] BYREF
   _BYTE *v12; // [rsp+88h] [rbp+38h] BYREF
-  va_list va; // [rsp+88h] [rbp+38h]
   va_list va1; // [rsp+90h] [rbp+40h] BYREF
+  va_list va; // [rsp+88h] [rbp+38h]
 
   va_start(va1, a3);
   va_start(va, a3);

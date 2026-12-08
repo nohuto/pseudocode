@@ -23,7 +23,7 @@ void __fastcall CManageLibraryLocationBase::~CManageLibraryLocationBase(CManageL
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 41);
-  SafeRelease<IViewSettings>((__int64 *)this + 46);
-  SafeRelease<IViewSettings>((__int64 *)this + 47);
+  SafeRelease<IViewSettings>((IUnknown *)this + 41);
+  SafeRelease<IViewSettings>((IUnknown *)this + 46);
+  SafeRelease<IViewSettings>((IUnknown *)this + 47);
 }

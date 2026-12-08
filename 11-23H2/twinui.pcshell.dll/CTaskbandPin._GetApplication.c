@@ -28,7 +28,7 @@ __int64 __fastcall CTaskbandPin::_GetApplication(
   IBindCtx *v11; // rcx
   const unsigned __int16 *v12; // rdx
   void *v13; // rcx
-  unsigned __int64 v14; // r9
+  __int64 v14; // r9
   const unsigned __int16 *v16; // r8
   __int64 v17; // [rsp+20h] [rbp-E0h]
   struct IShellItem *v18[2]; // [rsp+30h] [rbp-D0h] BYREF
@@ -100,7 +100,7 @@ LABEL_16:
                                      v13,
                                      (__int64)v12,
                                      szShortPath,
-                                     v14,
+                                     (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)v14,
                                      v17,
                                      (void **)a6);
             }

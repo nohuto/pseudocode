@@ -37,7 +37,7 @@ __int64 __fastcall TemplateDownloadHelpers::AddTemplateToArray(
   inserted = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                (LPVOID *)&v8,
                (__int64)a2,
-               0xFFFFFFFFFFFFFFFFuLL);
+               (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   if ( inserted >= 0
     && (unsigned int)CSimpleStringArrayBase<CSimpleArrayCaseInsensitiveOrdinalStringCompareHelper>::BinarySearch(
                        this,

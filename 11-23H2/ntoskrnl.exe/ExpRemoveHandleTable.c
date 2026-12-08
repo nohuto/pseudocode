@@ -33,7 +33,7 @@ _QWORD *__fastcall ExpRemoveHandleTable(__int64 a1)
   *(_QWORD *)(v4 + 8) = v5;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&HandleTableListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&HandleTableListLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&HandleTableListLock);
   }
   KeAbPostRelease((ULONG_PTR)&HandleTableListLock);
   result = KeLeaveCriticalRegionThread((__int64)CurrentThread);

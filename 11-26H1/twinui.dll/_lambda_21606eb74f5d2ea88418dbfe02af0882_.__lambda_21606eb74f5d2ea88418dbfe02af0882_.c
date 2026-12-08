@@ -15,6 +15,6 @@ __int64 __fastcall lambda_21606eb74f5d2ea88418dbfe02af0882_::__lambda_21606eb74f
         __int64 a2)
 {
   std::_Func_class<unsigned char,unsigned char>::~_Func_class<unsigned char,unsigned char>((__int64)(a1 + 3), a2);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)(a1 + 1));
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)(a1 + 1));
   return Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalRelease(a1);
 }

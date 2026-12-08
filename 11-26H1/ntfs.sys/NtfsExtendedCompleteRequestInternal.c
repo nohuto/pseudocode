@@ -262,7 +262,7 @@ void __fastcall NtfsExtendedCompleteRequestInternal(__int64 a1, __int64 a2, sign
     v13 = *v11;
     if ( (_BYTE)v13 && ((_BYTE)v13 != 13 || *((_DWORD *)v11 + 6) != 590039) )
     {
-      if ( a1 && (*(_DWORD *)(a1 + 16) & 0x100000LL) != 0 )
+      if ( a1 && (*(_DWORD *)(a1 + 16) & 0x100000) != 0 )
       {
         goto LABEL_8;
       }
@@ -273,7 +273,7 @@ void __fastcall NtfsExtendedCompleteRequestInternal(__int64 a1, __int64 a2, sign
       v28 = (const EVENT_DESCRIPTOR *)&ntfsdata_c5002;
       goto LABEL_54;
     }
-    if ( a1 && (*(_DWORD *)(a1 + 16) & 0x100000LL) != 0 )
+    if ( a1 && (*(_DWORD *)(a1 + 16) & 0x100000) != 0 )
     {
       goto LABEL_8;
     }

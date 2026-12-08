@@ -25,7 +25,7 @@ __int64 __fastcall CDragVisual::_OnPressDown(CDragVisual *this, struct tagPOINT 
   v3 = 0;
   if ( *((_BYTE *)this + 326) )
   {
-    Geometry::CPoint::ClientToScreen(&v7, v2, (LONG *)&v8);
+    Geometry::CPoint::ClientToScreen(&v7, v2, &v8);
     if ( !Geometry::CRect::Contains((CDragVisual *)((char *)this + 240), &v7) )
     {
       CDragVisual::_CancelPlacement(this);
@@ -33,7 +33,7 @@ __int64 __fastcall CDragVisual::_OnPressDown(CDragVisual *this, struct tagPOINT 
   }
   else
   {
-    Geometry::CPoint::ClientToScreen(&v7, v2, (LONG *)&v8);
+    Geometry::CPoint::ClientToScreen(&v7, v2, &v8);
     LOBYTE(v5) = 1;
     return (*(unsigned int (__fastcall **)(_QWORD, __int64, struct tagPOINT *, __int64))(**((_QWORD **)this + 17) + 64LL))(
              *((_QWORD *)this + 17),

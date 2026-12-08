@@ -10,23 +10,24 @@
 signed int *__fastcall winrt::impl::consume_Windows_Internal_UI_Shell_IWindowTabDataModel<winrt::Windows::Internal::UI::Shell::IWindowTabDataModel>::RequestTabTearOut(
         __int64 **a1,
         __int64 *a2,
-        __int64 *a3)
+        __int64 *a3,
+        __int64 a4)
 {
-  __int64 *v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // rdx
-  __int64 v6; // rax
-  signed int v7; // eax
-  unsigned int v9; // [rsp+30h] [rbp-28h] BYREF
-  __int128 v10; // [rsp+38h] [rbp-20h]
-  signed int v11; // [rsp+60h] [rbp+8h] BYREF
+  __int64 *v4; // rcx
+  __int64 v5; // r8
+  __int64 v6; // rdx
+  __int64 v7; // rax
+  signed int v8; // eax
+  unsigned int v10; // [rsp+30h] [rbp-28h] BYREF
+  __int128 v11; // [rsp+38h] [rbp-20h]
+  signed int v12; // [rsp+60h] [rbp+8h] BYREF
 
-  v3 = *a1;
-  v4 = *a3;
-  v5 = *a2;
-  v9 = 0;
-  v6 = *v3;
-  v10 = 0LL;
-  v7 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64))(v6 + 96))(v3, v5, v4);
-  return winrt::check_hresult(&v11, v7, &v9);
+  v4 = *a1;
+  v5 = *a3;
+  v6 = *a2;
+  v10 = 0;
+  v7 = *v4;
+  v11 = 0LL;
+  v8 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64, __int64))(v7 + 96))(v4, v6, v5, a4);
+  return winrt::check_hresult(&v12, v8, &v10);
 }

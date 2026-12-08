@@ -11,14 +11,14 @@ _SLIST_ENTRY *__fastcall MiDeleteDeferredCloneDescriptors(__int64 a1)
 {
   _SLIST_ENTRY *v2; // rsi
   PSLIST_ENTRY v3; // rdi
-  unsigned __int64 *v4; // rbp
+  struct _LIST_ENTRY *v4; // rbp
   _SLIST_ENTRY *v5; // rbx
 
   v2 = 0LL;
   v3 = RtlpInterlockedFlushSList((PSLIST_HEADER)(*(_QWORD *)(a1 + 1040) + 1072LL));
   if ( v3 )
   {
-    v4 = (unsigned __int64 *)(a1 + 640);
+    v4 = (struct _LIST_ENTRY *)(a1 + 640);
     do
     {
       v5 = v3 - 5;

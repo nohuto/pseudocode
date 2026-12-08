@@ -23,7 +23,7 @@ __int64 *__fastcall wil::iterable_range<Windows::Foundation::Collections::IKeyVa
   *a1 = 0LL;
   a1[2] = 0LL;
   v4 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a2 + 48LL);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a1);
   v5 = v4(a2, a1);
   if ( v5 < 0 )
   {

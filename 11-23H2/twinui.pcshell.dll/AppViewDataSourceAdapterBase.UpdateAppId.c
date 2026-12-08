@@ -15,29 +15,25 @@ void __fastcall AppViewDataSourceAdapterBase::UpdateAppId(
         struct IApplicationView *a2,
         struct Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem *a3)
 {
-  int (__fastcall *v5)(struct IApplicationView *, PCNZWCH *); // rbx
+  int (__fastcall *v5)(struct IApplicationView *, PROPVARIANT *); // rbx
   HRESULT v6; // eax
   int v7; // eax
-  PCNZWCH sourceString; // [rsp+20h] [rbp-20h] BYREF
-  UINT32 length[2]; // [rsp+28h] [rbp-18h]
-  __int64 v10; // [rsp+30h] [rbp-10h]
+  PROPVARIANT sourceString; // [rsp+20h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
   HSTRING string; // [rsp+58h] [rbp+18h] BYREF
 
-  sourceString = 0LL;
-  *(_QWORD *)length = 0LL;
-  v10 = 0LL;
-  v5 = *(int (__fastcall **)(struct IApplicationView *, PCNZWCH *))(*(_QWORD *)a2 + 136LL);
+  memset(&sourceString, 0, sizeof(sourceString));
+  v5 = *(int (__fastcall **)(struct IApplicationView *, PROPVARIANT *))(*(_QWORD *)a2 + 136LL);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&sourceString);
-  *(_QWORD *)length = -1LL;
-  v10 = -1LL;
+  sourceString.hVal.QuadPart = -1LL;
+  sourceString.bstrblobVal.pData = (BYTE *)-1LL;
   if ( v5(a2, &sourceString) >= 0 )
   {
     string = 0LL;
     WindowsDeleteString(0LL);
     string = 0LL;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(&sourceString);
-    v6 = WindowsCreateString(sourceString, length[0], &string);
+    v6 = WindowsCreateString(*(PCNZWCH *)&sourceString.vt, sourceString.ulVal, &string);
     if ( v6 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -45,7 +41,7 @@ void __fastcall AppViewDataSourceAdapterBase::UpdateAppId(
         260LL,
         (__int64)"pcshell\\private\\shell\\inc\\AppViewDataSource\\AppViewDataSourceAdapterBase.h",
         (const char *)(unsigned int)v6,
-        (int)sourceString);
+        *(int *)&sourceString.vt);
     }
     v7 = (*(__int64 (__fastcall **)(struct Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem *, HSTRING))(*(_QWORD *)a3 + 56LL))(
            a3,
@@ -57,7 +53,7 @@ void __fastcall AppViewDataSourceAdapterBase::UpdateAppId(
         261LL,
         (__int64)"pcshell\\private\\shell\\inc\\AppViewDataSource\\AppViewDataSourceAdapterBase.h",
         (const char *)(unsigned int)v7,
-        (int)sourceString);
+        *(int *)&sourceString.vt);
     }
     WindowsDeleteString(string);
   }

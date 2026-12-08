@@ -18,7 +18,7 @@ __int64 __fastcall TransformIvSpatialInputPoint(__int64 a1, __int128 *a2, __int6
   v4 = *a2;
   *(_QWORD *)a4 = a3;
   v7 = v4;
-  LogicalToPhysicalInPlaceRect(a1, (__int64)&v7);
+  LogicalToPhysicalInPlaceRect(a1, (tagRECT *)&v7);
   *(_DWORD *)a4 += v7;
   result = DWORD1(v7);
   *(_DWORD *)(a4 + 4) += DWORD1(v7);

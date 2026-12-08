@@ -156,7 +156,7 @@ unsigned __int64 __fastcall MiDeleteEmptyPageTableCommit(__int64 *a1)
     v9 = (_QWORD *)((char *)&v20[9] + 1);
   }
   Process = KeGetCurrentThread()->ApcState.Process;
-  v11 = MiLockWorkingSetShared(a1[3]);
+  v11 = MiLockWorkingSetShared((_KPROCESS *)a1[3]);
   MiCaptureDeleteHierarchy(LeafVa, v7, v11, (__int64)&v22);
   MiUnlockWorkingSetShared(a1[3], v11);
   MiReturnPageTablePageCommitment(LeafVa, v7, (ULONG_PTR)Process, (unsigned __int64)v8, (unsigned __int64)v9, v3, &v22);

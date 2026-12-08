@@ -30,11 +30,11 @@ __int64 __fastcall CApplicationManager::SetSmtcSubscriptionState(
   v9 = CApplicationManager::Register(v7, a2);
   if ( v9 < 0 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v9);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xFu, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v9);
     }
     AudPolicyLogError("CApplicationManager::SetSmtcSubscriptionState", 644, v9);
   }

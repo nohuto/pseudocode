@@ -31,7 +31,7 @@ __int64 *__fastcall TaskViewHost::GetImmersiveMonitorForNavigate(_QWORD *a1, __i
 LABEL_6:
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       a2,
-      a1[30]);
+      (struct IInspectable *)a1[30]);
     return a2;
   }
   v10 = v12;

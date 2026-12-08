@@ -131,7 +131,7 @@ __int64 __fastcall PciWheaCreateErrorRecord(__int64 a1, __int64 a2, __int64 a3, 
     *(_DWORD *)(v24 + 72) = v25;
     v24 += 72LL;
     *(_DWORD *)(v24 + 4) = 68;
-    *(_OWORD *)(v24 + 16) = WHEA_DPC_CAPABILITY_SECTION_GUID;
+    *(GUID *)(v24 + 16) = WHEA_DPC_CAPABILITY_SECTION_GUID;
     *(_WORD *)(v24 + 8) = 768;
     *(_DWORD *)(v24 + 48) = 3;
     *(_OWORD *)(v25 + a3) = *(_OWORD *)(a2 + 288);
@@ -149,7 +149,7 @@ __int64 __fastcall PciWheaCreateErrorRecord(__int64 a1, __int64 a2, __int64 a3, 
     *(_DWORD *)(v24 + 4) = 3;
     *(_WORD *)(v24 + 8) = 768;
     *(_DWORD *)(v24 + 48) = 3;
-    *(_OWORD *)(v24 + 16) = PCI_RECOVERY_SECTION_GUID;
+    *(GUID *)(v24 + 16) = PCI_RECOVERY_SECTION_GUID;
     *(_WORD *)(v25 + a3) = *(_WORD *)(a2 + 357);
     *(_BYTE *)(v25 + a3 + 2) = *(_BYTE *)(a2 + 359);
     v25 = (unsigned int)(v25 + 3);
@@ -161,7 +161,7 @@ __int64 __fastcall PciWheaCreateErrorRecord(__int64 a1, __int64 a2, __int64 a3, 
     *(_DWORD *)v24 = v25;
     *(_DWORD *)(v24 + 4) = 117;
     *(_WORD *)(v24 + 8) = 768;
-    *(_OWORD *)(v24 + 16) = CXL_PROTOCOL_ERROR_SECTION_GUID;
+    *(GUID *)(v24 + 16) = CXL_PROTOCOL_ERROR_SECTION_GUID;
     *(_DWORD *)(v24 + 48) = *(_DWORD *)(a2 + 20);
     *(_OWORD *)(v25 + a3) = *(_OWORD *)(a2 + 989);
     *(_OWORD *)(v25 + a3 + 16) = *(_OWORD *)(a2 + 1005);

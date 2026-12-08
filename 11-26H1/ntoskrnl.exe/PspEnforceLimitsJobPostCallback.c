@@ -45,7 +45,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(PRKEVENT Event, __int64 a2)
   __int64 v19; // rcx
   unsigned __int32 v20; // r8d
   __int64 v21; // rcx
-  LIST_ENTRY *p_WaitListHead; // rsi
+  PRKEVENT *p_WaitListHead; // rsi
   struct _LIST_ENTRY *v23; // rcx
   void *v25; // r9
   struct _LIST_ENTRY *v26; // r9
@@ -143,7 +143,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(PRKEVENT Event, __int64 a2)
   v18 = v41.m256i_i64[1];
   if ( *(_OWORD *)&v41.m256i_u64[1] != 0LL )
   {
-    PspLockJobMemoryLimitsShared((__int64)Event, (__int64)CurrentThread);
+    PspLockJobMemoryLimitsShared((__int64)Event, CurrentThread);
     v26 = Event[50].Header.WaitListHead.Blink;
     v27 = v26[2].Blink;
     v28 = (struct _LIST_ENTRY *)((char *)Event[50].Header.WaitListHead.Flink
@@ -163,7 +163,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(PRKEVENT Event, __int64 a2)
       v29 |= 0x8000u;
     }
     v15 |= v29;
-    PspUnlockJobMemoryLimitsShared((__int64)Event, (__int64)CurrentThread);
+    PspUnlockJobMemoryLimitsShared((__int64)Event, CurrentThread);
   }
   v19 = 0LL;
   do
@@ -178,7 +178,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(PRKEVENT Event, __int64 a2)
   while ( (int)v19 < 3 );
   if ( v15 )
   {
-    PspLockJobExclusive((__int64)Event, (__int64)CurrentThread);
+    PspLockJobExclusive((__int64)Event, CurrentThread);
     v31 = Event[50].Header.WaitListHead.Blink;
     if ( v31 )
     {
@@ -220,7 +220,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(PRKEVENT Event, __int64 a2)
     {
       PspSendReliableJobNotification((__int64)Event, 0xBuLL);
     }
-    PspUnlockJobExclusive((__int64)Event, (__int64)CurrentThread);
+    PspUnlockJobExclusive((__int64)Event, CurrentThread);
   }
   v21 = *(_QWORD *)(v2 + 24);
   if ( v21 )
@@ -242,7 +242,7 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(PRKEVENT Event, __int64 a2)
     {
       if ( Blink_high == 1 )
       {
-        PspLockJobShared((__int64)Event, (__int64)CurrentThread, (ULONG_PTR)v46);
+        PspLockJobShared((__int64)Event, CurrentThread, (ULONG_PTR)v46);
         if ( *(_QWORD *)&Event[23].Header.Lock && (Event[46].Header.LockNV & 2) != 0 )
         {
           if ( (int)PspSendJobNotification((__int64)Event, 1LL, 0LL, 0) >= 0 )
@@ -250,23 +250,23 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(PRKEVENT Event, __int64 a2)
             LODWORD(Event[10].Header.WaitListHead.Blink) &= ~4u;
             Event[9].Header.WaitListHead.Blink = 0LL;
           }
-          PspUnlockJobShared((__int64)Event, (__int64)CurrentThread, (ULONG_PTR)v46);
+          PspUnlockJobShared((__int64)Event, CurrentThread, (ULONG_PTR)v46);
         }
         else
         {
-          PspUnlockJobShared((__int64)Event, (__int64)CurrentThread, (ULONG_PTR)v46);
+          PspUnlockJobShared((__int64)Event, CurrentThread, (ULONG_PTR)v46);
           PspTerminateAllProcessesInJobHierarchy(Event, -1073741756, 1);
         }
       }
     }
     else if ( PspTerminateAllProcessesInJobHierarchy(Event, -1073741756, 1) )
     {
-      PspLockJobExclusive((__int64)Event, (__int64)CurrentThread);
+      PspLockJobExclusive((__int64)Event, CurrentThread);
       if ( !Event[9].Header.LockNV && *(_QWORD *)&Event[23].Header.Lock && (Event[46].Header.LockNV & 2) != 0 )
       {
         PspSendJobNotification((__int64)Event, 1LL, 0LL, 0);
       }
-      PspUnlockJobExclusive((__int64)Event, (__int64)CurrentThread);
+      PspUnlockJobExclusive((__int64)Event, CurrentThread);
     }
   }
   *(_QWORD *)(v2 + 32) += v37;
@@ -282,22 +282,22 @@ __int64 __fastcall PspEnforceLimitsJobPostCallback(PRKEVENT Event, __int64 a2)
       PspSendNoWakeChargeLimitNotification(Event);
     }
   }
-  p_WaitListHead = &Event[54].Header.WaitListHead;
+  p_WaitListHead = (PRKEVENT *)&Event[54].Header.WaitListHead;
   v23 = Event[54].Header.WaitListHead.Flink;
   if ( !v23 || Event == *(PRKEVENT *)(v2 + 16) )
   {
-    PspLockJobExclusive((__int64)Event, (__int64)CurrentThread);
+    PspLockJobExclusive((__int64)Event, CurrentThread);
     memset_0(&Event[56].Header.WaitListHead, 0, 0x68uLL);
   }
   else
   {
-    PspLockJobExclusive((__int64)v23, (__int64)CurrentThread);
-    PspLockJobExclusive((__int64)Event, (__int64)CurrentThread);
-    PspAddAccountingValues(&p_WaitListHead->Flink[84].Blink, &Event[56].Header.WaitListHead.Flink);
+    PspLockJobExclusive((__int64)v23, CurrentThread);
+    PspLockJobExclusive((__int64)Event, CurrentThread);
+    PspAddAccountingValues(&(*p_WaitListHead)[56].Header.WaitListHead.Flink, &Event[56].Header.WaitListHead.Flink);
     memset_0(v25, 0, 0x68uLL);
-    PspUnlockJobExclusive((__int64)Event, (__int64)CurrentThread);
-    Event = (PRKEVENT)p_WaitListHead->Flink;
+    PspUnlockJobExclusive((__int64)Event, CurrentThread);
+    Event = *p_WaitListHead;
   }
-  PspUnlockJobExclusive((__int64)Event, (__int64)CurrentThread);
+  PspUnlockJobExclusive((__int64)Event, CurrentThread);
   return 0LL;
 }

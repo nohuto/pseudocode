@@ -28,10 +28,10 @@ unsigned __int8 *__fastcall xxxClientLoadUMenu(__int64 a1, unsigned __int16 *a2)
   unsigned __int16 v12; // ax
   int v13; // ebx
   __int64 v14; // rdx
-  __int64 v15; // rbx
+  unsigned __int8 *v15; // rbx
   PVOID *v16; // rdx
   int v17; // [rsp+30h] [rbp-2A8h] BYREF
-  __int64 Destination; // [rsp+38h] [rbp-2A0h] BYREF
+  unsigned __int8 *Destination; // [rsp+38h] [rbp-2A0h] BYREF
   ULONG_PTR RegionSize; // [rsp+40h] [rbp-298h] BYREF
   volatile void *Source; // [rsp+48h] [rbp-290h] BYREF
   __int128 v21; // [rsp+50h] [rbp-288h] BYREF
@@ -91,13 +91,13 @@ LABEL_12:
       Destination = 0LL;
       RtlCopyFromUser(&Destination, Source, 8uLL);
       v15 = Destination;
-      v23 = Destination;
+      v23 = (__int64)Destination;
       if ( !Destination )
       {
         goto LABEL_17;
       }
       LOBYTE(v14) = 24;
-      if ( HMValidateHandleNoRip(Destination, v14) )
+      if ( HMValidateHandleNoRip((__int64)Destination, v14) )
       {
         goto LABEL_17;
       }
@@ -121,5 +121,5 @@ LABEL_17:
     }
     PopAndFreeAlwaysW32ThreadLock((__int64)&v21, (__int64)v16);
   }
-  return (unsigned __int8 *)v15;
+  return v15;
 }

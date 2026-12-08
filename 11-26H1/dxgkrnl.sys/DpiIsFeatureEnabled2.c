@@ -14,7 +14,7 @@ __int64 __fastcall DpiIsFeatureEnabled2(__int64 a1, unsigned int *a2)
   v2 = a2[1];
   if ( !v2 )
   {
-    return DpiIsFeatureEnabled(a1, *a2, 0, a2 + 2);
+    return DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, *a2, 0, a2 + 2);
   }
   WdLogSingleEntry1(3LL, v2);
   result = 3221225485LL;

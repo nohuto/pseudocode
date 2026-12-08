@@ -108,7 +108,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootPhysicalDev
     winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
       v12,
       v13,
-      (unsigned int *)&pt,
+      &pt,
       &v25);
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)&v26);
   }

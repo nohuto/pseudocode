@@ -113,7 +113,7 @@ __int64 __fastcall NtfsSetEncryption(__int64 a1, _IRP *a2)
   int v56; // edx
   _WORD *v57; // rax
   __int16 *v58; // rdi
-  __int64 v59; // r14
+  PFILE_OBJECT v59; // r14
   int v60; // r8d
   int v61; // r8d
   int v62; // edi
@@ -142,7 +142,7 @@ __int64 __fastcall NtfsSetEncryption(__int64 a1, _IRP *a2)
   char v85; // al
   char v86; // dl
   int v87; // eax
-  __int64 v88; // rbx
+  PFILE_OBJECT v88; // rbx
   __int64 v89; // rcx
   char v90; // al
   __int64 v91; // rcx
@@ -203,7 +203,7 @@ __int64 __fastcall NtfsSetEncryption(__int64 a1, _IRP *a2)
   unsigned int v146; // [rsp+23Ch] [rbp-1F4h]
   int v147; // [rsp+240h] [rbp-1F0h]
   __int64 v148; // [rsp+248h] [rbp-1E8h] BYREF
-  __int64 (__fastcall *v149)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD, _DWORD, _DWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _BYTE, _BYTE, _QWORD, _QWORD, _BYTE, _BYTE, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD); // [rsp+250h] [rbp-1E0h] BYREF
+  PFILE_OBJECT v149; // [rsp+250h] [rbp-1E0h] BYREF
   unsigned int v150; // [rsp+258h] [rbp-1D8h]
   unsigned int v151; // [rsp+25Ch] [rbp-1D4h]
   unsigned int v152; // [rsp+260h] [rbp-1D0h]
@@ -220,7 +220,7 @@ __int64 __fastcall NtfsSetEncryption(__int64 a1, _IRP *a2)
   unsigned int *v163; // [rsp+308h] [rbp-128h]
   _DWORD *v164; // [rsp+310h] [rbp-120h]
   _IRP *v165; // [rsp+318h] [rbp-118h]
-  __int64 (__fastcall *v166)(volatile void *, _QWORD, _QWORD, _QWORD, int, _DWORD, int, ULONG, __int64, _QWORD, __int64, __int64, __int64, __int64, bool, char, __int64, __int64, _BYTE, bool, __int64, char *, char *, __int64, char *, PVOID *); // [rsp+320h] [rbp-110h]
+  _FILE_OBJECT *v166; // [rsp+320h] [rbp-110h]
   __int64 v167; // [rsp+328h] [rbp-108h]
   volatile void *v168; // [rsp+330h] [rbp-100h]
   bool *v169; // [rsp+338h] [rbp-F8h]
@@ -262,7 +262,7 @@ __int64 __fastcall NtfsSetEncryption(__int64 a1, _IRP *a2)
   v134 = 0;
   v138 = 0;
   *(_DWORD *)(a1 + 12) |= 1u;
-  v5 = NtfsDecodeFileObject(a1, (__int64)v4->FileObject, (__int64)&v128, v131, (__int64)&v126, (__int64)&v142, 1);
+  v5 = NtfsDecodeFileObject(a1, v4->FileObject, (__int64)&v128, v131, (__int64)&v126, (__int64)&v142, 1);
   Length_4 = v5;
   v6 = v126;
   if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
@@ -334,7 +334,7 @@ LABEL_52:
     v168 = Address;
     Length = v4->Parameters.Create.Options;
     v152 = Length;
-    v13 = (bool *)NtfsMapUserBuffer((__int64)a2, 16);
+    v13 = (bool *)NtfsMapUserBuffer(a2, 16);
     v169 = v13;
     v14 = v4->Parameters.Read.Length;
     if ( Length < 8 || (v15 = 1LL, v13) && !(_DWORD)v14 )
@@ -603,7 +603,7 @@ LABEL_121:
           v141 = v37;
         }
         v22 = *(_QWORD *)(v142 + 72);
-        v149 = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD, _DWORD, _DWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _BYTE, _BYTE, _QWORD, _QWORD, _BYTE, _BYTE, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD))v22;
+        v149 = (PFILE_OBJECT)v22;
         if ( v17 - 1 <= 1 || v17 == 3 && Length_4 == 3 )
         {
           NtfsPrepareForUpdateDuplicate(a1, v20, (__int64 *)&v149, (__int64 *)&v156, 1, 0);
@@ -611,7 +611,7 @@ LABEL_121:
         }
         v162 = (PVOID *)(v6 + 488);
         v167 = *(_QWORD *)(v6 + 488);
-        v166 = (__int64 (__fastcall *)(volatile void *, _QWORD, _QWORD, _QWORD, int, _DWORD, int, ULONG, __int64, _QWORD, __int64, __int64, __int64, __int64, bool, char, __int64, __int64, _BYTE, bool, __int64, char *, char *, __int64, char *, PVOID *))qword_1C00A8238;
+        v166 = (_FILE_OBJECT *)qword_1C00A8238;
         if ( !qword_1C00A8238 || v17 == 4 && *(_QWORD *)(v6 + 616) == -1LL )
         {
           goto LABEL_184;
@@ -620,7 +620,7 @@ LABEL_121:
         v163 = (unsigned int *)(v6 + 192);
         v113 = v38;
         v39 = Address;
-        v127 = v166(
+        v127 = ((__int64 (__fastcall *)(volatile void *, _QWORD, _QWORD, _QWORD, int, _DWORD, int, ULONG, __int64, _QWORD, __int64, __int64, __int64, __int64, bool, char, __int64, __int64, _BYTE, bool, __int64, char *, char *, __int64, char *, PVOID *))v166)(
                  Address,
                  Length,
                  0LL,
@@ -847,22 +847,22 @@ LABEL_222:
           }
           if ( v115 )
           {
-            NtfsUpdateScbFromFileObject((__int64)CurrentStackLocation->FileObject, v6, 1);
+            NtfsUpdateScbFromFileObject(CurrentStackLocation->FileObject, v6, 1);
             NtfsUpdateStandardInformation((_LIST_ENTRY *)a1, v20, 0LL);
             v58 = v156;
-            v59 = (__int64)v149;
+            v59 = v149;
             if ( !NtfsUpdateDuplicateInfo(a1, v20, (__int64)v149, v156) )
             {
               if ( v58 && (*(_DWORD *)(v142 + 4) & 8) == 0 )
               {
-                v60 = *(_DWORD *)(v20 + 184) | *(_DWORD *)(v59 + 180);
+                v60 = *(_DWORD *)(v20 + 184) | HIDWORD(v59->CompletionContext);
                 v61 = (v60 & 0x40000000) != 0 ? v60 & 0x1F4 | 8 : v60 & 0x1FC;
                 v147 = v61;
                 if ( v61 )
                 {
                   NtfsReportDirNotify(
                     a1,
-                    (__int64)v149,
+                    v149,
                     *(_QWORD *)(v20 + 96),
                     (unsigned __int16 *)(v142 + 16),
                     *(unsigned __int16 *)(v142 + 32),
@@ -1075,8 +1075,8 @@ LABEL_437:
                 v121 = NtfsAcquireSharedVcb(a1, v45, 1);
                 v136 = 0;
               }
-              v166 = *(__int64 (__fastcall **)(volatile void *, _QWORD, _QWORD, _QWORD, int, _DWORD, int, ULONG, __int64, _QWORD, __int64, __int64, __int64, __int64, bool, char, __int64, __int64, _BYTE, bool, __int64, char *, char *, __int64, char *, PVOID *))(v142 + 72);
-              v149 = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD, _DWORD, _DWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _BYTE, _BYTE, _QWORD, _QWORD, _BYTE, _BYTE, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD))v166;
+              v166 = *(_FILE_OBJECT **)(v142 + 72);
+              v149 = v166;
               if ( v17 == 4 )
               {
                 if ( v114 )
@@ -1385,12 +1385,12 @@ LABEL_529:
                 v115 = 1;
                 v20 = *(_QWORD *)v131;
                 v6 = v126;
-                v88 = (__int64)v149;
+                v88 = v149;
                 v17 = v124;
               }
               else
               {
-                v88 = (__int64)v166;
+                v88 = v166;
               }
               if ( v17 == 2 && (*(_DWORD *)(v20 + 176) & 0x4000) != 0 && (*(_DWORD *)(v20 + 16) & 0x100) == 0 )
               {
@@ -1524,14 +1524,14 @@ LABEL_529:
               }
               if ( ((v17 - 1) & 0xFFFFFFFD) != 0 && v115 )
               {
-                NtfsUpdateScbFromFileObject((__int64)CurrentStackLocation->FileObject, v6, 1);
+                NtfsUpdateScbFromFileObject(CurrentStackLocation->FileObject, v6, 1);
                 NtfsUpdateStandardInformation((_LIST_ENTRY *)a1, v20, 0LL);
                 v95 = v156;
-                if ( !NtfsUpdateDuplicateInfo(a1, v20, v88, v156) )
+                if ( !NtfsUpdateDuplicateInfo(a1, v20, (__int64)v88, v156) )
                 {
                   if ( v95 && (*(_DWORD *)(v142 + 4) & 8) == 0 )
                   {
-                    v96 = *(_DWORD *)(v20 + 184) | *(_DWORD *)(v88 + 180);
+                    v96 = *(_DWORD *)(v20 + 184) | HIDWORD(v88->CompletionContext);
                     v97 = (v96 & 0x40000000) != 0 ? v96 & 0x1F4 | 8 : v96 & 0x1FC;
                     v147 = v97;
                     if ( v97 )
@@ -1549,7 +1549,7 @@ LABEL_529:
                         0LL);
                     }
                   }
-                  NtfsUpdateLcbDuplicateInfo(v20, v88);
+                  NtfsUpdateLcbDuplicateInfo(v20, (__int64)v88);
                   v122 = 1;
                 }
                 v115 = 0;

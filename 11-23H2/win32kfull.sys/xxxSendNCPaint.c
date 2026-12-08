@@ -109,5 +109,5 @@ LABEL_15:
   {
     SetOrClrWF(0, a1, 0x680u, 1);
   }
-  xxxSendMessage(a1, 133LL, v8);
+  xxxSendMessage((unsigned __int64 *)a1, 0x85u, v8, 0LL);
 }

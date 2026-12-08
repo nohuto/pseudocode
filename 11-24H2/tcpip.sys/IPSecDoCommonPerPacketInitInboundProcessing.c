@@ -152,7 +152,7 @@ LABEL_9:
     {
       goto LABEL_45;
     }
-    v19 = IpSecSetSecurityContext(a1, v32);
+    v19 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a1, v32);
     if ( v19 )
     {
       goto LABEL_45;

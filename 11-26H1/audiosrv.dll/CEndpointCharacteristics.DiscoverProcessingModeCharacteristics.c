@@ -83,7 +83,7 @@ __int64 __fastcall CEndpointCharacteristics::DiscoverProcessingModeCharacteristi
       Count = v24->Count;
       v5 = (union KSDATAFORMAT *)&v24[1];
     }
-    PacketSizeConstraints = GetPacketSizeConstraints((__int64)g_DeviceEnumerator, *((_QWORD *)this + 9), &v23);
+    PacketSizeConstraints = GetPacketSizeConstraints(g_DeviceEnumerator, *((_QWORD *)this + 9), &v23);
     v2 = 0;
     if ( PacketSizeConstraints != -2147023728 )
     {

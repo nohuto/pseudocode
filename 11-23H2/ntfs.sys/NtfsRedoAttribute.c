@@ -68,15 +68,17 @@ unsigned __int16 __fastcall NtfsRedoAttribute(
   if ( *((_QWORD *)v13 + 2) != v11 )
   {
     memset(v26, 0, 0x58uLL);
-    if ( !(unsigned __int8)NtfsLookupInFileRecord(
-                             (_DWORD)a1,
-                             *(_QWORD *)(a2 + 176),
-                             0LL,
-                             0LL,
-                             0,
-                             0LL,
-                             0,
-                             (unsigned int)v26) )
+    if ( !NtfsLookupInFileRecord(
+            a1,
+            *(_QWORD *)(a2 + 176),
+            (UNICODE_STRING *)(*(_QWORD *)(a2 + 176) + 8LL),
+            (UNICODE_STRING *)0x20,
+            0LL,
+            0LL,
+            0,
+            0LL,
+            0,
+            (unsigned __int64)v26) )
     {
       NtfsAttachCorruption_BadOrOrphanFRS(
         (__int64)a1,
@@ -91,7 +93,12 @@ unsigned __int16 __fastcall NtfsRedoAttribute(
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x36C56u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 176) + 8, *(_QWORD *)(a2 + 176), 224342LL);
+      NtfsRaiseStatusInternal(
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a2 + 176) + 8LL),
+        *(_LIST_ENTRY **)(a2 + 176),
+        224342LL);
     }
     UpdateAttributeListEntry(
       a1,

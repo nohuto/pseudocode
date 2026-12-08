@@ -45,7 +45,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                     v7 + 8,
-                    a2,
+                    (struct _GUID *)a2,
                     v6);
       if ( CanCastTo == -2147467262 )
       {

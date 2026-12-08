@@ -68,7 +68,7 @@ unsigned __int64 __fastcall MiReplenishPageSlist(__int64 a1, int a2, unsigned in
   _SLIST_ENTRY *ListEntry; // [rsp+48h] [rbp-90h]
   __int64 v49; // [rsp+50h] [rbp-88h]
   __int64 v50; // [rsp+58h] [rbp-80h]
-  __int64 v51; // [rsp+60h] [rbp-78h]
+  unsigned __int64 v51; // [rsp+60h] [rbp-78h]
   unsigned __int64 v52; // [rsp+68h] [rbp-70h]
   __int64 v53; // [rsp+70h] [rbp-68h]
   __int64 v54; // [rsp+78h] [rbp-60h]

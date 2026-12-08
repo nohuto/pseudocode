@@ -11,13 +11,13 @@
  *     TxfCantFlushDefaultReaderImageSection
  */
 
-__int64 __fastcall NtfsCheckForSection(_DWORD *a1, __int64 a2)
+__int64 __fastcall NtfsCheckForSection(_DWORD *a1, PIRP a2)
 {
   unsigned int v4; // ebx
-  __int64 v5; // rax
-  __int64 v6; // rsi
+  PFILE_OBJECT FileObject; // rax
+  __int64 FsContext; // rsi
   __int64 *v7; // r15
-  __int64 v8; // rax
+  _DWORD *FsContext2; // rax
   __int64 v9; // r13
   __int64 v10; // r12
   int v11; // ecx
@@ -30,24 +30,24 @@ __int64 __fastcall NtfsCheckForSection(_DWORD *a1, __int64 a2)
 
   v4 = 0;
   a1[3] |= 1u;
-  v5 = *(_QWORD *)(*(_QWORD *)(a2 + 184) + 48LL);
-  v6 = *(_QWORD *)(v5 + 24);
-  v7 = (__int64 *)(v6 + 184);
-  if ( v6 )
+  FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
+  FsContext = (__int64)FileObject->FsContext;
+  v7 = (__int64 *)(FsContext + 184);
+  if ( FsContext )
   {
-    v8 = *(_QWORD *)(v5 + 32);
-    v9 = *(_QWORD *)(v6 + 192);
+    FsContext2 = FileObject->FsContext2;
+    v9 = *(_QWORD *)(FsContext + 192);
     v10 = *v7;
-    if ( !v8 )
+    if ( !FsContext2 )
     {
       goto LABEL_6;
     }
-    v11 = *(unsigned __int8 *)(v8 + 88);
+    v11 = *((unsigned __int8 *)FsContext2 + 88);
   }
   else
   {
     v9 = 0LL;
-    v8 = 0LL;
+    FsContext2 = 0LL;
     v10 = 0LL;
     v11 = 1;
   }
@@ -59,7 +59,7 @@ LABEL_6:
     {
       NtfsStatusTraceAndDebugInternal((__int64)a1, 0xC000000D, 0x12A2A3u);
     }
-    NtfsExtendedCompleteRequestInternal((__int64)a1, a2, -1073741811, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, -1073741811, a2 != 0LL, 0);
     if ( NtfsStatusDebugFlags )
     {
       v12 = 1221284;
@@ -69,12 +69,12 @@ LABEL_16:
     }
     return v4;
   }
-  if ( !v8 || (*(_DWORD *)(v8 + 4) & 0x2000) == 0 )
+  if ( !FsContext2 || (FsContext2[1] & 0x2000) == 0 )
   {
     a1[1] |= 0x10000u;
-    NtfsAcquireFcbWithPaging((__int64)a1, *v7, v6, 0);
-    _InterlockedIncrement((volatile signed __int32 *)(v6 + 212));
-    v14 = *(_DWORD *)(v6 + 512);
+    NtfsAcquireFcbWithPaging((__int64)a1, *v7, FsContext, 0);
+    _InterlockedIncrement((volatile signed __int32 *)(FsContext + 212));
+    v14 = *(_DWORD *)(FsContext + 512);
     if ( (v14 & 0x10000) != 0 )
     {
       v4 = -1073741202;
@@ -95,8 +95,8 @@ LABEL_16:
     }
     else
     {
-      if ( !TxfCantFlushDefaultReaderImageSection(v6, MmFlushForDelete)
-        && MmFlushImageSection((PSECTION_OBJECT_POINTERS)(*(_QWORD *)(v6 + 288) + 16LL), MmFlushForDelete) )
+      if ( !TxfCantFlushDefaultReaderImageSection(FsContext, MmFlushForDelete)
+        && MmFlushImageSection((PSECTION_OBJECT_POINTERS)(*(_QWORD *)(FsContext + 288) + 16LL), MmFlushForDelete) )
       {
         goto LABEL_36;
       }
@@ -109,7 +109,7 @@ LABEL_16:
         {
           LOWORD(v17) = 0;
         }
-        v18 = *(unsigned __int16 *)(v6 + 264) >> 1;
+        v18 = *(unsigned __int16 *)(FsContext + 264) >> 1;
         McTemplateU0ppwwpipdw_EtwWriteTransfer(
           v18,
           &fsctrl_c41692,
@@ -121,10 +121,10 @@ LABEL_16:
           v16 + 32,
           v10,
           *(_QWORD *)(v10 + 8),
-          v6,
-          *(_DWORD *)(v6 + 256),
+          FsContext,
+          *(_DWORD *)(FsContext + 256),
           v18,
-          *(_QWORD *)(v6 + 272),
+          *(_QWORD *)(FsContext + 272),
           (unsigned __int16)v17,
           v16 + 32,
           (unsigned __int16)v17,
@@ -139,13 +139,13 @@ LABEL_16:
     }
     NtfsStatusTraceAndDebugInternal(0LL, v4, v15);
 LABEL_36:
-    _InterlockedDecrement((volatile signed __int32 *)(v6 + 212));
+    _InterlockedDecrement((volatile signed __int32 *)(FsContext + 212));
     NtfsReleaseFcbWithPaging((__int64)a1, *v7);
     if ( NtfsStatusDebugFlags && v4 )
     {
       NtfsStatusTraceAndDebugInternal((__int64)a1, v4, 0x12A2F6u);
     }
-    NtfsExtendedCompleteRequestInternal((__int64)a1, a2, v4, a2 != 0, (v4 & 0x80000000) == 0);
+    NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, v4, a2 != 0LL, (v4 & 0x80000000) == 0);
     return v4;
   }
   v4 = -1073741811;
@@ -153,7 +153,7 @@ LABEL_36:
   {
     NtfsStatusTraceAndDebugInternal((__int64)a1, 0xC000000D, 0x12A2AFu);
   }
-  NtfsExtendedCompleteRequestInternal((__int64)a1, a2, -1073741811, a2 != 0, 0);
+  NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, -1073741811, a2 != 0LL, 0);
   if ( NtfsStatusDebugFlags )
   {
     v12 = 1221296;

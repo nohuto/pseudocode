@@ -29,7 +29,7 @@ __int64 __fastcall xxxSetScrollBar(__int64 a1, __int64 a2, struct tagSCROLLINFO 
   __int64 v11; // rdx
   __int64 v12; // rcx
   void *v13; // r9
-  BOOL v14; // r13d
+  _BOOL8 v14; // r13
   unsigned __int16 v15; // r14
   char v16; // r12
   __int64 inited; // rcx
@@ -157,7 +157,7 @@ __int64 __fastcall xxxSetScrollBar(__int64 a1, __int64 a2, struct tagSCROLLINFO 
       v18 = 1;
     }
     if ( !(unsigned int)SBSetParms(
-                          (struct tagSBDATA *)(16LL * v14 + 4 + inited),
+                          (struct tagSBDATA *)(16 * v14 + 4 + inited),
                           (unsigned __int64)v5,
                           (int *)&hWnd,
                           &v54)
@@ -267,7 +267,7 @@ LABEL_28:
           if ( !v26
             || v7 != *(HWND *)(v26 + 8)
             || ((*(_DWORD *)v26 >> 1) & 1) != v14
-            || *(void (__usercall **)(struct tagWND *@<rcx>, unsigned int@<edx>, unsigned __int64@<r8>, __int64@<r9>, struct tagSBCALC *))(v26 + 48) != xxxTrackThumb )
+            || *(void (__fastcall **)(struct tagWND *, __int64, __int64, unsigned __int64, struct tagSBCALC *))(v26 + 48) != xxxTrackThumb )
           {
             DrawThumb((struct tagWND *)v7, v25, v14);
           }

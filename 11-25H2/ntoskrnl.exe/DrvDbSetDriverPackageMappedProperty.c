@@ -61,23 +61,19 @@ __int64 __fastcall DrvDbSetDriverPackageMappedProperty(
   __int64 v40; // rcx
   const wchar_t *v41; // rbx
   HANDLE v42; // r8
-  int v43; // r8d
+  HANDLE v43; // r8
   HANDLE v44; // rdx
   int v45; // eax
   int v46; // r8d
   HANDLE v47; // r8
   HANDLE v48; // rdx
-  int v49; // r8d
+  HANDLE v49; // r8
   unsigned int v51; // [rsp+40h] [rbp-20h] BYREF
   int v52; // [rsp+44h] [rbp-1Ch] BYREF
   int v53; // [rsp+48h] [rbp-18h] BYREF
   HANDLE Handle; // [rsp+50h] [rbp-10h] BYREF
   wchar_t *Pool2; // [rsp+58h] [rbp-8h]
-  int v56; // [rsp+A0h] [rbp+40h]
-  int v57; // [rsp+A8h] [rbp+48h]
 
-  v57 = a2;
-  v56 = (int)a1;
   Handle = 0LL;
   v53 = 0;
   v52 = 0;
@@ -139,7 +135,7 @@ __int64 __fastcall DrvDbSetDriverPackageMappedProperty(
     {
       goto LABEL_94;
     }
-    LODWORD(v11) = v57;
+    LODWORD(v11) = a2;
   }
   v20 = *((_DWORD *)v17 + 8);
   if ( !v20 )
@@ -168,7 +164,7 @@ __int64 __fastcall DrvDbSetDriverPackageMappedProperty(
               {
                 v34 = (int)a3;
               }
-              if ( (int)DrvDbGetDriverPackageSignerScore(v56, v11, v34, (wchar_t *)&v52) >= 0 && v52 == 218103811 )
+              if ( (int)DrvDbGetDriverPackageSignerScore((int)a1, v11, v34, (wchar_t *)&v52) >= 0 && v52 == 218103811 )
               {
                 v35 = Handle;
                 if ( a3 )
@@ -232,12 +228,19 @@ __int64 __fastcall DrvDbSetDriverPackageMappedProperty(
                   && !v41[v51 - 1]
                   && !wcsicmp(v41, L"Microsoft Windows") )
                 {
-                  v43 = (int)Handle;
+                  v43 = Handle;
                   if ( a3 )
                   {
-                    v43 = (int)a3;
+                    v43 = a3;
                   }
-                  DrvDbSetDriverPackageMappedProperty(v56, v57, v43, (int)&DEVPKEY_DriverPackage_SignerName, 0, 0LL, 0);
+                  DrvDbSetDriverPackageMappedProperty(
+                    a1,
+                    a2,
+                    v43,
+                    (__int64)&DEVPKEY_DriverPackage_SignerName,
+                    0,
+                    0LL,
+                    0);
                 }
               }
               goto LABEL_89;
@@ -253,7 +256,7 @@ LABEL_97:
           {
             v46 = (int)a3;
           }
-          if ( (int)DrvDbGetDriverPackageSignerScore(v56, v57, v46, (wchar_t *)&v52) >= 0 && v52 == 218103811 )
+          if ( (int)DrvDbGetDriverPackageSignerScore((int)a1, a2, v46, (wchar_t *)&v52) >= 0 && v52 == 218103811 )
           {
             v47 = Handle;
             if ( a3 )
@@ -270,19 +273,19 @@ LABEL_97:
               v15 = DrvDbSetRegValueMappedProperty(v32, v48, (__int64)v17, a5, (int *)Src, a7);
               if ( v15 >= 0 )
               {
-                v49 = (int)Handle;
+                v49 = Handle;
                 if ( a3 )
                 {
-                  v49 = (int)a3;
+                  v49 = a3;
                 }
                 DrvDbSetDriverPackageMappedProperty(
-                  v56,
-                  v57,
+                  a1,
+                  a2,
                   v49,
-                  (int)&DEVPKEY_DriverPackage_SignerName,
+                  (__int64)&DEVPKEY_DriverPackage_SignerName,
                   18,
-                  (void *)L"Microsoft Windows",
-                  36);
+                  (wchar_t *)L"Microsoft Windows",
+                  0x24u);
                 v15 = 0;
               }
               goto LABEL_94;

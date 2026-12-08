@@ -265,7 +265,7 @@ LABEL_6:
   {
     v35 = (__int64)v5 + 984;
     v13 = NetBufferList;
-    PktMonClientNblLogNdis(v35, (__int64)NetBufferList, *(__int64 *)&PortNumber, 2);
+    PktMonClientNblLogNdis(v35, NetBufferList, *(__int64 *)&PortNumber, 2);
   }
   else
   {

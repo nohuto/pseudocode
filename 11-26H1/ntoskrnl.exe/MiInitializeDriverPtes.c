@@ -14,37 +14,37 @@
 
 __int64 __fastcall MiInitializeDriverPtes(__int64 a1)
 {
-  _QWORD *v1; // rax
-  __int64 *v2; // rdi
+  struct _LIST_ENTRY *v1; // rax
+  __int64 v2; // rdi
   __int64 *v3; // rbx
   PVOID v4; // rdx
   PVOID *p_SystemArgument2; // rax
   _QWORD *PoolMm; // rax
   _QWORD *v7; // r9
   bool v8; // r8
-  _QWORD *v9; // rdx
+  struct _LIST_ENTRY *Flink; // rdx
   unsigned __int64 v10; // r10
-  __int64 v11; // rcx
-  unsigned __int64 v12; // r8
-  _QWORD *v13; // rax
-  _QWORD *v14; // rbx
+  struct _LIST_ENTRY *Blink; // rcx
+  struct _LIST_ENTRY *v12; // r8
+  struct _LIST_ENTRY *v13; // rax
+  _QWORD *p_Flink; // rbx
   __int64 v15; // rdx
   ULONG_PTR v16; // r8
   _QWORD *v17; // rax
   _QWORD *v18; // rax
   _QWORD *i; // rbx
-  _QWORD *v21; // rax
+  struct _LIST_ENTRY *v21; // rax
   _QWORD *v22; // rbx
   _QWORD *v23; // rax
   void *v24; // rdi
   _QWORD *v25; // rax
-  _QWORD *v26; // [rsp+40h] [rbp+8h] BYREF
+  LIST_ENTRY v26; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = 0LL;
-  v2 = (__int64 *)(a1 + 16);
+  v2 = a1 + 16;
   v3 = *(__int64 **)(a1 + 16);
-  v26 = 0LL;
-  while ( v3 != v2 )
+  v26.Flink = 0LL;
+  while ( v3 != (__int64 *)v2 )
   {
     v4 = (PVOID)v3[6];
     if ( v4 == PsNtosImageBase
@@ -69,50 +69,50 @@ __int64 __fastcall MiInitializeDriverPtes(__int64 a1)
     }
     PoolMm[3] = v3;
     v8 = 0;
-    v9 = v26;
+    Flink = v26.Flink;
     v10 = v3[6];
-    if ( !v26 )
+    if ( !v26.Flink )
     {
       goto LABEL_16;
     }
     while ( 1 )
     {
-      v11 = v9[3];
-      v12 = *(_QWORD *)(v11 + 48);
-      if ( v10 > v12 + (unsigned int)(*(_DWORD *)(v11 + 64) - 1) || v10 >= v12 )
+      Blink = Flink[1].Blink;
+      v12 = Blink[3].Flink;
+      if ( v10 > (unsigned __int64)v12 + (unsigned int)(LODWORD(Blink[4].Flink) - 1) || v10 >= (unsigned __int64)v12 )
       {
         break;
       }
-      v13 = (_QWORD *)*v9;
-      if ( !*v9 )
+      v13 = Flink->Flink;
+      if ( !Flink->Flink )
       {
         v8 = 0;
         goto LABEL_16;
       }
 LABEL_14:
-      v9 = v13;
+      Flink = v13;
     }
-    v13 = (_QWORD *)v9[1];
+    v13 = Flink->Blink;
     if ( v13 )
     {
       goto LABEL_14;
     }
     v8 = 1;
 LABEL_16:
-    RtlAvlInsertNodeEx((__int64 *)&v26, (unsigned __int64)v9, v8, v7);
+    RtlAvlInsertNodeEx(&v26, (unsigned __int64)Flink, v8, v7);
 LABEL_17:
     v3 = (__int64 *)*v3;
-    v1 = v26;
+    v1 = v26.Flink;
   }
-  v14 = 0LL;
+  p_Flink = 0LL;
   while ( v1 )
   {
-    v14 = v1;
-    v1 = (_QWORD *)*v1;
+    p_Flink = &v1->Flink;
+    v1 = v1->Flink;
   }
-  while ( v14 )
+  while ( p_Flink )
   {
-    v15 = v14[3];
+    v15 = p_Flink[3];
     v16 = *(unsigned int *)(v15 + 64);
     if ( ((*(_QWORD *)(v15 + 48) >> 9) & 0xFFFFFFF8) << 25 )
     {
@@ -129,12 +129,12 @@ LABEL_17:
     {
       return 0LL;
     }
-    v17 = (_QWORD *)v14[1];
+    v17 = (_QWORD *)p_Flink[1];
     if ( v17 )
     {
       while ( 1 )
       {
-        v14 = v17;
+        p_Flink = v17;
         if ( !*v17 )
         {
           break;
@@ -146,10 +146,10 @@ LABEL_17:
     {
       do
       {
-        v18 = v14;
-        v14 = (_QWORD *)(v14[2] & 0xFFFFFFFFFFFFFFFCuLL);
+        v18 = p_Flink;
+        p_Flink = (_QWORD *)(p_Flink[2] & 0xFFFFFFFFFFFFFFFCuLL);
       }
-      while ( v14 && (_QWORD *)*v14 != v18 );
+      while ( p_Flink && (_QWORD *)*p_Flink != v18 );
     }
   }
   for ( i = stru_140E2D510.SchedulerApc.SystemArgument1; i; i = (_QWORD *)*i )
@@ -165,12 +165,12 @@ LABEL_17:
                                                                                                 + 16LL)) << 28)) >> 16)
                                        - qword_140E2DE90) >> 21;
   }
-  v21 = v26;
+  v21 = v26.Flink;
   v22 = 0LL;
   while ( v21 )
   {
-    v22 = v21;
-    v21 = (_QWORD *)*v21;
+    v22 = &v21->Flink;
+    v21 = v21->Flink;
   }
   while ( v22 )
   {
@@ -197,7 +197,7 @@ LABEL_17:
       }
       while ( v22 && (_QWORD *)*v22 != v25 );
     }
-    RtlAvlRemoveNode((__int64 *)&v26, (__int64)v24);
+    RtlAvlRemoveNode(&v26, (__int64)v24);
     ExFreePoolWithTag(v24, 0);
   }
   return 1LL;

@@ -10,32 +10,32 @@
  *     RtlpWalkHeap
  */
 
-__int64 __fastcall RtlpWalkHeapInternal(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall RtlpWalkHeapInternal(__int64 a1, PRTL_HEAP_WALK_ENTRY a2, char a3)
 {
   __int64 v4; // rdi
   __int64 result; // rax
-  __int64 *v6; // rcx
+  __int64 *DataAddress; // rcx
 
   if ( *(_DWORD *)(a1 + 16) != -571548178 )
   {
-    return RtlpWalkHeap(a1, a2, a3);
+    return RtlpWalkHeap(a1, (__int64)a2, a3);
   }
   v4 = 0LL;
-  if ( (RtlpHpAppCompatFlags & 2) != 0 && *(_QWORD *)a2 && (*(_BYTE *)(a2 + 18) & 1) != 0 )
+  if ( (RtlpHpAppCompatFlags & 2) != 0 && a2->DataAddress && (a2->Flags & 1) != 0 )
   {
-    *(_QWORD *)a2 -= *(_QWORD *)(*(_QWORD *)a2 - 16LL);
+    a2->DataAddress = (char *)a2->DataAddress - *((_QWORD *)a2->DataAddress - 2);
   }
-  result = RtlpHpHeapWalk(a1, a2, a3);
-  if ( (RtlpHpAppCompatFlags & 2) != 0 && (_DWORD)result != -2147483622 && (*(_BYTE *)(a2 + 18) & 1) != 0 )
+  result = RtlpHpHeapWalk(a1, (__int64)a2, a3);
+  if ( (RtlpHpAppCompatFlags & 2) != 0 && (_DWORD)result != -2147483622 && (a2->Flags & 1) != 0 )
   {
-    v6 = *(__int64 **)a2;
-    if ( *(_QWORD *)a2 )
+    DataAddress = (__int64 *)a2->DataAddress;
+    if ( a2->DataAddress )
     {
-      v4 = *v6;
-      v6 = (__int64 *)((char *)v6 + *v6);
+      v4 = *DataAddress;
+      DataAddress = (__int64 *)((char *)DataAddress + *DataAddress);
     }
-    *(_QWORD *)(a2 + 8) -= v4;
-    *(_QWORD *)a2 = v6;
+    a2->DataSize -= v4;
+    a2->DataAddress = DataAddress;
   }
   return result;
 }

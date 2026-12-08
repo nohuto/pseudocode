@@ -40,7 +40,7 @@ void __fastcall CVirtualDesktopContainerElement::ItemAddedInternal(
   bool v18; // bl
   ElementHelpers *v19; // [rsp+30h] [rbp-20h] BYREF
   __int64 v20; // [rsp+38h] [rbp-18h] BYREF
-  __int64 v21[2]; // [rsp+40h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v21; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
   struct IUnknown *v23; // [rsp+80h] [rbp+30h] BYREF
   ElementHelpers *v24; // [rsp+90h] [rbp+40h] BYREF
@@ -50,7 +50,7 @@ void __fastcall CVirtualDesktopContainerElement::ItemAddedInternal(
   LODWORD(v23) = 0;
   v23 = (struct IUnknown *)*((_QWORD *)this + 30);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v23);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v21, (__int64 *)&v23, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v21, (__int64 *)&v23, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
   v24 = 0LL;
   v5 = *((_QWORD *)this + 34);
@@ -164,5 +164,5 @@ void __fastcall CVirtualDesktopContainerElement::ItemAddedInternal(
       (const char *)(unsigned int)v7);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v21);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v21);
 }

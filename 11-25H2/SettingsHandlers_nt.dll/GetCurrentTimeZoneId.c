@@ -63,7 +63,7 @@ __int64 __fastcall GetCurrentTimeZoneId(STRSAFE_LPWSTR pszDest, size_t cchDest)
       EnterCriticalSection(&stru_180432460);
       if ( memcmp_0(&pTimeZoneInformation, &unk_180432488, 0x1B0uLL) )
       {
-        LOBYTE(v5) = DTZIEqual((__int64)&pTimeZoneInformation, (__int64)&unk_180432488);
+        LOBYTE(v5) = DTZIEqual(&pTimeZoneInformation, (__int64)&unk_180432488);
         if ( !v5 )
         {
           memset_0(v26, 0, sizeof(v26));

@@ -25,7 +25,7 @@ __int64 __fastcall PoFxRegisterCoreDevice(UNICODE_STRING *a1, __int64 a2, _QWORD
   v12 = 0LL;
   if ( a1 && *(_DWORD *)a2 == 1 && *(_QWORD *)(a2 + 24) )
   {
-    v6 = PopFxConvertV1Components(a2 + 48, *(_DWORD *)(a2 + 4));
+    v6 = PopFxConvertV1Components((PO_FX_COMPONENT_V1 *)(a2 + 48), *(_DWORD *)(a2 + 4));
     if ( v6 )
     {
       memset(v11, 0, sizeof(v11));

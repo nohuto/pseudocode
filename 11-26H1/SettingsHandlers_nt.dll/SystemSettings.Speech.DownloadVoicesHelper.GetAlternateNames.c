@@ -196,14 +196,14 @@ __int64 __fastcall SystemSettings::Speech::DownloadVoicesHelper::GetAlternateNam
       (__int64)&v32);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>((__int64)&v32);
     hstringHeader.Reserved.Reserved1 = (PVOID)WindowsGetStringRawBuffer(string, 0LL);
-    v24 = std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(&v32, a1, (__int64 *)&hstringHeader);
+    v24 = std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(&v32, a1, &hstringHeader);
     std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::emplace<std::pair<std::wstring,std::wstring>>(
       v25,
       &hstringHeader,
       (__int64)v24);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>((__int64)&v32);
     hstringHeader.Reserved.Reserved1 = (PVOID)WindowsGetStringRawBuffer(v36, 0LL);
-    v26 = std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(&v32, a1, (__int64 *)&hstringHeader);
+    v26 = std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(&v32, a1, &hstringHeader);
     std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::emplace<std::pair<std::wstring,std::wstring>>(
       v27,
       &hstringHeader,

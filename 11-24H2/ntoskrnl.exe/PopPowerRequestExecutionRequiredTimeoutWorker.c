@@ -14,5 +14,5 @@ __int64 PopPowerRequestExecutionRequiredTimeoutWorker()
   PopAcquirePowerRequestPushLock(1);
   PopPowerRequestHandleExecutionEnablementUpdate();
   PopOkayToQueueNextWorkItem((__int64)&unk_140F0F1E8);
-  return PopReleaseRwLock(&PopPowerRequestLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
 }

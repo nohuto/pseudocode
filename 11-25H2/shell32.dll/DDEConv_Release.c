@@ -27,7 +27,7 @@ __int64 __fastcall DDEConv_Release(struct _DDECONV *a1)
     {
       DDEConv_Release(v3);
     }
-    SafeRelease<IViewSettings>((__int64 *)a1 + 5);
+    SafeRelease<IViewSettings>((IUnknown *)a1 + 5);
     if ( (*(_BYTE *)a1 & 2) != 0 )
     {
       Name = *((_WORD *)a1 + 544);

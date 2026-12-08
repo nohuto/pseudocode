@@ -37,7 +37,7 @@ __int64 __fastcall SystemSettings::Personalization::TouchKeyboardSingleton::GetT
   const unsigned __int16 *v18; // r8
   __int64 v19; // rdx
   SystemSettings::Personalization *v20; // rcx
-  __int64 v21; // r8
+  const unsigned __int16 *v21; // r8
   unsigned int v22; // r9d
   const struct SystemSettings::Personalization::TouchKeyboardThemeItemModel *v24; // rdx
   __int64 v25; // r8
@@ -124,12 +124,9 @@ __int64 __fastcall SystemSettings::Personalization::TouchKeyboardSingleton::GetT
           {
             if ( SystemSettings::DataModel::IsHstringEqual(a3, (const WCHAR *)&stru_1803768C0, v18) )
             {
-              return SystemSettings::Personalization::IsAppLightTheme(v20, v19, v21, v22) ? 0xFFFFFF : 0;
+              return SystemSettings::Personalization::IsAppLightTheme(v20, v19, (__int64)v21, v22) ? 0xFFFFFF : 0;
             }
-            if ( SystemSettings::DataModel::IsHstringEqual(
-                   a3,
-                   (const WCHAR *)&stru_180376368,
-                   (const unsigned __int16 *)v21) )
+            if ( SystemSettings::DataModel::IsHstringEqual(a3, (const WCHAR *)&stru_180376368, v21) )
             {
               return SystemSettings::Personalization::GetMicrophoneItemBackgroundColor(
                        (const wchar_t **)a2,

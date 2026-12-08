@@ -6,25 +6,25 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall QueryInterfaceVariant(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall QueryInterfaceVariant(VARIANT *a1, __int64 a2, _QWORD *a3)
 {
   __int64 result; // rax
-  __int64 (__fastcall ***v4)(_QWORD, GUID *); // rcx
+  __int64 (__fastcall ***llVal)(_QWORD, GUID *); // rcx
   __int64 (__fastcall ***v5)(_QWORD, GUID *); // rcx
 
   *a3 = 0LL;
   result = 2147500034LL;
-  if ( *(_WORD *)a1 == 13 )
+  if ( a1->vt == 13 )
   {
-    v4 = *(__int64 (__fastcall ****)(_QWORD, GUID *))(a1 + 8);
-    if ( v4 )
+    llVal = (__int64 (__fastcall ***)(_QWORD, GUID *))a1->llVal;
+    if ( llVal )
     {
-      return (**v4)(v4, &GUID_0000000e_0000_0000_c000_000000000046);
+      return (**llVal)(llVal, &GUID_0000000e_0000_0000_c000_000000000046);
     }
   }
-  else if ( *(_WORD *)a1 == 9 )
+  else if ( a1->vt == 9 )
   {
-    v5 = *(__int64 (__fastcall ****)(_QWORD, GUID *))(a1 + 8);
+    v5 = (__int64 (__fastcall ***)(_QWORD, GUID *))a1->llVal;
     if ( v5 )
     {
       return (**v5)(v5, &GUID_0000000e_0000_0000_c000_000000000046);

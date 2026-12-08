@@ -49,7 +49,7 @@ __int64 __fastcall DXGPRESENT::CheckVisRgn(
   __int64 v29; // r12
   struct _D3DKMT_PRESENTFLAGS::$BA08BA2D655121A02C65791D10AFAA35::$9C41924AA1A34A6454565F13D6F625B0 v30; // r8d
   HDC v31; // rdi
-  HDEV v32; // r14
+  __int64 v32; // r14
   const wchar_t *v33; // r9
   __int64 v34; // rax
   int v35; // edx
@@ -238,7 +238,7 @@ LABEL_62:
         {
           (*(void (__fastcall **)(__int64))(v14 + 128))(v29);
           v31 = a3;
-          v32 = (HDEV)a4;
+          v32 = a4;
           WdLogSingleEntry5(6LL, (__int64)this, (__int64)a2->hWindow, (__int64)a3, a4, a2->Flags.Value);
           v33 = L"0x%I64x unable to get VisRgn with hWindow=0x%I64x hdc = 0x%I64x hDev = 0x%I64x PresentFlags = 0x%I64x";
           goto LABEL_65;
@@ -248,7 +248,7 @@ LABEL_60:
         if ( !v29 )
         {
           v31 = a3;
-          v32 = (HDEV)a4;
+          v32 = a4;
           WdLogSingleEntry5(6LL, (__int64)this, (__int64)a2->hWindow, (__int64)a3, a4, a2->Flags.Value);
           v33 = L"0x%I64x not able to create hVisRgn hWindow = 0x%I64x hdc = 0x%I64x hDev = 0x%I64x PresentFlags = 0x%I64x";
 LABEL_65:
@@ -260,7 +260,7 @@ LABEL_65:
             (__int64)this,
             (__int64)a2->hWindow,
             (__int64)v31,
-            (__int64)v32,
+            v32,
             a2->Flags.Value);
           return 3221225495LL;
         }

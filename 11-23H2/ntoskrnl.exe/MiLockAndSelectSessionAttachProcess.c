@@ -23,7 +23,7 @@ _QWORD *__fastcall MiLockAndSelectSessionAttachProcess(__int64 a1)
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
   v2 = MiSelectSessionAttachProcess(a1);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -40,7 +40,7 @@ _QWORD *__fastcall MiLockAndSelectSessionAttachProcess(__int64 a1)
       SchedulerAssist[5] &= v7;
       if ( v8 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

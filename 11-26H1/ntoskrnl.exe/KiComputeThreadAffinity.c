@@ -240,8 +240,8 @@ LABEL_49:
           v32 = KiProcessorBlock[v31];
           *(_DWORD *)(a1 + 588) = v31;
           *(_WORD *)(a1 + 584) = *(unsigned __int8 *)(v32 + 208);
-          KiUpdateSharedReadyQueueAffinityThread(v32, a1);
-          KiUpdateNodeAffinitizedFlag(a1);
+          KiUpdateSharedReadyQueueAffinityThread(v32, (struct _KTHREAD *)a1);
+          KiUpdateNodeAffinitizedFlag((struct _KTHREAD *)a1);
           v2 = 1;
           goto LABEL_46;
         }

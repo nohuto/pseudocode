@@ -172,7 +172,7 @@ __int64 __fastcall xxxCreateDesktopEx(__int64 a1, char a2, int a3, int a4, HANDL
   ULONG_PTR BugCheckParameter3[2]; // [rsp+130h] [rbp-D8h] BYREF
   ULONG_PTR v133[2]; // [rsp+140h] [rbp-C8h] BYREF
   HWINSTA v134[2]; // [rsp+150h] [rbp-B8h] BYREF
-  _QWORD v135[3]; // [rsp+160h] [rbp-A8h] BYREF
+  __int64 v135[3]; // [rsp+160h] [rbp-A8h] BYREF
   __int64 v136[5]; // [rsp+178h] [rbp-90h] BYREF
   int v137; // [rsp+1A0h] [rbp-68h]
   int v138; // [rsp+1A4h] [rbp-64h]
@@ -324,7 +324,7 @@ LABEL_13:
     goto LABEL_31;
   }
   v118 = W32SetCurrentThreadDpiAwarenessContext(18LL);
-  *(_OWORD *)&Timeout[0].LowPart = *GetPhysicalScreenRect(Timeout, v38);
+  *(_OWORD *)&Timeout[0].LowPart = *GetPhysicalScreenRect((struct tagRECT *)Timeout, v38);
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v39);
   v42 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
@@ -547,7 +547,7 @@ LABEL_79:
       if ( !*(_QWORD *)(W32GetUserSessionState(v88, v87) + 64112)
         && v19 == *(PVOID *)(W32GetUserSessionState(v89, v37) + 64104) )
       {
-        if ( !xxxCreateDisconnectDesktop(v134[0], v124) )
+        if ( !(unsigned int)xxxCreateDisconnectDesktop(v134[0], v124) )
         {
           Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v90);
           Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(v133, v92);

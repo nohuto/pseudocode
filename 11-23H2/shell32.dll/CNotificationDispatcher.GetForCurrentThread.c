@@ -21,7 +21,7 @@ __int64 __fastcall CNotificationDispatcher::GetForCurrentThread(struct INotifica
   __int64 *v3; // rbx
   int v5; // [rsp+30h] [rbp+8h] BYREF
   struct IUnknown *v6; // [rsp+38h] [rbp+10h] BYREF
-  __int64 v7; // [rsp+40h] [rbp+18h] BYREF
+  struct _GUID v7; // [rsp+40h] [rbp+18h] BYREF
 
   *a1 = 0LL;
   DelayAllocateTLS(&g_tlsNotificationDispatcher, L"NotificationDispatcher");

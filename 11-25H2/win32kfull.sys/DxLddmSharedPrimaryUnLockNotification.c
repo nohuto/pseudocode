@@ -32,7 +32,7 @@ __int64 __fastcall DxLddmSharedPrimaryUnLockNotification(struct _LUID a1, int a2
   __int64 v16; // rdx
   __int64 v17; // rcx
   __int64 v18; // r8
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-10h] BYREF
+  RECT BugCheckParameter3; // [rsp+20h] [rbp-10h] BYREF
   LONG HighPart; // [rsp+74h] [rbp+44h]
   __int64 v22; // [rsp+80h] [rbp+50h] BYREF
   __int64 v23; // [rsp+88h] [rbp+58h] BYREF
@@ -93,9 +93,9 @@ __int64 __fastcall DxLddmSharedPrimaryUnLockNotification(struct _LUID a1, int a2
   {
     ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v22);
     v14 = *(struct tagWND **)(*(_QWORD *)(*((_QWORD *)PtiCurrent() + 62) + 8LL) + 24LL);
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v14);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)v14);
     xxxInternalInvalidate(v14, (HRGN)1, 0x485u);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v15);
     if ( !(_BYTE)v22 )
     {
       UserSessionSwitchLeaveCritWithNonPaged(v17, v16, v18);

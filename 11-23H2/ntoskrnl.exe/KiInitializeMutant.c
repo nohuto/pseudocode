@@ -20,13 +20,13 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-char __fastcall KiInitializeMutant(__int64 a1, char a2, char a3, char a4)
+char __fastcall KiInitializeMutant(_KMUTANT *a1, char a2, char a3, char a4)
 {
   __int64 v8; // rax
   struct _KTHREAD *CurrentThread; // rbp
   unsigned __int8 CurrentIrql; // si
   struct _LIST_ENTRY *Blink; // rdx
-  struct _LIST_ENTRY *v12; // rax
+  _LIST_ENTRY *p_MutantListEntry; // rax
   _DWORD *SchedulerAssist; // r9
   __int64 v14; // rax
   unsigned __int8 v15; // al
@@ -36,15 +36,15 @@ char __fastcall KiInitializeMutant(__int64 a1, char a2, char a3, char a4)
   bool v19; // zf
   int v21; // [rsp+58h] [rbp+10h] BYREF
 
-  *(_OWORD *)a1 = 0LL;
-  *(_OWORD *)(a1 + 16) = 0LL;
-  *(_OWORD *)(a1 + 32) = 0LL;
-  *(_QWORD *)(a1 + 48) = 0LL;
-  *(_BYTE *)a1 = 2;
+  *(_OWORD *)&a1->Header.Lock = 0LL;
+  *(_OWORD *)&a1->Header.WaitListHead.Blink = 0LL;
+  *(_OWORD *)&a1->MutantListEntry.Blink = 0LL;
+  *(_QWORD *)&a1->MutantFlags = 0LL;
+  a1->Header.Type = 2;
   if ( a2 )
   {
     CurrentThread = KeGetCurrentThread();
-    *(_QWORD *)(a1 + 40) = CurrentThread;
+    a1->OwnerThread = CurrentThread;
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(2uLL);
     if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
@@ -67,15 +67,15 @@ char __fastcall KiInitializeMutant(__int64 a1, char a2, char a3, char a4)
       while ( CurrentThread->ThreadLock );
     }
     Blink = CurrentThread->MutantListHead.Blink;
-    v12 = (struct _LIST_ENTRY *)(a1 + 24);
+    p_MutantListEntry = &a1->MutantListEntry;
     if ( Blink->Flink != &CurrentThread->MutantListHead )
     {
       __fastfail(3u);
     }
-    v12->Flink = &CurrentThread->MutantListHead;
-    *(_QWORD *)(a1 + 32) = Blink;
-    Blink->Flink = v12;
-    CurrentThread->MutantListHead.Blink = v12;
+    p_MutantListEntry->Flink = &CurrentThread->MutantListHead;
+    a1->MutantListEntry.Blink = Blink;
+    Blink->Flink = p_MutantListEntry;
+    CurrentThread->MutantListHead.Blink = p_MutantListEntry;
     CurrentThread->ThreadLock = 0LL;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -97,20 +97,20 @@ char __fastcall KiInitializeMutant(__int64 a1, char a2, char a3, char a4)
   }
   else
   {
-    *(_DWORD *)(a1 + 4) = 1;
+    a1->Header.SignalState = 1;
   }
-  *(_BYTE *)(a1 + 49) = a3;
-  *(_QWORD *)(a1 + 16) = a1 + 8;
-  *(_QWORD *)(a1 + 8) = a1 + 8;
-  LOBYTE(v8) = *(_BYTE *)(a1 + 48) & 0xFE;
-  *(_BYTE *)(a1 + 48) = v8;
+  a1->ApcDisable = a3;
+  a1->Header.WaitListHead.Blink = &a1->Header.WaitListHead;
+  a1->Header.WaitListHead.Flink = &a1->Header.WaitListHead;
+  LOBYTE(v8) = a1->MutantFlags & 0xFE;
+  a1->MutantFlags = v8;
   if ( (a4 & 1) != 0 )
   {
     LOBYTE(v8) = v8 | 2;
-    *(_BYTE *)(a1 + 48) = v8;
+    a1->MutantFlags = v8;
     if ( a2 )
     {
-      v8 = KeAbPreAcquire(a1, 0LL);
+      v8 = KeAbPreAcquire((__int64)a1, 0LL);
       if ( v8 )
       {
         *(_BYTE *)(v8 + 18) = 1;

@@ -60,7 +60,7 @@ void __fastcall DXGDEVICE::DestroyAllocationInternal(
   struct DXGALLOCATION *v29; // r9
   DXG_GUEST_VIRTUALGPU_VMBUS *v30; // r12
   int v31; // edi
-  struct DXGPROCESS *Current; // rax
+  int v32; // edx
   struct DXGALLOCATION **v33; // rcx
   __int64 v34; // rdx
   __int64 v35; // rax
@@ -95,8 +95,8 @@ void __fastcall DXGDEVICE::DestroyAllocationInternal(
       LODWORD(v7) = *((_DWORD *)a4 + 5);
     }
     v31 = *((_DWORD *)this + 118);
-    Current = DXGPROCESS::GetCurrent();
-    DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendDestroyAllocation(v30, *((_DWORD *)Current + 122), v31, v7, v8, a3, a6, a5);
+    v32 = *((_DWORD *)DXGPROCESS::GetCurrent() + 122);
+    DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendDestroyAllocation(v30, v32, v31, v7, v8, a3, a6, a5);
     v7 = 0LL;
     if ( a4 )
     {

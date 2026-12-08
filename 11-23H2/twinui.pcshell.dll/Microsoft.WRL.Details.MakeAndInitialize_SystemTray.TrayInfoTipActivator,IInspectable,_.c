@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<SystemTray::TrayIn
   SystemTray::TrayInfoTipActivator *v2; // rax
   SystemTray::TrayInfoTipActivator *v3; // rbx
   _DWORD *v4; // rcx
-  _DWORD *v5; // r9
+  GUID *v5; // r9
   _DWORD *v6; // rcx
   _DWORD *v7; // r9
   int CanCastTo; // edi

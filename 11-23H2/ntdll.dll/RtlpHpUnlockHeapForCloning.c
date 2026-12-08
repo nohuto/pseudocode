@@ -12,7 +12,7 @@ void __fastcall RtlpHpUnlockHeapForCloning(_RTL_SRWLOCK *a1, int a2)
 {
   __int64 v4; // rsi
   _RTL_SRWLOCK *v5; // rcx
-  unsigned __int64 *v6; // rax
+  _RTL_SRWLOCK *v6; // rax
 
   v4 = 2LL;
   RtlpHpLfhContextLockUnlock((__int64)&a1[112], a2 != 0 ? 3 : 1);
@@ -24,10 +24,10 @@ void __fastcall RtlpHpUnlockHeapForCloning(_RTL_SRWLOCK *a1, int a2)
   RtlReleaseSRWLockExclusive(v5);
   if ( a2 )
   {
-    v6 = (unsigned __int64 *)&a1[54];
+    v6 = a1 + 54;
     do
     {
-      *v6 = 1LL;
+      v6->Value = 1LL;
       v6 += 24;
       --v4;
     }

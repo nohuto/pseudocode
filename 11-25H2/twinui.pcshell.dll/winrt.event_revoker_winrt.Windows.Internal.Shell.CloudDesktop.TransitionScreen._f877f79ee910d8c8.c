@@ -15,7 +15,7 @@ __int64 *__fastcall winrt::event_revoker<winrt::Windows::Internal::Shell::CloudD
   if ( a1 != a2 )
   {
     winrt::event_revoker<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::revoke((__int64)a1);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, a2);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, a2);
     a1[1] = a2[1];
     a1[2] = a2[2];
   }

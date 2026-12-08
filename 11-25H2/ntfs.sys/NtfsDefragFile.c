@@ -184,7 +184,7 @@ LABEL_28:
       v20 = 808037;
       goto LABEL_80;
     }
-    v21 = NtfsDecodeFileObject(a1, (__int64)Object, &v34, &v35, v30, &v29, 0);
+    v21 = NtfsDecodeFileObject(a1, (PFILE_OBJECT)Object, &v34, &v35, v30, &v29, 0);
     if ( ((v21 - 2) & 0xFFFFFFFA) != 0
       || v21 == 7
       || (*(_DWORD *)(v35 + 4) & 4) != 0

@@ -136,7 +136,7 @@ NTSTATUS __stdcall NtUnlockFile(
         v43 = 0LL;
         if ( (MmVerifierData & 0x10) != 0 && MmIsDriverVerifying(DriverObject) )
         {
-          v18 = VfFastIoSnapState((__int64)DriverObject);
+          v18 = VfFastIoSnapState(DriverObject);
         }
         else
         {
@@ -210,7 +210,7 @@ LABEL_25:
       KeInitializeEvent(Pool2, SynchronizationEvent, 0);
       v35 = 0;
     }
-    IopResetEvent((__int64)v10);
+    IopResetEvent(v10);
     Irp = IopAllocateIrpExReturn((__int64)v14, v14->StackSize, 0);
     v28 = (IRP *)Irp;
     SiloContext = Irp;

@@ -153,7 +153,7 @@ LABEL_13:
       }
       else
       {
-        ExpAcquireResourceSharedLite(*(_QWORD *)(a4 + 48), 1);
+        ExpAcquireResourceSharedLite(*(PERESOURCE *)(a4 + 48), 1);
       }
     }
     v18 = *(_DWORD *)(a4 + 208);

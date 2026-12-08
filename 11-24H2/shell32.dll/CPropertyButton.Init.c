@@ -31,7 +31,7 @@ __int64 __fastcall CPropertyButton::Init(LPVOID *this, struct IPropertyStoreCach
     CoTaskMemFree(this[26]);
     RelatedPropertyValue = GetRelatedPropertyValue(
                              (__int64 *)a2,
-                             (__int64)v7,
+                             v7,
                              (__int64)L"System.RelatedProperty.Verb",
                              this + 26,
                              0LL);

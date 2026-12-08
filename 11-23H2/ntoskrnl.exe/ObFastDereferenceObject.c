@@ -71,7 +71,7 @@ signed __int64 __fastcall ObFastDereferenceObject(signed __int64 *a1, unsigned _
   }
   if ( ObpTraceFlags )
   {
-    return ObpPushStackInfo((int)a2 - 48);
+    ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(a2 - 48), 0, 1, a3);
   }
   return result;
 }

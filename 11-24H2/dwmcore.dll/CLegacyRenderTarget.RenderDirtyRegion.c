@@ -41,15 +41,15 @@ __int64 __fastcall CLegacyRenderTarget::RenderDirtyRegion(
 {
   __m128 v3; // xmm2
   DWORD v5; // r13d
-  CDrawingContext *v6; // rdi
+  struct CDrawingContext *v6; // rdi
   __int64 v7; // rdx
   __int64 v8; // r8
   __int64 v9; // r15
   struct CVisualTree *v10; // rbx
   char *v11; // r8
-  CDrawingContext **v12; // xmm1_8
+  struct CComposeTop **v12; // xmm1_8
   CDirectFlipInfo *v13; // rcx
-  __int64 (__fastcall *v14)(CLegacyRenderTarget *); // rax
+  __int64 (__fastcall *v14)(__int64); // rax
   CDirectFlipInfo *v15; // rcx
   int v16; // ebx
   bool (__fastcall *v17)(CLegacyRenderTarget *); // rax
@@ -65,7 +65,7 @@ __int64 __fastcall CLegacyRenderTarget::RenderDirtyRegion(
   struct CVisualTree *v27; // rdx
   signed __int32 v28; // eax
   __int64 v29; // rax
-  const struct CMILMatrix *(__fastcall *v30)(CLegacyRenderTarget *__hidden); // rax
+  const struct CMILMatrix *(__fastcall *v30)(CLegacyRenderTarget *); // rax
   const struct CMILMatrix *Transform; // rax
   __int64 v32; // rcx
   char v33; // al
@@ -121,13 +121,13 @@ __int64 __fastcall CLegacyRenderTarget::RenderDirtyRegion(
   int v84; // [rsp+70h] [rbp-90h] BYREF
   float v85; // [rsp+78h] [rbp-88h] BYREF
   COcclusionContext *OcclusionContext; // [rsp+80h] [rbp-80h]
-  CDrawingContext *v87; // [rsp+88h] [rbp-78h] BYREF
+  struct CComposeTop *v87; // [rsp+88h] [rbp-78h] BYREF
   __int128 v88; // [rsp+90h] [rbp-70h]
   struct IDeviceTarget *v89[2]; // [rsp+A0h] [rbp-60h] BYREF
   __m128 v90; // [rsp+B0h] [rbp-50h] BYREF
   __int64 v91; // [rsp+C0h] [rbp-40h]
   _EVENT_DATA_DESCRIPTOR v92; // [rsp+D0h] [rbp-30h] BYREF
-  CDrawingContext **v93; // [rsp+E0h] [rbp-20h]
+  struct CComposeTop **v93; // [rsp+E0h] [rbp-20h]
   __int64 v94; // [rsp+E8h] [rbp-18h]
   _EVENT_DATA_DESCRIPTOR v95; // [rsp+F0h] [rbp-10h] BYREF
   struct IDeviceTarget **v96; // [rsp+100h] [rbp+0h]
@@ -175,7 +175,7 @@ __int64 __fastcall CLegacyRenderTarget::RenderDirtyRegion(
     v99 = 4LL;
     v101 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_RENDEREVENT_Start,
       v8,
       4u,
@@ -198,7 +198,7 @@ __int64 __fastcall CLegacyRenderTarget::RenderDirtyRegion(
   {
     v11 = (char *)this + 30496;
   }
-  v12 = (CDrawingContext **)*((_QWORD *)this + 4141);
+  v12 = (struct CComposeTop **)*((_QWORD *)this + 4141);
   v92 = *(_EVENT_DATA_DESCRIPTOR *)((char *)this + 33112);
   v93 = v12;
   CDesktopTree::UpdateCVIRenderTargets(v10, (struct RenderTargetInfo *)&v92, (__int64)v11);
@@ -295,7 +295,7 @@ LABEL_9:
       goto LABEL_46;
     }
     v5 = (**((__int64 (__fastcall ***)(__int64, _EVENT_DATA_DESCRIPTOR *))v6 + 2))((__int64)v6 + 16, &v92);
-    CBaseClipStack::Pop((CDrawingContext *)((char *)v6 + 3112));
+    CBaseClipStack::Pop((struct CDrawingContext *)((char *)v6 + 3112));
     --*(_QWORD *)(*((_QWORD *)v6 + 94) - 184LL);
     *((_BYTE *)v6 + 8065) = 1;
     if ( (v5 & 0x80000000) != 0 )
@@ -310,8 +310,8 @@ LABEL_9:
     CMonitorDirty::SetFullTightDirtyRegion((CLegacyRenderTarget *)((char *)this + 30816));
     *((_BYTE *)this + 30779) = 0;
   }
-  v14 = *(__int64 (__fastcall **)(CLegacyRenderTarget *))(*(_QWORD *)this + 208LL);
-  if ( (char *)v14 == (char *)&CLegacyRenderTarget::GetClearMode )
+  v14 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)this + 208LL);
+  if ( v14 == CLegacyRenderTarget::GetClearMode )
   {
     v15 = (CDirectFlipInfo *)*((_QWORD *)this + 2464);
     v16 = 0;
@@ -327,7 +327,7 @@ LABEL_9:
   }
   else
   {
-    v79 = v14(this);
+    v79 = v14((__int64)this);
   }
   v17 = *(bool (__fastcall **)(CLegacyRenderTarget *))(*((_QWORD *)this + 11) + 40LL);
   v18 = (CLegacyRenderTarget *)((char *)this + 88);
@@ -374,7 +374,7 @@ LABEL_9:
       v105 = 4LL;
       v107 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DIRTYREGIONEVENT,
         v20,
         7u,
@@ -399,7 +399,7 @@ LABEL_9:
     v29 = *((_QWORD *)this + 11);
     *(_OWORD *)v89 = 0LL;
     v90 = 0LL;
-    v30 = *(const struct CMILMatrix *(__fastcall **)(CLegacyRenderTarget *__hidden))(v29 + 64);
+    v30 = *(const struct CMILMatrix *(__fastcall **)(CLegacyRenderTarget *))(v29 + 64);
     if ( v30 == CLegacyRenderTarget::GetDeviceTransform )
     {
       Transform = CMonitorTransform::GetTransform(
@@ -578,7 +578,7 @@ LABEL_26:
     v93 = &v87;
     v94 = 8LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_RENDEREVENT_Stop,
       v20,
       2u,

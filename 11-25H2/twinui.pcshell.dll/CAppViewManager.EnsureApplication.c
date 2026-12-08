@@ -101,7 +101,7 @@ __int64 __fastcall CAppViewManager::EnsureApplication(
           if ( v17 )
           {
             LOBYTE(v16) = 1;
-            (*(void (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*a3 + 552LL))(*a3, v16);
+            (*(void (__fastcall **)(struct IImmersiveApplicationInternal *, __int64))(*(_QWORD *)*a3 + 552LL))(*a3, v16);
             CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v22);
             CAutoApplicationCreationResourceGuarantee::~CAutoApplicationCreationResourceGuarantee((CAutoApplicationCreationResourceGuarantee *)&v27);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
@@ -127,8 +127,7 @@ __int64 __fastcall CAppViewManager::EnsureApplication(
                 v7 = v18;
                 if ( v18 >= 0 )
                 {
-                  v18 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, RTL_SRWLOCK *, _QWORD, _QWORD))(**((_QWORD **)this + 15)
-                                                                                                 + 152LL))(
+                  v18 = (*(__int64 (__fastcall **)(_QWORD, struct IImmersiveApplicationInternal *, RTL_SRWLOCK *, _QWORD, _QWORD))(**((_QWORD **)this + 15) + 152LL))(
                           *((_QWORD *)this + 15),
                           *a3,
                           v22,

@@ -18,7 +18,7 @@ bool __fastcall CmpFindHiveSubKey(
         unsigned __int64 *a4,
         _DWORD *a5)
 {
-  char v5; // bl
+  bool v5; // bl
   unsigned int v8; // r14d
   unsigned int v10; // edi
   __int128 *v11; // r8
@@ -35,7 +35,7 @@ bool __fastcall CmpFindHiveSubKey(
   if ( a3 && *(_WORD *)a3 )
   {
     *(_OWORD *)v16 = *a3;
-    if ( !CmpGetNextName(v16, (__int64)&String2, &v17) )
+    if ( !CmpGetNextName(v16, &String2, &v17) )
     {
       return v5;
     }

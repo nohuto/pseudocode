@@ -29,11 +29,11 @@ void __fastcall LogonHoursDisplayWarning(HKEY *a1, int a2, int a3)
   if ( v8 )
   {
     WLEventWrite(&WLEvt_LogonHoursExpiryWarning_Info, a2, a3);
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x4Du, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x4Du, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
   }
   else
@@ -54,28 +54,19 @@ void __fastcall LogonHoursDisplayWarning(HKEY *a1, int a2, int a3)
     v5 = WlRemindersDisplay(4, (unsigned __int16 *)v7, 0LL, 0);
     if ( v5 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_D(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x4Eu,
-          (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
-          v5);
+        WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x4Eu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, v5);
       }
     }
-    else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-           && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+           && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(v6) = a3;
-      WPP_SF_ll(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x4Fu,
-        (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
-        a2,
-        v6);
+      WPP_SF_ll(WPP_GLOBAL_Control->Logger, 0x4Fu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, a2, v6);
     }
   }
 }

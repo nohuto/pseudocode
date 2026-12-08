@@ -19,7 +19,7 @@
 unsigned __int64 __fastcall HsaIommuSendCommand(unsigned __int64 *a1, unsigned __int64 *a2, int a3)
 {
   unsigned __int8 CurrentIrql; // si
-  _QWORD *v7; // rdx
+  struct _KLOCK_ENTRY *v7; // rdx
   unsigned __int64 v8; // r8
   unsigned __int64 v9; // rbx
   unsigned int v10; // eax
@@ -55,7 +55,7 @@ unsigned __int64 __fastcall HsaIommuSendCommand(unsigned __int64 *a1, unsigned _
     LockHandle.LockQueue.Lock = a1 + 19;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v7 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)a1 + 19, (__int64)&LockHandle);
+      v7 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)a1 + 19, (__int64)&LockHandle);
       if ( v7 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v7);

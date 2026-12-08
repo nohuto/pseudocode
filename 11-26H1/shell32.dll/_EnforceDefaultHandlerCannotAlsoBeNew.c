@@ -23,9 +23,9 @@ __int64 __fastcall _EnforceDefaultHandlerCannotAlsoBeNew(const unsigned __int16 
          a1,
          &v6) >= 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)&WPP_d0e3f207877f30507f8dfac6107936a0_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_d0e3f207877f30507f8dfac6107936a0_Traceguids);
     }
     return (*(unsigned int (__fastcall **)(struct IAutoplayHandlerList *, _QWORD))(*(_QWORD *)a2 + 56LL))(a2, v6);
   }

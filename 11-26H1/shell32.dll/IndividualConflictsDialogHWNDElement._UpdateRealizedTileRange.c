@@ -25,7 +25,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_UpdateRealizedTileRang
   __int64 v4; // r8
   unsigned int v5; // ecx
   unsigned int v6; // esi
-  _UNKNOWN **v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   int v8; // edi
   unsigned int v9; // ebp
   unsigned int v10; // eax
@@ -57,13 +57,13 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_UpdateRealizedTileRang
   {
     v6 = 0;
   }
-  v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v7 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v20 = v6;
     v19 = *((_DWORD *)this + 105);
-    WPP_SF_DDD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x37u, v4, a2, v19, v20, v21);
-    v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_DDD(WPP_GLOBAL_Control->Logger, 0x37u, v4, a2, v19, v20, v21);
+    v7 = WPP_GLOBAL_Control;
   }
   v8 = *((_DWORD *)this + 104);
   if ( v8 && (v9 = *((_DWORD *)this + 105), v10 = v8 + v9 - 1, v10 >= v6) && (v11 = v6 + v8 - 1, v11 >= v9) )
@@ -80,9 +80,9 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_UpdateRealizedTileRang
     v13 = v10 - v12;
     if ( v10 - v12 + 1 == v8 )
     {
-      if ( v7 != &WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 8) != 0 )
+      if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 8) != 0 )
       {
-        WPP_SF_((__int64)v7[2], 0x39u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+        WPP_SF_(v7->Logger, 0x39u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
       }
       v14 = 1;
       goto LABEL_33;
@@ -97,19 +97,19 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_UpdateRealizedTileRang
       goto LABEL_35;
     }
     v15 = v8 - (v13 + 1);
-    if ( v7 != &WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 8) != 0 )
+    if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 8) != 0 )
     {
       LODWORD(v18) = v9;
-      WPP_SF_Dd((__int64)v7[2], 0x3Au, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v15, v18);
+      WPP_SF_Dd(v7->Logger, 0x3Au, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v15, v18);
     }
     v16 = IndividualConflictsDialogHWNDElement::_RotateAndReuseRealizedTilesByConflictRange(this, v9, v15);
   }
   else
   {
-    if ( v7 != &WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 8) != 0 )
+    if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 8) != 0 )
     {
       LODWORD(v18) = v6;
-      WPP_SF_Dd((__int64)v7[2], 0x38u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v8, v18);
+      WPP_SF_Dd(v7->Logger, 0x38u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v8, v18);
     }
     *((_DWORD *)this + 105) = v6;
     v16 = IndividualConflictsDialogHWNDElement::_ResetAndRequestTileContentByTileRange(
@@ -125,11 +125,11 @@ LABEL_33:
     IndividualConflictsDialogHWNDElement::_UpdateSpacerHeights(this);
     goto LABEL_38;
   }
-  v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+  v7 = WPP_GLOBAL_Control;
 LABEL_35:
-  if ( v7 != &WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 2) != 0 )
+  if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 2) != 0 )
   {
-    WPP_SF_d((__int64)v7[2], 0x3Bu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v14);
+    WPP_SF_d(v7->Logger, 0x3Bu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v14);
   }
 LABEL_38:
   DirectUI::AutoDefer::EndDefer((DirectUI::AutoDefer *)&v21);

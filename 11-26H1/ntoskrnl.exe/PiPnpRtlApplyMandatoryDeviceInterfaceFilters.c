@@ -93,7 +93,7 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceInterfaceFilters(
         }
       }
     }
-    ObjectPropertyWorker = PnpGetObjectPropertyWorker(v10, a2, 3, v21, v22, (__int64)v23, v24, v25, v26, p_i, v29);
+    ObjectPropertyWorker = PnpGetObjectPropertyWorker(v10, a2, 3, v21, v22, v23, v24, v25, v26, p_i, v29);
     v13 = ObjectPropertyWorker;
     if ( v11 )
     {

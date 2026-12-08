@@ -13,7 +13,7 @@ ULONG __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GU
         __int64 a3,
         __int64 a4,
         const WCHAR **a5,
-        __int64 *a6)
+        PROPVARIANT *a6)
 {
   int v7; // ecx
   const WCHAR *v8; // rcx
@@ -27,7 +27,7 @@ ULONG __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GU
   const WCHAR *v17; // [rsp+70h] [rbp+7h]
   int v18; // [rsp+78h] [rbp+Fh]
   int v19; // [rsp+7Ch] [rbp+13h]
-  __int64 *v20; // [rsp+80h] [rbp+17h]
+  LARGE_INTEGER *p_hVal; // [rsp+80h] [rbp+17h]
   __int64 v21; // [rsp+88h] [rbp+1Fh]
   __int64 v22; // [rsp+90h] [rbp+27h]
   int v23; // [rsp+98h] [rbp+2Fh]
@@ -35,9 +35,9 @@ ULONG __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GU
 
   v21 = 2LL;
   v24 = 0;
-  v7 = 4 * *((unsigned __int16 *)a6 + 4);
-  v20 = a6 + 1;
-  v22 = *a6;
+  v7 = 4 * a6->uiVal;
+  p_hVal = &a6->hVal;
+  v22 = *(_QWORD *)&a6->vt;
   v23 = v7;
   v8 = *a5;
   if ( *a5 )

@@ -41,7 +41,7 @@ void __fastcall DxgMonitor::EdidMonitorDescriptor::SerializeToBuffer(
     *(_DWORD *)((char *)a2 + v6 + 8) = *(_DWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 8 * v5) + 12LL);
     ConvertMonitorCapablitiesOrigin(
       *(_DWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 8 * v5) + 8LL),
-      (struct _DMM_MONITORDESCRIPTORSET_SERIALIZATION *)((char *)a2 + v6 + 12));
+      (struct _D3DKMDT_MONITOR_FREQUENCY_RANGE *)((char *)a2 + v6 + 12));
     v7 = *(_QWORD *)(*((_QWORD *)this + 2) + 8 * v5);
     v5 = (unsigned int)(v5 + 1);
     *(_OWORD *)((char *)a2 + v6 + 16) = *(_OWORD *)(v7 + 24);

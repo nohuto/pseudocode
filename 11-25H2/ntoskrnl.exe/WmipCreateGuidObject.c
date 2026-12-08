@@ -45,7 +45,7 @@ __int64 __fastcall WmipCreateGuidObject(__int128 *a1, int a2, _OWORD *a3, _QWORD
   v8 = *((_QWORD *)a1 + 2);
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString_8, (PCWSTR)(*(_QWORD *)(v8 + 8) + 18LL));
-  GuidSecurityDescriptor = WmipGetGuidSecurityDescriptor((__int64)&DestinationString_8, &P);
+  GuidSecurityDescriptor = WmipGetGuidSecurityDescriptor(&DestinationString_8, &P);
   if ( GuidSecurityDescriptor >= 0 )
   {
     v10 = a1[1];

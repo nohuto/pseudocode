@@ -33,9 +33,9 @@ const void *__fastcall detail::vector_facade<CDrawListEntryBuilder::PrimitiveSub
   unsigned __int64 v16; // rdi
   LPVOID v17; // rbx
   __int64 v18; // r8
-  _QWORD *v19; // rdx
-  _QWORD *v20; // rcx
-  _QWORD *v21; // rdx
+  detail::liberal_expansion_policy *v19; // rdx
+  detail::liberal_expansion_policy *v20; // rcx
+  detail::liberal_expansion_policy *v21; // rdx
   __int128 v22; // [rsp+20h] [rbp-60h] BYREF
   __int64 v23; // [rsp+30h] [rbp-50h]
   __int128 v24; // [rsp+40h] [rbp-40h] BYREF
@@ -61,7 +61,7 @@ const void *__fastcall detail::vector_facade<CDrawListEntryBuilder::PrimitiveSub
     v17 = operator new[](saturated_mul(v16, 0x18uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v24, (__int64)v17, v15);
     v18 = *((_QWORD *)a1 + 1);
-    v19 = *(_QWORD **)a1;
+    v19 = *(detail::liberal_expansion_policy **)a1;
     v22 = v24;
     v23 = v25;
     std::uninitialized_move<std::move_iterator<D2D1::Matrix3x2F *>,stdext::checked_array_iterator<D2D1::Matrix3x2F *>>(
@@ -69,17 +69,17 @@ const void *__fastcall detail::vector_facade<CDrawListEntryBuilder::PrimitiveSub
       v19,
       v18,
       &v22);
-    v20 = *(_QWORD **)a1;
+    v20 = *(detail::liberal_expansion_policy **)a1;
     *(_QWORD *)a1 = v17;
     v27 = 0LL;
-    if ( v20 == (_QWORD *)((char *)a1 + 24) )
+    if ( v20 == (detail::liberal_expansion_policy *)((char *)a1 + 24) )
     {
       v20 = 0LL;
     }
     operator delete(v20);
-    v21 = *(_QWORD **)a1;
+    v21 = *(detail::liberal_expansion_policy **)a1;
     *((_QWORD *)a1 + 1) = *(_QWORD *)a1 + 24 * v15;
-    *((_QWORD *)a1 + 2) = &v21[3 * v16];
+    *((_QWORD *)a1 + 2) = (char *)v21 + 24 * v16;
     std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(&v27);
   }
   v6 = *(_QWORD *)a1;

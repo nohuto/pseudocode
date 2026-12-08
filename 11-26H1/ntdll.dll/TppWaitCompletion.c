@@ -32,16 +32,16 @@ int __fastcall TppWaitCompletion(_TP_CALLBACK_INSTANCE *a1, __int64 a2, __int64 
   char v16; // r15
   __int64 v17; // r13
   _BYTE *v18; // rcx
-  _QWORD *v19; // rcx
+  _QWORD *Value; // rcx
   __int64 v20; // r8
-  __int64 *v21; // r8
+  _RTL_SRWLOCK *v21; // r8
   __int64 v22; // rax
   _QWORD *v23; // rdx
   _QWORD *v24; // rdx
   __int64 v25; // r9
   _QWORD *v26; // r11
   __int64 v27; // r8
-  __int64 *v28; // r8
+  _RTL_SRWLOCK *v28; // r8
   __int64 v29; // rax
   _QWORD *v30; // rcx
   _QWORD *v31; // rcx
@@ -119,41 +119,41 @@ LABEL_8:
     RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)v3);
     goto LABEL_8;
   }
-  v19 = (_QWORD *)(a3 + 248);
+  Value = (_QWORD *)(a3 + 248);
   v20 = 17LL;
   if ( !v16 )
   {
     v20 = 32LL;
   }
-  v21 = (__int64 *)&v14[v20];
-  if ( v19 == (_QWORD *)*v21 )
+  v21 = &v14[v20];
+  if ( Value == (_QWORD *)v21->Value )
   {
-    v19 = (_QWORD *)*v21;
+    Value = (_QWORD *)v21->Value;
   }
   else
   {
-    v22 = *v19;
-    if ( *(_QWORD **)(*v19 + 8LL) != v19
-      || (v23 = *(_QWORD **)(a3 + 256), (_QWORD *)*v23 != v19)
+    v22 = *Value;
+    if ( *(_QWORD **)(*Value + 8LL) != Value
+      || (v23 = *(_QWORD **)(a3 + 256), (_QWORD *)*v23 != Value)
       || (*v23 = v22,
           *(_QWORD *)(v22 + 8) = v23,
           v24 = (_QWORD *)(a3 + 264),
-          *(_QWORD *)(a3 + 256) = v19,
-          *v19 = v19,
+          *(_QWORD *)(a3 + 256) = Value,
+          *Value = Value,
           v25 = *(_QWORD *)(a3 + 264),
           *(_QWORD *)(v25 + 8) != a3 + 264) )
     {
 LABEL_31:
       __fastfail(3u);
     }
-    v34 = (_QWORD *)*v21;
+    v34 = (_QWORD *)v21->Value;
     *v34 = v25;
     v34[1] = v24;
     *(_QWORD *)(v25 + 8) = v34;
     *v24 = v34;
-    *v21 = (__int64)v19;
+    v21->Value = (unsigned __int64)Value;
   }
-  v19[4] = 0LL;
+  Value[4] = 0LL;
   TppPHExtractMin(v21);
   v26 = (_QWORD *)(a3 + 288);
   v27 = 16LL;
@@ -161,10 +161,10 @@ LABEL_31:
   {
     v27 = 31LL;
   }
-  v28 = (__int64 *)&v14[v27];
-  if ( v26 == (_QWORD *)*v28 )
+  v28 = &v14[v27];
+  if ( v26 == (_QWORD *)v28->Value )
   {
-    v26 = (_QWORD *)*v28;
+    v26 = (_QWORD *)v28->Value;
   }
   else
   {
@@ -188,12 +188,12 @@ LABEL_31:
     {
       goto LABEL_31;
     }
-    v33 = (_QWORD *)*v28;
+    v33 = (_QWORD *)v28->Value;
     *v33 = v32;
     v33[1] = v31;
     *(_QWORD *)(v32 + 8) = v33;
     *v31 = v33;
-    *v28 = (__int64)v26;
+    v28->Value = (unsigned __int64)v26;
   }
   v26[4] = 0LL;
   TppPHExtractMin(v28);

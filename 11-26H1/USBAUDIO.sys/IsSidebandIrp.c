@@ -6,13 +6,13 @@
  *     WPP_RECORDER_AND_TRACE_SF_
  */
 
-__int64 __fastcall IsSidebandIrp(_DEVICE_OBJECT *a1, __int64 a2)
+__int64 __fastcall IsSidebandIrp(_DEVICE_OBJECT *a1, PIRP a2)
 {
-  unsigned __int8 *v2; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdi
   unsigned int v3; // esi
   PKSDEVICE DeviceForDeviceObject; // rbx
   char *Context; // rbx
-  __int64 v7; // rbp
+  PFILE_OBJECT FileObject; // rbp
   KSPIN_LOCK *v8; // rdi
   KIRQL v9; // al
   _QWORD **v10; // rbx
@@ -20,7 +20,7 @@ __int64 __fastcall IsSidebandIrp(_DEVICE_OBJECT *a1, __int64 a2)
   char v12; // dl
   __int64 v13; // [rsp+20h] [rbp-28h]
 
-  v2 = *(unsigned __int8 **)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v3 = 0;
   DeviceForDeviceObject = KsGetDeviceForDeviceObject(a1);
   if ( !DeviceForDeviceObject )
@@ -42,22 +42,22 @@ __int64 __fastcall IsSidebandIrp(_DEVICE_OBJECT *a1, __int64 a2)
     }
     return 0LL;
   }
-  if ( !*v2 )
+  if ( !CurrentStackLocation->MajorFunction )
   {
-    return RtlCompareUnicodeString((PCUNICODE_STRING)(*((_QWORD *)v2 + 6) + 88LL), &String2, 1u) == 0;
+    return RtlCompareUnicodeString(&CurrentStackLocation->FileObject->FileName, &String2, 1u) == 0;
   }
-  if ( *v2 != 2 && (unsigned int)*v2 - 14 >= 2 )
+  if ( CurrentStackLocation->MajorFunction != 2 && (unsigned int)CurrentStackLocation->MajorFunction - 14 >= 2 )
   {
     return 0LL;
   }
   Context = (char *)DeviceForDeviceObject->Context;
-  v7 = *((_QWORD *)v2 + 6);
+  FileObject = CurrentStackLocation->FileObject;
   v8 = (KSPIN_LOCK *)(Context + 960);
   v9 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)Context + 120);
   v10 = (_QWORD **)(Context + 944);
   for ( i = *v10; i != v10; i = (_QWORD *)*i )
   {
-    if ( *(i - 1) == v7 )
+    if ( (PFILE_OBJECT)*(i - 1) == FileObject )
     {
       v3 = 1;
       break;

@@ -113,7 +113,7 @@ void __fastcall PopDiagTraceIrpFinishTelemetry(__int64 a1)
       v16 = (int *)(v3 + 188);
       if ( !*(_DWORD *)(v3 + 188) )
       {
-        DeviceThatFailedIrp = IoFindDeviceThatFailedIrp(a1);
+        DeviceThatFailedIrp = IoFindDeviceThatFailedIrp((IRP *)a1);
         PopDiagGetDriverName(DeviceThatFailedIrp, v47);
       }
     }

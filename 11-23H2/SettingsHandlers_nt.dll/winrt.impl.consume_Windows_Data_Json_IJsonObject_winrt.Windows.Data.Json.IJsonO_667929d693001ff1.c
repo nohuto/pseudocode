@@ -9,13 +9,16 @@
  */
 
 __int64 __fastcall winrt::impl::consume_Windows_Data_Json_IJsonObject<winrt::Windows::Data::Json::IJsonObject>::SetNamedValue(
-        _QWORD *a1,
+        struct IUnknown *a1,
         _QWORD *a2,
         _QWORD *a3)
 {
   __int64 result; // rax
 
-  result = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD))(*(_QWORD *)*a1 + 56LL))(*a1, *a2, *a3);
+  result = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD, _QWORD))a1->lpVtbl->QueryInterface + 7))(
+             a1->lpVtbl,
+             *a2,
+             *a3);
   if ( (int)result < 0 )
   {
     winrt::throw_hresult(result);

@@ -15,7 +15,7 @@
 __int64 __fastcall BuildPropList(__int64 a1, volatile void *a2, unsigned int a3, _DWORD *a4)
 {
   int v7; // r13d
-  unsigned __int64 v8; // rsi
+  char *v8; // rsi
   __int64 v9; // rdx
   __int64 v10; // r14
   unsigned int v12; // r15d
@@ -29,7 +29,7 @@ __int64 __fastcall BuildPropList(__int64 a1, volatile void *a2, unsigned int a3,
   v15 = 0;
   v7 = 0;
   Length = 16LL * a3;
-  v8 = (unsigned __int64)a2 + Length - 16;
+  v8 = (char *)a2 + Length - 16;
   SharedUserCritOnly::DomainShared<>::DomainExclusive<>::ObjectLock<tagObjLock>::ObjectLock<tagObjLock>(
     (__int64)v18,
     *(tagObjLock **)(a1 + 144));
@@ -48,7 +48,7 @@ __int64 __fastcall BuildPropList(__int64 a1, volatile void *a2, unsigned int a3,
       {
         break;
       }
-      if ( (unsigned __int64)a2 + 16 * v7 > v8 )
+      if ( (char *)a2 + 16 * v7 > v8 )
       {
         v7 = 0;
         v12 = -1073741789;

@@ -64,7 +64,7 @@ __int64 __fastcall VrpHandleIoctlInitializeJobForVreg(
   {
     goto LABEL_33;
   }
-  JobSilo = ObCreateObjectEx(0, (_DWORD *)VrpJobContextType, 0LL, 1, Tag, 96, 0, 0, &Object, 0LL);
+  JobSilo = ObCreateObjectEx(0, (POBJECT_TYPE)VrpJobContextType, 0LL, 1, Tag, 96, 0, 0, &Object, 0LL);
   if ( JobSilo < 0 )
   {
     v8 = Object;

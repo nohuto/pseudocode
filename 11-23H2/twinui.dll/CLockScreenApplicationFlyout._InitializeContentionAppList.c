@@ -45,7 +45,7 @@ __int64 __fastcall CLockScreenApplicationFlyout::_InitializeContentionAppList(
 
   v24 = a3;
   v23 = a2;
-  if ( (unsigned int)(LoadStringW(&_ImageBase, 0x28D8u, (LPWSTR)this + 45, 260) - 1) > 0x103 )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x28D8u, (LPWSTR)this + 45, 260) - 1) > 0x103 )
   {
     return (unsigned int)-2147024774;
   }

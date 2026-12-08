@@ -15,11 +15,11 @@ __int64 __fastcall CAudioSession::GetMeteringChannelCount(CAudioSession *this, u
   __int64 i; // rcx
   unsigned int v7; // edx
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Cu, (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids, 0LL);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x1Cu, (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids, 0LL);
   }
   v4 = 0;
   v5 = 0;
@@ -39,15 +39,11 @@ __int64 __fastcall CAudioSession::GetMeteringChannelCount(CAudioSession *this, u
     {
       LeaveCriticalSection((LPCRITICAL_SECTION)((char *)this + 64));
     }
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Du,
-        (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
-        v5);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids, v5);
     }
     *a2 = v5;
   }

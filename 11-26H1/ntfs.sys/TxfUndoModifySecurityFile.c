@@ -47,7 +47,7 @@ void __fastcall TxfUndoModifySecurityFile(
   int v30; // eax
   const CLFS_LSN *v31; // rcx
   CLFS_LSN *v32; // rbx
-  __int64 Internal; // rax
+  ULONGLONG Internal; // rax
   int v34; // [rsp+20h] [rbp-A8h]
   __int64 v35; // [rsp+70h] [rbp-58h] BYREF
   __int64 v36; // [rsp+78h] [rbp-50h] BYREF

@@ -26,7 +26,7 @@ __int64 __fastcall CSplashScreen::add_Dismissed(CSplashScreen *this, IUnknown *a
 
   v5 = Windows::Internal::GitEventSource<Windows::Foundation::ITypedEventHandler<Windows::ApplicationModel::Activation::SplashScreen *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<-2>>::Add(
          (__int64)this + 72,
-         (__int64)a2,
+         a2,
          a3);
   if ( v5 >= 0 )
   {

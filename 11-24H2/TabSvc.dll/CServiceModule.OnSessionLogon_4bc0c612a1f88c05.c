@@ -37,7 +37,7 @@ void __fastcall CServiceModule::OnSessionLogon(CServiceModule *this, ULONG a2)
   __int64 v9; // r8
   __int64 v10; // r9
   struct CPenSession *v11; // rbx
-  struct _GUID *v12; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v12; // rcx
   unsigned __int16 v13; // dx
   int v14[2]; // [rsp+20h] [rbp-30h]
   const wchar_t *v15; // [rsp+40h] [rbp-10h] BYREF
@@ -46,10 +46,11 @@ void __fastcall CServiceModule::OnSessionLogon(CServiceModule *this, ULONG a2)
   int v18; // [rsp+A8h] [rbp+58h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl);
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x66u,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::OnSessionLogon");
@@ -150,7 +151,8 @@ LABEL_32:
         goto LABEL_32;
       }
       v12 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control[1].Data4[4] & 0x10) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
       {
 LABEL_38:
         CServiceModule::_RemovePenProcessesWorker(this, 1, 40, a2);
@@ -166,7 +168,8 @@ LABEL_38:
         goto LABEL_32;
       }
       v12 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control[1].Data4[4] & 0x10) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
       {
         goto LABEL_38;
       }
@@ -174,7 +177,7 @@ LABEL_38:
     }
     v14[0] = a2;
     WPP_SF_sd(
-      *(_QWORD *)&v12[1].Data1,
+      v12->Logger,
       v13,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::OnSessionLogon",
@@ -182,10 +185,11 @@ LABEL_38:
     goto LABEL_38;
   }
 LABEL_44:
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x69u,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::OnSessionLogon");

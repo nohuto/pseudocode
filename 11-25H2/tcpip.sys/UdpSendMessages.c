@@ -39,7 +39,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   __int64 *v14; // rbx
   unsigned int v15; // ecx
   __int128 v16; // xmm0
-  char v17; // dl
+  __int64 v17; // rdx
   USHORT v18; // r8
   KSPIN_LOCK v19; // rax
   int v20; // ecx
@@ -80,7 +80,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   __int64 v55; // r8
   KSPIN_LOCK v56; // rcx
   __int64 v57; // rax
-  __int64 (__fastcall *v58)(); // rax
+  char (__fastcall *v58)(_QWORD *); // rax
   __int64 v59; // rcx
   char v60; // al
   __int64 v61; // rcx
@@ -361,7 +361,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
           v16 = *((_OWORD *)SpinLock + 23);
           LOWORD(v125) = *((_WORD *)SpinLock + 141);
           v15 >>= 20;
-          v17 = (BYTE2(v125) | 1) ^ (v15 ^ (BYTE2(v125) | 1)) & 2;
+          v17 = (BYTE2(v125) | 1) ^ ((unsigned __int8)v15 ^ (BYTE2(v125) | 1)) & 2u;
           BYTE2(v125) = v17 ^ (v15 ^ v17) & 4;
           *(_OWORD *)&v124[8] = v16;
           KeReleaseInStackQueuedSpinLockFromDpcLevel(&v119);
@@ -757,7 +757,7 @@ LABEL_31:
       v114 = *(_QWORD **)(v56 + 40);
       v57 = *(_QWORD *)(v56 + 48);
       v117 = 0LL;
-      v58 = *(__int64 (__fastcall **)())(v57 + 160);
+      v58 = *(char (__fastcall **)(_QWORD *))(v57 + 160);
       if ( v58 == IpNlpValidateLocalAddress )
       {
         if ( (*(_BYTE *)(v32 + 56) & 0x20) != 0 )
@@ -771,7 +771,7 @@ LABEL_31:
           {
             v73 = *(_QWORD **)(v101 + 8);
             if ( *(_DWORD *)(v73[6] + 12LL) == 24
-              && IppIsEphemeralAddressCandidate(*(int **)(*v73 + 40LL), **(int ***)(v101 + 16)) )
+              && IppIsEphemeralAddressCandidate(*(int **)(*v73 + 40LL), **(IN_ADDR ***)(v101 + 16)) )
             {
               IppFindOrCreateLocalEphemeralAddress(v75, v74, &AddressInScope);
               v71 = AddressInScope;

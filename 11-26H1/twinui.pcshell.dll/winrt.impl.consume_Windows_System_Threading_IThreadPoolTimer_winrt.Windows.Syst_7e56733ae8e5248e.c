@@ -38,8 +38,9 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-signed int *__fastcall winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel(
-        __int64 *a1)
+signed int *winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel(
+        __int64 *a1,
+        ...)
 {
   __int64 v1; // rcx
   signed int v2; // eax

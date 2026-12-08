@@ -232,7 +232,7 @@ LABEL_10:
         v20 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v17, (__int64)&LockHandle);
         if ( v20 )
         {
-          KxWaitForLockOwnerShip((__int64)&LockHandle, v20);
+          KxWaitForLockOwnerShip(&LockHandle, v20);
           v15 = 0;
         }
         v16 = (char *)Object;
@@ -266,7 +266,7 @@ LABEL_10:
             v64[3] = v21;
             *((_QWORD *)v16 + 14) = v21;
             v64[1] = -1LL;
-            KeSetTimer2((__int64)(v16 + 424), v21, -v21, (__int64)v64);
+            KeSetTimer2((__int64)(v16 + 424), v21, -v21, (PEXT_SET_PARAMETERS)v64);
             v15 = 0;
           }
           goto LABEL_99;
@@ -386,7 +386,7 @@ LABEL_41:
       while ( 1 )
       {
         ++*v26;
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -445,7 +445,7 @@ LABEL_100:
               ExpLeaveWorkerFactoryAwayMode((__int64 *)v16);
             }
             ++*((_DWORD *)v16 + 100);
-            KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+            KxReleaseQueuedSpinLock(&LockHandle);
             v37 = LockHandle.OldIrql;
             if ( (_DWORD)KiIrqlFlags )
             {
@@ -491,7 +491,7 @@ LABEL_120:
       }
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
       {
-        KiReleaseQueuedSpinLockInstrumented((__int64 *)&LockHandle, retaddr);
+        KiReleaseQueuedSpinLockInstrumented(&LockHandle, retaddr);
         goto LABEL_130;
       }
       _m_prefetchw(&LockHandle);
@@ -505,7 +505,7 @@ LABEL_120:
                                     0LL,
                                     (signed __int64)&LockHandle) != &LockHandle )
       {
-        Next = KxWaitForLockChainValid((__int64 *)&LockHandle);
+        Next = KxWaitForLockChainValid(&LockHandle);
 LABEL_127:
         LockHandle.LockQueue.Next = 0LL;
         Lock = (unsigned __int8)LockHandle.LockQueue.Lock;

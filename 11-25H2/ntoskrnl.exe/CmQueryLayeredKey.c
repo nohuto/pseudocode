@@ -40,9 +40,9 @@ __int64 __fastcall CmQueryLayeredKey(__int64 a1, int a2, unsigned int *a3, unsig
   __int64 v18; // rbx
   unsigned int v19; // eax
   int v20; // r9d
-  BOOL v21; // r12d
+  _BOOL8 v21; // r12
   int v22; // eax
-  int v23; // r12d
+  BOOL v23; // r12d
   int v24; // ecx
   unsigned int v25; // ebx
   int v26; // eax
@@ -75,7 +75,7 @@ __int64 __fastcall CmQueryLayeredKey(__int64 a1, int a2, unsigned int *a3, unsig
   v27 = 1;
   if ( a2 == 3 )
   {
-    if ( CmpIsKeyDeletedForKeyBody(a1, 0LL) && (*(_DWORD *)(a1 + 48) & 1) != 0 )
+    if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, 0LL) && (*(_DWORD *)(a1 + 48) & 1) != 0 )
     {
       started = -1073740763;
     }
@@ -102,7 +102,7 @@ __int64 __fastcall CmQueryLayeredKey(__int64 a1, int a2, unsigned int *a3, unsig
           }
           else
           {
-            started = CmpIsKeyDeletedForKeyBody(a1, 0LL) ? 0xC000017C : 0;
+            started = CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)a1, 0LL) ? 0xC000017C : 0;
           }
         }
         else

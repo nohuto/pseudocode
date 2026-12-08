@@ -11,14 +11,14 @@
 char __fastcall Shell32LoggingTelemetry::WinOldLowStorageNotify<unsigned long &,enum LOWDISK_STATE &,long &>(
         char *a1,
         int *a2,
-        int *a3)
+        struct _FILETIME *a3)
 {
   __int64 *v6; // rax
   _DWORD *v7; // rcx
   __int64 v8; // rcx
   __int64 v9; // r8
   __int64 v10; // r9
-  int v12; // [rsp+40h] [rbp-18h] BYREF
+  DWORD dwLowDateTime; // [rsp+40h] [rbp-18h] BYREF
   int v13; // [rsp+44h] [rbp-14h] BYREF
   __int64 v14; // [rsp+48h] [rbp-10h] BYREF
   char v15; // [rsp+78h] [rbp+20h] BYREF
@@ -32,7 +32,7 @@ char __fastcall Shell32LoggingTelemetry::WinOldLowStorageNotify<unsigned long &,
     LOBYTE(v6) = tlgKeywordOn((__int64)v7, 0x200000000000LL);
     if ( (_BYTE)v6 )
     {
-      v12 = *a3;
+      dwLowDateTime = a3->dwLowDateTime;
       v13 = *a2;
       v15 = *a1;
       v14 = 0x1000000LL;
@@ -43,7 +43,7 @@ char __fastcall Shell32LoggingTelemetry::WinOldLowStorageNotify<unsigned long &,
                      v10,
                      (__int64)&v15,
                      (__int64)&v13,
-                     (__int64)&v12,
+                     (__int64)&dwLowDateTime,
                      (__int64)&v14);
     }
   }

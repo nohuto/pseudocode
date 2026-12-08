@@ -27,7 +27,7 @@ void __fastcall CAppThumbnailWindow::DirectionChangeTriggerFiredHandler(
   __int64 v5; // r8
   __int64 v6; // r9
   _QWORD *v7; // rax
-  __int64 *v8; // rax
+  struct IUnknown *v8; // rax
   __int64 v9; // [rsp+20h] [rbp-20h] BYREF
   __int64 v10[3]; // [rsp+28h] [rbp-18h] BYREF
   __int64 v11; // [rsp+50h] [rbp+10h] BYREF
@@ -48,12 +48,12 @@ void __fastcall CAppThumbnailWindow::DirectionChangeTriggerFiredHandler(
     (__int64)v10,
     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 66);
   v7 = CAppThumbnailWindow::CreateTriggerConditionForDirectionChangeThreshold((__int64)this, &v9, v5, v6);
-  v8 = winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
-         &v12,
-         &v11,
-         v7,
-         v10);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 65, v8);
+  v8 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
+                            &v12,
+                            &v11,
+                            v7,
+                            v10);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 65, v8);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::~iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>((__int64)v10);

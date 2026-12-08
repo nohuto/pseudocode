@@ -45,7 +45,7 @@ char __fastcall xxxSizeOrMoveRect(struct MOVESIZEDATA *this, struct tagPOINT a2,
   unsigned __int64 v30; // [rsp+A0h] [rbp+8h] BYREF
   struct tagPOINT v31; // [rsp+A8h] [rbp+10h]
   struct tagRECT *v32; // [rsp+B0h] [rbp+18h]
-  _DWORD *v33; // [rsp+B8h] [rbp+20h]
+  unsigned int *v33; // [rsp+B8h] [rbp+20h]
 
   v33 = a4;
   v32 = a3;

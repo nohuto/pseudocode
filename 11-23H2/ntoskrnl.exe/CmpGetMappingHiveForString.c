@@ -17,7 +17,7 @@ __int64 __fastcall CmpGetMappingHiveForString(__m128i *a1, _QWORD *a2)
   char *v6; // rcx
   unsigned int v7; // esi
   __int64 v8; // r15
-  _WORD *v9; // rcx
+  UNICODE_STRING *v9; // rcx
 
   v4 = 0;
   v5 = CmpHashUnicodeComponent(a1);
@@ -26,7 +26,7 @@ __int64 __fastcall CmpGetMappingHiveForString(__m128i *a1, _QWORD *a2)
     && CmSIDMappingCacheHit < CmpSIDToHiveMappingCount
     && (v6 = (char *)CmpSIDToHiveMapping + 32 * CmSIDMappingCacheHit, *((_DWORD *)v6 + 4) == v5)
     && *(_WORD *)v6 == a1->m128i_i16[0]
-    && !(unsigned int)CmpCompareUnicodeString((__int64)v6, (__int64)a1, 0) )
+    && !(unsigned int)CmpCompareUnicodeString((UNICODE_STRING *)v6, (UNICODE_STRING *)a1, 0) )
   {
     *a2 = *((_QWORD *)CmpSIDToHiveMapping + 4 * CmSIDMappingCacheHit + 3);
   }
@@ -38,10 +38,10 @@ __int64 __fastcall CmpGetMappingHiveForString(__m128i *a1, _QWORD *a2)
       while ( 1 )
       {
         v8 = 32LL * v7;
-        v9 = (char *)CmpSIDToHiveMapping + v8;
+        v9 = (UNICODE_STRING *)((char *)CmpSIDToHiveMapping + v8);
         if ( *(_DWORD *)((char *)CmpSIDToHiveMapping + v8 + 16) == v5
-          && *v9 == a1->m128i_i16[0]
-          && !(unsigned int)CmpCompareUnicodeString((__int64)v9, (__int64)a1, 0) )
+          && v9->Length == a1->m128i_i16[0]
+          && !(unsigned int)CmpCompareUnicodeString(v9, (UNICODE_STRING *)a1, 0) )
         {
           break;
         }

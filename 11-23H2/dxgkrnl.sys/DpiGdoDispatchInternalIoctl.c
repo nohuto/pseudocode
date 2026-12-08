@@ -72,13 +72,13 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
   size_t Size; // [rsp+38h] [rbp-30h]
   _DWORD *v52; // [rsp+40h] [rbp-28h]
   int v53[4]; // [rsp+48h] [rbp-20h] BYREF
-  __int64 v54; // [rsp+B0h] [rbp+48h] BYREF
+  struct _DEVICE_OBJECT *v54; // [rsp+B0h] [rbp+48h] BYREF
   PIRP Irp; // [rsp+B8h] [rbp+50h]
   enum _D3DDDI_VIDEO_SIGNAL_SCANLINE_ORDERING v56; // [rsp+C0h] [rbp+58h] BYREF
   unsigned int v57; // [rsp+C8h] [rbp+60h] BYREF
 
   Irp = a2;
-  v54 = a1;
+  v54 = (struct _DEVICE_OBJECT *)a1;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v4 = *(_QWORD *)(a1 + 64);
   v5 = 0LL;
@@ -155,7 +155,7 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
         {
           LODWORD(v54) = 0;
           v56 = D3DDDI_VSSLO_UNINITIALIZED;
-          LODWORD(v7) = DpiAcquireCoreSyncAccessSafe(a1, 1);
+          LODWORD(v7) = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1);
           if ( (int)v7 < 0 )
           {
             goto LABEL_26;
@@ -165,11 +165,11 @@ __int64 __fastcall DpiGdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
                           *(_DWORD *)(v4 + 156),
                           (unsigned int *)&v54,
                           &v56);
-          DpiReleaseCoreSyncAccessSafe(a1, 1, v33);
+          DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1, v33);
           if ( (int)v7 >= 0 )
           {
             v34 = v56 == D3DDDI_VSSLO_PROGRESSIVE;
-            *UserBuffer = v54;
+            *UserBuffer = (_DWORD)v54;
             *((_BYTE *)UserBuffer + 4) = v34;
             goto LABEL_26;
           }
@@ -362,7 +362,7 @@ LABEL_20:
   UserBuffer = v52;
   v11 = *(char **)v53;
 LABEL_22:
-  v30 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v54 + 64) + 32LL) + 64LL);
+  v30 = *(_QWORD *)(*((_QWORD *)v54->DeviceExtension + 4) + 64LL);
   if ( *(_BYTE *)(v30 + 482) )
   {
     DpiEnableD3Requests(*(_QWORD *)(v30 + 24));

@@ -9,7 +9,7 @@
 unsigned __int64 __fastcall MiGetSlabCurrentTime(__int64 a1)
 {
   unsigned __int64 result; // rax
-  __int64 v2; // r11
+  unsigned __int64 v2; // r11
 
   LOBYTE(a1) = 1;
   result = KiQueryUnbiasedInterruptTime(a1);

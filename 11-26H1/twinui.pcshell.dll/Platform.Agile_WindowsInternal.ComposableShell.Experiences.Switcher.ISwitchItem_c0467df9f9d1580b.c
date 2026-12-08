@@ -18,5 +18,5 @@ __int64 __fastcall Platform::Agile<WindowsInternal::ComposableShell::Experiences
 {
   Platform::Agile<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,1>::Release((__int64)a1);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1 + 1);
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(*a1);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)*a1);
 }

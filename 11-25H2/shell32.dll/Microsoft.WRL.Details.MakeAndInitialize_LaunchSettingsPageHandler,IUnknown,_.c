@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<LaunchSettingsPage
   void *v2; // rax
   int CanCastTo; // edi
   volatile int *v4; // rax
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   BOOL IsEqualGUID; // eax
   _DWORD *v7; // r9
   __int64 v8; // rbx

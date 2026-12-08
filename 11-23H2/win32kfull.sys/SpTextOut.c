@@ -170,7 +170,7 @@ LABEL_13:
     {
       v14 = OffTextOut(
               (__int64 (__fastcall *)(__int64, struct _STROBJ *, __int64, struct _CLIPOBJ *, __int64, __int128 *, __int64, __int64, __int64, int))v23,
-              (int *)&v35,
+              &v35,
               (__int64)v20,
               v37,
               (__int64)v43,

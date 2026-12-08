@@ -6,7 +6,11 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CAudioProcessor::SetupInputConnectionsFromEndpoints(__int64 a1, _QWORD *a2, _QWORD *a3, __int64 a4)
+__int64 __fastcall CAudioProcessor::SetupInputConnectionsFromEndpoints(
+        __int64 a1,
+        _QWORD *a2,
+        _QWORD *a3,
+        struct AE_CURRENT_POSITION *a4)
 {
   _QWORD *v4; // rdi
   __int64 v7; // rbx
@@ -22,7 +26,7 @@ __int64 __fastcall CAudioProcessor::SetupInputConnectionsFromEndpoints(__int64 a
       *(_QWORD *)(v7 + 120),
       *(_QWORD *)(v7 + 104),
       0LL);
-    result = *(_QWORD *)(a4 + 24);
+    result = a4->hnsQPCPosition;
     *(_QWORD *)(*(_QWORD *)(v7 + 104) + 24LL) = result;
   }
   return result;

@@ -35,7 +35,7 @@ void __fastcall IppOptionalUpdateTosFieldOnFwdPkt(int *a1, __int64 a2)
         }
         else
         {
-          DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_QWORD *)(*(_QWORD *)(a2 + 8) + 8LL), 0x28u, 1);
+          DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_NET_BUFFER **)(*(_QWORD *)(a2 + 8) + 8LL), 0x28u, 1);
           if ( DataBufferIfSafe )
           {
             *(_DWORD *)DataBufferIfSafe = *(_DWORD *)DataBufferIfSafe & 0xFFFF3FF0 | _byteswap_ulong(NetBufferListTrafficClass << 22);

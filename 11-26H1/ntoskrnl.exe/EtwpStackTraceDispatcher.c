@@ -77,14 +77,14 @@ LABEL_19:
             v15 = HIWORD(a1[204]) & 7 | 0x18;
             if ( !_interlockedbittestandset((volatile signed __int32 *)(v7 + 120), v15)
               && (int)EtwpQueueApc(
-                        (int)a1 + 832,
-                        v7,
+                        (unsigned int **)a1 + 104,
+                        (struct _KTHREAD *)v7,
                         CurrentIrql,
-                        (unsigned int)EtwpStackWalkApc,
-                        (__int64)EtwpCancelStackWalkApc,
+                        (unsigned int *)EtwpStackWalkApc,
+                        (unsigned int *)EtwpCancelStackWalkApc,
                         0LL,
-                        a2[1],
-                        *a2) < 0 )
+                        (unsigned int *)a2[1],
+                        (unsigned int *)*a2) < 0 )
             {
               _interlockedbittestandreset((volatile signed __int32 *)(v7 + 120), v15);
             }

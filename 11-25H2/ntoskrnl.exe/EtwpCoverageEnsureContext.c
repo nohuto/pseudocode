@@ -217,7 +217,7 @@ LABEL_45:
       *(_QWORD *)EtwpCoverageContext + 104LL,
       -10000LL * (unsigned int)EtwpCoverageResetPeriod,
       10000LL * (unsigned int)EtwpCoverageResetPeriod,
-      v26);
+      (__int64)v26);
   }
   EtwpCoverageLockOwner = 0LL;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EtwpCoverageLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -233,7 +233,7 @@ LABEL_45:
       v27 = 0;
       dword_140E092A8 = TelemetryCoverageStringHashInternal(off_140E092A0, &v27);
     }
-    EtwTelemetryCoverageReport(&off_140E092A0);
+    EtwTelemetryCoverageReport((__int64)&off_140E092A0);
   }
   if ( EtwpCoverageCoreTracingEnabled && dword_140E09294 < SharedUserData.TelemetryCoverageRound )
   {
@@ -242,7 +242,7 @@ LABEL_45:
       v27 = 0;
       dword_140E09290 = TelemetryCoverageStringHashInternal(off_140E09288, &v27);
     }
-    EtwTelemetryCoverageReport(&off_140E09288);
+    EtwTelemetryCoverageReport((__int64)&off_140E09288);
   }
   v0 = 0;
   if ( v4 )

@@ -22,13 +22,13 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   __int64 v9; // rcx
   int v10; // ebx
   _QWORD *v11; // rax
-  volatile signed __int32 *v12; // rbx
+  __int64 **Ptr; // rbx
   __int64 *v13; // r15
   __int64 *i; // r14
   __int64 v15; // rdi
   RTL_SRWLOCK *v17; // [rsp+20h] [rbp-10h] BYREF
   RTL_SRWLOCK *v18; // [rsp+28h] [rbp-8h] BYREF
-  volatile signed __int32 *v19; // [rsp+70h] [rbp+40h] BYREF
+  RTL_SRWLOCK v19; // [rsp+70h] [rbp+40h] BYREF
   __int64 v20; // [rsp+80h] [rbp+50h]
   volatile signed __int32 *v21; // [rsp+88h] [rbp+58h] BYREF
 
@@ -38,7 +38,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   v21 = 0LL;
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 16));
   v8 = *(_QWORD **)a1;
-  v19 = 0LL;
+  v19.Ptr = 0LL;
   v18 = v4;
   if ( v8 )
   {
@@ -55,34 +55,32 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   if ( v10 >= 0 )
   {
     v11 = *(_QWORD **)a1;
-    v12 = v19;
+    Ptr = (__int64 **)v19.Ptr;
     if ( *(_QWORD *)a1 )
     {
       v13 = (__int64 *)v11[4];
       for ( i = (__int64 *)v11[2]; i != (__int64 *)v11[3]; ++i )
       {
         v15 = *v13;
-        Microsoft::WRL::ComPtr<IUnknown>::operator=(*((__int64 **)v12 + 3), *i);
+        Microsoft::WRL::ComPtr<IUnknown>::operator=(Ptr[3], *i);
         ++v13;
-        *(_QWORD *)(*((_QWORD *)v12 + 4) + 8 * ((__int64)(*((_QWORD *)v12 + 3) - *((_QWORD *)v12 + 2)) >> 3)) = v15;
-        *((_QWORD *)v12 + 3) += 8LL;
+        Ptr[4][Ptr[3] - Ptr[2]] = v15;
+        ++Ptr[3];
         v11 = *(_QWORD **)a1;
       }
     }
     *a4 = a2;
-    Microsoft::WRL::ComPtr<IUnknown>::operator=(*((__int64 **)v12 + 3), a2);
-    *(_QWORD *)(*((_QWORD *)v12 + 4) + 8 * ((__int64)(*((_QWORD *)v12 + 3) - *((_QWORD *)v12 + 2)) >> 3)) = v20;
-    *((_QWORD *)v12 + 3) += 8LL;
+    Microsoft::WRL::ComPtr<IUnknown>::operator=(Ptr[3], a2);
+    Ptr[4][Ptr[3] - Ptr[2]] = v20;
+    ++Ptr[3];
     AcquireSRWLockExclusive((PSRWLOCK)(a1 + 8));
     v17 = (RTL_SRWLOCK *)(a1 + 8);
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v21, (char *)a1);
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
-      (volatile signed __int32 **)a1,
-      (char *)&v19);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v21, (RTL_SRWLOCK *)a1);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((volatile signed __int32 **)a1, &v19);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v17);
     v10 = 0;
   }
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v19);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v19);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v18);
   Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v21);
   return (unsigned int)v10;

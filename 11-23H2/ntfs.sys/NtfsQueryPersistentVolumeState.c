@@ -49,7 +49,7 @@ __int64 __fastcall NtfsQueryPersistentVolumeState(_LIST_ENTRY *a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   NtfsDecodeFileObject(
     (__int64)a1,
-    (__int64)CurrentStackLocation->FileObject,
+    CurrentStackLocation->FileObject,
     (__int64)&v31,
     v29,
     (__int64)&v28,

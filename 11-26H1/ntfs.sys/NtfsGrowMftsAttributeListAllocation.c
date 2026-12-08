@@ -35,7 +35,7 @@ void __fastcall NtfsGrowMftsAttributeListAllocation(__int64 a1, __int64 a2)
   memset(v13, 0, 0x58uLL);
   v12 = 0LL;
   v4 = *(_QWORD *)(*(_QWORD *)(a2 + 48) + 184LL);
-  NtfsAcquireSharedFcb(a1, v4, 0LL, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, v4, 0LL, 0);
   if ( NtfsLookupInFileRecord(a1, v4, (_DWORD *)(v4 + 8), 32LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v13) )
   {
     v7 = (__int64 *)v13[0];

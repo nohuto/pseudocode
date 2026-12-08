@@ -59,7 +59,7 @@ void __fastcall XamlLauncher::ConsiderShowStartAutomatically(volatile signed __i
                       (volatile signed __int32 **)&v9)
         + 264) = 1;
         tip2::test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::~test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>((volatile signed __int32 **)&v9);
-        tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)this + 16);
+        tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)this + 16);
 LABEL_10:
         if ( v2 )
         {
@@ -77,9 +77,9 @@ LABEL_10:
         (const char *)(unsigned int)LastErrorFailHr);
     }
     StartWindowTelemetry::AutomaticStartInvokeRequested(v6);
-    (*(void (__fastcall **)(volatile signed __int32 *, char *))(*(_QWORD *)this[49] + 176LL))(
+    (*(void (__fastcall **)(volatile signed __int32 *, volatile signed __int32 **))(*(_QWORD *)this[49] + 176LL))(
       this[49],
-      (char *)this + 136);
+      this + 17);
     XamlLauncher::ShowStartView((__int64)(this + 3), 0xFu, 0);
     SHRegSetBOOL(
       HKEY_CURRENT_USER,

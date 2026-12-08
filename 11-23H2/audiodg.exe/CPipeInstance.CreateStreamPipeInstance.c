@@ -41,7 +41,7 @@ __int64 __fastcall CPipeInstance::CreateStreamPipeInstance(
         struct CPipeInstance **a7)
 {
   int v8; // r14d
-  BOOL v9; // r13d
+  _BOOL8 v9; // r13
   float v10; // xmm7_4
   int FxPropertyStore; // eax
   int v12; // eax
@@ -333,7 +333,7 @@ LABEL_24:
     if ( _bittest(&v24, i) )
     {
       v25 = *(GUID *)((char *)a3 + 164);
-      ATL::CComPtrBase<IPropertyStore>::CComPtrBase<IPropertyStore>(&v65, (__int64)v79);
+      ATL::CComPtrBase<IPropertyStore>::CComPtrBase<IPropertyStore>(&v65, v79);
       v8 |= 1u;
       v28 = v65;
       v26 = 1;

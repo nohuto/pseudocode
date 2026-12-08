@@ -131,9 +131,9 @@ __int64 __fastcall AlpcViewDestroyProcedure(__int64 a1)
     }
     if ( v1 )
     {
-      AlpcpDereferenceBlobEx(v1);
+      AlpcpDereferenceBlobEx(v1, 1);
     }
-    AlpcpDereferenceBlobEx(*(_QWORD *)(a1 + 16));
+    AlpcpDereferenceBlobEx(*(_QWORD *)(a1 + 16), 1);
     p_DirectoryTableBase = &(*v13)[3].DirectoryTableBase;
     v17 = KeAbPreAcquire((__int64)p_DirectoryTableBase, 0LL);
     v18 = v17;

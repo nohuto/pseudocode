@@ -13,7 +13,7 @@
 __int64 __fastcall MmTryIdentifyPage(unsigned __int64 a1, unsigned __int64 *a2)
 {
   unsigned __int8 CurrentIrql; // si
-  __int64 v5; // rdi
+  unsigned __int64 v5; // rdi
   unsigned int v6; // ebx
   __int64 v7; // rcx
 

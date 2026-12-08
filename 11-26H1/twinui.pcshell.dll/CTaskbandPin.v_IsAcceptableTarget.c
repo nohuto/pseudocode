@@ -48,12 +48,12 @@ __int64 __fastcall CTaskbandPin::v_IsAcceptableTarget(
   LPCITEMIDLIST v20; // rsi
   void *v21; // rbx
   int (__fastcall *v22)(void *, _QWORD, const GUID *, GUID *, struct IShellLinkW **); // rdi
-  struct IShellLinkW v23; // rax
+  struct IShellLinkWVtbl *lpVtbl; // rax
   unsigned int v24; // ebx
   struct IShellItem2 *v25; // rcx
   CPinnedList *v26; // rcx
   char v27; // bl
-  unsigned __int16 *v28; // rcx
+  const WCHAR *v28; // rcx
   HRESULT (__stdcall *QueryInterface)(IShellItem *, const IID *const, void **); // rax
   int v30; // eax
   int v31; // eax
@@ -220,11 +220,11 @@ LABEL_116:
         a3 = v58;
       }
       pidl = 0LL;
-      v23.lpVtbl = a3->lpVtbl;
+      lpVtbl = a3->lpVtbl;
       ppidl[0] = (LPITEMIDLIST)&pidl;
       ppidl[1] = 0LL;
       LOBYTE(v57) = 1;
-      Instance = ((__int64 (__fastcall *)(struct IShellLinkW *, LPITEMIDLIST *))v23.lpVtbl->GetIDList)(a3, &ppidl[1]);
+      Instance = ((__int64 (__fastcall *)(struct IShellLinkW *, LPITEMIDLIST *))lpVtbl->GetIDList)(a3, &ppidl[1]);
       wil::details::out_param_t<wistd::unique_ptr<_ITEMIDLIST __unaligned,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMIDLIST __unaligned,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)ppidl);
       if ( Instance >= 0 )
       {
@@ -300,7 +300,7 @@ LABEL_114:
         v28 = v65;
         if ( v44 )
         {
-          v28 = (unsigned __int16 *)pszStr1;
+          v28 = (const WCHAR *)pszStr1;
         }
         if ( !StrCmpNICW(v28, (LPCWSTR)ppidl, 10) )
         {

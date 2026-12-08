@@ -24,7 +24,7 @@ void __fastcall CPTPEngine::HandleTap(CPTPEngine *this, struct PTPInput *a2, str
   unsigned __int64 v9; // r9
   unsigned __int64 v10; // r8
   int ButtonForSimulatedPresses; // edx
-  LONG v12; // r9d
+  _BOOL8 v12; // r9
   bool v13; // zf
 
   v6 = (char *)this + 328 * (unsigned int)(a3->y % *((_DWORD *)this + 4));
@@ -66,7 +66,7 @@ void __fastcall CPTPEngine::HandleTap(CPTPEngine *this, struct PTPInput *a2, str
       return;
     }
     ButtonForSimulatedPresses = CPTPEngine::GetButtonForSimulatedPresses(this, (struct PTPEnginePointerNode *)a3);
-    v12 = 1;
+    LODWORD(v12) = 1;
     if ( !ButtonForSimulatedPresses )
     {
       ButtonForSimulatedPresses = 2;

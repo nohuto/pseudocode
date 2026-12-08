@@ -168,7 +168,7 @@ LABEL_24:
       *(_QWORD *)(a2 + 64) = v20;
       *v20 = v21;
       *(_QWORD *)(BugCheckParameter2 + 56) = v21;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       ExpAddFastOwnerEntryToThreadList(v42, v22, 0LL, a2);
       goto LABEL_34;
     }
@@ -197,7 +197,7 @@ LABEL_24:
       v41 = v8;
       RtlInsertHeadCircularList((__int64 *)(BugCheckParameter2 + 32), &v38);
       *(_BYTE *)(a2 + 19) = 1;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       ExpAddFastOwnerEntryToThreadList(v42, v32, 0LL, a2);
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -216,7 +216,7 @@ LABEL_24:
         }
       }
       __writecr8(v14);
-      ExpWaitForResource((_DWORD *)BugCheckParameter2, (__int64)&v38, 66116, 0LL);
+      ExpWaitForResource((PERESOURCE)BugCheckParameter2, (__int64)&v38, 66116, 0LL);
       *(_BYTE *)(a2 + 19) = 0;
       if ( v8 )
       {
@@ -230,7 +230,7 @@ LABEL_24:
   *(_BYTE *)(a2 + 17) &= 0xFAu;
   *(_BYTE *)(a2 + 16) = 0;
   *(_QWORD *)(a2 + 24) = 0LL;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
 LABEL_34:
   if ( (_DWORD)KiIrqlFlags )
   {

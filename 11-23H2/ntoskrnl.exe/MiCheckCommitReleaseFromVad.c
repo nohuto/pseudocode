@@ -17,7 +17,13 @@
  *     MiUnlockWorkingSetShared
  */
 
-__int64 __fastcall MiCheckCommitReleaseFromVad(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5, _QWORD *a6)
+__int64 __fastcall MiCheckCommitReleaseFromVad(
+        __int64 a1,
+        struct _EPROCESS *a2,
+        __int64 a3,
+        __int64 a4,
+        int a5,
+        _QWORD *a6)
 {
   unsigned __int64 v6; // r10
   __int64 v8; // rbp
@@ -56,7 +62,7 @@ __int64 __fastcall MiCheckCommitReleaseFromVad(__int64 a1, __int64 a2, __int64 a
   v12 = 8 * ((*(unsigned int *)(a4 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a4 + 33) << 32)) & 0xFFFFFFFFFLL)
       - 0x98000000000LL;
   v34 = v12;
-  v13 = MiLockWorkingSetShared(a3);
+  v13 = MiLockWorkingSetShared((_KPROCESS *)a3);
   for ( i = v13; v11 <= v12; v13 = i )
   {
     NextPageTable = MiGetNextPageTable(v11, v12, 0LL, v13, 0, &v30);
@@ -111,13 +117,13 @@ LABEL_34:
           {
             goto LABEL_48;
           }
-          if ( *(_QWORD *)(a2 + 1264) )
+          if ( a2->CloneRoot.Root )
           {
             if ( qword_140C65C00 && (v26 & 0x10) == 0 )
             {
               v26 &= ~qword_140C65C00;
             }
-            if ( MiLocateCloneAddress(a2, v26 >> 16) )
+            if ( MiLocateCloneAddress((__int64)a2, v26 >> 16) )
             {
               goto LABEL_48;
             }
@@ -182,13 +188,13 @@ LABEL_48:
       {
         goto LABEL_48;
       }
-      if ( !*(_QWORD *)(a2 + 1264) )
+      if ( !a2->CloneRoot.Root )
       {
 LABEL_47:
         ++v10;
         goto LABEL_48;
       }
-      v23 = MiLocateCloneAddress(a2, *(_QWORD *)(v22 + 8) | 0x8000000000000000uLL) == 0LL;
+      v23 = MiLocateCloneAddress((__int64)a2, *(_QWORD *)(v22 + 8) | 0x8000000000000000uLL) == 0LL;
 LABEL_20:
       if ( v23 )
       {

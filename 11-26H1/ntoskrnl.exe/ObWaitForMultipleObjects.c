@@ -238,7 +238,7 @@ LABEL_20:
             v39 = 0;
             ExReleaseRundownProtection_0(v13 + 61);
           }
-          KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+          KiLeaveCriticalRegionUnsafe(CurrentThread);
           v38 = 0;
           v24 = WaitType;
           if ( WaitType )
@@ -312,7 +312,7 @@ LABEL_26:
     {
       ExReleaseRundownProtection_0(v13 + 61);
     }
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
   if ( WaitBlockArray )
   {

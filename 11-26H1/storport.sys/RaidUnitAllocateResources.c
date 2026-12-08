@@ -90,17 +90,20 @@ __int64 __fastcall RaidUnitAllocateResources(__int64 a1)
     *v9 = v9;
     KeInitializeTimer((PKTIMER)(*(_QWORD *)(a1 + 32) + 88LL));
     v10 = (PVOID *)(a1 + 8);
-    KeInitializeDpc((PRKDPC)(*(_QWORD *)(a1 + 32) + 152LL), RaidUnitPendingIrpDpcRoutine, *(PVOID *)(a1 + 8));
+    KeInitializeDpc(
+      (PRKDPC)(*(_QWORD *)(a1 + 32) + 152LL),
+      (PKDEFERRED_ROUTINE)RaidUnitPendingIrpDpcRoutine,
+      *(PVOID *)(a1 + 8));
   }
   else
   {
     v10 = (PVOID *)(a1 + 8);
   }
-  KeInitializeDpc((PRKDPC)(a1 + 1312), RaidUnitRestartQueueDpcRoutine, *v10);
-  KeInitializeDpc((PRKDPC)(a1 + 1120), RaidUnitPendingDpcRoutine, *v10);
+  KeInitializeDpc((PRKDPC)(a1 + 1312), (PKDEFERRED_ROUTINE)RaidUnitRestartQueueDpcRoutine, *v10);
+  KeInitializeDpc((PRKDPC)(a1 + 1120), (PKDEFERRED_ROUTINE)RaidUnitPendingDpcRoutine, *v10);
   KeInitializeTimer((PKTIMER)(a1 + 1056));
   KeInitializeTimer((PKTIMER)(a1 + 1184));
-  KeInitializeDpc((PRKDPC)(a1 + 1248), RaidUnitPauseTimerDpcRoutine, *v10);
+  KeInitializeDpc((PRKDPC)(a1 + 1248), (PKDEFERRED_ROUTINE)RaidUnitPauseTimerDpcRoutine, *v10);
   KeSetCoalescableTimer((PKTIMER)(a1 + 1056), (LARGE_INTEGER)-20000000LL, 0x7D0u, 0x12Cu, (PKDPC)(a1 + 1120));
   EventQueue = StorCreateEventQueue((_QWORD *)(a1 + 560));
   if ( EventQueue < 0 )

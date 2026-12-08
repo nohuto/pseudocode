@@ -92,7 +92,7 @@ LABEL_11:
               *(__int64 *)&PiPnpRtlCtx,
               (__int64)a3,
               v9,
-              a4,
+              (DEVPROPKEY *)a4,
               v18,
               (__int64)Pool2,
               v14,

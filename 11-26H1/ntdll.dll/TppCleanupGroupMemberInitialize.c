@@ -15,16 +15,16 @@
  *     TppPoolpReferenceGlobalPool
  */
 
-__int64 __fastcall TppCleanupGroupMemberInitialize(__int64 a1, __int64 a2, __int64 a3, int a4, __int64 a5)
+__int64 __fastcall TppCleanupGroupMemberInitialize(_TP_IO *a1, __int64 a2, PTP_CALLBACK_ENVIRON a3, int a4, __int64 a5)
 {
-  volatile signed __int32 **v6; // r14
+  volatile signed __int32 **p_Pool; // r14
   volatile signed __int64 **v7; // rbx
-  volatile signed __int32 *v8; // rcx
-  volatile signed __int32 *v9; // rdx
-  unsigned int v10; // eax
+  _TP_POOL *Pool; // rcx
+  struct _ACTIVATION_CONTEXT *v9; // rdx
+  _TP_CALLBACK_PRIORITY CallbackPriority; // eax
   int v11; // r15d
   int InformationActivationContext; // esi
-  __int64 v13; // rax
+  struct _ACTIVATION_CONTEXT *v13; // rax
   _RTL_SRWLOCK *v14; // rdx
   volatile signed __int32 **v15; // rcx
   volatile signed __int32 *v16; // rdx
@@ -32,82 +32,82 @@ __int64 __fastcall TppCleanupGroupMemberInitialize(__int64 a1, __int64 a2, __int
   volatile signed __int64 *v18; // rdx
   unsigned int i; // ecx
   volatile signed __int32 *v20; // rcx
-  __int64 v21; // r8
-  _QWORD *v22; // rdx
+  _LIST_ENTRY *v21; // r8
+  _LIST_ENTRY *v22; // rdx
   _RTL_SRWLOCK *v23; // r14
-  volatile signed __int32 *v24; // rax
+  _TP_CLEANUP_GROUP *CleanupGroup; // rax
   unsigned int j; // ecx
-  _QWORD *v27; // rcx
-  signed __int32 v29; // eax
+  _LIST_ENTRY *v27; // rcx
+  signed __int32 RefCount; // eax
   _ACTIVATION_CONTEXT *v30; // rcx
   PACTIVATION_CONTEXT ActivationContext[2]; // [rsp+70h] [rbp-28h] BYREF
 
   *(_OWORD *)ActivationContext = 0LL;
-  *(_DWORD *)a1 = 1;
-  *(_QWORD *)(a1 + 8) = a5;
-  *(_OWORD *)(a1 + 56) = 0LL;
-  *(_QWORD *)(a1 + 72) = 0LL;
-  *(_QWORD *)(a1 + 88) = a2;
-  *(_DWORD *)(a1 + 168) = a4;
-  v6 = (volatile signed __int32 **)(a1 + 144);
+  a1->CleanupGroupMember.Refcount.Refcount = 1;
+  a1->CleanupGroupMember.VFuncs = (const _TPP_CLEANUP_GROUP_MEMBER_VFUNCS *)a5;
+  *(_OWORD *)&a1->CleanupGroupMember.CallbackBarrier.Ptr.0 = 0LL;
+  a1->CleanupGroupMember.CallbackBarrier.WaitList.First = 0LL;
+  a1->CleanupGroupMember.Context = (void *)a2;
+  a1->CleanupGroupMember.Flags = a4;
+  p_Pool = (volatile signed __int32 **)&a1->CleanupGroupMember.Pool;
   v7 = 0LL;
   if ( !a3 )
   {
-    *v6 = 0LL;
-    *(_QWORD *)(a1 + 16) = 0LL;
-    *(_QWORD *)(a1 + 24) = 0LL;
-    *(_QWORD *)(a1 + 32) = 0LL;
-    *(_QWORD *)(a1 + 96) = 0LL;
-    *(_QWORD *)(a1 + 136) = 0LL;
-    v8 = 0LL;
+    *p_Pool = 0LL;
+    a1->CleanupGroupMember.CleanupGroup = 0LL;
+    a1->CleanupGroupMember.CleanupGroupCancelCallback = 0LL;
+    a1->CleanupGroupMember.FinalizationCallback = 0LL;
+    a1->CleanupGroupMember.ActivationContext = 0LL;
+    a1->CleanupGroupMember.RaceDll = 0LL;
+    Pool = 0LL;
     v9 = 0LL;
 LABEL_3:
-    v10 = 1;
+    CallbackPriority = TP_CALLBACK_PRIORITY_NORMAL;
     goto LABEL_4;
   }
-  v8 = *(volatile signed __int32 **)(a3 + 8);
-  *v6 = v8;
-  *(_QWORD *)(a1 + 16) = *(_QWORD *)(a3 + 16);
-  *(_QWORD *)(a1 + 24) = *(_QWORD *)(a3 + 24);
-  *(_QWORD *)(a1 + 32) = 0LL;
-  v9 = *(volatile signed __int32 **)(a3 + 40);
-  *(_QWORD *)(a1 + 96) = v9;
-  *(_QWORD *)(a1 + 136) = *(_QWORD *)(a3 + 32);
-  if ( *(_DWORD *)a3 <= 1u )
+  Pool = a3->Pool;
+  *p_Pool = &Pool->Refcount.Refcount;
+  a1->CleanupGroupMember.CleanupGroup = a3->CleanupGroup;
+  a1->CleanupGroupMember.CleanupGroupCancelCallback = a3->CleanupGroupCancelCallback;
+  a1->CleanupGroupMember.FinalizationCallback = 0LL;
+  v9 = a3->ActivationContext;
+  a1->CleanupGroupMember.ActivationContext = v9;
+  a1->CleanupGroupMember.RaceDll = a3->RaceDll;
+  if ( a3->Version <= 1 )
   {
     goto LABEL_3;
   }
-  v10 = *(_DWORD *)(a3 + 60);
-  if ( v10 >= 3 )
+  CallbackPriority = a3->CallbackPriority;
+  if ( (unsigned int)CallbackPriority >= TP_CALLBACK_PRIORITY_INVALID )
   {
     return (unsigned int)-1073741811;
   }
 LABEL_4:
-  *(_DWORD *)(a1 + 192) = v10;
+  a1->CleanupGroupMember.CallbackPriority = CallbackPriority;
   v11 = a4 & 2;
-  if ( (a4 & 2) != 0 && v8 )
+  if ( (a4 & 2) != 0 && Pool )
   {
     return (unsigned int)-1073741811;
   }
-  *(_QWORD *)(a1 + 104) = NtCurrentTeb()->SubProcessTag;
-  *(_GUID *)(a1 + 112) = NtCurrentTeb()->ActivityId;
-  *(_QWORD *)(a1 + 48) = a1 + 40;
-  *(_QWORD *)(a1 + 40) = a1 + 40;
+  a1->CleanupGroupMember.SubProcessTag = NtCurrentTeb()->SubProcessTag;
+  a1->CleanupGroupMember.ActivityId = NtCurrentTeb()->ActivityId;
+  a1->CleanupGroupMember.CleanupGroupMemberLinks.Blink = &a1->CleanupGroupMember.CleanupGroupMemberLinks;
+  a1->CleanupGroupMember.CleanupGroupMemberLinks.Flink = &a1->CleanupGroupMember.CleanupGroupMemberLinks;
   if ( v9 )
   {
-    if ( v9 != (volatile signed __int32 *)-1LL
-      && (((unsigned __int64)v9 - 1) | 7) != 0xFFFFFFFFFFFFFFFFuLL
-      && *v9 != 0x7FFFFFFF )
+    if ( v9 != (struct _ACTIVATION_CONTEXT *)-1LL
+      && (((unsigned __int64)&v9[-1].InlineStorageMapEntries[31] + 7) | 7) != 0xFFFFFFFFFFFFFFFFuLL
+      && v9->RefCount != 0x7FFFFFFF )
     {
       do
       {
-        if ( *v9 == 0x7FFFFFFF )
+        if ( v9->RefCount == 0x7FFFFFFF )
         {
           break;
         }
-        v29 = *v9;
+        RefCount = v9->RefCount;
       }
-      while ( v29 != _InterlockedCompareExchange(v9, v29 + 1, v29) );
+      while ( RefCount != _InterlockedCompareExchange(&v9->RefCount, RefCount + 1, RefCount) );
     }
   }
   else
@@ -127,23 +127,23 @@ LABEL_4:
     if ( ((__int64)ActivationContext[1] & 1) != 0 )
     {
       RtlReleaseActivationContext(ActivationContext[0]);
-      v13 = -1LL;
+      v13 = (struct _ACTIVATION_CONTEXT *)-1LL;
       ActivationContext[0] = (PACTIVATION_CONTEXT)-1LL;
     }
     else
     {
-      v13 = (__int64)ActivationContext[0];
+      v13 = ActivationContext[0];
     }
-    *(_QWORD *)(a1 + 96) = v13;
+    a1->CleanupGroupMember.ActivationContext = v13;
   }
-  if ( *v6 )
+  if ( *p_Pool )
   {
-    _InterlockedIncrement(*v6);
+    _InterlockedIncrement(*p_Pool);
 LABEL_14:
     InformationActivationContext = 0;
-    v16 = *v6;
+    v16 = *p_Pool;
     SchedulerSharedDataSlot = NtCurrentTeb()->SchedulerSharedDataSlot;
-    if ( *v6 )
+    if ( *p_Pool )
     {
       v18 = (volatile signed __int64 *)(v16 + 18);
       if ( SchedulerSharedDataSlot )
@@ -165,18 +165,18 @@ LABEL_14:
       {
         RtlpAcquireSRWLockExclusiveContended(v18, (__int64)v18);
       }
-      v20 = *v6;
-      v21 = (__int64)(*v6 + 20);
-      v22 = (_QWORD *)*((_QWORD *)*v6 + 11);
-      if ( *v22 != v21 )
+      v20 = *p_Pool;
+      v21 = (_LIST_ENTRY *)(*p_Pool + 20);
+      v22 = (_LIST_ENTRY *)*((_QWORD *)*p_Pool + 11);
+      if ( v22->Flink != v21 )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)(a1 + 152) = v21;
-      *(_QWORD *)(a1 + 160) = v22;
-      *v22 = a1 + 152;
-      *((_QWORD *)v20 + 11) = a1 + 152;
-      v23 = (_RTL_SRWLOCK *)(*v6 + 18);
+      a1->CleanupGroupMember.PoolObjectLinks.Flink = v21;
+      a1->CleanupGroupMember.PoolObjectLinks.Blink = v22;
+      v22->Flink = &a1->CleanupGroupMember.PoolObjectLinks;
+      *((_QWORD *)v20 + 11) = &a1->CleanupGroupMember.PoolObjectLinks;
+      v23 = (_RTL_SRWLOCK *)(*p_Pool + 18);
     }
     else
     {
@@ -203,21 +203,21 @@ LABEL_14:
           (volatile signed __int64 *)&TppCleanupGroupMemberpNoPoolListLock,
           (__int64)v16);
       }
-      v27 = off_1801C2740;
+      v27 = (_LIST_ENTRY *)off_1801C2740;
       if ( *off_1801C2740 != (_UNKNOWN *)&TppCleanupGroupMemberpNoPoolList )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)(a1 + 152) = &TppCleanupGroupMemberpNoPoolList;
-      *(_QWORD *)(a1 + 160) = v27;
-      *v27 = a1 + 152;
-      off_1801C2740 = (_UNKNOWN **)(a1 + 152);
+      a1->CleanupGroupMember.PoolObjectLinks.Flink = (_LIST_ENTRY *)&TppCleanupGroupMemberpNoPoolList;
+      a1->CleanupGroupMember.PoolObjectLinks.Blink = v27;
+      v27->Flink = &a1->CleanupGroupMember.PoolObjectLinks;
+      off_1801C2740 = (_UNKNOWN **)&a1->CleanupGroupMember.PoolObjectLinks;
     }
     RtlReleaseSRWLockExclusive(v23);
-    v24 = *(volatile signed __int32 **)(a1 + 16);
-    if ( v24 )
+    CleanupGroup = a1->CleanupGroupMember.CleanupGroup;
+    if ( CleanupGroup )
     {
-      _InterlockedIncrement(v24);
+      _InterlockedIncrement(&CleanupGroup->Refcount.Refcount);
     }
     goto LABEL_46;
   }
@@ -231,7 +231,7 @@ LABEL_14:
     v14 = &TppPoolpGlobalPoolLock;
     v15 = (volatile signed __int32 **)&TppPoolpGlobalPool;
   }
-  InformationActivationContext = TppPoolpReferenceGlobalPool(v15, v14, v6);
+  InformationActivationContext = TppPoolpReferenceGlobalPool(v15, v14, p_Pool);
   if ( InformationActivationContext >= 0 )
   {
     goto LABEL_14;
@@ -239,7 +239,7 @@ LABEL_14:
 LABEL_46:
   if ( InformationActivationContext < 0 )
   {
-    v30 = *(_ACTIVATION_CONTEXT **)(a1 + 96);
+    v30 = a1->CleanupGroupMember.ActivationContext;
     if ( (unsigned __int64)&v30[-1].InlineStorageMapEntries[31] + 7 <= 0xFFFFFFFFFFFFFFFDuLL )
     {
       RtlReleaseActivationContext(v30);

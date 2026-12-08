@@ -34,7 +34,7 @@ unsigned __int8 __fastcall RAPID_HPD_MANAGER_2::ReportTriggerEventInternal(
   DXGADAPTER *v11; // rdi
   struct _LUID *v12; // rdx
   struct _LUID v14; // rdi
-  _DWORD *v15; // r13
+  unsigned int *v15; // r13
   __int64 v16; // r9
   union _LARGE_INTEGER v17; // rbx
   __int64 v18; // r8

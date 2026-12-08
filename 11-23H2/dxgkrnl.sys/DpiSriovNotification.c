@@ -30,7 +30,7 @@ __int64 __fastcall DpiSriovNotification(_QWORD *a1, struct _IRP *a2, __int64 a3,
     v11 = -1073741789LL;
     goto LABEL_15;
   }
-  if ( (unsigned int)DpiFdoGetVirtualGpuType((__int64)a2) )
+  if ( (unsigned int)DpiFdoGetVirtualGpuType(a2) )
   {
     v9 = 5400LL;
     v10 = 5420LL;

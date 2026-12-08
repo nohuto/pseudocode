@@ -93,7 +93,7 @@ LABEL_3:
     TtmiUpdateActiveTerminalCount((_DWORD *)a1, 1, 26);
   }
   KeInitializeTimerEx((PKTIMER)(v18 + 88), NotificationTimer);
-  KeInitializeDpc((PRKDPC)(v18 + 152), TtmpScheduledEvaluationDpc, v18);
+  KeInitializeDpc((PRKDPC)(v18 + 152), (PKDEFERRED_ROUTINE)TtmpScheduledEvaluationDpc, v18);
   *((_QWORD *)v18 + 27) = 0LL;
   *((_QWORD *)v18 + 29) = TtmpScheduledEvaluationWorker;
   *((_QWORD *)v18 + 30) = v18;

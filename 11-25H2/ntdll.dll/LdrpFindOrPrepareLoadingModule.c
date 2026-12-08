@@ -39,7 +39,7 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
   int v9; // edi
   int v10; // esi
   __int64 v11; // r15
-  unsigned __int16 *v12; // rbp
+  UNICODE_STRING *v12; // rbp
   _BYTE *v13; // r14
   _BYTE *v14; // r12
   __int16 v15; // r9
@@ -47,15 +47,15 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
   __int64 v17; // r8
   __int16 v18; // cx
   int v19; // r9d
-  unsigned __int16 *v20; // r10
+  wchar_t *v20; // r10
   unsigned __int64 v21; // rax
   _QWORD **v22; // r15
   _QWORD *i; // r14
   _QWORD *v24; // rdi
-  __int64 v25; // rax
-  unsigned __int16 *v26; // r10
+  __int64 Length; // rax
+  wchar_t *Buffer; // r10
   __int64 v27; // rsi
-  unsigned __int16 *v28; // r11
+  wchar_t *v28; // r11
   unsigned __int64 v29; // r8
   unsigned __int64 v30; // r9
   __int64 v31; // rax
@@ -67,15 +67,15 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
   __int64 v37; // rax
   HANDLE v39; // rcx
   ULONG v40; // edx
-  _QWORD *Heap; // rax
-  _QWORD *v42; // rbx
+  UNICODE_STRING *Heap; // rax
+  UNICODE_STRING *v42; // rbx
   char *ModuleEntry; // rax
   _DWORD *v44; // rcx
   __int64 v45; // rcx
   __int64 v46; // r8
   _QWORD *v47; // rdx
   char *v48; // rcx
-  int v49; // r9d
+  char v49; // r9
   size_t v50; // rax
   _QWORD *v51; // rsi
   _QWORD *v52; // rbp
@@ -90,7 +90,7 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
   v9 = a4;
   v10 = a3;
   v11 = a2;
-  v12 = (unsigned __int16 *)a1;
+  v12 = (UNICODE_STRING *)a1;
   *a6 = 0LL;
   v56 = 0LL;
   if ( a4 == 9 )
@@ -98,7 +98,7 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
     DWORD1(v56) = 0;
     *((_QWORD *)&v56 + 1) = ModuleNamePlaceholderBuffer;
     v50 = 2 * wcslen(ModuleNamePlaceholderBuffer);
-    v12 = (unsigned __int16 *)&v56;
+    v12 = (UNICODE_STRING *)&v56;
     v13 = (_BYTE *)(&SharedUserData + 900);
     if ( v50 >= 0xFFFE )
     {
@@ -142,7 +142,7 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
       while ( v16 );
     }
     v19 = (unsigned __int16)(v15 - 2 * v16) >> 1;
-    v20 = (unsigned __int16 *)(*((_QWORD *)v12 + 1) + 2LL * v16);
+    v20 = &v12->Buffer[v16];
     if ( v19 )
     {
       do
@@ -192,8 +192,8 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
       v24 = i - 14;
       if ( v8 == *((_DWORD *)i + 38) && ((v10 & 8) == 0 || (v24[13] & 1) != 0) )
       {
-        v25 = *v12;
-        if ( (_WORD)v25 == *((_WORD *)v24 + 36) )
+        Length = v12->Length;
+        if ( (_WORD)Length == *((_WORD *)v24 + 36) )
         {
           break;
         }
@@ -201,13 +201,13 @@ __int64 __fastcall LdrpFindOrPrepareLoadingModule(
 LABEL_58:
       ;
     }
-    v26 = (unsigned __int16 *)*((_QWORD *)v12 + 1);
-    v27 = v24[10] - (_QWORD)v26;
-    v28 = (unsigned __int16 *)((char *)v26 + v25);
-    while ( v26 < v28 )
+    Buffer = v12->Buffer;
+    v27 = v24[10] - (_QWORD)Buffer;
+    v28 = (wchar_t *)((char *)Buffer + Length);
+    while ( Buffer < v28 )
     {
-      v29 = *v26;
-      v30 = *(unsigned __int16 *)((char *)v26 + v27);
+      v29 = *Buffer;
+      v30 = *(wchar_t *)((char *)Buffer + v27);
       if ( (_WORD)v29 != (_WORD)v30 )
       {
         if ( (unsigned int)v29 >= 0x61 )
@@ -262,7 +262,7 @@ LABEL_58:
           goto LABEL_58;
         }
       }
-      ++v26;
+      ++Buffer;
     }
     v31 = v24[19];
     if ( *(_DWORD *)(v31 + 24) != -1 && (*(_BYTE *)(*(_QWORD *)v31 - 56LL) & 0x20) == 0 )
@@ -298,7 +298,7 @@ LABEL_43:
         {
           v49 = 3;
         }
-        LdrpLogEtwEvent(5280, 0, 0, v49, (__int64)v12, 0LL);
+        LdrpLogEtwEvent(5280, 0LL, 0, v49, v12, 0LL);
       }
     }
     v9 = a4;
@@ -367,20 +367,20 @@ LABEL_59:
   v39 = LdrpHeap;
   v40 = NtdllBaseTag + 0x40000;
   *v7 = 0LL;
-  Heap = RtlAllocateHeap(v39, v40 | 8, *v12 + 210LL);
+  Heap = (UNICODE_STRING *)RtlAllocateHeap(v39, v40 | 8, v12->Length + 210LL);
   v42 = Heap;
   if ( Heap )
   {
-    Heap[5] = a7;
-    Heap[6] = a5;
-    *((_DWORD *)Heap + 8) = v10 | 0x8000;
-    Heap[2] = v11;
-    Heap[23] = -1LL;
-    Heap[1] = Heap + 26;
-    *(_WORD *)Heap = *v12;
-    *((_WORD *)Heap + 1) = *v12 + 2;
-    memmove(Heap + 26, *((const void **)v12 + 1), *v12);
-    *(_WORD *)(v42[1] + 2 * ((unsigned __int64)*v12 >> 1)) = 0;
+    Heap[2].Buffer = (wchar_t *)a7;
+    *(_QWORD *)&Heap[3].Length = a5;
+    *(_DWORD *)&Heap[2].Length = v10 | 0x8000;
+    *(_QWORD *)&Heap[1].Length = v11;
+    Heap[11].Buffer = (wchar_t *)-1LL;
+    Heap->Buffer = &Heap[13].Length;
+    Heap->Length = v12->Length;
+    Heap->MaximumLength = v12->Length + 2;
+    memmove(&Heap[13], v12->Buffer, v12->Length);
+    v42->Buffer[(unsigned __int64)v12->Length >> 1] = 0;
     ModuleEntry = LdrpAllocateModuleEntry((__int64)v42);
     *v7 = (__int64)ModuleEntry;
     if ( ModuleEntry )
@@ -403,7 +403,7 @@ LABEL_59:
         }
         if ( (*v14 & 0x20) != 0 )
         {
-          LdrpLogEtwEvent(5292, 0, 0, 0, (__int64)v42, 0LL);
+          LdrpLogEtwEvent(5292, 0LL, 0, 0, v42, 0LL);
         }
       }
     }

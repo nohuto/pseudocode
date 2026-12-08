@@ -131,7 +131,7 @@ LABEL_15:
   v20 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
           a2,
           (__int64)StringRawBuffer,
-          0xFFFFFFFFFFFFFFFFuLL);
+          (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   v4 = v20;
   if ( v20 < 0 )
   {

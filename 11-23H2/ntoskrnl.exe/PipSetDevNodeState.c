@@ -92,7 +92,7 @@ void __fastcall PipSetDevNodeState(__int64 a1, int a2)
       SchedulerAssist[5] &= v19;
       if ( v20 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

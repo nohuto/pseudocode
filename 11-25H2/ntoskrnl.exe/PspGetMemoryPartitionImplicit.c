@@ -20,7 +20,7 @@ __int64 __fastcall PspGetMemoryPartitionImplicit(PESILO Silo, __int16 a2, void *
   v5 = 0;
   *a3 = 0LL;
   CurrentThread = KeGetCurrentThread();
-  PspLockJobChain((__int64)Silo, (__int64)CurrentThread, 0);
+  PspLockJobChain(Silo, CurrentThread, 0);
   if ( (a2 & 0x400) != 0 )
   {
     EffectiveServerSilo = PsGetEffectiveServerSilo(Silo);
@@ -83,6 +83,6 @@ LABEL_6:
     }
   }
 LABEL_7:
-  PspUnlockJobChain((__int64)Silo, (__int64)CurrentThread);
+  PspUnlockJobChain(Silo, CurrentThread);
   return v5;
 }

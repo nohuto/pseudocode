@@ -37,7 +37,7 @@ BOOLEAN ExTryAcquirePushLockSharedEx(PULONG_PTR PushLock, ULONG Flags)
     _disable();
     AbEntrySummary = CurrentThread->AbEntrySummary;
     if ( CurrentThread->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)PushLock, (__int64)CurrentThread)) != 0 )
+      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)PushLock, CurrentThread)) != 0 )
     {
       _BitScanForward(&v7, AbEntrySummary);
       v14 = v7;

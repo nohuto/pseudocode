@@ -131,7 +131,7 @@ NTSTATUS NtCancelTimer(HANDLE TimerHandle, PBOOLEAN CurrentState)
         v13 = 0LL;
         _disable();
         AbEntrySummary = v12->AbEntrySummary;
-        if ( v12->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v11, (__int64)v12)) != 0 )
+        if ( v12->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v11, v12)) != 0 )
         {
           _BitScanForward(&v15, AbEntrySummary);
           v42 = v15;
@@ -168,7 +168,7 @@ NTSTATUS NtCancelTimer(HANDLE TimerHandle, PBOOLEAN CurrentState)
         }
         if ( (_DWORD)v40 )
         {
-          KiAbThreadRemoveBoostsSlow((ULONG_PTR)v12, (__int64)&ExpWakeTimerLock, v40);
+          KiAbThreadRemoveBoostsSlow(v12, (__int64)&ExpWakeTimerLock, v40);
         }
         if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpWakeTimerLock, 0LL) )
         {
@@ -223,7 +223,7 @@ NTSTATUS NtCancelTimer(HANDLE TimerHandle, PBOOLEAN CurrentState)
         v22 = _InterlockedExchangeAdd64((volatile signed __int64 *)&ExpWakeTimerLock, 0xFFFFFFFFFFFFFFFFuLL);
         if ( (v22 & 2) != 0 && (v22 & 4) == 0 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)&ExpWakeTimerLock);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpWakeTimerLock);
         }
         KeAbPostRelease((ULONG_PTR)&ExpWakeTimerLock);
         KeLeaveCriticalRegionThread((__int64)CurrentThread);

@@ -26,7 +26,7 @@ __int64 __fastcall CCompositionWallpaperWindow::CaptureWindow(HWND *this, struct
   unsigned int v7; // ebx
   void **v8; // rcx
   void *v9; // rdi
-  __int64 v10; // rdx
+  HWND v10; // rdx
   HWND v11; // rbx
   int WallpaperVisuals; // eax
   struct IAnimatedWallpaper *v14; // [rsp+20h] [rbp-30h] BYREF
@@ -54,21 +54,21 @@ __int64 __fastcall CCompositionWallpaperWindow::CaptureWindow(HWND *this, struct
       if ( this + 26 == (HWND *)&v16 )
       {
         v11 = v17;
-        v10 = *((_QWORD *)&v16 + 1);
+        v10 = (HWND)*((_QWORD *)&v16 + 1);
         v9 = (void *)v16;
       }
       else
       {
         v9 = *v8;
         *v8 = (void *)v16;
-        v10 = (__int64)this[27];
+        v10 = this[27];
         this[27] = (HWND)*((_QWORD *)&v16 + 1);
         v11 = this[28];
         this[28] = v17;
       }
       if ( v9 )
       {
-        std::_Destroy_range<std::allocator<std::shared_ptr<WallpaperSurface>>>((__int64)v9, v10);
+        std::_Destroy_range<std::allocator<std::shared_ptr<WallpaperSurface>>>((__int64)v9, (__int64)v10);
         std::_Deallocate<16,0>(v9, ((char *)v11 - (_BYTE *)v9) & 0xFFFFFFFFFFFFFFF0uLL);
       }
     }

@@ -15,13 +15,13 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CAppThumbnailWindow::CreateBackgroundThumbnail(__int64 a1, __int64 a2)
 {
-  __int64 *v4; // rsi
+  struct IInspectable **v4; // rsi
   __int64 *v5; // rdi
   __int64 v6; // r15
   __int64 *v7; // rcx
   int v8; // edi
   __int64 v9; // rdx
-  __int64 v10; // rdx
+  struct IInspectable *v10; // rdx
   int v11; // eax
   __int64 v12; // rdx
   __int64 v14; // [rsp+40h] [rbp-30h] BYREF
@@ -34,7 +34,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateBackgroundThumbnail(__int64 a1, __
   v16 = 0LL;
   v17 = *(_DWORD *)(a1 + 144) - *(_DWORD *)(a1 + 136);
   v18 = *(_DWORD *)(a1 + 148) - *(_DWORD *)(a1 + 140);
-  v4 = (__int64 *)(a1 + 48);
+  v4 = (struct IInspectable **)(a1 + 48);
   v5 = *(__int64 **)(a1 + 16);
   v6 = *v5;
   v7 = (__int64 *)(a1 + 48);
@@ -43,7 +43,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateBackgroundThumbnail(__int64 a1, __
     wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(v7);
     LODWORD(v14) = *(_DWORD *)(a1 + 144) - *(_DWORD *)(a1 + 136);
     HIDWORD(v14) = *(_DWORD *)(a1 + 148) - *(_DWORD *)(a1 + 140);
-    v8 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64, GUID *, __int64 *))(v6 + 112))(
+    v8 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64, GUID *, struct IInspectable **))(v6 + 112))(
            v5,
            *(_QWORD *)(a1 + 40),
            v14,
@@ -55,21 +55,25 @@ __int64 __fastcall CAppThumbnailWindow::CreateBackgroundThumbnail(__int64 a1, __
       goto LABEL_4;
     }
 LABEL_7:
-    v8 = (*(__int64 (__fastcall **)(__int64, __int64 *, _QWORD, _QWORD))(*(_QWORD *)*v4 + 24LL))(*v4, &v16, 0LL, 0LL);
+    v8 = ((__int64 (__fastcall *)(struct IInspectable *, __int64 *, _QWORD, _QWORD))(*v4)->lpVtbl->GetIids)(
+           *v4,
+           &v16,
+           0LL,
+           0LL);
     if ( v8 < 0 )
     {
       v9 = 720LL;
       goto LABEL_4;
     }
-    v10 = *(_QWORD *)(a1 + 56);
+    v10 = *(struct IInspectable **)(a1 + 56);
     if ( !v10 )
     {
-      v10 = *(_QWORD *)(a1 + 64);
+      v10 = *(struct IInspectable **)(a1 + 64);
     }
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v15,
       v10);
-    v11 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)*v4 + 152LL))(*v4, v15, 0LL);
+    v11 = ((__int64 (__fastcall *)(struct IInspectable *, __int64, _QWORD))(*v4)->lpVtbl[3].AddRef)(*v4, v15, 0LL);
     v8 = v11;
     if ( v11 >= 0 )
     {
@@ -101,7 +105,7 @@ LABEL_17:
   wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(v7);
   LODWORD(v14) = *(_DWORD *)(a1 + 144) - *(_DWORD *)(a1 + 136);
   HIDWORD(v14) = *(_DWORD *)(a1 + 148) - *(_DWORD *)(a1 + 140);
-  v8 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, __int64, GUID *, __int64 *))(v6 + 104))(
+  v8 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, __int64, GUID *, struct IInspectable **))(v6 + 104))(
          v5,
          *(_QWORD *)(a1 + 40),
          0LL,

@@ -10,7 +10,7 @@
 void __fastcall CreativeFramework::Actions::SwapStartTileService::~SwapStartTileService(
         CreativeFramework::Actions::SwapStartTileService *this)
 {
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)this + 33);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)this + 11);
   std::wstring::_Tidy((const void **)this + 29, 1, 0LL);
   std::wstring::_Tidy((const void **)this + 25, 1, 0LL);
   std::wstring::_Tidy((const void **)this + 21, 1, 0LL);

@@ -43,7 +43,7 @@ int __fastcall RtlpHandleInvalidUserCallTarget(PVOID Address, unsigned __int64 a
       }
     }
   }
-  else if ( (unsigned int)LdrControlFlowGuardXfgEnabled() && (BYTE1(qword_18019C3F8) & 3) == 1 )
+  else if ( (unsigned int)LdrControlFlowGuardXfgEnabled() && (unk_18019C3F9 & 3) == 1 )
   {
     RtlpXfgTlLogFailure(v4, a2, (unsigned __int64)Address, a4, *((_QWORD *)Address - 1));
     return RtlDisableXfgOnTarget((__int64)Address);

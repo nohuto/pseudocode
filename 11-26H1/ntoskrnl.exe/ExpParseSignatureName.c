@@ -24,15 +24,15 @@ NTSTATUS __fastcall ExpParseSignatureName(
 {
   char v8; // r10
   wchar_t v11; // dx
-  int *v12; // r12
+  GUID *v12; // r12
   bool v14; // r13
   __int64 v15; // rdi
   wchar_t v16; // cx
   NTSTATUS result; // eax
   wchar_t *Pool2; // rax
   wchar_t *v19; // r15
-  int v20; // eax
-  int v21; // ebx
+  NTSTATUS v20; // eax
+  NTSTATUS v21; // ebx
   char v22; // dl
   __int64 v23; // rdi
   wchar_t *v24; // r15
@@ -54,7 +54,7 @@ NTSTATUS __fastcall ExpParseSignatureName(
 
   v8 = 0;
   v11 = *Src;
-  v12 = a4;
+  v12 = (GUID *)a4;
   v14 = *Src == 123;
   v15 = 0LL;
   GuidString = 0LL;
@@ -123,7 +123,7 @@ LABEL_16:
   }
   else
   {
-    v20 = ExpTranslateHexStringToULONG((__int64)v19, (int *)a3);
+    v20 = ExpTranslateHexStringToULONG((__int64)v19, a3);
   }
   v21 = v20;
   ExFreePoolWithTag(v19, 0);
@@ -131,7 +131,7 @@ LABEL_16:
   {
     return v21;
   }
-  v12 = a4;
+  v12 = (GUID *)a4;
 LABEL_23:
   if ( (unsigned int)v15 < a2 )
   {
@@ -229,7 +229,7 @@ LABEL_52:
         if ( (unsigned int)(v15 - v35 - 1) > 0xF )
         {
 LABEL_51:
-          v21 = -1073741811;
+          v21 = STATUS_INVALID_PARAMETER;
           goto LABEL_52;
         }
         v38 = v37;

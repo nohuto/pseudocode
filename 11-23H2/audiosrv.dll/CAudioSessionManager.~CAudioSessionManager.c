@@ -40,11 +40,11 @@ void __fastcall CAudioSessionManager::~CAudioSessionManager(CAudioSessionManager
   void *v19; // [rsp+98h] [rbp+38h] BYREF
 
   *(_QWORD *)this = &CAudioSessionManager::`vftable';
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x21u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x21u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids);
   }
   std::unordered_map<CAudioSessionInstanceId,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>>::unordered_map<CAudioSessionInstanceId,wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>>((__int64)&v14);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 8));

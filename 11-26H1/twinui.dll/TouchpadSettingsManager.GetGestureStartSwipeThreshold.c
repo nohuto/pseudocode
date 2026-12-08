@@ -23,7 +23,7 @@ __int64 __fastcall TouchpadSettingsManager::GetGestureStartSwipeThreshold(__int6
   int v16; // edi
   _DWORD *j; // rax
   int v18; // ecx
-  _QWORD v19[2]; // [rsp+20h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v19; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
   int v21; // [rsp+68h] [rbp+38h] BYREF
   unsigned int v22; // [rsp+78h] [rbp+48h] BYREF
@@ -39,12 +39,12 @@ __int64 __fastcall TouchpadSettingsManager::GetGestureStartSwipeThreshold(__int6
     case 1:
       v10 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
               a1 + 16,
-              v19);
+              &v19);
       v11 = (*(__int64 (__fastcall **)(_QWORD, __int64, int *))(**(_QWORD **)(*v10 + 8LL) + 40LL))(
               *(_QWORD *)(*v10 + 8LL),
               17LL,
               &v21);
-      wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v19);
+      wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v19);
       if ( v11 < 0 )
       {
         v12 = 240LL;
@@ -62,12 +62,12 @@ LABEL_18:
     case 2:
       v13 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
               a1 + 16,
-              v19);
+              &v19);
       v11 = (*(__int64 (__fastcall **)(_QWORD, __int64, int *))(**(_QWORD **)(*v13 + 8LL) + 40LL))(
               *(_QWORD *)(*v13 + 8LL),
               18LL,
               &v21);
-      wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v19);
+      wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v19);
       if ( v11 < 0 )
       {
         v12 = 244LL;
@@ -94,12 +94,12 @@ LABEL_18:
   {
     v15 = wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
             a1 + 16,
-            v19);
+            &v19);
     v16 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, int *))(**(_QWORD **)(*v15 + 8LL) + 40LL))(
             *(_QWORD *)(*v15 + 8LL),
             v22,
             &v21);
-    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v19);
+    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v19);
     if ( v16 >= 0 )
     {
       for ( j = &TouchpadSettingsManager::s_GestureActionToSIDMapping;

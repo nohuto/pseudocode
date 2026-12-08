@@ -29,10 +29,10 @@ __int64 __fastcall MigrateToHashRotationV2EnterpriseAtKey<void (unsigned short c
   int v6; // eax
   unsigned int v7; // ebx
   __int64 v8; // rbx
-  __int64 (__fastcall *v9)(__int64, __int64 *); // rdi
+  __int64 (__fastcall *v9)(__int64, IUnknown *); // rdi
   int v10; // eax
-  __int64 v12; // rbx
-  unsigned int (__fastcall *v13)(__int64, __int64, void **); // rdi
+  struct IUnknownVtbl *lpVtbl; // rbx
+  unsigned int (__fastcall *v13)(struct IUnknownVtbl *, __int64, void **); // rdi
   void **v14; // rax
   __int64 v15; // rbx
   __int64 (__fastcall *v16)(__int64, unsigned __int16 *, int *); // rdi
@@ -49,7 +49,7 @@ __int64 __fastcall MigrateToHashRotationV2EnterpriseAtKey<void (unsigned short c
   unsigned int v28; // [rsp+9Ch] [rbp+3h]
   int v29[2]; // [rsp+A0h] [rbp+7h] BYREF
   int v30[2]; // [rsp+A8h] [rbp+Fh] BYREF
-  __int64 v31; // [rsp+B0h] [rbp+17h] BYREF
+  IUnknown v31; // [rsp+B0h] [rbp+17h] BYREF
   unsigned __int16 *v32; // [rsp+B8h] [rbp+1Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+4Fh]
 
@@ -59,7 +59,7 @@ __int64 __fastcall MigrateToHashRotationV2EnterpriseAtKey<void (unsigned short c
     return 0LL;
   }
   *(_QWORD *)v29 = 0LL;
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)v29);
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)v29);
   v6 = QuerySourceCreateFromKey(
          -2147483647LL,
          a3,
@@ -79,12 +79,12 @@ __int64 __fastcall MigrateToHashRotationV2EnterpriseAtKey<void (unsigned short c
       (__int64)"onecoreuap\\shell\\windows.storage\\inc\\UserChoiceHelpers.h",
       (const char *)(unsigned int)v6);
 LABEL_7:
-    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)v29);
+    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)v29);
     return v7;
   }
-  v31 = 0LL;
+  v31.lpVtbl = 0LL;
   v8 = *(_QWORD *)v29;
-  v9 = *(__int64 (__fastcall **)(__int64, __int64 *))(**(_QWORD **)v29 + 72LL);
+  v9 = *(__int64 (__fastcall **)(__int64, IUnknown *))(**(_QWORD **)v29 + 72LL);
   Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v31);
   v10 = v9(v8, &v31);
   v7 = v10;
@@ -106,17 +106,18 @@ LABEL_7:
   v32 = 0LL;
   while ( 1 )
   {
-    v12 = v31;
-    v13 = *(unsigned int (__fastcall **)(__int64, __int64, void **))(*(_QWORD *)v31 + 24LL);
+    lpVtbl = v31.lpVtbl;
+    v13 = (unsigned int (__fastcall *)(struct IUnknownVtbl *, __int64, void **))*((_QWORD *)v31.lpVtbl->QueryInterface
+                                                                                + 3);
     v14 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v32);
-    if ( v13(v12, 1LL, v14) )
+    if ( v13(lpVtbl, 1LL, v14) )
     {
       break;
     }
     *(_QWORD *)v30 = 0LL;
     v15 = *(_QWORD *)v29;
     v16 = *(__int64 (__fastcall **)(__int64, unsigned __int16 *, int *))(**(_QWORD **)v29 + 80LL);
-    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)v30);
+    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)v30);
     v17 = v16(v15, v32, v30);
     if ( v17 < 0 )
     {
@@ -156,7 +157,7 @@ LABEL_12:
       ++v28;
     }
 LABEL_13:
-    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)v30);
+    Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)v30);
   }
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v32);
   LODWORD(v22) = IsEnabled;
@@ -171,6 +172,6 @@ LABEL_13:
     v24);
   Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v31);
 LABEL_21:
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)v29);
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)v29);
   return 0LL;
 }

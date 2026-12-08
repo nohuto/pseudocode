@@ -125,7 +125,7 @@ NTSTATUS LdrpResGetResourceDirectory(
     }
     else
     {
-      v19 = (unsigned int *)LdrpSectionTableFromVirtualAddress(v6, Size, (__int64)v28, v12, v16, v10 != 0);
+      v19 = (unsigned int *)LdrpSectionTableFromVirtualAddress(v6, Size, v28, v12, v16, v10 != 0);
       if ( !v19 )
       {
         return STATUS_INVALID_IMAGE_FORMAT;

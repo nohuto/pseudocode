@@ -11,7 +11,7 @@
  */
 
 __int64 __fastcall PortPassThroughValidate(
-        __int64 a1,
+        _DEVICE_OBJECT *a1,
         _IRP *a2,
         char a3,
         unsigned int a4,
@@ -36,12 +36,12 @@ __int64 __fastcall PortPassThroughValidate(
   v11 = PortPassThroughNormalize((__int64)v6, a2);
   if ( v11 >= 0 )
   {
-    v11 = PortPassThroughValidateNormalizedRequest(v6, (__int64)a2, a3);
+    v11 = PortPassThroughValidateNormalizedRequest(v6, a2, a3);
     if ( v11 >= 0 )
     {
-      PortpPassThroughZeroUnusedBuffers((__int64)a2);
-      DataBuffer = PortPassThroughGetDataBuffer((__int64)v6, (__int64)a2, a3);
-      if ( (*(_DWORD *)(a1 + 152) & DataBuffer) != 0 )
+      PortpPassThroughZeroUnusedBuffers(a2);
+      DataBuffer = PortPassThroughGetDataBuffer((__int64)v6, a2, a3);
+      if ( (a1->AlignmentRequirement & DataBuffer) != 0 )
       {
         return (unsigned int)-1073741811;
       }

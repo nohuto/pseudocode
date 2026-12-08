@@ -16,12 +16,12 @@ __int64 __fastcall CApplicationManager::HandleMediaPlaybackRequestForActiveMedia
 {
   _RTL_CRITICAL_SECTION *v3; // rbx
   __int64 v4; // rcx
-  _QWORD *v5; // rax
+  CApplicationManager *v5; // rax
   int v6; // ebx
   __int64 *Next; // rax
-  _QWORD *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   USHORT v9; // dx
-  _QWORD *v11; // [rsp+30h] [rbp+8h] BYREF
+  CApplicationManager *v11; // [rsp+30h] [rbp+8h] BYREF
   _RTL_CRITICAL_SECTION *v12; // [rsp+38h] [rbp+10h] BYREF
 
   v11 = this;
@@ -31,13 +31,13 @@ __int64 __fastcall CApplicationManager::HandleMediaPlaybackRequestForActiveMedia
   }
   v3 = (_RTL_CRITICAL_SECTION *)((char *)a2 + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)a2 + 32));
-  v5 = (_QWORD *)*((_QWORD *)a2 + 9);
+  v5 = (CApplicationManager *)*((_QWORD *)a2 + 9);
   v12 = v3;
   v6 = 0;
   v11 = v5;
   while ( v5 )
   {
-    Next = ATL::CAtlList<CProcess *,ATL::CElementTraits<CProcess *>>::GetNext(v4, &v11);
+    Next = ATL::CAtlList<CProcess *,ATL::CElementTraits<CProcess *>>::GetNext(v4, (_QWORD **)&v11);
     v4 = *Next;
     if ( !*(_DWORD *)(*Next + 456) && *(_DWORD *)(v4 + 232) )
     {
@@ -51,9 +51,9 @@ __int64 __fastcall CApplicationManager::HandleMediaPlaybackRequestForActiveMedia
   {
 LABEL_14:
     v8 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v9 = 32;
       goto LABEL_18;
@@ -63,13 +63,13 @@ LABEL_14:
   {
     CApplication::GrantGoodFaithPLMExemption((const wchar_t **)a2);
     v8 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v9 = 33;
 LABEL_18:
-      WPP_SF_S(v8[2], v9, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, *((const wchar_t **)a2 + 3));
+      WPP_SF_S(v8->Logger, v9, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, *((const wchar_t **)a2 + 3));
     }
   }
   return 0LL;

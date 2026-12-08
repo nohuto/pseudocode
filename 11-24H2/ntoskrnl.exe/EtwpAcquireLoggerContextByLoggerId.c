@@ -42,35 +42,33 @@
  *     KeWaitForSingleObject
  */
 
-unsigned int *__fastcall EtwpAcquireLoggerContextByLoggerId(__int64 a1, unsigned int a2, char a3)
+unsigned int *__fastcall EtwpAcquireLoggerContextByLoggerId(struct _ETW_SILODRIVERSTATE *a1, unsigned int a2, char a3)
 {
   __int64 v7; // rsi
-  unsigned int *v8; // rdi
+  _WMI_LOGGER_CONTEXT *v8; // rdi
 
-  if ( a2 >= *(_DWORD *)(a1 + 16) || (*(_QWORD *)(*(_QWORD *)(a1 + 712) + 8LL * a2) & 1) != 0 )
+  if ( a2 >= a1->MaxLoggers || ((__int64)a1->EtwpLoggerContext[a2] & 1) != 0 )
   {
     return 0LL;
   }
-  v7 = 8LL * a2;
-  if ( ExAcquireRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(a1 + 704) + v7), 1u) )
+  v7 = a2;
+  if ( !ExAcquireRundownProtectionCacheAwareEx(a1->EtwpLoggerRundown[v7], 1u) )
   {
-    if ( a2 >= *(_DWORD *)(a1 + 16)
-      || (_mm_lfence(), v8 = *(unsigned int **)(v7 + *(_QWORD *)(a1 + 712)), ((unsigned __int8)v8 & 1) != 0) )
-    {
-      ExReleaseRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(a1 + 704) + v7), 1u);
-    }
-    else
-    {
-      if ( a3 )
-      {
-        KeWaitForSingleObject(v8 + 158, Executive, 0, 0, 0LL);
-      }
-      if ( v8[80] )
-      {
-        return v8;
-      }
-      EtwpReleaseLoggerContext(v8, a3);
-    }
+    return 0LL;
   }
-  return 0LL;
+  if ( a2 >= a1->MaxLoggers || (_mm_lfence(), v8 = a1->EtwpLoggerContext[v7], ((unsigned __int8)v8 & 1) != 0) )
+  {
+    ExReleaseRundownProtectionCacheAwareEx(a1->EtwpLoggerRundown[v7], 1u);
+    return 0LL;
+  }
+  if ( a3 )
+  {
+    KeWaitForSingleObject(&v8->LoggerMutex, Executive, 0, 0, 0LL);
+  }
+  if ( !v8->CollectionOn )
+  {
+    EtwpReleaseLoggerContext(&v8->LoggerId, a3);
+    return 0LL;
+  }
+  return &v8->LoggerId;
 }

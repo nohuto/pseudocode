@@ -15,7 +15,7 @@
 __int64 __fastcall PsInitializeVsmEnclave(__int64 a1, __int64 a2, unsigned int a3, __int64 a4, __int64 a5)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v6; // r15
+  _EX_RUNDOWN_REF *v6; // r15
   _QWORD *Pool2; // r14
   int v12; // ecx
   int v13; // edi
@@ -27,7 +27,7 @@ __int64 __fastcall PsInitializeVsmEnclave(__int64 a1, __int64 a2, unsigned int a
   _QWORD *v19; // rax
 
   CurrentThread = KeGetCurrentThread();
-  v6 = (volatile signed __int64 *)(a1 + 48);
+  v6 = (_EX_RUNDOWN_REF *)(a1 + 48);
   --CurrentThread->KernelApcDisable;
   Pool2 = 0LL;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 48), 0);
@@ -102,7 +102,7 @@ __int64 __fastcall PsInitializeVsmEnclave(__int64 a1, __int64 a2, unsigned int a
     }
   }
 LABEL_21:
-  if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v6);
   }

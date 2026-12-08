@@ -18,7 +18,7 @@ __int64 __fastcall UwpWindowManagerBridge::OnUwpWindowUniversalPropertyChanged(
 
   v6 = a3;
   v3 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-         v5,
+         (struct tagRECT *)v5,
          (__int64)this,
          (__int64)&v6);
   return Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_9e72222c57eb1177d20aad97c3927c2f___(v3);

@@ -21,30 +21,30 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
         PSRWLOCK *this,
         const struct winrt::hstring *a2)
 {
-  __int64 v4; // rbx
+  PVOID Ptr; // rbx
   int v5; // eax
   unsigned int v6; // ebx
-  __int64 v7; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v8; // [rsp+28h] [rbp-18h] BYREF
+  RTL_SRWLOCK v7; // [rsp+20h] [rbp-20h] BYREF
+  RTL_SRWLOCK v8; // [rsp+28h] [rbp-18h] BYREF
   __int64 v9; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
-  __int64 v11; // [rsp+60h] [rbp+20h] BYREF
+  RTL_SRWLOCK v11; // [rsp+60h] [rbp+20h] BYREF
   __int64 v12; // [rsp+70h] [rbp+30h] BYREF
   void (__fastcall ***v13)(_QWORD, __int64 *, __int64 *); // [rsp+78h] [rbp+38h] BYREF
 
-  winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(this[1], &v8, (__int64 *)a2);
-  v4 = v8;
-  if ( !v8 )
+  winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(this[1], (__int64 *)&v8, (__int64 *)a2);
+  Ptr = v8.Ptr;
+  if ( !v8.Ptr )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       90LL,
       (__int64)"pcshell\\twinui\\cloudpc\\lib\\switchconnectionhandler.cpp",
       (const char *)0x80004005LL,
-      v7);
+      (int)v7.Ptr);
   }
-  v7 = 0LL;
-  v5 = (*((__int64 (__fastcall **)(PSRWLOCK, __int64 *))(*this)->Ptr + 6))(*this, &v7);
+  v7.Ptr = 0LL;
+  v5 = (*((__int64 (__fastcall **)(PSRWLOCK, RTL_SRWLOCK *))(*this)->Ptr + 6))(*this, &v7);
   if ( v5 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -52,12 +52,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
       92LL,
       (__int64)"pcshell\\twinui\\cloudpc\\lib\\switchconnectionhandler.cpp",
       (const char *)(unsigned int)v5,
-      v7);
+      (int)v7.Ptr);
   }
-  if ( v7 == v4 )
+  if ( v7.Ptr == Ptr )
   {
     winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetRemoteSystem((char *)&v13, a2);
-    v11 = 0LL;
+    v11.Ptr = 0LL;
     if ( winrt::Windows::Foundation::operator==(&v13, &v11) )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -65,7 +65,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
         97LL,
         (__int64)"pcshell\\twinui\\cloudpc\\lib\\switchconnectionhandler.cpp",
         (const char *)0x80004005LL,
-        v7);
+        (int)v7.Ptr);
     }
     winrt::impl::consume_Windows_Internal_Shell_IRemoteSystem<winrt::Windows::Internal::Shell::IRemoteSystem>::ProviderWindows(
       (__int64 *)&v13,
@@ -77,17 +77,17 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
         &v12,
         &v9,
         v6);
-      v11 = 0LL;
-      if ( (*((int (__fastcall **)(PSRWLOCK, __int64, __int64 *))this[3]->Ptr + 6))(this[3], v9, &v11) >= 0 )
+      v11.Ptr = 0LL;
+      if ( (*((int (__fastcall **)(PSRWLOCK, __int64, RTL_SRWLOCK *))this[3]->Ptr + 6))(this[3], v9, &v11) >= 0 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 48LL))(v11);
-        if ( v11 )
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v11.Ptr + 48LL))(v11.Ptr);
+        if ( v11.Ptr )
         {
           winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v11);
         }
         break;
       }
-      if ( v11 )
+      if ( v11.Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v11);
       }
@@ -101,7 +101,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v13);
     }
   }
-  if ( v7 )
+  if ( v7.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v7);
   }

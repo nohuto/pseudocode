@@ -9,10 +9,16 @@
  *     PfpOpenHandleCreate
  */
 
-__int64 __fastcall PfpPrefetchEntireDirectory(__int64 a1, __int64 a2, _DWORD *a3, __int64 a4, __int64 a5, __int64 a6)
+__int64 __fastcall PfpPrefetchEntireDirectory(
+        __int64 a1,
+        __int64 a2,
+        _DWORD *a3,
+        __int64 a4,
+        OBJECT_ATTRIBUTES *a5,
+        __int64 a6)
 {
-  __int64 v9; // r9
-  __int64 v10; // r8
+  HANDLE RootDirectory; // r9
+  PUNICODE_STRING ObjectName; // r8
   int v11; // eax
   __int64 v12; // rsi
   int v13; // edi
@@ -24,13 +30,13 @@ __int64 __fastcall PfpPrefetchEntireDirectory(__int64 a1, __int64 a2, _DWORD *a3
   __int64 v20; // [rsp+98h] [rbp+27h]
 
   v16 = 0LL;
-  v9 = *(_QWORD *)(a5 + 8);
-  v10 = *(_QWORD *)(a5 + 16);
+  RootDirectory = a5->RootDirectory;
+  ObjectName = a5->ObjectName;
   Handle = 0LL;
   v20 = 0x200000000LL;
   *(_OWORD *)v17 = 0LL;
   *(_OWORD *)Object = 0LL;
-  v11 = PfpOpenHandleCreate((__int64)&Handle, a1, v10, v9, 1048577, 0x4021u, 0, a2);
+  v11 = PfpOpenHandleCreate((__int64)&Handle, a1, (__int64)ObjectName, (__int64)RootDirectory, 1048577, 0x4021u, 0, a2);
   v12 = v20;
   v13 = v11;
   if ( v11 >= 0 )

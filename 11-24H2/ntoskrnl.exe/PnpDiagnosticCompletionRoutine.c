@@ -10,14 +10,14 @@
 
 __int64 __fastcall PnpDiagnosticCompletionRoutine(__int64 a1, IRP *a2, __int64 a3)
 {
-  int Status; // eax
+  NTSTATUS Status; // eax
   __int64 DeviceThatFailedIrp; // rax
 
   Status = a2->IoStatus.Status;
   *(_DWORD *)(a3 + 32) = Status;
   if ( Status < 0 )
   {
-    DeviceThatFailedIrp = IoFindDeviceThatFailedIrp((__int64)a2);
+    DeviceThatFailedIrp = IoFindDeviceThatFailedIrp(a2);
     if ( DeviceThatFailedIrp )
     {
       *(_QWORD *)a3 = *(_QWORD *)(DeviceThatFailedIrp + 8);

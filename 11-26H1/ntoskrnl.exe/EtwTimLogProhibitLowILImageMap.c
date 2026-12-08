@@ -41,8 +41,8 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   __int16 v27; // [rsp+44h] [rbp-BCh] BYREF
   __int16 v28; // [rsp+48h] [rbp-B8h] BYREF
   int v29; // [rsp+4Ch] [rbp-B4h] BYREF
-  __int64 v30; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v31; // [rsp+58h] [rbp-A8h] BYREF
+  unsigned __int64 v30; // [rsp+50h] [rbp-B0h] BYREF
+  unsigned __int64 v31; // [rsp+58h] [rbp-A8h] BYREF
   PVOID P[2]; // [rsp+60h] [rbp-A0h] BYREF
   char v33[32]; // [rsp+70h] [rbp-90h] BYREF
   int *v34; // [rsp+90h] [rbp-70h]
@@ -55,7 +55,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   __int64 v41; // [rsp+C8h] [rbp-38h]
   PVOID v42; // [rsp+D0h] [rbp-30h]
   _DWORD v43[2]; // [rsp+D8h] [rbp-28h] BYREF
-  __int64 *v44; // [rsp+E0h] [rbp-20h]
+  unsigned __int64 *v44; // [rsp+E0h] [rbp-20h]
   __int64 v45; // [rsp+E8h] [rbp-18h]
   _DWORD *v46; // [rsp+F0h] [rbp-10h]
   __int64 v47; // [rsp+F8h] [rbp-8h]
@@ -106,7 +106,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   v51 = v10;
   v53 = 0;
   v52 = v9;
-  EtwpQueryProcessCommandLine(a2, (__int64)P);
+  EtwpQueryProcessCommandLine(a2, (UNICODE_STRING *)P);
   v11 = LOWORD(P[0]);
   v12 = P[1];
   v55 = 2LL;
@@ -126,7 +126,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   v57 = v14;
   v27 = v13;
   v58 = 0;
-  v15 = EtwpTiFillProcessIdentity(v59, v30, (unsigned __int64 *)&v31);
+  v15 = EtwpTiFillProcessIdentity(v59, v30, &v31);
   v16 = EtwpTiFillThreadIdentity(&UserData.Ptr + 2 * (unsigned int)(v15 + 4), (__int64)KeGetCurrentThread());
   v18 = v16 + v17;
   v19 = v16 + v17 + 4;
@@ -179,7 +179,13 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
     v45 = 8LL;
     v47 = 2LL;
     v49[1] = 0;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E09038, byte_140057DAD, 0LL, 0LL, 10, v33);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E09038,
+      (unsigned __int8 *)byte_140057DAD,
+      0LL,
+      0LL,
+      0xAu,
+      (PEVENT_DATA_DESCRIPTOR)v33);
   }
   if ( v12 )
   {

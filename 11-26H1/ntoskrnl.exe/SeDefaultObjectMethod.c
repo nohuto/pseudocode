@@ -705,7 +705,7 @@ LABEL_92:
   if ( (v67 & 2) != 0
     || (v69 = *(_QWORD *)(a1 - 32), v69 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 - 32), v68, v67)) )
   {
-    ExfReleasePushLock((_QWORD *)(a1 - 32));
+    ExfReleasePushLock((struct _LIST_ENTRY *)(a1 - 32));
   }
   KeAbPostRelease(a1 - 32);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

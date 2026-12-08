@@ -140,7 +140,7 @@ void __fastcall EtwTraceAppStateChange(__int64 BugCheckParameter1, __int64 a2)
       {
         if ( *(_QWORD *)(BugCheckParameter1 + 1360) && EtwpAppStateChangeSummaryShouldLogCommandLine(BugCheckParameter1) )
         {
-          EtwpQueryProcessCommandLine(BugCheckParameter1, (__int64)P);
+          EtwpQueryProcessCommandLine(BugCheckParameter1, (UNICODE_STRING *)P);
         }
         EtwpQueryProcessOtherInfo(BugCheckParameter1, (__int64)&v19);
       }

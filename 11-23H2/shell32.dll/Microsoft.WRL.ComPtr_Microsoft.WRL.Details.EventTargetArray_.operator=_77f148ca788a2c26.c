@@ -10,24 +10,26 @@
  */
 
 __int64 *__fastcall Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
-        __int64 *a1,
-        volatile int *a2)
+        RTL_SRWLOCK *a1,
+        RTL_SRWLOCK *a2)
 {
-  __int64 v3; // rax
-  __int64 v4; // rcx
+  PVOID Ptr; // rax
+  PVOID v4; // rcx
   char v6; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = 0LL;
+  Ptr = 0LL;
   if ( &v6 != (char *)a2 )
   {
-    v3 = *(_QWORD *)a2;
-    *(_QWORD *)a2 = 0LL;
+    Ptr = a2->Ptr;
+    a2->Ptr = 0LL;
   }
-  v4 = *a1;
-  *a1 = v3;
+  v4 = a1->Ptr;
+  a1->Ptr = Ptr;
   if ( v4 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v4, a2);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
+      (__int64)v4,
+      (volatile int *)a2);
   }
-  return a1;
+  return (__int64 *)a1;
 }

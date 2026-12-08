@@ -44,7 +44,7 @@ __int64 __fastcall SwitchItemCollection::_AddViews(RTL_SRWLOCK *this, struct IOb
   {
     v16 = 0LL;
     GetAt = a2->lpVtbl->GetAt;
-    v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v16);
+    v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v16);
     v11 = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 *))GetAt)(
             a2,
             v8,

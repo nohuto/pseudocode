@@ -23,7 +23,7 @@ __int64 __fastcall MiConvertSmallPageRangeToLarge(__int64 a1, int a2)
   __int64 v3; // rdi
   unsigned __int64 v4; // rbp
   __int64 v5; // rcx
-  BOOL v6; // r12d
+  _BOOL8 v6; // r12
   unsigned __int64 v7; // r14
   char v8; // si
   unsigned __int8 CurrentIrql; // r13
@@ -33,7 +33,7 @@ __int64 __fastcall MiConvertSmallPageRangeToLarge(__int64 a1, int a2)
   __int64 result; // rax
   int v14; // edx
   unsigned __int8 v15; // di
-  unsigned int v17; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v17; // [rsp+68h] [rbp+10h] BYREF
   __int64 *v18; // [rsp+70h] [rbp+18h]
 
   v2 = a2;
@@ -103,7 +103,7 @@ __int64 __fastcall MiConvertSmallPageRangeToLarge(__int64 a1, int a2)
     while ( v10 < v7 );
     v3 = a1;
   }
-  v17 = 0;
+  v17.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 24), 0x3FuLL) )
   {
     do

@@ -45,7 +45,7 @@ void __fastcall CcAddDirtyPagesToExternalCache(__int64 a1, unsigned __int64 a2)
       }
       *(_QWORD *)(a1 + 8) += v6;
       CcChargeDirtyPagesInternal(0LL, 0LL, 0LL, v6, (_BYTE *)v5, (__int64)v2);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

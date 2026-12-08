@@ -50,7 +50,7 @@ __int64 __fastcall KiSrcuNotifyWorkerSelectAndQueue(ULONG_PTR BugCheckParameter2
   }
   if ( a2 )
   {
-    return KeSignalGate(a2, 0);
+    return KeSignalGate((_KGATE *)a2, 0);
   }
   return result;
 }

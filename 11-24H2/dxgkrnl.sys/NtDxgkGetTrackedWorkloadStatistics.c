@@ -34,9 +34,9 @@ __int64 __fastcall NtDxgkGetTrackedWorkloadStatistics(struct DXGDEVICE *a1)
   struct COREDEVICEACCESS *v12; // r8
   unsigned __int64 *v13; // rax
   struct DXGDEVICE *v14; // rdx
-  volatile void *v15; // rcx
-  volatile void *v16; // rcx
-  volatile void *v17; // rcx
+  char *v15; // rcx
+  char *v16; // rcx
+  char *v17; // rcx
   struct DXGDEVICE *v18; // [rsp+50h] [rbp-348h] BYREF
   DXGTRACKEDWORKLOAD *v19[2]; // [rsp+58h] [rbp-340h] BYREF
   DXGTRACKEDWORKLOAD *v20; // [rsp+68h] [rbp-330h] BYREF
@@ -106,19 +106,19 @@ __int64 __fastcall NtDxgkGetTrackedWorkloadStatistics(struct DXGDEVICE *a1)
             v15 = (char *)a1 + 536;
             if ( (unsigned __int64)a1 + 536 >= MmUserProbeAddress )
             {
-              v15 = (volatile void *)MmUserProbeAddress;
+              v15 = (char *)MmUserProbeAddress;
             }
             RtlCopyVolatileMemory(v15, &Destination[536], 0x28uLL);
             v16 = (char *)a1 + 576;
             if ( (unsigned __int64)a1 + 576 >= MmUserProbeAddress )
             {
-              v16 = (volatile void *)MmUserProbeAddress;
+              v16 = (char *)MmUserProbeAddress;
             }
             RtlCopyVolatileMemory(v16, &Destination[576], 8uLL);
             v17 = (char *)a1 + 584;
             if ( (unsigned __int64)a1 + 584 >= MmUserProbeAddress )
             {
-              v17 = (volatile void *)MmUserProbeAddress;
+              v17 = (char *)MmUserProbeAddress;
             }
             RtlCopyVolatileMemory(v17, &Destination[584], 4uLL);
           }

@@ -87,14 +87,7 @@ __int64 __fastcall NtfsPrefetchFile(__int64 a1, _IRP *a2)
   v41 = 0;
   *(_DWORD *)(a1 + 12) |= 1u;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v6 = NtfsDecodeFileObject(
-         a1,
-         (__int64)CurrentStackLocation->FileObject,
-         (__int64)&v45,
-         &v57,
-         (__int64)&v43,
-         (__int64)&v56,
-         1);
+  v6 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v45, &v57, (__int64)&v43, (__int64)&v56, 1);
   v7 = v6;
   if ( !v56 || v6 != 3 && !_bittest16((const signed __int16 *)(v56 + 104), 9u) )
   {

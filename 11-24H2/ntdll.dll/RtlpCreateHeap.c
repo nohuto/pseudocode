@@ -54,9 +54,9 @@ char *__fastcall RtlpCreateHeap(
   unsigned __int64 v7; // r15
   _RTL_CRITICAL_SECTION *v10; // rcx
   __int64 v11; // rsi
-  char v12; // r12
+  __int64 v12; // r12
   _OWORD *v13; // rdi
-  PVOID v14; // r12
+  void *v14; // r12
   unsigned int v15; // r14d
   int v16; // r15d
   int v17; // r9d
@@ -137,7 +137,7 @@ char *__fastcall RtlpCreateHeap(
   PRTL_CRITICAL_SECTION CriticalSection; // [rsp+80h] [rbp-228h]
   unsigned int NtGlobalFlag; // [rsp+88h] [rbp-220h]
   int v96; // [rsp+8Ch] [rbp-21Ch]
-  __int64 v97; // [rsp+90h] [rbp-218h]
+  unsigned __int64 v97; // [rsp+90h] [rbp-218h]
   ULONG_PTR v98; // [rsp+98h] [rbp-210h] BYREF
   PVOID v99; // [rsp+A0h] [rbp-208h] BYREF
   ULONG_PTR RegionSize; // [rsp+A8h] [rbp-200h] BYREF
@@ -145,7 +145,7 @@ char *__fastcall RtlpCreateHeap(
   unsigned __int64 v102; // [rsp+B8h] [rbp-1F0h]
   __m128i v103; // [rsp+C0h] [rbp-1E8h]
   void *v104; // [rsp+D8h] [rbp-1D0h]
-  __int64 v105; // [rsp+E0h] [rbp-1C8h]
+  _RTL_CRITICAL_SECTION *v105; // [rsp+E0h] [rbp-1C8h]
   __int128 MemoryInformation; // [rsp+E8h] [rbp-1C0h] BYREF
   __int128 v107; // [rsp+F8h] [rbp-1B0h]
   __int128 v108; // [rsp+108h] [rbp-1A0h]
@@ -172,7 +172,7 @@ char *__fastcall RtlpCreateHeap(
   v10 = a5;
   v88 = a5;
   v104 = a2;
-  v105 = (__int64)a5;
+  v105 = a5;
   v11 = a6;
   v96 = a7;
   v93 = 0LL;
@@ -372,7 +372,7 @@ LABEL_51:
         {
           if ( (v15 & 1) != 0 )
           {
-            v12 |= 2u;
+            LOBYTE(v12) = v12 | 2;
           }
           if ( (int)RtlpProcessHeapsInsert(v26, v12) < 0 )
           {
@@ -862,7 +862,7 @@ LABEL_115:
     v72 = HeapHandle;
     if ( (*((_DWORD *)HeapHandle + 28) & 0x8000000) != 0 )
     {
-      HeapInterceptorIndex = RtlpGetHeapInterceptorIndex(RtlpStackTraceDatabaseLogPrefix);
+      HeapInterceptorIndex = RtlpGetHeapInterceptorIndex((__int64 (__fastcall *)())RtlpStackTraceDatabaseLogPrefix);
       *(_DWORD *)(v74 + 144) = HeapInterceptorIndex;
       *((_DWORD *)HeapHandle + 28) &= ~0x40u;
       v72 = HeapHandle;

@@ -122,7 +122,7 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfo(bool a1, unsigned int *a2)
   struct HDXGMONITOR__ *v47; // rbx
   bool *v48; // rax
   struct _GUID *p_DestinationString; // r8
-  int v50; // r9d
+  unsigned int v50; // r9d
   GUID *v51; // rdx
   __int128 v52; // xmm0
   unsigned int v53; // r9d
@@ -173,7 +173,7 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfo(bool a1, unsigned int *a2)
   const wchar_t *v98; // r9
   int IsMonitorAndDriverWCGCapable; // eax
   int v100; // eax
-  int v101; // eax
+  unsigned int v101; // eax
   int IsAutoColorManagementSupported; // eax
   _D3DKMDT_WIRE_FORMAT_AND_PREFERENCE v103; // ecx
   unsigned int ColorDepthFromPickedWireFormat; // eax
@@ -194,7 +194,7 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfo(bool a1, unsigned int *a2)
   __int64 v119; // rdx
   struct DXGADAPTER *v120; // rbx
   struct DXGADAPTER *v121; // rdx
-  int v122; // ecx
+  unsigned int v122; // ecx
   int v123; // eax
   int v124; // ecx
   unsigned int v125; // edx
@@ -218,10 +218,10 @@ __int64 __fastcall DxgkDisplayConfigDeviceInfo(bool a1, unsigned int *a2)
   __int64 v143; // rcx
   __int64 v144; // r8
   int v146; // eax
-  _DWORD *v147; // rcx
-  _DWORD *v148; // r9
+  unsigned int *v147; // rcx
+  unsigned int *v148; // r9
   int *v149; // r8
-  _DWORD *v150; // rdx
+  unsigned int *v150; // rdx
   unsigned int v151; // eax
   __int64 v152; // r14
   int v153; // eax
@@ -582,7 +582,7 @@ LABEL_32:
                                   (__int64)v168[0],
                                   v38,
                                   0,
-                                  &DxgkDisplayConfigDeviceInfo,
+                                  DxgkDisplayConfigDeviceInfo,
                                   SymbolicLinkList_8);
                 v7 = MonitorHandle;
                 if ( MonitorHandle < 0 )
@@ -638,7 +638,7 @@ LABEL_32:
                     0LL,
                     0LL);
                 }
-                MonitorReleaseMonitorHandle((__int64)v37, v40, &DxgkDisplayConfigDeviceInfo);
+                MonitorReleaseMonitorHandle((__int64)v37, v40, DxgkDisplayConfigDeviceInfo);
                 goto LABEL_19;
               }
 LABEL_301:
@@ -817,7 +817,7 @@ LABEL_182:
         {
           WdLogSingleEntry0(1LL);
         }
-        DXGMONITOR::_AddReference(v92, &DxgkDisplayConfigDeviceInfo);
+        DXGMONITOR::_AddReference(v92, DxgkDisplayConfigDeviceInfo);
         if ( !v92 )
         {
           WdLogSingleEntry0(1LL);
@@ -1050,7 +1050,7 @@ LABEL_198:
                   }
                 }
 LABEL_257:
-                MonitorReleaseMonitorHandle(v7, (__int64)v92, &DxgkDisplayConfigDeviceInfo);
+                MonitorReleaseMonitorHandle(v7, (__int64)v92, DxgkDisplayConfigDeviceInfo);
                 COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v179);
                 v31 = v164;
                 goto LABEL_348;
@@ -1241,7 +1241,7 @@ LABEL_105:
               }
               v45 = a2[4];
               SymbolicLinkList_8[0] = 0LL;
-              v46 = MonitorGetMonitorHandle((__int64)v43, v45, 0, &DxgkDisplayConfigDeviceInfo, SymbolicLinkList_8);
+              v46 = MonitorGetMonitorHandle((__int64)v43, v45, 0, DxgkDisplayConfigDeviceInfo, SymbolicLinkList_8);
               DeviceInterfaces = v46;
               if ( v46 < 0 )
               {
@@ -1335,7 +1335,7 @@ LABEL_105:
                                             v156,
                                             v158);
 LABEL_116:
-              MonitorReleaseMonitorHandle((__int64)v43, (__int64)v47, &DxgkDisplayConfigDeviceInfo);
+              MonitorReleaseMonitorHandle((__int64)v43, (__int64)v47, DxgkDisplayConfigDeviceInfo);
 LABEL_297:
               COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v178);
               goto LABEL_19;
@@ -1770,7 +1770,7 @@ LABEL_333:
         if ( *((int *)v140 + 638) >= 9216 && (*((_DWORD *)v140 + 566) & 8) != 0 )
         {
           SymbolicLinkList_8[0] = 0LL;
-          v146 = MonitorGetMonitorHandle(v142, v137, 1, &DxgkDisplayConfigDeviceInfo, SymbolicLinkList_8);
+          v146 = MonitorGetMonitorHandle(v142, v137, 1, DxgkDisplayConfigDeviceInfo, SymbolicLinkList_8);
           v7 = v146;
           if ( v146 >= 0 )
           {
@@ -1794,7 +1794,7 @@ LABEL_333:
             v7 = v153;
             if ( v153 >= 0 )
             {
-              MonitorReleaseMonitorHandle((__int64)v140, v152, &DxgkDisplayConfigDeviceInfo);
+              MonitorReleaseMonitorHandle((__int64)v140, v152, DxgkDisplayConfigDeviceInfo);
               if ( (_DWORD)v7 != 255 )
               {
                 LODWORD(v7) = 255;
@@ -1815,7 +1815,7 @@ LABEL_333:
               v137,
               v7,
               0LL);
-            MonitorReleaseMonitorHandle((__int64)v140, v152, &DxgkDisplayConfigDeviceInfo);
+            MonitorReleaseMonitorHandle((__int64)v140, v152, DxgkDisplayConfigDeviceInfo);
           }
           else
           {

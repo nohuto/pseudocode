@@ -125,7 +125,13 @@ LABEL_21:
     v11 = (struct CSurfaceDrawListBrush *)(*(_QWORD *)(*((_QWORD *)this + 9) + 80LL) + 24LL * *(unsigned int *)(v9 + 40));
     if ( *((_BYTE *)this + 52) )
     {
-      ClipRectAndEdgeFlags((__int64)v54, *((_DWORD *)v54 + 11), (__int64)this + 32, *((_DWORD *)this + 12), &v48, v36);
+      ClipRectAndEdgeFlags(
+        (__int64)v54,
+        *((_DWORD *)v54 + 11),
+        (struct D2D_MATRIX_3X2_F *)((char *)this + 32),
+        *((_DWORD *)this + 12),
+        &v48,
+        v36);
       v12 = v36[0];
       v13 = (__m128i)v48;
     }

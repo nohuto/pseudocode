@@ -11,7 +11,7 @@
 
 __int64 __fastcall ObpInitObjectTypeSD(__int64 a1, void *a2)
 {
-  PVOID v4; // rbx
+  void *v4; // rbx
   int v5; // eax
   int v6; // edi
   PVOID P; // [rsp+48h] [rbp+10h] BYREF

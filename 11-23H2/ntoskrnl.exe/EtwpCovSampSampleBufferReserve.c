@@ -94,7 +94,7 @@ __int64 __fastcall EtwpCovSampSampleBufferReserve(__int64 a1, __int16 a2, __int6
             SchedulerAssist[5] &= v33;
             if ( v22 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -133,7 +133,7 @@ LABEL_7:
             v37[5] &= v38;
             if ( v22 )
             {
-              KiRemoveSystemWorkPriorityKick(v36);
+              KiRemoveSystemWorkPriorityKick((__int64)v36);
             }
           }
         }
@@ -164,7 +164,7 @@ LABEL_7:
           v20[5] &= v21;
           if ( v22 )
           {
-            KiRemoveSystemWorkPriorityKick(v19);
+            KiRemoveSystemWorkPriorityKick((__int64)v19);
           }
         }
       }
@@ -191,7 +191,7 @@ LABEL_7:
           v26[5] &= v27;
           if ( v22 )
           {
-            KiRemoveSystemWorkPriorityKick(v25);
+            KiRemoveSystemWorkPriorityKick((__int64)v25);
           }
         }
       }

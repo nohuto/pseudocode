@@ -86,9 +86,9 @@ __int64 __fastcall PiDmEnumObjectsWithCallback(
     if ( (*(_DWORD *)(v10 + 32) & 1) != 0 )
     {
       PiDmObjectReleaseLock((signed __int64 *)v10);
-      if ( (char *)a2 == (char *)PiDmGetObjectListCallback )
+      if ( a2 == PiDmGetObjectListCallback )
       {
-        ObjectListCallback = PiDmGetObjectListCallback(v10, (__int64)a3, v14);
+        ObjectListCallback = PiDmGetObjectListCallback(v10, a3, v14);
       }
       else if ( a2 == PiDqEnumQueryObjectsCallback )
       {

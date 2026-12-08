@@ -14,9 +14,9 @@ __int64 __fastcall EmonReleaseProfileResources(_QWORD *a1)
 {
   int v2; // edi
   KIRQL v3; // al
-  _QWORD *v4; // rdx
+  _QWORD **v4; // rdx
   unsigned __int64 v5; // rsi
-  __int64 v6; // rax
+  _QWORD *v6; // rax
   __int64 v7; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -28,15 +28,15 @@ __int64 __fastcall EmonReleaseProfileResources(_QWORD *a1)
   if ( v2 >= 0 )
   {
     v3 = KeAcquireSpinLockRaiseToDpc(&EmonReservedResourcesLock);
-    v4 = (_QWORD *)a1[1];
+    v4 = (_QWORD **)a1[1];
     v5 = v3;
-    v6 = *a1;
-    if ( *(_QWORD **)(*a1 + 8LL) != a1 || (_QWORD *)*v4 != a1 )
+    v6 = (_QWORD *)*a1;
+    if ( *(_QWORD **)(*a1 + 8LL) != a1 || *v4 != a1 )
     {
       __fastfail(3u);
     }
     *v4 = v6;
-    *(_QWORD *)(v6 + 8) = v4;
+    v6[1] = v4;
     KxReleaseSpinLock((volatile signed __int64 *)&EmonReservedResourcesLock);
     v7 = (unsigned int)KiIrqlFlags;
     if ( (_DWORD)KiIrqlFlags )

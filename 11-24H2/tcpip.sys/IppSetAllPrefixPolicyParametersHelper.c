@@ -35,7 +35,7 @@ __int64 __fastcall IppSetAllPrefixPolicyParametersHelper(__int64 a1, __int64 a2,
     v7 = 0;
     if ( a3 == 3 || a2 && *(_DWORD *)a2 != -1 && *(_DWORD *)(a2 + 4) != -1 )
     {
-      CopyPrefix((__int64)&v17, (char *)a1, v4, 0x10u);
+      CopyPrefix((__int64)&v17, (IN6_ADDR *)a1, v4, 0x10u);
       *(_OWORD *)a1 = v17;
       RtlAcquireWriteLock((__int64)&PrefixPolicyTable, &LockHandle);
       if ( Src == DefaultPrefixPolicies )

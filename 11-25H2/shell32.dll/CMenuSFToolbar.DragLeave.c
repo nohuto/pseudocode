@@ -27,7 +27,7 @@ __int64 __fastcall CMenuSFToolbar::DragLeave(CMenuSFToolbar *this)
   if ( *((_QWORD *)this + 68) )
   {
     CMenuSFToolbar::_RemoveDescriptionFromDataObject((struct IDataObject **)this - 2);
-    SafeRelease<IViewSettings>((__int64 *)this + 68);
+    SafeRelease<IViewSettings>((IUnknown *)this + 68);
   }
   return v2;
 }

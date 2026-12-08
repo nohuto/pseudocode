@@ -18,7 +18,7 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegValue(
         __int64 a1,
         const WCHAR *a2,
         void *a3,
-        __int64 a4,
+        DEVPROPKEY *a4,
         _DWORD *a5,
         __int64 a6,
         unsigned int a7,
@@ -26,7 +26,7 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegValue(
 {
   unsigned int v8; // r14d
   _BYTE *v10; // r12
-  int v12; // r9d
+  unsigned int pid; // r9d
   unsigned int v13; // edx
   DEVPROPKEY **v15; // rsi
   DEVPROPKEY *v16; // r8
@@ -70,7 +70,7 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegValue(
 
   v8 = 0;
   v10 = (_BYTE *)a6;
-  v12 = *(_DWORD *)(a4 + 16);
+  pid = a4->pid;
   v13 = 0;
   v52 = a8;
   Handle = 0LL;
@@ -84,12 +84,12 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegValue(
   {
     v15 = &off_140BE74A0 + 4 * v13;
     v16 = *v15;
-    if ( v12 == (*v15)->pid )
+    if ( pid == (*v15)->pid )
     {
-      v24 = *(_QWORD *)a4 - *(_QWORD *)&v16->fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&v16->fmtid.Data1 )
+      v24 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&v16->fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&v16->fmtid.Data1 )
       {
-        v24 = *(_QWORD *)(a4 + 8) - *(_QWORD *)v16->fmtid.Data4;
+        v24 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)v16->fmtid.Data4;
       }
       if ( !v24 )
       {
@@ -114,15 +114,15 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegValue(
   }
   if ( a3 || (v17 = CmOpenCommonClassRegKey(v51, a2, 32, 0, 1u, 0, &Handle, 0LL), v17 >= 0) )
   {
-    v18 = *(unsigned int *)(a4 + 16);
+    v18 = a4->pid;
     if ( (_DWORD)v18 != 7 )
     {
       goto LABEL_44;
     }
-    v25 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceClass_NoInstallClass.fmtid.Data1;
-    if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceClass_NoInstallClass.fmtid.Data1 )
+    v25 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceClass_NoInstallClass.fmtid.Data1;
+    if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceClass_NoInstallClass.fmtid.Data1 )
     {
-      v25 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceClass_NoInstallClass.fmtid.Data4;
+      v25 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceClass_NoInstallClass.fmtid.Data4;
     }
     if ( v25 )
     {
@@ -131,10 +131,10 @@ LABEL_44:
       {
         goto LABEL_104;
       }
-      v31 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceClass_NoDisplayClass.fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceClass_NoDisplayClass.fmtid.Data1 )
+      v31 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceClass_NoDisplayClass.fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceClass_NoDisplayClass.fmtid.Data1 )
       {
-        v31 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceClass_NoDisplayClass.fmtid.Data4;
+        v31 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceClass_NoDisplayClass.fmtid.Data4;
       }
       if ( v31 )
       {
@@ -143,10 +143,10 @@ LABEL_104:
         {
           goto LABEL_105;
         }
-        v32 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceClass_SilentInstall.fmtid.Data1;
-        if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceClass_SilentInstall.fmtid.Data1 )
+        v32 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceClass_SilentInstall.fmtid.Data1;
+        if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceClass_SilentInstall.fmtid.Data1 )
         {
-          v32 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceClass_SilentInstall.fmtid.Data4;
+          v32 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceClass_SilentInstall.fmtid.Data4;
         }
         if ( v32 )
         {
@@ -155,10 +155,10 @@ LABEL_105:
           {
             goto LABEL_13;
           }
-          v30 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceClass_NoUseClass.fmtid.Data1;
-          if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceClass_NoUseClass.fmtid.Data1 )
+          v30 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceClass_NoUseClass.fmtid.Data1;
+          if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceClass_NoUseClass.fmtid.Data1 )
           {
-            v30 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceClass_NoUseClass.fmtid.Data4;
+            v30 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceClass_NoUseClass.fmtid.Data4;
           }
           if ( v30 )
           {
@@ -167,10 +167,10 @@ LABEL_13:
             {
               if ( (_DWORD)v18 == 2 )
               {
-                v35 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceClass_Name.fmtid.Data1;
-                if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceClass_Name.fmtid.Data1 )
+                v35 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceClass_Name.fmtid.Data1;
+                if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceClass_Name.fmtid.Data1 )
                 {
-                  v35 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceClass_Name.fmtid.Data4;
+                  v35 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceClass_Name.fmtid.Data4;
                 }
                 if ( !v35 )
                 {
@@ -222,10 +222,10 @@ LABEL_13:
                   }
                   goto LABEL_21;
                 }
-                v40 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceClass_DHPRebalanceOptOut.fmtid.Data1;
-                if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceClass_DHPRebalanceOptOut.fmtid.Data1 )
+                v40 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceClass_DHPRebalanceOptOut.fmtid.Data1;
+                if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceClass_DHPRebalanceOptOut.fmtid.Data1 )
                 {
-                  v40 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceClass_DHPRebalanceOptOut.fmtid.Data4;
+                  v40 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceClass_DHPRebalanceOptOut.fmtid.Data4;
                 }
                 if ( !v40 )
                 {
@@ -304,10 +304,10 @@ LABEL_36:
               v17 = -1073741275;
               goto LABEL_37;
             }
-            v33 = *(_QWORD *)a4 - DEVPKEY_DeviceClass_FSFilterClass;
-            if ( *(_QWORD *)a4 == DEVPKEY_DeviceClass_FSFilterClass )
+            v33 = *(_QWORD *)&a4->fmtid.Data1 - DEVPKEY_DeviceClass_FSFilterClass;
+            if ( *(_QWORD *)&a4->fmtid.Data1 == DEVPKEY_DeviceClass_FSFilterClass )
             {
-              v33 = *(_QWORD *)(a4 + 8) - 0x6633D7A7C96808AFLL;
+              v33 = *(_QWORD *)a4->fmtid.Data4 - 0x6633D7A7C96808AFLL;
             }
             if ( v33 )
             {

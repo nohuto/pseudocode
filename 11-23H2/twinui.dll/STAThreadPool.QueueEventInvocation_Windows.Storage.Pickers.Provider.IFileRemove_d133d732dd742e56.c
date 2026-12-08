@@ -21,14 +21,14 @@ __int64 __fastcall STAThreadPool::QueueEventInvocation<Windows::Storage::Pickers
   __int64 v9[3]; // [rsp+28h] [rbp-28h] BYREF
   __int64 v10; // [rsp+40h] [rbp-10h] BYREF
   IUnknown *v11; // [rsp+70h] [rbp+20h] BYREF
-  int v12; // [rsp+80h] [rbp+30h] BYREF
+  _FILETIME v12; // [rsp+80h] [rbp+30h] BYREF
   __int64 v13; // [rsp+88h] [rbp+38h] BYREF
 
-  v12 = a3;
+  v12.dwLowDateTime = a3;
   v8 = 0LL;
   v13 = 0LL;
   if ( !a2
-    || (v12 = 2,
+    || (v12.dwLowDateTime = 2,
         v11 = a2,
         Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v13),
         v4 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -42,7 +42,7 @@ __int64 __fastcall STAThreadPool::QueueEventInvocation<Windows::Storage::Pickers
            (__int64)v9,
            (__int64)a1,
            &v13,
-           &v8);
+           (_EVENT_DATA_DESCRIPTOR *)&v8);
     v4 = Windows::Internal::ComTaskPool::QueueTask<_lambda_bf3cb08b7efb8776891318e15e10cbef_>(v6, v5);
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v10);
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(v9);

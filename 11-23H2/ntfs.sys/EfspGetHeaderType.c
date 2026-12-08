@@ -46,7 +46,7 @@ LABEL_13:
     LODWORD(v9) = 1;
     goto LABEL_13;
   }
-  v8 = EfspAquirePFileStream(a1, &Source1);
+  v8 = EfspAquirePFileStream((UUID *)a1, &Source1);
   if ( v8 < 0 )
   {
     goto LABEL_10;

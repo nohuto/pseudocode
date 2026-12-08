@@ -50,7 +50,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   std::_Ref_count_base *v16[2]; // [rsp+20h] [rbp-E0h] BYREF
   _QWORD v17[2]; // [rsp+30h] [rbp-D0h] BYREF
   std::_Ref_count_base *v18; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 (__fastcall ***v19)(_QWORD, void *, _QWORD *); // [rsp+48h] [rbp-B8h] BYREF
+  RTL_SRWLOCK v19; // [rsp+48h] [rbp-B8h] BYREF
   _QWORD v20[2]; // [rsp+50h] [rbp-B0h] BYREF
   _BYTE v21[8]; // [rsp+60h] [rbp-A0h] BYREF
   _BYTE v22[24]; // [rsp+68h] [rbp-98h] BYREF
@@ -82,7 +82,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   if ( v6 )
   {
     tip::details::test_common_data<0>::end_update((__int64)v6 + 8);
-    std::shared_ptr<PeoplePaneViewInfo>::reset(v16);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v16);
   }
   if ( v16[1] )
   {
@@ -96,11 +96,11 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   winrt::impl::consume_Windows_UI_Xaml_IApplication3<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication>::HighContrastAdjustment(
     a1,
     (unsigned int *)&v18);
-  v19 = 0LL;
+  v19.Ptr = 0LL;
   v8 = (HMODULE *)WinUICohabitationFunctions::Instance();
-  if ( v19 )
+  if ( v19.Ptr )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v19);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v19);
   }
   ProcAddress = GetProcAddress(*v8, "WinUICohabitation_GetWinUI2XamlControlsResources");
   if ( !ProcAddress )
@@ -121,7 +121,9 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
       (const char *)(unsigned int)v11,
       (int)v16[0]);
   }
-  wil::convert_from_abi<winrt::Windows::UI::Xaml::ResourceDictionary>(v20, v19);
+  wil::convert_from_abi<winrt::Windows::UI::Xaml::ResourceDictionary>(
+    v20,
+    (__int64 (__fastcall ***)(_QWORD, void *, _QWORD *))v19.Ptr);
   v12 = winrt::impl::consume_Windows_UI_Xaml_IApplication<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication>::Resources(
           a1,
           v17);
@@ -152,9 +154,9 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)v20);
   }
-  if ( v19 )
+  if ( v19.Ptr )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v19);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v19);
   }
   if ( v25 )
   {

@@ -8,13 +8,13 @@
  *     _tlgKeywordOn
  */
 
-char __fastcall FileExplorerTelemetry::SCFIconPathLoad<unsigned long &,bool &>(int *a1, char *a2)
+char __fastcall FileExplorerTelemetry::SCFIconPathLoad<unsigned long &,bool &>(struct _GUID *a1, char *a2)
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
   __int64 v6; // r9
   char v8; // [rsp+50h] [rbp+18h] BYREF
-  int v9; // [rsp+58h] [rbp+20h] BYREF
+  unsigned int Data1; // [rsp+58h] [rbp+20h] BYREF
 
   v4 = FileExplorerLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v4 > 5u )
@@ -23,13 +23,13 @@ char __fastcall FileExplorerTelemetry::SCFIconPathLoad<unsigned long &,bool &>(i
     if ( (_BYTE)v4 )
     {
       v8 = *a2;
-      v9 = *a1;
+      Data1 = a1->Data1;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<1>>(
                      v6,
                      byte_1806D9680,
                      v5,
                      v6,
-                     (__int64)&v9,
+                     (__int64)&Data1,
                      (__int64)&v8);
     }
   }

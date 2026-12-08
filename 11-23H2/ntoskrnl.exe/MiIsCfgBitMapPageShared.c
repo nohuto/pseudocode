@@ -20,7 +20,7 @@
 __int64 __fastcall MiIsCfgBitMapPageShared(unsigned __int64 a1, __int64 a2)
 {
   unsigned __int64 v4; // rsi
-  unsigned __int64 *v5; // rbp
+  _KPROCESS *v5; // rbp
   unsigned __int8 v6; // r15
   unsigned __int64 v7; // rbx
   unsigned __int64 LeafVa; // rax
@@ -43,12 +43,12 @@ __int64 __fastcall MiIsCfgBitMapPageShared(unsigned __int64 a1, __int64 a2)
   __int64 v26; // [rsp+60h] [rbp-D8h]
   __int64 v27; // [rsp+68h] [rbp-D0h]
   _BYTE v28[112]; // [rsp+70h] [rbp-C8h] BYREF
-  __int64 (__fastcall *v29)(); // [rsp+E0h] [rbp-58h]
+  __int64 (__fastcall *v29)(__int64); // [rsp+E0h] [rbp-58h]
   __int128 *v30; // [rsp+E8h] [rbp-50h]
 
   v4 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v5 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
-  v6 = MiLockWorkingSetShared((__int64)v5);
+  v5 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
+  v6 = MiLockWorkingSetShared(v5);
   v20 = 0;
   v18 = 0LL;
   v21 = 0;
@@ -81,7 +81,7 @@ __int64 __fastcall MiIsCfgBitMapPageShared(unsigned __int64 a1, __int64 a2)
     v22 = v6;
     v26 = (__int64)(v4 << 25) >> 16;
     v27 = v26;
-    MiWalkPageTables(&v19);
+    MiWalkPageTables((__int64)&v19);
     v11 = *((_QWORD *)&v18 + 1);
   }
   if ( v4 != v11 )
@@ -137,6 +137,6 @@ LABEL_8:
     MiUnlockPageTableInternal((__int64)v5, v12);
   }
 LABEL_10:
-  MiUnlockWorkingSetShared(v5, v6);
+  MiUnlockWorkingSetShared((__int64)v5, v6);
   return v9;
 }

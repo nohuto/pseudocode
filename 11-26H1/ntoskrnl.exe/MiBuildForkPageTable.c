@@ -44,22 +44,22 @@ __int64 __fastcall MiBuildForkPageTable(ULONG_PTR a1, __int64 a2, ULONG_PTR a3, 
   unsigned __int64 v19; // rdx
   __int64 *v20; // rax
   __int64 TransitionPte; // rbx
-  struct _LIST_ENTRY **v22; // rsi
+  _KPROCESS *v22; // rsi
   __int64 v23; // rdx
   __int64 result; // rax
   unsigned __int64 ValidPte; // rax
-  __int64 v26; // rbp
+  _KPROCESS *v26; // rbp
   ULONG_PTR v27; // r12
   unsigned __int64 v28; // rdi
   char v29; // si
   __int64 v30; // rdx
   __int64 v31; // rax
   _DWORD *SubsectionFromPte; // rax
-  unsigned int v33; // [rsp+40h] [rbp-B8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v33; // [rsp+40h] [rbp-B8h] BYREF
   ULONG_PTR v34; // [rsp+48h] [rbp-B0h]
   __int64 v35; // [rsp+50h] [rbp-A8h]
   unsigned __int64 v36; // [rsp+58h] [rbp-A0h]
-  struct _LIST_ENTRY **p_Blink; // [rsp+60h] [rbp-98h]
+  _KPROCESS *v37; // [rsp+60h] [rbp-98h]
   __int64 *v38; // [rsp+68h] [rbp-90h]
   ULONG_PTR BugCheckParameter1; // [rsp+70h] [rbp-88h]
   __int64 v40; // [rsp+78h] [rbp-80h]
@@ -77,7 +77,7 @@ __int64 __fastcall MiBuildForkPageTable(ULONG_PTR a1, __int64 a2, ULONG_PTR a3, 
   MiSetPfnContainingFrame((__int64)v7, a5);
   if ( a6 == 3 )
   {
-    p_Blink = 0LL;
+    v37 = 0LL;
     v36 = 0LL;
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
@@ -91,12 +91,12 @@ __int64 __fastcall MiBuildForkPageTable(ULONG_PTR a1, __int64 a2, ULONG_PTR a3, 
   }
   else
   {
-    p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
+    v37 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
     v36 = ((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    CurrentIrql = MiLockWorkingSetShared((__int64)p_Blink);
+    CurrentIrql = MiLockWorkingSetShared(v37);
     MiMakeSystemAddressValid(v34, 0, CurrentIrql, 0);
   }
-  v33 = 0;
+  v33.Value = 0;
   while ( _interlockedbittestandset64(&v7[1].m128i_i32[2], 0x3FuLL) )
   {
     do
@@ -146,7 +146,7 @@ __int64 __fastcall MiBuildForkPageTable(ULONG_PTR a1, __int64 a2, ULONG_PTR a3, 
   v7[2].m128i_i32[0] = v7[2].m128i_i32[0] & 0xFFF8FFFF | 0x60000;
   MiAddLockedPageCharge((__int64)v7, 1, v13, v10);
   _InterlockedAnd64(&v7[1].m128i_i64[1], 0x7FFFFFFFFFFFFFFFuLL);
-  v33 = 0;
+  v33.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 + 24), 0x3FuLL) )
   {
     do
@@ -189,8 +189,8 @@ __int64 __fastcall MiBuildForkPageTable(ULONG_PTR a1, __int64 a2, ULONG_PTR a3, 
   }
   else
   {
-    v22 = p_Blink;
-    MiUnlockPageTableInternal((__int64)p_Blink, v36);
+    v22 = v37;
+    MiUnlockPageTableInternal((__int64)v37, v36);
     LOBYTE(v23) = CurrentIrql;
     MiUnlockWorkingSetShared((__int64)v22, v23);
     if ( a6 == 1 )
@@ -201,15 +201,15 @@ __int64 __fastcall MiBuildForkPageTable(ULONG_PTR a1, __int64 a2, ULONG_PTR a3, 
     }
   }
   memset(v41, 0, sizeof(v41));
-  v26 = BugCheckParameter1 + 1024;
+  v26 = (_KPROCESS *)(BugCheckParameter1 + 1024);
   KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v41);
   v27 = v34;
   v28 = ((v34 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v29 = MiLockWorkingSetShared(v26);
-  MiLockPageTableInternal(v26, v28, 0);
-  MiAllocateWsle(v26, v27, v7, 0, TransitionPte, 0, 0LL);
-  MiUnlockPageTableInternal(v26, v28);
+  MiLockPageTableInternal((__int64)v26, v28, 0);
+  MiAllocateWsle((__int64)v26, v27, v7, 0, TransitionPte, 0, 0LL);
+  MiUnlockPageTableInternal((__int64)v26, v28);
   LOBYTE(v30) = v29;
-  MiUnlockWorkingSetShared(v26, v30);
+  MiUnlockWorkingSetShared((__int64)v26, v30);
   return KiUnstackDetachProcess((__int64)v41, 0);
 }

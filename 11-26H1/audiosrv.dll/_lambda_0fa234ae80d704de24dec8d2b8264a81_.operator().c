@@ -26,7 +26,9 @@ _BYTE *__fastcall _lambda_0fa234ae80d704de24dec8d2b8264a81_::operator()(__int64 
   __int64 v16; // [rsp+50h] [rbp-28h] BYREF
   _BYTE v17[16]; // [rsp+58h] [rbp-20h] BYREF
 
-  result = (_BYTE *)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a3 + 16) + 104LL))(*(_QWORD *)(a3 + 16));
+  result = (_BYTE *)(*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(a3 + 16) + 104LL))(
+                      *(_QWORD *)(a3 + 16),
+                      a2);
   if ( !(_BYTE)result )
   {
     v6 = AudioSrvTelemetryProvider::Instance();

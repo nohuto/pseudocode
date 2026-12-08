@@ -68,63 +68,85 @@ __int64 __fastcall DxgkGetSharedPrimaryHandle(ULONG64 a1, __int64 a2, __int64 a3
   int VidPnSourceOwnerType; // eax
   volatile signed __int64 *v22; // r15
   DXGGLOBAL *Global; // rax
+  __int64 v24; // rdx
+  __int64 v25; // rcx
   struct DXGSESSIONDATA *SessionData; // rbx
+  __int64 v27; // r8
+  __int64 v28; // r9
   unsigned int CurrentProcessSessionId; // eax
-  unsigned int v26; // eax
-  int v27; // eax
-  __int64 v28; // rbx
-  unsigned int v29; // eax
-  unsigned int *v30; // rbx
-  int CddDeviceAndContextForCurrentSession; // eax
-  __int64 v32; // rbx
+  __int64 v30; // rdx
+  __int64 v31; // rcx
+  __int64 v32; // r8
   __int64 v33; // r9
-  __int64 v34; // r9
-  const wchar_t *v35; // r9
-  __int64 v36; // rdx
-  int v37; // eax
-  struct COREDEVICEACCESS *v38; // rbx
-  int v39; // eax
-  __int64 v40; // rcx
-  __int64 v41; // rbx
-  int v42; // eax
-  struct COREDEVICEACCESS *v43; // rbx
-  int v44; // eax
-  __int64 v45; // rbx
-  volatile void *v46; // rcx
-  __int64 v47; // rcx
-  __int64 v48; // r8
-  __int64 v49; // [rsp+20h] [rbp-298h]
-  __int64 v50; // [rsp+20h] [rbp-298h]
-  struct COREDEVICEACCESS *v51; // [rsp+28h] [rbp-290h]
-  __int64 v52; // [rsp+30h] [rbp-288h]
-  _BYTE v53[8]; // [rsp+50h] [rbp-268h] BYREF
-  int v54; // [rsp+58h] [rbp-260h] BYREF
-  __int64 v55; // [rsp+60h] [rbp-258h]
-  char v56; // [rsp+68h] [rbp-250h]
-  DXGCONTEXT *v57; // [rsp+70h] [rbp-248h] BYREF
-  struct DXGDEVICE *v58; // [rsp+78h] [rbp-240h] BYREF
-  unsigned int v59; // [rsp+80h] [rbp-238h] BYREF
-  unsigned int v60; // [rsp+84h] [rbp-234h] BYREF
-  _BYTE v61[16]; // [rsp+88h] [rbp-230h] BYREF
-  DXGADAPTER *v62[2]; // [rsp+98h] [rbp-220h] BYREF
-  struct DXGADAPTER *v63; // [rsp+A8h] [rbp-210h] BYREF
-  struct DXGADAPTER *v64; // [rsp+B0h] [rbp-208h] BYREF
-  _BYTE v65[24]; // [rsp+B8h] [rbp-200h] BYREF
-  unsigned __int64 v66; // [rsp+D0h] [rbp-1E8h] BYREF
-  _QWORD v67[8]; // [rsp+D8h] [rbp-1E0h] BYREF
+  unsigned int v34; // eax
+  int v35; // eax
+  __int64 v36; // rbx
+  __int64 v37; // rdx
+  __int64 v38; // rcx
+  __int64 v39; // r8
+  __int64 v40; // r9
+  unsigned int v41; // eax
+  __int64 v42; // rdx
+  __int64 v43; // rcx
+  __int64 v44; // r8
+  __int64 v45; // r9
+  unsigned int v46; // eax
+  unsigned int *v47; // rbx
+  int CddDeviceAndContextForCurrentSession; // eax
+  __int64 v49; // rbx
+  __int64 v50; // r9
+  __int64 v51; // r9
+  const wchar_t *v52; // r9
+  __int64 v53; // rdx
+  int v54; // eax
+  struct COREDEVICEACCESS *v55; // rbx
+  int v56; // eax
+  __int64 v57; // rcx
+  __int64 v58; // rbx
+  int v59; // eax
+  struct COREDEVICEACCESS *v60; // rbx
+  int v61; // eax
+  __int64 v62; // rbx
+  volatile void *v63; // rcx
+  __int64 v64; // rcx
+  __int64 v65; // r8
+  struct DXGADAPTER **v66; // [rsp+20h] [rbp-298h]
+  struct DXGADAPTER **v67; // [rsp+20h] [rbp-298h]
+  struct DXGADAPTER **v68; // [rsp+20h] [rbp-298h]
+  __int64 v69; // [rsp+20h] [rbp-298h]
+  struct COREDEVICEACCESS *v70; // [rsp+28h] [rbp-290h]
+  struct COREDEVICEACCESS *v71; // [rsp+28h] [rbp-290h]
+  struct COREDEVICEACCESS *v72; // [rsp+28h] [rbp-290h]
+  struct COREDEVICEACCESS *v73; // [rsp+28h] [rbp-290h]
+  __int64 v74; // [rsp+30h] [rbp-288h]
+  _BYTE v75[8]; // [rsp+50h] [rbp-268h] BYREF
+  int v76; // [rsp+58h] [rbp-260h] BYREF
+  __int64 v77; // [rsp+60h] [rbp-258h]
+  char v78; // [rsp+68h] [rbp-250h]
+  DXGCONTEXT *v79; // [rsp+70h] [rbp-248h] BYREF
+  struct DXGDEVICE *v80; // [rsp+78h] [rbp-240h] BYREF
+  unsigned int v81; // [rsp+80h] [rbp-238h] BYREF
+  unsigned int v82; // [rsp+84h] [rbp-234h] BYREF
+  _BYTE v83[16]; // [rsp+88h] [rbp-230h] BYREF
+  DXGADAPTER *v84[2]; // [rsp+98h] [rbp-220h] BYREF
+  struct DXGADAPTER *v85; // [rsp+A8h] [rbp-210h] BYREF
+  struct DXGADAPTER *v86; // [rsp+B0h] [rbp-208h] BYREF
+  _BYTE v87[24]; // [rsp+B8h] [rbp-200h] BYREF
+  unsigned __int64 v88; // [rsp+D0h] [rbp-1E8h] BYREF
+  _QWORD v89[8]; // [rsp+D8h] [rbp-1E0h] BYREF
   __int64 Destination; // [rsp+118h] [rbp-1A0h] BYREF
   int Source; // [rsp+120h] [rbp-198h] BYREF
   _KAPC_STATE ApcState; // [rsp+128h] [rbp-190h] BYREF
-  char v71; // [rsp+158h] [rbp-160h]
-  _BYTE v72[160]; // [rsp+160h] [rbp-158h] BYREF
-  _BYTE v73[144]; // [rsp+200h] [rbp-B8h] BYREF
+  char v93; // [rsp+158h] [rbp-160h]
+  _BYTE v94[160]; // [rsp+160h] [rbp-158h] BYREF
+  _BYTE v95[144]; // [rsp+200h] [rbp-B8h] BYREF
 
-  v54 = -1;
-  v55 = 0LL;
+  v76 = -1;
+  v77 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
   {
-    v56 = 1;
-    v54 = 2021;
+    v78 = 1;
+    v76 = 2021;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, a3, 2021);
@@ -132,9 +154,9 @@ __int64 __fastcall DxgkGetSharedPrimaryHandle(ULONG64 a1, __int64 a2, __int64 a3
   }
   else
   {
-    v56 = 0;
+    v78 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v54, 2021);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v76, 2021);
   Destination = 0LL;
   Source = 0;
   v4 = (const volatile void *)a1;
@@ -149,31 +171,31 @@ __int64 __fastcall DxgkGetSharedPrimaryHandle(ULONG64 a1, __int64 a2, __int64 a3
   {
     goto LABEL_8;
   }
-  v63 = 0LL;
-  DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v62, Destination, Current, &v63, 1);
-  v10 = v63;
-  if ( !v63 )
+  v85 = 0LL;
+  DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v84, Destination, Current, &v85, 1);
+  v10 = v85;
+  if ( !v85 )
   {
     WdLogSingleEntry2(3LL, (unsigned int)Destination, -1073741811LL);
     WdLogGlobalForLineNumber = 5583;
-    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v62);
+    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v84);
 LABEL_8:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v54);
-    v9 = v56 == 0;
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v76);
+    v9 = v78 == 0;
 LABEL_28:
     if ( !v9 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v7, &EventProfilerExit, v8, v54);
+      McTemplateK0q_EtwWriteTransfer(v7, &EventProfilerExit, v8, v76);
     }
     return 3221225485LL;
   }
-  v64 = 0LL;
-  v66 = 0LL;
-  PairingAdapters = DxgkpGetPairingAdapters(v63, HIDWORD(Destination), 0LL, 0LL, &v64, &v66, 0);
+  v86 = 0LL;
+  v88 = 0LL;
+  PairingAdapters = DxgkpGetPairingAdapters(v85, HIDWORD(Destination), 0LL, 0LL, &v86, &v88, 0);
   if ( PairingAdapters >= 0 )
   {
-    v15 = v64;
-    if ( !v64 || !*((_QWORD *)v64 + 396) )
+    v15 = v86;
+    if ( !v86 || !*((_QWORD *)v86 + 396) )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 5624;
@@ -189,17 +211,17 @@ LABEL_28:
         0LL);
     }
     v16 = 0;
-    COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v73, v15, 0LL);
-    v17 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v73, 0LL);
+    COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v95, v15, 0LL);
+    v17 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v95, 0LL);
     if ( v17 < 0 )
     {
       DXGADAPTER::ReleaseReference(v15);
-      COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v73);
-      DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v62);
-      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v54);
-      if ( v56 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+      COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v95);
+      DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v84);
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v76);
+      if ( v78 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v18, &EventProfilerExit, v19, v54);
+        McTemplateK0q_EtwWriteTransfer(v18, &EventProfilerExit, v19, v76);
       }
       return (unsigned int)v17;
     }
@@ -219,10 +241,10 @@ LABEL_28:
         0LL,
         0LL,
         0LL);
-      COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v73);
-      DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v62);
-      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v54);
-      v9 = v56 == 0;
+      COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v95);
+      DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v84);
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v76);
+      v9 = v78 == 0;
       goto LABEL_28;
     }
     Source = ADAPTER_DISPLAY::GetCddPrimaryShareResourceHandle(v20, HIDWORD(Destination));
@@ -242,21 +264,21 @@ LABEL_28:
         }
       }
     }
-    COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v73);
+    COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v95);
     v22 = 0LL;
-    v58 = 0LL;
-    v57 = 0LL;
+    v80 = 0LL;
+    v79 = 0LL;
     if ( !v16 )
     {
 LABEL_70:
       DXGADAPTER::ReleaseReference(v15);
-      if ( v57 )
+      if ( v79 )
       {
-        DXGCONTEXT::ReleaseReference(v57);
+        DXGCONTEXT::ReleaseReference(v79);
       }
       if ( v22 && _InterlockedExchangeAdd64(v22 + 8, 0xFFFFFFFFFFFFFFFFuLL) == 1 )
       {
-        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v58 + 2), v58);
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*((ADAPTER_RENDER **)v80 + 2), v80);
       }
       goto LABEL_75;
     }
@@ -264,73 +286,73 @@ LABEL_70:
     SessionData = DXGGLOBAL::GetSessionData(Global);
     if ( !SessionData )
     {
-      CurrentProcessSessionId = PsGetCurrentProcessSessionId();
+      CurrentProcessSessionId = PsGetCurrentProcessSessionId(v25, v24, v27, v28, v66, v70);
       WdLogSingleEntry2(2LL, CurrentProcessSessionId, -1073741811LL);
       WdLogGlobalForLineNumber = 5691;
-      v26 = PsGetCurrentProcessSessionId();
+      v34 = PsGetCurrentProcessSessionId(v31, v30, v32, v33, v67, v71);
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"Current session does not have session data in session 0x%I64x, returning 0x%I64x.",
-        v26,
+        v34,
         -1073741811LL,
         0LL,
         0LL,
         0LL);
       goto LABEL_70;
     }
-    DXGSESSIONMODECHANGELOCK::DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)v53);
-    v27 = DXGSESSIONMODECHANGELOCK::AcquireModeChangeLock((DXGSESSIONMODECHANGELOCK *)v53, 0);
-    if ( v27 < 0 )
+    DXGSESSIONMODECHANGELOCK::DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)v75);
+    v35 = DXGSESSIONMODECHANGELOCK::AcquireModeChangeLock((DXGSESSIONMODECHANGELOCK *)v75, 0);
+    if ( v35 < 0 )
     {
-      v28 = v27;
-      WdLogSingleEntry1(2LL, v27);
+      v36 = v35;
+      WdLogSingleEntry1(2LL, v35);
       WdLogGlobalForLineNumber = 5704;
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"Failed to acquire session mode change lock exclusively (Status = 0x%I64x)",
-        v28,
+        v36,
         0LL,
         0LL,
         0LL,
         0LL);
 LABEL_44:
-      DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)v53);
+      DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)v75);
       goto LABEL_70;
     }
     if ( DXGPROCESS::IsRemoteConnection(v6) )
     {
-      v29 = PsGetCurrentProcessSessionId();
-      WdLogSingleEntry2(2LL, v29, -1073741811LL);
+      v41 = PsGetCurrentProcessSessionId(v38, v37, v39, v40, v66, v70);
+      WdLogSingleEntry2(2LL, v41, -1073741811LL);
       WdLogGlobalForLineNumber = 5716;
-      v49 = (unsigned int)PsGetCurrentProcessSessionId();
+      v46 = PsGetCurrentProcessSessionId(v43, v42, v44, v45, v68, v72);
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"Current session 0x%I64x has just been switched to remote session , returning 0x%I64x.",
-        v49,
+        v46,
         -1073741811LL,
         0LL,
         0LL,
         0LL);
       goto LABEL_44;
     }
-    v71 = 0;
+    v93 = 0;
     CPROCESSATTACHHELPER::Attach(&ApcState, *((PRKPROCESS *)SessionData + 2348));
-    v30 = (unsigned int *)((char *)v15 + 412);
+    v47 = (unsigned int *)((char *)v15 + 412);
     CddDeviceAndContextForCurrentSession = DxgkGetCddDeviceAndContextForCurrentSession(
                                              (struct _LUID *)((char *)v15 + 412),
-                                             &v58,
-                                             &v57,
+                                             &v80,
+                                             &v79,
                                              0LL,
                                              0);
     if ( CddDeviceAndContextForCurrentSession < 0 )
     {
-      v32 = CddDeviceAndContextForCurrentSession;
+      v49 = CddDeviceAndContextForCurrentSession;
       WdLogSingleEntry2(2LL, (__int64)v15, CddDeviceAndContextForCurrentSession);
       WdLogGlobalForLineNumber = 5740;
       DxgkLogInternalTriageEvent(
@@ -339,62 +361,62 @@ LABEL_44:
         0xFFFFFFFFLL,
         L"Failed to get CDD device and context on adapter 0x%I64x for current session (Status = 0x%I64x).",
         (__int64)v15,
-        v32,
+        v49,
         0LL,
         0LL,
         0LL);
       CPROCESSATTACHHELPER::Detach(&ApcState);
-      DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)v53);
-      v22 = (volatile signed __int64 *)v58;
+      DXGSESSIONMODECHANGELOCK::~DXGSESSIONMODECHANGELOCK((DXGSESSIONMODECHANGELOCK *)v75);
+      v22 = (volatile signed __int64 *)v80;
       goto LABEL_70;
     }
-    v22 = (volatile signed __int64 *)v58;
-    DXGDEVICEACCESSLOCKEXCLUSIVECDD::DXGDEVICEACCESSLOCKEXCLUSIVECDD((DXGDEVICEACCESSLOCKEXCLUSIVECDD *)v61, v58);
+    v22 = (volatile signed __int64 *)v80;
+    DXGDEVICEACCESSLOCKEXCLUSIVECDD::DXGDEVICEACCESSLOCKEXCLUSIVECDD((DXGDEVICEACCESSLOCKEXCLUSIVECDD *)v83, v80);
     DXGPOINTERARRAYORDEREDACQUIRE<DXGCONTEXT,&void AcquireContextLock(DXGCONTEXT *),&void ReleaseContextLock(DXGCONTEXT *),4>::DXGPOINTERARRAYORDEREDACQUIRE<DXGCONTEXT,&void AcquireContextLock(DXGCONTEXT *),&void ReleaseContextLock(DXGCONTEXT *),4>(
-      (__int64)v67,
-      &v57,
+      (__int64)v89,
+      &v79,
       1u,
-      v33,
+      v50,
       1);
-    DXGADAPTERSTOPRESETLOCKSHARED::DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v65, v15, 1);
-    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v72, (__int64)v22, 1, v34, 0);
-    if ( !v67[0] )
+    DXGADAPTERSTOPRESETLOCKSHARED::DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v87, v15, 1);
+    COREDEVICEACCESS::COREDEVICEACCESS((__int64)v94, (__int64)v22, 1, v51, 0);
+    if ( !v89[0] )
     {
       WdLogSingleEntry0(6LL);
       WdLogGlobalForLineNumber = 5757;
-      v52 = 0LL;
-      v51 = 0LL;
-      v50 = 5757LL;
-      v35 = L"Out of memory - could not initialize context array lock exclusive.";
-      v36 = 262145LL;
+      v74 = 0LL;
+      v73 = 0LL;
+      v69 = 5757LL;
+      v52 = L"Out of memory - could not initialize context array lock exclusive.";
+      v53 = 262145LL;
 LABEL_51:
-      DxgkLogInternalTriageEvent(0LL, v36, 0xFFFFFFFFLL, v35, v50, (__int64)v51, v52, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(0LL, v53, 0xFFFFFFFFLL, v52, v69, (__int64)v73, v74, 0LL, 0LL);
 LABEL_52:
-      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v72);
-      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v65);
-      DXGPOINTERARRAYORDEREDACQUIRE<DXGCONTEXT,&void AcquireContextLock(DXGCONTEXT *),&void ReleaseContextLock(DXGCONTEXT *),4>::~DXGPOINTERARRAYORDEREDACQUIRE<DXGCONTEXT,&void AcquireContextLock(DXGCONTEXT *),&void ReleaseContextLock(DXGCONTEXT *),4>((__int64)v67);
-      DXGDEVICEACCESSLOCKEXCLUSIVECDD::Release((DXGDEVICEACCESSLOCKEXCLUSIVECDD *)v61);
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v94);
+      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v87);
+      DXGPOINTERARRAYORDEREDACQUIRE<DXGCONTEXT,&void AcquireContextLock(DXGCONTEXT *),&void ReleaseContextLock(DXGCONTEXT *),4>::~DXGPOINTERARRAYORDEREDACQUIRE<DXGCONTEXT,&void AcquireContextLock(DXGCONTEXT *),&void ReleaseContextLock(DXGCONTEXT *),4>((__int64)v89);
+      DXGDEVICEACCESSLOCKEXCLUSIVECDD::Release((DXGDEVICEACCESSLOCKEXCLUSIVECDD *)v83);
       CPROCESSATTACHHELPER::Detach(&ApcState);
       goto LABEL_44;
     }
-    v37 = COREDEVICEACCESS::AcquireExclusive((__int64)v72, 1);
-    if ( v37 < 0 )
+    v54 = COREDEVICEACCESS::AcquireExclusive((__int64)v94, 1);
+    if ( v54 < 0 )
     {
-      v38 = (struct COREDEVICEACCESS *)v37;
-      WdLogSingleEntry2(2LL, (__int64)v22, v37);
+      v55 = (struct COREDEVICEACCESS *)v54;
+      WdLogSingleEntry2(2LL, (__int64)v22, v54);
       WdLogGlobalForLineNumber = 5766;
-      v52 = 0LL;
-      v51 = v38;
-      v50 = (__int64)v22;
-      v35 = L"Failed to acquire device core access shared on device 0x%I64x (Status = 0x%I64x).";
+      v74 = 0LL;
+      v73 = v55;
+      v69 = (__int64)v22;
+      v52 = L"Failed to acquire device core access shared on device 0x%I64x (Status = 0x%I64x).";
 LABEL_55:
-      v36 = 0x40000LL;
+      v53 = 0x40000LL;
       goto LABEL_51;
     }
     if ( !ADAPTER_DISPLAY::IsPartOfDesktop(*((ADAPTER_DISPLAY **)v15 + 396), HIDWORD(Destination))
       || DXGPROCESS::IsRemoteConnection(v6) )
     {
-      WdLogSingleEntry3(2LL, HIDWORD(Destination), *((int *)v15 + 104), *v30);
+      WdLogSingleEntry3(2LL, HIDWORD(Destination), *((int *)v15 + 104), *v47);
       WdLogGlobalForLineNumber = 5783;
       DxgkLogInternalTriageEvent(
         0LL,
@@ -409,8 +431,8 @@ LABEL_55:
     }
     else
     {
-      v39 = ADAPTER_DISPLAY::GetVidPnSourceOwnerType(*((ADAPTER_DISPLAY **)v15 + 396), HIDWORD(Destination));
-      if ( !v39 || v39 == 3 )
+      v56 = ADAPTER_DISPLAY::GetVidPnSourceOwnerType(*((ADAPTER_DISPLAY **)v15 + 396), HIDWORD(Destination));
+      if ( !v56 || v56 == 3 )
       {
         Source = ADAPTER_DISPLAY::GetCddPrimaryShareResourceHandle(
                    *((ADAPTER_DISPLAY **)v15 + 396),
@@ -419,16 +441,16 @@ LABEL_55:
         {
           goto LABEL_52;
         }
-        v60 = 0;
-        v59 = 0;
-        v42 = ADAPTER_DISPLAY::DelayCreateCddAllocations(
+        v82 = 0;
+        v81 = 0;
+        v59 = ADAPTER_DISPLAY::DelayCreateCddAllocations(
                 *((ADAPTER_DISPLAY **)v15 + 396),
                 (struct DXGDEVICE *)v22,
                 HIDWORD(Destination),
-                &v60,
-                &v59,
-                (struct COREDEVICEACCESS *)v72);
-        if ( v42 >= 0 )
+                &v82,
+                &v81,
+                (struct COREDEVICEACCESS *)v94);
+        if ( v59 >= 0 )
         {
           Source = ADAPTER_DISPLAY::GetCddPrimaryShareResourceHandle(
                      *((ADAPTER_DISPLAY **)v15 + 396),
@@ -443,46 +465,46 @@ LABEL_55:
           {
             goto LABEL_52;
           }
-          v44 = ADAPTER_DISPLAY::PresentCddPrimary(
+          v61 = ADAPTER_DISPLAY::PresentCddPrimary(
                   *((PERESOURCE ***)v15 + 396),
-                  v57,
+                  v79,
                   HIDWORD(Destination),
-                  (struct COREDEVICEACCESS *)v72);
-          if ( v44 >= 0 )
+                  (struct COREDEVICEACCESS *)v94);
+          if ( v61 >= 0 )
           {
             goto LABEL_52;
           }
-          v45 = v44;
-          WdLogSingleEntry3(2LL, HIDWORD(Destination), (__int64)v15, v44);
+          v62 = v61;
+          WdLogSingleEntry3(2LL, HIDWORD(Destination), (__int64)v15, v61);
           WdLogGlobalForLineNumber = 5856;
-          v52 = v45;
-          v51 = v15;
-          v50 = HIDWORD(Destination);
-          v35 = L"PresentFromCdd failed to present the existing Cdd Primary on VidPn source 0x%I64x on adapter 0x%I64x (St"
+          v74 = v62;
+          v73 = v15;
+          v69 = HIDWORD(Destination);
+          v52 = L"PresentFromCdd failed to present the existing Cdd Primary on VidPn source 0x%I64x on adapter 0x%I64x (St"
                  "atus = 0x%I64x).";
         }
         else
         {
-          v43 = (struct COREDEVICEACCESS *)v42;
-          WdLogSingleEntry2(2LL, (__int64)v15, v42);
+          v60 = (struct COREDEVICEACCESS *)v59;
+          WdLogSingleEntry2(2LL, (__int64)v15, v59);
           WdLogGlobalForLineNumber = 5831;
-          v52 = 0LL;
-          v51 = v43;
-          v50 = (__int64)v15;
-          v35 = L"Failed to delay create CDD primary on adapter 0x%I64x (Status = 0x%I64x).";
+          v74 = 0LL;
+          v73 = v60;
+          v69 = (__int64)v15;
+          v52 = L"Failed to delay create CDD primary on adapter 0x%I64x (Status = 0x%I64x).";
         }
         goto LABEL_55;
       }
-      v40 = *v30;
-      v41 = v39;
-      WdLogSingleEntry4(2LL, v39, HIDWORD(Destination), *((int *)v15 + 104), v40);
+      v57 = *v47;
+      v58 = v56;
+      WdLogSingleEntry4(2LL, v56, HIDWORD(Destination), *((int *)v15 + 104), v57);
       WdLogGlobalForLineNumber = 5801;
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"Ownership has been changed to 0x%I64x on VidPn source 0x%I64x on adapter 0x%I64x%08I64x.",
-        v41,
+        v58,
         HIDWORD(Destination),
         *((int *)v15 + 104),
         *((unsigned int *)v15 + 103),
@@ -507,25 +529,25 @@ LABEL_55:
   {
     Source = 0;
 LABEL_75:
-    v46 = (volatile void *)(a1 + 8);
+    v63 = (volatile void *)(a1 + 8);
     if ( a1 + 8 >= MmUserProbeAddress )
     {
-      v46 = (volatile void *)MmUserProbeAddress;
+      v63 = (volatile void *)MmUserProbeAddress;
     }
-    RtlCopyVolatileMemory(v46, &Source, 4uLL);
-    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v62);
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v54);
-    if ( v56 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    RtlCopyVolatileMemory(v63, &Source, 4uLL);
+    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v84);
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v76);
+    if ( v78 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v47, &EventProfilerExit, v48, v54);
+      McTemplateK0q_EtwWriteTransfer(v64, &EventProfilerExit, v65, v76);
     }
     return 0LL;
   }
-  DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v62);
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v54);
-  if ( v56 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v84);
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v76);
+  if ( v78 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v12, &EventProfilerExit, v13, v54);
+    McTemplateK0q_EtwWriteTransfer(v12, &EventProfilerExit, v13, v76);
   }
   return (unsigned int)PairingAdapters;
 }

@@ -22,7 +22,7 @@ char __fastcall ndisBindReadProtocolDriverFromV3Registry(struct NDIS_BIND_PROTOC
   KRegKey Handle; // [rsp+48h] [rbp-C0h] BYREF
   HANDLE Handle_8[2]; // [rsp+50h] [rbp-B8h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+60h] [rbp-A8h] BYREF
-  __int128 v12; // [rsp+90h] [rbp-78h] BYREF
+  struct _GUID v12; // [rsp+90h] [rbp-78h] BYREF
   wchar_t v13[256]; // [rsp+A8h] [rbp-60h] BYREF
 
   a1->ProtocolBindFlags = 0;
@@ -66,7 +66,7 @@ char __fastcall ndisBindReadProtocolDriverFromV3Registry(struct NDIS_BIND_PROTOC
   {
     goto LABEL_20;
   }
-  netsetupBuildObjectPath(4, (__int64)&v12, 0, 1, v13);
+  netsetupBuildObjectPath(4, &v12, 0, 1, v13);
   Handle.m_ptr = 0LL;
   v5 = KRegKey::Open(&Handle, 1u, v13, 0LL);
   if ( v5 == -1073741772 )
@@ -79,7 +79,7 @@ LABEL_20:
       KRegKey::~KRegKey((KRegKey *)&KeyHandle);
       return 0;
     }
-    netsetupBuildObjectPath(4, (__int64)&v12, 1, 1, v13);
+    netsetupBuildObjectPath(4, &v12, 1, 1, v13);
     v5 = KRegKey::Open(&Handle, 1u, v13, 0LL);
   }
   if ( v5 < 0 )

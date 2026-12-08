@@ -17,5 +17,5 @@ __int64 __fastcall MiGetAweVadPartition(__int64 a1)
     return *((_QWORD *)qword_140E2EF88 + HIWORD(KeGetCurrentThread()->ApcState.Process[2].ProcessListEntry.Blink));
   }
   LockedVadEvent = MiLocateLockedVadEvent(a1, 0x100u);
-  return MiGetAweInfoPartition(*(_QWORD *)(LockedVadEvent + 72));
+  return MiGetAweInfoPartition(*(_KPROCESS **)(LockedVadEvent + 72));
 }

@@ -23,7 +23,7 @@ NTSTATUS __fastcall PopFxNotifySxTransitionState(char a1)
             (volatile signed __int64 *)&PopFxUpdateDripsConstraintContext,
             0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PopFxUpdateDripsConstraintContext);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopFxUpdateDripsConstraintContext);
     }
     KeAbPostRelease((ULONG_PTR)&PopFxUpdateDripsConstraintContext);
     return KeWaitForSingleObject(&stru_140C3EEA0, Executive, 0, 0, 0LL);
@@ -52,7 +52,7 @@ NTSTATUS __fastcall PopFxNotifySxTransitionState(char a1)
             (volatile signed __int64 *)&PopFxUpdateDripsConstraintContext,
             0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PopFxUpdateDripsConstraintContext);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopFxUpdateDripsConstraintContext);
     }
     return KeAbPostRelease((ULONG_PTR)&PopFxUpdateDripsConstraintContext);
   }

@@ -16,7 +16,7 @@ __int64 __fastcall DXGSESSIONDATA::AcquireSessionGdiViewId(DXGSESSIONDATA *this,
 {
   signed __int32 v4; // ecx
   signed __int32 v5; // r15d
-  signed __int32 v6; // esi
+  unsigned __int32 v6; // esi
   _DWORD *v7; // r14
   unsigned int v8; // ecx
   unsigned __int64 v9; // rcx

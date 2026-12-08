@@ -41,7 +41,7 @@ __int64 __fastcall lambda_37017b65805f6e5163fa8d3479b04443_::operator()(
   __int64 v23; // rcx
   int v24; // ebx
   __int64 v25; // rax
-  BOOL v26; // esi
+  _BOOL8 v26; // rsi
   __int64 v27; // rdx
   __int64 v28; // rdx
   __int64 v29; // rcx
@@ -63,7 +63,7 @@ __int64 __fastcall lambda_37017b65805f6e5163fa8d3479b04443_::operator()(
   v41 = a3;
   v6 = a2;
   v8 = a2;
-  v9 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)&(*a1)[36], a2);
+  v9 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](*a1 + 36, a2);
   v42 = v9;
   v10 = 0;
   v35[0] = 0LL;
@@ -115,7 +115,7 @@ LABEL_17:
                                    1u,
                                    (__int64)&unk_18019A128,
                                    1,
-                                   v26,
+                                   v24 != -1,
                                    v25);
       if ( DefaultEffectChainClsids < 0 )
       {
@@ -126,7 +126,7 @@ LABEL_17:
       if ( !(unsigned int)EffectPack::IsAPOModeSupported(*a1, 1LL, (__m128i *)&v34, (unsigned int)v6) )
       {
         v30 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                          (unsigned __int64 *)&(*a1)[36].OwningThread,
+                                          (LPCRITICAL_SECTION)((char *)*a1 + 1456),
                                           v8);
         *(_QWORD *)&v37 = 0LL;
         v34 = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
@@ -186,7 +186,7 @@ LABEL_17:
     if ( !(unsigned int)EffectPack::IsAPOModeSupported(*a1, 1LL, (__m128i *)&v34, (unsigned int)v6) )
     {
       v22 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                        (unsigned __int64 *)&(*a1)[36].OwningThread,
+                                        (LPCRITICAL_SECTION)((char *)*a1 + 1456),
                                         v6);
       *(_QWORD *)&v37 = 0LL;
       v34 = v18;

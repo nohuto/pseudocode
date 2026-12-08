@@ -75,7 +75,7 @@ unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 
   _OWORD *HeapBackend; // rax
   unsigned __int64 v51; // rcx
   unsigned __int64 v52; // rbx
-  __int64 v53; // rbx
+  unsigned __int64 v53; // rbx
   char v54; // al
   int v55; // eax
   __int64 v56; // r10

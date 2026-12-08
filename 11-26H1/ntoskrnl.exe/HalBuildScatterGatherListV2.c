@@ -63,7 +63,7 @@ __int64 __fastcall HalBuildScatterGatherListV2(
   char v39; // r13
   KSPIN_LOCK *v40; // rcx
   char v41; // r14
-  _QWORD *v42; // rdx
+  struct _KLOCK_ENTRY *v42; // rdx
   char v43; // al
   _QWORD *v44; // rax
   __int64 v45; // r8
@@ -306,7 +306,7 @@ LABEL_8:
       LockHandle.LockQueue.Next = 0LL;
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
-        v42 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v40, (__int64)&LockHandle);
+        v42 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)v40, (__int64)&LockHandle);
         if ( v42 )
         {
           KxWaitForLockOwnerShip((__int64)&LockHandle, v42);

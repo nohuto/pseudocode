@@ -319,7 +319,7 @@ void __fastcall StartupAppMonitor::StartMonitor(StartupAppMonitor *this)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xA9,
-      (unsigned int)"pcshell\\twinui\\startupappmonitor\\lib\\startupappmonitorimpl.cpp",
+      (__int64)"pcshell\\twinui\\startupappmonitor\\lib\\startupappmonitorimpl.cpp",
       v35);
   }
 }

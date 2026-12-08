@@ -71,7 +71,7 @@ LABEL_23:
   }
   v10 = HalpPmuReservedResourcesProcessorCallback(
           a3,
-          (__int64 (__fastcall *)(__int64))EmonMarkCountersReserved,
+          EmonMarkCountersReserved,
           (__int64)&v24,
           (__int64)v14,
           a5,

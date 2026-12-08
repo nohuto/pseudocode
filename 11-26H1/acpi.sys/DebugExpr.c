@@ -22,8 +22,8 @@ __int64 DebugExpr(char *Src, unsigned __int64 *a2, __int64 *a3, ...)
   char ObjSymbol; // al
   __int64 v13; // [rsp+40h] [rbp+8h] BYREF
   __int64 v14; // [rsp+58h] [rbp+20h] BYREF
-  va_list va; // [rsp+58h] [rbp+20h]
   va_list va1; // [rsp+60h] [rbp+28h] BYREF
+  va_list va; // [rsp+58h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);

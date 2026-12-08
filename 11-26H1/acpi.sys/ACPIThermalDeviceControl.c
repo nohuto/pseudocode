@@ -19,9 +19,9 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
   char v2; // r13
   __int64 DeviceExtension; // rax
   __int64 v6; // r9
-  __int64 v7; // rcx
+  _IO_STACK_LOCATION *v7; // rcx
   __int64 v8; // rdi
-  unsigned int v9; // eax
+  unsigned int LowPart; // eax
   _DWORD *v10; // r12
   unsigned int v11; // eax
   const char *v12; // rsi
@@ -38,7 +38,7 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
   unsigned __int8 *v24; // rax
   const char *v25; // rsi
   const char *v26; // r13
-  char LowPart; // r10
+  char v27; // r10
   USHORT v28; // r9
   int v29; // eax
   unsigned int v30; // eax
@@ -60,7 +60,7 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
   int v47; // [rsp+20h] [rbp-79h]
   LARGE_INTEGER Time; // [rsp+80h] [rbp-19h] BYREF
   LARGE_INTEGER v49; // [rsp+88h] [rbp-11h] BYREF
-  __int64 v50; // [rsp+90h] [rbp-9h]
+  _IO_STACK_LOCATION *v50; // [rsp+90h] [rbp-9h]
   TIME_FIELDS v51; // [rsp+98h] [rbp-1h] BYREF
   TIME_FIELDS TimeFields; // [rsp+A8h] [rbp+Fh] BYREF
 
@@ -72,13 +72,13 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
     goto LABEL_13;
   }
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  v7 = *(_QWORD *)(a2 + 184);
+  v7 = *(_IO_STACK_LOCATION **)(a2 + 184);
   v8 = DeviceExtension;
   v50 = v7;
-  v9 = *(_DWORD *)(v7 + 24);
-  if ( v9 > 0x32C018 )
+  LowPart = v7->Parameters.Read.ByteOffset.LowPart;
+  if ( LowPart > 0x32C018 )
   {
-    v42 = v9 - 3325980;
+    v42 = LowPart - 3325980;
     if ( !v42 )
     {
       return (unsigned int)ACPIIoctlAsyncEvalControlMethod(a1, (_IRP *)a2, v7, v6);
@@ -108,12 +108,12 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
     }
     return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, v7);
   }
-  if ( v9 == 3325976 )
+  if ( LowPart == 3325976 )
   {
     return (unsigned int)ACPIIoctlEvalControlMethod(a1, (_IRP *)a2, v7);
   }
   v10 = *(_DWORD **)(v8 + 200);
-  v11 = v9 - 2703488;
+  v11 = LowPart - 2703488;
   if ( !v11 )
   {
     v12 = byte_140073290;
@@ -211,7 +211,7 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
     if ( v8 )
     {
       v33 = *(_QWORD *)(v8 + 8);
-      LowPart = v8;
+      v27 = v8;
       if ( (v33 & 0x200000000000LL) != 0 )
       {
         v25 = *(const char **)(v8 + 608);
@@ -223,7 +223,7 @@ __int64 __fastcall ACPIThermalDeviceControl(ULONG_PTR a1, __int64 a2)
     }
     else
     {
-      LowPart = v49.LowPart;
+      v27 = v49.LowPart;
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
@@ -238,7 +238,7 @@ LABEL_35:
         v47,
         a2,
         v29,
-        LowPart,
+        v27,
         v25,
         v26);
       goto LABEL_11;
@@ -263,7 +263,7 @@ LABEL_35:
       if ( v8 )
       {
         v38 = *(_QWORD *)(v8 + 8);
-        LowPart = v8;
+        v27 = v8;
         if ( (v38 & 0x200000000000LL) != 0 )
         {
           v25 = *(const char **)(v8 + 608);
@@ -275,7 +275,7 @@ LABEL_35:
       }
       else
       {
-        LowPart = Time.LowPart;
+        v27 = Time.LowPart;
       }
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
@@ -311,7 +311,7 @@ LABEL_66:
   if ( v8 )
   {
     v32 = *(_QWORD *)(v8 + 8);
-    LowPart = v8;
+    v27 = v8;
     if ( (v32 & 0x200000000000LL) != 0 )
     {
       v25 = *(const char **)(v8 + 608);
@@ -323,7 +323,7 @@ LABEL_66:
   }
   else
   {
-    LowPart = v49.LowPart;
+    v27 = v49.LowPart;
   }
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
@@ -343,7 +343,7 @@ LABEL_13:
     IofCompleteRequest((PIRP)a2, 0);
     return v19;
   }
-  if ( *(_DWORD *)(v50 + 24) == 2703488 )
+  if ( v50->Parameters.Read.ByteOffset.LowPart == 2703488 )
   {
     _InterlockedExchange64((volatile __int64 *)(a2 + 104), (__int64)ACPIThermalCancelRequest);
     if ( *(_BYTE *)(a2 + 68) )

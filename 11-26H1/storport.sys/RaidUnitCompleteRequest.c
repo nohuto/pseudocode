@@ -37,7 +37,7 @@
 
 char __fastcall RaidUnitCompleteRequest(__int64 a1)
 {
-  __int64 v1; // r9
+  LARGE_INTEGER v1; // r9
   _IRP *v2; // rcx
   _BYTE *v3; // r13
   char v4; // al
@@ -57,7 +57,7 @@ char __fastcall RaidUnitCompleteRequest(__int64 a1)
   __int64 *v18; // rcx
   __int64 *v19; // rdx
   __int64 **v20; // rax
-  __int64 v21; // rbx
+  _IRP *v21; // rbx
   __int64 v22; // rdx
   __int64 v23; // rcx
   __int64 v24; // r9
@@ -290,20 +290,20 @@ char __fastcall RaidUnitCompleteRequest(__int64 a1)
   __int64 v251; // [rsp+B0h] [rbp-50h] BYREF
   __int64 v252; // [rsp+B8h] [rbp-48h] BYREF
   __int64 v253; // [rsp+C0h] [rbp-40h]
-  __int64 v254; // [rsp+C8h] [rbp-38h]
+  LARGE_INTEGER v254; // [rsp+C8h] [rbp-38h]
   __int64 v255; // [rsp+D0h] [rbp-30h]
   GUID Guid; // [rsp+D8h] [rbp-28h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+E8h] [rbp-18h] BYREF
 
-  v1 = a1;
+  v1.QuadPart = a1;
   *(_QWORD *)&Guid.Data1 = a1;
   v2 = *(_IRP **)(a1 + 160);
   v3 = 0LL;
   v252 = 0LL;
   v251 = 0LL;
-  v4 = *(_BYTE *)(v1 + 16);
-  v5 = *(_QWORD *)(v1 + 168);
-  v6 = *(_QWORD *)(v1 + 224);
+  v4 = *(_BYTE *)(v1.QuadPart + 16);
+  v5 = *(_QWORD *)(v1.QuadPart + 168);
+  v6 = *(_QWORD *)(v1.QuadPart + 224);
   v254 = v1;
   v247 = v4;
   Irp = v2;
@@ -312,7 +312,7 @@ char __fastcall RaidUnitCompleteRequest(__int64 a1)
   {
     v238 = *(_DWORD *)(v5 + 20);
     v253 = *(_QWORD *)(v5 + 104);
-    v255 = v1 + 896;
+    v255 = v1.QuadPart + 896;
     v245 = *(_DWORD *)(v5 + 32);
     v248 = *(_DWORD *)(v5 + 24);
     v239 = *(_DWORD *)(v5 + 60);
@@ -340,18 +340,18 @@ char __fastcall RaidUnitCompleteRequest(__int64 a1)
   SecurityQos = SecurityContext[v8].SecurityQos;
   if ( (SecurityQos[1].ImpersonationLevel & 2) == 0 )
   {
-    v21 = (__int64)Irp;
+    v21 = Irp;
 LABEL_20:
     if ( StorEtwLoggingEnabled )
     {
       if ( (byte_1401784B1 & 1) != 0 )
       {
-        StorEtwIORequestServiceTimeEventData(v1, 0, 0LL);
-        v1 = *(_QWORD *)&Guid.Data1;
+        StorEtwIORequestServiceTimeEventData(v1.QuadPart, 0, 0LL);
+        v1 = *(LARGE_INTEGER *)&Guid.Data1;
       }
       if ( *(_DWORD *)(v6 + 1940) && (byte_1401784B3 & 2) != 0 )
       {
-        StorEtwLogoRequestServiceTimeEventData((LARGE_INTEGER)v1, 0, 0);
+        StorEtwLogoRequestServiceTimeEventData(v1, 0, 0);
       }
     }
     goto LABEL_24;
@@ -475,7 +475,7 @@ LABEL_20:
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);
   }
-  v21 = (__int64)Irp;
+  v21 = Irp;
   if ( StorEtwLoggingEnabled )
   {
     LockHandle.LockQueue = 0LL;
@@ -484,7 +484,7 @@ LABEL_20:
     {
       McTemplateK0dud_EtwWriteTransfer(v23, v22, (const GUID *)&LockHandle, v24, 4);
     }
-    v1 = *(_QWORD *)&Guid.Data1;
+    v1 = *(LARGE_INTEGER *)&Guid.Data1;
     v6 = v244;
     goto LABEL_20;
   }
@@ -939,7 +939,7 @@ LABEL_381:
       {
         Pool[1] = (PIO_WORKITEM)v46;
         _InterlockedIncrement((volatile signed __int32 *)(v33 + 1032));
-        IoQueueWorkItem(*Pool, RaidUpdateUnitIdentityWorkRoutine, CriticalWorkQueue, Pool);
+        IoQueueWorkItem(*Pool, (PIO_WORKITEM_ROUTINE)RaidUpdateUnitIdentityWorkRoutine, CriticalWorkQueue, Pool);
         v242 = 1;
         goto LABEL_63;
       }

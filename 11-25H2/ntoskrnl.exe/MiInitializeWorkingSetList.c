@@ -37,7 +37,7 @@ __int64 __fastcall MiInitializeWorkingSetList(__int64 a1, __int64 a2, int a3, __
   {
     *(_QWORD *)(a1 - 376) = 1LL;
     *(_QWORD *)(a1 + 16) = a2;
-    v7 = MiLockWorkingSetShared(a1);
+    v7 = MiLockWorkingSetShared((_KPROCESS *)a1);
     MiLockNestedPageTable(a1, 0xFFFFF6FB7DBEDF68uLL);
     MiAllocateWsle(
       a1,

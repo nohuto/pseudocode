@@ -14,25 +14,25 @@
 void __fastcall KiForceIdleParkUnparkProcessor(struct _KPRCB *a1, char a2)
 {
   unsigned int Number; // edx
-  unsigned int v4; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v4; // [rsp+38h] [rbp+10h] BYREF
 
   if ( a2 )
   {
-    KiRcuCheckQuiescent((__int64)a1);
+    KiRcuCheckQuiescent(a1);
     if ( a1->PowerState.Parked )
     {
       if ( a1->PowerState.SoftParked )
       {
-        KeInterlockedSetProcessorAffinityEx((__int64)KiForceIdleSoftParkRestoreMask, a1->Number);
+        KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)KiForceIdleSoftParkRestoreMask, a1->Number);
         KeTransitionProcessorParkState(a1, 1);
       }
     }
     else
     {
-      KeInterlockedSetProcessorAffinityEx((__int64)&KiForceIdleUnparkRestoreMask, a1->Number);
+      KeInterlockedSetProcessorAffinityEx(&KiForceIdleUnparkRestoreMask, a1->Number);
       KeTransitionProcessorParkState(a1, 1);
     }
-    v4 = 0;
+    v4.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
     {
       do
@@ -50,9 +50,9 @@ LABEL_18:
   Number = a1->Number;
   if ( a1->PowerState.SoftParked )
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)KiForceIdleSoftParkRestoreMask, Number);
+    KeInterlockedClearProcessorAffinityEx((struct _KAFFINITY_EX *)KiForceIdleSoftParkRestoreMask, Number);
     KeTransitionProcessorParkState(a1, 2);
-    v4 = 0;
+    v4.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
     {
       do
@@ -67,6 +67,6 @@ LABEL_18:
     }
     goto LABEL_18;
   }
-  KeInterlockedClearProcessorAffinityEx((__int64)&KiForceIdleUnparkRestoreMask, Number);
+  KeInterlockedClearProcessorAffinityEx(&KiForceIdleUnparkRestoreMask, Number);
   KeTransitionProcessorParkState(a1, 0);
 }

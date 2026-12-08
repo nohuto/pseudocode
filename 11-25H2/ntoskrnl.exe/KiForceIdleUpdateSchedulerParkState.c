@@ -23,7 +23,7 @@
 
 void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
 {
-  unsigned __int64 v1; // r14
+  void *v1; // r14
   struct _KPRCB *CurrentPrcb; // rdi
   int v3; // ebx
   __int64 i; // rbx
@@ -38,7 +38,7 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   struct _KAFFINITY_EX v13; // [rsp+38h] [rbp-D0h] BYREF
   struct _KAFFINITY_EX v14; // [rsp+148h] [rbp+40h] BYREF
 
-  v1 = a1;
+  v1 = (void *)a1;
   memset_0(&v13.8, 0, sizeof(v13.8));
   memset_0(&v14.8, 0, sizeof(v14.8));
   CurrentPrcb = KeGetCurrentPrcb();
@@ -86,7 +86,7 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   }
   if ( !v3 )
   {
-    KeAndAffinityEx2(&v13, &v14, (__int64)&v13);
+    KeAndAffinityEx2(&v13, &v14, &v13);
   }
   v5 = KeCountSetBitsAffinityEx(&v13.Count);
   if ( (unsigned int)KeCheckProcessorAffinityEx(&v13.Count, CurrentPrcb->Number) )
@@ -100,15 +100,15 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   for ( j = 0; j < (unsigned int)KeNumberProcessors_0; ++j )
   {
     Prcb = KeGetPrcb(j);
-    if ( KiCheckPrcbAffinityEx(&v13, Prcb) )
+    if ( KiCheckPrcbAffinityEx(&v13, (struct _KPRCB *)Prcb) )
     {
       if ( v8 == KeGetCurrentPrcb() )
       {
-        KiForceIdleParkUnparkProcessor((struct _KPRCB *)Prcb, v1);
+        KiForceIdleParkUnparkProcessor((struct _KPRCB *)Prcb, (char)v1);
       }
       else
       {
-        KeInsertQueueDpc((PRKDPC)(Prcb + 35496), (PVOID)v1, 0LL);
+        KeInsertQueueDpc((PRKDPC)(Prcb + 35496), v1, 0LL);
       }
     }
     else if ( !(_BYTE)v1 )

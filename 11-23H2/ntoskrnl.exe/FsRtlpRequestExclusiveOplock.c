@@ -30,8 +30,8 @@
 
 __int64 __fastcall FsRtlpRequestExclusiveOplock(
         _QWORD **a1,
-        __int64 a2,
-        __int64 a3,
+        struct _IO_STACK_LOCATION *a2,
+        PIRP a3,
         int a4,
         char a5,
         unsigned int a6,
@@ -50,13 +50,13 @@ __int64 __fastcall FsRtlpRequestExclusiveOplock(
   _QWORD *v20; // r14
   __int64 v21; // rcx
   _QWORD *v22; // rax
-  SECTION_OBJECT_POINTERS *v23; // rcx
-  __int64 v24; // rcx
+  SECTION_OBJECT_POINTERS *SectionObjectPointer; // rcx
+  struct _IRP *MasterIrp; // rcx
   __int64 v25; // r8
   __int64 v26; // r9
   int v27; // r11d
   char v28; // r13
-  struct _FILE_OBJECT **v29; // r15
+  PFILE_OBJECT *p_FileObject; // r15
   int v30; // ecx
   int v31; // eax
   int v32; // ecx
@@ -102,8 +102,8 @@ __int64 __fastcall FsRtlpRequestExclusiveOplock(
   v48[1] = Oplock;
   ExAcquireFastMutexUnsafe((PFAST_MUTEX)Oplock[19]);
   if ( (Oplock[18] & 0x10000) != 0
-    && *(_BYTE *)a2 == 13
-    && FsRtlpCallerIsAtomicRequestor((__int64)Oplock, *(_QWORD *)(a2 + 48), &P) )
+    && a2->MajorFunction == 13
+    && FsRtlpCallerIsAtomicRequestor((__int64)Oplock, (__int64)a2->FileObject, &P) )
   {
     if ( (v13 & 0x20000) != 0 )
     {
@@ -167,14 +167,14 @@ __int64 __fastcall FsRtlpRequestExclusiveOplock(
   }
   if ( (a6 & 0x1000) != 0 )
   {
-    v23 = *(SECTION_OBJECT_POINTERS **)(*(_QWORD *)(a2 + 48) + 40LL);
-    if ( v23 )
+    SectionObjectPointer = a2->FileObject->SectionObjectPointer;
+    if ( SectionObjectPointer )
     {
-      if ( MmDoesFileHaveUserWritableReferences(v23) )
+      if ( MmDoesFileHaveUserWritableReferences(SectionObjectPointer) )
       {
-        v24 = *(_QWORD *)(a3 + 24);
-        *(_DWORD *)(v24 + 8) = 0;
-        *(_DWORD *)(v24 + 12) |= 4u;
+        MasterIrp = a3->AssociatedIrp.MasterIrp;
+        LODWORD(MasterIrp->MdlAddress) = 0;
+        HIDWORD(MasterIrp->MdlAddress) |= 4u;
         if ( (unsigned int)dword_140C03768 > 5 && tlgKeywordOn((__int64)&dword_140C03768, 0x400000000000LL) )
         {
           v28 = v27 + 1;
@@ -206,8 +206,8 @@ LABEL_39:
   if ( a6 == 200 )
   {
     *Oplock = a3;
-    v29 = (struct _FILE_OBJECT **)(a2 + 48);
-    Oplock[1] = *v29;
+    p_FileObject = &a2->FileObject;
+    Oplock[1] = *p_FileObject;
     *((_DWORD *)Oplock + 36) = Oplock[18] & 0x20 | 0xC8;
     goto LABEL_110;
   }
@@ -221,11 +221,11 @@ LABEL_39:
         v10 = -1073741598;
         if ( a3 )
         {
-          *(_DWORD *)(a3 + 48) = -1073741598;
-          IofCompleteRequest((PIRP)a3, 1);
+          a3->IoStatus.Status = STATUS_OPLOCK_NOT_GRANTED;
+          IofCompleteRequest(a3, 1);
         }
         LODWORD(v48[0]) = -1073741598;
-        v29 = (struct _FILE_OBJECT **)(a2 + 48);
+        p_FileObject = &a2->FileObject;
 LABEL_110:
         if ( !v11 )
         {
@@ -244,8 +244,8 @@ LABEL_46:
     v46 = a6 & 0x7000;
     if ( (a6 & 0x7000) != 0 )
     {
-      v29 = (struct _FILE_OBJECT **)(a2 + 48);
-      if ( !(*v29)->DeletePending || (a6 & 0x2000) == 0 )
+      p_FileObject = &a2->FileObject;
+      if ( !(*p_FileObject)->DeletePending || (a6 & 0x2000) == 0 )
       {
         v32 = v30 & 0x1F0FFDF;
         if ( v32 == 4096 )
@@ -256,7 +256,7 @@ LABEL_46:
             for ( j = (__int64 **)Oplock[5]; j != v39; j = (__int64 **)*j )
             {
               v49 = (__int64)j[2];
-              if ( !FsRtlpOplockKeysEqual(*v29, *(struct _FILE_OBJECT **)(v49 + 48), 0) )
+              if ( !FsRtlpOplockKeysEqual(*p_FileObject, *(struct _FILE_OBJECT **)(v49 + 48), 0) )
               {
                 goto LABEL_47;
               }
@@ -286,7 +286,7 @@ LABEL_46:
             v35 = (__int64 **)(Oplock + 7);
             for ( m = (__int64 **)Oplock[7]; m != v35; m = (__int64 **)*m )
             {
-              if ( !FsRtlpOplockKeysEqual(*v29, (struct _FILE_OBJECT *)m[3], 0) )
+              if ( !FsRtlpOplockKeysEqual(*p_FileObject, (struct _FILE_OBJECT *)m[3], 0) )
               {
                 goto LABEL_47;
               }
@@ -316,7 +316,7 @@ LABEL_46:
         }
         else if ( (v32 == 20544 || v32 == 28736 && a6 == 28736)
                && ((a6 - 20544) & 0xFFFFDFFF) == 0
-               && FsRtlpOplockKeysEqual(*v29, (struct _FILE_OBJECT *)Oplock[1], 0) )
+               && FsRtlpOplockKeysEqual(*p_FileObject, (struct _FILE_OBJECT *)Oplock[1], 0) )
         {
           v50 = *Oplock;
           v33 = v50;
@@ -355,8 +355,7 @@ LABEL_48:
     goto LABEL_16;
   }
   if ( (v30 & 0x10) != 0 && (a6 & 0x7000) != 0
-    || (v30 & 0x80u) != 0
-    && !FsRtlpOplockKeysEqual(*(struct _FILE_OBJECT **)(a2 + 48), (struct _FILE_OBJECT *)Oplock[1], 0) )
+    || (v30 & 0x80u) != 0 && !FsRtlpOplockKeysEqual(a2->FileObject, (struct _FILE_OBJECT *)Oplock[1], 0) )
   {
     if ( (a6 & 0x10000) != 0 )
     {
@@ -378,8 +377,8 @@ LABEL_48:
     }
     goto LABEL_15;
   }
-  v29 = (struct _FILE_OBJECT **)(a2 + 48);
-  if ( (*v29)->DeletePending && (a6 & 0x2000) != 0 )
+  p_FileObject = &a2->FileObject;
+  if ( (*p_FileObject)->DeletePending && (a6 & 0x2000) != 0 )
   {
     if ( (a6 & 0x10000) != 0 )
     {
@@ -390,13 +389,13 @@ LABEL_14:
 LABEL_15:
     v17 = 1;
 LABEL_16:
-    *(_DWORD *)(a3 + 48) = v10;
-    IofCompleteRequest((PIRP)a3, v17);
+    a3->IoStatus.Status = v10;
+    IofCompleteRequest(a3, v17);
     goto LABEL_115;
   }
 LABEL_111:
   *Oplock = a3;
-  Oplock[1] = *v29;
+  Oplock[1] = *p_FileObject;
   FsRtlpClearOwner((__int64)Oplock, 0LL);
   Oplock[2] = KeGetCurrentThread()->ApcState.Process;
   CurrentThread = KeGetCurrentThread();
@@ -404,18 +403,18 @@ LABEL_111:
   ObfReferenceObjectWithTag(CurrentThread, 'tlfD');
   *((_BYTE *)Oplock + 32) = 0;
   *((_DWORD *)Oplock + 36) = a6 | Oplock[18] & 0x20;
-  ObfReferenceObjectWithTag(*v29, 'tlfD');
-  *(_BYTE *)(*(_QWORD *)(a3 + 184) + 3LL) |= 1u;
-  *(_QWORD *)(a3 + 56) = Oplock;
-  *(_BYTE *)(a3 + 69) = KeAcquireQueuedSpinLock(7uLL);
-  if ( *(_BYTE *)(a3 + 68) )
+  ObfReferenceObjectWithTag(*p_FileObject, 'tlfD');
+  a3->Tail.Overlay.CurrentStackLocation->Control |= 1u;
+  a3->IoStatus.Information = (ULONG_PTR)Oplock;
+  a3->CancelIrql = KeAcquireQueuedSpinLock(7uLL);
+  if ( a3->Cancel )
   {
-    FsRtlpCancelExclusiveIrp(a3, 1, 1);
+    FsRtlpCancelExclusiveIrp((__int64)a3, 1, 1);
   }
   else
   {
-    _InterlockedExchange64((volatile __int64 *)(a3 + 104), (__int64)FsRtlpExclusiveIrpCancelRoutine);
-    KeReleaseQueuedSpinLock(7uLL, *(_BYTE *)(a3 + 69));
+    _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, (__int64)FsRtlpExclusiveIrpCancelRoutine);
+    KeReleaseQueuedSpinLock(7uLL, a3->CancelIrql);
   }
   v10 = 259;
 LABEL_115:

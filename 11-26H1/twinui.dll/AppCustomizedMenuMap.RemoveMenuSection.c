@@ -51,7 +51,7 @@ __int64 __fastcall AppCustomizedMenuMap::RemoveMenuSection(
     a3,
     v6);
   std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
-    (__int64 *)this + 1,
+    (RTL_SRWLOCK *)this + 1,
     (__int64)&v21,
     &v22);
   if ( v21 == *((_QWORD *)this + 1) )

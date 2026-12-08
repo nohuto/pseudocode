@@ -32,10 +32,10 @@ void __fastcall SplitFileRecord(__int64 a1, __int64 a2, int a3, _QWORD *a4)
   unsigned __int64 v13; // r10
   __int64 v14; // rdx
   unsigned int v15; // ecx
-  __int64 v16; // r14
-  unsigned int v17; // r9d
+  unsigned int *v16; // r14
+  __int64 v17; // r9
   __int64 v18; // r8
-  __int64 v19; // rax
+  UNICODE_STRING *v19; // rax
   char v20; // al
   __int64 v21; // r9
   __int64 v22; // rbx
@@ -70,7 +70,7 @@ void __fastcall SplitFileRecord(__int64 a1, __int64 a2, int a3, _QWORD *a4)
   _QWORD *v52; // [rsp+E0h] [rbp-168h]
   __int64 v53[12]; // [rsp+F0h] [rbp-158h] BYREF
   _QWORD v54[12]; // [rsp+150h] [rbp-F8h] BYREF
-  _QWORD v55[10]; // [rsp+1B0h] [rbp-98h] BYREF
+  unsigned __int64 v55[10]; // [rsp+1B0h] [rbp-98h] BYREF
 
   v52 = a4;
   *(_QWORD *)v50 = a2;
@@ -89,7 +89,7 @@ void __fastcall SplitFileRecord(__int64 a1, __int64 a2, int a3, _QWORD *a4)
   v10 = *a4;
   v45 = *(_DWORD *)(v9 + 24);
   v51 = (_DWORD *)(a2 + 8);
-  v36 = NtfsLookupInFileRecord(a1, a2, 0LL, 0LL, 0, 0LL, 0, (__int64)v53);
+  v36 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a2, (_DWORD *)(a2 + 8), 32LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v53);
   if ( v36 )
   {
     v11 = 0;
@@ -110,11 +110,11 @@ void __fastcall SplitFileRecord(__int64 a1, __int64 a2, int a3, _QWORD *a4)
   v14 = *(unsigned __int16 *)(v9 + 20);
   v40 = *(unsigned __int16 *)(v9 + 20);
   v15 = v40;
-  v16 = v9 + v14;
-  for ( i = v9 + v14; ; i = v16 )
+  v16 = (unsigned int *)(v9 + v14);
+  for ( i = v9 + v14; ; i = (LONGLONG)v16 )
   {
-    v17 = *(_DWORD *)v16;
-    if ( *(_DWORD *)v16 == -1 )
+    v17 = *v16;
+    if ( (_DWORD)v17 == -1 )
     {
       break;
     }
@@ -126,62 +126,62 @@ void __fastcall SplitFileRecord(__int64 a1, __int64 a2, int a3, _QWORD *a4)
     {
       v15 += a3;
     }
-    v18 = *(unsigned int *)(v16 + 4);
+    v18 = v16[1];
     v15 += v18;
-    if ( v17 > 0x20 && v15 >= (unsigned int)v13 && (_DWORD)v14 != *(unsigned __int16 *)(v9 + 20) )
+    if ( (unsigned int)v17 > 0x20 && v15 >= (unsigned int)v13 && (_DWORD)v14 != *(unsigned __int16 *)(v9 + 20) )
     {
       break;
     }
     LODWORD(v14) = v18 + v14;
     v40 = v14;
-    v16 += v18;
+    v16 = (unsigned int *)((char *)v16 + v18);
   }
   Sizea = *(_DWORD *)(v9 + 24) - v14;
-  if ( v17 == -1 || v17 <= 0x20 )
+  if ( (_DWORD)v17 == -1 )
   {
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000427, 0x35F84u);
     }
-    LOBYTE(v7) = *(_DWORD *)v16 != -1;
+    LOBYTE(v7) = *v16 != -1;
     NtfsRaiseFsLimitationStatusInternal(v7 + 5, a1, a2, 0LL, 221060LL, v32, NumberOfBytes);
   }
   if ( v36 )
   {
     v48 = 0LL;
-    v48.MaximumLength = 2 * *(unsigned __int8 *)(v16 + 9);
+    v48.MaximumLength = 2 * *((unsigned __int8 *)v16 + 9);
     v48.Length = v48.MaximumLength;
-    v48.Buffer = (PWCH)(v16 + *(unsigned __int16 *)(v16 + 10));
-    v19 = v16 + 16;
-    if ( *(_BYTE *)(v16 + 8) != 1 )
+    v48.Buffer = (PWCH)((char *)v16 + *((unsigned __int16 *)v16 + 5));
+    v19 = (UNICODE_STRING *)(v16 + 4);
+    if ( *((_BYTE *)v16 + 8) != 1 )
     {
       v19 = 0LL;
     }
-    v20 = NtfsLookupInFileRecord(a1, a2, &v48, v19, 0, 0LL, 0, (__int64)v54);
+    v20 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a2, (_DWORD *)(a2 + 8), v17, &v48, v19, 0, 0LL, 0, (__int64)v54);
     while ( 1 )
     {
       if ( !v20 )
       {
         NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x5C00035FB9LL, v21, (_DWORD *)(a2 + 8), a2, 0);
-        NtfsAttachRepairInfoPriv(a1, 256, v16, 0x5C00035FB9LL);
+        NtfsAttachRepairInfoPriv(a1, 256, (__int64)v16, 0x5C00035FB9LL);
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x35FB9u);
         }
         NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 221113LL);
       }
-      if ( v16 == v54[0] )
+      if ( v16 == (unsigned int *)v54[0] )
       {
         break;
       }
       if ( v54[5] )
       {
         LODWORD(v35) = 0;
-        v20 = NtfsLookupExternalAttribute(a1, a2, *(_DWORD *)v16, (__int64)&v48, 0LL, 0, 0LL, (size_t)v35, (__int64)v54);
+        v20 = NtfsLookupExternalAttribute(a1, a2, *v16, (__int64)&v48, 0LL, 0, 0LL, (size_t)v35, (__int64)v54);
       }
       else
       {
-        v20 = NtfsLookupInFileRecord(a1, a2, &v48, 0LL, 0, 0LL, 0, (__int64)v54);
+        v20 = NtfsLookupInFileRecord(a1, (CLFS_LSN *)a2, 0LL, *v16, &v48, 0LL, 0, 0LL, 0, (__int64)v54);
       }
     }
     LODWORD(v14) = v40;
@@ -208,7 +208,7 @@ void __fastcall SplitFileRecord(__int64 a1, __int64 a2, int a3, _QWORD *a4)
   v24 = (__int16 *)NtfsCloneFileRecord(a1, a2, 0, &v42, (LARGE_INTEGER)&v43);
   i = v43.QuadPart & 0xFFFFFFFFFFFFLL;
   v25 = (__int16 *)((char *)v24 + (unsigned __int16)v24[10]);
-  memmove(v25, (const void *)v16, Sizea);
+  memmove(v25, v16, Sizea);
   *((_DWORD *)v24 + 6) = Sizea + (unsigned __int16)v24[10];
   while ( 1 )
   {
@@ -237,36 +237,36 @@ void __fastcall SplitFileRecord(__int64 a1, __int64 a2, int a3, _QWORD *a4)
     v25 = (__int16 *)((char *)v25 + *((unsigned int *)v25 + 1));
   }
   v28 = v49;
-  *((_QWORD *)v24 + 1) = NtfsWriteLog(
-                           a1,
-                           *(_QWORD *)(v49 + 48),
-                           (_DWORD)v42,
-                           2,
-                           (__int64)v24,
-                           v27,
-                           0,
-                           0LL,
-                           0,
-                           i << *(_BYTE *)(v49 + 492),
-                           0,
-                           0,
-                           *(_DWORD *)(v49 + 360));
-  *(_QWORD *)(v9 + 8) = NtfsWriteLog(
-                          a1,
-                          *(_QWORD *)(v28 + 48),
-                          v52[2],
-                          4,
-                          (__int64)v55,
-                          8,
-                          4,
-                          v16,
-                          Sizea,
-                          (v22 & 0xFFFFFFFFFFFFLL) << *(_BYTE *)(v28 + 492),
-                          v40,
-                          0,
-                          *(_DWORD *)(v28 + 360));
+  *((LARGE_INTEGER *)v24 + 1) = NtfsWriteLog(
+                                  a1,
+                                  *(_CC_FILE_SIZES **)(v49 + 48),
+                                  v42,
+                                  2,
+                                  (unsigned __int64 *)v24,
+                                  v27,
+                                  0,
+                                  0LL,
+                                  0,
+                                  i << *(_BYTE *)(v49 + 492),
+                                  0,
+                                  0,
+                                  *(_DWORD *)(v49 + 360));
+  *(LARGE_INTEGER *)(v9 + 8) = NtfsWriteLog(
+                                 a1,
+                                 *(_CC_FILE_SIZES **)(v28 + 48),
+                                 (void *)v52[2],
+                                 4,
+                                 v55,
+                                 8,
+                                 4,
+                                 (unsigned __int64 *)v16,
+                                 Sizea,
+                                 (v22 & 0xFFFFFFFFFFFFLL) << *(_BYTE *)(v28 + 492),
+                                 v40,
+                                 0,
+                                 *(_DWORD *)(v28 + 360));
   *(_QWORD *)v16 = v55[0];
-  v29 = v16 - v9;
+  v29 = (_DWORD)v16 - v9;
   *(_DWORD *)(v9 + 24) = v29 + 8;
   *(_DWORD *)(v9 + 24) = (v29 + 15) & 0xFFFFFFF8;
   if ( !v36 )

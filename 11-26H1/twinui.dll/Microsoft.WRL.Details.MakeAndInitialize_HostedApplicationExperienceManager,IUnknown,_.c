@@ -44,7 +44,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<HostedApplicationE
     {
       v3 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithGITSite,IHostedApplicationExperienceManager,IImmersiveWindowMessageNotification,IHostedApplicationExperienceRecoveryInterop,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>>(
              v4,
-             (__int64)&GUID_00000000_0000_0000_c000_000000000046,
+             &GUID_00000000_0000_0000_c000_000000000046,
              a1,
              v6);
       if ( v4 )

@@ -30,7 +30,7 @@ __int64 __fastcall RIMOpenDev(__int64 a1, OBJECT_ATTRIBUTES *a2, __int64 a3, ULO
   HANDLE Handle; // [rsp+90h] [rbp+8h] BYREF
 
   v6 = a3;
-  v12 = *(_DWORD *)(W32GetUserSessionState(a1, a2, a3) + 312);
+  v12 = *(_DWORD *)(W32GetUserSessionState(a1, a2) + 312);
   if ( *(_DWORD *)(a1 + 48) == 2 && (unsigned int)RIMApiSetIsRemoteConnection(v10, v9, v11) )
   {
     a5 = 0x20000;

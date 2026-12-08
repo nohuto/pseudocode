@@ -19,7 +19,7 @@ __int64 __fastcall CAnimatedTransitionVisual::Validate3DVisual(CAnimatedTransiti
   _DWORD *v6; // rax
   int v7; // edx
   signed __int32 v8; // eax
-  int v10; // [rsp+40h] [rbp+8h] BYREF
+  struct tagPOINT v10; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = 0;
   v3 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v10);

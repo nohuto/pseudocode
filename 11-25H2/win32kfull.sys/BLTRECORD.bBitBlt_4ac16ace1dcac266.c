@@ -38,7 +38,7 @@ __int64 __fastcall BLTRECORD::bBitBlt(BLTRECORD *this, DC **a2, struct BLTRECORD
   int v19; // r9d
   int v20; // ecx
   __int64 v21; // r10
-  int v22; // r9d
+  __int32 v22; // r9d
   struct ECLIPOBJ *v23; // rdx
   __int64 v24; // rax
   SURFACE *v25; // rbx
@@ -51,7 +51,7 @@ __int64 __fastcall BLTRECORD::bBitBlt(BLTRECORD *this, DC **a2, struct BLTRECORD
   int (*v32)(struct _SURFOBJ *, struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, struct _RECTL *, struct _POINTL *, struct _POINTL *, struct _BRUSHOBJ *, struct _POINTL *, unsigned int); // rax
   __int64 v33; // rcx
   __int64 v34; // rdx
-  int *v35; // r14
+  __int32 *v35; // r14
   int v36; // edx
   int *v37; // r12
   int v38; // ecx
@@ -74,18 +74,18 @@ __int64 __fastcall BLTRECORD::bBitBlt(BLTRECORD *this, DC **a2, struct BLTRECORD
   int v55; // r10d
   struct ECLIPOBJ *v56; // rdx
   __int64 v57; // rax
-  int v58; // r8d
-  int v59; // ecx
-  int v60; // edx
-  int v61; // eax
-  int v62; // eax
+  __int32 v58; // r8d
+  __int32 v59; // ecx
+  __int32 v60; // edx
+  __int32 v61; // eax
+  __int32 v62; // eax
   int v63; // esi
   __int64 v64; // rdi
   BOOL (__stdcall *v65)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // r10
   _BYTE *v66; // r8
   __int64 v67; // rdx
   __int64 v68; // rcx
-  __int128 *v69; // rax
+  __m128i *v69; // rax
   __int64 v70; // r9
   int (*v71)(struct _SURFOBJ *, struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, struct _RECTL *, struct _POINTL *, struct _POINTL *, struct _BRUSHOBJ *, struct _POINTL *, unsigned int); // rbx
   struct SURFACE *v72; // rax
@@ -120,16 +120,16 @@ __int64 __fastcall BLTRECORD::bBitBlt(BLTRECORD *this, DC **a2, struct BLTRECORD
   int (*v101)(struct _SURFOBJ *, struct _SURFOBJ *, struct _SURFOBJ *, struct _CLIPOBJ *, struct _XLATEOBJ *, struct _RECTL *, struct _POINTL *, struct _POINTL *, struct _BRUSHOBJ *, struct _POINTL *, unsigned int); // rdi
   struct SURFACE *v102; // rax
   __int64 v103; // r11
-  char *v104; // [rsp+28h] [rbp-D8h]
+  __m128i *v104; // [rsp+28h] [rbp-D8h]
   char *v105; // [rsp+30h] [rbp-D0h]
   char *v106; // [rsp+38h] [rbp-C8h]
   __int64 v107; // [rsp+40h] [rbp-C0h]
   char *v108; // [rsp+48h] [rbp-B8h]
   int v109; // [rsp+50h] [rbp-B0h]
-  __int128 v110; // [rsp+68h] [rbp-98h] BYREF
-  __int128 v111; // [rsp+78h] [rbp-88h] BYREF
+  __m128i v110; // [rsp+68h] [rbp-98h] BYREF
+  __m128i v111; // [rsp+78h] [rbp-88h] BYREF
   _BYTE v112[4]; // [rsp+90h] [rbp-70h] BYREF
-  __int128 v113; // [rsp+94h] [rbp-6Ch] BYREF
+  __m128i v113; // [rsp+94h] [rbp-6Ch] BYREF
   _BYTE v114[4]; // [rsp+130h] [rbp+30h] BYREF
   _OWORD v115[9]; // [rsp+134h] [rbp+34h] BYREF
 
@@ -153,7 +153,7 @@ __int64 __fastcall BLTRECORD::bBitBlt(BLTRECORD *this, DC **a2, struct BLTRECORD
     }
   }
   v12 = *((_DWORD *)v10 + 10) & 1;
-  v110 = *(_OWORD *)v4;
+  v110 = *(__m128i *)v4;
   if ( !(unsigned int)ERECTL::bOffsetAdd(v4, (const struct _POINTL *)v10 + v12 + 127, 1) )
   {
     goto LABEL_34;
@@ -204,8 +204,8 @@ __int64 __fastcall BLTRECORD::bBitBlt(BLTRECORD *this, DC **a2, struct BLTRECORD
             }
             if ( *(_DWORD *)(v21 + 60) - v20 >= v18 )
             {
-              v22 = v113 + v19 - *((_DWORD *)this + 32);
-              *((_DWORD *)this + 43) = DWORD1(v113) + v20 - *((_DWORD *)this + 33);
+              v22 = v113.m128i_i32[0] + v19 - *((_DWORD *)this + 32);
+              *((_DWORD *)this + 43) = v113.m128i_i32[1] + v20 - *((_DWORD *)this + 33);
               *((_DWORD *)this + 42) = v22;
 LABEL_26:
               if ( (*((_DWORD *)*a2 + 9) & 0xE0) != 0 )
@@ -215,7 +215,7 @@ LABEL_26:
                   || (v24 = *((_QWORD *)this + 10)) != 0 && (*(_DWORD *)(v24 + 120) & 0x100) == 0 )
                 {
                   v110 = v113;
-                  XDCOBJ::vAccumulateTight((XDCOBJ *)a2, v23, (__m128i *)&v110);
+                  XDCOBJ::vAccumulateTight((XDCOBJ *)a2, v23, &v110);
                 }
               }
               ++*(_DWORD *)(*((_QWORD *)this + 6) + 92LL);
@@ -230,12 +230,12 @@ LABEL_26:
               v107 = v28;
               v106 = (char *)this + 168;
               v105 = 0LL;
-              v104 = (char *)this + 128;
+              v104 = (__m128i *)((char *)this + 128);
               v31 = ((unsigned __int64)v30 + 24) & -(__int64)(v30 != 0LL);
               v32 = v29;
               v33 = ((unsigned __int64)v25 + 24) & -(__int64)(v25 != 0LL);
               v34 = 0LL;
-              return ((__int64 (__fastcall *)(__int64, __int64, __int64, _BYTE *, _QWORD, char *, char *, char *, __int64, char *, int))v32)(
+              return ((__int64 (__fastcall *)(__int64, __int64, __int64, _BYTE *, _QWORD, __m128i *, char *, char *, __int64, char *, int))v32)(
                        v33,
                        v34,
                        v31,
@@ -257,7 +257,7 @@ LABEL_34:
     }
     return 1LL;
   }
-  v35 = (int *)((char *)this + 160);
+  v35 = (__int32 *)((char *)this + 160);
   v36 = *((_DWORD *)this + 40);
   v37 = (int *)((char *)this + 152);
   v38 = *((_DWORD *)this + 41);
@@ -318,17 +318,17 @@ LABEL_34:
     v81 = *((_DWORD *)this + 33)
         - *(_DWORD *)(*(_QWORD *)a3 + 8LL * (*(_DWORD *)(*(_QWORD *)a3 + 40LL) & 1) + 1020)
         - *((_DWORD *)this + 41);
-    LODWORD(v111) = v77 + v80;
+    v111.m128i_i32[0] = v77 + v80;
     *((_DWORD *)this + 39) = v81;
     v82 = *((_QWORD *)this + 7);
-    DWORD1(v111) = v81 + v78;
-    DWORD2(v111) = v80 + v77 + *(_DWORD *)(v82 + 56);
-    HIDWORD(v111) = v78 + v81 + *(_DWORD *)(v82 + 60);
-    ERECTL::operator*=((int *)&v111, (int *)this + 32);
+    v111.m128i_i32[1] = v81 + v78;
+    v111.m128i_i32[2] = v80 + v77 + *(_DWORD *)(v82 + 56);
+    v111.m128i_i32[3] = v78 + v81 + *(_DWORD *)(v82 + 60);
+    ERECTL::operator*=(v111.m128i_i32, (int *)this + 32);
     v83 = XDCOBJ::prgnEffRao(a2);
     ECLIPOBJ::ECLIPOBJ((ECLIPOBJ *)v114, v83, (struct ERECTL *)&v111, 0LL);
     v84 = (__m128i)v115[0];
-    v111 = v115[0];
+    v111 = (__m128i)v115[0];
     if ( ERECTL::bEmpty((ERECTL *)&v111) )
     {
       return 1LL;
@@ -369,8 +369,8 @@ LABEL_34:
       if ( ((gajRop3[*((unsigned __int8 *)this + 193)] | gajRop3[(_QWORD)v92]) & 0xE8) == 0
         || (v93 = *((_QWORD *)this + 10)) != 0 && (*(_DWORD *)(v93 + 120) & 0x100) == 0 )
       {
-        v110 = (__int128)v84;
-        XDCOBJ::vAccumulateTight((XDCOBJ *)a2, v92, (__m128i *)&v110);
+        v110 = v84;
+        XDCOBJ::vAccumulateTight((XDCOBJ *)a2, v92, &v110);
       }
     }
     if ( (*(_DWORD *)(*(_QWORD *)a3 + 36LL) & 1) != 0 )
@@ -411,11 +411,11 @@ LABEL_34:
     v70 = *((_QWORD *)this + 9);
     v97 = v96 + 24;
     v98 = v96 != 0;
-    v69 = v115;
+    v69 = (__m128i *)v115;
     v67 = v97 & -(__int64)v98;
     v68 = (v95 + 24) & -(__int64)(v95 != 0);
     v66 = v114;
-    return ((__int64 (__fastcall *)(__int64, __int64, _BYTE *, __int64, __int128 *, char *))v65)(
+    return ((__int64 (__fastcall *)(__int64, __int64, _BYTE *, __int64, __m128i *, char *))v65)(
              v68,
              v67,
              v66,
@@ -439,16 +439,16 @@ LABEL_34:
   v47 = *((_DWORD *)this + 33)
       - *(_DWORD *)(*(_QWORD *)a3 + 8LL * (*(_DWORD *)(*(_QWORD *)a3 + 40LL) & 1) + 1020)
       - *((_DWORD *)this + 41);
-  LODWORD(v111) = v46 + v43;
+  v111.m128i_i32[0] = v46 + v43;
   *((_DWORD *)this + 39) = v47;
   v48 = *((_QWORD *)this + 6);
-  DWORD1(v111) = v47 + v44;
-  DWORD2(v111) = v43 + v46 + *(_DWORD *)(v48 + 56);
-  HIDWORD(v111) = v44 + v47 + *(_DWORD *)(v48 + 60);
-  ERECTL::operator*=((int *)&v111, (int *)this + 32);
+  v111.m128i_i32[1] = v47 + v44;
+  v111.m128i_i32[2] = v43 + v46 + *(_DWORD *)(v48 + 56);
+  v111.m128i_i32[3] = v44 + v47 + *(_DWORD *)(v48 + 60);
+  ERECTL::operator*=(v111.m128i_i32, (int *)this + 32);
   v49 = XDCOBJ::prgnEffRao(a2);
   ECLIPOBJ::ECLIPOBJ((ECLIPOBJ *)v112, v49, (struct ERECTL *)&v111, 0LL);
-  v50 = (__m128i)v113;
+  v50 = v113;
   v111 = v113;
   if ( ERECTL::bEmpty((ERECTL *)&v111) )
   {
@@ -486,32 +486,32 @@ LABEL_34:
     if ( ((gajRop3[*((unsigned __int8 *)this + 193)] | gajRop3[(_QWORD)v56]) & 0xE8) == 0
       || (v57 = *((_QWORD *)this + 10)) != 0 && (*(_DWORD *)(v57 + 120) & 0x100) == 0 )
     {
-      v110 = (__int128)v50;
-      XDCOBJ::vAccumulateTight((XDCOBJ *)a2, v56, (__m128i *)&v110);
+      v110 = v50;
+      XDCOBJ::vAccumulateTight((XDCOBJ *)a2, v56, &v110);
     }
   }
-  v58 = v111;
-  v59 = v111 - *v37;
-  v60 = DWORD1(v111);
-  v61 = DWORD1(v111);
+  v58 = v111.m128i_i32[0];
+  v59 = v111.m128i_i32[0] - *v37;
+  v60 = v111.m128i_i32[1];
+  v61 = v111.m128i_i32[1];
   *v35 = v59;
   v62 = v61 - *((_DWORD *)this + 39);
   *((_DWORD *)this + 41) = v62;
   if ( v59 >= v58 )
   {
-    DWORD2(v111) += v59 - v58;
+    v111.m128i_i32[2] += v59 - v58;
   }
   else
   {
-    LODWORD(v111) = v59;
+    v111.m128i_i32[0] = v59;
   }
   if ( v62 >= v60 )
   {
-    HIDWORD(v111) += v62 - v60;
+    v111.m128i_i32[3] += v62 - v60;
   }
   else
   {
-    DWORD1(v111) = v62;
+    v111.m128i_i32[1] = v62;
   }
   ++*(_DWORD *)(*((_QWORD *)this + 6) + 92LL);
   v63 = *((_DWORD *)this + 48);
@@ -531,7 +531,7 @@ LABEL_34:
     v68 = (v64 + 24) & -(__int64)(v64 != 0);
     v69 = &v113;
     v70 = 0LL;
-    return ((__int64 (__fastcall *)(__int64, __int64, _BYTE *, __int64, __int128 *, char *))v65)(
+    return ((__int64 (__fastcall *)(__int64, __int64, _BYTE *, __int64, __m128i *, char *))v65)(
              v68,
              v67,
              v66,
@@ -549,9 +549,9 @@ LABEL_34:
   v31 = ((unsigned __int64)v72 + 24) & -(__int64)(v72 != 0LL);
   v34 = (*((_QWORD *)this + 7) + 24LL) & -(__int64)(*((_QWORD *)this + 7) != 0LL);
   v33 = (v64 + 24) & -(__int64)(v64 != 0);
-  v104 = (char *)&v113;
+  v104 = &v113;
   v32 = v71;
-  return ((__int64 (__fastcall *)(__int64, __int64, __int64, _BYTE *, _QWORD, char *, char *, char *, __int64, char *, int))v32)(
+  return ((__int64 (__fastcall *)(__int64, __int64, __int64, _BYTE *, _QWORD, __m128i *, char *, char *, __int64, char *, int))v32)(
            v33,
            v34,
            v31,

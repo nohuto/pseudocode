@@ -20,8 +20,8 @@ __int64 __fastcall CTimeZoneLogicSingleton::_InsertTimeZone(
   int v7; // eax
   int inserted; // ebx
   __int64 v9; // rcx
-  _QWORD *v10; // rdx
-  void *v12; // [rsp+40h] [rbp+8h] BYREF
+  struct TIME_ZONE_INFORMATION_EX **v10; // rdx
+  CTimeZoneLogicSingleton *v12; // [rsp+40h] [rbp+8h] BYREF
 
   v12 = this;
   v4 = qword_1803A7398;
@@ -56,13 +56,13 @@ __int64 __fastcall CTimeZoneLogicSingleton::_InsertTimeZone(
     v9 = qword_1803A7398;
   }
   qword_1803A7398 = v9 + 1;
-  v10 = (_QWORD *)(qword_1803A7390 + 8 * v9);
+  v10 = (struct TIME_ZONE_INFORMATION_EX **)(qword_1803A7390 + 8 * v9);
   if ( v10 )
   {
     v12 = 0LL;
     *v10 = a2;
   }
 LABEL_13:
-  CAutoMemPtr<TIME_ZONE_INFORMATION_EX>::~CAutoMemPtr<TIME_ZONE_INFORMATION_EX>(&v12);
+  CAutoMemPtr<TIME_ZONE_INFORMATION_EX>::~CAutoMemPtr<TIME_ZONE_INFORMATION_EX>((void **)&v12);
   return (unsigned int)inserted;
 }

@@ -25,13 +25,13 @@ void __fastcall CServiceModule::StartPenProcessCore(
         const unsigned __int16 *a4,
         const struct CPenProcessStartInfo *a5)
 {
-  const char *v5; // rbx
+  const unsigned __int16 *v5; // rbx
   __int64 v9; // r8
   __int64 v10; // r9
   __int64 v11; // r8
   bool v12; // zf
-  struct _GUID *v13; // rcx
-  struct _GUID *v14; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v14; // rcx
   unsigned int v15; // ecx
   __int64 v16; // rbx
   __int64 v17; // rax
@@ -52,7 +52,7 @@ void __fastcall CServiceModule::StartPenProcessCore(
   void *v32; // rax
   size_t v33; // r8
   void *v34; // rbx
-  const char *v35; // [rsp+30h] [rbp-81h] BYREF
+  const unsigned __int16 *v35; // [rsp+30h] [rbp-81h] BYREF
   int v36; // [rsp+38h] [rbp-79h] BYREF
   HANDLE hObject; // [rsp+40h] [rbp-71h] BYREF
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+48h] [rbp-69h] BYREF
@@ -68,8 +68,8 @@ void __fastcall CServiceModule::StartPenProcessCore(
   const char *v48; // [rsp+A0h] [rbp-11h]
   __int64 v49; // [rsp+A8h] [rbp-9h]
 
-  v5 = (const char *)a4;
-  v35 = (const char *)a4;
+  v5 = a4;
+  v35 = a4;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl) )
   {
     v11 = *((unsigned int *)a2 + 2);
@@ -84,10 +84,11 @@ void __fastcall CServiceModule::StartPenProcessCore(
     if ( v12 && !*((_DWORD *)a5 + 2) )
     {
       v13 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x20u,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::StartPenProcessCore");
@@ -96,13 +97,13 @@ void __fastcall CServiceModule::StartPenProcessCore(
         && (qword_1800491B8 & 0x4000000) != 0
         && (qword_1800491C0 & 0x4000000) == qword_1800491C0 )
       {
-        v35 = "Pen process has been disabled.";
+        v35 = (const unsigned __int16 *)"Pen process has been disabled.";
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>>(
           (__int64)v13,
           byte_180041D00,
           v11,
           v10,
-          (const unsigned __int16 **)&v35);
+          &v35);
       }
       return;
     }
@@ -110,10 +111,11 @@ void __fastcall CServiceModule::StartPenProcessCore(
   else if ( !*((_DWORD *)a2 + 3) && !*((_DWORD *)a5 + 2) && !*((_BYTE *)a3 + 17) )
   {
     v14 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x21u,
         (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
         "PENSERVICE_CServiceModule::StartPenProcessCore");
@@ -122,13 +124,13 @@ void __fastcall CServiceModule::StartPenProcessCore(
       && (qword_1800491B8 & 0x4000000) != 0
       && (qword_1800491C0 & 0x4000000) == qword_1800491C0 )
     {
-      v35 = "Pen process has been disabled.";
+      v35 = (const unsigned __int16 *)"Pen process has been disabled.";
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>>(
         (__int64)v14,
         byte_1800412EF,
         v9,
         v10,
-        (const unsigned __int16 **)&v35);
+        &v35);
     }
     return;
   }
@@ -139,7 +141,7 @@ void __fastcall CServiceModule::StartPenProcessCore(
 LABEL_33:
     v17 = *(_QWORD *)a2;
     hObject = 0LL;
-    if ( !(*(unsigned int (__fastcall **)(const struct CPenProcessInfo *, const char *, HANDLE *))(v17 + 72))(
+    if ( !(*(unsigned int (__fastcall **)(const struct CPenProcessInfo *, const unsigned __int16 *, HANDLE *))(v17 + 72))(
             a2,
             v5,
             &hObject)
@@ -238,10 +240,11 @@ LABEL_63:
       goto LABEL_33;
     }
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x22u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::StartPenProcessCore");

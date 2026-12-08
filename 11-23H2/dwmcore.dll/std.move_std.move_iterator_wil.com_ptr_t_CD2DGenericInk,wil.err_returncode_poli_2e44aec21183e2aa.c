@@ -10,54 +10,57 @@ __int64 __fastcall std::move<std::move_iterator<wil::com_ptr_t<CD2DGenericInk,wi
         __int64 a1,
         volatile signed __int32 **a2,
         volatile signed __int32 **a3,
-        __int64 *a4)
+        __int64 *a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7)
 {
-  volatile signed __int32 **v4; // rbx
-  __int64 *v5; // r14
-  __int64 v8; // rdx
-  __int64 v10; // r12
-  volatile signed __int32 **v11; // rsi
-  volatile signed __int32 *v12; // rax
-  volatile signed __int32 *v13; // rcx
+  volatile signed __int32 **v7; // rbx
+  __int64 *v8; // r14
+  signed __int64 v11; // rdx
+  __int64 v13; // r12
+  volatile signed __int32 **v14; // rsi
+  volatile signed __int32 *v15; // rax
+  volatile signed __int32 *v16; // rcx
   __int64 result; // rax
-  __int64 v15; // xmm1_8
+  __int64 v18; // xmm1_8
 
-  v4 = a2;
-  v5 = a4 + 2;
-  v8 = a3 - a2;
-  if ( v8 >= 0 )
+  v7 = a2;
+  v8 = a4 + 2;
+  v11 = a3 - a2;
+  if ( v11 >= 0 )
   {
-    if ( v8 <= 0 || a4[1] - *v5 >= (unsigned __int64)v8 )
+    if ( v11 <= 0 || a4[1] - *v8 >= (unsigned __int64)v11 )
     {
       goto LABEL_3;
     }
 LABEL_10:
     _invalid_parameter_noinfo_noreturn();
   }
-  if ( *v5 < (unsigned __int64)-v8 )
+  if ( *v8 < (unsigned __int64)-v11 )
   {
     goto LABEL_10;
   }
 LABEL_3:
-  v10 = *a4;
-  v11 = (volatile signed __int32 **)(*a4 + 8 * *v5);
-  while ( v4 != a3 )
+  v13 = *a4;
+  v14 = (volatile signed __int32 **)(*a4 + 8 * *v8);
+  while ( v7 != a3 )
   {
-    v12 = *v4;
-    *v4 = 0LL;
-    v13 = *v11;
-    *v11 = v12;
-    if ( v13 )
+    v15 = *v7;
+    *v7 = 0LL;
+    v16 = *v14;
+    *v14 = v15;
+    if ( v16 )
     {
-      CMILRefCountBaseT<IUnknown>::InternalRelease(v13);
+      CMILRefCountBaseT<IUnknown>::InternalRelease(v16);
     }
-    ++v11;
-    ++v4;
+    ++v14;
+    ++v7;
   }
   result = a1;
-  *v5 = ((__int64)v11 - v10) >> 3;
-  v15 = a4[2];
+  *v8 = ((__int64)v14 - v13) >> 3;
+  v18 = a4[2];
   *(_OWORD *)a1 = *(_OWORD *)a4;
-  *(_QWORD *)(a1 + 16) = v15;
+  *(_QWORD *)(a1 + 16) = v18;
   return result;
 }

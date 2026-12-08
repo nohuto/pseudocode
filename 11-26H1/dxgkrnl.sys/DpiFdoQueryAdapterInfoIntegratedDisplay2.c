@@ -19,8 +19,8 @@
 __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 a2)
 {
   __int64 v2; // r14
-  __int64 v4; // r15
-  __int64 v5; // r13
+  _DEVICE_OBJECT *v4; // r15
+  _DEVICE_OBJECT *v5; // r13
   char v6; // di
   DXGADAPTER *v7; // rcx
   char v8; // r12
@@ -29,7 +29,7 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 
   int DeviceDescriptor; // ebx
   __int64 v12; // r8
   bool v13; // zf
-  __int64 v14; // rcx
+  _DEVICE_OBJECT *v14; // rcx
   void *v15; // rax
   int v16; // eax
   __int64 v17; // r8
@@ -67,10 +67,10 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay2(__int64 a1, __int64 
   int v50; // [rsp+F8h] [rbp+6Fh] BYREF
 
   v2 = *(_QWORD *)(a1 + 64);
-  v4 = a1;
+  v4 = (_DEVICE_OBJECT *)a1;
   v49 = *(_DWORD *)(a2 + 24);
   memset(&v47, 0, sizeof(v47));
-  v5 = a1;
+  v5 = (_DEVICE_OBJECT *)a1;
   v42 = a1;
   v6 = 0;
   v7 = *(DXGADAPTER **)(v2 + 4032);
@@ -89,7 +89,7 @@ LABEL_4:
       goto LABEL_5;
     }
     v8 = HIBYTE(v43);
-    v5 = v42;
+    v5 = (_DEVICE_OBJECT *)v42;
     v6 = v43;
   }
   *(_QWORD *)&v47.Type = 0LL;
@@ -137,7 +137,7 @@ LABEL_4:
       && *(_QWORD *)(v2 + 6440) )
     {
       v21 = *(DXGADAPTER **)(v2 + 4032);
-      v42 = v4;
+      v42 = (__int64)v4;
       v22 = 0;
       v43 = 0;
       v23 = 0;
@@ -153,7 +153,7 @@ LABEL_4:
         }
         v23 = HIBYTE(v43);
         v22 = v43;
-        v4 = v42;
+        v4 = (_DEVICE_OBJECT *)v42;
       }
       DxgkAcquireAdapterOpmI2CSync(*(_QWORD *)(v2 + 4032));
       KeWaitForSingleObject(*(PVOID *)(a2 + 72), Executive, 0, 0, 0LL);
@@ -206,7 +206,7 @@ LABEL_4:
     && *(_QWORD *)(v2 + 6440) )
   {
     v28 = *(DXGADAPTER **)(v2 + 4032);
-    v42 = v4;
+    v42 = (__int64)v4;
     v29 = 0;
     v43 = 0;
     v30 = 0;
@@ -223,7 +223,7 @@ LABEL_4:
       }
       v30 = HIBYTE(v43);
       v29 = v43;
-      v4 = v42;
+      v4 = (_DEVICE_OBJECT *)v42;
     }
     DxgkAcquireAdapterOpmI2CSync(*(_QWORD *)(v2 + 4032));
     KeWaitForSingleObject(*(PVOID *)(a2 + 72), Executive, 0, 0, 0LL);
@@ -266,7 +266,7 @@ LABEL_43:
   *(_QWORD *)&v48.Flags.0 = 0LL;
   HIDWORD(v48.hKmdProcessHandle) = 0;
   v48.OutputDataSize = 16;
-  v42 = v4;
+  v42 = (__int64)v4;
   v43 = 0;
   if ( DxgkIsAdapterCoreSyncAcquired(v35, 1) )
   {
@@ -285,7 +285,7 @@ LABEL_41:
   {
     v36 = HIBYTE(v43);
     v38 = v43;
-    v4 = v42;
+    v4 = (_DEVICE_OBJECT *)v42;
     goto LABEL_41;
   }
   WdLogSingleEntry1(2LL, v40);
@@ -294,7 +294,7 @@ LABEL_41:
 LABEL_5:
   if ( !v13 )
   {
-    v14 = v42;
+    v14 = (_DEVICE_OBJECT *)v42;
 LABEL_7:
     DpiReleaseCoreSyncAccessSafe(v14, v43, v12);
   }

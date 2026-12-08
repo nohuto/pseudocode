@@ -31,7 +31,7 @@ void __fastcall CMenuAgent::Reset(CMenuAgent *this, void *a2)
     SendMessageW(qword_1807497E8, 0x1403u, 0LL, 0LL);
     qword_1807497E8 = 0LL;
     hWnd = 0LL;
-    SafeRelease<IViewSettings>(&qword_180749800);
+    SafeRelease<IViewSettings>((IUnknown *)&qword_180749800);
     SafeRelease<CTrackPopupBar>((CBaseBar **)&qword_1807497F8);
     if ( g_menuagent )
     {

@@ -12,5 +12,5 @@ int SystemSettings::Personalization::_dynamic_initializer_for__c_touchkeyboardIm
   std::wstring::wstring(
     (__int64)&SystemSettings::Personalization::c_touchkeyboardImagePath,
     (__int64)L"%SystemRoot%\\web\\touchkeyboard\\");
-  return atexit((void (__cdecl *)())SystemSettings::Personalization::_dynamic_atexit_destructor_for__c_touchkeyboardImagePath__);
+  return atexit(SystemSettings::Personalization::_dynamic_atexit_destructor_for__c_touchkeyboardImagePath__);
 }

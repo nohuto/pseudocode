@@ -16,8 +16,8 @@ _QWORD *__fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Virt
         __int64 (__fastcall ***a2)(_QWORD, __int64, __int64 *))
 {
   _QWORD *v4; // rsi
-  __int64 v6; // [rsp+20h] [rbp-28h]
-  __int64 WeakReference; // [rsp+28h] [rbp-20h]
+  struct IUnknown *v6; // [rsp+20h] [rbp-28h]
+  struct IUnknown *WeakReference; // [rsp+28h] [rbp-20h]
 
   Platform::Delegate::Delegate((__int64)(a1 + 2));
   *a1 = &WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler::`vftable'{for `__abi_IUnknown'};
@@ -29,8 +29,8 @@ _QWORD *__fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Virt
   if ( a1 != (_QWORD *)-40LL )
   {
     *v4 = &`WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler::VirtualDesktopInvokedEventHandler'::`2'::__abi_PointerToMemberWeakRefCapture::`vftable';
-    v6 = __abi_winrt_cast_to(0, a2, (__int64)&_uuidof__AUIWeakReferenceSource_Details_Platform__);
-    WeakReference = Platform::Details::IWeakReferenceSource::GetWeakReference(v6);
+    v6 = (struct IUnknown *)__abi_winrt_cast_to(0, a2, (__int64)&_uuidof__AUIWeakReferenceSource_Details_Platform__);
+    WeakReference = (struct IUnknown *)Platform::Details::IWeakReferenceSource::GetWeakReference((__int64)v6);
     a1[6] = __abi_winrt_ptr_ctor(WeakReference);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(WeakReference);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);

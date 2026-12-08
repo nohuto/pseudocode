@@ -42,7 +42,7 @@ __int64 __fastcall NtfsDeviceIoControlAsync(__int64 a1, _DEVICE_OBJECT *a2, ULON
   CurrentStackLocation[-1].Parameters.Read.Length = a5;
   CurrentStackLocation[-1].MajorFunction = 14;
   v13 = v9->Tail.Overlay.CurrentStackLocation;
-  v13[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsDsmMapOrAllocationCompletionRoutine;
+  v13[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsDsmMapOrAllocationCompletionRoutine;
   v13[-1].Context = &Object;
   v13[-1].Control = -32;
   v14 = NtfsCallStorageDriver(a1, a2, v12, *(_QWORD *)(a1 + 104), 0LL, 0LL, 0LL);

@@ -19,11 +19,11 @@ __int64 *__fastcall std::copy_n<winrt::delegate<bool> *,unsigned int,winrt::dele
   v5 = a1;
   if ( a2 )
   {
-    winrt::Windows::Foundation::IUnknown::operator=(a3, a1);
+    winrt::Windows::Foundation::IUnknown::operator=(a3, (struct MenuItem *)a1);
     ++v3;
     for ( i = a2 - 1; i; --i )
     {
-      winrt::Windows::Foundation::IUnknown::operator=(v3++, ++v5);
+      winrt::Windows::Foundation::IUnknown::operator=(v3++, (struct MenuItem *)++v5);
     }
   }
   return v3;

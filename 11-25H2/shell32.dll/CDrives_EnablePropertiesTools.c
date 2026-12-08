@@ -12,23 +12,23 @@
 __int64 __fastcall CDrives_EnablePropertiesTools(WCHAR *a1, int a2)
 {
   unsigned int v2; // ebx
-  CMountPoint *v4; // rdi
-  CMountPoint *v6; // [rsp+40h] [rbp+18h] BYREF
+  CMountPoint *Ptr; // rdi
+  _EVENT_DATA_DESCRIPTOR v6; // [rsp+40h] [rbp+18h] BYREF
 
   v2 = 0;
-  v6 = 0LL;
+  v6.Ptr = 0LL;
   if ( (int)CMountPoint::GetMountPoint(a1, 1, &v6) >= 0 )
   {
-    v4 = v6;
-    if ( (*(unsigned int (__fastcall **)(CMountPoint *))(*(_QWORD *)v6 + 432LL))(v6)
-      && (*(unsigned int (__fastcall **)(CMountPoint *))(*(_QWORD *)v4 + 488LL))(v4)
-      && ((*(__int64 (__fastcall **)(CMountPoint *))(*(_QWORD *)v4 + 184LL))(v4) & 0x80000) == 0
+    Ptr = (CMountPoint *)v6.Ptr;
+    if ( (*(unsigned int (__fastcall **)(ULONGLONG))(*(_QWORD *)v6.Ptr + 432LL))(v6.Ptr)
+      && (*(unsigned int (__fastcall **)(CMountPoint *))(*(_QWORD *)Ptr + 488LL))(Ptr)
+      && ((*(__int64 (__fastcall **)(CMountPoint *))(*(_QWORD *)Ptr + 184LL))(Ptr) & 0x80000) == 0
       || a2 != 5
-      || (*(unsigned int (__fastcall **)(CMountPoint *))(*(_QWORD *)v4 + 424LL))(v4) )
+      || (*(unsigned int (__fastcall **)(CMountPoint *))(*(_QWORD *)Ptr + 424LL))(Ptr) )
     {
       v2 = 1;
     }
-    CMountPoint::Release(v4);
+    CMountPoint::Release(Ptr);
   }
   return v2;
 }

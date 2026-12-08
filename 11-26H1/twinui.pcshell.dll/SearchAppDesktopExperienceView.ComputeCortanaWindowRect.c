@@ -8,25 +8,25 @@
 
 __int64 __fastcall SearchAppDesktopExperienceView::ComputeCortanaWindowRect(
         __int64 a1,
-        __int64 a2,
+        struct tagRECT *a2,
         int a3,
         int a4,
         int a5,
-        _DWORD *a6,
+        struct tagRECT *a6,
         int *a7,
         char a8)
 {
   int v10; // r8d
-  int v11; // ecx
-  int v12; // edx
-  int v13; // edx
-  _DWORD *v14; // rax
+  int right; // ecx
+  LONG bottom; // edx
+  LONG top; // edx
+  struct tagRECT *v14; // rax
 
-  *(_OWORD *)a2 = 0LL;
+  *a2 = 0LL;
   if ( !a3 )
   {
     v14 = a6;
-    v11 = a6[2];
+    right = a6->right;
     goto LABEL_17;
   }
   v10 = a3 - 1;
@@ -36,44 +36,44 @@ __int64 __fastcall SearchAppDesktopExperienceView::ComputeCortanaWindowRect(
     {
       if ( (unsigned int)Mirror_IsThreadRTL() )
       {
-        v11 = a7[2] - a4;
+        right = a7[2] - a4;
       }
       else
       {
-        v11 = *a7;
+        right = *a7;
       }
-      *(_DWORD *)a2 = v11;
+      a2->left = right;
       if ( a8 )
       {
-        v12 = a6[3];
+        bottom = a6->bottom;
       }
       else
       {
-        v12 = a6[1];
+        bottom = a6->top;
       }
-      v13 = v12 - a5;
+      top = bottom - a5;
       goto LABEL_18;
     }
     v14 = a6;
-    v11 = *a6 - a4;
+    right = a6->left - a4;
 LABEL_17:
-    *(_DWORD *)a2 = v11;
-    v13 = v14[1];
+    a2->left = right;
+    top = v14->top;
     goto LABEL_18;
   }
   if ( (unsigned int)Mirror_IsThreadRTL() )
   {
-    v11 = a7[2] - a4;
+    right = a7[2] - a4;
   }
   else
   {
-    v11 = *a7;
+    right = *a7;
   }
-  *(_DWORD *)a2 = v11;
-  v13 = a6[3];
+  a2->left = right;
+  top = a6->bottom;
 LABEL_18:
-  *(_DWORD *)(a2 + 4) = v13;
-  *(_DWORD *)(a2 + 8) = v11 + a4;
-  *(_DWORD *)(a2 + 12) = v13 + a5;
-  return a2;
+  a2->top = top;
+  a2->right = right + a4;
+  a2->bottom = top + a5;
+  return (__int64)a2;
 }

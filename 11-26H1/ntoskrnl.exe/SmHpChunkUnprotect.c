@@ -84,7 +84,7 @@ __int64 __fastcall SmHpChunkUnprotect(__int64 a1, __int64 a2, char a3, unsigned 
             memmove(v19 + 6, Src, 0x1000uLL);
             if ( !KeRegisterBugCheckReasonCallback(
                     v18,
-                    SmFatalHeapCorruptionDumpCallback,
+                    (PKBUGCHECK_REASON_CALLBACK_ROUTINE)SmFatalHeapCorruptionDumpCallback,
                     KbCallbackSecondaryDumpData,
                     (PUCHAR)"nt!store memory compression") )
             {

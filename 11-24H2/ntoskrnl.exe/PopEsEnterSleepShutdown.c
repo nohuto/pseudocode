@@ -16,9 +16,9 @@ __int64 PopEsEnterSleepShutdown()
   PopAcquireRwLockShared((volatile signed __int64 *)&xmmword_140F0C738);
   v1[0] = xmmword_140F0C748;
   v1[1] = xmmword_140F0C758;
-  PopReleaseRwLock((signed __int64 *)&xmmword_140F0C738);
+  PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F0C738);
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopEsLock);
   PopEsSnapTelemetry((__int64)v1);
   PopEsLastStateChangeTimeStamp = 0LL;
-  return PopReleaseRwLock(&PopEsLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
 }

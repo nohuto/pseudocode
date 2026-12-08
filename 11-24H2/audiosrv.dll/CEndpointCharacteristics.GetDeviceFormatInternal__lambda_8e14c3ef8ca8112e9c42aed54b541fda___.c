@@ -26,99 +26,100 @@ __int64 __fastcall CEndpointCharacteristics::GetDeviceFormatInternal__lambda_8e1
         unsigned __int8 a3,
         int a4,
         __int64 a5,
-        struct tWAVEFORMATEX **a6)
+        struct tWAVEFORMATEX **a6,
+        __int64 a7)
 {
-  int v7; // r15d
+  int v8; // r15d
   int DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda; // edi
-  int v10; // ebx
-  const PROPERTYKEY *v11; // rax
-  int v12; // eax
+  int v11; // ebx
+  const PROPERTYKEY *v12; // rax
   int v13; // eax
-  __int64 v14; // r8
-  const char *v15; // r9
+  int v14; // eax
+  __int64 v15; // r8
+  const char *v16; // r9
   BYTE *pData; // rbx
-  unsigned __int64 v17; // r9
-  __int64 v18; // rdx
+  unsigned __int64 v18; // r9
+  __int64 v19; // rdx
   int updated; // eax
-  struct tWAVEFORMATEX *v20; // rdi
-  int v21; // eax
-  char *v23; // [rsp+28h] [rbp-91h]
-  bool v24; // [rsp+40h] [rbp-79h] BYREF
-  struct tWAVEFORMATEX *v25; // [rsp+48h] [rbp-71h] BYREF
+  struct tWAVEFORMATEX *v21; // rdi
+  int v22; // eax
+  char *v24; // [rsp+28h] [rbp-91h]
+  bool v25; // [rsp+40h] [rbp-79h] BYREF
+  struct tWAVEFORMATEX *v26; // [rsp+48h] [rbp-71h] BYREF
   PROPVARIANT pvar; // [rsp+50h] [rbp-69h] BYREF
-  struct tWAVEFORMATEX **v27; // [rsp+68h] [rbp-51h] BYREF
-  struct tWAVEFORMATEX *v28; // [rsp+70h] [rbp-49h] BYREF
-  char v29; // [rsp+78h] [rbp-41h]
-  int v30[4]; // [rsp+80h] [rbp-39h] BYREF
-  __int128 v31; // [rsp+90h] [rbp-29h]
-  __int128 v32; // [rsp+A0h] [rbp-19h]
-  __int128 v33; // [rsp+B0h] [rbp-9h]
+  struct tWAVEFORMATEX **v28; // [rsp+68h] [rbp-51h] BYREF
+  struct tWAVEFORMATEX *v29; // [rsp+70h] [rbp-49h] BYREF
+  char v30; // [rsp+78h] [rbp-41h]
+  int v31[4]; // [rsp+80h] [rbp-39h] BYREF
+  __int128 v32; // [rsp+90h] [rbp-29h]
+  __int128 v33; // [rsp+A0h] [rbp-19h]
+  __int128 v34; // [rsp+B0h] [rbp-9h]
   GUID fmtid; // [rsp+C0h] [rbp+7h] BYREF
   DWORD pid; // [rsp+D0h] [rbp+17h]
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+4Fh]
 
-  v7 = a3;
+  v8 = a3;
   *a6 = 0LL;
-  v25 = 0LL;
+  v26 = 0LL;
   if ( !a2 )
   {
-    v11 = (const PROPERTYKEY *)&PKEY_AudioEngine_KeywordDetector_DeviceFormat;
+    v12 = (const PROPERTYKEY *)&PKEY_AudioEngine_KeywordDetector_DeviceFormat;
     if ( a4 != 3 )
     {
-      v11 = &PKEY_AudioEngine_DeviceFormat;
+      v12 = &PKEY_AudioEngine_DeviceFormat;
     }
-    fmtid = v11->fmtid;
-    pid = v11->pid;
+    fmtid = v12->fmtid;
+    pid = v12->pid;
     memset(&pvar, 0, sizeof(pvar));
-    v12 = (*(__int64 (__fastcall **)(_QWORD, GUID *, PROPVARIANT *))(**((_QWORD **)this + 9) + 40LL))(
+    v13 = (*(__int64 (__fastcall **)(_QWORD, GUID *, PROPVARIANT *))(**((_QWORD **)this + 9) + 40LL))(
             *((_QWORD *)this + 9),
             &fmtid,
             &pvar);
-    if ( v12 >= 0 )
+    if ( v13 >= 0 )
     {
       if ( pvar.vt )
       {
         if ( pvar.vt == 65 )
         {
-          LOBYTE(v13) = IsValidWfxBlob(&pvar);
-          if ( v13 )
+          LOBYTE(v14) = IsValidWfxBlob(&pvar);
+          if ( v14 )
           {
             pData = pvar.bstrblobVal.pData;
-            v24 = 0;
+            v25 = 0;
             lambda_5789e60fd85b99cd3c89d9f341e01d71_::operator()(
               (CConnectorProcessingModeCharacteristics ***)a5,
               pvar.caui.pElems,
-              &v24);
-            if ( v24 )
+              &v25);
+            if ( v25 )
             {
-              v27 = &v25;
-              v28 = 0LL;
-              v29 = 1;
-              v10 = CloneWaveFormat((const struct tWAVEFORMATEX *)pData, &v28);
-              wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v27);
-              if ( v10 < 0 )
+              v28 = &v26;
+              v29 = 0LL;
+              v30 = 1;
+              v11 = CloneWaveFormat((const struct tWAVEFORMATEX *)pData, &v29);
+              wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v28);
+              if ( v11 < 0 )
               {
-                v17 = (unsigned int)v10;
-                v18 = 6651LL;
+                v18 = (unsigned int)v11;
+                v19 = 6651LL;
                 goto LABEL_17;
               }
             }
           }
           else
           {
-            wil::details::in1diag3::Log_Win32(retaddr, 6656LL, v14, v15);
+            wil::details::in1diag3::Log_Win32(retaddr, 6656LL, v15, v16);
           }
         }
         else
         {
-          LODWORD(v23) = pvar.vt;
+          LODWORD(v24) = pvar.vt;
           wil::details::in1diag3::Log_Win32Msg(
             retaddr,
             6668LL,
             (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
             (const char *)0xD,
             (unsigned __int64)"Unexpected vartype %d (0x%08x)",
-            v23,
+            v24,
             pvar.vt);
         }
       }
@@ -129,29 +130,29 @@ __int64 __fastcall CEndpointCharacteristics::GetDeviceFormatInternal__lambda_8e1
         retaddr,
         6639LL,
         (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-        (const char *)(unsigned int)v12);
+        (const char *)(unsigned int)v13);
     }
-    if ( v25 )
+    if ( v26 )
     {
       goto LABEL_26;
     }
-    v27 = &v25;
-    v28 = 0LL;
-    v29 = 1;
-    *(_OWORD *)v30 = *(_OWORD *)a5;
-    v31 = *(_OWORD *)(a5 + 16);
-    v32 = *(_OWORD *)(a5 + 32);
-    v33 = *(_OWORD *)(a5 + 48);
+    v28 = &v26;
+    v29 = 0LL;
+    v30 = 1;
+    *(_OWORD *)v31 = *(_OWORD *)a5;
+    v32 = *(_OWORD *)(a5 + 16);
+    v33 = *(_OWORD *)(a5 + 32);
+    v34 = *(_OWORD *)(a5 + 48);
     DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda = CEndpointCharacteristics::GetDefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda___(
                                                                this,
-                                                               v7,
+                                                               v8,
                                                                a4,
-                                                               (__int64)v30,
-                                                               &v28);
-    wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v27);
+                                                               (__int64)v31,
+                                                               &v29);
+    wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v28);
     if ( DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda < 0 )
     {
-      v10 = -2004287484;
+      v11 = -2004287484;
       if ( DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda != -2004287484 )
       {
         wil::details::in1diag3::Return_Hr(
@@ -166,21 +167,21 @@ LABEL_18:
       PropVariantClear(&pvar);
       goto LABEL_30;
     }
-    updated = CEndpointCharacteristics::UpdateDeviceFormatEPProperty(this, v7, a4, v25);
-    v10 = updated;
+    updated = CEndpointCharacteristics::UpdateDeviceFormatEPProperty(this, v8, a4, v26);
+    v11 = updated;
     if ( updated >= 0 )
     {
 LABEL_26:
       PropVariantClear(&pvar);
 LABEL_27:
-      v20 = v25;
-      v21 = ValidateWaveFormatEx(v25);
-      v10 = v21;
-      if ( v21 >= 0 )
+      v21 = v26;
+      v22 = ValidateWaveFormatEx(v26);
+      v11 = v22;
+      if ( v22 >= 0 )
       {
-        v25 = 0LL;
-        *a6 = v20;
-        v10 = 0;
+        v26 = 0LL;
+        *a6 = v21;
+        v11 = 0;
       }
       else
       {
@@ -188,38 +189,38 @@ LABEL_27:
           retaddr,
           6683LL,
           (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-          (const char *)(unsigned int)v21);
+          (const char *)(unsigned int)v22);
       }
       goto LABEL_30;
     }
-    v17 = (unsigned int)updated;
-    v18 = 6678LL;
+    v18 = (unsigned int)updated;
+    v19 = 6678LL;
 LABEL_17:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v18,
+      v19,
       (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-      (const char *)v17);
+      (const char *)v18);
     goto LABEL_18;
   }
-  *(_OWORD *)&pvar.vt = (unsigned __int64)&v25;
+  *(_OWORD *)&pvar.vt = (unsigned __int64)&v26;
   *((_BYTE *)&pvar.decVal + 16) = 1;
-  *(_OWORD *)v30 = *(_OWORD *)a5;
-  v31 = *(_OWORD *)(a5 + 16);
-  v32 = *(_OWORD *)(a5 + 32);
-  v33 = *(_OWORD *)(a5 + 48);
+  *(_OWORD *)v31 = *(_OWORD *)a5;
+  v32 = *(_OWORD *)(a5 + 16);
+  v33 = *(_OWORD *)(a5 + 32);
+  v34 = *(_OWORD *)(a5 + 48);
   DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda = CEndpointCharacteristics::GetDefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda___(
                                                              this,
                                                              a3,
                                                              a4,
-                                                             (__int64)v30,
+                                                             (__int64)v31,
                                                              (struct tWAVEFORMATEX **)&pvar.hVal.QuadPart);
   wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&pvar);
   if ( DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda >= 0 )
   {
     goto LABEL_27;
   }
-  v10 = -2004287484;
+  v11 = -2004287484;
   if ( DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda != -2004287484 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -228,11 +229,11 @@ LABEL_17:
       (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
       (const char *)(unsigned int)DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda);
 LABEL_5:
-    v10 = DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda;
+    v11 = DefaultFormat__lambda_8e14c3ef8ca8112e9c42aed54b541fda;
   }
 LABEL_30:
   wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
-    (void **)&v25,
+    (void **)&v26,
     0LL);
-  return (unsigned int)v10;
+  return (unsigned int)v11;
 }

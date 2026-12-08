@@ -33,38 +33,36 @@ __int64 __fastcall RIMReadInput(
   __int64 UserSessionState; // rax
   int v17; // ebp
   __int64 v18; // rdx
-  __int64 v19; // r8
-  NTSTATUS v20; // eax
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  PVOID v23; // rdi
-  __int64 v24; // rdx
-  __int64 v25; // r8
-  char v26; // r12
-  char v27; // bp
-  __int64 v28; // rax
-  __int64 v29; // rdx
-  __int64 v30; // r8
-  char v31; // bl
-  char v32; // di
-  __int64 v33; // rax
-  char v35; // di
-  char v36; // si
-  __int64 v37; // rax
-  char v38; // r12
-  char v39; // r13
-  void *v40; // r9
-  char v41; // r12
-  char v42; // r13
-  void *v43; // r9
-  char v44; // di
-  char v45; // si
-  __int64 v46; // rax
+  NTSTATUS v19; // eax
+  __int64 v20; // rdx
+  PVOID v21; // rdi
+  __int64 v22; // rdx
+  __int64 v23; // r8
+  char v24; // r12
+  char v25; // bp
+  __int64 v26; // rax
+  __int64 v27; // rdx
+  __int64 v28; // r8
+  char v29; // bl
+  char v30; // di
+  __int64 v31; // rax
+  char v33; // di
+  char v34; // si
+  __int64 v35; // rax
+  char v36; // r12
+  char v37; // r13
+  void *v38; // r9
+  char v39; // r12
+  char v40; // r13
+  void *v41; // r9
+  char v42; // di
+  char v43; // si
+  __int64 v44; // rax
   POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-90h]
-  __int64 v48; // [rsp+40h] [rbp-78h]
-  HANDLE v49; // [rsp+60h] [rbp-58h] BYREF
+  __int64 v46; // [rsp+40h] [rbp-78h]
+  HANDLE v47; // [rsp+60h] [rbp-58h] BYREF
   PVOID Object; // [rsp+68h] [rbp-50h] BYREF
-  PVOID v51; // [rsp+70h] [rbp-48h] BYREF
+  PVOID v49; // [rsp+70h] [rbp-48h] BYREF
 
   v10 = 0LL;
   v11 = a3;
@@ -75,7 +73,7 @@ __int64 __fastcall RIMReadInput(
   v15 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v14 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, a3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v14,
@@ -116,18 +114,18 @@ __int64 __fastcall RIMReadInput(
       if ( *((_BYTE *)v12 + 81) || *((_BYTE *)v12 + 82) )
       {
         v17 = -1073741637;
-        v44 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        v42 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
            && WPP_GLOBAL_Control->Level >= 3u;
-        v45 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-        if ( v44 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        v43 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+        if ( v42 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          v46 = W32GetUserSessionState(WPP_GLOBAL_Control, v18, v19);
+          v44 = W32GetUserSessionState(WPP_GLOBAL_Control, v18);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
-            v44,
-            v45,
-            *(void **)(v46 + 20520),
+            v42,
+            v43,
+            *(void **)(v44 + 20520),
             3u,
             1u,
             0x4Fu,
@@ -137,34 +135,34 @@ __int64 __fastcall RIMReadInput(
       else
       {
         rimHandleAnyPnpRemovePendingDevices((struct RawInputManagerObject *)v12);
+        v47 = 0LL;
         v49 = 0LL;
-        v51 = 0LL;
-        v20 = ObReferenceObjectByHandle(a4, 0x100000u, (POBJECT_TYPE)ExEventObjectType, 1, &v51, 0LL);
-        v23 = v51;
-        v17 = v20;
-        if ( v20 >= 0 )
+        v19 = ObReferenceObjectByHandle(a4, 0x100000u, (POBJECT_TYPE)ExEventObjectType, 1, &v49, 0LL);
+        v21 = v49;
+        v17 = v19;
+        if ( v19 >= 0 )
         {
-          v17 = ObOpenObjectByPointer(v51, 0x200u, 0LL, 0x1F0003u, (POBJECT_TYPE)ExEventObjectType, 0, &v49);
+          v17 = ObOpenObjectByPointer(v49, 0x200u, 0LL, 0x1F0003u, (POBJECT_TYPE)ExEventObjectType, 0, &v47);
           if ( v17 < 0 )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 942);
           }
-          ObfDereferenceObject(v23);
+          ObfDereferenceObject(v21);
         }
         if ( v17 < 0 )
         {
-          v35 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          v33 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
              && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
              && WPP_GLOBAL_Control->Level >= 3u;
-          v36 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-          if ( v35 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          v34 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+          if ( v33 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            v37 = W32GetUserSessionState(WPP_GLOBAL_Control, v21, v22);
+            v35 = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
             WPP_RECORDER_AND_TRACE_SF_q(
               WPP_GLOBAL_Control->Logger,
-              v35,
-              v36,
-              *(void **)(v37 + 20520),
+              v33,
+              v34,
+              *(void **)(v35 + 20520),
               3u,
               1u,
               0x4Eu,
@@ -179,25 +177,25 @@ __int64 __fastcall RIMReadInput(
           *((_QWORD *)v12 + 96) = KeGetCurrentThread();
           if ( *((_QWORD *)v12 + 104) )
           {
-            rimIssueReads((__int64)v12, v24, v25);
+            rimIssueReads((__int64)v12, v22, v23);
           }
           if ( *((_BYTE *)v12 + 776) )
           {
             if ( *((_QWORD *)v12 + 104) )
             {
-              v41 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              v39 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                  && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
                  && WPP_GLOBAL_Control->Level >= 3u;
-              v42 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-              if ( v41 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+              v40 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+              if ( v39 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
               {
-                v43 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v24, v25) + 20520);
-                HIDWORD(v48) = HIDWORD(v12);
+                v41 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v22) + 20520);
+                HIDWORD(v46) = HIDWORD(v12);
                 WPP_RECORDER_AND_TRACE_SF_qqqq(
                   WPP_GLOBAL_Control->Logger,
+                  v39,
+                  v40,
                   v41,
-                  v42,
-                  v43,
                   3u,
                   (__int64)HandleInformation,
                   0x4Du,
@@ -207,30 +205,30 @@ __int64 __fastcall RIMReadInput(
             else
             {
               v17 = -1073740682;
-              v38 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              v36 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                  && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
                  && WPP_GLOBAL_Control->Level >= 3u;
-              v39 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-              if ( v38 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+              v37 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+              if ( v36 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
               {
-                v40 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v24, v25) + 20520);
-                HIDWORD(v48) = HIDWORD(v12);
+                v38 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v22) + 20520);
+                HIDWORD(v46) = HIDWORD(v12);
                 WPP_RECORDER_AND_TRACE_SF_qqqq(
                   WPP_GLOBAL_Control->Logger,
+                  v36,
+                  v37,
                   v38,
-                  v39,
-                  v40,
                   3u,
                   (__int64)HandleInformation,
                   0x4Cu,
                   (GUID *)&WPP_f956a81fc432330409c3e087763cb35d_Traceguids);
               }
             }
-            ZwClose(v49);
+            ZwClose(v47);
           }
           else
           {
-            *((_QWORD *)v12 + 105) = v49;
+            *((_QWORD *)v12 + 105) = v47;
             *((_QWORD *)v12 + 108) = a6;
             *((_QWORD *)v12 + 107) = a7;
             *((_QWORD *)v12 + 109) = a8;
@@ -238,26 +236,26 @@ __int64 __fastcall RIMReadInput(
             *((_BYTE *)v12 + 776) = 1;
             *((_QWORD *)v12 + 110) = a2;
             *((_DWORD *)v12 + 222) = v11;
-            v26 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            v24 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
                && WPP_GLOBAL_Control->Level >= 4u;
-            v27 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-            if ( v26 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+            v25 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+            if ( v24 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
             {
-              v28 = W32GetUserSessionState(WPP_GLOBAL_Control, v24, v25);
-              HIDWORD(v48) = HIDWORD(v12);
+              v26 = W32GetUserSessionState(WPP_GLOBAL_Control, v22);
+              HIDWORD(v46) = HIDWORD(v12);
               WPP_RECORDER_AND_TRACE_SF_qqqq(
                 WPP_GLOBAL_Control->Logger,
-                v26,
-                v27,
-                *(void **)(v28 + 20520),
+                v24,
+                v25,
+                *(void **)(v26 + 20520),
                 4u,
                 (__int64)HandleInformation,
                 0x4Bu,
                 (GUID *)&WPP_f956a81fc432330409c3e087763cb35d_Traceguids);
             }
-            rimIssueReads((__int64)v12, v24, v25);
-            v17 = rimCompleteReads((struct RawInputManagerObject *)v12, v29, v30);
+            rimIssueReads((__int64)v12, v22, v23);
+            v17 = rimCompleteReads((struct RawInputManagerObject *)v12, v27, v28);
           }
           *((_QWORD *)v12 + 96) = 0LL;
           ExReleasePushLockExclusiveEx((PULONG_PTR)v12 + 95, 0);
@@ -270,24 +268,24 @@ __int64 __fastcall RIMReadInput(
       ObfDereferenceObject(v12);
     }
   }
-  v31 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v29 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
      && WPP_GLOBAL_Control->Level >= 4u;
-  v32 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-  if ( v31 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  v30 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+  if ( v29 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v33 = W32GetUserSessionState(WPP_GLOBAL_Control, v10, a3);
-    LODWORD(v48) = v17;
+    v31 = W32GetUserSessionState(WPP_GLOBAL_Control, v10);
+    LODWORD(v46) = v17;
     WPP_RECORDER_AND_TRACE_SF_d(
       WPP_GLOBAL_Control->Logger,
-      v31,
-      v32,
-      *(void **)(v33 + 20520),
+      v29,
+      v30,
+      *(void **)(v31 + 20520),
       4u,
       1u,
       0x50u,
       (GUID *)&WPP_f956a81fc432330409c3e087763cb35d_Traceguids,
-      v48);
+      v46);
   }
   return (unsigned int)v17;
 }

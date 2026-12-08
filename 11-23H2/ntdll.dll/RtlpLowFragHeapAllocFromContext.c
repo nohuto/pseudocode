@@ -74,7 +74,7 @@ unsigned __int64 __fastcall RtlpLowFragHeapAllocFromContext(__int64 a1, unsigned
   unsigned int v49; // ebp
   signed __int64 v50; // rbx
   int v51; // r14d
-  _QWORD *v52; // r15
+  _SLIST_ENTRY *v52; // r15
   _SLIST_HEADER *v53; // rbp
   PSLIST_ENTRY v54; // rdi
   unsigned int v55; // edi
@@ -439,7 +439,7 @@ LABEL_141:
         v50 = (signed __int64)v54;
         if ( !v51 )
         {
-          v52 = &v54->Next;
+          v52 = v54;
         }
         ++v51;
         goto LABEL_141;

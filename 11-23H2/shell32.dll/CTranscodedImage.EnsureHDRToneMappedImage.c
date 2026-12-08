@@ -57,7 +57,7 @@ __int64 __fastcall CTranscodedImage::EnsureHDRToneMappedImage(
   int pstmTemplate; // [rsp+28h] [rbp-E0h]
   int v43[2]; // [rsp+48h] [rbp-C0h] BYREF
   IStream *v44; // [rsp+50h] [rbp-B8h] BYREF
-  __int64 v45; // [rsp+58h] [rbp-B0h] BYREF
+  IWICBitmapSource *v45; // [rsp+58h] [rbp-B0h] BYREF
   __int64 v46; // [rsp+60h] [rbp-A8h] BYREF
   __int64 v47; // [rsp+68h] [rbp-A0h] BYREF
   __int64 *v48; // [rsp+70h] [rbp-98h] BYREF
@@ -232,7 +232,7 @@ LABEL_19:
     v19 = a1[4];
     v20 = *v19;
     v45 = 0LL;
-    v21 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v20 + 80))(v19, &v45);
+    v21 = (*(__int64 (__fastcall **)(__int64 *, IWICBitmapSource **))(v20 + 80))(v19, &v45);
     v10 = v21;
     if ( v21 < 0 )
     {
@@ -244,10 +244,10 @@ LABEL_22:
         (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
         (const char *)(unsigned int)v21);
 LABEL_23:
-      ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>(&v45);
+      ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)&v45);
       goto LABEL_19;
     }
-    v21 = (*(__int64 (__fastcall **)(__int64, __int64, GUID *, _QWORD, _QWORD, _QWORD, _DWORD))(*(_QWORD *)v45 + 64LL))(
+    v21 = ((__int64 (__fastcall *)(IWICBitmapSource *, __int64, GUID *, _QWORD, _QWORD, _QWORD, _DWORD))v45->lpVtbl[1].QueryInterface)(
             v45,
             v46,
             &GUID_WICPixelFormat64bppRGBAHalf,
@@ -347,7 +347,7 @@ LABEL_29:
                       ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>(&v49);
                       ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)&v48);
                       ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>(&v47);
-                      ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>(&v45);
+                      ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)&v45);
                       ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>(&v46);
                       ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)v43);
                       ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&v44);

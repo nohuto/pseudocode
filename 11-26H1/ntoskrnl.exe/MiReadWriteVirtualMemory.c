@@ -35,12 +35,15 @@ __int64 __fastcall MiReadWriteVirtualMemory(
   int v16; // ebx
   struct _KTHREAD *Process; // r10
   _KPROCESS *v18; // r14
-  void *v19; // rsi
-  int v20; // eax
-  __int64 v21; // r10
-  unsigned __int64 v22; // rax
-  char v23; // [rsp+38h] [rbp-60h]
-  __int64 v24; // [rsp+48h] [rbp-50h] BYREF
+  unsigned __int64 v19; // r9
+  PVOID v20; // r8
+  void *v21; // rsi
+  unsigned __int64 v22; // rdx
+  PVOID v23; // rcx
+  __int64 v24; // r10
+  unsigned __int64 v25; // rax
+  char v26; // [rsp+38h] [rbp-60h]
+  __int64 v27; // [rsp+48h] [rbp-50h] BYREF
   PVOID Object; // [rsp+50h] [rbp-48h] BYREF
   struct _KTHREAD *CurrentThread; // [rsp+58h] [rbp-40h]
   ULONG_PTR BugCheckParameter1; // [rsp+A0h] [rbp+8h]
@@ -95,15 +98,15 @@ LABEL_6:
     {
       return 3221225477LL;
     }
-    v22 = a3 + a4;
+    v25 = a3 + a4;
     if ( a3 + a4 <= a3 )
     {
-      if ( a4 || v22 >= 0x7FFFFFFF0000LL )
+      if ( a4 || v25 >= 0x7FFFFFFF0000LL )
       {
         return 3221225477LL;
       }
     }
-    else if ( v22 > 0x7FFFFFFF0000LL )
+    else if ( v25 > 0x7FFFFFFF0000LL )
     {
       return 3221225477LL;
     }
@@ -120,7 +123,7 @@ LABEL_6:
     v13 = a5;
   }
   v15 = 0LL;
-  v24 = 0LL;
+  v27 = 0LL;
   v16 = 0;
   if ( a4 )
   {
@@ -134,27 +137,34 @@ LABEL_6:
       {
         if ( v9 == 16 )
         {
-          v23 = v8;
-          v19 = (void *)a2;
-          v20 = MiCopyVirtualMemory((__int64)Object, a2, (__int64)Process, a3, a4, PreviousMode, &v24, v23);
+          v26 = v8;
+          v19 = a3;
+          v20 = Process;
+          v21 = (void *)a2;
+          v22 = a2;
+          v23 = Object;
         }
         else
         {
-          v19 = (void *)a2;
-          v20 = MiCopyVirtualMemory((__int64)Process, a3, (__int64)Object, a2, a4, PreviousMode, &v24, 0);
+          v26 = 0;
+          v21 = (void *)a2;
+          v19 = a2;
+          v20 = Object;
+          v22 = a3;
+          v23 = Process;
         }
-        v16 = v20;
-        v15 = v24;
+        v16 = MiCopyVirtualMemory((__int64)v23, v22, (__int64)v20, v19, a4, PreviousMode, &v27, v26);
+        v15 = v27;
         Process = CurrentThread;
       }
       else
       {
         v16 = -1073741819;
-        v19 = (void *)a2;
+        v21 = (void *)a2;
       }
       if ( PsIsProcessLoggingEnabled((__int64)Process, (__int64)v18, v9) )
       {
-        EtwTiLogReadWriteVm(v16, v21, v18, v9, v19, v15);
+        EtwTiLogReadWriteVm(v16, v24, v18, v9, v21, v15);
       }
       ObfDereferenceObjectWithTag(v18, 'mVmM');
     }

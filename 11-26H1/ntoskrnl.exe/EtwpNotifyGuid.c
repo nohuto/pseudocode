@@ -119,8 +119,8 @@ __int64 __fastcall EtwpNotifyGuid(__int64 a1, __int64 a2, char a3)
     }
     v10 = 128;
     v11 = 0;
-    v38 = (unsigned int)EtwpCheckGuidAccess((unsigned int *)PrivateLoggerSecurityGuid, 0x80u, 0LL) >> 31;
-    *(_OWORD *)(a2 + 40) = PrivateLoggerNotificationGuid;
+    v38 = (unsigned int)EtwpCheckGuidAccess(&PrivateLoggerSecurityGuid.Data1, 0x80u, 0LL) >> 31;
+    *(GUID *)(a2 + 40) = PrivateLoggerNotificationGuid;
   }
   else
   {
@@ -130,7 +130,7 @@ __int64 __fastcall EtwpNotifyGuid(__int64 a1, __int64 a2, char a3)
   }
   v37 = *(_DWORD *)(a2 + 32);
   *(_DWORD *)(a2 + 20) = 0;
-  GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, (_DWORD *)(a2 + 40), v11);
+  GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, (GUID *)(a2 + 40), v11);
   v14 = GuidEntryByGuid;
   if ( !GuidEntryByGuid )
   {
@@ -273,7 +273,7 @@ LABEL_33:
   }
   if ( (v27 & 2) != 0 || (v29 = v14[83], v29 != _InterlockedCompareExchange64(v14 + 83, v28, v27)) )
   {
-    ExfReleasePushLock(v14 + 83);
+    ExfReleasePushLock((struct _LIST_ENTRY *)(v14 + 83));
   }
   KeAbPostRelease((ULONG_PTR)(v14 + 83));
   KeLeaveCriticalRegion();

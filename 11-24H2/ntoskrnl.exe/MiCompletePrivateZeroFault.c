@@ -60,11 +60,11 @@ __int64 __fastcall MiCompletePrivateZeroFault(__int64 a1, ULONG_PTR *a2, unsigne
   __int64 v23; // rcx
   unsigned __int64 v24; // rcx
   __int64 v25; // rsi
-  ULONG_PTR v26; // r14
+  unsigned __int64 v26; // r14
   bool v27; // zf
-  unsigned __int64 v28; // rbx
+  __int64 v28; // rbx
   int v29; // ecx
-  unsigned int v30; // edx
+  int v30; // edx
   __int64 v31; // rbx
   unsigned __int64 v32; // rax
   ULONG_PTR v33; // rbx
@@ -85,7 +85,7 @@ __int64 __fastcall MiCompletePrivateZeroFault(__int64 a1, ULONG_PTR *a2, unsigne
   unsigned int v48; // edi
   __int64 v49; // rdx
   __int64 v50; // rsi
-  __int64 v51; // rax
+  unsigned __int64 v51; // rax
   unsigned __int64 v52; // rdi
   __int64 *v53; // r10
   __int64 v54; // r8
@@ -390,7 +390,7 @@ __int64 __fastcall MiCompletePrivateZeroFault(__int64 a1, ULONG_PTR *a2, unsigne
       {
         v25 = (v25 & 0x3E0) != 0 ? v25 & 0xFFFFFFFFFFFFFBFFuLL : v9;
       }
-      v62 = MiMapPageInHyperSpaceWorker(v28, 0LL, 0x80000000LL);
+      v62 = MiMapPageInHyperSpaceWorker(v28, 0LL, 0x80000000);
       memset64((void *)v62, v25 & 0xFFFFFFFFFFFFFFFDuLL, 0x200uLL);
       v29 = v103 | 8;
       *(_QWORD *)KeGetCurrentPrcb()->MmInternal = 0LL;
@@ -406,7 +406,7 @@ __int64 __fastcall MiCompletePrivateZeroFault(__int64 a1, ULONG_PTR *a2, unsigne
       v30 = v29;
     }
     v103 = v30;
-    MiInitializePfn(v26, v8, *(unsigned int *)(a1 + 32), v30);
+    MiInitializePfn(v26, (__int64 *)v8, *(_DWORD *)(a1 + 32), v30);
     if ( v94 && (__int64)(v8 << 25) >> 16 == *(_QWORD *)(v94[1] + 16LL * v94[3]) + (v94[4] << 12) && *(_BYTE *)v94 != 5 )
     {
       MiAdvanceFaultList(v94);
@@ -657,7 +657,7 @@ LABEL_77:
     {
       v104 = *(_QWORD *)(v26 + 16) >> 5;
       v50 = ((unsigned int)*(_QWORD *)(v26 + 8) >> 3) & 0x1FF;
-      v51 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(v26 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000LL);
+      v51 = MiMapPageInHyperSpaceWorker(*(_QWORD *)(v26 + 40) & 0xFFFFFFFFFFLL, 0LL, 0x80000000);
       v52 = v51;
       v53 = (__int64 *)(v51 + 8 * v50);
       v54 = ((unsigned __int64)*v53 >> 12) & 0xFFFFFFFFFFLL;
@@ -733,7 +733,7 @@ LABEL_77:
       {
         MiReleasePageFileInfo(v57, (unsigned __int64)v94, 1);
       }
-      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v26 + 0x220000000000LL) >> 4));
+      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v26 + 0x220000000000LL) >> 4), 2);
     }
     else
     {
@@ -792,7 +792,7 @@ LABEL_77:
     {
       v4[1] = 0LL;
     }
-    MiReleaseFreshPage(v60);
+    MiReleaseFreshPage((__int64)v60);
   }
   if ( (v44 & 4) != 0 )
   {

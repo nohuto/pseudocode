@@ -16,11 +16,11 @@
  *     <none>
  */
 
-char __fastcall KiCheckForMaxOverQuotaScb(__int64 a1)
+char __fastcall KiCheckForMaxOverQuotaScb(struct _KSCB *a1)
 {
-  while ( (*(_BYTE *)(a1 + 112) & 2) == 0 )
+  while ( (*(_BYTE *)&a1->0 & 2) == 0 )
   {
-    a1 = *(_QWORD *)(a1 + 416);
+    a1 = a1->Parent;
     if ( !a1 )
     {
       return 0;

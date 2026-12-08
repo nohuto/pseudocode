@@ -24,7 +24,7 @@ __int64 __fastcall CDrawingContext::ApplyRenderStateInternal(__m128 *this, char 
   char v2; // si
   unsigned __int32 v3; // r15d
   __int64 result; // rax
-  __int64 v6; // rax
+  unsigned __int64 v6; // rax
   __m128 v7; // xmm6
   __int32 v8; // eax
   float v9; // xmm10_4
@@ -39,7 +39,7 @@ __int64 __fastcall CDrawingContext::ApplyRenderStateInternal(__m128 *this, char 
   int v18; // ecx
   __m128 v19; // xmm6
   __m128 v20; // xmm6
-  __int64 v21; // r14
+  unsigned __int64 v21; // r14
   __int64 v22; // r12
   int v23; // eax
   int v24; // ebx
@@ -50,7 +50,7 @@ __int64 __fastcall CDrawingContext::ApplyRenderStateInternal(__m128 *this, char 
   float v29; // xmm10_4
   int v30; // eax
   float v31; // xmm7_4
-  __int64 v32; // rax
+  unsigned __int64 v32; // rax
   signed __int32 v33; // eax
   __int64 v34; // rcx
   bool v35; // zf
@@ -90,7 +90,7 @@ __int64 __fastcall CDrawingContext::ApplyRenderStateInternal(__m128 *this, char 
   {
     return v3;
   }
-  v6 = this[56].m128_i64[1];
+  v6 = this[56].m128_u64[1];
   v7 = 0LL;
   v49 = 0LL;
   v48 = 0LL;
@@ -168,7 +168,7 @@ LABEL_48:
   v7 = _mm_shuffle_ps(v20, v20, 57);
   v49 = v7;
 LABEL_14:
-  v21 = this[2].m128_i64[1];
+  v21 = this[2].m128_u64[1];
   v22 = 0LL;
   v47 = v18;
   v23 = *(_DWORD *)(v21 + 368);
@@ -287,7 +287,7 @@ LABEL_14:
   {
     return v3;
   }
-  v32 = this[56].m128_i64[1];
+  v32 = this[56].m128_u64[1];
   if ( v32 == this[56].m128_u64[0] || !*(_QWORD *)(v32 - 176) )
   {
     return v3;

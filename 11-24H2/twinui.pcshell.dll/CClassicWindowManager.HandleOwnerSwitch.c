@@ -27,8 +27,8 @@ __int64 __fastcall CClassicWindowManager::HandleOwnerSwitch(__int64 a1, __int64 
   int App; // eax
   CClassicWindow *v11; // rsi
   CClassicWindow *v13; // rsi
-  __int64 (__fastcall ***v14)(__int64, __int64, CClassicWindow **); // rcx
-  __int64 (__fastcall *v15)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v14)(__int64, GUID *, CClassicWindow **); // rcx
+  __int64 (__fastcall *v15)(__int64, GUID *, CClassicWindow **); // rax
   CClassicWindow *v16; // rbx
   CClassicWindow *v17; // rcx
   void (__fastcall *v18)(CClassicWindow *, __int64); // rdi
@@ -53,14 +53,13 @@ __int64 __fastcall CClassicWindowManager::HandleOwnerSwitch(__int64 a1, __int64 
           (unsigned __int64 *)&v20);
   if ( App < 0
     || ((v13 = v20,
-         v14 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*(_QWORD *)(a1 + 120)
-                                                                               + 8LL * (_QWORD)v20),
+         v14 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*(_QWORD *)(a1 + 120) + 8LL * (_QWORD)v20),
          v15 = **v14,
          (char *)v15 != (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface)
-      ? (App = v15((__int64)v14, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v19))
+      ? (App = v15((__int64)v14, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v19))
       : (App = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
                  (__int64)v14,
-                 (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+                 &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
                  &v19)),
         App < 0) )
   {

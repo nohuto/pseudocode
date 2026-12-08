@@ -94,7 +94,10 @@ __int64 __fastcall Amd64AddProfileSource(__int64 a1, _DWORD *a2)
     v19 = -1073741823;
     if ( v22 && *(_QWORD *)(v22 + 304) == *(_QWORD *)(v13 + 304) )
     {
-      RtlOrAffinityEx((struct _KAFFINITY_EX *)(v22 + 32), (struct _KAFFINITY_EX *)(v13 + 32), v22 + 32);
+      RtlOrAffinityEx(
+        (struct _KAFFINITY_EX *)(v22 + 32),
+        (struct _KAFFINITY_EX *)(v13 + 32),
+        (struct _KAFFINITY_EX *)(v22 + 32));
       if ( a2 )
       {
         *a2 = *v18;

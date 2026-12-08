@@ -17,11 +17,11 @@ _QWORD *__fastcall detail::vector_facade<std::unique_ptr<COcclusionInfo>,detail:
   __int64 v3; // rbx
   unsigned __int64 v6; // r8
   __int64 v7; // rsi
-  _QWORD *v8; // rdi
+  _QWORD **v8; // rdi
   _QWORD *result; // rax
   __int64 v10; // r9
   __int64 v11; // r8
-  _QWORD *v12; // rbx
+  _QWORD **v12; // rbx
   __int64 v13; // rsi
   __int64 (__fastcall ***v14)(_QWORD, __int64); // rcx
   __int64 v15; // rbp
@@ -39,14 +39,14 @@ _QWORD *__fastcall detail::vector_facade<std::unique_ptr<COcclusionInfo>,detail:
     std::_Xoverflow_error((__int64)"overflow", a2, v6, a2);
     __debugbreak();
   }
-  v8 = (_QWORD *)(v3 + 8 * v6);
+  v8 = (_QWORD **)(v3 + 8 * v6);
   result = stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v19, v3, v6);
   if ( v7 != v11 )
   {
     v17 = v19;
     v18 = v20;
     stdext::checked_array_iterator<wil::com_ptr_t<CD2DBrush,wil::err_returncode_policy> *>::operator+=(&v17, v10);
-    v12 = (_QWORD *)(v3 + 8 * v7);
+    v12 = (_QWORD **)(v3 + 8 * v7);
     v19 = v17;
     v20 = v18;
     stdext::checked_array_iterator<char *>::_Verify_offset((__int64)&v19, v8 - v12);
@@ -54,10 +54,10 @@ _QWORD *__fastcall detail::vector_facade<std::unique_ptr<COcclusionInfo>,detail:
     v13 = v17 + 8LL * (_QWORD)v18 - (_QWORD)v12;
     while ( v12 != v8 )
     {
-      result = (_QWORD *)*v12;
+      result = *v12;
       *v12 = 0LL;
       v14 = *(__int64 (__fastcall ****)(_QWORD, __int64))((char *)v12 + v13);
-      *(_QWORD *)((char *)v12 + v13) = result;
+      *(_QWORD **)((char *)v12 + v13) = result;
       if ( v14 )
       {
         result = (_QWORD *)(**v14)(v14, 1LL);

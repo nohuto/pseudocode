@@ -29,7 +29,7 @@
 void __stdcall FsRtlReleaseFile(PFILE_OBJECT FileObject)
 {
   char v2; // r15
-  PDEVICE_OBJECT RelatedDeviceObject; // rdi
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // rdi
   __int64 v4; // r9
   PDEVICE_OBJECT BaseFileSystemDeviceObject; // r14
   struct _DRIVER_OBJECT *DriverObject; // rbx
@@ -66,7 +66,7 @@ void __stdcall FsRtlReleaseFile(PFILE_OBJECT FileObject)
   if ( RelatedDeviceObject != BaseFileSystemDeviceObject || v9 )
   {
     v10 = v19;
-    FsFilterCtrlInit((__int64)v19, 254, (__int64)RelatedDeviceObject, v4, (__int64)FileObject, 0);
+    FsFilterCtrlInit((__int64)v19, 254, RelatedDeviceObject, v4, (__int64)FileObject, 0);
     v11 = FsFilterPerformCallbacks((__int64)v19, 0, 0, v18);
     v12 = v11;
     if ( v11 < 0 )

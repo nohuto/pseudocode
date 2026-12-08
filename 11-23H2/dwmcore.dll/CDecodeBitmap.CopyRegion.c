@@ -30,22 +30,19 @@ __int64 __fastcall CDecodeBitmap::CopyRegion(
   __int64 v14; // rdx
   __int64 v15; // rcx
   __int64 v16; // r14
-  int v17; // r8d
+  ULONG v17; // r8d
   __int64 v18; // rcx
   unsigned int v19; // edx
   FastRegion::Internal::CRgnData *v20; // rcx
   __int64 v22; // [rsp+50h] [rbp-39h] BYREF
   __int64 (__fastcall ***v23)(_QWORD); // [rsp+58h] [rbp-31h] BYREF
   __int64 v24; // [rsp+60h] [rbp-29h] BYREF
-  unsigned int v25; // [rsp+68h] [rbp-21h] BYREF
-  int v26; // [rsp+6Ch] [rbp-1Dh]
-  int v27; // [rsp+70h] [rbp-19h]
-  int v28; // [rsp+74h] [rbp-15h]
-  char v29[8]; // [rsp+78h] [rbp-11h] BYREF
-  unsigned __int64 v30; // [rsp+80h] [rbp-9h]
-  int *v31; // [rsp+88h] [rbp-1h]
-  __int64 v32; // [rsp+90h] [rbp+7h]
-  int v33; // [rsp+98h] [rbp+Fh]
+  _EVENT_DATA_DESCRIPTOR v25; // [rsp+68h] [rbp-21h] BYREF
+  char v26[8]; // [rsp+78h] [rbp-11h] BYREF
+  unsigned __int64 v27; // [rsp+80h] [rbp-9h]
+  _DWORD *v28; // [rsp+88h] [rbp-1h]
+  __int64 v29; // [rsp+90h] [rbp+7h]
+  int v30; // [rsp+98h] [rbp+Fh]
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
 
   v24 = 0LL;
@@ -107,18 +104,18 @@ LABEL_8:
     v14 = 128LL;
     goto LABEL_8;
   }
-  FastRegion::Internal::CRgnData::BeginIterator(*a2, (struct FastRegion::CRegion::Iterator *)v29);
-  while ( (unsigned __int64)v31 < v30 )
+  FastRegion::Internal::CRgnData::BeginIterator(*a2, (struct FastRegion::CRegion::Iterator *)v26);
+  while ( (unsigned __int64)v28 < v27 )
   {
-    v17 = v31[2];
-    v18 = 2 * v33;
-    v26 = *v31;
-    v28 = v17;
-    v19 = *(_DWORD *)(v32 + 4 * v18);
-    v27 = *(_DWORD *)(v32 + 4 * v18 + 4);
-    v25 = v19;
-    CD3DDevice::CopySubresourceRegion(v16, v24, a4, (int *)&v25, v22, 0, v19, v26, 0);
-    FastRegion::Internal::CRgnData::StepIterator(v20, (struct FastRegion::CRegion::Iterator *)v29);
+    v17 = v28[2];
+    v18 = 2 * v30;
+    HIDWORD(v25.Ptr) = *v28;
+    v25.Reserved = v17;
+    v19 = *(_DWORD *)(v29 + 4 * v18);
+    v25.Size = *(_DWORD *)(v29 + 4 * v18 + 4);
+    LODWORD(v25.Ptr) = v19;
+    CD3DDevice::CopySubresourceRegion(v16, v24, a4, &v25, v22, 0, v19, SHIDWORD(v25.Ptr), 0);
+    FastRegion::Internal::CRgnData::StepIterator(v20, (struct FastRegion::CRegion::Iterator *)v26);
   }
   CD2DBitmapCache::AddInvalidRegion(this, (void **)a2);
   wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v22);

@@ -9,28 +9,29 @@
  *     KeAbPreAcquire
  */
 
-void __fastcall PspLockQuotaListExclusive(__int64 a1, struct _KTHREAD *a2)
+void __fastcall PspLockQuotaListExclusive(struct _KTHREAD *a1, struct _KTHREAD *a2)
 {
-  AutoBoost *v3; // rax
-  void *v4; // rdx
-  AutoBoost *v5; // rbx
+  struct _KLOCK_ENTRIES *v2; // r9
+  AutoBoost *v4; // rax
+  void *v5; // rdx
+  AutoBoost *v6; // rbx
 
-  --*(_WORD *)(a1 + 484);
-  v3 = (AutoBoost *)KeAbPreAcquire(a2, 0LL);
-  v5 = v3;
+  --a1->KernelApcDisable;
+  v4 = (AutoBoost *)KeAbPreAcquire((__int64)a2, 0LL, 0LL, v2);
+  v6 = v4;
   if ( _interlockedbittestandset64(&a2->Header.Lock, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)a2, v3, a2);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)a2, v4, a2);
   }
-  if ( v5 )
+  if ( v6 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v5, v4);
+      AutoBoost::KiAbpPostAcquire(v6, v5);
     }
     else
     {
-      *((_BYTE *)v5 + 10) = 1;
+      *((_BYTE *)v6 + 10) = 1;
     }
   }
 }

@@ -48,7 +48,7 @@ void __fastcall NtfsFlushLsnStreamsOnLogTooFull(__int64 a1, __int64 a2, unsigned
   {
     ExReleaseResourceLite((PERESOURCE)(a2 + 832));
   }
-  if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000LL) == 0)
+  if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
     && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x100000000LL) != 0 )
   {
     McTemplateU0p_EtwWriteTransfer(v9, &logsup_c1582, a2);
@@ -56,7 +56,7 @@ void __fastcall NtfsFlushLsnStreamsOnLogTooFull(__int64 a1, __int64 a2, unsigned
   if ( v8 )
   {
     NtfsReleaseVcb(a1, a2);
-    NtfsAcquireExclusiveVcb(a1, a2, 0);
+    NtfsAcquireExclusiveVcb((GUID *)a1, a2, 0);
     _InterlockedDecrement((volatile signed __int32 *)(a2 + 284));
   }
 }

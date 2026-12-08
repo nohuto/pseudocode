@@ -23,7 +23,7 @@ __int64 VfWdInit()
       qword_140FFEBF8 = (__int64)&VfWdIrpListHead;
       VfWdIrpListHead = (__int64)&VfWdIrpListHead;
       ExInitializeNPagedLookasideListInternal(
-        (__int64)&ViWdIrpLookasideList,
+        &ViWdIrpLookasideList,
         0LL,
         (void (__stdcall *)(PVOID))VfUtilFreePoolDispatchLevel,
         512,
@@ -32,7 +32,7 @@ __int64 VfWdInit()
         16,
         VfInitializedWithoutReboot);
       KeInitializeTimer(&ViWdIrpTimer);
-      KeInitializeDpc(&ViWdIrpTimerDpc, ViWdIrpTimerDpcRoutine, 0LL);
+      KeInitializeDpc(&ViWdIrpTimerDpc, (PKDEFERRED_ROUTINE)ViWdIrpTimerDpcRoutine, 0LL);
       VfWdSetCancelTimeout(VfWdIrpTimeoutMsec, v1);
       return (unsigned int)_InterlockedExchange(&ViWdInitialized, 1);
     }

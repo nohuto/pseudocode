@@ -443,11 +443,11 @@ LABEL_26:
       v42 = *((_QWORD *)this + v36);
       if ( v42 )
       {
-        v43 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int16 *))(*(_QWORD *)v42 + 8LL))(
+        v43 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v42 + 8LL))(
                 v42,
                 v33,
                 v36,
-                _ImageBase);
+                &_ImageBase);
         goto LABEL_35;
       }
       v83 = (__int64 (__fastcall ***)(_QWORD, char *))(*((_QWORD *)this + v36 + 1)

@@ -17,7 +17,7 @@ __int64 __fastcall SystemSettings::Personalization::g_ConvertStringToPIDL(
   LPITEMIDLIST pidl; // [rsp+58h] [rbp+10h] BYREF
 
   *(_QWORD *)a2 = 0LL;
-  inited = InitPropVariantFromStringEx((__int16 *)this, (__int64)a2, (__int64)&pvar);
+  inited = InitPropVariantFromStringEx((__int16 *)this, (__int64)a2, &pvar);
   if ( inited >= 0 )
   {
     pidl = 0LL;

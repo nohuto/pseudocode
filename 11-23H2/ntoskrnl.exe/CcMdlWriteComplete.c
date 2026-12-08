@@ -21,6 +21,6 @@ void __stdcall CcMdlWriteComplete(PFILE_OBJECT FileObject, PLARGE_INTEGER FileOf
     || (MdlWriteComplete = (unsigned __int8 (__fastcall *)(PFILE_OBJECT, PLARGE_INTEGER, PMDL, PDEVICE_OBJECT))FastIoDispatch->MdlWriteComplete) == 0LL
     || !MdlWriteComplete(FileObject, FileOffset, MdlChain, RelatedDeviceObject) )
   {
-    CcMdlWriteComplete2((__int64)FileObject, (__int64 *)FileOffset, MdlChain);
+    CcMdlWriteComplete2(FileObject, (__int64 *)FileOffset, MdlChain);
   }
 }

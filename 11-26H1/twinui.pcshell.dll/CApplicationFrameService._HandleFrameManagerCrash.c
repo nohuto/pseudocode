@@ -34,7 +34,7 @@ void __fastcall CApplicationFrameService::_HandleFrameManagerCrash(CApplicationF
   {
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v9);
+    v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v9);
     v5 = (unsigned int)IUnknown_QueryService(*v4, &stru_1807D9B78, &GUID_103231ae_04cb_4e5e_b63d_e3ce47cd0f0a, &ppvOut) >> 31;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
     if ( (unsigned __int8)v5 != 1 )

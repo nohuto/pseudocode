@@ -15,12 +15,12 @@
 
 int __fastcall LdrpLogError(int a1, char a2, char a3, __int64 a4)
 {
+  __int64 v5; // rbp
   struct _PEB *v8; // rax
   _BYTE *v9; // r10
-  int v10; // r8d
-  int v11; // r9d
-  _BYTE *v12; // rcx
+  _BYTE *v10; // rcx
 
+  v5 = a1;
   LODWORD(v8) = RtlGetCurrentServiceSessionId();
   if ( (_DWORD)v8 )
   {
@@ -40,17 +40,15 @@ int __fastcall LdrpLogError(int a1, char a2, char a3, __int64 a4)
       if ( (_DWORD)v8 )
       {
         v8 = NtCurrentPeb();
-        v12 = (char *)v8->SharedData + 555;
+        v10 = (char *)v8->SharedData + 555;
       }
       else
       {
-        v12 = (_BYTE *)(&SharedUserData + 901);
+        v10 = (_BYTE *)(&SharedUserData + 901);
       }
-      if ( (*v12 & 0x20) != 0 )
+      if ( (*v10 & 0x20) != 0 )
       {
-        LOBYTE(v11) = a3;
-        LOBYTE(v10) = a2;
-        LODWORD(v8) = LdrpLogEtwEvent(5284, a1, v10, v11, a4, 0LL);
+        LODWORD(v8) = LdrpLogEtwEvent(5284, v5, a2, a3, (UNICODE_STRING *)a4, 0LL);
       }
     }
   }

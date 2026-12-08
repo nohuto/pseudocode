@@ -45,7 +45,12 @@
  *     SeSinglePrivilegeCheck
  */
 
-__int64 __fastcall EtwpRegisterUMProvider(__int64 a1, ULONGLONG a2, unsigned int a3, char a4, __int64 a5)
+__int64 __fastcall EtwpRegisterUMProvider(
+        struct _ETW_SILODRIVERSTATE *a1,
+        ULONGLONG a2,
+        unsigned int a3,
+        char a4,
+        __int64 a5)
 {
   unsigned int v6; // ecx
   ULONGLONG v7; // rdi
@@ -57,9 +62,9 @@ __int64 __fastcall EtwpRegisterUMProvider(__int64 a1, ULONGLONG a2, unsigned int
   char *v13; // r15
   __int64 v14; // rcx
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v16; // rcx
+  _ETW_HASH_BUCKET *v16; // rcx
   char **v17; // rsi
-  signed __int64 *v18; // r14
+  signed __int64 *p_BucketLock; // r14
   __int64 *v19; // rbx
   char *i; // rbx
   __int64 v21; // rax
@@ -147,7 +152,7 @@ __int64 __fastcall EtwpRegisterUMProvider(__int64 a1, ULONGLONG a2, unsigned int
   __int64 v104; // [rsp+90h] [rbp-70h] BYREF
   __int64 v105; // [rsp+98h] [rbp-68h] BYREF
   __int64 v106; // [rsp+A0h] [rbp-60h]
-  __int128 v107; // [rsp+A8h] [rbp-58h] BYREF
+  UNICODE_STRING v107; // [rsp+A8h] [rbp-58h] BYREF
   __int64 v108; // [rsp+B8h] [rbp-48h] BYREF
   ULONGLONG v109; // [rsp+C0h] [rbp-40h]
   _QWORD v110[4]; // [rsp+C8h] [rbp-38h] BYREF
@@ -161,7 +166,7 @@ __int64 __fastcall EtwpRegisterUMProvider(__int64 a1, ULONGLONG a2, unsigned int
   LOWORD(v96) = *(_WORD *)(a2 + 20);
   v8 = *(_QWORD *)a2;
   v98 = a3;
-  v9 = v8 - SecurityProviderGuid;
+  v9 = v8 - *(_QWORD *)&SecurityProviderGuid.Data1;
   v10 = 0LL;
   LOBYTE(v94[0]) = a4;
   v109 = a2;
@@ -171,24 +176,24 @@ __int64 __fastcall EtwpRegisterUMProvider(__int64 a1, ULONGLONG a2, unsigned int
   v99 = v6;
   if ( !v9 )
   {
-    v9 = *(_QWORD *)(a2 + 8) - *((_QWORD *)&SecurityProviderGuid + 1);
+    v9 = *(_QWORD *)(a2 + 8) - *(_QWORD *)SecurityProviderGuid.Data4;
   }
   if ( v9 )
   {
     v11 = *(_DWORD *)(a2 + 8);
     v12 = v6 - 2 > 1;
     v13 = 0LL;
-    v14 = 56LL * ((*(_DWORD *)v7 ^ *(_DWORD *)(v7 + 4) ^ *(_DWORD *)(v7 + 12) ^ v11) & 0x3F);
+    v14 = (*(_DWORD *)v7 ^ *(_DWORD *)(v7 + 4) ^ *(_DWORD *)(v7 + 12) ^ v11) & 0x3F;
     CurrentThread = KeGetCurrentThread();
     LODWORD(v101) = v12;
-    v16 = a1 + v14 + 720;
-    v17 = (char **)(v16 + 16LL * v12);
+    v16 = &a1->EtwpGuidHashTable[v14];
+    v17 = (char **)&v16->ListHead[v12];
     --CurrentThread->KernelApcDisable;
-    v18 = (signed __int64 *)(v16 + 48);
-    v19 = KeAbPreAcquire(v16 + 48, 0LL);
-    if ( _InterlockedCompareExchange64(v18, 17LL, 0LL) )
+    p_BucketLock = (signed __int64 *)&v16->BucketLock;
+    v19 = KeAbPreAcquire((__int64)&v16->BucketLock, 0LL);
+    if ( _InterlockedCompareExchange64(p_BucketLock, 17LL, 0LL) )
     {
-      ExfAcquirePushLockSharedEx(v18, 0, v19, (__int64)v18);
+      ExfAcquirePushLockSharedEx(p_BucketLock, 0, v19, (__int64)p_BucketLock);
     }
     if ( v19 )
     {
@@ -207,15 +212,15 @@ __int64 __fastcall EtwpRegisterUMProvider(__int64 a1, ULONGLONG a2, unsigned int
         break;
       }
     }
-    if ( _InterlockedCompareExchange64(v18, 0LL, 17LL) != 17 )
+    if ( _InterlockedCompareExchange64(p_BucketLock, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(v18);
+      ExfReleasePushLockShared(p_BucketLock);
     }
-    KeAbPostRelease((ULONG_PTR)v18);
+    KeAbPostRelease((ULONG_PTR)p_BucketLock);
     KeLeaveCriticalRegionThread();
     if ( !v13 )
     {
-      v13 = EtwpAddGuidEntry(a1, (unsigned int *)v7, v101);
+      v13 = EtwpAddGuidEntry((__int64)a1, (unsigned int *)v7, v101);
       if ( !v13 )
       {
         return (unsigned int)-1073741801;
@@ -375,11 +380,11 @@ LABEL_61:
     DefaultNonPagedPoolCharge = v34->TypeInfo.DefaultNonPagedPoolCharge;
     HIDWORD(v35[1].Next) = v34->TypeInfo.DefaultPagedPoolCharge;
     *((_DWORD *)&v35[1].Next + 2) = DefaultNonPagedPoolCharge;
-    inserted = ObpAllocateObject(v35, 1, (__int64)v34, &v107, 120, &v104, 0LL);
+    inserted = ObpAllocateObject(v35, 1, v34, &v107, 120, &v104, 0LL);
     if ( inserted < 0 )
     {
 LABEL_38:
-      if ( *((_QWORD *)&v107 + 1) )
+      if ( v107.Buffer )
       {
         ObpFreeObjectNameBuffer((__int64)&v107);
       }

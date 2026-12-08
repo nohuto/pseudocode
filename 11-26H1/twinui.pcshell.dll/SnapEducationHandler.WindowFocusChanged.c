@@ -57,7 +57,7 @@ void __fastcall SnapEducationHandler::WindowFocusChanged(SnapEducationHandler *t
   __int64 ticks; // [rsp+118h] [rbp+67h] BYREF
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_SETest>::__private_GetVariant(
-         (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_SETest>::GetImpl'::`2'::impl,
+         (wil::details *)`wil::Feature<__WilFeatureTraits_Feature_SETest>::GetImpl'::`2'::impl,
          (__int64)a2,
          a3) == 1 )
   {

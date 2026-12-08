@@ -296,7 +296,7 @@ LABEL_20:
     v35 = v3;
     v74 = 4LL;
     v76 = 4LL;
-    tlgCreate1Sz_char((__int64)v77, (const CHAR *)PciCpuBrandString);
+    tlgCreate1Sz_char((_EVENT_DATA_DESCRIPTOR *)v77, (const CHAR *)PciCpuBrandString);
     v78 = &v30;
     v80 = &v37;
     v82 = &v38;

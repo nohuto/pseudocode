@@ -47,7 +47,7 @@ NTSTATUS RtlDeleteAce(PACL Acl, ULONG AceIndex)
   {
     v5 = (PACL)((char *)v5 + v5->AclSize);
   }
-  RtlpDeleteData((__int64)v5, v5->AclSize, v9 - (_DWORD)v5);
+  RtlpDeleteData(v5, v5->AclSize, v9 - (_DWORD)v5);
   --Acl->AceCount;
   return 0;
 }

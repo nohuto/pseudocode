@@ -15,7 +15,7 @@ __int64 __fastcall WindowArrangementView::OnPointerUpdate(WindowArrangementView 
   int updated; // eax
   unsigned int v7; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v10; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v10; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = (char *)this - 32;
   if ( *((_BYTE *)this + 282) )
@@ -25,9 +25,9 @@ __int64 __fastcall WindowArrangementView::OnPointerUpdate(WindowArrangementView 
   v5 = *((_QWORD *)this + 6);
   if ( v5 )
   {
-    (*(void (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v5 + 56LL))(v5, *a3, 0LL);
+    (*(void (__fastcall **)(__int64, struct tagPOINT, _QWORD))(*(_QWORD *)v5 + 56LL))(v5, *a3, 0LL);
   }
-  v10 = (__int64)*a3;
+  v10 = *a3;
   updated = WindowArrangementView::UpdateView((__int64)v3, &v10, 0);
   v7 = updated;
   if ( updated < 0 )

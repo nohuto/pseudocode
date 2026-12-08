@@ -21,30 +21,30 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CloudExperienceHostCreateOOBEUserObject(const struct _GUID *a1, const struct _GUID *a2, void **a3)
 {
-  HRESULT v4; // eax
+  HRESULT Instance; // eax
   unsigned __int32 v5; // ebx
   __int64 v6; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  LPVOID ppv; // [rsp+48h] [rbp+10h] BYREF
+  HSTRING_HEADER ppv; // [rsp+48h] [rbp+10h] BYREF
 
-  ppv = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppv);
-  v4 = CoCreateInstance(
-         &GUID_e9309678_18b4_414b_ba7a_2c9a7bcf9684,
-         0LL,
-         1u,
-         &GUID_ef2e1c05_9173_433a_baa2_ada0c25d0b99,
-         &ppv);
-  v5 = v4;
-  if ( v4 >= 0 )
+  ppv.Reserved.Reserved1 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&ppv);
+  Instance = CoCreateInstance(
+               &GUID_e9309678_18b4_414b_ba7a_2c9a7bcf9684,
+               0LL,
+               1u,
+               &GUID_ef2e1c05_9173_433a_baa2_ada0c25d0b99,
+               &ppv.Reserved.Reserved1);
+  v5 = Instance;
+  if ( Instance >= 0 )
   {
-    v4 = (*(__int64 (__fastcall **)(LPVOID, GUID *, GUID *, void **))(*(_QWORD *)ppv + 32LL))(
-           ppv,
-           &GUID_9cb89eff_b39e_4d5c_a493_f2171580cc21,
-           &GUID_544fda9d_7c63_4e7b_8600_0f884e6f5955,
-           a3);
-    v5 = v4;
-    if ( v4 >= 0 )
+    Instance = (*(__int64 (__fastcall **)(PVOID, GUID *, GUID *, void **))(*(_QWORD *)ppv.Reserved.Reserved1 + 32LL))(
+                 ppv.Reserved.Reserved1,
+                 &GUID_9cb89eff_b39e_4d5c_a493_f2171580cc21,
+                 &GUID_544fda9d_7c63_4e7b_8600_0f884e6f5955,
+                 a3);
+    v5 = Instance;
+    if ( Instance >= 0 )
     {
       v5 = 0;
       goto LABEL_7;
@@ -59,8 +59,8 @@ __int64 __fastcall CloudExperienceHostCreateOOBEUserObject(const struct _GUID *a
     retaddr,
     v6,
     (__int64)"onecoreuap\\internal\\shell\\inc\\cloudexperiencehostcreatebrokeredobjecthelpers.h",
-    (const char *)(unsigned int)v4);
+    (const char *)(unsigned int)Instance);
 LABEL_7:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppv);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&ppv);
   return v5;
 }

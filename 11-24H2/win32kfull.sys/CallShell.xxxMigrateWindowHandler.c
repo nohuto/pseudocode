@@ -76,7 +76,7 @@ char __fastcall CallShell::xxxMigrateWindowHandler(
   int v52; // ebx
   char v53; // bl
   __int64 v54; // rax
-  _DWORD *v55; // rcx
+  int *v55; // rcx
   char v56; // si
   char v57; // r14
   const char *v58; // rdi
@@ -117,7 +117,7 @@ char __fastcall CallShell::xxxMigrateWindowHandler(
   __m128i v94; // [rsp+E8h] [rbp-20h]
   int v95; // [rsp+F8h] [rbp-10h]
   tagRECT rcDst; // [rsp+108h] [rbp+0h] BYREF
-  __m128i v97; // [rsp+118h] [rbp+10h] BYREF
+  struct tagRECT v97; // [rsp+118h] [rbp+10h] BYREF
   RECT rcSrc1; // [rsp+128h] [rbp+20h] BYREF
 
   v84 = a8;
@@ -127,12 +127,12 @@ char __fastcall CallShell::xxxMigrateWindowHandler(
   *(_QWORD *)&rcSrc2_8.left = a10;
   v14 = *WindowMargins::ReduceRect((WindowMargins *)&rcSrc1, a1, a6, (const struct tagRECT *)a5);
   v15 = *(_QWORD *)&a1[2].right;
-  v97 = (__m128i)v14;
+  v97 = v14;
   v16 = (*(_DWORD *)(v15 + 288) >> 8) & 0x1FF;
   if ( v16 )
   {
-    ScaleDPIRect(&v97, &v97, a5, v16, *a3, *a4);
-    v14 = (struct tagRECT)v97;
+    ScaleDPIRect(&v97, (__m128i *)&v97, a5, v16, *a3, *a4);
+    v14 = v97;
   }
   memset_0(&v85, 0, 0x68uLL);
   v17 = *(_OWORD *)a3;
@@ -357,7 +357,7 @@ char __fastcall CallShell::xxxMigrateWindowHandler(
         }
         return 0;
       }
-      v55 = *(_DWORD **)&rcSrc2_8.left;
+      v55 = *(int **)&rcSrc2_8.left;
       **(_DWORD **)&rcDst.left = v95;
       *v55 = v88;
       if ( v52 == 3 )

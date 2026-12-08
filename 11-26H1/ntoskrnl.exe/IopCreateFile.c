@@ -83,13 +83,13 @@ __int64 __fastcall IopCreateFile(
   char *v33; // r15
   PVOID *v34; // r12
   struct _KTHREAD *v35; // rcx
-  int Parameter; // ebx
+  signed int Parameter; // ebx
   void *v37; // rcx
   int v38; // r15d
   struct _KPRCB *v39; // rdx
   _GENERAL_LOOKASIDE *v40; // rcx
   int v41; // ecx
-  ULONG_PTR v42; // rcx
+  struct _FILE_OBJECT *v42; // rcx
   _QWORD *v43; // rax
   unsigned __int64 v44; // rcx
   __int64 v45; // rax
@@ -116,7 +116,7 @@ __int64 __fastcall IopCreateFile(
   PECP_LIST *v66; // r12
   void *v67; // rcx
   PVOID v68; // rax
-  int v69; // eax
+  NTSTATUS v69; // eax
   _KPROCESS *Process; // rdx
   __int16 v71; // ax
   char v72; // al
@@ -805,21 +805,21 @@ LABEL_53:
             }
             else
             {
-              v42 = *(_QWORD *)(v20 + 8);
+              v42 = *(struct _FILE_OBJECT **)(v20 + 8);
               if ( v42 )
               {
                 if ( v38 == -1096154543 )
                 {
-                  if ( (*(_DWORD *)(v42 + 80) & 0x40000) == 0 )
+                  if ( (v42->Flags & 0x40000) == 0 )
                   {
                     IopCloseFile(0LL, v42, 1LL, 1LL, 0LL);
                   }
                 }
                 else
                 {
-                  if ( *(_WORD *)(v42 + 88) )
+                  if ( v42->FileName.Length )
                   {
-                    ExFreePoolWithTag(*(PVOID *)(v42 + 96), 0);
+                    ExFreePoolWithTag(v42->FileName.Buffer, 0);
                   }
                   *(_QWORD *)(*(_QWORD *)(v20 + 8) + 8LL) = 0LL;
                   ObfDereferenceObject(*v34);

@@ -14,13 +14,16 @@ __int16 __fastcall IppTranslateTransmitToReceiveNbl(__int64 a1, __int64 a2)
   __int64 v6; // r10
   int v7; // r8d
   __int64 v8; // r8
-  unsigned int v9; // r9d
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // rcx
-  __int64 v13; // rdx
-  int v14; // eax
-  _QWORD *i; // rbx
+  unsigned int v9; // ecx
+  __int64 v10; // r10
+  unsigned int v11; // r9d
+  unsigned int v12; // eax
+  __int64 v13; // rcx
+  __int64 v14; // r8
+  __int64 v15; // rcx
+  __int64 v16; // rdx
+  int v17; // eax
+  _NET_BUFFER *i; // rbx
 
   v2 = *(_QWORD *)(a2 + 144);
   v5 = v2 >> 32;
@@ -42,43 +45,46 @@ __int16 __fastcall IppTranslateTransmitToReceiveNbl(__int64 a1, __int64 a2)
   if ( (_DWORD)v6 )
   {
     v8 = *(_QWORD *)(a2 + 8);
-    v9 = *(_DWORD *)(v8 + 24) - (((unsigned int)v6 >> 20) & 0x3FF);
-    *(_WORD *)(a2 + 282) = v6;
+    v9 = (unsigned __int16)v6;
+    v10 = ((unsigned int)v6 >> 20) & 0x3FF;
+    v11 = *(_DWORD *)(v8 + 24) - v10;
+    *(_WORD *)(a2 + 282) = v9;
     *(_QWORD *)(a2 + 320) = 0LL;
-    v10 = v9;
-    LOWORD(v10) = __ROR2__(v9, 8);
-    *(_WORD *)(a2 + 280) = (v9 + (unsigned __int16)v6 - 9) / (unsigned __int16)v6;
-    NetioPhFillUInt16AtOffset(v10, (((unsigned int)v6 >> 20) & 0x3FF) + 4, v8);
-    v11 = *(_QWORD *)(a2 + 8);
-    v12 = *(unsigned __int16 *)(v11 + 24);
+    v12 = (v11 + v9 - 9) / v9;
+    v13 = v11;
+    LOWORD(v13) = __ROR2__(v11, 8);
+    *(_WORD *)(a2 + 280) = v12;
+    NetioPhFillUInt16AtOffset(v13, (unsigned int)(v10 + 4), v8);
+    v14 = *(_QWORD *)(a2 + 8);
+    v15 = *(unsigned __int16 *)(v14 + 24);
     if ( (int *)a1 == &Ipv4Global )
     {
-      v13 = 2LL;
+      v16 = 2LL;
     }
     else
     {
-      LOWORD(v12) = v12 - *(_WORD *)(a1 + 40);
-      v13 = 4LL;
+      LOWORD(v15) = v15 - *(_WORD *)(a1 + 40);
+      v16 = 4LL;
     }
-    LOWORD(v12) = __ROR2__(v12, 8);
-    NetioPhFillUInt16AtOffset(v12, v13, v11);
+    LOWORD(v15) = __ROR2__(v15, 8);
+    NetioPhFillUInt16AtOffset(v15, v16, v14);
   }
 LABEL_11:
-  v14 = *(_DWORD *)(a2 + 320);
-  if ( !v14 )
+  v17 = *(_DWORD *)(a2 + 320);
+  if ( !v17 )
   {
-    v14 = *(_DWORD *)(a2 + 160);
-    if ( !v14 && (int *)a1 == &Ipv4Global )
+    v17 = *(_DWORD *)(a2 + 160);
+    if ( !v17 && (int *)a1 == &Ipv4Global )
     {
-      LOWORD(v14) = KfdAreAllIpv4InLayersEmpty(a1, v5);
-      if ( !(_BYTE)v14 )
+      LOWORD(v17) = KfdAreAllIpv4InLayersEmpty(a1, v5);
+      if ( !(_BYTE)v17 )
       {
-        for ( i = *(_QWORD **)(a2 + 8); i; i = (_QWORD *)*i )
+        for ( i = *(_NET_BUFFER **)(a2 + 8); i; i = (_NET_BUFFER *)i->Link.Alignment )
         {
-          LOWORD(v14) = Ipv4pFillPacketChecksum((__int64)i);
+          LOWORD(v17) = Ipv4pFillPacketChecksum(i);
         }
       }
     }
   }
-  return v14;
+  return v17;
 }

@@ -23,53 +23,51 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
         __int64 a1,
         __int64 a2,
         __int64 a3,
-        __int64 a4,
+        const DEVPROPKEY *a4,
         _DWORD *a5,
         _WORD *a6,
         unsigned int a7,
         unsigned int *a8,
         int a9)
 {
-  int v9; // ebx
-  _WORD *v10; // r14
+  wchar_t *v10; // r14
   unsigned int v11; // r12d
   DEVPROPKEY **v12; // rdi
   unsigned int v13; // r8d
   DEVPROPKEY *v14; // rdx
-  NTSTATUS DeviceRegProp; // ebx
+  int DeviceRegProp; // ebx
   __int64 v17; // rcx
   int v18; // esi
-  int v19; // edx
-  int v20; // ecx
+  const wchar_t *v19; // rdx
+  _QWORD *v20; // rcx
   int v21; // eax
-  int v22; // esi
-  int v23; // r12d
-  NTSTATUS v24; // eax
+  _QWORD *v22; // rsi
+  WCHAR *v23; // r12
+  int v24; // eax
   SIZE_T v25; // rax
   unsigned int Len; // r9d
   int v27; // r9d
-  PVOID Pool2; // rdi
+  wchar_t *Pool2; // rdi
   int v29; // r9d
   int v30; // eax
-  _WORD *v31; // r11
+  wchar_t *v31; // r11
   _WORD *v32; // r11
   unsigned int v33; // [rsp+40h] [rbp-B1h] BYREF
   int v34; // [rsp+44h] [rbp-ADh] BYREF
-  __int64 v35; // [rsp+48h] [rbp-A9h]
-  __int64 v36; // [rsp+50h] [rbp-A1h]
+  _QWORD *v35; // [rsp+48h] [rbp-A9h]
+  wchar_t *v36; // [rsp+50h] [rbp-A1h]
   int v37; // [rsp+58h] [rbp-99h] BYREF
   int v38; // [rsp+5Ch] [rbp-95h] BYREF
   HANDLE Handle; // [rsp+60h] [rbp-91h] BYREF
-  __int64 v40; // [rsp+68h] [rbp-89h]
+  void *v40; // [rsp+68h] [rbp-89h]
   UNICODE_STRING DestinationString; // [rsp+70h] [rbp-81h] BYREF
   GUID Guid; // [rsp+80h] [rbp-71h] BYREF
   WCHAR SourceString[40]; // [rsp+90h] [rbp-61h] BYREF
 
-  v9 = a3;
   v10 = a6;
-  v35 = a1;
-  v40 = a3;
-  v36 = a2;
+  v35 = (_QWORD *)a1;
+  v40 = (void *)a3;
+  v36 = (wchar_t *)a2;
   v34 = 0;
   v38 = 0;
   v33 = 0;
@@ -100,12 +98,12 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
   while ( 1 )
   {
     v14 = *v12;
-    if ( *(_DWORD *)(a4 + 16) == (*v12)->pid )
+    if ( a4->pid == (*v12)->pid )
     {
-      v17 = *(_QWORD *)a4 - *(_QWORD *)&v14->fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&v14->fmtid.Data1 )
+      v17 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&v14->fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&v14->fmtid.Data1 )
       {
-        v17 = *(_QWORD *)(a4 + 8) - *(_QWORD *)v14->fmtid.Data4;
+        v17 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)v14->fmtid.Data4;
       }
       if ( !v17 )
       {
@@ -127,7 +125,7 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
     case 27:
       v22 = v35;
       v33 = 4;
-      DeviceRegProp = CmGetDeviceRegProp(v35, v36, v9, 27, (__int64)&v34, (__int64)&v37, (__int64)&v33, a9);
+      DeviceRegProp = CmGetDeviceRegProp(v35, v36, (void *)a3, 27, &v34, (wchar_t *)&v37, (int *)&v33, a9);
       if ( DeviceRegProp < 0 )
       {
         goto LABEL_24;
@@ -149,7 +147,7 @@ LABEL_39:
       v27 = *((_DWORD *)v12 + 3);
       v22 = v35;
       v33 = 78;
-      DeviceRegProp = CmGetDeviceRegProp(v35, v36, v9, v27, (__int64)&v34, (__int64)SourceString, (__int64)&v33, a9);
+      DeviceRegProp = CmGetDeviceRegProp(v35, v36, (void *)a3, v27, &v34, SourceString, (int *)&v33, a9);
       if ( DeviceRegProp < 0 )
       {
         goto LABEL_24;
@@ -182,8 +180,8 @@ LABEL_39:
   v19 = v36;
   v20 = v35;
   *a8 = v11;
-  DeviceRegProp = CmGetDeviceRegProp(v20, v19, v9, v18, (__int64)&v34, (__int64)v10, (__int64)a8, a9);
-  if ( DeviceRegProp && DeviceRegProp != STATUS_BUFFER_TOO_SMALL )
+  DeviceRegProp = CmGetDeviceRegProp(v20, v19, (void *)a3, v18, &v34, v10, (int *)a8, a9);
+  if ( DeviceRegProp && DeviceRegProp != -1073741789 )
   {
     goto LABEL_23;
   }
@@ -201,7 +199,7 @@ LABEL_39:
   v33 = *a8;
   if ( DeviceRegProp )
   {
-    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v25, 'RPNP');
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v25, 'RPNP');
     if ( !Pool2 )
     {
       return (unsigned int)-1073741801;
@@ -209,19 +207,19 @@ LABEL_39:
     v29 = v18;
     v23 = v36;
     v22 = v35;
-    v30 = CmGetDeviceRegProp(v35, v36, v40, v29, (__int64)&v38, (__int64)Pool2, (__int64)&v33, a9);
+    v30 = CmGetDeviceRegProp(v35, v36, v40, v29, &v38, Pool2, (int *)&v33, a9);
     if ( v30 < 0 )
     {
       DeviceRegProp = v30;
       ExFreePoolWithTag(Pool2, 0);
 LABEL_25:
-      if ( DeviceRegProp == STATUS_NO_SUCH_DEVICE )
+      if ( DeviceRegProp == -1073741810 )
       {
         v24 = CmOpenDeviceRegKey(v22, v23, 16, 0, 1, 0, (__int64)&Handle, 0LL);
         DeviceRegProp = v24;
         if ( v24 )
         {
-          if ( v24 != STATUS_NO_SUCH_DEVICE && v24 != STATUS_DEVICE_DOES_NOT_EXIST )
+          if ( v24 != -1073741810 && v24 != -1073741632 )
           {
             return (unsigned int)-1073741823;
           }
@@ -277,7 +275,7 @@ LABEL_32:
     Len = PnpMultiSzGetLen(v10);
     if ( 2 * (unsigned __int64)Len > *a8 )
     {
-      DeviceRegProp = STATUS_INTERNAL_ERROR;
+      DeviceRegProp = -1073741595;
       *a8 = 0;
       return (unsigned int)DeviceRegProp;
     }
@@ -285,7 +283,7 @@ LABEL_32:
   }
   if ( *a5 == 18 && !*a8 )
   {
-    DeviceRegProp = STATUS_NOT_FOUND;
+    DeviceRegProp = -1073741275;
     *a8 = 0;
     *a5 = 0;
   }

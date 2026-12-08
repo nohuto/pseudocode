@@ -16,7 +16,7 @@ __int64 __fastcall KiIsKvaShadowNeededForTsa(__int64 a1)
 
   v5 = 0LL;
   v4 = 0LL;
-  KiDetectHardwareSpecControlFeatures(a1, 0, (__int64)&v4, 0LL, 0LL);
+  KiDetectHardwareSpecControlFeatures((struct _KPRCB *)a1, 0, (__int64)&v4, 0LL, 0LL);
   if ( (v4 & 0x2000000) == 0 )
   {
     return 0LL;
@@ -26,6 +26,6 @@ __int64 __fastcall KiIsKvaShadowNeededForTsa(__int64 a1)
   {
     return 0LL;
   }
-  LOBYTE(v2) = KiIsTsaMitigationSupported(a1);
+  LOBYTE(v2) = KiIsTsaMitigationSupported((struct _KPRCB *)a1);
   return v2;
 }

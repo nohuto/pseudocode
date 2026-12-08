@@ -6,7 +6,7 @@
  *     IppIsUdpEspPacket
  */
 
-_BOOL8 __fastcall WfpIsNextHeaderIPsec(int a1, __int64 a2, __int64 a3)
+_BOOL8 __fastcall WfpIsNextHeaderIPsec(int a1, __int64 a2, const NET_BUFFER_LIST *a3)
 {
   BOOL v3; // ebx
   int v4; // ecx
@@ -19,7 +19,7 @@ _BOOL8 __fastcall WfpIsNextHeaderIPsec(int a1, __int64 a2, __int64 a3)
   {
     v4 = *(_DWORD *)(a2 + 44);
     v3 = (unsigned int)(v4 - 50) <= 1;
-    if ( v4 == 17 && IppIsUdpEspPacket(*(PNET_BUFFER *)(a3 + 8)) )
+    if ( v4 == 17 && IppIsUdpEspPacket(a3->FirstNetBuffer) )
     {
       return 1;
     }

@@ -49,7 +49,7 @@ void __fastcall VIDMM_PARTITION_SEGMENT::FillMemory(
   {
     if ( v8 )
     {
-      FillContentWithCpu((__int64)a2, (__int64)a3, v8);
+      FillContentWithCpu((__int64)a2, a3, v8);
     }
     if ( (*(_DWORD *)(*((_QWORD *)v6 + 49) + 4LL) & 0x80u) != 0 )
     {

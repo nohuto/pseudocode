@@ -31,21 +31,24 @@ __int64 __fastcall CMtPtLocal::_CreateMtPtLocalWithVolume(WCHAR *a1, struct CVol
   __int64 v7; // rcx
   __int64 v8; // r8
   CMtPtLocal *v9; // rbp
-  CDriveLetterCache *v10; // rsi
+  __int64 v10; // rcx
+  CDriveLetterCache *v11; // rsi
   int DriveNumberW; // eax
-  struct CMountPoint **v12; // rbx
-  __int64 v14; // rbx
-  unsigned int v15; // eax
-  __int64 v16; // rax
-  _EVENT_DATA_DESCRIPTOR v17; // [rsp+30h] [rbp-38h] BYREF
+  struct CMountPoint **v13; // rbx
+  __int64 v15; // rcx
+  __int64 v16; // rbx
+  unsigned int v17; // eax
+  __int64 v18; // rcx
+  __int64 v19; // rax
+  _EVENT_DATA_DESCRIPTOR v20; // [rsp+30h] [rbp-38h] BYREF
 
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
   {
-    McGenEventWrite_EventWriteTransfer((__int64)a1, &Shell32_MountPoint_CreateMtPtLocalWithVolume_Start, a3, 1u, &v17);
+    McGenEventWrite_EventWriteTransfer((__int64)a1, &Shell32_MountPoint_CreateMtPtLocalWithVolume_Start, a3, 1u, &v20);
   }
   v5 = -2147024882;
   v6 = (CMtPtLocal *)operator new(0x258uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v17.Ptr = (ULONGLONG)v6;
+  v20.Ptr = (ULONGLONG)v6;
   if ( v6 )
   {
     v9 = CMtPtLocal::CMtPtLocal(v6);
@@ -53,15 +56,15 @@ __int64 __fastcall CMtPtLocal::_CreateMtPtLocalWithVolume(WCHAR *a1, struct CVol
     {
       if ( CMountPoint::IsDriveLetter(a1) )
       {
-        v10 = (CDriveLetterCache *)(Global_WindowsStorage_Untyped_MountPoint() + 264);
+        v11 = (CDriveLetterCache *)(Global_WindowsStorage_Untyped_MountPoint(v10) + 264);
         DriveNumberW = PathGetDriveNumberW(a1);
         if ( (unsigned int)DriveNumberW <= 0x19 )
         {
-          v12 = (struct CMountPoint **)((char *)v10 + 32 * DriveNumberW);
-          if ( v12 )
+          v13 = (struct CMountPoint **)((char *)v11 + 32 * DriveNumberW);
+          if ( v13 )
           {
-            CDriveLetterCache::RemovePathLookupEntry(v10, *v12);
-            SafeRelease<CMtPtRemote>(v12);
+            CDriveLetterCache::RemovePathLookupEntry(v11, *v13);
+            SafeRelease<CMtPtRemote>(v13);
           }
         }
       }
@@ -74,17 +77,17 @@ __int64 __fastcall CMtPtLocal::_CreateMtPtLocalWithVolume(WCHAR *a1, struct CVol
       {
         if ( CMountPoint::IsDriveLetter(a1) )
         {
-          v14 = Global_WindowsStorage_Untyped_MountPoint();
-          v15 = PathGetDriveNumberW(a1);
-          CDriveLetterCache::SetLocal((CDriveLetterCache *)(v14 + 264), v15, v9);
+          v16 = Global_WindowsStorage_Untyped_MountPoint(v15);
+          v17 = PathGetDriveNumberW(a1);
+          CDriveLetterCache::SetLocal((CDriveLetterCache *)(v16 + 264), v17, v9);
         }
         else
         {
           v5 = CMountPoint::_AddMountPointForFolder(v9);
           if ( (unsigned int)IsDesktopExplorerProcess() )
           {
-            v16 = Global_WindowsStorage_Untyped_MountPoint();
-            CRegSupport::RSSetTextValue((CRegSupport *)(v16 + 1192), 0LL, a1, &pszStart, 0xFFFFFFFF);
+            v19 = Global_WindowsStorage_Untyped_MountPoint(v18);
+            CRegSupport::RSSetTextValue((CRegSupport *)(v19 + 1192), 0LL, a1, &pszStart, 0xFFFFFFFF);
           }
         }
       }
@@ -93,7 +96,7 @@ __int64 __fastcall CMtPtLocal::_CreateMtPtLocalWithVolume(WCHAR *a1, struct CVol
   }
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
   {
-    McGenEventWrite_EventWriteTransfer(v7, &Shell32_MountPoint_CreateMtPtLocalWithVolume_Stop, v8, 1u, &v17);
+    McGenEventWrite_EventWriteTransfer(v7, &Shell32_MountPoint_CreateMtPtLocalWithVolume_Stop, v8, 1u, &v20);
   }
   return (unsigned int)v5;
 }

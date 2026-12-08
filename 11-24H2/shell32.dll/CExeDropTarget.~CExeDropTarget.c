@@ -12,7 +12,7 @@ void __fastcall CExeDropTarget::~CExeDropTarget(CExeDropTarget *this)
   *(_QWORD *)this = &CExeDropTarget::`vftable'{for `IDropTarget'};
   *((_QWORD *)this + 1) = &CExeDropTarget::`vftable'{for `IPersistFile'};
   *((_QWORD *)this + 2) = &CExeDropTarget::`vftable'{for `CObjectWithSite'};
-  SafeRelease<IViewSettings>((__int64 *)this + 71);
+  SafeRelease<IViewSettings>((IUnknown *)this + 71);
   *((_QWORD *)this + 2) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 3);
+  SafeRelease<IViewSettings>((IUnknown *)this + 3);
 }

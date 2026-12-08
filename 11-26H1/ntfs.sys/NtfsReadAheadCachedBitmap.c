@@ -38,7 +38,7 @@ void __fastcall NtfsReadAheadCachedBitmap(__int64 **a1, __int64 a2, _QWORD *a3, 
   _QWORD *v22; // rbx
   _QWORD *v23; // r15
   _QWORD *v24; // r12
-  __int64 v25; // r11
+  char *v25; // r11
   bool v26; // r13
   __int64 v27; // r8
   __int64 v28; // r9
@@ -47,7 +47,7 @@ void __fastcall NtfsReadAheadCachedBitmap(__int64 **a1, __int64 a2, _QWORD *a3, 
   _QWORD *m; // rcx
   __int64 v32; // r10
   __int64 v33; // rax
-  __int64 v34; // r9
+  char *v34; // r9
   bool v35; // zf
   __int64 v36; // r13
   char v37; // r10
@@ -489,7 +489,7 @@ LABEL_26:
           v123 = 0LL;
           while ( 1 )
           {
-            v25 = NextForwardRunClear + v4 - 1;
+            v25 = (char *)(NextForwardRunClear + v4 - 1);
             v26 = 0;
             v113 = 0;
             v144 = 0LL;
@@ -510,15 +510,15 @@ LABEL_26:
                 if ( m[4] )
                 {
                   v32 = m[2];
-                  if ( v25 >= v32 )
+                  if ( (__int64)v25 >= v32 )
                   {
                     v33 = m[3];
                     if ( (__int64)v120 <= v33 )
                     {
                       if ( (_QWORD *)*m != v29 )
                       {
-                        v26 = v25 > v33;
-                        v113 = v25 > v33;
+                        v26 = (__int64)v25 > v33;
+                        v113 = (__int64)v25 > v33;
                       }
                       v27 = (__int64)v120;
                       if ( (__int64)v120 < v32 )
@@ -526,12 +526,12 @@ LABEL_26:
                         v27 = v32;
                       }
                       v34 = v25;
-                      if ( v25 > v33 )
+                      if ( (__int64)v25 > v33 )
                       {
-                        v34 = v33;
+                        v34 = (char *)v33;
                       }
                       v131 = v27;
-                      v28 = v34 - v27 + 1;
+                      v28 = (__int64)&v34[-v27 + 1];
                       v132 = v28;
                       v123 = m;
                       v24 = m;

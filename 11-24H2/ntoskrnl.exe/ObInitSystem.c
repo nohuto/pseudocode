@@ -44,7 +44,7 @@ char __fastcall ObInitSystem(int a1)
   _QWORD *v5; // rax
   unsigned int i; // edi
   unsigned int v7; // edi
-  char *v8; // rsi
+  _NPAGED_LOOKASIDE_LIST *v8; // rsi
   unsigned int v9; // eax
   _OWORD *v10; // rdi
   ULONG v11; // edx
@@ -74,8 +74,8 @@ char __fastcall ObInitSystem(int a1)
   int v36; // [rsp+124h] [rbp+1Ch]
   int v37; // [rsp+12Ch] [rbp+24h]
   int v38; // [rsp+134h] [rbp+2Ch]
-  void *v39; // [rsp+148h] [rbp+40h]
-  __int64 (__fastcall *v40)(); // [rsp+150h] [rbp+48h]
+  __int64 (__fastcall *v39)(__int64, __int64, __int64, __int64); // [rsp+148h] [rbp+40h]
+  void *v40; // [rsp+150h] [rbp+48h]
   __int64 (__fastcall *v41)(struct _SECURITY_SUBJECT_CONTEXT *, POBJECT_TYPE, struct _SECURITY_SUBJECT_CONTEXT *, __int64, int, __int64, unsigned __int16 *, int, int, __int64, unsigned __int16 **); // [rsp+158h] [rbp+50h]
   ACL Acl; // [rsp+188h] [rbp+80h] BYREF
 
@@ -118,7 +118,7 @@ char __fastcall ObInitSystem(int a1)
         }
       }
       v7 = 0;
-      v8 = (char *)&ObpWaitBlockLookaside;
+      v8 = (_NPAGED_LOOKASIDE_LIST *)&ObpWaitBlockLookaside;
       do
       {
         v9 = 14 * v7 + 24;
@@ -126,9 +126,9 @@ char __fastcall ObInitSystem(int a1)
         {
           v9 = 64;
         }
-        ExInitializeNPagedLookasideListInternal((__int64)v8, 0LL, 0LL, 512, 48 * v9, 1834443343, 0, 0);
+        ExInitializeNPagedLookasideListInternal(v8, 0LL, 0LL, 512, 48 * v9, 1834443343, 0, 0);
         ++v7;
-        v8 += 128;
+        ++v8;
       }
       while ( v7 < 4 );
       v10 = (_OWORD *)SePublicDefaultUnrestrictedSd;
@@ -272,7 +272,7 @@ LABEL_38:
   v38 = 344;
   v36 = 983055;
   BYTE2(v34[0]) = BYTE2(v34[0]) & 0xD2 | 0xD;
-  v39 = &ObpCloseDirectoryObject;
+  v39 = ObpCloseDirectoryObject;
   v40 = ObpDeleteDirectoryObject;
   v35 = ObpDirectoryMapping;
   if ( (int)ObCreateObjectType(&v30, v34, 0LL, &ObpDirectoryObjectType) < 0 )

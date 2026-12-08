@@ -19,6 +19,6 @@ void __fastcall VIDMM_GLOBAL::EndPreparationOnPhysicalAdapter(VIDMM_GLOBAL *this
   if ( *((_DWORD *)this + v4 + 414) != *((_DWORD *)this + v4 + 478)
     || *((_DWORD *)this + v4 + 542) != *((_DWORD *)this + v4 + 606) )
   {
-    VIDMM_GLOBAL::FlushPagingBufferInternal(this, v4, 0, 0LL, 0LL, 0, 0);
+    VIDMM_GLOBAL::FlushPagingBufferInternal(this, v4, 0LL, 0LL, 0LL, 0, 0);
   }
 }

@@ -32,7 +32,7 @@ void __fastcall SepRmCapUpdateWrkr(__int64 a1, __int64 a2)
     SepRmEnforceCap = 1;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&SepRmCapTableLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&SepRmCapTableLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&SepRmCapTableLock);
     }
     KeAbPostRelease((ULONG_PTR)&SepRmCapTableLock);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -58,7 +58,7 @@ void __fastcall SepRmCapUpdateWrkr(__int64 a1, __int64 a2)
     v7 = _InterlockedExchangeAdd64((volatile signed __int64 *)&SepRmCapTableLock, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v7 & 2) != 0 && (v7 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&SepRmCapTableLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&SepRmCapTableLock);
     }
     KeAbPostRelease((ULONG_PTR)&SepRmCapTableLock);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

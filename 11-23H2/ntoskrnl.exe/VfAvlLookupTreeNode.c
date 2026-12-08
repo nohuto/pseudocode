@@ -37,7 +37,7 @@
  *     ViAvlTableIndex
  */
 
-PVOID __fastcall VfAvlLookupTreeNode(__int64 *a1, __int64 a2, unsigned __int64 a3, __int64 a4)
+PVOID VfAvlLookupTreeNode(__int64 *a1, __int64 a2, unsigned __int64 a3, __int64 a4, ...)
 {
   PVOID v4; // rbx
   __int64 v5; // r15

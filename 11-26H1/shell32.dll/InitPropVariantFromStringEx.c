@@ -21,7 +21,7 @@
 __int64 __fastcall InitPropVariantFromStringEx(unsigned __int16 *a1, __int64 a2, PROPVARIANT *a3)
 {
   VARTYPE v3; // bp
-  OLECHAR *v5; // rsi
+  unsigned __int16 *v5; // rsi
   BSTR v6; // rax
   signed int v7; // ebx
   signed int inited; // eax
@@ -44,7 +44,7 @@ LABEL_10:
     case 8:
       if ( !a1 )
       {
-        v5 = (OLECHAR *)&pszStart;
+        v5 = (unsigned __int16 *)&pszStart;
       }
       v6 = SysAllocString(v5);
       a3->hVal.QuadPart = (LONGLONG)v6;
@@ -98,10 +98,7 @@ LABEL_27:
         {
           v14 = &GUID_0000000c_0000_0000_c000_000000000046;
         }
-        v7 = ((__int64 (__fastcall *)(IStream *, GUID *, LONGLONG *))v13->lpVtbl->QueryInterface)(
-               v13,
-               v14,
-               &a3->hVal.QuadPart);
+        v7 = ((__int64 (__fastcall *)(IStream *, GUID *, ULONG *))v13->lpVtbl->QueryInterface)(v13, v14, &a3->ulVal);
       }
       ((void (__fastcall *)(IStream *))v13->lpVtbl->Release)(v13);
       break;

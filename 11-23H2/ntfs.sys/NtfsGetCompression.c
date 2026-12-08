@@ -95,7 +95,7 @@ LABEL_2:
   *p_Type = 0;
   if ( (unsigned int)NtfsDecodeFileObject(
                        (__int64)a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v17,
                        v14,
                        (__int64)&v15,

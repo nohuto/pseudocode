@@ -27,7 +27,7 @@ void __fastcall PopDeactiveThermalRequest(__int64 a1)
   __int64 v4; // rdx
   __int64 v5; // rcx
   _QWORD *v6; // rax
-  __int64 v7; // rcx
+  struct _DEVICE_OBJECT *v7; // rcx
   __int64 v8; // rdx
   _QWORD *v9; // rax
   _KEVENT Event; // [rsp+30h] [rbp-28h] BYREF
@@ -73,7 +73,7 @@ void __fastcall PopDeactiveThermalRequest(__int64 a1)
   {
     goto LABEL_18;
   }
-  v7 = *(_QWORD *)(v1 + 64);
+  v7 = *(struct _DEVICE_OBJECT **)(v1 + 64);
   if ( v7 )
   {
     *(_QWORD *)(PopGetDope(v7) + 64) = 0LL;

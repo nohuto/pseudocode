@@ -11,7 +11,7 @@
 __int64 __fastcall CreativeFramework::MobilityExperienceSettings::TryGetMobilityString(
         CreativeFramework::MobilityExperienceSettings *this,
         const wchar_t *a2,
-        wchar_t *a3,
+        const wchar_t *a3,
         wchar_t **a4)
 {
   LSTATUS ValueW; // eax

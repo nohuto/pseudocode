@@ -49,11 +49,11 @@ __int64 __fastcall W32CalloutDispatchWorker(int a1, __int64 a2)
   __int64 v17; // rcx
   __int64 v18; // r8
   int (*v19)(void); // rax
-  __int64 v20; // rcx
-  __int64 (__fastcall *v21)(__int64); // rax
-  int (*v22)(void); // rax
-  __int64 v23; // rcx
-  void (*v24)(void); // rax
+  __int64 (__fastcall *v20)(__int64); // rax
+  int (*v21)(void); // rax
+  void (*v22)(void); // rax
+  int v23; // ebx
+  int v24; // ebx
   int v25; // ebx
   int v26; // ebx
   int v27; // ebx
@@ -63,18 +63,16 @@ __int64 __fastcall W32CalloutDispatchWorker(int a1, __int64 a2)
   int v31; // ebx
   int v32; // ebx
   int v33; // ebx
-  int v34; // ebx
-  int v35; // ebx
-  __int64 v36; // rcx
-  unsigned int v37; // ebx
+  __int64 v34; // rcx
+  unsigned int v35; // ebx
   _QWORD *UserSessionState; // rbx
-  __int64 v40; // rax
-  __int64 v41; // rdx
-  __int64 v42; // r8
-  __int64 (*v43)(void); // rax
-  _BYTE v44[192]; // [rsp+30h] [rbp-C8h] BYREF
+  __int64 v38; // rax
+  __int64 v39; // rdx
+  __int64 v40; // r8
+  __int64 (*v41)(void); // rax
+  _BYTE v42[192]; // [rsp+30h] [rbp-C8h] BYREF
 
-  CTempW32ThreadNonPaged::CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v44);
+  CTempW32ThreadNonPaged::CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v42);
   v9 = 0;
   if ( (int)IsGreIsCurrentProcessSystemCriticalSupported(v4) < 0
     || !(unsigned int)GreIsCurrentProcessSystemCritical(v6)
@@ -83,7 +81,7 @@ __int64 __fastcall W32CalloutDispatchWorker(int a1, __int64 a2)
     if ( a1 == 1 )
     {
 LABEL_7:
-      v10 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 576LL);
+      v10 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 576LL);
       if ( !v10 || v10() < 0 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1033);
@@ -100,35 +98,35 @@ LABEL_7:
       }
       if ( a1 > 12 )
       {
-        v28 = a1 - 13;
-        if ( v28 )
+        v26 = a1 - 13;
+        if ( v26 )
         {
-          v29 = v28 - 1;
-          if ( v29 )
+          v27 = v26 - 1;
+          if ( v27 )
           {
-            v30 = v29 - 1;
-            if ( !v30 )
+            v28 = v27 - 1;
+            if ( !v28 )
             {
               SubsystemProcess = ParseWindowStation(a2);
               goto LABEL_101;
             }
-            v31 = v30 - 1;
-            if ( v31 )
+            v29 = v28 - 1;
+            if ( v29 )
             {
-              v32 = v31 - 2;
-              if ( !v32 )
+              v30 = v29 - 2;
+              if ( !v30 )
               {
                 SubsystemProcess = CompositionObject::Open((struct _WIN32_OPENMETHOD_PARAMETERS *)a2);
                 goto LABEL_101;
               }
-              v33 = v32 - 1;
-              if ( !v33 )
+              v31 = v30 - 1;
+              if ( !v31 )
               {
                 SubsystemProcess = CompositionObject::OkToClose((struct _WIN32_OKAYTOCLOSEMETHOD_PARAMETERS *)a2);
                 goto LABEL_101;
               }
-              v34 = v33 - 1;
-              if ( !v34 )
+              v32 = v31 - 1;
+              if ( !v32 )
               {
                 SubsystemProcess = (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(*(_QWORD *)(a2 + 24) + 8LL)
                                                                               + 40LL))(
@@ -136,89 +134,89 @@ LABEL_7:
                                      a2);
                 goto LABEL_101;
               }
-              v35 = v34 - 1;
-              if ( !v35 )
+              v33 = v32 - 1;
+              if ( !v33 )
               {
-                v36 = *(_QWORD *)(*(_QWORD *)(a2 + 16) + 8LL);
-                if ( !v36 )
+                v34 = *(_QWORD *)(*(_QWORD *)(a2 + 16) + 8LL);
+                if ( !v34 )
                 {
                   goto LABEL_102;
                 }
-                SubsystemProcess = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v36 + 48LL))(v36, a2);
+                SubsystemProcess = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v34 + 48LL))(v34, a2);
 LABEL_101:
                 v9 = SubsystemProcess;
                 goto LABEL_102;
               }
-              if ( v35 == 3 )
+              if ( v33 == 3 )
               {
                 DxGetProcessInterferenceCount(*(_QWORD *)(a2 + 16), *(_QWORD *)(a2 + 24));
                 goto LABEL_102;
               }
 LABEL_96:
-              CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v44);
+              CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v42);
               return 3221225659LL;
             }
-            v21 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 784LL);
+            v20 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 784LL);
           }
           else
           {
-            v21 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 776LL);
+            v20 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 776LL);
           }
         }
         else
         {
-          v21 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 768LL);
+          v20 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 768LL);
         }
       }
       else if ( a1 == 12 )
       {
-        v21 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 704LL);
+        v20 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 704LL);
       }
       else if ( a1 > 7 )
       {
-        v25 = a1 - 8;
-        if ( v25 )
+        v23 = a1 - 8;
+        if ( v23 )
         {
-          v26 = v25 - 1;
-          if ( v26 )
+          v24 = v23 - 1;
+          if ( v24 )
           {
-            v27 = v26 - 1;
-            if ( v27 )
+            v25 = v24 - 1;
+            if ( v25 )
             {
-              if ( v27 != 1 )
+              if ( v25 != 1 )
               {
                 goto LABEL_96;
               }
-              v21 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 696LL);
+              v20 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 696LL);
             }
             else
             {
-              v21 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 688LL);
+              v20 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 688LL);
             }
           }
           else
           {
-            v21 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 680LL);
+            v20 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 680LL);
           }
         }
         else
         {
-          v21 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 672LL);
+          v20 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 672LL);
         }
       }
       else
       {
         if ( a1 == 7 )
         {
-          v22 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 24) + 2560LL);
-          if ( v22 )
+          v21 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2560LL);
+          if ( v21 )
           {
-            if ( v22() >= 0 )
+            if ( v21() >= 0 )
             {
-              v24 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v23) + 24) + 2568LL);
-              if ( v24 )
+              v22 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2568LL);
+              if ( v22 )
               {
-                v24();
+                v22();
               }
             }
           }
@@ -261,16 +259,16 @@ LABEL_26:
           UserSessionSwitchLeaveCritWithNonPaged(v17, v16, v18);
           goto LABEL_102;
         }
-        v19 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v6) + 48) + 560LL);
+        v19 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 560LL);
         if ( !v19 || v19() < 0 )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1042);
         }
-        v21 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v20) + 48) + 568LL);
+        v20 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 568LL);
       }
-      if ( v21 )
+      if ( v20 )
       {
-        SubsystemProcess = v21(a2);
+        SubsystemProcess = v20(a2);
         goto LABEL_101;
       }
 LABEL_33:
@@ -318,30 +316,30 @@ LABEL_33:
           SubsystemProcess = RIMObjectManagerCallout(a1, a2);
           goto LABEL_101;
         case 31:
-          v43 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(0LL) + 48) + 2168LL);
-          if ( v43 )
+          v41 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 2168LL);
+          if ( v41 )
           {
-            SubsystemProcess = v43();
+            SubsystemProcess = v41();
             goto LABEL_101;
           }
           goto LABEL_33;
         case 32:
-          UserSessionState = (_QWORD *)W32GetUserSessionState((unsigned int)(a1 - 32), v5, v7);
-          v40 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
+          UserSessionState = (_QWORD *)W32GetUserSessionState((unsigned int)(a1 - 32), v5);
+          v38 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
                   UserSessionState,
                   1,
                   0,
                   (void (__fastcall *)(_QWORD, __int64))_lambda_63b61c2369133a205197eda5bd671ee7_::_lambda_invoker_cdecl_);
-          UserSessionState[2] = v40;
-          if ( v40 && UserCritInternal::_anonymous_namespace_::IsValidGuiContext(v40) )
+          UserSessionState[2] = v38;
+          if ( v38 && UserCritInternal::_anonymous_namespace_::IsValidGuiContext(v38) )
           {
-            DestroySharedUserCritDeferredUnlockList((__int64)(UserSessionState + 2607), v41, v42);
+            DestroySharedUserCritDeferredUnlockList((__int64)(UserSessionState + 2607), v39, v40);
             DestroyDeferredUnlockObjectAssignmentList(UserSessionState + 2614);
             DestroyDeferredUnlockObjectAssignmentList(UserSessionState + 2612);
           }
-          if ( (unsigned int)UserUnsafeIsProcessDwm(*(_QWORD *)(a2 + 16), v41, v42) )
+          if ( (unsigned int)UserUnsafeIsProcessDwm(*(_QWORD *)(a2 + 16), v39, v40) )
           {
-            *(_DWORD *)(W32GetUserSessionState(v17, v16, v18) + 19960) = 1;
+            *(_DWORD *)(W32GetUserSessionState(v17, v16) + 19960) = 1;
           }
           goto LABEL_26;
       }
@@ -350,9 +348,9 @@ LABEL_33:
         goto LABEL_96;
       }
     }
-    v37 = CoreMsgObjectCallout(a1, a2, v7, v8);
-    CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v44);
-    return v37;
+    v35 = CoreMsgObjectCallout(a1, a2, v7, v8);
+    CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v42);
+    return v35;
   }
   if ( a1 == 1 )
   {
@@ -360,6 +358,6 @@ LABEL_33:
   }
   v9 = -1073740004;
 LABEL_102:
-  CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v44);
+  CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v42);
   return v9;
 }

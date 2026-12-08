@@ -42,7 +42,7 @@ __int64 __fastcall CDisplayAnimatedVisual::CaptureAndAddVisual(
   LONG v20; // edx
   int v21; // eax
   __int64 v22; // rdx
-  int v23[14]; // [rsp+20h] [rbp-38h]
+  struct CAnimatedTransitionVisual *v23; // [rsp+20h] [rbp-38h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
   v9 = a5;
@@ -76,13 +76,13 @@ __int64 __fastcall CDisplayAnimatedVisual::CaptureAndAddVisual(
     {
       v17 = a3->right - a3->left;
     }
-    v23[0] = v17;
+    LODWORD(v23) = v17;
     v18 = 0;
     if ( a3->bottom - a3->top >= 0 )
     {
       v18 = a3->bottom - a3->top;
     }
-    v23[1] = v18;
+    HIDWORD(v23) = v18;
     CAnimatedTransitionVisual::SetBeginRect((CAnimatedTransitionVisual *)v14, a4);
     CAnimatedTransitionVisual::SetEndRect((CAnimatedTransitionVisual *)v14, a4);
     v19 = 0;
@@ -96,7 +96,7 @@ __int64 __fastcall CDisplayAnimatedVisual::CaptureAndAddVisual(
       v20 = a4->right - a4->left;
     }
     CVisual::SetSize((CVisual *)(v14 + 1), v20, v19);
-    v14[111] = *(struct CAnimatedTransitionVisual **)v23;
+    v14[111] = v23;
     CVisual::SetInterpolationMode((__int64)(v14 + 1), 1);
     v21 = CDisplayAnimatedVisual::AddToRenderTargetRootVisualForDesktop(this, a2);
     v16 = v21;
@@ -108,7 +108,7 @@ __int64 __fastcall CDisplayAnimatedVisual::CaptureAndAddVisual(
       v16 = v21;
       if ( v21 >= 0 )
       {
-        CVisual::SetSize(this, v17, v23[1]);
+        CVisual::SetSize(this, v17, SHIDWORD(v23));
         CVisual::SetCenter(this, (float)*((int *)this + 16) * 0.5, (float)*((int *)this + 17) * 0.5);
         a5 = 0LL;
         *v9 = (struct CAnimatedTransitionVisual *)v14;

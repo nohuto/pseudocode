@@ -38,7 +38,7 @@ __int64 __fastcall DxgkPinResourcesInternal(struct _D3DKMT_PINRESOURCES *a1, __i
   __int64 v9; // r8
   bool v10; // sf
   char v11; // r12
-  struct _D3DKMT_PINRESOURCES *v12; // rax
+  _OWORD *v12; // rax
   __int64 v13; // r13
   __int64 v14; // rdx
   DXGDEVICE *v15; // rdi
@@ -145,10 +145,10 @@ LABEL_104:
   v12 = a1;
   if ( (unsigned __int64)a1 >= MmUserProbeAddress )
   {
-    v12 = (struct _D3DKMT_PINRESOURCES *)MmUserProbeAddress;
+    v12 = (_OWORD *)MmUserProbeAddress;
   }
-  *(_OWORD *)v61 = *(_OWORD *)v12;
-  *(_OWORD *)v62 = *((_OWORD *)v12 + 1);
+  *(_OWORD *)v61 = *v12;
+  *(_OWORD *)v62 = v12[1];
   v58 = 0LL;
   v13 = v61[0];
   DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v44, v61[0], v7, &v58);

@@ -58,14 +58,13 @@ unsigned __int64 __fastcall MiAllocateLargeZeroPages(unsigned int *a1)
   int v28; // ebx
   __int64 PageChains; // rax
   int v30; // [rsp+30h] [rbp-D0h]
-  unsigned __int64 v31; // [rsp+38h] [rbp-C8h] BYREF
-  __int64 v32; // [rsp+40h] [rbp-C0h]
-  __int64 v33; // [rsp+48h] [rbp-B8h]
-  _QWORD v34[12]; // [rsp+50h] [rbp-B0h] BYREF
-  int v35[36]; // [rsp+B0h] [rbp-50h] BYREF
+  struct _LIST_ENTRY v31; // [rsp+38h] [rbp-C8h] BYREF
+  __int64 v32; // [rsp+48h] [rbp-B8h]
+  _QWORD v33[12]; // [rsp+50h] [rbp-B0h] BYREF
+  int v34[36]; // [rsp+B0h] [rbp-50h] BYREF
 
-  memset_0(v35, 0, sizeof(v35));
   memset_0(v34, 0, sizeof(v34));
+  memset_0(v33, 0, sizeof(v33));
   v2 = 0;
   v3 = 0LL;
   v4 = 1;
@@ -74,7 +73,7 @@ unsigned __int64 __fastcall MiAllocateLargeZeroPages(unsigned int *a1)
     v2 = (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) == 0;
   }
   v5 = a1[9];
-  v35[0] = 129;
+  v34[0] = 129;
   v30 = MiProtectionToCacheAttribute(v5);
   do
   {
@@ -84,13 +83,13 @@ unsigned __int64 __fastcall MiAllocateLargeZeroPages(unsigned int *a1)
     {
       break;
     }
-    MiGetFastLargePages((__int64)a1, (__int64)v34);
+    MiGetFastLargePages((__int64)a1, (__int64)v33);
     v10 = 0LL;
-    LODWORD(v31) = 0;
+    LODWORD(v31.Flink) = 0;
     do
     {
-      v32 = 3 * v10;
-      for ( i = &v34[3 * v10]; ; i = &v34[v32] )
+      v31.Blink = (struct _LIST_ENTRY *)(3 * v10);
+      for ( i = &v33[3 * v10]; ; i = &v33[(__int64)v31.Blink] )
       {
         v12 = *i;
         if ( *i == 0x3FFFFFFFFFLL )
@@ -99,12 +98,12 @@ unsigned __int64 __fastcall MiAllocateLargeZeroPages(unsigned int *a1)
         }
         MiSimpleUnlinkPageEx((__int64)i, *i);
         v14 = 48 * v12 - 0x220000000000LL;
-        LODWORD(v31) = 1;
+        LODWORD(v31.Flink) = 1;
         if ( (*a1 & 4) != 0 || (*(_QWORD *)(v14 + 16) & 0x3E0LL) == 0 )
         {
           v4 = 0;
         }
-        v33 = MiPageSizes[v10];
+        v32 = MiPageSizes[v10];
         v15 = *(_QWORD *)(v14 + 16);
         if ( qword_140E2DB00 && (v15 & 0x10) == 0 )
         {
@@ -112,7 +111,7 @@ unsigned __int64 __fastcall MiAllocateLargeZeroPages(unsigned int *a1)
         }
         if ( HIDWORD(v15) == -3 && (dword_140E36988 & 1) != 0 )
         {
-          MiAddPageToHeatList((unsigned int *)v35, 48 * v12 / 48, v10);
+          MiAddPageToHeatList((unsigned int *)v34, 48 * v12 / 48, v10);
           *(_QWORD *)(v14 + 16) = MiUpdatePageFileHighInPte(*(_QWORD *)(v14 + 16), 0);
         }
         if ( !v4 )
@@ -134,12 +133,12 @@ unsigned __int64 __fastcall MiAllocateLargeZeroPages(unsigned int *a1)
           {
             MiZeroAndConvertPage(0LL, 48 * v12 - 0x220000000000LL, v10, v30, v28);
 LABEL_24:
-            MiSimpleInsertPage(*((_QWORD *)a1 + 10) + 8 * v32, v12, 2);
+            MiSimpleInsertPage(*((_QWORD *)a1 + 10) + 8 * (__int64)v31.Blink, v12, 2);
             goto LABEL_25;
           }
           *(_DWORD *)(PageChains + 16) = v28;
         }
-        MiInsertMdlPageNeedsZero(v3, 48 * v12 - 0x220000000000LL, v33);
+        MiInsertMdlPageNeedsZero(v3, 48 * v12 - 0x220000000000LL, v32);
 LABEL_25:
         v4 = 1;
       }
@@ -147,10 +146,10 @@ LABEL_25:
     }
     while ( (unsigned int)v10 < 4 );
   }
-  while ( (_DWORD)v31 );
-  if ( v35[1] )
+  while ( LODWORD(v31.Flink) );
+  if ( v34[1] )
   {
-    MiIssuePageHeatList(v35, v6, v7);
+    MiIssuePageHeatList(v34, v6, v7);
   }
   if ( v3 )
   {
@@ -164,9 +163,9 @@ LABEL_25:
       result = *a1;
       if ( (result & 8) == 0 )
       {
-        v31 = 0LL;
+        v31.Flink = 0LL;
         MiFindLargePageMemory((__int64)a1, (__int64 *)&v31);
-        result = v31;
+        result = (unsigned __int64)v31.Flink;
         v16 = 0LL;
         while ( result )
         {
@@ -200,7 +199,7 @@ LABEL_25:
             }
             while ( v16 && (_QWORD *)*v16 != v21 );
           }
-          RtlAvlRemoveNode((__int64 *)&v31, v19);
+          RtlAvlRemoveNode(&v31, v19);
           v22 = *((unsigned int *)v20 - 2);
           v23 = *v18;
           v24 = MiPageSizes[v22];

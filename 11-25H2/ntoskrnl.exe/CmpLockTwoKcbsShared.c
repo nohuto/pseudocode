@@ -16,7 +16,7 @@ void __fastcall CmpLockTwoKcbsShared(__int64 a1, unsigned __int64 a2)
   unsigned int v3; // eax
   unsigned int v4; // ecx
   unsigned int v5; // eax
-  __int64 v6; // rcx
+  unsigned __int64 v6; // rcx
   __int16 v7; // cx
   __int16 v8; // ax
 

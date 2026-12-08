@@ -103,7 +103,7 @@ __int64 __fastcall CImmersiveOpenWithUI::_CreateElementForStoreTile(
             v19 = -1LL;
             v20 = -1LL;
             UIName = TResourceStringAllocCopyEx<unsigned short *>(
-                       &_ImageBase,
+                       (HMODULE)&_ImageBase,
                        0xC2Fu,
                        v15,
                        (__int64 (__fastcall *)(_QWORD, size_t, char **))&ResourceStringAllocCopyExCoAlloc,

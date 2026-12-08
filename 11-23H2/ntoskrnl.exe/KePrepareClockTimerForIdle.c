@@ -95,7 +95,7 @@ LABEL_4:
     goto LABEL_5;
   }
   KiGetNextTimerExpirationDueTime(
-    (__int64)CurrentPrcb,
+    CurrentPrcb,
     1,
     *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart,
     a1,
@@ -151,7 +151,7 @@ LABEL_47:
     }
   }
   ((void (__fastcall *)(__int64, unsigned __int64, __int64 *))off_140C01CA0[0])(1LL, v14, &v22);
-  KiLogClockIncrementUpdate((__int64)CurrentPrcb, InterruptTimePrecise, v14, v22, 1);
+  KiLogClockIncrementUpdate(CurrentPrcb, InterruptTimePrecise, v14, v22, 1);
   KiSetPendingTick(1);
   KiClockTimerOneShotStartTime = InterruptTimePrecise;
   KiEventClockStateChange(1, v11, &v22, (__int64 *)&v26);
@@ -179,9 +179,9 @@ LABEL_47:
   CurrentPrcb->ClockOwner = 0;
   if ( !v15 )
   {
-    KiCancelClockTimer((__int64)CurrentPrcb, 0, 0);
-    KiCancelClockTimer((__int64)CurrentPrcb, 1, 0);
-    KiCancelClockTimer((__int64)CurrentPrcb, 2, 0);
+    KiCancelClockTimer(CurrentPrcb, 0, 0);
+    KiCancelClockTimer(CurrentPrcb, 1, 0);
+    KiCancelClockTimer(CurrentPrcb, 2, 0);
   }
   ++qword_140C41C10;
   v11 = 1;

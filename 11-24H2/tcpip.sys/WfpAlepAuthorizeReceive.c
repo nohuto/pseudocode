@@ -427,7 +427,7 @@ LABEL_23:
   v55[4 * a3[14] + 2] = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v39 + 8) + 48LL) + 16LL);
   if ( v132 )
   {
-    ProfileIdFromInterface = WfpGetProfileIdFromInterface(v132, v59, 0LL, 0LL, v134);
+    ProfileIdFromInterface = WfpGetProfileIdFromInterface(v132, v59, 0LL, 0LL, (NET_BUFFER_LIST *)v134);
   }
   else
   {

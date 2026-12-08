@@ -19,11 +19,11 @@
 
 __int64 __fastcall COcclusionContext::CollectOcclusion(COcclusionContext *this, struct COcclusionInfo *a2, CBrush **a3)
 {
-  __int64 (__fastcall *v5)(CVisual *, struct COcclusionContext *, struct COcclusionInfo *); // rax
+  __int64 (__fastcall *v5)(CWindowNode *__hidden, struct COcclusionContext *, struct COcclusionInfo *); // rax
   CBrush *v6; // rcx
   signed __int32 v7; // edi
   const struct D2D_SIZE_F *v8; // r8
-  __int64 (__fastcall *v9)(CPrimitiveGroup *__hidden, struct COcclusionContext *, const struct D2D_SIZE_F *); // rax
+  __int64 (__fastcall *v9)(CPrimitiveGroup *, struct COcclusionContext *, const struct D2D_SIZE_F *); // rax
   signed __int32 v10; // eax
   unsigned __int64 i; // rcx
   __int64 v12; // rax
@@ -70,7 +70,7 @@ __int64 __fastcall COcclusionContext::CollectOcclusion(COcclusionContext *this, 
 
   *((_QWORD *)this + 188) = a3;
   *((_BYTE *)this + 1525) = *((_BYTE *)a2 + 28);
-  v5 = (__int64 (__fastcall *)(CVisual *, struct COcclusionContext *, struct COcclusionInfo *))*((_QWORD *)*a3 + 30);
+  v5 = (__int64 (__fastcall *)(CWindowNode *__hidden, struct COcclusionContext *, struct COcclusionInfo *))*((_QWORD *)*a3 + 30);
   if ( v5 == CVisual::CollectOcclusion )
   {
     v6 = a3[32];
@@ -78,7 +78,7 @@ __int64 __fastcall COcclusionContext::CollectOcclusion(COcclusionContext *this, 
     if ( v6 )
     {
       v8 = (const struct D2D_SIZE_F *)(a3 + 18);
-      v9 = *(__int64 (__fastcall **)(CPrimitiveGroup *__hidden, struct COcclusionContext *, const struct D2D_SIZE_F *))(*(_QWORD *)v6 + 192LL);
+      v9 = *(__int64 (__fastcall **)(CPrimitiveGroup *, struct COcclusionContext *, const struct D2D_SIZE_F *))(*(_QWORD *)v6 + 192LL);
       if ( v9 == CPrimitiveGroup::AddOcclusionInformation )
       {
         v36 = 0LL;
@@ -123,7 +123,7 @@ __int64 __fastcall COcclusionContext::CollectOcclusion(COcclusionContext *this, 
     }
     else
     {
-      v14 = v5((CVisual *)a3, this, a2);
+      v14 = v5((CWindowNode *)a3, this, a2);
     }
     v7 = v14;
   }
@@ -166,7 +166,7 @@ LABEL_12:
       v50 = 4LL;
       v52 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_OCCLUSIONEVENT,
         (__int64)a3,
         7u,

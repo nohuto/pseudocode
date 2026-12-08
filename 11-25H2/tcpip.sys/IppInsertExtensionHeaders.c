@@ -41,7 +41,7 @@ __int64 __fastcall IppInsertExtensionHeaders(
   *a10 = 294;
   if ( a3 && *(_DWORD *)(a4 + 16) )
   {
-    IppTruncateTrailer(*(_QWORD *)(a5 + 8), (__int64)NetBuffer, a4);
+    IppTruncateTrailer(*(_QWORD *)(a5 + 8), NetBuffer, a4);
   }
   for ( i = 0; ; ++i )
   {
@@ -79,15 +79,15 @@ LABEL_7:
     v22 = (unsigned __int8)*a2;
     if ( (char *)v21 == (char *)IppAddUdpEspHeader )
     {
-      v23 = IppAddUdpEspHeader(a5, a9, (__int64)NetBuffer);
+      v23 = IppAddUdpEspHeader(a5, a9, NetBuffer);
     }
     else if ( (char *)v21 == (char *)IppAddEspHeader )
     {
-      v23 = IppAddEspHeader(a5, a9, (__int64)NetBuffer, v22, a4);
+      v23 = IppAddEspHeader(a5, a9, NetBuffer, v22, a4);
     }
     else if ( (char *)v21 == (char *)Ipv6pAddHopByHopOptionsHeader )
     {
-      v23 = Ipv6pAddHopByHopOptionsHeader(a5, a9, (__int64)NetBuffer, v22);
+      v23 = Ipv6pAddHopByHopOptionsHeader(a5, a9, NetBuffer, v22);
     }
     else
     {

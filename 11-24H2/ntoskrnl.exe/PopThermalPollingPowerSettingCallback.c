@@ -19,6 +19,6 @@ __int64 PopThermalPollingPowerSettingCallback()
     v0 = 1;
   }
   PopThermalUpdateTimerPolicy(v0);
-  PopReleaseRwLock(&PopThermalLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopThermalLock);
   return 0LL;
 }

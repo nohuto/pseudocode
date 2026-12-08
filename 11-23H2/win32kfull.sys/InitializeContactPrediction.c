@@ -24,10 +24,10 @@ void __fastcall InitializeContactPrediction(
   __int64 v14[2]; // [rsp+38h] [rbp-10h] BYREF
   struct tagHID_POINTER_DEVICE_INFO *v15; // [rsp+90h] [rbp+48h] BYREF
   struct tagPOINT v16; // [rsp+98h] [rbp+50h] BYREF
-  __int64 v17; // [rsp+A0h] [rbp+58h] BYREF
+  struct tagPOINT v17; // [rsp+A0h] [rbp+58h] BYREF
   __int64 v18; // [rsp+A8h] [rbp+60h] BYREF
 
-  v17 = (__int64)a3;
+  v17 = a3;
   v16 = a2;
   v15 = a1;
   memset_0(a4, 0, 0x1B0uLL);
@@ -78,19 +78,19 @@ void __fastcall InitializeContactPrediction(
   {
     *((_QWORD *)a4 + 234) = gPredictorRLSExpoSmoothAlpha;
   }
-  v11 = (__int64)SHIDWORD(v17) << 32;
+  v11 = (__int64)v17.y << 32;
   *((_QWORD *)a4 + 269) = v11;
   *((_QWORD *)a4 + 273) = v11;
-  v17 = gPredictorRLSLambdaLearningRate;
+  v17 = (struct tagPOINT)gPredictorRLSLambdaLearningRate;
   v15 = (struct tagHID_POINTER_DEVICE_INFO *)gPredictorRLSLambdaMax;
   v18 = gPredictorRLSLambdaMin;
   v14[0] = gPredictorRLSDelta;
   *((_QWORD *)a4 + 277) = 0LL;
-  Prediction::tagRlsFilter::vInit((__int64 *)a4 + 162, v14, &v18, (__int64 *)&v15, &v17);
+  Prediction::tagRlsFilter::vInit((__int64 *)a4 + 162, v14, &v18, (__int64 *)&v15, (__int64 *)&v17);
   *((_OWORD *)a4 + 114) = 0LL;
   *((_OWORD *)a4 + 115) = 0LL;
   *((_OWORD *)a4 + 119) = 0LL;
-  if ( (__int64 *)((char *)a4 + 1904) != &v17 )
+  if ( (struct tagPOINT *)((char *)a4 + 1904) != &v17 )
   {
     *((_QWORD *)a4 + 238) = gPredictorRLSExpoSmoothAlpha;
   }
@@ -106,7 +106,7 @@ void __fastcall InitializeContactPrediction(
   *((_DWORD *)a4 + 480) = 3;
   memset_0((char *)a4 + 2012, 0, 0x54uLL);
   *((_DWORD *)a4 + 502) = 3;
-  LODWORD(v17) = 0;
+  v17.x = 0;
   v16 = 0LL;
   v15 = 0LL;
   Prediction::tagRlsFilter::Filter(a4, &v18, (__int64)&v15, (__int64)&v16, &v17);

@@ -82,7 +82,7 @@ __int64 __fastcall CmpCheckValueList(
   unsigned int v54; // eax
   unsigned int v55; // ecx
   __int64 v56; // rbx
-  __int64 v57; // rcx
+  ULONG_PTR v57; // rcx
   unsigned __int64 CellFlat; // rax
   unsigned __int64 v59; // rsi
   unsigned __int64 CellPaged; // rax
@@ -111,13 +111,13 @@ __int64 __fastcall CmpCheckValueList(
   int v83; // r9d
   int v84; // eax
   unsigned int *v85; // rdx
-  __int64 v86; // rcx
+  ULONG_PTR v86; // rcx
   int v88; // ebx
   ULONG_PTR v89; // rbx
   unsigned __int64 v90; // rax
   int *v91; // r8
   int v92; // edi
-  __int16 v93; // ax
+  unsigned __int16 v93; // ax
   int v94; // eax
   int v95; // eax
   __int64 v96; // rax
@@ -141,7 +141,7 @@ __int64 __fastcall CmpCheckValueList(
   unsigned int v114[2]; // [rsp+78h] [rbp-21h] BYREF
   unsigned int v115[2]; // [rsp+80h] [rbp-19h] BYREF
   unsigned int v116[2]; // [rsp+88h] [rbp-11h] BYREF
-  __int128 v117; // [rsp+90h] [rbp-9h] BYREF
+  UNICODE_STRING v117; // [rsp+90h] [rbp-9h] BYREF
   __int64 v119; // [rsp+F0h] [rbp+57h]
   unsigned int v120; // [rsp+F8h] [rbp+5Fh]
 
@@ -566,14 +566,14 @@ LABEL_110:
       v93 = v32[1];
       if ( (v32[8] & 1) != 0 )
       {
-        v94 = CmpCompareCompressedName((__int64)&CmSymbolicLinkValueName, (unsigned __int8 *)v32 + 20, v32[1], 0);
+        v94 = CmpCompareCompressedName(&CmSymbolicLinkValueName, (unsigned __int8 *)v32 + 20, v32[1], 0);
       }
       else
       {
-        *((_QWORD *)&v117 + 1) = v32 + 10;
-        LOWORD(v117) = v93;
-        WORD1(v117) = v93;
-        v94 = CmpCompareUnicodeString((__int64)&CmSymbolicLinkValueName, (__int64)&v117, 0);
+        v117.Buffer = v32 + 10;
+        v117.Length = v93;
+        v117.MaximumLength = v93;
+        v94 = CmpCompareUnicodeString(&CmSymbolicLinkValueName, &v117, 0);
       }
       if ( v94 )
       {

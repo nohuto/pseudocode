@@ -48,7 +48,7 @@ __int64 __fastcall TxfMakeRmLive(_LIST_ENTRY *a1, __int64 a2)
   int v20; // eax
   unsigned int v21; // esi
   __int64 v22; // rdx
-  __int64 v23; // rcx
+  _LIST_ENTRY *v23; // rcx
   __int64 v24; // r8
   __int64 v25; // r9
   unsigned int v26; // r9d
@@ -220,17 +220,17 @@ LABEL_22:
   v20 = TxfSetupImplicitTransaction(a2);
   v21 = v20;
   v22 = a2;
-  v23 = (__int64)a1;
+  v23 = a1;
   if ( v20 < 0 )
   {
     v26 = 2650708;
 LABEL_30:
-    TxfHardErrorFcn(v23, v22, v20, v26);
+    TxfHardErrorFcn((__int64)v23, v22, v20, v26);
     return v21;
   }
   v20 = TxfScanForHighestTxfFileId(a1, a2);
   v21 = v20;
-  v23 = (__int64)a1;
+  v23 = a1;
   if ( v20 < 0 )
   {
     v26 = 2650717;

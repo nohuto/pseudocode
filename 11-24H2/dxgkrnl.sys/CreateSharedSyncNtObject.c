@@ -31,7 +31,7 @@ __int64 __fastcall CreateSharedSyncNtObject(
   int v7; // ebx
   __int64 v8; // r12
   struct DXGPROCESS *Current; // r15
-  struct DXGDEVICESYNCOBJECT *v12; // r13
+  DXGSYNCOBJECT **v12; // r13
   struct DXGGLOBAL *Global; // rax
   __int64 v14; // rcx
   __int64 v15; // r9
@@ -99,10 +99,10 @@ __int64 __fastcall CreateSharedSyncNtObject(
           {
             if ( v19 == 11 )
             {
-              v12 = *(struct DXGDEVICESYNCOBJECT **)(v18 + 16LL * v17);
+              v12 = *(DXGSYNCOBJECT ***)(v18 + 16LL * v17);
               if ( v12 )
               {
-                a4 = (DXGSYNCOBJECT *)*((_QWORD *)v12 + 4);
+                a4 = v12[4];
 LABEL_11:
                 if ( !a4 )
                 {
@@ -266,7 +266,7 @@ LABEL_19:
                        Current,
                        v8,
                        a4,
-                       v12,
+                       (struct DXGDEVICESYNCOBJECT *)v12,
                        0LL);
     v21[2] = NtSharedObject;
     if ( !NtSharedObject )

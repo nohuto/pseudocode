@@ -8,26 +8,26 @@
  *     SetFlagInterlocked
  */
 
-void __fastcall NtfsSetFileObject(__int64 a1, _QWORD *a2, int a3, __int64 a4, __int64 a5)
+void __fastcall NtfsSetFileObject(__int64 a1, PFILE_OBJECT a2, int a3, __int64 a4, __int64 a5)
 {
-  _DWORD *v8; // rdx
+  ULONG *p_Flags; // rdx
   __int64 v9; // rax
   __int64 v10; // rax
   __int64 v11; // rcx
-  _QWORD *v12; // rax
+  __int64 v12; // rax
   PVOID *v13; // rdi
   __int64 v14; // rax
   char v15; // al
   __int64 v16; // rcx
 
-  a2[3] = a4;
-  a2[4] = a5;
-  a2[2] = *(_QWORD *)(*(_QWORD *)(a4 + 192) + 248LL);
-  a2[5] = 0LL;
-  v8 = a2 + 10;
+  a2->FsContext = (PVOID)a4;
+  a2->FsContext2 = (PVOID)a5;
+  a2->Vpb = *(PVPB *)(*(_QWORD *)(a4 + 192) + 248LL);
+  a2->SectionObjectPointer = 0LL;
+  p_Flags = &a2->Flags;
   if ( a3 == 4 )
   {
-    *v8 |= 0x400000u;
+    *p_Flags |= 0x400000u;
   }
   if ( a5 )
   {
@@ -73,7 +73,7 @@ void __fastcall NtfsSetFileObject(__int64 a1, _QWORD *a2, int a3, __int64 a4, __
       v9 = *(_QWORD *)(a5 + 80);
       if ( v9 && *(_DWORD *)(v9 + 36) )
       {
-        a2[5] = *(_QWORD *)(*(_QWORD *)(v9 + 8) + 24LL) + 16LL;
+        a2->SectionObjectPointer = (PSECTION_OBJECT_POINTERS)(*(_QWORD *)(*(_QWORD *)(v9 + 8) + 24LL) + 16LL);
       }
       else if ( *(int *)(a5 + 4) >= 0 )
       {
@@ -94,10 +94,10 @@ void __fastcall NtfsSetFileObject(__int64 a1, _QWORD *a2, int a3, __int64 a4, __
             *(_DWORD *)(**(_QWORD **)(*(_QWORD *)(a4 + 528) + 112LL) + 68LL) = 0;
             *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a4 + 528) + 112LL) + 8LL) = a4;
           }
-          v12 = *(_QWORD **)(*(_QWORD *)(a4 + 528) + 112LL);
+          v12 = *(_QWORD *)(*(_QWORD *)(a4 + 528) + 112LL);
           if ( v12 )
           {
-            a2[5] = *v12 + 16LL;
+            a2->SectionObjectPointer = (PSECTION_OBJECT_POINTERS)(*(_QWORD *)v12 + 16LL);
             if ( (*(_DWORD *)(*(_QWORD *)(a4 + 184) + 4LL) & 4) == 0 )
             {
               _InterlockedIncrement((volatile signed __int32 *)(**(_QWORD **)(*(_QWORD *)(a4 + 528) + 112LL) + 64LL));
@@ -108,9 +108,9 @@ void __fastcall NtfsSetFileObject(__int64 a1, _QWORD *a2, int a3, __int64 a4, __
         }
       }
     }
-    if ( !a2[5] )
+    if ( !a2->SectionObjectPointer )
     {
-      a2[5] = *(_QWORD *)(a4 + 288) + 16LL;
+      a2->SectionObjectPointer = (PSECTION_OBJECT_POINTERS)(*(_QWORD *)(a4 + 288) + 16LL);
       if ( (*(_DWORD *)(*(_QWORD *)(a4 + 184) + 4LL) & 4) == 0 )
       {
         _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(a4 + 288) + 64LL));
@@ -123,10 +123,10 @@ void __fastcall NtfsSetFileObject(__int64 a1, _QWORD *a2, int a3, __int64 a4, __
         }
       }
     }
-    v8 = a2 + 10;
+    p_Flags = &a2->Flags;
   }
   if ( (*(_DWORD *)(a4 + 512) & 0x100) != 0 )
   {
-    *v8 |= 0x8000u;
+    *p_Flags |= 0x8000u;
   }
 }

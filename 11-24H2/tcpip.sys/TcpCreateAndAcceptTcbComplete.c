@@ -34,12 +34,12 @@ void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, __int64 a2, __in
   int v10; // eax
   unsigned __int64 v11; // rcx
   PKSPIN_LOCK *v12; // rax
-  PKSPIN_LOCK v13; // rsi
+  _DWORD *v13; // rsi
   int v14; // r14d
   KSPIN_LOCK *v15; // r12
   __int64 v16; // r14
   unsigned __int8 v17; // cf
-  KSPIN_LOCK v18; // rax
+  __int64 v18; // rax
   int v19; // edi
   ADDRESS_FAMILY v20; // si
   ADDRESS_FAMILY v21; // r13
@@ -52,7 +52,7 @@ void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, __int64 a2, __in
   UCHAR v28; // al
   __int64 v29; // r8
   unsigned int *v30; // r8
-  KSPIN_LOCK v31; // r10
+  __int64 v31; // r10
   ADDRESS_FAMILY v32; // r13
   char v33; // r15
   ADDRESS_FAMILY v34; // di
@@ -78,8 +78,8 @@ void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, __int64 a2, __in
   __int64 v54; // [rsp+C0h] [rbp-40h]
   __int64 (__fastcall **v55)(); // [rsp+C8h] [rbp-38h]
   __int64 v56; // [rsp+D0h] [rbp-30h]
-  KSPIN_LOCK v57; // [rsp+D8h] [rbp-28h]
-  KSPIN_LOCK v58; // [rsp+E0h] [rbp-20h]
+  __int64 v57; // [rsp+D8h] [rbp-28h]
+  __int64 v58; // [rsp+E0h] [rbp-20h]
   int v59; // [rsp+E8h] [rbp-18h]
   int v60; // [rsp+ECh] [rbp-14h]
   GUID v61; // [rsp+F0h] [rbp-10h] BYREF
@@ -147,7 +147,7 @@ void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, __int64 a2, __in
     *(_DWORD *)(SpinLock + 808) &= 0xFFFFFFE7;
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   }
-  v13 = (PKSPIN_LOCK)(SpinLock + 120);
+  v13 = (_DWORD *)(SpinLock + 120);
   *(_DWORD *)(SpinLock + 120) |= 0x100000u;
   v63 = 0;
   *(_QWORD *)(SpinLock + 552) = &v63;
@@ -216,7 +216,7 @@ void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, __int64 a2, __in
     if ( dword_140229424 && (!TcpipTraceFiltersExist || *(char *)(SpinLock + 804) < 0) && (unk_1402339C1 & 1) != 0 )
     {
       v31 = *(_QWORD *)(SpinLock + 24);
-      if ( (*(_DWORD *)v13 & 8) != 0 )
+      if ( (*v13 & 8) != 0 )
       {
         v32 = 23;
         v33 = 1;
@@ -230,7 +230,7 @@ void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, __int64 a2, __in
       }
       v35 = InetFormatSockAddrAtDispatchLevel(
               *(_WORD *)(v31 + 24),
-              (*(_DWORD *)v13 & 8) != 0,
+              (*v13 & 8) != 0,
               1,
               *(const IN_ADDR **)(*(_QWORD *)(SpinLock + 32) + 16LL),
               *(SCOPE_ID *)(*(_QWORD *)(SpinLock + 32) + 8LL),
@@ -281,7 +281,7 @@ void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, __int64 a2, __in
     *(_QWORD *)(SpinLock + 96) = v58;
     if ( dword_140229424 && (!TcpipTraceFiltersExist || *(char *)(SpinLock + 804) < 0) && (unk_1402339C1 & 1) != 0 )
     {
-      v19 = *(_DWORD *)v13 & 8;
+      v19 = *v13 & 8;
       if ( v19 )
       {
         v21 = 23;

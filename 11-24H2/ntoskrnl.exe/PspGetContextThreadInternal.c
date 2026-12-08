@@ -28,50 +28,46 @@
  *     RtlpWriteExtendedContext
  */
 
-int __fastcall PspGetContextThreadInternal(__int64 a1, __int64 a2, char a3, char a4, char a5)
+int __fastcall PspGetContextThreadInternal(struct _KTHREAD *a1, __int64 a2, char a3, char a4, char a5)
 {
   struct _KTHREAD *CurrentThread; // rdi
   int result; // eax
   PCONTEXT_EX v11; // r14
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  bool v16; // zf
-  ULONG v17; // r12d
-  unsigned __int64 v18; // rcx
-  unsigned __int64 v19; // rcx
-  void *v20; // rsp
-  void *v21; // rsp
-  __int64 v22; // rcx
-  __int64 v23; // rax
+  bool v12; // zf
+  ULONG v13; // r12d
+  unsigned __int64 v14; // rcx
+  unsigned __int64 v15; // rcx
+  void *v16; // rsp
+  void *v17; // rsp
+  __int64 v18; // rcx
+  __int64 v19; // rax
   ULONG ContextFlags; // [rsp+40h] [rbp+0h] BYREF
   ULONG ContextLength; // [rsp+44h] [rbp+4h] BYREF
   PCONTEXT_EX ContextEx; // [rsp+48h] [rbp+8h] BYREF
-  _BYTE v27[64]; // [rsp+50h] [rbp+10h] BYREF
-  __int64 v28; // [rsp+90h] [rbp+50h] BYREF
-  __int64 v29; // [rsp+98h] [rbp+58h] BYREF
-  char v30; // [rsp+A8h] [rbp+68h]
-  _BYTE v31[3]; // [rsp+A9h] [rbp+69h] BYREF
-  int v32; // [rsp+ACh] [rbp+6Ch]
+  _BYTE v23[64]; // [rsp+50h] [rbp+10h] BYREF
+  __int64 v24; // [rsp+90h] [rbp+50h] BYREF
+  struct _KTHREAD *v25; // [rsp+98h] [rbp+58h] BYREF
+  char v26; // [rsp+A8h] [rbp+68h]
+  _BYTE v27[3]; // [rsp+A9h] [rbp+69h] BYREF
+  int v28; // [rsp+ACh] [rbp+6Ch]
   _KEVENT Event; // [rsp+B0h] [rbp+70h] BYREF
-  ULONG *p_ContextFlags; // [rsp+C8h] [rbp+88h]
-  _OWORD v35[2]; // [rsp+1D0h] [rbp+190h] BYREF
+  char *p_ContextFlags; // [rsp+C8h] [rbp+88h]
+  _OWORD v31[2]; // [rsp+1D0h] [rbp+190h] BYREF
 
   ContextEx = 0LL;
-  memset_0(v27, 0, 0x58uLL);
-  memset_0(v31, 0, 0x127uLL);
+  memset_0(v23, 0, 0x58uLL);
+  memset_0(v27, 0, 0x127uLL);
   ContextLength = 0;
-  memset(v35, 0, sizeof(v35));
+  memset(v31, 0, sizeof(v31));
   CurrentThread = KeGetCurrentThread();
   if ( a3 )
   {
-    v23 = a2 + 48;
+    v19 = a2 + 48;
     if ( (unsigned __int64)(a2 + 48) >= 0x7FFFFFFF0000LL )
     {
-      v23 = 0x7FFFFFFF0000LL;
+      v19 = 0x7FFFFFFF0000LL;
     }
-    ContextFlags = *(_DWORD *)v23;
+    ContextFlags = *(_DWORD *)v19;
   }
   else
   {
@@ -82,29 +78,29 @@ int __fastcall PspGetContextThreadInternal(__int64 a1, __int64 a2, char a3, char
   {
     if ( a3 )
     {
-      v17 = ContextFlags;
+      v13 = ContextFlags;
       result = RtlGetExtendedContextLength(ContextFlags, &ContextLength);
       if ( result < 0 )
       {
         return result;
       }
-      v18 = ContextLength + 15LL;
-      if ( v18 <= ContextLength )
+      v14 = ContextLength + 15LL;
+      if ( v14 <= ContextLength )
       {
-        v18 = 0xFFFFFFFFFFFFFF0LL;
+        v14 = 0xFFFFFFFFFFFFFF0LL;
       }
-      v19 = v18 & 0xFFFFFFFFFFFFFFF0uLL;
-      v20 = alloca(v19);
-      v21 = alloca(v19);
-      p_ContextFlags = &ContextFlags;
-      result = RtlInitializeExtendedContext((PCONTEXT)&ContextFlags, v17, &ContextEx);
+      v15 = v14 & 0xFFFFFFFFFFFFFFF0uLL;
+      v16 = alloca(v15);
+      v17 = alloca(v15);
+      p_ContextFlags = (char *)&ContextFlags;
+      result = RtlInitializeExtendedContext((PCONTEXT)&ContextFlags, v13, &ContextEx);
       if ( result < 0 )
       {
         return result;
       }
       v11 = ContextEx;
-      p_ContextFlags = (ULONG *)&ContextEx[-39].XState;
-      result = RtlpReadExtendedContext(v22, 0, (__int64)ContextEx, v17, a2, (int *)v35);
+      p_ContextFlags = (char *)&ContextEx[-39].XState;
+      result = RtlpReadExtendedContext(v18, 0, ContextEx, v13, a2, (int *)v31);
       if ( result < 0 )
       {
         return result;
@@ -112,45 +108,50 @@ int __fastcall PspGetContextThreadInternal(__int64 a1, __int64 a2, char a3, char
     }
     else
     {
-      p_ContextFlags = (ULONG *)a2;
+      p_ContextFlags = (char *)a2;
       v11 = (PCONTEXT_EX)(a2 + 1232);
     }
-    if ( a4 && (*(_DWORD *)(a1 + 116) & 0x400) != 0 )
+    if ( a4 && (a1->MiscFlags & 0x400) != 0 )
     {
       return -1073741776;
     }
     else
     {
-      v30 = a4;
-      if ( (struct _KTHREAD *)a1 == CurrentThread )
+      v26 = a4;
+      if ( a1 == CurrentThread )
       {
-        v28 = 0LL;
-        v29 = a1;
-        v31[0] = v31[0] & 0xFC | (2 * (a5 & 1));
+        v24 = 0LL;
+        v25 = a1;
+        v27[0] = v27[0] & 0xFC | (2 * (a5 & 1));
         --CurrentThread->SpecialApcDisable;
-        PspGetSetContextSpecialApc((__int64)v27, 0LL, 0LL, &v28, (__int64)&v29);
-        v16 = CurrentThread->SpecialApcDisable++ == -1;
-        if ( v16
+        PspGetSetContextSpecialApc((__int64)v23, 0LL, 0LL, &v24, (__int64)&v25);
+        v12 = CurrentThread->SpecialApcDisable++ == -1;
+        if ( v12
           && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
         {
-          KiCheckForKernelApcDelivery(v13, v12, v14, v15);
+          KiCheckForKernelApcDelivery();
         }
       }
       else
       {
-        v31[0] = v31[0] & 0xFD | (2 * (a5 & 1)) | 1;
+        v27[0] = v27[0] & 0xFD | (2 * (a5 & 1)) | 1;
         KeInitializeEvent(&Event, NotificationEvent, 0);
-        KeInitializeApc((__int64)v27, a1, 0, (__int64)PspGetSetContextSpecialApc, 0LL, 0LL, 0, 0LL);
-        if ( !(unsigned __int8)KeInsertQueueApc((__int64)v27, 0LL, a1, 2LL) )
+        KeInitializeApc((__int64)v23, a1, 0, (__int64)PspGetSetContextSpecialApc, 0LL, 0LL, 0, 0LL);
+        if ( !(unsigned __int8)KeInsertQueueApc((__int64)v23, 0LL, (__int64)a1, 2LL) )
         {
           return -1073741823;
         }
         KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
       }
-      result = v32;
-      if ( v32 >= 0 && p_ContextFlags != (ULONG *)a2 )
+      result = v28;
+      if ( v28 >= 0 && p_ContextFlags != (char *)a2 )
       {
-        return RtlpWriteExtendedContext((unsigned int)v32, a2 + 1232, v35, p_ContextFlags[12], (__int64)v11);
+        return RtlpWriteExtendedContext(
+                 (unsigned int)v28,
+                 a2 + 1232,
+                 v31,
+                 *((_DWORD *)p_ContextFlags + 12),
+                 (__int64)v11);
       }
     }
   }

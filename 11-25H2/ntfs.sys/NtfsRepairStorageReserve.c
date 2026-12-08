@@ -341,7 +341,7 @@ LABEL_86:
     v37 = NtfsIterateMft(
             a1,
             v9,
-            (__int64 *)(v9 + 11528),
+            (_LIST_ENTRY *)(v9 + 11528),
             0,
             (__int64 (__fastcall *)(_LIST_ENTRY *, __int64, __int64))NtfsRepairStorageReserveWorker,
             (__int64)&v71);

@@ -99,7 +99,7 @@ __int64 __fastcall MiValidateInPage(__int64 a1)
         v36 = *v8;
         v37 = *(_DWORD *)(v7 + 56) & 0xFFFLL;
         v45 = 0;
-        v38 = MiMapPageInHyperSpaceWorker(v36, &v45, 0x80000000LL);
+        v38 = MiMapPageInHyperSpaceWorker(v36, &v45, 0x80000000);
         memset_0((void *)(v37 + v38), 0, 4096 - v37);
         MiUnmapPageInHyperSpaceWorker(v38, v45, 0x80000000);
         v6 = (__int64)v42;

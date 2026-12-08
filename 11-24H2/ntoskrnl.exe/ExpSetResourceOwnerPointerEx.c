@@ -25,13 +25,13 @@ void __fastcall ExpSetResourceOwnerPointerEx(ULONG_PTR BugCheckParameter1, ULONG
   unsigned __int8 CurrentIrql; // di
   _QWORD *v11; // rdx
   __int64 v12; // rax
-  __int64 v13; // rsi
+  ULONG_PTR v13; // rsi
   __int64 v14; // rsi
   unsigned __int64 v15; // rdx
   unsigned __int64 v16; // rcx
   unsigned int v17; // ecx
   __int64 v18; // rax
-  __int64 v19; // rdi
+  ULONG_PTR v19; // rdi
   unsigned __int64 v20; // rdx
   __int64 v21; // rdi
   unsigned __int64 v22; // rcx
@@ -79,7 +79,7 @@ void __fastcall ExpSetResourceOwnerPointerEx(ULONG_PTR BugCheckParameter1, ULONG
   }
   if ( *(char *)(BugCheckParameter1 + 26) < 0 )
   {
-    if ( ExpResourceEnforcesOwnershipTransfer(BugCheckParameter1)
+    if ( ExpResourceEnforcesOwnershipTransfer((PERESOURCE)BugCheckParameter1)
       && *(_QWORD *)(BugCheckParameter1 + 48) != CurrentThread )
     {
       KeBugCheckEx(0xE3u, BugCheckParameter1, CurrentThread, *(_QWORD *)(BugCheckParameter1 + 16), 5uLL);

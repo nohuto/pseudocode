@@ -47,8 +47,8 @@ void __fastcall COpenWithMenu::~COpenWithMenu(COpenWithMenu *this)
     }
     DPA_Destroy(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 11);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 11);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
   CoTaskMemFree(*((LPVOID *)this + 12));
   v3 = (HMENU)*((_QWORD *)this + 7);
   if ( v3 )
@@ -62,5 +62,5 @@ void __fastcall COpenWithMenu::~COpenWithMenu(COpenWithMenu *this)
   }
   COpenWithArray::~COpenWithArray((struct _DPA **)this + 9);
   *((_QWORD *)this + 2) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
 }

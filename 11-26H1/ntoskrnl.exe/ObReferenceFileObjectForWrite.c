@@ -72,14 +72,14 @@ __int64 __fastcall ObReferenceFileObjectForWrite(ULONG_PTR BugCheckParameter1, c
   if ( (v6 & 0x3FC) == 0
     || (v10 = (__int64 *)ExpLookupHandleTableEntry((unsigned int *)KernelTime, v6), (v11 = v10) == 0LL) )
   {
-LABEL_44:
+LABEL_43:
     if ( v6 )
     {
       ExHandleLogBadReference(KernelTime, v6, KeGetCurrentThread()->PreviousMode);
     }
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     v24 = -1073741816;
-    goto LABEL_37;
+    goto LABEL_36;
   }
   _m_prefetchw(v10);
   v12 = *v10;
@@ -103,7 +103,7 @@ LABEL_10:
           }
           if ( !v25 )
           {
-            goto LABEL_44;
+            goto LABEL_43;
           }
           ExpBlockOnLockedHandleEntry(KernelTime, v11, v25);
         }
@@ -163,58 +163,62 @@ LABEL_20:
   }
   HandlePointer = ExGetHandlePointer((__int64 *)&v30);
 LABEL_21:
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   if ( ObpTraceFlags )
   {
     ObpPushStackInfo(HandlePointer, 1, 0x746C6644u);
   }
   v19 = (void *)(HandlePointer + 48);
-  if ( (POBJECT_TYPE *)ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *(_BYTE *)(HandlePointer + 24) ^ BYTE1(HandlePointer))] != IoFileObjectType )
+  if ( (POBJECT_TYPE *)ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *(_BYTE *)(HandlePointer + 24) ^ BYTE1(HandlePointer))] == IoFileObjectType )
+  {
+    v20 = a4;
+    v21 = 6;
+    if ( (*(_DWORD *)(HandlePointer + 128) & 0x80u) != 0 )
+    {
+      v21 = 2;
+    }
+    v22 = v12 >> 17;
+    v31 = v21;
+    v23 = v22 & 7;
+    a4[1] = v13 & 0x1FFFFFF;
+    if ( (v13 & 0x2000000) == 0 )
+    {
+      v23 = v22;
+    }
+    *a4 = v23 & 7;
+    if ( (v13 & 0x1FFFFFF & (unsigned int)v21) != 0 )
+    {
+      if ( !a2 )
+      {
+        goto LABEL_32;
+      }
+      if ( !ObpHandlesToObjectAreRevoked(HandlePointer) )
+      {
+        v21 = v31;
+        v20 = a4;
+LABEL_32:
+        if ( (*v20 & 4) == 0 || !a2 || ObpAuditObjectAccess(KernelTime, v6, v11, HandlePointer, v21) )
+        {
+          *a3 = v19;
+          return 0LL;
+        }
+        v24 = -1073741816;
+        goto LABEL_35;
+      }
+      v24 = -1073700858;
+    }
+    else
+    {
+      v24 = -1073741790;
+    }
+  }
+  else
   {
     v24 = -1073741788;
-    goto LABEL_36;
   }
-  v20 = a4;
-  v21 = 6;
-  if ( (*(_DWORD *)(HandlePointer + 128) & 0x80u) != 0 )
-  {
-    v21 = 2;
-  }
-  v22 = v12 >> 17;
-  v31 = v21;
-  v23 = v22 & 7;
-  a4[1] = v13 & 0x1FFFFFF;
-  if ( (v13 & 0x2000000) == 0 )
-  {
-    v23 = v22;
-  }
-  *a4 = v23 & 7;
-  if ( (v13 & 0x1FFFFFF & (unsigned int)v21) == 0 )
-  {
-    v24 = -1073741790;
-    goto LABEL_36;
-  }
-  if ( a2 )
-  {
-    if ( !ObpHandlesToObjectAreRevoked(HandlePointer) )
-    {
-      v21 = v31;
-      v20 = a4;
-      goto LABEL_32;
-    }
-    v24 = -1073700858;
+LABEL_35:
+  ObfDereferenceObject(v19);
 LABEL_36:
-    ObfDereferenceObject(v19);
-LABEL_37:
-    *a3 = 0LL;
-    return v24;
-  }
-LABEL_32:
-  if ( (*v20 & 4) != 0 && a2 && !ObpAuditObjectAccess(KernelTime, v6, v11, HandlePointer, v21) )
-  {
-    v24 = -1073741816;
-    goto LABEL_36;
-  }
-  *a3 = v19;
-  return 0LL;
+  *a3 = 0LL;
+  return v24;
 }

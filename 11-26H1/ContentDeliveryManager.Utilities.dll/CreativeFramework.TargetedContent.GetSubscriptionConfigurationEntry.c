@@ -16,7 +16,7 @@ __int64 __fastcall CreativeFramework::TargetedContent::GetSubscriptionConfigurat
   _QWORD *v3; // rax
   __int64 v4; // rdx
   _QWORD *v5; // rcx
-  wchar_t **i; // rdi
+  char *i; // rdi
   int v7; // eax
   _BYTE v9[24]; // [rsp+20h] [rbp-28h] BYREF
   _QWORD *v10; // [rsp+38h] [rbp-10h]
@@ -37,13 +37,13 @@ __int64 __fastcall CreativeFramework::TargetedContent::GetSubscriptionConfigurat
   v3[1] = &v11;
   v3[2] = a1;
   v10 = v3;
-  for ( i = off_18017F210; i != (wchar_t **)&unk_18017F490; i += 5 )
+  for ( i = (char *)off_18017F210; i != byte_18017F490; i += 40 )
   {
     if ( !v5 )
     {
       std::_Xbad_function_call();
     }
-    if ( !(*(unsigned __int8 (__fastcall **)(_QWORD *, wchar_t **))(*v5 + 16LL))(v5, i) )
+    if ( !(*(unsigned __int8 (__fastcall **)(_QWORD *, char *))(*v5 + 16LL))(v5, i) )
     {
       break;
     }

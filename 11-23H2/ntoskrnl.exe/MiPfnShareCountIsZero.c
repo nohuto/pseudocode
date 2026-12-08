@@ -31,90 +31,91 @@ __int64 __fastcall MiPfnShareCountIsZero(ULONG_PTR a1, unsigned __int64 a2)
   __int64 v6; // rcx
   __int64 v7; // rax
   char v8; // al
-  unsigned __int64 v9; // rax
+  __int16 v9; // dx
+  unsigned __int64 v10; // rax
   unsigned __int64 UltraMapping; // r8
-  __int64 v12; // rdi
-  _QWORD *v13; // r12
-  __int64 v14; // r11
-  __int64 v15; // r15
-  int v16; // r8d
-  __int64 v17; // rdx
-  int v18; // eax
+  __int64 v13; // rdi
+  _QWORD *v14; // r12
+  __int64 v15; // r11
+  __int64 v16; // r15
+  int v17; // r8d
+  __int64 v18; // rdx
+  int v19; // eax
   unsigned __int64 ValidPte; // rbx
-  _QWORD *MmInternal; // rbp
-  unsigned __int64 *v21; // rcx
-  __int64 v22; // r9
-  __int64 v23; // rax
-  char v24; // al
-  __int64 v25; // rbx
-  char v26; // al
+  unsigned __int64 *MmInternal; // rbp
+  unsigned __int64 *v22; // rcx
+  __int64 v23; // r9
+  __int64 v24; // rax
+  char v25; // al
+  __int64 v26; // rbx
   char v27; // al
-  __int64 v28; // [rsp+70h] [rbp+8h]
-  __int64 v29; // [rsp+80h] [rbp+18h] BYREF
+  char v28; // al
+  __int64 v29; // [rsp+70h] [rbp+8h]
+  __int64 v30; // [rsp+80h] [rbp+18h] BYREF
 
   v2 = (_QWORD *)(a1 + 16);
   if ( *(__int64 *)(a1 + 40) < 0 )
   {
     UltraMapping = 0LL;
-    v12 = *v2 >> 5;
-    v13 = (_QWORD *)a1;
-    v14 = 0LL;
-    v28 = 0LL;
+    v13 = *v2 >> 5;
+    v14 = (_QWORD *)a1;
+    v15 = 0LL;
+    v29 = 0LL;
     do
     {
-      v15 = ((unsigned int)v13[1] >> 3) & 0x1FF;
+      v16 = ((unsigned int)v14[1] >> 3) & 0x1FF;
       if ( !UltraMapping )
       {
-        v16 = 4;
-        v17 = v13[5] & 0xFFFFFFFFFFLL;
-        v18 = *(unsigned __int8 *)(48 * v17 - 0x220000000000LL + 34) >> 6;
-        if ( !v18 || v18 == 3 )
+        v17 = 4;
+        v18 = v14[5] & 0xFFFFFFFFFFLL;
+        v19 = *(unsigned __int8 *)(48 * v18 - 0x220000000000LL + 34) >> 6;
+        if ( !v19 || v19 == 3 )
         {
-          v16 = 12;
+          v17 = 12;
         }
-        else if ( v18 == 2 )
+        else if ( v19 == 2 )
         {
-          v16 = 28;
+          v17 = 28;
         }
-        ValidPte = MiMakeValidPte(0LL, v17, v16 | 0xA0000000);
-        MmInternal = KeGetCurrentPrcb()->MmInternal;
-        UltraMapping = MiGetUltraMapping(MmInternal + 1556, 3LL, 1LL);
-        v14 = v28;
-        v21 = (unsigned __int64 *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-        MmInternal[1543] = v21;
-        *v21 = ValidPte;
+        ValidPte = MiMakeValidPte(0LL, v18, v17 | 0xA0000000);
+        MmInternal = (unsigned __int64 *)KeGetCurrentPrcb()->MmInternal;
+        UltraMapping = MiGetUltraMapping(MmInternal + 1556, 3u, 1LL, 0);
+        v15 = v29;
+        v22 = (unsigned __int64 *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+        MmInternal[1543] = (unsigned __int64)v22;
+        *v22 = ValidPte;
       }
-      v22 = (*(_QWORD *)(UltraMapping + 8 * v15) >> 12) & 0xFFFFFFFFFFLL;
-      if ( (_QWORD *)(48 * v22 - 0x220000000000LL) != v13 )
+      v23 = (*(_QWORD *)(UltraMapping + 8 * v16) >> 12) & 0xFFFFFFFFFFLL;
+      if ( (_QWORD *)(48 * v23 - 0x220000000000LL) != v14 )
       {
         KeBugCheckEx(
           0x4Eu,
           6uLL,
-          0xAAAAAAAAAAAAAAABuLL * ((__int64)(v13 + 0x44000000000LL) >> 4),
-          v15 + UltraMapping,
-          *(_QWORD *)(UltraMapping + 8 * v15));
+          0xAAAAAAAAAAAAAAABuLL * ((__int64)(v14 + 0x44000000000LL) >> 4),
+          v16 + UltraMapping,
+          *(_QWORD *)(UltraMapping + 8 * v16));
       }
-      v23 = 32 * ((v22 << 7) | v12 & 0x1F | 0x40);
+      v24 = 32 * ((v23 << 7) | v13 & 0x1F | 0x40);
       if ( qword_140C65C00 )
       {
-        if ( (v23 & qword_140C65C00) != 0 )
+        if ( (v24 & qword_140C65C00) != 0 )
         {
-          v23 |= 0x10uLL;
+          v24 |= 0x10uLL;
         }
         else
         {
-          v23 |= qword_140C65C00;
+          v24 |= qword_140C65C00;
         }
       }
-      *(_QWORD *)(UltraMapping + 8 * v15) = v23;
-      v28 = ++v14;
-      if ( v14 == 1 )
+      *(_QWORD *)(UltraMapping + 8 * v16) = v24;
+      v29 = ++v15;
+      if ( v15 == 1 )
       {
         break;
       }
-      v13 = (_QWORD *)(48 * (*v13 & 0xFFFFFFFFFFLL) - 0x220000000000LL);
+      v14 = (_QWORD *)(48 * (*v14 & 0xFFFFFFFFFFLL) - 0x220000000000LL);
     }
-    while ( !v14 );
+    while ( !v15 );
     *((_QWORD *)KeGetCurrentPrcb()->MmInternal + 1543) = 0LL;
     *(_QWORD *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) = ZeroPte;
   }
@@ -123,25 +124,25 @@ __int64 __fastcall MiPfnShareCountIsZero(ULONG_PTR a1, unsigned __int64 a2)
   v6 = (v5 >> 62) & 1;
   if ( *(_WORD *)(a1 + 32) )
   {
-    v26 = *(_BYTE *)(a1 + 34);
+    v27 = *(_BYTE *)(a1 + 34);
     if ( (_DWORD)v6 )
     {
-      v27 = v26 | 7;
+      v28 = v27 | 7;
     }
-    else if ( (v26 & 0x10) != 0 )
+    else if ( (v27 & 0x10) != 0 )
     {
-      v27 = v26 & 0xF8 | 3;
+      v28 = v27 & 0xF8 | 3;
     }
-    else if ( (v26 & 8) != 0 )
+    else if ( (v27 & 8) != 0 )
     {
       v2 = (_QWORD *)(a1 + 16);
-      v27 = v26 & 0xF8 | 3;
+      v28 = v27 & 0xF8 | 3;
     }
     else
     {
-      v27 = v26 & 0xF8 | 2;
+      v28 = v27 & 0xF8 | 2;
     }
-    *(_BYTE *)(a1 + 34) = v27;
+    *(_BYTE *)(a1 + 34) = v28;
     if ( (*(_DWORD *)v2 & 0x400LL) == 0 && (unsigned int)MiGetPagingFileOffset((unsigned __int64)v2) )
     {
       *(_BYTE *)(*(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL)) + 715LL) = 1;
@@ -152,22 +153,22 @@ __int64 __fastcall MiPfnShareCountIsZero(ULONG_PTR a1, unsigned __int64 a2)
   {
     if ( (_DWORD)v6 )
     {
-      v24 = *(_BYTE *)(a1 + 35);
-      if ( (v24 & 0x10) != 0 )
+      v25 = *(_BYTE *)(a1 + 35);
+      if ( (v25 & 0x10) != 0 )
       {
-        *(_BYTE *)(a1 + 35) = v24 & 0xEF;
+        *(_BYTE *)(a1 + 35) = v25 & 0xEF;
       }
-      v25 = *(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL));
-      v29 = *v2;
-      if ( (v29 & 0x400) == 0 && ((v29 & 4) != 0 || (v29 & 2) != 0) )
+      v26 = *(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL));
+      v30 = *v2;
+      if ( (v30 & 0x400) == 0 && ((v30 & 4) != 0 || (v30 & 2) != 0) )
       {
-        v9 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v29);
-        if ( v9 )
+        v10 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v30);
+        if ( v10 )
         {
-          MiReleasePageFileInfo(v25, v9, 0);
+          MiReleasePageFileInfo(v26, v10, 0);
         }
       }
-      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4));
+      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4), 2);
     }
     else
     {
@@ -178,13 +179,26 @@ __int64 __fastcall MiPfnShareCountIsZero(ULONG_PTR a1, unsigned __int64 a2)
       }
       *v2 &= v7;
       v8 = *(_BYTE *)(a1 + 34);
-      if ( (v8 & 0x10) != 0 || (*(_BYTE *)(a1 + 34) = v8 & 0xF8 | 2, a2 <= 1) || (unsigned int)MiGetPfnPriority(a1) >= 5 )
+      if ( (v8 & 0x10) != 0 )
       {
-        MiInsertPageInList(a1);
+        v9 = 136;
+        if ( a2 != 1 )
+        {
+          v9 = 8;
+        }
+        MiInsertPageInList((PSLIST_ENTRY)a1, v9);
       }
       else
       {
-        MiInsertProtectedStandbyPage(a2, a1);
+        *(_BYTE *)(a1 + 34) = v8 & 0xF8 | 2;
+        if ( a2 <= 1 || (unsigned int)MiGetPfnPriority(a1) >= 5 )
+        {
+          MiInsertPageInList((PSLIST_ENTRY)a1, 4);
+        }
+        else
+        {
+          MiInsertProtectedStandbyPage(a2, a1);
+        }
       }
     }
     return 4LL;

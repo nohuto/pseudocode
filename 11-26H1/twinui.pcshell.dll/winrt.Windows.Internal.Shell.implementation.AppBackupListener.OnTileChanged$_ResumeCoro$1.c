@@ -58,7 +58,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       case 4:
         InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                           (__int64 **)a1 + 16,
-                          (_QWORD *)a1 + 5);
+                          (struct IUnknown *)a1 + 5);
         v7 = (winrt::hstring *)winrt::impl::consume_Windows_Foundation_IStringable<winrt::WindowsUdk::UI::StartScreen::TileId>::ToString(
                                  (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))InstanceAsync,
                                  (_QWORD *)a1 + 6);
@@ -81,7 +81,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
           v11 = winrt::hstring::hstring((winrt::hstring *)(a1 + 64), L"Change");
           v12 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                   (__int64 **)a1 + 16,
-                  (_QWORD *)a1 + 10);
+                  (struct IUnknown *)a1 + 10);
           winrt::Windows::Internal::Shell::implementation::AppBackupListener::BackupAppLevelTileAsync(
             *((_QWORD *)v2 + 14),
             v12,

@@ -24,7 +24,7 @@
 
 void __fastcall MmDeleteProcessAddressSpace(ULONG_PTR BugCheckParameter2)
 {
-  __int64 v1; // r14
+  _MMSUPPORT_FULL *v1; // r14
   ULONG_PTR v3; // r9
   char *v4; // rbx
   void *SharedVm; // rbx
@@ -44,7 +44,7 @@ void __fastcall MmDeleteProcessAddressSpace(ULONG_PTR BugCheckParameter2)
   _QWORD *v19; // rax
   void *v20; // rcx
 
-  v1 = BugCheckParameter2 + 1664;
+  v1 = (_MMSUPPORT_FULL *)(BugCheckParameter2 + 1664);
   MiUnlinkWorkingSet(BugCheckParameter2 + 1664, 0LL);
   v3 = *(_QWORD *)(BugCheckParameter2 + 1280);
   v4 = *(char **)(BugCheckParameter2 + 1544);
@@ -132,8 +132,8 @@ void __fastcall MmDeleteProcessAddressSpace(ULONG_PTR BugCheckParameter2)
     PspChangeJobMemoryUsageByProcess(2, 0xFFFFFFFFFFFFFFFCuLL, BugCheckParameter2, 0LL);
   }
   MiReturnCommit(ProcessPartition, 4 - v6);
-  MiDeletePxeSharedLocks(v1);
-  MiDeleteWorkingSetList(v1);
+  MiDeletePxeSharedLocks((__int64)v1);
+  MiDeleteWorkingSetList((__int64)v1);
   v13 = *(_QWORD **)(BugCheckParameter2 + 1368);
   if ( v13 )
   {

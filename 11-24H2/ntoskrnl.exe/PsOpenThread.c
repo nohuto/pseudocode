@@ -24,14 +24,14 @@
 __int64 __fastcall PsOpenThread(
         unsigned __int64 a1,
         int a2,
-        __int64 a3,
+        PCOBJECT_ATTRIBUTES a3,
         _OWORD *a4,
         char a5,
         KPROCESSOR_MODE AccessMode)
 {
   int v8; // r12d
   int v10; // r15d
-  __int64 v11; // rcx
+  unsigned __int64 v11; // rcx
   bool v12; // cl
   ULONG v13; // r13d
   char v14; // al
@@ -102,12 +102,12 @@ __int64 __fastcall PsOpenThread(
       v11 = a1;
     }
     *(_QWORD *)v11 = *(_QWORD *)v11;
-    if ( (a3 & 3) != 0 )
+    if ( ((unsigned __int8)a3 & 3) != 0 )
     {
       ExRaiseDatatypeMisalignment();
     }
-    v12 = *(_QWORD *)(a3 + 16) != 0LL;
-    v13 = *(_DWORD *)(a3 + 24) & 0x1DF2;
+    v12 = a3->ObjectName != 0LL;
+    v13 = a3->Attributes & 0x1DF2;
     HandleAttributes = v13;
     if ( a4 )
     {
@@ -126,13 +126,13 @@ __int64 __fastcall PsOpenThread(
   }
   else
   {
-    v12 = *(_QWORD *)(a3 + 16) != 0LL;
+    v12 = a3->ObjectName != 0LL;
     v15 = 73714;
     if ( AccessMode )
     {
       v15 = 7666;
     }
-    v13 = *(_DWORD *)(a3 + 24) & v15;
+    v13 = a3->Attributes & v15;
     HandleAttributes = v13;
     if ( a4 )
     {

@@ -38,12 +38,12 @@ void __fastcall XamlLauncherState::CompleteStartShowTelemetry(
   volatile int *v11; // rdx
   int v12; // edi
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  XamlLauncherState *v14; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v14; // [rsp+30h] [rbp+8h] BYREF
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort>::GetImpl'::`2'::impl)
     && tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)this + 124) )
   {
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)this + 124);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)this + 124);
   }
   wistd::unique_ptr<FocusHoldingTank,wistd::default_delete<FocusHoldingTank>>::reset(
     (FocusHoldingTank **)this + 139,
@@ -61,24 +61,24 @@ void __fastcall XamlLauncherState::CompleteStartShowTelemetry(
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort>::GetImpl'::`2'::impl)
     && tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)this + 124) )
   {
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)this + 124);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)this + 124);
   }
   if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)this + 125) )
   {
-    *((_QWORD *)this + 128) = *std::chrono::steady_clock::now((__int64 *)&v14);
-    v14 = this;
+    *((_QWORD *)this + 128) = *std::chrono::steady_clock::now(&v14);
+    v14.Ptr = this;
     Microsoft::WRL::ComPtr<XamlLauncherState>::InternalAddRef((__int64 *)&v14, v6);
-    v14 = this;
+    v14.Ptr = this;
     Microsoft::WRL::ComPtr<XamlLauncherState>::InternalAddRef((__int64 *)&v14, v7);
     v12 = Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_d809bcae088e0d8c26a5f3bb8865dbda___(
             v9,
             v8,
             v10,
             (volatile signed __int32 *)&v14);
-    if ( v14 )
+    if ( v14.Ptr )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IXamlLauncherState,IImmersiveLauncherCortana,IImmersiveWindowMessageNotification,IImmersiveSessionIdleNotification>::Release(
-        (__int64)v14,
+        (__int64)v14.Ptr,
         v11);
     }
     if ( v12 < 0 )

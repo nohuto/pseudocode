@@ -7,24 +7,24 @@
  *     KeQueryPerformanceCounter
  */
 
-__int64 __fastcall KiRebaselineProcessorStartCycles(__int64 a1)
+__int64 __fastcall KiRebaselineProcessorStartCycles(struct _KPRCB *a1)
 {
   LARGE_INTEGER PerformanceCounter; // rax
-  char v3; // cl
-  LARGE_INTEGER v4; // r8
+  unsigned __int8 QpcToTscIncrementShift; // cl
+  unsigned __int64 QuadPart; // r8
   LARGE_INTEGER v5; // rdx
   unsigned __int128 v6; // rax
 
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
-  v3 = *(_BYTE *)(a1 + 172);
-  v4 = PerformanceCounter;
+  QpcToTscIncrementShift = a1->QpcToTscIncrementShift;
+  QuadPart = PerformanceCounter.QuadPart;
   v5 = PerformanceCounter;
-  if ( v3 )
+  if ( QpcToTscIncrementShift )
   {
-    v5.QuadPart = PerformanceCounter.QuadPart << v3;
+    v5.QuadPart = PerformanceCounter.QuadPart << QpcToTscIncrementShift;
   }
-  v6 = (unsigned __int64)v5.QuadPart * (unsigned __int128)*(unsigned __int64 *)(a1 + 176);
-  *(LARGE_INTEGER *)(a1 + 34680) = v4;
-  *(_QWORD *)(a1 + 34560) = *((_QWORD *)&v6 + 1);
+  v6 = (unsigned __int64)v5.QuadPart * (unsigned __int128)a1->QpcToTscIncrement;
+  a1->StartCyclesQpc = QuadPart;
+  a1->StartCycles = *((_QWORD *)&v6 + 1);
   return v6;
 }

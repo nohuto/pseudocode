@@ -99,7 +99,7 @@ NTSTATUS __stdcall KeDelayExecutionThread(KPROCESSOR_MODE WaitMode, BOOLEAN Aler
   unsigned __int64 v10; // r12
   int v11; // r13d
   NTSTATUS v12; // r15d
-  int v13; // ecx
+  struct _KTHREAD *v13; // rcx
   NTSTATUS v14; // eax
   unsigned __int8 CurrentIrql; // r8
   _DWORD *SchedulerAssist; // r10
@@ -116,21 +116,21 @@ NTSTATUS __stdcall KeDelayExecutionThread(KPROCESSOR_MODE WaitMode, BOOLEAN Aler
   {
     return KeYieldExecution(0);
   }
-  v9 = KiCheckWaitNext((__int64)CurrentThread, (__int64)Interval, 1, &v18, &v20);
+  v9 = KiCheckWaitNext(CurrentThread, (__int64)Interval, 1, &v18, &v20);
   v10 = v18;
   v11 = v20;
   v19 = v9;
   while ( 1 )
   {
-    result = KiBeginThreadWait((__int64)CurrentThread, WaitMode, 4, Alertable);
+    result = KiBeginThreadWait(CurrentThread, WaitMode, 4, Alertable);
     v12 = result;
     if ( result )
     {
       break;
     }
-    if ( (unsigned int)KiCheckDueTimeExpired((__int64)CurrentThread, v11, v10) )
+    if ( (unsigned int)KiCheckDueTimeExpired(CurrentThread, v11, v10) )
     {
-      KiFastExitThreadWait(KeGetCurrentPrcb(), (__int64)CurrentThread, v19);
+      KiFastExitThreadWait(KeGetCurrentPrcb(), CurrentThread, v19);
       if ( !Interval->QuadPart )
       {
         return KeYieldExecution(0);
@@ -140,7 +140,7 @@ NTSTATUS __stdcall KeDelayExecutionThread(KPROCESSOR_MODE WaitMode, BOOLEAN Aler
     CurrentThread->WaitBlock[0].Object = (PVOID)-1LL;
     CurrentThread->WaitBlockFill4[17] = 5;
     CurrentThread->WaitBlockCount = 1;
-    v14 = KiCommitThreadWait(v13, (int)CurrentThread + 320, v11, v10, 0LL);
+    v14 = (unsigned int)KiCommitThreadWait(v13, CurrentThread->WaitBlock, v11, v10, 0LL);
     if ( v14 != STATUS_KERNEL_APC )
     {
       if ( v14 != STATUS_TIMEOUT )

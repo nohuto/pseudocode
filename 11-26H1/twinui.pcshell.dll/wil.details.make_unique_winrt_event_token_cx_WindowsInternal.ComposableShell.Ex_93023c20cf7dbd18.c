@@ -16,18 +16,18 @@ __int64 __fastcall wil::details::make_unique_winrt_event_token_cx<WindowsInterna
         __int64 a4,
         __int64 a5)
 {
-  __int64 v9; // rbx
+  struct IUnknown *v9; // rbx
   __int128 v11; // [rsp+28h] [rbp-30h]
   __int64 v12; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v13; // [rsp+68h] [rbp+10h]
+  struct IUnknown *v13; // [rsp+68h] [rbp+10h]
 
   v12 = a1;
-  v9 = __abi_winrt_cast_to(
-         0,
-         a2,
-         (__int64)&_uuidof__AVSwitcherControlBase_Switcher_Experiences_ComposableShell_WindowsInternal__);
+  v9 = (struct IUnknown *)__abi_winrt_cast_to(
+                            0,
+                            a2,
+                            (__int64)&_uuidof__AVSwitcherControlBase_Switcher_Experiences_ComposableShell_WindowsInternal__);
   v13 = v9;
-  (*(void (__fastcall **)(__int64, __int64 *, __int64))a3)(v9 + *(int *)(a3 + 8), &v12, a5);
+  (*(void (__fastcall **)(char *, __int64 *, __int64))a3)((char *)v9 + *(int *)(a3 + 8), &v12, a5);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v9);
   *(_QWORD *)&v11 = *(_QWORD *)a4;
   DWORD2(v11) = *(_DWORD *)(a4 + 8) + 8;

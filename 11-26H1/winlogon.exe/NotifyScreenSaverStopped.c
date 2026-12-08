@@ -22,11 +22,11 @@ void __fastcall NotifyScreenSaverStopped(CUser **a1, int a2)
 
   if ( a2 && (v4 = CUser::ImpersonateUser(a1[4], 0)) != 0 )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v4);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v4);
     }
   }
   else
@@ -41,18 +41,13 @@ void __fastcall NotifyScreenSaverStopped(CUser **a1, int a2)
     v6 = InternalNotifyExecute(*((_QWORD *)v5 + 24), a2 != 0 ? 7 : 11, 0LL, 0LL, 0LL, 0LL);
     if ( v6 )
     {
-      v7 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      v7 = (CUser *)WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
         LODWORD(v8) = v6;
-        WPP_SF_DD(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xBu,
-          (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids,
-          a2,
-          v8);
+        WPP_SF_DD(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, a2, v8);
       }
     }
     if ( a2 )

@@ -19,12 +19,13 @@ LONG_PTR __fastcall IopPerfCompleteRequest(__int64 BugCheckParameter1, unsigned 
   char v6; // dl
   __int64 v7; // rsi
   unsigned __int8 *v8; // rbx
-  __int64 v9; // rcx
+  IRP *v9; // rcx
   __int64 v10; // rcx
   __int64 v11; // rax
   signed __int32 v12; // r14d
   bool v13; // sf
   char v14; // al
+  LONG_PTR result; // rax
   __int128 v16; // [rsp+30h] [rbp-39h] BYREF
   __int128 v17; // [rsp+40h] [rbp-29h]
   __int64 v18; // [rsp+50h] [rbp-19h] BYREF
@@ -55,7 +56,7 @@ LONG_PTR __fastcall IopPerfCompleteRequest(__int64 BugCheckParameter1, unsigned 
         if ( *((_QWORD *)v8 + 5) )
         {
           if ( (IopPerfStatus & 2) != 0
-            && IopIrpHasExtensionType(BugCheckParameter1, 1u)
+            && IopIrpHasExtensionType((PIRP)BugCheckParameter1, 1u)
             && !IopIrpHasExtensionType(v9, 4u) )
           {
             IopProcessIoTracking(
@@ -87,7 +88,7 @@ LONG_PTR __fastcall IopPerfCompleteRequest(__int64 BugCheckParameter1, unsigned 
         v21 = v12;
         v22 = v20;
         v23 = 20;
-        EtwTraceKernelEvent((unsigned int)&v22, 1, 536870928, 308, 4200450);
+        EtwTraceKernelEvent((__int64)&v22, 1u, 0x20000010u, 308, 4200450);
         if ( !v8 )
         {
 LABEL_19:
@@ -97,7 +98,8 @@ LABEL_19:
           v18 = BugCheckParameter1;
           v19 = v12;
           v26 = 12;
-          return EtwTraceKernelEvent((unsigned int)&v25, 1, 536870928, 309, 4200450);
+          EtwTraceKernelEvent((__int64)&v25, 1u, 0x20000010u, 309, 4200450);
+          return result;
         }
         v13 = *(int *)(BugCheckParameter1 + 48) < 0;
         *((_QWORD *)&v16 + 1) = *((_QWORD *)v8 + 8);

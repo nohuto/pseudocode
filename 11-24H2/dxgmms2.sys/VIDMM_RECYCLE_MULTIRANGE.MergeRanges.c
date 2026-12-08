@@ -21,7 +21,7 @@ void __fastcall VIDMM_RECYCLE_MULTIRANGE::MergeRanges(
   __int64 v4; // r15
   struct VIDMM_RECYCLE_RANGE *v5; // rbx
   int v6; // esi
-  VIDMM_RECYCLE_MULTIRANGE *v7; // r10
+  VIDMM_RECYCLE_BLOCK **v7; // r10
   __int64 v8; // r13
   __int64 v9; // r12
   __int64 v10; // rax
@@ -56,7 +56,7 @@ void __fastcall VIDMM_RECYCLE_MULTIRANGE::MergeRanges(
   bool v39; // zf
   int v40; // esi
   int v41; // esi
-  __int64 v42; // rdx
+  VIDMM_RECYCLE_BLOCK *v42; // rdx
   __int64 v43; // rcx
   __int64 v44; // r8
   __int64 v45; // rcx
@@ -81,7 +81,7 @@ void __fastcall VIDMM_RECYCLE_MULTIRANGE::MergeRanges(
   v4 = *((_QWORD *)a2 + 17);
   v5 = a2;
   v6 = *((_DWORD *)a2 + 16);
-  v7 = (VIDMM_RECYCLE_MULTIRANGE *)this;
+  v7 = this;
   v55 = *((_QWORD *)a2 + 4);
   v56 = *((_QWORD *)a3 + 5);
   v53 = *((_DWORD *)a2 + 23);
@@ -254,7 +254,7 @@ LABEL_60:
           __fastfail(3u);
         }
 LABEL_16:
-        v17 = *(_QWORD *)(*((_QWORD *)v7 + 10) + 32LL);
+        v17 = *((_QWORD *)v7[10] + 4);
         v16 = *(_QWORD *)(v17 + 8);
         if ( (byte_140082242 & 4) == 0 )
         {
@@ -299,7 +299,7 @@ LABEL_19:
     }
     v5 = v54;
     v13 = v47;
-    v7 = (VIDMM_RECYCLE_MULTIRANGE *)this;
+    v7 = this;
   }
   v29 = this[10];
   v30 = *(_QWORD *)(*((_QWORD *)v29 + 4) + 8LL);
@@ -425,16 +425,16 @@ LABEL_19:
   }
   if ( (byte_140082242 & 4) != 0 )
   {
-    v42 = (__int64)this[10];
-    v43 = *(_QWORD *)(v42 + 32);
+    v42 = this[10];
+    v43 = *((_QWORD *)v42 + 4);
     McTemplateK0pppppppqq_EtwWriteTransfer(
       v43,
-      v42,
+      (__int64)v42,
       v18,
       **(_QWORD **)(*(_QWORD *)(v43 + 8) + 8LL),
       v33,
       v42,
-      *(_QWORD *)(v42 + 56),
+      *((_QWORD *)v42 + 7),
       v43,
       v33[4],
       v33[5],

@@ -180,7 +180,7 @@ LABEL_22:
               (unsigned __int64)Mdl,
               PreviousMode,
               v34,
-              (__int64)RelatedDeviceObject,
+              RelatedDeviceObject,
               CurrentStackLocation[-1].MajorFunction);
             v24 = DirectoryNotifyInformationClass;
             goto LABEL_22;

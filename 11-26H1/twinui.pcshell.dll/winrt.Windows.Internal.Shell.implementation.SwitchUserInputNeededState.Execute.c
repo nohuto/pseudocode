@@ -23,7 +23,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchUserInput
   volatile signed __int32 *v6; // rcx
   __int64 v7[3]; // [rsp+20h] [rbp-18h] BYREF
   unsigned int v8; // [rsp+50h] [rbp+18h] BYREF
-  volatile signed __int32 *v9; // [rsp+58h] [rbp+20h] BYREF
+  struct IUnknown v9; // [rsp+58h] [rbp+20h] BYREF
 
   if ( a3 )
   {
@@ -37,7 +37,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchUserInput
   }
   else
   {
-    v5 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(*a2, v7);
+    v5 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
+           (RTL_SRWLOCK *)*a2,
+           v7);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)v5,
       &v9);
@@ -53,6 +55,6 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchUserInput
     winrt::Windows::Internal::Shell::implementation::SwitchConnectStateBase::SetForegroundToLastRegistedProviderWindow(
       (RTL_SRWLOCK **)(a1 + 8),
       (const struct winrt::hstring *)&v9);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v9);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v9);
   }
 }

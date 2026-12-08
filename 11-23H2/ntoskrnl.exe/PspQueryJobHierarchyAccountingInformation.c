@@ -18,7 +18,7 @@ void __fastcall PspQueryJobHierarchyAccountingInformation(char *Object, __int64 
 {
   struct _KTHREAD *CurrentThread; // rsi
   int v5; // ecx
-  PVOID *v6; // rax
+  char **v6; // rax
   __int64 v7; // rcx
   __int64 v8; // rcx
   __int64 v9; // rcx
@@ -39,9 +39,9 @@ void __fastcall PspQueryJobHierarchyAccountingInformation(char *Object, __int64 
   v21[0] = 0LL;
   CurrentThread = KeGetCurrentThread();
   memset(v22, 0, sizeof(v22));
-  PspLockRootJobShared((__int64)Object, (__int64)CurrentThread, v21);
+  PspLockRootJobShared((__int64)Object, CurrentThread, v21);
   v5 = 0;
-  v6 = (PVOID *)v21;
+  v6 = (char **)v21;
   while ( Object != *v6 )
   {
     ++v5;
@@ -126,5 +126,5 @@ void __fastcall PspQueryJobHierarchyAccountingInformation(char *Object, __int64 
     memset(v11, 0, 0x110uLL);
   }
   PspUnlockJobConditionally((__int64)Object, v21);
-  PspUnlockJob(v21[0], (__int64)CurrentThread);
+  PspUnlockJob(v21[0], CurrentThread);
 }

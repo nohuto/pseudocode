@@ -23,17 +23,17 @@ __int64 __fastcall CItemTile::_InitAlternateName(CItemTile *this)
   unsigned __int16 *v8; // rax
   unsigned __int16 *v9; // rdi
   __int64 v11; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v12[6]; // [rsp+28h] [rbp-50h] BYREF
+  struct CONFIRM_CONFLICT_ITEM v12; // [rsp+28h] [rbp-50h] BYREF
 
   v2 = -2147023728;
   v3 = StrToID((__int64)L"tileExplanation");
   Descendent = (struct DirectUI::Element *)DirectUI::Element::FindDescendent((__int64)this, v3);
   if ( Descendent )
   {
-    v2 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64 *))(**((_QWORD **)this + 26) + 32LL))(
+    v2 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, struct CONFIRM_CONFLICT_ITEM *))(**((_QWORD **)this + 26) + 32LL))(
            *((_QWORD *)this + 26),
            0LL,
-           v12);
+           &v12);
     if ( v2 >= 0 )
     {
       ContentString = (const WCHAR *)DirectUI::Element::GetContentString((__int64)Descendent, (__int64)&v11);
@@ -45,7 +45,7 @@ __int64 __fastcall CItemTile::_InitAlternateName(CItemTile *this)
         v9 = v8;
         if ( v8 )
         {
-          v2 = StringCchPrintfW(v8, v7, v6, v12[2]);
+          v2 = StringCchPrintfW(v8, v7, v6, v12.pszAlternateName);
           if ( v2 >= 0 )
           {
             v2 = _SetElement(Descendent, 0LL, v9);
@@ -54,7 +54,7 @@ __int64 __fastcall CItemTile::_InitAlternateName(CItemTile *this)
         }
         DirectUI::Value::Release(v11);
       }
-      FreeConfirmConflictItem(v12);
+      FreeConfirmConflictItem(&v12);
     }
   }
   return (unsigned int)v2;

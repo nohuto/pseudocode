@@ -14,9 +14,9 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall wil::details::RunWhenComplete_Microsoft::WRL::FtmBase_Windows::Foundation::IAsyncOperation_Windows::Devices::Enumeration::DeviceInformationCollection_______lambda_44350336d3cf35e0df3acc0561231358___(
         __int64 a1,
-        __int64 *a2)
+        HSTRING_HEADER *a2)
 {
-  __int64 v3; // rax
+  PVOID Reserved1; // rax
   void *v4; // rax
   __int64 v5; // rdi
   unsigned int v6; // ebx
@@ -25,10 +25,10 @@ __int64 __fastcall wil::details::RunWhenComplete_Microsoft::WRL::FtmBase_Windows
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   void *v11; // [rsp+48h] [rbp+10h] BYREF
 
-  v3 = *a2;
-  *a2 = 0LL;
-  *(_QWORD *)v8 = v3;
-  v9 = a2[1];
+  Reserved1 = a2->Reserved.Reserved1;
+  a2->Reserved.Reserved1 = 0LL;
+  *(_QWORD *)v8 = Reserved1;
+  v9 = *(_QWORD *)&a2->Reserved.Reserved2[8];
   v4 = operator new(80LL, (const struct std::nothrow_t *)&std::nothrow);
   v11 = v4;
   v5 = 0LL;

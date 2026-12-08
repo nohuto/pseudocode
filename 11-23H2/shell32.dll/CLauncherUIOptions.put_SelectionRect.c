@@ -19,7 +19,7 @@ __int64 __fastcall CLauncherUIOptions::put_SelectionRect(RTL_SRWLOCK *a1, __int6
   if ( a1[11].Ptr != (PVOID)a2 )
   {
     v7[0] = a2;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v7);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)v7);
     Ptr = a1[11].Ptr;
     a1[11].Ptr = (PVOID)a2;
     if ( Ptr )

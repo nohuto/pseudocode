@@ -275,7 +275,7 @@ void __stdcall KeReleaseGuardedMutex(PKGUARDED_MUTEX Mutex)
   _BYTE *AutoBoostThreadState; // rcx
   unsigned int i; // r9d
   __int64 v43; // rdx
-  LegacyAutoBoost *v44; // r10
+  _RTL_BALANCED_NODE **v44; // r10
   struct _SINGLE_LIST_ENTRY *Next; // rcx
   unsigned __int32 v46; // eax
   unsigned __int32 v47; // ett
@@ -285,11 +285,10 @@ void __stdcall KeReleaseGuardedMutex(PKGUARDED_MUTEX Mutex)
   signed __int32 *v51; // r8
   signed __int32 v52; // eax
   signed __int32 v53; // ett
-  union _KLOCK_ENTRY_BOOST_BITMAP *v54; // [rsp+28h] [rbp-60h]
-  ULONG_PTR v55; // [rsp+30h] [rbp-58h]
+  ULONG_PTR v54; // [rsp+30h] [rbp-58h]
   char Priority; // [rsp+98h] [rbp+10h]
-  unsigned __int16 v58; // [rsp+A0h] [rbp+18h]
-  __int64 v59; // [rsp+A8h] [rbp+20h]
+  unsigned __int16 v57; // [rsp+A0h] [rbp+18h]
+  struct _KPRCB *v58; // [rsp+A8h] [rbp+20h]
 
   OldIrql_low = LOBYTE(Mutex->OldIrql);
   v2 = (ULONG_PTR)Mutex;
@@ -323,12 +322,12 @@ void __stdcall KeReleaseGuardedMutex(PKGUARDED_MUTEX Mutex)
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
       }
       CurrentPrcb = KeGetCurrentPrcb();
-      v59 = (__int64)CurrentPrcb;
+      v58 = CurrentPrcb;
       KiAcquireKobjectLockSafe(&p_Event->Header.Lock);
       v11 = v2 + 32;
       *(_DWORD *)(v2 + 28) = 1;
       v12 = *(_QWORD *)(v2 + 32);
-      v55 = v2 + 32;
+      v54 = v2 + 32;
       while ( 1 )
       {
         if ( v12 == v11 )
@@ -343,7 +342,7 @@ LABEL_27:
               KeAbPreWakeupThread((AutoBoost *)&Next[-27], (struct _KTHREAD *)v2, v10);
             }
           }
-          KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 1, CurrentIrql);
+          KiExitDispatcher(CurrentPrcb, 0LL, 1, 1u, CurrentIrql);
           goto LABEL_29;
         }
         v13 = *(_QWORD *)v12;
@@ -361,7 +360,7 @@ LABEL_27:
         if ( v15 == 2 )
         {
           *(_BYTE *)(v12 + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(v12 + 24), (_QWORD *)v12);
+          KiInsertQueueInternal(*(_QWORD *)(v12 + 24), (LIST_ENTRY *)v12);
 LABEL_26:
           v19 = *(_DWORD *)(v2 + 28) - 1;
           *(_DWORD *)(v2 + 28) = v19;
@@ -370,7 +369,7 @@ LABEL_26:
             goto LABEL_27;
           }
 LABEL_23:
-          v11 = v55;
+          v11 = v54;
           v12 = v13;
         }
         else
@@ -383,14 +382,14 @@ LABEL_23:
           *(_BYTE *)(v12 + 17) = 5;
           *(_DWORD *)(v2 + 28) = 0;
           KiInsertQueueDpc(*(_QWORD *)(v12 + 24), (__int64)p_Event, v12, 0LL, 0);
-          v11 = v55;
+          v11 = v54;
           v12 = v13;
         }
       }
       v16 = 0;
       v17 = *(_QWORD *)(v12 + 24);
       v18 = 0;
-      v58 = *(_WORD *)(v12 + 18);
+      v57 = *(_WORD *)(v12 + 18);
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 64), 0LL) )
       {
         do
@@ -410,19 +409,19 @@ LABEL_23:
       }
       if ( *(_BYTE *)(v17 + 388) == 5 )
       {
-        v16 = KiSignalThread(v59, v17, v58, v12);
+        v16 = KiSignalThread((__int64)v58, v17, v57, v12);
         if ( v16 )
         {
           v39 = *(int **)(v12 + 32);
           if ( (*(_BYTE *)v39 & 0x7F) == 2 )
           {
-            KiWaitSatisfyMutant(v39, v17, v59);
+            KiWaitSatisfyMutant(v39, (struct _KTHREAD *)v17, v58);
           }
         }
       }
       v2 = (ULONG_PTR)Mutex;
       *(_QWORD *)(v17 + 64) = 0LL;
-      CurrentPrcb = (struct _KPRCB *)v59;
+      CurrentPrcb = v58;
       ++*(_BYTE *)(v12 + 17);
       if ( !v16 )
       {
@@ -434,7 +433,7 @@ LABEL_23:
 LABEL_29:
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)OldIrql_low);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), OldIrql_low);
   }
   __writecr8(OldIrql_low);
   if ( (KiAbpGlobalState & 1) != 0 )
@@ -506,7 +505,7 @@ LABEL_29:
         while ( v47 != v46 );
         if ( (v46 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v30);
+          KiRemoveSystemWorkPriorityKick((__int64)v30);
         }
       }
       _enable();
@@ -564,7 +563,7 @@ LABEL_55:
         while ( v49 != v48 );
         if ( (v48 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v37);
+          KiRemoveSystemWorkPriorityKick((__int64)v37);
         }
       }
       _enable();
@@ -578,7 +577,11 @@ LABEL_55:
 LABEL_62:
     if ( (_DWORD)v20 )
     {
-      AutoBoost::KiAbpUnboostThread(*(_QWORD *)(v27 - 48LL * (*(_BYTE *)(v27 + 36) & 0x7F) - 16), v2, v20);
+      AutoBoost::KiAbpUnboostThread(
+        *(volatile signed __int32 **)(v27 - 48LL * (*(_BYTE *)(v27 + 36) & 0x7F) - 16),
+        v2,
+        v20,
+        0LL);
     }
   }
   else
@@ -589,10 +592,10 @@ LABEL_62:
     for ( i = 0; i < (unsigned __int8)AutoBoostThreadState[12]; ++i )
     {
       v43 = 88LL * i;
-      v44 = (LegacyAutoBoost *)&AutoBoostThreadState[v43 + 16];
-      if ( (*(_QWORD *)v44 & 0x7FFFFFFFFFFFFFFCLL) == (v2 & 0x7FFFFFFFFFFFFFFCLL)
+      v44 = (_RTL_BALANCED_NODE **)&AutoBoostThreadState[v43 + 16];
+      if ( ((unsigned __int64)*v44 & 0x7FFFFFFFFFFFFFFCLL) == (v2 & 0x7FFFFFFFFFFFFFFCLL)
         && AutoBoostThreadState[v43 + 26]
-        && (*(_QWORD *)v44 & 1) == 0 )
+        && ((unsigned __int8)*v44 & 1) == 0 )
       {
         AutoBoostThreadState[v43 + 26] = 0;
         if ( v44 )
@@ -602,8 +605,7 @@ LABEL_62:
             (struct _KLOCK_ENTRY *)v40,
             (struct _KTHREAD *)v2,
             (void *)1,
-            0,
-            v54);
+            0LL);
           return;
         }
         break;
@@ -627,7 +629,7 @@ LABEL_62:
       while ( v53 != v52 );
       if ( (v52 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v50);
+        KiRemoveSystemWorkPriorityKick((__int64)v50);
       }
     }
     _enable();

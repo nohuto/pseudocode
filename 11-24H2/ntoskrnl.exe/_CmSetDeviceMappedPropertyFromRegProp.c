@@ -131,7 +131,7 @@ LABEL_28:
   {
     return STATUS_INVALID_PARAMETER;
   }
-  result = PnpStringFromGuid(a6, v25);
+  result = PnpStringFromGuid((const GUID *)a6, v25);
   if ( result >= 0 )
   {
     v22 = v25;

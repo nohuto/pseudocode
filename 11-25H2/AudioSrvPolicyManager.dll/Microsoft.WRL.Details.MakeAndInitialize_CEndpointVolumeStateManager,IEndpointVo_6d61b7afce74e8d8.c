@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CEndpointVolumeSta
   CEndpointVolumeStateManager *v6; // rbx
   __int64 v7; // rcx
   __int64 v8; // rdi
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   volatile int *v10; // rdx
   unsigned int v11; // edi
   void *v12; // [rsp+40h] [rbp+8h] BYREF

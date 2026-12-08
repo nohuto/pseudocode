@@ -20,7 +20,7 @@
 
 __int64 __fastcall MiProbeAndLockPrepare(
         __int64 a1,
-        __int64 a2,
+        PMDL a2,
         unsigned __int64 a3,
         unsigned __int64 a4,
         signed __int32 a5,
@@ -35,12 +35,12 @@ __int64 __fastcall MiProbeAndLockPrepare(
   int v15; // eax
   unsigned __int64 v16; // r8
   unsigned __int64 v17; // r14
-  __int64 v18; // rax
+  PMDL v18; // rax
   unsigned __int64 v19; // rdi
-  __int16 v20; // cx
+  CSHORT MdlFlags; // cx
   __int16 v21; // ax
   __int16 v22; // cx
-  __int64 v23; // rcx
+  struct _EPROCESS *v23; // rcx
   unsigned __int64 v24; // r14
   __int64 v25; // r8
   int v26; // esi
@@ -107,35 +107,35 @@ __int64 __fastcall MiProbeAndLockPrepare(
   }
   else
   {
-    v18 = a2 + 48;
-    a4 = (v12 & 0xFFF) + *(unsigned int *)(a2 + 40) + 4095LL;
+    v18 = a2 + 1;
+    a4 = (v12 & 0xFFF) + a2->ByteCount + 4095LL;
   }
   v19 = a4 >> 12;
   *(_QWORD *)(a1 + 56) = v18;
   *(_QWORD *)(a1 + 24) = ((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   *(_QWORD *)(a1 + 32) = ((v17 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   *(_QWORD *)(a1 + 144) = 0x3FFFFFFFFFLL;
-  v20 = *(_WORD *)(a2 + 10);
-  v21 = v20 | 0x80;
-  v22 = v20 & 0xFF7F;
+  MdlFlags = a2->MdlFlags;
+  v21 = MdlFlags | 0x80;
+  v22 = MdlFlags & 0xFF7F;
   if ( v9 )
   {
     v22 = v21;
   }
-  *(_WORD *)(a2 + 10) = v22 | 2;
+  a2->MdlFlags = v22 | 2;
   *(_QWORD *)(a1 + 128) = 0LL;
   *(_QWORD *)(a1 + 112) = 0LL;
   *(_QWORD *)(a1 + 120) = 0LL;
   if ( *(_QWORD *)(a1 + 8) > 0x7FFFFFFEFFFFuLL )
   {
     *(_QWORD *)(a1 + 88) = 0LL;
-    *(_QWORD *)(a2 + 16) = 0LL;
+    a2->Process = 0LL;
   }
   else
   {
-    v23 = *(_QWORD *)(*(_QWORD *)(a1 + 80) + 184LL);
+    v23 = *(struct _EPROCESS **)(*(_QWORD *)(a1 + 80) + 184LL);
     *(_QWORD *)(a1 + 88) = v23;
-    *(_QWORD *)(a2 + 16) = v23;
+    a2->Process = v23;
     if ( v9 == 3 )
     {
       v43 = MiObtainReferencedVadEx(*(_QWORD *)(a1 + 8), 0, (int *)&v53);
@@ -203,7 +203,7 @@ __int64 __fastcall MiProbeAndLockPrepare(
     case 1:
       *(_DWORD *)(a1 + 72) = *(_DWORD *)(a1 + 72) & 0xFFFFFFF0 | 8;
       SessionVm = MiGetSessionVm();
-      goto LABEL_56;
+      goto LABEL_55;
     case 6:
       AnyMultiplexedVm = (char *)&unk_140C69D40;
       v36 = *(_DWORD *)(a1 + 72) & 0xFFFFFFF3;
@@ -220,7 +220,7 @@ __int64 __fastcall MiProbeAndLockPrepare(
     case 15:
       SessionVm = (unsigned __int64)MiGetAnyMultiplexedVm(5);
       v29 = v25 | *(_DWORD *)(a1 + 72) & 0xFFFFFFF4;
-LABEL_56:
+LABEL_55:
       *(_QWORD *)(a1 + 104) = SessionVm;
       AnyMultiplexedVm = (char *)SessionVm;
       break;
@@ -267,7 +267,7 @@ LABEL_21:
         }
         SchedulerAssist[5] |= v25;
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
       {
         ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v31, CurrentIrql);
       }

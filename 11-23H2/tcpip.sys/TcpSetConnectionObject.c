@@ -74,7 +74,7 @@ __int64 __fastcall TcpSetConnectionObject(int a1, __int64 a2)
   {
     return 3221225485LL;
   }
-  v6 = InetFindAndReferenceAf((__int64)&TcpInetTransport, v5);
+  v6 = InetFindAndReferenceAf((__int64)TcpInetTransport, v5);
   if ( v6 )
   {
     ThreadObjectCompartmentId = NdisGetThreadObjectCompartmentId((__int64)KeGetCurrentThread());
@@ -89,7 +89,7 @@ LABEL_18:
       return v2;
     }
     if ( (int)InetResolveSockAddrToLocalAddressAndAf(
-                (__int64)&TcpInetTransport,
+                (__int64)TcpInetTransport,
                 v6,
                 (int *)v8,
                 0,
@@ -103,7 +103,7 @@ LABEL_18:
       {
         v10 = *(_QWORD *)v21;
         if ( (int)InetResolveSockAddrToRemoteAddressAndAf(
-                    (__int64)&TcpInetTransport,
+                    (__int64)TcpInetTransport,
                     (__int64)v9,
                     v25,
                     *(__int64 *)v21,

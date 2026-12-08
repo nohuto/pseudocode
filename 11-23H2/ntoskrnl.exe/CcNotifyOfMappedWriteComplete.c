@@ -44,7 +44,7 @@ void __fastcall CcNotifyOfMappedWriteComplete(__int64 a1, __int64 a2, unsigned i
   {
     v11 = (_QWORD *)(v10 + 1168);
   }
-  if ( v10 != *(_QWORD *)(MmGetControlAreaPartition(a1) + 8) )
+  if ( v10 != *(_QWORD *)(MmGetControlAreaPartition((PSECTION_OBJECT_POINTERS)a1) + 8) )
   {
     KeBugCheckEx(0x34u, 0x14B5uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }
@@ -73,7 +73,7 @@ LABEL_9:
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v10 + 768), &LockHandle);
   --*(_DWORD *)(v4 + 524);
   CcDecrementOpenCount(v4);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -33,7 +33,11 @@ char __fastcall PopPepIterateDeviceList(
   }
   if ( v9 )
   {
-    v9(a7);
+    ((void (__fastcall *)(__int64, unsigned __int8 (__fastcall *)(__int64 *, __int64), void (__fastcall *)(void (__fastcall *)(__int64), __int64), __int64))v9)(
+      a7,
+      a2,
+      a3,
+      a4);
   }
   v11 = (__int64 *)PopPepDeviceList;
   v12 = 1;
@@ -49,7 +53,11 @@ char __fastcall PopPepIterateDeviceList(
   if ( a3 )
   {
     LOBYTE(a1) = v12;
-    a3(a1, a7);
+    ((void (__fastcall *)(void (__fastcall *)(__int64), __int64, void (__fastcall *)(void (__fastcall *)(__int64), __int64), __int64))a3)(
+      a1,
+      a7,
+      a3,
+      a4);
   }
   if ( a6 )
   {

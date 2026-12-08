@@ -7,29 +7,29 @@
  */
 
 void __fastcall ApplyRangeColorKey<_D3DCOLORVALUE>(
-        __int64 a1,
+        const struct WICRect *a1,
         unsigned int a2,
         __int64 a3,
         __int64 a4,
         float *a5,
         float *a6)
 {
-  int v6; // r8d
+  INT v6; // r8d
   __int64 v7; // rbx
-  int v8; // edx
+  INT v8; // edx
   float *v9; // rax
   float v10; // xmm1_4
   float v11; // xmm1_4
   float v12; // xmm1_4
 
   v6 = 0;
-  if ( *(int *)(a1 + 12) > 0 )
+  if ( a1->Height > 0 )
   {
     v7 = a2;
     do
     {
       v8 = 0;
-      if ( *(int *)(a1 + 8) > 0 )
+      if ( a1->Width > 0 )
       {
         v9 = (float *)(a4 + 4);
         do
@@ -50,11 +50,11 @@ void __fastcall ApplyRangeColorKey<_D3DCOLORVALUE>(
           v9 += 4;
           ++v8;
         }
-        while ( v8 < *(_DWORD *)(a1 + 8) );
+        while ( v8 < a1->Width );
       }
       a4 += v7;
       ++v6;
     }
-    while ( v6 < *(_DWORD *)(a1 + 12) );
+    while ( v6 < a1->Height );
   }
 }

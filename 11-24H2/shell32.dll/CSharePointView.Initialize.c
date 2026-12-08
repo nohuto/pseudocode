@@ -26,11 +26,11 @@ __int64 __fastcall CSharePointView::Initialize(CSharePointView *this, wchar_t *a
   int v6; // ebx
   signed int Error; // eax
   __int64 v8; // r9
-  _QWORD *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   unsigned __int16 v10; // dx
   WCHAR *v11; // r9
   signed int v12; // eax
-  _UNKNOWN **v13; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
   DWORD dwCreationDisposition[2]; // [rsp+20h] [rbp-E0h]
   struct URL_COMPONENTSW v16; // [rsp+40h] [rbp-C0h] BYREF
   int v17; // [rsp+B0h] [rbp-50h] BYREF
@@ -42,16 +42,17 @@ __int64 __fastcall CSharePointView::Initialize(CSharePointView *this, wchar_t *a
   unsigned __int16 v23[2048]; // [rsp+10C0h] [rbp+FC0h] BYREF
   WCHAR Url[2088]; // [rsp+20C0h] [rbp+1FC0h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0 )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids, a2);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids, a2);
   }
   FileW = CreateFileW(a2, 0x80000000, 1u, 0LL, 3u, 0x2000000u, 0LL);
   if ( FileW != (HANDLE)-1LL )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids);
     }
     Size = 2084;
     HTTPFromUNCPath = DavGetHTTPFromUNCPath(a2, Url, &Size);
@@ -62,11 +63,12 @@ __int64 __fastcall CSharePointView::Initialize(CSharePointView *this, wchar_t *a
     }
     if ( v6 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         dwCreationDisposition[0] = v6;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x12u,
           (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids,
           a2,
@@ -86,18 +88,20 @@ __int64 __fastcall CSharePointView::Initialize(CSharePointView *this, wchar_t *a
     {
       *((_QWORD *)this + 21) = 0LL;
       *((_DWORD *)this + 44) = 0;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids);
       }
       memset_0(v20, 0, 0x1000uLL);
       Error = BuildDavSendBufferAndPost(FileW, a2, v23, (struct _DAV_HTTP_SEND_BUFFER *)v20, dwCreationDisposition[0]);
       v6 = Error;
       if ( Error >= 0 )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
-          WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids);
+          WPP_SF_(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids);
         }
         v6 = CSharePointView::_ProcessResult(this, &v22[v21], (char *)this + 776, v8, (unsigned __int16 *)this + 648);
         if ( v6 >= 0 )
@@ -127,12 +131,13 @@ __int64 __fastcall CSharePointView::Initialize(CSharePointView *this, wchar_t *a
         goto LABEL_25;
       }
       v9 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
       {
 LABEL_25:
         CloseHandle(FileW);
 LABEL_40:
-        v13 = (_UNKNOWN **)WPP_GLOBAL_Control;
+        v13 = WPP_GLOBAL_Control;
         goto LABEL_41;
       }
       v10 = 16;
@@ -143,7 +148,8 @@ LABEL_40:
       Error = ResultFromLastError();
       v6 = Error;
       v9 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
       {
         goto LABEL_25;
       }
@@ -152,7 +158,7 @@ LABEL_40:
     }
     dwCreationDisposition[0] = Error;
     WPP_SF_Sd(
-      v9[2],
+      v9->Logger,
       v10,
       (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids,
       v11,
@@ -161,16 +167,16 @@ LABEL_40:
   }
   v12 = ResultFromLastError();
   v6 = v12;
-  v13 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control )
+  v13 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     return (unsigned int)v6;
   }
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
   {
     dwCreationDisposition[0] = v12;
     WPP_SF_Sd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x13u,
       (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids,
       a2,
@@ -178,9 +184,9 @@ LABEL_40:
     goto LABEL_40;
   }
 LABEL_41:
-  if ( v13 != &WPP_GLOBAL_Control && (*((_BYTE *)v13 + 28) & 0x20) != 0 )
+  if ( v13 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v13->Flags[0] & 0x20) != 0 )
   {
-    WPP_SF_d((__int64)v13[2], 0x14u, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids, v6);
+    WPP_SF_d(v13->Logger, 0x14u, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids, v6);
   }
   return (unsigned int)v6;
 }

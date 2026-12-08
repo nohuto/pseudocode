@@ -105,7 +105,7 @@ __int64 __fastcall PopFxEnableWorkOrderWatchdog(__int64 a1, unsigned int a2)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v6);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  KiCancelTimer(v2 + 16, 0);
+  KiCancelTimer((PKTIMER)(v2 + 16), 0);
   v11 = !KiGlobalTimerResolutionRequests
      && (CurrentPrcb->NestingLevel || !PsTimerResolutionActive((__int64)KeGetCurrentThread()->ApcState.Process));
   *(_BYTE *)(v2 + 74) = v11;
@@ -119,11 +119,11 @@ __int64 __fastcall PopFxEnableWorkOrderWatchdog(__int64 a1, unsigned int a2)
     }
     v12 = v21;
     *(_DWORD *)(v2 + 20) = 0;
-    if ( KiInsertTimerTable((__int64)CurrentPrcb, v2 + 16, v2 + 80, v12, 0LL) )
+    if ( KiInsertTimerTable(CurrentPrcb, (PKTIMER)(v2 + 16), (PKDPC)(v2 + 80), v12, 0LL) )
     {
       if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
       {
-        KiTraceSetTimer(v2 + 16, v2 + 80, 0);
+        KiTraceSetTimer((PKTIMER)(v2 + 16), v2 + 80, 0);
       }
       else
       {
@@ -137,9 +137,9 @@ __int64 __fastcall PopFxEnableWorkOrderWatchdog(__int64 a1, unsigned int a2)
     _InterlockedCompareExchange8((volatile signed __int8 *)(v2 + 75), 0, 1);
     DifObjTrkRemoveItem(0x31u, v2 + 16, 0);
   }
-  KiTimerWaitTest((__int64)CurrentPrcb, v2 + 16, 0LL);
+  KiTimerWaitTest(CurrentPrcb, (PKTIMER)(v2 + 16), 0LL);
 LABEL_21:
-  KiExitDispatcher((__int64)CurrentPrcb, 0LL, 1, 0, v22);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, v22);
   *(_QWORD *)(v2 + 160) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
   *(_QWORD *)(v2 + 152) = 0LL;
   v13 = KeAcquireSpinLockRaiseToDpc(&PopWorkOrderLock);

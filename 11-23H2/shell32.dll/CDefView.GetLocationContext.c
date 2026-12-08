@@ -47,7 +47,7 @@ __int64 __fastcall CDefView::GetLocationContext(__int64 a1, struct IShellItemArr
     }
     else
     {
-      GetCLSID((__int64)v8, (__int64 *)v7);
+      GetCLSID((__int64)v8, v7);
       if ( v9 )
       {
         if ( IsEqualGUID(v8, &CLSID_RecycleBin) )

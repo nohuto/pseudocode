@@ -18,7 +18,7 @@ NTSTATUS __fastcall McTemplateK0jmztzzzzzqjqtzdti_EtwWriteTransfer(
         const wchar_t *a8,
         const wchar_t *a9,
         const wchar_t *a10,
-        const wchar_t *a11,
+        PDEVICE_OBJECT a11,
         const wchar_t *a12,
         char a13,
         __int64 a14,
@@ -43,7 +43,7 @@ NTSTATUS __fastcall McTemplateK0jmztzzzzzqjqtzdti_EtwWriteTransfer(
   const wchar_t *v32; // rax
   __int64 v33; // rdx
   int v34; // edx
-  const wchar_t *v35; // rax
+  PDEVICE_OBJECT v35; // rax
   __int64 v36; // rdx
   int v37; // edx
   const wchar_t *v38; // rdx
@@ -70,7 +70,7 @@ NTSTATUS __fastcall McTemplateK0jmztzzzzzqjqtzdti_EtwWriteTransfer(
   const wchar_t *v60; // [rsp+A0h] [rbp-60h]
   int v61; // [rsp+A8h] [rbp-58h]
   int v62; // [rsp+ACh] [rbp-54h]
-  const wchar_t *v63; // [rsp+B0h] [rbp-50h]
+  PDEVICE_OBJECT v63; // [rsp+B0h] [rbp-50h]
   int v64; // [rsp+B8h] [rbp-48h]
   int v65; // [rsp+BCh] [rbp-44h]
   const wchar_t *v66; // [rsp+C0h] [rbp-40h]
@@ -198,7 +198,7 @@ NTSTATUS __fastcall McTemplateK0jmztzzzzzqjqtzdti_EtwWriteTransfer(
     {
       ++v36;
     }
-    while ( a11[v36] );
+    while ( *(&a11->Type + v36) );
     v37 = 2 * v36 + 2;
   }
   else
@@ -209,7 +209,7 @@ NTSTATUS __fastcall McTemplateK0jmztzzzzzqjqtzdti_EtwWriteTransfer(
   v38 = a12;
   if ( !a11 )
   {
-    v35 = L"NULL";
+    v35 = (PDEVICE_OBJECT)L"NULL";
   }
   v65 = 0;
   v63 = v35;

@@ -48,7 +48,7 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
   unsigned __int64 v6; // r12
   __int64 v8; // r15
   unsigned __int64 v9; // rbx
-  void *v10; // r14
+  _KPROCESS *v10; // r14
   char v11; // cl
   unsigned __int64 v12; // rdi
   __int64 *ProcessorFlushList; // rbp
@@ -84,7 +84,7 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
   char v44; // [rsp+30h] [rbp-78h]
   char v45; // [rsp+34h] [rbp-74h]
   int v46; // [rsp+38h] [rbp-70h]
-  unsigned int v47; // [rsp+3Ch] [rbp-6Ch] BYREF
+  int v47; // [rsp+3Ch] [rbp-6Ch] BYREF
   __int64 DriverPage; // [rsp+40h] [rbp-68h]
   unsigned __int64 v49; // [rsp+48h] [rbp-60h]
   __int64 v50; // [rsp+50h] [rbp-58h]
@@ -103,10 +103,10 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
   {
     return 0LL;
   }
-  v10 = &unk_140E37440;
+  v10 = (_KPROCESS *)&unk_140E37440;
   if ( (unsigned int)MiGetSystemRegionType(v9) != 5 )
   {
-    v10 = &unk_140E371C0;
+    v10 = (_KPROCESS *)&unk_140E371C0;
   }
   v11 = 0;
   v45 = 0;
@@ -123,7 +123,7 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
   DriverPage = -1LL;
   v49 = 0LL;
   ProcessorFlushList = 0LL;
-  v44 = MiLockWorkingSetShared((__int64)v10);
+  v44 = MiLockWorkingSetShared(v10);
   v14 = v44;
   v15 = a4 & 1;
   v46 = v15;
@@ -161,15 +161,15 @@ LABEL_11:
       }
       MiUnlockPageTableInternal((__int64)v10, v12);
       LOBYTE(v29) = v14;
-      MiUnlockWorkingSetShared(v10, v29);
-      v30 = MmAccessFault(0, (__int64)((v6 << 25) - v8) >> 16);
+      MiUnlockWorkingSetShared((__int64)v10, v29);
+      v30 = MmAccessFault(0LL, (__int64)((v6 << 25) - v8) >> 16, 0, 0LL);
       if ( v30 < 0 )
       {
         KeBugCheckEx(0x1Au, 0x101BuLL, (__int64)((v6 << 25) - v8) >> 16, v16, v30);
       }
       v12 = 0LL;
       v49 = 0LL;
-      MiLockWorkingSetShared((__int64)v10);
+      MiLockWorkingSetShared(v10);
       goto LABEL_36;
     }
     v18 = (v16 >> 12) & 0xFFFFFFFFFFLL;
@@ -190,7 +190,7 @@ LABEL_11:
       MiUnlockPageTableInternal((__int64)v10, v12);
       v14 = v44;
       LOBYTE(v34) = v44;
-      MiUnlockWorkingSetShared(v10, v34);
+      MiUnlockWorkingSetShared((__int64)v10, v34);
       MiCopyOnWriteCheckConditions((__int64)v10, v33, 0LL);
       goto LABEL_82;
     }
@@ -205,14 +205,14 @@ LABEL_11:
       MiUnlockPageTableInternal((__int64)v10, v12);
       v14 = v44;
       LOBYTE(v36) = v44;
-      MiUnlockWorkingSetShared(v10, v36);
+      MiUnlockWorkingSetShared((__int64)v10, v36);
       v37 = 0;
 LABEL_81:
       MiMakeDriverPagesPrivate(a1, (unsigned __int64 *)v6, v54, v37);
 LABEL_82:
       v12 = 0LL;
       v49 = 0LL;
-      MiLockWorkingSetShared((__int64)v10);
+      MiLockWorkingSetShared(v10);
       goto LABEL_35;
     }
     if ( (v16 & 0x800) == 0 && (v16 & 0x200) != 0 )
@@ -226,7 +226,7 @@ LABEL_82:
       MiUnlockPageTableInternal((__int64)v10, v12);
       v14 = v44;
       LOBYTE(v43) = v44;
-      MiUnlockWorkingSetShared(v10, v43);
+      MiUnlockWorkingSetShared((__int64)v10, v43);
       v37 = 1;
       goto LABEL_81;
     }
@@ -268,7 +268,7 @@ LABEL_21:
       {
         do
         {
-          KeYieldProcessorEx(&v47);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v47);
         }
         while ( v19[1].m128i_i64[1] < 0 );
       }
@@ -334,7 +334,7 @@ LABEL_89:
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v53);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v53);
         }
         while ( v19[1].m128i_i64[1] < 0 );
       }
@@ -390,12 +390,12 @@ LABEL_36:
     }
     MiUnlockPageTableInternal((__int64)v10, v12);
     LOBYTE(v31) = v44;
-    MiUnlockWorkingSetShared(v10, v31);
+    MiUnlockWorkingSetShared((__int64)v10, v31);
     v12 = 0LL;
     DriverPage = MiAllocateDriverPage(v51, ((unsigned __int32)v19[1].m128i_i32[0] >> 5) & 0x1F, 0);
     v49 = 0LL;
     v28 = DriverPage;
-    v32 = MiLockWorkingSetShared((__int64)v10);
+    v32 = MiLockWorkingSetShared(v10);
     v8 = v50;
     v14 = v32;
     v44 = v32;
@@ -418,7 +418,7 @@ LABEL_37:
       MiUnlockPageTableInternal((__int64)v10, v12);
     }
     LOBYTE(v21) = v14;
-    MiUnlockWorkingSetShared(v10, v21);
+    MiUnlockWorkingSetShared((__int64)v10, v21);
   }
   if ( v28 != -1 )
   {

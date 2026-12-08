@@ -81,7 +81,7 @@ void __fastcall TxfRedoWriteFile(_LIST_ENTRY *a1, __int64 a2, __int64 a3, const 
   __int64 v59; // rax
   char v60; // [rsp+51h] [rbp-167h] BYREF
   BOOLEAN v61; // [rsp+52h] [rbp-166h]
-  _BYTE Timeout[13]; // [rsp+53h] [rbp-165h] BYREF
+  char Timeout[13]; // [rsp+53h] [rbp-165h] BYREF
   NTSTATUS Status[2]; // [rsp+60h] [rbp-158h]
   char *v64; // [rsp+68h] [rbp-150h]
   LARGE_INTEGER v65; // [rsp+70h] [rbp-148h] BYREF
@@ -129,7 +129,7 @@ void __fastcall TxfRedoWriteFile(_LIST_ENTRY *a1, __int64 a2, __int64 a3, const 
   v84[0] = 0LL;
   v71 = 0;
   v61 = 0;
-  *(_WORD *)Timeout = 0;
+  Timeout[0] = 0;
   FsContext = 0LL;
   v64 = 0LL;
   v8 = *(_QWORD *)(a2 + 208);
@@ -149,6 +149,7 @@ void __fastcall TxfRedoWriteFile(_LIST_ENTRY *a1, __int64 a2, __int64 a3, const 
   v93 = 0LL;
   v94 = 0LL;
   v95 = 0;
+  Timeout[1] = 0;
   v70 = 0;
   v60 = 0;
   if ( (int)TxfOpenFileCheckId(
@@ -417,7 +418,7 @@ LABEL_105:
     Table = (PRTL_AVL_TABLE)(v21 + 152);
     v22 = (unsigned int *)RtlEnumerateGenericTableLikeADirectory(
                             (PRTL_AVL_TABLE)(v21 + 152),
-                            TxfMatchPageRange,
+                            (PRTL_AVL_MATCH_FUNCTION)TxfMatchPageRange,
                             &MatchData,
                             0,
                             &RestartKey,
@@ -529,7 +530,11 @@ LABEL_69:
       Timeout[0]);
     Timeout[1] = 1;
     ExAcquireFastMutex(*(PFAST_MUTEX *)(v66 + 256));
-    inserted = (CLFS_LSN *)RtlInsertElementGenericTableAvl(Table, &MatchData, 16 * (DWORD2(v93) - 1) + 52, &Timeout[2]);
+    inserted = (CLFS_LSN *)RtlInsertElementGenericTableAvl(
+                             Table,
+                             &MatchData,
+                             16 * (DWORD2(v93) - 1) + 52,
+                             (PBOOLEAN)&Timeout[2]);
     v35 = (char *)&inserted[3].Internal + 6;
     if ( v60 )
     {

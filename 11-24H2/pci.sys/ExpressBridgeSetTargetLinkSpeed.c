@@ -16,7 +16,7 @@ __int64 __fastcall ExpressBridgeSetTargetLinkSpeed(__int64 a1, unsigned int a2)
   int v5; // eax
   _IO_REMOVE_LOCK *v6; // rbp
   int v7; // r14d
-  unsigned __int16 v8; // bx
+  __int64 v8; // rbx
 
   if ( (*(_BYTE *)(a1 + 80) & 0xFu) < 2 )
   {
@@ -67,9 +67,9 @@ __int64 __fastcall ExpressBridgeSetTargetLinkSpeed(__int64 a1, unsigned int a2)
         (unsigned __int8 *)(a1 + 2376),
         *(unsigned __int8 *)(*(_QWORD *)(a1 + 8) + 929LL) + 18,
         2u);
-      v8 = (*(_WORD *)(a1 + 2376) & 0xF) - 1;
+      v8 = (unsigned __int16)((*(_WORD *)(a1 + 2376) & 0xF) - 1);
       IoReleaseRemoveLockEx(v6 + 1, 0LL, 0x20u);
-      if ( v7 >= 0 && v8 == a2 )
+      if ( v7 >= 0 && (unsigned __int16)v8 == a2 )
       {
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing )
         {
@@ -93,7 +93,7 @@ __int64 __fastcall ExpressBridgeSetTargetLinkSpeed(__int64 a1, unsigned int a2)
           (LPGUID)&WPP_5cd807578d823673317a991e2eefda58_Traceguids,
           a1,
           a2,
-          v8);
+          (unsigned __int16)v8);
       }
       return (unsigned int)v7;
     }

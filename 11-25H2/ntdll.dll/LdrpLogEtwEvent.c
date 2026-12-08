@@ -31,7 +31,7 @@
  *     RtlGetCurrentServiceSessionId
  */
 
-int __fastcall LdrpLogEtwEvent(__int16 a1, __int64 a2, char a3, char a4, unsigned __int16 *a5, unsigned __int16 *a6)
+int __fastcall LdrpLogEtwEvent(__int16 a1, __int64 a2, char a3, char a4, UNICODE_STRING *a5, _UNICODE_STRING *a6)
 {
   size_t v7; // rbp
   _BYTE *v8; // rdi
@@ -50,10 +50,10 @@ int __fastcall LdrpLogEtwEvent(__int16 a1, __int64 a2, char a3, char a4, unsigne
   v9 = 0;
   if ( a5 )
   {
-    v9 = *a5 + 2;
+    v9 = a5->Length + 2;
     if ( a6 )
     {
-      v9 += *a6 + 2;
+      v9 += a6->Length + 2;
     }
   }
   if ( v9 <= 0x214 || (Heap = RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, v9 + 42), (v8 = Heap) != 0LL) )
@@ -71,10 +71,10 @@ int __fastcall LdrpLogEtwEvent(__int16 a1, __int64 a2, char a3, char a4, unsigne
       *((_QWORD *)v8 + 4) = a2;
       if ( v9 )
       {
-        LdrpEventAddUnicodeString((__int64)a5, (_WORD *)v8 + 21, v9, &v15);
+        LdrpEventAddUnicodeString(a5, (_WORD *)v8 + 21, v9, &v15);
         if ( a6 )
         {
-          LdrpEventAddUnicodeString((__int64)a6, &v8[v15 + 42], v9 - v15, &v15);
+          LdrpEventAddUnicodeString(a6, &v8[v15 + 42], v9 - v15, &v15);
         }
       }
     }

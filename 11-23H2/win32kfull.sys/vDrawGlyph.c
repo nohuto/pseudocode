@@ -6,21 +6,21 @@
  *     Feature_3108212027__private_IsEnabledDeviceUsage
  */
 
-char __fastcall vDrawGlyph(unsigned int *a1, unsigned int a2, __int64 a3)
+char __fastcall vDrawGlyph(unsigned int *a1, unsigned int a2, PGLYPHPOS a3)
 {
-  __int64 v3; // rax
-  int v5; // esi
-  int v6; // ebp
-  unsigned int v7; // ebx
-  int v8; // edi
-  __int64 v9; // r14
+  GLYPHDEF *pgdf; // rax
+  int cx; // esi
+  int cy; // ebp
+  unsigned int x; // ebx
+  LONG y; // edi
+  __int64 aj; // r14
   __int64 v10; // r15
-  BOOL v11; // ecx
-  BOOL v12; // ecx
+  _BOOL8 v11; // rcx
+  _BOOL8 v12; // rcx
   unsigned int v13; // r9d
   unsigned int v14; // edx
   unsigned int v15; // r9d
-  unsigned __int64 v16; // r11
+  char *v16; // r11
   __int64 v17; // rcx
   char v18; // bp
   __int64 v19; // rsi
@@ -36,86 +36,86 @@ char __fastcall vDrawGlyph(unsigned int *a1, unsigned int a2, __int64 a3)
   unsigned __int16 v29; // dx
   unsigned __int8 *v30; // r8
 
-  v3 = *(_QWORD *)(a3 + 8);
-  v5 = *(_DWORD *)(*(_QWORD *)v3 + 8LL);
-  v6 = *(_DWORD *)(*(_QWORD *)v3 + 12LL);
-  if ( v5 && v6 )
+  pgdf = a3->pgdf;
+  cx = pgdf->pgb->sizlBitmap.cx;
+  cy = pgdf->pgb->sizlBitmap.cy;
+  if ( cx && cy )
   {
-    v7 = *(_DWORD *)(a3 + 16);
-    v8 = *(_DWORD *)(a3 + 20);
-    v9 = *(_QWORD *)v3 + 16LL;
-    v10 = (unsigned int)(v5 + 7) >> 3;
-    if ( (v7 & 0x80000000) != 0 )
+    x = a3->ptl.x;
+    y = a3->ptl.y;
+    aj = (__int64)pgdf->pgb->aj;
+    v10 = (unsigned int)(cx + 7) >> 3;
+    if ( (x & 0x80000000) != 0 )
     {
-      if ( v5 <= (signed int)-v7 )
+      if ( cx <= (signed int)-x )
       {
-        return v3;
+        return (char)pgdf;
       }
-      v11 = Feature_3108212027__private_IsEnabledDeviceUsage() != 0;
-      LODWORD(v3) = v5 - v7;
-      v5 += v7;
-      v7 = 0;
+      v11 = (unsigned int)Feature_3108212027__private_IsEnabledDeviceUsage() != 0;
+      LODWORD(pgdf) = cx - x;
+      cx += x;
+      x = 0;
       if ( !v11 )
       {
-        v5 = v3;
+        cx = (int)pgdf;
       }
     }
-    if ( v8 < 0 )
+    if ( y < 0 )
     {
-      if ( v6 <= -v8 )
+      if ( cy <= -y )
       {
-        return v3;
+        return (char)pgdf;
       }
-      v12 = Feature_3108212027__private_IsEnabledDeviceUsage() != 0;
-      LODWORD(v3) = v6 - v8;
-      v6 += v8;
-      v8 = 0;
+      v12 = (unsigned int)Feature_3108212027__private_IsEnabledDeviceUsage() != 0;
+      LODWORD(pgdf) = cy - y;
+      cy += y;
+      y = 0;
       if ( !v12 )
       {
-        v6 = v3;
+        cy = (int)pgdf;
       }
     }
-    if ( v7 < *a1 )
+    if ( x < *a1 )
     {
       v13 = a1[1];
-      if ( v8 < v13 )
+      if ( y < v13 )
       {
-        v14 = *a1 - v7;
-        if ( v14 >= v5 )
+        v14 = *a1 - x;
+        if ( v14 >= cx )
         {
-          v14 = v5;
+          v14 = cx;
         }
-        v15 = v13 - v8;
-        if ( v15 >= v6 )
+        v15 = v13 - y;
+        if ( v15 >= cy )
         {
-          v15 = v6;
+          v15 = cy;
         }
-        v16 = (unsigned __int64)a1 + ((unsigned __int64)v7 >> 3) + a2 * v8 + 8;
+        v16 = (char *)a1 + ((unsigned __int64)x >> 3) + a2 * y + 8;
         v17 = a2;
-        v18 = v7 & 7;
-        if ( (v7 & 7) != 0 )
+        v18 = x & 7;
+        if ( (x & 7) != 0 )
         {
-          v24 = ((_BYTE)v14 + (_BYTE)v7) & 7;
-          v25 = ((v14 + v7) >> 3) - (v7 >> 3);
+          v24 = ((_BYTE)v14 + (_BYTE)x) & 7;
+          v25 = ((v14 + x) >> 3) - (x >> 3);
           do
           {
-            v26 = (unsigned __int8 *)v9;
-            v27 = (_BYTE *)v16;
-            v9 += v10;
+            v26 = (unsigned __int8 *)aj;
+            v27 = v16;
+            aj += v10;
             v16 += v17;
             v28 = v25;
             v29 = *v26;
             v30 = v26 + 1;
             while ( v28 )
             {
-              LOWORD(v3) = v29 >> v18;
+              LOWORD(pgdf) = v29 >> v18;
               --v28;
               *v27++ |= v29 >> v18;
               v29 <<= 8;
-              if ( v30 != (unsigned __int8 *)v9 )
+              if ( v30 != (unsigned __int8 *)aj )
               {
-                LOWORD(v3) = *v30;
-                v29 |= v3;
+                LOWORD(pgdf) = *v30;
+                v29 |= (unsigned __int16)pgdf;
                 ++v30;
               }
             }
@@ -134,19 +134,19 @@ char __fastcall vDrawGlyph(unsigned int *a1, unsigned int a2, __int64 a3)
           v20 = v14 >> 3;
           do
           {
-            v21 = (_BYTE *)v9;
-            v22 = (_BYTE *)v16;
-            v9 += (unsigned int)v10;
+            v21 = (_BYTE *)aj;
+            v22 = v16;
+            aj += (unsigned int)v10;
             v16 += a2;
             for ( i = v20; i; --i )
             {
-              LOBYTE(v3) = *v21++;
-              *v22++ |= v3;
+              LOBYTE(pgdf) = *v21++;
+              *v22++ |= (unsigned __int8)pgdf;
             }
             if ( (_DWORD)v19 )
             {
-              LOBYTE(v3) = byte_1C031EDF0[v19] & *v21;
-              *v22 |= v3;
+              LOBYTE(pgdf) = byte_1C031EDF0[v19] & *v21;
+              *v22 |= (unsigned __int8)pgdf;
             }
             --v15;
           }
@@ -155,5 +155,5 @@ char __fastcall vDrawGlyph(unsigned int *a1, unsigned int a2, __int64 a3)
       }
     }
   }
-  return v3;
+  return (char)pgdf;
 }

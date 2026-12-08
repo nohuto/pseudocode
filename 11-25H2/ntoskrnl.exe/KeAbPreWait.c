@@ -33,7 +33,7 @@ char __fastcall KeAbPreWait(char *a1, __int64 a2)
   *a1 |= 2u;
   if ( *(__int64 *)a1 < 0 )
   {
-    KiAbEntryRemoveFromTree(a1, a2);
+    KiAbEntryRemoveFromTree((_KLOCK_ENTRY *)a1, a2);
   }
   a1[9] = 1;
   result = *a1 & 0xFD;

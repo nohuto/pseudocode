@@ -17,7 +17,7 @@
 
 unsigned __int64 __fastcall MmStoreAllocateVirtualMemory(__int64 a1)
 {
-  __int64 v1; // rsi
+  unsigned __int64 v1; // rsi
   __int64 v3; // rax
   __int64 v4; // rdi
   unsigned __int64 v6; // rbx

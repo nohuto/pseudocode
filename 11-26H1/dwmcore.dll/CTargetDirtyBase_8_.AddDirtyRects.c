@@ -12,7 +12,7 @@
 
 void __fastcall CTargetDirtyBase<8>::AddDirtyRects(__int64 a1, _QWORD *a2)
 {
-  __m128i *v4; // rax
+  D2D_RECT_F *v4; // rax
   __int64 v5; // r8
   const char *v6; // r9
   const __m128i *v7; // rdi
@@ -29,10 +29,10 @@ void __fastcall CTargetDirtyBase<8>::AddDirtyRects(__int64 a1, _QWORD *a2)
 
   if ( !*(_BYTE *)(a1 + 1856) )
   {
-    v4 = (__m128i *)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 8) + 32LL))(*(_QWORD *)(a1 + 8));
+    v4 = (D2D_RECT_F *)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 8) + 32LL))(*(_QWORD *)(a1 + 8));
     v7 = (const __m128i *)a2[1];
     v8 = &v7[*a2];
-    v17 = *v4;
+    v17 = *(__m128i *)v4;
     if ( v7 != v8 )
     {
       v9 = *(float *)&v17.m128i_i32[3];
@@ -68,7 +68,7 @@ void __fastcall CTargetDirtyBase<8>::AddDirtyRects(__int64 a1, _QWORD *a2)
         }
         if ( v15 > *(float *)v13.m128i_i32 && v16 > v14 )
         {
-          CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), (__int64)&v17, v5, v6);
+          CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), (D2D_RECT_F *)&v17, v5, v6);
           if ( *(_QWORD *)(a1 + 464) )
           {
             (*(void (__fastcall **)(__int64, __m128i *))(*(_QWORD *)a1 + 8LL))(a1, &v17);

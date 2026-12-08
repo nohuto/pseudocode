@@ -35,16 +35,16 @@ __int64 __fastcall LdrpAddRedirectedFunction(__int64 a1, int a2)
   __int64 v17; // rax
   int v19; // [rsp+28h] [rbp-E0h] BYREF
   __int128 v20; // [rsp+30h] [rbp-D8h] BYREF
-  __int128 v21; // [rsp+40h] [rbp-C8h] BYREF
+  UNICODE_STRING v21; // [rsp+40h] [rbp-C8h] BYREF
   _STRING DestinationString; // [rsp+50h] [rbp-B8h] BYREF
-  __int128 v23; // [rsp+68h] [rbp-A0h] BYREF
+  UNICODE_STRING v23; // [rsp+68h] [rbp-A0h] BYREF
   _WORD v24[128]; // [rsp+78h] [rbp-90h] BYREF
   int v25; // [rsp+178h] [rbp+70h] BYREF
   _WORD *v26; // [rsp+180h] [rbp+78h]
   _WORD v27[128]; // [rsp+188h] [rbp+80h] BYREF
 
-  LODWORD(v23) = 0x1000000;
-  *((_QWORD *)&v23 + 1) = v24;
+  *(_DWORD *)&v23.Length = 0x1000000;
+  v23.Buffer = v24;
   v3 = *(const CHAR **)a1;
   v26 = v27;
   v25 = 0x1000000;
@@ -57,17 +57,17 @@ __int64 __fastcall LdrpAddRedirectedFunction(__int64 a1, int a2)
     if ( inited >= 0 )
     {
       v19 = 0;
-      inited = LdrpPreprocessDllName((unsigned __int16 *)&v25, (unsigned __int16 *)&v23, 0LL, &v19);
+      inited = LdrpPreprocessDllName((unsigned __int16 *)&v25, &v23.Length, 0LL, &v19);
       if ( inited >= 0 )
       {
         v21 = v23;
         if ( (v19 & 0x20) == 0 )
         {
-          LdrpGetBaseNameFromFullName((__int64)&v21, (__int64)&v21);
+          LdrpGetBaseNameFromFullName(&v21, (__int64)&v21);
         }
         *((_QWORD *)&v20 + 1) = *(_QWORD *)(a1 + 8);
         LODWORD(v20) = LdrpHashAsciizString(*((char **)&v20 + 1));
-        v6 = LdrpHashUnicodeString((unsigned __int16 *)&v21);
+        v6 = LdrpHashUnicodeString(&v21.Length);
         Root = (__int64)LdrpRedirectionTree.Root;
         DWORD1(v20) = v6;
         if ( (*(_BYTE *)&LdrpRedirectionTree.0 & 1) != 0 )
@@ -118,19 +118,19 @@ __int64 __fastcall LdrpAddRedirectedFunction(__int64 a1, int a2)
         else
         {
 LABEL_23:
-          Heap = (char *)RtlAllocateHeap(LdrpHeap, NtdllBaseTag + 0x40000, (unsigned __int16)v21 + 74LL);
+          Heap = (char *)RtlAllocateHeap(LdrpHeap, NtdllBaseTag + 0x40000, v21.Length + 74LL);
           v12 = (_RTL_BALANCED_NODE *)Heap;
           if ( Heap )
           {
             *(_OWORD *)(Heap + 24) = v20;
-            *(_OWORD *)(Heap + 40) = v21;
+            *(UNICODE_STRING *)(Heap + 40) = v21;
             v13 = *((unsigned __int16 *)Heap + 20);
             *((_QWORD *)Heap + 7) = *(_QWORD *)(a1 + 16);
             *((_DWORD *)Heap + 16) = a2;
             *((_QWORD *)Heap + 6) = Heap + 72;
             v13 += 2LL;
             *((_WORD *)Heap + 21) = v13;
-            memmove(Heap + 72, *((const void **)&v21 + 1), v13);
+            memmove(Heap + 72, v21.Buffer, v13);
             v14 = (__int64)LdrpRedirectionTree.Root;
             if ( (*(_BYTE *)&LdrpRedirectionTree.0 & 1) != 0 && LdrpRedirectionTree.Root )
             {
@@ -191,12 +191,12 @@ LABEL_34:
       }
     }
   }
-  if ( v24 != *((_WORD **)&v23 + 1) )
+  if ( v24 != v23.Buffer )
   {
-    NtdllpFreeStringRoutine(*((void **)&v23 + 1));
+    NtdllpFreeStringRoutine(v23.Buffer);
   }
-  *((_QWORD *)&v23 + 1) = v24;
-  LODWORD(v23) = 0x1000000;
+  v23.Buffer = v24;
+  *(_DWORD *)&v23.Length = 0x1000000;
   v24[0] = 0;
   if ( v27 != v26 )
   {

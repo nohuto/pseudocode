@@ -25,9 +25,9 @@
  */
 
 __int64 __fastcall MiCopyVirtualMemory(
-        __int64 a1,
+        _KPROCESS *a1,
         char *a2,
-        __int64 a3,
+        _KPROCESS *a3,
         void *a4,
         unsigned __int64 a5,
         KPROCESSOR_MODE a6,
@@ -63,7 +63,7 @@ __int64 __fastcall MiCopyVirtualMemory(
   unsigned int v38; // [rsp+30h] [rbp-3E8h] BYREF
   char v39; // [rsp+34h] [rbp-3E4h]
   int v40; // [rsp+38h] [rbp-3E0h]
-  __int64 v41; // [rsp+40h] [rbp-3D8h]
+  unsigned __int64 v41; // [rsp+40h] [rbp-3D8h]
   PVOID P; // [rsp+48h] [rbp-3D0h]
   void *Src; // [rsp+50h] [rbp-3C8h]
   unsigned __int64 v44; // [rsp+58h] [rbp-3C0h] BYREF
@@ -79,21 +79,21 @@ __int64 __fastcall MiCopyVirtualMemory(
   unsigned __int64 *v54; // [rsp+A8h] [rbp-370h]
   unsigned __int64 v55; // [rsp+B0h] [rbp-368h]
   struct _KTHREAD *CurrentThread; // [rsp+B8h] [rbp-360h]
-  unsigned __int64 v57; // [rsp+C0h] [rbp-358h]
+  char *v57; // [rsp+C0h] [rbp-358h]
   __int64 v58; // [rsp+C8h] [rbp-350h]
-  __int64 v59; // [rsp+D0h] [rbp-348h]
+  _KPROCESS *v59; // [rsp+D0h] [rbp-348h]
   char *v60; // [rsp+D8h] [rbp-340h]
-  __int64 v61; // [rsp+E0h] [rbp-338h]
+  _KPROCESS *v61; // [rsp+E0h] [rbp-338h]
   void *v62; // [rsp+E8h] [rbp-330h]
   _KAPC_STATE ApcState; // [rsp+F0h] [rbp-328h] BYREF
   struct _MDL MemoryDescriptorList; // [rsp+120h] [rbp-2F8h] BYREF
   _BYTE v65[512]; // [rsp+1D0h] [rbp-248h] BYREF
 
-  v57 = (unsigned __int64)a4;
-  v52 = (PRKPROCESS)a3;
+  v57 = (char *)a4;
+  v52 = a3;
   v10 = a2;
   v48 = a2;
-  PROCESS = (PRKPROCESS)a1;
+  PROCESS = a1;
   v59 = a1;
   v60 = a2;
   v61 = a3;
@@ -107,7 +107,7 @@ __int64 __fastcall MiCopyVirtualMemory(
   {
     *v54 = 0LL;
     v13 = (16 * (a8 & 1) + 1) | 4;
-    if ( (*(_BYTE *)(a1 + 368) & 1) == 0 )
+    if ( (a1->SecureState.SecureHandle & 1) == 0 )
     {
       v13 = 16 * (a8 & 1) + 1;
     }
@@ -124,7 +124,7 @@ __int64 __fastcall MiCopyVirtualMemory(
     v58 = 0LL;
     v47 = 0;
     v15 = v13 | 8;
-    if ( (*(_BYTE *)(a3 + 368) & 1) == 0 )
+    if ( (a3->SecureState.SecureHandle & 1) == 0 )
     {
       v15 = v13;
     }
@@ -344,7 +344,7 @@ LABEL_49:
           v27 = (struct _MDL *)P;
 LABEL_54:
           KeStackAttachProcess(v52, &ApcState);
-          if ( Src == v48 && a6 && (v57 + a5 > 0x7FFFFFFF0000LL || v57 + a5 < v57) )
+          if ( Src == v48 && a6 && ((unsigned __int64)&v57[a5] > 0x7FFFFFFF0000LL || &v57[a5] < v57) )
           {
             v16 = v41;
           }

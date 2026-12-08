@@ -20,7 +20,7 @@ __int64 __fastcall NtUserCalcMenuBar(__int64 a1, int a2, int a3, signed int a4, 
   unsigned int v14; // edi
   __int64 v15; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+38h] [rbp-40h] BYREF
-  __int128 v18; // [rsp+50h] [rbp-28h] BYREF
+  struct tagRECT v18; // [rsp+50h] [rbp-28h] BYREF
 
   v9 = EnterCrit(0LL, 0LL);
   v10 = ValidateHwnd(a1);
@@ -37,11 +37,11 @@ __int64 __fastcall NtUserCalcMenuBar(__int64 a1, int a2, int a3, signed int a4, 
     {
       if ( a5 )
       {
-        v18 = *UmpDetail::ReadFromUser<tagRECT>(&v18, a5);
+        v18 = (struct tagRECT)*UmpDetail::ReadFromUser<tagRECT>(&v18, a5);
       }
       else
       {
-        v18 = *(_OWORD *)(*(_QWORD *)(v13 + 40) + 88LL);
+        v18 = *(struct tagRECT *)(*(_QWORD *)(v13 + 40) + 88LL);
       }
       v14 = xxxCalcMenuBar(v13, (unsigned int)a2, a3, a4, &v18);
     }

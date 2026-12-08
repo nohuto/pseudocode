@@ -19,7 +19,7 @@ void __fastcall CTouchProcessor::FreeHistory(
 {
   __int64 v6; // rcx
   unsigned int HistoryCount; // ebp
-  CTouchProcessor *v8; // rsi
+  PERESOURCE *v8; // rsi
   unsigned int v9; // r12d
   bool v10; // zf
   __int64 v11; // r14
@@ -27,7 +27,7 @@ void __fastcall CTouchProcessor::FreeHistory(
   _DWORD *v13; // rbx
   __int64 v14; // rcx
   unsigned int v15; // ebx
-  CTouchProcessor *v16; // [rsp+28h] [rbp-50h]
+  PERESOURCE *v16; // [rsp+28h] [rbp-50h]
 
   if ( !tagDomLock::IsLockedShared(this + 4) )
   {
@@ -42,10 +42,10 @@ void __fastcall CTouchProcessor::FreeHistory(
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 11369);
   }
-  v8 = (CTouchProcessor *)*((_QWORD *)a2 + 1);
+  v8 = (PERESOURCE *)*((_QWORD *)a2 + 1);
   v9 = *((_DWORD *)a3 + 86);
-  v16 = (CTouchProcessor *)(this + 6);
-  if ( v8 == (CTouchProcessor *)(this + 6) )
+  v16 = this + 6;
+  if ( v8 == this + 6 )
   {
 LABEL_23:
     v10 = HistoryCount == 1;
@@ -59,8 +59,8 @@ LABEL_23:
       {
         break;
       }
-      v11 = (__int64)v8 - 8;
-      v8 = *(CTouchProcessor **)v8;
+      v11 = (__int64)(v8 - 1);
+      v8 = (PERESOURCE *)*v8;
       if ( *(_QWORD *)(v11 + 64) == *((_QWORD *)a2 + 8) )
       {
         if ( v9 >= *(_DWORD *)(v11 + 48) )

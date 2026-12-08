@@ -24,15 +24,16 @@ __int64 __fastcall PspTerminateProcess(PRKPROCESS PROCESS, __int64 a2, unsigned 
   bool v9; // zf
   signed __int32 v10; // eax
   int v11; // r15d
-  char v12; // al
-  bool v13; // cf
-  PRKPROCESS v14; // rdi
-  char v15; // si
-  AutoBoost *v16; // rax
-  void *v17; // rdx
-  AutoBoost *v18; // rbp
-  unsigned int v19; // eax
-  unsigned int v20; // edi
+  struct _KLOCK_ENTRIES *v12; // r9
+  char v13; // al
+  bool v14; // cf
+  PRKPROCESS v15; // rdi
+  char v16; // si
+  AutoBoost *v17; // rax
+  void *v18; // rdx
+  AutoBoost *v19; // rbp
+  unsigned int v20; // eax
+  unsigned int v21; // edi
 
   _m_prefetchw((char *)&PROCESS[1].DirectoryTableBase + 4);
   DirectoryTableBase_high = HIDWORD(PROCESS[1].DirectoryTableBase);
@@ -49,7 +50,7 @@ __int64 __fastcall PspTerminateProcess(PRKPROCESS PROCESS, __int64 a2, unsigned 
   v11 = v10 & 8;
   if ( (v10 & 8) != 0 )
   {
-    v15 = a4 | 2;
+    v16 = a4 | 2;
   }
   else
   {
@@ -57,30 +58,30 @@ __int64 __fastcall PspTerminateProcess(PRKPROCESS PROCESS, __int64 a2, unsigned 
     {
       EtwTraceProcessTerminate((__int64)PROCESS);
     }
-    KeSetProcessSchedulingGroup((__int64)PROCESS, 0LL);
-    v12 = a4 | 4;
-    v13 = (DirectoryTableBase_high & 0x40000000) != 0;
-    v14 = PROCESS + 1;
-    if ( !v13 )
+    KeSetProcessSchedulingGroup(PROCESS, 0LL);
+    v13 = a4 | 4;
+    v14 = (DirectoryTableBase_high & 0x40000000) != 0;
+    v15 = PROCESS + 1;
+    if ( !v14 )
     {
-      v12 = a4;
+      v13 = a4;
     }
-    v15 = v12;
-    v16 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&PROCESS[1], 0LL);
-    v18 = v16;
-    if ( _interlockedbittestandset64(&v14->Header.Lock, 0LL) )
+    v16 = v13;
+    v17 = (AutoBoost *)KeAbPreAcquire((__int64)&PROCESS[1], 0LL, 0LL, v12);
+    v19 = v17;
+    if ( _interlockedbittestandset64(&v15->Header.Lock, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)&PROCESS[1], v16, (struct _KTHREAD *)&PROCESS[1]);
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)&PROCESS[1], v17, (struct _KTHREAD *)&PROCESS[1]);
     }
-    if ( v18 )
+    if ( v19 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        AutoBoost::KiAbpPostAcquire(v18, v17);
+        AutoBoost::KiAbpPostAcquire(v19, v18);
       }
       else
       {
-        *((_BYTE *)v18 + 10) = 1;
+        *((_BYTE *)v19 + 10) = 1;
       }
     }
     if ( LODWORD(PROCESS[1].CpuPartitionList.Blink)
@@ -88,7 +89,7 @@ __int64 __fastcall PspTerminateProcess(PRKPROCESS PROCESS, __int64 a2, unsigned 
     {
       HIDWORD(PROCESS[2].AvailableCpuState) = a3;
     }
-    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v14->Header.Lock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v15->Header.Lock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock((volatile signed __int64 *)&PROCESS[1].Header.Lock);
     }
@@ -96,22 +97,22 @@ __int64 __fastcall PspTerminateProcess(PRKPROCESS PROCESS, __int64 a2, unsigned 
   }
   if ( (PROCESS[1].DirectoryTableBase & 0x400) == 0 )
   {
-    v19 = PspTerminateAllThreads(PROCESS, a2, a3, v15);
+    v20 = PspTerminateAllThreads(PROCESS, a2, a3, v16);
 LABEL_21:
-    v20 = v19;
+    v21 = v20;
     goto LABEL_22;
   }
-  if ( *((_QWORD *)&xmmword_140F0B1E0 + 1) && (v15 & 8) == 0 )
+  if ( *((_QWORD *)&xmmword_140F0B1E0 + 1) && (v16 & 8) == 0 )
   {
-    v19 = guard_dispatch_icall_no_overrides((__int64)PROCESS, a3);
+    v20 = guard_dispatch_icall_no_overrides((__int64)PROCESS, a3);
     goto LABEL_21;
   }
   PspRundownSingleProcess(PROCESS, 0);
-  v20 = 290;
+  v21 = 290;
 LABEL_22:
   if ( !v11 )
   {
-    KeForceResumeProcess((__int64)PROCESS);
+    KeForceResumeProcess(PROCESS);
   }
-  return v20;
+  return v21;
 }

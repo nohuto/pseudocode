@@ -69,9 +69,9 @@ void __fastcall MiReleaseOutSwappedProcessCommit(struct _EPROCESS *a1)
   {
     goto LABEL_27;
   }
-  v5 = MiLockWorkingSetExclusive((__int64)&a1->Vm);
+  v5 = MiLockWorkingSetExclusive(&a1->Vm);
   a1->Vm.Instance.Flags.u2 = HIBYTE(a1->Vm.Instance.Flags.EntireFlags) | 0x30;
-  MiUnlockWorkingSetExclusive((__int64)&a1->Vm, v5);
+  MiUnlockWorkingSetExclusive(&a1->Vm, v5);
   if ( dword_140FC0260 != 1 )
   {
     v6 = 0;
@@ -89,7 +89,7 @@ void __fastcall MiReleaseOutSwappedProcessCommit(struct _EPROCESS *a1)
         MiLockVad((__int64)CurrentThread, FirstVad);
         if ( MiIsVadEligibleForCommitRelease(FirstVad) )
         {
-          v7 += MiCheckCommitReleaseFromVad(v15, (__int64)a1, (__int64)&a1->Vm, FirstVad, v6, (_QWORD *)PoolMm + 4);
+          v7 += MiCheckCommitReleaseFromVad(v15, a1, (__int64)&a1->Vm, FirstVad, v6, (_QWORD *)PoolMm + 4);
         }
         MiUnlockVad((__int64)CurrentThread, FirstVad);
         FirstVad = MiGetNextVad(FirstVad);
@@ -119,7 +119,7 @@ LABEL_18:
     v2 = 0LL;
   }
 LABEL_20:
-  v10 = MiLockWorkingSetExclusive((__int64)&a1->Vm);
+  v10 = MiLockWorkingSetExclusive(&a1->Vm);
   EntireFlags = a1->Vm.Instance.Flags.EntireFlags;
   if ( v2 )
   {
@@ -133,7 +133,7 @@ LABEL_20:
     v12 = HIBYTE(EntireFlags) & 0xCF;
   }
   a1->Vm.Instance.Flags.u2 = v12;
-  MiUnlockWorkingSetExclusive((__int64)&a1->Vm, v10);
+  MiUnlockWorkingSetExclusive(&a1->Vm, v10);
   if ( *(_QWORD *)&qword_140E369A0 && **(_DWORD **)&qword_140E369A0 && tlgKeywordOn(*(__int64 *)&qword_140E369A0, 4LL) )
   {
     MiLogOutswappedProcessCommitRelease(v13, (__int64)a1);

@@ -15,7 +15,7 @@ __int64 __fastcall winrt::impl::produce<std::experimental::coroutine_traits<winr
         IUnknown *a2)
 {
   __int64 v3; // rbx
-  __int64 *v4; // rax
+  winrt::impl::implements_delegate_base **v4; // rax
   __int64 v5; // rcx
   winrt::impl::implements_delegate_base *v7; // [rsp+30h] [rbp+8h] BYREF
   IUnknown *v8; // [rsp+38h] [rbp+10h] BYREF
@@ -27,15 +27,15 @@ __int64 __fastcall winrt::impl::produce<std::experimental::coroutine_traits<winr
     v3 = 72LL;
   }
   _Platform_AcquireSRWLockExclusive((PSRWLOCK)v3);
-  v4 = (__int64 *)winrt::impl::make_agile_delegate<winrt::Windows::Foundation::AsyncOperationProgressHandler<winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallResult,winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallProgress>>(
-                    &v7,
-                    &v8);
+  v4 = winrt::impl::make_agile_delegate<winrt::Windows::Foundation::AsyncOperationProgressHandler<winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallResult,winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallProgress>>(
+         &v7,
+         &v8);
   v5 = a1 + 96;
   if ( !a1 )
   {
     v5 = 112LL;
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v5, v4);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v5, (struct IUnknown *)v4);
   if ( v7 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v7);

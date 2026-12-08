@@ -8,52 +8,52 @@
  *     memset_0
  */
 
-void *__fastcall MiCaptureImageOptionalHeader(__int64 a1, __int64 a2)
+void *__fastcall MiCaptureImageOptionalHeader(__int64 a1, PIMAGE_NT_HEADERS a2)
 {
-  __int16 v2; // r8
+  unsigned __int16 Magic; // r8
   int v5; // ecx
-  __int64 v6; // rdx
+  unsigned __int64 SizeOfStackCommit; // rdx
   __int64 v7; // rax
   unsigned int v8; // eax
   void *result; // rax
 
-  v2 = *(_WORD *)(a2 + 24);
-  *(_WORD *)(a1 + 48) = v2;
-  *(_DWORD *)(a1 + 8) = *(_DWORD *)(a2 + 60);
-  *(_DWORD *)(a1 + 12) = *(_DWORD *)(a2 + 56);
-  *(_DWORD *)(a1 + 8) = *(_DWORD *)(a2 + 60);
-  *(_DWORD *)(a1 + 12) = *(_DWORD *)(a2 + 56);
-  *(_DWORD *)(a1 + 16) = *(_DWORD *)(a2 + 80);
-  *(_DWORD *)(a1 + 24) = *(_DWORD *)(a2 + 84);
-  *(_DWORD *)(a1 + 28) = *(_DWORD *)(a2 + 40);
-  *(_WORD *)(a1 + 50) = *(_WORD *)(a2 + 92);
-  *(_WORD *)(a1 + 52) = *(_WORD *)(a2 + 72);
-  *(_WORD *)(a1 + 54) = *(_WORD *)(a2 + 74);
-  *(_WORD *)(a1 + 56) = *(_WORD *)(a2 + 64);
-  *(_WORD *)(a1 + 58) = *(_WORD *)(a2 + 66);
-  *(_WORD *)(a1 + 60) = *(_WORD *)(a2 + 94);
-  *(_DWORD *)(a1 + 64) = *(_DWORD *)(a2 + 88);
-  *(_DWORD *)(a1 + 68) = *(_DWORD *)(a2 + 28);
-  if ( v2 == 523 )
+  Magic = a2->OptionalHeader.Magic;
+  *(_WORD *)(a1 + 48) = Magic;
+  *(_DWORD *)(a1 + 8) = a2->OptionalHeader.FileAlignment;
+  *(_DWORD *)(a1 + 12) = a2->OptionalHeader.SectionAlignment;
+  *(_DWORD *)(a1 + 8) = a2->OptionalHeader.FileAlignment;
+  *(_DWORD *)(a1 + 12) = a2->OptionalHeader.SectionAlignment;
+  *(_DWORD *)(a1 + 16) = a2->OptionalHeader.SizeOfImage;
+  *(_DWORD *)(a1 + 24) = a2->OptionalHeader.SizeOfHeaders;
+  *(_DWORD *)(a1 + 28) = a2->OptionalHeader.AddressOfEntryPoint;
+  *(_WORD *)(a1 + 50) = a2->OptionalHeader.Subsystem;
+  *(_WORD *)(a1 + 52) = a2->OptionalHeader.MajorSubsystemVersion;
+  *(_WORD *)(a1 + 54) = a2->OptionalHeader.MinorSubsystemVersion;
+  *(_WORD *)(a1 + 56) = a2->OptionalHeader.MajorOperatingSystemVersion;
+  *(_WORD *)(a1 + 58) = a2->OptionalHeader.MinorOperatingSystemVersion;
+  *(_WORD *)(a1 + 60) = a2->OptionalHeader.DllCharacteristics;
+  *(_DWORD *)(a1 + 64) = a2->OptionalHeader.CheckSum;
+  *(_DWORD *)(a1 + 68) = a2->OptionalHeader.SizeOfCode;
+  if ( Magic == 523 )
   {
-    *(_QWORD *)a1 = *(_QWORD *)(a2 + 48);
-    *(_DWORD *)(a1 + 20) = *(_DWORD *)(a2 + 128);
-    *(_QWORD *)(a1 + 32) = *(_QWORD *)(a2 + 96);
+    *(_QWORD *)a1 = a2->OptionalHeader.ImageBase;
+    *(_DWORD *)(a1 + 20) = a2->OptionalHeader.LoaderFlags;
+    *(_QWORD *)(a1 + 32) = a2->OptionalHeader.SizeOfStackReserve;
     v5 = 112;
-    v6 = *(_QWORD *)(a2 + 104);
+    SizeOfStackCommit = a2->OptionalHeader.SizeOfStackCommit;
     v7 = 132LL;
   }
   else
   {
-    *(_QWORD *)a1 = *(unsigned int *)(a2 + 52);
-    *(_DWORD *)(a1 + 20) = *(_DWORD *)(a2 + 112);
-    *(_QWORD *)(a1 + 32) = *(unsigned int *)(a2 + 96);
+    *(_QWORD *)a1 = HIDWORD(a2->OptionalHeader.ImageBase);
+    *(_DWORD *)(a1 + 20) = a2->OptionalHeader.SizeOfHeapReserve;
+    *(_QWORD *)(a1 + 32) = LODWORD(a2->OptionalHeader.SizeOfStackReserve);
     v5 = 96;
-    v6 = *(unsigned int *)(a2 + 100);
+    SizeOfStackCommit = HIDWORD(a2->OptionalHeader.SizeOfStackReserve);
     v7 = 116LL;
   }
-  *(_QWORD *)(a1 + 40) = v6;
-  *(_DWORD *)(a1 + 72) = *(_DWORD *)(v7 + a2);
+  *(_QWORD *)(a1 + 40) = SizeOfStackCommit;
+  *(_DWORD *)(a1 + 72) = *(unsigned int *)((char *)&a2->Signature + v7);
   *(_DWORD *)(a1 + 76) = v5;
   memset_0((void *)(a1 + 80), 0, 0x78uLL);
   v8 = *(_DWORD *)(a1 + 72);
@@ -61,7 +61,7 @@ void *__fastcall MiCaptureImageOptionalHeader(__int64 a1, __int64 a2)
   {
     v8 = 15;
   }
-  result = memmove((void *)(a1 + 80), (const void *)(a2 + *(unsigned int *)(a1 + 76) + 24LL), 8LL * v8);
+  result = memmove((void *)(a1 + 80), (char *)&a2->OptionalHeader + *(unsigned int *)(a1 + 76), 8LL * v8);
   if ( *(_DWORD *)(a1 + 192) )
   {
     if ( *(_DWORD *)(a1 + 196) )

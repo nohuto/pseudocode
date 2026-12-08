@@ -111,7 +111,7 @@ LABEL_7:
   }
   else
   {
-    KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+    KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
     *(_DWORD *)(a1 + 20) &= ~2u;
     return 3221225738LL;
   }

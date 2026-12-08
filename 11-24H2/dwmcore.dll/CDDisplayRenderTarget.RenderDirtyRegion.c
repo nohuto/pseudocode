@@ -130,7 +130,7 @@ __int64 __fastcall CDDisplayRenderTarget::RenderDirtyRegion(
     v60 = 4LL;
     v62 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_RENDEREVENT_Start,
       v10,
       4u,

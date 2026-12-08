@@ -68,7 +68,7 @@ __int64 __fastcall NtfsGetReparsePointValue(__int64 a1, __int64 a2, __int64 a3, 
   _QWORD *v43; // [rsp+60h] [rbp-C8h]
   PVOID Bcb; // [rsp+68h] [rbp-C0h] BYREF
   int *v45; // [rsp+70h] [rbp-B8h]
-  _DWORD *v46; // [rsp+78h] [rbp-B0h]
+  __int64 v46; // [rsp+78h] [rbp-B0h]
   PREPARSE_DATA_BUFFER ReparseBuffer; // [rsp+80h] [rbp-A8h] BYREF
   _QWORD v48[19]; // [rsp+90h] [rbp-98h] BYREF
 
@@ -90,8 +90,8 @@ __int64 __fastcall NtfsGetReparsePointValue(__int64 a1, __int64 a2, __int64 a3, 
     if ( (*(_DWORD *)(v10 + 4) & 0x40000) != 0 )
     {
       v11 = *(_DWORD **)(*(_QWORD *)(v10 + 48) + 8LL);
-      v46 = v11;
-      NtfsAcquireSharedFcb(a1, (__int64)v11, 0LL, 1);
+      v46 = (__int64)v11;
+      NtfsAcquireSharedFcb((GUID *)a1, (__int64)v11, 0LL, 1);
       v38 = 1;
       if ( (v11[44] & 0x400) != 0 )
       {
@@ -102,7 +102,7 @@ __int64 __fastcall NtfsGetReparsePointValue(__int64 a1, __int64 a2, __int64 a3, 
     }
   }
   v11 = (_DWORD *)a4;
-  v46 = (_DWORD *)a4;
+  v46 = a4;
 LABEL_9:
   if ( !NtfsLookupInFileRecord(a1, (__int64)v11, v11 + 2, 192LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v48) )
   {
@@ -248,7 +248,7 @@ LABEL_57:
       v7,
       (_QWORD *)a4,
       0LL,
-      a3,
+      (PIRP)a3,
       *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v7 + 176) + 8LL) + 8LL) + 24LL),
       1,
       0,
@@ -270,7 +270,7 @@ LABEL_57:
     }
     LOBYTE(v22) = *v45 != -1610612733;
     v25 = *(unsigned __int8 *)(a4 + 37);
-    LOBYTE(v26) = NtfsEffectiveMode(a3);
+    LOBYTE(v26) = NtfsEffectiveMode((PIRP)a3);
     v27 = IoCheckRedirectionTrustLevel((unsigned int)(v22 + 1), v26, 0LL, v25, v24);
     v28 = v27;
     if ( v27 < 0 )

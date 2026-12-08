@@ -13,11 +13,5 @@ NTSTATUS __stdcall FsRtlFastUnlockAllByKey(
         ULONG Key,
         PVOID Context)
 {
-  return FsRtlPrivateFastUnlockAll(
-           (__int64)FileLock,
-           (_RTL_SPLAY_LINKS *)FileObject,
-           ProcessId,
-           Key,
-           1,
-           (__int64)Context);
+  return FsRtlPrivateFastUnlockAll(FileLock, (_RTL_SPLAY_LINKS *)FileObject, ProcessId, Key, 1, (__int64)Context);
 }

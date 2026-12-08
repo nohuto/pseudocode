@@ -15,7 +15,7 @@ _OWORD *__fastcall _tip_CopilotHardwareKeyInvokedTest::set_data_version<tip2::ti
         volatile signed __int32 **a2)
 {
   volatile signed __int32 **v3; // rax
-  __int128 v5; // [rsp+20h] [rbp-18h] BYREF
+  GUID v5; // [rsp+20h] [rbp-18h] BYREF
 
   tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::config_set_data_version(
     a2,

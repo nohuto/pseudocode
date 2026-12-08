@@ -46,12 +46,13 @@ LABEL_8:
       v5 = v6;
       break;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0 )
   {
     v9 = ((v5 >> 31) & 0xFFFFFFFE) + 4;
-    if ( *((unsigned __int8 *)WPP_GLOBAL_Control + 25) >= (int)v9 )
+    if ( WPP_GLOBAL_Control->Level >= (int)v9 )
     {
-      WPP_SF_DDD(*((_QWORD *)WPP_GLOBAL_Control + 2), v9, v4, *(_DWORD *)(a1 + 192), a2, v5, v10);
+      WPP_SF_DDD(WPP_GLOBAL_Control->Logger, v9, v4, *(_DWORD *)(a1 + 192), a2, v5, v10);
     }
   }
   if ( v5 < 0 )

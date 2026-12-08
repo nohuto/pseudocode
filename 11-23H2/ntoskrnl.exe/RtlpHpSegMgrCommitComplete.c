@@ -18,18 +18,17 @@ void __fastcall RtlpHpSegMgrCommitComplete(
         PEX_SPIN_LOCK SpinLock,
         unsigned __int8 a6)
 {
-  signed __int16 v6; // ax
-  signed __int16 v9; // bx
+  volatile signed __int16 v6; // ax
+  volatile signed __int16 v9; // bx
   signed __int16 v10; // cx
   __int16 v11; // dx
-  signed __int16 v12; // tt
-  __int64 v13; // rdx
+  volatile signed __int16 v12; // tt
   struct _KTHREAD *CurrentThread; // rcx
-  bool v15; // zf
+  bool v14; // zf
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v19; // edx
+  int v18; // edx
 
   v6 = *a2;
   while ( 1 )
@@ -76,12 +75,12 @@ void __fastcall RtlpHpSegMgrCommitComplete(
             {
               CurrentPrcb = KeGetCurrentPrcb();
               SchedulerAssist = CurrentPrcb->SchedulerAssist;
-              v19 = ~(unsigned __int16)(-1LL << (a6 + 1));
-              v15 = (v19 & SchedulerAssist[5]) == 0;
-              SchedulerAssist[5] &= v19;
-              if ( v15 )
+              v18 = ~(unsigned __int16)(-1LL << (a6 + 1));
+              v14 = (v18 & SchedulerAssist[5]) == 0;
+              SchedulerAssist[5] &= v18;
+              if ( v14 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }
@@ -91,15 +90,15 @@ void __fastcall RtlpHpSegMgrCommitComplete(
         {
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)SpinLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)SpinLock);
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)SpinLock);
           }
           KeAbPostRelease((ULONG_PTR)SpinLock);
           CurrentThread = KeGetCurrentThread();
-          v15 = CurrentThread->SpecialApcDisable++ == -1;
-          if ( v15
+          v14 = CurrentThread->SpecialApcDisable++ == -1;
+          if ( v14
             && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
           {
-            KiCheckForKernelApcDelivery(CurrentThread, v13);
+            KiCheckForKernelApcDelivery();
           }
         }
       }

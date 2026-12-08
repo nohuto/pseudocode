@@ -18,27 +18,27 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returnco
         __int64 *a3)
 {
   unsigned __int64 v3; // rsi
-  __int64 v5; // rdi
+  signed __int64 v5; // rdi
   __int64 *v6; // rbx
-  __int64 v7; // rax
+  signed __int64 v7; // rax
   unsigned __int64 v9; // rbp
   unsigned __int64 v10; // rcx
   unsigned __int64 v11; // rdx
   __int64 size_of; // rax
-  _QWORD *v13; // r14
-  __int64 *v14; // r13
-  _QWORD *v15; // rdi
+  HSTRING_HEADER *v13; // r14
+  HSTRING_HEADER *v14; // r13
+  char *v15; // rdi
   __int64 *v16; // r8
-  _QWORD *v17; // rcx
+  __int64 *v17; // rcx
   __int64 *v18; // rdx
   __int64 v19; // rax
-  _QWORD *v20; // rdx
+  char *v20; // rdx
   __int64 v21; // rax
   __int64 *v22; // rcx
   __int64 v23; // rax
   _QWORD v25[3]; // [rsp+20h] [rbp-58h] BYREF
-  __int64 *v26; // [rsp+38h] [rbp-40h]
-  __int64 *v27; // [rsp+40h] [rbp-38h]
+  HSTRING_HEADER *v26; // [rsp+38h] [rbp-40h]
+  char *v27; // [rsp+40h] [rbp-38h]
 
   v3 = 0x1FFFFFFFFFFFFFFFLL;
   v5 = a2 - *a1;
@@ -61,16 +61,16 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returnco
   }
   size_of = std::_Get_size_of_n<8>(v3);
   v25[0] = a1;
-  v13 = std::_Allocate<16,std::_Default_allocate_traits>(size_of);
+  v13 = (HSTRING_HEADER *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
   v25[2] = v3;
-  v14 = &v13[v5];
-  v15 = v14 + 1;
-  v27 = v14 + 1;
+  v14 = (HSTRING_HEADER *)((char *)v13 + 8 * v5);
+  v15 = &v14->Reserved.Reserved2[8];
+  v27 = &v14->Reserved.Reserved2[8];
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
     v14,
     a3);
   v16 = a1[1];
-  v17 = v13;
+  v17 = (__int64 *)v13;
   v18 = *a1;
   v26 = v14;
   if ( v6 == v16 )
@@ -82,7 +82,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returnco
       *v17++ = v19;
       ++v18;
     }
-    v20 = v17;
+    v20 = (char *)v17;
   }
   else
   {
@@ -100,11 +100,12 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returnco
     {
       v23 = *v6;
       *v6 = 0LL;
-      *v15++ = v23;
+      *(_QWORD *)v15 = v23;
+      v15 += 8;
       ++v6;
     }
     v20 = v15;
-    v17 = v15;
+    v17 = (__int64 *)v15;
   }
   std::_Destroy_range<std::allocator<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>>(v17, v20);
   v25[1] = 0LL;
@@ -114,5 +115,5 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returnco
     v9,
     v3);
   std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>::_Reallocation_guard::~_Reallocation_guard((__int64)v25);
-  return v14;
+  return (__int64 *)v14;
 }

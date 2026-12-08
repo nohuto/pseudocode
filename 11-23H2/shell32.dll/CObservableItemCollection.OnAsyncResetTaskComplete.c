@@ -27,7 +27,7 @@ __int64 __fastcall CObservableItemCollection::OnAsyncResetTaskComplete(
         _QWORD *a5)
 {
   __int64 v9; // rbx
-  int v10; // ebx
+  signed int v10; // ebx
   unsigned __int64 v11; // rsi
   __int64 v12; // r15
   struct IUnknown *v14; // [rsp+30h] [rbp-30h] BYREF
@@ -38,9 +38,9 @@ __int64 __fastcall CObservableItemCollection::OnAsyncResetTaskComplete(
   v9 = *(_QWORD *)(a1 + 112);
   *(_DWORD *)(v9 + 104) = 0;
   *(_QWORD *)v15 = v9;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)v15);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)v15);
   v14 = (struct IUnknown *)v9;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v14);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&v14);
   BeginInvoke__lambda_e06a986b332aaefa0e130a3c94120dd0_(*(_QWORD *)(v9 + 56), &v14);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v14);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)v15);

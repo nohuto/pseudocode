@@ -76,12 +76,12 @@ LABEL_25:
     v23 = (_QWORD *)(v21 + 88);
     if ( *(_QWORD *)(v21 + 88) )
     {
-      IPSecDeRefSa(3LL, v21 + 88);
+      IPSecDeRefSa(3LL, (volatile signed __int32 **)(v21 + 88));
       *v23 = 0LL;
     }
     if ( (*(_DWORD *)v22 & 8) != 0 && *(_QWORD *)(v22 + 616) )
     {
-      IPSecDeRefSa(13LL, v22 + 616);
+      IPSecDeRefSa(13LL, (volatile signed __int32 **)(v22 + 616));
       *(_QWORD *)(v22 + 616) = 0LL;
     }
     *(_DWORD *)v22 |= a3 != 0 ? 0x40000 : 128;
@@ -107,7 +107,7 @@ LABEL_25:
   NdisReleaseRWLock(gIPsecHashtableLock, &LockState);
   if ( v15 == 3 )
   {
-    IPsecDrainPendedPktQueue(0LL, a4);
+    IPsecDrainPendedPktQueue(0, a4);
   }
   if ( v11 )
   {

@@ -14,7 +14,7 @@
  *     MiUpdateCommitCounts
  */
 
-__int64 __fastcall MiChargeCommitSlow(__int64 a1, unsigned __int64 a2, char a3, __int64 a4)
+__int64 __fastcall MiChargeCommitSlow(__int64 a1, unsigned __int64 a2, char a3, struct _KPRCB *a4)
 {
   char v4; // di
   __int64 v8; // r14
@@ -26,7 +26,7 @@ __int64 __fastcall MiChargeCommitSlow(__int64 a1, unsigned __int64 a2, char a3, 
   unsigned __int64 v14; // rsi
   unsigned __int64 v16; // rsi
   unsigned __int64 v17; // rbp
-  __int64 v18; // rax
+  __int64 CachedCommit; // rax
   unsigned __int64 v19; // r9
   unsigned __int64 v20; // rax
   unsigned __int64 v21; // rax
@@ -111,7 +111,7 @@ LABEL_10:
       {
         break;
       }
-      Commit = MiCreateCommit(a1, a2, v4, a4, v24, v8);
+      Commit = MiCreateCommit(a1, a2, v4, (__int64)a4, v24, v8);
       if ( Commit >= 0 )
       {
         goto LABEL_16;
@@ -155,17 +155,17 @@ LABEL_16:
   {
     return 0LL;
   }
-  v18 = *(unsigned int *)(a4 + 35928);
-  if ( (unsigned int)v18 < 0x80 )
+  CachedCommit = a4->CachedCommit;
+  if ( (unsigned int)CachedCommit < 0x80 )
   {
-    v19 = 256 - v18;
-    v20 = v16 + 256 - v18;
+    v19 = 256 - CachedCommit;
+    v20 = v16 + 256 - CachedCommit;
     if ( v20 > v16 )
     {
       v21 = v8 + v20;
       if ( v21 > v16 && v21 <= v17 )
       {
-        MiReplenishLocalCommit(a1, a4, v16, v19);
+        MiReplenishLocalCommit(a1, (__int64)a4, v16, v19);
       }
     }
     return 0LL;

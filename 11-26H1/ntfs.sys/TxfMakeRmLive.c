@@ -48,7 +48,7 @@ __int64 __fastcall TxfMakeRmLive(_QWORD *a1, __int64 a2)
   int v20; // eax
   unsigned int v21; // esi
   __int64 v22; // rdx
-  __int64 v23; // rcx
+  _QWORD *v23; // rcx
   unsigned int v24; // r9d
   __int64 v25; // r8
   __int64 v26; // r9
@@ -220,16 +220,16 @@ LABEL_22:
   v20 = TxfSetupImplicitTransaction(a2);
   v21 = v20;
   v22 = a2;
-  v23 = (__int64)a1;
+  v23 = a1;
   if ( v20 >= 0 )
   {
     v20 = TxfScanForHighestTxfFileId(a1, a2);
     v21 = v20;
-    v23 = (__int64)a1;
+    v23 = a1;
     if ( v20 >= 0 )
     {
       *(_QWORD *)(a2 + 600) = *(_QWORD *)(a2 + 688);
-      NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(*(_QWORD *)(a2 + 288) + 184LL), *(_QWORD *)(a2 + 288), 0);
+      NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(a2 + 288) + 184LL), *(_QWORD *)(a2 + 288), 0);
       TxfReadTopsMetadataStream(
         (__int64)a1,
         *(_QWORD *)(a2 + 288),
@@ -263,6 +263,6 @@ LABEL_22:
   {
     v24 = 2650724;
   }
-  TxfHardErrorFcn(v23, v22, v20, v24);
+  TxfHardErrorFcn((__int64)v23, v22, v20, v24);
   return v21;
 }

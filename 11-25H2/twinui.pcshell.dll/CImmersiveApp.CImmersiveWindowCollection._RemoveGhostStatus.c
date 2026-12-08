@@ -20,12 +20,12 @@ int __fastcall CImmersiveApp::CImmersiveWindowCollection::_RemoveGhostStatus(__i
   int v8; // [rsp+28h] [rbp-20h]
   int v9; // [rsp+30h] [rbp-18h]
 
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     v4 = *(_QWORD *)(a1 + 152);
     v9 = *(_DWORD *)(a1 + 204);
     v8 = *(_DWORD *)(v4 + 584);
-    WPP_SF_LSdL(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, v4, a2, *(const wchar_t **)(v4 + 576), v8, v9);
+    WPP_SF_LSdL(WPP_GLOBAL_Control->Logger, 0x17u, v4, a2, *(const wchar_t **)(v4 + 576), v8, v9);
   }
   v5 = *(_DWORD *)(a1 + 204);
   v6 = v5 & ~a2;

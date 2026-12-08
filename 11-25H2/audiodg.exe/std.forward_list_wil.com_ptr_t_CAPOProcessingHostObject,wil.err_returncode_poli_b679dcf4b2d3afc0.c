@@ -22,7 +22,7 @@ _QWORD *__fastcall std::forward_list<wil::com_ptr_t<CAPOProcessingHostObject,wil
   v4 = std::_Allocate<16,std::_Default_allocate_traits,0>(16LL);
   wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
     v4 + 1,
-    *a2);
+    (_RTL_CRITICAL_SECTION *)*a2);
   *v4 = *a1;
   *a1 = v4;
   return v4 + 1;

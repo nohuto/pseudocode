@@ -19,7 +19,7 @@ __int64 __fastcall KeSetIdealProcessorThreadEx(struct _KTHREAD *a1, volatile uns
   volatile unsigned int UserIdealProcessor; // r15d
   char v8; // di
   char v9; // r14
-  __int64 v10; // rdx
+  struct _KTHREAD *v10; // rdx
   int v11; // ebp
   volatile unsigned int v12; // r9d
   volatile unsigned int v13; // edi
@@ -50,7 +50,7 @@ __int64 __fastcall KeSetIdealProcessorThreadEx(struct _KTHREAD *a1, volatile uns
     }
   }
   LOBYTE(v10) = v9;
-  KiCheckForThreadDispatch(KeGetCurrentPrcb(), v10);
+  KiCheckForThreadDispatch((__int64)KeGetCurrentPrcb(), v10);
   if ( a3 )
   {
     *a3 = v16;

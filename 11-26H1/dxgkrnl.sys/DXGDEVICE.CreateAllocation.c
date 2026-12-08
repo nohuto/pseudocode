@@ -92,7 +92,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
         UINT a15,
         struct DXGALLOCATION **a16)
 {
-  DXGDEVICE *v19; // r13
+  ADAPTER_RENDER **v19; // r13
   PVOID *v20; // rsi
   __int64 v21; // rdx
   __int64 v22; // rcx
@@ -124,7 +124,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
   D3DKMT_CREATEALLOCATIONFLAGS *v49; // rcx
   char v50; // r9
   UINT v51; // r10d
-  DXGDEVICE *v52; // r11
+  ADAPTER_RENDER **v52; // r11
   __int64 v53; // r8
   __int64 v54; // rdx
   UINT Value; // eax
@@ -132,7 +132,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
   struct DXGALLOCATION *v57; // rax
   ADAPTER_DISPLAY *v58; // rcx
   struct DXGALLOCATION *v59; // r9
-  DXGDEVICE *v60; // r11
+  ADAPTER_RENDER **v60; // r11
   __int64 v61; // r8
   D3DKMT_CREATEALLOCATIONFLAGS v62; // eax
   __int64 *v63; // rdx
@@ -175,7 +175,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
   __int64 v100; // r10
   unsigned int v101; // r9d
   __int64 v102; // rdx
-  __int64 v103; // rax
+  ADAPTER_RENDER *v103; // rax
   int v104; // eax
   _DWORD *v105; // r8
   int v106; // eax
@@ -292,7 +292,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
   UINT v217; // ecx
   struct DXGALLOCATION *v218; // rbx
   ADAPTER_RENDER **v219; // r13
-  DXGDEVICE *v220; // rdi
+  ADAPTER_RENDER **v220; // rdi
   __int64 v221; // rax
   int v222; // eax
   char *v223; // rax
@@ -306,7 +306,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
   __int64 v231; // rcx
   char v232; // si
   int v233; // eax
-  __int64 v234; // rcx
+  ADAPTER_RENDER *v234; // rcx
   unsigned int v235; // eax
   __int64 v236; // rcx
   struct DXGPROCESS *v237; // r8
@@ -373,12 +373,12 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
   unsigned __int64 *n; // [rsp+1D0h] [rbp-1F8h]
   struct _D3DKM_CREATESTANDARDALLOCATION *v301; // [rsp+1D8h] [rbp-1F0h]
   struct DXGALLOCATION *v302; // [rsp+1E0h] [rbp-1E8h] BYREF
-  DXGDEVICE *v303; // [rsp+1E8h] [rbp-1E0h]
+  ADAPTER_RENDER **v303; // [rsp+1E8h] [rbp-1E0h]
   _EX_RUNDOWN_REF *v304; // [rsp+1F0h] [rbp-1D8h] BYREF
   ADAPTER_RENDER **v305; // [rsp+1F8h] [rbp-1D0h]
   DXGADAPTER **v306; // [rsp+200h] [rbp-1C8h]
   void *v307; // [rsp+208h] [rbp-1C0h]
-  DXGDEVICE *v308; // [rsp+210h] [rbp-1B8h]
+  ADAPTER_RENDER **v308; // [rsp+210h] [rbp-1B8h]
   __int64 v309; // [rsp+218h] [rbp-1B0h]
   UINT *v310; // [rsp+220h] [rbp-1A8h]
   DXGDEVICE *v311; // [rsp+228h] [rbp-1A0h]
@@ -402,7 +402,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
   D3DDDI_MAPGPUVIRTUALADDRESS v329; // [rsp+310h] [rbp-B8h] BYREF
 
   Object = a2;
-  v19 = (DXGDEVICE *)this;
+  v19 = this;
   v305 = this;
   v301 = a6;
   v311 = (DXGDEVICE *)this;
@@ -606,7 +606,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
   }
   v303 = v19;
   v322 = v292;
-  v287 = (unsigned __int64)v19 + 16;
+  v287 = (unsigned __int64)(v19 + 2);
   v326 = (_PAGED_LOOKASIDE_LIST *)v288;
   v310 = p_NumAllocations;
   v308 = v19;
@@ -679,7 +679,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
         {
           VidPnSourceId = v29[v54].VidPnSourceId;
           v50 = v276;
-          if ( !*((_QWORD *)v52 + 237) )
+          if ( !v52[237] )
           {
             Value &= ~1u;
             v29[v54].Flags.Value = Value;
@@ -695,7 +695,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
       if ( (*(_DWORD *)&v56[(_QWORD)v29 + 32] & 1) != 0 && !v50 )
       {
         v52 = v303;
-        v57 = (struct DXGALLOCATION *)*((_QWORD *)v303 + 237);
+        v57 = v303[237];
         m = v57;
         if ( v57 )
         {
@@ -744,7 +744,10 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
           }
           if ( !*((_DWORD *)v60 + 116) && !a4 && (*((_DWORD *)v294 + 102) & 0x100) == 0 )
           {
-            if ( !ADAPTER_DISPLAY::IsVidPnSourceOwner(*((ADAPTER_DISPLAY **)v59 + 404), v19, v61) )
+            if ( !ADAPTER_DISPLAY::IsVidPnSourceOwner(
+                    *((ADAPTER_DISPLAY **)v59 + 404),
+                    (const struct DXGDEVICE *)v19,
+                    v61) )
             {
               DestructionBuffers = -1071775744;
               v278 = -1071775744;
@@ -757,7 +760,7 @@ __int64 __fastcall DXGDEVICE::CreateAllocation(
           v52 = v303;
           v51 = v266;
         }
-        else if ( (*(_DWORD *)(*((_QWORD *)v303 + 5) + 408LL) & 0x100) == 0 )
+        else if ( (*((_DWORD *)v303[5] + 102) & 0x100) == 0 )
         {
           WdLogSingleEntry3(
             3LL,
@@ -924,7 +927,7 @@ LABEL_107:
     }
   }
   DestructionBuffers = DXGDEVICE::OpenResourceObject(
-                         v19,
+                         (DXGDEVICE *)v19,
                          (struct _D3DKMT_CREATEALLOCATION *)Object,
                          v29,
                          a4,
@@ -958,14 +961,14 @@ LABEL_107:
       0LL);
     goto LABEL_100;
   }
-  DestructionBuffers = DXGDEVICE::CreateDestructionBuffers((ADAPTER_RENDER **)v19, *p_NumAllocations, v317, v279);
+  DestructionBuffers = DXGDEVICE::CreateDestructionBuffers(v19, *p_NumAllocations, v317, v279);
   v278 = DestructionBuffers;
   if ( DestructionBuffers < 0 )
   {
     goto LABEL_102;
   }
   m = 0LL;
-  DestructionBuffers = DXGDEVICE::CreateAllocationObjects(v19, *p_NumAllocations, &v302, v47, &m);
+  DestructionBuffers = DXGDEVICE::CreateAllocationObjects((DXGDEVICE *)v19, *p_NumAllocations, &v302, v47, &m);
   v278 = DestructionBuffers;
   if ( DestructionBuffers < 0 )
   {
@@ -997,7 +1000,7 @@ LABEL_144:
 LABEL_145:
   if ( m )
   {
-    DXGDEVICE::AppendAllocationListToResourceOrDevice((struct _KTHREAD **)v19, v47, v79, m);
+    DXGDEVICE::AppendAllocationListToResourceOrDevice(v19, v47, v79, m);
     v285 = 1;
   }
   v80 = p_Flags;
@@ -1056,7 +1059,7 @@ LABEL_160:
     if ( !a4 )
     {
       DestructionBuffers = DXGDEVICE::CreateDriverAllocations(
-                             v19,
+                             (DXGDEVICE *)v19,
                              (struct _D3DKMT_CREATEALLOCATION *)Object,
                              v29,
                              v297,
@@ -1076,7 +1079,7 @@ LABEL_160:
       goto LABEL_196;
     }
     DestructionBuffers = DXGDEVICE::OpenAllocations(
-                           v19,
+                           (DXGDEVICE *)v19,
                            (struct _D3DKMT_CREATEALLOCATION *)Object,
                            v29,
                            v79,
@@ -1121,7 +1124,7 @@ LABEL_160:
       *((_DWORD *)v85 + 16) = v86 | 0x1000;
     }
     DestructionBuffers = DXGDEVICE::CreateVidMmAllocations(
-                           v19,
+                           (DXGDEVICE *)v19,
                            (struct _D3DKMT_CREATEALLOCATION *)Object,
                            v29,
                            v84,
@@ -1150,7 +1153,7 @@ LABEL_160:
         ++v88;
       }
       while ( v88 < *p_NumAllocations );
-      v19 = (DXGDEVICE *)v305;
+      v19 = v305;
       v47 = v295;
       DestructionBuffers = v278;
       v29 = v277;
@@ -1214,14 +1217,14 @@ LABEL_160:
         }
       }
     }
-    DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE((DXGAUTOPUSHLOCKEXCLUSIVE *)&v323, (struct _KTHREAD **)v19 + 30);
-    v103 = *((_QWORD *)v19 + 7);
+    DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE((DXGAUTOPUSHLOCKEXCLUSIVE *)&v323, v19 + 30);
+    v103 = v19[7];
     if ( v103 )
     {
-      *(_QWORD *)(v103 + 32) = v47;
+      *((_QWORD *)v103 + 4) = v47;
     }
-    *((_QWORD *)v47 + 5) = *((_QWORD *)v19 + 7);
-    *((_QWORD *)v19 + 7) = v47;
+    *((_QWORD *)v47 + 5) = v19[7];
+    v19[7] = v47;
     DXGHANDLETABLELOCKEXCLUSIVE::~DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)&v323);
   }
   v104 = 0;
@@ -1268,7 +1271,7 @@ LABEL_160:
       *(_DWORD *)(96LL * v110++ + *((_QWORD *)v105 + 6)) = *((_DWORD *)k + 4);
     }
   }
-  if ( (*(_DWORD *)(*((_QWORD *)v308 + 5) + 408LL) & 0x100) == 0 || *((_DWORD *)v19 + 476) )
+  if ( (*((_DWORD *)v308[5] + 102) & 0x100) == 0 || *((_DWORD *)v19 + 476) )
   {
     v269 = 0;
     v112 = v79;
@@ -1277,7 +1280,7 @@ LABEL_160:
       v113 = *(_DWORD *)(*((_QWORD *)v112 + 6) + 4LL);
       if ( (v113 & 1) != 0 )
       {
-        DestructionBuffers = DXGDEVICE::AddPrimaryAllocation((ADAPTER_RENDER **)v19, v112);
+        DestructionBuffers = DXGDEVICE::AddPrimaryAllocation(v19, v112);
         v278 = DestructionBuffers;
         if ( DestructionBuffers < 0 )
         {
@@ -1287,7 +1290,7 @@ LABEL_160:
       }
       else if ( (v113 & 2) != 0 )
       {
-        DXGDEVICE::SetDisplayedPrimary((struct _KTHREAD **)v19, (v113 >> 6) & 0xF, v112, 0, 1u);
+        DXGDEVICE::SetDisplayedPrimary(v19, (v113 >> 6) & 0xF, v112, 0, 1u);
       }
       ++v269;
       v112 = (struct DXGALLOCATION *)*((_QWORD *)v112 + 8);
@@ -1457,7 +1460,7 @@ LABEL_160:
     }
     v114 = p_Flags;
   }
-  v315[0] = *(struct COREDEVICEACCESS **)(*((_QWORD *)v19 + 2) + 16LL);
+  v315[0] = *((struct COREDEVICEACCESS **)v19[2] + 2);
   v134 = (unsigned __int64 *)((char *)v315[0] + 209);
   v321 = (unsigned __int64 *)((char *)v315[0] + 209);
   if ( !*((_BYTE *)v315[0] + 209) )
@@ -1468,7 +1471,7 @@ LABEL_160:
   {
     goto LABEL_359;
   }
-  HostProcess = DXGPROCESS::GetHostProcess(*((DXGPROCESS **)v308 + 5));
+  HostProcess = DXGPROCESS::GetHostProcess(v308[5]);
   if ( !HostProcess )
   {
     DestructionBuffers = -1073741823;
@@ -1487,7 +1490,9 @@ LABEL_160:
     goto LABEL_277;
   }
   v299 = 0LL;
-  if ( !DXGDEVICE::UmdManagesResidency(v19) || !v301 || (v135 = 1, (unsigned int)(*((_DWORD *)v301 + 4) - 1) > 2) )
+  if ( !DXGDEVICE::UmdManagesResidency((DXGDEVICE *)v19)
+    || !v301
+    || (v135 = 1, (unsigned int)(*((_DWORD *)v301 + 4) - 1) > 2) )
   {
     v135 = 0;
   }
@@ -1522,7 +1527,7 @@ LABEL_290:
   {
     v139 = 0;
   }
-  v288 = (char *)v19 + 472;
+  v288 = v19 + 59;
   v140 = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendCreateAllocation(
            (struct COREDEVICEACCESS *)((char *)v315[0] + 4776),
            HostProcess,
@@ -1538,7 +1543,7 @@ LABEL_290:
            &v299);
   DestructionBuffers = v140;
   LODWORD(Object) = v140;
-  v19 = (DXGDEVICE *)v305;
+  v19 = v305;
   if ( !v299 )
   {
     v141 = v140;
@@ -1637,7 +1642,7 @@ LABEL_304:
       if ( (v29[v149].Flags.Value & 1) != 0 )
       {
         *(_DWORD *)(*((_QWORD *)v148 + 6) + 4LL) ^= ((unsigned __int16)*(_DWORD *)(*((_QWORD *)v148 + 6) + 4LL) ^ (unsigned __int16)((unsigned __int16)v29[v150].VidPnSourceId << 6)) & 0x3C0;
-        if ( *((_QWORD *)v19 + 237) != *(_QWORD *)(*((_QWORD *)v19 + 2) + 16LL) )
+        if ( v19[237] != *((ADAPTER_RENDER **)v19[2] + 2) )
         {
           *(_DWORD *)(*((_QWORD *)v148 + 6) + 4LL) |= 4u;
         }
@@ -1647,7 +1652,7 @@ LABEL_304:
         v151 = (*((_DWORD *)v148 + 18) >> 12) & 0x3F;
         v152 = *((_QWORD *)v148 + 6);
         v153 = *((_DWORD *)v148 + 30);
-        v154 = *(_QWORD *)(*((_QWORD *)v19 + 2) + 16LL);
+        v154 = *((_QWORD *)v19[2] + 2);
         CurrentProcessId = PsGetCurrentProcessId();
         McTemplateK0pppqxqqqqqqqpppqqqqqqqqqqtphtp_EtwWriteTransfer(
           v156,
@@ -1701,7 +1706,7 @@ LABEL_304:
     DestructionBuffers = (int)Object;
     goto LABEL_277;
   }
-  v318 = (unsigned int *)((char *)v19 + 472);
+  v318 = (unsigned int *)(v19 + 59);
   v158 = (_EX_RUNDOWN_REF *)v79;
   n = (unsigned __int64 *)v79;
   v159 = 0;
@@ -2108,7 +2113,7 @@ LABEL_398:
            ? DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendMapGpuVirtualAddress(
                (DXG_GUEST_VIRTUALGPU_VMBUS *)(*((_QWORD *)*v289 + 2) + 4776LL),
                *((_DWORD *)v294 + 122),
-               v19,
+               (const struct DXGDEVICE *)v19,
                0,
                *((_DWORD *)v196 + 5),
                &v329)
@@ -2200,7 +2205,7 @@ LABEL_197:
             v218 = (struct DXGALLOCATION *)*((_QWORD *)v218 + 8);
           }
           while ( v217 < *p_NumAllocations );
-          v19 = (DXGDEVICE *)v305;
+          v19 = v305;
           v47 = v295;
           DestructionBuffers = v278;
           v96 = v277;
@@ -2212,7 +2217,7 @@ LABEL_197:
       DXGRESOURCEREFERENCE::DXGRESOURCEREFERENCE((DXGRESOURCEREFERENCE *)&v288, 0LL);
       DXGRESOURCEREFERENCE::MoveAssign((_EX_RUNDOWN_REF **)&v317, (_EX_RUNDOWN_REF **)&v288);
       DXGRESOURCEREFERENCE::~DXGRESOURCEREFERENCE((_EX_RUNDOWN_REF **)&v288);
-      DXGDEVICE::RemoveResourceFromDeviceList((struct _KTHREAD **)v19, v47);
+      DXGDEVICE::RemoveResourceFromDeviceList(v19, v47);
     }
     else
     {
@@ -2222,12 +2227,12 @@ LABEL_197:
       }
       if ( v285 )
       {
-        DXGDEVICE::RemoveAllocationsWithoutDestroy((struct _KTHREAD **)v19, v47, v67, *p_NumAllocations);
+        DXGDEVICE::RemoveAllocationsWithoutDestroy(v19, v47, v67, *p_NumAllocations);
       }
-      if ( !v47 || (v223 = (char *)v47 + 56, v308 = (struct DXGRESOURCE *)((char *)v47 + 56), *((_QWORD *)v47 + 7)) )
+      if ( !v47 || (v223 = (char *)v47 + 56, v308 = (ADAPTER_RENDER **)((char *)v47 + 56), *((_QWORD *)v47 + 7)) )
       {
         v223 = (char *)v47 + 56;
-        v308 = (struct DXGRESOURCE *)((char *)v47 + 56);
+        v308 = (ADAPTER_RENDER **)((char *)v47 + 56);
         v224 = v67;
         v294 = v67;
         do
@@ -2259,7 +2264,13 @@ LABEL_197:
             v225 = (ADAPTER_RENDER *)v306;
           }
           v294 = v225;
-          DXGDEVICE::DestroyAllocations(v19, 0LL, 0, v224, 0LL, (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)1);
+          DXGDEVICE::DestroyAllocations(
+            (DXGDEVICE *)v19,
+            0LL,
+            0,
+            v224,
+            0LL,
+            (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)1);
           v224 = v294;
           v223 = (char *)v47 + 56;
         }
@@ -2271,7 +2282,7 @@ LABEL_197:
       }
       if ( !*(_QWORD *)v223 )
       {
-        DXGDEVICE::DestroyAllocations(v19, v47, 0, v67, 0LL, (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)1);
+        DXGDEVICE::DestroyAllocations((DXGDEVICE *)v19, v47, 0, v67, 0LL, (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)1);
         goto LABEL_502;
       }
       v232 = 0;
@@ -2282,15 +2293,15 @@ LABEL_197:
         *((_DWORD *)v47 + 1) = v233 | 0x10;
         v232 = 1;
       }
-      v234 = *(_QWORD *)v308;
-      *(_QWORD *)(v234 + 40) = 0LL;
-      ExReleasePushLockExclusiveEx((PULONG_PTR)(v234 + 32), 0);
+      v234 = *v308;
+      *((_QWORD *)v234 + 5) = 0LL;
+      ExReleasePushLockExclusiveEx((PULONG_PTR)v234 + 4, 0);
       KeLeaveCriticalRegion();
       if ( !v232 )
       {
         goto LABEL_502;
       }
-      DXGDEVICE::RemoveResourceFromDeviceList((struct _KTHREAD **)v19, v47);
+      DXGDEVICE::RemoveResourceFromDeviceList(v19, v47);
       DXGHANDLETABLELOCKEXCLUSIVE::DXGHANDLETABLELOCKEXCLUSIVE(
         (DXGHANDLETABLELOCKEXCLUSIVE *)&v323,
         (struct _KTHREAD **)Current);
@@ -2329,11 +2340,7 @@ LABEL_197:
         goto LABEL_502;
       }
     }
-    DXGDEVICE::DestroyResource(
-      (ADAPTER_RENDER **)v19,
-      (struct DXGALLOCATION **)v47,
-      0LL,
-      (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)1);
+    DXGDEVICE::DestroyResource(v19, (struct DXGALLOCATION **)v47, 0LL, (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)1);
 LABEL_502:
     if ( (unsigned int)Feature_Servicing_DxgkCreateAllocationConcurrentDestroyFix__private_IsEnabledDeviceUsageNoInline() )
     {
@@ -2359,7 +2366,7 @@ LABEL_502:
           v207 = v294;
           do
           {
-            v294 = (struct DXGPROCESS *)*((_QWORD *)v19 + 5);
+            v294 = v19[5];
             v287 = *((unsigned int *)v67 + 4);
             v208 = (struct DXGPROCESS *)((char *)v294 + 248);
             VidPnSourceId = ((unsigned int)v287 >> 6) & 0xFFFFFF;
@@ -2456,7 +2463,7 @@ LABEL_449:
         v97 = v294;
         do
         {
-          v299 = (unsigned __int8 *)*((_QWORD *)v19 + 5);
+          v299 = (unsigned __int8 *)v19[5];
           v287 = *((unsigned int *)v67 + 4);
           v98 = (DXGPUSHLOCK *)(v299 + 248);
           VidPnSourceId = ((unsigned int)v287 >> 6) & 0xFFFFFF;
@@ -2545,7 +2552,7 @@ LABEL_449:
   }
   if ( v279 )
   {
-    DXGPROCESS::CommitResourceHandleSafe(*((DXGPROCESS **)v308 + 5), v47);
+    DXGPROCESS::CommitResourceHandleSafe(v308[5], v47);
   }
 LABEL_506:
   v241 = 0;

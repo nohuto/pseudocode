@@ -32,7 +32,7 @@ void __fastcall KiInterruptSubDispatch()
     __writecr8(v2);
   }
   *(_BYTE *)(v0 - 87) = CurrentIrql;
-  KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 1);
+  KiStartInterruptCycleAccumulation(KeGetCurrentPrcb(), 1);
   _enable();
   *(_QWORD *)(v1 + 136) = v0 - 128;
   v4 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
@@ -46,7 +46,7 @@ void __fastcall KiInterruptSubDispatch()
   {
     v6 = v5;
     BYTE1(v6) = *(_BYTE *)(v1 + 88);
-    PerfInfoLogInterrupt(v1, v6, (__int64)v7);
+    PerfInfoLogInterrupt((struct _KINTERRUPT *)v1, v6, (__int64)v7);
   }
   _disable();
 }

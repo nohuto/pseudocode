@@ -17,11 +17,11 @@ _QWORD *__fastcall NtfsRemoveUsnReservation(__int64 a1, __int64 a2)
   signed __int64 v9; // rax
   signed __int64 v10; // rcx
   signed __int64 v11; // rax
-  __int64 v12; // rbx
+  _QWORD *v12; // rbx
 
-  for ( result = NtfsGetNextChildScb(a2, 0LL, 1); ; result = NtfsGetNextChildScb(a2, v12, 1) )
+  for ( result = NtfsGetNextChildScb(a2, 0LL, 1); ; result = NtfsGetNextChildScb(a2, (__int64)v12, 1) )
   {
-    v12 = (__int64)result;
+    v12 = result;
     if ( !result )
     {
       break;
@@ -29,8 +29,7 @@ _QWORD *__fastcall NtfsRemoveUsnReservation(__int64 a1, __int64 a2)
     if ( *((_DWORD *)result + 64) == 128 && result[72] )
     {
       KeAcquireGuardedMutex((PKGUARDED_MUTEX)(*(_QWORD *)(a2 + 96) + 720LL));
-      *(_QWORD *)(*(_QWORD *)(a2 + 96) + 328LL) -= (__int64)(*(_QWORD *)(v12 + 576)
-                                                           + *(unsigned int *)(*(_QWORD *)(a2 + 96) + 480LL)) >> *(_BYTE *)(*(_QWORD *)(a2 + 96) + 488LL);
+      *(_QWORD *)(*(_QWORD *)(a2 + 96) + 328LL) -= (__int64)(v12[72] + *(unsigned int *)(*(_QWORD *)(a2 + 96) + 480LL)) >> *(_BYTE *)(*(_QWORD *)(a2 + 96) + 488LL);
       v4 = *(_QWORD *)(a2 + 96);
       v5 = *(_QWORD *)(v4 + 328);
       if ( v5 < *(_QWORD *)(v4 + 8312) )
@@ -65,7 +64,7 @@ _QWORD *__fastcall NtfsRemoveUsnReservation(__int64 a1, __int64 a2)
         }
       }
       while ( v11 != v10 );
-      *(_QWORD *)(v12 + 576) = 0LL;
+      v12[72] = 0LL;
       KeReleaseGuardedMutex((PKGUARDED_MUTEX)(*(_QWORD *)(a2 + 96) + 720LL));
     }
   }

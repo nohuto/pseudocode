@@ -110,13 +110,13 @@ LABEL_80:
       switch ( MinorFunction )
       {
         case 8u:
-          InterfaceIrp = NvmeAdapterQueryInterfaceIrp(Context, (__int64)Irp);
+          InterfaceIrp = NvmeAdapterQueryInterfaceIrp(Context, Irp);
           goto LABEL_125;
         case 9u:
           InterfaceIrp = NvmeAdapterQueryCapabilitiesIrp(Context, Irp);
           goto LABEL_125;
         case 0xDu:
-          InterfaceIrp = NvmeAdapterFilterResourceRequirementsIrp(Context, (__int64)Irp);
+          InterfaceIrp = NvmeAdapterFilterResourceRequirementsIrp(Context, Irp);
           goto LABEL_125;
         case 0x13u:
           if ( StorEtwLoggingEnabled && (byte_140176512 & 0x20) != 0 )
@@ -128,7 +128,7 @@ LABEL_80:
           InterfaceIrp = NvmeAdapterQueryIdIrp(Context, Irp);
           goto LABEL_125;
         case 0x14u:
-          InterfaceIrp = NvmeAdapterQueryPnpDeviceStateIrp(Context, (__int64)Irp);
+          InterfaceIrp = NvmeAdapterQueryPnpDeviceStateIrp(Context, Irp);
           goto LABEL_125;
         case 0x16u:
           if ( StorEtwLoggingEnabled && (byte_140176512 & 0x20) != 0 )
@@ -137,7 +137,7 @@ LABEL_80:
             LODWORD(v45) = MinorFunction;
             McTemplateK0pddp_EtwWriteTransfer(v8, v7, &Guid, Irp, v45, v46, *(_QWORD *)(Context + 8));
           }
-          InterfaceIrp = NvmeAdapterDeviceUsageNotificationIrp(Context, (__int64)Irp);
+          InterfaceIrp = NvmeAdapterDeviceUsageNotificationIrp(Context, Irp);
           goto LABEL_125;
       }
       if ( MinorFunction != 23 )
@@ -163,7 +163,7 @@ LABEL_108:
           LODWORD(v45) = 7;
           McTemplateK0pddp_EtwWriteTransfer(v8, v7, &Guid, Irp, v45, v46, *(_QWORD *)(Context + 8));
         }
-        InterfaceIrp = NvmeAdapterQueryDeviceRelationsIrp(Context, (__int64)Irp, v9);
+        InterfaceIrp = NvmeAdapterQueryDeviceRelationsIrp(Context, Irp, v9);
         goto LABEL_125;
       }
       if ( !MinorFunction )
@@ -213,7 +213,7 @@ LABEL_125:
         }
         return v43;
       }
-      return (unsigned int)NvmeAdapterRemoveDeviceIrp(Context, (__int64)Irp);
+      return (unsigned int)NvmeAdapterRemoveDeviceIrp(Context, Irp);
     }
   }
   v13 = StorEtwLoggingEnabled == 0;

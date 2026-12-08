@@ -54,7 +54,7 @@ NTSTATUS IoGetDriverDirectory(
   v12 = DirectoryType - 1;
   if ( !v12 )
   {
-    ServiceNameInfo = PiGetServiceNameInfo((__int64)DriverObject, &DestinationString, &v18);
+    ServiceNameInfo = PiGetServiceNameInfo(DriverObject, &DestinationString, &v18);
     if ( ServiceNameInfo < 0 )
     {
       goto LABEL_5;
@@ -73,7 +73,7 @@ LABEL_4:
     ServiceNameInfo = STATUS_INVALID_PARAMETER;
     goto LABEL_5;
   }
-  ServiceNameInfo = PiGetServiceNameInfo((__int64)DriverObject, &DestinationString, &v18);
+  ServiceNameInfo = PiGetServiceNameInfo(DriverObject, &DestinationString, &v18);
   if ( ServiceNameInfo < 0 )
   {
     goto LABEL_5;

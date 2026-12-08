@@ -24,7 +24,7 @@ __int64 __fastcall DbgkpSendApiMessage(_KPROCESS *Object, char a2, __int64 a3)
   int v8; // esi
 
   CurrentThread = KeGetCurrentThread();
-  if ( (PerfGlobalGroupMask & 0x400000) != 0 )
+  if ( (PerfGlobalGroupMask[0] & 0x400000) != 0 )
   {
     EtwTraceDebuggerEvent((__int64)KeGetCurrentThread()->ApcState.Process, (__int64)CurrentThread, 1);
   }

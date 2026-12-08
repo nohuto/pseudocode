@@ -13,17 +13,17 @@
  *     PspUnlockJobAssignment
  */
 
-char __fastcall PspLockJobChain(_QWORD *a1, __int64 a2, char a3)
+char __fastcall PspLockJobChain(PESILO a1, PETHREAD a2, char a3)
 {
   char v5; // bp
-  unsigned __int64 v6; // rax
+  unsigned __int64 AncestorCount; // rax
   char result; // al
   unsigned __int64 v8; // rsi
   unsigned __int64 i; // rsi
 
   if ( a2 )
   {
-    --*(_WORD *)(a2 + 486);
+    --a2->SpecialApcDisable;
   }
   if ( (a3 & 1) != 0 )
   {
@@ -34,24 +34,24 @@ char __fastcall PspLockJobChain(_QWORD *a1, __int64 a2, char a3)
     v5 = 0;
     PspLockJobAssignment(a2);
   }
-  v6 = a1[167];
-  if ( v6 )
+  AncestorCount = a1->AncestorCount;
+  if ( AncestorCount )
   {
-    if ( v6 > 1 )
+    if ( AncestorCount > 1 )
     {
-      ExAcquireFastResourceExclusive(a1[164] + 56LL, 0LL, 1);
-      v8 = a1[167];
+      ExAcquireFastResourceExclusive((ULONG_PTR)&a1->RootJob->JobLock, 0LL, 1);
+      v8 = a1->AncestorCount;
       if ( v8 > 2 )
       {
         for ( i = v8 - 2; i; --i )
         {
-          ExAcquireFastResourceExclusive(*(_QWORD *)(a1[168] + 8 * i - 8) + 56LL, 0LL, 1);
+          ExAcquireFastResourceExclusive((ULONG_PTR)&a1->Ancestors[i - 1]->JobLock, 0LL, 1);
         }
       }
     }
-    ExAcquireFastResourceExclusive(a1[163] + 56LL, 0LL, 1);
+    ExAcquireFastResourceExclusive((ULONG_PTR)&a1->ParentJob->JobLock, 0LL, 1);
   }
-  result = ExAcquireFastResourceExclusive((ULONG_PTR)(a1 + 7), 0LL, 1);
+  result = ExAcquireFastResourceExclusive((ULONG_PTR)&a1->JobLock, 0LL, 1);
   if ( !v5 )
   {
     return (unsigned __int8)PspUnlockJobAssignment(a2);

@@ -11,7 +11,7 @@ __int64 __fastcall CQuickConnectExperienceManager::ValidateBoundary(
         int a2,
         int a3,
         int a4,
-        __int64 a5,
+        const struct tagRECT *a5,
         _BYTE *a6)
 {
   int v6; // edx
@@ -29,19 +29,19 @@ __int64 __fastcall CQuickConnectExperienceManager::ValidateBoundary(
     if ( !v7 )
     {
       v9 = (float)(a1[91] + a1[89]) + (float)a4;
-      v10 = _mm_cvtsi32_si128(*(_DWORD *)(a5 + 12));
+      v10 = _mm_cvtsi32_si128(a5->bottom);
       goto LABEL_8;
     }
     v8 = v7 - 1;
     if ( !v8 )
     {
-      v11 = (float)(a1[88] - (float)a3) < (float)*(int *)a5;
+      v11 = (float)(a1[88] - (float)a3) < (float)a5->left;
       goto LABEL_9;
     }
     if ( v8 == 1 )
     {
       v9 = (float)(a1[90] + a1[88]) + (float)a3;
-      v10 = _mm_cvtsi32_si128(*(_DWORD *)(a5 + 8));
+      v10 = _mm_cvtsi32_si128(a5->right);
 LABEL_8:
       v11 = _mm_cvtepi32_ps(v10).m128_f32[0] < v9;
 LABEL_9:
@@ -52,7 +52,7 @@ LABEL_9:
       goto LABEL_12;
     }
   }
-  if ( (float)(a1[89] - (float)a4) >= (float)*(int *)(a5 + 4) )
+  if ( (float)(a1[89] - (float)a4) >= (float)a5->top )
   {
 LABEL_12:
     *a6 = 1;

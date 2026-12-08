@@ -10,10 +10,10 @@
  *     NetioAdvanceNetBuffer
  */
 
-void __fastcall IppReceiveUdpEspInternal(__int64 a1, __int64 a2, _BYTE *a3, _DWORD *a4, _DWORD *a5)
+void __fastcall IppReceiveUdpEspInternal(PNET_BUFFER_LIST a1, __int64 a2, _BYTE *a3, _DWORD *a4, _DWORD *a5)
 {
   __int64 v5; // rax
-  _NET_BUFFER *v7; // r14
+  _NET_BUFFER *FirstNetBuffer; // r14
   __int64 v10; // rbx
   ULONG v11; // [rsp+30h] [rbp-68h] BYREF
   _BYTE *v12; // [rsp+38h] [rbp-60h] BYREF
@@ -21,21 +21,21 @@ void __fastcall IppReceiveUdpEspInternal(__int64 a1, __int64 a2, _BYTE *a3, _DWO
   char v14[16]; // [rsp+48h] [rbp-50h] BYREF
 
   LODWORD(v5) = HIDWORD(KeGetPcr()[1].LockArray);
-  v7 = *(_NET_BUFFER **)(a1 + 8);
+  FirstNetBuffer = a1->FirstNetBuffer;
   v13 = 0LL;
   v12 = 0LL;
   v11 = 0;
   v10 = *(_QWORD *)(a2 + 20232) + 192 * v5;
-  IppDecomposeUdpPacket(v7, v14, (__int64)a3, &v13, &v12, &v11);
+  IppDecomposeUdpPacket(FirstNetBuffer, v14, (__int64)a3, &v13, &v12, &v11);
   if ( v11 == 1 && *v12 == 0xFF )
   {
-    *(_DWORD *)(a1 + 140) = 0;
+    a1->Status = 0;
     *a4 = 59;
   }
   else
   {
     *a3 = 1;
-    NetioAdvanceNetBuffer(v7, 8u);
+    NetioAdvanceNetBuffer(FirstNetBuffer, 8u);
     *a4 = 50;
     *a5 += 8;
   }

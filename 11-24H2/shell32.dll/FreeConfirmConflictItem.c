@@ -14,20 +14,20 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-void __fastcall FreeConfirmConflictItem(__int64 *a1)
+void __fastcall FreeConfirmConflictItem(struct CONFIRM_CONFLICT_ITEM *a1)
 {
-  __int64 v2; // rcx
+  IShellItem2 *pShellItem; // rcx
 
-  v2 = *a1;
-  if ( v2 )
+  pShellItem = a1->pShellItem;
+  if ( pShellItem )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+    ((void (__fastcall *)(IShellItem2 *))pShellItem->lpVtbl->Release)(pShellItem);
   }
-  CoTaskMemFree((LPVOID)a1[1]);
-  CoTaskMemFree((LPVOID)a1[2]);
-  CoTaskMemFree((LPVOID)a1[3]);
-  CoTaskMemFree((LPVOID)a1[4]);
-  *(_OWORD *)a1 = 0LL;
-  *((_OWORD *)a1 + 1) = 0LL;
-  *((_OWORD *)a1 + 2) = 0LL;
+  CoTaskMemFree(a1->pszOriginalName);
+  CoTaskMemFree(a1->pszAlternateName);
+  CoTaskMemFree(a1->pszLocationShort);
+  CoTaskMemFree(a1->pszLocationFull);
+  *(_OWORD *)&a1->pShellItem = 0LL;
+  *(_OWORD *)&a1->pszAlternateName = 0LL;
+  *(_OWORD *)&a1->pszLocationFull = 0LL;
 }

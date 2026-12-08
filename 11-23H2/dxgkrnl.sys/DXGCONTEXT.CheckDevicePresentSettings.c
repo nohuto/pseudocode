@@ -15,7 +15,7 @@ __int64 __fastcall DXGCONTEXT::CheckDevicePresentSettings(DXGDEVICE **this, int 
 {
   __int64 v5; // rdi
   DXGDEVICE *v8; // rdx
-  DXGCONTEXT *v10; // r8
+  DXGDEVICE **v10; // r8
   __int64 v11; // r9
   __int64 v12; // rbx
   ADAPTER_DISPLAY *v13; // rcx
@@ -31,7 +31,7 @@ __int64 __fastcall DXGCONTEXT::CheckDevicePresentSettings(DXGDEVICE **this, int 
     {
       if ( *((_DWORD *)this[2] + 116) == 1 )
       {
-        v10 = (DXGCONTEXT *)this;
+        v10 = this;
         v11 = v5;
         v12 = -1071775738LL;
         goto LABEL_8;
@@ -56,7 +56,7 @@ __int64 __fastcall DXGCONTEXT::CheckDevicePresentSettings(DXGDEVICE **this, int 
     {
       return 0LL;
     }
-    v10 = (DXGCONTEXT *)this;
+    v10 = this;
     v12 = -1071775739LL;
 LABEL_8:
     WdLogSingleEntry3(4LL, v12, (__int64)v10, v11);

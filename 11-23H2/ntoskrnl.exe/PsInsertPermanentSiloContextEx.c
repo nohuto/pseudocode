@@ -12,12 +12,12 @@
  *     PspUnlockJob
  */
 
-__int64 __fastcall PsInsertPermanentSiloContextEx(__int64 a1, unsigned int a2, __int64 a3, int a4)
+__int64 __fastcall PsInsertPermanentSiloContextEx(PESILO a1, unsigned int a2, __int64 a3, int a4)
 {
-  __int64 v7; // rbp
+  struct _PSP_STORAGE *Storage; // rbp
   __int64 v8; // r8
   char v9; // r9
-  _QWORD *v10; // rax
+  PESILO *v10; // rax
   struct _KTHREAD *CurrentThread; // rdi
   unsigned int inserted; // esi
 
@@ -25,15 +25,15 @@ __int64 __fastcall PsInsertPermanentSiloContextEx(__int64 a1, unsigned int a2, _
   {
     return 3221225485LL;
   }
-  v7 = qword_140D49ED0;
+  Storage = (struct _PSP_STORAGE *)qword_140D49ED0;
   if ( a1 )
   {
-    v7 = *(_QWORD *)(a1 + 1520);
+    Storage = a1->Storage;
   }
   if ( PspIsSiloContext(a3) )
   {
     v10 = (*(_BYTE *)(v8 - 48 + 26) & 0x40) != 0
-        ? (_QWORD *)(*(_QWORD *)(v8 - 48 - ObpInfoMaskToOffset[*(_BYTE *)(v8 - 48 + 26) & 0x7F]) + 32LL)
+        ? (PESILO *)(*(_QWORD *)(v8 - 48 - ObpInfoMaskToOffset[*(_BYTE *)(v8 - 48 + 26) & 0x7F]) + 32LL)
         : 0LL;
     if ( *v10 != a1 )
     {
@@ -47,8 +47,8 @@ __int64 __fastcall PsInsertPermanentSiloContextEx(__int64 a1, unsigned int a2, _
       return 3221225520LL;
     }
     CurrentThread = KeGetCurrentThread();
-    PspLockJobShared(a1, (__int64)CurrentThread);
-    if ( PspJobHasChildren(a1) )
+    PspLockJobShared(a1, CurrentThread);
+    if ( PspJobHasChildren((__int64)a1) )
     {
       inserted = -1073740529;
       goto LABEL_11;
@@ -58,11 +58,11 @@ __int64 __fastcall PsInsertPermanentSiloContextEx(__int64 a1, unsigned int a2, _
   {
     CurrentThread = 0LL;
   }
-  inserted = PspStorageInsertObject(v7, a2, 1, a3);
+  inserted = PspStorageInsertObject((__int64)Storage, a2, 1, a3);
 LABEL_11:
   if ( CurrentThread )
   {
-    PspUnlockJob(a1, (__int64)CurrentThread);
+    PspUnlockJob((__int64)a1, CurrentThread);
   }
   return inserted;
 }

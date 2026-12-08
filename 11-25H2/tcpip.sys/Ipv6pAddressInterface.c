@@ -21,7 +21,7 @@
 
 __int64 __fastcall Ipv6pAddressInterface(__int64 a1)
 {
-  volatile signed __int64 v2; // rcx
+  __int64 v2; // rcx
   __int64 v3; // r14
   __int64 v4; // rax
   bool v5; // zf

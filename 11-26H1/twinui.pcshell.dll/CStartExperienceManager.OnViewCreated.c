@@ -27,7 +27,7 @@ __int64 __fastcall CStartExperienceManager::OnViewCreated(
   HWND v7; // rax
   HWND v8; // rbx
   __int64 v9; // rdx
-  __int64 *v11; // rax
+  struct IUnknown *v11; // rax
   __int128 v12; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   int v14; // [rsp+50h] [rbp+8h] BYREF
@@ -85,9 +85,9 @@ LABEL_10:
     if ( *((_DWORD *)this + 174) )
     {
       winrt::Windows::UI::Internal::Input::InputSite::GetForCurrentProcess(&v15);
-      v11 = (__int64 *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
-                         (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v14,
-                         &v15);
+      v11 = (struct IUnknown *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
+                                 (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v14,
+                                 &v15);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 88, v11);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
       v14 = *((_DWORD *)this + 174);

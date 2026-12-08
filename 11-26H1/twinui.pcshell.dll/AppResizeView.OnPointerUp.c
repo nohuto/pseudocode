@@ -22,7 +22,7 @@ __int64 __fastcall AppResizeView::OnPointerUp(AppResizeView *this, __int64 a2, s
     return 0LL;
   }
   v9 = *a3;
-  AppResizeView::UpdateAppResizeData((__int64)this - 32, (int *)&v9, 0);
+  AppResizeView::UpdateAppResizeData((__int64)this - 32, &v9, 0);
   v9 = *a3;
   v5 = AppResizeView::CommitResize(v3, (const struct Geometry::CPoint *)&v9);
   v6 = v5;

@@ -25,7 +25,7 @@ __int64 __fastcall CResampleLayer::Create(_QWORD *a1, int a2, __int64 a3, float 
   signed __int32 Bitmap; // eax
   struct IRenderTargetBitmap *v16; // rdi
   unsigned int v17; // esi
-  unsigned int v18; // r8d
+  int v18; // r8d
   CDeviceTextureTarget *v19; // rax
   signed __int32 v20; // eax
   void *v21; // rax

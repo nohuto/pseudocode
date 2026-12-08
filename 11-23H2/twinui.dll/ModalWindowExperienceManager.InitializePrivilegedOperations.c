@@ -8,7 +8,7 @@
 
 __int64 __fastcall ModalWindowExperienceManager::InitializePrivilegedOperations(
         ModalWindowExperienceManager *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         struct IUnknown *a3)
 {
   return InitializePrivilegedOperationsHelper<Microsoft::WRL::ComPtr<IPrivilegedWindowOwnershipOperations>,Microsoft::WRL::ComPtr<IPrivilegedForegroundOperations>>(

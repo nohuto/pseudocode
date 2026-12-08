@@ -29,7 +29,7 @@ void __fastcall AtmosCheck::ScheduleGracePeriodTimer(char *pv)
   {
     if ( !pv[248] && !*((_QWORD *)pv + 30) && pv[297] && pv[296] )
     {
-      ThreadpoolTimer = CreateThreadpoolTimer(AtmosCheck::StaticGracePeriodExpiredFired, pv, 0LL);
+      ThreadpoolTimer = CreateThreadpoolTimer((PTP_TIMER_CALLBACK)AtmosCheck::StaticGracePeriodExpiredFired, pv, 0LL);
       *((_QWORD *)pv + 30) = ThreadpoolTimer;
       if ( ThreadpoolTimer )
       {

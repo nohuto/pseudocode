@@ -24,7 +24,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorView<
   *a3 = 0;
   v7 = &v9;
   v3 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-         v6,
+         (HSTRING_HEADER *)v6,
          a1,
          (__int64)&v8,
          (__int64)&v9);

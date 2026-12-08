@@ -33,7 +33,7 @@ __int64 __fastcall CGetPropertiesWorkItem::_Initialize(
             v9 = a3,
             Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 10),
             v7 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                   (__int64 *)this + 10,
+                   (struct IUnknown *)this + 10,
                    &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
                    &v9,
                    &v10),
@@ -45,7 +45,7 @@ __int64 __fastcall CGetPropertiesWorkItem::_Initialize(
           v9 = a4;
           Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 12);
           v7 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                 (__int64 *)this + 12,
+                 (struct IUnknown *)this + 12,
                  &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
                  &v9,
                  &v10);

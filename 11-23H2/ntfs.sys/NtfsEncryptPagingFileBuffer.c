@@ -35,7 +35,7 @@ __int64 __fastcall NtfsEncryptPagingFileBuffer(
   v25 = a4;
   v21 = 0LL;
   memset(&TargetMdl.MdlFlags + 1, 0, 20);
-  v10 = (char *)NtfsMapUserBufferNoRaise(a3, 32);
+  v10 = (char *)NtfsMapUserBufferNoRaise((_IRP *)a3, 32);
   v11 = a5;
   if ( v10 )
   {

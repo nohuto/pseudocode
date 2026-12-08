@@ -176,7 +176,7 @@ NTSTATUS NtCancelTimer(HANDLE TimerHandle, PBOOLEAN CurrentState)
         {
           KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)Object, 5uLL, v14);
         }
-        ObpDeferObjectDeletion((signed __int64)v13);
+        ObpDeferObjectDeletion((LIST_ENTRY *)v13);
       }
       if ( CurrentState )
       {

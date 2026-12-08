@@ -69,7 +69,7 @@ LABEL_16:
     v13 = NewMdl;
     goto LABEL_17;
   }
-  v8 = MmMapLockedPagesSpecifyCache(NewMdl, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010u);
+  v8 = MmMapLockedPagesSpecifyCache(NewMdl, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010);
   if ( !v8 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

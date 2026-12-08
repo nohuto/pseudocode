@@ -54,7 +54,7 @@ void __fastcall CopilotHotkeyManager::TrySendingCopilotHardwareKeyLongPressSigna
   __int64 v16; // rcx
   __int64 v17; // rbx
   volatile signed __int32 **v18; // rcx
-  volatile signed __int32 **v19; // rbx
+  char *v19; // rbx
   __int64 v20; // r8
   wchar_t *v21; // rdx
   _QWORD *v22; // rax
@@ -160,7 +160,7 @@ LABEL_23:
         v18 = (volatile signed __int32 **)(v8 + 432);
         if ( a1[282] )
         {
-          v19 = (volatile signed __int32 **)(a1 + 216);
+          v19 = a1 + 216;
           *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::operator->(
                         v18,
                         (volatile signed __int32 **)a1 + 27)
@@ -168,13 +168,13 @@ LABEL_23:
         }
         else
         {
-          v19 = (volatile signed __int32 **)(a1 + 224);
+          v19 = a1 + 224;
           *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::operator->(
                         v18,
                         (volatile signed __int32 **)a1 + 28)
           + 274) = 1;
         }
-        tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>(v19);
+        tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>((volatile signed __int32 **)v19);
         std::wstring::wstring(
           (_QWORD *)a1 + 29,
           L"No target URI found in TrySendingCopilotHardwareKeyLongPressSignal() with ",

@@ -71,7 +71,7 @@ __int64 __fastcall StorUnitQueryBypassIOProperty(__int64 a1, __int64 a2, _BYTE *
           }
           *((_QWORD *)v4 + 1) = *(_QWORD *)(a1 + 8);
           *((_QWORD *)v4 + 2) = StorUnitDereferenceDeviceObject;
-          *((_QWORD *)v4 + 3) = &StorUnitStartBypassIo;
+          *((_QWORD *)v4 + 3) = StorUnitStartBypassIo;
           v10 = 40LL;
           *a3 = 1;
         }

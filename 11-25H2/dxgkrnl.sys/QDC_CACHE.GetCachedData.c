@@ -35,25 +35,24 @@ __int64 __fastcall QDC_CACHE::GetCachedData(
   __int64 v19; // rcx
   unsigned int i; // eax
   __int64 v21; // rax
-  __int64 v22; // rdx
+  __int64 v22; // rax
   __int64 v23; // rax
-  __int64 v24; // rax
-  struct DXGPROCESS *v25; // rsi
-  struct DXGPROCESS *v26; // rax
-  int v27; // edx
-  unsigned int *v28; // rcx
-  unsigned int v29; // eax
-  unsigned int v30; // edx
-  __int64 v31; // rbx
+  struct DXGPROCESS *v24; // rsi
+  struct DXGPROCESS *v25; // rax
+  int v26; // edx
+  unsigned int *v27; // rcx
+  unsigned int v28; // eax
+  unsigned int v29; // edx
+  __int64 v30; // rbx
   __int64 result; // rax
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
-  struct DXGTHREAD *v37; // rax
-  struct _ETHREAD *v38; // rbx
-  KSPIN_LOCK *v39; // rax
-  struct _KTHREAD **v40; // [rsp+50h] [rbp-38h] BYREF
-  char v41; // [rsp+58h] [rbp-30h]
+  struct DXGTHREAD *v36; // rax
+  struct _ETHREAD *v37; // rbx
+  KSPIN_LOCK *v38; // rax
+  struct _KTHREAD **v39; // [rsp+50h] [rbp-38h] BYREF
+  char v40; // [rsp+58h] [rbp-30h]
 
   v6 = (unsigned int)a2;
   if ( *(_BYTE *)this )
@@ -63,7 +62,7 @@ __int64 __fastcall QDC_CACHE::GetCachedData(
     WdLogGlobalForLineNumber = 276;
     return result;
   }
-  CurrentProcess = PsGetCurrentProcess(this, a2);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v12 = (struct DXGPROCESS *)ProcessDxgProcess;
   if ( ProcessDxgProcess && (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) == 0 )
@@ -107,14 +106,14 @@ LABEL_4:
     return 3221225473LL;
   }
   v16 = (struct _KTHREAD **)((char *)this + 8);
-  v41 = 0;
-  v40 = (struct _KTHREAD **)((char *)this + 8);
+  v40 = 0;
+  v39 = (struct _KTHREAD **)((char *)this + 8);
   if ( this == (QDC_CACHE *)-8LL )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 637;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_pMutex != NULL", 637LL, 0LL, 0LL, 0LL, 0LL);
-    v16 = v40;
+    v16 = v39;
   }
   if ( v16[3] == KeGetCurrentThread() )
   {
@@ -122,7 +121,7 @@ LABEL_4:
     WdLogGlobalForLineNumber = 644;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"!m_pMutex->IsOwner()", 644LL, 0LL, 0LL, 0LL, 0LL);
   }
-  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)&v40);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)&v39);
   v18 = (char *)this + 56;
   v19 = *((unsigned int *)this + 158);
   *a6 = v19;
@@ -143,7 +142,7 @@ LABEL_4:
 LABEL_36:
     *(_QWORD *)(WdLogNewEntry5_WdTrace(v19, v17) + 24) = v6;
     WdLogGlobalForLineNumber = 303;
-    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v40);
+    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v39);
     return 3221225495LL;
   }
   v21 = *((unsigned int *)v18 + 2);
@@ -151,7 +150,7 @@ LABEL_36:
   {
     WdLogSingleEntry3(3LL, v6, *((unsigned int *)v18 + 2), *a3);
     WdLogGlobalForLineNumber = 314;
-    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v40);
+    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v39);
     return 3221225473LL;
   }
   memmove(a4, *((const void **)v18 + 2), 216 * v21);
@@ -160,26 +159,26 @@ LABEL_36:
   {
     *a5 = *((enum DISPLAYCONFIG_TOPOLOGY_ID *)v18 + 6);
   }
-  v23 = PsGetCurrentProcess(a5, v22);
-  v24 = PsGetProcessDxgProcess(v23);
-  v25 = (struct DXGPROCESS *)v24;
-  if ( !v24 || (*(_DWORD *)(v24 + 408) & 0x80) != 0 )
+  v22 = PsGetCurrentProcess();
+  v23 = PsGetProcessDxgProcess(v22);
+  v24 = (struct DXGPROCESS *)v23;
+  if ( !v23 || (*(_DWORD *)(v23 + 408) & 0x80) != 0 )
   {
-    v37 = DXGTHREAD::GetCurrent();
-    if ( v37 )
+    v36 = DXGTHREAD::GetCurrent();
+    if ( v36 )
     {
-      v26 = (struct DXGPROCESS *)*((_QWORD *)v37 + 3);
-      if ( v26 )
+      v25 = (struct DXGPROCESS *)*((_QWORD *)v36 + 3);
+      if ( v25 )
       {
         goto LABEL_24;
       }
     }
     else
     {
-      v38 = KeGetCurrentThread();
-      v39 = (KSPIN_LOCK *)DXGGLOBAL::GetGlobal();
-      v26 = DXGGLOBAL::SearchDxgThreadList(v39, v38);
-      if ( v26 )
+      v37 = KeGetCurrentThread();
+      v38 = (KSPIN_LOCK *)DXGGLOBAL::GetGlobal();
+      v25 = DXGGLOBAL::SearchDxgThreadList(v38, v37);
+      if ( v25 )
       {
         goto LABEL_24;
       }
@@ -188,41 +187,41 @@ LABEL_36:
       DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"Failed to find DXGPROCESS", 3012LL, 0LL, 0LL, 0LL, 0LL);
     }
   }
-  v26 = v25;
+  v25 = v24;
 LABEL_24:
-  v27 = *((_DWORD *)this + 158);
-  v28 = (unsigned int *)((char *)v26 + 564);
-  if ( v27 != *((_DWORD *)v26 + 142) )
+  v26 = *((_DWORD *)this + 158);
+  v27 = (unsigned int *)((char *)v25 + 564);
+  if ( v26 != *((_DWORD *)v25 + 142) )
   {
-    *((_DWORD *)v26 + 142) = v27;
-    *v28 = 0;
+    *((_DWORD *)v25 + 142) = v26;
+    *v27 = 0;
   }
-  v29 = *v28;
-  v30 = *v28 + 1;
-  *v28 = v30;
-  if ( (v29 & v30) == 0 && v30 != 2 )
+  v28 = *v27;
+  v29 = *v27 + 1;
+  *v27 = v29;
+  if ( (v28 & v29) == 0 && v29 != 2 )
   {
-    DxgkLogCodePointPacket(0x4Du, v30, *((_DWORD *)v18 + 1), *((_DWORD *)v18 + 7), 0LL);
+    DxgkLogCodePointPacket(0x4Du, v29, *((_DWORD *)v18 + 1), *((_DWORD *)v18 + 7), 0LL);
   }
-  if ( v41 )
+  if ( v40 )
   {
-    v31 = (__int64)v40;
-    v41 = 0;
-    if ( v40[3] != KeGetCurrentThread() )
+    v30 = (__int64)v39;
+    v40 = 0;
+    if ( v39[3] != KeGetCurrentThread() )
     {
-      WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)v40, 0LL, 0LL);
+      WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)v39, 0LL, 0LL);
       WdLogGlobalForLineNumber = 568;
     }
-    if ( *(int *)(v31 + 32) <= 0 )
+    if ( *(int *)(v30 + 32) <= 0 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 571;
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_OwnerAcquireCount > 0", 571LL, 0LL, 0LL, 0LL, 0LL);
     }
-    if ( (*(_DWORD *)(v31 + 32))-- == 1 )
+    if ( (*(_DWORD *)(v30 + 32))-- == 1 )
     {
-      *(_QWORD *)(v31 + 24) = 0LL;
-      ExReleasePushLockExclusiveEx((PULONG_PTR)(v31 + 8), 0);
+      *(_QWORD *)(v30 + 24) = 0LL;
+      ExReleasePushLockExclusiveEx((PULONG_PTR)(v30 + 8), 0);
     }
     KeLeaveCriticalRegion();
   }

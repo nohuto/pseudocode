@@ -41,16 +41,12 @@ HANDLE __fastcall CSession::GetAccessibilityJobObject(RTL_SRWLOCK *this)
   Ptr = JobObjectW;
   if ( !JobObjectW )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       LastError = GetLastError();
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x36u,
-        (__int64)&WPP_f736d656469236756c15358f2086e881_Traceguids,
-        LastError);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x36u, (__int64)&WPP_f736d656469236756c15358f2086e881_Traceguids, LastError);
     }
     wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v14);
     return 0LL;
@@ -60,9 +56,9 @@ HANDLE __fastcall CSession::GetAccessibilityJobObject(RTL_SRWLOCK *this)
   {
     v16 |= 0x800u;
     if ( SetInformationJobObject(Ptr, JobObjectExtendedLimitInformation, JobObjectInformation, 0x90u)
-      || WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      || WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_19;
     }
@@ -71,16 +67,16 @@ HANDLE __fastcall CSession::GetAccessibilityJobObject(RTL_SRWLOCK *this)
   }
   else
   {
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_19;
     }
     v8 = GetLastError();
     v9 = 55;
   }
-  WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), v9, (__int64)&WPP_f736d656469236756c15358f2086e881_Traceguids, v8);
+  WPP_SF_d(WPP_GLOBAL_Control->Logger, v9, (__int64)&WPP_f736d656469236756c15358f2086e881_Traceguids, v8);
 LABEL_19:
   TargetHandle = 0LL;
   CurrentProcess = GetCurrentProcess();
@@ -89,12 +85,12 @@ LABEL_19:
   {
     v4 = TargetHandle;
   }
-  else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-         && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+         && WPP_GLOBAL_Control->Level >= 2u )
   {
     v12 = GetLastError();
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x39u, (__int64)&WPP_f736d656469236756c15358f2086e881_Traceguids, v12);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x39u, (__int64)&WPP_f736d656469236756c15358f2086e881_Traceguids, v12);
   }
   wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v14);
   return v4;

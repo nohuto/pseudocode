@@ -65,7 +65,7 @@ BOOLEAN __stdcall ExAcquireSharedWaitForExclusive(PERESOURCE Resource, BOOLEAN W
     {
       if ( !Resource->ActiveEntries )
       {
-        v6 = ExpTryAcquireResourceShared((__int64)Resource);
+        v6 = ExpTryAcquireResourceShared(Resource);
         v7 = Resource->OwnerEntry.TableSize & 7;
         Resource->OwnerEntry.OwnerThread = (ERESOURCE_THREAD)CurrentThread;
         Resource->OwnerEntry.TableSize = v7 | 8;
@@ -86,14 +86,8 @@ BOOLEAN __stdcall ExAcquireSharedWaitForExclusive(PERESOURCE Resource, BOOLEAN W
       {
         goto LABEL_26;
       }
-      ThreadResourceHint = ExpGetThreadResourceHint((__int64)CurrentThread);
-      v10 = ExpFindCurrentThread(
-              (__int64)Resource,
-              (__int64)CurrentThread,
-              (__int64)&LockHandle,
-              1,
-              1,
-              ThreadResourceHint);
+      ThreadResourceHint = ExpGetThreadResourceHint(CurrentThread);
+      v10 = ExpFindCurrentThread(Resource, (__int64)CurrentThread, (__int64)&LockHandle, 1, 1, ThreadResourceHint);
       if ( v10 )
       {
         v11 = *((_DWORD *)v10 + 2);
@@ -152,7 +146,7 @@ LABEL_26:
       v18 = 0LL;
       goto LABEL_36;
     }
-    EmptyEntry = ExpFindEmptyEntry((__int64)Resource, &LockHandle);
+    EmptyEntry = ExpFindEmptyEntry(Resource, &LockHandle);
     v18 = EmptyEntry;
     if ( EmptyEntry )
     {
@@ -173,14 +167,14 @@ LABEL_36:
       {
         PerfLogExecutiveResourceWait(65604, (__int64)Resource, 0);
       }
-      ExpApplyPrewaitBoost((__int64)Resource);
+      ExpApplyPrewaitBoost(Resource);
       ExpWaitForResource(Resource, (__int64)&v24, 66116);
       if ( !v18 )
       {
         KeAcquireInStackQueuedSpinLock(&Resource->SpinLock, &LockHandle);
         do
         {
-          v20 = ExpFindCurrentThread((__int64)Resource, (__int64)CurrentThread, (__int64)&LockHandle, 1, 1, 0);
+          v20 = ExpFindCurrentThread(Resource, (__int64)CurrentThread, (__int64)&LockHandle, 1, 1, 0);
         }
         while ( !v20 );
         v21 = v20[1] & 7;
@@ -188,8 +182,8 @@ LABEL_36:
         *((_DWORD *)v20 + 2) = v21 | 8;
         KeReleaseInStackQueuedSpinLock(&LockHandle);
       }
-      v22 = ExpGetThreadResourceHint((__int64)CurrentThread);
-      ExpBoostIoAfterAcquire((__int64)Resource, (__int64)CurrentThread, v22);
+      v22 = ExpGetThreadResourceHint(CurrentThread);
+      ExpBoostIoAfterAcquire(Resource, (__int64)CurrentThread, v22);
       __incgsdword(0x90C4u);
       __incgsdword(0x9064u);
       if ( v5 )

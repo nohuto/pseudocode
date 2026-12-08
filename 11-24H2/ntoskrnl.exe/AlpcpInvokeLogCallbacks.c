@@ -18,19 +18,19 @@
  *     KeAbPreAcquire
  */
 
-__int64 __fastcall AlpcpInvokeLogCallbacks(__int64 a1)
+__int64 __fastcall AlpcpInvokeLogCallbacks(__int64 a1, __int64 a2)
 {
-  __int64 *v2; // rbx
+  __int64 *v3; // rbx
   PVOID *i; // rbx
 
-  v2 = KeAbPreAcquire((__int64)&AlpcpLogLock, 0LL);
+  v3 = KeAbPreAcquire((__int64)&AlpcpLogLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&AlpcpLogLock, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx((signed __int64 *)&AlpcpLogLock, 0, v2, (__int64)&AlpcpLogLock);
+    ExfAcquirePushLockSharedEx((signed __int64 *)&AlpcpLogLock, 0, v3, (__int64)&AlpcpLogLock);
   }
-  if ( v2 )
+  if ( v3 )
   {
-    *((_BYTE *)v2 + 10) = 1;
+    *((_BYTE *)v3 + 10) = 1;
   }
   for ( i = (PVOID *)AlpcpLogCallbackListHead; i != &AlpcpLogCallbackListHead; i = (PVOID *)*i )
   {
@@ -38,7 +38,7 @@ __int64 __fastcall AlpcpInvokeLogCallbacks(__int64 a1)
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&AlpcpLogLock, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(&AlpcpLogLock);
+    ExfReleasePushLockShared((signed __int64 *)&AlpcpLogLock);
   }
   return KeAbPostRelease((ULONG_PTR)&AlpcpLogLock);
 }

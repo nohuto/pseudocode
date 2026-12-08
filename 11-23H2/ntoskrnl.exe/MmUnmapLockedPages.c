@@ -102,7 +102,7 @@ void __stdcall MmUnmapLockedPages(PVOID BaseAddress, PMDL MemoryDescriptorList)
   v2 = 0;
   if ( _bittest16(&MemoryDescriptorList->MdlFlags, 9u) )
   {
-    v2 = MiRetardMdl((__int64)MemoryDescriptorList);
+    v2 = MiRetardMdl(MemoryDescriptorList);
   }
   ByteOffset = MemoryDescriptorList->ByteOffset;
   v6 = ((_WORD)ByteOffset + (unsigned __int16)LODWORD(MemoryDescriptorList->StartVa)) & 0xFFF;
@@ -216,6 +216,6 @@ LABEL_12:
     {
       MiRemovePteTracker((ULONG_PTR)MemoryDescriptorList, v8, v7);
     }
-    MiReleasePtes(&qword_140C69A00, v9, (unsigned int)v7);
+    MiReleasePtes((__int64)&qword_140C69A00, v9, v7);
   }
 }

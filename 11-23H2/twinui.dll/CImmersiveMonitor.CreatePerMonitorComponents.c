@@ -34,7 +34,7 @@ __int64 __fastcall CImmersiveMonitor::CreatePerMonitorComponents(RTL_SRWLOCK *th
   __int64 v10; // r8
   bool v11; // di
   PSRWLOCK v12; // rcx
-  __int64 Ptr; // rcx
+  _DWORD *Ptr; // rcx
   _DWORD *v15; // rdi
   int v16; // [rsp+28h] [rbp-E0h]
   int v17; // [rsp+30h] [rbp-D8h]
@@ -48,13 +48,13 @@ __int64 __fastcall CImmersiveMonitor::CreatePerMonitorComponents(RTL_SRWLOCK *th
   LODWORD(SRWLock) = 0;
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
-    Ptr = (__int64)this[10].Ptr;
-    v17 = *(_DWORD *)(Ptr + 52);
-    v16 = *(_DWORD *)(Ptr + 48);
+    Ptr = this[10].Ptr;
+    v17 = Ptr[13];
+    v16 = Ptr[12];
     McTemplateU0qpqq_EventWriteTransfer(
-      Ptr,
+      (__int64)Ptr,
       &Immersive_Monitor_CreatePerMonitorComponents,
-      *(unsigned int *)(Ptr + 8),
+      (unsigned int)Ptr[2],
       *(_QWORD *)Ptr,
       v16,
       v17);

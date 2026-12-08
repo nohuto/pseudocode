@@ -33,7 +33,7 @@ int __fastcall IopAllocateFoExtensionsOnCreate(__int64 a1, __int64 a2, __int64 a
   SetSpecificExtension = -1073741811;
   if ( (*(_DWORD *)(a3 + 152) & 2) != 0 )
   {
-    result = IopSetFileObjectExtensionFlag(a1, 1, 1);
+    result = IopSetFileObjectExtensionFlag((PFILE_OBJECT)a1, 1, 1);
     SetSpecificExtension = result;
     if ( result < 0 )
     {

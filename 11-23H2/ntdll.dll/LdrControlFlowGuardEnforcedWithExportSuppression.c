@@ -21,11 +21,11 @@ bool LdrControlFlowGuardEnforcedWithExportSuppression()
   bool result; // al
 
   result = 0;
-  if ( qword_18019C3C8 )
+  if ( unk_18019C3C8 )
   {
-    if ( (dword_18019C3AC & 1) == 0 )
+    if ( (unk_18019C3AC & 1) == 0 )
     {
-      return (BYTE5(qword_18019C3B0) & 3) == 3;
+      return (unk_18019C3B5 & 3) == 3;
     }
   }
   return result;

@@ -15,8 +15,8 @@ __int64 __fastcall CDefView::OnItemStateChanged(__int64 a1, unsigned int a2, uns
 {
   unsigned __int8 v4; // r15
   unsigned __int8 v5; // si
-  int v6; // ebp
-  int v7; // r14d
+  unsigned int v6; // ebp
+  unsigned int v7; // r14d
   int v8; // edi
   struct IUnknown *v9; // rcx
   HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
@@ -60,7 +60,7 @@ __int64 __fastcall CDefView::OnItemStateChanged(__int64 a1, unsigned int a2, uns
     }
     else if ( (v8 & 1) != 0 )
     {
-      SafeRelease<IViewSettings>((__int64 *)(a1 + 808));
+      SafeRelease<IViewSettings>((IUnknown *)(a1 + 808));
     }
     v11 = *(_DWORD *)(a1 + 544);
     if ( (v11 & 0x2000) != 0 )

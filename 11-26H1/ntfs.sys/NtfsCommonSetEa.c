@@ -39,7 +39,7 @@ __int64 __fastcall NtfsCommonSetEa(__int64 a1, PIRP Irp)
   unsigned int v10; // eax
   unsigned int v11; // r8d
   __int64 v12; // rdi
-  _DWORD *v13; // r13
+  _DWORD *Pointer; // r13
   SIZE_T Length; // r12
   unsigned int v15; // r8d
   _FILE_FULL_EA_INFORMATION *v16; // rdi
@@ -72,25 +72,24 @@ __int64 __fastcall NtfsCommonSetEa(__int64 a1, PIRP Irp)
   PIRP v44; // [rsp+B8h] [rbp-A0h]
   _QWORD v45[19]; // [rsp+C0h] [rbp-98h] BYREF
   PIRP ErrorOffset; // [rsp+168h] [rbp+10h] BYREF
-  _DWORD *v47; // [rsp+170h] [rbp+18h] BYREF
-  int v48; // [rsp+178h] [rbp+20h] BYREF
+  _IO_STATUS_BLOCK v47; // [rsp+170h] [rbp+18h] BYREF
 
   ErrorOffset = Irp;
   v44 = Irp;
   v41 = 0LL;
-  v47 = 0LL;
+  v47.Pointer = 0LL;
   v37 = 0LL;
   v42 = 0LL;
   v4 = 0LL;
   P = 0LL;
-  v48 = 0;
+  LODWORD(v47.Information) = 0;
   v32 = 0LL;
   NumberOfBytes = 0LL;
   Bcb = 0LL;
   memset(v45, 0, 0x58uLL);
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   v43 = CurrentStackLocation;
-  v6 = NtfsDecodeFileObject(a1, (__int64)CurrentStackLocation->FileObject, &v41, &v47, &v37, &v42, 1);
+  v6 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, &v41, &v47, &v37, &v42, 1);
   Irp->IoStatus.Information = 0LL;
   Irp->IoStatus.Status = 0;
   if ( v42 && (*(_DWORD *)(v42 + 4) & 2) != 0 && (unsigned int)(v6 - 2) <= 1 )
@@ -152,8 +151,8 @@ LABEL_116:
     }
     *(_DWORD *)(a1 + 4) |= 0x10000u;
     v12 = v37;
-    v13 = v47;
-    NtfsAcquireFcbWithPaging(a1, (__int64)v47, v37, 8);
+    Pointer = v47.Pointer;
+    NtfsAcquireFcbWithPaging(a1, (__int64)v47.Pointer, v37, 8);
     EaBuffer = 0LL;
     v40 = 0LL;
     Length = CurrentStackLocation->Parameters.Read.Length;
@@ -199,7 +198,7 @@ LABEL_32:
       NtfsStatusTraceAndDebugInternal(0LL, v8, v15);
       goto LABEL_94;
     }
-    if ( (v13[1] & 1) != 0 )
+    if ( (Pointer[1] & 1) != 0 )
     {
       v8 = -1073741533;
       if ( !NtfsStatusDebugFlags )
@@ -209,7 +208,7 @@ LABEL_32:
       v15 = 918230;
       goto LABEL_32;
     }
-    v16 = (_FILE_FULL_EA_INFORMATION *)NtfsMapUserBuffer((__int64)Irp, 16);
+    v16 = (_FILE_FULL_EA_INFORMATION *)NtfsMapUserBuffer(Irp, 16);
     v40 = v16;
     if ( (_DWORD)Length && Irp->RequestorMode )
     {
@@ -257,7 +256,7 @@ LABEL_54:
       }
       goto LABEL_92;
     }
-    if ( NtfsLookupInFileRecord(a1, (__int64)v13, v13 + 2, 208LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v45) )
+    if ( NtfsLookupInFileRecord(a1, (__int64)Pointer, Pointer + 2, 208LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v45) )
     {
       v21 = 1;
       v4 = (unsigned __int16 *)(v45[0] + *(unsigned __int16 *)(v45[0] + 20LL));
@@ -269,13 +268,13 @@ LABEL_54:
     if ( v21 )
     {
       v39 = 0LL;
-      LODWORD(v47) = 0;
+      v47.Status = 0;
       v22 = 0;
       v36 = 0;
       LODWORD(v32) = *v4;
       WORD2(v32) = v4[1];
       LODWORD(NumberOfBytes) = *((_DWORD *)v4 + 1);
-      v23 = NtfsMapExistingEas(a1, (__int64)v13, &Bcb, (_DWORD *)&NumberOfBytes + 1);
+      v23 = NtfsMapExistingEas(a1, (__int64)Pointer, &Bcb, (_DWORD *)&NumberOfBytes + 1);
       if ( (unsigned int)Feature_3479162170__private_IsEnabledDeviceUsageNoInline()
         && (unsigned int)NumberOfBytes > HIDWORD(NumberOfBytes) )
       {
@@ -283,7 +282,7 @@ LABEL_54:
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000053, 0xE0348u);
         }
-        NtfsRaiseStatusInternal(a1, -1073741741, 0, (int)v13, 918344LL);
+        NtfsRaiseStatusInternal(a1, -1073741741, 0, (int)Pointer, 918344LL);
       }
       EaBuffer = (PFILE_FULL_EA_INFORMATION)ExAllocatePoolWithTag(
                                               (POOL_TYPE)(PoolType | 0x10),
@@ -352,7 +351,7 @@ LABEL_92:
         NtfsCleanupTransaction(a1, v8, 0);
         if ( (v8 & 0x80000000) == 0 )
         {
-          NtfsUpdateFileTimestampsForChange((__int64)v13, v42, 0x400000);
+          NtfsUpdateFileTimestampsForChange((__int64)Pointer, v42, 0x400000);
         }
         goto LABEL_94;
       }
@@ -365,12 +364,19 @@ LABEL_92:
       EaBuffer = 0LL;
     }
     v27 = v41;
-    v8 = NtfsBuildEaList(a1, v41, &v32, (__int64)v40, v43->MinorFunction == 4, &Irp->IoStatus.Information, &v48);
+    v8 = NtfsBuildEaList(
+           a1,
+           v41,
+           &v32,
+           (__int64)v40,
+           v43->MinorFunction == 4,
+           &Irp->IoStatus.Information,
+           &v47.Information);
     if ( (v8 & 0x80000000) != 0 )
     {
       goto LABEL_92;
     }
-    if ( (v48 & 6) != 0 && (v13[1] & 0x20100) != 0 )
+    if ( (v47.Information & 6) != 0 && (Pointer[1] & 0x20100) != 0 )
     {
       v8 = -1073741401;
       if ( !NtfsStatusDebugFlags )
@@ -381,9 +387,9 @@ LABEL_92:
     }
     else
     {
-      if ( (v48 & 4) == 0 || (v13[44] & 0x10000000) == 0 )
+      if ( (v47.Information & 4) == 0 || (Pointer[44] & 0x10000000) == 0 )
       {
-        NtfsReplaceFileEas((_DWORD *)a1, (__int64)v13, (int *)&v32, v48);
+        NtfsReplaceFileEas((_DWORD *)a1, (__int64)Pointer, (int *)&v32, v47.Information);
         Irp->IoStatus.Information = 0LL;
         v8 = 0;
         if ( NtfsTelemetryGuard(0x200u) )

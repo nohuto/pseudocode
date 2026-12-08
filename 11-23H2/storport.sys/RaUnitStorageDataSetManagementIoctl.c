@@ -74,7 +74,7 @@ __int64 __fastcall RaUnitStorageDataSetManagementIoctl(__int64 a1, _IRP *a2)
       goto LABEL_32;
     case -2147483646:
       v14 = 1;
-      v15 = RaUnitBuildDsmNotifyBufferForMiniport(a1, (__int64)v7, &v28, &v26);
+      v15 = RaUnitBuildDsmNotifyBufferForMiniport(a1, v7, &v28, &v26);
       goto LABEL_17;
     case -2147483636:
 LABEL_32:
@@ -92,7 +92,7 @@ LABEL_11:
       goto LABEL_11;
   }
   v14 = 60;
-  v15 = RaUnitBuildDsmGeneralBufferForMiniport(a1, (__int64)v7, &v28, &v26);
+  v15 = RaUnitBuildDsmGeneralBufferForMiniport(a1, v7, &v28, &v26);
 LABEL_17:
   v4 = v28;
   v12 = v15;

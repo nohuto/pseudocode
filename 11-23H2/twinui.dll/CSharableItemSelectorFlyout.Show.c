@@ -72,7 +72,7 @@ __int64 __fastcall CSharableItemSelectorFlyout::Show(CSharableItemSelectorFlyout
             memset(v16, 0, 24);
             FlyoutContent = -2147467259;
             if ( Windows::Internal::ResourceString::FindAndSize(
-                   &_ImageBase,
+                   (HINSTANCE)&_ImageBase,
                    0xABFu,
                    v9,
                    (const unsigned __int16 **)&v20,

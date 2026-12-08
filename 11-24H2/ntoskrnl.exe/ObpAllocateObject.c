@@ -16,14 +16,21 @@
  *     SeAuditHeaderRequired
  */
 
-__int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4, int a5, _QWORD *a6, _BYTE *a7)
+__int64 __fastcall ObpAllocateObject(
+        _DWORD *a1,
+        char a2,
+        POBJECT_TYPE a3,
+        UNICODE_STRING *a4,
+        int a5,
+        _QWORD *a6,
+        _BYTE *a7)
 {
   int v8; // esi
   char v11; // r8
   int v12; // r10d
   int v13; // r9d
   struct _KTHREAD *CurrentThread; // rcx
-  char v15; // bp
+  char ObjectTypeFlags; // bp
   char v16; // cl
   char v17; // di
   int v18; // r8d
@@ -36,7 +43,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
   char *PoolWithTag; // rax
   char *v26; // r8
   __int64 v27; // rdx
-  __int128 v28; // xmm0
+  UNICODE_STRING v28; // xmm0
   char v29; // dl
   unsigned __int32 v30; // r8d
   unsigned __int8 v32; // dl
@@ -64,16 +71,16 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
     v33 = 32;
     v11 |= 8u;
   }
-  v15 = *(_BYTE *)(a3 + 66);
+  ObjectTypeFlags = a3->TypeInfo.ObjectTypeFlags;
   v16 = v11 | 4;
-  v17 = v15 & 0x10;
-  if ( (v15 & 0x10) == 0 )
+  v17 = ObjectTypeFlags & 0x10;
+  if ( (ObjectTypeFlags & 0x10) == 0 )
   {
     v16 = v11;
   }
-  if ( *a4 )
+  if ( a4->Length )
   {
-    if ( (v15 & 2) != 0 )
+    if ( (ObjectTypeFlags & 2) != 0 )
     {
       return 3221225523LL;
     }
@@ -86,8 +93,8 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
   }
   v18 = 48;
   v19 = v16 | 1;
-  v20 = (v15 >> 7) & 0x30;
-  v21 = v15 & 0x20;
+  v20 = (ObjectTypeFlags >> 7) & 0x30;
+  v21 = ObjectTypeFlags & 0x20;
   if ( !v21 )
   {
     v19 = v16;
@@ -113,10 +120,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
   {
     return 3221225485LL;
   }
-  PoolWithTag = (char *)ExAllocatePoolWithTag(
-                          (POOL_TYPE)(*(_DWORD *)(a3 + 100) | 0x400),
-                          v24 + a5,
-                          *(_DWORD *)(a3 + 192));
+  PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)(a3->TypeInfo.PoolType | 0x400), v24 + a5, a3->Key);
   if ( !PoolWithTag )
   {
     return 3221225626LL;
@@ -170,10 +174,10 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
   }
   if ( v34 )
   {
-    v28 = *(_OWORD *)a4;
+    v28 = *a4;
     *(_QWORD *)PoolWithTag = 0LL;
     *((_DWORD *)PoolWithTag + 6) = 0;
-    *(_OWORD *)(PoolWithTag + 8) = v28;
+    *(UNICODE_STRING *)(PoolWithTag + 8) = v28;
     PoolWithTag += 32;
   }
   if ( v21 )
@@ -196,7 +200,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
   *((_QWORD *)PoolWithTag + 1) = 0LL;
   *(_QWORD *)PoolWithTag = 1LL;
   *((_QWORD *)PoolWithTag + 2) = 0LL;
-  PoolWithTag[24] = ObHeaderCookie ^ *(_BYTE *)(a3 + 40) ^ BYTE1(PoolWithTag);
+  PoolWithTag[24] = ObHeaderCookie ^ a3->Index ^ BYTE1(PoolWithTag);
   if ( !a2 )
   {
     v29 |= 2u;
@@ -218,10 +222,10 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
   }
   *((_QWORD *)PoolWithTag + 4) = a1;
   *((_QWORD *)PoolWithTag + 5) = 0LL;
-  v30 = _InterlockedIncrement((volatile signed __int32 *)(a3 + 44));
-  if ( v30 > *(_DWORD *)(a3 + 52) )
+  v30 = _InterlockedIncrement((volatile signed __int32 *)&a3->TotalNumberOfObjects);
+  if ( v30 > a3->HighWaterNumberOfObjects )
   {
-    *(_DWORD *)(a3 + 52) = v30;
+    a3->HighWaterNumberOfObjects = v30;
   }
   *a6 = PoolWithTag;
   return 0LL;

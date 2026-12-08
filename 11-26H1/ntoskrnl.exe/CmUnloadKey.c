@@ -126,7 +126,7 @@ LABEL_28:
   {
     RtlCopyVolatileMemory(&Destination, Source, 0x30uLL);
   }
-  v12 = CmpCaptureUnicodeString((__int64)&DestinationString, *(unsigned int **)&v30[0], PreviousMode);
+  v12 = CmpCaptureUnicodeString(&DestinationString, *(unsigned int **)&v30[0], PreviousMode);
   v23 = v12;
   if ( v12 >= 0 )
   {
@@ -159,7 +159,7 @@ LABEL_28:
     }
     v38[6] = 0;
     v38[0] = 4;
-    v15 = ObReferenceObjectByNameEx(&Destination, 0LL, 0, (__int64)CmKeyObjectType, 0, (__int64)v38, &Object);
+    v15 = ObReferenceObjectByNameEx(&Destination, 0LL, 0, (POBJECT_TYPE)CmKeyObjectType, 0, (__int64)v38, &Object);
     if ( v15 == -1073741772 )
     {
       v15 = -1073741811;

@@ -215,7 +215,7 @@ LABEL_15:
   {
     if ( v8 >= 0 )
     {
-      v8 = _AllocString<CTCoAllocPolicy>((__int64)v7, *((__int64 *)&v6 + 1), v24, a3);
+      v8 = _AllocString<CTCoAllocPolicy>((__int64)v7, *((__int64 *)&v6 + 1), v24, (HSTRING_HEADER *)a3);
       if ( v8 < 0 )
       {
         if ( a2 )

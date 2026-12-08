@@ -55,5 +55,5 @@ LABEL_12:
     goto LABEL_12;
   }
 LABEL_13:
-  RtlSetBitsEx((__int64)xmmword_140C67F50, a1, a2);
+  RtlSetBitsEx((_RTL_BITMAP_EX *)xmmword_140C67F50, a1, a2);
 }

@@ -37,7 +37,7 @@ __int64 __fastcall MiDemoteLocalLargePage(__int64 a1, unsigned int a2, int a3, u
   __int64 v20; // r15
   unsigned __int64 v21; // rcx
   __int64 v22; // rbx
-  BOOL v23; // r14d
+  _BOOL8 v23; // r14
   _DWORD *SchedulerAssist; // r9
   __int64 v26; // r10
   __int64 v27; // rcx
@@ -182,7 +182,7 @@ LABEL_17:
       }
       if ( v21 >= 0x9F
         || (v33 = *((_DWORD *)&KeGetCurrentThread()[1].SwapListEntry + 3), (v33 & 0xC) == 8)
-        || (v21 >= 0x20 || (_UNKNOWN *)a1 != &MiSystemPartition)
+        || (v21 >= 0x20 || (unsigned __int16 *)a1 != MiSystemPartition)
         && ((v33 & 2) != 0 && v21 >= 0x21 || (*(_DWORD *)(a1 + 4) & 0x10) != 0) )
       {
         v22 = v19 + 48 * (v4 & (v20 - 1));
@@ -223,7 +223,7 @@ LABEL_17:
           v36[5] &= v37;
           if ( v32 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -251,7 +251,7 @@ LABEL_17:
       v30[5] &= v31;
       if ( v32 )
       {
-        KiRemoveSystemWorkPriorityKick(v29);
+        KiRemoveSystemWorkPriorityKick((__int64)v29);
       }
     }
   }

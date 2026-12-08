@@ -58,31 +58,22 @@ __int64 CGlobalStore::ReportApplicationEvent(
   {
     LastError = UmsReportApplicationEvent(v13, a2, a3, v7, a6, a4, v17, a5);
     if ( LastError
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       LODWORD(v16) = LastError;
-      WPP_SF_Ll(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Eu,
-        (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids,
-        v7,
-        v16);
+      WPP_SF_Ll(WPP_GLOBAL_Control->Logger, 0x1Eu, (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids, v7, v16);
     }
   }
   else
   {
     LastError = GetLastError();
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_l(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Du,
-        (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids,
-        LastError);
+      WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids, LastError);
     }
   }
   return LastError;

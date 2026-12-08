@@ -62,7 +62,7 @@ void __fastcall CBtLeAudioResourceManager::UpdateBtleStreamContextIfNecessary(co
   }
   if ( v7 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v7);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v7);
   }
   if ( BTLEAudio_StreamContextFromStreamCounts != *((_DWORD *)this + v2 + 123) )
   {

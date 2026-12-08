@@ -9,11 +9,18 @@
  *     MiLockWorkingSetSharedAtDpc
  */
 
-__int64 *__fastcall MiBeginDeleteNonPagedPtes(__int64 *a1, __int64 a2, __int64 a3, char a4, __int64 a5, __int64 a6)
+__int64 *__fastcall MiBeginDeleteNonPagedPtes(
+        __int64 *a1,
+        __int64 a2,
+        __int64 a3,
+        char a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7)
 {
   struct _KPRCB *CurrentPrcb; // rax
   __int64 *MmInternal; // rbx
-  __int64 v12; // rcx
+  __int64 v13; // rcx
   __int64 *result; // rax
 
   *(_BYTE *)(a2 + 33) &= ~1u;
@@ -25,7 +32,7 @@ __int64 *__fastcall MiBeginDeleteNonPagedPtes(__int64 *a1, __int64 a2, __int64 a
   }
   else
   {
-    MiLockWorkingSetShared(a3);
+    MiLockWorkingSetShared((_KPROCESS *)a3);
   }
   if ( !a1 )
   {
@@ -44,12 +51,12 @@ __int64 *__fastcall MiBeginDeleteNonPagedPtes(__int64 *a1, __int64 a2, __int64 a
     MmInternal[74] = 0LL;
     MmInternal[48] = 1LL;
   }
-  v12 = a1[23];
+  v13 = a1[23];
   a1[5] = a5;
   a1[6] = a6;
   *(_DWORD *)a1 = 71;
-  *(_DWORD *)(v12 + 32) = *(_DWORD *)(a2 + 16);
-  *(_DWORD *)(v12 + 36) = *(unsigned __int8 *)(a2 + 20);
+  *(_DWORD *)(v13 + 32) = *(_DWORD *)(a2 + 16);
+  *(_DWORD *)(v13 + 36) = *(unsigned __int8 *)(a2 + 20);
   a1[21] = (__int64)MiDeleteNonPagedPoolPte;
   a1[22] = (__int64)MiDeleteNonPagedPoolTail;
   result = a1;

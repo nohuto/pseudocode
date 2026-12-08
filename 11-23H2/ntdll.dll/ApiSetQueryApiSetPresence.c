@@ -16,7 +16,7 @@ BOOL ApiSetQueryApiSetPresence(PCUNICODE_STRING Namespace, PBOOLEAN Present)
 
   ApiSetMap = NtCurrentPeb()->ApiSetMap;
   LdrpLogDllState(0LL, &Namespace->Length, 5328);
-  v5 = ApiSetResolveToHost(ApiSetMap, &Namespace->Length, 0LL, (char *)Present, (__int64)v8);
+  v5 = ApiSetResolveToHost(ApiSetMap, &Namespace->Length, 0LL, (char *)Present, (UNICODE_STRING *)v8);
   if ( v5 >= 0 && *Present )
   {
     if ( v8[0] )

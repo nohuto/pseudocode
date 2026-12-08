@@ -352,7 +352,7 @@ LABEL_45:
         {
           *((_DWORD *)v7 + 242) = 6;
         }
-        SafeRelease<IViewSettings>((__int64 *)&ppunk);
+        SafeRelease<IViewSettings>((IUnknown *)&ppunk);
       }
       SearchMetadata::~SearchMetadata((void **)&v60);
       v6 = lpString1;
@@ -484,7 +484,7 @@ LABEL_82:
     goto LABEL_83;
   }
 LABEL_91:
-  SafeRelease<IViewSettings>((__int64 *)&v56);
+  SafeRelease<IViewSettings>((IUnknown *)&v56);
   v42 = v57;
   v57 = 0LL;
   if ( v42 )
@@ -492,6 +492,6 @@ LABEL_91:
     ((void (__fastcall *)(struct ITravelEntry *))v42->lpVtbl->Release)(v42);
   }
 LABEL_93:
-  SafeRelease<IViewSettings>((__int64 *)&punk);
+  SafeRelease<IViewSettings>((IUnknown *)&punk);
   return (unsigned int)v9;
 }

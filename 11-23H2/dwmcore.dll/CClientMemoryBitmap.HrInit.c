@@ -47,7 +47,7 @@ LABEL_13:
   }
   else
   {
-    SetInterface<IUnknown,IUnknown>((_QWORD *)this + 22, (__int64)a8);
+    SetInterface<IUnknown,IUnknown>((_QWORD *)this + 22, a8);
     *((_DWORD *)this + 26) = a2;
     *((_DWORD *)this + 27) = a3;
     *((_QWORD *)this + 15) = *(_QWORD *)a4;

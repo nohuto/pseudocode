@@ -30,7 +30,7 @@ char __fastcall NtfsMoveMcbPartition(__int64 a1, unsigned int a2, unsigned int a
   __int64 v26; // [rsp+40h] [rbp-48h]
   __int64 v27; // [rsp+48h] [rbp-40h]
   __int64 v28; // [rsp+50h] [rbp-38h]
-  unsigned int v30; // [rsp+B0h] [rbp+28h]
+  unsigned int v29; // [rsp+B0h] [rbp+28h]
 
   v4 = a4;
   v8 = 1;
@@ -51,13 +51,13 @@ LABEL_31:
     v26 = 32LL * a2;
     v11 = *(_QWORD *)(a1 + 24);
     v12 = *(_QWORD *)(v11 + v26);
-    v30 = a3 - a2 + 1;
+    v29 = a3 - a2 + 1;
     v25 = 32LL * a4;
-    v13 = v30 + a4;
+    v13 = v29 + a4;
     v28 = v12 - *(_QWORD *)(v25 + v11);
     v27 = *(_QWORD *)(32LL * a3 + v11 + 8) - v12 + 1;
-    v14 = v30;
-    if ( v30 + a4 > a2 )
+    v14 = v29;
+    if ( v29 + a4 > a2 )
     {
       v14 = a3 + 1 - v13;
     }
@@ -76,7 +76,7 @@ LABEL_31:
     if ( PoolWithTag )
     {
       memmove(PoolWithTag, (const void *)(*(_QWORD *)(a1 + 24) + v25), Size);
-      v17 = 32LL * v30;
+      v17 = 32LL * v29;
       if ( v17 > 0xFFFFFFFF )
       {
         if ( NtfsStatusDebugFlags )

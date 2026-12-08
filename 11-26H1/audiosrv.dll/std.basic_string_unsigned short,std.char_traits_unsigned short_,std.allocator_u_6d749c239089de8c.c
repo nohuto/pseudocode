@@ -16,9 +16,9 @@ void **__fastcall std::wstring::_Reallocate_grow_by<_lambda_9a2017f333e4665a2f58
 {
   void *v1; // rbx
   unsigned __int64 v3; // rbp
-  unsigned __int64 v4; // r15
+  void *v4; // r15
   _WORD *v5; // rax
-  _WORD *v6; // rsi
+  void *v6; // rsi
   size_t v7; // r8
   void *v8; // rcx
   void *v9; // rbx
@@ -30,15 +30,15 @@ void **__fastcall std::wstring::_Reallocate_grow_by<_lambda_9a2017f333e4665a2f58
     std::_Xlen_string();
   }
   v3 = (unsigned __int64)Src[3];
-  v4 = std::wstring::_Calculate_growth((__int64)Src, (__int64)v1 + 1);
-  if ( v4 + 1 > 0x7FFFFFFFFFFFFFFFLL )
+  v4 = (void *)std::wstring::_Calculate_growth((__int64)Src, (__int64)v1 + 1);
+  if ( (unsigned __int64)v4 + 1 > 0x7FFFFFFFFFFFFFFFLL )
   {
     std::_Throw_bad_array_new_length();
   }
-  v5 = std::_Allocate<16,std::_Default_allocate_traits>(2 * (v4 + 1));
+  v5 = std::_Allocate<16,std::_Default_allocate_traits>(2LL * ((_QWORD)v4 + 1));
   Src[2] = (char *)v1 + 1;
   v6 = v5;
-  Src[3] = (void *)v4;
+  Src[3] = v4;
   v7 = 2LL * (_QWORD)v1 + 2;
   v8 = v5 + 1;
   if ( v3 <= 7 )

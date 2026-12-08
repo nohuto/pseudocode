@@ -68,7 +68,7 @@ unsigned __int64 __fastcall MiClearVadCellBits(
       v23 = a1[8] - v14;
       if ( *a6 == v10 )
       {
-        RtlClearBitsEx((__int64)a1, v21, v20);
+        RtlClearBitsEx((_RTL_BITMAP_EX *)a1, v21, v20);
         v16 = v29;
         v15 = 1LL;
         if ( !v19 )

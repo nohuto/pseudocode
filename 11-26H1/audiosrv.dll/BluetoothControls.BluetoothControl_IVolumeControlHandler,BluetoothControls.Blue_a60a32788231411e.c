@@ -19,8 +19,8 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IVolumeControlHandler,Blu
 {
   struct IMMDeviceEnumeratorVtbl *lpVtbl; // rax
   int v9; // eax
-  struct IControlChangeNotifyVtbl *v10; // rsi
-  struct IVolumeControlHandler *RealControl; // rax
+  struct IPartsList *v10; // rsi
+  struct IControlChangeNotify *RealControl; // rax
   int v13; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   struct IMMDevice *v15; // [rsp+40h] [rbp+8h] BYREF
@@ -42,7 +42,7 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IVolumeControlHandler,Blu
       (const char *)(unsigned int)v9,
       v13);
   }
-  v10 = (struct IControlChangeNotifyVtbl *)a1[13];
+  v10 = a1[13];
   a1[13] = (struct IPartsList *)a3;
   if ( a3 )
   {
@@ -50,14 +50,18 @@ __int64 __fastcall BluetoothControls::BluetoothControl<IVolumeControlHandler,Blu
   }
   if ( v10 )
   {
-    (*((void (__fastcall **)(struct IControlChangeNotifyVtbl *))v10->QueryInterface + 2))(v10);
+    ((void (__fastcall *)(struct IPartsList *))v10->lpVtbl->Release)(v10);
   }
   BluetoothControls::BluetoothControl<IVolumeControlHandler,BluetoothControls::BluetoothVolume>::CommonInitialize(
     (__int64)a1,
-    (__int64 *)v15);
-  RealControl = BluetoothControls::BluetoothVolume::MakeRealControl(v15, a2, a1);
-  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)a1 + 15, (__int64)RealControl);
-  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)a1 + 16, a4);
+    v15);
+  RealControl = (struct IControlChangeNotify *)BluetoothControls::BluetoothVolume::MakeRealControl(v15, a2, a1);
+  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+    (struct IControlChangeNotifyVtbl *)(a1 + 15),
+    RealControl);
+  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+    (struct IControlChangeNotifyVtbl *)a1 + 4,
+    (struct IControlChangeNotify *)a4);
   wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v15);
   return 0LL;
 }

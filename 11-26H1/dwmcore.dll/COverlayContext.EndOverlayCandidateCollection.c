@@ -33,7 +33,7 @@ void __fastcall COverlayContext::EndOverlayCandidateCollection(
         const struct COcclusionContext *a2,
         const struct CVisualTree *a3)
 {
-  struct CDesktopTree *v4; // r13
+  const struct CVisualTree *v4; // r13
   char v5; // r14
   __int64 v6; // rdx
   __int64 v7; // r8
@@ -284,7 +284,7 @@ LABEL_22:
   }
   v33 = (_QWORD *)((char *)this + 19432);
   if ( !IsEmpty((const struct D2D_RECT_F *)((char *)this + 19432))
-    && !CTreeDirty::IsEmpty((struct CDesktopTree *)((char *)v4 + 112)) )
+    && !CTreeDirty::IsEmpty((const struct CVisualTree *)((char *)v4 + 112)) )
   {
     v46 = 0LL;
     CMILMatrix::Transform2DBoundsHelper<0>(v9, (const struct D2D_RECT_F *)((char *)this + 19432), (float *)&v46);

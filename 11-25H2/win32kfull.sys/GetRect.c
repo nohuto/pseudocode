@@ -20,10 +20,10 @@
  *     PhysicalToLogicalInPlaceRectWithSubpixel
  */
 
-__int64 __fastcall GetRect(const struct tagWND *a1, __int64 a2, char a3)
+__int64 __fastcall GetRect(const struct tagWND *a1, tagRECT *a2, char a3)
 {
   __int64 v6; // rax
-  __int128 *v7; // rax
+  tagRECT *v7; // rax
   __int64 v8; // r8
   __int64 result; // rax
   __int64 v10; // rsi
@@ -45,12 +45,12 @@ __int64 __fastcall GetRect(const struct tagWND *a1, __int64 a2, char a3)
   {
     v17 = *(_OWORD *)(v6 + 104);
   }
-  v7 = &v17;
+  v7 = (tagRECT *)&v17;
   if ( (a3 & 2) != 0 )
   {
-    v7 = &v18;
+    v7 = (tagRECT *)&v18;
   }
-  *(_OWORD *)a2 = *v7;
+  *a2 = *v7;
   v8 = *((_QWORD *)a1 + 5);
   result = *(_WORD *)(v8 + 42) & 0x2FFF;
   if ( (_DWORD)result != 669 )
@@ -86,11 +86,11 @@ __int64 __fastcall GetRect(const struct tagWND *a1, __int64 a2, char a3)
         {
           v14 = v12[1];
           v15 = v12[2];
-          *(_DWORD *)(a2 + 12) -= v14;
-          *(_DWORD *)(a2 + 4) -= v14;
-          result = v15 - *(_DWORD *)(a2 + 8);
-          *(_DWORD *)(a2 + 8) = v15 - *(_DWORD *)a2;
-          *(_DWORD *)a2 = result;
+          a2->bottom -= v14;
+          a2->top -= v14;
+          result = v15 - a2->right;
+          a2->right = v15 - a2->left;
+          a2->left = result;
           return result;
         }
         break;
@@ -99,10 +99,10 @@ __int64 __fastcall GetRect(const struct tagWND *a1, __int64 a2, char a3)
     }
     v13 = v12[1];
     result = *v12;
-    *(_DWORD *)a2 -= result;
-    *(_DWORD *)(a2 + 8) -= result;
-    *(_DWORD *)(a2 + 12) -= v13;
-    *(_DWORD *)(a2 + 4) -= v13;
+    a2->left -= result;
+    a2->right -= result;
+    a2->bottom -= v13;
+    a2->top -= v13;
   }
   return result;
 }

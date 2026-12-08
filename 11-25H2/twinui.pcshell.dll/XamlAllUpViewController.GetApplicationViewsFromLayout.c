@@ -32,11 +32,11 @@ __int64 __fastcall XamlAllUpViewController::GetApplicationViewsFromLayout(
   __int64 (__fastcall *v19)(__int64, GUID *, __int64 *); // rdi
   __int64 *v20; // rax
   int v21; // eax
-  __int64 v22; // rax
+  IUnknownVtbl *lpVtbl; // rax
   _QWORD *v23; // rax
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+38h]
   __int64 v26; // [rsp+70h] [rbp+40h] BYREF
-  __int64 v27; // [rsp+78h] [rbp+48h] BYREF
+  struct IUnknown v27; // [rsp+78h] [rbp+48h] BYREF
 
   v26 = a1;
   *a4 = 0LL;
@@ -46,7 +46,7 @@ __int64 __fastcall XamlAllUpViewController::GetApplicationViewsFromLayout(
   v9 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)a2 + 80LL))(a2, 1LL);
   if ( v9 )
   {
-    v27 = 0LL;
+    v27.lpVtbl = 0LL;
     a5 = 0LL;
     v26 = 0LL;
     v10 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, GUID *))(*(_QWORD *)a2 + 104LL);
@@ -90,7 +90,7 @@ __int64 __fastcall XamlAllUpViewController::GetApplicationViewsFromLayout(
       }
       v18 = v26;
       v19 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v26 + 48LL);
-      v20 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&a5);
+      v20 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&a5);
       v21 = v19(v18, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v20);
       if ( v21 < 0 )
       {
@@ -102,16 +102,16 @@ __int64 __fastcall XamlAllUpViewController::GetApplicationViewsFromLayout(
           (int)&v26);
       }
     }
-    v22 = v27;
-    v27 = 0LL;
-    *a4 = v22;
+    lpVtbl = v27.lpVtbl;
+    v27.lpVtbl = 0LL;
+    *a4 = (__int64)lpVtbl;
     v23 = a5;
     a5 = 0LL;
     *v8 = v23;
     *a3 = v9;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&a5);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v27);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v27);
   }
   return 0LL;
 }

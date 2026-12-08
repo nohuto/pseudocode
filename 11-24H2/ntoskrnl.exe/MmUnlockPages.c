@@ -76,33 +76,32 @@
 
 void __stdcall MmUnlockPages(PMDL MemoryDescriptorList)
 {
-  __int64 v1; // rdx
   CSHORT MdlFlags; // r15
-  __int64 *v3; // rsi
-  unsigned __int64 v5; // rdi
-  __int64 *v6; // r12
-  __int64 v7; // r13
+  __int64 *v2; // rsi
+  unsigned __int64 v4; // rdi
+  __int64 *v5; // r12
+  __int64 v6; // r13
   unsigned __int8 CurrentIrql; // bp
-  unsigned __int64 v9; // rax
-  ULONG_PTR v10; // r14
-  unsigned __int64 v11; // rax
-  unsigned __int8 v12; // cl
-  unsigned __int64 v13; // rcx
-  unsigned __int64 v14; // r10
-  unsigned __int64 *v15; // r9
-  unsigned __int64 v16; // r8
+  unsigned __int64 v8; // rax
+  ULONG_PTR v9; // r14
+  unsigned __int64 v10; // rax
+  unsigned __int8 v11; // cl
+  unsigned __int64 v12; // rcx
+  unsigned __int64 v13; // r10
+  unsigned __int64 *v14; // r9
+  unsigned __int64 v15; // r8
   struct _EPROCESS *Process; // [rsp+20h] [rbp-58h]
-  int v19; // [rsp+88h] [rbp+10h] BYREF
-  __int64 v20; // [rsp+98h] [rbp+20h] BYREF
+  int v18; // [rsp+88h] [rbp+10h] BYREF
+  __int64 v19; // [rsp+98h] [rbp+20h] BYREF
 
   MdlFlags = MemoryDescriptorList->MdlFlags;
-  v3 = (__int64 *)&MemoryDescriptorList[1];
+  v2 = (__int64 *)&MemoryDescriptorList[1];
   Process = MemoryDescriptorList->Process;
   if ( (MdlFlags & 0x200) != 0 )
   {
-    MiRetardMdl((__int64)MemoryDescriptorList);
+    MiRetardMdl(MemoryDescriptorList);
   }
-  v5 = (((LODWORD(MemoryDescriptorList->StartVa) + MemoryDescriptorList->ByteOffset) & 0xFFF)
+  v4 = (((LODWORD(MemoryDescriptorList->StartVa) + MemoryDescriptorList->ByteOffset) & 0xFFF)
       + (unsigned __int64)MemoryDescriptorList->ByteCount
       + 4095) >> 12;
   if ( (MdlFlags & 1) != 0 )
@@ -111,71 +110,70 @@ void __stdcall MmUnlockPages(PMDL MemoryDescriptorList)
   }
   if ( (MmTrackLockedPages & 1) != 0 )
   {
-    MiFreeMdlTracker((ULONG_PTR)MemoryDescriptorList, v5);
+    MiFreeMdlTracker((ULONG_PTR)MemoryDescriptorList, v4);
   }
-  v19 = 1;
-  v20 = 0x3FFFFFFFFFLL;
-  v6 = &v3[v5];
-  v7 = 0LL;
+  v18 = 1;
+  v19 = 0x3FFFFFFFFFLL;
+  v5 = &v2[v4];
+  v6 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v1) = 2;
-    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v1);
+    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   while ( 1 )
   {
-    v9 = *v3;
-    if ( *v3 == -1 )
+    v8 = *v2;
+    if ( *v2 == -1 )
     {
       break;
     }
-    v10 = 1LL;
-    if ( v9 <= qword_140E2DD60 && ((*(_QWORD *)(48 * v9 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
+    v9 = 1LL;
+    if ( v8 <= qword_140E2DD60 && ((*(_QWORD *)(48 * v8 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
     {
-      MiProbeUnlockPage(48 * *v3 - 0x220000000000LL, MdlFlags, &v20, &v19);
+      MiProbeUnlockPage(48 * *v2 - 0x220000000000LL, MdlFlags, &v19, &v18);
     }
     else
     {
-      v13 = *v3;
-      v14 = 512 - (*v3 & 0x1FF);
-      if ( v14 > 1 )
+      v12 = *v2;
+      v13 = 512 - (*v2 & 0x1FF);
+      if ( v13 > 1 )
       {
-        v15 = (unsigned __int64 *)(v3 + 1);
+        v14 = (unsigned __int64 *)(v2 + 1);
         do
         {
-          if ( v15 == (unsigned __int64 *)v6 )
+          if ( v14 == (unsigned __int64 *)v5 )
           {
             break;
           }
-          v16 = *v15;
-          if ( *v15 == -1LL
-            || v16 != v13 + 1
-            || v16 <= qword_140E2DD60 && ((*(_QWORD *)(48 * v16 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
+          v15 = *v14;
+          if ( *v14 == -1LL
+            || v15 != v12 + 1
+            || v15 <= qword_140E2DD60 && ((*(_QWORD *)(48 * v15 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
           {
             break;
           }
-          ++v10;
-          ++v15;
-          v13 = v16;
+          ++v9;
+          ++v14;
+          v12 = v15;
         }
-        while ( v10 < v14 );
+        while ( v9 < v13 );
       }
-      MiDereferenceIoPages(0, *v3, v10);
+      MiDereferenceIoPages(0, *v2, v9);
     }
-    ++v7;
-    v3 += v10;
-    if ( (v7 & 0x3F) != 0 || CurrentIrql >= 2u )
+    ++v6;
+    v2 += v9;
+    if ( (v6 & 0x3F) != 0 || CurrentIrql >= 2u )
     {
-      if ( v3 >= v6 )
+      if ( v2 >= v5 )
       {
         break;
       }
     }
     else
     {
-      if ( v3 >= v6 )
+      if ( v2 >= v5 )
       {
         break;
       }
@@ -183,37 +181,34 @@ void __stdcall MmUnlockPages(PMDL MemoryDescriptorList)
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v1) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v1);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
-        v12 = KeGetCurrentIrql();
+        v11 = KeGetCurrentIrql();
         __writecr8(2uLL);
         if ( KiIrqlFlags )
         {
-          LOBYTE(v1) = 2;
-          KiRaiseIrqlProcessIrqlFlags(v12, v1);
+          KiRaiseIrqlProcessIrqlFlags(v11, 2);
         }
       }
     }
   }
-  if ( v20 != 0x3FFFFFFFFFLL )
+  if ( v19 != 0x3FFFFFFFFFLL )
   {
-    MiUnlockPageTableCharges(48 * v20 - 0x220000000000LL, v19);
+    MiUnlockPageTableCharges(48 * v19 - 0x220000000000LL, v18);
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v1) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v1);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
-  v11 = CurrentIrql;
+  v10 = CurrentIrql;
   __writecr8(CurrentIrql);
   if ( Process )
   {
-    LODWORD(v11) = KeGetPcr()->Prcb.Number;
+    LODWORD(v10) = KeGetPcr()->Prcb.Number;
     _InterlockedAdd64(
-      (volatile signed __int64 *)&Process->Vm.Instance.VmWorkingSetList[2] + 8 * ((v11 >> 1) & 3),
-      -(__int64)v5);
+      (volatile signed __int64 *)&Process->Vm.Instance.VmWorkingSetList[2] + 8 * ((v10 >> 1) & 3),
+      -(__int64)v4);
   }
   MemoryDescriptorList->MdlFlags &= 0xF6FDu;
 }

@@ -33,7 +33,7 @@ NTSTATUS NtAssociateWaitCompletionPacket(
   _DWORD *SchedulerAssist; // r9
   int v17; // r8d
   PVOID v18; // r15
-  PVOID v19; // rdx
+  _KQUEUE *v19; // rdx
   BOOLEAN v20; // r13
   unsigned __int8 v21; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -53,7 +53,7 @@ NTSTATUS NtAssociateWaitCompletionPacket(
   PVOID v37; // [rsp+58h] [rbp-60h]
   _BYTE *v38; // [rsp+60h] [rbp-58h]
   volatile signed __int64 *v39; // [rsp+68h] [rbp-50h]
-  __int16 *v40; // [rsp+70h] [rbp-48h]
+  _KTIMER *v40; // [rsp+70h] [rbp-48h]
 
   CurrentIrql = 0;
   v9 = 0;
@@ -86,7 +86,7 @@ NTSTATUS NtAssociateWaitCompletionPacket(
       if ( v11 >= 0 )
       {
         AssociatedWaitObject = ObGetAssociatedWaitObject((__int64)v35);
-        v40 = AssociatedWaitObject;
+        v40 = (_KTIMER *)AssociatedWaitObject;
         if ( !AssociatedWaitObject || (v15 = *(_BYTE *)AssociatedWaitObject & 0x7F, v15 == 2) || v15 == 4 )
         {
           v11 = -1073741583;
@@ -131,9 +131,9 @@ NTSTATUS NtAssociateWaitCompletionPacket(
               *((_DWORD *)v18 + 18) = IoStatus;
               *((_QWORD *)v18 + 8) = IoStatusInformation;
               *((_QWORD *)v18 + 10) = v35;
-              v19 = v36;
+              v19 = (_KQUEUE *)v36;
               *((_QWORD *)v18 + 11) = v36;
-              v20 = KeRegisterObjectNotification((__int64)v40, (__int64)v19, (__int64)v18);
+              v20 = KeRegisterObjectNotification(v40, v19, (__int64)v18);
               KxReleaseSpinLock((volatile signed __int64 *)v18 + 12);
               if ( (_DWORD)KiIrqlFlags )
               {

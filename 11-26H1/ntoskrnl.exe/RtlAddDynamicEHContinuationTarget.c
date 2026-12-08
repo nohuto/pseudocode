@@ -53,6 +53,6 @@ __int64 __fastcall RtlAddDynamicEHContinuationTarget(__int64 *a1, unsigned __int
     return 3221225495LL;
   }
   Pool2[3] = a2;
-  RtlAvlInsertNodeEx(a1, (unsigned __int64)v2, v3, Pool2);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)a1, (unsigned __int64)v2, v3, Pool2);
   return 0LL;
 }

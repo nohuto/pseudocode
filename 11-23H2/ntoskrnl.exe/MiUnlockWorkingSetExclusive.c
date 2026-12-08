@@ -70,12 +70,12 @@
  *     MiUnlockWorkingSetShared
  */
 
-void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
+void __fastcall MiUnlockWorkingSetExclusive(_MMSUPPORT_FULL *a1, unsigned __int8 a2)
 {
   int v3; // ebp
   unsigned __int64 *v4; // r14
   unsigned __int64 v5; // r15
-  _DWORD *v6; // rdi
+  _MMSUPPORT_SHARED *p_Shared; // rdi
   _KPROCESS *Process; // rcx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
@@ -84,30 +84,30 @@ void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
   bool v12; // zf
   unsigned __int64 *v13; // rdi
   __int64 retaddr; // [rsp+38h] [rbp+0h]
-  int v15; // [rsp+48h] [rbp+10h]
+  _MMSUPPORT_FLAGS Flags; // [rsp+48h] [rbp+10h]
 
   v3 = 0;
   v4 = 0LL;
-  v15 = *(_DWORD *)(a1 + 184);
+  Flags = a1->Instance.Flags;
   v5 = a2;
-  if ( (v15 & 7) == 2 )
+  if ( (*(_BYTE *)&Flags.0 & 7) == 2 )
   {
-    v6 = &unk_140C6A240;
+    p_Shared = (_MMSUPPORT_SHARED *)&unk_140C6A240;
   }
   else
   {
-    v6 = (_DWORD *)(a1 + 192);
-    if ( (v15 & 7) == 0 )
+    p_Shared = &a1->Shared;
+    if ( (*(_BYTE *)&Flags.0 & 7) == 0 )
     {
-      v6 = (_DWORD *)(a1 + 192);
-      if ( *(_QWORD *)(a1 + 16) )
+      p_Shared = &a1->Shared;
+      if ( a1->Instance.VmWorkingSetList )
       {
-        v6 = (_DWORD *)(a1 + 192);
+        p_Shared = &a1->Shared;
         Process = KeGetCurrentThread()->ApcState.Process;
         if ( *(_WORD *)(Process[1].ActiveProcessors.StaticBitmap[28] + 352) )
         {
           v4 = MiDeleteDeferredCloneDescriptors((__int64)Process);
-          v6 = (_DWORD *)(a1 + 192);
+          p_Shared = &a1->Shared;
         }
       }
     }
@@ -116,14 +116,14 @@ void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
   {
     v3 = 1;
   }
-  MiCheckProcessShadow(a1, 2);
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  MiCheckProcessShadow((__int64)a1, 2);
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
-    ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(v6, retaddr);
+    ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(p_Shared, retaddr);
   }
   else
   {
-    *v6 = 0;
+    p_Shared->WorkingSetLock = 0;
   }
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -140,7 +140,7 @@ void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
       SchedulerAssist[5] &= v11;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
@@ -155,9 +155,9 @@ void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
     }
     while ( v13 );
   }
-  if ( !v3 && ((*(_DWORD *)(a1 + 188) & 3) != 0 || (v15 & 0x10000000) != 0) )
+  if ( !v3 && ((a1->Instance.InterlockedFlags & 3) != 0 || (Flags.u2 & 0x10) != 0) )
   {
-    MiLockWorkingSetShared(a1);
-    MiUnlockWorkingSetShared(a1, (unsigned __int8)v5);
+    MiLockWorkingSetShared((_KPROCESS *)a1);
+    MiUnlockWorkingSetShared((__int64)a1, v5);
   }
 }

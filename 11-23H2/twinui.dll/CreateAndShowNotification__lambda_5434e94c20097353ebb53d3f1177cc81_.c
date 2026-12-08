@@ -14,9 +14,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CreateAndShowNotification__lambda_5434e94c20097353ebb53d3f1177cc81_(
-        struct Windows::Internal::UI::SoftLanding::SOFTLANDING_NOTIFICATION *a1,
-        HSTRING a2)
+__int64 __fastcall CreateAndShowNotification__lambda_5434e94c20097353ebb53d3f1177cc81_(__int64 a1, __int64 a2)
 {
   int v4; // eax
   unsigned int v5; // ebx
@@ -50,7 +48,21 @@ __int64 __fastcall CreateAndShowNotification__lambda_5434e94c20097353ebb53d3f117
   {
     v15 = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
-    v6 = CreateNotification(a1, a2, v17, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, &v15);
+    v6 = CreateNotification(
+           (const struct Windows::Internal::UI::SoftLanding::SOFTLANDING_NOTIFICATION *)a1,
+           (HSTRING)a2,
+           v17,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           0LL,
+           &v15);
     v5 = v6;
     if ( v6 >= 0 )
     {

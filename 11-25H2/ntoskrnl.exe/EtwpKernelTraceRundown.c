@@ -62,7 +62,7 @@ BOOLEAN __fastcall EtwpKernelTraceRundown(
   v24[0] = 0;
   v8 = a3;
   v10 = IoSetThreadHardErrorMode(0);
-  v11 = EtwpOpenLogger(v8, (__int64)a2, 0, v24);
+  v11 = EtwpOpenLogger(v8, a2, 0, v24);
   v12 = v11;
   if ( v11 )
   {
@@ -199,7 +199,7 @@ LABEL_47:
                   if ( (a1[4] & 0x8000) != 0 )
                   {
                     PopExecuteOnTargetProcessors(
-                      (__int64)&KeActiveProcessors,
+                      (struct _KAFFINITY_EX *)&KeActiveProcessors,
                       (__int64)PpmTracePerfIdleRundown,
                       0LL,
                       0LL);
@@ -213,7 +213,7 @@ LABEL_47:
                 if ( !a1 )
                 {
 LABEL_75:
-                  EtwpCloseLogger(v8, (__int64)a2, v24[0]);
+                  EtwpCloseLogger(v8, a2, v24[0]);
                   return IoSetThreadHardErrorMode(v10);
                 }
 LABEL_65:

@@ -21,7 +21,7 @@
 
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclusivity(
-        __int64 a1,
+        _RTL_CRITICAL_SECTION *a1,
         char *a2,
         char *a3,
         int a4,
@@ -32,8 +32,8 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
 {
   unsigned __int64 v9; // rsi
   int v10; // ebx
-  CAudioSessionManager *v11; // rcx
-  __int64 v12; // rbx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
+  _QWORD *OwningThread; // rbx
   __int64 v13; // r8
   _QWORD *v14; // r15
   _QWORD *v15; // rcx
@@ -56,7 +56,7 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
   int v36; // [rsp+60h] [rbp-A0h] BYREF
   unsigned int v37; // [rsp+64h] [rbp-9Ch] BYREF
   int v38; // [rsp+68h] [rbp-98h]
-  unsigned int v39; // [rsp+6Ch] [rbp-94h]
+  int v39; // [rsp+6Ch] [rbp-94h]
   int v40; // [rsp+70h] [rbp-90h]
   struct ExclusiveEndpointInfo *v41; // [rsp+78h] [rbp-88h]
   __int64 v42; // [rsp+80h] [rbp-80h]
@@ -90,15 +90,11 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
   else
   {
     v11 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x22u,
-        (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids,
-        a8);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x22u, (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids, a8);
       v11 = WPP_GLOBAL_Control;
     }
     v10 = -2005139334;
@@ -106,19 +102,19 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
   v40 = a5 == 1;
   if ( v10 >= 0 )
   {
-    v12 = *(_QWORD *)(a1 + 16);
+    OwningThread = a1->OwningThread;
     if ( !ATL::CAtlArray<ATL::CAtlArray<ExclusiveEndpointInfo *,ATL::CElementTraits<ExclusiveEndpointInfo *>> *,ATL::CElementTraits<ATL::CAtlArray<ExclusiveEndpointInfo *,ATL::CElementTraits<ExclusiveEndpointInfo *>> *>>::SetCount(
             (__int64)&v43,
-            *(_QWORD *)(v12 + 208)) )
+            OwningThread[26]) )
     {
       ATL::AtlThrowImpl(-2147024882);
     }
-    v13 = *(_QWORD *)(v12 + 208);
+    v13 = OwningThread[26];
     v14 = v43;
     if ( v13 )
     {
       v15 = v43;
-      v16 = *(_QWORD *)(v12 + 200) - (_QWORD)v43;
+      v16 = OwningThread[25] - (_QWORD)v43;
       do
       {
         *v15 = *(_QWORD *)((char *)v15 + v16);
@@ -133,7 +129,7 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
     {
       ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
         (__int64)&lpCriticalSection,
-        (_RTL_CRITICAL_SECTION *)(a1 + 24));
+        (_RTL_CRITICAL_SECTION *)&a1->LockSemaphore);
       v19 = 0;
       do
       {
@@ -158,7 +154,7 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
             v36 = 0;
             v37 = -1;
             CConstraintModelResourceManager::GetEndpointStatus(
-              (_RTL_CRITICAL_SECTION *)a1,
+              a1,
               (const struct ExclusiveEndpointInfo *)v22,
               v40,
               &v36,
@@ -183,7 +179,7 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
       while ( v9 < v17 );
       if ( !v19 )
       {
-        v24 = (_RTL_CRITICAL_SECTION *)a1;
+        v24 = a1;
 LABEL_39:
         v23 = a5;
         goto LABEL_40;
@@ -192,22 +188,20 @@ LABEL_30:
       v23 = a5;
       if ( !v41 )
       {
-        v24 = (_RTL_CRITICAL_SECTION *)a1;
+        v24 = a1;
         goto LABEL_40;
       }
       if ( (v32 & 0xFFFFFFFE) < (a5 & 0xFFFFFFFE) )
       {
         v10 = -2005139334;
-        v24 = (_RTL_CRITICAL_SECTION *)a1;
+        v24 = a1;
         v25 = a5;
         goto LABEL_45;
       }
-      v24 = (_RTL_CRITICAL_SECTION *)a1;
+      v24 = a1;
       if ( !a7 )
       {
-        v10 = CConstraintModelResourceManager::RevokeEndpointResources(
-                (_RTL_CRITICAL_SECTION *)a1,
-                (const wchar_t *)v41);
+        v10 = CConstraintModelResourceManager::RevokeEndpointResources(a1, (const wchar_t *)v41);
         v38 = 1;
         if ( v10 < 0 )
         {
@@ -261,11 +255,9 @@ LABEL_47:
     }
     v11 = WPP_GLOBAL_Control;
   }
-  if ( v11 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)v11 + 7) & 0x100) != 0
-    && *((_BYTE *)v11 + 25) >= 4u )
+  if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 0x100) != 0 && v11->Level >= 4u )
   {
-    WPP_SF_D(*((_QWORD *)v11 + 2), 0x23u, (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids, v10);
+    WPP_SF_D(v11->Logger, 0x23u, (__int64)&WPP_2b5f394d6942332cf81378c5e0b14847_Traceguids, v10);
   }
   ATL::CAtlArray<ExclusiveEndpointInfo *,ATL::CElementTraits<ExclusiveEndpointInfo *>>::~CAtlArray<ExclusiveEndpointInfo *,ATL::CElementTraits<ExclusiveEndpointInfo *>>((void **)&v43);
   return (unsigned int)v10;

@@ -66,7 +66,7 @@ void __fastcall DoAction(
   __int64 v22; // rax
   unsigned int v23; // edx
   unsigned int v24; // r9d
-  BOOL v25; // eax
+  _BOOL8 v25; // rax
   PVOID v26; // rcx
   PVOID v27; // r8
   __int64 v28; // rdx
@@ -132,7 +132,7 @@ void __fastcall DoAction(
   unsigned int v88; // r12d
   int v89; // eax
   unsigned int v90; // edx
-  unsigned __int64 v91; // r9
+  LONGLONG v91; // r9
   bool v92; // zf
   __int64 v93; // rcx
   __int64 v94; // r8
@@ -175,7 +175,7 @@ void __fastcall DoAction(
   __int64 v131; // rdx
   __int64 v132; // r9
   unsigned int v133; // r8d
-  char *v134; // rbx
+  unsigned int *v134; // rbx
   __int64 v135; // rcx
   __int64 v136; // rbx
   __int64 v137; // rax
@@ -275,7 +275,7 @@ void __fastcall DoAction(
   int v231; // r10d
   unsigned int v232; // r8d
   __int64 v233; // rcx
-  ULONG *v234; // rbx
+  unsigned int *v234; // rbx
   signed __int64 v235; // rdx
   signed __int64 v236; // rax
   signed __int64 v237; // rdx
@@ -1252,7 +1252,7 @@ void __fastcall DoAction(
                   if ( ((unsigned __int64)*(unsigned __int16 *)(a3 + 20) << 9)
                      + ((unsigned __int64)(v132 + 7 + v131) >> 3) <= v133 )
                   {
-                    v134 = (char *)(Src + 1);
+                    v134 = Src + 1;
 LABEL_445:
                     RtlInitializeBitMap(&BitMapHeader, BitMapBuffer, 8 * v133);
                     Lbn = (LONGLONG)(Src + 1);
@@ -1377,7 +1377,7 @@ LABEL_445:
                 }
                 else if ( (*(unsigned __int16 *)(a3 + 20) << 9) + ((unsigned int)(v131 + v132 + 7) >> 3) <= v133 )
                 {
-                  v134 = (char *)(Src + 1);
+                  v134 = Src + 1;
                   goto LABEL_445;
                 }
                 if ( *v15 )
@@ -1772,7 +1772,7 @@ LABEL_692:
 LABEL_700:
         RtlInitializeBitMap(&SectorCountFromLbn, BitMapBuffer, 8 * v232);
         v234 = Src + 1;
-        if ( !a1 || (v234 = (ULONG *)Lbn, (*(_DWORD *)(a1 + 16) & 0x100000) == 0) )
+        if ( !a1 || (v234 = (unsigned int *)Lbn, (*(_DWORD *)(a1 + 16) & 0x100000) == 0) )
         {
           if ( (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 4) != 0 )
           {
@@ -2095,7 +2095,7 @@ LABEL_150:
                 *(_QWORD *)BitMapBuffer = (char *)v320 + 8;
                 v45 = &v40[*(unsigned __int16 *)(a3 + 16)];
                 NtfsRestartWriteEndOfFileRecord((__int64)v40, v45, Src, Size);
-                if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000LL) == 0)
+                if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
                   && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 2) != 0 )
                 {
                   McTemplateU0pddiddd_EtwWriteTransfer(
@@ -2388,7 +2388,7 @@ LABEL_19:
           {
             goto LABEL_38;
           }
-          v25 = 0;
+          LODWORD(v25) = 0;
         }
         if ( !v25 )
         {

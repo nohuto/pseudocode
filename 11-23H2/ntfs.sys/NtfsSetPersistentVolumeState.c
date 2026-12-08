@@ -42,14 +42,7 @@ __int64 __fastcall NtfsSetPersistentVolumeState(__int64 a1, _IRP *a2)
   v22 = 0LL;
   v20 = 0LL;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v5 = NtfsDecodeFileObject(
-         a1,
-         (__int64)CurrentStackLocation->FileObject,
-         (__int64)&v21,
-         v19,
-         (__int64)&v22,
-         (__int64)&v20,
-         0);
+  v5 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v21, v19, (__int64)&v22, (__int64)&v20, 0);
   MasterIrp = a2->AssociatedIrp.MasterIrp;
   if ( v5 != 4 )
   {

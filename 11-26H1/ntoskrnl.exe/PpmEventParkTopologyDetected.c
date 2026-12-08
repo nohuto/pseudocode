@@ -23,9 +23,9 @@ char __fastcall PpmEventParkTopologyDetected(
 {
   const EVENT_DESCRIPTOR *v9; // rax
   PEVENT_DATA_DESCRIPTOR UserData; // rbx
-  _WORD *v11; // rsi
-  _WORD *v12; // r14
-  _WORD *v13; // r15
+  struct _KAFFINITY_EX *v11; // rsi
+  struct _KAFFINITY_EX *v12; // r14
+  struct _KAFFINITY_EX *v13; // r15
   const EVENT_DESCRIPTOR *v14; // rdi
   ULONG UserDataCount; // [rsp+48h] [rbp-C0h] BYREF
   unsigned int v17; // [rsp+4Ch] [rbp-BCh] BYREF
@@ -44,9 +44,9 @@ char __fastcall PpmEventParkTopologyDetected(
   v23 = a2;
   v22 = a1;
   UserData = PpmEventPerfCheckData;
-  v11 = a6;
-  v12 = a7;
-  v13 = a8;
+  v11 = (struct _KAFFINITY_EX *)a6;
+  v12 = (struct _KAFFINITY_EX *)a7;
+  v13 = (struct _KAFFINITY_EX *)a8;
   v18 = 0;
   v17 = 0;
   if ( PpmEventPerfCheckData )

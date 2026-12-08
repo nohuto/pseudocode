@@ -46,7 +46,7 @@ __int64 __fastcall CLockScreenApplicationFlyout::_InitializeDescription(
           v9 = 10457;
         }
       }
-      if ( (unsigned int)(LoadStringW(&_ImageBase, v9, Buffer, 260) - 1) <= 0x103 )
+      if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v9, Buffer, 260) - 1) <= 0x103 )
       {
         AppDisplayNameFromAppId = GetAppDisplayNameFromAppId(*((PCWSTR *)this + 10), (unsigned __int16 **)&pv);
         if ( AppDisplayNameFromAppId >= 0 )

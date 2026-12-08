@@ -28,7 +28,7 @@ void MmRemoveExecuteGrants()
   v7 = MiRevokeExecuteTail;
   v4 = Process;
   v5 = 0xFFFF7FFFFFFFFFFFuLL;
-  v3 = MiLockWorkingSetShared((__int64)Process);
+  v3 = MiLockWorkingSetShared(Process);
   MiWalkPageTables((__int64)v2);
   LOBYTE(v1) = v3;
   MiUnlockWorkingSetShared((__int64)Process, v1);

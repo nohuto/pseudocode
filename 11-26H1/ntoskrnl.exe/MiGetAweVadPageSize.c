@@ -30,7 +30,7 @@ __int64 __fastcall MiGetAweVadPageSize(__int64 a1)
     v5 = *(_QWORD *)(v4 + 72);
     if ( (*(_DWORD *)(v5 + 8) & 1) == 0 )
     {
-      return MiPageChainCount(v5);
+      return MiPageChainCount((_KPROCESS *)v5);
     }
   }
   return result;

@@ -12,10 +12,10 @@
  *     EtwWrite
  */
 
-void __fastcall EtwTiLogSuspendResumeThread(int a1, __int64 a2, __int64 a3, char a4)
+void __fastcall EtwTiLogSuspendResumeThread(int a1, struct _KTHREAD *a2, __int64 a3, char a4)
 {
   REGHANDLE v7; // rdi
-  __int64 v8; // r12
+  _KPROCESS *Process; // r12
   const EVENT_DESCRIPTOR *v9; // rbx
   int v10; // eax
   int v11; // eax
@@ -38,7 +38,7 @@ void __fastcall EtwTiLogSuspendResumeThread(int a1, __int64 a2, __int64 a3, char
       v7 = EtwThreatIntProvRegHandle;
       if ( EtwProviderEnabled(EtwThreatIntProvRegHandle, 0, 0x300000uLL) )
       {
-        v8 = *(_QWORD *)(a2 + 544);
+        Process = a2->Process;
         v9 = (const EVENT_DESCRIPTOR *)THREATINT_SUSPEND_THREAD;
         if ( !a4 )
         {
@@ -49,8 +49,8 @@ void __fastcall EtwTiLogSuspendResumeThread(int a1, __int64 a2, __int64 a3, char
           UserData.Reserved = 0;
           UserData.Ptr = (ULONGLONG)&v21;
           UserData.Size = 4;
-          v10 = EtwpTiFillProcessIdentity(v20, v8, &v17);
-          v11 = EtwpTiFillThreadIdentity((__int64)(&UserData + (unsigned int)(v10 + 1)), a2);
+          v10 = EtwpTiFillProcessIdentity(v20, (__int64)Process, &v17);
+          v11 = EtwpTiFillThreadIdentity((__int64)(&UserData + (unsigned int)(v10 + 1)), (__int64)a2);
           v13 = EtwpTiFillProcessIdentity(&UserData.Ptr + 2 * (unsigned int)(v11 + v12), *(_QWORD *)(a3 + 544), &v18);
           v15 = EtwpTiFillThreadIdentity((__int64)(&UserData + (unsigned int)(v13 + v14)), a3);
           EtwWrite(EtwThreatIntProvRegHandle, v9, 0LL, v15 + v16, &UserData);

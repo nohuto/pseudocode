@@ -24,7 +24,7 @@ __int64 __fastcall NvmeRegisterPerfStates(
   __int64 result; // rax
   __int64 v12; // rbx
   int v13; // ecx
-  void (*v14)(__int64, __int64, __int64, __int64, __int64); // r12
+  PO_FX_COMPONENT_PERF_STATE_CALLBACK *v14; // r12
   unsigned int v15; // ecx
   _DWORD *v16; // rdx
   __int64 v17; // r8
@@ -60,16 +60,16 @@ __int64 __fastcall NvmeRegisterPerfStates(
   v13 = *a1[8];
   if ( v13 == 1314275652 )
   {
-    v14 = (void (*)(__int64, __int64, __int64, __int64, __int64))NvmeAdapterPerfStateCallback;
-    NvmeAdapter = GetNvmeAdapter((__int64)a1);
+    v14 = (PO_FX_COMPONENT_PERF_STATE_CALLBACK *)NvmeAdapterPerfStateCallback;
+    NvmeAdapter = GetNvmeAdapter((_DEVICE_OBJECT *)a1);
     goto LABEL_11;
   }
   if ( v13 != 1314278989 )
   {
     return 3221225485LL;
   }
-  v14 = RaidNullReference;
-  NvmeNamespace = GetNvmeNamespace((__int64)a1);
+  v14 = (PO_FX_COMPONENT_PERF_STATE_CALLBACK *)RaidNullReference;
+  NvmeNamespace = GetNvmeNamespace((_DEVICE_OBJECT *)a1);
 LABEL_11:
   v15 = 48 * v12 + 56;
   v16 = (_DWORD *)(a5 + 24);
@@ -134,7 +134,7 @@ LABEL_11:
     }
     while ( (unsigned int)v21 < *a4 );
   }
-  v30 = PoFxRegisterComponentPerfStates(Handle, 0, 1uLL, (PPO_FX_COMPONENT_PERF_STATE_CALLBACK)v14, InputStateInfo, 0LL);
+  v30 = PoFxRegisterComponentPerfStates(Handle, 0, 1uLL, v14, InputStateInfo, 0LL);
   ExFreePoolWithTag(InputStateInfo, 'OPaR');
   result = v30;
   if ( (v30 & 0x80000000) == 0 )

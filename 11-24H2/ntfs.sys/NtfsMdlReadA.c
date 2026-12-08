@@ -195,7 +195,7 @@ LABEL_18:
       v26 = 0;
       CcMdlRead(v20, v22, v6, MdlChain, IoStatus);
       v26 = 1;
-      NtfsUpdateFileTimestampsForAccess((__int64)v20, *(_QWORD *)(v13 + 184), (__int64)FsContext2);
+      NtfsUpdateFileTimestampsForAccess(v20, *(_QWORD *)(v13 + 184), (__int64)FsContext2);
       IoSetTopLevelIrp(0LL);
     }
     else

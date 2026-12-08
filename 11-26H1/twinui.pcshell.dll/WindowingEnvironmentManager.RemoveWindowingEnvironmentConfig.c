@@ -23,23 +23,22 @@ __int64 __fastcall WindowingEnvironmentManager::RemoveWindowingEnvironmentConfig
   int v12; // eax
   const char *v13; // r9
   __int64 result; // rax
-  __int64 v15; // [rsp+20h] [rbp-28h] BYREF
-  int v16; // [rsp+2Ch] [rbp-1Ch]
+  struct tagRECT v15; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  int v18; // [rsp+58h] [rbp+10h] BYREF
+  int v17; // [rsp+58h] [rbp+10h] BYREF
 
-  v18 = a2;
+  v17 = a2;
   v3 = a1 + 3;
   AcquireSRWLockExclusive(a1 + 3);
   Ptr = a1[4].Ptr;
   v5 = (__int64 *)Ptr[1];
-  v16 = 0;
+  v15.bottom = 0;
   v6 = 1;
   if ( !*((_BYTE *)v5 + 25) )
   {
     do
     {
-      if ( *((_DWORD *)v5 + 8) >= v18 )
+      if ( *((_DWORD *)v5 + 8) >= v17 )
       {
         v7 = 0;
         Ptr = v5;
@@ -57,7 +56,7 @@ __int64 __fastcall WindowingEnvironmentManager::RemoveWindowingEnvironmentConfig
     }
     while ( !*(_BYTE *)(*v8 + 25) );
   }
-  if ( !*((_BYTE *)Ptr + 25) && v18 >= *((_DWORD *)Ptr + 8) )
+  if ( !*((_BYTE *)Ptr + 25) && v17 >= *((_DWORD *)Ptr + 8) )
   {
     v6 = 0;
   }
@@ -70,12 +69,12 @@ __int64 __fastcall WindowingEnvironmentManager::RemoveWindowingEnvironmentConfig
         166LL,
         (__int64)"pcshell\\twinui\\windowingenvironment\\lib\\windowingenvironmentmanager.cpp",
         (const char *)0x80070057LL,
-        v15);
+        v15.left);
     }
     v9 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
            &v15,
            (__int64)&a1[-17],
-           (__int64)&v18);
+           (__int64)&v17);
     CurrentThreadId = GetCurrentThreadId();
     v12 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_37b02de6af5cc70082ddb03b5db08654___(
             v11,
@@ -88,7 +87,7 @@ __int64 __fastcall WindowingEnvironmentManager::RemoveWindowingEnvironmentConfig
         211LL,
         (__int64)"pcshell\\twinui\\windowingenvironment\\lib\\windowingenvironmentmanager.cpp",
         (const char *)(unsigned int)v12,
-        v15);
+        v15.left);
     }
     if ( v3 )
     {

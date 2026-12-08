@@ -43,7 +43,7 @@ __int64 __fastcall CEdgeUiManager::_InitializeComponent(CEdgeUiManager *this)
       CEdgeUiInput::s_RegisterWindowClass();
       v2 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>>(
              (__int64)v5,
-             (__int64)&GUID_fb18bb6d_9459_42d0_9740_9134579e1c38,
+             &GUID_fb18bb6d_9459_42d0_9740_9134579e1c38,
              v4);
     }
     else

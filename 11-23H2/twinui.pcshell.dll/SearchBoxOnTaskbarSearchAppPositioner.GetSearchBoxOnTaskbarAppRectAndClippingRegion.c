@@ -31,7 +31,7 @@ __int64 __fastcall SearchBoxOnTaskbarSearchAppPositioner::GetSearchBoxOnTaskbarA
   SearchBoxOnTaskbarSearchAppPositioner *v14; // rcx
   int v15; // r11d
   char v16; // r14
-  int v17; // ebx
+  __int32 v17; // ebx
   __int64 v18; // rcx
   __int64 v19; // r8
   __int64 v20; // rdx

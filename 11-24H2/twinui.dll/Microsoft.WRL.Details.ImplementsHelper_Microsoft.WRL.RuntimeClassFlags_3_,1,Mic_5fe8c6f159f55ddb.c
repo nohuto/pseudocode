@@ -14,7 +14,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         const struct _GUID *a2)
 {
   _QWORD *v2; // r8
-  _DWORD *v3; // r10
+  struct _GUID *v3; // r10
   __int64 v4; // r11
 
   if ( (int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Foundation::Collections::Internal::IVersionedVector>::CanCastTo(

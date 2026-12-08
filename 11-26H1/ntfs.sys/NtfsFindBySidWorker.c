@@ -41,12 +41,7 @@ __int64 __fastcall NtfsFindBySidWorker(__int64 a1, __int64 a2, __int64 a3)
   {
     LOBYTE(v16[4]) = v7 == 5;
     v16[3] = *(PVOID *)(a3 + 20);
-    v8 = NtfsWalkUpTree(
-           a1,
-           a2,
-           (__int64 (__fastcall *)(__int64, __int64, __int64, _QWORD *, __int64))NtfsBuildRelativeName,
-           (__int64)v16,
-           0);
+    v8 = NtfsWalkUpTree(a1, a2, NtfsBuildRelativeName, (__int64)v16, 0);
     if ( v8 && v8 != -2147483642 )
     {
       goto LABEL_17;

@@ -58,7 +58,7 @@ __int64 __fastcall CProjectionManager::_RestoreViewPosition(
       }
       ppvOut = 0LL;
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-      v12 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this + 32, &v22);
+      v12 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this + 4, &v22);
       v10 = IUnknown_QueryService(
               *v12,
               &IID_IImmersiveApplicationManager,

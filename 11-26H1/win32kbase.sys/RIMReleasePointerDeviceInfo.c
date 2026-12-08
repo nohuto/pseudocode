@@ -41,7 +41,7 @@ void __fastcall RIMReleasePointerDeviceInfo(__int64 a1, __int64 a2)
     v10 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(v6, WPP_GLOBAL_Control, v7);
+      UserSessionState = W32GetUserSessionState(v6, WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_d(
         WPP_GLOBAL_Control->Logger,
         v9,

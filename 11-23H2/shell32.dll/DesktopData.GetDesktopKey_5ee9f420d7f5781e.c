@@ -39,7 +39,7 @@ void **__fastcall DesktopData::GetDesktopKey(void **a1, _QWORD *a2, __int64 a3, 
   v20[1] = a1;
   v6 = 13LL * a2[1];
   wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-    a1,
+    (CLSID *)a1,
     0LL,
     v6,
     a4);

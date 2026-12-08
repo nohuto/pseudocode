@@ -25,11 +25,7 @@ void __fastcall MiDeprioritizeVad(ULONG_PTR BugCheckParameter2, unsigned __int64
   ULONG_PTR v9; // rax
   __int64 v10; // r15
   unsigned __int64 v11; // rbp
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  bool v16; // zf
+  bool v12; // zf
 
   CurrentThread = KeGetCurrentThread();
   Process = (__int64)CurrentThread->ApcState.Process;
@@ -66,10 +62,10 @@ void __fastcall MiDeprioritizeVad(ULONG_PTR BugCheckParameter2, unsigned __int64
     {
       ExFreePoolWithTag((PVOID)BugCheckParameter2, 0);
     }
-    v16 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v16 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v12 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v12 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v13, v12, v14, v15);
+      KiCheckForKernelApcDelivery();
     }
   }
 }

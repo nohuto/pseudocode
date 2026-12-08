@@ -15,9 +15,9 @@
 __int64 __fastcall MiIsCfgBitMapPageShared(unsigned __int64 a1, __int64 a2)
 {
   unsigned __int64 v4; // rbx
-  struct _LIST_ENTRY **p_Blink; // rbp
+  _KPROCESS *v5; // rbp
   char v6; // r14
-  unsigned __int64 v7; // rdx
+  __int64 v7; // rdx
   __int64 v8; // rcx
   unsigned __int64 v9; // rbx
   unsigned __int64 v10; // rsi
@@ -31,8 +31,8 @@ __int64 __fastcall MiIsCfgBitMapPageShared(unsigned __int64 a1, __int64 a2)
   __int64 v19; // [rsp+60h] [rbp+8h] BYREF
 
   v4 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-  v6 = MiLockWorkingSetShared((__int64)p_Blink);
+  v5 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+  v6 = MiLockWorkingSetShared(v5);
   if ( v4 != MiGetNextPageTable(v4, v4, v6, 0, &v19) )
   {
     v11 = 3;
@@ -80,10 +80,10 @@ LABEL_10:
 LABEL_4:
   if ( v10 )
   {
-    MiUnlockPageTableInternal((__int64)p_Blink, v10);
+    MiUnlockPageTableInternal((__int64)v5, v10);
   }
 LABEL_6:
   LOBYTE(v7) = v6;
-  MiUnlockWorkingSetShared(p_Blink, v7);
+  MiUnlockWorkingSetShared((__int64)v5, v7);
   return v11;
 }

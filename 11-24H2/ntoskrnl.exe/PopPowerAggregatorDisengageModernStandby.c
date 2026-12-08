@@ -25,7 +25,7 @@ struct _KTHREAD *__fastcall PopPowerAggregatorDisengageModernStandby(__int64 a1)
 
   v1 = *(_DWORD *)(a1 + 76);
   PopPowerAggregatorEnterScreenOff((_OWORD *)a1);
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   PopPowerAggregatorDisengageDirectedDrips();
   PopPowerAggregatorDisengageAggressiveStandbyActions();
   v4 = 0LL;

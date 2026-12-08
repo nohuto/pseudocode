@@ -50,7 +50,7 @@ NTSTATUS __fastcall RaWmiDispatchIrp(__int64 a1, __int64 a2)
   unsigned int v32; // edx
   unsigned int v33; // ecx
   int v34; // eax
-  int v35; // r13d
+  NTSTATUS v35; // r13d
   bool v36; // sf
   __int64 v37; // rax
   unsigned __int64 v38; // r8
@@ -84,8 +84,8 @@ NTSTATUS __fastcall RaWmiDispatchIrp(__int64 a1, __int64 a2)
   char v66; // [rsp+60h] [rbp-29h]
   char v67; // [rsp+61h] [rbp-28h]
   char v68; // [rsp+61h] [rbp-28h]
-  int v69; // [rsp+64h] [rbp-25h]
-  int v70; // [rsp+64h] [rbp-25h]
+  NTSTATUS v69; // [rsp+64h] [rbp-25h]
+  NTSTATUS v70; // [rsp+64h] [rbp-25h]
   int v71; // [rsp+68h] [rbp-21h]
   int v72; // [rsp+68h] [rbp-21h]
   __int64 v73; // [rsp+70h] [rbp-19h]
@@ -466,11 +466,11 @@ LABEL_88:
       goto LABEL_14;
     case 1431193940:
       v6 = *(_QWORD *)(a1 + 64);
-      v10 = RaUnitAcquireRemoveLock(v6, a2, 1);
+      v10 = RaUnitAcquireRemoveLock(v6, (_IRP *)a2, 1);
       goto LABEL_14;
   }
   v10 = -1073741637;
-  v69 = -1073741637;
+  v69 = STATUS_NOT_SUPPORTED;
 LABEL_15:
   v11 = StorEtwLoggingEnabled == 0;
   *(_BYTE *)(a2 + 141) = -84;

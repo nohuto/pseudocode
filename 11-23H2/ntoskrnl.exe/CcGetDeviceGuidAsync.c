@@ -53,7 +53,7 @@ void __fastcall CcGetDeviceGuidAsync(__int64 *P)
     }
   }
   CcDecrementVolumeUseCountWithDelete((_DWORD *)v4, 1, v14);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

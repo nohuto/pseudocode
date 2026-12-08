@@ -42,7 +42,7 @@ __int64 __fastcall DeviceGraphStore::FindSaDeviceByResourceId(
   v4 = (_QWORD)v6 == 0LL ? 0x887C001A : 0;
   if ( (_QWORD)v6 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v6);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v6);
   }
   return v4;
 }

@@ -22,7 +22,7 @@ void __fastcall KiReadyOutSwappedThreads(signed __int64 *a1, char a2)
   signed __int64 *v4; // r14
   signed __int64 *v5; // r12
   __int64 v6; // rsi
-  volatile signed __int32 *v7; // rbp
+  signed __int64 *v7; // rbp
   signed __int64 *v8; // rdi
   unsigned int v9; // ebx
   __int64 v10; // rcx
@@ -43,11 +43,11 @@ void __fastcall KiReadyOutSwappedThreads(signed __int64 *a1, char a2)
   {
     v5 = v4;
     v6 = (__int64)(v4 - 27);
-    v7 = (volatile signed __int32 *)v4;
+    v7 = v4;
     v8 = v4;
     v4 = (signed __int64 *)*v4;
     v9 = 0;
-    while ( _interlockedbittestandset64(v7 - 38, 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)v7 - 38, 0LL) )
     {
       do
       {
@@ -62,10 +62,10 @@ void __fastcall KiReadyOutSwappedThreads(signed __int64 *a1, char a2)
           _mm_pause();
         }
       }
-      while ( *((_QWORD *)v7 - 19) );
+      while ( *(v7 - 19) );
     }
     KiEnterDeferredReadyState(v6);
-    *((_QWORD *)v7 - 19) = 0LL;
+    *(v7 - 19) = 0LL;
     if ( (WORD2(PerfGlobalGroupMask[0]) & 0x200) != 0 )
     {
       EtwTraceReadyThread(v10, *((_BYTE *)v8 + 350), *((_BYTE *)v8 + 351), 0);
@@ -107,12 +107,12 @@ LABEL_23:
           }
           if ( (v13 & 0xF) == 0 )
           {
-            KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+            KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
           }
         }
         while ( Next );
       }
-      KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+      KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
     }
     else
     {

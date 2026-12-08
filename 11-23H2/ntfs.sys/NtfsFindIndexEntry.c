@@ -39,7 +39,7 @@ __int64 __fastcall NtfsFindIndexEntry(
   __int128 v23; // [rsp+15Ah] [rbp-16h]
   int v24; // [rsp+16Ah] [rbp-6h]
   __int16 v25; // [rsp+16Eh] [rbp-2h]
-  _BYTE *v26; // [rsp+170h] [rbp+0h]
+  _QWORD *v26; // [rsp+170h] [rbp+0h]
 
   if ( a8 )
   {

@@ -38,7 +38,7 @@ void __fastcall CServiceModule::_StartPenProcessesWorker(
         int a7)
 {
   unsigned int v8; // r14d
-  struct _GUID *v11; // r10
+  WPP_TRACE_CONTROL_BLOCK *v11; // r10
   __int64 v12; // rcx
   __int64 v13; // r8
   __int64 v14; // r9
@@ -94,22 +94,22 @@ void __fastcall CServiceModule::_StartPenProcessesWorker(
 
   v8 = a3;
   v11 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    if ( (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x2Bu,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::_StartPenProcessesWorker");
       v11 = WPP_GLOBAL_Control;
     }
-    if ( v11 != (struct _GUID *)&WPP_GLOBAL_Control && (v11[1].Data4[4] & 0x10) != 0 )
+    if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 0x10) != 0 )
     {
       active = WTSGetActiveConsoleSessionId();
       WPP_SF_sl(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x2Cu,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::_StartPenProcessesWorker",
@@ -131,10 +131,10 @@ void __fastcall CServiceModule::_StartPenProcessesWorker(
   v15 = a6;
   if ( v8 > 1 && (!a6 || v8 != 2) )
   {
-    if ( v11 != (struct _GUID *)&WPP_GLOBAL_Control && (v11[1].Data4[4] & 0x10) != 0 )
+    if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 0x10) != 0 )
     {
       LODWORD(v55) = a2;
-      WPP_SF_sll(*(_QWORD *)&v11[1].Data1, 0x31u, a3, "PENSERVICE_CServiceModule::_StartPenProcessesWorker", v55, v8);
+      WPP_SF_sll(v11->Logger, 0x31u, a3, "PENSERVICE_CServiceModule::_StartPenProcessesWorker", v55, v8);
       v11 = WPP_GLOBAL_Control;
     }
     if ( (unsigned int)dword_18003E180 > 5 && tlgKeywordOn((__int64)&dword_18003E180, 0x4000000LL) )
@@ -161,11 +161,11 @@ LABEL_76:
   if ( !v20 )
   {
     v11 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       LODWORD(v55) = a2;
       WPP_SF_sl(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x30u,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::_StartPenProcessesWorker",
@@ -202,11 +202,12 @@ LABEL_76:
     }
     else
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         LODWORD(v55) = a2;
         WPP_SF_sl(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x2Du,
           (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
           "PENSERVICE_CServiceModule::_StartPenProcessesWorker",
@@ -234,11 +235,12 @@ LABEL_33:
   }
   if ( !CPenSession::SystemInitialize((CPenSession *)v21) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       LODWORD(v55) = a2;
       WPP_SF_sl(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x2Eu,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::_StartPenProcessesWorker",
@@ -378,16 +380,11 @@ LABEL_55:
     goto LABEL_76;
   }
   v11 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     LODWORD(v55) = a2;
-    WPP_SF_sll(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
-      0x2Fu,
-      v43,
-      "PENSERVICE_CServiceModule::_StartPenProcessesWorker",
-      v55,
-      v8);
+    WPP_SF_sll(WPP_GLOBAL_Control->Logger, 0x2Fu, v43, "PENSERVICE_CServiceModule::_StartPenProcessesWorker", v55, v8);
     v11 = WPP_GLOBAL_Control;
   }
   if ( (unsigned int)dword_18003E180 > 5 && tlgKeywordOn((__int64)&dword_18003E180, 0x4000000LL) )
@@ -396,10 +393,10 @@ LABEL_55:
     goto LABEL_19;
   }
 LABEL_77:
-  if ( v11 != (struct _GUID *)&WPP_GLOBAL_Control && (v11[1].Data4[4] & 0x10) != 0 )
+  if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v11[1].Data1,
+      v11->Logger,
       0x32u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::_StartPenProcessesWorker");

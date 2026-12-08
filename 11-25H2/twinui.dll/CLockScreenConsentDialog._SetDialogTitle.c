@@ -27,7 +27,7 @@ __int64 __fastcall CLockScreenConsentDialog::_SetDialogTitle(CLockScreenConsentD
     v9 = 0;
     v6 = -2147467259;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             v5 ? 10535 : 10532,
             a3,
             (const unsigned __int16 **)&v10,
@@ -44,7 +44,7 @@ __int64 __fastcall CLockScreenConsentDialog::_SetDialogTitle(CLockScreenConsentD
   {
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
            v8,
-           &_ImageBase,
+           (HINSTANCE)&_ImageBase,
            10512LL,
            *((_QWORD *)this + 1));
   }

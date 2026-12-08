@@ -27,7 +27,7 @@ PEXCEPTION_ROUTINE RtlVirtualUnwind(DWORD HandlerType, DWORD64 ImageBase, DWORD6
     HandlerType,
     (_BYTE *)ControlPc,
     (CDirectFnEnt *)v12,
-    (__int64)ContextRecord,
+    ContextRecord,
     0LL,
     HandlerData,
     (__int64 *)EstablisherFrame,

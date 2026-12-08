@@ -44,7 +44,7 @@ void __fastcall CMenuBand::~CMenuBand(CMenuBand *this)
     *((_QWORD *)MessageFilter + 67) = 0LL;
   }
   CMenuBand::_CallCB(this, 0x2Bu, 0LL, 0LL);
-  SafeRelease<IViewSettings>((__int64 *)this + 36);
+  SafeRelease<IViewSettings>((IUnknown *)this + 36);
   CMenuBand::CloseDW((CMenuBand *)((char *)this + 16));
   v3 = *((_QWORD *)this + 25);
   if ( v3 )
@@ -57,7 +57,7 @@ void __fastcall CMenuBand::~CMenuBand(CMenuBand *this)
     (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v4 + 256LL))(v4, 1LL);
   }
   Str_SetPtrW((LPWSTR *)this + 24, 0LL);
-  SafeRelease<IViewSettings>((__int64 *)this + 40);
+  SafeRelease<IViewSettings>((IUnknown *)this + 40);
   SafeRelease<CMenuBandMetrics>((CMenuBandMetrics **)this + 35);
   if ( (*((_BYTE *)this + 336) & 1) != 0 )
   {

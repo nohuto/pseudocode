@@ -37,7 +37,7 @@ __int64 __fastcall IoPerfInit(int a1)
   {
     IopUpdateFunctionPointers(2, 1, 1);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v10);
+  KxReleaseQueuedSpinLock(&v10);
   OldIrql = v10.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -51,7 +51,7 @@ __int64 __fastcall IoPerfInit(int a1)
       SchedulerAssist[5] &= v7;
       if ( v8 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

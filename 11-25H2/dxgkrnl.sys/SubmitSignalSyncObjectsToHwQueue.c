@@ -53,7 +53,7 @@ __int64 __fastcall SubmitSignalSyncObjectsToHwQueue(
   unsigned __int64 v9; // r12
   unsigned __int64 Value; // rbx
   unsigned __int64 v11; // rdi
-  struct DXGPROCESS *v12; // rcx
+  struct _KTHREAD **v12; // rcx
   struct DXGHWQUEUE **Pool2; // r15
   unsigned __int64 v14; // rsi
   __int64 v15; // r9
@@ -148,7 +148,7 @@ __int64 __fastcall SubmitSignalSyncObjectsToHwQueue(
   int v105; // [rsp+1B8h] [rbp-220h]
   unsigned int v106; // [rsp+1C0h] [rbp-218h]
   unsigned int *v107; // [rsp+1C8h] [rbp-210h]
-  struct DXGPROCESS *v108; // [rsp+1D0h] [rbp-208h]
+  void *v108; // [rsp+1D0h] [rbp-208h]
   _QWORD v109[4]; // [rsp+1D8h] [rbp-200h] BYREF
   char v110; // [rsp+1F8h] [rbp-1E0h]
   size_t v111; // [rsp+200h] [rbp-1D8h]
@@ -176,7 +176,7 @@ __int64 __fastcall SubmitSignalSyncObjectsToHwQueue(
   v107 = a2;
   v11 = a1;
   Src = a6;
-  v12 = a7;
+  v12 = (struct _KTHREAD **)a7;
   v88 = a7;
   v108 = a7;
   v93 = 0LL;
@@ -196,7 +196,7 @@ LABEL_5:
     memset(v94, 0, 8LL * a4);
     Pool2 = (struct DXGHWQUEUE **)v93;
 LABEL_4:
-    v12 = v88;
+    v12 = (struct _KTHREAD **)v88;
     v96 = Pool2;
     goto LABEL_5;
   }
@@ -214,7 +214,7 @@ LABEL_6:
   {
     goto LABEL_331;
   }
-  DXGHWQUEUEBYHANDLE::DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v92, *a5, (struct _KTHREAD **)v12, Pool2, a9, 1);
+  DXGHWQUEUEBYHANDLE::DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v92, *a5, v12, Pool2, a9, 1);
   if ( !*Pool2 )
   {
     WdLogSingleEntry3(2LL, (__int64)v88, *a5, -1073741811LL);
@@ -683,7 +683,7 @@ LABEL_44:
         {
           memmove(v27, Src, 8LL * v29);
         }
-        v108 = (struct DXGPROCESS *)P;
+        v108 = P;
         DXGPOINTERARRAYORDEREDACQUIRE<DXGSYNCOBJECT,&void AcquireSyncObjectMutex(DXGSYNCOBJECT *),&void ReleaseSyncObjectMutex(DXGSYNCOBJECT *),2>::DXGPOINTERARRAYORDEREDACQUIRE<DXGSYNCOBJECT,&void AcquireSyncObjectMutex(DXGSYNCOBJECT *),&void ReleaseSyncObjectMutex(DXGSYNCOBJECT *),2>(
           (__int64)v109,
           v25,
@@ -704,7 +704,7 @@ LABEL_55:
                 {
                   v38 = (__int64)v108;
                   v39 = v106;
-                  v40 = (*(__int64 (__fastcall **)(_QWORD, _QWORD *, _QWORD, char *, _DWORD, struct DXGPROCESS *))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)*Pool2 + 2) + 16LL) + 16LL) + 736LL) + 8LL) + 656LL))(
+                  v40 = (*(__int64 (__fastcall **)(_QWORD, _QWORD *, _QWORD, char *, _DWORD, void *))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)*Pool2 + 2) + 16LL) + 16LL) + 736LL) + 8LL) + 656LL))(
                           v106,
                           v97,
                           (unsigned int)v11,

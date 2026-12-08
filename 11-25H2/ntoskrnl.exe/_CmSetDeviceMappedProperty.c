@@ -23,7 +23,6 @@ __int64 __fastcall CmSetDeviceMappedProperty(
         PLARGE_INTEGER Time,
         unsigned int a8)
 {
-  int v9; // esi
   unsigned int v11; // ebx
   __int64 i; // rdx
   __int64 v13; // r8
@@ -39,7 +38,6 @@ __int64 __fastcall CmSetDeviceMappedProperty(
   __int64 v24; // rcx
   int v25; // eax
 
-  v9 = (int)a2;
   v11 = -1073741802;
   if ( !a4 )
   {
@@ -61,7 +59,7 @@ __int64 __fastcall CmSetDeviceMappedProperty(
           }
           if ( !v22 )
           {
-            v11 = CmSetDeviceMappedPropertyFromRegProp(a1, v9, (int)a3, a5, a6, (int *)Time, a8);
+            v11 = CmSetDeviceMappedPropertyFromRegProp(a1, (int)a2, (int)a3, a5, a6, (int *)Time, a8);
             if ( v11 != -1073741802 )
             {
               return v11;
@@ -84,11 +82,11 @@ __int64 __fastcall CmSetDeviceMappedProperty(
           {
             if ( a6 < 2 )
             {
-              CmDeleteDeviceMappedPropertyFromDriverKeyRegValue(a1, v9, a5);
+              CmDeleteDeviceMappedPropertyFromDriverKeyRegValue(a1, (int)a2, a5);
             }
             else
             {
-              CmSetDeviceMappedPropertyFromDriverKeyRegValue(a1, v9, a5, a6, Time, a8);
+              CmSetDeviceMappedPropertyFromDriverKeyRegValue(a1, (int)a2, a5, a6, Time, a8);
             }
             v11 = -1073741802;
             break;
@@ -109,16 +107,22 @@ __int64 __fastcall CmSetDeviceMappedProperty(
           {
             if ( a6 < 2 )
             {
-              v25 = CmDeleteDeviceMappedPropertyFromInstanceKeyRegValue(a1, v9, a3, a5);
+              v25 = CmDeleteDeviceMappedPropertyFromInstanceKeyRegValue(a1, (int)a2, a3, a5);
             }
             else
             {
-              v25 = CmSetDeviceMappedPropertyFromInstanceKeyRegValue(a1, v9, a3, a5, a6, Time, a8);
+              v25 = CmSetDeviceMappedPropertyFromInstanceKeyRegValue(a1, (int)a2, a3, a5, a6, Time, a8);
             }
             v11 = v25;
             if ( v25 >= 0 )
             {
-              PnpObjectRaisePropertyChangeEvent(a1, v9, 1, (_DWORD)a3, 0LL, a5);
+              PnpObjectRaisePropertyChangeEvent(
+                a1,
+                (unsigned __int16 *)a2,
+                1LL,
+                (__int64)a3,
+                0LL,
+                (const DEVPROPKEY *)a5);
               return v11;
             }
             if ( v25 != -1073741802 )

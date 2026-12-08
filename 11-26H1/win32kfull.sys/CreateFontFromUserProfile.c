@@ -12,7 +12,10 @@
  *     memset_0
  */
 
-struct HLFONT__ *__fastcall CreateFontFromUserProfile(struct _UNICODE_STRING *a1, _OWORD *a2, unsigned int a3)
+struct HLFONT__ *__fastcall CreateFontFromUserProfile(
+        struct _UNICODE_STRING *a1,
+        struct tagLOGFONTW *a2,
+        unsigned int a3)
 {
   struct tagLOGFONTW *LogFontFromUserProfile; // rax
   __int128 v7; // xmm1
@@ -36,7 +39,7 @@ struct HLFONT__ *__fastcall CreateFontFromUserProfile(struct _UNICODE_STRING *a1
   if ( !a2 )
   {
     LogFontFromUserProfile = GetLogFontFromUserProfile(&v22, a1, a3);
-    a2 = v19;
+    a2 = (struct tagLOGFONTW *)v19;
     v7 = *(_OWORD *)&LogFontFromUserProfile->lfWeight;
     v19[0] = *(_OWORD *)&LogFontFromUserProfile->lfHeight;
     v8 = *(_OWORD *)&LogFontFromUserProfile->lfFaceName[2];
@@ -51,25 +54,25 @@ struct HLFONT__ *__fastcall CreateFontFromUserProfile(struct _UNICODE_STRING *a1
     v20 = v9;
     v21 = (int)LogFontFromUserProfile;
   }
-  v11 = *a2;
-  v12 = a2[1];
-  *(_DWORD *)&v22.lfFaceName[30] = *((_DWORD *)a2 + 22);
+  v11 = *(_OWORD *)&a2->lfHeight;
+  v12 = *(_OWORD *)&a2->lfWeight;
+  *(_DWORD *)&v22.lfFaceName[30] = *(_DWORD *)&a2->lfFaceName[30];
   *(_OWORD *)&v22.lfHeight = v11;
-  v13 = a2[2];
+  v13 = *(_OWORD *)&a2->lfFaceName[2];
   v23 = 256;
   *(_OWORD *)&v22.lfWeight = v12;
-  v14 = a2[3];
+  v14 = *(_OWORD *)&a2->lfFaceName[10];
   *(_OWORD *)&v22.lfFaceName[2] = v13;
-  v15 = a2[4];
+  v15 = *(_OWORD *)&a2->lfFaceName[18];
   *(_OWORD *)&v22.lfFaceName[10] = v14;
-  *(_QWORD *)&v14 = *((_QWORD *)a2 + 10);
+  *(_QWORD *)&v14 = *(_QWORD *)&a2->lfFaceName[26];
   *(_OWORD *)&v22.lfFaceName[18] = v15;
   *(_QWORD *)&v22.lfFaceName[26] = v14;
   FontIndirectW = (struct HLFONT__ *)GreCreateFontIndirectW((__int128 *)&v22.lfHeight);
   if ( FontIndirectW )
   {
     memset_0(&v22, 0, sizeof(v22));
-    if ( (unsigned int)GreExtGetObjectW(FontIndirectW, 92, (__int64)&v22) && v22.lfHeight == *(_DWORD *)a2 )
+    if ( (unsigned int)GreExtGetObjectW(FontIndirectW, 92, (__int64)&v22) && v22.lfHeight == a2->lfHeight )
     {
       LOBYTE(v17) = 10;
       HmgSetOwner((__int64)FontIndirectW, 0LL, v17);

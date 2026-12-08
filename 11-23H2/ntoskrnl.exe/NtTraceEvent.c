@@ -462,7 +462,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
   v43 = *((_BYTE *)Fields + 44);
   *(_OWORD *)Object = *(_OWORD *)TraceHandle;
   CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
-  GuidEntryByGuid = EtwpFindGuidEntryByGuid(CurrentServerSiloGlobals[108], Object, 0);
+  GuidEntryByGuid = EtwpFindGuidEntryByGuid(CurrentServerSiloGlobals[108], (GUID *)Object, 0);
   v25 = GuidEntryByGuid;
   if ( GuidEntryByGuid )
   {

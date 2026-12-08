@@ -19,9 +19,23 @@ void __fastcall WPP_IFR_SF_qqdq(
         int globals_0,
         const void *level)
 {
-  if ( (word_1C009FD34 & 0x800) != 0 && unk_1C009FD31 >= 4u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x800) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 4u )
   {
-    FxWmiTraceMessage(unk_1C009FD20, 43LL, _a2, _a1, &_a3, 8LL, &_a4, 8LL, &globals_0, 4LL, &level, 8LL, 0LL);
+    FxWmiTraceMessage(
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
+      43LL,
+      _a2,
+      _a1,
+      &_a3,
+      8LL,
+      &_a4,
+      8LL,
+      &globals_0,
+      4LL,
+      &level,
+      8LL,
+      0LL);
   }
   FxIFR(globals, 4u, 0xCu, _a2, _a1, &_a3, 8LL, &_a4, 8LL, &globals_0, 4LL, &level, 8LL, 0LL);
 }

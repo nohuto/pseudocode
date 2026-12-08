@@ -22,7 +22,7 @@ __int128 *__fastcall RtlpGetCodePageData(__int64 a1)
     LOBYTE(a1) = (_DWORD)a1 == 1;
     if ( RtlpIsUtf8Process(a1) )
     {
-      return &Utf8TableInfo;
+      return (__int128 *)&Utf8TableInfo;
     }
   }
   _InterlockedOr(v4, 0);
@@ -34,7 +34,7 @@ __int128 *__fastcall RtlpGetCodePageData(__int64 a1)
   result = (__int128 *)(CurrentServerSiloGlobals + 1128);
   if ( v1 != 1 && v1 != *(unsigned __int16 *)result )
   {
-    return &Utf8TableInfo;
+    return (__int128 *)&Utf8TableInfo;
   }
   return result;
 }

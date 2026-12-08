@@ -14,36 +14,34 @@ void __fastcall DestroyCacheDCEntries(__int64 a1, __int64 a2, __int64 a3)
   __int64 UserSessionState; // rax
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  __int64 *v9; // rbx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 *v15; // rdi
-  __int64 v16; // rax
+  __int64 v7; // rdx
+  __int64 *v8; // rbx
+  __int64 v9; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  __int64 *v13; // rdi
+  __int64 v14; // rax
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   GreLockVisRgn(*(_QWORD *)(*(_QWORD *)(UserSessionState + 44480) + 48LL));
-  v8 = *(_QWORD *)(W32GetUserSessionState(v6, v5, v7) + 44480);
-  v9 = *(__int64 **)(v8 + 24);
-  v12 = *(_QWORD *)(W32GetUserSessionState(v10, v8, v11) + 44480) + 24LL;
-  if ( v9 != (__int64 *)v12 )
+  v7 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 44480);
+  v8 = *(__int64 **)(v7 + 24);
+  v10 = *(_QWORD *)(W32GetUserSessionState(v9, v7) + 44480) + 24LL;
+  if ( v8 != (__int64 *)v10 )
   {
     do
     {
-      v15 = (__int64 *)*v9;
-      if ( a1 == v9[7] && (v9[6] & 0x80000002) == 2 )
+      v13 = (__int64 *)*v8;
+      if ( a1 == v8[7] && (v8[6] & 0x80000002) == 2 )
       {
-        DestroyCacheDC(v9, v9[2], v14);
+        DestroyCacheDC(v8, v8[2], v12);
       }
-      v9 = v15;
-      v13 = *(_QWORD *)(W32GetUserSessionState(v13, v12, v14) + 44480) + 24LL;
+      v8 = v13;
+      v11 = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 44480) + 24LL;
     }
-    while ( v15 != (__int64 *)v13 );
+    while ( v13 != (__int64 *)v11 );
   }
-  v16 = W32GetUserSessionState(v13, v12, v14);
-  GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v16 + 44480) + 48LL));
+  v14 = W32GetUserSessionState(v11, v10);
+  GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v14 + 44480) + 48LL));
 }

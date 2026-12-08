@@ -41,7 +41,7 @@ __int64 __fastcall HolographicPositioner::_CloseView(HolographicPositioner *this
   {
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    v12 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this + 8, &v19);
+    v12 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this + 1, &v19);
     v10 = IUnknown_QueryService(*v12, &stru_1807EBFC0, &GUID_103231ae_04cb_4e5e_b63d_e3ce47cd0f0a, &ppvOut);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v19);
     if ( (v10 & 0x80000000) == 0 )

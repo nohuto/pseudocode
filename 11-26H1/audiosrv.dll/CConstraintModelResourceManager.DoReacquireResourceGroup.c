@@ -90,17 +90,12 @@ __int64 __fastcall CConstraintModelResourceManager::DoReacquireResourceGroup(
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
     (__int64)v23,
     (_RTL_CRITICAL_SECTION *)this + 2);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v18 = *((_DWORD *)a3 + 118);
-    WPP_SF_dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x18u,
-      (__int64)&WPP_a5774a8bafb0327b6b857065801df2a8_Traceguids,
-      -1,
-      v18);
+    WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_a5774a8bafb0327b6b857065801df2a8_Traceguids, -1, v18);
   }
   if ( !*((_DWORD *)a3 + 118) )
   {
@@ -207,13 +202,13 @@ LABEL_19:
   }
 LABEL_24:
   wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)a3 + 58);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(v19) = EndpointCharacteristics;
     LODWORD(v17) = *((_DWORD *)a3 + 118);
-    WPP_SF_ddD(*((_QWORD *)WPP_GLOBAL_Control + 2), v14, v15, v7, v17, v19);
+    WPP_SF_ddD(WPP_GLOBAL_Control->Logger, v14, v15, v7, v17, v19);
   }
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v24);
   EndpointInfo::~EndpointInfo((EndpointInfo *)&v26);

@@ -29,7 +29,7 @@ __int64 __fastcall CFilePickerController::ProvideSaveFile(
   HWND phwnd; // [rsp+30h] [rbp+8h] BYREF
 
   v6 = (_QWORD *)((char *)this + 184);
-  Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)this + 23, (__int64)a2);
+  Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)this + 23, a2);
   if ( !*v6 )
   {
     phwnd = 0LL;
@@ -60,7 +60,7 @@ __int64 __fastcall CFilePickerController::ProvideSaveFile(
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&phwnd);
     return v9;
   }
-  Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)this + 35, (__int64)a2);
+  Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)this + 35, a2);
   if ( a3 )
   {
     phwnd = (HWND)((char *)this + 1048);

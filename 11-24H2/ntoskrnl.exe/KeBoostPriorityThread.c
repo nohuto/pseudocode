@@ -134,7 +134,7 @@ char __fastcall KeBoostPriorityThread(struct _KTHREAD *a1, int a2)
           }
           _enable();
         }
-        v24 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)a1);
+        v24 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(a1);
         if ( (*((_DWORD *)&a1->0 + 1) & 0x20) != 0 )
         {
           _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, 5u);

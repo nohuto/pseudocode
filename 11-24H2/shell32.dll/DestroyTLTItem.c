@@ -13,9 +13,9 @@ __int64 __fastcall DestroyTLTItem(__int64 *p, void *pData)
   unsigned int v3; // edi
   CThumbnailQueueItem **v4; // rbx
 
-  SafeRelease<IViewSettings>(p + 10);
-  SafeRelease<IViewSettings>(p + 13);
-  SafeRelease<IViewSettings>(p + 11);
+  SafeRelease<IViewSettings>((IUnknown *)p + 10);
+  SafeRelease<IViewSettings>((IUnknown *)p + 13);
+  SafeRelease<IViewSettings>((IUnknown *)p + 11);
   v3 = 0;
   v4 = (CThumbnailQueueItem **)(p + 2);
   do

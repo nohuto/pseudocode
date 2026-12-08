@@ -60,7 +60,7 @@ LABEL_7:
   v7 = PoRegisterPowerSettingCallback(
          *((PDEVICE_OBJECT *)this + 27),
          &GUID_MONITOR_POWER_ON,
-         DXGADAPTER::PowerSettingCallback,
+         (PPOWER_SETTING_CALLBACK)DXGADAPTER::PowerSettingCallback,
          this,
          (PVOID *)this + 469);
   if ( v7 < 0 )

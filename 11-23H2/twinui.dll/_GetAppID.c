@@ -21,7 +21,7 @@ __int64 __fastcall _GetAppID(IUnknown *a1, unsigned __int16 **a2)
   FastPropertyStore = _GetFastPropertyStore(a1, &v6);
   if ( FastPropertyStore >= 0 )
   {
-    FastPropertyStore = IPropertyStore_GetString((__int64)v6, (__int64)&PKEY_AppUserModel_ID, a2);
+    FastPropertyStore = IPropertyStore_GetString(v6, (__int64)&PKEY_AppUserModel_ID, a2);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v6);
   return (unsigned int)FastPropertyStore;

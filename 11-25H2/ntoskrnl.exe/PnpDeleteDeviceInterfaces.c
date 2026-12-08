@@ -149,6 +149,6 @@ LABEL_33:
   {
     ExFreePoolWithTag(v4, 0);
   }
-  PnpUnicodeStringToWstrFree(v3, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v3, (UNICODE_STRING *)a1);
   return (unsigned int)MatchingFilteredDeviceInterfaceList;
 }

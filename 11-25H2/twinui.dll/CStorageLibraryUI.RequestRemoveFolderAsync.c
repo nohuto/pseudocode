@@ -33,7 +33,7 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(struct IUnknown *
   int v18; // [rsp+28h] [rbp-41h] BYREF
   __int64 v19; // [rsp+2Ch] [rbp-3Dh]
   __int64 v20; // [rsp+38h] [rbp-31h] BYREF
-  __int64 v21; // [rsp+40h] [rbp-29h]
+  struct IUnknown *v21; // [rsp+40h] [rbp-29h]
   __int64 v22; // [rsp+48h] [rbp-21h] BYREF
   int v23; // [rsp+50h] [rbp-19h]
   __int128 v24; // [rsp+58h] [rbp-11h]
@@ -66,7 +66,7 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(struct IUnknown *
         v20 = 0LL;
         CMarshaledInterface::Marshal(&v20, &GUID_00000000_0000_0000_c000_000000000046, a1, 2);
         v21 = 0LL;
-        if ( !v20 || (v21 = (__int64)&a1[-2], a1 == (struct IUnknown *)16) )
+        if ( !v20 || (v21 = a1 - 2, a1 == (struct IUnknown *)16) )
         {
           ValidatedStorageItem = -2147024882;
         }
@@ -77,7 +77,7 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(struct IUnknown *
           v24 = 0LL;
           v25[0] = v20;
           Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v25);
-          v25[1] = v21;
+          v25[1] = (__int64)v21;
           Windows::Internal::AsyncWindowOperation::AsyncWindowOperation(
             (Windows::Internal::AsyncWindowOperation *)v26,
             (const struct Windows::Internal::AsyncWindowOperation *)&v22);

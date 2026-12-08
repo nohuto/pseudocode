@@ -277,9 +277,9 @@ LABEL_8:
                                                       &v74),
                      ResourceGroupOrderByPriority < 0) )
           {
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+              && WPP_GLOBAL_Control->Level >= 3u )
             {
               std::wstring::c_str((__int64)a3 + 64);
               v39 = EndpointInfo::GetPrintableId(a3);
@@ -291,9 +291,9 @@ LABEL_8:
           }
           else
           {
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
               std::wstring::c_str((__int64)a3 + 64);
               v44 = EndpointInfo::GetPrintableId(a3);
@@ -330,9 +330,9 @@ LABEL_8:
                                              1);
             if ( ResourceGroupOrderByPriority < 0 )
             {
-              if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+                && WPP_GLOBAL_Control->Level >= 3u )
               {
                 std::wstring::c_str((__int64)a3 + 64);
                 v55 = EndpointInfo::GetPrintableId(a3);
@@ -416,9 +416,9 @@ LABEL_8:
                                            &v74);
           if ( ResourceGroupOrderByPriority < 0 )
           {
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+              && WPP_GLOBAL_Control->Level >= 3u )
             {
               std::wstring::c_str((__int64)a3 + 64);
               v30 = EndpointInfo::GetPrintableId(a3);

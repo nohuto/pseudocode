@@ -16,22 +16,22 @@
  *     RtlUShortAdd
  */
 
-__int64 __fastcall IopAllocateUnicodeString(__int64 a1, USHORT a2)
+__int64 __fastcall IopAllocateUnicodeString(UNICODE_STRING *a1, USHORT a2)
 {
-  _WORD *v2; // rdi
+  unsigned __int16 *p_MaximumLength; // rdi
   NTSTATUS v4; // ebx
-  PVOID Pool2; // rax
+  wchar_t *Pool2; // rax
 
-  v2 = (_WORD *)(a1 + 2);
-  *(_WORD *)a1 = 0;
-  v4 = RtlUShortAdd(a2, 2u, (USHORT *)(a1 + 2));
+  p_MaximumLength = &a1->MaximumLength;
+  a1->Length = 0;
+  v4 = RtlUShortAdd(a2, 2u, &a1->MaximumLength);
   if ( v4 >= 0 )
   {
-    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned __int16)*v2, 'uspP');
-    *(_QWORD *)(a1 + 8) = Pool2;
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, *p_MaximumLength, 'uspP');
+    a1->Buffer = Pool2;
     if ( !Pool2 )
     {
-      *v2 = 0;
+      *p_MaximumLength = 0;
       return (unsigned int)-1073741670;
     }
   }

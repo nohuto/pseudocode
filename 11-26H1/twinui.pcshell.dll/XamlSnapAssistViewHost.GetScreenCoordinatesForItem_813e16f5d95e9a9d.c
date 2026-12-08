@@ -19,9 +19,9 @@ float *__fastcall XamlSnapAssistViewHost::GetScreenCoordinatesForItem(
         __int64 (__fastcall ****a3)(_QWORD, __int64, __int64 *))
 {
   float *v4; // rbx
-  __int64 v6; // rdi
-  __int64 v7; // rsi
-  __int64 v8; // rdi
+  struct IUnknown *v6; // rdi
+  struct IUnknown *v7; // rsi
+  struct IUnknown *v8; // rdi
   HWND v9; // rax
   float y; // xmm3_4
   float v11; // xmm2_4
@@ -32,8 +32,8 @@ float *__fastcall XamlSnapAssistViewHost::GetScreenCoordinatesForItem(
   float v17; // [rsp+28h] [rbp-60h]
   float v18; // [rsp+2Ch] [rbp-5Ch]
   float *v19; // [rsp+30h] [rbp-58h]
-  __int64 v20; // [rsp+38h] [rbp-50h]
-  __int64 v21; // [rsp+40h] [rbp-48h]
+  struct IUnknown *v20; // [rsp+38h] [rbp-50h]
+  struct IUnknown *v21; // [rsp+40h] [rbp-48h]
   tagPOINT Points; // [rsp+48h] [rbp-40h] BYREF
   int v23; // [rsp+50h] [rbp-38h]
   int v24; // [rsp+54h] [rbp-34h]
@@ -44,19 +44,19 @@ float *__fastcall XamlSnapAssistViewHost::GetScreenCoordinatesForItem(
   *(_OWORD *)a2 = 0LL;
   try
   {
-    v6 = __abi_winrt_cast_to(
-           0,
-           *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 152),
-           (__int64)&_uuidof__AVSnapAssist_Switcher_Experiences_ComposableShell_WindowsInternal__);
-    v7 = __abi_winrt_ptr_ctor(v6);
+    v6 = (struct IUnknown *)__abi_winrt_cast_to(
+                              0,
+                              *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 152),
+                              (__int64)&_uuidof__AVSnapAssist_Switcher_Experiences_ComposableShell_WindowsInternal__);
+    v7 = (struct IUnknown *)__abi_winrt_ptr_ctor(v6);
     v20 = v7;
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);
-    v8 = to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItem>(a3);
+    v8 = (struct IUnknown *)to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItem>(a3);
     v21 = v8;
     WindowsInternal::ComposableShell::Experiences::Switcher::__ISnapAssistPublicNonVirtuals::GetItemLocationForAnimation(
-      v7,
+      (__int64)v7,
       (__int64)&v15,
-      v8);
+      (__int64)v8);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v8);
     Points.x = (int)v15;
     Points.y = (int)v16;

@@ -58,7 +58,7 @@ __int64 __fastcall PpmIdleSnapConcurrencyIdleTime(PKSPIN_LOCK SpinLock, _QWORD *
       while ( v14 != (_DWORD)result );
       if ( (result & 0x200000) != 0 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();

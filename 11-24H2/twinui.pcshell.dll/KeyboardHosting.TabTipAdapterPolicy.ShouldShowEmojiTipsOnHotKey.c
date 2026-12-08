@@ -16,7 +16,7 @@ __int64 __fastcall KeyboardHosting::TabTipAdapterPolicy::ShouldShowEmojiTipsOnHo
   unsigned __int8 v3; // r11
   void *v5[4]; // [rsp+20h] [rbp-38h] BYREF
 
-  std::wstring::wstring((__int64)v5, (__int64)this + 672);
+  std::wstring::wstring((__int64)v5, (_RTL_CRITICAL_SECTION *)((char *)this + 672));
   if ( std::wstring::_Equal((char *)v5, (char *)L"Chrome")
     || std::wstring::_Equal((char *)v5, (char *)L"MSEdge")
     || std::wstring::_Equal((char *)v5, (char *)L"MSEdgeDev") )

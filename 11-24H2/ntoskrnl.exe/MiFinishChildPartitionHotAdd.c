@@ -62,7 +62,7 @@ int __fastcall MiFinishChildPartitionHotAdd(__int64 a1, unsigned __int64 *a2)
           v9 = i;
         }
       }
-      RtlAvlRemoveNode(a2, v8);
+      RtlAvlRemoveNode((struct _LIST_ENTRY *)a2, v8);
       v11 = RtlNumberOfSetBitsEx((__int64 *)(v8 + 32));
       v12 = ExAcquireSpinLockExclusive(v6);
       v13 = MiMergePageNodes(a1, v8, 0LL);

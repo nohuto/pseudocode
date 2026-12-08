@@ -52,7 +52,7 @@ __int64 __fastcall CEmptyRegionDrawListBrush::Initialize(
   __int64 v28; // rcx
   bool (__fastcall *v29)(__int64, int); // rax
   bool v30; // al
-  __int64 v31; // rdx
+  const struct D2D_RECT_F *v31; // rdx
   FastRegion::CRegion **ContentRegion; // rax
   struct IBitmapResource *StockTransparentBitmap; // rax
   CSurfaceDrawListBrush *v35; // rcx
@@ -173,7 +173,8 @@ __int64 __fastcall CEmptyRegionDrawListBrush::Initialize(
     }
     if ( v30 )
     {
-      v31 = (*((_QWORD *)this + 9) + 552LL) & -(__int64)(*(_BYTE *)(*((_QWORD *)this + 9) + 569LL) != 0);
+      v31 = (const struct D2D_RECT_F *)((*((_QWORD *)this + 9) + 552LL) & -(__int64)(*(_BYTE *)(*((_QWORD *)this + 9)
+                                                                                              + 569LL) != 0));
       if ( v31 )
       {
         *(_OWORD *)v39 = *(_OWORD *)CMilRectLFromD2D_RECT_F((int *)v39, v31);

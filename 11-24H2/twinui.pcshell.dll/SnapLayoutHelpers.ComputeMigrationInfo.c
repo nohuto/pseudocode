@@ -14,20 +14,20 @@
 
 __int64 __fastcall SnapLayoutHelpers::ComputeMigrationInfo(
         __int64 a1,
-        _DWORD *a2,
+        struct tagRECT *a2,
         int *a3,
-        unsigned int *a4,
+        struct tagRECT *a4,
         unsigned int nNumerator)
 {
   int v9; // ebx
   __int128 v10; // xmm6
   int v11; // r15d
   int v12; // esi
-  int v13; // edi
+  LONG v13; // edi
   int v14; // r8d
   int v15; // edx
   int v16; // ecx
-  int v17; // ebx
+  LONG v17; // ebx
   int v18; // r8d
   int v19; // edx
   int v20; // ecx
@@ -43,7 +43,7 @@ __int64 __fastcall SnapLayoutHelpers::ComputeMigrationInfo(
   v10 = 0LL;
   v11 = SnapLayoutHelpers::DetermineSnapRegionFromMonitorWorkArea(a2, a3, v9);
   v27 = 0LL;
-  SnapLayoutHelpers::HandleMigrationRotation((__int64)&v28, v11, a2, a3, a4, v9, 0LL);
+  SnapLayoutHelpers::HandleMigrationRotation((__int64)&v28, v11, a2, a3, (unsigned int *)a4, v9, 0LL);
   v12 = 3;
   if ( !Geometry::CRect::IsEmpty((Geometry::CRect *)&v28) )
   {
@@ -52,7 +52,7 @@ __int64 __fastcall SnapLayoutHelpers::ComputeMigrationInfo(
   }
   if ( v11 != 9 )
   {
-    if ( v11 != 10 || (unsigned int)MulDiv(a4[3] - a4[1], 96, nNumerator) >= 0x738 )
+    if ( v11 != 10 || (unsigned int)MulDiv(a4->bottom - a4->top, 96, nNumerator) >= 0x738 )
     {
       goto LABEL_4;
     }
@@ -65,20 +65,20 @@ LABEL_7:
     goto LABEL_7;
   }
 LABEL_4:
-  v13 = *a4 + MulDiv(*a2 - *a3, a4[2] - *a4, a3[2] - *a3);
+  v13 = a4->left + MulDiv(a2->left - *a3, a4->right - a4->left, a3[2] - *a3);
   v14 = a3[3] - a3[1];
-  v15 = a4[3] - a4[1];
-  v16 = a2[1] - a3[1];
+  v15 = a4->bottom - a4->top;
+  v16 = a2->top - a3[1];
   LODWORD(v27) = v13;
-  v17 = a4[1] + MulDiv(v16, v15, v14);
+  v17 = a4->top + MulDiv(v16, v15, v14);
   v18 = a3[2] - *a3;
-  v19 = a4[2] - *a4;
-  v20 = a2[2] - *a2;
+  v19 = a4->right - a4->left;
+  v20 = a2->right - a2->left;
   DWORD1(v27) = v17;
   v21 = MulDiv(v20, v19, v18);
   v22 = a3[3] - a3[1];
-  v23 = a4[3] - a4[1];
-  v24 = a2[3] - a2[1];
+  v23 = a4->bottom - a4->top;
+  v24 = a2->bottom - a2->top;
   DWORD2(v27) = v13 + v21;
   HIDWORD(v27) = v17 + MulDiv(v24, v23, v22);
   v25 = SnapLayoutHelpers::DetermineExtendRectFlagsFromRegion(v11);

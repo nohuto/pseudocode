@@ -80,7 +80,7 @@ void __fastcall SnapAssistState::InitializeViewModel(__int64 a1, __int64 a2, __i
   pExceptionObject[0] = a1 + 72;
   pExceptionObject[1] = &v19;
   EnumWindows(
-    EnumWindowsHelpers::LambdaEnumWindowsProc__lambda_e153033c267a3414dd193f619d51719c___,
+    (WNDENUMPROC)EnumWindowsHelpers::LambdaEnumWindowsProc__lambda_e153033c267a3414dd193f619d51719c___,
     (LPARAM)pExceptionObject);
   v12 = *(char **)(a1 + 56);
   for ( j = *(_DWORD **)(a1 + 48); j != (_DWORD *)v12 && j[6] != 2; j += 8 )

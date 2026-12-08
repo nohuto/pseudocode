@@ -23,7 +23,7 @@ NTSTATUS IoIncrementKeepAliveCount(PFILE_OBJECT FileObject, PEPROCESS Process)
 
   v10 = 0;
   v11 = 0LL;
-  v4 = IopAdjustFileObjectKeepAliveCount((__int64)FileObject, (__int64)Process, 1, &v10, &v11);
+  v4 = IopAdjustFileObjectKeepAliveCount(FileObject, (__int64)Process, 1, &v10, &v11);
   if ( v4 >= 0 && v10 == 1 )
   {
     if ( KeGetCurrentIrql() == 2 )

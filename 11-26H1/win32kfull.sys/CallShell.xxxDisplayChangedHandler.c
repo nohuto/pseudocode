@@ -22,7 +22,7 @@ bool __fastcall CallShell::xxxDisplayChangedHandler(CallShell *this, struct _SYN
   unsigned int v7; // esi
   __int64 UserSessionState; // rax
   char v10; // bl
-  struct tagWND *v11; // r15
+  _SLIST_HEADER **v11; // r15
   __int64 v12; // rax
   struct tagWND *v13; // rdx
   __int64 v14; // rbx
@@ -35,9 +35,9 @@ bool __fastcall CallShell::xxxDisplayChangedHandler(CallShell *this, struct _SYN
   __int64 v21; // rax
   __int64 v22; // [rsp+20h] [rbp-78h]
   ULONG_PTR BugCheckParameter3[9]; // [rsp+50h] [rbp-48h] BYREF
-  char v24; // [rsp+A8h] [rbp+10h]
-  __int64 v25; // [rsp+B0h] [rbp+18h] BYREF
-  struct tagWND *v26; // [rsp+B8h] [rbp+20h]
+  char v25; // [rsp+A8h] [rbp+10h]
+  __int64 v26; // [rsp+B0h] [rbp+18h] BYREF
+  struct tagWND *v27; // [rsp+B8h] [rbp+20h]
 
   v2 = 0;
   v3 = 0;
@@ -69,8 +69,8 @@ bool __fastcall CallShell::xxxDisplayChangedHandler(CallShell *this, struct _SYN
     }
     if ( i[680] )
     {
-      v26 = *(struct tagWND **)(i[1] + 184LL);
-      if ( v26 )
+      v27 = *(struct tagWND **)(i[1] + 184LL);
+      if ( v27 )
       {
         break;
       }
@@ -83,33 +83,42 @@ bool __fastcall CallShell::xxxDisplayChangedHandler(CallShell *this, struct _SYN
   {
     v10 = 0;
   }
-  v24 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  v25 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
     v12 = W32GetUserSessionState(WPP_GLOBAL_Control, i);
-    v11 = v26;
+    v11 = (_SLIST_HEADER **)v27;
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,
       v10,
-      v24,
+      v25,
       *(void **)(v12 + 70528),
       4u,
       7u,
       0x28u,
       (GUID *)&WPP_18cc7ebaf86e32d8cec05f14885981bd_Traceguids,
-      v26);
+      v27);
   }
   else
   {
-    v11 = v26;
+    v11 = (_SLIST_HEADER **)v27;
   }
-  v25 = 0LL;
+  v26 = 0LL;
   Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v11);
-  v13 = (struct tagWND *)xxxSendTransformableMessageTimeout(v11, 0x344u, 2, 200, (__int64)&v25, 1, 1);
-  v26 = v13;
+  v13 = (struct tagWND *)xxxSendTransformableMessageTimeout(
+                           v11,
+                           836LL,
+                           0LL,
+                           (void **)this,
+                           2u,
+                           0xC8u,
+                           (unsigned __int64 *)&v26,
+                           1,
+                           1);
+  v27 = v13;
   if ( v13 )
   {
-    v14 = v25;
+    v14 = v26;
   }
   else
   {
@@ -134,7 +143,7 @@ bool __fastcall CallShell::xxxDisplayChangedHandler(CallShell *this, struct _SYN
         (GUID *)&WPP_18cc7ebaf86e32d8cec05f14885981bd_Traceguids);
     }
     v14 = 0LL;
-    v25 = 0LL;
+    v26 = 0LL;
   }
   v3 = v14 == 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -164,7 +173,7 @@ bool __fastcall CallShell::xxxDisplayChangedHandler(CallShell *this, struct _SYN
       v18);
   }
   Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, (__int64)v13);
-  LOBYTE(v2) = v26 != 0LL;
+  LOBYTE(v2) = v27 != 0LL;
 LABEL_10:
   TraceLoggingDisplayChangedHandler(v7, v2, v3, 0LL);
   return v3;

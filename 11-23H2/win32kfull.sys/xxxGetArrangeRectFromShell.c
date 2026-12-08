@@ -151,7 +151,7 @@ LABEL_55:
   }
   else
   {
-    FrameBoundsOverlapInfo = GetFrameBoundsOverlapInfo((_DWORD *)(v14 + 44), (_DWORD *)a4, 1);
+    FrameBoundsOverlapInfo = GetFrameBoundsOverlapInfo((struct tagRECT *)(v14 + 44), (struct tagRECT *)a4, 1);
     v19 = ArrangementStyleFromOverlap(FrameBoundsOverlapInfo);
     if ( v19 )
     {

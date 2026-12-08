@@ -44,7 +44,7 @@ NTSTATUS __fastcall VidSchDdiNotifyInterrupt(__int64 a1, int *a2, __int64 a3)
   {
     v19 = 0;
   }
-  ((void (__fastcall *)(int *, __int64))DxgCoreInterface[82])(&v17, 4015LL);
+  ((void (__fastcall *)(int *, __int64, __int64))DxgCoreInterface[82])(&v17, 4015LL, a3);
   if ( (DpiGetSchedulerCallbackState(a1) & 2) != 0 )
   {
     DxgAdapter = DpiGetDxgAdapter(a1);

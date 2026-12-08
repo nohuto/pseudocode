@@ -29,7 +29,7 @@ __int64 __fastcall CSyncIntegrationManager::_QueueBackgroundWork(CSyncIntegratio
   DWORD v15; // [rsp+20h] [rbp-10h] BYREF
   void *v16; // [rsp+28h] [rbp-8h]
   __int64 v17; // [rsp+50h] [rbp+20h] BYREF
-  __int64 v18; // [rsp+58h] [rbp+28h] BYREF
+  struct _GUID v18; // [rsp+58h] [rbp+28h] BYREF
 
   v1 = (void *)*((_QWORD *)this + 22);
   v3 = 0;

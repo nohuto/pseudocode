@@ -46,7 +46,7 @@ void RtlUnwindEx(
   void *v15; // rsp
   __int64 v16; // rax
   void *v17; // rsp
-  PCONTEXT v18; // r12
+  _CONTEXT *v18; // r12
   PCONTEXT v19; // rdi
   _UNWIND_HISTORY_TABLE *v20; // rcx
   _CONTEXT_EX *v21; // rbx
@@ -68,7 +68,7 @@ void RtlUnwindEx(
   ULONG v37; // ecx
   BOOL *v38; // r8
   PRUNTIME_FUNCTION v39; // rax
-  PCONTEXT v40; // rbx
+  _CONTEXT *v40; // rbx
   int v41; // [rsp+50h] [rbp+0h] BYREF
   ULONG ContextLength[2]; // [rsp+58h] [rbp+8h] BYREF
   ULONG_PTR BugCheckParameter1; // [rsp+60h] [rbp+10h] BYREF
@@ -213,7 +213,7 @@ LABEL_66:
           2,
           v21,
           (CDirectFnEnt *)v55,
-          (__int64)v18,
+          v18,
           0LL,
           &HandlerData,
           (__int64 *)&BugCheckParameter1,
@@ -366,7 +366,7 @@ LABEL_65:
             2,
             ContextEx,
             (CDirectFnEnt *)v55,
-            (__int64)v40,
+            v40,
             0LL,
             &HandlerData,
             (__int64 *)&BugCheckParameter1,

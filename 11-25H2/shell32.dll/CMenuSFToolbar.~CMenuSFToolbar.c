@@ -25,7 +25,7 @@ void __fastcall CMenuSFToolbar::~CMenuSFToolbar(CMenuSFToolbar *this)
   *((_QWORD *)this + 47) = &CMenuSFToolbar::`vftable'{for `IWinEventHandler's `CMenuToolbarBase'};
   *((_QWORD *)this + 48) = &CMenuSFToolbar::`vftable'{for `IObjectWithSite'};
   *((_QWORD *)this + 45) = 0LL;
-  SafeRelease<IViewSettings>((__int64 *)this + 65);
+  SafeRelease<IViewSettings>((IUnknown *)this + 65);
   v3 = (HKEY)*((_QWORD *)this + 63);
   if ( v3 )
   {

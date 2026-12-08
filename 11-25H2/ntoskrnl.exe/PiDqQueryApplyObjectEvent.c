@@ -52,7 +52,7 @@ char __fastcall PiDqQueryApplyObjectEvent(__int64 a1, __int64 a2)
   char **v34; // rdi
   PVOID v35; // rbx
   bool v36; // r13
-  char **v37; // rdx
+  __int64 v37; // rdx
   char v38; // cl
   char v39; // bl
   __int64 v40; // rbx
@@ -161,7 +161,7 @@ LABEL_58:
       LOBYTE(v24) = PiDqQueryUnlock(a1);
       return v24;
     }
-    v37 = v34;
+    v37 = (__int64)v34;
     if ( (v24 & 1) == 0 )
     {
       if ( !v8 )
@@ -169,7 +169,7 @@ LABEL_58:
         v38 = v36;
         goto LABEL_52;
       }
-      v37 = (char **)(a2 + 8);
+      v37 = a2 + 8;
     }
     v40 = a1 + 24;
     v41 = *(_QWORD *)(a1 + 24);
@@ -186,7 +186,7 @@ LABEL_58:
         v51 = *(const wchar_t **)(v41 + 32);
         v38 = 0;
         LOBYTE(v65) = 0;
-        v34 = v37;
+        v34 = (char **)v37;
         if ( !*v51 )
         {
           goto LABEL_53;
@@ -279,7 +279,10 @@ LABEL_104:
     if ( *(_QWORD *)(*(_QWORD *)v40 + 88LL) )
     {
       v34 = (char **)(a2 + 8);
-      LODWORD(v24) = PiDqQueryEvaluateFilter(a1, *(_QWORD *)(*(_QWORD *)(a2 + 8) + 16LL), (bool *)&v65);
+      LODWORD(v24) = PiDqQueryEvaluateFilter(
+                       (struct _SECURITY_SUBJECT_CONTEXT *)a1,
+                       *(_QWORD *)(*(_QWORD *)(a2 + 8) + 16LL),
+                       (bool *)&v65);
       AddObjectToResultSet = v24;
       if ( (_DWORD)v24 == -1073741772 )
       {

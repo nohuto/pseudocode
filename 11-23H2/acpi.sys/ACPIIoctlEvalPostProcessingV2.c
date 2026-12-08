@@ -9,19 +9,19 @@
  *     ACPIIoctlCalculateOutputBufferV2
  */
 
-__int64 __fastcall ACPIIoctlEvalPostProcessingV2(_QWORD *a1, __int64 a2, char a3)
+__int64 __fastcall ACPIIoctlEvalPostProcessingV2(_IRP *a1, __int64 a2, char a3)
 {
   unsigned __int64 v3; // r14
-  unsigned int v7; // edi
+  unsigned int Length; // edi
   int v8; // eax
   unsigned int v9; // edx
-  _DWORD *v10; // rcx
+  _IRP *MasterIrp; // rcx
   int v12; // [rsp+50h] [rbp+8h] BYREF
   int v13; // [rsp+68h] [rbp+20h] BYREF
 
   v3 = 0LL;
-  v7 = *(_DWORD *)(a1[23] + 8LL);
-  if ( v7 && (v12 = 0, v13 = 0, (int)ACPIIoctlCalculateOutputBufferSizeV2(a2, &v12, &v13, a3, 1) >= 0) )
+  Length = a1->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length;
+  if ( Length && (v12 = 0, v13 = 0, (int)ACPIIoctlCalculateOutputBufferSizeV2(a2, &v12, &v13, a3, 1) >= 0) )
   {
     v8 = v12 + 12;
     v9 = v12 + 12;
@@ -30,28 +30,28 @@ __int64 __fastcall ACPIIoctlEvalPostProcessingV2(_QWORD *a1, __int64 a2, char a3
       v8 = 24;
       v9 = 24;
     }
-    if ( v7 >= 0x18 )
+    if ( Length >= 0x18 )
     {
-      v10 = (_DWORD *)a1[3];
-      v10[1] = v8;
-      v3 = (unsigned __int64)(v10 + 3);
-      v10[2] = v13;
-      *v10 = 1265591617;
+      MasterIrp = a1->AssociatedIrp.MasterIrp;
+      *(_DWORD *)&MasterIrp->AllocationProcessorNumber = v8;
+      v3 = (unsigned __int64)&MasterIrp->MdlAddress + 4;
+      LODWORD(MasterIrp->MdlAddress) = v13;
+      *(_DWORD *)&MasterIrp->Type = 1265591617;
     }
-    if ( v9 > v7 )
+    if ( v9 > Length )
     {
-      a1[7] = 24LL;
+      a1->IoStatus.Information = 24LL;
       return 2147483653LL;
     }
-    a1[7] = v9;
+    a1->IoStatus.Information = v9;
     if ( (int)ACPIIoctlCalculateOutputBufferV2(a2, v3, a3, 1) < 0 )
     {
-      a1[7] = 0LL;
+      a1->IoStatus.Information = 0LL;
     }
   }
   else
   {
-    a1[7] = 0LL;
+    a1->IoStatus.Information = 0LL;
   }
   return 0LL;
 }

@@ -33,7 +33,7 @@ __int64 __fastcall newpathalloc(__int64 a1)
   __int64 v14; // [rsp+120h] [rbp+77h] BYREF
   SIZE_T v15; // [rsp+128h] [rbp+7Fh] BYREF
 
-  v1 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v1 = *(_QWORD *)(SGDGetSessionState() + 24);
   v9[0] = *(HSEMAPHORE *)(v1 + 6040);
   EngAcquireSemaphore(v9[0]);
   Pool2 = *(_QWORD *)(v1 + 6048);

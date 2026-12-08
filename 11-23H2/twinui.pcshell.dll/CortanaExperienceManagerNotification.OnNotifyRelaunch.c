@@ -14,7 +14,7 @@
 RTL_SRWLOCK *__fastcall CortanaExperienceManagerNotification::OnNotifyRelaunch(__int64 a1, __int128 *a2)
 {
   RTL_SRWLOCK *result; // rax
-  volatile int *v3; // rbx
+  RTL_SRWLOCK *v3; // rbx
   _QWORD v4[2]; // [rsp+20h] [rbp-20h] BYREF
   __int128 v5; // [rsp+30h] [rbp-10h] BYREF
   volatile signed __int32 *v6; // [rsp+50h] [rbp+10h] BYREF
@@ -24,7 +24,7 @@ RTL_SRWLOCK *__fastcall CortanaExperienceManagerNotification::OnNotifyRelaunch(_
   result = *(RTL_SRWLOCK **)(a1 + 48);
   if ( result )
   {
-    v3 = (volatile int *)&result[48];
+    v3 = result + 48;
     v5 = *a2;
     v8 = result;
     v6 = 0LL;
@@ -38,7 +38,7 @@ RTL_SRWLOCK *__fastcall CortanaExperienceManagerNotification::OnNotifyRelaunch(_
       Microsoft::WRL::InvokeTraits<2>::InvokeDelegates<_lambda_6e2eae28c705e5e7d1064a19fc6e3f29_,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,Windows::Foundation::Rect>>(
         v4,
         v6,
-        (RTL_SRWLOCK *)v3);
+        v3);
     }
     return (RTL_SRWLOCK *)Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v6);
   }

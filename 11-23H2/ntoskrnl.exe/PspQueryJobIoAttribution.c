@@ -6,7 +6,7 @@
  *     IoDiskIoAttributionQuery
  */
 
-__int64 __fastcall PspQueryJobIoAttribution(__int64 a1, __int64 a2)
+__int64 __fastcall PspQueryJobIoAttribution(PEJOB a1, __int64 a2)
 {
   unsigned int v2; // ebx
   __int64 v4; // rax
@@ -22,9 +22,9 @@ __int64 __fastcall PspQueryJobIoAttribution(__int64 a1, __int64 a2)
   v9 = 0LL;
   v10 = 0LL;
   v11 = 0LL;
-  if ( *(_DWORD *)(a1 + 1560) )
+  if ( a1->DiskIoAttributionUserRefCount )
   {
-    IoDiskIoAttributionQuery(*(_QWORD *)(a1 + 1568), &v8, &v10);
+    IoDiskIoAttributionQuery((__int64)a1->DiskIoAttributionContext, &v8, &v10);
     v4 = *((_QWORD *)&v9 + 1);
     *(_QWORD *)(a2 + 24) = *((_QWORD *)&v8 + 1);
     *(_QWORD *)(a2 + 32) = v9;

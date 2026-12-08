@@ -14,7 +14,7 @@ __int64 __fastcall std::_Ref_count_obj2<KeyboardHosting::ShellViewCoordinatorHan
         __int64 a1,
         int *a2)
 {
-  __int64 *v3; // rbx
+  RTL_SRWLOCK *v3; // rbx
   __int64 *v4; // rax
   int v6; // [rsp+30h] [rbp+8h] BYREF
   char v7; // [rsp+38h] [rbp+10h] BYREF
@@ -23,7 +23,7 @@ __int64 __fastcall std::_Ref_count_obj2<KeyboardHosting::ShellViewCoordinatorHan
   *(_DWORD *)(a1 + 8) = 1;
   *(_DWORD *)(a1 + 12) = 1;
   *(_QWORD *)a1 = &std::_Ref_count_obj2<KeyboardHosting::ShellViewCoordinatorHandler>::`vftable';
-  v3 = (__int64 *)(a1 + 16);
+  v3 = (RTL_SRWLOCK *)(a1 + 16);
   v8 = a1 + 16;
   v6 = *a2;
   *(_QWORD *)(a1 + 16) = 0LL;

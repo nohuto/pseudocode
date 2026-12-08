@@ -18,7 +18,7 @@ unsigned __int64 __fastcall std::vector<unsigned char>::_Insert_range<unsigned c
         __int64 a4)
 {
   unsigned __int64 v8; // r15
-  _BYTE *v9; // r13
+  char *v9; // r13
   char *v10; // rsi
   __int64 v11; // rdx
   unsigned __int64 result; // rax
@@ -29,11 +29,11 @@ unsigned __int64 __fastcall std::vector<unsigned char>::_Insert_range<unsigned c
   unsigned __int64 v17; // rcx
   char *v18; // r14
   char *v19; // r8
-  void *v20; // rcx
+  char *v20; // rcx
   unsigned __int64 v21; // [rsp+20h] [rbp-48h]
 
   v8 = a4 - (_QWORD)a3;
-  v9 = *(_BYTE **)a1;
+  v9 = *(char **)a1;
   v10 = *(char **)(a1 + 8);
   v11 = *(_QWORD *)(a1 + 16);
   result = v11 - (_QWORD)v10;

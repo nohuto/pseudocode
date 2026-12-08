@@ -21,7 +21,7 @@ void __fastcall CarEtwWriteLiveDumpEvent(__int64 a1, __int64 a2, __int64 a3)
   int v9; // [rsp+48h] [rbp-B8h] BYREF
   int v10; // [rsp+4Ch] [rbp-B4h] BYREF
   int v11; // [rsp+50h] [rbp-B0h] BYREF
-  _BYTE v12[32]; // [rsp+60h] [rbp-A0h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v12[2]; // [rsp+60h] [rbp-A0h] BYREF
   int *v13; // [rsp+80h] [rbp-80h]
   __int64 v14; // [rsp+88h] [rbp-78h]
   int *v15; // [rsp+90h] [rbp-70h]
@@ -59,7 +59,13 @@ void __fastcall CarEtwWriteLiveDumpEvent(__int64 a1, __int64 a2, __int64 a3)
       v23 = &v11;
       v22 = 4LL;
       v24 = 4LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E08F10, &dword_140055A64, 0LL, 0LL, 9, v12);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140E08F10,
+        (unsigned __int8 *)&dword_140055A64,
+        0LL,
+        0LL,
+        9u,
+        v12);
     }
     if ( (Microsoft_Windows_Kernel_XDVEnableBits & 4) != 0 )
     {

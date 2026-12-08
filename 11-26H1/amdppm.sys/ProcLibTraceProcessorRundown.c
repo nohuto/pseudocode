@@ -27,7 +27,7 @@ char __fastcall ProcLibTraceProcessorRundown(__int64 a1)
   __int64 v18; // [rsp+80h] [rbp+1Fh]
   int *v19; // [rsp+88h] [rbp+27h]
   __int64 v20; // [rsp+90h] [rbp+2Fh]
-  __int64 v21; // [rsp+98h] [rbp+37h] BYREF
+  _EVENT_DATA_DESCRIPTOR v21; // [rsp+98h] [rbp+37h] BYREF
 
   v15 = 0;
   RequiredSize = 0;

@@ -9,7 +9,7 @@
 
 void TpAlpcUnregisterCompletionList(PTP_ALPC Alpc)
 {
-  if ( !(unsigned int)TppAlpcpValidateAlpc((__int64)Alpc, 0, 1) || (Alpc->Flags & 1) == 0 )
+  if ( !(unsigned int)TppAlpcpValidateAlpc(Alpc, 0, 1) || (Alpc->Flags & 1) == 0 )
   {
     TppRaiseInvalidParameter();
   }

@@ -40,7 +40,7 @@ void __fastcall CDrawListEntryBuilder::~CDrawListEntryBuilder(CDrawListEntryBuil
   volatile signed __int32 *v9; // rbx
   int v10; // ebp
   int v11; // ebp
-  void *(__fastcall *v12)(CDrawListEntry *__hidden, unsigned int); // rax
+  CDrawListCache *(__fastcall *v12)(CDrawListCache *, char); // rax
   char *v13; // rbx
   __int64 v14; // rax
   char *v15; // rbx
@@ -140,7 +140,7 @@ void __fastcall CDrawListEntryBuilder::~CDrawListEntryBuilder(CDrawListEntryBuil
             (__int64)"onecoreuap\\windows\\dwm\\common\\shared\\refcountbase.cpp",
             (const char *)0x8007029CLL);
         }
-        v12 = *(void *(__fastcall **)(CDrawListEntry *__hidden, unsigned int))(*(_QWORD *)v9 + 16LL);
+        v12 = *(CDrawListCache *(__fastcall **)(CDrawListCache *, char))(*(_QWORD *)v9 + 16LL);
         if ( v12 == CDrawListEntry::`scalar deleting destructor' )
         {
           CDrawListEntry::~CDrawListEntry((CDrawListEntry *)v9);
@@ -158,7 +158,7 @@ void __fastcall CDrawListEntryBuilder::~CDrawListEntryBuilder(CDrawListEntryBuil
         }
         else
         {
-          v12((CDrawListEntry *)v9, 1u);
+          v12((CDrawListCache *)v9, 1);
         }
       }
     }

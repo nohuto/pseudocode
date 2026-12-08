@@ -16,7 +16,7 @@ void __fastcall xwil::no_await__ResumeCoro_1_winrt::Windows::Foundation::IAsyncA
         __int64 a2,
         __int64 a3)
 {
-  HINSTANCE__ *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
 
   try
   {

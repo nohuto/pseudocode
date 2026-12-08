@@ -12,19 +12,19 @@ bool __fastcall ShouldTranslateForNavigation(struct IShellItem *a1)
 {
   bool v2; // di
   int v4; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v5[2]; // [rsp+28h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+28h] [rbp-10h] BYREF
 
   v2 = 0;
-  v5[0] = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v5);
-  if ( (int)GetParentAndChildIDListFromItem(a1, (__int64)&GUID_d95a2970_4f52_4ee2_a438_4f1ad881f19f, v5, 0LL) >= 0 )
+  v5.Ptr = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v5);
+  if ( (int)GetParentAndChildIDListFromItem(a1, (__int64)&GUID_d95a2970_4f52_4ee2_a438_4f1ad881f19f, &v5, 0LL) >= 0 )
   {
     v4 = 0;
-    if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v5[0] + 24LL))(v5[0], &v4) >= 0 )
+    if ( (*(int (__fastcall **)(ULONGLONG, int *))(*(_QWORD *)v5.Ptr + 24LL))(v5.Ptr, &v4) >= 0 )
     {
       v2 = (v4 & 1) != 0;
     }
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v5);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v5);
   return v2;
 }

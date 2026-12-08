@@ -51,9 +51,7 @@ __int64 __fastcall LdrpFindKnownDll(
   UnicodeString = v8;
   if ( v8 >= 0 )
   {
-    UnicodeString = LdrpAllocateUnicodeString(
-                      (__int64)Destination,
-                      Source->Length + (unsigned int)LdrpKnownDllPath.Length + 2);
+    UnicodeString = LdrpAllocateUnicodeString(Destination, Source->Length + (unsigned int)LdrpKnownDllPath.Length + 2);
     if ( UnicodeString >= 0 )
     {
       RtlAppendUnicodeStringToString(Destination, &LdrpKnownDllPath);

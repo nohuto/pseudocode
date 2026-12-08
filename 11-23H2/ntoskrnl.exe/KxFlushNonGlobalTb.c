@@ -56,7 +56,7 @@ __int64 __fastcall KxFlushNonGlobalTb(int a1)
       0,
       sizeof(CurrentPrcb->StaticAffinity.KeSyncContextAffinity.8));
     KiCopyAffinityEx(
-      (__int64)&CurrentPrcb->StaticAffinity,
+      &CurrentPrcb->StaticAffinity,
       CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Size,
       &Process->ActiveProcessors.Count);
     KeRemoveProcessorAffinityEx(&CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Count, CurrentPrcb->Number);
@@ -68,26 +68,12 @@ __int64 __fastcall KxFlushNonGlobalTb(int a1)
   if ( !KiKvaShadow )
   {
 LABEL_15:
-    KiIpiSendRequestEx(
-      (__int64)CurrentPrcb,
-      v4,
-      p_Count,
-      0LL,
-      1LL,
-      (void (__fastcall *)(__int64))KiFlushProcessTbWorker,
-      0LL);
+    KiIpiSendRequestEx(CurrentPrcb, v4, p_Count, 0LL, 1LL, (void (__fastcall *)(__int64))KiFlushProcessTbWorker, 0LL);
     goto LABEL_6;
   }
   if ( KxSetTimeStampBusy(&KiTbFlushTimeStamp) )
   {
-    KiIpiSendRequestEx(
-      (__int64)CurrentPrcb,
-      1,
-      0LL,
-      0LL,
-      1LL,
-      (void (__fastcall *)(__int64))KiFlushProcessTbWorker,
-      0LL);
+    KiIpiSendRequestEx(CurrentPrcb, 1, 0LL, 0LL, 1LL, (void (__fastcall *)(__int64))KiFlushProcessTbWorker, 0LL);
     _InterlockedAdd(&KiTbFlushTimeStamp, 1u);
   }
 LABEL_6:
@@ -103,7 +89,7 @@ LABEL_6:
       v11[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(v10);
+        KiRemoveSystemWorkPriorityKick((__int64)v10);
       }
     }
   }

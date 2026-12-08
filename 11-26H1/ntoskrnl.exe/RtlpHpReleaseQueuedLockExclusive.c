@@ -68,7 +68,7 @@ void __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
     }
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v14);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v14);
     }
     __writecr8(v14);
     *(_QWORD *)(a2 + 8) = 0LL;
@@ -151,7 +151,7 @@ void __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
           while ( v30 != v29 );
           if ( (v29 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();
@@ -209,7 +209,7 @@ LABEL_42:
           while ( v32 != v31 );
           if ( (v31 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v27);
+            KiRemoveSystemWorkPriorityKick((__int64)v27);
           }
         }
         _enable();
@@ -223,7 +223,11 @@ LABEL_42:
 LABEL_21:
       if ( (_DWORD)v4 )
       {
-        AutoBoost::KiAbpUnboostThread(*(_QWORD *)(v13 - 48LL * (*(_BYTE *)(v13 + 36) & 0x7F) - 16), v3, v4);
+        AutoBoost::KiAbpUnboostThread(
+          *(volatile signed __int32 **)(v13 - 48LL * (*(_BYTE *)(v13 + 36) & 0x7F) - 16),
+          (__int64)v3,
+          v4,
+          0LL);
       }
     }
     else

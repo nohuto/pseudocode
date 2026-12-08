@@ -170,7 +170,7 @@ __int64 __fastcall DrvEnableMDEV(__int64 a1, int a2, unsigned int a3)
           }
           if ( (int)IsDrvRealizeHalftonePaletteSupported(j, v46, v26, v27) >= 0 )
           {
-            j = *(_QWORD *)(W32GetWin32kBaseApiSetTable(j, v25, v26, v27) + 24);
+            j = *(_QWORD *)(W32GetWin32kBaseApiSetTable(j, v25) + 24);
             v47 = *(void (__fastcall **)(__int64, __int64))(j + 888);
             if ( v47 )
             {

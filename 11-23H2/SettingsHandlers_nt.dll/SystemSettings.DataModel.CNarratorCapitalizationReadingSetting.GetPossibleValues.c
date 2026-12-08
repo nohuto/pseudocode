@@ -24,7 +24,7 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorCapitalizationReadingSett
         HKEY a3)
 {
   struct IInspectable *v4; // rax
-  __int64 v5; // rbx
+  void *v5; // rbx
   __int64 v6; // r9
   __int64 i; // rbx
   __int64 v8; // rsi
@@ -37,28 +37,28 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorCapitalizationReadingSett
   __int128 v15; // [rsp+20h] [rbp-28h] BYREF
   __int64 v16; // [rsp+30h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v18; // [rsp+50h] [rbp+8h] BYREF
+  RTL_SRWLOCK v18; // [rsp+50h] [rbp+8h] BYREF
   struct IInspectable *v19; // [rsp+58h] [rbp+10h] BYREF
 
   *a2 = 0LL;
-  v18 = 0LL;
+  v18.Ptr = 0LL;
   try
   {
     SystemSettings::DataModel::CNarratorCapitalizationReadingSetting::GetComboBoxItems(this, (__int64 *)&v15, a3);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
-    v18 = 0LL;
+    v18.Ptr = 0LL;
     v4 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
     v19 = v4;
     v5 = 0LL;
     if ( v4 )
     {
-      v5 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
+      v5 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
       v19 = 0LL;
     }
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v19);
     if ( v5 )
     {
-      v18 = v5;
+      v18.Ptr = v5;
       v6 = 0LL;
     }
     else
@@ -95,7 +95,7 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorCapitalizationReadingSett
           v15);
       }
       v11 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-              v18,
+              (__int64)v18.Ptr,
               0,
               (__int64)v19,
               1);
@@ -111,9 +111,9 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorCapitalizationReadingSett
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
     }
     v12 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-            v18,
+            (__int64)v18.Ptr,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-            a2);
+            (struct IInspectable *)a2);
     if ( v12 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(

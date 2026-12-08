@@ -23,7 +23,7 @@
 
 bool __fastcall PsIsProcessAppContainer(__int64 a1)
 {
-  char v1; // si
+  bool v1; // si
   void *v2; // rdi
   NTSTATUS v3; // ebx
   PVOID TokenInformation; // [rsp+38h] [rbp+10h] BYREF

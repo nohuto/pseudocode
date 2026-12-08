@@ -42,7 +42,7 @@ __int64 __fastcall IommupHvAttachPasidDevice(__int64 a1)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&IommupHvGlobalPushLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&IommupHvGlobalPushLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&IommupHvGlobalPushLock);
   }
   KeAbPostRelease((ULONG_PTR)&IommupHvGlobalPushLock);
   if ( v1 >= 0 )
@@ -75,7 +75,7 @@ LABEL_27:
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&IommupHvGlobalPushLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&IommupHvGlobalPushLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&IommupHvGlobalPushLock);
     }
     KeAbPostRelease((ULONG_PTR)&IommupHvGlobalPushLock);
     if ( v1 >= 0 )

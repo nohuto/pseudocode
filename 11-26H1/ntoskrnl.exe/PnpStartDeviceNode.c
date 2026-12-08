@@ -68,7 +68,7 @@ __int64 __fastcall PnpStartDeviceNode(__int64 a1, int a2, int a3)
     LODWORD(v17) = -1073741823;
     Event[0] = 0LL;
     KeInitializeEvent((PRKEVENT)&Event[1], SynchronizationEvent, 0);
-    started = PnpStartDevice(*(_QWORD **)(a1 + 32), (IO_COMPLETION_ROUTINE *)&PnpDiagnosticCompletionRoutine, Event);
+    started = PnpStartDevice(*(_QWORD **)(a1 + 32), (IO_COMPLETION_ROUTINE *)PnpDiagnosticCompletionRoutine, Event);
     if ( started == 259 )
     {
       KeWaitForSingleObject(&Event[1], Executive, 0, 0, 0LL);
@@ -90,7 +90,7 @@ __int64 __fastcall PnpStartDeviceNode(__int64 a1, int a2, int a3)
     PipSetDevNodeState(a1, 775);
     *(_DWORD *)(a1 + 392) = 259;
     PnpDeviceCompletionQueueAddDispatchedRequest(v14, v13);
-    if ( (unsigned int)PnpStartDevice(*(_QWORD **)(a1 + 32), (IO_COMPLETION_ROUTINE *)&PnpDeviceCompletionRoutine, v13) == 259 )
+    if ( (unsigned int)PnpStartDevice(*(_QWORD **)(a1 + 32), (IO_COMPLETION_ROUTINE *)PnpDeviceCompletionRoutine, v13) == 259 )
     {
       PnpDiagnosticTraceObject(&KMPnPEvt_DeviceStart_Pend, v3);
       return 259;

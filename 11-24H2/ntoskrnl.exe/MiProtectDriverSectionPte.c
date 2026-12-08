@@ -35,7 +35,7 @@ __int64 __fastcall MiProtectDriverSectionPte(__int64 *a1, volatile signed __int6
   struct _KTHREAD *Lock; // r15
   __int64 v8; // r12
   __int64 v9; // rsi
-  __int64 v10; // rax
+  volatile signed __int64 v10; // rax
   char *v11; // r9
   __int64 v12; // r15
   ULONG_PTR v13; // r14
@@ -158,7 +158,7 @@ LABEL_34:
     PfnSlabType = MiGetPfnSlabType(v13);
     MiTradeActivePage(v13, v18, v9, 2, PfnSlabType != 9);
     *(_QWORD *)(v13 + 16) = CLFS_LSN_NULL_EXT;
-    MiSetOriginalPtePfnFromFreeList((__int64 *)(v13 + 16));
+    MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v13 + 16));
     MiReleaseFreshPage(v13);
     goto LABEL_34;
   }

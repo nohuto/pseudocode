@@ -26,7 +26,7 @@ __int64 __fastcall CSharePlatformHost::GenerateDisplayString(__int64 a1, int a2,
   v11 = 0LL;
   v10 = 0;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          v3,
          (__int64)a3,
          (const unsigned __int16 **)&v11,
@@ -35,7 +35,7 @@ __int64 __fastcall CSharePlatformHost::GenerateDisplayString(__int64 a1, int a2,
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            &v7,
            (__int64)v11,
-           v10);
+           (IRawElementProviderSimple *)v10);
     if ( v5 >= 0 )
     {
       *a3 = v7;

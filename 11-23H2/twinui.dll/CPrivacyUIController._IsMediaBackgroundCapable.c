@@ -23,12 +23,12 @@ __int64 __fastcall CPrivacyUIController::_IsMediaBackgroundCapable(
          a2,
          1LL,
          a3);
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     v8 = *a3;
-    WPP_SF_dSl(*((_QWORD *)WPP_GLOBAL_Control + 2), *a3, v6, v5, a2, v8);
+    WPP_SF_dSl(WPP_GLOBAL_Control->Logger, *a3, v6, v5, a2, v8);
   }
   return v5;
 }

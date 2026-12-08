@@ -20,7 +20,7 @@ __int64 __fastcall CConnectedSearchShellService::CacheZeroInputResponse(
   __int64 v8; // r10
   unsigned __int64 v9; // rcx
   HRESULT v10; // edi
-  void *v11; // rdx
+  struct INamedPropertyStore *v11; // rdx
   _FILETIME SystemTimeAsFileTime; // [rsp+20h] [rbp-20h] BYREF
   void *ppv; // [rsp+28h] [rbp-18h] BYREF
   RTL_SRWLOCK *v15; // [rsp+30h] [rbp-10h] BYREF
@@ -44,9 +44,9 @@ __int64 __fastcall CConnectedSearchShellService::CacheZeroInputResponse(
       AcquireSRWLockExclusive((PSRWLOCK)this + 75);
       v15 = (RTL_SRWLOCK *)((char *)this + 600);
       Microsoft::WRL::ComPtr<IStream>::operator=((__int64 *)this + 81, (__int64)a3);
-      v11 = ppv;
+      v11 = (struct INamedPropertyStore *)ppv;
       *((_FILETIME *)this + 76) = SystemTimeAsFileTime;
-      Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 80, (__int64)v11);
+      Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 80, v11);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v15);
     }
   }

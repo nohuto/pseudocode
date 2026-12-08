@@ -50,5 +50,5 @@ __int64 __fastcall CNewMenu::_CopyTemplate(CNewMenu *this, struct IStream *a2, P
       PathCchCombine(pszPathOut, 0x104uLL, pszPath, a3[1]);
     }
   }
-  return (unsigned int)StgCopyFileToStream(pszPathOut, (__int64)a2) >> 31;
+  return (unsigned int)StgCopyFileToStream(pszPathOut, a2) >> 31;
 }

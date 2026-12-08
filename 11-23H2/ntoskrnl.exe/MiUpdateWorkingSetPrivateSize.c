@@ -17,7 +17,7 @@ void __fastcall MiUpdateWorkingSetPrivateSize(__int64 a1, unsigned __int64 a2, u
 
   if ( !a4 )
   {
-    SharedVm = (LONG *)MiGetSharedVm(a1);
+    SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     ExAcquireSpinLockSharedAtDpcLevel(SharedVm + 16);
   }
   _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 152), a3);
@@ -27,7 +27,7 @@ void __fastcall MiUpdateWorkingSetPrivateSize(__int64 a1, unsigned __int64 a2, u
   }
   if ( !a4 )
   {
-    v9 = (LONG *)MiGetSharedVm(a1);
+    v9 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     ExReleaseSpinLockSharedFromDpcLevel(v9 + 16);
   }
 }

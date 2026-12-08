@@ -42,7 +42,7 @@ __int64 __fastcall CPackageInstallStateStore::Begin(
   __int64 v15; // r15
   struct IPropertyStore *v16; // r14
   __int64 v17; // r12
-  __int64 **v18; // rbx
+  struct IPropertyStore **v18; // rbx
   __int64 v19; // r13
   __int64 v20; // rcx
   int v21; // eax
@@ -126,17 +126,17 @@ __int64 __fastcall CPackageInstallStateStore::Begin(
         TemporaryFolderForPackage = GetTemporaryFolderForPackage(a3, (char **)&v38);
         if ( TemporaryFolderForPackage >= 0 )
         {
-          v18 = (__int64 **)v16;
+          v18 = (struct IPropertyStore **)v16;
           v19 = a4 - (_QWORD)v16;
           do
           {
             v31 = 0LL;
-            *v18 = *(__int64 **)((char *)v18 + v19);
+            *v18 = *(struct IPropertyStore **)((char *)v18 + v19);
             if ( CPropertyStoreHelperBase<IPropertyStore>::InitFromMemory((void **)&v31) >= 0
               && (int)SHCopyPropertyStore(v31, *(struct IPropertyStore **)((char *)v18 + v19)) >= 0
               && (int)CPackageInstallStateStore::_CreateTemporaryImages(v20, (__int64)v31, v38, a2) >= 0 )
             {
-              *v18 = (__int64 *)v31;
+              *v18 = v31;
               v35 = 0LL;
               v36 = 0LL;
               v37 = 0LL;
@@ -170,7 +170,7 @@ __int64 __fastcall CPackageInstallStateStore::Begin(
               }
               Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v35);
             }
-            (*(void (__fastcall **)(__int64 *))(**v18 + 8))(*v18);
+            ((void (__fastcall *)(struct IPropertyStore *))(*v18)->lpVtbl->AddRef)(*v18);
             CPropertyStoreHelperBase<INamedPropertyStore>::ClearPropertyStore((__int64 *)&v31);
             ++v18;
             --v15;

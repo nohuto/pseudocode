@@ -63,11 +63,11 @@
  *     tip_details_GetKernelBaseModuleHandle
  */
 
-_OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _OWORD *a2)
+_OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, GUID *a2)
 {
   _RTL_CRITICAL_SECTION *v4; // rsi
   __int64 v5; // r8
-  _OWORD *v6; // r15
+  GUID *v6; // r15
   __int64 v7; // rdi
   unsigned int v8; // r12d
   char v9; // r13
@@ -95,7 +95,7 @@ _OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _OWORD *
   v18 = -2143256512;
   v19 = 0;
   v23 = &v20;
-  v6 = (_OWORD *)(a1 + 144);
+  v6 = (GUID *)(a1 + 144);
   if ( (*(_DWORD *)(a1 + 64) & 0x800) != 0 )
   {
     v7 = tip2::details::shared_data<1,0,0>::serialize_data(a1, (struct tson::write_buffer *)&v16, 1u);
@@ -136,5 +136,5 @@ _OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _OWORD *
   {
     LeaveCriticalSection(v4);
   }
-  return a2;
+  return &a2->Data1;
 }

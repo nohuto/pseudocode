@@ -23,27 +23,23 @@ __int64 __fastcall MiUnlockCodePage(unsigned __int64 a1, unsigned __int64 a2, in
   unsigned __int64 v5; // r14
   unsigned __int64 v6; // rdi
   unsigned __int64 LeafVa; // rax
-  char *v8; // rsi
-  unsigned __int8 v9; // al
-  unsigned __int64 v10; // rdx
-  unsigned __int8 v11; // r12
-  unsigned __int64 *v12; // r15
-  unsigned __int64 v13; // rcx
-  __int64 v14; // rcx
-  __int64 v15; // rbx
-  unsigned int v16; // ebp
-  unsigned __int64 *v17; // rax
-  unsigned __int64 v19; // rcx
-  __int64 v20; // rdx
+  _KPROCESS *v8; // rsi
+  unsigned __int8 v9; // r12
+  unsigned __int64 *v10; // r15
+  unsigned __int64 v11; // rcx
+  __int64 v12; // rcx
+  __int64 v13; // rbx
+  unsigned int v14; // ebp
+  unsigned __int64 *v15; // rax
+  __int64 result; // rax
+  unsigned __int64 v17; // rcx
 
   v5 = a1;
   v6 = 0LL;
   LeafVa = MiGetLeafVa(a1);
-  v8 = MiVaToFlushVm(LeafVa);
-  v9 = MiLockWorkingSetShared((__int64)v8);
-  v10 = 0xFFFFF68000000000uLL;
-  v11 = v9;
-  v12 = (unsigned __int64 *)(((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+  v8 = (_KPROCESS *)MiVaToFlushVm(LeafVa);
+  v9 = MiLockWorkingSetShared(v8);
+  v10 = (unsigned __int64 *)(((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   if ( v5 > a2 )
   {
     goto LABEL_15;
@@ -57,63 +53,61 @@ __int64 __fastcall MiUnlockCodePage(unsigned __int64 a1, unsigned __int64 a2, in
         goto LABEL_4;
       }
       MiUnlockPageTable((__int64)v8, v6);
-      if ( v11 < 2u )
+      if ( v9 < 2u )
       {
-        LOBYTE(v20) = v11;
-        MiUnlockWorkingSetShared(v8, v20);
-        MiLockWorkingSetShared((__int64)v8);
+        MiUnlockWorkingSetShared((__int64)v8, v9);
+        MiLockWorkingSetShared(v8);
       }
     }
-    v19 = (unsigned __int64)v12;
+    v17 = (unsigned __int64)v10;
     if ( !a3 )
     {
-      v19 = v5;
+      v17 = v5;
     }
-    v6 = ((v19 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+    v6 = ((v17 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     MiLockNestedPageTable((__int64)v8, v6);
 LABEL_4:
     if ( a3 )
     {
-      v13 = *v12;
+      v11 = *v10;
     }
     else
     {
-      v13 = *(_QWORD *)v5;
+      v11 = *(_QWORD *)v5;
     }
-    v14 = (v13 >> 12) & 0xFFFFFFFFFFLL;
+    v12 = (v11 >> 12) & 0xFFFFFFFFFFLL;
     if ( a3 )
     {
-      v14 += (v5 >> 3) & 0x1FF;
+      v12 += (v5 >> 3) & 0x1FF;
     }
-    v15 = 48 * v14 - 0x220000000000LL;
-    v16 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(v15 + 24), 0x3FuLL) )
+    v13 = 48 * v12 - 0x220000000000LL;
+    v14 = 0;
+    while ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 24), 0x3FuLL) )
     {
       do
       {
-        if ( (++v16 & HvlLongSpinCountMask) == 0
+        if ( (++v14 & HvlLongSpinCountMask) == 0
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v16);
+          HvlNotifyLongSpinWait(v14);
         }
         else
         {
           _mm_pause();
         }
       }
-      while ( *(__int64 *)(v15 + 24) < 0 );
+      while ( *(__int64 *)(v13 + 24) < 0 );
     }
-    MiRemoveLockedPageChargeAndDecRef(v15);
-    _InterlockedAnd64((volatile signed __int64 *)(v15 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+    MiRemoveLockedPageChargeAndDecRef(v13);
+    _InterlockedAnd64((volatile signed __int64 *)(v13 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     v5 += 8LL;
-    v10 = 0xFFFFF68000000000uLL;
-    v17 = v12 + 1;
+    v15 = v10 + 1;
     if ( (v5 & 0xFFF) != 0 )
     {
-      v17 = v12;
+      v15 = v10;
     }
-    v12 = v17;
+    v10 = v15;
   }
   while ( v5 <= a2 );
   if ( v6 )
@@ -121,6 +115,6 @@ LABEL_4:
     MiUnlockPageTable((__int64)v8, v6);
   }
 LABEL_15:
-  LOBYTE(v10) = v11;
-  return MiUnlockWorkingSetShared(v8, v10);
+  LOBYTE(result) = MiUnlockWorkingSetShared((__int64)v8, v9);
+  return result;
 }

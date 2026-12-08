@@ -45,7 +45,7 @@ _DWORD *__fastcall IppGetProxyLocalAddress(volatile signed __int64 *a1, IN_ADDR 
     }
     v9 = *(unsigned __int8 *)(v3 + 16);
     v10 = (char *)(v3 + 24);
-    if ( HasPrefix((char *)a2, (char *)(v3 + 24), v9) )
+    if ( HasPrefix(a2, (IN6_ADDR *)(v3 + 24), v9) )
     {
       break;
     }

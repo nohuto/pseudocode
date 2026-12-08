@@ -21,7 +21,7 @@ __int64 __fastcall IsPciDeviceWorker(__int64 a1, int a2, __int64 a3, _QWORD *a4)
   _BYTE *v8; // rax
   __int64 v9; // rdi
   int v10; // eax
-  __int64 v11; // r14
+  _QWORD *v11; // r14
   __int64 *v12; // rbp
   const char *v13; // rcx
   int v14; // eax
@@ -63,13 +63,13 @@ __int64 __fastcall IsPciDeviceWorker(__int64 a1, int a2, __int64 a3, _QWORD *a4)
         v10 = *((_DWORD *)a4 + 2);
         if ( (v10 & 1) == 0 )
         {
-          v11 = (__int64)(a4 + 2);
+          v11 = a4 + 2;
           *((_DWORD *)a4 + 2) = v10 | 1;
           a4[2] = 0LL;
           v12 = AMLIGetNamedChild(v7, 1145653343);
           if ( v12 )
           {
-            v6 = ACPIGet(*a4, 1145653343, 738722310, 0LL, 0, (__int64)&IsPciDeviceWorker, (__int64)a4, v11, 0LL);
+            v6 = ACPIGet(*a4, 1145653343, 738722310, 0LL, 0, (__int64)IsPciDeviceWorker, (__int64)a4, (__int64)v11, 0LL);
             AMLIDereferenceHandleEx((volatile signed __int32 *)v12);
             if ( v6 == 259 )
             {
@@ -119,7 +119,7 @@ LABEL_67:
                    738722055,
                    0LL,
                    0,
-                   (__int64)&IsPciDeviceWorker,
+                   (__int64)IsPciDeviceWorker,
                    (__int64)a4,
                    (__int64)(a4 + 3),
                    0LL);
@@ -157,7 +157,7 @@ LABEL_30:
                       -1543240702,
                       0LL,
                       0,
-                      (__int64)&IsPciDeviceWorker,
+                      (__int64)IsPciDeviceWorker,
                       (__int64)a4,
                       (__int64)a4 + 12,
                       0LL);
@@ -195,7 +195,7 @@ LABEL_30:
             v6 = -1073741661;
             goto LABEL_12;
           }
-          v6 = IsPciBusAsync(v23, (KSPIN_LOCK)&IsPciDeviceWorker, (KSPIN_LOCK)a4, (_BYTE *)a4 + 32);
+          v6 = IsPciBusAsync(v23, (KSPIN_LOCK)IsPciDeviceWorker, (KSPIN_LOCK)a4, (_BYTE *)a4 + 32);
           AMLIDereferenceHandleEx(v24);
           if ( v6 != 259 )
           {
@@ -213,7 +213,7 @@ LABEL_44:
             {
               v26 = *a4;
               *((_DWORD *)a4 + 2) = v25 | 0x40;
-              v27 = PciConfigInternal(0LL, v26, 0LL, 15LL, (__int64)&IsPciDeviceWorker, (__int64)a4, (__int64)(a4 + 8));
+              v27 = PciConfigInternal(0LL, v26, 0LL, 15LL, (__int64)IsPciDeviceWorker, (__int64)a4, (__int64)(a4 + 8));
               v6 = v27;
               if ( v27 == 259 )
               {

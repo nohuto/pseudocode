@@ -291,7 +291,7 @@ char __fastcall KdInitSystem(int a1, __int64 a2)
     {
       BYTE4(KdpContext) = 0;
       LODWORD(KdpContext) = 20;
-      KeInitializeDpc(&KdpTimeSlipDpc, KdpTimeSlipDpcRoutine, 0LL);
+      KeInitializeDpc(&KdpTimeSlipDpc, (PKDEFERRED_ROUTINE)KdpTimeSlipDpcRoutine, 0LL);
       KeInitializeTimer(&KdpTimeSlipTimer);
       KdpTimeSlipWorkItem.Parameter = 0LL;
       KdpTimeSlipWorkItem.WorkerRoutine = (void (__fastcall *)(void *))KdpTimeSlipWork;

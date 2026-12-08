@@ -11,43 +11,43 @@
  *     WPP_RECORDER_SF_qL
  */
 
-void __fastcall ndisWdfSetBusySync(__int64 a1, unsigned int a2, int a3)
+void __fastcall ndisWdfSetBusySync(struct _NDIS_MINIPORT_BLOCK *a1, unsigned int a2, int a3)
 {
   char v3; // bp
-  __int64 v4; // rbx
+  struct _NDIS_SELECTIVE_SUSPEND *SelectiveSuspend; // rbx
   KIRQL v8; // r15
   __int64 v9; // rcx
   PLARGE_INTEGER Timeout; // [rsp+20h] [rbp-38h]
 
   v3 = 0;
-  v4 = *(_QWORD *)(a1 + 4448);
-  if ( (*(_DWORD *)(a1 + 120) & 0x80u) == 0 )
+  SelectiveSuspend = a1->SelectiveSuspend;
+  if ( (a1->Flags & 0x80u) == 0 )
   {
     NT_ASSERT("(MINIPORT_TEST_FLAG(Miniport, 0x00000080))");
   }
-  v8 = KeAcquireSpinLockRaiseToDpc(*(PKSPIN_LOCK *)(a1 + 4448));
-  if ( ndisIsPowerReferencedForSelectiveSuspend((struct _NDIS_SELECTIVE_SUSPEND *)v4, 1) )
+  v8 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)a1->SelectiveSuspend);
+  if ( ndisIsPowerReferencedForSelectiveSuspend(SelectiveSuspend, 1) )
   {
-    ndisIncrementSyncIdleCountersLocked(v4, a2, a3);
-    ndisSelectiveSuspendSetResumeBusyReason((_DWORD *)v4, 0, a2, a3);
-    KeReleaseSpinLock((PKSPIN_LOCK)v4, v8);
+    ndisIncrementSyncIdleCountersLocked((__int64)SelectiveSuspend, a2, a3);
+    ndisSelectiveSuspendSetResumeBusyReason(SelectiveSuspend, 0, a2, a3);
+    KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v8);
   }
   else
   {
-    if ( !*(_DWORD *)(v4 + 512)
-      && !*(_DWORD *)(v4 + 516)
-      && !*(_DWORD *)(v4 + 528)
-      && !*(_DWORD *)(v4 + 532)
-      && !*(_DWORD *)(v4 + 520)
-      && !*(_DWORD *)(v4 + 524)
-      && !*(_DWORD *)(v4 + 576)
-      && !*(_DWORD *)(v4 + 508) )
+    if ( !*((_DWORD *)SelectiveSuspend + 128)
+      && !*((_DWORD *)SelectiveSuspend + 129)
+      && !*((_DWORD *)SelectiveSuspend + 132)
+      && !*((_DWORD *)SelectiveSuspend + 133)
+      && !*((_DWORD *)SelectiveSuspend + 130)
+      && !*((_DWORD *)SelectiveSuspend + 131)
+      && !*((_DWORD *)SelectiveSuspend + 144)
+      && !*((_DWORD *)SelectiveSuspend + 127) )
     {
       v3 = 1;
-      KeClearEvent((PRKEVENT)(v4 + 272));
+      KeClearEvent((PRKEVENT)((char *)SelectiveSuspend + 272));
     }
-    ndisIncrementSyncIdleCountersLocked(v4, a2, a3);
-    KeReleaseSpinLock((PKSPIN_LOCK)v4, v8);
+    ndisIncrementSyncIdleCountersLocked((__int64)SelectiveSuspend, a2, a3);
+    KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v8);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_qL(
@@ -65,8 +65,8 @@ void __fastcall ndisWdfSetBusySync(__int64 a1, unsigned int a2, int a3)
       McTemplateK0qq_EtwWriteTransfer(
         v9,
         &SSResumeRequested,
-        (const GUID *)(a1 + 4008),
-        (*(_QWORD *)(a1 + 4024) >> 24) & 0xFFFFFF,
+        &a1->InterfaceGuid,
+        (a1->NetLuid.Value >> 24) & 0xFFFFFF,
         (__int64)Timeout);
     }
     if ( v3 )
@@ -75,7 +75,7 @@ void __fastcall ndisWdfSetBusySync(__int64 a1, unsigned int a2, int a3)
     }
     else
     {
-      KeWaitForSingleObject((PVOID)(v4 + 272), Executive, 0, 0, 0LL);
+      KeWaitForSingleObject((char *)SelectiveSuspend + 272, Executive, 0, 0, 0LL);
     }
   }
 }

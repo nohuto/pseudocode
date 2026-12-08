@@ -62,8 +62,8 @@ __int64 __fastcall PspFreeUserFiberShadowStack(PVOID BaseAddress)
     ExceptionRecord.NumberParameters = 1;
     ExceptionRecord.ExceptionRecord = 0LL;
     ExceptionRecord.ExceptionInformation[0] = updated;
-    BaseTrapFrame = PspGetBaseTrapFrame((__int64)CurrentThread, 0LL);
-    v6 = PspGetBaseTrapFrame((__int64)CurrentThread, 0LL);
+    BaseTrapFrame = PspGetBaseTrapFrame(CurrentThread, 0LL);
+    v6 = PspGetBaseTrapFrame(CurrentThread, 0LL);
     KiDispatchException(&ExceptionRecord, v6 - 320, BaseTrapFrame, 1u, 0);
   }
   return (unsigned int)updated;

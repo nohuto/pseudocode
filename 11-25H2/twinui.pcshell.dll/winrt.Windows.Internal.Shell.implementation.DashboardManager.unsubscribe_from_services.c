@@ -86,7 +86,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
     v11,
     v12);
   v14 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 31, &v14);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 31, &v14);
   if ( v14 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v14);

@@ -45,7 +45,7 @@ __int64 __fastcall CLockScreenApplicationFlyout::_ShowClearSelectionOption(
           v10 = 10453;
         }
       }
-      v8 = SHFormatResMessageArgAlloc(&_ImageBase, v10, (WCHAR *)&pv);
+      v8 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, v10, (WCHAR *)&pv);
     }
     else
     {
@@ -72,7 +72,7 @@ LABEL_13:
         }
         goto LABEL_15;
       }
-      v8 = SHFormatResMessageArgAlloc(&_ImageBase, 0x28DAu, (WCHAR *)&pv, v14);
+      v8 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x28DAu, (WCHAR *)&pv, v14);
     }
     AppDisplayNameFromAppId = v8;
     goto LABEL_13;

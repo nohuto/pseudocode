@@ -29,5 +29,5 @@ void __fastcall KeRundownPriQueue(unsigned __int64 a1)
   KeRundownQueueCommon(a1, (volatile signed __int32 **)(a1 + 672), a1 + 536, 0x20u, v3);
   _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
   KiAcquireReleaseObjectRundownLockExclusive(a1);
-  KiExitDispatcher((__int64)KeGetCurrentPrcb(), 0LL, 1, 0, CurrentIrql);
+  KiExitDispatcher(KeGetCurrentPrcb(), 0LL, 1, 0, CurrentIrql);
 }

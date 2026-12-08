@@ -29,7 +29,7 @@ LABEL_3:
       (const char *)(unsigned int)String);
     return (unsigned int)String;
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((_QWORD *)this + 5);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((PROPVARIANT *)((char *)this + 40));
   v7 = &Buffer;
   if ( *(_QWORD *)v5 )
   {

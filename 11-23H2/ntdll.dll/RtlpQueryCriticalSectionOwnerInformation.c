@@ -6,17 +6,17 @@
  *     RtlQueryCriticalSectionOwner
  */
 
-__int64 __fastcall RtlpQueryCriticalSectionOwnerInformation(__int64 a1, __int16 a2)
+__int64 __fastcall RtlpQueryCriticalSectionOwnerInformation(PRTL_DEBUG_INFORMATION a1, __int16 a2)
 {
   unsigned int v2; // ebx
-  void *v4; // rcx
+  HANDLE CriticalSectionHandle; // rcx
 
   v2 = 0;
-  *(_QWORD *)(a1 + 168) = 0LL;
-  v4 = *(void **)(a1 + 160);
-  if ( v4 )
+  a1->CriticalSectionOwnerThread = 0LL;
+  CriticalSectionHandle = a1->CriticalSectionHandle;
+  if ( CriticalSectionHandle )
   {
-    *(_QWORD *)(a1 + 168) = RtlQueryCriticalSectionOwner(v4, (a2 & 0x800) != 0);
+    a1->CriticalSectionOwnerThread = RtlQueryCriticalSectionOwner(CriticalSectionHandle, (a2 & 0x800) != 0);
   }
   else
   {

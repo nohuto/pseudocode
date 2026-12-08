@@ -26,7 +26,7 @@ __int64 __fastcall lambda_0f761f643855123133a9a2a2ec663465_::operator()(__int64 
   __int64 (__fastcall ***v8)(_QWORD, GUID *, __int64 *); // r8
   int v9; // eax
   __int64 v10; // rdx
-  Microsoft::WRL::Details::WeakReferenceImpl *v11; // rdi
+  __int64 v11; // rdi
   struct Windows::Foundation::Collections::IPropertySet *v12; // rbx
   HSTRING_HEADER *v13; // rax
   struct Windows::Foundation::Collections::IPropertySet *v15; // [rsp+20h] [rbp-40h] BYREF
@@ -86,11 +86,11 @@ LABEL_10:
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
         goto LABEL_7;
       }
-      v11 = (Microsoft::WRL::Details::WeakReferenceImpl *)*a1;
+      v11 = *a1;
       v12 = v15;
       v13 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, (const WCHAR **)a1 + 2);
       v9 = CSingleViewShellExperience::Reactivate(
-             (Microsoft::WRL::Details::WeakReferenceImpl *)((char *)v11 + 144),
+             (CSingleViewShellExperience *)(v11 + 144),
              (HSTRING)v13[1].Reserved.Reserved1,
              v12,
              0LL);

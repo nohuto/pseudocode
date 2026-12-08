@@ -56,7 +56,7 @@ void __fastcall CcDeductDirtyPagesFromExternalCache(__int64 a1, unsigned __int64
       {
         *(_QWORD *)(v2 + 992) -= v7;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

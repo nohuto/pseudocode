@@ -15,8 +15,8 @@ __int64 __fastcall MiInitializeZeroingDomains(__int64 a1, int a2)
   __int64 result; // rax
   __int64 v3; // r14
   unsigned int i; // edi
-  __int64 v7; // rbp
-  __int16 v8; // r15
+  unsigned __int64 Mask; // rbp
+  unsigned __int16 Group; // r15
   int FirstSetRightGroupAffinity; // r11d
   __int64 v10; // r9
   bool v11; // zf
@@ -29,7 +29,7 @@ __int64 __fastcall MiInitializeZeroingDomains(__int64 a1, int a2)
   __int64 v18; // r8
   __int64 v19; // rdi
   __int64 v20; // rsi
-  __int128 v21; // [rsp+20h] [rbp-28h] BYREF
+  _GROUP_AFFINITY v21; // [rsp+20h] [rbp-28h] BYREF
   _UNKNOWN *retaddr; // [rsp+48h] [rbp+0h] BYREF
 
   result = (__int64)&retaddr;
@@ -37,18 +37,18 @@ __int64 __fastcall MiInitializeZeroingDomains(__int64 a1, int a2)
   for ( i = 0; i < *(_DWORD *)(a1 + 4); ++i )
   {
     result = *(_QWORD *)(a1 + 32);
-    v21 = *(_OWORD *)(result + 16LL * i);
-    v7 = v21;
-    if ( (_QWORD)v21 )
+    v21 = *(_GROUP_AFFINITY *)(result + 16LL * i);
+    Mask = v21.Mask;
+    if ( v21.Mask )
     {
-      v8 = WORD4(v21);
+      Group = v21.Group;
       do
       {
-        FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((__int64)&v21);
+        FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity(&v21);
         v10 = KiProcessorBlock[FirstSetRightGroupAffinity];
-        v7 &= ~*(_QWORD *)(v10 + 200);
+        Mask &= ~*(_QWORD *)(v10 + 200);
         v11 = *(_BYTE *)(a1 + 2) == 0;
-        *(_QWORD *)&v21 = v7;
+        v21.Mask = Mask;
         if ( !v11 )
         {
           MiGetNodeBaseDomain(*(_DWORD *)(v10 + 34644));
@@ -67,10 +67,10 @@ __int64 __fastcall MiInitializeZeroingDomains(__int64 a1, int a2)
         *(_DWORD *)(a1 + 64) = *v13;
         result = *(_QWORD *)(v14 + 200);
         *(_QWORD *)(v18 + 16LL * i) |= result;
-        *(_WORD *)(v18 + 16LL * i + 8) = v8;
+        *(_WORD *)(v18 + 16LL * i + 8) = Group;
         *((_DWORD *)v17 + 10) = 1;
       }
-      while ( v7 );
+      while ( Mask );
     }
   }
   v19 = *(_QWORD *)(a1 + 40);

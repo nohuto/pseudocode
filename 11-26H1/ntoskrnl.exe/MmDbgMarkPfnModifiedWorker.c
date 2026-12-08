@@ -19,7 +19,7 @@ void MmDbgMarkPfnModifiedWorker()
   unsigned __int8 CurrentIrql; // bp
   unsigned __int64 v3; // rbx
   __int64 v4; // r14
-  unsigned int v5; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v5; // [rsp+60h] [rbp+8h] BYREF
 
   for ( i = 0LL; i != 32; ++i )
   {
@@ -36,7 +36,7 @@ void MmDbgMarkPfnModifiedWorker()
       {
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
       }
-      v5 = 0;
+      v5.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 23), 0x3FuLL) )
       {
         do

@@ -11,11 +11,11 @@
  *     WdmlibRtlInitUnicodeStringEx
  */
 
-NTSTATUS __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, __int64 a2, __int64 a3)
+NTSTATUS __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, PDRIVER_OBJECT a2, __int64 a3)
 {
   NTSTATUS result; // eax
-  int inited; // ebx
-  int StackCreationSettingsFromKey; // eax
+  NTSTATUS inited; // ebx
+  NTSTATUS StackCreationSettingsFromKey; // eax
   void *v8; // rcx
   HANDLE v9; // rdi
   unsigned __int16 *v10; // r9
@@ -31,7 +31,7 @@ NTSTATUS __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, 
   v12 = 0;
   Handle = 0LL;
   *(_QWORD *)&DestinationString.Length = 0LL;
-  result = PiRegStateOpenClassKey(a1, a2, 1, &v12, &Handle);
+  result = PiRegStateOpenClassKey(a1, (__int64)a2, 1, &v12, &Handle);
   if ( result >= 0 )
   {
     if ( v12 == 2 )
@@ -40,7 +40,7 @@ NTSTATUS __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, 
       ZwClose(Handle);
       if ( inited < 0 )
       {
-        if ( inited == -1073741772 )
+        if ( inited == STATUS_OBJECT_NAME_NOT_FOUND )
         {
           return 0;
         }
@@ -55,9 +55,9 @@ NTSTATUS __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, 
     else
     {
       v9 = Handle;
-      if ( *(_QWORD *)(a2 + 48) == -24LL )
+      if ( a2->DriverExtension == (_DRIVER_EXTENSION *)-24LL )
       {
-        inited = -1073741670;
+        inited = STATUS_INSUFFICIENT_RESOURCES;
       }
       else
       {

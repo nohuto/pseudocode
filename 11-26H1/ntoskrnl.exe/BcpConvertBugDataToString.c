@@ -7,19 +7,19 @@
  *     <none>
  */
 
-__int64 __fastcall BcpConvertBugDataToString(unsigned __int64 a1, __int64 a2)
+__int64 __fastcall BcpConvertBugDataToString(unsigned __int64 a1, const UNICODE_STRING *a2)
 {
   unsigned int v3; // r8d
-  __int64 v4; // rdi
+  wchar_t *Buffer; // rdi
   __int64 v5; // rdx
   char v6; // r9
   __int16 v7; // cx
   unsigned __int8 v8; // al
 
-  v3 = *(unsigned __int16 *)(a2 + 2) >> 1;
+  v3 = a2->MaximumLength >> 1;
   if ( v3 )
   {
-    v4 = *(_QWORD *)(a2 + 8);
+    Buffer = a2->Buffer;
     v5 = 0LL;
     v6 = 60;
     do
@@ -52,7 +52,7 @@ __int64 __fastcall BcpConvertBugDataToString(unsigned __int64 a1, __int64 a2)
       {
         v7 = 48;
       }
-      *(_WORD *)(v4 + 2 * v5) = v7;
+      Buffer[v5] = v7;
       v5 = (unsigned int)(v5 + 1);
     }
     while ( (unsigned int)v5 < v3 );

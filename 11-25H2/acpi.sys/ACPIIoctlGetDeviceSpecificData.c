@@ -12,10 +12,10 @@
  *     FreeDataBuffs
  */
 
-__int64 __fastcall ACPIIoctlGetDeviceSpecificData(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlGetDeviceSpecificData(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  unsigned int v3; // eax
-  int v5; // edx
+  unsigned int Options; // eax
+  unsigned int Length; // edx
   __int64 v6; // rdi
   int v7; // ebx
   _IRP *MasterIrp; // r13
@@ -35,14 +35,14 @@ __int64 __fastcall ACPIIoctlGetDeviceSpecificData(ULONG_PTR a1, _IRP *a2, __int6
   SIZE_T v22; // rax
   HANDLE hHeap; // [rsp+48h] [rbp+10h] BYREF
 
-  v3 = *(_DWORD *)(a3 + 16);
-  v5 = *(_DWORD *)(a3 + 8);
+  Options = a3->Parameters.Create.Options;
+  Length = a3->Parameters.Read.Length;
   v6 = 0LL;
   hHeap = 0LL;
   a2->IoStatus.Information = 0LL;
-  if ( v3 >= 0x1C )
+  if ( Options >= 0x1C )
   {
-    if ( (unsigned int)(v5 - 1) > 0x12 )
+    if ( Length - 1 > 0x12 )
     {
       MasterIrp = a2->AssociatedIrp.MasterIrp;
       if ( *(_DWORD *)&MasterIrp->Type == 1214866753 )
@@ -127,7 +127,7 @@ LABEL_33:
                   v7 = -1073741275;
 LABEL_36:
                   dword_140089668 = 0;
-                  pszDest = 0;
+                  pszDest[0] = 0;
                   FreeDataBuffs(v6, 1LL, v12);
                 }
               }

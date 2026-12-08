@@ -34,7 +34,7 @@ __int64 __fastcall UdpCreateEndpoint(
   __int64 v15; // r8
   __int64 v16; // r9
   unsigned __int64 v17; // rsi
-  PVOID ClientProcess; // rax
+  void *ClientProcess; // rax
   struct _KTHREAD *CurrentThread; // rcx
   int ProcessObjectCompartmentId; // eax
   int v21; // ebp
@@ -50,7 +50,7 @@ __int64 __fastcall UdpCreateEndpoint(
 
   v8 = Object;
   v10 = a4;
-  v13 = InetFindAndReferenceAf((__int64)&UdpInetTransport, a4);
+  v13 = InetFindAndReferenceAf((__int64)UdpInetTransport, a4);
   if ( v13 )
   {
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x188uLL, 'ApdU');

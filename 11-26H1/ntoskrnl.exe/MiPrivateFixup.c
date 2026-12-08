@@ -81,41 +81,40 @@ __int64 __fastcall MiPrivateFixup(__int64 a1, _SLIST_ENTRY *a2, __int64 a3, __in
   char v42; // al
   __int64 v43; // rdx
   _SLIST_ENTRY *Next; // r14
-  __int64 v45; // rdx
-  unsigned __int64 v46; // rbx
+  unsigned __int64 v45; // rbx
+  struct _KLOCK_ENTRIES *v46; // r9
   int ProtectionPfnCompatible; // eax
   __int64 v48; // rax
   char v49; // di
-  __int64 v50; // rdx
-  AutoBoost *v51; // rax
-  void *v52; // rdx
-  AutoBoost *v53; // rbx
-  int v54; // [rsp+30h] [rbp-61h]
-  int v55; // [rsp+48h] [rbp-49h]
+  AutoBoost *v50; // rax
+  void *v51; // rdx
+  AutoBoost *v52; // rbx
+  int v53; // [rsp+30h] [rbp-61h]
+  int v54; // [rsp+48h] [rbp-49h]
   __int64 Page; // [rsp+50h] [rbp-41h] BYREF
-  __int64 v57; // [rsp+58h] [rbp-39h]
-  unsigned __int64 v58; // [rsp+60h] [rbp-31h]
-  unsigned __int64 *v59; // [rsp+68h] [rbp-29h]
-  ULONG_PTR *v60; // [rsp+70h] [rbp-21h] BYREF
-  __int64 v61; // [rsp+78h] [rbp-19h]
-  unsigned __int64 v62; // [rsp+80h] [rbp-11h] BYREF
-  ULONG_PTR v63; // [rsp+88h] [rbp-9h]
-  unsigned __int64 v64; // [rsp+E8h] [rbp+57h] BYREF
-  _SLIST_ENTRY *v65; // [rsp+F0h] [rbp+5Fh]
-  __int64 v66; // [rsp+F8h] [rbp+67h]
-  __int64 v67; // [rsp+100h] [rbp+6Fh]
+  __int64 v56; // [rsp+58h] [rbp-39h]
+  unsigned __int64 v57; // [rsp+60h] [rbp-31h]
+  unsigned __int64 *v58; // [rsp+68h] [rbp-29h]
+  ULONG_PTR *v59; // [rsp+70h] [rbp-21h] BYREF
+  __int64 v60; // [rsp+78h] [rbp-19h]
+  unsigned __int64 v61; // [rsp+80h] [rbp-11h] BYREF
+  ULONG_PTR v62; // [rsp+88h] [rbp-9h]
+  unsigned __int64 v63; // [rsp+E8h] [rbp+57h] BYREF
+  _SLIST_ENTRY *v64; // [rsp+F0h] [rbp+5Fh]
+  __int64 v65; // [rsp+F8h] [rbp+67h]
+  __int64 v66; // [rsp+100h] [rbp+6Fh]
 
-  v67 = a4;
-  v66 = a3;
-  v65 = a2;
+  v66 = a4;
+  v65 = a3;
+  v64 = a2;
   CurrentThread = KeGetCurrentThread();
   v8 = *(_QWORD *)(a1 + 56);
-  LOBYTE(v64) = 0;
+  LOBYTE(v63) = 0;
   v9 = *(_QWORD *)a1;
   v10 = *(_DWORD *)(v8 + 184);
   Process = (__int64)CurrentThread->ApcState.Process;
-  v58 = *(_QWORD *)a1;
-  v61 = Process;
+  v57 = *(_QWORD *)a1;
+  v60 = Process;
   v12 = v10 & 0xF;
   if ( !v12 )
   {
@@ -130,9 +129,9 @@ __int64 __fastcall MiPrivateFixup(__int64 a1, _SLIST_ENTRY *a2, __int64 a3, __in
     }
   }
   v13 = *(_QWORD *)(a4 + 16) >> 5;
-  v55 = 0;
+  v54 = 0;
   v14 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(v8 + 174));
-  v60 = v14;
+  v59 = v14;
   if ( v9 >= 0xFFFF800000000000uLL )
   {
     if ( (MiFlags & 0x20000) == 0 || (MiFlags & 0x8000) == 0 || (v13 & 2) == 0 )
@@ -143,17 +142,17 @@ __int64 __fastcall MiPrivateFixup(__int64 a1, _SLIST_ENTRY *a2, __int64 a3, __in
   else if ( (KeGetCurrentThread()->ApcState.Process->SecureState.EntireField & 1) == 0 )
   {
 LABEL_4:
-    v55 = 1;
+    v54 = 1;
   }
-  v59 = (unsigned __int64 *)(((v9 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-  v62 = *v59;
+  v58 = (unsigned __int64 *)(((v9 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+  v61 = *v58;
   v15 = (a4 + 0x220000000000LL) / 48;
-  v63 = v15;
+  v62 = v15;
   MiObtainFaultCharges(v14, 1uLL, 2, a4);
-  if ( v55 || v58 < 0xFFFF800000000000uLL )
+  if ( v54 || v57 < 0xFFFF800000000000uLL )
   {
     v16 = MI_PAGE_TO_FULL_COLOR(v15);
-    Page = MiGetPage(v14, v16, 1LL);
+    Page = MiGetPage((__int64)v14, v16, 1u);
     DriverPage = Page;
     if ( Page == -1 )
     {
@@ -166,17 +165,16 @@ LABEL_90:
   else
   {
     v49 = v13 & 0x1F;
-    v57 = MiReleaseFaultState(a1 + 56, 1u, &v64);
+    v56 = MiReleaseFaultState(a1 + 56, 1u, &v63);
     if ( KiIrqlFlags )
     {
-      LOBYTE(v50) = v64;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v50);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v63);
     }
-    __writecr8((unsigned __int8)v64);
+    __writecr8((unsigned __int8)v63);
     DriverPage = MiAllocateDriverPage((__int64)v14, v49, 0);
     Page = DriverPage;
-    MiRelockFaultState(a1 + 56, v57);
-    IsFaultPteIntact = MiIsFaultPteIntact(a1, *(_QWORD *)a1, v59, &v62);
+    MiRelockFaultState(a1 + 56, v56);
+    IsFaultPteIntact = MiIsFaultPteIntact(a1, *(_QWORD *)a1, v58, &v61);
     v19 = IsFaultPteIntact == 0 ? 0xC0000434 : 0;
     if ( !IsFaultPteIntact )
     {
@@ -186,7 +184,7 @@ LABEL_90:
   v18 = MiGetInPageSupportBlock(2, 0LL);
   if ( !v18 )
   {
-    v14 = v60;
+    v14 = v59;
     v19 = -1073741670;
 LABEL_9:
     if ( DriverPage != -1 )
@@ -197,76 +195,75 @@ LABEL_9:
   }
   v37 = 48 * DriverPage - 0x220000000000LL;
   EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)CurrentThread);
-  v39 = v59;
-  v40 = v58;
-  LODWORD(v57) = EffectivePagePriorityThread & 7 | 0x48;
-  v41 = v59;
+  v39 = v58;
+  v40 = v57;
+  LODWORD(v56) = EffectivePagePriorityThread & 7 | 0x48;
+  v41 = v58;
   v18[16].Next = (_SLIST_ENTRY *)v37;
   *((_DWORD *)&v18[11].Next + 3) |= 0x80u;
-  v42 = v57;
+  v42 = v56;
   LODWORD(v18[5].Next) = v43;
   *((_QWORD *)&v18[5].Next + 1) = v43;
   MiInitializeReadInProgressPfn(v40, &Page, 1, v41, (__int64)v18, v42);
   if ( !v12 )
   {
-    _InterlockedIncrement64((volatile signed __int64 *)(v61 + 648));
+    _InterlockedIncrement64((volatile signed __int64 *)(v60 + 648));
   }
-  v60 = (ULONG_PTR *)*v39;
-  Next = v65->Next;
-  v18[12].Next = v65;
+  v59 = (ULONG_PTR *)*v39;
+  Next = v64->Next;
+  v18[12].Next = v64;
   _InterlockedIncrement64((volatile signed __int64 *)&Next[7]);
   v24 = a1 + 56;
-  v61 = MiReleaseFaultState(a1 + 56, 1u, &v64);
+  v60 = MiReleaseFaultState(a1 + 56, 1u, &v63);
   --CurrentThread->SpecialApcDisable;
   if ( KiIrqlFlags )
   {
-    LOBYTE(v45) = v64;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v45);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v63);
   }
-  __writecr8((unsigned __int8)v64);
-  MiCopyPage(Page, v63, v55 != 0 ? 73 : 17);
-  if ( v55 )
+  __writecr8((unsigned __int8)v63);
+  MiCopyPage(Page, v62, v54 != 0 ? 73 : 17);
+  if ( v54 )
   {
-    v46 = MiReservePtes(&qword_140E369E8, 1LL);
-    if ( !v46 )
+    v45 = MiReservePtes((__int64)&qword_140E369E8, 1u);
+    if ( !v45 )
     {
       --CurrentThread->SpecialApcDisable;
-      v51 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&stru_140E2D510.SchedulingGroup, 0LL);
-      v53 = v51;
+      v50 = (AutoBoost *)KeAbPreAcquire((__int64)&stru_140E2D510.SchedulingGroup, 0LL, 0LL, v46);
+      v52 = v50;
       if ( _interlockedbittestandset64((volatile signed __int32 *)&stru_140E2D510.SchedulingGroup, 0LL) )
       {
         ExfAcquirePushLockExclusiveEx(
           (unsigned __int64 *)&stru_140E2D510.SchedulingGroup,
-          v51,
+          v50,
           (struct _KTHREAD *)&stru_140E2D510.SchedulingGroup);
       }
-      if ( v53 )
+      if ( v52 )
       {
         if ( (KiAbpGlobalState & 1) != 0 )
         {
-          AutoBoost::KiAbpPostAcquire(v53, v52);
+          AutoBoost::KiAbpPostAcquire(v52, v51);
         }
         else
         {
-          *((_BYTE *)v53 + 10) = 1;
+          *((_BYTE *)v52 + 10) = 1;
         }
       }
-      v46 = *(_QWORD *)&stru_140E2D510.WaitRegister.Flags;
+      v45 = *(_QWORD *)&stru_140E2D510.WaitRegister.Flags;
     }
     ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(4, v37);
-    *(_QWORD *)v46 = MiMakeValidPte(v46, Page, ProtectionPfnCompatible | 0xA0000000);
-    v22 = (__int64)(v46 << 25) >> 16;
-    v48 = *(_QWORD *)(v67 + 8);
-    v64 = v22;
-    if ( v48 <= 0 || (*(_QWORD *)(v67 + 40) & 0x10000000000LL) != 0 )
+    *(_QWORD *)v45 = MiMakeValidPte(v45, Page, ProtectionPfnCompatible | 0xA0000000);
+    v22 = (__int64)(v45 << 25) >> 16;
+    v48 = *(_QWORD *)(v66 + 8);
+    v63 = v22;
+    if ( v48 <= 0 || (*(_QWORD *)(v66 + 40) & 0x10000000000LL) != 0 )
     {
-      MiGetSessionIdForVa(v58);
-      MiRelocateImagePfn((__int64 *)Next, v21, v66, Page, a5, v54, a6 | 0x24);
-      v22 = v64;
+      MiGetSessionIdForVa(v57);
+      MiRelocateImagePfn((__int64 *)Next, v21, v65, Page, a5, v53, a6 | 0x24);
+      v22 = v63;
     }
-    if ( v46 == *(_QWORD *)&stru_140E2D510.WaitRegister.Flags )
+    if ( v45 == *(_QWORD *)&stru_140E2D510.WaitRegister.Flags )
     {
-      *(_QWORD *)v46 = 0LL;
+      *(_QWORD *)v45 = 0LL;
       MiFlushSingleTbEntry(v22, 2, 1);
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&stru_140E2D510.SchedulingGroup, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
@@ -282,7 +279,7 @@ LABEL_9:
     }
     else
     {
-      MiReleasePtes((__int64)&qword_140E369E8, v46, 1u);
+      MiReleasePtes((__int64)&qword_140E369E8, v45, 1u);
     }
     v24 = a1 + 56;
   }
@@ -305,14 +302,14 @@ LABEL_9:
   {
     KiCheckForKernelApcDelivery();
   }
-  MiRelockFaultState(v24, v61);
-  v27 = MiIsFaultPteIntact(a1, *(_QWORD *)a1, v59, &v60);
-  LODWORD(v64) = 0;
+  MiRelockFaultState(v24, v60);
+  v27 = MiIsFaultPteIntact(a1, *(_QWORD *)a1, v58, &v59);
+  LODWORD(v63) = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v37 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v64);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v63);
     }
     while ( *(__int64 *)(v37 + 24) < 0 );
   }
@@ -356,7 +353,7 @@ LABEL_9:
     MiAddLockedPageCharge(v37, 3, v28, v29);
     *(_QWORD *)(v37 + 24) = (*(_QWORD *)(v37 + 24) + 1LL) ^ ((*(_QWORD *)(v37 + 24) + 1LL) ^ *(_QWORD *)(v37 + 24)) & 0xC000000000000000uLL;
     *(_DWORD *)(v37 + 32) = *(_DWORD *)(v37 + 32) & 0xFFF8FFFF | 0x60000;
-    if ( !v55 && v58 >= 0xFFFF800000000000uLL )
+    if ( !v54 && v57 >= 0xFFFF800000000000uLL )
     {
       *(_BYTE *)(v37 + 35) |= 8u;
     }

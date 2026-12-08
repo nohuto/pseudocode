@@ -21,7 +21,7 @@ char __fastcall PopHandleDevicePowerIrpCompletion(__int64 a1)
   if ( *(_BYTE *)(a1 + 184) != 2 || *(_DWORD *)(a1 + 188) != 1 || !v3 )
   {
 LABEL_4:
-    PopDequeueQuerySetIrp((__int64)v1);
+    PopDequeueQuerySetIrp(v1);
     return PopFreeIrp(v1);
   }
   if ( !KeGetCurrentIrql()

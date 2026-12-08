@@ -28,7 +28,7 @@ void __noreturn KiExecuteSmtIsolationThread()
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v4; // eax
   signed __int32 v5; // ett
-  __int64 NextThread; // rdi
+  _KTHREAD *NextThread; // rdi
   unsigned int v7; // r8d
   struct _KPRCB *v8; // rcx
   signed __int32 *v9; // r8
@@ -78,18 +78,18 @@ void __noreturn KiExecuteSmtIsolationThread()
         }
         while ( CurrentPrcb->PrcbLock );
       }
-      NextThread = (__int64)CurrentPrcb->NextThread;
+      NextThread = CurrentPrcb->NextThread;
       CurrentPrcb->NextThread = 0LL;
       KiUpdatePriorityMatrixForRunningTransition(CurrentPrcb, NextThread);
       _InterlockedAnd64((volatile signed __int64 *)&CurrentPrcb->PrcbLock, 0LL);
-      if ( (struct _KTHREAD *)NextThread == CurrentThread )
+      if ( NextThread == CurrentThread )
       {
         KiResumeThreadCycleAccumulation((__int64)CurrentPrcb, (__int64)CurrentThread, 0);
       }
       else
       {
         LOBYTE(v7) = 2;
-        KiSwapContext((__int64)CurrentThread, NextThread, v7);
+        KiSwapContext((__int64)CurrentThread, (__int64)NextThread, v7);
       }
     }
     else
@@ -106,7 +106,7 @@ void __noreturn KiExecuteSmtIsolationThread()
         __writecr8(0LL);
         KiSynchronizeIdleIsolationDomainEntry();
         v13 = 0;
-        KeIdleSpecCtrl((__int64)CurrentPrcb, 1, &v13, 0);
+        KeIdleSpecCtrl(CurrentPrcb, 1, &v13, 0);
         if ( (_WORD)v13 )
         {
           __writemsr(0x48u, 0LL);

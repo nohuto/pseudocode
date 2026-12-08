@@ -20,7 +20,7 @@
 char __fastcall CAnimation::UpdateAnimateValues(CAnimation *this)
 {
   __int64 v1; // rax
-  double v2; // rbx
+  CAnimation *v2; // rbx
   __int64 *v3; // rax
   __int64 v4; // rcx
   bool v5; // zf
@@ -28,7 +28,7 @@ char __fastcall CAnimation::UpdateAnimateValues(CAnimation *this)
   __int64 (****v7)(void); // rsi
   CSharedSectionAnimationPrimitiveBuffer *v8; // rcx
   signed __int64 v9; // r15
-  unsigned __int64 (__fastcall *v10)(CAnimation *__hidden); // rax
+  __int64 (__fastcall *v10)(CAnimation *); // rax
   int Count; // eax
   __int64 v12; // r12
   CSharedSectionAnimationPrimitiveBuffer *v13; // rcx
@@ -56,7 +56,7 @@ char __fastcall CAnimation::UpdateAnimateValues(CAnimation *this)
   __int64 (***v36)(void); // rcx
   unsigned __int64 v37; // r12
   signed __int64 v38; // r14
-  unsigned __int64 (__fastcall *v39)(CAnimation *__hidden); // rax
+  __int64 (__fastcall *v39)(CAnimation *); // rax
   int v40; // eax
   __int64 v41; // r8
   unsigned __int64 v42; // rcx
@@ -71,7 +71,7 @@ char __fastcall CAnimation::UpdateAnimateValues(CAnimation *this)
   float v51; // xmm7_4
   char v52; // al
   __int64 (***v53)(void); // r14
-  bool (__fastcall *v54)(CAnimation *__hidden, enum DwmAnimationHandoffType::Enum *, float *, unsigned __int64 *); // rax
+  __int64 (__fastcall *v54)(CAnimation *, enum DwmAnimationHandoffType::Enum *, float *, unsigned __int64 *); // rax
   __int64 (**v55)(void); // rcx
   float v56; // r14d
   signed __int64 v57; // r15
@@ -122,42 +122,42 @@ char __fastcall CAnimation::UpdateAnimateValues(CAnimation *this)
   __int64 v102; // [rsp+E8h] [rbp-18h]
 
   v1 = *((_QWORD *)this - 6);
-  v2 = *(double *)&this;
+  v2 = this;
   *(_QWORD *)&v90[0] = this;
   v3 = (__int64 *)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v1 + 352) + 24LL))(*(_QWORD *)(v1 + 352));
   v4 = *v3;
-  if ( (unsigned __int64)*v3 < *(_QWORD *)(*(_QWORD *)&v2 + 64LL) || !*(_DWORD *)(*(_QWORD *)&v2 + 32LL) )
+  if ( (unsigned __int64)*v3 < *((_QWORD *)v2 + 8) || !*((_DWORD *)v2 + 8) )
   {
     return 0;
   }
-  v5 = *(_BYTE *)(*(_QWORD *)&v2 + 224LL) == 0;
-  v6 = *(_QWORD *)(*(_QWORD *)&v2 + 120LL);
+  v5 = *((_BYTE *)v2 + 224) == 0;
+  v6 = *((_QWORD *)v2 + 15);
   v91 = v6;
-  *(_BYTE *)(*(_QWORD *)&v2 + 220LL) = 1;
+  *((_BYTE *)v2 + 220) = 1;
   if ( v5 )
   {
-    v6 += v4 - *(_QWORD *)(*(_QWORD *)&v2 + 128LL);
+    v6 += v4 - *((_QWORD *)v2 + 16);
     v91 = v6;
   }
   v87 = 0.0;
-  v7 = (__int64 (****)(void))(*(_QWORD *)&v2 + 176LL);
+  v7 = (__int64 (****)(void))((char *)v2 + 176);
   v86 = 0.0;
-  v8 = *(CSharedSectionAnimationPrimitiveBuffer **)(*(_QWORD *)&v2 + 176LL);
+  v8 = (CSharedSectionAnimationPrimitiveBuffer *)*((_QWORD *)v2 + 22);
   v89 = 0LL;
   v85 = 0.0;
   v9 = v6;
-  v10 = **(unsigned __int64 (__fastcall ***)(CAnimation *__hidden))v8;
+  v10 = **(__int64 (__fastcall ***)(CAnimation *))v8;
   if ( v10 == CAnimation::GetPrimitivesCount )
   {
     v8 = (CSharedSectionAnimationPrimitiveBuffer *)*((_QWORD *)v8 + 1);
-    v10 = *(unsigned __int64 (__fastcall **)(CAnimation *__hidden))(*(_QWORD *)v8 + 40LL);
+    v10 = *(__int64 (__fastcall **)(CAnimation *))(*(_QWORD *)v8 + 40LL);
 LABEL_7:
     Count = ((__int64 (__fastcall *)(CSharedSectionAnimationPrimitiveBuffer *, unsigned __int64 (__fastcall *)(CSharedSectionAnimationPrimitiveBuffer *)))v10)(
               v8,
               CSharedSectionAnimationPrimitiveBuffer::GetCount);
     goto LABEL_8;
   }
-  if ( v10 != CSharedSectionAnimationPrimitiveBuffer::GetCount )
+  if ( (char *)v10 != (char *)CSharedSectionAnimationPrimitiveBuffer::GetCount )
   {
     goto LABEL_7;
   }
@@ -216,7 +216,7 @@ LABEL_16:
   {
     goto LABEL_33;
   }
-  v21 = *(_DWORD *)(*(_QWORD *)&v2 + 184LL);
+  v21 = *((_DWORD *)v2 + 46);
   if ( v21 == -1 )
   {
     goto LABEL_27;
@@ -246,10 +246,10 @@ LABEL_23:
   }
   if ( *(_QWORD *)(v25 + 8) > v6 )
   {
-    *(_DWORD *)(*(_QWORD *)&v2 + 184LL) = -1;
+    *((_DWORD *)v2 + 46) = -1;
   }
 LABEL_27:
-  for ( i = *(_DWORD *)(*(_QWORD *)&v2 + 184LL); ; *(_DWORD *)(*(_QWORD *)&v2 + 184LL) = i )
+  for ( i = *((_DWORD *)v2 + 46); ; *((_DWORD *)v2 + 46) = i )
   {
     v27 = *v7;
     ++i;
@@ -292,14 +292,14 @@ LABEL_97:
       break;
     }
   }
-  v30 = *(unsigned int *)(*(_QWORD *)&v2 + 184LL);
-  v2 = v90[0];
+  v30 = *((unsigned int *)v2 + 46);
+  v2 = *(CAnimation **)&v90[0];
   v31 = v88;
   if ( (_DWORD)v30 == -1 )
   {
 LABEL_33:
     AnimationValue = 0;
-    *(_BYTE *)(*(_QWORD *)&v2 + 222LL) = 0;
+    *((_BYTE *)v2 + 222) = 0;
     goto LABEL_34;
   }
   v34 = v88 + 32 * v30;
@@ -319,13 +319,13 @@ LABEL_33:
       v36 = *v7;
       v37 = 0LL;
       v38 = 0LL;
-      v39 = (unsigned __int64 (__fastcall *)(CAnimation *__hidden))***v7;
+      v39 = (__int64 (__fastcall *)(CAnimation *))***v7;
       if ( v39 == CAnimation::GetPrimitivesCount )
       {
-        v39 = (unsigned __int64 (__fastcall *)(CAnimation *__hidden))*((_QWORD *)*v36[1] + 5);
+        v39 = (__int64 (__fastcall *)(CAnimation *))*((_QWORD *)*v36[1] + 5);
         goto LABEL_44;
       }
-      if ( v39 == CSharedSectionAnimationPrimitiveBuffer::GetCount )
+      if ( (char *)v39 == (char *)CSharedSectionAnimationPrimitiveBuffer::GetCount )
       {
         v40 = CSharedSectionAnimationPrimitiveBuffer::GetCount((CSharedSectionAnimationPrimitiveBuffer *)v36);
       }
@@ -395,7 +395,7 @@ LABEL_67:
         AnimationValue = 0;
         v52 = 0;
 LABEL_87:
-        *(_BYTE *)(*(_QWORD *)&v2 + 222LL) = v52;
+        *((_BYTE *)v2 + 222) = v52;
         goto LABEL_34;
       }
       goto LABEL_56;
@@ -449,7 +449,7 @@ LABEL_65:
     goto LABEL_33;
   }
   v53 = *v7;
-  v54 = (bool (__fastcall *)(CAnimation *__hidden, enum DwmAnimationHandoffType::Enum *, float *, unsigned __int64 *))(**v7)[2];
+  v54 = (__int64 (__fastcall *)(CAnimation *, enum DwmAnimationHandoffType::Enum *, float *, unsigned __int64 *))(**v7)[2];
   if ( v54 == CAnimation::GetHandoffData )
   {
     v55 = v53[13];
@@ -542,8 +542,8 @@ LABEL_86:
     }
   }
   v87 = v51;
-  *(_BYTE *)(*(_QWORD *)&v2 + 222LL) = v84;
-  v59 = *(_DWORD *)(*(_QWORD *)&v2 + 32LL);
+  *((_BYTE *)v2 + 222) = v84;
+  v59 = *((_DWORD *)v2 + 8);
   v60 = 0;
   v90[0] = (double)(int)v6 / (double)(int)g_qpcFrequency.LowPart;
   if ( v59 )
@@ -551,7 +551,7 @@ LABEL_86:
     v61 = v90[0];
     do
     {
-      v62 = *(_QWORD *)(*(_QWORD *)&v2 + 8LL);
+      v62 = *((_QWORD *)v2 + 1);
       v63 = *(_QWORD *)(v62 + 16LL * v60);
       v64 = *(unsigned int *)(v62 + 16LL * v60 + 8);
       v65 = *(__int64 (__fastcall **)(__int64, int, __int64, float *))(*(_QWORD *)v63 + 96LL);
@@ -565,12 +565,12 @@ LABEL_86:
       }
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x100) != 0 )
       {
-        v68 = *(_QWORD *)(*(_QWORD *)&v2 + 8LL);
+        v68 = *((_QWORD *)v2 + 1);
         v85 = v87;
         v90[0] = v61;
         v86 = *(float *)(v68 + 16LL * v60 + 8);
         v88 = *(_QWORD *)(v68 + 16LL * v60);
-        v89 = *(_QWORD *)&v2 - 72LL;
+        v89 = (unsigned __int64)v2 - 72;
         v93 = v90;
         v95 = &v89;
         v97 = &v88;
@@ -582,59 +582,56 @@ LABEL_86:
         v100 = 4LL;
         v102 = 4LL;
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_DCOMPEVENT_ANIMATION_UPDATE_VALUE,
           v66,
           6u,
           &v92);
       }
-      v67 = *(_DWORD *)(*(_QWORD *)&v2 + 32LL);
+      v67 = *((_DWORD *)v2 + 8);
       ++v60;
     }
     while ( v60 < v67 );
     v6 = v91;
     if ( v67 )
     {
-      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)&v2 - 48LL) + 864LL) + 440LL) |= 2u;
+      *(_BYTE *)(*(_QWORD *)(*((_QWORD *)v2 - 6) + 864LL) + 440LL) |= 2u;
     }
   }
 LABEL_34:
-  if ( *(_DWORD *)(*(_QWORD *)&v2 + 216LL) )
+  if ( *((_DWORD *)v2 + 54) )
   {
-    if ( *(_DWORD *)(*(_QWORD *)&v2 + 212LL) )
+    if ( *((_DWORD *)v2 + 53) )
     {
-      for ( j = *(unsigned int *)(*(_QWORD *)&v2 + 136LL);
-            (unsigned int)j < *(_DWORD *)(*(_QWORD *)&v2 + 104LL);
-            *(_DWORD *)(*(_QWORD *)&v2 + 136LL) = j )
+      for ( j = *((unsigned int *)v2 + 34); (unsigned int)j < *((_DWORD *)v2 + 26); *((_DWORD *)v2 + 34) = j )
       {
-        if ( *(_QWORD *)(*(_QWORD *)(*(_QWORD *)&v2 + 80LL) + 16 * j) > v6 )
+        if ( *(_QWORD *)(*((_QWORD *)v2 + 10) + 16 * j) > v6 )
         {
           break;
         }
-        v74 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(*(_QWORD *)(*(_QWORD *)&v2 - 48LL) + 6432LL)
-                                                         + 72LL))(
-                *(_QWORD *)(*(_QWORD *)(*(_QWORD *)&v2 - 48LL) + 6432LL),
+        v74 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(*((_QWORD *)v2 - 6) + 6432LL) + 72LL))(
+                *(_QWORD *)(*((_QWORD *)v2 - 6) + 6432LL),
                 1LL);
         if ( v74 )
         {
-          v79 = *(_QWORD *)(*(_QWORD *)&v2 + 80LL);
-          v80 = 2LL * *(unsigned int *)(*(_QWORD *)&v2 + 136LL);
-          *(_QWORD *)&v90[0] = *(unsigned int *)(*(_QWORD *)&v2 + 216LL);
-          *(_QWORD *)&v90[1] = *(unsigned int *)(*(_QWORD *)&v2 + 212LL);
+          v79 = *((_QWORD *)v2 + 10);
+          v80 = 2LL * *((unsigned int *)v2 + 34);
+          *(_QWORD *)&v90[0] = *((unsigned int *)v2 + 54);
+          *(_QWORD *)&v90[1] = *((unsigned int *)v2 + 53);
           LODWORD(v83) = *(_DWORD *)(v79 + 8 * v80 + 12);
           LODWORD(v82) = *(_DWORD *)(v79 + 8 * v80 + 8);
           LOWORD(v81) = 0;
           CoreUICallSend(v74, (__int64)v90, 2LL, 1LL, v81, (__int64)&unk_180343EEC, v82, v83);
         }
-        j = (unsigned int)(*(_DWORD *)(*(_QWORD *)&v2 + 136LL) + 1);
+        j = (unsigned int)(*((_DWORD *)v2 + 34) + 1);
       }
     }
   }
-  if ( *(_BYTE *)(*(_QWORD *)&v2 + 222LL) )
+  if ( *((_BYTE *)v2 + 222) )
   {
-    if ( !*(_BYTE *)(*(_QWORD *)&v2 + 223LL) )
+    if ( !*((_BYTE *)v2 + 223) )
     {
-      CAnimation::EndAnimation((CAnimation *)(*(_QWORD *)&v2 - 72LL));
+      CAnimation::EndAnimation((CAnimation *)((char *)v2 - 72));
     }
   }
   return AnimationValue;

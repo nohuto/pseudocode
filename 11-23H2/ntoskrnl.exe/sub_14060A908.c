@@ -28,7 +28,7 @@ __int64 __fastcall sub_14060A908(struct _LIST_ENTRY *a1)
   __int64 v16; // [rsp+98h] [rbp+47h]
   int v17; // [rsp+A0h] [rbp+4Fh]
 
-  Flink = (struct _LIST_ENTRY *)&PspHostSiloGlobals;
+  Flink = (struct _LIST_ENTRY *)PspHostSiloGlobals;
   if ( a1 )
   {
     Flink = a1[93].Flink;
@@ -50,7 +50,7 @@ __int64 __fastcall sub_14060A908(struct _LIST_ENTRY *a1)
     HIDWORD(v6[2939].Blink) = -1;
     v6->Flink = Pool2;
     Flink[56].Blink = v6;
-    QueryTable.QueryRoutine = (int (__fastcall *)(wchar_t *, unsigned int, void *, unsigned int, void *, void *))&ExpQueryRegistryRoutine;
+    QueryTable.QueryRoutine = (int (__fastcall *)(wchar_t *, unsigned int, void *, unsigned int, void *, void *))ExpQueryRegistryRoutine;
     QueryTable.DefaultLength = 81920;
     QueryTable.Name = L"ProductPolicy";
     QueryTable.Flags = 256;

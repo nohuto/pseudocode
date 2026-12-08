@@ -17,7 +17,7 @@
 __int64 __fastcall IopSetDeviceSecurityDescriptor(__int64 a1, unsigned int *a2, __int64 a3, int a4, _DWORD *a5)
 {
   struct _KTHREAD *CurrentThread; // rsi
-  _DWORD *v9; // r13
+  GENERIC_MAPPING *v9; // r13
   volatile signed __int64 *v11; // rbx
   int v12; // edi
   unsigned int v13; // edx
@@ -27,7 +27,7 @@ __int64 __fastcall IopSetDeviceSecurityDescriptor(__int64 a1, unsigned int *a2, 
   P = 0LL;
   v15 = 0LL;
   CurrentThread = KeGetCurrentThread();
-  v9 = a5;
+  v9 = (GENERIC_MAPPING *)a5;
   while ( 1 )
   {
     --CurrentThread->KernelApcDisable;
@@ -38,7 +38,7 @@ __int64 __fastcall IopSetDeviceSecurityDescriptor(__int64 a1, unsigned int *a2, 
       __fastfail(0xEu);
     }
     ExReleaseResourceLite(&IopSecurityResource);
-    KiLeaveCriticalRegionUnsafe(CurrentThread);
+    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
     P = (PVOID)v11;
     if ( !v11 )
     {
@@ -59,12 +59,12 @@ LABEL_8:
       *(_QWORD *)(a1 + 272) = v15;
       *(_DWORD *)(*(_QWORD *)(a1 + 312) + 32LL) &= ~0x800u;
       ExReleaseResourceLite(&IopSecurityResource);
-      KiLeaveCriticalRegionUnsafe(CurrentThread);
+      KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
       v13 = 2;
       goto LABEL_8;
     }
     ExReleaseResourceLite(&IopSecurityResource);
-    KiLeaveCriticalRegionUnsafe(CurrentThread);
+    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
     ObDereferenceSecurityDescriptor((__int64)v11, 1u);
     ObDereferenceSecurityDescriptor(v15, 1u);
   }

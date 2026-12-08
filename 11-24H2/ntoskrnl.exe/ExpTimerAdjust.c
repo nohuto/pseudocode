@@ -29,7 +29,7 @@ char __fastcall ExpTimerAdjust(PKTIMER Timer, unsigned int a2, __int64 a3, __int
   v20 = 0LL;
   v21 = 0;
   KxAcquireSpinLock((PKSPIN_LOCK)&Timer[1]);
-  v10 = KeCancelTimerInternal((__int64)Timer, &v20, &v21, (unsigned int *)&Timer[5]);
+  v10 = KeCancelTimerInternal(Timer, &v20, &v21, Timer + 5);
   if ( v10 )
   {
     v11 = ExpCalcAdjustedDueTime(v20, v21, a3, a4, a5);

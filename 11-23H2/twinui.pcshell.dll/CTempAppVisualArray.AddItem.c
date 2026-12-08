@@ -21,13 +21,12 @@ __int64 __fastcall CTempAppVisualArray::AddItem(CTempAppVisualArray *this, struc
   __int64 *v8; // rbx
   void *v9; // r8
   __int64 v10; // rdx
-  __int64 *v11; // rdx
+  _EVENT_DATA_DESCRIPTOR *v11; // rdx
   void *v13; // r8
   __int64 v14; // rdx
-  __int64 *v15; // rdx
-  struct ITemporaryAppVisual *v16; // [rsp+58h] [rbp+38h] BYREF
-  void *v17; // [rsp+60h] [rbp+40h] BYREF
-  struct IUnknown *v18; // [rsp+68h] [rbp+48h] BYREF
+  _EVENT_DATA_DESCRIPTOR *v15; // rdx
+  _EVENT_DATA_DESCRIPTOR v16; // [rsp+58h] [rbp+38h] BYREF
+  struct IUnknown *v17; // [rsp+68h] [rbp+48h] BYREF
 
   v4 = -2147024809;
   v5 = (*(__int64 (__fastcall **)(struct ITemporaryAppVisual *))(*(_QWORD *)a2 + 32LL))(a2);
@@ -45,20 +44,24 @@ __int64 __fastcall CTempAppVisualArray::AddItem(CTempAppVisualArray *this, struc
     case 6:
 LABEL_9:
       v6 = *(_QWORD *)a2;
-      v18 = 0LL;
+      v17 = 0LL;
       v7 = *(__int64 (__fastcall **)(struct ITemporaryAppVisual *, GUID *, __int64 *))(v6 + 48);
-      v8 = (__int64 *)*Microsoft::WRL::ComPtr<IImmersiveApplicationArrayService>::operator&((__int64)&v18, &v16);
+      v8 = (__int64 *)*Microsoft::WRL::ComPtr<IImmersiveApplicationArrayService>::operator&((__int64)&v17, &v16);
       Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease(v8);
       v4 = v7(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v8);
       if ( v4 >= 0 )
       {
-        v17 = 0LL;
+        *(_QWORD *)&v16.Size = 0LL;
         v4 = -2147024809;
-        Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v17);
-        if ( (int)CTempAppVisualArray::GetItemForObject(this, v18, &GUID_114ed843_c914_443d_9588_6ffb643e73d0, &v17) < 0 )
+        Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v16.Size);
+        if ( (int)CTempAppVisualArray::GetItemForObject(
+                    this,
+                    v17,
+                    &GUID_114ed843_c914_443d_9588_6ffb643e73d0,
+                    (void **)&v16.Size) < 0 )
         {
-          v16 = a2;
-          Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v16);
+          v16.Ptr = (ULONGLONG)a2;
+          Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v16);
           v10 = *((_QWORD *)this + 3);
           v4 = 0;
           if ( v10 != *((_QWORD *)this + 5)
@@ -68,22 +71,22 @@ LABEL_9:
                        v9),
                 v4 >= 0) )
           {
-            v11 = (__int64 *)(*((_QWORD *)this + 2) + 8 * (*((_QWORD *)this + 3))++);
+            v11 = (_EVENT_DATA_DESCRIPTOR *)(*((_QWORD *)this + 2) + 8 * (*((_QWORD *)this + 3))++);
             if ( v11 )
             {
-              *v11 = 0LL;
-              if ( v11 != (__int64 *)&v16 )
+              v11->Ptr = 0LL;
+              if ( v11 != &v16 )
               {
-                v16 = 0LL;
-                *v11 = (__int64)a2;
+                v16.Ptr = 0LL;
+                v11->Ptr = (ULONGLONG)a2;
               }
             }
           }
           Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v16);
         }
-        Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v17);
+        Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v16.Size);
       }
-      Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease((__int64 *)&v18);
+      Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease((__int64 *)&v17);
       return (unsigned int)v4;
   }
   if ( v5 != 7 )
@@ -95,8 +98,8 @@ LABEL_9:
     goto LABEL_9;
   }
 LABEL_20:
-  v16 = a2;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v16);
+  v16.Ptr = (ULONGLONG)a2;
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v16);
   v14 = *((_QWORD *)this + 3);
   v4 = 0;
   if ( v14 != *((_QWORD *)this + 5)
@@ -106,14 +109,14 @@ LABEL_20:
                v13),
         v4 >= 0) )
   {
-    v15 = (__int64 *)(*((_QWORD *)this + 2) + 8 * (*((_QWORD *)this + 3))++);
+    v15 = (_EVENT_DATA_DESCRIPTOR *)(*((_QWORD *)this + 2) + 8 * (*((_QWORD *)this + 3))++);
     if ( v15 )
     {
-      *v15 = 0LL;
-      if ( v15 != (__int64 *)&v16 )
+      v15->Ptr = 0LL;
+      if ( v15 != &v16 )
       {
-        v16 = 0LL;
-        *v15 = (__int64)a2;
+        v16.Ptr = 0LL;
+        v15->Ptr = (ULONGLONG)a2;
       }
     }
   }

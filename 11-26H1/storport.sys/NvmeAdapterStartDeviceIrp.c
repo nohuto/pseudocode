@@ -80,7 +80,7 @@ __int64 __fastcall NvmeAdapterStartDeviceIrp(__int64 Context, PIRP Irp)
       CurrentStackLocation[-1].FileObject = CurrentStackLocation->FileObject;
       CurrentStackLocation[-1].Control = 0;
       v11 = Irp->Tail.Overlay.CurrentStackLocation;
-      v11[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))&NvmePnpAsyncStartComplete;
+      v11[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))NvmePnpAsyncStartComplete;
       v11[-1].Context = v7;
       v11[-1].Control = -32;
       Irp->Tail.Overlay.CurrentStackLocation->Control |= 1u;

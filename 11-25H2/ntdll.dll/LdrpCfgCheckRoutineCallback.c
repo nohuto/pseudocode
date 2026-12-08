@@ -6,33 +6,33 @@
  *     LdrControlFlowGuardEnforcedWithExportSuppression
  */
 
-__int64 LdrpCfgCheckRoutineCallback()
+ULONG64 LdrpCfgCheckRoutineCallback()
 {
   __int16 v0; // dx
   __int64 (__fastcall **v1)(); // r8
-  __int64 result; // rax
-  __int64 (__fastcall *v3)(); // rcx
-  __int64 (__fastcall *v4)(); // rdx
+  ULONG64 result; // rax
+  __int64 (__fastcall *ScpCfgCheckFunction)(); // rcx
+  __int64 (__fastcall *ScpCfgCheckESFunction)(); // rdx
 
   if ( LdrControlFlowGuardEnforcedWithExportSuppression() && (v0 & 0x4000) != 0 )
   {
-    result = qword_1801F0548;
-    v4 = LdrpValidateUserCallTargetES;
-    if ( qword_1801F0548 )
+    result = LdrSystemDllInitBlock.ScpCfgCheckESFunction;
+    ScpCfgCheckESFunction = LdrpValidateUserCallTargetES;
+    if ( LdrSystemDllInitBlock.ScpCfgCheckESFunction )
     {
-      v4 = (__int64 (__fastcall *)())qword_1801F0548;
+      ScpCfgCheckESFunction = (__int64 (__fastcall *)())LdrSystemDllInitBlock.ScpCfgCheckESFunction;
     }
-    *v1 = v4;
+    *v1 = ScpCfgCheckESFunction;
   }
   else
   {
-    result = qword_1801F0540;
-    v3 = LdrpValidateUserCallTarget;
-    if ( qword_1801F0540 )
+    result = LdrSystemDllInitBlock.ScpCfgCheckFunction;
+    ScpCfgCheckFunction = LdrpValidateUserCallTarget;
+    if ( LdrSystemDllInitBlock.ScpCfgCheckFunction )
     {
-      v3 = (__int64 (__fastcall *)())qword_1801F0540;
+      ScpCfgCheckFunction = (__int64 (__fastcall *)())LdrSystemDllInitBlock.ScpCfgCheckFunction;
     }
-    *v1 = v3;
+    *v1 = ScpCfgCheckFunction;
   }
   return result;
 }

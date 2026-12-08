@@ -32,7 +32,7 @@
 __int64 __fastcall TcpProcessFastDatagramBatch(PKSPIN_LOCK SpinLock, __int64 a2, unsigned int *a3)
 {
   int v4; // ecx
-  LARGE_INTEGER v6; // r15
+  __int64 QuadPart; // r15
   int v7; // eax
   _QWORD *v8; // rax
   PKSPIN_LOCK v9; // rdx
@@ -151,7 +151,7 @@ __int64 __fastcall TcpProcessFastDatagramBatch(PKSPIN_LOCK SpinLock, __int64 a2,
 
   PerformanceFrequency.QuadPart = a2;
   v4 = *(_DWORD *)(a2 + 20);
-  v6.QuadPart = a2;
+  QuadPart = a2;
   if ( !v4 || (v69 = *((_WORD *)SpinLock + 402), (v69 & 0x800) == 0) )
   {
     KeBugCheck(0x4Fu);
@@ -183,10 +183,10 @@ __int64 __fastcall TcpProcessFastDatagramBatch(PKSPIN_LOCK SpinLock, __int64 a2,
   {
     ++*(_QWORD *)((char *)TcpipGlobalCounters + v70 + 248);
     v71 = *a3;
-    v72 = *(unsigned int *)(v6.QuadPart + 16);
+    v72 = *(unsigned int *)(QuadPart + 16);
     v106 = a3[1];
-    v110 = *(_QWORD *)(v6.QuadPart + 8);
-    v111 = *(_QWORD *)v6.QuadPart;
+    v110 = *(_QWORD *)(QuadPart + 8);
+    v111 = *(_QWORD *)QuadPart;
     *(_QWORD *)&v118 = 0LL;
     v113 = 0LL;
     v104 = v71;
@@ -402,9 +402,9 @@ LABEL_186:
     TcpDeliverReceive(
       (LARGE_INTEGER *)SpinLock,
       (LARGE_INTEGER *)SpinLock + 69,
-      *(_QWORD *)v6.QuadPart,
-      *(_QWORD *)(v6.QuadPart + 8),
-      *(unsigned int *)(v6.QuadPart + 16),
+      *(_QWORD *)QuadPart,
+      *(_QWORD *)(QuadPart + 8),
+      *(unsigned int *)(QuadPart + 16),
       *a3,
       a3[1],
       0);
@@ -423,7 +423,7 @@ LABEL_112:
     }
     if ( !(v57 + SpinLock[73] + SpinLock[78] + SpinLock[79]) )
     {
-      v58 = *(_DWORD *)(v6.QuadPart + 20);
+      v58 = *(_DWORD *)(QuadPart + 20);
       v59 = a3[1];
       v60 = *a3;
       while ( v58 )
@@ -528,7 +528,7 @@ LABEL_112:
                     }
                   }
                   while ( (_WORD)v106 != PartitionCount );
-                  v6 = PerformanceFrequency;
+                  QuadPart = PerformanceFrequency.QuadPart;
                 }
                 if ( (unsigned __int8)RtlIsTimerWheelSuspended(*((_QWORD *)PartitionFromKey + 8)) )
                 {
@@ -569,11 +569,11 @@ LABEL_112:
       }
     }
     v11 = (*((_BYTE *)SpinLock + 794) & 4) == 0;
-    v12 = *(_DWORD *)(v6.QuadPart + 16);
+    v12 = *(_DWORD *)(QuadPart + 16);
     v13 = *a3;
     v14 = a3[1];
-    v15 = *(_DWORD *)(v6.QuadPart + 20);
-    v16 = *(_DWORD *)(v6.QuadPart + 24);
+    v15 = *(_DWORD *)(QuadPart + 20);
+    v16 = *(_DWORD *)(QuadPart + 24);
     v104 = v12;
     if ( v11 )
     {
@@ -654,7 +654,7 @@ LABEL_112:
               }
             }
             while ( (_WORD)v106 != PartitionCount );
-            v6 = PerformanceFrequency;
+            QuadPart = PerformanceFrequency.QuadPart;
           }
           if ( (unsigned __int8)RtlIsTimerWheelSuspended(*(_QWORD *)(v108 + 64)) )
           {
@@ -754,7 +754,7 @@ LABEL_112:
     {
       LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
       v18 = SpinLock[116];
-      v19 = *(_DWORD *)(v6.QuadPart + 16);
+      v19 = *(_DWORD *)(QuadPart + 16);
       v104 = v19;
       v20 = *(_QWORD *)(v18 + 56);
       if ( (TcpStartedModules & 0x100) != 0 )
@@ -917,8 +917,8 @@ LABEL_42:
   }
 LABEL_44:
   result = 0LL;
-  *(_QWORD *)(v6.QuadPart + 16) = 0LL;
-  *(_QWORD *)(v6.QuadPart + 8) = 0LL;
-  *(_QWORD *)v6.QuadPart = 0LL;
+  *(_QWORD *)(QuadPart + 16) = 0LL;
+  *(_QWORD *)(QuadPart + 8) = 0LL;
+  *(_QWORD *)QuadPart = 0LL;
   return result;
 }

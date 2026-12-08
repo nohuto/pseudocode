@@ -144,7 +144,7 @@ __int64 __fastcall MiFindContiguousPagesEx(
   _QWORD v101[8]; // [rsp+F0h] [rbp-10h] BYREF
   unsigned __int64 v102; // [rsp+130h] [rbp+30h]
   unsigned __int64 v103; // [rsp+138h] [rbp+38h]
-  __int128 v104; // [rsp+140h] [rbp+40h] BYREF
+  LIST_ENTRY v104; // [rsp+140h] [rbp+40h] BYREF
   _QWORD v105[2]; // [rsp+150h] [rbp+50h] BYREF
   _QWORD v106[2]; // [rsp+160h] [rbp+60h] BYREF
   _BYTE v107[128]; // [rsp+170h] [rbp+70h] BYREF
@@ -254,7 +254,7 @@ __int64 __fastcall MiFindContiguousPagesEx(
     || (MiInitializePageColorBase(
           (__int64)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26],
           0,
-          (__int64)&v104),
+          &v104),
         !(unsigned int)MiCreateUltraThreadContext((__int64)v107, (__int64)&v104, 8, 0)) )
   {
     v51 = -1073741670;
@@ -479,7 +479,7 @@ LABEL_58:
                           SchedulerAssist[5] &= v70;
                           if ( v66 )
                           {
-                            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                           }
                         }
                       }
@@ -511,7 +511,7 @@ LABEL_58:
                       v64[5] &= v65;
                       if ( v66 )
                       {
-                        KiRemoveSystemWorkPriorityKick(v63);
+                        KiRemoveSystemWorkPriorityKick((__int64)v63);
                       }
                     }
                   }
@@ -575,14 +575,14 @@ LABEL_135:
     {
       break;
     }
-    if ( (DWORD1(PerfGlobalGroupMask) & 0x100000) != 0 )
+    if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x100000) != 0 )
     {
       v105[1] = 16LL;
       v73 = *(_QWORD *)&KeGetCurrentThread()[1].CurrentRunTime;
       v106[1] = a6 << 12;
       v106[0] = v73;
       v105[0] = v106;
-      EtwTraceKernelEvent((unsigned int)v105, 1, 537919488, 625, 4200962);
+      EtwTraceKernelEvent((__int64)v105, 1u, 0x20100000u, 625, 4200962);
     }
     v74 = v81;
     ++dword_140C138D8;
@@ -608,7 +608,7 @@ LABEL_147:
   if ( (v16 & 0x20000000) == 0 )
   {
     MiReturnCommit((__int64)v14, a6);
-    if ( v14 == (_SLIST_HEADER *)&MiSystemPartition )
+    if ( v14 == (_SLIST_HEADER *)MiSystemPartition )
     {
       v75 = KeGetCurrentPrcb();
       CachedResidentAvailable = (int)v75->CachedResidentAvailable;

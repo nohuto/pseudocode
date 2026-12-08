@@ -69,7 +69,7 @@ void __fastcall PspIumFreePhysicalPages(__int64 a1, int a2, ULONG_PTR a3)
         SchedulerAssist[5] &= v10;
         if ( v11 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

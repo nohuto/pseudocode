@@ -32,7 +32,7 @@ void __fastcall ndisNsiQueuedIfBlockRodChangeNotification(__int64 a1, __int64 a2
   v6 = *(_DWORD *)(a2 + 96);
   v7 = *(_DWORD *)(a2 + 100);
   v5[0] = 1LL;
-  ndisNsiNotifyClientInterfaceChange((__int64)v2, 0, (__int64)v5, 1);
+  ndisNsiNotifyClientInterfaceChange(v2, 0, (__int64)v5, 1);
   v4 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
   IFBLOCK_DECREMENT_REF(v2, 0xAu);
   KeReleaseSpinLock(&ndisIfListLock, v4);

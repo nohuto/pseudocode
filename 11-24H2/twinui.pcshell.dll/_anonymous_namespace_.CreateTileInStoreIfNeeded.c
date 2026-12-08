@@ -21,7 +21,7 @@ __m128i *__fastcall anonymous_namespace_::CreateTileInStoreIfNeeded(__m128i *a1,
 {
   volatile signed __int32 **v6; // rax
   volatile signed __int32 *v7; // rdx
-  volatile signed __int32 *v8; // rbx
+  __m128i *v8; // rbx
   signed int v9; // eax
   signed int v10; // eax
   char **v11; // rax
@@ -56,12 +56,12 @@ __m128i *__fastcall anonymous_namespace_::CreateTileInStoreIfNeeded(__m128i *a1,
       (__int64 (__fastcall ***)(_QWORD, void *, _QWORD **))*a3);
     LODWORD(v20) = 0;
     v21 = 0LL;
-    v8 = (volatile signed __int32 *)v14;
+    v8 = v14;
     v9 = (*(__int64 (__fastcall **)(__m128i *))(v14->m128i_i64[0] + 96))(v14);
     winrt::check_hresult(&v16, v9, (unsigned int *)&v20);
     LODWORD(v20) = 0;
     v21 = 0LL;
-    v10 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v8 + 104LL))(v8);
+    v10 = (*(__int64 (__fastcall **)(__m128i *))(v8->m128i_i64[0] + 104))(v8);
     winrt::check_hresult(&v16, v10, (unsigned int *)&v20);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
   }

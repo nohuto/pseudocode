@@ -16,14 +16,14 @@ void __fastcall lambda_6f20433e237056822ca4350483f9bb11_::operator()(__int64 a1)
 {
   __int64 v1; // rdi
   _QWORD *v2; // rax
-  CWin32ApplicationView *v3[5]; // [rsp+20h] [rbp-28h] BYREF
+  struct IUnknown *v3[5]; // [rsp+20h] [rbp-28h] BYREF
 
-  v3[0] = (CWin32ApplicationView *)Platform::Details::ResolveWeakReference(
-                                     (__int64)&_uuidof__AVGuidedSnapAssistViewController__,
-                                     a1);
-  v1 = __abi_winrt_ptr_ctor((__int64)v3[0]);
-  v3[1] = (CWin32ApplicationView *)v1;
-  __abi_winrt_ptr_dtor(v3[0]);
+  v3[0] = (struct IUnknown *)Platform::Details::ResolveWeakReference(
+                               (__int64)&_uuidof__AVGuidedSnapAssistViewController__,
+                               a1);
+  v1 = __abi_winrt_ptr_ctor(v3[0]);
+  v3[1] = (struct IUnknown *)v1;
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v3[0]);
   if ( v1 )
   {
     v2 = wil::com_ptr_t<IMultitaskingViewHost,wil::err_exception_policy>::query<IXamlSnapAssistViewHostInternal>(

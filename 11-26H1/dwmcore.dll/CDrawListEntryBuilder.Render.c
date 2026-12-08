@@ -333,7 +333,7 @@ LABEL_30:
   v108 = v18 + v11;
   if ( v18 + v11 < v18 )
   {
-    std::_Xoverflow_error((__int64)"overflow");
+    std::_Xoverflow_error((__int64)"overflow", v16, a3, a4);
     __debugbreak();
     goto LABEL_184;
   }
@@ -695,7 +695,7 @@ LABEL_104:
       LODWORD(v118) = v82;
       if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective(
               (__int64)&v116,
-              (float *)(v38 + 64),
+              (struct D2D_SIZE_F *)(v38 + 64),
               (float *)(v38 + 68),
               0LL) )
       {

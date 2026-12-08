@@ -11,11 +11,11 @@
 
 __int64 __fastcall CLibrarySaveOperation::_EnsureRealItems(CLibrarySaveOperation *this, __int64 a2, __int64 a3)
 {
-  __int64 *v3; // rbx
+  IUnknown *v3; // rbx
   __int64 result; // rax
   _QWORD *v5; // rdi
 
-  v3 = (__int64 *)((char *)this + 40);
+  v3 = (IUnknown *)((char *)this + 40);
   if ( *((_QWORD *)this + 5) )
   {
     return 0LL;
@@ -26,11 +26,11 @@ __int64 __fastcall CLibrarySaveOperation::_EnsureRealItems(CLibrarySaveOperation
              0LL,
              a3,
              (__int64)&GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
-             (_QWORD *)this + 4);
+             (_EVENT_DATA_DESCRIPTOR *)this + 2);
   if ( (int)result >= 0 )
   {
     SafeRelease<IViewSettings>(v3);
-    return (*(__int64 (__fastcall **)(_QWORD, __int64 *))(*(_QWORD *)*v5 + 32LL))(*v5, v3);
+    return (*(__int64 (__fastcall **)(_QWORD, IUnknown *))(*(_QWORD *)*v5 + 32LL))(*v5, v3);
   }
   return result;
 }

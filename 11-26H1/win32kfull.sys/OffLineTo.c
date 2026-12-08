@@ -12,7 +12,7 @@
 
 __int64 __fastcall OffLineTo(
         __int64 (__fastcall *a1)(SURFOBJ *, struct _CLIPOBJ *, BRUSHOBJ *, _QWORD, int, int, int, RECTL *, MIX),
-        int *a2,
+        struct _POINTL *a2,
         SURFOBJ *a3,
         struct _CLIPOBJ *a4,
         BRUSHOBJ *a5,
@@ -23,8 +23,8 @@ __int64 __fastcall OffLineTo(
         RECTL *a10,
         MIX mix)
 {
-  int v11; // edi
-  int v14; // ebx
+  LONG y; // edi
+  LONG x; // ebx
   RECTL *prclBounds; // rsi
   int v16; // edx
   int v17; // r8d
@@ -34,29 +34,29 @@ __int64 __fastcall OffLineTo(
   LONG y1; // [rsp+100h] [rbp+38h]
   LONG y2; // [rsp+110h] [rbp+48h]
 
-  v11 = a2[1];
-  v14 = *a2;
+  y = a2->y;
+  x = a2->x;
   prclBounds = a10;
-  CLIPOBJ_vOffset(a4, *a2, v11);
-  v16 = v11 + a7;
-  v17 = v11 + a9;
-  v18 = v14 + a6;
-  y1 = v11 + a7;
-  y2 = v11 + a9;
+  CLIPOBJ_vOffset(a4, a2->x, y);
+  v16 = y + a7;
+  v17 = y + a9;
+  v18 = x + a6;
+  y1 = y + a7;
+  y2 = y + a9;
   v23 = 0LL;
   if ( a10 )
   {
-    LODWORD(v23) = v14 + a10->left;
-    DWORD2(v23) = v14 + a10->right;
-    DWORD1(v23) = v11 + a10->top;
+    LODWORD(v23) = x + a10->left;
+    DWORD2(v23) = x + a10->right;
+    DWORD1(v23) = y + a10->top;
     prclBounds = (RECTL *)&v23;
-    HIDWORD(v23) = v11 + a10->bottom;
+    HIDWORD(v23) = y + a10->bottom;
   }
-  v19 = a1(a3, a4, a5, v18, v16, v14 + a8, v17, prclBounds, mix);
+  v19 = a1(a3, a4, a5, v18, v16, x + a8, v17, prclBounds, mix);
   if ( !v19 )
   {
-    v19 = EngLineTo(a3, a4, a5, v18, y1, v14 + a8, y2, prclBounds, mix);
+    v19 = EngLineTo(a3, a4, a5, v18, y1, x + a8, y2, prclBounds, mix);
   }
-  CLIPOBJ_vOffset(a4, -v14, -v11);
+  CLIPOBJ_vOffset(a4, -x, -y);
   return v19;
 }

@@ -23,5 +23,5 @@ void __fastcall CCommandStateBase::~CCommandStateBase(CCommandStateBase *this)
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

@@ -53,12 +53,12 @@ __int64 __fastcall CApplicationManager::UpdateEndpointVolume(
       goto LABEL_22;
     }
     v15 = a6;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v17 = a6;
-      WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x33u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a2, v17);
+      WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x33u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, a2, v17);
     }
     v10 = (*(__int64 (__fastcall **)(CApplicationManager *, _QWORD, __int64 *, _QWORD))(*(_QWORD *)v20 + 144LL))(
             v20,
@@ -77,11 +77,11 @@ LABEL_22:
       {
         goto LABEL_18;
       }
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_Sg(*((_QWORD *)WPP_GLOBAL_Control + 2), v11, v12, a2, a4);
+        WPP_SF_Sg(WPP_GLOBAL_Control->Logger, v11, v12, a2, a4);
       }
       v10 = (*(__int64 (__fastcall **)(CApplicationManager *, __int64, __int64 *, _QWORD))(*(_QWORD *)v20 + 56LL))(
               v20,

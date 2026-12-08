@@ -213,7 +213,7 @@ void __fastcall NtfsIoPerfWriteSummaryToLocalTracing(__int64 a1, __int64 a2)
 
   UnicodeString = 0LL;
   v9[0] = 0;
-  NtfsRepairGetVolumeId(a1, a2, 1, (__int64)&UnicodeString, v9);
+  NtfsRepairGetVolumeId(a1, a2, 1, &UnicodeString, v9);
   for ( i = 0; ; ++i )
   {
     v10 = i;

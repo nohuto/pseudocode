@@ -11,11 +11,11 @@
 NTSTATUS IoSetFsZeroingOffsetRequired(PIRP Irp)
 {
   int v1; // edx
-  __int64 v2; // r11
-  __int64 v4; // r11
+  IRP *v2; // r11
+  IRP *v4; // r11
   _WORD *IrpExtension; // rax
 
-  if ( IopIrpHasExtensionType((__int64)Irp, 4u) )
+  if ( IopIrpHasExtensionType(Irp, 4u) )
   {
     return STATUS_ALREADY_COMMITTED;
   }

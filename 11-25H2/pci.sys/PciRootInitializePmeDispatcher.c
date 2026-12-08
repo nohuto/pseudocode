@@ -16,10 +16,10 @@ __int64 __fastcall PciRootInitializePmeDispatcher(__int64 a1)
   __int64 v5; // r14
   __int64 v6; // r15
   int i; // esi
-  __int128 *v8; // rsi
+  _DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT **v8; // rsi
   int v9; // ebx
   PVOID *v10; // r15
-  _QWORD *Pool2; // rax
+  _DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *Pool2; // rax
   __int64 WorkerStartContext; // rax
   __int64 v13; // rdx
   __int64 v14; // rcx
@@ -58,7 +58,7 @@ __int64 __fastcall PciRootInitializePmeDispatcher(__int64 a1)
     ++v4;
   }
   while ( v4 < 2 );
-  v8 = &v24;
+  v8 = (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT **)&v24;
   v9 = 0;
   v10 = (PVOID *)(a1 + 2424);
   while ( 1 )
@@ -81,8 +81,8 @@ __int64 __fastcall PciRootInitializePmeDispatcher(__int64 a1)
               (PVOID)(a1 + 800LL * v9 + 1640));
       goto LABEL_14;
     }
-    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x90uLL, 'BicP');
-    *(_QWORD *)v8 = Pool2;
+    Pool2 = (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x90uLL, 'BicP');
+    *v8 = Pool2;
     if ( !Pool2 )
     {
       break;
@@ -132,7 +132,7 @@ LABEL_14:
     *v10 = Object;
     ZwClose(v20);
     ++v9;
-    v8 = (__int128 *)((char *)v8 + 8);
+    ++v8;
     v10 += 100;
     if ( v9 >= 2 )
     {

@@ -89,11 +89,7 @@ LABEL_14:
       (__int64)v23,
       (__int64)"EnterCompactOverlayModeForView");
     v23[0] = (volatile signed __int32 *)&OverlayModeTelemetry::EnterCompactOverlayModeForView::`vftable';
-    OverlayModeTelemetry::EnterCompactOverlayModeForView::StartActivity(
-      (__int64)v23,
-      (__int64)a2,
-      (__int64)v18.lpVtbl,
-      0);
+    OverlayModeTelemetry::EnterCompactOverlayModeForView::StartActivity((__int64)v23, a2, (__int64)v18.lpVtbl, 0);
     v16 = CompactOverlayPositioner::SetViewSizeConstraints((__int64)this - 96, a2, v19[0]);
     if ( v16 < 0 )
     {

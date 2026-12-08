@@ -30,6 +30,6 @@ __int64 __fastcall PopPowerRequestExecutionRequiredSettingCallback(_QWORD *a1, i
     PopPowerRequestHandleExecutionEnablementUpdate();
     v6 = 0;
   }
-  PopReleaseRwLock(&PopPowerRequestLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
   return v6;
 }

@@ -73,7 +73,7 @@ __int64 __fastcall CDesktopPositioner::_GetLaunchPosition(
   IUnknown *punk; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v41; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v42; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 *v43; // [rsp+68h] [rbp-98h] BYREF
+  struct IApplicationViewPosition **v43; // [rsp+68h] [rbp-98h] BYREF
   void *v44[2]; // [rsp+70h] [rbp-90h] BYREF
   __int64 v45; // [rsp+80h] [rbp-80h] BYREF
   __int64 v46; // [rsp+88h] [rbp-78h]
@@ -96,7 +96,7 @@ __int64 __fastcall CDesktopPositioner::_GetLaunchPosition(
   wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+88h]
 
   v38 = a2;
-  v43 = (__int64 *)a3;
+  v43 = a3;
   *a3 = 0LL;
   v53[0] = &v38;
   v53[1] = punkSite;
@@ -234,7 +234,7 @@ LABEL_43:
         {
           v21 = v37;
           v37 = 0LL;
-          *v43 = v21;
+          *v43 = (struct IApplicationViewPosition *)v21;
           v9 = 0;
         }
         else

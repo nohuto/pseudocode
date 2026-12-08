@@ -19,7 +19,7 @@ __int64 __fastcall EDPPopupCommand::get_Label(EDPPopupCommand *this, char **a2)
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
   *a2 = 0LL;
-  if ( LoadStringW(&_ImageBase, *((_DWORD *)this + 4), Buffer, 64) <= 0 )
+  if ( LoadStringW((HINSTANCE)&_ImageBase, *((_DWORD *)this + 4), Buffer, 64) <= 0 )
   {
     return wil::details::in1diag3::Return_GetLastError(
              retaddr,

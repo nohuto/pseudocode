@@ -47,11 +47,11 @@ __int64 __fastcall CVisualTree::Clean(CVisualTree *this, struct CPreComputeConte
   char v11; // bp
   __int64 v12; // rcx
   char *v13; // rdi
-  __int64 (__fastcall *v14)(); // rax
+  __int64 (__fastcall *v14)(__int64); // rax
   __int128 *v15; // rax
   __int128 v16; // xmm0
   float v17; // xmm6_4
-  float (__fastcall *v18)(CLegacyRenderTarget *__hidden); // rax
+  float (__fastcall *v18)(CLegacyRenderTarget *); // rax
   float v19; // xmm0_4
   char v20; // cl
   char *v21; // rdi
@@ -198,14 +198,14 @@ __int64 __fastcall CVisualTree::Clean(CVisualTree *this, struct CPreComputeConte
           {
             v13 = *v48;
             *((_BYTE *)this + 2631) |= (*(__int64 (__fastcall **)(char *))(*(_QWORD *)*v48 + 56LL))(*v48);
-            v14 = *(__int64 (__fastcall **)())(*(_QWORD *)v13 + 32LL);
+            v14 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)v13 + 32LL);
             if ( v14 == COffScreenRenderTarget::GetTreeBounds )
             {
               v15 = (__int128 *)(v13 + 196);
             }
             else
             {
-              v15 = (__int128 *)((__int64 (__fastcall *)(char *))v14)(v13);
+              v15 = (__int128 *)v14((__int64)v13);
             }
             v16 = *v15;
             v50 = *v15;
@@ -227,7 +227,7 @@ __int64 __fastcall CVisualTree::Clean(CVisualTree *this, struct CPreComputeConte
             }
             *((_BYTE *)this + 2630) |= (*(__int64 (__fastcall **)(char *))(*(_QWORD *)v13 + 40LL))(v13);
             v17 = *((float *)this + 648);
-            v18 = *(float (__fastcall **)(CLegacyRenderTarget *__hidden))(*(_QWORD *)v13 + 48LL);
+            v18 = *(float (__fastcall **)(CLegacyRenderTarget *))(*(_QWORD *)v13 + 48LL);
             if ( v18 == CLegacyRenderTarget::GetInflationScale )
             {
               *(float *)&v16 = CMonitorTransform::GetInflationScale((CMonitorTransform *)(v13 + 30400), v13[19217]);

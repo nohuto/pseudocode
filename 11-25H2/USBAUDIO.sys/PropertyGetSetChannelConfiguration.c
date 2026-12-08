@@ -13,7 +13,7 @@ __int64 __fastcall PropertyGetSetChannelConfiguration(PIRP Irp, __int64 a2, _LIS
   PKSFILTER FilterFromIrp; // rax
   __int64 v7; // r8
   unsigned int v8; // edx
-  __int64 Context; // r15
+  struct _KSDEVICE *Context; // r15
   __int64 v10; // rdi
   __int64 v11; // rbx
   unsigned int i; // eax
@@ -29,10 +29,10 @@ __int64 __fastcall PropertyGetSetChannelConfiguration(PIRP Irp, __int64 a2, _LIS
   {
     return v8;
   }
-  Context = (__int64)FilterFromIrp->Context;
+  Context = (struct _KSDEVICE *)FilterFromIrp->Context;
   v10 = (__int64)&FilterFromIrp->Descriptor->NodeDescriptors[7 * *(unsigned int *)(a2 + 24)];
   v11 = *(_QWORD *)(v10 + 128);
-  if ( *(_DWORD *)(*(_QWORD *)(Context + 16) + 536LL) == 1 )
+  if ( *((_DWORD *)Context->Context + 134) == 1 )
   {
     if ( (*(_DWORD *)(a2 + 20) & 3) == 1 )
     {
@@ -50,7 +50,7 @@ __int64 __fastcall PropertyGetSetChannelConfiguration(PIRP Irp, __int64 a2, _LIS
         if ( LODWORD(a3->Flink) == *(_DWORD *)(v15 + 4 * v14) )
         {
           LOBYTE(v7) = 1;
-          v8 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int64, unsigned int *, int))(v10 + 136))(
+          v8 = (*(__int64 (__fastcall **)(struct _KSDEVICE *, __int64, __int64, __int64, unsigned int *, int))(v10 + 136))(
                  Context,
                  v10,
                  v7,

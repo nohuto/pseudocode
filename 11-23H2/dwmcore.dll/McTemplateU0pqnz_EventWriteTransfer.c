@@ -63,7 +63,7 @@ ULONG __fastcall McTemplateU0pqnz_EventWriteTransfer(
   }
   v18 = v7;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_HWDEVICE_CREATE,
            0LL,
            5u,

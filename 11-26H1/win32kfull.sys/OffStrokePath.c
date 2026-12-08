@@ -12,7 +12,7 @@
 
 __int64 __fastcall OffStrokePath(
         __int64 (__fastcall *a1)(SURFOBJ *, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, POINTL *, LINEATTRS *, MIX),
-        int *a2,
+        struct _POINTL *a2,
         SURFOBJ *a3,
         struct _PATHOBJ *a4,
         CLIPOBJ *pco,
@@ -22,8 +22,8 @@ __int64 __fastcall OffStrokePath(
         LINEATTRS *a9,
         MIX a10)
 {
-  int v10; // edi
-  int v12; // ebx
+  LONG y; // edi
+  LONG x; // ebx
   POINTL *pptlBrushOrg; // rsi
   MIX mix; // r13d
   LINEATTRS *plineattrs; // r15
@@ -34,17 +34,17 @@ __int64 __fastcall OffStrokePath(
   SURFOBJ *pso; // [rsp+A0h] [rbp+18h]
 
   pso = a3;
-  v10 = a2[1];
-  v12 = *a2;
-  PATHOBJ_vOffset(a4, *a2, v10);
-  CLIPOBJ_vOffset(pco, v12, v10);
+  y = a2->y;
+  x = a2->x;
+  PATHOBJ_vOffset(a4, a2->x, y);
+  CLIPOBJ_vOffset(pco, x, y);
   pptlBrushOrg = a8;
   v22 = 0LL;
   if ( a8 )
   {
-    LODWORD(v22) = v12 + a8->x;
+    LODWORD(v22) = x + a8->x;
     pptlBrushOrg = (POINTL *)&v22;
-    HIDWORD(v22) = v10 + a8->y;
+    HIDWORD(v22) = y + a8->y;
   }
   mix = a10;
   plineattrs = a9;
@@ -53,8 +53,8 @@ __int64 __fastcall OffStrokePath(
   {
     v17 = EngStrokePath(pso, a4, pco, pxo, pbo, pptlBrushOrg, plineattrs, mix);
   }
-  v18 = -v10;
-  v19 = -v12;
+  v18 = -y;
+  v19 = -x;
   PATHOBJ_vOffset(a4, v19, v18);
   CLIPOBJ_vOffset(pco, v19, v18);
   return v17;

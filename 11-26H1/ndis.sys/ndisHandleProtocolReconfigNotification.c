@@ -119,7 +119,7 @@ __int64 __fastcall ndisHandleProtocolReconfigNotification(
       v18 = MiniportHandle;
       v10 = -1073741823;
 LABEL_24:
-      ndisMDereferenceOpenUnlocked((__int64)v7, 4u);
+      ndisMDereferenceOpenUnlocked(v7, 4u);
       goto LABEL_25;
     }
   }

@@ -43,10 +43,10 @@ __int64 __fastcall BuildQueryDirectoryIrp(
         _KEVENT *a16)
 {
   void *v16; // rdi
-  struct _KEVENT *v17; // r12
+  _KEVENT *v17; // r12
   struct _KTHREAD *CurrentThread; // r9
-  KPROCESSOR_MODE PreviousMode; // r13
-  __int64 v20; // rcx
+  char PreviousMode; // r13
+  unsigned __int64 v20; // rcx
   unsigned int v21; // eax
   __int64 result; // rax
   ULONG v23; // r8d
@@ -292,7 +292,7 @@ LABEL_71:
         (unsigned __int64)Mdl,
         PreviousMode,
         v43,
-        (__int64)RelatedDeviceObject,
+        RelatedDeviceObject,
         CurrentStackLocation[-1].MajorFunction);
       goto LABEL_79;
     }

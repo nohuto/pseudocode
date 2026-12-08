@@ -41,7 +41,7 @@ __int64 __fastcall VirtualDesktopSwitcherHook::VirtualDesktopSwitcherHook(
       (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\virtualdesktopswitcherhost.cpp",
       a4);
   }
-  v15 = SetWindowsHookExW(13, VirtualDesktopSwitcherHook::VirtualDesktopSwitcherHostHookProc, &_ImageBase, 0);
+  v15 = SetWindowsHookExW(13, VirtualDesktopSwitcherHook::VirtualDesktopSwitcherHostHookProc, (HINSTANCE)&_ImageBase, 0);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_34898664>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_34898664>::GetImpl'::`2'::impl) )
   {
     v6 = (__int64 *)winrt::Windows::System::DispatcherQueue::GetForCurrentThread(&v16);

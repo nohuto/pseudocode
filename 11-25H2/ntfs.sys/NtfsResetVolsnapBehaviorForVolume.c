@@ -70,7 +70,7 @@ LABEL_48:
     v8 = 1;
     if ( (unsigned int)NtfsDecodeFileObject(
                          a1,
-                         (__int64)a2->Tail.Overlay.CurrentStackLocation->FileObject,
+                         a2->Tail.Overlay.CurrentStackLocation->FileObject,
                          &v21,
                          &v18,
                          &v17,

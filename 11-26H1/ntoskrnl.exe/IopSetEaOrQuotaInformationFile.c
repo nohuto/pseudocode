@@ -125,7 +125,7 @@ __int64 __fastcall IopSetEaOrQuotaInformationFile(
         v5 = a4;
 LABEL_19:
         a5 = v22;
-        IopResetEvent((__int64)v13);
+        IopResetEvent(v13);
         DeviceObject = IoGetRelatedDeviceObject(v13);
         v24 = (IRP *)IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, 0);
         Irp = v24;

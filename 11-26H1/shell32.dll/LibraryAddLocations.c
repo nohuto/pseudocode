@@ -21,7 +21,7 @@ __int64 __fastcall LibraryAddLocations(struct IShellItem *a1, __int64 a2, __int6
 {
   __int64 *v4; // rsi
   BOOL v7; // r13d
-  HRESULT v8; // ebx
+  int v8; // ebx
   __int64 v9; // rax
   struct IShellItem *v10; // rdi
   int v11; // r14d
@@ -33,7 +33,7 @@ __int64 __fastcall LibraryAddLocations(struct IShellItem *a1, __int64 a2, __int6
   __int64 v17; // rax
   int v18; // eax
   unsigned int ppv; // [rsp+28h] [rbp-E0h]
-  IShellItem *v23; // [rsp+48h] [rbp-C0h] BYREF
+  IUnknown v23; // [rsp+48h] [rbp-C0h] BYREF
   struct IShellItemArray *v24; // [rsp+50h] [rbp-B8h] BYREF
   IShellItem *psi; // [rsp+58h] [rbp-B0h] BYREF
   void *v26; // [rsp+60h] [rbp-A8h] BYREF
@@ -49,7 +49,7 @@ __int64 __fastcall LibraryAddLocations(struct IShellItem *a1, __int64 a2, __int6
   {
     v9 = *v4;
     v10 = 0LL;
-    v23 = 0LL;
+    v23.lpVtbl = 0LL;
     v11 = 0;
     v27 = 0;
     v8 = (*(__int64 (__fastcall **)(__int64 *, unsigned int *))(v9 + 56))(v4, &v27);
@@ -58,7 +58,7 @@ __int64 __fastcall LibraryAddLocations(struct IShellItem *a1, __int64 a2, __int6
       if ( (int)(v8 + 0x80000000) >= 0 && v8 != -2147023673 )
       {
 LABEL_45:
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v23);
+        SafeRelease<IUpdatableItemSet>(&v23);
         (*(void (__fastcall **)(void *))(*(_QWORD *)v26 + 16LL))(v26);
         return (unsigned int)v8;
       }
@@ -156,7 +156,7 @@ LABEL_34:
             if ( !v10 )
             {
               v10 = psi;
-              v23 = psi;
+              v23.lpVtbl = (struct IUnknownVtbl *)psi;
               ((void (__fastcall *)(IShellItem *))psi->lpVtbl->AddRef)(psi);
             }
           }

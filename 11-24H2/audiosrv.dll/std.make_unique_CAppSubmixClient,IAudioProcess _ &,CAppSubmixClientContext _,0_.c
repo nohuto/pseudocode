@@ -22,7 +22,9 @@ _QWORD *__fastcall std::make_unique<CAppSubmixClient,IAudioProcess * &,CAppSubmi
   if ( v6 )
   {
     v8 = *a3;
-    ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(v6, *a2);
+    ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+      v6,
+      (struct IAudioEndpointVolumeCallback *)*a2);
     v7[2] = 0LL;
     v7[1] = v8;
     v7[2] = _InterlockedIncrement64(&CAppSubmixClient::s_appSubmixClientId);

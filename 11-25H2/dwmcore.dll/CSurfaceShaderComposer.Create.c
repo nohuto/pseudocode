@@ -87,7 +87,7 @@ __int64 __fastcall CSurfaceShaderComposer::Create(struct CD3DDevice *a1, struct 
   v29 = 0LL;
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
-    McTemplateU0t_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Start, 0LL);
+    McTemplateU0t_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Start, 0LL);
   }
   v6 = *(__int64 (__fastcall **)(__int64, void *, __int64, _QWORD, struct ID3D11VertexShader **))(*(_QWORD *)v2 + 96LL);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v25);
@@ -100,7 +100,7 @@ __int64 __fastcall CSurfaceShaderComposer::Create(struct CD3DDevice *a1, struct 
   }
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
-    McTemplateU0t_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Stop, 0LL);
+    McTemplateU0t_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Stop, 0LL);
   }
   v9 = *(__int64 (__fastcall **)(__int64, const char **, __int64, void *, __int64, struct ID3D11InputLayout **))(*(_QWORD *)v2 + 88LL);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);
@@ -114,7 +114,7 @@ LABEL_8:
     goto LABEL_9;
   }
   *(_QWORD *)&v30 = 0x200000090LL;
-  *(_QWORD *)&v29 = &unk_180345050;
+  *(_QWORD *)&v29 = xmmword_180345050;
   *((_QWORD *)&v30 + 1) = 0x1000000000001LL;
   v16 = *(__int64 (__fastcall **)(__int64, __int128 *, __int128 *, struct ID3D11Buffer **))(*(_QWORD *)v2 + 24LL);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v23);

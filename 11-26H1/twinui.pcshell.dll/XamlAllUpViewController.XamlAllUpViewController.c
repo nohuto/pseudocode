@@ -36,10 +36,10 @@ __int64 __fastcall XamlAllUpViewController::XamlAllUpViewController(
   IUnknown *v15; // rbx
   IAgileReference *v16; // rdx
   __int64 v17; // rcx
-  __int64 *TaskGroupsDataModel; // rax
-  __int64 *TaskGroupsDataSourceAdapter; // rax
-  __int64 *v20; // rax
-  __int64 (__fastcall ***v21)(_QWORD, _QWORD, _QWORD); // rdi
+  struct IUnknown *TaskGroupsDataModel; // rax
+  struct IUnknown *TaskGroupsDataSourceAdapter; // rax
+  struct IUnknown *v20; // rax
+  __int64 (__fastcall ***v21)(_QWORD, GUID *, __int64); // rdi
   __int64 (__fastcall *v22)(_QWORD, GUID *, __int64); // rsi
   __int64 v23; // rcx
   int v24; // eax
@@ -63,13 +63,13 @@ __int64 __fastcall XamlAllUpViewController::XamlAllUpViewController(
   *(_BYTE *)(a1 + 224) = 0;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 64),
-    a3);
+    (struct IUnknown *)a3);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 72),
-    a4);
+    (struct IUnknown *)a4);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 56),
-    a2);
+    (struct IUnknown *)a2);
   v14 = 0LL;
   ppAgileReference[0] = 0LL;
   v15 = pUnk;
@@ -95,13 +95,13 @@ __int64 __fastcall XamlAllUpViewController::XamlAllUpViewController(
   }
   Microsoft::WRL::ComPtr<IAppLayoutCache>::operator=((__int64 *)(a1 + 176), a8);
   __abi_winrt_ptr_assign((_QWORD *)(a1 + 192), a9);
-  TaskGroupsDataModel = (__int64 *)TryGetTaskGroupsDataModel((winrt *)&pUnk, a5);
+  TaskGroupsDataModel = (struct IUnknown *)TryGetTaskGroupsDataModel((winrt *)&pUnk, a5);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 96), TaskGroupsDataModel);
   if ( pUnk )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&pUnk);
   }
-  TaskGroupsDataSourceAdapter = (__int64 *)TryGetTaskGroupsDataSourceAdapter((winrt *)&pUnk, a5);
+  TaskGroupsDataSourceAdapter = (struct IUnknown *)TryGetTaskGroupsDataSourceAdapter((winrt *)&pUnk, a5);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 104), TaskGroupsDataSourceAdapter);
   if ( pUnk )
   {
@@ -109,14 +109,14 @@ __int64 __fastcall XamlAllUpViewController::XamlAllUpViewController(
   }
   if ( *(_QWORD *)(a1 + 104) )
   {
-    v20 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapter<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataSourceAdapter>::TaskGroupController(
-            (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))(a1 + 104),
-            &pUnk);
+    v20 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapter<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataSourceAdapter>::TaskGroupController(
+                               (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))(a1 + 104),
+                               &pUnk);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 216), v20);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&pUnk);
   }
   __abi_winrt_ptr_assign((_QWORD *)(a1 + 200), a10);
-  v21 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))a7;
+  v21 = a7;
   v22 = **a7;
   v23 = *(_QWORD *)(a1 + 80);
   *(_QWORD *)(a1 + 80) = 0LL;

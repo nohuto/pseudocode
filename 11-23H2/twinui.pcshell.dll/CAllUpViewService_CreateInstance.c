@@ -65,7 +65,7 @@ LABEL_10:
                   &GUID_f36737f7_ff9b_4661_a1c9_82f572069857);
     if ( CanCastTo >= 0 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
     }
   }
   if ( CanCastTo < 0 )

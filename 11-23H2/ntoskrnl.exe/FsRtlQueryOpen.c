@@ -15,7 +15,7 @@
 
 __int64 __fastcall FsRtlQueryOpen(PDEVICE_OBJECT DeviceObject, __int64 a2, __int64 a3, __int64 a4, int a5)
 {
-  PDEVICE_OBJECT AttachedDevice; // rax
+  struct _DEVICE_OBJECT *AttachedDevice; // rax
   __int64 v10; // r9
   __int64 result; // rax
   struct _KTHREAD *CurrentThread; // rax
@@ -27,13 +27,7 @@ __int64 __fastcall FsRtlQueryOpen(PDEVICE_OBJECT DeviceObject, __int64 a2, __int
   v15[0] = 0;
   memset(v16, 0, 0x238uLL);
   AttachedDevice = IoGetAttachedDevice(DeviceObject);
-  result = FsFilterCtrlInit(
-             (__int64)v16,
-             249,
-             (__int64)AttachedDevice,
-             v10,
-             *(_QWORD *)(*(_QWORD *)(a2 + 184) + 48LL),
-             1);
+  result = FsFilterCtrlInit((__int64)v16, 249, AttachedDevice, v10, *(_QWORD *)(*(_QWORD *)(a2 + 184) + 48LL), 1);
   if ( (int)result >= 0 )
   {
     LODWORD(v16[6]) = a5;

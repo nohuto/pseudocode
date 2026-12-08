@@ -141,7 +141,7 @@ LABEL_43:
     v18 = AffinityToken;
     v19 = v15;
     v20 = P;
-    v21 = KeSetSystemMultipleGroupAffinityThread((__int64 *)P, v19, (__int64)AffinityToken);
+    v21 = KeSetSystemMultipleGroupAffinityThread((PGROUP_AFFINITY)P, v19, (__int64)AffinityToken);
     LODWORD(v49) = v21;
     if ( v21 < 0 )
     {

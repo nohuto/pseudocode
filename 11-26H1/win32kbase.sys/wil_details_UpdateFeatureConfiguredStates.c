@@ -35,7 +35,7 @@ _QWORD *wil_details_UpdateFeatureConfiguredStates()
       ChangeStamp = 0LL;
       v4 = RtlQueryFeatureConfiguration(v3, RtlFeatureConfigurationRuntime, &ChangeStamp, &FeatureConfiguration);
       v5 = 0LL;
-      wil_details_BuildFeatureStateCacheFromQueryResults(v4, (__int64)&FeatureConfiguration, &v5);
+      wil_details_BuildFeatureStateCacheFromQueryResults(v4, &FeatureConfiguration, &v5);
       _InterlockedXor(*v2, ((unsigned __int16)v5 ^ (unsigned __int16)**v2) & 0xF80);
     }
   }

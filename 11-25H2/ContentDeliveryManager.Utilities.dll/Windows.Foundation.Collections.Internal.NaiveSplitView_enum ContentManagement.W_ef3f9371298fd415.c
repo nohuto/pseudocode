@@ -42,7 +42,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
       if ( v5 >= 0 )
       {
         if ( v9
-          || (Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 88)),
+          || (Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 88)),
               v5 = Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>::SplitIterator::EnsureForced(a1),
               v5 >= 0) )
         {

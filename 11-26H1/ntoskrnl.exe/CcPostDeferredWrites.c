@@ -81,7 +81,7 @@ LABEL_19:
       }
       v11 = *((_DWORD *)v9 - 2);
       v12 = v11 + v2;
-      if ( CcCanIWriteStreamEx(a1, a2, *(v9 - 2), v11, v2, 2, 0LL)
+      if ( CcCanIWriteStreamEx(a1, a2, (PFILE_OBJECT)*(v9 - 2), v11, v2, 2, 0LL)
         && (!*((_BYTE *)v9 + 64)
          || (__int64)SharedUserData.TickCountQuad >= (__int64)(v9[9]
                                                              + (unsigned int)(10000 * CcSoftThrottleDelay)

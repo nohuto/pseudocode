@@ -20,7 +20,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   __int64 *v5; // rax
   __int128 v6; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v8; // [rsp+40h] [rbp+8h] BYREF
+  RECT v8; // [rsp+40h] [rbp+8h] BYREF
 
   if ( *((_DWORD *)this + 93) != 2 )
   {
@@ -31,7 +31,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       a4);
   }
   v5 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-         (__int64 *)this + 36,
+         (RTL_SRWLOCK *)this + 36,
          &v8);
   winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::CalculateBarBounds(
     (__int64)&v6,

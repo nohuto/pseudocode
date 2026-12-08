@@ -24,7 +24,7 @@ __int64 __fastcall PiCMSetObjectProperty(
         _DWORD *a6)
 {
   int v9; // ebx
-  int v10; // esi
+  unsigned int pid; // esi
   unsigned int v11; // edi
   int v12; // ebx
   int v13; // r12d
@@ -48,31 +48,30 @@ __int64 __fastcall PiCMSetObjectProperty(
   int v33; // [rsp+74h] [rbp-45h]
   int v34; // [rsp+78h] [rbp-41h]
   PCWSTR SourceString; // [rsp+80h] [rbp-39h]
-  _DWORD Buf1[4]; // [rsp+8Ch] [rbp-2Dh] BYREF
-  int v37; // [rsp+9Ch] [rbp-1Dh]
-  int v38; // [rsp+A0h] [rbp-19h]
-  const wchar_t *v39; // [rsp+A8h] [rbp-11h]
-  ULONG v40; // [rsp+B0h] [rbp-9h]
-  int v41; // [rsp+B4h] [rbp-5h]
+  DEVPROPKEY Buf1; // [rsp+8Ch] [rbp-2Dh] BYREF
+  int v37; // [rsp+A0h] [rbp-19h]
+  const wchar_t *v38; // [rsp+A8h] [rbp-11h]
+  ULONG v39; // [rsp+B0h] [rbp-9h]
+  int v40; // [rsp+B4h] [rbp-5h]
 
   memset_0(v32, 0, 0x48uLL);
   *a6 = 0;
   v9 = PiCMCapturePropertyInputData(Source, a2, a5, (__int64)v32);
   if ( v9 >= 0 )
   {
-    v10 = v37;
+    pid = Buf1.pid;
     v11 = 5;
     v12 = v34;
-    v13 = v38;
+    v13 = v37;
     v14 = SourceString;
-    v15 = v39;
-    v30 = v40;
-    v16 = v37 == 14 && !memcmp(Buf1, &DEVPKEY_Device_FriendlyName, 0x10uLL)
-       || v10 == 3 && !memcmp(Buf1, &DEVPKEY_Device_FriendlyNameAttributes, 0x10uLL)
-       || v10 == 4 && !memcmp(Buf1, DEVPKEY_DriverPackage_SourceMediaPath, 0x10uLL)
-       || v10 == 2
-       && (!memcmp(Buf1, DEVPKEY_WIA_DeviceType, 0x10uLL) || !memcmp(Buf1, DEVPKEY_Printer_PortName, 0x10uLL))
-       || v10 == 5 && !memcmp(Buf1, DEVPKEY_IPPFaxOut_PortName, 0x10uLL);
+    v15 = v38;
+    v30 = v39;
+    v16 = Buf1.pid == 14 && !memcmp(&Buf1, &DEVPKEY_Device_FriendlyName, 0x10uLL)
+       || pid == 3 && !memcmp(&Buf1, &DEVPKEY_Device_FriendlyNameAttributes, 0x10uLL)
+       || pid == 4 && !memcmp(&Buf1, DEVPKEY_DriverPackage_SourceMediaPath, 0x10uLL)
+       || pid == 2
+       && (!memcmp(&Buf1, DEVPKEY_WIA_DeviceType, 0x10uLL) || !memcmp(&Buf1, DEVPKEY_Printer_PortName, 0x10uLL))
+       || pid == 5 && !memcmp(&Buf1, DEVPKEY_IPPFaxOut_PortName, 0x10uLL);
     if ( (unsigned __int8)PiAuDoesClientHaveAccess(v16 ? 64 : 2) )
     {
       if ( v14 && !v33 )
@@ -124,11 +123,11 @@ __int64 __fastcall PiCMSetObjectProperty(
             }
           }
 LABEL_17:
-          v19 = PiPnpRtlSetObjectProperty(*(__int64 *)&PiPnpRtlCtx, v14, v11, 0LL, 0LL, Buf1, v13, v15, v30, 0);
+          v19 = PiPnpRtlSetObjectProperty(*(__int64 *)&PiPnpRtlCtx, v14, v11, 0LL, 0LL, &Buf1, v13, v15, v30, 0);
           v20 = v19;
           if ( v19 == -1073741790 )
           {
-            if ( v37 == 38 && !memcmp(Buf1, &DEVPKEY_Device_BaseContainerId, 0x10uLL) )
+            if ( Buf1.pid == 38 && !memcmp(&Buf1, &DEVPKEY_Device_BaseContainerId, 0x10uLL) )
             {
               v20 = -1073741264;
             }
@@ -187,7 +186,7 @@ LABEL_17:
 LABEL_22:
         v20 = -1073741811;
 LABEL_23:
-        v9 = PiCMReturnBasicResultData(v20, v41, a3, v17, a6);
+        v9 = PiCMReturnBasicResultData(v20, v40, a3, v17, a6);
         goto LABEL_24;
       }
       v20 = -1073741811;

@@ -32,20 +32,20 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
   __int128 *v18; // [rsp+58h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
   __int64 v20; // [rsp+98h] [rbp+38h] BYREF
-  va_list va; // [rsp+98h] [rbp+38h]
-  __int64 v22; // [rsp+A0h] [rbp+40h] BYREF
-  va_list va1; // [rsp+A0h] [rbp+40h]
-  __int64 v24; // [rsp+A8h] [rbp+48h]
-  __int64 v25; // [rsp+B0h] [rbp+50h]
-  __int64 v26; // [rsp+B8h] [rbp+58h] BYREF
-  va_list va2; // [rsp+B8h] [rbp+58h]
-  unsigned __int16 *v28; // [rsp+C0h] [rbp+60h] BYREF
-  va_list va3; // [rsp+C0h] [rbp+60h]
-  __int64 v30; // [rsp+C8h] [rbp+68h] BYREF
-  va_list va4; // [rsp+C8h] [rbp+68h]
-  __int128 *v32; // [rsp+D0h] [rbp+70h] BYREF
-  va_list va5; // [rsp+D0h] [rbp+70h]
+  __int64 v21; // [rsp+A0h] [rbp+40h] BYREF
+  __int64 v22; // [rsp+A8h] [rbp+48h]
+  __int64 v23; // [rsp+B0h] [rbp+50h]
+  __int64 v24; // [rsp+B8h] [rbp+58h] BYREF
+  unsigned __int16 *v25; // [rsp+C0h] [rbp+60h] BYREF
+  __int64 v26; // [rsp+C8h] [rbp+68h] BYREF
+  __int128 *v27; // [rsp+D0h] [rbp+70h] BYREF
   va_list va6; // [rsp+D8h] [rbp+78h] BYREF
+  va_list va; // [rsp+98h] [rbp+38h]
+  va_list va1; // [rsp+A0h] [rbp+40h]
+  va_list va2; // [rsp+B8h] [rbp+58h]
+  va_list va3; // [rsp+C0h] [rbp+60h]
+  va_list va4; // [rsp+C8h] [rbp+68h]
+  va_list va5; // [rsp+D0h] [rbp+70h]
 
   va_start(va6, a3);
   va_start(va5, a3);
@@ -56,17 +56,17 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
   va_start(va, a3);
   v20 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
+  v21 = va_arg(va2, _QWORD);
   v22 = va_arg(va2, _QWORD);
-  v24 = va_arg(va2, _QWORD);
-  v25 = va_arg(va2, _QWORD);
+  v23 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v26 = va_arg(va3, _QWORD);
+  v24 = va_arg(va3, _QWORD);
   va_copy(va4, va3);
-  v28 = va_arg(va4, unsigned __int16 *);
+  v25 = va_arg(va4, unsigned __int16 *);
   va_copy(va5, va4);
-  v30 = va_arg(va5, _QWORD);
+  v26 = va_arg(va5, _QWORD);
   va_copy(va6, va5);
-  v32 = va_arg(va6, __int128 *);
+  v27 = va_arg(va6, __int128 *);
   (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 224LL))(a2);
   RmActivityImportanceInitialize(a1 + 252);
   v6 = *(_QWORD *)(a1 + 112);
@@ -79,16 +79,16 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
   }
-  *(_DWORD *)(a1 + 328) = v22;
-  *(_DWORD *)(a1 + 352) = v24;
+  *(_DWORD *)(a1 + 328) = v21;
+  *(_DWORD *)(a1 + 352) = v22;
   wil::com_ptr_t<Windows::Internal::ApplicationModel::WindowManagement::IWindow,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 128),
-    v25);
-  *(_QWORD *)(a1 + 576) = v32;
+    v23);
+  *(_QWORD *)(a1 + 576) = v27;
   wil::com_ptr_t<IUwpWindowEventDispatcherInternal,wil::err_exception_policy>::operator=((__int64 *)(a1 + 280), a2);
-  if ( v28 )
+  if ( v25 )
   {
-    v7 = Windows::Internal::String::_InitializeHelper((HSTRING *)(a1 + 320), v28);
+    v7 = Windows::Internal::String::_InitializeHelper((HSTRING *)(a1 + 320), v25);
   }
   else
   {
@@ -106,7 +106,7 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
   *(_QWORD *)&v15 = off_1807CCF90;
   *((_QWORD *)&v15 + 1) = a1;
   v18 = &v15;
-  v32 = &v15;
+  v27 = &v15;
   std::function<void (void)>::operator=(a1 + 400, (__int64)&v15);
   std::_Func_class<void,winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &>::_Tidy(
     (__int64)&v15,
@@ -130,8 +130,8 @@ __int64 UwpWindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, ...
       v15);
   }
   v12 = a1 + 16;
-  v32 = (__int128 *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 280LL))(v12);
-  v28 = (unsigned __int16 *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 272LL))(v12);
+  v27 = (__int128 *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 280LL))(v12);
+  v25 = (unsigned __int16 *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 272LL))(v12);
   v13 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v12 + 288LL))(v12, (__int64 *)va1);
   ViewManagerInteropTraceLogging::ViewWrapperCreated<unsigned int,unsigned short const *,unsigned short const *>(
     v13,

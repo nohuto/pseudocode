@@ -44,7 +44,7 @@ __int64 __fastcall ACPIEvaluateDsmEmcaMethodOnRootBus(__int64 a1, __int64 a2)
       *(_BYTE *)a2 = *v8;
     }
     dword_1C006F938 = 0;
-    pszDest = 0;
+    pszDest[0] = 0;
     FreeDataBuffs(v7, 1LL, v6);
     if ( *(_BYTE *)a2 == 3 )
     {
@@ -63,7 +63,7 @@ __int64 __fastcall ACPIEvaluateDsmEmcaMethodOnRootBus(__int64 a1, __int64 a2)
           *(_QWORD *)(a2 + 8) = *(_QWORD *)(v13[0] + 16LL);
         }
         dword_1C006F938 = 0;
-        pszDest = 0;
+        pszDest[0] = 0;
         FreeDataBuffs(v11, 1LL, v10);
       }
     }

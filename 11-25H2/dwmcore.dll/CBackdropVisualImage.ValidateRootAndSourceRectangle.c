@@ -21,7 +21,7 @@
 __int64 __fastcall CBackdropVisualImage::ValidateRootAndSourceRectangle(
         CCachedVisualImage *this,
         __int64 a2,
-        __int64 a3,
+        struct D2D_RECT_F *a3,
         struct D2D_RECT_F *a4,
         char *a5)
 {
@@ -34,7 +34,7 @@ __int64 __fastcall CBackdropVisualImage::ValidateRootAndSourceRectangle(
   int v14; // eax
   unsigned int v15; // eax
   char v16; // r13
-  float v17; // xmm1_4
+  float right; // xmm1_4
   char v18; // r15
   float v19; // xmm2_4
   float v20; // xmm3_4
@@ -133,12 +133,12 @@ LABEL_5:
   v16 = 0;
   v45 = 0;
   if ( *((_QWORD *)this + 17) != a2
-    || (v17 = *(float *)(a3 + 8), v17 > *(float *)a3)
-    && *(float *)(a3 + 12) > *(float *)(a3 + 4)
-    && (*(float *)a3 < *((float *)this + 24)
-     || *(float *)(a3 + 4) < *((float *)this + 25)
-     || *((float *)this + 26) < v17
-     || *((float *)this + 27) < *(float *)(a3 + 12))
+    || (right = a3->right, right > a3->left)
+    && a3->bottom > a3->top
+    && (a3->left < *((float *)this + 24)
+     || a3->top < *((float *)this + 25)
+     || *((float *)this + 26) < right
+     || *((float *)this + 27) < a3->bottom)
     || v13 )
   {
     v27 = CBackdropVisualImage::SetRootAndSourceRectangle((struct D2D_RECT_F *)this, a2, (unsigned int *)a3);
@@ -157,7 +157,7 @@ LABEL_5:
     v45 = 1;
   }
   v18 = v16;
-  *(_OWORD *)((char *)this + 2088) = *(_OWORD *)a3;
+  *(struct D2D_RECT_F *)((char *)this + 2088) = *a3;
   LODWORD(v19) = *((_DWORD *)this + 25) ^ _xmm;
   LODWORD(v20) = *((_DWORD *)this + 24) ^ _xmm;
   v21 = v19 + *((float *)this + 523);

@@ -28,10 +28,10 @@ __int64 __fastcall CExtensionList::GetFilteredAndSortedExtensionList(
   __int64 v11; // r8
   volatile int *v12; // rbx
   int CanCastTo; // edi
-  _QWORD *v14; // r14
+  CExtensionList **v14; // r14
   const struct _GUID *v15; // rcx
   const struct _GUID *v16; // rcx
-  _DWORD *v17; // rdx
+  GUID *v17; // rdx
   const struct _GUID *v18; // rcx
   const struct _GUID *v19; // rcx
   volatile int *v21; // [rsp+40h] [rbp-58h] BYREF
@@ -61,7 +61,7 @@ __int64 __fastcall CExtensionList::GetFilteredAndSortedExtensionList(
   {
     goto LABEL_22;
   }
-  v14 = v12 + 16;
+  v14 = (CExtensionList **)(v12 + 16);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)v12 + 8);
   *((_QWORD *)v12 + 8) = 0LL;
   if ( InlineIsEqualGUID(&GUID_582cf6d4_faf0_48a9_9bce_56211d58880a, &GUID_00000000_0000_0000_c000_000000000046) )
@@ -81,13 +81,13 @@ __int64 __fastcall CExtensionList::GetFilteredAndSortedExtensionList(
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>::CanCastTo(
                   (__int64)this + 8,
                   v17,
-                  (_QWORD *)v12 + 8);
+                  (RTL_SRWLOCK *)v12 + 8);
     if ( CanCastTo < 0 )
     {
       goto LABEL_12;
     }
   }
-  (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v14 + 8LL))(*v14);
+  (*(void (__fastcall **)(CExtensionList *))(*(_QWORD *)*v14 + 8LL))(*v14);
 LABEL_12:
   if ( CanCastTo < 0 )
   {
@@ -114,13 +114,13 @@ LABEL_15:
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>::CanCastTo(
                     (__int64)(v12 + 2),
                     &GUID_d4a2dedc_093c_4f38_8499_10818ff121e2,
-                    a7);
+                    (RTL_SRWLOCK *)a7);
       if ( CanCastTo < 0 )
       {
         goto LABEL_22;
       }
     }
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a7 + 8LL))(*a7);
+    (*(void (__fastcall **)(struct IExtensionList *))(*(_QWORD *)*a7 + 8LL))(*a7);
   }
 LABEL_22:
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )

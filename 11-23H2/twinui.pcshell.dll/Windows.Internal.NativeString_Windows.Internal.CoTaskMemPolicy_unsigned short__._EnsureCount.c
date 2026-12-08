@@ -25,26 +25,26 @@
  */
 
 __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(
-        _QWORD *a1)
+        PROPVARIANT *a1)
 {
   __int64 result; // rax
 
   result = -1LL;
-  if ( a1[1] == -1LL )
+  if ( a1->hVal.QuadPart == -1 )
   {
-    if ( *a1 )
+    if ( *(_QWORD *)&a1->vt )
     {
       do
       {
         ++result;
       }
-      while ( *(_WORD *)(*a1 + 2 * result) );
+      while ( *(_WORD *)(*(_QWORD *)&a1->vt + 2 * result) );
     }
     else
     {
       result = 0LL;
     }
-    a1[1] = result;
+    a1->hVal.QuadPart = result;
   }
   return result;
 }

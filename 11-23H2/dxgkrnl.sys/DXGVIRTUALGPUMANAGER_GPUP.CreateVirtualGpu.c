@@ -384,7 +384,7 @@ LABEL_98:
           v77 = 0;
           v78 = 0LL;
           SavedAdapterState = DpiKsrGetSavedAdapterState(
-                                *(_QWORD *)(*(_QWORD *)(v37 + 16) + 216LL),
+                                *(struct _DEVICE_OBJECT **)(*(_QWORD *)(v37 + 16) + 216LL),
                                 (__int64)&v77,
                                 (__int64)&v78);
           StandardAllocation = SavedAdapterState;

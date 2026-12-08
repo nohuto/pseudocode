@@ -70,7 +70,7 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
   __int64 v36; // rdx
   Gre::Base *v37; // rbx
   __int64 v38; // rax
-  __int64 Sprite; // rax
+  struct SPRITE *Sprite; // rax
   __int64 v40; // rdx
   __int64 v41; // rcx
   __int64 v42; // rax
@@ -80,7 +80,7 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
   struct tagSIZE v46; // [rsp+50h] [rbp-20h] BYREF
   ULONG_PTR BugCheckParameter3; // [rsp+58h] [rbp-18h] BYREF
   __int64 v48; // [rsp+60h] [rbp-10h]
-  __int64 v49; // [rsp+B0h] [rbp+40h] BYREF
+  struct _POINTL v49; // [rsp+B0h] [rbp+40h] BYREF
   struct tagPOINT v50; // [rsp+B8h] [rbp+48h] BYREF
 
   v3 = 0;
@@ -157,10 +157,10 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
             BugCheckParameter3 = *(_QWORD *)(v30 + 88);
             v46.cx = *(_DWORD *)(v30 + 96) - *(_DWORD *)(v30 + 88);
             v46.cy = *(_DWORD *)(v30 + 100) - *(_DWORD *)(v30 + 92);
-            UserGetRedirectedWindowOrigin((__int64)DCEx, (__int64)&v49);
+            UserGetRedirectedWindowOrigin((__int64)DCEx, &v49);
             v31 = *((_QWORD *)a1 + 5);
-            v50.x = *(_DWORD *)(v31 + 88) - v49;
-            v50.y = *(_DWORD *)(v31 + 92) - HIDWORD(v49);
+            v50.x = *(_DWORD *)(v31 + 88) - v49.x;
+            v50.y = *(_DWORD *)(v31 + 92) - v49.y;
             updated = zzzUpdateLayeredWindow(
                         a1,
                         (__int64)v29,
@@ -204,13 +204,13 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
   }
   v37 = *(Gre::Base **)a1;
   v38 = W32GetUserSessionState(v11, v9);
-  Sprite = GreGetSprite(*(Gre::Base **)(*(_QWORD *)(v38 + 44480) + 48LL), v37);
+  Sprite = (struct SPRITE *)GreGetSprite(*(Gre::Base **)(*(_QWORD *)(v38 + 44480) + 48LL), v37);
   v41 = *((_QWORD *)a1 + 5);
   *(_DWORD *)(v41 + 232) &= ~2u;
   *((_DWORD *)a1 + 95) |= 0x8000u;
   if ( a3 )
   {
-    *a3 = (struct SPRITE *)Sprite;
+    *a3 = Sprite;
   }
   v42 = *((_QWORD *)a1 + 5);
   v43 = *(_QWORD *)a1;

@@ -126,11 +126,12 @@ LABEL_22:
         goto LABEL_22;
       }
 LABEL_17:
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         LODWORD(v17) = v14;
         WPP_SF_Dd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x35u,
           (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
           v13[74],

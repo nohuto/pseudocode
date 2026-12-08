@@ -22,7 +22,7 @@ __int64 __fastcall AppViewEventHelpers::details::ShellHookRegistration::OnShellH
   AppViewDataSourceAdapterBase *v7; // rcx
   Microsoft::WRL::Details::WeakReferenceImpl *Ptr; // r9
   RTL_SRWLOCK *v9; // rcx
-  __int64 (__fastcall *v10)(Microsoft::WRL::Details::WeakReferenceImpl *, struct _GUID *, struct IInspectable **); // rax
+  __int64 (__fastcall *v10)(Microsoft::WRL::Details::WeakReferenceImpl *__hidden, const struct _GUID *, struct IInspectable **); // rax
   int Interface; // ebx
   HRESULT (__stdcall *QueryInterface)(IInspectable *, const IID *const, void **); // rax
   ULONG (__stdcall *Release)(IInspectable *); // rax
@@ -51,7 +51,7 @@ __int64 __fastcall AppViewEventHelpers::details::ShellHookRegistration::OnShellH
     if ( Ptr )
     {
       v20 = 0LL;
-      v10 = *(__int64 (__fastcall **)(Microsoft::WRL::Details::WeakReferenceImpl *, struct _GUID *, struct IInspectable **))(*(_QWORD *)Ptr + 24LL);
+      v10 = *(__int64 (__fastcall **)(Microsoft::WRL::Details::WeakReferenceImpl *__hidden, const struct _GUID *, struct IInspectable **))(*(_QWORD *)Ptr + 24LL);
       if ( v10 == Microsoft::WRL::Details::WeakReferenceImpl::Resolve )
       {
         Interface = Microsoft::WRL::Details::WeakReferenceImpl::Resolve(
@@ -141,7 +141,7 @@ __int64 __fastcall AppViewEventHelpers::details::ShellHookRegistration::OnShellH
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x8E,
-                           (unsigned int)"pcshell\\private\\shell\\inc\\AppViewDataSource\\AppViewEventHelpers.h",
+                           (__int64)"pcshell\\private\\shell\\inc\\AppViewDataSource\\AppViewEventHelpers.h",
                            v16);
   }
   return result;

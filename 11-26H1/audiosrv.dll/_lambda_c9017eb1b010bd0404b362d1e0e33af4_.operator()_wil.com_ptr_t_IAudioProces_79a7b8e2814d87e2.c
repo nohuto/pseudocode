@@ -20,12 +20,12 @@ char __fastcall lambda_c9017eb1b010bd0404b362d1e0e33af4_::operator()_wil::com_pt
   {
     return 0;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*a2 + 40LL))(*a2);
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x27u, (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids, v4);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x27u, (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids, v4);
   }
   v5 = *a1;
   if ( *(_QWORD *)(v5 + 8) == *(_QWORD *)(v5 + 16) )

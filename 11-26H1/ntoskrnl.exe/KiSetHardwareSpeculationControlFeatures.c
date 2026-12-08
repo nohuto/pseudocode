@@ -6,7 +6,7 @@
  *     KiDetectHardwareSpecControlFeatures
  */
 
-__int64 __fastcall KiSetHardwareSpeculationControlFeatures(__int64 a1, signed __int64 a2)
+__int64 __fastcall KiSetHardwareSpeculationControlFeatures(struct _KPRCB *a1, signed __int64 a2)
 {
   __int64 result; // rax
   ULONG_PTR v4; // rdx
@@ -21,13 +21,13 @@ __int64 __fastcall KiSetHardwareSpeculationControlFeatures(__int64 a1, signed __
   v4 = BugCheckParameter3[0];
   if ( (BugCheckParameter3[0] & 0x20) != 0 )
   {
-    *(_BYTE *)(a1 + 1948) |= 4u;
+    a1->BpbFeatures.AllFlags |= 4u;
   }
   if ( (_BYTE)KiKernelCetEnabled )
   {
-    *(_BYTE *)(a1 + 1948) |= 8u;
+    a1->BpbFeatures.AllFlags |= 8u;
   }
-  if ( *(_DWORD *)(a1 + 36) )
+  if ( a1->Number )
   {
     if ( (unsigned int)KiCpu0HardwareFlags != (unsigned __int64)(unsigned int)v4 )
     {
@@ -51,7 +51,7 @@ __int64 __fastcall KiSetHardwareSpeculationControlFeatures(__int64 a1, signed __
   if ( __CFSHR__(v4, 23) )
   {
     result = 256LL;
-    *(_WORD *)(a1 + 1944) |= 0x100u;
+    a1->BpbState.AllFlags |= 0x100u;
   }
   return result;
 }

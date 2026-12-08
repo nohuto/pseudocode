@@ -15,13 +15,13 @@
  *     <none>
  */
 
-__int64 __fastcall NtfsGetVcbFromIrp(__int64 a1)
+__int64 __fastcall NtfsGetVcbFromIrp(PIRP a1)
 {
-  __int64 v1; // rax
+  PDEVICE_OBJECT DeviceObject; // rax
 
-  if ( a1 && (v1 = *(_QWORD *)(*(_QWORD *)(a1 + 184) + 40LL), *(_WORD *)(v1 + 2) >= 0x33C0u) )
+  if ( a1 && (DeviceObject = a1->Tail.Overlay.CurrentStackLocation->DeviceObject, DeviceObject->Size >= 0x33C0u) )
   {
-    return v1 + 384;
+    return (__int64)&DeviceObject[1].Flags;
   }
   else
   {

@@ -104,7 +104,7 @@ __int64 __fastcall NvmeControllerGetCloudSSDErrorRecoveryLog(__int64 a1, char a2
   *(_QWORD *)(a1 + 136) |= 0x1000000uLL;
   *(_QWORD *)(a1 + 1240) = 0LL;
 LABEL_8:
-  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)a1, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer(a1, 0x200u, v11, v16, *((__int64 *)&v16 + 1));
   return (unsigned int)DmaBuffer;
 }

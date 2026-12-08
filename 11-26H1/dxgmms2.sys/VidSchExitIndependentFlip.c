@@ -21,7 +21,7 @@ __int64 __fastcall VidSchExitIndependentFlip(
         _LUID DestinationLuid)
 {
   _DWORD *v9; // rdi
-  _QWORD *v11; // rsi
+  __int64 *v11; // rsi
   __int64 result; // rax
   _KEVENT *v14; // [rsp+40h] [rbp-31h] BYREF
   _QWORD v15[2]; // [rsp+48h] [rbp-29h] BYREF
@@ -32,7 +32,7 @@ __int64 __fastcall VidSchExitIndependentFlip(
   __int64 v20; // [rsp+B0h] [rbp+3Fh] BYREF
 
   v9 = a8;
-  v11 = (_QWORD *)DestinationLuid;
+  v11 = (__int64 *)DestinationLuid;
   *a8 = 0;
   *v11 = 0LL;
   if ( *(_BYTE *)(a1 + 55) )

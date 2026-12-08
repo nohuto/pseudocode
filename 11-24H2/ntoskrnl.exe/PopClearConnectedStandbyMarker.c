@@ -20,7 +20,7 @@ __int64 __fastcall PopClearConnectedStandbyMarker(int a1)
     BYTE11(PopBsdPowerTransition) = a1 & 0x3F | BYTE11(PopBsdPowerTransition) & 0xC0;
     BYTE7(xmmword_140E67478) = BYTE7(xmmword_140E67478) & 0xF | (16 * HIBYTE(a1));
     PopBsdHandleRequest(3);
-    return PopReleaseRwLock(&PopBsdUpdateLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
   }
   return result;
 }

@@ -8,49 +8,52 @@
  *     RtlCompareUnicodeStrings
  */
 
-__int64 __fastcall FindNodeOrParent(unsigned __int16 *a1, PCWCH *a2, _QWORD *a3)
+__int64 __fastcall FindNodeOrParent(PRTL_AVL_TABLE a1, PCWCH *a2, _QWORD *a3)
 {
-  __int64 i; // rbx
-  LONG (*v7)(PCUNICODE_STRING, PCUNICODE_STRING, BOOLEAN); // rax
-  __int64 CaseInSensitive; // r8
+  _RTL_BALANCED_LINKS *i; // rbx
+  LONG (*CompareRoutine)(PCUNICODE_STRING, PCUNICODE_STRING, BOOLEAN); // rax
+  _RTL_BALANCED_LINKS *CaseInSensitive; // r8
   int v9; // eax
   __int64 result; // rax
 
-  if ( !*((_DWORD *)a1 + 11) )
+  if ( !a1->NumberGenericTableElements )
   {
     return 0LL;
   }
-  for ( i = *((_QWORD *)a1 + 2); ; i = *(_QWORD *)(i + 16) )
+  for ( i = a1->BalancedRoot.RightChild; ; i = i->RightChild )
   {
     while ( 1 )
     {
-      v7 = (LONG (*)(PCUNICODE_STRING, PCUNICODE_STRING, BOOLEAN))*((_QWORD *)a1 + 9);
-      CaseInSensitive = i + 32;
-      v9 = v7 == RtlCompareUnicodeString
+      CompareRoutine = (LONG (*)(PCUNICODE_STRING, PCUNICODE_STRING, BOOLEAN))a1->CompareRoutine;
+      CaseInSensitive = i + 1;
+      v9 = CompareRoutine == RtlCompareUnicodeString
          ? RtlCompareUnicodeStrings(
-             *((PCWCH *)a1 + 1),
-             (unsigned __int64)*a1 >> 1,
+             (PCWCH)a1->BalancedRoot.LeftChild,
+             (unsigned __int64)LOWORD(a1->BalancedRoot.Parent) >> 1,
              a2[1],
              (unsigned __int64)*(unsigned __int16 *)a2 >> 1,
-             CaseInSensitive)
-         : ((__int64 (__fastcall *)(unsigned __int16 *, PCWCH *, __int64))v7)(a1, a2, CaseInSensitive);
+             (BOOLEAN)CaseInSensitive)
+         : ((__int64 (__fastcall *)(PRTL_AVL_TABLE, PCWCH *, _RTL_BALANCED_LINKS *))CompareRoutine)(
+             a1,
+             a2,
+             CaseInSensitive);
       if ( v9 )
       {
         break;
       }
-      if ( !*(_QWORD *)(i + 8) )
+      if ( !i->LeftChild )
       {
         result = 2LL;
         goto LABEL_12;
       }
-      i = *(_QWORD *)(i + 8);
+      i = i->LeftChild;
     }
     if ( v9 != 1 )
     {
       result = 1LL;
       goto LABEL_12;
     }
-    if ( !*(_QWORD *)(i + 16) )
+    if ( !i->RightChild )
     {
       break;
     }

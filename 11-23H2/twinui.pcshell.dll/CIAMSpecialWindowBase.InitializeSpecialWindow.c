@@ -45,7 +45,7 @@ __int64 __fastcall CIAMSpecialWindowBase::InitializeSpecialWindow(
   memset_0(&v14.style, 0, 0x4CuLL);
   v14.style = 512;
   v14.lpfnWndProc = (WNDPROC)CIAMSpecialWindowBase::s_SpecialMsgWndProc;
-  v14.hInstance = &_ImageBase;
+  v14.hInstance = (HINSTANCE)&_ImageBase;
   v14.lpszClassName = *(LPCWSTR *)a2;
   v14.cbWndExtra = 8;
   RegisterClassExW(&v14);

@@ -251,7 +251,7 @@ LABEL_28:
   if ( v24 )
   {
     *a1 = 0LL;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -268,7 +268,7 @@ LABEL_28:
         SchedulerAssist[5] &= v44;
         if ( v45 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -286,7 +286,7 @@ LABEL_28:
       {
         break;
       }
-      KeFlushTb(0LL);
+      KeFlushTb(0, 2);
       v36 = 0LL;
       for ( i = BitMapHeader.SizeOfBitMap >> 6; v36 < i; *v38 |= v39 )
       {
@@ -296,7 +296,7 @@ LABEL_28:
       memset(qword_140C685E0, 0, 4 * (((qword_140C685D8 & 0x1F) != 0) + ((unsigned __int64)qword_140C685D8 >> 5)));
     }
     HintIndex = SetBitsAndClear + 1;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v28 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -310,7 +310,7 @@ LABEL_28:
         v48[5] &= v49;
         if ( v45 )
         {
-          KiRemoveSystemWorkPriorityKick(v47);
+          KiRemoveSystemWorkPriorityKick((__int64)v47);
         }
       }
     }

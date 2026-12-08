@@ -57,7 +57,7 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
   int v34; // [rsp+88h] [rbp-50h] BYREF
   int v35; // [rsp+8Ch] [rbp-4Ch] BYREF
   int v36; // [rsp+90h] [rbp-48h] BYREF
-  __int64 v37; // [rsp+98h] [rbp-40h] BYREF
+  RTL_SRWLOCK v37; // [rsp+98h] [rbp-40h] BYREF
   unsigned int *v38; // [rsp+A0h] [rbp-38h] BYREF
   _QWORD v39[2]; // [rsp+A8h] [rbp-30h] BYREF
   __int64 v40; // [rsp+B8h] [rbp-20h] BYREF
@@ -122,7 +122,7 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
     v17 = (float *)winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(
                      &v28,
                      &v40);
-    TouchGestureHelper::GetCurrentImmersiveMonitor(v29, v37, v17);
+    TouchGestureHelper::GetCurrentImmersiveMonitor(v29, (__int64)v37.Ptr, v17);
     if ( v28 )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v28);
@@ -185,9 +185,9 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
     }
     if ( *(_QWORD *)v29 )
     {
-      LOBYTE(v20) = winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v29);
+      LOBYTE(v20) = winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v29);
     }
-    if ( v37 )
+    if ( v37.Ptr )
     {
       LOBYTE(v20) = winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v37);
     }
@@ -203,7 +203,7 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
   }
   if ( *v14 )
   {
-    LOBYTE(v20) = winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v14);
+    LOBYTE(v20) = winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v14);
   }
   return (char)v20;
 }

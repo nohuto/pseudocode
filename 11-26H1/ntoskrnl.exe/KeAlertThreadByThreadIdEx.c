@@ -15,17 +15,17 @@
  *     KiRemovePrcbWaitEntry
  */
 
-__int64 __fastcall KeAlertThreadByThreadIdEx(__int64 a1, struct _KTHREAD *a2, void *a3)
+__int64 __fastcall KeAlertThreadByThreadIdEx(struct _KTHREAD *a1, struct _KTHREAD *a2, void *a3)
 {
   struct _KTHREAD *v3; // r14
   unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // rbp
   unsigned int v7; // edi
   unsigned __int8 v8; // di
-  char v9; // cl
+  _KWAIT_STATUS_REGISTER v9; // cl
   int v10; // ecx
-  __int64 v11; // rcx
-  char v12; // al
+  _DISPATCHER_HEADER *volatile Queue; // rcx
+  volatile unsigned __int8 State; // al
   __int64 v13; // rcx
   struct _SINGLE_LIST_ENTRY *Next; // rax
   AutoBoost *v16; // rcx
@@ -43,7 +43,7 @@ __int64 __fastcall KeAlertThreadByThreadIdEx(__int64 a1, struct _KTHREAD *a2, vo
   }
   CurrentPrcb = KeGetCurrentPrcb();
   v7 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
@@ -58,70 +58,70 @@ __int64 __fastcall KeAlertThreadByThreadIdEx(__int64 a1, struct _KTHREAD *a2, vo
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)(a1 + 64) );
+    while ( a1->ThreadLock );
   }
-  if ( (*(_DWORD *)(a1 + 120) & 0x10) != 0 )
+  if ( (*((_DWORD *)&a1->0 + 1) & 0x10) != 0 )
   {
     v8 = 0;
     goto LABEL_24;
   }
   v8 = 1;
-  if ( *(_BYTE *)(a1 + 388) != 5 )
+  if ( a1->WaitBlockFill6[68] != 5 )
   {
     goto LABEL_36;
   }
-  v9 = *(_BYTE *)(a1 + 112);
-  if ( (unsigned __int8)((v9 & 7) - 3) <= 1u || *(_BYTE *)(a1 + 643) != 37 )
+  v9.Flags = (unsigned __int8)a1->WaitRegister;
+  if ( (unsigned __int8)((v9.Flags & 7) - 3) <= 1u || a1->WaitReason != 37 )
   {
     goto LABEL_36;
   }
-  v10 = v9 & 7;
+  v10 = v9.Flags & 7;
   if ( v10 != 1 && v10 != 4 )
   {
-    *(_BYTE *)(a1 + 112) |= 0x80u;
+    a1->WaitRegister.Flags |= 0x80u;
 LABEL_36:
-    _interlockedbittestandset((volatile signed __int32 *)(a1 + 120), 4u);
+    _interlockedbittestandset((volatile signed __int32 *)&a1->116 + 1, 4u);
     goto LABEL_24;
   }
-  v11 = *(_QWORD *)(a1 + 232);
-  if ( v11 )
+  Queue = a1->Queue;
+  if ( Queue )
   {
-    if ( (*(_BYTE *)v11 & 0x7F) == 0x15 )
+    if ( (Queue->Type & 0x7F) == 0x15 )
     {
-      *(_DWORD *)(a1 + 540) = (unsigned __int8)*(_DWORD *)(a1 + 540);
-      _InterlockedIncrement((volatile signed __int32 *)(v11 + 4LL * *(unsigned int *)(a1 + 540) + 536));
+      a1->QueuePriority = (unsigned __int8)a1->QueuePriority;
+      _InterlockedIncrement((volatile signed __int32 *)&Queue[22].WaitListHead + (unsigned int)a1->QueuePriority);
     }
     else
     {
-      _InterlockedIncrement((volatile signed __int32 *)(v11 + 40));
+      _InterlockedIncrement((volatile signed __int32 *)&Queue[1].WaitListHead.Blink);
     }
   }
-  KiRemovePrcbWaitEntry((_QWORD *)a1);
-  v12 = *(_BYTE *)(a1 + 388);
-  if ( v12 == 1 )
+  KiRemovePrcbWaitEntry(a1);
+  State = a1->State;
+  if ( State == 1 )
   {
-    *(_DWORD *)(a1 + 116) |= 2u;
+    a1->MiscFlags |= 2u;
   }
-  else if ( v12 == 5 )
+  else if ( State == 5 )
   {
-    v13 = SharedUserData.TickCount.LowPart - *(_DWORD *)(a1 + 436);
-    if ( *(_BYTE *)(a1 + 391) )
+    v13 = SharedUserData.TickCount.LowPart - a1->WaitBlock[2].SpareLong;
+    if ( a1->WaitMode )
     {
-      *(_QWORD *)(a1 + 1000) += v13;
+      a1->UserWaitTime += v13;
     }
     else
     {
-      *(_QWORD *)(a1 + 992) += v13;
+      a1->KernelWaitTime += v13;
     }
   }
-  *(_BYTE *)(a1 + 388) = 7;
-  *(_QWORD *)(a1 + 216) = CurrentPrcb->DeferredReadyListHead.Next;
-  CurrentPrcb->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)(a1 + 216);
-  *(_QWORD *)(a1 + 200) = 257LL;
-  *(_QWORD *)(a1 + 976) = 0LL;
-  *(_BYTE *)(a1 + 112) |= 0x80u;
+  a1->WaitBlockFill6[68] = 7;
+  a1->WaitListEntry.Flink = (struct _LIST_ENTRY *)CurrentPrcb->DeferredReadyListHead.Next;
+  CurrentPrcb->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)&a1->216;
+  a1->WaitStatus = 257LL;
+  a1->AbWaitObject = 0LL;
+  a1->WaitRegister.Flags |= 0x80u;
 LABEL_24:
-  *(_QWORD *)(a1 + 64) = 0LL;
+  a1->ThreadLock = 0LL;
   if ( v3 )
   {
     Next = CurrentPrcb->DeferredReadyListHead.Next;
@@ -138,6 +138,6 @@ LABEL_24:
       }
     }
   }
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 1, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 1u, CurrentIrql);
   return v8;
 }

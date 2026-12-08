@@ -28,5 +28,5 @@ __int64 __fastcall PiAuditDeviceEnableDisableAction(__int64 a1, int a2, int a3)
     }
     v3 = 2;
   }
-  return PiAuditDeviceOperation(a1, v3, 1);
+  return PiAuditDeviceOperation((UNICODE_STRING *)a1, v3, 1);
 }

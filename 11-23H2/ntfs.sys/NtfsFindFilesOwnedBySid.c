@@ -67,7 +67,7 @@ __int64 __fastcall NtfsFindFilesOwnedBySid(__int64 a1, _IRP *a2)
   *(_DWORD *)(a1 + 12) |= 1u;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)a2->Tail.Overlay.CurrentStackLocation->FileObject,
+                       a2->Tail.Overlay.CurrentStackLocation->FileObject,
                        (__int64)&v35,
                        &v33,
                        (__int64)&v34,
@@ -167,7 +167,7 @@ LABEL_76:
           *(_QWORD *)((char *)&v30 + 4) = *(_QWORD *)(v33 + 8);
           NtfsReleaseVcb(a1, v10);
           v23 = 0;
-          if ( NtfsEffectiveMode((__int64)a2) == 1 && (*(_WORD *)(v6 + 104) & 0x208) == 0 )
+          if ( NtfsEffectiveMode(a2) == 1 && (*(_WORD *)(v6 + 104) & 0x208) == 0 )
           {
             CallersUserId = *(_DWORD *)(v6 + 92);
             if ( !CallersUserId )

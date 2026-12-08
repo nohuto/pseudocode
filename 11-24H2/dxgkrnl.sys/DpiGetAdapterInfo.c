@@ -427,7 +427,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
     if ( !a2[41] )
     {
       v45 = 0;
-      if ( (int)DpiIsFeatureEnabled(a1, 0x21u, 0, &v45) >= 0 && (v45 & 0x40000) != 0 )
+      if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x21u, 0, &v45) >= 0 && (v45 & 0x40000) != 0 )
       {
         v47 = 0LL;
         if ( (int)DpiQueryFeatureDriverInterface(a1, 33, 1u, 8u, &v47) >= 0 )
@@ -436,7 +436,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
         }
       }
       v41 = 0;
-      if ( (int)DpiIsFeatureEnabled(a1, 0x2Du, 0, &v41) >= 0 && (v41 & 0x10000) != 0 )
+      if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x2Du, 0, &v41) >= 0 && (v41 & 0x10000) != 0 )
       {
         if ( (_WORD)v41 )
         {
@@ -450,7 +450,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       if ( (unsigned int)Feature_TargetProperties__private_IsEnabledDeviceUsageNoInline() )
       {
         v42 = 0;
-        if ( (int)DpiIsFeatureEnabled(a1, 0x31u, 0, &v42) >= 0 && (v42 & 0x10000) != 0 )
+        if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x31u, 0, &v42) >= 0 && (v42 & 0x10000) != 0 )
         {
           if ( (_WORD)v42 )
           {
@@ -465,7 +465,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, char *a2, char *a3, _OWORD *a4)
       if ( (unsigned int)Feature_EnginePpmSettings__private_IsEnabledDeviceUsageNoInline() )
       {
         v43 = 0;
-        if ( (int)DpiIsFeatureEnabled(a1, 0x2Fu, 0, &v43) >= 0 && (v43 & 0x10000) != 0 )
+        if ( (int)DpiIsFeatureEnabled((struct _DEVICE_OBJECT *)a1, 0x2Fu, 0, &v43) >= 0 && (v43 & 0x10000) != 0 )
         {
           if ( (_WORD)v43 )
           {
@@ -645,8 +645,8 @@ LABEL_117:
     if ( *((_WORD *)a2 + 64) && **((_WORD **)a2 + 17) == 35 )
     {
       Handle = 0LL;
-      DxgkFreeUnicodeString((__int64)(a2 + 128));
-      DxgkFreeUnicodeString((__int64)(a2 + 152));
+      DxgkFreeUnicodeString((struct _UNICODE_STRING *)a2 + 8);
+      DxgkFreeUnicodeString((struct _UNICODE_STRING *)(a2 + 152));
       RtlInitUnicodeString(&v49, L"OpenGL");
       ObjectAttributes.RootDirectory = v39;
       ObjectAttributes.Length = 48;

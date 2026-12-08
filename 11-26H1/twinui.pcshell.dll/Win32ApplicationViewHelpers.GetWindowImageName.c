@@ -19,7 +19,7 @@ LPVOID *__fastcall Win32ApplicationViewHelpers::GetWindowImageName(LPVOID *a1, H
   const char *v7; // r9
   _QWORD v8[3]; // [rsp+28h] [rbp-71h] BYREF
   __int128 v9; // [rsp+40h] [rbp-59h] BYREF
-  __int64 v10; // [rsp+50h] [rbp-49h] BYREF
+  struct tagRECT v10; // [rsp+50h] [rbp-49h] BYREF
   _BYTE v11[144]; // [rsp+60h] [rbp-39h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+5Fh]
   DWORD dwProcessId; // [rsp+110h] [rbp+77h] BYREF

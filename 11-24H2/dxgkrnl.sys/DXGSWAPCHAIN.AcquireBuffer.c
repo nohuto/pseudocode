@@ -23,7 +23,7 @@ __int64 __fastcall DXGSWAPCHAIN::AcquireBuffer(
         int a4)
 {
   int inserted; // ebx
-  __int64 v6; // r8
+  struct _KTHREAD *v6; // r8
   DXGSWAPCHAIN *v8; // rdi
   char *v9; // rsi
   void *v10; // r8
@@ -48,9 +48,9 @@ __int64 __fastcall DXGSWAPCHAIN::AcquireBuffer(
 
   v29 = a4;
   inserted = 0;
-  v6 = *((_QWORD *)this + 3);
+  v6 = (struct _KTHREAD *)*((_QWORD *)this + 3);
   v8 = this;
-  if ( (struct _KTHREAD *)v6 != KeGetCurrentThread() )
+  if ( v6 != KeGetCurrentThread() )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 3052;
@@ -212,7 +212,7 @@ LABEL_27:
     if ( inserted < 0 )
     {
 LABEL_9:
-      DXGSWAPCHAIN::MarkAbandoned((struct _KTHREAD **)v8, (__int64)a2, v6);
+      DXGSWAPCHAIN::MarkAbandoned((struct _KTHREAD **)v8, (__int64)a2, (__int64)v6);
       goto LABEL_39;
     }
   }
@@ -229,7 +229,7 @@ LABEL_39:
     LODWORD(v21) = a2->bReleaseBeforeAcquire;
     v20[0] = a2->bProducer;
     LODWORD(v19) = inserted;
-    McTemplateK0pqddqq_EtwWriteTransfer((__int64)this, (__int64)a2, v6, v8, v19, *(_QWORD *)v20, v21, v22, v23);
+    McTemplateK0pqddqq_EtwWriteTransfer((__int64)this, (__int64)a2, (__int64)v6, v8, v19, *(_QWORD *)v20, v21, v22, v23);
   }
   return (unsigned int)inserted;
 }

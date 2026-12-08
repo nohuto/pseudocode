@@ -22,7 +22,7 @@ __int64 *__fastcall winrt::immersive_shell_component::get_site<IServiceProvider>
   AcquireSRWLockShared(a1 + 10);
   if ( *a2 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a2);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a2);
   }
   Ptr = a1[9].Ptr;
   if ( Ptr )

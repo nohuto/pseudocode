@@ -36,7 +36,7 @@ void CmpSetVersionData()
   __int64 v10; // rcx
   __int64 v11; // r8
   __int64 v12; // r9
-  __int64 v13; // rax
+  _EJOB *v13; // rax
   PVOID *ServerSiloGlobals; // rax
   HANDLE KeyHandle; // [rsp+40h] [rbp-C0h] BYREF
   int Data; // [rsp+48h] [rbp-B8h] BYREF
@@ -182,7 +182,7 @@ void CmpSetVersionData()
       {
         ZwDeleteValueKey(KeyHandle, (PUNICODE_STRING)&CmpCsdBuildNumberString);
       }
-      v13 = HalSystemVectorDispatchEntry(v10, v9, v11, v12);
+      v13 = (_EJOB *)HalSystemVectorDispatchEntry(v10, v9, v11, v12);
       ServerSiloGlobals = (PVOID *)PsGetServerSiloGlobals(v13);
       ZwSetValueKey(
         KeyHandle,

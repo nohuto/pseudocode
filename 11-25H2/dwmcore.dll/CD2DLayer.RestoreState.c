@@ -22,7 +22,7 @@ __int64 __fastcall CD2DLayer::RestoreState(CD2DLayer *this, struct CDrawingConte
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_LAYEREVENT_EndLayer_Start,
       a3,
       1u,
@@ -42,7 +42,7 @@ __int64 __fastcall CD2DLayer::RestoreState(CD2DLayer *this, struct CDrawingConte
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_LAYEREVENT_EndLayer_Stop,
       v7,
       1u,

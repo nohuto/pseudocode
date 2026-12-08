@@ -53,12 +53,12 @@ __int64 __fastcall CDeviceSettingsProvider::GetCapabilityNameFromInterfaceClassG
       KnownDeviceClassFriendlyName = CapabilityUtils::GetCustomDeviceClassFriendlyName(a2, StringRawBuffer, 0LL, v13);
     }
   }
-  else if ( LoadStringW(&_ImageBase, 0x15C6u, Buffer, 260) )
+  else if ( LoadStringW((HINSTANCE)&_ImageBase, 0x15C6u, Buffer, 260) )
   {
     KnownDeviceClassFriendlyName = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                                      (LPVOID *)v13,
                                      (__int64)Buffer,
-                                     0xFFFFFFFFFFFFFFFFuLL);
+                                     (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   }
   else
   {

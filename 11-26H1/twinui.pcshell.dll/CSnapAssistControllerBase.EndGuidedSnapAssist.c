@@ -37,7 +37,7 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
   _DWORD *v10; // r15
   void *v11; // rcx
   __int64 v12; // rdx
-  int v13; // eax
+  __int64 v13; // rax
   volatile signed __int32 *v14; // rbx
   int v15; // eax
   int v16[2]; // [rsp+20h] [rbp-68h] BYREF
@@ -71,7 +71,7 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
                     (__int64 *)&v21)
                + 285) = a2 == 0;
       tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(&v21);
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 240));
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(a1 + 240));
     }
     std::deque<tagRECT>::_Tidy((_QWORD *)(a1 + 176));
     *(_QWORD *)(a1 + 272) = 0LL;
@@ -108,11 +108,11 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
             (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
             v8);
         }
-        v13 = 2;
+        LODWORD(v13) = 2;
       }
       else
       {
-        v13 = v12 != 1;
+        v13 = (_DWORD)v12 != 1;
       }
       LODWORD(v21) = v13;
       *(_QWORD *)v16 = *(_QWORD *)v18;
@@ -155,7 +155,7 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x31A,
-      (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
+      (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
       v8);
     v3 = v23;
   }

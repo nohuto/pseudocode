@@ -45,7 +45,7 @@ __int64 __fastcall CLocalCopyHelper::GetDownloadDestination(__int64 a1, __int64 
               *a3 = ppv;
               ppv = 0LL;
             }
-            SafeRelease<IViewSettings>((__int64 *)&ppv);
+            SafeRelease<IViewSettings>((IUnknown *)&ppv);
           }
         }
       }

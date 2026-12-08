@@ -48,7 +48,7 @@ __int64 __fastcall PopGetCurrentWakeInfos(_QWORD *a1)
       v3 = 0;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v14);
+  KxReleaseQueuedSpinLock(&v14);
   OldIrql = v14.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -62,7 +62,7 @@ __int64 __fastcall PopGetCurrentWakeInfos(_QWORD *a1)
       SchedulerAssist[5] &= v11;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

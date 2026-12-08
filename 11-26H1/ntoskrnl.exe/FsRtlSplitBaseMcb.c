@@ -29,7 +29,7 @@ BOOLEAN __stdcall FsRtlSplitBaseMcb(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG Amount
   v3 = Amount;
   v20 = 0;
   v4 = Vbn;
-  if ( FsRtlFindLargeIndex((__int64)Mcb, Vbn, (int *)&v20) )
+  if ( FsRtlFindLargeIndex(Mcb, Vbn, (int *)&v20) )
   {
     v7 = v20;
     Mapping = Mcb->Mapping;
@@ -66,14 +66,14 @@ BOOLEAN __stdcall FsRtlSplitBaseMcb(PBASE_MCB Mcb, LONGLONG Vbn, LONGLONG Amount
 LABEL_18:
       if ( v13 == v4 )
       {
-        if ( FsRtlAddEntry((__int64)Mcb, v20, 1) )
+        if ( FsRtlAddEntry(Mcb, v20, 1) )
         {
           *((_DWORD *)Mcb->Mapping + 2 * v7 + 1) = -1;
           *((_DWORD *)Mcb->Mapping + 2 * v7) = v3 + v4;
           goto LABEL_31;
         }
       }
-      else if ( FsRtlAddEntry((__int64)Mcb, v20, 2) )
+      else if ( FsRtlAddEntry(Mcb, v20, 2) )
       {
         v15 = (unsigned int)(v7 + 1);
         v16 = (unsigned int)(v7 + 2);

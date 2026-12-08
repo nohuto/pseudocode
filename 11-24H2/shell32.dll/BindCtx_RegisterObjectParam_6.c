@@ -40,7 +40,7 @@ __int64 __fastcall BindCtx_RegisterObjectParam_6(IBindCtx *a1, CDummyUnknown *a2
     {
       BindCtx = -2147024882;
 LABEL_9:
-      SafeRelease<IViewSettings>((__int64 *)a4);
+      SafeRelease<IViewSettings>((IUnknown *)a4);
       return (unsigned int)BindCtx;
     }
   }

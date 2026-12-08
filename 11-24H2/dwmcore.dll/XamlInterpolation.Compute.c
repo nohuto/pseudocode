@@ -130,6 +130,6 @@ LABEL_11:
   }
   else
   {
-    KeyframeInterpolation::InterpolateSpherical(v12, a3, (__int64)a4, a5, (__int64)a6);
+    KeyframeInterpolation::InterpolateSpherical(v12, a3, a4, a5, (__int64)a6);
   }
 }

@@ -34,7 +34,7 @@ __int64 __fastcall SearchAppDesktopExperienceView::ControlGained(__int64 a1, __i
   int v18; // eax
   int v19; // eax
   __int64 v20; // [rsp+20h] [rbp-30h] BYREF
-  int (*v21)(SearchAppDesktopExperienceView *__hidden, struct Windows::Internal::Shell::Experience::IShellExperienceView *, struct Windows::Internal::Shell::Experience::IShellExperienceViewChangedArg *); // [rsp+28h] [rbp-28h]
+  __int64 (__fastcall *v21)(SearchAppDesktopExperienceView *, struct Windows::Internal::Shell::Experience::IShellExperienceView *, struct Windows::Internal::Shell::Experience::IShellExperienceViewChangedArg *); // [rsp+28h] [rbp-28h]
   int v22; // [rsp+30h] [rbp-20h]
   int v23; // [rsp+34h] [rbp-1Ch]
   _QWORD v24[2]; // [rsp+38h] [rbp-18h] BYREF

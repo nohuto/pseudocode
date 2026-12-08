@@ -179,7 +179,7 @@ LABEL_9:
           v27 = 0;
 LABEL_18:
           Source = v27;
-          IopResetEvent((__int64)v19);
+          IopResetEvent(v19);
           SiloContext = IoGetRelatedDeviceObject(v19);
           v28 = IopAllocateIrpExReturn((__int64)SiloContext, *((_BYTE *)SiloContext + 76), 0);
           Irp = (IRP *)v28;

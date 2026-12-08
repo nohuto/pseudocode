@@ -14,13 +14,13 @@ struct CApplication *__fastcall CApplicationManager::FindAppFromProcessId(CAppli
   _RTL_CRITICAL_SECTION *v4; // rbx
   __int64 v5; // rcx
   _QWORD *v6; // rax
-  __int64 v7; // rsi
+  struct CApplication *v7; // rsi
   __int64 v8; // rdi
   __int64 v9; // rcx
-  _QWORD *v10; // rax
+  CApplicationManager *v10; // rax
   BOOL v11; // ebx
   _RTL_CRITICAL_SECTION *v13; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD *i; // [rsp+50h] [rbp+8h] BYREF
+  CApplicationManager *i; // [rsp+50h] [rbp+8h] BYREF
   _QWORD *v15; // [rsp+60h] [rbp+18h] BYREF
   _RTL_CRITICAL_SECTION *v16; // [rsp+68h] [rbp+20h] BYREF
 
@@ -36,7 +36,7 @@ struct CApplication *__fastcall CApplicationManager::FindAppFromProcessId(CAppli
   {
     v8 = *ATL::CAtlList<CApplication *,ATL::CElementTraits<CApplication *>>::GetNext(v5, &v15);
     EnterCriticalSection((LPCRITICAL_SECTION)(v8 + 32));
-    v10 = *(_QWORD **)(v8 + 72);
+    v10 = *(CApplicationManager **)(v8 + 72);
     v16 = (_RTL_CRITICAL_SECTION *)(v8 + 32);
     v11 = 0;
     for ( i = v10; i; v11 = a2 == *(_DWORD *)(v9 + 160) )
@@ -45,16 +45,16 @@ struct CApplication *__fastcall CApplicationManager::FindAppFromProcessId(CAppli
       {
         break;
       }
-      v9 = *ATL::CAtlList<CProcess *,ATL::CElementTraits<CProcess *>>::GetNext(v9, &i);
+      v9 = *ATL::CAtlList<CProcess *,ATL::CElementTraits<CProcess *>>::GetNext(v9, (_QWORD **)&i);
     }
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v16);
     if ( v11 )
     {
-      v7 = v8;
+      v7 = (struct CApplication *)v8;
       break;
     }
     v6 = v15;
   }
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v13);
-  return (struct CApplication *)v7;
+  return v7;
 }

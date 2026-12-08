@@ -22,7 +22,7 @@
 
 void __fastcall IPSecProcessAsyncUpcallNotifySaNegotiation(__int64 *a1)
 {
-  __int64 v2; // r15
+  __int64 *v2; // r15
   __int64 v3; // rcx
   volatile signed __int32 *v4; // rsi
   _OWORD *v5; // rdi
@@ -82,7 +82,7 @@ void __fastcall IPSecProcessAsyncUpcallNotifySaNegotiation(__int64 *a1)
   }
   if ( memcmp(Buf1, a1 + 2, 0x40uLL) )
   {
-    v2 = (__int64)(a1 + 2);
+    v2 = a1 + 2;
   }
   SaNegotiationFlags = IPSecGetSaNegotiationFlags((__int64)v4);
   LODWORD(v14) = *((_DWORD *)v4 + 92);
@@ -91,7 +91,7 @@ void __fastcall IPSecProcessAsyncUpcallNotifySaNegotiation(__int64 *a1)
   v9 = IPsecDriverInitiateAcquire(
          (__int64)engineHandle,
          (__int64)v22,
-         v2,
+         (__int64)v2,
          *((unsigned int *)v4 + 54),
          v12,
          (__int64)v5,

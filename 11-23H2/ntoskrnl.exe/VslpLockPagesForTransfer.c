@@ -50,7 +50,7 @@
 __int64 __fastcall VslpLockPagesForTransfer(__int64 a1, struct _MDL *a2, unsigned int a3, int a4, char a5)
 {
   int v5; // r11d
-  ULONG v6; // r9d
+  unsigned int v6; // r9d
   struct _MDL *v7; // r10
   struct _MDL *Pool2; // rdi
   char v9; // r14
@@ -138,7 +138,7 @@ __int64 __fastcall VslpLockPagesForTransfer(__int64 a1, struct _MDL *a2, unsigne
           break;
         }
       }
-      v12 = VslpLockMdlForTransfer(a1, (__int64)Pool2, v9);
+      v12 = VslpLockMdlForTransfer(a1, Pool2, v9);
       if ( v12 >= 0 )
       {
         *(_DWORD *)(a1 + 64) |= 8u;
@@ -189,7 +189,7 @@ LABEL_20:
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&VslpReservedTransferLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&VslpReservedTransferLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&VslpReservedTransferLock);
     }
     KeAbPostRelease((ULONG_PTR)&VslpReservedTransferLock);
     KeLeaveCriticalRegion();

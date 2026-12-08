@@ -16,7 +16,7 @@
 // Hidden C++ exception states: #wind=3 #try_helpers=1
 __int64 __fastcall CreativeFramework::DesktopSpotlightHelpers::DeleteDesktopSpotlightCreative(
         LPCWCH lpString2,
-        wchar_t *a2,
+        const wchar_t *a2,
         bool *a3)
 {
   unsigned __int32 v5; // eax

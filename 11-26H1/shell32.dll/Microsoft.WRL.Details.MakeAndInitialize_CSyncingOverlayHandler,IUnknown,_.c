@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSyncingOverlayHan
   __int64 v6; // rdx
   __int64 v7; // rcx
   _DWORD *v8; // rdx
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   volatile int *v10; // rdx
   void *v12[5]; // [rsp+20h] [rbp-28h] BYREF
 

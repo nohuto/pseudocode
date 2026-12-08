@@ -408,7 +408,11 @@ LABEL_43:
       v82[6] = v60.m128_i32[0];
       v82[7] = v64;
       v82[8] = v63;
-      if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v82, (float *)(v4 + 64), (float *)(v4 + 68), 0LL) )
+      if ( !Matrix3x3::Get2DScaleDimensionsWithPerspective(
+              (__int64)v82,
+              (struct D2D_SIZE_F *)(v4 + 64),
+              (float *)(v4 + 68),
+              0LL) )
       {
         *(_DWORD *)(v4 + 72) |= 0x40u;
       }

@@ -20,11 +20,11 @@ __int64 __fastcall WindowsInternal::UI::ConfigureProjectedShadowScene(
   __int64 v8; // rdx
   __int64 v9; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v12; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v12; // [rsp+30h] [rbp+8h] BYREF
 
-  v12 = 0LL;
+  v12.Ptr = 0LL;
   v4 = **a1;
-  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<Windows::UI::Composition::IExpCompositionProjectedShadow>>(&v12);
+  v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<Windows::UI::Composition::IExpCompositionProjectedShadow>>((__int64 *)&v12);
   v6 = v4(a1, &GUID_e47220ba_196b_5514_98d5_a6b286fb3264, v5);
   v7 = v6;
   if ( v6 < 0 )
@@ -36,21 +36,21 @@ LABEL_20:
   }
   if ( !a2 )
   {
-    v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 72LL))(v12);
+    v6 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v12.Ptr + 72LL))(v12.Ptr);
     v7 = v6;
     if ( v6 < 0 )
     {
       v8 = 24LL;
       goto LABEL_20;
     }
-    v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 56LL))(v12);
+    v6 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v12.Ptr + 56LL))(v12.Ptr);
     v7 = v6;
     if ( v6 < 0 )
     {
       v8 = 25LL;
       goto LABEL_20;
     }
-    v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 88LL))(v12);
+    v6 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v12.Ptr + 88LL))(v12.Ptr);
     v7 = v6;
     if ( v6 < 0 )
     {
@@ -82,21 +82,21 @@ LABEL_20:
   }
   if ( a2 == 1 )
   {
-    v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 72LL))(v12);
+    v6 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v12.Ptr + 72LL))(v12.Ptr);
     v7 = v6;
     if ( v6 < 0 )
     {
       v8 = 33LL;
       goto LABEL_20;
     }
-    v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 56LL))(v12);
+    v6 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v12.Ptr + 56LL))(v12.Ptr);
     v7 = v6;
     if ( v6 < 0 )
     {
       v8 = 34LL;
       goto LABEL_20;
     }
-    v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 88LL))(v12);
+    v6 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v12.Ptr + 88LL))(v12.Ptr);
     v7 = v6;
     if ( v6 < 0 )
     {

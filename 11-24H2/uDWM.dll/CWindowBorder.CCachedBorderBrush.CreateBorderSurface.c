@@ -40,11 +40,11 @@ __int64 __fastcall CWindowBorder::CCachedBorderBrush::CreateBorderSurface(
   __m128 v17; // xmm6
   __int64 (__fastcall *v18)(__int64, unsigned __int64, __int64); // rbx
   int v19; // eax
-  __int64 (__fastcall ***v20)(_QWORD, GUID *, __int64 *); // rbx
-  __int64 (__fastcall *v21)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 (__fastcall ***v20)(_QWORD, GUID *, RTL_SRWLOCK *); // rbx
+  __int64 (__fastcall *v21)(_QWORD, GUID *, RTL_SRWLOCK *); // rdi
   int v22; // eax
-  __int64 v23; // rbx
-  __int64 (__fastcall *v24)(__int64, _QWORD, GUID *, __int64 *, int *); // rdi
+  PVOID Ptr; // rbx
+  __int64 (__fastcall *v24)(PVOID, _QWORD, GUID *, __int64 *, int *); // rdi
   __int64 *v25; // rax
   int v26; // eax
   CGraphicsDeviceManager *v27; // rbx
@@ -77,12 +77,12 @@ __int64 __fastcall CWindowBorder::CCachedBorderBrush::CreateBorderSurface(
   struct ID2D1Effect *v54; // rcx
   struct ID2D1Effect *v55; // rcx
   ID2D1DeviceContext *v56; // rcx
-  __int64 v57; // rcx
-  __int64 (__fastcall ***v58)(_QWORD, GUID *, __int64 *); // rcx
-  __int64 (__fastcall *v60)(__int64, __int64 *); // rbx
+  PVOID v57; // rcx
+  __int64 (__fastcall ***v58)(_QWORD, GUID *, RTL_SRWLOCK *); // rcx
+  __int64 (__fastcall *v60)(__int64, RTL_SRWLOCK *); // rbx
   int v61; // eax
-  __int64 v62; // rbx
-  __int64 (__fastcall *v63)(__int64, enum D2D1_INTERPOLATION_MODE *); // rdi
+  PVOID v62; // rbx
+  __int64 (__fastcall *v63)(PVOID, enum D2D1_INTERPOLATION_MODE *); // rdi
   int v64; // eax
   enum D2D1_COMBINE_MODE v65; // r8d
   const struct D2D_MATRIX_3X2_F *v66; // r9
@@ -90,70 +90,70 @@ __int64 __fastcall CWindowBorder::CCachedBorderBrush::CreateBorderSurface(
   int v68; // eax
   const struct D2D_POINT_2F *v69; // r8
   const struct D2D_RECT_F *v70; // r9
-  __int64 (__fastcall ***v71)(_QWORD, GUID *, __int64 *); // rbx
-  __int64 (__fastcall *v72)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 (__fastcall ***v71)(_QWORD, GUID *, RTL_SRWLOCK *); // rbx
+  __int64 (__fastcall *v72)(_QWORD, GUID *, RTL_SRWLOCK *); // rdi
   int v73; // eax
-  __int64 v74; // rcx
+  PVOID v74; // rcx
   __int64 v75; // rcx
-  __int64 v76; // rcx
+  PVOID v76; // rcx
   struct ID2D1Geometry *v77; // rcx
   ID2D1Geometry *v78; // rcx
   struct ID2D1Effect *v79; // rcx
   struct ID2D1Effect *v80; // rcx
   ID2D1DeviceContext *v81; // rcx
-  __int64 v82; // rcx
-  __int64 (__fastcall ***v83)(_QWORD, GUID *, __int64 *); // rcx
+  PVOID v82; // rcx
+  __int64 (__fastcall ***v83)(_QWORD, GUID *, RTL_SRWLOCK *); // rcx
   const struct D2D_POINT_2F *v84; // r8
   const struct D2D_RECT_F *v85; // r9
   ID2D1DeviceContext *v86; // rbx
   int v87; // eax
   struct ID2D1SolidColorBrush *v88; // rcx
   __int64 v89; // rcx
-  __int64 v90; // rcx
+  PVOID v90; // rcx
   struct ID2D1Geometry *v91; // rcx
   ID2D1Geometry *v92; // rcx
   struct ID2D1Effect *v93; // rcx
   struct ID2D1Effect *v94; // rcx
   ID2D1DeviceContext *v95; // rcx
-  __int64 v96; // rcx
-  __int64 (__fastcall ***v97)(_QWORD, GUID *, __int64 *); // rcx
-  __int64 v98; // rax
+  PVOID v96; // rcx
+  __int64 (__fastcall ***v97)(_QWORD, GUID *, RTL_SRWLOCK *); // rcx
+  PVOID v98; // rax
   __int64 v99; // rcx
-  __int64 v100; // rcx
+  PVOID v100; // rcx
   struct ID2D1Geometry *v101; // rcx
   ID2D1Geometry *v102; // rcx
   struct ID2D1Effect *v103; // rcx
   struct ID2D1Effect *v104; // rcx
   ID2D1DeviceContext *v105; // rcx
-  __int64 v106; // rcx
-  __int64 (__fastcall ***v107)(_QWORD, GUID *, __int64 *); // rcx
+  PVOID v106; // rcx
+  __int64 (__fastcall ***v107)(_QWORD, GUID *, RTL_SRWLOCK *); // rcx
   struct ID2D1SolidColorBrush *v108; // rcx
   __int64 v109; // rcx
-  __int64 v110; // rcx
+  PVOID v110; // rcx
   struct ID2D1Geometry *v111; // rcx
   ID2D1Geometry *v112; // rcx
   struct ID2D1Effect *v113; // rcx
   struct ID2D1Effect *v114; // rcx
   ID2D1DeviceContext *v115; // rcx
-  __int64 v116; // rcx
-  __int64 (__fastcall ***v117)(_QWORD, GUID *, __int64 *); // rcx
+  PVOID v116; // rcx
+  __int64 (__fastcall ***v117)(_QWORD, GUID *, RTL_SRWLOCK *); // rcx
   struct ID2D1SolidColorBrush *v118; // rcx
   struct ID2D1BitmapRenderTarget *v119; // rcx
   struct ID2D1Effect *v120; // rcx
   struct ID2D1Effect *v121; // rcx
   ID2D1DeviceContext *v122; // rcx
-  __int64 v123; // rcx
-  __int64 (__fastcall ***v124)(_QWORD, GUID *, __int64 *); // rcx
+  PVOID v123; // rcx
+  __int64 (__fastcall ***v124)(_QWORD, GUID *, RTL_SRWLOCK *); // rcx
   ID2D1DeviceContext *v125; // [rsp+38h] [rbp-D0h] BYREF
   struct ID2D1Effect *v126; // [rsp+40h] [rbp-C8h] BYREF
   struct ID2D1Effect *v127; // [rsp+48h] [rbp-C0h] BYREF
-  __int64 v128; // [rsp+50h] [rbp-B8h] BYREF
+  RTL_SRWLOCK v128; // [rsp+50h] [rbp-B8h] BYREF
   ID2D1Geometry *v129; // [rsp+58h] [rbp-B0h] BYREF
   int v130[2]; // [rsp+60h] [rbp-A8h] BYREF
   struct ID2D1BitmapRenderTarget *v131; // [rsp+68h] [rbp-A0h] BYREF
   struct ID2D1Geometry *v132; // [rsp+70h] [rbp-98h] BYREF
   struct ID2D1SolidColorBrush *v133; // [rsp+78h] [rbp-90h] BYREF
-  __int64 v134; // [rsp+80h] [rbp-88h] BYREF
+  RTL_SRWLOCK v134; // [rsp+80h] [rbp-88h] BYREF
   enum D2D1_INTERPOLATION_MODE v135[2]; // [rsp+88h] [rbp-80h] BYREF
   struct ID2D1SolidColorBrush *v136; // [rsp+90h] [rbp-78h] BYREF
   float v137; // [rsp+98h] [rbp-70h] BYREF
@@ -161,7 +161,7 @@ __int64 __fastcall CWindowBorder::CCachedBorderBrush::CreateBorderSurface(
   __int64 *v139[3]; // [rsp+A0h] [rbp-68h] BYREF
   char v140; // [rsp+B8h] [rbp-50h]
   int v141[2]; // [rsp+C0h] [rbp-48h] BYREF
-  __int64 v142; // [rsp+C8h] [rbp-40h] BYREF
+  RTL_SRWLOCK v142; // [rsp+C8h] [rbp-40h] BYREF
   D3DVALUE v143; // [rsp+D0h] [rbp-38h] BYREF
   enum D2D1_COMPOSITE_MODE v144; // [rsp+D4h] [rbp-34h] BYREF
   CGraphicsDeviceManager *v145; // [rsp+D8h] [rbp-30h] BYREF
@@ -214,7 +214,7 @@ __int64 __fastcall CWindowBorder::CCachedBorderBrush::CreateBorderSurface(
   v17.m128_f32[0] = (float)(v137 * 2.0) + v16;
   *(_QWORD *)v130 = 0LL;
   v18 = *(__int64 (__fastcall **)(__int64, unsigned __int64, __int64))(*(_QWORD *)v13 + 48LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v130);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)v130);
   v19 = v18(v13, _mm_unpacklo_ps(v17, v17).m128_u64[0], 87LL);
   v12 = v19;
   if ( v19 < 0 )
@@ -225,12 +225,12 @@ __int64 __fastcall CWindowBorder::CCachedBorderBrush::CreateBorderSurface(
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v19);
 LABEL_168:
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v130);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)v130);
     return v12;
   }
-  v128 = 0LL;
-  v20 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
-  v21 = ***(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
+  v128.Ptr = 0LL;
+  v20 = *(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
+  v21 = ***(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v128);
   v22 = v21(v20, &GUID_fd04e6e3_fe0c_4c3c_ab19_a07601a576ee, &v128);
   v12 = v22;
@@ -247,10 +247,10 @@ LABEL_167:
   }
   v125 = 0LL;
   *(_QWORD *)v141 = 0LL;
-  v23 = v128;
-  v24 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *, int *))(*(_QWORD *)v128 + 24LL);
+  Ptr = v128.Ptr;
+  v24 = *(__int64 (__fastcall **)(PVOID, _QWORD, GUID *, __int64 *, int *))(*(_QWORD *)v128.Ptr + 24LL);
   v25 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<Windows::UI::Composition::IExpCompositionProjectedShadow>>((__int64 *)&v125);
-  v26 = v24(v23, 0LL, &GUID_e8f7fe7a_191c_466d_ad95_975678bda998, v25, v141);
+  v26 = v24(Ptr, 0LL, &GUID_e8f7fe7a_191c_466d_ad95_975678bda998, v25, v141);
   v12 = v26;
   if ( v26 < 0 )
   {
@@ -260,7 +260,7 @@ LABEL_167:
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v26);
 LABEL_166:
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v125);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v125);
     goto LABEL_167;
   }
   v27 = v145;
@@ -272,7 +272,7 @@ LABEL_166:
   (*(void (__fastcall **)(ID2D1DeviceContext *, struct _D3DCOLORVALUE *))(*(_QWORD *)v125 + 240LL))(v125, &v150);
   v139[0] = (__int64 *)&v125;
   v139[1] = (__int64 *)&v145;
-  v139[2] = &v128;
+  v139[2] = (__int64 *)&v128;
   v140 = 1;
   v127 = 0LL;
   v126 = 0LL;
@@ -288,7 +288,7 @@ LABEL_166:
   }
   v131 = 0LL;
   v28 = v125;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v131);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v131);
   v29 = ID2D1RenderTarget::CreateCompatibleRenderTarget(
           v28,
           (struct D2D_SIZE_F)*(_OWORD *)&_mm_unpacklo_ps(v17, v17),
@@ -301,16 +301,16 @@ LABEL_166:
       409LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v29);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v131);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v131);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
     v140 = 0;
     lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
     goto LABEL_166;
   }
   v136 = 0LL;
   v30 = v125;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v136);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v136);
   *(struct _D3DCOLORVALUE *)&v150.r = (struct _D3DCOLORVALUE)_xmm;
   v31 = ID2D1RenderTarget::CreateSolidColorBrush(v30, &v150, &v136);
   v12 = v31;
@@ -321,10 +321,10 @@ LABEL_166:
       414LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v31);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v136);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v131);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v136);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v131);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
     v140 = 0;
     lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
     goto LABEL_166;
@@ -382,23 +382,23 @@ LABEL_166:
       v125 = 0LL;
       (*(void (__fastcall **)(ID2D1DeviceContext *))(*(_QWORD *)v122 + 16LL))(v122);
     }
-    v123 = v128;
-    if ( v128 )
+    v123 = v128.Ptr;
+    if ( v128.Ptr )
     {
-      v128 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v123 + 16LL))(v123);
+      v128.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v123 + 16LL))(v123);
     }
-    v124 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
+    v124 = *(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
     if ( *(_QWORD *)v130 )
     {
       *(_QWORD *)v130 = 0LL;
-      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v124)[2])(v124);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, RTL_SRWLOCK *)))(*v124)[2])(v124);
     }
     return v12;
   }
   v33 = v125;
   v34 = *(__int64 (__fastcall **)(ID2D1DeviceContext *, GUID *, struct ID2D1Effect **))(*(_QWORD *)v125 + 504LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
   v35 = v34(v33, &CLSID_D2D1Shadow, &v127);
   v12 = v35;
   if ( v35 < 0 )
@@ -408,10 +408,10 @@ LABEL_166:
       422LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v35);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v136);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v131);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v136);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v131);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
     v140 = 0;
     lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
     goto LABEL_166;
@@ -419,7 +419,7 @@ LABEL_166:
   v133 = 0LL;
   v36 = v131;
   v37 = *(__int64 (__fastcall **)(struct ID2D1BitmapRenderTarget *, struct ID2D1SolidColorBrush **))(*(_QWORD *)v131 + 456LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v133);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v133);
   v38 = v37(v36, &v133);
   v12 = v38;
   if ( v38 < 0 )
@@ -429,11 +429,11 @@ LABEL_166:
       425LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v38);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v133);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v136);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v131);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v133);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v136);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v131);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
     v140 = 0;
     lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
     goto LABEL_166;
@@ -466,7 +466,7 @@ LABEL_166:
   }
   v39 = v125;
   v40 = *(__int64 (__fastcall **)(ID2D1DeviceContext *, GUID *, struct ID2D1Effect **))(*(_QWORD *)v125 + 504LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
   v41 = v40(v39, &CLSID_D2D1Shadow, &v126);
   v12 = v41;
   if ( v41 < 0 )
@@ -476,11 +476,11 @@ LABEL_166:
       433LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v41);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v133);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v136);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v131);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v133);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v136);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v131);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
     v140 = 0;
     lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
     goto LABEL_166;
@@ -534,7 +534,7 @@ LABEL_20:
   v155.m128_f32[1] = v155.m128_f32[1] - v45;
   v129 = 0LL;
   v46 = *(_QWORD *)(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 7) + 16LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v129);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v129);
   v150.r = 0.0;
   v150.g = 0.0;
   LODWORD(v150.b) = v17.m128_i32[0];
@@ -551,9 +551,9 @@ LABEL_20:
       455LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v47);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v129);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v129);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
     v140 = 0;
     lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
     goto LABEL_166;
@@ -569,7 +569,7 @@ LABEL_20:
   v157 = _mm_sub_ps(v155, v49);
   v132 = 0LL;
   v50 = *(__int64 (__fastcall **)(__int64, float *, struct ID2D1Geometry **))(*(_QWORD *)v46 + 48LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v132);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v132);
   v51 = v50(v46, v156, &v132);
   v12 = v51;
   if ( v51 < 0 )
@@ -611,22 +611,22 @@ LABEL_20:
       v125 = 0LL;
       (*(void (__fastcall **)(ID2D1DeviceContext *))(*(_QWORD *)v56 + 16LL))(v56);
     }
-    v57 = v128;
-    if ( v128 )
+    v57 = v128.Ptr;
+    if ( v128.Ptr )
     {
-      v128 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v57 + 16LL))(v57);
+      v128.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v57 + 16LL))(v57);
     }
-    v58 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
+    v58 = *(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
     if ( *(_QWORD *)v130 )
     {
       *(_QWORD *)v130 = 0LL;
-      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v58)[2])(v58);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, RTL_SRWLOCK *)))(*v58)[2])(v58);
     }
     return v12;
   }
-  v134 = 0LL;
-  v60 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v46 + 80LL);
+  v134.Ptr = 0LL;
+  v60 = *(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v46 + 80LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v134);
   v61 = v60(v46, &v134);
   v12 = v61;
@@ -638,18 +638,18 @@ LABEL_20:
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v61);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v134);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v132);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v129);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v132);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v129);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
     v140 = 0;
     lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
     goto LABEL_166;
   }
   *(_QWORD *)v135 = 0LL;
-  v62 = v134;
-  v63 = *(__int64 (__fastcall **)(__int64, enum D2D1_INTERPOLATION_MODE *))(*(_QWORD *)v134 + 136LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v135);
+  v62 = v134.Ptr;
+  v63 = *(__int64 (__fastcall **)(PVOID, enum D2D1_INTERPOLATION_MODE *))(*(_QWORD *)v134.Ptr + 136LL);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)v135);
   v64 = v63(v62, v135);
   v12 = v64;
   if ( v64 < 0 )
@@ -665,11 +665,11 @@ LABEL_20:
       *(_QWORD *)v135 = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v109 + 16LL))(v109);
     }
-    v110 = v134;
-    if ( v134 )
+    v110 = v134.Ptr;
+    if ( v134.Ptr )
     {
-      v134 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v110 + 16LL))(v110);
+      v134.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v110 + 16LL))(v110);
     }
     v111 = v132;
     if ( v132 )
@@ -703,17 +703,17 @@ LABEL_20:
       v125 = 0LL;
       (*(void (__fastcall **)(ID2D1DeviceContext *))(*(_QWORD *)v115 + 16LL))(v115);
     }
-    v116 = v128;
-    if ( v128 )
+    v116 = v128.Ptr;
+    if ( v128.Ptr )
     {
-      v128 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v116 + 16LL))(v116);
+      v128.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v116 + 16LL))(v116);
     }
-    v117 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
+    v117 = *(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
     if ( *(_QWORD *)v130 )
     {
       *(_QWORD *)v130 = 0LL;
-      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v117)[2])(v117);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, RTL_SRWLOCK *)))(*v117)[2])(v117);
     }
     return v12;
   }
@@ -726,12 +726,12 @@ LABEL_20:
       487LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v67);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v135);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)v135);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v134);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v132);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v129);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v132);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v129);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
     v140 = 0;
     lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
     goto LABEL_166;
@@ -745,12 +745,12 @@ LABEL_20:
       488LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v68);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v135);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)v135);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v134);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v132);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v129);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v126);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v127);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v132);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v129);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v126);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v127);
     v140 = 0;
     lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
     goto LABEL_166;
@@ -760,7 +760,7 @@ LABEL_20:
   LODWORD(v150.b) = v17.m128_i32[0];
   LODWORD(v150.a) = v17.m128_i32[0];
   memset_0(v146, 0, 0x48uLL);
-  *(_QWORD *)v147 = v134;
+  *(RTL_SRWLOCK *)v147 = v134;
   *(_DWORD *)&v147[8] = 0;
   *(_OWORD *)&v147[12] = _xmm;
   *(_QWORD *)&v147[28] = _mm_unpacklo_ps((__m128)0LL, (__m128)0LL).m128_u64[0];
@@ -793,7 +793,7 @@ LABEL_20:
   {
     v133 = 0LL;
     v86 = v125;
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v133);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v133);
     v87 = ID2D1RenderTarget::CreateSolidColorBrush(v86, a3, &v133);
     v12 = v87;
     if ( v87 < 0 )
@@ -815,11 +815,11 @@ LABEL_20:
         *(_QWORD *)v135 = 0LL;
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v89 + 16LL))(v89);
       }
-      v90 = v134;
-      if ( v134 )
+      v90 = v134.Ptr;
+      if ( v134.Ptr )
       {
-        v134 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v90 + 16LL))(v90);
+        v134.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v90 + 16LL))(v90);
       }
       v91 = v132;
       if ( v132 )
@@ -853,17 +853,17 @@ LABEL_20:
         v125 = 0LL;
         (*(void (__fastcall **)(ID2D1DeviceContext *))(*(_QWORD *)v95 + 16LL))(v95);
       }
-      v96 = v128;
-      if ( v128 )
+      v96 = v128.Ptr;
+      if ( v128.Ptr )
       {
-        v128 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v96 + 16LL))(v96);
+        v128.Ptr = 0LL;
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v96 + 16LL))(v96);
       }
-      v97 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
+      v97 = *(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
       if ( *(_QWORD *)v130 )
       {
         *(_QWORD *)v130 = 0LL;
-        ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v97)[2])(v97);
+        ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, RTL_SRWLOCK *)))(*v97)[2])(v97);
       }
       return v12;
     }
@@ -881,9 +881,9 @@ LABEL_20:
   (*(void (__fastcall **)(ID2D1DeviceContext *))(*(_QWORD *)v125 + 328LL))(v125);
   v140 = 0;
   lambda_a83844c4964abc45ccfb90334120c2a5_::operator()(v139);
-  v142 = 0LL;
-  v71 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
-  v72 = ***(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
+  v142.Ptr = 0LL;
+  v71 = *(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
+  v72 = ***(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v142);
   v73 = v72(v71, &GUID_1527540d_42c7_47a6_a408_668f79a90dfb, &v142);
   v12 = v73;
@@ -894,11 +894,11 @@ LABEL_20:
       527LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\windowborder.cpp",
       (const char *)(unsigned int)v73);
-    v74 = v142;
-    if ( v142 )
+    v74 = v142.Ptr;
+    if ( v142.Ptr )
     {
-      v142 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v74 + 16LL))(v74);
+      v142.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v74 + 16LL))(v74);
     }
     v75 = *(_QWORD *)v135;
     if ( *(_QWORD *)v135 )
@@ -906,11 +906,11 @@ LABEL_20:
       *(_QWORD *)v135 = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v75 + 16LL))(v75);
     }
-    v76 = v134;
-    if ( v134 )
+    v76 = v134.Ptr;
+    if ( v134.Ptr )
     {
-      v134 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v76 + 16LL))(v76);
+      v134.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v76 + 16LL))(v76);
     }
     v77 = v132;
     if ( v132 )
@@ -947,34 +947,34 @@ LABEL_20:
       v125 = 0LL;
       (*(void (__fastcall **)(ID2D1DeviceContext *))(*(_QWORD *)v81 + 16LL))(v81);
     }
-    v82 = v128;
-    if ( v128 )
+    v82 = v128.Ptr;
+    if ( v128.Ptr )
     {
-      v128 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v82 + 16LL))(v82);
+      v128.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v82 + 16LL))(v82);
     }
-    v83 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
+    v83 = *(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
     if ( *(_QWORD *)v130 )
     {
       *(_QWORD *)v130 = 0LL;
-      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v83)[2])(v83);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, RTL_SRWLOCK *)))(*v83)[2])(v83);
     }
     return v12;
   }
-  v98 = v142;
-  v142 = 0LL;
-  *a6 = v98;
+  v98 = v142.Ptr;
+  v142.Ptr = 0LL;
+  *a6 = (__int64)v98;
   v99 = *(_QWORD *)v135;
   if ( *(_QWORD *)v135 )
   {
     *(_QWORD *)v135 = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v99 + 16LL))(v99);
   }
-  v100 = v134;
-  if ( v134 )
+  v100 = v134.Ptr;
+  if ( v134.Ptr )
   {
-    v134 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v100 + 16LL))(v100);
+    v134.Ptr = 0LL;
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v100 + 16LL))(v100);
   }
   v101 = v132;
   if ( v132 )
@@ -1011,17 +1011,17 @@ LABEL_20:
     v125 = 0LL;
     (*(void (__fastcall **)(ID2D1DeviceContext *))(*(_QWORD *)v105 + 16LL))(v105);
   }
-  v106 = v128;
-  if ( v128 )
+  v106 = v128.Ptr;
+  if ( v128.Ptr )
   {
-    v128 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v106 + 16LL))(v106);
+    v128.Ptr = 0LL;
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v106 + 16LL))(v106);
   }
-  v107 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v130;
+  v107 = *(__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v130;
   if ( *(_QWORD *)v130 )
   {
     *(_QWORD *)v130 = 0LL;
-    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v107)[2])(v107);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, RTL_SRWLOCK *)))(*v107)[2])(v107);
   }
   return 0LL;
 }

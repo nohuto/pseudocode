@@ -165,7 +165,7 @@ LABEL_66:
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v28);
       return (unsigned int)Error;
     }
-    InitOnceExecuteOnce(&g_InitOnce, InitClientRevisionNumber, 0LL, 0LL);
+    InitOnceExecuteOnce(&g_InitOnce, (PINIT_ONCE_FN)InitClientRevisionNumber, 0LL, 0LL);
     v25 = 0LL;
     v26 = 0LL;
     v27 = 0LL;

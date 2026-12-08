@@ -19,8 +19,8 @@
 char __fastcall MiInitializeTbFlush(unsigned __int64 a1)
 {
   unsigned __int64 v1; // r12
-  unsigned __int64 v2; // rax
-  unsigned __int64 v3; // rbx
+  __int64 v2; // rax
+  __int64 v3; // rbx
   unsigned __int64 ValidPte; // rdi
   unsigned __int64 v5; // rbp
   unsigned __int64 v6; // r14
@@ -50,7 +50,7 @@ char __fastcall MiInitializeTbFlush(unsigned __int64 a1)
   unsigned __int64 v31; // [rsp+38h] [rbp-120h]
   __int64 v32; // [rsp+40h] [rbp-118h]
   unsigned __int64 v33; // [rsp+48h] [rbp-110h]
-  unsigned __int64 v34; // [rsp+50h] [rbp-108h]
+  __int64 v34; // [rsp+50h] [rbp-108h]
   _QWORD v35[24]; // [rsp+60h] [rbp-F8h] BYREF
 
   v1 = a1;
@@ -66,7 +66,7 @@ char __fastcall MiInitializeTbFlush(unsigned __int64 a1)
     LODWORD(v35[1]) = 20;
     v35[3] = 0LL;
     ValidPte = MiMakeValidPte(v2, qword_140C697B8, 1);
-    v5 = (__int64)(v3 << 25) >> 16;
+    v5 = v3 << 25 >> 16;
     v6 = v5;
     if ( v1 )
     {

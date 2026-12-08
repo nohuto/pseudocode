@@ -65,7 +65,7 @@
  */
 
 __int64 Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-        _QWORD *a1,
+        HSTRING_HEADER *a1,
         const wchar_t *a2,
         ...)
 {
@@ -76,19 +76,19 @@ __int64 Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsig
   unsigned __int64 v9; // r8
   _WORD *v10; // rax
   unsigned __int64 v11; // rbp
-  wchar_t *v12; // r14
+  wchar_t *Reserved1; // r14
   size_t v13; // rbp
   int v14; // eax
   unsigned __int64 v15; // rax
   unsigned __int64 v16; // rbx
-  LPVOID v17; // rax
+  void *v17; // rax
   _QWORD v18[9]; // [rsp+20h] [rbp-48h] BYREF
   va_list Args; // [rsp+80h] [rbp+18h] BYREF
 
   va_start(Args, a2);
   v18[0] = 0LL;
   v4 = 32LL;
-  v5 = a1 + 2;
+  v5 = (unsigned __int64 *)&a1->Reserved.Reserved2[16];
   while ( 1 )
   {
     v6 = v4 + 1;
@@ -102,9 +102,9 @@ LABEL_3:
     if ( *v5 == -1LL )
     {
       Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(a1);
-      if ( *a1 )
+      if ( a1->Reserved.Reserved1 )
       {
-        v9 = a1[1] + 1LL;
+        v9 = *(_QWORD *)&a1->Reserved.Reserved2[8] + 1LL;
       }
       else
       {
@@ -122,7 +122,7 @@ LABEL_3:
       if ( v10 )
       {
         *v5 = v6;
-        *a1 = v10;
+        a1->Reserved.Reserved1 = v10;
         *v10 = 0;
         goto LABEL_13;
       }
@@ -152,24 +152,24 @@ LABEL_12:
     {
       v16 = v6;
     }
-    v17 = CoTaskMemRealloc((LPVOID)*a1, 2 * v16);
+    v17 = CoTaskMemRealloc(a1->Reserved.Reserved1, 2 * v16);
     if ( !v17 )
     {
       v7 = -2147024882;
       goto LABEL_4;
     }
     *v5 = v16;
-    *a1 = v17;
+    a1->Reserved.Reserved1 = v17;
 LABEL_13:
     v11 = *v5;
-    v12 = (wchar_t *)*a1;
+    Reserved1 = (wchar_t *)a1->Reserved.Reserved1;
     _o__set_errno(0LL);
     if ( v11 - 1 > 0x7FFFFFFE )
     {
       v7 = -2147024809;
       if ( v11 )
       {
-        *v12 = 0;
+        *Reserved1 = 0;
         goto LABEL_23;
       }
     }
@@ -177,15 +177,15 @@ LABEL_13:
     {
       v13 = v11 - 1;
       v7 = 0;
-      v14 = vsnwprintf(v12, v13, a2, Args);
+      v14 = vsnwprintf(Reserved1, v13, a2, Args);
       if ( v14 < 0 || v14 > v13 )
       {
-        v12[v13] = 0;
+        Reserved1[v13] = 0;
         v7 = -2147024774;
       }
       else if ( v14 == v13 )
       {
-        v12[v13] = 0;
+        Reserved1[v13] = 0;
       }
     }
     if ( v7 != -2147024774 )
@@ -198,7 +198,7 @@ LABEL_13:
     {
       break;
     }
-    v15 = a1[2];
+    v15 = *(_QWORD *)&a1->Reserved.Reserved2[16];
     v4 = v15 + 32;
     if ( v15 + 32 < v15 )
     {
@@ -213,6 +213,6 @@ LABEL_4:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)a1);
     return (unsigned int)v7;
   }
-  a1[1] = -1LL;
+  *(_QWORD *)&a1->Reserved.Reserved2[8] = -1LL;
   return (unsigned int)v7;
 }

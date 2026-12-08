@@ -64,7 +64,7 @@ __int64 __fastcall CShellSnapComponent::RuntimeClassInitialize(CShellSnapCompone
     if ( v8 >= 0 )
     {
       v10 = winrt::make<winrt::Windows::Internal::Shell::SnapComponent::implementation::ImmersiveShellThreadDispatcher,>(&v16);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 48, v10);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 48, v10);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
       v22[0] = GUID_4128efbd_072b_4d9c_ad0f_37a7e12dd9ab;
       v22[1] = 0LL;
@@ -92,7 +92,7 @@ __int64 __fastcall CShellSnapComponent::RuntimeClassInitialize(CShellSnapCompone
         v13 = winrt::get_activation_factory<winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>(
                 &v16,
                 v18);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 228, v13);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 228, v13);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
         v19 = winrt::impl::guid_v<winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>;
         v20 = *winrt::Windows::Foundation::IUnknown::as<IUnknown>(

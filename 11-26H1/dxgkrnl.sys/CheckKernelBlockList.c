@@ -102,7 +102,7 @@ __int64 __fastcall CheckKernelBlockList(
     }
     for ( j = 0; j < v7; ++j )
     {
-      DxgkFreeUnicodeString((__int64)&v16[j]);
+      DxgkFreeUnicodeString(&v16[j]);
     }
   }
   return v8;

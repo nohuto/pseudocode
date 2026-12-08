@@ -53,9 +53,9 @@ __int64 __fastcall std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstr
     {
       std::_Throw_tree_length_error();
     }
-    *(_QWORD *)&v14 = a1;
+    v14 = (unsigned __int64)a1;
     v12 = std::_Allocate<16,std::_Default_allocate_traits,0>(64LL);
-    std::wstring::wstring((__int64)(v12 + 4), (__int64)a3);
+    std::wstring::wstring((__int64)(v12 + 4), (_RTL_CRITICAL_SECTION *)a3);
     *v12 = v6;
     v12[1] = v6;
     v12[2] = v6;

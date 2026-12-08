@@ -25,7 +25,7 @@ __int64 __fastcall KeSpecialUserApcKernelRoutine(__int64 a1, __int64 *a2, __int6
   v10 = *a2;
   v11 = *(_BYTE *)(a1 + 1);
   *a2 = 0LL;
-  KeInitializeApc(a1, (__int64)CurrentThread, 0, (__int64)KeSpecialUserApcKernelRoutine, v6, v10, 1u, *a3);
+  KeInitializeApc(a1, CurrentThread, 0, (__int64)KeSpecialUserApcKernelRoutine, v6, v10, 1u, *a3);
   if ( (v11 & 1) != 0 )
   {
     *(_BYTE *)(a1 + 1) |= 1u;

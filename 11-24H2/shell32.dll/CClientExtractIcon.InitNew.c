@@ -14,8 +14,8 @@ __int64 __fastcall CClientExtractIcon::InitNew(CClientExtractIcon *this)
   OLECHAR *v4; // rcx
   OLECHAR *v5; // rcx
 
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
   ILFree(*((LPITEMIDLIST *)this + 7));
   v2 = (HKEY)*((_QWORD *)this + 12);
   if ( v2 )

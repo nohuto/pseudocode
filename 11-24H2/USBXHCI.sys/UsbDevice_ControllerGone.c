@@ -56,6 +56,10 @@ void __fastcall UsbDevice_ControllerGone(__int64 a1, __int64 a2, __int64 a3, __i
   }
   if ( v4 )
   {
-    (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD))(WdfFunctions_01033 + 2104))(WdfDriverGlobals, v4, v7);
+    (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD, __int64))(WdfFunctions_01033 + 2104))(
+      WdfDriverGlobals,
+      v4,
+      v7,
+      a4);
   }
 }

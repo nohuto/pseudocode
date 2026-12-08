@@ -17,24 +17,24 @@ __int64 __fastcall RaidAdapterCreateDevmapEntry(__int64 a1)
   unsigned __int8 v5; // cl
   int v7; // [rsp+20h] [rbp-38h]
   void *v8; // [rsp+30h] [rbp-28h]
-  __int64 v9[3]; // [rsp+40h] [rbp-18h] BYREF
+  UNICODE_STRING v9; // [rsp+40h] [rbp-18h] BYREF
   HANDLE Handle; // [rsp+68h] [rbp+10h] BYREF
   HANDLE v11; // [rsp+70h] [rbp+18h] BYREF
 
   Handle = (HANDLE)-1LL;
   v11 = (HANDLE)-1LL;
-  *(_OWORD *)v9 = 0LL;
+  v9 = 0LL;
   v2 = 0;
   if ( PortMapOpenKey(&v11) >= 0 )
   {
-    RaidDriverGetName(*(_QWORD *)(a1 + 16), (__int64)v9);
+    RaidDriverGetName(*(_QWORD *)(a1 + 16), &v9);
     if ( (int)PortMapBuildAdapterEntry(
                 v11,
                 *(_DWORD *)(a1 + 56),
                 *(_DWORD *)(a1 + 736),
                 v3,
                 v7,
-                (wchar_t **)v9,
+                (wchar_t **)&v9,
                 v8,
                 &Handle) >= 0 )
     {

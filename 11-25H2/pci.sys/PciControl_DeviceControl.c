@@ -43,12 +43,12 @@ LABEL_19:
       v7 = 0;
       v8 = 1;
 LABEL_20:
-      DeviceUsage = VmProxyAddRemovePath(v2, (__int64)a2, v8, v7);
+      DeviceUsage = VmProxyAddRemovePath(v2, a2, v8, v7);
       goto LABEL_21;
     case 0x220018u:
       v6 = 1;
 LABEL_12:
-      DeviceUsage = VmProxyClearPath(v2, (__int64)a2, v6);
+      DeviceUsage = VmProxyClearPath(v2, a2, v6);
       goto LABEL_21;
     case 0x220020u:
       DeviceUsage = PciCtrlQueryDeviceResources(a2);

@@ -23,55 +23,52 @@ __int64 __fastcall CmpCheckKeySecurityDescriptorAccess(
   struct _KTHREAD *CurrentThread; // rdi
   _DWORD *v9; // rbx
   _KPROCESS *CurrentThreadProcess; // rax
-  signed int AccessState; // ebx
+  signed int v11; // ebx
   ACCESS_MASK GrantedAccess; // [rsp+50h] [rbp-B0h] BYREF
   NTSTATUS AccessStatus[3]; // [rsp+54h] [rbp-ACh] BYREF
-  _QWORD v15[2]; // [rsp+60h] [rbp-A0h] BYREF
-  int v16; // [rsp+70h] [rbp-90h]
-  ACCESS_MASK v17; // [rsp+74h] [rbp-8Ch]
-  struct _SECURITY_SUBJECT_CONTEXT SubjectSecurityContext; // [rsp+80h] [rbp-80h] BYREF
-  _QWORD v19[28]; // [rsp+100h] [rbp+0h] BYREF
+  struct _ACCESS_STATE v15; // [rsp+60h] [rbp-A0h] BYREF
+  _QWORD v16[28]; // [rsp+100h] [rbp+0h] BYREF
 
   GrantedAccess = 0;
   AccessStatus[0] = 0;
-  memset_0(v15, 0, 0xA0uLL);
-  memset_0(v19, 0, sizeof(v19));
+  memset_0(&v15, 0, sizeof(v15));
+  memset_0(v16, 0, sizeof(v16));
   CurrentThread = KeGetCurrentThread();
   v9 = (_DWORD *)CmKeyObjectType + 19;
   CurrentThreadProcess = PsGetCurrentThreadProcess();
-  AccessState = SeCreateAccessStateEx((__int64)CurrentThread, (__int64)CurrentThreadProcess, v15, v19, a3, v9);
-  if ( AccessState >= 0 )
+  v11 = SeCreateAccessStateEx((__int64)CurrentThread, (__int64)CurrentThreadProcess, &v15, v16, a3, v9);
+  if ( v11 >= 0 )
   {
     if ( a4 )
     {
-      AccessState = CmpSetAccessStateForBackupRestore(v15, a2, (__int64)SecurityDescriptor, 0);
-      if ( AccessState < 0 )
+      v11 = CmpSetAccessStateForBackupRestore(&v15, a2, (__int64)SecurityDescriptor, 0);
+      if ( v11 < 0 )
       {
 LABEL_8:
-        SeDeleteAccessState((__int64)v15);
-        return (unsigned int)AccessState;
+        SeDeleteAccessState((__int64)&v15);
+        return (unsigned int)v11;
       }
-      if ( !v16 )
+      if ( !v15.RemainingDesiredAccess )
       {
-        AccessState = 0;
+        v11 = 0;
         goto LABEL_8;
       }
-      GrantedAccess = v17;
+      GrantedAccess = v15.PreviouslyGrantedAccess;
     }
-    AccessState = SeAccessCheck(
-                    SecurityDescriptor,
-                    &SubjectSecurityContext,
-                    0,
-                    a3,
-                    0,
-                    0LL,
-                    (PGENERIC_MAPPING)((char *)CmKeyObjectType + 76),
-                    a2,
-                    &GrantedAccess,
-                    AccessStatus) == 0
-                ? 0xC0000022
-                : 0;
+    v11 = SeAccessCheck(
+            SecurityDescriptor,
+            &v15.SubjectSecurityContext,
+            0,
+            a3,
+            0,
+            0LL,
+            (PGENERIC_MAPPING)((char *)CmKeyObjectType + 76),
+            a2,
+            &GrantedAccess,
+            AccessStatus) == 0
+        ? 0xC0000022
+        : 0;
     goto LABEL_8;
   }
-  return (unsigned int)AccessState;
+  return (unsigned int)v11;
 }

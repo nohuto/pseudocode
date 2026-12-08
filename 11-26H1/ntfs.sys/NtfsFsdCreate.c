@@ -72,7 +72,7 @@ __int64 __fastcall NtfsFsdCreate(__int64 a1, _IRP *a2)
   unsigned __int64 LowLimit; // [rsp+80h] [rbp-1E8h] BYREF
   unsigned __int64 v44; // [rsp+88h] [rbp-1E0h] BYREF
   _IRP *v45; // [rsp+90h] [rbp-1D8h]
-  LARGE_INTEGER *Parameter; // [rsp+A0h] [rbp-1C8h] BYREF
+  __int64 Parameter; // [rsp+A0h] [rbp-1C8h] BYREF
   _IRP *Parameter_8; // [rsp+A8h] [rbp-1C0h]
   __int128 v48; // [rsp+B0h] [rbp-1B8h]
   unsigned __int64 v49; // [rsp+C0h] [rbp-1A8h]
@@ -103,7 +103,7 @@ __int64 __fastcall NtfsFsdCreate(__int64 a1, _IRP *a2)
     IofCompleteRequest(a2, 1);
     return 0LL;
   }
-  VcbFromIrp = NtfsGetVcbFromIrp((__int64)a2);
+  VcbFromIrp = NtfsGetVcbFromIrp(a2);
   v5 = NtfsInitializeTopLevelIrp((__int64)v56, 0, VcbFromIrp);
   v53 = v5;
   IoIsOperationSynchronous(a2);
@@ -152,7 +152,7 @@ __int64 __fastcall NtfsFsdCreate(__int64 a1, _IRP *a2)
     v9[1].HighPart |= 0x10002u;
     if ( (v9[1].HighPart & 0x200) != 0 )
     {
-      Status = NtfsCommonVolumeOpen((__int64)v9, (__int64)a2);
+      Status = NtfsCommonVolumeOpen((__int64)v9, a2);
       v39 = Status;
       goto LABEL_72;
     }
@@ -171,7 +171,7 @@ __int64 __fastcall NtfsFsdCreate(__int64 a1, _IRP *a2)
       goto LABEL_15;
     }
     v49 = 0LL;
-    Parameter = v9;
+    Parameter = (__int64)v9;
     Parameter_8 = a2;
     v48 = (unsigned __int64)v55;
     v9[2].QuadPart |= 1uLL;
@@ -361,7 +361,7 @@ LABEL_72:
     v31 = v29 + 7872;
     if ( (unsigned __int64)&v44 - v38 <= 0x4800 )
     {
-      Parameter = (LARGE_INTEGER *)a1;
+      Parameter = a1;
       Parameter_8 = v62;
       *(_QWORD *)&v48 = a2;
       *((_QWORD *)&v48 + 1) = *(_QWORD *)(v55[22] + 48LL);

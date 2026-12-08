@@ -174,7 +174,7 @@ void __fastcall NtfsRenameAttributePriv(__int64 a1, __int64 a2, unsigned __int64
             *(_QWORD *)(a2 + 184),
             (_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL),
             *(unsigned int *)(a2 + 256),
-            v10,
+            (PCUNICODE_STRING)(a2 + 264),
             0LL,
             0,
             0LL,

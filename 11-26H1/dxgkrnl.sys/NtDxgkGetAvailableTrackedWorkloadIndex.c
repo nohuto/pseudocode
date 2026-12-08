@@ -47,7 +47,7 @@ __int64 __fastcall NtDxgkGetAvailableTrackedWorkloadIndex(char *Source)
 
   v17[1] = (DXGTRACKEDWORKLOAD *)Source;
   memset(Destination, 0, 0x218uLL);
-  ULongFromUser = RtlReadULongFromUser((unsigned int *)Source);
+  ULongFromUser = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)Source);
   if ( ULongFromUser < 0x218 )
   {
     WdLogSingleEntry0(3LL);

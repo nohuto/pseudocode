@@ -8,8 +8,8 @@
 
 bool __fastcall TouchGestureProcessor::IsQuickSwipe(TouchGestureProcessor *this)
 {
-  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v3; // [rsp+30h] [rbp+8h] BYREF
 
   std::chrono::steady_clock::now(&v3);
-  return v3 - *((_QWORD *)this + 14) < 250000000;
+  return (__int64)v3.Ptr - *((_QWORD *)this + 14) < 250000000;
 }

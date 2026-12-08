@@ -47,8 +47,8 @@ __int64 __fastcall TaskViewFrame::RuntimeClassInitialize(
   v21[2] = a12;
   *((_DWORD *)this + 16) = a2;
   winrt::Windows::Foundation::IUnknown::operator=((TaskViewFrame *)((char *)this + 80), a5);
-  wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=((__int64 *)this + 2, (__int64)a3);
-  wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=((__int64 *)this + 3, a4);
+  wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=((__int64 *)this + 2, (struct IUnknown *)a3);
+  wil::com_ptr_t<IImmersiveMonitor,wil::err_exception_policy>::operator=((__int64 *)this + 3, (struct IUnknown *)a4);
   *((_OWORD *)this + 3) = *(_OWORD *)GetWorkArea((float *)v21, a3);
   updated = TaskViewFrame::UpdateWorkAreaAsync((__int64)this, (winrt::Windows::Foundation::IUnknown *)v21, (__int64)a3);
   wil::details::WaitForCompletion<ABI::Windows::Foundation::IAsyncAction *>(

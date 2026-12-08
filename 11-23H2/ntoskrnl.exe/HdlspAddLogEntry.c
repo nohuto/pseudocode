@@ -121,7 +121,7 @@ void __fastcall HdlspAddLogEntry(_WORD *Src)
           SchedulerAssist[5] &= v21;
           if ( v22 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

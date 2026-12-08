@@ -25,15 +25,15 @@
  *     memset
  */
 
-void __fastcall KiGroupSchedulingGenerationEnd(__int64 a1, __int64 *a2, unsigned __int64 a3)
+void __fastcall KiGroupSchedulingGenerationEnd(struct _KPRCB *a1, __int64 *a2, unsigned __int64 a3)
 {
-  __int64 v3; // r15
-  __int64 v5; // rdi
+  _KTHREAD *CurrentThread; // r15
+  _KTHREAD *IdleThread; // rdi
   __int64 *v6; // r12
   char v8; // r13
   struct _KPRCB *CurrentPrcb; // r8
   signed __int32 *SchedulerAssist; // rdx
-  __int64 v11; // rsi
+  _KTHREAD *v11; // rsi
   char v12; // al
   _QWORD **v13; // rdi
   struct _KPRCB *v14; // rcx
@@ -42,14 +42,14 @@ void __fastcall KiGroupSchedulingGenerationEnd(__int64 a1, __int64 *a2, unsigned
   signed __int32 v17; // ett
   signed __int32 v18; // eax
   signed __int32 v19; // ett
-  __int64 v20; // r15
+  _KTHREAD *v20; // r15
   char v21; // r10
   _QWORD *v22; // r12
   __int64 v23; // rax
   __int64 v24; // rcx
   char v25; // dl
-  __int64 v26; // rax
-  int v27; // r8d
+  _KTHREAD *NextThread; // rax
+  int Priority; // r8d
   unsigned __int8 v28; // dl
   __int64 v29; // r14
   _DWORD *v30; // rcx
@@ -83,24 +83,24 @@ void __fastcall KiGroupSchedulingGenerationEnd(__int64 a1, __int64 *a2, unsigned
   __int64 v58; // r10
   __int64 *v59; // rcx
   char v60; // r11
-  __int64 v61; // rsi
+  _KSOFTWARE_INTERRUPT_BATCH *p_DeferredDispatchInterrupts; // rsi
   char v62; // r14
   bool v63; // [rsp+30h] [rbp-D0h]
   _QWORD *v64; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v65; // [rsp+40h] [rbp-C0h] BYREF
   __int64 *v66; // [rsp+48h] [rbp-B8h]
-  __int64 v67; // [rsp+50h] [rbp-B0h]
+  _KTHREAD *v67; // [rsp+50h] [rbp-B0h]
   _DWORD v68[84]; // [rsp+60h] [rbp-A0h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 8);
-  v5 = *(_QWORD *)(a1 + 24);
+  CurrentThread = a1->CurrentThread;
+  IdleThread = a1->IdleThread;
   v6 = a2;
   v66 = a2;
-  v67 = v3;
-  v8 = v3 == v5;
-  v63 = v3 == v5;
+  v67 = CurrentThread;
+  v8 = CurrentThread == IdleThread;
+  v63 = CurrentThread == IdleThread;
   _disable();
-  KiEndThreadCycleAccumulation(a1, v3, 0LL);
+  KiEndThreadCycleAccumulation(a1, (__int64)CurrentThread, 0LL);
   CurrentPrcb = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
   if ( SchedulerAssist )
@@ -119,38 +119,38 @@ void __fastcall KiGroupSchedulingGenerationEnd(__int64 a1, __int64 *a2, unsigned
     }
   }
   _enable();
-  if ( v3 != v5 )
+  if ( CurrentThread != IdleThread )
   {
     goto LABEL_3;
   }
-  v26 = *(_QWORD *)(a1 + 16);
-  if ( !v26 || v26 == *(_QWORD *)(a1 + 24) )
+  NextThread = a1->NextThread;
+  if ( !NextThread || NextThread == a1->IdleThread )
   {
-    if ( (*(_BYTE *)(a1 + 35) & 1) != 0 )
+    if ( (a1->IdleState & 1) != 0 )
     {
       goto LABEL_24;
     }
   }
-  else if ( (*(_BYTE *)(a1 + 35) & 1) == 0 )
+  else if ( (a1->IdleState & 1) == 0 )
   {
 LABEL_24:
     __fastfail(0x1Eu);
   }
 LABEL_3:
-  KiTransitionSchedulingGroupGeneration((struct _KPRCB *)a1, (__int64)SchedulerAssist, a3, 0);
+  KiTransitionSchedulingGroupGeneration(a1, (__int64)SchedulerAssist, a3, 0);
   v64 = 0LL;
   memset(v68, 0, sizeof(v68));
   KiStartRescheduleContext((__int64)v68, v6, 0LL);
-  v11 = *(_QWORD *)(a1 + 16);
-  if ( !v11 || KiIsPrcbThread(*(_QWORD *)(a1 + 16)) )
+  v11 = a1->NextThread;
+  if ( !v11 || KiIsPrcbThread((__int64)a1->NextThread) )
   {
     goto LABEL_4;
   }
-  v20 = *(_QWORD *)(a1 + 8);
+  v20 = a1->CurrentThread;
   v65 = 0LL;
-  if ( (*(_DWORD *)(v20 + 120) & 0x1000) != 0 || v20 == *(_QWORD *)(a1 + 34944) )
+  if ( (*((_DWORD *)&v20->0 + 1) & 0x1000) != 0 || v20 == a1->SmtIsolationThread )
   {
-    RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(v68, a1);
+    RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(v68, (__int64)a1);
     KiAdjustRescheduleContextEntryForThreadRemoval(RescheduleContextEntryForPrcb, v54, 1, 0);
     if ( (v57 & 2) != 0 )
     {
@@ -174,8 +174,8 @@ LABEL_3:
     }
     goto LABEL_28;
   }
-  v22 = KiFindRescheduleContextEntryForPrcb(v68, a1);
-  if ( (unsigned __int8)(v21 & 2) <= (unsigned __int8)(*(_BYTE *)(v11 + 120) & 2)
+  v22 = KiFindRescheduleContextEntryForPrcb(v68, (__int64)a1);
+  if ( (unsigned __int8)(v21 & 2) <= (unsigned __int8)(*(_BYTE *)(&v11->MiscFlags + 1) & 2)
     || (v28 = v68[0], v29 = 0LL, !LOBYTE(v68[0])) )
   {
 LABEL_20:
@@ -189,7 +189,7 @@ LABEL_20:
     *((_BYTE *)v22 + 33) &= ~1u;
     *((_BYTE *)v22 + 34) |= 1u;
     *((_BYTE *)v22 + 32) = v25 & 0xC5 | (2 * (((v23 & 2) != 0) | 2));
-    if ( ((*(_BYTE *)(v20 + 120) | *(_BYTE *)(v11 + 120)) & 2) != 0 )
+    if ( ((*((_BYTE *)&v20->MiscFlags + 4) | *((_BYTE *)&v11->MiscFlags + 4)) & 2) != 0 )
     {
       v38 = 0LL;
       if ( LOBYTE(v68[0]) )
@@ -199,7 +199,7 @@ LABEL_20:
           v39 = &v68[10 * v38 + 4];
           if ( v22 != (_QWORD *)v39 )
           {
-            v40 = *(_DWORD *)(v20 + 120);
+            v40 = *(&v20->MiscFlags + 1);
             v41 = *((_QWORD *)v39 + 3);
             v65 = 0LL;
             v42 = *(_QWORD *)v39;
@@ -237,10 +237,10 @@ LABEL_20:
               v47 = v39[8] & 0xFE;
               *((_QWORD *)v39 + 2) = v20;
               *((_BYTE *)v39 + 32) = v47;
-              v48 = v47 & 0xE5 | (2 * (((*(_DWORD *)(v20 + 120) & 2) != 0) | 2));
+              v48 = v47 & 0xE5 | (2 * (((*((_DWORD *)&v20->0 + 1) & 2) != 0) | 2));
               v49 = v48 | 0x20;
               v50 = v48 & 0xDF;
-              if ( v20 == v45 )
+              if ( v20 == (_KTHREAD *)v45 )
               {
                 v49 = v50;
               }
@@ -259,7 +259,7 @@ LABEL_20:
         v8 = v63;
       }
     }
-    v68[1] = (*(_DWORD *)(v20 + 120) >> 1) & 1;
+    v68[1] = (*((_DWORD *)&v20->0 + 1) >> 1) & 1;
     goto LABEL_41;
   }
   while ( 1 )
@@ -276,12 +276,12 @@ LABEL_33:
       goto LABEL_20;
     }
   }
-  if ( KiDoesThreadDominateRescheduleContextEntry((__int64)v30, v20, 2, 0LL) )
+  if ( KiDoesThreadDominateRescheduleContextEntry((__int64)v30, (__int64)v20, 2, 0LL) )
   {
     v28 = v68[0];
     goto LABEL_33;
   }
-  v31 = KiFindRescheduleContextEntryForPrcb(v68, a1);
+  v31 = KiFindRescheduleContextEntryForPrcb(v68, (__int64)a1);
   KiAdjustRescheduleContextEntryForThreadRemoval(v31, v32, 1, 0);
   if ( (v35 & 2) != 0 )
   {
@@ -306,27 +306,27 @@ LABEL_33:
 LABEL_41:
   v6 = v66;
 LABEL_28:
-  *(_BYTE *)(v11 + 388) = 1;
-  v27 = *(char *)(v11 + 195);
-  *(_DWORD *)(v11 + 436) = SharedUserData.TickCount.LowPart;
-  KiAddThreadToPrcbQueue(a1, v11, v27, 1, 0);
-  v3 = v67;
+  v11->WaitBlockFill6[68] = 1;
+  Priority = v11->Priority;
+  v11->WaitBlock[2].SpareLong = SharedUserData.TickCount.LowPart;
+  KiAddThreadToPrcbQueue((__int64)a1, (__int64)v11, Priority, 1, 0);
+  CurrentThread = v67;
 LABEL_4:
   KiSearchForNewThreadsForRescheduleContext((unsigned __int8 *)v68, (__int64)&v64);
-  v12 = KiCommitRescheduleContext((unsigned __int8 *)v68, (struct _KPRCB *)a1, 0, &v64);
+  v12 = KiCommitRescheduleContext((unsigned __int8 *)v68, a1, 0, &v64);
   v13 = (_QWORD **)v64;
   if ( v12 || v64 )
   {
     KiReleasePrcbLocksForIsolationUnit(v6);
     if ( v60 )
     {
-      KiCompleteRescheduleContext(v68, a1);
-      v61 = a1 + 12760;
-      KiFlushSoftwareInterruptBatch(a1 + 12760);
+      KiCompleteRescheduleContext(v68, (__int64)a1);
+      p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
+      KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
     }
     else
     {
-      v61 = a1 + 12760;
+      p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
     }
     if ( v13 )
     {
@@ -334,7 +334,7 @@ LABEL_4:
       v64 = *v13;
       do
       {
-        KiDeferredReadySingleThread((struct _KPRCB *)a1, (__int64)(v13 - 27), (__int64)&v64);
+        KiDeferredReadySingleThread(a1, (__int64)(v13 - 27), (__int64)&v64);
         v13 = (_QWORD **)v64;
         ++v62;
         if ( v64 )
@@ -343,16 +343,16 @@ LABEL_4:
         }
         if ( (v62 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch(v61);
+          KiFlushSoftwareInterruptBatch(p_DeferredDispatchInterrupts);
         }
       }
       while ( v13 );
-      KiFlushSoftwareInterruptBatch(v61);
+      KiFlushSoftwareInterruptBatch(p_DeferredDispatchInterrupts);
     }
-    KiAcquirePrcbLocksForIsolationUnit(a1, 0, v6);
+    KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, v6);
   }
   _disable();
-  KiStartThreadCycleAccumulation(a1, v3, v8);
+  KiStartThreadCycleAccumulation(a1, (__int64)CurrentThread, v8);
   v14 = KeGetCurrentPrcb();
   v15 = (signed __int32 *)v14->SchedulerAssist;
   if ( v15 )

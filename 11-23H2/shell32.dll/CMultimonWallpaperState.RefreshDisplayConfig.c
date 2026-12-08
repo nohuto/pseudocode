@@ -28,7 +28,7 @@ __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpa
 {
   int v2; // edi
   bool *v3; // r15
-  int *v5; // rax
+  HDPA v5; // rax
   int v6; // eax
   LONG DisplayConfigBufferSizes; // eax
   signed int v8; // esi
@@ -125,11 +125,11 @@ __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpa
     *a2 = 0;
   }
   memset_0(&dwData, 0, 0x40uLL);
-  v5 = *(int **)this;
+  v5 = *(HDPA *)this;
   dwData = (LPARAM)this;
   if ( v5 )
   {
-    v6 = *v5;
+    v6 = *(_DWORD *)v5;
   }
   else
   {
@@ -179,7 +179,11 @@ __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpa
   }
   if ( v8 < 0 )
   {
-    if ( EnumDisplayMonitors(0LL, 0LL, CMultimonWallpaperState::s_RefreshDisplayMonitorEnumProc, (LPARAM)&dwData) )
+    if ( EnumDisplayMonitors(
+           0LL,
+           0LL,
+           (MONITORENUMPROC)CMultimonWallpaperState::s_RefreshDisplayMonitorEnumProc,
+           (LPARAM)&dwData) )
     {
       v8 = 0;
     }
@@ -187,16 +191,7 @@ __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpa
   }
   hdsa = 0LL;
   CDSA_Base<_AdapterInfo>::Create(&hdsa);
-  v16 = _BuildDisplayIndex(
-          (__int64)v10,
-          v15,
-          numPathArrayElements,
-          &hdsa,
-          modeInfoArray,
-          currentTopologyId,
-          1,
-          0LL,
-          0LL);
+  v16 = _BuildDisplayIndex(v10, v15, numPathArrayElements, &hdsa, modeInfoArray, currentTopologyId, 1, 0LL, 0LL);
   v8 = v16;
   if ( v16 >= 0 )
   {
@@ -426,7 +421,10 @@ LABEL_79:
 LABEL_80:
   if ( *(_QWORD *)this )
   {
-    DPA_Sort(*(HDPA *)this, CMultimonWallpaperState::CMultimonWallpaperEntry::s_MultimonWallpaperEntrySort, 0LL);
+    DPA_Sort(
+      *(HDPA *)this,
+      (PFNDACOMPARE)CMultimonWallpaperState::CMultimonWallpaperEntry::s_MultimonWallpaperEntrySort,
+      0LL);
   }
   CMultimonWallpaperState::CMultimonSpanLayout::Reset((CMultimonWallpaperState *)((char *)this + 8));
   v52 = hrgn;

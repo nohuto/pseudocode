@@ -32,7 +32,7 @@ __int64 __fastcall CAppLayout::_AddItemHelper(_QWORD *a1, _QWORD *a2, int a3, st
   __int64 v19; // rdx
   struct IUnknown **v20; // rax
   __int64 v21; // r8
-  __int64 v22; // rbx
+  _QWORD *v22; // rbx
   _QWORD *v24; // [rsp+30h] [rbp-30h] BYREF
   __int128 v25; // [rsp+38h] [rbp-28h] BYREF
   __int128 v26; // [rsp+48h] [rbp-18h] BYREF
@@ -90,14 +90,14 @@ LABEL_24:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
     if ( v7 >= 0 )
     {
-      v22 = (__int64)v24;
+      v22 = v24;
       if ( a3 != 3 )
       {
-        v22 = (__int64)v24 + 1;
+        v22 = (_QWORD *)((char *)v24 + 1);
       }
       v24 = a2;
       Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v24);
-      v8 = v22;
+      v8 = (unsigned __int64)v22;
 LABEL_22:
       v17 = a1 + 13;
 LABEL_23:
@@ -112,7 +112,7 @@ LABEL_23:
   {
     v13 = *a2;
     v25 = 0LL;
-    (*(void (__fastcall **)(_QWORD *, _QWORD, __int128 *))(v13 + 56))(a2, 0LL, &v25);
+    (*(void (__fastcall **)(_QWORD *, _QWORD, __int128 *, struct IAppLayoutItem *))(v13 + 56))(a2, 0LL, &v25, a4);
     v14 = a1[14];
     for ( i = 0LL; i < v14; ++i )
     {

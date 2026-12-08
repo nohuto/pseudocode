@@ -23,7 +23,7 @@
 __int64 __fastcall IopAllocateAndPopulateWriteIrp(__int64 a1, IRP **a2)
 {
   int v4; // r15d
-  __int64 v5; // rcx
+  struct _FILE_OBJECT *v5; // rcx
   char *v6; // rbx
   _SLIST_ENTRY *Irp; // rax
   __int64 v8; // r9
@@ -48,8 +48,8 @@ __int64 __fastcall IopAllocateAndPopulateWriteIrp(__int64 a1, IRP **a2)
   v4 = 0;
   if ( !*(_QWORD *)(a1 + 96) )
   {
-    v5 = *(_QWORD *)(a1 + 16);
-    if ( (*(_DWORD *)(v5 + 80) & 2) == 0 || *(int *)(a1 + 112) >= 0 )
+    v5 = *(struct _FILE_OBJECT **)(a1 + 16);
+    if ( (v5->Flags & 2) == 0 || *(int *)(a1 + 112) >= 0 )
     {
       IopResetEvent(v5);
     }
@@ -125,7 +125,7 @@ __int64 __fastcall IopAllocateAndPopulateWriteIrp(__int64 a1, IRP **a2)
       if ( v15 )
       {
         LOBYTE(v8) = 1;
-        Mdl = (struct _MDL *)IopAllocateMdl(*(_QWORD *)(a1 + 64), v15, 0, v8, (__int64)v9, 0);
+        Mdl = (struct _MDL *)IopAllocateMdl(*(_QWORD *)(a1 + 64), v15, 0, v8, v9, 0);
         if ( !Mdl )
         {
           RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);

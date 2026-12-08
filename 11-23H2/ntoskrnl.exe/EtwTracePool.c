@@ -26,7 +26,7 @@ __int64 __fastcall EtwTracePool(__int16 a1, __int16 a2, int a3, unsigned __int64
   int v5; // ebx
   __int16 v8; // si
   __int64 result; // rax
-  int v10; // r15d
+  unsigned int v10; // r15d
   int SessionId; // eax
   unsigned int v12; // ebx
   bool v13; // zf
@@ -41,20 +41,18 @@ __int64 __fastcall EtwTracePool(__int16 a1, __int16 a2, int a3, unsigned __int64
   _DWORD v22[2]; // [rsp+38h] [rbp-48h] BYREF
   unsigned __int64 v23; // [rsp+40h] [rbp-40h]
   unsigned __int64 v24; // [rsp+48h] [rbp-38h]
-  _DWORD *v25; // [rsp+50h] [rbp-30h] BYREF
-  int v26; // [rsp+58h] [rbp-28h]
-  int v27; // [rsp+5Ch] [rbp-24h]
-  int *v28; // [rsp+60h] [rbp-20h]
-  int v29; // [rsp+68h] [rbp-18h]
-  int v30; // [rsp+6Ch] [rbp-14h]
+  struct _EVENT_DATA_DESCRIPTOR v25; // [rsp+50h] [rbp-30h] BYREF
+  int *v26; // [rsp+60h] [rbp-20h]
+  int v27; // [rsp+68h] [rbp-18h]
+  int v28; // [rsp+6Ch] [rbp-14h]
 
   v21 = 0;
   v5 = a2 & 0x26D;
   v8 = a1;
   if ( a5 <= 0xFE0 )
   {
-    result = DWORD1(PerfGlobalGroupMask);
-    if ( (BYTE4(PerfGlobalGroupMask) & 0x40) == 0 )
+    result = DWORD1(PerfGlobalGroupMask[0]);
+    if ( (BYTE4(PerfGlobalGroupMask[0]) & 0x40) == 0 )
     {
       return result;
     }
@@ -71,21 +69,21 @@ __int64 __fastcall EtwTracePool(__int16 a1, __int16 a2, int a3, unsigned __int64
   if ( (v5 & 0x20) != 0 )
   {
     SessionId = MmGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
-    v30 = 0;
+    v28 = 0;
     v21 = SessionId;
     v10 = 2;
-    v29 = 4;
-    v28 = &v21;
+    v27 = 4;
+    v26 = &v21;
     ++v8;
   }
-  v27 = 0;
-  v25 = v22;
+  v25.Reserved = 0;
+  v25.Ptr = (ULONGLONG)v22;
   result = EtwpHostSiloState;
   v22[0] = v5;
   v22[1] = a3;
   v23 = a5;
   v24 = a4;
-  v26 = 24;
+  v25.Size = 24;
   v12 = *(_DWORD *)(EtwpHostSiloState + 4248);
   v13 = !_BitScanForward((unsigned int *)&v14, v12);
   if ( !v13 )
@@ -136,13 +134,13 @@ LABEL_19:
         goto LABEL_22;
       }
     }
-    result = EtwpLogKernelEvent(
-               (unsigned int)&v25,
-               EtwpHostSiloState,
-               *(unsigned __int8 *)(EtwpHostSiloState + 2 * v15 + 4232),
-               v10,
-               v8,
-               20978434);
+    EtwpLogKernelEvent(
+      &v25,
+      EtwpHostSiloState,
+      *(unsigned __int8 *)(EtwpHostSiloState + 2 * v15 + 4232),
+      v10,
+      v8,
+      20978434);
     goto LABEL_22;
   }
   return result;

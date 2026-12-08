@@ -66,7 +66,7 @@ __int64 __fastcall NtfsQueryFileRegions(_LIST_ENTRY *a1, _IRP *a2)
   v31 = CurrentStackLocation;
   if ( (unsigned int)NtfsDecodeFileObject(
                        (__int64)a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v29,
                        &v28,
                        (__int64)&v30,

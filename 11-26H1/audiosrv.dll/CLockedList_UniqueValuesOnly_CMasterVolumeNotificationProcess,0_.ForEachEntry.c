@@ -72,7 +72,7 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<CMasterVolumeNotificationProcess
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xC7,
-                           (unsigned int)"avcore\\audiocore\\Include\\LockedList.h",
+                           (__int64)"avcore\\audiocore\\Include\\LockedList.h",
                            v4);
   }
   return result;

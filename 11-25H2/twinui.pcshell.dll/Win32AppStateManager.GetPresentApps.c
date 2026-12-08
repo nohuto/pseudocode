@@ -15,7 +15,7 @@
 _QWORD *__fastcall Win32AppStateManager::GetPresentApps(__int64 a1, _QWORD *a2)
 {
   __int64 v4; // rax
-  __int64 v5; // rbx
+  _RTL_CRITICAL_SECTION *v5; // rbx
   __int64 v7; // [rsp+40h] [rbp+8h] BYREF
   _QWORD *v8; // [rsp+48h] [rbp+10h]
   RTL_SRWLOCK *v9; // [rsp+50h] [rbp+18h] BYREF
@@ -30,12 +30,12 @@ _QWORD *__fastcall Win32AppStateManager::GetPresentApps(__int64 a1, _QWORD *a2)
   v7 = v4;
   while ( !*(_BYTE *)(v4 + 25) )
   {
-    v5 = v4 + 32;
+    v5 = (_RTL_CRITICAL_SECTION *)(v4 + 32);
     if ( Win32AppEngagementInfo::IsAppPresent(*(Win32AppEngagementInfo **)(v4 + 64)) )
     {
       if ( a2[1] == a2[2] )
       {
-        std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(a2, (_QWORD *)a2[1], v5);
+        std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(a2, (_QWORD *)a2[1], (__int64)v5);
       }
       else
       {

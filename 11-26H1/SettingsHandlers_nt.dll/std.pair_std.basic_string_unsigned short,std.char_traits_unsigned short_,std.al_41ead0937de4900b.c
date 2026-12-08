@@ -10,9 +10,9 @@
 _QWORD *__fastcall std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
         _QWORD *a1,
         __int64 a2,
-        __int64 *a3)
+        HSTRING_HEADER *a3)
 {
   std::wstring::wstring(a1, a2);
-  std::wstring::wstring((__int64)(a1 + 4), *a3);
+  std::wstring::wstring((__int64)(a1 + 4), (__int64)a3->Reserved.Reserved1);
   return a1;
 }

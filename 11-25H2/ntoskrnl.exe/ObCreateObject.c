@@ -26,7 +26,16 @@
  *     SeReleaseSubjectContext
  */
 
-__int64 __fastcall ObCreateObject(char a1, _DWORD *a2, __int64 a3, char a4, int a5, int a6, int a7, int a8, _QWORD *a9)
+__int64 __fastcall ObCreateObject(
+        char a1,
+        POBJECT_TYPE a2,
+        __int64 a3,
+        char a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8,
+        _QWORD *a9)
 {
   struct _KPRCB *CurrentPrcb; // rsi
   _GENERAL_LOOKASIDE *P; // rbx
@@ -36,8 +45,8 @@ __int64 __fastcall ObCreateObject(char a1, _DWORD *a2, __int64 a3, char a4, int 
   __int64 Tag; // r8
   __int64 Type; // rcx
   int Information; // ebx
-  int v21; // ecx
-  int v22; // eax
+  unsigned int DefaultPagedPoolCharge; // ecx
+  unsigned int DefaultNonPagedPoolCharge; // eax
   struct _KPRCB *v23; // rdx
   _GENERAL_LOOKASIDE *v24; // rcx
   _SLIST_ENTRY *Next; // rcx
@@ -127,7 +136,7 @@ LABEL_23:
       RtlpInterlockedPushEntrySList(&v27->ListHead, v15);
       return (unsigned int)Information;
     }
-    if ( ((__int64)v15->Next & a2[18]) != 0 )
+    if ( ((__int64)v15->Next & a2->TypeInfo.InvalidAttributes) != 0 )
     {
       Information = -1073741811;
       goto LABEL_14;
@@ -135,26 +144,26 @@ LABEL_23:
     if ( ((__int64)v15->Next & 0x10) == 0 )
     {
 LABEL_9:
-      v21 = a7;
+      DefaultPagedPoolCharge = a7;
       if ( !a7 )
       {
-        v21 = a2[26];
+        DefaultPagedPoolCharge = a2->TypeInfo.DefaultPagedPoolCharge;
       }
-      v22 = a8;
+      DefaultNonPagedPoolCharge = a8;
       if ( !a8 )
       {
-        v22 = a2[27];
+        DefaultNonPagedPoolCharge = a2->TypeInfo.DefaultNonPagedPoolCharge;
       }
-      *((_DWORD *)&v15[1].Next + 2) = v22;
-      HIDWORD(v15[1].Next) = v21;
-      Information = ObpAllocateObject(v15, a4, (__int64)a2, ListEntry, a6, &v48, 0LL);
+      *((_DWORD *)&v15[1].Next + 2) = DefaultNonPagedPoolCharge;
+      HIDWORD(v15[1].Next) = DefaultPagedPoolCharge;
+      Information = ObpAllocateObject(v15, a4, a2, (UNICODE_STRING *)ListEntry, a6, &v48, 0LL);
       if ( Information >= 0 )
       {
         v37 = v48;
         if ( ObpTraceFlags )
         {
           ObpRegisterObject(v48);
-          ObpPushStackInfo(v37);
+          ObpPushStackInfo(v37, 1, 1u, 0x746C6644u);
         }
         *v51 = v37 + 48;
         return (unsigned int)Information;

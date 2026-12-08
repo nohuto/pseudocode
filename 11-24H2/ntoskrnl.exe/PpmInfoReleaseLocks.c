@@ -16,6 +16,6 @@ LONG __fastcall PpmInfoReleaseLocks(__int64 a1)
   }
   else
   {
-    return PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
   }
 }

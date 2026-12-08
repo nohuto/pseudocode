@@ -25,7 +25,7 @@ void __fastcall WPP_IFR_SF_sl(
 
   v7 = flags;
   v8 = -1LL;
-  if ( (*(_DWORD *)&word_1C009FD34 & 0x10000) != 0 && unk_1C009FD31 >= 3u )
+  if ( (WPP_GLOBAL_WDF_Control[0].Control.Flags[0] & 0x10000) != 0 && WPP_GLOBAL_WDF_Control[0].Control.Level >= 3u )
   {
     if ( flags )
     {
@@ -46,7 +46,16 @@ void __fastcall WPP_IFR_SF_sl(
     {
       v12 = "NULL";
     }
-    FxWmiTraceMessage(unk_1C009FD20, 43LL, WPP_VerifierAPI_cpp_Traceguids, 0xAu, v12, v11, &id, 4LL, 0LL);
+    FxWmiTraceMessage(
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
+      43LL,
+      WPP_VerifierAPI_cpp_Traceguids,
+      0xAu,
+      v12,
+      v11,
+      &id,
+      4LL,
+      0LL);
   }
   if ( flags )
   {

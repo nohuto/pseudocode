@@ -67,7 +67,7 @@ __int64 __fastcall HamSrvQueryActiveAppsInPackage(
   struct _HAM_PACKAGE *v40; // [rsp+80h] [rbp-80h]
   unsigned __int16 ***v41; // [rsp+88h] [rbp-78h]
   unsigned int *v42; // [rsp+90h] [rbp-70h]
-  _BYTE v43[144]; // [rsp+A0h] [rbp-60h] BYREF
+  char v43[144]; // [rsp+A0h] [rbp-60h] BYREF
   char v44[272]; // [rsp+130h] [rbp+30h] BYREF
 
   v5 = a3;

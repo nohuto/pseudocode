@@ -17,7 +17,7 @@ __int64 __fastcall xxxUnadviseAck(unsigned int *a1, __int64 *a2, struct tagDDECO
   unsigned int v7; // esi
   __int64 v8; // rdx
   __int64 v9; // rdx
-  BOOL v10; // ecx
+  _BOOL8 v10; // rcx
   struct tagINTDDEINFO *v11; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = 0;
@@ -35,7 +35,7 @@ __int64 __fastcall xxxUnadviseAck(unsigned int *a1, __int64 *a2, struct tagDDECO
   }
   else
   {
-    v10 = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
+    LODWORD(v10) = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
   }
   if ( !v10 )
   {

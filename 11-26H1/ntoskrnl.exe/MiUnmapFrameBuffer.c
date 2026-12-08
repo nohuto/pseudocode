@@ -15,7 +15,7 @@ unsigned __int64 __fastcall MiUnmapFrameBuffer(__int64 a1, ULONG_PTR a2, int a3)
   unsigned __int64 result; // rax
   int v8; // r9d
   unsigned __int64 v9; // rcx
-  __int64 v10; // rcx
+  unsigned __int64 v10; // rcx
   __int64 v11; // rdx
 
   v3 = *(_QWORD *)a2;

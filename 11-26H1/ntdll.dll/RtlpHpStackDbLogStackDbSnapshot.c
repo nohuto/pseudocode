@@ -28,14 +28,5 @@ __int64 __fastcall RtlpHpStackDbLogStackDbSnapshot(int a1, int a2, int a3, __int
   v6 = a3;
   v5[4] = &v10;
   v7 = 0;
-  return EtwpEventWriteFull(
-           RtlpHpStackTraceProviderHandle,
-           (__int64)&HeapSnapshotSnap,
-           0LL,
-           0,
-           0,
-           0LL,
-           0LL,
-           4u,
-           (__int64)v5);
+  return EtwpEventWriteFull(RtlpHpStackTraceProviderHandle, &HeapSnapshotSnap, 0LL, 0, 0, 0LL, 0LL, 4u, (__int64)v5);
 }

@@ -72,10 +72,10 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
     *a4 = a2;
     Microsoft::WRL::Details::EventTargetArray::AddTail(v12, a2, a3);
     Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v16, (RTL_SRWLOCK *)(a1 + 8));
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v19, (char *)a1);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v19, (RTL_SRWLOCK *)a1);
     Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
       (volatile signed __int32 **)a1,
-      (char *)&v18);
+      (RTL_SRWLOCK *)&v18);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v16);
     v10 = 0;
   }

@@ -35,7 +35,7 @@
 
 __int64 __fastcall DxgEscapeEvictWorker(struct _D3DKMT_VIDMM_ESCAPE *a1, struct DXGPROCESS *a2)
 {
-  unsigned __int8 *v3; // rdi
+  _DWORD *v3; // rdi
   __int64 v4; // r14
   unsigned __int64 AllocationHandle; // r15
   unsigned __int64 *v7; // rdi
@@ -121,7 +121,7 @@ __int64 __fastcall DxgEscapeEvictWorker(struct _D3DKMT_VIDMM_ESCAPE *a1, struct 
   _BYTE v87[144]; // [rsp+210h] [rbp+110h] BYREF
 
   v77 = (unsigned __int8 *)a1;
-  v3 = (unsigned __int8 *)a1;
+  v3 = a1;
   LODWORD(v4) = 0;
   if ( !a2 )
   {
@@ -505,9 +505,9 @@ LABEL_78:
                       if ( *(_BYTE *)(v61 + 209) )
                       {
                         Ptr_high = HIDWORD(v59[2].Ptr);
-                        *((_DWORD *)v3 + 3) = 0;
+                        v3[3] = 0;
                         *((_QWORD *)v3 + 2) = 0LL;
-                        *((_DWORD *)v3 + 2) = Ptr_high;
+                        v3[2] = Ptr_high;
                         v64 = *(_DWORD *)(v61 + 4800);
                         v65 = DXGPROCESS::GetHostProcess(a2);
                         LODWORD(v4) = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendEscape(

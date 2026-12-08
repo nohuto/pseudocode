@@ -55,10 +55,10 @@ void __fastcall CReportWindowVisibilityChange::ReportWindowsVisibilityChange(
     }
     CReportWindowVisibilityChange::_ReportOwnedWindowsVisibilityChange(a1, (LPARAM)a2, (void *)a3, v13);
   }
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     LOBYTE(v11) = a3 == 13;
     LODWORD(v14) = v11;
-    WPP_SF_qll(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, v10, a2, v14, v12);
+    WPP_SF_qll(WPP_GLOBAL_Control->Logger, 0xAu, v10, a2, v14, v12);
   }
 }

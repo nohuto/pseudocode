@@ -52,7 +52,7 @@ __int64 __fastcall GreGetDIBitsInternalWorker(
   int v22; // r8d
   signed int v23; // r11d
   bool v24; // zf
-  int v25; // r11d
+  unsigned int v25; // r11d
   unsigned int v26; // eax
   unsigned int v27; // edx
   int v28; // eax
@@ -109,7 +109,7 @@ __int64 __fastcall GreGetDIBitsInternalWorker(
   int v80; // [rsp+88h] [rbp-110h]
   unsigned int v81; // [rsp+8Ch] [rbp-10Ch]
   __int64 v82; // [rsp+90h] [rbp-108h] BYREF
-  int v83; // [rsp+98h] [rbp-100h]
+  unsigned int v83; // [rsp+98h] [rbp-100h]
   unsigned int v84; // [rsp+A0h] [rbp-F8h]
   __int64 *v85; // [rsp+A8h] [rbp-F0h]
   __int64 v86; // [rsp+B0h] [rbp-E8h] BYREF

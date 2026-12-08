@@ -13,7 +13,7 @@
  *     KeYieldProcessorEx
  */
 
-char __fastcall KiSignalThread(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+char __fastcall KiSignalThread(struct _KPRCB *a1, __int64 a2, __int64 a3, __int64 a4)
 {
   char v6; // dl
   char result; // al
@@ -90,8 +90,8 @@ char __fastcall KiSignalThread(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
       }
     }
     *(_BYTE *)(a2 + 388) = 7;
-    *(_QWORD *)(a2 + 216) = *(_QWORD *)(a1 + 11528);
-    *(_QWORD *)(a1 + 11528) = a2 + 216;
+    *(_QWORD *)(a2 + 216) = a1->DeferredReadyListHead.Next;
+    a1->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)(a2 + 216);
     *(_QWORD *)(a2 + 200) = a3;
     *(_QWORD *)(a2 + 976) = 0LL;
     return 1;

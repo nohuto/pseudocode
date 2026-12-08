@@ -20,7 +20,9 @@ __int64 __fastcall lambda_883577567a0f696daa07c1141ace49bf_::operator()(__int64 
   v3 = (_RTL_CRITICAL_SECTION *)(*a1 + 632);
   EnterCriticalSection(v3);
   *(_DWORD *)(*a1 + 552) = *((_DWORD *)a1 + 2);
-  Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=((__int64 *)(v1 + 624), a1[2]);
+  Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
+    (RTL_SRWLOCK *)(v1 + 624),
+    (struct IWICBitmapSource *)a1[2]);
   v4 = BackStack::HandleTargetChanged(*a1 + 144, *(struct IUnknown **)(v1 + 560), *(_DWORD *)(*a1 + 552));
   v5 = v4;
   if ( v4 < 0 )

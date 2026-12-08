@@ -13,7 +13,7 @@ void __fastcall CLocalRecycleBinPropDlg::~CLocalRecycleBinPropDlg(CLocalRecycleB
   struct _DPA *v2; // rcx
 
   *(_QWORD *)this = &CLocalRecycleBinPropDlg::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
   v2 = (struct _DPA *)*((_QWORD *)this + 7);
   if ( v2 )
   {

@@ -50,8 +50,8 @@ __int64 __fastcall BroadcastDVRComponent::ApplicationChangedTask(__int64 a1, __i
   struct BroadcastDVRActiveAppInfo *v26; // rsi
   char v27; // cl
   int v28; // r10d
-  BOOL v29; // eax
-  int v30; // ecx
+  _BOOL8 v29; // rax
+  BOOL v30; // ecx
   int v31; // edx
   int v32; // r8d
   int v33; // ecx

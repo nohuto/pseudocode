@@ -18,18 +18,18 @@ __int64 __fastcall CGlobalLightSet::Initialize(CBaseObject **this)
   int CoordinateSpaceVisual; // ebx
   int v3; // eax
   int v4; // eax
-  __int64 v5; // rcx
+  PVOID v5; // rcx
   int v7; // eax
-  __int64 v8; // rcx
-  __int64 v9; // rcx
+  PVOID v8; // rcx
+  PVOID Ptr; // rcx
   NTSTATUS v10; // eax
-  __int64 v11; // rcx
+  PVOID v11; // rcx
   __int64 v12; // [rsp+30h] [rbp-20h] BYREF
   int v13; // [rsp+38h] [rbp-18h]
   __int64 v14; // [rsp+40h] [rbp-10h] BYREF
   int v15; // [rsp+48h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
-  __int64 v17; // [rsp+78h] [rbp+28h] BYREF
+  RTL_SRWLOCK v17; // [rsp+78h] [rbp+28h] BYREF
   _RTL_CRITICAL_SECTION *v18; // [rsp+80h] [rbp+30h] BYREF
 
   v18 = &CDesktopManager::s_csDwmInstance;
@@ -43,7 +43,7 @@ __int64 __fastcall CGlobalLightSet::Initialize(CBaseObject **this)
   {
     goto LABEL_6;
   }
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   v3 = CResourceProxy::QueryInterface<Windows::UI::Composition::IVisual>(*((_QWORD *)this[12] + 2), (__int64)&v17);
   CoordinateSpaceVisual = v3;
   if ( v3 < 0 )
@@ -53,15 +53,15 @@ __int64 __fastcall CGlobalLightSet::Initialize(CBaseObject **this)
       55LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\globallightset.cpp",
       (const char *)(unsigned int)v3);
-    v9 = v17;
-    if ( v17 )
+    Ptr = v17.Ptr;
+    if ( v17.Ptr )
     {
-      v17 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+      v17.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
     }
     goto LABEL_6;
   }
-  v4 = CGlobalLightSet::AddNewSharedDistantLightWithType((__int64)this, 3, v17, &v12);
+  v4 = CGlobalLightSet::AddNewSharedDistantLightWithType((__int64)this, 3, (__int64)v17.Ptr, &v12);
   CoordinateSpaceVisual = v4;
   if ( v4 < 0 )
   {
@@ -70,17 +70,17 @@ __int64 __fastcall CGlobalLightSet::Initialize(CBaseObject **this)
       56LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\globallightset.cpp",
       (const char *)(unsigned int)v4);
-    v5 = v17;
-    if ( v17 )
+    v5 = v17.Ptr;
+    if ( v17.Ptr )
     {
-      v17 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+      v17.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v5 + 16LL))(v5);
     }
 LABEL_6:
     LeaveCriticalSection(&CDesktopManager::s_csDwmInstance);
     return (unsigned int)CoordinateSpaceVisual;
   }
-  v7 = CGlobalLightSet::AddNewSharedDistantLightWithType((__int64)this, 4, v17, &v14);
+  v7 = CGlobalLightSet::AddNewSharedDistantLightWithType((__int64)this, 4, (__int64)v17.Ptr, &v14);
   CoordinateSpaceVisual = v7;
   if ( v7 < 0 )
   {
@@ -89,11 +89,11 @@ LABEL_6:
       57LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\globallightset.cpp",
       (const char *)(unsigned int)v7);
-    v8 = v17;
-    if ( v17 )
+    v8 = v17.Ptr;
+    if ( v17.Ptr )
     {
-      v17 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+      v17.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v8 + 16LL))(v8);
     }
     goto LABEL_6;
   }
@@ -106,11 +106,11 @@ LABEL_6:
       59LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\globallightset.cpp",
       (const char *)(unsigned int)CoordinateSpaceVisual);
-    v11 = v17;
-    if ( v17 )
+    v11 = v17.Ptr;
+    if ( v17.Ptr )
     {
-      v17 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+      v17.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v11 + 16LL))(v11);
     }
     goto LABEL_6;
   }

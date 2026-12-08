@@ -46,7 +46,7 @@ __int64 __fastcall xxxMNSwitchToAlternateMenu(__int64 *a1, __int64 a2)
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(
     BugCheckParameter3,
     *(_QWORD *)(*(_QWORD *)*a1 + 8LL));
-  xxxMNSelectItem(a1, a2, 0xFFFFFFFFLL);
+  xxxMNSelectItem((__int64 **)a1, a2, -1);
   if ( !*(_QWORD *)(*(_QWORD *)*a1 + 48LL)
     || (*(_BYTE *)(_HMPheFromObject(*(_QWORD *)(*(_QWORD *)*a1 + 48LL)) + 25) & 1) != 0 )
   {

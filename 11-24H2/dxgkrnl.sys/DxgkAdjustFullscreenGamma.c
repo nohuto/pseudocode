@@ -45,7 +45,7 @@ __int64 __fastcall DxgkAdjustFullscreenGamma(__int64 a1, __int64 a2, __int64 a3)
   float v19; // xmm6_4
   float v20; // xmm8_4
   float v21; // xmm7_4
-  char *v22; // rax
+  float *v22; // rax
   __int64 v23; // rsi
   __int64 v24; // r8
   int v25; // eax
@@ -213,7 +213,7 @@ LABEL_28:
   {
     if ( v16 != 1.0 || v17 != 1.0 || v18 != 1.0 || v19 != 0.0 || v20 != 0.0 || v21 != 0.0 )
     {
-      v22 = (char *)operator new(0x18uLL, 0x4B677844u, POOL_FLAG_PAGED);
+      v22 = (float *)operator new(0x18uLL, 0x4B677844u, POOL_FLAG_PAGED);
       if ( !v22 )
       {
         LODWORD(v8) = -1073741801;
@@ -222,7 +222,10 @@ LABEL_28:
         goto LABEL_15;
       }
       *(_QWORD *)v22 = *((_QWORD *)&Destination + 1);
-      *(_OWORD *)(v22 + 8) = *(_OWORD *)v35;
+      v22[2] = v35[0];
+      v22[3] = v35[1];
+      v22[4] = v35[2];
+      v22[5] = v35[3];
     }
     DXGDEVICE::SetFullscreenGammaRampAdjustment(v14, DWORD1(Destination), (struct DXGK_GAMMA_ADJUSTMENT *)v22);
     v23 = 0LL;

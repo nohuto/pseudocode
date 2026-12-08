@@ -35,7 +35,7 @@ __int64 __fastcall ProcessAleForTcpFastPath(
   NET_BUFFER_LIST *v19; // rsi
   int v22; // r10d
   unsigned int v24; // ebx
-  __int64 v26; // rdx
+  NET_BUFFER_LIST *v26; // rdx
   unsigned int v27; // eax
 
   v19 = a15;
@@ -51,7 +51,7 @@ __int64 __fastcall ProcessAleForTcpFastPath(
     {
       a15 = 0LL;
       WfpGetEpochContext(a1, a3, 6, 0LL, (__int64 *)&a15);
-      v26 = (__int64)a15;
+      v26 = a15;
       if ( a19 )
       {
         *a19 = a15;
@@ -61,7 +61,7 @@ __int64 __fastcall ProcessAleForTcpFastPath(
               a3,
               a1,
               a17,
-              v26,
+              (__int64)v26,
               6,
               a6,
               a7,

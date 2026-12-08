@@ -19,7 +19,7 @@ __int64 __fastcall ACPIBusIrpQueryDeviceId(wchar_t **a1, SIZE_T *a2, __int64 *a3
   int v7; // esi
   wchar_t *v8; // rax
   NTSTRSAFE_PWSTR v9; // r15
-  size_t v10; // rbx
+  SIZE_T v10; // rbx
   __int64 v11; // rcx
   size_t v12; // rdx
   __int64 v13; // rax
@@ -36,7 +36,7 @@ __int64 __fastcall ACPIBusIrpQueryDeviceId(wchar_t **a1, SIZE_T *a2, __int64 *a3
   __int64 v24; // rax
   PVOID Pool2; // rax
   const char *v26; // rax
-  __int64 v27; // rdx
+  __int64 *v27; // rdx
   const char *v28; // rcx
   __int64 v29; // r8
   int dwFlags; // [rsp+20h] [rbp-58h]
@@ -90,7 +90,7 @@ LABEL_40:
     if ( a3 )
     {
       v29 = a3[1];
-      v27 = (__int64)a3;
+      v27 = a3;
       if ( (v29 & 0x200000000000LL) != 0 )
       {
         v26 = (const char *)a3[76];
@@ -104,14 +104,14 @@ LABEL_40:
     {
       WPP_RECORDER_SF_qdLqss(
         WPP_GLOBAL_Control->AutoLogContext,
-        v27,
+        (__int64)v27,
         (__int64)&WPP_RECORDER_INITIALIZED,
         0x28u,
         dwFlags,
         pszFormat,
         v33,
         v7,
-        v27,
+        (char)v27,
         v26,
         v28);
     }

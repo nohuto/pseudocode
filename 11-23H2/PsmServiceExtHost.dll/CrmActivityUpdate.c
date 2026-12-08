@@ -16,10 +16,10 @@ int __fastcall CrmActivityUpdate(__int64 a1, __int64 a2, int a3, __int64 a4)
   __int64 v4; // rbp
   int v8; // r15d
   int v9; // eax
-  int v10; // ebp
-  int v11; // r12d
-  int v12; // r14d
-  int v13; // ebx
+  _BOOL8 v10; // rbp
+  _BOOL8 v11; // r12
+  _BOOL8 v12; // r14
+  _BOOL8 v13; // rbx
   int v14; // r15d
   int v15; // r14d
   int v16; // r13d

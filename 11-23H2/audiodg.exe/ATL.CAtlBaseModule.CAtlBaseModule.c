@@ -19,7 +19,7 @@ void *__fastcall ATL::CAtlBaseModule::CAtlBaseModule(ATL::CAtlBaseModule *this)
   dword_1400D04BC = 0;
   stru_1400D0488.SpinCount = 0LL;
   qword_1400D0470 = (__int64)&_ImageBase;
-  hModule = &_ImageBase;
+  hModule = (HMODULE)&_ImageBase;
   qword_1400D0480 = (__int64)&GUID_ATLVer70;
   *(_OWORD *)&stru_1400D0488.DebugInfo = 0LL;
   byte_1400D0478 = 1;

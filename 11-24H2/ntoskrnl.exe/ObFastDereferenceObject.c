@@ -59,38 +59,38 @@
  *     ObpRemoveObjectRoutine
  */
 
-void __fastcall ObFastDereferenceObject(signed __int64 *a1, ULONG_PTR a2)
+void __fastcall ObFastDereferenceObject(signed __int64 *a1, ULONG_PTR a2, __int64 a3)
 {
-  signed __int64 v3; // rax
-  signed __int64 v4; // rtt
-  signed __int64 v5; // rax
-  bool v6; // cc
+  signed __int64 v4; // rax
+  signed __int64 v5; // rtt
+  signed __int64 v6; // rax
+  bool v7; // cc
   signed __int64 BugCheckParameter4; // rax
-  __int64 v8; // rcx
+  __int64 v9; // rcx
 
   _m_prefetchw(a1);
-  v3 = *a1;
-  while ( (a2 ^ v3) < 0xF )
+  v4 = *a1;
+  while ( (a2 ^ v4) < 0xF )
   {
-    v4 = v3;
-    v3 = _InterlockedCompareExchange64(a1, v3 + 1, v3);
-    if ( v4 == v3 )
+    v5 = v4;
+    v4 = _InterlockedCompareExchange64(a1, v4 + 1, v4);
+    if ( v5 == v4 )
     {
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(a2 - 48);
+        ObpPushStackInfo((LIST_ENTRY *)(a2 - 48), 0, 1u, a3);
       }
       return;
     }
   }
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(a2 - 48);
+    ObpPushStackInfo((LIST_ENTRY *)(a2 - 48), 0, 1u, a3);
   }
-  v5 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a2 - 48), 0xFFFFFFFFFFFFFFFFuLL);
-  v6 = v5 <= 1;
-  BugCheckParameter4 = v5 - 1;
-  if ( v6 )
+  v6 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a2 - 48), 0xFFFFFFFFFFFFFFFFuLL);
+  v7 = v6 <= 1;
+  BugCheckParameter4 = v6 - 1;
+  if ( v7 )
   {
     if ( *(_QWORD *)(a2 - 40) )
     {
@@ -107,23 +107,23 @@ void __fastcall ObFastDereferenceObject(signed __int64 *a1, ULONG_PTR a2)
     }
     if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
     {
-      ObpDeferObjectDeletion(a2 - 48);
+      ObpDeferObjectDeletion((LIST_ENTRY *)(a2 - 48));
     }
     else
     {
       if ( (*(_BYTE *)(a2 - 22) & 0x40) != 0 )
       {
-        v8 = *(_QWORD *)(a2 - 48 - ObpInfoMaskToOffset[*(_BYTE *)(a2 - 22) & 0x7F]);
-        if ( *(_BYTE *)(v8 + 24) )
+        v9 = *(_QWORD *)(a2 - 48 - ObpInfoMaskToOffset[*(_BYTE *)(a2 - 22) & 0x7F]);
+        if ( *(_BYTE *)(v9 + 24) )
         {
-          ObpHandleRevocationBlockRemoveObject(v8);
+          ObpHandleRevocationBlockRemoveObject(v9);
         }
       }
       if ( ObpTraceFlags )
       {
         ObpDeregisterObject(a2 - 48);
       }
-      ObpRemoveObjectRoutine(a2 - 48, 0LL);
+      ObpRemoveObjectRoutine(a2 - 48, 0);
     }
   }
 }

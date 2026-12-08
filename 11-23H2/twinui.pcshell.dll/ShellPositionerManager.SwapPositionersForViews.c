@@ -41,7 +41,7 @@ __int64 __fastcall ShellPositionerManager::SwapPositionersForViews(__int64 a1, u
   int v26; // eax
   struct IShellPositionerPriority *v28; // [rsp+40h] [rbp-20h] BYREF
   struct IApplicationView *v29; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v30; // [rsp+50h] [rbp-10h] BYREF
+  struct IObjectArray *v30; // [rsp+50h] [rbp-10h] BYREF
   __int64 v31; // [rsp+58h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+38h]
   unsigned int v33; // [rsp+A0h] [rbp+40h] BYREF
@@ -164,8 +164,8 @@ LABEL_23:
       }
     }
     v30 = 0LL;
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v30);
-    v23 = (**(__int64 (__fastcall ***)(void *, GUID *, __int64 *))v34)(
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v30);
+    v23 = (**(__int64 (__fastcall ***)(void *, GUID *, struct IObjectArray **))v34)(
             v34,
             &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9,
             &v30);
@@ -198,7 +198,7 @@ LABEL_23:
       (__int64)"pcshell\\twinui\\shellpositioners\\lib\\shellpositionermanager.cpp",
       (const char *)v24);
 LABEL_30:
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v30);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v30);
     goto LABEL_31;
   }
   wil::details::in1diag3::Return_Hr(

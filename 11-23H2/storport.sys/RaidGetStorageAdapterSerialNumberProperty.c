@@ -13,11 +13,11 @@
  *     RtlUnicodeStringCopyString
  */
 
-signed int __fastcall RaidGetStorageAdapterSerialNumberProperty(__int64 a1, wchar_t *a2, unsigned __int64 *a3)
+signed int __fastcall RaidGetStorageAdapterSerialNumberProperty(__int64 a1, _IRP *a2, unsigned __int64 *a3)
 {
   signed int result; // eax
   unsigned __int64 v7; // rax
-  wchar_t *v8; // r14
+  _MDL **p_MdlAddress; // r14
   const wchar_t *v9; // r8
   size_t v10; // rdi
   wchar_t *v11; // rax
@@ -46,20 +46,20 @@ signed int __fastcall RaidGetStorageAdapterSerialNumberProperty(__int64 a1, wcha
     *a3 = 0LL;
     return -1073741789;
   }
-  *(_DWORD *)a2 = 264;
-  *((_DWORD *)a2 + 1) = 264;
+  *(_DWORD *)&a2->Type = 264;
+  *(_DWORD *)(&a2->Size + 1) = 264;
   if ( v7 < 0x108 )
   {
     *a3 = 8LL;
     return 0;
   }
   *a3 = 0LL;
-  v8 = a2 + 4;
-  memset_0(a2 + 4, 0, 0x100uLL);
+  p_MdlAddress = &a2->MdlAddress;
+  memset_0(&a2->MdlAddress, 0, 0x100uLL);
   v9 = *(const wchar_t **)(a1 + 5016);
   if ( v9 )
   {
-    result = RtlStringCchCopyW(a2 + 4, 0x80uLL, v9);
+    result = RtlStringCchCopyW((NTSTRSAFE_PWSTR)&a2->MdlAddress, 0x80uLL, v9);
     if ( result >= 0 )
     {
 LABEL_28:
@@ -114,7 +114,7 @@ LABEL_28:
         }
         if ( result >= 0 )
         {
-          result = RtlStringCchCopyW(v8, 0x80uLL, pszSrc);
+          result = RtlStringCchCopyW((NTSTRSAFE_PWSTR)p_MdlAddress, 0x80uLL, pszSrc);
           if ( result >= 0 )
           {
             Pool = (wchar_t *)RaidAllocatePool(POOL_FLAG_NON_PAGED, 2 * v10 + 2, 0x54456152u, *(void **)(a1 + 8));

@@ -18,7 +18,7 @@ __int64 __fastcall CDelegateFolderBaseNoUI::CompareIDs(
   __int64 v6; // rsi
   struct IShellFolder2 *v7; // r13
   CDelegateFolderBaseNoUI *v8; // rcx
-  int PropertyStorageFromIDList; // ebx
+  __int64 v9; // rbx
   CDelegateFolderBaseNoUI *v10; // rcx
   int v11; // edi
   unsigned int v12; // r14d
@@ -33,72 +33,70 @@ __int64 __fastcall CDelegateFolderBaseNoUI::CompareIDs(
 
   v6 = a2;
   v7 = (struct IShellFolder2 *)(this & -(__int64)(this != 8));
-  PropertyStorageFromIDList = CompareIDsImpl(v7, a2, a3, a4);
-  if ( PropertyStorageFromIDList == -2147467263 )
+  LODWORD(v9) = CompareIDsImpl(v7, a2, a3, a4);
+  if ( (_DWORD)v9 == -2147467263 )
   {
-    PropertyStorageFromIDList = 0;
+    LODWORD(v9) = 0;
     v6 |= 0x80000000uLL;
   }
-  else if ( PropertyStorageFromIDList )
+  else if ( (_DWORD)v9 )
   {
-    return (unsigned int)PropertyStorageFromIDList;
+    return (unsigned int)v9;
   }
   if ( (v6 & 0x80000000) != 0 )
   {
-    PropertyStorageFromIDList = CDelegateFolderBaseNoUI::_GetPropertyStorageFromIDList(
-                                  v8,
-                                  (const struct _ITEMIDLIST_RELATIVE *)a3,
-                                  &GUID_71604b0f_97b0_4764_8577_2f13e98a1422,
-                                  &v15);
-    if ( PropertyStorageFromIDList >= 0 )
+    LODWORD(v9) = CDelegateFolderBaseNoUI::_GetPropertyStorageFromIDList(
+                    v8,
+                    (const struct _ITEMIDLIST_RELATIVE *)a3,
+                    &GUID_71604b0f_97b0_4764_8577_2f13e98a1422,
+                    &v15);
+    if ( (int)v9 >= 0 )
     {
-      PropertyStorageFromIDList = CDelegateFolderBaseNoUI::_GetPropertyStorageFromIDList(
-                                    v10,
-                                    a4,
-                                    &GUID_71604b0f_97b0_4764_8577_2f13e98a1422,
-                                    &v17);
-      if ( PropertyStorageFromIDList >= 0 )
+      LODWORD(v9) = CDelegateFolderBaseNoUI::_GetPropertyStorageFromIDList(
+                      v10,
+                      a4,
+                      &GUID_71604b0f_97b0_4764_8577_2f13e98a1422,
+                      &v17);
+      if ( (int)v9 >= 0 )
       {
-        PropertyStorageFromIDList = (*(__int64 (__fastcall **)(void *, unsigned int *))(*(_QWORD *)v15 + 40LL))(
-                                      v15,
-                                      &v20);
-        if ( PropertyStorageFromIDList >= 0 )
+        LODWORD(v9) = (*(__int64 (__fastcall **)(void *, unsigned int *))(*(_QWORD *)v15 + 40LL))(v15, &v20);
+        if ( (int)v9 >= 0 )
         {
           v11 = 0;
-          PropertyStorageFromIDList = (*(__int64 (__fastcall **)(void *, int *))(*(_QWORD *)v17 + 40LL))(v17, &v21);
-          if ( PropertyStorageFromIDList >= 0 )
+          LODWORD(v9) = (*(__int64 (__fastcall **)(void *, int *))(*(_QWORD *)v17 + 40LL))(v17, &v21);
+          if ( (int)v9 >= 0 )
           {
             v11 = v21 - v20;
           }
           v12 = 0;
           if ( v20 )
           {
-            while ( PropertyStorageFromIDList >= 0 )
+            while ( (int)v9 >= 0 )
             {
               v13 = v11 < 0;
               if ( v11 )
               {
                 goto LABEL_23;
               }
-              PropertyStorageFromIDList = (*(__int64 (__fastcall **)(void *, _QWORD, BSTR *))(*(_QWORD *)v15 + 48LL))(
-                                            v15,
-                                            v12,
-                                            &bstrString);
-              if ( PropertyStorageFromIDList >= 0 )
+              LODWORD(v9) = (*(__int64 (__fastcall **)(void *, _QWORD, BSTR *))(*(_QWORD *)v15 + 48LL))(
+                              v15,
+                              v12,
+                              &bstrString);
+              if ( (int)v9 >= 0 )
               {
                 memset(&propvar1, 0, sizeof(propvar1));
-                PropertyStorageFromIDList = (*(__int64 (__fastcall **)(void *, BSTR, PROPVARIANT *))(*(_QWORD *)v15 + 24LL))(
-                                              v15,
-                                              bstrString,
-                                              &propvar1);
-                if ( PropertyStorageFromIDList >= 0 )
+                LODWORD(v9) = (*(__int64 (__fastcall **)(void *, BSTR, PROPVARIANT *))(*(_QWORD *)v15 + 24LL))(
+                                v15,
+                                bstrString,
+                                &propvar1);
+                if ( (int)v9 >= 0 )
                 {
                   memset(&propvar2, 0, sizeof(propvar2));
-                  PropertyStorageFromIDList = (*(__int64 (__fastcall **)(void *, BSTR, PROPVARIANT *))(*(_QWORD *)v17 + 24LL))(
-                                                v17,
-                                                bstrString,
-                                                &propvar2);
-                  if ( PropertyStorageFromIDList >= 0 )
+                  LODWORD(v9) = (*(__int64 (__fastcall **)(void *, BSTR, PROPVARIANT *))(*(_QWORD *)v17 + 24LL))(
+                                  v17,
+                                  bstrString,
+                                  &propvar2);
+                  if ( (int)v9 >= 0 )
                   {
                     v11 = PropVariantCompareEx(&propvar1, &propvar2, PVCU_DEFAULT, 0);
                     PropVariantClear(&propvar2);
@@ -116,7 +114,7 @@ __int64 __fastcall CDelegateFolderBaseNoUI::CompareIDs(
           else
           {
 LABEL_20:
-            if ( PropertyStorageFromIDList >= 0 )
+            if ( (int)v9 >= 0 )
             {
               v13 = v11 < 0;
               if ( v11 )
@@ -124,16 +122,16 @@ LABEL_20:
 LABEL_23:
                 if ( v13 )
                 {
-                  PropertyStorageFromIDList = 0xFFFF;
+                  LODWORD(v9) = 0xFFFF;
                 }
                 else
                 {
-                  PropertyStorageFromIDList = v11 > 0;
+                  v9 = v11 > 0;
                 }
               }
               else
               {
-                PropertyStorageFromIDList = ILCompareRelIDs((__int64)v7, &a3->mkid.cb, (unsigned __int16 *)a4, v6);
+                LODWORD(v9) = ILCompareRelIDs(v7, &a3->mkid.cb, (unsigned __int16 *)a4, v6);
               }
             }
           }
@@ -143,5 +141,5 @@ LABEL_23:
       (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 16LL))(v15);
     }
   }
-  return (unsigned int)PropertyStorageFromIDList;
+  return (unsigned int)v9;
 }

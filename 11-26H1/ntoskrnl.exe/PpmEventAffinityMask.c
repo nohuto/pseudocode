@@ -26,7 +26,15 @@ void __fastcall PpmEventAffinityMask(PCEVENT_DESCRIPTOR EventDescriptor, _WORD *
   {
     if ( EtwEventEnabled(PpmEtwHandle, EventDescriptor) )
     {
-      PpmEventAddAffinityMaskAsSubset(0LL, a2, (__int64)v5, (__int64)v9, (__int64)&UserData, &v7, &v6, &UserDataCount);
+      PpmEventAddAffinityMaskAsSubset(
+        0LL,
+        (struct _KAFFINITY_EX *)a2,
+        (__int64)v5,
+        (__int64)v9,
+        (__int64)&UserData,
+        &v7,
+        &v6,
+        &UserDataCount);
       EtwWriteEx(PpmEtwHandle, EventDescriptor, 0LL, 0, 0LL, 0LL, UserDataCount, &UserData);
     }
   }

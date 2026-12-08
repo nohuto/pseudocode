@@ -12,7 +12,7 @@ __int64 __fastcall lambda_361cfa3d5e5cea750b9169f07fba8378_::_lambda_361cfa3d5e5
         __int64 *a2,
         __int64 a3,
         __int64 a4,
-        _QWORD *a5,
+        _EVENT_DATA_DESCRIPTOR *a5,
         __int64 *a6,
         _DWORD *a7)
 {
@@ -25,7 +25,7 @@ __int64 __fastcall lambda_361cfa3d5e5cea750b9169f07fba8378_::_lambda_361cfa3d5e5
   __int64 result; // rax
 
   *a1 = *a2;
-  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef(a1);
+  Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)a1);
   *(_QWORD *)(v8 + 16) = v7[1];
   *(_QWORD *)(v8 + 24) = v7[2];
   v9 = *v7;
@@ -44,7 +44,7 @@ __int64 __fastcall lambda_361cfa3d5e5cea750b9169f07fba8378_::_lambda_361cfa3d5e5
   *(_QWORD *)(v8 + 40) = v11;
   *(_BYTE *)(v8 + 64) = 0;
   *((_BYTE *)v10 + 24) = 1;
-  *(_QWORD *)(v8 + 72) = *a5;
+  *(_QWORD *)(v8 + 72) = a5->Ptr;
   *(_QWORD *)(v8 + 88) = a6[1];
   *(_QWORD *)(v8 + 96) = a6[2];
   v12 = *a6;

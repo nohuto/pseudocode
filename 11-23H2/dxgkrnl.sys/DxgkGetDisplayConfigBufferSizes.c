@@ -35,7 +35,7 @@ __int64 __fastcall DxgkGetDisplayConfigBufferSizes(__int64 a1, int *a2, __int64 
   __int64 v16; // rcx
   __int64 v17; // r8
   int v19; // eax
-  __int64 (__fastcall *v20)(struct DXGADAPTER *, void *); // rbx
+  __int64 (__fastcall *v20)(struct DXGADAPTER *, _DWORD *); // rbx
   struct DXGGLOBAL *Global; // rax
   int PathsModality; // eax
   DXGFASTMUTEX *v23; // [rsp+50h] [rbp-30h] BYREF

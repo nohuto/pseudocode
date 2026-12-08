@@ -76,18 +76,18 @@ __int64 __fastcall CVirtualDesktopManager::SetDesktopWallpaperInternal(
   int v34; // [rsp+34h] [rbp-524h]
   INT32 result[2]; // [rsp+38h] [rbp-520h] BYREF
   HSTRING string2; // [rsp+40h] [rbp-518h] BYREF
-  HSTRING *p_string2; // [rsp+48h] [rbp-510h] BYREF
-  struct IVirtualDesktop *v38; // [rsp+50h] [rbp-508h]
+  CVirtualDesktopManager *p_string2; // [rsp+48h] [rbp-510h] BYREF
+  int (__fastcall ***v38)(struct IVirtualDesktop *, GUID *, __int64 *); // [rsp+50h] [rbp-508h]
   volatile signed __int32 *v39[42]; // [rsp+60h] [rbp-4F8h] BYREF
-  HSTRING **p_p_string2; // [rsp+1B0h] [rbp-3A8h]
+  void **p_p_string2; // [rsp+1B0h] [rbp-3A8h]
   volatile signed __int32 *v41[42]; // [rsp+1C0h] [rbp-398h] BYREF
   _WORD pvParam[264]; // [rsp+310h] [rbp-248h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+558h] [rbp+0h]
 
   v3 = a2;
   v4 = this;
-  p_string2 = (HSTRING *)this;
-  v38 = (struct IVirtualDesktop *)a2;
+  p_string2 = this;
+  v38 = a2;
   string2 = a3;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_VwUpdates>::__private_IsEnabledPreCheck(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_VwUpdates>::GetImpl'::`2'::impl,
@@ -184,8 +184,8 @@ LABEL_29:
     {
       v19 = 1;
       v24 = v32;
-      v3 = (int (__fastcall ***)(struct IVirtualDesktop *, GUID *, __int64 *))v38;
-      v4 = (CVirtualDesktopManager *)p_string2;
+      v3 = v38;
+      v4 = p_string2;
     }
 LABEL_48:
     memset_0(pvParam, 0, 0x208uLL);
@@ -208,7 +208,7 @@ LABEL_48:
           (struct wil::details::IFailureCallback *)v39,
           (__int64)v41);
         v39[0] = (volatile signed __int32 *)&VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSetWallpaperActivity::`vftable';
-        p_p_string2 = *(HSTRING ***)string1;
+        p_p_string2 = *(void ***)string1;
         *(_QWORD *)string1 = 0LL;
         v29 = Windows::Internal::ComTaskPool::QueueTask__lambda_36c2e2de69895254d1f588e0e2700006___(
                 v28,
@@ -228,12 +228,12 @@ LABEL_48:
       }
       else
       {
-        p_string2 = &string2;
+        p_string2 = (CVirtualDesktopManager *)&string2;
         wil::ActivityBase<WindowManagementLogging,1,70368744177664,5,50331648,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<WindowManagementLogging,1,70368744177664,5,50331648,_TlgReflectorTag_Param0IsProviderType>(
           (struct wil::details::IFailureCallback *)v39,
           (__int64)v41);
         v39[0] = (volatile signed __int32 *)&VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSetWallpaperActivity::`vftable';
-        p_p_string2 = &p_string2;
+        p_p_string2 = (void **)&p_string2;
         CurrentThreadId = GetCurrentThreadId();
         v7 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_3a8d0027d1952a7291fc0ed058a1ccdb___(
                v31,

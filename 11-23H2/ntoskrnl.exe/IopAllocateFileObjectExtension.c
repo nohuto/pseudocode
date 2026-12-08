@@ -20,11 +20,11 @@
  *     KxReleaseSpinLock
  */
 
-__int64 __fastcall IopAllocateFileObjectExtension(__int64 a1, _QWORD *a2)
+__int64 __fastcall IopAllocateFileObjectExtension(PFILE_OBJECT a1, _QWORD *a2)
 {
-  void *v2; // rax
+  PVOID FileObjectExtension; // rax
   void *v3; // r14
-  volatile signed __int64 *v6; // r15
+  KSPIN_LOCK *p_IrpListLock; // r15
   KIRQL v7; // al
   PVOID Pool2; // rbx
   unsigned __int64 v9; // rdi
@@ -38,24 +38,24 @@ __int64 __fastcall IopAllocateFileObjectExtension(__int64 a1, _QWORD *a2)
   _DWORD *SchedulerAssist; // r8
   int v19; // eax
 
-  v2 = *(void **)(a1 + 208);
+  FileObjectExtension = a1->FileObjectExtension;
   v3 = 0LL;
-  if ( v2 )
+  if ( FileObjectExtension )
   {
-    if ( v2 != IopRevocationExtension )
+    if ( FileObjectExtension != IopRevocationExtension )
     {
       if ( a2 )
       {
-        *a2 = v2;
+        *a2 = FileObjectExtension;
       }
       return 0LL;
     }
   }
   else
   {
-    v6 = (volatile signed __int64 *)(a1 + 184);
-    v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 184));
-    Pool2 = *(PVOID *)(a1 + 208);
+    p_IrpListLock = &a1->IrpListLock;
+    v7 = KeAcquireSpinLockRaiseToDpc(&a1->IrpListLock);
+    Pool2 = a1->FileObjectExtension;
     v9 = v7;
     if ( Pool2 )
     {
@@ -64,7 +64,7 @@ LABEL_7:
       {
         *a2 = Pool2;
       }
-      KxReleaseSpinLock(v6);
+      KxReleaseSpinLock((volatile signed __int64 *)p_IrpListLock);
       if ( (_DWORD)KiIrqlFlags )
       {
         CurrentIrql = KeGetCurrentIrql();
@@ -80,7 +80,7 @@ LABEL_7:
           SchedulerAssist[5] &= v19;
           if ( v15 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -91,7 +91,7 @@ LABEL_7:
       }
       return 0LL;
     }
-    KxReleaseSpinLock(v6);
+    KxReleaseSpinLock((volatile signed __int64 *)p_IrpListLock);
     if ( (_DWORD)KiIrqlFlags )
     {
       v11 = KeGetCurrentIrql();
@@ -104,7 +104,7 @@ LABEL_7:
         v13[5] &= v14;
         if ( v15 )
         {
-          KiRemoveSystemWorkPriorityKick(v12);
+          KiRemoveSystemWorkPriorityKick((__int64)v12);
         }
       }
     }
@@ -112,15 +112,15 @@ LABEL_7:
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x60uLL, 'EFoI');
     if ( Pool2 )
     {
-      LOBYTE(v9) = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v6);
-      if ( *(_QWORD *)(a1 + 208) )
+      LOBYTE(v9) = KeAcquireSpinLockRaiseToDpc(p_IrpListLock);
+      if ( a1->FileObjectExtension )
       {
         v3 = Pool2;
-        Pool2 = *(PVOID *)(a1 + 208);
+        Pool2 = a1->FileObjectExtension;
       }
       else
       {
-        _InterlockedExchange64((volatile __int64 *)(a1 + 208), (__int64)Pool2);
+        _InterlockedExchange64((volatile __int64 *)&a1->FileObjectExtension, (__int64)Pool2);
       }
       goto LABEL_7;
     }

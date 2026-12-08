@@ -41,7 +41,7 @@ ATOM winrt::Windows::Internal::Shell::implementation::TabProxyWindow::RegisterCl
   memset_0(&v3, 0, sizeof(v3));
   v3.cbSize = 80;
   v3.lpfnWndProc = (WNDPROC)CWRLImpWndProc<winrt::Windows::Internal::Shell::implementation::TabProxyWindow>::s_WndProcBase;
-  v3.hInstance = &_ImageBase;
+  v3.hInstance = (HINSTANCE)&_ImageBase;
   v3.lpszClassName = L"Windows.Internal.Shell.TabProxyWindow";
   v3.cbWndExtra = 8;
   return RegisterClassExW(&v3);

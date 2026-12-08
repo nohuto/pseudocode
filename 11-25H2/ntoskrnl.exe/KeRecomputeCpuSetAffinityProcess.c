@@ -17,7 +17,7 @@ char __fastcall KeRecomputeCpuSetAffinityProcess(__int64 a1)
 
   v4.Next = 0LL;
   v3 = 0;
-  KiAcquireProcessLockExclusive(a1, &v3);
+  KiAcquireProcessLockExclusive((struct _KPROCESS *)a1, &v3);
   KiUpdateThreadCpuSetAffinitiesProcess(a1, &v4);
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
   return KiProcessDeferredReadyList(KeGetCurrentPrcb(), (__int64 *)&v4, v3);

@@ -14,22 +14,25 @@ void __fastcall _set__QISwitcherViewModel_Switcher_Experiences_ComposableShell_W
         __int64 (__fastcall ***a1)(_QWORD, void *, __int64 *),
         __int64 a2)
 {
-  __int64 v3; // rdi
+  struct IUnknown *v3; // rdi
   int v4; // eax
   int v5; // ebx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+40h] [rbp+18h]
+  struct IUnknown *v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *v7; // [rsp+40h] [rbp+18h]
 
   v3 = 0LL;
   v6 = 0LL;
   if ( a1 )
   {
-    v4 = (**a1)(a1, &_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__, &v6);
+    v4 = (**a1)(
+           a1,
+           &_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__,
+           (__int64 *)&v6);
     __abi_ThrowIfFailed(v4);
     v3 = v6;
   }
   v7 = v3;
-  v5 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v3 + 56LL))(v3, a2);
+  v5 = ((__int64 (__fastcall *)(struct IUnknown *, __int64))v3->lpVtbl[2].AddRef)(v3, a2);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);
   __abi_ThrowIfFailed(v5);
 }

@@ -12,6 +12,6 @@ const struct winrt::Windows::Foundation::IGuidHelperStatics *__fastcall _lambda_
 {
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
     a2,
-    a1);
+    (struct tagRECT *)a1);
   return a1;
 }

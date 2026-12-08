@@ -12,18 +12,18 @@
  *     StorUnitQueryNamespaceIdProperty
  */
 
-NTSTATUS __fastcall RaUnitStorageInternalQueryPropertyIoctl(__int64 a1, __int64 a2, _BYTE *a3)
+NTSTATUS __fastcall RaUnitStorageInternalQueryPropertyIoctl(__int64 a1, PIRP a2, _BYTE *a3)
 {
   int v6; // ecx
   int v7; // ecx
   int v8; // ecx
   __int64 v9; // rcx
-  int v10; // [rsp+20h] [rbp-38h]
+  int Status; // [rsp+20h] [rbp-38h]
   GUID Guid; // [rsp+30h] [rbp-28h] BYREF
 
-  if ( *(_DWORD *)(*(_QWORD *)(a2 + 184) + 16LL) >= 8u )
+  if ( a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options >= 8 )
   {
-    v6 = **(_DWORD **)(a2 + 24);
+    v6 = *(_DWORD *)a2->AssociatedIrp.MasterIrp;
     if ( v6 )
     {
       v7 = v6 - 2;
@@ -34,43 +34,43 @@ NTSTATUS __fastcall RaUnitStorageInternalQueryPropertyIoctl(__int64 a1, __int64 
         {
           if ( v8 == 3 )
           {
-            return StorUnitQueryBypassIOProperty(a1, (_IRP *)a2, a3);
+            return StorUnitQueryBypassIOProperty(a1, a2, a3);
           }
           else
           {
             if ( StorEtwLoggingEnabled )
             {
               Guid = 0LL;
-              IoGetActivityIdIrp((PIRP)a2, &Guid);
+              IoGetActivityIdIrp(a2, &Guid);
               if ( (byte_1C0093A02 & 8) != 0 )
               {
-                v10 = *(_DWORD *)(a2 + 48);
-                McTemplateK0pd_EtwWriteTransfer(v9, &EventNonReadWriteRequestComplete, &Guid, a2, v10);
+                Status = a2->IoStatus.Status;
+                McTemplateK0pd_EtwWriteTransfer(v9, &EventNonReadWriteRequestComplete, &Guid, a2, Status);
               }
             }
-            ++*(_BYTE *)(a2 + 67);
-            *(_QWORD *)(a2 + 184) += 72LL;
-            return IofCallDriver(*(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 24) + 8LL), (PIRP)a2);
+            ++a2->CurrentLocation;
+            ++a2->Tail.Overlay.CurrentStackLocation;
+            return IofCallDriver(*(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 24) + 8LL), a2);
           }
         }
         else
         {
-          return StorUnitQueryDeviceIdentifyIoCommandSetProperty(a1, (_IRP *)a2);
+          return StorUnitQueryDeviceIdentifyIoCommandSetProperty(a1, a2);
         }
       }
       else
       {
-        return StorUnitQueryDeviceIdentifyNamespaceProperty(a1, (_IRP *)a2);
+        return StorUnitQueryDeviceIdentifyNamespaceProperty(a1, a2);
       }
     }
     else
     {
-      return StorUnitQueryNamespaceIdProperty(a1, (_IRP *)a2);
+      return StorUnitQueryNamespaceIdProperty(a1, a2);
     }
   }
   else
   {
-    *(_QWORD *)(a2 + 56) = 0LL;
-    return RaidCompleteRequestEx((PIRP)a2, 0, 0xC00000EF);
+    a2->IoStatus.Information = 0LL;
+    return RaidCompleteRequestEx(a2, 0, 0xC00000EF);
   }
 }

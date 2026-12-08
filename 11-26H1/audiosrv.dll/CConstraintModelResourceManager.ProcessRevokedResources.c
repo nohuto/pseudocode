@@ -21,7 +21,7 @@
 void __fastcall CConstraintModelResourceManager::ProcessRevokedResources(_RTL_CRITICAL_SECTION *this)
 {
   __int64 v2; // rcx
-  _QWORD *p_Type; // rax
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rax
   __int64 v4; // rbx
   __int64 v5; // rdi
   __int64 v6; // rcx
@@ -29,7 +29,7 @@ void __fastcall CConstraintModelResourceManager::ProcessRevokedResources(_RTL_CR
   char v8; // di
   _QWORD *v9; // rbx
   __int64 v10; // rdx
-  _QWORD *v11; // [rsp+28h] [rbp-29h] BYREF
+  _RTL_CRITICAL_SECTION_DEBUG *v11; // [rsp+28h] [rbp-29h] BYREF
   __int128 v12; // [rsp+30h] [rbp-21h] BYREF
   __int64 v13; // [rsp+40h] [rbp-11h]
   __int128 v14; // [rsp+48h] [rbp-9h]
@@ -45,13 +45,13 @@ void __fastcall CConstraintModelResourceManager::ProcessRevokedResources(_RTL_CR
     v14 = 0LL;
     v15 = 10;
     ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-      (__int64)v16,
+      (struct _GUID *)v16,
       this + 2);
-    p_Type = &this[3].DebugInfo->Type;
-    v11 = p_Type;
-    while ( p_Type )
+    DebugInfo = this[3].DebugInfo;
+    v11 = DebugInfo;
+    while ( DebugInfo )
     {
-      v4 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v2, (__int64)p_Type);
+      v4 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v2, (__int64)DebugInfo);
       v5 = *(_QWORD *)v4;
       v17 = 0LL;
       if ( *(_DWORD *)(v4 + 292) == 1 )
@@ -88,8 +88,8 @@ void __fastcall CConstraintModelResourceManager::ProcessRevokedResources(_RTL_CR
       }
       ATL::CAtlList<ATL::CAutoPtr<ReacquireResourceWorkItem>,ATL::CAutoPtrElementTraits<ReacquireResourceWorkItem>>::GetNext(
         v6,
-        &v11);
-      p_Type = v11;
+        (_QWORD **)&v11);
+      DebugInfo = v11;
     }
     ATL::CCritSecLock::~CCritSecLock(v16);
     if ( v13 )

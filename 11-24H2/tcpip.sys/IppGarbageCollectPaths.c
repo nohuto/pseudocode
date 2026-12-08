@@ -24,9 +24,9 @@ void __fastcall IppGarbageCollectPaths(__int64 a1)
   __int64 v12; // rsi
   int v13; // edx
   _DWORD *v14; // rcx
-  _QWORD *v15; // r14
+  __int64 v15; // r14
   _QWORD *v16; // rdi
-  _QWORD *v17; // r15
+  __int64 v17; // r15
   _QWORD *v18; // r8
   __int64 v19; // rbp
   __int64 v20; // rdx
@@ -100,15 +100,15 @@ LABEL_33:
     }
     while ( v13 <= *(_DWORD *)(a1 + 1288) );
   }
-  v15 = (_QWORD *)(a1 + 1664);
+  v15 = a1 + 1664;
   v16 = *(_QWORD **)(a1 + 1664);
   if ( v16 != (_QWORD *)(a1 + 1664) )
   {
-    v17 = (_QWORD *)(a1 + 1680);
+    v17 = a1 + 1680;
     do
     {
       v18 = v16;
-      if ( v16 == v17 )
+      if ( v16 == (_QWORD *)v17 )
       {
         v16 = (_QWORD *)*v16;
       }
@@ -139,7 +139,7 @@ LABEL_33:
         }
       }
     }
-    while ( v16 != v15 );
+    while ( v16 != (_QWORD *)v15 );
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
 }

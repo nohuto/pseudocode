@@ -47,7 +47,7 @@ __int64 __fastcall CmGetDeviceSoftwareKeyPath(
   __int64 v28; // rax
   NTSTATUS v29; // eax
   wchar_t *v30; // r10
-  ULONG v31; // eax
+  unsigned int v31; // eax
   ULONG v32; // eax
   __int64 v33; // rax
   ULONG v34; // eax

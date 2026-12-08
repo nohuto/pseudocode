@@ -67,7 +67,7 @@ __int64 __fastcall VfIrpSendSynchronousIrp(
     *(_OWORD *)&CurrentStackLocation[-1].FileObject = v16;
     CurrentStackLocation[-1].Context = (PVOID)v15;
     v17 = v11->Tail.Overlay.CurrentStackLocation;
-    v17[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&ViIrpSynchronousCompletionRoutine;
+    v17[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)ViIrpSynchronousCompletionRoutine;
     v17[-1].Context = &Event;
     v17[-1].Control = -32;
     Status = IofCallDriver(AttachedDeviceReference, v11);

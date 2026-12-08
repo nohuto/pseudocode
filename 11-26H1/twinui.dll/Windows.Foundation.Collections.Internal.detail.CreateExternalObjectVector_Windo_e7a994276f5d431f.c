@@ -12,11 +12,11 @@
 
 __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExternalObjectVector<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest,Windows::Foundation::Collections::Internal::Vector<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Security::Authentication::OnlineId::OnlineIdServiceTicketRequest *>>>(
         __int64 a1,
-        _QWORD *a2)
+        HSTRING_HEADER *a2)
 {
   int ActivationFactory; // ebx
   __int64 v4; // rbx
-  __int64 v6; // [rsp+20h] [rbp-E0h] BYREF
+  void *v6; // [rsp+20h] [rbp-E0h] BYREF
   __int64 v7; // [rsp+28h] [rbp-D8h] BYREF
   const WCHAR *v8[2]; // [rsp+30h] [rbp-D0h] BYREF
   _QWORD v9[3]; // [rsp+40h] [rbp-C0h] BYREF
@@ -61,7 +61,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExt
   {
     v4 = v7;
     v6 = 0LL;
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v6);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v6);
     ActivationFactory =  Windows::Foundation::Collections::Detail::IVectorStatics::`vcall'{240,{flat}}(
                           v4,
                           (__int64)v9,
@@ -69,10 +69,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExt
     if ( ActivationFactory >= 0 )
     {
       ActivationFactory = 0;
-      *a2 = v6;
+      a2->Reserved.Reserved1 = v6;
       v6 = 0LL;
     }
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v6);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v6);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v7);
   return (unsigned int)ActivationFactory;

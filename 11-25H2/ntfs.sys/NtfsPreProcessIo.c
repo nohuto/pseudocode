@@ -9,14 +9,14 @@
  *     <none>
  */
 
-__int64 (__fastcall *__fastcall NtfsPreProcessIo(__int64 a1, __int64 a2, unsigned int a3))()
+__int64 (__fastcall *__fastcall NtfsPreProcessIo(__int64 a1, _IRP *a2, unsigned int a3))()
 {
   char v4; // r9
   signed __int32 v5; // r8d
   __int64 (__fastcall *result)(); // rax
-  __int64 v7; // rax
-  __int64 v8; // r8
-  __int64 v9; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  _IO_STACK_LOCATION *v8; // r8
+  void *v9; // rcx
 
   v4 = *(_BYTE *)(a1 + 12) & 1;
   v5 = 0;
@@ -24,9 +24,9 @@ __int64 (__fastcall *__fastcall NtfsPreProcessIo(__int64 a1, __int64 a2, unsigne
   {
     if ( !v4 )
     {
-      v5 = _InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 24), a3);
+      v5 = _InterlockedExchangeAdd((volatile signed __int32 *)&a2->AssociatedIrp, a3);
 LABEL_3:
-      result = *(__int64 (__fastcall **)())(a2 + 184);
+      result = (__int64 (__fastcall *)())a2->Tail.Overlay.CurrentStackLocation;
       *((_BYTE *)result + 3) |= 1u;
       if ( v5 )
       {
@@ -34,7 +34,7 @@ LABEL_3:
       }
       goto LABEL_4;
     }
-    *(_DWORD *)(a2 + 24) = a3;
+    a2->AssociatedIrp.IrpCount = a3;
   }
   else if ( !v4 )
   {
@@ -43,27 +43,28 @@ LABEL_3:
 LABEL_4:
   if ( a3 )
   {
-    v7 = *(_QWORD *)(a2 + 184);
-    *(_OWORD *)(v7 - 72) = *(_OWORD *)v7;
-    *(_OWORD *)(v7 - 56) = *(_OWORD *)(v7 + 16);
-    *(_OWORD *)(v7 - 40) = *(_OWORD *)(v7 + 32);
-    *(_QWORD *)(v7 - 24) = *(_QWORD *)(v7 + 48);
-    *(_BYTE *)(v7 - 69) = 0;
+    CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+    *(_OWORD *)&CurrentStackLocation[-1].MajorFunction = *(_OWORD *)&CurrentStackLocation->MajorFunction;
+    *(_OWORD *)&CurrentStackLocation[-1].Parameters.NotifyDirectoryEx.CompletionFilter = *(_OWORD *)&CurrentStackLocation->Parameters.NotifyDirectoryEx.CompletionFilter;
+    *(_OWORD *)(&CurrentStackLocation[-1].Parameters.SetQuota + 6) = *(_OWORD *)(&CurrentStackLocation->Parameters.SetQuota
+                                                                               + 6);
+    CurrentStackLocation[-1].FileObject = CurrentStackLocation->FileObject;
+    CurrentStackLocation[-1].Control = 0;
   }
-  v8 = *(_QWORD *)(a2 + 184);
-  result = NtfsMasterIrpSyncCompletionRoutine;
-  v9 = *(_QWORD *)(a1 + 200);
+  v8 = a2->Tail.Overlay.CurrentStackLocation;
+  result = (__int64 (__fastcall *)())NtfsMasterIrpSyncCompletionRoutine;
+  v9 = *(void **)(a1 + 200);
   if ( !v4 )
   {
-    result = (__int64 (__fastcall *)())&NtfsMasterIrpAsyncCompletionRoutine;
+    result = (__int64 (__fastcall *)())NtfsMasterIrpAsyncCompletionRoutine;
   }
-  *(_QWORD *)(v8 - 8) = v9;
-  *(_QWORD *)(v8 - 16) = result;
-  *(_BYTE *)(v8 - 69) = -32;
+  v8[-1].Context = v9;
+  v8[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)result;
+  v8[-1].Control = -32;
   if ( a3 )
   {
-    --*(_BYTE *)(a2 + 67);
-    *(_QWORD *)(a2 + 184) -= 72LL;
+    --a2->CurrentLocation;
+    --a2->Tail.Overlay.CurrentStackLocation;
   }
   return result;
 }

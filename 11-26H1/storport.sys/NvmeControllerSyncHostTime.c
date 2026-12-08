@@ -54,7 +54,7 @@ __int64 __fastcall NvmeControllerSyncHostTime(_SLIST_HEADER *a1, char a2)
     *(_BYTE *)(ExtendedCommand->QuadPart + 4136) = 14;
     DmaBuffer = NvmeControllerProcessCommandSync((volatile signed __int32 *)a1, (_IRP *)ExtendedCommand, a2);
   }
-  NvmeControllerReclaimExtendedCommand(a1, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(a1, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)a1, 8u, v8, v9, *((__int64 *)&v9 + 1));
   return (unsigned int)DmaBuffer;
 }

@@ -17,17 +17,17 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
         __int64 a1)
 {
   int v1; // ebx
-  __int64 *v2; // rsi
+  HSTRING_HEADER *v2; // rsi
   volatile int **v3; // rdi
   __int64 v4; // rcx
   __int64 v5; // rbx
-  __int64 v6; // rcx
+  PVOID Reserved1; // rcx
   char v8; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v9; // [rsp+38h] [rbp+10h] BYREF
 
-  v9 = 0LL;
+  v9.Reserved.Reserved1 = 0LL;
   v1 = 0;
-  v2 = (__int64 *)(a1 + 88);
+  v2 = (HSTRING_HEADER *)(a1 + 88);
   if ( !*(_QWORD *)(a1 + 88) )
   {
     v3 = (volatile int **)(a1 + 80);
@@ -41,19 +41,21 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
         v1 = Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>::ChunkView::First(
                v5 + 16,
-               &v9);
+               (__int64 *)&v9);
       }
       v8 = 0;
       if ( v1 >= 0 )
       {
-        v1 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v9 + 56LL))(v9, &v8);
+        v1 = (*(__int64 (__fastcall **)(PVOID, char *))(*(_QWORD *)v9.Reserved.Reserved1 + 56LL))(
+               v9.Reserved.Reserved1,
+               &v8);
         if ( v1 >= 0 )
         {
           if ( v8 )
           {
-            v6 = *v2;
-            *v2 = v9;
-            v9 = v6;
+            Reserved1 = v2->Reserved.Reserved1;
+            v2->Reserved.Reserved1 = v9.Reserved.Reserved1;
+            v9.Reserved.Reserved1 = Reserved1;
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>>::operator=(
               v3,
               (volatile int **)*v3 + 11);

@@ -7,33 +7,33 @@
  *     RaidAllocatePool
  */
 
-__int64 __fastcall RaBuildHwFirmwareDownloadBufferForMiniport(_QWORD *a1, __int64 a2, _QWORD *a3, _DWORD *a4)
+__int64 __fastcall RaBuildHwFirmwareDownloadBufferForMiniport(_QWORD *a1, _IRP *a2, _QWORD *a3, _DWORD *a4)
 {
-  __int64 v4; // rsi
+  _IRP *MasterIrp; // rsi
   unsigned int v5; // edi
   __int64 v6; // r14
-  __int64 v7; // r15
+  _IRP *v7; // r15
   char *v8; // rbx
-  unsigned __int64 v9; // rbp
+  unsigned __int64 p_UserEvent; // rbp
   __int64 v10; // r13
   int v11; // eax
-  __int64 v12; // rbp
+  _IRP *v12; // rbp
   char *Pool; // rax
   int v14; // eax
-  BOOL v15; // ecx
-  int v16; // eax
+  _BOOL8 v15; // rcx
+  int MdlAddress; // eax
   int v17; // eax
-  const void *v18; // rdx
+  _LIST_ENTRY *p_ThreadListEntry; // rdx
   void *v19; // rcx
-  size_t v20; // r8
+  size_t IrpCount; // r8
 
-  v4 = *(_QWORD *)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v5 = 0;
   v6 = a1[8];
-  v7 = v4;
+  v7 = MasterIrp;
   v8 = 0LL;
-  LODWORD(v9) = 0;
-  if ( *(_DWORD *)v4 != 48 )
+  LODWORD(p_UserEvent) = 0;
+  if ( *(_DWORD *)&MasterIrp->Type != 48 )
   {
     v7 = 0LL;
   }
@@ -55,27 +55,27 @@ __int64 __fastcall RaBuildHwFirmwareDownloadBufferForMiniport(_QWORD *a1, __int6
     case 0:
       goto LABEL_34;
     case 1:
-      v9 = *(_QWORD *)(v4 + 24) + 80LL;
+      p_UserEvent = (unsigned __int64)&MasterIrp->AssociatedIrp.MasterIrp->UserEvent;
       goto LABEL_16;
     case 2:
       if ( v7 )
       {
-        v12 = *(_QWORD *)(v7 + 24);
+        v12 = v7->AssociatedIrp.MasterIrp;
       }
       else
       {
-        v12 = *(_QWORD *)(v4 + 24);
+        v12 = MasterIrp->AssociatedIrp.MasterIrp;
       }
-      v9 = v12 + 88;
+      p_UserEvent = (unsigned __int64)&v12->Overlay;
 LABEL_16:
-      if ( v9 > 0xFFFFFFFF )
+      if ( p_UserEvent > 0xFFFFFFFF )
       {
         v5 = -1073741811;
         goto LABEL_34;
       }
       break;
   }
-  Pool = (char *)RaidAllocatePool(POOL_FLAG_NON_PAGED, (unsigned int)v9, 0x72536152u, a1);
+  Pool = (char *)RaidAllocatePool(POOL_FLAG_NON_PAGED, (unsigned int)p_UserEvent, 0x72536152u, a1);
   v8 = Pool;
   if ( Pool )
   {
@@ -91,33 +91,33 @@ LABEL_16:
       v14 = *(_DWORD *)(v10 + 4060);
     }
     *((_DWORD *)v8 + 3) = v14;
-    *((_DWORD *)v8 + 6) = v9 - 28;
+    *((_DWORD *)v8 + 6) = p_UserEvent - 28;
     v15 = v6 == 0;
     *((_DWORD *)v8 + 7) = 1;
     *((_DWORD *)v8 + 8) = 24;
     *((_DWORD *)v8 + 9) = 2;
     *((_DWORD *)v8 + 10) = v15;
     *((_DWORD *)v8 + 11) = 56;
-    *((_DWORD *)v8 + 12) = v9 - 56;
+    *((_DWORD *)v8 + 12) = p_UserEvent - 56;
     if ( v7 )
     {
-      v16 = *(_DWORD *)(v7 + 8);
+      MdlAddress = (int)v7->MdlAddress;
     }
     else
     {
-      v16 = *(_DWORD *)(v4 + 8);
+      MdlAddress = (int)MasterIrp->MdlAddress;
     }
-    *((_DWORD *)v8 + 10) = v16 | v15;
+    *((_DWORD *)v8 + 10) = MdlAddress | v15;
     v17 = *(_DWORD *)(v10 + 5300);
     if ( v17 == 1 )
     {
       *((_DWORD *)v8 + 14) = 1;
-      v18 = (const void *)(v4 + 32);
+      p_ThreadListEntry = &MasterIrp->ThreadListEntry;
       v19 = v8 + 80;
-      *((_DWORD *)v8 + 15) = *(_DWORD *)(v4 + 24) + 24;
-      *((_QWORD *)v8 + 8) = *(_QWORD *)(v4 + 16);
-      *((_QWORD *)v8 + 9) = *(_QWORD *)(v4 + 24);
-      v20 = *(unsigned int *)(v4 + 24);
+      *((_DWORD *)v8 + 15) = MasterIrp->AssociatedIrp.IrpCount + 24;
+      *((_QWORD *)v8 + 8) = *(_QWORD *)&MasterIrp->Flags;
+      *((_QWORD *)v8 + 9) = MasterIrp->AssociatedIrp.MasterIrp;
+      IrpCount = (unsigned int)MasterIrp->AssociatedIrp.IrpCount;
     }
     else
     {
@@ -128,32 +128,32 @@ LABEL_16:
       *((_DWORD *)v8 + 14) = 2;
       if ( v7 )
       {
-        v18 = (const void *)(v7 + 40);
-        *((_QWORD *)v8 + 8) = *(_QWORD *)(v7 + 16);
-        v8[80] = *(_BYTE *)(v7 + 12);
-        v20 = (unsigned int)*(_QWORD *)(v7 + 24);
-        *((_QWORD *)v8 + 9) = *(_QWORD *)(v7 + 24);
-        *((_DWORD *)v8 + 15) = v20 + 32;
-        *((_DWORD *)v8 + 21) = *(_DWORD *)(v7 + 32);
+        p_ThreadListEntry = (_LIST_ENTRY *)&v7->ThreadListEntry.Blink;
+        *((_QWORD *)v8 + 8) = *(_QWORD *)&v7->Flags;
+        v8[80] = BYTE4(v7->MdlAddress);
+        IrpCount = (unsigned int)v7->AssociatedIrp.MasterIrp;
+        *((_QWORD *)v8 + 9) = v7->AssociatedIrp.MasterIrp;
+        *((_DWORD *)v8 + 15) = IrpCount + 32;
+        *((_DWORD *)v8 + 21) = v7->ThreadListEntry.Flink;
       }
       else
       {
-        v18 = (const void *)(v4 + 32);
-        *((_QWORD *)v8 + 8) = *(_QWORD *)(v4 + 16);
-        v8[80] = *(_BYTE *)(v4 + 12);
-        v20 = (unsigned int)*(_QWORD *)(v4 + 24);
-        *((_QWORD *)v8 + 9) = *(_QWORD *)(v4 + 24);
+        p_ThreadListEntry = &MasterIrp->ThreadListEntry;
+        *((_QWORD *)v8 + 8) = *(_QWORD *)&MasterIrp->Flags;
+        v8[80] = BYTE4(MasterIrp->MdlAddress);
+        IrpCount = (unsigned int)MasterIrp->AssociatedIrp.MasterIrp;
+        *((_QWORD *)v8 + 9) = MasterIrp->AssociatedIrp.MasterIrp;
         *((_DWORD *)v8 + 21) = 0;
-        *((_DWORD *)v8 + 15) = v20 + 32;
+        *((_DWORD *)v8 + 15) = IrpCount + 32;
       }
       v19 = v8 + 88;
     }
-    memmove(v19, v18, v20);
+    memmove(v19, p_ThreadListEntry, IrpCount);
     goto LABEL_34;
   }
   v5 = -1073741670;
 LABEL_34:
   *a3 = v8;
-  *a4 = v9;
+  *a4 = p_UserEvent;
   return v5;
 }

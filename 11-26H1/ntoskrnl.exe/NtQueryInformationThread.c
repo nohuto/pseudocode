@@ -607,7 +607,7 @@ LABEL_199:
           }
           v28 = Thread;
           v27 = PspQueryLastCallThread(
-                  (__int64)Thread,
+                  Thread,
                   (__int64)ThreadInformation,
                   ThreadInformationLength,
                   ReturnLength,
@@ -954,7 +954,7 @@ LABEL_331:
           }
           v21 = Thread;
           ContextThread = PspWow64GetContextThread(
-                            (__int64)Thread,
+                            Thread,
                             (__int64)ThreadInformation,
                             ThreadInformationLength,
                             PreviousMode);
@@ -993,7 +993,7 @@ LABEL_331:
           *(_QWORD *)&v119.Count = 2097153LL;
           memset_0(&v119.8, 0, sizeof(v119.8));
           v24 = Thread;
-          KeQueryUserAffinityThread((__int64)Thread, &v119);
+          KeQueryUserAffinityThread(Thread, &v119);
           v111 = 0LL;
           UserAffinityPrimaryGroup = v24->UserAffinityPrimaryGroup;
           WORD4(v111) = UserAffinityPrimaryGroup;
@@ -1174,7 +1174,7 @@ LABEL_345:
             return result;
           }
           v24 = Thread;
-          TotalSuspendCountThread = KeQueryTotalSuspendCountThread((__int64)Thread);
+          TotalSuspendCountThread = KeQueryTotalSuspendCountThread(Thread);
           if ( PreviousMode )
           {
             RtlWriteULongToUser(ThreadInformation, TotalSuspendCountThread);
@@ -1422,7 +1422,7 @@ LABEL_345:
           if ( result >= 0 )
           {
             v69 = Thread;
-            KeQueryValuesThread((__int64)Thread, &v98);
+            KeQueryValuesThread(Thread, &v98);
             if ( (v69->MiscFlags & 0x400) != 0 )
             {
               QuantumTarget = v69[1].ApcState.ApcListHead[0].Blink;
@@ -1492,7 +1492,7 @@ LABEL_345:
             return result;
           }
           v67 = Thread;
-          KeQueryPrimaryGroupAffinityThread((__int64)Thread, (__int64)&v111);
+          KeQueryPrimaryGroupAffinityThread(Thread, (__int64)&v111);
           if ( PreviousMode )
           {
             RtlCopyToUser(ThreadInformation, &v111, 0x10uLL);
@@ -1967,7 +1967,7 @@ LABEL_101:
         }
         *(_QWORD *)&v95[1] = v8;
         DWORD2(v95[1]) = v17->Priority;
-        HIDWORD(v95[1]) = KeQueryBasePriorityThread((__int64)v17);
+        HIDWORD(v95[1]) = KeQueryBasePriorityThread(v17);
         ObfDereferenceObjectWithTag(v17, 'yQsP');
         if ( PreviousMode )
         {

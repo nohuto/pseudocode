@@ -52,7 +52,7 @@ NTSTATUS NtLockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T R
   _QWORD *v13; // r9
   unsigned __int64 i; // r10
   unsigned __int64 v15; // r14
-  char *v16; // r15
+  _KPROCESS *v16; // r15
   char v17; // r9
   unsigned __int64 v18; // rdx
   unsigned __int64 v19; // rax
@@ -201,11 +201,11 @@ NTSTATUS NtLockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T R
   }
   v43 = MiVadPureReserve(Address);
   v15 = 0LL;
-  v16 = (char *)Object + 1664;
+  v16 = (_KPROCESS *)((char *)Object + 1664);
   v64 = (char *)Object + 1664;
   v66 = *((_QWORD *)Object + 210);
 LABEL_9:
-  v17 = MiLockWorkingSetShared((__int64)v16);
+  v17 = MiLockWorkingSetShared(v16);
   v42 = v17;
 LABEL_10:
   v18 = v49;
@@ -304,7 +304,7 @@ LABEL_10:
       v51 = v5;
       goto LABEL_31;
     }
-    if ( *((_QWORD *)v16 + 14) <= (unsigned __int64)(*(_QWORD *)(v66 + 32) + 6LL) )
+    if ( v16->Affinity.StaticBitmap[3] <= *(_QWORD *)(v66 + 32) + 6LL )
     {
       v44 = -1073741663;
       goto LABEL_60;
@@ -388,7 +388,7 @@ LABEL_34:
         MiUnlockPageTableInternal((__int64)v16, v15);
         MiUnlockWorkingSetShared((__int64)v16, v42);
         v15 = 0LL;
-        MiLockWorkingSetShared((__int64)v16);
+        MiLockWorkingSetShared(v16);
         v10 = v55;
         v17 = v42;
         goto LABEL_10;
@@ -464,7 +464,7 @@ LABEL_68:
         v15 = 0LL;
       }
       MiUnlockWorkingSetShared((__int64)v16, v42);
-      MiLockWorkingSetShared((__int64)v16);
+      MiLockWorkingSetShared(v16);
       continue;
     }
     break;

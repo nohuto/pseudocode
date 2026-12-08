@@ -51,7 +51,7 @@ LABEL_7:
   CurrentPrcb = KeGetCurrentPrcb();
   v12 = v10;
   KdpCopyContext((char *)CurrentPrcb->Context, CurrentPrcb->ContextFlagsInit & *(_DWORD *)(a4 + 48), (_BYTE *)a4);
-  KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v13);
+  KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v13);
   v14 = KdpReportExceptionStateChange(a3, (char *)CurrentPrcb->Context, v9);
   v15 = *(_DWORD *)(a4 + 48);
   v16 = v14;
@@ -67,7 +67,7 @@ LABEL_7:
       *(_QWORD *)(v18 + 1240) = v17;
     }
   }
-  KiRestoreProcessorControlState((__int64)&CurrentPrcb->ProcessorState);
+  KiRestoreProcessorControlState(&CurrentPrcb->ProcessorState);
   LOBYTE(v19) = v12;
   KdExitDebugger(v19);
   result = v16;

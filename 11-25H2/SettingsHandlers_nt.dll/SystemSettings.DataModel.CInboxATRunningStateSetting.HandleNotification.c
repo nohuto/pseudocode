@@ -58,7 +58,7 @@ void __fastcall SystemSettings::DataModel::CInboxATRunningStateSetting::HandleNo
     if ( v4->Ptr )
     {
       v13.Ptr = v4->Ptr;
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((__int64 *)&v13, v7);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef(&v13, v7);
       v6 = v8;
     }
     if ( v2 != (RTL_SRWLOCK *)-136LL )

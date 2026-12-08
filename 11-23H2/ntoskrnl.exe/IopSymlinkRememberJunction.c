@@ -16,7 +16,7 @@
  *     RtlAppendUnicodeToString
  */
 
-__int64 __fastcall IopSymlinkRememberJunction(__int16 a1, __int64 a2, __int64 a3, UNICODE_STRING *a4)
+__int64 __fastcall IopSymlinkRememberJunction(__int16 a1, __int64 a2, IRP *a3, UNICODE_STRING *a4)
 {
   int RelatedFileName; // esi
   UNICODE_STRING *RelatedMountPoint; // rax
@@ -24,18 +24,18 @@ __int64 __fastcall IopSymlinkRememberJunction(__int16 a1, __int64 a2, __int64 a3
   UNICODE_STRING *v11; // rbx
   UNICODE_STRING *Buffer; // rax
   wchar_t *Pool2; // rax
-  unsigned __int16 v15; // r8
+  __int64 v15; // r8
   __int16 v16; // [rsp+50h] [rbp-20h] BYREF
   UNICODE_STRING *v17; // [rsp+58h] [rbp-18h] BYREF
   UNICODE_STRING Destination; // [rsp+60h] [rbp-10h] BYREF
 
   RelatedFileName = 0;
-  RelatedMountPoint = (UNICODE_STRING *)IopSymlinkGetRelatedMountPoint((__int64)a4, a1);
+  RelatedMountPoint = (UNICODE_STRING *)IopSymlinkGetRelatedMountPoint(a4, a1);
   v11 = RelatedMountPoint;
   if ( RelatedMountPoint )
   {
     RelatedMountPoint->Length = a1;
-    IopSymlinkFreeRelatedMountPointChain((__int64)RelatedMountPoint);
+    IopSymlinkFreeRelatedMountPointChain(RelatedMountPoint);
   }
   else
   {
@@ -53,22 +53,22 @@ __int64 __fastcall IopSymlinkRememberJunction(__int16 a1, __int64 a2, __int64 a3
     {
       if ( *(_QWORD *)(a2 + 64) )
       {
-        v15 = v10[1].Length + 2;
+        v15 = (unsigned __int16)(v10[1].Length + 2);
         *(_QWORD *)&Destination.Length = 0LL;
         Destination.Buffer = 0LL;
         v16 = 0;
-        RelatedFileName = IopGetRelatedFileName(a2, (__int64)&Destination, v15, &v16);
+        RelatedFileName = IopGetRelatedFileName(a2, &Destination, v15, &v16);
         if ( RelatedFileName >= 0 )
         {
           RtlAppendUnicodeToString(&Destination, L"\\");
           RtlAppendUnicodeStringToString(&Destination, a4 + 1);
-          RelatedFileName = IopSymlinkUpdateECP((PIRP)a3, a4, a1, &Destination, v16, a4->MaximumLength);
+          RelatedFileName = IopSymlinkUpdateECP(a3, a4, a1, &Destination, v16, a4->MaximumLength);
           ExFreePoolWithTag(Destination.Buffer, 0);
           if ( RelatedFileName < 0 )
           {
             return (unsigned int)RelatedFileName;
           }
-          IopSymlinkGetECP(*(_ECP_LIST **)(a3 + 112), (PVOID *)&v17);
+          IopSymlinkGetECP((_ECP_LIST *)a3->UserBuffer, (PVOID *)&v17);
           v11 = v17;
         }
       }

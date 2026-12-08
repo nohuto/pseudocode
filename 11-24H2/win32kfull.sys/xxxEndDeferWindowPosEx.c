@@ -293,14 +293,14 @@ LABEL_16:
                     else
                     {
                       PostShellHookMessagesEx((LastWokenThread *)1, v61);
-                      xxxCallHook(1, *(_QWORD *)(v55 + *((_QWORD *)v3 + 5)), 0LL, 10);
+                      xxxCallHook(1LL, *(_QWORD *)(v55 + *((_QWORD *)v3 + 5)), 0LL, 10);
                     }
                   }
                   v62 = *((_QWORD *)v3 + 5);
                   if ( (*(_DWORD *)(v55 + v62 + 32) & 0x20000000) != 0 )
                   {
                     PostShellHookMessagesEx((LastWokenThread *)2, *(_QWORD *)(v55 + v62));
-                    xxxCallHook(2, *(_QWORD *)(v55 + *((_QWORD *)v3 + 5)), 0LL, 10);
+                    xxxCallHook(2LL, *(_QWORD *)(v55 + *((_QWORD *)v3 + 5)), 0LL, 10);
                   }
                   v63 = *((_QWORD *)v3 + 5);
                   if ( (*(_DWORD *)(v55 + v63 + 32) & 0x40000000) != 0 )

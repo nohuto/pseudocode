@@ -8,12 +8,12 @@
 
 __int64 __fastcall NtfsWriteRawExceptionFilter(__int64 a1, NTSTATUS **a2, unsigned __int64 a3, __int64 a4, _BYTE *a5)
 {
-  unsigned int v8; // ebx
-  unsigned int v9; // edx
-  unsigned int *v10; // rax
+  __int64 v8; // rbx
+  unsigned __int32 v9; // edx
+  NTSTATUS *v10; // rax
   unsigned __int64 v11; // rcx
 
-  v8 = 1;
+  LODWORD(v8) = 1;
   v9 = **a2;
   if ( NtfsStatusDebugFlags
     && v9 != 294
@@ -28,7 +28,7 @@ __int64 __fastcall NtfsWriteRawExceptionFilter(__int64 a1, NTSTATUS **a2, unsign
   {
     NtfsStatusTraceAndDebugInternal(0LL, v9, 0x124821u);
   }
-  v10 = (unsigned int *)*a2;
+  v10 = *a2;
   if ( **a2 != STATUS_ACCESS_VIOLATION
     || *((_QWORD *)v10 + 4)
     || (v11 = *((_QWORD *)v10 + 5), v11 < a3)
@@ -41,5 +41,5 @@ __int64 __fastcall NtfsWriteRawExceptionFilter(__int64 a1, NTSTATUS **a2, unsign
   {
     *a5 = 1;
   }
-  return v8;
+  return (unsigned int)v8;
 }

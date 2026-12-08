@@ -21,7 +21,7 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall KiAbThreadInsertList(__int64 a1, _QWORD *a2, _QWORD *a3)
+__int64 __fastcall KiAbThreadInsertList(struct _KTHREAD *a1, _QWORD *a2, _QWORD *a3)
 {
   unsigned int v3; // edi
   unsigned int v5; // ebp
@@ -29,7 +29,7 @@ __int64 __fastcall KiAbThreadInsertList(__int64 a1, _QWORD *a2, _QWORD *a3)
 
   v3 = 0;
   v5 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
@@ -44,7 +44,7 @@ __int64 __fastcall KiAbThreadInsertList(__int64 a1, _QWORD *a2, _QWORD *a3)
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)(a1 + 64) );
+    while ( a1->ThreadLock );
   }
   if ( *a3 == 1LL )
   {
@@ -52,11 +52,11 @@ __int64 __fastcall KiAbThreadInsertList(__int64 a1, _QWORD *a2, _QWORD *a3)
     *a3 = *a2;
     *a2 = a3;
   }
-  *(_QWORD *)(a1 + 64) = 0LL;
+  a1->ThreadLock = 0LL;
   result = v3;
   if ( v3 )
   {
-    _InterlockedIncrement16((volatile signed __int16 *)(a1 + 868));
+    _InterlockedIncrement16(&a1->KeReferenceCount);
   }
   return result;
 }

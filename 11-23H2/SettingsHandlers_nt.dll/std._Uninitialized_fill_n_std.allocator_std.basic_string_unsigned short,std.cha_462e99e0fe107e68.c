@@ -8,13 +8,17 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall std::_Uninitialized_fill_n<std::allocator<std::wstring>>(_QWORD *a1, __int64 a2, __int64 a3)
+__int64 __fastcall std::_Uninitialized_fill_n<std::allocator<std::wstring>>(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
 {
-  __int64 v3; // rbx
+  _QWORD *v4; // rbx
 
-  v3 = (__int64)a1;
+  v4 = a1;
   std::wstring::wstring(a1, a3);
-  v3 += 32LL;
-  std::_Destroy_range<std::allocator<std::wstring>>(v3, v3);
-  return v3;
+  v4 += 4;
+  std::_Destroy_range<std::allocator<std::wstring>>((__int64)v4, (__int64)v4);
+  return (__int64)v4;
 }

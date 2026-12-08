@@ -25,12 +25,12 @@ NTSTATUS __fastcall SeTokenCanImpersonate(_DWORD *Token, _DWORD *a2, int a3, _BY
   NTSTATUS result; // eax
   void *v8; // rbx
   void *v9; // rdi
-  int IsElevated; // ebx
+  NTSTATUS IsElevated; // ebx
   void *v11; // rbp
   void *v12; // r14
   int v13; // eax
-  __int128 Sid2; // [rsp+20h] [rbp-48h] BYREF
-  __int128 Sid1; // [rsp+30h] [rbp-38h] BYREF
+  _SID_AND_ATTRIBUTES Sid2; // [rsp+20h] [rbp-48h] BYREF
+  _SID_AND_ATTRIBUTES Sid1; // [rsp+30h] [rbp-38h] BYREF
   BOOLEAN DominatesTrust; // [rsp+70h] [rbp+8h] BYREF
   BOOLEAN Dominates; // [rsp+78h] [rbp+10h] BYREF
   char v18; // [rsp+80h] [rbp+18h] BYREF
@@ -82,9 +82,9 @@ NTSTATUS __fastcall SeTokenCanImpersonate(_DWORD *Token, _DWORD *a2, int a3, _BY
       return 0;
     }
     SepAcquireOrderedReadLocks((unsigned __int64)Token, (unsigned __int64)a2);
-    SepCopyTokenIntegrity((__int64)Token, (__int64)&Sid1);
-    SepCopyTokenIntegrity((__int64)a2, (__int64)&Sid2);
-    IsElevated = RtlSidDominates((PSID)Sid1, (PSID)Sid2, &Dominates);
+    SepCopyTokenIntegrity((__int64)Token, &Sid1);
+    SepCopyTokenIntegrity((__int64)a2, &Sid2);
+    IsElevated = RtlSidDominates(Sid1.Sid, Sid2.Sid, &Dominates);
     if ( IsElevated < 0 )
     {
       goto LABEL_45;
@@ -103,7 +103,7 @@ NTSTATUS __fastcall SeTokenCanImpersonate(_DWORD *Token, _DWORD *a2, int a3, _BY
       if ( !RtlEqualSid(**((PSID **)Token + 19), **((PSID **)a2 + 19)) )
       {
 LABEL_44:
-        IsElevated = -1073741727;
+        IsElevated = STATUS_PRIVILEGE_NOT_HELD;
         goto LABEL_45;
       }
       if ( RtlQueryElevationFlags(&Flags) < 0 || (Flags.Flags & 1) == 0 )
@@ -154,9 +154,9 @@ LABEL_31:
     }
 LABEL_45:
     ExReleaseResourceLite(*((PERESOURCE *)Token + 6));
-    KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
+    KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
     ExReleaseResourceLite(*((PERESOURCE *)a2 + 6));
-    KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
+    KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
     return IsElevated;
   }
   return result;

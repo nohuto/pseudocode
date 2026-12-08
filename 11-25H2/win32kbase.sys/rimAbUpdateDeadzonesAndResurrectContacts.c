@@ -37,61 +37,58 @@ __int64 __fastcall rimAbUpdateDeadzonesAndResurrectContacts(__int64 a1, __int64 
   __int64 v15; // r14
   int v16; // ecx
   __int64 v17; // rdx
-  __int64 v18; // r8
-  char v19; // bl
-  char v20; // di
-  __int64 v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  __int64 v25; // rdx
-  __int64 v26; // r8
-  char v27; // bl
-  char v28; // di
+  char v18; // bl
+  char v19; // di
+  __int64 v20; // rax
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rdx
+  char v24; // bl
+  char v25; // di
   __int64 UserSessionState; // rax
-  int v30; // ecx
-  int v31; // ebx
-  char v32; // di
+  int v27; // ecx
+  int v28; // ebx
+  char v29; // di
+  __int64 v30; // rax
+  char v31; // r15
+  char v32; // r12
   __int64 v33; // rax
-  char v34; // r15
-  char v35; // r12
-  __int64 v36; // rax
-  __int64 v37; // [rsp+28h] [rbp-91h]
-  __int128 v38; // [rsp+80h] [rbp-39h] BYREF
-  __int64 v39; // [rsp+90h] [rbp-29h]
-  __int128 v40; // [rsp+98h] [rbp-21h] BYREF
-  __int64 v41; // [rsp+A8h] [rbp-11h]
-  char v42[96]; // [rsp+B0h] [rbp-9h] BYREF
+  __int64 v34; // [rsp+28h] [rbp-91h]
+  __int128 v35; // [rsp+80h] [rbp-39h] BYREF
+  __int64 v36; // [rsp+90h] [rbp-29h]
+  __int128 v37; // [rsp+98h] [rbp-21h] BYREF
+  __int64 v38; // [rsp+A8h] [rbp-11h]
+  char v39[96]; // [rsp+B0h] [rbp-9h] BYREF
 
   v3 = *(_QWORD *)(a2 + 480);
   v4 = a2;
   v5 = a1;
-  if ( !*(_DWORD *)(W32GetUserSessionState(a1, a2, a3) + 236) )
+  if ( !*(_DWORD *)(W32GetUserSessionState(a1, a2) + 236) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 715);
   }
-  v6 = RIMCmActiveContactsBegin((__int64 *)&v40, v3);
+  v6 = RIMCmActiveContactsBegin((__int64 *)&v37, v3);
   v7 = v6[2];
-  v38 = *(_OWORD *)v6;
-  v39 = v7;
+  v35 = *(_OWORD *)v6;
+  v36 = v7;
   while ( 1 )
   {
-    active = RIMCmActiveContactsEnd((__int64)v42, v3);
+    active = RIMCmActiveContactsEnd((__int64)v39, v3);
     v11 = *(_OWORD *)active;
     v12 = *(_QWORD *)(active + 16);
     v13 = *(_QWORD *)active;
-    v41 = v12;
-    v40 = v11;
-    if ( (_QWORD)v38 == v13 )
+    v38 = v12;
+    v37 = v11;
+    if ( (_QWORD)v35 == v13 )
     {
-      result = DWORD2(v40);
-      if ( DWORD2(v38) == DWORD2(v40) && v39 == v41 )
+      result = DWORD2(v37);
+      if ( DWORD2(v35) == DWORD2(v37) && v36 == v38 )
       {
         return result;
       }
     }
-    v15 = v39 - 16;
-    if ( (*(_DWORD *)(v39 + 16) & 2) == 0 )
+    v15 = v36 - 16;
+    if ( (*(_DWORD *)(v36 + 16) & 2) == 0 )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 729);
     }
@@ -113,18 +110,18 @@ __int64 __fastcall rimAbUpdateDeadzonesAndResurrectContacts(__int64 a1, __int64 
           rimAbRemoveGlobalPenDeadzone(v5, v9, v10);
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-            || (v27 = 1, WPP_GLOBAL_Control->Level < 4u) )
+            || (v24 = 1, WPP_GLOBAL_Control->Level < 4u) )
           {
-            v27 = 0;
+            v24 = 0;
           }
-          v28 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-          if ( v27 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          v25 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+          if ( v24 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v25, v26);
+            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v23);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
-              v27,
-              v28,
+              v24,
+              v25,
               *(void **)(UserSessionState + 20520),
               4u,
               1u,
@@ -151,19 +148,19 @@ __int64 __fastcall rimAbUpdateDeadzonesAndResurrectContacts(__int64 a1, __int64 
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-          || (v19 = 1, WPP_GLOBAL_Control->Level < 4u) )
+          || (v18 = 1, WPP_GLOBAL_Control->Level < 4u) )
         {
-          v19 = 0;
+          v18 = 0;
         }
-        v20 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-        if ( v19 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        v19 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+        if ( v18 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          v21 = W32GetUserSessionState(WPP_GLOBAL_Control, v17, v18);
+          v20 = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
+            v18,
             v19,
-            v20,
-            *(void **)(v21 + 20520),
+            *(void **)(v20 + 20520),
             4u,
             1u,
             0x16u,
@@ -178,9 +175,9 @@ __int64 __fastcall rimAbUpdateDeadzonesAndResurrectContacts(__int64 a1, __int64 
     }
     if ( (unsigned int)RIMCmIsContactSuppressedByArbitrationOnly(v15) )
     {
-      v30 = *(_DWORD *)(v15 + 2444);
-      v31 = 0;
-      if ( (v30 & 2) == 0 )
+      v27 = *(_DWORD *)(v15 + 2444);
+      v28 = 0;
+      if ( (v27 & 2) == 0 )
       {
         if ( (unsigned int)RIMCmIsContactDeliveringPointerData(v15) && (*(_DWORD *)(v15 + 32) & 4) == 0 )
         {
@@ -189,21 +186,21 @@ __int64 __fastcall rimAbUpdateDeadzonesAndResurrectContacts(__int64 a1, __int64 
 LABEL_62:
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-          || (v34 = 1, WPP_GLOBAL_Control->Level < 4u) )
+          || (v31 = 1, WPP_GLOBAL_Control->Level < 4u) )
         {
-          v34 = 0;
+          v31 = 0;
         }
-        v35 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-        if ( v34 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        v32 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+        if ( v31 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          v36 = W32GetUserSessionState(WPP_GLOBAL_Control, v22, v24);
+          v33 = W32GetUserSessionState(WPP_GLOBAL_Control, v21);
           WPP_RECORDER_AND_TRACE_SF_dDD(
             WPP_GLOBAL_Control->Logger,
-            v34,
-            v35,
-            *(void **)(v36 + 20520),
+            v31,
+            v32,
+            *(void **)(v33 + 20520),
             4u,
-            v37,
+            v34,
             0x18u,
             (GUID *)&WPP_d0136f6132203aac44a878359d3f87a2_Traceguids);
         }
@@ -218,7 +215,7 @@ LABEL_76:
       }
       if ( (unsigned int)(*(_DWORD *)(v3 + 24) - 5) <= 1 )
       {
-        if ( (v30 & 4) != 0 )
+        if ( (v27 & 4) != 0 )
         {
           goto LABEL_55;
         }
@@ -235,27 +232,27 @@ LABEL_76:
             && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
             && WPP_GLOBAL_Control->Level >= 4u )
           {
-            LOBYTE(v31) = 1;
+            LOBYTE(v28) = 1;
           }
-          v32 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-          if ( (_BYTE)v31 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          v29 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+          if ( (_BYTE)v28 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            v33 = W32GetUserSessionState(WPP_GLOBAL_Control, v22, v24);
+            v30 = W32GetUserSessionState(WPP_GLOBAL_Control, v21);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
-              v31,
-              v32,
-              *(void **)(v33 + 20520),
+              v28,
+              v29,
+              *(void **)(v30 + 20520),
               4u,
               1u,
               0x17u,
               (GUID *)&WPP_d0136f6132203aac44a878359d3f87a2_Traceguids);
           }
 LABEL_55:
-          v31 = 1;
+          v28 = 1;
         }
       }
-      if ( !v31 )
+      if ( !v28 )
       {
         goto LABEL_62;
       }
@@ -266,7 +263,7 @@ LABEL_55:
       }
       goto LABEL_27;
     }
-    if ( (unsigned int)RIMCmIsContactSuppressed(v23)
+    if ( (unsigned int)RIMCmIsContactSuppressed(v22)
       && !(unsigned int)RIMCmIsContactDeliveringPointerData(v15)
       && !(unsigned int)RIMCmIsSuppressedContactMarkedForDelivery(v15) )
     {
@@ -274,7 +271,7 @@ LABEL_55:
       goto LABEL_76;
     }
 LABEL_27:
-    RIMCmActiveContactsNext(v3, (__int64)&v38);
+    RIMCmActiveContactsNext(v3, (__int64)&v35);
     v4 = a2;
   }
 }

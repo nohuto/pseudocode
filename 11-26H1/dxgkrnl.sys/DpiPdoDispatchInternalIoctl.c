@@ -99,13 +99,13 @@ __int64 __fastcall DpiPdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
   __int64 v65; // rcx
   __int64 v66; // r8
   _DWORD *v67; // r13
-  __int64 (__fastcall *v68)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD, _DWORD, _QWORD); // rax
+  __int64 (__fastcall *v68)(__int64, __int64, __int64, __int64, PLARGE_INTEGER, ULONG, LONG, enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY, char *); // rax
   __int64 HighPart; // r9
   __int64 v70; // rcx
   __int64 v71; // r8
   __int64 v72; // rdx
   int v73; // eax
-  __int64 (__fastcall *v74)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD); // rax
+  __int64 (__fastcall *v74)(__int64, __int64, __int64, __int64, PLARGE_INTEGER); // rax
   __int64 v75; // r9
   __int64 v76; // r8
   __int64 v77; // rcx
@@ -208,7 +208,7 @@ __int64 __fastcall DpiPdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
       }
       if ( (unsigned int)Feature_HdrBrightnessPolicy__private_IsEnabledDeviceUsageNoInline() )
       {
-        LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+        LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
         if ( (int)VideoOutputTechnology >= 0 )
         {
           v55 = *(_DWORD *)(v4 + 504);
@@ -308,7 +308,7 @@ __int64 __fastcall DpiPdoDispatchInternalIoctl(__int64 a1, _IRP *a2)
             WdLogGlobalForLineNumber = 1859;
           }
 LABEL_106:
-          DpiReleaseCoreSyncAccessSafe(a1, 0, v54);
+          DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v54);
           goto LABEL_16;
         }
       }
@@ -366,7 +366,7 @@ LABEL_106:
       WdLogGlobalForLineNumber = 1624;
       goto LABEL_16;
     }
-    LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+    LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
     if ( (int)VideoOutputTechnology < 0 )
     {
       goto LABEL_16;
@@ -458,7 +458,7 @@ LABEL_156:
         DxgkReleaseAdapterDdiSync(*((DXGADAPTER **)DeviceExtension + 504));
         KeReleaseMutex(*(PRKMUTEX *)(*(_QWORD *)(v4 + 936) + 72LL), 0);
         DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)DeviceExtension + 504));
-        DpiReleaseCoreSyncAccessSafe(a1, 0, v84);
+        DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v84);
         if ( (int)VideoOutputTechnology < 0 )
         {
           WdLogSingleEntry1(3LL, (int)VideoOutputTechnology);
@@ -495,7 +495,7 @@ LABEL_156:
   if ( v6 == 2303123 )
   {
 LABEL_14:
-    LODWORD(VideoOutputTechnology) = DpiPdoHandleOpmIoctls(a1, (__int64)Irp);
+    LODWORD(VideoOutputTechnology) = DpiPdoHandleOpmIoctls(a1, Irp);
     Information = Irp->IoStatus.Information;
 LABEL_15:
     v97 = Information;
@@ -534,7 +534,7 @@ LABEL_15:
             goto LABEL_14;
           }
 LABEL_82:
-          LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+          LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
           if ( (int)VideoOutputTechnology < 0 )
           {
             goto LABEL_16;
@@ -636,7 +636,7 @@ LABEL_92:
                 }
                 else
                 {
-                  LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+                  LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
                   if ( (int)VideoOutputTechnology >= 0 )
                   {
                     DxgkAcquireAdapterOpmI2CSync(*((_QWORD *)DeviceExtension + 504));
@@ -694,7 +694,7 @@ LABEL_92:
                     DxgkReleaseAdapterDdiSync(*((DXGADAPTER **)DeviceExtension + 504));
                     KeReleaseMutex(*(PRKMUTEX *)(*(_QWORD *)(v4 + 936) + 72LL), 0);
                     DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)DeviceExtension + 504));
-                    DpiReleaseCoreSyncAccessSafe(a1, 0, v32);
+                    DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v32);
                     if ( (int)VideoOutputTechnology >= 0 )
                     {
                       v97 = v28;
@@ -743,7 +743,7 @@ LABEL_92:
             }
             else
             {
-              LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+              LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
               if ( (int)VideoOutputTechnology >= 0 )
               {
                 DxgkAcquireAdapterOpmI2CSync(*((_QWORD *)DeviceExtension + 504));
@@ -799,7 +799,7 @@ LABEL_92:
                 DxgkReleaseAdapterDdiSync(*((DXGADAPTER **)DeviceExtension + 504));
                 KeReleaseMutex(*(PRKMUTEX *)(*(_QWORD *)(v4 + 936) + 72LL), 0);
                 DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)DeviceExtension + 504));
-                DpiReleaseCoreSyncAccessSafe(a1, 0, v39);
+                DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v39);
                 if ( (int)VideoOutputTechnology < 0 )
                 {
                   WdLogSingleEntry1(3LL, VideoOutputTechnology);
@@ -833,7 +833,7 @@ LABEL_92:
           DpiCheckForOutstandingD3Requests(v4);
         }
         ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v4 + 168), 1u);
-        LODWORD(VideoOutputTechnology) = DpiPdoSetDevicePower(a1, v11->LowPart, 0);
+        LODWORD(VideoOutputTechnology) = DpiPdoSetDevicePower((PDEVICE_OBJECT)a1, v11->LowPart, 0);
         if ( *(_BYTE *)(v4 + 484) )
         {
           DpiEnableD3Requests(*(_QWORD *)(v4 + 24));
@@ -862,7 +862,7 @@ LABEL_92:
     {
       if ( (unsigned int)v8 >= 0x28 )
       {
-        LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe(a1, 0);
+        LODWORD(VideoOutputTechnology) = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
         if ( (int)VideoOutputTechnology >= 0 )
         {
           *(_QWORD *)UserBuffer = *((_QWORD *)DeviceExtension + 504);
@@ -876,7 +876,7 @@ LABEL_92:
                                          *(_DWORD *)(v4 + 504),
                                          &v102,
                                          0LL);
-          DpiReleaseCoreSyncAccessSafe(a1, 0, v40);
+          DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v40);
           if ( (int)VideoOutputTechnology >= 0 )
           {
             LODWORD(VideoOutputTechnology) = 0;

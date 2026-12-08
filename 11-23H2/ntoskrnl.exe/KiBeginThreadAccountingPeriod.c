@@ -118,7 +118,7 @@ void __fastcall KiBeginThreadAccountingPeriod(__int64 a1, struct _KTHREAD *a2, _
     {
       if ( CurrentThread->WaitBlock[0].SparePtr )
       {
-        KiBeginCounterAccumulation((__int64)CurrentThread, 1);
+        KiBeginCounterAccumulation(CurrentThread, 1);
       }
       CurrentPrcb = KeGetCurrentPrcb();
       v17 = (signed __int32 *)CurrentPrcb->SchedulerAssist;
@@ -134,7 +134,7 @@ void __fastcall KiBeginThreadAccountingPeriod(__int64 a1, struct _KTHREAD *a2, _
         while ( v19 != v18 );
         if ( (v18 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
@@ -143,12 +143,12 @@ void __fastcall KiBeginThreadAccountingPeriod(__int64 a1, struct _KTHREAD *a2, _
         v20 = *(&CurrentThread->MiscFlags + 1);
         if ( (v20 & 0x800) != 0
           || (v20 & 0x400) == 0
-          && KiIsThreadConstrainedBySchedulingGroup((__int64)CurrentThread)
+          && KiIsThreadConstrainedBySchedulingGroup(CurrentThread)
           && (SchedulingGroup = CurrentThread->SchedulingGroup) != 0LL
           && (v22 = (__int64)SchedulingGroup + *(unsigned int *)(a1 + 216)) != 0
           && KiCheckForMaxOverQuotaScb(v22) )
         {
-          KiInsertDeferredPreemptionApc(a1, (__int64)CurrentThread, 1);
+          KiInsertDeferredPreemptionApc(a1, CurrentThread, 1);
         }
       }
     }
@@ -168,7 +168,7 @@ void __fastcall KiBeginThreadAccountingPeriod(__int64 a1, struct _KTHREAD *a2, _
         while ( v26 != v25 );
         if ( (v25 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v23);
+          KiRemoveSystemWorkPriorityKick((__int64)v23);
         }
       }
       _enable();
@@ -181,6 +181,6 @@ void __fastcall KiBeginThreadAccountingPeriod(__int64 a1, struct _KTHREAD *a2, _
   }
   else if ( (Size & 2) != 0 )
   {
-    KiBeginCounterAccumulation((__int64)CurrentThread, 0);
+    KiBeginCounterAccumulation(CurrentThread, 0);
   }
 }

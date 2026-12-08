@@ -148,7 +148,7 @@ __int64 __fastcall RtlpSetupExtendedBlock(__int64 a1, unsigned __int8 a2, __int6
         }
         if ( (LockCount & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)v18, LockSemaphore);
+          RtlpUnWaitCriticalSectionEx(v18, LockSemaphore);
         }
       }
     }

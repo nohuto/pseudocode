@@ -34,7 +34,7 @@ char __fastcall WheaExecuteRowFailureCheck(unsigned __int64 a1, __int64 a2, __in
   v10 = WheapExecuteRowFailureCheck(a1, v7, 1, a4);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&WheapPfaLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&WheapPfaLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&WheapPfaLock);
   }
   KeAbPostRelease((ULONG_PTR)&WheapPfaLock);
   return v10;

@@ -39,7 +39,7 @@ __int64 __fastcall GamingOverlayExperienceManager::InvokeOverlayDisplayModeEvent
   v4 = 0;
   v9 = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v10, v3 + 1);
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v9, (volatile int *)v3);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v9, v3);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v10);
   if ( v9 )
   {

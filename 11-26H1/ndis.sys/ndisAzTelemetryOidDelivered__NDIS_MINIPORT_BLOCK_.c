@@ -10,11 +10,11 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall ndisAzTelemetryOidDelivered<_NDIS_MINIPORT_BLOCK>(__int64 a1, __int64 a2)
+void __fastcall ndisAzTelemetryOidDelivered<_NDIS_MINIPORT_BLOCK>(__int64 a1, struct _NDIS_OID_REQUEST *a2)
 {
   unsigned int v2; // r9d
   int v4; // eax
-  int v5; // edx
+  NDIS_OID Oid; // edx
   char v6; // al
   unsigned int v7; // r11d
   unsigned __int64 i; // rax
@@ -50,7 +50,7 @@ void __fastcall ndisAzTelemetryOidDelivered<_NDIS_MINIPORT_BLOCK>(__int64 a1, __
   {
     return;
   }
-  v4 = *(_DWORD *)(a2 + 88) & 0x30000000;
+  v4 = *(_DWORD *)&a2->NdisReserved[16] & 0x30000000;
   if ( v4 == 0x10000000 )
   {
     return;
@@ -63,12 +63,12 @@ void __fastcall ndisAzTelemetryOidDelivered<_NDIS_MINIPORT_BLOCK>(__int64 a1, __
     }
     goto LABEL_22;
   }
-  v5 = *(_DWORD *)(a2 + 32);
+  Oid = a2->DATA.QUERY_INFORMATION.Oid;
   if ( (ndisAzOidTelemetryFilter & 1) != 0 && Ndis::BindEngine::s_NumBindOperationsInProgress )
   {
 LABEL_7:
     v6 = 1;
-    v7 = *(_DWORD *)(a2 + 88) & 0xCFFFFFFF | 0x20000000;
+    v7 = *(_DWORD *)&a2->NdisReserved[16] & 0xCFFFFFFF | 0x20000000;
   }
   else
   {
@@ -81,16 +81,16 @@ LABEL_7:
         {
           break;
         }
-        if ( v9 == v5 )
+        if ( v9 == Oid )
         {
           goto LABEL_7;
         }
       }
     }
     v6 = 0;
-    v7 = *(_DWORD *)(a2 + 88) & 0xCFFFFFFF | 0x10000000;
+    v7 = *(_DWORD *)&a2->NdisReserved[16] & 0xCFFFFFFF | 0x10000000;
   }
-  *(_DWORD *)(a2 + 88) = v7;
+  *(_DWORD *)&a2->NdisReserved[16] = v7;
   if ( v6 )
   {
     v2 = dword_1401226C0;

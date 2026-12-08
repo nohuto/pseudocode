@@ -16,10 +16,10 @@ __int64 __fastcall IsServiceExpectedToStart(SC_HANDLE *a1, struct _NOTIFICATION_
   SC_HANDLE v8; // rax
   LPCWSTR *v9; // rbx
   DWORD LastError; // r8d
-  CUser *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned __int16 v12; // dx
   DWORD v13; // eax
-  __int64 v14; // rcx
+  TRACEHANDLE Logger; // rcx
   _QUERY_SERVICE_CONFIGW *v15; // rax
   _QUERY_SERVICE_CONFIGW *v16; // r14
   DWORD pcbBytesNeeded; // [rsp+30h] [rbp-68h] BYREF
@@ -40,12 +40,12 @@ __int64 __fastcall IsServiceExpectedToStart(SC_HANDLE *a1, struct _NOTIFICATION_
       {
         v7 = 0;
         *a4 = 0;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 3u )
         {
           WPP_SF_S(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x2Du,
             (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
             (const char *)*v9);
@@ -53,9 +53,9 @@ __int64 __fastcall IsServiceExpectedToStart(SC_HANDLE *a1, struct _NOTIFICATION_
         return v7;
       }
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 3u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+        || WPP_GLOBAL_Control->Level < 3u )
       {
         return v7;
       }
@@ -66,9 +66,9 @@ __int64 __fastcall IsServiceExpectedToStart(SC_HANDLE *a1, struct _NOTIFICATION_
   QueryServiceConfigW(v8, 0LL, 0, &pcbBytesNeeded);
   if ( GetLastError() != 122 )
   {
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 3u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 3u )
     {
       return v7;
     }
@@ -76,9 +76,9 @@ __int64 __fastcall IsServiceExpectedToStart(SC_HANDLE *a1, struct _NOTIFICATION_
     v12 = 47;
 LABEL_17:
     LastError = v13;
-    v14 = *((_QWORD *)WPP_GLOBAL_Control + 2);
+    Logger = WPP_GLOBAL_Control->Logger;
 LABEL_56:
-    WPP_SF_Sl(v14, v12, (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids, (const char *)*v9, LastError);
+    WPP_SF_Sl(Logger, v12, (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids, (const char *)*v9, LastError);
     return v7;
   }
   v15 = (_QUERY_SERVICE_CONFIGW *)NotifyAllocate(pcbBytesNeeded);
@@ -89,9 +89,9 @@ LABEL_56:
   }
   if ( !QueryServiceConfigW(*((SC_HANDLE *)a2 + 73), v15, pcbBytesNeeded, &pcbBytesNeeded) )
   {
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       return v7;
     }
@@ -106,24 +106,24 @@ LABEL_56:
     {
       LastError = GetLastError();
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 3u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+        || WPP_GLOBAL_Control->Level < 3u )
       {
         return v7;
       }
       v12 = 53;
 LABEL_55:
-      v14 = *((_QWORD *)v11 + 2);
+      Logger = v11->Logger;
       goto LABEL_56;
     }
     if ( ServiceStatus.dwCurrentState == 1 && ServiceStatus.dwWin32ExitCode == 1084 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
-        WPP_SF_Sll(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x32u, 1084LL, (const char *)*v9, 1, 1084);
+        WPP_SF_Sll(WPP_GLOBAL_Control->Logger, 0x32u, 1084LL, (const char *)*v9, 1, 1084);
       }
       v7 = 0;
       *a4 = 0;
@@ -131,12 +131,12 @@ LABEL_55:
     else if ( ServiceStatus.dwCurrentState == 3
            || ServiceStatus.dwCurrentState == 1 && ServiceStatus.dwWin32ExitCode != 1077 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
         WPP_SF_Sll(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x33u,
           (__int64)WPP_GLOBAL_Control,
           (const char *)*v9,
@@ -148,12 +148,12 @@ LABEL_55:
     }
     else
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
         WPP_SF_Sll(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x34u,
           (__int64)WPP_GLOBAL_Control,
           (const char *)*v9,
@@ -165,12 +165,12 @@ LABEL_55:
   }
   else
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 3u )
     {
       WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x31u,
         (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
         (const char *)*v9);

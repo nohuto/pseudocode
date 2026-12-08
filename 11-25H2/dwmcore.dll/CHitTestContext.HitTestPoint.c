@@ -48,7 +48,7 @@ __int64 __fastcall CHitTestContext::HitTestPoint(
   __int64 v24; // rcx
   __int64 v25; // rbx
   __int64 m; // rdi
-  HWND (__fastcall *v27)(CWindowNode *__hidden); // rax
+  HWND (__fastcall *v27)(CWindowNode *); // rax
   bool v28; // zf
   _DWORD *v29; // r8
   unsigned int v30; // edx
@@ -76,10 +76,10 @@ __int64 __fastcall CHitTestContext::HitTestPoint(
   __int64 v53; // rax
   __int64 v54; // rcx
   __int64 v55; // r8
-  __int64 (__fastcall *v56)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v56)(__int64, int, int, char); // rax
   int v57; // eax
   __int64 v58; // r8
-  __int64 (__fastcall *v59)(_QWORD, _QWORD, _QWORD, _QWORD); // rax
+  __int64 (__fastcall *v59)(__int64, int, int, char); // rax
   int v60; // eax
   __int64 v61; // rax
   __int64 v62; // rcx
@@ -167,7 +167,7 @@ __int64 __fastcall CHitTestContext::HitTestPoint(
     *(_QWORD *)&v119 = &v108;
     v108 = v54;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_HIT_TEST_TREE_WALK_Start,
       (__int64)a3,
       4u,
@@ -365,7 +365,7 @@ LABEL_45:
     {
       goto LABEL_31;
     }
-    v27 = *(HWND (__fastcall **)(CWindowNode *__hidden))(*(_QWORD *)v22 + 304LL);
+    v27 = *(HWND (__fastcall **)(CWindowNode *))(*(_QWORD *)v22 + 304LL);
     if ( v27 == CVisual::GetHwnd )
     {
       v28 = (*((_BYTE *)v22 + 104) & 0x40) == 0;
@@ -384,7 +384,7 @@ LABEL_45:
         v104 = v24;
         goto LABEL_31;
       }
-      TopLevelWindow = ((__int64 (__fastcall *)(CVisual *, HWND (__fastcall *)(CVisual *__hidden), HWND (__fastcall *)(CWindowNode *__hidden)))v27)(
+      TopLevelWindow = ((__int64 (__fastcall *)(CVisual *, HWND (__fastcall *)(CVisual *), HWND (__fastcall *)(CWindowNode *)))v27)(
                          v22,
                          CVisual::GetHwnd,
                          CWindowNode::GetHwnd);
@@ -428,14 +428,14 @@ LABEL_37:
     if ( v41 == 6 )
     {
       v55 = *((unsigned int *)v6 + 23);
-      v56 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)(v35 + 72) + 88LL);
-      if ( (char *)v56 == (char *)&CInteraction::SupportsInteractionType )
+      v56 = *(__int64 (__fastcall **)(__int64, int, int, char))(*(_QWORD *)(v35 + 72) + 88LL);
+      if ( v56 == CInteraction::SupportsInteractionType )
       {
         v57 = CInteractionProcessor::SupportsInteractionType(v35 + 360, 6, v55, 0);
       }
       else
       {
-        v57 = v56(v35 + 72, 6LL, v55);
+        v57 = ((__int64 (__fastcall *)(__int64, __int64, __int64))v56)(v35 + 72, 6LL, v55);
       }
       if ( !v57 )
       {
@@ -472,14 +472,14 @@ LABEL_56:
       }
     }
     v58 = *((unsigned int *)v6 + 23);
-    v59 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD *)(v35 + 72) + 88LL);
-    if ( (char *)v59 == (char *)&CInteraction::SupportsInteractionType )
+    v59 = *(__int64 (__fastcall **)(__int64, int, int, char))(*(_QWORD *)(v35 + 72) + 88LL);
+    if ( v59 == CInteraction::SupportsInteractionType )
     {
       v60 = CInteractionProcessor::SupportsInteractionType(v35 + 360, v41, v58, 0);
     }
     else
     {
-      v60 = v59(v35 + 72, v41, v58, 0LL);
+      v60 = v59(v35 + 72, v41, v58, 0);
     }
     v43 = v60 != 0;
 LABEL_85:
@@ -828,7 +828,7 @@ LABEL_46:
     *((_QWORD *)&v118 + 1) = 4LL;
     *((_QWORD *)&v119 + 1) = 8LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_HIT_TEST_TREE_WALK_Stop,
       v38,
       4u,

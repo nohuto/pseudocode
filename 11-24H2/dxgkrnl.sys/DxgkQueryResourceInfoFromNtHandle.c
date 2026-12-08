@@ -51,10 +51,8 @@ __int64 __fastcall DxgkQueryResourceInfoFromNtHandle(ULONG64 a1, __int64 a2, __i
   struct DXGDEVICE *v30; // [rsp+78h] [rbp-110h] BYREF
   char v31; // [rsp+80h] [rbp-108h]
   struct DXGDEVICE *v32; // [rsp+88h] [rbp-100h] BYREF
-  __int128 Destination; // [rsp+90h] [rbp-F8h] BYREF
-  __int128 v34; // [rsp+A0h] [rbp-E8h]
-  __int64 v35; // [rsp+B0h] [rbp-D8h]
-  _BYTE v36[160]; // [rsp+C0h] [rbp-C8h] BYREF
+  struct _D3DKMT_QUERYRESOURCEINFOFROMNTHANDLE Destination; // [rsp+90h] [rbp-F8h] BYREF
+  _BYTE v34[160]; // [rsp+C0h] [rbp-C8h] BYREF
 
   v26 = -1;
   v27 = 0LL;
@@ -95,9 +93,7 @@ LABEL_27:
     }
     return 3221225485LL;
   }
-  Destination = 0LL;
-  v34 = 0LL;
-  v35 = 0LL;
+  memset(&Destination, 0, sizeof(Destination));
   v5 = (const volatile void *)a1;
   if ( a1 >= MmUserProbeAddress )
   {
@@ -105,18 +101,18 @@ LABEL_27:
   }
   RtlCopyVolatileMemory(&Destination, v5, 0x20uLL);
   v32 = 0LL;
-  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v25, Destination, Current, &v32);
+  DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v25, Destination.hDevice, Current, &v32);
   v6 = v32;
   if ( !v32 )
   {
-    WdLogSingleEntry2(2LL, (unsigned int)Destination, -1073741811LL);
+    WdLogSingleEntry2(2LL, Destination.hDevice, -1073741811LL);
     WdLogGlobalForLineNumber = 11230;
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Invalid hDevice (0x%I64x) specified, returning 0x%I64x",
-      (unsigned int)Destination,
+      Destination.hDevice,
       -1073741811LL,
       0LL,
       0LL,
@@ -130,15 +126,15 @@ LABEL_27:
   v30 = v32;
   v31 = 0;
   DXGDEVICEACCESSLOCKSHARED::Acquire((DXGDEVICEACCESSLOCKSHARED *)&v30);
-  COREDEVICEACCESS::COREDEVICEACCESS((__int64)v36, (__int64)v6, 0, v7, 0);
-  v8 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v36, 0LL);
+  COREDEVICEACCESS::COREDEVICEACCESS((__int64)v34, (__int64)v6, 0, v7, 0);
+  v8 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v34, 0LL);
   v9 = v8;
   if ( v8 < 0 )
   {
     WdLogSingleEntry2(3LL, (__int64)v6, v8);
     WdLogGlobalForLineNumber = 11244;
 LABEL_56:
-    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v36);
+    COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v34);
     DXGDEVICEACCESSLOCKSHARED::~DXGDEVICEACCESSLOCKSHARED((DXGDEVICEACCESSLOCKSHARED *)&v30);
     ENSURE_DEVICE_DEREFERENCE_NOLOCKS::~ENSURE_DEVICE_DEREFERENCE_NOLOCKS((ENSURE_DEVICE_DEREFERENCE_NOLOCKS *)&v25);
     DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v26);
@@ -149,13 +145,7 @@ LABEL_56:
     return v9;
   }
   Object = 0LL;
-  v10 = ObReferenceObjectByHandle(
-          *((HANDLE *)&Destination + 1),
-          0x20000u,
-          g_pDxgkSharedAllocationObjectType,
-          1,
-          &Object,
-          0LL);
+  v10 = ObReferenceObjectByHandle(Destination.hNtHandle, 0x20000u, g_pDxgkSharedAllocationObjectType, 1, &Object, 0LL);
   v9 = v10;
   v12 = Object;
   if ( v10 != STATUS_OBJECT_TYPE_MISMATCH )
@@ -170,7 +160,7 @@ LABEL_56:
       ObfDereferenceObject(v12);
       if ( v13 < 0 )
       {
-        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v36);
+        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v34);
         if ( v30 && v31 )
         {
           ExReleaseResourceLite(*((PERESOURCE *)v30 + 17));
@@ -193,10 +183,8 @@ LABEL_56:
         {
           *(_BYTE *)MmUserProbeAddress = 0;
         }
-        *(_OWORD *)a1 = Destination;
-        *(_OWORD *)(a1 + 16) = v34;
-        *(_QWORD *)(a1 + 32) = v35;
-        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v36);
+        *(struct _D3DKMT_QUERYRESOURCEINFOFROMNTHANDLE *)a1 = Destination;
+        COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v34);
         if ( v30 && v31 )
         {
           ExReleaseResourceLite(*((PERESOURCE *)v30 + 17));
@@ -217,13 +205,13 @@ LABEL_56:
         return 0LL;
       }
     }
-    WdLogSingleEntry3(3LL, (__int64)v6, *((__int64 *)&Destination + 1), v10);
+    WdLogSingleEntry3(3LL, (__int64)v6, (__int64)Destination.hNtHandle, v10);
     WdLogGlobalForLineNumber = 11271;
     goto LABEL_56;
   }
-  WdLogSingleEntry3(3LL, (__int64)v6, *((__int64 *)&Destination + 1), -1073741788LL);
+  WdLogSingleEntry3(3LL, (__int64)v6, (__int64)Destination.hNtHandle, -1073741788LL);
   WdLogGlobalForLineNumber = 11263;
-  COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v36);
+  COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v34);
   if ( v30 && v31 )
   {
     ExReleaseResourceLite(*((PERESOURCE *)v30 + 17));

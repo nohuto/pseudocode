@@ -67,54 +67,55 @@ __int64 __fastcall GamingPosturePositioner::MakeViewPrimary(
   struct IUnknown *v20; // rdx
   __int64 *SecondaryView; // rax
   __int64 v22; // rcx
-  char v23; // si
-  struct IApplicationView *v24; // rdx
-  HWND v25; // rax
-  __int64 v26; // r15
-  int v27; // eax
+  int v23; // eax
+  _BOOL8 v24; // rsi
+  struct IApplicationView *v25; // rdx
+  HWND v26; // rax
+  __int64 v27; // r15
   int v28; // eax
-  _QWORD *v29; // rdx
-  int v30; // eax
+  int v29; // eax
+  _QWORD *v30; // rdx
+  int v31; // eax
   HWND WindowW; // rax
-  char v32[8]; // [rsp+40h] [rbp-108h] BYREF
+  char v33[8]; // [rsp+40h] [rbp-108h] BYREF
   HWND hWnd; // [rsp+48h] [rbp-100h] BYREF
-  struct IUnknown *v34; // [rsp+50h] [rbp-F8h] BYREF
-  struct IUnknown *v35; // [rsp+58h] [rbp-F0h] BYREF
-  HWND v36[2]; // [rsp+60h] [rbp-E8h] BYREF
+  struct IUnknown *v35; // [rsp+50h] [rbp-F8h] BYREF
+  struct IUnknown *v36; // [rsp+58h] [rbp-F0h] BYREF
+  HWND v37[2]; // [rsp+60h] [rbp-E8h] BYREF
   tagRECT Rect; // [rsp+70h] [rbp-D8h] BYREF
-  __int128 v38; // [rsp+80h] [rbp-C8h] BYREF
-  _QWORD v39[7]; // [rsp+90h] [rbp-B8h] BYREF
-  _QWORD *v40; // [rsp+C8h] [rbp-80h]
-  _QWORD v41[7]; // [rsp+D0h] [rbp-78h] BYREF
-  _QWORD *v42; // [rsp+108h] [rbp-40h]
+  __int128 v39; // [rsp+80h] [rbp-C8h] BYREF
+  _QWORD v40[7]; // [rsp+90h] [rbp-B8h] BYREF
+  _QWORD *v41; // [rsp+C8h] [rbp-80h]
+  _QWORD v42[7]; // [rsp+D0h] [rbp-78h] BYREF
+  _QWORD *v43; // [rsp+108h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+148h] [rbp+0h]
 
   v4 = 0LL;
   hWnd = 0LL;
-  v39[0] = off_1807C8238;
-  v39[1] = &hWnd;
-  v40 = v39;
-  GamingPosturePositioner::LogViewDiagnosticInfo(a2, (__int64)v39);
-  v5 = (__int64)v40;
-  if ( v40 )
+  v40[0] = off_1807C8238;
+  v40[1] = &hWnd;
+  v41 = v40;
+  GamingPosturePositioner::LogViewDiagnosticInfo(a2, (__int64)v40);
+  v5 = (__int64)v41;
+  if ( v41 )
   {
-    v6 = v39;
-    LOBYTE(v6) = v40 != v39;
-    (*(void (__fastcall **)(_QWORD *, _QWORD *))(*v40 + 32LL))(v40, v6);
+    v6 = v40;
+    LOBYTE(v6) = v41 != v40;
+    (*(void (__fastcall **)(_QWORD *, _QWORD *))(*v41 + 32LL))(v41, v6);
   }
-  GamingPosturePositioner::GetRootSwitchableView(v5, (__int64 *)&v34, (__int64)a2);
+  GamingPosturePositioner::GetRootSwitchableView(v5, (__int64 *)&v35, (struct IUnknown *)a2);
   WindowForView = ApplicationViewHelpers::GetWindowForView(
-                    (__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v34,
+                    (__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v35,
                     v7);
-  v36[0] = WindowForView;
+  v37[0] = WindowForView;
   v9 = (struct IUnknown **)((char *)this + 264);
   v10 = (struct IUnknown *)*((_QWORD *)this + 33);
-  if ( v10 && (unsigned int)SHIsSameObject(v34, v10) )
+  if ( v10 && (unsigned int)SHIsSameObject(v35, v10) )
   {
     GamingPosturePositionerTelemetryProvider::RootViewIsAlreadyPrimary<HWND__ * &,HWND__ * &>(
       (__int64 *)&hWnd,
-      (__int64 *)v36);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v34);
+      (__int64 *)v37);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v35);
     return 0LL;
   }
   *((_QWORD *)this + 101) = 0LL;
@@ -131,10 +132,10 @@ __int64 __fastcall GamingPosturePositioner::MakeViewPrimary(
       GamingPosturePositioner::MaximizeWin32View(this, (struct IApplicationView *)a2, (__int64)hWnd);
       goto LABEL_22;
     }
-    GamingPosturePositioner::GetMainMonitor((__int64)this, (__int64 *)&v35);
-    *(_OWORD *)v36 = 0LL;
+    GamingPosturePositioner::GetMainMonitor((__int64)this, (__int64 *)&v36);
+    *(_OWORD *)v37 = 0LL;
     Rect = 0LL;
-    v15 = ((__int64 (__fastcall *)(struct IUnknown *, HWND *))v35->lpVtbl[3].Release)(v35, v36);
+    v15 = ((__int64 (__fastcall *)(struct IUnknown *, HWND *))v36->lpVtbl[3].Release)(v36, v37);
     v16 = retaddr;
     if ( v15 >= 0 )
     {
@@ -142,19 +143,19 @@ __int64 __fastcall GamingPosturePositioner::MakeViewPrimary(
       {
         goto LABEL_21;
       }
-      v38 = 0LL;
+      v39 = 0LL;
       if ( ApplicationViewHelpers::CanResizeWindow((ApplicationViewHelpers *)hWnd, v18) )
       {
-        v38 = *(_OWORD *)v36;
+        v39 = *(_OWORD *)v37;
       }
       else
       {
-        LODWORD(v38) = LODWORD(v36[0]) + (Rect.left + LODWORD(v36[1]) - Rect.right - LODWORD(v36[0])) / 2;
-        DWORD1(v38) = HIDWORD(v36[0]) + (HIDWORD(v36[1]) + Rect.top - Rect.bottom - HIDWORD(v36[0])) / 2;
-        DWORD2(v38) = v38 + Rect.right - Rect.left;
-        HIDWORD(v38) = DWORD1(v38) + Rect.bottom - Rect.top;
+        LODWORD(v39) = LODWORD(v37[0]) + (Rect.left + LODWORD(v37[1]) - Rect.right - LODWORD(v37[0])) / 2;
+        DWORD1(v39) = HIDWORD(v37[0]) + (HIDWORD(v37[1]) + Rect.top - Rect.bottom - HIDWORD(v37[0])) / 2;
+        DWORD2(v39) = v39 + Rect.right - Rect.left;
+        HIDWORD(v39) = DWORD1(v39) + Rect.bottom - Rect.top;
       }
-      if ( *(_OWORD *)&Rect == v38 )
+      if ( *(_OWORD *)&Rect == v39 )
       {
         goto LABEL_21;
       }
@@ -163,7 +164,7 @@ __int64 __fastcall GamingPosturePositioner::MakeViewPrimary(
               *((_QWORD *)this + 30),
               hWnd,
               0LL,
-              &v38,
+              &v39,
               0,
               3,
               1);
@@ -184,7 +185,7 @@ __int64 __fastcall GamingPosturePositioner::MakeViewPrimary(
       (__int64)"pcshell\\twinui\\shellpositioners\\lib\\gamingposturepositioner.cpp",
       (const char *)(unsigned int)v15);
 LABEL_21:
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v35);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v36);
 LABEL_22:
     if ( IsIconic(hWnd) )
     {
@@ -193,68 +194,69 @@ LABEL_22:
   }
 LABEL_24:
   v19 = 1;
-  v35 = 0LL;
+  v36 = 0LL;
   v20 = (struct IUnknown *)*((_QWORD *)this + 34);
-  if ( v20 && (unsigned int)SHIsSameObject(v34, v20) )
+  if ( v20 && (unsigned int)SHIsSameObject(v35, v20) )
   {
     GamingPosturePositionerTelemetryProvider::PromoteSecondaryViewToPrimary((__int64)v13);
     wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 34);
   }
-  if ( GamingPosturePositioner::IsWin32ApplicationView(v13, (struct IApplicationView *)v34)
+  if ( GamingPosturePositioner::IsWin32ApplicationView(v13, (struct IApplicationView *)v35)
     && !GamingPosturePositioner::IsFullScreenWindow(this, WindowForView) )
   {
-    SecondaryView = GamingPosturePositioner::GetSecondaryView((RTL_SRWLOCK *)this, (__int64 *)v36, v34);
+    SecondaryView = GamingPosturePositioner::GetSecondaryView((RTL_SRWLOCK *)this, (__int64 *)v37, v35);
     wil::com_ptr_t<Windows::Internal::Shell::TaskFlow::DataEngine::ISnapSignalData,wil::err_exception_policy>::operator=(
-      (__int64 *)&v35,
+      (__int64 *)&v36,
       SecondaryView);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v36);
-    v4 = (__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v35;
-    if ( v35 )
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v37);
+    v4 = (__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v36;
+    if ( v36 )
     {
-      if ( (unsigned int)SHIsSameObject(v35, *v9) )
+      if ( (unsigned int)SHIsSameObject(v36, *v9) )
       {
         GamingPosturePositionerTelemetryProvider::DemotePrimaryViewToSecondary(v22);
         v19 = 0;
       }
     }
   }
-  v23 = (int)DwmpBeginTransitionRequest(34LL) >= 0;
-  GamingPosturePositioner::ReleasePrimaryView(this, v23, v19);
-  v25 = ApplicationViewHelpers::GetWindowForView(
-          (__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v34,
-          v24);
-  v26 = (__int64)v25;
-  if ( v23 )
+  v23 = DwmpBeginTransitionRequest(34LL);
+  v24 = v23 >= 0;
+  GamingPosturePositioner::ReleasePrimaryView(this, v23 >= 0, v19);
+  v26 = ApplicationViewHelpers::GetWindowForView(
+          (__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v35,
+          v25);
+  v27 = (__int64)v26;
+  if ( v24 )
   {
-    if ( v25 )
+    if ( v26 )
     {
-      v27 = DwmpTransitionWindow((__int64)v25, 272760851LL);
-      if ( v27 < 0 )
+      v28 = DwmpTransitionWindow((__int64)v26, 272760851LL);
+      if ( v28 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
           retaddr,
           1285LL,
           (__int64)"pcshell\\twinui\\shellpositioners\\lib\\gamingposturepositioner.cpp",
-          (const char *)(unsigned int)v27);
+          (const char *)(unsigned int)v28);
       }
     }
   }
-  GamingPosturePositioner::SetViewCloaking((struct IApplicationView *)v34, v26, 0);
-  if ( v23 )
+  GamingPosturePositioner::SetViewCloaking((struct IApplicationView *)v35, v27, 0);
+  if ( v24 )
   {
-    v28 = DwmpEndTransitionRequest(34LL);
-    if ( v28 < 0 )
+    v29 = DwmpEndTransitionRequest(34LL);
+    if ( v29 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         1293LL,
         (__int64)"pcshell\\twinui\\shellpositioners\\lib\\gamingposturepositioner.cpp",
-        (const char *)(unsigned int)v28);
+        (const char *)(unsigned int)v29);
     }
   }
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 33,
-    (__int64)v34);
+    v35);
   GamingPosturePositioner::SetInterceptMoveAndSize(this, (__int64)hWnd, 1);
   GamingPosturePositioner::CancelViewFallbackTimer(this);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61466315>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61466315>::GetImpl'::`2'::impl) )
@@ -263,37 +265,37 @@ LABEL_24:
   }
   if ( v4 )
   {
-    v36[0] = 0LL;
-    v41[0] = off_1807C8208;
-    v41[1] = v36;
-    v42 = v41;
-    GamingPosturePositioner::LogViewDiagnosticInfo(v4, (__int64)v41);
-    if ( v42 )
+    v37[0] = 0LL;
+    v42[0] = off_1807C8208;
+    v42[1] = v37;
+    v43 = v42;
+    GamingPosturePositioner::LogViewDiagnosticInfo(v4, (__int64)v42);
+    if ( v43 )
     {
-      v29 = v41;
-      LOBYTE(v29) = v42 != v41;
-      (*(void (__fastcall **)(_QWORD *, _QWORD *))(*v42 + 32LL))(v42, v29);
+      v30 = v42;
+      LOBYTE(v30) = v43 != v42;
+      (*(void (__fastcall **)(_QWORD *, _QWORD *))(*v43 + 32LL))(v43, v30);
     }
-    GamingPosturePositioner::SetViewCloaking((struct IApplicationView *)v4, (__int64)v36[0], 0);
+    GamingPosturePositioner::SetViewCloaking((struct IApplicationView *)v4, (__int64)v37[0], 0);
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 34,
-      (__int64)v4);
+      (IUnknown *)v4);
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61389890>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61389890>::GetImpl'::`2'::impl) )
   {
-    v30 = ((__int64 (__fastcall *)(struct IUnknown *, __int64, __int64))(*v9)->lpVtbl[19].AddRef)(*v9, 512LL, 512LL);
-    if ( v30 < 0 )
+    v31 = ((__int64 (__fastcall *)(struct IUnknown *, __int64, __int64))(*v9)->lpVtbl[19].AddRef)(*v9, 512LL, 512LL);
+    if ( v31 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         1319LL,
         (__int64)"pcshell\\twinui\\shellpositioners\\lib\\gamingposturepositioner.cpp",
-        (const char *)(unsigned int)v30);
+        (const char *)(unsigned int)v31);
     }
   }
   if ( GamingPosturePositioner::IsGamingAppView(this, (struct IApplicationView *)a2) )
   {
-    v32[0] = 0;
+    v33[0] = 0;
     if ( !*((_BYTE *)this + 793) )
     {
       WindowW = FindWindowW(L"Shell_TrayWnd", 0LL);
@@ -301,12 +303,12 @@ LABEL_24:
       {
         PostMessageW(WindowW, 0x5DAu, 0LL, 0LL);
         *((_BYTE *)this + 793) = 1;
-        v32[0] = 1;
+        v33[0] = 1;
       }
     }
-    GamingPosturePositionerTelemetryProvider::MadeGamingHomeAppViewPrimary<HWND__ * &,bool &>((__int64 *)&hWnd, v32);
+    GamingPosturePositionerTelemetryProvider::MadeGamingHomeAppViewPrimary<HWND__ * &,bool &>((__int64 *)&hWnd, v33);
   }
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v36);
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v35);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v34);
   return 0LL;
 }

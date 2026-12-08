@@ -38,7 +38,7 @@ __int64 __fastcall COpenSearchLocationCreator::_FinalizeLocation(COpenSearchLoca
   {
     *(_QWORD *)pulRet = 0LL;
     String = INamedPropertyStore_GetString(
-               *((__int64 **)this + 4),
+               *((struct INamedPropertyStore **)this + 4),
                (__int64)L"OpenSearchQueryTemplate",
                (PWSTR *)pulRet);
     if ( String >= 0 && **(_WORD **)pulRet )
@@ -50,7 +50,7 @@ __int64 __fastcall COpenSearchLocationCreator::_FinalizeLocation(COpenSearchLoca
     {
       *(_QWORD *)pulRet = 0LL;
       String = INamedPropertyStore_GetString(
-                 *((__int64 **)this + 4),
+                 *((struct INamedPropertyStore **)this + 4),
                  (__int64)L"OpenSearchListTemplate",
                  (PWSTR *)pulRet);
       if ( String >= 0 && **(_WORD **)pulRet )

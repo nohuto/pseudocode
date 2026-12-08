@@ -37,7 +37,7 @@ void __fastcall ndisSortNetBufferLists(struct _NDIS_NBL_RCV_TRACKER *a1)
   _DWORD *v16; // rcx
   unsigned __int16 v17; // r12
   unsigned __int64 v18; // r11
-  __int64 v19; // rax
+  struct _NDIS_FILTER_BLOCK *v19; // rax
   __int64 v20; // rax
   __int64 v21; // rcx
   unsigned int v22; // r14d
@@ -144,9 +144,9 @@ void __fastcall ndisSortNetBufferLists(struct _NDIS_NBL_RCV_TRACKER *a1)
     }
     v18 = *(_QWORD *)v5;
     *(_QWORD *)v5 = 0LL;
-    v19 = *(_QWORD *)a1;
+    v19 = *(struct _NDIS_FILTER_BLOCK **)a1;
     LowLimit = v18;
-    if ( *(_DWORD *)(v19 + 464) )
+    if ( LODWORD(v19->NextSendNetBufferListsCompleteHandler) )
     {
       v17 = *((_WORD *)v5 + 100);
       v27 = 1;
@@ -540,7 +540,7 @@ LABEL_53:
             v53 = Size;
           }
           if ( KeExpandKernelStackAndCalloutEx(
-                 ndisDataPathExpandStackCallback<3,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
+                 (PEXPAND_STACK_CALLOUT)ndisDataPathExpandStackCallback<3,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
                  Parameter,
                  v53,
                  0,

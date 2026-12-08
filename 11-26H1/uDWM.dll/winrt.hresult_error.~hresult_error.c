@@ -12,10 +12,10 @@
 
 void __fastcall winrt::hresult_error::~hresult_error(OLECHAR **this)
 {
-  __int64 *v2; // rcx
+  struct IUnknown *v2; // rcx
 
-  v2 = (__int64 *)(this + 2);
-  if ( *v2 )
+  v2 = (struct IUnknown *)(this + 2);
+  if ( v2->lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(v2);
   }

@@ -21,7 +21,7 @@ __int64 RtlpInitRandomExVector()
   {
     RtlRaiseStatus(v0);
   }
-  LODWORD(v1) = dword_1801E04E8 ^ ProcessInformation;
+  LODWORD(v1) = LdrSystemDllInitBlock.RngData ^ ProcessInformation;
   for ( i = 0LL; i != 128; ++i )
   {
     v1 = (2147483629 * (unsigned __int64)(unsigned int)v1 + 2147483587) % 0x7FFFFFFF;

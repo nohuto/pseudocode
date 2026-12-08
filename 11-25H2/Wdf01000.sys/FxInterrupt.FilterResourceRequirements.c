@@ -25,7 +25,7 @@ void __fastcall FxInterrupt::FilterResourceRequirements(
   {
     IoResourceDescriptor->ShareDisposition = 1;
   }
-  if ( unk_1400C7E80 && this->m_SetPolicy )
+  if ( FxLibraryGlobals.IoConnectInterruptEx && this->m_SetPolicy )
   {
     Flags = IoResourceDescriptor->Flags;
     if ( (Flags & 4) == 0 )

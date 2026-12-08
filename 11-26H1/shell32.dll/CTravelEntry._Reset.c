@@ -33,8 +33,8 @@ void __fastcall CTravelEntry::_Reset(CTravelEntry *this)
     GlobalFree(v4);
     *((_QWORD *)this + 8) = 0LL;
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
   v5 = (void *)*((_QWORD *)this + 10);
   *((_QWORD *)this + 9) = 0LL;
   *((_DWORD *)this + 9) = 0;

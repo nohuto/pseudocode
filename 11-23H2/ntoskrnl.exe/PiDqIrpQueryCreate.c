@@ -26,19 +26,19 @@
  *     PsGetCurrentThreadProcessId
  */
 
-__int64 __fastcall PiDqIrpQueryCreate(_QWORD *a1)
+__int64 __fastcall PiDqIrpQueryCreate(IRP *a1)
 {
   IRP *v1; // r13
-  __int64 v2; // r14
-  KSPIN_LOCK v3; // rsi
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // r14
+  KSPIN_LOCK FsContext2; // rsi
   char v4; // r15
   const GUID *v5; // r12
-  __int64 *v6; // rdi
+  __int64 *p_AssociatedIrp; // rdi
   struct _KTHREAD *CurrentThread; // rax
   int v8; // eax
   int v9; // eax
   int ValidateQueryData; // edi
-  unsigned int v11; // r8d
+  unsigned int Length; // r8d
   struct _KTHREAD *v12; // rax
   _DWORD *v13; // r14
   PVOID v15; // r13
@@ -64,7 +64,7 @@ __int64 __fastcall PiDqIrpQueryCreate(_QWORD *a1)
   unsigned int v35; // eax
   PVOID Pool2; // rax
   unsigned int v37; // ecx
-  PVOID v38; // r8
+  struct _IO_STACK_LOCATION *v38; // r8
   _WORD *v39; // rdx
   __int64 v40; // [rsp+20h] [rbp-128h]
   __int64 v41; // [rsp+20h] [rbp-128h]
@@ -78,8 +78,8 @@ __int64 __fastcall PiDqIrpQueryCreate(_QWORD *a1)
   PVOID v49; // [rsp+90h] [rbp-B8h]
   unsigned int v50; // [rsp+98h] [rbp-B0h] BYREF
   PVOID v51; // [rsp+A0h] [rbp-A8h]
-  __int64 v52; // [rsp+A8h] [rbp-A0h]
-  PVOID v53; // [rsp+B0h] [rbp-98h]
+  struct _IO_STACK_LOCATION *v52; // [rsp+A8h] [rbp-A0h]
+  struct _IO_STACK_LOCATION *v53; // [rsp+B0h] [rbp-98h]
   const wchar_t *v54; // [rsp+B8h] [rbp-90h]
   const GUID *v55; // [rsp+C0h] [rbp-88h]
   IRP *v56; // [rsp+C8h] [rbp-80h]
@@ -91,15 +91,15 @@ __int64 __fastcall PiDqIrpQueryCreate(_QWORD *a1)
   __int128 v62; // [rsp+F8h] [rbp-50h] BYREF
   GUID ActivityId; // [rsp+108h] [rbp-40h] BYREF
 
-  v1 = (IRP *)a1;
-  v56 = (IRP *)a1;
+  v1 = a1;
+  v56 = a1;
   v48 = a1;
-  v2 = a1[23];
-  v52 = v2;
-  v53 = (PVOID)v2;
-  v3 = *(_QWORD *)(*(_QWORD *)(v2 + 48) + 32LL);
-  v57 = (const wchar_t *)v3;
-  v61 = v3;
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
+  v52 = CurrentStackLocation;
+  v53 = CurrentStackLocation;
+  FsContext2 = (KSPIN_LOCK)CurrentStackLocation->FileObject->FsContext2;
+  v57 = (const wchar_t *)FsContext2;
+  v61 = FsContext2;
   v4 = 0;
   v5 = 0LL;
   v55 = 0LL;
@@ -108,60 +108,64 @@ __int64 __fastcall PiDqIrpQueryCreate(_QWORD *a1)
   v47 = 0;
   v50 = 0;
   v62 = 0LL;
-  if ( !v3 )
+  if ( !FsContext2 )
   {
     ValidateQueryData = -1073741637;
     goto LABEL_17;
   }
-  v6 = a1 + 3;
-  v60 = a1 + 3;
-  if ( !a1[3] )
+  p_AssociatedIrp = (__int64 *)&a1->AssociatedIrp;
+  v60 = (__int64 *)&a1->AssociatedIrp;
+  if ( !a1->AssociatedIrp.MasterIrp )
   {
     ValidateQueryData = -1073741811;
     goto LABEL_17;
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  BugCheckParameter2 = v3 + 64;
-  ExAcquirePushLockExclusiveEx((PULONG_PTR)(v3 + 64), 0);
-  v58 = (_DWORD *)(v3 + 216);
-  v8 = *(_DWORD *)(v3 + 216);
+  BugCheckParameter2 = FsContext2 + 64;
+  ExAcquirePushLockExclusiveEx((PULONG_PTR)(FsContext2 + 64), 0);
+  v58 = (_DWORD *)(FsContext2 + 216);
+  v8 = *(_DWORD *)(FsContext2 + 216);
   if ( (v8 & 8) != 0 )
   {
     ValidateQueryData = -1073741536;
     goto LABEL_13;
   }
-  if ( (v8 & 0x10) != 0 || (v9 = v8 | 0x10, *(_DWORD *)(v3 + 216) = v9, v4 = 1, NumberOfBytes_4 = 1, (v9 & 4) != 0) )
+  if ( (v8 & 0x10) != 0
+    || (v9 = v8 | 0x10, *(_DWORD *)(FsContext2 + 216) = v9, v4 = 1, NumberOfBytes_4 = 1, (v9 & 4) != 0) )
   {
     ValidateQueryData = -1073741637;
     goto LABEL_13;
   }
-  if ( *(_DWORD *)(v2 + 8) < 0x10u )
+  if ( CurrentStackLocation->Parameters.Read.Length < 0x10 )
   {
     ValidateQueryData = -1073741789;
     goto LABEL_13;
   }
-  ValidateQueryData = MesDecodeBufferHandleCreate(*v6, *(unsigned int *)(v2 + 16), v3 + 16);
+  ValidateQueryData = MesDecodeBufferHandleCreate(
+                        *p_AssociatedIrp,
+                        CurrentStackLocation->Parameters.Create.Options,
+                        FsContext2 + 16);
   if ( ValidateQueryData < 0 )
   {
     goto LABEL_13;
   }
   LODWORD(v40) = 0;
   NdrMesTypeDecode3(
-    *(_QWORD *)(v3 + 16),
+    *(_QWORD *)(FsContext2 + 16),
     (__int64)"TP 3\a",
     (__int64)&off_140001B48,
     (__int64)&off_140C02F40,
     v40,
-    v3 + 24);
-  ValidateQueryData = PiDqQueryValidateQueryData(*(_QWORD *)(v3 + 24));
+    FsContext2 + 24);
+  ValidateQueryData = PiDqQueryValidateQueryData(*(_QWORD *)(FsContext2 + 24));
   if ( ValidateQueryData < 0 )
   {
     goto LABEL_13;
   }
-  if ( !PnpIsNullGuid(*(void **)(v3 + 24)) )
+  if ( !PnpIsNullGuid(*(void **)(FsContext2 + 24)) )
   {
-    ActivityId = *(GUID *)*(_QWORD *)(v3 + 24);
+    ActivityId = *(GUID *)*(_QWORD *)(FsContext2 + 24);
     v5 = IoSetActivityIdThread(&ActivityId);
     v55 = v5;
     v42 = 1;
@@ -176,7 +180,7 @@ __int64 __fastcall PiDqIrpQueryCreate(_QWORD *a1)
     v16 = 0LL;
     v51 = 0LL;
     v48 = 0LL;
-    v17 = *(_QWORD *)(v3 + 24);
+    v17 = *(_QWORD *)(FsContext2 + 24);
     if ( (int)PiDqConvertObjectTypeToString(*(_DWORD *)(v17 + 16), &v57) < 0 )
     {
       goto LABEL_86;
@@ -212,7 +216,7 @@ LABEL_40:
     }
     if ( v19 == 1 )
     {
-      v53 = *(PVOID *)(v17 + 24);
+      v53 = *(struct _IO_STACK_LOCATION **)(v17 + 24);
     }
     else if ( v19 == 2 )
     {
@@ -229,7 +233,7 @@ LABEL_40:
       }
       memmove(Pool2, *(const void **)(v17 + 32), 2LL * *(unsigned int *)(v17 + 24));
       v37 = *(_DWORD *)(v17 + 24) - 2;
-      v38 = v48;
+      v38 = (struct _IO_STACK_LOCATION *)v48;
       if ( *(_DWORD *)(v17 + 24) != 2 )
       {
         v39 = (char *)v48 + 2 * v37;
@@ -384,7 +388,7 @@ LABEL_68:
                 (__int64)v57,
                 v34,
                 (const GUID *)v17,
-                v3,
+                FsContext2,
                 v41,
                 v57,
                 v54,
@@ -432,21 +436,21 @@ LABEL_84:
   }
 LABEL_12:
   *v58 |= 4u;
-  v2 = v52;
+  CurrentStackLocation = v52;
   v4 = NumberOfBytes_4;
 LABEL_13:
   ExReleasePushLockEx((_QWORD *)BugCheckParameter2, 0LL);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
   if ( ValidateQueryData >= 0 )
   {
-    v11 = *(_DWORD *)(v2 + 8);
-    if ( v11 <= 0x10 )
+    Length = CurrentStackLocation->Parameters.Read.Length;
+    if ( Length <= 0x10 )
     {
       v47 = 16;
     }
     else
     {
-      ValidateQueryData = PiDqQuerySerializeActionQueue(v3, *v60, v11, (int *)&v47, &v50);
+      ValidateQueryData = PiDqQuerySerializeActionQueue(FsContext2, *v60, Length, (int *)&v47, &v50);
     }
   }
   v1 = v56;
@@ -455,20 +459,20 @@ LABEL_17:
   {
     v12 = KeGetCurrentThread();
     --v12->KernelApcDisable;
-    ExAcquirePushLockExclusiveEx((PULONG_PTR)(v3 + 64), 0);
+    ExAcquirePushLockExclusiveEx((PULONG_PTR)(FsContext2 + 64), 0);
     if ( ValidateQueryData < 0 )
     {
-      v13 = (_DWORD *)(v3 + 216);
-      *(_DWORD *)(v3 + 216) |= 1u;
-      PiDqQueryFreeActiveData(v3);
+      v13 = (_DWORD *)(FsContext2 + 216);
+      *(_DWORD *)(FsContext2 + 216) |= 1u;
+      PiDqQueryFreeActiveData(FsContext2);
     }
     else
     {
-      PiDqQueryGetNextIoctlInfo(v3, *(_DWORD *)(v2 + 8), v50, &v62);
+      PiDqQueryGetNextIoctlInfo(FsContext2, CurrentStackLocation->Parameters.Read.Length, v50, &v62);
       v13 = (_DWORD *)(v61 + 216);
     }
     *v13 &= ~0x10u;
-    ExReleasePushLockEx((_QWORD *)(v3 + 64), 0LL);
+    ExReleasePushLockEx((_QWORD *)(FsContext2 + 64), 0LL);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
   }
   PiDqIrpComplete(v1, ValidateQueryData, v47, &v62);

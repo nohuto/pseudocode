@@ -24,7 +24,7 @@ __int64 __fastcall InterfaceProfileKnobCollection::Open(PDRIVER_OBJECT **this, A
 {
   void **v3; // r14
   __int64 result; // rax
-  int *v7; // rdi
+  struct _GUID *v7; // rdi
   _BYTE *v8; // r13
   wchar_t *v9; // rax
   __int64 v10; // rcx
@@ -61,7 +61,7 @@ __int64 __fastcall InterfaceProfileKnobCollection::Open(PDRIVER_OBJECT **this, A
     return result;
   }
   *((_BYTE *)v3 + 16) = 0;
-  v7 = (int *)this[3] + 3;
+  v7 = (struct _GUID *)((char *)this[3] + 12);
   Handle = 0LL;
   v8 = v3 + 2;
   v33 = (__int64)v7;
@@ -98,7 +98,7 @@ __int64 __fastcall InterfaceProfileKnobCollection::Open(PDRIVER_OBJECT **this, A
     *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
     v12 = ZwOpenKey(&KeyHandle, KEY_QUERY_VALUE, &ObjectAttributes);
     Handle = KeyHandle;
-    v7 = (int *)v33;
+    v7 = (struct _GUID *)v33;
   }
   if ( v12 == -1073741772 )
   {

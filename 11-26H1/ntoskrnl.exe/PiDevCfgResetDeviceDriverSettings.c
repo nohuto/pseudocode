@@ -77,7 +77,7 @@ __int64 __fastcall PiDevCfgResetDeviceDriverSettings(__int64 a1, __int64 a2, _QW
       1u,
       *(void **)(a2 + 16),
       0LL,
-      *((_DWORD **)&off_140FD7E40 + v7++),
+      *((const DEVPROPKEY **)&off_140FD7E40 + v7++),
       0,
       0LL,
       0,

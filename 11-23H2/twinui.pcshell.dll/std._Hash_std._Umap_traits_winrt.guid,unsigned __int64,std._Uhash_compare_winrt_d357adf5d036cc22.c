@@ -12,12 +12,12 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall std::_Hash<std::_Umap_traits<winrt::guid,unsigned __int64,std::_Uhash_compare<winrt::guid,std::hash<winrt::guid>,std::equal_to<winrt::guid>>,std::allocator<std::pair<winrt::guid const,unsigned __int64>>,0>>::_Hash<std::_Umap_traits<winrt::guid,unsigned __int64,std::_Uhash_compare<winrt::guid,std::hash<winrt::guid>,std::equal_to<winrt::guid>>,std::allocator<std::pair<winrt::guid const,unsigned __int64>>,0>>(
         __int64 a1,
-        _DWORD *a2)
+        GUID *a2)
 {
   __int64 size_of; // rax
   _QWORD *v4; // rax
 
-  *(_DWORD *)a1 = *a2;
+  *(_DWORD *)a1 = a2->Data1;
   *(_QWORD *)(a1 + 8) = 0LL;
   *(_QWORD *)(a1 + 16) = 0LL;
   size_of = std::_Get_size_of_n<40>(1uLL);

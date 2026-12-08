@@ -14,13 +14,13 @@
  *     NtfsUserDataAccessExceptionFilter
  */
 
-void __fastcall NtfsFillMdl(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4, unsigned __int8 a5)
+void __fastcall NtfsFillMdl(__int64 a1, PMDL a2, unsigned int a3, unsigned int a4, unsigned __int8 a5)
 {
   __int64 v5; // r12
   size_t v6; // r14
   __int64 v9; // r13
   unsigned int v10; // edi
-  char *v11; // r9
+  char *MappedSystemVa; // r9
   ULONG v12; // eax
   PVOID v13; // rax
   size_t v14; // r8
@@ -32,23 +32,23 @@ void __fastcall NtfsFillMdl(__int64 a1, __int64 a2, unsigned int a3, unsigned in
   v9 = *(_QWORD *)(a1 + 96);
   memset(v16, 0, sizeof(v16));
   v10 = v6;
-  if ( (*(_BYTE *)(a2 + 10) & 5) != 0 )
+  if ( (a2->MdlFlags & 5) != 0 )
   {
-    v11 = *(char **)(a2 + 24);
+    MappedSystemVa = (char *)a2->MappedSystemVa;
   }
   else
   {
-    v11 = (char *)MmMapLockedPagesSpecifyCache((PMDL)a2, 0, MmCached, 0LL, 0, 0x40000010u);
+    MappedSystemVa = (char *)MmMapLockedPagesSpecifyCache(a2, 0, MmCached, 0LL, 0, 0x40000010u);
   }
-  if ( v11 )
+  if ( MappedSystemVa )
   {
     if ( (*(_DWORD *)(a1 + 12) & 0x10000000) != 0 )
     {
-      HviFillMemory((__int64)&v11[v5], v6, a5);
+      HviFillMemory((__int64)&MappedSystemVa[v5], v6, a5);
     }
     else
     {
-      memset(&v11[v5], a5, v6);
+      memset(&MappedSystemVa[v5], a5, v6);
     }
   }
   else
@@ -64,14 +64,14 @@ void __fastcall NtfsFillMdl(__int64 a1, __int64 a2, unsigned int a3, unsigned in
       {
         v12 = 4096;
       }
-      v13 = NtfsReservedMapBuffer(v9 + 5384, (_MDL *)a2, (_MDL *)v16, v6 + v5 - v10, v12);
+      v13 = NtfsReservedMapBuffer(v9 + 5384, a2, (_MDL *)v16, v6 + v5 - v10, v12);
       v14 = v10;
       if ( v10 > 0x1000 )
       {
         v14 = 4096LL;
       }
       memset(v13, a5, v14);
-      NtfsReservedUnmapBuffer(v9 + 5384, (__int64)v16);
+      NtfsReservedUnmapBuffer(v9 + 5384, (_MDL *)v16);
       v15 = v10;
       v10 -= 4096;
       if ( v15 < 0x1000 )

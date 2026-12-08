@@ -50,7 +50,7 @@ ITEMIDLIST *__fastcall GetPinnablePidl(ITEMIDLIST *a1, _OWORD *a2, __int128 *a3)
   }
   if ( punk )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&punk);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&punk);
   }
   return a1;
 }

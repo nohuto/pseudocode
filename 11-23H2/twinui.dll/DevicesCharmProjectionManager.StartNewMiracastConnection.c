@@ -39,12 +39,12 @@ __int64 __fastcall DevicesCharmProjectionManager::StartNewMiracastConnection(
   }
   EnterCriticalSection(&DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock);
   v13 = &DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x2Au,
       (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids,
       (const wchar_t *)a2,
@@ -82,11 +82,11 @@ __int64 __fastcall DevicesCharmProjectionManager::StartNewMiracastConnection(
   Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v13);
   if ( v8 >= 0 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x2Bu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x2Bu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     v14 = 0LL;
     AcquireSRWLockExclusive((PSRWLOCK)this + 8);

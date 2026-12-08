@@ -52,7 +52,7 @@ void __fastcall Icmpv4HandleRouterSolicitation(__int64 a1, __int64 *a2)
   v20 = v8;
   if ( *(_DWORD *)v3 != in4addr_any )
   {
-    ScopeId = IppGetScopeId((unsigned int *)v7, (__int64)v3);
+    ScopeId = IppGetScopeId((_LIST_ENTRY *)v7, (__int64)v3);
     if ( (int)IppFindNextHopAtDpc(
                 *v7,
                 v3,

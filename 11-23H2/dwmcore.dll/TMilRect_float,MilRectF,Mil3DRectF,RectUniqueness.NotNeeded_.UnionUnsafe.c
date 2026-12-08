@@ -42,21 +42,23 @@
  *     <none>
  */
 
-char __fastcall TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(float *a1, float *a2)
+char __fastcall TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+        _EVENT_DATA_DESCRIPTOR *a1,
+        _EVENT_DATA_DESCRIPTOR *a2)
 {
   int v2; // eax
   BOOL v3; // r8d
   float *v4; // r9
   float v5; // xmm1_4
-  float v6; // xmm0_4
-  float v7; // xmm0_4
+  ULONG Size; // xmm0_4
+  ULONG Reserved; // xmm0_4
   char result; // al
 
   v2 = 1;
-  v3 = a1[2] <= *a1 || a1[3] <= a1[1];
-  v4 = a2 + 1;
-  v5 = *a2;
-  if ( a2[2] > *a2 && a2[3] > *v4 )
+  v3 = *(float *)&a1->Size <= *(float *)&a1->Ptr || *(float *)&a1->Reserved <= *((float *)&a1->Ptr + 1);
+  v4 = (float *)&a2->Ptr + 1;
+  v5 = *(float *)&a2->Ptr;
+  if ( *(float *)&a2->Size > *(float *)&a2->Ptr && *(float *)&a2->Reserved > *v4 )
   {
     v2 = 0;
   }
@@ -64,37 +66,37 @@ char __fastcall TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::U
   {
     if ( v2 )
     {
-      *((_QWORD *)a1 + 1) = 0LL;
+      *(_QWORD *)&a1->Size = 0LL;
       result = 0;
-      *(_QWORD *)a1 = 0LL;
+      a1->Ptr = 0LL;
     }
     else
     {
       result = 1;
-      *(_OWORD *)a1 = *(_OWORD *)a2;
+      *a1 = *a2;
     }
   }
   else
   {
     if ( !v2 )
     {
-      if ( *a1 > v5 )
+      if ( *(float *)&a1->Ptr > v5 )
       {
-        *a1 = v5;
+        *(float *)&a1->Ptr = v5;
       }
-      if ( a1[1] > *v4 )
+      if ( *((float *)&a1->Ptr + 1) > *v4 )
       {
-        a1[1] = *v4;
+        *((float *)&a1->Ptr + 1) = *v4;
       }
-      v6 = a2[2];
-      if ( v6 > a1[2] )
+      Size = a2->Size;
+      if ( *(float *)&Size > *(float *)&a1->Size )
       {
-        a1[2] = v6;
+        a1->Size = Size;
       }
-      v7 = a2[3];
-      if ( v7 > a1[3] )
+      Reserved = a2->Reserved;
+      if ( *(float *)&Reserved > *(float *)&a1->Reserved )
       {
-        a1[3] = v7;
+        a1->Reserved = Reserved;
       }
     }
     return 1;

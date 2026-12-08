@@ -46,7 +46,7 @@
 
 __int64 __fastcall ObOpenObjectByNameEx(
         __int64 a1,
-        __int64 a2,
+        POBJECT_TYPE a2,
         char a3,
         __int64 a4,
         int a5,
@@ -57,48 +57,48 @@ __int64 __fastcall ObOpenObjectByNameEx(
   struct _KPRCB *CurrentPrcb; // r14
   _GENERAL_LOOKASIDE *P; // rdi
   PSLIST_ENTRY v14; // rbx
+  int *v15; // r14
   int Information; // edi
   struct _KTHREAD *CurrentThread; // r14
   __int64 Process; // r15
-  _QWORD *v18; // rdi
-  ULONG_PTR v19; // rax
-  int v20; // r14d
+  _QWORD *v19; // rdi
+  ULONG_PTR v20; // rax
+  int v21; // r14d
   _SLIST_ENTRY *Next; // rcx
-  _BYTE *v22; // rdi
+  _BYTE *v23; // rdi
   PVOID *p_Next; // rdi
-  unsigned int v24; // r15d
-  PVOID v25; // rcx
-  char *v26; // rdi
-  __int64 v27; // rax
-  void *v28; // rcx
-  struct _KPRCB *v29; // r8
-  _SLIST_ENTRY *v30; // rdx
-  _GENERAL_LOOKASIDE *v31; // rcx
-  int v32; // edi
-  __int64 v33; // rdi
-  unsigned __int64 v34; // r8
-  _KPROCESS *v35; // rdx
-  signed __int64 v36; // rax
-  signed __int64 v37; // rtt
-  void *v38; // rcx
-  _SLIST_ENTRY *v39; // rcx
-  _SLIST_ENTRY *v40; // r8
-  struct _KPRCB *v41; // rdx
-  _GENERAL_LOOKASIDE *v42; // rcx
-  struct _KPRCB *v43; // rdx
-  _GENERAL_LOOKASIDE *v44; // rcx
-  char *v46; // r15
+  unsigned int v25; // r15d
+  _SINGLE_LIST_ENTRY *v26; // rcx
+  char *v27; // rdi
+  __int64 v28; // rax
+  void *v29; // rcx
+  struct _KPRCB *v30; // r8
+  _SLIST_ENTRY *v31; // rdx
+  _GENERAL_LOOKASIDE *v32; // rcx
+  int v33; // edi
+  __int64 v34; // rdi
+  unsigned __int64 v35; // r8
+  _KPROCESS *v36; // rdx
+  signed __int64 v37; // rax
+  signed __int64 v38; // rtt
+  void *v39; // rcx
+  _SLIST_ENTRY *v40; // rcx
+  _SLIST_ENTRY *v41; // r8
+  struct _KPRCB *v42; // rdx
+  _GENERAL_LOOKASIDE *v43; // rcx
+  struct _KPRCB *v44; // rdx
+  _GENERAL_LOOKASIDE *v45; // rcx
+  char *v47; // r15
   _GENERAL_LOOKASIDE *L; // rdi
   __int64 Size; // rdx
   void *(__fastcall *AllocateEx)(_POOL_TYPE, unsigned __int64, unsigned int, _LOOKASIDE_LIST_EX *); // rax
   __int64 Tag; // r8
   __int64 Type; // rcx
-  __int64 v52; // rax
-  struct _KPRCB *v53; // rax
-  _GENERAL_LOOKASIDE *v54; // r8
-  int v55; // edi
-  __int64 v56; // rax
-  int v57; // [rsp+38h] [rbp-B9h]
+  __int64 v53; // rax
+  struct _KPRCB *v54; // rax
+  _GENERAL_LOOKASIDE *v55; // r8
+  _SINGLE_LIST_ENTRY *v56; // rdi
+  __int64 v57; // rax
   PVOID Object; // [rsp+78h] [rbp-79h] BYREF
   __int64 v59; // [rsp+80h] [rbp-71h] BYREF
   char *v60; // [rsp+88h] [rbp-69h]
@@ -155,24 +155,25 @@ LABEL_4:
   {
     return 3221225626LL;
   }
+  v15 = (int *)&v14[10];
   Information = ObpCaptureObjectCreateInformation(a3, a3, a1, ListEntry, (__int64)&v14[10], 1);
   if ( Information < 0 )
   {
-    v53 = KeGetCurrentPrcb();
-    v54 = v53->PPLookasideList[8].P;
-    ++v54->TotalFrees;
-    if ( LOWORD(v54->ListHead.Alignment) < v54->Depth
-      || (++v54->FreeMisses,
-          v54 = v53->PPLookasideList[8].L,
-          ++v54->TotalFrees,
-          LOWORD(v54->ListHead.Alignment) < v54->Depth) )
+    v54 = KeGetCurrentPrcb();
+    v55 = v54->PPLookasideList[8].P;
+    ++v55->TotalFrees;
+    if ( LOWORD(v55->ListHead.Alignment) < v55->Depth
+      || (++v55->FreeMisses,
+          v55 = v54->PPLookasideList[8].L,
+          ++v55->TotalFrees,
+          LOWORD(v55->ListHead.Alignment) < v55->Depth) )
     {
-      RtlpInterlockedPushEntrySList(&v54->ListHead, v14);
+      RtlpInterlockedPushEntrySList(&v55->ListHead, v14);
     }
     else
     {
-      ++v54->FreeMisses;
-      ((void (__fastcall *)(PSLIST_ENTRY))v54->FreeEx)(v14);
+      ++v55->FreeMisses;
+      ((void (__fastcall *)(PSLIST_ENTRY))v55->FreeEx)(v14);
     }
     return (unsigned int)Information;
   }
@@ -190,13 +191,13 @@ LABEL_4:
       ExAcquirePushLockSharedEx((PULONG_PTR)&CurrentThread[1].WaitBlockList, 0);
       if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 8) != 0 )
       {
-        v18 = (_QWORD *)(*(_QWORD *)((char *)&CurrentThread[1].116 + 4) & 0xFFFFFFFFFFFFFFF8uLL);
-        ObfReferenceObjectWithTag(v18, 'uSeS');
+        v19 = (_QWORD *)(*(_QWORD *)((char *)&CurrentThread[1].116 + 4) & 0xFFFFFFFFFFFFFFF8uLL);
+        ObfReferenceObjectWithTag(v19, 'uSeS');
         LODWORD(v64) = *((_DWORD *)&CurrentThread[1].0 + 1) & 3;
       }
       else
       {
-        v18 = 0LL;
+        v19 = 0LL;
       }
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 0LL, 17LL) != 17 )
       {
@@ -207,77 +208,81 @@ LABEL_4:
     }
     else
     {
-      v18 = 0LL;
+      v19 = 0LL;
     }
-    v63 = v18;
-    v19 = PsReferencePrimaryTokenWithTag(Process, 0x75536553u);
-    *((_QWORD *)&v64 + 1) = v19;
+    v63 = v19;
+    v20 = PsReferencePrimaryTokenWithTag(Process, 0x75536553u);
+    *((_QWORD *)&v64 + 1) = v20;
     if ( HIDWORD(NlsMbOemCodePageTag) )
     {
-      if ( v19 )
+      if ( v20 )
       {
-        _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(v19 + 1144) + 284LL));
+        _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(v20 + 1144) + 284LL));
         if ( *((_QWORD *)&v64 + 1) == SepTokenLeakToken )
         {
           __debugbreak();
         }
-        v18 = v63;
+        v19 = v63;
       }
-      if ( v18 )
+      if ( v19 )
       {
-        _InterlockedIncrement((volatile signed __int32 *)(v18[143] + 284LL));
+        _InterlockedIncrement((volatile signed __int32 *)(v19[143] + 284LL));
         if ( v63 == (_QWORD *)SepTokenLeakToken )
         {
           __debugbreak();
         }
       }
     }
-    v20 = SepCreateAccessStateFromSubjectContext(&v63, v14, &v14[14].Next, a5, (_DWORD *)(a2 + 76));
-    if ( v20 < 0 )
+    v21 = SepCreateAccessStateFromSubjectContext(&v63, v14, &v14[14].Next, a5, &a2->TypeInfo.GenericMapping.GenericRead);
+    if ( v21 < 0 )
     {
       goto LABEL_35;
     }
     a4 = (__int64)v14;
+    v15 = (int *)&v14[10];
   }
   Next = v14[12].Next;
   if ( Next )
   {
     *(_QWORD *)(a4 + 64) = Next;
   }
-  v22 = *(_BYTE **)(a4 + 64);
-  if ( !v22 )
+  v23 = *(_BYTE **)(a4 + 64);
+  if ( !v23 )
   {
     goto LABEL_16;
   }
   if ( RtlValidSecurityDescriptor(*(PSECURITY_DESCRIPTOR *)(a4 + 64)) )
   {
-    if ( (v22[2] & 0x10) != 0 && (*(_DWORD *)(a4 + 20) & 0x1000000) == 0 )
+    if ( (v23[2] & 0x10) != 0 && (*(_DWORD *)(a4 + 20) & 0x1000000) == 0 )
     {
-      *(_DWORD *)(a4 + 16) |= SeObjectCreateSaclAccessBits(v22);
+      *(_DWORD *)(a4 + 16) |= SeObjectCreateSaclAccessBits(v23);
     }
 LABEL_16:
     p_Next = (PVOID *)&v14[28].Next;
-    v24 = 0;
-    v20 = ObpLookupObjectName(
+    v25 = 0;
+    v21 = ObpLookupObjectName(
             *((_QWORD *)&v14[10].Next + 1),
+            (UNICODE_STRING *)ListEntry,
+            *v15,
+            (__int64)a2,
             a3,
             a6,
             *((_QWORD *)&v14[12].Next + 1),
             0LL,
             Silo,
-            a4,
-            (__int64)&v14[28],
-            (__int64)&v71,
-            (__int64)&Object);
-    if ( v20 >= 0 )
+            (struct _ACCESS_STATE *)a4,
+            &v14[28].Next,
+            (int *)&v71,
+            (__int64 *)&Object);
+    if ( v21 >= 0 )
     {
       if ( *p_Next )
       {
-        v46 = (char *)Object - 48;
+        v47 = (char *)Object - 48;
         v60 = (char *)Object - 48;
         ObfReferenceObject(Object);
-        _InterlockedIncrement((volatile signed __int32 *)&v46[-ObpInfoMaskToOffset[v46[26] & 3] + 24]);
-        v24 = 0;
+        _InterlockedIncrement((volatile signed __int32 *)&v47[-ObpInfoMaskToOffset[v47[26] & 3] + 24]);
+        v25 = 0;
       }
       if ( *p_Next )
       {
@@ -291,182 +296,181 @@ LABEL_16:
         BYTE5(v14[29].Next) = 0;
         KeLeaveCriticalRegion();
       }
-      v25 = Object;
-      v26 = (char *)Object - 48;
+      v26 = (_SINGLE_LIST_ENTRY *)Object;
+      v27 = (char *)Object - 48;
       if ( (*((char *)Object - 21) & 1) != 0 )
       {
-        v27 = *((_QWORD *)v26 + 4);
-        if ( v27 )
+        v28 = *((_QWORD *)v27 + 4);
+        if ( v28 )
         {
-          v28 = *(void **)(v27 + 32);
-          if ( v28 )
+          v29 = *(void **)(v28 + 32);
+          if ( v29 )
           {
-            SeReleaseSecurityDescriptor(v28, *(_BYTE *)(v27 + 16), 1);
-            *(_QWORD *)(*((_QWORD *)v26 + 4) + 32LL) = 0LL;
+            SeReleaseSecurityDescriptor(v29, *(_BYTE *)(v28 + 16), 1);
+            *(_QWORD *)(*((_QWORD *)v27 + 4) + 32LL) = 0LL;
           }
-          v29 = KeGetCurrentPrcb();
-          v30 = (_SLIST_ENTRY *)*((_QWORD *)v26 + 4);
-          v31 = v29->PPLookasideList[4].P;
-          ++v31->TotalFrees;
-          if ( LOWORD(v31->ListHead.Alignment) < v31->Depth
-            || (++v31->FreeMisses,
-                v31 = v29->PPLookasideList[4].L,
-                ++v31->TotalFrees,
-                LOWORD(v31->ListHead.Alignment) < v31->Depth) )
+          v30 = KeGetCurrentPrcb();
+          v31 = (_SLIST_ENTRY *)*((_QWORD *)v27 + 4);
+          v32 = v30->PPLookasideList[4].P;
+          ++v32->TotalFrees;
+          if ( LOWORD(v32->ListHead.Alignment) < v32->Depth
+            || (++v32->FreeMisses,
+                v32 = v30->PPLookasideList[4].L,
+                ++v32->TotalFrees,
+                LOWORD(v32->ListHead.Alignment) < v32->Depth) )
           {
-            RtlpInterlockedPushEntrySList(&v31->ListHead, v30);
+            RtlpInterlockedPushEntrySList(&v32->ListHead, v31);
           }
           else
           {
-            ++v31->FreeMisses;
-            ((void (__fastcall *)(_SLIST_ENTRY *))v31->FreeEx)(v30);
+            ++v32->FreeMisses;
+            ((void (__fastcall *)(_SLIST_ENTRY *))v32->FreeEx)(v31);
           }
-          *((_QWORD *)v26 + 4) = 0LL;
-          v25 = Object;
+          *((_QWORD *)v27 + 4) = 0LL;
+          v26 = (_SINGLE_LIST_ENTRY *)Object;
         }
       }
       else
       {
-        v24 = 1;
+        v25 = 1;
       }
-      if ( (*(_DWORD *)(ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ (unsigned __int8)v26[24] ^ (unsigned __int64)BYTE1(v26)]
+      if ( (*(_DWORD *)(ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ (unsigned __int8)v27[24] ^ (unsigned __int64)BYTE1(v27)]
                       + 72) & (__int64)v14[10].Next) != 0 )
       {
-        PsDereferenceSiloContext(v25);
-        v20 = -1073741811;
+        PsDereferenceSiloContext(v26);
+        v21 = -1073741811;
       }
       else
       {
         if ( SepLearningModeTokenCount )
         {
           *((_QWORD *)&v68 + 1) = ListEntry;
-          *(_QWORD *)&v68 = a2 + 16;
+          *(_QWORD *)&v68 = &a2->Name;
           *(_QWORD *)&v69 = *((_QWORD *)&v14[10].Next + 1);
           SeSetLearningModeObjectInformation((__int64)&v67);
-          v25 = Object;
+          v26 = (_SINGLE_LIST_ENTRY *)Object;
         }
         if ( ObpTraceFlags )
         {
-          v55 = (_DWORD)v25 - 48;
-          ObpPushStackInfo((_DWORD)v25 - 48);
-          ObpPushStackInfo(v55);
-          v25 = Object;
+          v56 = v26 - 6;
+          ObpPushStackInfo(v26 - 6, 0, 1, 1953261124);
+          ObpPushStackInfo(v56, 1, 1, 1850237519);
+          v26 = (_SINGLE_LIST_ENTRY *)Object;
         }
-        LOBYTE(v57) = a3;
-        v32 = ObpCreateHandle(v24, v25, 0LL, a4, 0, v14[10].Next, v57, 0LL, v71, 0LL, &v59);
-        if ( v32 < 0 )
+        v33 = ObpCreateHandle(v25, (char *)v26, 0, a4, 0, (unsigned int)v14[10].Next, a3, 0LL, v71, 0LL, &v59);
+        if ( v33 < 0 )
         {
           ObfDereferenceObjectWithTag(Object, 'nHbO');
-          v20 = v32;
+          v21 = v33;
         }
         else
         {
           *a8 = v59;
         }
       }
-      v33 = (__int64)v60;
+      v34 = (__int64)v60;
       if ( v60 )
       {
         if ( _InterlockedExchangeAdd(
                (volatile signed __int32 *)&v60[-ObpInfoMaskToOffset[v60[26] & 3] + 24],
                0xFFFFFFFF) == 1 )
         {
-          ObpDeleteNameCheck(v33);
+          ObpDeleteNameCheck(v34);
         }
-        ObfDereferenceObject((PVOID)(v33 + 48));
+        ObfDereferenceObject((PVOID)(v34 + 48));
       }
     }
     goto LABEL_35;
   }
-  v20 = -1073741703;
+  v21 = -1073741703;
 LABEL_35:
   if ( (PSLIST_ENTRY)a4 == v14 )
   {
     SepDeleteAccessState(a4);
     if ( HIDWORD(NlsMbOemCodePageTag) )
     {
-      v56 = *(_QWORD *)(a4 + 48);
-      if ( v56 )
+      v57 = *(_QWORD *)(a4 + 48);
+      if ( v57 )
       {
-        _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v56 + 1144) + 284LL));
+        _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v57 + 1144) + 284LL));
         if ( *(_QWORD *)(a4 + 48) == SepTokenLeakToken )
         {
           __debugbreak();
         }
       }
-      v52 = *(_QWORD *)(a4 + 32);
-      if ( v52 )
+      v53 = *(_QWORD *)(a4 + 32);
+      if ( v53 )
       {
-        _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v52 + 1144) + 284LL));
+        _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v53 + 1144) + 284LL));
         if ( *(_QWORD *)(a4 + 32) == SepTokenLeakToken )
         {
           __debugbreak();
         }
       }
     }
-    v34 = *(_QWORD *)(a4 + 48);
-    v35 = KeGetCurrentThread()->ApcState.Process;
-    _m_prefetchw(&v35[1].Affinity.StaticBitmap[5]);
-    v36 = v35[1].Affinity.StaticBitmap[5];
-    if ( (v34 ^ v36) >= 0xF )
+    v35 = *(_QWORD *)(a4 + 48);
+    v36 = KeGetCurrentThread()->ApcState.Process;
+    _m_prefetchw(&v36[1].Affinity.StaticBitmap[5]);
+    v37 = v36[1].Affinity.StaticBitmap[5];
+    if ( (v35 ^ v37) >= 0xF )
     {
 LABEL_80:
-      ObfDereferenceObjectWithTag((PVOID)v34, 'uSeS');
+      ObfDereferenceObjectWithTag((PVOID)v35, 'uSeS');
     }
     else
     {
       while ( 1 )
       {
-        v37 = v36;
-        v36 = _InterlockedCompareExchange64((volatile signed __int64 *)&v35[1].Affinity.StaticBitmap[5], v36 + 1, v36);
-        if ( v37 == v36 )
+        v38 = v37;
+        v37 = _InterlockedCompareExchange64((volatile signed __int64 *)&v36[1].Affinity.StaticBitmap[5], v37 + 1, v37);
+        if ( v38 == v37 )
         {
           break;
         }
-        if ( (v34 ^ v36) >= 0xF )
+        if ( (v35 ^ v37) >= 0xF )
         {
           goto LABEL_80;
         }
       }
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v34 - 48);
+        ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(v35 - 48), 0, 1, 1968399699);
       }
     }
-    v38 = *(void **)(a4 + 32);
+    v39 = *(void **)(a4 + 32);
     *(_QWORD *)(a4 + 48) = 0LL;
-    if ( v38 )
+    if ( v39 )
     {
-      ObfDereferenceObjectWithTag(v38, 'uSeS');
+      ObfDereferenceObjectWithTag(v39, 'uSeS');
     }
     *(_QWORD *)(a4 + 32) = 0LL;
   }
-  v39 = v14[12].Next;
-  if ( v39 )
+  v40 = v14[12].Next;
+  if ( v40 )
   {
-    SeReleaseSecurityDescriptor(v39, (char)v14[11].Next, 1);
+    SeReleaseSecurityDescriptor(v40, (char)v14[11].Next, 1);
     v14[12].Next = 0LL;
   }
-  v40 = ListEntry[1];
+  v41 = ListEntry[1];
   if ( ListEntry[1] )
   {
     if ( WORD1(ListEntry[0]) == 248 )
     {
-      v41 = KeGetCurrentPrcb();
-      v42 = v41->PPLookasideList[5].P;
-      ++v42->TotalFrees;
-      if ( LOWORD(v42->ListHead.Alignment) < v42->Depth
-        || (++v42->FreeMisses,
-            v42 = v41->PPLookasideList[5].L,
-            ++v42->TotalFrees,
-            LOWORD(v42->ListHead.Alignment) < v42->Depth) )
+      v42 = KeGetCurrentPrcb();
+      v43 = v42->PPLookasideList[5].P;
+      ++v43->TotalFrees;
+      if ( LOWORD(v43->ListHead.Alignment) < v43->Depth
+        || (++v43->FreeMisses,
+            v43 = v42->PPLookasideList[5].L,
+            ++v43->TotalFrees,
+            LOWORD(v43->ListHead.Alignment) < v43->Depth) )
       {
-        RtlpInterlockedPushEntrySList(&v42->ListHead, v40);
+        RtlpInterlockedPushEntrySList(&v43->ListHead, v41);
       }
       else
       {
-        ++v42->FreeMisses;
-        ((void (__fastcall *)(_SLIST_ENTRY *))v42->FreeEx)(v40);
+        ++v43->FreeMisses;
+        ((void (__fastcall *)(_SLIST_ENTRY *))v43->FreeEx)(v41);
       }
     }
     else
@@ -475,21 +479,21 @@ LABEL_80:
     }
   }
   SeClearLearningModeObjectInformation();
-  v43 = KeGetCurrentPrcb();
-  v44 = v43->PPLookasideList[8].P;
-  ++v44->TotalFrees;
-  if ( LOWORD(v44->ListHead.Alignment) < v44->Depth
-    || (++v44->FreeMisses,
-        v44 = v43->PPLookasideList[8].L,
-        ++v44->TotalFrees,
-        LOWORD(v44->ListHead.Alignment) < v44->Depth) )
+  v44 = KeGetCurrentPrcb();
+  v45 = v44->PPLookasideList[8].P;
+  ++v45->TotalFrees;
+  if ( LOWORD(v45->ListHead.Alignment) < v45->Depth
+    || (++v45->FreeMisses,
+        v45 = v44->PPLookasideList[8].L,
+        ++v45->TotalFrees,
+        LOWORD(v45->ListHead.Alignment) < v45->Depth) )
   {
-    RtlpInterlockedPushEntrySList(&v44->ListHead, v14);
+    RtlpInterlockedPushEntrySList(&v45->ListHead, v14);
   }
   else
   {
-    ++v44->FreeMisses;
-    ((void (__fastcall *)(PSLIST_ENTRY))v44->FreeEx)(v14);
+    ++v45->FreeMisses;
+    ((void (__fastcall *)(PSLIST_ENTRY))v45->FreeEx)(v14);
   }
-  return (unsigned int)v20;
+  return (unsigned int)v21;
 }

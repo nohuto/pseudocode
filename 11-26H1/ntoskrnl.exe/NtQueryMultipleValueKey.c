@@ -198,7 +198,7 @@ NTSTATUS NtQueryMultipleValueKey(
   v43.m256i_i64[1] = v44.StaticBitmap[24];
   v43.m256i_i64[2] = (__int64)&Length;
   v43.m256i_i64[3] = (__int64)&v30;
-  v11 = KeExpandKernelStackAndCallout(CmQueryMultipleValueKeyCallout, &Parameter, 0x4800uLL);
+  v11 = KeExpandKernelStackAndCallout((PEXPAND_STACK_CALLOUT)CmQueryMultipleValueKeyCallout, &Parameter, 0x4800uLL);
   CmpDetachFromRegistryProcess((__int64)&v44.StaticBitmap[17]);
   if ( v11 < 0 )
   {

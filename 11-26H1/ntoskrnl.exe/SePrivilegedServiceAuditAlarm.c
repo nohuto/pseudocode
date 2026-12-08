@@ -8,10 +8,14 @@
  *     SepAdtPrivilegedServiceAuditAlarm
  */
 
-void __fastcall SePrivilegedServiceAuditAlarm(unsigned __int16 *a1, __int64 *a2, unsigned int *a3, char a4)
+void __fastcall SePrivilegedServiceAuditAlarm(
+        unsigned __int16 *a1,
+        struct _SECURITY_SUBJECT_CONTEXT *a2,
+        unsigned int *a3,
+        char a4)
 {
-  __int64 v4; // rdi
-  __int64 v9; // rax
+  PACCESS_TOKEN ClientToken; // rdi
+  _QWORD **PrimaryToken; // rax
   void *v10; // rsi
   PSE_EXPORTS v11; // r13
   unsigned int v12; // r10d
@@ -23,13 +27,13 @@ void __fastcall SePrivilegedServiceAuditAlarm(unsigned __int16 *a1, __int64 *a2,
   LUID **v18; // rdx
   unsigned int *v19; // r9
 
-  v4 = *a2;
-  v9 = *a2;
-  if ( !*a2 )
+  ClientToken = a2->ClientToken;
+  PrimaryToken = (_QWORD **)a2->ClientToken;
+  if ( !a2->ClientToken )
   {
-    v9 = a2[2];
+    PrimaryToken = (_QWORD **)a2->PrimaryToken;
   }
-  v10 = **(void ***)(v9 + 152);
+  v10 = (void *)*PrimaryToken[19];
   if ( !RtlEqualSid(SeLocalSystemSid, v10) )
   {
     v11 = SeExports;
@@ -81,11 +85,11 @@ LABEL_22:
         {
 LABEL_6:
           SepAdtPrivilegedServiceAuditAlarm(
-            (struct _SECURITY_SUBJECT_CONTEXT *)a2,
+            a2,
             &SeSubsystemName,
             a1,
-            v4,
-            a2[2],
+            (__int64)ClientToken,
+            (__int64)a2->PrimaryToken,
             a3,
             a4);
         }

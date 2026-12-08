@@ -151,8 +151,8 @@ LABEL_35:
         if ( !*(_BYTE *)(a2 + 32) )
         {
           _disable();
-          KiEndThreadCycleAccumulation(a2, *(_QWORD *)(a2 + 8), 0LL);
-          KiStartThreadCycleAccumulation(a2, v29, 0);
+          KiEndThreadCycleAccumulation((struct _KPRCB *)a2, *(_QWORD *)(a2 + 8), 0LL);
+          KiStartThreadCycleAccumulation((struct _KPRCB *)a2, v29, 0);
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
           if ( SchedulerAssist )
@@ -167,7 +167,7 @@ LABEL_35:
             while ( v33 != v32 );
             if ( (v32 & 0x200000) != 0 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
           _enable();

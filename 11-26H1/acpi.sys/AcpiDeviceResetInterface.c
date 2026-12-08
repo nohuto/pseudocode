@@ -7,16 +7,16 @@
  *     memmove
  */
 
-__int64 __fastcall AcpiDeviceResetInterface(__int64 a1, __int64 a2)
+__int64 __fastcall AcpiDeviceResetInterface(__int64 a1, PIRP a2)
 {
-  __int64 v3; // rdi
-  unsigned __int16 v4; // bp
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdi
+  unsigned __int16 Version; // bp
   char v5; // r14
-  unsigned __int16 v6; // ax
+  unsigned __int16 Size; // ax
   bool v7; // cf
   __int64 result; // rax
   _QWORD *v9; // r15
-  _WORD *v10; // rdi
+  _WORD *QuadPart; // rdi
   KIRQL v11; // al
   __int64 v12; // rbx
   KIRQL v13; // r9
@@ -44,29 +44,29 @@ __int64 __fastcall AcpiDeviceResetInterface(__int64 a1, __int64 a2)
   *((_QWORD *)&xmmword_14008B6C0 + 1) = AcpiQueryBusSpecificResetInfo;
   *(_QWORD *)&xmmword_14008B6D0 = AcpiDeviceBusSpecificReset;
   *((_QWORD *)&xmmword_14008B6D0 + 1) = AcpiGetDeviceResetStatus;
-  v3 = *(_QWORD *)(a2 + 184);
-  v4 = *(_WORD *)(v3 + 18);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  Version = CurrentStackLocation->Parameters.QueryInterface.Version;
   v5 = 1;
-  v6 = *(_WORD *)(v3 + 16);
-  if ( v4 > 1u )
+  Size = CurrentStackLocation->Parameters.QueryInterface.Size;
+  if ( Version > 1u )
   {
-    if ( v4 == 2 )
+    if ( Version == 2 )
     {
-      v7 = v6 < 0x48u;
+      v7 = Size < 0x48u;
     }
     else
     {
-      if ( v4 != 3 )
+      if ( Version != 3 )
       {
         result = 3221225659LL;
         goto LABEL_45;
       }
-      v7 = v6 < 0x50u;
+      v7 = Size < 0x50u;
     }
   }
   else
   {
-    v7 = v6 < 0x38u;
+    v7 = Size < 0x38u;
   }
   if ( v7 )
   {
@@ -74,7 +74,7 @@ __int64 __fastcall AcpiDeviceResetInterface(__int64 a1, __int64 a2)
     goto LABEL_45;
   }
   v9 = *(_QWORD **)(a1 + 64);
-  v10 = *(_WORD **)(v3 + 24);
+  QuadPart = (_WORD *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
   v11 = KeAcquireSpinLockRaiseToDpc(&AcpiPowerLock);
   v27 = v9[62];
   v12 = v27;
@@ -107,18 +107,18 @@ LABEL_12:
 LABEL_13:
   KeReleaseSpinLock(&AcpiPowerLock, v13);
   if ( !v27 && !v14 && !v5
-    || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned __int16)*v10 + 96LL, 'QpcA')) == 0LL )
+    || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned __int16)*QuadPart + 96LL, 'QpcA')) == 0LL )
   {
-    result = *(unsigned int *)(a2 + 48);
+    result = (unsigned int)a2->IoStatus.Status;
     goto LABEL_45;
   }
   ACPIInitReferenceDeviceExtension((__int64)v9);
   Pool2[1] = v9;
   v20 = v19 + 1;
   *(_DWORD *)Pool2 = v19 + 1;
-  if ( *v10 )
+  if ( *QuadPart )
   {
-    memmove(Pool2 + 12, v10, (unsigned __int16)*v10);
+    memmove(Pool2 + 12, QuadPart, (unsigned __int16)*QuadPart);
     v19 = 0LL;
     Pool2[10] = Pool2 + 12;
     v12 = v27;
@@ -142,36 +142,36 @@ LABEL_31:
   Pool2[8] = Pool2;
   Pool2[7] = AcpiDeviceResetCompleteResetWorker;
   Pool2[5] = v19;
-  if ( v4 > (unsigned __int16)v20 )
+  if ( Version > (unsigned __int16)v20 )
   {
-    if ( v4 == 2 )
+    if ( Version == 2 )
     {
-      *(_OWORD *)v10 = xmmword_14008B690;
-      *((_OWORD *)v10 + 1) = xmmword_14008B6A0;
-      *((_OWORD *)v10 + 2) = xmmword_14008B6B0;
-      *((_OWORD *)v10 + 3) = xmmword_14008B6C0;
-      *((_QWORD *)v10 + 8) = xmmword_14008B6D0;
-      *(_DWORD *)v10 = 131144;
+      *(_OWORD *)QuadPart = xmmword_14008B690;
+      *((_OWORD *)QuadPart + 1) = xmmword_14008B6A0;
+      *((_OWORD *)QuadPart + 2) = xmmword_14008B6B0;
+      *((_OWORD *)QuadPart + 3) = xmmword_14008B6C0;
+      *((_QWORD *)QuadPart + 8) = xmmword_14008B6D0;
+      *(_DWORD *)QuadPart = 131144;
     }
-    else if ( v4 == 3 )
+    else if ( Version == 3 )
     {
-      *(_OWORD *)v10 = xmmword_14008B690;
-      *((_OWORD *)v10 + 1) = xmmword_14008B6A0;
-      *((_OWORD *)v10 + 2) = xmmword_14008B6B0;
-      *((_OWORD *)v10 + 3) = xmmword_14008B6C0;
-      *((_OWORD *)v10 + 4) = xmmword_14008B6D0;
+      *(_OWORD *)QuadPart = xmmword_14008B690;
+      *((_OWORD *)QuadPart + 1) = xmmword_14008B6A0;
+      *((_OWORD *)QuadPart + 2) = xmmword_14008B6B0;
+      *((_OWORD *)QuadPart + 3) = xmmword_14008B6C0;
+      *((_OWORD *)QuadPart + 4) = xmmword_14008B6D0;
     }
   }
   else
   {
-    *(_OWORD *)v10 = xmmword_14008B690;
-    *((_OWORD *)v10 + 1) = xmmword_14008B6A0;
-    *((_QWORD *)v10 + 4) = xmmword_14008B6B0;
+    *(_OWORD *)QuadPart = xmmword_14008B690;
+    *((_OWORD *)QuadPart + 1) = xmmword_14008B6A0;
+    *((_QWORD *)QuadPart + 4) = xmmword_14008B6B0;
     v22 = *(__int128 *)((char *)&xmmword_14008B6B0 + 8);
-    *(_DWORD *)v10 = 65592;
-    *(_OWORD *)(v10 + 20) = v22;
+    *(_DWORD *)QuadPart = 65592;
+    *(_OWORD *)(QuadPart + 20) = v22;
   }
-  *((_QWORD *)v10 + 1) = Pool2;
+  *((_QWORD *)QuadPart + 1) = Pool2;
   v23 = v19;
   v24 = Pool2[10];
   if ( v24 && *(_QWORD *)(v24 + 32) != v19 )
@@ -188,9 +188,9 @@ LABEL_31:
   {
     v26 = v25;
   }
-  *((_DWORD *)v10 + 10) = v26;
+  *((_DWORD *)QuadPart + 10) = v26;
   result = (unsigned int)v19;
 LABEL_45:
-  *(_DWORD *)(a2 + 48) = result;
+  a2->IoStatus.Status = result;
   return result;
 }

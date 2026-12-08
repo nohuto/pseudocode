@@ -14,12 +14,12 @@ __int64 __fastcall CDropFeedbackList::AddItem(CDropFeedbackList *this, struct ID
   void *v4; // r8
   __int64 v5; // rdx
   int v6; // edi
-  __int64 *v7; // r8
-  struct IDropFeedbackItem *v9; // [rsp+30h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR *v7; // r8
+  _EVENT_DATA_DESCRIPTOR v9; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (_QWORD *)((char *)this + 16);
-  v9 = a2;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v9);
+  v9.Ptr = (ULONGLONG)a2;
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v9);
   v5 = v2[1];
   v6 = 0;
   if ( v5 != v2[3]
@@ -29,14 +29,14 @@ __int64 __fastcall CDropFeedbackList::AddItem(CDropFeedbackList *this, struct ID
                v4),
         v6 >= 0) )
   {
-    v7 = (__int64 *)(*v2 + 8 * v2[1]++);
+    v7 = (_EVENT_DATA_DESCRIPTOR *)(*v2 + 8 * v2[1]++);
     if ( v7 )
     {
-      *v7 = 0LL;
-      if ( v7 != (__int64 *)&v9 )
+      v7->Ptr = 0LL;
+      if ( v7 != &v9 )
       {
-        v9 = 0LL;
-        *v7 = (__int64)a2;
+        v9.Ptr = 0LL;
+        v7->Ptr = (ULONGLONG)a2;
       }
     }
   }

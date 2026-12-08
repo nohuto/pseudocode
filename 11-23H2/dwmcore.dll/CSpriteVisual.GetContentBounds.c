@@ -17,10 +17,10 @@ __int64 __fastcall CSpriteVisual::GetContentBounds(CSpriteVisual *this, float *a
   __int64 v5; // rcx
   unsigned __int32 v6; // ebx
   struct CDropShadow *DropShadow; // rax
-  struct CDropShadow *v9; // rcx
+  __int64 (__fastcall ***v9)(_QWORD, char *, _EVENT_DATA_DESCRIPTOR *); // rcx
   signed __int32 v10; // eax
   __int64 v11; // rcx
-  __int128 v12; // [rsp+30h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+30h] [rbp-28h] BYREF
 
   ContentBounds = CVisual::GetContentBounds((char *)this, (__int64)a2);
   v6 = ContentBounds;
@@ -32,8 +32,10 @@ __int64 __fastcall CSpriteVisual::GetContentBounds(CSpriteVisual *this, float *a
   {
     v12 = 0LL;
     DropShadow = CSpriteVisual::GetDropShadow(this);
-    v9 = (struct CDropShadow *)((char *)DropShadow + *(int *)(*((_QWORD *)DropShadow + 8) + 8LL) + 64);
-    v10 = (**(__int64 (__fastcall ***)(struct CDropShadow *, char *, __int128 *))v9)(v9, (char *)this + 140, &v12);
+    v9 = (__int64 (__fastcall ***)(_QWORD, char *, _EVENT_DATA_DESCRIPTOR *))((char *)DropShadow
+                                                                            + *(int *)(*((_QWORD *)DropShadow + 8) + 8LL)
+                                                                            + 64);
+    v10 = (**v9)(v9, (char *)this + 140, &v12);
     v6 = v10;
     if ( v10 < 0 )
     {
@@ -41,7 +43,7 @@ __int64 __fastcall CSpriteVisual::GetContentBounds(CSpriteVisual *this, float *a
     }
     else
     {
-      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a2, (float *)&v12);
+      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((_EVENT_DATA_DESCRIPTOR *)a2, &v12);
     }
   }
   return v6;

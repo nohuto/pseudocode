@@ -20,7 +20,7 @@ __int64 __fastcall CAutoplayHandler::_GetShellRegKey(LPCWSTR *this, WCHAR *a2, _
   *a4 = 0LL;
   v12 = 0LL;
   v6 = -2147024809;
-  if ( (int)CMountPoint::GetMountPoint(a2, 1, &v12) >= 0 )
+  if ( (int)CMountPoint::GetMountPoint(a2, 1, (_EVENT_DATA_DESCRIPTOR *)&v12) >= 0 )
   {
     v7 = StrCmpICW(this[2], L"MSAutoRun");
     v8 = v12;

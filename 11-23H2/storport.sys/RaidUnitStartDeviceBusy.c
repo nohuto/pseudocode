@@ -6,16 +6,16 @@
  *     RaidUnitPoFxActivateComponent
  */
 
-unsigned __int64 __fastcall RaidUnitStartDeviceBusy(__int64 a1, __int64 a2, ULONG a3)
+unsigned __int64 __fastcall RaidUnitStartDeviceBusy(__int64 a1, _IRP *a2, ULONG a3)
 {
-  __int64 v3; // rbx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
   unsigned __int64 result; // rax
   unsigned __int8 v5; // [rsp+38h] [rbp+10h] BYREF
 
-  v3 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v5 = 0;
   RaidUnitPoFxActivateComponent(a1, 0, a3, &v5);
   result = v5 & 1 | (unsigned __int64)(2 * ((v5 >> 1) & 1u));
-  *(_QWORD *)(v3 + 16) = result;
+  CurrentStackLocation->Parameters.QueryDirectory.FileName = (_UNICODE_STRING *)result;
   return result;
 }

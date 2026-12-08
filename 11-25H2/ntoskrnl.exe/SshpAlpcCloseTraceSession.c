@@ -25,7 +25,7 @@ __int64 SshpAlpcCloseTraceSession()
   {
     *((_BYTE *)v1 + 10) = 1;
   }
-  if ( !--dword_140F06C18 )
+  if ( !--dword_140F06C18[0] )
   {
     v3[0] = 0LL;
     v3[1] = -1LL;

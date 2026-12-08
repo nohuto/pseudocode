@@ -60,29 +60,27 @@ __int64 MiLockStealUserVm(__int64 a1, ULONG_PTR a2, unsigned __int8 a3, ...)
   unsigned __int64 valid; // rax
   unsigned int v34; // ecx
   int v35; // eax
-  __int64 v36; // [rsp+20h] [rbp-40h]
-  __int128 v37; // [rsp+28h] [rbp-38h] BYREF
-  __int64 v38; // [rsp+38h] [rbp-28h]
-  _OWORD v39[2]; // [rsp+40h] [rbp-20h] BYREF
-  int v41; // [rsp+A8h] [rbp+48h]
-  unsigned __int64 v42; // [rsp+B8h] [rbp+58h] BYREF
-  va_list va; // [rsp+B8h] [rbp+58h]
-  unsigned __int64 v44; // [rsp+C0h] [rbp+60h] BYREF
-  va_list va1; // [rsp+C0h] [rbp+60h]
+  _MMSUPPORT_FULL *v36; // [rsp+20h] [rbp-40h]
+  _KLOCK_QUEUE_HANDLE v37; // [rsp+28h] [rbp-38h] BYREF
+  _OWORD v38[2]; // [rsp+40h] [rbp-20h] BYREF
+  int v40; // [rsp+A8h] [rbp+48h]
+  unsigned __int64 v41; // [rsp+B8h] [rbp+58h] BYREF
+  unsigned __int64 v42; // [rsp+C0h] [rbp+60h] BYREF
   va_list va2; // [rsp+C8h] [rbp+68h] BYREF
+  va_list va; // [rsp+B8h] [rbp+58h]
+  va_list va1; // [rsp+C0h] [rbp+60h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
-  v42 = va_arg(va1, _QWORD);
+  v41 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v44 = va_arg(va2, _QWORD);
-  v3 = v44;
-  v38 = 0LL;
+  v42 = va_arg(va2, _QWORD);
+  v3 = v42;
   v4 = a3;
-  v37 = 0LL;
-  v6 = (__int64)(v42 << 25) >> 16;
-  LODWORD(v44) = v6 >= 0xFFFFF68000000000uLL && v6 <= 0xFFFFF6FFFFFFFFFFuLL;
+  memset(&v37, 0, sizeof(v37));
+  v6 = (__int64)(v41 << 25) >> 16;
+  LODWORD(v42) = v6 >= 0xFFFFF68000000000uLL && v6 <= 0xFFFFF6FFFFFFFFFFuLL;
   v7 = 2;
   v8 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(a2 + 0x220000000000LL) >> 4);
   if ( (*(_QWORD *)(a2 + 40) & 0xFFFFFFFFFFLL) == v8 )
@@ -91,7 +89,7 @@ __int64 MiLockStealUserVm(__int64 a1, ULONG_PTR a2, unsigned __int8 a3, ...)
   }
   TopLevelPfn = MiGetTopLevelPfn(a2);
   v10 = (*(_QWORD *)TopLevelPfn >> 13) & 0x7FFFFFFFFFF0LL | 0xFFFF800000000000uLL;
-  v36 = v10 + 1664;
+  v36 = (_MMSUPPORT_FULL *)(v10 + 1664);
   if ( TopLevelPfn != a2 )
   {
     _InterlockedAnd64((volatile signed __int64 *)(TopLevelPfn + 24), 0x7FFFFFFFFFFFFFFFuLL);
@@ -126,7 +124,7 @@ LABEL_49:
         SchedulerAssist[5] &= v32;
         if ( v24 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -135,7 +133,7 @@ LABEL_13:
     *(_QWORD *)(v3 + 32) = 0LL;
     *(_QWORD *)(v3 + 40) = 0LL;
     *(_QWORD *)(v3 + 24) = v36;
-    if ( (_DWORD)v44 )
+    if ( (_DWORD)v42 )
     {
       *(_BYTE *)(v3 + 37) |= 1u;
       SharedVm = (LONG *)MiGetSharedVm(v36);
@@ -144,7 +142,7 @@ LABEL_13:
     }
     else
     {
-      v12 = MiLockWorkingSetShared(v36);
+      v12 = MiLockWorkingSetShared((_KPROCESS *)v36);
     }
     *(_BYTE *)(v3 + 36) = v12;
     if ( (*(_DWORD *)(v3 + 8) & 8) != 0 )
@@ -173,33 +171,33 @@ LABEL_24:
         *(_DWORD *)(v3 + 8) |= 0x800u;
       }
     }
-    if ( (_DWORD)v44 )
+    if ( (_DWORD)v42 )
     {
       if ( !MiSmallVaStillMapsFrame(v6, 0xAAAAAAAAAAAAAAABuLL * ((__int64)(a2 + 0x220000000000LL) >> 4)) )
       {
         ++dword_140C136AC;
         goto LABEL_24;
       }
-      v14 = v42;
+      v14 = v41;
     }
     else
     {
-      v44 = 0LL;
-      if ( (unsigned int)MiFastLockLeafPageTable(v36, v6, 0)
-        && (memset(v39, 0, sizeof(v39)),
-            MiFillPteHierarchy(v6, (unsigned __int64 *)v39),
-            v18 = *((_QWORD *)v39 + v17),
-            v19 = *((_QWORD *)v39 + (int)v17 - 1),
-            v44 = v19,
+      v42 = 0LL;
+      if ( (unsigned int)MiFastLockLeafPageTable((__int64)v36, v6, 0)
+        && (memset(v38, 0, sizeof(v38)),
+            MiFillPteHierarchy(v6, (unsigned __int64 *)v38),
+            v18 = *((_QWORD *)v38 + v17),
+            v19 = *((_QWORD *)v38 + (int)v17 - 1),
+            v42 = v19,
             v18) )
       {
-        v14 = v42;
+        v14 = v41;
       }
       else
       {
-        v14 = v42;
-        valid = MiLockLowestValidPageTable(v36, v42, (unsigned __int64 *)va1);
-        v19 = v44;
+        v14 = v41;
+        valid = MiLockLowestValidPageTable((__int64)v36, v41, (unsigned __int64 *)va1);
+        v19 = v42;
         v18 = valid;
       }
       *(_QWORD *)(v3 + 40) = v18;
@@ -207,8 +205,8 @@ LABEL_24:
       {
         goto LABEL_24;
       }
-      v42 = MI_READ_PTE_LOCK_FREE(v19);
-      if ( (v42 & 1) == 0
+      v41 = MI_READ_PTE_LOCK_FREE(v19);
+      if ( (v41 & 1) == 0
         || (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)va) >> 12) & 0xFFFFFFFFFFLL) != v8 )
       {
         goto LABEL_24;
@@ -276,16 +274,16 @@ LABEL_51:
         v22[5] &= v23;
         if ( v24 )
         {
-          KiRemoveSystemWorkPriorityKick(v21);
+          KiRemoveSystemWorkPriorityKick((__int64)v21);
         }
       }
     }
     __writecr8(v4);
     return 0LL;
   }
-  v41 = MiPrepareAttachThread(v10, v10 + 1664);
+  v40 = MiPrepareAttachThread(v10, v10 + 1664);
   _InterlockedAnd64((volatile signed __int64 *)(a2 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-  KxReleaseQueuedSpinLock((signed __int64)&v37);
+  KxReleaseQueuedSpinLock(&v37);
   if ( (_DWORD)KiIrqlFlags )
   {
     v25 = KeGetCurrentIrql();
@@ -298,12 +296,12 @@ LABEL_51:
       v27[5] &= v28;
       if ( v24 )
       {
-        KiRemoveSystemWorkPriorityKick(v26);
+        KiRemoveSystemWorkPriorityKick((__int64)v26);
       }
     }
   }
   __writecr8(v4);
-  if ( v41 )
+  if ( v40 )
   {
     *(_QWORD *)(v3 + 64) = v10 + 1664;
     KeForceAttachProcess((_KPROCESS *)v10, (_OWORD *)(v3 + 72), 0);

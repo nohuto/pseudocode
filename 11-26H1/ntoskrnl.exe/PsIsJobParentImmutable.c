@@ -8,14 +8,14 @@
  *     <none>
  */
 
-bool __fastcall PsIsJobParentImmutable(__int64 a1)
+bool __fastcall PsIsJobParentImmutable(PESILO a1)
 {
-  char v1; // dl
+  bool v1; // dl
 
   v1 = 1;
-  if ( (*(_DWORD *)(a1 + 1556) & 1) == 0 )
+  if ( (a1->JobFlags2 & 1) == 0 )
   {
-    return *(_QWORD *)(a1 + 1304) != 0LL;
+    return a1->ParentJob != 0LL;
   }
   return v1;
 }

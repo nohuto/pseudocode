@@ -12,9 +12,15 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall IopGetSetSpecificExtension(__int64 a1, int a2, unsigned int a3, char a4, _QWORD *a5, __int64 **a6)
+__int64 __fastcall IopGetSetSpecificExtension(
+        struct _FILE_OBJECT *a1,
+        int a2,
+        unsigned int a3,
+        char a4,
+        _QWORD *a5,
+        __int64 **a6)
 {
-  __int64 *v6; // rbx
+  __int64 *FileObjectExtension; // rbx
   SIZE_T v8; // r12
   __int64 v10; // rsi
   unsigned int v11; // r15d
@@ -23,15 +29,15 @@ __int64 __fastcall IopGetSetSpecificExtension(__int64 a1, int a2, unsigned int a
   int v15; // edi
   __int64 *Pool2; // rax
 
-  v6 = *(__int64 **)(a1 + 208);
+  FileObjectExtension = (__int64 *)a1->FileObjectExtension;
   v8 = a3;
   v10 = a2;
   v11 = -1073741670;
   if ( a4 )
   {
-    if ( v6 )
+    if ( FileObjectExtension )
     {
-      if ( v6 == qword_140019F20 )
+      if ( FileObjectExtension == qword_140019F20 )
       {
         return v11;
       }
@@ -40,18 +46,21 @@ __int64 __fastcall IopGetSetSpecificExtension(__int64 a1, int a2, unsigned int a
     {
       v15 = 0;
       Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x60uLL, 'EFoI');
-      v6 = Pool2;
+      FileObjectExtension = Pool2;
       if ( !Pool2 )
       {
         v15 = -1073741670;
       }
-      if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 208), (signed __int64)Pool2, 0LL) )
+      if ( _InterlockedCompareExchange64(
+             (volatile signed __int64 *)&a1->FileObjectExtension,
+             (signed __int64)Pool2,
+             0LL) )
       {
         if ( Pool2 && Pool2 != qword_140019F20 )
         {
           ExFreePoolWithTag(Pool2, 0);
         }
-        v6 = *(__int64 **)(a1 + 208);
+        FileObjectExtension = (__int64 *)a1->FileObjectExtension;
       }
       if ( v15 < 0 )
       {
@@ -62,22 +71,23 @@ __int64 __fastcall IopGetSetSpecificExtension(__int64 a1, int a2, unsigned int a
   else
   {
     v12 = 0LL;
-    if ( !v6 )
+    if ( !FileObjectExtension )
     {
       goto LABEL_11;
     }
   }
-  v12 = (_QWORD *)v6[v10 + 1];
+  v12 = (_QWORD *)FileObjectExtension[v10 + 1];
   if ( !v12 && a4 )
   {
     v13 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v8, 'EFoI');
     v12 = v13;
     if ( v13 )
     {
-      if ( (unsigned int)v10 > 9 || _InterlockedCompareExchange64(&v6[v10 + 1], (signed __int64)v13, 0LL) )
+      if ( (unsigned int)v10 > 9
+        || _InterlockedCompareExchange64(&FileObjectExtension[v10 + 1], (signed __int64)v13, 0LL) )
       {
         ExFreePoolWithTag(v13, 0);
-        v12 = *(_QWORD **)(a1 + 208);
+        v12 = a1->FileObjectExtension;
         if ( v12 )
         {
           v12 = (_QWORD *)v12[v10 + 1];
@@ -94,7 +104,7 @@ LABEL_11:
   }
   if ( a6 )
   {
-    *a6 = v6;
+    *a6 = FileObjectExtension;
   }
   return 0LL;
 }

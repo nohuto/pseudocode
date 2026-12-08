@@ -34,7 +34,7 @@ __int64 __fastcall MiMapImageScpCfgPages(__int64 a1, __int64 a2)
     result = PsGetScpCfgPageTypeForProcess(a1, v5 + 72, *(_BYTE *)((v5 + 72) & -(__int64)(v5 != 0)) & 1);
     if ( (_DWORD)result != 4 )
     {
-      v6 = (unsigned int)dword_140E2D920;
+      v6 = (unsigned int)dword_140E2D920[0];
       v7 = qword_140E2D938[(int)result];
       MiIncrementCombinedPte(a1 + 1024, v7 + 32, 0);
       CurrentThread = KeGetCurrentThread();

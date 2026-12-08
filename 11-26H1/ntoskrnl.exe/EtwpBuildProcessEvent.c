@@ -46,7 +46,7 @@ _DWORD *__fastcall EtwpBuildProcessEvent(
   __int64 v28; // rdi
   char v29; // r12
   unsigned int v30; // ebx
-  unsigned __int16 *v31; // rdi
+  UNICODE_STRING *v31; // rdi
   __int64 v32; // rax
   __int64 v33; // rcx
   int v34; // edx
@@ -56,9 +56,9 @@ _DWORD *__fastcall EtwpBuildProcessEvent(
   _DWORD *result; // rax
   const UNICODE_STRING *v39; // rdx
   char *Buffer; // rcx
-  char *v41; // rax
+  __int64 v41; // rax
   __int64 v42; // rdx
-  int v44; // ecx
+  int Length; // ecx
   __int16 v45; // ax
   PVOID TokenInformation; // [rsp+60h] [rbp+8h] BYREF
   __int16 v47; // [rsp+68h] [rbp+10h]
@@ -135,12 +135,12 @@ _DWORD *__fastcall EtwpBuildProcessEvent(
       {
         Buffer = v11->Buffer;
         v27 = (__int64)&Buffer[v11->Length];
-        v41 = (char *)v27;
-        while ( v41 != Buffer )
+        v41 = v27;
+        while ( (char *)v41 != Buffer )
         {
-          v27 = (__int64)(v41 - 1);
-          v42 = (__int64)v41;
-          if ( *--v41 == 92 )
+          v27 = v41 - 1;
+          v42 = v41;
+          if ( *(_BYTE *)--v41 == 92 )
           {
             v27 = v42;
             break;
@@ -165,19 +165,19 @@ _DWORD *__fastcall EtwpBuildProcessEvent(
   {
     *a5 = 0LL;
   }
-  v31 = a10;
+  v31 = (UNICODE_STRING *)a10;
   *a10 = 0;
   if ( *(_QWORD *)(a1 + 736) )
   {
     if ( v29 )
     {
-      EtwpQueryProcessCommandLine(a1, (__int64)v31);
-      v44 = *v31;
-      if ( (_WORD)v44 )
+      EtwpQueryProcessCommandLine(a1, v31);
+      Length = v31->Length;
+      if ( (_WORD)Length )
       {
         v30 = 5;
-        v20[8] = *((_QWORD *)v31 + 1);
-        *((_DWORD *)v20 + 18) = v44;
+        v20[8] = v31->Buffer;
+        *((_DWORD *)v20 + 18) = Length;
         *((_DWORD *)v20 + 19) = 0;
       }
     }

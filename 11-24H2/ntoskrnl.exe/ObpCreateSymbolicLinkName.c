@@ -33,7 +33,7 @@ __int16 __fastcall ObpCreateSymbolicLinkName(unsigned __int64 a1)
   void *v4; // rsi
   __int64 *v5; // rdx
   WCHAR *v6; // rcx
-  PESILO CurrentSilo; // rax
+  _EJOB *CurrentSilo; // rax
   void *v8; // r12
   PVOID v9; // rdx
   unsigned __int64 *CurrentServerSiloGlobals; // r14
@@ -61,7 +61,7 @@ __int16 __fastcall ObpCreateSymbolicLinkName(unsigned __int64 a1)
   void *v33; // [rsp+B0h] [rbp+48h]
   PVOID v34; // [rsp+B8h] [rbp+50h]
   __int64 v35; // [rsp+C0h] [rbp+58h]
-  __int64 v36; // [rsp+C8h] [rbp+60h]
+  unsigned __int64 v36; // [rsp+C8h] [rbp+60h]
 
   LOWORD(v1) = *(unsigned __int8 *)(a1 - 48 + 26);
   v33 = 0LL;
@@ -90,7 +90,7 @@ __int16 __fastcall ObpCreateSymbolicLinkName(unsigned __int64 a1)
               v32 = 0LL;
               v31 = 0LL;
               CurrentSilo = PsGetCurrentSilo();
-              v34 = OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO((__int64)CurrentSilo);
+              v34 = OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO(CurrentSilo);
               v8 = v34;
               PsReferenceSiloContext(v34);
               v29 = *(_OWORD *)(a1 + 8);

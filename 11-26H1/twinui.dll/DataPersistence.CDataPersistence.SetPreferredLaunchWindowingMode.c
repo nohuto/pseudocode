@@ -38,7 +38,7 @@ __int64 __fastcall DataPersistence::CDataPersistence::SetPreferredLaunchWindowin
     v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            v20 + 1,
            a2,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v9 = v8;
     if ( v8 >= 0 )
     {

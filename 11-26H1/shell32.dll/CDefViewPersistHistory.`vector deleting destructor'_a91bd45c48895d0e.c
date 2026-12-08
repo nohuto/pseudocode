@@ -16,7 +16,7 @@ CDefViewPersistHistory *__fastcall CDefViewPersistHistory::`vector deleting dest
   *(_QWORD *)this = &CDefViewPersistHistory::`vftable'{for `IPersistHistory'};
   *((_QWORD *)this + 3) = &CDefViewPersistHistory::`vftable'{for `IOleObject'};
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
   if ( (a2 & 1) != 0 )
   {
     operator delete(this, (const struct std::nothrow_t *)0x28);

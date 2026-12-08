@@ -38,7 +38,7 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
   char v12; // r14
   signed __int32 v13; // edx
   volatile signed __int32 v14; // ecx
-  int v15; // esi
+  unsigned int v15; // esi
   volatile signed __int32 *result; // rax
   signed __int32 v17; // edx
   volatile signed __int32 v18; // ecx
@@ -58,7 +58,7 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
   int v32; // eax
   char v33; // bp
   _QWORD *v34; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v35; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v35; // [rsp+68h] [rbp+10h] BYREF
 
   v34 = a1;
   v1 = *a1;
@@ -93,7 +93,7 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
                 {
                   do
                   {
-                    LODWORD(v35) = v15;
+                    v35.Value = v15;
                     KiHaltOnAddress(v3, &v35, 4LL);
                     v13 = *(_DWORD *)v3;
                   }
@@ -131,12 +131,12 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
     v23 = 0LL;
     v24 = (*(_QWORD *)(v1 + 48) != 0LL) + 1;
     MiLockWorkingSetSharedAtDpc(v20);
-    LODWORD(v35) = 0;
+    v35.Value = 0;
     while ( _interlockedbittestandset64(&v21[1].m128i_i32[2], 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v35);
+        KeYieldProcessorEx(&v35);
       }
       while ( v21[1].m128i_i64[1] < 0 );
     }

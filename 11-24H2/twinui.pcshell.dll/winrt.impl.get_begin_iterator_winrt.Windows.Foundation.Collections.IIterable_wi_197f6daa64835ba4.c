@@ -23,8 +23,8 @@ __int64 *__fastcall winrt::impl::get_begin_iterator<winrt::Windows::Foundation::
   __int64 v10; // [rsp+68h] [rbp+20h] BYREF
 
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-    a2,
-    &v10);
+    (RTL_SRWLOCK *)a2,
+    (RECT *)&v10);
   v9 = 0;
   v7 = 0;
   v8 = 0LL;

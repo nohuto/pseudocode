@@ -16,7 +16,7 @@
 // Hidden C++ exception states: #wind=3
 void **__fastcall GetPinnableItem(void **a1, __int128 *a2, __int128 *a3)
 {
-  __int64 (__fastcall ***v5)(_QWORD, GUID *, __int64 *); // rbx
+  PVOID Ptr; // rbx
   int v6; // eax
   int v8; // [rsp+20h] [rbp-39h]
   int v9; // [rsp+20h] [rbp-39h]
@@ -25,15 +25,15 @@ void **__fastcall GetPinnableItem(void **a1, __int128 *a2, __int128 *a3)
   int v12; // [rsp+50h] [rbp-9h]
   __int128 v13; // [rsp+70h] [rbp+17h] BYREF
   __int64 v14; // [rsp+80h] [rbp+27h] BYREF
-  __int64 (__fastcall ***v15)(_QWORD, GUID *, __int64 *); // [rsp+88h] [rbp+2Fh] BYREF
+  RTL_SRWLOCK v15; // [rsp+88h] [rbp+2Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+5Fh]
 
-  v15 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a1;
+  v15.Ptr = a1;
   v13 = *a3;
   v11 = *a2;
   TryGetAppsFolderItem(&v15, (SecondaryTileIdentifierHelpers **)&v11, (__int64)&v13);
-  v5 = v15;
-  if ( !v15 )
+  Ptr = v15.Ptr;
+  if ( !v15.Ptr )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
@@ -45,7 +45,7 @@ void **__fastcall GetPinnableItem(void **a1, __int128 *a2, __int128 *a3)
   v14 = 0LL;
   v6 = wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(
          &v14,
-         v15,
+         (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v15.Ptr,
          1u,
          (__int64)&`GetPinnableItem'::`2'::propertyKeys,
          3u);
@@ -62,7 +62,7 @@ void **__fastcall GetPinnableItem(void **a1, __int128 *a2, __int128 *a3)
   v12 = 14;
   if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::GetUInt32<_tagpropertykey>(&v14, &v11, v10) >= 0 && v10[0] )
   {
-    *a1 = v5;
+    *a1 = Ptr;
     Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v14);
   }
   else
@@ -70,9 +70,9 @@ void **__fastcall GetPinnableItem(void **a1, __int128 *a2, __int128 *a3)
     v11 = *a2;
     GetUnpackagedAppPinnableItem(a1, &v14, &v11);
     Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v14);
-    if ( v5 )
+    if ( Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v15);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v15);
     }
   }
   return a1;

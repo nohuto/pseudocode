@@ -25,7 +25,7 @@ void __fastcall CFilePropSheetPage::_DisplayApplyError(CFilePropSheetPage *this)
   __int64 v9; // r8
   HWND v10; // rdx
   __int64 fuStyle; // [rsp+20h] [rbp-2E8h]
-  LPWSTR pszPath[2]; // [rsp+30h] [rbp-2D8h] BYREF
+  CLSID pszPath; // [rsp+30h] [rbp-2D8h] BYREF
   WCHAR Buffer[80]; // [rsp+40h] [rbp-2C8h] BYREF
   WCHAR v14[264]; // [rsp+E0h] [rbp-228h] BYREF
 
@@ -37,19 +37,19 @@ void __fastcall CFilePropSheetPage::_DisplayApplyError(CFilePropSheetPage *this)
       v3 = (char *)*((_QWORD *)this + 3);
     }
     wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-      pszPath,
+      &pszPath,
       v3,
       0xFFFFFFFFFFFFFFFFuLL,
       v2);
-    if ( wil::com_ptr_t<IStorageProviderIdentityInfo,wil::err_exception_policy>::operator bool(pszPath) )
+    if ( wil::com_ptr_t<IStorageProviderIdentityInfo,wil::err_exception_policy>::operator bool(&pszPath) )
     {
-      PathRemoveExtensionW(pszPath[0]);
+      PathRemoveExtensionW(*(LPWSTR *)&pszPath.Data1);
       v4 = Buffer;
       if ( !LoadStringW(g_hinst, 0x1704u, Buffer, 80) )
       {
         v4 = 0LL;
       }
-      FileNameW = PathFindFileNameW(pszPath[0]);
+      FileNameW = PathFindFileNameW(*(LPCWSTR *)&pszPath.Data1);
       v6 = ShellConstructMessageStringW(g_hinst, (const WCHAR *)0x1784, v14, FileNameW);
       if ( v6 )
       {
@@ -67,6 +67,6 @@ void __fastcall CFilePropSheetPage::_DisplayApplyError(CFilePropSheetPage *this)
         LocalFree(v6);
       }
     }
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)pszPath);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&pszPath);
   }
 }

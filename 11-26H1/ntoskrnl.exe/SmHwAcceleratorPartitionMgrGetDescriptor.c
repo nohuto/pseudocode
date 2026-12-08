@@ -51,7 +51,7 @@ PSLIST_ENTRY __fastcall SmHwAcceleratorPartitionMgrGetDescriptor(__int64 a1, cha
   int v33; // r13d
   struct _KLOCK_ENTRIES *v34; // r9
   unsigned __int64 v35; // rax
-  PSLIST_ENTRY v36; // r13
+  _SLIST_ENTRY *v36; // r13
   __int64 v37; // rax
   volatile unsigned __int8 *v38; // rdx
   int v39; // [rsp+30h] [rbp-78h] BYREF

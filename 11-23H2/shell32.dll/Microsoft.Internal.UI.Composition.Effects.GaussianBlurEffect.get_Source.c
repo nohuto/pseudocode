@@ -13,7 +13,7 @@ __int64 __fastcall Microsoft::Internal::UI::Composition::Effects::GaussianBlurEf
   struct Windows::Graphics::Effects::IGraphicsEffectSource **v2; // rbx
 
   v2 = (struct Windows::Graphics::Effects::IGraphicsEffectSource **)((char *)this + 32);
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 4);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)this + 4);
   *a2 = *v2;
   return 0LL;
 }

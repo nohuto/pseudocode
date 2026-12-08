@@ -520,7 +520,7 @@ LABEL_104:
           (PIRP)a2,
           0,
           v3,
-          NtfsOplockComplete,
+          (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
           (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
   v30 = v34;
   if ( v34 < 0 )

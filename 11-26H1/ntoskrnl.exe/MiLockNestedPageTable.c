@@ -35,7 +35,7 @@ void __fastcall MiLockNestedPageTable(__int64 a1, unsigned __int64 a2)
   volatile __int64 *v9; // rdx
   __int64 v10; // rbx
   _KLOCK_QUEUE_HANDLE *v11; // r8
-  _QWORD *v12; // rax
+  struct _KLOCK_ENTRY *v12; // rax
   __int64 v13; // rcx
   _KPROCESS *Process; // rdx
   unsigned __int64 KernelWaitTime; // r8
@@ -50,7 +50,7 @@ void __fastcall MiLockNestedPageTable(__int64 a1, unsigned __int64 a2)
   signed __int32 v24; // eax
   int v25; // ecx
   signed __int32 v26; // eax
-  unsigned int v27; // [rsp+48h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v27; // [rsp+48h] [rbp+10h] BYREF
 
   if ( a2 == 0xFFFFF6FB7DBEDF68uLL )
   {
@@ -82,9 +82,9 @@ void __fastcall MiLockNestedPageTable(__int64 a1, unsigned __int64 a2)
     CurrentPrcb->SelfmapLockHandle[v10].LockQueue.Lock = (unsigned __int64 *volatile)v9;
     v11 = &CurrentPrcb->SelfmapLockHandle[v10];
     v11->LockQueue.Next = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v12 = (_QWORD *)_InterlockedExchange64(v9, (__int64)v11);
+      v12 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v9, (__int64)v11);
       if ( v12 )
       {
         KxWaitForLockOwnerShip((__int64)&CurrentPrcb->SelfmapLockHandle[v10], v12);
@@ -102,7 +102,7 @@ void __fastcall MiLockNestedPageTable(__int64 a1, unsigned __int64 a2)
   {
     if ( (*(_DWORD *)(a1 + 184) & 0xF) != 0 && a2 >= 0xFFFFF6FB7DBED000uLL && a2 <= 0xFFFFF6FB7DBEDFFFuLL )
     {
-      v27 = 0;
+      v27.Value = 0;
       v18 = (unsigned __int64)(2 * (unsigned int)((__int64)(a2 + 0x90482413000LL) >> 3)) >> 5;
       v19 = (2 * ((__int64)(a2 + 0x90482413000LL) >> 3)) & 0x1F;
       v20 = dword_140E2E02C[v18];

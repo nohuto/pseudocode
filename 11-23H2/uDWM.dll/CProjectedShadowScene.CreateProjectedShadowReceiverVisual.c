@@ -15,27 +15,27 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall CProjectedShadowScene::CreateProjectedShadowReceiverVisual(CProjectedShadowScene *this, __int64 a2)
 {
-  __int64 v4; // rbx
-  __int64 (__fastcall *v5)(__int64, GUID *, char *); // rdi
+  void *v4; // rbx
+  __int64 (__fastcall *v5)(void *, GUID *, char *); // rdi
   _QWORD *v6; // r14
   int v7; // edi
   __int64 v8; // rdx
-  __int64 (__fastcall *v10)(__int64, _QWORD, HANDLE *); // rdi
-  __int64 (__fastcall *v11)(__int64, char *); // rdi
+  __int64 (__fastcall *v10)(void *, _QWORD, HANDLE *); // rdi
+  __int64 (__fastcall *v11)(void *, char *); // rdi
   int v12; // ebx
   __int64 v13; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+28h]
   HANDLE hObject; // [rsp+50h] [rbp+30h] BYREF
-  __int64 v16; // [rsp+60h] [rbp+40h] BYREF
+  RTL_SRWLOCK v16; // [rsp+60h] [rbp+40h] BYREF
 
   hObject = 0LL;
-  v4 = *(_QWORD *)(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6) + 32LL);
-  v16 = v4;
+  v4 = *(void **)(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6) + 32LL);
+  v16.Ptr = v4;
   if ( v4 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)v4 + 8LL))(v4);
   }
-  v5 = *(__int64 (__fastcall **)(__int64, GUID *, char *))(*(_QWORD *)v4 + 216LL);
+  v5 = *(__int64 (__fastcall **)(void *, GUID *, char *))(*(_QWORD *)v4 + 216LL);
   v6 = (_QWORD *)((char *)this + 48);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 6);
   v7 = v5(v4, &GUID_eacdd04c_117e_4e17_88f4_d1b12b0e3d89, (char *)this + 48);
@@ -55,7 +55,7 @@ LABEL_5:
     }
     return (unsigned int)v7;
   }
-  v10 = *(__int64 (__fastcall **)(__int64, _QWORD, HANDLE *))(*(_QWORD *)v4 + 224LL);
+  v10 = *(__int64 (__fastcall **)(void *, _QWORD, HANDLE *))(*(_QWORD *)v4 + 224LL);
   wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::reset(
     &hObject,
     0LL);
@@ -65,15 +65,15 @@ LABEL_5:
     v8 = 121LL;
     goto LABEL_5;
   }
-  v11 = *(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v4 + 48LL);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 5);
+  v11 = *(__int64 (__fastcall **)(void *, char *))(*(_QWORD *)v4 + 48LL);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 5);
   v7 = v11(v4, (char *)this + 40);
   if ( v7 < 0 )
   {
     v8 = 124LL;
     goto LABEL_5;
   }
-  v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 24LL))(v4);
+  v7 = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v4 + 24LL))(v4);
   if ( v7 < 0 )
   {
     v8 = 125LL;
@@ -85,7 +85,7 @@ LABEL_5:
     v8 = 128LL;
     goto LABEL_5;
   }
-  v12 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 24LL))(v4);
+  v12 = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v4 + 24LL))(v4);
   if ( v12 < 0 )
   {
     v13 = 129LL;

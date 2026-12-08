@@ -39,7 +39,7 @@ __int64 __fastcall CDefView::SelectAndPositionItem(
         if ( Item >= 0 )
         {
           CDefView::_SelectAndPosition((CDefView *)this, (const struct tagLCITEM *)&v11, a3, a4);
-          SafeRelease<IViewSettings>((__int64 *)&v11);
+          SafeRelease<IViewSettings>((IUnknown *)&v11);
           DWORD2(v11) = -1;
         }
         if ( !*((_DWORD *)this + 248) && (unsigned int)CDefView::_IsItemCountPending((CDefView *)this) || Item < 0 )

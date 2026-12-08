@@ -19,13 +19,13 @@
 
 _QWORD *__fastcall wil::locked_struct<EnterpriseChromeServiceProvider::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
         __int64 a1,
-        _QWORD *a2)
+        tagTRACKMOUSEEVENT *a2)
 {
   _RTL_CRITICAL_SECTION *v3; // rcx
 
-  *a2 = a1;
+  *(_QWORD *)&a2->cbSize = a1;
   v3 = (_RTL_CRITICAL_SECTION *)(a1 + 8);
-  a2[1] = v3;
+  a2->hwndTrack = (HWND)v3;
   EnterCriticalSection(v3);
-  return a2;
+  return &a2->cbSize;
 }

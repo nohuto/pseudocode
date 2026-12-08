@@ -6,7 +6,7 @@
  *     wmain
  */
 
-NTSTATUS __fastcall NtProcessStartupW_AfterSecurityCookieInitialized(__int64 a1)
+NTSTATUS __fastcall NtProcessStartupW_AfterSecurityCookieInitialized(PDRIVER_OBJECT a1)
 {
   NTSTATUS v2; // ebx
   _RTL_USER_PROCESS_PARAMETERS *v3; // rcx
@@ -39,7 +39,7 @@ NTSTATUS __fastcall NtProcessStartupW_AfterSecurityCookieInitialized(__int64 a1)
   __int64 v33; // [rsp+98h] [rbp+20h] BYREF
 
   v2 = 0;
-  v3 = *(_RTL_USER_PROCESS_PARAMETERS **)(a1 + 32);
+  v3 = *(_RTL_USER_PROCESS_PARAMETERS **)&a1->DriverSize;
   v33 = 0LL;
   DebugFlags = 0;
   v4 = 0LL;
@@ -131,7 +131,7 @@ LABEL_16:
     }
     v17 = v16;
     v18 = 8 * v16 + v4;
-    Heap = (char **)RtlAllocateHeap(*(PVOID *)(a1 + 48), 0, v18);
+    Heap = (char **)RtlAllocateHeap(a1->DriverExtension, 0, v18);
     v20 = Heap;
     if ( Heap )
     {

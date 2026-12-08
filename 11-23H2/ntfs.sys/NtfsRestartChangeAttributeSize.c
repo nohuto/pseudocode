@@ -50,8 +50,7 @@ char __fastcall NtfsRestartChangeAttributeSize(
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x33974u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741774, 0, 0, 211316LL);
-      JUMPOUT(0x1C01F6C92LL);
+      NtfsRaiseStatusInternal(a1, 0xC0000032, 0LL, 0LL, 211316LL);
     }
     return 0;
   }

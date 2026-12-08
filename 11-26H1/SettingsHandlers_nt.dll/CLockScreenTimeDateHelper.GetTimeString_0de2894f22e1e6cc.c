@@ -19,7 +19,7 @@ __int64 __fastcall CLockScreenTimeDateHelper::GetTimeString(
         const unsigned __int16 *a8,
         unsigned __int16 **a9)
 {
-  const WCHAR *v9; // rbx
+  const unsigned __int16 *v9; // rbx
   int v11; // edi
   __int64 v12; // rdx
   __int64 v13; // rcx

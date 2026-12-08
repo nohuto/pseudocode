@@ -21,7 +21,7 @@ void __fastcall detail::buffer_impl<CCheckMPOCache::PlaneInfo,6,1,detail::libera
   unsigned __int64 v6; // rdi
   LPVOID v7; // rbx
   __int64 v8; // r8
-  _QWORD *v9; // rdx
+  void *v9; // rdx
   _QWORD *v10; // rcx
   __int128 v11; // [rsp+20h] [rbp-48h] BYREF
   __int64 v12; // [rsp+30h] [rbp-38h]
@@ -47,7 +47,7 @@ void __fastcall detail::buffer_impl<CCheckMPOCache::PlaneInfo,6,1,detail::libera
     v7 = operator new[](saturated_mul(v6, 0x4CuLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v11, (__int64)v7, v5);
     v8 = a1[1];
-    v9 = (_QWORD *)*a1;
+    v9 = (void *)*a1;
     v13 = v11;
     v14 = v12;
     std::uninitialized_move<std::move_iterator<CCheckMPOCache::PlaneInfo *>,stdext::checked_array_iterator<CCheckMPOCache::PlaneInfo *>>(

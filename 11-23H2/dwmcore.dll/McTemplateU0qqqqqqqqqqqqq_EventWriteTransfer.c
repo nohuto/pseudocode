@@ -83,7 +83,7 @@ ULONG __fastcall McTemplateU0qqqqqqqqqqqqq_EventWriteTransfer(
   v40 = 4LL;
   v42 = 4LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &ENDFRAME_DRAWLIST_BATCH_STATS,
            a3,
            0xEu,

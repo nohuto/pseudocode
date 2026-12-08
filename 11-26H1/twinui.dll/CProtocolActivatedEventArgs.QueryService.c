@@ -16,7 +16,7 @@ __int64 __fastcall CProtocolActivatedEventArgs::QueryService(
   IUnknown **v7; // rax
   __int64 v9; // [rsp+30h] [rbp+8h] BYREF
 
-  v7 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this + 16, &v9);
+  v7 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this + 2, &v9);
   LODWORD(a4) = IUnknown_QueryService(*v7, a2, a3, a4);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
   return (unsigned int)a4;

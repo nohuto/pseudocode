@@ -11,14 +11,14 @@
  *     RtlpQueryDebugInfoRemainingSize
  */
 
-__int64 __fastcall RtlQueryProcessModuleInformation(void *a1, unsigned int a2, __int64 a3)
+__int64 __fastcall RtlQueryProcessModuleInformation(void *a1, unsigned int a2, PRTL_DEBUG_INFORMATION a3)
 {
   unsigned __int64 v5; // rdi
-  int v6; // r12d
+  unsigned int v6; // r12d
   unsigned int ProcessModuleInformationEx2; // eax
   unsigned int v8; // r10d
   size_t v9; // r15
-  _QWORD *v10; // rcx
+  _RTL_DEBUG_INFORMATION *v10; // rcx
   int v11; // r10d
   char *DebugInfo; // rax
   char *v14; // rbx
@@ -40,7 +40,7 @@ __int64 __fastcall RtlQueryProcessModuleInformation(void *a1, unsigned int a2, _
   if ( ProcessModuleInformationEx2 == -1073741820 )
   {
     v9 = (unsigned int)Size;
-    if ( RtlpQueryDebugInfoRemainingSize(a3) < v9 )
+    if ( RtlpQueryDebugInfoRemainingSize((__int64)a3) < v9 )
     {
       return (unsigned int)(v11 + 31);
     }
@@ -55,11 +55,16 @@ __int64 __fastcall RtlQueryProcessModuleInformation(void *a1, unsigned int a2, _
       }
       else
       {
-        ProcessModuleInformation = LdrQueryProcessModuleInformationEx(a1, v5, v14, Size, (unsigned int *)&v16);
+        ProcessModuleInformation = LdrQueryProcessModuleInformationEx(
+                                     a1,
+                                     v5,
+                                     (PRTL_PROCESS_MODULES)v14,
+                                     Size,
+                                     (unsigned int *)&v16);
       }
       if ( ProcessModuleInformation >= 0 )
       {
-        *(_QWORD *)(a3 + 96) = v14;
+        a3->Modules = (PRTL_PROCESS_MODULES)v14;
         return 0LL;
       }
       RtlpDeCommitQueryDebugInfo(a3, (__int64)v14, Size);

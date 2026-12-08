@@ -64,16 +64,16 @@
  *     InlineIsEqualGUID
  */
 
-__int64 __fastcall Microsoft::WRL::FtmBase::CanCastTo(Microsoft::WRL::FtmBase *this, struct _GUID *a2, void **a3)
+__int64 __fastcall Microsoft::WRL::FtmBase::CanCastTo(Microsoft::WRL::FtmBase *this, const struct _GUID *a2, void **a3)
 {
-  _DWORD *v3; // rcx
+  GUID *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r10
   _QWORD *v7; // r8
   unsigned int v8; // r9d
   __int64 v9; // r10
 
-  if ( InlineIsEqualGUID(a2, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90) )
   {
     *v4 = v5;
     return 0LL;

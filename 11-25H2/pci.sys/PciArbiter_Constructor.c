@@ -52,9 +52,15 @@ LABEL_12:
   {
     *(_QWORD *)(a5 + 8) = v9;
     *(_DWORD *)a5 = 48;
-    PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)PciArbiter_Reference);
-    PciGetDriverProxyEndpoint((_QWORD *)(v10 + 24), (__int64)PciArbiter_Dereference);
-    PciGetDriverProxyEndpoint((_QWORD *)(v11 + 32), (__int64)PciArbiter_ArbiterHandler);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+      (__int64)PciArbiter_Reference);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v10 + 24),
+      (__int64)PciArbiter_Dereference);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v11 + 32),
+      (__int64)PciArbiter_ArbiterHandler);
     *(_DWORD *)(v12 + 40) = 1;
     return 0LL;
   }

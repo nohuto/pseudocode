@@ -80,7 +80,7 @@ void __fastcall winrt::Udwm::Transitions::implementation::TransitionState::Compl
   {
     if ( *v9 )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)this + 13);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)this + 13);
     }
     *v9 = 0LL;
   }
@@ -89,7 +89,7 @@ void __fastcall winrt::Udwm::Transitions::implementation::TransitionState::Compl
   {
     if ( *v10 )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)this + 14);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)this + 14);
     }
     *v10 = 0LL;
   }

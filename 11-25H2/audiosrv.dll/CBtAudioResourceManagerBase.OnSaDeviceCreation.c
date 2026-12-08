@@ -9,7 +9,7 @@
 
 void __fastcall CBtAudioResourceManagerBase::OnSaDeviceCreation(RTL_SRWLOCK *a1, int a2, __int64 a3)
 {
-  if ( CBtAudioResourceManagerBase::IsBidirectionalSaDevice((__int64)a1, a2, a3) )
+  if ( CBtAudioResourceManagerBase::IsBidirectionalSaDevice(a1, a2, a3) )
   {
     CBtAudioResourceManagerBase::IncrementBidirectionalSaDeviceCount(a1);
   }

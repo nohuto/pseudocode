@@ -29,28 +29,28 @@
  *     RtlRaiseStatus
  */
 
-__int64 __fastcall KeReleaseSemaphoreEx(__int64 a1, int a2, int a3, __int64 a4, char a5, _DWORD *a6)
+__int64 __fastcall KeReleaseSemaphoreEx(_KSEMAPHORE *a1, int a2, int a3, __int64 a4, char a5, _DWORD *a6)
 {
-  int v7; // r15d
+  unsigned int v7; // r15d
   unsigned __int8 CurrentIrql; // bp
   struct _KPRCB *CurrentPrcb; // rsi
   unsigned int v11; // r12d
   signed __int8 v12; // cf
-  int v13; // r14d
-  int v14; // eax
-  __int64 v15; // rdi
-  __int64 v16; // r15
-  __int64 *v17; // rax
+  LONG SignalState; // r14d
+  LONG v14; // eax
+  struct _LIST_ENTRY *Flink; // rdi
+  struct _LIST_ENTRY *v16; // r15
+  struct _LIST_ENTRY *Blink; // rax
   char v18; // al
   __int64 v19; // rsi
-  char v20; // dl
-  int v21; // eax
+  char Value; // dl
+  LONG v21; // eax
   char v22; // bl
-  int v23; // edx
-  int v25; // eax
+  __int64 v23; // rdx
+  LONG v25; // eax
   __int64 v26; // [rsp+80h] [rbp+8h]
   int v27; // [rsp+88h] [rbp+10h]
-  unsigned int v28; // [rsp+90h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v28; // [rsp+90h] [rbp+18h] BYREF
   __int64 v29; // [rsp+98h] [rbp+20h]
 
   v29 = a4;
@@ -68,9 +68,9 @@ __int64 __fastcall KeReleaseSemaphoreEx(__int64 a1, int a2, int a3, __int64 a4, 
   }
   CurrentPrcb = KeGetCurrentPrcb();
   v11 = 0;
-  v12 = _interlockedbittestandset((volatile signed __int32 *)a1, 7u);
+  v12 = _interlockedbittestandset(&a1->Header.Lock, 7u);
   v26 = (__int64)CurrentPrcb;
-  v28 = 0;
+  v28.Value = 0;
   if ( v12 )
   {
     do
@@ -79,15 +79,15 @@ __int64 __fastcall KeReleaseSemaphoreEx(__int64 a1, int a2, int a3, __int64 a4, 
       {
         KeYieldProcessorEx(&v28);
       }
-      while ( (*(_DWORD *)a1 & 0x80u) != 0 );
+      while ( (a1->Header.LockNV & 0x80u) != 0 );
     }
-    while ( _interlockedbittestandset((volatile signed __int32 *)a1, 7u) );
+    while ( _interlockedbittestandset(&a1->Header.Lock, 7u) );
   }
-  v13 = *(_DWORD *)(a1 + 4);
-  v14 = v13 + a3;
-  if ( v13 + a3 < v13 || v14 > *(_DWORD *)(a1 + 24) )
+  SignalState = a1->Header.SignalState;
+  v14 = SignalState + a3;
+  if ( SignalState + a3 < SignalState || v14 > a1->Limit )
   {
-    _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
+    _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
     if ( KiIrqlFlags )
     {
       KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
@@ -99,28 +99,28 @@ __int64 __fastcall KeReleaseSemaphoreEx(__int64 a1, int a2, int a3, __int64 a4, 
     }
     return 3221225543LL;
   }
-  *(_DWORD *)(a1 + 4) = v14;
-  if ( v13 )
+  a1->Header.SignalState = v14;
+  if ( SignalState )
   {
     goto LABEL_26;
   }
-  v15 = *(_QWORD *)(a1 + 8);
-  while ( v15 != a1 + 8 )
+  Flink = a1->Header.WaitListHead.Flink;
+  while ( Flink != &a1->Header.WaitListHead )
   {
-    v16 = *(_QWORD *)v15;
-    if ( *(_QWORD *)(*(_QWORD *)v15 + 8LL) != v15 || (v17 = *(__int64 **)(v15 + 8), *v17 != v15) )
+    v16 = Flink->Flink;
+    if ( Flink->Flink->Blink != Flink || (Blink = Flink->Blink, Blink->Flink != Flink) )
     {
       __fastfail(3u);
     }
-    *v17 = v16;
-    *(_QWORD *)(v16 + 8) = v17;
-    v18 = *(_BYTE *)(v15 + 16);
+    Blink->Flink = v16;
+    v16->Blink = Blink;
+    v18 = (char)Flink[1].Flink;
     switch ( v18 )
     {
       case 1:
-        v19 = *(_QWORD *)(v15 + 24);
-        LOWORD(v29) = *(_WORD *)(v15 + 18);
-        LOBYTE(v28) = 0;
+        v19 = (__int64)Flink[1].Blink;
+        LOWORD(v29) = WORD1(Flink[1].Flink);
+        LOBYTE(v28.Value) = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v19 + 64), 0LL) )
         {
           do
@@ -140,80 +140,80 @@ __int64 __fastcall KeReleaseSemaphoreEx(__int64 a1, int a2, int a3, __int64 a4, 
         }
         if ( *(_BYTE *)(v19 + 388) == 5 )
         {
-          v20 = KiSignalThread(v26, v19, (unsigned __int16)v29, v15);
+          Value = KiSignalThread(v26, v19, (unsigned __int16)v29, (__int64)Flink);
         }
         else
         {
-          v20 = v28;
+          Value = v28.Value;
         }
         v11 = 0;
         *(_QWORD *)(v19 + 64) = 0LL;
         CurrentPrcb = (struct _KPRCB *)v26;
-        ++*(_BYTE *)(v15 + 17);
-        if ( v20 )
+        ++BYTE1(Flink[1].Flink);
+        if ( Value )
         {
-          v21 = *(_DWORD *)(a1 + 4) - 1;
-          *(_DWORD *)(a1 + 4) = v21;
+          v21 = a1->Header.SignalState - 1;
+          a1->Header.SignalState = v21;
           if ( !v21 )
           {
             goto LABEL_25;
           }
         }
 LABEL_23:
-        v15 = v16;
+        Flink = v16;
         break;
       case 2:
-        *(_BYTE *)(v15 + 17) = 5;
-        KiInsertQueueInternal(*(_QWORD *)(v15 + 24), (_QWORD *)v15);
-        v25 = *(_DWORD *)(a1 + 4) - 1;
-        *(_DWORD *)(a1 + 4) = v25;
+        BYTE1(Flink[1].Flink) = 5;
+        KiInsertQueueInternal((__int64)Flink[1].Blink, Flink);
+        v25 = a1->Header.SignalState - 1;
+        a1->Header.SignalState = v25;
         if ( !v25 )
         {
           goto LABEL_25;
         }
-        v15 = v16;
+        Flink = v16;
         break;
       case 4:
-        *(_BYTE *)(v15 + 17) = 5;
-        *(_DWORD *)(a1 + 4) = 0;
-        KiInsertQueueDpc(*(_QWORD *)(v15 + 24), a1, v15, 0LL, 0);
-        v15 = v16;
+        BYTE1(Flink[1].Flink) = 5;
+        a1->Header.SignalState = 0;
+        KiInsertQueueDpc((ULONG_PTR)Flink[1].Blink, (__int64)a1, (__int64)Flink, 0LL, 0);
+        Flink = v16;
         break;
       default:
-        KiTryUnwaitThread((__int64)CurrentPrcb, v15, 256LL, 0LL);
+        KiTryUnwaitThread((__int64)CurrentPrcb, (__int64)Flink, 256LL, 0LL);
         goto LABEL_23;
     }
   }
 LABEL_25:
   v7 = v27;
 LABEL_26:
-  _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
+  _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
   v22 = a5;
   if ( (a5 & 1) != 0 )
   {
-    v23 = 1;
+    v23 = 1LL;
     if ( (a5 & 4) == 0 )
     {
-      v23 = 3;
+      v23 = 3LL;
     }
   }
   else
   {
-    v23 = 0;
+    v23 = 0LL;
     if ( (a5 & 2) != 0 )
     {
-      KiCompleteDirectSwitchThread(CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
-      v23 = 6;
+      KiCompleteDirectSwitchThread(CurrentPrcb, CurrentPrcb->CurrentThread);
+      v23 = 6LL;
       if ( (v22 & 4) != 0 )
       {
-        v23 = 4;
+        v23 = 4LL;
       }
     }
   }
-  KiExitDispatcher((_DWORD)CurrentPrcb, v23, 1, v7, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, (struct _KTHREAD *)v23, 1, v7, CurrentIrql);
   if ( a6 )
   {
-    *a6 = v13;
+    *a6 = SignalState;
   }
   return 0LL;
 }

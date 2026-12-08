@@ -29,15 +29,15 @@ __int64 __fastcall AdtpBuildSockAddrString(
   s_w1 = a1->S_un.S_un_w.s_w1;
   if ( a1->S_un.S_un_w.s_w1 == 2 )
   {
-    return AdtpBuildIPv4Strings(a1, (__int64)a2, a3, (__int64)a4, a5);
+    return AdtpBuildIPv4Strings(a1, a2, a3, a4, a5);
   }
   if ( s_w1 == 23 )
   {
-    return AdtpBuildIPv6Strings((__int64)a1, (__int64)a2, a3, (__int64)a4, a5);
+    return AdtpBuildIPv6Strings((__int64)a1, a2, a3, a4, a5);
   }
   if ( s_w1 == 33 )
   {
-    return AdtpBuildMacStrings((__int64)a1, (__int64)a2, a3);
+    return AdtpBuildMacStrings(a1, a2, a3);
   }
   if ( a2 && a3 )
   {

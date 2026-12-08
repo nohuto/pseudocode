@@ -16,7 +16,7 @@
 
 __int64 __fastcall CD3DDevice::CreateDeviceTextureTarget(
         __int64 a1,
-        __int64 a2,
+        struct ID3D11Texture2D *a2,
         unsigned int a3,
         int a4,
         int a5,
@@ -56,7 +56,7 @@ LABEL_10:
     MilInstrumentationCheckHR_MaybeFailFast(20, &dword_1803758B8, 2u, v13, v18, 0LL);
     return v12;
   }
-  (*(void (__fastcall **)(__int64, __int128 *))(*(_QWORD *)a2 + 80LL))(a2, &v23);
+  ((void (__fastcall *)(struct ID3D11Texture2D *, __int128 *))a2->lpVtbl->GetDesc)(a2, &v23);
   if ( (v25 & 0x20) == 0 )
   {
     v12 = -2147024809;
@@ -72,7 +72,7 @@ LABEL_10:
   }
   v15 = *(_QWORD *)(a1 + 184);
   v20 = v14;
-  v16 = CDeviceTextureTarget::Create(v15, a2, (__int64)&v23, &v19, a4, a5, a6, a7, a8);
+  v16 = CDeviceTextureTarget::Create(v15, (__int64)a2, (__int64)&v23, &v19, a4, a5, a6, a7, a8);
   v12 = v16;
   if ( v16 < 0 )
   {

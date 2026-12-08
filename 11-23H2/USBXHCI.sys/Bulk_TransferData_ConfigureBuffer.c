@@ -115,7 +115,7 @@ LABEL_33:
     }
     else
     {
-      v16 = MmMapLockedPagesSpecifyCache((PMDL)v15, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010u);
+      v16 = MmMapLockedPagesSpecifyCache((PMDL)v15, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010);
     }
     *(_QWORD *)(a1 + 88) = v16;
     if ( !v16 )

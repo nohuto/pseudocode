@@ -29,7 +29,7 @@ __int64 __fastcall CDrawingContext::GenerateDrawListForOverlayColor(
   CGeometryOnlyDrawListBrush *v11; // rcx
   signed __int32 v12; // ebx
   CGeometryOnlyDrawListBrush *v13; // rax
-  __int128 v14; // xmm0
+  struct D2D_RECT_F v14; // xmm0
   CGeometryOnlyDrawListBrush *v15; // rax
   __int64 v16; // rcx
   __int64 v17; // r9
@@ -94,9 +94,9 @@ __int64 __fastcall CDrawingContext::GenerateDrawListForOverlayColor(
   {
     v13 = v25;
     *((_BYTE *)v25 + 52) = 1;
-    v14 = (__int128)*a3;
+    v14 = *a3;
     *((_DWORD *)v13 + 12) = v8;
-    *((_OWORD *)v13 + 2) = v14;
+    *((struct D2D_RECT_F *)v13 + 2) = v14;
     v15 = v25;
     v25 = 0LL;
     v26 = (struct D2D_SIZE_F)v15;

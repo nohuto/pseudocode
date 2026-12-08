@@ -11,13 +11,13 @@
 char __fastcall Shell32LoggingTelemetry::WinOldLowStorageNotify<unsigned long &,enum LOWDISK_STATE &,long &>(
         char *a1,
         int *a2,
-        int *a3)
+        struct _FILETIME *a3)
 {
   const struct _tlgProvider_t *v6; // rax
   __int64 v7; // r8
   __int64 v8; // r9
-  int v9; // ecx
-  int v11; // [rsp+40h] [rbp-18h] BYREF
+  DWORD dwLowDateTime; // ecx
+  DWORD v11; // [rsp+40h] [rbp-18h] BYREF
   int v12; // [rsp+44h] [rbp-14h] BYREF
   __int64 v13; // [rsp+48h] [rbp-10h] BYREF
   char v14; // [rsp+78h] [rbp+20h] BYREF
@@ -28,10 +28,10 @@ char __fastcall Shell32LoggingTelemetry::WinOldLowStorageNotify<unsigned long &,
     LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x200000000000LL);
     if ( (_BYTE)v6 )
     {
-      v9 = *a3;
+      dwLowDateTime = a3->dwLowDateTime;
       v12 = *a2;
       v14 = *a1;
-      v11 = v9;
+      v11 = dwLowDateTime;
       v13 = 0x1000000LL;
       LOBYTE(v6) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
                      v8,

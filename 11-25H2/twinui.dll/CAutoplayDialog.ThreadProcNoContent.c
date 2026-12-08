@@ -29,11 +29,11 @@ __int64 __fastcall CAutoplayDialog::ThreadProcNoContent(LONG_PTR lpThreadParamet
       &v8);
   }
   Chooser = CAutoPlayHandlerChooser::CreateChooser(lpThreadParameter);
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 7), 0x17u, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[1].Logger, 0x17u, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
   }
   Sleep(0xBB8u);
   (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(lpThreadParameter + 376) + 24LL))(

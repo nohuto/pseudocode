@@ -190,7 +190,7 @@ __int64 __fastcall CVirtualDesktopManager::RemoveDesktopInternal(
               {
                 wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
                   &v41,
-                  (__int64)v37);
+                  (struct IInspectable *)v37);
                 v43[0] = &v41;
                 v43[1] = (__int64 *)&v42;
                 v21 = std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>(
@@ -318,7 +318,7 @@ LABEL_36:
                 SwitcherType = CVirtualDesktopManager::GetSwitcherType((__int64)this - 8);
                 VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopDestroyedActivity::Stop(
                   (__int64)v46,
-                  (__int64)v36,
+                  v36,
                   (__int64)v37,
                   SwitcherType);
                 wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v38);

@@ -44,7 +44,7 @@ __int64 __fastcall ItemAnimationCoordinatorBase::BeginAnimation(ItemAnimationCoo
   const struct ItemAnimationCoordinatorBase::PositionChangedInfo *v21; // r14
   const struct ItemAnimationCoordinatorBase::PositionChangedInfo *v22; // rsi
   unsigned int v23; // ebx
-  bool v24; // r15
+  _BOOL8 v24; // r15
   __int64 *v25; // rbx
   __int64 *v26; // r14
   __int128 *v27; // rsi
@@ -55,7 +55,7 @@ __int64 __fastcall ItemAnimationCoordinatorBase::BeginAnimation(ItemAnimationCoo
   unsigned __int64 v33[2]; // [rsp+48h] [rbp-C0h] BYREF
   ItemAnimationCoordinatorBase *v34; // [rsp+58h] [rbp-B0h] BYREF
   ItemAnimationCoordinatorBase *v35; // [rsp+60h] [rbp-A8h] BYREF
-  __int64 v36[2]; // [rsp+68h] [rbp-A0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v36; // [rsp+68h] [rbp-A0h] BYREF
   _BYTE v37[44]; // [rsp+78h] [rbp-90h] BYREF
   int v38; // [rsp+A4h] [rbp-64h]
   int v39; // [rsp+A8h] [rbp-60h] BYREF
@@ -72,7 +72,7 @@ __int64 __fastcall ItemAnimationCoordinatorBase::BeginAnimation(ItemAnimationCoo
 
   v31 = (struct IUnknown **)*((_QWORD *)this + 2);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v31);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v36, (__int64 *)&v31, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v36, (__int64 *)&v31, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
   *((_BYTE *)this + 232) = 0;
   v2 = (_DWORD *)*((_QWORD *)this + 3);
@@ -304,6 +304,6 @@ __int64 __fastcall ItemAnimationCoordinatorBase::BeginAnimation(ItemAnimationCoo
   (*(void (__fastcall **)(ItemAnimationCoordinatorBase *))(*(_QWORD *)this + 16LL))(this);
   (*(void (__fastcall **)(ItemAnimationCoordinatorBase *))(*(_QWORD *)this + 16LL))(this);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v36);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v36);
   return 0LL;
 }

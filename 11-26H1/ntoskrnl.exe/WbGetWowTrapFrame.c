@@ -30,7 +30,7 @@ __int64 __fastcall WbGetWowTrapFrame(_DWORD *a1, __int64 a2)
     v6 = 416;
   }
   a1[12] = v5;
-  ContextThread = PspWow64GetContextThread((__int64)KeGetCurrentThread(), (__int64)(a1 + 12), v6, 0);
+  ContextThread = PspWow64GetContextThread(KeGetCurrentThread(), (__int64)(a1 + 12), v6, 0);
   if ( ContextThread >= 0 )
   {
     if ( ProcessMachine == 332 )

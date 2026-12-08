@@ -131,7 +131,7 @@ void __fastcall CDesktopTree::UpdateCVIRenderTargets(struct CVisualTree *a1, str
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 1) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_RENDER_CVIPASS_Start,
         a3,
         1u,
@@ -183,7 +183,7 @@ void __fastcall CDesktopTree::UpdateCVIRenderTargets(struct CVisualTree *a1, str
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 1) != 0 )
         {
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_RENDER_CVIPASS_Stop,
             a3,
             1u,
@@ -287,7 +287,7 @@ LABEL_22:
             goto LABEL_30;
           }
           v57 = *DwmDbg::DbgString::DbgString((char **)&v67, &v79);
-          Bounds = (const struct D2D_RECT_F *)CTreeDirty::GetBounds((__int64)a1 + 112, (float *)&v93);
+          Bounds = (const struct D2D_RECT_F *)CTreeDirty::GetBounds((__int64)a1 + 112, &v93);
           v59 = *DwmDbg::DbgString::DbgString((char **)&v70, Bounds);
           v60 = DwmDbg::DbgString::DbgString((char **)&v69, v68);
           v61 = (void **)DwmDbg::DbgString::DbgString(

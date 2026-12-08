@@ -21,11 +21,11 @@ void __fastcall CUser::InitializeBalloonReminderEvents(CUser *this)
   void *v11; // rcx
   void *v12; // rcx
 
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x83u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x83u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
   }
   CUser::InitializeEventsAndTimers(
     this,
@@ -35,11 +35,11 @@ void __fastcall CUser::InitializeBalloonReminderEvents(CUser *this)
     (struct _TP_WAIT **)this + 41,
     L"WlballoonKerberosNotificationEventName",
     (void (__cdecl *)(PTP_CALLBACK_INSTANCE, PVOID, PTP_WAIT, TP_WAIT_RESULT))CredsStaleReminderEventCallback);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x84u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x84u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
   }
   CUser::InitializeEventsAndTimers(
     this,
@@ -49,11 +49,11 @@ void __fastcall CUser::InitializeBalloonReminderEvents(CUser *this)
     (struct _TP_WAIT **)this + 45,
     L"WlballoonKerberosCloudPasswordExpired",
     (void (__cdecl *)(PTP_CALLBACK_INSTANCE, PVOID, PTP_WAIT, TP_WAIT_RESULT))CloudPasswordExpiredReminderEventCallback);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x85u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x85u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
   }
   v2 = (PTP_WAIT *)((char *)this + 392);
   CUser::InitializeEventsAndTimers(
@@ -64,11 +64,11 @@ void __fastcall CUser::InitializeBalloonReminderEvents(CUser *this)
     (struct _TP_WAIT **)this + 49,
     L"WlballoonNTLMNotificationEventName",
     (void (__cdecl *)(PTP_CALLBACK_INSTANCE, PVOID, PTP_WAIT, TP_WAIT_RESULT))NTLMIsDisabledReminderEventCallback);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x86u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x86u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
   }
   v3 = (PTP_WAIT *)((char *)this + 424);
   CUser::InitializeEventsAndTimers(
@@ -79,11 +79,11 @@ void __fastcall CUser::InitializeBalloonReminderEvents(CUser *this)
     (struct _TP_WAIT **)this + 53,
     L"WlballoonSmartCardUnlockNotificationEventName",
     (void (__cdecl *)(PTP_CALLBACK_INSTANCE, PVOID, PTP_WAIT, TP_WAIT_RESULT))SmartCardUnlockRequiredEventCallback);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x87u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x87u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
   }
   v4 = (PTP_WAIT *)((char *)this + 456);
   CUser::InitializeEventsAndTimers(

@@ -8,14 +8,18 @@
  *     _ConvertTimeHelper
  */
 
-__int64 __fastcall InitPropVariantFromSystemTimeEx(const FILETIME *a1, __int16 a2, __int16 a3, __int64 a4)
+__int64 __fastcall InitPropVariantFromSystemTimeEx(
+        const FILETIME *a1,
+        __int16 a2,
+        __int16 a3,
+        struct tagPROPVARIANT *a4)
 {
   __int64 result; // rax
-  __int16 v6; // cx
+  VARTYPE v6; // cx
 
   if ( (unsigned __int8)a3 == 1 )
   {
-    result = ConvertTimeHelper(a1, a2 & 0xFF00 | 2u, (_FILETIME *)(a4 + 8), a3 & 0xFF00 | 1u);
+    result = ConvertTimeHelper(a1, a2 & 0xFF00 | 2u, &a4->filetime, a3 & 0xFF00 | 1u);
     if ( (int)result < 0 )
     {
       return result;
@@ -27,12 +31,12 @@ __int64 __fastcall InitPropVariantFromSystemTimeEx(const FILETIME *a1, __int16 a
   {
     return 2147942487LL;
   }
-  result = ConvertTimeHelper(a1, a2 & 0xFF00 | 2u, (_FILETIME *)(a4 + 8), a3 & 0xFF00 | 3u);
+  result = ConvertTimeHelper(a1, a2 & 0xFF00 | 2u, &a4->filetime, a3 & 0xFF00 | 3u);
   if ( (int)result >= 0 )
   {
     v6 = 7;
 LABEL_8:
-    *(_WORD *)a4 = v6;
+    a4->vt = v6;
   }
   return result;
 }

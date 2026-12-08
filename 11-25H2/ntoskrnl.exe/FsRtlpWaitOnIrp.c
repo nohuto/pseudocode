@@ -25,7 +25,7 @@
 
 __int64 __fastcall FsRtlpWaitOnIrp(
         __int64 a1,
-        __int64 a2,
+        IRP *a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
@@ -41,14 +41,14 @@ __int64 __fastcall FsRtlpWaitOnIrp(
   char *v16; // rax
   _QWORD *Pool2; // rax
   _QWORD *v18; // rsi
-  __int64 v19; // rcx
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   char v20; // al
   __int64 v21; // rax
   char *v22; // rax
   _QWORD **v23; // r12
   _QWORD *v24; // rax
-  __int64 v25; // rbx
-  unsigned int v26; // ebx
+  ULONG_PTR v25; // rbx
+  unsigned int Status; // ebx
   char v27; // r15
   char v28; // r13
   NTSTATUS v29; // eax
@@ -68,10 +68,10 @@ __int64 __fastcall FsRtlpWaitOnIrp(
   _QWORD v44[2]; // [rsp+68h] [rbp-1B0h] BYREF
   __int64 v45; // [rsp+78h] [rbp-1A0h] BYREF
   __int128 v46; // [rsp+80h] [rbp-198h] BYREF
-  __int64 v47; // [rsp+90h] [rbp-188h]
+  IRP *v47; // [rsp+90h] [rbp-188h]
   __int64 v48; // [rsp+98h] [rbp-180h]
   __int64 v49; // [rsp+A0h] [rbp-178h]
-  __int64 v50; // [rsp+A8h] [rbp-170h] BYREF
+  IRP *v50; // [rsp+A8h] [rbp-170h] BYREF
   __int64 v51; // [rsp+B0h] [rbp-168h] BYREF
   _QWORD *v52; // [rsp+B8h] [rbp-160h]
   __int64 v53; // [rsp+C0h] [rbp-158h]
@@ -92,7 +92,7 @@ __int64 __fastcall FsRtlpWaitOnIrp(
   __int64 *v68; // [rsp+170h] [rbp-A8h]
   __int64 v69; // [rsp+178h] [rbp-A0h]
   struct _EVENT_DATA_DESCRIPTOR v70; // [rsp+180h] [rbp-98h] BYREF
-  __int64 *v71; // [rsp+1A0h] [rbp-78h]
+  IRP **v71; // [rsp+1A0h] [rbp-78h]
   __int64 v72; // [rsp+1A8h] [rbp-70h]
   __int64 *v73; // [rsp+1B0h] [rbp-68h]
   __int64 v74; // [rsp+1B8h] [rbp-60h]
@@ -133,15 +133,16 @@ __int64 __fastcall FsRtlpWaitOnIrp(
   v52 = Pool2;
   if ( a2 )
   {
-    v19 = *(_QWORD *)(a2 + 184);
+    CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
     Pool2[2] = a2;
-    *((_DWORD *)Pool2 + 12) = *(_DWORD *)(a2 + 56);
-    if ( *(_BYTE *)v19 != 13 || (v20 = 1, *(_DWORD *)(v19 + 24) != 589844) )
+    *((_DWORD *)Pool2 + 12) = a2->IoStatus.Information;
+    if ( CurrentStackLocation->MajorFunction != 13
+      || (v20 = 1, CurrentStackLocation->Parameters.Read.ByteOffset.LowPart != 589844) )
     {
       v20 = 0;
     }
     *((_BYTE *)v18 + 53) = v20;
-    v18[7] = *(_QWORD *)(v19 + 48);
+    v18[7] = CurrentStackLocation->FileObject;
   }
   *((_BYTE *)v18 + 52) = a7;
   if ( a4 )
@@ -178,37 +179,37 @@ __int64 __fastcall FsRtlpWaitOnIrp(
   *(_QWORD *)(a1 + 96) = v18;
   if ( a2 )
   {
-    *(_DWORD *)(a2 + 48) = 0;
+    a2->IoStatus.Status = 0;
     if ( (unsigned int)Feature_3609177402__private_IsEnabledDeviceUsageNoInline() )
     {
       v25 = *(_QWORD *)(a1 + 160);
-      *(_BYTE *)(a2 + 69) = KeAcquireQueuedSpinLock(7uLL);
-      *(_QWORD *)(a2 + 56) = v25;
+      a2->CancelIrql = KeAcquireQueuedSpinLock(7uLL);
+      a2->IoStatus.Information = v25;
     }
     else
     {
-      *(_BYTE *)(a2 + 69) = KeAcquireQueuedSpinLock(7uLL);
-      *(_QWORD *)(a2 + 56) = a1;
+      a2->CancelIrql = KeAcquireQueuedSpinLock(7uLL);
+      a2->IoStatus.Information = a1;
     }
-    if ( *(_BYTE *)(a2 + 68) )
+    if ( a2->Cancel )
     {
       if ( a4 )
       {
-        *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
-        v26 = 259;
+        a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
+        Status = 259;
       }
       else
       {
-        v26 = -1073741536;
+        Status = -1073741536;
       }
-      v36 = v26;
-      FsRtlpCancelWaitingIrp(a2, 1);
+      v36 = Status;
+      FsRtlpCancelWaitingIrp((__int64)a2, 1);
 LABEL_55:
       v30 = v40;
       goto LABEL_56;
     }
-    _InterlockedExchange64((volatile __int64 *)(a2 + 104), (__int64)FsRtlpWaitingIrpCancelRoutine);
-    KeReleaseQueuedSpinLock(7uLL, *(_BYTE *)(a2 + 69));
+    _InterlockedExchange64((volatile __int64 *)&a2->CancelRoutine, (__int64)FsRtlpWaitingIrpCancelRoutine);
+    KeReleaseQueuedSpinLock(7uLL, a2->CancelIrql);
     v18 = v52;
     v15 = 1;
   }
@@ -216,9 +217,9 @@ LABEL_55:
   {
     if ( a2 )
     {
-      *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
+      a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
     }
-    v26 = 259;
+    Status = 259;
     v36 = 259;
     goto LABEL_55;
   }
@@ -236,8 +237,8 @@ LABEL_55:
     v29 = FsRtlCancellableWaitForSingleObject(
             Object,
             (PLARGE_INTEGER)((unsigned __int64)&a8 & -(__int64)(v27 != 0)),
-            (PIRP)a2);
-    v26 = v29;
+            a2);
+    Status = v29;
     v36 = v29;
     if ( !v27 || v29 != STATUS_TIMEOUT )
     {
@@ -257,11 +258,11 @@ LABEL_55:
     LODWORD(v48) = v29;
     guard_dispatch_icall_no_overrides((__int64)&v46, 0LL);
   }
-  if ( v26 == -1073741749 || v26 == -1073741536 )
+  if ( Status == -1073741749 || Status == -1073741536 )
   {
     if ( a2 )
     {
-      IoCancelIrp((PIRP)a2);
+      IoCancelIrp(a2);
     }
     else
     {
@@ -284,8 +285,8 @@ LABEL_55:
   {
     if ( a2 )
     {
-      v26 = *(_DWORD *)(a2 + 48);
-      v36 = v26;
+      Status = a2->IoStatus.Status;
+      v36 = Status;
     }
     v30 = v40;
     *v40 = 1;
@@ -296,7 +297,7 @@ LABEL_56:
   {
     if ( (unsigned int)dword_140E06C50 > 5 )
     {
-      v37 = v26;
+      v37 = Status;
       v55 = &v37;
       v56 = 4LL;
       v33 = *v30;
@@ -320,7 +321,7 @@ LABEL_56:
   }
   else if ( (unsigned int)dword_140E06C50 > 5 )
   {
-    v39 = v26;
+    v39 = Status;
     v64 = &v39;
     v65 = 4LL;
     v34 = *v30;
@@ -337,5 +338,5 @@ LABEL_56:
       5u,
       &v63);
   }
-  return v26;
+  return Status;
 }

@@ -702,7 +702,7 @@ LABEL_128:
     UpdateDCEInUseCount(1LL, v56);
     if ( v135 )
     {
-      v89 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v58, v57, v44, v45) + 24) + 2600LL);
+      v89 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v58, v57) + 24) + 2600LL);
       if ( v89 )
       {
         if ( v89() >= 0 )

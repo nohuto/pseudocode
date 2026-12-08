@@ -71,7 +71,7 @@ __int64 __fastcall ReadString(
     }
     v21 = File;
     ++*a4;
-    v22 = inc((__int64)v21);
+    v22 = inc(v21);
     *a3 = v22;
     v23 = v22;
     if ( v22 == -1 )

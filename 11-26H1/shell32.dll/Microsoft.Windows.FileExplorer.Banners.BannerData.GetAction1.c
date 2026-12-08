@@ -10,7 +10,7 @@
 const unsigned __int16 *__fastcall Microsoft::Windows::FileExplorer::Banners::BannerData::GetAction1(
         Microsoft::Windows::FileExplorer::Banners::BannerData *this)
 {
-  __int64 v1; // rdx
+  const unsigned __int16 **v1; // rdx
 
   if ( Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty((_QWORD *)this + 13) )
   {
@@ -18,6 +18,6 @@ const unsigned __int16 *__fastcall Microsoft::Windows::FileExplorer::Banners::Ba
   }
   else
   {
-    return *(const unsigned __int16 **)v1;
+    return *v1;
   }
 }

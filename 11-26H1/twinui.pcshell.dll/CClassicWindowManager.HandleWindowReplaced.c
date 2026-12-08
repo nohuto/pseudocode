@@ -31,7 +31,7 @@ void __fastcall CClassicWindowManager::HandleWindowReplaced(CClassicWindowManage
   {
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-    v9 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this - 56, &v13);
+    v9 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 7, &v13);
     v10 = (unsigned int)IUnknown_QueryService(
                           *v9,
                           &IID_IImmersiveApplicationManager,

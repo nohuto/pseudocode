@@ -38,7 +38,7 @@ int __fastcall PspSetContextThreadInternal(PETHREAD Thread, _CONTEXT *a2, char a
   unsigned __int64 v16; // rax
   void *v17; // rsp
   __int64 v18; // rcx
-  __int64 p_ContextFlags; // rax
+  unsigned int *p_ContextFlags; // rax
   ULONG ContextFlags; // [rsp+40h] [rbp+0h] BYREF
   ULONG ContextLength; // [rsp+44h] [rbp+4h] BYREF
   PCONTEXT_EX ContextEx; // [rsp+48h] [rbp+8h] BYREF
@@ -58,12 +58,12 @@ int __fastcall PspSetContextThreadInternal(PETHREAD Thread, _CONTEXT *a2, char a
   CurrentThread = KeGetCurrentThread();
   if ( a3 )
   {
-    p_ContextFlags = (__int64)&a2->ContextFlags;
+    p_ContextFlags = &a2->ContextFlags;
     if ( (unsigned __int64)&a2->ContextFlags >= 0x7FFFFFFF0000LL )
     {
-      p_ContextFlags = 0x7FFFFFFF0000LL;
+      p_ContextFlags = (unsigned int *)0x7FFFFFFF0000LL;
     }
-    ContextFlags = *(_DWORD *)p_ContextFlags;
+    ContextFlags = *p_ContextFlags;
   }
   else
   {
@@ -93,7 +93,7 @@ int __fastcall PspSetContextThreadInternal(PETHREAD Thread, _CONTEXT *a2, char a
       if ( result >= 0 )
       {
         Context = (PCONTEXT)&ContextEx[-39].XState;
-        result = RtlpReadExtendedContext(v18, 1, (__int64)ContextEx, v15, (__int64)a2, 0LL);
+        result = RtlpReadExtendedContext(v18, 1, ContextEx, v15, (__int64)a2, 0LL);
         if ( result >= 0 )
         {
 LABEL_6:
@@ -132,7 +132,7 @@ LABEL_6:
           }
           v27[0] = v11 & 0xFD | (2 * (a5 & 1)) | 1;
           KeInitializeEvent(&Event, NotificationEvent, 0);
-          KeInitializeApc((__int64)v23, (__int64)Thread, 0, (__int64)PspGetSetContextSpecialApc, 0LL, 0LL, 0, 0LL);
+          KeInitializeApc((__int64)v23, Thread, 0, (__int64)PspGetSetContextSpecialApc, 0LL, 0LL, 0, 0LL);
           if ( (unsigned __int8)KeInsertQueueApc((__int64)v23, 1LL, (__int64)Thread, 2LL) )
           {
             KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
@@ -140,11 +140,7 @@ LABEL_14:
             v13 = v28;
             if ( v28 >= 0 && a3 == 1 && a4 == 1 )
             {
-              EtwTiLogSetContextThread(
-                KeGetCurrentThread()->PreviousMode,
-                (__int64)Thread,
-                (__int64)Context,
-                ContextFlags);
+              EtwTiLogSetContextThread(KeGetCurrentThread()->PreviousMode, Thread, (__int64)Context, ContextFlags);
             }
             return v13;
           }

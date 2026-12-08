@@ -28,7 +28,7 @@ __int64 __fastcall TxfSetupImplicitTransaction(__int64 a1)
     v3 = v5;
     *(_QWORD *)(a1 + 696) = v5;
     ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)v3[1].Data4 + 80LL));
-    TxfDereferenceTransaction((__int64 *)&v5, 1);
+    TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)&v5, 1);
   }
   return v2;
 }

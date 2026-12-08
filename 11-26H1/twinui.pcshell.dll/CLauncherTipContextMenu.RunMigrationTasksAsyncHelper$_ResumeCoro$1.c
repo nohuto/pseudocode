@@ -50,7 +50,7 @@ void __fastcall CLauncherTipContextMenu::RunMigrationTasksAsyncHelper__ResumeCor
       catch ( ... )
       {
         *(_WORD *)(a1 + 8) = -1;
-        std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+        std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
       }
       return;
     case 4:

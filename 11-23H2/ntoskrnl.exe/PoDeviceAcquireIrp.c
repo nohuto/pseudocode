@@ -8,7 +8,7 @@
  *     PopDiagTraceDeviceAcquireIrp
  */
 
-char __fastcall PoDeviceAcquireIrp(__int64 a1, char a2, __int64 a3)
+char __fastcall PoDeviceAcquireIrp(PIRP a1, char a2, __int64 a3)
 {
   char result; // al
 
@@ -16,8 +16,8 @@ char __fastcall PoDeviceAcquireIrp(__int64 a1, char a2, __int64 a3)
   {
     if ( a3 )
     {
-      *(_QWORD *)(*(_QWORD *)(a1 + 72LL * *(char *)(a1 + 66) + 200) + 40LL) = a3;
-      return PopDiagTraceDeviceAcquireIrp(a1, a3);
+      *(_QWORD *)(*((_QWORD *)&a1->Tail.CompletionKey + 9 * a1->StackCount + 10) + 40LL) = a3;
+      return PopDiagTraceDeviceAcquireIrp((__int64)a1, a3);
     }
   }
   return result;

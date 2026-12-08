@@ -24,7 +24,7 @@ int __fastcall LdrpLogDelayLoadTrigger(__int64 a1, __int64 a2, __int64 a3, __int
   _BYTE *v12; // rcx
   char *v13; // rcx
   char *v14; // rdx
-  __int64 v15; // r13
+  _UNICODE_STRING *v15; // r13
   unsigned int v16; // esi
   unsigned int v17; // r15d
   struct _PEB *v18; // r14
@@ -91,7 +91,7 @@ LABEL_19:
           v14 = Buffer;
         }
         RtlInitAnsiString(&v28, v14);
-        v15 = a1 + 72;
+        v15 = (_UNICODE_STRING *)(a1 + 72);
         v16 = *(unsigned __int16 *)(a1 + 72)
             + *(unsigned __int16 *)(a3 + 72)
             + 2 * (DestinationString.Length + v28.Length + 4);
@@ -105,7 +105,7 @@ LABEL_19:
           LdrpEventAddUnicodeString(v15, (_WORD *)&Heap->ProcessParameters + 2, v16, (int *)&v24);
           v19 = v16 - v24;
           v20 = (_WORD *)((char *)&v18->ProcessParameters + v24 + 4);
-          LdrpEventAddUnicodeString(a3 + 72, v20, v19, (int *)&v24);
+          LdrpEventAddUnicodeString((_UNICODE_STRING *)(a3 + 72), v20, v19, (int *)&v24);
           v21 = v19 - v24;
           v22 = (__int64)v20 + v24;
           LdrpEventAddAnsiString(&DestinationString.Length, v22, v21, &v24);

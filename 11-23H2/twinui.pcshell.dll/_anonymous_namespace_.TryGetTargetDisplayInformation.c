@@ -178,7 +178,7 @@ LABEL_23:
     }
     if ( (_QWORD)ppv )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&ppv);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&ppv);
     }
   }
   v15 = wil::com_ptr_t<IApplicationViewCollection,wil::err_exception_policy>::operator bool(&pv);

@@ -43,22 +43,23 @@ void __fastcall TryAttachShellFrame(struct tagTHREADINFO *a1)
   __int64 v20; // rax
   __int64 v21; // rbx
   struct tagTHREADINFO *v22; // rax
-  ULONG64 v23; // rdx
-  __int64 v24; // rax
-  __int64 v25; // rcx
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  __int64 v28; // rdx
-  __int64 v29; // [rsp+28h] [rbp-A0h]
+  __int64 v23; // rbx
+  ULONG64 v24; // rdx
+  __int64 v25; // rax
+  struct tagWND *v26; // rcx
+  __int64 v27; // rdx
+  __int64 v28; // rcx
+  __int64 v29; // rdx
+  __int64 v30; // [rsp+28h] [rbp-A0h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+60h] [rbp-68h] BYREF
   ULONG_PTR BugCheckParameter2[11]; // [rsp+70h] [rbp-58h] BYREF
-  __int64 v33; // [rsp+E0h] [rbp+18h]
+  __int64 v34; // [rsp+E0h] [rbp+18h]
 
   v1 = (__int64 *)a1;
   if ( *(_DWORD *)(*((_QWORD *)a1 + 59) + 56LL) < 0x14u )
   {
     ShellFrameThreadFromAssociation = FindShellFrameThreadFromAssociation(a1);
-    v33 = ShellFrameThreadFromAssociation;
+    v34 = ShellFrameThreadFromAssociation;
     v3 = ShellFrameThreadFromAssociation;
     if ( ShellFrameThreadFromAssociation )
     {
@@ -123,7 +124,7 @@ void __fastcall TryAttachShellFrame(struct tagTHREADINFO *a1)
             while ( *v10 );
             v1 = (__int64 *)a1;
             v12 = &WPP_RECORDER_INITIALIZED;
-            v3 = v33;
+            v3 = v34;
           }
           if ( (__int64 *)v5[11] == v1 )
           {
@@ -144,7 +145,7 @@ void __fastcall TryAttachShellFrame(struct tagTHREADINFO *a1)
                 v19,
                 *(void **)(v20 + 56744),
                 4u,
-                v29,
+                v30,
                 0x13u,
                 (GUID *)&WPP_a5e6f11b8b40370e319b448feee18df6_Traceguids);
             }
@@ -156,29 +157,29 @@ void __fastcall TryAttachShellFrame(struct tagTHREADINFO *a1)
           Win32RawLockedW32Thread::Win32RawLockedW32Thread(
             (Win32RawLockedW32Thread *)BugCheckParameter2,
             (struct _W32THREAD *)v3);
-          zzzAttachThreadInput((struct tagTHREADINFO *)v1, (struct tagTHREADINFO *)v3, 0x8001u);
-          v23 = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
-          *(_DWORD *)(v1[59] + 524) = v23;
-          v24 = Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v23);
-          tagQ::LockFocusWnd(v1[59], v24, 0LL);
-          v25 = *(_QWORD *)(v3 + 1680);
-          if ( v25 )
+          v23 = (int)zzzAttachThreadInput((struct tagTHREADINFO *)v1, (struct tagTHREADINFO *)v3, 0x8001u);
+          v24 = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
+          *(_DWORD *)(v1[59] + 524) = v24;
+          v25 = Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v24);
+          tagQ::LockFocusWnd(v1[59], v25, 0LL);
+          v26 = *(struct tagWND **)(v3 + 1680);
+          if ( v26 )
           {
-            PostMessage(v25, 840LL, 2LL);
+            PostMessage(v26, 0x348u, 2LL, v23);
           }
-          v26 = *(_QWORD *)(W32GetUserSessionState(v25) + 20064);
-          if ( v26 == v1[59] )
+          v27 = *(_QWORD *)(W32GetUserSessionState(v26) + 20064);
+          if ( v27 == v1[59] )
           {
-            v26 = *(_QWORD *)(W32GetUserSessionState(v27) + 20064);
-            if ( *(_QWORD *)(v26 + 136) )
+            v27 = *(_QWORD *)(W32GetUserSessionState(v28) + 20064);
+            if ( *(_QWORD *)(v27 + 136) )
             {
               zzzInputFocusReceivedWindowEvent(2LL);
             }
           }
-          LOBYTE(v26) = 1;
+          LOBYTE(v27) = 1;
           v1[172] = ((__int64)(int)v8 << 20) ^ (v1[172] ^ ((__int64)(int)v8 << 20)) & 0xFFFFFFFFFFEFFFFFuLL;
-          Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(BugCheckParameter2, v26);
-          Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v28);
+          Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(BugCheckParameter2, v27);
+          Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v29);
         }
       }
     }

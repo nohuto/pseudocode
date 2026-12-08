@@ -32,7 +32,7 @@ __int64 __fastcall PopFxRegisterDeviceWorker(
         ULONG_PTR *a9)
 {
   __int64 v9; // r14
-  volatile signed __int32 *v12; // rsi
+  __int64 *v12; // rsi
   unsigned int v13; // r10d
   unsigned int v14; // edi
   unsigned int v15; // r9d
@@ -68,10 +68,10 @@ __int64 __fastcall PopFxRegisterDeviceWorker(
   char *v45; // rcx
   __int64 v46; // rcx
   SIZE_T v47; // r11
-  SIZE_T v48; // r8
+  __int64 v48; // r8
   __int64 v49; // r10
   __int128 v50; // xmm0
-  SIZE_T v51; // r8
+  __int64 v51; // r8
   int v52; // eax
   int v53; // eax
   unsigned int *v54; // r10
@@ -106,7 +106,7 @@ __int64 __fastcall PopFxRegisterDeviceWorker(
   ULONG_PTR BugCheckParameter2; // [rsp+38h] [rbp-B9h] BYREF
   __int64 v85; // [rsp+40h] [rbp-B1h]
   unsigned int *v86; // [rsp+48h] [rbp-A9h]
-  SIZE_T v87; // [rsp+50h] [rbp-A1h]
+  __int64 v87; // [rsp+50h] [rbp-A1h]
   char *v88; // [rsp+58h] [rbp-99h]
   __int64 v89; // [rsp+60h] [rbp-91h]
   volatile signed __int32 *v90; // [rsp+68h] [rbp-89h] BYREF
@@ -254,7 +254,7 @@ LABEL_18:
       {
         v30 = -1073741670;
 LABEL_60:
-        v12 = v90;
+        v12 = (__int64 *)v90;
         if ( v29 && !v90 )
         {
           ExFreePoolWithTag((PVOID)v29, 'MXFP');
@@ -531,7 +531,7 @@ LABEL_59:
       goto LABEL_60;
     }
   }
-  v12 = v90;
+  v12 = (__int64 *)v90;
 LABEL_63:
   ExFreePoolWithTag(P, 'MXFP');
   if ( v12 )

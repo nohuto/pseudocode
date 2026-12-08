@@ -55,7 +55,7 @@ char __fastcall WfpAleFastUdpInspection(
   char v28; // r8
   int v29; // eax
   char v30; // cl
-  PKSPIN_LOCK v31; // rdi
+  KSPIN_LOCK *v31; // rdi
   int v32; // esi
   unsigned __int16 v33; // r13
   unsigned __int16 v34; // si
@@ -675,7 +675,7 @@ LABEL_34:
     {
       if ( *((_DWORD *)SpinLock + 10) != 6 || (v92 = *((_DWORD *)SpinLock + 12), (v92 & 0x10) != 0) )
       {
-        v31 = (PKSPIN_LOCK)(v27 + 360);
+        v31 = (KSPIN_LOCK *)(v27 + 360);
       }
       else if ( (v92 & 0x1000) != 0 )
       {

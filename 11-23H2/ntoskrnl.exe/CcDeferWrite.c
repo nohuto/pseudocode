@@ -27,7 +27,7 @@ void __stdcall CcDeferWrite(
 {
   char *PoolWithTag; // rdi
   __int64 PartitionFromFileObject; // rbx
-  _QWORD *v12; // rcx
+  PFILE_OBJECT v12; // rcx
   __int64 *PrivateVolumeCacheMapFromFileObject; // rsi
   unsigned __int64 OldIrql; // r15
   unsigned __int8 CurrentIrql; // al
@@ -52,13 +52,13 @@ void __stdcall CcDeferWrite(
   if ( PoolWithTag )
   {
     KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
-    PartitionFromFileObject = CcGetPartitionFromFileObject((__int64)FileObject);
+    PartitionFromFileObject = CcGetPartitionFromFileObject(FileObject);
     PrivateVolumeCacheMapFromFileObject = CcGetPrivateVolumeCacheMapFromFileObject(v12, PartitionFromFileObject);
     if ( _InterlockedIncrement64((volatile signed __int64 *)(PartitionFromFileObject + 1296)) <= 1 )
     {
       __fastfail(0xEu);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -117,7 +117,7 @@ void __stdcall CcDeferWrite(
     CcPostDeferredWrites(PartitionFromFileObject, (__int64)PrivateVolumeCacheMapFromFileObject);
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(PartitionFromFileObject + 768), &v29);
     CcScheduleLazyWriteScan((_BYTE *)PartitionFromFileObject, PrivateVolumeCacheMapFromFileObject, 1, 0);
-    KxReleaseQueuedSpinLock((signed __int64)&v29);
+    KxReleaseQueuedSpinLock(&v29);
     v23 = v29.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

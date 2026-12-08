@@ -11,7 +11,7 @@
 bool __fastcall PiRebalanceOptOut(__int64 a1)
 {
   __int64 v1; // rdx
-  char v2; // bl
+  bool v2; // bl
   struct _DEVICE_OBJECT *v4; // rcx
   __int64 v6; // [rsp+68h] [rbp-29h] BYREF
   __int64 v7; // [rsp+70h] [rbp-21h] BYREF

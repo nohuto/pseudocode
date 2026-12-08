@@ -16,7 +16,7 @@ char __fastcall TtmiLogProximityBlockedRequest(char a1, int a2, int a3)
   char v8; // [rsp+38h] [rbp-39h] BYREF
   int v9; // [rsp+3Ch] [rbp-35h] BYREF
   int v10; // [rsp+40h] [rbp-31h] BYREF
-  _BYTE v11[32]; // [rsp+48h] [rbp-29h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v11[2]; // [rsp+48h] [rbp-29h] BYREF
   int *v12; // [rsp+68h] [rbp-9h]
   int v13; // [rsp+70h] [rbp-1h]
   int v14; // [rsp+74h] [rbp+3h]
@@ -60,7 +60,13 @@ char __fastcall TtmiLogProximityBlockedRequest(char a1, int a2, int a3)
       v16 = 1;
       v10 = a2;
       v22 = 2;
-      LOBYTE(v3) = tlgWriteTransfer_EtwWriteTransfer(&dword_140D53918, word_1400338B2, 0LL, 0LL, 7, v11);
+      LOBYTE(v3) = tlgWriteTransfer_EtwWriteTransfer(
+                     (__int64)&dword_140D53918,
+                     (unsigned __int8 *)word_1400338B2,
+                     0LL,
+                     0LL,
+                     7u,
+                     v11);
     }
   }
   return (char)v3;

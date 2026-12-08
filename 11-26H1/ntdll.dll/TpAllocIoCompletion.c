@@ -46,9 +46,9 @@ NTSTATUS TpAllocIoCompletion(
     {
       Heap_0->CleanupGroupMember.AllocCaller.ReturnAddress = retaddr;
       v12 = TppCleanupGroupMemberInitialize(
-              (__int64)Heap_0,
+              Heap_0,
               (__int64)Context,
-              (__int64)CallbackEnviron,
+              CallbackEnviron,
               Flags,
               (__int64)&TppIopCleanupGroupMemberVFuncs);
       if ( v12 >= 0 )

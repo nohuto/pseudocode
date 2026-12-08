@@ -25,8 +25,9 @@ void __fastcall xxxMNEndMenuStateInternal(__int64 a1, __int64 a2)
   _QWORD *v10; // rcx
   __int64 UserSessionState; // rax
   __int64 v12; // rcx
-  __int64 v13[3]; // [rsp+30h] [rbp-18h] BYREF
-  char v14; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v13; // rdx
+  __int64 v14[3]; // [rsp+30h] [rbp-18h] BYREF
+  char v15; // [rsp+50h] [rbp+8h] BYREF
 
   UnlockMFMWFPWindow((__int64 *)(a2 + 64));
   UnlockMFMWFPWindow((__int64 *)(a2 + 80));
@@ -83,18 +84,18 @@ void __fastcall xxxMNEndMenuStateInternal(__int64 a1, __int64 a2)
   if ( v9 )
   {
     MenuStateOwnerLockxxxUnlock::MenuStateOwnerLockxxxUnlock(
-      (MenuStateOwnerLockxxxUnlock *)&v14,
+      (MenuStateOwnerLockxxxUnlock *)&v15,
       *(struct tagTHREADINFO ***)(a1 + 656));
     if ( (*(_DWORD *)(v9 + 8) & 0x100) != 0 )
     {
-      xxxActivateWindowWithOptions(*(_QWORD *)(*(_QWORD *)v9 + 56LL), 0LL, 0LL, 1LL, 0);
+      xxxActivateWindowWithOptions(*(struct tagWND **)(*(_QWORD *)v9 + 56LL), 0LL, 0, 1, 0);
     }
     else
     {
-      SmartObjStackRefBase<tagPOPUPMENU>::Init(v13, *(_QWORD *)v9);
-      xxxMNSetCapture((__int64)v13, v9);
-      SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v13);
+      SmartObjStackRefBase<tagPOPUPMENU>::Init(v14, *(_QWORD *)v9);
+      xxxMNSetCapture((__int64)v14, v9);
+      SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v14);
     }
-    MenuStateOwnerLockxxxUnlock::~MenuStateOwnerLockxxxUnlock((MenuStateOwnerLockxxxUnlock *)&v14);
+    MenuStateOwnerLockxxxUnlock::~MenuStateOwnerLockxxxUnlock((MenuStateOwnerLockxxxUnlock *)&v15, v13);
   }
 }

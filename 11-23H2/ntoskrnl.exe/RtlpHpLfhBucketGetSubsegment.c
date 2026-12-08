@@ -58,7 +58,7 @@ __int64 *__fastcall RtlpHpLfhBucketGetSubsegment(__int64 a1, int a2)
         SchedulerAssist[5] &= v14;
         if ( v10 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -68,14 +68,14 @@ __int64 *__fastcall RtlpHpLfhBucketGetSubsegment(__int64 a1, int a2)
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v5);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v5);
     }
     KeAbPostRelease((ULONG_PTR)v5);
     CurrentThread = KeGetCurrentThread();
     v10 = CurrentThread->SpecialApcDisable++ == -1;
     if ( v10 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(1LL, CurrentThread);
+      KiCheckForKernelApcDelivery();
     }
   }
   return v7;

@@ -11,7 +11,7 @@
 
 _QWORD *__fastcall std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::emplace<CCaptureManager::CAPTURE_FILTERED_WINDOW>(
         CBaseObject *a1,
-        _QWORD *a2,
+        struct tagRECT *a2,
         __int64 *a3,
         __int64 *a4)
 {
@@ -19,7 +19,7 @@ _QWORD *__fastcall std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::emplac
   _QWORD *v7; // r11
   __int64 *v8; // rsi
   __int64 v9; // r10
-  CBaseObject **v10; // rdi
+  __int64 *v10; // rdi
   CBaseObject **v11; // rdx
   CBaseObject *v12; // rcx
   CBaseObject *v13; // rax
@@ -33,10 +33,10 @@ _QWORD *__fastcall std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::emplac
   v4 = (__int64 *)*((_QWORD *)a1 + 1);
   if ( v4 == *((__int64 **)a1 + 2) )
   {
-    *a2 = std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::_Emplace_reallocate<CCaptureManager::CAPTURE_FILTERED_WINDOW>(
-            (__int64)a1,
-            a3,
-            a4);
+    *(_QWORD *)&a2->left = std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::_Emplace_reallocate<CCaptureManager::CAPTURE_FILTERED_WINDOW>(
+                             (__int64)a1,
+                             a3,
+                             a4);
   }
   else
   {
@@ -55,17 +55,17 @@ _QWORD *__fastcall std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::emplac
       *(_QWORD *)(v9 + 8) += 16LL;
       if ( v8 != a3 )
       {
-        v10 = (CBaseObject **)(v8 + 1);
+        v10 = v8 + 1;
         do
         {
           v8 -= 2;
-          v11 = v10;
+          v11 = (CBaseObject **)v10;
           v10 -= 2;
           v12 = 0LL;
-          v10[1] = (CBaseObject *)*v8;
-          if ( v17 != v10 )
+          v10[1] = *v8;
+          if ( v17 != (CBaseObject **)v10 )
           {
-            v12 = *v10;
+            v12 = (CBaseObject *)*v10;
             *v10 = 0LL;
           }
           v13 = *v11;
@@ -84,7 +84,7 @@ _QWORD *__fastcall std::vector<CCaptureManager::CAPTURE_FILTERED_WINDOW>::emplac
       Microsoft::WRL::ComPtr<CSpriteVisual>::InternalRelease(&v20);
       Microsoft::WRL::ComPtr<CSpriteVisual>::InternalRelease(&v19);
     }
-    *a2 = a3;
+    *(_QWORD *)&a2->left = a3;
   }
-  return a2;
+  return &a2->left;
 }

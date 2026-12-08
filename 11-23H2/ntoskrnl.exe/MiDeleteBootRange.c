@@ -25,7 +25,7 @@ unsigned __int64 __fastcall MiDeleteBootRange(unsigned __int64 a1, unsigned __in
   unsigned __int64 v5; // r15
   unsigned __int64 v6; // rsi
   unsigned __int64 v7; // r12
-  __int64 v8; // r13
+  _MMSUPPORT_FULL *v8; // r13
   LONG *SharedVm; // rbx
   KIRQL v10; // al
   unsigned __int8 v11; // r14
@@ -72,8 +72,8 @@ unsigned __int64 __fastcall MiDeleteBootRange(unsigned __int64 a1, unsigned __in
   v6 = v5;
   v7 = (((a1 + 8 * a2 - 8) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-  v8 = (__int64)AnyMultiplexedVm;
-  SharedVm = (LONG *)MiGetSharedVm((__int64)AnyMultiplexedVm);
+  v8 = (_MMSUPPORT_FULL *)AnyMultiplexedVm;
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)AnyMultiplexedVm);
   v10 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   v11 = v10;
@@ -98,10 +98,10 @@ unsigned __int64 __fastcall MiDeleteBootRange(unsigned __int64 a1, unsigned __in
     while ( v6 <= v7 );
     v4 = v40;
     v3 = v39;
-    v8 = (__int64)AnyMultiplexedVm;
+    v8 = (_MMSUPPORT_FULL *)AnyMultiplexedVm;
   }
   MiUnlockWorkingSetExclusive(v8, v11);
-  MiDeleteSystemPagableVm(v8, 0LL, v3, v4, 1, (__int64)v37);
+  MiDeleteSystemPagableVm((__int64)v8, 0LL, v3, v4, 1, (__int64)v37);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   ExAcquireResourceSharedLite(&PsLoadedModuleResource, 1u);

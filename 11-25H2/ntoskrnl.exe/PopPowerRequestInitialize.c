@@ -26,14 +26,14 @@ __int64 PopPowerRequestInitialize()
   int v8; // [rsp+5Ch] [rbp-1Dh]
   int v9; // [rsp+64h] [rbp-15h]
   int v10; // [rsp+6Ch] [rbp-Dh]
-  void *v11; // [rsp+80h] [rbp+7h]
-  __int64 (__fastcall *v12)(); // [rsp+88h] [rbp+Fh]
+  void (__fastcall *v11)(__int64, _BYTE *, __int64, __int64); // [rsp+80h] [rbp+7h]
+  void (__fastcall *v12)(__int64); // [rsp+88h] [rbp+Fh]
 
   DestinationString = 0LL;
   memset_0(v6, 0, 0x78uLL);
   RtlInitUnicodeString(&DestinationString, L"PowerRequest");
   BYTE2(v6[0]) |= 0x14u;
-  v11 = &PopPowerRequestClose;
+  v11 = PopPowerRequestClose;
   LOWORD(v6[0]) = 120;
   v12 = PopPowerRequestDelete;
   v9 = 512;
@@ -60,9 +60,9 @@ __int64 PopPowerRequestInitialize()
     PopPowerRequestTable.CompareRoutine = (_RTL_GENERIC_COMPARE_RESULTS (__fastcall *)(_RTL_AVL_TABLE *, void *, void *))PopPowerRequestTableCompare;
     v2 = (char *)&unk_140E019D9;
     PopPowerRequestTable.BalancedRoot.Parent = (_RTL_BALANCED_LINKS *)&PopPowerRequestTable;
-    PopPowerRequestTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))&PopPowerRequestTableAllocate;
+    PopPowerRequestTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))PopPowerRequestTableAllocate;
     v3 = 6LL;
-    PopPowerRequestTable.FreeRoutine = (void (__fastcall *)(_RTL_AVL_TABLE *, void *))&PopPowerRequestTableFree;
+    PopPowerRequestTable.FreeRoutine = (void (__fastcall *)(_RTL_AVL_TABLE *, void *))PopPowerRequestTableFree;
     do
     {
       *(_WORD *)(v2 - 1) = 0;

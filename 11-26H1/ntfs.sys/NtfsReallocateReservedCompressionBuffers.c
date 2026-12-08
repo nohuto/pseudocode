@@ -52,7 +52,7 @@ __int64 __fastcall NtfsReallocateReservedCompressionBuffers(__int64 a1, __int64 
       v6 = 2LL;
       ExAcquireResourceExclusiveLite(&stru_140099AC8, 1u);
       v4 = 1;
-      while ( !NtfsAcquireReservedBufferThread((__int64)&unk_140099AB8) )
+      while ( !NtfsAcquireReservedBufferThread((__int64)byte_140099AB8) )
       {
         KeDelayExecutionThread(0, 0, &NtfsShortDelay);
       }

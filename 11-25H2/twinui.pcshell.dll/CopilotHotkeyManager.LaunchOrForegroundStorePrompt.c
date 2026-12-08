@@ -51,7 +51,7 @@ void __fastcall CopilotHotkeyManager::LaunchOrForegroundStorePrompt(
   std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v11);
   if ( v9 )
   {
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete(a2);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)a2);
   }
   else
   {
@@ -79,7 +79,7 @@ void __fastcall CopilotHotkeyManager::LaunchOrForegroundStorePrompt(
                     (volatile signed __int32 **)&v13)
       + 286) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>((volatile signed __int32 **)&v13);
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete(a2);
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)a2);
       v12 = 0LL;
       CopilotHotkeyManager::ShowStorePrompt(a1, a3, (__int64)v11);
     }

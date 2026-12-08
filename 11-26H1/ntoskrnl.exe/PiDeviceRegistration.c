@@ -109,7 +109,7 @@ LABEL_16:
     goto LABEL_29;
   }
   DeviceRegProp = CmGetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, v7, 0LL, 5, &v20, v10, &v19, 0);
-  PnpUnicodeStringToWstrFree(v7, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v7, (PUNICODE_STRING)a1);
   if ( DeviceRegProp < 0 )
   {
     if ( DeviceRegProp != -1073741275 )
@@ -128,7 +128,7 @@ LABEL_16:
   {
     goto LABEL_26;
   }
-  DeviceRegProp = IopAllocateUnicodeString((__int64)a3, DestinationString.Length);
+  DeviceRegProp = IopAllocateUnicodeString(a3, DestinationString.Length);
   if ( DeviceRegProp >= 0 )
   {
     RtlCopyUnicodeString(a3, &DestinationString);

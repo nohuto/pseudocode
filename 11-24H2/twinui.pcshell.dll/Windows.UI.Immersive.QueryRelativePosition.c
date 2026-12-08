@@ -15,7 +15,7 @@
 tagRECT *__fastcall Windows::UI::Immersive::QueryRelativePosition(
         tagRECT *a1,
         tagRECT *a2,
-        __int64 a3,
+        tagRECT *a3,
         LONG *a4,
         int a5,
         int *a6)
@@ -52,7 +52,7 @@ tagRECT *__fastcall Windows::UI::Immersive::QueryRelativePosition(
   const struct tagRECT *v39; // r9
   const struct tagRECT *v40; // r9
   tagRECT v41; // xmm0
-  LPRECT v42; // rax
+  tagRECT *v42; // rax
   tagRECT v43; // xmm0
   int v44; // r8d
   const struct tagRECT *v45; // r9
@@ -79,19 +79,19 @@ tagRECT *__fastcall Windows::UI::Immersive::QueryRelativePosition(
   rc = v7;
   InflateRect(&rc, -5, -5);
   v12 = *a4;
-  v13 = *(_QWORD *)a3;
+  v13 = *(_QWORD *)&a3->left;
   v14 = a4[2];
   v15 = a4[3];
   v16 = rc.bottom - rc.top;
   v17 = rc.right - rc.left;
-  *(_QWORD *)&v50.left = *(_QWORD *)a3;
+  *(_QWORD *)&v50.left = *(_QWORD *)&a3->left;
   top = v50.top;
   if ( v13 > rc.right - rc.left )
   {
     v13 = rc.right - rc.left;
   }
   v49.left = v12;
-  v19 = *(_DWORD *)(a3 + 4) <= v16;
+  v19 = a3->top <= v16;
   v20 = a4[1];
   if ( !v19 )
   {

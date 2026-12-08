@@ -11,19 +11,19 @@
  *     TxfAccessCheck
  */
 
-void __fastcall NtfsCheckIndexForAddOrDelete(__int64 a1, __int64 a2, _QWORD *a3, unsigned int a4, __int64 a5)
+void __fastcall NtfsCheckIndexForAddOrDelete(__int64 a1, PIRP a2, _QWORD *a3, unsigned int a4, __int64 a5)
 {
   __int64 v8; // r12
   char v9; // r15
-  char *v10; // rcx
-  char v11; // al
-  char PreviousMode; // di
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
+  UCHAR MajorFunction; // al
+  char RequestorMode; // di
   unsigned int v13; // r14d
   __int64 v14; // rax
   __int64 v15; // rbx
   PGENERIC_MAPPING FileObjectGenericMapping; // rax
   int v17; // edx
-  int v18; // r8d
+  ULONG Options; // r8d
   unsigned __int64 v19; // rax
   __int64 v20; // r9
   int v21; // [rsp+84h] [rbp-34h] BYREF
@@ -37,53 +37,53 @@ void __fastcall NtfsCheckIndexForAddOrDelete(__int64 a1, __int64 a2, _QWORD *a3,
   v22 = 0LL;
   if ( a2 )
   {
-    v10 = *(char **)(a2 + 184);
-    v11 = *v10;
-    if ( !*v10 )
+    CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+    MajorFunction = CurrentStackLocation->MajorFunction;
+    if ( !CurrentStackLocation->MajorFunction )
     {
       goto LABEL_3;
     }
-    switch ( v11 )
+    switch ( MajorFunction )
     {
-      case 13:
-        if ( *(_BYTE *)(a2 + 64) || v10[1] != 4 )
+      case 0xDu:
+        if ( a2->RequestorMode || CurrentStackLocation->MinorFunction != 4 )
         {
 LABEL_29:
-          PreviousMode = 1;
+          RequestorMode = 1;
           break;
         }
-        PreviousMode = 0;
+        RequestorMode = 0;
         break;
-      case 6:
-        v18 = *((_DWORD *)v10 + 4);
-        if ( v18 != 10 )
+      case 6u:
+        Options = CurrentStackLocation->Parameters.Create.Options;
+        if ( Options != 10 )
         {
-          v19 = (unsigned int)(v18 - 11);
+          v19 = Options - 11;
           if ( (unsigned int)v19 > 0x3D || (v20 = 0x2040000000000001LL, !_bittest64(&v20, v19)) )
           {
-            if ( v18 != 71 )
+            if ( Options != 71 )
             {
               goto LABEL_4;
             }
 LABEL_3:
-            if ( (v10[2] & 1) == 0 )
+            if ( (CurrentStackLocation->Flags & 1) == 0 )
             {
 LABEL_4:
-              PreviousMode = *(_BYTE *)(a2 + 64);
+              RequestorMode = a2->RequestorMode;
               break;
             }
             goto LABEL_29;
           }
         }
-        PreviousMode = (v10[2] & 1) == 0;
+        RequestorMode = (CurrentStackLocation->Flags & 1) == 0;
         break;
-      case 5:
-        if ( *((_DWORD *)v10 + 4) != 71 )
+      case 5u:
+        if ( CurrentStackLocation->Parameters.Create.Options != 71 )
         {
           goto LABEL_4;
         }
-        PreviousMode = 1;
-        if ( (v10[2] & 1) == 0 )
+        RequestorMode = 1;
+        if ( (CurrentStackLocation->Flags & 1) == 0 )
         {
           goto LABEL_4;
         }
@@ -94,7 +94,7 @@ LABEL_4:
   }
   else
   {
-    PreviousMode = ExGetPreviousMode();
+    RequestorMode = ExGetPreviousMode();
   }
   v13 = a4 & 0xFFFFFFB9;
   if ( (*(_BYTE *)(a5 + 104) & 0x10) == 0 )
@@ -127,7 +127,7 @@ LABEL_4:
                              0,
                              (__int64)&v22,
                              (__int64)FileObjectGenericMapping,
-                             PreviousMode,
+                             RequestorMode,
                              (__int64)&v21,
                              0LL,
                              (__int64)&v23,

@@ -11,7 +11,7 @@
 void __fastcall FxDpc::DpcHandler(FxDpc *this, _KDPC *Dpc, void *SystemArgument1, void *SystemArgument2)
 {
   void (__fastcall **p_m_Callback)(WDFDPC__ *); // rdi
-  void (__fastcall *v6)(void (__fastcall **)(WDFDPC__ *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *DpcNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   FxCallbackLock *m_CallbackLock; // rcx
   unsigned __int64 ObjectHandleUnchecked; // rax
   __int64 v9; // rdx
@@ -24,11 +24,11 @@ void __fastcall FxDpc::DpcHandler(FxDpc *this, _KDPC *Dpc, void *SystemArgument1
   p_m_Callback = &this->m_Callback;
   if ( this->m_Callback )
   {
-    v6 = *(void (__fastcall **)(void (__fastcall **)(WDFDPC__ *), __int64, __int64, __int64, char))(qword_1C009FF30 + 8LL);
-    if ( v6 )
+    DpcNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->DpcNotifyRoutine;
+    if ( DpcNotifyRoutine )
     {
       v11 = 2;
-      v6(&this->m_Callback, 8LL, 2164260864LL, 3938LL, v11);
+      DpcNotifyRoutine(&this->m_Callback, 8u, 2164260864u, 3938u, v11);
     }
     m_CallbackLock = this->m_CallbackLock;
     if ( m_CallbackLock )

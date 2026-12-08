@@ -78,7 +78,7 @@ __int64 __fastcall SepVerifyDesktopAppxPackageName(__int64 a1, __int64 a2, _BYTE
     v5 = -1073741670;
     goto LABEL_26;
   }
-  v5 = AuthzBasepSetSecurityAttributesToken(SecurityAttributesList, &v21, (__int64)Pool2);
+  v5 = AuthzBasepSetSecurityAttributesToken(SecurityAttributesList, (_PS_PKG_CLAIM *)&v21, (__int64)Pool2);
   if ( v5 < 0 )
   {
     goto LABEL_24;

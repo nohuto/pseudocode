@@ -13,9 +13,9 @@
  *     NtfsWriteFileSizes
  */
 
-__int64 __fastcall NtfsSetValidDataLengthInfo(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall NtfsSetValidDataLengthInfo(__int64 a1, PIRP a2, __int64 a3, __int64 a4)
 {
-  __int64 v4; // rbp
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbp
   __int64 v7; // rax
   __int64 v8; // rcx
   __int64 v9; // rdi
@@ -27,9 +27,9 @@ __int64 __fastcall NtfsSetValidDataLengthInfo(__int64 a1, __int64 a2, __int64 a3
   signed __int64 v16; // rdx
   signed __int64 v17; // r8
 
-  v4 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( !_bittest16((const signed __int16 *)(a4 + 104), 9u)
-    && (*(_BYTE *)(a2 + 64) || *(_BYTE *)(v4 + 1) != 4)
+    && (a2->RequestorMode || CurrentStackLocation->MinorFunction != 4)
     && (*(__int16 *)(a3 + 444) >= 0 || (*(_DWORD *)(a3 + 192) & 8) == 0 && *(_QWORD *)(a3 + 456)) )
   {
     v13 = -1073741727;
@@ -42,7 +42,7 @@ LABEL_19:
     NtfsStatusTraceAndDebugInternal(0LL, v13, v14);
     return v13;
   }
-  if ( *(_BYTE *)(a3 + 444) && *(_BYTE *)(v4 + 1) != 4 )
+  if ( *(_BYTE *)(a3 + 444) && CurrentStackLocation->MinorFunction != 4 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -64,7 +64,7 @@ LABEL_41:
     goto LABEL_19;
   }
   v8 = *(_QWORD *)(a3 + 40);
-  v9 = **(_QWORD **)(a2 + 24);
+  v9 = *(_QWORD *)a2->AssociatedIrp.MasterIrp;
   if ( v9 >= v8 && v9 <= *(_QWORD *)(a3 + 32) && v9 >= 0 )
   {
     if ( v9 == v8 )
@@ -90,8 +90,8 @@ LABEL_11:
         *(_QWORD *)(a3 + 448) = v9;
       }
       NtfsWriteFileSizes(a1, a3, 0LL, 1, 1, 1);
-      NtfsUpdateScbFromFileObject(*(_QWORD *)(v4 + 48), a3, 0);
-      NtfsSetBothCacheSizes(a1, *(_FILE_OBJECT **)(v4 + 48), (_CC_FILE_SIZES *)(a3 + 24), a3);
+      NtfsUpdateScbFromFileObject(CurrentStackLocation->FileObject, a3, 0);
+      NtfsSetBothCacheSizes(a1, CurrentStackLocation->FileObject, (_CC_FILE_SIZES *)(a3 + 24), a3);
       ClearFlagInterlocked(v10, 4);
       NtfsPostUsnChangeWithOverrideOption(a1, a3, 1, 0, v11, v9 - v11, 0LL);
       return 0LL;

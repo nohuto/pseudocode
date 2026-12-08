@@ -16,23 +16,22 @@ void __fastcall _lambda_b35cf94d3c47ccf8dde42cccfd540092_::operator()(__int64 *a
 {
   char v2; // si
   __int64 *strong; // rax
-  __int64 v4; // rbx
+  ULONGLONG v4; // rbx
   __int64 v5; // rdi
   bool v6; // di
   __int64 v7[3]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v8; // [rsp+60h] [rbp+28h] BYREF
-  int v9; // [rsp+68h] [rbp+30h]
-  __int64 v10; // [rsp+70h] [rbp+38h] BYREF
-  __int64 v11; // [rsp+78h] [rbp+40h] BYREF
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+60h] [rbp+28h] BYREF
+  __int64 v9; // [rsp+70h] [rbp+38h] BYREF
+  ULONGLONG v10; // [rsp+78h] [rbp+40h] BYREF
 
   v2 = 0;
-  v9 = 0;
+  v8.Size = 0;
   strong = winrt::implements<CopilotHotkeyManager,winrt::immersive_shell_component,IImmersiveWindowMessageNotification,IApplicationViewChangeListener>::get_strong(
              *a1,
              v7);
   v4 = *strong;
   *strong = 0LL;
-  v11 = v4;
+  v10 = v4;
   if ( v7[0] )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v7);
@@ -41,29 +40,29 @@ void __fastcall _lambda_b35cf94d3c47ccf8dde42cccfd540092_::operator()(__int64 *a
   v6 = 1;
   if ( *(_QWORD *)(v5 + 632) )
   {
-    v8 = v4;
+    v8.Ptr = v4;
     Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v8);
-    winrt::Windows::System::DispatcherQueueHandler::DispatcherQueueHandler(&v10, &v8);
+    winrt::Windows::System::DispatcherQueueHandler::DispatcherQueueHandler(&v9, (__int64 *)&v8);
     v2 = 1;
-    v9 = 1;
+    v8.Size = 1;
     if ( winrt::impl::consume_Windows_System_IDispatcherQueue<winrt::Windows::System::IDispatcherQueue>::TryEnqueue(
            (__int64 **)(v5 + 632),
-           &v10) )
+           &v9) )
     {
       v6 = 0;
     }
   }
-  if ( (v2 & 1) != 0 && v10 )
+  if ( (v2 & 1) != 0 && v9 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v10);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);
   }
   if ( v6 )
   {
-    _lambda_41e2c29967671906753d8d32f5d7af18_::operator()(&v11);
-    v4 = v11;
+    _lambda_41e2c29967671906753d8d32f5d7af18_::operator()((__int64 *)&v10);
+    v4 = v10;
   }
   if ( v4 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v11);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v10);
   }
 }

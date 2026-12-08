@@ -30,7 +30,7 @@ __int64 PopGetMostRecentWakeInfo()
     v0 = qword_140C3E788;
     _InterlockedIncrement((volatile signed __int32 *)(qword_140C3E788 + 16));
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -47,7 +47,7 @@ __int64 PopGetMostRecentWakeInfo()
       SchedulerAssist[5] &= v5;
       if ( v6 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

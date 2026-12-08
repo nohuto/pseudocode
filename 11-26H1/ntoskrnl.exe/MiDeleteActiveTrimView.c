@@ -21,7 +21,7 @@ void __fastcall MiDeleteActiveTrimView(__int64 a1, __int64 a2)
   __int64 v4; // rbx
   __int64 v5; // r14
   KIRQL v6; // bp
-  __int64 v7; // rcx
+  _KGATE *v7; // rcx
   ULONG_PTR v8; // rdi
   volatile signed __int64 *v9; // rbx
   signed __int64 BugCheckParameter4; // rax
@@ -54,7 +54,7 @@ void __fastcall MiDeleteActiveTrimView(__int64 a1, __int64 a2)
     v5 = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(v3 + 1198));
     v6 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v5 + 21384));
     --*(_DWORD *)(v4 + 56);
-    v7 = *(_QWORD *)(*(_QWORD *)(v3 + 1040) + 72LL);
+    v7 = *(_KGATE **)(*(_QWORD *)(v3 + 1040) + 72LL);
     if ( v7 )
     {
       KeSignalGate(v7, 1);
@@ -70,7 +70,7 @@ void __fastcall MiDeleteActiveTrimView(__int64 a1, __int64 a2)
     v9 = (volatile signed __int64 *)(v8 - 48);
     if ( ObpTraceFlags )
     {
-      ObpPushStackInfo(v8 - 48, 0xFFFFFFFFLL, 2002152781LL);
+      ObpPushStackInfo(v8 - 48, -1, 0x77566D4Du);
     }
     BugCheckParameter4 = _InterlockedDecrement64(v9);
     if ( BugCheckParameter4 <= 0 )

@@ -199,7 +199,7 @@ LABEL_43:
       OutHeaders = 0LL;
       v13 = (char *)RtlImageDirectoryEntryToData(*(PVOID *)(v12 + 48), 1u, 1u, &Size);
       v39 = v13;
-      if ( v12 == LdrpImageEntry && ((*((_QWORD *)&xmmword_1801EF4F0 + 1) >> 44) & 3) == 1 )
+      if ( v12 == LdrpImageEntry && ((LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 44) & 3) == 1 )
       {
         RtlImageNtHeaderEx(3u, *(PVOID *)(v12 + 48), 0LL, &OutHeaders);
         if ( LdrpCheckPagesForTampering((__int64)&OutHeaders->OptionalHeader.DataDirectory[1], 8LL)

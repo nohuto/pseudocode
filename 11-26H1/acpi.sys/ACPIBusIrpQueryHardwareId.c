@@ -17,10 +17,10 @@ __int64 __fastcall ACPIBusIrpQueryHardwareId(wchar_t **a1, SIZE_T *a2, __int64 *
   void *v6; // r15
   int v7; // r14d
   wchar_t *v8; // rax
-  size_t v9; // rbx
+  SIZE_T v9; // rbx
   NTSTRSAFE_PWSTR v10; // rdi
   const char *v11; // rax
-  __int64 v12; // rdx
+  __int64 *v12; // rdx
   const char *v13; // rcx
   __int64 v14; // r8
   __int64 v16; // rcx
@@ -276,7 +276,7 @@ LABEL_4:
   if ( a3 )
   {
     v14 = a3[1];
-    v12 = (__int64)a3;
+    v12 = a3;
     if ( (v14 & 0x200000000000LL) != 0 )
     {
       v11 = (const char *)a3[76];
@@ -290,14 +290,14 @@ LABEL_4:
   {
     WPP_RECORDER_SF_qdLqss(
       WPP_GLOBAL_Control->AutoLogContext,
-      v12,
+      (__int64)v12,
       (__int64)&WPP_RECORDER_INITIALIZED,
       0x29u,
       dwFlags,
       pszFormat,
       v31,
       v7,
-      v12,
+      (char)v12,
       v11,
       v13);
   }

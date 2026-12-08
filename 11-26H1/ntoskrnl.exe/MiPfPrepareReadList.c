@@ -185,7 +185,7 @@ __int64 __fastcall MiPfPrepareReadList(__int64 a1, char **a2)
     v23 = MiPfConvertFileOffsetToProto((__int64)v67, *(_QWORD *)&v4[2 * v22 + 4] & 0xFFFFFFFFFFFFFF80uLL);
     if ( v23 == -1073741746 )
     {
-      goto LABEL_25;
+      goto LABEL_24;
     }
     if ( v23 < 0 )
     {
@@ -196,31 +196,31 @@ __int64 __fastcall MiPfPrepareReadList(__int64 a1, char **a2)
     v24 = (unsigned __int64)v70;
     if ( v70 == v19 )
     {
-      goto LABEL_24;
+      goto LABEL_23;
     }
     v25 = *v70;
     v19 = v70;
     if ( (*v70 & 1) != 0 )
     {
       MiUpdatePfnForPrefetchByPte((unsigned __int64)v70, v53, v60);
-      goto LABEL_24;
+      goto LABEL_23;
     }
     v26 = v69;
     if ( (v25 & 0x400) != 0 )
     {
       if ( (*(_DWORD *)(v7 + 56) & 0x30000000) != 0x10000000 )
       {
-        goto LABEL_28;
+        goto LABEL_27;
       }
       v49 = MiGetInPageSupportBlock(0, v62);
       if ( !v49 )
       {
         if ( !v52 )
         {
-          goto LABEL_63;
+          goto LABEL_62;
         }
         v10 = v51;
-        goto LABEL_61;
+        goto LABEL_60;
       }
       MiInitializeInPageSupportForGetExtents((__int64)v49, (__int64)v26, v24, 0LL);
       MiFaultGetFileExtents(0LL, v50);
@@ -238,7 +238,7 @@ __int64 __fastcall MiPfPrepareReadList(__int64 a1, char **a2)
       v40 = MiReverseSwizzleInvalidPte(*v70);
       if ( (v40 & 0x400) != 0 || (v40 & 0x800) != 0 || (v40 & 8) != 0 )
       {
-LABEL_28:
+LABEL_27:
         v27 = (__int64 *)v59;
         v28 = v59;
         if ( v51 )
@@ -249,7 +249,7 @@ LABEL_28:
         if ( v58 != v26 )
         {
           v29 = v24;
-          goto LABEL_32;
+          goto LABEL_31;
         }
         MiGetPteAddress(v61);
         PteAddress = MiGetPteAddress(v24);
@@ -257,7 +257,7 @@ LABEL_28:
         v29 = v24;
         if ( !v43 )
         {
-LABEL_32:
+LABEL_31:
           v29 |= 2uLL;
           v58 = v26;
           *v27 = v29;
@@ -278,7 +278,7 @@ LABEL_32:
           v10 = v28;
           if ( !*v63 )
           {
-            goto LABEL_57;
+            goto LABEL_56;
           }
           --*v63;
         }
@@ -286,9 +286,9 @@ LABEL_32:
         {
           if ( v52 )
           {
-            goto LABEL_60;
+            goto LABEL_59;
           }
-LABEL_63:
+LABEL_62:
           Mdls = -1073741670;
 LABEL_9:
           v12 = P;
@@ -324,9 +324,9 @@ LABEL_9:
             Mdls = -1073741801;
             goto LABEL_9;
           }
-LABEL_60:
+LABEL_59:
           v10 = v28;
-          goto LABEL_61;
+          goto LABEL_60;
         }
         v61 = v24;
         if ( (unsigned int)MiGetPfnSlabType(48 * SlabPage - 0x220000000000LL) == 9 )
@@ -346,21 +346,21 @@ LABEL_60:
         v51 = v28;
         v7 = v65;
       }
-LABEL_24:
+LABEL_23:
       v8 = v72;
-LABEL_25:
+LABEL_24:
       v22 = (unsigned int)(v22 + 1);
     }
   }
   v10 = v51;
-LABEL_57:
+LABEL_56:
   Mdls = v74;
 LABEL_8:
   if ( !v52 )
   {
     goto LABEL_9;
   }
-LABEL_61:
+LABEL_60:
   v44 = (char *)P;
   v45 = v62;
   v46 = SessionId;

@@ -9,7 +9,7 @@
 
 void __fastcall DXGPROCESS::RemoveCopyProtection(struct _KTHREAD **this, __int64 a2)
 {
-  unsigned __int64 v3; // rax
+  __int64 v3; // rax
   __int64 v4; // rbx
   __int64 v5; // rcx
   __int64 v6; // rdx

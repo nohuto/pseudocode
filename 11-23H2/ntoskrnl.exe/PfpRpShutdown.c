@@ -94,7 +94,7 @@ LABEL_15:
   *v5 = 0;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 48), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 48));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 48));
   }
   KeAbPostRelease(a1 + 48);
   KeLeaveCriticalRegion();

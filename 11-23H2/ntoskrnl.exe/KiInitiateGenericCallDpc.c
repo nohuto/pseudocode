@@ -12,14 +12,14 @@
  *     KiInsertQueueDpc
  */
 
-__int64 __fastcall KiInitiateGenericCallDpc(__int64 a1, _QWORD *a2)
+__int64 __fastcall KiInitiateGenericCallDpc(struct _KPRCB *a1, _QWORD *a2)
 {
   ULONG ActiveProcessorCount; // eax
-  __int64 *v5; // rdi
+  struct _KPRCB **v5; // rdi
   __int64 v6; // rsi
-  __int64 v7; // rdx
-  ULONG_PTR v8; // rcx
-  unsigned int v9; // ebx
+  struct _KPRCB *v7; // rdx
+  ULONG_PTR p_CallDpc; // rcx
+  int v9; // ebx
   __int64 result; // rax
   ULONG v11; // [rsp+50h] [rbp+8h] BYREF
   ULONG v12; // [rsp+58h] [rbp+10h] BYREF
@@ -31,24 +31,24 @@ __int64 __fastcall KiInitiateGenericCallDpc(__int64 a1, _QWORD *a2)
   v12 = ActiveProcessorCount;
   if ( ActiveProcessorCount )
   {
-    v5 = KiProcessorBlock;
+    v5 = (struct _KPRCB **)KiProcessorBlock;
     v6 = ActiveProcessorCount;
     do
     {
       v7 = *v5;
-      v8 = *v5 + 32352;
-      *(_QWORD *)(v8 + 24) = *a2;
-      *(_QWORD *)(v8 + 32) = a2[1];
+      p_CallDpc = (ULONG_PTR)&(*v5)->CallDpc;
+      *(_QWORD *)(p_CallDpc + 24) = *a2;
+      *(_QWORD *)(p_CallDpc + 32) = a2[1];
       if ( v7 != a1 )
       {
-        KiInsertQueueDpc(v8, (__int64)&v11, (__int64)&v12, 0LL, 0);
+        KiInsertQueueDpc(p_CallDpc, (__int64)&v11, (__int64)&v12, 0LL, 0);
       }
       ++v5;
       --v6;
     }
     while ( v6 );
   }
-  ((void (__fastcall *)(__int64, _QWORD, ULONG *, ULONG *))*a2)(a1 + 32352, a2[1], &v11, &v12);
+  ((void (__fastcall *)(_KDPC *, _QWORD, ULONG *, ULONG *))*a2)(&a1->CallDpc, a2[1], &v11, &v12);
   v9 = 0;
   while ( 1 )
   {
@@ -61,7 +61,7 @@ __int64 __fastcall KiInitiateGenericCallDpc(__int64 a1, _QWORD *a2)
       && (HvlEnlightenments & 0x40) != 0
       && KiCheckVpBackingLongSpinWaitHypercall() )
     {
-      HvlNotifyLongSpinWait(v9);
+      HvlNotifyLongSpinWait();
     }
     else
     {

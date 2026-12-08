@@ -49,7 +49,7 @@ __int64 __fastcall MiReplaceLockedPage(__int64 a1, ULONG_PTR a2, unsigned __int6
           {
             MiUnlockProtoPoolPage(v13, v16);
             *(_QWORD *)(a2 + 16) = ZeroPte;
-            MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(a2 + 16));
+            MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(a2 + 16));
             MiReleaseFreshPage(a2);
             return 1LL;
           }

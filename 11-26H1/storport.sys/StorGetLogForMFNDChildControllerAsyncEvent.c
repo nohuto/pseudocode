@@ -21,7 +21,7 @@ char __fastcall StorGetLogForMFNDChildControllerAsyncEvent(__int64 a1, unsigned 
   char v14; // al
   IO_WORKITEM_ROUTINE *v15; // r12
   __int64 v16; // rsi
-  _BYTE *v17; // rdx
+  unsigned __int16 *v17; // rdx
   __int64 v18; // r10
   int v19; // ecx
   __int64 v20; // r15
@@ -41,14 +41,14 @@ char __fastcall StorGetLogForMFNDChildControllerAsyncEvent(__int64 a1, unsigned 
   v12 = *((_DWORD *)a3 + 1) & 7;
   if ( !v12 )
   {
-    v15 = (IO_WORKITEM_ROUTINE *)&StorGetAndLogNVMeErrorInfoWorkRoutine;
+    v15 = (IO_WORKITEM_ROUTINE *)StorGetAndLogNVMeErrorInfoWorkRoutine;
     v16 = *(_QWORD *)(*(_QWORD *)(v7 + 6224) + 56LL);
     goto LABEL_11;
   }
   v13 = v12 - v10;
   if ( !v13 )
   {
-    v15 = (IO_WORKITEM_ROUTINE *)&StorGetAndLogNVMeSmartHealthInfoWorkRoutine;
+    v15 = (IO_WORKITEM_ROUTINE *)StorGetAndLogNVMeSmartHealthInfoWorkRoutine;
     v16 = *(_QWORD *)(*(_QWORD *)(v7 + 6224) + 64LL);
     goto LABEL_11;
   }
@@ -61,13 +61,13 @@ char __fastcall StorGetLogForMFNDChildControllerAsyncEvent(__int64 a1, unsigned 
   {
     if ( v14 == -2 )
     {
-      v15 = (IO_WORKITEM_ROUTINE *)&StorGetAndLogMFNDQoSStatisticsWorkRoutine;
+      v15 = (IO_WORKITEM_ROUTINE *)StorGetAndLogMFNDQoSStatisticsWorkRoutine;
       v16 = *(_QWORD *)(*(_QWORD *)(v7 + 6224) + 48LL);
       goto LABEL_11;
     }
     return 0;
   }
-  v15 = StorGetAndLogNVMeDevicePanicWorkRoutine;
+  v15 = (IO_WORKITEM_ROUTINE *)StorGetAndLogNVMeDevicePanicWorkRoutine;
   v16 = *(_QWORD *)(*(_QWORD *)(v7 + 6224) + 72LL);
 LABEL_11:
   if ( v16 && v6 )
@@ -76,21 +76,21 @@ LABEL_11:
     v18 = v4;
     do
     {
-      v19 = *((unsigned __int16 *)v17 - 1);
+      v19 = *(v17 - 1);
       if ( (unsigned __int16)(v19 - v10) > 0xFFFDu
         || v19 > *(unsigned __int16 *)(*(_QWORD *)(a1 + 6216) + 8LL) - (int)v10 )
       {
-        *v17 |= v10;
+        *(_BYTE *)v17 |= v10;
         v9 += v10;
       }
       else if ( _interlockedbittestandset(
-                  (volatile signed __int32 *)(v16 + 4 * (((unsigned __int64)*((unsigned __int16 *)v17 - 1) - v10) >> 5)),
-                  ((unsigned __int8)*((_WORD *)v17 - 1) - 1) & 0x1F) )
+                  (volatile signed __int32 *)(v16 + 4 * (((unsigned __int64)*(v17 - 1) - v10) >> 5)),
+                  ((unsigned __int8)*(v17 - 1) - 1) & 0x1F) )
       {
-        *v17 |= 2u;
+        *(_BYTE *)v17 |= 2u;
         v8 += v10;
       }
-      v17 += 8;
+      v17 += 4;
       v18 -= v10;
     }
     while ( v18 );

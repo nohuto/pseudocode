@@ -20,7 +20,7 @@ __int64 __fastcall CAppListExtensionItem::CreateInstance(
   __int64 v7; // rsi
   int v8; // ebx
   HRESULT (__stdcall *QueryInterface)(IShellItem *, const IID *const, void **); // rdi
-  _DWORD *v10; // rcx
+  GUID *v10; // rcx
   struct IExtensionListItem *v12; // [rsp+50h] [rbp+18h] BYREF
 
   *a3 = 0LL;

@@ -77,85 +77,86 @@ __int64 __fastcall EtwSetPerformanceTraceInformation(char *Address, SIZE_T Lengt
   unsigned int v34; // ebx
   wchar_t *v35; // rax
   wchar_t *v36; // r14
+  __int64 v37; // rcx
   int CpuVendor; // eax
-  unsigned int v38; // edx
-  struct _KTHREAD *v39; // rax
-  unsigned int *v40; // rax
-  unsigned int v42; // r14d
+  unsigned int v39; // edx
+  struct _KTHREAD *v40; // rax
+  unsigned int *v41; // rax
   unsigned int v43; // r14d
-  unsigned int v44; // edx
-  struct _KTHREAD *v45; // rax
-  unsigned int *v46; // rax
-  _WORD *v47; // rax
-  unsigned int v48; // esi
+  unsigned int v44; // r14d
+  unsigned int v45; // edx
+  struct _KTHREAD *v46; // rax
+  unsigned int *v47; // rax
+  _WORD *v48; // rax
+  unsigned int v49; // esi
   wchar_t *Pool2; // rax
-  wchar_t *v50; // rdi
-  void *v51; // rcx
-  unsigned int v52; // edx
-  char v53; // r14
-  struct _KTHREAD *v54; // rax
-  unsigned int *v55; // rax
-  unsigned int v56; // r14d
-  char *v57; // r12
-  unsigned int v58; // edx
-  struct _KTHREAD *v59; // rax
-  unsigned int *v60; // rax
-  unsigned int v61; // edx
+  wchar_t *v51; // rdi
+  void *v52; // rcx
+  unsigned int v53; // edx
+  char v54; // r14
+  struct _KTHREAD *v55; // rax
+  unsigned int *v56; // rax
+  unsigned int v57; // r14d
+  char *v58; // r12
+  unsigned int v59; // edx
+  struct _KTHREAD *v60; // rax
+  unsigned int *v61; // rax
+  unsigned int v62; // edx
   struct _KTHREAD *CurrentThread; // rax
-  unsigned int *v63; // rax
-  char v64; // [rsp+30h] [rbp-1B8h]
-  char v65; // [rsp+31h] [rbp-1B7h]
+  unsigned int *v64; // rax
+  char v65; // [rsp+30h] [rbp-1B8h]
+  char v66; // [rsp+31h] [rbp-1B7h]
   PVOID P; // [rsp+38h] [rbp-1B0h] BYREF
-  char v67; // [rsp+40h] [rbp-1A8h]
-  int v69; // [rsp+44h] [rbp-1A4h]
-  int v70; // [rsp+48h] [rbp-1A0h]
-  unsigned int v71; // [rsp+4Ch] [rbp-19Ch]
-  unsigned int v72; // [rsp+50h] [rbp-198h]
-  int v73; // [rsp+54h] [rbp-194h]
-  int v74; // [rsp+58h] [rbp-190h]
-  int v75; // [rsp+5Ch] [rbp-18Ch]
-  int v76; // [rsp+60h] [rbp-188h]
-  unsigned int v77; // [rsp+64h] [rbp-184h]
-  int v78; // [rsp+68h] [rbp-180h]
-  ULONG v79; // [rsp+6Ch] [rbp-17Ch]
-  __int128 v80; // [rsp+70h] [rbp-178h] BYREF
+  char v68; // [rsp+40h] [rbp-1A8h]
+  int v70; // [rsp+44h] [rbp-1A4h]
+  int v71; // [rsp+48h] [rbp-1A0h]
+  unsigned int v72; // [rsp+4Ch] [rbp-19Ch]
+  unsigned int v73; // [rsp+50h] [rbp-198h]
+  int v74; // [rsp+54h] [rbp-194h]
+  int v75; // [rsp+58h] [rbp-190h]
+  int v76; // [rsp+5Ch] [rbp-18Ch]
+  int v77; // [rsp+60h] [rbp-188h]
+  unsigned int v78; // [rsp+64h] [rbp-184h]
+  int v79; // [rsp+68h] [rbp-180h]
+  ULONG v80; // [rsp+6Ch] [rbp-17Ch]
+  __int128 v81; // [rsp+70h] [rbp-178h] BYREF
   wchar_t *Src[2]; // [rsp+80h] [rbp-168h]
-  _DWORD v82[68]; // [rsp+90h] [rbp-158h] BYREF
-  __int64 v83; // [rsp+1A0h] [rbp-48h] BYREF
-  int v84; // [rsp+1A8h] [rbp-40h]
+  _DWORD v83[68]; // [rsp+90h] [rbp-158h] BYREF
+  __int64 v84; // [rsp+1A0h] [rbp-48h] BYREF
+  int v85; // [rsp+1A8h] [rbp-40h]
 
   v4 = Length;
   if ( (unsigned int)Length < 4 )
   {
     return 3221225485LL;
   }
-  v69 = *(_DWORD *)Address;
+  v70 = *(_DWORD *)Address;
   v7 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 108);
-  if ( v69 > 16 )
+  if ( v70 > 16 )
   {
-    if ( v69 > 22 )
+    if ( v70 > 22 )
     {
-      if ( v69 == 23 )
+      if ( v70 == 23 )
       {
         if ( v4 >= 0x18 )
         {
-          v80 = *(_OWORD *)Address;
+          v81 = *(_OWORD *)Address;
           Src[0] = *((wchar_t **)Address + 2);
-          v61 = WORD4(v80);
-          if ( WORD4(v80) == 0xFFFF )
+          v62 = WORD4(v81);
+          if ( WORD4(v81) == 0xFFFF )
           {
-            v61 = *(unsigned __int8 *)(v7 + 4232);
+            v62 = *(unsigned __int8 *)(v7 + 4232);
           }
           CurrentThread = KeGetCurrentThread();
           --CurrentThread->KernelApcDisable;
-          v63 = EtwpAcquireLoggerContextByLoggerId(v7, v61, 1);
-          v18 = (unsigned __int64)v63;
-          if ( v63 )
+          v64 = EtwpAcquireLoggerContextByLoggerId(v7, v62, 1);
+          v18 = (unsigned __int64)v64;
+          if ( v64 )
           {
-            v9 = EtwpCheckLoggerControlAccess(0x80u, (__int64)v63);
+            v9 = EtwpCheckLoggerControlAccess(0x80u, (__int64)v64);
             if ( v9 >= 0 )
             {
-              updated = EtwpUpdateProcessorTraceConfiguration(v18, (__int64)&v80);
+              updated = EtwpUpdateProcessorTraceConfiguration(v18, (__int64)&v81);
               goto LABEL_159;
             }
             goto LABEL_160;
@@ -164,13 +165,13 @@ __int64 __fastcall EtwSetPerformanceTraceInformation(char *Address, SIZE_T Lengt
         }
         return 3221225476LL;
       }
-      if ( v69 == 24 )
+      if ( v70 == 24 )
       {
         goto LABEL_47;
       }
-      if ( v69 != 25 )
+      if ( v70 != 25 )
       {
-        if ( v69 != 26 )
+        if ( v70 != 26 )
         {
           return (unsigned int)-1073741822;
         }
@@ -180,11 +181,11 @@ __int64 __fastcall EtwSetPerformanceTraceInformation(char *Address, SIZE_T Lengt
     }
     else
     {
-      if ( v69 == 22 )
+      if ( v70 == 22 )
       {
-        v80 = 0LL;
+        v81 = 0LL;
         Src[0] = 0LL;
-        memset(&v82[1], 0, 0x108uLL);
+        memset(&v83[1], 0, 0x108uLL);
         LODWORD(P) = 0;
         if ( AccessMode && !EtwpUserInAdminOrLogUsersGroup() )
         {
@@ -192,77 +193,77 @@ __int64 __fastcall EtwSetPerformanceTraceInformation(char *Address, SIZE_T Lengt
         }
         if ( v4 == 20 )
         {
-          v83 = *((_QWORD *)Address + 1);
-          v84 = *((_DWORD *)Address + 4);
-          LODWORD(v80) = *((_DWORD *)Address + 1);
-          v9 = ((__int64 (__fastcall *)(__int64, __int64, __int128 *, PVOID *))off_140C020E8[0])(1LL, 24LL, &v80, &P);
+          v84 = *((_QWORD *)Address + 1);
+          v85 = *((_DWORD *)Address + 4);
+          LODWORD(v81) = *((_DWORD *)Address + 1);
+          v9 = ((__int64 (__fastcall *)(__int64, __int64, __int128 *, PVOID *))off_140C020E8[0])(1LL, 24LL, &v81, &P);
           if ( v9 < 0 )
           {
             return (unsigned int)v9;
           }
-          v82[0] = v80;
-          EtwpGetMicroarchitecturalPmcAffinity((__int64)&v83, (unsigned __int16 *)&v82[2]);
-          v48 = wcsnlen(Src[0], 0xFFuLL);
-          Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 2LL * (v48 + 1), 'PwtE');
-          v50 = Pool2;
+          v83[0] = v81;
+          EtwpGetMicroarchitecturalPmcAffinity((__int64)&v84, (unsigned __int16 *)&v83[2]);
+          v49 = wcsnlen(Src[0], 0xFFuLL);
+          Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 2LL * (v49 + 1), 'PwtE');
+          v51 = Pool2;
           if ( !Pool2 )
           {
             return 3221225495LL;
           }
-          wcsncpy_s(Pool2, v48 + 1, Src[0], v48);
-          v9 = ((__int64 (__fastcall *)(__int64, __int64, _DWORD *))off_140C020F0[0])(21LL, 272LL, v82);
-          EtwpRemoveMicroarchitecturalPmcFromRegistry(v50, v48, (__int64)&v83);
-          v26 = v50;
+          wcsncpy_s(Pool2, v49 + 1, Src[0], v49);
+          v9 = ((__int64 (__fastcall *)(__int64, __int64, _DWORD *))off_140C020F0[0])(21LL, 272LL, v83);
+          EtwpRemoveMicroarchitecturalPmcFromRegistry(v51, v49, (__int64)&v84);
+          v26 = v51;
           goto LABEL_96;
         }
         return 3221225476LL;
       }
-      if ( v69 == 17 )
+      if ( v70 == 17 )
       {
 LABEL_106:
         if ( v4 < 0x10 )
         {
           return 3221225476LL;
         }
-        v42 = v4 - 16;
-        if ( (v42 & 3) != 0 )
+        v43 = v4 - 16;
+        if ( (v43 & 3) != 0 )
         {
           return 3221225485LL;
         }
-        v43 = v42 >> 2;
-        if ( (unsigned __int16)v43 > v6 )
+        v44 = v43 >> 2;
+        if ( (unsigned __int16)v44 > v6 )
         {
           return 3221225485LL;
         }
         if ( !PsIsCurrentThreadInServerSilo() )
         {
           P = (PVOID)*((_QWORD *)Address + 1);
-          memmove(&v83, Address + 16, 4LL * (unsigned __int16)v43);
-          v44 = (unsigned __int16)P;
+          memmove(&v84, Address + 16, 4LL * (unsigned __int16)v44);
+          v45 = (unsigned __int16)P;
           if ( (unsigned __int16)P == 0xFFFF )
           {
-            v44 = *(unsigned __int8 *)(v7 + 4232);
+            v45 = *(unsigned __int8 *)(v7 + 4232);
           }
-          v45 = KeGetCurrentThread();
-          --v45->KernelApcDisable;
-          v46 = EtwpAcquireLoggerContextByLoggerId(v7, v44, 1);
-          v18 = (unsigned __int64)v46;
-          if ( !v46 )
+          v46 = KeGetCurrentThread();
+          --v46->KernelApcDisable;
+          v47 = EtwpAcquireLoggerContextByLoggerId(v7, v45, 1);
+          v18 = (unsigned __int64)v47;
+          if ( !v47 )
           {
             goto LABEL_37;
           }
-          v19 = v46;
-          if ( (v46[3] & 0x2000000) != 0 )
+          v19 = v47;
+          if ( (v47[3] & 0x2000000) != 0 )
           {
-            v9 = EtwpCheckSystemTraceAccess((__int64)v46, 0x80u);
+            v9 = EtwpCheckSystemTraceAccess((__int64)v47, 0x80u);
             if ( v9 >= 0 )
             {
-              v47 = EtwpPoolTagFilter;
-              if ( v69 != 10 )
+              v48 = EtwpPoolTagFilter;
+              if ( v70 != 10 )
               {
-                v47 = &EtwpObjectTypeFilter;
+                v48 = &EtwpObjectTypeFilter;
               }
-              EtwpUpdateTagFilter(&v83, v43, (__int64)&v47[10 * *(unsigned __int8 *)(v18 + 818)]);
+              EtwpUpdateTagFilter(&v84, v44, (__int64)&v48[10 * *(unsigned __int8 *)(v18 + 818)]);
             }
             goto LABEL_160;
           }
@@ -270,38 +271,38 @@ LABEL_106:
         }
         return 3221225506LL;
       }
-      if ( v69 != 18 )
+      if ( v70 != 18 )
       {
-        if ( v69 == 19 )
+        if ( v70 == 19 )
         {
           if ( v4 < 0x18 )
           {
             return 3221225476LL;
           }
-          v80 = *(_OWORD *)Address;
+          v81 = *(_OWORD *)Address;
           Src[0] = *((wchar_t **)Address + 2);
-          v38 = WORD4(v80);
-          if ( WORD4(v80) == 0xFFFF )
+          v39 = WORD4(v81);
+          if ( WORD4(v81) == 0xFFFF )
           {
-            v38 = *(unsigned __int8 *)(v7 + 4232);
+            v39 = *(unsigned __int8 *)(v7 + 4232);
           }
-          v39 = KeGetCurrentThread();
-          --v39->KernelApcDisable;
-          v40 = EtwpAcquireLoggerContextByLoggerId(v7, v38, 1);
-          v18 = (unsigned __int64)v40;
-          if ( !v40 )
+          v40 = KeGetCurrentThread();
+          --v40->KernelApcDisable;
+          v41 = EtwpAcquireLoggerContextByLoggerId(v7, v39, 1);
+          v18 = (unsigned __int64)v41;
+          if ( !v41 )
           {
             goto LABEL_37;
           }
-          v9 = EtwpCheckLoggerControlAccess(0x80u, (__int64)v40);
+          v9 = EtwpCheckLoggerControlAccess(0x80u, (__int64)v41);
           if ( v9 < 0 )
           {
             goto LABEL_160;
           }
-          updated = EtwpUpdateLastBranchTracingConfiguration(v18, (__int64)&v80);
+          updated = EtwpUpdateLastBranchTracingConfiguration(v18, (__int64)&v81);
           goto LABEL_159;
         }
-        if ( v69 == 20 )
+        if ( v70 == 20 )
         {
           goto LABEL_47;
         }
@@ -321,12 +322,12 @@ LABEL_106:
             return 3221225495LL;
           }
           wcsncpy_s(v35 + 140, v34, (const wchar_t *)Address + 17, v34);
-          v83 = *((_QWORD *)Address + 2);
-          v84 = *((_DWORD *)Address + 6);
+          v84 = *((_QWORD *)Address + 2);
+          v85 = *((_DWORD *)Address + 6);
           *((_DWORD *)v36 + 2) = *((_DWORD *)Address + 7);
-          v65 = Address[32];
-          v67 = v65;
-          CpuVendor = KiGetCpuVendor();
+          v66 = Address[32];
+          v68 = v66;
+          CpuVendor = KiGetCpuVendor(v37);
           if ( CpuVendor == 2 )
           {
             *(_BYTE *)v36 = Address[8];
@@ -344,11 +345,11 @@ LABEL_106:
           *((_DWORD *)v36 + 4) = 2097153;
           *((_DWORD *)v36 + 5) = 0;
           memset(v36 + 12, 0, 0x100uLL);
-          EtwpGetMicroarchitecturalPmcAffinity((__int64)&v83, v36 + 8);
+          EtwpGetMicroarchitecturalPmcAffinity((__int64)&v84, v36 + 8);
           v9 = ((__int64 (__fastcall *)(__int64, _QWORD, wchar_t *))off_140C020F0[0])(20LL, v33, v36);
-          if ( v65 )
+          if ( v66 )
           {
-            v9 = EtwpAddMicroarchitecturalPmcToRegistry((unsigned __int8 *)v36, (__int64)&v83);
+            v9 = EtwpAddMicroarchitecturalPmcToRegistry((unsigned __int8 *)v36, (__int64)&v84);
           }
           v26 = v36;
 LABEL_96:
@@ -360,48 +361,48 @@ LABEL_96:
       return (unsigned int)EtwpSetSoftRestartInformation((__int64)Address, v4);
     }
   }
-  if ( v69 == 16 )
+  if ( v70 == 16 )
   {
 LABEL_130:
     if ( v4 != 32 )
     {
       return 3221225476LL;
     }
-    v51 = (void *)*((_QWORD *)Address + 1);
-    P = v51;
-    v72 = *((_DWORD *)Address + 5);
-    v71 = *((_DWORD *)Address + 6);
+    v52 = (void *)*((_QWORD *)Address + 1);
+    P = v52;
+    v73 = *((_DWORD *)Address + 5);
+    v72 = *((_DWORD *)Address + 6);
     if ( !Address[16] )
     {
       return 3221225659LL;
     }
-    v52 = (unsigned __int16)v51;
-    if ( (unsigned __int16)v51 == 0xFFFF )
+    v53 = (unsigned __int16)v52;
+    if ( (unsigned __int16)v52 == 0xFFFF )
     {
-      v52 = *(unsigned __int8 *)(v7 + 4232);
+      v53 = *(unsigned __int8 *)(v7 + 4232);
     }
-    v53 = v69 == 26;
-    v54 = KeGetCurrentThread();
-    --v54->KernelApcDisable;
-    v55 = EtwpAcquireLoggerContextByLoggerId(v7, v52, 1);
-    v18 = (unsigned __int64)v55;
-    if ( !v55 )
+    v54 = v70 == 26;
+    v55 = KeGetCurrentThread();
+    --v55->KernelApcDisable;
+    v56 = EtwpAcquireLoggerContextByLoggerId(v7, v53, 1);
+    v18 = (unsigned __int64)v56;
+    if ( !v56 )
     {
       goto LABEL_37;
     }
-    v9 = EtwpCheckLoggerControlAccess(0x80u, (__int64)v55);
+    v9 = EtwpCheckLoggerControlAccess(0x80u, (__int64)v56);
     if ( v9 < 0 )
     {
       goto LABEL_160;
     }
-    updated = EtwpEnableStackCaching(v18, v72, v71, v53);
+    updated = EtwpEnableStackCaching(v18, v73, v72, v54);
     goto LABEL_159;
   }
-  if ( v69 > 10 )
+  if ( v70 > 10 )
   {
-    if ( v69 == 11 )
+    if ( v70 == 11 )
     {
-      v64 = 0;
+      v65 = 0;
       if ( v4 < 0x10 )
       {
         return 3221225476LL;
@@ -424,7 +425,7 @@ LABEL_130:
         {
           return 3221225485LL;
         }
-        v64 = 1;
+        v65 = 1;
       }
       if ( SeSinglePrivilegeCheck(SeSystemProfilePrivilege, AccessMode) )
       {
@@ -447,7 +448,7 @@ LABEL_130:
           v9 = EtwpCheckLoggerControlAccess(0x80u, (__int64)v32);
           if ( v9 >= 0 )
           {
-            if ( v64 )
+            if ( v65 )
             {
               _InterlockedOr((volatile signed __int32 *)(v18 + 816), 0x400u);
             }
@@ -463,9 +464,9 @@ LABEL_130:
     }
     else
     {
-      if ( v69 != 12 )
+      if ( v70 != 12 )
       {
-        if ( (unsigned int)(v69 - 14) > 1 )
+        if ( (unsigned int)(v70 - 14) > 1 )
         {
           return (unsigned int)-1073741822;
         }
@@ -475,7 +476,7 @@ LABEL_130:
       {
         return 3221225476LL;
       }
-      result = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL);
+      result = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL);
       if ( (int)result < 0 )
       {
         return result;
@@ -509,7 +510,7 @@ LABEL_97:
     }
     return 3221225569LL;
   }
-  switch ( v69 )
+  switch ( v70 )
   {
     case 10:
       goto LABEL_106;
@@ -519,7 +520,7 @@ LABEL_97:
         return 3221225476LL;
       }
       P = (PVOID)*((_QWORD *)Address + 1);
-      v80 = *((_OWORD *)Address + 1);
+      v81 = *((_OWORD *)Address + 1);
       *(_OWORD *)Src = *((_OWORD *)Address + 2);
       v15 = (unsigned __int16)P;
       if ( (unsigned __int16)P == 0xFFFF )
@@ -551,7 +552,7 @@ LABEL_39:
       {
         goto LABEL_160;
       }
-      updated = EtwpUpdateGroupMasks(v18, &v80);
+      updated = EtwpUpdateGroupMasks(v18, &v81);
 LABEL_159:
       v9 = updated;
       goto LABEL_160;
@@ -561,7 +562,7 @@ LABEL_159:
         if ( !PsIsCurrentThreadInServerSilo() )
         {
           v14 = *((_DWORD *)Address + 1);
-          v79 = v14;
+          v80 = v14;
           KeWaitForSingleObject(&EtwpGroupMaskMutex, Executive, 0, 0, 0LL);
           v9 = NtSetIntervalProfile(v14, ProfileTime);
           if ( v9 >= 0 )
@@ -576,7 +577,7 @@ LABEL_159:
     case 5:
       if ( ((v4 - 16) & 0xFFFFFFFB) == 0 )
       {
-        result = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL);
+        result = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL);
         v9 = result;
         if ( (int)result < 0 )
         {
@@ -585,29 +586,29 @@ LABEL_159:
         if ( !PsIsCurrentThreadInServerSilo() )
         {
           v10 = *((_DWORD *)Address + 1);
-          v76 = v10;
+          v77 = v10;
           if ( !v10 )
           {
             return 3221225485LL;
           }
           v11 = *((_DWORD *)Address + 2);
-          v77 = v11;
+          v78 = v11;
           if ( v11 < 0x3E8 )
           {
             return 3221225485LL;
           }
           v12 = *((_DWORD *)Address + 3);
-          v78 = v12;
+          v79 = v12;
           if ( !v12 )
           {
             return 3221225485LL;
           }
           v13 = EtwpSpinLockHoldThreshold;
-          v70 = EtwpSpinLockHoldThreshold;
+          v71 = EtwpSpinLockHoldThreshold;
           if ( v4 == 20 )
           {
             v13 = *((_DWORD *)Address + 4);
-            v70 = v13;
+            v71 = v13;
             if ( (unsigned int)(v13 - 1) <= 0xF423E )
             {
               return 3221225485LL;
@@ -624,13 +625,13 @@ LABEL_159:
       }
       return 3221225476LL;
   }
-  if ( v69 != 6 )
+  if ( v70 != 6 )
   {
-    if ( v69 == 7 )
+    if ( v70 == 7 )
     {
       if ( v4 == 16 )
       {
-        result = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL);
+        result = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL);
         v9 = result;
         if ( (int)result < 0 )
         {
@@ -638,13 +639,13 @@ LABEL_159:
         }
         if ( !PsIsCurrentThreadInServerSilo() )
         {
-          v73 = *((_DWORD *)Address + 1);
-          v74 = *((_DWORD *)Address + 2);
-          v75 = *((_DWORD *)Address + 3);
+          v74 = *((_DWORD *)Address + 1);
+          v75 = *((_DWORD *)Address + 2);
+          v76 = *((_DWORD *)Address + 3);
           KeWaitForSingleObject(&EtwpGroupMaskMutex, Executive, 0, 0, 0LL);
-          EtwpExecutiveResourceReleaseSampleRate = v73;
-          EtwpExecutiveResourceContentionSampleRate = v74;
-          EtwpExecutiveResourceTimeout = v75;
+          EtwpExecutiveResourceReleaseSampleRate = v74;
+          EtwpExecutiveResourceContentionSampleRate = v75;
+          EtwpExecutiveResourceTimeout = v76;
 LABEL_32:
           KeReleaseMutex(&EtwpGroupMaskMutex, 0);
           return (unsigned int)v9;
@@ -663,45 +664,45 @@ LABEL_47:
   v21 = v4 - 16;
   if ( (v21 & 3) == 0 )
   {
-    if ( PsIsCurrentThreadInServerSilo() && (unsigned int)(v69 - 14) <= 1 )
+    if ( PsIsCurrentThreadInServerSilo() && (unsigned int)(v70 - 14) <= 1 )
     {
       return 3221225506LL;
     }
-    v56 = v21 >> 2;
-    v57 = Address + 16;
+    v57 = v21 >> 2;
+    v58 = Address + 16;
     P = (PVOID)*((_QWORD *)Address + 1);
-    v58 = (unsigned __int16)P;
+    v59 = (unsigned __int16)P;
     if ( (unsigned __int16)P == 0xFFFF )
     {
-      v58 = *(unsigned __int8 *)(v7 + 4232);
+      v59 = *(unsigned __int8 *)(v7 + 4232);
     }
-    v59 = KeGetCurrentThread();
-    --v59->KernelApcDisable;
-    v60 = EtwpAcquireLoggerContextByLoggerId(v7, v58, 1);
-    v18 = (unsigned __int64)v60;
-    if ( v60 )
+    v60 = KeGetCurrentThread();
+    --v60->KernelApcDisable;
+    v61 = EtwpAcquireLoggerContextByLoggerId(v7, v59, 1);
+    v18 = (unsigned __int64)v61;
+    if ( v61 )
     {
-      v9 = EtwpCheckLoggerControlAccess(0x80u, (__int64)v60);
+      v9 = EtwpCheckLoggerControlAccess(0x80u, (__int64)v61);
       if ( v9 >= 0 )
       {
-        switch ( v69 )
+        switch ( v70 )
         {
           case 6:
-            updated = EtwpUpdateStackTracing((RTL_BITMAP *)v18, (__int64)v57, v56);
+            updated = EtwpUpdateStackTracing((RTL_BITMAP *)v18, (__int64)v58, v57);
             goto LABEL_159;
           case 15:
-            updated = EtwpUpdatePmcCounters(v18, (__int64)v57, v56);
+            updated = EtwpUpdatePmcCounters(v18, (__int64)v58, v57);
             goto LABEL_159;
           case 14:
-            updated = EtwpUpdatePmcEvents(v18, (__int64)v57, v56);
+            updated = EtwpUpdatePmcEvents(v18, (__int64)v58, v57);
             goto LABEL_159;
         }
-        if ( v69 != 20 )
+        if ( v70 != 20 )
         {
-          updated = EtwpUpdateProcessorTraceEvents(v18, (__int64)v57, v56);
+          updated = EtwpUpdateProcessorTraceEvents(v18, (__int64)v58, v57);
           goto LABEL_159;
         }
-        EtwpUpdateLastBranchTracingEvents(v18, (__int64)v57, v56);
+        EtwpUpdateLastBranchTracingEvents(v18, (__int64)v58, v57);
       }
 LABEL_160:
       EtwpReleaseLoggerContext((unsigned int *)v18, 1);

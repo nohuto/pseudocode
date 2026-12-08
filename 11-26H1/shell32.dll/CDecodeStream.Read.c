@@ -58,7 +58,7 @@ __int64 __fastcall CDecodeStream::Read(CDecodeStream *this, void *a2, unsigned i
           }
           else
           {
-            SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+            SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
           }
         }
       }

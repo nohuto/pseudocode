@@ -21,7 +21,7 @@ NTSTATUS __fastcall RaUnitStorageSetDeviceProtocolSpecificPropertyIoctl(__int64 
   unsigned __int64 v8; // r11
   int v9; // ecx
   unsigned __int64 v10; // r8
-  int v11; // esi
+  NTSTATUS v11; // esi
   char v12; // bl
   unsigned int v13; // eax
   _DWORD *v14; // r12
@@ -178,7 +178,7 @@ NTSTATUS __fastcall RaUnitStorageSetDeviceProtocolSpecificPropertyIoctl(__int64 
           {
             if ( (unsigned int)v10 < 8 )
             {
-              v11 = -1073741789;
+              v11 = STATUS_BUFFER_TOO_SMALL;
               goto LABEL_44;
             }
             v11 = 0;
@@ -189,7 +189,7 @@ NTSTATUS __fastcall RaUnitStorageSetDeviceProtocolSpecificPropertyIoctl(__int64 
         }
         else
         {
-          v11 = -1073741585;
+          v11 = STATUS_INVALID_PARAMETER_1;
         }
         if ( v7 )
         {
@@ -203,12 +203,12 @@ NTSTATUS __fastcall RaUnitStorageSetDeviceProtocolSpecificPropertyIoctl(__int64 
       }
     }
 LABEL_7:
-    v11 = -1073741585;
+    v11 = STATUS_INVALID_PARAMETER_1;
     goto LABEL_44;
   }
   if ( v9 != 1 )
   {
-    v11 = -1073741637;
+    v11 = STATUS_NOT_SUPPORTED;
 LABEL_44:
     *(_QWORD *)(a2 + 56) = 0LL;
     goto LABEL_45;

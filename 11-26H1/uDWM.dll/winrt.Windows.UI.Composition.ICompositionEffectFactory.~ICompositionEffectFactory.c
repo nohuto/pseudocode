@@ -112,6 +112,6 @@ void __fastcall winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICo
 {
   if ( *(_QWORD *)this )
   {
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)this);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)this);
   }
 }

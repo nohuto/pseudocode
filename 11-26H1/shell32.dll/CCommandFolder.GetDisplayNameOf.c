@@ -51,7 +51,7 @@ __int64 __fastcall CCommandFolder::GetDisplayNameOf(
           a4->uType = 0;
         }
       }
-      SafeRelease<IUpdatableItemSet>(v13);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)v13);
       goto LABEL_15;
     }
     *(_OWORD *)v13 = 0LL;

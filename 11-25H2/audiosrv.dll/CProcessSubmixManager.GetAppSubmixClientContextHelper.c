@@ -47,7 +47,7 @@ __int64 __fastcall CProcessSubmixManager::GetAppSubmixClientContextHelper(
   _RTL_CRITICAL_SECTION *v9; // rbx
   __int64 *v10; // rsi
   __int64 *i; // rbx
-  __int64 *v12; // rbx
+  IMMDevice *v12; // rbx
   __int64 v13; // rdx
   __int64 v14; // rcx
   int v15; // eax
@@ -127,7 +127,7 @@ __int64 __fastcall CProcessSubmixManager::GetAppSubmixClientContextHelper(
   if ( i == *(__int64 **)(a1 + 64) )
   {
     std::make_unique<CAppSubmixClientContext,,0>(&v47);
-    v12 = v47;
+    v12 = (IMMDevice *)v47;
     wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
       (void **)v47,
       0LL);

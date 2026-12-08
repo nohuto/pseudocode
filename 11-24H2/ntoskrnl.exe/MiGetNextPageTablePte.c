@@ -27,8 +27,8 @@ __int64 __fastcall MiGetNextPageTablePte(int *a1, unsigned __int64 *a2, int a3, 
   __int64 v9; // rcx
   int v10; // ecx
   unsigned __int64 v11; // rdx
-  __int64 v12; // rsi
-  __int64 v13; // rdx
+  _MMSUPPORT_FULL *v12; // rsi
+  unsigned __int8 v13; // dl
   __int64 BugCheckParameter4; // rdi
   unsigned __int64 i; // rax
   int v16; // eax
@@ -72,20 +72,24 @@ __int64 __fastcall MiGetNextPageTablePte(int *a1, unsigned __int64 *a2, int a3, 
   }
   if ( !v8 )
   {
-    if ( !(_DWORD)v4 && (*a1 & 1) != 0 )
+    if ( (_DWORD)v4 || (*a1 & 1) == 0 )
     {
-      return 2LL;
+      return 1LL;
     }
-    return 1LL;
+    return 2LL;
   }
   if ( (v8 & 1) == 0 )
   {
     if ( (int)v4 < 1 )
     {
-      if ( !(_DWORD)v4 )
+      if ( (_DWORD)v4 )
       {
-        return 2LL;
+        goto LABEL_7;
       }
+      return 2LL;
+    }
+    if ( MiIsPdeOrAboveAccessible(v6) )
+    {
 LABEL_7:
       if ( (*a1 & 0x80u) == 0 )
       {
@@ -139,14 +143,14 @@ LABEL_18:
           return 2LL;
         }
         v11 = *((_QWORD *)a1 + 7);
-        v12 = *((_QWORD *)a1 + 4);
+        v12 = (_MMSUPPORT_FULL *)*((_QWORD *)a1 + 4);
         if ( !v11 )
         {
 LABEL_15:
-          v13 = *((unsigned __int8 *)a1 + 9);
+          v13 = *((_BYTE *)a1 + 9);
           if ( (*a1 & 4) != 0 )
           {
-            MiUnlockWorkingSetShared(v12, v13);
+            MiUnlockWorkingSetShared((__int64)v12, v13);
           }
           else
           {
@@ -159,7 +163,7 @@ LABEL_15:
         {
           if ( v11 == 0xFFFFF6FB7DBEDF68uLL )
           {
-LABEL_39:
+LABEL_38:
             *((_QWORD *)a1 + 7) = 0LL;
             goto LABEL_15;
           }
@@ -167,7 +171,7 @@ LABEL_39:
         else if ( v11 == 0xFFFFF6FB7DBEDF68uLL )
         {
           CurrentPrcb = KeGetCurrentPrcb();
-          v24 = *(_DWORD *)(v12 + 184) & 0xF;
+          v24 = v12->Instance.Flags.EntireFlags & 0xF;
           if ( v24 )
           {
             if ( v24 == 7 )
@@ -191,7 +195,9 @@ LABEL_39:
           *((_QWORD *)a1 + 7) = 0LL;
           goto LABEL_15;
         }
-        if ( (*(_DWORD *)(v12 + 184) & 0xF) == 0 && v11 >= 0xFFFFF6FB7DBED000uLL && v11 <= 0xFFFFF6FB7DBEDFFFuLL )
+        if ( (v12->Instance.Flags.EntireFlags & 0xF) == 0
+          && v11 >= 0xFFFFF6FB7DBED000uLL
+          && v11 <= 0xFFFFF6FB7DBEDFFFuLL )
         {
           v22 = KeGetCurrentThread()->ApcState.Process[2].ActiveProcessors[5].StaticBitmap[7];
           if ( v22 )
@@ -201,7 +207,9 @@ LABEL_39:
             goto LABEL_15;
           }
         }
-        if ( (*(_DWORD *)(v12 + 184) & 0xF) != 0 && v11 >= 0xFFFFF6FB7DBED000uLL && v11 <= 0xFFFFF6FB7DBEDFFFuLL )
+        if ( (v12->Instance.Flags.EntireFlags & 0xF) != 0
+          && v11 >= 0xFFFFF6FB7DBED000uLL
+          && v11 <= 0xFFFFF6FB7DBEDFFFuLL )
         {
           _InterlockedAnd(
             (volatile signed __int32 *)&MiState
@@ -213,19 +221,15 @@ LABEL_39:
           goto LABEL_15;
         }
         _InterlockedAnd64((volatile signed __int64 *)v11, 0xCFFFFFFFFFFFFFFFuLL);
-        goto LABEL_39;
+        goto LABEL_38;
       }
       return 1LL;
-    }
-    if ( MiIsPdeOrAboveAccessible(v6) )
-    {
-      goto LABEL_7;
     }
     if ( MiIsLazyStampedPte(v28) )
     {
       return 2LL;
     }
-    goto LABEL_73;
+    goto LABEL_72;
   }
   if ( v6 == 0xFFFFF6FB7DBEDF68uLL )
   {
@@ -233,7 +237,7 @@ LABEL_39:
   }
   if ( (v8 & 0x80u) != 0LL )
   {
-LABEL_73:
+LABEL_72:
     if ( (*a1 & 0x40) == 0 )
     {
       return 2LL;

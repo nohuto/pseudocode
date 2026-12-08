@@ -52,7 +52,7 @@ void __fastcall PopQueryMostRecentWakeSourceInfo(
   const WCHAR *v42; // rax
   __int64 v43; // rcx
   __int16 v44; // bx
-  __int64 v46; // [rsp+78h] [rbp+30h]
+  _BYTE *v46; // [rsp+78h] [rbp+30h]
 
   *a6 = 0;
   *(_OWORD *)a2 = 0LL;
@@ -79,7 +79,7 @@ LABEL_7:
   *DestinationString = 0LL;
   *(_OWORD *)a3 = 0LL;
   MostRecentWakeInfo = PopGetMostRecentWakeInfo();
-  v46 = MostRecentWakeInfo;
+  v46 = (_BYTE *)MostRecentWakeInfo;
   v15 = MostRecentWakeInfo;
   if ( MostRecentWakeInfo )
   {
@@ -272,7 +272,7 @@ LABEL_43:
         *(_WORD *)(a2 + 2) = v34 + 2;
       }
 LABEL_41:
-      PopGetCallerContextFromBuffer(*(_QWORD *)(v16 + 24), a1, (__int64)a4, DestinationString);
+      PopGetCallerContextFromBuffer(*(_QWORD *)(v16 + 24), a1, a4, DestinationString);
     }
     else
     {
@@ -302,7 +302,7 @@ LABEL_73:
       }
       if ( (int)PopCloneUnicodeString((PCUNICODE_STRING)(v16 + 24), DestinationString) >= 0 )
       {
-        v15 = v46;
+        v15 = (__int64)v46;
         if ( DestinationString->MaximumLength )
         {
           *a7 = 1;
@@ -310,7 +310,7 @@ LABEL_73:
         goto LABEL_43;
       }
     }
-    v15 = v46;
+    v15 = (__int64)v46;
     goto LABEL_43;
   }
 }

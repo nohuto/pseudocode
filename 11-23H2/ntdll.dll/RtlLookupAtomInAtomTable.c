@@ -19,7 +19,7 @@ NTSTATUS RtlLookupAtomInAtomTable(PVOID AtomTableHandle, PCWSTR AtomName, PRTL_A
   __int64 v11; // [rsp+48h] [rbp-20h] BYREF
   _RTL_HANDLE_TABLE_ENTRY *IntegerAtom; // [rsp+88h] [rbp+20h] BYREF
 
-  if ( RtlpLockAtomTable((__int64)AtomTableHandle) )
+  if ( RtlpLockAtomTable((_RTL_SRWLOCK *)AtomTableHandle) )
   {
     if ( RtlGetIntegerAtom(AtomName, (PUSHORT)&IntegerAtom) )
     {

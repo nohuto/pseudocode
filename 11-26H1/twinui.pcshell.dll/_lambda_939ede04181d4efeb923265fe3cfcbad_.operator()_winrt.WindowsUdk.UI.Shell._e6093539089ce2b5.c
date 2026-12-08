@@ -55,7 +55,7 @@ void __fastcall lambda_939ede04181d4efeb923265fe3cfcbad_::operator()_winrt::Wind
   __int64 v10; // rcx
   int v11; // eax
   int v12; // r13d
-  __int64 *v13; // r14
+  IUnknown *v13; // r14
   KeyboardHosting *v14; // rcx
   volatile signed __int32 **v15; // rax
   KeyboardHosting *v16; // rcx
@@ -64,7 +64,7 @@ void __fastcall lambda_939ede04181d4efeb923265fe3cfcbad_::operator()_winrt::Wind
   int v19; // eax
   __int64 v20; // rdx
   int v21; // ebx
-  volatile signed __int32 **v22; // rcx
+  char *v22; // rcx
   KeyboardHosting *v23; // rcx
   int v24; // eax
   __int64 v25; // rdx
@@ -87,11 +87,11 @@ void __fastcall lambda_939ede04181d4efeb923265fe3cfcbad_::operator()_winrt::Wind
     {
       case 0xFFFF:
       case 3:
-        goto LABEL_55;
+        goto LABEL_54;
       case 2:
         *((_QWORD *)a1 + 32) = a1 + 24;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (__int64 *)a1 + 37,
+          (struct IUnknown *)a1 + 37,
           0LL);
         *((_QWORD *)a1 + 2) = 0LL;
         v4 = (_QWORD *)*((_QWORD *)v2 + 34);
@@ -103,13 +103,13 @@ void __fastcall lambda_939ede04181d4efeb923265fe3cfcbad_::operator()_winrt::Wind
             3250LL,
             (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
             (const char *)(unsigned int)v5);
-          goto LABEL_8;
+          goto LABEL_53;
         }
         if ( !*((_QWORD *)a1 + 2)
           || wil::details::FeatureImpl<__WilFeatureTraits_Feature_UninitializeTouchKeyboardViewCoordinator>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_UninitializeTouchKeyboardViewCoordinator>::GetImpl'::`2'::impl)
           && !*(_QWORD *)(*v4 + 576LL) )
         {
-          goto LABEL_8;
+          goto LABEL_53;
         }
         v6 = *v4;
         *((_DWORD *)a1 + 10) = winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Windows::Data::Json::IJsonValue>::ValueType((__int64 *)a1 + 37);
@@ -123,7 +123,7 @@ void __fastcall lambda_939ede04181d4efeb923265fe3cfcbad_::operator()_winrt::Wind
         v8 = *((_QWORD *)a1 + 3);
         if ( !v8 )
         {
-          goto LABEL_52;
+          goto LABEL_51;
         }
         *(_BYTE *)(v8 + 64) = 1;
         v9 = winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Windows::Data::Json::IJsonValue>::ValueType((__int64 *)a1 + 37);
@@ -136,7 +136,7 @@ void __fastcall lambda_939ede04181d4efeb923265fe3cfcbad_::operator()_winrt::Wind
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::GetDeferral(
           (__int64 *)a1 + 37,
           (_QWORD *)a1 + 6);
-        v13 = (__int64 *)(v8 + 72);
+        v13 = (IUnknown *)(v8 + 72);
         if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)(v8 + 72)) )
         {
           *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::data(
@@ -166,7 +166,7 @@ void __fastcall lambda_939ede04181d4efeb923265fe3cfcbad_::operator()_winrt::Wind
         }
         if ( !v3 )
         {
-          goto LABEL_32;
+          goto LABEL_31;
         }
         if ( v18 )
         {
@@ -182,18 +182,18 @@ void __fastcall lambda_939ede04181d4efeb923265fe3cfcbad_::operator()_winrt::Wind
           }
           LOBYTE(v20) = v21 >= 0;
           winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-            (__int64 *)(*((_QWORD *)a1 + 32) + 272LL),
+            (struct IUnknown *)(*((_QWORD *)a1 + 32) + 272LL),
             v20);
-          if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool(v13) )
+          if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)v13) )
           {
             *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::data(
                           (volatile signed __int32 **)(*((_QWORD *)a1 + 3) + 72LL),
                           (__int64 *)a1 + 10)
                      + 288) = 1;
-            v22 = (volatile signed __int32 **)(a1 + 80);
-LABEL_26:
-            tip2::test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::~test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>(v22);
-LABEL_31:
+            v22 = a1 + 80;
+LABEL_25:
+            tip2::test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::~test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>((volatile signed __int32 **)v22);
+LABEL_30:
             tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete(v13);
           }
         }
@@ -211,16 +211,16 @@ LABEL_31:
           }
           LOBYTE(v25) = v26 >= 0;
           winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-            (__int64 *)(*((_QWORD *)a1 + 32) + 272LL),
+            (struct IUnknown *)(*((_QWORD *)a1 + 32) + 272LL),
             v25);
-          if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool(v13) )
+          if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)v13) )
           {
-            goto LABEL_31;
+            goto LABEL_30;
           }
         }
         else
         {
-LABEL_32:
+LABEL_31:
           v27 = (RTL_SRWLOCK **)*((_QWORD *)a1 + 35);
           if ( KeyboardHosting::TabTipAdapter::OnShellViewCoordinatorShowRequested(
                  (KeyboardHosting::TabTipAdapter *)(*v27)[72].Ptr,
@@ -229,7 +229,7 @@ LABEL_32:
           {
             *((_DWORD *)a1 + 22) = -1;
             if ( !TouchKeyboardExperienceManager::GetApplicationViewIdIfExists(*v27, v12, (unsigned int *)a1 + 22)
-              && tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool(v13) )
+              && tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)v13) )
             {
               *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::data(
                             (volatile signed __int32 **)(*((_QWORD *)a1 + 3) + 72LL),
@@ -263,7 +263,7 @@ LABEL_32:
               return;
             }
             v2 = a1 + 8;
-LABEL_44:
+LABEL_43:
             v31 = winrt::impl::signal_awaiter::await_resume((winrt::impl::signal_awaiter *)(a1 + 112));
             winrt::impl::signal_awaiter::~signal_awaiter((_TP_WAIT **)a1 + 14);
             wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)a1 + 21, *((RTL_SRWLOCK **)a1 + 24));
@@ -294,30 +294,30 @@ LABEL_44:
             }
             LOBYTE(v32) = v31;
             winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-              (__int64 *)(*((_QWORD *)a1 + 32) + 272LL),
+              (struct IUnknown *)(*((_QWORD *)a1 + 32) + 272LL),
               v32);
           }
-          else if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool(v13) )
+          else if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)v13) )
           {
             *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::data(
                           (volatile signed __int32 **)(*((_QWORD *)a1 + 3) + 72LL),
                           (__int64 *)a1 + 28)
                      + 285) = 1;
-            v22 = (volatile signed __int32 **)(a1 + 224);
-            goto LABEL_26;
+            v22 = a1 + 224;
+            goto LABEL_25;
           }
         }
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run((__int64 *)a1 + 6);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 48));
-LABEL_52:
+LABEL_51:
         v34 = (std::_Ref_count_base *)*((_QWORD *)a1 + 4);
         if ( v34 )
         {
           std::_Ref_count_base::_Decref(v34);
         }
-LABEL_8:
+LABEL_53:
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)a1 + 2);
-LABEL_55:
+LABEL_54:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 296));
         if ( *((_WORD *)a1 + 5) )
         {
@@ -325,7 +325,7 @@ LABEL_55:
         }
         break;
       case 4:
-        goto LABEL_44;
+        goto LABEL_43;
       case 5:
         winrt::impl::signal_awaiter::~signal_awaiter((_TP_WAIT **)a1 + 14);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 48));
@@ -334,7 +334,7 @@ LABEL_55:
         {
           std::_Ref_count_base::_Decref(v30);
         }
-        goto LABEL_8;
+        goto LABEL_53;
       default:
         __debugbreak();
         return;
@@ -343,6 +343,6 @@ LABEL_55:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits_winrt::fire_and_forget__lambda_a2852360ede02a10665410a59ee211f7__const___::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits_winrt::fire_and_forget__lambda_a2852360ede02a10665410a59ee211f7__const___::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

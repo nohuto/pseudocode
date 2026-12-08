@@ -21,19 +21,22 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
   UINT32 v6; // edx
   int v7; // eax
   int v8; // eax
-  __int64 v9; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v10; // [rsp+28h] [rbp-40h] BYREF
+  RTL_SRWLOCK v9; // [rsp+20h] [rbp-48h] BYREF
+  RTL_SRWLOCK v10; // [rsp+28h] [rbp-40h] BYREF
   HSTRING string; // [rsp+30h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+38h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
-  winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(this[17], &v10, (__int64 *)a2);
-  if ( v10 )
+  winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(
+    this[17],
+    (__int64 *)&v10,
+    (__int64 *)a2);
+  if ( v10.Ptr )
   {
     v5 = winrt::hstring::c_str(a3);
     WindowsCreateStringReference(v5, v6, &hstringHeader, &string);
-    v9 = 0LL;
-    v7 = (*(__int64 (__fastcall **)(PSRWLOCK, GUID *, __int64 *))this[19]->Ptr)(
+    v9.Ptr = 0LL;
+    v7 = (*(__int64 (__fastcall **)(PSRWLOCK, GUID *, RTL_SRWLOCK *))this[19]->Ptr)(
            this[19],
            &GUID_4970ba3d_fd4e_4647_bea3_d89076ef4b9c,
            &v9);
@@ -44,9 +47,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
         610LL,
         (__int64)"pcshell\\twinui\\cloudpc\\lib\\switchconnectionhandler.cpp",
         (const char *)(unsigned int)v7,
-        v9);
+        (int)v9.Ptr);
     }
-    v8 = (*(__int64 (__fastcall **)(__int64, __int64, HSTRING))(*(_QWORD *)v9 + 120LL))(v9, v10, string);
+    v8 = (*(__int64 (__fastcall **)(PVOID, PVOID, HSTRING))(*(_QWORD *)v9.Ptr + 120LL))(v9.Ptr, v10.Ptr, string);
     if ( v8 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -54,14 +57,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
         611LL,
         (__int64)"pcshell\\twinui\\cloudpc\\lib\\switchconnectionhandler.cpp",
         (const char *)(unsigned int)v8,
-        v9);
+        (int)v9.Ptr);
     }
-    if ( v9 )
+    if ( v9.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v9);
     }
   }
-  if ( v10 )
+  if ( v10.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
   }

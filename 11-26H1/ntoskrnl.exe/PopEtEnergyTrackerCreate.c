@@ -120,7 +120,7 @@ __int64 __fastcall PopEtEnergyTrackerCreate(int *a1, HANDLE *a2)
           }
           else
           {
-            inserted = ObInsertObjectEx(v8, 0LL, 0, 0LL, (__int64)&Handle);
+            inserted = ObInsertObjectEx(v8, 0LL, 1, 1, 0, 0LL, (__int64 *)&Handle);
             if ( inserted >= 0 )
             {
               inserted = 0;

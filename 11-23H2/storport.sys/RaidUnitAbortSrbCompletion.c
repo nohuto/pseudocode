@@ -12,16 +12,16 @@
 
 __int64 __fastcall RaidUnitAbortSrbCompletion(__int64 a1, _IRP *a2, ULONG_PTR a3)
 {
-  __int64 DeviceExtension; // rbp
+  _QWORD *DeviceExtension; // rbp
   __int64 *v6; // r11
   __int64 v7; // r11
   __int64 v8; // rdi
   void *v9; // rcx
   __int64 v10; // rcx
   ULONG_PTR BugCheckParameter4; // r11
-  ULONG_PTR BugCheckParameter2[2]; // [rsp+30h] [rbp-18h] BYREF
+  UNICODE_STRING BugCheckParameter2; // [rsp+30h] [rbp-18h] BYREF
 
-  DeviceExtension = (__int64)a2->Tail.Overlay.CurrentStackLocation[-1].DeviceObject->DeviceExtension;
+  DeviceExtension = a2->Tail.Overlay.CurrentStackLocation[-1].DeviceObject->DeviceExtension;
   if ( *(_BYTE *)(a3 + 2) == 40 )
   {
     v6 = *(__int64 **)(a3 + 64);
@@ -51,23 +51,23 @@ __int64 __fastcall RaidUnitAbortSrbCompletion(__int64 a1, _IRP *a2, ULONG_PTR a3
   if ( _InterlockedCompareExchange((volatile signed __int32 *)(v8 + 776), 2, 1) == 4 )
   {
 LABEL_9:
-    RaidAdapterRequestComplete(*(_QWORD *)(DeviceExtension + 24), v8, 1);
+    RaidAdapterRequestComplete(DeviceExtension[3], v8, 1);
     goto LABEL_10;
   }
-  v10 = *(_QWORD *)(DeviceExtension + 24);
-  *(_OWORD *)BugCheckParameter2 = 0LL;
-  RaidDriverGetName(*(_QWORD *)(v10 + 16), (__int64)BugCheckParameter2);
+  v10 = DeviceExtension[3];
+  BugCheckParameter2 = 0LL;
+  RaidDriverGetName(*(_QWORD *)(v10 + 16), &BugCheckParameter2);
   if ( MiniportBugActionPolicy == 1 )
   {
-    StorEtwMiniportBugAbortBrokenEvent(v8, (__int64)BugCheckParameter2);
+    StorEtwMiniportBugAbortBrokenEvent(v8, (__int64)&BugCheckParameter2);
   }
   else if ( MiniportBugActionPolicy == 2 )
   {
-    KeBugCheckEx(0xF0u, 2uLL, BugCheckParameter2[1], a3, BugCheckParameter4);
+    KeBugCheckEx(0xF0u, 2uLL, (ULONG_PTR)BugCheckParameter2.Buffer, a3, BugCheckParameter4);
   }
   _InterlockedCompareExchange((volatile signed __int32 *)(v8 + 776), 3, 2);
 LABEL_10:
-  RaUnitReleaseRemoveLock(DeviceExtension);
+  RaUnitReleaseRemoveLock((__int64)DeviceExtension);
   StorFreeSynchronousScsiRequest(a2);
   if ( *(_BYTE *)(a3 + 2) == 40 )
   {

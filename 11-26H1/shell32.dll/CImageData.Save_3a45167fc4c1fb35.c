@@ -98,7 +98,7 @@ LABEL_25:
   *((_DWORD *)this + 19) = 0;
   if ( *(_WORD *)(v12 + 40) )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)(v12 + 8));
+    SafeRelease<IUpdatableItemSet>((IUnknown *)(v12 + 8));
     if ( *(_DWORD *)(v12 + 560) )
     {
       *(_QWORD *)(v12 + 32) = 0LL;

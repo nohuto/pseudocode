@@ -14,7 +14,7 @@ void __fastcall PspCompleteServerSiloShutdown(__int64 a1)
   void *v2; // rcx
   char *ServerSiloGlobals; // rax
 
-  if ( (unsigned int)PsGetServerSiloState(a1) != 3 )
+  if ( (unsigned int)PsGetServerSiloState((_EJOB *)a1) != 3 )
   {
     NT_ASSERT("PsGetServerSiloState(ServerSilo) == SERVERSILO_TERMINATING");
   }

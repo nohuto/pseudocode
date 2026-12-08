@@ -37,7 +37,7 @@ void __fastcall RaProcessDFxQueuedRequests(__int64 DeviceObject, _IO_WORKITEM *C
   v5 = *(_DWORD *)v2;
   if ( *(_DWORD *)v2 == 1094997074 )
   {
-    RaidAdapter = (KSPIN_LOCK *)GetRaidAdapter(DeviceObject);
+    RaidAdapter = (KSPIN_LOCK *)GetRaidAdapter((_DEVICE_OBJECT *)DeviceObject);
     v7 = RaidAdapter + 726;
     while ( (_QWORD *)*v7 != v7 )
     {
@@ -88,7 +88,7 @@ void __fastcall RaProcessDFxQueuedRequests(__int64 DeviceObject, _IO_WORKITEM *C
   {
     if ( v5 == 1314275652 )
     {
-      NvmeAdapter = GetNvmeAdapter(DeviceObject);
+      NvmeAdapter = GetNvmeAdapter((_DEVICE_OBJECT *)DeviceObject);
       for ( i = *((_QWORD *)NvmeAdapter + 20); ; i = *((_QWORD *)NvmeAdapter + 20) )
       {
         KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(i + 168), &LockHandle);
@@ -120,7 +120,7 @@ void __fastcall RaProcessDFxQueuedRequests(__int64 DeviceObject, _IO_WORKITEM *C
       {
         goto LABEL_29;
       }
-      NvmeNamespace = GetNvmeNamespace(DeviceObject);
+      NvmeNamespace = GetNvmeNamespace((_DEVICE_OBJECT *)DeviceObject);
       for ( j = *((_QWORD *)NvmeNamespace + 16); ; j = *((_QWORD *)NvmeNamespace + 16) )
       {
         KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(j + 128), &LockHandle);

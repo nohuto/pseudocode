@@ -30,7 +30,7 @@ __int64 __fastcall CDefView::_GetDragPoint(CDefView *this, struct tagPOINT *a2)
         *((_QWORD *)this + 162),
         &v7,
         a2);
-      SafeRelease<IUpdatableItemSet>((__int64 *)&v7);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&v7);
     }
     else
     {

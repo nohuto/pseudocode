@@ -24,7 +24,7 @@ int __fastcall xxxMNDrawFullNC(HWND a1, Gre::Base *a2, HDC **a3)
 {
   HDC *v3; // rax
   int v4; // ebx
-  HDC DCEx; // rsi
+  Gre::Base *DCEx; // rsi
   __int64 v9; // rdx
   HDC v10; // rdx
   _DWORD *v11; // rdx
@@ -50,11 +50,11 @@ int __fastcall xxxMNDrawFullNC(HWND a1, Gre::Base *a2, HDC **a3)
   {
     if ( a2 )
     {
-      DCEx = (HDC)a2;
+      DCEx = a2;
     }
     else
     {
-      DCEx = _GetDCEx(a1, 0LL, 0x10401u);
+      DCEx = (Gre::Base *)_GetDCEx(a1, 0LL, 0x10401u);
     }
     LODWORD(v3) = MNIsUAHMenu(*((struct tagMENU **)**a3 + 5), (__int64)a2);
     if ( (_DWORD)v3 )
@@ -72,8 +72,8 @@ int __fastcall xxxMNDrawFullNC(HWND a1, Gre::Base *a2, HDC **a3)
     {
       if ( v4 )
       {
-        MNDrawArrow(DCEx, (__int64)a3, -3);
-        LODWORD(v3) = MNDrawArrow(DCEx, (__int64)a3, -4);
+        MNDrawArrow((HDC)DCEx, (__int64)a3, -3);
+        LODWORD(v3) = MNDrawArrow((HDC)DCEx, (__int64)a3, -4);
       }
       else
       {
@@ -89,8 +89,8 @@ int __fastcall xxxMNDrawFullNC(HWND a1, Gre::Base *a2, HDC **a3)
         }
         else
         {
-          DrawEdge(DCEx, &qrc, 5u, 0x200Fu);
-          DrawFrame((Gre::Base *)DCEx, &qrc.left, 1, 120);
+          DrawEdge((HDC)DCEx, &qrc, 5u, 0x200Fu);
+          DrawFrame(DCEx, &qrc.left, 1, 120);
           ++qrc.left;
           --qrc.right;
           ++qrc.top;
@@ -102,7 +102,7 @@ int __fastcall xxxMNDrawFullNC(HWND a1, Gre::Base *a2, HDC **a3)
         if ( *(_QWORD *)(v15 + 24) )
         {
           v16 = MNGetpItemFromIndex(*((_QWORD *)**a3 + 5), *(_DWORD *)(*((_QWORD *)**a3 + 5) + 116LL));
-          GreSetBrushOrg((Gre::Base *)DCEx, 0, -*(_DWORD *)(*(_QWORD *)v16 + 68LL), 0LL);
+          GreSetBrushOrg(DCEx, 0, -*(_DWORD *)(*(_QWORD *)v16 + 68LL), 0LL);
           v17 = *(_QWORD *)(*(_QWORD *)(*((_QWORD *)**a3 + 5) + 40LL) + 24LL);
         }
         else
@@ -113,12 +113,12 @@ int __fastcall xxxMNDrawFullNC(HWND a1, Gre::Base *a2, HDC **a3)
         v19 = qrc.right - qrc.left;
         v26 = v18;
         DpiMetricsForWindow = GetDpiMetricsForWindow((__int64)a1);
-        GrePatBlt((Gre::Base *)DCEx, qrc.left, qrc.top, v19, *(_DWORD *)(DpiMetricsForWindow + 36), 15728673);
-        MNDrawArrow(DCEx, (__int64)a3, -3);
+        GrePatBlt(DCEx, qrc.left, qrc.top, v19, *(_DWORD *)(DpiMetricsForWindow + 36), 15728673);
+        MNDrawArrow((HDC)DCEx, (__int64)a3, -3);
         v21 = GetDpiMetricsForWindow((__int64)a1);
-        GrePatBlt((Gre::Base *)DCEx, qrc.left, v13, v19, *(_DWORD *)(v21 + 36), 15728673);
-        MNDrawArrow(DCEx, (__int64)a3, -4);
-        GreSetBrushOrg((Gre::Base *)DCEx, v25, SHIDWORD(v25), 0LL);
+        GrePatBlt(DCEx, qrc.left, v13, v19, *(_DWORD *)(v21 + 36), 15728673);
+        MNDrawArrow((HDC)DCEx, (__int64)a3, -4);
+        GreSetBrushOrg(DCEx, v25, SHIDWORD(v25), 0LL);
         LODWORD(v3) = GreSelectBrush((__int64)DCEx, v26);
       }
       if ( !a2 )

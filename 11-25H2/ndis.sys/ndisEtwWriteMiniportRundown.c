@@ -14,14 +14,14 @@
  *     ndisEtwCaptureMiniportProtocolList
  */
 
-void __fastcall ndisEtwWriteMiniportRundown(__int64 a1)
+void __fastcall ndisEtwWriteMiniportRundown(struct _NDIS_MINIPORT_BLOCK *a1)
 {
   char v2; // r12
   KIRQL v3; // al
-  __int64 v4; // rcx
-  __int64 v5; // rax
-  __int64 v6; // rcx
-  _DEVICE_OBJECT *v7; // rcx
+  _UNICODE_STRING *pAdapterInstanceName; // rcx
+  _NDIS_M_DRIVER_BLOCK *DriverHandle; // rax
+  NDIS_EVENT_LOG_HANDLE__ *PnpEventLog; // rcx
+  _DEVICE_OBJECT *PhysicalDeviceObject; // rcx
   int v8; // ebx
   int v9; // eax
   PVOID v10; // rbx
@@ -41,14 +41,14 @@ void __fastcall ndisEtwWriteMiniportRundown(__int64 a1)
   PVOID v24; // [rsp+140h] [rbp-70h] BYREF
   PVOID P; // [rsp+148h] [rbp-68h] BYREF
   PVOID v26; // [rsp+150h] [rbp-60h] BYREF
-  int v27; // [rsp+158h] [rbp-58h]
-  int v28; // [rsp+15Ch] [rbp-54h]
-  int v29; // [rsp+160h] [rbp-50h]
-  int v30; // [rsp+164h] [rbp-4Ch]
-  int v31; // [rsp+168h] [rbp-48h]
-  int v32; // [rsp+16Ch] [rbp-44h]
-  int v33; // [rsp+170h] [rbp-40h]
-  __int64 v34; // [rsp+178h] [rbp-38h] BYREF
+  unsigned int InterlockedFlags; // [rsp+158h] [rbp-58h]
+  unsigned int WSyncFlags; // [rsp+15Ch] [rbp-54h]
+  unsigned int SyncFlags; // [rsp+160h] [rbp-50h]
+  unsigned int OperStatusFlags; // [rsp+164h] [rbp-4Ch]
+  _NET_IF_OPER_STATUS OperStatus; // [rsp+168h] [rbp-48h]
+  _NET_IF_ADMIN_STATUS AdminStatus; // [rsp+16Ch] [rbp-44h]
+  unsigned int FilterPnPFlags; // [rsp+170h] [rbp-40h]
+  _NET_LUID_LH v34; // [rsp+178h] [rbp-38h] BYREF
   PVOID v35; // [rsp+180h] [rbp-30h]
   __int64 v36; // [rsp+188h] [rbp-28h] BYREF
   PVOID v37; // [rsp+190h] [rbp-20h]
@@ -65,10 +65,10 @@ void __fastcall ndisEtwWriteMiniportRundown(__int64 a1)
   const wchar_t *v48; // [rsp+1E8h] [rbp+38h]
   const wchar_t *v49; // [rsp+1F0h] [rbp+40h]
   const wchar_t *v50; // [rsp+1F8h] [rbp+48h]
-  const wchar_t *v51; // [rsp+200h] [rbp+50h]
+  const wchar_t *Buffer; // [rsp+200h] [rbp+50h]
   __int64 v52[2]; // [rsp+208h] [rbp+58h] BYREF
 
-  v34 = 0LL;
+  v34.Value = 0LL;
   v35 = 0LL;
   v36 = 0LL;
   v37 = 0LL;
@@ -87,39 +87,39 @@ void __fastcall ndisEtwWriteMiniportRundown(__int64 a1)
   P = 0LL;
   v44 = 0LL;
   *(_OWORD *)v52 = 0LL;
-  v51 = L"NULL";
+  Buffer = L"NULL";
   v49 = L"NULL";
   v48 = L"NULL";
   v47 = L"NULL";
   v46 = L"NULL";
-  v3 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 96));
-  v29 = *(_DWORD *)(a1 + 4416);
-  v28 = *(_DWORD *)(a1 + 4420);
-  *(_QWORD *)(a1 + 520) = 0LL;
-  KeReleaseSpinLock((PKSPIN_LOCK)(a1 + 96), v3);
-  v4 = *(_QWORD *)(a1 + 3856);
-  v27 = *(_DWORD *)(a1 + 4424);
-  if ( v4 )
+  v3 = KeAcquireSpinLockRaiseToDpc(&a1->Lock);
+  SyncFlags = a1->SyncFlags;
+  WSyncFlags = a1->WSyncFlags;
+  a1->MiniportThread = 0LL;
+  KeReleaseSpinLock(&a1->Lock, v3);
+  pAdapterInstanceName = a1->pAdapterInstanceName;
+  InterlockedFlags = a1->InterlockedFlags;
+  if ( pAdapterInstanceName )
   {
-    v23 = *(_WORD *)v4 >> 1;
-    v51 = *(const wchar_t **)(v4 + 8);
+    v23 = pAdapterInstanceName->Length >> 1;
+    Buffer = pAdapterInstanceName->Buffer;
   }
-  v5 = *(_QWORD *)(a1 + 3760);
-  if ( v5 )
+  DriverHandle = a1->DriverHandle;
+  if ( DriverHandle )
   {
-    v22 = *(_WORD *)(v5 + 488) >> 1;
-    v49 = *(const wchar_t **)(v5 + 496);
+    v22 = DriverHandle->ServiceName.Length >> 1;
+    v49 = DriverHandle->ServiceName.Buffer;
   }
-  v6 = *(_QWORD *)(a1 + 4472);
-  if ( v6 )
+  PnpEventLog = a1->PnpEventLog;
+  if ( PnpEventLog )
   {
-    v2 = ndisEtwCaptureMiniportEventLog(v6, (__int64)&v34, &v44);
+    v2 = ndisEtwCaptureMiniportEventLog((__int64)PnpEventLog, (__int64)&v34, &v44);
   }
-  v7 = *(_DEVICE_OBJECT **)(a1 + 3832);
-  if ( v7 )
+  PhysicalDeviceObject = a1->PhysicalDeviceObject;
+  if ( PhysicalDeviceObject )
   {
-    v8 = ndisEtwCaptureMiniportMatchingHardwareId(v7, (__int64)&v40);
-    v9 = v8 | ndisEtwCaptureMiniportDriverData(*(PDEVICE_OBJECT *)(a1 + 3832), &v24, &v26, &P, v52);
+    v8 = ndisEtwCaptureMiniportMatchingHardwareId(PhysicalDeviceObject, (__int64)&v40);
+    v9 = v8 | ndisEtwCaptureMiniportDriverData(a1->PhysicalDeviceObject, &v24, &v26, &P, v52);
     v10 = v24;
     v2 |= v9;
     if ( v24 )
@@ -144,10 +144,10 @@ void __fastcall ndisEtwWriteMiniportRundown(__int64 a1)
     v19 = *(_WORD *)P >> 1;
     v46 = (const wchar_t *)*((_QWORD *)P + 1);
   }
-  Ndis::BindEngine::LockBindings((Ndis::BindEngine *)(a1 + 5120));
-  v13 = ndisEtwCaptureMiniportFilterList(a1, (__int64)&v36);
-  v14 = v13 | ndisEtwCaptureMiniportProtocolList(a1, (__int64)&v38) | v2;
-  Ndis::BindEngine::UnlockBindings((Ndis::BindEngine *)(a1 + 5120));
+  Ndis::BindEngine::LockBindings(&a1->BindEngine);
+  v13 = ndisEtwCaptureMiniportFilterList((__int64)a1, (__int64)&v36);
+  v14 = v13 | ndisEtwCaptureMiniportProtocolList((__int64)a1, (__int64)&v38) | v2;
+  Ndis::BindEngine::UnlockBindings(&a1->BindEngine);
   v15 = v35;
   v16 = v39;
   if ( (byte_140123106 & 8) != 0 )
@@ -165,20 +165,20 @@ void __fastcall ndisEtwWriteMiniportRundown(__int64 a1)
     {
       v43 = 0LL;
     }
-    v17 = HIDWORD(v34);
+    v17 = *((_DWORD *)&v34.Info + 1);
     v45 = 0LL;
-    if ( HIDWORD(v34) )
+    if ( *((_DWORD *)&v34.Info + 1) )
     {
       v45 = v35;
     }
-    v30 = *(_DWORD *)(a1 + 4068);
-    v31 = *(_DWORD *)(a1 + 4064);
-    v32 = *(_DWORD *)(a1 + 4060);
-    v33 = *(_DWORD *)(a1 + 2684);
-    LODWORD(P) = *(_DWORD *)(a1 + 124);
-    LODWORD(v26) = *(_DWORD *)(a1 + 120);
-    v34 = *(_QWORD *)(a1 + 4024);
-    LODWORD(v24) = *(_DWORD *)(a1 + 4056);
+    OperStatusFlags = a1->OperStatusFlags;
+    OperStatus = a1->OperStatus;
+    AdminStatus = a1->AdminStatus;
+    FilterPnPFlags = a1->FilterPnPFlags;
+    LODWORD(P) = a1->PnPFlags;
+    LODWORD(v26) = a1->Flags;
+    v34.Value = (ULONG64)a1->NetLuid;
+    LODWORD(v24) = a1->IfIndex;
     if ( HIDWORD(v40) )
     {
       v50 = (const wchar_t *)v41;
@@ -190,9 +190,9 @@ void __fastcall ndisEtwWriteMiniportRundown(__int64 a1)
     McTemplateK0wzqwwwwyjqxqqqqqqqqqqNR20mqNR23qNR25_EtwWriteTransfer(
       v20,
       v21,
-      (const GUID *)(a1 + 4008),
+      &a1->InterfaceGuid,
       v23,
-      (__int64)v51,
+      (__int64)Buffer,
       v50,
       v14,
       v22,
@@ -204,18 +204,18 @@ void __fastcall ndisEtwWriteMiniportRundown(__int64 a1)
       v19,
       (__int64)v46,
       (__int64)v52,
-      a1 + 4008,
+      (__int64)&a1->InterfaceGuid,
       (char)v24,
-      v34,
+      v34.Value,
       (char)v26,
       (char)P,
-      v33,
-      v32,
-      v31,
-      v30,
-      v29,
-      v28,
-      v27,
+      FilterPnPFlags,
+      AdminStatus,
+      OperStatus,
+      OperStatusFlags,
+      SyncFlags,
+      WSyncFlags,
+      InterlockedFlags,
       v17,
       v18,
       (__int64)v45,

@@ -29,9 +29,7 @@ __int64 __fastcall ObpRegisterObject(__int64 a1)
   char *v8; // rdi
   char v9; // al
   char v10; // cl
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  char *v14; // [rsp+48h] [rbp+10h] BYREF
+  char *v12; // [rsp+48h] [rbp+10h] BYREF
 
   if ( (xmmword_140D1EAD0 & 0x80u) != 0LL )
   {
@@ -41,21 +39,21 @@ __int64 __fastcall ObpRegisterObject(__int64 a1)
   if ( (ObpTraceFlags & 0x73) != 0 )
   {
     CurrentThread = KeGetCurrentThread();
-    v14 = 0LL;
+    v12 = 0LL;
     --CurrentThread->SpecialApcDisable;
     ExAcquirePushLockExclusiveEx(&ObpStackTraceLock, 0);
     if ( (ObpTraceFlags & 0x73) != 0
       && ((ObpTraceFlags & 0x20) == 0 || (KeGetCurrentThread()->ApcState.Process[1].DirectoryTableBase & 0x200) != 0)
       && ObpIsObjectPoolTagTraced(a1)
-      && (int)ObpGetObjectRefInfo(a1, (unsigned __int16 **)&v14) >= 0 )
+      && (int)ObpGetObjectRefInfo(a1, (unsigned __int16 **)&v12) >= 0 )
     {
-      v4 = v14;
-      if ( v14 )
+      v4 = v12;
+      if ( v12 )
       {
         goto LABEL_12;
       }
       Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x17F8uLL, 'tRbO');
-      v14 = Pool2;
+      v12 = Pool2;
       v4 = Pool2;
       if ( Pool2 )
       {
@@ -67,9 +65,9 @@ __int64 __fastcall ObpRegisterObject(__int64 a1)
 LABEL_12:
         ++ObpNumTracedObjects;
         *(_QWORD *)v4 = a1;
-        v8 = v14;
+        v8 = v12;
         RtlStringCbCopyA(
-          v14 + 16,
+          v12 + 16,
           0x10uLL,
           (NTSTRSAFE_PCSTR)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors);
         *((_WORD *)v8 + 16) = 0;
@@ -85,7 +83,7 @@ LABEL_12:
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ObpStackTraceLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ObpStackTraceLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ObpStackTraceLock);
     }
     KeAbPostRelease((ULONG_PTR)&ObpStackTraceLock);
     result = (__int64)KeGetCurrentThread();
@@ -94,7 +92,7 @@ LABEL_12:
       result += 152LL;
       if ( *(_QWORD *)result != result )
       {
-        return KiCheckForKernelApcDelivery(v12, v11);
+        KiCheckForKernelApcDelivery();
       }
     }
   }

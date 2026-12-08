@@ -51,23 +51,23 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-BOOL __fastcall wil::details::static_lazy<TabletModeTelemetry>::Completer::~Completer(__int64 a1)
+BOOL __fastcall wil::details::static_lazy<TabletModeTelemetry>::Completer::~Completer(struct tagRECT *a1)
 {
-  LPINIT_ONCE v2; // rbx
-  _RTL_RUN_ONCE v3; // rdx
-  _RTL_RUN_ONCE v4; // rax
+  __int64 v2; // rbx
+  __int64 v3; // rdx
+  __int64 v4; // rax
 
-  if ( !*(_DWORD *)(a1 + 8) )
+  if ( !a1->right )
   {
-    v2 = *(LPINIT_ONCE *)a1;
-    v3.Ptr = (PVOID)wil::details::static_lazy<WindowManagementLogging>::get(
-                      a1,
-                      (void (__cdecl *)())_lambda_f79d5b8d2c405e687024ad1f66b4c06d_::_lambda_invoker_cdecl_)[1];
-    v4.Ptr = v2[1].Ptr;
-    v2[2].Ptr = v3.Ptr;
-    LOBYTE(v2[3].Ptr) = 0;
-    HIDWORD(v2[3].Ptr) = 1;
-    (*((void (__fastcall **)(LPINIT_ONCE))v4.Ptr + 1))(v2 + 1);
+    v2 = *(_QWORD *)&a1->left;
+    v3 = wil::details::static_lazy<WindowManagementLogging>::get(
+           (__int64)a1,
+           (void (__cdecl *)())_lambda_f79d5b8d2c405e687024ad1f66b4c06d_::_lambda_invoker_cdecl_)[1];
+    v4 = *(_QWORD *)(v2 + 8);
+    *(_QWORD *)(v2 + 16) = v3;
+    *(_BYTE *)(v2 + 24) = 0;
+    *(_DWORD *)(v2 + 28) = 1;
+    (*(void (__fastcall **)(__int64))(v4 + 8))(v2 + 8);
   }
-  return InitOnceComplete(*(LPINIT_ONCE *)a1, *(_DWORD *)(a1 + 8), (LPVOID)(*(_QWORD *)a1 + 8LL));
+  return InitOnceComplete(*(LPINIT_ONCE *)&a1->left, a1->right, (LPVOID)(*(_QWORD *)&a1->left + 8LL));
 }

@@ -16,11 +16,11 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>>>,0>>::_Try_emplace<std::wstring,>(
         _QWORD *a1,
-        __int64 a2,
+        struct _GUID *a2,
         unsigned __int8 *a3)
 {
   __int64 v6; // r8
-  const unsigned __int8 *v7; // rdx
+  unsigned __int8 *v7; // rdx
   __int64 appended; // r14
   __int64 v9; // r8
   _QWORD *v10; // r9
@@ -36,7 +36,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<IWea
   }
   else
   {
-    v7 = *(const unsigned __int8 **)a3;
+    v7 = *(unsigned __int8 **)a3;
   }
   appended = std::_Fnv1a_append_bytes((__int64)a1, v7, 2 * v6);
   std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>>>,0>>::_Find_last<std::wstring>(
@@ -46,8 +46,8 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<IWea
     appended);
   if ( *((_QWORD *)&v14 + 1) )
   {
-    *(_QWORD *)a2 = *((_QWORD *)&v14 + 1);
-    *(_BYTE *)(a2 + 8) = 0;
+    *(_QWORD *)&a2->Data1 = *((_QWORD *)&v14 + 1);
+    a2->Data4[0] = 0;
   }
   else
   {
@@ -69,13 +69,13 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<IWea
     }
     v10 = v13;
     v13 = 0LL;
-    *(_QWORD *)a2 = std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>>>,0>>::_Insert_new_node_before(
-                      a1,
-                      appended,
-                      v14,
-                      v10);
-    *(_BYTE *)(a2 + 8) = 1;
+    *(_QWORD *)&a2->Data1 = std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>>>,0>>::_Insert_new_node_before(
+                              a1,
+                              appended,
+                              v14,
+                              v10);
+    a2->Data4[0] = 1;
     std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>>,void *>>>((__int64)&v12);
   }
-  return a2;
+  return (__int64)a2;
 }

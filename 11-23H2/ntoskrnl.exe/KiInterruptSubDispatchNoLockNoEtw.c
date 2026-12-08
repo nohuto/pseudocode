@@ -70,7 +70,7 @@ char __fastcall KiInterruptSubDispatchNoLockNoEtw()
   _enable();
   if ( *(_DWORD *)(v0 - 96) )
   {
-    KiEntropyQueueDpc((__int64)KeGetCurrentPrcb());
+    KiEntropyQueueDpc(KeGetCurrentPrcb());
   }
   *(_QWORD *)(v1 + 136) = v0 - 128;
   result = KiCallInterruptServiceRoutine(v1, 0);

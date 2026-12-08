@@ -23,7 +23,7 @@ __int64 __fastcall DCompThumbnailHelpers::DCompThumbnail_SetOpacityWithPreAndPos
 
   v6 = a5;
   a5 = (__int64 *)*a5;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&a5);
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&a5);
   v13 = *a4;
   LODWORD(a4) = DCompThumbnailHelpers::DCompThumbnail_SetValueWithPreAndPostCallbacks_double__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_d7ed0ff1ab0fb52f1367a70480edc44d___(
                   a1,

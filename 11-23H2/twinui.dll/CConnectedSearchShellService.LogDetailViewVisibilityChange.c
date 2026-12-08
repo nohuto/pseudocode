@@ -75,7 +75,7 @@ __int64 __fastcall CConnectedSearchShellService::LogDetailViewVisibilityChange(
              (__int64)&v20,
              (volatile int *)&SystemTimeAsFileTime,
              (__int64)v18,
-             (__int64 *)&v22,
+             &v22,
              &v16,
              &CurrentViewMode,
              &v17);

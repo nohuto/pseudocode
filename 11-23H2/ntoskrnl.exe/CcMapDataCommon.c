@@ -15,7 +15,7 @@ char __fastcall CcMapDataCommon(
         _QWORD *a5,
         unsigned __int64 *a6)
 {
-  unsigned __int64 VirtualAddress; // rcx
+  unsigned __int64 VirtualAddress; // rax
   char result; // al
   _QWORD v8[3]; // [rsp+50h] [rbp-18h] BYREF
   unsigned __int64 *v9; // [rsp+70h] [rbp+8h] BYREF
@@ -34,7 +34,7 @@ LABEL_3:
     *a5 = v9;
     return result;
   }
-  result = CcPinFileData(a1, a2, a3, 1, 0, a4, (ULONG_PTR *)&v9, a6, v8);
+  result = CcPinFileData((PFILE_OBJECT)a1, a2, a3, 1, 0, a4, (ULONG_PTR *)&v9, a6, v8);
   if ( result )
   {
     goto LABEL_3;

@@ -292,7 +292,7 @@ LABEL_33:
             v104 = v18;
             v15 = v92;
           }
-          v20 = MiPageChainCount(v15);
+          v20 = MiPageChainCount((_KPROCESS *)v15);
           v21 = v20;
           v103 = v20;
           if ( v20 == 16 )
@@ -372,7 +372,7 @@ LABEL_64:
             UNLOCK_ADDRESS_SPACE_SHARED((__int64)v25, (__int64)v18);
             v8 |= 2u;
           }
-          AweInfoPartition = MiGetAweInfoPartition(v15);
+          AweInfoPartition = MiGetAweInfoPartition((_KPROCESS *)v15);
           v32 = *(_QWORD *)(AweInfoPartition + 18504) + 1LL;
           v110 = v32;
           v108 = 0LL;
@@ -408,7 +408,7 @@ LABEL_64:
           }
           else
           {
-            IdealNodeNumberThread = (unsigned __int16)KeGetIdealNodeNumberThread((__int64)v25);
+            IdealNodeNumberThread = (unsigned __int16)KeGetIdealNodeNumberThread(v25);
             v39 = v119;
           }
           v40 = IdealNodeNumberThread;
@@ -595,7 +595,7 @@ LABEL_139:
                       break;
                     }
                   }
-                  v62 = MiLockAwePagesShared(v92, (__int64)CurrentThread);
+                  v62 = MiLockAwePagesShared(v92, CurrentThread);
                   if ( v99 < *(_QWORD *)(v92 + 24) )
                   {
                     v64 = *(_QWORD *)(v92 + 32);
@@ -610,7 +610,7 @@ LABEL_139:
                       v107 = v65;
                     }
                     while ( v65 != v66 );
-                    MiUnlockAweVadsShared((__int64)CurrentThread, v62);
+                    MiUnlockAweVadsShared(CurrentThread, v62);
                     v91 = (_KPROCESS *)Object;
                     if ( !v101 )
                     {
@@ -644,7 +644,7 @@ LABEL_139:
                     goto LABEL_163;
                   }
                   v63 = CurrentThread;
-                  MiUnlockAweVadsShared((__int64)CurrentThread, v62);
+                  MiUnlockAweVadsShared(CurrentThread, v62);
                   if ( !v101 )
                   {
                     UNLOCK_ADDRESS_SPACE_SHARED((__int64)v63, (__int64)v91);

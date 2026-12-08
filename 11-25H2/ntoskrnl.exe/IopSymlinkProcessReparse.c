@@ -10,7 +10,7 @@
  *     IopSymlinkRememberJunction
  */
 
-void __fastcall IopSymlinkProcessReparse(PIRP Irp, __int64 a2, int *a3, char a4)
+void __fastcall IopSymlinkProcessReparse(PIRP Irp, PFILE_OBJECT a2, int *a3, char a4)
 {
   ULONG_PTR Information; // rax
   __int64 v7; // rdx
@@ -25,7 +25,7 @@ void __fastcall IopSymlinkProcessReparse(PIRP Irp, __int64 a2, int *a3, char a4)
   {
     if ( !a4 )
     {
-      IopGraftName(Irp, a2, a3);
+      IopGraftName(Irp, (__int64)a2, a3);
     }
   }
   else if ( Information > 2 )
@@ -34,11 +34,11 @@ void __fastcall IopSymlinkProcessReparse(PIRP Irp, __int64 a2, int *a3, char a4)
     v12 = 0LL;
     ECP = IopSymlinkGetECP(UserBuffer, (PVOID *)&v12);
     if ( ECP < 0
-      || (MostRecentlyUsedName = IopSymlinkGetMostRecentlyUsedName((__int64)v12),
+      || (MostRecentlyUsedName = IopSymlinkGetMostRecentlyUsedName(v12),
           MatchingComponentsLengthR = IopFindMatchingComponentsLengthR(
-                                        (unsigned __int16 *)(a2 + 88),
+                                        &a2->FileName.Length,
                                         (unsigned __int16 *)(MostRecentlyUsedName + 16)),
-          ECP = IopSymlinkRememberJunction(MatchingComponentsLengthR, a2, (__int64)Irp, v12),
+          ECP = IopSymlinkRememberJunction(MatchingComponentsLengthR, (__int64)a2, Irp, v12),
           ECP < 0) )
     {
       Irp->IoStatus.Status = ECP;

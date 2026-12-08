@@ -21,11 +21,11 @@ __int64 __fastcall MiTrimSharedPage(unsigned __int64 a1, unsigned __int8 a2, uns
   __int64 v3; // r12
   unsigned __int64 v4; // r14
   unsigned __int64 v6; // r12
-  int v7; // edx
+  unsigned int v7; // edx
   char v8; // cl
   char v9; // dl
   char v10; // al
-  int v11; // r13d
+  unsigned int v11; // r13d
   char v12; // dl
   char v13; // r15
   __int64 v14; // rsi
@@ -108,7 +108,7 @@ __int64 __fastcall MiTrimSharedPage(unsigned __int64 a1, unsigned __int8 a2, uns
         SchedulerAssist[5] &= v29;
         if ( v25 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -161,7 +161,7 @@ __int64 __fastcall MiTrimSharedPage(unsigned __int64 a1, unsigned __int8 a2, uns
       v23[5] &= v24;
       if ( v25 )
       {
-        KiRemoveSystemWorkPriorityKick(v22);
+        KiRemoveSystemWorkPriorityKick((__int64)v22);
       }
     }
   }

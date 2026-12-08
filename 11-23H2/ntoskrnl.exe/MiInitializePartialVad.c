@@ -33,12 +33,12 @@ __int64 __fastcall MiInitializePartialVad(volatile signed __int64 *P, __int64 a2
   int v12; // eax
   int v13; // r15d
   __int64 v14; // rsi
-  __int64 v15; // rax
-  __int64 v16; // rbp
+  __int64 *v15; // rax
+  __int64 *v16; // rbp
   int v17; // eax
   __int64 result; // rax
   int PlaceholderStorage; // esi
-  unsigned int v20; // eax
+  int v20; // eax
   void *ProcessPartition; // rax
   unsigned __int64 v22; // r9
   __int64 v23; // [rsp+50h] [rbp+8h]
@@ -103,20 +103,20 @@ __int64 __fastcall MiInitializePartialVad(volatile signed __int64 *P, __int64 a2
       *((_BYTE *)P + 33) = (unsigned __int64)(v7 - 1) >> 44;
       v14 = 0LL;
     }
-    v15 = KeAbPreAcquire(P + 5, 0LL, 0LL);
+    v15 = (__int64 *)KeAbPreAcquire((__int64)(P + 5), 0LL);
     v16 = v15;
     if ( _interlockedbittestandset64(v11, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(P + 5, v15, P + 5);
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)P + 5, v15, (__int64)(P + 5));
     }
     if ( v16 )
     {
-      *(_BYTE *)(v16 + 18) = 1;
+      *((_BYTE *)v16 + 18) = 1;
     }
     MiAdvanceVadView((__int64)P, v14);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock(P + 5);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)P + 5);
     }
     KeAbPostRelease((ULONG_PTR)(P + 5));
     if ( (*(_DWORD *)(v2 + 48) & 0x200000) == 0 )

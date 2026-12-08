@@ -36,7 +36,7 @@ char __fastcall LoggingUtil::AppIdCensorUtility::ExtractDomain(LPCWSTR lpszUrl, 
     if ( InternetCrackUrlW(lpszUrl, v5, 0, &UrlComponents) || ResultFromKnownLastError() >= 0 )
     {
       v2 = 1;
-      _AllocString<CTCoAllocPolicy>(v7, v6, v10, a2);
+      _AllocString<CTCoAllocPolicy>(v7, v6, v10, (HSTRING_HEADER *)a2);
     }
   }
   return v2;

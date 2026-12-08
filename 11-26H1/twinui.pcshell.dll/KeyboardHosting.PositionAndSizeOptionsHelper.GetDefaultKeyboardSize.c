@@ -40,7 +40,7 @@ _DWORD *__fastcall KeyboardHosting::PositionAndSizeOptionsHelper::GetDefaultKeyb
   int v20; // eax
   char v21; // dl
   int v22; // r9d
-  __int64 Ptr; // r8
+  _BYTE *Ptr; // r8
   __int64 v24; // rcx
   __int64 inserted; // rax
   _QWORD *v26; // rax
@@ -64,7 +64,7 @@ _DWORD *__fastcall KeyboardHosting::PositionAndSizeOptionsHelper::GetDefaultKeyb
   const struct _tlgProvider_t *v45; // rcx
   __int64 v46; // r8
   __int64 v47; // r9
-  __int64 v48; // rdx
+  _BYTE *v48; // rdx
   char v49; // r9
   __int64 *v50; // rax
   float v51; // xmm1_4
@@ -139,7 +139,7 @@ LABEL_15:
   v22 = 96;
   v19 = 0.0;
 LABEL_16:
-  Ptr = (__int64)a1->Ptr;
+  Ptr = a1->Ptr;
   v24 = *((_QWORD *)a1->Ptr + 1);
   if ( v21 )
   {
@@ -147,7 +147,7 @@ LABEL_16:
     *((_QWORD *)&v55 + 1) = __PAIR64__(v20, v22);
     *(_QWORD *)&mi.cbSize = v24;
     *(_QWORD *)&mi.rcMonitor.top = 0LL;
-    inserted = Ptr;
+    inserted = (__int64)Ptr;
     while ( !*(_BYTE *)(v24 + 25) )
     {
       *(_QWORD *)&mi.cbSize = v24;
@@ -173,7 +173,7 @@ LABEL_16:
       v26 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HMONITOR__ * const,KeyboardHosting::ScreenSizeAndDpi>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HMONITOR__ * const,KeyboardHosting::ScreenSizeAndDpi>,void *>>>(
               &v58,
               (__int64)a1,
-              Ptr);
+              (__int64)Ptr);
       v27 = v26[1];
       v26[1] = 0LL;
       if ( v59 )
@@ -203,7 +203,7 @@ LABEL_16:
         else
         {
           v49 = 0;
-          v48 = v24;
+          v48 = (_BYTE *)v24;
         }
         v50 = (__int64 *)(v24 + 16);
         if ( !v49 )
@@ -214,7 +214,7 @@ LABEL_16:
       }
       while ( !*(_BYTE *)(*v50 + 25) );
     }
-    if ( !*(_BYTE *)(v48 + 25) && (unsigned __int64)hMonitor >= *(_QWORD *)(v48 + 32) && v48 != Ptr )
+    if ( !v48[25] && (unsigned __int64)hMonitor >= *((_QWORD *)v48 + 4) && v48 != Ptr )
     {
       v12 = *(__m128i *)(*(_QWORD *)std::map<HMONITOR__ *,KeyboardHosting::ScreenSizeAndDpi>::_Try_emplace<HMONITOR__ * const &,>(
                                       (__int64 *)a1,

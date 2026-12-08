@@ -6,10 +6,10 @@
  *     ?lfOrientation@IFIOBJ@@QEAAJXZ
  */
 
-__int64 __fastcall bIFIMetricsToLogFontW2(__int64 a1, __int64 a2, __int64 a3, int a4)
+__int64 __fastcall bIFIMetricsToLogFontW2(__int64 a1, __int64 a2, struct _IFIMETRICS *a3, int a4)
 {
   int v7; // r9d
-  int v9; // eax
+  ULONG flInfo; // eax
   char v10; // cl
   int v11; // ebx
   __int64 v12; // rcx
@@ -30,66 +30,66 @@ __int64 __fastcall bIFIMetricsToLogFontW2(__int64 a1, __int64 a2, __int64 a3, in
   unsigned int v28; // edx
   __int64 v29; // rax
   __int64 v30; // rax
-  __int64 v31; // rdx
-  int v32; // ecx
+  POINTL v31; // rdx
+  int x; // ecx
   __m128i v33; // xmm0
   int v34; // edx
   unsigned int v35; // ecx
   __int64 v36; // rax
   __int64 v37; // rax
   float v38; // [rsp+20h] [rbp-40h] BYREF
-  float v39; // [rsp+24h] [rbp-3Ch]
+  float y; // [rsp+24h] [rbp-3Ch]
   float v40; // [rsp+28h] [rbp-38h] BYREF
   float v41; // [rsp+2Ch] [rbp-34h]
   __int64 v42; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v43; // [rsp+38h] [rbp-28h] BYREF
-  __int64 v44; // [rsp+40h] [rbp-20h]
+  struct _IFIMETRICS *v43; // [rsp+38h] [rbp-28h] BYREF
+  POINTL ptlBaseline; // [rsp+40h] [rbp-20h]
   float v45; // [rsp+A0h] [rbp+40h] BYREF
   float v46; // [rsp+A8h] [rbp+48h] BYREF
   char v47; // [rsp+B0h] [rbp+50h] BYREF
 
-  v7 = *(__int16 *)(a3 + 60) + *(__int16 *)(a3 + 62);
+  v7 = a3->fwdWinAscender + a3->fwdWinDescender;
   v43 = a3;
   *(_DWORD *)a2 = v7;
-  *(_DWORD *)(a2 + 4) = *(__int16 *)(a3 + 76);
-  *(_DWORD *)(a2 + 16) = *(unsigned __int16 *)(a3 + 46);
-  *(_BYTE *)(a2 + 20) = -((*(_BYTE *)(a3 + 52) & 1) != 0);
-  *(_BYTE *)(a2 + 21) = *(_BYTE *)(a3 + 52) & 2;
-  *(_BYTE *)(a2 + 22) = *(_BYTE *)(a3 + 52) & 0x10;
-  *(_BYTE *)(a2 + 23) = *(_BYTE *)(a3 + 44);
+  *(_DWORD *)(a2 + 4) = a3->fwdAveCharWidth;
+  *(_DWORD *)(a2 + 16) = a3->usWinWeight;
+  *(_BYTE *)(a2 + 20) = -((a3->fsSelection & 1) != 0);
+  *(_BYTE *)(a2 + 21) = a3->fsSelection & 2;
+  *(_BYTE *)(a2 + 22) = a3->fsSelection & 0x10;
+  *(_BYTE *)(a2 + 23) = a3->jWinCharSet;
   *(_DWORD *)(a2 + 8) = IFIOBJ::lfOrientation((IFIOBJ *)&v43);
   *(_DWORD *)(a2 + 12) = IFIOBJ::lfOrientation((IFIOBJ *)&v43);
-  *(_BYTE *)(a2 + 27) = *(_BYTE *)(a3 + 45);
-  v9 = *(_DWORD *)(a3 + 48);
-  if ( (v9 & 1) != 0 )
+  *(_BYTE *)(a2 + 27) = a3->jWinPitchAndFamily;
+  flInfo = a3->flInfo;
+  if ( (flInfo & 1) != 0 )
   {
     v10 = 3;
   }
-  else if ( (v9 & 2) != 0 )
+  else if ( (flInfo & 2) != 0 )
   {
     v10 = 1;
   }
   else
   {
     v10 = 3;
-    if ( (v9 & 4) == 0 )
+    if ( (flInfo & 4) == 0 )
     {
-      v10 = (v9 & 8) != 0 ? 3 : 0;
+      v10 = (flInfo & 8) != 0 ? 3 : 0;
     }
   }
   *(_BYTE *)(a2 + 24) = v10;
   *(_WORD *)(a2 + 25) = 258;
-  wcsncpy_s((wchar_t *)(a2 + 28), 0x20uLL, (const wchar_t *)(a3 + *(int *)(a3 + 8)), 0x1FuLL);
+  wcsncpy_s((wchar_t *)(a2 + 28), 0x20uLL, (const wchar_t *)((char *)a3 + a3->dpwszFamilyName), 0x1FuLL);
   v11 = 0;
   *(_WORD *)(a2 + 90) = 0;
-  wcsncpy_s((wchar_t *)(a2 + 92), 0x40uLL, (const wchar_t *)(a3 + *(int *)(a3 + 16)), 0x3FuLL);
+  wcsncpy_s((wchar_t *)(a2 + 92), 0x40uLL, (const wchar_t *)((char *)a3 + a3->dpwszFaceName), 0x3FuLL);
   *(_WORD *)(a2 + 218) = 0;
-  wcsncpy_s((wchar_t *)(a2 + 220), 0x20uLL, (const wchar_t *)(a3 + *(int *)(a3 + 12)), 0x1FuLL);
+  wcsncpy_s((wchar_t *)(a2 + 220), 0x20uLL, (const wchar_t *)((char *)a3 + a3->dpwszStyleName), 0x1FuLL);
   *(_WORD *)(a2 + 282) = 0;
-  if ( (*(_DWORD *)(a3 + 48) & 0x3000010) != 0 )
+  if ( (a3->flInfo & 0x3000010) != 0 )
   {
     LODWORD(v12) = 0;
-    v13 = (__m128i)COERCE_UNSIGNED_INT((float)*(__int16 *)(a3 + 76));
+    v13 = (__m128i)COERCE_UNSIGNED_INT((float)a3->fwdAveCharWidth);
     *(float *)v13.m128i_i32 = *(float *)v13.m128i_i32 * *(float *)&a4;
     v14 = _mm_cvtsi128_si32(v13);
     v15 = (unsigned __int8)(v14 >> 23);
@@ -105,7 +105,7 @@ __int64 __fastcall bIFIMetricsToLogFontW2(__int64 a1, __int64 a2, __int64 a3, in
     }
     *(_DWORD *)(a2 + 4) = v12;
     LODWORD(v18) = 0;
-    v19 = (__m128i)COERCE_UNSIGNED_INT((float)(*(__int16 *)(a3 + 60) + *(__int16 *)(a3 + 62)));
+    v19 = (__m128i)COERCE_UNSIGNED_INT((float)(a3->fwdWinAscender + a3->fwdWinDescender));
     *(float *)v19.m128i_i32 = *(float *)v19.m128i_i32 * *(float *)&a4;
     v20 = _mm_cvtsi128_si32(v19);
     v21 = (unsigned __int8)(v20 >> 23);
@@ -124,12 +124,12 @@ __int64 __fastcall bIFIMetricsToLogFontW2(__int64 a1, __int64 a2, __int64 a3, in
   v42 = a1;
   if ( (*(_DWORD *)(a1 + 32) & 2) == 0 )
   {
-    v44 = *(_QWORD *)(a3 + 120);
-    v38 = (float)(v44 == 0);
-    v39 = (float)SHIDWORD(v44);
+    ptlBaseline = a3->ptlBaseline;
+    v38 = (float)(ptlBaseline == 0LL);
+    y = (float)ptlBaseline.y;
     EFLOAT::eqLength((__int64)&v45, (__int64)&v47, (__int64)&v38);
     v40 = v38 / v45;
-    v41 = v39 / v45;
+    v41 = y / v45;
     if ( (*(_DWORD *)(v42 + 32) & 2) == 0
       && !(unsigned __int8)EXFORMOBJ::bXform((__int64)&v42, (__int64)&v40, (__int64)&v40, 1LL) )
     {
@@ -152,18 +152,18 @@ __int64 __fastcall bIFIMetricsToLogFontW2(__int64 a1, __int64 a2, __int64 a3, in
       }
     }
     *(_DWORD *)(a2 + 4) = v25;
-    v31 = *(_QWORD *)(a3 + 120);
-    v44 = v31;
-    v32 = v31;
-    if ( !v31 )
+    v31 = a3->ptlBaseline;
+    ptlBaseline = v31;
+    x = v31.x;
+    if ( !*(_QWORD *)&v31 )
     {
-      v32 = 1;
+      x = 1;
     }
-    v41 = (float)v32;
-    v40 = (float)-HIDWORD(v31);
+    v41 = (float)x;
+    v40 = (float)-v31.y;
     EFLOAT::eqLength((__int64)&v46, (__int64)&v47, (__int64)&v40);
     v38 = v40 / v46;
-    v39 = v41 / v46;
+    y = v41 / v46;
     if ( (*(_DWORD *)(v42 + 32) & 2) == 0
       && !(unsigned __int8)EXFORMOBJ::bXform((__int64)&v42, (__int64)&v38, (__int64)&v38, 1LL) )
     {

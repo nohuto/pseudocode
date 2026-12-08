@@ -31,12 +31,12 @@
 void __fastcall DragTrayShellHostHandler::ProcessDropEventAsync__ResumeCoro_1(__int64 a1)
 {
   _WORD *v2; // r14
-  HINSTANCE__ *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   __int64 v4; // rcx
   __int64 v5; // rbx
   __int64 v6; // rbx
   __int64 v7; // rax
-  _BYTE *v8; // r13
+  struct IInspectableVtbl *v8; // r13
   DragTrayShellHostHandler *v9; // rcx
   _QWORD *v10; // rax
   __int64 *v11; // rax
@@ -77,7 +77,7 @@ LABEL_8:
           tip::tip_test<_tip_DragTrayShellHostHandlerTest>::watch_errors((_QWORD *)(v7 + 80), a1 + 64);
           winrt::Windows::Foundation::Collections::ValueSet::ValueSet((struct IUnknown *)(a1 + 128));
           *(_BYTE *)(a1 + 136) = 1;
-          v8 = winrt::box_value<bool,0>((_BYTE *)(a1 + 144), (char *)(a1 + 136));
+          v8 = (struct IInspectableVtbl *)winrt::box_value<bool,0>((_BYTE *)(a1 + 144), (char *)(a1 + 136));
           winrt::param::hstring::hstring((winrt::param::hstring *)(a1 + 152), L"Dismiss");
           winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
             (__int64 *)(a1 + 128),

@@ -24,7 +24,7 @@ unsigned __int64 __fastcall MiMapContiguousMemory(ULONG_PTR a1, ULONG_PTR a2, __
   unsigned int v5; // r14d
   ULONG_PTR v8; // rax
   ULONG_PTR v9; // r13
-  unsigned __int64 v10; // rsi
+  ULONG_PTR v10; // rsi
   ULONG_PTR v11; // rax
   unsigned int v12; // r8d
   unsigned __int64 v13; // r10

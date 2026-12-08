@@ -47,7 +47,7 @@ __int64 __fastcall IopIncrementDeviceObjectRefCount(ULONG_PTR BugCheckParameter2
   }
   v6 = (char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160;
   v7 = (volatile __int64 *)*((_QWORD *)v6 + 1);
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v8 = (_QWORD *)_InterlockedExchange64(v7, (__int64)v6);
     if ( v8 )
@@ -61,7 +61,7 @@ __int64 __fastcall IopIncrementDeviceObjectRefCount(ULONG_PTR BugCheckParameter2
   }
   v3 = ++*(_DWORD *)(BugCheckParameter2 + 4);
   v9 = (volatile signed __int64 **)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
   {
     KiReleaseQueuedSpinLockInstrumented(v9, retaddr);
     goto LABEL_16;

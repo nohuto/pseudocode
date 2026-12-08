@@ -104,14 +104,7 @@ __int64 __fastcall IopUnloadDriver(UNICODE_STRING *a1, char a2)
         LODWORD(WorkItem.Parameter) = 576;
         WorkItem.WorkerRoutine = (void (__fastcall *)(void *))&Destination;
         *(_OWORD *)&Event.Header.Lock = 0LL;
-        DriverNameFromKeyNode = ObOpenObjectByName(
-                                  (unsigned int)&WorkItem,
-                                  (_DWORD)IoDriverObjectType,
-                                  0,
-                                  0,
-                                  1,
-                                  0LL,
-                                  (__int64)&v24);
+        DriverNameFromKeyNode = ObOpenObjectByName((__int64)&WorkItem, IoDriverObjectType, 0, 0LL, 1, 0LL, &v24);
         if ( DriverNameFromKeyNode >= 0 )
         {
           Object = 0LL;

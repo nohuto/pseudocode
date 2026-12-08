@@ -33,14 +33,14 @@ winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskG
   __int64 v13; // rcx
   void (__fastcall *v14)(LPVOID, SID *, GUID *, char *); // rdi
   __int64 v15; // rcx
-  __int64 v17; // [rsp+38h] [rbp-29h] BYREF
-  __int64 (__fastcall ***v18)(_QWORD, __int64 *, __int64 *); // [rsp+40h] [rbp-21h] BYREF
+  struct IUnknown v17; // [rsp+38h] [rbp-29h] BYREF
+  __int64 (__fastcall ***v18)(_QWORD, __int64 *, IUnknownVtbl **); // [rsp+40h] [rbp-21h] BYREF
   LPVOID v19; // [rsp+48h] [rbp-19h] BYREF
   unsigned int v20; // [rsp+50h] [rbp-11h] BYREF
   __int128 v21; // [rsp+58h] [rbp-9h]
   winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskGroupsSwitchItemController *v22; // [rsp+68h] [rbp+7h]
   IUnknown *v23; // [rsp+70h] [rbp+Fh] BYREF
-  __int64 v24; // [rsp+78h] [rbp+17h] BYREF
+  IUnknownVtbl *v24; // [rsp+78h] [rbp+17h] BYREF
   IID v25; // [rsp+80h] [rbp+1Fh] BYREF
 
   v22 = this;
@@ -76,7 +76,7 @@ winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskG
   v18 = 0LL;
   v20 = 0;
   v21 = 0LL;
-  v9 = (*(__int64 (__fastcall **)(LPVOID, GUID *, GUID *, __int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *)))(*(_QWORD *)v5 + 24LL))(
+  v9 = (*(__int64 (__fastcall **)(LPVOID, GUID *, GUID *, __int64 (__fastcall ****)(_QWORD, __int64 *, IUnknownVtbl **)))(*(_QWORD *)v5 + 24LL))(
          v5,
          &GUID_716be2a0_d1cd_4fdb_9528_785c2866c6a5,
          &GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352,
@@ -95,16 +95,16 @@ winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskG
             &winrt::impl::guid_v<winrt::Windows::Internal::Shell::DesktopTaskGroups::ITaskGroupsComponent>,
             &v24);
     winrt::check_hresult((signed int *)&v17, v11, &v20);
-    v17 = v24;
+    v17.lpVtbl = v24;
   }
   else
   {
-    v17 = 0LL;
+    v17.lpVtbl = 0LL;
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, &v17);
-  if ( v17 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 6, &v17);
+  if ( v17.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v17);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v17);
   }
   v12 = *(void (__fastcall **)(LPVOID, SID *, GUID *, char *))(*(_QWORD *)v5 + 24LL);
   v13 = *v2;

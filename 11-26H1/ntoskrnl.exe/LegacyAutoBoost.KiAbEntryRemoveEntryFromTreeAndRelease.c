@@ -52,7 +52,7 @@ void __fastcall LegacyAutoBoost::KiAbEntryRemoveEntryFromTreeAndRelease(
     {
       Root = (unsigned __int64)v9->Root;
       RtlRbRemoveNode(v9, v9->Root);
-      RtlRbReplaceNode((unsigned __int64)a3->LockState.LockState, (__int64)&this->TreeNode, Root);
+      RtlRbReplaceNode((unsigned __int64)a3->LockState.LockState, &this->TreeNode, Root);
       KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(Root + 56), &LockHandle);
       LegacyAutoBoost::KiAbReleaseTeeLockForEntry((LegacyAutoBoost *)a3, v14);
       *($E07DC2B08D63EB6C711A907C478DC492 *)(Root + 24) = this->40;

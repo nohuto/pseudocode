@@ -58,9 +58,9 @@ __int64 __fastcall CD3DDevice::CreateD2DBitmap(
   }
   v14 = *(struct CD2DResourceManager **)(a1 + 184);
   v22 = 0;
-  LODWORD(v21) = v25.Format;
+  *(_QWORD *)&v21 = __PAIR64__(a4, v25.Format);
+  DWORD2(v21) = a7;
   HIDWORD(v21) = a8;
-  *(_QWORD *)((char *)&v21 + 4) = __PAIR64__(a7, a4);
   v12 = CD2DBitmap::Create(v14, v13, (__int64)v20, (__int64)&v25, &v21, a5, a6, v19, a9);
   v11 = v12;
   if ( v12 < 0 )

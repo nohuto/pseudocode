@@ -34,23 +34,23 @@ __int64 __fastcall ShellPositionerManager::DoWorkForEachMonitor__lambda_4e585991
   int (__fastcall *v14)(__int64, _QWORD, GUID *, __int64 *); // rbx
   __int64 *v15; // rax
   int v16; // ebx
-  __int64 v17; // rbx
-  __int64 (__fastcall *v18)(__int64, IUnknown **); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  __int64 (__fastcall *v18)(IUnknownVtbl *, IUnknown **); // rdi
   wil::details::in1diag3 *v19; // rcx
   unsigned __int64 v20; // r9
   __int64 v21; // rdx
   int v22; // eax
   __int64 *v23; // rbx
-  int (__fastcall ***v24)(_QWORD, GUID *, __int64 *); // rdi
+  int (__fastcall ***v24)(_QWORD, GUID *, struct IUnknown *); // rdi
   __int64 v25; // r14
   int (__fastcall *v26)(__int64, _QWORD, IUnknown **); // rsi
   IUnknown *v27; // rdx
   __int64 **v28; // rax
   __int64 *i; // rax
   __int64 *j; // rcx
-  int (__fastcall ***v32)(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-40h] BYREF
+  int (__fastcall ***v32)(_QWORD, GUID *, struct IUnknown *); // [rsp+30h] [rbp-40h] BYREF
   IUnknown *v33; // [rsp+38h] [rbp-38h] BYREF
-  __int64 v34; // [rsp+40h] [rbp-30h] BYREF
+  struct IUnknown v34; // [rsp+40h] [rbp-30h] BYREF
   __int128 v35; // [rsp+48h] [rbp-28h] BYREF
   _QWORD *v36[3]; // [rsp+58h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
@@ -81,7 +81,7 @@ __int64 __fastcall ShellPositionerManager::DoWorkForEachMonitor__lambda_4e585991
   {
     while ( 1 )
     {
-      v34 = 0LL;
+      v34.lpVtbl = 0LL;
       v14 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
       v15 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v34);
       if ( v14(a2, v13, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v15) >= 0 )
@@ -89,7 +89,7 @@ __int64 __fastcall ShellPositionerManager::DoWorkForEachMonitor__lambda_4e585991
         break;
       }
 LABEL_15:
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v34);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v34);
       if ( ++v13 >= v38 )
       {
         goto LABEL_16;
@@ -103,16 +103,16 @@ LABEL_15:
     }
     else
     {
-      v17 = v34;
-      v18 = *(__int64 (__fastcall **)(__int64, IUnknown **))(*(_QWORD *)v34 + 80LL);
+      lpVtbl = v34.lpVtbl;
+      v18 = (__int64 (__fastcall *)(IUnknownVtbl *, IUnknown **))*((_QWORD *)v34.lpVtbl->QueryInterface + 10);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
-      v16 = v18(v17, &v33);
+      v16 = v18(lpVtbl, &v33);
     }
     v19 = retaddr;
     if ( v16 >= 0 )
     {
       LODWORD(v32) = 0;
-      if ( ((int (__fastcall *)(IUnknown *, int (__fastcall ****)(_QWORD, GUID *, __int64 *)))v33->lpVtbl[1].QueryInterface)(
+      if ( ((int (__fastcall *)(IUnknown *, int (__fastcall ****)(_QWORD, GUID *, struct IUnknown *)))v33->lpVtbl[1].QueryInterface)(
              v33,
              &v32) < 0 )
       {
@@ -148,7 +148,7 @@ LABEL_16:
   v23 = *(__int64 **)v35;
   while ( v23 != (__int64 *)v35 )
   {
-    v24 = (int (__fastcall ***)(_QWORD, GUID *, __int64 *))v23[5];
+    v24 = (int (__fastcall ***)(_QWORD, GUID *, struct IUnknown *))v23[5];
     v32 = v24;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v32);
     v33 = 0LL;
@@ -157,8 +157,8 @@ LABEL_16:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     if ( v26(v25, *((unsigned int *)v23 + 8), &v33) >= 0 )
     {
-      v34 = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
+      v34.lpVtbl = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v34);
       if ( (**v24)(v24, &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9, &v34) >= 0 )
       {
         v27 = a3;
@@ -166,9 +166,9 @@ LABEL_16:
         {
           v27 = v33;
         }
-        lambda_4e585991c755ad804f765f25adfa64ba_::operator()(a5, v27, v33, v34);
+        lambda_4e585991c755ad804f765f25adfa64ba_::operator()(a5, v27, v33, (__int64)v34.lpVtbl);
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v34);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);

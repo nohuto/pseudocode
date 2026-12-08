@@ -26,7 +26,7 @@
 
 __int64 __fastcall KeInitializeApc(
         __int64 a1,
-        __int64 a2,
+        struct _KTHREAD *a2,
         int a3,
         __int64 a4,
         __int64 a5,
@@ -40,7 +40,7 @@ __int64 __fastcall KeInitializeApc(
   *(_BYTE *)(a1 + 2) = 88;
   if ( a3 == 2 )
   {
-    LOBYTE(a3) = *(_BYTE *)(a2 + 586);
+    LOBYTE(a3) = a2->ApcStateIndex;
   }
   *(_BYTE *)(a1 + 80) = a3;
   *(_QWORD *)(a1 + 40) = a5;

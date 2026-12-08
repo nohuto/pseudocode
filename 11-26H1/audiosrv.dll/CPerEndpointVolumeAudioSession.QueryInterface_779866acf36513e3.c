@@ -16,7 +16,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CPerEndpointVolumeAudioSession::QueryInterface(
         CPerEndpointVolumeAudioSession *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   CPerEndpointVolumeAudioSession *v3; // r9
@@ -60,7 +60,7 @@ __int64 __fastcall CPerEndpointVolumeAudioSession::QueryInterface(
 LABEL_39:
           CanCastTo = 0;
 LABEL_14:
-          (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+          (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
           return (unsigned int)CanCastTo;
         }
 LABEL_7:
@@ -110,7 +110,7 @@ LABEL_9:
         {
           CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IInspectable>::CanCastTo(
                         (__int64)v3 + 40,
-                        a2,
+                        (struct _GUID *)a2,
                         a3);
         }
         if ( CanCastTo < 0 )

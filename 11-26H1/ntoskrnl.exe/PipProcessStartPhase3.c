@@ -111,7 +111,7 @@ LABEL_5:
         *(_DWORD *)(a1 + 704) |= 0x20000u;
         v5 = DeviceState;
         PiUpdateDevicePanel(a1, 0LL);
-        PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ARRIVAL, *(__int64 **)(a1 + 32));
+        PnpSetPlugPlayEvent(&GUID_DEVICE_ARRIVAL, *(__int64 **)(a1 + 32));
         PnpSetDeviceInstanceStartedEvent(a1);
         if ( v5 >= 0 )
         {
@@ -177,7 +177,7 @@ LABEL_51:
       PiUpdateDevicePanel(a1, Handle);
       ZwClose(Handle);
       PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v22, *(const wchar_t **)(a1 + 48), 1);
-      PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ENUMERATED, *(__int64 **)(a1 + 32));
+      PnpSetPlugPlayEvent(&GUID_DEVICE_ENUMERATED, *(__int64 **)(a1 + 32));
       v3 = a2;
       goto LABEL_5;
     }

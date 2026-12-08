@@ -29,7 +29,7 @@ _DWORD *__fastcall MiUnlockWorkingSetCoreExclusive(__int64 a1)
   {
     result = (_DWORD *)(a1 + 256);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
   {
     return (_DWORD *)ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(result, retaddr);
   }

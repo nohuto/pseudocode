@@ -146,7 +146,7 @@ LABEL_18:
       }
       goto LABEL_18;
     }
-    ShellItemBasedOnSelectionModel = s_GetLibraryPinnedState((__int64)v32, v27);
+    ShellItemBasedOnSelectionModel = s_GetLibraryPinnedState(v32, v27);
     if ( ShellItemBasedOnSelectionModel < 0 )
     {
       goto LABEL_35;

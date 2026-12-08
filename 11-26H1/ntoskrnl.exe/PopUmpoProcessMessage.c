@@ -41,7 +41,7 @@ __int64 __fastcall PopUmpoProcessMessage(PPORT_MESSAGE PortMessage, PALPC_CONTEX
     case 3u:
       if ( (Type & 0x2000) == 0 )
       {
-        v6 = PopUmpoProcessPowerMessage((__int64)&PortMessage[1], a3);
+        v6 = PopUmpoProcessPowerMessage(PortMessage + 1, a3);
         if ( v6 < 0 )
         {
           return (unsigned int)v6;

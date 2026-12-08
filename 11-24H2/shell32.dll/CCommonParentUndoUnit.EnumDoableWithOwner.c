@@ -21,7 +21,7 @@ __int64 __fastcall CCommonParentUndoUnit::EnumDoableWithOwner(
   v7 = 0LL;
   if ( v6 )
   {
-    v7 = (struct IEnumOleUndoUnits *)CEnumOleUndoUnit::CEnumOleUndoUnit((__int64)v6, (__int64)a2, (__int64)this + 64);
+    v7 = (struct IEnumOleUndoUnits *)CEnumOleUndoUnit::CEnumOleUndoUnit((__int64)v6, a2, (__int64)this + 64);
   }
   *a3 = v7;
   return v7 == 0LL ? 0x8007000E : 0;

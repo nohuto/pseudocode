@@ -40,7 +40,7 @@ __int64 __fastcall SearchAppDesktopExperienceView::RuntimeClassInitialize(
   v8 = (void **)wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
                   &v13,
                   (__int64 *)&v12);
-  v9 = SearchAppDesktopExperienceView::RuntimeClassInitialize((__int64)this, (__int64)a2, (__int64)a3, v8);
+  v9 = SearchAppDesktopExperienceView::RuntimeClassInitialize((__int64)this, a2, (__int64)a3, v8);
   v10 = v9;
   if ( v9 >= 0 )
   {

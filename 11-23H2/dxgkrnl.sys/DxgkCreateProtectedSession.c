@@ -98,7 +98,7 @@ __int64 __fastcall DxgkCreateProtectedSession(struct DXGDEVICE *a1)
 
   v62 = a1;
   v47[1] = a1;
-  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode() != 1 )
+  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode(a1) != 1 )
   {
     WdLogSingleEntry1(1LL, 57LL);
     DxgkLogInternalTriageEvent(

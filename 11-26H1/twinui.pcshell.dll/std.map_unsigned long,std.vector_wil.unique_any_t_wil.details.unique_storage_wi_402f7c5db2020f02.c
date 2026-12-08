@@ -55,7 +55,7 @@ __int64 __fastcall std::map<unsigned long,std::vector<wil::unique_any_t<wil::det
     {
       std::_Throw_tree_length_error();
     }
-    *(_QWORD *)&v12 = a1;
+    v12 = (unsigned __int64)a1;
     v10 = std::_Allocate<16,std::_Default_allocate_traits>(64LL);
     v14 = a3;
     ____0V__tuple_AEBK_std__V__tuple___V_1__0A___Z_S___pair___CBKV__vector_V__unique_any_t_V__unique_storage_U__resource_policy_PEAVSessionInfoItem_GamingAudio__P6AXPEAV12__Z_1_SessionInfoItemDeleter_2_YAX0_ZU__integral_constant__K_0A__wistd__PEAV12_PEAV12__0A___T_details_wil___details_wil___wil__V__allocator_V__unique_any_t_V__unique_storage_U__resource_policy_PEAVSessionInfoItem_GamingAudio__P6AXPEAV12__Z_1_SessionInfoItemDeleter_2_YAX0_ZU__integral_constant__K_0A__wistd__PEAV12_PEAV12__0A___T_details_wil___details_wil___wil___std___std___std__AEAA_AEAV__tuple_AEBK_1_AEAV__tuple___V_1_U__integer_sequence__K_0A__1_U__integer_sequence__K_S_1__Z(

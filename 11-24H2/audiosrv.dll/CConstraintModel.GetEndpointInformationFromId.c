@@ -272,7 +272,7 @@ LABEL_45:
       v26 = 722LL;
       goto LABEL_52;
     }
-    v24 = EndpointInfo::AddExtendedTopologyInfo((_TopologyInfo ***)a3, (__int64)&v38, &v37, &v36);
+    v24 = EndpointInfo::AddExtendedTopologyInfo((_TopologyInfo ***)a3, &v38, &v37, &v36);
     if ( v24 < 0 )
     {
       v26 = 724LL;

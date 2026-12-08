@@ -34,5 +34,5 @@ __int64 __fastcall PiDevCfgSetObjectProperty(
   {
     v11 = a11;
   }
-  return PiPnpRtlSetObjectProperty(a1, a3, a4, a5, 0LL, a7, a8, a9, a10, v11);
+  return PiPnpRtlSetObjectProperty(a1, a3, a4, a5, 0LL, (const DEVPROPKEY *)a7, a8, a9, a10, v11);
 }

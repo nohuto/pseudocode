@@ -24,7 +24,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CAppCrusherCloseRe
   _QWORD *v10; // rsi
   _QWORD *v11; // rbx
   int v12; // ebx
-  __int64 v13; // rdx
+  struct IWICBitmapSource *v13; // rdx
   volatile int *v14; // rdx
   volatile int *v16; // [rsp+20h] [rbp-38h] BYREF
   void *v17; // [rsp+60h] [rbp+8h] BYREF
@@ -54,9 +54,11 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CAppCrusherCloseRe
     v16 = (volatile int *)v10;
     v17 = 0LL;
     v12 = *a4;
-    v13 = *a3;
+    v13 = (struct IWICBitmapSource *)*a3;
     *((_BYTE *)v10 + 56) = *a2;
-    Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(v10 + 6, v13);
+    Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
+      (RTL_SRWLOCK *)v10 + 6,
+      v13);
     *((_DWORD *)v10 + 15) = v12;
     Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)((char *)v10 + 44), v14);
     *a1 = v10;

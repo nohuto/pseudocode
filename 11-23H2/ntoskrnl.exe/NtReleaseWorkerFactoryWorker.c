@@ -25,7 +25,7 @@
 NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
 {
   NTSTATUS result; // eax
-  volatile __int64 *v2; // r8
+  unsigned __int64 *v2; // r8
   unsigned __int8 CurrentIrql; // dl
   __int64 v4; // r14
   _QWORD *v5; // rdx
@@ -35,21 +35,21 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
   int v9; // eax
   NTSTATUS v10; // r12d
   __int64 v11; // rax
-  __int64 v12; // rax
-  unsigned __int64 v13; // rdi
+  __int64 Next; // rax
+  unsigned __int64 OldIrql; // rdi
   __int64 v14; // rbx
-  _BYTE *MiniCompletionPacket; // rdi
-  __int64 v16; // rbx
-  _QWORD *v17; // rsi
+  struct _LIST_ENTRY *MiniCompletionPacket; // rdi
+  _KQUEUE *v16; // rbx
+  LIST_ENTRY *p_WaitListHead; // rsi
   unsigned __int8 v18; // r15
   struct _KPRCB *v19; // r14
   __int64 CurrentThread; // r13
   _DWORD *SchedulerAssist; // r10
   int v22; // r11d
   _DWORD *v23; // r8
-  int v24; // edx
-  _QWORD *v25; // rcx
-  unsigned __int8 v26; // cl
+  LONG SignalState; // edx
+  struct _LIST_ENTRY *Blink; // rcx
+  unsigned __int8 Lock; // cl
   unsigned __int8 v27; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *v29; // r9
@@ -57,13 +57,11 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
   bool v31; // zf
   char IsThreadRunning; // al
   signed __int32 v33[8]; // [rsp+0h] [rbp-68h] BYREF
-  __int128 v34; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v35; // [rsp+40h] [rbp-28h]
+  _KLOCK_QUEUE_HANDLE v34; // [rsp+30h] [rbp-38h] BYREF
   __int64 retaddr; // [rsp+78h] [rbp+10h]
   PVOID Object; // [rsp+88h] [rbp+20h] BYREF
 
-  v35 = 0LL;
-  v34 = 0LL;
+  memset(&v34, 0, sizeof(v34));
   Object = 0LL;
   result = ObReferenceObjectByHandle(
              WorkerFactoryHandle,
@@ -76,9 +74,9 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
   {
     return result;
   }
-  v2 = (volatile __int64 *)*((_QWORD *)Object + 2);
-  *((_QWORD *)&v34 + 1) = v2;
-  *(_QWORD *)&v34 = 0LL;
+  v2 = (unsigned __int64 *)*((_QWORD *)Object + 2);
+  v34.LockQueue.Lock = v2;
+  v34.LockQueue.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   LODWORD(v4) = 4;
@@ -95,17 +93,17 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
     }
     SchedulerAssist[5] |= v22;
   }
-  LOBYTE(v35) = CurrentIrql;
+  v34.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)&v34, v2);
+    KiAcquireQueuedSpinLockInstrumented((__int64)&v34, (volatile __int64 *)v2);
   }
   else
   {
-    v5 = (_QWORD *)_InterlockedExchange64(v2, (__int64)&v34);
+    v5 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v2, (__int64)&v34);
     if ( v5 )
     {
-      KxWaitForLockOwnerShip((__int64)&v34, v5);
+      KxWaitForLockOwnerShip(&v34, v5);
     }
   }
   v6 = (__int64 *)Object;
@@ -141,35 +139,38 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 )
   {
     _m_prefetchw(&v34);
-    v12 = v34;
-    if ( !(_QWORD)v34 )
+    Next = (__int64)v34.LockQueue.Next;
+    if ( !v34.LockQueue.Next )
     {
-      if ( (__int128 *)_InterlockedCompareExchange64(*((volatile signed __int64 **)&v34 + 1), 0LL, (signed __int64)&v34) == &v34 )
+      if ( (_KLOCK_QUEUE_HANDLE *)_InterlockedCompareExchange64(
+                                    (volatile signed __int64 *)v34.LockQueue.Lock,
+                                    0LL,
+                                    (signed __int64)&v34) == &v34 )
       {
         goto LABEL_14;
       }
-      v12 = KxWaitForLockChainValid((__int64 *)&v34);
+      Next = KxWaitForLockChainValid(&v34);
     }
-    *(_QWORD *)&v34 = 0LL;
-    v26 = BYTE8(v34);
-    if ( ((v26 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v12 + 8), *((__int64 *)&v34 + 1))) & 4) != 0 )
+    v34.LockQueue.Next = 0LL;
+    Lock = (unsigned __int8)v34.LockQueue.Lock;
+    if ( ((Lock ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(Next + 8), (__int64)v34.LockQueue.Lock)) & 4) != 0 )
     {
       _InterlockedOr(v33, 0);
-      KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v12 + 8) >> 5) & 0x7F], 0LL));
+      KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(Next + 8) >> 5) & 0x7F], 0LL));
     }
     goto LABEL_14;
   }
-  KiReleaseQueuedSpinLockInstrumented((__int64 *)&v34, retaddr);
+  KiReleaseQueuedSpinLockInstrumented(&v34, retaddr);
 LABEL_14:
-  v13 = (unsigned __int8)v35;
+  OldIrql = v34.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     v27 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v27 <= 0xFu && (unsigned __int8)v35 <= 0xFu && v27 >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v27 <= 0xFu && v34.OldIrql <= 0xFu && v27 >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       v29 = CurrentPrcb->SchedulerAssist;
-      v30 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v35 + 1));
+      v30 = ~(unsigned __int16)(-1LL << (v34.OldIrql + 1));
       v31 = (v30 & v29[5]) == 0;
       v29[5] &= v30;
       if ( v31 )
@@ -178,19 +179,20 @@ LABEL_14:
       }
     }
   }
-  __writecr8(v13);
+  __writecr8(OldIrql);
   if ( v7 )
   {
     v14 = *((_QWORD *)Object + 2);
-    MiniCompletionPacket = *(_BYTE **)(v14 + 16);
-    v16 = *(_QWORD *)(v14 + 8);
-    if ( MiniCompletionPacket || (MiniCompletionPacket = IopAllocateMiniCompletionPacket(1, 0)) != 0LL )
+    MiniCompletionPacket = *(struct _LIST_ENTRY **)(v14 + 16);
+    v16 = *(_KQUEUE **)(v14 + 8);
+    if ( MiniCompletionPacket
+      || (MiniCompletionPacket = (struct _LIST_ENTRY *)IopAllocateMiniCompletionPacket(1, 0)) != 0LL )
     {
-      *((_QWORD *)MiniCompletionPacket + 3) = 0LL;
-      *((_QWORD *)MiniCompletionPacket + 4) = 0LL;
-      *((_DWORD *)MiniCompletionPacket + 10) = 0;
-      *((_QWORD *)MiniCompletionPacket + 6) = 0LL;
-      v17 = (_QWORD *)(v16 + 8);
+      MiniCompletionPacket[1].Blink = 0LL;
+      MiniCompletionPacket[2].Flink = 0LL;
+      LODWORD(MiniCompletionPacket[2].Blink) = 0;
+      MiniCompletionPacket[3].Flink = 0LL;
+      p_WaitListHead = &v16->Header.WaitListHead;
       v18 = KeGetCurrentIrql();
       __writecr8(2uLL);
       if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v18 <= 0xFu )
@@ -206,37 +208,37 @@ LABEL_14:
       CurrentThread = (__int64)v19->CurrentThread;
       if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
       {
-        IsThreadRunning = KeIsThreadRunning((__int64)v19->CurrentThread);
+        IsThreadRunning = KeIsThreadRunning(v19->CurrentThread);
         EtwTraceEnqueueWork(CurrentThread, (__int64)MiniCompletionPacket, IsThreadRunning);
       }
-      KiAcquireKobjectLockSafe((volatile signed __int32 *)v16);
-      if ( (_QWORD *)*v17 == v17
-        || *(_DWORD *)(v16 + 40) >= *(_DWORD *)(v16 + 44)
-        || *(_QWORD *)(CurrentThread + 232) == v16 && *(_BYTE *)(CurrentThread + 643) == 15
-        || !KiWakeQueueWaiter((__int64)v19, v16, (__int64)MiniCompletionPacket) )
+      KiAcquireKobjectLockSafe(&v16->Header.Lock);
+      if ( p_WaitListHead->Flink == p_WaitListHead
+        || v16->CurrentCount >= v16->MaximumCount
+        || *(_KQUEUE **)(CurrentThread + 232) == v16 && *(_BYTE *)(CurrentThread + 643) == 15
+        || !KiWakeQueueWaiter(v19, v16, (__int64)MiniCompletionPacket) )
       {
-        v24 = *(_DWORD *)(v16 + 4);
-        *(_DWORD *)(v16 + 4) = v24 + 1;
-        v25 = *(_QWORD **)(v16 + 32);
-        if ( *v25 != v16 + 24 )
+        SignalState = v16->Header.SignalState;
+        v16->Header.SignalState = SignalState + 1;
+        Blink = v16->EntryListHead.Blink;
+        if ( Blink->Flink != &v16->EntryListHead )
         {
           __fastfail(3u);
         }
-        *(_QWORD *)MiniCompletionPacket = v16 + 24;
-        *((_QWORD *)MiniCompletionPacket + 1) = v25;
-        *v25 = MiniCompletionPacket;
-        *(_QWORD *)(v16 + 32) = MiniCompletionPacket;
-        if ( !v24 && (_QWORD *)*v17 != v17 )
+        MiniCompletionPacket->Flink = &v16->EntryListHead;
+        MiniCompletionPacket->Blink = Blink;
+        Blink->Flink = MiniCompletionPacket;
+        v16->EntryListHead.Blink = MiniCompletionPacket;
+        if ( !SignalState && p_WaitListHead->Flink != p_WaitListHead )
         {
-          KiWakeOtherQueueWaiters((__int64)v19, v16);
+          KiWakeOtherQueueWaiters((__int64)v19, (__int64)v16);
         }
       }
       else
       {
-        *(_QWORD *)MiniCompletionPacket = 0LL;
+        MiniCompletionPacket->Flink = 0LL;
       }
-      _InterlockedAnd((volatile signed __int32 *)v16, 0xFFFFFF7F);
-      KiExitDispatcher((__int64)v19, 0, (_PROCESSOR_NUMBER)1, 0, v18);
+      _InterlockedAnd(&v16->Header.Lock, 0xFFFFFF7F);
+      KiExitDispatcher(v19, 0, (_PROCESSOR_NUMBER)1, 0, v18);
     }
     ExpWorkerFactoryCheckCreate((__int64 *)Object, 0LL, 0);
   }

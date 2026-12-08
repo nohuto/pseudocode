@@ -50,13 +50,13 @@ __int64 __fastcall CImmersiveMonitorManager::_HandleDisplayChangeNotificationInt
   unsigned int v19; // eax
   IUnknown *punk; // [rsp+30h] [rbp-D0h] BYREF
   void *ppvOut; // [rsp+38h] [rbp-C8h] BYREF
-  int v22; // [rsp+40h] [rbp-C0h] BYREF
+  _FILETIME v22; // [rsp+40h] [rbp-C0h] BYREF
   _QWORD v23[6]; // [rsp+48h] [rbp-B8h] BYREF
   int v24; // [rsp+78h] [rbp-88h]
   volatile signed __int32 *v25[40]; // [rsp+80h] [rbp-80h] BYREF
   _EVENT_DATA_DESCRIPTOR pData; // [rsp+1C0h] [rbp+C0h] BYREF
 
-  v22 = 0;
+  v22.dwLowDateTime = 0;
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
@@ -72,19 +72,25 @@ __int64 __fastcall CImmersiveMonitorManager::_HandleDisplayChangeNotificationInt
   v25[0] = (volatile signed __int32 *)&MonitorManagerTelemetry::ReconcileMonitors::`vftable';
   MonitorManagerTelemetry::ReconcileMonitors::StartActivity((MonitorManagerTelemetry::ReconcileMonitors *)v25);
   CImmersiveMonitorManager::_ReconcileMonitors((CImmersiveMonitorManager *)a1);
-  DPA_EnumCallback(*(HDPA *)(a1 + 232), CImmersiveMonitorManager::s_ReconcileDisconnectedMonitors, (void *)a1);
-  EnumDisplayMonitors(0LL, 0LL, CImmersiveMonitorManager::s_EnumMonitorsProc, a1);
+  DPA_EnumCallback(
+    *(HDPA *)(a1 + 232),
+    (PFNDAENUMCALLBACK)CImmersiveMonitorManager::s_ReconcileDisconnectedMonitors,
+    (void *)a1);
+  EnumDisplayMonitors(0LL, 0LL, (MONITORENUMPROC)CImmersiveMonitorManager::s_EnumMonitorsProc, a1);
   v5 = *(struct _DPA **)(a1 + 232);
   if ( v5 )
   {
-    g_pfn_DPA_Sort(v5, CImmersiveMonitorManager::s_SortMonitorCallback, 0LL);
+    g_pfn_DPA_Sort(v5, (PFNDACOMPARE)CImmersiveMonitorManager::s_SortMonitorCallback, 0LL);
   }
   if ( *(_BYTE *)(a1 + 376) )
   {
     pData.Ptr = a1;
     pData.Size = a2;
     pData.Reserved = 0;
-    DPA_EnumCallback(*(HDPA *)(a1 + 232), CImmersiveMonitorManager::s_SendEventsToMonitorConnectedObjects, &pData);
+    DPA_EnumCallback(
+      *(HDPA *)(a1 + 232),
+      (PFNDAENUMCALLBACK)CImmersiveMonitorManager::s_SendEventsToMonitorConnectedObjects,
+      &pData);
     DPA_EnumCallback(
       *(HDPA *)(a1 + 232),
       (PFNDAENUMCALLBACK)CImmersiveMonitorManager::s_SendEventsToExternalListeners,
@@ -95,7 +101,7 @@ __int64 __fastcall CImmersiveMonitorManager::_HandleDisplayChangeNotificationInt
       ppvOut = 0LL;
       Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)&ppvOut);
       punk = 0LL;
-      v22 = 2;
+      v22.dwLowDateTime = 2;
       v12 = *(void (__fastcall **)(ULONGLONG, GUID *, IUnknown **))(*(_QWORD *)(a1 + 32) + 32LL);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&punk);
       v12(a1 + 32, &GUID_00000000_0000_0000_c000_000000000046, &punk);
@@ -123,7 +129,10 @@ __int64 __fastcall CImmersiveMonitorManager::_HandleDisplayChangeNotificationInt
       Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)&ppvOut);
     }
   }
-  DPA_EnumCallback(*(HDPA *)(a1 + 232), CImmersiveMonitorManager::s_SetupMonitorsForReconciliation, (void *)a1);
+  DPA_EnumCallback(
+    *(HDPA *)(a1 + 232),
+    (PFNDAENUMCALLBACK)CImmersiveMonitorManager::s_SetupMonitorsForReconciliation,
+    (void *)a1);
   CImmersiveMonitorManager::_UpdateProxyHost(a1, a2);
   if ( *(_QWORD *)(a1 + 264) )
   {
@@ -145,7 +154,7 @@ __int64 __fastcall CImmersiveMonitorManager::_HandleDisplayChangeNotificationInt
     else
     {
       ppvOut = 0LL;
-      v22 = 2;
+      v22.dwLowDateTime = 2;
       punk = v6;
       Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)&ppvOut);
       if ( (int)Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -191,7 +200,7 @@ LABEL_11:
             0LL,
             *(_QWORD *)(a1 + 392),
             2000 << v18,
-            CImmersiveMonitorManager::s_RetryReconciliationTimerProc,
+            (TIMERPROC)CImmersiveMonitorManager::s_RetryReconciliationTimerProc,
             2000 << v18);
     if ( v19 )
     {

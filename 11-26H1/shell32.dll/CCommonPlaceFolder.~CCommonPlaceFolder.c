@@ -30,6 +30,6 @@ void __fastcall CCommonPlaceFolder::~CCommonPlaceFolder(CCommonPlaceFolder *this
   ILFree(*((LPITEMIDLIST *)this + 19));
   CItemIDFactory<PCSETTINGIDL,2226236028>::~CItemIDFactory<PCSETTINGIDL,2226236028>(v2);
   *((_QWORD *)this + 14) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 15);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 15);
   *(_QWORD *)this = &CAggregatedUnknown::`vftable';
 }

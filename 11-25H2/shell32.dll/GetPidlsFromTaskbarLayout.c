@@ -206,7 +206,7 @@ __int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD
           if ( a2[1] > (unsigned __int64)v59 )
           {
             LODWORD(v54.lpVtbl) = 4;
-            ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>((char *)&v54);
+            ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>(&v54);
             std::basic_ostringstream<unsigned short>::`vbase destructor'((__int64)v70);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v61);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
@@ -378,7 +378,7 @@ LABEL_28:
                     v42) >= 0 )
         {
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&punk);
-          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v54);
+          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v54);
           punk = (IUnknown *)v54.lpVtbl;
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v54);

@@ -60,7 +60,7 @@ __int64 __fastcall CmQueryMultipleValueForLayeredKey(
   __int64 v32; // rcx
   __int64 v33; // rcx
   char v35; // [rsp+41h] [rbp-B7h]
-  _BYTE v36[14]; // [rsp+42h] [rbp-B6h] BYREF
+  _WORD v36[7]; // [rsp+42h] [rbp-B6h] BYREF
   __int64 v37; // [rsp+50h] [rbp-A8h] BYREF
   unsigned int v38; // [rsp+58h] [rbp-A0h]
   PVOID P; // [rsp+60h] [rbp-98h] BYREF
@@ -84,7 +84,7 @@ __int64 __fastcall CmQueryMultipleValueForLayeredKey(
   v10 = 0LL;
   v45 = 0LL;
   P = 0LL;
-  v36[0] = 0;
+  LOBYTE(v36[0]) = 0;
   v37 = v11;
   HvpGetBinContextInitialize((_WORD *)&v37 + 2);
   v46 = *(_QWORD *)(a1 + 8);
@@ -131,7 +131,7 @@ __int64 __fastcall CmQueryMultipleValueForLayeredKey(
       }
       while ( v18 );
     }
-    *(_DWORD *)&v36[6] = -1;
+    *(_DWORD *)&v36[3] = -1;
     v20 = *(_WORD *)(v46 + 66);
     if ( v20 >= 0 )
     {
@@ -151,7 +151,7 @@ __int64 __fastcall CmQueryMultipleValueForLayeredKey(
                       (unsigned __int8 **)v17,
                       0LL,
                       0LL,
-                      &v36[6]);
+                      &v36[3]);
           v23 = *(_QWORD *)(KcbAtLayerHeight + 32);
           if ( (*(_BYTE *)(v23 + 140) & 1) != 0 )
           {
@@ -182,7 +182,7 @@ __int64 __fastcall CmQueryMultipleValueForLayeredKey(
       while ( v20 >= 0 );
       v16 = v41;
     }
-    if ( *(_DWORD *)&v36[6] == -1 )
+    if ( *(_DWORD *)&v36[3] == -1 )
     {
       started = -1073741772;
       v8 = 0LL;
@@ -193,11 +193,11 @@ LABEL_24:
     v24 = *(_QWORD *)(v10 + 32);
     if ( (*(_BYTE *)(v24 + 140) & 1) != 0 )
     {
-      CellFlat = HvpGetCellFlat(v24, *(unsigned int *)&v36[6], (unsigned int *)&v40);
+      CellFlat = HvpGetCellFlat(v24, *(unsigned int *)&v36[3], (unsigned int *)&v40);
     }
     else
     {
-      CellFlat = HvpGetCellPaged(v24, *(unsigned int *)&v36[6], &v40);
+      CellFlat = HvpGetCellPaged(v24, *(unsigned int *)&v36[3], &v40);
     }
     v8 = CellFlat;
     v41 = CellFlat;
@@ -212,7 +212,7 @@ LABEL_24:
     {
       v27 = *(_DWORD *)(v8 + 4);
     }
-    *(_DWORD *)&v36[2] = v27;
+    *(_DWORD *)&v36[1] = v27;
     v13 = v38;
     v28 = (v38 + 3) & 0xFFFFFFFC;
     if ( (unsigned int)Feature_2379898169__private_IsEnabledDeviceUsageNoInline() )
@@ -226,9 +226,9 @@ LABEL_52:
       }
       if ( !CmpGetValueData(
               *(_QWORD *)(v10 + 32),
-              *(unsigned int *)&v36[6],
+              *(unsigned int *)&v36[3],
               v8,
-              (unsigned int *)&v36[2],
+              (unsigned int *)&v36[1],
               (__int64)&P,
               (__int64)v36,
               (unsigned int *)&v37) )
@@ -248,9 +248,9 @@ LABEL_40:
       }
       if ( !CmpGetValueData(
               *(_QWORD *)(v10 + 32),
-              *(unsigned int *)&v36[6],
+              *(unsigned int *)&v36[3],
               v8,
-              (unsigned int *)&v36[2],
+              (unsigned int *)&v36[1],
               (__int64)&P,
               (__int64)v36,
               (unsigned int *)&v37) )
@@ -258,14 +258,14 @@ LABEL_40:
         goto LABEL_40;
       }
     }
-    v27 = *(_DWORD *)&v36[2];
-    memmove((void *)(a4 + v28), P, *(unsigned int *)&v36[2]);
+    v27 = *(_DWORD *)&v36[1];
+    memmove((void *)(a4 + v28), P, *(unsigned int *)&v36[1]);
     *(_DWORD *)(a2 + 8 * v16 + 16) = *(_DWORD *)(v8 + 12);
     *(_DWORD *)(a2 + 8 * v16 + 8) = v27;
     *(_DWORD *)(a2 + 8 * v16 + 12) = v28;
     v13 = v28 + v27;
     v38 = v28 + v27;
-    if ( v36[0] )
+    if ( LOBYTE(v36[0]) )
     {
       ExFreePoolWithTag(P, 0);
     }
@@ -316,7 +316,7 @@ LABEL_53:
 LABEL_25:
   if ( P )
   {
-    if ( v36[0] )
+    if ( LOBYTE(v36[0]) )
     {
       ExFreePoolWithTag(P, 0);
     }

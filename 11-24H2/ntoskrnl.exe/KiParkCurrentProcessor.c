@@ -39,10 +39,10 @@ __int64 __fastcall KiParkCurrentProcessor(struct _KPRCB *a1, __int64 a2, __int64
   _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // rsi
   char v16; // di
   __int64 result; // rax
-  __int64 CurrentScheduledThreadProcessor; // rax
+  struct _KTHREAD *CurrentScheduledThreadProcessor; // rax
   __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // r8
+  struct _KPRCB *v20; // rcx
+  struct _KTHREAD *v21; // r8
   __int64 v22; // rdx
   _KSHARED_READY_QUEUE *SharedReadyQueue; // rdi
   _QWORD *v24; // rdx
@@ -68,7 +68,7 @@ __int64 __fastcall KiParkCurrentProcessor(struct _KPRCB *a1, __int64 a2, __int64
   {
     _InterlockedXor64((volatile signed __int64 *)(a2 + 80), GroupSetMember);
   }
-  KiAdjustReadyQueueScanOwnerOnParkingChange((__int64)a1, a2, &v33);
+  KiAdjustReadyQueueScanOwnerOnParkingChange(a1, a2, &v33);
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(a2 + 120));
   v13 = 48;
   if ( a5 != 3 )
@@ -83,7 +83,7 @@ __int64 __fastcall KiParkCurrentProcessor(struct _KPRCB *a1, __int64 a2, __int64
   }
   if ( !v10 )
   {
-    CurrentScheduledThreadProcessor = KiGetCurrentScheduledThreadProcessor((__int64)a1);
+    CurrentScheduledThreadProcessor = (struct _KTHREAD *)KiGetCurrentScheduledThreadProcessor(a1);
     KiUpdateThreadPriority(v20, v19, v21, 63, CurrentScheduledThreadProcessor == v21);
   }
   if ( KiGroupSchedulingEnabled )
@@ -91,7 +91,7 @@ __int64 __fastcall KiParkCurrentProcessor(struct _KPRCB *a1, __int64 a2, __int64
     KiTransitionSchedulingGroupGeneration(a1, v12, SharedUserData.TickCountQuad, 1, &v31);
   }
   v30.Next = 0LL;
-  KiFlushPrcbReadyLists((__int64)a1, (__int64 *)&v30);
+  KiFlushPrcbReadyLists(a1, (__int64 *)&v30);
   if ( v33 )
   {
     SharedReadyQueue = a1->SharedReadyQueue;
@@ -122,7 +122,7 @@ __int64 __fastcall KiParkCurrentProcessor(struct _KPRCB *a1, __int64 a2, __int64
       (__int64)SharedReadyQueue->ReadyListHead,
       &SharedReadyQueue->ReadySummary,
       (__int64 *)&v30,
-      (__int64)SharedReadyQueue);
+      SharedReadyQueue);
     SubNode = SharedReadyQueue->SubNode;
     v26 = ~SharedReadyQueue->Affinity;
     SharedReadyQueue->ReadyThreadCount = 0;
@@ -151,13 +151,13 @@ __int64 __fastcall KiParkCurrentProcessor(struct _KPRCB *a1, __int64 a2, __int64
     }
   }
 LABEL_13:
-  if ( !a6 && (KeGetCurrentPrcb()->DpcRequestSummary & 0x10000) == 0 && !KiIsPrcbThread((__int64)a1->CurrentThread) )
+  if ( !a6 && (KeGetCurrentPrcb()->DpcRequestSummary & 0x10000) == 0 && !KiIsPrcbThread(a1->CurrentThread) )
   {
     _interlockedbittestandset((volatile signed __int32 *)(v22 + 120), 0xCu);
   }
   StaticRescheduleContext = a1->StaticRescheduleContext;
   memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
-  KiStartRescheduleContext((__int64)StaticRescheduleContext, a3, 0LL);
+  KiStartRescheduleContext(StaticRescheduleContext, a3, 0LL);
   KiAdjustRescheduleContextForParking((__int64)StaticRescheduleContext, (_KTHREAD *)a1);
   KiSearchForNewThreadsForRescheduleContext(&StaticRescheduleContext->ProcessorCount, (__int64 *)&v30);
   v16 = KiCommitRescheduleContext(&StaticRescheduleContext->ProcessorCount, a1, 1, &v30);
@@ -176,16 +176,16 @@ LABEL_13:
         0LL,
         0LL);
     }
-    KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
   }
   if ( v31 )
   {
-    KiProcessScbTracingList((__int64)a1, (_QWORD **)&v31);
+    KiProcessScbTracingList(a1, (_QWORD **)&v31);
   }
-  result = KiProcessDeferredReadyList(a1);
+  LOBYTE(result) = KiProcessDeferredReadyList(a1, &v30, 2u);
   if ( (WORD2(xmmword_140FC7B10) & 0x2000) != 0 )
   {
-    return EtwTraceParkTransition((__int64)a1, a5, a4);
+    return EtwTraceParkTransition(a1, a5, a4);
   }
   return result;
 }

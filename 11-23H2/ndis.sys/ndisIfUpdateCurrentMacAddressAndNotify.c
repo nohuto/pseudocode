@@ -24,10 +24,10 @@ void __fastcall ndisIfUpdateCurrentMacAddressAndNotify(
     v3[0] = 1;
     v5 = 34;
     v6 = 548;
-    ndisNsiNotifyClientInterfaceChange((__int64)a1, 0, (__int64)v3, 1);
+    ndisNsiNotifyClientInterfaceChange(a1, 0, (__int64)v3, 1);
     v3[0] = 0;
     v6 = 536;
-    ndisNsiNotifyClientInterfaceChange((__int64)a1, 0, (__int64)v3, 0);
+    ndisNsiNotifyClientInterfaceChange(a1, 0, (__int64)v3, 0);
     if ( a1->Source == NdisIfBlockSourcePersistedNetSetup )
     {
       ndisIfWriteBackPersistedInterface(a1);

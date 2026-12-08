@@ -153,7 +153,7 @@ BOOLEAN __stdcall SeSinglePrivilegeCheck(LUID PrivilegeValue, KPROCESSOR_MODE Pr
   v6 = v5;
   if ( PreviousMode )
   {
-    SePrivilegedServiceAuditAlarm(0LL, (__int64 *)&SubjectContext, &RequiredPrivileges.PrivilegeCount, v5);
+    SePrivilegedServiceAuditAlarm(0LL, &SubjectContext, &RequiredPrivileges.PrivilegeCount, v5);
   }
   SeReleaseSubjectContext(&SubjectContext);
   return v6;

@@ -7,39 +7,39 @@
  *     RebalanceNode
  */
 
-__int64 __fastcall DeleteNodeFromTree(__int64 a1, __int64 a2)
+__int64 __fastcall DeleteNodeFromTree(PRTL_AVL_TABLE a1, _RTL_BALANCED_LINKS *a2)
 {
-  __int64 v2; // rax
-  unsigned __int8 **v5; // rbx
-  unsigned __int8 *v6; // rcx
+  _RTL_BALANCED_LINKS *LeftChild; // rax
+  _RTL_BALANCED_LINKS *RightChild; // rbx
+  _RTL_BALANCED_LINKS *v6; // rcx
   char v7; // dl
-  unsigned __int8 *v8; // rax
-  unsigned __int8 *v9; // rcx
-  unsigned __int8 *v10; // rcx
-  unsigned __int8 *v11; // rdi
+  _RTL_BALANCED_LINKS *Parent; // rax
+  _RTL_BALANCED_LINKS *v9; // rcx
+  _RTL_BALANCED_LINKS *v10; // rcx
+  _RTL_BALANCED_LINKS *v11; // rdi
   __int64 result; // rax
   bool v13; // zf
-  unsigned __int8 *v14; // rcx
-  unsigned __int8 ***v15; // rax
+  _RTL_BALANCED_LINKS *v14; // rcx
+  _RTL_BALANCED_LINKS *v15; // rax
 
-  v2 = *(_QWORD *)(a2 + 8);
-  if ( v2 && (v5 = *(unsigned __int8 ***)(a2 + 16)) != 0LL )
+  LeftChild = a2->LeftChild;
+  if ( LeftChild && (RightChild = a2->RightChild) != 0LL )
   {
-    if ( *(char *)(a2 + 24) < 0 )
+    if ( a2->Balance < 0 )
     {
-      v5 = *(unsigned __int8 ***)(a2 + 8);
-      if ( *(_QWORD *)(v2 + 16) )
+      RightChild = a2->LeftChild;
+      if ( LeftChild->RightChild )
       {
         do
         {
-          v5 = (unsigned __int8 **)v5[2];
+          RightChild = RightChild->RightChild;
         }
-        while ( v5[2] );
+        while ( RightChild->RightChild );
       }
     }
     else
     {
-      for ( ; v5[1]; v5 = (unsigned __int8 **)v5[1] )
+      for ( ; RightChild->LeftChild; RightChild = RightChild->LeftChild )
       {
         ;
       }
@@ -47,101 +47,101 @@ __int64 __fastcall DeleteNodeFromTree(__int64 a1, __int64 a2)
   }
   else
   {
-    v5 = (unsigned __int8 **)a2;
+    RightChild = a2;
   }
-  v6 = v5[1];
+  v6 = RightChild->LeftChild;
   v7 = -1;
-  v8 = *v5;
+  Parent = RightChild->Parent;
   if ( v6 )
   {
-    if ( *((unsigned __int8 ***)v8 + 1) == v5 )
+    if ( Parent->LeftChild == RightChild )
     {
-      *((_QWORD *)v8 + 1) = v6;
+      Parent->LeftChild = v6;
     }
     else
     {
-      *((_QWORD *)v8 + 2) = v6;
+      Parent->RightChild = v6;
       v7 = 1;
     }
-    v10 = v5[1];
+    v10 = RightChild->LeftChild;
   }
   else
   {
-    v9 = v5[2];
-    if ( *((unsigned __int8 ***)v8 + 1) == v5 )
+    v9 = RightChild->RightChild;
+    if ( Parent->LeftChild == RightChild )
     {
-      *((_QWORD *)v8 + 1) = v9;
+      Parent->LeftChild = v9;
     }
     else
     {
-      *((_QWORD *)v8 + 2) = v9;
+      Parent->RightChild = v9;
       v7 = 1;
     }
-    v10 = v5[2];
+    v10 = RightChild->RightChild;
     if ( !v10 )
     {
       goto LABEL_8;
     }
   }
-  *(_QWORD *)v10 = *v5;
+  v10->Parent = RightChild->Parent;
 LABEL_8:
-  *(_BYTE *)(a1 + 24) = 0;
-  v11 = *v5;
+  a1->BalancedRoot.Balance = 0;
+  v11 = RightChild->Parent;
   while ( 1 )
   {
-    result = v11[24];
+    result = (unsigned __int8)v11->Balance;
     if ( (_BYTE)result == v7 )
     {
-      v11[24] = 0;
+      v11->Balance = 0;
       goto LABEL_16;
     }
     if ( !(_BYTE)result )
     {
       break;
     }
-    result = RebalanceNode((__int64)v11);
+    result = RebalanceNode(v11);
     if ( (_DWORD)result )
     {
       goto LABEL_13;
     }
-    v11 = *(unsigned __int8 **)v11;
+    v11 = v11->Parent;
 LABEL_16:
     v7 = 1;
-    v13 = *(_QWORD *)(*(_QWORD *)v11 + 16LL) == (_QWORD)v11;
-    v11 = *(unsigned __int8 **)v11;
+    v13 = v11->Parent->RightChild == v11;
+    v11 = v11->Parent;
     if ( !v13 )
     {
       v7 = -1;
     }
   }
-  v11[24] = -v7;
-  if ( *(_BYTE *)(a1 + 24) )
+  v11->Balance = -v7;
+  if ( a1->BalancedRoot.Balance )
   {
-    --*(_DWORD *)(a1 + 48);
+    --a1->DepthOfTree;
   }
 LABEL_13:
-  if ( (unsigned __int8 **)a2 != v5 )
+  if ( a2 != RightChild )
   {
-    *(_OWORD *)v5 = *(_OWORD *)a2;
-    *((_OWORD *)v5 + 1) = *(_OWORD *)(a2 + 16);
-    v14 = *v5;
-    if ( *(_QWORD *)(*(_QWORD *)a2 + 8LL) == a2 )
+    *(_OWORD *)&RightChild->Parent = *(_OWORD *)&a2->Parent;
+    *(_OWORD *)&RightChild->RightChild = *(_OWORD *)&a2->RightChild;
+    v14 = RightChild->Parent;
+    if ( a2->Parent->LeftChild == a2 )
     {
-      *((_QWORD *)v14 + 1) = v5;
+      v14->LeftChild = RightChild;
     }
     else
     {
-      *((_QWORD *)v14 + 2) = v5;
+      v14->RightChild = RightChild;
     }
-    v15 = (unsigned __int8 ***)v5[1];
+    v15 = RightChild->LeftChild;
     if ( v15 )
     {
-      *v15 = v5;
+      v15->Parent = RightChild;
     }
-    result = (__int64)v5[2];
+    result = (__int64)RightChild->RightChild;
     if ( result )
     {
-      *(_QWORD *)result = v5;
+      *(_QWORD *)result = RightChild;
     }
   }
   return result;

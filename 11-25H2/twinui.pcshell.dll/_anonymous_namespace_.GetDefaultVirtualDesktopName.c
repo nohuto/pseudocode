@@ -26,7 +26,7 @@ HSTRING *__fastcall anonymous_namespace_::GetDefaultVirtualDesktopName(HSTRING *
   v11 = 0LL;
   v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
          &sourceString,
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          0x3E9u,
          a2 + 1);
   if ( v3 < 0 )

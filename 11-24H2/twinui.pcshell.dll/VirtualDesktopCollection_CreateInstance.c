@@ -36,7 +36,7 @@ __int64 __fastcall VirtualDesktopCollection_CreateInstance(
     {
       v6 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollection,Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollection2,IVirtualDesktopCollectionInternal,VirtualDesktopNotificationBase<IVirtualDesktopNotification>,Microsoft::WRL::FtmBase>>(
              (char *)v10,
-             (__int64)&GUID_d6a0b580_90e9_5a9d_b7f0_671d8b195489,
+             &GUID_d6a0b580_90e9_5a9d_b7f0_671d8b195489,
              a3);
       v5 = v6;
       if ( v6 < 0 )

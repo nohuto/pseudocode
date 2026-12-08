@@ -16,7 +16,7 @@ __int64 __fastcall ADAPTER_DISPLAY::SetCopyProtection(DXGADAPTER **this, unsigne
 {
   unsigned int v4; // ebx
   unsigned int v5; // r9d
-  DXGADAPTER **i; // rcx
+  DXGADAPTER *i; // rcx
   DXGADAPTER *v7; // rcx
 
   v4 = 0;
@@ -27,7 +27,7 @@ __int64 __fastcall ADAPTER_DISPLAY::SetCopyProtection(DXGADAPTER **this, unsigne
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"IsCoreResourceSharedOwner()", 6024LL, 0LL, 0LL, 0LL, 0LL);
   }
   v5 = 0;
-  for ( i = (DXGADAPTER **)this[10]; i != this + 10 && i; i = (DXGADAPTER **)*i )
+  for ( i = this[10]; i != (DXGADAPTER *)(this + 10) && i; i = *(DXGADAPTER **)i )
   {
     if ( *((_DWORD *)i + 13) == a2 && *((_DWORD *)i + 14) > v5 )
     {

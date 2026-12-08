@@ -15,58 +15,58 @@
 
 __int64 __fastcall ACPIIoctlEvalPreProcessingV1Ex(
         ULONG_PTR a1,
-        __int64 a2,
-        __int64 a3,
+        _IRP *a2,
+        _IO_STACK_LOCATION *a3,
         __int64 a4,
         volatile signed __int32 **a5,
         _QWORD *a6,
         _QWORD *a7,
-        unsigned int *a8)
+        LUID *a8)
 {
   _WORD *v8; // rdi
-  unsigned int v9; // eax
+  unsigned int Options; // eax
   PVOID Pool2; // r14
-  int v11; // r9d
-  unsigned int v12; // r12d
-  int *v13; // rsi
+  unsigned int Length; // r9d
+  unsigned int Information; // r12d
+  _IRP *MasterIrp; // rsi
   __int64 *v14; // rbp
   int v15; // eax
   volatile signed __int32 *v16; // r15
   int v17; // ebx
   int v18; // eax
-  __int64 v20; // rax
+  __int64 Information_low; // rax
   _WORD *v21; // rsi
   __int64 i; // rbp
   __int16 v23; // cx
   __int64 v24; // rax
   _QWORD *v25; // rcx
   _WORD *v26; // rax
-  _QWORD *v27; // rcx
+  unsigned __int64 *p_Information; // rcx
   HANDLE hHeap; // [rsp+78h] [rbp+20h] BYREF
 
   hHeap = 0LL;
   v8 = 0LL;
-  v9 = *(_DWORD *)(a3 + 16);
+  Options = a3->Parameters.Create.Options;
   Pool2 = 0LL;
-  v11 = *(_DWORD *)(a3 + 8);
-  v12 = 0;
-  *(_QWORD *)(a2 + 56) = 0LL;
-  if ( v9 < 0x104 )
+  Length = a3->Parameters.Read.Length;
+  Information = 0;
+  a2->IoStatus.Information = 0LL;
+  if ( Options < 0x104 )
   {
     return 3221225476LL;
   }
-  if ( (unsigned int)(v11 - 1) <= 0x12 )
+  if ( Length - 1 <= 0x12 )
   {
     return 3221225507LL;
   }
-  v13 = *(int **)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v14 = *(__int64 **)(ACPIInternalGetDeviceExtension(a1) + 760);
   if ( !v14 )
   {
     return 3221225486LL;
   }
-  _strupr((char *)v13 + 4);
-  v15 = AMLIGetNameSpaceObject((_BYTE *)v13 + 4, v14, &hHeap, 1);
+  _strupr((char *)&MasterIrp->AllocationProcessorNumber);
+  v15 = AMLIGetNameSpaceObject(&MasterIrp->AllocationProcessorNumber, v14, &hHeap, 1);
   v16 = (volatile signed __int32 *)hHeap;
   v17 = v15;
   if ( v15 >= 0 )
@@ -77,34 +77,34 @@ __int64 __fastcall ACPIIoctlEvalPreProcessingV1Ex(
       Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x28uLL, 'RpcA');
       if ( Pool2 )
       {
-        v18 = *v13;
-        if ( *v13 == 1097426241 )
+        v18 = *(_DWORD *)&MasterIrp->Type;
+        if ( *(_DWORD *)&MasterIrp->Type == 1097426241 )
         {
 LABEL_8:
           *a5 = v16;
           *a6 = Pool2;
           *a7 = v8;
-          *a8 = v12;
+          a8->LowPart = Information;
           return 0LL;
         }
         if ( v18 == 1164535105 || v18 == 1147757889 )
         {
-          v12 = 1;
+          Information = 1;
           v26 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x28uLL, 'ApcA');
           v8 = v26;
           if ( v26 )
           {
-            v27 = v13 + 66;
-            if ( *v13 == 1147757889 )
+            p_Information = &MasterIrp[1].IoStatus.Information;
+            if ( *(_DWORD *)&MasterIrp->Type == 1147757889 )
             {
               v26[1] = 1;
-              *((_QWORD *)v26 + 2) = *v27;
+              *((_QWORD *)v26 + 2) = *p_Information;
             }
             else
             {
               v26[1] = 2;
-              *((_DWORD *)v26 + 6) = v13[65];
-              *((_QWORD *)v26 + 4) = v27;
+              *((_DWORD *)v26 + 6) = HIDWORD(MasterIrp[1].IoStatus.Pointer);
+              *((_QWORD *)v26 + 4) = p_Information;
             }
             goto LABEL_8;
           }
@@ -116,19 +116,19 @@ LABEL_8:
             v17 = -1073741585;
             goto LABEL_31;
           }
-          v20 = (unsigned int)v13[66];
-          if ( !(_DWORD)v20 )
+          Information_low = LODWORD(MasterIrp[1].IoStatus.Information);
+          if ( !(_DWORD)Information_low )
           {
             goto LABEL_8;
           }
-          v12 = v13[66];
-          v21 = v13 + 67;
-          v8 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 40 * v20, 'ApcA');
+          Information = MasterIrp[1].IoStatus.Information;
+          v21 = (_WORD *)&MasterIrp[1].IoStatus.Information + 2;
+          v8 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 40 * Information_low, 'ApcA');
           if ( v8 )
           {
             for ( i = 0LL; ; i = (unsigned int)(i + 1) )
             {
-              if ( (unsigned int)i >= v12 )
+              if ( (unsigned int)i >= Information )
               {
                 goto LABEL_8;
               }

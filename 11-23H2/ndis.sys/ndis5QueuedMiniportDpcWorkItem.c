@@ -22,11 +22,11 @@ void __fastcall ndis5QueuedMiniportDpcWorkItem(struct _NDIS_MINIPORT_BLOCK *a1)
   KeReleaseSpinLockFromDpcLevel(&a1->Lock);
   if ( (a1->Flags & 0x40000) != 0 )
   {
-    ndisMDpcX(v4, (__int64)Interrupt);
+    ndisMDpcX(v4, Interrupt);
   }
   else
   {
-    ndisMDpc(v4, (__int64)Interrupt);
+    ndisMDpc(v4, Interrupt);
   }
   if ( v3 != 2 )
   {

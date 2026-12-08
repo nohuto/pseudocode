@@ -30,7 +30,7 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::TargetedContent
 
   *a2 = 0LL;
   v18 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v18);
   v5 = Windows::Foundation::Collections::Internal::detail::CreateExternalObjectVector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition,Windows::Foundation::Collections::Internal::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>>>(
          v4,
          &v18);
@@ -59,7 +59,7 @@ LABEL_5:
     v17 = 0LL;
     v9 = *(_QWORD *)(a1 + 192);
     v10 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v9 + 48LL);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v17);
     v11 = v10(v9, i, &v17);
     v6 = v11;
     if ( v11 < 0 )
@@ -78,16 +78,16 @@ LABEL_13:
         v12,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
         (const char *)(unsigned int)v11);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v17);
       goto LABEL_15;
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v17);
   }
   v13 = v18;
   v18 = 0LL;
   *a2 = v13;
   v6 = 0;
 LABEL_15:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v18);
   return v6;
 }

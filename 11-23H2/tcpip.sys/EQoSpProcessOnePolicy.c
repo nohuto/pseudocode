@@ -27,7 +27,7 @@ __int64 __fastcall EQoSpProcessOnePolicy(
         _QWORD *a7)
 {
   int v10; // r12d
-  __int64 (__fastcall *v11)(int, int, int, int, __int64, __int64); // r15
+  NTSTATUS (__cdecl *v11)(PWSTR, ULONG, PVOID, ULONG, PVOID, PVOID); // r15
   NTSTATUS RegistryValues; // eax
   __int64 v13; // rdx
   WPP_TRACE_CONTROL_BLOCK *v14; // r8
@@ -60,7 +60,7 @@ __int64 __fastcall EQoSpProcessOnePolicy(
   QueryTable[0].Name = L"Version";
   v10 = 20;
   QueryTable[0].EntryContext = &EQoSpVersionSchemaTable;
-  v11 = EQoSpRegistryQueryRoutine;
+  v11 = (NTSTATUS (__cdecl *)(PWSTR, ULONG, PVOID, ULONG, PVOID, PVOID))EQoSpRegistryQueryRoutine;
   QueryTable[0].Flags = 20;
   QueryTable[0].QueryRoutine = (PRTL_QUERY_REGISTRY_ROUTINE)EQoSpRegistryQueryRoutine;
   RegistryValues = RtlQueryRegistryValuesEx(0x40000000u, a1, QueryTable, Context, 0LL);
@@ -144,7 +144,7 @@ LABEL_25:
         v22->EntryContext = v23;
         v23 += 3;
         v22->Flags = v10;
-        v22->QueryRoutine = (PRTL_QUERY_REGISTRY_ROUTINE)v11;
+        v22->QueryRoutine = v11;
         v22->Name = v24;
         v22->DefaultType = 0;
         ++v22;
@@ -263,7 +263,7 @@ LABEL_68:
   else if ( WORD1(Context[4]) == 2 && a4 )
   {
     v10 = 16;
-    v11 = (__int64 (__fastcall *)(int, int, int, int, __int64, __int64))&EQoSpRegistryQueryRoutineV2;
+    v11 = (NTSTATUS (__cdecl *)(PWSTR, ULONG, PVOID, ULONG, PVOID, PVOID))EQoSpRegistryQueryRoutineV2;
     v19 = &EQoSpV200SchemaTable;
     HIDWORD(Context[23]) = v18 | 6;
     v21 = 1288LL;

@@ -23,7 +23,7 @@ NTSTATUS __fastcall PspSiloInitializeSystemRootSymlink(PESILO Silo)
   wchar_t *Pool2; // rax
   wchar_t *v6; // rdi
   _EJOB *v7; // rbx
-  NTSTATUS v8; // esi
+  int v8; // esi
   UNICODE_STRING DestinationString; // [rsp+20h] [rbp-40h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+30h] [rbp-30h] BYREF
   USHORT pusResult; // [rsp+98h] [rbp+38h] BYREF
@@ -33,7 +33,7 @@ NTSTATUS __fastcall PspSiloInitializeSystemRootSymlink(PESILO Silo)
   *(&ObjectAttributes.Length + 1) = 0;
   *(&ObjectAttributes.Attributes + 1) = 0;
   LinkHandle = 0LL;
-  ServerSiloGlobals = (const UNICODE_STRING *)PsGetServerSiloGlobals((__int64)Silo);
+  ServerSiloGlobals = (const UNICODE_STRING *)PsGetServerSiloGlobals(Silo);
   result = RtlUShortAdd(0x14u, ServerSiloGlobals[77].Length, &pusResult);
   if ( result >= 0 )
   {

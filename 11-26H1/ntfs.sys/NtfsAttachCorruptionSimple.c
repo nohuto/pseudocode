@@ -54,13 +54,13 @@ __int64 __fastcall NtfsAttachCorruptionSimple(__int64 a1, unsigned int a2, __int
   unsigned int v11; // esi
   unsigned __int64 v12; // rax
   char v14; // [rsp+30h] [rbp-58h]
-  __int64 v18; // [rsp+C0h] [rbp+38h]
+  __int64 v16; // [rsp+C0h] [rbp+38h]
 
   v5 = a3;
-  v18 = *(_QWORD *)(a1 + 104);
+  v16 = *(_QWORD *)(a1 + 104);
   v14 = 0;
   v8 = (__int64 *)(a1 + 368);
-  if ( (*(_DWORD *)(v18 + 4) & 0x10000000) == 0 )
+  if ( (*(_DWORD *)(v16 + 4) & 0x10000000) == 0 )
   {
     v5 = a3 | 0x800;
     if ( (*(_DWORD *)(a1 + 16) & 0x10000) == 0 )
@@ -89,7 +89,7 @@ LABEL_12:
   if ( (v5 & 2) != 0 || a2 <= 2 )
   {
     NtfsBuildCorruptionCtx_CallStack(v8, a4, a5 + 1);
-    NtfsTestCorruptionLru(v18, (_DWORD **)v8);
+    NtfsTestCorruptionLru(v16, (_DWORD **)v8);
     goto LABEL_12;
   }
 LABEL_13:
@@ -123,7 +123,7 @@ LABEL_26:
   {
     return v9;
   }
-  if ( (v5 & 0x100) != 0 || (v5 & 0x800) != 0 && (*(_DWORD *)(v18 + 6904) & 0x400) != 0 )
+  if ( (v5 & 0x100) != 0 || (v5 & 0x800) != 0 && (*(_DWORD *)(v16 + 6904) & 0x400) != 0 )
   {
     goto LABEL_26;
   }

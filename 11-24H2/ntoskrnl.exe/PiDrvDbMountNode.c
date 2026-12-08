@@ -55,7 +55,7 @@ LABEL_3:
     {
       goto LABEL_3;
     }
-    appended = PiDrvDbQueryHiveFileName((__int64)&DestinationString, &v7);
+    appended = PiDrvDbQueryHiveFileName(&DestinationString, &v7);
     if ( appended < 0 )
     {
       goto LABEL_3;

@@ -151,7 +151,9 @@ LABEL_15:
                                                 (const struct winrt::Windows::UI::Composition::Compositor *)(a1 + 104),
                                                 (const struct winrt::Windows::UI::Internal::Input::GestureAnimationData *)(v11 + 384),
                                                 (__int64)v13);
-            winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v11 + 464), InputAnimationObject);
+            winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+              (RTL_SRWLOCK *)(v11 + 464),
+              InputAnimationObject);
             winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 104));
             *(_BYTE *)(v11 + 171) = *(_DWORD *)(a1 + 473) == 4;
             CAppThumbnailWindow::InitializeCustomPropertiesForSwitch(

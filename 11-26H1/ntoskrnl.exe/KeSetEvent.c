@@ -525,7 +525,7 @@ LABEL_3:
         else if ( v21 == 2 )
         {
           *(_BYTE *)(v20 + 17) = 5;
-          KiInsertQueueInternal((__int64)v19[1].Blink, (_QWORD *)v20);
+          KiInsertQueueInternal((__int64)v19[1].Blink, (LIST_ENTRY *)v20);
           p_WaitListHead = &Event->Header.WaitListHead;
         }
         else
@@ -547,7 +547,7 @@ LABEL_3:
       p_WaitListHead->Flink = p_WaitListHead;
 LABEL_8:
       _InterlockedAnd(&Event->Header.Lock, 0xFFFFFF7F);
-      KiExitDispatcher((__int64)CurrentPrcb, Wait != 0 ? (struct _KTHREAD *)3 : 0, 1, v4, CurrentIrql);
+      KiExitDispatcher(CurrentPrcb, Wait != 0 ? (struct _KTHREAD *)3 : 0, 1, v4, CurrentIrql);
       return SignalState;
     }
     v12 = (__int64)p_WaitListHead->Flink;
@@ -583,7 +583,7 @@ LABEL_8:
           break;
         case 2:
           *(_BYTE *)(v12 + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(v12 + 24), (_QWORD *)v12);
+          KiInsertQueueInternal(*(_QWORD *)(v12 + 24), (LIST_ENTRY *)v12);
           v17 = Event->Header.SignalState - 1;
           Event->Header.SignalState = v17;
           if ( !v17 )

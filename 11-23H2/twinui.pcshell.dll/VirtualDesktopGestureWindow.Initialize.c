@@ -168,7 +168,11 @@ __int64 __fastcall VirtualDesktopGestureWindow::Initialize(VirtualDesktopGesture
   v110 = 1;
   v99 = (struct IDCompThumbnail *)*((_QWORD *)this + 5);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v99);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v111, (__int64 *)&v99, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v111,
+    (__int64 *)&v99,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v99);
   v6 = *((_QWORD *)this + 5);
   v7 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, __int64 *))(*(_QWORD *)v6 + 56LL);

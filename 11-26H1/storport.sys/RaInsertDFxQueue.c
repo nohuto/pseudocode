@@ -71,7 +71,7 @@ __int64 __fastcall RaInsertDFxQueue(_QWORD *a1, __int64 a2)
         }
         break;
       case 1314275652:
-        NvmeAdapter = GetNvmeAdapter((__int64)a1);
+        NvmeAdapter = GetNvmeAdapter((_DEVICE_OBJECT *)a1);
         v17 = *((_QWORD *)NvmeAdapter + 20);
         if ( !v17 )
         {
@@ -97,7 +97,7 @@ __int64 __fastcall RaInsertDFxQueue(_QWORD *a1, __int64 a2)
         }
         break;
       case 1314278989:
-        NvmeNamespace = GetNvmeNamespace((__int64)a1);
+        NvmeNamespace = GetNvmeNamespace((_DEVICE_OBJECT *)a1);
         v23 = *((_QWORD *)NvmeNamespace + 16);
         if ( !v23 )
         {
@@ -128,7 +128,7 @@ __int64 __fastcall RaInsertDFxQueue(_QWORD *a1, __int64 a2)
 LABEL_20:
     __fastfail(3u);
   }
-  RaidAdapter = (KSPIN_LOCK *)GetRaidAdapter((__int64)a1);
+  RaidAdapter = (KSPIN_LOCK *)GetRaidAdapter((_DEVICE_OBJECT *)a1);
   KeAcquireInStackQueuedSpinLock(RaidAdapter + 729, &LockHandle);
   v10 = (KSPIN_LOCK **)(RaidAdapter + 726);
   v11 = RaidAdapter[726];

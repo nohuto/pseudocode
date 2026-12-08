@@ -17,7 +17,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::System::Threading::Time
         __int64 a1)
 {
   IUnknownVtbl *lpVtbl; // rbx
-  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v3; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v4; // [rsp+40h] [rbp+18h] BYREF
   struct IUnknown v5; // [rsp+48h] [rbp+20h] BYREF
 
@@ -28,7 +28,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::System::Threading::Time
     wil::AcquireSRWLockExclusive(&v4, (RTL_SRWLOCK *)&v5.lpVtbl[7].AddRef);
     if ( lpVtbl[2].Release )
     {
-      v3 = 0LL;
+      v3.lpVtbl = 0LL;
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&lpVtbl[2].Release, &v3);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v3);
       try

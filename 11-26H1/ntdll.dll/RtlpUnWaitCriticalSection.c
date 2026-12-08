@@ -11,7 +11,7 @@
 
 int __fastcall RtlpUnWaitCriticalSection(_RTL_SRWLOCK *a1)
 {
-  HANDLE Ptr; // rax
+  void *Ptr; // rax
   int result; // eax
   signed __int32 v4[10]; // [rsp+0h] [rbp-28h] BYREF
 
@@ -20,7 +20,7 @@ int __fastcall RtlpUnWaitCriticalSection(_RTL_SRWLOCK *a1)
   {
     Ptr = RtlpCreateDeferredCriticalSectionEvent((__int64)a1);
   }
-  if ( Ptr == (HANDLE)-1LL )
+  if ( Ptr == (void *)-1LL )
   {
     _InterlockedOr(v4, 0);
     return RtlpWakeByAddress((unsigned __int64)&a1[1], 0, a1);

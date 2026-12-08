@@ -40,7 +40,7 @@ __int64 __fastcall RaidAdapterCreateDumpInfo(__int64 a1, __int64 a2, _QWORD *a3,
   _DEVICE_OBJECT *v33; // rcx
   __int64 v34; // rax
   UNICODE_STRING *v35; // rax
-  UNICODE_STRING **v36; // rcx
+  _QWORD *v36; // rcx
   UNICODE_STRING *v37; // rax
   UNICODE_STRING *v39; // [rsp+20h] [rbp-10h] BYREF
   PVOID v40; // [rsp+28h] [rbp-8h] BYREF
@@ -211,7 +211,7 @@ __int64 __fastcall RaidAdapterCreateDumpInfo(__int64 a1, __int64 a2, _QWORD *a3,
 LABEL_39:
         v35 = v39;
         v14 = 0;
-        v36 = (UNICODE_STRING **)a5;
+        v36 = a5;
         v19[6] = v22;
         v22 = 0LL;
         v19[7] = v35;

@@ -19,17 +19,13 @@ __int64 __fastcall DxgkDispMgrOperation(_OWORD *a1)
   struct DXGSESSIONDATA *SessionData; // rbx
   struct DXGPROCESS *Current; // rax
   int v6; // eax
-  __int64 v7; // rdx
-  __int64 v8; // rcx
   __int64 CurrentProcess; // rax
   unsigned int ProcessSessionId; // eax
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // rax
-  unsigned int v14; // eax
+  __int64 v9; // rax
+  unsigned int v10; // eax
   HANDLE Handle[2]; // [rsp+50h] [rbp-28h]
-  HANDLE v17[2]; // [rsp+60h] [rbp-18h]
-  PVOID v18; // [rsp+88h] [rbp+10h] BYREF
+  HANDLE v13[2]; // [rsp+60h] [rbp-18h]
+  PVOID v14; // [rsp+88h] [rbp+10h] BYREF
   PVOID Object; // [rsp+90h] [rbp+18h] BYREF
 
   if ( a1 + 2 < a1 || (unsigned __int64)(a1 + 2) > MmUserProbeAddress )
@@ -37,7 +33,7 @@ __int64 __fastcall DxgkDispMgrOperation(_OWORD *a1)
     *(_BYTE *)MmUserProbeAddress = 0;
   }
   *(_OWORD *)Handle = *a1;
-  *(_OWORD *)v17 = a1[1];
+  *(_OWORD *)v13 = a1[1];
   Object = 0LL;
   LODWORD(v1) = ObReferenceObjectByHandleWithTag(
                   Handle[1],
@@ -67,18 +63,18 @@ LABEL_8:
   {
     goto LABEL_8;
   }
-  v18 = 0LL;
-  v2 = ObReferenceObjectByHandleWithTag(v17[0], 0x1F0001u, LpcPortObjectType, 1, 'KgxD', &v18, 0LL);
+  v14 = 0LL;
+  v2 = ObReferenceObjectByHandleWithTag(v13[0], 0x1F0001u, LpcPortObjectType, 1, 'KgxD', &v14, 0LL);
   LODWORD(v1) = v2;
   if ( v2 < 0 )
   {
-    WdLogSingleEntry2(3LL, (__int64)v17[0], v2);
+    WdLogSingleEntry2(3LL, (__int64)v13[0], v2);
     WdLogGlobalForLineNumber = 1080;
 LABEL_19:
-    NT_OBJECT_REFERENCE<DXGSWAPCHAIN_CONTAINER *>::~NT_OBJECT_REFERENCE<DXGSWAPCHAIN_CONTAINER *>(&v18);
+    NT_OBJECT_REFERENCE<DXGSWAPCHAIN_CONTAINER *>::~NT_OBJECT_REFERENCE<DXGSWAPCHAIN_CONTAINER *>(&v14);
     goto LABEL_20;
   }
-  if ( !LODWORD(v17[1]) )
+  if ( !LODWORD(v13[1]) )
   {
     goto LABEL_19;
   }
@@ -91,19 +87,19 @@ LABEL_19:
     v1 = v6;
     if ( v6 < 0 )
     {
-      CurrentProcess = PsGetCurrentProcess(v8, v7);
+      CurrentProcess = PsGetCurrentProcess();
       ProcessSessionId = PsGetProcessSessionId(CurrentProcess);
       WdLogSingleEntry2(2LL, v1, ProcessSessionId);
       WdLogGlobalForLineNumber = 1100;
-      v13 = PsGetCurrentProcess(v12, v11);
-      v14 = PsGetProcessSessionId(v13);
+      v9 = PsGetCurrentProcess();
+      v10 = PsGetProcessSessionId(v9);
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
         0xFFFFFFFFLL,
         L"Failed to connect to session broker with status 0x%I64x in session 0x%I64x",
         v1,
-        v14,
+        v10,
         0LL,
         0LL,
         0LL);
@@ -112,10 +108,10 @@ LABEL_19:
   }
   WdLogSingleEntry0(3LL);
   WdLogGlobalForLineNumber = 1092;
-  if ( v18 )
+  if ( v14 )
   {
-    ObfDereferenceObjectWithTag(v18, 'KgxD');
-    v18 = 0LL;
+    ObfDereferenceObjectWithTag(v14, 'KgxD');
+    v14 = 0LL;
   }
   if ( Object )
   {

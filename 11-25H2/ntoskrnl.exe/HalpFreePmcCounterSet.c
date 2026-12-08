@@ -18,7 +18,7 @@ void __fastcall HalpFreePmcCounterSet(_QWORD *a1)
   unsigned int v2; // ecx
   unsigned __int8 CurrentIrql; // di
   _QWORD *v4; // rcx
-  void **v5; // rax
+  _QWORD **v5; // rax
   __int64 v6; // rsi
   __int64 v7; // rcx
   _GROUP_AFFINITY v8; // [rsp+20h] [rbp-38h] BYREF
@@ -39,7 +39,7 @@ void __fastcall HalpFreePmcCounterSet(_QWORD *a1)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
     }
     v4 = (_QWORD *)*a1;
-    if ( *(_QWORD **)(*a1 + 8LL) != a1 || (v5 = (void **)a1[1], *v5 != a1) )
+    if ( *(_QWORD **)(*a1 + 8LL) != a1 || (v5 = (_QWORD **)a1[1], *v5 != a1) )
     {
       __fastfail(3u);
     }

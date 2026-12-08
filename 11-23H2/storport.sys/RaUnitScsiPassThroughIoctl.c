@@ -45,7 +45,7 @@ NTSTATUS __fastcall RaUnitScsiPassThroughIoctl(__int64 a1, _IRP *a2)
   v5 = *(_BYTE *)(a1 + 98);
   v6 = *(_BYTE *)(a1 + 97);
   v7 = *(_BYTE *)(a1 + 96);
-  v8 = IsScsiPassThroughEx((__int64)a2);
+  v8 = IsScsiPassThroughEx(a2);
   if ( v8 )
   {
     v9 = PortPassThroughExBasicValidation(a2);

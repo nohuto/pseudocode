@@ -203,7 +203,7 @@ LABEL_85:
 LABEL_27:
           if ( v6 && (!PairCount || *((_DWORD *)Mcb->Mapping + 2 * PairCount - 2) != v6) )
           {
-            if ( FsRtlAddEntry((__int64)Mcb, PairCount, 2) )
+            if ( FsRtlAddEntry(Mcb, PairCount, 2) )
             {
               v35 = 8LL * PairCount;
               *(_DWORD *)((char *)Mcb->Mapping + v35 + 4) = -1;
@@ -323,7 +323,7 @@ LABEL_30:
               }
               if ( v45 < v6 && v28 < v43 )
               {
-                if ( !FsRtlAddEntry((__int64)Mcb, v40, 2) )
+                if ( !FsRtlAddEntry(Mcb, v40, 2) )
                 {
                   return STATUS_INSUFFICIENT_RESOURCES;
                 }
@@ -369,14 +369,14 @@ LABEL_30:
                     *v61 += v4;
                     return 0;
                   }
-                  if ( FsRtlAddEntry((__int64)Mcb, 0, 1) )
+                  if ( FsRtlAddEntry(Mcb, 0, 1) )
                   {
                     *((_DWORD *)Mcb->Mapping + 1) = v79;
                     *(_DWORD *)Mcb->Mapping = v4;
                     return 0;
                   }
                 }
-                else if ( FsRtlAddEntry((__int64)Mcb, v41, 1) )
+                else if ( FsRtlAddEntry(Mcb, v41, 1) )
                 {
                   *(_DWORD *)((char *)Mcb->Mapping + v26 + 4) = v79;
                   *(_DWORD *)((char *)Mcb->Mapping + v26) = v27;
@@ -410,7 +410,7 @@ LABEL_30:
                   *((_DWORD *)Mcb->Mapping + 2 * v59 + 1) = v79;
                   return 0;
                 }
-                if ( FsRtlAddEntry((__int64)Mcb, v41, 1) )
+                if ( FsRtlAddEntry(Mcb, v41, 1) )
                 {
                   *(_DWORD *)((char *)Mcb->Mapping + v26 + 4) = -1;
                   *(_DWORD *)((char *)Mcb->Mapping + v26) = v6;
@@ -462,7 +462,7 @@ LABEL_30:
                   v70 = 1;
                   v71 = 0;
 LABEL_159:
-                  FsRtlRemoveLargeEntry((__int64)Mcb, v71, v70);
+                  FsRtlRemoveLargeEntry(Mcb, v71, v70);
                   return 0;
                 }
                 v70 = 2;

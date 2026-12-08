@@ -18,7 +18,7 @@ void __fastcall CConstraintModelResourceManager::~CConstraintModelResourceManage
   CConstraintModelResourceManager::Shutdown(this);
   ATL::CAtlList<ATL::CAutoPtr<ReacquireResourceWorkItem>,ATL::CAutoPtrElementTraits<ReacquireResourceWorkItem>>::RemoveAll((__int64)this + 232);
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 192));
-  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll((__int64)this + 120);
+  ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll((_RTL_CRITICAL_SECTION *)this + 3);
   DeleteCriticalSection((LPCRITICAL_SECTION)this + 2);
   v2 = (void (__fastcall ***)(_QWORD, __int64))*((_QWORD *)this + 7);
   if ( v2 )

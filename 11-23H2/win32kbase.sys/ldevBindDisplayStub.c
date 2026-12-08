@@ -35,7 +35,7 @@ struct _LDEV *__fastcall ldevBindDisplayStub(__int64 a1)
   __int64 v17; // [rsp+110h] [rbp+77h] BYREF
   SIZE_T v18; // [rsp+118h] [rbp+7Fh] BYREF
 
-  v1 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v1 = *(_QWORD *)(SGDGetSessionState() + 24);
   for ( i = *(_QWORD *)(v1 + 1888); i; i = *(_QWORD *)i )
   {
     if ( (*(_DWORD *)(i + 32) & 8) != 0 )

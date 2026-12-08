@@ -48,7 +48,7 @@ __int64 __fastcall SHCreateFilteredIDList(IShellFolder *psf, __int64 a2, __int64
     }
 LABEL_9:
     ILFree(0LL);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&a5);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&a5);
   }
   return (unsigned int)v8;
 }

@@ -221,7 +221,7 @@ LABEL_16:
       v11 = v22;
       goto LABEL_36;
     }
-    v11 = NtfsCompleteMdl(v13, a2);
+    v11 = NtfsCompleteMdl(v13, (_IRP *)a2);
     v22 = v11;
     if ( (*(_DWORD *)(v6 + 512) & 0x1000000) != 0 )
     {

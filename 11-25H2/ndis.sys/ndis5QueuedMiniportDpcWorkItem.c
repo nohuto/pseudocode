@@ -24,11 +24,11 @@ void __fastcall ndis5QueuedMiniportDpcWorkItem(struct _NDIS_MINIPORT_BLOCK *a1)
   Flags = a1->Flags;
   if ( (Flags & 0x40000) != 0 )
   {
-    ndisMDpcX(Flags, (__int64)Interrupt);
+    ndisMDpcX(Flags, Interrupt);
   }
   else
   {
-    ndisMDpc(Flags, (__int64)Interrupt);
+    ndisMDpc(Flags, Interrupt);
   }
   if ( v3 != 2 )
   {

@@ -66,8 +66,8 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
   int v35; // edx
   signed int v36; // eax
   struct _KPRCB *v37; // r15
-  char v38; // r14
   struct _SINGLE_LIST_ENTRY *Next; // rbx
+  char v39; // r14
   unsigned int v40; // r8d
   int v41; // edx
   struct _SINGLE_LIST_ENTRY v42; // [rsp+40h] [rbp-9h] BYREF
@@ -105,7 +105,7 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
     }
     CurrentPrcb = KeGetCurrentPrcb();
     _disable();
-    KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, BugCheckParameter1, 0LL);
+    KiUpdateTotalCyclesCurrentThread(CurrentPrcb, BugCheckParameter1, 0LL);
     v19 = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)v19->SchedulerAssist;
     if ( SchedulerAssist )
@@ -120,7 +120,7 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
       while ( v26 != v25 );
       if ( (v25 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v19);
+        KiRemoveSystemWorkPriorityKick((__int64)v19);
       }
     }
     _enable();
@@ -147,7 +147,7 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
       UserData = 0LL;
       v47 = 0LL;
       v46 = 0LL;
-      KiAcquireThreadStateLockForWrite(BugCheckParameter1, (__int64 *)&UserData);
+      KiAcquireThreadStateLockForWrite(BugCheckParameter1, &UserData);
       _interlockedbittestandreset((volatile signed __int32 *)BugCheckParameter1, 0x12u);
       *(_QWORD *)(BugCheckParameter1 + 104) = 0LL;
       _interlockedbittestandreset((volatile signed __int32 *)(BugCheckParameter1 + 120), 9u);
@@ -174,7 +174,7 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
   {
     KiRaiseIrqlProcessIrqlFlags(v6, 2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v7 = 0;
     if ( _interlockedbittestandset(&PspThreadWorkOnBehalfLock, 0x1Fu) )
@@ -329,38 +329,39 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
 LABEL_105:
     if ( v32 < *(char *)(BugCheckParameter1 + 195) )
     {
-      KiSetPriorityThread(BugCheckParameter1, &v42, v32);
+      KiSetPriorityThread((struct _KTHREAD *)BugCheckParameter1, &v42, v32);
     }
 LABEL_107:
     *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
     v37 = KeGetCurrentPrcb();
+    Next = v42.Next;
     if ( v42.Next )
     {
-      v38 = 0;
+      v39 = 0;
       v42.Next = v42.Next->Next;
       do
       {
-        KiDeferredReadySingleThread(v37);
+        KiDeferredReadySingleThread(v37, Next - 27, &v42, 0LL);
         Next = v42.Next;
-        ++v38;
+        ++v39;
         if ( v42.Next )
         {
           v42.Next = v42.Next->Next;
         }
-        if ( (v38 & 0xF) == 0 )
+        if ( (v39 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((char *)&v37->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&v37->DeferredDispatchInterrupts);
         }
       }
       while ( Next );
     }
-    KiFlushSoftwareInterruptBatch((char *)&v37->DeferredDispatchInterrupts);
-    KiCheckForThreadDispatch(v37, v13);
+    KiFlushSoftwareInterruptBatch(&v37->DeferredDispatchInterrupts);
+    KiCheckForThreadDispatch((__int64)v37, (struct _KTHREAD *)v13);
     goto LABEL_24;
   }
   *(_DWORD *)(BugCheckParameter1 + 116) |= 0x10000u;
 LABEL_24:
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     PspThreadWorkOnBehalfLock = 0;
   }
@@ -399,7 +400,7 @@ LABEL_24:
   v9 = (volatile signed __int64 *)(v1 - 48);
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(v1 - 48, 0xFFFFFFFFLL, 1953394499LL);
+    ObpPushStackInfo(v1 - 48, -1, 0x746E6F43u);
   }
   v10 = _InterlockedExchangeAdd64(v9, 0xFFFFFFFFFFFFFFFFuLL);
   v11 = v10 <= 1;

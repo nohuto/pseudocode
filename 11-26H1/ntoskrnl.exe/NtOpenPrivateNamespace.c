@@ -115,7 +115,7 @@ NTSTATUS NtOpenPrivateNamespace(
       }
       if ( (v23 & 2) != 0 || (v25 = *v17, v25 != _InterlockedCompareExchange64(v17, v24, v23)) )
       {
-        ExfReleasePushLock(CurrentServerSiloGlobals + 90);
+        ExfReleasePushLock((struct _LIST_ENTRY *)CurrentServerSiloGlobals + 45);
       }
       KeAbPostRelease((ULONG_PTR)(CurrentServerSiloGlobals + 90));
       KeLeaveCriticalRegion();
@@ -150,7 +150,7 @@ NTSTATUS NtOpenPrivateNamespace(
       _m_prefetchw(v17);
       if ( (v18 & 2) != 0 || (v20 = *v17, v20 != _InterlockedCompareExchange64(v17, v19, v18)) )
       {
-        ExfReleasePushLock(CurrentServerSiloGlobals + 90);
+        ExfReleasePushLock((struct _LIST_ENTRY *)CurrentServerSiloGlobals + 45);
       }
       KeAbPostRelease((ULONG_PTR)(CurrentServerSiloGlobals + 90));
       KeLeaveCriticalRegion();

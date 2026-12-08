@@ -20,10 +20,10 @@ __int64 __fastcall CUser::UpdateUserNames(CUser *this)
   void *v2; // rbx
   DWORD LastError; // eax
   DWORD v4; // ebx
-  CMachine *v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   unsigned __int16 v6; // dx
   int v7; // eax
-  __int64 *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   unsigned __int16 v9; // dx
   wchar_t *v10; // rax
   WCHAR *v11; // rdi
@@ -44,9 +44,9 @@ __int64 __fastcall CUser::UpdateUserNames(CUser *this)
     LastError = GetLastError();
     v4 = LastError;
     v5 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_13;
     }
@@ -60,13 +60,13 @@ __int64 __fastcall CUser::UpdateUserNames(CUser *this)
   LastError = GetLastError();
   v4 = LastError;
   v5 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     v6 = 27;
 LABEL_12:
-    WPP_SF_d(*((_QWORD *)v5 + 2), v6, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, LastError);
+    WPP_SF_d(v5->Logger, v6, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, LastError);
   }
 LABEL_13:
   if ( !v4 )
@@ -79,10 +79,10 @@ LABEL_14:
       v4 = v7;
       if ( v7 )
       {
-        v8 = (__int64 *)WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-          || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        v8 = WPP_GLOBAL_Control;
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_40;
         }
@@ -111,10 +111,10 @@ LABEL_14:
         v4 = v7;
         if ( v7 )
         {
-          v8 = (__int64 *)WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-            || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-            || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+          v8 = WPP_GLOBAL_Control;
+          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+            || WPP_GLOBAL_Control->Level < 2u )
           {
             goto LABEL_40;
           }
@@ -128,10 +128,10 @@ LABEL_14:
           {
             goto LABEL_40;
           }
-          v8 = (__int64 *)WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-            || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-            || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+          v8 = WPP_GLOBAL_Control;
+          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+            || WPP_GLOBAL_Control->Level < 2u )
           {
             goto LABEL_40;
           }
@@ -143,16 +143,16 @@ LABEL_14:
     {
       v7 = GetLastError();
       v4 = v7;
-      v8 = (__int64 *)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      v8 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_40;
       }
       v9 = 14;
     }
-    WPP_SF_d(v8[2], v9, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v7);
+    WPP_SF_d(v8->Logger, v9, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v7);
 LABEL_40:
     CUser::StopImpersonating((CUser *)v8);
   }

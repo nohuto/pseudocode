@@ -44,7 +44,7 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
   unsigned __int64 updated; // rax
   struct _KPRCB *v10; // rcx
   volatile unsigned __int64 CycleTime; // rsi
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   unsigned __int64 v13; // rcx
   KPRIORITY BasePriority; // eax
   int v15; // ebx
@@ -54,16 +54,15 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
   int v20; // eax
   KPRIORITY v21; // esi
   char v22; // bl
-  unsigned __int32 v23; // eax
-  __int64 v24; // rdx
-  unsigned __int32 v25; // ett
-  __int64 v26; // [rsp+60h] [rbp+8h] BYREF
+  signed __int32 v23; // eax
+  signed __int32 v24; // ett
+  struct _SINGLE_LIST_ENTRY v25; // [rsp+60h] [rbp+8h] BYREF
 
   if ( Thread->Process == (_KPROCESS *)&KiInitialProcess )
   {
     return 1;
   }
-  v26 = 0LL;
+  v25.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
@@ -103,7 +102,7 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
       updated = KiUpdateTotalCyclesCurrentThread(CurrentPrcb, (__int64)Thread, 0LL);
       v10 = KeGetCurrentPrcb();
       CycleTime = updated;
-      SchedulerAssist = (unsigned __int32 *)v10->SchedulerAssist;
+      SchedulerAssist = (signed __int32 *)v10->SchedulerAssist;
       if ( SchedulerAssist )
       {
         _m_prefetchw(SchedulerAssist);
@@ -111,19 +110,17 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
         do
         {
           v24 = v23;
-          LODWORD(v24) = v23 & 0xFFDFFFFF;
-          v25 = v23;
-          v23 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v23 & 0xFFDFFFFF, v23);
+          v23 = _InterlockedCompareExchange(SchedulerAssist, v23 & 0xFFDFFFFF, v23);
         }
-        while ( v25 != v23 );
+        while ( v24 != v23 );
         if ( (v23 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v10, v24, SchedulerAssist);
+          KiRemoveSystemWorkPriorityKick((__int64)v10);
         }
       }
       _enable();
     }
-    v13 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)Thread);
+    v13 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(Thread);
     if ( (*((_DWORD *)&Thread->0 + 1) & 0x20) != 0 )
     {
       _interlockedbittestandreset((volatile signed __int32 *)&Thread->116 + 1, 5u);
@@ -165,15 +162,15 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
   }
 LABEL_21:
   v15 = KiComputeThreadPriority(Thread, 0, 0);
-  v16 = KiSetPriorityThread((__int64)Thread, &v26, v15);
+  v16 = KiSetPriorityThread((__int64)Thread, (__int64 *)&v25, v15);
   v17 = 0;
   Thread->ThreadLock = 0LL;
   if ( v16 )
   {
     v17 = v15;
   }
-  KiProcessDeferredReadyList(CurrentPrcb);
-  if ( (WORD2(PerfGlobalGroupMask) & 0x2000) != 0 && v17 )
+  KiProcessDeferredReadyList(CurrentPrcb, &v25, CurrentIrql);
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x2000) != 0 && v17 )
   {
     EtwTracePriority((__int64)Thread, 0x530u, v8, v17, 0LL);
   }

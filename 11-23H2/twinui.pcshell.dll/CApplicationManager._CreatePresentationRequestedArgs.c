@@ -24,10 +24,10 @@ __int64 __fastcall CApplicationManager::_CreatePresentationRequestedArgs(
 {
   int (__fastcall *v6)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, GUID *, __int64 *); // rbx
   __int64 v7; // rbx
-  __int64 (__fastcall *v8)(__int64, struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings **); // rdi
+  __int64 (__fastcall *v8)(__int64, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs **); // rdi
   int v9; // eax
-  struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *v10; // rbx
-  int (__fastcall *v11)(struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *, struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **); // rdi
+  struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *v10; // rbx
+  int (__fastcall *v11)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **); // rdi
   CTaskWindowFinder *v12; // rbx
   int First; // ebx
   const char *v14; // r9
@@ -51,7 +51,7 @@ __int64 __fastcall CApplicationManager::_CreatePresentationRequestedArgs(
   _BYTE v32[8]; // [rsp+68h] [rbp-40h] BYREF
   __int64 v33[7]; // [rsp+70h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
-  struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *v35; // [rsp+B8h] [rbp+10h] BYREF
+  struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *v35; // [rsp+B8h] [rbp+10h] BYREF
   __int64 v36; // [rsp+C0h] [rbp+18h] BYREF
   __int64 (__fastcall ***v37)(_QWORD, GUID *, __int64 *); // [rsp+C8h] [rbp+20h] BYREF
 
@@ -72,7 +72,7 @@ __int64 __fastcall CApplicationManager::_CreatePresentationRequestedArgs(
     {
       v35 = 0LL;
       v7 = v36;
-      v8 = *(__int64 (__fastcall **)(__int64, struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings **))(*(_QWORD *)v36 + 48LL);
+      v8 = *(__int64 (__fastcall **)(__int64, struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs **))(*(_QWORD *)v36 + 48LL);
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v35);
       v9 = v8(v7, &v35);
       if ( v9 < 0 )
@@ -89,7 +89,7 @@ __int64 __fastcall CApplicationManager::_CreatePresentationRequestedArgs(
       {
         v25 = 0LL;
         v24 = 0LL;
-        v11 = *(int (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *, struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **))(*(_QWORD *)v35 + 88LL);
+        v11 = *(int (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *, struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **))(*(_QWORD *)v35 + 88LL);
         Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v25);
         if ( v11(v10, &v25) >= 0 )
         {
@@ -183,7 +183,7 @@ __int64 __fastcall CApplicationManager::_CreatePresentationRequestedArgs(
     LODWORD(v35) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x2101,
-                     (unsigned int)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
+                     (__int64)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
                      v14);
     return (unsigned int)v35;
   }

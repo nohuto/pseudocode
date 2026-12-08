@@ -35,7 +35,7 @@ __int64 __fastcall CScreenClippingExperienceManager::RegisterWithServiceProvider
   {
     tlgWriteTransfer_EventWriteTransfer((__int64)v4, (unsigned __int8 *)dword_18085138C, 0LL, 0LL, 2u, &v9);
   }
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 33, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 33, (__int64)a2);
   if ( !*((_QWORD *)this + 38) )
   {
     Microsoft::WRL::ComPtr<CreationThreadDispatcher>::InternalRelease((volatile int **)this + 38);

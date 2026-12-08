@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::Internal::UI::Composition::Effects::GaussianBlurEf
   else
   {
     v5 = (struct Windows::Graphics::Effects::IGraphicsEffectSource **)((char *)this + 40);
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 5);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)this + 5);
     *a3 = *v5;
   }
   return v3;

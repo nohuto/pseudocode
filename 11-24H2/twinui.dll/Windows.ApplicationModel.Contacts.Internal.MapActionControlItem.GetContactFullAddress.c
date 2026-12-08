@@ -28,8 +28,8 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::MapActionContr
   PCWSTR v16; // rax
   HSTRING v18; // [rsp+40h] [rbp-30h] BYREF
   HSTRING v19; // [rsp+48h] [rbp-28h] BYREF
-  const WCHAR *v20; // [rsp+50h] [rbp-20h] BYREF
-  _QWORD v21[3]; // [rsp+58h] [rbp-18h] BYREF
+  const WCHAR *Reserved1; // [rsp+50h] [rbp-20h] BYREF
+  HSTRING_HEADER v21; // [rsp+58h] [rbp-18h] BYREF
   HSTRING v22; // [rsp+B0h] [rbp+40h] BYREF
   HSTRING string; // [rsp+B8h] [rbp+48h] BYREF
   HSTRING v24; // [rsp+C0h] [rbp+50h] BYREF
@@ -68,14 +68,14 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::MapActionContr
           v7 = v11(a2, &string);
           if ( v7 >= 0 )
           {
-            memset(v21, 0, sizeof(v21));
+            memset(&v21, 0, sizeof(v21));
             StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
             v13 = WindowsGetStringRawBuffer(v24, 0LL);
             v14 = WindowsGetStringRawBuffer(v25, 0LL);
             v15 = WindowsGetStringRawBuffer(v18, 0LL);
             v16 = WindowsGetStringRawBuffer(v19, 0LL);
             v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                   v21,
+                   &v21,
                    L"%s,%s,%s,%s,%s",
                    v16,
                    v15,
@@ -84,9 +84,9 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::MapActionContr
                    StringRawBuffer);
             if ( v7 >= 0 )
             {
-              v20 = (const WCHAR *)v21[0];
+              Reserved1 = (const WCHAR *)v21.Reserved.Reserved1;
               v22 = 0LL;
-              v7 = Microsoft::WRL::Wrappers::HString::Set<unsigned short const *>(&v22, &v20);
+              v7 = Microsoft::WRL::Wrappers::HString::Set<unsigned short const *>(&v22, &Reserved1);
               if ( v7 < 0 )
               {
                 v3 = v22;
@@ -98,7 +98,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::MapActionContr
               }
               WindowsDeleteString(v3);
             }
-            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v21);
+            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v21);
           }
           WindowsDeleteString(string);
         }

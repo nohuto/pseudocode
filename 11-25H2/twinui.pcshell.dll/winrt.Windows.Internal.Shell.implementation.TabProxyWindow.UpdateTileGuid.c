@@ -61,11 +61,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
       winrt::Windows::Internal::StateRepository::TileViewQueryFilter::TileViewQueryFilter(&v15);
       v14 = 2;
       winrt::impl::consume_Windows_UI_Input_IGestureRecognizer<winrt::Windows::UI::Input::IGestureRecognizer>::GestureSettings(
-        (__int64 *)&v15,
+        &v15,
         (unsigned int *)&v14);
       v20 = v2;
       winrt::impl::consume_Windows_Internal_StateRepository_ITileViewQueryFilter<winrt::Windows::Internal::StateRepository::ITileViewQueryFilter>::TileId(
-        (__int64 *)&v15,
+        &v15,
         (__int64 *)&v20);
       Current = winrt::Windows::Internal::StateRepository::User::GetCurrent(&v19);
       winrt::Windows::Internal::StateRepository::TileView::FindByUserAndGTChangeIdAndTileViewQueryFilter(
@@ -117,7 +117,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
         (__int64 *)&v18,
         (winrt *)&v15,
         v8);
-      if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v15) == 1 )
+      if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v15) == 1 )
       {
         v19 = 0LL;
         LODWORD(v20) = 0;

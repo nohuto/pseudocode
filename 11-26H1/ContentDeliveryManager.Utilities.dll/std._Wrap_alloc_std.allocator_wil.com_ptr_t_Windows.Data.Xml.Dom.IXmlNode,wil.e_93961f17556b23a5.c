@@ -10,5 +10,5 @@ __int64 __fastcall std::_Wrap_alloc<std::allocator<wil::com_ptr_t<Windows::Data:
         __int64 a1,
         __int64 *a2)
 {
-  return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(a2);
+  return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)a2);
 }

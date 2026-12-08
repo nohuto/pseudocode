@@ -17,7 +17,7 @@ __int64 __fastcall EffectPack::CopyCapabilitiesFromEndpoint(EffectPack *this)
   char *v4; // rsi
   unsigned __int64 v5; // rdi
   __int64 v6; // r14
-  __int64 v7; // r12
+  struct _GUID *v7; // r12
   __int64 v8; // rax
   unsigned int v9; // ebp
   unsigned int v10; // r15d
@@ -56,7 +56,7 @@ LABEL_23:
     v6 = 0LL;
     while ( 1 )
     {
-      v7 = v6 + *((_QWORD *)this + 175);
+      v7 = (struct _GUID *)(v6 + *((_QWORD *)this + 175));
       if ( v5 >= *(_QWORD *)(*(_QWORD *)v4 + 192LL) )
       {
         goto LABEL_23;

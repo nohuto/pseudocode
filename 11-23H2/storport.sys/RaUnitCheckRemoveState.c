@@ -7,10 +7,10 @@
  *     RaUnitCheckRemoveStateForDisabled
  */
 
-__int64 __fastcall RaUnitCheckRemoveState(__int64 a1, __int64 a2)
+__int64 __fastcall RaUnitCheckRemoveState(__int64 a1, _IRP *a2)
 {
   __int64 result; // rax
-  __int64 v3; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
 
   if ( *(_DWORD *)(a1 + 48) != 5 )
   {
@@ -32,8 +32,9 @@ __int64 __fastcall RaUnitCheckRemoveState(__int64 a1, __int64 a2)
   {
     return 3221225558LL;
   }
-  v3 = *(_QWORD *)(a2 + 184);
-  if ( *(_BYTE *)v3 != 27 && (*(_BYTE *)v3 != 14 || *(_DWORD *)(v3 + 24) != 266276) )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->MajorFunction != 27
+    && (CurrentStackLocation->MajorFunction != 14 || CurrentStackLocation->Parameters.Read.ByteOffset.LowPart != 266276) )
   {
     return 3221225558LL;
   }

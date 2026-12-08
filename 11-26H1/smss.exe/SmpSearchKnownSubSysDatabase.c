@@ -9,14 +9,14 @@
 
 volatile signed __int32 *__fastcall SmpSearchKnownSubSysDatabase(int a1, __int64 a2)
 {
-  __int64 *v3; // rcx
+  _UNICODE_STRING *v3; // rcx
   volatile signed __int32 *v4; // rbx
-  _QWORD **v6; // rdx
+  _QWORD **Buffer; // rdx
   _QWORD *i; // r8
   __int64 v9; // [rsp+20h] [rbp-18h] BYREF
   _RTL_SRWLOCK *v10; // [rsp+28h] [rbp-10h]
 
-  v3 = *(__int64 **)(a2 + 8);
+  v3 = *(_UNICODE_STRING **)(a2 + 8);
   v4 = 0LL;
   LODWORD(v10) = 0;
   v9 = 0LL;
@@ -25,10 +25,10 @@ volatile signed __int32 *__fastcall SmpSearchKnownSubSysDatabase(int a1, __int64
     LODWORD(v9) = 1;
     v10 = (_RTL_SRWLOCK *)(SmpKnownSubSysTable + 24LL * (a1 & 0x1F));
     RtlAcquireSRWLockShared(v10 + 2);
-    v3 = &v9;
+    v3 = (_UNICODE_STRING *)&v9;
   }
-  v6 = (_QWORD **)v3[1];
-  for ( i = *v6; i != v6; i = (_QWORD *)*i )
+  Buffer = (_QWORD **)v3->Buffer;
+  for ( i = *Buffer; i != Buffer; i = (_QWORD *)*i )
   {
     if ( *((_DWORD *)i - 2) == a1 )
     {
@@ -50,9 +50,9 @@ volatile signed __int32 *__fastcall SmpSearchKnownSubSysDatabase(int a1, __int64
       }
     }
   }
-  if ( v3 == &v9 )
+  if ( v3 == (_UNICODE_STRING *)&v9 )
   {
-    SmpUnlockKnownSubSysList((__int64)v3);
+    SmpUnlockKnownSubSysList(v3);
   }
   return v4;
 }

@@ -61,22 +61,21 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
   unsigned __int64 updated; // rax
   struct _KPRCB *v16; // rcx
   unsigned __int64 v17; // rdi
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   unsigned __int64 v19; // rcx
   int v20; // r8d
   volatile signed __int32 *v21; // rcx
-  unsigned __int32 v23; // eax
-  __int64 v24; // rdx
-  unsigned __int32 v25; // ett
-  int v26; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v27; // [rsp+70h] [rbp+18h] BYREF
+  signed __int32 v23; // eax
+  signed __int32 v24; // ett
+  int v25; // [rsp+60h] [rbp+8h] BYREF
+  struct _SINGLE_LIST_ENTRY v26; // [rsp+70h] [rbp+18h] BYREF
 
-  v26 = 0;
+  v25 = 0;
   if ( *(_UNKNOWN **)(BugCheckParameter1 + 544) == &KiInitialProcess )
   {
     return 1LL;
   }
-  v27 = 0LL;
+  v26.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
@@ -131,7 +130,7 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
   KiAdjustRealtimePriorityFloor(BugCheckParameter1, a2);
   v13 = KiComputeThreadPriority((struct _KTHREAD *)BugCheckParameter1, 0, 0);
   v14 = *(char *)(BugCheckParameter1 + 195);
-  v26 = v13;
+  v25 = v13;
   if ( v13 != v14 )
   {
     if ( (_KTHREAD *)BugCheckParameter1 != CurrentThread || CurrentPrcb->NestingLevel )
@@ -144,7 +143,7 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
       updated = KiUpdateTotalCyclesCurrentThread(CurrentPrcb, BugCheckParameter1, 0LL);
       v16 = KeGetCurrentPrcb();
       v17 = updated;
-      SchedulerAssist = (unsigned __int32 *)v16->SchedulerAssist;
+      SchedulerAssist = (signed __int32 *)v16->SchedulerAssist;
       if ( SchedulerAssist )
       {
         _m_prefetchw(SchedulerAssist);
@@ -152,40 +151,38 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
         do
         {
           v24 = v23;
-          LODWORD(v24) = v23 & 0xFFDFFFFF;
-          v25 = v23;
-          v23 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v23 & 0xFFDFFFFF, v23);
+          v23 = _InterlockedCompareExchange(SchedulerAssist, v23 & 0xFFDFFFFF, v23);
         }
-        while ( v25 != v23 );
+        while ( v24 != v23 );
         if ( (v23 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v16, v24, SchedulerAssist);
+          KiRemoveSystemWorkPriorityKick((__int64)v16);
         }
       }
       _enable();
     }
-    v19 = v17 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(BugCheckParameter1);
+    v19 = v17 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((struct _KTHREAD *)BugCheckParameter1);
     if ( (*(_DWORD *)(BugCheckParameter1 + 120) & 0x20) != 0 )
     {
       _interlockedbittestandreset((volatile signed __int32 *)(BugCheckParameter1 + 120), 5u);
     }
-    v20 = v26;
+    v20 = v25;
     *(_QWORD *)(BugCheckParameter1 + 32) = v19;
-    KiSetPriorityThread(BugCheckParameter1, &v27, v20);
+    KiSetPriorityThread(BugCheckParameter1, (__int64 *)&v26, v20);
   }
   v21 = *(volatile signed __int32 **)(BugCheckParameter1 + 232);
   if ( v21 && (*(_BYTE *)v21 & 0x7F) == 0x15 )
   {
-    KiPriQueueThreadPriorityChanged(v21, BugCheckParameter1);
+    KiPriQueueThreadPriorityChanged(v21, (PKTHREAD)BugCheckParameter1);
   }
   else
   {
     *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
   }
-  KiProcessDeferredReadyList(CurrentPrcb);
-  if ( (WORD2(PerfGlobalGroupMask) & 0x2000) != 0 )
+  KiProcessDeferredReadyList(CurrentPrcb, &v26, CurrentIrql);
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x2000) != 0 )
   {
-    EtwTracePriority(BugCheckParameter1, 0x531u, v9, a2, &v26);
+    EtwTracePriority(BugCheckParameter1, 0x531u, v9, a2, &v25);
   }
   return v9;
 }

@@ -79,7 +79,7 @@ __int64 __fastcall PopFxClearDeviceConstraints(__int64 a1)
             SchedulerAssist[5] &= v10;
             if ( v11 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -104,7 +104,7 @@ __int64 __fastcall PopFxClearDeviceConstraints(__int64 a1)
               v17[5] &= v18;
               if ( v11 )
               {
-                KiRemoveSystemWorkPriorityKick(v16);
+                KiRemoveSystemWorkPriorityKick((__int64)v16);
               }
             }
           }

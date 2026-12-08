@@ -69,7 +69,7 @@ __int64 __fastcall _QueryConnectionAndDisplayStateFromItem(
         *a2 = (enum tagOFFLINEFILES_CONNECT_STATE)si128.m128i_i32[1];
         *a3 = (enum tagOFFLINEFILES_OFFLINE_REASON)si128.m128i_i32[2];
         v7 = v15;
-        if ( (int)v15 < 0 || !HIDWORD(v17) && !*(_QWORD *)&v19[1] )
+        if ( (int)v15 < 0 || !HIDWORD(v17) && !v19[1] && !v19[2] )
         {
           v9 = 0;
         }

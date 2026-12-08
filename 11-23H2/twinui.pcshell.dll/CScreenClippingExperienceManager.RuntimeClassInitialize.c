@@ -46,7 +46,7 @@ __int64 __fastcall CScreenClippingExperienceManager::RuntimeClassInitialize(
   }
   else
   {
-    Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 39, (__int64)this);
+    Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 39, (IUnknown *)this);
     v7 = 0;
     v5 = 0;
   }

@@ -12,7 +12,7 @@ __int64 __fastcall COverlayContext::NotifyOverlayInvertedContent(
         COverlayContext *a1,
         const struct CVisual *a2,
         struct _LUID a3,
-        _DWORD *a4)
+        struct D2D_RECT_F *a4)
 {
   __int64 result; // rax
   __int64 v6; // rcx
@@ -20,9 +20,9 @@ __int64 __fastcall COverlayContext::NotifyOverlayInvertedContent(
   bool IsEmpty; // al
   __int64 v9; // rdx
   char v10; // r8
-  int v11; // eax
-  int v12; // eax
-  int v13; // eax
+  FLOAT top; // eax
+  FLOAT right; // eax
+  FLOAT bottom; // eax
 
   result = COverlayContext::FindOverlayPlaneIndex(a1, a2, a3);
   if ( (_DWORD)result != -1 )
@@ -39,29 +39,29 @@ __int64 __fastcall COverlayContext::NotifyOverlayInvertedContent(
       }
       else
       {
-        *(_OWORD *)v9 = *(_OWORD *)a4;
+        *(struct D2D_RECT_F *)v9 = *a4;
       }
     }
     else if ( !IsEmpty )
     {
-      if ( *a4 < *(_DWORD *)v9 )
+      if ( SLODWORD(a4->left) < *(_DWORD *)v9 )
       {
-        *(_DWORD *)v9 = *a4;
+        *(FLOAT *)v9 = a4->left;
       }
-      v11 = a4[1];
-      if ( v11 < *(_DWORD *)(v9 + 4) )
+      top = a4->top;
+      if ( SLODWORD(top) < *(_DWORD *)(v9 + 4) )
       {
-        *(_DWORD *)(v9 + 4) = v11;
+        *(FLOAT *)(v9 + 4) = top;
       }
-      v12 = a4[2];
-      if ( v12 > *(_DWORD *)(v9 + 8) )
+      right = a4->right;
+      if ( SLODWORD(right) > *(_DWORD *)(v9 + 8) )
       {
-        *(_DWORD *)(v9 + 8) = v12;
+        *(FLOAT *)(v9 + 8) = right;
       }
-      v13 = a4[3];
-      if ( v13 > *(_DWORD *)(v9 + 12) )
+      bottom = a4->bottom;
+      if ( SLODWORD(bottom) > *(_DWORD *)(v9 + 12) )
       {
-        *(_DWORD *)(v9 + 12) = v13;
+        *(FLOAT *)(v9 + 12) = bottom;
       }
     }
     result = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v7 + 16) + 320LL))(*(_QWORD *)(v7 + 16));

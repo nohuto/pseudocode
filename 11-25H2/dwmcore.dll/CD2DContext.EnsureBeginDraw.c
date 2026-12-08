@@ -71,13 +71,16 @@ void __fastcall CD2DContext::EnsureBeginDraw(CD2DContext *this, __int64 a2, __in
       v22 = 4LL;
       v24 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT_Start,
         a3,
         3u,
         (PEVENT_DATA_DESCRIPTOR)&v20);
     }
-    (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 25) + 384LL))(*((_QWORD *)this + 25));
+    (*(void (__fastcall **)(_QWORD, __int64, __int64))(**((_QWORD **)this + 25) + 384LL))(
+      *((_QWORD *)this + 25),
+      a2,
+      a3);
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       v18 = 0;
@@ -87,7 +90,7 @@ void __fastcall CD2DContext::EnsureBeginDraw(CD2DContext *this, __int64 a2, __in
       v22 = 4LL;
       v24 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         (const EVENT_DESCRIPTOR *)"3",
         v5,
         3u,

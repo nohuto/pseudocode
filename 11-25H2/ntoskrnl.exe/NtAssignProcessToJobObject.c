@@ -18,7 +18,7 @@ NTSTATUS NtAssignProcessToJobObject(HANDLE JobHandle, HANDLE ProcessHandle)
   int v5; // esi
   PVOID v6; // rdi
   _EJOB *v7; // r8
-  PVOID v8; // rbx
+  _EJOB *v8; // rbx
   PVOID Object; // [rsp+70h] [rbp+18h] BYREF
   PVOID v11; // [rsp+78h] [rbp+20h] BYREF
 
@@ -48,17 +48,17 @@ NTSTATUS NtAssignProcessToJobObject(HANDLE JobHandle, HANDLE ProcessHandle)
 LABEL_4:
       v6 = Object;
       v7 = (_EJOB *)v2;
-      v8 = v11;
+      v8 = (_EJOB *)v11;
       v5 = PsAssignProcessToJobObject((_EJOB *)v11, (PEPROCESS)Object, v7);
       goto LABEL_5;
     }
   }
   v6 = Object;
-  v8 = v11;
+  v8 = (_EJOB *)v11;
 LABEL_5:
   if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
   {
-    EtwTraceJobAssignProcess((__int64)v8, (__int64)v6, v5);
+    EtwTraceJobAssignProcess(v8, (__int64)v6, v5);
   }
   if ( v6 )
   {

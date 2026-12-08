@@ -132,7 +132,10 @@ __int64 __fastcall BmlGetPathModeListForPath(unsigned __int8 *a1, __int64 a2, __
       WdLogGlobalForLineNumber = 6826;
       if ( v39 && v39 != NextMode
         || !BmlAreRawModesEnabled((__int64)a1, v9)
-        && (unsigned int)BmlGetModeCategoryForRegion((unsigned int *)NextMode + 19, (unsigned int *)&a1[v11 + 36], 0) == 1
+        && (unsigned int)BmlGetModeCategoryForRegion(
+                           (struct _D3DKMDT_2DREGION *)((char *)NextMode + 76),
+                           (unsigned int *)&a1[v11 + 36],
+                           0) == 1
         || (v29 = v40, !BmlDoesSourceModeObeyConstraint((__int64)a1, v40, (int *)NextMode)) )
       {
         WdLogNewEntry5_WdTrace(v28, v26, v27);

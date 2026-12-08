@@ -72,8 +72,8 @@ void __fastcall TxfUpdateTxfDataAttributeMembers(
         int a5,
         int a6,
         int a7,
-        _QWORD *a8,
-        _QWORD *a9,
+        CLFS_LSN *a8,
+        CLFS_LSN *a9,
         _QWORD *a10,
         _QWORD *a11,
         _DWORD *a12,
@@ -154,25 +154,25 @@ void __fastcall TxfUpdateTxfDataAttributeMembers(
     }
     if ( a8 )
     {
-      *((_QWORD *)&v29 + 1) = *a8;
+      *((CLFS_LSN *)&v29 + 1) = (CLFS_LSN)a8->Internal;
       v19 = *((_DWORD *)v26 + 1);
       if ( (v19 & 4) == 0 )
       {
         *((_QWORD *)v26 + 7) = *(_QWORD *)(a2 + 240);
         *((_DWORD *)v26 + 1) = v19 | 4;
       }
-      *(_QWORD *)(a2 + 240) = *a8;
+      *(CLFS_LSN *)(a2 + 240) = (CLFS_LSN)a8->Internal;
     }
     if ( a9 )
     {
-      *(_QWORD *)&v30 = *a9;
+      *(CLFS_LSN *)&v30 = (CLFS_LSN)a9->Internal;
       v24 = *((_DWORD *)v26 + 1);
       if ( (v24 & 8) == 0 )
       {
         *((_QWORD *)v26 + 8) = *(_QWORD *)(a2 + 256);
         *((_DWORD *)v26 + 1) = v24 | 8;
       }
-      *(_QWORD *)(a2 + 256) = *a9;
+      *(CLFS_LSN *)(a2 + 256) = (CLFS_LSN)a9->Internal;
     }
     if ( a10 )
     {

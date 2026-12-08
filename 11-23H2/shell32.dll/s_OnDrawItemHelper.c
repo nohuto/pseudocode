@@ -47,9 +47,9 @@ __int64 __fastcall s_OnDrawItemHelper(HWND hWnd, __int64 a2, __int64 a3)
   __int64 v25; // r8
   int *v26; // r9
   int v27; // ebx
-  __int32 v28; // edi
+  LONG v28; // edi
   int v29; // r14d
-  __int32 v30; // esi
+  LONG v30; // esi
   int v31; // esi
   int v32; // r9d
   int v33; // r8d
@@ -94,7 +94,7 @@ __int64 __fastcall s_OnDrawItemHelper(HWND hWnd, __int64 a2, __int64 a3)
   int yTop; // [rsp+68h] [rbp-98h] BYREF
   int nNumerator; // [rsp+6Ch] [rbp-94h]
   int v75; // [rsp+70h] [rbp-90h]
-  __m128i v76; // [rsp+80h] [rbp-80h] BYREF
+  tagRECT v76; // [rsp+80h] [rbp-80h] BYREF
   int v77; // [rsp+90h] [rbp-70h] BYREF
   COLORREF pColor; // [rsp+94h] [rbp-6Ch] BYREF
   HTHEME hTheme; // [rsp+98h] [rbp-68h]
@@ -220,15 +220,13 @@ LABEL_33:
                   v28 = *(_DWORD *)(a2 + 44);
                   v29 = *(_DWORD *)(a2 + 48);
                   v30 = *(_DWORD *)(a2 + 52);
-                  v76.m128i_i32[0] = v27
-                                   + DPIToPPIHelpers::ScaleByType(*(_DWORD *)(a3 + 60), 32, hWnd, *(_DWORD *)(a3 + 64));
-                  v76.m128i_i32[1] = v28;
-                  v76.m128i_i32[2] = v29
-                                   - DPIToPPIHelpers::ScaleByType(*(_DWORD *)(a3 + 60), 17, hWnd, *(_DWORD *)(a3 + 64));
-                  v76.m128i_i32[3] = v30;
+                  v76.left = v27 + DPIToPPIHelpers::ScaleByType(*(_DWORD *)(a3 + 60), 32, hWnd, *(_DWORD *)(a3 + 64));
+                  v76.top = v28;
+                  v76.right = v29 - DPIToPPIHelpers::ScaleByType(*(_DWORD *)(a3 + 60), 17, hWnd, *(_DWORD *)(a3 + 64));
+                  v76.bottom = v30;
                   v31 = xLeft;
                   v11 = hTheme;
-                  ScaleFactorForWindow = s_DrawThemeTextPPIAware(hTheme, xLeft, (__int64)hWnd, a2, a3, &v76);
+                  ScaleFactorForWindow = s_DrawThemeTextPPIAware(hTheme, xLeft, (__int64)hWnd, a2, a3, (__m128i *)&v76);
                   if ( ScaleFactorForWindow >= 0 )
                   {
                     v75 = *(_DWORD *)(a2 + 52) - *(_DWORD *)(a2 + 44);
@@ -356,9 +354,9 @@ LABEL_62:
                         yTop = v50 + xLeft;
                         pColor = 0;
                         GetThemeColor(hTheme, 27, v31, 3803, &pColor);
-                        v85[0] = (HDC)v76.m128i_i64[1];
-                        h[0] = (HGDIOBJ)v76.m128i_i64[1];
-                        h[1] = SelectObject((HDC)v76.m128i_i64[1], v45);
+                        v85[0] = *(HDC *)&v76.right;
+                        h[0] = *(HGDIOBJ *)&v76.right;
+                        h[1] = SelectObject(*(HDC *)&v76.right, v45);
                         if ( GetObjectW(v45, 104, v87) == 104 && v88 == 32 && !v89 )
                         {
                           xLeft = 33488896;
@@ -368,7 +366,7 @@ LABEL_62:
                                   yTop,
                                   v48,
                                   v51 - yTop,
-                                  (HDC)v76.m128i_i64[1],
+                                  *(HDC *)&v76.right,
                                   0,
                                   0,
                                   nNumber,
@@ -389,7 +387,7 @@ LABEL_62:
                                     v53,
                                     v48,
                                     v54,
-                                    (HDC)v76.m128i_i64[1],
+                                    *(HDC *)&v76.right,
                                     0,
                                     0,
                                     nNumber,
@@ -398,7 +396,7 @@ LABEL_62:
                           }
                           else
                           {
-                            v52 = BitBlt(v55, nNumerator, yTop, v48, v54, (HDC)v76.m128i_i64[1], 0, 0, 0xCC0020u);
+                            v52 = BitBlt(v55, nNumerator, yTop, v48, v54, *(HDC *)&v76.right, 0, 0, 0xCC0020u);
                           }
                         }
                         if ( v52 )
@@ -438,10 +436,10 @@ LABEL_92:
                         v60 = *(_DWORD *)(a2 + 44);
                         v61 = DPIToPPIHelpers::ScaleByType(*(_DWORD *)(a3 + 60), 16, hWnd, *(_DWORD *)(a3 + 64));
                         v62 = v75 / 2 - v61 / 2;
-                        v76.m128i_i32[0] = v57 + LODWORD(v85[0]);
-                        v76.m128i_i32[1] = v60 + v62 + HIDWORD(v85[0]);
-                        v76.m128i_i32[2] = v57 + LODWORD(v85[1]);
-                        v76.m128i_i32[3] = v60 + HIDWORD(v85[1]) + v62;
+                        v76.left = v57 + LODWORD(v85[0]);
+                        v76.top = v60 + v62 + HIDWORD(v85[0]);
+                        v76.right = v57 + LODWORD(v85[1]);
+                        v76.bottom = v60 + HIDWORD(v85[1]) + v62;
                         ScaleFactorForWindow = s_DrawGlyph(
                                                  hWnd,
                                                  *(_DWORD *)(a3 + 64),
@@ -450,7 +448,7 @@ LABEL_92:
                                                  16,
                                                  *(_DWORD *)(a3 + 24),
                                                  v31,
-                                                 (tagRECT *)&v76,
+                                                 &v76,
                                                  *(_DWORD *)(a3 + 60));
                       }
                     }

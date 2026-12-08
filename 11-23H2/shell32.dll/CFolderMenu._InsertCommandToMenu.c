@@ -78,7 +78,7 @@ __int64 __fastcall CFolderMenu::_InsertCommandToMenu(
   v36 = a11;
   IUnknown_SetSite(a2, *(IUnknown **)(a1 + 8));
   IUnknown_SetSelection(a2, a3);
-  VerbStateTask = CFolderMenu::_AllocFolderMenuItemData((HBITMAP *)a1, (__int64)a2, (__int64)a3, a10, &punk);
+  VerbStateTask = CFolderMenu::_AllocFolderMenuItemData((HBITMAP *)a1, a2, (__int64)a3, a10, &punk);
   if ( VerbStateTask >= 0 )
   {
     mi.cbSize = 80;

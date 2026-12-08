@@ -63,13 +63,13 @@
  *     <none>
  */
 
-unsigned __int16 __fastcall KiCopyAffinityEx(__int64 a1, unsigned __int16 a2, unsigned __int16 *a3)
+unsigned __int16 __fastcall KiCopyAffinityEx(_KSTATIC_AFFINITY_BLOCK *a1, unsigned __int16 a2, unsigned __int16 *a3)
 {
   unsigned __int16 v5; // cx
   unsigned __int16 result; // ax
-  _QWORD *v7; // rdx
+  $B38C3B1372D6E954799962D5DD404846 *v7; // rdx
   __int64 v8; // r8
-  char *v9; // r10
+  signed __int64 v9; // r10
   __int64 v10; // rcx
 
   v5 = *a3;
@@ -77,25 +77,25 @@ unsigned __int16 __fastcall KiCopyAffinityEx(__int64 a1, unsigned __int16 a2, un
   {
     v5 = a2;
   }
-  *(_WORD *)a1 = v5;
-  *(_WORD *)(a1 + 2) = a2;
+  a1->KeFlushTbAffinity.Count = v5;
+  a1->KeFlushTbAffinity.Size = a2;
   result = 0;
-  *(_DWORD *)(a1 + 4) = 0;
+  a1->KeFlushTbAffinity.Reserved = 0;
   if ( v5 )
   {
-    v7 = (_QWORD *)(a1 + 8);
+    v7 = &a1->KeFlushTbAffinity.8;
     v8 = v5;
-    v9 = (char *)a3 - a1;
+    v9 = (char *)a3 - (char *)a1;
     result = v5;
     do
     {
-      *v7 = *(_QWORD *)((char *)v7 + (_QWORD)v9);
-      ++v7;
+      v7->Bitmap[0] = *(unsigned __int64 *)((char *)v7->Bitmap + v9);
+      v7 = ($B38C3B1372D6E954799962D5DD404846 *)((char *)v7 + 8);
       --v8;
     }
     while ( v8 );
   }
-  for ( ; result < *(_WORD *)(a1 + 2); *(_QWORD *)(a1 + 8 * v10 + 8) = 0LL )
+  for ( ; result < a1->KeFlushTbAffinity.Size; a1->KeFlushTbAffinity.Bitmap[v10] = 0LL )
   {
     v10 = result++;
   }

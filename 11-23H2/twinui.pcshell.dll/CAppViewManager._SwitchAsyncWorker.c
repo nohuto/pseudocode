@@ -42,8 +42,8 @@ __int64 __fastcall CAppViewManager::_SwitchAsyncWorker(
   CAppViewManagerTelemetry::SwitchAsyncWorker *v15; // rax
   struct IPresentationRequestedArgs *v17; // [rsp+30h] [rbp-D0h]
   bool v18; // [rsp+40h] [rbp-C0h] BYREF
-  PSRWLOCK v19; // [rsp+48h] [rbp-B8h] BYREF
-  void *v20; // [rsp+50h] [rbp-B0h] BYREF
+  CAppViewManager *v19; // [rsp+48h] [rbp-B8h] BYREF
+  HWND v20; // [rsp+50h] [rbp-B0h] BYREF
   int v21; // [rsp+58h] [rbp-A8h] BYREF
   struct IAsyncCallback *v22; // [rsp+60h] [rbp-A0h] BYREF
   HWND v23; // [rsp+68h] [rbp-98h] BYREF
@@ -66,7 +66,7 @@ __int64 __fastcall CAppViewManager::_SwitchAsyncWorker(
   CAppViewManagerTelemetry::SwitchAsyncWorker::StartActivity((CAppViewManagerTelemetry::SwitchAsyncWorker *)v27);
   v18 = 0;
   v10 = CApplicationManagerUtility::g_pIAMGlobals;
-  v19 = CApplicationManagerUtility::g_pIAMGlobals;
+  v19 = (CAppViewManager *)CApplicationManagerUtility::g_pIAMGlobals;
   AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
   v11 = CAppViewManager::_EvaluateFrameworkViewTypeForSwitchHelper(a1, a2, a3, a5, &v18);
   if ( v10 )
@@ -76,7 +76,7 @@ __int64 __fastcall CAppViewManager::_SwitchAsyncWorker(
   if ( v11 >= 0 && v18 )
   {
     v21 = a4 | 2;
-    v19 = (PSRWLOCK)a1;
+    v19 = a1;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v19);
     CAppViewManagerTelemetry::SwitchAsyncWorker::Split((__int64)v27, v30);
     wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
@@ -118,7 +118,7 @@ __int64 __fastcall CAppViewManager::_SwitchAsyncWorker(
     {
       v13 = 0LL;
     }
-    v20 = v13;
+    v20 = (HWND)v13;
     v24 = 0LL;
     v25 = 0;
     v26 = 0LL;

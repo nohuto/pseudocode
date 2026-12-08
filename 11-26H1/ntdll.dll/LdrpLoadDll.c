@@ -509,7 +509,7 @@ LABEL_62:
     appended = LdrpAppendUnicodeStringToFilenameBuffer(&v66.Length, &OriginalName->Length);
     goto LABEL_63;
   }
-  FullPath = LdrpGetFullPath((__m128i *)OriginalName, (__int64)&v66);
+  FullPath = LdrpGetFullPath((__m128i *)OriginalName, &v66);
   appended = FullPath;
   if ( FullPath >= 0 )
   {

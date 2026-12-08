@@ -60,7 +60,7 @@ void __fastcall AlpcpUnlockBlob(ULONG_PTR BugCheckParameter2)
     (*(void (__fastcall **)(ULONG_PTR))(v5 + 24))(BugCheckParameter2);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter2 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter2 - 16));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter2 - 16));
     }
     KeAbPostRelease(BugCheckParameter2 - 16);
     if ( (*(int (__fastcall **)(ULONG_PTR))(v5 + 40))(BugCheckParameter2) >= 0 )
@@ -89,7 +89,7 @@ void __fastcall AlpcpUnlockBlob(ULONG_PTR BugCheckParameter2)
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter2 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter2 - 16));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter2 - 16));
     }
     KeAbPostRelease(BugCheckParameter2 - 16);
   }

@@ -63,7 +63,7 @@ __int64 __fastcall AppCustomizedMenuMap::SetActiveToolForMenuSection(
     (_DWORD)a2);
   SRWExclusiveLock::SRWExclusiveLock((SRWExclusiveLock *)&v27, (RTL_SRWLOCK *)this);
   std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
-    (__int64 *)this + 1,
+    (RTL_SRWLOCK *)this + 1,
     (__int64)&v25,
     &v32);
   v8 = v25;

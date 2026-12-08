@@ -19,84 +19,82 @@
  *     PpmPerfArbitratorApplyProcessorState
  */
 
-void __fastcall KeCheckAndApplyBamQos(__int64 a1)
+void __fastcall KeCheckAndApplyBamQos(struct _KPRCB *a1, __int64 a2)
 {
-  bool v2; // al
-  __int64 v3; // r8
-  int v4; // r15d
-  unsigned int *v5; // rdi
-  __int64 v6; // rsi
-  int v7; // ebp
-  char v8; // r12
-  char v9; // r13
-  unsigned int *v10; // rax
-  __int64 v11; // r14
-  int v12; // ecx
-  bool v13; // zf
-  unsigned int v14; // ecx
-  struct _KPRCB *v15; // rcx
-  unsigned __int32 *v16; // r8
+  bool v3; // al
+  __int64 v4; // r8
+  int v5; // r15d
+  $F7D6C013022E8BE82B7A9D25CD3CB2FF *v6; // rdi
+  __int64 v7; // rsi
+  unsigned int v8; // ebp
+  char v9; // r12
+  char v10; // r13
+  $F7D6C013022E8BE82B7A9D25CD3CB2FF *v11; // rax
+  _PROC_PERF_CONSTRAINT *Constraint; // r14
+  int QosEquivalencyMask; // ecx
+  bool v14; // zf
+  unsigned int PrcbFlagsReserved; // ecx
+  struct _KPRCB *v16; // rcx
+  signed __int32 *v17; // r8
   LARGE_INTEGER PerformanceCounter; // rax
-  unsigned __int64 v18; // r8
-  LARGE_INTEGER v19; // r9
-  unsigned __int64 v20; // rax
-  unsigned __int32 v21; // eax
-  __int64 v22; // rdx
-  unsigned __int32 v23; // ett
+  unsigned __int64 v19; // r8
+  unsigned __int64 QuadPart; // r9
+  unsigned __int64 v21; // rax
+  signed __int32 v22; // eax
+  signed __int32 v23; // ett
   struct _KPRCB *CurrentPrcb; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v26; // eax
-  __int64 v27; // rdx
-  unsigned __int32 v28; // ett
-  bool v29; // [rsp+70h] [rbp+18h]
-  bool v30; // [rsp+78h] [rbp+20h]
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v26; // eax
+  signed __int32 v27; // ett
+  bool v28; // [rsp+70h] [rbp+18h]
+  bool v29; // [rsp+78h] [rbp+20h]
 
   if ( !KeHeteroSystemQos )
   {
     return;
   }
-  v2 = KeDisableInterrupts();
-  v4 = *(unsigned __int8 *)(v3 + 516);
-  v5 = (unsigned int *)(a1 + 236);
-  v6 = *(unsigned __int8 *)(v3 + 516);
-  v30 = v2;
-  if ( v4 != (unsigned __int8)*(_DWORD *)(a1 + 236) )
+  v3 = KeDisableInterrupts();
+  v5 = *(unsigned __int8 *)(v4 + 516);
+  v6 = &a1->236;
+  v7 = *(unsigned __int8 *)(v4 + 516);
+  v29 = v3;
+  if ( v5 != (unsigned __int8)a1->PrcbFlags.PrcbFlags )
   {
-    v7 = *(_DWORD *)(a1 + 236) & 0x100;
-    v8 = 1;
-    v9 = 0;
-    v29 = 0;
-    v10 = (unsigned int *)(a1 + 236);
-    if ( (_DWORD)v6 == *(_DWORD *)(a1 + 35392) )
+    v8 = a1->PrcbFlagsReserved & 0x100;
+    v9 = 1;
+    v10 = 0;
+    v28 = 0;
+    v11 = &a1->236;
+    if ( (_DWORD)v7 == a1->PowerState.RequestedQosClass )
     {
       goto LABEL_15;
     }
-    v11 = *(_QWORD *)(a1 + 35256);
-    if ( v11 && *(_BYTE *)(v11 + 141) )
+    Constraint = a1->PowerState.CheckContext.Constraint;
+    if ( Constraint && Constraint->UseQosUpdateLock )
     {
-      v9 = 1;
-      v29 = KeDisableInterrupts();
-      KxAcquireSpinLock((PKSPIN_LOCK)(v11 + 144));
+      v10 = 1;
+      v28 = KeDisableInterrupts();
+      KxAcquireSpinLock(&Constraint->QosUpdateLock);
     }
-    v12 = *(unsigned __int16 *)(a1 + 35400);
-    if ( !_bittest(&v12, v6) )
+    QosEquivalencyMask = a1->PowerState.QosEquivalencyMask;
+    if ( !_bittest(&QosEquivalencyMask, v7) )
     {
       PerformanceCounter = KeQueryPerformanceCounter(0LL);
-      v18 = PerformanceCounter.QuadPart - *(_QWORD *)(a1 + 35376);
-      v19 = PerformanceCounter;
-      if ( PpmPerfQosHysteresis[7 * v6 + *(int *)(a1 + 35392)]
-        && v18 < *(_QWORD *)(a1 + 35384)
-        && !*(_BYTE *)(a1 + 35342) )
+      v19 = PerformanceCounter.QuadPart - a1->PowerState.LastQosTransitionTime;
+      QuadPart = PerformanceCounter.QuadPart;
+      if ( PpmPerfQosHysteresis[7 * v7 + (int)a1->PowerState.RequestedQosClass]
+        && v19 < a1->PowerState.QosTransitionHysteresis
+        && !a1->PowerState.LongPriorQosPeriod )
       {
-        v8 = 0;
+        v9 = 0;
 LABEL_12:
-        if ( v9 )
+        if ( v10 )
         {
-          KxReleaseSpinLock((volatile signed __int64 *)(v11 + 144));
-          if ( v29 )
+          KxReleaseSpinLock((volatile signed __int64 *)&Constraint->QosUpdateLock);
+          if ( v28 )
           {
             CurrentPrcb = KeGetCurrentPrcb();
-            SchedulerAssist = (unsigned __int32 *)CurrentPrcb->SchedulerAssist;
+            SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
             if ( SchedulerAssist )
             {
               _m_prefetchw(SchedulerAssist);
@@ -104,75 +102,71 @@ LABEL_12:
               do
               {
                 v27 = v26;
-                LODWORD(v27) = v26 & 0xFFDFFFFF;
-                v28 = v26;
-                v26 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v26 & 0xFFDFFFFF, v26);
+                v26 = _InterlockedCompareExchange(SchedulerAssist, v26 & 0xFFDFFFFF, v26);
               }
-              while ( v28 != v26 );
+              while ( v27 != v26 );
               if ( (v26 & 0x200000) != 0 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb, v27, SchedulerAssist);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
             _enable();
           }
         }
-        if ( !v8 )
+        if ( !v9 )
         {
-          *v5 |= 0x100u;
-          v14 = *v5;
+          v6->PrcbFlagsReserved |= 0x100u;
+          PrcbFlagsReserved = v6->PrcbFlagsReserved;
 LABEL_16:
-          if ( (v7 != 0) != ((v14 >> 8) & 1) )
+          if ( (v8 != 0) != ((PrcbFlagsReserved >> 8) & 1) )
           {
             KeUpdatePendingQosRequest(a1);
           }
           goto LABEL_18;
         }
-        v10 = (unsigned int *)(a1 + 236);
+        v11 = &a1->236;
 LABEL_15:
-        v14 = *v5 & 0xFFFFFEFF;
-        *v10 = v14;
+        PrcbFlagsReserved = v6->PrcbFlagsReserved & 0xFFFFFEFF;
+        v11->PrcbFlagsReserved = PrcbFlagsReserved;
         goto LABEL_16;
       }
-      v20 = 2LL * *(_QWORD *)(a1 + 35384);
-      *(LARGE_INTEGER *)(a1 + 35376) = v19;
-      *(_BYTE *)(a1 + 35342) = v18 >= v20;
+      v21 = 2 * a1->PowerState.QosTransitionHysteresis;
+      a1->PowerState.LastQosTransitionTime = QuadPart;
+      a1->PowerState.LongPriorQosPeriod = v19 >= v21;
     }
-    v13 = PpmPerfVmQosSupported == 0;
-    *(_DWORD *)(a1 + 35392) = v6;
-    if ( v13 )
+    v14 = PpmPerfVmQosSupported == 0;
+    a1->PowerState.RequestedQosClass = v7;
+    if ( v14 )
     {
       PpmPerfArbitratorApplyProcessorState(a1, 1u, 0);
     }
     else
     {
-      *(_DWORD *)(a1 + 35396) = v6;
-      PpmHvSetVirtualProcessorQos(a1, v6);
-      PpmEventVpQosChange(a1);
+      a1->PowerState.ResolvedQosClass = v7;
+      PpmHvSetVirtualProcessorQos(a1, v7);
+      PpmEventVpQosChange((__int64)a1);
     }
-    *(_BYTE *)v5 = v4;
+    LOBYTE(v6->PrcbFlags.PrcbFlags) = v5;
     goto LABEL_12;
   }
 LABEL_18:
-  if ( v30 )
+  if ( v29 )
   {
-    v15 = KeGetCurrentPrcb();
-    v16 = (unsigned __int32 *)v15->SchedulerAssist;
-    if ( v16 )
+    v16 = KeGetCurrentPrcb();
+    v17 = (signed __int32 *)v16->SchedulerAssist;
+    if ( v17 )
     {
-      _m_prefetchw(v16);
-      v21 = *v16;
+      _m_prefetchw(v17);
+      v22 = *v17;
       do
       {
-        v22 = v21;
-        LODWORD(v22) = v21 & 0xFFDFFFFF;
-        v23 = v21;
-        v21 = _InterlockedCompareExchange((volatile signed __int32 *)v16, v21 & 0xFFDFFFFF, v21);
+        v23 = v22;
+        v22 = _InterlockedCompareExchange(v17, v22 & 0xFFDFFFFF, v22);
       }
-      while ( v23 != v21 );
-      if ( (v21 & 0x200000) != 0 )
+      while ( v23 != v22 );
+      if ( (v22 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v15, v22, v16);
+        KiRemoveSystemWorkPriorityKick((__int64)v16);
       }
     }
     _enable();

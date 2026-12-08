@@ -19,13 +19,13 @@ __int64 __fastcall IopPopulateCopyWriteWorkerData(
         __int64 a8,
         unsigned int *a9,
         char a10,
-        __int64 a11)
+        LIST_ENTRY *a11)
 {
   __int64 result; // rax
   struct _KTHREAD *v16; // [rsp+30h] [rbp-89h] BYREF
   char v17; // [rsp+3Ah] [rbp-7Fh]
   __int64 v18; // [rsp+40h] [rbp-79h]
-  __int64 v19; // [rsp+48h] [rbp-71h]
+  struct _LIST_ENTRY *v19; // [rsp+48h] [rbp-71h]
   __int64 v20; // [rsp+50h] [rbp-69h]
   __int64 v21; // [rsp+58h] [rbp-61h]
   __int64 v22; // [rsp+60h] [rbp-59h]
@@ -58,7 +58,7 @@ __int64 __fastcall IopPopulateCopyWriteWorkerData(
   result = IopValidateAndGetWriteParameters(&v16, a7, a8, a9, a10);
   if ( (int)result >= 0 )
   {
-    *(_QWORD *)(a11 + 8) = v19;
+    a11->Blink = v19;
     return IopAllocateAndPopulateWriteIrp((__int64)&v16, (IRP **)a11);
   }
   return result;

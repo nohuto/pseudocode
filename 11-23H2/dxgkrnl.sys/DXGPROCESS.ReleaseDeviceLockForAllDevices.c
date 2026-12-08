@@ -10,7 +10,7 @@
 
 void __fastcall DXGPROCESS::ReleaseDeviceLockForAllDevices(struct _KTHREAD **this, struct DXGADAPTER *a2)
 {
-  char *v4; // rax
+  struct _KTHREAD **v4; // rax
   struct _KTHREAD *v5; // rbx
   __int64 Current; // rax
   _QWORD v7[3]; // [rsp+50h] [rbp-18h] BYREF
@@ -29,7 +29,7 @@ void __fastcall DXGPROCESS::ReleaseDeviceLockForAllDevices(struct _KTHREAD **thi
       0LL,
       0LL);
   }
-  v4 = (char *)(this + 40);
+  v4 = this + 40;
   v5 = this[40];
   v7[0] = v4;
   while ( 1 )

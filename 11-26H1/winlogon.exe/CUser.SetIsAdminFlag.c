@@ -10,7 +10,7 @@
 __int64 __fastcall CUser::SetIsAdminFlag(CUser *this)
 {
   DWORD LastError; // ebx
-  CMachine *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   unsigned __int16 v4; // dx
   int v5; // r9d
   NTSTATUS v6; // eax
@@ -40,9 +40,9 @@ __int64 __fastcall CUser::SetIsAdminFlag(CUser *this)
       {
         LastError = RtlNtStatusToDosError(v6);
         v3 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           v4 = 70;
           v5 = v7;
@@ -55,14 +55,14 @@ __int64 __fastcall CUser::SetIsAdminFlag(CUser *this)
   {
     LastError = GetLastError();
     v3 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v4 = 69;
       v5 = LastError;
 LABEL_8:
-      WPP_SF_d(*((_QWORD *)v3 + 2), v4, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v5);
+      WPP_SF_d(v3->Logger, v4, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v5);
     }
   }
 LABEL_16:

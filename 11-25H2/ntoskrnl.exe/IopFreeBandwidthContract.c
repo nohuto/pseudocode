@@ -18,13 +18,13 @@
 __int64 __fastcall IopFreeBandwidthContract(struct _FILE_OBJECT *SiloContext, _QWORD *a2)
 {
   __int64 result; // rax
-  int v4; // edi
+  ULONG v4; // edi
   PDEVICE_OBJECT RelatedDeviceObject; // r14
   IRP *IrpMustSucceed; // rax
   IRP *v7; // rbx
   _KEVENT *p_Event; // rcx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
-  _KEVENT *v10; // rcx
+  KEVENT *v10; // rcx
   LARGE_INTEGER Interval; // [rsp+30h] [rbp-50h] BYREF
   _KEVENT Event; // [rsp+38h] [rbp-48h] BYREF
   __int128 v13; // [rsp+50h] [rbp-30h] BYREF
@@ -42,7 +42,7 @@ __int64 __fastcall IopFreeBandwidthContract(struct _FILE_OBJECT *SiloContext, _Q
     while ( 1 )
     {
       KeInitializeEvent(&Event, SynchronizationEvent, 0);
-      IopResetEvent((__int64)SiloContext);
+      IopResetEvent(SiloContext);
       v15 = 0;
       v14 = 0LL;
       RelatedDeviceObject = IoGetRelatedDeviceObject(SiloContext);

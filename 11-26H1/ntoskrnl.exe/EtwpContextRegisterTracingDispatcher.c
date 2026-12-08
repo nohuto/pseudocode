@@ -14,7 +14,6 @@ void __fastcall EtwpContextRegisterTracingDispatcher(int *a1, unsigned int *a2, 
 {
   struct _KTHREAD *CurrentThread; // rbx
   unsigned __int8 EffectiveIrql; // al
-  unsigned int v9; // r8d
 
   CurrentThread = a3;
   if ( !a3 )
@@ -30,16 +29,14 @@ void __fastcall EtwpContextRegisterTracingDispatcher(int *a1, unsigned int *a2, 
     }
     else
     {
-      v9 = a2[1];
-      LOBYTE(v9) = EffectiveIrql;
       EtwpQueueApc(
-        (_DWORD)a1 + 1088,
-        (_DWORD)CurrentThread,
-        v9,
-        (unsigned int)EtwpContextRegisterTracingApc,
-        (__int64)xHalTimerWatchdogStop,
-        a2[1],
-        *a2,
+        (unsigned int **)a1 + 136,
+        CurrentThread,
+        EffectiveIrql,
+        (unsigned int *)EtwpContextRegisterTracingApc,
+        (unsigned int *)xHalTimerWatchdogStop,
+        (unsigned int *)a2[1],
+        (unsigned int *)*a2,
         0LL);
     }
   }

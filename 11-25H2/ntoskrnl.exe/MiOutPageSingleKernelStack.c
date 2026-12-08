@@ -50,7 +50,7 @@ void __fastcall MiOutPageSingleKernelStack(__int64 a1, _QWORD *a2, __int64 a3)
   unsigned __int64 v26; // [rsp+20h] [rbp-88h]
   unsigned __int64 v27; // [rsp+28h] [rbp-80h]
   unsigned __int64 v28; // [rsp+30h] [rbp-78h]
-  char *v29; // [rsp+40h] [rbp-68h]
+  _KPROCESS *v29; // [rsp+40h] [rbp-68h]
   unsigned __int64 v30; // [rsp+48h] [rbp-60h]
   __int64 DemandZeroPte; // [rsp+50h] [rbp-58h]
   unsigned __int64 v32; // [rsp+58h] [rbp-50h]
@@ -82,8 +82,8 @@ void __fastcall MiOutPageSingleKernelStack(__int64 a1, _QWORD *a2, __int64 a3)
   }
   v15 = v7 + (v8 & (v5 >> 9));
   v30 = (v8 & (v27 >> 9)) + v7;
-  v29 = MiVaToFlushVm(v4);
-  v34 = MiLockWorkingSetShared((__int64)v29);
+  v29 = (_KPROCESS *)MiVaToFlushVm(v4);
+  v34 = MiLockWorkingSetShared(v29);
   MiLockNestedPageTable((__int64)v29, v15);
   if ( v15 != v30 )
   {

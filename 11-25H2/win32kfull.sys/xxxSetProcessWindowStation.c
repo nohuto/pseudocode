@@ -44,7 +44,7 @@ __int64 __fastcall xxxSetProcessWindowStation(HANDLE SourceHandle, __int64 a2, _
   _OBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+40h] [rbp-40h] BYREF
   PVOID Object; // [rsp+48h] [rbp-38h] BYREF
   HANDLE TargetHandle; // [rsp+50h] [rbp-30h] BYREF
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+58h] [rbp-28h] BYREF
+  RECT BugCheckParameter3; // [rsp+58h] [rbp-28h] BYREF
   _QWORD v36[3]; // [rsp+68h] [rbp-18h] BYREF
   PVOID v37; // [rsp+C8h] [rbp+48h] BYREF
 
@@ -99,9 +99,9 @@ LABEL_47:
           }
           else
           {
-            Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v20);
+            Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v20);
             xxxDisownClipboard(*(struct tagWND **)(*(_QWORD *)(v11 + 664) + 112LL));
-            Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v23);
+            Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v23);
           }
         }
         v24 = *(_QWORD *)(v11 + 664) + 96LL;

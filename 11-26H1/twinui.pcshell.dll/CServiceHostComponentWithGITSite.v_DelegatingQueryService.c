@@ -20,7 +20,7 @@ __int64 __fastcall CServiceHostComponentWithGITSite::v_DelegatingQueryService(
   __int64 v10; // [rsp+50h] [rbp+8h] BYREF
   __int64 v11; // [rsp+68h] [rbp+20h] BYREF
 
-  v7 = (int (__fastcall ***)(_QWORD, GUID *, __int64 *))*CWRLObjectWithGITSite::SiteUnk((__int64)this - 40, &v11);
+  v7 = (int (__fastcall ***)(_QWORD, GUID *, __int64 *))*CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 5, &v11);
   *a4 = 0LL;
   v8 = -2147467263;
   v10 = 0LL;

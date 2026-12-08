@@ -26,7 +26,7 @@ void __fastcall NtfsIoPerfWriteIoSummaryToEventLog(__int64 a1, __int64 a2)
   const wchar_t *v10; // r10
   const wchar_t *v11; // r11
   unsigned __int16 v12; // r12
-  unsigned __int16 v13; // bx
+  __int64 v13; // rbx
   int v14; // ecx
   int v15; // ecx
   _QWORD *v16; // r8
@@ -34,9 +34,9 @@ void __fastcall NtfsIoPerfWriteIoSummaryToEventLog(__int64 a1, __int64 a2)
   const wchar_t *v18; // r11
   const wchar_t *v19; // rbx
   unsigned __int16 v20; // r13
-  unsigned __int16 v21; // di
-  unsigned __int16 v22; // r14
-  unsigned __int16 v23; // r15
+  __int64 v21; // rdi
+  __int64 v22; // r14
+  __int64 v23; // r15
   __int64 v24; // r12
   int v25; // ecx
   _QWORD *v26; // r10
@@ -44,8 +44,8 @@ void __fastcall NtfsIoPerfWriteIoSummaryToEventLog(__int64 a1, __int64 a2)
   const wchar_t *v28; // rbx
   const wchar_t *v29; // rdi
   unsigned __int16 v30; // si
-  unsigned __int16 v31; // r15
-  unsigned __int16 v32; // r12
+  __int64 v31; // r15
+  __int64 v32; // r12
   unsigned __int16 v33; // [rsp+60h] [rbp-C08h]
   unsigned __int16 v34; // [rsp+70h] [rbp-BF8h]
   __int64 v35; // [rsp+1E0h] [rbp-A88h]
@@ -70,7 +70,7 @@ void __fastcall NtfsIoPerfWriteIoSummaryToEventLog(__int64 a1, __int64 a2)
   v43 = a2;
   *(_OWORD *)P = 0LL;
   v39[0] = 0;
-  NtfsRepairGetVolumeId(a1, a2, 1, (__int64)P, v39);
+  NtfsRepairGetVolumeId(a1, a2, 1, (UNICODE_STRING *)P, v39);
   IoPerfPrintTimeInterval(qword_1C00AC8B8, 2u, v49);
   IoPerfPrintLatencyLevels(v51);
   NtfsIoPerfWriteVcbSummaryToEventLog(v2, (__int64)P, v49);

@@ -190,7 +190,7 @@ void __fastcall SnapAccessibilityHelpers::HandleWinShiftHotKeyNarratorAnnounceme
             *((_QWORD *)a1 + 19) = 0LL;
             if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                         (__int64)(a1 + 136),
-                        &_ImageBase,
+                        (HMODULE)&_ImageBase,
                         ResourceForRegion) >= 0 )
             {
               SnapAccessibilityHelpers::RaiseSnapHotkeyResultsUiaNotification((const OLECHAR **)a1 + 17);

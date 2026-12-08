@@ -67,7 +67,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     *v6 = 0LL;
     if ( v7 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+      (*(void (__fastcall **)(__int64, struct IServiceProvider *, _QWORD))(*(_QWORD *)v7 + 16LL))(v7, a2, a3);
     }
     v8 = ((__int64 (__fastcall *)(struct IServiceProvider *, void *, GUID *, __int64 *))QueryService)(
            a2,
@@ -104,7 +104,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     v11 = a2->lpVtbl->QueryService;
     if ( *((_QWORD *)v4 + 13) )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v4 + 13);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v4 + 13);
     }
     v12 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, char *))v11)(
             a2,
@@ -218,7 +218,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     *((_QWORD *)v4 + 52) = 0LL;
     if ( v22 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);
+      (*(void (__fastcall **)(__int64, struct IServiceProvider *, _QWORD))(*(_QWORD *)v22 + 16LL))(v22, a2, a3);
     }
     if ( ((int (__fastcall *)(struct IServiceProvider *, SID *, GUID *, char *))v20)(
            a2,

@@ -21,7 +21,7 @@ char __fastcall Ndis::BindStack::ReadV2InterfaceBindings(Ndis::BindStack *this, 
   wchar_t v9[256]; // [rsp+40h] [rbp-218h] BYREF
 
   Handle[0] = 0LL;
-  netsetupBuildObjectPath(2, (__int64)a2, 0, 2, v9);
+  netsetupBuildObjectPath(2, (struct _GUID *)a2, 0, 2, v9);
   if ( (int)KRegKey::Open((KRegKey *)Handle, 1u, v9, 0LL) >= 0
     && ((ValueBlob__lambda_cf61730e764cafb5fbe53142b0d3259b = KRegKey::QueryValueBlob__lambda_cf61730e764cafb5fbe53142b0d3259b___(
                                                                 Handle,

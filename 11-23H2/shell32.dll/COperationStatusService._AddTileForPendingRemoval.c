@@ -31,7 +31,7 @@ __int64 __fastcall COperationStatusService::_AddTileForPendingRemoval(
   {
     v7 = (_QWORD *)((char *)this + 176);
 LABEL_10:
-    ATL::CComPtr<IOperationStatusTilePriv>::CComPtr<IOperationStatusTilePriv>(&v13, (__int64)a2);
+    ATL::CComPtr<IOperationStatusTilePriv>::CComPtr<IOperationStatusTilePriv>(&v13, a2);
     v4 = 0;
     v9 = v7[1];
     if ( v9 != v7[3]

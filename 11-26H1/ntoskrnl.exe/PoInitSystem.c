@@ -724,7 +724,7 @@ LABEL_72:
   TimebrokerServiceSid = PpmEventInitialize();
   if ( TimebrokerServiceSid >= 0 )
   {
-    KeRegisterProcessorChangeCallback(PopNewProcessorCallback, 0LL, 0);
+    KeRegisterProcessorChangeCallback((PPROCESSOR_CALLBACK_FUNCTION)PopNewProcessorCallback, 0LL, 0);
     PpmAcquireLock((struct _KTHREAD **)&PpmPerfPolicyLock);
     PopInitializeHeteroProcessors(1, 0);
     PpmReleaseLock(&PpmPerfPolicyLock);

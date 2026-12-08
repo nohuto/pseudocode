@@ -392,12 +392,12 @@ LABEL_65:
     v64 = 0LL;
     v65 = 0LL;
     v66 = 0LL;
-    Resource = FindResourceExW(&_ImageBase, (LPCWSTR)6, (LPCWSTR)(((unsigned __int64)v34 >> 4) + 1), 0);
+    Resource = FindResourceExW((HMODULE)&_ImageBase, (LPCWSTR)6, (LPCWSTR)(((unsigned __int64)v34 >> 4) + 1), 0);
     if ( !Resource )
     {
       goto LABEL_104;
     }
-    v37 = LoadResource(&_ImageBase, Resource);
+    v37 = LoadResource((HMODULE)&_ImageBase, Resource);
     if ( !v37 )
     {
       goto LABEL_104;

@@ -66,7 +66,7 @@ __int64 __fastcall BiBindEfiEntries(HANDLE BcdStoreHandle, const GUID **a2)
         if ( (v7 & 4) == 0 )
         {
           v12 = 0x101FFFFF00000001LL;
-          KeyName = BiCreateObject((__int64)BcdStoreHandle, 0LL, (unsigned int *)&v12, 1LL, &v11);
+          KeyName = BiCreateObject((__int64)BcdStoreHandle, 0LL, (PBCD_OBJECT_DESCRIPTION)&v12, 1LL, &v11);
           if ( KeyName >= 0 )
           {
             KeyName = BiGetKeyName(v11, &SourceString);

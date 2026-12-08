@@ -377,7 +377,7 @@ LABEL_26:
   }
   v28 = *(_QWORD *)(*(_QWORD *)a2 + 4216LL);
   _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)a2 + 4256LL), 3u);
-  NvmeControllerReclaimExtendedCommand(a1, a2);
+  NvmeControllerReclaimExtendedCommand(a1, (_IRP *)a2);
   ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v28 + 120));
   v11 = StorEtwLoggingEnabled == 0;
   *(_BYTE *)(v16 + 141) = -84;

@@ -58,11 +58,11 @@
 
 __int64 __fastcall CmDeleteKey(_QWORD *a1)
 {
-  _QWORD *v1; // r14
+  struct _FILE_OBJECT *v1; // r14
   char v2; // r15
   char v3; // r12
   _QWORD *v4; // r13
-  ULONG_PTR v5; // rsi
+  ULONG_PTR DeviceObject; // rsi
   char v6; // dl
   int started; // edi
   __int16 v8; // r12
@@ -112,14 +112,14 @@ __int64 __fastcall CmDeleteKey(_QWORD *a1)
   _QWORD v53[2]; // [rsp+F0h] [rbp-18h] BYREF
   unsigned __int64 KeyNodeForKcb; // [rsp+100h] [rbp-8h]
   _QWORD *v55; // [rsp+108h] [rbp+0h]
-  _QWORD *v56; // [rsp+110h] [rbp+8h]
+  struct _FILE_OBJECT *v56; // [rsp+110h] [rbp+8h]
   _KAPC_STATE ApcState; // [rsp+118h] [rbp+10h] BYREF
 
-  v56 = a1;
+  v56 = (struct _FILE_OBJECT *)a1;
   v45 = 0LL;
   v40 = 0LL;
   *((_QWORD *)&v46 + 1) = &v46;
-  v1 = a1;
+  v1 = (struct _FILE_OBJECT *)a1;
   v44 = 0LL;
   *(_QWORD *)&v46 = &v46;
   v37 = 0;
@@ -129,7 +129,7 @@ __int64 __fastcall CmDeleteKey(_QWORD *a1)
   v35 = 0;
   v4 = 0LL;
   v41 = 0LL;
-  v5 = 0LL;
+  DeviceObject = 0LL;
   v42 = 0LL;
   WORD1(v42) = -1;
   v48 = 0LL;
@@ -167,30 +167,30 @@ __int64 __fastcall CmDeleteKey(_QWORD *a1)
     {
       CmpLockRegistry();
     }
-    v5 = v1[1];
+    DeviceObject = (ULONG_PTR)v1->DeviceObject;
     v6 = 1;
-    if ( (*(_DWORD *)(*(_QWORD *)(v5 + 32) + 160LL) & 0x100000) != 0 )
+    if ( (*(_DWORD *)(*(_QWORD *)(DeviceObject + 32) + 160LL) & 0x100000) != 0 )
     {
       started = -1073741790;
       goto LABEL_85;
     }
-    if ( !*(_QWORD *)(v5 + 72) )
+    if ( !*(_QWORD *)(DeviceObject + 72) )
     {
       started = -1073741535;
 LABEL_85:
       v26 = 1;
       goto LABEL_83;
     }
-    if ( *(_WORD *)(v5 + 66) )
+    if ( *(_WORD *)(DeviceObject + 66) )
     {
       break;
     }
-    started = CmpStartKcbStackForTopLayerKcb((__int64)&v48, v5);
+    started = CmpStartKcbStackForTopLayerKcb((__int64)&v48, DeviceObject);
     if ( started < 0 )
     {
       goto LABEL_81;
     }
-    started = CmpStartKcbStackForTopLayerKcb((__int64)&v42, *(_QWORD *)(v5 + 72));
+    started = CmpStartKcbStackForTopLayerKcb((__int64)&v42, *(_QWORD *)(DeviceObject + 72));
     if ( started < 0 )
     {
       goto LABEL_81;
@@ -198,7 +198,7 @@ LABEL_85:
     started = 0;
     if ( !v2 )
     {
-      CmpLockHashEntryExclusiveByKcb(v5);
+      CmpLockHashEntryExclusiveByKcb(DeviceObject);
       LOBYTE(v35) = 1;
       CmpLockKcbStackTopExclusiveRestShared((__int64)&v42);
       v8 = WORD1(v48);
@@ -228,11 +228,11 @@ LABEL_85:
       v1 = v56;
       v3 = 1;
     }
-    if ( CmpIsKeyDeletedForKeyBody((__int64)v1, 0LL) )
+    if ( CmpIsKeyDeletedForKeyBody(v1, 0LL) )
     {
       goto LABEL_81;
     }
-    if ( !v1[7] && !v1[8] )
+    if ( !*(_QWORD *)&v1->FinalStatus && !v1->RelatedFileObject )
     {
       v13 = v47;
       goto LABEL_25;
@@ -242,14 +242,14 @@ LABEL_85:
     {
       goto LABEL_81;
     }
-    if ( (*(_DWORD *)(*(_QWORD *)(v5 + 32) + 160LL) & 2) != 0 )
+    if ( (*(_DWORD *)(*(_QWORD *)(DeviceObject + 32) + 160LL) & 2) != 0 )
     {
       started = -1072103423;
       goto LABEL_81;
     }
     v13 = v47;
     started = 0;
-    if ( CmpIsKeyDeletedForKeyBody((__int64)v1, (__int64)v47) )
+    if ( CmpIsKeyDeletedForKeyBody(v1, (__int64)v47) )
     {
       UnitOfWork = 0LL;
       goto LABEL_49;
@@ -257,7 +257,7 @@ LABEL_85:
     if ( v13 )
     {
 LABEL_26:
-      v15 = *(_QWORD *)(v5 + 240);
+      v15 = *(_QWORD *)(DeviceObject + 240);
       if ( v15 && !CmEqualTrans((__int64)v13, v15) )
       {
         started = -1073741535;
@@ -271,21 +271,21 @@ LABEL_26:
           started = -1073741670;
           goto LABEL_49;
         }
-        CmpTransEnlistUowInKcb(UnitOfWork, *(_QWORD *)(v5 + 72));
+        CmpTransEnlistUowInKcb(UnitOfWork, *(_QWORD *)(DeviceObject + 72));
         started = CmpTransEnlistUowInCmTrans(UnitOfWork, (__int64)v13);
         if ( started < 0 )
         {
           goto LABEL_49;
         }
-        CmpTransEnlistUowInKcb(v4, v5);
+        CmpTransEnlistUowInKcb(v4, DeviceObject);
         started = CmpTransEnlistUowInCmTrans(v4, (__int64)v13);
         if ( started < 0 )
         {
           goto LABEL_49;
         }
-        if ( !CmpLockIXLockIntent((unsigned int *)(*(_QWORD *)(v5 + 72) + 248LL), (__int64)UnitOfWork)
-          || !CmpLockIXLockExclusive(v5 + 248, v4, 0)
-          || !CmpLockIXLockExclusive(v5 + 264, v4, 1) )
+        if ( !CmpLockIXLockIntent((unsigned int *)(*(_QWORD *)(DeviceObject + 72) + 248LL), (__int64)UnitOfWork)
+          || !CmpLockIXLockExclusive(DeviceObject + 248, v4, 0)
+          || !CmpLockIXLockExclusive(DeviceObject + 264, v4, 1) )
         {
           started = -1072103423;
           goto LABEL_49;
@@ -293,17 +293,18 @@ LABEL_26:
 LABEL_32:
         if ( !HIBYTE(v35) )
         {
-          HvLockHiveFlusherShared(*(_QWORD *)(v5 + 32));
+          HvLockHiveFlusherShared(*(_QWORD *)(DeviceObject + 32));
           v36 = 1;
         }
-        KeyNodeForKcb = CmpGetKeyNodeForKcb(v5, (unsigned int *)&v45, 1);
+        KeyNodeForKcb = CmpGetKeyNodeForKcb(DeviceObject, (unsigned int *)&v45, 1);
         v19 = KeyNodeForKcb;
-        if ( (unsigned int)CmGetVisibleSubkeyCount(v5, KeyNodeForKcb, (__int64)v13) || (*(_BYTE *)(v19 + 2) & 8) != 0 )
+        if ( (unsigned int)CmGetVisibleSubkeyCount(DeviceObject, KeyNodeForKcb, (__int64)v13)
+          || (*(_BYTE *)(v19 + 2) & 8) != 0 )
         {
           started = -1073741535;
           goto LABEL_49;
         }
-        v20 = *(_QWORD *)(v5 + 32);
+        v20 = *(_QWORD *)(DeviceObject + 32);
         if ( (*(_BYTE *)(v20 + 140) & 1) != 0 )
         {
           HvpReleaseCellFlat(v20, (__int64)&v45);
@@ -316,10 +317,10 @@ LABEL_32:
         if ( v13 )
         {
           *((_DWORD *)UnitOfWork + 17) = 3;
-          UnitOfWork[11] = v5;
+          UnitOfWork[11] = DeviceObject;
           *((_DWORD *)v4 + 17) = 2;
           v4[10] = UnitOfWork;
-          HvUnlockHiveFlusherShared(*(_QWORD *)(v5 + 32));
+          HvUnlockHiveFlusherShared(*(_QWORD *)(DeviceObject + 32));
           LODWORD(v13) = 0;
           v36 = 0;
           started = CmAddLogForAction((__int64)v4, 1u);
@@ -347,7 +348,7 @@ LABEL_32:
         }
         else
         {
-          v21 = *(_QWORD *)(v5 + 192);
+          v21 = *(_QWORD *)(DeviceObject + 192);
           if ( !v21 || *(_QWORD *)(v21 + 32) == v21 + 32 )
           {
             v22 = SWORD1(v42) < 2;
@@ -365,19 +366,19 @@ LABEL_32:
             {
               CmpReportNotifyHelper((__int64)&v42, CmpMasterHive, 0LL, 1, &v46);
             }
-            started = CmpFreeKeyByCell(*(_QWORD *)(v5 + 32), *(unsigned int *)(v5 + 40), 1);
+            started = CmpFreeKeyByCell(*(_QWORD *)(DeviceObject + 32), *(unsigned int *)(DeviceObject + 40), 1);
             if ( started < 0 )
             {
               goto LABEL_49;
             }
-            CmpFlushNotifiesOnKeyBodyList(v5, 8LL, (__int64)&v41, 0);
-            CmpCleanUpSubKeyInfo(*(_QWORD *)(v5 + 72), 1);
-            v24 = CmpGetKeyNodeForKcb(*(_QWORD *)(v5 + 72), (unsigned int *)&v40, 1);
-            *(_WORD *)(*(_QWORD *)(v5 + 72) + 176LL) = *(_WORD *)(v24 + 52);
-            ++*(_QWORD *)(*(_QWORD *)(v5 + 72) + 304LL);
+            CmpFlushNotifiesOnKeyBodyList(DeviceObject, 8LL, (__int64)&v41, 0);
+            CmpCleanUpSubKeyInfo(*(_QWORD *)(DeviceObject + 72), 1);
+            v24 = CmpGetKeyNodeForKcb(*(_QWORD *)(DeviceObject + 72), (unsigned int *)&v40, 1);
+            *(_WORD *)(*(_QWORD *)(DeviceObject + 72) + 176LL) = *(_WORD *)(v24 + 52);
+            ++*(_QWORD *)(*(_QWORD *)(DeviceObject + 72) + 304LL);
             *(_QWORD *)(v24 + 4) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-            *(_QWORD *)(*(_QWORD *)(v5 + 72) + 168LL) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-            v25 = *(_QWORD *)(*(_QWORD *)(v5 + 72) + 32LL);
+            *(_QWORD *)(*(_QWORD *)(DeviceObject + 72) + 168LL) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+            v25 = *(_QWORD *)(*(_QWORD *)(DeviceObject + 72) + 32LL);
             if ( (*(_BYTE *)(v25 + 140) & 1) != 0 )
             {
               HvpReleaseCellFlat(v25, (__int64)&v40);
@@ -386,31 +387,31 @@ LABEL_32:
             {
               HvpReleaseCellPaged(v25, (unsigned int *)&v40);
             }
-            CmpMarkKeyUnbacked(v5, (__int64)&v41);
-            CmpDiscardKcb(v5);
+            CmpMarkKeyUnbacked(DeviceObject, (__int64)&v41);
+            CmpDiscardKcb(DeviceObject);
           }
           else
           {
-            started = CmpPrepareDiscardAndReplaceKcbAndUnbackedHigherLayers(v5, (__int64)&v50);
+            started = CmpPrepareDiscardAndReplaceKcbAndUnbackedHigherLayers(DeviceObject, (__int64)&v50);
             if ( started < 0 )
             {
               goto LABEL_49;
             }
             CmpReportNotifyForKcbStack((__int64)&v42, 0LL, 1, &v46);
-            started = CmpFreeKeyByCell(*(_QWORD *)(v5 + 32), *(unsigned int *)(v5 + 40), 1);
+            started = CmpFreeKeyByCell(*(_QWORD *)(DeviceObject + 32), *(unsigned int *)(DeviceObject + 40), 1);
             if ( started < 0 )
             {
               goto LABEL_49;
             }
-            CmpFlushNotifiesOnAllUnbackedHigherLayerKcbs(v5, v32, (__int64)&v41, 1);
-            CmpFlushNotifiesOnKeyBodyList(v5, 8LL, (__int64)&v41, 0);
-            CmpCleanUpSubKeyInfo(*(_QWORD *)(v5 + 72), 1);
-            v33 = CmpGetKeyNodeForKcb(*(_QWORD *)(v5 + 72), (unsigned int *)&v40, 1);
-            *(_WORD *)(*(_QWORD *)(v5 + 72) + 176LL) = *(_WORD *)(v33 + 52);
-            ++*(_QWORD *)(*(_QWORD *)(v5 + 72) + 304LL);
+            CmpFlushNotifiesOnAllUnbackedHigherLayerKcbs(DeviceObject, v32, (__int64)&v41, 1);
+            CmpFlushNotifiesOnKeyBodyList(DeviceObject, 8LL, (__int64)&v41, 0);
+            CmpCleanUpSubKeyInfo(*(_QWORD *)(DeviceObject + 72), 1);
+            v33 = CmpGetKeyNodeForKcb(*(_QWORD *)(DeviceObject + 72), (unsigned int *)&v40, 1);
+            *(_WORD *)(*(_QWORD *)(DeviceObject + 72) + 176LL) = *(_WORD *)(v33 + 52);
+            ++*(_QWORD *)(*(_QWORD *)(DeviceObject + 72) + 304LL);
             *(_QWORD *)(v33 + 4) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-            *(_QWORD *)(*(_QWORD *)(v5 + 72) + 168LL) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-            v34 = *(_QWORD *)(*(_QWORD *)(v5 + 72) + 32LL);
+            *(_QWORD *)(*(_QWORD *)(DeviceObject + 72) + 168LL) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+            v34 = *(_QWORD *)(*(_QWORD *)(DeviceObject + 72) + 32LL);
             if ( (*(_BYTE *)(v34 + 140) & 1) != 0 )
             {
               HvpReleaseCellFlat(v34, (__int64)&v40);
@@ -419,8 +420,8 @@ LABEL_32:
             {
               HvpReleaseCellPaged(v34, (unsigned int *)&v40);
             }
-            CmpMarkKeyUnbacked(v5, (__int64)&v41);
-            CmpCommitDiscardAndReplaceKcbAndUnbackedHigherLayers(v5, (__int64)&v50, (__int64)&v41);
+            CmpMarkKeyUnbacked(DeviceObject, (__int64)&v41);
+            CmpCommitDiscardAndReplaceKcbAndUnbackedHigherLayers(DeviceObject, (__int64)&v50, (__int64)&v41);
           }
         }
         started = (int)v13;
@@ -429,7 +430,7 @@ LABEL_49:
         v6 = 1;
         goto LABEL_50;
       }
-      v16 = (unsigned int *)(*(_QWORD *)(v5 + 72) + 248LL);
+      v16 = (unsigned int *)(*(_QWORD *)(DeviceObject + 72) + 248LL);
       if ( (*v16 & 0x80000000) != 0 )
       {
         v26 = 0;
@@ -446,7 +447,7 @@ LABEL_49:
         }
         if ( (_BYTE)v35 )
         {
-          CmpUnlockHashEntryByKcb(v5);
+          CmpUnlockHashEntryByKcb(DeviceObject);
           LOBYTE(v35) = 0;
         }
         CmpDrainDelayDerefContext(&v41, 0);
@@ -459,11 +460,11 @@ LABEL_49:
       }
       else
       {
-        v17 = (unsigned int *)(v5 + 248);
-        if ( !*(_DWORD *)(v5 + 248) )
+        v17 = (unsigned int *)(DeviceObject + 248);
+        if ( !*(_DWORD *)(DeviceObject + 248) )
         {
-          v17 = (unsigned int *)(v5 + 264);
-          if ( !*(_DWORD *)(v5 + 264) )
+          v17 = (unsigned int *)(DeviceObject + 264);
+          if ( !*(_DWORD *)(DeviceObject + 264) )
           {
             UnitOfWork = P;
             goto LABEL_32;
@@ -483,7 +484,7 @@ LABEL_49:
         }
         if ( (_BYTE)v35 )
         {
-          CmpUnlockHashEntryByKcb(v5);
+          CmpUnlockHashEntryByKcb(DeviceObject);
           LOBYTE(v35) = 0;
         }
         CmpDrainDelayDerefContext(&v41, 0);
@@ -499,7 +500,7 @@ LABEL_49:
     else
     {
 LABEL_25:
-      v14 = *(_QWORD *)(v5 + 192);
+      v14 = *(_QWORD *)(DeviceObject + 192);
       if ( !v14 || *(_QWORD *)(v14 + 32) == v14 + 32 || HIBYTE(v35) )
       {
         goto LABEL_26;
@@ -508,7 +509,7 @@ LABEL_25:
       CmpUnlockKcbStack((__int64)&v48);
       CmpUnlockKcbStack((__int64)&v42);
       v3 = 0;
-      CmpUnlockHashEntryByKcb(v5);
+      CmpUnlockHashEntryByKcb(DeviceObject);
       v35 = 256;
       CmpCleanupKcbStack((__int64)&v48);
       v48 = 0LL;
@@ -550,7 +551,7 @@ LABEL_50:
   }
   if ( KeyNodeForKcb )
   {
-    v31 = *(_QWORD *)(v5 + 32);
+    v31 = *(_QWORD *)(DeviceObject + 32);
     if ( (*(_BYTE *)(v31 + 140) & 1) != 0 )
     {
       HvpReleaseCellFlat(v31, (__int64)&v45);
@@ -562,7 +563,7 @@ LABEL_50:
   }
   if ( v36 )
   {
-    HvUnlockHiveFlusherShared(*(_QWORD *)(v5 + 32));
+    HvUnlockHiveFlusherShared(*(_QWORD *)(DeviceObject + 32));
   }
   if ( v4 )
   {
@@ -581,7 +582,7 @@ LABEL_50:
   }
   if ( (_BYTE)v35 )
   {
-    CmpUnlockHashEntryByKcb(v5);
+    CmpUnlockHashEntryByKcb(DeviceObject);
   }
   if ( Privileges[1] )
   {

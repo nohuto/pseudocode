@@ -36,7 +36,7 @@ __int64 __fastcall ndisPnPAddDevice(struct _DRIVER_OBJECT *a1, struct _DEVICE_OB
   char v12; // bl
   __int64 v13; // rcx
   __int64 v14; // r8
-  LOGICAL CheckStamp[2]; // [rsp+30h] [rbp-A9h]
+  __int64 CheckStamp; // [rsp+30h] [rbp-A9h]
   bool v16; // [rsp+40h] [rbp-99h] BYREF
   bool v17; // [rsp+41h] [rbp-98h] BYREF
   HANDLE Handle; // [rsp+48h] [rbp-91h] BYREF
@@ -219,7 +219,7 @@ LABEL_5:
 LABEL_39:
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      CheckStamp[0] = updated;
+      LODWORD(CheckStamp) = updated;
       WPP_RECORDER_SF_qL(
         WPP_GLOBAL_Control->AutoLogContext,
         4u,
@@ -227,7 +227,7 @@ LABEL_39:
         0x40u,
         (LPGUID)&WPP_65f0b2bb198f31f51fc888d16a8574c1_Traceguids,
         a2,
-        *(_QWORD *)CheckStamp);
+        CheckStamp);
     }
     return (unsigned int)updated;
   }

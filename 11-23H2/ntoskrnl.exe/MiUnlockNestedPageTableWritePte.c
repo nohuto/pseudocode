@@ -99,7 +99,7 @@ LABEL_9:
     }
     if ( !a4 )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -116,7 +116,7 @@ LABEL_9:
           SchedulerAssist[5] &= v15;
           if ( v16 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

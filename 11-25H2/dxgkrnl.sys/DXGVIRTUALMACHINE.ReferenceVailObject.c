@@ -14,7 +14,7 @@
 
 struct DXGVAILOBJECT *__fastcall DXGVIRTUALMACHINE::ReferenceVailObject(struct _KTHREAD **this)
 {
-  __int64 v1; // rbx
+  struct DXGVAILOBJECT *v1; // rbx
   DxgkCompositionObject *v3; // rcx
 
   v1 = 0LL;
@@ -39,5 +39,5 @@ struct DXGVAILOBJECT *__fastcall DXGVIRTUALMACHINE::ReferenceVailObject(struct _
     DxgkCompositionObject::AddRef(v3);
     return this[41];
   }
-  return (struct DXGVAILOBJECT *)v1;
+  return v1;
 }

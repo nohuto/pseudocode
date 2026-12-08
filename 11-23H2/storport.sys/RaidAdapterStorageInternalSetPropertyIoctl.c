@@ -87,11 +87,11 @@ LABEL_25:
                   a2->IoStatus.Information = 0LL;
                   return RaidCompleteRequestEx(a2, 0, v6);
                 }
-                v17 = StorSetMFNDMigrationQoS(a1, (__int64)a2, &Length);
+                v17 = StorSetMFNDMigrationQoS(a1, a2, &Length);
               }
               else
               {
-                v17 = StorSetMFNDChildPFCommandPermission(a1, (__int64)a2, &Length);
+                v17 = StorSetMFNDChildPFCommandPermission(a1, a2, &Length);
               }
             }
             else
@@ -111,7 +111,7 @@ LABEL_25:
       }
       else
       {
-        v17 = StorSetMFNDOperationInfo(a1, (__int64)a2, &Length);
+        v17 = StorSetMFNDOperationInfo(a1, a2, &Length);
       }
       v6 = v17;
       a2->IoStatus.Information = Length;

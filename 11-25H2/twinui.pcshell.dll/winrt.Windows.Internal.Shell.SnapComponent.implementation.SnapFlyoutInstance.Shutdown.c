@@ -32,7 +32,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
   struct IInspectable v10; // [rsp+50h] [rbp+10h] BYREF
   struct IInspectable v11; // [rsp+58h] [rbp+18h] BYREF
-  __int64 v12; // [rsp+60h] [rbp+20h] BYREF
+  RECT v12; // [rsp+60h] [rbp+20h] BYREF
 
   SnapFlyoutTelemetry::SnapFlyoutInstance_Shutdown<unsigned int &>((int *)this + 80);
   if ( !*((_BYTE *)this + 340) )
@@ -57,7 +57,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
     else
     {
       v4 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-             (__int64 *)this + 36,
+             (RTL_SRWLOCK *)this + 36,
              &v12);
       winrt::Windows::UI::Xaml::Controls::Primitives::FlyoutBase::GetAttachedFlyout(
         (const struct winrt::Windows::UI::Xaml::FrameworkElement *)&v11,

@@ -27,69 +27,63 @@
 __int64 __fastcall PciRootPmeEventDispatcherRegisterEvent(__int64 a1, int a2, __int64 a3)
 {
   __int64 v3; // r13
-  unsigned int v6; // ebp
-  char v7; // r14
-  __int64 v8; // r15
-  __int64 v9; // r14
-  __int64 v10; // rdx
-  NTSTATUS v11; // esi
-  __int64 (__fastcall *v12)(__int64, __int64); // rax
-  int v13; // edx
-  __int64 v14; // rcx
-  __int64 **v15; // rdx
-  __int64 *v16; // rax
-  _IO_REMOVE_LOCK *v17; // rbx
-  USHORT v19; // r9
+  char v6; // r14
+  __int64 v7; // r15
+  __int64 v8; // r14
+  __int64 v9; // rdx
+  NTSTATUS v10; // esi
+  __int64 (__fastcall *v11)(__int64, __int64); // rax
+  int v12; // edx
+  __int64 v13; // rcx
+  __int64 **v14; // rdx
+  __int64 *v15; // rax
+  _IO_REMOVE_LOCK *v16; // rbx
+  USHORT v18; // r9
   ULONG RemlockSize; // [rsp+20h] [rbp-68h]
   ULONG RemlockSizea; // [rsp+20h] [rbp-68h]
   KIRQL NewIrql; // [rsp+90h] [rbp+8h]
-  char v23; // [rsp+98h] [rbp+10h]
+  char v22; // [rsp+98h] [rbp+10h]
 
   v3 = a2;
   v6 = 0;
-  if ( *(_DWORD *)(a1 + 12) || *(_DWORD *)(a1 + 16) )
-  {
-    v6 = 1;
-  }
-  v7 = 0;
-  v23 = 0;
-  v8 = 736LL * v6 + *(_QWORD *)(a1 + 168) + 1120LL;
-  NewIrql = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v8 + 8));
+  v22 = 0;
+  v7 = 736LL * (*(_QWORD *)(a1 + 12) != 0LL) + *(_QWORD *)(a1 + 168) + 1120LL;
+  NewIrql = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v7 + 8));
   if ( !*(_BYTE *)(a1 + 40 * v3 + 480) )
   {
-    v9 = v3 << 6;
-    v11 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(a1 + 64), *(PVOID *)((v3 << 6) + v8 + 56), File, 1u, 0x20u);
-    if ( v11 < 0 )
+    v8 = v3 << 6;
+    v10 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(a1 + 64), *(PVOID *)((v3 << 6) + v7 + 56), File, 1u, 0x20u);
+    if ( v10 < 0 )
     {
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED || PciSkipWppTracing[0] )
       {
-        goto LABEL_11;
+        goto LABEL_9;
       }
-      v19 = 11;
+      v18 = 11;
     }
     else
     {
-      v12 = *(__int64 (__fastcall **)(__int64, __int64))(v9 + v8 + 64);
-      v23 = 1;
-      if ( !v12 || (v11 = v12(a1, a3), v11 >= 0) )
+      v11 = *(__int64 (__fastcall **)(__int64, __int64))(v8 + v7 + 64);
+      v22 = 1;
+      if ( !v11 || (v10 = v11(a1, a3), v10 >= 0) )
       {
-        v13 = *(_DWORD *)(a1 + 40 * v3 + 496);
-        if ( v13 != 11 )
+        v12 = *(_DWORD *)(a1 + 40 * v3 + 496);
+        if ( v12 != 11 )
         {
-          PciBus_PowerReference(a1, v13);
+          PciBus_PowerReference(a1, v12);
         }
-        v14 = v8 + v9 + 40;
+        v13 = v7 + v8 + 40;
         *(_BYTE *)(a1 + 40 * v3 + 480) = 1;
-        v15 = *(__int64 ***)(v14 + 8);
-        v16 = (__int64 *)(a1 + 464 + 40 * v3);
-        if ( *v15 != (__int64 *)v14 )
+        v14 = *(__int64 ***)(v13 + 8);
+        v15 = (__int64 *)(a1 + 464 + 40 * v3);
+        if ( *v14 != (__int64 *)v13 )
         {
           __fastfail(3u);
         }
-        *v16 = v14;
-        v16[1] = (__int64)v15;
-        *v15 = v16;
-        *(_QWORD *)(v14 + 8) = v16;
+        *v15 = v13;
+        v15[1] = (__int64)v14;
+        *v14 = v15;
+        *(_QWORD *)(v13 + 8) = v15;
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )
         {
           WPP_RECORDER_SF_DqsLi(
@@ -100,31 +94,31 @@ __int64 __fastcall PciRootPmeEventDispatcherRegisterEvent(__int64 a1, int a2, __
             RemlockSizea,
             *(_DWORD *)(a1 + 324));
         }
-        KeSetEvent((PRKEVENT)(v8 + v9 + 16), 0, 0);
-        goto LABEL_11;
+        KeSetEvent((PRKEVENT)(v7 + v8 + 16), 0, 0);
+        goto LABEL_9;
       }
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED || PciSkipWppTracing[0] )
       {
-LABEL_11:
-        v7 = v23;
-        goto LABEL_12;
+LABEL_9:
+        v6 = v22;
+        goto LABEL_10;
       }
-      v19 = 12;
+      v18 = 12;
     }
-    WPP_RECORDER_SF_DqsLD(*(PVOID *)(a1 + 1248), v10, (__int64)" ", v19, RemlockSizea, *(_DWORD *)(a1 + 324));
-    goto LABEL_11;
+    WPP_RECORDER_SF_DqsLD(*(PVOID *)(a1 + 1248), v9, (__int64)" ", v18, RemlockSizea, *(_DWORD *)(a1 + 324));
+    goto LABEL_9;
   }
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )
   {
     WPP_RECORDER_SF_DqsL(*(PVOID *)(a1 + 1248), 3u, (__int64)" ", 0xAu, RemlockSize);
   }
-  v11 = STATUS_DEVICE_BUSY;
-LABEL_12:
-  v17 = (_IO_REMOVE_LOCK *)(a1 + 64);
-  KeReleaseSpinLock((PKSPIN_LOCK)(v8 + 8), NewIrql);
-  if ( v11 < 0 && v7 )
+  v10 = STATUS_DEVICE_BUSY;
+LABEL_10:
+  v16 = (_IO_REMOVE_LOCK *)(a1 + 64);
+  KeReleaseSpinLock((PKSPIN_LOCK)(v7 + 8), NewIrql);
+  if ( v10 < 0 && v6 )
   {
-    IoReleaseRemoveLockEx(v17, *(PVOID *)((v3 << 6) + v8 + 56), 0x20u);
+    IoReleaseRemoveLockEx(v16, *(PVOID *)((v3 << 6) + v7 + 56), 0x20u);
   }
-  return (unsigned int)v11;
+  return (unsigned int)v10;
 }

@@ -17,10 +17,10 @@ __int64 __fastcall Platform::Collections::Details::Unwrap<WindowsInternal::Compo
         __int64 a1)
 {
   __int64 v1; // rbx
-  CWin32ApplicationView *v3; // [rsp+38h] [rbp+10h]
+  struct IUnknown *v3; // [rsp+38h] [rbp+10h]
 
-  v3 = (CWin32ApplicationView *)Platform::Agile<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,1>::Get(a1);
-  v1 = __abi_winrt_ptr_ctor((__int64)v3);
-  __abi_winrt_ptr_dtor(v3);
+  v3 = (struct IUnknown *)Platform::Agile<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,1>::Get(a1);
+  v1 = __abi_winrt_ptr_ctor(v3);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v3);
   return v1;
 }

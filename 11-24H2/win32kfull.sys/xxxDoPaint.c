@@ -14,7 +14,7 @@
  *     SetOrClrWF
  */
 
-__int64 __fastcall xxxDoPaint(struct tagWND *a1, __int64 a2)
+__int64 __fastcall xxxDoPaint(struct tagWND *a1, struct tagMSG *a2)
 {
   __int64 *CurrentThreadWin32Thread; // rax
   __int64 v4; // rdx
@@ -356,13 +356,13 @@ LABEL_23:
       break;
     }
   }
-  *(_QWORD *)a2 = *(_QWORD *)v7;
-  *(_QWORD *)(a2 + 16) = 0LL;
-  *(_QWORD *)(a2 + 24) = 0LL;
-  *(_DWORD *)(a2 + 32) = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
+  a2->hwnd = *(HWND *)v7;
+  a2->wParam = 0LL;
+  a2->lParam = 0LL;
+  a2->time = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
   v35 = LogicalCursorPosFromDpiAwarenessContext(*(unsigned int *)(*((_QWORD *)v7 + 5) + 288LL));
-  *(_DWORD *)(a2 + 8) = 15;
-  *(_QWORD *)(a2 + 36) = v35;
-  EtwTraceRetrievePseudoMessage(0LL, a2, 1LL);
+  a2->message = 15;
+  a2->pt = (POINT)v35;
+  EtwTraceRetrievePseudoMessage(0LL, (__int64)a2, 1LL);
   return 1LL;
 }

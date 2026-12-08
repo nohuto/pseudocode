@@ -11,7 +11,7 @@
  *     ScanHexFormat
  */
 
-int __fastcall CmGetDeviceInterfaceClassGuid(__int64 a1, const WCHAR *a2, __int64 a3)
+int __fastcall CmGetDeviceInterfaceClassGuid(__int64 a1, const WCHAR *a2, GUID *a3)
 {
   int result; // eax
   unsigned int i; // edx
@@ -43,8 +43,8 @@ int __fastcall CmGetDeviceInterfaceClassGuid(__int64 a1, const WCHAR *a2, __int6
                          DestinationString.Length >> 1,
                          L"{%08lx-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x}",
                          a3,
-                         a3 + 4,
-                         a3 + 6,
+                         &a3->Data2,
+                         &a3->Data3,
                          &v8,
                          (char *)&v8 + 2,
                          (char *)&v8 + 4,
@@ -61,7 +61,7 @@ int __fastcall CmGetDeviceInterfaceClassGuid(__int64 a1, const WCHAR *a2, __int6
       for ( i = 0; i < 8; ++i )
       {
         v6 = (int)i;
-        *(_BYTE *)(a3 + v6 + 8) = SourceString[v6 - 8];
+        a3->Data4[v6] = SourceString[v6 - 8];
       }
       return 0;
     }

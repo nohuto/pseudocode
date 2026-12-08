@@ -10,7 +10,7 @@
  *     KiCheckForKernelApcDelivery
  */
 
-_QWORD *__fastcall PspUnlockJobAssignment(__int64 a1)
+_QWORD *__fastcall PspUnlockJobAssignment(struct _KTHREAD *a1)
 {
   _QWORD *result; // rax
 
@@ -21,9 +21,9 @@ _QWORD *__fastcall PspUnlockJobAssignment(__int64 a1)
   result = (_QWORD *)KeAbPostRelease((ULONG_PTR)&PspJobAssignmentLock);
   if ( a1 )
   {
-    if ( (*(_WORD *)(a1 + 486))++ == 0xFFFF )
+    if ( a1->SpecialApcDisable++ == -1 )
     {
-      result = (_QWORD *)(a1 + 152);
+      result = &a1->152;
       if ( (_QWORD *)*result != result )
       {
         return (_QWORD *)KiCheckForKernelApcDelivery();

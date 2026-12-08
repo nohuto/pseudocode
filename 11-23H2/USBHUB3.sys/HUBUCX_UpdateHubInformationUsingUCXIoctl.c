@@ -105,7 +105,7 @@ __int64 __fastcall HUBUCX_UpdateHubInformationUsingUCXIoctl(__int64 a1)
       v4 = v3;
       if ( v3 >= 0 )
       {
-        (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, unsigned __int64, __int64 (__fastcall *)(), __int64))(WdfFunctions_01015 + 2080))(
+        (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, unsigned __int64, __int64 (__fastcall *)(__int64, __int64, __int64, __int64), __int64))(WdfFunctions_01015 + 2080))(
           WdfDriverGlobals,
           v15,
           HUBUCX_UpdateHubInformationUsingUCXIoctlComplete,

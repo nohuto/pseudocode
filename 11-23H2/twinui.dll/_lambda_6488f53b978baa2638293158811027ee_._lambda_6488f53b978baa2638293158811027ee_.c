@@ -11,7 +11,7 @@ __int64 __fastcall lambda_6488f53b978baa2638293158811027ee_::_lambda_6488f53b978
         volatile int *a2,
         __int64 a3,
         __int64 a4,
-        _QWORD *a5,
+        _EVENT_DATA_DESCRIPTOR *a5,
         _DWORD *a6,
         _DWORD *a7)
 {
@@ -44,7 +44,7 @@ __int64 __fastcall lambda_6488f53b978baa2638293158811027ee_::_lambda_6488f53b978
   *(_BYTE *)(v7 + 64) = v8;
   *(_QWORD *)a4 = v8;
   *(_QWORD *)(a4 + 16) = v8;
-  *(_QWORD *)(v7 + 72) = *a5;
+  *(_QWORD *)(v7 + 72) = a5->Ptr;
   *(_QWORD *)(a4 + 8) = v8;
   *(_BYTE *)(a4 + 24) = 1;
   *(_DWORD *)(v7 + 80) = *a6;

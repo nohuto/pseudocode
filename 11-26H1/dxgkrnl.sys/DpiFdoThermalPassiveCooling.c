@@ -29,7 +29,7 @@ void __fastcall DpiFdoThermalPassiveCooling(__int64 a1, unsigned int a2)
       DpiCheckForOutstandingD3Requests(v2);
     }
     ExAcquireResourceSharedLite(*(PERESOURCE *)(v2 + 168), 1u);
-    if ( (int)DpiAcquireCoreSyncAccessSafe(a1, 0) < 0 )
+    if ( (int)DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0) < 0 )
     {
       *(_BYTE *)(*(_QWORD *)(v2 + 5016) + 1LL) = 1;
     }
@@ -48,7 +48,7 @@ void __fastcall DpiFdoThermalPassiveCooling(__int64 a1, unsigned int a2)
       (*(void (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)(v2 + 5016) + 56LL))(
         *(_QWORD *)(*(_QWORD *)(v2 + 5016) + 16LL),
         a2);
-      DpiReleaseCoreSyncAccessSafe(a1, 0, v7);
+      DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v7);
     }
     *(_DWORD *)(*(_QWORD *)(v2 + 5016) + 4LL) = a2;
     if ( *(_BYTE *)(v2 + 484) )

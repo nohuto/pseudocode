@@ -17,5 +17,5 @@ __int64 __fastcall PpmParkBuildTopologyCandidates(
   {
     RtlpCopyAffinityEx(a1, a1->Size, a3);
   }
-  return RtlAndAffinityEx(&a1->Count, &a2->Count, (__int64)a1);
+  return RtlAndAffinityEx(&a1->Count, &a2->Count, a1);
 }

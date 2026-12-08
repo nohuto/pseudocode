@@ -22,7 +22,7 @@ __int64 __fastcall DevicesCharmProjectionManager::TryGetNewActiveMiracastConnect
   char *v5; // r12
   int MiracastDeviceInterfaceIDFromDisplayName; // edi
   MiracastConnection *v11; // rbx
-  _QWORD *v12; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v12; // rcx
   unsigned __int16 v13; // dx
   MiracastConnection *v15; // [rsp+20h] [rbp-30h] BYREF
   struct IUnknown *v16; // [rsp+28h] [rbp-28h] BYREF
@@ -56,23 +56,20 @@ __int64 __fastcall DevicesCharmProjectionManager::TryGetNewActiveMiracastConnect
       {
         if ( (*(unsigned __int8 (__fastcall **)(MiracastConnection *))(*(_QWORD *)v11 + 56LL))(v11) )
         {
-          if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control[2].Level >= 4u )
           {
-            WPP_SF_(
-              *((_QWORD *)WPP_GLOBAL_Control + 12),
-              0x38u,
-              (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+            WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x38u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
           }
           Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
           v11 = v15;
           goto LABEL_19;
         }
         v12 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control
-          || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 105) < 4u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control[2].Flags[0] & 1) == 0
+          || WPP_GLOBAL_Control[2].Level < 4u )
         {
 LABEL_19:
           v15 = 0LL;
@@ -84,15 +81,15 @@ LABEL_19:
       else
       {
         v12 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control
-          || (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 105) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control[2].Flags[0] & 1) == 0
+          || WPP_GLOBAL_Control[2].Level < 2u )
         {
           goto LABEL_19;
         }
         v13 = 57;
       }
-      WPP_SF_(v12[12], v13, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(v12[2].Logger, v13, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
       goto LABEL_19;
     }
   }

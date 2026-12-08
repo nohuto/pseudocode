@@ -15,5 +15,5 @@ NTSTATUS NtOpenThread(
   char PreviousMode; // [rsp+20h] [rbp-18h]
 
   PreviousMode = KeGetCurrentThread()->PreviousMode;
-  return PsOpenThread(ThreadHandle, DesiredAccess, (__int64)ObjectAttributes, ClientId, PreviousMode, PreviousMode);
+  return PsOpenThread(ThreadHandle, DesiredAccess, ObjectAttributes, ClientId, PreviousMode, PreviousMode);
 }

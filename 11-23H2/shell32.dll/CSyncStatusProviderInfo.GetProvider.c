@@ -16,7 +16,7 @@ __int64 __fastcall CSyncStatusProviderInfo::GetProvider(CSyncStatusProviderInfo 
   unsigned int v5; // esi
   __int64 *ppv; // rbx
   struct _RTL_CRITICAL_SECTION *v8; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+58h] [rbp+10h] BYREF
+  struct _GUID v9; // [rsp+58h] [rbp+10h] BYREF
 
   *a2 = 0LL;
   Instance = -2147467259;

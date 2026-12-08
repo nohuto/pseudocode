@@ -34,7 +34,7 @@ __int64 __fastcall CLockScreenStatics::_RemoveAccess(CLockScreenStatics *this, c
       v3 = v4;
       if ( v4 < 0 )
       {
-        OriginateErrorWithResourceString(v4, &_ImageBase, 0x291Au);
+        OriginateErrorWithResourceString(v4, (HINSTANCE)&_ImageBase, 0x291Au);
       }
     }
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);

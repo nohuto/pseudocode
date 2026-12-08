@@ -37,44 +37,44 @@
  *     <none>
  */
 
-int *__fastcall ERECTL::operator*=(int *a1, int *a2)
+int *__fastcall ERECTL::operator*=(int *a1, XLATEOBJ *a2)
 {
-  int v2; // eax
+  ULONG iUniq; // eax
   int v4; // r8d
-  int v5; // eax
+  signed int flXlate; // eax
   int v6; // r10d
   int v7; // eax
   int v8; // edx
-  int v9; // r11d
+  signed int cEntries; // r11d
   int v10; // eax
 
-  v2 = *a2;
+  iUniq = a2->iUniq;
   v4 = *a1;
-  if ( *a2 > *a1 )
+  if ( (signed int)a2->iUniq > *a1 )
   {
-    *a1 = v2;
-    v4 = v2;
+    *a1 = iUniq;
+    v4 = iUniq;
   }
-  v5 = a2[1];
+  flXlate = a2->flXlate;
   v6 = a1[1];
-  if ( v5 > v6 )
+  if ( flXlate > v6 )
   {
-    a1[1] = v5;
-    v6 = v5;
+    a1[1] = flXlate;
+    v6 = flXlate;
   }
-  v7 = a2[2];
+  v7 = *(_DWORD *)&a2->iSrcType;
   v8 = a1[2];
   if ( v7 < v8 )
   {
     a1[2] = v7;
     v8 = v7;
   }
-  v9 = a2[3];
+  cEntries = a2->cEntries;
   v10 = a1[3];
-  if ( v9 < v10 )
+  if ( cEntries < v10 )
   {
-    a1[3] = v9;
-    v10 = v9;
+    a1[3] = cEntries;
+    v10 = cEntries;
   }
   if ( v8 < v4 )
   {

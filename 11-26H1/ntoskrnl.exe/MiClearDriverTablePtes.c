@@ -46,13 +46,14 @@ __int64 __fastcall MiClearDriverTablePtes(__int64 a1)
   ULONG_PTR v16; // rbp
   unsigned int SecurePageState; // eax
   __int64 v18; // rdx
-  unsigned int v20; // [rsp+70h] [rbp+8h] BYREF
+  __int64 result; // rax
+  _KSCHEDULING_GROUP_POLICY v20; // [rsp+70h] [rbp+8h] BYREF
   unsigned __int64 v21; // [rsp+78h] [rbp+10h]
 
   v1 = 0LL;
   v2 = (unsigned int)((*(_DWORD *)(a1 + 64) & 0xFFF) != 0) + (*(_DWORD *)(a1 + 64) >> 12);
   v3 = ((*(_QWORD *)(a1 + 48) & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL;
-  v4 = MiLockWorkingSetShared((__int64)&unk_140E371C0);
+  v4 = MiLockWorkingSetShared((_KPROCESS *)&unk_140E371C0);
   v5 = v3 + 8 * v2 - 0x98000000000LL;
   v6 = v3
      + 8
@@ -115,7 +116,7 @@ LABEL_8:
         MiInsertTbFlushEntry((__int64)ProcessorFlushList, v8, 1LL, 0);
         v13 = 48 * ((PteShadow >> 12) & 0xFFFFFFFFFFLL);
         v14 = v13 - 0x220000000000LL;
-        v20 = 0;
+        v20.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 + 24), 0x3FuLL) )
         {
           do
@@ -143,7 +144,7 @@ LABEL_8:
         *(_QWORD *)(v14 + 24) = (*(_QWORD *)(v14 + 24) + 1LL) ^ (*(_QWORD *)(v14 + 24) ^ (*(_QWORD *)(v14 + 24) + 1LL)) & 0xC000000000000000uLL;
         *(_QWORD *)(v14 + 24) |= 0x4000000000000000uLL;
         v16 = 48 * (*(_QWORD *)(v14 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-        v20 = 0;
+        v20.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v16 + 24), 0x3FuLL) )
         {
           do
@@ -174,5 +175,6 @@ LABEL_8:
   }
   MiUnlockPageTableInternal((__int64)&unk_140E371C0, v1);
   LOBYTE(v18) = v4;
-  return MiUnlockWorkingSetShared(&unk_140E371C0, v18);
+  MiUnlockWorkingSetShared((__int64)&unk_140E371C0, v18);
+  return result;
 }

@@ -199,7 +199,7 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
   __int64 (__fastcall *v132)(struct IAudioStreamInfo *, __int64 *); // rbx
   int v133; // eax
   __int64 v134; // rbx
-  __int64 (__fastcall *v135)(__int64, __int64 **); // rdi
+  __int64 (__fastcall *v135)(__int64, __int64 *); // rdi
   int v136; // eax
   __int64 v137; // rdx
   __int64 v138; // rcx
@@ -236,7 +236,7 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
   int SaDeviceForExclusiveStream; // eax
   __int64 v170; // rcx
   __int64 v171; // r8
-  __int64 (__fastcall *v172)(struct IDeviceGraphManager *, __int64, __int64 *, bool, _QWORD); // rbx
+  __int64 (__fastcall *v172)(struct IDeviceGraphManager *, __int64, __int64, bool, _QWORD); // rbx
   char v173; // al
   int v174; // eax
   __int64 v175; // rcx
@@ -384,7 +384,7 @@ LABEL_20:
   else
   {
     wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-      *((_QWORD **)&v241 + 1),
+      *((struct _GUID **)&v241 + 1),
       (__int64)v235);
     *((_QWORD *)&v241 + 1) += 8LL;
   }
@@ -1129,9 +1129,9 @@ LABEL_125:
   }
   v207 = 0LL;
   v134 = v217;
-  v135 = *(__int64 (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v217 + 224LL);
+  v135 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v217 + 224LL);
   wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)&v207);
-  v136 = v135(v134, &v207);
+  v136 = v135(v134, (__int64 *)&v207);
   v36 = v136;
   if ( v136 < 0 )
   {
@@ -1520,9 +1520,10 @@ LABEL_202:
     }
     std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>((SaDeviceParams **)v225);
 LABEL_207:
-    v172 = *(__int64 (__fastcall **)(struct IDeviceGraphManager *, __int64, __int64 *, bool, _QWORD))(*(_QWORD *)g_DeviceGraphManager + 32LL);
+    v172 = *(__int64 (__fastcall **)(struct IDeviceGraphManager *, __int64, __int64, bool, _QWORD))(*(_QWORD *)g_DeviceGraphManager
+                                                                                                  + 32LL);
     v173 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v217 + 240LL))(v217);
-    v174 = v172(g_DeviceGraphManager, v217, v207, v173 == 0, *(_QWORD *)v236);
+    v174 = v172(g_DeviceGraphManager, v217, (__int64)v207, v173 == 0, *(_QWORD *)v236);
     v36 = v174;
     if ( v174 < 0 )
     {
@@ -1553,7 +1554,7 @@ LABEL_210:
     v108 = v224;
     goto LABEL_223;
   }
-  (*(void (__fastcall **)(__int64))(*((_QWORD *)a3 - 1) + 56LL))((__int64)a3 - 8);
+  (*(void (__fastcall **)(char *))(*((_QWORD *)a3 - 1) + 56LL))((char *)a3 - 8);
 LABEL_223:
   if ( v207 )
   {

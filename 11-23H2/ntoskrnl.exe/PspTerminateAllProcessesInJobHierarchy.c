@@ -39,7 +39,7 @@ char __fastcall PspTerminateAllProcessesInJobHierarchy(PRKEVENT Event, unsigned 
     PspEvaluateAndNotifyEmptyJob(Event, 0, 0);
     v6 = BYTE4(v8);
   }
-  if ( (PerfGlobalGroupMask & 0x80000) != 0 )
+  if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
   {
     EtwTraceJob((__int64)Event, v6, a2, 0x721u);
   }

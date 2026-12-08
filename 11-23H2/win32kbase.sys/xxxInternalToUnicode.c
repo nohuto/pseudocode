@@ -52,7 +52,7 @@ __int64 __fastcall xxxInternalToUnicode(
   __int64 v32; // rbp
   struct tagKL *v33; // r14
   struct DEADKEY *v34; // rdx
-  __int16 v35; // ax
+  unsigned __int16 v35; // ax
   char v36; // bl
   __int64 v37; // rcx
   __int64 v38; // rcx
@@ -68,7 +68,7 @@ __int64 __fastcall xxxInternalToUnicode(
   __int64 v48; // rcx
   unsigned __int16 v49; // bx
   __int64 v50; // rcx
-  __int16 v51; // di
+  __int64 v51; // rdi
   __int64 v52; // rcx
   __int64 v53; // rcx
   __int64 v54; // rax
@@ -78,16 +78,16 @@ __int64 __fastcall xxxInternalToUnicode(
   char v58; // dl
   char v59; // dl
   int v60; // ebp
-  int v61; // ebp
+  signed int v61; // ebp
   __int64 v62; // rcx
   __int64 v63; // rax
-  __int16 v64; // bx
+  __int64 v64; // rbx
   __int64 v65; // rcx
   __int64 v66; // rcx
   __int64 v67; // rax
   WPP_TRACE_CONTROL_BLOCK *v68; // rcx
   char v69; // r15
-  __int16 v70; // bx
+  __int64 v70; // rbx
   __int64 v71; // rcx
   char v72; // bl
   char v73; // bp
@@ -182,7 +182,7 @@ __int64 __fastcall xxxInternalToUnicode(
           if ( (v48 & 0xFF00) != 0 )
           {
             v49 = *(_WORD *)(SGDGetUserSessionState(v48) + 14162);
-            v51 = HIBYTE(v49) | (*(unsigned __int8 *)(SGDGetUserSessionState(v50) + 14162) << 8);
+            v51 = (unsigned __int16)(HIBYTE(v49) | (*(unsigned __int8 *)(SGDGetUserSessionState(v50) + 14162) << 8));
             *(_WORD *)(SGDGetUserSessionState(v52) + 14162) = v51;
           }
           else
@@ -350,7 +350,7 @@ LABEL_70:
                 (GUID *)&WPP_86ffb410cd2c341fb07928861dacffb1_Traceguids,
                 v88);
             }
-            v70 = v61 + 16 * *(_WORD *)(SGDGetUserSessionState(v68) + 14162);
+            v70 = (unsigned __int16)(v61 + 16 * *(_WORD *)(SGDGetUserSessionState(v68) + 14162));
             *(_WORD *)(SGDGetUserSessionState(v71) + 14162) = v70;
             v57 = WPP_GLOBAL_Control;
             v72 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -376,8 +376,10 @@ LABEL_70:
           }
           else
           {
-            v64 = v61
-                + 10 * *(_WORD *)(SGDGetUserSessionState((unsigned int)*(unsigned __int8 *)(v63 + 14166) - 2) + 14162);
+            v64 = (unsigned __int16)(v61
+                                   + 10
+                                   * *(_WORD *)(SGDGetUserSessionState((unsigned int)*(unsigned __int8 *)(v63 + 14166) - 2)
+                                              + 14162));
             *(_WORD *)(SGDGetUserSessionState(v65) + 14162) = v64;
             v67 = SGDGetUserSessionState(v66);
             v57 = 0LL;

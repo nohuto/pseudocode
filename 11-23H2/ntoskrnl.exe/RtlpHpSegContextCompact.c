@@ -126,7 +126,7 @@ LABEL_6:
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 64), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 64));
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 64));
         }
         KeAbPostRelease(a1 + 64);
         CurrentThread = KeGetCurrentThread();

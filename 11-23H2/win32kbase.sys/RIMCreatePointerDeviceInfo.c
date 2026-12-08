@@ -317,7 +317,7 @@ LABEL_49:
       }
       goto LABEL_50;
     }
-    v25 = RIMGetMaxCountFeatureDetails((struct RIMDEV *)a2, v109, v12, (__int64)a3, (__int64)v10, v113, v104);
+    v25 = RIMGetMaxCountFeatureDetails((struct RIMDEV *)a2, v109, v12, (__int64)a3, v10, v113, v104);
     if ( v25 == -1073741668 )
     {
       if ( (unsigned int)dword_1C027E2F8 > 5 && tlgKeywordOn((__int64)&dword_1C027E2F8, 0x400000000000LL) )

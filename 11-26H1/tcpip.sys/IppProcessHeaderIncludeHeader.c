@@ -22,7 +22,7 @@ __int64 __fastcall IppProcessHeaderIncludeHeader(__int64 a1, __int64 a2, __int64
   __int64 v6; // rcx
   _QWORD *CompartmentById; // r14
   __int64 v9; // r10
-  const void *v10; // r12
+  IN6_ADDR *v10; // r12
   const void *v11; // rsi
   __int64 v12; // rcx
   unsigned int v13; // r13d
@@ -34,11 +34,11 @@ __int64 __fastcall IppProcessHeaderIncludeHeader(__int64 a1, __int64 a2, __int64
   int NextHopAtDpc; // ebx
   unsigned int v20; // esi
   __int64 v21; // r13
-  unsigned int (__fastcall *v22)(const void *); // rax
+  unsigned int (__fastcall *v22)(IN6_ADDR *); // rax
   unsigned int v23; // ebx
   int v24; // eax
   KIRQL v25; // si
-  __int64 v26; // r9
+  PVOID *v26; // r9
   bool v27; // zf
   unsigned __int64 v29; // rcx
   unsigned int v30; // esi
@@ -47,7 +47,7 @@ __int64 __fastcall IppProcessHeaderIncludeHeader(__int64 a1, __int64 a2, __int64
   __int64 v33; // rdx
   __int64 v34; // r8
   __int64 v35; // [rsp+A8h] [rbp+10h] BYREF
-  __int64 v36; // [rsp+B0h] [rbp+18h] BYREF
+  PVOID *v36; // [rsp+B0h] [rbp+18h] BYREF
   __int64 v37; // [rsp+B8h] [rbp+20h] BYREF
 
   v5 = *(unsigned int *)(a3 + 44);
@@ -63,7 +63,7 @@ __int64 __fastcall IppProcessHeaderIncludeHeader(__int64 a1, __int64 a2, __int64
     }
 LABEL_5:
     v9 = *(_QWORD *)(a2 + 112);
-    v10 = *(const void **)(a2 + 144);
+    v10 = *(IN6_ADDR **)(a2 + 144);
     v36 = 0LL;
     if ( v9 )
     {
@@ -77,7 +77,7 @@ LABEL_20:
       v20 = *(_DWORD *)(a2 + 120);
       LODWORD(v35) = 0;
       v21 = CompartmentById[5];
-      v22 = *(unsigned int (__fastcall **)(const void *))(v21 + 168);
+      v22 = *(unsigned int (__fastcall **)(IN6_ADDR *))(v21 + 168);
       if ( v20 >= 0x10000000 )
       {
         v23 = v20;
@@ -107,16 +107,16 @@ LABEL_25:
 LABEL_26:
           v25 = KfRaiseIrql(2u);
           NextHopAtDpc = IppFindNextHopAtDpc(
-                           (_DWORD)CompartmentById,
-                           (_DWORD)v10,
-                           0,
-                           0,
+                           (__int64)CompartmentById,
+                           v10,
+                           0LL,
+                           0LL,
                            v23,
                            -1,
                            0,
                            0LL,
-                           (__int64)&v36,
-                           (__int64)&v35,
+                           &v36,
+                           (char *)&v35,
                            0LL);
           KeLowerIrql(v25);
           if ( NextHopAtDpc < 0 )
@@ -131,7 +131,7 @@ LABEL_26:
           *(_BYTE *)(a3 + 184) |= 0x80u;
           v27 = (*(_BYTE *)(a3 + 185) & 8) == 0;
           *(_QWORD *)(a3 + 216) = v26;
-          if ( !v27 && (*(_DWORD *)v26 != 1634496585 || *(_DWORD *)(v26 + 24) != 4) )
+          if ( !v27 && (*(_DWORD *)v26 != 1634496585 || *((_DWORD *)v26 + 6) != 4) )
           {
             goto LABEL_40;
           }
@@ -139,7 +139,7 @@ LABEL_26:
                            a1,
                            *(const void **)(a2 + 128),
                            1,
-                           *(volatile signed __int64 **)(v26 + 8),
+                           (volatile signed __int64 *)v26[1],
                            17,
                            -1,
                            -1,

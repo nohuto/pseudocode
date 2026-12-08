@@ -98,7 +98,7 @@ LABEL_10:
             *((_DWORD *)this + 242) = 0;
             if ( v14 >= 0 )
             {
-              SafeRelease<IUpdatableItemSet>((__int64 *)this + 102);
+              SafeRelease<IUpdatableItemSet>((IUnknown *)this + 102);
               ((void (__fastcall *)(struct IShellItem *, GUID *, char *))v17->lpVtbl->QueryInterface)(
                 v17,
                 &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,

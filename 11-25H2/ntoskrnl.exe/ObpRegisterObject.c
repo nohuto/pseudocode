@@ -30,13 +30,13 @@ void __fastcall ObpRegisterObject(__int64 a1)
   __int64 *v3; // rax
   signed __int8 v4; // cf
   __int64 *v5; // rsi
-  char *v6; // r8
+  unsigned __int16 *v6; // r8
   __int64 v7; // rdx
   _QWORD *v8; // rcx
   _WORD *v9; // r10
   char v10; // al
   char v11; // cl
-  char *Pool2; // [rsp+48h] [rbp+10h] BYREF
+  unsigned __int16 *Pool2; // [rsp+48h] [rbp+10h] BYREF
 
   if ( (xmmword_140FC7B50 & 0x80u) != 0LL )
   {
@@ -68,7 +68,7 @@ void __fastcall ObpRegisterObject(__int64 a1)
     v6 = Pool2;
     if ( !Pool2 )
     {
-      Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x17F8uLL, 'tRbO');
+      Pool2 = (unsigned __int16 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x17F8uLL, 'tRbO');
       v6 = Pool2;
       if ( !Pool2 )
       {
@@ -85,11 +85,14 @@ LABEL_18:
       v8 = ObpObjectTable;
       *((_QWORD *)Pool2 + 1) = *((_QWORD *)ObpObjectTable + v7);
       v8[v7] = v6;
-      *((_WORD *)v6 + 17) = 508;
+      v6[17] = 508;
     }
     ++ObpNumTracedObjects;
     *(_QWORD *)v6 = a1;
-    RtlStringCbCopyA(Pool2 + 16, 0x10uLL, (NTSTRSAFE_PCSTR)&KeGetCurrentThread()->ApcState.Process[1].SecureState);
+    RtlStringCbCopyA(
+      (NTSTRSAFE_PSTR)Pool2 + 16,
+      0x10uLL,
+      (NTSTRSAFE_PCSTR)&KeGetCurrentThread()->ApcState.Process[1].SecureState);
     v9[16] = 0;
     memset_0(v9 + 18, 0, 12LL * (unsigned __int16)v9[17]);
     v10 = ObpTraceFlags;

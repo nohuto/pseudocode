@@ -38,7 +38,7 @@ __int64 *__fastcall winrt::com_ptr<ITouchSwipe>::operator=(__int64 *a1, __int64 
   {
     if ( *a1 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
     }
     v4 = *a2;
     *a2 = 0LL;

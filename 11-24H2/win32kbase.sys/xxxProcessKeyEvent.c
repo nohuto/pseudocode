@@ -87,7 +87,7 @@ void __fastcall xxxProcessKeyEvent(
     LOWORD(v12) = v12 & 0x9000;
     if ( (_WORD)v12 == 0x8000 && (*(_BYTE *)a1 == 0xF1 || *(_BYTE *)a1 == 0xF2) )
     {
-      UserSessionState = W32GetUserSessionState(1023LL, v12, v11);
+      UserSessionState = W32GetUserSessionState(1023LL, v12);
       v13 = (unsigned __int64)v7 >> 2;
       if ( ((unsigned __int8)(1 << (2 * (v7 & 3))) & *(_BYTE *)(v13 + UserSessionState + 15420)) == 0 )
       {
@@ -130,7 +130,7 @@ LABEL_8:
     v18 = 8 * v9;
     if ( !(_DWORD)v16 )
     {
-      v19 = W32GetUserSessionState(v17, v16, v11);
+      v19 = W32GetUserSessionState(v17, v16);
       v16 = (unsigned int)(1 << (2 * (v7 & 3)));
       v17 = (unsigned __int64)(unsigned __int8)v7 >> 2;
       if ( ((unsigned __int8)v16 & *(_BYTE *)(v17 + v19 + 15420)) != 0 )
@@ -140,7 +140,7 @@ LABEL_8:
     }
   }
   v20 = *((_WORD *)a1 + 8);
-  v21 = *(_QWORD *)(W32GetUserSessionState(v17, v16, v11) + 3056);
+  v21 = *(_QWORD *)(W32GetUserSessionState(v17, v16) + 3056);
   v22 = v18 | 0x40;
   if ( v20 != -3 )
   {
@@ -156,7 +156,7 @@ LABEL_8:
     v22);
   if ( !(_BYTE)v9 || !*((_DWORD *)a1 + 1) )
   {
-    v27 = W32GetUserSessionState(v24, v23, v25);
+    v27 = W32GetUserSessionState(v24, v23);
     *((_DWORD *)a1 + 1) = CInputGlobals::GetLastInputTime(*(PULONG_PTR *)(v27 + 3056));
   }
   LOBYTE(v23) = v7;
@@ -171,7 +171,7 @@ LABEL_8:
   }
   if ( _bittest16((const signed __int16 *)a1 + 1, 0xCu) )
   {
-    if ( *(_BYTE *)(W32GetUserSessionState(v29, v28, v30) + 15528) )
+    if ( *(_BYTE *)(W32GetUserSessionState(v29, v28) + 15528) )
     {
       v15 = (void *)*((_QWORD *)a1 + 1);
     }
@@ -231,7 +231,7 @@ LABEL_50:
           LOBYTE(v41) = v7;
           CPTPProcessor::OnKeyEvent(v41, *((_WORD *)a1 + 1) >= 0, v42);
         }
-        v43 = W32GetUserSessionState(v41, v40, v42);
+        v43 = W32GetUserSessionState(v41, v40);
         CInertiaManager::EndInertia((CInertiaManager *)(v43 + 17976), v44, v45);
       }
       xxxKeyEventEx(

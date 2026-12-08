@@ -22,7 +22,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_RemoveAppByAppId(
   int updated; // eax
   int v10; // r15d
   LSTATUS v11; // eax
-  PVOID v12; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v12; // rcx
   __int64 v14; // [rsp+20h] [rbp-28h]
 
   if ( a5 )
@@ -30,10 +30,11 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_RemoveAppByAppId(
     v8 = SHRegAllocData(a2, a4, L"PackageFullName", 2u, a5);
     if ( v8 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         LODWORD(v14) = v8;
-        WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x26u, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a4, v14);
+        WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x26u, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a4, v14);
       }
       goto LABEL_24;
     }
@@ -56,18 +57,20 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_RemoveAppByAppId(
     if ( v8 != -2147024894 && v8 != -2147023728 && v10 >= 0 )
     {
       v12 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
         LODWORD(v14) = v8;
-        WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x24u, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a4, v14);
+        WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x24u, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a4, v14);
       }
       CLockScreenApplicationManagerBase::_UpdateWPNPlatform((__int64)v12, a3, (__int64)a4, 1u);
     }
   }
-  else if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
   {
     LODWORD(v14) = updated;
-    WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x25u, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a4, v14);
+    WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x25u, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a4, v14);
   }
   if ( v8 < 0 && a5 )
   {

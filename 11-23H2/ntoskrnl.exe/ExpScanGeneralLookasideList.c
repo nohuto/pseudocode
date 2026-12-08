@@ -11,7 +11,7 @@
 void __fastcall ExpScanGeneralLookasideList(_QWORD *a1, KSPIN_LOCK *a2)
 {
   KIRQL v4; // al
-  _QWORD *v5; // r8
+  __int64 *v5; // r8
   unsigned __int64 v6; // rsi
   int v7; // edx
   unsigned int v8; // ecx
@@ -27,7 +27,7 @@ void __fastcall ExpScanGeneralLookasideList(_QWORD *a1, KSPIN_LOCK *a2)
   bool v18; // zf
 
   v4 = KeAcquireSpinLockRaiseToDpc(a2);
-  v5 = (_QWORD *)*a1;
+  v5 = (__int64 *)*a1;
   v6 = v4;
   if ( (_QWORD *)*a1 != a1 )
   {
@@ -43,7 +43,7 @@ void __fastcall ExpScanGeneralLookasideList(_QWORD *a1, KSPIN_LOCK *a2)
         break;
       }
 LABEL_8:
-      v5 = (_QWORD *)*v5;
+      v5 = (__int64 *)*v5;
       if ( v5 == a1 )
       {
         goto LABEL_9;

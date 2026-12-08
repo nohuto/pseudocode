@@ -24,7 +24,7 @@ void __fastcall TouchGestureProcessor::HandleRecognizerException(TouchGesturePro
 {
   signed int v2; // eax
   int v3; // r14d
-  std::_Ref_count_base *v4; // rdi
+  _DWORD *v4; // rdi
   __int64 *v5; // rax
   __int64 v6; // rcx
   __int64 v7; // rbx
@@ -42,7 +42,7 @@ void __fastcall TouchGestureProcessor::HandleRecognizerException(TouchGesturePro
   std::_Ref_count_base *v19; // [rsp+58h] [rbp-18h]
   _DWORD *v20; // [rsp+60h] [rbp-10h] BYREF
   std::_Ref_count_base *v21; // [rsp+68h] [rbp-8h]
-  std::_Ref_count_base *v22; // [rsp+90h] [rbp+20h] BYREF
+  RTL_SRWLOCK v22; // [rsp+90h] [rbp+20h] BYREF
   std::_Ref_count_base *v23; // [rsp+98h] [rbp+28h]
 
   v2 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 4) + 216LL))(*((_QWORD *)this + 4));
@@ -55,19 +55,19 @@ void __fastcall TouchGestureProcessor::HandleRecognizerException(TouchGesturePro
   {
     v3 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)this + 48LL))(*(_QWORD *)this);
     *(_OWORD *)v14 = 0LL;
-    v4 = (std::_Ref_count_base *)operator new(240LL);
-    v22 = v4;
+    v4 = operator new(240LL);
+    v22.Ptr = v4;
     *(_OWORD *)v4 = 0LL;
-    *((_DWORD *)v4 + 2) = 1;
-    *((_DWORD *)v4 + 3) = 1;
+    v4[2] = 1;
+    v4[3] = 1;
     *(_QWORD *)v4 = &std::_Ref_count_obj2<tip::details::test_merged_data<_tip_TouchGestureTest>>::`vftable';
     tip::details::test_merged_data<_tip_TouchGestureTest>::test_merged_data<_tip_TouchGestureTest>(
-      (__int64)v4 + 16,
+      (__int64)(v4 + 4),
       0LL,
       0);
-    v16 = (_DWORD *)((char *)v4 + 16);
-    v17 = v4;
-    std::shared_ptr<KBViewInfo>::operator=(v14, (__int64 *)&v16);
+    v16 = v4 + 4;
+    v17 = (std::_Ref_count_base *)v4;
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v14, (__int64 *)&v16);
     if ( v17 )
     {
       std::_Ref_count_base::_Decref(v17);
@@ -100,11 +100,11 @@ void __fastcall TouchGestureProcessor::HandleRecognizerException(TouchGesturePro
     {
       std::_Ref_count_base::_Decref(v14[1]);
     }
-    v22 = 0LL;
+    v22.Ptr = 0LL;
     winrt::com_ptr<ITouchSwipe>::operator=((__int64 *)this, (__int64 *)&v22);
-    if ( v22 )
+    if ( v22.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v22);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v22);
     }
   }
   *(_OWORD *)v15 = 0LL;
@@ -120,7 +120,7 @@ void __fastcall TouchGestureProcessor::HandleRecognizerException(TouchGesturePro
     0);
   v20 = (_DWORD *)((char *)v9 + 16);
   v21 = v9;
-  std::shared_ptr<KBViewInfo>::operator=(v15, (__int64 *)&v20);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v15, (__int64 *)&v20);
   if ( v21 )
   {
     std::_Ref_count_base::_Decref(v21);

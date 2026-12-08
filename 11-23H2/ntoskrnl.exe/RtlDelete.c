@@ -21,7 +21,7 @@ PRTL_SPLAY_LINKS __stdcall RtlDelete(PRTL_SPLAY_LINKS Links)
   __int64 v4; // rdx
   _RTL_SPLAY_LINKS *Parent; // rcx
   __int64 v6; // rdx
-  PRTL_SPLAY_LINKS v7; // rax
+  RTL_SPLAY_LINKS *v7; // rax
 
   if ( Links->LeftChild && Links->RightChild )
   {

@@ -27,7 +27,7 @@ __int64 __fastcall WmipQueryAllData(PVOID Object, IRP *a2, KPROCESSOR_MODE a3, _
   unsigned int v11; // ebx
   unsigned int v12; // eax
   unsigned int v13; // r15d
-  __int64 *v14; // rdi
+  __int64 v14; // rdi
   _QWORD *v15; // r12
   char v16; // r14
   char v17; // r9
@@ -50,11 +50,11 @@ __int64 __fastcall WmipQueryAllData(PVOID Object, IRP *a2, KPROCESSOR_MODE a3, _
   __int64 v35; // [rsp+38h] [rbp-D0h] BYREF
   PVOID P; // [rsp+40h] [rbp-C8h] BYREF
   __int64 v37; // [rsp+48h] [rbp-C0h]
-  __int64 *v38; // [rsp+50h] [rbp-B8h]
+  __int64 v38; // [rsp+50h] [rbp-B8h]
   __int64 v39; // [rsp+58h] [rbp-B0h] BYREF
   PVOID v40; // [rsp+60h] [rbp-A8h] BYREF
   __int64 v41; // [rsp+68h] [rbp-A0h]
-  __int64 *v42; // [rsp+70h] [rbp-98h]
+  __int64 v42; // [rsp+70h] [rbp-98h]
   _QWORD v43[3]; // [rsp+78h] [rbp-90h] BYREF
   PIRP Irp; // [rsp+90h] [rbp-78h]
   _DWORD *v45; // [rsp+98h] [rbp-70h]
@@ -105,12 +105,12 @@ __int64 __fastcall WmipQueryAllData(PVOID Object, IRP *a2, KPROCESSOR_MODE a3, _
   }
   v12 = 0;
   v13 = a5;
-  v14 = (__int64 *)a4;
+  v14 = a4;
   v15 = P;
   v16 = 0;
   LODWORD(v41) = 0;
   v17 = 0;
-  v38 = (__int64 *)a4;
+  v38 = a4;
   LOBYTE(v35) = 0;
   v42 = 0LL;
   if ( !(_DWORD)v39 )
@@ -129,7 +129,7 @@ LABEL_40:
     if ( v16 || v17 || v13 < 0x48 )
     {
       v13 = 72;
-      v14 = v46;
+      v14 = (__int64)v46;
       memset_0(v46, 0, 0x48uLL);
       v21 = P;
       LOBYTE(v35) = 1;
@@ -137,30 +137,30 @@ LABEL_40:
     *(_DWORD *)v14 = 48;
     LODWORD(v37) = v21[4] & 3;
     v22 = (_DWORD)v37 != 0;
-    *(_OWORD *)(v14 + 3) = v18;
-    *((_DWORD *)v14 + 11) = v19 | (v22 ? 0x80 : 0);
+    *(_OWORD *)(v14 + 24) = v18;
+    *(_DWORD *)(v14 + 44) = v19 | (v22 ? 0x80 : 0);
     v23 = *(_DWORD *)(v15[v20] + 80LL);
     v24 = Irp;
-    *((_DWORD *)v14 + 1) = v23;
-    *((_DWORD *)v14 + 3) = 0;
+    *(_DWORD *)(v14 + 4) = v23;
+    *(_DWORD *)(v14 + 12) = 0;
     if ( v24 )
     {
-      v25 = WmipForwardWmiIrp(v24, 0, v23, (UNICODE_STRING *)(v14 + 3), v13, (__int64)v14);
+      v25 = WmipForwardWmiIrp(v24, 0, v23, (UNICODE_STRING *)(v14 + 24), v13, v14);
     }
     else
     {
-      v25 = WmipSendWmiIrp(0, v23, (UNICODE_STRING *)(v14 + 3), v13, (__int64)v14, &v43[1]);
+      v25 = WmipSendWmiIrp(0, v23, (UNICODE_STRING *)(v14 + 24), v13, v14, &v43[1]);
     }
-    *((_DWORD *)v14 + 1) = 0;
+    *(_DWORD *)(v14 + 4) = 0;
     if ( v25 < 0 )
     {
       goto LABEL_15;
     }
-    if ( (*((_DWORD *)v14 + 11) & 0x20) != 0 )
+    if ( (*(_DWORD *)(v14 + 44) & 0x20) != 0 )
     {
-      if ( *((_DWORD *)v14 + 12) > v13 )
+      if ( *(_DWORD *)(v14 + 48) > v13 )
       {
-        v29 = *((_DWORD *)v14 + 12);
+        v29 = *(_DWORD *)(v14 + 48);
         goto LABEL_31;
       }
 LABEL_15:
@@ -169,7 +169,7 @@ LABEL_16:
       v14 = v38;
       goto LABEL_17;
     }
-    if ( !*((_DWORD *)v14 + 13) )
+    if ( !*(_DWORD *)(v14 + 52) )
     {
       goto LABEL_15;
     }
@@ -202,17 +202,17 @@ LABEL_31:
     }
     if ( v42 )
     {
-      *((_DWORD *)v42 + 3) = (_DWORD)v14 - (_DWORD)v42;
+      *(_DWORD *)(v42 + 12) = v14 - v42;
     }
     v26 = (volatile signed __int64 *)P;
     v42 = v14;
     if ( (_DWORD)v37 )
     {
       WmipInsertStaticNames((unsigned int *)v14, v13, (__int64)P);
-      if ( (*((_DWORD *)v14 + 11) & 0x20) != 0 )
+      if ( (*(_DWORD *)(v14 + 44) & 0x20) != 0 )
       {
         v16 = 1;
-        v14 += 6;
+        v14 += 48LL;
       }
     }
     v34 = (*(_DWORD *)v14 + 7) & 0xFFFFFFF8;
@@ -227,7 +227,7 @@ LABEL_31:
       goto LABEL_16;
     }
     v13 -= v34;
-    v14 = (__int64 *)((char *)v38 + v34);
+    v14 = v34 + v38;
     v38 = v14;
 LABEL_17:
     WmipUnreferenceEntry((__int64)&WmipISChunkInfo, v26);

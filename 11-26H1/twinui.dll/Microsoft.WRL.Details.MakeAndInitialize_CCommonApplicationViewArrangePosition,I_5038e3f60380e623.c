@@ -29,11 +29,11 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CCommonApplication
   int v13; // ecx
   int v14; // eax
   volatile int *v15; // r8
-  _DWORD *v16; // rcx
+  struct _GUID *v16; // rcx
   __int64 v17; // r8
-  _DWORD *v18; // rcx
+  struct _GUID *v18; // rcx
   __int64 v19; // r8
-  _DWORD *v20; // r9
+  GUID *v20; // r9
   _DWORD *v21; // rdx
   volatile int *v23; // [rsp+20h] [rbp-28h] BYREF
   tagRECT *v24; // [rsp+28h] [rbp-20h] BYREF

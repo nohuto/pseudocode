@@ -24,7 +24,7 @@
 
 bool __fastcall NtfsReserveClusters(_LIST_ENTRY *a1, __int64 a2, __int64 a3, unsigned int a4, char a5)
 {
-  __int64 v7; // rdx
+  _LIST_ENTRY *v7; // rdx
   LONGLONG v8; // r13
   __int64 v9; // r14
   __int64 v10; // r15
@@ -41,7 +41,7 @@ bool __fastcall NtfsReserveClusters(_LIST_ENTRY *a1, __int64 a2, __int64 a3, uns
   RTL_BITMAP *v21; // rax
   RTL_BITMAP *v22; // rsi
   unsigned int v23; // r8d
-  __int64 v24; // r14
+  _LIST_ENTRY *v24; // r14
   unsigned int v25; // edx
   char v26; // cl
   __int64 v27; // rdi
@@ -109,7 +109,7 @@ bool __fastcall NtfsReserveClusters(_LIST_ENTRY *a1, __int64 a2, __int64 a3, uns
   PULONG BitMapBuffer; // [rsp+C0h] [rbp-48h]
   __int64 v91; // [rsp+C8h] [rbp-40h]
 
-  v7 = (__int64)a1;
+  v7 = a1;
   v8 = *(_QWORD *)(a2 + 184);
   v83[1] = v8;
   v83[0] = 0LL;
@@ -150,11 +150,11 @@ bool __fastcall NtfsReserveClusters(_LIST_ENTRY *a1, __int64 a2, __int64 a3, uns
       (*(unsigned int *)(v8 + 480) + a3) >> *(_BYTE *)(v8 + 488),
       (a3 + *(unsigned int *)(v8 + 480) + v10) >> *(_BYTE *)(v8 + 488),
       0LL);
-    v7 = (__int64)a1;
+    v7 = a1;
   }
   if ( v7 )
   {
-    NtfsPurgeFileRecordCache(v7);
+    NtfsPurgeFileRecordCache((__int64)v7);
   }
   v14 = *(_QWORD *)(v8 + 72);
   if ( *(_WORD *)v14 != 1794 )
@@ -454,7 +454,7 @@ LABEL_109:
                 v28 += v29 - *(_QWORD *)(v8 + 296);
                 v91 = v28;
               }
-              v24 = (__int64)a1;
+              v24 = a1;
               if ( NtfsIsNoSpaceForReserve(a1, v27 + *(_QWORD *)(v8 + 328) + (*(__int64 *)(v8 + 328) >> 8), v28) )
               {
                 if ( (*(_DWORD *)(a2 + 496) & 0x2000) != 0 )
@@ -601,7 +601,7 @@ LABEL_133:
   }
   v15 |= 8u;
 LABEL_34:
-  v24 = (__int64)a1;
+  v24 = a1;
 LABEL_148:
   if ( (v15 & 4) != 0 )
   {
@@ -622,7 +622,7 @@ LABEL_148:
   }
   if ( (v15 & 1) != 0 )
   {
-    NtfsReleaseFcbEx(v24, *(_QWORD *)(a2 + 176), 0);
+    NtfsReleaseFcbEx((__int64)v24, *(_QWORD *)(a2 + 176), 0);
   }
   return (v15 & 8) != 0;
 }

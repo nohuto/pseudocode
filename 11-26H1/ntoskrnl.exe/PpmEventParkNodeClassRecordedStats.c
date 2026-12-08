@@ -47,7 +47,15 @@ char __fastcall PpmEventParkNodeClassRecordedStats(_WORD *a1, char a2, __int16 a
       LOBYTE(v6) = EtwEventEnabled(PpmEtwHandle, &PPM_ETW_PARK_NODE_CLASS_STATS);
       if ( (_BYTE)v6 )
       {
-        PpmEventAddAffinityMaskAsSubset(0LL, a1, (__int64)v20, (__int64)v23, (__int64)v7, &v22, &v21, &v19);
+        PpmEventAddAffinityMaskAsSubset(
+          0LL,
+          (struct _KAFFINITY_EX *)a1,
+          (__int64)v20,
+          (__int64)v23,
+          (__int64)v7,
+          &v22,
+          &v21,
+          &v19);
         v9 = v19;
         v10 = a5;
         v11 = v19;

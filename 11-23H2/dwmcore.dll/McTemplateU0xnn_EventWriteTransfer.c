@@ -33,7 +33,7 @@ ULONG __fastcall McTemplateU0xnn_EventWriteTransfer(
   v12 = 16LL;
   v14 = 16LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_ETWGUID_DWMUPDATEWINDOW,
            a3,
            4u,

@@ -35,7 +35,7 @@ __int64 __fastcall IppProcessDropSource(__int64 a1, __int64 a2, int a3, const vo
         v9 = 11;
       }
     }
-    IppTraceSessionMulticastOp(4, v9, *(int **)(a1 + 40), (unsigned __int64)a4, a5, v13);
+    IppTraceSessionMulticastOp(4, v9, *(int **)(a1 + 40), (IN_ADDR *)a4, a5, v13);
     return (unsigned int)v13;
   }
   return result;

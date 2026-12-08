@@ -21,17 +21,17 @@ __int64 VirtualDesktopAcessibility_CreateInstance(int a1, ...)
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
   int v8; // [rsp+50h] [rbp+20h] BYREF
   __int64 v9; // [rsp+58h] [rbp+28h] BYREF
-  va_list va; // [rsp+58h] [rbp+28h]
-  __int64 v11; // [rsp+60h] [rbp+30h] BYREF
-  va_list va1; // [rsp+60h] [rbp+30h]
-  __int64 v13; // [rsp+68h] [rbp+38h] BYREF
-  va_list va2; // [rsp+68h] [rbp+38h]
-  __int64 v15; // [rsp+70h] [rbp+40h] BYREF
-  va_list va3; // [rsp+70h] [rbp+40h]
-  __int64 v17; // [rsp+78h] [rbp+48h]
-  volatile signed __int32 *v18; // [rsp+80h] [rbp+50h] BYREF
-  va_list va4; // [rsp+80h] [rbp+50h]
+  __int64 v10; // [rsp+60h] [rbp+30h] BYREF
+  __int64 v11; // [rsp+68h] [rbp+38h] BYREF
+  __int64 v12; // [rsp+70h] [rbp+40h] BYREF
+  __int64 v13; // [rsp+78h] [rbp+48h]
+  volatile signed __int32 *v14; // [rsp+80h] [rbp+50h] BYREF
   va_list va5; // [rsp+88h] [rbp+58h] BYREF
+  va_list va; // [rsp+58h] [rbp+28h]
+  va_list va1; // [rsp+60h] [rbp+30h]
+  va_list va2; // [rsp+68h] [rbp+38h]
+  va_list va3; // [rsp+70h] [rbp+40h]
+  va_list va4; // [rsp+80h] [rbp+50h]
 
   va_start(va5, a1);
   va_start(va4, a1);
@@ -41,18 +41,18 @@ __int64 VirtualDesktopAcessibility_CreateInstance(int a1, ...)
   va_start(va, a1);
   v9 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v11 = va_arg(va2, _QWORD);
+  v10 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v13 = va_arg(va3, _QWORD);
+  v11 = va_arg(va3, _QWORD);
   va_copy(va4, va3);
-  v15 = va_arg(va4, _QWORD);
-  v17 = va_arg(va4, _QWORD);
+  v12 = va_arg(va4, _QWORD);
+  v13 = va_arg(va4, _QWORD);
   va_copy(va5, va4);
-  v18 = va_arg(va5, volatile signed __int32 *);
+  v14 = va_arg(va5, volatile signed __int32 *);
   v8 = a1;
-  v1 = v18;
-  *(_QWORD *)v18 = 0LL;
-  v18 = 0LL;
+  v1 = v14;
+  *(_QWORD *)v14 = 0LL;
+  v14 = 0LL;
   Microsoft::WRL::ComPtr<VirtualDesktopAcessibility>::InternalRelease((volatile signed __int32 **)va4);
   v2 = Microsoft::WRL::Details::MakeAndInitialize<VirtualDesktopAcessibility,VirtualDesktopAcessibility,enum _TABLETMODESTATE &,IVirtualDesktopNotificationServicePrivate * &,IVirtualDesktopCollection * &,IVirtualDesktopManagerPrivate * &,IVirtualDesktopLock * &>(
          (volatile signed __int32 **)va4,
@@ -65,7 +65,7 @@ __int64 VirtualDesktopAcessibility_CreateInstance(int a1, ...)
   if ( v2 >= 0 )
   {
     v4 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,VirtualDesktopNotificationBase<IVirtualDesktopNotification>,IVirtualDesktopAccessibility,IVirtualDesktopAccessibilityInternal,Microsoft::WRL::FtmBase>>(
-           (__int64)v18,
+           (__int64)v14,
            &GUID_06ca098c_9621_4172_8a11_a49c3c499839,
            v1);
     v3 = v4;
@@ -77,10 +77,10 @@ __int64 VirtualDesktopAcessibility_CreateInstance(int a1, ...)
         (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopaccessibility.cpp",
         (const char *)(unsigned int)v4);
     }
-    v5 = v18;
-    if ( v18 )
+    v5 = v14;
+    if ( v14 )
     {
-      v18 = 0LL;
+      v14 = 0LL;
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,VirtualDesktopNotificationBase<IVirtualDesktopNotification>,IVirtualDesktopAccessibility,IVirtualDesktopAccessibilityInternal,Microsoft::WRL::FtmBase>::Release(v5);
     }
   }

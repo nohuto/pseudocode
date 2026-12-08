@@ -33,7 +33,7 @@ __int64 __fastcall CMVPRichEditOleCallback::GetClipboardData(
     {
       if ( hdsa )
       {
-        DSA_DestroyCallback(hdsa, MVPTOKENDATA::s_DestroyCallback, 0LL);
+        DSA_DestroyCallback(hdsa, (PFNDAENUMCALLBACK)MVPTOKENDATA::s_DestroyCallback, 0LL);
       }
     }
   }

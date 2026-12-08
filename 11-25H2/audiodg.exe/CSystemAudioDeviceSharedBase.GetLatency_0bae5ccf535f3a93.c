@@ -30,15 +30,11 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::GetLatency(
   v7 = (*(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v6 + 48LL))(v6, a2, a3);
   if ( v7 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x13u,
-        (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids,
-        v7);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x13u, (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids, v7);
     }
     AudDGTraceLoggingErrorHelper("CSystemAudioDeviceSharedBase::GetLatency", 320, v7);
   }

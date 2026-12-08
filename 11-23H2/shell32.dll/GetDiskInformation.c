@@ -64,7 +64,7 @@ LABEL_14:
       VhdFileName = GetTypeFromExtension(ExtensionW, (enum DISC_IMAGE_TYPE_FLAGS *)&v12);
       if ( VhdFileName >= 0 )
       {
-        VhdFileName = _GetStorageTypeForOpenVirtualDisk(v12, (__int64)a2->LastSessionLeadIn);
+        VhdFileName = _GetStorageTypeForOpenVirtualDisk(v12, (_VIRTUAL_STORAGE_TYPE *)a2->LastSessionLeadIn);
       }
     }
     goto LABEL_17;

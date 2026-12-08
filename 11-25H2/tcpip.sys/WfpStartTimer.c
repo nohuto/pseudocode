@@ -59,7 +59,7 @@ __int64 __fastcall WfpStartTimer(__int64 a1, unsigned int a2, _LIST_ENTRY *a3, P
     {
       KeInitializeTimer(v5);
       Dpc = (_KDPC *)&v5[1];
-      KeInitializeDpc((PRKDPC)&v5[1], WfpKernelModeTimerInternalCallback, v5);
+      KeInitializeDpc((PRKDPC)&v5[1], (PKDEFERRED_ROUTINE)WfpKernelModeTimerInternalCallback, v5);
     }
     if ( a2 <= 1 )
     {

@@ -75,7 +75,7 @@ __int64 __fastcall CRenderTargetManager::CheckOcclusionState(CRenderTargetManage
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_CHECKDEVICESTATE_Start,
       a3,
       1u,
@@ -92,7 +92,7 @@ __int64 __fastcall CRenderTargetManager::CheckOcclusionState(CRenderTargetManage
     {
       v12 = *v10;
       v13 = *v10 + *(int *)(*(_QWORD *)(*v10 + 80) + 12LL) + 80LL;
-      v14 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v13 + 24LL))(v13);
+      v14 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v13 + 24LL))(v13, a2, a3);
       v16 = v14;
       if ( v14 < 0 )
       {
@@ -218,7 +218,7 @@ __int64 __fastcall CRenderTargetManager::CheckOcclusionState(CRenderTargetManage
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_CHECKDEVICESTATE_Stop,
       a3,
       1u,

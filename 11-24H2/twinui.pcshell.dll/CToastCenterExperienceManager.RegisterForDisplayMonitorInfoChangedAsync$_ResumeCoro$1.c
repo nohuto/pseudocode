@@ -21,7 +21,7 @@
 void __fastcall CToastCenterExperienceManager::RegisterForDisplayMonitorInfoChangedAsync__ResumeCoro_1(__int64 a1)
 {
   __int64 (__fastcall ***CurrentAsync)(__int64, __int64 *, __int64 *); // rax
-  __int64 *v2; // rax
+  struct IUnknown *v2; // rax
   __int64 v3; // r15
   _DWORD *v4; // rax
   __int64 v5; // xmm0_8
@@ -51,16 +51,16 @@ void __fastcall CToastCenterExperienceManager::RegisterForDisplayMonitorInfoChan
         goto LABEL_6;
       case 4:
 LABEL_6:
-        v2 = (__int64 *)winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>,1>::await_resume(
-                          a1 + 24,
-                          (winrt *)(a1 + 56));
+        v2 = (struct IUnknown *)winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>,1>::await_resume(
+                                  a1 + 24,
+                                  (winrt *)(a1 + 56));
         v3 = *(_QWORD *)(a1 + 129);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v3 + 328), v2);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v3 + 328), v2);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 56));
         winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 24));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));
         *(_QWORD *)(a1 + 104) = v3;
-        *(_QWORD *)(a1 + 112) = &CToastCenterExperienceManager::OnDisplayMonitorInfoChanged;
+        *(_QWORD *)(a1 + 112) = CToastCenterExperienceManager::OnDisplayMonitorInfoChanged;
         *(_DWORD *)(a1 + 120) = 0;
         *(_DWORD *)(a1 + 124) = *(_DWORD *)(a1 + 84);
         v4 = operator new(40LL);
@@ -99,6 +99,6 @@ LABEL_7:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

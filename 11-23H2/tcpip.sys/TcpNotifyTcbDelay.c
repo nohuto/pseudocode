@@ -38,9 +38,9 @@ void __fastcall TcpNotifyTcbDelay(_DWORD *SpinLock)
   unsigned __int8 v9; // r15
   int v10; // r13d
   signed __int64 (__fastcall *v11)(unsigned int *); // rax
-  KSPIN_LOCK v12; // rcx
-  KSPIN_LOCK v13; // r14
-  __int64 (__fastcall *v14)(); // rax
+  __int64 v12; // rcx
+  __int64 *v13; // r14
+  void (__fastcall *v14)(__int64, __int64); // rax
   __int64 v15; // rax
   __int64 v16; // r13
   unsigned __int64 v17; // r15
@@ -65,9 +65,9 @@ void __fastcall TcpNotifyTcbDelay(_DWORD *SpinLock)
   __int64 v36; // rcx
   __int64 v37; // rax
   void (__fastcall *v38)(_DWORD *); // rax
-  KSPIN_LOCK v39; // rax
+  __int64 v39; // rax
   unsigned __int8 v40; // si
-  __int64 (__fastcall *v41)(); // rax
+  void (__fastcall *v41)(__int64); // rax
   __int64 v42; // rcx
   __int64 v43; // rsi
   bool v44; // zf
@@ -178,11 +178,11 @@ LABEL_5:
       _InterlockedAnd((volatile signed __int32 *)(v12 + 52), 0xFFFDFFFF);
       *(_DWORD *)(v12 + 464) = 0;
     }
-    v13 = *((_QWORD *)SpinLock + 3);
-    v14 = *(__int64 (__fastcall **)())(*(_QWORD *)(*((_QWORD *)SpinLock + 2) + 48LL) + 112LL);
+    v13 = (__int64 *)*((_QWORD *)SpinLock + 3);
+    v14 = *(void (__fastcall **)(__int64, __int64))(*(_QWORD *)(*((_QWORD *)SpinLock + 2) + 48LL) + 112LL);
     if ( v14 != IpNlpConfirmForwardReachability )
     {
-      ((void (__fastcall *)(_QWORD, __int64))v14)(*((_QWORD *)SpinLock + 3), v8);
+      v14(*((_QWORD *)SpinLock + 3), v8);
 LABEL_46:
       if ( v2 )
       {
@@ -197,14 +197,14 @@ LABEL_46:
         }
         if ( v9 == 1 )
         {
-          v41 = *(__int64 (__fastcall **)())(*(_QWORD *)(v39 + 48) + 96LL);
+          v41 = *(void (__fastcall **)(__int64))(*(_QWORD *)(v39 + 48) + 96LL);
           if ( v41 == IpNlpSuspectNeighborReachability )
           {
             IppSuspectNeighborReachability(v8);
           }
           else
           {
-            ((void (__fastcall *)(__int64))v41)(v8);
+            v41(v8);
           }
         }
         else if ( v9 >= v40 && !TcpCheckBHMode((__int64)SpinLock, v8) && v9 == v40 )
@@ -255,7 +255,7 @@ LABEL_46:
       }
       return;
     }
-    v15 = *(_QWORD *)v13;
+    v15 = *v13;
     memset(&v59, 0, sizeof(v59));
     v53 = **(_QWORD **)(v15 + 8);
     v16 = *(_QWORD *)(v8 + 8);
@@ -324,21 +324,21 @@ LABEL_29:
           }
           while ( v18 <= *(_DWORD *)(v53 + 776) );
         }
-        if ( v8 == *(_QWORD *)(v13 + 168) )
+        if ( v8 == v13[21] )
         {
-          v20 = *(_QWORD *)(v13 + 160);
-          if ( !*(_DWORD *)(v13 + 152) && v20 )
+          v20 = v13[20];
+          if ( !*((_DWORD *)v13 + 38) && v20 )
           {
             ++*(_DWORD *)(v20 + 124);
           }
-          *(_WORD *)(v13 + 72) = 1;
-          v21 = *(_BYTE *)(v13 + 40);
+          *((_WORD *)v13 + 36) = 1;
+          v21 = *((_BYTE *)v13 + 40);
           v22 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4;
-          *(_DWORD *)(v13 + 152) = v22;
-          *(_DWORD *)(v13 + 32) = v22;
+          *((_DWORD *)v13 + 38) = v22;
+          *((_DWORD *)v13 + 8) = v22;
           if ( v21 < 0 )
           {
-            *(_BYTE *)(v13 + 40) = v21 & 0x7F;
+            *((_BYTE *)v13 + 40) = v21 & 0x7F;
           }
           if ( v20 )
           {

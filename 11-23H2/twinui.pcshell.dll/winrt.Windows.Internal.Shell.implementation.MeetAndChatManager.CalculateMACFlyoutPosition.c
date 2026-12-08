@@ -68,10 +68,10 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatM
   int v43; // eax
   int v45; // [rsp+28h] [rbp-E0h]
   int v46[2]; // [rsp+38h] [rbp-D0h] BYREF
-  __int64 v47; // [rsp+40h] [rbp-C8h] BYREF
+  RTL_SRWLOCK v47; // [rsp+40h] [rbp-C8h] BYREF
   __int64 v48; // [rsp+48h] [rbp-C0h]
   __int64 v49; // [rsp+50h] [rbp-B8h] BYREF
-  __int64 (__fastcall *v50)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *); // [rsp+58h] [rbp-B0h] BYREF
+  const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *(__fastcall *v50)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *, __int64 *); // [rsp+58h] [rbp-B0h] BYREF
   __int64 v51; // [rsp+60h] [rbp-A8h] BYREF
   int nNumerator[2]; // [rsp+68h] [rbp-A0h] BYREF
   __int64 *v53; // [rsp+70h] [rbp-98h] BYREF
@@ -90,7 +90,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatM
   }
   else
   {
-    v47 = 0LL;
+    v47.Ptr = 0LL;
     v7 = MonitorFromPoint(0LL, 1u);
   }
   v8 = (__int64)v7;
@@ -109,7 +109,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatM
   LODWORD(v48) = MulDiv(12, nNumerator[0], 96);
   v11 = MulDiv(12, nNumerator[1], 96);
   v53 = 0LL;
-  v12 = winrt::immersive_shell_component::get_site<IServiceProvider>(a1 + 2, &v47);
+  v12 = winrt::immersive_shell_component::get_site<IServiceProvider>(a1 + 2, (__int64 *)&v47);
   v13 = *v12;
   v14 = *(__int64 (__fastcall **)(__int64, SID *, GUID *, __int64 **))(*(_QWORD *)*v12 + 24LL);
   wil::com_ptr_t<IViewPresentationMediator,wil::err_returncode_policy>::reset((__int64 *)&v53);
@@ -123,7 +123,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatM
       (const char *)(unsigned int)v15,
       v45);
   }
-  if ( v47 )
+  if ( v47.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v47);
   }
@@ -207,7 +207,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatM
     &v51,
     &v47,
     v8);
-  if ( (unsigned int)winrt::impl::consume_Windows_Foundation_IReference<winrt::Windows::Foundation::IReference<enum winrt::WindowsUdk::UI::Shell::TaskbarAlignment>,enum winrt::WindowsUdk::UI::Shell::TaskbarAlignment>::Value(&v47) == 1 )
+  if ( (unsigned int)winrt::impl::consume_Windows_Foundation_IReference<winrt::Windows::Foundation::IReference<enum winrt::WindowsUdk::UI::Shell::TaskbarAlignment>,enum winrt::WindowsUdk::UI::Shell::TaskbarAlignment>::Value((__int64 *)&v47) == 1 )
   {
     v23 = DWORD2(v59);
     v24 = v59;
@@ -321,7 +321,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatM
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v49);
   }
-  if ( v47 )
+  if ( v47.Ptr )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v47);
   }

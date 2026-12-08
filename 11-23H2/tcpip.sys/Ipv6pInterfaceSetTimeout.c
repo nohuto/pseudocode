@@ -22,8 +22,8 @@
 
 void __fastcall Ipv6pInterfaceSetTimeout(volatile signed __int32 *SpinLock, unsigned int a2, char a3, char a4)
 {
-  PKSPIN_LOCK v6; // rcx
-  KSPIN_LOCK i; // rax
+  volatile signed __int32 *v6; // rcx
+  volatile signed __int32 *i; // rax
   __int64 v8; // rbx
   unsigned int v9; // r14d
   __int64 v10; // r12
@@ -53,7 +53,7 @@ void __fastcall Ipv6pInterfaceSetTimeout(volatile signed __int32 *SpinLock, unsi
   __int128 v37; // [rsp+28h] [rbp-B1h] BYREF
   unsigned int v38; // [rsp+38h] [rbp-A1h]
   PVOID P; // [rsp+40h] [rbp-99h]
-  KSPIN_LOCK *v40; // [rsp+48h] [rbp-91h]
+  volatile signed __int32 **v40; // [rsp+48h] [rbp-91h]
   _KLOCK_QUEUE_HANDLE v41; // [rsp+50h] [rbp-89h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+68h] [rbp-71h] BYREF
   _KLOCK_QUEUE_HANDLE v43; // [rsp+80h] [rbp-59h] BYREF
@@ -68,16 +68,16 @@ void __fastcall Ipv6pInterfaceSetTimeout(volatile signed __int32 *SpinLock, unsi
     _InterlockedAdd(SpinLock + 2, 1u);
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   }
-  v6 = (PKSPIN_LOCK)(SpinLock + 4);
-  for ( i = *((_QWORD *)SpinLock + 2); ; i = *v40 )
+  v6 = SpinLock + 4;
+  for ( i = (volatile signed __int32 *)*((_QWORD *)SpinLock + 2); ; i = *v40 )
   {
-    v40 = (KSPIN_LOCK *)i;
-    if ( (PKSPIN_LOCK)i == v6 )
+    v40 = (volatile signed __int32 **)i;
+    if ( i == v6 )
     {
       break;
     }
-    v8 = i - 176;
-    _InterlockedAdd((volatile signed __int32 *)(i - 176 + 152), 1u);
+    v8 = (__int64)(i - 44);
+    _InterlockedAdd(i - 6, 1u);
     _InterlockedDecrement(SpinLock + 2);
     memset(&v41, 0, sizeof(v41));
     v37 = 0LL;
@@ -281,14 +281,18 @@ LABEL_37:
     }
     if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v8 + 152), 0xFFFFFFFF) == 1 )
     {
-      IoQueueWorkItem(*(PIO_WORKITEM *)(v8 + 144), IppCleanupInterfaceWorkerRoutine, DelayedWorkQueue, (PVOID)v8);
+      IoQueueWorkItem(
+        *(PIO_WORKITEM *)(v8 + 144),
+        (PIO_WORKITEM_ROUTINE)IppCleanupInterfaceWorkerRoutine,
+        DelayedWorkQueue,
+        (PVOID)v8);
     }
     if ( v34 )
     {
       *((_DWORD *)SpinLock + 10) |= 1u;
       break;
     }
-    v6 = (PKSPIN_LOCK)(SpinLock + 4);
+    v6 = SpinLock + 4;
   }
   _InterlockedDecrement(SpinLock + 2);
 }

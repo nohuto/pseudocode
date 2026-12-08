@@ -31,13 +31,13 @@ __int64 __fastcall CProjectedShadowScene::Initialize(CProjectedShadowScene *this
   CProjectedShadowScene::CProjectedShadowSceneInstance *v14; // rax
   int v15; // eax
   int v16; // eax
-  __int64 v17; // rcx
-  __int64 v18; // rcx
+  PVOID Ptr; // rcx
+  PVOID v18; // rcx
   _RTL_CRITICAL_SECTION *v20; // [rsp+20h] [rbp-10h] BYREF
   CProjectedShadowScene::CProjectedShadowSceneInstance *v21; // [rsp+28h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
-  __int64 v23; // [rsp+60h] [rbp+30h] BYREF
-  __int64 v24; // [rsp+68h] [rbp+38h] BYREF
+  RTL_SRWLOCK v23; // [rsp+60h] [rbp+30h] BYREF
+  RTL_SRWLOCK v24; // [rsp+68h] [rbp+38h] BYREF
 
   v20 = &CDesktopManager::s_csDwmInstance;
   EnterCriticalSection(&CDesktopManager::s_csDwmInstance);
@@ -70,7 +70,7 @@ __int64 __fastcall CProjectedShadowScene::Initialize(CProjectedShadowScene *this
       v6 = 40LL;
       goto LABEL_9;
     }
-    v23 = 0LL;
+    v23.Ptr = 0LL;
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v23);
     SharedLightByType = CGlobalLightSet::GetSharedLightByType((__int64)GlobalLightSetForDesktop, 3, &v23);
     v5 = SharedLightByType;
@@ -78,7 +78,7 @@ __int64 __fastcall CProjectedShadowScene::Initialize(CProjectedShadowScene *this
     {
       SharedLightByType = CProjectedShadowScene::CProjectedShadowSceneInstance::Initialize(
                             *((_QWORD *)this + 3),
-                            v23,
+                            (__int64)v23.Ptr,
                             0);
       v5 = SharedLightByType;
       if ( SharedLightByType >= 0 )
@@ -92,13 +92,16 @@ __int64 __fastcall CProjectedShadowScene::Initialize(CProjectedShadowScene *this
         *((_QWORD *)this + 4) = v14;
         if ( v14 )
         {
-          v24 = 0LL;
+          v24.Ptr = 0LL;
           Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v24);
           v15 = CGlobalLightSet::GetSharedLightByType((__int64)GlobalLightSetForDesktop, 4, &v24);
           v5 = v15;
           if ( v15 >= 0 )
           {
-            v16 = CProjectedShadowScene::CProjectedShadowSceneInstance::Initialize(*((_QWORD *)this + 4), v24, 1);
+            v16 = CProjectedShadowScene::CProjectedShadowSceneInstance::Initialize(
+                    *((_QWORD *)this + 4),
+                    (__int64)v24.Ptr,
+                    1);
             v5 = v16;
             if ( v16 < 0 )
             {
@@ -107,17 +110,17 @@ __int64 __fastcall CProjectedShadowScene::Initialize(CProjectedShadowScene *this
                 51LL,
                 (__int64)"clientcore\\windows\\dwm\\udwm\\projectedshadowscene.cpp",
                 (const char *)(unsigned int)v16);
-              v17 = v24;
-              if ( v24 )
+              Ptr = v24.Ptr;
+              if ( v24.Ptr )
               {
-                v24 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v17 + 16LL))(v17);
+                v24.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
               }
-              v18 = v23;
-              if ( v23 )
+              v18 = v23.Ptr;
+              if ( v23.Ptr )
               {
-                v23 = 0LL;
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v18 + 16LL))(v18);
+                v23.Ptr = 0LL;
+                (*(void (__fastcall **)(PVOID))(*(_QWORD *)v18 + 16LL))(v18);
               }
               goto LABEL_28;
             }

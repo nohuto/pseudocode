@@ -9,13 +9,13 @@
 
 char __fastcall TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEquivalentTo(_DWORD *a1, _DWORD *a2)
 {
-  _DWORD *v2; // r8
+  struct tagRECT *v2; // r8
   _DWORD *v3; // r9
   char v4; // dl
   _DWORD *v5; // r8
 
   if ( *a1 == *a2 && a1[1] == a2[1] && a1[2] == a2[2] && a1[3] == a2[3]
-    || TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(a1)
+    || TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty((struct tagRECT *)a1)
     && TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v2)
     || TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsInfinite(v3)
     && TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsInfinite(v5) )

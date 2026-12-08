@@ -20,17 +20,17 @@ ULONG McTemplateU0qxqq_EventWriteTransfer(__int64 a1, __int64 a2, __int64 a3, ..
   __int64 v12; // [rsp+80h] [rbp+2Fh]
   int v13; // [rsp+B8h] [rbp+67h] BYREF
   __int64 v14; // [rsp+C0h] [rbp+6Fh] BYREF
-  va_list va; // [rsp+C0h] [rbp+6Fh]
-  __int64 v16; // [rsp+C8h] [rbp+77h] BYREF
-  va_list va1; // [rsp+C8h] [rbp+77h]
+  __int64 v15; // [rsp+C8h] [rbp+77h] BYREF
   va_list va2; // [rsp+D0h] [rbp+7Fh] BYREF
+  va_list va; // [rsp+C0h] [rbp+6Fh]
+  va_list va1; // [rsp+C8h] [rbp+77h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v14 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v16 = va_arg(va2, _QWORD);
+  v15 = va_arg(va2, _QWORD);
   v13 = a3;
   v6 = 4LL;
   v5 = &v13;
@@ -41,7 +41,7 @@ ULONG McTemplateU0qxqq_EventWriteTransfer(__int64 a1, __int64 a2, __int64 a3, ..
   v12 = 4LL;
   va_copy(v11, va2);
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_DCOMPEVENT_PRIMITIVEGROUP_UPDATE,
            a3,
            5u,

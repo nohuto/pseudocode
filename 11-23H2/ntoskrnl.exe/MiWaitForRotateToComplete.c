@@ -44,17 +44,19 @@ LABEL_2:
         {
           __fastfail(0xEu);
         }
-        MiUnlockWorkingSetExclusive((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], *(_BYTE *)(a2 + 12));
+        MiUnlockWorkingSetExclusive(
+          (_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26],
+          *(_BYTE *)(a2 + 12));
         MiLockVadShared((__int64)CurrentThread, v8);
         MiUnlockAndDereferenceVadShared((PVOID)v8);
-        SharedVm = (LONG *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+        SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
         ExAcquireSpinLockExclusive(SharedVm);
         SharedVm[1] = 0;
       }
       else
       {
         MiUnlockFaultWorkingSet(a2, a2);
-        v9 = (LONG *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+        v9 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
         ExAcquireSpinLockExclusive(v9);
         v9[1] = 0;
         *(_BYTE *)(a2 + 13) |= 1u;

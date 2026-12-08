@@ -67,7 +67,7 @@ __int64 __fastcall CmQueryMultipleValueKey(
   unsigned __int64 v37; // rax
   unsigned int v38; // eax
   unsigned int v39; // ecx
-  BOOL v40; // ecx
+  _BOOL8 v40; // rcx
   unsigned int v41; // edx
   unsigned int v42; // r8d
   int v43; // eax
@@ -372,7 +372,7 @@ LABEL_68:
     }
     v54 = v39;
     LODWORD(Size) = v39;
-    v40 = Feature_2782551353__private_IsEnabledDeviceUsage() != 0;
+    v40 = (unsigned int)Feature_2782551353__private_IsEnabledDeviceUsage() != 0;
     v41 = (v55 + 3) & 0xFFFFFFFC;
     v67 = v41;
     LODWORD(v66) = (v56 + 3) & 0xFFFFFFFC;

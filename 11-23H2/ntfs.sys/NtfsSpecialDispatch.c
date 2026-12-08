@@ -35,7 +35,7 @@ void __fastcall NtfsSpecialDispatch(__int64 a1)
   __int64 v14; // rax
   __int64 v15; // [rsp+20h] [rbp-C8h]
   __int64 v16; // [rsp+38h] [rbp-B0h]
-  __int64 (__fastcall *v17)(__int64); // [rsp+48h] [rbp-A0h]
+  void (__fastcall *v17)(__int64, __int64); // [rsp+48h] [rbp-A0h]
   __int64 v18; // [rsp+58h] [rbp-90h]
   const GUID *OriginalId; // [rsp+70h] [rbp-78h]
   ULONG_PTR v20; // [rsp+78h] [rbp-70h]
@@ -52,7 +52,7 @@ void __fastcall NtfsSpecialDispatch(__int64 a1)
   do
   {
     v2 = *(_QWORD *)(v1 + 96);
-    v17 = *(__int64 (__fastcall **)(__int64))(v1 + 200);
+    v17 = *(void (__fastcall **)(__int64, __int64))(v1 + 200);
     v18 = *(_QWORD *)(v1 + 104);
     *(_QWORD *)(v1 + 200) = 0LL;
     *(_QWORD *)(v1 + 104) = 0LL;
@@ -75,7 +75,7 @@ void __fastcall NtfsSpecialDispatch(__int64 a1)
       LODWORD(v15) = v3;
       McTemplateK0pq_EtwWriteTransfer(v6, &WORKITEM_START, v23[0], v7, v15);
     }
-    if ( (char *)v17 == (char *)&NtfsCorruptionWorker )
+    if ( v17 == NtfsCorruptionWorker )
     {
       NtfsMessageText(0x1F00u);
     }
@@ -91,7 +91,7 @@ void __fastcall NtfsSpecialDispatch(__int64 a1)
       NtfsCheckpointForLogFileFull((_LIST_ENTRY *)v1);
     }
     NtfsPreRequestProcessingExtend(v1, -1073741608);
-    ((void (__fastcall *)(__int64, __int64))v17)(v1, v18);
+    v17(v1, v18);
     NtfsExtendedCompleteRequestInternal(v16, 0LL, 0, 1, 1);
     *(_DWORD *)(v1 + 12) &= ~0x10000u;
     _InterlockedDecrement((volatile signed __int32 *)(v2 + 284));
@@ -102,7 +102,7 @@ void __fastcall NtfsSpecialDispatch(__int64 a1)
       McTemplateK0pq_EtwWriteTransfer(v8, &WORKITEM_COMPLETE, v23[0], v9, v15);
     }
     IoClearActivityIdThread(OriginalId);
-    if ( v17 == NtfsConsolidateAllFileRecords )
+    if ( (char *)v17 == (char *)NtfsConsolidateAllFileRecords )
     {
       KeAcquireGuardedMutex(&stru_1C00A8338);
       v13 = qword_1C00A8370;

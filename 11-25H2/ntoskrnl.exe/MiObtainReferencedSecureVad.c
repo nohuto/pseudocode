@@ -28,15 +28,7 @@ ULONG_PTR __fastcall MiObtainReferencedSecureVad(ULONG_PTR BugCheckParameter3, _
   ULONG_PTR v9; // rbx
   unsigned __int8 v10; // r11
   unsigned __int64 v11; // rsi
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  bool v16; // zf
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
+  bool v12; // zf
 
   CurrentThread = KeGetCurrentThread();
   *a2 = 0;
@@ -46,10 +38,10 @@ ULONG_PTR __fastcall MiObtainReferencedSecureVad(ULONG_PTR BugCheckParameter3, _
   if ( (Process[1].DirectoryTableBase & 0x2000000000LL) != 0 )
   {
     MiUnlockVadTree(0, v6);
-    v16 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v16 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v12 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v12 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v19, v18, v20, v21);
+      KiCheckForKernelApcDelivery();
     }
     *a2 = -1073741558;
   }
@@ -66,10 +58,10 @@ ULONG_PTR __fastcall MiObtainReferencedSecureVad(ULONG_PTR BugCheckParameter3, _
     MiUnlockVadTree(0, v10);
     v11 = v7 >> 12;
     MiLockVad((__int64)CurrentThread, v9);
-    v16 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v16 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v12 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v12 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v13, v12, v14, v15);
+      KiCheckForKernelApcDelivery();
     }
     if ( (*(_DWORD *)(v9 + 48) & 4) != 0 )
     {

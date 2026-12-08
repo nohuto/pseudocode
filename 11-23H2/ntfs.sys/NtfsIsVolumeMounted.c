@@ -28,7 +28,7 @@ __int64 __fastcall NtfsIsVolumeMounted(_LIST_ENTRY *a1, _IRP *a2)
   v10 = 0;
   if ( (unsigned int)NtfsDecodeFileObject(
                        (__int64)a1,
-                       (__int64)a2->Tail.Overlay.CurrentStackLocation->FileObject,
+                       a2->Tail.Overlay.CurrentStackLocation->FileObject,
                        (__int64)&v12,
                        v9,
                        (__int64)&v8,

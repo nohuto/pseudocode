@@ -9,22 +9,22 @@
 
 __int64 __fastcall wil::ResultFromException__lambda_c2b84dc65f1ba037143a467dc4ccf5a8___(__int64 *a1)
 {
-  __int64 *v1; // rdi
+  HSTRING_HEADER *v1; // rdi
   __int64 v2; // rbx
-  __int64 *v3; // rsi
+  HSTRING_HEADER *v3; // rsi
   std::_Ref_count_base *v4; // rcx
 
-  v1 = *(__int64 **)a1[1];
+  v1 = *(HSTRING_HEADER **)a1[1];
   v2 = *a1;
-  v3 = *(__int64 **)(*a1 + 432);
+  v3 = *(HSTRING_HEADER **)(*a1 + 432);
   while ( 1 )
   {
-    v1 += 2;
+    v1 = (HSTRING_HEADER *)((char *)v1 + 16);
     if ( v1 == v3 )
     {
       break;
     }
-    std::shared_ptr<KBViewInfo>::operator=(v1 - 2, v1);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)((char *)v1 - 16), v1);
   }
   v4 = *(std::_Ref_count_base **)(*(_QWORD *)(v2 + 432) - 8LL);
   if ( v4 )

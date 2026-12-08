@@ -15,7 +15,7 @@ __int64 __fastcall KiIpiEnlightenedGuestPriorityKick(__int16 *a1)
   unsigned __int64 v6; // rsi
   unsigned __int16 j; // bx
   unsigned __int64 v8; // rdx
-  __int64 v9; // rdx
+  struct _KPRCB *v9; // rdx
 
   CurrentPrcb = KeGetCurrentPrcb();
   if ( CurrentPrcb->SchedulerAssist )
@@ -34,10 +34,10 @@ __int64 __fastcall KiIpiEnlightenedGuestPriorityKick(__int16 *a1)
             _BitScanForward64(&v8, v6);
             v6 &= ~(1LL << v8);
             result = (__int64)KiProcessorBlock;
-            v9 = KiProcessorBlock[*((unsigned int *)qword_140F27D28 + 64 * j + (unsigned __int8)v8)];
-            if ( (struct _KPRCB *)v9 != CurrentPrcb )
+            v9 = (struct _KPRCB *)KiProcessorBlock[*((unsigned int *)qword_140F27D28 + 64 * j + (unsigned __int8)v8)];
+            if ( v9 != CurrentPrcb )
             {
-              result = KiHvEnlightenedGuestPriorityKick((__int64)CurrentPrcb, v9, KiVpThreadSystemWorkPriority);
+              result = KiHvEnlightenedGuestPriorityKick(CurrentPrcb, v9, KiVpThreadSystemWorkPriority);
             }
           }
           if ( ++j >= (unsigned __int16)*a1 )

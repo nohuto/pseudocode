@@ -24,7 +24,7 @@
 
 struct DelayZonePalmRejection *__fastcall DelayZonePalmRejection::GetInstance(__int64 a1)
 {
-  __int64 v1; // rsi
+  struct DelayZonePalmRejection **v1; // rsi
   NSInstrumentation::CLeakTrackingAllocator *v3; // rdi
   int v4; // eax
   __int64 Pool2; // rbx
@@ -37,10 +37,10 @@ struct DelayZonePalmRejection *__fastcall DelayZonePalmRejection::GetInstance(__
   __int64 v12; // [rsp+110h] [rbp+77h] BYREF
   SIZE_T v13; // [rsp+118h] [rbp+7Fh] BYREF
 
-  v1 = SGDGetUserSessionState(a1) + 17344;
-  if ( *(_QWORD *)v1 )
+  v1 = (struct DelayZonePalmRejection **)(SGDGetUserSessionState(a1) + 17344);
+  if ( *v1 )
   {
-    return *(struct DelayZonePalmRejection **)v1;
+    return *v1;
   }
   v3 = gpLeakTrackingAllocator;
   v12 = 260LL;
@@ -84,7 +84,7 @@ struct DelayZonePalmRejection *__fastcall DelayZonePalmRejection::GetInstance(__
                  v11,
                  BackTrace) )
           {
-            *(_QWORD *)v1 = Pool2;
+            *v1 = (struct DelayZonePalmRejection *)Pool2;
             goto LABEL_7;
           }
         }
@@ -102,7 +102,7 @@ struct DelayZonePalmRejection *__fastcall DelayZonePalmRejection::GetInstance(__
       }
     }
 LABEL_24:
-    *(_QWORD *)v1 = 0LL;
+    *v1 = 0LL;
     return 0LL;
   }
   if ( !NSInstrumentation::CLeakTrackingAllocator::EnsurePoolTagIncrement(gpLeakTrackingAllocator, 0x7A647355u) )
@@ -122,12 +122,12 @@ LABEL_24:
       0x7A647355uLL);
   }
 LABEL_6:
-  *(_QWORD *)v1 = Pool2;
+  *v1 = (struct DelayZonePalmRejection *)Pool2;
   if ( Pool2 )
   {
 LABEL_7:
     DelayZonePalmRejection::Initialize((DelayZonePalmRejection *)Pool2);
-    return *(struct DelayZonePalmRejection **)v1;
+    return *v1;
   }
   return 0LL;
 }

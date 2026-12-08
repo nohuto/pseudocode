@@ -30,7 +30,7 @@ void __fastcall SystemEffectDescriptor::RemoveModesFromOverridingChains(
       v8 = *(__int64 **)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
                           (__int64)this + 32,
                           i);
-      v9 = (_QWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((__int64)a2, j);
+      v9 = (_QWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((struct _GUID *)a2, j);
       v10 = ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v8, v9);
       if ( v10 != -1 )
       {

@@ -76,7 +76,7 @@ __int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __in
   __int16 v45; // [rsp+54h] [rbp-ACh] BYREF
   ULONG_PTR BugCheckParameter3a; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v47; // [rsp+68h] [rbp-98h] BYREF
-  __int64 v48; // [rsp+70h] [rbp-90h] BYREF
+  unsigned __int16 *v48; // [rsp+70h] [rbp-90h] BYREF
   __int64 v49; // [rsp+78h] [rbp-88h] BYREF
   __int64 v50; // [rsp+80h] [rbp-80h] BYREF
   __int64 v51; // [rsp+88h] [rbp-78h] BYREF
@@ -114,11 +114,11 @@ __int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __in
   ULONG *p_Attributes; // [rsp+1B0h] [rbp+B0h]
   int v84; // [rsp+1B8h] [rbp+B8h]
   int v85; // [rsp+1BCh] [rbp+BCh]
-  __int64 *v86; // [rsp+1C0h] [rbp+C0h]
+  unsigned __int16 **v86; // [rsp+1C0h] [rbp+C0h]
   __int64 v87; // [rsp+1C8h] [rbp+C8h]
 
   v3 = *(_QWORD *)(BugCheckParameter3 + 64);
-  v48 = (__int64)a2;
+  v48 = a2;
   LODWORD(v47) = 0;
   v43.QuadPart = 0LL;
   v6 = *(_DWORD *)(v3 + 144);
@@ -186,7 +186,7 @@ LABEL_37:
     while ( v18 < 0x1Fu );
     v7 = (unsigned __int16 *)&v52;
     LOWORD(v52) = 2 * v18;
-    v48 = (__int64)&v52;
+    v48 = (unsigned __int16 *)&v52;
   }
   if ( v14.QuadPart == 2 || v14.QuadPart != 1 && (*(_DWORD *)(BugCheckParameter3 + 4112) & 0x400) == 0 )
   {
@@ -220,7 +220,7 @@ LABEL_37:
     *(LARGE_INTEGER *)(*(_QWORD *)(BugCheckParameter3 + 64) + 168LL) = v43;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter3 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter3 + 80));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter3 + 80));
     }
     KeAbPostRelease(BugCheckParameter3 + 80);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(BugCheckParameter3 + 72), 0LL, 17LL) != 17 )
@@ -328,7 +328,7 @@ LABEL_12:
           *(LARGE_INTEGER *)(*(_QWORD *)(BugCheckParameter3 + 64) + 168LL) = v43;
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter3 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter3 + 80));
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter3 + 80));
           }
           KeAbPostRelease(BugCheckParameter3 + 80);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)(BugCheckParameter3 + 72), 0LL, 17LL) != 17 )
@@ -396,7 +396,7 @@ LABEL_12:
         *(LARGE_INTEGER *)(*(_QWORD *)(BugCheckParameter3 + 64) + 168LL) = v43;
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter3 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter3 + 80));
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter3 + 80));
         }
         KeAbPostRelease(BugCheckParameter3 + 80);
         if ( _InterlockedCompareExchange64(v36, 0LL, 17LL) != 17 )
@@ -405,7 +405,7 @@ LABEL_12:
         }
         KeAbPostRelease((ULONG_PTR)v36);
         CmpUnlockRegistry();
-        CmpLogReorganizeEvent((unsigned __int16 *)v48, v34, v33);
+        CmpLogReorganizeEvent(v48, v34, v33);
         if ( v33 < v34 )
         {
           if ( CmpFirstReorganize )
@@ -454,7 +454,7 @@ LABEL_12:
           v82 = 2LL;
           v84 = 8 * v24;
           v85 = 0;
-          v48 = 0x1000000LL;
+          v48 = (unsigned __int16 *)0x1000000;
           v87 = 8LL;
           tlgWriteTransfer_EtwWriteTransfer(
             (__int64)&dword_140C04390,
@@ -496,7 +496,7 @@ LABEL_12:
         *(LARGE_INTEGER *)(*(_QWORD *)(BugCheckParameter3 + 64) + 168LL) = v43;
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter3 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter3 + 80));
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter3 + 80));
         }
         KeAbPostRelease(BugCheckParameter3 + 80);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)(BugCheckParameter3 + 72), 0LL, 17LL) != 17 )

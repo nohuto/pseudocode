@@ -46,11 +46,11 @@ __int64 __fastcall bSpUpdatePosition(struct SPRITE *a1, struct _POINTL *a2, int 
   __int64 v4; // r14
   __int64 v5; // r12
   struct _POINTL *v7; // r13
-  struct Gre::Base::SESSION_GLOBALS *v9; // rsi
-  int v10; // ecx
+  __int64 v9; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v10; // rsi
+  int v11; // ecx
   LONG x; // edx
   LONG y; // r8d
-  LONG v13; // ecx
   int v14; // ebx
   __int64 v15; // r8
   LONG v16; // eax
@@ -92,7 +92,7 @@ __int64 __fastcall bSpUpdatePosition(struct SPRITE *a1, struct _POINTL *a2, int 
   LONG top; // edx
   struct _POINTL v54; // rax
   struct _RECTL v55; // xmm0
-  int v56; // r8d
+  LONG v56; // r8d
   unsigned __int8 v57; // r10
   struct _POINTL v58; // rax
   int v59; // r9d
@@ -140,18 +140,18 @@ __int64 __fastcall bSpUpdatePosition(struct SPRITE *a1, struct _POINTL *a2, int 
   v80 = a2;
   v78 = 1;
   v85 = Gre::Base::Globals(a1);
-  v9 = v85;
+  v10 = v85;
   if ( v7 )
   {
-    v10 = *((_DWORD *)a1 + 26) - *((_DWORD *)a1 + 24);
+    v11 = *((_DWORD *)a1 + 26) - *((_DWORD *)a1 + 24);
     *((_DWORD *)a1 + 28) = v7->x;
     *((_DWORD *)a1 + 29) = v7->y;
     x = v7->x;
     y = v7->y;
-    si128.right = v7->x + v10;
-    v13 = y + *((_DWORD *)a1 + 27) - *((_DWORD *)a1 + 25);
+    si128.right = v7->x + v11;
+    v9 = (unsigned int)(y + *((_DWORD *)a1 + 27) - *((_DWORD *)a1 + 25));
     si128.left = x;
-    si128.bottom = v13;
+    si128.bottom = v9;
     si128.top = y;
   }
   else
@@ -167,7 +167,7 @@ __int64 __fastcall bSpUpdatePosition(struct SPRITE *a1, struct _POINTL *a2, int 
   {
     v14 = 32;
   }
-  v15 = *(_QWORD *)(W32GetSessionState() + 96);
+  v15 = *(_QWORD *)(W32GetSessionState(v9) + 96);
   v16 = *(_DWORD *)a1;
   v17 = *(_DWORD *)a1 & 0x20;
   v83 = v15;
@@ -237,7 +237,7 @@ LABEL_13:
     vSpDirectDriverAccess((struct _SPRITESTATE *)v5, 0);
     v23 = *(_QWORD *)(v5 + 32);
     v24 = *((_QWORD *)a1 + 16);
-    v25 = (Gre::Base *)*((_QWORD *)v9 + 484);
+    v25 = (Gre::Base *)*((_QWORD *)v10 + 484);
     v26 = 0LL;
     v27 = *((_QWORD *)a1 + 18);
     v84[0] = 0LL;

@@ -17,41 +17,41 @@ void __fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::ItemIn
 {
   __int64 v4; // rcx
   int v5; // eax
-  CWin32ApplicationView *v6; // rbx
+  struct IUnknown *v6; // rbx
   CWin32ApplicationView *v7; // rdi
   int v8; // eax
   CWin32ApplicationView *v9; // rbx
-  CWin32ApplicationView *pExceptionObject; // [rsp+50h] [rbp+30h] BYREF
-  CWin32ApplicationView *v11; // [rsp+60h] [rbp+40h]
-  CWin32ApplicationView *Exception; // [rsp+68h] [rbp+48h]
+  struct IUnknown *pExceptionObject; // [rsp+50h] [rbp+30h] BYREF
+  void *v11; // [rsp+60h] [rbp+40h]
+  struct IUnknown *Exception; // [rsp+68h] [rbp+48h]
 
   v4 = *(_QWORD *)(a1 + 8);
   pExceptionObject = 0LL;
-  v5 = (*(__int64 (__fastcall **)(__int64, void *, CWin32ApplicationView **))(*(_QWORD *)v4 + 24LL))(
+  v5 = (*(__int64 (__fastcall **)(__int64, void *, struct IUnknown **))(*(_QWORD *)v4 + 24LL))(
          v4,
          &_uuidof__AVXamlAltTabViewController__,
          &pExceptionObject);
   __abi_ThrowIfFailed(v5);
-  v6 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)pExceptionObject);
-  __abi_winrt_ptr_dtor(pExceptionObject);
+  v6 = (struct IUnknown *)__abi_winrt_ptr_ctor(pExceptionObject);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)pExceptionObject);
   v11 = v6;
-  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v6);
+  v7 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v6);
   v11 = v7;
-  __abi_winrt_ptr_dtor(v6);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v6);
   if ( !v7 )
   {
-    Exception = (CWin32ApplicationView *)Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = (CWin32ApplicationView *)Platform::DisconnectedException::DisconnectedException((__int64)Exception);
-    pExceptionObject = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::DisconnectedException::DisconnectedException((__int64)Exception);
+    pExceptionObject = (struct IUnknown *)__abi_winrt_ptr_ctor(Exception);
     throw (Platform::DisconnectedException **)&pExceptionObject;
   }
   pExceptionObject = 0LL;
-  v8 = (**(__int64 (__fastcall ***)(CWin32ApplicationView *, void *, CWin32ApplicationView **))v7)(
+  v8 = (**(__int64 (__fastcall ***)(CWin32ApplicationView *, void *, struct IUnknown **))v7)(
          v7,
          &_uuidof__AVXamlAltTabViewController__,
          &pExceptionObject);
   __abi_ThrowIfFailed(v8);
-  v9 = pExceptionObject;
+  v9 = (CWin32ApplicationView *)pExceptionObject;
   Exception = pExceptionObject;
   (*(void (__fastcall **)(char *, __int64))(a1 + 16))((char *)pExceptionObject + *(int *)(a1 + 24), a2);
   __abi_winrt_ptr_dtor(v9);

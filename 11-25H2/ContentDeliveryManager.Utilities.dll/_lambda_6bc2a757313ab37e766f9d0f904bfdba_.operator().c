@@ -33,12 +33,11 @@ char __fastcall _lambda_6bc2a757313ab37e766f9d0f904bfdba_::operator()(__int64 *a
   __int64 *v19; // rax
   HSTRING string; // [rsp+20h] [rbp-60h] BYREF
   HSTRING v22; // [rsp+28h] [rbp-58h] BYREF
-  __int64 v23; // [rsp+30h] [rbp-50h] BYREF
-  const void *v24[4]; // [rsp+38h] [rbp-48h] BYREF
-  const void *v25[4]; // [rsp+58h] [rbp-28h] BYREF
+  HSTRING_HEADER v23; // [rsp+30h] [rbp-50h] BYREF
+  const void *v24[4]; // [rsp+58h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
 
-  LODWORD(v23) = 0;
+  LODWORD(v23.Reserved.Reserved1) = 0;
   v22 = 0LL;
   string = 0LL;
   v6 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)a3 + 56LL);
@@ -68,15 +67,15 @@ char __fastcall _lambda_6bc2a757313ab37e766f9d0f904bfdba_::operator()(__int64 *a
       (int)string);
   }
   StringRawBuffer = (WCHAR *)WindowsGetStringRawBuffer(v22, 0LL);
-  v11 = std::wstring::wstring((__int64)v25, StringRawBuffer);
+  v11 = std::wstring::wstring((__int64)v24, StringRawBuffer);
   v12 = 1;
-  LODWORD(v23) = 1;
+  LODWORD(v23.Reserved.Reserved1) = 1;
   v13 = *a1;
   v17 = 0;
   if ( !std::wstring::compare(*a1 + 232, v11) )
   {
     v15 = (WCHAR *)WindowsGetStringRawBuffer(string, 0LL);
-    v16 = std::wstring::wstring((__int64)v24, v15);
+    v16 = std::wstring::wstring((__int64)&v23.Reserved.Reserved2[8], v15);
     v12 = 3;
     if ( !std::wstring::compare(v13 + 200, v16) )
     {
@@ -86,11 +85,11 @@ char __fastcall _lambda_6bc2a757313ab37e766f9d0f904bfdba_::operator()(__int64 *a
   if ( (v12 & 2) != 0 )
   {
     v12 &= ~2u;
-    std::wstring::_Tidy(v24, 1, 0LL);
+    std::wstring::_Tidy((const void **)&v23.Reserved.Reserved2[8], 1, 0LL);
   }
   if ( (v12 & 1) != 0 )
   {
-    std::wstring::_Tidy(v25, 1, 0LL);
+    std::wstring::_Tidy(v24, 1, 0LL);
   }
   if ( v17 )
   {

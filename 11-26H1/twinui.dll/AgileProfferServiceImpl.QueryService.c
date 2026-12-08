@@ -120,7 +120,7 @@ __int64 __fastcall AgileProfferServiceImpl::QueryService(
       return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                              retaddr,
                              (void *)0x4D,
-                             (unsigned int)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
+                             (__int64)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
                              v17);
     }
   }

@@ -23,7 +23,7 @@ __int64 __fastcall VirtualDesktopController::Initialize(
   wil::AcquireSRWLockExclusive(&v8, (RTL_SRWLOCK *)(a1 + 104));
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 112),
-    *a6);
+    (struct IUnknown *)*a6);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v8);
   return 0LL;
 }

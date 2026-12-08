@@ -20,8 +20,8 @@ __int64 __fastcall MiCommitInitialVadMetadataBits(__int64 a1, __int64 a2, __int6
   struct _KTHREAD *CurrentThread; // rsi
   __int64 Process; // rdi
   __int64 v6; // rcx
-  BOOL v7; // r14d
-  BOOL v8; // edx
+  _BOOL8 v7; // r14
+  int v8; // edx
   __int64 v9; // r8
   struct _KLOCK_ENTRIES *v10; // r9
   int v11; // ebp
@@ -35,9 +35,9 @@ __int64 __fastcall MiCommitInitialVadMetadataBits(__int64 a1, __int64 a2, __int6
   Process = (__int64)CurrentThread->ApcState.Process;
   v6 = *(_QWORD *)(*(_QWORD *)(Process + 1040) + 1392LL);
   v7 = v6 != 0;
-  if ( (unsigned int)HalSystemVectorDispatchEntry(v6, (unsigned int)(v7 + 4), a3, a4) )
+  if ( (unsigned int)HalSystemVectorDispatchEntry(v6, (unsigned int)(v6 != 0) + 4, a3, a4) )
   {
-    v7 = v8;
+    LODWORD(v7) = v8;
   }
   if ( !v7 )
   {

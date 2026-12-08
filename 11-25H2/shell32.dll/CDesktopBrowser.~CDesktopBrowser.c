@@ -68,7 +68,12 @@ void __fastcall CDesktopBrowser::~CDesktopBrowser(CDesktopBrowser *this)
     }
     Microsoft::WRL::ComPtr<IWaitCursorManager>::InternalRelease((CSafeServiceSite **)&ppvOut);
   }
-  `eh vector copy constructor iterator'(v12, (char *)this + 472, 8LL, 21LL, Microsoft::WRL::AgileRef::AgileRef);
+  `eh vector copy constructor iterator'(
+    v12,
+    (char *)this + 472,
+    8LL,
+    21LL,
+    (void (*)(void *, void *))Microsoft::WRL::AgileRef::AgileRef);
   v3 = 0LL;
   v4 = operator new(0xB8uLL, (const struct std::nothrow_t *)&std::nothrow);
   ppvOut = v4;
@@ -109,7 +114,7 @@ void __fastcall CDesktopBrowser::~CDesktopBrowser(CDesktopBrowser *this)
     if ( v8 )
     {
       IUnknown_SetSite(v8, 0LL);
-      Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)this + 121);
+      Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)this + 121);
     }
   }
   CDesktopBrowser::_SetAcceleratorMenu(this, 0LL);
@@ -120,14 +125,14 @@ void __fastcall CDesktopBrowser::~CDesktopBrowser(CDesktopBrowser *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 22);
+  SafeRelease<IViewSettings>((IUnknown *)this + 22);
   v10 = (CDesktopWallpaper *)*((_QWORD *)this + 54);
   if ( v10 )
   {
     CDesktopWallpaper::`scalar deleting destructor'(v10);
   }
   wil::details::unique_storage<wil::details::resource_policy<GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,void (*)(GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *),&void UnregisterGamingFullScreenExperienceChangeNotification(GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *),wistd::integral_constant<unsigned __int64,0>,GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,void (*)(GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *),&void UnregisterGamingFullScreenExperienceChangeNotification(GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *),wistd::integral_constant<unsigned __int64,0>,GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,0,std::nullptr_t>>((__int64 *)this + 122);
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)this + 121);
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)this + 121);
   winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((CDesktopBrowser *)((char *)this + 960));
   winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((CDesktopBrowser *)((char *)this + 952));
   std::_Hash<std::_Umap_traits<HMONITOR__ *,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK,std::_Uhash_compare<HMONITOR__ *,std::hash<HMONITOR__ *>,std::equal_to<HMONITOR__ *>>,std::allocator<std::pair<HMONITOR__ * const,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK>>,0>>::~_Hash<std::_Umap_traits<HMONITOR__ *,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK,std::_Uhash_compare<HMONITOR__ *,std::hash<HMONITOR__ *>,std::equal_to<HMONITOR__ *>>,std::allocator<std::pair<HMONITOR__ * const,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK>>,0>>((__int64)this + 888);

@@ -29,7 +29,7 @@ void __fastcall NtfsSendBeginDismountEvent(__int64 a1, __int64 a2, __int64 a3, i
   PEPROCESS Process; // [rsp+D8h] [rbp-90h] BYREF
   const char *ProcessImageFileName; // [rsp+E0h] [rbp-88h]
   __int64 v18; // [rsp+E8h] [rbp-80h]
-  __int128 v19; // [rsp+F0h] [rbp-78h] BYREF
+  UNICODE_STRING v19; // [rsp+F0h] [rbp-78h] BYREF
   const GUID **v20; // [rsp+100h] [rbp-68h]
   const GUID *v21[3]; // [rsp+110h] [rbp-58h] BYREF
 
@@ -75,7 +75,7 @@ void __fastcall NtfsSendBeginDismountEvent(__int64 a1, __int64 a2, __int64 a3, i
   v21[0] = (const GUID *)&v21[1];
 LABEL_11:
   NtfsFillVcbVolumeGuid(a1);
-  NtfsRepairGetVolumeId(a1, *(_QWORD *)(a1 + 96), 1, (__int64)&v19, v15);
+  NtfsRepairGetVolumeId(a1, *(_QWORD *)(a1 + 96), 1, &v19, v15);
   if ( PsLookupProcessByProcessId(*(HANDLE *)(a1 + 504), &Process) >= 0 )
   {
     ProcessImageFileName = (const char *)PsGetProcessImageFileName((__int64)Process);
@@ -92,8 +92,8 @@ LABEL_11:
       &DISMOUNT_BEGIN,
       v21[0],
       a2 + 7904,
-      (unsigned __int16)v19 >> 1,
-      *((__int64 *)&v19 + 1),
+      v19.Length >> 1,
+      (__int64)v19.Buffer,
       v7,
       v18,
       *(_WORD *)(a2 + 7936) >> 1,
@@ -118,7 +118,7 @@ LABEL_11:
 LABEL_20:
   if ( v15[0] )
   {
-    ExFreePoolWithTag(*((PVOID *)&v19 + 1), 0);
+    ExFreePoolWithTag(v19.Buffer, 0);
   }
   if ( Process )
   {

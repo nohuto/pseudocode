@@ -28,7 +28,7 @@ __int64 __fastcall BadgeWindowUtils::GetFormattedEnterpriseId(
   v10 = 0LL;
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
          &v8,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          13104LL,
          this);
   v5 = v4;

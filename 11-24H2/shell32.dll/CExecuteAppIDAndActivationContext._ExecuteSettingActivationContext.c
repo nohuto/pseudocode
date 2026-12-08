@@ -116,7 +116,7 @@ __int64 __fastcall CExecuteAppIDAndActivationContext::_ExecuteSettingActivationC
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v22);
         v23 = -1LL;
         v24 = -1LL;
-        PCSettingsPathForCurrentUser = GetPCSettingsCommandStringFromItem(v11, (__int64 *)a3, &v22);
+        PCSettingsPathForCurrentUser = GetPCSettingsCommandStringFromItem(v11, a3, &v22);
         if ( PCSettingsPathForCurrentUser >= 0 )
         {
           ppvOut = 0LL;

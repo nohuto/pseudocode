@@ -112,7 +112,7 @@ __int64 __fastcall StorUnitExecuteNvmeSrb(__int64 a1, __int64 a2)
   *(_QWORD *)(v14 + 184) = v19;
   *(_QWORD *)(v6 + 96) = v14;
   *(_QWORD *)(v6 + 104) = v15;
-  RaidAdapterMapBuffers((int *)v5, a2);
+  RaidAdapterMapBuffers((int *)v5, (_IRP *)a2);
   *(_QWORD *)(v14 + 656) = StorUnitExecuteNvmeSrbComplete;
   if ( *(_QWORD *)(v5 + 4960) )
   {

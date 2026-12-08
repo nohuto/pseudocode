@@ -16,7 +16,7 @@
 
 void __fastcall TouchGestureProcessor::PointersUp(TouchGestureProcessor *this)
 {
-  __int64 *v1; // rbx
+  IUnknownVtbl *v1; // rbx
   __int64 *v2; // rcx
   __int64 v3; // rax
   int v4; // edi
@@ -29,7 +29,7 @@ void __fastcall TouchGestureProcessor::PointersUp(TouchGestureProcessor *this)
   volatile signed __int32 *v11; // [rsp+50h] [rbp+10h] BYREF
   volatile signed __int32 *v12; // [rsp+58h] [rbp+18h] BYREF
 
-  v1 = (__int64 *)((char *)this + 8);
+  v1 = (IUnknownVtbl *)((char *)this + 8);
   *((_BYTE *)this + 120) = 0;
   v2 = (__int64 *)*((_QWORD *)this + 1);
   if ( v2 )

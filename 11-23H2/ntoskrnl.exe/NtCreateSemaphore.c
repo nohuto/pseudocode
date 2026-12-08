@@ -40,7 +40,7 @@ NTSTATUS NtCreateSemaphore(
   }
   inserted = ObCreateObjectEx(
                PreviousMode,
-               ExSemaphoreObjectType,
+               (POBJECT_TYPE)ExSemaphoreObjectType,
                (__int64)ObjectAttributes,
                PreviousMode,
                v11,

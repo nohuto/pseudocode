@@ -71,7 +71,7 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<CAudioSessionNotificationProcess
     LODWORD(v14) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0xC7,
-                     (unsigned int)"avcore\\audiocore\\Include\\LockedList.h",
+                     (__int64)"avcore\\audiocore\\Include\\LockedList.h",
                      v5);
     return (unsigned int)v14;
   }

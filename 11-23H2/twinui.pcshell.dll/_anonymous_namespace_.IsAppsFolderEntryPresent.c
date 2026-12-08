@@ -14,7 +14,7 @@ char __fastcall anonymous_namespace_::IsAppsFolderEntryPresent(__int128 *a1)
   char v3; // bl
   __int128 v5; // [rsp+20h] [rbp-28h] BYREF
   __int128 v6; // [rsp+30h] [rbp-18h] BYREF
-  __int64 v7; // [rsp+58h] [rbp+10h] BYREF
+  RTL_SRWLOCK v7; // [rsp+58h] [rbp+10h] BYREF
 
   v1 = 0;
   if ( *((_QWORD *)a1 + 1)
@@ -34,7 +34,7 @@ char __fastcall anonymous_namespace_::IsAppsFolderEntryPresent(__int128 *a1)
       return v3;
     }
   }
-  if ( v7 )
+  if ( v7.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v7);
   }

@@ -11,76 +11,74 @@
  *     KiSetPriorityBoost
  */
 
-char __fastcall KiVpBackingThreadYieldExecution(__int64 a1)
+char __fastcall KiVpBackingThreadYieldExecution(struct _KTHREAD *a1)
 {
   char v1; // di
-  __int64 v2; // rsi
+  _KPROCESS *Process; // rsi
   LARGE_INTEGER PerformanceCounter; // rax
-  signed __int64 v4; // rdx
+  signed __int64 SchedulerAssistYieldBoostAllowedTime; // rdx
   LARGE_INTEGER v5; // r12
   unsigned int v6; // ebp
-  LARGE_INTEGER *i; // rbx
-  unsigned __int64 QuadPart; // r13
-  __int64 v9; // r8
-  unsigned int v11; // [rsp+70h] [rbp+8h] BYREF
-  struct _SINGLE_LIST_ENTRY v12; // [rsp+78h] [rbp+10h] BYREF
+  struct _LIST_ENTRY *i; // rbx
+  unsigned __int64 Flink; // r13
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+70h] [rbp+8h] BYREF
+  struct _SINGLE_LIST_ENTRY v11; // [rsp+78h] [rbp+10h] BYREF
 
   v1 = 1;
-  v12.Next = 0LL;
-  if ( ++*(_DWORD *)(a1 + 1160) >= (unsigned int)KiSchedulerAssistYieldCounterThreshold )
+  v11.Next = 0LL;
+  if ( ++a1->SchedulerAssistYieldCounter >= KiSchedulerAssistYieldCounterThreshold )
   {
-    v2 = *(_QWORD *)(a1 + 544);
-    *(_DWORD *)(a1 + 1160) = 0;
+    Process = a1->Process;
+    a1->SchedulerAssistYieldCounter = 0;
     PerformanceCounter = KeQueryPerformanceCounter(0LL);
-    v4 = *(_QWORD *)(v2 + 248);
+    SchedulerAssistYieldBoostAllowedTime = Process->SchedulerAssistYieldBoostAllowedTime;
     v5 = PerformanceCounter;
-    if ( PerformanceCounter.QuadPart >= v4
-      && v4 == _InterlockedCompareExchange64(
-                 (volatile signed __int64 *)(v2 + 248),
-                 PerformanceCounter.QuadPart + KiSchedulerAssistYieldBoostPeriod,
-                 v4) )
+    if ( PerformanceCounter.QuadPart >= SchedulerAssistYieldBoostAllowedTime
+      && SchedulerAssistYieldBoostAllowedTime == _InterlockedCompareExchange64(
+                                                   &Process->SchedulerAssistYieldBoostAllowedTime,
+                                                   PerformanceCounter.QuadPart + KiSchedulerAssistYieldBoostPeriod,
+                                                   SchedulerAssistYieldBoostAllowedTime) )
     {
       v6 = 0;
-      ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(v2 + 64));
-      for ( i = *(LARGE_INTEGER **)(v2 + 48); i != (LARGE_INTEGER *)(v2 + 48); i = (LARGE_INTEGER *)i->QuadPart )
+      ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)&Process->ProcessLock);
+      for ( i = Process->ThreadListHead.Flink; i != &Process->ThreadListHead; i = i->Flink )
       {
-        if ( (i[-80].LowPart & 0x400000) != 0
-          && SBYTE3(i[-71].QuadPart) < KiVpThreadSystemWorkPriority
-          && BYTE4(i[-47].QuadPart) != 5 )
+        if ( ((__int64)i[-40].Flink & 0x400000) != 0
+          && SBYTE3(i[-36].Blink) < KiVpThreadSystemWorkPriority
+          && BYTE4(i[-24].Blink) != 5 )
         {
-          QuadPart = i[-86].QuadPart;
-          v11 = 0;
-          while ( _interlockedbittestandset64((volatile signed __int32 *)&i[-87], 0LL) )
+          Flink = (unsigned __int64)i[-43].Flink;
+          v10.Value = 0;
+          while ( _interlockedbittestandset64((volatile signed __int32 *)&i[-44].Blink, 0LL) )
           {
             do
             {
-              KeYieldProcessorEx(&v11);
+              KeYieldProcessorEx(&v10);
             }
-            while ( i[-87].QuadPart );
+            while ( i[-44].Blink );
           }
-          if ( (i[-80].LowPart & 0x400000) != 0
-            && SBYTE3(i[-71].QuadPart) < KiVpThreadSystemWorkPriority
-            && BYTE4(i[-47].QuadPart) != 5 )
+          if ( ((__int64)i[-40].Flink & 0x400000) != 0
+            && SBYTE3(i[-36].Blink) < KiVpThreadSystemWorkPriority
+            && BYTE4(i[-24].Blink) != 5 )
           {
             ++v6;
             KiSetPriorityBoost(
-              &v12,
-              (unsigned __int64)&i[-95],
+              &v11,
+              (unsigned __int64)&i[-48].Blink,
               KiVpThreadSystemWorkPriority,
-              QuadPart,
+              Flink,
               KiLockQuantumTarget);
-            ++i[50].HighPart;
-            i[51] = v5;
+            ++HIDWORD(i[25].Flink);
+            i[25].Blink = (struct _LIST_ENTRY *)v5.QuadPart;
           }
-          i[-87].QuadPart = 0LL;
+          i[-44].Blink = 0LL;
         }
       }
-      ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(v2 + 64));
+      ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)&Process->ProcessLock);
       if ( v6 )
       {
-        LOBYTE(v9) = 2;
-        KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v12, v9);
-        ++*(_DWORD *)(v2 + 244);
+        KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v11, 2u);
+        ++Process->SchedulerAssistYieldBoostCount;
         _InterlockedAdd(&KiSchedulerAssistYieldBoostStats, 1u);
         _InterlockedAdd(&dword_140FC241C, v6);
       }

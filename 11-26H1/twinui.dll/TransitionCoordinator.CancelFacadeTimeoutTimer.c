@@ -15,13 +15,13 @@ __int64 __fastcall TransitionCoordinator::CancelFacadeTimeoutTimer(TransitionCoo
   __int64 v1; // rcx
   int v2; // eax
   unsigned int v3; // ebx
-  _QWORD v5[3]; // [rsp+20h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)this + 192,
-    v5);
-  v1 = *(_QWORD *)(v5[0] + 8LL);
+    &v5);
+  v1 = *(_QWORD *)(v5.Ptr + 8);
   if ( v1 )
   {
     v2 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 32LL))(v1);
@@ -39,6 +39,6 @@ __int64 __fastcall TransitionCoordinator::CancelFacadeTimeoutTimer(TransitionCoo
   {
     v3 = 0;
   }
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v5);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v5);
   return v3;
 }

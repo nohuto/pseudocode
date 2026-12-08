@@ -33,8 +33,8 @@ bool __fastcall IoWriteCrashDump(
         __int64 a8,
         char a9)
 {
-  char v9; // bl
-  __int64 v11; // r14
+  bool v9; // bl
+  unsigned __int64 v11; // r14
   unsigned int v13; // esi
   int v14; // edi
   unsigned int v16; // edx
@@ -66,7 +66,7 @@ bool __fastcall IoWriteCrashDump(
   char v42; // [rsp+50h] [rbp-91h]
   char v43; // [rsp+54h] [rbp-8Dh]
   _QWORD v47[6]; // [rsp+80h] [rbp-61h] BYREF
-  __int64 v48; // [rsp+B0h] [rbp-31h] BYREF
+  unsigned __int64 v48; // [rsp+B0h] [rbp-31h] BYREF
   _QWORD *v49; // [rsp+B8h] [rbp-29h]
   __int64 v50; // [rsp+C0h] [rbp-21h]
   unsigned __int64 v51; // [rsp+C8h] [rbp-19h]
@@ -88,7 +88,7 @@ bool __fastcall IoWriteCrashDump(
     v51 = a5;
     v48 = v11;
     v49 = a3;
-    MmSnapTriageDumpInformation((__int64)a6, (unsigned __int64 *)&v48);
+    MmSnapTriageDumpInformation((__int64)a6, &v48);
     if ( !CrashdmpDumpBlock )
     {
       return v9;
@@ -114,7 +114,7 @@ LABEL_16:
       v13 = 1;
       *(_QWORD *)(CrashdmpDumpBlock + 8) = 0LL;
     }
-    ((void (__fastcall *)(__int64, _QWORD, _QWORD))qword_140C6AD30)(1LL, 0LL, v13);
+    qword_140C6AD30(1LL, 0LL, v13);
     v18 = CrashdmpDumpBlock;
     if ( (*(_DWORD *)(CrashdmpDumpBlock + 1368) & 2) != 0 || (v19 = 1, *(_DWORD *)(CrashdmpDumpBlock + 1336) != 5) )
     {

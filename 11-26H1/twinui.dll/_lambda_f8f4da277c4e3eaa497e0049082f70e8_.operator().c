@@ -19,26 +19,25 @@ void __fastcall lambda_f8f4da277c4e3eaa497e0049082f70e8_::operator()(_QWORD **a1
   __int64 v4; // rdi
   _QWORD *v5; // rbx
   _QWORD *v6; // rax
-  _QWORD v7[2]; // [rsp+30h] [rbp-38h] BYREF
-  _QWORD v8[2]; // [rsp+40h] [rbp-28h] BYREF
-  char *v9; // [rsp+70h] [rbp+8h] BYREF
-  SplashScreen::CSplashScreenDCompVisual *v10; // [rsp+78h] [rbp+10h]
+  HSTRING_HEADER v7; // [rsp+30h] [rbp-38h] BYREF
+  char *v8; // [rsp+70h] [rbp+8h] BYREF
+  SplashScreen::CSplashScreenDCompVisual *v9; // [rsp+78h] [rbp+10h]
 
   v2 = (SplashScreen::CSplashScreenDCompVisual *)operator new(168LL);
-  v10 = v2;
+  v9 = v2;
   v3 = *a1[2];
   v4 = (*a1)[47];
-  v9 = (char *)*a1[1];
-  v5 = std::make_shared<SplashScreen::CBasicSplashScreenLayout,>(v8);
-  v6 = std::make_shared<SplashScreen::CSplashScreenConfiguration,unsigned short const * &>(v7, &v9);
-  SplashScreen::CSplashScreenDCompVisual::CSplashScreenDCompVisual((__int64)v2, v9, v4, v3, v6, v5);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v7);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v8);
-  v9 = 0LL;
+  v8 = (char *)*a1[1];
+  v5 = std::make_shared<SplashScreen::CBasicSplashScreenLayout,>(&v7.Reserved.Reserved2[16]);
+  v6 = std::make_shared<SplashScreen::CSplashScreenConfiguration,unsigned short const * &>(&v7, &v8);
+  SplashScreen::CSplashScreenDCompVisual::CSplashScreenDCompVisual((__int64)v2, v8, v4, v3, v6, v5);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v7);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)&v7.Reserved.Reserved2[16]);
+  v8 = 0LL;
   wistd::unique_ptr<SplashScreen::CSplashScreenDCompVisual,wistd::default_delete<SplashScreen::CSplashScreenDCompVisual>>::reset(
     (SplashScreen::CSplashScreenDCompVisual **)*a1 + 46,
     v2);
   wistd::unique_ptr<SplashScreen::CSplashScreenDCompVisual,wistd::default_delete<SplashScreen::CSplashScreenDCompVisual>>::reset(
-    (SplashScreen::CSplashScreenDCompVisual **)&v9,
+    (SplashScreen::CSplashScreenDCompVisual **)&v8,
     0LL);
 }

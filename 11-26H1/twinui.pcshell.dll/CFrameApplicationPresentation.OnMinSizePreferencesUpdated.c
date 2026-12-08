@@ -16,7 +16,7 @@ __int64 __fastcall CFrameApplicationPresentation::OnMinSizePreferencesUpdated(
         CFrameApplicationPresentation *this,
         CFrameApplicationPresentation *a2)
 {
-  HWND *v3; // rax
+  CFrameApplicationPresentation **v3; // rax
   __int64 v4; // rax
   __int64 v5; // rdx
   __int64 v6; // rcx
@@ -28,8 +28,8 @@ __int64 __fastcall CFrameApplicationPresentation::OnMinSizePreferencesUpdated(
   CFrameApplicationPresentation *v13; // [rsp+78h] [rbp+10h] BYREF
 
   v13 = a2;
-  v3 = (HWND *)*((_QWORD *)this + 14);
-  if ( !a2 || a2 != (CFrameApplicationPresentation *)*v3 && *v3 )
+  v3 = (CFrameApplicationPresentation **)*((_QWORD *)this + 14);
+  if ( !a2 || a2 != *v3 && *v3 )
   {
     return 1LL;
   }

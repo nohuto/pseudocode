@@ -11,13 +11,13 @@
 
 __int64 __fastcall Microsoft::WRL::DelegateTraits<-1>::EnsureStackSnapshot(unsigned int a1)
 {
-  __int64 v3; // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK v3; // [rsp+38h] [rbp+10h] BYREF
 
-  v3 = 0LL;
+  v3.Ptr = 0LL;
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v3);
   if ( (int)RoGetMatchingRestrictedErrorInfo(a1, (__int64)&v3) >= 0 )
   {
-    SetRestrictedErrorInfo(v3);
+    SetRestrictedErrorInfo((__int64)v3.Ptr);
   }
   return Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v3);
 }

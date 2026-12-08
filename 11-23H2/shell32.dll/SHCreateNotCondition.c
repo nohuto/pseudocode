@@ -21,7 +21,7 @@ __int64 __fastcall SHCreateNotCondition(__int64 (__fastcall ***a1)(_QWORD, GUID 
          &ppv);
   if ( v6 >= 0 )
   {
-    v6 = SHCreateNotConditionEx(a1, (__int64)ppv, a2, a3);
+    v6 = SHCreateNotConditionEx(a1, (struct IConditionFactory2 *)ppv, a2, a3);
     (*(void (__fastcall **)(LPVOID))(*(_QWORD *)ppv + 16LL))(ppv);
   }
   return (unsigned int)v6;

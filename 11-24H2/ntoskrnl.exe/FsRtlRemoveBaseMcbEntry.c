@@ -224,7 +224,7 @@ LABEL_65:
             v37 = 1;
             v38 = v11;
 LABEL_49:
-            FsRtlRemoveLargeEntry((__int64)Mcb, v38, v37);
+            FsRtlRemoveLargeEntry(Mcb, v38, v37);
           }
           else
           {
@@ -255,7 +255,7 @@ LABEL_49:
       {
         goto LABEL_40;
       }
-      if ( FsRtlAddEntry((__int64)Mcb, v11, 2) )
+      if ( FsRtlAddEntry(Mcb, v11, 2) )
       {
         v41 = (unsigned int)(v11 + 1);
         *((_DWORD *)Mcb->Mapping + 2 * v11 + 1) = *((_DWORD *)Mcb->Mapping + 2 * (unsigned int)(v11 + 2) + 1);
@@ -297,7 +297,7 @@ LABEL_75:
           Mapping[2 * v26] = v4;
           goto LABEL_76;
         }
-        if ( !FsRtlAddEntry((__int64)Mcb, v48, 1) )
+        if ( !FsRtlAddEntry(Mcb, v48, 1) )
         {
           return 0;
         }
@@ -337,7 +337,7 @@ LABEL_40:
       goto LABEL_40;
     }
   }
-  if ( FsRtlAddEntry((__int64)Mcb, v11, 1) )
+  if ( FsRtlAddEntry(Mcb, v11, 1) )
   {
     *((_DWORD *)Mcb->Mapping + 2 * v11 + 1) = -1;
     *((_DWORD *)Mcb->Mapping + 2 * v11) = v4 + v3;

@@ -33,9 +33,9 @@ __int64 __fastcall EffectPack::GetStreamEffect(
   unsigned int v10; // ebx
   __int64 *v11; // r15
   __int64 v12; // rsi
-  struct _GUID v13; // xmm6
-  __int64 v14; // r15
-  unsigned int v15; // esi
+  unsigned int v13; // r8d
+  struct _GUID v14; // xmm6
+  __int64 v15; // r15
   __int64 v16; // rcx
   int v17; // r12d
   __int64 v18; // r14
@@ -44,29 +44,30 @@ __int64 __fastcall EffectPack::GetStreamEffect(
   __int64 v21; // rcx
   int v22; // ecx
   __int64 v23; // r10
-  __int64 v24; // r11
-  int k; // eax
-  _QWORD *v26; // r8
-  __int64 v27; // r8
-  int m; // ecx
-  __int64 v29; // rax
-  bool v30; // zf
-  int n; // eax
-  __int64 v33; // rcx
-  _QWORD *v34; // rax
-  __int64 v35; // rcx
-  std::_Ref_count_base *v36; // rsi
-  struct _GUID v37; // [rsp+78h] [rbp-51h] BYREF
-  struct _GUID v38; // [rsp+88h] [rbp-41h]
+  __int64 k; // r9
+  __int64 v25; // r11
+  int m; // eax
+  _QWORD *v27; // r8
+  __int64 v28; // r8
+  int n; // ecx
+  __int64 v30; // rax
+  bool v31; // zf
+  int ii; // eax
+  __int64 v34; // rcx
+  _QWORD *v35; // rax
+  __int64 v36; // rcx
+  std::_Ref_count_base *v37; // rsi
+  struct _GUID v38; // [rsp+78h] [rbp-51h] BYREF
+  struct _GUID v39; // [rsp+88h] [rbp-41h]
   PROPVARIANT pvar; // [rsp+98h] [rbp-31h] BYREF
-  __int64 v40; // [rsp+118h] [rbp+4Fh]
-  struct _GUID *v41; // [rsp+120h] [rbp+57h]
-  unsigned int v42; // [rsp+128h] [rbp+5Fh]
-  int v43; // [rsp+130h] [rbp+67h]
+  __int64 v41; // [rsp+118h] [rbp+4Fh]
+  struct _GUID *v42; // [rsp+120h] [rbp+57h]
+  unsigned int v43; // [rsp+128h] [rbp+5Fh]
+  int v44; // [rsp+130h] [rbp+67h]
 
-  v43 = j;
-  v42 = a3;
-  v41 = a2;
+  v44 = j;
+  v43 = a3;
+  v42 = a2;
   v7 = (int)j;
   v8 = a2;
   v9 = this;
@@ -89,7 +90,7 @@ __int64 __fastcall EffectPack::GetStreamEffect(
     goto LABEL_77;
   }
   v12 = 96LL * (int)j;
-  v40 = v12;
+  v41 = v12;
   SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v12 + *((_QWORD *)this + 181)));
   if ( v7 >= *((_QWORD *)v9 + 182) )
   {
@@ -109,18 +110,18 @@ __int64 __fastcall EffectPack::GetStreamEffect(
   {
     return v10;
   }
-  a3 = v42;
-  if ( v42 )
+  v13 = v43;
+  if ( v43 )
   {
     goto LABEL_45;
   }
-  v13 = *v8;
+  v14 = *v8;
   if ( v7 >= *((_QWORD *)v9 + 180) )
   {
     goto LABEL_77;
   }
-  v14 = v12 + *((_QWORD *)v9 + 181);
-  v15 = v42 + 1;
+  v15 = v12 + *((_QWORD *)v9 + 181);
+  LODWORD(v12) = 1;
   v16 = *(_QWORD *)(*((_QWORD *)v9 + 198) + 80LL);
   if ( !v16 )
   {
@@ -133,18 +134,18 @@ __int64 __fastcall EffectPack::GetStreamEffect(
          &pvar) >= 0
     && pvar.vt == 19 )
   {
-    v15 = pvar.lVal == 0;
+    v12 = pvar.lVal == 0;
   }
   PropVariantClear(&pvar);
-  if ( v15 || (_DWORD)v7 == 3 )
+  if ( (_DWORD)v12 || (_DWORD)v7 == 3 )
   {
 LABEL_19:
-    v38 = v13;
-    v37 = v13;
-    if ( *(_BYTE *)(v14 + 52) )
+    v39 = v14;
+    v38 = v14;
+    if ( *(_BYTE *)(v15 + 52) )
     {
       v17 = 0;
-      v18 = *(int *)(v14 + 40);
+      v18 = *(int *)(v15 + 40);
       v19 = 0LL;
       for ( i = 0LL; ; i += 16LL )
       {
@@ -157,10 +158,10 @@ LABEL_19:
           ATL::_AtlRaiseException(0xC000008C);
           __debugbreak();
         }
-        v21 = *(_QWORD *)(i + *(_QWORD *)(v14 + 32));
+        v21 = *(_QWORD *)(i + *(_QWORD *)(v15 + 32));
         if ( *(_BYTE *)(v21 + 20) )
         {
-          if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v21, &v37) != -1 )
+          if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v21, &v38) != -1 )
           {
             break;
           }
@@ -168,74 +169,74 @@ LABEL_19:
         ++v17;
         ++v19;
       }
-      EnterCriticalSection((LPCRITICAL_SECTION)(v14 + 56));
-      v34 = (_QWORD *)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
-                        v14 + 32,
+      EnterCriticalSection((LPCRITICAL_SECTION)(v15 + 56));
+      v35 = (_QWORD *)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
+                        v15 + 32,
                         v17);
-      v35 = v34[1];
-      if ( v35 )
+      v36 = v35[1];
+      if ( v36 )
       {
-        _InterlockedIncrement((volatile signed __int32 *)(v35 + 8));
+        _InterlockedIncrement((volatile signed __int32 *)(v36 + 8));
       }
-      *(_QWORD *)&pvar.vt = *v34;
-      v36 = (std::_Ref_count_base *)v34[1];
-      pvar.hVal.QuadPart = (LONGLONG)v36;
+      *(_QWORD *)&pvar.vt = *v35;
+      v37 = (std::_Ref_count_base *)v35[1];
+      pvar.hVal.QuadPart = (LONGLONG)v37;
       if ( (int)SystemEffectChainDescriptor::Resolve(
                   *(SystemEffectChainDescriptor **)&pvar.vt,
-                  (struct SystemEffectDescriptor *)v14) < 0 )
+                  (struct SystemEffectDescriptor *)v15) < 0 )
       {
-        if ( v36 )
+        if ( v37 )
         {
-          std::_Ref_count_base::_Decref(v36);
+          std::_Ref_count_base::_Decref(v37);
         }
-        if ( v14 != -56 )
+        if ( v15 != -56 )
         {
-          LeaveCriticalSection((LPCRITICAL_SECTION)(v14 + 56));
+          LeaveCriticalSection((LPCRITICAL_SECTION)(v15 + 56));
         }
         goto LABEL_35;
       }
-      if ( v36 )
+      if ( v37 )
       {
-        std::_Ref_count_base::_Decref(v36);
+        std::_Ref_count_base::_Decref(v37);
       }
-      if ( v14 != -56 )
+      if ( v15 != -56 )
       {
-        LeaveCriticalSection((LPCRITICAL_SECTION)(v14 + 56));
+        LeaveCriticalSection((LPCRITICAL_SECTION)(v15 + 56));
       }
     }
 LABEL_25:
     v22 = 0;
     v23 = 0LL;
-    for ( j = 0LL; ; j += 16LL )
+    for ( k = 0LL; ; k += 16LL )
     {
-      if ( v23 >= *(int *)(v14 + 40) )
+      if ( v23 >= *(int *)(v15 + 40) )
       {
         goto LABEL_35;
       }
-      if ( j < 0 )
+      if ( k < 0 )
       {
         ATL::_AtlRaiseException(0xC000008C);
         __debugbreak();
       }
-      v24 = *(_QWORD *)(j + *(_QWORD *)(v14 + 32));
-      for ( k = 0; ; ++k )
+      v25 = *(_QWORD *)(k + *(_QWORD *)(v15 + 32));
+      for ( m = 0; ; ++m )
       {
-        if ( k >= *(_DWORD *)(v24 + 8) )
+        if ( m >= *(_DWORD *)(v25 + 8) )
         {
           goto LABEL_56;
         }
-        v26 = (_QWORD *)(*(_QWORD *)v24 + 16LL * k);
-        a2 = (struct _GUID *)(*v26 - *(_QWORD *)&v37.Data1);
-        if ( *v26 == *(_QWORD *)&v37.Data1 )
+        v27 = (_QWORD *)(*(_QWORD *)v25 + 16LL * m);
+        a2 = (struct _GUID *)(*v27 - *(_QWORD *)&v38.Data1);
+        if ( *v27 == *(_QWORD *)&v38.Data1 )
         {
-          a2 = (struct _GUID *)(v26[1] - *(_QWORD *)v37.Data4);
+          a2 = (struct _GUID *)(v27[1] - *(_QWORD *)v38.Data4);
         }
         if ( !a2 )
         {
           break;
         }
       }
-      if ( k != -1 )
+      if ( m != -1 )
       {
         break;
       }
@@ -245,83 +246,83 @@ LABEL_56:
     }
     if ( v22 != -1 )
     {
-      if ( v22 < 0 || v22 >= *(_DWORD *)(v14 + 40) )
+      if ( v22 < 0 || v22 >= *(_DWORD *)(v15 + 40) )
       {
         ATL::_AtlRaiseException(0xC000008C);
         __debugbreak();
       }
-      v30 = *(_QWORD *)(*(_QWORD *)(v14 + 32) + 16LL * v22) == 0LL;
+      v31 = *(_QWORD *)(*(_QWORD *)(v15 + 32) + 16LL * v22) == 0LL;
       goto LABEL_43;
     }
 LABEL_35:
-    v27 = *(_QWORD *)(v14 + 16);
-    if ( !v27 )
+    v28 = *(_QWORD *)(v15 + 16);
+    if ( !v28 )
     {
       return v10;
     }
-    for ( m = 0; ; ++m )
+    for ( n = 0; ; ++n )
     {
-      if ( m >= *(_DWORD *)(v27 + 8) )
+      if ( n >= *(_DWORD *)(v28 + 8) )
       {
         return v10;
       }
-      a2 = (struct _GUID *)(*(_QWORD *)v27 + 16LL * m);
-      v29 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&v38.Data1;
-      if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&v38.Data1 )
+      a2 = (struct _GUID *)(*(_QWORD *)v28 + 16LL * n);
+      v30 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&v39.Data1;
+      if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&v39.Data1 )
       {
-        v29 = *(_QWORD *)a2->Data4 - *(_QWORD *)v38.Data4;
+        v30 = *(_QWORD *)a2->Data4 - *(_QWORD *)v39.Data4;
       }
-      if ( !v29 )
+      if ( !v30 )
       {
         break;
       }
     }
-    v30 = m == -1;
+    v31 = n == -1;
     goto LABEL_43;
   }
-  v37 = v13;
-  for ( n = 0; n < *(_DWORD *)(v14 + 8); ++n )
+  v38 = v14;
+  for ( ii = 0; ii < *(_DWORD *)(v15 + 8); ++ii )
   {
-    a2 = (struct _GUID *)(*(_QWORD *)v14 + 16LL * n);
-    v33 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&v37.Data1;
-    if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&v37.Data1 )
+    a2 = (struct _GUID *)(*(_QWORD *)v15 + 16LL * ii);
+    v34 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&v38.Data1;
+    if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&v38.Data1 )
     {
-      v33 = *(_QWORD *)a2->Data4 - *(_QWORD *)v37.Data4;
+      v34 = *(_QWORD *)a2->Data4 - *(_QWORD *)v38.Data4;
     }
-    if ( !v33 )
+    if ( !v34 )
     {
       goto LABEL_61;
     }
   }
-  n = -1;
+  ii = -1;
 LABEL_61:
-  v30 = n == -1;
+  v31 = ii == -1;
 LABEL_43:
-  if ( !v30 )
+  if ( !v31 )
   {
-    v12 = v40;
+    v12 = v41;
     v11 = (__int64 *)a6;
-    a3 = 0LL;
+    v13 = 0;
 LABEL_45:
-    this = (EffectPack *)v43;
-    if ( (unsigned __int64)v43 < *((_QWORD *)v9 + 180) )
+    this = (EffectPack *)v44;
+    if ( (unsigned __int64)v44 < *((_QWORD *)v9 + 180) )
     {
-      *(struct _GUID *)&pvar.vt = *v41;
+      *(struct _GUID *)&pvar.vt = *v42;
       return (unsigned int)EffectPack::GetInitializedSystemEffectInterface(
                              (__int64)v9,
                              v12 + *((_QWORD *)v9 + 181),
                              1,
                              0,
                              (__m128i *)&pvar,
-                             a3,
+                             v13,
                              0,
-                             v43,
+                             v44,
                              (__int64 **)a5,
                              v11,
                              (__int64 *)a7);
     }
 LABEL_77:
-    _o_terminate(this, a2, a3, j);
+    _o_terminate(this, a2);
     __debugbreak();
     JUMPOUT(0x180010F45LL);
   }

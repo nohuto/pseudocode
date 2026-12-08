@@ -18,7 +18,10 @@ __int64 __fastcall CCommandStoreShimOverIContextMenuCB::Execute(CCommandStoreShi
   if ( *((_DWORD *)this + 22) )
   {
     v5 = 0LL;
-    DataObjectFromShellItemArray = CreateDataObjectFromShellItemArray(*((_QWORD *)this + 5), a2, (void **)&v5);
+    DataObjectFromShellItemArray = CreateDataObjectFromShellItemArray(
+                                     *((struct IShellItemArray **)this + 5),
+                                     a2,
+                                     (void **)&v5);
     if ( DataObjectFromShellItemArray >= 0 )
     {
       DataObjectFromShellItemArray = CCommandStoreShimOverIContextMenuCB::_ValidateOrInvokeVerb(

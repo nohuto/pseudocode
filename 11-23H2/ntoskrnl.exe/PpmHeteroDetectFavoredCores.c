@@ -41,7 +41,7 @@ char __fastcall PpmHeteroDetectFavoredCores(__int64 a1)
   }
   *(_DWORD *)(a1 + 4) = 1;
   v13[1] = (unsigned __int16 *)qword_140C0BD68;
-  v13[0] = (unsigned __int16 *)&PpmPerfStatesRegistered;
+  v13[0] = &PpmPerfStatesRegistered;
   v14 = 0;
   while ( !(unsigned int)KeEnumerateNextProcessor(&v17, v13) )
   {

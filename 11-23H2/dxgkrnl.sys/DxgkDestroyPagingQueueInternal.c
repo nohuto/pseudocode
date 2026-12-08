@@ -17,7 +17,7 @@
 
 __int64 __fastcall DxgkDestroyPagingQueueInternal(struct D3DDDI_DESTROYPAGINGQUEUE *a1, int a2, __int64 a3)
 {
-  struct D3DDDI_DESTROYPAGINGQUEUE *p_hPagingQueue; // rbx
+  unsigned int *p_hPagingQueue; // rbx
   __int64 v5; // rdx
   ULONG64 v6; // rcx
   struct DXGPROCESS *Current; // rsi
@@ -37,9 +37,9 @@ __int64 __fastcall DxgkDestroyPagingQueueInternal(struct D3DDDI_DESTROYPAGINGQUE
   __int64 v22; // [rsp+60h] [rbp-38h]
   char v23; // [rsp+68h] [rbp-30h]
   _BYTE v24[32]; // [rsp+70h] [rbp-28h] BYREF
-  D3DKMT_HANDLE hPagingQueue; // [rsp+A8h] [rbp+10h] BYREF
+  int v25; // [rsp+A8h] [rbp+10h] BYREF
 
-  p_hPagingQueue = a1;
+  p_hPagingQueue = &a1->hPagingQueue;
   v21 = -1;
   v22 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -56,24 +56,24 @@ __int64 __fastcall DxgkDestroyPagingQueueInternal(struct D3DDDI_DESTROYPAGINGQUE
     v23 = 0;
   }
   DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v21, 2118);
-  hPagingQueue = 0;
+  v25 = 0;
   if ( a2 )
   {
     v6 = MmUserProbeAddress;
     if ( (unsigned __int64)p_hPagingQueue >= MmUserProbeAddress )
     {
-      p_hPagingQueue = (struct D3DDDI_DESTROYPAGINGQUEUE *)MmUserProbeAddress;
+      p_hPagingQueue = (unsigned int *)MmUserProbeAddress;
     }
-    hPagingQueue = p_hPagingQueue->hPagingQueue;
-    p_hPagingQueue = (struct D3DDDI_DESTROYPAGINGQUEUE *)&hPagingQueue;
+    v25 = *p_hPagingQueue;
+    p_hPagingQueue = (unsigned int *)&v25;
   }
   Current = DXGPROCESS::GetCurrent(v6, v5);
   DXGHANDLETABLELOCKEXCLUSIVE::DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v24, Current);
-  v8 = (p_hPagingQueue->hPagingQueue >> 6) & 0xFFFFFF;
+  v8 = (*p_hPagingQueue >> 6) & 0xFFFFFF;
   if ( v8 < *((_DWORD *)Current + 74) )
   {
     v9 = *((_QWORD *)Current + 35);
-    if ( ((p_hPagingQueue->hPagingQueue >> 25) & 0x60) == (*(_BYTE *)(v9 + 16LL * v8 + 8) & 0x60)
+    if ( ((*p_hPagingQueue >> 25) & 0x60) == (*(_BYTE *)(v9 + 16LL * v8 + 8) & 0x60)
       && (*(_DWORD *)(v9 + 16LL * v8 + 8) & 0x2000) == 0 )
     {
       v10 = *(_DWORD *)(v9 + 16LL * v8 + 8) & 0x1F;
@@ -91,7 +91,7 @@ __int64 __fastcall DxgkDestroyPagingQueueInternal(struct D3DDDI_DESTROYPAGINGQUE
   }
   v11 = 0LL;
 LABEL_15:
-  v12 = p_hPagingQueue->hPagingQueue;
+  v12 = *p_hPagingQueue;
   if ( v11 )
   {
     v13 = ((unsigned int)v12 >> 6) & 0xFFFFFF;

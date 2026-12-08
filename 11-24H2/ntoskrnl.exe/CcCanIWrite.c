@@ -95,7 +95,7 @@ BOOLEAN __stdcall CcCanIWrite(PFILE_OBJECT FileObject, ULONG BytesToWrite, BOOLE
       return v7;
     }
     KeRcuReadLock();
-    v12 = CcReferencePartitionFromFileObject((__int64)FileObject);
+    v12 = CcReferencePartitionFromFileObject(FileObject);
     PrivateVolumeCacheMapFromFileObject = CcGetPrivateVolumeCacheMapFromFileObject(FileObject, v12);
     CcReferencePrivateVolumeCacheMap((__int64)PrivateVolumeCacheMapFromFileObject);
     v13 = (_LIST_ENTRY *)(PrivateVolumeCacheMapFromFileObject + 138);
@@ -117,7 +117,7 @@ BOOLEAN __stdcall CcCanIWrite(PFILE_OBJECT FileObject, ULONG BytesToWrite, BOOLE
     }
     v32 = v15;
     HIBYTE(v28) = 1;
-    IsFileObjectDirectMapped = CcIsFileObjectDirectMapped((__int64)FileObject);
+    IsFileObjectDirectMapped = CcIsFileObjectDirectMapped(FileObject);
     if ( !byte_140F8F601 )
     {
       SectionObjectPointer = FileObject->SectionObjectPointer;
@@ -185,7 +185,7 @@ BOOLEAN __stdcall CcCanIWrite(PFILE_OBJECT FileObject, ULONG BytesToWrite, BOOLE
       }
       if ( (xmmword_140FC7B10 & 0x20000) != 0 )
       {
-        CcPerfLogCanWriteFail((__int64)FileObject, BytesToWrite, *(_QWORD *)(v12 + 1056), *(_QWORD *)(v12 + 1080));
+        CcPerfLogCanWriteFail(FileObject, BytesToWrite, *(_QWORD *)(v12 + 1056), *(_QWORD *)(v12 + 1080));
       }
       CcAdjustWriteBehindThreadPoolIfNeeded(v12, 1);
       if ( Wait )

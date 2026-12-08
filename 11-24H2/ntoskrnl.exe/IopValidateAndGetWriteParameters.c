@@ -34,10 +34,10 @@ __int64 __fastcall IopValidateAndGetWriteParameters(
   struct _KTHREAD **v17; // rax
   struct _KTHREAD *i; // rax
   struct _KTHREAD *v19; // rax
-  _QWORD *v20; // rdx
+  struct _KTHREAD **v20; // rdx
   unsigned __int64 v21; // rcx
   __int64 v22; // rdx
-  struct _KTHREAD *v23; // r8
+  unsigned __int64 v23; // r8
   _KPROCESS *Process; // rcx
   __int16 v25; // ax
   struct _KTHREAD *Lock; // rcx
@@ -48,13 +48,13 @@ __int64 __fastcall IopValidateAndGetWriteParameters(
   unsigned __int8 v32; // r14
   struct _KTHREAD *v33; // rax
   char *v34; // rax
-  _KSCHEDULING_GROUP *volatile *v35; // rdx
+  struct _KTHREAD **v35; // rdx
   struct _KTHREAD *v36; // rdx
   KPROCESSOR_MODE v37; // r9
   _KEVENT *v38; // rcx
-  __int64 v39; // r9
-  unsigned int v40; // edx
-  _DWORD *v41; // r8
+  struct _KTHREAD *v39; // r9
+  unsigned int Dpc_low; // edx
+  struct _KTHREAD **v41; // r8
   unsigned int v42; // r10d
   int v43; // ecx
   int v44; // eax
@@ -144,7 +144,7 @@ LABEL_16:
       v21 = 0x7FFFFFFF0000LL;
     }
     *(_DWORD *)v21 = *(_DWORD *)v21;
-    v23 = a1[5];
+    v23 = (unsigned __int64)a1[5];
     Process = KeGetCurrentThread()->ApcState.Process;
     if ( Process[1].ReadyTime )
     {
@@ -154,7 +154,7 @@ LABEL_16:
         Lock = (struct _KTHREAD *)(unsigned int)a1[7]->Header.Lock;
         Lock->Header.LockNV = Lock->Header.LockNV;
         a1[7] = Lock;
-        a1[5] = (struct _KTHREAD *)((unsigned __int64)v23 | 1);
+        a1[5] = (struct _KTHREAD *)(v23 | 1);
       }
     }
     if ( a1[2]->ApcState.ApcListHead[1].Blink && ((unsigned __int64)a1[5] & 0xFFFFFFFFFFFFFFFEuLL) != 0 )
@@ -182,11 +182,12 @@ LABEL_16:
   }
   if ( *((_BYTE *)a1 + 8) && (a1[2]->CurrentRunTime & 8) != 0 )
   {
-    if ( (v39 = *v20, v40 = *(unsigned __int16 *)(*v20 + 304LL), v41 = a1 + 9, (_WORD)v40)
-      && (v42 = v40, ((v40 - 1) & *v41) != 0)
-      || (v42 = v40, (*(unsigned int *)(v39 + 152) & (unsigned __int64)a1[8]) != 0) )
+    if ( (v39 = *v20, Dpc_low = LOWORD((*v20)->Timer.Dpc), v41 = a1 + 9, (_WORD)Dpc_low)
+      && (v42 = Dpc_low, ((Dpc_low - 1) & *(_DWORD *)v41) != 0)
+      || (v42 = Dpc_low, (LODWORD(v39->ApcState.ApcListHead[0].Flink) & (unsigned __int64)a1[8]) != 0) )
     {
-      if ( (_WORD)v40 && *v41 % v42 || (*(unsigned int *)(v39 + 152) & (unsigned __int64)a1[8]) != 0 )
+      if ( (_WORD)Dpc_low && *(_DWORD *)v41 % v42
+        || (LODWORD(v39->ApcState.ApcListHead[0].Flink) & (unsigned __int64)a1[8]) != 0 )
       {
         goto LABEL_92;
       }
@@ -196,7 +197,7 @@ LABEL_16:
       v43 = *((_DWORD *)a1 + 20);
       if ( (v43 != -1 || *((_DWORD *)a1 + 21) != -1) && (v43 != -2 || *((_DWORD *)a1 + 21) != -1 || !*((_BYTE *)a1 + 9)) )
       {
-        v44 = *(unsigned __int16 *)(v39 + 304);
+        v44 = LOWORD(v39->Timer.Dpc);
         if ( (_WORD)v44 )
         {
           if ( ((v44 - 1) & v43) != 0 )
@@ -259,10 +260,10 @@ LABEL_47:
       }
       goto LABEL_93;
     }
-    v35 = (_KSCHEDULING_GROUP *volatile *)(a1 + 10);
+    v35 = a1 + 10;
     if ( !a3 && !*(_DWORD *)v35 || *(_DWORD *)v35 == -2 && *((_DWORD *)a1 + 21) == -1 )
     {
-      *v35 = a1[2]->SchedulingGroup;
+      *v35 = (struct _KTHREAD *)a1[2]->SchedulingGroup;
     }
   }
   else if ( !a3 && (a1[2]->CurrentRunTime & 0x280) == 0 )

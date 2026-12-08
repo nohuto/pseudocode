@@ -67,7 +67,7 @@ __int64 __fastcall MiMapNewPfns(
   if ( (a4 & 2) != 0 )
   {
     CurrentThread = KeGetCurrentThread();
-    MiLockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
     v16 = v22;
   }
   else
@@ -78,7 +78,7 @@ __int64 __fastcall MiMapNewPfns(
   {
     if ( CurrentThread )
     {
-      MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+      MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
     }
     return 3221225626LL;
   }
@@ -148,7 +148,7 @@ LABEL_26:
     (unsigned __int16 *)v18);
   if ( CurrentThread )
   {
-    MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
   }
   if ( v18 )
   {

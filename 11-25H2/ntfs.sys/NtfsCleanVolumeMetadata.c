@@ -14,12 +14,12 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsCleanVolumeMetadata(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsCleanVolumeMetadata(__int64 a1, PIRP a2)
 {
   int v4; // edi
   unsigned int v5; // r8d
-  __int64 v6; // r15
-  int v7; // r15d
+  _IO_STACK_LOCATION *CurrentStackLocation; // r15
+  ULONG Options; // r15d
   __int64 v8; // rdx
   __int64 v9; // rdi
   _QWORD *v10; // rsi
@@ -51,7 +51,7 @@ __int64 __fastcall NtfsCleanVolumeMetadata(__int64 a1, __int64 a2)
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000010, 0x12AABFu);
     }
-    NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741808, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741808, a2 != 0LL, 0);
     if ( NtfsStatusDebugFlags )
     {
       v5 = 1223360;
@@ -61,9 +61,9 @@ LABEL_88:
     }
     return (unsigned int)v4;
   }
-  v6 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   *(_DWORD *)(a1 + 12) |= 1u;
-  NtfsDecodeFileObject(a1, *(_QWORD *)(v6 + 48), &v26, &v24, &v23, &v22, 1);
+  NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, &v26, &v24, &v23, &v22, 1);
   if ( !v22 || !_bittest16((const signed __int16 *)(v22 + 104), 9u) )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
@@ -113,7 +113,7 @@ LABEL_88:
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000022, 0x12AAE9u);
     }
-    NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741790, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741790, a2 != 0LL, 0);
     if ( NtfsStatusDebugFlags )
     {
       v5 = 1223402;
@@ -123,15 +123,15 @@ LABEL_88:
   }
   if ( (*(_DWORD *)(v26 + 4) & 0x2000000) == 0 )
   {
-    v7 = *(_DWORD *)(v6 + 16);
-    if ( (unsigned int)(v7 - 1) <= 2 )
+    Options = CurrentStackLocation->Parameters.Create.Options;
+    if ( Options - 1 <= 2 )
     {
       v4 = -1073741789;
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000023, 0x12AAFCu);
       }
-      NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741789, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal(a1, a2, -1073741789, a2 != 0LL, 0);
       if ( NtfsStatusDebugFlags )
       {
         v5 = 1223421;
@@ -151,7 +151,7 @@ LABEL_88:
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v4, 0x12AB08u);
       }
-      NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, v4, a2 != 0, v4 >= 0);
+      NtfsExtendedCompleteRequestInternal(a1, a2, v4, a2 != 0LL, v4 >= 0);
       if ( NtfsStatusDebugFlags
         && (unsigned int)v4 < 0xFFFFFFED
         && v4 != -1073741802
@@ -168,9 +168,9 @@ LABEL_88:
     v10 = (_QWORD *)(a1 + 472);
     if ( !*(_QWORD *)(a1 + 472) )
     {
-      if ( v7 )
+      if ( Options )
       {
-        v25 = **(_DWORD **)(a2 + 24);
+        v25 = *(_DWORD *)a2->AssociatedIrp.MasterIrp;
         if ( (v25 & 0xFFFFFFE0) != 0 )
         {
           v4 = -1073741811;
@@ -178,7 +178,7 @@ LABEL_88:
           {
             NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000000D, 0x12AB14u);
           }
-          NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741811, a2 != 0, 0);
+          NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0LL, 0);
           if ( NtfsStatusDebugFlags )
           {
             v5 = 1223445;
@@ -262,7 +262,7 @@ LABEL_60:
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v4, 0x12ABB9u);
     }
-    NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, v4, a2 != 0, v4 >= 0);
+    NtfsExtendedCompleteRequestInternal(a1, a2, v4, a2 != 0LL, v4 >= 0);
     return (unsigned int)v4;
   }
   v4 = -1073741662;
@@ -270,7 +270,7 @@ LABEL_60:
   {
     NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC00000A2, 0x12AAEFu);
   }
-  NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741662, a2 != 0, 0);
+  NtfsExtendedCompleteRequestInternal(a1, a2, -1073741662, a2 != 0LL, 0);
   if ( NtfsStatusDebugFlags )
   {
     v5 = 1223408;

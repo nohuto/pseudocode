@@ -15,7 +15,7 @@ void __fastcall ReadCredentialContextReg(struct _WLSM_GLOBAL_CONTEXT *a1)
   LSTATUS v2; // eax
   __int64 v3; // r8
   int v4; // ebx
-  CUser *v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   unsigned __int16 v6; // dx
   int v7; // r9d
   BYTE *v8[5]; // [rsp+30h] [rbp-28h] BYREF
@@ -50,9 +50,9 @@ void __fastcall ReadCredentialContextReg(struct _WLSM_GLOBAL_CONTEXT *a1)
         goto LABEL_10;
       }
       v5 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         v6 = 136;
         goto LABEL_9;
@@ -62,14 +62,14 @@ void __fastcall ReadCredentialContextReg(struct _WLSM_GLOBAL_CONTEXT *a1)
   else
   {
     v5 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v6 = 135;
       v7 = v4;
 LABEL_9:
-      WPP_SF_d(*((_QWORD *)v5 + 2), v6, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids, v7);
+      WPP_SF_d(v5->Logger, v6, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids, v7);
     }
   }
 LABEL_10:

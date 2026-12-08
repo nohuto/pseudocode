@@ -25,13 +25,13 @@ HRESULT __fastcall FullscreenEventListener::RuntimeClassInitialize(
   HRESULT result; // eax
   __int64 v11; // r8
   int v12; // eax
-  HRESULT v13; // edi
+  int v13; // edi
   __int64 v14; // r8
   int v15; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   void *ppvOut; // [rsp+40h] [rbp+8h] BYREF
 
-  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 4, (__int64)punk);
+  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 4, punk);
   if ( *((struct CompactOverlayManager **)this + 3) != a3 )
   {
     if ( a3 )

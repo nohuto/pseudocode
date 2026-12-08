@@ -25,7 +25,7 @@ __int64 __fastcall RtlpHpLfhSubsegmentDelayFreeProcess(__int64 a1, unsigned __in
 {
   __int64 result; // rax
   _WORD *v6; // rbp
-  __int32 v7; // eax
+  unsigned __int32 v7; // eax
   char v8; // bl
   unsigned __int16 v9; // r8
   unsigned int v10; // r12d
@@ -82,7 +82,7 @@ __int64 __fastcall RtlpHpLfhSubsegmentDelayFreeProcess(__int64 a1, unsigned __in
   unsigned __int64 v61; // [rsp+50h] [rbp-48h]
   __int64 v62; // [rsp+58h] [rbp-40h]
   char v63; // [rsp+A8h] [rbp+10h]
-  unsigned __int16 v64; // [rsp+B8h] [rbp+20h]
+  __int64 v64; // [rsp+B8h] [rbp+20h]
   unsigned __int16 v65; // [rsp+B8h] [rbp+20h]
 
   result = *(unsigned __int16 *)(a2 + 18);
@@ -130,7 +130,7 @@ LABEL_42:
           goto LABEL_43;
         }
       }
-      if ( !v64 )
+      if ( !(_WORD)v64 )
       {
         goto LABEL_42;
       }

@@ -46,7 +46,7 @@ void __fastcall RaidUnitCompleteResetRequest(_QWORD *a1)
   __int64 v16; // rax
   unsigned __int8 v17; // bl
   __int64 v18; // rsi
-  __int64 v19; // rbx
+  _QWORD *v19; // rbx
   __int64 v20; // rsi
   bool v21; // zf
   ULONG_PTR v22; // r13
@@ -103,7 +103,7 @@ void __fastcall RaidUnitCompleteResetRequest(_QWORD *a1)
   unsigned __int64 v73; // r8
   signed __int32 v74; // eax
   signed __int32 v75; // ett
-  __int64 v76; // rbx
+  _QWORD *v76; // rbx
   unsigned __int64 v77; // rcx
   __int64 v78; // rdx
   ULONG *v79; // rax
@@ -240,11 +240,11 @@ void __fastcall RaidUnitCompleteResetRequest(_QWORD *a1)
   {
     RaidAdapterPoFxIdleComponent(v18, 0, 0);
   }
-  v19 = (__int64)v110;
+  v19 = v110;
   if ( (*((_BYTE *)v110 + 17) & 2) != 0 )
   {
     RaidUnitPoFxIdleComponentFromMiniport(v3, *((_DWORD *)v110 + 187));
-    *(_BYTE *)(v19 + 17) &= ~2u;
+    *((_BYTE *)v19 + 17) &= ~2u;
   }
   *(_DWORD *)(v2 + 48) = RaidSrbStatusToNtStatus(*(_BYTE *)(v1 + 3));
   *(_QWORD *)(v2 + 56) = v7;
@@ -619,9 +619,9 @@ LABEL_118:
 LABEL_134:
   if ( v107 == 16 )
   {
-    v76 = (__int64)v110;
+    v76 = v110;
     RaidXrbDeallocateResources((__int64)v110, 1);
-    StorFreeContiguousIoResources(*(_QWORD *)(v3 + 24), v76 - 48);
+    StorFreeContiguousIoResources(*(_QWORD *)(v3 + 24), (__int64)(v76 - 6));
   }
   else
   {

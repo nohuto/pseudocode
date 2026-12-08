@@ -13,7 +13,7 @@
 __int64 __fastcall TcpInsertSynTcb(__int64 a1, char a2, _BYTE *a3)
 {
   unsigned __int64 v3; // r12
-  _WORD *v4; // rdi
+  __int64 v4; // rdi
   __int64 *v5; // r15
   _WORD *v8; // r14
   PKSPIN_LOCK *v9; // rax
@@ -46,7 +46,7 @@ __int64 __fastcall TcpInsertSynTcb(__int64 a1, char a2, _BYTE *a3)
   ULONG_PTR Signature; // [rsp+D8h] [rbp+58h]
 
   v3 = *(_QWORD *)(a1 + 32);
-  v4 = (_WORD *)(a1 + 134);
+  v4 = a1 + 134;
   v5 = (__int64 *)(a1 + 72);
   v8 = (_WORD *)(a1 + 134);
   Signature = *(_QWORD *)(a1 + 56);
@@ -93,7 +93,7 @@ __int64 __fastcall TcpInsertSynTcb(__int64 a1, char a2, _BYTE *a3)
         ++*(_DWORD *)(192LL * LockArray_high + *(_QWORD *)(v31 + 128) + 68);
         return 0LL;
       }
-      v8 = v4;
+      v8 = (_WORD *)v4;
     }
     *(_OWORD *)&Context.ChainHead = 0LL;
     for ( i = RtlLookupEntryHashTable((PRTL_DYNAMIC_HASH_TABLE)v10[1], v3, &Context);
@@ -221,7 +221,7 @@ LABEL_11:
     {
       TcpDereferenceTimeWaitTcb(v15);
       KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)(v15 + 56));
-      v4 = (_WORD *)(a1 + 134);
+      v4 = a1 + 134;
       continue;
     }
     break;

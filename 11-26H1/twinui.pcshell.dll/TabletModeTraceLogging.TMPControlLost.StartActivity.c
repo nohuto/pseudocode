@@ -41,7 +41,7 @@ void __fastcall TabletModeTraceLogging::TMPControlLost::StartActivity(__int64 a1
   v19 = 0LL;
   v22 = 0LL;
   v7 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v22);
+  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v22);
   if ( v7(a2, 0LL, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v8) >= 0 )
   {
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v17);

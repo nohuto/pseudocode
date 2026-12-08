@@ -22,7 +22,10 @@ __int64 __fastcall KiReduceToUnderMaxQuotaSet(unsigned __int16 a1, unsigned __in
     do
     {
       _BitScanForward64(&v7, a2);
-      if ( !KiCheckForMaxOverQuotaScb(v4 + 440LL * *((unsigned int *)qword_140F23608 + (unsigned int)(v6 + v7)) + 128) )
+      if ( !KiCheckForMaxOverQuotaScb((struct _KSCB *)(v4
+                                                     + 440LL
+                                                     * *((unsigned int *)qword_140F23608 + (unsigned int)(v6 + v7))
+                                                     + 128)) )
       {
         v3 |= 1LL << v8;
       }

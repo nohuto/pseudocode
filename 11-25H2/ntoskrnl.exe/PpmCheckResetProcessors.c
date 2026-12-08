@@ -20,7 +20,7 @@ __int64 __fastcall PpmCheckResetProcessors(__int64 a1)
   v1 = 0;
   if ( a1 )
   {
-    result = PopExecuteOnTargetProcessors(a1 + 24, (__int64)PpmCheckReset, 0LL, 0LL);
+    result = PopExecuteOnTargetProcessors((struct _KAFFINITY_EX *)(a1 + 24), (__int64)PpmCheckReset, 0LL, 0LL);
     if ( *(_DWORD *)(a1 + 296) )
     {
       do
@@ -38,7 +38,7 @@ __int64 __fastcall PpmCheckResetProcessors(__int64 a1)
   }
   else
   {
-    result = PopExecuteOnTargetProcessors((__int64)&PpmCheckRegistered, (__int64)PpmCheckReset, 0LL, 0LL);
+    result = PopExecuteOnTargetProcessors(&PpmCheckRegistered, (__int64)PpmCheckReset, 0LL, 0LL);
     for ( i = *(PBOOLEAN *)((char *)&Mm64BitPhysicalAddress + 4);
           i != (PBOOLEAN)((char *)&Mm64BitPhysicalAddress + 4);
           i = *(PBOOLEAN *)i )

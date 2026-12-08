@@ -43,7 +43,7 @@ __int64 __fastcall KeyboardHosting::InputAppLifecycleController::OnApplicationSt
   char v23; // [rsp+6Ch] [rbp-Dh]
   Microsoft::WRL::Details *v24; // [rsp+70h] [rbp-9h]
   __int64 v25; // [rsp+78h] [rbp-1h]
-  void *v26[4]; // [rsp+80h] [rbp+7h] BYREF
+  _RTL_CRITICAL_SECTION v26; // [rsp+80h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
 
   v6 = *(_BYTE *)(a1 + 493);
@@ -55,8 +55,8 @@ __int64 __fastcall KeyboardHosting::InputAppLifecycleController::OnApplicationSt
   v10 = v9;
   if ( v9 >= 0 )
   {
-    std::wstring::wstring((char **)v26, a2);
-    std::wstring::wstring((__int64)v21, (__int64)v26);
+    std::wstring::wstring((char **)&v26, a2);
+    std::wstring::wstring((__int64)v21, &v26);
     v22 = a3;
     v23 = v6;
     v24 = v18;
@@ -93,7 +93,7 @@ __int64 __fastcall KeyboardHosting::InputAppLifecycleController::OnApplicationSt
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
     }
     lambda_4cb2aad29e3e5e1bc5be8e7df709ffc4_::__lambda_4cb2aad29e3e5e1bc5be8e7df709ffc4_(v21);
-    std::wstring::_Tidy_deallocate(v26);
+    std::wstring::_Tidy_deallocate((void **)&v26.DebugInfo);
     v10 = v16;
   }
   else

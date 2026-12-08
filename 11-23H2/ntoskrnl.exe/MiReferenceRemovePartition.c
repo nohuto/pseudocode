@@ -36,7 +36,7 @@ __int64 __fastcall MiReferenceRemovePartition(unsigned __int64 a1, __int64 *a2)
   v6 = 0LL;
   _disable();
   AbEntrySummary = v5->AbEntrySummary;
-  if ( v5->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v5)) != 0 )
+  if ( v5->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v5)) != 0 )
   {
     _BitScanForward(&v8, AbEntrySummary);
     v18 = v8;

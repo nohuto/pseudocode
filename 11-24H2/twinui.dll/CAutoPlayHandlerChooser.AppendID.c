@@ -30,7 +30,7 @@ __int64 __fastcall CAutoPlayHandlerChooser::AppendID(
   __int64 v15; // rax
   __int64 v16; // rcx
   __int64 v17; // rdx
-  unsigned __int64 v18; // r15
+  struct _TOKEN_SECURITY_ATTRIBUTE_V1 *v18; // r15
   __int64 v19; // rdx
   __int64 v20; // rcx
   __int64 v21; // rbx
@@ -69,7 +69,7 @@ __int64 __fastcall CAutoPlayHandlerChooser::AppendID(
       ++v17;
     }
     while ( v32[v17] );
-    v18 = v16 + v17 + 2;
+    v18 = (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(v16 + v17 + 2);
     if ( a2 )
     {
       do
@@ -77,7 +77,7 @@ __int64 __fastcall CAutoPlayHandlerChooser::AppendID(
         ++v15;
       }
       while ( a2[v15] );
-      v18 += v15 + 1;
+      v18 = (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)((char *)v18 + v15 + 1);
     }
     v7 = _AllocStringWorker<CTCoAllocPolicy>(v16, v17, &pszDefault, v18, v30, &v31);
     if ( v7 >= 0 )
@@ -85,19 +85,19 @@ __int64 __fastcall CAutoPlayHandlerChooser::AppendID(
       v5 = v31;
       if ( a2 )
       {
-        v7 = StringCchPrintfW(v31, v18, L"%s;%s", *v8, a2);
+        v7 = StringCchPrintfW(v31, (__int64)v18, L"%s;%s", *v8, a2);
         if ( v7 < 0 )
         {
           goto LABEL_36;
         }
         CoTaskMemFree(*v8);
-        v7 = _AllocString<CTCoAllocPolicy>(v20, v19, v5, (_QWORD *)this + 33);
+        v7 = _AllocString<CTCoAllocPolicy>(v20, v19, v5, (HSTRING_HEADER *)this + 11);
         if ( v7 < 0 )
         {
           goto LABEL_36;
         }
       }
-      v13 = v18;
+      v13 = (__int64)v18;
       goto LABEL_24;
     }
 LABEL_35:
@@ -106,7 +106,7 @@ LABEL_35:
   }
   if ( a2 )
   {
-    v7 = _AllocString<CTCoAllocPolicy>(v6, 0LL, a2, (_QWORD *)this + 33);
+    v7 = _AllocString<CTCoAllocPolicy>(v6, 0LL, a2, (HSTRING_HEADER *)this + 11);
     if ( v7 < 0 )
     {
       goto LABEL_36;
@@ -124,7 +124,13 @@ LABEL_35:
     }
     while ( v32[v10] );
     v12 = v11 + v10;
-    v7 = _AllocStringWorker<CTCoAllocPolicy>(v11, (__int64)v32, &pszDefault, v11 + v10 + 2, v30, &v31);
+    v7 = _AllocStringWorker<CTCoAllocPolicy>(
+           v11,
+           (__int64)v32,
+           &pszDefault,
+           (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(v11 + v10 + 2),
+           v30,
+           &v31);
     if ( v7 >= 0 )
     {
       v13 = v12 + 2;
@@ -135,7 +141,7 @@ LABEL_24:
     }
     goto LABEL_35;
   }
-  v14 = _AllocString<CTCoAllocPolicy>(v6, 0LL, v32, &v31);
+  v14 = _AllocString<CTCoAllocPolicy>(v6, 0LL, v32, (HSTRING_HEADER *)&v31);
   v5 = v31;
 LABEL_25:
   v7 = v14;

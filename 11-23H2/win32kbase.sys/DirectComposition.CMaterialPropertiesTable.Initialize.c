@@ -123,9 +123,9 @@ LABEL_21:
 LABEL_5:
   RtlInitializeGenericTable(
     (PRTL_GENERIC_TABLE)Pool2,
-    DirectComposition::CGenericTable<MaterialProperty::MaterialPropertyId,MaterialProperty,1953645380,0>::CompareTableEntries,
-    DirectComposition::CGenericTable<MaterialProperty::MaterialPropertyId,MaterialProperty,1953645380,0>::AllocateTableEntry,
-    DirectComposition::CGenericTable<MaterialProperty::MaterialPropertyId,MaterialProperty,1953645380,0>::FreeTableEntry,
+    (PRTL_GENERIC_COMPARE_ROUTINE)DirectComposition::CGenericTable<MaterialProperty::MaterialPropertyId,MaterialProperty,1953645380,0>::CompareTableEntries,
+    (PRTL_GENERIC_ALLOCATE_ROUTINE)DirectComposition::CGenericTable<MaterialProperty::MaterialPropertyId,MaterialProperty,1953645380,0>::AllocateTableEntry,
+    (PRTL_GENERIC_FREE_ROUTINE)DirectComposition::CGenericTable<MaterialProperty::MaterialPropertyId,MaterialProperty,1953645380,0>::FreeTableEntry,
     0LL);
   Table = (PRTL_GENERIC_TABLE)Pool2;
   v3 = (_ERESOURCE *)NSInstrumentation::CLeakTrackingAllocator::Allocate(

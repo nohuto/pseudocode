@@ -87,7 +87,7 @@ LABEL_8:
   }
   if ( !a2 )
   {
-    LODWORD(v4) = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    LODWORD(v4) = (unsigned int)KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -104,7 +104,7 @@ LABEL_8:
         SchedulerAssist[5] &= v4;
         if ( v12 )
         {
-          LODWORD(v4) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

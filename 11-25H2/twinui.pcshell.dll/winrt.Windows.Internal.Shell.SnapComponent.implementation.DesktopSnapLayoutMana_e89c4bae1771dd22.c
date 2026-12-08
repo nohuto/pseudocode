@@ -52,7 +52,7 @@ winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayou
   *((_DWORD *)this + 30) = 1;
   v16 = CLSID_ImmersiveShell;
   v4 = (__int64 *)winrt::create_instance<IServiceProvider>(&v12, &v16);
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 7, v4);
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 7, v4);
   if ( v12 )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v12);
@@ -63,7 +63,7 @@ winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayou
          (__int64 (__fastcall *)(__int64, __int64, __int128 *, __int64 *))IUnknown_QueryService,
          (__int64 *)&v12,
          (__int64)&winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcher>);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, v5);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 11, v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v13);
   v6 = (int *)winrt::impl::consume_Windows_UI_WindowManagement_IDisplayRegion<winrt::Windows::UI::WindowManagement::IDisplayRegion>::WorkAreaSize(
                 (__int64 *)a2,

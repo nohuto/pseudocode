@@ -25,7 +25,7 @@ __int64 __fastcall CVirtualDesktopContainerElement::GetAccessibleName(
   v8 = 0LL;
   v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
          (LPVOID *)&v6,
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          0x32D8u);
   v4 = v3;
   if ( v3 >= 0 )

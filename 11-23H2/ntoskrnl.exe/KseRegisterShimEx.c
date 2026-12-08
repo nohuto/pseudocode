@@ -55,7 +55,7 @@ __int64 __fastcall KseRegisterShimEx(__int64 a1, __int64 a2, int a3, __int64 a4)
         {
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C64E20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C64E20);
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C64E20);
           }
           KeAbPostRelease((ULONG_PTR)&qword_140C64E20);
           KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -88,7 +88,7 @@ __int64 __fastcall KseRegisterShimEx(__int64 a1, __int64 a2, int a3, __int64 a4)
           v12 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C64E20, 0xFFFFFFFFFFFFFFFFuLL);
           if ( (v12 & 2) != 0 && (v12 & 4) == 0 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C64E20);
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C64E20);
           }
           KeAbPostRelease((ULONG_PTR)&qword_140C64E20);
           KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

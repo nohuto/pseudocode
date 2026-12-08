@@ -19,7 +19,7 @@
 __int64 EtwpFixBootLoggers()
 {
   __int64 v0; // rbx
-  __int64 v1; // rax
+  struct _ETW_SILODRIVERSTATE *v1; // rax
   unsigned int v2; // edi
   __int64 v3; // r14
   unsigned int *v4; // rax
@@ -36,7 +36,7 @@ __int64 EtwpFixBootLoggers()
   v0 = 0LL;
   *(_QWORD *)&ClientSecurityQos.Length = 0LL;
   *(_DWORD *)&ClientSecurityQos.ContextTrackingMode = 0;
-  v1 = EtwpHostSiloState;
+  v1 = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState;
   v2 = 4;
   v13 = 0LL;
   memset(v14, 0, sizeof(v14));
@@ -64,7 +64,7 @@ __int64 EtwpFixBootLoggers()
         }
         EtwpReleaseLoggerContext((unsigned int *)v5, 0);
       }
-      v1 = EtwpHostSiloState;
+      v1 = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState;
       ++v2;
     }
     while ( v2 < *(_DWORD *)(EtwpHostSiloState + 16) );

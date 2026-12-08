@@ -14,7 +14,7 @@ __int64 __fastcall std::_Func_impl_no_alloc__lambda_268d6a6917432f94fee5c3cd5565
 
   *(_QWORD *)a2 = off_180177108;
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    (_QWORD *)(a2 + 8),
+    (struct _GUID *)(a2 + 8),
     *(_QWORD *)(a1 + 8));
   result = a2;
   *(_OWORD *)(a2 + 16) = *(_OWORD *)(a1 + 16);

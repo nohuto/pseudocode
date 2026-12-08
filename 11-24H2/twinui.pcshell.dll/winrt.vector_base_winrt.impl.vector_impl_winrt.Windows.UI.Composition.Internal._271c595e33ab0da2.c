@@ -20,8 +20,8 @@ void __fastcall winrt::vector_base<winrt::impl::vector_impl<winrt::Windows::UI::
   __int64 v4; // rax
   __int64 *v5; // rbx
   __int64 v6; // rsi
-  __int64 *v7; // rbp
-  __int64 *i; // rdi
+  struct IUnknown *v7; // rbp
+  struct IUnknown *v8; // rdi
   _BYTE v9[16]; // [rsp+20h] [rbp-48h] BYREF
   unsigned int v10; // [rsp+30h] [rbp-38h] BYREF
   __int128 v11; // [rsp+38h] [rbp-30h]
@@ -55,10 +55,16 @@ void __fastcall winrt::vector_base<winrt::impl::vector_impl<winrt::Windows::UI::
   {
     v6 = 56LL;
   }
-  v7 = *(__int64 **)v6;
-  for ( i = v5 + 1; i != v7; ++i )
+  v7 = *(struct IUnknown **)v6;
+  v8 = (struct IUnknown *)(v5 + 1);
+  if ( v5 + 1 != *(__int64 **)v6 )
   {
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(i - 1, i);
+    do
+    {
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)&v8[-1], v8);
+      ++v8;
+    }
+    while ( v8 != v7 );
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(*(_QWORD *)v6 - 8LL));
   *(_QWORD *)v6 -= 8LL;

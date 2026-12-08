@@ -17,7 +17,7 @@ void TpReleaseAlpcCompletion(PTP_ALPC Alpc)
   _TPP_CLEANUP_GROUP_MEMBER *p_CleanupGroupMember; // rcx
   void *retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( (unsigned int)TppAlpcpValidateAlpc((__int64)Alpc, 1, 0) )
+  if ( (unsigned int)TppAlpcpValidateAlpc(Alpc, 1, 0) )
   {
     if ( TppCleanupGroupMemberRelease((__int64)&Alpc->CleanupGroupMember, 1) )
     {

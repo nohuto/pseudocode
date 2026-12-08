@@ -55,7 +55,7 @@ __int64 AlpcpInitSystem()
     {
       AlpcMessageTable = (ULONG_PTR)ExCreateHandleTable(0LL, 0);
       ExInitializePagedLookasideListInternal(
-        (__int64)&AlpcpLookasides,
+        &AlpcpLookasides,
         (PVOID (*)(POOL_TYPE, SIZE_T, ULONG))AlpcpAllocateMessageFunction,
         (void (__stdcall *)(PVOID))AlpcpFreeMessageFunction,
         0,
@@ -64,7 +64,7 @@ __int64 AlpcpInitSystem()
         32,
         0);
       ExInitializePagedLookasideListInternal(
-        (__int64)&unk_140D0C040,
+        &stru_140D0C040,
         (PVOID (*)(POOL_TYPE, SIZE_T, ULONG))AlpcpAllocateBuffer,
         (void (__stdcall *)(PVOID))SC_ENV::Free,
         0,
@@ -72,7 +72,7 @@ __int64 AlpcpInitSystem()
         1229155393,
         32,
         0);
-      ExInitializePagedLookasideListInternal((__int64)&stru_140D0C0C0, 0LL, 0LL, 0, 128, 1632136257, 32, 0);
+      ExInitializePagedLookasideListInternal(&stru_140D0C0C0, 0LL, 0LL, 0, 128, 1632136257, 32, 0);
       ExInitializeNPagedLookasideList(
         (PNPAGED_LOOKASIDE_LIST)&AlpcpNPLookasides,
         0LL,

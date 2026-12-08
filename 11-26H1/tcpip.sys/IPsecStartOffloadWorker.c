@@ -26,7 +26,7 @@ __int64 __fastcall IPsecStartOffloadWorker(_QWORD *a1, __int64 a2, __int64 a3)
   __int64 v15; // rcx
   __int64 v17; // [rsp+40h] [rbp+20h] BYREF
   PVOID P; // [rsp+48h] [rbp+28h] BYREF
-  PVOID v19; // [rsp+50h] [rbp+30h] BYREF
+  _QWORD *v19; // [rsp+50h] [rbp+30h] BYREF
 
   v11 = *((_DWORD *)a1 + 4) == 6;
   v17 = 0LL;
@@ -120,5 +120,5 @@ LABEL_31:
   }
   IPSecDeRefSa(v13, (volatile signed __int32 **)a1);
   IPSecDeRefSa(v15, (volatile signed __int32 **)a1 + 1);
-  return WfpNamedPoolFree('CotI', &v19);
+  return WfpNamedPoolFree('CotI', (PVOID *)&v19);
 }

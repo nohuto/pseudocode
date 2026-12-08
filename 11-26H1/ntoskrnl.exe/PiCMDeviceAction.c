@@ -44,7 +44,7 @@ __int64 __fastcall PiCMDeviceAction(
   _QWORD *v17; // rax
   void *v18; // rdi
   int v20; // edx
-  BOOL v21; // r8d
+  _BOOL8 v21; // r8
   int v22; // edi
   int v23; // edi
   int v24; // edx
@@ -264,7 +264,7 @@ LABEL_29:
       {
         v20 = 12;
       }
-      v21 = 1;
+      LODWORD(v21) = 1;
     }
     inited = PiQueueDeviceRequest((__int64)&DestinationString, v20, v21, 0LL);
     goto LABEL_30;

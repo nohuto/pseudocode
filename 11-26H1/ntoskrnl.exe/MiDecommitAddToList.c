@@ -43,7 +43,7 @@ void __fastcall MiDecommitAddToList(__int64 a1, __int64 a2)
   __int64 v17; // r14
   __int64 v18; // rdx
   int v19; // ecx
-  int v20; // r12d
+  unsigned int v20; // r12d
   int v21; // edi
   int v22; // r10d
   unsigned int v23; // edi
@@ -77,7 +77,7 @@ void __fastcall MiDecommitAddToList(__int64 a1, __int64 a2)
   unsigned __int64 v51; // r9
   int v52; // ecx
   __int64 v53; // r9
-  char v54; // r8
+  char Value; // r8
   ULONG_PTR *v55; // rax
   unsigned __int64 v56; // r8
   __int64 v57; // rcx
@@ -94,7 +94,7 @@ void __fastcall MiDecommitAddToList(__int64 a1, __int64 a2)
   __int64 v68; // rdx
   ULONG_PTR v69; // r9
   unsigned __int64 v70; // rcx
-  __int64 v71; // rdx
+  _KSCHEDULING_GROUP_POLICY v71; // rdx
   int v72; // ecx
   _KPROCESS *v73; // rax
   unsigned __int64 v74; // r9
@@ -121,7 +121,7 @@ void __fastcall MiDecommitAddToList(__int64 a1, __int64 a2)
   int v95; // [rsp+60h] [rbp-58h]
   ULONG_PTR BugCheckParameter2; // [rsp+68h] [rbp-50h]
   __int64 v97; // [rsp+70h] [rbp-48h]
-  __int64 v98; // [rsp+C0h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v98; // [rsp+C0h] [rbp+8h] BYREF
   unsigned __int64 v99; // [rsp+C8h] [rbp+10h]
   __int64 v100; // [rsp+D0h] [rbp+18h]
   int v101; // [rsp+D8h] [rbp+20h]
@@ -254,8 +254,8 @@ LABEL_15:
   if ( !v15 )
   {
     v53 = v92;
-    v54 = v92 & 0xF;
-    LOBYTE(v98) = v92 & 0xF;
+    Value = v92 & 0xF;
+    LOBYTE(v98.Value) = v92 & 0xF;
     if ( (v92 & 0xF) == 9 )
     {
       LOBYTE(v53) = v92 & 0xF0 | 0xA;
@@ -283,7 +283,7 @@ LABEL_134:
           goto LABEL_16;
         }
       }
-      else if ( v54 != 8 )
+      else if ( Value != 8 )
       {
         goto LABEL_136;
       }
@@ -319,7 +319,7 @@ LABEL_167:
       {
 LABEL_133:
         v19 = v101;
-        v54 = v98;
+        Value = v98.Value;
         goto LABEL_134;
       }
     }
@@ -394,13 +394,13 @@ LABEL_136:
   }
 LABEL_16:
   v20 = 0;
-  LODWORD(v98) = 0;
+  v98.Value = 0;
   v21 = 0;
   if ( (v92 & 0xF) == 8 )
   {
     v21 = 1;
     v20 = MiUnlockWsle(v93, v99, v88, 1u);
-    LODWORD(v98) = v20;
+    v98.Value = v20;
   }
   v22 = v100;
   if ( (_DWORD)v100 )
@@ -411,7 +411,7 @@ LABEL_16:
       {
         return;
       }
-      v20 = v98;
+      v20 = v98.Value;
       v22 = v100;
     }
     if ( v89 )
@@ -450,12 +450,12 @@ LABEL_16:
   v65 = 0;
   if ( v90 && !v91 )
   {
-    LODWORD(v98) = 0;
+    v98.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v98);
+        KeYieldProcessorEx(&v98);
       }
       while ( *(__int64 *)(v88 + 24) < 0 );
     }
@@ -520,7 +520,7 @@ LABEL_16:
         v71 = v98;
         v72 = v85;
       }
-      *(_QWORD *)BugCheckParameter2 = v71;
+      *(_KSCHEDULING_GROUP_POLICY *)BugCheckParameter2 = v71;
       if ( v72 )
       {
         MiWritePteShadow((__int64)v25);
@@ -584,12 +584,12 @@ LABEL_31:
     if ( v30 && !v91 )
     {
       v100 = *(_QWORD *)(a1 + 8);
-      LODWORD(v98) = 0;
+      v98.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v98);
+          KeYieldProcessorEx(&v98);
         }
         while ( *(__int64 *)(v24 + 24) < 0 );
       }
@@ -729,7 +729,11 @@ LABEL_62:
     {
       goto LABEL_71;
     }
-    qsort((void *)(v35 + 40), *(unsigned int *)(v35 + 28), 8uLL, MiTbFlushSort);
+    qsort(
+      (void *)(v35 + 40),
+      *(unsigned int *)(v35 + 28),
+      8uLL,
+      (int (__cdecl *)(const void *, const void *))MiTbFlushSort);
     MiCompressTbFlushList(v35);
   }
   while ( v36 )
@@ -751,7 +755,7 @@ LABEL_62:
   }
 LABEL_71:
   if ( (v101 == 48 || (*(_BYTE *)(a1 + 112) & 0x20) == 0 && v101 != 0 && v101 != 96)
-    && (DWORD1(PerfGlobalGroupMask) & 0x8000000) != 0 )
+    && (DWORD1(PerfGlobalGroupMask[0]) & 0x8000000) != 0 )
   {
     MiLogRemoveWsleEvent(v99, (unsigned __int8)v95 >> 4);
   }

@@ -28,7 +28,7 @@ void __fastcall StorLogMFNDNameSpaceWrite(
   const wchar_t *v18; // r9
   __int64 v19; // rcx
   const wchar_t *v20; // rdx
-  __int128 v21; // [rsp+90h] [rbp-38h] BYREF
+  UNICODE_STRING v21; // [rsp+90h] [rbp-38h] BYREF
   __int128 v22; // [rsp+A0h] [rbp-28h] BYREF
 
   if ( StorEtwLoggingEnabled )
@@ -38,7 +38,7 @@ void __fastcall StorLogMFNDNameSpaceWrite(
     v13 = *(_QWORD *)(a1 + 16);
     v22 = v11;
     v21 = 0LL;
-    RaidDriverGetName(v13, (__int64)&v21);
+    RaidDriverGetName(v13, &v21);
     if ( a8 >= 0 )
     {
       if ( byte_1C0093A03 < 0 )
@@ -61,7 +61,7 @@ void __fastcall StorLogMFNDNameSpaceWrite(
           (unsigned int)a8,
           *(_DWORD *)(v14 + 56),
           (__int64)&v22,
-          *((const wchar_t **)&v21 + 1),
+          v21.Buffer,
           v18,
           v20,
           *(_DWORD *)(v14 + 5964),
@@ -96,7 +96,7 @@ void __fastcall StorLogMFNDNameSpaceWrite(
         (unsigned int)a8,
         *(_DWORD *)(v14 + 56),
         (__int64)&v22,
-        *((const wchar_t **)&v21 + 1),
+        v21.Buffer,
         v15,
         v17,
         *(_DWORD *)(v14 + 5964),

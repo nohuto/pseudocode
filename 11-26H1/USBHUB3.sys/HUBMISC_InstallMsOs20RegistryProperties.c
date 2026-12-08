@@ -20,7 +20,7 @@ __int64 __fastcall HUBMISC_InstallMsOs20RegistryProperties(__int64 a1)
   __int64 v8; // rax
   _DEVICE_OBJECT *v9; // rax
   NTSTATUS v10; // eax
-  ULONG Sizea; // [rsp+28h] [rbp-50h]
+  int Sizea; // [rsp+28h] [rbp-50h]
   __int64 Size; // [rsp+28h] [rbp-50h]
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-38h] BYREF
   unsigned __int16 *v15; // [rsp+80h] [rbp+8h] BYREF

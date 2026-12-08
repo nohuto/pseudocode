@@ -45,7 +45,7 @@ __int64 __fastcall MiCombineIdenticalPages(
   unsigned __int16 *v25; // [rsp+48h] [rbp-B8h]
   _QWORD *v26; // [rsp+50h] [rbp-B0h]
   _QWORD v27[2]; // [rsp+58h] [rbp-A8h] BYREF
-  __int128 v28; // [rsp+68h] [rbp-98h] BYREF
+  LIST_ENTRY v28; // [rsp+68h] [rbp-98h] BYREF
   _QWORD v29[42]; // [rsp+80h] [rbp-80h] BYREF
   __int128 v30; // [rsp+1D0h] [rbp+D0h] BYREF
   __int128 v31; // [rsp+1E0h] [rbp+E0h]
@@ -140,7 +140,7 @@ LABEL_18:
       MiInitializePageColorBase(
         (__int64)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26],
         0,
-        (__int64)&v28);
+        &v28);
       if ( (unsigned int)MiCreateUltraThreadContext((__int64)&v29[20], (__int64)&v28, 8, 0) )
       {
         if ( (a3 & 2) != 0 )

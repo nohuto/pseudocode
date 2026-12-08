@@ -862,7 +862,7 @@ LABEL_55:
             v7->PnPFlags = PnPFlags | 0x10000000;
             ndisMSwapOpenHandlers(v7, 2u);
             v7->ReceivePathEnabled = 0;
-            v7->PacketIndicateHandler = ndisMDummyIndicatePacket;
+            v7->PacketIndicateHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMDummyIndicatePacket;
           }
         }
       }

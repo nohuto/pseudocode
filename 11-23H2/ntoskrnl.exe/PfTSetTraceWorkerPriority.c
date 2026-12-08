@@ -36,7 +36,7 @@ __int64 __fastcall PfTSetTraceWorkerPriority(unsigned int Priority)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PfTGlobals, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PfTGlobals);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PfTGlobals);
     }
     KeAbPostRelease((ULONG_PTR)&PfTGlobals);
     KeLeaveCriticalRegion();

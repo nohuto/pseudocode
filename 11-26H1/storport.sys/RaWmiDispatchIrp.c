@@ -71,7 +71,7 @@ NTSTATUS __fastcall RaWmiDispatchIrp(__int64 a1, __int64 a2)
   char v53; // [rsp+60h] [rbp-29h]
   char v54; // [rsp+61h] [rbp-28h]
   char v55; // [rsp+61h] [rbp-28h]
-  int v56; // [rsp+64h] [rbp-25h]
+  NTSTATUS v56; // [rsp+64h] [rbp-25h]
   __int64 v57; // [rsp+68h] [rbp-21h]
   unsigned int v58; // [rsp+68h] [rbp-21h]
   unsigned int v59; // [rsp+68h] [rbp-21h]
@@ -118,11 +118,11 @@ NTSTATUS __fastcall RaWmiDispatchIrp(__int64 a1, __int64 a2)
     if ( v10 != 1431193940 )
     {
       v11 = -1073741637;
-      v56 = -1073741637;
+      v56 = STATUS_NOT_SUPPORTED;
       goto LABEL_15;
     }
     v6 = *(_QWORD *)(a1 + 64);
-    v11 = RaUnitAcquireRemoveLock((__int64)v9, a2, 1);
+    v11 = RaUnitAcquireRemoveLock((__int64)v9, (_IRP *)a2, 1);
   }
   v56 = v11;
   if ( v11 < 0 )

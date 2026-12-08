@@ -16,20 +16,22 @@
 
 _QWORD *__fastcall ObpUnlockDirectory(__int64 a1)
 {
-  signed __int64 *v2; // rdi
-  signed __int64 v3; // rax
+  struct _LIST_ENTRY *v2; // rdi
+  signed __int64 Flink; // rax
   signed __int64 v4; // r8
-  signed __int64 v5; // rtt
+  struct _LIST_ENTRY *v5; // rtt
 
-  v2 = (signed __int64 *)(*(_QWORD *)a1 + 296LL);
+  v2 = (struct _LIST_ENTRY *)(*(_QWORD *)a1 + 296LL);
   _m_prefetchw(v2);
-  v3 = *v2;
-  v4 = *v2 - 16;
-  if ( (unsigned __int64)*v2 >> 4 <= 1 )
+  Flink = (signed __int64)v2->Flink;
+  v4 = (signed __int64)&v2->Flink[-1];
+  if ( (unsigned __int64)v2->Flink >> 4 <= 1 )
   {
     v4 = 0LL;
   }
-  if ( (v3 & 2) != 0 || (v5 = *v2, v5 != _InterlockedCompareExchange64(v2, v4, v3)) )
+  if ( (Flink & 2) != 0
+    || (v5 = v2->Flink,
+        v5 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v2, v4, Flink)) )
   {
     ExfReleasePushLock(v2);
   }

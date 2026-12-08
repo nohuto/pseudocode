@@ -30,7 +30,7 @@ __int64 __fastcall CEndpointInstance::CreateStreamEndpointInstance(
 {
   __int64 v11; // r13
   int v12; // esi
-  BOOL v13; // r14d
+  _BOOL8 v13; // r14
   int v14; // ebx
   unsigned int v15; // r11d
   __int64 v16; // rdx

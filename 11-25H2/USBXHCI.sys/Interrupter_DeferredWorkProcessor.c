@@ -325,7 +325,7 @@ LABEL_113:
         }
         if ( _bittest64((const signed __int64 *)(*(_QWORD *)(v7 + 8) + 736LL), 0x35u) )
         {
-          v20 = BYTE3(v20) - 14;
+          v20 = (unsigned int)BYTE3(v20) - 14;
           if ( (unsigned int)v20 <= 1 )
           {
             v22 &= ~4u;
@@ -532,7 +532,7 @@ LABEL_36:
       }
       else
       {
-        IoQueueWorkItemEx(v52, Interrupter_IoWorkItemRequeueDpc, CriticalWorkQueue, (PVOID)v7);
+        IoQueueWorkItemEx(v52, (PIO_WORKITEM_ROUTINE_EX)Interrupter_IoWorkItemRequeueDpc, CriticalWorkQueue, (PVOID)v7);
       }
       ++*(_DWORD *)(v7 + 60);
     }

@@ -9,8 +9,8 @@
 void __fastcall CMetadataElement::~CMetadataElement(CMetadataElement *this)
 {
   *(_QWORD *)this = &CMetadataElement::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 25);
-  SafeRelease<IViewSettings>((__int64 *)this + 26);
-  SafeRelease<IViewSettings>((__int64 *)this + 27);
+  SafeRelease<IViewSettings>((IUnknown *)this + 25);
+  SafeRelease<IViewSettings>((IUnknown *)this + 26);
+  SafeRelease<IViewSettings>((IUnknown *)this + 27);
   DirectUI::Element::~Element(this);
 }

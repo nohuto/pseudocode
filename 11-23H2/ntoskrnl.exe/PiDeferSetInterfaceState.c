@@ -20,7 +20,7 @@ __int64 __fastcall PiDeferSetInterfaceState(__int64 a1, const UNICODE_STRING *a2
   v5 = Pool2;
   if ( Pool2 )
   {
-    UnicodeString = IopAllocateUnicodeString((__int64)&Pool2[1], a2->Length);
+    UnicodeString = IopAllocateUnicodeString(Pool2 + 1, a2->Length);
     if ( UnicodeString < 0 )
     {
       UnicodeString = -1073741670;

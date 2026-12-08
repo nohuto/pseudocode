@@ -130,7 +130,7 @@ LABEL_5:
               1u,
               0LL,
               0LL,
-              (__int64)DEVPKEY_Device_AssignedToGuest,
+              (__int64)&DEVPKEY_Device_AssignedToGuest,
               0,
               0LL,
               0,

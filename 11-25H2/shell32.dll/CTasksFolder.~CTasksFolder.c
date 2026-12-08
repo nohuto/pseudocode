@@ -19,11 +19,11 @@ void __fastcall CTasksFolder::~CTasksFolder(CTasksFolder *this)
   *((_QWORD *)this + 5) = &CTasksFolder::`vftable'{for `IThumbnailHandlerFactory'};
   *((_QWORD *)this + 6) = &CTasksFolder::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 8) = &CTasksFolder::`vftable'{for `CItemIDFactory<TASKIDL,587303731>'};
-  SafeRelease<IViewSettings>((__int64 *)this + 12);
+  SafeRelease<IViewSettings>((IUnknown *)this + 12);
   ILFree(*((LPITEMIDLIST *)this + 11));
   CoTaskMemFree(*((LPVOID *)this + 14));
-  SafeRelease<IViewSettings>((__int64 *)this + 13);
+  SafeRelease<IViewSettings>((IUnknown *)this + 13);
   CItemIDFactory<PCSETTINGIDL,2226236028>::~CItemIDFactory<PCSETTINGIDL,2226236028>((_QWORD *)this + 8);
   *((_QWORD *)this + 6) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
 }

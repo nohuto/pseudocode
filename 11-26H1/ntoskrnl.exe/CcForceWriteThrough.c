@@ -16,15 +16,15 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall CcForceWriteThrough(__int64 a1, int a2, __int64 a3, char a4)
+__int64 __fastcall CcForceWriteThrough(PFILE_OBJECT a1, int a2, __int64 a3, char a4)
 {
   unsigned int v7; // eax
   __int64 v8; // rbp
   __int64 v9; // r13
   unsigned __int8 CurrentIrql; // bl
   unsigned __int8 v11; // cl
-  __int64 v12; // rax
-  __int64 v13; // rcx
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
+  _QWORD *SharedCacheMap; // rcx
   struct _KPRCB *CurrentPrcb; // rbx
   unsigned __int64 DispatchPin; // rdi
   bool v16; // r8
@@ -40,14 +40,14 @@ __int64 __fastcall CcForceWriteThrough(__int64 a1, int a2, __int64 a3, char a4)
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v28; // eax
   signed __int32 v29; // ett
-  __int64 v30; // rax
+  _QWORD *p_Type; // rax
   __int64 v31; // rcx
   __int64 *i; // rax
   __int64 *v33; // rcx
   __int64 *j; // rax
   signed __int32 v35[8]; // [rsp+0h] [rbp-88h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-48h] BYREF
-  unsigned int v37; // [rsp+98h] [rbp+10h]
+  int v37; // [rsp+98h] [rbp+10h]
 
   v37 = a2;
   v7 = a2;
@@ -80,19 +80,19 @@ __int64 __fastcall CcForceWriteThrough(__int64 a1, int a2, __int64 a3, char a4)
       KiRcuReadLock(CurrentIrql);
       if ( CcEnablePerVolumeLazyWriter )
       {
-        v12 = *(_QWORD *)(a1 + 40);
-        if ( v12 && (v13 = *(_QWORD *)(v12 + 8)) != 0 )
+        SectionObjectPointer = a1->SectionObjectPointer;
+        if ( SectionObjectPointer && (SharedCacheMap = SectionObjectPointer->SharedCacheMap) != 0LL )
         {
-          v8 = *(_QWORD *)(v13 + 600);
+          v8 = SharedCacheMap[75];
         }
         else
         {
-          v30 = a1;
-          if ( *(_QWORD *)(a1 + 16) )
+          p_Type = &a1->Type;
+          if ( a1->Vpb )
           {
-            v30 = *(_QWORD *)(a1 + 16);
+            p_Type = &a1->Vpb->Type;
           }
-          v31 = *(_QWORD *)(v30 + 8);
+          v31 = p_Type[1];
           for ( i = (__int64 *)CcVolumeCacheMapList; i != &CcVolumeCacheMapList; i = (__int64 *)*i )
           {
             if ( *(i - 1) == v31 )
@@ -163,7 +163,7 @@ LABEL_12:
       {
         if ( CurrentPrcb->RcuData.ExpediteReporting )
         {
-          KiRcuCheckQuiescent((__int64)KeGetCurrentPrcb());
+          KiRcuCheckQuiescent(KeGetCurrentPrcb());
         }
         if ( (unsigned __int8)DispatchPin < 2u )
         {
@@ -177,7 +177,7 @@ LABEL_12:
     }
     v7 = v37;
   }
-  if ( (*(_DWORD *)(a1 + 80) & 0x1000000) != 0 && !CcCanIWriteStreamEx(v9, v8, a1, v7, 0, 0, 0LL) )
+  if ( (a1->Flags & 0x1000000) != 0 && !CcCanIWriteStreamEx(v9, v8, a1, v7, 0, 0, 0LL) )
   {
     goto LABEL_36;
   }
@@ -197,7 +197,7 @@ LABEL_12:
     }
     if ( (v23 >= 2 || CurrentThread != KeGetCurrentThread() || !LODWORD(CurrentThread[1].Timer.TimerListEntry.Flink))
       && v23 <= 0
-      && (*(_DWORD *)(a1 + 80) & 0x8000) == 0 )
+      && (a1->Flags & 0x8000) == 0 )
     {
 LABEL_36:
       v20 = 1;

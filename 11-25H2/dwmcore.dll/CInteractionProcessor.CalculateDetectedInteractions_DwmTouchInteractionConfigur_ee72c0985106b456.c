@@ -25,7 +25,7 @@ __int64 __fastcall CInteractionProcessor::CalculateDetectedInteractions<DwmTouch
         unsigned int *a7)
 {
   int v8; // ebx
-  unsigned __int64 v9; // r15
+  __int64 *v9; // r15
   __int64 v12; // rcx
   __int64 (__fastcall *v13)(__int64, __int64); // rax
   __int64 (__fastcall *v14)(__int64, __int64); // rax
@@ -76,7 +76,7 @@ __int64 __fastcall CInteractionProcessor::CalculateDetectedInteractions<DwmTouch
   __int64 v60; // [rsp+A0h] [rbp-68h] BYREF
   __int128 v61; // [rsp+A8h] [rbp-60h] BYREF
   __int128 v62; // [rsp+B8h] [rbp-50h] BYREF
-  unsigned __int64 v63; // [rsp+C8h] [rbp-40h] BYREF
+  __int64 *v63; // [rsp+C8h] [rbp-40h] BYREF
   int v64; // [rsp+D0h] [rbp-38h]
   _BYTE v65[16]; // [rsp+D8h] [rbp-30h] BYREF
   float v66; // [rsp+E8h] [rbp-20h]
@@ -87,9 +87,9 @@ __int64 __fastcall CInteractionProcessor::CalculateDetectedInteractions<DwmTouch
   v59 = a5;
   v8 = 0;
   v60 = a6;
-  v9 = (unsigned __int64)a2;
+  v9 = a2;
   *a5 = 0;
-  v63 = (unsigned __int64)a2;
+  v63 = a2;
   v55 = a3;
   *a7 = 0;
   v12 = *a2;
@@ -114,18 +114,18 @@ __int64 __fastcall CInteractionProcessor::CalculateDetectedInteractions<DwmTouch
   if ( (unsigned int)(*(_DWORD *)(a1 + 784) - 2) > 2 && (v65[4] & 1) == 0 && (v69 & 1) == 0
     || (v17 = v68 == 2, *(_DWORD *)(a1 + 784) = 3, v17) )
   {
-    if ( (*(_BYTE *)(v9 + 16) & 0x40) != 0 )
+    if ( (v9[2] & 0x40) != 0 )
     {
       *(_BYTE *)a4 = 1;
     }
   }
-  if ( ((unsigned int)(*(_DWORD *)(a1 + 784) - 2) > 2 || v68 == 4) && *(char *)(v9 + 16) < 0 )
+  if ( ((unsigned int)(*(_DWORD *)(a1 + 784) - 2) > 2 || v68 == 4) && *((char *)v9 + 16) < 0 )
   {
     *(_BYTE *)(a4 + 1) = 1;
   }
   v18 = 0;
   v53 = 0;
-  if ( (*(_BYTE *)(v9 + 16) & 3) != 0 )
+  if ( (v9[2] & 3) != 0 )
   {
     DWORD2(v61) = 0;
     *(_QWORD *)&v61 = _mm_unpacklo_ps(
@@ -172,9 +172,9 @@ LABEL_81:
   {
     v22 = (__int64)v59;
   }
-  v17 = (*(_BYTE *)(v9 + 16) & 4) == 0;
+  v17 = (v9[2] & 4) == 0;
   LODWORD(v54) = v8;
-  if ( !v17 || (*(_BYTE *)(v9 + 16) & 8) != 0 )
+  if ( !v17 || (v9[2] & 8) != 0 )
   {
     DWORD2(v61) = 0;
     *(_QWORD *)&v61 = _mm_unpacklo_ps(
@@ -225,7 +225,7 @@ LABEL_106:
     goto LABEL_99;
   }
 LABEL_31:
-  if ( (*(_BYTE *)(v9 + 16) & 0x10) == 0 && (*(_BYTE *)(v9 + 16) & 0x20) == 0 )
+  if ( (v9[2] & 0x10) == 0 && (v9[2] & 0x20) == 0 )
   {
     LOBYTE(v15) = 0;
     goto LABEL_37;
@@ -357,14 +357,14 @@ LABEL_89:
   }
 LABEL_48:
   v35 = v55;
-  if ( *(_BYTE *)a4 || *(_BYTE *)(a4 + 1) || v55 == *(_QWORD *)v9 )
+  if ( *(_BYTE *)a4 || *(_BYTE *)(a4 + 1) || v55 == *v9 )
   {
     goto LABEL_100;
   }
   if ( (*(_BYTE *)(a1 + 808) & 4) != 0 || v66 != 1.0 )
   {
     v36 = v60;
-    if ( (*(_BYTE *)(v9 + 16) & 0x30) != 0 )
+    if ( (v9[2] & 0x30) != 0 )
     {
       *(_BYTE *)(v60 + 2) = 1;
     }
@@ -379,7 +379,7 @@ LABEL_48:
   }
   if ( v67 == 1 )
   {
-    if ( (*(_BYTE *)(v9 + 16) & 1) == 0 && (*(_BYTE *)(v9 + 16) & 2) == 0 )
+    if ( (v9[2] & 1) == 0 && (v9[2] & 2) == 0 )
     {
       goto LABEL_100;
     }
@@ -387,7 +387,7 @@ LABEL_48:
   }
   else
   {
-    if ( v67 != 2 || (*(_BYTE *)(v9 + 16) & 4) == 0 && (*(_BYTE *)(v9 + 16) & 8) == 0 )
+    if ( v67 != 2 || (v9[2] & 4) == 0 && (v9[2] & 8) == 0 )
     {
       goto LABEL_100;
     }
@@ -396,7 +396,7 @@ LABEL_48:
   DWORD2(v61) = 0;
   v64 = 0;
   v38 = v36 + 8;
-  v63 = v37;
+  v63 = (__int64 *)v37;
   *(_QWORD *)&v61 = v37;
   if ( !D2DMatrixIsIdentity((const struct D2DMatrix *)(a1 + 976)) )
   {
@@ -436,12 +436,12 @@ LABEL_66:
   if ( (unsigned int)dword_18044AD80 > 4 && (byte_18044AD90 & 2) != 0 && (qword_18044AD98 & 2) == qword_18044AD98 )
   {
     v57 = *v42;
-    v63 = v35;
+    v63 = (__int64 *)v35;
     v60 = a1;
     v58 = *v59;
     v56 = *(_DWORD *)(a1 + 784);
     LODWORD(v54) = *(_DWORD *)(a1 + 788);
-    *(_QWORD *)&v61 = *(_QWORD *)v9;
+    *(_QWORD *)&v61 = *v9;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
       v15,
       byte_180417B65,

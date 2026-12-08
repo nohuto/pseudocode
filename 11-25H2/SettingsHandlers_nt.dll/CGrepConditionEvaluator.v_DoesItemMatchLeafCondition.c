@@ -43,15 +43,14 @@ __int64 __fastcall CGrepConditionEvaluator::v_DoesItemMatchLeafCondition(
   int v24; // eax
   int v25; // eax
   ULONG pulRet; // [rsp+40h] [rbp-59h] BYREF
-  int v28; // [rsp+44h] [rbp-55h] BYREF
+  LONG v28; // [rsp+44h] [rbp-55h] BYREF
   int v29; // [rsp+48h] [rbp-51h]
-  const struct tagPROPVARIANT *v30; // [rsp+50h] [rbp-49h]
+  struct tagPROPVARIANT *v30; // [rsp+50h] [rbp-49h]
   enum tagCONDITION_OPERATION v31; // [rsp+58h] [rbp-41h]
   int *v32; // [rsp+60h] [rbp-39h]
-  __int16 v33; // [rsp+68h] [rbp-31h] BYREF
-  int v34; // [rsp+70h] [rbp-29h]
+  PROPVARIANT v33; // [rsp+68h] [rbp-31h] BYREF
   struct ICondition *pitem; // [rsp+80h] [rbp-19h] BYREF
-  int v36[2]; // [rsp+88h] [rbp-11h] BYREF
+  int v35[2]; // [rsp+88h] [rbp-11h] BYREF
 
   v8 = a2;
   v30 = a2;
@@ -59,16 +58,16 @@ __int64 __fastcall CGrepConditionEvaluator::v_DoesItemMatchLeafCondition(
   v31 = a4;
   appended = 0;
   v14 = 1;
-  if ( ((unsigned int)operator==((__int64)a3, (__int64)&PKEY_Generic_String)
+  if ( ((unsigned int)operator==((__int64)a3, &PKEY_Generic_String)
      || *((_QWORD *)this + 5)
-     && ((unsigned int)operator==(v12, (__int64)&PKEY_FullText)
-      || (unsigned int)operator==(v15, (__int64)&PKEY_ForceFullText)
-      || (unsigned int)operator==(v16, (__int64)&PKEY_Search_Contents)))
+     && ((unsigned int)operator==(v12, &PKEY_FullText)
+      || (unsigned int)operator==(v15, &PKEY_ForceFullText)
+      || (unsigned int)operator==(v16, &PKEY_Search_Contents)))
     && !*((_DWORD *)this + 17) )
   {
     if ( *((_DWORD *)this + 48)
-      || ((unsigned int)operator==((__int64)a3, (__int64)&PKEY_ForceFullText)
-       || (unsigned int)operator==(v17, (__int64)&PKEY_Search_Contents))
+      || ((unsigned int)operator==((__int64)a3, &PKEY_ForceFullText)
+       || (unsigned int)operator==(v17, &PKEY_Search_Contents))
       && *((_DWORD *)this + 49) )
     {
       *((_DWORD *)this + 15) = 1;
@@ -101,7 +100,7 @@ LABEL_16:
   {
     goto LABEL_49;
   }
-  if ( !(unsigned int)operator==((__int64)a3, (__int64)&PKEY_SFGAOFlags) )
+  if ( !(unsigned int)operator==((__int64)a3, &PKEY_SFGAOFlags) )
   {
     goto LABEL_49;
   }
@@ -134,9 +133,9 @@ LABEL_46:
       *(_DWORD *)a7 = v14;
       return (unsigned int)appended;
     }
-    v8 = (struct tagPROPVARIANT *)v30;
+    v8 = v30;
 LABEL_49:
-    if ( !(unsigned int)operator==((__int64)a3, (__int64)&PKEY_Search_Contents) )
+    if ( !(unsigned int)operator==((__int64)a3, &PKEY_Search_Contents) )
     {
       appended = CConditionEvaluator::v_DoesItemMatchLeafCondition(this, v8, a3, v31, a5, a6, a7, v32);
       if ( appended >= 0 && *((_DWORD *)this + 17) && *(_DWORD *)a7 == 2 && v8->vt != 11 )
@@ -146,8 +145,8 @@ LABEL_49:
     }
     return (unsigned int)appended;
   }
-  v36[1] = 0;
-  v36[0] = 0;
+  v35[1] = 0;
+  v35[0] = 0;
   pitem = a5;
   v19 = *v18;
   if ( *v18 )
@@ -171,7 +170,7 @@ LABEL_49:
   if ( i == -1 )
   {
 LABEL_29:
-    appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)v36);
+    appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)v35);
     if ( appended < 0 )
     {
       goto LABEL_36;
@@ -181,30 +180,30 @@ LABEL_29:
     {
       goto LABEL_36;
     }
-    v22 = v36[0];
+    v22 = v35[0];
   }
   else
   {
     v22 = *((_DWORD *)g_pfn_DSA_GetItemPtr(**((HDSA **)this + 26), i) + 2);
-    v36[0] = v22;
+    v35[0] = v22;
   }
   if ( !v22 )
   {
 LABEL_36:
-    v8 = (struct tagPROPVARIANT *)v30;
+    v8 = v30;
     goto LABEL_37;
   }
   v23 = *((_QWORD *)this + 5);
   v28 = 0;
-  v24 = (*(__int64 (__fastcall **)(__int64, _QWORD, int *))(*(_QWORD *)v23 + 48LL))(v23, pulRet, &v28);
-  v8 = (struct tagPROPVARIANT *)v30;
+  v24 = (*(__int64 (__fastcall **)(__int64, _QWORD, LONG *))(*(_QWORD *)v23 + 48LL))(v23, pulRet, &v28);
+  v8 = v30;
   appended = v24;
   if ( v24 >= 0 )
   {
     pulRet = 0;
-    v33 = 19;
-    v34 = v28;
-    appended = BitwiseCompareValues((__int64)v30, (__int64)&v33, v36[0], a6, (int *)&pulRet);
+    v33.vt = 19;
+    v33.lVal = v28;
+    appended = BitwiseCompareValues(v30, &v33, v35[0], a6, (int *)&pulRet);
     if ( appended >= 0 )
     {
       v25 = 1;

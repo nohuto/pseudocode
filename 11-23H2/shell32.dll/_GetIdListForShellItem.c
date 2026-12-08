@@ -17,7 +17,7 @@ __int64 __fastcall GetIdListForShellItem(struct IShellItem *a1, LPITEMIDLIST *pp
   const struct _GUID *v8; // r8
   HRESULT UnaliasedItem; // ebx
   IUnknown *punk; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v12[4]; // [rsp+28h] [rbp-20h] BYREF
+  struct _GUID v12[2]; // [rsp+28h] [rbp-20h] BYREF
 
   *ppidl = 0LL;
   punk = 0LL;
@@ -31,7 +31,7 @@ __int64 __fastcall GetIdListForShellItem(struct IShellItem *a1, LPITEMIDLIST *pp
     {
       if ( a3 )
       {
-        *a3 = ((unsigned int (__fastcall *)(IUnknown *, __int64, _QWORD *))punk->lpVtbl[2].QueryInterface)(
+        *a3 = ((unsigned int (__fastcall *)(IUnknown *, __int64, struct _GUID *))punk->lpVtbl[2].QueryInterface)(
                 punk,
                 0x40000000LL,
                 v12) == 0;

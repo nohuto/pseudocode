@@ -48,7 +48,7 @@ __int64 __fastcall RIMApiSetValidateDeviceSignature(
   ULONG v21; // r10d
   POOL_FLAGS v22; // r11
   int SpecificValueCaps; // edi
-  unsigned __int16 v24; // dx
+  USHORT v24; // dx
   __int64 v25; // xmm0_8
   WPP_TRACE_CONTROL_BLOCK *v26; // rcx
   char v27; // dl

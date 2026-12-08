@@ -23,7 +23,7 @@ __int64 __fastcall VrpHandleIoctlModifyFlags(
   int v8; // eax
   PEJOB v9; // rbx
   _DWORD *v10; // rbx
-  __int64 v11; // rcx
+  _DWORD *v11; // rcx
   PEJOB Job; // [rsp+68h] [rbp+28h] BYREF
 
   Job = 0LL;
@@ -48,9 +48,9 @@ __int64 __fastcall VrpHandleIoctlModifyFlags(
         {
           v10 = ReturnedSiloContext;
           VrpLockJobContextExclusive((__int64)ReturnedSiloContext);
-          v11 = (__int64)ReturnedSiloContext;
+          v11 = ReturnedSiloContext;
           ReturnedSiloContext[20] = ~*(_DWORD *)(a1 + 12) & (*(_DWORD *)(a1 + 8) | v10[20]);
-          VrpUnlockJobContextExclusive(v11);
+          VrpUnlockJobContextExclusive((__int64)v11);
           v9 = Job;
         }
       }

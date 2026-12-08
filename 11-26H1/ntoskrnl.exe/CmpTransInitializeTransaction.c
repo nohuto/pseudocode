@@ -27,7 +27,7 @@ __int64 __fastcall CmpTransInitializeTransaction(__int64 a1)
   __int64 v9; // rdx
   signed __int32 v10[8]; // [rsp+0h] [rbp-48h] BYREF
   PVOID Object; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+58h] [rbp+10h] BYREF
+  char *v12; // [rsp+58h] [rbp+10h] BYREF
 
   v12 = 0LL;
   v2 = *(_QWORD *)(a1 + 56);
@@ -45,7 +45,7 @@ __int64 __fastcall CmpTransInitializeTransaction(__int64 a1)
   {
     return (unsigned int)-1072103419;
   }
-  started = CmpTransSearchAddTrans(v2, 0, (_DWORD)CmRmSystem, qword_140E09B30, 1, (__int64)&v12);
+  started = CmpTransSearchAddTrans(v2, 0LL, (__int64)CmRmSystem, (_EX_RUNDOWN_REF *)qword_140E09B30, 1, &v12);
   if ( started >= 0 )
   {
 LABEL_22:

@@ -34,10 +34,10 @@ void __fastcall MiPreUnlockWorkingSetShared(__int64 a1, char a2)
     }
     if ( (*(_BYTE *)(a1 + 187) & 0x10) != 0 )
     {
-      SharedVm = (LONG *)MiGetSharedVm(a1);
+      SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
       ExAcquireSpinLockExclusiveAtDpcLevel(SharedVm + 16);
       *(_BYTE *)(a1 + 187) &= ~0x10u;
-      v7 = (LONG *)MiGetSharedVm(a1);
+      v7 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
       ExReleaseSpinLockExclusiveFromDpcLevel(v7 + 16);
       _interlockedbittestandset((volatile signed __int32 *)&CurrentThread[1].SwapListEntry + 2, 0x16u);
       MiReduceWs(a1, a2, *(_QWORD *)(a1 + 120));

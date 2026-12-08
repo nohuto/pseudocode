@@ -46,7 +46,7 @@ void __fastcall CImmersiveMonitorManager::_RaiseRotationUiaNotification(CImmersi
         v15 = 0LL;
         LOWORD(provider) = 0;
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                0x364Du,
                v3,
                (const unsigned __int16 **)&v15,
@@ -54,7 +54,7 @@ void __fastcall CImmersiveMonitorManager::_RaiseRotationUiaNotification(CImmersi
           && (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                     (LPVOID *)psz,
                     (__int64)v15,
-                    (unsigned __int16)provider) >= 0 )
+                    (IRawElementProviderSimple *)(unsigned __int16)provider) >= 0 )
         {
           v7 = &pszDefault;
           if ( psz[0] )
@@ -71,7 +71,7 @@ void __fastcall CImmersiveMonitorManager::_RaiseRotationUiaNotification(CImmersi
         v15 = 0LL;
         LOWORD(provider) = 0;
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                0x364Eu,
                v3,
                (const unsigned __int16 **)&v15,
@@ -79,7 +79,7 @@ void __fastcall CImmersiveMonitorManager::_RaiseRotationUiaNotification(CImmersi
           && (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                     (LPVOID *)psz,
                     (__int64)v15,
-                    (unsigned __int16)provider) >= 0 )
+                    (IRawElementProviderSimple *)(unsigned __int16)provider) >= 0 )
         {
           v4 = &pszDefault;
           if ( psz[0] )

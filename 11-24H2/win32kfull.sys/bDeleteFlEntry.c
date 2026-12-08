@@ -97,7 +97,7 @@ __int64 __fastcall bDeleteFlEntry(wchar_t *Str1, char *a2, int a3)
                             --*(_DWORD *)(v10 + 14112);
                             ++*(_DWORD *)(v10 + 14108);
 LABEL_18:
-                            bUnloadEudcFont((__int64)&v16[2]);
+                            bUnloadEudcFont(v16 + 2);
                             Win32FreePool(v16);
                             AutoResource<&void Win32FreePool(void *)>::~AutoResource<&void Win32FreePool(void *)>((void **)&v27);
                             AutoResource<&void Win32FreePool(void *)>::~AutoResource<&void Win32FreePool(void *)>((void **)&Str1a);

@@ -78,8 +78,8 @@ __int64 __fastcall SttExperienceManager::SubscribeToServices(SttExperienceManage
   DWORD2(v39) = 0;
   *(_QWORD *)&v40 = (char *)this - 48;
   v9 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(
-         (__int64)&hstringHeader,
-         &v40,
+         &hstringHeader,
+         (HSTRING_HEADER *)&v40,
          &v39);
   Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *>,_lambda_5441bf51019edaf288d0f64fff6e08ee_>(
     (volatile signed __int32 **)&v40,
@@ -226,8 +226,8 @@ __int64 __fastcall SttExperienceManager::SubscribeToServices(SttExperienceManage
   v40 = v39;
   *(_QWORD *)&v39 = (char *)this - 48;
   v28 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(
-          (__int64)&hstringHeader,
-          &v39,
+          &hstringHeader,
+          (HSTRING_HEADER *)&v39,
           &v40);
   Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *>,_lambda_5441bf51019edaf288d0f64fff6e08ee_>(
     (volatile signed __int32 **)&v39,

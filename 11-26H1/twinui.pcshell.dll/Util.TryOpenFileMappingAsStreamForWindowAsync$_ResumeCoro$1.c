@@ -94,7 +94,9 @@ void __fastcall Util::TryOpenFileMappingAsStreamForWindowAsync__ResumeCoro_1(__i
       {
         *(_QWORD *)(a1 + 24) = 0LL;
         v18 = *(_QWORD *)(a1 + 224);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v18 + 104), (__int64 *)(a1 + 24));
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+          (__int64 *)(v18 + 104),
+          (struct IUnknown *)(a1 + 24));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 24));
         wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>((void **)(a1 + 16));
       }
@@ -199,7 +201,9 @@ LABEL_25:
           (__int64 *)(a1 + 208),
           v22);
         v18 = *(_QWORD *)(a1 + 224);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v18 + 104), (__int64 *)(a1 + 208));
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+          (__int64 *)(v18 + 104),
+          (struct IUnknown *)(a1 + 208));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 208));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 152));
         std::unique_ptr<void,int (*)(void const *)>::~unique_ptr<void,int (*)(void const *)>(a1 + 32);

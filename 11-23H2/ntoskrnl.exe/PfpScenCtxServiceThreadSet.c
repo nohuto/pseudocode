@@ -39,7 +39,7 @@ _QWORD *__fastcall PfpScenCtxServiceThreadSet(unsigned __int64 *BugCheckParamete
   v8 = _InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v8 & 2) != 0 && (v8 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
   }
   KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

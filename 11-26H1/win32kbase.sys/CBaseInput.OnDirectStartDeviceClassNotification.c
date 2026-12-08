@@ -16,13 +16,12 @@ __int64 __fastcall CBaseInput::OnDirectStartDeviceClassNotification(char **this)
   WPP_TRACE_CONTROL_BLOCK *v3; // rdx
   __int64 v4; // rcx
   int started; // edi
-  __int64 v6; // r8
-  char v7; // bl
-  char v8; // si
+  char v6; // bl
+  char v7; // si
   __int64 UserSessionState; // rax
-  void **v11; // [rsp+68h] [rbp+10h] BYREF
+  void **v10; // [rsp+68h] [rbp+10h] BYREF
 
-  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v11, "OnDirectStartDeviceClassNotification", 0LL);
+  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v10, "OnDirectStartDeviceClassNotification", 0LL);
   Count = AtomicExecutionCheck::GetCount();
   if ( Count )
   {
@@ -32,23 +31,23 @@ __int64 __fastcall CBaseInput::OnDirectStartDeviceClassNotification(char **this)
   if ( started < 0 )
   {
     v3 = WPP_GLOBAL_Control;
-    v7 = 0;
+    v6 = 0;
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
       v4 = WPP_GLOBAL_Control->Flags[0];
       if ( (v4 & 2) != 0 && WPP_GLOBAL_Control->Level >= 2u )
       {
-        v7 = 1;
+        v6 = 1;
       }
     }
-    v8 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v7 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v7 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v6 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(v4, WPP_GLOBAL_Control, v6);
+      UserSessionState = W32GetUserSessionState(v4, WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_d(
         WPP_GLOBAL_Control->Logger,
+        v6,
         v7,
-        v8,
         *(void **)(UserSessionState + 70512),
         2u,
         2u,
@@ -57,6 +56,6 @@ __int64 __fastcall CBaseInput::OnDirectStartDeviceClassNotification(char **this)
         started);
     }
   }
-  InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v11, (__int64)v3);
+  InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v10, (__int64)v3);
   return (unsigned int)started;
 }

@@ -12,19 +12,19 @@
 
 __int64 __fastcall DxgkCreatePhysicalMemoryObjectCB(PHYSICAL_ADDRESS *a1)
 {
-  MEMORY_CACHING_TYPE HighPart; // edi
-  __int64 QuadPart; // rcx
+  LONG HighPart; // edi
+  LONGLONG QuadPart; // rcx
   struct SYSMM_ADAPTER *SysMmAdapterFromDevice; // r10
   __int64 v5; // r9
   ULONG LowPart; // edx
   ULONG v7; // edx
   ULONG v9; // edx
   unsigned __int64 v10; // rdx
-  unsigned int v11; // r8d
+  ULONG v11; // r8d
   _MDL *v12; // [rsp+80h] [rbp+8h] BYREF
 
   HighPart = a1[3].HighPart;
-  if ( HighPart > MmWriteCombined )
+  if ( HighPart > 2 )
   {
     WdLogSingleEntry1(3LL, a1[3].HighPart);
     WdLogGlobalForLineNumber = 394;
@@ -46,7 +46,7 @@ __int64 __fastcall DxgkCreatePhysicalMemoryObjectCB(PHYSICAL_ADDRESS *a1)
              a1[4],
              a1[5],
              a1[6],
-             HighPart,
+             (MEMORY_CACHING_TYPE)HighPart,
              a1[7].LowPart,
              v5,
              0,
@@ -64,7 +64,7 @@ __int64 __fastcall DxgkCreatePhysicalMemoryObjectCB(PHYSICAL_ADDRESS *a1)
              a1[4],
              a1[5],
              a1[6],
-             HighPart,
+             (MEMORY_CACHING_TYPE)HighPart,
              v5,
              0,
              (ULONG_PTR **)&a1[8],

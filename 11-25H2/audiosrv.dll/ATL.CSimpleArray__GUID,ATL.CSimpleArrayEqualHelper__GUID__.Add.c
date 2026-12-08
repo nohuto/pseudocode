@@ -23,24 +23,24 @@
  *     <none>
  */
 
-__int64 __fastcall ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(__int64 a1, _OWORD *a2)
+__int64 __fastcall ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(struct _GUID *a1, _OWORD *a2)
 {
-  int *v2; // rsi
+  unsigned __int8 *Data4; // rsi
   int v4; // edi
   unsigned int v6; // edi
   __int64 v7; // rax
-  _DWORD *v8; // rax
+  unsigned __int8 *v8; // rax
   _OWORD *v9; // rcx
   bool v11; // sf
 
-  v2 = (int *)(a1 + 8);
-  v4 = *(_DWORD *)(a1 + 8);
-  if ( v4 != *(_DWORD *)(a1 + 12) )
+  Data4 = a1->Data4;
+  v4 = *(_DWORD *)a1->Data4;
+  if ( v4 != *(_DWORD *)&a1->Data4[4] )
   {
-    v8 = (_DWORD *)(a1 + 8);
+    v8 = a1->Data4;
     goto LABEL_7;
   }
-  if ( *(_DWORD *)(a1 + 12) )
+  if ( *(_DWORD *)&a1->Data4[4] )
   {
     v11 = (v4 & 0x40000000) != 0;
     v6 = 2 * v4;
@@ -57,20 +57,20 @@ __int64 __fastcall ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>:
   {
     return 0LL;
   }
-  v7 = _o__recalloc(*(_QWORD *)a1, v6, 16LL);
+  v7 = _o__recalloc(*(_QWORD *)&a1->Data1, v6, 16LL);
   if ( !v7 )
   {
     return 0LL;
   }
-  *(_QWORD *)a1 = v7;
-  v8 = (_DWORD *)(a1 + 8);
-  *(_DWORD *)(a1 + 12) = v6;
+  *(_QWORD *)&a1->Data1 = v7;
+  v8 = a1->Data4;
+  *(_DWORD *)&a1->Data4[4] = v6;
 LABEL_7:
-  v9 = (_OWORD *)(*(_QWORD *)a1 + 16LL * *v2);
+  v9 = (_OWORD *)(*(_QWORD *)&a1->Data1 + 16LL * *(int *)Data4);
   if ( v9 )
   {
     *v9 = *a2;
   }
-  ++*v8;
+  ++*(_DWORD *)v8;
   return 1LL;
 }

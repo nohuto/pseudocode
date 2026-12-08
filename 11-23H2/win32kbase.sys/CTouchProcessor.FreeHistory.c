@@ -17,7 +17,7 @@ void __fastcall CTouchProcessor::FreeHistory(
 {
   unsigned int HistoryCount; // r14d
   unsigned int v7; // ebx
-  CTouchProcessor *v8; // rsi
+  struct _KTHREAD **v8; // rsi
   bool v9; // zf
   __int64 v10; // rbp
   __int64 v11; // rdi
@@ -38,18 +38,18 @@ void __fastcall CTouchProcessor::FreeHistory(
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 11308);
   }
   v7 = *((_DWORD *)a3 + 86);
-  v8 = (CTouchProcessor *)*((_QWORD *)a2 + 1);
+  v8 = (struct _KTHREAD **)*((_QWORD *)a2 + 1);
 LABEL_22:
   v13 = v7;
-  while ( v8 != (CTouchProcessor *)(this + 7) )
+  while ( v8 != this + 7 )
   {
     v9 = HistoryCount == 1;
     if ( HistoryCount <= 1 )
     {
       goto LABEL_25;
     }
-    v10 = (__int64)v8 - 8;
-    v8 = *(CTouchProcessor **)v8;
+    v10 = (__int64)(v8 - 1);
+    v8 = (struct _KTHREAD **)*v8;
     if ( *(_QWORD *)(v10 + 64) == *((_QWORD *)a2 + 8) )
     {
       if ( v7 >= *(_DWORD *)(v10 + 48) )

@@ -43,7 +43,7 @@ char __fastcall _InternalGetIconInfo(
   __int64 v23; // rdx
   __int64 v24; // rcx
   unsigned int v25; // ebx
-  __int64 v26; // rax
+  __int64 v26; // rcx
   __int64 v27; // rdx
   __int64 v28; // rcx
   __int64 v29; // rbx
@@ -221,8 +221,8 @@ char __fastcall _InternalGetIconInfo(
       LODWORD(v23) = v7 % 2;
       v25 = v7 / 2;
     }
-    v26 = W32GetUserSessionState(v24, v23);
-    GreBitBltInternal(*(_QWORD *)(v26 + 44440), 0, 0, b, v25, v67, 0, 0, 0xCC0020u, 0xFFFFFFu, 0);
+    v26 = *(_QWORD *)(W32GetUserSessionState(v24, v23) + 44440);
+    GreBitBltInternal(v26, 0, 0, b, v25, v67, 0, 0, 0xCC0020u, 0xFFFFFFu, 0);
   }
   if ( v12 )
   {

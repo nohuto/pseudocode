@@ -9,16 +9,16 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ITaskHandler,IClassFactory>>(
         __int64 a1,
-        _DWORD *a2,
+        GUID *a2,
         _QWORD *a3)
 {
   unsigned int v3; // ebx
 
   v3 = 0;
   *a3 = 0LL;
-  if ( !*a2 )
+  if ( !a2->Data1 )
   {
-    if ( !a2[1] && a2[2] == 192 && a2[3] == 1174405120 )
+    if ( !*(_DWORD *)&a2->Data2 && *(_DWORD *)a2->Data4 == 192 && *(_DWORD *)&a2->Data4[4] == 1174405120 )
     {
       *a3 = a1;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
@@ -26,9 +26,12 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     }
     return (unsigned int)-2147467262;
   }
-  if ( *a2 != -2086832286 )
+  if ( a2->Data1 != -2086832286 )
   {
-    if ( *a2 != 1 || a2[1] || a2[2] != 192 || a2[3] != 1174405120 )
+    if ( a2->Data1 != 1
+      || *(_DWORD *)&a2->Data2
+      || *(_DWORD *)a2->Data4 != 192
+      || *(_DWORD *)&a2->Data4[4] != 1174405120 )
     {
       return (unsigned int)-2147467262;
     }
@@ -38,7 +41,7 @@ LABEL_17:
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
     return v3;
   }
-  if ( a2[1] == 1074352417 && a2[2] == 223294610 && a2[3] == 72300825 )
+  if ( *(_DWORD *)&a2->Data2 == 1074352417 && *(_DWORD *)a2->Data4 == 223294610 && *(_DWORD *)&a2->Data4[4] == 72300825 )
   {
     goto LABEL_17;
   }

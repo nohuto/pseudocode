@@ -10,17 +10,18 @@
 
 void __fastcall MiUnlockFaultWorkingSet(__int64 a1, __int64 a2)
 {
-  __int64 v3; // rcx
+  _MMSUPPORT_FULL *v3; // rcx
+  unsigned __int8 v4; // dl
 
-  v3 = *(_QWORD *)a1;
-  LOBYTE(a2) = *(_BYTE *)(a1 + 12);
+  v3 = *(_MMSUPPORT_FULL **)a1;
+  v4 = *(_BYTE *)(a1 + 12);
   if ( (*(_BYTE *)(a1 + 13) & 1) != 0 )
   {
-    MiUnlockWorkingSetExclusive(v3, a2);
+    MiUnlockWorkingSetExclusive(v3, v4);
     *(_BYTE *)(a1 + 13) &= ~1u;
   }
   else
   {
-    MiUnlockWorkingSetShared(v3, a2);
+    MiUnlockWorkingSetShared((__int64)v3, v4);
   }
 }

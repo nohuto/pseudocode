@@ -196,7 +196,7 @@ LABEL_32:
             {
               ++*(_DWORD *)(v20 + 4);
               ++*(_DWORD *)(v20 + 544);
-              KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+              KxReleaseQueuedSpinLock(&LockHandle);
               v21 = *(_QWORD *)(v15 + 16);
               v22 = *(_QWORD *)(v15 + 8);
               v23 = *(_DWORD *)(v22 + 152);
@@ -264,7 +264,7 @@ LABEL_52:
                 KeReleaseQueuedSpinLock(4uLL, v30);
                 KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v25 + 768), &v54);
                 CcDecrementOpenCount(v22);
-                KxReleaseQueuedSpinLock((signed __int64)&v54);
+                KxReleaseQueuedSpinLock(&v54);
                 OldIrql = v54.OldIrql;
                 if ( (_DWORD)KiIrqlFlags )
                 {
@@ -292,7 +292,7 @@ LABEL_52:
                 CcReleaseBcbLockAndVacbLock(v24, v22);
                 KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v25 + 768), &v54);
                 CcDecrementOpenCount(v22);
-                KxReleaseQueuedSpinLock((signed __int64)&v54);
+                KxReleaseQueuedSpinLock(&v54);
                 OldIrql = v54.OldIrql;
                 if ( (_DWORD)KiIrqlFlags )
                 {
@@ -319,7 +319,7 @@ LABEL_52:
               v6 = v52;
               goto LABEL_4;
             }
-            KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+            KxReleaseQueuedSpinLock(&LockHandle);
           }
           v53 = 0LL;
           v7 = 0LL;

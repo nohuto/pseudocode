@@ -42,7 +42,7 @@ __int64 __fastcall TemplateDownloadHelpers::GetFilePathForDownloadedLocalTemplat
       LocalDirectoryPath = StringCchCatW(pszPathOut, 260LL, L".dll");
       if ( LocalDirectoryPath >= 0 )
       {
-        LocalDirectoryPath = _AllocString<CTCoAllocPolicy>(v8, v7, pszPathOut, a2);
+        LocalDirectoryPath = _AllocString<CTCoAllocPolicy>(v8, v7, pszPathOut, (HSTRING_HEADER *)a2);
       }
     }
   }

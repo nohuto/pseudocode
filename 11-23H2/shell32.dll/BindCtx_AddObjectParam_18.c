@@ -9,7 +9,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall BindCtx_AddObjectParam_18(__int64 a1, __int64 a2, CDummyUnknown *a3)
+__int64 __fastcall BindCtx_AddObjectParam_18(IBindCtx *a1, __int64 a2, CDummyUnknown *a3)
 {
   CDummyUnknown *v4; // rax
   unsigned int v5; // ebx
@@ -19,7 +19,7 @@ __int64 __fastcall BindCtx_AddObjectParam_18(__int64 a1, __int64 a2, CDummyUnkno
   v4 = (CDummyUnknown *)operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
   if ( v4 && (v7 = CDummyUnknown::CDummyUnknown(v4)) != 0LL )
   {
-    v5 = (*(__int64 (__fastcall **)(__int64, const unsigned __int16 *, CDummyUnknown *))(*(_QWORD *)a1 + 72LL))(
+    v5 = ((__int64 (__fastcall *)(IBindCtx *, const unsigned __int16 *, CDummyUnknown *))a1->lpVtbl->RegisterObjectParam)(
            a1,
            L"NoValidateFilenameChars",
            v7);

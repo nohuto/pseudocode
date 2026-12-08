@@ -88,7 +88,7 @@ __int64 __fastcall BuildDeviceGraphForStream(
     v31 = 0LL;
     if ( a14 )
     {
-      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=(&v31, a14);
+      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=(&v31, (struct IAudioMediaType *)a14);
     }
     else
     {
@@ -119,7 +119,7 @@ LABEL_13:
         wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v31);
         goto LABEL_33;
       }
-      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=(&v31, v41.Ptr);
+      wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=(&v31, (struct IAudioMediaType *)v41.Ptr);
       if ( v34 )
       {
         v32 = 0LL;
@@ -139,7 +139,7 @@ LABEL_13:
           wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v32);
           goto LABEL_12;
         }
-        wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=(&v31, v32);
+        wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=(&v31, (struct IAudioMediaType *)v32);
         *(_DWORD *)(a8 + 188) = 1;
         wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v32);
       }

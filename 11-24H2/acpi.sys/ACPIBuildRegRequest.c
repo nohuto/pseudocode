@@ -10,15 +10,15 @@
  *     WPP_RECORDER_SF_qdqss
  */
 
-__int64 __fastcall ACPIBuildRegRequest(ULONG_PTR a1, __int64 a2, void (__fastcall *a3)(__int64, __int64, _QWORD))
+__int64 __fastcall ACPIBuildRegRequest(ULONG_PTR a1, _IRP *a2, void (__fastcall *a3)(__int64, __int64, _QWORD))
 {
   __int64 DeviceExtension; // rax
   char v6; // r8
   __int64 v7; // rsi
-  int v8; // r14d
+  unsigned int LowPart; // r14d
   const char *v9; // rcx
   const char *v10; // rdx
-  int v11; // edi
+  int Status; // edi
   KIRQL v12; // al
   int v13; // edx
   KIRQL v14; // di
@@ -28,7 +28,7 @@ __int64 __fastcall ACPIBuildRegRequest(ULONG_PTR a1, __int64 a2, void (__fastcal
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
   v6 = 0;
   v7 = DeviceExtension;
-  v8 = *(_DWORD *)(*(_QWORD *)(a2 + 184) + 24LL);
+  LowPart = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   v9 = byte_1400753D8;
   v10 = byte_1400753D8;
   if ( DeviceExtension )
@@ -52,35 +52,35 @@ __int64 __fastcall ACPIBuildRegRequest(ULONG_PTR a1, __int64 a2, void (__fastcal
       0xAu,
       0x56u,
       (LPGUID)&WPP_a066bce47e7f3a3d1099cda73e5d7dd3_Traceguids,
-      a2,
-      v8 - 1,
+      (char)a2,
+      LowPart - 1,
       v6,
       v9,
       v10);
   }
-  if ( *(_BYTE *)(a2 + 65) )
+  if ( a2->PendingReturned )
   {
-    *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
+    a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   }
-  v11 = *(_DWORD *)(a2 + 48);
-  if ( v11 < 0 )
+  Status = a2->IoStatus.Status;
+  if ( Status < 0 )
   {
     if ( a3 )
     {
-      a3(v7, a2, (unsigned int)v11);
+      a3(v7, (__int64)a2, (unsigned int)Status);
     }
-    return (unsigned int)v11;
+    return (unsigned int)Status;
   }
   else
   {
     v12 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
     v13 = 21;
     v14 = v12;
-    if ( v8 != 1 )
+    if ( LowPart != 1 )
     {
       v13 = 37;
     }
-    v15 = ACPIBuildRunMethodRequest(v7, a3, a2, 1195725407, v13, 1);
+    v15 = ACPIBuildRunMethodRequest(v7, a3, (__int64)a2, 1195725407, v13, 1);
     KeReleaseSpinLock(&AcpiDeviceTreeLock, v14);
     if ( v15 == 259 )
     {

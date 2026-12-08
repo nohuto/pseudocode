@@ -15,9 +15,9 @@ void __fastcall ViCheckPadding(_BYTE *a1, unsigned int a2, ULONG_PTR a3, unsigne
   _BYTE *v7; // rax
   ULONG_PTR v8; // rbx
   _BYTE *v9; // r14
-  unsigned __int64 v10; // rcx
-  unsigned __int64 v11; // rbp
-  char v12; // r9
+  ULONG_PTR v10; // rcx
+  _BYTE *v11; // rbp
+  __int64 v12; // r9
   unsigned __int64 v13; // r15
   _BYTE *v14; // rax
   ULONG_PTR v15; // rdi
@@ -30,18 +30,18 @@ void __fastcall ViCheckPadding(_BYTE *a1, unsigned int a2, ULONG_PTR a3, unsigne
     {
       v9 = (_BYTE *)(a3 + a4);
       v10 = a3 - (_QWORD)a1;
-      v11 = (unsigned __int64)&a1[a2 - (_QWORD)v9];
+      v11 = &a1[a2 - (_QWORD)v9];
       v12 = a3 - (unsigned __int64)a1 >= 8;
       v13 = a3 - (_QWORD)a1 - 8;
       if ( a3 - (unsigned __int64)a1 < 8 )
       {
         v13 = a3 - (_QWORD)a1;
       }
-      if ( v11 >= 8 )
+      if ( (unsigned __int64)v11 >= 8 )
       {
-        v11 -= 8LL;
+        v11 -= 8;
         v9 += 8;
-        v12 = 3 - (v10 < 8);
+        LOBYTE(v12) = 3 - (v10 < 8);
       }
       ViCheckTag(a3, a4, 0, v12);
       v14 = ViHasBufferBeenTouched(a1, v13);
@@ -57,7 +57,7 @@ void __fastcall ViCheckPadding(_BYTE *a1, unsigned int a2, ULONG_PTR a3, unsigne
           (__int64)v14);
         VfReportIssueWithOptions(0xE6u, 0xFuLL, 4uLL, a3, v15, Response);
       }
-      v16 = ViHasBufferBeenTouched(v9, v11);
+      v16 = ViHasBufferBeenTouched(v9, (unsigned __int64)v11);
       v17 = (ULONG_PTR)v16;
       if ( v16 )
       {

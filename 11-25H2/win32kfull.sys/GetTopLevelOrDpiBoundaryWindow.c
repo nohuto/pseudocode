@@ -16,34 +16,36 @@
 
 const struct tagWND *__fastcall GetTopLevelOrDpiBoundaryWindow(const struct tagWND *a1)
 {
+  const struct tagWND *v1; // rbx
   __int64 DesktopWindow; // rax
   __int64 v4; // rdx
 
-  if ( *(_DWORD *)(*(_QWORD *)(W32GetSessionState() + 96) + 120LL) )
+  v1 = a1;
+  if ( *(_DWORD *)(*(_QWORD *)(W32GetSessionState(a1) + 96) + 120LL) )
   {
-    while ( a1 )
+    while ( v1 )
     {
-      if ( *((_QWORD *)a1 + 13) )
+      if ( *((_QWORD *)v1 + 13) )
       {
-        DesktopWindow = GetDesktopWindow((__int64)a1);
+        DesktopWindow = GetDesktopWindow((__int64)v1);
         if ( v4 == DesktopWindow )
         {
           break;
         }
       }
-      if ( IsChildWindowDpiBoundary(a1) )
+      if ( IsChildWindowDpiBoundary(v1) )
       {
         break;
       }
-      a1 = (const struct tagWND *)*((_QWORD *)a1 + 13);
+      v1 = (const struct tagWND *)*((_QWORD *)v1 + 13);
     }
   }
   else
   {
-    while ( a1 && !IsTopLevelWindow((__int64)a1) )
+    while ( v1 && !IsTopLevelWindow((__int64)v1) )
     {
-      a1 = (const struct tagWND *)*((_QWORD *)a1 + 13);
+      v1 = (const struct tagWND *)*((_QWORD *)v1 + 13);
     }
   }
-  return a1;
+  return v1;
 }

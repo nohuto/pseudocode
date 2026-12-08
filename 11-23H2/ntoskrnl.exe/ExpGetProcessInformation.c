@@ -102,7 +102,7 @@ NTSTATUS __fastcall ExpGetProcessInformation(__int64 a1, unsigned int a2, unsign
   int v69; // eax
   NTSTATUS result; // eax
   signed __int32 v71[8]; // [rsp+0h] [rbp-608h] BYREF
-  int v72; // [rsp+30h] [rbp-5D8h]
+  NTSTATUS v72; // [rsp+30h] [rbp-5D8h]
   int v73; // [rsp+34h] [rbp-5D4h]
   char v74; // [rsp+38h] [rbp-5D0h]
   int AllocatedFullProcessImageName; // [rsp+3Ch] [rbp-5CCh]
@@ -261,7 +261,7 @@ LABEL_135:
     memset(v108, 0, 0x68uLL);
     if ( v14 > a2 )
     {
-      v72 = -1073741820;
+      v72 = STATUS_INFO_LENGTH_MISMATCH;
       if ( !v90 )
       {
         goto LABEL_212;
@@ -301,7 +301,7 @@ LABEL_135:
     }
     v23 = (char *)(v21 + 256);
     v86 = (char *)(v21 + 256);
-    NextProcessThread = (unsigned int *)ExpGetNextProcessThread((char *)NextProcess, 0LL);
+    NextProcessThread = (unsigned int *)ExpGetNextProcessThread(NextProcess, 0LL);
     for ( Object = NextProcessThread; ; Object = 0LL )
     {
       while ( 1 )
@@ -480,7 +480,7 @@ LABEL_106:
               v76 += v64;
               if ( v14 > a2 )
               {
-                v72 = -1073741820;
+                v72 = STATUS_INFO_LENGTH_MISMATCH;
                 if ( !v90 )
                 {
                   goto LABEL_212;
@@ -501,7 +501,7 @@ LABEL_106:
               }
               if ( v62 > 0xFFFFFFFF )
               {
-                v72 = -1073741820;
+                v72 = STATUS_INFO_LENGTH_MISMATCH;
               }
               else
               {
@@ -529,7 +529,7 @@ LABEL_106:
                   v76 += v62;
                   if ( v14 > a2 )
                   {
-                    v72 = -1073741820;
+                    v72 = STATUS_INFO_LENGTH_MISMATCH;
                     if ( !v90 )
                     {
                       goto LABEL_212;
@@ -552,7 +552,7 @@ LABEL_152:
                   }
                   if ( v6 > 0xFFFFFFFF )
                   {
-                    v72 = -1073741820;
+                    v72 = STATUS_INFO_LENGTH_MISMATCH;
                   }
                   else
                   {
@@ -580,7 +580,7 @@ LABEL_152:
                       v76 += v6;
                       if ( v14 > a2 )
                       {
-                        v72 = -1073741820;
+                        v72 = STATUS_INFO_LENGTH_MISMATCH;
                         if ( !v90 )
                         {
                           goto LABEL_212;
@@ -680,7 +680,7 @@ LABEL_132:
                           v76 += v58;
                           if ( v14 > a2 )
                           {
-                            v72 = -1073741820;
+                            v72 = STATUS_INFO_LENGTH_MISMATCH;
                             if ( !v90 )
                             {
                               goto LABEL_212;
@@ -760,7 +760,7 @@ LABEL_212:
           v76 += v77;
           if ( v24 > a2 )
           {
-            v72 = -1073741820;
+            v72 = STATUS_INFO_LENGTH_MISMATCH;
             if ( !v90 )
             {
               goto LABEL_212;

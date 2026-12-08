@@ -18,7 +18,7 @@
 // Hidden C++ exception states: #wind=11
 __int64 __fastcall SystemSettings::DataModel::CNarratorVoicesSingleton::RetrieveDefaultVoiceInternal(
         __int64 a1,
-        __int64 a2,
+        _RTL_CRITICAL_SECTION *a2,
         unsigned __int16 *a3,
         _QWORD *a4)
 {
@@ -27,8 +27,8 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorVoicesSingleton::Retrieve
   HRESULT v8; // eax
   unsigned __int32 v9; // ebx
   __int64 result; // rax
-  __int64 (__fastcall ****v11)(_QWORD, GUID *, __int64 *); // r14
-  __int64 (__fastcall ****v12)(_QWORD, GUID *, __int64 *); // rax
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // r14
+  _RTL_CRITICAL_SECTION_DEBUG *v12; // rax
   __int64 (__fastcall ***v13)(_QWORD, GUID *, __int64 *); // rdi
   __int64 (__fastcall *v14)(_QWORD, GUID *, __int64 *); // rbx
   unsigned __int16 *StringRawBuffer; // rax
@@ -58,7 +58,7 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorVoicesSingleton::Retrieve
   __int64 (__fastcall ***v39)(_QWORD, GUID *, __int64 *); // [rsp+60h] [rbp-48h] BYREF
   int v40; // [rsp+68h] [rbp-40h] BYREF
   BSTR bstrString; // [rsp+70h] [rbp-38h] BYREF
-  __int64 (__fastcall ****v42)(_QWORD, GUID *, __int64 *); // [rsp+78h] [rbp-30h]
+  _RTL_CRITICAL_SECTION_DEBUG *v42; // [rsp+78h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
   HSTRING v44; // [rsp+B0h] [rbp+8h] BYREF
   unsigned __int16 *v45; // [rsp+C0h] [rbp+18h]
@@ -77,14 +77,14 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorVoicesSingleton::Retrieve
     v37 = 0LL;
     v38 = 0LL;
     v44 = 0LL;
-    v11 = *(__int64 (__fastcall *****)(_QWORD, GUID *, __int64 *))a2;
-    v12 = *(__int64 (__fastcall *****)(_QWORD, GUID *, __int64 *))(a2 + 8);
+    DebugInfo = a2->DebugInfo;
+    v12 = *(_RTL_CRITICAL_SECTION_DEBUG **)&a2->LockCount;
     v42 = v12;
     try
     {
-      while ( v11 != v12 )
+      while ( DebugInfo != v12 )
       {
-        v13 = *v11;
+        v13 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&DebugInfo->Type;
         v39 = v13;
         if ( v13 )
         {
@@ -169,7 +169,7 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorVoicesSingleton::Retrieve
         }
         WindowsDeleteString(v34);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
-        ++v11;
+        DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)((char *)DebugInfo + 8);
         v12 = v42;
       }
       v27 = (_DWORD *)v37;

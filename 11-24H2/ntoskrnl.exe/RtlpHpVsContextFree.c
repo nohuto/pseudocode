@@ -17,7 +17,7 @@
 __int64 __fastcall RtlpHpVsContextFree(__int64 a1, _WORD *a2, unsigned __int64 a3, unsigned int *a4)
 {
   char v4; // r11
-  __int64 v5; // rdi
+  unsigned __int64 v5; // rdi
   PSLIST_ENTRY v8; // rbx
   unsigned int v9; // ecx
   __int64 v10; // r14
@@ -29,7 +29,7 @@ __int64 __fastcall RtlpHpVsContextFree(__int64 a1, _WORD *a2, unsigned __int64 a
   int v17; // ecx
   unsigned __int64 v18; // rdx
   unsigned __int64 v19; // rdx
-  __int64 v20; // rdx
+  unsigned __int64 v20; // rdx
   __int64 v21; // r9
   int v22; // ecx
   unsigned __int64 v23; // r9

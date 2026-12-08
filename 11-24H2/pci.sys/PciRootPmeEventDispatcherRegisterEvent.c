@@ -23,7 +23,7 @@
 __int64 __fastcall PciRootPmeEventDispatcherRegisterEvent(__int64 a1, int a2, __int64 a3)
 {
   __int64 v3; // r12
-  unsigned int v6; // ebp
+  BOOL v6; // ebp
   __int64 v7; // r14
   __int64 v8; // r8
   NTSTATUS v9; // esi
@@ -44,13 +44,9 @@ __int64 __fastcall PciRootPmeEventDispatcherRegisterEvent(__int64 a1, int a2, __
   char v25; // [rsp+98h] [rbp+10h]
 
   v3 = a2;
-  v6 = 0;
-  if ( *(_DWORD *)(a1 + 12) || *(_DWORD *)(a1 + 16) )
-  {
-    v6 = 1;
-  }
+  v6 = *(_QWORD *)(a1 + 12) != 0LL;
   v25 = 0;
-  v7 = 800LL * v6 + *(_QWORD *)(a1 + 136) + 1640LL;
+  v7 = 800LL * (*(_QWORD *)(a1 + 12) != 0LL) + *(_QWORD *)(a1 + 136) + 1640LL;
   NewIrql = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v7 + 8));
   if ( *(_BYTE *)(a1 + 40 * v3 + 1432) )
   {
@@ -60,7 +56,7 @@ __int64 __fastcall PciRootPmeEventDispatcherRegisterEvent(__int64 a1, int a2, __
     }
     v9 = STATUS_DEVICE_BUSY;
     v10 = v3 << 6;
-    goto LABEL_31;
+    goto LABEL_28;
   }
   v10 = v3 << 6;
   v9 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(a1 + 1384), *(PVOID *)((v3 << 6) + v7 + 56), File, 1u, 0x20u);
@@ -68,10 +64,10 @@ __int64 __fastcall PciRootPmeEventDispatcherRegisterEvent(__int64 a1, int a2, __
   {
     if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED || PciSkipWppTracing )
     {
-      goto LABEL_31;
+      goto LABEL_28;
     }
     v13 = 11;
-    goto LABEL_13;
+    goto LABEL_10;
   }
   v14 = *(__int64 (__fastcall **)(__int64, __int64))(v10 + v7 + 64);
   v25 = 1;
@@ -82,17 +78,17 @@ __int64 __fastcall PciRootPmeEventDispatcherRegisterEvent(__int64 a1, int a2, __
     {
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED || PciSkipWppTracing )
       {
-        goto LABEL_31;
+        goto LABEL_28;
       }
       v11 = " critical ";
       v13 = 12;
-      if ( v6 != 1 )
+      if ( !v6 )
       {
         v11 = " ";
       }
-LABEL_13:
+LABEL_10:
       WPP_RECORDER_SF_DqsLD(*(PVOID *)(a1 + 880), (__int64)v11, v12, v13, RemlockSizea, *(_DWORD *)(a1 + 292));
-      goto LABEL_31;
+      goto LABEL_28;
     }
   }
   v15 = *(_DWORD *)(a1 + 40 * v3 + 1448);
@@ -115,14 +111,14 @@ LABEL_13:
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing )
   {
     v19 = " critical ";
-    if ( v6 != 1 )
+    if ( !v6 )
     {
       v19 = " ";
     }
     WPP_RECORDER_SF_DqsLi(*(PVOID *)(a1 + 880), (__int64)v19, v12, 0xDu, RemlockSizea, *(_DWORD *)(a1 + 292));
   }
   KeSetEvent((PRKEVENT)(v7 + v10 + 16), 0, 0);
-LABEL_31:
+LABEL_28:
   v20 = (_IO_REMOVE_LOCK *)(a1 + 1384);
   KeReleaseSpinLock((PKSPIN_LOCK)(v7 + 8), NewIrql);
   if ( v9 < 0 && v25 )

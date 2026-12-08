@@ -114,7 +114,7 @@ __int64 MiLogPeriodicTelemetryForSlabAllocator()
       v36 = 431;
       v37 = 1;
       v19 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
-      if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(v1 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+      if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(v1 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
       {
         v3 = 0;
         v4 = byte_140039F35;

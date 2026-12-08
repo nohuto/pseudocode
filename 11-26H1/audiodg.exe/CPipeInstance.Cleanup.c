@@ -29,15 +29,11 @@ void __fastcall CPipeInstance::Cleanup(__int64 **this)
   __int64 v10; // rax
   void (__fastcall ***v11)(_QWORD, __int64); // rdi
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x27u,
-      (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x27u, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids, this);
   }
   CPipeInstance::DeactivateAPOsAndRemoveConnections((CPipeInstance *)this);
   if ( this[10] )
@@ -109,10 +105,10 @@ LABEL_16:
     }
     (**v11)(v11, 1LL);
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x28u, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x28u, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids);
   }
 }

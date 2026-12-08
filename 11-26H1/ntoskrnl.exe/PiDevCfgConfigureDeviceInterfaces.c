@@ -215,7 +215,7 @@ LABEL_46:
               while ( 1 )
               {
                 RtlInitUnicodeString(&v26, v19);
-                if ( PiDevCfgParseInterfaceKeyName((__int64)&v26, &Guid, (__int64 *)&v29) )
+                if ( PiDevCfgParseInterfaceKeyName(&v26, &Guid, (__int64 *)&v29) )
                 {
                   MatchingFilteredDeviceInterfaceList = IopRegisterDeviceInterface(
                                                           (__int64)v31,

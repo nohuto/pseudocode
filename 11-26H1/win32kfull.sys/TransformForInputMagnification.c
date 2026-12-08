@@ -47,7 +47,7 @@ LABEL_7:
     v13 = (const RECT *)MagInputTransform(v7, v6);
     if ( v13 && PtInRect(v13 + 1, *(POINT *)a3) )
     {
-      MagnificationTransformPoint(v14, (int *)a3);
+      MagnificationTransformPoint(v14, (POINT *)a3);
       v10 = (int *)&v18;
       v15 = *(_OWORD *)(a1 + 160);
       v12 = (int *)&v17;

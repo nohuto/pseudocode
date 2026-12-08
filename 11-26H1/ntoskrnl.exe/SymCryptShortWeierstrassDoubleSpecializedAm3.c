@@ -18,7 +18,7 @@ __int64 __fastcall SymCryptShortWeierstrassDoubleSpecializedAm3(
         __int64 a5)
 {
   __int64 v5; // r9
-  _DWORD *v6; // r15
+  _KTIMER *v6; // r15
   __int64 v9; // r12
   __int64 v10; // rbx
   __int64 v11; // rsi
@@ -30,7 +30,7 @@ __int64 __fastcall SymCryptShortWeierstrassDoubleSpecializedAm3(
   __int64 v18; // [rsp+60h] [rbp-48h]
 
   v5 = *(unsigned int *)(a1 + 36);
-  v6 = *(_DWORD **)(a1 + 616);
+  v6 = *(_KTIMER **)(a1 + 616);
   v18 = 0LL;
   v15 = a2 + 32;
   v9 = v5 + a3 + 32;

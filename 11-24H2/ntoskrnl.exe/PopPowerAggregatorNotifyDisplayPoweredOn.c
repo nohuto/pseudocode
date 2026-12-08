@@ -17,5 +17,5 @@ __int64 PopPowerAggregatorNotifyDisplayPoweredOn()
     LOBYTE(xmmword_140F09BE8) = 1;
     PopPowerAggregatorScheduleWorker((__int64)&PopPowerAggregatorContext);
   }
-  return PopReleaseRwLock(&PopPowerAggregatorLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
 }

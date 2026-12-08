@@ -32,7 +32,7 @@ unsigned __int8 __fastcall VidSchiCallNotifyInterruptAtISR(int **a1, __int64 a2,
   {
     v9 = 0;
   }
-  ((void (__fastcall *)(int *, __int64))DxgCoreInterface[82])(&v7, 4016LL);
+  ((void (__fastcall *)(int *, __int64, __int64))DxgCoreInterface[82])(&v7, 4016LL, a3);
   VidSchiLogInterrupt(*((_QWORD *)*a1 + 93), a1[1], 0LL);
   VidSchDdiNotifyInterruptWorker((__int64)*a1, (__int64)a1[1], 0);
   ((void (__fastcall *)(int *))DxgCoreInterface[83])(&v7);

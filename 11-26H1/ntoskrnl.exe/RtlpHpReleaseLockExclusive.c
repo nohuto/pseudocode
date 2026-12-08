@@ -53,7 +53,7 @@ __int64 __fastcall RtlpHpReleaseLockExclusive(volatile signed __int64 *BugCheckP
   v3 = a3;
   if ( a2 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       *(_DWORD *)BugCheckParameter2 = 0;
@@ -64,7 +64,7 @@ __int64 __fastcall RtlpHpReleaseLockExclusive(volatile signed __int64 *BugCheckP
     }
     if ( KiIrqlFlags )
     {
-      result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v3);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
     }
     __writecr8(v3);
   }
@@ -74,7 +74,7 @@ __int64 __fastcall RtlpHpReleaseLockExclusive(volatile signed __int64 *BugCheckP
     {
       ExfTryToWakePushLock(BugCheckParameter2);
     }
-    result = KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
+    KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
     CurrentThread = KeGetCurrentThread();
     if ( CurrentThread->SpecialApcDisable++ == -1 )
     {

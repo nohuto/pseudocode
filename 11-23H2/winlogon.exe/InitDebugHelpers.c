@@ -43,15 +43,11 @@ __int64 __fastcall InitDebugHelpers(__int64 a1)
     {
 LABEL_5:
       v2 = NtSystemDebugControl(SysDbgRegisterForUmBreakInfo, 0LL, 0, 0LL, 0, 0LL);
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
-        WPP_SF_D(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x15u,
-          (__int64)&WPP_e10c96d05cf7373b02487e5d91a8da97_Traceguids,
-          v2);
+        WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x15u, (__int64)&WPP_e10c96d05cf7373b02487e5d91a8da97_Traceguids, v2);
       }
       CreateTimerQueueTimer(&phNewTimer, 0LL, WlpPeriodicBreak, (PVOID)((v2 < 0) - 1LL), 0xEA60u, 0xEA60u, 0);
     }

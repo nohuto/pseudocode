@@ -27,7 +27,7 @@ __int64 __fastcall NtUserUndelegateInput(__int64 a1, unsigned int a2)
   {
     if ( *(_DWORD *)(v4 + 260) && a2 - 1 <= 1 )
     {
-      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v6);
+      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
       v10 = CurrentProcessWin32Process;
       if ( CurrentProcessWin32Process )
       {

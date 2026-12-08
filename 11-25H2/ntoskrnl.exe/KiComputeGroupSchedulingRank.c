@@ -35,8 +35,7 @@ void __fastcall KiComputeGroupSchedulingRank(
   volatile signed __int32 *ShareRank; // rax
   bool v20; // zf
   unsigned __int8 CurrentIrql; // bl
-  __int64 v22; // rdx
-  _KDPC *v23; // rcx
+  _KDPC *v22; // rcx
 
   PrcbLockFlags = a4->PrcbLockFlags;
   v6 = 0;
@@ -48,10 +47,10 @@ void __fastcall KiComputeGroupSchedulingRank(
     v13 = v12 + _InterlockedExchangeAdd64(&a1->MaxQuotaCyclesRemaining, v12);
     if ( a1->NotificationCycles > 0 && (__int64)(v12 + _InterlockedExchangeAdd64(&a1->NotificationCycles, v12)) <= 0 )
     {
-      v23 = (_KDPC *)_InterlockedExchange64((volatile __int64 *)&a1->NotificationDpc, 0LL);
-      if ( v23 )
+      v22 = (_KDPC *)_InterlockedExchange64((volatile __int64 *)&a1->NotificationDpc, 0LL);
+      if ( v22 )
       {
-        KeInsertQueueDpc(v23, 0LL, 0LL);
+        KeInsertQueueDpc(v22, 0LL, 0LL);
       }
     }
     v9 = a4->PrcbLockFlags;
@@ -109,7 +108,7 @@ LABEL_13:
   }
   if ( (*(_BYTE *)&a4->0 & 4) != 0 && !a2->GroupSchedulingOverQuota )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)KiGroupSchedulingOverQuotaMask, a2->Number);
+    KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)KiGroupSchedulingOverQuotaMask, a2->Number);
     v20 = KiClockTimerPerCpuTickScheduling == 0;
     a2->GroupSchedulingOverQuota = 1;
     if ( !v20 )
@@ -120,11 +119,10 @@ LABEL_13:
       {
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
       }
-      KiSetClockTimerDeadlineNoWake((__int64)a2);
+      KiSetClockTimerDeadlineNoWake(a2);
       if ( KiIrqlFlags )
       {
-        LOBYTE(v22) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v22);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
     }

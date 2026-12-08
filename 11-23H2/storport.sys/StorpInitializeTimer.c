@@ -10,7 +10,7 @@
  *     WPP_SF_qq
  */
 
-__int64 __fastcall StorpInitializeTimer(__int64 a1, _QWORD *a2)
+__int64 __fastcall StorpInitializeTimer(__int64 a1, _MDL *a2)
 {
   unsigned int v2; // ebx
   void **Adapter; // rax
@@ -43,7 +43,7 @@ __int64 __fastcall StorpInitializeTimer(__int64 a1, _QWORD *a2)
         KeInitializeTimer((PKTIMER)(Pool + 8));
         KeInitializeDpc((PRKDPC)(v9 + 72), (PKDEFERRED_ROUTINE)StorportTimerDpc, v9);
         _InterlockedIncrement((volatile signed __int32 *)v7 + 1016);
-        *a2 = v9;
+        a2->Next = (_MDL *)v9;
       }
       else
       {

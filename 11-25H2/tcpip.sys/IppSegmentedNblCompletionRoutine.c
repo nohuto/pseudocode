@@ -9,7 +9,7 @@
 void __fastcall IppSegmentedNblCompletionRoutine(PNET_BUFFER_LIST FragmentNetBufferList)
 {
   PNET_BUFFER_LIST Alignment; // rsi
-  __int64 v2; // rdi
+  PNET_BUFFER_LIST v2; // rdi
   ULONG v3; // ebx
 
   if ( FragmentNetBufferList )
@@ -17,12 +17,12 @@ void __fastcall IppSegmentedNblCompletionRoutine(PNET_BUFFER_LIST FragmentNetBuf
     Alignment = FragmentNetBufferList;
     do
     {
-      v2 = (__int64)Alignment;
+      v2 = Alignment;
       Alignment = (PNET_BUFFER_LIST)Alignment->Link.Alignment;
-      *(_QWORD *)v2 = 0LL;
-      v3 = *(_DWORD *)(v2 + 88);
+      v2->Link.Alignment = 0LL;
+      v3 = (ULONG)v2->ProtocolReserved[3];
       NetioRestoreNetBufferList(v2);
-      NdisFreeFragmentNetBufferList((PNET_BUFFER_LIST)v2, v3, 0);
+      NdisFreeFragmentNetBufferList(v2, v3, 0);
     }
     while ( Alignment );
   }

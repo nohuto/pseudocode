@@ -17,7 +17,7 @@ __int64 *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_DeactivateRem
 
   v3 = (__int64 *)tip2::tip_test<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::ensure_data(a1);
   tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(
-    a2,
+    (RTL_SRWLOCK *)a2,
     v3);
   return a2;
 }

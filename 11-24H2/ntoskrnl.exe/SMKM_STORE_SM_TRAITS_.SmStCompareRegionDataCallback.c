@@ -29,8 +29,8 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStCompareRegionDataCallback(
   __int64 v10; // r8
   __int64 v11; // r9
   unsigned __int64 RegionVA; // r14
-  unsigned int *v13; // r13
-  unsigned int *v14; // rax
+  unsigned __int16 *v13; // r13
+  unsigned __int16 *v14; // rax
   unsigned __int64 v15; // rax
   unsigned int *j; // r12
   unsigned int k; // ecx
@@ -41,7 +41,7 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStCompareRegionDataCallback(
   unsigned __int64 Buf2; // [rsp+58h] [rbp-90h]
   void *Buf1; // [rsp+60h] [rbp-88h]
   unsigned __int64 v25; // [rsp+68h] [rbp-80h]
-  unsigned int *i; // [rsp+70h] [rbp-78h]
+  unsigned __int16 *i; // [rsp+70h] [rbp-78h]
   __int128 v27; // [rsp+78h] [rbp-70h] BYREF
   unsigned __int64 v28; // [rsp+88h] [rbp-60h]
   __int64 v29; // [rsp+90h] [rbp-58h]
@@ -69,8 +69,8 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStCompareRegionDataCallback(
     if ( RegionVA > 4 )
     {
 LABEL_4:
-      v13 = (unsigned int *)(a2 + 4);
-      v14 = (unsigned int *)((char *)a2 + a2[3]);
+      v13 = a2 + 4;
+      v14 = (unsigned __int16 *)((char *)a2 + a2[3]);
       for ( i = v14; ; v14 = i )
       {
         if ( v13 >= v14 )
@@ -78,11 +78,11 @@ LABEL_4:
           v22 = 0;
           goto LABEL_33;
         }
-        Buf1 = (void *)(RegionVA + *v13);
+        Buf1 = (void *)(RegionVA + *(unsigned int *)v13);
         *((_BYTE *)v13 + 7) = 16;
-        v15 = (unsigned __int64)&v13[2 * *((unsigned __int8 *)v13 + 6) + 2];
+        v15 = (unsigned __int64)&v13[4 * *((unsigned __int8 *)v13 + 6) + 4];
         v25 = v15;
-        for ( j = v13 + 2; (unsigned __int64)j < v15; j += 2 )
+        for ( j = (unsigned int *)(v13 + 4); (unsigned __int64)j < v15; j += 2 )
         {
           if ( v5 )
           {
@@ -129,7 +129,7 @@ LABEL_10:
           v29 = 0LL;
           *(_QWORD *)&v27 = Buf2 & 0xFFFFFFFFFFFFF000uLL;
           v28 = (Buf2 & 0xFFFFFFFFFFFFF000uLL) + 4096;
-          v30 = (*((unsigned __int16 *)v13 + 2) + 4095 + (Buf2 & 0xFFF)) >> 12;
+          v30 = (v13[2] + 4095 + (Buf2 & 0xFFF)) >> 12;
           if ( (int)MmQueryVirtualMemory(0xFFFFFFFFFFFFFFFFuLL, 0LL, 4, &v27, 16LL * v30, 0LL, 0) < 0 )
           {
             v18 = 2;
@@ -153,9 +153,9 @@ LABEL_10:
 LABEL_16:
           if ( v18 == 1 )
           {
-            if ( !memcmp(Buf1, (const void *)Buf2, *((unsigned __int16 *)v13 + 2)) )
+            if ( !memcmp(Buf1, (const void *)Buf2, v13[2]) )
             {
-              *((_BYTE *)v13 + 7) = ((char *)j - (char *)(v13 + 2)) >> 3;
+              *((_BYTE *)v13 + 7) = ((char *)j - (char *)(v13 + 4)) >> 3;
             }
             if ( *((_BYTE *)v13 + 7) != 16 )
             {
@@ -164,7 +164,7 @@ LABEL_16:
           }
           v15 = v25;
         }
-        v13 += 2 * *((unsigned __int8 *)v13 + 6) + 2;
+        v13 += 4 * *((unsigned __int8 *)v13 + 6) + 4;
       }
     }
 LABEL_31:

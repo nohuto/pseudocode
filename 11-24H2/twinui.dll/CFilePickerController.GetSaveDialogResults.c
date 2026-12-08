@@ -252,7 +252,7 @@ LABEL_27:
       }
       *(_QWORD *)v43 = 0LL;
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)v43);
-      NewStreamItem = GetRelatedItem<IDelegateItem>((__int64)v42, v27, v28);
+      NewStreamItem = GetRelatedItem<IDelegateItem>((struct IShellItem *)v42, v27, v28);
       if ( NewStreamItem < 0 )
       {
         v29 = 807LL;
@@ -285,7 +285,7 @@ LABEL_30:
   }
   *(_QWORD *)v44 = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)v44);
-  NewStreamItem = GetRelatedItem<IDelegateItem>((__int64)v39, v33, v34);
+  NewStreamItem = GetRelatedItem<IDelegateItem>(v39, v33, v34);
   if ( NewStreamItem < 0 )
   {
     v35 = 824LL;

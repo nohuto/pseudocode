@@ -355,7 +355,7 @@ LABEL_143:
               __writecr8(1uLL);
               if ( !_interlockedbittestandreset((volatile signed __int32 *)&CmpDelayedCloseTableLock, 0) )
               {
-                ExpAcquireFastMutexContended((__int64)&CmpDelayedCloseTableLock, v40);
+                ExpAcquireFastMutexContended(&CmpDelayedCloseTableLock, v40);
               }
               if ( v41 )
               {

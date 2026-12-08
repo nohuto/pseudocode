@@ -24,7 +24,7 @@ struct tagRECT *__fastcall KeyboardHosting::ViewRectHelper::GetRelativePosition(
   float v14; // xmm0_4
   unsigned int v15; // eax
   tagRECT v16; // xmm0
-  int top; // edx
+  LONG top; // edx
   LONG left; // r8d
   const struct tagRECT *v19; // r9
   int v20; // ecx
@@ -57,7 +57,7 @@ struct tagRECT *__fastcall KeyboardHosting::ViewRectHelper::GetRelativePosition(
       v15 = (v9 != 4) + 3;
     }
   }
-  v16 = *Windows::UI::Immersive::QueryRelativePosition(&v25, &v24, (unsigned __int64 *)&v23, a4, v15);
+  v16 = *Windows::UI::Immersive::QueryRelativePosition(&v25, &v24, &v23, a4, v15);
   v25 = v16;
   if ( v9 == 1 )
   {

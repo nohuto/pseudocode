@@ -109,7 +109,7 @@ BOOLEAN CcCopyReadEx(
     }
   }
   v25 = CcMapAndCopyFromCache(
-          (__int64)FileObject,
+          FileObject,
           FileOffset->QuadPart,
           v8,
           v15,

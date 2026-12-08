@@ -90,11 +90,12 @@ LABEL_19:
                a4);
         if ( v9 < 0 )
         {
-          if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
           {
             LODWORD(v15) = v9;
             WPP_SF_Sd(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0xAu,
               &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
               (const wchar_t *)v18,

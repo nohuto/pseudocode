@@ -88,7 +88,7 @@ LABEL_18:
     {
       wShowWindow = StartupInfo.wShowWindow;
     }
-    result = WinMain(&_ImageBase, 0LL, v7, wShowWindow);
+    result = WinMain((HINSTANCE)&_ImageBase, 0LL, v7, wShowWindow);
     dword_1400E2A80 = result;
     if ( !dword_1400E2AA0 )
     {

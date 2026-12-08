@@ -250,7 +250,7 @@ LABEL_23:
     v37 = 0LL;
     v36 = 0LL;
   }
-  v25 = MiFillPerSessionProtos(v41, v24, (__int64 *)&v6[1], v38, v33, a3, a4, v36, v37);
+  v25 = MiFillPerSessionProtos(v41, v24, v6 + 1, v38, v33, a3, a4, v36, v37);
   if ( v25 >= 0 )
   {
 LABEL_15:

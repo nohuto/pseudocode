@@ -53,7 +53,7 @@ __int64 __fastcall CFullScreenManager::SetSystemOverlaysMode(__int64 a1, struct 
 
   wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>((struct wil::details::IFailureCallback *)v31);
   v31[0] = (volatile signed __int32 *)&FullScreenManagerTelemetry::FSMSetSystemOverlaysMode::`vftable';
-  FullScreenManagerTelemetry::FSMSetSystemOverlaysMode::StartActivity((__int64)v31, (__int64)a2, a3);
+  FullScreenManagerTelemetry::FSMSetSystemOverlaysMode::StartActivity((__int64)v31, a2, a3);
   v26 = 0LL;
   QueryInterface = a2->lpVtbl[2].QueryInterface;
   v7 = (__int64 *)*Microsoft::WRL::ComPtr<IImmersiveApplicationArrayService>::operator&((__int64)&v26, &v27);

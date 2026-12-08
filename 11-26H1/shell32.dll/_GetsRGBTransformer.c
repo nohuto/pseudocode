@@ -44,7 +44,7 @@ __int64 __fastcall _GetsRGBTransformer(
 LABEL_28:
     if ( *a4 )
     {
-      ((void (__fastcall *)(_QWORD))(*a4)->lpVtbl->Release)(*a4);
+      ((void (__fastcall *)(struct IWICColorTransform *))(*a4)->lpVtbl->Release)(*a4);
       *a4 = 0LL;
     }
     return (unsigned int)v11;
@@ -109,7 +109,7 @@ LABEL_28:
         {
           goto LABEL_9;
         }
-        v18 = ((__int64 (__fastcall *)(_QWORD, struct IWICBitmapSource *, __int64, __int64, __int128 *))(*a4)->lpVtbl->Initialize)(
+        v18 = ((__int64 (__fastcall *)(struct IWICColorTransform *, struct IWICBitmapSource *, __int64, __int64, __int128 *))(*a4)->lpVtbl->Initialize)(
                 *a4,
                 a2,
                 v21,
@@ -123,7 +123,7 @@ LABEL_28:
         {
           goto LABEL_9;
         }
-        v18 = ((__int64 (__fastcall *)(_QWORD, struct IWICBitmapFrameDecode *, __int64, __int64, __int128 *))(*a4)->lpVtbl->Initialize)(
+        v18 = ((__int64 (__fastcall *)(struct IWICColorTransform *, struct IWICBitmapFrameDecode *, __int64, __int64, __int128 *))(*a4)->lpVtbl->Initialize)(
                 *a4,
                 a1,
                 v21,

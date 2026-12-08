@@ -21,6 +21,10 @@ void __fastcall ndisMDummyReceiveNetBufferLists(char *a1, struct _NET_BUFFER_LIS
   }
   if ( (a5 & 2) == 0 )
   {
-    (*((void (__fastcall **)(_QWORD, struct _NET_BUFFER_LIST *, _QWORD))a1 + 307))(*((_QWORD *)a1 + 293), a2, a5 & 1);
+    (*((void (__fastcall **)(_QWORD, struct _NET_BUFFER_LIST *, _QWORD, __int64))a1 + 307))(
+      *((_QWORD *)a1 + 293),
+      a2,
+      a5 & 1,
+      a4);
   }
 }

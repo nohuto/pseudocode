@@ -8,26 +8,26 @@
  *     PsGetCurrentServerSiloGlobals
  */
 
-__int64 EtwWriteKMSecurityEvent()
+__int64 EtwWriteKMSecurityEvent(__int64 a1)
 {
   _QWORD *CurrentServerSiloGlobals; // rax
-  int v1; // r8d
-  __int64 v2; // r9
-  __int64 v3; // r10
+  unsigned int v2; // r8d
+  PEVENT_DATA_DESCRIPTOR v3; // r9
+  PCEVENT_DESCRIPTOR v4; // r10
 
   CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
   return EtwpEventWriteFull(
-           (unsigned int)CurrentServerSiloGlobals[104] + 24,
-           *(unsigned __int16 *)(CurrentServerSiloGlobals[104] + 4336LL),
+           CurrentServerSiloGlobals[104] + 24LL,
+           *(_WORD *)(CurrentServerSiloGlobals[104] + 4336LL),
            0,
            0,
-           v3,
+           v4,
            0,
            0,
            0LL,
            0LL,
-           v1,
            v2,
+           v3,
            0LL,
            0LL,
            0LL,

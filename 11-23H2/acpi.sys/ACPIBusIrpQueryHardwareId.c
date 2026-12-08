@@ -17,7 +17,7 @@ __int64 __fastcall ACPIBusIrpQueryHardwareId(wchar_t **a1, SIZE_T *a2, __int64 a
   void *v6; // r15
   int v7; // esi
   wchar_t *v8; // rax
-  size_t v9; // rbx
+  SIZE_T v9; // rbx
   NTSTRSAFE_PWSTR v10; // rdi
   const char *v11; // rax
   __int64 v12; // rdx

@@ -64,9 +64,9 @@ void __fastcall IndividualConflictsDialogHWNDElement::OnEvent(
   v6 = StrToID((__int64)L"Cancel");
   if ( v5 == DirectUI::Element::FindDescendent((__int64)this, v6) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Bu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Bu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
     }
     v7 = 1LL;
 LABEL_20:
@@ -85,9 +85,9 @@ LABEL_20:
         L"SkipSameDateAndSize",
         v4);
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Cu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Cu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
     }
     v7 = 2LL;
     goto LABEL_20;
@@ -113,15 +113,10 @@ LABEL_20:
       LOBYTE(v4) = Selected == 0;
       *(_DWORD *)(*((_QWORD *)this + 60) + 80LL) = v4;
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
       v13 = v9;
-      WPP_SF_Dd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x2Du,
-        (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids,
-        v8,
-        v13);
+      WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x2Du, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, v8, v13);
     }
   }
 LABEL_32:

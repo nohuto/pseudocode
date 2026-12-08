@@ -63,7 +63,7 @@ void __fastcall CLauncherTipContextMenu::GetMenuItemsAsyncHelper__ResumeCoro_1(_
   __int64 v11; // rdi
   _RTL_CRITICAL_SECTION **v12; // rbx
   __int64 v13; // r9
-  bool v14; // r13
+  _BOOL8 v14; // r13
   HRESULT v15; // r13d
   __int64 i; // r12
   __int64 v17; // rbx
@@ -163,7 +163,7 @@ LABEL_16:
             CLauncherTipContextMenu::_EnumerateAndBuildShutdownMenu((CLauncherTipContextMenu *)v11);
             if ( *(_BYTE *)(v11 + 320) )
             {
-              v14 = 0;
+              LOBYTE(v14) = 0;
               v46 = 0;
               wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_WinXReplaceTerminalWithPowerShell_37536857>::ReportUsage(
                 (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_WinXReplaceTerminalWithPowerShell_37536857>::GetImpl'::`2'::impl,
@@ -310,7 +310,7 @@ LABEL_16:
                     *(_QWORD *)(v2 + 552) = 0LL;
                     if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                                 (LPVOID *)(v2 + 536),
-                                &_ImageBase,
+                                (HMODULE)&_ImageBase,
                                 0x2AB2u) >= 0 )
                     {
                       v28 = (struct IUnknown **)winrt::single_threaded_vector<winrt::WindowsUdk::UI::MenuItem,std::allocator<winrt::WindowsUdk::UI::MenuItem>>(
@@ -358,7 +358,7 @@ LABEL_16:
                   {
                     (*(void (__fastcall **)(__int64))(*(_QWORD *)v32 + 16LL))(v32);
                   }
-                  v14 = v46;
+                  LOBYTE(v14) = v46;
                 }
               }
               v12 = (_RTL_CRITICAL_SECTION **)(v2 + 136);
@@ -386,8 +386,8 @@ LABEL_16:
           winrt::check_hresult((signed int *)(v2 + 776), v36, (unsigned int *)(v2 + 752));
           *(_QWORD *)(v2 + 672) = *(_QWORD *)(v2 + 744);
           winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
-            (__int64 *)(*(_QWORD *)(v2 + 336) + 104LL),
-            (__int64 *)(v2 + 672));
+            (RTL_SRWLOCK *)(*(_QWORD *)(v2 + 336) + 104LL),
+            (struct IUnknown *)(v2 + 672));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v2 + 672));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v2 + 664));
           v37 = *(winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **)(v2 + 112);

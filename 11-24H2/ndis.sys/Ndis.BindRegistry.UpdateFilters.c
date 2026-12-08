@@ -7,7 +7,11 @@
  *     Ndis::BindRegistry::UpdateFiltersInner
  */
 
-char __fastcall Ndis::BindRegistry::UpdateFilters(_NDIS_MINIPORT_BLOCK *a1, unsigned int *a2, __int64 a3, int a4)
+char __fastcall Ndis::BindRegistry::UpdateFilters(
+        _NDIS_MINIPORT_BLOCK *a1,
+        unsigned int *a2,
+        Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK> >,1> *a3,
+        int a4)
 {
   char result; // al
   __int64 v9; // rax
@@ -17,10 +21,10 @@ char __fastcall Ndis::BindRegistry::UpdateFilters(_NDIS_MINIPORT_BLOCK *a1, unsi
 
   result = Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>,1>::reserve(
              a2,
-             *(unsigned int *)(a3 + 4));
+             a3->m_numElements);
   if ( result )
   {
-    v10[2] = *(unsigned int *)(a3 + 4);
+    v10[2] = a3->m_numElements;
     v9 = a2[1];
     v12 = 0LL;
     v10[1] = 0LL;

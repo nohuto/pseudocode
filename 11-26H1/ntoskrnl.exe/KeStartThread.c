@@ -49,7 +49,7 @@ void __fastcall KeStartThread(struct _KTHREAD *a1, struct _KAFFINITY_EX *a2, uns
   _LIST_ENTRY *p_ProcessListEntry; // rax
   unsigned __int16 Count; // dx
   unsigned __int16 i; // cx
-  _KAFFINITY_EX *Affinity; // r9
+  struct _KAFFINITY_EX *Affinity; // r9
   unsigned __int16 v23; // r10
   unsigned __int16 v24; // r11
   struct _KAFFINITY_EX *v25; // rsi
@@ -73,8 +73,8 @@ void __fastcall KeStartThread(struct _KTHREAD *a1, struct _KAFFINITY_EX *a2, uns
   Process = a1->ApcState.Process;
   v31 = 0;
   v32 = 0LL;
-  KiAcquireProcessLockExclusive((__int64)Process, &v30);
-  KiAdjustProcessIdealProcessorSetsForThreadCreation((unsigned __int64)Process);
+  KiAcquireProcessLockExclusive(Process, &v30);
+  KiAdjustProcessIdealProcessorSetsForThreadCreation(Process);
   *((_DWORD *)&a1->0 + 1) ^= ((unsigned __int8)(4 * *(_BYTE *)&Process->0) ^ (unsigned __int8)*((_DWORD *)&a1->0 + 1)) & 8;
   BasePriority = Process->BasePriority;
   a1->BasePriority = BasePriority;
@@ -105,7 +105,7 @@ void __fastcall KeStartThread(struct _KTHREAD *a1, struct _KAFFINITY_EX *a2, uns
           if ( (Affinity->Bitmap[j] & a2->Bitmap[j]) != a2->Bitmap[j] )
           {
 LABEL_36:
-            KiExtendProcessAffinity((__int64)Process, (__int16 *)a2);
+            KiExtendProcessAffinity(Process, a2);
             v31 = 1;
             goto LABEL_31;
           }
@@ -162,7 +162,7 @@ LABEL_5:
   RtlpCopyAffinityEx(a1->UserAffinity, a1->UserAffinity->Size, v10);
   a1->AffinityPrimaryGroup = CurrentThread;
   a1->UserAffinityPrimaryGroup = CurrentThread;
-  KiUpdateNodeAffinitizedFlag((__int64)a1);
+  KiUpdateNodeAffinitizedFlag(a1);
   if ( a3 )
   {
     v11 = *a3;
@@ -170,7 +170,7 @@ LABEL_5:
   }
   else
   {
-    v11 = (unsigned __int16)KeSelectInitialIdealProcessorForThread((__int64)Process, (__int64)&v32);
+    v11 = (unsigned __int16)KeSelectInitialIdealProcessorForThread(Process, (__int64)&v32);
   }
   a1->UserIdealProcessor = v11;
   p_ThreadListHead = &Process->ThreadListHead;
@@ -217,18 +217,18 @@ LABEL_13:
   _InterlockedAnd(&Process->Header.Lock, 0xFFFFFF7F);
   if ( Process->FreezeCount )
   {
-    KiFreezeSingleThread((__int64)KeGetCurrentPrcb(), (__int64)a1, 0);
+    KiFreezeSingleThread((__int64)KeGetCurrentPrcb(), a1, 0);
   }
   if ( (*(_DWORD *)&Process->0 & 8) != 0 )
   {
-    KiFreezeSingleThread((__int64)KeGetCurrentPrcb(), (__int64)a1, 1);
+    KiFreezeSingleThread((__int64)KeGetCurrentPrcb(), a1, 1);
   }
   SchedulingGroup = Process->SchedulingGroup;
   if ( SchedulingGroup )
   {
     KiSetThreadSchedulingGroup(a1, SchedulingGroup);
   }
-  KiUpdateSharedReadyQueueAffinityThread(v13, (__int64)a1);
+  KiUpdateSharedReadyQueueAffinityThread(v13, a1);
   if ( Process->PerProcessorCycleTimes )
   {
     _interlockedbittestandset(&a1->Header.Lock, 0x17u);
@@ -243,10 +243,10 @@ LABEL_13:
     a1->HardwareFeedbackClass = dword_140FC0434;
   }
   LOBYTE(v29) = v30;
-  KiReleaseProcessLockExclusive((__int64)Process, v29);
+  KiReleaseProcessLockExclusive(Process, v29);
   if ( v31 )
   {
-    KiUpdateProcessAvailableCpuState((__int64)Process, 0);
+    KiUpdateProcessAvailableCpuState(Process, 0);
     KiNotifyAvailableCpusChangeProcess((__int64)Process);
   }
   if ( _bittest((const signed __int32 *)&xmmword_140FC1C10, 0x1Bu) )
@@ -263,7 +263,7 @@ LABEL_13:
   }
   if ( (WORD2(xmmword_140FC1C10) & 0x200) != 0 )
   {
-    KiCpuPartitionCheckAffinitization((__int64)Process, (__int64)a1, a2, 0);
+    KiCpuPartitionCheckAffinitization(Process, (__int64)a1, a2, 0);
   }
   if ( (WORD2(xmmword_140FC1C10) & 0x4000) != 0 )
   {

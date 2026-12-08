@@ -33,22 +33,18 @@ __int64 __fastcall SharingUI::_ActivateStore(SharingUI *this)
   const WCHAR *v14; // r9
   int v15; // eax
   const char *v16; // r9
-  int v18[2]; // [rsp+20h] [rbp-89h] BYREF
-  __int64 v19; // [rsp+28h] [rbp-81h]
-  __int64 v20; // [rsp+30h] [rbp-79h]
-  _QWORD v21[3]; // [rsp+38h] [rbp-71h] BYREF
-  _QWORD v22[3]; // [rsp+50h] [rbp-59h] BYREF
-  _QWORD v23[3]; // [rsp+68h] [rbp-41h] BYREF
+  HSTRING_HEADER v18; // [rsp+20h] [rbp-89h] BYREF
+  _QWORD v19[3]; // [rsp+38h] [rbp-71h] BYREF
+  _QWORD v20[3]; // [rsp+50h] [rbp-59h] BYREF
+  _QWORD v21[3]; // [rsp+68h] [rbp-41h] BYREF
   SHELLEXECUTEINFOW pExecInfo; // [rsp+80h] [rbp-29h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
-  char v26; // [rsp+110h] [rbp+67h] BYREF
+  char v24; // [rsp+110h] [rbp+67h] BYREF
 
-  v26 = 0;
+  v24 = 0;
   v2 = *((_QWORD *)this + 27);
-  *(_QWORD *)v18 = 0LL;
-  v19 = 0LL;
-  v20 = 0LL;
-  v3 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v2 + 104LL))(v2, &v26);
+  memset(&v18, 0, sizeof(v18));
+  v3 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v2 + 104LL))(v2, &v24);
   LastError = v3;
   if ( v3 < 0 )
   {
@@ -62,7 +58,7 @@ LABEL_5:
     goto LABEL_26;
   }
   v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-         (LPVOID *)v18,
+         &v18.Reserved.Reserved1,
          (__int64)L"ms-windows-store://Assoc/?referrer=sharepicker&tags=",
          0xFFFFFFFFFFFFFFFFuLL);
   LastError = v3;
@@ -71,10 +67,10 @@ LABEL_5:
     v5 = 375LL;
     goto LABEL_5;
   }
-  if ( v26 )
+  if ( v24 )
   {
     v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-           v18,
+           &v18,
            (char *)L"shareTargetDataFormat-Uri",
            0x19uLL);
     if ( v6 < 0 )
@@ -88,8 +84,8 @@ LABEL_5:
   }
   else
   {
-    memset(v22, 0, sizeof(v22));
-    FileExtensionsQuery = SharingUI::_GetFileExtensionsQuery((__int64)this, v22);
+    memset(v20, 0, sizeof(v20));
+    FileExtensionsQuery = SharingUI::_GetFileExtensionsQuery((__int64)this, v20);
     if ( FileExtensionsQuery < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
@@ -101,14 +97,14 @@ LABEL_5:
     v8 = (_QWORD *)*((_QWORD *)this + 55);
     v9 = 0LL;
     v10 = *((_QWORD *)this + 56);
-    memset(v21, 0, sizeof(v21));
+    memset(v19, 0, sizeof(v19));
     v11 = &v8[v10];
     if ( v8 != v11 )
     {
       do
       {
         v12 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
-                v21,
+                v19,
                 L"%s%s,",
                 L"shareTargetDataFormat-",
                 *v8);
@@ -123,23 +119,23 @@ LABEL_5:
         ++v8;
       }
       while ( v8 != v11 );
-      v9 = (const WCHAR *)v21[0];
+      v9 = (const WCHAR *)v19[0];
     }
     v13 = &pszDefault;
-    v23[0] = 0LL;
+    v21[0] = 0LL;
     v14 = &pszDefault;
-    v23[1] = 0LL;
+    v21[1] = 0LL;
     if ( v9 )
     {
       v14 = v9;
     }
-    v23[2] = 0LL;
-    if ( v22[0] )
+    v21[2] = 0LL;
+    if ( v20[0] )
     {
-      v13 = (const WCHAR *)v22[0];
+      v13 = (const WCHAR *)v20[0];
     }
     v15 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
-            v18,
+            &v18,
             L"%s%s",
             v13,
             v14);
@@ -151,13 +147,13 @@ LABEL_5:
         (__int64)"shell\\twinui\\sharinganddevices\\ui\\sharing\\sharingui.cpp",
         (const char *)(unsigned int)v15);
     }
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v23);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v21);
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v22);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v19);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v20);
   }
   pExecInfo.cbSize = 112;
   memset_0(&pExecInfo.fMask, 0, 0x6CuLL);
-  pExecInfo.lpFile = *(LPCWSTR *)v18;
+  pExecInfo.lpFile = (LPCWSTR)v18.Reserved.Reserved1;
   pExecInfo.nShow = 1;
   if ( ShellExecuteExW(&pExecInfo) )
   {
@@ -173,6 +169,6 @@ LABEL_5:
                   v16);
   }
 LABEL_26:
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v18);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v18);
   return LastError;
 }

@@ -35,13 +35,13 @@ __int64 __fastcall SymCryptCrtSolve(
   unsigned int v13; // r13d
   __int64 v14; // rsi
   _DWORD *v15; // rax
-  __int64 v16; // rbp
+  char *v16; // rbp
   __int64 v17; // rdi
   __int64 v18; // r15
   __int64 v19; // rax
-  _DWORD *v20; // rbp
+  char *v20; // rbp
   _DWORD *v21; // rax
-  _DWORD *v22; // rbp
+  char *v22; // rbp
   __int64 v23; // rdi
   __int64 v24; // r13
   __int64 v25; // rax
@@ -68,14 +68,14 @@ __int64 __fastcall SymCryptCrtSolve(
   }
   v14 = (unsigned int)v12;
   v15 = SymCryptIntCreate(a7, (unsigned int)v12, v11);
-  v16 = (__int64)a7 + v12;
+  v16 = (char *)a7 + v12;
   v17 = v29;
   v18 = (__int64)v15;
-  v19 = SymCryptModElementCreate(v16, v29, (__int64)*a2);
-  v20 = (_DWORD *)(v29 + v16);
+  v19 = SymCryptModElementCreate((__int64)v16, v29, (__int64)*a2);
+  v20 = &v16[v29];
   v30 = (void *)v19;
   v21 = SymCryptIntCreate(v20, v13, 2 * v11);
-  v22 = (_DWORD *)((char *)v20 + v13);
+  v22 = &v20[v13];
   v23 = a8 - (v14 + v13 + v17);
   v24 = (__int64)v21;
   if ( a1 != 2 )

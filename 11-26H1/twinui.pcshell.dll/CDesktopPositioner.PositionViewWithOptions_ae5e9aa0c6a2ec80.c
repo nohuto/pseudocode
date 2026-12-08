@@ -42,8 +42,8 @@ __int64 __fastcall CDesktopPositioner::PositionViewWithOptions(
   __int64 v22; // rdx
   int (__fastcall *v23)(struct IApplicationView *, GUID *, __int64 *); // rbx
   __int64 *v24; // rax
-  __int64 v25; // rbx
-  __int64 (__fastcall *v26)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  __int64 (__fastcall *v26)(IUnknownVtbl *, __int64 *); // rdi
   int v27; // eax
   __int64 v28; // rdx
   int (__fastcall *v29)(__int64, struct IApplicationViewTitlebarConfiguration **); // rbx
@@ -61,9 +61,9 @@ __int64 __fastcall CDesktopPositioner::PositionViewWithOptions(
   LONG right; // eax
   LONG bottom; // edx
   __int64 v44; // [rsp+20h] [rbp-B9h]
-  __int64 v45; // [rsp+40h] [rbp-99h] BYREF
+  struct IUnknown v45; // [rsp+40h] [rbp-99h] BYREF
   struct IApplicationViewTitlebarConfiguration *v46; // [rsp+48h] [rbp-91h] BYREF
-  __int64 v47; // [rsp+50h] [rbp-89h] BYREF
+  struct IUnknown v47; // [rsp+50h] [rbp-89h] BYREF
   __int64 v48; // [rsp+58h] [rbp-81h] BYREF
   struct IOcclusionBasedApplicationViewPosition *v49; // [rsp+60h] [rbp-79h] BYREF
   __int64 v50; // [rsp+68h] [rbp-71h] BYREF
@@ -89,7 +89,7 @@ __int64 __fastcall CDesktopPositioner::PositionViewWithOptions(
         v14 = v13,
         v13 >= 0) )
   {
-    v45 = 0LL;
+    v45.lpVtbl = 0LL;
     v15 = *(__int64 (__fastcall **)(struct IApplicationView *, GUID *, __int64 *))(*(_QWORD *)a2 + 104LL);
     v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v45);
     v17 = v15(a2, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2, v16);
@@ -106,11 +106,11 @@ LABEL_7:
         (__int64)"pcshell\\twinui\\shellpositioners\\lib\\desktoppositioner.cpp",
         (const char *)v19);
 LABEL_8:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v45);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v45);
       goto LABEL_56;
     }
     v51 = 0;
-    v17 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v45 + 32LL))(v45, &v51);
+    v17 = (*((__int64 (__fastcall **)(IUnknownVtbl *, int *))v45.lpVtbl->QueryInterface + 4))(v45.lpVtbl, &v51);
     v14 = v17;
     if ( v17 < 0 )
     {
@@ -127,7 +127,7 @@ LABEL_8:
     rc1 = 0LL;
     if ( v51 == 2 )
     {
-      v17 = (*(__int64 (__fastcall **)(__int64, RECT *))(*(_QWORD *)v45 + 24LL))(v45, &rc1);
+      v17 = (*((__int64 (__fastcall **)(IUnknownVtbl *, RECT *))v45.lpVtbl->QueryInterface + 3))(v45.lpVtbl, &rc1);
       v14 = v17;
       if ( v17 < 0 )
       {
@@ -136,16 +136,16 @@ LABEL_8:
       }
 LABEL_23:
       v52[0] = 0;
-      v47 = 0LL;
+      v47.lpVtbl = 0LL;
       v23 = **(int (__fastcall ***)(struct IApplicationView *, GUID *, __int64 *))a2;
       v24 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v47);
       if ( v23(a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v24) >= 0 )
       {
         v50 = 0LL;
-        v25 = v47;
-        v26 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v47 + 24LL);
+        lpVtbl = v47.lpVtbl;
+        v26 = (__int64 (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v47.lpVtbl->QueryInterface + 3);
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v50);
-        v27 = v26(v25, &v50);
+        v27 = v26(lpVtbl, &v50);
         v14 = v27;
         if ( v27 < 0 )
         {
@@ -158,7 +158,7 @@ LABEL_26:
             (const char *)(unsigned int)v27);
           Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v50);
 LABEL_27:
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v47);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v47);
           goto LABEL_8;
         }
         v27 = (*(__int64 (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)v50 + 368LL))(v50, v52);
@@ -256,8 +256,8 @@ LABEL_27:
               }
             }
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v46);
-            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v47);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v45);
+            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v47);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v45);
             v14 = 0;
             goto LABEL_56;
           }

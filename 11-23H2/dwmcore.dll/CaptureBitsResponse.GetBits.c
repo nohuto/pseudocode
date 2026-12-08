@@ -47,7 +47,7 @@ __int64 __fastcall CaptureBitsResponse::GetBits(CaptureBitsResponse *this, __int
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_RTCAPTURE_GETBITS,
       a3,
       1u,
@@ -122,7 +122,7 @@ __int64 __fastcall CaptureBitsResponse::GetBits(CaptureBitsResponse *this, __int
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_RTCAPTURE_Stop,
       v10,
       1u,

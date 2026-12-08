@@ -40,13 +40,13 @@ unsigned __int64 __fastcall ndisMIndicateSplitNblChain(
   unsigned int v10; // ecx
   unsigned int v11; // r12d
   unsigned int v12; // r15d
-  struct _NET_BUFFER_LIST *v13; // r13
+  unsigned __int64 v13; // r13
   unsigned int v14; // edi
   struct _NET_BUFFER_LIST *v15; // r14
   struct _NDIS_RCV_TRACKER_ARRAY *v16; // r8
-  __int64 v17; // rdx
+  unsigned __int64 v17; // rdx
   __int64 v18; // r9
-  __int64 v19; // rcx
+  unsigned __int64 v19; // rcx
   char *v20; // r10
   unsigned __int64 RcvLinkSpeedIndicateUp; // r13
   struct _NET_BUFFER_LIST *v22; // rdx
@@ -125,11 +125,11 @@ unsigned __int64 __fastcall ndisMIndicateSplitNblChain(
   int v95; // [rsp+A0h] [rbp-21h]
   struct _NET_BUFFER_LIST *v96; // [rsp+A8h] [rbp-19h]
   _QWORD v97[11]; // [rsp+B0h] [rbp-11h] BYREF
-  struct _NET_BUFFER_LIST *v99; // [rsp+120h] [rbp+5Fh]
+  unsigned __int64 v99; // [rsp+120h] [rbp+5Fh]
   unsigned int v101; // [rsp+130h] [rbp+6Fh] BYREF
 
   v101 = a4;
-  v99 = a2;
+  v99 = (unsigned __int64)a2;
   result = (unsigned __int64)a2;
   v88 = 0LL;
   v7 = a1;
@@ -147,7 +147,7 @@ unsigned __int64 __fastcall ndisMIndicateSplitNblChain(
   do
   {
     v96 = (struct _NET_BUFFER_LIST *)result;
-    v13 = (struct _NET_BUFFER_LIST *)result;
+    v13 = result;
     v14 = 0;
     if ( v9 )
     {
@@ -164,7 +164,7 @@ unsigned __int64 __fastcall ndisMIndicateSplitNblChain(
       }
       while ( v14 < v9 );
       v88 = v8;
-      v99 = (struct _NET_BUFFER_LIST *)result;
+      v99 = result;
     }
     v8->Link.Alignment = 0LL;
     v15 = 0LL;
@@ -338,8 +338,8 @@ LABEL_46:
         0xBu,
         (LPGUID)&WPP_36f24d049e8d3fc3e46fb027110f7201_Traceguids);
     }
-    v27 = v13;
-    v90 = v13;
+    v27 = (struct _NET_BUFFER_LIST *)v13;
+    v90 = (struct _NET_BUFFER_LIST *)v13;
 LABEL_49:
     if ( !v27 )
     {
@@ -703,12 +703,12 @@ LABEL_141:
           while ( v79 );
         }
       }
-      result = (unsigned __int64)v99;
-      v8->Link.Alignment = (unsigned __int64)v99;
+      result = v99;
+      v8->Link.Alignment = v99;
     }
     else
     {
-      result = (unsigned __int64)v99;
+      result = v99;
     }
     v7 = a1;
     v10 = v85;

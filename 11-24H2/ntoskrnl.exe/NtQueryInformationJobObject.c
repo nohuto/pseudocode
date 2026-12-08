@@ -72,7 +72,7 @@ NTSTATUS NtQueryInformationJobObject(
   int v24; // edx
   char *v25; // rcx
   __int64 v26; // rax
-  __int64 v27; // rbx
+  struct _KTHREAD *v27; // rbx
   bool v28; // zf
   int v29; // r14d
   PULONG v30; // r12
@@ -92,7 +92,7 @@ NTSTATUS NtQueryInformationJobObject(
   int v44; // eax
   _DWORD *v45; // rdx
   __int64 v46; // r8
-  __int64 v47; // rax
+  _EJOB *v47; // rax
   unsigned int v48; // r14d
   int v49; // r13d
   unsigned __int16 v50; // r9
@@ -504,9 +504,9 @@ LABEL_27:
       if ( !v36 )
       {
         memset_0(v208, 0, 0x48uLL);
-        PspLockJobShared((__int64)v16, (__int64)v119);
+        PspLockJobShared((_EJOB *)v16, v119);
         JobIoAttribution = PspQueryJobIoAttribution((__int64)v16, (__int64)v208);
-        PspUnlockJob((__int64)v16, (__int64)v119);
+        PspUnlockJob((__int64)v16, v119);
         v17 = v208;
         goto LABEL_68;
       }
@@ -537,9 +537,9 @@ LABEL_27:
       v97 = v96 - 2;
       if ( !v97 )
       {
-        PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+        PspLockJobShared((_EJOB *)v16, CurrentThread);
         v139 = *((_QWORD *)v16 + 226);
-        PspUnlockJob((__int64)v16, (__int64)v119);
+        PspUnlockJob((__int64)v16, v119);
         v17 = (bool *)&v139;
         goto LABEL_67;
       }
@@ -553,7 +553,7 @@ LABEL_27:
       v99 = v98 - 1;
       if ( !v99 )
       {
-        PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+        PspLockJobShared((_EJOB *)v16, CurrentThread);
         v108 = *((_DWORD *)v16 + 272);
         v109 = v134;
         if ( v108 < 5 )
@@ -561,14 +561,14 @@ LABEL_27:
           v109 = 1;
         }
         v134 = __PAIR64__(v108, v109);
-        PspUnlockJob((__int64)v16, (__int64)v119);
+        PspUnlockJob((__int64)v16, v119);
         v17 = (bool *)&v134;
         goto LABEL_67;
       }
       v100 = v99 - 1;
       if ( !v100 )
       {
-        PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+        PspLockJobShared((_EJOB *)v16, CurrentThread);
         v106 = *((_DWORD *)v16 + 274);
         v107 = v133;
         if ( v106 < 8 )
@@ -576,7 +576,7 @@ LABEL_27:
           v107 = 1;
         }
         v133 = __PAIR64__(v106, v107);
-        PspUnlockJob((__int64)v16, (__int64)v119);
+        PspUnlockJob((__int64)v16, v119);
         v17 = (bool *)&v133;
         goto LABEL_67;
       }
@@ -595,7 +595,7 @@ LABEL_27:
       PsGetJobServerSilo((PEJOB)v16, (PESILO *)&Size[1]);
       if ( !PsIsHostSilo(*(PESILO *)&Size[1]) )
       {
-        ServerSiloGlobals = (char *)PsGetServerSiloGlobals(*(__int64 *)&Size[1]);
+        ServerSiloGlobals = (char *)PsGetServerSiloGlobals(*(_EJOB **)&Size[1]);
         if ( *((_DWORD *)ServerSiloGlobals + 335) )
         {
           v193[0] = *(_OWORD *)(ServerSiloGlobals + 1368);
@@ -628,11 +628,11 @@ LABEL_27:
         if ( v16 )
         {
           PsGetJobServerSilo((PEJOB)v16, (PESILO *)&Size[1]);
-          v47 = *(_QWORD *)&Size[1];
+          v47 = *(_EJOB **)&Size[1];
         }
         else
         {
-          v47 = PdcCreateWatchdogAroundClientCall(CurrentThread, v8, v10, v9);
+          v47 = (_EJOB *)PdcCreateWatchdogAroundClientCall(CurrentThread, v8, v10, v9);
         }
         v93 = (const void **)PsGetServerSiloGlobals(v47);
         v31 = JobObjectInformation;
@@ -677,7 +677,7 @@ LABEL_27:
             }
             if ( v75 == 1 )
             {
-              PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+              PspLockJobShared((_EJOB *)v16, CurrentThread);
               v76 = *((_QWORD *)v16 + 193);
               if ( v76 )
               {
@@ -695,24 +695,24 @@ LABEL_27:
                   BYTE12(v163) = *(_BYTE *)(v76 + 64);
                 }
               }
-              PspUnlockJob((__int64)v16, (__int64)v119);
+              PspUnlockJob((__int64)v16, v119);
               v17 = (bool *)&v163;
               goto LABEL_67;
             }
             goto LABEL_300;
           }
           *(_OWORD *)&v182[24] = 0LL;
-          PspLockJobMemoryLimitsShared((__int64)v16, (__int64)CurrentThread);
+          PspLockJobMemoryLimitsShared((__int64)v16, CurrentThread);
           *(_QWORD *)&v182[8] = *((_QWORD *)v16 + 90) << 12;
           *(_QWORD *)v182 = *((_QWORD *)v16 + 151) << 12;
           *(_QWORD *)&v182[16] = *((_QWORD *)v16 + 196) << 12;
           v16 = (char *)Object;
-          PspUnlockJobMemoryLimitsShared((__int64)Object, (__int64)v119);
+          PspUnlockJobMemoryLimitsShared((__int64)Object, v119);
           v17 = v182;
           goto LABEL_67;
         }
 LABEL_109:
-        PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+        PspLockJobShared((_EJOB *)v16, CurrentThread);
         v37 = (int *)*((_QWORD *)v16 + 152);
         if ( v37 )
         {
@@ -762,7 +762,7 @@ LABEL_109:
           }
           while ( v38 < 3 );
         }
-        PspUnlockJob((__int64)v16, (__int64)v119);
+        PspUnlockJob((__int64)v16, v119);
         if ( (_DWORD)v121 == 48 )
         {
           v175 = v166;
@@ -810,7 +810,7 @@ LABEL_109:
           }
           break;
         case '%':
-          JobSilo = (_EJOB *)PspGetJobSilo((__int64)v16);
+          JobSilo = (_EJOB *)PspGetJobSilo((PEJOB)v16);
           if ( JobSilo )
           {
             JobIoAttribution = ObGetSiloRootDirectoryPath(JobSilo, (PUNICODE_STRING)Source);
@@ -879,7 +879,7 @@ LABEL_109:
             {
               v123 = 0LL;
               MmQueryApiSetSchema(&v123, &v128);
-              *(_QWORD *)&v142 = *((_QWORD *)PsGetServerSiloGlobals((__int64)v78) + 126);
+              *(_QWORD *)&v142 = *((_QWORD *)PsGetServerSiloGlobals(v78) + 126);
               *((_QWORD *)&v142 + 1) = *(_QWORD *)v123;
             }
             LODWORD(v141) = PsGetServerSiloServiceSessionId(v78);
@@ -914,7 +914,7 @@ LABEL_31:
       v148 = v211[9];
       v150 = v211[10];
       v152 = v211[0];
-      PspLockJobExclusive((__int64)v16, (__int64)v119);
+      PspLockJobExclusive((__int64)v16, v119);
       if ( (*((_DWORD *)v16 + 388) & 0x4008) != 0x4008 )
       {
         _InterlockedAnd((volatile signed __int32 *)v16 + 388, 0xFFFFFFFB);
@@ -1044,7 +1044,7 @@ LABEL_31:
       }
       while ( v22 < 3 );
       v26 = *((_QWORD *)v16 + 152);
-      v27 = (__int64)v119;
+      v27 = v119;
       if ( v26 )
       {
         *(_DWORD *)(v26 + 4) = 0;
@@ -1098,7 +1098,7 @@ LABEL_31:
       switch ( (_DWORD)v7 )
       {
         case 0xF:
-          PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+          PspLockJobShared((_EJOB *)v16, CurrentThread);
           v56 = *((_QWORD *)v16 + 155);
           if ( v56 )
           {
@@ -1129,7 +1129,7 @@ LABEL_31:
               LODWORD(v136) = v61;
             }
           }
-          PspUnlockJob((__int64)v16, (__int64)v119);
+          PspUnlockJob((__int64)v16, v119);
           v17 = (bool *)&v136;
           goto LABEL_67;
         case 0x10:
@@ -1142,13 +1142,13 @@ LABEL_31:
           goto LABEL_67;
         case 0x12:
           WORD3(v165) = 0;
-          PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+          PspLockJobShared((_EJOB *)v16, CurrentThread);
           v55 = *((_DWORD *)v16 + 388);
           BYTE4(v165) = (v55 & 0x200) != 0;
           BYTE5(v165) = (v55 & 0x80000) != 0;
           LODWORD(v165) = ~(unsigned __int8)*((_DWORD *)v16 + 389) & 8 | 7;
           *((_QWORD *)&v165 + 1) = *((_QWORD *)v16 + 148);
-          PspUnlockJob((__int64)v16, (__int64)v119);
+          PspUnlockJob((__int64)v16, v119);
           v17 = (bool *)&v165;
           goto LABEL_67;
       }
@@ -1189,7 +1189,7 @@ LABEL_152:
       v62 = v121;
       if ( (v121 & 0xF) == 0 )
       {
-        PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+        PspLockJobShared((_EJOB *)v16, CurrentThread);
         v63 = 2LL;
         if ( (*((_DWORD *)v16 + 64) & 0x10) != 0 )
         {
@@ -1233,7 +1233,7 @@ LABEL_152:
           while ( v63 );
           *(_QWORD *)v64 = *(_QWORD *)&v65->Count;
         }
-        PspUnlockJob((__int64)v16, (__int64)v119);
+        PspUnlockJob((__int64)v16, v119);
         v68 = v213;
         memset_0(v215, 0, 16LL * v213);
         if ( (_WORD)v68 )
@@ -1285,8 +1285,8 @@ LABEL_193:
     {
       if ( (_DWORD)v7 == 10 )
       {
-        PspLockJobListShared((__int64)CurrentThread);
-        PspUnlockJobListShared((__int64)v119);
+        PspLockJobListShared(CurrentThread);
+        PspUnlockJobListShared(v119);
         v17 = (bool *)&v135;
         goto LABEL_67;
       }
@@ -1299,7 +1299,7 @@ LABEL_193:
         v48 = v121;
         if ( (v121 & 1) == 0 )
         {
-          PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+          PspLockJobShared((_EJOB *)v16, CurrentThread);
           v49 = 0;
           v50 = *((_WORD *)v16 + 132);
           if ( v50 )
@@ -1321,7 +1321,7 @@ LABEL_193:
             }
             while ( v52 < v50 );
           }
-          PspUnlockJob((__int64)v16, (__int64)v119);
+          PspUnlockJob((__int64)v16, v119);
           v11 = 2 * v49;
           HIDWORD(v121) = v11;
           v112 = 1;
@@ -1340,7 +1340,7 @@ LABEL_193:
       goto LABEL_193;
     }
 LABEL_83:
-    PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+    PspLockJobShared((_EJOB *)v16, CurrentThread);
     v197 = *((_QWORD *)v16 + 30);
     v198 = *((_QWORD *)v16 + 31);
     v199 = *((_DWORD *)v16 + 65);
@@ -1387,12 +1387,12 @@ LABEL_87:
       }
       KeAbPostRelease((ULONG_PTR)(v16 + 1264));
       v16 = (char *)Object;
-      PspUnlockJob((__int64)Object, (__int64)v119);
+      PspUnlockJob((__int64)Object, v119);
       v205 = *((_QWORD *)v16 + 89) << 12;
     }
     else
     {
-      PspUnlockJob((__int64)v16, (__int64)v119);
+      PspUnlockJob((__int64)v16, v119);
     }
     v17 = (bool *)v195;
     goto LABEL_67;
@@ -1411,9 +1411,9 @@ LABEL_87:
     {
       if ( (_DWORD)v7 == 4 )
       {
-        PspLockJobShared((__int64)v16, (__int64)CurrentThread);
+        PspLockJobShared((_EJOB *)v16, CurrentThread);
         v129 = *((_DWORD *)v16 + 136);
-        PspUnlockJob((__int64)v16, (__int64)v119);
+        PspUnlockJob((__int64)v16, v119);
         v17 = (bool *)&v129;
         goto LABEL_67;
       }

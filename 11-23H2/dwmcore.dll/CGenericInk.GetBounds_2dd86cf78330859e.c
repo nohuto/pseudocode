@@ -44,7 +44,9 @@ __int64 __fastcall CGenericInk::GetBounds(__int64 a1, __int64 a2, float *a3)
   {
     *(_OWORD *)a3 = v12;
 LABEL_9:
-    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a3, (float *)(a1 - 360));
+    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+      (_EVENT_DATA_DESCRIPTOR *)a3,
+      (_EVENT_DATA_DESCRIPTOR *)(a1 - 360));
     return v3;
   }
   MilInstrumentationCheckHR_MaybeFailFast(v9, 0LL, 0, v8, 0x115u, 0LL);

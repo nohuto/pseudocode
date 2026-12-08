@@ -11,56 +11,59 @@
  *     _guard_dispatch_icall
  */
 
-void __fastcall PktMonClientComponentUnregister(__int64 *a1)
+void __fastcall PktMonClientComponentUnregister(_PKTMON_COMPONENT_CONTEXT *a1)
 {
-  __int64 *v2; // rcx
-  __int64 **v3; // rax
-  _QWORD *v4; // rax
-  __int64 v5; // rcx
-  _QWORD *v6; // rdx
+  _LIST_ENTRY *Flink; // rcx
+  _LIST_ENTRY *Blink; // rax
+  _LIST_ENTRY *p_EdgeList; // rax
+  _LIST_ENTRY *v5; // rcx
+  _LIST_ENTRY *v6; // rdx
 
-  if ( a1[5] )
+  if ( a1->CompHandle )
   {
     KeWaitForSingleObject(&PktMonCompMutex, Executive, 0, 0, 0LL);
-    if ( a1[5] )
+    if ( a1->CompHandle )
     {
       if ( ExAcquireRundownProtectionCacheAware(RunRefCacheAware) )
       {
-        (*(void (__fastcall **)(_QWORD, __int64))(*((_QWORD *)&xmmword_1401257E0 + 1) + 16LL))(xmmword_1401257E0, a1[5]);
+        (*(void (__fastcall **)(_QWORD, void *))(*((_QWORD *)&xmmword_1401257E0 + 1) + 16LL))(
+          xmmword_1401257E0,
+          a1->CompHandle);
         ExReleaseRundownProtectionCacheAware(RunRefCacheAware);
       }
-      v2 = (__int64 *)*a1;
-      if ( *(__int64 **)(*a1 + 8) != a1 || (v3 = (__int64 **)a1[1], *v3 != a1) )
+      Flink = a1->ListLink.Flink;
+      if ( (_PKTMON_COMPONENT_CONTEXT *)a1->ListLink.Flink->Blink != a1
+        || (Blink = a1->ListLink.Blink, (_PKTMON_COMPONENT_CONTEXT *)Blink->Flink != a1) )
       {
 LABEL_11:
         __fastfail(3u);
       }
       --PktMonCompCount;
-      *v3 = v2;
-      v2[1] = (__int64)v3;
-      v4 = a1 + 2;
-      while ( (_QWORD *)*v4 != v4 )
+      Blink->Flink = Flink;
+      Flink->Blink = Blink;
+      p_EdgeList = &a1->EdgeList;
+      while ( p_EdgeList->Flink != p_EdgeList )
       {
-        v5 = a1[3];
-        if ( *(_QWORD **)v5 != v4 )
+        v5 = a1->EdgeList.Blink;
+        if ( v5->Flink != p_EdgeList )
         {
           goto LABEL_11;
         }
-        v6 = *(_QWORD **)(v5 + 8);
-        if ( *v6 != v5 )
+        v6 = v5->Blink;
+        if ( v6->Flink != v5 )
         {
           goto LABEL_11;
         }
-        a1[3] = (__int64)v6;
-        *v6 = v4;
-        *(_OWORD *)v5 = 0LL;
-        *(_OWORD *)(v5 + 16) = 0LL;
-        *(_QWORD *)(v5 + 32) = 0LL;
+        a1->EdgeList.Blink = v6;
+        v6->Flink = p_EdgeList;
+        *v5 = 0LL;
+        v5[1] = 0LL;
+        v5[2].Flink = 0LL;
       }
-      *(_OWORD *)a1 = 0LL;
-      *((_OWORD *)a1 + 1) = 0LL;
-      *((_OWORD *)a1 + 2) = 0LL;
-      *((_OWORD *)a1 + 3) = 0LL;
+      a1->ListLink = 0LL;
+      a1->EdgeList = 0LL;
+      *(_OWORD *)&a1->EdgeCount = 0LL;
+      *(_OWORD *)&a1->CompType = 0LL;
     }
     KeReleaseMutex(&PktMonCompMutex, 0);
   }

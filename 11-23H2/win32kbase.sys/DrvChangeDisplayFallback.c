@@ -23,7 +23,7 @@ __int64 __fastcall DrvChangeDisplayFallback(
   unsigned int v15; // r8d
 
   v9 = a2;
-  v12 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v12 = *(_QWORD *)(SGDGetSessionState() + 24);
   if ( *(_DWORD *)(v12 + 1292) )
   {
     WdLogSingleEntry0(1LL);

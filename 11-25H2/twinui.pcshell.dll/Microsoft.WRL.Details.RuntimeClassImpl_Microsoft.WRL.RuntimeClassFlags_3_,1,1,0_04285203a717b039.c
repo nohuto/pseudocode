@@ -17,123 +17,122 @@
 
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::QueryInterface(
-        __int64 a1,
-        _DWORD *a2,
+        struct IUnknown *a1,
+        GUID *a2,
         __int64 *a3)
 {
   int v4; // ebx
-  __int64 v6; // rcx
+  struct IUnknown *v6; // rcx
   int v7; // eax
-  __int64 v8; // rcx
+  struct IUnknown *v8; // rcx
   int v9; // eax
   __int64 v10; // rcx
   void (*v11)(void); // rax
 
   *a3 = 0LL;
-  if ( !*a2
-    && a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    && a2[2] == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    && a2[3] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  if ( *(_QWORD *)&a2->Data1 == __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
-    goto LABEL_11;
+    goto LABEL_10;
   }
-  if ( *a2 == -1350114592 && a2[1] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2 )
+  if ( a2->Data1 == -1350114592 && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2 )
   {
-    if ( a2[2] == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
-      && a2[3] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
+    if ( *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
     {
-LABEL_11:
-      *a3 = a1;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
+LABEL_10:
+      *a3 = (__int64)a1;
+      ((void (__fastcall *)(struct IUnknown *))a1->lpVtbl->AddRef)(a1);
       return 0;
     }
-    if ( a2[1] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-      && a2[2] == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
-      && a2[3] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
+    if ( *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4] )
     {
-      goto LABEL_23;
+      goto LABEL_22;
     }
   }
-  v6 = a1 + 8;
-  if ( *a2 == -1468952306 )
+  v6 = a1 + 1;
+  if ( a2->Data1 == -1468952306 )
   {
-    if ( a2[1] == *(_DWORD *)&GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30.Data2
-      && a2[2] == *(_DWORD *)GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30.Data4 )
+    if ( *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30.Data4 )
     {
       v7 = *(_DWORD *)&GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30.Data4[4];
-      goto LABEL_18;
+      goto LABEL_17;
     }
-LABEL_29:
-    a1 = v6 + 8;
-    if ( *a2 == 56
-      && a2[1] == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data2
-      && a2[2] == *(_DWORD *)_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4
-      && a2[3] == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4[4] )
+LABEL_28:
+    a1 = v6 + 1;
+    if ( a2->Data1 == 56
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&_uuidof__AUIWeakReferenceSource_Details_Platform__.Data4[4] )
     {
-LABEL_23:
-      *a3 = a1;
-      goto LABEL_24;
+LABEL_22:
+      *a3 = (__int64)a1;
+      goto LABEL_23;
     }
-    v8 = a1 + 8;
-    if ( *a2 == -910285524
-      && a2[1] == *(_DWORD *)&GUID_c9be252c_e386_425e_b33c_ca422112f51f.Data2
-      && a2[2] == *(_DWORD *)GUID_c9be252c_e386_425e_b33c_ca422112f51f.Data4
-      && a2[3] == *(_DWORD *)&GUID_c9be252c_e386_425e_b33c_ca422112f51f.Data4[4] )
+    v8 = a1 + 1;
+    if ( a2->Data1 == -910285524
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_c9be252c_e386_425e_b33c_ca422112f51f.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_c9be252c_e386_425e_b33c_ca422112f51f.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_c9be252c_e386_425e_b33c_ca422112f51f.Data4[4] )
     {
-      goto LABEL_42;
+      goto LABEL_41;
     }
-    v8 += 8LL;
-    if ( *a2 == -1796592748 )
+    ++v8;
+    if ( a2->Data1 == -1796592748 )
     {
-      if ( a2[1] != *(_DWORD *)&GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data2
-        || a2[2] != *(_DWORD *)GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data4 )
+      if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data2
+        || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data4 )
       {
-        goto LABEL_52;
+        goto LABEL_51;
       }
       v9 = *(_DWORD *)&GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data4[4];
     }
     else
     {
-      if ( *a2 != 3
-        || a2[1] != *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
-        || a2[2] != *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4 )
+      if ( a2->Data1 != 3
+        || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
+        || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4 )
       {
-        goto LABEL_52;
+        goto LABEL_51;
       }
       v9 = *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4];
     }
-    if ( a2[3] == v9 )
+    if ( *(_DWORD *)&a2->Data4[4] == v9 )
     {
-LABEL_42:
-      *a3 = v8;
+LABEL_41:
+      *a3 = (__int64)v8;
       v4 = 0;
-      goto LABEL_43;
+      goto LABEL_42;
     }
-LABEL_52:
+LABEL_51:
     v4 = -2147467262;
-LABEL_43:
+LABEL_42:
     if ( v4 < 0 )
     {
       return (unsigned int)v4;
     }
-    goto LABEL_44;
+    goto LABEL_43;
   }
-  if ( *a2 != 1057486014
-    || a2[1] != *(_DWORD *)&GUID_3f07f4be_b107_441a_af0f_39d82529072c.Data2
-    || a2[2] != *(_DWORD *)GUID_3f07f4be_b107_441a_af0f_39d82529072c.Data4 )
+  if ( a2->Data1 != 1057486014
+    || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_3f07f4be_b107_441a_af0f_39d82529072c.Data2
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_3f07f4be_b107_441a_af0f_39d82529072c.Data4 )
   {
-    goto LABEL_29;
+    goto LABEL_28;
   }
   v7 = *(_DWORD *)&GUID_3f07f4be_b107_441a_af0f_39d82529072c.Data4[4];
-LABEL_18:
-  if ( a2[3] != v7 )
+LABEL_17:
+  if ( *(_DWORD *)&a2->Data4[4] != v7 )
   {
-    goto LABEL_29;
+    goto LABEL_28;
   }
-  *a3 = v6;
-LABEL_24:
+  *a3 = (__int64)v6;
+LABEL_23:
   v4 = 0;
-LABEL_44:
+LABEL_43:
   v10 = *a3;
   v11 = *(void (**)(void))(*(_QWORD *)*a3 + 8LL);
   if ( (char *)v11 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::AddRef )

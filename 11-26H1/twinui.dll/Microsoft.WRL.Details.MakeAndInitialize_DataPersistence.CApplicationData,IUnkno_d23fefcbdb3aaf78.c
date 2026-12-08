@@ -50,7 +50,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<DataPersistence::C
     v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)v7 + 6,
            v10,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v11 = v7;
     v12 = *v7;
     if ( v8 >= 0 )

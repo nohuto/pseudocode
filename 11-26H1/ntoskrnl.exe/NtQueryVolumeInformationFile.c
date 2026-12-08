@@ -217,7 +217,7 @@ LABEL_18:
                   'BSoI');
         v57 = Pool2;
         memmove(Pool2, FsInformation, v47);
-        DriverPathInformation = IopGetDriverPathInformation((__int64)v21, (__int64)Pool2, Length);
+        DriverPathInformation = IopGetDriverPathInformation(v21, (__int64)Pool2, Length);
         v52 = DriverPathInformation;
         *(_DWORD *)&v53[4] = DriverPathInformation;
         if ( DriverPathInformation < 0 )
@@ -240,7 +240,7 @@ LABEL_18:
       else
       {
         p_LockNV = 0LL;
-        IopResetEvent((__int64)v21);
+        IopResetEvent(v21);
         RelatedDeviceObject = IoGetRelatedDeviceObject(v21);
         DeviceObject = RelatedDeviceObject;
         if ( (v21->Flags & 2) != 0 )

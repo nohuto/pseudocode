@@ -8,46 +8,46 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall FindNodeOrParent_0(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall FindNodeOrParent_0(PRTL_AVL_TABLE a1, __int64 a2, _QWORD *a3)
 {
-  __int64 v6; // rbx
+  _RTL_BALANCED_LINKS *RightChild; // rbx
   unsigned int v7; // edi
-  int v8; // eax
-  __int64 v9; // rax
+  _RTL_GENERIC_COMPARE_RESULTS v8; // eax
+  _RTL_BALANCED_LINKS *LeftChild; // rax
 
-  if ( !*(_DWORD *)(a1 + 44) )
+  if ( !a1->NumberGenericTableElements )
   {
     return 0LL;
   }
-  v6 = *(_QWORD *)(a1 + 16);
+  RightChild = a1->BalancedRoot.RightChild;
   v7 = 1;
   while ( 1 )
   {
-    v8 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(a1 + 72))(a1, a2, v6 + 32);
+    v8 = a1->CompareRoutine(a1, (void *)a2, &RightChild[1]);
     if ( v8 )
     {
       break;
     }
-    v9 = *(_QWORD *)(v6 + 8);
-    if ( !v9 )
+    LeftChild = RightChild->LeftChild;
+    if ( !LeftChild )
     {
       v7 = 2;
       goto LABEL_10;
     }
 LABEL_6:
-    v6 = v9;
+    RightChild = LeftChild;
   }
-  if ( v8 != 1 )
+  if ( v8 != GenericGreaterThan )
   {
     goto LABEL_10;
   }
-  v9 = *(_QWORD *)(v6 + 16);
-  if ( v9 )
+  LeftChild = RightChild->RightChild;
+  if ( LeftChild )
   {
     goto LABEL_6;
   }
   v7 = 3;
 LABEL_10:
-  *a3 = v6;
+  *a3 = RightChild;
   return v7;
 }

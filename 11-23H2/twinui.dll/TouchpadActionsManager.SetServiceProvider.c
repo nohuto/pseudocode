@@ -20,7 +20,7 @@ __int64 __fastcall TouchpadActionsManager::SetServiceProvider(
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v2 = (__int64 *)((char *)this + 24);
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 2, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 2, a2);
   if ( !a2 )
   {
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(v2);

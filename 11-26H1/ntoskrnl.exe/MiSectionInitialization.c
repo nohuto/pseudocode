@@ -25,9 +25,9 @@ __int64 MiSectionInitialization()
   int v8; // [rsp+BCh] [rbp-44h]
   int v9; // [rsp+C4h] [rbp-3Ch]
   int v10; // [rsp+C8h] [rbp-38h]
-  __int64 (__fastcall *v11)(); // [rsp+D8h] [rbp-28h]
-  __int64 (__fastcall *v12)(); // [rsp+E0h] [rbp-20h]
-  __int64 (__fastcall *v13)(); // [rsp+E8h] [rbp-18h]
+  __int64 (__fastcall *v11)(__int64, __int64, __int64, __int64); // [rsp+D8h] [rbp-28h]
+  void (__fastcall *v12)(__int64, __int64); // [rsp+E0h] [rbp-20h]
+  void (__fastcall *v13)(__int64); // [rsp+E8h] [rbp-18h]
   PVOID Object; // [rsp+140h] [rbp+40h] BYREF
   HANDLE Handle; // [rsp+148h] [rbp+48h] BYREF
 

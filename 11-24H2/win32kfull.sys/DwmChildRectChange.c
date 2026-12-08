@@ -46,19 +46,19 @@ LONG_PTR __fastcall DwmChildRectChange(struct tagWND *a1)
   __int16 v27; // [rsp+54h] [rbp-65h]
   int v28; // [rsp+78h] [rbp-41h]
   __int64 v29; // [rsp+7Ch] [rbp-3Dh]
-  __m128i v30; // [rsp+84h] [rbp-35h]
-  __m128i v31; // [rsp+94h] [rbp-25h]
-  __m128i v32; // [rsp+A4h] [rbp-15h]
+  struct tagRECT v30; // [rsp+84h] [rbp-35h]
+  struct tagRECT v31; // [rsp+94h] [rbp-25h]
+  struct tagRECT v32; // [rsp+A4h] [rbp-15h]
   INT v33; // [rsp+B4h] [rbp-5h]
-  __m128i v34; // [rsp+C0h] [rbp+7h] BYREF
-  __m128i v35; // [rsp+D0h] [rbp+17h] BYREF
-  __m128i v36; // [rsp+E0h] [rbp+27h] BYREF
+  struct tagRECT v34; // [rsp+C0h] [rbp+7h] BYREF
+  struct tagRECT v35; // [rsp+D0h] [rbp+17h] BYREF
+  struct tagRECT v36; // [rsp+E0h] [rbp+27h] BYREF
 
   v1 = *((_QWORD *)a1 + 5);
   a = 0;
-  v34 = *(__m128i *)(v1 + 88);
-  v35 = *(__m128i *)(v1 + 104);
-  v36 = *(__m128i *)CalculateContentRect(&v25, a1, &a);
+  v34 = *(struct tagRECT *)(v1 + 88);
+  v35 = *(struct tagRECT *)(v1 + 104);
+  v36 = *CalculateContentRect(&v25, a1, &a);
   CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v4, v3);
   if ( CurrentThreadWin32Thread
     && *CurrentThreadWin32Thread
@@ -72,9 +72,9 @@ LONG_PTR __fastcall DwmChildRectChange(struct tagWND *a1)
     ScaledLogPixels = GreGetScaledLogPixels(v20);
     v22 = *(_QWORD *)&v25.left;
     v23 = ScaledLogPixels;
-    ScaleDPIRect(&v34, &v34, ScaledLogPixels, 0x60u, *(__int64 *)&v25.left, *(__int64 *)&v25.left);
-    ScaleDPIRect(&v35, &v35, v23, 0x60u, v22, v22);
-    ScaleDPIRect(&v36, &v36, v23, 0x60u, v22, v22);
+    ScaleDPIRect(&v34, (__m128i *)&v34, ScaledLogPixels, 0x60u, *(__int64 *)&v25.left, *(__int64 *)&v25.left);
+    ScaleDPIRect(&v35, (__m128i *)&v35, v23, 0x60u, v22, v22);
+    ScaleDPIRect(&v36, (__m128i *)&v36, v23, 0x60u, v22, v22);
     v12 = EngMulDiv(a, v23, 96);
   }
   else

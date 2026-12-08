@@ -10,9 +10,9 @@
  *     KiGetSubNodeForGroup
  */
 
-__int64 __fastcall KiConfigureProcessorBlock(__int64 a1)
+__int64 __fastcall KiConfigureProcessorBlock(struct _KPRCB *a1)
 {
-  __int64 v1; // rdi
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rdi
   unsigned int v2; // ebx
   unsigned __int64 v3; // rax
   unsigned int v4; // ebx
@@ -25,21 +25,21 @@ __int64 __fastcall KiConfigureProcessorBlock(__int64 a1)
   __int64 SubNodeForGroup; // rax
   char v12; // r9
 
-  v1 = *(_QWORD *)(a1 + 192);
-  v2 = *((_DWORD *)KiGlobalState + *(unsigned int *)(a1 + 36));
+  SchedulerSubNode = a1->SchedulerSubNode;
+  v2 = *((_DWORD *)KiGlobalState + a1->Number);
   LOBYTE(v3) = v2 & 0x3F;
   v4 = v2 >> 6;
-  v5 = *(_QWORD *)(v1 + 128) | (1LL << v3);
+  v5 = SchedulerSubNode->Affinity.Mask | (1LL << v3);
   _BitScanForward64(&v3, v5);
-  *(_QWORD *)(v1 + 128) = v5;
-  *(_BYTE *)(v1 + 124) = v3;
+  SchedulerSubNode->Affinity.Mask = v5;
+  SchedulerSubNode->ProcessSeed = v3;
   _BitScanReverse64(&v6, v5);
-  *(_DWORD *)(v1 + 176) = *((_DWORD *)qword_140F23608 + 64 * v4 + (unsigned int)v3);
+  SchedulerSubNode->Lowest = *((_DWORD *)qword_140F23608 + 64 * v4 + (unsigned int)v3);
   result = v5 - 1;
-  *(_DWORD *)(v1 + 180) = *((_DWORD *)qword_140F23608 + 64 * v4 + (unsigned int)v6);
+  SchedulerSubNode->Highest = *((_DWORD *)qword_140F23608 + 64 * v4 + (unsigned int)v6);
   if ( ((v5 - 1) & v5) == 0 )
   {
-    v8 = *(unsigned __int16 *)(v1 + 138);
+    v8 = SchedulerSubNode->Affinity.Reserved[0];
     v9 = *((_QWORD *)&KeNodeBlock + v8);
     if ( (unsigned int)KeIsEmptyGroupMask((unsigned __int64 *)(v9 + 16)) )
     {
@@ -54,7 +54,7 @@ __int64 __fastcall KiConfigureProcessorBlock(__int64 a1)
         if ( SubNodeForGroup )
         {
           *(_QWORD *)(SubNodeForGroup + 144) |= 1LL << v8;
-          *(_QWORD *)(v1 + 144) |= 1LL << v12;
+          SchedulerSubNode->SiblingMask |= 1LL << v12;
         }
       }
       result = (unsigned __int16)KeNumberNodes;

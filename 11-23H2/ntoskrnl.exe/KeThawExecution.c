@@ -59,7 +59,7 @@ void __fastcall KeThawExecution(char a1, __int64 a2, __int64 a3, __int64 a4)
     v12 = __readcr3();
     __writecr3(v12);
   }
-  KiEndDebugAccumulation((__int64)KeGetCurrentPrcb());
+  KiEndDebugAccumulation(KeGetCurrentPrcb());
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
@@ -75,7 +75,7 @@ void __fastcall KeThawExecution(char a1, __int64 a2, __int64 a3, __int64 a4)
       SchedulerAssist[5] &= v16;
       if ( v17 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
@@ -96,7 +96,7 @@ void __fastcall KeThawExecution(char a1, __int64 a2, __int64 a3, __int64 a4)
       while ( v11 != v10 );
       if ( (v10 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v8);
+        KiRemoveSystemWorkPriorityKick((__int64)v8);
       }
     }
     _enable();

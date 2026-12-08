@@ -18,7 +18,7 @@ __int64 __fastcall CImmersiveMonitorNotificationServiceProxy::Register(
   IMalloc *v6; // r8
   PVOID Ptr; // rdx
   PVOID v8; // rcx
-  _DWORD *v9; // rdx
+  unsigned int *v9; // rdx
   RTL_SRWLOCK *v11; // [rsp+30h] [rbp+8h] BYREF
 
   v5 = CGITRegistrationList::Register(this + 4, a2, a3);
@@ -37,7 +37,7 @@ __int64 __fastcall CImmersiveMonitorNotificationServiceProxy::Register(
     {
       v8 = this[13].Ptr;
       this[13].Ptr = (char *)v8 + 1;
-      v9 = (char *)this[12].Ptr + 4 * (_QWORD)v8;
+      v9 = (unsigned int *)((char *)this[12].Ptr + 4 * (_QWORD)v8);
       if ( v9 )
       {
         *v9 = *a3;

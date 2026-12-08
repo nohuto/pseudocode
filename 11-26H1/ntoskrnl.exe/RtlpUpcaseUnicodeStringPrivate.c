@@ -10,7 +10,7 @@
  *     PsGetEffectiveServerSilo
  */
 
-__int64 __fastcall RtlpUpcaseUnicodeStringPrivate(__int64 a1, unsigned __int16 *a2)
+__int64 __fastcall RtlpUpcaseUnicodeStringPrivate(UNICODE_STRING *a1, unsigned __int16 *a2)
 {
   struct _KTHREAD *CurrentThread; // rax
   _EJOB *Blink; // rcx
@@ -18,7 +18,7 @@ __int64 __fastcall RtlpUpcaseUnicodeStringPrivate(__int64 a1, unsigned __int16 *
   _ESERVERSILO_GLOBALS *ServerSiloGlobals; // rcx
   unsigned __int16 *UnicodeUpcaseTable844; // r14
   unsigned int v9; // eax
-  PVOID Pool2; // rax
+  wchar_t *Pool2; // rax
   unsigned int v11; // eax
   unsigned int v12; // ebx
   __int64 v13; // r11
@@ -40,11 +40,11 @@ __int64 __fastcall RtlpUpcaseUnicodeStringPrivate(__int64 a1, unsigned __int16 *
   }
   UnicodeUpcaseTable844 = ServerSiloGlobals->RtlNlsState.UnicodeUpcaseTable844;
   v9 = *a2;
-  *(_WORD *)(a1 + 2) = v9;
+  a1->MaximumLength = v9;
   if ( (_WORD)v9 )
   {
-    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v9, 'grtS');
-    *(_QWORD *)(a1 + 8) = Pool2;
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v9, 'grtS');
+    a1->Buffer = Pool2;
     if ( !Pool2 )
     {
       return 3221225495LL;
@@ -54,13 +54,13 @@ __int64 __fastcall RtlpUpcaseUnicodeStringPrivate(__int64 a1, unsigned __int16 *
   else
   {
     v11 = 0;
-    *(_QWORD *)(a1 + 8) = 0LL;
+    a1->Buffer = 0LL;
   }
   v12 = *a2 >> 1;
   while ( v11 < v12 )
   {
-    v13 = 2LL * v11;
-    v14 = *(unsigned __int16 *)(v13 + *((_QWORD *)a2 + 1));
+    v13 = v11;
+    v14 = *(unsigned __int16 *)(v13 * 2 + *((_QWORD *)a2 + 1));
     if ( (unsigned int)v14 >= 0x61 )
     {
       if ( (unsigned int)v14 > 0x7A )
@@ -81,9 +81,9 @@ __int64 __fastcall RtlpUpcaseUnicodeStringPrivate(__int64 a1, unsigned __int16 *
         LOWORD(v14) = v14 - 32;
       }
     }
-    *(_WORD *)(v13 + *(_QWORD *)(a1 + 8)) = v14;
+    a1->Buffer[v13] = v14;
     ++v11;
   }
-  *(_WORD *)a1 = *a2;
+  a1->Length = *a2;
   return 0LL;
 }

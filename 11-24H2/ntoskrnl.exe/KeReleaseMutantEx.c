@@ -52,7 +52,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, __int64 a2, c
   struct _KTHREAD *v17; // r13
   __int64 v18; // rdx
   _QWORD *v19; // rcx
-  _QWORD *v20; // rax
+  ULONG_PTR v20; // rax
   _QWORD *v21; // r12
   _QWORD *v22; // rax
   __int64 v23; // rsi
@@ -67,7 +67,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, __int64 a2, c
   char v32; // cl
   int v33; // eax
   __int64 v34; // rdx
-  __int64 v35; // r8
+  struct _KPRCB *v35; // r8
   int *v36; // rcx
   __int64 v37; // rax
   char v38; // bl
@@ -79,11 +79,13 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, __int64 a2, c
   struct _KTHREAD *BugCheckParameter1; // [rsp+48h] [rbp-80h]
   __int64 v45; // [rsp+50h] [rbp-78h]
   __int64 v46; // [rsp+58h] [rbp-70h]
-  char v47; // [rsp+68h] [rbp-60h]
-  volatile signed __int32 v48; // [rsp+70h] [rbp-58h]
+  unsigned __int8 v47; // [rsp+68h] [rbp-60h]
+  int v48; // [rsp+70h] [rbp-58h]
   int v49; // [rsp+D0h] [rbp+8h]
-  char v50; // [rsp+E0h] [rbp+18h]
+  char v50; // [rsp+D8h] [rbp+10h]
+  char v51; // [rsp+E0h] [rbp+18h]
 
+  v50 = a2;
   v4 = 0;
   v5 = 0LL;
   BugCheckParameter1 = KeGetCurrentThread();
@@ -124,7 +126,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, __int64 a2, c
   {
     *(_BYTE *)(BugCheckParameter2 + 48) |= 1u;
     v15 = (struct _KTHREAD **)(BugCheckParameter2 + 40);
-    v50 = 1;
+    v51 = 1;
     *(_DWORD *)(BugCheckParameter2 + 4) = 1;
   }
   else
@@ -152,7 +154,7 @@ __int64 __fastcall KeReleaseMutantEx(ULONG_PTR BugCheckParameter2, __int64 a2, c
     }
     v14 = *(_DWORD *)(BugCheckParameter2 + 4);
     v15 = (struct _KTHREAD **)(BugCheckParameter2 + 40);
-    v50 = 0;
+    v51 = 0;
     *(_DWORD *)(BugCheckParameter2 + 4) = v14 + 1;
     if ( v14 )
     {
@@ -197,12 +199,12 @@ LABEL_21:
     __fastfail(3u);
   }
   *v19 = v18;
-  v20 = (_QWORD *)(BugCheckParameter2 + 8);
+  v20 = BugCheckParameter2 + 8;
   *(_QWORD *)(v18 + 8) = v19;
   v17->ThreadLock = 0LL;
   *v15 = 0LL;
   v21 = *(_QWORD **)(BugCheckParameter2 + 8);
-  while ( v21 != v20 )
+  while ( v21 != (_QWORD *)v20 )
   {
     v22 = (_QWORD *)*v21;
     v23 = (__int64)v21;
@@ -260,7 +262,7 @@ LABEL_21:
           }
           KiRemovePrcbWaitEntry((_QWORD *)v30);
           KiEnterDeferredReadyState(v30);
-          v35 = (__int64)v42;
+          v35 = v42;
           *(_QWORD *)(v30 + 216) = v42->DeferredReadyListHead.Next;
           v42->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)(v30 + 216);
           *(_QWORD *)(v30 + 200) = v45;
@@ -280,7 +282,7 @@ LABEL_21:
             }
             goto LABEL_50;
           }
-          v35 = (__int64)v42;
+          v35 = v42;
           *(_BYTE *)(v30 + 112) = v32 & 0xF8 | 2;
           *(_QWORD *)(v30 + 200) = v45;
           *(_QWORD *)(v30 + 976) = 0LL;
@@ -291,13 +293,13 @@ LABEL_21:
         v46 = v30;
         if ( (*(_BYTE *)v36 & 0x7F) == 2 )
         {
-          KiWaitSatisfyMutant(v36, v30, v35);
+          KiWaitSatisfyMutant(v36, (struct _KTHREAD *)v30, v35);
         }
       }
 LABEL_50:
       *(_QWORD *)(v30 + 64) = 0LL;
       ++*(_BYTE *)(v23 + 17);
-      v20 = (_QWORD *)(BugCheckParameter2 + 8);
+      v20 = BugCheckParameter2 + 8;
       if ( v29 )
       {
         v25 = (*(_DWORD *)(BugCheckParameter2 + 4))-- == 1;
@@ -305,7 +307,7 @@ LABEL_50:
         {
           break;
         }
-        v20 = (_QWORD *)(BugCheckParameter2 + 8);
+        v20 = BugCheckParameter2 + 8;
       }
     }
     else if ( v28 == 2 )
@@ -317,7 +319,7 @@ LABEL_50:
       {
         break;
       }
-      v20 = (_QWORD *)(BugCheckParameter2 + 8);
+      v20 = BugCheckParameter2 + 8;
     }
     else
     {
@@ -329,14 +331,14 @@ LABEL_50:
       }
       else
       {
-        KiTryUnwaitThread((__int64)v42, v23, 256LL, 0LL);
+        KiTryUnwaitThread(v42, v23, 256LL, 0LL);
       }
-      v20 = (_QWORD *)(BugCheckParameter2 + 8);
+      v20 = BugCheckParameter2 + 8;
     }
   }
   v26 = *(_BYTE *)(BugCheckParameter2 + 48) & 2;
   _InterlockedAnd((volatile signed __int32 *)BugCheckParameter2, 0xFFFFFF7F);
-  if ( v50 )
+  if ( v51 )
   {
     KiAcquireReleaseObjectRundownLockExclusive(BugCheckParameter2);
   }
@@ -359,7 +361,7 @@ LABEL_50:
   v13 = v49;
   v4 = v41;
 LABEL_28:
-  KiExitDispatcher(v42, v47);
+  KiExitDispatcher(v42, (a3 & 2) != 0 ? 3 : 0, 1, v50, v47);
   if ( v6 )
   {
     if ( v5 != BugCheckParameter1 )
@@ -371,7 +373,7 @@ LABEL_28:
   }
   if ( v4 )
   {
-    KiLeaveCriticalRegionUnsafe(BugCheckParameter1);
+    KiLeaveCriticalRegionUnsafe((__int64)BugCheckParameter1);
   }
   if ( a4 )
   {

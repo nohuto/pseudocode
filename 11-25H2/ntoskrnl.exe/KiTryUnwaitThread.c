@@ -38,7 +38,7 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall KiTryUnwaitThread(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4)
+__int64 __fastcall KiTryUnwaitThread(struct _KPRCB *a1, __int64 a2, __int64 a3, _QWORD *a4)
 {
   __int64 v4; // rbx
   unsigned __int8 v5; // si
@@ -55,7 +55,7 @@ __int64 __fastcall KiTryUnwaitThread(__int64 a1, __int64 a2, __int64 a3, _QWORD 
   __int64 result; // rax
   __int64 v21; // rax
   int *v22; // rcx
-  char v23; // dl
+  volatile unsigned __int8 DpcRoutineActive; // dl
   char v24; // al
   _QWORD *v25; // rdx
   _QWORD *v26; // rcx
@@ -156,8 +156,8 @@ __int64 __fastcall KiTryUnwaitThread(__int64 a1, __int64 a2, __int64 a3, _QWORD 
       }
     }
     *(_BYTE *)(v4 + 388) = 7;
-    *(_QWORD *)(v4 + 216) = *(_QWORD *)(a1 + 11528);
-    *(_QWORD *)(a1 + 11528) = v4 + 216;
+    *(_QWORD *)(v4 + 216) = a1->DeferredReadyListHead.Next;
+    a1->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)(v4 + 216);
     *(_QWORD *)(v4 + 200) = a3;
     *(_QWORD *)(v4 + 976) = 0LL;
   }
@@ -191,16 +191,16 @@ __int64 __fastcall KiTryUnwaitThread(__int64 a1, __int64 a2, __int64 a3, _QWORD 
       {
         --*(_WORD *)(v4 + 484);
       }
-      if ( *(_QWORD *)(a1 + 8) == v4 )
+      if ( a1->CurrentThread == (_KTHREAD *)v4 )
       {
-        v23 = *(_BYTE *)(a1 + 14522);
+        DpcRoutineActive = a1->DpcRoutineActive;
       }
       else
       {
-        v23 = 0;
+        DpcRoutineActive = 0;
       }
       v27 = *v22;
-      BYTE2(v27) = v23;
+      BYTE2(v27) = DpcRoutineActive;
       *v22 = v27;
       v24 = *((_BYTE *)v22 + 48);
       *((_QWORD *)v22 + 5) = v4;

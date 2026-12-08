@@ -144,7 +144,7 @@ LABEL_10:
         this->m_DisposeWaitLock = 1;
       }
     }
-    if ( !this->m_EvtInterruptWorkItem && (!unk_1400C8050 || !this->m_EvtInterruptDpc) )
+    if ( !this->m_EvtInterruptWorkItem && (!FxLibraryGlobals.IsUserModeFramework || !this->m_EvtInterruptDpc) )
     {
       return 0LL;
     }

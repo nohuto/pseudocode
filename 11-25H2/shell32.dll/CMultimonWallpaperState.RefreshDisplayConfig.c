@@ -30,7 +30,7 @@ __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpa
 {
   int v2; // r15d
   bool *v3; // r14
-  int *v5; // rax
+  struct _DPA *v5; // rax
   int v6; // eax
   LONG DisplayConfigBufferSizes; // eax
   signed int v8; // edi
@@ -82,7 +82,7 @@ __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpa
   struct _DSA *v54; // rcx
   struct _DSA *v55; // rcx
   struct _DSA *v56; // rcx
-  int *v57; // rcx
+  struct _DPA *v57; // rcx
   int v58; // ecx
   char v59; // al
   int v60; // edx
@@ -140,11 +140,11 @@ __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpa
     *a2 = 0;
   }
   memset_0(&dwData, 0, 0x40uLL);
-  v5 = *(int **)this;
+  v5 = *(struct _DPA **)this;
   dwData = (LPARAM)this;
   if ( v5 )
   {
-    v6 = *v5;
+    v6 = *(_DWORD *)v5;
   }
   else
   {
@@ -197,16 +197,7 @@ __int64 __fastcall CMultimonWallpaperState::RefreshDisplayConfig(CMultimonWallpa
   if ( v8 >= 0 )
   {
     hdsa = DSA_Create(32, 3);
-    v16 = _BuildDisplayIndex(
-            (__int64)v10,
-            v15,
-            numPathArrayElements,
-            &hdsa,
-            modeInfoArray,
-            currentTopologyId,
-            1,
-            0LL,
-            0LL);
+    v16 = _BuildDisplayIndex(v10, v15, numPathArrayElements, &hdsa, modeInfoArray, currentTopologyId, 1, 0LL, 0LL);
     v8 = v16;
     if ( v16 < 0 )
     {
@@ -469,7 +460,11 @@ LABEL_50:
       v21 = v81;
     }
   }
-  if ( EnumDisplayMonitors(0LL, 0LL, CMultimonWallpaperState::s_RefreshDisplayMonitorEnumProc, (LPARAM)&dwData) )
+  if ( EnumDisplayMonitors(
+         0LL,
+         0LL,
+         (MONITORENUMPROC)CMultimonWallpaperState::s_RefreshDisplayMonitorEnumProc,
+         (LPARAM)&dwData) )
   {
     v8 = 0;
   }
@@ -478,10 +473,10 @@ LABEL_94:
   CZeroInitNew::operator delete(v13);
   v3 = v82;
 LABEL_95:
-  v57 = *(int **)this;
+  v57 = *(struct _DPA **)this;
   if ( *(_QWORD *)this )
   {
-    v94 = *v57;
+    v94 = *(_DWORD *)v57;
     v93[0] = *((_QWORD *)v57 + 1);
     v93[1] = CMultimonWallpaperState::CMultimonWallpaperEntry::s_MultimonWallpaperEntrySort;
     v95 = 0LL;

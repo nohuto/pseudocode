@@ -302,7 +302,7 @@ NTSTATUS NtCreateUserProcess(
     ServerSiloToken = SeQueryServerSiloToken(
                         (PACCESS_TOKEN)Context.FltSave.XmmRegisters[12].Low,
                         (PESILO *)&Context.SegCs);
-    if ( ServerSiloToken >= 0 && !PspIsSiloInSilo(*(__int64 *)&Context.SegCs, Context.VectorRegister[6].High) )
+    if ( ServerSiloToken >= 0 && !PspIsSiloInSilo(*(_EJOB **)&Context.SegCs, Context.VectorRegister[6].High) )
     {
 LABEL_21:
       Info = -1073741811;
@@ -559,7 +559,7 @@ LABEL_51:
     while ( 1 )
     {
       Info = MmCreateSpecialImageSection(
-               (__int64 *)&Context.FltSave.XmmRegisters[14],
+               &Context.FltSave.XmmRegisters[14],
                (__int64)&Context.R12,
                Context.Dr0,
                v12,
@@ -732,11 +732,11 @@ LABEL_127:
         {
           v52 = *(_QWORD *)(Context.P3Home + 736);
         }
-        PspCreateUserContext((__int64)&Context, 1, qword_140FC2570, Context.FltSave.XmmRegisters[5].High, v52);
+        PspCreateUserContext(&Context, 1, qword_140FC2570, Context.FltSave.XmmRegisters[5].High, v52);
       }
       else
       {
-        Info = PspGetContextThreadInternal(Context.Dr2, (__int64)&Context, 0, 1, 1);
+        Info = PspGetContextThreadInternal((struct _KTHREAD *)Context.Dr2, (__int64)&Context, 0, 1, 1);
         if ( Info < 0 )
         {
           PspUnlockProcessExclusive(Context.P3Home, Context.Dr2);
@@ -859,7 +859,7 @@ LABEL_207:
                    &AccessState,
                    (PVOID *)Context.Rsp,
                    (volatile void *)Context.FltSave.XmmRegisters[3].High);
-      KiLeaveCriticalRegionUnsafe(Context.Dr2);
+      KiLeaveCriticalRegionUnsafe((struct _KTHREAD *)Context.Dr2);
       if ( Info >= 0 )
       {
         if ( inserted < 0 )

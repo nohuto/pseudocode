@@ -17,7 +17,7 @@ __int64 __fastcall SnapLauncher::SnapWindowProvider::QueryService(
 {
   SnapLauncher::SnapWindowProvider *v7; // rcx
   unsigned int v9; // ebx
-  void *v10; // [rsp+58h] [rbp+20h] BYREF
+  RTL_SRWLOCK v10; // [rsp+58h] [rbp+20h] BYREF
 
   *a4 = 0LL;
   v7 = (SnapLauncher::SnapWindowProvider *)((char *)this - 8);
@@ -28,19 +28,23 @@ __int64 __fastcall SnapLauncher::SnapWindowProvider::QueryService(
              a3,
              a4);
   }
-  SnapLauncher::SnapWindowProvider::Site<IServiceProvider>(v7, &v10);
-  if ( !v10 )
+  SnapLauncher::SnapWindowProvider::Site<IServiceProvider>(v7, &v10.Ptr);
+  if ( v10.Ptr )
+  {
+    v9 = (*(__int64 (__fastcall **)(PVOID, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)v10.Ptr
+                                                                                               + 24LL))(
+           v10.Ptr,
+           a2,
+           a3,
+           a4);
+    if ( v10.Ptr )
+    {
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
+    }
+    return v9;
+  }
+  else
   {
     return 2147500033LL;
   }
-  v9 = (*(__int64 (__fastcall **)(void *, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)v10 + 24LL))(
-         v10,
-         a2,
-         a3,
-         a4);
-  if ( v10 )
-  {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v10);
-  }
-  return v9;
 }

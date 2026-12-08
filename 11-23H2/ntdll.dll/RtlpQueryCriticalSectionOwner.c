@@ -10,17 +10,17 @@
  *     RtlpQueryProcessMachine
  */
 
-__int64 __fastcall RtlpQueryCriticalSectionOwner(void *a1, __int64 a2)
+__int64 __fastcall RtlpQueryCriticalSectionOwner(void *a1, PRTL_DEBUG_INFORMATION a2)
 {
   int v3; // ebx
-  __int64 CriticalSectionOwner32; // rax
+  void *CriticalSectionOwner32; // rax
   _CLIENT_ID ClientId; // [rsp+20h] [rbp-40h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+30h] [rbp-30h] BYREF
   unsigned __int16 v8; // [rsp+78h] [rbp+18h] BYREF
   HANDLE ProcessHandle; // [rsp+80h] [rbp+20h] BYREF
 
   ProcessHandle = 0LL;
-  if ( !*(_QWORD *)(a2 + 160) )
+  if ( !a2->CriticalSectionHandle )
   {
     return (unsigned int)-1073741811;
   }
@@ -37,7 +37,7 @@ __int64 __fastcall RtlpQueryCriticalSectionOwner(void *a1, __int64 a2)
     {
       if ( v8 == 332 || v8 == 452 )
       {
-        CriticalSectionOwner32 = RtlpQueryCriticalSectionOwner32(ProcessHandle, *(_QWORD *)(a2 + 160));
+        CriticalSectionOwner32 = (void *)RtlpQueryCriticalSectionOwner32(ProcessHandle, (int)a2->CriticalSectionHandle);
       }
       else
       {
@@ -46,9 +46,9 @@ __int64 __fastcall RtlpQueryCriticalSectionOwner(void *a1, __int64 a2)
           v3 = -1073741811;
           goto LABEL_13;
         }
-        CriticalSectionOwner32 = (__int64)RtlpQueryCriticalSectionOwner64(ProcessHandle, *(_QWORD *)(a2 + 160));
+        CriticalSectionOwner32 = RtlpQueryCriticalSectionOwner64(ProcessHandle, (__int64)a2->CriticalSectionHandle);
       }
-      *(_QWORD *)(a2 + 168) = CriticalSectionOwner32;
+      a2->CriticalSectionOwnerThread = CriticalSectionOwner32;
       v3 = 0;
     }
   }

@@ -13,18 +13,22 @@
  */
 
 _QWORD *__fastcall winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
-        __int64 *a1,
+        struct IUnknown *a1,
         _QWORD *a2,
-        _QWORD *a3,
-        _QWORD *a4)
+        RTL_SRWLOCK *a3,
+        RTL_SRWLOCK *a4)
 {
-  __int64 v4; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v6; // eax
   __int64 v8; // [rsp+50h] [rbp+8h] BYREF
 
-  v4 = *a1;
+  lpVtbl = a1->lpVtbl;
   v8 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, __int64 *))(*(_QWORD *)v4 + 160LL))(v4, *a3, *a4, &v8);
+  v6 = (*((__int64 (__fastcall **)(IUnknownVtbl *, PVOID, PVOID, __int64 *))lpVtbl->QueryInterface + 20))(
+         lpVtbl,
+         a3->Ptr,
+         a4->Ptr,
+         &v8);
   if ( v6 < 0 )
   {
     winrt::throw_hresult(v6);

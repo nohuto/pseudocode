@@ -34,7 +34,7 @@ void __fastcall PopPowerRequestHandleRequestOverrideQueryResponse(int *a1)
     KeAcquireInStackQueuedSpinLock(&PopPowerRequestSpinLock, &LockHandle);
     *(_DWORD *)(v2 + 24) = v3;
     PopPowerRequestEvaluatePendingRequestStatus((_BYTE *)v2, 0LL);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -51,7 +51,7 @@ void __fastcall PopPowerRequestHandleRequestOverrideQueryResponse(int *a1)
         SchedulerAssist[5] &= v8;
         if ( v9 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

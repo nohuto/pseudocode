@@ -19,15 +19,15 @@ __int64 __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
 {
   winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK *v4; // rbx
   _QWORD *v5; // r14
-  LPVOID v6; // rdi
-  __int64 (__fastcall *v7)(LPVOID, GUID *, GUID *, char *); // r15
+  PVOID Ptr; // rdi
+  __int64 (__fastcall *v7)(PVOID, GUID *, GUID *, char *); // r15
   int v8; // eax
   int v9; // eax
   int v10; // eax
   const char *v11; // r9
   __int64 result; // rax
   int v13; // [rsp+20h] [rbp-68h]
-  LPVOID v14; // [rsp+30h] [rbp-58h] BYREF
+  RTL_SRWLOCK v14; // [rsp+30h] [rbp-58h] BYREF
   IID v15; // [rsp+38h] [rbp-50h] BYREF
   winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK *v16; // [rsp+48h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
@@ -47,15 +47,15 @@ __int64 __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
     if ( !*((_QWORD *)this + 13) )
     {
       v15 = CLSID_ImmersiveShell;
-      winrt::create_instance<IServiceProvider>(&v14, &v15);
-      v6 = v14;
-      v7 = *(__int64 (__fastcall **)(LPVOID, GUID *, GUID *, char *))(*(_QWORD *)v14 + 24LL);
+      winrt::create_instance<IServiceProvider>(&v14.Ptr, &v15);
+      Ptr = v14.Ptr;
+      v7 = *(__int64 (__fastcall **)(PVOID, GUID *, GUID *, char *))(*(_QWORD *)v14.Ptr + 24LL);
       if ( *v5 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 13);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 13);
       }
       v8 = v7(
-             v6,
+             Ptr,
              &GUID_cff9d0aa_981b_42f3_923e_ccc6c2588bc9,
              &GUID_cff9d0aa_981b_42f3_923e_ccc6c2588bc9,
              (char *)this + 104);
@@ -68,9 +68,9 @@ __int64 __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
           (const char *)(unsigned int)v8,
           v13);
       }
-      if ( v14 )
+      if ( v14.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v14);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v14);
       }
     }
     v9 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64))(*(_QWORD *)*v5 + 40LL))(*v5, *((_QWORD *)this + 5), a2);

@@ -64,7 +64,7 @@ char __fastcall PATH_CORE::addpoints(PATH_CORE *this, const struct EXFORMOBJR *a
               EXFORMOBJR::bXformRound(
                 (__int64)a2,
                 a3,
-                (unsigned int *)(v7 + 8LL * *(unsigned int *)(v7 + 20) + 24),
+                (struct _POINTFIX *)(v7 + 8LL * *(unsigned int *)(v7 + 20) + 24),
                 (unsigned int)v10);
             }
             else

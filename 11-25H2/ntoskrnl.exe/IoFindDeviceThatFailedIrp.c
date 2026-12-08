@@ -10,25 +10,25 @@
  *     <none>
  */
 
-__int64 __fastcall IoFindDeviceThatFailedIrp(__int64 a1)
+__int64 __fastcall IoFindDeviceThatFailedIrp(IRP *a1)
 {
-  unsigned int v1; // r9d
+  unsigned int StackCount; // r9d
   unsigned int v2; // r8d
-  __int64 v3; // rcx
+  PVOID *v3; // rcx
 
-  v1 = *(char *)(a1 + 66);
+  StackCount = a1->StackCount;
   v2 = 0;
-  if ( *(int *)(a1 + 48) < 0 )
+  if ( a1->IoStatus.Status < 0 )
   {
-    v3 = a1 + 72LL * (v1 - 1) + 208;
-    while ( v2 < v1 )
+    v3 = &a1->Tail.Overlay.DriverContext[9 * StackCount + 2];
+    while ( v2 < StackCount )
     {
-      if ( (*(_BYTE *)(v3 + 3) & 2) != 0 )
+      if ( (*((_BYTE *)v3 + 3) & 2) != 0 )
       {
-        return *(_QWORD *)(v3 + 40);
+        return (__int64)v3[5];
       }
       ++v2;
-      v3 -= 72LL;
+      v3 -= 9;
     }
   }
   return 0LL;

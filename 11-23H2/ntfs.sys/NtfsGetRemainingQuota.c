@@ -20,13 +20,13 @@ void __fastcall NtfsGetRemainingQuota(__int64 a1, int a2, _QWORD *a3, _QWORD *a4
   __int64 v9; // r15
   volatile signed __int32 *v10; // r12
   PVOID v11[2]; // [rsp+30h] [rbp-98h] BYREF
-  __int128 v12; // [rsp+40h] [rbp-88h]
+  __int128 v12; // [rsp+40h] [rbp-88h] BYREF
   __int64 v13; // [rsp+50h] [rbp-78h]
   int v14; // [rsp+58h] [rbp-70h]
   __int64 v15; // [rsp+60h] [rbp-68h] BYREF
   __int128 v16; // [rsp+68h] [rbp-60h]
   PVOID Bcb; // [rsp+78h] [rbp-50h]
-  __int128 v18; // [rsp+80h] [rbp-48h]
+  __int128 v18; // [rsp+80h] [rbp-48h] BYREF
   __int64 v19; // [rsp+90h] [rbp-38h]
   __int64 v20; // [rsp+98h] [rbp-30h]
   int v21; // [rsp+D8h] [rbp+10h] BYREF
@@ -54,7 +54,7 @@ void __fastcall NtfsGetRemainingQuota(__int64 a1, int a2, _QWORD *a3, _QWORD *a4
     LODWORD(v12) = 4;
     *((_QWORD *)&v12 + 1) = &v21;
     v13 = 0LL;
-    if ( (int)NtOfsFindRecord(a1, v8[17], (__int64)&v15, a5) >= 0 )
+    if ( (int)NtOfsFindRecord((_LIST_ENTRY *)a1, v8[17], (__int64)&v12, (__int64)&v18, (__int64)&v15, a5) >= 0 )
     {
       v9 = v20;
       v10 = NtfsInitializeQuotaControlBlock((__int64)v8, v21);

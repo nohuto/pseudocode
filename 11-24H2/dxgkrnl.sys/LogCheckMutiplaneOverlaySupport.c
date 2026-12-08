@@ -25,8 +25,8 @@ void __fastcall LogCheckMutiplaneOverlaySupport(
   char v11; // r15
   float v12; // xmm2_4
   char v13; // bp
-  int v14; // r14d
-  int v15; // r10d
+  LONG v14; // r14d
+  LONG v15; // r10d
   __int64 v16; // r8
   float v17; // xmm3_4
   struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 **v18; // r11

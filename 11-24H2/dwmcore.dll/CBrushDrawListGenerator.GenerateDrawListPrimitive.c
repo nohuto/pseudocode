@@ -115,7 +115,7 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateDrawListPrimitive(
   __m128 v76; // xmm12
   int v77; // eax
   CRectanglesShape *v78; // rax
-  bool (__fastcall *v79)(CRegionShape *__hidden, unsigned int *); // r8
+  bool (__fastcall *v79)(CRegionShape *, unsigned int *); // r8
   int v80; // edi
   __int64 v81; // rcx
   __int64 v82; // rcx
@@ -559,8 +559,8 @@ LABEL_43:
   v126 = 0LL;
   v123 = 0.0;
   v127 = 0LL;
-  v79 = *(bool (__fastcall **)(CRegionShape *__hidden, unsigned int *))(*(_QWORD *)v122 + 64LL);
-  if ( v79 == CRoundedRectangleShape::IsRectangles )
+  v79 = *(bool (__fastcall **)(CRegionShape *, unsigned int *))(*(_QWORD *)v122 + 64LL);
+  if ( (char *)v79 == (char *)CRoundedRectangleShape::IsRectangles )
   {
     if ( CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(*((_QWORD *)v122 + 2)
                                                                                              + 16LL)) )
@@ -595,7 +595,7 @@ LABEL_37:
   }
   else
   {
-    if ( v79 == CRectanglesShape::IsRectangles )
+    if ( (char *)v79 == (char *)CRectanglesShape::IsRectangles )
     {
       v103 = (__int64)(*((_QWORD *)v122 + 3) - *((_QWORD *)v122 + 2)) >> 4;
     }

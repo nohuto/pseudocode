@@ -41,13 +41,13 @@ __int64 __fastcall RtlpHpVsChunkSplit(
   int v19; // eax
   unsigned int v20; // r10d
   unsigned int v21; // r15d
-  int v22; // eax
+  unsigned int v22; // eax
   unsigned int v23; // ecx
   unsigned int v24; // r8d
   int v25; // r9d
   unsigned __int64 v26; // r12
   unsigned __int64 v27; // r12
-  unsigned __int64 v28; // rdi
+  __int64 v28; // rdi
   int v29; // edx
   unsigned __int64 v30; // rdx
   unsigned int i; // r10d
@@ -103,22 +103,21 @@ __int64 __fastcall RtlpHpVsChunkSplit(
   unsigned __int64 v82; // rdx
   unsigned __int64 v83; // rcx
   unsigned __int64 v84; // rdx
-  __int64 v85; // rdx
-  struct _KTHREAD *v86; // rcx
+  struct _KTHREAD *v85; // rcx
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v91; // eax
-  int v92; // [rsp+30h] [rbp-68h]
-  KIRQL v93; // [rsp+38h] [rbp-60h]
-  __int64 v94; // [rsp+40h] [rbp-58h]
-  KIRQL v95; // [rsp+58h] [rbp-40h]
+  int v90; // eax
+  int v91; // [rsp+30h] [rbp-68h]
+  KIRQL v92; // [rsp+38h] [rbp-60h]
+  __int64 v93; // [rsp+40h] [rbp-58h]
+  KIRQL v94; // [rsp+58h] [rbp-40h]
   __int64 retaddr; // [rsp+98h] [rbp+0h]
-  unsigned __int64 v97; // [rsp+A0h] [rbp+8h] BYREF
-  unsigned __int64 v98; // [rsp+A8h] [rbp+10h]
-  unsigned int v99; // [rsp+B0h] [rbp+18h]
-  unsigned int v100; // [rsp+B8h] [rbp+20h] BYREF
+  unsigned __int64 v96; // [rsp+A0h] [rbp+8h] BYREF
+  unsigned __int64 v97; // [rsp+A8h] [rbp+10h]
+  unsigned int v98; // [rsp+B0h] [rbp+18h]
+  unsigned int v99; // [rsp+B8h] [rbp+20h] BYREF
 
   v9 = WORD1(RtlpHpHeapGlobals) ^ WORD1(a3) ^ *(unsigned __int16 *)(a3 + 2);
   RtlRbRemoveNode((PRTL_RB_TREE)(a1 + 16), (PRTL_BALANCED_NODE)(a3 + 8));
@@ -129,7 +128,7 @@ __int64 __fastcall RtlpHpVsChunkSplit(
         + (unsigned __int64)(a3 & 0xFFF)
         + 4095) >> 12)
       - (((unsigned __int64)(16 * (((unsigned int)a3 ^ (unsigned int)RtlpHpHeapGlobals ^ *(_DWORD *)a3) >> 16)) + 4095) >> 12);
-  v100 = a3 - a2;
+  v99 = a3 - a2;
   v15 = (a3 - a2 + 4127) & 0xFFFFF000;
   v16 = v13 - v15;
   if ( v15 >= v13 )
@@ -157,19 +156,19 @@ __int64 __fastcall RtlpHpVsChunkSplit(
   {
     a4 += v17;
   }
-  v97 = 0x1000000000000LL;
+  v96 = 0x1000000000000LL;
   v20 = 0;
   if ( 16 * v17 >= 0x20 )
   {
     v20 = v17;
   }
   v21 = v20;
-  v99 = v20;
+  v98 = v20;
   v22 = 16 * a4 + 32;
   *(_BYTE *)(a3 + 6) = BYTE6(a3) ^ BYTE6(RtlpHpHeapGlobals) ^ 1;
-  v23 = v100;
-  v24 = v100 >> 12;
-  v25 = (unsigned __int8)(RtlpHpHeapGlobals ^ (v100 >> 12) ^ a3);
+  v23 = v99;
+  v24 = v99 >> 12;
+  v25 = (unsigned __int8)(RtlpHpHeapGlobals ^ (v99 >> 12) ^ a3);
   *(_DWORD *)(a3 + 8) = v25;
   if ( !v20 )
   {
@@ -182,7 +181,7 @@ __int64 __fastcall RtlpHpVsChunkSplit(
     v59 = (a5 & 1) == 0;
     v60 = a5 & 1;
     *(_DWORD *)(a3 + 8) = v25 | 0x200;
-    v92 = v60;
+    v91 = v60;
     if ( v59 )
     {
       RtlpHpReleaseQueuedLockExclusive(*(_DWORD *)(a1 + 8), (__int64)a6);
@@ -191,37 +190,37 @@ __int64 __fastcall RtlpHpVsChunkSplit(
         + (((v27 - ((v27 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL);
     _BitScanForward64(&v62, v27);
     _BitScanReverse64(&v63, v27);
-    v100 = v62;
-    LODWORD(v97) = v63 - v62 + 1;
+    v99 = v62;
+    LODWORD(v96) = v63 - v62 + 1;
     v64 = a2 + (unsigned int)((_DWORD)v62 << 12);
-    LODWORD(v98) = (_DWORD)v97 << 12;
+    LODWORD(v97) = (_DWORD)v96 << 12;
     v65 = (LONG *)(a2 + 24);
     v66 = (0x101010101010101LL * ((v61 + (v61 >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 56;
-    v94 = ((1LL << v97) - 1) << v62;
+    v93 = ((1LL << v96) - 1) << v62;
     if ( *(_DWORD *)(a1 + 8) )
     {
       v67 = ExAcquireSpinLockExclusive(v65);
-      v95 = v67;
+      v94 = v67;
     }
     else
     {
       CurrentThread = KeGetCurrentThread();
-      v95 = 0;
+      v94 = 0;
       --CurrentThread->SpecialApcDisable;
       ExAcquirePushLockExclusiveEx((PULONG_PTR)v65, 0);
       v67 = 0;
     }
-    v93 = v67;
+    v92 = v67;
     v68 = ((__int64 (__fastcall *)(__int64, unsigned __int64, _QWORD))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 152)))(
             *(_QWORD *)(a1 + 128) ^ a1,
             v64,
-            (unsigned int)v98);
+            (unsigned int)v97);
     if ( v68 >= 0 )
     {
-      *(_QWORD *)(a2 + 16) |= v94;
+      *(_QWORD *)(a2 + 16) |= v93;
       _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 48), v66);
       v68 = 0;
-      v93 = v95;
+      v92 = v94;
     }
     if ( *(_DWORD *)(a1 + 8) )
     {
@@ -233,21 +232,21 @@ __int64 __fastcall RtlpHpVsChunkSplit(
       {
         *(_DWORD *)(a2 + 24) = 0;
       }
-      v69 = v93;
+      v69 = v92;
       if ( (_DWORD)KiIrqlFlags )
       {
         CurrentIrql = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v93 <= 0xFu && CurrentIrql >= 2u )
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v92 <= 0xFu && CurrentIrql >= 2u )
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v69 = v95;
-          v91 = ~(unsigned __int16)(-1LL << (v95 + 1));
-          v59 = (v91 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v91;
+          v69 = v94;
+          v90 = ~(unsigned __int16)(-1LL << (v94 + 1));
+          v59 = (v90 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v90;
           if ( v59 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -257,23 +256,23 @@ __int64 __fastcall RtlpHpVsChunkSplit(
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 24), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a2 + 24));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a2 + 24));
       }
       KeAbPostRelease(a2 + 24);
-      v86 = KeGetCurrentThread();
-      v59 = v86->SpecialApcDisable++ == -1;
-      if ( v59 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v86->ApcState.ApcListHead[0].Flink != &v86->152 )
+      v85 = KeGetCurrentThread();
+      v59 = v85->SpecialApcDisable++ == -1;
+      if ( v59 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v85->ApcState.ApcListHead[0].Flink != &v85->152 )
       {
-        KiCheckForKernelApcDelivery(v86, v85);
+        KiCheckForKernelApcDelivery();
       }
     }
-    v21 = v99;
+    v21 = v98;
     if ( v68 < 0 )
     {
-      v21 = v99 + a4;
+      v21 = v98 + a4;
       a4 = 0;
     }
-    if ( !v92 )
+    if ( !v91 )
     {
       RtlpHpAcquireQueuedLockExclusive((int *)a1, *(_DWORD *)(a1 + 8), a6);
     }
@@ -283,7 +282,7 @@ __int64 __fastcall RtlpHpVsChunkSplit(
   if ( v21 )
   {
     v28 = 16LL * a4 + a3;
-    v97 = 0LL;
+    v96 = 0LL;
     if ( a4 )
     {
       LOWORD(v29) = a4;
@@ -292,35 +291,35 @@ __int64 __fastcall RtlpHpVsChunkSplit(
     {
       v29 = HIDWORD(RtlpHpHeapGlobals) ^ HIDWORD(*(_QWORD *)v28) ^ HIDWORD(v28);
     }
-    LODWORD(v97) = (v21 << 16) | (unsigned __int16)v97;
-    HIDWORD(v97) = (unsigned __int16)v29 | 0x10000;
-    *(_QWORD *)v28 = v97 ^ RtlpHpHeapGlobals ^ v28;
+    LODWORD(v96) = (v21 << 16) | (unsigned __int16)v96;
+    HIDWORD(v96) = (unsigned __int16)v29 | 0x10000;
+    *(_QWORD *)v28 = v96 ^ RtlpHpHeapGlobals ^ v28;
     v30 = v28 + 16LL * v21;
     *(_DWORD *)(v28 + 8) = (unsigned __int8)(RtlpHpHeapGlobals ^ v28 ^ ((unsigned int)(v28 - a2) >> 12));
     if ( v30 < a2 + 16 * (*(unsigned __int16 *)(a2 + 32) + 3LL) )
     {
-      LODWORD(v97) = 0;
-      HIDWORD(v97) = (unsigned __int16)v21;
+      LODWORD(v96) = 0;
+      HIDWORD(v96) = (unsigned __int16)v21;
       *(_WORD *)(v30 + 4) = WORD2(v30) ^ WORD2(RtlpHpHeapGlobals) ^ v21;
     }
     for ( i = 0; ; i = v34 )
     {
       v32 = a2 + 48;
-      v100 = i;
-      v33 = (RtlpHpHeapGlobals ^ *(_QWORD *)v28 ^ v28) >> 32;
+      v99 = i;
+      v33 = (RtlpHpHeapGlobals ^ *(_QWORD *)v28 ^ (unsigned __int64)v28) >> 32;
       v34 = ((unsigned int)RtlpHpHeapGlobals ^ *(_DWORD *)v28 ^ (unsigned int)v28) >> 16;
-      LODWORD(v97) = v34;
+      LODWORD(v96) = v34;
       *(_BYTE *)(v28 + 6) = BYTE6(RtlpHpHeapGlobals) ^ BYTE6(v28);
       if ( (_WORD)v33 )
       {
-        v98 = v28 - 16LL * (unsigned __int16)v33;
-        v35 = RtlpHpHeapGlobals ^ *(_QWORD *)v98 ^ v98;
+        v97 = v28 - 16LL * (unsigned __int16)v33;
+        v35 = RtlpHpHeapGlobals ^ *(_QWORD *)v97 ^ v97;
         if ( (v35 & 0xFF000000000000LL) == 0 )
         {
           RtlpHpVsFreeChunkRemove((_RTL_RB_TREE *)a1, a2, v28 - 16LL * (unsigned __int16)v33);
-          v28 = v98;
+          v28 = v97;
           v32 = a2 + 48;
-          i = v100;
+          i = v99;
           v34 += WORD1(v35);
         }
       }
@@ -334,7 +333,7 @@ __int64 __fastcall RtlpHpVsChunkSplit(
           RtlpHpVsFreeChunkRemove((_RTL_RB_TREE *)a1, a2, v37);
           v36 = *(_WORD *)(a2 + 32);
           v32 = a2 + 48;
-          i = v100;
+          i = v99;
           v34 += WORD1(v38);
         }
       }
@@ -347,20 +346,20 @@ __int64 __fastcall RtlpHpVsChunkSplit(
           if ( (v40 & 0xFF000000000000LL) == 0 )
           {
             RtlpHpVsFreeChunkRemove((_RTL_RB_TREE *)a1, a2, v39);
-            i = v100;
+            i = v99;
             v32 = a2 + 48;
             v34 += WORD1(v40);
           }
         }
       }
-      if ( (_DWORD)v97 != v34 )
+      if ( (_DWORD)v96 != v34 )
       {
         v84 = v28 + 16LL * v34;
         *(_WORD *)(v28 + 2) = WORD1(RtlpHpHeapGlobals) ^ v34 ^ WORD1(v28);
         if ( v84 < v32 + 16LL * *(unsigned __int16 *)(a2 + 32) )
         {
-          LODWORD(v97) = 0;
-          HIDWORD(v97) = (unsigned __int16)v34;
+          LODWORD(v96) = 0;
+          HIDWORD(v96) = (unsigned __int16)v34;
           *(_WORD *)(v84 + 4) = WORD2(RtlpHpHeapGlobals) ^ WORD2(v84) ^ v34;
         }
       }
@@ -394,7 +393,7 @@ __int64 __fastcall RtlpHpVsChunkSplit(
              + (((v81 - ((v81 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)
              + ((((v81 - ((v81 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
                + (((v81 - ((v81 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)) >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 56;
-      v98 = v82;
+      v97 = v82;
       if ( *(__int16 *)(a2 + 34) < 0 )
       {
         break;
@@ -411,14 +410,14 @@ __int64 __fastcall RtlpHpVsChunkSplit(
           break;
         }
       }
-      v97 = 0x1000000000000LL;
+      v96 = 0x1000000000000LL;
       *(_BYTE *)(v28 + 6) = BYTE6(RtlpHpHeapGlobals) ^ BYTE6(v28) ^ 1;
       v59 = (a5 & 1) == 0;
       *(_DWORD *)(v28 + 8) = (unsigned __int8)(RtlpHpHeapGlobals ^ v28 ^ ((unsigned int)(v28 - a2) >> 12)) | 0x200;
       if ( v59 )
       {
         RtlpHpReleaseQueuedLockExclusive(*(_DWORD *)(a1 + 8), (__int64)a6);
-        RtlpHpVsSubsegmentCommitPages(a1, a2, v81, v98, 0);
+        RtlpHpVsSubsegmentCommitPages(a1, a2, v81, v97, 0);
         RtlpHpAcquireQueuedLockExclusive((int *)a1, *(_DWORD *)(a1 + 8), a6);
       }
       else
@@ -446,8 +445,8 @@ __int64 __fastcall RtlpHpVsChunkSplit(
       *(_QWORD *)v43 ^= RtlpHpHeapGlobals ^ v43;
       if ( v80 < a2 + 16 * (*(unsigned __int16 *)(a2 + 32) + 3LL) )
       {
-        LODWORD(v97) = 0;
-        HIDWORD(v97) = (unsigned __int16)v79;
+        LODWORD(v96) = 0;
+        HIDWORD(v96) = (unsigned __int16)v79;
         *(_WORD *)(v80 + 4) = WORD2(RtlpHpHeapGlobals) ^ WORD2(v80) ^ v79;
       }
     }
@@ -461,22 +460,22 @@ LABEL_39:
       v44 = (_RTL_RB_TREE *)(a1 + 16);
       goto LABEL_40;
     }
-    v100 = 0;
-    v97 = 0LL;
-    v70 = RtlpHpVsChunkComputeCost((_DWORD *)v43, a2, &v100, &v97);
+    v99 = 0;
+    v96 = 0LL;
+    v70 = RtlpHpVsChunkComputeCost((_DWORD *)v43, a2, &v99, &v96);
     v44 = (_RTL_RB_TREE *)(a1 + 16);
     v71 = v70
         - ((0x101010101010101LL
-          * ((((v97 - ((v97 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
-            + (((v97 - ((v97 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)
-            + ((((v97 - ((v97 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
-              + (((v97 - ((v97 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)) >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 56);
+          * ((((v96 - ((v96 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
+            + (((v96 - ((v96 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)
+            + ((((v96 - ((v96 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
+              + (((v96 - ((v96 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)) >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 56);
     *(_QWORD *)(a1 + 56) += (unsigned int)((0x101010101010101LL
-                                          * ((((v97 - ((v97 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
-                                            + (((v97 - ((v97 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)
-                                            + ((((v97 - ((v97 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
-                                              + (((v97 - ((v97 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)) >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 32) >> 24;
-    *(_WORD *)v43 = RtlpHpHeapGlobals ^ v43 ^ (v100 + v71);
+                                          * ((((v96 - ((v96 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
+                                            + (((v96 - ((v96 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)
+                                            + ((((v96 - ((v96 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
+                                              + (((v96 - ((v96 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)) >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 32) >> 24;
+    *(_WORD *)v43 = RtlpHpHeapGlobals ^ v43 ^ (v99 + v71);
     v72 = *(_QWORD *)(a1 + 24);
     if ( (v72 & 1) == 0 )
     {
@@ -540,7 +539,7 @@ LABEL_106:
 LABEL_40:
     v45 = 16 * (WORD1(RtlpHpHeapGlobals) ^ WORD1(v28) ^ *(unsigned __int16 *)(v28 + 2));
     v46 = (v28 - a2 + 4127) & 0xFFFFF000;
-    v47 = ((v28 & 0xFFF) + v45 + 4095) >> 12;
+    v47 = ((unsigned __int64)(v28 & 0xFFF) + v45 + 4095) >> 12;
     v48 = (unsigned __int64)(v45 + 4095) >> 12;
     v49 = (v45 + v28 - a2) & 0xFFFFF000;
     if ( v46 < v49 )

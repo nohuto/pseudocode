@@ -16,7 +16,7 @@ __int64 __fastcall BLTQUEUE::DestroyPeriodicFrameNotification(struct _KTHREAD **
 {
   struct _KTHREAD *v4; // r8
   unsigned int v5; // ebx
-  __int64 v6; // rdx
+  unsigned __int64 v6; // rdx
   unsigned __int64 v7; // rdi
   _QWORD *v8; // rax
   unsigned __int64 v9; // rdi
@@ -78,11 +78,12 @@ __int64 __fastcall BLTQUEUE::DestroyPeriodicFrameNotification(struct _KTHREAD **
       0LL);
   }
   v16 = -1LL;
-  if ( (*(int (__fastcall **)(__int64, unsigned __int64, _QWORD, __int64 *))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v11 + 2928) + 736LL)
-                                                                                       + 8LL)
-                                                                           + 656LL))(
+  if ( (*(int (__fastcall **)(__int64, char *, _QWORD, __int64 *))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v11 + 2928)
+                                                                                         + 736LL)
+                                                                             + 8LL)
+                                                                 + 656LL))(
          1LL,
-         (unsigned __int64)this[364] + v9 + 8,
+         (char *)this[364] + v9 + 8,
          0LL,
          &v16) < 0 )
   {

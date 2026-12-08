@@ -104,7 +104,7 @@ __int64 __fastcall xxxReadPostMessage(
     if ( message + 2147482655 <= 7 )
     {
       a2->message = message & 0x7FFFFFFF;
-      xxxDDETrackGetMessageHook((__int64)a2);
+      xxxDDETrackGetMessageHook(a2);
       if ( !v10 && v14 == FindQMsg((__int64)a1, (__int64)v12, a3, a4, a5, 0) )
       {
         *v21 = *(_OWORD *)&a2->hwnd;

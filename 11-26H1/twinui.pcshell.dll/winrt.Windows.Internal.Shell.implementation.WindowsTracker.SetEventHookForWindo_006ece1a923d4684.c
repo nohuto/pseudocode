@@ -74,7 +74,7 @@ LABEL_9:
                0x8001u,
                0x8001u,
                0LL,
-               winrt::Windows::Internal::Shell::implementation::WindowsTracker::WinEventProc,
+               (WINEVENTPROC)winrt::Windows::Internal::Shell::implementation::WindowsTracker::WinEventProc,
                *(_DWORD *)(a1 + 40),
                idThread,
                0);

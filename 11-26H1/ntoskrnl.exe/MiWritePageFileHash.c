@@ -23,7 +23,7 @@ __int64 __fastcall MiWritePageFileHash(__int64 a1, __int64 *a2, int a3, unsigned
   __int64 v4; // r12
   __int64 v5; // r11
   __int64 result; // rax
-  BOOL v7; // edi
+  _BOOL8 v7; // rdi
   LONG *v8; // r13
   int v9; // r15d
   __int64 *v10; // rsi
@@ -46,14 +46,14 @@ __int64 __fastcall MiWritePageFileHash(__int64 a1, __int64 *a2, int a3, unsigned
   __int64 v27; // rdx
   __int64 v28; // rax
   unsigned int v29; // eax
-  unsigned __int64 v30; // rbx
+  _KSCHEDULING_GROUP_POLICY v30; // rbx
   unsigned __int64 v31; // r14
   _QWORD *v32; // rcx
   __int64 v33; // r9
   _QWORD *v34; // r8
   unsigned __int64 v35; // rdi
   __int64 v36; // rsi
-  int v37; // ebx
+  unsigned int Value; // ebx
   _QWORD *v38; // r14
   __int64 v39; // r15
   __int64 v40; // r12
@@ -79,7 +79,7 @@ __int64 __fastcall MiWritePageFileHash(__int64 a1, __int64 *a2, int a3, unsigned
   __int64 v60; // [rsp+50h] [rbp-1C8h]
   unsigned int v61; // [rsp+58h] [rbp-1C0h]
   __int64 v62; // [rsp+60h] [rbp-1B8h]
-  unsigned __int64 v63; // [rsp+68h] [rbp-1B0h] BYREF
+  _KSCHEDULING_GROUP_POLICY v63; // [rsp+68h] [rbp-1B0h] BYREF
   PEX_SPIN_LOCK SpinLock; // [rsp+70h] [rbp-1A8h]
   unsigned int v65; // [rsp+78h] [rbp-1A0h]
   __int64 v66; // [rsp+80h] [rbp-198h]
@@ -97,7 +97,7 @@ __int64 __fastcall MiWritePageFileHash(__int64 a1, __int64 *a2, int a3, unsigned
   v7 = dword_140E36310 != 0;
   v65 = a4;
   v8 = (LONG *)(a1 + 200);
-  v58 = v7;
+  v58 = dword_140E36310 != 0;
   LOBYTE(v4) = 17;
   SpinLock = (PEX_SPIN_LOCK)(a1 + 200);
   v9 = a3;
@@ -149,14 +149,14 @@ __int64 __fastcall MiWritePageFileHash(__int64 a1, __int64 *a2, int a3, unsigned
           LOBYTE(v12) = 2;
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v12);
         }
-        LODWORD(v63) = 0;
+        v63.Value = 0;
         v19 = (volatile signed __int32 *)(v17 - 0x21FFFFFFFFE8LL);
         v67 = (volatile signed __int32 *)(v17 - 0x21FFFFFFFFE8LL);
         while ( _interlockedbittestandset64(v19, 0x3FuLL) )
         {
           do
           {
-            KeYieldProcessorEx((unsigned int *)&v63);
+            KeYieldProcessorEx(&v63);
           }
           while ( *(__int64 *)(v17 - 0x21FFFFFFFFE8LL) < 0 );
           v19 = v67;
@@ -236,7 +236,7 @@ LABEL_48:
 LABEL_9:
             v56 = v13;
 LABEL_10:
-            v7 = v58;
+            LODWORD(v7) = v58;
             v4 = v62;
             goto LABEL_11;
           }
@@ -257,7 +257,7 @@ LABEL_32:
         {
           v23 &= qword_140E2DB08;
         }
-        v30 = HIDWORD(v23);
+        v30 = (_KSCHEDULING_GROUP_POLICY)HIDWORD(v23);
       }
       else
       {
@@ -277,7 +277,7 @@ LABEL_32:
       while ( v32 != (_QWORD *)(v31 + 4064) );
       v35 = v54[0];
       v36 = v33 + v34[5] + v34[7] + v34[6];
-      v37 = v63;
+      Value = v63.Value;
       v38 = (_QWORD *)((((v31 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
       v39 = v69;
       v40 = v70;
@@ -297,7 +297,7 @@ LABEL_32:
         }
         __writecr8(v35);
       }
-      *(_DWORD *)((char *)&v71[1] + v39) = v37;
+      *(_DWORD *)((char *)&v71[1] + v39) = Value;
       v42 = v36 + HIDWORD(v36);
       if ( (unsigned int)(v36 + HIDWORD(v36)) < 3 )
       {
@@ -393,7 +393,7 @@ LABEL_58:
           v55 = v11;
         }
         while ( !v21 );
-        v7 = v58;
+        LODWORD(v7) = v58;
         v9 = v57;
         v8 = SpinLock;
         v62 = v4;

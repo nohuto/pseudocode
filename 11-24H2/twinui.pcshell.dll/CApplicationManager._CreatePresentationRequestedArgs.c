@@ -187,7 +187,7 @@ __int64 __fastcall CApplicationManager::_CreatePresentationRequestedArgs(
     LODWORD(v36) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x216A,
-                     (unsigned int)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
+                     (__int64)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
                      v8);
     return (unsigned int)v36;
   }

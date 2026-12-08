@@ -54,7 +54,7 @@ char __fastcall MiComputeCacheAttributeSpeeds(_QWORD *a1)
   __int64 v32; // r14
   KIRQL v33; // al
   bool v34; // zf
-  KIRQL v35; // bl
+  unsigned __int8 v35; // bl
   int v36; // r10d
   _QWORD *v37; // r9
   __int64 v38; // r13
@@ -112,7 +112,7 @@ char __fastcall MiComputeCacheAttributeSpeeds(_QWORD *a1)
   }
   v9 = 96 * v3;
   v59 = *(_QWORD *)(v8 + 368);
-  MiInitializePageColorBase(0LL, v6 + 1, (__int64)v66);
+  MiInitializePageColorBase(0LL, v6 + 1, (LIST_ENTRY *)v66);
   NextPageColor = MiGetNextPageColor((__int64)v66);
   Page = MiGetPage(v11, NextPageColor, 0);
   v60 = Page;

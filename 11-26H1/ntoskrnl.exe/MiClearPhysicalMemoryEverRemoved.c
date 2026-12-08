@@ -20,7 +20,7 @@ __int64 MiClearPhysicalMemoryEverRemoved()
   __int64 *v9; // r8
   __int64 v10; // r9
 
-  for ( i = 0LL; ; RtlClearBitsEx((__int64)&qword_140E2DB78, v6, i - v6) )
+  for ( i = 0LL; ; RtlClearBitsEx((_RTL_BITMAP_EX *)&qword_140E2DB78, v6, i - v6) )
   {
     result = qword_140E2DB78;
     if ( qword_140E2DB78 <= i )

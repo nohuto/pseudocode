@@ -47,9 +47,9 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(__int64 a1, __int64 *a2, vola
     LODWORD(v13) = KeNumberProcessors_0 - 1;
     HIDWORD(v13) = KeNumberProcessors_0 - 1;
     v14 = 0;
-    KeIpiGenericCall(KiUpdateNumberProcessorsIpi, (ULONG_PTR)&Context);
+    KeIpiGenericCall((PKIPI_BROADCAST_WORKER)KiUpdateNumberProcessorsIpi, (ULONG_PTR)&Context);
     KiInitializeProcessor(*a2);
-    KiConfigureProcessorBlock(*a2);
+    KiConfigureProcessorBlock((struct _KPRCB *)*a2);
     KeSetAffinityProcess(PsInitialSystemProcess, 0, (struct _KAFFINITY_EX *)&KeActiveProcessors);
     v15[1] = 0;
     v15[0] = 2097153;
@@ -70,7 +70,7 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(__int64 a1, __int64 *a2, vola
     __writecr8(CurrentIrql);
     KeRestoreMtrrBroadcast();
     guard_dispatch_icall_no_overrides(0LL, *a2 + 36);
-    KiConfigureSchedulingInformation(*a2);
+    KiConfigureSchedulingInformation((struct _KPRCB *)*a2);
     KiFinalizeCoreControlBlockAssignment(*a2, v10);
     KiReconfigureSubNodeSchedulingInformation(*(_QWORD *)(*a2 + 192), (_QWORD *)*a2);
     KiConfigureCooperativeIdleSearchTargets();
@@ -84,7 +84,7 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(__int64 a1, __int64 *a2, vola
       _mm_pause();
     }
   }
-  result = KiConfigureSchedulingInformation((__int64)KeGetCurrentPrcb());
+  result = KiConfigureSchedulingInformation(KeGetCurrentPrcb());
   _InterlockedDecrement(a3);
   return result;
 }

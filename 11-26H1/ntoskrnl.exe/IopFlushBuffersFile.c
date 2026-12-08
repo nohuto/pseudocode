@@ -155,7 +155,7 @@ LABEL_5:
 LABEL_19:
     if ( !v12 )
     {
-      IopResetEvent((__int64)v9);
+      IopResetEvent(v9);
     }
   }
   RelatedDeviceObject = IoGetRelatedDeviceObject(v9);

@@ -23,7 +23,7 @@ __int64 __fastcall ElementDragData::RuntimeClassInitialize(
   Microsoft::WRL::ComPtr<ISwitchThumbnailFactory>::operator=((__int64 *)(a1 + 16), a2);
   Microsoft::WRL::ComPtr<IMultitaskingViewElement>::operator=((__int64 *)(a1 + 40), a3);
   Microsoft::WRL::ComPtr<IMultitaskingViewElement>::operator=((__int64 *)(a1 + 32), a4);
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)(a1 + 24), a5);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)(a1 + 24), (IUnknown *)a5);
   *(_OWORD *)(a1 + 112) = *a6;
   *(_OWORD *)(a1 + 128) = a6[1];
   *(_OWORD *)(a1 + 144) = a6[2];

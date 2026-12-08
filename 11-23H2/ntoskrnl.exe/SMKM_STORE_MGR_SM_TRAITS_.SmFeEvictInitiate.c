@@ -19,7 +19,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmFeEvictInitiate(
         unsigned int *a3,
         _DWORD *a4)
 {
-  volatile signed __int64 *v8; // r15
+  _EX_RUNDOWN_REF *v8; // r15
   struct _KTHREAD *CurrentThread; // rax
   unsigned int updated; // edi
   struct _KTHREAD *v11; // rax
@@ -34,7 +34,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmFeEvictInitiate(
   v16 = 8;
   v14[1] = 0LL;
   v14[2] = 0LL;
-  v8 = (volatile signed __int64 *)(a1 + 440);
+  v8 = (_EX_RUNDOWN_REF *)(a1 + 440);
   v17 = 0LL;
   v15 = 0;
   v14[0] = v18;
@@ -46,7 +46,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmFeEvictInitiate(
     *a2,
     (__int64)v14);
   updated = SMKM_STORE_MGR<SM_TRAITS>::SmFeEvictUpdatePass(a1, a2, a3, a4, (__int64)v14);
-  if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v8);
   }

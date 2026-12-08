@@ -43,7 +43,7 @@ __int64 __fastcall IppGetAllLocalAddressParameters(__int64 a1, int a2, PVOID **a
   v23 = 0LL;
   memset(&v24, 0, sizeof(v24));
   v7 = *(_QWORD *)(*(_QWORD *)a1 + 32LL);
-  IppGetThreadCompartmentInfo(v7, (__int64)&v24);
+  IppGetThreadCompartmentInfo(v7, &v24);
   v8 = *(_DWORD *)(a1 + 32);
   if ( v8 )
   {

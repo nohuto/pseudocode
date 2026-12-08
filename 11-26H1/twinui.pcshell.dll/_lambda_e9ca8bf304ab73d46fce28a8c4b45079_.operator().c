@@ -21,7 +21,7 @@ __int64 __fastcall lambda_e9ca8bf304ab73d46fce28a8c4b45079_::operator()(__int64 
   __int64 v4; // rbx
   const char *v5; // r9
   __int64 result; // rax
-  __int64 v7; // [rsp+20h] [rbp-28h] BYREF
+  struct IUnknown v7; // [rsp+20h] [rbp-28h] BYREF
   __int128 v8; // [rsp+28h] [rbp-20h] BYREF
   __int64 v9[2]; // [rsp+38h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
@@ -31,7 +31,7 @@ __int64 __fastcall lambda_e9ca8bf304ab73d46fce28a8c4b45079_::operator()(__int64 
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_49686193>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_49686193>::GetImpl'::`2'::impl) )
     {
       wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v8, (RTL_SRWLOCK *)(*(_QWORD *)a1 + 128LL));
-      v7 = 0LL;
+      v7.lpVtbl = 0LL;
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)a1 + 144LL), &v7);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
       CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)&v8);
@@ -47,8 +47,8 @@ __int64 __fastcall lambda_e9ca8bf304ab73d46fce28a8c4b45079_::operator()(__int64 
       &v8);
     if ( v9[0] && (v4 = *(_QWORD *)(a1 + 16), *(_QWORD *)(v4 + 56)) )
     {
-      v7 = v9[0];
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v7);
+      v7.lpVtbl = (IUnknownVtbl *)v9[0];
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v7);
       std::_Func_class<void,winrt::WindowsUdk::UI::Shell::Dashboard::DashboardExtension>::operator()(
         v4,
         (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);

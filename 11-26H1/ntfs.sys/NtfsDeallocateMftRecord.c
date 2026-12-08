@@ -23,7 +23,7 @@
 void __fastcall NtfsDeallocateMftRecord(__int64 a1, __int64 a2, ULONG a3)
 {
   __int64 v6; // r9
-  _QWORD *v7; // rsi
+  LARGE_INTEGER *v7; // rsi
   __int64 v8; // rcx
   unsigned int v9; // r8d
   int v10; // eax
@@ -50,18 +50,18 @@ void __fastcall NtfsDeallocateMftRecord(__int64 a1, __int64 a2, ULONG a3)
   memset(v23, 0, 0x58uLL);
   LOBYTE(v6) = 1;
   NtfsPinMftRecord(a1, a2, (unsigned int *)&v20, v6, &Bcb, &v19, (LARGE_INTEGER)&FileOffset);
-  v7 = v19;
+  v7 = (LARGE_INTEGER *)v19;
   if ( (*((_BYTE *)v19 + 22) & 1) != 0 )
   {
     v7[1] = NtfsWriteLog(
               a1,
-              *(_QWORD *)(a2 + 48),
-              (_DWORD)Bcb,
+              *(_CC_FILE_SIZES **)(a2 + 48),
+              Bcb,
               3,
               0LL,
               0,
               2,
-              (__int64)v19,
+              (unsigned __int64 *)v19,
               24,
               FileOffset.QuadPart,
               0,
@@ -89,15 +89,17 @@ void __fastcall NtfsDeallocateMftRecord(__int64 a1, __int64 a2, ULONG a3)
     }
   }
   NtfsAcquireExclusiveScbEx((_QWORD *)a1, *(_QWORD *)(a2 + 48), 0);
-  if ( !(unsigned __int8)NtfsLookupInFileRecord(
-                           a1,
-                           *(_QWORD *)(*(_QWORD *)(a2 + 48) + 184LL),
-                           0LL,
-                           0LL,
-                           0,
-                           0LL,
-                           0,
-                           (__int64)v23) )
+  if ( !NtfsLookupInFileRecord(
+          a1,
+          *(CLFS_LSN **)(*(_QWORD *)(a2 + 48) + 184LL),
+          (_DWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 48) + 184LL) + 8LL),
+          176LL,
+          0LL,
+          0LL,
+          0,
+          0LL,
+          0,
+          (__int64)v23) )
   {
     if ( Bcb )
     {

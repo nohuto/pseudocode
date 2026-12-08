@@ -53,7 +53,7 @@ LABEL_3:
     }
     if ( v5 == -2147467262 )
     {
-      if ( InlineIsEqualGUID(a2, &GUID_b790c4a3_2879_4db6_ae1d_f813e83a293f) )
+      if ( InlineIsEqualGUID((struct _GUID *)a2, &GUID_b790c4a3_2879_4db6_ae1d_f813e83a293f) )
       {
         *a3 = v7 + 584;
         v5 = 0;

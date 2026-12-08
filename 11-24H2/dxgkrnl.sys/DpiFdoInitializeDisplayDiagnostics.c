@@ -7,16 +7,16 @@
  *     DpiQueryMiniportInterface
  */
 
-__int64 __fastcall DpiFdoInitializeDisplayDiagnostics(__int64 a1)
+__int64 __fastcall DpiFdoInitializeDisplayDiagnostics(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // rdi
+  _WORD *DeviceExtension; // rdi
   int MiniportInterface; // eax
   unsigned int v3; // ebx
   int v5; // [rsp+20h] [rbp-28h]
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   MiniportInterface = 0;
-  if ( !*(_WORD *)(v1 + 5736) )
+  if ( !DeviceExtension[2868] )
   {
     MiniportInterface = DpiQueryMiniportInterface(
                           a1,
@@ -24,14 +24,15 @@ __int64 __fastcall DpiFdoInitializeDisplayDiagnostics(__int64 a1)
                           48,
                           1,
                           v5,
-                          v1 + 5736);
-    if ( MiniportInterface >= 0 && (*(_WORD *)(v1 + 5736) != 48 || !*(_QWORD *)(v1 + 5768) || !*(_QWORD *)(v1 + 5776)) )
+                          (__int64)(DeviceExtension + 2868));
+    if ( MiniportInterface >= 0
+      && (DeviceExtension[2868] != 48 || !*((_QWORD *)DeviceExtension + 721) || !*((_QWORD *)DeviceExtension + 722)) )
     {
       v3 = -1073741823;
       WdLogSingleEntry1(2LL, -1073741823LL);
       WdLogGlobalForLineNumber = 14053;
 LABEL_8:
-      DpiFdoCleanupDisplayDiagnostics(v1);
+      DpiFdoCleanupDisplayDiagnostics((__int64)DeviceExtension);
       return v3;
     }
   }

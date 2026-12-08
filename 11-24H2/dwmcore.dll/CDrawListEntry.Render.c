@@ -50,7 +50,7 @@ __int64 __fastcall CDrawListEntry::Render(__int64 **a1, __int64 a2, __int64 a3, 
   __int64 *v13; // rcx
   int v14; // r12d
   CCommonRenderingEffect *v15; // rcx
-  __int64 (__fastcall *v16)(CCommonRenderingEffect *, struct CDrawingContext *); // rax
+  __int64 (__fastcall *v16)(CBrushRenderingEffect *__hidden, struct CDrawingContext *); // rax
   int updated; // eax
   unsigned int v18; // edi
   CBatchCommand *v19; // rax
@@ -299,7 +299,7 @@ LABEL_43:
     }
   }
   v15 = (CCommonRenderingEffect *)a1[3];
-  v16 = *(__int64 (__fastcall **)(CCommonRenderingEffect *, struct CDrawingContext *))(*(_QWORD *)v15 + 48LL);
+  v16 = *(__int64 (__fastcall **)(CBrushRenderingEffect *__hidden, struct CDrawingContext *))(*(_QWORD *)v15 + 48LL);
   if ( v16 == CCommonRenderingEffect::UpdateBitmaps )
   {
     updated = CCommonRenderingEffect::UpdateBitmaps(v15, (struct CDrawingContext *)a2);

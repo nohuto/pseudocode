@@ -23,7 +23,7 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
         size_t a1,
         const wchar_t *a2,
         void *a3,
-        __int64 a4,
+        const DEVPROPKEY *a4,
         unsigned int *a5,
         GUID *a6,
         unsigned int a7,
@@ -32,11 +32,11 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
 {
   GUID *v9; // r15
   unsigned int v11; // r13d
-  int v12; // r11d
+  unsigned int pid; // r11d
   DEVPROPKEY **v13; // rdx
   unsigned int i; // r8d
   DEVPROPKEY *v15; // r9
-  DEVPROPKEY **v16; // rsi
+  unsigned int *v16; // rsi
   __int64 v17; // rcx
   int v18; // r12d
   void *v19; // r8
@@ -93,18 +93,18 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
   {
     v11 = 0;
   }
-  v12 = *(_DWORD *)(a4 + 16);
+  pid = a4->pid;
   v13 = &CmDeviceRegPropMap;
   for ( i = 0; i < 0x21; ++i )
   {
     v15 = *v13;
-    v16 = v13;
-    if ( v12 == (*v13)->pid )
+    v16 = (unsigned int *)v13;
+    if ( pid == (*v13)->pid )
     {
-      v17 = *(_QWORD *)a4 - *(_QWORD *)&v15->fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&v15->fmtid.Data1 )
+      v17 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&v15->fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&v15->fmtid.Data1 )
       {
-        v17 = *(_QWORD *)(a4 + 8) - *(_QWORD *)v15->fmtid.Data4;
+        v17 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)v15->fmtid.Data4;
       }
       if ( !v17 )
       {
@@ -118,12 +118,12 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
   {
     return (unsigned int)-1073741802;
   }
-  v18 = *((_DWORD *)v16 + 3);
+  v18 = v16[3];
   switch ( v18 )
   {
     case 37:
     case 9:
-      v37 = *((_DWORD *)v16 + 3);
+      v37 = v16[3];
       v27 = v40;
       LODWORD(v38) = 78;
       DeviceRegProp = CmGetDeviceRegProp(v40, v39, v42, v37, (char *)&v38 + 4, SourceString, &v38, a9);
@@ -131,12 +131,12 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
       {
         goto LABEL_28;
       }
-      if ( HIDWORD(v38) != *((_DWORD *)v16 + 4) )
+      if ( HIDWORD(v38) != v16[4] )
       {
         return (unsigned int)-1073741811;
       }
       *a8 = 16;
-      *a5 = *((_DWORD *)v16 + 2);
+      *a5 = v16[2];
       if ( v11 >= *a8 )
       {
         SourceString[38] = 0;
@@ -163,12 +163,12 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
       {
         goto LABEL_28;
       }
-      if ( HIDWORD(v38) != *((_DWORD *)v16 + 4) )
+      if ( HIDWORD(v38) != v16[4] )
       {
         return (unsigned int)-1073741811;
       }
       *a8 = 1;
-      *a5 = *((_DWORD *)v16 + 2);
+      *a5 = v16[2];
       if ( v11 >= *a8 )
       {
         LOBYTE(v9->Data1) = -(v41 != 0);
@@ -187,11 +187,11 @@ __int64 __fastcall CmGetDeviceMappedPropertyFromRegProp(
   {
     goto LABEL_27;
   }
-  if ( HIDWORD(v38) != *((_DWORD *)v16 + 4) )
+  if ( HIDWORD(v38) != v16[4] )
   {
     return (unsigned int)-1073741811;
   }
-  v25 = *((_DWORD *)v16 + 2);
+  v25 = v16[2];
   *a5 = v25;
   if ( v25 != 18 )
   {

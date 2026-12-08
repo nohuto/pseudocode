@@ -34,7 +34,7 @@ NTSTATUS NtGetContextThread(HANDLE ThreadHandle, PCONTEXT ThreadContext)
     else
     {
       ContextThreadInternal = PspGetContextThreadInternal(
-                                (__int64)Object,
+                                (struct _KTHREAD *)Object,
                                 (__int64)ThreadContext,
                                 PreviousMode,
                                 PreviousMode,

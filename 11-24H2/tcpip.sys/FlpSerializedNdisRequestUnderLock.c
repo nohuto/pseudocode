@@ -21,7 +21,7 @@ __int64 __fastcall FlpSerializedNdisRequestUnderLock(
 {
   _QWORD *v10; // rbx
   __int64 v11; // r8
-  PVOID *v13; // rcx
+  PEX_RUNDOWN_REF_CACHE_AWARE **v13; // rcx
 
   v10 = PplAllocateFromLookasideList((__int64)FlpRequestBlockPool);
   if ( v10 )
@@ -34,21 +34,25 @@ __int64 __fastcall FlpSerializedNdisRequestUnderLock(
         return 3221225558LL;
       }
       *((_DWORD *)Context + 49) |= 0x10u;
-      IoQueueWorkItem(Context[12], FlpSerializedNdisRequestWorkerRoutine, DelayedWorkQueue, Context);
+      IoQueueWorkItem(
+        Context[12],
+        (PIO_WORKITEM_ROUTINE)FlpSerializedNdisRequestWorkerRoutine,
+        DelayedWorkQueue,
+        Context);
     }
     v10[5] = a5;
     v10[6] = a6;
     v10[2] = a2;
     v10[3] = a3;
     v10[4] = a4;
-    v13 = (PVOID *)Context[14];
+    v13 = (PEX_RUNDOWN_REF_CACHE_AWARE **)Context[14];
     if ( *v13 != Context + 13 )
     {
       __fastfail(3u);
     }
     *v10 = Context + 13;
     v10[1] = v13;
-    *v13 = v10;
+    *v13 = (PEX_RUNDOWN_REF_CACHE_AWARE *)v10;
     Context[14] = (PEX_RUNDOWN_REF_CACHE_AWARE)v10;
     return 259LL;
   }

@@ -243,7 +243,7 @@ void __fastcall NtfsCheckpointVolume(
       }
       if ( *(_BYTE *)(a2 + 8417) )
       {
-        NtfsFspCloseInternal(0, a2, 0, 0, 0);
+        NtfsFspCloseInternal(0LL, a2, 0, 0, 0);
       }
     }
     v7 = a4;
@@ -454,7 +454,7 @@ LABEL_70:
         LfsResetUndoTotal(*(_QWORD *)(a2 + 232), 1, -8192);
         if ( a5 )
         {
-          NtfsFlushVolume((_DWORD)Context1);
+          NtfsFlushVolume(Context1, a2, 1u);
           for ( i = NtfsGetFirstRestartTable(a2 + 832); i; i = NtfsGetNextRestartTable(a2 + 832, (__int64)i) )
           {
             NtfsFreeAttributeEntry((__int64)Context1, a2, (__int64)i);
@@ -727,7 +727,7 @@ LABEL_289:
     Context2 = (unsigned __int64)Resource;
     Object[1] = (PVOID)0x7FFFFFFFFFFFFFFFLL;
     *((_QWORD *)&v135 + 1) = &v110;
-    CcGetDirtyPages(*(PVOID *)(a2 + 232), DirtyPageRoutine, Context1, &Context2);
+    CcGetDirtyPages(*(PVOID *)(a2 + 232), (PDIRTY_PAGE_ROUTINE)DirtyPageRoutine, Context1, &Context2);
     QuadPart = Object[1];
     v129 = Object[1];
     if ( (_BYTE)v135 )

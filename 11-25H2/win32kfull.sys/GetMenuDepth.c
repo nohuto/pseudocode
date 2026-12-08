@@ -30,7 +30,7 @@ __int64 __fastcall GetMenuDepth(__int64 a1, int a2)
     if ( *v4 )
     {
       SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v10, *v4);
-      MenuDepth = GetMenuDepth(v10, (unsigned int)(a2 - 1));
+      MenuDepth = GetMenuDepth((__int64)v10, a2 - 1);
       SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v10, v9);
       if ( MenuDepth > v2 )
       {

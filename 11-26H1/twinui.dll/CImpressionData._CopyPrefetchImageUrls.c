@@ -40,7 +40,7 @@ __int64 __fastcall CImpressionData::_CopyPrefetchImageUrls(
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            &v14,
            (__int64)v9,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v4 >= 0 )
     {
       v11 = *((_QWORD *)a2 + 1);

@@ -45,7 +45,7 @@ __int64 __fastcall IommuDeviceDelete(__int64 a1, __int64 a2)
   *(_QWORD *)(a1 + 368) = v7;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 376), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 376));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 376));
   }
   KeAbPostRelease(a1 + 376);
   result = a1 + 360 != v5 ? 0xC0000708 : 0;

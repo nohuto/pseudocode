@@ -189,13 +189,7 @@ NTSTATUS LdrpResGetResourceDirectory(
         {
           v19 = v48;
           v20 = Sizea;
-          v21 = (unsigned int *)LdrpSectionTableFromVirtualAddress(
-                                  (__int64)DllHandle,
-                                  Sizea,
-                                  (__int64)v46,
-                                  0LL,
-                                  v17,
-                                  v48 != 0);
+          v21 = (unsigned int *)LdrpSectionTableFromVirtualAddress((__int64)DllHandle, Sizea, v46, 0LL, v17, v48 != 0);
           if ( !v21 )
           {
             v26 = STATUS_INVALID_IMAGE_FORMAT;

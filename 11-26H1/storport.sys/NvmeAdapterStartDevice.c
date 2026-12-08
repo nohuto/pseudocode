@@ -183,7 +183,7 @@ __int64 __fastcall NvmeAdapterStartDevice(__int64 Context, __int64 a2)
         if ( PoRegisterPowerSettingCallback(
                *(PDEVICE_OBJECT *)(Context + 8),
                &GUID_LOW_POWER_EPOCH,
-               NvmePowerSettingCallback,
+               (PPOWER_SETTING_CALLBACK)NvmePowerSettingCallback,
                (PVOID)Context,
                (PVOID *)(*(_QWORD *)(Context + 160) + 280LL)) >= 0 )
         {
@@ -216,7 +216,7 @@ __int64 __fastcall NvmeAdapterStartDevice(__int64 Context, __int64 a2)
         v23 = PoRegisterPowerSettingCallback(
                 *(PDEVICE_OBJECT *)(Context + 8),
                 &GUID_PDC_IDLE_RESILIENCY_ENGAGED,
-                NvmePowerSettingCallback,
+                (PPOWER_SETTING_CALLBACK)NvmePowerSettingCallback,
                 (PVOID)Context,
                 (PVOID *)(*(_QWORD *)(Context + 160) + 296LL));
         v24 = *(_QWORD *)(Context + 160);
@@ -235,7 +235,7 @@ __int64 __fastcall NvmeAdapterStartDevice(__int64 Context, __int64 a2)
         PoRegisterPowerSettingCallback(
           *(PDEVICE_OBJECT *)(Context + 8),
           &GUID_DISK_MAX_POWER,
-          NvmePowerSettingCallback,
+          (PPOWER_SETTING_CALLBACK)NvmePowerSettingCallback,
           (PVOID)Context,
           (PVOID *)(*(_QWORD *)(Context + 160) + 304LL));
         if ( IoRegisterDeviceInterface(

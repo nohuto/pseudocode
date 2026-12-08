@@ -85,8 +85,8 @@ void __fastcall MiReleasePageFileInfo(__int64 a1, unsigned __int64 a2, char a3)
   unsigned __int64 v5; // rdi
   unsigned __int64 v6; // rdi
   unsigned int v7; // r12d
-  __int64 v8; // rbp
-  __int64 v9; // rbx
+  unsigned __int64 v8; // rbp
+  unsigned __int64 v9; // rbx
   __int64 v10; // rsi
   volatile signed __int32 *v11; // r14
   volatile signed __int32 i; // ecx
@@ -143,7 +143,7 @@ void __fastcall MiReleasePageFileInfo(__int64 a1, unsigned __int64 a2, char a3)
   if ( (a3 & 1) != 0 )
   {
     v50 = 17;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       if ( _interlockedbittestandset(v11, 0x1Fu) )
       {
@@ -357,7 +357,7 @@ LABEL_32:
   v26 = (LONG *)(v10 + 200);
   if ( (a3 & 1) != 0 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *v26 = 0;
     }

@@ -13,7 +13,7 @@ __int64 __fastcall CVolumeStrip::AddVolumeInternalNotification(
 {
   __int64 v4; // [rsp+30h] [rbp+8h] BYREF
 
-  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v4, (__int64)a2);
+  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v4, a2);
   return CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::AddInterface(
            (__int64)this + 80,
            &v4);

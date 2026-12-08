@@ -49,7 +49,7 @@ __int64 __fastcall CmpOpenHiveFile(
   void *v13; // r13
   __int64 v14; // rcx
   int v15; // eax
-  NTSTATUS Status; // ebx
+  signed int Status; // ebx
   int CompleteFileName; // eax
   ULONG CreateDisposition; // edi
   ULONG ShareAccess; // r12d
@@ -68,7 +68,7 @@ __int64 __fastcall CmpOpenHiveFile(
   BOOLEAN CopyOnOpen[6]; // [rsp+62h] [rbp-9Eh] BYREF
   HANDLE FileHandle; // [rsp+68h] [rbp-98h] BYREF
   ULONG FileAttributes; // [rsp+70h] [rbp-90h]
-  PCUNICODE_STRING v36; // [rsp+78h] [rbp-88h]
+  UNICODE_STRING *v36; // [rsp+78h] [rbp-88h]
   ACCESS_MASK DesiredAccess; // [rsp+80h] [rbp-80h]
   SECURITY_IMPERSONATION_LEVEL ImpersonationLevel; // [rsp+84h] [rbp-7Ch] BYREF
   struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+88h] [rbp-78h] BYREF
@@ -218,7 +218,7 @@ __int64 __fastcall CmpOpenHiveFile(
              CreateOptions,
              0LL,
              0);
-  if ( Status == STATUS_ACCESS_DENIED )
+  if ( Status == -1073741790 )
   {
     SetFailureLocation(a10, 1, 35, -1073741790, 64);
     Status = CmpOpenFileWithExtremePrejudice(
@@ -264,12 +264,12 @@ LABEL_46:
   if ( (v10 & 0x22) == 2 )
   {
     Status = ZwFsControlFile(FileHandle, Event[0], 0LL, 0LL, &IoStatusBlock, 0x9004Fu, 0LL, 0, 0LL, 0);
-    if ( Status == STATUS_PENDING )
+    if ( Status == 259 )
     {
       CmSiWaitForSingleEvent((__int64)Event);
       Status = IoStatusBlock.Status;
     }
-    if ( (int)(Status + 0x80000000) >= 0 && Status != STATUS_INVALID_DEVICE_REQUEST )
+    if ( (int)(Status + 0x80000000) >= 0 && Status != -1073741808 )
     {
       v30 = 96;
       goto LABEL_45;
@@ -321,7 +321,7 @@ LABEL_30:
   *v49 = v26;
   *v50 = Information;
 LABEL_31:
-  v12 = (UNICODE_STRING *)v36;
+  v12 = v36;
 LABEL_32:
   if ( DestinationString.Buffer && DestinationString.Buffer != v12->Buffer )
   {

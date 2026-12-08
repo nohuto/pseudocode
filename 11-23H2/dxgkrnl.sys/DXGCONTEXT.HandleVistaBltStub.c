@@ -42,7 +42,7 @@ __int64 __fastcall DXGCONTEXT::HandleVistaBltStub(
 {
   __int64 v8; // r14
   int v11; // ebx
-  __int64 v12; // rcx
+  unsigned __int64 v12; // rcx
   __int64 v13; // rax
   unsigned int v14; // r12d
   unsigned int *v15; // r13

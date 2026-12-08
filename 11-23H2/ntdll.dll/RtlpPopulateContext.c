@@ -10,7 +10,7 @@
  *     RtlpGetChainHead
  */
 
-_QWORD *__fastcall RtlpPopulateContext(_DWORD *a1, __int64 a2, unsigned int a3)
+_QWORD *__fastcall RtlpPopulateContext(PRTL_DYNAMIC_HASH_TABLE a1, __int64 a2, unsigned int a3)
 {
   unsigned int v3; // r9d
   unsigned int v4; // edx
@@ -21,13 +21,13 @@ _QWORD *__fastcall RtlpPopulateContext(_DWORD *a1, __int64 a2, unsigned int a3)
   _QWORD *v9; // rdx
   _QWORD *v10; // rcx
 
-  v3 = (69069 * (a3 >> a1[1]) + 1) & 0xFFFF0000 | ((1103515245 * (a3 >> a1[1]) + 12345) >> 16);
-  v4 = v3 & a1[4];
-  if ( v4 < a1[3] )
+  v3 = (69069 * (a3 >> a1->Shift) + 1) & 0xFFFF0000 | ((1103515245 * (a3 >> a1->Shift) + 12345) >> 16);
+  v4 = v3 & a1->DivisorMask;
+  if ( v4 < a1->Pivot )
   {
-    v4 = v3 & ((2 * a1[4]) | 1);
+    v4 = v3 & ((2 * a1->DivisorMask) | 1);
   }
-  result = (_QWORD *)RtlpGetChainHead((__int64)a1, v4);
+  result = (_QWORD *)RtlpGetChainHead(a1, v4);
   v8 = result;
   v9 = result;
   v10 = (_QWORD *)*result;

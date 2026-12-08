@@ -41,7 +41,7 @@ _QWORD *__fastcall IppDispatchReceivePacketHelper(
   int v17; // eax
   _QWORD *result; // rax
   char v19; // r8
-  __int64 v20; // rsi
+  _QWORD *v20; // rsi
   unsigned int v21; // eax
   char v22; // al
   __int64 v23; // rax
@@ -174,7 +174,7 @@ LABEL_5:
   while ( 1 )
   {
     result = IppPopGenericList(a4);
-    v20 = (__int64)result;
+    v20 = result;
     if ( !result )
     {
       return result;
@@ -182,17 +182,12 @@ LABEL_5:
     v21 = ++v38;
     if ( v19 )
     {
-      v30 = *(const void **)(v20 + 264);
+      v30 = (const void *)v20[33];
       if ( v21 > 1 )
       {
         if ( v35 )
         {
-          v16 = IppFindNextHopInFwdCacheOrRouteTable(
-                  a2,
-                  (__int64 *)a3,
-                  *(void **)(v20 + 264),
-                  *(IN_ADDR **)(v20 + 248),
-                  v12);
+          v16 = IppFindNextHopInFwdCacheOrRouteTable(a2, (__int64 *)a3, (void *)v20[33], (IN_ADDR *)v20[31], v12);
         }
         else if ( v16 )
         {
@@ -211,8 +206,8 @@ LABEL_5:
         v35 = memcmp(*(const void **)(*(_QWORD *)a4 + 264LL), v30, *(unsigned __int16 *)(*(_QWORD *)(a1 + 16) + 6LL)) != 0;
       }
     }
-    *(_QWORD *)(v20 + 216) = v16;
-    *(_DWORD *)(v20 + 256) = v12;
+    v20[27] = v16;
+    *((_DWORD *)v20 + 64) = v12;
     if ( v9 && v9 == v16 )
     {
       v22 = 4;
@@ -221,7 +216,7 @@ LABEL_5:
     {
       v22 = 0;
     }
-    *(_BYTE *)(v20 + 184) = v22 | *(_BYTE *)(v20 + 184) & 0x7B | (v16 != 0 ? 0x80 : 0);
+    *((_BYTE *)v20 + 184) = v22 | v20[23] & 0x7B | (v16 != 0 ? 0x80 : 0);
     if ( v12 != 3 )
     {
       if ( v12 == 4 )
@@ -233,10 +228,10 @@ LABEL_5:
     if ( *(_DWORD *)(a1 + 19696) == 2 )
     {
       ++v10[8];
-      v10[9] += *(unsigned int *)(*(_QWORD *)(*(_QWORD *)(v20 + 8) + 8LL) + 24LL);
+      v10[9] += *(unsigned int *)(*(_QWORD *)(v20[1] + 8LL) + 24LL);
       if ( (*(_BYTE *)(a3 + 394) & 8) != 0 )
       {
-        v29 = IppForwardMulticastPackets((_DWORD *)a3, v20, a7);
+        v29 = IppForwardMulticastPackets((_DWORD *)a3, (__int64)v20, a7);
         if ( !v16 )
         {
           if ( v29 )
@@ -248,13 +243,11 @@ LABEL_5:
 LABEL_12:
       if ( v9 && v9 != v16 )
       {
-        IppReceivePacketForPromiscuousListener(v20, v9, a6);
+        IppReceivePacketForPromiscuousListener((__int64)v20, v9, a6);
       }
       if ( !v16 )
       {
-        if ( (*(_BYTE *)(a3 + 392) & 0x10) != 0
-          && (*(_DWORD *)(*(_QWORD *)(v20 + 8) + 136LL) & 0x40000000) == 0
-          && v12 == 1 )
+        if ( (*(_BYTE *)(a3 + 392) & 0x10) != 0 && (*(_DWORD *)(v20[1] + 136LL) & 0x40000000) == 0 && v12 == 1 )
         {
           ++v10[2];
           v25 = 7;
@@ -274,7 +267,7 @@ LABEL_31:
       {
         if ( (*(_BYTE *)(a2 + 64) & 0x20) != 0 )
         {
-          if ( IppForwardLayer2Packets(a1, a3, *(_QWORD *)(v16 + 8), v20, v16, &v36) )
+          if ( IppForwardLayer2Packets(a1, a3, *(_QWORD *)(v16 + 8), (__int64)v20, v16, &v36) )
           {
             goto LABEL_16;
           }
@@ -282,7 +275,7 @@ LABEL_31:
           v26 = -536854217;
           goto LABEL_31;
         }
-        if ( (*(_DWORD *)(*(_QWORD *)(v20 + 8) + 136LL) & 0x40000000) != 0 || v12 != 1 )
+        if ( (*(_DWORD *)(v20[1] + 136LL) & 0x40000000) != 0 || v12 != 1 )
         {
           v25 = 2;
           v26 = -536854216;
@@ -292,10 +285,10 @@ LABEL_31:
                a1,
                a3,
                *(_QWORD *)(v16 + 8),
-               v20,
+               (__int64)v20,
                v16,
-               *(_BYTE *)(v20 + 312) != 0,
-               (*(_BYTE *)(v20 + 185) & 0x10) != 0,
+               *((_BYTE *)v20 + 312) != 0,
+               (*((_BYTE *)v20 + 185) & 0x10) != 0,
                &v36,
                &v37) )
         {
@@ -311,7 +304,7 @@ LABEL_32:
         goto LABEL_25;
       }
 LABEL_16:
-      IppUpdateMinimumReceivedHopCountFromControl(a1, a3, v20);
+      IppUpdateMinimumReceivedHopCountFromControl(a1, a3, (__int64)v20);
       v23 = a7;
       if ( *(_DWORD *)v16 != 1701736521 )
       {
@@ -332,12 +325,12 @@ LABEL_16:
       v36 = 2;
       v37 = -536854219;
 LABEL_25:
-      if ( !(unsigned int)IppDiscardReceivedPackets(a1, v25, v20, 0LL, 0LL, 3, v26) )
+      if ( !(unsigned int)IppDiscardReceivedPackets(a1, v25, (__int64)v20, 0LL, 0LL, 3, v26) )
       {
-        IppSendErrorForDiscardReason(v27, (int *)a1, v20, v25, 0);
+        IppSendErrorForDiscardReason(v27, (int *)a1, (__int64)v20, v25, 0);
       }
 LABEL_33:
-      IppCompleteAndFreePacketList(v20, 0LL);
+      IppCompleteAndFreePacketList(v20, 0);
     }
   }
 }

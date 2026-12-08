@@ -55,7 +55,7 @@ __int64 __fastcall PortPassThroughExSendAsync(
   a7 = 0LL;
   v10 = 0LL;
   MemoryDescriptorList = 0LL;
-  if ( !IsScsiPassThroughEx((__int64)a2) )
+  if ( !IsScsiPassThroughEx(a2) )
   {
     return PortPassThroughSendAsync(a1, v13, v14, v15, a5, a6, v32, a8);
   }
@@ -75,7 +75,7 @@ __int64 __fastcall PortPassThroughExSendAsync(
         v17 = PortPassThroughExValidate((__int64)a1, a2, a3, a5, a6, Pool2);
         if ( v17 >= 0 )
         {
-          PortPassThroughExGetDataBuffers((__int64)Pool2, (__int64)a2, a3, v33, &a7);
+          PortPassThroughExGetDataBuffers((__int64)Pool2, a2, a3, v33, &a7);
           if ( a3 )
           {
             RequestorMode = a2->RequestorMode;
@@ -136,7 +136,7 @@ __int64 __fastcall PortPassThroughExSendAsync(
             CurrentStackLocation[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))PortpAsyncCompletion;
             CurrentStackLocation[-1].Context = v10;
             CurrentStackLocation[-1].Control = -32;
-            v17 = PortpEnableCancel((__int64)a2, v29);
+            v17 = PortpEnableCancel(a2, v29);
             if ( v17 == 259 )
             {
               ExFreePoolWithTag(Pool2, 'iPlP');

@@ -31,7 +31,7 @@ LABEL_15:
           FeatureConfiguration.VariantPayload = 0;
           v2 = RtlQueryFeatureConfiguration(v1, RtlFeatureConfigurationRuntime, &ChangeStamp, &FeatureConfiguration);
           v3 = 0LL;
-          wil_details_BuildFeatureStateCacheFromQueryResults(v2, (__int64)&FeatureConfiguration, &v3);
+          wil_details_BuildFeatureStateCacheFromQueryResults(v2, &FeatureConfiguration, &v3);
           _InterlockedXor(*i, ((unsigned __int16)v3 ^ (unsigned __int16)**i) & 0xF80);
         }
         for ( i += 7; i < (int **)&wil_details_featureDescriptors_z; ++i )

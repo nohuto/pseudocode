@@ -49,7 +49,16 @@ LABEL_3:
   {
 LABEL_11:
     v10 = 0LL;
-    xxxSendTransformableMessageTimeout(a1, v5, 2, 100, (__int64)&v10, 1, 0);
+    xxxSendTransformableMessageTimeout(
+      (const struct tagTHREADINFO **)a1,
+      v5,
+      0LL,
+      (ULONG_PTR *)a3,
+      2u,
+      0x64u,
+      (unsigned __int64 *)&v10,
+      1u,
+      0);
     goto LABEL_3;
   }
 }

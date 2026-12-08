@@ -88,7 +88,7 @@ void WheaAttemptRowOffline(PFN_NUMBER Page, PMEMORY_DEFECT MemDefect, ULONG Page
     LODWORD(v5) = v22;
     v7 = (__int128 *)v24;
   }
-  WheapCallInUsePageNotificationCallbacks(Page, 0LL, v5, (__int64)Context);
+  WheapCallInUsePageNotificationCallbacks(Page, 0LL, v5, Context);
   for ( i = 0; i < (unsigned int)v5; p_ImmediateSuccess += 24 )
   {
     if ( *(int *)(p_ImmediateSuccess - 9) >= 0 )

@@ -20,7 +20,7 @@ void __fastcall CDragVisualAcc::UpdateBoundingRect(CDragVisualAcc *this)
   __int128 v8; // [rsp+80h] [rbp+37h] BYREF
 
   (*(void (__fastcall **)(_QWORD, __int128 *))(**((_QWORD **)this + 4) + 120LL))(*((_QWORD *)this + 4), &v8);
-  if ( !Geometry::operator==(&v8, (_DWORD *)this + 10) )
+  if ( !Geometry::operator==(&v8, (struct tagRECT *)((char *)this + 40)) )
   {
     pvarg.pRecInfo = 0LL;
     *(_OWORD *)v2 = v8;

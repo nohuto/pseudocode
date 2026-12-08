@@ -54,7 +54,7 @@ void __fastcall ndisSelectiveSuspendInitialize(struct _NDIS_MINIPORT_BLOCK *a1)
           ndisReadNicAutoPowerSaverTimeoutKeywords(a1);
         }
         KeInitializeSpinLock((PKSPIN_LOCK)v4);
-        NdisInitializeTimer((PNDIS_TIMER)((char *)v4 + 16), ndisSSIdleTimerDpc, a1);
+        NdisInitializeTimer((PNDIS_TIMER)((char *)v4 + 16), (PNDIS_TIMER_FUNCTION)ndisSSIdleTimerDpc, a1);
         *((_QWORD *)v4 + 37) = a1;
         *((_QWORD *)v4 + 38) = ndisSSIdleTimerWorkItem;
         *((_QWORD *)v4 + 47) = a1;

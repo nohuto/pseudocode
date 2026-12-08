@@ -33,11 +33,11 @@ __int64 __fastcall ApplyMagInputTransform(POINT *a1, POINT *a2)
     {
       if ( PtInRect(v6 + 1, *a1) )
       {
-        MagnificationTransformPoint((__int128 *)&v7->left, (int *)a1);
+        MagnificationTransformPoint((__int128 *)&v7->left, a1);
       }
       if ( PtInRect(v7 + 1, *a2) )
       {
-        MagnificationTransformPoint((__int128 *)&v7->left, (int *)a2);
+        MagnificationTransformPoint((__int128 *)&v7->left, a2);
       }
     }
   }

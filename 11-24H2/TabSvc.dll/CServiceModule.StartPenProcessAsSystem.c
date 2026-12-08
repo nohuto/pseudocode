@@ -21,7 +21,7 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
         struct CPenSession *a3,
         const struct CPenProcessStartInfo *a4)
 {
-  struct _GUID *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   __int64 v9; // rcx
   __int64 v10; // r8
   __int64 v11; // r9
@@ -39,10 +39,11 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
   int TokenInformation; // [rsp+78h] [rbp+38h] BYREF
 
   v8 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x1Au,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::StartPenProcessAsSystem");
@@ -66,10 +67,11 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
     TokenInformation = *((_DWORD *)a3 + 3);
     if ( v12[14](this) )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_slS(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x1Cu,
           v13,
           "PENSERVICE_CServiceModule::StartPenProcessAsSystem",
@@ -79,9 +81,10 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
     }
     else if ( (a2 == this[76] || a2 == this[77]) && !SetTokenInformation(this[8], TokenSessionId, &TokenInformation, 4u) )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
       {
-        WPP_SF_(*(_QWORD *)&WPP_GLOBAL_Control[1].Data1);
+        WPP_SF_(WPP_GLOBAL_Control->Logger);
       }
       if ( (unsigned int)dword_18004B1C8 > 5 && tlgKeywordOn((__int64)&dword_18004B1C8, 0x4000000LL) )
       {
@@ -98,11 +101,12 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
     }
     else
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         LODWORD(v20) = *((_DWORD *)a3 + 3);
         WPP_SF_sSl(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x1Eu,
           v13,
           "PENSERVICE_CServiceModule::StartPenProcessAsSystem",
@@ -110,10 +114,11 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
           v20);
       }
       CServiceModule::StartPenProcessCore((CServiceModule *)this, a2, a3, this[8], a4);
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x1Fu,
           (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
           "PENSERVICE_CServiceModule::StartPenProcessAsSystem");
@@ -122,10 +127,10 @@ void __fastcall CServiceModule::StartPenProcessAsSystem(
   }
   else
   {
-    if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 4) != 0 )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 4) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&v8[1].Data1,
+        v8->Logger,
         0x1Bu,
         (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
         "PENSERVICE_CServiceModule::StartPenProcessAsSystem");

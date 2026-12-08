@@ -38,8 +38,13 @@ void __fastcall KiUpdateThreadCpuSets(__int64 a1, struct _SINGLE_LIST_ENTRY *a2)
   }
   else
   {
-    v8 = KiAcquireThreadStateLockForWrite(a1, (__int64 *)&v13, &v12, &v11, (volatile signed __int64 **)&v10);
-    v2 = KiComputeThreadAffinity(a1);
+    v8 = KiAcquireThreadStateLockForWrite(
+           (struct _KTHREAD *)a1,
+           (__int64 *)&v13,
+           &v12,
+           &v11,
+           (volatile signed __int64 **)&v10);
+    v2 = KiComputeThreadAffinity((_KTHREAD *)a1);
     v7 = *(_DWORD *)(a1 + 588);
     KiRescheduleThreadAfterAffinityChange(
       a1,

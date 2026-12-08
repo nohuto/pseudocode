@@ -31,7 +31,7 @@ void __fastcall MiDereferenceAnyActiveHugeContext(__int64 a1)
                   + 23024),
       &LockHandle);
     MiDecrementHugeContext((char *)v1, a1);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

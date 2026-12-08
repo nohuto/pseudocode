@@ -108,7 +108,7 @@ LABEL_8:
   *((_DWORD *)v9 + 1) = *(_DWORD *)(a1 + 28);
   *((_DWORD *)v9 + 5) = v22;
   *((_DWORD *)v9 + 4) = v6;
-  NtfsPostSpecial(a1, v20, (__int64 (__fastcall *)(int))&NtfsResolveVolumeAndLogEventSpecial, v9, 17);
+  NtfsPostSpecial(a1, v20, (__int64 (__fastcall *)(int))NtfsResolveVolumeAndLogEventSpecial, v9, 17);
   v9 = 0LL;
   v14 = 1;
 LABEL_19:

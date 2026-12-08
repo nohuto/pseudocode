@@ -20,15 +20,15 @@ __int64 __fastcall CWinRTApplicationView::GetExtendedFramePosition(CWinRTApplica
   int v9; // eax
   CApplicationViewBase *v10; // rcx
   int ExtendedFramePosition; // eax
-  __int64 v12; // rcx
-  __int64 v14; // rcx
-  __int64 v15; // rcx
+  IUnknownVtbl *v12; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
+  IUnknownVtbl *v15; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
-  __int64 v17; // [rsp+50h] [rbp+20h] BYREF
+  struct IUnknown v17; // [rsp+50h] [rbp+20h] BYREF
   HWND v18; // [rsp+60h] [rbp+30h] BYREF
 
   SetRectEmpty(a2);
-  v17 = 0LL;
+  v17.lpVtbl = 0LL;
   v4 = *((_QWORD *)this + 26);
   v5 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v4 + 24LL);
   v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v17);
@@ -41,17 +41,17 @@ __int64 __fastcall CWinRTApplicationView::GetExtendedFramePosition(CWinRTApplica
       248LL,
       (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
       (const char *)(unsigned int)v7);
-    v14 = v17;
-    if ( v17 )
+    lpVtbl = v17.lpVtbl;
+    if ( v17.lpVtbl )
     {
-      v17 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+      v17.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
     }
   }
   else
   {
     v18 = 0LL;
-    v9 = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v17 + 32LL))(v17, &v18);
+    v9 = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v17.lpVtbl->QueryInterface + 4))(v17.lpVtbl, &v18);
     v8 = v9;
     if ( v9 < 0 )
     {
@@ -60,11 +60,11 @@ __int64 __fastcall CWinRTApplicationView::GetExtendedFramePosition(CWinRTApplica
         251LL,
         (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
         (const char *)(unsigned int)v9);
-      v15 = v17;
-      if ( v17 )
+      v15 = v17.lpVtbl;
+      if ( v17.lpVtbl )
       {
-        v17 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+        v17.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))v15->QueryInterface + 2))(v15);
       }
     }
     else
@@ -79,11 +79,11 @@ __int64 __fastcall CWinRTApplicationView::GetExtendedFramePosition(CWinRTApplica
           (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
           (const char *)(unsigned int)ExtendedFramePosition);
       }
-      v12 = v17;
-      if ( v17 )
+      v12 = v17.lpVtbl;
+      if ( v17.lpVtbl )
       {
-        v17 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+        v17.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))v12->QueryInterface + 2))(v12);
       }
     }
   }

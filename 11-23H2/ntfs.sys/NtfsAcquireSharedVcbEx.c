@@ -15,11 +15,9 @@
 
 char __fastcall NtfsAcquireSharedVcbEx(__int64 a1, __int64 a2, char a3)
 {
-  int v4; // edi
   int v5; // esi
   BOOLEAN v6; // bl
 
-  v4 = a1;
   v5 = a3 & 2;
   if ( (a3 & 2) != 0 )
   {
@@ -40,8 +38,7 @@ char __fastcall NtfsAcquireSharedVcbEx(__int64 a1, __int64 a2, char a3)
   }
   if ( !v5 )
   {
-    NtfsRaiseStatusInternal(v4, -1073741608, 0, 0, 1901779LL);
-    JUMPOUT(0x1C0037AEALL);
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 1901779LL);
   }
   return 0;
 }

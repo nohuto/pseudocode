@@ -38,9 +38,9 @@ void __fastcall KiGroupSchedulingQuantumEnd(struct _KPRCB *a1, unsigned __int64 
   unsigned __int16 PrcbLockFlags; // ax
   unsigned int Rank; // r9d
   union _KISOLATION_UNIT_LOCK_HANDLE *v16; // r8
-  __int64 v17; // r13
+  struct _KTHREAD *v17; // r13
   __int64 v18; // rax
-  __int64 v19; // rbx
+  struct _KSCB *v19; // rbx
   _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // rsi
   bool v21; // r14
   char v22; // r15
@@ -70,7 +70,7 @@ void __fastcall KiGroupSchedulingQuantumEnd(struct _KPRCB *a1, unsigned __int64 
   v7 = 0;
   v38 = 0;
   v40 = 0LL;
-  KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 1, a2);
+  KiAcquirePrcbLocksForIsolationUnit(a1, 1, a2);
   if ( SharedUserData.TickCountQuad > a1->GenerationTarget )
   {
     KiGroupSchedulingGenerationEnd(a1, (__int64 *)a2, SharedUserData.TickCountQuad);
@@ -132,12 +132,12 @@ LABEL_12:
         v9 = v9->Parent;
         if ( !v9 )
         {
-          v17 = a3;
+          v17 = (struct _KTHREAD *)a3;
           v40 = p_TracingListEntry;
           v18 = *(_QWORD *)(a3 + 104);
           if ( v18 )
           {
-            v19 = v18 + a1->ScbOffset;
+            v19 = (struct _KSCB *)(v18 + a1->ScbOffset);
           }
           else
           {
@@ -146,12 +146,12 @@ LABEL_12:
           StaticRescheduleContext = a1->StaticRescheduleContext;
           v41.Next = 0LL;
           memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
-          KiStartRescheduleContext((__int64)StaticRescheduleContext, a2, 0LL);
+          KiStartRescheduleContext(StaticRescheduleContext, a2, 0LL);
           if ( !v7 || v42 )
           {
             if ( v43 && v42 && v11 )
             {
-              if ( v11 == (struct _KSCB *)v19 )
+              if ( v11 == v19 )
               {
                 goto LABEL_56;
               }
@@ -163,8 +163,8 @@ LABEL_12:
                 }
                 v11 = v11->Parent;
               }
-              while ( v11 != (struct _KSCB *)v19 );
-              if ( (struct _KSCB *)v19 == v11 || v38 )
+              while ( v11 != v19 );
+              if ( v19 == v11 || v38 )
               {
                 goto LABEL_56;
               }
@@ -172,7 +172,7 @@ LABEL_12:
           }
           else
           {
-            if ( KiIsThreadConstrainedBySchedulingGroup(a3)
+            if ( KiIsThreadConstrainedBySchedulingGroup((struct _KTHREAD *)a3)
               && !KiShouldPreemptionBeDeferred(v26)
               && KiCheckForMaxOverQuotaScb(v19) )
             {
@@ -224,7 +224,7 @@ LABEL_56:
           }
           v21 = 0;
           v22 = KiCommitRescheduleContext(&StaticRescheduleContext->ProcessorCount, a1, 0, &v41);
-          if ( KiIsThreadConstrainedBySchedulingGroup(a3) && KiShouldPreemptionBeDeferred(v23) )
+          if ( KiIsThreadConstrainedBySchedulingGroup((struct _KTHREAD *)a3) && KiShouldPreemptionBeDeferred(v23) )
           {
             v21 = (*(_DWORD *)(a3 + 120) & 0xC00) == 0;
           }
@@ -249,13 +249,13 @@ LABEL_56:
                   v37 = (unsigned int)(v37 + 1);
                 }
                 while ( (unsigned int)v37 < StaticRescheduleContext->ProcessorCount );
-                v17 = a3;
+                v17 = (struct _KTHREAD *)a3;
               }
-              KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+              KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
             }
             if ( v40 )
             {
-              KiProcessScbTracingList((__int64)a1, (_QWORD **)&v40);
+              KiProcessScbTracingList(a1, (_QWORD **)&v40);
             }
             if ( Next )
             {
@@ -265,7 +265,7 @@ LABEL_56:
             {
               KiInsertDeferredPreemptionApc((__int64)a1, v17, 0);
             }
-            KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 1, a2);
+            KiAcquirePrcbLocksForIsolationUnit(a1, 1, a2);
           }
           return;
         }

@@ -16,7 +16,7 @@ struct wil::details::IFailureCallback *__fastcall tip2::start_and_watch_errors<t
         struct wil::details::IFailureCallback *a1)
 {
   volatile signed __int32 **v2; // rax
-  __int128 v4; // [rsp+20h] [rbp-18h] BYREF
+  GUID v4; // [rsp+20h] [rbp-18h] BYREF
   LPVOID pv; // [rsp+40h] [rbp+8h] BYREF
 
   pv = 0LL;

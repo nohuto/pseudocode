@@ -12,7 +12,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         __int64 *a3)
 {
   return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-           a1 - 32,
-           a2,
+           (struct IUnknown *)(a1 - 32),
+           (GUID *)a2,
            a3);
 }

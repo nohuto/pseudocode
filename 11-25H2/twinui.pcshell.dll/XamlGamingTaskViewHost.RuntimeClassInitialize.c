@@ -55,7 +55,7 @@ __int64 __fastcall XamlGamingTaskViewHost::RuntimeClassInitialize(
   __int64 v16; // rax
   int v17; // eax
   __int64 *v18; // rax
-  __int64 *v19; // rax
+  HSTRING_HEADER *v19; // rax
   char *v20; // rsi
   __int64 v21; // rcx
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v22; // rax
@@ -117,13 +117,13 @@ __int64 __fastcall XamlGamingTaskViewHost::RuntimeClassInitialize(
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)this + 11, *((_QWORD *)a2 + 5));
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 67,
-    *((_QWORD *)a2 + 3));
+    *((IUnknown **)a2 + 3));
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 68,
-    *((_QWORD *)a2 + 4));
+    *((IUnknown **)a2 + 4));
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 69,
-    *((_QWORD *)a2 + 8));
+    *((IUnknown **)a2 + 8));
   v8 = (__int64 **)((char *)this + 560);
   wil::com_ptr_t<IMMNotificationClient,wil::err_exception_policy>::reset((__int64 *)this + 70);
   v13 = (CWin32ApplicationView *)Windows::Internal::Shell::Multitasking::Desktop::DesktopThumbnailDevice::DesktopThumbnailDevice(
@@ -163,13 +163,13 @@ __int64 __fastcall XamlGamingTaskViewHost::RuntimeClassInitialize(
   v18 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
                      (winrt *)&v41,
                      v39);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 76, v18);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 76, v18);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v41);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60761441>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60761441>::GetImpl'::`2'::impl) )
   {
-    v19 = std::make_shared<UnderlayInstance,>(&v33);
+    v19 = (HSTRING_HEADER *)std::make_shared<UnderlayInstance,>(&v33);
     v20 = (char *)this + 152;
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)this + 19, v19);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)((char *)this + 152), v19);
     if ( v34 )
     {
       std::_Ref_count_base::_Decref(v34);

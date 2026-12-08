@@ -64,11 +64,11 @@ __int64 __fastcall EtwpCovSampCaptureContextStart(_DWORD *a1)
     memset_0(Pool2, 0, 0x540uLL);
     v1[1] = (PVOID)-1LL;
     KeInitializeEvent((PRKEVENT)(v1 + 130), NotificationEvent, 0);
-    KeInitializeDpc((PRKDPC)(v1 + 122), EtwpCovSampCaptureRebalanceDpc, v1);
+    KeInitializeDpc((PRKDPC)(v1 + 122), (PKDEFERRED_ROUTINE)EtwpCovSampCaptureRebalanceDpc, v1);
     InitializeSListHead((PSLIST_HEADER)v1 + 67);
     KeInitializeEvent((PRKEVENT)v1 + 46, NotificationEvent, 0);
     KeInitializeDpc((PRKDPC)(v1 + 141), (PKDEFERRED_ROUTINE)EtwpCovSampCaptureQueueDpc, v1);
-    KeInitializeDpc((PRKDPC)(v1 + 149), EtwpCovSampCaptureCleanupDpc, v1);
+    KeInitializeDpc((PRKDPC)(v1 + 149), (PKDEFERRED_ROUTINE)EtwpCovSampCaptureCleanupDpc, v1);
     KeInitializeEvent((PRKEVENT)(v1 + 157), NotificationEvent, 0);
     *((_DWORD *)v1 + 323) = (*a1 >> 11) & 1;
     qword_140F03D28 = (__int64)v1;

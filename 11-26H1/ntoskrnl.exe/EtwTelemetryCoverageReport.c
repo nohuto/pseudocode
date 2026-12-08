@@ -124,7 +124,13 @@ LABEL_38:
       LODWORD(v24) = (_DWORD)v4;
       v37 = 4LL;
       tlgCreate1Sz_char((__int64)v38, v17);
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E090E8, &dword_140057514, 0LL, 0LL, 9, v25);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140E090E8,
+        (unsigned __int8 *)&dword_140057514,
+        0LL,
+        0LL,
+        9u,
+        (PEVENT_DATA_DESCRIPTOR)v25);
     }
     return v10;
   }

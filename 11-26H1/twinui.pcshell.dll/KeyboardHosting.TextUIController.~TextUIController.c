@@ -19,7 +19,7 @@
 
 void __fastcall KeyboardHosting::TextUIController::~TextUIController(KeyboardHosting::TextUIController *this)
 {
-  __int64 v2; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v2; // [rsp+30h] [rbp+8h] BYREF
 
   *(_QWORD *)this = &KeyboardHosting::TextUIController::`vftable';
   *((_QWORD *)this + 1) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,Microsoft::WRL::FtmBase,IApplicationFrameEventHandler,IImmersiveLayoutChanges,ILightDismissNotification,IDWMStoryboardListener>::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,IWeakReferenceSource,IApplicationFrameEventHandler,IImmersiveLayoutChanges,ILightDismissNotification,IDWMStoryboardListener>>'};
@@ -31,7 +31,7 @@ void __fastcall KeyboardHosting::TextUIController::~TextUIController(KeyboardHos
   KeyboardHosting::TextUIController::Unregister(this);
   KeyboardHosting::TextUIController::Shutdown(this);
   wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 69);
-  v2 = 0LL;
+  v2.lpVtbl = 0LL;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 70, &v2);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v2);
   wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 76);

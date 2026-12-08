@@ -32,7 +32,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ProviderActivat
   volatile signed __int32 *v12; // rcx
   _DWORD *v13; // rax
   volatile signed __int32 *v14; // rcx
-  volatile signed __int32 *v15; // [rsp+20h] [rbp-30h] BYREF
+  struct IUnknown v15; // [rsp+20h] [rbp-30h] BYREF
   winrt::Windows::Internal::Shell::implementation::ProviderActivator *v16; // [rsp+28h] [rbp-28h] BYREF
   volatile signed __int32 *v17; // [rsp+30h] [rbp-20h] BYREF
   __int64 v18[3]; // [rsp+38h] [rbp-18h] BYREF
@@ -87,7 +87,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ProviderActivat
     &v20,
     (__int64 *)&v19);
   winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v19);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v15);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
   winrt::event_revoker<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::~event_revoker<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>(v18);
 }

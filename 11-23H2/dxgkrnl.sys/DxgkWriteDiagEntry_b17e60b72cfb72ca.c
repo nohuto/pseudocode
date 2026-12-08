@@ -57,8 +57,9 @@ __int64 __fastcall DxgkWriteDiagEntry(struct _DXGK_DIAG_HEADER *a1, __int64 a2)
   __int64 v6; // rcx
   struct DXGGLOBAL *Global; // rsi
   __int64 CurrentProcess; // rax
-  int v9; // ebx
-  DXGDIAGNOSTICS *v10; // rcx
+  __int64 v9; // rcx
+  int v10; // ebx
+  DXGDIAGNOSTICS *v11; // rcx
 
   v2 = (_DWORD *)((char *)a1 + 4);
   if ( !a1 || !*v2 )
@@ -84,7 +85,8 @@ __int64 __fastcall DxgkWriteDiagEntry(struct _DXGK_DIAG_HEADER *a1, __int64 a2)
       *((_OWORD *)a1 + 1) = *(_OWORD *)PsGetProcessImageFileName(CurrentProcess);
       if ( a2 == 0x200000000LL )
       {
-        a2 = *(unsigned int *)(*((_QWORD *)DXGGLOBAL::GetGlobal() + 118) + 144LL);
+        v9 = *((_QWORD *)DXGGLOBAL::GetGlobal() + 118);
+        a2 = *(unsigned int *)(v9 + 144);
         if ( a2 == 0xFFFFFFFFLL )
         {
           a2 = 0x100000000LL;
@@ -93,19 +95,19 @@ __int64 __fastcall DxgkWriteDiagEntry(struct _DXGK_DIAG_HEADER *a1, __int64 a2)
       if ( a2 == 0x100000000LL )
       {
         *((_DWORD *)a1 + 9) |= 0x80000000;
-        v9 = *((_DWORD *)a1 + 9) ^ (*((_DWORD *)a1 + 9) ^ PsGetCurrentProcessSessionId()) & 0x7FFFFFFF;
+        v10 = *((_DWORD *)a1 + 9) ^ (*((_DWORD *)a1 + 9) ^ PsGetCurrentProcessSessionId(v9)) & 0x7FFFFFFF;
       }
       else
       {
-        v9 = a2 & 0x7FFFFFFF;
+        v10 = a2 & 0x7FFFFFFF;
       }
-      *((_DWORD *)a1 + 9) = v9;
+      *((_DWORD *)a1 + 9) = v10;
       *((_DWORD *)a1 + 8) = (unsigned int)PsGetCurrentThreadId();
       *((_QWORD *)a1 + 1) = SharedUserData.TickCountQuad * KeQueryTimeIncrement();
-      v10 = (DXGDIAGNOSTICS *)*((_QWORD *)Global + 116);
-      if ( v10 )
+      v11 = (DXGDIAGNOSTICS *)*((_QWORD *)Global + 116);
+      if ( v11 )
       {
-        return DXGDIAGNOSTICS::WriteDiagnosticEntry(v10, a1);
+        return DXGDIAGNOSTICS::WriteDiagnosticEntry(v11, a1);
       }
       WdLogSingleEntry2(2LL, (__int64)a1, (__int64)Global);
       DxgkLogInternalTriageEvent(

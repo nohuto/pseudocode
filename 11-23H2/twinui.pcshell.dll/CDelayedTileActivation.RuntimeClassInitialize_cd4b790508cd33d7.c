@@ -22,23 +22,24 @@ __int64 __fastcall CDelayedTileActivation::RuntimeClassInitialize(
         char *a3,
         char *a4,
         IUnknown *punk,
-        int a6)
+        int a6,
+        __int64 a7)
 {
   int ViewValueSetFromSite; // ebx
-  __int64 v10; // rdx
-  IUnknown *v12; // rsi
-  IUnknown *v13; // rax
+  __int64 v11; // rdx
+  IUnknown *v13; // rsi
+  IUnknown *v14; // rax
   HRESULT Window; // ebx
-  struct Windows::Foundation::Collections::IPropertySet **v15; // r8
-  struct _GUID *v16; // rdx
-  int v17; // eax
+  struct Windows::Foundation::Collections::IPropertySet **v16; // r8
+  struct _GUID *v17; // rdx
   int v18; // eax
-  void *v19; // [rsp+20h] [rbp-20h] BYREF
+  int v19; // eax
+  void *v20; // [rsp+20h] [rbp-20h] BYREF
   void *ppvOut; // [rsp+28h] [rbp-18h] BYREF
-  __int64 v21; // [rsp+30h] [rbp-10h] BYREF
+  __int64 v22; // [rsp+30h] [rbp-10h] BYREF
   HWND phwnd; // [rsp+38h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
-  IUnknown *v24; // [rsp+60h] [rbp+20h] BYREF
+  IUnknown *v25; // [rsp+60h] [rbp+20h] BYREF
 
   ViewValueSetFromSite = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                            a1 + 56,
@@ -46,11 +47,11 @@ __int64 __fastcall CDelayedTileActivation::RuntimeClassInitialize(
                            0xFFFFFFFFFFFFFFFFuLL);
   if ( ViewValueSetFromSite < 0 )
   {
-    v10 = 207LL;
+    v11 = 207LL;
 LABEL_3:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v10,
+      v11,
       (__int64)"pcshell\\twinui\\apppositioner\\lib\\delayedappactivation.cpp",
       (const char *)(unsigned int)ViewValueSetFromSite);
     return (unsigned int)ViewValueSetFromSite;
@@ -61,7 +62,7 @@ LABEL_3:
                            0xFFFFFFFFFFFFFFFFuLL);
   if ( ViewValueSetFromSite < 0 )
   {
-    v10 = 208LL;
+    v11 = 208LL;
     goto LABEL_3;
   }
   ViewValueSetFromSite = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
@@ -70,59 +71,59 @@ LABEL_3:
                            0xFFFFFFFFFFFFFFFFuLL);
   if ( ViewValueSetFromSite < 0 )
   {
-    v10 = 209LL;
+    v11 = 209LL;
     goto LABEL_3;
   }
   phwnd = 0LL;
-  v12 = punk;
   v13 = punk;
-  v24 = punk;
-  v21 = 0LL;
+  v14 = punk;
+  v25 = punk;
+  v22 = 0LL;
   do
   {
-    Window = IUnknown_GetWindow(v13, &phwnd);
-    if ( Window < 0 && IUnknown_GetSite(v24, &GUID_00000000_0000_0000_c000_000000000046, (void **)&v24) >= 0 )
+    Window = IUnknown_GetWindow(v14, &phwnd);
+    if ( Window < 0 && IUnknown_GetSite(v25, &GUID_00000000_0000_0000_c000_000000000046, (void **)&v25) >= 0 )
     {
-      Microsoft::WRL::ComPtr<IUnknown>::Attach(&v21, (__int64)v24);
+      Microsoft::WRL::ComPtr<IUnknown>::Attach(&v22, (__int64)v25);
     }
-    v13 = v24;
+    v14 = v25;
   }
-  while ( v24 && Window < 0 );
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
+  while ( v25 && Window < 0 );
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v22);
   *(_QWORD *)(a1 + 136) = phwnd;
   *(_DWORD *)(a1 + 48) = a6;
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)(a1 + 128));
-  ViewValueSetFromSite = ViewSizePreferenceHelpers::GetViewValueSetFromSite(v12, (struct IUnknown *)(a1 + 128), v15);
+  ViewValueSetFromSite = ViewSizePreferenceHelpers::GetViewValueSetFromSite(v13, (struct IUnknown *)(a1 + 128), v16);
   if ( ViewValueSetFromSite < 0 )
   {
-    v10 = 224LL;
+    v11 = 224LL;
     goto LABEL_3;
   }
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&ppvOut);
-  if ( IUnknown_QueryService(v12, &IID_IAppActivationUIInfo, &GUID_abad189d_9fa3_4278_b3ca_8ca448a88dcb, &ppvOut) >= 0 )
+  if ( IUnknown_QueryService(v13, &IID_IAppActivationUIInfo, &GUID_abad189d_9fa3_4278_b3ca_8ca448a88dcb, &ppvOut) >= 0 )
   {
-    LODWORD(v24) = 5;
-    if ( (*(int (__fastcall **)(void *, IUnknown **))(*(_QWORD *)ppvOut + 40LL))(ppvOut, &v24) >= 0 )
+    LODWORD(v25) = 5;
+    if ( (*(int (__fastcall **)(void *, IUnknown **))(*(_QWORD *)ppvOut + 40LL))(ppvOut, &v25) >= 0 )
     {
-      BYTE4(v24) = 1;
-      *(_QWORD *)(a1 + 152) = v24;
+      BYTE4(v25) = 1;
+      *(_QWORD *)(a1 + 152) = v25;
     }
   }
-  v19 = 0LL;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v19);
+  v20 = 0LL;
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v20);
   if ( IUnknown_QueryService(
-         v12,
+         v13,
          &GUID_23710692_92e0_4a33_a781_a81596a4cd7d,
          &GUID_23710692_92e0_4a33_a781_a81596a4cd7d,
-         &v19) >= 0 )
+         &v20) >= 0 )
   {
-    v17 = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v19 + 24LL))(v19);
-    if ( v17 >= 0 )
+    v18 = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v20 + 24LL))(v20);
+    if ( v18 >= 0 )
     {
-      LOBYTE(v24) = v17 == 0;
-      BYTE1(v24) = 1;
-      *(_WORD *)(a1 + 148) = (_WORD)v24;
+      LOBYTE(v25) = v18 == 0;
+      BYTE1(v25) = 1;
+      *(_WORD *)(a1 + 148) = (_WORD)v25;
     }
     else
     {
@@ -130,20 +131,20 @@ LABEL_3:
         retaddr,
         246LL,
         (__int64)"pcshell\\twinui\\apppositioner\\lib\\delayedappactivation.cpp",
-        (const char *)(unsigned int)v17);
+        (const char *)(unsigned int)v18);
     }
-    v18 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)v19 + 32LL))(v19, a1 + 144);
-    if ( v18 < 0 )
+    v19 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)v20 + 32LL))(v20, a1 + 144);
+    if ( v19 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         252LL,
         (__int64)"pcshell\\twinui\\apppositioner\\lib\\delayedappactivation.cpp",
-        (const char *)(unsigned int)v18);
+        (const char *)(unsigned int)v19);
     }
   }
-  *(_BYTE *)(a1 + 160) = (int)IUnknown_ServiceExists(v12, v16) >= 0;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v19);
+  *(_BYTE *)(a1 + 160) = (int)IUnknown_ServiceExists(v13, v17) >= 0;
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v20);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&ppvOut);
   return 0LL;
 }

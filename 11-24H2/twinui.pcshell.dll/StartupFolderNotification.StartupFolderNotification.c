@@ -32,7 +32,7 @@ void **__fastcall StartupFolderNotification::StartupFolderNotification(
 
   Src[1] = a1;
   v16[4] = a5;
-  v9 = (char *)std::wstring::wstring((__int64)v16, (__int64)a5);
+  v9 = (char *)std::wstring::wstring((__int64)v16, (_RTL_CRITICAL_SECTION *)a5);
   StartupNotification::StartupNotification((__int64)a1, v9, v10);
   *a1 = &StartupFolderNotification::`vftable';
   *((_OWORD *)a1 + 4) = 0LL;

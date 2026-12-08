@@ -15,7 +15,7 @@ CAudioSessionManagerProxy *__fastcall CAudioSessionManagerProxy::`scalar deletin
   wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)this + 1);
   if ( *(_QWORD *)this )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(*(volatile signed __int32 **)this);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(*(LPCRITICAL_SECTION *)this);
   }
   operator delete(this);
   return this;

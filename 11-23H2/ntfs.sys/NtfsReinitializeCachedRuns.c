@@ -14,7 +14,7 @@ __int64 __fastcall NtfsReinitializeCachedRuns(__int64 a1, __int64 a2, unsigned _
   __int64 v6; // r14
   __int16 CachedBinIndex; // ax
   __int16 v8; // di
-  unsigned __int16 v9; // r9
+  __int64 v9; // r9
   __int64 v10; // rcx
   __int64 v11; // rcx
   __int64 result; // rax
@@ -64,7 +64,7 @@ __int64 __fastcall NtfsReinitializeCachedRuns(__int64 a1, __int64 a2, unsigned _
     }
   }
   memset(*(void **)(a2 + 24), 0, 2LL * *(unsigned __int16 *)(a2 + 68));
-  v9 = *(_WORD *)(a2 + 60) - 1;
+  v9 = (unsigned __int16)(*(_WORD *)(a2 + 60) - 1);
   *(_DWORD *)(a2 + 64) = 0;
   NtfsAddDelWindow(v10, (_QWORD *)a2, 0, v9, 1);
   NtfsAddDelWindow(v11, (_QWORD *)a2, 0, *(_WORD *)(a2 + 60) - 1, 0);

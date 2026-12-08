@@ -203,7 +203,7 @@ LABEL_71:
         }
         CcInsertIntoDirtySharedCacheMapList(a1);
         CcScheduleLazyWriteScan(v76, v97, 0, 0);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -220,7 +220,7 @@ LABEL_71:
             SchedulerAssist[5] &= v82;
             if ( v55 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -262,7 +262,7 @@ LABEL_71:
       _disable();
       AbEntrySummary = CurrentThread->AbEntrySummary;
       if ( CurrentThread->AbEntrySummary
-        || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(SchedulerSubNode, (__int64)CurrentThread)) != 0 )
+        || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(SchedulerSubNode, CurrentThread)) != 0 )
       {
         _BitScanForward(&v21, AbEntrySummary);
         v95 = v21;
@@ -281,7 +281,7 @@ LABEL_71:
           while ( v59 != v58 );
           if ( (v58 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v22);
+            KiRemoveSystemWorkPriorityKick((__int64)v22);
           }
         }
         _enable();
@@ -301,7 +301,7 @@ LABEL_71:
       __writecr8(1uLL);
       if ( !_interlockedbittestandreset((volatile signed __int32 *)v19, 0) )
       {
-        ExpAcquireFastMutexContended(a1 + 288, (__int64 *)v4);
+        ExpAcquireFastMutexContended((_FAST_MUTEX *)(a1 + 288), (__int64 *)v4);
       }
       if ( v4 )
       {
@@ -484,7 +484,7 @@ LABEL_27:
       v60[5] |= v61;
     }
     LockHandle.OldIrql = v35;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
     {
       KiAcquireQueuedSpinLockInstrumented((__int64)&LockHandle, v34);
     }
@@ -493,7 +493,7 @@ LABEL_27:
       v36 = (_QWORD *)_InterlockedExchange64(v34, (__int64)&LockHandle);
       if ( v36 )
       {
-        KxWaitForLockOwnerShip((__int64)&LockHandle, v36);
+        KxWaitForLockOwnerShip(&LockHandle, v36);
       }
     }
     if ( *(_DWORD *)(a1 + 112) || (*(_DWORD *)(a1 + 152) & 2) != 0 )
@@ -603,9 +603,9 @@ LABEL_27:
     {
       CcAdjustWriteBehindThreadPoolIfNeeded(v43, 0);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
-      KiReleaseQueuedSpinLockInstrumented((__int64 *)&LockHandle, retaddr);
+      KiReleaseQueuedSpinLockInstrumented(&LockHandle, retaddr);
       goto LABEL_66;
     }
     _m_prefetchw(&LockHandle);
@@ -620,7 +620,7 @@ LABEL_27:
       {
         goto LABEL_66;
       }
-      v51 = KxWaitForLockChainValid((__int64 *)&LockHandle);
+      v51 = KxWaitForLockChainValid(&LockHandle);
     }
     LockHandle.LockQueue.Next = 0LL;
     SchedulerSubNode = (__int64)LockHandle.LockQueue.Lock;
@@ -649,7 +649,7 @@ LABEL_66:
         v74[5] &= v75;
         if ( v55 )
         {
-          KiRemoveSystemWorkPriorityKick(v73);
+          KiRemoveSystemWorkPriorityKick((__int64)v73);
         }
       }
     }
@@ -691,7 +691,7 @@ LABEL_163:
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v98 + 768), &LockHandle);
     *(_DWORD *)(a1 + 152) |= 0x20000u;
-    LODWORD(InitializeMbcb) = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    LODWORD(InitializeMbcb) = (unsigned int)KxReleaseQueuedSpinLock(&LockHandle);
     v83 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -708,7 +708,7 @@ LABEL_163:
         v85[5] &= (unsigned int)InitializeMbcb;
         if ( v55 )
         {
-          LODWORD(InitializeMbcb) = KiRemoveSystemWorkPriorityKick(v84);
+          KiRemoveSystemWorkPriorityKick((__int64)v84);
         }
       }
     }
@@ -737,7 +737,7 @@ LABEL_73:
         v89[5] &= v88;
         if ( v55 )
         {
-          KiRemoveSystemWorkPriorityKick(v87);
+          KiRemoveSystemWorkPriorityKick((__int64)v87);
         }
       }
     }

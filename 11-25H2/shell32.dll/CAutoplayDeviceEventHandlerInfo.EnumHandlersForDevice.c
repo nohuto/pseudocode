@@ -147,7 +147,7 @@ __int64 __fastcall CAutoplayDeviceEventHandlerInfo::EnumHandlersForDevice(
                                             &v35);
                       if ( PromptHandlerList >= 0 )
                       {
-                        PromptHandlerList = (*(__int64 (__fastcall **)(_QWORD, CAutoplayDeviceHandler *))(*(_QWORD *)*a7 + 48LL))(
+                        PromptHandlerList = (*(__int64 (__fastcall **)(struct IAutoplayHandlerList *, CAutoplayDeviceHandler *))(*(_QWORD *)*a7 + 48LL))(
                                               *a7,
                                               v35);
                       }

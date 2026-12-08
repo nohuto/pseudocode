@@ -58,7 +58,7 @@ __int64 __fastcall PfSnOpenVolumesForPrefetch(__int64 *a1, _DWORD *a2)
   __int64 *v39; // rax
   __int128 v40; // xmm0
   __int128 v41; // xmm1
-  __int64 *v42; // rax
+  __int64 **v42; // rax
   __int64 *v43; // r9
   __int64 v44; // rdx
   __int64 *v45; // [rsp+40h] [rbp-99h] BYREF
@@ -266,15 +266,15 @@ LABEL_57:
                 *(_OWORD *)(v29 + 64) = v40;
                 v51.m256i_i64[0] = 0LL;
                 *(_OWORD *)(v29 + 80) = v41;
-                v42 = (__int64 *)a1[6];
+                v42 = (__int64 **)a1[6];
                 *(_OWORD *)&v51.m256i_u64[1] = 0LL;
-                if ( (__int64 *)*v42 != a1 + 5 )
+                if ( *v42 != a1 + 5 )
                 {
                   goto LABEL_28;
                 }
                 *(_QWORD *)v29 = a1 + 5;
                 *(_QWORD *)(v29 + 8) = v42;
-                *v42 = v29;
+                *v42 = (__int64 *)v29;
                 v33 = EventHandle;
                 a1[6] = v29;
                 v34 = PfSnVolumeCheckSeekPenalty((HANDLE *)(v29 + 32), v33);

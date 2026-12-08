@@ -36,7 +36,7 @@ bool __fastcall winrt::impl::promise_base_std::experimental::coroutine_traits_wi
     LODWORD(v6) = 1;
     *(_DWORD *)(v2 + 96) = 1;
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v5, (__int64 *)(v2 + 80));
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v5, (struct IUnknown *)(v2 + 80));
   ReleaseSRWLockExclusive_0((PSRWLOCK)(v2 + 72));
   if ( v5 )
   {

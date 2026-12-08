@@ -21,7 +21,6 @@ void __fastcall IopDereferenceVpbAndFree(__int64 a1)
   volatile __int64 *v6; // r8
   _QWORD *v7; // rdx
   bool v8; // zf
-  __int64 v9; // rdx
 
   v2 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
@@ -53,8 +52,7 @@ void __fastcall IopDereferenceVpbAndFree(__int64 a1)
   KeReleaseInStackQueuedSpinLockFromDpcLevel((PKLOCK_QUEUE_HANDLE)KeGetPcr()->NtTib.ArbitraryUserPointer + 6);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v9) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   if ( v2 )

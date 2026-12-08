@@ -24,10 +24,10 @@
 
 __int64 __fastcall xxxRedrawWindow(struct tagWND *a1, __int64 a2, __int64 a3, int a4)
 {
-  int *v6; // rsi
+  _DWORD *v6; // rsi
   struct tagWND *v7; // rbx
   _QWORD *CurrentThreadWin32Thread; // rax
-  struct tagWND *i; // rcx
+  __int64 *i; // rcx
   char v10; // al
   __int64 v11; // rax
   __int64 v12; // rdx
@@ -55,7 +55,7 @@ __int64 __fastcall xxxRedrawWindow(struct tagWND *a1, __int64 a2, __int64 a3, in
   ULONG_PTR BugCheckParameter4; // [rsp+20h] [rbp-28h]
   ULONG_PTR BugCheckParameter3[3]; // [rsp+30h] [rbp-18h] BYREF
 
-  v6 = (int *)a2;
+  v6 = (_DWORD *)a2;
   v7 = a1;
   if ( !a1 )
   {
@@ -66,11 +66,11 @@ __int64 __fastcall xxxRedrawWindow(struct tagWND *a1, __int64 a2, __int64 a3, in
     }
     v7 = *(struct tagWND **)(*(_QWORD *)(CurrentThreadWin32Thread[61] + 8LL) + 24LL);
   }
-  for ( i = v7; i; i = (struct tagWND *)*((_QWORD *)i + 13) )
+  for ( i = (__int64 *)v7; i; i = (__int64 *)i[13] )
   {
-    a2 = *((_QWORD *)i + 5);
+    a2 = i[5];
     v10 = *(_BYTE *)(a2 + 31);
-    if ( (v10 & 0x10) == 0 || (v10 & 0x20) != 0 && i != v7 )
+    if ( (v10 & 0x10) == 0 || (v10 & 0x20) != 0 && i != (__int64 *)v7 )
     {
       return 1LL;
     }

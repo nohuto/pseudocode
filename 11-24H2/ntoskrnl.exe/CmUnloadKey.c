@@ -178,7 +178,7 @@ LABEL_38:
           (__int64)&v35,
           0LL,
           0,
-          (__int64)CmKeyObjectType,
+          (POBJECT_TYPE)CmKeyObjectType,
           0,
           (__int64)v42,
           (PADAPTER_OBJECT *)&Object);

@@ -57,9 +57,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   void *v28[4]; // [rsp+D0h] [rbp-38h] BYREF
   volatile signed __int32 *v29; // [rsp+F0h] [rbp-18h] BYREF
   void *v30[4]; // [rsp+F8h] [rbp-10h] BYREF
-  void *v31[4]; // [rsp+118h] [rbp+10h] BYREF
-  void *v32[4]; // [rsp+138h] [rbp+30h] BYREF
-  void *v33[4]; // [rsp+158h] [rbp+50h] BYREF
+  _RTL_CRITICAL_SECTION v31; // [rsp+118h] [rbp+10h] BYREF
+  void *v32[4]; // [rsp+158h] [rbp+50h] BYREF
   WCHAR Name[256]; // [rsp+178h] [rbp+70h] BYREF
 
   v2 = (char *)&unk_180940FA0;
@@ -80,11 +79,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       {
         v4 = L"HKCU";
       }
-      std::wstring::wstring((char **)v32, v4);
+      std::wstring::wstring((char **)&v31.SpinCount, v4);
       v5 = (_WORD *)*((_QWORD *)v2 + 1);
-      v6 = std::operator+<unsigned short>((char *)v33, v32, L"\\");
+      v6 = std::operator+<unsigned short>((char *)v32, &v31.SpinCount, L"\\");
       std::operator+<unsigned short>((__int64)v28, v6, v5);
-      std::wstring::_Tidy_deallocate(v33);
+      std::wstring::_Tidy_deallocate(v32);
       for ( i = 0; i < cSubKeys[0]; ++i )
       {
         ftLastWriteTime = 0LL;
@@ -94,7 +93,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         {
           winrt::Windows::Internal::Shell::implementation::AppBackupListener::TryGetWin32Version(
             v8,
-            (char **)v31,
+            (char **)&v31,
             &hKey,
             v9,
             Name);
@@ -134,7 +133,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
           v14 = (volatile signed __int32 *)winrt::impl::duplicate_hstring((winrt::impl *)v13, v10);
           v22 = 0LL;
           v29 = v14;
-          std::wstring::wstring((__int64)v30, (__int64)v31);
+          std::wstring::wstring((__int64)v30, &v31);
           std::_Hash<std::_Umap_traits<winrt::hstring,std::wstring,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,std::wstring>>,0>>::emplace<std::pair<winrt::hstring const,std::wstring>>(
             (_QWORD *)(v11 + 48),
             (__int64)v26,
@@ -143,7 +142,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
           winrt::handle_type<winrt::impl::hstring_traits>::close(&v29);
           winrt::handle_type<winrt::impl::hstring_traits>::close(&v22);
           winrt::handle_type<winrt::impl::hstring_traits>::close(&v23);
-          std::wstring::_Tidy_deallocate(v31);
+          std::wstring::_Tidy_deallocate((void **)&v31.DebugInfo);
         }
       }
       v15 = *(_QWORD *)winrt::clock::now(&v24) - 116444736000000000LL;
@@ -153,7 +152,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
                                v28)
                 + 48LL) = v15 / 10000000;
       std::wstring::_Tidy_deallocate(v28);
-      std::wstring::_Tidy_deallocate(v32);
+      std::wstring::_Tidy_deallocate((void **)&v31.SpinCount);
     }
     if ( hKey )
     {

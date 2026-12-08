@@ -73,7 +73,7 @@ void __fastcall NtfsPerformSurpriseRemoval(__int64 a1, __int64 a2)
       v15 = 0LL;
     }
     NtfsFillVcbVolumeGuid(a1);
-    NtfsRepairGetVolumeId(a1, a2, 0, (__int64)&UnicodeString, v13);
+    NtfsRepairGetVolumeId(a1, a2, 0, &UnicodeString, v13);
     if ( (Microsoft_Windows_NtfsEnableBits & 0x4000000) != 0 )
     {
       McTemplateK0phzr1jhzr4hzr6_EtwWriteTransfer(

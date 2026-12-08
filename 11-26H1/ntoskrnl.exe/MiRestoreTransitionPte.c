@@ -69,7 +69,7 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, char a2)
   __int64 v29; // rbx
   unsigned __int64 inserted; // r12
   __int64 v31; // r15
-  BOOL v32; // r13d
+  _BOOL8 v32; // r13
   LONG *v34; // rcx
   __int64 *v35; // rdi
   unsigned int v36; // ebx
@@ -104,7 +104,7 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, char a2)
   __int64 v65; // [rsp+60h] [rbp-68h]
   __int128 v66[2]; // [rsp+68h] [rbp-60h] BYREF
   BOOL v67; // [rsp+D0h] [rbp+8h]
-  signed __int64 v69; // [rsp+E8h] [rbp+20h]
+  ULONG_PTR v69; // [rsp+E8h] [rbp+20h]
 
   v3 = *(_QWORD *)(BugCheckParameter2 + 40) >> 53;
   v4 = 0xFFFFDE0000000000uLL;
@@ -243,8 +243,7 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, char a2)
     v16 = 6 * v15;
     v17 = v4 + 48 * v15;
     v60 = v17;
-    v5 = MiMapPageInHyperSpaceWorker(v15, 0LL, 0x80000000LL)
-       + 8 * ((*(_QWORD *)(BugCheckParameter2 + 8) >> 3) & 0x1FFLL);
+    v5 = MiMapPageInHyperSpaceWorker(v15, 0LL, 0x80000000) + 8 * ((*(_QWORD *)(BugCheckParameter2 + 8) >> 3) & 0x1FFLL);
     v18 = 8 * v16 - 0x21FFFFFFFFE8LL;
     v61 = v18;
     v62 = 8 * v16 - 0x21FFFFFFFFDELL;

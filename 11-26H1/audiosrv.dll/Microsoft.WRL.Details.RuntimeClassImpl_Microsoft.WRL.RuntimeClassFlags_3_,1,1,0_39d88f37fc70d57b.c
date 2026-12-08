@@ -81,7 +81,7 @@ LABEL_5:
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IInspectable>::CanCastTo(
                     v5 + 8,
-                    a2,
+                    (struct _GUID *)a2,
                     a3);
     }
     if ( CanCastTo < 0 )

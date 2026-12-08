@@ -7,7 +7,7 @@
  *     RaidConvertCryptoCapabilitiesToInternal
  */
 
-__int64 __fastcall RaidInitializeCryptoEngine(__int64 a1, __int64 a2)
+__int64 __fastcall RaidInitializeCryptoEngine(__int64 a1, _MDL *a2)
 {
   PVOID *v2; // r14
   __int64 v5; // rbx
@@ -22,13 +22,13 @@ __int64 __fastcall RaidInitializeCryptoEngine(__int64 a1, __int64 a2)
 
   v2 = (PVOID *)(a1 + 5616);
   v5 = 0LL;
-  v6 = RaidConvertCryptoCapabilitiesToInternal((void **)(a1 + 5616), a2, 0LL, 0LL);
+  v6 = RaidConvertCryptoCapabilitiesToInternal((void **)(a1 + 5616), (__int64)a2, 0LL, 0LL);
   if ( v6 )
   {
     goto LABEL_4;
   }
   v5 = a1 + 5632;
-  *(_DWORD *)(a1 + 5632) = *(unsigned __int16 *)(a2 + 8);
+  *(_DWORD *)(a1 + 5632) = (unsigned __int16)a2->Size;
   v7 = *(void **)(a1 + 8);
   v8 = (unsigned __int64)*(unsigned int *)(a1 + 5632) << 6;
   *(_DWORD *)(a1 + 5648) = 0;

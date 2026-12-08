@@ -40,8 +40,8 @@ __int64 PopCoolingTelemetryWorker()
           }
         }
       }
-      PopReleaseRwLock((signed __int64 *)(i + 32));
+      PopReleaseRwLock((UNICODE_STRING *)(i + 32));
     }
   }
-  return PopReleaseRwLock(&PopCoolingExtensionLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopCoolingExtensionLock);
 }

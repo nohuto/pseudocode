@@ -1247,7 +1247,7 @@ void __stdcall __noreturn KeBugCheckEx(
   v12 = *(_QWORD *)&BugCheckCode;
   _disable();
   RtlCaptureContext(KeGetCurrentPrcb()->Context);
-  KiSaveProcessorControlState((__int64)&KeGetCurrentPrcb()->ProcessorState, v5);
+  KiSaveProcessorControlState(&KeGetCurrentPrcb()->ProcessorState, v5);
   Context = KeGetCurrentPrcb()->Context;
   Context->Rcx = v12;
   *(_QWORD *)&Context->EFlags = v10;

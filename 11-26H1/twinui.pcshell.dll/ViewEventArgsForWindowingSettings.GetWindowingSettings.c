@@ -30,7 +30,7 @@ __int64 __fastcall ViewEventArgsForWindowingSettings::GetWindowingSettings(
   v4 = (__int64 *)((char *)this + 32);
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v11,
-    (__int64)a2);
+    (struct IInspectable *)a2);
   try
   {
     v5 = std::map<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>::_Try_emplace<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,>(

@@ -27,10 +27,10 @@ void __fastcall EtwpEnumerateAddressSpace(PRKPROCESS PROCESS, __int64 a2, _DWORD
   int TimeDateStamp; // esi
   int v7; // edi
   bool v8; // al
-  _DWORD *v9; // rdx
+  __int64 v9; // rdx
   char v10; // cl
   unsigned __int16 *Pool2; // r15
-  __int16 v12; // cx
+  __int64 v12; // rcx
   __m128i *v13; // rax
   __m128i *i; // rbx
   __int64 v15; // rcx
@@ -41,29 +41,29 @@ void __fastcall EtwpEnumerateAddressSpace(PRKPROCESS PROCESS, __int64 a2, _DWORD
   unsigned __int8 CurrentIrql; // al
   bool v21; // cf
   int v22; // eax
-  int NameStringMode; // edi
+  int v23; // edi
   int CheckSum; // r14d
   unsigned __int64 ImageBase; // r15
   PIMAGE_NT_HEADERS v26; // rax
   int v27; // edx
   __int64 v28; // rcx
-  void *v29; // r9
+  struct _FILE_OBJECT *v29; // r9
   int v30; // edi
   __m128i v31; // xmm2
   __m128i v32; // xmm3
   unsigned __int64 v33; // rcx
-  unsigned int v34; // ecx
+  ULONG v34; // ecx
   int v35; // eax
   int v36; // eax
   __int64 v37; // [rsp+40h] [rbp-1A8h]
-  unsigned __int16 v38; // [rsp+50h] [rbp-198h]
-  int v39; // [rsp+54h] [rbp-194h] BYREF
+  __int16 v38; // [rsp+50h] [rbp-198h]
+  ULONG v39; // [rsp+54h] [rbp-194h] BYREF
   int v40; // [rsp+58h] [rbp-190h]
   __int16 v41; // [rsp+5Ch] [rbp-18Ch]
   __int16 v42; // [rsp+60h] [rbp-188h]
   __int16 v43; // [rsp+64h] [rbp-184h]
   int v44; // [rsp+68h] [rbp-180h]
-  int v45; // [rsp+6Ch] [rbp-17Ch]
+  unsigned int v45; // [rsp+6Ch] [rbp-17Ch]
   int v46; // [rsp+70h] [rbp-178h]
   int v47; // [rsp+74h] [rbp-174h]
   int v48; // [rsp+78h] [rbp-170h]
@@ -76,7 +76,7 @@ void __fastcall EtwpEnumerateAddressSpace(PRKPROCESS PROCESS, __int64 a2, _DWORD
   int v55; // [rsp+94h] [rbp-154h]
   unsigned __int16 *v56; // [rsp+98h] [rbp-150h]
   PRKPROCESS v57; // [rsp+A0h] [rbp-148h]
-  _DWORD *v58; // [rsp+A8h] [rbp-140h]
+  __int64 v58; // [rsp+A8h] [rbp-140h]
   __int64 v59; // [rsp+B0h] [rbp-138h]
   int v60; // [rsp+B8h] [rbp-130h]
   int v61; // [rsp+BCh] [rbp-12Ch]
@@ -84,7 +84,7 @@ void __fastcall EtwpEnumerateAddressSpace(PRKPROCESS PROCESS, __int64 a2, _DWORD
   __int64 v63; // [rsp+C8h] [rbp-120h]
   __int64 v64; // [rsp+D0h] [rbp-118h]
   unsigned __int16 *v65; // [rsp+D8h] [rbp-110h]
-  _DWORD *v66; // [rsp+E0h] [rbp-108h]
+  __int64 v66; // [rsp+E0h] [rbp-108h]
   unsigned __int64 v67; // [rsp+E8h] [rbp-100h]
   __int64 v68; // [rsp+F0h] [rbp-F8h]
   __m128i *v69; // [rsp+F8h] [rbp-F0h]
@@ -93,7 +93,7 @@ void __fastcall EtwpEnumerateAddressSpace(PRKPROCESS PROCESS, __int64 a2, _DWORD
   PVOID P; // [rsp+110h] [rbp-D8h]
   _QWORD v73[2]; // [rsp+120h] [rbp-C8h] BYREF
   int Flink; // [rsp+130h] [rbp-B8h]
-  int v75; // [rsp+134h] [rbp-B4h]
+  __int32 v75; // [rsp+134h] [rbp-B4h]
   int v76; // [rsp+138h] [rbp-B0h]
   char v77; // [rsp+13Ch] [rbp-ACh]
   char v78; // [rsp+13Dh] [rbp-ABh]
@@ -101,14 +101,15 @@ void __fastcall EtwpEnumerateAddressSpace(PRKPROCESS PROCESS, __int64 a2, _DWORD
   __int64 v80; // [rsp+140h] [rbp-A8h]
   __int64 v81; // [rsp+148h] [rbp-A0h]
   __int64 v82; // [rsp+150h] [rbp-98h]
-  __int128 v83; // [rsp+160h] [rbp-88h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v83; // [rsp+160h] [rbp-88h] BYREF
   __m128i *v84; // [rsp+170h] [rbp-78h] BYREF
-  unsigned int v85; // [rsp+178h] [rbp-70h]
+  ULONG v85; // [rsp+178h] [rbp-70h]
   int v86; // [rsp+17Ch] [rbp-6Ch]
-  _QWORD v87[3]; // [rsp+180h] [rbp-68h] BYREF
-  int v88; // [rsp+198h] [rbp-50h]
-  int v89; // [rsp+19Ch] [rbp-4Ch]
-  __m128i v90; // [rsp+1A0h] [rbp-48h]
+  struct _EVENT_DATA_DESCRIPTOR v87; // [rsp+180h] [rbp-68h] BYREF
+  __int64 v88; // [rsp+190h] [rbp-58h]
+  int v89; // [rsp+198h] [rbp-50h]
+  int v90; // [rsp+19Ch] [rbp-4Ch]
+  __m128i v91; // [rsp+1A0h] [rbp-48h]
 
   v4 = a2;
   v59 = a2;
@@ -151,16 +152,16 @@ void __fastcall EtwpEnumerateAddressSpace(PRKPROCESS PROCESS, __int64 a2, _DWORD
   }
   if ( a2 )
   {
-    v9 = *(_DWORD **)(a2 + 32);
+    v9 = *(_QWORD *)(a2 + 32);
     v58 = v9;
     v66 = v9;
     v10 = *(_BYTE *)(v4 + 64);
     Pool2 = *(unsigned __int16 **)(v4 + 16);
     LOWORD(v9) = 5124 - (v10 != 0);
-    v47 = (int)v9;
-    v41 = (__int16)v9;
+    v47 = v9;
+    v41 = v9;
     LOWORD(v3) = 1064 - (v10 != 0);
-    v12 = -(v10 != 0);
+    v12 = (unsigned __int16)-(v10 != 0);
     v48 = (unsigned __int16)(v12 + 641);
     v43 = v12 + 641;
   }
@@ -242,7 +243,7 @@ LABEL_55:
             v84 = i;
             v85 = v34;
             v86 = 0;
-            EtwTraceKernelEvent((unsigned int)&v84, 1, v45, v38, v36);
+            EtwTraceKernelEvent((char *)&v84, 1u, v45, v38, v36);
             goto LABEL_44;
           }
           v35 = 6297602;
@@ -250,9 +251,9 @@ LABEL_55:
           {
             v35 = v16 | 0x601800;
           }
-          *(_QWORD *)&v83 = i;
-          *((_QWORD *)&v83 + 1) = v34;
-          EtwpLogKernelEvent((unsigned int)&v83, *((_QWORD *)v58 + 170), *v58, 1, v38, v35);
+          v83.Ptr = (ULONGLONG)i;
+          *(_QWORD *)&v83.Size = v34;
+          EtwpLogKernelEvent(&v83, *(_SLIST_ENTRY **)(v58 + 1360), *(_DWORD *)v58, 1u, v38, v35);
           i += 3;
           LOBYTE(v7) = v40;
           LOWORD(v3) = v46;
@@ -290,13 +291,10 @@ LABEL_55:
         {
           NT_ASSERT("KeAreAllApcsDisabled() == 0");
         }
-        if ( !FltMgrCallbacks
-          || (NameStringMode = guard_dispatch_icall_no_overrides(i->m128i_i64[0]),
-              v49 = NameStringMode,
-              NameStringMode < 0) )
+        if ( !FltMgrCallbacks || (v23 = guard_dispatch_icall_no_overrides(i->m128i_i64[0]), v49 = v23, v23 < 0) )
         {
-          NameStringMode = ObQueryNameStringMode(i->m128i_i64[0], (_DWORD)Pool2, 0x2000, (unsigned int)&v39, 0);
-          v49 = NameStringMode;
+          v23 = ObQueryNameStringMode((struct _FILE_OBJECT *)i->m128i_i64[0], (__int64)Pool2, 0x2000u, &v39, 0);
+          v49 = v23;
         }
         v53 = 0;
         CheckSum = i[2].m128i_i32[2];
@@ -313,7 +311,7 @@ LABEL_55:
           ImageBase = v26->OptionalHeader.ImageBase;
           v67 = ImageBase;
         }
-        if ( NameStringMode < 0 )
+        if ( v23 < 0 )
         {
           break;
         }
@@ -345,14 +343,14 @@ LABEL_55:
             v79 = 0;
             v81 = 0LL;
             v82 = 0LL;
-            v87[0] = v73;
-            v87[1] = 56LL;
-            v87[2] = v28;
-            v88 = v27;
-            v89 = 0;
-            v90.m128i_i64[0] = (__int64)&EtwpNull;
-            v90.m128i_i64[1] = 2LL;
-            EtwpLogKernelEvent((unsigned int)v87, *((_QWORD *)v58 + 170), *v58, 3, v47, 5249027);
+            v87.Ptr = (ULONGLONG)v73;
+            *(_QWORD *)&v87.Size = 56LL;
+            v88 = v28;
+            v89 = v27;
+            v90 = 0;
+            v91.m128i_i64[0] = (__int64)&EtwpNull;
+            v91.m128i_i64[1] = 2LL;
+            EtwpLogKernelEvent(&v87, *(_SLIST_ENTRY **)(v58 + 1360), *(_DWORD *)v58, 3u, v47, 5249027);
           }
         }
         else
@@ -377,13 +375,13 @@ LABEL_39:
         {
           guard_dispatch_icall_no_overrides(v62);
         }
-        v29 = (void *)i->m128i_i64[0];
+        v29 = (struct _FILE_OBJECT *)i->m128i_i64[0];
         v30 = v54;
         if ( v54 )
         {
           v31 = *i;
           v32 = i[1];
-          v90 = i[2];
+          v91 = i[2];
           *i = 0LL;
           i[1] = 0LL;
           i[2] = 0LL;

@@ -49,7 +49,7 @@ __int64 __fastcall CmFcManagerRegisterFeatureUsageProvider(__int64 a1, __int64 a
     qword_140C14538 = (__int64)UsageProviderSubscription;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&stru_140C143A0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&stru_140C143A0);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&stru_140C143A0);
     }
     KeAbPostRelease((ULONG_PTR)&stru_140C143A0);
     KeLeaveCriticalRegion();

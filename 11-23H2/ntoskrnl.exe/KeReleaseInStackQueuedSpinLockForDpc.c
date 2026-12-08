@@ -23,7 +23,7 @@ void __stdcall KeReleaseInStackQueuedSpinLockForDpc(PKLOCK_QUEUE_HANDLE LockHand
 
   if ( (KeGetCurrentPrcb()->DpcRequestSummary & 0x10000) != 0 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)LockHandle);
+    KxReleaseQueuedSpinLock(LockHandle);
     OldIrql = LockHandle->OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -48,6 +48,6 @@ void __stdcall KeReleaseInStackQueuedSpinLockForDpc(PKLOCK_QUEUE_HANDLE LockHand
   }
   else
   {
-    KxReleaseQueuedSpinLock((signed __int64)LockHandle);
+    KxReleaseQueuedSpinLock(LockHandle);
   }
 }

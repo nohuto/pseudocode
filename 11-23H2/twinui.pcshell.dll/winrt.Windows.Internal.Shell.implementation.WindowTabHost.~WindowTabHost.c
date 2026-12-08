@@ -101,7 +101,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)this + 20);
   if ( *((_QWORD *)this + 19) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 19);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 19);
   }
   if ( *((_QWORD *)this + 18) )
   {

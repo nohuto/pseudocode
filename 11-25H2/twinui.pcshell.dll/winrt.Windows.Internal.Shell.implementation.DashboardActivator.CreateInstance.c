@@ -37,32 +37,31 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardAct
   const char *v13; // r9
   int v15; // [rsp+20h] [rbp-88h] BYREF
   void (__fastcall ***v16)(_QWORD, __int64 *, __int64 *); // [rsp+28h] [rbp-80h] BYREF
-  void (__fastcall ***v17)(_QWORD, __int64 *, __int64 *); // [rsp+30h] [rbp-78h] BYREF
-  __int64 v18; // [rsp+38h] [rbp-70h] BYREF
-  volatile signed __int32 *v19; // [rsp+40h] [rbp-68h] BYREF
-  _BYTE v20[32]; // [rsp+48h] [rbp-60h] BYREF
-  _QWORD v21[4]; // [rsp+68h] [rbp-40h] BYREF
-  const wchar_t *v22; // [rsp+88h] [rbp-20h] BYREF
-  __int64 v23; // [rsp+90h] [rbp-18h]
+  RECT v17; // [rsp+30h] [rbp-78h] BYREF
+  volatile signed __int32 *v18; // [rsp+40h] [rbp-68h] BYREF
+  _BYTE v19[32]; // [rsp+48h] [rbp-60h] BYREF
+  _QWORD v20[4]; // [rsp+68h] [rbp-40h] BYREF
+  const wchar_t *v21; // [rsp+88h] [rbp-20h] BYREF
+  __int64 v22; // [rsp+90h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
 
   DashboardManagerTelemetry::DashboardActivatorActivatingDashboard((__int64)this);
   *a4 = 0LL;
   v15 = 16;
-  v23 = 48LL;
-  v22 = L"WindowsUdk.UI.Shell.Dashboard.DashboardExtension";
+  v22 = 48LL;
+  v21 = L"WindowsUdk.UI.Shell.Dashboard.DashboardExtension";
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_49686193>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_49686193>::GetImpl'::`2'::impl) )
   {
-    winrt::param::hstring::hstring((__int64)v20, (__int64 *)&v22);
-    v21[0] = *(_QWORD *)anonymous_namespace_::GetDashboardExtensionName((winrt::hstring *)&v19);
+    winrt::param::hstring::hstring((__int64)v19, (__int64 *)&v21);
+    v20[0] = *(_QWORD *)anonymous_namespace_::GetDashboardExtensionName((winrt::hstring *)&v18);
     winrt::WindowsUdk::ApplicationModel::AppExtensions::ExtensionFactory::GetFactory(
       (const struct winrt::param::hstring *)&v16,
-      (const struct winrt::param::hstring *)v21,
-      (const enum winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtensionOptions *)v20,
+      (const struct winrt::param::hstring *)v20,
+      (const enum winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtensionOptions *)v19,
       (unsigned int *)&v15);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v19);
-    v22 = 0LL;
-    if ( winrt::Windows::Foundation::operator==(&v16, &v22) )
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v18);
+    v21 = 0LL;
+    if ( winrt::Windows::Foundation::operator==(&v16, &v21) )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
@@ -73,12 +72,12 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardAct
     }
     winrt::Windows::Foundation::IUnknown::as<winrt::WindowsUdk::UI::Shell::Dashboard::IDashboardExtensionStatics>(
       (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v16,
-      &v18);
+      &v17.right);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-      &v18,
+      (RTL_SRWLOCK *)&v17.right,
       &v17);
-    v22 = 0LL;
-    if ( winrt::Windows::Foundation::operator==(&v17, &v22) )
+    v21 = 0LL;
+    if ( winrt::Windows::Foundation::operator==(&v17, &v21) )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
@@ -90,14 +89,14 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardAct
     v6 = a3->Data4[0];
     Data3 = a3->Data3;
     Data2 = a3->Data2;
-    LODWORD(v22) = a3->Data1;
-    WORD2(v22) = Data2;
-    HIWORD(v22) = Data3;
-    LOBYTE(v23) = v6;
-    *(_DWORD *)((char *)&v23 + 1) = *(_DWORD *)&a3->Data4[1];
-    *(_WORD *)((char *)&v23 + 5) = *(_WORD *)&a3->Data4[5];
-    HIBYTE(v23) = a3->Data4[7];
-    v9 = (const char *)(unsigned int)*winrt::Windows::Foundation::IUnknown::as(&v17, &v15, (__int64)&v22, (__int64)a4);
+    LODWORD(v21) = a3->Data1;
+    WORD2(v21) = Data2;
+    HIWORD(v21) = Data3;
+    LOBYTE(v22) = v6;
+    *(_DWORD *)((char *)&v22 + 1) = *(_DWORD *)&a3->Data4[1];
+    *(_WORD *)((char *)&v22 + 5) = *(_WORD *)&a3->Data4[5];
+    HIBYTE(v22) = a3->Data4[7];
+    v9 = (const char *)(unsigned int)*winrt::Windows::Foundation::IUnknown::as(&v17, &v15, (__int64)&v21, (__int64)a4);
     if ( (int)v9 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -110,15 +109,15 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardAct
   }
   else
   {
-    winrt::param::hstring::hstring((__int64)v21, (__int64 *)&v22);
-    winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"com.microsoft.windows.extension.dashboard");
+    winrt::param::hstring::hstring((__int64)v20, (__int64 *)&v21);
+    winrt::param::hstring::hstring((winrt::param::hstring *)v19, L"com.microsoft.windows.extension.dashboard");
     winrt::WindowsUdk::ApplicationModel::AppExtensions::ExtensionFactory::GetFactory(
       (const struct winrt::param::hstring *)&v16,
-      (const struct winrt::param::hstring *)v20,
-      (const enum winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtensionOptions *)v21,
+      (const struct winrt::param::hstring *)v19,
+      (const enum winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtensionOptions *)v20,
       (unsigned int *)&v15);
-    v22 = 0LL;
-    if ( winrt::Windows::Foundation::operator==(&v16, &v22) )
+    v21 = 0LL;
+    if ( winrt::Windows::Foundation::operator==(&v16, &v21) )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
@@ -129,12 +128,12 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardAct
     }
     winrt::Windows::Foundation::IUnknown::as<winrt::WindowsUdk::UI::Shell::Dashboard::IDashboardExtensionStatics>(
       (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v16,
-      &v18);
+      &v17.right);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-      &v18,
+      (RTL_SRWLOCK *)&v17.right,
       &v17);
-    v22 = 0LL;
-    if ( winrt::Windows::Foundation::operator==(&v17, &v22) )
+    v21 = 0LL;
+    if ( winrt::Windows::Foundation::operator==(&v17, &v21) )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
@@ -146,14 +145,14 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardAct
     v10 = a3->Data4[0];
     v11 = a3->Data3;
     v12 = a3->Data2;
-    LODWORD(v22) = a3->Data1;
-    WORD2(v22) = v12;
-    HIWORD(v22) = v11;
-    LOBYTE(v23) = v10;
-    *(_DWORD *)((char *)&v23 + 1) = *(_DWORD *)&a3->Data4[1];
-    *(_WORD *)((char *)&v23 + 5) = *(_WORD *)&a3->Data4[5];
-    HIBYTE(v23) = a3->Data4[7];
-    v13 = (const char *)(unsigned int)*winrt::Windows::Foundation::IUnknown::as(&v17, &v15, (__int64)&v22, (__int64)a4);
+    LODWORD(v21) = a3->Data1;
+    WORD2(v21) = v12;
+    HIWORD(v21) = v11;
+    LOBYTE(v22) = v10;
+    *(_DWORD *)((char *)&v22 + 1) = *(_DWORD *)&a3->Data4[1];
+    *(_WORD *)((char *)&v22 + 5) = *(_WORD *)&a3->Data4[5];
+    HIBYTE(v22) = a3->Data4[7];
+    v13 = (const char *)(unsigned int)*winrt::Windows::Foundation::IUnknown::as(&v17, &v15, (__int64)&v21, (__int64)a4);
     if ( (int)v13 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -165,7 +164,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardAct
     }
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17.right);
   if ( v16 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);

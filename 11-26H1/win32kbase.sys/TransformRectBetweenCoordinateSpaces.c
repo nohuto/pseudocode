@@ -28,31 +28,31 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(struct tagRECT *a1, stru
   unsigned int v11; // edi
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // rcx
-  struct tagMONITOR *v16; // rax
-  __int64 v17; // rdx
-  int v18; // ebx
-  int v19; // eax
-  LONG v21; // r15d
-  LONG v22; // ebx
-  int v23; // r13d
-  struct tagRECT *v24; // rax
+  __int64 v14; // rcx
+  struct tagMONITOR *v15; // rax
+  __int64 v16; // rdx
+  int v17; // ebx
+  int v18; // eax
+  LONG v20; // r15d
+  LONG v21; // ebx
+  int v22; // r13d
+  struct tagRECT *v23; // rax
   LONG left; // r9d
-  LONG right; // r10d
-  __m128i v27; // xmm0
-  unsigned __int64 v28; // rax
-  unsigned __int64 v29; // xmm0_8
-  LONG top; // ecx
-  LONG bottom; // edx
-  unsigned __int64 v32; // rax
-  int v33; // ebx
+  int right; // r10d
+  __m128i v26; // xmm0
+  unsigned __int64 v27; // rax
+  unsigned __int64 v28; // xmm0_8
+  int top; // ecx
+  int bottom; // edx
+  unsigned __int64 v31; // rax
+  int v32; // ebx
+  int v33; // eax
   int v34; // eax
-  int v35; // eax
-  LONG v36; // esi
-  LONG v37; // ebx
-  int v38; // eax
+  LONG v35; // esi
+  LONG v36; // ebx
+  int v37; // eax
   __int64 (__fastcall *TopLevelWindow)(__int64); // rax
+  __int64 v39; // r8
   __int64 v40; // rax
   int v41; // eax
   LONG v42; // eax
@@ -66,13 +66,13 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(struct tagRECT *a1, stru
   int v50; // [rsp+50h] [rbp-69h]
   __int64 (__fastcall *v51)(__int64, __int64, _QWORD); // [rsp+60h] [rbp-59h] BYREF
   __int64 v52; // [rsp+68h] [rbp-51h]
-  __m128i *v53; // [rsp+70h] [rbp-49h]
+  struct tagRECT *v53; // [rsp+70h] [rbp-49h]
   struct tagRECT v54; // [rsp+78h] [rbp-41h] BYREF
   __m128i v55; // [rsp+90h] [rbp-29h] BYREF
-  __m128i v56; // [rsp+A0h] [rbp-19h] BYREF
+  RECT v56; // [rsp+A0h] [rbp-19h] BYREF
   struct tagRECT Buf2; // [rsp+B0h] [rbp-9h] BYREF
 
-  v53 = (__m128i *)a1;
+  v53 = a1;
   if ( a3 )
   {
     CurrentThreadDpiAwarenessContext = *(_DWORD *)(*(_QWORD *)(a3 + 40) + 288LL);
@@ -106,36 +106,36 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(struct tagRECT *a1, stru
     || (TopLevelWindow = GetTopLevelWindow(a3)) == 0LL
     || TopLevelWindow == (__int64 (__fastcall *)(__int64))a3
     || !(unsigned int)IsDpiAwarenessBoundaryInParentChain(a3)
-    || (v40 = HMValidateSharedHandleNoRip(*(_QWORD *)(*(_QWORD *)(a3 + 40) + 256LL), v12, v14)) == 0 )
+    || (v40 = HMValidateSharedHandleNoRip(*(_QWORD *)(*(_QWORD *)(a3 + 40) + 256LL), v12, v39)) == 0 )
   {
-    v15 = *(_QWORD *)(W32GetUserSessionState(v13, v12, v14) + 58104);
-    v16 = *(struct tagMONITOR **)(v15 + 104);
-    v52 = (__int64)v16;
-    if ( !v16 )
+    v14 = *(_QWORD *)(W32GetUserSessionState(v13, v12) + 58104);
+    v15 = *(struct tagMONITOR **)(v14 + 104);
+    v52 = (__int64)v15;
+    if ( !v15 )
     {
       goto LABEL_9;
     }
-    v21 = Buf1.m128i_i32[3];
-    v22 = Buf1.m128i_i32[2];
-    v23 = Buf1.m128i_i32[1];
+    v20 = Buf1.m128i_i32[3];
+    v21 = Buf1.m128i_i32[2];
+    v22 = Buf1.m128i_i32[1];
     v50 = Buf1.m128i_i32[0];
     do
     {
       v55 = 0LL;
-      v24 = ExpandedMonitorRect(&v54, v16, v9);
+      v23 = ExpandedMonitorRect(&v54, v15, v9);
       left = a2->left;
       right = a2->right;
-      v27 = *(__m128i *)v24;
-      v28 = *(_QWORD *)&v24->left;
-      v29 = _mm_srli_si128(v27, 8).m128i_u64[0];
-      if ( (int)v28 > a2->left )
+      v26 = *(__m128i *)v23;
+      v27 = *(_QWORD *)&v23->left;
+      v28 = _mm_srli_si128(v26, 8).m128i_u64[0];
+      if ( (int)v27 > a2->left )
       {
-        left = v28;
+        left = v27;
       }
       v55.m128i_i32[0] = left;
-      if ( (int)v29 < right )
+      if ( (int)v28 < right )
       {
-        right = v29;
+        right = v28;
       }
       v55.m128i_i32[2] = right;
       if ( left >= right )
@@ -144,15 +144,15 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(struct tagRECT *a1, stru
       }
       top = a2->top;
       bottom = a2->bottom;
-      v32 = HIDWORD(v28);
-      if ( (int)v32 > top )
+      v31 = HIDWORD(v27);
+      if ( (int)v31 > top )
       {
-        top = v32;
+        top = v31;
       }
       v55.m128i_i32[1] = top;
-      if ( SHIDWORD(v29) < bottom )
+      if ( SHIDWORD(v28) < bottom )
       {
-        bottom = HIDWORD(v29);
+        bottom = HIDWORD(v28);
       }
       v55.m128i_i32[3] = bottom;
       if ( top < bottom )
@@ -165,80 +165,80 @@ __int64 __fastcall TransformRectBetweenCoordinateSpaces(struct tagRECT *a1, stru
             v45 = left;
           }
           v50 = v45;
-          if ( v23 >= top )
+          if ( v22 >= top )
           {
-            v23 = top;
+            v22 = top;
           }
-          Buf1.m128i_i64[0] = __PAIR64__(v23, v45);
-          if ( v22 <= right )
+          Buf1.m128i_i64[0] = __PAIR64__(v22, v45);
+          if ( v21 <= right )
           {
-            v22 = right;
+            v21 = right;
           }
-          v48 = v22;
-          if ( v21 <= bottom )
+          v48 = v21;
+          if ( v20 <= bottom )
           {
-            v21 = bottom;
+            v20 = bottom;
           }
-          Buf1.m128i_i64[1] = __PAIR64__(v21, v22);
+          Buf1.m128i_i64[1] = __PAIR64__(v20, v21);
         }
         else
         {
           Buf1 = v55;
-          v21 = _mm_cvtsi128_si32(_mm_srli_si128(v55, 12));
-          v23 = _mm_cvtsi128_si32(_mm_srli_si128(v55, 4));
+          v20 = _mm_cvtsi128_si32(_mm_srli_si128(v55, 12));
+          v22 = _mm_cvtsi128_si32(_mm_srli_si128(v55, 4));
           v48 = _mm_cvtsi128_si32(_mm_srli_si128(v55, 8));
           v50 = _mm_cvtsi128_si32(v55);
         }
         v51 = (__int64 (__fastcall *)(__int64, __int64, _QWORD))v52;
-        v33 = LogicalToPhysicalDPIRect((__int64)&v55, &v55, v9, (__int64 *)&v51);
-        v34 = PhysicalToLogicalDPIRect((__int64)&v55, &v55, CurrentThreadDpiAwarenessContext, (__int64 *)&v51);
-        v15 = v49;
-        v35 = v33 | v34;
-        v22 = v48;
-        v11 |= v35;
+        v32 = LogicalToPhysicalDPIRect((RECT *)&v55, &v55, v9, (__int64 *)&v51);
+        v33 = PhysicalToLogicalDPIRect((__int64)&v55, &v55, CurrentThreadDpiAwarenessContext, (__int64 *)&v51);
+        v14 = v49;
+        v34 = v32 | v33;
+        v21 = v48;
+        v11 |= v34;
         if ( v49 )
         {
-          v42 = v56.m128i_i32[0];
-          if ( v56.m128i_i32[0] >= v55.m128i_i32[0] )
+          v42 = v56.left;
+          if ( v56.left >= v55.m128i_i32[0] )
           {
             v42 = v55.m128i_i32[0];
           }
-          v56.m128i_i32[0] = v42;
-          v43 = v56.m128i_i32[1];
-          if ( v56.m128i_i32[1] >= v55.m128i_i32[1] )
+          v56.left = v42;
+          v43 = v56.top;
+          if ( v56.top >= v55.m128i_i32[1] )
           {
             v43 = v55.m128i_i32[1];
           }
-          v56.m128i_i32[1] = v43;
-          v44 = v56.m128i_i32[2];
-          if ( v56.m128i_i32[2] <= v55.m128i_i32[2] )
+          v56.top = v43;
+          v44 = v56.right;
+          if ( v56.right <= v55.m128i_i32[2] )
           {
             v44 = v55.m128i_i32[2];
           }
-          v56.m128i_i32[2] = v44;
-          if ( v56.m128i_i32[3] <= v55.m128i_i32[3] )
+          v56.right = v44;
+          if ( v56.bottom <= v55.m128i_i32[3] )
           {
-            v56.m128i_i32[3] = v55.m128i_i32[3];
+            v56.bottom = v55.m128i_i32[3];
           }
         }
         else
         {
-          v15 = 1LL;
-          v56 = v55;
+          v14 = 1LL;
+          v56 = (RECT)v55;
           v49 = 1;
         }
       }
       else
       {
 LABEL_24:
-        v15 = v49;
+        v14 = v49;
         v55 = 0LL;
       }
-      v16 = *(struct tagMONITOR **)(v52 + 56);
-      v52 = (__int64)v16;
+      v15 = *(struct tagMONITOR **)(v52 + 56);
+      v52 = (__int64)v15;
     }
-    while ( v16 );
-    if ( (_DWORD)v15 )
+    while ( v15 );
+    if ( (_DWORD)v14 )
     {
       if ( !memcmp(&Buf1, &Buf2, 0x10uLL) )
       {
@@ -251,73 +251,73 @@ LABEL_24:
         v55.m128i_i32[3] = Buf2.bottom;
         v41 = TransformOffscreenAdjacentRect(
                 Buf1.m128i_i32,
-                v56.m128i_i32,
+                &v56.left,
                 (struct tagRECT *)&v55,
                 CurrentThreadDpiAwarenessContext,
                 v9);
-        v21 = Buf1.m128i_i32[3];
+        v20 = Buf1.m128i_i32[3];
         v11 |= v41;
-        v22 = Buf1.m128i_i32[2];
-        v23 = Buf1.m128i_i32[1];
+        v21 = Buf1.m128i_i32[2];
+        v22 = Buf1.m128i_i32[1];
       }
-      v36 = Buf2.right;
-      if ( v22 < Buf2.right )
+      v35 = Buf2.right;
+      if ( v21 < Buf2.right )
       {
-        v55.m128i_i32[0] = v22;
-        v37 = Buf2.bottom;
+        v55.m128i_i32[0] = v21;
+        v36 = Buf2.bottom;
         v55.m128i_i32[1] = Buf2.top;
         v55.m128i_i64[1] = *(_QWORD *)&Buf2.right;
-        v38 = TransformOffscreenAdjacentRect(
+        v37 = TransformOffscreenAdjacentRect(
                 Buf1.m128i_i32,
-                v56.m128i_i32,
+                &v56.left,
                 (struct tagRECT *)&v55,
                 CurrentThreadDpiAwarenessContext,
                 v9);
-        v21 = Buf1.m128i_i32[3];
-        v11 |= v38;
-        v23 = Buf1.m128i_i32[1];
+        v20 = Buf1.m128i_i32[3];
+        v11 |= v37;
+        v22 = Buf1.m128i_i32[1];
       }
       else
       {
-        v37 = Buf2.bottom;
+        v36 = Buf2.bottom;
       }
-      if ( v23 > Buf2.top )
+      if ( v22 > Buf2.top )
       {
         v55.m128i_i64[0] = *(_QWORD *)&Buf2.left;
-        v55.m128i_i32[2] = v36;
-        v55.m128i_i32[3] = v23;
+        v55.m128i_i32[2] = v35;
+        v55.m128i_i32[3] = v22;
         v46 = TransformOffscreenAdjacentRect(
                 Buf1.m128i_i32,
-                v56.m128i_i32,
+                &v56.left,
                 (struct tagRECT *)&v55,
                 CurrentThreadDpiAwarenessContext,
                 v9);
-        v21 = Buf1.m128i_i32[3];
+        v20 = Buf1.m128i_i32[3];
         v11 |= v46;
       }
-      if ( v21 >= v37 )
+      if ( v20 >= v36 )
       {
         goto LABEL_12;
       }
-      Buf2.top = v21;
-      Buf2.right = v36;
-      Buf2.bottom = v37;
-      v19 = TransformOffscreenAdjacentRect(Buf1.m128i_i32, v56.m128i_i32, &Buf2, CurrentThreadDpiAwarenessContext, v9);
+      Buf2.top = v20;
+      Buf2.right = v35;
+      Buf2.bottom = v36;
+      v18 = TransformOffscreenAdjacentRect(Buf1.m128i_i32, &v56.left, &Buf2, CurrentThreadDpiAwarenessContext, v9);
     }
     else
     {
 LABEL_9:
-      if ( (int)Is_MonitorFromRectSupported(v15) < 0 )
+      if ( (int)Is_MonitorFromRectSupported(v14) < 0 )
       {
 LABEL_12:
         *v53 = v56;
         return v11;
       }
-      v51 = MonitorFromRect((__int64)a2, v17, v9);
-      v18 = LogicalToPhysicalDPIRect((__int64)&v56, a2, v9, (__int64 *)&v51);
-      v19 = v18 | PhysicalToLogicalDPIRect((__int64)&v56, &v56, CurrentThreadDpiAwarenessContext, (__int64 *)&v51);
+      v51 = MonitorFromRect((__int64)a2, v16, v9);
+      v17 = LogicalToPhysicalDPIRect(&v56, a2, v9, (__int64 *)&v51);
+      v18 = v17 | PhysicalToLogicalDPIRect((__int64)&v56, &v56, CurrentThreadDpiAwarenessContext, (__int64 *)&v51);
     }
-    v11 |= v19;
+    v11 |= v18;
     goto LABEL_12;
   }
   return TransformRectBetweenCoordinateSpacesPerMonitor(a1, a2, CurrentThreadDpiAwarenessContext, v9, v40);

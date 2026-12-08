@@ -123,7 +123,7 @@ LABEL_8:
         (*(void (__fastcall **)(_QWORD, int *))(*(_QWORD *)*v13 + 32LL))(*v13, &v20);
         DestroyMenu(PopupMenu);
       }
-      SafeRelease<IViewSettings>((__int64 *)this + 42);
+      SafeRelease<IViewSettings>((IUnknown *)this + 42);
     }
     goto LABEL_14;
   }

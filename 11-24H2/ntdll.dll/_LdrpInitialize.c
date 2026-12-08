@@ -152,7 +152,7 @@ LABEL_5:
       }
       RtlReleaseSRWLockShared(&LdrpForkActiveLock);
     }
-    LdrInitializePerThreadRng((__int64)v3);
+    LdrInitializePerThreadRng(v3);
     if ( UseWOW64 )
     {
       g_LdrpWow64LdrpInitialize(a1);

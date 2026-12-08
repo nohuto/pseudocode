@@ -13,7 +13,7 @@
 
 BOOLEAN __fastcall DxgkIsAdapterCoreSyncAcquired(DXGADAPTER *this, int a2)
 {
-  char v2; // di
+  BOOLEAN v2; // di
   __int64 v5; // rbx
 
   v2 = 0;

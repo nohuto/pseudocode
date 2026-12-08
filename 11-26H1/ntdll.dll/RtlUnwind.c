@@ -30,7 +30,7 @@ void __stdcall RtlUnwind(PVOID TargetFrame, PVOID TargetIp, PEXCEPTION_RECORD Ex
 
   v4 = 0LL;
   LODWORD(ContextEx) = 0;
-  v6 = ((unsigned __int64)qword_1801E04F8 >> 60) & 3;
+  v6 = (LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] >> 60) & 3;
   if ( v6 == 1 )
   {
     v4 = 2048LL;

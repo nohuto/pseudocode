@@ -11,13 +11,13 @@
 
 signed __int32 __fastcall AlpcpFlushCancelQueue(__int64 a1, __int64 a2)
 {
-  volatile signed __int64 *v2; // rbx
+  _EX_RUNDOWN_REF *v2; // rbx
   _QWORD **v5; // rsi
   _QWORD *v6; // rdi
   _QWORD **v8; // r8
   ULONG_PTR v9; // rcx
 
-  v2 = (volatile signed __int64 *)(a1 + 136);
+  v2 = (_EX_RUNDOWN_REF *)(a1 + 136);
   v5 = (_QWORD **)(a1 + 384);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 136), 0);
   v6 = *v5;
@@ -37,7 +37,7 @@ signed __int32 __fastcall AlpcpFlushCancelQueue(__int64 a1, __int64 a2)
       AlpcpDereferenceBlobEx(v9, 1);
     }
   }
-  if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v2);
   }

@@ -73,7 +73,7 @@ __int64 __fastcall NvmeControllerSetHostIdentifier(_SLIST_HEADER *a1, char a2)
       }
     }
   }
-  NvmeControllerReclaimExtendedCommand(a1, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(a1, ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)a1, 0x10u, v13, (__int64)v14[0], (__int64)v14[1]);
   return (unsigned int)DmaBuffer;
 }

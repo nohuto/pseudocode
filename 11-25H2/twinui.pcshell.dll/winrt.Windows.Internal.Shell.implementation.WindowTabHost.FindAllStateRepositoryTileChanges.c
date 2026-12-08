@@ -168,7 +168,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     winrt::Windows::Internal::StateRepository::TileViewQueryFilter::TileViewQueryFilter(&v36);
     v27 = 2;
     winrt::impl::consume_Windows_UI_Input_IGestureRecognizer<winrt::Windows::UI::Input::IGestureRecognizer>::GestureSettings(
-      (__int64 *)&v36,
+      &v36,
       &v27);
     winrt::Windows::Internal::StateRepository::TileView::FindByUserAndGTChangeIdAndTileViewQueryFilter(
       (const struct winrt::Windows::Internal::StateRepository::User *)&v35,

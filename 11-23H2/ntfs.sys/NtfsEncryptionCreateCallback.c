@@ -18,7 +18,7 @@
 
 __int64 __fastcall NtfsEncryptionCreateCallback(
         __int64 a1,
-        __int64 a2,
+        PIRP a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
@@ -30,7 +30,7 @@ __int64 __fastcall NtfsEncryptionCreateCallback(
   unsigned int v11; // ebx
   __int64 v12; // r9
   char v13; // dl
-  __int64 v14; // rcx
+  ULONG_PTR Information; // rcx
   unsigned int v15; // edi
   __int16 v17; // r12
   __int64 v18; // rdx
@@ -48,11 +48,11 @@ __int64 __fastcall NtfsEncryptionCreateCallback(
   __int64 v30; // rax
   __int64 v31; // rax
   __int64 v32; // rcx
-  __int64 v34; // rax
+  PIRP v34; // rax
   __int64 v35; // rcx
   _BYTE v36[8]; // [rsp+60h] [rbp-41h] BYREF
   __int64 v37; // [rsp+68h] [rbp-39h] BYREF
-  __int64 v38; // [rsp+70h] [rbp-31h] BYREF
+  PIRP v38; // [rsp+70h] [rbp-31h] BYREF
   PVOID P[2]; // [rsp+78h] [rbp-29h] BYREF
   _QWORD v40[2]; // [rsp+88h] [rbp-19h] BYREF
 
@@ -63,11 +63,11 @@ __int64 __fastcall NtfsEncryptionCreateCallback(
   v11 = 0;
   v12 = *(_QWORD *)(a6 + 176);
   v13 = 0;
-  v14 = *(_QWORD *)(a2 + 56);
+  Information = a2->IoStatus.Information;
   v15 = 0;
   v17 = *(_WORD *)(v12 + 24);
   v36[0] = 0;
-  if ( (v14 & 0xFFFFFFFFFFFFFFFCuLL) == 0 && v14 != 1 || a7 )
+  if ( (Information & 0xFFFFFFFFFFFFFFFCuLL) == 0 && Information != 1 || a7 )
   {
     if ( (dword_1C00A81B8 & 0x80u) == 0 )
     {
@@ -95,7 +95,7 @@ __int64 __fastcall NtfsEncryptionCreateCallback(
             NtfsBuildNormalizedNameWithTxfIsolation(a1, v22, 0LL, 0, 0LL, v24, P);
             if ( P[1] )
             {
-              v11 = ((__int64 (__fastcall *)(_QWORD, __int64, bool, PVOID *, _BYTE *))qword_1C00A8278)(
+              v11 = ((__int64 (__fastcall *)(_QWORD, PIRP, bool, PVOID *, _BYTE *))qword_1C00A8278)(
                       *(_QWORD *)(a6 + 176),
                       v38,
                       (*(_DWORD *)(*(_QWORD *)(a6 + 96) + 176LL) & 0x10000000) != 0,
@@ -146,7 +146,7 @@ __int64 __fastcall NtfsEncryptionCreateCallback(
     }
     else
     {
-      if ( !v14 || v14 == 3 )
+      if ( !Information || Information == 3 )
       {
         if ( (v17 & 0x4000) != 0 )
         {
@@ -356,7 +356,7 @@ LABEL_11:
             {
               v34 = v38;
               *(_QWORD *)(a3 + 616) = v38;
-              if ( v34 != -1 )
+              if ( v34 != (PIRP)-1LL )
               {
                 if ( (_DWORD)v37 == 1 )
                 {
@@ -389,7 +389,7 @@ LABEL_80:
       v35 = *(_QWORD *)(a3 + 176);
       v40[1] = 0LL;
       v40[0] = *(_QWORD *)(v35 + 8);
-      v11 = ((__int64 (__fastcall *)(_QWORD, __int64, _QWORD *, __int64, _QWORD, PVOID *, __int64))qword_1C00A8280)(
+      v11 = ((__int64 (__fastcall *)(_QWORD, PIRP, _QWORD *, __int64, _QWORD, PVOID *, __int64))qword_1C00A8280)(
               *(_QWORD *)(a6 + 176),
               v38,
               v40,

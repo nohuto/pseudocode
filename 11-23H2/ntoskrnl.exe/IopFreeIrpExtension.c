@@ -21,9 +21,9 @@ __int64 (__fastcall *__fastcall IopFreeIrpExtension(__int64 a1, int a2, char a3)
   char v3; // al
   __int64 v4; // rsi
   __int64 (__fastcall *v8)(); // rbp
-  __int64 v9; // rcx
+  IRP *v9; // rcx
   int v11; // eax
-  int v12; // eax
+  ULONG Flags; // eax
 
   v3 = *(_BYTE *)(a1 + 71);
   v4 = *(_QWORD *)(a1 + 200);
@@ -35,7 +35,7 @@ __int64 (__fastcall *__fastcall IopFreeIrpExtension(__int64 a1, int a2, char a3)
   }
   else if ( v4 )
   {
-    if ( (a2 == -1 || a2 == 5) && IopIrpHasExtensionType(a1, 5u) )
+    if ( (a2 == -1 || a2 == 5) && IopIrpHasExtensionType((PIRP)a1, 5u) )
     {
       *(_QWORD *)(v4 + 40) = 0LL;
     }
@@ -43,17 +43,17 @@ __int64 (__fastcall *__fastcall IopFreeIrpExtension(__int64 a1, int a2, char a3)
     {
       goto LABEL_14;
     }
-    if ( IopIrpHasExtensionType(a1, 9u) )
+    if ( IopIrpHasExtensionType((PIRP)a1, 9u) )
     {
-      v12 = *(_DWORD *)(v9 + 16);
-      if ( (v12 & 0x200) != 0 )
+      Flags = v9->Flags;
+      if ( (Flags & 0x200) != 0 )
       {
-        IopFreeCopyObjectsFromIrp((_QWORD *)v9);
+        IopFreeCopyObjectsFromIrp(v9);
         *(_BYTE *)(a1 + 65) = 1;
       }
-      else if ( (v12 & 0x100) != 0 )
+      else if ( (Flags & 0x100) != 0 )
       {
-        v8 = IopCopyCompleteReadIrp;
+        v8 = (__int64 (__fastcall *)())IopCopyCompleteReadIrp;
       }
     }
     if ( a2 == -1 )

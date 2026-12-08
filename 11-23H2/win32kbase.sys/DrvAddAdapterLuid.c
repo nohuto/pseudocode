@@ -19,7 +19,7 @@ __int64 __fastcall DrvAddAdapterLuid(struct _LUID a1)
   struct _LUID v9; // [rsp+30h] [rbp+8h] BYREF
 
   v9 = a1;
-  v2 = *(_QWORD *)(((__int64 (__fastcall *)(_QWORD))SGDGetSessionState)(a1) + 24);
+  v2 = *(_QWORD *)(SGDGetSessionState() + 24);
   v3 = *(_QWORD *)(v2 + 1928);
   v4 = *(_DWORD *)(v3 + 1573028);
   if ( v4 >= *(_DWORD *)(v2 + 1300) )

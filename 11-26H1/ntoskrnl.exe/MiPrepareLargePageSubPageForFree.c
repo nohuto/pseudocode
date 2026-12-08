@@ -15,8 +15,7 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR a1, __int64 a2)
   unsigned __int8 CurrentIrql; // di
   unsigned __int8 v5; // di
   unsigned __int8 v6; // di
-  __int64 v7; // rdx
-  unsigned int v8; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+50h] [rbp+8h] BYREF
 
   if ( (unsigned __int16)*(_DWORD *)(a1 + 32) != 2 )
   {
@@ -27,15 +26,14 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR a1, __int64 a2)
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(a2) = 2;
-      KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
+      KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v8 = 0;
+    v7.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v8);
+        KeYieldProcessorEx(&v7);
       }
       while ( *(__int64 *)(a1 + 24) < 0 );
     }
@@ -47,8 +45,7 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR a1, __int64 a2)
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(a2) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
       }
@@ -59,8 +56,7 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR a1, __int64 a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(a2) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
     }
@@ -74,15 +70,14 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR a1, __int64 a2)
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(a2) = 2;
-      KiRaiseIrqlProcessIrqlFlags(v5, a2);
+      KiRaiseIrqlProcessIrqlFlags(v5, 2);
     }
-    v8 = 0;
+    v7.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v8);
+        KeYieldProcessorEx(&v7);
       }
       while ( *(__int64 *)(a1 + 24) < 0 );
     }
@@ -92,8 +87,7 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR a1, __int64 a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(a2) = v5;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
       }
       __writecr8(v5);
     }
@@ -107,15 +101,14 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR a1, __int64 a2)
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(a2) = 2;
-      KiRaiseIrqlProcessIrqlFlags(v6, a2);
+      KiRaiseIrqlProcessIrqlFlags(v6, 2);
     }
-    v8 = 0;
+    v7.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v8);
+        KeYieldProcessorEx(&v7);
       }
       while ( *(__int64 *)(a1 + 24) < 0 );
     }
@@ -125,8 +118,7 @@ __int64 __fastcall MiPrepareLargePageSubPageForFree(ULONG_PTR a1, __int64 a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v7) = v6;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v7);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
       }
       __writecr8(v6);
     }

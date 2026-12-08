@@ -305,7 +305,7 @@ LABEL_32:
                     }
                     v49 &= OffBitBlt(
                              (__int64 (__fastcall *)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int))v46,
-                             (int *)(v18 + 72),
+                             (struct _POINTL *)(v18 + 72),
                              (__int64)v24,
                              v55,
                              (__int64)v54,
@@ -313,7 +313,7 @@ LABEL_32:
                              (__int64)a3,
                              (__int64)v35,
                              &v76,
-                             (__int64 *)&v53,
+                             &v53,
                              (__int64)v71,
                              (__int64)v70,
                              v69,

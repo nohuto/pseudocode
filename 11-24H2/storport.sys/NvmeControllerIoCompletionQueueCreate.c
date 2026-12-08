@@ -90,6 +90,6 @@ __int64 __fastcall NvmeControllerIoCompletionQueueCreate(_SLIST_HEADER *SystemAr
     v5 = -1073741670;
   }
 LABEL_12:
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, ExtendedCommand);
   return (unsigned int)v5;
 }

@@ -134,7 +134,7 @@ void __fastcall RtlpUnlockHeapManagerForCloning(int a1, unsigned int a2)
     qword_180188AA8 = 1LL;
   }
   v22 = 1;
-  v24 = &BaseAddress;
+  v24 = BaseAddress;
   v23 = -1;
   RtlpCSparseBitmapUnlock((__int64)&v22);
   if ( !--RtlpProcessHeapsListLock.RecursionCount )

@@ -34,7 +34,7 @@ __int64 __fastcall MiInsertDemotedPages(__int64 a1, __int64 a2, unsigned __int64
   _QWORD *v17; // r14
   unsigned int *v18; // rdi
   __int64 v19; // rdx
-  __int64 v20; // r12
+  ULONG_PTR v20; // r12
   unsigned int v21; // esi
   unsigned int v22; // r10d
   __int64 v23; // r10
@@ -43,25 +43,24 @@ __int64 __fastcall MiInsertDemotedPages(__int64 a1, __int64 a2, unsigned __int64
   unsigned __int64 v26; // rdx
   signed __int64 v27; // rtt
   int v29; // [rsp+20h] [rbp-78h]
-  unsigned int v30; // [rsp+24h] [rbp-74h] BYREF
-  unsigned int v31; // [rsp+28h] [rbp-70h]
-  unsigned int v32; // [rsp+2Ch] [rbp-6Ch]
-  unsigned __int64 v33; // [rsp+30h] [rbp-68h]
-  unsigned __int64 v34; // [rsp+38h] [rbp-60h]
-  __int64 v35; // [rsp+40h] [rbp-58h]
-  volatile signed __int64 *v36; // [rsp+48h] [rbp-50h]
+  _KSCHEDULING_GROUP_POLICY v30; // [rsp+24h] [rbp-74h] BYREF
+  int v31; // [rsp+2Ch] [rbp-6Ch]
+  unsigned __int64 v32; // [rsp+30h] [rbp-68h]
+  unsigned __int64 v33; // [rsp+38h] [rbp-60h]
+  __int64 v34; // [rsp+40h] [rbp-58h]
+  volatile signed __int64 *v35; // [rsp+48h] [rbp-50h]
 
   v4 = 0LL;
   v5 = a1;
   PfnPageSizeIndex = MiGetPfnPageSizeIndex(a2);
   v7 = PfnPageSizeIndex;
-  v31 = PfnPageSizeIndex;
-  v32 = ((*(_QWORD *)(a2 + 16) & 0x3E0LL) != 0) + 1;
+  v30.AllFlags = PfnPageSizeIndex;
+  v31 = ((*(_QWORD *)(a2 + 16) & 0x3E0LL) != 0) + 1;
   v8 = PfnPageSizeIndex < 2;
   v5 += 14104LL;
   v9 = *(_QWORD *)(v5 + 8 * v8);
   v10 = (volatile signed __int64 *)(v5 + 8 * v8);
-  v36 = v10;
+  v35 = v10;
   v11 = _InterlockedCompareExchange64(v10, (v9 + 1) ^ (v9 ^ (v9 + 1)) & 0xFFFFFFFFFFFF0000uLL, v9);
   if ( v9 != v11 )
   {
@@ -74,7 +73,7 @@ __int64 __fastcall MiInsertDemotedPages(__int64 a1, __int64 a2, unsigned __int64
   }
   v13 = MiPageSizes[v7];
   v14 = MiPageSizes[(unsigned int)(v7 + 1)];
-  v33 = v14;
+  v32 = v14;
   v15 = v13 / v14;
   if ( v13 / v14 )
   {
@@ -83,11 +82,11 @@ __int64 __fastcall MiInsertDemotedPages(__int64 a1, __int64 a2, unsigned __int64
     v18 = (unsigned int *)(v16 + 32);
     v19 = 48 * v14;
     v20 = (__int64)(v16 + 0x220000000000LL) / 48;
-    v35 = 48 * v14;
+    v34 = 48 * v14;
     v29 = (unsigned __int8)~(v7 + 1) << 27;
     while ( 1 )
     {
-      v34 = v16;
+      v33 = v16;
       v20 -= v14;
       v16 -= v19;
       v18 = (unsigned int *)((char *)v18 - v19);
@@ -144,7 +143,7 @@ __int64 __fastcall MiInsertDemotedPages(__int64 a1, __int64 a2, unsigned __int64
       {
         if ( v16 != a2 )
         {
-          v30 = 0;
+          v30.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 24), 0x3FuLL) )
           {
             do
@@ -153,7 +152,7 @@ __int64 __fastcall MiInsertDemotedPages(__int64 a1, __int64 a2, unsigned __int64
             }
             while ( *(__int64 *)(a2 + 24) < 0 );
           }
-          LODWORD(v7) = v31;
+          LODWORD(v7) = v30.AllFlags;
           v23 = a2;
         }
         if ( (*(_QWORD *)(v23 + 40) & 0x20000000000LL) != 0 )
@@ -178,7 +177,7 @@ LABEL_49:
         }
       }
 LABEL_21:
-      if ( a3 < v16 || a3 >= v34 )
+      if ( a3 < v16 || a3 >= v33 )
       {
         if ( v24 )
         {
@@ -186,9 +185,9 @@ LABEL_21:
         }
         if ( (*v18 & 0x40000000) == 0 )
         {
-          v4 += v33;
+          v4 += v32;
         }
-        MiInsertPageInFreeOrZeroedList(v20, v32);
+        MiInsertPageInFreeOrZeroedList(v20, v31);
       }
       else
       {
@@ -204,11 +203,11 @@ LABEL_40:
       }
       _InterlockedAnd64((volatile signed __int64 *)(v16 + 24), 0x7FFFFFFFFFFFFFFFuLL);
 LABEL_27:
-      v14 = v33;
-      v19 = v35;
+      v14 = v32;
+      v19 = v34;
       if ( !--v15 )
       {
-        v10 = v36;
+        v10 = v35;
         break;
       }
     }

@@ -34,10 +34,11 @@ HANDLE __fastcall _OpenSessionDirectory(unsigned int a1)
   {
     StringCchCopyW(SourceString, 0x104uLL, (size_t *)L"\\BaseNamedObjects");
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sS(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xAu,
       (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
       "PENSERVICE__OpenSessionDirectory",
@@ -55,11 +56,11 @@ HANDLE __fastcall _OpenSessionDirectory(unsigned int a1)
     return FileHandle;
   }
   FileHandle = 0LL;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     LODWORD(v4) = v2;
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xBu,
       (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
       "PENSERVICE__OpenSessionDirectory",

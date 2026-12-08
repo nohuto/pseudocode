@@ -36,11 +36,11 @@ __int64 __fastcall SystemEffectDescriptor::CreateOverrideChainLists(
     if ( a2 )
     {
       while ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
-                              a5,
+                              (struct _GUID *)a5,
                               (_OWORD *)(a3 + 16LL * v11)) )
       {
         if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
-                              a6,
+                              (struct _GUID *)a6,
                               (_OWORD *)(a3 + 16LL * v11)) )
         {
           v16 = 281LL;
@@ -72,8 +72,10 @@ LABEL_7:
       }
       while ( 1 )
       {
-        v14 = (_OWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](v12 + 40, v13);
-        if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(a6, v14) )
+        v14 = (_OWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](
+                          (struct _GUID *)(v12 + 40),
+                          v13);
+        if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((struct _GUID *)a6, v14) )
         {
           break;
         }

@@ -30,7 +30,7 @@ void __fastcall MiDirtyPte(__int64 a1, unsigned __int64 a2, __int16 a3)
   if ( (v5 & 1) != 0 )
   {
     v6 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v7 = MiLockWorkingSetShared(a1);
+    v7 = MiLockWorkingSetShared((_KPROCESS *)a1);
     MiLockPageTableInternal(a1, v6, 0);
     v8 = *(_QWORD *)a2;
     if ( (*(_QWORD *)a2 & 1) != 0 )

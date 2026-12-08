@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   __int64 v8; // rdi
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     CanCastTo = Microsoft::WRL::ChainInterfaces<IShellFolder2,IShellFolder,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
                   a1,
@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     if ( CanCastTo < 0 )
     {
       v8 = a1 + 8;
-      if ( InlineIsEqualGUID(a2, &GUID_37d84f60_42cb_11ce_8135_00aa004bb851) )
+      if ( InlineIsEqualGUID((GUID *)a2, &GUID_37d84f60_42cb_11ce_8135_00aa004bb851) )
       {
         *v7 = v8;
         CanCastTo = 0;

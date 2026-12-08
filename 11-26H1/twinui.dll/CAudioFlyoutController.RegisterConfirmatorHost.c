@@ -58,7 +58,10 @@ LABEL_4:
     DWORD2(v13) = 0;
     v14 = v13;
     *(_QWORD *)&v13 = this;
-    v10 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_((__int64)v15, &v13, &v14);
+    v10 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(
+            (HSTRING_HEADER *)v15,
+            (HSTRING_HEADER *)&v13,
+            &v14);
     Microsoft::WRL::Callback<Windows::Foundation::IEventHandler<bool>,_lambda_40faed0f44fdb2c9089c4360c769fbf7_>(
       (__int64 *)&v13,
       v10);

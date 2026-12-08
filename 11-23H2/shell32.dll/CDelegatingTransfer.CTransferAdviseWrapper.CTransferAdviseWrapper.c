@@ -29,7 +29,7 @@ CDelegatingTransfer::CTransferAdviseWrapper *__fastcall CDelegatingTransfer::CTr
          a2,
          (char *)this + 8) >= 0 )
   {
-    Microsoft::WRL::ComPtr<ITransferSource>::operator=((__int64 *)this, (__int64)a3);
+    Microsoft::WRL::ComPtr<ITransferSource>::operator=((__int64 *)this, a3);
   }
   return this;
 }

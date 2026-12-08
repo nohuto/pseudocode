@@ -26,7 +26,10 @@ void __fastcall UwpWindowWrapper::SetImageLocationNoLock(__int64 a1, float *a2)
   {
     if ( *(_QWORD *)(a1 + 296) )
     {
-      v4 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v8, a1, (__int64)a2);
+      v4 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+             (struct tagRECT *)v8,
+             a1,
+             (__int64)a2);
       CurrentThreadId = GetCurrentThreadId();
       v7 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_f0bf3ef6290d6e5ef57ffd26b9b28bf0___(
              v6,

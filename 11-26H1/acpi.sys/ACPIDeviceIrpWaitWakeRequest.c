@@ -8,12 +8,12 @@
  *     WPP_RECORDER_SF_qdqss
  */
 
-__int64 __fastcall ACPIDeviceIrpWaitWakeRequest(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall ACPIDeviceIrpWaitWakeRequest(ULONG_PTR a1, _IRP *a2)
 {
   __int64 DeviceExtension; // rax
   char v4; // r8
   __int64 v5; // rbx
-  __int64 v6; // rdi
+  __int64 Length; // rdi
   const char *v7; // rcx
   const char *v8; // rdx
   int v9; // eax
@@ -22,7 +22,7 @@ __int64 __fastcall ACPIDeviceIrpWaitWakeRequest(ULONG_PTR a1, __int64 a2)
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
   v4 = 0;
   v5 = DeviceExtension;
-  v6 = *(unsigned int *)(*(_QWORD *)(a2 + 184) + 8LL);
+  Length = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length;
   v7 = byte_140073290;
   v8 = byte_140073290;
   if ( DeviceExtension )
@@ -40,13 +40,13 @@ __int64 __fastcall ACPIDeviceIrpWaitWakeRequest(ULONG_PTR a1, __int64 a2)
   }
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    if ( (unsigned int)v6 >= 7 )
+    if ( (unsigned int)Length >= 7 )
     {
       LOBYTE(v9) = -1;
     }
     else
     {
-      v9 = AcpiSystemStateTranslation[v6];
+      v9 = AcpiSystemStateTranslation[Length];
     }
     WPP_RECORDER_SF_qdqss(
       WPP_GLOBAL_Control->AutoLogContext,
@@ -54,7 +54,7 @@ __int64 __fastcall ACPIDeviceIrpWaitWakeRequest(ULONG_PTR a1, __int64 a2)
       0x11u,
       0x22u,
       (LPGUID)&WPP_2c64a3eb75823feba16c7995e2df05b8_Traceguids,
-      a2,
+      (char)a2,
       v9,
       v4,
       v7,
@@ -62,10 +62,10 @@ __int64 __fastcall ACPIDeviceIrpWaitWakeRequest(ULONG_PTR a1, __int64 a2)
   }
   return ACPIDeviceInitializePowerRequest(
            v5,
-           v6,
+           Length,
            0LL,
            (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpCompleteRequest,
-           a2,
+           (__int64)a2,
            0,
            2,
            2);

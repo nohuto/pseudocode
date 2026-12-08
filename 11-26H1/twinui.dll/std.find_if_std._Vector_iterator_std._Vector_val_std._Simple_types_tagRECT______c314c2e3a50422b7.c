@@ -14,7 +14,7 @@ const RECT **__fastcall std::find_if_std::_Vector_iterator_std::_Vector_val_std:
         const RECT *a4)
 {
   const RECT *i; // rsi
-  _DWORD v9[4]; // [rsp+20h] [rbp-38h] BYREF
+  RECT v9; // [rsp+20h] [rbp-38h] BYREF
   tagRECT rcDst; // [rsp+30h] [rbp-28h] BYREF
 
   for ( i = a2; i != a3; ++i )
@@ -22,11 +22,8 @@ const RECT **__fastcall std::find_if_std::_Vector_iterator_std::_Vector_val_std:
     rcDst = 0LL;
     if ( IntersectRect(&rcDst, i, a4) )
     {
-      v9[0] = i->left;
-      v9[1] = i->top;
-      v9[2] = i->right;
-      v9[3] = i->bottom;
-      if ( Geometry::operator==(&rcDst, v9) )
+      v9 = *i;
+      if ( Geometry::operator==(&rcDst, &v9) )
       {
         break;
       }

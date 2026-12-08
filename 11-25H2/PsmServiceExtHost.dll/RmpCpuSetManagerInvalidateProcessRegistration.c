@@ -14,10 +14,10 @@ void __fastcall RmpCpuSetManagerInvalidateProcessRegistration(
         struct _RM_CPU_SET_MANAGER *a1,
         struct _RM_CPU_SET_PROCESS_REGISTRATION *a2)
 {
-  _QWORD *v3; // rcx
+  _LIST_ENTRY *v3; // rcx
   __int64 v4; // r8
   struct _RM_CPU_SET_MANAGER *v5; // r9
-  _QWORD *v6; // rcx
+  _LIST_ENTRY *v6; // rcx
   char *v7; // r8
 
   if ( !(unsigned int)CempListEntryIsNull((_QWORD *)a2 + 11) )

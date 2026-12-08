@@ -14,23 +14,23 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall IopAllocateFileObjectExtension(__int64 a1, __int64 **a2, char a3)
+__int64 __fastcall IopAllocateFileObjectExtension(PFILE_OBJECT a1, __int64 **a2, char a3)
 {
-  __int64 *v3; // rax
+  __int64 *FileObjectExtension; // rax
   unsigned int v8; // ebp
   __int64 *Pool2; // rcx
   __int64 *v10; // rax
 
-  v3 = *(__int64 **)(a1 + 208);
-  if ( v3 )
+  FileObjectExtension = (__int64 *)a1->FileObjectExtension;
+  if ( FileObjectExtension )
   {
-    if ( v3 == qword_140014C50 )
+    if ( FileObjectExtension == qword_140014C50 )
     {
       return 3221225626LL;
     }
     else
     {
-      *a2 = v3;
+      *a2 = FileObjectExtension;
       return 0LL;
     }
   }
@@ -48,13 +48,13 @@ __int64 __fastcall IopAllocateFileObjectExtension(__int64 a1, __int64 **a2, char
       }
       Pool2 = v10;
     }
-    if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 208), (signed __int64)Pool2, 0LL) )
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)&a1->FileObjectExtension, (signed __int64)Pool2, 0LL) )
     {
       if ( Pool2 && Pool2 != qword_140014C50 )
       {
         ExFreePoolWithTag(Pool2, 0);
       }
-      Pool2 = *(__int64 **)(a1 + 208);
+      Pool2 = (__int64 *)a1->FileObjectExtension;
     }
     *a2 = Pool2;
     return v8;

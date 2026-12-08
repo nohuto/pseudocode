@@ -79,7 +79,7 @@ __int64 __fastcall CTasksFolder::CallBack(
     {
       ppvOut = 0LL;
       v11 = IUnknown_QueryService(v10, &IID_IVerifyingTrust, &GUID_00000000_0000_0000_c000_000000000046, &ppvOut);
-      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&ppvOut);
+      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&ppvOut);
       v9 = v11 >= 0;
     }
     memset(&v27, 0, sizeof(v27));

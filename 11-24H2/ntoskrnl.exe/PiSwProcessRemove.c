@@ -25,13 +25,13 @@
  *     RtlDeleteElementGenericTableAvl
  */
 
-void __fastcall PiSwProcessRemove(__int64 a1, char a2)
+void __fastcall PiSwProcessRemove(struct _DEVICE_OBJECT *a1, char a2)
 {
-  __int64 v2; // rbx
-  __int64 v4; // rax
+  const wchar_t ***DeviceExtension; // rbx
+  struct _DEVOBJ_EXTENSION *DeviceObjectExtension; // rax
   const wchar_t *v5; // r11
   const wchar_t **v7; // r8
-  __int64 v8; // rcx
+  __int64 DeviceNode; // rcx
   int v9; // eax
   __int64 v10; // rdx
   __int64 v11; // r8
@@ -55,15 +55,15 @@ void __fastcall PiSwProcessRemove(__int64 a1, char a2)
   const wchar_t *v29; // rcx
   const wchar_t **Buffer; // [rsp+60h] [rbp+10h] BYREF
 
-  v2 = *(_QWORD *)(a1 + 64);
-  v4 = *(_QWORD *)(a1 + 312);
+  DeviceExtension = (const wchar_t ***)a1->DeviceExtension;
+  DeviceObjectExtension = a1->DeviceObjectExtension;
   v5 = 0LL;
-  v7 = *(const wchar_t ***)v2;
-  Buffer = *(const wchar_t ***)v2;
-  v8 = *(_QWORD *)(v4 + 40);
-  if ( v8 )
+  v7 = *DeviceExtension;
+  Buffer = *DeviceExtension;
+  DeviceNode = (__int64)DeviceObjectExtension->DeviceNode;
+  if ( DeviceNode )
   {
-    v5 = *(const wchar_t **)(v8 + 48);
+    v5 = *(const wchar_t **)(DeviceNode + 48);
   }
   if ( (byte_140EF02C4 & 0x40) != 0 )
   {
@@ -82,20 +82,29 @@ void __fastcall PiSwProcessRemove(__int64 a1, char a2)
     {
       v26 = v7[1];
     }
-    McTemplateK0zzztdd_EtwWriteTransfer(v8, (__int64)v28, (__int64)v7, v26, v28, v5, a2, v27, *(_DWORD *)(v2 + 8));
+    McTemplateK0zzztdd_EtwWriteTransfer(
+      DeviceNode,
+      (__int64)v28,
+      (__int64)v7,
+      v26,
+      v28,
+      v5,
+      a2,
+      v27,
+      *((_DWORD *)DeviceExtension + 2));
   }
-  v9 = *(_DWORD *)(v2 + 8);
+  v9 = *((_DWORD *)DeviceExtension + 2);
   if ( (v9 & 0x20) == 0 )
   {
     if ( (v9 & 1) != 0 )
     {
-      *(_DWORD *)(v2 + 8) = v9 & 0xFFFFFFFE;
+      *((_DWORD *)DeviceExtension + 2) = v9 & 0xFFFFFFFE;
       PiSwDeviceInterfacesUpdateState((__int64)Buffer, 0);
     }
     if ( !a2 )
     {
-      PiSwMakePdoInactive(a1);
-      if ( (*(_DWORD *)(v2 + 8) & 0x48) != 8 )
+      PiSwMakePdoInactive((__int64)a1);
+      if ( ((_DWORD)DeviceExtension[1] & 0x48) != 8 )
       {
         PiSwUnassociateDeviceObject(a1);
       }

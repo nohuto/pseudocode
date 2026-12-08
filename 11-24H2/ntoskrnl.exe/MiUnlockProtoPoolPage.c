@@ -94,7 +94,7 @@ __int64 __fastcall MiUnlockProtoPoolPage(ULONG_PTR a1, unsigned __int8 a2)
   bool v20; // zf
   signed __int32 v21; // eax
   __int64 v22; // rdx
-  unsigned __int64 v23; // r8
+  ULONG_PTR v23; // r8
   __int64 v24; // rax
   unsigned __int64 v25; // r15
   struct _KPRCB *CurrentPrcb; // r8
@@ -237,7 +237,7 @@ LABEL_56:
       {
         MiReleasePageFileInfo(*((_QWORD *)qword_140E30108 + ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL)), v45, 1);
       }
-      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4));
+      MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4), 2);
     }
     else
     {
@@ -505,7 +505,7 @@ LABEL_33:
   {
     if ( KiIrqlFlags )
     {
-      result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v2);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
     }
     __writecr8(v2);
   }

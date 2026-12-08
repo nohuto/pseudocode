@@ -36,7 +36,7 @@ __int64 __fastcall PiDmCacheDataEncode(int a1, int *a2, unsigned int a3, int a4,
   }
   if ( a1 == 13 )
   {
-    v9 = PnpStringFromGuid(a2, v14);
+    v9 = PnpStringFromGuid((GUID *)a2, v14);
     if ( (v9 & 0x80000000) != 0 )
     {
       return v9;

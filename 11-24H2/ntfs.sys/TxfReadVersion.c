@@ -129,7 +129,7 @@ void __fastcall TxfReadVersion(
   v61 = (__int64 *)(v13 + 280);
   v64 = 0LL;
   v77 = 0LL;
-  v76 = (char *)NtfsMapUserBuffer(a2, 1073741840);
+  v76 = (char *)NtfsMapUserBuffer((PIRP)a2, 1073741840);
   if ( *(_QWORD *)(v9 + 8) )
   {
     v58 = 0;
@@ -219,7 +219,7 @@ LABEL_16:
     {
       v29 = RtlEnumerateGenericTableLikeADirectory(
               (PRTL_AVL_TABLE)(v28 + 152),
-              TxfMatchPageRange,
+              (PRTL_AVL_MATCH_FUNCTION)TxfMatchPageRange,
               &MatchData,
               0,
               &RestartKey,
@@ -325,7 +325,7 @@ LABEL_29:
       {
         v41 = RtlEnumerateGenericTableLikeADirectory(
                 (PRTL_AVL_TABLE)(v39 + 152),
-                TxfMatchPageRange,
+                (PRTL_AVL_MATCH_FUNCTION)TxfMatchPageRange,
                 &MatchData,
                 i,
                 &RestartKey,

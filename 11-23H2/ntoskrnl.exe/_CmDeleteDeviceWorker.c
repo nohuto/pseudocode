@@ -31,7 +31,7 @@ __int64 __fastcall CmDeleteDeviceWorker(size_t a1, const wchar_t *a2, __int16 a3
   ULONG v8; // r14d
   int DeviceContainerIdFromBase; // ebx
   int DeviceRegProp; // eax
-  const WCHAR *v11; // r14
+  const wchar_t *v11; // r14
   int ObjectProperty; // eax
   int i; // eax
   const wchar_t *v14; // rdi
@@ -213,7 +213,7 @@ LABEL_22:
                 v19 = v6;
                 MatchingDeviceList = CmGetMatchingDeviceList(
                                        a1,
-                                       (__int64)&CmMatchLastKnownParentCallback,
+                                       (__int64)CmMatchLastKnownParentCallback,
                                        (__int64)v11,
                                        (__int64)v6,
                                        j,

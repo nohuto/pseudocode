@@ -70,7 +70,7 @@ __int64 __fastcall DpiFdoStopAdapter(struct _DEVICE_OBJECT *a1, struct _DXGK_DIS
   *((_DWORD *)DeviceExtension + 59) = 4;
   if ( (v7 & 1) == 0 )
   {
-    DpiFdoDisarmWaitWake((__int64)a1);
+    DpiFdoDisarmWaitWake(a1);
   }
   if ( *((_DWORD *)DeviceExtension + 4) == 1953656900 && *((_DWORD *)DeviceExtension + 5) == 2 )
   {
@@ -128,7 +128,7 @@ __int64 __fastcall DpiFdoStopAdapter(struct _DEVICE_OBJECT *a1, struct _DXGK_DIS
       ReleaseMiniportListMutex();
       if ( (DeviceExtension[4040] & 1) != 0 )
       {
-        DpiPnpNotifyGdi((__int64)a1, 0, (__int64)started, v9, 1, (__int64)a2);
+        DpiPnpNotifyGdi(a1, 0, (__int64)started, v9, 1, (__int64)a2);
       }
       else
       {
@@ -218,7 +218,7 @@ __int64 __fastcall DpiFdoStopAdapter(struct _DEVICE_OBJECT *a1, struct _DXGK_DIS
       ExReleaseResourceLite((PERESOURCE)(DeviceExtension + 3440));
       KeLeaveCriticalRegion();
     }
-    DpiFdoDestroyRelatedObjects((__int64)a1, a2, 0);
+    DpiFdoDestroyRelatedObjects(a1, a2, 0);
     DpiBrightnessStopDevice(a1);
     DpiDestroyBlockList((__int64)DeviceExtension);
     if ( *((_DWORD *)DeviceExtension + 1030) != 3 )
@@ -247,7 +247,7 @@ __int64 __fastcall DpiFdoStopAdapter(struct _DEVICE_OBJECT *a1, struct _DXGK_DIS
   {
     if ( v20 )
     {
-      v23 = (unsigned int)DpiFdoStopDeviceAndReleasePostDisplayOwnership((__int64)a1, 0);
+      v23 = (unsigned int)DpiFdoStopDeviceAndReleasePostDisplayOwnership(a1, 0);
     }
     else if ( IsMsBddAnchoredDevice )
     {
@@ -264,7 +264,7 @@ __int64 __fastcall DpiFdoStopAdapter(struct _DEVICE_OBJECT *a1, struct _DXGK_DIS
   }
   if ( *((_QWORD *)DeviceExtension + 174) )
   {
-    DpiFdoDisconnectInterrupt((__int64)a1);
+    DpiFdoDisconnectInterrupt(a1);
   }
   v24 = (POHANDLE)*((_QWORD *)DeviceExtension + 61);
   if ( v24 )

@@ -18,11 +18,11 @@ void __fastcall xxxDrainQueueCompletions(void *a1, __int64 a2)
   __int64 v4; // rbx
   int v5; // esi
   NTSTATUS v6; // eax
-  PVOID ApcContext; // rdi
+  void **ApcContext; // rdi
   struct tagWND *v8; // rcx
-  __int64 v9; // r14
+  _SLIST_HEADER **v9; // r14
   char v10; // bp
-  __int64 v11; // r14
+  _SLIST_HEADER **v11; // r14
   __int64 v12; // rdx
   __int64 v13; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+40h] [rbp-58h] BYREF
@@ -47,7 +47,7 @@ void __fastcall xxxDrainQueueCompletions(void *a1, __int64 a2)
   while ( 1 )
   {
     v6 = ZwRemoveIoCompletionEx(*(HANDLE *)(v4 + 1672), &IoCompletionInformation, 1u, &NumEntriesRemoved, &Timeout, 0);
-    ApcContext = IoCompletionInformation.ApcContext;
+    ApcContext = (void **)IoCompletionInformation.ApcContext;
     if ( v6 )
     {
       break;
@@ -65,7 +65,7 @@ void __fastcall xxxDrainQueueCompletions(void *a1, __int64 a2)
       if ( IoCompletionInformation.ApcContext >= (PVOID)2
         || (v8 = *(struct tagWND **)(v4 + 8 * (__int64)IoCompletionInformation.ApcContext + 1712)) == 0LL )
       {
-        v9 = *(_QWORD *)(v4 + 1712);
+        v9 = *(_SLIST_HEADER ***)(v4 + 1712);
         v10 = 0;
         if ( v9 )
         {
@@ -73,16 +73,16 @@ void __fastcall xxxDrainQueueCompletions(void *a1, __int64 a2)
           Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(
             BugCheckParameter3,
             *(_QWORD *)(v4 + 1712));
-          xxxSendMessage(v9, 96LL, 8LL, ApcContext);
+          xxxSendMessage(v9, 96LL, 8uLL, ApcContext);
           Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v12);
         }
-        v11 = *(_QWORD *)(v4 + 1720);
+        v11 = *(_SLIST_HEADER ***)(v4 + 1720);
         if ( v11 )
         {
           Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(
             BugCheckParameter3,
             *(_QWORD *)(v4 + 1720));
-          xxxSendMessage(v11, 96LL, 8LL, ApcContext);
+          xxxSendMessage(v11, 96LL, 8uLL, ApcContext);
           Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v13);
         }
         else if ( !v10 )

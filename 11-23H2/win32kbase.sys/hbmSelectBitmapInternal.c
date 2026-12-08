@@ -41,18 +41,18 @@
 
 HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2, int a3, int a4, int a5)
 {
-  HBITMAP v6; // r13
+  struct HOBJ__ *v6; // r13
   struct Gre::Base::SESSION_GLOBALS *v9; // rdi
   HSEMAPHORE v10; // rbx
   int v11; // edi
-  __int64 v12; // rcx
+  DC *v12; // rcx
   SURFACE *v13; // rsi
   __int64 v14; // rbx
   __int64 v15; // rax
-  _QWORD *v16; // r9
+  DC *v16; // r9
   unsigned int v17; // r14d
   DC *v18; // rcx
-  __int64 v19; // r14
+  SURFACE *v19; // r14
   struct _BASEOBJECT *v20; // rcx
   struct HOBJ__ *v21; // r12
   DC *v22; // rcx
@@ -104,31 +104,31 @@ HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2,
       EngAcquireSemaphore(v10);
     }
     GreAcquireHmgrSemaphore();
-    v12 = *(_QWORD *)a1;
+    v12 = *(DC **)a1;
     v13 = v48;
     v44 = 0LL;
-    v14 = *(_QWORD *)(v12 + 48);
-    v15 = HmgPentryFromPobj((_DWORD *)v12);
-    v16 = *(_QWORD **)a1;
+    v14 = *((_QWORD *)v12 + 6);
+    v15 = HmgPentryFromPobj(v12);
+    v16 = *(DC **)a1;
     v17 = *(_DWORD *)(v15 + 8) & 0xFFFFFFFE;
     if ( *(_DWORD *)(*(_QWORD *)a1 + 32LL) == 1
       && (!*((_DWORD *)v13 + 42)
        || (*(_DWORD *)v13 & 0x800000) != 0 && _bittest16((const signed __int16 *)v13 + 51, 9u)
-       || *((_QWORD *)v13 + 20) == *v16)
-      && (unsigned int)bIsCompatible(&v44, *((_QWORD *)v13 + 16), (__int64)v13, v16[6], 1)
+       || *((_QWORD *)v13 + 20) == *(_QWORD *)v16)
+      && (unsigned int)bIsCompatible(&v44, *((_QWORD *)v13 + 16), (__int64)v13, *((_QWORD *)v16 + 6), 1)
       && (unsigned int)bIsSurfaceAllowedInDC((__int64)v13, *(_QWORD *)(*(_QWORD *)a1 + 48LL))
       && (!v17 || (*((_DWORD *)v13 + 28) & 0x800) == 0)
       && (a5 || v17) )
     {
       v18 = *(DC **)a1;
-      v19 = *(_QWORD *)(*(_QWORD *)a1 + 496LL);
+      v19 = *(SURFACE **)(*(_QWORD *)a1 + 496LL);
       if ( !v19 )
       {
         v19 = SURFACE::pdibDefault;
       }
-      if ( _bittest((const signed __int32 *)(v19 + 112), 0x1Au)
+      if ( _bittest((const signed __int32 *)v19 + 28, 0x1Au)
         && _bittest((const signed __int32 *)v13 + 28, 0x1Au)
-        && (*(_DWORD *)(v19 + 116) & 0x200) == 0
+        && (*((_DWORD *)v19 + 29) & 0x200) == 0
         || a4
         || a3 )
       {
@@ -148,7 +148,7 @@ HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2,
             HmgIncrementShareReferenceCount(v20);
           }
         }
-        if ( (*(_DWORD *)(v19 + 112) & 0x1000000) != 0 )
+        if ( (*((_DWORD *)v19 + 28) & 0x1000000) != 0 )
         {
           v21 = *(struct HOBJ__ **)v19;
         }
@@ -156,11 +156,11 @@ HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2,
         {
           v21 = 0LL;
         }
-        v6 = *(HBITMAP *)(v19 + 32);
-        if ( a2 != (struct HOBJ__ *)v6 )
+        v6 = (struct HOBJ__ *)*((_QWORD *)v19 + 4);
+        if ( a2 != v6 )
         {
           v22 = *(DC **)a1;
-          if ( v13 == (SURFACE *)SURFACE::pdibDefault )
+          if ( v13 == SURFACE::pdibDefault )
           {
             DC::pSurface(v22, 0LL);
           }
@@ -181,25 +181,25 @@ HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2,
           *(_DWORD *)(*(_QWORD *)(*(_QWORD *)a1 + 976LL) + 152LL) |= 0xFu;
           if ( v19 != SURFACE::pdibDefault )
           {
-            if ( (*(_DWORD *)(v19 + 112) & 0x10) != 0 && (int)IsvMirrorIncludeNotifySupported() >= 0 )
+            if ( (*((_DWORD *)v19 + 28) & 0x10) != 0 && (int)IsvMirrorIncludeNotifySupported() >= 0 )
             {
               vMirrorIncludeNotifyWrap();
             }
-            SURFACE::vDec_cRef((SURFACE *)v19);
-            if ( !*(_DWORD *)(v19 + 168) )
+            SURFACE::vDec_cRef(v19);
+            if ( !*((_DWORD *)v19 + 42) )
             {
               if ( v21 )
               {
                 v21 = *(struct HOBJ__ **)v19;
               }
-              if ( (*(_DWORD *)(v19 + 112) & 0x8000000) != 0 )
+              if ( (*((_DWORD *)v19 + 28) & 0x8000000) != 0 )
               {
-                v23 = *(_QWORD *)(v19 + 128);
-                *(_QWORD *)(v19 + 128) = 0LL;
+                v23 = *((_QWORD *)v19 + 16);
+                *((_QWORD *)v19 + 16) = 0LL;
                 v42 = v23;
                 XEPALOBJ::vUnrefPalette((XEPALOBJ *)&v42);
               }
-              *(_DWORD *)(v19 + 112) &= ~0x8000000u;
+              *((_DWORD *)v19 + 28) &= ~0x8000000u;
             }
           }
           if ( (int)IsvMirrorIncludeNotifySupported() >= 0 )
@@ -222,7 +222,7 @@ HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2,
             v29 = *(_DWORD *)(*(_QWORD *)a1 + 36LL) & 0xFFFF7FFF;
           }
           *(_DWORD *)(*(_QWORD *)a1 + 36LL) = v29;
-          if ( v13 != (SURFACE *)SURFACE::pdibDefault )
+          if ( v13 != SURFACE::pdibDefault )
           {
             HmgIncrementShareReferenceCount(v13);
             ++*((_DWORD *)v13 + 42);
@@ -261,7 +261,7 @@ HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2,
             v37 = v45;
             SURFREF::SURFREF((SURFREF *)v49, v21, v45);
             SURFREF::bDeleteSurface((SURFREF *)v49);
-            v6 = *(HBITMAP *)(*((_QWORD *)v37 + 396) + 168LL);
+            v6 = *(struct HOBJ__ **)(*((_QWORD *)v37 + 396) + 168LL);
             SURFREF::~SURFREF((SURFREF *)v49);
           }
         }
@@ -279,5 +279,5 @@ HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2,
   }
   DYNAMICMODECHANGESHARELOCK::~DYNAMICMODECHANGESHARELOCK((DYNAMICMODECHANGESHARELOCK *)v39);
   SURFREF::~SURFREF((SURFREF *)v47);
-  return v6;
+  return (HBITMAP)v6;
 }

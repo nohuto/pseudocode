@@ -150,9 +150,11 @@ __int64 __fastcall IsGameManager::UpdateGameConfigStoreFromKGL(
   if ( !v12 || a4 <= 2 )
   {
     LODWORD(v77) = (32 * a5) | 0x11;
-    GameProfileFromAttribute = (*(__int64 (__fastcall **)(struct KnownGameList::IGameEntry *, bool *))(*(_QWORD *)a2 + 40LL))(
+    GameProfileFromAttribute = (*(__int64 (__fastcall **)(struct KnownGameList::IGameEntry *, bool *, struct _GUID *, unsigned int))(*(_QWORD *)a2 + 40LL))(
                                  a2,
-                                 v71);
+                                 v71,
+                                 a3,
+                                 a4);
     v14 = GameProfileFromAttribute;
     if ( GameProfileFromAttribute < 0 )
     {

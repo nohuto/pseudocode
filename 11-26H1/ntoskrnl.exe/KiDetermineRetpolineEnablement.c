@@ -26,7 +26,7 @@ char __fastcall KiDetermineRetpolineEnablement(__int64 a1)
       LOBYTE(v2) = KiIsPgiKernel();
       if ( !(_BYTE)v2 )
       {
-        LOBYTE(v2) = (unsigned __int8)KiDetectHardwareSpecControlFeatures((__int64)KeGetCurrentPrcb(), 0LL, &v4, 0LL);
+        LOBYTE(v2) = (unsigned __int8)KiDetectHardwareSpecControlFeatures(KeGetCurrentPrcb(), 0LL, &v4, 0LL);
         if ( (KiFeatureSettings & 5) == 0 )
         {
           v2 = *(_QWORD *)(a1 + 240);

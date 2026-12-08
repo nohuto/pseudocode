@@ -9,7 +9,7 @@
 
 __int64 __fastcall ApplicationContainerActivationComponent::InitializePrivilegedOperations(
         ApplicationContainerActivationComponent *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         struct IUnknown *a3)
 {
   int v3; // eax

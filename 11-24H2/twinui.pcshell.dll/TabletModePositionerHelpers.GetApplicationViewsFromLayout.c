@@ -30,12 +30,12 @@ __int64 __fastcall TabletModePositionerHelpers::GetApplicationViewsFromLayout(
   __int64 v17; // rbx
   __int64 (__fastcall *v18)(__int64, GUID *, __int64 *); // rdi
   __int64 *v19; // rax
-  __int64 v21; // rax
+  IUnknownVtbl *lpVtbl; // rax
   struct IApplicationView *v22; // rax
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+38h]
   __int64 v24; // [rsp+70h] [rbp+40h] BYREF
-  struct IApplicationView *v25; // [rsp+78h] [rbp+48h] BYREF
-  __int64 v26; // [rsp+80h] [rbp+50h] BYREF
+  struct IUnknown v25; // [rsp+78h] [rbp+48h] BYREF
+  struct IUnknown v26; // [rsp+80h] [rbp+50h] BYREF
 
   *(_QWORD *)a3 = 0LL;
   *a4 = 0LL;
@@ -43,8 +43,8 @@ __int64 __fastcall TabletModePositionerHelpers::GetApplicationViewsFromLayout(
   v8 = (*(__int64 (__fastcall **)(TabletModePositionerHelpers *, __int64))(*(_QWORD *)this + 80LL))(this, 1LL);
   if ( v8 )
   {
-    v26 = 0LL;
-    v25 = 0LL;
+    v26.lpVtbl = 0LL;
+    v25.lpVtbl = 0LL;
     v24 = 0LL;
     v9 = *(__int64 (__fastcall **)(TabletModePositionerHelpers *, _QWORD, __int64, GUID *, __int64 *))(*(_QWORD *)this + 104LL);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
@@ -61,7 +61,7 @@ LABEL_11:
         (const char *)(unsigned int)v10);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v25);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v26);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v26);
       return v11;
     }
     v13 = v24;
@@ -87,7 +87,7 @@ LABEL_11:
       }
       v17 = v24;
       v18 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v24 + 48LL);
-      v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v25);
+      v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v25);
       v10 = v18(v17, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v19);
       v11 = v10;
       if ( v10 < 0 )
@@ -96,16 +96,16 @@ LABEL_11:
         goto LABEL_11;
       }
     }
-    v21 = v26;
-    v26 = 0LL;
-    *(_QWORD *)a3 = v21;
-    v22 = v25;
-    v25 = 0LL;
+    lpVtbl = v26.lpVtbl;
+    v26.lpVtbl = 0LL;
+    *(_QWORD *)a3 = lpVtbl;
+    v22 = (struct IApplicationView *)v25.lpVtbl;
+    v25.lpVtbl = 0LL;
     *a4 = v22;
     *(_DWORD *)a2 = v8;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v25);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v26);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v26);
   }
   return 0LL;
 }

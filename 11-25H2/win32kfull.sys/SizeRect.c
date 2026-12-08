@@ -50,7 +50,7 @@ __int64 __fastcall SizeRect(struct MOVESIZEDATA *a1, __int64 a2, struct tagMONIT
     v9 = (__int16)a2 - *((_DWORD *)a1 + 42);
     v10 = (unsigned int)(SWORD1(a2) - *((_DWORD *)a1 + 43));
     v37 = __PAIR64__(v10, v9);
-    if ( v9 == *((_DWORD *)a1 + 63) && (_DWORD)v10 == *((_DWORD *)a1 + 64) )
+    if ( __PAIR64__(v10, v9) == *(_QWORD *)((char *)a1 + 252) )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
@@ -109,7 +109,7 @@ __int64 __fastcall SizeRect(struct MOVESIZEDATA *a1, __int64 a2, struct tagMONIT
     {
       if ( (*(_BYTE *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 40LL) + 31LL) & 0x40) == 0 )
       {
-        goto LABEL_31;
+        goto LABEL_30;
       }
       v18 = v21 - *((_DWORD *)a1 + v17 + 22);
       if ( v18 < 0 )
@@ -118,7 +118,7 @@ __int64 __fastcall SizeRect(struct MOVESIZEDATA *a1, __int64 a2, struct tagMONIT
       }
       if ( v22 <= v18 )
       {
-        goto LABEL_31;
+        goto LABEL_30;
       }
     }
     v24 = -v18;
@@ -128,7 +128,7 @@ __int64 __fastcall SizeRect(struct MOVESIZEDATA *a1, __int64 a2, struct tagMONIT
     }
     *((_DWORD *)a1 + v17 + 10) = *((_DWORD *)a1 + v20 + 10) + v24;
   }
-LABEL_31:
+LABEL_30:
   v25 = *((int *)a1 + 44);
   v26 = (struct tagMONITOR *)dword_14037E678[v25];
   if ( (int)v26 >= 0 )
@@ -156,7 +156,7 @@ LABEL_31:
     {
       if ( (*(_BYTE *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 40LL) + 31LL) & 0x40) == 0 )
       {
-        goto LABEL_45;
+        goto LABEL_44;
       }
       v30 = v33 - *((_DWORD *)a1 + v28 + 22);
       if ( v30 < 0 )
@@ -165,7 +165,7 @@ LABEL_31:
       }
       if ( v35 <= v30 )
       {
-        goto LABEL_45;
+        goto LABEL_44;
       }
     }
     v36 = -v30;
@@ -175,7 +175,7 @@ LABEL_31:
     }
     *((_DWORD *)a1 + v28 + 10) = *((_DWORD *)a1 + v32 + 10) + v36;
   }
-LABEL_45:
+LABEL_44:
   if ( (*((_DWORD *)a1 + 50) & 0x100) != 0 )
   {
     SnapSizeRect(a1, Prop, v26, a4);

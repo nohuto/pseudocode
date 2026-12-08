@@ -29,7 +29,7 @@ __int64 __fastcall KiTryPopulateLogicalProcessorInformation(
 
   if ( a3 || !(unsigned int)RtlpAndAffinityExNoResult(a2, a1) )
   {
-    RtlOrAffinityEx(a2, a1, (__int64)a2);
+    RtlOrAffinityEx(a2, a1, a2);
     v15 = 0;
     for ( i = 0; i < a1->Count; v15 = v17 )
     {

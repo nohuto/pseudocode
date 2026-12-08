@@ -11,20 +11,20 @@
  */
 
 void __fastcall wil::details::unique_storage<wil::details::resource_policy<void *,int (void *),&int UnregisterWaitUntilOOBECompleted(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::reset(
-        __int64 *a1,
+        struct IInspectable *a1,
         __int64 a2)
 {
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
-  __int64 (__fastcall *v5)(_QWORD); // [rsp+38h] [rbp+10h] BYREF
+  struct IInspectableVtbl *lpVtbl; // [rsp+30h] [rbp+8h] BYREF
+  __int64 (*v5)(void); // [rsp+38h] [rbp+10h] BYREF
   char v6; // [rsp+40h] [rbp+18h] BYREF
 
-  if ( *a1 )
+  if ( a1->lpVtbl )
   {
-    v4 = *a1;
+    lpVtbl = a1->lpVtbl;
     wil::last_error_context::last_error_context((wil::last_error_context *)&v6);
-    v5 = (__int64 (__fastcall *)(_QWORD))UnregisterWaitUntilOOBECompleted;
-    wistd::invoke<int (*)(void *),void * &>(&v5, &v4);
+    v5 = UnregisterWaitUntilOOBECompleted;
+    wistd::invoke<int (*)(void *),void * &>((__int64 (__fastcall **)(_QWORD))&v5, &lpVtbl);
     wil::last_error_context::~last_error_context((wil::last_error_context *)&v6);
   }
-  *a1 = a2;
+  a1->lpVtbl = (struct IInspectableVtbl *)a2;
 }

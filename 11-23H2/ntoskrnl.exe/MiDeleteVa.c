@@ -42,8 +42,8 @@
 
 __int64 __fastcall MiDeleteVa(__int64 a1, unsigned __int64 a2, int a3)
 {
-  ULONG_PTR v3; // rbx
-  ULONG_PTR v6; // rdi
+  __int64 v3; // rbx
+  __int64 v6; // rdi
   __int64 v7; // r13
   __int64 v8; // r10
   __int64 v9; // r15
@@ -637,7 +637,11 @@ LABEL_92:
                       *(_DWORD *)(v9 + 12) = v58;
                       if ( (_DWORD)v58 == *(_DWORD *)(v9 + 8) && (*(_BYTE *)(v9 + 4) & 4) == 0 )
                       {
-                        qsort((void *)(v9 + 24), (unsigned int)v58, 8uLL, MiTbFlushSort);
+                        qsort(
+                          (void *)(v9 + 24),
+                          (unsigned int)v58,
+                          8uLL,
+                          (int (__cdecl *)(const void *, const void *))MiTbFlushSort);
                         MiCompressTbFlushList(v9);
                         v58 = *(unsigned int *)(v9 + 12);
                         if ( (_DWORD)v58 == *(_DWORD *)(v9 + 8) )
@@ -689,7 +693,7 @@ LABEL_70:
         if ( (v10 & 0x800) != 0 )
         {
           MiDeleteLargeUserPde(a1, a2, 0);
-          MiFlushTbListEarly(v9, 0LL);
+          MiFlushTbListEarly(v9, 0);
           return 0LL;
         }
         if ( (v10 & 0x10) != 0 )

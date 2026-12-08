@@ -49,7 +49,7 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(RTL_SRWLOCK *this
   LONG v19; // r8d
   float v20; // xmm1_4
   LONG v21; // ecx
-  __int64 *v22; // rdi
+  RTL_SRWLOCK *v22; // rdi
   __int64 v23; // rax
   __int64 v24; // rax
   int v25; // r15d
@@ -108,7 +108,7 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(RTL_SRWLOCK *this
     pvParam.right = (int)v11;
     pvParam.bottom = v10;
     *(struct tagRECT *)((char *)a2 + 40) = pvParam;
-    v13 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction((__int64 *)&this[7]);
+    v13 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction(this + 7);
     v17 = WindowDragInputProvider::DragCompletionActionToArragementAction(v13, v14, v15, v16);
     *((_DWORD *)a2 + 4) = v17;
     if ( v17 == 1 )
@@ -125,34 +125,34 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(RTL_SRWLOCK *this
       pvParam.bottom = v19;
       *(struct tagRECT *)((char *)a2 + 20) = pvParam;
     }
-    if ( winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::ShouldShowThumbnail((__int64 *)&this[7]) )
+    if ( winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::ShouldShowThumbnail(this + 7) )
     {
       pvParam.left = 0;
       if ( !SystemParametersInfoW(0x26u, 0, &pvParam, 0) || !pvParam.left )
       {
         goto LABEL_13;
       }
-      v22 = (__int64 *)&this[5];
+      v22 = this + 5;
       v23 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::AppWindow(v22);
       winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::TryInsertAfterWindow(
         v22,
         v23);
-      v24 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::Window(v22);
+      v24 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::Window((__int64 *)v22);
       *((_DWORD *)a2 + 14) = 250;
     }
     else
     {
       winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::TryInsertAfterWindow(
-        (__int64 *)&this[5],
+        this + 5,
         -1LL);
-      v24 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::AppWindow((__int64 *)&this[5]);
+      v24 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::AppWindow(this + 5);
       *((_DWORD *)a2 + 14) = 0;
     }
     *((_QWORD *)a2 + 8) = v24;
 LABEL_13:
     v25 = *(_DWORD *)(winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult2<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>::SuggestedWindowPositions(
                         v8,
-                        (__int64)&pvParam)
+                        &pvParam)
                     + 8);
     v26 = *(winrt::Windows::Internal::Shell::RegistrationData **)&pvParam.left;
     if ( *(_QWORD *)&pvParam.left )
@@ -181,7 +181,7 @@ LABEL_13:
   *((_DWORD *)a2 + 9) = 1;
   *((_DWORD *)a2 + 4) = 0;
   *((_DWORD *)a2 + 14) = 0;
-  *((_QWORD *)a2 + 8) = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::AppWindow((__int64 *)&this[5]);
+  *((_QWORD *)a2 + 8) = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::AppWindow(this + 5);
   *(struct tagRECT *)((char *)a2 + 40) = *WindowDragInputProvider::GetSafetyRectFromMonitor(
                                             v29,
                                             &pvParam,

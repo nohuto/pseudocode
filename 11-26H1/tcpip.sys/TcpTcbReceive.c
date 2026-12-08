@@ -226,7 +226,7 @@ PVOID __fastcall TcpTcbReceive(__int64 a1, unsigned __int64 a2, __int64 *a3, __i
   __int16 v176[4]; // [rsp+20h] [rbp-E0h]
   char v177[8]; // [rsp+28h] [rbp-D8h]
   char v178[8]; // [rsp+28h] [rbp-D8h]
-  char v179[8]; // [rsp+28h] [rbp-D8h]
+  __int64 v179; // [rsp+28h] [rbp-D8h]
   __int64 v180; // [rsp+30h] [rbp-D0h]
   __int64 v181; // [rsp+38h] [rbp-C8h]
   __int64 v182; // [rsp+40h] [rbp-C0h]
@@ -292,16 +292,10 @@ PVOID __fastcall TcpTcbReceive(__int64 a1, unsigned __int64 a2, __int64 *a3, __i
   {
     if ( dword_14022C424 && (!TcpipTraceFiltersExist || (v13 & 0x80u) != 0LL) && (unk_140236823 & 0x10) != 0 )
     {
-      *(_QWORD *)v179 = *a3;
+      v179 = *a3;
       *(_QWORD *)v205.Data4 = 0LL;
       *(_QWORD *)&v205.Data1 = a2;
-      McTemplateK0pqp_EtwWriteTransfer(
-        MICROSOFT_TCPIP_PROVIDER_Context,
-        &TCPIP_SILENTMODE,
-        &v205,
-        a2,
-        2,
-        *(_QWORD *)v179);
+      McTemplateK0pqp_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &TCPIP_SILENTMODE, &v205, a2, 2, v179);
     }
     LODWORD(v13) = HIDWORD(KeGetPcr()[1].LockArray);
     v50 = *a3;

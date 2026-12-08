@@ -43,7 +43,7 @@ __int64 __fastcall CApplicationViewManager::SetViewInFocus(RTL_SRWLOCK *this, st
         (__int64)this,
         (void (__fastcall ***)(_QWORD, GUID *, __int64 **))Ptr,
         9u,
-        (__int64)a2);
+        (struct IUnknown *)a2);
     }
   }
   if ( *v5 != a2 )

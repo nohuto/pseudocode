@@ -67,7 +67,7 @@ LABEL_10:
     }
   }
 LABEL_17:
-  LOBYTE(v9) = KiInitializeMutant(a1, a2, 0, 0);
+  LOBYTE(v9) = KiInitializeMutant((_KMUTANT *)a1, a2, 0, 0);
   if ( v5 )
   {
     v10 = (_QWORD **)(v5 + 6);

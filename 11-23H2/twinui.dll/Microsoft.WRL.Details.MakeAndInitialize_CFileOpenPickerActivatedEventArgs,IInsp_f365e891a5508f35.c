@@ -27,7 +27,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CFileOpenPickerAct
   CFileOpenPickerActivatedEventArgs *v10; // rsi
   int v11; // ebx
   const unsigned __int16 *v12; // rdi
-  _DWORD *v13; // rcx
+  GUID *v13; // rcx
   _DWORD *v14; // rdx
   CFileOpenPickerActivatedEventArgs *v16; // [rsp+20h] [rbp-28h] BYREF
   CFileOpenPickerActivatedEventArgs *v17; // [rsp+28h] [rbp-20h] BYREF

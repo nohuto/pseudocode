@@ -10,29 +10,29 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsGlobalCorruptionHandling(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsGlobalCorruptionHandling(__int64 a1, PIRP a2)
 {
   unsigned int GlobalCorruptionState; // ebx
   unsigned int v5; // r8d
-  unsigned int v6; // ecx
-  _DWORD *v7; // rax
+  ULONG Options; // ecx
+  _IRP *MasterIrp; // rax
   unsigned int v8; // edx
 
-  if ( NtfsPrivilegeCheck(28, 0LL, *(_BYTE *)(a2 + 64)) )
+  if ( NtfsPrivilegeCheck(28, 0LL, a2->RequestorMode) )
   {
-    v6 = *(_DWORD *)(*(_QWORD *)(a2 + 184) + 16LL);
-    if ( v6 >= 0x20 )
+    Options = a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options;
+    if ( Options >= 0x20 )
     {
-      v7 = *(_DWORD **)(a2 + 24);
-      v8 = v7[1];
-      if ( v8 < 0x20 || v8 > v6 )
+      MasterIrp = a2->AssociatedIrp.MasterIrp;
+      v8 = *(_DWORD *)(&MasterIrp->Size + 1);
+      if ( v8 < 0x20 || v8 > Options )
       {
         GlobalCorruptionState = -1073741811;
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC000000D, 0x127B7Fu);
         }
-        NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0, 0);
+        NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741811, a2 != 0LL, 0);
         if ( NtfsStatusDebugFlags )
         {
           v5 = 1211264;
@@ -41,9 +41,9 @@ __int64 __fastcall NtfsGlobalCorruptionHandling(__int64 a1, __int64 a2)
       }
       else
       {
-        if ( *v7 == 129 )
+        if ( *(_DWORD *)&MasterIrp->Type == 129 )
         {
-          GlobalCorruptionState = NtfsQueryGlobalCorruptionState(a1, (_QWORD *)a2);
+          GlobalCorruptionState = NtfsQueryGlobalCorruptionState(a1, a2);
         }
         else
         {
@@ -68,9 +68,9 @@ __int64 __fastcall NtfsGlobalCorruptionHandling(__int64 a1, __int64 a2)
         }
         NtfsExtendedCompleteRequestInternal(
           a1,
-          a2,
+          (__int64)a2,
           GlobalCorruptionState,
-          a2 != 0,
+          a2 != 0LL,
           (GlobalCorruptionState & 0x80000000) == 0);
       }
     }
@@ -81,7 +81,7 @@ __int64 __fastcall NtfsGlobalCorruptionHandling(__int64 a1, __int64 a2)
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000023, 0x127B6Fu);
       }
-      NtfsExtendedCompleteRequestInternal(a1, a2, -1073741789, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741789, a2 != 0LL, 0);
       if ( NtfsStatusDebugFlags )
       {
         v5 = 1211248;
@@ -104,7 +104,7 @@ __int64 __fastcall NtfsGlobalCorruptionHandling(__int64 a1, __int64 a2)
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000022, 0x127B62u);
     }
-    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741790, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741790, a2 != 0LL, 0);
     if ( NtfsStatusDebugFlags )
     {
       v5 = 1211235;

@@ -31,7 +31,7 @@ void __stdcall IoCancelFileOpen(PDEVICE_OBJECT DeviceObject, PFILE_OBJECT FileOb
     KeBugCheckEx(0xE8u, (ULONG_PTR)FileObject, (ULONG_PTR)DeviceObject, 0LL, 0LL);
   }
   KeInitializeEvent(&Event, SynchronizationEvent, 0);
-  IopResetEvent((__int64)FileObject);
+  IopResetEvent(FileObject);
   IrpMustSucceed = (IRP *)IopAllocateIrpMustSucceed((__int64)DeviceObject, DeviceObject->StackSize);
   IrpMustSucceed->Tail.Overlay.OriginalFileObject = FileObject;
   CurrentThread = KeGetCurrentThread();
@@ -53,5 +53,5 @@ void __stdcall IoCancelFileOpen(PDEVICE_OBJECT DeviceObject, PFILE_OBJECT FileOb
   IoFreeIrp(IrpMustSucceed);
   KeResetEvent(&FileObject->Event);
   FileObject->Flags |= 0x200000u;
-  IopCloseFileObjectExtension((__int64)FileObject);
+  IopCloseFileObjectExtension(FileObject);
 }

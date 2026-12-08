@@ -41,7 +41,7 @@ __int64 __fastcall PspEnableProcessOptionalXStateFeatures(_QWORD *a1, int a2)
   __int64 KernelStack; // rax
   unsigned __int64 v20; // r8
   unsigned __int64 v21; // r9
-  __int64 *v22; // rdi
+  struct _KTHREAD **v22; // rdi
   ULONG_PTR v23; // rcx
   unsigned int v24; // edi
   unsigned int v25; // r12d
@@ -49,7 +49,7 @@ __int64 __fastcall PspEnableProcessOptionalXStateFeatures(_QWORD *a1, int a2)
   __int64 v27; // rax
   ULONG_PTR v28; // rcx
   _DWORD *P; // [rsp+40h] [rbp-68h]
-  volatile signed __int64 *BugCheckParameter2; // [rsp+50h] [rbp-58h]
+  _EX_RUNDOWN_REF *BugCheckParameter2; // [rsp+50h] [rbp-58h]
   int v33; // [rsp+B8h] [rbp+10h]
   __int64 v34; // [rsp+C8h] [rbp+20h]
 
@@ -61,7 +61,7 @@ __int64 __fastcall PspEnableProcessOptionalXStateFeatures(_QWORD *a1, int a2)
   --CurrentThread->KernelApcDisable;
   LODWORD(v7) = 0;
   v8 = 0;
-  BugCheckParameter2 = a1 + 360;
+  BugCheckParameter2 = (_EX_RUNDOWN_REF *)(a1 + 360);
   ExAcquirePushLockExclusiveEx(a1 + 360, 0);
   v9 = a2 & 0x40000;
   if ( (v9 & a1[129]) == 0 )
@@ -134,7 +134,7 @@ LABEL_32:
         {
           KeInitializeApc(
             (__int64)&v6[128 * (unsigned __int64)v25],
-            *(_QWORD *)v26,
+            *(struct _KTHREAD **)v26,
             0,
             (__int64)KeEnableOptionalXStateFeaturesApc,
             0LL,
@@ -146,7 +146,7 @@ LABEL_32:
             v28 = *((_QWORD *)v26 - 2);
             if ( v28 )
             {
-              MmDeleteKernelStackEx(v28, 8, *(_QWORD *)v26);
+              MmDeleteKernelStackEx(v28, 8, *(struct _KTHREAD **)v26);
             }
             if ( _InterlockedExchangeAdd(*((volatile signed __int32 **)v26 + 1), 0xFFFFFFFF) == 1 )
             {
@@ -203,7 +203,7 @@ LABEL_20:
     }
   }
   ProcessorNodeNumberByIndex = KeGetProcessorNodeNumberByIndex(*((_DWORD *)v17 + 147));
-  KernelStack = MmCreateKernelStack(32, ProcessorNodeNumberByIndex, (unsigned __int64)(v15 - 167));
+  KernelStack = MmCreateKernelStack(32, ProcessorNodeNumberByIndex, (struct _KTHREAD *)(v15 - 167));
   if ( KernelStack )
   {
     v20 = (unsigned __int64)(unsigned int)v7 << 7;
@@ -214,10 +214,10 @@ LABEL_20:
   v8 = -1073741801;
   if ( (_DWORD)v7 )
   {
-    v22 = (__int64 *)(v6 + 112);
+    v22 = (struct _KTHREAD **)(v6 + 112);
     do
     {
-      v23 = *(v22 - 2);
+      v23 = (ULONG_PTR)*(v22 - 2);
       if ( v23 )
       {
         MmDeleteKernelStackEx(v23, 8, *v22);
@@ -237,7 +237,7 @@ LABEL_29:
   CurrentThread = (struct _KTHREAD *)v34;
   KeLeaveCriticalRegionThread(v34);
 LABEL_49:
-  if ( (_InterlockedExchangeAdd64(BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(BugCheckParameter2);
   }

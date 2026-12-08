@@ -18,105 +18,114 @@
  *     SetLastNtError
  */
 
-__int64 __fastcall SfnINSIZECLIPBRD(__int64 *a1, int a2, __int64 a3, __int128 *a4, __int64 a5, __int64 a6)
+__int64 __fastcall SfnINSIZECLIPBRD(
+        __int64 *a1,
+        int a2,
+        __int64 a3,
+        __int128 *a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7,
+        __int64 a8)
 {
-  __int64 v10; // rbx
-  struct tagTHREADINFO *v11; // rax
-  struct tagTHREADINFO *v12; // rsi
-  __int64 v13; // r14
+  __int64 v12; // rbx
+  struct tagTHREADINFO *v13; // rax
+  __int64 v14; // rcx
+  struct tagTHREADINFO *v15; // rsi
+  __int64 v16; // r14
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v15; // r8
-  __int64 v16; // rax
-  __int64 v17; // rcx
-  __int64 v18; // rcx
-  int v19; // edi
-  __int64 v20; // rdx
-  __int64 v21; // rax
-  _DWORD v23[6]; // [rsp+30h] [rbp-E8h] BYREF
+  __int64 v18; // r8
+  __int64 v19; // rax
+  __int64 v20; // rcx
+  __int64 v21; // rcx
+  int v22; // edi
+  __int64 v23; // rdx
+  __int64 v24; // rax
+  _DWORD v26[6]; // [rsp+30h] [rbp-E8h] BYREF
   volatile void *Source; // [rsp+48h] [rbp-D0h] BYREF
   __int64 Destination; // [rsp+50h] [rbp-C8h] BYREF
-  _BYTE v26[8]; // [rsp+60h] [rbp-B8h] BYREF
-  __int64 v27; // [rsp+68h] [rbp-B0h]
-  __int128 v28; // [rsp+70h] [rbp-A8h]
-  __int64 v29; // [rsp+80h] [rbp-98h]
+  _BYTE v29[8]; // [rsp+60h] [rbp-B8h] BYREF
+  __int64 v30; // [rsp+68h] [rbp-B0h]
+  __int128 v31; // [rsp+70h] [rbp-A8h]
+  __int64 v32; // [rsp+80h] [rbp-98h]
   ULONG_PTR BugCheckParameter3[5]; // [rsp+88h] [rbp-90h] BYREF
-  __int64 v31; // [rsp+B0h] [rbp-68h] BYREF
-  int v32; // [rsp+B8h] [rbp-60h]
-  int v33; // [rsp+BCh] [rbp-5Ch]
-  __int64 v34; // [rsp+C0h] [rbp-58h]
-  __int128 v35; // [rsp+C8h] [rbp-50h]
-  __int64 v36; // [rsp+D8h] [rbp-40h]
-  __int64 v37; // [rsp+E0h] [rbp-38h]
+  __int64 v34; // [rsp+B0h] [rbp-68h] BYREF
+  int v35; // [rsp+B8h] [rbp-60h]
+  int v36; // [rsp+BCh] [rbp-5Ch]
+  __int64 v37; // [rsp+C0h] [rbp-58h]
+  __int128 v38; // [rsp+C8h] [rbp-50h]
+  __int64 v39; // [rsp+D8h] [rbp-40h]
+  __int64 v40; // [rsp+E0h] [rbp-38h]
 
-  v10 = 0LL;
+  v12 = 0LL;
   Source = 0LL;
-  v23[0] = 0;
-  v27 = 0LL;
-  v28 = 0LL;
-  v29 = 0LL;
-  v11 = PtiCurrent();
-  v12 = v11;
+  v26[0] = 0;
+  v30 = 0LL;
+  v31 = 0LL;
+  v32 = 0LL;
+  v13 = PtiCurrent();
+  v15 = v13;
   if ( a1 )
   {
-    v13 = a1[5] - *((_QWORD *)v11 + 65);
+    v16 = a1[5] - *((_QWORD *)v13 + 65);
   }
   else
   {
-    v13 = 0LL;
+    v16 = 0LL;
   }
-  v33 = 0;
-  v35 = 0LL;
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
-  v15 = CurrentProcessWin32Process;
+  v36 = 0;
+  v38 = 0LL;
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v14);
+  v18 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {
-    v15 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
+    v18 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
   }
-  if ( RtlAreAllAccessesGranted(*(_DWORD *)(v15 + 680), 4u) )
+  if ( RtlAreAllAccessesGranted(*(_DWORD *)(v18 + 680), 4u) )
   {
-    v31 = v13;
-    v32 = a2;
-    v34 = a3;
-    v35 = *a4;
-    v36 = a5;
-    v37 = a6;
+    v34 = v16;
+    v35 = a2;
+    v37 = a3;
+    v38 = *a4;
+    v39 = a5;
+    v40 = a6;
     Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)a1);
-    v16 = *((_QWORD *)v12 + 66);
-    v28 = *(_OWORD *)(v16 + 64);
-    v29 = *(_QWORD *)(v16 + 80);
-    *(_QWORD *)(*((_QWORD *)v12 + 66) + 72LL) = v13;
-    v17 = 0LL;
+    v19 = *((_QWORD *)v15 + 66);
+    v31 = *(_OWORD *)(v19 + 64);
+    v32 = *(_QWORD *)(v19 + 80);
+    *(_QWORD *)(*((_QWORD *)v15 + 66) + 72LL) = v16;
+    v20 = 0LL;
     if ( a1 )
     {
-      v17 = *a1;
+      v20 = *a1;
     }
-    *(_QWORD *)(*((_QWORD *)v12 + 66) + 64LL) = v17;
+    *(_QWORD *)(*((_QWORD *)v15 + 66) + 64LL) = v20;
     if ( a1 )
     {
-      v18 = *(_QWORD *)(a1[5] + 224);
+      v21 = *(_QWORD *)(a1[5] + 224);
     }
     else
     {
-      v18 = 0LL;
+      v21 = 0LL;
     }
-    *(_QWORD *)(*((_QWORD *)v12 + 66) + 80LL) = v18;
-    LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v26);
+    *(_QWORD *)(*((_QWORD *)v15 + 66) + 80LL) = v21;
+    LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v29);
     EtwTraceBeginCallback(24LL);
-    v19 = KeUserModeCallback(24LL, (__int64)&v31, 56LL, (__int64)&Source, (__int64)v23);
+    v22 = KeUserModeCallback(24LL, (__int64)&v34, 56LL, (__int64)&Source, (__int64)v26);
     EtwTraceEndCallback(24LL);
-    LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v26);
-    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v20);
-    v21 = *((_QWORD *)v12 + 66);
-    *(_OWORD *)(v21 + 64) = v28;
-    *(_QWORD *)(v21 + 80) = v29;
-    if ( v19 < 0 || v23[0] != 24 )
+    LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v29);
+    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v23);
+    v24 = *((_QWORD *)v15 + 66);
+    *(_OWORD *)(v24 + 64) = v31;
+    *(_QWORD *)(v24 + 80) = v32;
+    if ( v22 < 0 || v26[0] != 24 )
     {
       return 0LL;
     }
     Destination = 0LL;
     RtlCopyFromUser(&Destination, Source, 8uLL);
-    v10 = Destination;
-    v27 = Destination;
+    v12 = Destination;
+    v30 = Destination;
   }
-  return v10;
+  return v12;
 }

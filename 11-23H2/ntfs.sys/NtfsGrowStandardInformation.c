@@ -37,39 +37,17 @@ void __fastcall NtfsGrowStandardInformation(_LIST_ENTRY *a1, __int64 a2)
 
   memset(v14, 0, 0x58uLL);
   memset(v15, 0, 0x48uLL);
-  if ( (unsigned __int8)NtfsLookupInFileRecord((_DWORD)a1, a2, 0LL, 0LL, 0, 0LL, 0, (unsigned int)v14) )
-  {
-    v5 = *(_DWORD *)(v14[0] + 16);
-    v6 = v5 <= 0x48;
-    if ( v5 == 72 )
-    {
-LABEL_5:
-      if ( !v6 )
-      {
-        v5 = 72;
-      }
-      memmove(v15, (const void *)(v14[0] + *(unsigned __int16 *)(v14[0] + 20)), v5);
-      if ( v5 < 0x48 )
-      {
-        memset((char *)v15 + v5, 0, 72LL - v5);
-      }
-      v7 = *(_QWORD *)(a2 + 192);
-      v8 = *(_QWORD *)(a2 + 152);
-      if ( v8 != v7 )
-      {
-        *(_QWORD *)(a2 + 152) = v7;
-        *(_DWORD *)(a2 + 184) |= 0x20u;
-        v8 = v7;
-      }
-      goto LABEL_17;
-    }
-    if ( v5 == 48 )
-    {
-      v6 = 1;
-      goto LABEL_5;
-    }
-  }
-  else
+  if ( !NtfsLookupInFileRecord(
+          a1,
+          a2,
+          (UNICODE_STRING *)(a2 + 8),
+          (UNICODE_STRING *)0x10,
+          0LL,
+          0LL,
+          0,
+          0LL,
+          0,
+          (unsigned __int64)v14) )
   {
     NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0x2E00030C3BLL, v4, (_DWORD *)(a2 + 8), a2, 0);
     NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, (_LIST_ENTRY *)0x2E00030C3BLL);
@@ -77,16 +55,41 @@ LABEL_5:
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x30C3Bu);
     }
-    NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, a2 + 8, a2, 199739LL);
+    NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 199739LL);
   }
-  NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0xF900030C4BLL, v4, (_DWORD *)(a2 + 8), a2, 0);
-  NtfsAttachRepairInfoPriv((__int64)a1, 256, v14[0], (_LIST_ENTRY *)0xF900030C4BLL);
-  if ( NtfsStatusDebugFlags )
+  v5 = *(_DWORD *)(v14[0] + 16);
+  v6 = v5 <= 0x48;
+  if ( v5 != 72 )
   {
-    NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x30C4Bu);
+    if ( v5 != 48 )
+    {
+      NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0xF900030C4BLL, v4, (_DWORD *)(a2 + 8), a2, 0);
+      NtfsAttachRepairInfoPriv((__int64)a1, 256, v14[0], (_LIST_ENTRY *)0xF900030C4BLL);
+      if ( NtfsStatusDebugFlags )
+      {
+        NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x30C4Bu);
+      }
+      NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 199755LL);
+    }
+    v6 = 1;
   }
-  NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, a2 + 8, a2, 199755LL);
-LABEL_17:
+  if ( !v6 )
+  {
+    v5 = 72;
+  }
+  memmove(v15, (const void *)(v14[0] + *(unsigned __int16 *)(v14[0] + 20)), v5);
+  if ( v5 < 0x48 )
+  {
+    memset((char *)v15 + v5, 0, 72LL - v5);
+  }
+  v7 = *(_QWORD *)(a2 + 192);
+  v8 = *(_QWORD *)(a2 + 152);
+  if ( v8 != v7 )
+  {
+    *(_QWORD *)(a2 + 152) = v7;
+    *(_DWORD *)(a2 + 184) |= 0x20u;
+    v8 = v7;
+  }
   v15[0] = *(_QWORD *)(a2 + 128);
   v15[1] = *(_QWORD *)(a2 + 136);
   v15[2] = *(_QWORD *)(a2 + 144);

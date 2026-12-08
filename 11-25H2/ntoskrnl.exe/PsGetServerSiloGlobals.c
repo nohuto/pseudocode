@@ -81,14 +81,14 @@
  *     <none>
  */
 
-void *__fastcall PsGetServerSiloGlobals(__int64 a1)
+void *__fastcall PsGetServerSiloGlobals(_EJOB *a1)
 {
   if ( a1 )
   {
-    return *(void **)(a1 + 1504);
+    return a1->ServerSiloGlobals;
   }
   else
   {
-    return &PspHostSiloGlobals;
+    return PspHostSiloGlobals;
   }
 }

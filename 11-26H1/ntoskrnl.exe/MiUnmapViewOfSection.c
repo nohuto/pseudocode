@@ -79,7 +79,7 @@ __int64 __fastcall MiUnmapViewOfSection(_KPROCESS *Object, __int64 a2, int a3, i
           }
         }
       }
-      if ( (PerfGlobalGroupMask & 0x8000) != 0 && *(_QWORD *)(v10 + 80) )
+      if ( (PerfGlobalGroupMask[0] & 0x8000) != 0 && *(_QWORD *)(v10 + 80) )
       {
         MiLogMapFileEvent(v10, 0x426u);
       }

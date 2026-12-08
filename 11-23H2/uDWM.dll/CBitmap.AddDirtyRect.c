@@ -8,7 +8,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CBitmap::AddDirtyRect(CBitmap *this, struct tagRECT *a2)
+__int64 __fastcall CBitmap::AddDirtyRect(CBitmap *this, const struct tagRECT *a2)
 {
   int v4; // ebp
   LONG right; // eax
@@ -18,8 +18,8 @@ __int64 __fastcall CBitmap::AddDirtyRect(CBitmap *this, struct tagRECT *a2)
   _DWORD *v9; // rdx
   unsigned int v10; // r8d
   _DWORD *v11; // rcx
-  _DWORD *v12; // rcx
-  _DWORD *v13; // r8
+  struct tagRECT *v12; // rcx
+  struct tagRECT *v13; // r8
   bool IsEmpty; // al
   __int64 v15; // rdx
   __int64 v16; // r8
@@ -27,7 +27,7 @@ __int64 __fastcall CBitmap::AddDirtyRect(CBitmap *this, struct tagRECT *a2)
   unsigned int v18; // eax
   unsigned int v19; // eax
   unsigned int v20; // eax
-  _DWORD *v21; // rdx
+  struct tagRECT *v21; // rdx
   __int64 v22; // rdx
   char v23; // r8
   unsigned __int32 top; // eax
@@ -85,7 +85,7 @@ LABEL_18:
       }
       goto LABEL_56;
     }
-    if ( TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(a2) )
+    if ( TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty((struct tagRECT *)a2) )
     {
       goto LABEL_56;
     }
@@ -101,7 +101,7 @@ LABEL_18:
     }
     do
     {
-      v12 = (_DWORD *)*v7;
+      v12 = (struct tagRECT *)*v7;
       *((_DWORD *)this + 50) = v10 - 1;
       TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v12);
       IsEmpty = TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v13);
@@ -142,7 +142,7 @@ LABEL_18:
       v10 = *((_DWORD *)this + 50);
     }
     while ( v10 > 1 );
-    TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(a2);
+    TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty((struct tagRECT *)a2);
     if ( TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v21) )
     {
       if ( v23 )

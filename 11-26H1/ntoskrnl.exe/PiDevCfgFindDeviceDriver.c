@@ -74,13 +74,13 @@ __int64 __fastcall PiDevCfgFindDeviceDriver(__int64 a1, wchar_t *a2, __int64 *a3
   __int64 *v53; // rcx
   __int64 *v54; // rax
   __int64 v55; // rdx
-  _QWORD *v56; // rax
+  __int64 *v56; // rax
   __int64 v57; // rcx
-  _QWORD *v58; // rcx
+  __int64 **v58; // rcx
   __int64 v59; // rbx
-  _QWORD *v60; // rax
+  __int64 *v60; // rax
   __int64 v61; // rcx
-  _QWORD *v62; // rcx
+  __int64 **v62; // rcx
   __int64 v63; // rcx
   int v64; // r10d
   __int64 v65; // rcx
@@ -599,7 +599,7 @@ LABEL_91:
     v55 = a1 + 24;
     while ( 1 )
     {
-      v56 = (_QWORD *)v99;
+      v56 = (__int64 *)v99;
       if ( (__int64 *)v99 == &v99 )
       {
         goto LABEL_190;
@@ -615,14 +615,14 @@ LABEL_91:
       }
       v99 = *(_QWORD *)v99;
       *(_QWORD *)(v57 + 8) = &v99;
-      v58 = *(_QWORD **)(a1 + 32);
+      v58 = *(__int64 ***)(a1 + 32);
       v98 = (__int64)v56;
-      if ( *v58 != v55 )
+      if ( *v58 != (__int64 *)v55 )
       {
         break;
       }
       *v56 = v55;
-      v56[1] = v58;
+      v56[1] = (__int64)v58;
       *v58 = v56;
       *(_QWORD *)(a1 + 32) = v56;
     }
@@ -633,7 +633,7 @@ LABEL_119:
   v59 = a1 + 24;
   while ( 1 )
   {
-    v60 = (_QWORD *)v99;
+    v60 = (__int64 *)v99;
     if ( (__int64 *)v99 == &v99 )
     {
       break;
@@ -649,14 +649,14 @@ LABEL_119:
     }
     v99 = *(_QWORD *)v99;
     *(_QWORD *)(v61 + 8) = &v99;
-    v62 = *(_QWORD **)(a1 + 32);
+    v62 = *(__int64 ***)(a1 + 32);
     v98 = (__int64)v60;
-    if ( *v62 != v59 )
+    if ( *v62 != (__int64 *)v59 )
     {
       goto LABEL_198;
     }
     *v60 = v59;
-    v60[1] = v62;
+    v60[1] = (__int64)v62;
     *v62 = v60;
     v63 = v98;
     *(_QWORD *)(a1 + 32) = v60;

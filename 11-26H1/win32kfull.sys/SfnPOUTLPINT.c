@@ -49,7 +49,7 @@ unsigned __int8 *__fastcall SfnPOUTLPINT(
   int v22; // edi
   __int64 v23; // rdx
   __int64 v24; // rcx
-  void *v25; // rdi
+  unsigned __int8 *v25; // rdi
   PVOID *v26; // rdx
   void *Destination; // [rsp+30h] [rbp-358h] BYREF
   int v28; // [rsp+38h] [rbp-350h] BYREF
@@ -164,7 +164,7 @@ unsigned __int8 *__fastcall SfnPOUTLPINT(
   {
     Destination = 0LL;
     RtlCopyFromUser(&Destination, Source, 8uLL);
-    v25 = Destination;
+    v25 = (unsigned __int8 *)Destination;
     BugCheckParameter3[2] = (ULONG_PTR)Destination;
     if ( (_DWORD)v15 && (!a8 || (*(_DWORD *)(a8 + 84) & 5) == 0) && (a7 & 2) == 0 )
     {
@@ -189,5 +189,5 @@ LABEL_28:
     }
     PopAndFreeAlwaysW32ThreadLock((__int64)&v34, (__int64)v26);
   }
-  return (unsigned __int8 *)v25;
+  return v25;
 }

@@ -24,7 +24,7 @@ __int64 __fastcall NtfsCaseSensitiveInfoAccessCheck(__int64 a1, __int64 a2, _QWO
   bool v15; // sf
   __int64 v16; // r11
   unsigned int v17; // eax
-  signed int v19; // [rsp+80h] [rbp-78h] BYREF
+  int v19; // [rsp+80h] [rbp-78h] BYREF
   char v20; // [rsp+84h] [rbp-74h]
   int v21; // [rsp+88h] [rbp-70h]
   _DWORD v22[5]; // [rsp+8Ch] [rbp-6Ch] BYREF
@@ -37,7 +37,7 @@ __int64 __fastcall NtfsCaseSensitiveInfoAccessCheck(__int64 a1, __int64 a2, _QWO
   v20 = 0;
   v22[0] = 0;
   v19 = -1073741790;
-  v8 = NtfsEffectiveMode(a2);
+  v8 = NtfsEffectiveMode((PIRP)a2);
   if ( v8 && (*(_WORD *)(a4 + 104) & 0x100) == 0 )
   {
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)

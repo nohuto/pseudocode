@@ -32,7 +32,7 @@ __int64 __fastcall COpenWithArray::FillArray(HDPA *this, const unsigned __int16 
   if ( v3 >= 0 )
   {
     hdpa[0] = 0LL;
-    v3 = PopulateSortedListFromIEnumAssocHandlers((__int64)v11, hdpa);
+    v3 = PopulateSortedListFromIEnumAssocHandlers(v11, hdpa);
     if ( v3 >= 0 )
     {
       v4 = 0;

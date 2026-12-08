@@ -16,7 +16,7 @@
 __int64 __fastcall ndisPktMonOpenRegister(__int64 a1)
 {
   __int64 v1; // rdx
-  __int64 *v2; // rdi
+  _PKTMON_COMPONENT_CONTEXT *v2; // rdi
   __int64 v4; // rax
   __int64 result; // rax
   unsigned int v6; // ebx
@@ -30,7 +30,7 @@ __int64 __fastcall ndisPktMonOpenRegister(__int64 a1)
   int v14; // [rsp+60h] [rbp-28h]
 
   v1 = *(_QWORD *)(a1 + 24);
-  v2 = (__int64 *)(a1 + 920);
+  v2 = (_PKTMON_COMPONENT_CONTEXT *)(a1 + 920);
   v14 = *(_DWORD *)L"r";
   v13 = *(_QWORD *)L"Lower";
   v12[1] = &v13;
@@ -57,7 +57,7 @@ LABEL_4:
   }
   else
   {
-    LODWORD(result) = PktMonClientSetCompProperty((__int64)v2, 9, (__int64)v11, 1u);
+    LODWORD(result) = PktMonClientSetCompProperty(v2, 9, (__int64)v11, 1u);
     v6 = result;
     if ( (_DWORD)result )
     {
@@ -68,7 +68,7 @@ LABEL_4:
       v7 = 11;
       goto LABEL_4;
     }
-    LODWORD(result) = PktMonClientSetCompProperty((__int64)v2, 2, *(_QWORD *)(a1 + 16) + 4056LL, 4u);
+    LODWORD(result) = PktMonClientSetCompProperty(v2, 2, *(_QWORD *)(a1 + 16) + 4056LL, 4u);
     v6 = result;
     if ( (_DWORD)result )
     {
@@ -81,7 +81,7 @@ LABEL_4:
     }
     for ( i = 0; i < *(_DWORD *)(a1 + 248); ++i )
     {
-      LODWORD(result) = PktMonClientSetCompProperty((__int64)v2, 7, a1 + 2 * (i + 126LL), 2u);
+      LODWORD(result) = PktMonClientSetCompProperty(v2, 7, a1 + 2 * (i + 126LL), 2u);
       v6 = result;
       if ( (_DWORD)result )
       {

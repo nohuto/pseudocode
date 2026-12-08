@@ -10,24 +10,21 @@
  *     __security_check_cookie
  */
 
-bool __fastcall DMMVIDPNSOURCEMODE::operator==(__int64 a1, __int64 a2)
+bool __fastcall DMMVIDPNSOURCEMODE::operator==(__int64 a1, const struct _D3DKMDT_VIDPN_SOURCE_MODE *a2)
 {
   int v5; // eax
   __int64 v6; // rcx
-  char v7; // bl
+  bool v7; // bl
   __int64 v8; // rbp
   __int64 v9; // rax
   _BYTE v10[112]; // [rsp+20h] [rbp-98h] BYREF
 
-  if ( *(_DWORD *)(a1 + 72) != *(_DWORD *)(a2 + 4) )
+  if ( *(_DWORD *)(a1 + 72) != a2->Type )
   {
     return 0;
   }
   DMMVIDPNSOURCEMODE::DMMVIDPNSOURCEMODE((DMMVIDPNSOURCEMODE *)v10, 0);
-  v5 = DMMVIDPNSOURCEMODE::Initialize(
-         (DMMVIDPNSOURCEMODE *)v10,
-         (const struct _D3DKMDT_GRAPHICS_RENDERING_FORMAT *)(a2 + 8),
-         (enum _D3DKMDT_VIDPN_SOURCE_MODE_TYPE)*(_DWORD *)(a2 + 4));
+  v5 = DMMVIDPNSOURCEMODE::Initialize((DMMVIDPNSOURCEMODE *)v10, &a2->Format.Graphics, a2->Type);
   v7 = 0;
   v8 = v5;
   if ( v5 >= 0 )

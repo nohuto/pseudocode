@@ -10,41 +10,41 @@
  *     IPSecIsEspSa
  */
 
-__int64 __fastcall IPSecGetCryptoProcessedLength(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall IPSecGetCryptoProcessedLength(__int64 a1, __int64 a2, int a3, __int64 a4)
 {
-  __int64 *v3; // rax
-  int v4; // edi
+  __int64 *v4; // rax
+  int v5; // edi
   int SegmentationOffloadPacketCount; // ebx
-  unsigned int v9; // r9d
-  char v10; // r10
-  int v11; // r10d
-  int v12; // r9d
+  unsigned int v10; // r9d
+  char v11; // r10
+  int v12; // r10d
+  int v13; // r9d
 
-  v3 = *(__int64 **)(a1 + 8);
-  v4 = 0;
+  v4 = *(__int64 **)(a1 + 8);
+  v5 = 0;
   SegmentationOffloadPacketCount = 0;
-  while ( v3 )
+  while ( v4 )
   {
-    v4 += *((_DWORD *)v3 + 6);
-    v3 = (__int64 *)*v3;
+    v5 += *((_DWORD *)v4 + 6);
+    v4 = (__int64 *)*v4;
     ++SegmentationOffloadPacketCount;
   }
   IPSecIsEspSa(a2);
   if ( (unsigned int)IPSecIsAhSa(a2) )
   {
-    if ( v10 && (*(_DWORD *)IpSecGetSecurityContext(a1) & 0x1000) != 0 )
+    if ( v11 && (*(_DWORD *)IpSecGetSecurityContext(a1) & 0x1000) != 0 )
     {
       SegmentationOffloadPacketCount = IppGetSegmentationOffloadPacketCount(a1);
     }
     if ( (unsigned int)IPSecIsEspSa(a2) )
     {
-      v12 = SegmentationOffloadPacketCount * (a3 + IPsecGetEspOverhead(a2));
+      v13 = SegmentationOffloadPacketCount * (a3 + IPsecGetEspOverhead(a2));
     }
     else
     {
-      v12 = a3 * SegmentationOffloadPacketCount;
+      v13 = a3 * SegmentationOffloadPacketCount;
     }
-    return (unsigned int)(v11 + v12);
+    return (unsigned int)(v12 + v13);
   }
-  return v9;
+  return v10;
 }

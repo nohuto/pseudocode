@@ -18,7 +18,7 @@ __int64 __fastcall CProjectionContext::SetDisconnectOnStop(RTL_SRWLOCK *this, co
   LODWORD(v3) = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                   &v3[10].Ptr,
                   (__int64)a2,
-                  0xFFFFFFFFFFFFFFFFuLL);
+                  (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v5);
   return (unsigned int)v3;
 }

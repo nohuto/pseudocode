@@ -104,7 +104,7 @@ __int64 __fastcall DpiPdoHandleOpmIoctlsInternal(
   __int64 v70; // r8
   __int64 v71; // rdx
   __int64 v72; // r8
-  __int64 v73; // rcx
+  _DEVICE_OBJECT *v73; // rcx
   unsigned int v74; // r15d
   __int64 v75; // r8
   __int64 v76; // rcx
@@ -221,7 +221,7 @@ LABEL_170:
         goto LABEL_43;
       }
       v35 = *(_DWORD *)a4;
-      LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0);
+      LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0);
       if ( (int)v14 < 0 )
       {
         goto LABEL_43;
@@ -242,7 +242,7 @@ LABEL_170:
         KeReleaseMutex(*(PRKMUTEX *)(*((_QWORD *)v11 + 117) + 72LL), 0);
       }
       DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)RenderAdapterForSession + 504));
-      DpiReleaseCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0, v36);
+      DpiReleaseCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0, v36);
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
       {
         LODWORD(v106) = *(_DWORD *)v118;
@@ -272,7 +272,7 @@ LABEL_170:
         goto LABEL_43;
       }
       v56 = *(_DWORD *)a4;
-      LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0);
+      LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0);
       if ( (int)v14 < 0 )
       {
         goto LABEL_43;
@@ -294,7 +294,7 @@ LABEL_170:
         KeReleaseMutex(*(PRKMUTEX *)(*((_QWORD *)v11 + 117) + 72LL), 0);
       }
       DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)RenderAdapterForSession + 504));
-      DpiReleaseCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0, v57);
+      DpiReleaseCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0, v57);
       v34 = a7;
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
       {
@@ -344,7 +344,7 @@ LABEL_170:
         }
         else
         {
-          LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0);
+          LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0);
           if ( (int)v14 < 0 )
           {
             goto LABEL_43;
@@ -380,7 +380,7 @@ LABEL_170:
           DxgkReleaseAdapterDdiSync(*((DXGADAPTER **)RenderAdapterForSession + 504));
           KeReleaseMutex(*(PRKMUTEX *)(*((_QWORD *)v11 + 117) + 72LL), 0);
           DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)RenderAdapterForSession + 504));
-          DpiReleaseCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0, v55);
+          DpiReleaseCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0, v55);
         }
         DpiOpmLogCreateContext(v14, v115);
       }
@@ -413,7 +413,7 @@ LABEL_170:
       if ( (int)v14 >= 0 )
       {
         v68 = *(_QWORD *)a4;
-        LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0);
+        LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0);
         if ( (int)v14 < 0 )
         {
           goto LABEL_43;
@@ -440,7 +440,7 @@ LABEL_170:
           KeReleaseMutex(*(PRKMUTEX *)(*((_QWORD *)v11 + 117) + 72LL), 0);
         }
         DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)RenderAdapterForSession + 504));
-        DpiReleaseCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0, v70);
+        DpiReleaseCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0, v70);
       }
       v34 = 16;
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
@@ -473,7 +473,7 @@ LABEL_170:
         LODWORD(v14) = DpiPdoVerifyOpmParameters(0x232497u, (__int64)a4, a5, (__int64)v10, a7, 0x1018u, 0x1000u);
         if ( (int)v14 >= 0 )
         {
-          LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0);
+          LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0);
           if ( (int)v14 < 0 )
           {
             goto LABEL_43;
@@ -502,7 +502,7 @@ LABEL_170:
             KeReleaseMutex(*(PRKMUTEX *)(*((_QWORD *)v11 + 117) + 72LL), 0);
           }
           DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)RenderAdapterForSession + 504));
-          DpiReleaseCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0, v30);
+          DpiReleaseCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0, v30);
           v31 = *((_QWORD *)a4 + 5) - *(_QWORD *)&DXGKMDT_OPM_GET_CONNECTOR_TYPE.Data1;
           if ( !v31 )
           {
@@ -604,7 +604,7 @@ LABEL_159:
           if ( (int)v14 >= 0 )
           {
             v45 = *(_QWORD *)a4;
-            LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0);
+            LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0);
             if ( (int)v14 < 0 )
             {
               goto LABEL_43;
@@ -630,7 +630,7 @@ LABEL_159:
               KeReleaseMutex(*(PRKMUTEX *)(*((_QWORD *)v11 + 117) + 72LL), 0);
             }
             DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)RenderAdapterForSession + 504));
-            DpiReleaseCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0, v47);
+            DpiReleaseCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0, v47);
           }
           if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
           {
@@ -660,7 +660,7 @@ LABEL_159:
           }
           else
           {
-            v73 = *((_QWORD *)RenderAdapterForSession + 3);
+            v73 = (_DEVICE_OBJECT *)*((_QWORD *)RenderAdapterForSession + 3);
             v117 = *((_DWORD *)a4 + 1026);
             LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(v73, 0);
             if ( (int)v14 < 0 )
@@ -692,7 +692,7 @@ LABEL_159:
               KeReleaseMutex(*(PRKMUTEX *)(*((_QWORD *)v11 + 117) + 72LL), 0);
             }
             DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)RenderAdapterForSession + 504));
-            DpiReleaseCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0, v75);
+            DpiReleaseCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0, v75);
             v77 = *((_QWORD *)a4 + 3) - *(_QWORD *)&DXGKMDT_OPM_SET_PROTECTION_LEVEL.Data1;
             if ( !v77 )
             {
@@ -752,7 +752,7 @@ LABEL_159:
         LODWORD(v14) = DpiPdoVerifyOpmParameters(0x23249Bu, (__int64)a4, a5, (__int64)v10, a7, 0x1008u, 0x1000u);
         if ( (int)v14 >= 0 )
         {
-          LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0);
+          LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0);
           if ( (int)v14 < 0 )
           {
             goto LABEL_43;
@@ -779,7 +779,7 @@ LABEL_159:
             KeReleaseMutex(*(PRKMUTEX *)(*((_QWORD *)v11 + 117) + 72LL), 0);
           }
           DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)RenderAdapterForSession + 504));
-          DpiReleaseCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0, v91);
+          DpiReleaseCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0, v91);
         }
         if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
         {
@@ -805,7 +805,7 @@ LABEL_159:
       LODWORD(v14) = DpiPdoVerifyOpmParameters(0x232493u, (__int64)a4, a5, (__int64)v10, a7, 0x108u, 0);
       if ( (int)v14 >= 0 )
       {
-        LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0);
+        LODWORD(v14) = DpiAcquireCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0);
         if ( (int)v14 < 0 )
         {
           goto LABEL_43;
@@ -832,7 +832,7 @@ LABEL_159:
           KeReleaseMutex(*(PRKMUTEX *)(*((_QWORD *)v11 + 117) + 72LL), 0);
         }
         DxgkReleaseAdapterOpmI2CSync(*((_QWORD *)RenderAdapterForSession + 504));
-        DpiReleaseCoreSyncAccessSafe(*((_QWORD *)RenderAdapterForSession + 3), 0, v64);
+        DpiReleaseCoreSyncAccessSafe(*((PDEVICE_OBJECT *)RenderAdapterForSession + 3), 0, v64);
       }
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
       {

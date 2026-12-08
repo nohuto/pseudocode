@@ -57,16 +57,18 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(_LIST_ENTRY *a1, __int64 a2
     v7 = 0;
     v4 = 1;
   }
-  NtfsAcquireExclusiveFcb(a1, v5, 0LL, 0LL);
-  if ( (unsigned __int8)NtfsLookupInFileRecord(
-                          (_DWORD)a1,
-                          v5,
-                          (PCUNICODE_STRING)&NtfsStorageReserveAreaTableName,
-                          0LL,
-                          0,
-                          0LL,
-                          0,
-                          (__int64)v21) )
+  NtfsAcquireExclusiveFcb((__int64)a1, v5, 0LL, 0);
+  if ( NtfsLookupInFileRecord(
+         a1,
+         v5,
+         (const UNICODE_STRING *)(v5 + 8),
+         128LL,
+         (PCUNICODE_STRING)&NtfsStorageReserveAreaTableName,
+         0LL,
+         0,
+         0LL,
+         0,
+         (__int64)v21) )
   {
     if ( v4 )
     {
@@ -82,7 +84,7 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(_LIST_ENTRY *a1, __int64 a2
                     a1,
                     v5,
                     0x80u,
-                    (__int64)&NtfsStorageReserveAreaTableName,
+                    (const UNICODE_STRING *)&NtfsStorageReserveAreaTableName,
                     0LL,
                     0,
                     0LL,
@@ -92,8 +94,10 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(_LIST_ENTRY *a1, __int64 a2
           else
           {
             v14 = NtfsLookupInFileRecord(
-                    (_DWORD)a1,
+                    a1,
                     v5,
+                    0LL,
+                    128LL,
                     (PCUNICODE_STRING)&NtfsStorageReserveAreaTableName,
                     0LL,
                     0,
@@ -111,7 +115,7 @@ __int64 __fastcall NtfsUpdateStorageReserveAreaTable(_LIST_ENTRY *a1, __int64 a2
     }
     else
     {
-      NtfsMapAttributeValue(a1, v5, &Source2, &v22, &Bcb);
+      NtfsMapAttributeValue(a1, v5, &Source2, &v22, &Bcb, (LARGE_INTEGER)v21);
       v9 = v22;
       if ( v7 < v22 )
       {

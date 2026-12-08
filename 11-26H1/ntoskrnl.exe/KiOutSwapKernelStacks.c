@@ -29,7 +29,7 @@ void KiOutSwapKernelStacks()
   __int64 v10; // rbx
   __int64 v11; // rcx
   __int64 **v12; // rcx
-  unsigned int v13; // [rsp+20h] [rbp-68h] BYREF
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+20h] [rbp-68h] BYREF
   _OWORD v14[2]; // [rsp+28h] [rbp-60h] BYREF
   __int64 v15; // [rsp+48h] [rbp-40h]
 
@@ -47,7 +47,7 @@ void KiOutSwapKernelStacks()
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  v13 = 0;
+  v13.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 33872), 0LL) )
   {
     do

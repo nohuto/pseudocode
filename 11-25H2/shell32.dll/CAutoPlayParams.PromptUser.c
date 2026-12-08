@@ -61,9 +61,9 @@ __int64 __fastcall CAutoPlayParams::PromptUser(CAutoPlayParams *this, int a2, HW
   unsigned __int16 v29[272]; // [rsp+320h] [rbp+220h] BYREF
 
   LODWORD(v22) = a2;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
   }
   DisplayName = -2147418113;
   v7 = 0LL;
@@ -110,10 +110,11 @@ __int64 __fastcall CAutoPlayParams::PromptUser(CAutoPlayParams *this, int a2, HW
     v11 = (struct IAutoPlayUI **)((char *)this + 56);
     if ( (int)CAutoplayDeviceData::GetUI(v21, (struct IAutoPlayUI **)this + 7) >= 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x10u,
           (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
           *((const wchar_t **)this + 3));

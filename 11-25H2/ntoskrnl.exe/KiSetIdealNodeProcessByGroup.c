@@ -9,39 +9,39 @@
  *     KeSelectNodeForAffinity
  */
 
-__int64 __fastcall KiSetIdealNodeProcessByGroup(__int64 a1, _WORD *a2, unsigned __int16 a3)
+__int64 __fastcall KiSetIdealNodeProcessByGroup(struct _KPROCESS *a1, _WORD *a2, unsigned __int16 a3)
 {
-  unsigned __int16 *v3; // r11
+  _KAFFINITY_EX *Affinity; // r11
   __int64 v5; // rdi
   unsigned __int64 v6; // r11
   struct _KSCHEDULER_SUBNODE *v7; // rcx
-  __int64 v8; // rbx
+  _KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *IdealProcessorAssignmentBlock; // rbx
   __int64 result; // rax
   struct _GROUP_AFFINITY v10; // [rsp+20h] [rbp-18h] BYREF
 
-  v3 = *(unsigned __int16 **)(a1 + 80);
+  Affinity = a1->Affinity;
   v10 = 0LL;
   v10.Group = a3;
   v5 = a3;
-  if ( a3 >= *v3 )
+  if ( a3 >= Affinity->Count )
   {
     v6 = 0LL;
   }
   else
   {
-    v6 = *(_QWORD *)&v3[4 * a3 + 4];
+    v6 = Affinity->Bitmap[a3];
   }
   v10.Mask = v6;
   if ( !a2 )
   {
-    a2 = (_WORD *)KeSelectNodeForAffinity((__int64)&v10);
+    a2 = (_WORD *)KeSelectNodeForAffinity(&v10);
   }
   v7 = *(struct _KSCHEDULER_SUBNODE **)&a2[4 * v5 + 16];
-  v8 = *(_QWORD *)(a1 + 184);
-  *(_WORD *)(v8 + 2 * v5 + 144) = *a2;
+  IdealProcessorAssignmentBlock = a1->IdealProcessorAssignmentBlock;
+  IdealProcessorAssignmentBlock->IdealNode[v5] = *a2;
   v10.Mask = v6 & v7->Affinity.Mask;
   result = KiSelectIdealProcessorForProcess(v7, &v10);
-  *(_WORD *)(v8 + 2 * v5 + 80) = result;
-  *(_WORD *)(v8 + 2 * v5 + 16) = result;
+  IdealProcessorAssignmentBlock->IdealProcessor[v5] = result;
+  IdealProcessorAssignmentBlock->ThreadSeed[v5] = result;
   return result;
 }

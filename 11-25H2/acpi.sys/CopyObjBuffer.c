@@ -18,7 +18,7 @@ __int64 __fastcall CopyObjBuffer(void *a1, size_t Size, __int64 a3)
   unsigned int v4; // r14d
   unsigned int v5; // esi
   int v7; // r8d
-  const void *v8; // rdi
+  void *v8; // rdi
   unsigned int v9; // ebx
   int v11; // r8d
   const void *ObjectTypeName; // rax
@@ -39,18 +39,18 @@ __int64 __fastcall CopyObjBuffer(void *a1, size_t Size, __int64 a3)
         PrintDebugMessage(0x1Eu, ObjectTypeName, 0LL, 0LL, 0LL);
         return (unsigned int)-1072431095;
       }
-      v8 = *(const void **)(a3 + 32);
+      v8 = *(void **)(a3 + 32);
       v9 = *(_DWORD *)(a3 + 24);
     }
     else
     {
-      v8 = *(const void **)(a3 + 32);
+      v8 = *(void **)(a3 + 32);
       v9 = *(_DWORD *)(a3 + 24) - 1;
     }
   }
   else
   {
-    v8 = (const void *)(a3 + 16);
+    v8 = (void *)(a3 + 16);
     v9 = 8;
   }
   if ( a1 != v8 )

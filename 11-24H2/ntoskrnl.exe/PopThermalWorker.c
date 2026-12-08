@@ -28,7 +28,7 @@
 
 __int64 __fastcall PopThermalWorker(__int64 a1)
 {
-  signed __int64 *v1; // r15
+  UNICODE_STRING *v1; // r15
   IRP *v3; // rbp
   struct _DEVICE_OBJECT *BugCheckParameter4; // r13
   int Status; // eax
@@ -76,7 +76,7 @@ __int64 __fastcall PopThermalWorker(__int64 a1)
   IRP *v48; // [rsp+38h] [rbp-50h]
   __int128 v49; // [rsp+40h] [rbp-48h] BYREF
 
-  v1 = (signed __int64 *)(a1 + 432);
+  v1 = (UNICODE_STRING *)(a1 + 432);
   v44 = 0;
   v46 = 0;
   v49 = 0LL;
@@ -220,7 +220,7 @@ LABEL_43:
 LABEL_46:
               PopCheckAndHandleThermalConditions(a1);
               v6 = v44;
-              v1 = (signed __int64 *)(a1 + 432);
+              v1 = (UNICODE_STRING *)(a1 + 432);
               v3 = v48;
               goto LABEL_5;
             }

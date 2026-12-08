@@ -141,7 +141,7 @@ LABEL_43:
     *(_QWORD *)(v18 + 8) = v19;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C64E20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C64E20);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C64E20);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C64E20);
     KeLeaveCriticalRegion();

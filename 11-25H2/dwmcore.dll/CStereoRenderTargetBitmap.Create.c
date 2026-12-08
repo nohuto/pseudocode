@@ -25,7 +25,7 @@ __int64 __fastcall CStereoRenderTargetBitmap::Create(
   unsigned int v7; // ebx
   CRenderTargetBitmap *v8; // rax
   CRenderTargetBitmap *v9; // rdi
-  struct IRenderTargetBitmap *v10; // rdx
+  struct ID3D11Texture2D *v10; // rdx
   unsigned int v12; // [rsp+20h] [rbp-10h]
   struct IDeviceTextureTarget *v13; // [rsp+60h] [rbp+30h] BYREF
   struct IRenderTargetBitmap *v14; // [rsp+68h] [rbp+38h] BYREF
@@ -64,13 +64,13 @@ LABEL_8:
     CRenderTargetBitmap::CRenderTargetBitmap(v8);
     *((_QWORD *)v9 + 2) = &CScratchRenderTargetBitmap::`vftable'{for `IDeviceResourceNotify'};
     *(_QWORD *)v9 = &CStereoRenderTargetBitmap::`vftable'{for `CMILCOMBaseT<IUnknown,IUnknown,CMilObjectDeleter>'};
-    v10 = v14;
+    v10 = (struct ID3D11Texture2D *)v14;
     *((_QWORD *)v9 + 10) = &CStereoRenderTargetBitmap::`vftable'{for `IDeviceResource'};
     *((_QWORD *)v9 + 11) = &CStereoRenderTargetBitmap::`vftable'{for `IBitmapRealization'};
     *((_QWORD *)v9 + 17) = &CStereoRenderTargetBitmap::`vftable';
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       (_QWORD *)v9 + 18,
-      (__int64)v10);
+      v10);
     (*(void (__fastcall **)(CRenderTargetBitmap *))(*(_QWORD *)v9 + 8LL))(v9);
     CRenderTargetBitmap::Initialize(v9, a1);
     v15 = 0LL;

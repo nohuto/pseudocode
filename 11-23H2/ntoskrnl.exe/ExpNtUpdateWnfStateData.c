@@ -31,7 +31,7 @@ __int64 __fastcall ExpNtUpdateWnfStateData(
         __int64 *a1,
         const void *a2,
         unsigned int a3,
-        __int128 *a4,
+        PCWNF_TYPE_ID a4,
         char *a5,
         int a6,
         int a7,
@@ -67,7 +67,7 @@ __int64 __fastcall ExpNtUpdateWnfStateData(
   PVOID P; // [rsp+58h] [rbp-B0h] BYREF
   int v37; // [rsp+60h] [rbp-A8h]
   PSID Sid; // [rsp+68h] [rbp-A0h] BYREF
-  __int128 *v39; // [rsp+70h] [rbp-98h]
+  _QWORD *p_Data1; // [rsp+70h] [rbp-98h]
   int v40[2]; // [rsp+78h] [rbp-90h] BYREF
   const void *v41; // [rsp+80h] [rbp-88h]
   __int128 v42; // [rsp+98h] [rbp-70h] BYREF
@@ -89,7 +89,7 @@ __int64 __fastcall ExpNtUpdateWnfStateData(
   v32 = 0LL;
   v31 = 0;
   v42 = 0LL;
-  v39 = a4;
+  p_Data1 = &a4->TypeId.Data1;
   v30 = ExpCaptureWnfStateName(a1, &v35, PreviousMode);
   if ( v30 >= 0 )
   {
@@ -110,7 +110,7 @@ __int64 __fastcall ExpNtUpdateWnfStateData(
           v15 = v12;
         }
         v45 = *(_OWORD *)v15;
-        v39 = &v45;
+        p_Data1 = &v45;
       }
     }
     LOBYTE(v11) = PreviousMode;
@@ -179,7 +179,7 @@ LABEL_61:
           goto LABEL_27;
         }
         v22 = v34;
-        v30 = ExpWnfValidatePubSubPreconditions(2u, (__int64)&v32[7], v34, v39, v33);
+        v30 = ExpWnfValidatePubSubPreconditions(2u, (__int64)&v32[7], v34, p_Data1, v33);
         if ( v30 < 0 )
         {
           goto LABEL_27;
@@ -193,7 +193,7 @@ LABEL_61:
           goto LABEL_27;
         }
         v24 = P;
-        v30 = ExpWnfValidatePubSubPreconditions(2u, (__int64)P, v34, v39, v33);
+        v30 = ExpWnfValidatePubSubPreconditions(2u, (__int64)P, v34, p_Data1, v33);
         if ( v30 < 0 )
         {
           goto LABEL_27;

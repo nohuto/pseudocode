@@ -18,10 +18,10 @@
 
 __int64 __fastcall MmWriteSystemImageTracepoint(DWORD64 ControlPc, char a2, char a3, __int64 a4)
 {
-  unsigned __int64 v4; // rdi
+  DWORD64 v4; // rdi
   __int64 v6; // rsi
-  __int64 *v7; // r14
-  __int64 *v8; // r13
+  __int64 v7; // r14
+  __int64 v8; // r13
   __int64 *v9; // rax
   int v10; // ebx
   char v11; // r12
@@ -30,7 +30,7 @@ __int64 __fastcall MmWriteSystemImageTracepoint(DWORD64 ControlPc, char a2, char
   unsigned int BeginAddress; // edi
   PRUNTIME_FUNCTION v15; // rax
   unsigned int v17; // eax
-  __int64 *v21; // [rsp+40h] [rbp-C0h]
+  __int64 v21; // [rsp+40h] [rbp-C0h]
   unsigned __int64 ImageBase; // [rsp+48h] [rbp-B8h] BYREF
   char *i; // [rsp+50h] [rbp-B0h]
   _RTL_BITMAP_EX v24[7]; // [rsp+60h] [rbp-A0h] BYREF
@@ -46,8 +46,8 @@ __int64 __fastcall MmWriteSystemImageTracepoint(DWORD64 ControlPc, char a2, char
   if ( a4 )
   {
     v6 = a4;
-    v7 = (__int64 *)a4;
-    v8 = (__int64 *)a4;
+    v7 = a4;
+    v8 = a4;
   }
   else
   {
@@ -57,8 +57,8 @@ __int64 __fastcall MmWriteSystemImageTracepoint(DWORD64 ControlPc, char a2, char
     {
       return (unsigned int)-1073741811;
     }
-    v7 = v9;
-    v8 = v9;
+    v7 = (__int64)v9;
+    v8 = (__int64)v9;
   }
   v11 = 0;
   v21 = v7;
@@ -73,14 +73,14 @@ __int64 __fastcall MmWriteSystemImageTracepoint(DWORD64 ControlPc, char a2, char
     }
     if ( v11 )
     {
-      v13 = *((_DWORD *)v8 + 16);
+      v13 = *(_DWORD *)(v8 + 64);
       BeginAddress = 0;
     }
     else
     {
       if ( !a2 )
       {
-        BeginAddress = v4 - *((_DWORD *)v7 + 12);
+        BeginAddress = v4 - *(_DWORD *)(v7 + 48);
         v13 = 1;
         goto LABEL_20;
       }
@@ -97,7 +97,7 @@ __int64 __fastcall MmWriteSystemImageTracepoint(DWORD64 ControlPc, char a2, char
       goto LABEL_14;
     }
 LABEL_20:
-    v17 = *((_DWORD *)v8 + 16);
+    v17 = *(_DWORD *)(v8 + 64);
     if ( BeginAddress >= v17 || v17 - BeginAddress < v13 )
     {
 LABEL_14:

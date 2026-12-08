@@ -28,7 +28,7 @@
 void __fastcall RtlpHpLfhOwnerCompact(__int64 a1, unsigned __int8 *a2, unsigned int a3)
 {
   unsigned int v3; // r9d
-  volatile __int64 *v6; // rdi
+  unsigned __int8 *v6; // rdi
   _RTL_SRWLOCK *i; // r13
   unsigned __int64 *v8; // r14
   char v9; // bl
@@ -93,7 +93,7 @@ void __fastcall RtlpHpLfhOwnerCompact(__int64 a1, unsigned __int8 *a2, unsigned 
   __int64 v68; // [rsp+30h] [rbp-D0h] BYREF
   __int64 *v69; // [rsp+38h] [rbp-C8h]
   unsigned int v70; // [rsp+40h] [rbp-C0h] BYREF
-  _RTL_SRWLOCK *v71; // [rsp+48h] [rbp-B8h]
+  unsigned __int8 *v71; // [rsp+48h] [rbp-B8h]
   __int16 v72; // [rsp+50h] [rbp-B0h]
   int v73; // [rsp+54h] [rbp-ACh] BYREF
   int v74; // [rsp+58h] [rbp-A8h] BYREF
@@ -138,7 +138,7 @@ LABEL_66:
       v38 = v3;
       do
       {
-        v6 = (volatile __int64 *)(a1 + ((unsigned __int64)v76[2 * v37] << 6));
+        v6 = (unsigned __int8 *)(a1 + ((unsigned __int64)v76[2 * v37] << 6));
         RtlpHpLfhOwnerCompact(a1, v6, v38);
         v37 = (unsigned int)(v37 + 1);
       }
@@ -149,7 +149,7 @@ LABEL_66:
   }
   else
   {
-    v6 = (volatile __int64 *)a2;
+    v6 = a2;
     i = (_RTL_SRWLOCK *)(a1 + ((unsigned __int64)*((unsigned __int16 *)a2 + 1) << 6));
   }
   v8 = (unsigned __int64 *)(a2 + 24);
@@ -185,8 +185,8 @@ LABEL_66:
     }
     if ( !(*a2 & 1) && (v9 & 4) != 0 )
     {
-      v14 = _InterlockedExchange64(v6 + 7, 0LL);
-      v71 = (_RTL_SRWLOCK *)v14;
+      v14 = _InterlockedExchange64((volatile __int64 *)v6 + 7, 0LL);
+      v71 = (unsigned __int8 *)v14;
       v15 = v14 & 0xFFFFFFFFFFFFF000uLL;
       if ( (v14 & 0xFFF) == 0 )
       {
@@ -460,7 +460,7 @@ LABEL_30:
     if ( (*a2 & 1) != 0 || !*((_WORD *)a2 + 2) )
     {
       v26 = (_RTL_SRWLOCK *)(a2 + 16);
-      v71 = (_RTL_SRWLOCK *)(a2 + 16);
+      v71 = a2 + 16;
       RtlAcquireSRWLockShared((PRTL_SRWLOCK)a2 + 2);
       v27 = *v8;
       if ( (unsigned __int64 *)*v8 != v8 )
@@ -517,7 +517,7 @@ LABEL_30:
           v27 = *(_QWORD *)v27;
         }
         while ( (unsigned __int64 *)v27 != v8 );
-        v26 = v71;
+        v26 = (_RTL_SRWLOCK *)v71;
       }
       RtlReleaseSRWLockShared(v26);
     }

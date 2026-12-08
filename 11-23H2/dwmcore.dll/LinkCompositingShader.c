@@ -45,7 +45,7 @@ __int64 __fastcall LinkCompositingShader(
   const struct CShaderLinkingGraphBuilder::SignatureParameter *v20; // rdx
   __int64 v21; // rcx
   unsigned int v22; // edi
-  __int16 v23; // si
+  __int64 v23; // rsi
   signed __int32 v24; // eax
   __int64 v25; // rcx
   signed __int32 v26; // eax
@@ -158,7 +158,7 @@ __int64 __fastcall LinkCompositingShader(
             {
               while ( 1 )
               {
-                v23 = v22 | 0x100;
+                v23 = (unsigned __int16)v22 | 0x100u;
                 v24 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, __int64))(*(_QWORD *)v55[0] + 40LL))(
                         v55[0],
                         v22,

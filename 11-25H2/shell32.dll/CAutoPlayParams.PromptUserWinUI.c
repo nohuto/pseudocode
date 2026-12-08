@@ -82,8 +82,8 @@ __int64 __fastcall CAutoPlayParams::PromptUserWinUI(CMtPtLocal **this, int a2, H
   __int64 (__fastcall ***v48)(_QWORD, __int64 *, _QWORD **); // [rsp+48h] [rbp-550h] BYREF
   signed int v49; // [rsp+50h] [rbp-548h] BYREF
   bool *v50; // [rsp+58h] [rbp-540h] BYREF
-  __int64 (__fastcall *v51)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+60h] [rbp-538h] BYREF
-  _RTL_CRITICAL_SECTION *v52; // [rsp+68h] [rbp-530h]
+  struct IUnknown *(__fastcall *v51)(struct IUnknown *, __int64 *); // [rsp+60h] [rbp-538h] BYREF
+  CMtPtLocal **v52; // [rsp+68h] [rbp-530h]
   _QWORD v53[4]; // [rsp+70h] [rbp-528h] BYREF
   signed int v54; // [rsp+90h] [rbp-508h] BYREF
   signed int v55; // [rsp+94h] [rbp-504h] BYREF
@@ -91,8 +91,8 @@ __int64 __fastcall CAutoPlayParams::PromptUserWinUI(CMtPtLocal **this, int a2, H
   signed int v57; // [rsp+9Ch] [rbp-4FCh] BYREF
   signed int v58; // [rsp+A0h] [rbp-4F8h] BYREF
   signed int v59; // [rsp+A4h] [rbp-4F4h] BYREF
-  CAutoPlayParams *v60; // [rsp+A8h] [rbp-4F0h]
-  __int64 *v61; // [rsp+B0h] [rbp-4E8h]
+  CMtPtLocal **v60; // [rsp+A8h] [rbp-4F0h]
+  CMtPtLocal **v61; // [rsp+B0h] [rbp-4E8h]
   __int64 *v62; // [rsp+B8h] [rbp-4E0h]
   struct IInspectable *v63; // [rsp+C0h] [rbp-4D8h] BYREF
   struct CAutoplayDeviceData *v64; // [rsp+C8h] [rbp-4D0h] BYREF
@@ -105,7 +105,7 @@ __int64 __fastcall CAutoPlayParams::PromptUserWinUI(CMtPtLocal **this, int a2, H
   v50 = a4;
   hWnd[0] = a3;
   v44 = a2;
-  v60 = (CAutoPlayParams *)this;
+  v60 = this;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_62141177>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_62141177>::GetImpl'::`2'::impl);
   if ( (*((_DWORD *)this + 3) & 0x1FED) == 0 || !CMtPtLocal::CanUseVolume(this[6]) )
   {
@@ -147,11 +147,11 @@ __int64 __fastcall CAutoPlayParams::PromptUserWinUI(CMtPtLocal **this, int a2, H
     v13 = v48;
     if ( v48 )
     {
-      v51 = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))&g_csAutoplayDeviceDataManager;
+      v51 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&g_csAutoplayDeviceDataManager;
       CCritSecDelayInitBase::Enter((_RTL_RUN_ONCE *)&g_csAutoplayDeviceDataManager);
       v64 = 0LL;
       v15 = (const unsigned __int16 *const *)(this + 3);
-      v52 = (_RTL_CRITICAL_SECTION *)(this + 3);
+      v52 = this + 3;
       v17 = CAutoplayDeviceDataManager::GetOrAddDeviceData(v16, (WCHAR *)this[3], a5, &v64);
       v14 = v17;
       if ( v17 >= 0 )
@@ -178,7 +178,7 @@ __int64 __fastcall CAutoPlayParams::PromptUserWinUI(CMtPtLocal **this, int a2, H
           wil::com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>::~com_ptr_t<CAutoplayDeviceData,wil::err_returncode_policy>(&v64);
           LeaveCriticalSection(&g_csAutoplayDeviceDataManager);
           v22 = (__int64 *)(this + 8);
-          v61 = (__int64 *)(this + 8);
+          v61 = this + 8;
           if ( this + 8 != (CMtPtLocal **)&v48 )
           {
             if ( *v22 )
@@ -313,9 +313,9 @@ __int64 __fastcall CAutoPlayParams::PromptUserWinUI(CMtPtLocal **this, int a2, H
             (__int64)"shell\\shell32\\autoplay.cpp",
             v41);
           v44 = wil::ResultFromCaughtException(v42);
-          v38 = (__int64 *)((char *)v60 + 72);
+          v38 = (__int64 *)(v60 + 9);
           v14 = v44;
-          v22 = v61;
+          v22 = (__int64 *)v61;
           v15 = (const unsigned __int16 *const *)v52;
         }
         v64 = 0LL;
@@ -324,7 +324,7 @@ __int64 __fastcall CAutoPlayParams::PromptUserWinUI(CMtPtLocal **this, int a2, H
         v64 = 0LL;
         winrt::Windows::Foundation::IUnknown::operator=(v22, (__int64 *)&v64);
         winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v64);
-        v52 = &g_csAutoplayDeviceDataManager;
+        v52 = (CMtPtLocal **)&g_csAutoplayDeviceDataManager;
         CCritSecDelayInitBase::Enter((_RTL_RUN_ONCE *)&g_csAutoplayDeviceDataManager);
         v64 = 0LL;
         if ( (int)CAutoplayDeviceDataManager::GetDeviceData(

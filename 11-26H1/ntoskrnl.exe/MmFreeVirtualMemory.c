@@ -47,7 +47,7 @@ __int64 __fastcall MmFreeVirtualMemory(
   __int64 v23; // rax
   volatile signed __int32 **v24; // rcx
   __int64 result; // rax
-  int v26; // [rsp+60h] [rbp-79h] BYREF
+  unsigned int v26; // [rsp+60h] [rbp-79h] BYREF
   PRKPROCESS PROCESS; // [rsp+68h] [rbp-71h] BYREF
   unsigned __int64 v28; // [rsp+70h] [rbp-69h] BYREF
   unsigned __int64 v29; // [rsp+78h] [rbp-61h] BYREF
@@ -176,11 +176,11 @@ LABEL_9:
     else
     {
       LODWORD(PROCESS) = (v6 & 0x8000) != 0;
-      v20 = MiObtainReferencedVadEx(v17, (v6 & 0x8000) != 0, &v26);
+      v20 = MiObtainReferencedVadEx(v17, (v6 & 0x8000) != 0, (int *)&v26);
       if ( v20 )
       {
         v26 = MiFreeVirtualMemory((ULONG_PTR)v19, v20, &v29, &v28, v33, v6, v14, (int)PROCESS, a5, v30, 0LL);
-        if ( v26 >= 0 )
+        if ( (v26 & 0x80000000) == 0 )
         {
           v21 = v29;
           *a3 = v28 - v29 + 1;
@@ -222,5 +222,5 @@ LABEL_9:
   {
     ObfDereferenceObjectWithTag(v19, 'mVmM');
   }
-  return (unsigned int)v26;
+  return v26;
 }

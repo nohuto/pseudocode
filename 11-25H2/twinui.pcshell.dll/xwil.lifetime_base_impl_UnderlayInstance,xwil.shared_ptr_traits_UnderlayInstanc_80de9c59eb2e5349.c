@@ -36,7 +36,7 @@ void __fastcall xwil::lifetime_base_impl<UnderlayInstance,xwil::shared_ptr_trait
   *(_DWORD *)(v2 + a1 - 188) = v2 - 184;
   wil::AcquireSRWLockExclusive(&v10, (RTL_SRWLOCK *)(a1 - 104));
   v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 - 96), (__int64 *)&v9);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 - 96), (__int64 *)&v9);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v10);
   wil::AcquireSRWLockExclusive(&v9, (RTL_SRWLOCK *)(a1 - 176));

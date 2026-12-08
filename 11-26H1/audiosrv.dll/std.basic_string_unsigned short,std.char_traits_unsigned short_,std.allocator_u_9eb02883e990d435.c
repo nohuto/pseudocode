@@ -21,13 +21,13 @@ void **__fastcall std::wstring::_Reallocate_grow_by<_lambda_7030d12a21dba1121029
   void *v5; // rbx
   unsigned __int64 v7; // r12
   char *v8; // rbp
-  unsigned __int64 v9; // r14
+  void *v9; // r14
   char *v10; // rax
   size_t v11; // r8
-  char *v12; // rsi
+  _WORD *v12; // rsi
   char *v13; // r14
   size_t v14; // rbp
-  __int64 v15; // r15
+  char *v15; // r15
   void *v16; // rbx
 
   v5 = Src[2];
@@ -37,31 +37,31 @@ void **__fastcall std::wstring::_Reallocate_grow_by<_lambda_7030d12a21dba1121029
   }
   v7 = (unsigned __int64)Src[3];
   v8 = (char *)v5 + a2;
-  v9 = std::wstring::_Calculate_growth((__int64)Src, (__int64)v5 + a2);
-  if ( v9 + 1 > 0x7FFFFFFFFFFFFFFFLL )
+  v9 = (void *)std::wstring::_Calculate_growth((__int64)Src, (__int64)v5 + a2);
+  if ( (unsigned __int64)v9 + 1 > 0x7FFFFFFFFFFFFFFFLL )
   {
     std::_Throw_bad_array_new_length();
   }
-  v10 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(2 * (v9 + 1));
+  v10 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(2LL * ((_QWORD)v9 + 1));
   v11 = 2LL * (_QWORD)v5;
   Src[2] = v8;
   v12 = v10;
-  Src[3] = (void *)v9;
+  Src[3] = v9;
   v13 = &v10[2 * (_QWORD)v5];
   v14 = 2 * a5;
-  v15 = (__int64)v5 + a5;
+  v15 = (char *)v5 + a5;
   if ( v7 <= 7 )
   {
     memcpy_0(v10, Src, v11);
     memcpy_0(v13, L".dll", v14);
-    *(_WORD *)&v12[2 * v15] = 0;
+    v12[(_QWORD)v15] = 0;
   }
   else
   {
     v16 = *Src;
     memcpy_0(v10, *Src, v11);
     memcpy_0(v13, L".dll", v14);
-    *(_WORD *)&v12[2 * v15] = 0;
+    v12[(_QWORD)v15] = 0;
     std::_Deallocate<16>(v16, (struct std::nothrow_t *)(2 * v7 + 2));
   }
   *Src = v12;

@@ -46,7 +46,7 @@ ULONG_PTR __fastcall SfnINLPCOMPAREITEMSTRUCT(
   __int128 v28; // [rsp+C8h] [rbp-50h]
   __int64 v29; // [rsp+D8h] [rbp-40h]
   __int64 v30; // [rsp+E0h] [rbp-38h]
-  __int64 v31; // [rsp+E8h] [rbp-30h]
+  ULONG_PTR v31; // [rsp+E8h] [rbp-30h]
   volatile void *Source; // [rsp+120h] [rbp+8h] BYREF
   int v33; // [rsp+128h] [rbp+10h] BYREF
 

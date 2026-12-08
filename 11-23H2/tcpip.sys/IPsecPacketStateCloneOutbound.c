@@ -143,7 +143,7 @@ LABEL_20:
     }
     goto LABEL_22;
   }
-  v7 = IpSecSetSecurityContext(a2, (__int64)v6);
+  v7 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a2, (__int64)v6);
   if ( v7 )
   {
     goto LABEL_20;

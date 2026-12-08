@@ -25,5 +25,5 @@ void __fastcall ndisMSendPacketCompleteToOpen(void *a1, struct _NDIS_PACKET *a2,
     McTemplateK0pp_EtwWriteTransfer(v7, v6, (const GUID *)(v8 + 4008), a1, a2);
   }
   (*((void (__fastcall **)(_QWORD, struct _NDIS_PACKET *, _QWORD))a1 + 85))(*((_QWORD *)a1 + 66), a2, a3);
-  ndisMDereferenceOpenUnlocked((__int64)a1, 9u);
+  ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)a1, 9u);
 }

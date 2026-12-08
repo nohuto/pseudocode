@@ -23,7 +23,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CDesktopManager::InitializeComObjects(__int64 **this, __int64 a2, __int64 a3)
 {
-  HRESULT Instance; // ebx
+  signed __int32 Instance; // ebx
   signed __int32 v5; // eax
   CDisplayBroker *v6; // rax
   __int64 *v7; // rsi
@@ -32,7 +32,7 @@ __int64 __fastcall CDesktopManager::InitializeComObjects(__int64 **this, __int64
   __int64 *v10; // rdx
   LPVOID *ppv; // rax
   LPVOID *v12; // rax
-  CAnimationEngine *v13; // rcx
+  __int64 *v13; // rcx
   __int64 v14; // rcx
   __int64 v15; // r8
   __int64 v16; // r9
@@ -110,12 +110,12 @@ LABEL_11:
       Instance = CoCreateInstance(&CLSID_UIAnimationManager2, 0LL, 1u, &GUID_d8b6f7d4_4109_4d3f_acee_879926968cb1, v12);
       if ( Instance >= 0 )
       {
-        v13 = (CAnimationEngine *)this[22];
+        v13 = this[22];
         if ( *((_BYTE *)v13 + 120) )
         {
           goto LABEL_29;
         }
-        Instance = CAnimationEngine::Initialize(v13);
+        Instance = CAnimationEngine::Initialize((CAnimationEngine *)v13);
       }
     }
     if ( Instance == -2147024770 )

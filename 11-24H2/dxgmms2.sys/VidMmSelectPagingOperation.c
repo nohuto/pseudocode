@@ -15,7 +15,7 @@ __int64 __fastcall VidMmSelectPagingOperation(__int64 a1, _QWORD *a2, _QWORD *a3
   __int64 v6; // rsi
   unsigned __int8 v7; // r12
   __int64 v8; // r15
-  _QWORD *v9; // rdi
+  __int64 *v9; // rdi
   VIDMM_GLOBAL *v10; // rsi
   __int64 v11; // rcx
   __int64 v12; // rcx
@@ -23,9 +23,9 @@ __int64 __fastcall VidMmSelectPagingOperation(__int64 a1, _QWORD *a2, _QWORD *a3
   int v14; // r9d
   unsigned __int8 v15; // dl
   VIDMM_GLOBAL *v16; // rdi
-  _QWORD *v17; // r13
+  __int64 *v17; // r13
   char v18; // dl
-  _QWORD *v19; // r8
+  __int64 *v19; // r8
   char v20; // cl
   __int64 v21; // rax
   __int64 v22; // r15
@@ -33,32 +33,32 @@ __int64 __fastcall VidMmSelectPagingOperation(__int64 a1, _QWORD *a2, _QWORD *a3
   __int64 v24; // rcx
   __int64 v25; // rdx
   __int64 v26; // rax
-  _QWORD *v27; // r13
+  __int64 *v27; // r13
   __int64 v28; // r15
   VIDMM_GLOBAL *v29; // rax
-  _QWORD *v30; // r13
+  __int64 *v30; // r13
   __int64 v31; // r15
   VIDMM_GLOBAL *v32; // rdi
   char v33; // dl
-  _QWORD *v34; // r8
+  __int64 *v34; // r8
   char v35; // r9
   __int64 v36; // rax
   _QWORD *v37; // rax
   __int64 v38; // rcx
   VIDMM_GLOBAL *v40; // rdi
   char v41; // r8
-  _QWORD *v42; // rdx
+  __int64 *v42; // rdx
   char v43; // r9
   __int64 v44; // rax
-  _QWORD *v45; // r10
-  _QWORD *v46; // r10
-  _QWORD *v47; // rcx
+  __int64 **v45; // r10
+  __int64 **v46; // r10
+  __int64 v47; // rcx
   __int64 v48; // rcx
   __int64 v49; // r8
-  _QWORD *v50; // rcx
-  _QWORD *v51; // rcx
-  _QWORD *v52; // rcx
-  _QWORD *v53; // rcx
+  __int64 **v50; // rcx
+  __int64 **v51; // rcx
+  __int64 **v52; // rcx
+  __int64 **v53; // rcx
   __int64 v54; // rcx
   __int64 v55; // rax
   __int64 v56; // rax
@@ -87,7 +87,7 @@ __int64 __fastcall VidMmSelectPagingOperation(__int64 a1, _QWORD *a2, _QWORD *a3
     goto LABEL_2;
   }
   v16 = *(VIDMM_GLOBAL **)a1;
-  v17 = *(_QWORD **)(a1 + 64);
+  v17 = *(__int64 **)(a1 + 64);
   v66 = 1;
   KeEnterCriticalRegion();
   ExAcquirePushLockExclusiveEx((PULONG_PTR)v16 + 5143, 0);
@@ -119,29 +119,29 @@ __int64 __fastcall VidMmSelectPagingOperation(__int64 a1, _QWORD *a2, _QWORD *a3
     {
       break;
     }
-    if ( *(_QWORD **)(v21 + 8) != v17 )
+    if ( *(__int64 **)(v21 + 8) != v17 )
     {
       goto LABEL_64;
     }
-    v45 = (_QWORD *)v17[1];
-    if ( (_QWORD *)*v45 != v17 )
+    v45 = (__int64 **)v17[1];
+    if ( *v45 != v17 )
     {
       goto LABEL_64;
     }
-    *v45 = v21;
+    *v45 = (__int64 *)v21;
     *(_QWORD *)(v21 + 8) = v45;
-    v46 = *(_QWORD **)(a1 + 72);
-    if ( *v46 != v8 )
+    v46 = *(__int64 ***)(a1 + 72);
+    if ( *v46 != (__int64 *)v8 )
     {
       goto LABEL_64;
     }
     *v17 = v8;
-    v17[1] = v46;
+    v17[1] = (__int64)v46;
     *v46 = v17;
     *(_QWORD *)(a1 + 72) = v17;
-    if ( (_QWORD *)v21 != v19 )
+    if ( (__int64 *)v21 != v19 )
     {
-      v17 = (_QWORD *)v21;
+      v17 = (__int64 *)v21;
       if ( v20 )
       {
         continue;
@@ -160,15 +160,15 @@ LABEL_2:
   }
   if ( ((*(_BYTE *)(a1 + 213) - 1) & 0xFD) != 0 )
   {
-    v9 = *(_QWORD **)(a1 + 32);
-    v47 = (_QWORD *)(a1 + 32);
-    while ( v9 != v47 )
+    v9 = *(__int64 **)(a1 + 32);
+    v47 = a1 + 32;
+    while ( v9 != (__int64 *)v47 )
     {
       if ( (v9[14] & 0x18) == 0x18 )
       {
         goto LABEL_49;
       }
-      v9 = (_QWORD *)*v9;
+      v9 = (__int64 *)*v9;
     }
     v9 = 0LL;
     if ( g_IsInternalReleaseOrDbg )
@@ -301,9 +301,9 @@ LABEL_89:
     goto LABEL_52;
   }
 LABEL_37:
-  v27 = *(_QWORD **)(a1 + 48);
+  v27 = *(__int64 **)(a1 + 48);
   v28 = a1 + 48;
-  if ( v27 == (_QWORD *)(a1 + 48) )
+  if ( v27 == (__int64 *)(a1 + 48) )
   {
     goto LABEL_38;
   }
@@ -334,29 +334,29 @@ LABEL_37:
     {
       break;
     }
-    if ( *(_QWORD **)(v44 + 8) != v42 )
+    if ( *(__int64 **)(v44 + 8) != v42 )
     {
       goto LABEL_64;
     }
-    v50 = (_QWORD *)v42[1];
-    if ( (_QWORD *)*v50 != v42 )
+    v50 = (__int64 **)v42[1];
+    if ( *v50 != v42 )
     {
       goto LABEL_64;
     }
-    *v50 = v44;
+    *v50 = (__int64 *)v44;
     *(_QWORD *)(v44 + 8) = v50;
-    v51 = *(_QWORD **)(a1 + 56);
-    if ( *v51 != v28 )
+    v51 = *(__int64 ***)(a1 + 56);
+    if ( *v51 != (__int64 *)v28 )
     {
       goto LABEL_64;
     }
     *v42 = v28;
-    v42[1] = v51;
+    v42[1] = (__int64)v51;
     *v51 = v42;
     *(_QWORD *)(a1 + 56) = v42;
-    if ( (_QWORD *)v44 != v27 )
+    if ( (__int64 *)v44 != v27 )
     {
-      v42 = (_QWORD *)v44;
+      v42 = (__int64 *)v44;
       if ( v43 )
       {
         continue;
@@ -379,9 +379,9 @@ LABEL_39:
     {
       goto LABEL_72;
     }
-    v30 = *(_QWORD **)(a1 + 32);
+    v30 = *(__int64 **)(a1 + 32);
     v31 = a1 + 32;
-    if ( v30 == (_QWORD *)(a1 + 32) )
+    if ( v30 == (__int64 *)(a1 + 32) )
     {
       goto LABEL_53;
     }
@@ -412,29 +412,29 @@ LABEL_39:
       {
         break;
       }
-      if ( *(_QWORD **)(v36 + 8) != v34 )
+      if ( *(__int64 **)(v36 + 8) != v34 )
       {
         goto LABEL_64;
       }
-      v52 = (_QWORD *)v34[1];
-      if ( (_QWORD *)*v52 != v34 )
+      v52 = (__int64 **)v34[1];
+      if ( *v52 != v34 )
       {
         goto LABEL_64;
       }
-      *v52 = v36;
+      *v52 = (__int64 *)v36;
       *(_QWORD *)(v36 + 8) = v52;
-      v53 = *(_QWORD **)(a1 + 40);
-      if ( *v53 != v31 )
+      v53 = *(__int64 ***)(a1 + 40);
+      if ( *v53 != (__int64 *)v31 )
       {
         goto LABEL_64;
       }
       *v34 = v31;
-      v34[1] = v53;
+      v34[1] = (__int64)v53;
       *v53 = v34;
       *(_QWORD *)(a1 + 40) = v34;
-      if ( (_QWORD *)v36 != v30 )
+      if ( (__int64 *)v36 != v30 )
       {
-        v34 = (_QWORD *)v36;
+        v34 = (__int64 *)v36;
         if ( v35 )
         {
           continue;
@@ -465,7 +465,7 @@ LABEL_49:
   v5 = (_QWORD *)v9[4];
   v37 = v9 + 4;
   v6 = v9[12];
-  if ( (_QWORD *)v5[1] != v9 + 4 || (v38 = *v5, *(_QWORD **)(*v5 + 8LL) != v5) )
+  if ( (__int64 *)v5[1] != v9 + 4 || (v38 = *v5, *(_QWORD **)(*v5 + 8LL) != v5) )
   {
 LABEL_64:
     __fastfail(3u);

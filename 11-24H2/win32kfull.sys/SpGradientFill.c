@@ -53,17 +53,17 @@ __int64 __fastcall SpGradientFill(
   struct _POINTL v38; // [rsp+60h] [rbp-A0h] BYREF
   CLIPOBJ *ppco; // [rsp+68h] [rbp-98h] BYREF
   struct _SURFOBJ *v40; // [rsp+70h] [rbp-90h] BYREF
-  __int64 *v41; // [rsp+78h] [rbp-88h]
+  POINTL *v41; // [rsp+78h] [rbp-88h]
   struct _RECTL *v42; // [rsp+80h] [rbp-80h]
-  __int64 v43; // [rsp+88h] [rbp-78h]
+  void *v43; // [rsp+88h] [rbp-78h]
   struct _TRIVERTEX *v44; // [rsp+90h] [rbp-70h]
   struct _XLATEOBJ *v45; // [rsp+98h] [rbp-68h]
   _BYTE v46[912]; // [rsp+A0h] [rbp-60h] BYREF
 
   v10 = 0;
   v45 = a3;
-  v41 = (__int64 *)a9;
-  v43 = (__int64)a6;
+  v41 = a9;
+  v43 = a6;
   v11 = 1;
   ppco = a2;
   v44 = a4;
@@ -145,13 +145,13 @@ LABEL_8:
 LABEL_10:
         v11 &= OffGradientFill(
                  (__int64 (__fastcall *)(__int64, struct _CLIPOBJ *, __int64, _DWORD *, unsigned int, __int64, int, __int128 *, __int64 *, int))v17,
-                 (int *)&v38,
+                 &v38,
                  v12,
                  v16,
                  (__int64)v45,
                  v44,
                  a5,
-                 v43,
+                 (__int64)v43,
                  a7,
                  (__int128 *)&v42->left,
                  v41,

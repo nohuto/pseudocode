@@ -58,7 +58,7 @@
 
 __int64 __fastcall CShape::CopyShape(CShape *this, const struct CMILMatrix *a2, struct CShape **a3)
 {
-  struct CThreadContext *v3; // r14
+  _QWORD *v3; // r14
   CShape *v5; // r13
   signed __int32 v6; // r12d
   float v7; // xmm2_4
@@ -154,7 +154,7 @@ __int64 __fastcall CShape::CopyShape(CShape *this, const struct CMILMatrix *a2, 
 
   v88 = (struct CThreadContext *)a3;
   *(_QWORD *)&v89.left = this;
-  v3 = (struct CThreadContext *)a3;
+  v3 = a3;
   v87 = 0LL;
   *a3 = 0LL;
   v5 = this;
@@ -248,7 +248,7 @@ LABEL_20:
         v3 = v88;
         v5 = *(CShape **)&v89.left;
 LABEL_35:
-        *(_QWORD *)v3 = v18;
+        *v3 = v18;
         goto LABEL_36;
       }
       MilInstrumentationCheckHR_MaybeFailFast(v25, 0LL, 0, v6, 0xDDu, 0LL);
@@ -273,7 +273,7 @@ LABEL_143:
         if ( !v18 )
         {
           v85 = 210;
-          *(_QWORD *)v3 = 0LL;
+          *v3 = 0LL;
 LABEL_155:
           v6 = -2147024882;
           MilInstrumentationCheckHR_MaybeFailFast(v44, 0LL, 0, 0x8007000E, v85, 0LL);
@@ -331,7 +331,7 @@ LABEL_155:
           v85 = 256;
           goto LABEL_155;
         }
-        *(_QWORD *)v3 = v75;
+        *v3 = v75;
       }
     }
     else
@@ -339,13 +339,13 @@ LABEL_155:
       v48 = (CPolygonShape *)DefaultHeap::Alloc(0x18uLL);
       if ( !v48 )
       {
-        *(_QWORD *)v3 = 0LL;
+        *v3 = 0LL;
 LABEL_133:
         v85 = 247;
         goto LABEL_155;
       }
       v49 = CPolygonShape::CPolygonShape(v48, v5);
-      *(_QWORD *)v3 = v49;
+      *v3 = v49;
       if ( !v49 )
       {
         goto LABEL_133;
@@ -426,7 +426,7 @@ LABEL_133:
       if ( v71 || (v71 = (CRoundedRectangleShape *)DefaultHeap::Alloc(0x18uLL)) != 0LL )
       {
         v73 = CRoundedRectangleShape::CRoundedRectangleShape(v71, (const struct CRoundedRectangleGeometryData *)&v95);
-        *(_QWORD *)v3 = v73;
+        *v3 = v73;
         if ( v73 )
         {
           goto LABEL_36;
@@ -434,13 +434,13 @@ LABEL_133:
       }
       else
       {
-        *(_QWORD *)v3 = 0LL;
+        *v3 = 0LL;
       }
       v85 = 333;
       goto LABEL_155;
     }
 LABEL_36:
-    if ( *(_QWORD *)v3 )
+    if ( *v3 )
     {
       goto LABEL_37;
     }
@@ -461,7 +461,7 @@ LABEL_36:
       {
         v83 = CPolygonShape::CPolygonShape(v82, v87);
 LABEL_152:
-        *(_QWORD *)v3 = v83;
+        *v3 = v83;
         if ( v83 )
         {
           goto LABEL_37;
@@ -494,7 +494,7 @@ LABEL_152:
     if ( !v67 )
     {
       v85 = 316;
-      *(_QWORD *)v3 = 0LL;
+      *v3 = 0LL;
       goto LABEL_155;
     }
     memset_0(v67 + 24, 0, 0x40uLL);
@@ -584,7 +584,7 @@ LABEL_152:
         operator delete(v65);
         goto LABEL_143;
       }
-      *(_QWORD *)v3 = v18;
+      *v3 = v18;
       goto LABEL_60;
     }
     v6 = -2147024882;
@@ -655,7 +655,7 @@ LABEL_87:
     {
       ModuleFailFastForHRESULT(v57, retaddr);
     }
-    *(_QWORD *)v3 = v52;
+    *v3 = v52;
     FastRegion::CRegion::FreeMemory((void **)&v95);
 LABEL_60:
     v40 = lpMem;

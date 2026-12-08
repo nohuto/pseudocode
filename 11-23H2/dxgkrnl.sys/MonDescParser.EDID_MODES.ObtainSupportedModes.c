@@ -42,7 +42,7 @@ __int64 __fastcall MonDescParser::EDID_MODES::ObtainSupportedModes(
   MonDescParser *v22; // rcx
   int v23; // r9d
   struct _EDID_V1_CEA_861_DATA_HEADER *v24; // rax
-  MonDescParser::EDID_MODES *v25; // r15
+  MonDescParser ***v25; // r15
   int v26; // ecx
   unsigned __int16 v27; // si
   MonDescParser **v28; // rax
@@ -246,7 +246,7 @@ LABEL_32:
             v18 = (unsigned __int16)v9;
           }
         }
-        v25 = (MonDescParser::EDID_MODES *)this;
+        v25 = this;
         v26 = v42;
         if ( (unsigned __int16)v12 < v43 )
         {
@@ -264,7 +264,7 @@ LABEL_32:
           v29 = 0;
           do
           {
-            if ( (unsigned int)MonDescParser::EDID_PARSER::GetBlockType(*(MonDescParser::EDID_PARSER **)v25, v29) == 2 )
+            if ( (unsigned int)MonDescParser::EDID_PARSER::GetBlockType((MonDescParser::EDID_PARSER *)*v25, v29) == 2 )
             {
               v33 = v32;
               v34 = v31 + 8LL * *(_QWORD *)(v31 + 80);
@@ -293,7 +293,7 @@ LABEL_65:
                     ++j )
               {
                 result = MonDescParser::EDID_MODES::ModeFromDetailedTimingBlock(
-                           v25,
+                           (MonDescParser::EDID_MODES *)v25,
                            (struct MonDescParser::EDID_PARSER_DETAILED_TIMING *)&v48,
                            v4);
                 v35 = 0LL;
@@ -357,7 +357,7 @@ LABEL_65:
                   ++v37;
                 }
                 while ( (_WORD)v12 );
-                v25 = (MonDescParser::EDID_MODES *)this;
+                v25 = this;
                 v27 = v43;
               }
             }

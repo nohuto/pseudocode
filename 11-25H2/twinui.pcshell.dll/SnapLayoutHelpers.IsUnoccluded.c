@@ -72,7 +72,7 @@ __int64 __fastcall SnapLayoutHelpers::IsUnoccluded(
         }
         v24 = 0LL;
         v12 = *(__int64 (__fastcall **)(CEnumerableObjectCollection *, unsigned int, struct _GUID *, void **))(*(_QWORD *)a2 + 32LL);
-        v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v24);
+        v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v24);
         if ( v12 == CEnumerableObjectCollection::GetAt )
         {
           v14 = CEnumerableObjectCollection::GetAt(a2, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, (void **)v13);

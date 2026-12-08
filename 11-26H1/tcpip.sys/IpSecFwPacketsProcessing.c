@@ -118,7 +118,7 @@ __int64 __fastcall IpSecFwPacketsProcessing(int a1, char a2, __int64 a3, NET_BUF
         {
           DontFragmentSettingOnFwdPath = IPsecGetDontFragmentSettingOnFwdPath(a1, (__int64)a4);
           a4->Status = 0;
-          v10 = IpSecOutboundPktTunnelProcessingCommon(a1, DontFragmentSettingOnFwdPath, (__int64)a4, a6 == 0);
+          v10 = IpSecOutboundPktTunnelProcessingCommon(a1, DontFragmentSettingOnFwdPath, a4, a6 == 0);
         }
         goto LABEL_6;
       }
@@ -126,7 +126,7 @@ LABEL_33:
       v10 = 1;
       goto LABEL_6;
     }
-    if ( !(unsigned int)IPSecIsPacketContextInbound(v12) || a5 || !a2 && IpIsPacketFragmentGrouped(a1, (__int64)a4) )
+    if ( !(unsigned int)IPSecIsPacketContextInbound(v12) || a5 || !a2 && IpIsPacketFragmentGrouped(a1, a4) )
     {
       goto LABEL_6;
     }

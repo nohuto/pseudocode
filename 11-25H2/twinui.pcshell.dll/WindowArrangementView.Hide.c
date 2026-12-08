@@ -81,7 +81,7 @@ void __fastcall WindowArrangementView::Hide(WindowArrangementView *this, volatil
       Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v15);
       if ( v11 )
       {
-        WindowArrangementView::Hide(this, 0);
+        WindowArrangementView::Hide(this, 0LL);
       }
       Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(v13);
     }

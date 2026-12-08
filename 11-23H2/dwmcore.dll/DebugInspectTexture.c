@@ -31,7 +31,7 @@ __int64 __fastcall DebugInspectTexture(struct ID3D11Texture2D *a1, unsigned int 
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+5Fh]
 
   v13 = 0LL;
-  StagingTexture = GetStagingTexture((__int64)a1, (__int64 *)&v13);
+  StagingTexture = GetStagingTexture(a1, (__int64 *)&v13);
   v4 = StagingTexture;
   if ( StagingTexture >= 0 )
   {

@@ -26,8 +26,8 @@ __int64 __fastcall PnpSetObjectPropertyWorker(
   __int64 *v13; // r15
   int v14; // ebx
   int v15; // eax
-  __int64 v16; // rdx
-  __int64 v17; // r9
+  HANDLE v16; // rdx
+  HANDLE v17; // r9
   HANDLE Handle[2]; // [rsp+50h] [rbp-38h] BYREF
 
   Handle[0] = 0LL;
@@ -45,9 +45,9 @@ __int64 __fastcall PnpSetObjectPropertyWorker(
     {
       if ( a3 >= 7 )
       {
-        v17 = a4;
+        v17 = (HANDLE)a4;
 LABEL_11:
-        PnpObjectRaisePropertyChangeEvent(a1, a2, (unsigned int)a3, v17, (__int64)a5, a6);
+        PnpObjectRaisePropertyChangeEvent(a1, a2, (unsigned int)a3, (__int64)v17, (__int64)a5, a6);
       }
     }
     else
@@ -58,24 +58,24 @@ LABEL_11:
       }
       if ( a4 )
       {
-        v16 = a4;
+        v16 = (HANDLE)a4;
 LABEL_8:
-        v14 = PnpSetGenericStoreProperty(a1, v16, a5, a6, a7, v13, SecurityDescriptorLength);
+        v14 = PnpSetGenericStoreProperty(a1, (__int64)v16, a5, a6, a7, v13, SecurityDescriptorLength);
         if ( v14 < 0 )
         {
           goto LABEL_12;
         }
-        v17 = (__int64)Handle[0];
+        v17 = Handle[0];
         if ( a4 )
         {
-          v17 = a4;
+          v17 = (HANDLE)a4;
         }
         goto LABEL_11;
       }
       v14 = PnpOpenObjectRegKey(a1, a2, a3, 33554439, 0, (__int64)Handle);
       if ( v14 >= 0 )
       {
-        v16 = (__int64)Handle[0];
+        v16 = Handle[0];
         goto LABEL_8;
       }
     }

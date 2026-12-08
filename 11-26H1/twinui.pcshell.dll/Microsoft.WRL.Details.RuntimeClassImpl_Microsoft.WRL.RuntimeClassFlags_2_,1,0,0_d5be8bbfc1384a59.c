@@ -11,13 +11,13 @@
  */
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IVirtualDesktopPersistence>::Release(
-        __int64 a1,
+        struct _GUID *a1,
         volatile int *a2)
 {
   unsigned int v2; // ebx
   __int64 v3; // r9
 
-  v2 = Microsoft::WRL::Details::SafeUnknownDecrementReference((Microsoft::WRL::Details *)(a1 + 12), a2);
+  v2 = Microsoft::WRL::Details::SafeUnknownDecrementReference((Microsoft::WRL::Details *)&a1->Data4[4], a2);
   if ( !v2 )
   {
     if ( v3 )

@@ -25,7 +25,7 @@ __int64 __fastcall CTreeEffectLayer::CalcDeviceTransformDelta(
   unsigned __int32 v7; // r14d
   __int64 v8; // rcx
   signed __int32 ShadowBounds; // eax
-  float *v10; // r8
+  _EVENT_DATA_DESCRIPTOR *v10; // r8
   __int64 v11; // r11
   FLOAT v12; // xmm0_4
   FLOAT v13; // xmm1_4
@@ -74,14 +74,14 @@ __int64 __fastcall CTreeEffectLayer::CalcDeviceTransformDelta(
     }
     else
     {
-      v10 = (float *)((char *)this + 212);
+      v10 = (_EVENT_DATA_DESCRIPTOR *)((char *)this + 212);
       if ( *(_BYTE *)(*((_QWORD *)this + 32) + 705LL) )
       {
-        CDrawingContext::CalcLocalSpaceClippedBounds((__int64)a2, &v29, (__int64)v10);
+        CDrawingContext::CalcLocalSpaceClippedBounds((__int64)a2, &v29, v10);
       }
       else
       {
-        CDrawingContext::CalcWorldSpaceClippedBounds((__int64)a2, &v29.left, v10);
+        CDrawingContext::CalcWorldSpaceClippedBounds((__int64)a2, &v29.left, (float *)v10);
       }
     }
   }

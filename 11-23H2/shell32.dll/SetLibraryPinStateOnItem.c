@@ -24,7 +24,7 @@ __int64 __fastcall SetLibraryPinStateOnItem(IUnknown *a1, int a2)
          &GUID_86187c37_e662_4d1e_a122_7478676d7e6e);
   if ( v4 >= 0 )
   {
-    v4 = SetLibraryPinState((__int64)v8, a2);
+    v4 = SetLibraryPinState(v8, a2);
     if ( v4 >= 0 )
     {
       v4 = SaveLibraryToItem(v5, v8, a1, v6, (__int64)&v8, 0LL);

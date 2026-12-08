@@ -41,7 +41,7 @@ _BOOL8 __fastcall SHIsAccountGuest(WCHAR *lpString2, __int64 a2, __int64 a3)
   }
   else
   {
-    if ( (int)IPropertyStore_GetUInt32((__int64)v10, (__int64)&PKEY_SAM_ResidualID, (ULONG *)&lpString1) >= 0 )
+    if ( (int)IPropertyStore_GetUInt32(v10, (__int64)&PKEY_SAM_ResidualID, (ULONG *)&lpString1) >= 0 )
     {
       LOBYTE(v4) = (_DWORD)lpString1 == 501;
     }

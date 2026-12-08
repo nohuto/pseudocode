@@ -18,5 +18,5 @@ __int64 __fastcall PopPowerRequestNotifyMobileHotspotChanged(char a1)
     PopPowerRequestStatsNotifyScenarioStateChange(1, a1);
   }
   PopPowerRequestHandleExecutionEnablementUpdate();
-  return PopReleaseRwLock(&PopPowerRequestLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
 }

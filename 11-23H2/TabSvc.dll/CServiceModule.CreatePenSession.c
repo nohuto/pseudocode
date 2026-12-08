@@ -21,10 +21,11 @@ void **__fastcall CServiceModule::CreatePenSession(CServiceModule *this, int a2)
   void **v8; // rbx
   void **v11; // [rsp+60h] [rbp+18h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x20u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::CreatePenSession",
@@ -69,10 +70,11 @@ LABEL_11:
   }
   *(_QWORD *)(*((_QWORD *)this + 34) + 8LL * (unsigned int)v11) = v8;
 LABEL_12:
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x21u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::CreatePenSession");

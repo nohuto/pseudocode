@@ -51,15 +51,15 @@ __int64 __fastcall MiGetProtoPteAddress(__int64 a1, __int64 a2, char a3, _QWORD 
   unsigned __int64 v11; // r9
   _DWORD *v12; // r15
   __int64 v13; // rcx
-  __int64 v14; // rbx
+  unsigned int *v14; // rbx
   unsigned __int64 v15; // rdi
   __int64 v16; // rax
-  int v17; // eax
+  unsigned int v17; // eax
   int v18; // ecx
   __int64 v19; // rcx
   unsigned int *v21; // rax
   unsigned __int64 v22; // rdi
-  _QWORD *SubsectionNode; // rax
+  unsigned int *SubsectionNode; // rax
   unsigned int SessionId; // eax
   unsigned __int64 v25; // [rsp+50h] [rbp+8h] BYREF
 
@@ -81,7 +81,7 @@ __int64 __fastcall MiGetProtoPteAddress(__int64 a1, __int64 a2, char a3, _QWORD 
   if ( !*(_QWORD *)(v10 + 64) )
   {
     v21 = MiLocatePagefileSubsection((unsigned int *)v9, &v25);
-    v14 = (__int64)v21;
+    v14 = v21;
     if ( v21 )
     {
       *a4 = v21;
@@ -96,15 +96,15 @@ __int64 __fastcall MiGetProtoPteAddress(__int64 a1, __int64 a2, char a3, _QWORD 
   }
   v12 = (_DWORD *)(v10 + 56);
   v13 = 0LL;
-  v14 = (__int64)v9;
+  v14 = (unsigned int *)v9;
   v15 = v11;
   if ( v11 >= *((unsigned int *)v9 + 11) )
   {
     while ( 1 )
     {
-      v16 = *(unsigned int *)(v14 + 44);
+      v16 = v14[11];
       ++v13;
-      v14 = *(_QWORD *)(v14 + 16);
+      v14 = (unsigned int *)*((_QWORD *)v14 + 2);
       v15 -= v16;
       if ( v13 == 3 && (*v12 & 0x20) == 0 )
       {
@@ -118,7 +118,7 @@ __int64 __fastcall MiGetProtoPteAddress(__int64 a1, __int64 a2, char a3, _QWORD 
         }
         break;
       }
-      if ( v15 < *(unsigned int *)(v14 + 44) )
+      if ( v15 < v14[11] )
       {
         goto LABEL_10;
       }
@@ -128,30 +128,29 @@ __int64 __fastcall MiGetProtoPteAddress(__int64 a1, __int64 a2, char a3, _QWORD 
     {
       v8 = 1;
     }
-    SubsectionNode = MiLocateSubsectionNode(v10, v22, v8);
-    v14 = (__int64)SubsectionNode;
+    SubsectionNode = (unsigned int *)MiLocateSubsectionNode(v10, v22, v8);
+    v14 = SubsectionNode;
     if ( !SubsectionNode )
     {
       return 0LL;
     }
-    v15 = (v22 >> 12)
-        - (*((unsigned int *)SubsectionNode + 9) | ((unsigned __int64)((_WORD)SubsectionNode[4] & 0xFFC0) << 26));
+    v15 = (v22 >> 12) - (SubsectionNode[9] | ((unsigned __int64)((_WORD)SubsectionNode[8] & 0xFFC0) << 26));
   }
 LABEL_10:
-  v17 = *(_DWORD *)(v14 + 44);
-  v18 = *(_DWORD *)(v14 + 52) & 0x3FFFFFFF;
+  v17 = v14[11];
+  v18 = v14[13] & 0x3FFFFFFF;
   v25 = v15;
-  if ( v15 >= (unsigned int)(v17 - v18) )
+  if ( v15 >= v17 - v18 )
   {
     return 0LL;
   }
-  v19 = *(_QWORD *)(v14 + 8);
+  v19 = *((_QWORD *)v14 + 1);
   *a4 = v14;
 LABEL_12:
-  if ( (*(_BYTE *)(v14 + 34) & 2) != 0 && (*v12 & 0x8000000) != 0 && (a3 & 2) == 0 )
+  if ( (*((_BYTE *)v14 + 34) & 2) != 0 && (*v12 & 0x8000000) != 0 && (a3 & 2) == 0 )
   {
     SessionId = MmGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
-    v19 = MiGetSharedProtos(v10, SessionId, v14)[9];
+    v19 = MiGetSharedProtos(v10, SessionId, (__int64)v14)[9];
   }
   return v19 + 8 * v25;
 }

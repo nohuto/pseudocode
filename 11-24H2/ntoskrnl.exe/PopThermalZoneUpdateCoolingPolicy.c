@@ -18,7 +18,7 @@ __int64 PopThermalZoneUpdateCoolingPolicy()
   {
     PopAcquireRwLockExclusive((unsigned __int64 *)i + 54);
     IoCancelIrp((PIRP)i[7]);
-    PopReleaseRwLock((signed __int64 *)i + 54);
+    PopReleaseRwLock((UNICODE_STRING *)i + 27);
   }
-  return PopReleaseRwLock(&PopPolicyDeviceLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
 }

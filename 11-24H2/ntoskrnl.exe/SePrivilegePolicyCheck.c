@@ -8,7 +8,13 @@
  *     SepSinglePrivilegeCheck
  */
 
-__int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, __int64 a4, __int64 a5, char a6)
+__int64 __fastcall SePrivilegePolicyCheck(
+        _DWORD *a1,
+        _DWORD *a2,
+        struct _SECURITY_SUBJECT_CONTEXT *a3,
+        __int64 ClientToken,
+        __int64 a5,
+        char a6)
 {
   unsigned int v6; // ebx
   char v7; // r12
@@ -34,10 +40,10 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
   v12 = 0;
   if ( a3 )
   {
-    a4 = *a3;
-    if ( !*a3 )
+    ClientToken = (__int64)a3->ClientToken;
+    if ( !a3->ClientToken )
     {
-      a4 = a3[2];
+      ClientToken = (__int64)a3->PrimaryToken;
     }
   }
   if ( (*a1 & 0x1000000) != 0 )
@@ -47,8 +53,8 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
     v23 = 0LL;
     if ( a6 )
     {
-      _InterlockedExchange64(v24, *(_QWORD *)(a4 + 72));
-      _InterlockedExchange64(&v23, *(_QWORD *)(a4 + 64));
+      _InterlockedExchange64(v24, *(_QWORD *)(ClientToken + 72));
+      _InterlockedExchange64(&v23, *(_QWORD *)(ClientToken + 64));
       v15 = v24[0] & v23;
       _InterlockedOr(v22, 0);
       if ( !_bittest64(&v15, LowPart) )
@@ -63,7 +69,7 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
   }
   if ( (*a1 & 0x80000) != 0 )
   {
-    if ( SepSinglePrivilegeCheck(SeTakeOwnershipPrivilege, a4, a6) )
+    if ( SepSinglePrivilegeCheck(SeTakeOwnershipPrivilege, ClientToken, a6) )
     {
       v7 = 1;
     }

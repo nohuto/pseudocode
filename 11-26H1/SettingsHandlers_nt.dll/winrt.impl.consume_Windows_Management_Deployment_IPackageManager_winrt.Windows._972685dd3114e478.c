@@ -14,7 +14,7 @@
 
 _QWORD *__fastcall winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
         __int64 **a1,
-        _QWORD *a2,
+        RTL_SRWLOCK *a2,
         _QWORD *a3,
         __int64 *a4)
 {
@@ -24,8 +24,8 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Management_Deployment_IPackageMa
   signed int v9; // eax
   unsigned int v11; // [rsp+38h] [rbp-20h] BYREF
   __int128 v12; // [rsp+40h] [rbp-18h]
-  __int64 v13; // [rsp+60h] [rbp+8h] BYREF
-  _QWORD *v14; // [rsp+68h] [rbp+10h] BYREF
+  void *v13; // [rsp+60h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v14; // [rsp+68h] [rbp+10h] BYREF
 
   v14 = a2;
   v4 = *a1;
@@ -34,8 +34,8 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Management_Deployment_IPackageMa
   v7 = *v4;
   v8 = *a4;
   v12 = 0LL;
-  v9 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64, __int64 *))(v7 + 160))(v4, *a3, v8, &v13);
+  v9 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64, void **))(v7 + 160))(v4, *a3, v8, &v13);
   winrt::check_hresult((signed int *)&v14, v9, &v11);
-  *a2 = v13;
-  return a2;
+  a2->Ptr = v13;
+  return &a2->Ptr;
 }

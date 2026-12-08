@@ -33,13 +33,13 @@ void __fastcall MiSetPagingOfDriver(__int64 a1, unsigned __int64 a2, unsigned __
   unsigned __int64 v7; // r12
   __int64 v8; // rbx
   unsigned __int64 v9; // rsi
-  char *AnyMultiplexedVm; // r13
+  _KPROCESS *AnyMultiplexedVm; // r13
   unsigned __int8 v11; // al
   __int64 v12; // r14
   char WsleContents; // al
   __int64 v14; // r9
   __int16 v15; // cx
-  __int64 v16; // rcx
+  unsigned __int64 v16; // rcx
   unsigned __int64 v17; // r14
   BOOL v18; // r15d
   __int64 v19; // r11
@@ -63,9 +63,9 @@ void __fastcall MiSetPagingOfDriver(__int64 a1, unsigned __int64 a2, unsigned __
   v8 = 0LL;
   LODWORD(v29[1]) = 20;
   v9 = 0LL;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
   MiLockLoaderEntry(v5 + 160, 2);
-  v11 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  v11 = MiLockWorkingSetShared(AnyMultiplexedVm);
   v25 = v11;
   if ( a2 <= v3 )
   {
@@ -102,7 +102,7 @@ void __fastcall MiSetPagingOfDriver(__int64 a1, unsigned __int64 a2, unsigned __
               v16 = a2;
               if ( v6 )
               {
-                v16 = (__int64)v6;
+                v16 = (unsigned __int64)v6;
               }
               v6 = (__int64 *)v16;
               MiWriteWsle(v16, v7, WsleContents & 0xF0 | 0xA);

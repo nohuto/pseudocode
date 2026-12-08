@@ -21,9 +21,15 @@
  *     ZwQueryVirtualMemory
  */
 
-__int64 __fastcall RtlpCreateHeap(int a1, char *a2, void *a3, unsigned __int64 a4, __int64 a5, __int128 *a6)
+__int64 __fastcall RtlpCreateHeap(
+        int a1,
+        char *a2,
+        void *a3,
+        unsigned __int64 InitialCommit,
+        __int64 a5,
+        PRTL_HEAP_PARAMETERS a6)
 {
-  unsigned __int64 v7; // r15
+  unsigned __int64 InitialReserve; // r15
   _ERESOURCE *v10; // r13
   unsigned int v11; // edx
   int v12; // r8d
@@ -31,18 +37,18 @@ __int64 __fastcall RtlpCreateHeap(int a1, char *a2, void *a3, unsigned __int64 a
   int v14; // ecx
   int v15; // edx
   int v16; // eax
-  unsigned __int64 v17; // rdx
+  PRTL_HEAP_COMMIT_ROUTINE CommitRoutine; // rdx
   __int64 v18; // rdi
   unsigned int v19; // ecx
   int v20; // ecx
   int v21; // edx
   int v22; // r15d
-  __int64 v23; // rcx
-  __int64 v24; // rcx
-  __int64 v25; // rcx
-  __int64 v26; // rcx
+  __int64 SegmentReserve; // rcx
+  __int64 SegmentCommit; // rcx
+  __int64 DeCommitFreeBlockThreshold; // rcx
+  __int64 DeCommitTotalFreeThreshold; // rcx
   __int64 v27; // rax
-  __int64 v28; // rcx
+  SIZE_T VirtualMemoryThreshold; // rcx
   ULONG_PTR v29; // rdx
   ULONG_PTR v30; // rcx
   unsigned __int64 v31; // r8
@@ -77,37 +83,32 @@ __int64 __fastcall RtlpCreateHeap(int a1, char *a2, void *a3, unsigned __int64 a
   ULONG_PTR v61; // [rsp+80h] [rbp-188h] BYREF
   ULONG_PTR RegionSize; // [rsp+88h] [rbp-180h] BYREF
   __int64 v63; // [rsp+90h] [rbp-178h]
-  unsigned __int64 v64; // [rsp+98h] [rbp-170h]
-  __int64 v65; // [rsp+A0h] [rbp-168h]
+  SIZE_T v64; // [rsp+98h] [rbp-170h]
+  __int64 MaximumAllocationSize; // [rsp+A0h] [rbp-168h]
   __int64 v66[2]; // [rsp+B0h] [rbp-158h] BYREF
-  __int128 v67; // [rsp+C0h] [rbp-148h] BYREF
-  __int128 v68; // [rsp+D0h] [rbp-138h]
-  __int128 v69; // [rsp+E0h] [rbp-128h]
-  __int128 v70; // [rsp+F0h] [rbp-118h]
-  __int128 v71; // [rsp+100h] [rbp-108h]
-  __int128 v72; // [rsp+110h] [rbp-F8h]
+  struct _RTL_HEAP_PARAMETERS v67; // [rsp+C0h] [rbp-148h] BYREF
   __int128 MemoryInformation; // [rsp+120h] [rbp-E8h] BYREF
-  __int128 v74; // [rsp+130h] [rbp-D8h]
-  __int128 v75; // [rsp+140h] [rbp-C8h]
-  __int128 v76; // [rsp+150h] [rbp-B8h] BYREF
-  __int128 v77; // [rsp+160h] [rbp-A8h]
-  __int128 v78; // [rsp+170h] [rbp-98h]
+  __int128 v69; // [rsp+130h] [rbp-D8h]
+  __int128 v70; // [rsp+140h] [rbp-C8h]
+  __int128 v71; // [rsp+150h] [rbp-B8h] BYREF
+  __int128 v72; // [rsp+160h] [rbp-A8h]
+  __int128 v73; // [rsp+170h] [rbp-98h]
   _BYTE SystemInformation[40]; // [rsp+180h] [rbp-88h] BYREF
-  __int64 v80; // [rsp+1A8h] [rbp-60h]
+  __int64 v75; // [rsp+1A8h] [rbp-60h]
 
-  v7 = (unsigned __int64)a3;
+  InitialReserve = (unsigned __int64)a3;
   BaseAddress = a3;
   v54 = a5;
-  v64 = (unsigned __int64)a2;
+  v64 = (SIZE_T)a2;
   v63 = a5;
   v59 = 0LL;
   NtGlobalFlags = RtlGetNtGlobalFlags();
   MemoryInformation = 0LL;
-  v74 = 0LL;
-  v75 = 0LL;
-  v76 = 0LL;
-  v77 = 0LL;
-  v78 = 0LL;
+  v69 = 0LL;
+  v70 = 0LL;
+  v71 = 0LL;
+  v72 = 0LL;
+  v73 = 0LL;
   v57 = 0;
   v58 = 0LL;
   memset_0(SystemInformation, 0, 0x40uLL);
@@ -147,11 +148,14 @@ __int64 __fastcall RtlpCreateHeap(int a1, char *a2, void *a3, unsigned __int64 a
       {
         v16 = v15;
       }
-      v17 = *((_QWORD *)a6 + 9);
-      if ( !v17 || (a4 = *((_QWORD *)a6 + 7)) != 0 && (v7 = *((_QWORD *)a6 + 8)) != 0 && a4 <= v7 )
+      CommitRoutine = a6->CommitRoutine;
+      if ( !CommitRoutine
+        || (InitialCommit = a6->InitialCommit) != 0
+        && (InitialReserve = a6->InitialReserve) != 0
+        && InitialCommit <= InitialReserve )
       {
         *(_OWORD *)v66 = RtlpHpLegacyEnvHandle;
-        v18 = RtlpHpFixedHeapCreate(a2, v17, v7, a4, v16, v66);
+        v18 = RtlpHpFixedHeapCreate(a2, (unsigned __int64)CommitRoutine, InitialReserve, InitialCommit, v16, v66);
 LABEL_112:
         v33 = (_ERESOURCE *)v54;
         goto LABEL_113;
@@ -181,15 +185,10 @@ LABEL_111:
       RtlpHeapHandleError();
     }
   }
-  memset_0(&v67, 0, 0x60uLL);
-  if ( a6 && *(_DWORD *)a6 == 96 )
+  memset_0(&v67, 0, sizeof(v67));
+  if ( a6 && a6->Length == 96 )
   {
     v67 = *a6;
-    v68 = a6[1];
-    v69 = a6[2];
-    v70 = a6[3];
-    v71 = a6[4];
-    v72 = a6[5];
   }
   v20 = a1 | 0x20;
   if ( (NtGlobalFlags & 0x10) == 0 )
@@ -206,32 +205,32 @@ LABEL_111:
   {
     v22 = v21;
   }
-  v23 = *((_QWORD *)&v67 + 1);
-  if ( !*((_QWORD *)&v67 + 1) )
+  SegmentReserve = v67.SegmentReserve;
+  if ( !v67.SegmentReserve )
   {
-    v23 = qword_140FC6238;
+    SegmentReserve = qword_140FC6238;
   }
-  *((_QWORD *)&v67 + 1) = v23;
-  v24 = v68;
-  if ( !(_QWORD)v68 )
+  v67.SegmentReserve = SegmentReserve;
+  SegmentCommit = v67.SegmentCommit;
+  if ( !v67.SegmentCommit )
   {
-    v24 = qword_140FC6230;
+    SegmentCommit = qword_140FC6230;
   }
-  *(_QWORD *)&v68 = v24;
-  v25 = *((_QWORD *)&v68 + 1);
-  if ( !*((_QWORD *)&v68 + 1) )
+  v67.SegmentCommit = SegmentCommit;
+  DeCommitFreeBlockThreshold = v67.DeCommitFreeBlockThreshold;
+  if ( !v67.DeCommitFreeBlockThreshold )
   {
-    v25 = qword_140FC6220;
+    DeCommitFreeBlockThreshold = qword_140FC6220;
   }
-  v64 = v25;
-  *((_QWORD *)&v68 + 1) = v25;
-  v26 = v69;
-  if ( !(_QWORD)v69 )
+  v64 = DeCommitFreeBlockThreshold;
+  v67.DeCommitFreeBlockThreshold = DeCommitFreeBlockThreshold;
+  DeCommitTotalFreeThreshold = v67.DeCommitTotalFreeThreshold;
+  if ( !v67.DeCommitTotalFreeThreshold )
   {
-    v26 = qword_140FC6228;
+    DeCommitTotalFreeThreshold = qword_140FC6228;
   }
-  v66[0] = v26;
-  *(_QWORD *)&v69 = v26;
+  v66[0] = DeCommitTotalFreeThreshold;
+  v67.DeCommitTotalFreeThreshold = DeCommitTotalFreeThreshold;
   v27 = qword_140E67CC8;
   if ( !qword_140E67CC8 )
   {
@@ -240,24 +239,24 @@ LABEL_111:
     {
       goto LABEL_111;
     }
-    v27 = v80;
-    qword_140E67CC8 = v80;
+    v27 = v75;
+    qword_140E67CC8 = v75;
   }
-  v65 = *((_QWORD *)&v69 + 1);
-  if ( !*((_QWORD *)&v69 + 1) )
+  MaximumAllocationSize = v67.MaximumAllocationSize;
+  if ( !v67.MaximumAllocationSize )
   {
-    v65 = v27 - qword_140E67CD0 - 4096;
-    *((_QWORD *)&v69 + 1) = v65;
+    MaximumAllocationSize = v27 - qword_140E67CD0 - 4096;
+    v67.MaximumAllocationSize = MaximumAllocationSize;
   }
-  v28 = v70;
-  if ( (unsigned __int64)(v70 - 1) > 0xFEFFF )
+  VirtualMemoryThreshold = v67.VirtualMemoryThreshold;
+  if ( v67.VirtualMemoryThreshold - 1 > 0xFEFFF )
   {
-    v28 = 1044480LL;
+    VirtualMemoryThreshold = 1044480LL;
   }
-  *(_QWORD *)&v70 = v28;
-  if ( a4 )
+  v67.VirtualMemoryThreshold = VirtualMemoryThreshold;
+  if ( InitialCommit )
   {
-    v29 = (a4 + 0x1FFF) & 0xFFFFFFFFFFFFE000uLL;
+    v29 = (InitialCommit + 0x1FFF) & 0xFFFFFFFFFFFFE000uLL;
   }
   else
   {
@@ -320,7 +319,7 @@ LABEL_111:
   }
   if ( a2 )
   {
-    if ( !*((_QWORD *)&v71 + 1) )
+    if ( !v67.CommitRoutine )
     {
       if ( ZwQueryVirtualMemory(
              (HANDLE)0xFFFFFFFFFFFFFFFFLL,
@@ -333,36 +332,36 @@ LABEL_111:
         goto LABEL_111;
       }
       v34 = (char *)MemoryInformation;
-      if ( (char *)MemoryInformation != a2 || (_DWORD)v75 == 0x10000 )
+      if ( (char *)MemoryInformation != a2 || (_DWORD)v70 == 0x10000 )
       {
         goto LABEL_111;
       }
       v35 = (char *)MemoryInformation;
       v59 = (PVOID)MemoryInformation;
-      if ( (_DWORD)v75 == 4096 )
+      if ( (_DWORD)v70 == 4096 )
       {
-        if ( (v22 & 0x40000) != 0 && (BYTE4(v75) & 0x40) == 0 )
+        if ( (v22 & 0x40000) != 0 && (BYTE4(v70) & 0x40) == 0 )
         {
           goto LABEL_111;
         }
         memset_0((void *)MemoryInformation, 0, 0x1000uLL);
-        if ( ZwQueryVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, a2, (MEMORY_INFORMATION_CLASS)3, &v76, 0x30uLL, 0LL) < 0 )
+        if ( ZwQueryVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, a2, (MEMORY_INFORMATION_CLASS)3, &v71, 0x30uLL, 0LL) < 0 )
         {
           goto LABEL_111;
         }
-        v56 = v77;
-        v58 = *((_QWORD *)&v74 + 1);
+        v56 = v72;
+        v58 = *((_QWORD *)&v69 + 1);
         v35 = (char *)v59;
-        v34 = (char *)v59 + *((_QWORD *)&v74 + 1);
+        v34 = (char *)v59 + *((_QWORD *)&v69 + 1);
       }
       else
       {
-        v56 = *((_QWORD *)&v74 + 1);
+        v56 = *((_QWORD *)&v69 + 1);
         v36 = v58;
-        if ( v58 > *((_QWORD *)&v74 + 1) )
+        if ( v58 > *((_QWORD *)&v69 + 1) )
         {
-          v36 = *((_QWORD *)&v74 + 1);
-          v58 = *((_QWORD *)&v74 + 1);
+          v36 = *((_QWORD *)&v69 + 1);
+          v58 = *((_QWORD *)&v69 + 1);
         }
         if ( v36 < 0x2000 )
         {
@@ -371,11 +370,11 @@ LABEL_111:
       }
       goto LABEL_92;
     }
-    if ( *((_QWORD *)&v70 + 1) && (_QWORD)v71 && *((_QWORD *)&v70 + 1) <= (unsigned __int64)v71 && (v22 & 2) == 0 )
+    if ( v67.InitialCommit && v67.InitialReserve && v67.InitialCommit <= v67.InitialReserve && (v22 & 2) == 0 )
     {
       v59 = a2;
-      v34 = &a2[*((_QWORD *)&v70 + 1)];
-      v56 = v71;
+      v34 = &a2[v67.InitialCommit];
+      v56 = v67.InitialReserve;
       memset_0(a2, 0, 0x1000uLL);
       v35 = a2;
 LABEL_92:
@@ -390,7 +389,7 @@ LABEL_92:
     BaseAddress = 0LL;
     RegionSize = 0LL;
     v61 = 0LL;
-    if ( !*((_QWORD *)&v71 + 1) )
+    if ( !v67.CommitRoutine )
     {
       v38 = qword_140E284C0;
       do
@@ -424,9 +423,9 @@ LABEL_92:
       v35 = v37;
       v59 = v37;
       v34 = v37;
-      v65 = *((_QWORD *)&v69 + 1);
-      v66[0] = v69;
-      v64 = *((_QWORD *)&v68 + 1);
+      MaximumAllocationSize = v67.MaximumAllocationSize;
+      v66[0] = v67.DeCommitTotalFreeThreshold;
+      v64 = v67.DeCommitFreeBlockThreshold;
 LABEL_102:
       if ( v35 == v34 )
       {
@@ -476,7 +475,7 @@ LABEL_102:
       if ( !v10 && (v22 & 1) == 0 )
       {
         v10 = (_ERESOURCE *)v41;
-        if ( (int)ExInitializeResourceLite2((_QWORD *)v41, -1) < 0 )
+        if ( (int)ExInitializeResourceLite2((_ERESOURCE *)v41, -1) < 0 )
         {
           v10 = 0LL;
           goto LABEL_111;
@@ -505,13 +504,13 @@ LABEL_102:
         *(_QWORD *)(v41 + 48) = v41 + 72;
         RtlpPopulateListIndex((__int64)v53, v41, v51);
         *((_WORD *)v53 + 104) = 0;
-        *((_QWORD *)v53 + 20) = *((_QWORD *)&v67 + 1);
-        *((_QWORD *)v53 + 21) = v68;
+        *((_QWORD *)v53 + 20) = v67.SegmentReserve;
+        *((_QWORD *)v53 + 21) = v67.SegmentCommit;
         *((_QWORD *)v53 + 22) = v64 >> 4;
         *((_QWORD *)v53 + 23) = (unsigned __int64)v66[0] >> 4;
-        *((_QWORD *)v53 + 25) = v65;
-        *((_DWORD *)v53 + 37) = (unsigned __int64)(v70 + 15) >> 4;
-        *((_QWORD *)v53 + 45) = RtlpHeapKey ^ *((_QWORD *)&v71 + 1);
+        *((_QWORD *)v53 + 25) = MaximumAllocationSize;
+        *((_DWORD *)v53 + 37) = (v67.VirtualMemoryThreshold + 15) >> 4;
+        *((_QWORD *)v53 + 45) = RtlpHeapKey ^ (__int64)v67.CommitRoutine;
         *((_DWORD *)v53 + 174) = 4;
         *((_QWORD *)v53 + 88) = 2088960LL;
         *((_QWORD *)v53 + 32) = 31LL;

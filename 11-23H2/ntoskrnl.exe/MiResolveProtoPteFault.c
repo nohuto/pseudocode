@@ -39,7 +39,7 @@ __int64 __fastcall MiResolveProtoPteFault(ULONG_PTR *a1, __int64 a2, _QWORD *a3)
 {
   int v4; // r15d
   ULONG_PTR v5; // rax
-  __int64 v6; // rcx
+  ULONG_PTR v6; // rcx
   unsigned __int64 *v7; // rdi
   unsigned __int64 v8; // rax
   unsigned __int64 v9; // rbx
@@ -109,7 +109,7 @@ __int64 __fastcall MiResolveProtoPteFault(ULONG_PTR *a1, __int64 a2, _QWORD *a3)
   __int64 v73; // rbx
   __int64 v74; // rax
   unsigned __int64 v75; // rcx
-  unsigned int v76; // edi
+  int v76; // edi
   unsigned int PfnPriority; // eax
   unsigned int v78; // edx
   BOOL v79; // eax
@@ -128,8 +128,8 @@ __int64 __fastcall MiResolveProtoPteFault(ULONG_PTR *a1, __int64 a2, _QWORD *a3)
   unsigned __int64 v92; // [rsp+30h] [rbp-98h]
   _QWORD *v93; // [rsp+38h] [rbp-90h]
   __int64 v94; // [rsp+40h] [rbp-88h]
-  unsigned __int64 v95; // [rsp+48h] [rbp-80h]
-  __int64 v96; // [rsp+50h] [rbp-78h]
+  ULONG_PTR v95; // [rsp+48h] [rbp-80h]
+  ULONG_PTR v96; // [rsp+50h] [rbp-78h]
   unsigned __int64 v97; // [rsp+58h] [rbp-70h]
   int v98; // [rsp+60h] [rbp-68h] BYREF
   unsigned __int64 v99; // [rsp+68h] [rbp-60h]
@@ -302,7 +302,7 @@ LABEL_31:
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v76);
+          HvlNotifyLongSpinWait();
         }
         else
         {

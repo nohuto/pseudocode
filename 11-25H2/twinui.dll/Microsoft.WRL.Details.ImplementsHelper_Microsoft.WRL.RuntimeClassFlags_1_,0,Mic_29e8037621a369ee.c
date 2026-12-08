@@ -14,7 +14,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _DWORD *a2)
 {
   BOOL IsEqualGUID; // eax
-  _DWORD *v3; // rcx
+  struct _GUID *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r11
   unsigned int v6; // r9d
@@ -22,13 +22,13 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   const struct _GUID *v8; // rcx
   _QWORD *v9; // r8
   unsigned int v10; // r9d
-  _DWORD *v11; // r10
+  struct _GUID *v11; // r10
   unsigned int CanCastTo; // eax
   _QWORD *v13; // r8
-  _DWORD *v14; // r10
+  struct _GUID *v14; // r10
   __int64 v15; // r11
 
-  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_8b97f5ac_023f_43c2_ad4b_d94aa08582bd);
+  IsEqualGUID = InlineIsEqualGUID((struct _GUID *)a2, &GUID_8b97f5ac_023f_43c2_ad4b_d94aa08582bd);
   v6 = 0;
   if ( !IsEqualGUID )
   {

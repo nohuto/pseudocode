@@ -11,7 +11,7 @@ __int64 __fastcall IopSetDriverFlagsExtension(__int64 a1, __int64 a2)
 {
   _WORD *IrpExtension; // rax
 
-  IrpExtension = IopAllocateIrpExtension(a1, 8);
+  IrpExtension = IopAllocateIrpExtension((IRP *)a1, 8);
   if ( !IrpExtension )
   {
     return 3221225626LL;

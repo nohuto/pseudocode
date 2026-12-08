@@ -42,24 +42,24 @@ __int64 HvCheckHive(__int64 a1, int a2, ...)
   __int16 v27; // [rsp+98h] [rbp+10h] BYREF
   __int16 v28; // [rsp+9Ah] [rbp+12h]
   __int64 v29; // [rsp+A0h] [rbp+18h] BYREF
-  va_list va; // [rsp+A0h] [rbp+18h]
-  __int64 v31; // [rsp+A8h] [rbp+20h]
-  __int64 v32; // [rsp+B0h] [rbp+28h]
-  __int64 v33; // [rsp+B8h] [rbp+30h]
+  __int64 v30; // [rsp+A8h] [rbp+20h]
+  __int64 v31; // [rsp+B0h] [rbp+28h]
+  __int64 v32; // [rsp+B8h] [rbp+30h]
   va_list va1; // [rsp+C0h] [rbp+38h] BYREF
+  va_list va; // [rsp+A0h] [rbp+18h]
 
   va_start(va1, a2);
   va_start(va, a2);
   v29 = va_arg(va1, _QWORD);
+  v30 = va_arg(va1, _QWORD);
   v31 = va_arg(va1, _QWORD);
   v32 = va_arg(va1, _QWORD);
-  v33 = va_arg(va1, _QWORD);
   v28 = HIWORD(a2);
   v27 = 0;
   HvpGetBinContextInitialize(&v27);
-  v4 = v33;
+  v4 = v32;
   v5 = (unsigned int *)(v2 + 280);
-  v6 = v32;
+  v6 = v31;
   v7 = v3;
   LODWORD(v29) = v3;
   v8 = v3;

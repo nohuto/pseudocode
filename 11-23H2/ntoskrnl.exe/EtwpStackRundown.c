@@ -75,7 +75,7 @@ void __fastcall EtwpStackRundown(__int64 a1, int a2, int a3)
             v15[5] &= v16;
             if ( v17 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }

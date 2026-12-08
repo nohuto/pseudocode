@@ -39,29 +39,29 @@ unsigned __int64 *__fastcall PpmIdleSelectStates(
   __int64 v11; // r14
   __int64 v12; // rdi
   LARGE_INTEGER PerformanceCounter; // rdx
-  __int64 v14; // r12
+  struct _KPRCB *v14; // r12
   LARGE_INTEGER v15; // rbx
   __int64 v16; // r13
   unsigned __int64 v17; // rdx
   int v18; // ecx
   char v19; // al
-  char v20; // bl
-  __int64 v21; // rdi
+  unsigned __int8 ClockOwner; // bl
+  _PPM_IDLE_STATES *IdleStates; // rdi
   unsigned __int64 v22; // r13
-  __int64 v23; // rsi
+  _PPM_IDLE_STATES *v23; // rsi
   unsigned __int64 v24; // r12
-  __int64 v25; // r10
+  struct _KPRCB *v25; // r10
   unsigned __int64 v26; // r15
-  char v27; // al
+  unsigned __int8 PlatformIdle; // al
   int v28; // r14d
   unsigned __int64 v29; // rbx
   __int16 v30; // r14
   unsigned __int64 v31; // rsi
-  int v32; // ecx
+  unsigned int InterruptRate; // ecx
   ULONG v33; // eax
   bool v34; // zf
-  char v35; // al
-  __int64 v36; // rsi
+  unsigned __int8 v35; // al
+  struct _KPRCB *v36; // rsi
   __int64 v37; // rdi
   int v38; // r14d
   __int64 (__fastcall *v39)(_QWORD, __int64); // rax
@@ -79,14 +79,14 @@ unsigned __int64 *__fastcall PpmIdleSelectStates(
   __int64 v51; // r13
   unsigned __int64 v52; // r15
   unsigned __int64 v53; // r14
-  char v54; // dl
+  unsigned __int8 v54; // dl
   int v55; // eax
   int v56; // ecx
   unsigned __int64 v57; // rbx
   unsigned __int64 v58; // rdi
-  int v59; // ecx
+  unsigned int v59; // ecx
   ULONG v60; // eax
-  __int64 v61; // r8
+  _PPM_IDLE_STATES *v61; // r8
   __int64 v62; // rcx
   __int64 v63; // rdx
   __int64 v64; // rcx
@@ -102,9 +102,9 @@ unsigned __int64 *__fastcall PpmIdleSelectStates(
   unsigned __int64 *result; // rax
   unsigned __int64 v75; // rdx
   unsigned int *v76; // rax
-  int v77; // eax
+  int VetoPresent; // eax
   unsigned int v78; // eax
-  unsigned int (__fastcall *v79)(_QWORD, _QWORD); // rax
+  unsigned int (__fastcall *IdleAvailabilityCheck)(void *, unsigned int); // rax
   unsigned int (__fastcall *v80)(_QWORD, _QWORD, __int64); // rax
   char v81; // bl
   int v82; // r10d
@@ -136,11 +136,11 @@ unsigned __int64 *__fastcall PpmIdleSelectStates(
   unsigned int v108; // r8d
   unsigned __int64 v109; // r13
   unsigned __int64 v110; // rbx
-  unsigned __int64 v111; // rdx
+  _PPM_IDLE_STATES *v111; // rdx
   unsigned __int16 v112; // r8
   unsigned __int64 v113; // rdx
   __int64 v114; // rax
-  unsigned __int64 v115; // rax
+  _PPM_IDLE_STATES *v115; // rax
   __int64 v116; // rcx
   __int64 v117; // rcx
   __int64 v118; // r9
@@ -171,8 +171,8 @@ unsigned __int64 *__fastcall PpmIdleSelectStates(
   __int64 v143; // r12
   __int64 v144; // rcx
   _DWORD *v145; // rax
-  __int64 *v146; // rax
-  __int64 v147; // rdx
+  _LIST_ENTRY *p_VetoListHead; // rax
+  struct _LIST_ENTRY *Flink; // rdx
   __int64 v148; // r11
   unsigned int v149; // eax
   unsigned int v150; // ecx
@@ -186,8 +186,8 @@ unsigned __int64 *__fastcall PpmIdleSelectStates(
   unsigned int v158; // [rsp+64h] [rbp-9Ch]
   unsigned __int64 v159; // [rsp+68h] [rbp-98h]
   unsigned int v160; // [rsp+70h] [rbp-90h]
-  __int64 v161; // [rsp+78h] [rbp-88h]
-  unsigned __int64 v162; // [rsp+80h] [rbp-80h]
+  struct _KPRCB *v161; // [rsp+78h] [rbp-88h]
+  _PPM_IDLE_STATES *v162; // [rsp+80h] [rbp-80h]
   int v163; // [rsp+88h] [rbp-78h] BYREF
   int v164; // [rsp+8Ch] [rbp-74h] BYREF
   int v165; // [rsp+90h] [rbp-70h] BYREF
@@ -229,7 +229,7 @@ unsigned __int64 *__fastcall PpmIdleSelectStates(
   v187 = a8;
   v175 = a3;
   v156 = a2;
-  v161 = a1;
+  v161 = (struct _KPRCB *)a1;
   v181 = a9;
   v172 = a4;
   memset(v196, 0, 0x108uLL);
@@ -273,12 +273,12 @@ unsigned __int64 *__fastcall PpmIdleSelectStates(
   }
   *v172 = v11 + *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
   *(LARGE_INTEGER *)(v12 + 696) = v15;
-  *(_QWORD *)(v12 + 704) = *(_QWORD *)(v14 + 33624) + *(_QWORD *)(v14 + 33808);
-  *(_BYTE *)(v12 + 738) = *(_BYTE *)(v14 + 34060);
-  *(_BYTE *)(v12 + 736) = *(_BYTE *)(v14 + 33664);
-  *(_BYTE *)(v12 + 737) = *(_BYTE *)(v14 + 33665);
+  *(_QWORD *)(v12 + 704) = v14->PowerState.IdleTimeTotal + v14->PowerState.PerfFeedback.StallTime;
+  *(_BYTE *)(v12 + 738) = v14->PowerState.Parked;
+  *(_BYTE *)(v12 + 736) = v14->PowerState.IdlePolicy.PromotePercent;
+  *(_BYTE *)(v12 + 737) = v14->PowerState.IdlePolicy.DemotePercent;
   *(_BYTE *)(v12 + 739) = 1;
-  if ( *(_BYTE *)(v14 + 33) )
+  if ( v14->ClockOwner )
   {
     CurrentPrcb = KeGetCurrentPrcb();
     v167 = 0;
@@ -345,12 +345,12 @@ LABEL_8:
   *v175 = v15.QuadPart;
   *(_QWORD *)(v16 + 344) = 2097153LL;
   memset((void *)(v16 + 352), 0, 0x100uLL);
-  v20 = *(_BYTE *)(v14 + 33);
-  v21 = *(_QWORD *)(v14 + 33600);
-  v162 = v21;
+  ClockOwner = v14->ClockOwner;
+  IdleStates = v14->PowerState.IdleStates;
+  v162 = IdleStates;
   v22 = *v172;
   v159 = *v172;
-  if ( !v20 && KiSerializeTimerExpiration )
+  if ( !ClockOwner && KiSerializeTimerExpiration )
   {
     v175 = 0LL;
     _m_prefetchw(&PpmPlatformIdleHint);
@@ -374,30 +374,30 @@ LABEL_8:
       v175 = (_QWORD *)(v120 >> 16);
     }
 LABEL_181:
-    v20 = *(_BYTE *)(v14 + 33);
-    v23 = *(_QWORD *)(v14 + 33600);
+    ClockOwner = v14->ClockOwner;
+    v23 = v14->PowerState.IdleStates;
   }
   else
   {
     v175 = 0LL;
-    v23 = v21;
+    v23 = IdleStates;
   }
-  if ( !v156 || KiClockTimerPerCpuTickScheduling || (v24 = PpmPerfQosIdleExpirationTimeout, v20) )
+  if ( !v156 || KiClockTimerPerCpuTickScheduling || (v24 = PpmPerfQosIdleExpirationTimeout, ClockOwner) )
   {
     v24 = -1LL;
   }
   memset(&v195[1], 0, 0x100uLL);
   v25 = v161;
   v26 = -1LL;
-  v27 = *(_BYTE *)(v23 + 740);
-  v28 = -(v20 != 0);
+  PlatformIdle = v23->PrepareInfo.Constraints.PlatformIdle;
+  v28 = -(ClockOwner != 0);
   v29 = KiClockTimerNextTickTime;
   v30 = v28 & 8;
   v176 = 0LL;
   v163 = 2;
-  if ( *(_BYTE *)(v161 + 33) )
+  if ( v161->ClockOwner )
   {
-    if ( v27 && !(_BYTE)KiDynamicTickDisableReason && !KiClockState )
+    if ( PlatformIdle && !(_BYTE)KiDynamicTickDisableReason && !KiClockState )
     {
       KiGetNextTimerExpirationDueTime(v161, 1, v22, 0, 0, &v176, &v163, 0LL);
       v25 = v161;
@@ -436,10 +436,10 @@ LABEL_181:
   {
     v31 = v24;
   }
-  v32 = *(_DWORD *)(v25 + 11684);
-  if ( v32 )
+  InterruptRate = v25->InterruptRate;
+  if ( InterruptRate )
   {
-    v33 = KeMaximumIncrement / (v32 + 1);
+    v33 = KeMaximumIncrement / (InterruptRate + 1);
     if ( !v33 )
     {
       v33 = 1;
@@ -460,7 +460,7 @@ LABEL_181:
   {
     goto LABEL_35;
   }
-  if ( !*(_BYTE *)(v161 + 33) )
+  if ( !v161->ClockOwner )
   {
     goto LABEL_35;
   }
@@ -501,7 +501,7 @@ LABEL_169:
     ++v106;
   }
   while ( v106 < (unsigned __int16)KeNumberNodes );
-  v21 = v162;
+  IdleStates = v162;
   v109 = v159;
   if ( v105 )
   {
@@ -525,10 +525,10 @@ LABEL_162:
         _mm_lfence();
         v114 = KiProcessorBlock[v167];
       }
-      v115 = *(_QWORD *)(v114 + 33648);
+      v115 = *(_PPM_IDLE_STATES **)(v114 + 33648);
       v111 = v162;
       v112 = v159;
-      if ( v115 != -1LL && v115 > v162 )
+      if ( v115 != (_PPM_IDLE_STATES *)-1LL && v115 > v162 )
       {
         v111 = v115;
         v162 = v115;
@@ -547,10 +547,10 @@ LABEL_162:
         goto LABEL_162;
       }
     }
-    if ( v111 && v31 + v109 > v111 )
+    if ( v111 && v31 + v109 > (unsigned __int64)v111 )
     {
       v30 |= 0x2000u;
-      v31 = v111 > v109 ? (unsigned int)(v111 - v109) : 1LL;
+      v31 = (unsigned __int64)v111 > v109 ? (unsigned int)((_DWORD)v111 - v109) : 1LL;
       if ( v31 < v26 )
       {
         v26 = v31;
@@ -564,15 +564,15 @@ LABEL_35:
     v31 = (unsigned __int64)v175;
     v30 |= 0x1000u;
   }
-  *(_WORD *)(v21 + 56) |= v30;
+  IdleStates->ReasonFlags |= v30;
   v34 = v156 == 0;
   v35 = v163;
-  *(_QWORD *)(v21 + 8) = v24;
-  *(_QWORD *)(v21 + 720) = v31;
+  IdleStates->IdleReevaluationDuration = v24;
+  IdleStates->PrepareInfo.Constraints.MaxIdleDuration = v31;
   v36 = v161;
-  *(_BYTE *)(v21 + 741) = v35;
-  *(_QWORD *)(v21 + 712) = v26;
-  if ( v34 || KiClockTimerPerCpuTickScheduling || *(_BYTE *)(v36 + 33) )
+  IdleStates->PrepareInfo.Constraints.ExpectedWakeReason = v35;
+  IdleStates->PrepareInfo.Constraints.ExpectedIdleDuration = v26;
+  if ( v34 || KiClockTimerPerCpuTickScheduling || v36->ClockOwner )
   {
     *(_QWORD *)&v168 = -1LL;
   }
@@ -589,7 +589,7 @@ LABEL_35:
     v38 = v39(*(_QWORD *)(v180 + 688), v180 + 696);
     LODWORD(v159) = v38;
   }
-  if ( *(_BYTE *)(v36 + 33669) )
+  if ( v36->PowerState.IdlePolicy.ForceLightIdle )
   {
     v38 = 0;
     LODWORD(v159) = 0;
@@ -603,7 +603,7 @@ LABEL_35:
   *(_QWORD *)(v37 + 776) = 2097153LL;
   memset((void *)(v37 + 784), 0, 0x100uLL);
   PoCopyDeepIdleMask((unsigned __int16 *)(v37 + 776));
-  KeAddProcessorAffinityEx((unsigned __int16 *)(v37 + 776), *(_DWORD *)(v36 + 36));
+  KeAddProcessorAffinityEx((unsigned __int16 *)(v37 + 776), v36->Number);
   v123 = v37 + 1088;
   v124 = *(_DWORD **)(v37 + 1048);
   v166 = *(_QWORD *)(v40 + 48);
@@ -652,7 +652,7 @@ LABEL_45:
       v45 = *(_QWORD *)(v37 + 48);
       v46 = 0LL;
       v47 = 0;
-      v162 = v45;
+      v162 = (_PPM_IDLE_STATES *)v45;
       v157 = 0;
       if ( !*(_DWORD *)(v37 + 1056) )
       {
@@ -674,7 +674,7 @@ LABEL_93:
         if ( !v178
           && v41 == *(_DWORD *)(v37 + 40) - 1
           && *(_BYTE *)(v37 + 740)
-          && PpmCheckPreConditionsForDeepSleep(v36) )
+          && PpmCheckPreConditionsForDeepSleep((__int64)v36) )
         {
           if ( !v43 )
           {
@@ -696,10 +696,10 @@ LABEL_93:
           v52 = *v172;
           memset(&v195[67], 0, 0x108uLL);
           v53 = -1LL;
-          v54 = *(_BYTE *)(*(_QWORD *)(v36 + 33600) + 740LL);
+          v54 = v36->PowerState.IdleStates->PrepareInfo.Constraints.PlatformIdle;
           v55 = 0;
           v155 = 0;
-          if ( *(_BYTE *)(v36 + 33) )
+          if ( v36->ClockOwner )
           {
             v55 = 8;
             v155 = 8;
@@ -712,7 +712,7 @@ LABEL_93:
           v57 = KiClockTimerNextTickTime;
           v164 = 2;
           v177 = 0LL;
-          if ( *(_BYTE *)(v36 + 33) )
+          if ( v36->ClockOwner )
           {
             if ( v54 && !(_BYTE)KiDynamicTickDisableReason && !KiClockState )
             {
@@ -754,7 +754,7 @@ LABEL_61:
           }
           if ( !v43 )
           {
-            v59 = *(_DWORD *)(v36 + 11684);
+            v59 = v36->InterruptRate;
             if ( v59 )
             {
               v60 = KeMaximumIncrement / (v59 + 1);
@@ -775,7 +775,7 @@ LABEL_61:
           }
           v195[67] = 2097153;
           memset(&v195[68], 0, 0x104uLL);
-          if ( !PpmIdleDurationExpirationTimeout || !*(_BYTE *)(v36 + 33) )
+          if ( !PpmIdleDurationExpirationTimeout || !v36->ClockOwner )
           {
             goto LABEL_76;
           }
@@ -875,7 +875,7 @@ LABEL_141:
           v173 = v58;
           v37 = v180;
           v174 = v53;
-          v44 = v161;
+          v44 = (char)v161;
         }
         if ( !v41 )
         {
@@ -885,14 +885,14 @@ LABEL_141:
           v66 = v182 + 80;
           goto LABEL_86;
         }
-        v61 = *(_QWORD *)(v36 + 33600);
-        if ( *(_DWORD *)(v61 + 44) == 3 && PpmIdleVetoBias )
+        v61 = v36->PowerState.IdleStates;
+        if ( v61->Type == 3 && PpmIdleVetoBias )
         {
           v63 = 4294967294LL;
           goto LABEL_84;
         }
-        v62 = 344LL * v41;
-        if ( *(_BYTE *)(v62 + v61 + 1455) )
+        v62 = v41;
+        if ( v61->State[v62].NoCState )
         {
           v63 = v48;
           goto LABEL_84;
@@ -922,7 +922,7 @@ LABEL_88:
                     *v170 = v41;
                     v158 = v47;
                     v72 = !*(_BYTE *)(344 * v65 + v37 + 1450) || v178 && (!*(_BYTE *)(344 * v65 + v37 + 1453) || v41);
-                    v45 = v162;
+                    v45 = (unsigned __int64)v162;
                     *v181 = v72;
                     goto LABEL_93;
                   }
@@ -935,7 +935,7 @@ LABEL_88:
                     }
                     if ( (v155 & 1) != 0 && !BYTE10(v168) )
                     {
-                      v149 = *(_DWORD *)(v36 + 11684);
+                      v149 = v36->InterruptRate;
                       v150 = v46;
                       for ( BYTE10(v168) = 1; v149; v149 >>= 4 )
                       {
@@ -966,7 +966,7 @@ LABEL_106:
                   {
                     continue;
                   }
-                  v45 = v162;
+                  v45 = (unsigned __int64)v162;
                   v70 = v76;
                   v71 = v158;
                   goto LABEL_93;
@@ -1013,25 +1013,25 @@ LABEL_86:
         }
         break;
       }
-      if ( !*(_BYTE *)(v62 + v61 + 1450) && *(_BYTE *)(v61 + 739) )
+      if ( !v61->State[v62].Interruptible && v61->PrepareInfo.Constraints.Interruptible )
       {
         v63 = 2147483655LL;
         goto LABEL_84;
       }
-      v77 = *(_DWORD *)(v62 + v61 + 1408);
-      if ( v77 )
+      VetoPresent = v61->State[v62].VetoAccounting.VetoPresent;
+      if ( VetoPresent )
       {
-        if ( v77 >= 0 )
+        if ( VetoPresent >= 0 )
         {
-          if ( *(_QWORD *)(v62 + v61 + 1440) )
+          if ( v61->State[v62].VetoAccounting.PreallocatedVetoList )
           {
-            v146 = (__int64 *)(v62 + v61 + 1416);
-            v147 = *v146;
-            v34 = *v146 == (_QWORD)v146;
+            p_VetoListHead = &v61->State[v62].VetoAccounting.VetoListHead;
+            Flink = p_VetoListHead->Flink;
+            v34 = p_VetoListHead->Flink == p_VetoListHead;
             v78 = v49;
             if ( !v34 )
             {
-              v78 = *(_DWORD *)(v147 + 16);
+              v78 = (unsigned int)Flink[1].Flink;
             }
           }
           else
@@ -1055,25 +1055,25 @@ LABEL_86:
       }
       else
       {
-        if ( *(_DWORD *)(v62 + v61 + 1392) > v171 )
+        if ( v61->State[v62].Latency > v171 )
         {
           v41 = HIDWORD(v154);
           v63 = 2147483650LL;
           goto LABEL_84;
         }
-        if ( *(unsigned int *)(v62 + v61 + 1396) > v174 )
+        if ( v61->State[v62].BreakEvenDuration > v174 )
         {
           v41 = HIDWORD(v154);
           v63 = 2147483651LL;
           goto LABEL_84;
         }
-        v79 = *(unsigned int (__fastcall **)(_QWORD, _QWORD))(v61 + 648);
-        if ( !v79 )
+        IdleAvailabilityCheck = v61->IdleAvailabilityCheck;
+        if ( !IdleAvailabilityCheck )
         {
           v63 = v46;
           goto LABEL_118;
         }
-        v63 = v79(*(_QWORD *)(v61 + 688), HIDWORD(v154));
+        v63 = IdleAvailabilityCheck(v61->PrepareInfo.Context, HIDWORD(v154));
       }
       if ( v63 )
       {
@@ -1090,7 +1090,9 @@ LABEL_118:
     break;
   }
   v133 = *(unsigned int *)(v132 + 24LL * v127 + 4);
-  if ( PpmDripsStateIndex == -1 || (unsigned int)v133 < PpmDripsStateIndex || !PpmCheckPreConditionsForDeepSleep(v36) )
+  if ( PpmDripsStateIndex == -1
+    || (unsigned int)v133 < PpmDripsStateIndex
+    || !PpmCheckPreConditionsForDeepSleep((__int64)v36) )
   {
     v129 = (unsigned __int8)v129;
     if ( (_BYTE)v154 == 1 )
@@ -1113,7 +1115,18 @@ LABEL_118:
   if ( (_BYTE)v129 )
   {
     LOBYTE(v157) = 0;
-    PpmEstimateIdleDuration(v36, v134, v134, *v172, (unsigned __int64)v126, v168, &v174, &v173, &v165, &v155, v154);
+    PpmEstimateIdleDuration(
+      (__int64)v36,
+      v134,
+      v134,
+      *v172,
+      (unsigned __int64)v126,
+      v168,
+      &v174,
+      &v173,
+      &v165,
+      &v155,
+      v154);
     v126 = 0LL;
   }
   v135 = v174;
@@ -1122,7 +1135,17 @@ LABEL_118:
   *(_DWORD *)(v123 + 4) = (_DWORD)v126;
   v153 = *v137;
   HIDWORD(v154) = -1;
-  v138 = PpmIdleCheckCoordinatedStateEligibility(v36, v38, v136, v135, v153, v133, v133, (int *)&v154 + 1, v123, v126);
+  v138 = PpmIdleCheckCoordinatedStateEligibility(
+           (__int64)v36,
+           v38,
+           v136,
+           v135,
+           v153,
+           v133,
+           v133,
+           (int *)&v154 + 1,
+           v123,
+           v126);
   v139 = v178;
   v140 = v138;
   v41 = HIDWORD(v154);
@@ -1149,12 +1172,12 @@ LABEL_242:
     v144 = v160 + 2LL;
     goto LABEL_244;
   }
-  v162 = *(_QWORD *)(v143 + 64);
+  v162 = *(_PPM_IDLE_STATES **)(v143 + 64);
   if ( v140 )
   {
     if ( v140 == 2147483651LL || v140 == 2147483656LL )
     {
-      PpmIdleUpdateIdleReevaluationDuration(v36, v140, v155, v173, (__int64)&v168);
+      PpmIdleUpdateIdleReevaluationDuration((__int64)v36, v140, v155, v173, (__int64)&v168);
     }
     goto LABEL_242;
   }
@@ -1178,11 +1201,11 @@ LABEL_242:
   LODWORD(v46) = 0;
   v43 = v154;
   v71 = (unsigned int)v170;
-  v45 = v162;
+  v45 = (unsigned __int64)v162;
 LABEL_94:
   if ( *v181 )
   {
-    PpmIdleSetSynchronizationState((unsigned __int32 *)(v36 + 33672), 1u);
+    PpmIdleSetSynchronizationState((unsigned __int32 *)&v36->PowerState.Synchronization, 1u);
     v71 = v158;
   }
   if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x200000) != 0 )

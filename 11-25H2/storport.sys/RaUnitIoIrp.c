@@ -30,12 +30,12 @@ __int64 __fastcall RaUnitIoIrp(__int64 a1, _IRP *a2)
       v8 = 0x80000000;
     }
     a2->IoStatus.Status = LockArray_high & 0x7FFFFFFF | v8;
-    v9 = RaUnitIncrementOutstandingIrpRequests(a1, (__int64)a2, LockArray_high);
+    v9 = RaUnitIncrementOutstandingIrpRequests(a1, a2, LockArray_high);
     if ( v9 >= 0 )
     {
       if ( v9 != 259 )
       {
-        RaidUnitSubmitIrpRequest(a1, (__int64)a2, 0);
+        RaidUnitSubmitIrpRequest(a1, a2, 0);
       }
     }
     else

@@ -923,7 +923,7 @@ LABEL_65:
   v45 = PoRegisterPowerSettingCallback(
           0LL,
           &GUID_ADVANCED_COLOR_QUALITY_BIAS,
-          DXGGLOBAL::AdvancedColorPowerSettingsCallback,
+          (PPOWER_SETTING_CALLBACK)DXGGLOBAL::AdvancedColorPowerSettingsCallback,
           (PVOID)v1,
           0LL);
   v46 = v45;

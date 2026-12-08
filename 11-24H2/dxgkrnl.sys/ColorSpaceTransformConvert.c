@@ -19,7 +19,7 @@ __int64 __fastcall ColorSpaceTransformConvert(struct _D3DKMDT_GAMMA_RAMP *a1, st
   __int32 v5; // r8d
   __int32 v7; // r8d
   __int32 v8; // r8d
-  int v9; // r8d
+  __int32 v9; // r8d
   int v10; // r8d
 
   v2 = 0LL;
@@ -67,7 +67,7 @@ __int64 __fastcall ColorSpaceTransformConvert(struct _D3DKMDT_GAMMA_RAMP *a1, st
   }
   if ( a1->Type == D3DDDI_GAMMARAMP_DEFAULT )
   {
-    return ColorSpaceTransformInitIdentityTransform((__int64)a2);
+    return ColorSpaceTransformInitIdentityTransform(a2);
   }
   v4 = Type - 3;
   if ( !v4 )

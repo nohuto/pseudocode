@@ -92,7 +92,7 @@ LABEL_18:
         v6 = EnumCommonTasks(*((struct IUnknown **)this + 6), (void **)a3 + 1);
         if ( v6 < 0 )
         {
-          SafeRelease<IViewSettings>((__int64 *)a3);
+          SafeRelease<IViewSettings>((IUnknown *)a3);
         }
       }
       *((_DWORD *)a3 + 4) = *((_DWORD *)&(&off_18060CF80)[v14] + 3);

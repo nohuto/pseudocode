@@ -30,12 +30,12 @@ __int64 __fastcall NtfsCorruptLogPeekRecord(__int64 a1, __int64 a2, UCHAR *a3, i
   __int64 v24; // rdx
   __int64 v25; // rax
   unsigned __int64 v26; // rax
-  BOOL v27; // eax
+  _BOOL8 v27; // rax
   __int64 v28; // rax
   __int64 v29; // r8
   unsigned __int64 v30; // rcx
   unsigned __int64 v31; // rax
-  BOOL v32; // eax
+  _BOOL8 v32; // rax
   __int64 v33; // rax
   __int64 v34; // [rsp+0h] [rbp-98h] BYREF
   size_t v35; // [rsp+28h] [rbp-70h]
@@ -68,7 +68,7 @@ __int64 __fastcall NtfsCorruptLogPeekRecord(__int64 a1, __int64 a2, UCHAR *a3, i
   v13 = (_ERESOURCE *)(v9 + 6800);
   ExAcquireResourceSharedLite((PERESOURCE)(v9 + 6800), 1u);
   v37 = 1;
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(a2 + 184), a2, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a2 + 184), a2, 0);
   v36 = 1;
   if ( (*(_DWORD *)(a2 + 512) & 0x10000) != 0 )
   {
@@ -165,7 +165,7 @@ LABEL_56:
     {
       goto LABEL_50;
     }
-    v27 = 0;
+    LODWORD(v27) = 0;
   }
   else
   {
@@ -204,7 +204,7 @@ LABEL_56:
     {
       goto LABEL_50;
     }
-    v32 = 0;
+    LODWORD(v32) = 0;
   }
   else
   {

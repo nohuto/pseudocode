@@ -46,7 +46,7 @@ PVOID __fastcall VfHandlePoolAlloc(
   POOL_FLAGS v11; // rbx
   POOL_TYPE v12; // esi
   _SLIST_HEADER *VerifierData; // r13
-  __int64 v14; // r12
+  ULONG_PTR v14; // r12
   EX_POOL_PRIORITY v15; // r15d
   PVOID PoolWithTagPriority; // rax
   __int64 v17; // rbx
@@ -131,7 +131,7 @@ LABEL_3:
   _InterlockedIncrement(&dword_140F08F90);
   if ( (v12 & 2) != 0 && (VfRuleClasses & 4) != 0 && (unsigned int)VfFaultsIsSystemSufficientlyBooted() )
   {
-    CarReportRuleViolationFromNt(0xC2u, 0x9AuLL, (int)v12 & 0xFFFFFFFFFFFFFF7FuLL, BugCheckParameter3, v9, 2, v14);
+    CarReportRuleViolationFromNt(194, 154LL, (int)v12 & 0xFFFFFFFFFFFFFF7FuLL, BugCheckParameter3, v9, 2u, v14);
   }
   v15 = Priority;
   if ( (VfRuleClasses & 1) != 0 || DifpSpecialPoolEnabled )

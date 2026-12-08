@@ -46,7 +46,7 @@ __int64 __fastcall VmpSplitMemoryRange(__int64 SpinLock, unsigned __int64 a2, __
   __int64 v30; // rbp
   int v31; // ebx
   __int64 v32; // r12
-  unsigned __int64 v34; // rdi
+  __int64 v34; // rdi
   __int64 v35; // rax
   __int64 v36; // rax
   __int64 v37; // r13

@@ -28,7 +28,7 @@ __int64 __fastcall SmpLoadSubSystem(
   _DWORD *KnownSubSys; // rax
   __int64 v13; // rsi
   int v14; // r9d
-  NTSTATUS Session; // edi
+  NTSTATUS v15; // edi
   __int64 v16; // r9
   signed __int32 v17; // ecx
   __int64 v18; // rax
@@ -60,21 +60,20 @@ LABEL_3:
   SmpWaitForSubSysStartup(a4, 0, 0LL, (__int64)v20);
   SmpAddKnownSubSys((__int64)v20, (_DWORD *)v13);
   SmpUnlockKnownSubSysList((__int64)v20);
-  Session = SmpExecuteImage(NtImagePathName, CurrentDirectory, CommandLine, v14, 0LL, a6 | 0x20u, &ProcessParameters);
-  if ( Session >= 0 )
+  v15 = SmpExecuteImage(NtImagePathName, CurrentDirectory, CommandLine, v14, 0LL, a6 | 0x20u, &ProcessParameters);
+  if ( v15 >= 0 )
   {
     *(_QWORD *)(v13 + 32) = ProcessParameters.ProcessHandle;
     *(CLIENT_ID *)(v13 + 48) = ProcessParameters.ClientId;
     if ( ProcessParameters.ImageInformation.SubSystemType == 1
-      || (Session = SmpSbCreateSession(a4, (void *)0xFFFFFFFFFFFFFFFFLL, (__int128 *)&ProcessParameters, v16, 0LL),
-          Session >= 0) )
+      || (v15 = SmpSbCreateSession(a4, (void *)0xFFFFFFFFFFFFFFFFLL, &ProcessParameters, v16, 0LL), v15 >= 0) )
     {
-      Session = NtResumeThread(ProcessParameters.ThreadHandle, 0LL);
-      if ( Session >= 0 )
+      v15 = NtResumeThread(ProcessParameters.ThreadHandle, 0LL);
+      if ( v15 >= 0 )
       {
         NtClose(ProcessParameters.ThreadHandle);
-        Session = SmpWaitForSingleSubSys(v13);
-        if ( Session < 0 )
+        v15 = SmpWaitForSingleSubSys(v13);
+        if ( v15 < 0 )
         {
           v18 = 2LL * (_InterlockedIncrement(SmpGlobalLog) % 64);
           SmpGlobalLog[2 * v18 + 2] = 10232;
@@ -85,11 +84,11 @@ LABEL_3:
       {
         v19 = 2LL * (_InterlockedIncrement(SmpGlobalLog) % 64);
         SmpGlobalLog[2 * v19 + 2] = 10205;
-        SmpGlobalLog[2 * v19 + 3] = Session;
+        SmpGlobalLog[2 * v19 + 3] = v15;
         *(_QWORD *)&SmpGlobalLog[2 * v19 + 4] = CommandLine;
       }
     }
-    NtTerminateProcess(ProcessParameters.ProcessHandle, Session);
+    NtTerminateProcess(ProcessParameters.ProcessHandle, v15);
     NtClose(ProcessParameters.ThreadHandle);
     goto LABEL_14;
   }
@@ -97,10 +96,10 @@ LABEL_3:
   v18 = 2LL * v17;
   SmpGlobalLog[4 * v17 + 2] = 10170;
 LABEL_8:
-  SmpGlobalLog[2 * v18 + 3] = Session;
+  SmpGlobalLog[2 * v18 + 3] = v15;
   *(_QWORD *)&SmpGlobalLog[2 * v18 + 4] = CommandLine;
 LABEL_14:
   SmpDeleteSubSys((char *)v13);
   SmpDereferenceKnownSubSys((_BYTE *)v13);
-  return (unsigned int)Session;
+  return (unsigned int)v15;
 }

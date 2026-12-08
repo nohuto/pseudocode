@@ -32,7 +32,7 @@ bool __fastcall IsDesktopSpotlightDefaultImage(unsigned __int16 *a1)
   winrt::hstring *v8; // rax
   unsigned __int16 *v9; // rax
   char *v10; // r9
-  unsigned __int16 *v11; // rcx
+  char *v11; // rcx
   unsigned __int16 *v12; // rdx
   __int64 v13; // rdx
   int v14; // eax
@@ -115,10 +115,10 @@ bool __fastcall IsDesktopSpotlightDefaultImage(unsigned __int16 *a1)
       {
         v10 = *(char **)v23;
       }
-      v11 = (unsigned __int16 *)v23;
+      v11 = v23;
       if ( v25 >= 8 )
       {
-        v11 = *(unsigned __int16 **)v23;
+        v11 = *(char **)v23;
       }
       v12 = (unsigned __int16 *)v23;
       if ( v25 >= 8 )
@@ -128,7 +128,7 @@ bool __fastcall IsDesktopSpotlightDefaultImage(unsigned __int16 *a1)
       std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
         &v21,
         v12,
-        &v11[v24],
+        (unsigned __int16 *)&v11[2 * v24],
         v10,
         _o_towlower);
       LOBYTE(v14) = std::wstring::compare((char *)v26, v13, v24, v23);

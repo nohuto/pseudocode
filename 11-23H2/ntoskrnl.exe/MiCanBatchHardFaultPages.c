@@ -127,7 +127,7 @@ __int64 __fastcall MiCanBatchHardFaultPages(_QWORD *a1, __int64 a2)
         }
         KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v14 + 16424), &LockHandle);
         v15 = MiRestockOverCommit(v14, 1uLL);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -144,7 +144,7 @@ __int64 __fastcall MiCanBatchHardFaultPages(_QWORD *a1, __int64 a2)
             SchedulerAssist[5] &= v32;
             if ( v25 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -152,7 +152,7 @@ __int64 __fastcall MiCanBatchHardFaultPages(_QWORD *a1, __int64 a2)
         if ( v15 )
         {
 LABEL_70:
-          if ( (_UNKNOWN *)v14 == &MiSystemPartition )
+          if ( (unsigned __int16 *)v14 == MiSystemPartition )
           {
             v16 = KeGetCurrentPrcb();
             _m_prefetchw((const void *)&v16->CachedCommit);
@@ -230,7 +230,7 @@ LABEL_28:
         }
       }
       v19 = 1LL;
-      if ( (_UNKNOWN *)v14 != &MiSystemPartition )
+      if ( (unsigned __int16 *)v14 != MiSystemPartition )
       {
         goto LABEL_41;
       }

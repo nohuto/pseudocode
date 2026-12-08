@@ -49,7 +49,7 @@ __int64 __fastcall CDeviceEventHandler::s_ProcessDeviceEvents(__int64 a1, __int6
   int v17; // r8d
   unsigned __int16 *v18; // r13
   struct IAutoPlayUI *v19; // rbx
-  _QWORD *v20; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v20; // rcx
   unsigned __int16 v21; // dx
   int v22; // r9d
   unsigned __int16 *v24; // [rsp+58h] [rbp-B0h] BYREF
@@ -92,13 +92,9 @@ __int64 __fastcall CDeviceEventHandler::s_ProcessDeviceEvents(__int64 a1, __int6
   LeaveCriticalSection(&CDeviceEventHandler::s_csAutoplayPrompt);
   if ( v5 == ThreadId )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x24u,
-        (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids,
-        ThreadId);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x24u, (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids, ThreadId);
     }
     LODWORD(v29) = SHCoInitialize();
     if ( (int)v29 >= 0 )
@@ -128,10 +124,11 @@ __int64 __fastcall CDeviceEventHandler::s_ProcessDeviceEvents(__int64 a1, __int6
         {
           goto LABEL_65;
         }
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           WPP_SF_SS(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x25u,
             (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids,
             *((const wchar_t **)v9 + 6),
@@ -178,13 +175,10 @@ LABEL_34:
             }
             else
             {
-              if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
               {
-                WPP_SF_(
-                  *((_QWORD *)WPP_GLOBAL_Control + 2),
-                  0x26u,
-                  (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids);
+                WPP_SF_(WPP_GLOBAL_Control->Logger, 0x26u, (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids);
               }
               CCritSecDelayInitBase::Enter((_RTL_RUN_ONCE *)&g_csAutoplayDeviceDataManager);
               v15 = CAutoplayDeviceDataManager::AddDeviceData(v14, *((char **)v9 + 3), (struct _GUID *)(v9 + 8), &v28);
@@ -262,11 +256,11 @@ LABEL_34:
               if ( UI < 0 )
               {
 LABEL_59:
-                if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                  && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
                 {
                   WPP_SF_D(
-                    *((_QWORD *)WPP_GLOBAL_Control + 2),
+                    WPP_GLOBAL_Control->Logger,
                     0x27u,
                     (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids,
                     UI);
@@ -296,18 +290,18 @@ LABEL_65:
       }
     }
     v20 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
       v21 = 40;
       v22 = ThreadId;
 LABEL_76:
-      WPP_SF_d(v20[2], v21, (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids, v22);
+      WPP_SF_d(v20->Logger, v21, (__int64)&WPP_95cbec83bca03b42fb01f93b785a6852_Traceguids, v22);
     }
   }
   else if ( v5 )
   {
     v20 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
       v21 = 41;
       v22 = v5;

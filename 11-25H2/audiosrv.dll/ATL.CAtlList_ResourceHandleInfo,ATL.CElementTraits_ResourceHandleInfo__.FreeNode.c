@@ -20,6 +20,6 @@ void __fastcall ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHan
   *(_QWORD *)(a1 + 32) = a2;
   if ( v4 )
   {
-    ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll(a1);
+    ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll((_RTL_CRITICAL_SECTION *)a1);
   }
 }

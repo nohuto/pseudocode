@@ -22,7 +22,7 @@
 __int64 __fastcall IppGetNextAddress(volatile signed __int32 *a1, const void *a2, PVOID **a3, PVOID **a4)
 {
   __int64 v4; // rax
-  __int64 v5; // r14
+  volatile signed __int32 *v5; // r14
   PVOID *v9; // rbx
   size_t v10; // rbp
   PVOID *v11; // rdi
@@ -32,7 +32,7 @@ __int64 __fastcall IppGetNextAddress(volatile signed __int32 *a1, const void *a2
 
   v13[0] = 0;
   v4 = *(_QWORD *)a1;
-  v5 = (__int64)(a1 + 94);
+  v5 = a1 + 94;
   memset(v14, 0, 28);
   v9 = 0LL;
   v10 = *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v4 + 40) + 16LL) + 6LL);
@@ -62,7 +62,7 @@ __int64 __fastcall IppGetNextAddress(volatile signed __int32 *a1, const void *a2
 LABEL_2:
     LODWORD(v11) = -2147483622;
   }
-  RtlReleaseReadLock(v5, v13[0]);
+  RtlReleaseReadLock((__int64)v5, v13[0]);
   result = (unsigned int)v11;
   *a4 = v9;
   return result;

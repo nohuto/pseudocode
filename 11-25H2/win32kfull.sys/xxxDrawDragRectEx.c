@@ -48,7 +48,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, struct tagRECT *a2, i
   int v9; // r13d
   unsigned int v10; // r12d
   struct tagRECT *v11; // rax
-  BOOL v12; // edi
+  _BOOL8 v12; // rdi
   char v13; // al
   __int64 UserSessionState; // rax
   const char *v15; // rcx
@@ -74,7 +74,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, struct tagRECT *a2, i
   int IsEnabledDeviceUsageNoInline; // eax
   struct tagWND *v36; // rcx
   __int64 v37; // rdx
-  int ResizeLayoutSynchronizationType; // esi
+  __int64 v38; // rsi
   Gre::Base **v39; // rcx
   Gre::Base *v40; // rbx
   __int64 v41; // rax
@@ -135,7 +135,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, struct tagRECT *a2, i
   char v96; // [rsp+80h] [rbp-80h]
   char v97; // [rsp+81h] [rbp-7Fh]
   char v98; // [rsp+84h] [rbp-7Ch]
-  int v99; // [rsp+84h] [rbp-7Ch]
+  BOOL v99; // [rsp+84h] [rbp-7Ch]
   BOOL v100; // [rsp+88h] [rbp-78h]
   int v101; // [rsp+8Ch] [rbp-74h] BYREF
   struct tagRECT *v102; // [rsp+90h] [rbp-70h] BYREF
@@ -177,7 +177,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, struct tagRECT *a2, i
   {
     v100 = 0;
     v11 = a2;
-    v12 = 0;
+    LODWORD(v12) = 0;
     if ( !a2 )
     {
       v11 = v4;
@@ -221,7 +221,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, struct tagRECT *a2, i
         v118.right - v118.left,
         v118.bottom - v118.top);
       v4 = v102;
-      v12 = 0;
+      LODWORD(v12) = 0;
     }
     if ( v9 >= 0 && v10 == 3 && (unsigned int)xxxDetectNewMonitor(a1, &v118) )
     {
@@ -230,7 +230,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, struct tagRECT *a2, i
       v18 = *(_DWORD *)(v17 + 288) & 0xF;
       *v4 = v118;
       v12 = v18 != 2;
-      v100 = v12;
+      v100 = v18 != 2;
       if ( a2 )
       {
         *a2 = v16;
@@ -290,7 +290,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *a1, struct tagRECT *a2, i
           v68 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v65, v64) + 21056) + 4960LL);
           v69 = **((_QWORD **)a1 + 2);
           v72 = W32GetUserSessionState(v71, v70);
-          bMoveDevPreviewRect(*(Gre::Base **)(*(_QWORD *)(v72 + 44480) + 48LL), (__int64)&v117, v67, v69, v68);
+          bMoveDevPreviewRect(*(Gre::Base **)(*(_QWORD *)(v72 + 44480) + 48LL), &v117, v67, v69, v68);
         }
         else
         {
@@ -456,23 +456,19 @@ LABEL_115:
       v36 = (struct tagWND *)*((_QWORD *)a1 + 2);
       if ( IsEnabledDeviceUsageNoInline )
       {
-        ResizeLayoutSynchronizationType = GetResizeLayoutSynchronizationType((__int64)v36);
+        LODWORD(v38) = GetResizeLayoutSynchronizationType((__int64)v36);
+        v99 = v38;
       }
       else
       {
         v105 = DoesRequireResizeLayoutSynchronization(v36);
-        ResizeLayoutSynchronizationType = v105 != 0;
+        v38 = v105 != 0;
+        v99 = v105 != 0;
       }
-      v99 = ResizeLayoutSynchronizationType;
       v39 = (Gre::Base **)*((_QWORD *)a1 + 2);
       v40 = *v39;
       v41 = W32GetUserSessionState(v39, v37);
-      v42 = GreWindowResizeStarted(
-              *(_QWORD *)(*(_QWORD *)(v41 + 44480) + 48LL),
-              v40,
-              ResizeLayoutSynchronizationType,
-              &v101,
-              (int *)&v103);
+      v42 = GreWindowResizeStarted(*(_QWORD *)(*(_QWORD *)(v41 + 44480) + 48LL), v40, v38, &v101, (int *)&v103);
       v43 = v101;
       if ( v42 && v101 )
       {
@@ -552,7 +548,7 @@ LABEL_88:
       {
         if ( v43 )
         {
-          v57 = v99 == 0;
+          v57 = !v99;
           goto LABEL_85;
         }
       }

@@ -155,7 +155,7 @@ LABEL_18:
       goto LABEL_17;
     }
     v13 = Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::As<IInspectable>(
-            (__int64 *)&string,
+            (RTL_SRWLOCK *)&string,
             (__int64 *)&v49);
     v9 = v13;
     if ( v13 < 0 )

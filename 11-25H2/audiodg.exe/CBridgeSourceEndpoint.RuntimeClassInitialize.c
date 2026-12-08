@@ -34,16 +34,16 @@ __int64 __fastcall CBridgeSourceEndpoint::RuntimeClassInitialize(
   int v16; // eax
   __int64 v17; // rcx
   __int64 v18; // rdx
-  __int64 v20; // [rsp+20h] [rbp-30h] BYREF
+  struct IUnknown v20; // [rsp+20h] [rbp-30h] BYREF
   _DWORD v21[2]; // [rsp+28h] [rbp-28h] BYREF
   struct IAudioMediaType *v22; // [rsp+30h] [rbp-20h]
   char *v23; // [rsp+38h] [rbp-18h] BYREF
   struct tWAVEFORMATEX *v24; // [rsp+40h] [rbp-10h] BYREF
   char v25; // [rsp+48h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+38h]
-  __int64 v27; // [rsp+90h] [rbp+40h] BYREF
+  struct IUnknown v27; // [rsp+90h] [rbp+40h] BYREF
   __int64 v28; // [rsp+A0h] [rbp+50h] BYREF
-  _RTL_CRITICAL_SECTION *v29; // [rsp+A8h] [rbp+58h] BYREF
+  struct IUnknown v29; // [rsp+A8h] [rbp+58h] BYREF
 
   v28 = a3;
   v23 = (char *)this + 72;
@@ -88,17 +88,19 @@ LABEL_3:
     v11 = 93LL;
     goto LABEL_3;
   }
-  v20 = 0LL;
-  v29 = 0LL;
-  v27 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v29);
+  v20.lpVtbl = 0LL;
+  v29.lpVtbl = 0LL;
+  v27.lpVtbl = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v29);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v20);
-  v16 = Microsoft::WRL::AsWeak<CBridgeSourceEndpoint>((__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this, &v27);
+  v16 = Microsoft::WRL::AsWeak<CBridgeSourceEndpoint>(
+          (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))this,
+          (__int64 *)&v27);
   v10 = v16;
   if ( v16 >= 0 )
   {
     EnterCriticalSection(&g_lockBridgeEndpointRegistry);
-    v29 = &g_lockBridgeEndpointRegistry;
+    v29.lpVtbl = (IUnknownVtbl *)&g_lockBridgeEndpointRegistry;
     v18 = xmmword_1400C47D8;
     if ( (_QWORD)xmmword_1400C47D8 == *((_QWORD *)&xmmword_1400C47D8 + 1) )
     {
@@ -111,11 +113,11 @@ LABEL_3:
     else
     {
       *(_QWORD *)xmmword_1400C47D8 = a3;
-      *(_QWORD *)(v18 + 8) = v27;
+      *(struct IUnknown *)(v18 + 8) = v27;
       Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>::InternalAddRef((__int64 *)(v18 + 8));
       *(_QWORD *)&xmmword_1400C47D8 = xmmword_1400C47D8 + 16;
     }
-    CSAutoLock<1>::~CSAutoLock<1>(&v29);
+    CSAutoLock<1>::~CSAutoLock<1>((_RTL_CRITICAL_SECTION **)&v29);
     *((_DWORD *)this + 16) = v12;
     v10 = 0;
   }

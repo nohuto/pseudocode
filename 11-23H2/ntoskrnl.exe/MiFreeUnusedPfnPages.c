@@ -52,7 +52,7 @@ void __fastcall MiFreeUnusedPfnPages(__int64 a1)
     v6 = KeGetCurrentThread();
     _disable();
     AbEntrySummary = v6->AbEntrySummary;
-    if ( v6->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v6)) != 0 )
+    if ( v6->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v6)) != 0 )
     {
       _BitScanForward(&v8, AbEntrySummary);
       v18 = v8;
@@ -112,7 +112,7 @@ void __fastcall MiFreeUnusedPfnPages(__int64 a1)
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v2 + 27);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v2 + 27);
     }
     KeAbPostRelease((ULONG_PTR)(v2 + 108));
     v12 = CurrentThread->SpecialApcDisable++ == -1;
@@ -128,7 +128,7 @@ void __fastcall MiFreeUnusedPfnPages(__int64 a1)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v2 + 27);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v2 + 27);
   }
   KeAbPostRelease((ULONG_PTR)(v2 + 108));
   v12 = CurrentThread->SpecialApcDisable++ == -1;

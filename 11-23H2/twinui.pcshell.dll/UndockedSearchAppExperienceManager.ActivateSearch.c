@@ -113,7 +113,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateSearch(
     v21[0] = v4;
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
       (winrt::Windows::Foundation::IUnknown *)&v22,
-      a2);
+      (RTL_SRWLOCK *)a2);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::com_ptr_t<IDataObject,wil::err_exception_policy>(
       v23,
       (__int64 *)&v25);

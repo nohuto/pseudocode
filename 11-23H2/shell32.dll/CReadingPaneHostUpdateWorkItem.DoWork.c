@@ -46,7 +46,7 @@ __int64 __fastcall CReadingPaneHostUpdateWorkItem::DoWork(CReadingPaneHostUpdate
         v5 = (struct IUnknown *)v7;
         Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 9);
         PreviewItemFromArray = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                                 (__int64 *)this + 9,
+                                 (struct IUnknown *)this + 9,
                                  &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
                                  &v5,
                                  &v6);

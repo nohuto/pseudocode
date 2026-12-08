@@ -23,7 +23,7 @@ __int64 __fastcall DpiSriovAttach(_QWORD *a1, struct _IRP *a2)
   {
     VgpuTrace(1LL, 0, (void *)v3, L"DpiSriovAttach", 0LL);
   }
-  v5 = v3 + ((unsigned int)DpiFdoGetVirtualGpuType((__int64)a2) != 0 ? 5528LL : 5496LL);
+  v5 = v3 + ((unsigned int)DpiFdoGetVirtualGpuType(a2) != 0 ? 5528LL : 5496LL);
   if ( !a2->RequestorMode || DxgkpCheckProcessForVirtualMachineManagementAccess() )
   {
     if ( *(_BYTE *)(v5 + 28) || *(_QWORD *)v5 )

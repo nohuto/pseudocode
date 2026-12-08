@@ -17,7 +17,7 @@
 
 __int64 __fastcall AddNvmeIceInterfaceToList(__int64 a1, const UNICODE_STRING *a2, __int64 a3, _QWORD *a4, _QWORD *a5)
 {
-  __int64 v5; // r14
+  _QWORD *v5; // r14
   const UNICODE_STRING *v7; // r12
   char *v8; // rdi
   PVOID Pool; // r13
@@ -44,7 +44,7 @@ __int64 __fastcall AddNvmeIceInterfaceToList(__int64 a1, const UNICODE_STRING *a
   PVOID v31; // [rsp+40h] [rbp-20h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-18h] BYREF
 
-  v5 = (__int64)a5;
+  v5 = a5;
   v31 = 0LL;
   P = 0LL;
   v28 = 0;
@@ -134,7 +134,7 @@ __int64 __fastcall AddNvmeIceInterfaceToList(__int64 a1, const UNICODE_STRING *a
     goto LABEL_88;
   }
   LODWORD(a5) = 0;
-  v12 = v11(*(_QWORD *)(v5 + 8), 0LL, &a5);
+  v12 = v11(v5[1], 0LL, &a5);
   v13 = v12;
   if ( v12 < 0 && v12 != -1056964604 )
   {
@@ -155,7 +155,7 @@ LABEL_88:
     StorEtwNVMeICEInterfaceEvent2(a1, v7->Buffer, (unsigned int)v13, L"Failed to add NVMe ICE interface V3", 2);
     return (unsigned int)v13;
   }
-  v13 = (*(__int64 (__fastcall **)(_QWORD, PVOID, _QWORD **))(v5 + 128))(*(_QWORD *)(v5 + 8), v31, &a5);
+  v13 = ((__int64 (__fastcall *)(_QWORD, PVOID, _QWORD **))v5[16])(v5[1], v31, &a5);
   if ( v13 >= 0 )
   {
     v13 = RaidConvertCryptoCapabilitiesToInternal(&P, (__int64)v31 + 48, 0LL, (__int64)v31);

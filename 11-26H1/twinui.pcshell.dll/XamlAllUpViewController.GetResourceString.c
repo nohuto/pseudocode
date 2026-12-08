@@ -20,7 +20,7 @@ HSTRING __fastcall XamlAllUpViewController::GetResourceString(__int64 a1, UINT a
   HSTRING v5; // [rsp+20h] [rbp-238h]
   WCHAR Buffer[264]; // [rsp+30h] [rbp-228h] BYREF
 
-  LoadStringW(&_ImageBase, a2, Buffer, 260);
+  LoadStringW((HINSTANCE)&_ImageBase, a2, Buffer, 260);
   v5 = Platform::String::String(v2, Buffer);
   v3 = __abi_winrt_ptrto_string_ctor(v5);
   WindowsDeleteString_0(v5);

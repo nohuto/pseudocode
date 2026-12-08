@@ -41,7 +41,7 @@ __int64 __fastcall CPenProcess::EnsureRunning(
   __int64 v19; // r8
   __int64 v20; // r9
   DWORD LastError; // eax
-  struct _GUID *v23; // r10
+  WPP_TRACE_CONTROL_BLOCK *v23; // r10
   unsigned int v24; // edx
   const BYTE *v25; // rdi
   int v26; // ebx
@@ -50,7 +50,7 @@ __int64 __fastcall CPenProcess::EnsureRunning(
   const BYTE *v29; // rax
   unsigned int v30; // ebx
   DWORD v31; // r12d
-  __int64 v32; // rcx
+  TRACEHANDLE Logger; // rcx
   unsigned __int16 v33; // dx
   const BYTE *v34; // rax
   unsigned int v35; // ebx
@@ -185,10 +185,11 @@ __int64 __fastcall CPenProcess::EnsureRunning(
   {
     if ( *((_QWORD *)this + 141) )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_sS(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x1Fu,
           (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
           "PENSERVICE_CPenProcess::EnsureRunning",
@@ -244,11 +245,11 @@ __int64 __fastcall CPenProcess::EnsureRunning(
           a3,
           v10) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       UserDataCount[0] = GetLastError();
       WPP_SF_sd(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x17u,
         (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
         "PENSERVICE_CPenProcess::EnsureRunning",
@@ -278,26 +279,20 @@ __int64 __fastcall CPenProcess::EnsureRunning(
     return 0LL;
   }
   v23 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
-    WPP_SF_sSdS(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
-      v17,
-      v19,
-      v20,
-      (const wchar_t *)this + 26,
-      v61,
-      (const wchar_t *)this + 287);
+    WPP_SF_sSdS(WPP_GLOBAL_Control->Logger, v17, v19, v20, (const wchar_t *)this + 26, v61, (const wchar_t *)this + 287);
     v23 = WPP_GLOBAL_Control;
   }
   v24 = v61;
   switch ( v61 )
   {
     case 0x103u:
-      if ( v23 != (struct _GUID *)&WPP_GLOBAL_Control && (v23[1].Data4[4] & 0x10) != 0 )
+      if ( v23 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v23->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_sS(
-          *(_QWORD *)&v23[1].Data1,
+          v23->Logger,
           0x19u,
           (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
           "PENSERVICE_CPenProcess::EnsureRunning",
@@ -342,10 +337,10 @@ __int64 __fastcall CPenProcess::EnsureRunning(
       return 1LL;
     case 0x16u:
     case 0x40010004u:
-      if ( v23 != (struct _GUID *)&WPP_GLOBAL_Control && (v23[1].Data4[4] & 0x10) != 0 )
+      if ( v23 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v23->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_sS(
-          *(_QWORD *)&v23[1].Data1,
+          v23->Logger,
           0x1Au,
           (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
           "PENSERVICE_CPenProcess::EnsureRunning",
@@ -386,10 +381,10 @@ LABEL_119:
       v23 = WPP_GLOBAL_Control;
       goto LABEL_63;
     case 0x17u:
-      if ( v23 != (struct _GUID *)&WPP_GLOBAL_Control && (v23[1].Data4[4] & 0x10) != 0 )
+      if ( v23 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v23->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_sS(
-          *(_QWORD *)&v23[1].Data1,
+          v23->Logger,
           0x1Bu,
           (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
           "PENSERVICE_CPenProcess::EnsureRunning",
@@ -425,10 +420,11 @@ LABEL_119:
         return 1LL;
       }
       v23 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_sS(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x1Cu,
           (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
           "PENSERVICE_CPenProcess::EnsureRunning",
@@ -471,10 +467,10 @@ LABEL_119:
       EtwEventWriteTransfer(RegHandle, &v59, 0LL, 0LL, 3u, &v70);
       goto LABEL_61;
     case 0x18u:
-      if ( v23 != (struct _GUID *)&WPP_GLOBAL_Control && (v23[1].Data4[4] & 0x10) != 0 )
+      if ( v23 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v23->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_sS(
-          *(_QWORD *)&v23[1].Data1,
+          v23->Logger,
           0x1Du,
           (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
           "PENSERVICE_CPenProcess::EnsureRunning",
@@ -525,9 +521,9 @@ LABEL_62:
       v31 = v56;
       goto LABEL_63;
   }
-  if ( v23 != (struct _GUID *)&WPP_GLOBAL_Control && (v23[1].Data4[4] & 0x10) != 0 )
+  if ( v23 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v23->Flags[0] & 0x10) != 0 )
   {
-    WPP_SF_sdS(*(_QWORD *)&v23[1].Data1, v61, v19, v20, v61, (const wchar_t *)this + 287);
+    WPP_SF_sdS(v23->Logger, v61, v19, v20, v61, (const wchar_t *)this + 287);
     v24 = v61;
     v23 = WPP_GLOBAL_Control;
   }
@@ -579,11 +575,11 @@ LABEL_62:
 LABEL_63:
   if ( !*((_QWORD *)this + 2) )
   {
-    if ( v23 == (struct _GUID *)&WPP_GLOBAL_Control || (v23[1].Data4[4] & 0x10) == 0 )
+    if ( v23 == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || (v23->Flags[0] & 0x10) == 0 )
     {
       return 0LL;
     }
-    v32 = *(_QWORD *)&v23[1].Data1;
+    Logger = v23->Logger;
     v33 = 32;
     goto LABEL_154;
   }
@@ -683,15 +679,16 @@ LABEL_144:
 LABEL_149:
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl) )
     {
-      if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control[1].Data4[4] & 0x10) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
       {
         return 0LL;
       }
-      v32 = *(_QWORD *)&WPP_GLOBAL_Control[1].Data1;
+      Logger = WPP_GLOBAL_Control->Logger;
       v33 = 34;
 LABEL_154:
       WPP_SF_sS(
-        v32,
+        Logger,
         v33,
         (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
         "PENSERVICE_CPenProcess::EnsureRunning",
@@ -703,10 +700,11 @@ LABEL_150:
     return 0LL;
   }
 LABEL_156:
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sS(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x21u,
       (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
       "PENSERVICE_CPenProcess::EnsureRunning",

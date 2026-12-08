@@ -47,7 +47,7 @@ __int64 __fastcall IppValidateSetAllRouteParameters(
   unsigned int v23; // r8d
   unsigned int v24; // eax
   unsigned int v25; // eax
-  unsigned int updated; // r12d
+  int updated; // r12d
   PVOID *AddressOnInterfaceUnderLock; // rax
   char v28; // r12
   unsigned __int64 v30; // rcx
@@ -75,7 +75,7 @@ __int64 __fastcall IppValidateSetAllRouteParameters(
   __int64 v52; // [rsp+60h] [rbp-59h]
   int v53[2]; // [rsp+68h] [rbp-51h]
   __int64 *v54; // [rsp+70h] [rbp-49h]
-  __int64 v55; // [rsp+78h] [rbp-41h]
+  _LIST_ENTRY *v55; // [rsp+78h] [rbp-41h]
   __int64 v56; // [rsp+80h] [rbp-39h]
   __int64 v57; // [rsp+88h] [rbp-31h]
   int v58[8]; // [rsp+90h] [rbp-29h] BYREF
@@ -93,7 +93,7 @@ __int64 __fastcall IppValidateSetAllRouteParameters(
   P = 0LL;
   v18 = *(_QWORD *)(v12 + 40);
   v57 = a4;
-  v55 = a3;
+  v55 = (_LIST_ENTRY *)a3;
   *(_QWORD *)v49 = v12;
   v19 = 8 * *(unsigned __int16 *)(*(_QWORD *)(v18 + 16) + 6LL);
   v20 = (*(__int64 (__fastcall **)(__int64))(v16 + 176))(a4);
@@ -158,7 +158,7 @@ LABEL_3:
       }
       else if ( updated )
       {
-        P = (PVOID)IppFindOrCreateNeighborAtDpc(a2, v55, a, updated);
+        P = IppFindOrCreateNeighborAtDpc(a2, v55, a, updated);
         if ( !P )
         {
           v30 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8;
@@ -291,7 +291,7 @@ LABEL_79:
 LABEL_60:
   if ( *(_BYTE *)(v16 + 19721) && a8 == 3 && *(_DWORD *)(a2 + 508) >= 0x64u )
   {
-    IppLogAutoConfiguredRouteFailureEvent(a2, *(_DWORD **)v49, v16, v58, a5, (int *)Src);
+    IppLogAutoConfiguredRouteFailureEvent(a2, *(_DWORD **)v49, v16, v58, a5, Src);
   }
   else
   {

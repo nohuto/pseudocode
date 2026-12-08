@@ -29,7 +29,11 @@ NTSTATUS __fastcall ExCheckFullProcessInformationAccess(char a1)
   {
     return STATUS_ACCESS_DENIED;
   }
-  result = RtlRunOnceExecuteOnce(&ExpFullProcessInfoInit, ExpInitFullProcessSecurityInfo, 0LL, &Context);
+  result = RtlRunOnceExecuteOnce(
+             &ExpFullProcessInfoInit,
+             (PRTL_RUN_ONCE_INIT_FN)ExpInitFullProcessSecurityInfo,
+             0LL,
+             &Context);
   v4 = result;
   if ( result >= 0 )
   {

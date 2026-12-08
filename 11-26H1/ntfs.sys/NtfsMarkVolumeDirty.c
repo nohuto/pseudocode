@@ -12,12 +12,12 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsMarkVolumeDirty(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsMarkVolumeDirty(__int64 a1, PIRP a2)
 {
   unsigned int v4; // ebx
-  __int64 v5; // rcx
-  __int64 v6; // rsi
-  __int64 v7; // rcx
+  PFILE_OBJECT FileObject; // rcx
+  _QWORD *FsContext; // rsi
+  unsigned __int16 *FsContext2; // rcx
   __int64 v8; // rsi
   int v9; // eax
   int v10; // eax
@@ -27,14 +27,14 @@ __int64 __fastcall NtfsMarkVolumeDirty(__int64 a1, __int64 a2)
   unsigned __int16 v14; // ax
 
   v4 = 0;
-  v5 = *(_QWORD *)(*(_QWORD *)(a2 + 184) + 48LL);
-  v6 = *(_QWORD *)(v5 + 24);
-  if ( v6 )
+  FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( FsContext )
   {
-    v7 = *(_QWORD *)(v5 + 32);
-    v8 = *(_QWORD *)(v6 + 192);
+    FsContext2 = (unsigned __int16 *)FileObject->FsContext2;
+    v8 = FsContext[24];
     v9 = *(_DWORD *)(v8 + 4);
-    if ( (v9 & 1) == 0 && (!v7 || *(_BYTE *)(v7 + 88) != 4 || (v9 & 2) == 0) )
+    if ( (v9 & 1) == 0 && (!FsContext2 || *((_BYTE *)FsContext2 + 88) != 4 || (v9 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
     }
@@ -42,9 +42,9 @@ __int64 __fastcall NtfsMarkVolumeDirty(__int64 a1, __int64 a2)
   else
   {
     v8 = 0LL;
-    v7 = 0LL;
+    FsContext2 = 0LL;
   }
-  if ( v7 && _bittest16((const signed __int16 *)(v7 + 104), 9u) )
+  if ( FsContext2 && _bittest16((const signed __int16 *)FsContext2 + 52, 9u) )
   {
     NtfsAcquireSharedVcb(a1, v8, 1);
     v10 = *(_DWORD *)(v8 + 4);
@@ -78,15 +78,15 @@ LABEL_18:
     {
       NtfsStatusTraceAndDebugInternal(a1, v4, 0x121251u);
     }
-    NtfsExtendedCompleteRequestInternal(a1, a2, v4, a2 != 0, (v4 & 0x80000000) == 0);
+    NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, v4, a2 != 0LL, (v4 & 0x80000000) == 0);
     return v4;
   }
   if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
     && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
   {
-    if ( v7 )
+    if ( FsContext2 )
     {
-      v12 = *(unsigned __int16 *)(v7 + 104);
+      v12 = FsContext2[52];
     }
     else
     {
@@ -114,7 +114,7 @@ LABEL_18:
   {
     NtfsStatusTraceAndDebugInternal(a1, 0xC0000022, 0x12122Du);
   }
-  NtfsExtendedCompleteRequestInternal(a1, a2, -1073741790, a2 != 0, 0);
+  NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741790, a2 != 0LL, 0);
   if ( NtfsStatusDebugFlags )
   {
     NtfsStatusTraceAndDebugInternal(0LL, 0xC0000022, 0x12122Eu);

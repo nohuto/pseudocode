@@ -12,52 +12,52 @@
  *     RtlCopyVolatileMemory
  */
 
-__int64 (*__fastcall AlpcpGetDataFromMessage(__int64 a1, char *a2, char a3))(void)
+__int64 (*__fastcall AlpcpGetDataFromMessage(_KTHREAD *a1, char *a2, char a3))(void)
 {
-  __int64 v3; // rax
-  __int64 v7; // rbx
+  struct _LIST_ENTRY *Blink; // rax
+  _XSAVE_FORMAT *StateSaveArea; // rbx
   size_t v8; // rbx
-  size_t v9; // rdi
-  volatile void *v10; // rdx
+  size_t Teb_low; // rdi
+  volatile void *p_DueTime; // rdx
   char *v11; // rcx
 
-  v3 = *(_QWORD *)(a1 + 176);
-  if ( v3 && (char *)(v3 & 0xFFFFFFFFFFFFFFFEuLL) != a2 )
+  Blink = a1->ApcState.ApcListHead[1].Blink;
+  if ( Blink && (char *)((unsigned __int64)Blink & 0xFFFFFFFFFFFFFFFEuLL) != a2 )
   {
-    return AlpcpGetDataFromUserVaSafe(a1, a2, a3);
+    return AlpcpGetDataFromUserVaSafe((__int64)a1, a2, a3);
   }
-  v7 = *(_QWORD *)(a1 + 96);
-  if ( v7 )
+  StateSaveArea = a1->StateSaveArea;
+  if ( StateSaveArea )
   {
-    v8 = *(_QWORD *)(v7 + 32) - 40LL;
+    v8 = StateSaveArea->FloatRegisters[0].Low - 40;
   }
   else
   {
     v8 = 512LL;
   }
-  v9 = *(unsigned __int16 *)(a1 + 240);
-  v10 = (volatile void *)(a1 + 280);
+  Teb_low = LOWORD(a1->Teb);
+  p_DueTime = &a1->Timer.DueTime;
   v11 = a2;
-  if ( v9 > v8 )
+  if ( Teb_low > v8 )
   {
     if ( a3 )
     {
-      RtlCopyToUser(a2, v10, v8);
+      RtlCopyToUser(a2, p_DueTime, v8);
     }
     else
     {
-      RtlCopyVolatileMemory(a2, v10, v8);
+      RtlCopyVolatileMemory(a2, p_DueTime, v8);
     }
-    v10 = *(volatile void **)(a1 + 224);
+    p_DueTime = a1->WaitListEntry.Blink;
     v11 = &a2[v8];
-    v9 -= v8;
+    Teb_low -= v8;
   }
   if ( a3 )
   {
-    return (__int64 (*)(void))RtlCopyToUser(v11, v10, v9);
+    return (__int64 (*)(void))RtlCopyToUser(v11, p_DueTime, Teb_low);
   }
   else
   {
-    return (__int64 (*)(void))RtlCopyVolatileMemory(v11, v10, v9);
+    return (__int64 (*)(void))RtlCopyVolatileMemory(v11, p_DueTime, Teb_low);
   }
 }

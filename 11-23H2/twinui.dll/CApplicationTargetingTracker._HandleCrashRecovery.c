@@ -74,7 +74,7 @@ void __fastcall CApplicationTargetingTracker::_HandleCrashRecovery(CApplicationT
   AcquireSRWLockExclusive((PSRWLOCK)this + 20);
   v10[0] = (RTL_SRWLOCK *)((char *)this + 160);
   *((_DWORD *)this + 42) = v1;
-  Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=((__int64 *)this + 22, &v14);
+  Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=((IUnknown *)this + 22, &v14);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v10);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v12);
   Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)&ppvOut);

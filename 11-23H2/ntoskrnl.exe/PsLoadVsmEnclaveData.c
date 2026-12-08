@@ -20,7 +20,7 @@ __int64 __fastcall PsLoadVsmEnclaveData(_QWORD *a1, unsigned __int64 a2, unsigne
   PVOID Pool2; // rsi
   int v12; // eax
   unsigned int v13; // r15d
-  volatile signed __int64 *v14; // rbp
+  _EX_RUNDOWN_REF *v14; // rbp
   struct _KTHREAD *CurrentThread; // rcx
   unsigned __int64 *v16; // r13
   _QWORD *v17; // r14
@@ -52,7 +52,7 @@ __int64 __fastcall PsLoadVsmEnclaveData(_QWORD *a1, unsigned __int64 a2, unsigne
     ExFreePoolWithTag(Pool2, 0);
     return v13;
   }
-  v14 = a1 + 14;
+  v14 = (_EX_RUNDOWN_REF *)(a1 + 14);
   *((_DWORD *)Pool2 + 8) = v19;
   *((_QWORD *)Pool2 + 3) = a2;
   *((_DWORD *)Pool2 + 9) = 0;
@@ -83,7 +83,7 @@ LABEL_15:
   v5 = 1;
 LABEL_11:
   RtlAvlInsertNodeEx(v16, (unsigned __int64)v17, v5, (unsigned __int64)Pool2);
-  if ( (_InterlockedExchangeAdd64(v14, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v14, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v14);
   }

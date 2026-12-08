@@ -9,15 +9,15 @@
  *     PromoteNode
  */
 
-__int64 __fastcall RebalanceNode(__int64 a1)
+__int64 __fastcall RebalanceNode(_RTL_BALANCED_LINKS *a1)
 {
-  int v1; // r9d
-  __int64 v2; // r10
+  int Balance; // r9d
+  _RTL_BALANCED_LINKS *RightChild; // r10
   __int64 v3; // r10
   __int64 v4; // r11
   __int64 result; // rax
   int v6; // edi
-  __int64 v7; // rbx
+  _RTL_BALANCED_LINKS *LeftChild; // rbx
   __int64 **v8; // rcx
   char v9; // r9
   __int64 v10; // r10
@@ -25,49 +25,49 @@ __int64 __fastcall RebalanceNode(__int64 a1)
   char v12; // r9
   __int64 v13; // r10
 
-  v1 = *(char *)(a1 + 24);
-  if ( *(_BYTE *)(a1 + 24) == 1 )
+  Balance = a1->Balance;
+  if ( a1->Balance == 1 )
   {
-    v2 = *(_QWORD *)(a1 + 16);
+    RightChild = a1->RightChild;
   }
   else
   {
-    v2 = *(_QWORD *)(a1 + 8);
+    RightChild = a1->LeftChild;
   }
-  if ( *(_BYTE *)(v2 + 24) == (_BYTE)v1 )
+  if ( RightChild->Balance == (_BYTE)Balance )
   {
-    PromoteNode((__int64 **)v2);
+    PromoteNode((__int64 **)RightChild);
     *(_BYTE *)(v3 + 24) = 0;
     *(_BYTE *)(v4 + 24) = 0;
     return 0LL;
   }
-  v6 = -v1;
-  if ( *(char *)(v2 + 24) == -v1 )
+  v6 = -Balance;
+  if ( RightChild->Balance == -Balance )
   {
-    if ( (_BYTE)v1 == 1 )
+    if ( (_BYTE)Balance == 1 )
     {
-      v7 = *(_QWORD *)(v2 + 8);
+      LeftChild = RightChild->LeftChild;
     }
     else
     {
-      v7 = *(_QWORD *)(v2 + 16);
+      LeftChild = RightChild->RightChild;
     }
-    PromoteNode((__int64 **)v7);
+    PromoteNode((__int64 **)LeftChild);
     PromoteNode(v8);
     *(_BYTE *)(v11 + 24) = 0;
     *(_BYTE *)(v10 + 24) = 0;
-    if ( *(_BYTE *)(v7 + 24) == v9 )
+    if ( LeftChild->Balance == v9 )
     {
       *(_BYTE *)(v11 + 24) = -v9;
     }
-    else if ( *(char *)(v7 + 24) == v6 )
+    else if ( LeftChild->Balance == v6 )
     {
       *(_BYTE *)(v10 + 24) = v9;
     }
-    *(_BYTE *)(v7 + 24) = 0;
+    LeftChild->Balance = 0;
     return 0LL;
   }
-  PromoteNode((__int64 **)v2);
+  PromoteNode((__int64 **)RightChild);
   result = 1LL;
   *(_BYTE *)(v13 + 24) = -v12;
   return result;

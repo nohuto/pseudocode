@@ -31,11 +31,11 @@ int __fastcall PnpiBiosAddressQuadToIoDescriptor(
   const void **v13; // rdi
   _IO_RESOURCE_DESCRIPTOR *v14; // rdi
   __int64 v15; // rax
-  __int64 v16; // r9
+  ULONGLONG v16; // r9
   ULONG_PTR v17; // r8
   ULONGLONG v18; // r13
   ULONGLONG v19; // rdx
-  __int64 v20; // r15
+  ULONGLONG v20; // r15
   unsigned __int8 v21; // cl
   ULONG_PTR v22; // r13
   ULONGLONG v23; // rax
@@ -248,7 +248,7 @@ int __fastcall PnpiBiosAddressQuadToIoDescriptor(
       }
       *(_DWORD *)(v7 + 8) = Type;
       *(_QWORD *)(v7 + 12) = v20;
-      PnpiBiosAddressHandleMemoryFlags((__int64)BugCheckParameter2, (__int64)v14);
+      PnpiBiosAddressHandleMemoryFlags((__int64)BugCheckParameter2, v14);
     }
     v25 = PnpiBiosAddressHandleGlobalFlags((__int64)BugCheckParameter2, v31, v32, v14);
     if ( v25 < 0 )

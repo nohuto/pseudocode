@@ -15,7 +15,7 @@ __int64 __fastcall MiReplenishCombineResources(__int64 *a1)
   __int64 *v4; // r10
   __int64 SlabPage; // rax
   _QWORD *v6; // rax
-  unsigned __int64 v7; // rbx
+  __int64 v7; // rbx
   __int64 v8; // rdx
 
   v2 = *a1;

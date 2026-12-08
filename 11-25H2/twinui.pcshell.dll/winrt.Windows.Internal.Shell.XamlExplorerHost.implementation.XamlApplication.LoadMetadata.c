@@ -35,7 +35,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   signed int v8; // [rsp+30h] [rbp-69h] BYREF
   IID rclsid; // [rsp+38h] [rbp-61h] BYREF
   __int64 v10; // [rsp+50h] [rbp-49h] BYREF
-  __int64 (__fastcall *v11)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *); // [rsp+58h] [rbp-41h] BYREF
+  const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *(__fastcall *v11)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *, __int64 *); // [rsp+58h] [rbp-41h] BYREF
   __int64 v12; // [rsp+60h] [rbp-39h] BYREF
   unsigned int pExceptionObject; // [rsp+68h] [rbp-31h] BYREF
   __int128 v14; // [rsp+70h] [rbp-29h]
@@ -110,7 +110,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   winrt::impl::as<winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider,IObjMgr,0>(
     &rclsid,
     (__int64 (__fastcall ***)(_QWORD, __int64 *, _QWORD **))v6);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 8, (__int64 *)&rclsid);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 8, (__int64 *)&rclsid);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&rclsid);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);

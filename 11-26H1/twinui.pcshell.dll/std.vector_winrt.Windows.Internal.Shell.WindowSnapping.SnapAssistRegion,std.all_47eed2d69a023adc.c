@@ -9,7 +9,7 @@
 
 _QWORD *__fastcall std::vector<winrt::Windows::Internal::Shell::WindowSnapping::SnapAssistRegion>::erase(
         __int64 a1,
-        _QWORD *a2,
+        tagRECT *a2,
         __int64 a3)
 {
   _QWORD *result; // rax
@@ -19,7 +19,7 @@ _QWORD *__fastcall std::vector<winrt::Windows::Internal::Shell::WindowSnapping::
     *(_QWORD *)(a1 + 8),
     (void *)a3);
   *(_QWORD *)(a1 + 8) -= 32LL;
-  result = a2;
-  *a2 = a3;
+  result = &a2->left;
+  *(_QWORD *)&a2->left = a3;
   return result;
 }

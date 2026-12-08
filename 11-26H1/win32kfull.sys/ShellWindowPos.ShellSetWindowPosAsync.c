@@ -53,7 +53,7 @@ void __fastcall ShellWindowPos::ShellSetWindowPosAsync(
   int v38; // [rsp+A4h] [rbp-5Ch]
   int v39; // [rsp+A8h] [rbp-58h]
   __int64 v40; // [rsp+B0h] [rbp-50h]
-  int v41; // [rsp+B8h] [rbp-48h]
+  __int32 v41; // [rsp+B8h] [rbp-48h]
   struct tagRECT v42; // [rsp+BCh] [rbp-44h]
   __m256i v43; // [rsp+FCh] [rbp-4h]
   int v44; // [rsp+11Ch] [rbp+1Ch]
@@ -206,8 +206,9 @@ LABEL_39:
       v43.m256i_i32[0] |= 2u;
       *(__int64 *)((char *)v43.m256i_i64 + 4) = v37;
       v43.m256i_i32[3] = v38 + v37;
+      v43.m256i_i32[6] = a6;
       v43.m256i_i32[4] = HIDWORD(v37) + v39;
-      *(__int64 *)((char *)&v43.m256i_i64[2] + 4) = __PAIR64__(a6, v41);
+      v43.m256i_i32[5] = v41;
     }
     else
     {

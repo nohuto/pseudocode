@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSharableItemSelec
   struct IShellTaskScheduler *v12; // r9
   struct IDataTransferBroker *v13; // r8
   volatile int *v14; // rdx
-  _DWORD *v15; // rcx
+  GUID *v15; // rcx
   void *v17; // [rsp+50h] [rbp+8h] BYREF
 
   *a1 = 0LL;

@@ -107,20 +107,20 @@ __int64 NtfsLookupRealAllocationInternal(__int64 a1, __int64 a2, char a3, ...)
   __int64 v78; // [rsp+178h] [rbp-58h]
   unsigned __int8 v79; // [rsp+1D8h] [rbp+8h]
   __int64 v81; // [rsp+1F0h] [rbp+20h] BYREF
-  va_list va; // [rsp+1F0h] [rbp+20h]
-  LONGLONG *v83; // [rsp+1F8h] [rbp+28h]
-  LONGLONG *v84; // [rsp+200h] [rbp+30h]
-  __int64 v85; // [rsp+208h] [rbp+38h]
-  PULONG v86; // [rsp+210h] [rbp+40h]
+  LONGLONG *v82; // [rsp+1F8h] [rbp+28h]
+  LONGLONG *v83; // [rsp+200h] [rbp+30h]
+  __int64 v84; // [rsp+208h] [rbp+38h]
+  PULONG v85; // [rsp+210h] [rbp+40h]
   va_list va1; // [rsp+218h] [rbp+48h] BYREF
+  va_list va; // [rsp+1F0h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v81 = va_arg(va1, _QWORD);
+  v82 = va_arg(va1, LONGLONG *);
   v83 = va_arg(va1, LONGLONG *);
-  v84 = va_arg(va1, LONGLONG *);
-  v85 = va_arg(va1, _QWORD);
-  v86 = va_arg(va1, PULONG);
+  v84 = va_arg(va1, _QWORD);
+  v85 = va_arg(va1, PULONG);
   v3 = v81;
   v73 = 0LL;
   *(_OWORD *)Bcb = 0LL;
@@ -133,9 +133,9 @@ __int64 NtfsLookupRealAllocationInternal(__int64 a1, __int64 a2, char a3, ...)
   v61 = v6;
   v7 = 0;
   v52 = 0;
-  v8 = (__int64 *)v85;
-  v9 = v86;
-  v79 = v85 || v86;
+  v8 = (__int64 *)v84;
+  v9 = v85;
+  v79 = v84 || v85;
   v56 = 0;
   v53 = 0;
   v59 = 0LL;
@@ -144,10 +144,10 @@ __int64 NtfsLookupRealAllocationInternal(__int64 a1, __int64 a2, char a3, ...)
   v10 = 0;
   v11 = *(_QWORD *)(a1 + 144);
   v12 = *(_BYTE *)(v11 + 32) == 13 && *(_BYTE *)(v11 + 33) == 1;
-  v13 = v83;
+  v13 = v82;
   while ( 1 )
   {
-    v14 = NtfsLookupNtfsMcbEntryWithSyncFlag(a2 + 400, v3, v13, v84, 0LL, 0LL, v8, v9);
+    v14 = NtfsLookupNtfsMcbEntryWithSyncFlag(a2 + 400, v3, v13, v83, 0LL, 0LL, v8, v9);
     v15 = v14;
     if ( v14
       || (a2 == *(_QWORD *)(v6 + 48) || a2 == *(_QWORD *)(v6 + 208))
@@ -163,7 +163,7 @@ __int64 NtfsLookupRealAllocationInternal(__int64 a1, __int64 a2, char a3, ...)
       }
       else
       {
-        *v84 = 0x7FFFFFFFFFFFFFFFLL - v81;
+        *v83 = 0x7FFFFFFFFFFFFFFFLL - v81;
       }
       return v15;
     }
@@ -202,8 +202,8 @@ __int64 NtfsLookupRealAllocationInternal(__int64 a1, __int64 a2, char a3, ...)
     KeDelayExecutionThread(0, 0, &Interval);
     ++v10;
     v3 = v81;
-    v9 = v86;
-    v8 = (__int64 *)v85;
+    v9 = v85;
+    v8 = (__int64 *)v84;
   }
   if ( *(_WORD *)a2 == 1794 )
   {
@@ -540,14 +540,14 @@ LABEL_76:
   if ( v53 )
   {
     v32 = v59;
-    *v83 = v59;
-    *v84 = v58;
+    *v82 = v59;
+    *v83 = v58;
     v33 = v32 != -1;
   }
   else
   {
-    v34 = v83;
-    if ( NtfsLookupNtfsMcbEntryWithSyncFlag(a2 + 400, v30, v83, v84, 0LL, 0LL, (__int64 *)v85, v86) )
+    v34 = v82;
+    if ( NtfsLookupNtfsMcbEntryWithSyncFlag(a2 + 400, v30, v82, v83, 0LL, 0LL, (__int64 *)v84, v85) )
     {
       v33 = *v34 != -1;
     }
@@ -576,7 +576,7 @@ LABEL_76:
         }
         NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 66771LL);
       }
-      *v84 = v26 - v81;
+      *v83 = v26 - v81;
     }
   }
   if ( v56 && v68 != 0x7FFFFFFFFFFFFFFFLL )

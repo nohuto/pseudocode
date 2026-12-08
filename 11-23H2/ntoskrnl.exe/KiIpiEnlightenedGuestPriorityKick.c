@@ -43,7 +43,7 @@ _UNKNOWN **__fastcall KiIpiEnlightenedGuestPriorityKick(__int64 a1)
         v4 = KiProcessorBlock[v10];
         if ( (struct _KPRCB *)v4 != CurrentPrcb )
         {
-          KiHvEnlightenedGuestPriorityKick((__int64)CurrentPrcb, v4, KiVpThreadSystemWorkPriority);
+          KiHvEnlightenedGuestPriorityKick(CurrentPrcb, v4, KiVpThreadSystemWorkPriority);
         }
       }
     }

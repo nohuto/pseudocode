@@ -28,7 +28,7 @@
 
 __int64 __fastcall bSetDevDragRect(Gre::Base *a1, LONG *a2, const struct _RECTL *a3, char a4)
 {
-  HDEV v4; // rdi
+  char *v4; // rdi
   unsigned int v7; // r13d
   struct Gre::Base::SESSION_GLOBALS *v8; // rbx
   __int64 v9; // r12
@@ -46,7 +46,7 @@ __int64 __fastcall bSetDevDragRect(Gre::Base *a1, LONG *a2, const struct _RECTL 
   struct SPRITE *Sprite; // rax
   bool v23; // r14
   _QWORD **v24; // rbx
-  void *v25; // rax
+  void *v25; // rcx
   Gre::Base *v28; // [rsp+78h] [rbp-88h] BYREF
   __int64 v29; // [rsp+80h] [rbp-80h]
   const struct _RECTL *v30; // [rsp+88h] [rbp-78h]
@@ -58,7 +58,7 @@ __int64 __fastcall bSetDevDragRect(Gre::Base *a1, LONG *a2, const struct _RECTL 
 
   v30 = a3;
   v33 = 0LL;
-  v4 = (HDEV)((char *)a1 + 80);
+  v4 = (char *)a1 + 80;
   v28 = a1;
   v7 = 1;
   v8 = Gre::Base::Globals(a1);
@@ -75,7 +75,7 @@ __int64 __fastcall bSetDevDragRect(Gre::Base *a1, LONG *a2, const struct _RECTL 
   if ( a2 )
   {
     *((_DWORD *)v4 + 277) = v15;
-    v17 = (struct SPRITE **)(v4 + 284);
+    v17 = (struct SPRITE **)(v4 + 1136);
     v18 = 4LL;
     v19 = 1;
     do
@@ -90,7 +90,7 @@ __int64 __fastcall bSetDevDragRect(Gre::Base *a1, LONG *a2, const struct _RECTL 
     }
     while ( v18 );
     v9 = v29;
-    v4 = (HDEV)((char *)a1 + 80);
+    v4 = (char *)a1 + 80;
     if ( v7 )
     {
       *((_DWORD *)a1 + 296) = 1;
@@ -107,7 +107,7 @@ __int64 __fastcall bSetDevDragRect(Gre::Base *a1, LONG *a2, const struct _RECTL 
   }
   if ( !*((_DWORD *)v4 + 276) )
   {
-    v24 = (_QWORD **)(v4 + 284);
+    v24 = (_QWORD **)(v4 + 1136);
     do
     {
       if ( *v24 )

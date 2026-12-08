@@ -17,29 +17,28 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
 {
   volatile signed __int32 **v4; // rax
   __int64 v5; // rbx
-  volatile signed __int32 *v6; // rcx
+  volatile signed __int32 *Ptr; // rcx
   DWORD CurrentThreadId; // eax
   int v8; // esi
-  winrt::Windows::Internal::UI::Themes::implementation::ThemeCoordinator *v10; // [rsp+30h] [rbp-18h] BYREF
-  char v11; // [rsp+38h] [rbp-10h]
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  volatile signed __int32 *v13; // [rsp+50h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+50h] [rbp+8h] BYREF
 
-  v13 = (volatile signed __int32 *)this;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v13);
-  v10 = this;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v10);
-  v11 = a2;
+  v12.Ptr = (ULONGLONG)this;
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v12);
+  v10.Ptr = (ULONGLONG)this;
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v10);
+  LOBYTE(v10.Size) = a2;
   v4 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_a89b23c60a349d7b14f7d2b756a2fd89_____lambda_a89b23c60a349d7b14f7d2b756a2fd89___(
-         &v13,
+         (volatile signed __int32 **)&v12,
          &v10);
   v5 = (__int64)*v4;
   *v4 = 0LL;
-  v6 = v13;
-  if ( v13 )
+  Ptr = (volatile signed __int32 *)v12.Ptr;
+  if ( v12.Ptr )
   {
-    v13 = 0LL;
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Windows::Internal::IComPoolTask>::Release(v6);
+    v12.Ptr = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Windows::Internal::IComPoolTask>::Release(Ptr);
   }
   CurrentThreadId = GetCurrentThreadId();
   v8 = SHTaskPoolQueueTask(1LL, 0LL, CurrentThreadId, 0LL, v5, 0LL);
@@ -47,9 +46,9 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
   }
-  if ( v10 )
+  if ( v10.Ptr )
   {
-    (*(void (__fastcall **)(winrt::Windows::Internal::UI::Themes::implementation::ThemeCoordinator *))(*(_QWORD *)v10 + 16LL))(v10);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v10.Ptr + 16LL))(v10.Ptr);
   }
   if ( v8 < 0 )
   {

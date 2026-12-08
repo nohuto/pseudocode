@@ -116,7 +116,12 @@ LABEL_10:
   v9 = *((_DWORD *)HeapHandle + 29) | Flags;
   if ( (v9 & 0x61000000) != 0 && (v9 & 0x10000000) == 0 )
   {
-    return RtlDebugSetUserFlagsHeap(HeapHandle, UserFlagsSet);
+    return RtlDebugSetUserFlagsHeap(
+             (PRTL_CRITICAL_SECTION *)HeapHandle,
+             v9,
+             (char *)BaseAddress,
+             UserFlagsReset,
+             UserFlagsSet);
   }
   if ( (*((_BYTE *)HeapHandle + 120) & 1) != 0 )
   {

@@ -9,13 +9,13 @@
  *     StringCchPrintfW
  */
 
-__int64 __fastcall SHGetSetIconFileIndex(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall SHGetSetIconFileIndex(LPSHFOLDERCUSTOMSETTINGS a1, __int64 a2, __int64 a3)
 {
   int v3; // r14d
   unsigned int v6; // esi
   unsigned int v7; // eax
   __int64 v8; // r8
-  WCHAR *v9; // rcx
+  WCHAR *pszIconFile; // rcx
   int v10; // eax
   __int64 v11; // r8
   __int64 v12; // r8
@@ -31,35 +31,35 @@ __int64 __fastcall SHGetSetIconFileIndex(__int64 a1, __int64 a2, __int64 a3)
 
   v3 = a3;
   v6 = 1;
-  if ( (*(_BYTE *)(a1 + 4) & 0x10) != 0 )
+  if ( (a1->dwMask & 0x10) != 0 )
   {
     if ( (_DWORD)a3 == 1 )
     {
-      v7 = SHGetSetFolderSettingPath(a2, 1, a3, (__int64)L"IconResource", 0, *(WCHAR **)(a1 + 72), *(_DWORD *)(a1 + 80));
-      v9 = *(WCHAR **)(a1 + 72);
+      v7 = SHGetSetFolderSettingPath(a2, 1, a3, (__int64)L"IconResource", 0, a1->pszIconFile, a1->cchIconFile);
+      pszIconFile = a1->pszIconFile;
       v6 = v7;
       if ( !v7 )
       {
-        v10 = PathParseIconLocationW(v9);
+        v10 = PathParseIconLocationW(pszIconFile);
 LABEL_8:
-        *(_DWORD *)(a1 + 84) = v10;
+        a1->iIconIndex = v10;
         return v6;
       }
-      v6 = SHGetSetFolderSettingPath(a2, 1, v8, (__int64)L"IconFile", 0, v9, *(_DWORD *)(a1 + 80));
+      v6 = SHGetSetFolderSettingPath(a2, 1, v8, (__int64)L"IconFile", 0, pszIconFile, a1->cchIconFile);
       if ( !v6 )
       {
         LODWORD(v18) = 16;
         v6 = SHGetSetFolderSetting(a2, 1, v11, (__int64)L"IconIndex", 0, v21, v18);
         if ( v6 )
         {
-          *(_DWORD *)(a1 + 84) = 0;
+          a1->iIconIndex = 0;
           return v6;
         }
         v10 = _o__wtoi((__int64)v21);
         goto LABEL_8;
       }
     }
-    else if ( *(_QWORD *)(a1 + 72) )
+    else if ( a1->pszIconFile )
     {
       v6 = StringCchPrintfW(pszDest, 0x104uLL, L"%s,%d");
       if ( !v6 )

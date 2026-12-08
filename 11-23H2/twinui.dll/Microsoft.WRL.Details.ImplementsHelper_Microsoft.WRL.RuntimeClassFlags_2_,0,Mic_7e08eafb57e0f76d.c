@@ -13,7 +13,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _QWORD *a3)
 {
   unsigned int CanCastTo; // ecx
-  _DWORD *v4; // r9
+  GUID *v4; // r9
   BOOL IsEqualGUID; // eax
   _QWORD *v6; // r8
   __int64 v7; // r10

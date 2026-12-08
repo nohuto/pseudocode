@@ -43,17 +43,17 @@ __int64 RIMGetDeviceButtons(__int64 a1, __int64 a2, _HIDP_PREPARSED_DATA *a3, ..
   int v33; // [rsp+44h] [rbp-Ch]
   unsigned int ButtonCapsLength; // [rsp+98h] [rbp+48h] BYREF
   __int64 v35; // [rsp+A8h] [rbp+58h]
-  va_list va; // [rsp+A8h] [rbp+58h]
-  __int64 v37; // [rsp+B0h] [rbp+60h] BYREF
-  va_list va1; // [rsp+B0h] [rbp+60h]
+  __int64 v36; // [rsp+B0h] [rbp+60h] BYREF
   va_list va2; // [rsp+B8h] [rbp+68h] BYREF
+  va_list va; // [rsp+A8h] [rbp+58h]
+  va_list va1; // [rsp+B0h] [rbp+60h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v35 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v37 = va_arg(va2, _QWORD);
+  v36 = va_arg(va2, _QWORD);
   v3 = *(unsigned __int16 *)(v35 + 46);
   v5 = *(_WORD *)(a2 + 792);
   v8 = 0;
@@ -62,7 +62,7 @@ __int64 RIMGetDeviceButtons(__int64 a1, __int64 a2, _HIDP_PREPARSED_DATA *a3, ..
   v33 = 0;
   if ( *(_DWORD *)(a2 + 1056) )
   {
-    LODWORD(v37) = 0x20000;
+    LODWORD(v36) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2959);
     v3 = ButtonCapsLength;
   }
@@ -81,7 +81,7 @@ LABEL_43:
       v11 = ButtonCapsLength;
       if ( !ButtonCapsLength )
       {
-        LODWORD(v37) = 0x20000;
+        LODWORD(v36) = 0x20000;
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2978);
         v11 = ButtonCapsLength;
       }
@@ -130,11 +130,11 @@ LABEL_43:
         }
         if ( *(_DWORD *)(a2 + 24) == 7 )
         {
-          LOWORD(v37) = *(_WORD *)(v35 + 46);
+          LOWORD(v36) = *(_WORD *)(v35 + 46);
           SpecificButtonCaps = HidP_GetSpecificButtonCaps(HidP_Input, 0, 0, 0, ButtonCaps, (PUSHORT)va1, a3);
           if ( SpecificButtonCaps >= 0 )
           {
-            SpecificButtonCaps = RIMValidatePTPButtons((__int64)ButtonCaps, (unsigned __int16)v37);
+            SpecificButtonCaps = RIMValidatePTPButtons(ButtonCaps, (unsigned __int16)v36);
           }
         }
         goto LABEL_42;
@@ -169,7 +169,7 @@ LABEL_43:
         }
         if ( *(_DWORD *)(a2 + 1052) > ButtonCapsLength )
         {
-          LODWORD(v37) = 0x20000;
+          LODWORD(v36) = 0x20000;
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3018);
         }
         if ( v33 )

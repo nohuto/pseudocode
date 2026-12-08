@@ -21,7 +21,7 @@ __int64 __fastcall DxgkpExpandStackAndCreateStandardAllocation(
   v9[1] = a2;
   v9[2] = a3;
   v10 = 0LL;
-  v6 = KeExpandKernelStackAndCalloutEx(CreateStandardAllocCallout, v9, 0x6000uLL, 1u, 0LL);
+  v6 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)CreateStandardAllocCallout, v9, 0x6000uLL, 1u, 0LL);
   if ( v6 >= 0 )
   {
     return (unsigned int)v10;

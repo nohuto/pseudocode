@@ -62,7 +62,7 @@ __int64 __fastcall CSuperWetInkManager::TryDrawSuperWetLocal(
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x80000) != 0 )
     {
       McTemplateU0t_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_COMPUTESCRIBBLE_INCOMPATIBLE,
         20LL);
     }
@@ -128,7 +128,7 @@ __int64 __fastcall CSuperWetInkManager::TryDrawSuperWetLocal(
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x80000) != 0 )
       {
         McTemplateU0t_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_COMPUTESCRIBBLE_INCOMPATIBLE,
           19LL);
       }

@@ -88,12 +88,7 @@ LABEL_14:
 LABEL_13:
     ++*(_DWORD *)(Kid + 8);
     v7 = (ITEMIDLIST *)((char *)v7 + v7->mkid.cb);
-    inited = CIDLNode::GetNode(
-               (CIDLNode *)(Kid + 8),
-               a2,
-               (const struct _ITEMIDLIST_RELATIVE *)v7,
-               (struct CIDLNode **)a4,
-               a5);
+    inited = CIDLNode::GetNode((CIDLNode **)(Kid + 8), a2, v7, a4, a5);
     goto LABEL_14;
   }
 LABEL_16:

@@ -12,10 +12,13 @@
  *     InlineIsEqualGUID
  */
 
-__int64 __fastcall CImmersiveWindowFactory::QueryInterface(CImmersiveWindowFactory *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CImmersiveWindowFactory::QueryInterface(
+        CImmersiveWindowFactory *this,
+        const struct _GUID *a2,
+        void **a3)
 {
   _DWORD *v6; // rcx
-  _QWORD *v7; // r8
+  CImmersiveWindowFactory **v7; // r8
   int CanCastTo; // eax
   unsigned int v9; // ebx
 
@@ -29,7 +32,7 @@ __int64 __fastcall CImmersiveWindowFactory::QueryInterface(CImmersiveWindowFacto
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::UI::Core::ICoreWindowFactory,Microsoft::WRL::CloakedIid<CWrlLightweightHandlerServer>,Microsoft::WRL::CloakedIid<IConfigureWindowFactory>,Microsoft::WRL::CloakedIid<ICoreWindowFactoryPriv>>::CanCastTo(
                 (__int64)this,
-                a2,
+                (struct _GUID *)a2,
                 v7);
   v9 = -2147467262;
   if ( CanCastTo != -2147467262 )
@@ -40,7 +43,7 @@ __int64 __fastcall CImmersiveWindowFactory::QueryInterface(CImmersiveWindowFacto
       return v9;
     }
 LABEL_8:
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
     return v9;
   }
   if ( InlineIsEqualGUID(a2, &_uuidof__AUIWeakReferenceSource_Details_Platform__) )

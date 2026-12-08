@@ -1992,7 +1992,7 @@ LABEL_125:
            &ObjectAttributes,
            0LL,
            0LL,
-           DXGADAPTER::PowerRuntimeComponentIdleStateCallbackThread,
+           (PKSTART_ROUTINE)DXGADAPTER::PowerRuntimeComponentIdleStateCallbackThread,
            this);
   v6 = v173;
   if ( v173 >= 0 )

@@ -11,7 +11,7 @@
  *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
  */
 
-__int64 __fastcall Composition::GetDeviceForMonitor(Composition *a1, HMONITOR a2, _QWORD *a3)
+__int64 __fastcall Composition::GetDeviceForMonitor(Composition *a1, HMONITOR a2, _RTL_CRITICAL_SECTION *a3)
 {
   int v5; // eax
   unsigned int v6; // ebx
@@ -32,7 +32,7 @@ __int64 __fastcall Composition::GetDeviceForMonitor(Composition *a1, HMONITOR a2
     {
       std::_Ref_count_base::_Decref(v10);
     }
-    if ( *a3 )
+    if ( a3->DebugInfo )
     {
       return 0LL;
     }

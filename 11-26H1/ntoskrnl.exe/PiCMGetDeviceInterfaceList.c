@@ -70,7 +70,7 @@ __int64 __fastcall PiCMGetDeviceInterfaceList(
     goto LABEL_9;
   }
   DeviceInterfaces = IopGetDeviceInterfaces(
-                       (int *)&v23 + 2,
+                       (const GUID *)((char *)&v23 + 8),
                        (const UNICODE_STRING *)((unsigned __int64)&DestinationString & -(__int64)(DestinationString.Length != 0)),
                        (v14 & 0x10000) == 0,
                        1,

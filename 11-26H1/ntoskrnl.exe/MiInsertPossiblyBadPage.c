@@ -22,17 +22,17 @@
 __int64 __fastcall MiInsertPossiblyBadPage(ULONG_PTR a1, unsigned int a2)
 {
   unsigned int v4; // esi
-  __int64 v5; // rbx
+  ULONG_PTR v5; // rbx
   __int64 v6; // r15
   __int64 v7; // rdi
   __int64 v9; // r10
   __int64 v10; // rax
   unsigned __int64 DemandZeroPte; // rax
-  unsigned int v12; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+60h] [rbp+8h] BYREF
 
   v4 = MI_PAGE_TO_FULL_COLOR(a1);
   v5 = 48 * a1 - 0x220000000000LL;
-  v12 = 0;
+  v12.Value = 0;
   v6 = *(_QWORD *)(*((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v5 + 40) >> 43) & 0x3FFLL)) + 16LL);
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
   {

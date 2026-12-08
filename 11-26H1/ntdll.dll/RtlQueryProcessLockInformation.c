@@ -9,11 +9,11 @@
  *     RtlReleaseSRWLockShared
  */
 
-__int64 __fastcall RtlQueryProcessLockInformation(_QWORD *a1)
+__int64 __fastcall RtlQueryProcessLockInformation(PRTL_DEBUG_INFORMATION a1)
 {
   int v2; // edi
   char *DebugInfo; // rax
-  char *v4; // r14
+  _RTL_DEBUG_INFORMATION *v4; // r14
   _QWORD *v5; // r15
   _UNKNOWN **v6; // r12
   _UNKNOWN **v7; // r13
@@ -21,12 +21,12 @@ __int64 __fastcall RtlQueryProcessLockInformation(_QWORD *a1)
   __int16 v9; // dx
   _QWORD *v10; // rdx
   _QWORD *v11; // rdx
-  __int64 v13; // rax
+  SIZE_T OffsetFree; // rax
   bool v14; // [rsp+C8h] [rbp+10h]
 
   v2 = 0;
   DebugInfo = RtlpCommitQueryDebugInfo(a1, 8u);
-  v4 = DebugInfo;
+  v4 = (_RTL_DEBUG_INFORMATION *)DebugInfo;
   if ( !DebugInfo )
   {
     return 3221225495LL;
@@ -77,7 +77,7 @@ __int64 __fastcall RtlQueryProcessLockInformation(_QWORD *a1)
       *((_DWORD *)v8 + 7) = *((_DWORD *)v7 + 9);
       *((_DWORD *)v8 + 8) = *((_DWORD *)v7 + 8);
     }
-    ++*(_DWORD *)v4;
+    ++LODWORD(v4->SectionHandleClient);
     v6 = (_UNKNOWN **)*v6;
     if ( v6 == v5 )
     {
@@ -93,15 +93,15 @@ __int64 __fastcall RtlQueryProcessLockInformation(_QWORD *a1)
   RtlReleaseSRWLockShared(&RtlCriticalSectionLock);
   if ( v2 < 0 )
   {
-    v13 = a1[9];
-    if ( v4 == (char *)a1 + v13 - 8 )
+    OffsetFree = a1->OffsetFree;
+    if ( v4 == (PRTL_DEBUG_INFORMATION)((char *)a1 + OffsetFree - 8) )
     {
-      a1[9] = v13 - 8;
+      a1->OffsetFree = OffsetFree - 8;
     }
   }
   else
   {
-    a1[15] = v4;
+    a1->Locks = (PRTL_PROCESS_LOCKS)v4;
   }
   return (unsigned int)v2;
 }

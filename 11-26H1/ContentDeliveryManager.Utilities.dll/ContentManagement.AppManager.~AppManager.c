@@ -19,7 +19,7 @@ void __fastcall ContentManagement::AppManager::~AppManager(ContentManagement::Ap
     *((_QWORD *)this + 10) = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 9);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)this + 3);
   Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,INotificationActivationCallback>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,INotificationActivationCallback>(
     (__int64)this,
     v3);

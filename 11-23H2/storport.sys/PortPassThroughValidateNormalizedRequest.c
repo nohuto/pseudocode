@@ -6,11 +6,11 @@
  *     <none>
  */
 
-__int64 __fastcall PortPassThroughValidateNormalizedRequest(unsigned __int16 *a1, __int64 a2, char a3)
+__int64 __fastcall PortPassThroughValidateNormalizedRequest(unsigned __int16 *a1, _IRP *a2, char a3)
 {
-  __int64 v4; // rax
-  unsigned __int64 v5; // rbx
-  unsigned __int64 v6; // r11
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  unsigned __int64 Options; // rbx
+  unsigned __int64 Length; // r11
   int v7; // eax
   unsigned __int64 v8; // rdx
   unsigned int v9; // r8d
@@ -22,9 +22,9 @@ __int64 __fastcall PortPassThroughValidateNormalizedRequest(unsigned __int16 *a1
   __int64 v15; // rax
   __int64 v16; // rax
 
-  v4 = *(_QWORD *)(a2 + 184);
-  v5 = *(unsigned int *)(v4 + 16);
-  v6 = *(unsigned int *)(v4 + 8);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  Length = CurrentStackLocation->Parameters.Read.Length;
   if ( *((_BYTE *)a1 + 6) > 0x10u )
   {
     return 3221225485LL;
@@ -53,7 +53,7 @@ __int64 __fastcall PortPassThroughValidateNormalizedRequest(unsigned __int16 *a1
         }
       }
     }
-    if ( (unsigned int)v8 > (unsigned int)v6 || v9 > (unsigned int)v6 )
+    if ( (unsigned int)v8 > (unsigned int)Length || v9 > (unsigned int)Length )
     {
       return 3221225485LL;
     }
@@ -78,7 +78,7 @@ __int64 __fastcall PortPassThroughValidateNormalizedRequest(unsigned __int16 *a1
       goto LABEL_33;
     }
     v15 = *((unsigned int *)a1 + 3);
-    if ( (_DWORD)v15 && (v13 > v5 || v13 + v15 > v5) )
+    if ( (_DWORD)v15 && (v13 > Options || v13 + v15 > Options) )
     {
       return 3221225485LL;
     }
@@ -88,7 +88,7 @@ LABEL_33:
       v16 = *((unsigned int *)a1 + 3);
       if ( (_DWORD)v16 )
       {
-        if ( v13 > v6 || v13 + v16 > v6 )
+        if ( v13 > Length || v13 + v16 > Length )
         {
           return 3221225485LL;
         }

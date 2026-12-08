@@ -24,11 +24,11 @@ __int64 __fastcall DxgkpPopulateFile(const WCHAR *a1, _WORD *a2, int a3)
   char *v10; // rax
   unsigned __int64 v11; // r12
   bool v12; // si
-  const wchar_t *v13; // rbx
+  _WORD *v13; // rbx
   int FileVersion; // eax
   const WCHAR *v15; // rbx
   int v16; // eax
-  NTSTATUS v17; // eax
+  int v17; // eax
   HANDLE FileHandle; // [rsp+58h] [rbp-69h] BYREF
   union _LARGE_INTEGER v20; // [rsp+60h] [rbp-61h] BYREF
   union _LARGE_INTEGER v21; // [rsp+68h] [rbp-59h] BYREF

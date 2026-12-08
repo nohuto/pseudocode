@@ -338,7 +338,7 @@ LABEL_46:
               (_LIST_ENTRY *)a1,
               v34,
               v33,
-              (__int64)(Scb + 132),
+              (const UNICODE_STRING *)(Scb + 132),
               0LL,
               0,
               0LL,

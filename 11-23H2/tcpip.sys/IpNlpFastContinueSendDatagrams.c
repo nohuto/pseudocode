@@ -73,7 +73,7 @@ void __fastcall IpNlpFastContinueSendDatagrams(
   void (__fastcall *v56)(__int64, char, PNET_BUFFER_LIST *, char); // rax
   __int64 v57; // rbx
   __int64 v58; // r8
-  PNET_BUFFER_LIST v59; // rsi
+  _NET_BUFFER_LIST *v59; // rsi
   unsigned int v60; // r8d
   unsigned int v61; // eax
   unsigned int v62; // ecx
@@ -87,7 +87,7 @@ void __fastcall IpNlpFastContinueSendDatagrams(
   int v70; // edx
   int v71; // edx
   __int64 BugCheckOnFailure; // [rsp+20h] [rbp-128h]
-  ULONG v73; // [rsp+80h] [rbp-C8h]
+  int v73; // [rsp+80h] [rbp-C8h]
   ULONG v74; // [rsp+84h] [rbp-C4h]
   PNET_BUFFER_LIST NetBufferLists[2]; // [rsp+88h] [rbp-C0h] BYREF
   unsigned int LockArray_high; // [rsp+98h] [rbp-B0h]
@@ -337,7 +337,7 @@ LABEL_6:
               (HIDWORD(FirstNetBuffer->ProtocolReserved[1]) & 0x10) != 0,
               v31,
               v37,
-              (__int64)v17,
+              v17,
               (__int64)(v38 + 14));
             v44 = v88;
             v13 = a3;
@@ -438,7 +438,7 @@ LABEL_6:
             do
             {
               NetioEtwTraceNblOobInfo(v59, 0LL, v58);
-              v59 = (PNET_BUFFER_LIST)v59->Link.Alignment;
+              v59 = (_NET_BUFFER_LIST *)v59->Link.Alignment;
             }
             while ( v59 );
             v59 = NetBufferLists[0];

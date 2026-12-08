@@ -30,7 +30,7 @@ __int64 __fastcall RtlAddAtomToAtomTableEx(_RTL_SRWLOCK *a1, WCHAR *a2, _WORD *a
   unsigned int IntegerAtom; // [rsp+A8h] [rbp+20h] BYREF
 
   IntegerAtom = a4;
-  if ( RtlpLockAtomTable((__int64)a1) )
+  if ( RtlpLockAtomTable(a1) )
   {
     if ( RtlGetIntegerAtom(a2, (PUSHORT)&IntegerAtom) )
     {

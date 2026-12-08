@@ -96,14 +96,14 @@ __int64 __fastcall CApplicationManager::OnStreamStarted(
   v59 = this;
   v6 = g_ApplicationManager;
   v45 = a2[28];
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v7 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a4 + 48LL))(a4);
     v8 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a4 + 56LL))(a4);
     v9 = StreamTypeToString(v8);
-    WPP_SF_dSd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, v10, *((_DWORD *)v60 + 40), v9, v7);
+    WPP_SF_dSd(WPP_GLOBAL_Control->Logger, 0xAu, v10, *((_DWORD *)v60 + 40), v9, v7);
   }
   v11 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a4 + 48LL))(a4);
   v12 = v60;
@@ -177,12 +177,12 @@ __int64 __fastcall CApplicationManager::OnStreamStarted(
   }
   v22 = v20[88];
   if ( (_DWORD)v21 != (_DWORD)v22
-    && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_dSS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       (__int64)off_1800567C8[v22],
       (__int64)WPP_GLOBAL_Control,
       v20[40],

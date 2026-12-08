@@ -114,6 +114,6 @@ __int64 __fastcall IoConfigureCrashDump(__int64 a1, __int64 a2, __int64 a3, stru
   {
     v6 = -1073741823;
   }
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   return (unsigned int)v6;
 }

@@ -15,7 +15,7 @@ void __fastcall SnapLayoutHelpers::InitializeSnapQuadrantsPolicy(SnapLayoutHelpe
 {
   char v1; // di
   __int64 v2; // [rsp+50h] [rbp+18h] BYREF
-  __int64 v3; // [rsp+58h] [rbp+20h] BYREF
+  struct IUnknown v3; // [rsp+58h] [rbp+20h] BYREF
   __int64 v4; // [rsp+60h] [rbp+28h] BYREF
   __int64 *v5; // [rsp+68h] [rbp+30h] BYREF
 
@@ -46,15 +46,15 @@ void __fastcall SnapLayoutHelpers::InitializeSnapQuadrantsPolicy(SnapLayoutHelpe
   winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
     &v4,
     &v3);
-  if ( !v3
+  if ( !v3.lpVtbl
     || (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v3) != 1 )
   {
     v1 = 0;
   }
   byte_18095C1A4 = v1;
-  if ( v3 )
+  if ( v3.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v3);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v3);
   }
   if ( v4 )
   {

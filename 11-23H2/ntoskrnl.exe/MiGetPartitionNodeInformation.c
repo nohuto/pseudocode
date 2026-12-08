@@ -78,7 +78,7 @@ void __fastcall MiGetPartitionNodeInformation(__int64 a1, unsigned int a2, _QWOR
     v10 = KeGetCurrentThread();
     _disable();
     AbEntrySummary = v10->AbEntrySummary;
-    if ( v10->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, (__int64)v10)) != 0 )
+    if ( v10->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, v10)) != 0 )
     {
       _BitScanForward(&v12, AbEntrySummary);
       v43 = v12;
@@ -210,7 +210,7 @@ void __fastcall MiGetPartitionNodeInformation(__int64 a1, unsigned int a2, _QWOR
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v5 + 216), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v5 + 216));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v5 + 216));
     }
     KeAbPostRelease(v5 + 216);
     v40 = CurrentThread->SpecialApcDisable++ == -1;

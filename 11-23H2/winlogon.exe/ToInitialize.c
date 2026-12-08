@@ -9,7 +9,7 @@
 ULONG ToInitialize(void)
 {
   int v0; // ebx
-  CUser *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   unsigned __int16 v3; // dx
   ULONG TimerId; // [rsp+30h] [rbp+8h] BYREF
 
@@ -24,13 +24,13 @@ ULONG ToInitialize(void)
   if ( v0 < 0 )
   {
     v2 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x400) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x400) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v3 = 12;
 LABEL_9:
-      WPP_SF_D(*((_QWORD *)v2 + 2), v3, (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids, v0);
+      WPP_SF_D(v2->Logger, v3, (__int64)&WPP_812858bdd0eb3b1aff99a990e41b51f7_Traceguids, v0);
     }
   }
   else
@@ -39,9 +39,9 @@ LABEL_9:
     if ( v0 < 0 )
     {
       v2 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x400) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x400) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v3 = 13;
         goto LABEL_9;

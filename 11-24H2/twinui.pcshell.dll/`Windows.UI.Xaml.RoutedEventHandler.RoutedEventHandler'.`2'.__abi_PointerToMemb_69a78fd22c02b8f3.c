@@ -18,43 +18,43 @@ void __fastcall `Windows::UI::Xaml::RoutedEventHandler::RoutedEventHandler'::`2'
 {
   __int64 v6; // rcx
   int v7; // eax
-  CWin32ApplicationView *v8; // rbx
+  struct IUnknown *v8; // rbx
   CWin32ApplicationView *v9; // rdi
   __int64 Exception; // rax
   int v11; // eax
   CWin32ApplicationView *v12; // rbx
-  __int64 v13; // [rsp+20h] [rbp-10h]
-  CWin32ApplicationView *pExceptionObject; // [rsp+60h] [rbp+30h] BYREF
-  CWin32ApplicationView *v15; // [rsp+78h] [rbp+48h]
+  struct IUnknown *v13; // [rsp+20h] [rbp-10h]
+  struct IUnknown *pExceptionObject; // [rsp+60h] [rbp+30h] BYREF
+  void *v15; // [rsp+78h] [rbp+48h]
 
   v6 = *(_QWORD *)(a1 + 8);
   pExceptionObject = 0LL;
-  v7 = (*(__int64 (__fastcall **)(__int64, const struct _GUID *, CWin32ApplicationView **))(*(_QWORD *)v6 + 24LL))(
+  v7 = (*(__int64 (__fastcall **)(__int64, const struct _GUID *, struct IUnknown **))(*(_QWORD *)v6 + 24LL))(
          v6,
          &_uuidof__AUIXamlSwitcherWindowInteractionEvents__,
          &pExceptionObject);
   __abi_ThrowIfFailed(v7);
-  v8 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)pExceptionObject);
-  __abi_winrt_ptr_dtor(pExceptionObject);
+  v8 = (struct IUnknown *)__abi_winrt_ptr_ctor(pExceptionObject);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)pExceptionObject);
   v15 = v8;
-  v9 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v8);
+  v9 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v8);
   v15 = v9;
-  __abi_winrt_ptr_dtor(v8);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v8);
   if ( !v9 )
   {
     Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    v13 = Platform::DisconnectedException::DisconnectedException(Exception);
-    pExceptionObject = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v13);
+    v13 = (struct IUnknown *)Platform::DisconnectedException::DisconnectedException(Exception);
+    pExceptionObject = (struct IUnknown *)__abi_winrt_ptr_ctor(v13);
     throw (Platform::DisconnectedException **)&pExceptionObject;
   }
   pExceptionObject = 0LL;
-  v11 = (**(__int64 (__fastcall ***)(CWin32ApplicationView *, const struct _GUID *, CWin32ApplicationView **))v9)(
+  v11 = (**(__int64 (__fastcall ***)(CWin32ApplicationView *, const struct _GUID *, struct IUnknown **))v9)(
           v9,
           &_uuidof__AUIXamlSwitcherWindowInteractionEvents__,
           &pExceptionObject);
   __abi_ThrowIfFailed(v11);
-  v12 = pExceptionObject;
-  (*(void (__fastcall **)(CWin32ApplicationView *, __int64, __int64))(a1 + 16))(pExceptionObject, a2, a3);
+  v12 = (CWin32ApplicationView *)pExceptionObject;
+  (*(void (__fastcall **)(struct IUnknown *, __int64, __int64))(a1 + 16))(pExceptionObject, a2, a3);
   __abi_winrt_ptr_dtor(v12);
   __abi_winrt_ptr_dtor(v9);
 }

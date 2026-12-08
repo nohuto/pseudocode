@@ -38,7 +38,7 @@ __int64 __fastcall IopInitializeBuiltinDriver(
         struct _DRIVER_OBJECT **a6)
 {
   void *v6; // r12
-  unsigned __int16 *p_Length; // r13
+  UNICODE_STRING *v9; // r13
   char PreviousMode; // cl
   int inserted; // edi
   struct _DRIVER_OBJECT *v13; // rbx
@@ -48,11 +48,11 @@ __int64 __fastcall IopInitializeBuiltinDriver(
   unsigned __int16 v17; // cx
   _WORD *v18; // rdi
   PDRIVER_EXTENSION DriverExtension; // r15
-  unsigned __int64 v20; // rax
-  _WORD *v21; // rdx
-  _WORD *v22; // rdi
+  unsigned __int64 Length; // rax
+  wchar_t *Buffer; // rdx
+  wchar_t *v22; // rdi
   __int64 v23; // rax
-  _WORD *i; // rdi
+  wchar_t *i; // rdi
   unsigned __int16 v25; // ax
   PVOID v26; // r9
   UNICODE_STRING *p_ServiceKeyName; // r13
@@ -82,7 +82,7 @@ __int64 __fastcall IopInitializeBuiltinDriver(
   v6 = 0LL;
   Handle = 0LL;
   Object = 0LL;
-  p_Length = &a2->Length;
+  v9 = a2;
   v42[1] = 0;
   *a6 = 0LL;
   v46 = 0;
@@ -107,7 +107,7 @@ __int64 __fastcall IopInitializeBuiltinDriver(
     memset(Object, 0, 0x1A0uLL);
     v13->DriverExtension = (PDRIVER_EXTENSION)&v13[1];
     *(_QWORD *)&v13[1].Type = v13;
-    memset64(v13->MajorFunction, (unsigned __int64)&IopInvalidDeviceRequest, 0x1CuLL);
+    memset64(v13->MajorFunction, (unsigned __int64)IopInvalidDeviceRequest, 0x1CuLL);
     *(_DWORD *)&v13->Type = 22020100;
     v13->DriverInit = a3;
     inserted = ObInsertObject(v13, 0LL, 1u, 0, 0LL, &Handle);
@@ -136,19 +136,19 @@ LABEL_14:
             v17 = 0;
           }
           DriverExtension = v13->DriverExtension;
-          if ( p_Length )
+          if ( v9 )
           {
-            v20 = *p_Length;
-            if ( (_WORD)v20 )
+            Length = v9->Length;
+            if ( (_WORD)Length )
             {
-              v21 = (_WORD *)*((_QWORD *)p_Length + 1);
-              v22 = &v21[v20 >> 1];
+              Buffer = v9->Buffer;
+              v22 = &Buffer[Length >> 1];
               v23 = 4LL;
               if ( *(v22 - 1) != 92 )
               {
                 v23 = 2LL;
               }
-              for ( i = &v22[v23 / 0xFFFFFFFFFFFFFFFEuLL]; i != v21; --i )
+              for ( i = &v22[v23 / 0xFFFFFFFFFFFFFFFEuLL]; i != Buffer; --i )
               {
                 if ( *i == 92 )
                 {
@@ -158,7 +158,7 @@ LABEL_14:
                 v17 += 2;
               }
               v25 = v17 + 2;
-              if ( i != v21 )
+              if ( i != Buffer )
               {
                 v25 = v17;
               }
@@ -183,7 +183,7 @@ LABEL_14:
                   NtClose(v39);
                   if ( inserted >= 0 )
                   {
-                    p_Length = &v49->Length;
+                    v9 = v49;
 LABEL_32:
                     if ( (v36 & 1) != 0 )
                     {
@@ -204,9 +204,9 @@ LABEL_32:
                     }
                     else if ( !a4 || !v37 || (inserted = MmReapplyBootPatchImports(*(_QWORD *)(a4 + 48)), inserted >= 0) )
                     {
-                      v32 = ((__int64 (__fastcall *)(struct _DRIVER_OBJECT *, unsigned __int16 *))v13->DriverInit)(
+                      v32 = ((__int64 (__fastcall *)(struct _DRIVER_OBJECT *, UNICODE_STRING *))v13->DriverInit)(
                               v13,
-                              p_Length);
+                              v9);
                       inserted = v32;
                       if ( v32 < 0 )
                       {
@@ -254,7 +254,7 @@ LABEL_32:
               {
                 if ( inserted != -1073741218 )
                 {
-                  PnpDriverLoadingFailed(0LL);
+                  PnpDriverLoadingFailed(0LL, &v13->DriverExtension->ServiceKeyName);
                 }
                 if ( HeadlessGlobals && HeadlessGlobals[1] )
                 {
@@ -265,7 +265,7 @@ LABEL_32:
               }
               else
               {
-                IopReadyDeviceObjects((__int64)v13);
+                IopReadyDeviceObjects(v13);
                 if ( HeadlessGlobals && HeadlessGlobals[1] )
                 {
                   HdlspKernelAddLogEntry(2u, 0LL);

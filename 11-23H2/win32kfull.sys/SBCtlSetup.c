@@ -16,6 +16,6 @@ INT __fastcall SBCtlSetup(__int64 a1)
 
   v2 = *(const struct tagWND **)a1;
   *(_OWORD *)v4 = 0LL;
-  GetRect(v2, (__int64)v4, 17);
+  GetRect(v2, (RECT *)v4, 17);
   return CalcSBStuff2((int *)(a1 + 16), v4, (int *)(a1 + 16), *(_DWORD *)(a1 + 8));
 }

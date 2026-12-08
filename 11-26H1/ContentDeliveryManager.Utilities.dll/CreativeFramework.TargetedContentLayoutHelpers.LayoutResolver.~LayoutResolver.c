@@ -17,7 +17,7 @@ void __fastcall CreativeFramework::TargetedContentLayoutHelpers::LayoutResolver:
   __int64 v4; // rdx
   __int64 v5; // rdx
 
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)this + 11);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)((char *)this + 88));
   v3 = (const void **)*((_QWORD *)this + 8);
   if ( v3 )
   {

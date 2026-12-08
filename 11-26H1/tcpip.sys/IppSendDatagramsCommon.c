@@ -257,8 +257,8 @@ void IppSendDatagramsCommon(char a1, char a2, __int64 a3, __int64 a4, ...)
   __int64 v206; // [rsp+210h] [rbp+110h]
   __int64 v207; // [rsp+218h] [rbp+118h]
   __int64 v208; // [rsp+220h] [rbp+120h] BYREF
-  va_list va; // [rsp+220h] [rbp+120h]
   va_list va1; // [rsp+228h] [rbp+128h] BYREF
+  va_list va; // [rsp+220h] [rbp+120h]
 
   va_start(va1, a4);
   va_start(va, a4);
@@ -1249,10 +1249,10 @@ LABEL_250:
                   NextHopAndSource = IppFindNextHopAndSource(
                                        **(_QWORD **)(v102 + 8),
                                        *(_QWORD *)(v102 + 8),
-                                       *((_QWORD *)v9 + 31),
+                                       *((void **)v9 + 31),
                                        v104,
                                        v102,
-                                       v9 + 216,
+                                       (int **)v9 + 27,
                                        (__int64 *)va,
                                        0LL,
                                        0LL);
@@ -1658,7 +1658,7 @@ LABEL_482:
           {
             goto LABEL_385;
           }
-          IppResolveNeighbor(v144, 0LL, 0LL, 0LL);
+          IppResolveNeighbor(v144, 0LL, 0, 0);
         }
       }
       else

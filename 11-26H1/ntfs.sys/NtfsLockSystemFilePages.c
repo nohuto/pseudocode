@@ -35,7 +35,7 @@ char __fastcall NtfsLockSystemFilePages(__int64 a1, __int64 a2)
   char v24[8]; // [rsp+A0h] [rbp-A8h] BYREF
   __int64 v25; // [rsp+A8h] [rbp-A0h]
   __int64 v26; // [rsp+B0h] [rbp-98h]
-  char *v27; // [rsp+B8h] [rbp-90h]
+  __int64 v27; // [rsp+B8h] [rbp-90h]
   const wchar_t *v28; // [rsp+C0h] [rbp-88h]
   const wchar_t *v29; // [rsp+C8h] [rbp-80h]
   const wchar_t *v30; // [rsp+D0h] [rbp-78h]
@@ -51,7 +51,7 @@ char __fastcall NtfsLockSystemFilePages(__int64 a1, __int64 a2)
   UnicodeString = 0LL;
   v24[0] = 0;
   v4 = (__int64 *)(a2 + 184);
-  v27 = (char *)(a2 + 184);
+  v27 = a2 + 184;
   v5 = *(_QWORD *)(a2 + 184);
   if ( (*(_DWORD *)(v5 + 4) & 0x100) == 0
     || *(__int16 *)(a2 + 460) < 0
@@ -69,14 +69,14 @@ char __fastcall NtfsLockSystemFilePages(__int64 a1, __int64 a2)
   }
   v6 = *(_QWORD *)(a2 + 288);
   *(_QWORD *)(v6 + 48) = NtfsLockFileRange(a1, a2, 0LL, *(_DWORD *)(a2 + 32));
-  NtfsRepairGetVolumeId(a1, *(_QWORD *)(a2 + 192), 0, (__int64)&UnicodeString, v24);
+  NtfsRepairGetVolumeId(a1, *(_QWORD *)(a2 + 192), 0, &UnicodeString, v24);
   v7 = NtfsSystemFileName(*v4);
   v8 = (char *)&NtfsUnknownFile;
   if ( v7 )
   {
     v8 = v7;
   }
-  v27 = v8;
+  v27 = (__int64)v8;
   if ( (Microsoft_Windows_NtfsEnableBits & 0x8000) != 0 )
   {
     v9 = *(_QWORD *)(a2 + 192);
@@ -174,7 +174,7 @@ char __fastcall NtfsLockSystemFilePages(__int64 a1, __int64 a2)
       v28,
       *(_QWORD *)(*v4 + 8),
       *(unsigned __int16 *)v8 >> 1,
-      *((_QWORD *)v27 + 1));
+      *(_QWORD *)(v27 + 8));
   }
   ExReleasePushLockEx(*v4 + 200, 0LL);
   if ( v24[0] )

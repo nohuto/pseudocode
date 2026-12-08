@@ -8,7 +8,7 @@
 
 __int64 __fastcall CDUISizerElement::SetSite(CDUISizerElement *this, struct IUnknown *a2)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
   IUnknown_Set((IUnknown **)this + 1, a2);
   IUnknown_QueryService(
     a2,

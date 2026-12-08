@@ -31,7 +31,7 @@ __int64 __fastcall VirtualDesktopSwitcherController::VirtualDesktopSwitcherContr
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
   }
-  *(_QWORD *)(a1 + 176) = __abi_winrt_ptr_ctor(a3);
+  *(_QWORD *)(a1 + 176) = __abi_winrt_ptr_ctor((struct IUnknown *)a3);
   *(_QWORD *)(a1 + 184) = 0LL;
   *(_QWORD *)(a1 + 192) = 0LL;
   *(_QWORD *)&v7 = 0LL;

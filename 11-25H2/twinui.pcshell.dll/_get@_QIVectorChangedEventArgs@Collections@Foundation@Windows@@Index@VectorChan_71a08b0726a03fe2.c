@@ -12,12 +12,12 @@ __int64 __fastcall _get__QIVectorChangedEventArgs_Collections_Foundation_Windows
         __int64 a1)
 {
   __int64 pExceptionObject; // [rsp+30h] [rbp+8h] BYREF
-  __int64 Exception; // [rsp+38h] [rbp+10h]
+  struct IUnknown *Exception; // [rsp+38h] [rbp+10h]
 
   if ( !*(_DWORD *)(a1 + 40) )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::FailureException::FailureException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::FailureException::FailureException((__int64)Exception);
     pExceptionObject = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::FailureException **)&pExceptionObject;
   }

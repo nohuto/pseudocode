@@ -30,7 +30,7 @@ __int64 __fastcall PopWriteBsdPoInfo(unsigned __int32 BootStatusInformationClass
   __int64 v12; // [rsp+40h] [rbp-89h] BYREF
   __int64 v13; // [rsp+48h] [rbp-81h] BYREF
   _BYTE DataBuffer[64]; // [rsp+50h] [rbp-79h] BYREF
-  _BYTE v15[32]; // [rsp+90h] [rbp-39h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v15[2]; // [rsp+90h] [rbp-39h] BYREF
   LARGE_INTEGER *p_PerformanceCounter; // [rsp+B0h] [rbp-19h]
   int v17; // [rsp+B8h] [rbp-11h]
   int v18; // [rsp+BCh] [rbp-Dh]
@@ -78,7 +78,7 @@ LABEL_4:
   else
   {
     memmove(DataBuffer, v4, v2);
-    PopReleaseRwLock(&PopBsdUpdateLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
     v7 = RtlSetSystemBootStatus((RTL_BSD_ITEM_TYPE)BootStatusInformationClass, DataBuffer, v2);
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopBsdUpdateLock);
     if ( v7 < 0 )
@@ -122,7 +122,13 @@ LABEL_7:
       v12 = v9;
       v11.LowPart = v7;
       v13 = 0x1000000LL;
-      return tlgWriteTransfer_EtwWriteTransfer(&dword_140E07748, &word_14004907E, 0LL, 0LL, 6, v15);
+      LODWORD(result) = tlgWriteTransfer_EtwWriteTransfer(
+                          (__int64)&dword_140E07748,
+                          (unsigned __int8 *)&word_14004907E,
+                          0LL,
+                          0LL,
+                          6u,
+                          v15);
     }
   }
   return result;

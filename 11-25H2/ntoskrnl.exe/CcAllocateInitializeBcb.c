@@ -17,7 +17,7 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
 {
   _QWORD *result; // rax
   _QWORD *v9; // rsi
-  _QWORD *v10; // rcx
+  _ERESOURCE *v10; // rcx
   __int64 v11; // rax
   signed __int64 *v12; // rbx
   __int64 *v13; // rax
@@ -33,7 +33,7 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
   if ( result )
   {
     *(_WORD *)result = 765;
-    v10 = result + 9;
+    v10 = (_ERESOURCE *)(result + 9);
     result[1] = *a3;
     *((_DWORD *)result + 1) = *a4;
     v11 = *(_QWORD *)a4 + *a3;

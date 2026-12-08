@@ -31,7 +31,7 @@ __int64 __fastcall NtfsMarkVolumeDirty(__int64 a1, _IRP *a2)
   v14 = 0LL;
   NtfsDecodeFileObject(
     a1,
-    (__int64)a2->Tail.Overlay.CurrentStackLocation->FileObject,
+    a2->Tail.Overlay.CurrentStackLocation->FileObject,
     (__int64)&v13,
     v11,
     (__int64)&v10,

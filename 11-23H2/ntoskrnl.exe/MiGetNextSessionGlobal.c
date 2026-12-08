@@ -41,7 +41,7 @@ __int64 *__fastcall MiGetNextSessionGlobal(_QWORD *P)
     v3 = (__int64 *)qword_140C699C0;
     if ( !qword_140C699C0 )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&v18);
+      KxReleaseQueuedSpinLock(&v18);
       OldIrql = v18.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -55,7 +55,7 @@ __int64 *__fastcall MiGetNextSessionGlobal(_QWORD *P)
           SchedulerAssist[5] &= v8;
           if ( v9 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -79,7 +79,7 @@ __int64 *__fastcall MiGetNextSessionGlobal(_QWORD *P)
     v3 = (__int64 *)*v3;
   }
 LABEL_18:
-  KxReleaseQueuedSpinLock((signed __int64)&v18);
+  KxReleaseQueuedSpinLock(&v18);
   v13 = v18.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -93,7 +93,7 @@ LABEL_18:
       v16[5] &= v17;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(v15);
+        KiRemoveSystemWorkPriorityKick((__int64)v15);
       }
     }
   }

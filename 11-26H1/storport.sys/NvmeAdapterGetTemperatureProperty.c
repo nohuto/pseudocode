@@ -108,7 +108,7 @@ LABEL_22:
   {
 LABEL_21:
     _interlockedbittestandreset((volatile signed __int32 *)(ExtendedCommand->QuadPart + 4256), 3u);
-    NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 1152), (__int64)ExtendedCommand);
+    NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 1152), (_IRP *)ExtendedCommand);
     goto LABEL_22;
   }
   if ( a3 )

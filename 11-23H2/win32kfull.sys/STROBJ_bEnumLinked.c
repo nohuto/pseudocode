@@ -37,6 +37,7 @@ __int64 __fastcall STROBJ_bEnumLinked(struct ESTROBJ *a1, unsigned int *a2, stru
   __int64 v28; // rax
   int v29; // edx
   struct _FONTOBJ **v31; // rcx
+  __int64 v32; // rcx
   int v33; // [rsp+40h] [rbp-10h] BYREF
   __int64 v34; // [rsp+48h] [rbp-8h] BYREF
   int v35; // [rsp+80h] [rbp+30h] BYREF
@@ -191,9 +192,15 @@ LABEL_35:
   {
     goto LABEL_36;
   }
-  if ( !(((*v31)[1].iTTUniq & 0x100000000LL) != 0
-       ? (unsigned int)RFONTOBJ::bInsertGlyphbitsLookaside(v31, *((struct _GLYPHPOS **)a1 + 28), (*v31)[1].iFile) != 0
-       : RFONTOBJ::cGetGlyphDataCache(v31, 1u, *((struct _GLYPHPOS **)a1 + 28))) )
+  if ( ((*v31)[1].iTTUniq & 0x100000000LL) != 0 )
+  {
+    v32 = (unsigned int)RFONTOBJ::bInsertGlyphbitsLookaside(v31, *((struct _GLYPHPOS **)a1 + 28), (*v31)[1].iFile) != 0;
+  }
+  else
+  {
+    LODWORD(v32) = RFONTOBJ::cGetGlyphDataCache(v31, 1u, *((struct _GLYPHPOS **)a1 + 28));
+  }
+  if ( !(_DWORD)v32 )
   {
     goto LABEL_36;
   }

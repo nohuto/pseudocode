@@ -13,7 +13,7 @@
 __int64 __fastcall CPublishedItem::_EnsureLinkDeserialized(CPublishedItem *this, const struct _GUID *a2, void **a3)
 {
   _QWORD *v3; // rdi
-  __int64 *v6; // rcx
+  struct INamedPropertyStore *v6; // rcx
   int String; // ebx
   LPVOID pv; // [rsp+20h] [rbp-28h] BYREF
 
@@ -22,7 +22,7 @@ __int64 __fastcall CPublishedItem::_EnsureLinkDeserialized(CPublishedItem *this,
   {
     return (unsigned int)(**(__int64 (__fastcall ***)(_QWORD, const struct _GUID *, void **))*v3)(*v3, a2, a3);
   }
-  v6 = (__int64 *)*((_QWORD *)this + 5);
+  v6 = (struct INamedPropertyStore *)*((_QWORD *)this + 5);
   pv = 0LL;
   String = INamedPropertyStore_GetString(v6, (__int64)L"serializedLink", (PWSTR *)&pv);
   if ( String >= 0 )

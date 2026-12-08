@@ -95,7 +95,7 @@ void LdrShutdownProcess(void)
           v18 = 0LL;
           v19 = 0LL;
           v20 = 0LL;
-          RtlActivateActivationContextUnsafeFast((__int64)v16, *(_QWORD *)(v6 + 136));
+          RtlActivateActivationContextUnsafeFast((PTP_CALLBACK_INSTANCE)v16, *(_QWORD *)(v6 + 136));
           if ( *(_WORD *)(v6 + 110) )
           {
             if ( v0->ThreadLocalStoragePointer )
@@ -115,7 +115,7 @@ void LdrShutdownProcess(void)
         v23 = 0LL;
         v24 = 0LL;
         v25 = 0LL;
-        RtlActivateActivationContextUnsafeFast((__int64)v21, *(_QWORD *)(LdrpImageEntry + 136));
+        RtlActivateActivationContextUnsafeFast((PTP_CALLBACK_INSTANCE)v21, *(_QWORD *)(LdrpImageEntry + 136));
         LdrpCallTlsInitializers(0, LdrpImageEntry);
         RtlDeactivateActivationContextUnsafeFast((__int64)v21);
       }

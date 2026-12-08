@@ -45,7 +45,7 @@ __int64 __fastcall GreEudcUnloadLinkW(wchar_t *Str1, int a2, char *a3)
   else if ( *(_QWORD *)(v9 + 8656) || *(_QWORD *)(v9 + 8664) )
   {
     vUnlinkAllEudcRFONTsAndPFEs(0, v10);
-    bUnloadEudcFont(v9 + 8656);
+    bUnloadEudcFont((_LIST_ENTRY *)(v9 + 8656));
     *(_OWORD *)(v9 + 8656) = 0LL;
     ++*(_DWORD *)(v9 + 9232);
     *(_WORD *)(v9 + 8672) = 0;

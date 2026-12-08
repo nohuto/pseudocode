@@ -19,7 +19,7 @@ void __fastcall CDefView::CleanupAfterContextMenu(CDefView *this)
   __int64 v4; // [rsp+20h] [rbp-18h] BYREF
 
   FileExplorerTelemetry::DefView_CleanupAfterContextMenu((__int64)this);
-  SafeRelease<IContextMenu>((__int64 *)this + 80);
+  SafeRelease<IContextMenu>((IUnknown *)this + 80);
   v4 = 0LL;
   v2 = (void (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 77);
   if ( v2 )

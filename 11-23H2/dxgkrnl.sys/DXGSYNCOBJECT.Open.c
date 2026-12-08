@@ -70,7 +70,7 @@ __int64 __fastcall DXGSYNCOBJECT::Open(
   __int64 v38; // rdx
   struct DXGSYNCOBJECT *v39; // rsi
   struct DXGGLOBAL *Global; // rax
-  __int64 v41; // rcx
+  unsigned __int64 v41; // rcx
   struct DXGPROCESS *v42; // rax
   unsigned int *Current; // [rsp+50h] [rbp-30h]
   DXGFASTMUTEX *v45; // [rsp+58h] [rbp-28h] BYREF

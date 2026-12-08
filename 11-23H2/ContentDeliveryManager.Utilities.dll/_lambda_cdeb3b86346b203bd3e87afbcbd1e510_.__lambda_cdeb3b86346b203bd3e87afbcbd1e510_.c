@@ -18,7 +18,7 @@ void __fastcall lambda_cdeb3b86346b203bd3e87afbcbd1e510_::__lambda_cdeb3b86346b2
   __int64 v2; // rcx
   __int64 v3; // rcx
 
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 96));
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 96));
   v2 = *(_QWORD *)(a1 + 88);
   if ( v2 )
   {

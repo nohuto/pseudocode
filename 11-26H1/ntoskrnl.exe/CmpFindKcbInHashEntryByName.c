@@ -23,7 +23,7 @@ __int64 __fastcall CmpFindKcbInHashEntryByName(__int64 a1, unsigned int a2, __in
   __int16 i; // si
   WCHAR v16; // ax
   int v17; // r14d
-  __int128 v18; // [rsp+20h] [rbp-48h] BYREF
+  UNICODE_STRING v18; // [rsp+20h] [rbp-48h] BYREF
   __int64 v19; // [rsp+80h] [rbp+18h]
 
   v19 = a3;
@@ -48,10 +48,10 @@ __int64 __fastcall CmpFindKcbInHashEntryByName(__int64 a1, unsigned int a2, __in
     {
       break;
     }
-    LOWORD(v18) = *(_WORD *)(v9 + 24);
-    WORD1(v18) = v18;
-    *((_QWORD *)&v18 + 1) = v9 + 26;
-    if ( !(unsigned int)CmpCompareUnicodeString(a4, (__int64)&v18, 2) )
+    v18.Length = *(_WORD *)(v9 + 24);
+    v18.MaximumLength = v18.Length;
+    v18.Buffer = (wchar_t *)(v9 + 26);
+    if ( !(unsigned int)CmpCompareUnicodeString((UNICODE_STRING *)a4, &v18, 2) )
     {
       return v10;
     }

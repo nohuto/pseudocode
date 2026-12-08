@@ -63,13 +63,13 @@ __int64 __fastcall ACPIIoctlAsyncEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int
     case 3325980:
       v10 = ACPIIoctlEvalPreProcessingV1Ex(
               a1,
-              (__int64)a2,
-              a3,
+              a2,
+              (_IO_STACK_LOCATION *)a3,
               a4,
               (volatile signed __int32 **)&v20,
               &P,
               &v21,
-              (unsigned int *)&v22);
+              (LUID *)&v22);
       break;
     case 3326016:
       v10 = ACPIIoctlEvalPreProcessingV2(
@@ -85,13 +85,13 @@ __int64 __fastcall ACPIIoctlAsyncEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int
     case 3326024:
       v10 = ACPIIoctlEvalPreProcessingV2Ex(
               a1,
-              (__int64)a2,
-              a3,
+              a2,
+              (_IO_STACK_LOCATION *)a3,
               a4,
               (volatile signed __int32 **)&v20,
               &P,
               &v21,
-              (unsigned int *)&v22);
+              (LUID *)&v22);
       break;
     default:
       goto LABEL_9;
@@ -106,7 +106,7 @@ __int64 __fastcall ACPIIoctlAsyncEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int
   v6 = (void *)v21;
   v8 = v22;
 LABEL_9:
-  v11 = AMLIAsyncEvalObject(v5, (__int64)v7, v8, (__int64)v6, &ACPIIoctlAsyncEvalControlMethodCompletion, (__int64)a2);
+  v11 = AMLIAsyncEvalObject(v5, (__int64)v7, v8, (__int64)v6, ACPIIoctlAsyncEvalControlMethodCompletion, (__int64)a2);
   AMLIDereferenceHandleEx((volatile signed __int32 *)v5);
   if ( v6 )
   {
@@ -142,7 +142,7 @@ LABEL_16:
           v11 = v16;
 LABEL_17:
           dword_140089668 = 0;
-          pszDest = 0;
+          pszDest[0] = 0;
           FreeDataBuffs((__int64)v7, 1LL, v12);
           goto LABEL_18;
         }

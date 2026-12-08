@@ -32,9 +32,9 @@ ULONG_PTR __fastcall KiOptimizeSpecCtrlSettingsWorker(volatile signed __int32 *A
   unsigned int v7; // edi
   unsigned int v8; // r15d
   char v9; // r12
-  unsigned int v10; // eax
+  unsigned __int32 v10; // eax
   int v11; // r8d
-  __int32 v12; // r14d
+  volatile signed __int32 v12; // r14d
   unsigned __int32 v13; // eax
   __int16 v14; // cx
   unsigned __int16 v15; // ax
@@ -44,9 +44,9 @@ ULONG_PTR __fastcall KiOptimizeSpecCtrlSettingsWorker(volatile signed __int32 *A
   unsigned int v20; // edi
   unsigned int v21; // r15d
   char v22; // r12
-  unsigned int v23; // eax
+  unsigned __int32 v23; // eax
   int v24; // r8d
-  __int32 v25; // r14d
+  volatile signed __int32 v25; // r14d
   unsigned __int32 v26; // eax
   int v27; // r8d
   unsigned __int64 CoreProcessorSet; // rdx
@@ -62,14 +62,14 @@ ULONG_PTR __fastcall KiOptimizeSpecCtrlSettingsWorker(volatile signed __int32 *A
   unsigned int v38; // edi
   unsigned int v39; // r14d
   char v40; // r12
-  signed __int32 v41; // ecx
-  unsigned int v42; // eax
+  volatile signed __int32 v41; // ecx
+  unsigned __int32 v42; // eax
   signed __int32 v43; // edx
-  signed __int32 v44; // r8d
+  volatile signed __int32 v44; // r8d
   int v45; // r15d
   unsigned __int16 BpbKernelSpecCtrl; // ax
-  __int32 v47; // [rsp+80h] [rbp+48h] BYREF
-  __int32 v48; // [rsp+88h] [rbp+50h] BYREF
+  volatile signed __int32 v47; // [rsp+80h] [rbp+48h] BYREF
+  volatile signed __int32 v48; // [rsp+88h] [rbp+50h] BYREF
   volatile signed __int32 v49; // [rsp+90h] [rbp+58h] BYREF
   int v50; // [rsp+98h] [rbp+60h]
 
@@ -88,7 +88,7 @@ ULONG_PTR __fastcall KiOptimizeSpecCtrlSettingsWorker(volatile signed __int32 *A
   }
   if ( CurrentPrcb->CpuVendor == 1 )
   {
-    KiDetectAmdNonArchSsbdSupport((__int64)CurrentPrcb, (__int64 *)&KiSpeculationFeatures);
+    KiDetectAmdNonArchSsbdSupport(CurrentPrcb, (__int64 *)&KiSpeculationFeatures);
   }
   if ( (KiSpeculationFeatures & 0x80) != 0 && (KiSpeculationFeatures & 0x100) == 0 )
   {
@@ -486,10 +486,10 @@ LABEL_155:
           _InterlockedOr64((volatile signed __int64 *)&KiSpeculationFeatures, 0x2000000000uLL);
           goto LABEL_87;
         }
-        if ( (unsigned int)KiIsBranchConfusionPresent((__int64)CurrentPrcb) )
+        if ( (unsigned int)KiIsBranchConfusionPresent(CurrentPrcb) )
         {
           _InterlockedOr64((volatile signed __int64 *)&KiSpeculationFeatures, 0x8000uLL);
-          if ( (unsigned int)KiIsBranchConfusionMitigationDesired((__int64)CurrentPrcb, &KiSpeculationFeatures) )
+          if ( (unsigned int)KiIsBranchConfusionMitigationDesired(CurrentPrcb, &KiSpeculationFeatures) )
           {
             if ( KiIsBranchConfusionMitigationSupported(v31, &KiSpeculationFeatures) )
             {
@@ -510,7 +510,7 @@ LABEL_181:
         }
         if ( (unsigned int)KiIsTsaMitigationDesired() )
         {
-          if ( KiIsTsaMitigationSupported((__int64)CurrentPrcb) )
+          if ( KiIsTsaMitigationSupported(CurrentPrcb) )
           {
             CurrentPrcb->BpbFeatures.AllFlags |= 0x40u;
 LABEL_188:
@@ -552,9 +552,9 @@ LABEL_197:
                   && (CurrentPrcb->CpuVendor != 1
                    || (KiSpeculationFeatures & 0x10) != 0
                    || (KiFeatureSettings & 0x40) != 0)
-                  && ((unsigned int)KiIsBranchConfusionPresent((__int64)CurrentPrcb)
+                  && ((unsigned int)KiIsBranchConfusionPresent(CurrentPrcb)
                    && KiIsBranchConfusionMitigationSupported(v36, &KiSpeculationFeatures)
-                   && (unsigned int)KiIsBranchConfusionMitigationDesired((__int64)CurrentPrcb, &KiSpeculationFeatures)
+                   && (unsigned int)KiIsBranchConfusionMitigationDesired(CurrentPrcb, &KiSpeculationFeatures)
                    || (KiFeatureSettings & 0x4000000) != 0) )
                 {
                   goto LABEL_209;
@@ -663,6 +663,6 @@ LABEL_87:
     }
   }
   KiSetMicrocodeUpdateOptions(v4, v3);
-  KiSetVirtualMitigationControl((__int64)CurrentPrcb);
+  KiSetVirtualMitigationControl(CurrentPrcb);
   return 0LL;
 }

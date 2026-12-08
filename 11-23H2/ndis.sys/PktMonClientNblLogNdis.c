@@ -17,19 +17,19 @@
  *     PktMonClientNblLog
  */
 
-void __fastcall PktMonClientNblLogNdis(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall PktMonClientNblLogNdis(_PKTMON_EDGE_CONTEXT *a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  __int64 v4; // rax
+  _PKTMON_COMPONENT_CONTEXT *CompContext; // rax
   int v5; // [rsp+20h] [rbp-18h]
 
   if ( byte_1C00F5390 )
   {
-    v4 = *(_QWORD *)(a1 + 24);
-    if ( v4 )
+    CompContext = a1->CompContext;
+    if ( CompContext )
     {
-      if ( (*(_DWORD *)(v4 + 56) & 1) != 0 )
+      if ( (*((_DWORD *)CompContext + 14) & 1) != 0 )
       {
-        PktMonClientNblLog(a1, a2, *(_DWORD *)(a1 + 32), a4, v5, a4);
+        PktMonClientNblLog((__int64)a1, a2, a1->PacketType, a4, v5, a4);
       }
     }
   }

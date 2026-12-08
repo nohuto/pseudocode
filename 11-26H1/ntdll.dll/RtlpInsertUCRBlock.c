@@ -10,12 +10,12 @@
 
 void __fastcall RtlpInsertUCRBlock(__int64 a1, __int64 **a2)
 {
-  unsigned __int64 v3; // rdx
-  unsigned __int64 v4; // rdi
+  __int64 *v3; // rdx
+  __int64 v4; // rdi
   __int64 *UCREntry; // rax
   __int64 *v6; // rcx
   __int64 *v7; // rdx
-  __int64 *v8; // rsi
+  unsigned __int64 v8; // rsi
   unsigned __int64 v9; // rcx
   unsigned __int64 v10; // rax
   int v11; // r8d
@@ -29,11 +29,11 @@ void __fastcall RtlpInsertUCRBlock(__int64 a1, __int64 **a2)
   __int64 *v19; // r8
   __int64 v20; // r9
 
-  v3 = (unsigned __int64)a2[5];
+  v3 = a2[5];
   v4 = a1;
   if ( v3 )
   {
-    UCREntry = RtlpFindUCREntry(a1, v3);
+    UCREntry = RtlpFindUCREntry(a1, (unsigned __int64)v3);
     v6 = (__int64 *)UCREntry[1];
     if ( (__int64 *)*v6 == UCREntry )
     {
@@ -49,8 +49,8 @@ void __fastcall RtlpInsertUCRBlock(__int64 a1, __int64 **a2)
     v7 = *(__int64 **)(v4 + 320);
     if ( v7 )
     {
-      v8 = a2[5];
-      v9 = (unsigned __int64)v8 >> 12;
+      v8 = (unsigned __int64)a2[5];
+      v9 = v8 >> 12;
       while ( 1 )
       {
         v10 = *((unsigned int *)v7 + 2);

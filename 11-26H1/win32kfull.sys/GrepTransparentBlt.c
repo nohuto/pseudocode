@@ -50,13 +50,13 @@ __int64 __fastcall GrepTransparentBlt(
         int a10,
         unsigned int a11)
 {
-  int left; // esi
-  int top; // r14d
+  LONG left; // esi
+  LONG top; // r14d
   struct Gre::Base::SESSION_GLOBALS *v16; // rax
   __int64 v17; // rcx
   __int64 v18; // rdx
-  LONG right; // edx
-  LONG bottom; // r8d
+  int right; // edx
+  int bottom; // r8d
   int v21; // eax
   __int64 v22; // r12
   EPOINTFIX *v23; // rsi
@@ -64,10 +64,10 @@ __int64 __fastcall GrepTransparentBlt(
   __int64 v25; // rsi
   BOOL v26; // r9d
   int v27; // edx
-  int v28; // r8d
+  __int32 v28; // r8d
   int v29; // eax
-  __int32 v30; // eax
-  __int32 v31; // eax
+  int v30; // eax
+  int v31; // eax
   __int64 v32; // rdx
   __int64 v33; // r8
   __int64 v34; // r9

@@ -17,7 +17,7 @@ __int64 __fastcall CPeopleBarJumpViewExperienceManager::OnViewCreated(
         CPeopleBarJumpViewExperienceManager *this,
         ExperienceManagerUtils **a2)
 {
-  __int64 (__fastcall ****v3)(_QWORD, GUID *, __int64 *); // rbx
+  ExperienceManagerUtils **v3; // rbx
   HWND v4; // rax
   unsigned int v5; // ebx
   int v6; // eax
@@ -29,7 +29,7 @@ __int64 __fastcall CPeopleBarJumpViewExperienceManager::OnViewCreated(
   __int64 v13; // [rsp+68h] [rbp+10h] BYREF
   __int64 v14; // [rsp+70h] [rbp+18h] BYREF
 
-  v3 = (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(a2 + 3);
+  v3 = a2 + 3;
   v4 = (HWND)ExperienceManagerUtils::WindowFromViewWrapper(
                a2[3],
                (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)a2);
@@ -37,7 +37,7 @@ __int64 __fastcall CPeopleBarJumpViewExperienceManager::OnViewCreated(
   {
     v13 = 0LL;
     v6 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>::As<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState>(
-           v3,
+           (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v3,
            &v13);
     v5 = v6;
     if ( v6 >= 0 )

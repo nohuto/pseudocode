@@ -21,7 +21,7 @@ __int64 __fastcall SystemSettings::Personalization::ColorSetting_RecentColors::G
         struct IInspectable **a2)
 {
   struct IInspectable *v4; // rax
-  __int64 v5; // rbx
+  void *v5; // rbx
   int v6; // ebx
   unsigned __int64 v7; // r9
   __int64 v8; // rdx
@@ -32,23 +32,23 @@ __int64 __fastcall SystemSettings::Personalization::ColorSetting_RecentColors::G
   __int64 v13; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+28h]
   struct IInspectable *v16; // [rsp+60h] [rbp+40h] BYREF
-  __int64 v17; // [rsp+68h] [rbp+48h] BYREF
+  RTL_SRWLOCK v17; // [rsp+68h] [rbp+48h] BYREF
 
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   v4 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v16 = v4;
   v5 = 0LL;
   if ( v4 )
   {
-    v5 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
+    v5 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
     v16 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v16);
   if ( v5 )
   {
-    v17 = v5;
+    v17.Ptr = v5;
     v6 = 0;
   }
   else
@@ -74,7 +74,7 @@ __int64 __fastcall SystemSettings::Personalization::ColorSetting_RecentColors::G
           goto LABEL_19;
         }
         v12 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                v17,
+                (__int64)v17.Ptr,
                 0,
                 (__int64)v16,
                 1);
@@ -96,9 +96,9 @@ LABEL_19:
         ++v11;
       }
       ColorHistory = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                       v17,
+                       (__int64)v17.Ptr,
                        &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                       a2);
+                       (struct IInspectable *)a2);
       v6 = ColorHistory;
       if ( ColorHistory >= 0 )
       {

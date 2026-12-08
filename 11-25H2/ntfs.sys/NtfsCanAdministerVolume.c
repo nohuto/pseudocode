@@ -10,12 +10,12 @@
 
 BOOLEAN __fastcall NtfsCanAdministerVolume(
         __int64 a1,
-        __int64 a2,
+        _IRP *a2,
         __int64 a3,
         volatile signed __int32 *a4,
         ACCESS_MASK *a5)
 {
-  __int64 v7; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   _PRIVILEGE_SET *v8; // rsi
   ACCESS_MASK Control; // r15d
   KPROCESSOR_MODE AccessMode; // r12
@@ -27,12 +27,12 @@ BOOLEAN __fastcall NtfsCanAdministerVolume(
   BOOLEAN v17; // [rsp+A0h] [rbp+8h]
   NTSTATUS AccessStatus; // [rsp+A8h] [rbp+10h] BYREF
 
-  v7 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   GrantedAccess = 0;
   AccessStatus = 0;
   Privileges[0] = 0LL;
   v15 = 0LL;
-  v8 = *(_PRIVILEGE_SET **)(*(_QWORD *)(v7 + 8) + 8LL);
+  v8 = *(_PRIVILEGE_SET **)(CurrentStackLocation->Parameters.WMI.ProviderId + 8);
   Privileges[1] = v8;
   Control = v8[1].Control;
   if ( a5 )

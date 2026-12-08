@@ -12,10 +12,10 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _QWORD *v4; // r8
+  __int64 *v4; // r8
   __int64 result; // rax
 
-  if ( InlineIsEqualGUID(a2, &GUID_8a9b29f1_7ca7_49de_9bd3_3c5b7184f616) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_8a9b29f1_7ca7_49de_9bd3_3c5b7184f616) )
   {
     goto LABEL_4;
   }
@@ -27,7 +27,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     return result;
   }
   a1 += 96LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_3ba08eb4_6e40_4dce_a1a3_2f53950afb49) )
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_3ba08eb4_6e40_4dce_a1a3_2f53950afb49) )
   {
     return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::System::ILauncherOptions3,Windows::System::ILauncherOptions4,Windows::System::ILauncherOptions5,Microsoft::WRL::CloakedIid<Windows::System::Private::ILauncherOptionsInternal>,Microsoft::WRL::CloakedIid<IInitializeWithWindow>,Microsoft::WRL::FtmBase>::CanCastTo(
              a1 + 8,

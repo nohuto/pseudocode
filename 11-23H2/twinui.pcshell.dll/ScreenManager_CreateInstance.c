@@ -22,7 +22,7 @@ __int64 __fastcall ScreenManager_CreateInstance(const struct _GUID *a1, void **a
   volatile int *v5; // rdx
   volatile int *v6; // r8
   _DWORD *v7; // rcx
-  _DWORD *v8; // r9
+  GUID *v8; // r9
   _DWORD *v9; // rcx
   int CanCastTo; // ebx
   __int64 v12; // rdx
@@ -77,7 +77,7 @@ LABEL_18:
 LABEL_7:
       CanCastTo = 0;
 LABEL_8:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 8LL))(*a2);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a2 + 8LL))(*a2);
       goto LABEL_9;
     }
     if ( InlineIsEqualGUID(v9, &GUID_859cc9da_cb27_4a90_b8fa_749bb1944473) )

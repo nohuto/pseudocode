@@ -11,18 +11,18 @@
 
 __int64 __fastcall std::_Destroy_range<std::allocator<BridgeEndpointRecord>>(__int64 a1, __int64 a2)
 {
-  __int64 v3; // rbx
+  struct IUnknown *v3; // rbx
   __int64 result; // rax
 
   if ( a1 != a2 )
   {
-    v3 = a1;
+    v3 = (struct IUnknown *)a1;
     do
     {
-      result = Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)(v3 + 8));
-      v3 += 16LL;
+      result = Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(v3 + 1);
+      v3 += 2;
     }
-    while ( v3 != a2 );
+    while ( v3 != (struct IUnknown *)a2 );
   }
   return result;
 }

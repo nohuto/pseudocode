@@ -18,45 +18,44 @@ void __fastcall PowerDimUndimResend(__int64 a1, __int64 a2, __int64 a3)
   __int64 UserSessionState; // rdi
   __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  unsigned int v10; // ebx
-  __int64 v11; // rcx
-  _DWORD *v12; // r14
-  unsigned int v13; // r15d
-  char v14; // r12
-  __int64 v15; // rax
-  __int64 v16; // r8
-  __int64 v17; // r9
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // r8
+  unsigned int v9; // ebx
+  __int64 v10; // rcx
+  _DWORD *v11; // r14
+  unsigned int v12; // r15d
+  char v13; // r12
+  __int64 v14; // rax
+  __int64 v15; // r8
+  __int64 v16; // r9
   char Data3; // al
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int128 v21; // [rsp+38h] [rbp-69h] BYREF
+  __int64 v18; // rcx
+  __int64 v19; // r8
+  __int128 v20; // [rsp+38h] [rbp-69h] BYREF
   GUID ActivityId[2]; // [rsp+48h] [rbp-59h] BYREF
-  _BYTE v23[96]; // [rsp+68h] [rbp-39h] BYREF
+  _BYTE v22[96]; // [rsp+68h] [rbp-39h] BYREF
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   memset(ActivityId, 0, 24);
-  v10 = 0;
-  if ( !*(_WORD *)(W32GetUserSessionState(v5, v4, v6) + 70120) && !*(_DWORD *)(W32GetUserGdiSessionState(v8) + 36) )
+  v9 = 0;
+  if ( !*(_WORD *)(W32GetUserSessionState(v5, v4) + 70120) && !*(_DWORD *)(W32GetUserGdiSessionState(v7) + 36) )
   {
     if ( *(_BYTE *)(UserSessionState + 2948)
-      || (v12 = (_DWORD *)(UserSessionState + 2912), v13 = *(_DWORD *)(UserSessionState + 2912), v13 == -1) )
+      || (v11 = (_DWORD *)(UserSessionState + 2912), v12 = *(_DWORD *)(UserSessionState + 2912), v12 == -1) )
     {
-      v14 = 0;
-      v12 = (_DWORD *)(UserSessionState + 2912);
+      v13 = 0;
+      v11 = (_DWORD *)(UserSessionState + 2912);
     }
     else
     {
-      v14 = 1;
-      v15 = W32GetUserSessionState(v11, v7, v9);
+      v13 = 1;
+      v14 = W32GetUserSessionState(v10, v6);
       DrvSetMonitorBrightness(
-        *(_QWORD *)(*(_QWORD *)(v15 + 58104) + 16LL),
-        v13,
+        *(_QWORD *)(*(_QWORD *)(v14 + 58104) + 16LL),
+        v12,
+        v15,
         v16,
-        v17,
         (_BYTE *)(UserSessionState + 2948),
         1);
       LOBYTE(ActivityId[0].Data2) = 1;
@@ -68,17 +67,17 @@ void __fastcall PowerDimUndimResend(__int64 a1, __int64 a2, __int64 a3)
     }
     LOBYTE(ActivityId[0].Data3) = Data3;
     EtwActivityIdControl(3u, (LPGUID)ActivityId[0].Data4);
-    LOBYTE(v19) = ActivityId[0].Data3;
-    v21 = *(_OWORD *)ActivityId[0].Data4;
-    DrvSetMonitorsDimState(v19, &v21);
+    LOBYTE(v18) = ActivityId[0].Data3;
+    v20 = *(_OWORD *)ActivityId[0].Data4;
+    DrvSetMonitorsDimState(v18, &v20);
     HIBYTE(ActivityId[0].Data2) = 1;
-    if ( v14 && *(_BYTE *)(UserSessionState + 2948) )
+    if ( v13 && *(_BYTE *)(UserSessionState + 2948) )
     {
-      memset(v23, 0, 0x58uLL);
-      LOBYTE(v10) = *v12 == *(_DWORD *)(UserSessionState + 2900);
-      InitializeMonitorBrightnessDiagnosticsPacket((struct _DXGK_DIAG_MONITOR_BRIGHTNESS_PACKET_EX *)v23, v10, v20);
-      DrvDxgkWriteDiagEntry((__int64)v23);
+      memset(v22, 0, 0x58uLL);
+      LOBYTE(v9) = *v11 == *(_DWORD *)(UserSessionState + 2900);
+      InitializeMonitorBrightnessDiagnosticsPacket((struct _DXGK_DIAG_MONITOR_BRIGHTNESS_PACKET_EX *)v22, v9, v19);
+      DrvDxgkWriteDiagEntry((__int64)v22);
     }
   }
-  PowerMonitorDimStateTelemetry((__int64)ActivityId, v7, v9);
+  PowerMonitorDimStateTelemetry((__int64)ActivityId, v6, v8);
 }

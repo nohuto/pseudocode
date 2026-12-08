@@ -45,7 +45,7 @@ __int64 __fastcall MiReferencePagePartition(__int64 a1, int a2)
         SchedulerAssist[5] &= v11;
         if ( v12 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

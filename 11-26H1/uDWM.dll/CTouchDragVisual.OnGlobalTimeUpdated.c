@@ -11,7 +11,7 @@ __int64 __fastcall CTouchDragVisual::OnGlobalTimeUpdated(CTouchDragVisual *this)
 {
   int *v2; // rax
   CVisual *v3; // r8
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   if ( *((_DWORD *)this + 68) > 1u )
   {

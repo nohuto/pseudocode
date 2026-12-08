@@ -18,7 +18,7 @@ NTSTATUS __stdcall FsRtlCheckOplock(
   ULONG v11; // r8d
   ULONG Options; // ecx
 
-  FsRtlpOplockStoreKeyForDeleteOperation(Oplock, (__int64)Irp, 0);
+  FsRtlpOplockStoreKeyForDeleteOperation(Oplock, Irp, 0);
   if ( !*Oplock && (!Irp || Irp->Tail.Overlay.CurrentStackLocation->MajorFunction) )
   {
     return 0;

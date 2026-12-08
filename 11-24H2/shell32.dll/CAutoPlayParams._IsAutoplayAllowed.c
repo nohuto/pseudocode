@@ -28,7 +28,7 @@ __int64 __fastcall CAutoPlayParams::_IsAutoplayAllowed(CAutoPlayParams *this, in
   CAutoPlayParams *v12; // rcx
   bool v13; // cc
   __int64 v14; // rcx
-  _UNKNOWN **v15; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v15; // rcx
   __int64 v16; // rdx
   LPVOID *ppv; // [rsp+20h] [rbp-40h]
   int v19; // [rsp+30h] [rbp-30h] BYREF
@@ -48,14 +48,9 @@ __int64 __fastcall CAutoPlayParams::_IsAutoplayAllowed(CAutoPlayParams *this, in
   v7 = v5 | a3;
   v8 = CMountPoint::AppAllowsAutoRun(*((CMountPoint **)this + 5), ForegroundWindow, v7);
   v19 = v8;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_Dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x14u,
-      (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-      v7,
-      v8);
+    WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x14u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, v7, v8);
   }
   if ( v8 )
   {
@@ -69,8 +64,9 @@ __int64 __fastcall CAutoPlayParams::_IsAutoplayAllowed(CAutoPlayParams *this, in
     if ( v10 < 0 )
     {
       CAutoPlayParams::_QueryRunningObject(v9, *((struct CMountPoint **)this + 5), v7, &v19);
-      v15 = (_UNKNOWN **)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+      v15 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
       {
         v8 = v19;
       }
@@ -78,18 +74,13 @@ __int64 __fastcall CAutoPlayParams::_IsAutoplayAllowed(CAutoPlayParams *this, in
       {
         v8 = v19;
         LODWORD(ppv) = v19;
-        WPP_SF_Dd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x16u,
-          (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-          v7,
-          ppv);
-        v15 = (_UNKNOWN **)WPP_GLOBAL_Control;
+        WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x16u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, v7, ppv);
+        v15 = WPP_GLOBAL_Control;
       }
 LABEL_32:
-      if ( v15 != &WPP_GLOBAL_Control && (*((_BYTE *)v15 + 28) & 8) != 0 )
+      if ( v15 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v15->Flags[0] & 8) != 0 )
       {
-        WPP_SF_d((__int64)v15[2], 0x17u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, v10);
+        WPP_SF_d(v15->Logger, 0x17u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, v10);
       }
 LABEL_35:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
@@ -144,30 +135,26 @@ LABEL_35:
     if ( !v13 || !v11 )
     {
       CAutoPlayParams::_QueryRunningObject(v12, *((struct CMountPoint **)this + 5), v7, &v19);
-      v15 = (_UNKNOWN **)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+      v15 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
       {
         v8 = v19;
         goto LABEL_24;
       }
       v8 = v19;
       LODWORD(ppv) = v19;
-      WPP_SF_Dd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x15u,
-        (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-        v7,
-        ppv);
+      WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x15u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, v7, ppv);
     }
 LABEL_23:
-    v15 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v15 = WPP_GLOBAL_Control;
 LABEL_24:
     v16 = v23;
     if ( v23 )
     {
       v23 = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
-      v15 = (_UNKNOWN **)WPP_GLOBAL_Control;
+      v15 = WPP_GLOBAL_Control;
     }
     if ( v10 >= 0 )
     {

@@ -22,24 +22,24 @@
  *     RtlReadULongFromUser
  */
 
-__int64 __fastcall EtwpQueryProcessCommandLine(__int64 a1, __int64 a2)
+__int64 __fastcall EtwpQueryProcessCommandLine(__int64 a1, UNICODE_STRING *a2)
 {
-  _QWORD *v3; // r14
-  volatile void *v4; // r15
+  wchar_t **p_Buffer; // r14
+  wchar_t *Buffer; // r15
   __int64 ULong64FromUser; // rax
   __int64 v6; // r13
   __int16 ULongFromUser; // di
   volatile void *v8; // rax
   unsigned __int16 v9; // di
-  unsigned __int16 v10; // ax
-  PVOID Pool2; // rax
+  unsigned __int16 MaximumLength; // ax
+  wchar_t *Pool2; // rax
   unsigned int i; // eax
   volatile void *Address[2]; // [rsp+20h] [rbp-58h]
 
   *(_OWORD *)Address = 0LL;
-  *(_WORD *)a2 = 0;
-  v3 = (_QWORD *)(a2 + 8);
-  v4 = *(volatile void **)(a2 + 8);
+  a2->Length = 0;
+  p_Buffer = &a2->Buffer;
+  Buffer = a2->Buffer;
   ULong64FromUser = RtlReadULong64FromUser(*(_QWORD *)(a1 + 736) + 32LL);
   v6 = ULong64FromUser;
   if ( ULong64FromUser )
@@ -70,34 +70,34 @@ __int64 __fastcall EtwpQueryProcessCommandLine(__int64 a1, __int64 a2)
   }
   if ( v9 )
   {
-    v10 = *(_WORD *)(a2 + 2);
-    if ( v10 )
+    MaximumLength = a2->MaximumLength;
+    if ( MaximumLength )
     {
-      if ( v9 >= v10 )
+      if ( v9 >= MaximumLength )
       {
-        v9 = *(_WORD *)(a2 + 2);
+        v9 = a2->MaximumLength;
       }
     }
     else
     {
-      Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v9, 'PwtE');
-      v4 = Pool2;
+      Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v9, 'PwtE');
+      Buffer = Pool2;
       if ( !Pool2 )
       {
         return (unsigned int)-1073741670;
       }
-      *v3 = Pool2;
-      *(_WORD *)(a2 + 2) = v9;
+      *p_Buffer = Pool2;
+      a2->MaximumLength = v9;
     }
-    RtlCopyFromUser(v4, Address[1], v9);
+    RtlCopyFromUser(Buffer, Address[1], v9);
     for ( i = 0; i < v9 >> 1; ++i )
     {
-      if ( !*((_WORD *)v4 + i) )
+      if ( !Buffer[i] )
       {
-        *((_WORD *)v4 + i) = 32;
+        Buffer[i] = 32;
       }
     }
-    *(_WORD *)a2 = v9;
+    a2->Length = v9;
   }
   return 0;
 }

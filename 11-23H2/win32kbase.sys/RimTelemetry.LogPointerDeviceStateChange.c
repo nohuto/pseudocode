@@ -54,8 +54,8 @@ void __fastcall RimTelemetry::LogPointerDeviceStateChange(
   LONG v42; // [rsp+144h] [rbp-6Ch] BYREF
   LONG top; // [rsp+148h] [rbp-68h] BYREF
   LONG left; // [rsp+14Ch] [rbp-64h] BYREF
-  int v45; // [rsp+150h] [rbp-60h] BYREF
-  int v46; // [rsp+154h] [rbp-5Ch] BYREF
+  unsigned int v45; // [rsp+150h] [rbp-60h] BYREF
+  unsigned int v46; // [rsp+154h] [rbp-5Ch] BYREF
   struct tagRECT v47; // [rsp+158h] [rbp-58h] BYREF
   LONG v48; // [rsp+168h] [rbp-48h] BYREF
   LONG v49; // [rsp+16Ch] [rbp-44h] BYREF

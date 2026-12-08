@@ -32,6 +32,7 @@ __int64 __fastcall MiUnlockCodePage(unsigned __int64 a1, unsigned __int64 a2, in
   __int64 v14; // rcx
   __int64 v15; // rbx
   unsigned int v16; // esi
+  __int64 result; // rax
   __int64 v18; // rdx
   unsigned __int64 v19; // r14
 
@@ -39,7 +40,7 @@ __int64 __fastcall MiUnlockCodePage(unsigned __int64 a1, unsigned __int64 a2, in
   v6 = 0LL;
   LeafVa = MiGetLeafVa(a1);
   v8 = MiVaToFlushVm(LeafVa);
-  v10 = MiLockWorkingSetShared((__int64)v8);
+  v10 = MiLockWorkingSetShared((_KPROCESS *)v8);
   v11 = ((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   if ( v5 > a2 )
   {
@@ -57,8 +58,8 @@ __int64 __fastcall MiUnlockCodePage(unsigned __int64 a1, unsigned __int64 a2, in
       if ( v10 < 2u )
       {
         LOBYTE(v18) = v10;
-        MiUnlockWorkingSetShared(v8, v18);
-        MiLockWorkingSetShared((__int64)v8);
+        MiUnlockWorkingSetShared((__int64)v8, v18);
+        MiLockWorkingSetShared((_KPROCESS *)v8);
       }
     }
     v19 = v11 >> 9;
@@ -120,5 +121,6 @@ LABEL_4:
   }
 LABEL_19:
   LOBYTE(v9) = v10;
-  return MiUnlockWorkingSetShared(v8, v9);
+  MiUnlockWorkingSetShared((__int64)v8, v9);
+  return result;
 }

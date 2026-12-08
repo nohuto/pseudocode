@@ -157,7 +157,7 @@ __int64 __fastcall SymCryptRsaCoreDecCrt(
         v38 = SymCryptIntBitsizeOfValue(v43);
         SymCryptModExp(v37, v31, v43, v38, 1, (unsigned int *)v31, (__int64)v34, v33);
         v39 = (__int64)v47;
-        SymCryptModElementToInt(*(_DWORD **)(a1 + 120), (__int64)v31, (__int64)v47, (__int64)v34, v33);
+        SymCryptModElementToInt(*(PKTIMER *)(a1 + 120), (__int64)v31, (__int64)v47, (__int64)v34, v33);
         if ( (unsigned int)SymCryptIntIsEqual((__int64)v42, v39) )
         {
           return SymCryptIntGetValue(v18, a6, a7, v10);

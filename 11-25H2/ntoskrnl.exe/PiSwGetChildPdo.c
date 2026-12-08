@@ -96,7 +96,7 @@ PDEVICE_OBJECT __fastcall PiSwGetChildPdo(PDEVICE_OBJECT DeviceObject, __int64 a
       *(_DWORD *)(v24 + 8) &= ~8u;
       if ( (*(_DWORD *)(v24 + 8) & 4) != 0 )
       {
-        PiSwProcessRemove(*(_QWORD *)(((unsigned __int64)v7 & -(__int64)(v11 != 0)) + 0x28), 0);
+        PiSwProcessRemove(*(struct _DEVICE_OBJECT **)(((unsigned __int64)v7 & -(__int64)(v11 != 0)) + 0x28), 0);
         v3 = 0LL;
       }
     }

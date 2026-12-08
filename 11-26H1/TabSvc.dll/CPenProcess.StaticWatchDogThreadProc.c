@@ -23,10 +23,11 @@ __int64 __fastcall CPenProcess::StaticWatchDogThreadProc(HANDLE *lpThreadParamet
 
   v1 = 0;
   v3 = 0;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x27u,
       (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
       "PENSERVICE_CPenProcess::StaticWatchDogThreadProc");
@@ -95,10 +96,11 @@ LABEL_19:
     v1 = 0;
   }
 LABEL_14:
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x28u,
       (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
       "PENSERVICE_CPenProcess::StaticWatchDogThreadProc");

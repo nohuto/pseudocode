@@ -8,7 +8,7 @@
 
 __int64 WppInitUm()
 {
-  struct _GUID *v0; // rbx
+  WPP_TRACE_CONTROL_BLOCK *v0; // rbx
   __int64 *v1; // rdi
   __int64 v2; // r8
   __int64 result; // rax
@@ -23,7 +23,7 @@ __int64 WppInitUm()
     v5 = 0LL;
     ++v1;
     v4 = v2;
-    *(_QWORD *)&v0[2].Data1 = v2;
+    v0->ControlGuid = (LPCGUID)v2;
     result = EtwRegisterTraceGuidsW(
                (__int64)WppControlCallback,
                (__int64)v0,
@@ -32,10 +32,10 @@ __int64 WppInitUm()
                (__int64)&v4,
                0LL,
                0LL,
-               (__int64)v0->Data4,
+               (__int64)&v0->UmRegistrationHandle,
                v4,
                v5);
-    v0 = *(struct _GUID **)&v0->Data1;
+    v0 = v0->Next;
   }
   return result;
 }

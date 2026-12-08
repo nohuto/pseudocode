@@ -79,7 +79,7 @@ void __fastcall HalpDmaFreeChildAdapter(__int64 a1, __int64 a2, __int64 a3, stru
   v12 = *(void **)(a1 + 544);
   if ( v12 )
   {
-    guard_dispatch_icall_no_overrides((__int64)v12);
+    guard_dispatch_icall_no_overrides((__int64)v12, a2, v11, a4);
     *(_QWORD *)(a1 + 544) = 0LL;
   }
   if ( *(_BYTE *)(a1 + 440) && !*(_BYTE *)(a1 + 345) )

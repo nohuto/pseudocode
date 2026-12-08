@@ -45,7 +45,7 @@ void __fastcall ndisMDispatchReceiveNetBufferLists(
   unsigned __int64 RcvLinkSpeedIndicateUp; // r12
   struct _NET_BUFFER_LIST *Alignment; // rcx
   __int64 v17; // rdx
-  int v18; // edi
+  unsigned int v18; // edi
   __int64 v19; // r13
   struct _NET_BUFFER_LIST **v20; // r14
   struct _NDIS_OPEN_BLOCK *v21; // rdi

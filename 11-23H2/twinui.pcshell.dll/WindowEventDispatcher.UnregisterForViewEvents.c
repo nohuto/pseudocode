@@ -16,7 +16,7 @@ __int64 __fastcall WindowEventDispatcher::UnregisterForViewEvents(RTL_SRWLOCK *t
 {
   const char *v4; // r9
   RTL_SRWLOCK *v5; // r12
-  __int64 v6; // rsi
+  signed __int64 v6; // rsi
   _QWORD *v7; // rdx
   _QWORD *Ptr; // r14
   _QWORD *v9; // rax

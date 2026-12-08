@@ -16,7 +16,7 @@ _QWORD *__fastcall lambda_55084e4f2abaab1e6a5f5781ce063f25_::_lambda_55084e4f2ab
 {
   *a1 = a2;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    a1 + 1,
+    (HSTRING_HEADER *)(a1 + 1),
     a3);
   wil::ActivityBase<ViewManagerInteropLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<ViewManagerInteropLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
     (__int64)(a1 + 2),

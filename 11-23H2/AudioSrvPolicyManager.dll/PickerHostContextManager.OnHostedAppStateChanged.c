@@ -115,11 +115,11 @@ LABEL_13:
   }
   v16 = -2147024882;
 LABEL_16:
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, &WPP_1c004e7844a83aef02453228989ecd61_Traceguids, v16);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_1c004e7844a83aef02453228989ecd61_Traceguids, v16);
   }
   AudPolicyLogError("PickerHostContextManager::OnHostedAppStateChanged", 80, v16);
 LABEL_21:

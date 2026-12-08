@@ -25,12 +25,12 @@ __int64 __fastcall Composition::_AddNewDevice(__int64 *a1, __int64 a2, _QWORD *a
   __int64 v7; // r13
   __int64 v8; // r14
   signed int v9; // eax
-  _QWORD *v10; // rsi
+  __int64 v10; // rsi
   __int64 v11; // rax
   __int64 v12; // rcx
   __int64 v13; // rdx
   volatile signed __int32 *v14; // rax
-  _QWORD *v15; // rcx
+  __int64 v15; // rcx
   volatile signed __int32 *v16; // r8
   __int64 v17; // rdx
   std::_Ref_count_base *v18; // rcx
@@ -73,7 +73,7 @@ __int64 __fastcall Composition::_AddNewDevice(__int64 *a1, __int64 a2, _QWORD *a
     }
     v6 += 16LL;
   }
-  v10 = (_QWORD *)*a3;
+  v10 = *a3;
   v11 = a1[1];
   v12 = 0LL;
   v13 = 0LL;
@@ -90,7 +90,7 @@ __int64 __fastcall Composition::_AddNewDevice(__int64 *a1, __int64 a2, _QWORD *a
     &v20,
     v23);
   winrt::impl::consume_Windows_UI_Composition_Internal_ISharedD3DDevice<winrt::Windows::UI::Composition::Internal::ISharedD3DDevice>::DeviceRemoved(
-    v10 + 3,
+    (_QWORD *)(v10 + 24),
     &v24,
     &v20);
   if ( v20 )
@@ -103,7 +103,7 @@ __int64 __fastcall Composition::_AddNewDevice(__int64 *a1, __int64 a2, _QWORD *a
   v16 = 0LL;
   if ( v14 )
   {
-    v15 = (_QWORD *)*a3;
+    v15 = *a3;
     v22[0] = *(std::_Ref_count_base **)a3;
     v22[1] = (std::_Ref_count_base *)v14;
     _InterlockedIncrement(v14 + 3);
@@ -129,7 +129,7 @@ __int64 __fastcall Composition::_AddNewDevice(__int64 *a1, __int64 a2, _QWORD *a
   {
     std::_Ref_count_base::_Decwref(v18);
   }
-  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)a2, a3);
+  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)a2, a3);
 LABEL_23:
   wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>(&v21);
   return a2;

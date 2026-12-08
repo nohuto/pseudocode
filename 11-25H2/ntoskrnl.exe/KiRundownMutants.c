@@ -40,7 +40,7 @@ void *__fastcall KiRundownMutants(ULONG_PTR BugCheckParameter1)
   char v19; // cl
   ULONG_PTR *v21; // rbx
   __int64 v22; // rdi
-  char v23; // al
+  unsigned __int8 v23; // al
   ULONG_PTR *v24; // rbx
   __int64 v25; // rdi
   int v26; // [rsp+30h] [rbp-158h]
@@ -122,7 +122,7 @@ LABEL_34:
             v26 = ++v6;
             if ( v6 == 32 )
             {
-              KiExitDispatcher(CurrentPrcb, v29);
+              KiExitDispatcher(CurrentPrcb, 0, 1, 1, v29);
               if ( (_DWORD)v5 )
               {
                 v21 = v31;
@@ -163,7 +163,7 @@ LABEL_5:
           switch ( v19 )
           {
             case 1:
-              if ( (unsigned __int8)KiTryUnwaitThread((__int64)CurrentPrcb, v17, *(unsigned __int16 *)(v17 + 18), &v30) )
+              if ( (unsigned __int8)KiTryUnwaitThread(CurrentPrcb, v17, *(unsigned __int16 *)(v17 + 18), &v30) )
               {
                 goto LABEL_33;
               }
@@ -183,7 +183,7 @@ LABEL_33:
               KeInsertQueueDpc(*(PRKDPC *)(v17 + 24), (PVOID)v12, (PVOID)v17);
               break;
             default:
-              KiTryUnwaitThread((__int64)CurrentPrcb, v17, 256LL, 0LL);
+              KiTryUnwaitThread(CurrentPrcb, v17, 256LL, 0LL);
               break;
           }
         }
@@ -222,7 +222,7 @@ LABEL_16:
   }
   v23 = v29;
   *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
-  result = (void *)KiExitDispatcher(CurrentPrcb, v23);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 1, v23);
   if ( (_DWORD)v5 )
   {
     v24 = v31;

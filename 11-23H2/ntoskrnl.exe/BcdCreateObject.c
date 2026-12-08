@@ -27,12 +27,7 @@ NTSTATUS BcdCreateObject(
   result = BiAcquireBcdSyncMutant(IsOfflineHandle);
   if ( result >= 0 )
   {
-    Object = BiCreateObject(
-               (__int64)BcdStoreHandle,
-               (__int64)Identifier,
-               (unsigned int *)Description,
-               0LL,
-               BcdObjectHandle);
+    Object = BiCreateObject((__int64)BcdStoreHandle, (__int64)Identifier, Description, 0LL, BcdObjectHandle);
     if ( Object >= 0 && BiIsLinkedToFirmwareVariable((__int64)*BcdObjectHandle, 0LL) )
     {
       BiSetFirmwareModified((__int64)BcdStoreHandle, 1);

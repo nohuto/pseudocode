@@ -68,7 +68,7 @@ void __fastcall CEndpointCharacteristics::ProcessPropertyChange(
   v28 = PKEY_AudioEndpoint_Disable_SysFx;
   for ( i = 0; (unsigned __int64)i < 7; i = v7 + 1 )
   {
-    if ( (unsigned int)operator==((__int64)a2, (__int64)&v16 + 20 * i) )
+    if ( (unsigned int)operator==(a2, (const struct _tagpropertykey *)&v16 + i) )
     {
       updated = EffectPack::UpdateAPOEnableStatus(*((EffectPack **)this + 48));
       if ( updated < 0 )
@@ -150,7 +150,7 @@ void __fastcall CEndpointCharacteristics::ProcessPropertyChange(
   v12 = &dword_1801EAB54;
   do
   {
-    if ( (unsigned int)operator==((__int64)a2, (__int64)&xmmword_1801EAB40 + 24 * (int)v11) )
+    if ( (unsigned int)operator==(a2, (const struct _tagpropertykey *)((char *)&xmmword_1801EAB40 + 24 * (int)v11)) )
     {
       EffectPack::MarkSystemEffectsForResolution(*((unsigned __int64 **)this + 48), *v12);
     }

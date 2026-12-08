@@ -70,27 +70,27 @@ char __fastcall CopilotHotkeyManager::InvokeCopilotOrCustomOption(
   int v16; // r12d
   const unsigned __int16 *v17; // rdx
   __int64 v19; // rdi
-  int (__fastcall *v20)(__int64, void **, ApplicationViewHelpers **); // rbx
-  void **v21; // rdx
+  int (__fastcall *v20)(__int64, PRTL_CRITICAL_SECTION_DEBUG, ApplicationViewHelpers **); // rbx
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rdx
   struct IApplicationView *v22; // rdx
   HWND WindowForView; // rax
-  const WCHAR *v24; // rax
+  PRTL_CRITICAL_SECTION_DEBUG v24; // rax
   HRESULT v25; // eax
   wil::details::in1diag3 *v26; // rcx
   __int64 v27; // rdx
-  const unsigned __int16 *v28; // rdx
+  const unsigned __int16 *p_SpinCount; // rdx
   int v29; // esi
   __int128 v30; // xmm6
   __int64 v31; // rcx
   const WCHAR *v32; // rdi
   HWND v33; // rbx
   winrt::Windows::Foundation::Uri *v34; // rax
-  void **v35; // rdx
-  const WCHAR *v36; // rax
+  PRTL_CRITICAL_SECTION_DEBUG v35; // rdx
+  PRTL_CRITICAL_SECTION_DEBUG v36; // rax
   __int64 v37; // rdx
   DWORD pcbData[2]; // [rsp+48h] [rbp-C0h] BYREF
-  const WCHAR *v39; // [rsp+50h] [rbp-B8h] BYREF
-  __int64 v40; // [rsp+58h] [rbp-B0h] BYREF
+  const WCHAR *p_Type; // [rsp+50h] [rbp-B8h] BYREF
+  struct IUnknown v40; // [rsp+58h] [rbp-B0h] BYREF
   int v41; // [rsp+60h] [rbp-A8h] BYREF
   struct IUnknown v42; // [rsp+68h] [rbp-A0h] BYREF
   LPVOID ppv; // [rsp+70h] [rbp-98h] BYREF
@@ -105,10 +105,9 @@ char __fastcall CopilotHotkeyManager::InvokeCopilotOrCustomOption(
   int v52; // [rsp+E8h] [rbp-20h]
   __int128 v53; // [rsp+ECh] [rbp-1Ch]
   HWND v54; // [rsp+100h] [rbp-8h]
-  void *v55[3]; // [rsp+108h] [rbp+0h] BYREF
-  unsigned __int64 v56; // [rsp+120h] [rbp+18h]
-  unsigned __int16 *v57[4]; // [rsp+128h] [rbp+20h] BYREF
-  void *v58[4]; // [rsp+148h] [rbp+40h] BYREF
+  _RTL_CRITICAL_SECTION v55; // [rsp+108h] [rbp+0h] BYREF
+  unsigned __int64 v56; // [rsp+140h] [rbp+38h]
+  void *v57[4]; // [rsp+148h] [rbp+40h] BYREF
   wchar_t String1[264]; // [rsp+168h] [rbp+60h] BYREF
   _WORD Src[264]; // [rsp+378h] [rbp+270h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+5E0h] [rbp+4D8h]
@@ -130,23 +129,23 @@ char __fastcall CopilotHotkeyManager::InvokeCopilotOrCustomOption(
       v6 = CopilotHotkeyManager::ToggleAppViewState((volatile signed __int32 **)this, (HWND)ppv);
       *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::operator->(
                     a3,
-                    (volatile signed __int32 **)&v39)
+                    (volatile signed __int32 **)&p_Type)
       + 277) = v6;
-      tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&v39);
+      tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&p_Type);
       if ( v6 )
       {
-        LODWORD(v40) = 1;
+        LODWORD(v40.lpVtbl) = 1;
         pcbData[1] = *((_DWORD *)this + 167);
         v7 = (const WCHAR *)((char *)this + 208);
         if ( *((_QWORD *)this + 29) > 7uLL )
         {
           v7 = *(const WCHAR **)v7;
         }
-        v39 = v7;
+        p_Type = v7;
         CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID const &,unsigned short const * const &,unsigned int,unsigned int,_GUID &>(
           &v41,
-          &v39,
-          (int *)&pcbData[1],
+          &p_Type,
+          (struct IUnknown *)&pcbData[1],
           (int *)&v40,
           (__int128 *)((char *)this + 180));
         return v6;
@@ -154,8 +153,8 @@ char __fastcall CopilotHotkeyManager::InvokeCopilotOrCustomOption(
     }
   }
   v8 = 0;
-  std::wstring::wstring((char **)v55, &pvData);
-  std::wstring::wstring((char **)v58, &pvData);
+  std::wstring::wstring((char **)&v55, &pvData);
+  std::wstring::wstring((char **)v57, &pvData);
   hkey = 0LL;
   CopilotButtonHelpers::EnsureBrandedKeyMDMPoliciesApplied(v10, v9);
   phkResult = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hkey);
@@ -168,8 +167,8 @@ char __fastcall CopilotHotkeyManager::InvokeCopilotOrCustomOption(
     {
 LABEL_63:
       wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hkey);
-      std::wstring::_Tidy_deallocate(v58);
-      std::wstring::_Tidy_deallocate(v55);
+      std::wstring::_Tidy_deallocate(v57);
+      std::wstring::_Tidy_deallocate((void **)&v55.DebugInfo);
       if ( !v6 )
       {
         LODWORD(v42.lpVtbl) = 0;
@@ -178,23 +177,23 @@ LABEL_63:
           &v41,
           v37,
           (int *)&pcbData[1],
-          (int *)&v42,
+          &v42,
           (__int128 *)((char *)this + 180));
       }
       return v6;
     }
-    std::wstring::assign(v55, L"Microsoft.Copilot_8wekyb3d8bbwe!App");
+    std::wstring::assign((void **)&v55.DebugInfo, L"Microsoft.Copilot_8wekyb3d8bbwe!App");
 LABEL_35:
     v46 = 0LL;
     v19 = *((_QWORD *)this + 20);
-    v20 = *(int (__fastcall **)(__int64, void **, ApplicationViewHelpers **))(*(_QWORD *)v19 + 64LL);
+    v20 = *(int (__fastcall **)(__int64, PRTL_CRITICAL_SECTION_DEBUG, ApplicationViewHelpers **))(*(_QWORD *)v19 + 64LL);
     wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v46);
-    v21 = v55;
-    if ( v56 > 7 )
+    DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)&v55;
+    if ( v55.LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
     {
-      v21 = (void **)v55[0];
+      DebugInfo = v55.DebugInfo;
     }
-    if ( v20(v19, v21, &v46) >= 0 )
+    if ( v20(v19, DebugInfo, &v46) >= 0 )
     {
       WindowForView = ApplicationViewHelpers::GetWindowForView(
                         (__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v46,
@@ -202,23 +201,23 @@ LABEL_35:
       v6 = CopilotHotkeyManager::ToggleAppViewState((volatile signed __int32 **)this, WindowForView);
       *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::operator->(
                     a3,
-                    (volatile signed __int32 **)&v39)
+                    (volatile signed __int32 **)&p_Type)
       + 277) = v6;
-      tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&v39);
+      tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&p_Type);
       if ( v6 )
       {
         pcbData[1] = 1;
-        LODWORD(v40) = *((_DWORD *)this + 167);
-        v24 = (const WCHAR *)v55;
-        if ( v56 > 7 )
+        LODWORD(v40.lpVtbl) = *((_DWORD *)this + 167);
+        v24 = (PRTL_CRITICAL_SECTION_DEBUG)&v55;
+        if ( v55.LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
         {
-          v24 = (const WCHAR *)v55[0];
+          v24 = v55.DebugInfo;
         }
-        v39 = v24;
+        p_Type = &v24->Type;
         CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID const &,unsigned short const * const &,unsigned int,unsigned int,_GUID &>(
           &v41,
-          &v39,
-          (int *)&v40,
+          &p_Type,
+          &v40,
           (int *)&pcbData[1],
           (__int128 *)((char *)this + 180));
         goto LABEL_62;
@@ -235,36 +234,36 @@ LABEL_35:
     if ( v25 >= 0 )
     {
       pcbData[1] = 0;
-      if ( v58[2] )
+      if ( v57[2] )
       {
         winrt::Windows::System::LauncherOptions::LauncherOptions(&v42);
-        std::wstring::wstring((__int64)v57, (__int64)this + 240);
-        v28 = (const unsigned __int16 *)v57;
-        if ( v57[3] > (unsigned __int16 *)7 )
+        std::wstring::wstring((__int64)&v55.SpinCount, (_RTL_CRITICAL_SECTION *)this + 6);
+        p_SpinCount = (const unsigned __int16 *)&v55.SpinCount;
+        if ( v56 > 7 )
         {
-          v28 = v57[0];
+          p_SpinCount = (const unsigned __int16 *)v55.SpinCount;
         }
-        winrt::param::hstring::hstring((winrt::param::hstring *)v49, v28);
+        winrt::param::hstring::hstring((winrt::param::hstring *)v49, p_SpinCount);
         winrt::impl::consume_Windows_System_ILauncherOptions2<winrt::Windows::System::LauncherOptions>::TargetApplicationPackageFamilyName(
           &v42,
           v49);
-        std::wstring::_Tidy_deallocate((void **)v57);
+        std::wstring::_Tidy_deallocate((void **)&v55.SpinCount);
         if ( CopilotHotkeyManager::IsTargetAppPackageInstalled(this) )
         {
           v29 = *((_DWORD *)this + 167);
           v30 = *(_OWORD *)((char *)this + 180);
           *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::operator->(
                         v47,
-                        (volatile signed __int32 **)&v39)
+                        (volatile signed __int32 **)&p_Type)
           + 277) = 1;
-          tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&v39);
+          tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&p_Type);
           v6 = 1;
-          winrt::Windows::Foundation::IUnknown::as<IInitializeWithWindow>(&v42, &v39);
+          winrt::Windows::Foundation::IUnknown::as<IInitializeWithWindow>(&v42, &p_Type);
           CopilotHotkeyManager::CreateHiddenOwnerHwnd(v31, &v48);
-          v32 = v39;
+          v32 = p_Type;
           v33 = v48;
-          (*(void (__fastcall **)(const WCHAR *, HWND))(*(_QWORD *)v39 + 24LL))(v39, v48);
-          winrt::param::hstring::hstring((__int64)v49, v58);
+          (*(void (__fastcall **)(const WCHAR *, HWND))(*(_QWORD *)p_Type + 24LL))(p_Type, v48);
+          winrt::param::hstring::hstring((__int64)v49, v57);
           v34 = winrt::Windows::Foundation::Uri::Uri(
                   (winrt::Windows::Foundation::Uri *)&v45,
                   (const struct winrt::param::hstring *)v49);
@@ -274,7 +273,7 @@ LABEL_35:
             (__int64 *)&v42);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v45);
           v50 = a2;
-          std::wstring::wstring((__int64)v51, (__int64)v55);
+          std::wstring::wstring((__int64)v51, &v55);
           v52 = v29;
           v53 = v30;
           v54 = v33;
@@ -284,27 +283,27 @@ LABEL_35:
             (_lambda_e0b4c11e34a0f506294f9806534489f0_ *)&v50);
           winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::TileCollection>,winrt::WindowsUdk::UI::StartScreen::TileCollection>::Completed(
             (__int64 *)&v47,
-            &v40);
-          if ( v40 )
+            (__int64 *)&v40);
+          if ( v40.lpVtbl )
           {
-            winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v40);
+            winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v40);
           }
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v47);
           wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>(&v48);
           if ( v32 )
           {
-            winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref((__int64 *)&v39);
+            winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref((__int64 *)&p_Type);
           }
         }
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v42);
         goto LABEL_61;
       }
-      v35 = v55;
-      if ( v56 > 7 )
+      v35 = (PRTL_CRITICAL_SECTION_DEBUG)&v55;
+      if ( v55.LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
       {
-        v35 = (void **)v55[0];
+        v35 = v55.DebugInfo;
       }
-      v25 = (*(__int64 (__fastcall **)(LPVOID, void **, _QWORD, _QWORD, DWORD *))(*(_QWORD *)ppv + 24LL))(
+      v25 = (*(__int64 (__fastcall **)(LPVOID, PRTL_CRITICAL_SECTION_DEBUG, _QWORD, _QWORD, DWORD *))(*(_QWORD *)ppv + 24LL))(
               ppv,
               v35,
               0LL,
@@ -319,18 +318,18 @@ LABEL_35:
                       (volatile signed __int32 **)&v45)
         + 277) = 1;
         tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&v45);
-        LODWORD(v40) = 1;
+        LODWORD(v40.lpVtbl) = 1;
         LODWORD(v42.lpVtbl) = *((_DWORD *)this + 167);
-        v36 = (const WCHAR *)v55;
-        if ( v56 > 7 )
+        v36 = (PRTL_CRITICAL_SECTION_DEBUG)&v55;
+        if ( v55.LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
         {
-          v36 = (const WCHAR *)v55[0];
+          v36 = v55.DebugInfo;
         }
-        v45 = v36;
+        v45 = &v36->Type;
         CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID const &,unsigned short const * const &,unsigned int,unsigned int,_GUID &>(
           &v41,
           &v45,
-          (int *)&v42,
+          &v42,
           (int *)&v40,
           (__int128 *)((char *)this + 180));
         goto LABEL_61;
@@ -359,26 +358,26 @@ LABEL_62:
   }
   if ( !wcscmp_0(String1, L"App") || !wcscmp_0(String1, L"AppEnforcedByPolicy") )
   {
-    LODWORD(v40) = 520;
+    LODWORD(v40.lpVtbl) = 520;
     if ( !RegGetValueW(hkey, 0LL, L"AppAumid", 2u, 0LL, Src, (LPDWORD)&v40) )
     {
       if ( Src[0] )
       {
-        std::wstring::assign(v55, Src);
+        std::wstring::assign((void **)&v55.DebugInfo, Src);
         *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::operator->(
                       a3,
-                      (volatile signed __int32 **)&v39)
+                      (volatile signed __int32 **)&p_Type)
         + 275) = 1;
-        tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&v39);
+        tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&p_Type);
         v8 = 1;
         if ( *((_QWORD *)this + 36) )
         {
           appended = CopilotHotkeyManager::AppendTimestampToUri(
-                       (__int64 *)v57,
+                       (__int64 *)&v55.SpinCount,
                        (__int64 *)this + 34,
                        *((_QWORD *)this + 84));
-          std::wstring::operator=((__int64)v58, (__int64)appended);
-          std::wstring::_Tidy_deallocate((void **)v57);
+          std::wstring::operator=((__int64)v57, (__int64)appended);
+          std::wstring::_Tidy_deallocate((void **)&v55.SpinCount);
         }
       }
     }
@@ -426,12 +425,12 @@ LABEL_62:
   }
   *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::operator->(
                 a3,
-                (volatile signed __int32 **)&v39)
+                (volatile signed __int32 **)&p_Type)
   + 276) = 1;
-  tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&v39);
-  tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)a3);
+  tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&p_Type);
+  tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)a3);
   wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hkey);
-  std::wstring::_Tidy_deallocate(v58);
-  std::wstring::_Tidy_deallocate(v55);
+  std::wstring::_Tidy_deallocate(v57);
+  std::wstring::_Tidy_deallocate((void **)&v55.DebugInfo);
   return 1;
 }

@@ -8,7 +8,7 @@
  *     <none>
  */
 
-bool __fastcall operator==(_DWORD *a1, _DWORD *a2)
+bool __fastcall operator==(struct _LUID *a1, _DWORD *a2)
 {
-  return *a1 == *a2 && a1[1] == a2[1];
+  return a1->LowPart == *a2 && a1->HighPart == a2[1];
 }

@@ -24,14 +24,14 @@ void __fastcall KiResetForceIdle(int a1, char a2)
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v8; // eax
   signed __int32 v9; // ett
-  unsigned int v10; // [rsp+48h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+48h] [rbp+10h] BYREF
   LARGE_INTEGER PerformanceCounter; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = 0;
   if ( !a2 )
   {
     v2 = KeDisableInterrupts();
-    v10 = 0;
+    v10.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&KiForceIdleLock, 0LL) )
     {
       do
@@ -79,7 +79,7 @@ void __fastcall KiResetForceIdle(int a1, char a2)
         while ( v9 != v8 );
         if ( (v8 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();

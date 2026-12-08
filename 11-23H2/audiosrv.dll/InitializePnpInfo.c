@@ -19,7 +19,7 @@ __int64 InitializePnpInfo(void)
   void *v6; // r15
   _DWORD *v7; // rax
   _DWORD *v8; // rax
-  CAudioSessionManager *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned __int16 v11; // dx
   PACL pDacl; // [rsp+30h] [rbp-48h] BYREF
   _SECURITY_ATTRIBUTES FileMappingAttributes; // [rsp+38h] [rbp-40h] BYREF
@@ -84,21 +84,21 @@ __int64 InitializePnpInfo(void)
             return 1;
           }
           v10 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             v11 = 20;
 LABEL_38:
-            WPP_SF_(*((_QWORD *)v10 + 2), v11, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids);
+            WPP_SF_(v10->Logger, v11, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids);
           }
         }
         else
         {
           v10 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             v11 = 21;
             goto LABEL_38;
@@ -108,9 +108,9 @@ LABEL_38:
       else
       {
         v10 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           v11 = 22;
           goto LABEL_38;
@@ -120,9 +120,9 @@ LABEL_38:
     else
     {
       v10 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         v11 = 23;
         goto LABEL_38;
@@ -132,9 +132,9 @@ LABEL_38:
   else
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v11 = 24;
       goto LABEL_38;

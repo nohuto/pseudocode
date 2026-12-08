@@ -144,7 +144,7 @@ __int64 __fastcall ObpStartRuntimeStackTrace(__int64 a1)
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ObpStackTraceLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ObpStackTraceLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ObpStackTraceLock);
     }
     KeAbPostRelease((ULONG_PTR)&ObpStackTraceLock);
     v18 = KeGetCurrentThread();
@@ -174,7 +174,7 @@ __int64 __fastcall ObpStartRuntimeStackTrace(__int64 a1)
     ObpTraceProcessName = (PCUNICODE_STRING)((unsigned __int64)&ObpRuntimeTraceProcessName & -(__int64)((v14 & 0x20) != 0));
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ObpStackTraceLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ObpStackTraceLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ObpStackTraceLock);
     }
     KeAbPostRelease((ULONG_PTR)&ObpStackTraceLock);
     v15 = KeGetCurrentThread();

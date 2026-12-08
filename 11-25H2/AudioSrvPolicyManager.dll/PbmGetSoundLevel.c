@@ -40,9 +40,9 @@ __int64 __fastcall PbmGetSoundLevel(
       v10 = v15;
       if ( v15 )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+          && WPP_GLOBAL_Control->Level >= 5u )
         {
           v11 = SoundLevelToString(*a5);
           WPP_SF_dS(

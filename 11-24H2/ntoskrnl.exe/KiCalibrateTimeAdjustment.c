@@ -127,7 +127,7 @@ LABEL_9:
     KeRebaselineInterruptTime();
     if ( CurrentPrcb->CycleAccumulationInitialized )
     {
-      KiRebaselineProcessorStartCycles((__int64)CurrentPrcb);
+      KiRebaselineProcessorStartCycles(CurrentPrcb);
     }
     if ( (xmmword_140FC7B10 & 0x8000) != 0 )
     {

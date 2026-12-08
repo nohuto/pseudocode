@@ -51,6 +51,6 @@ __int64 __fastcall ImmersiveMonitorHelper::SetSite(ImmersiveMonitorHelper *this,
     }
     Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 10);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)v4, (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)v4, a2);
   return 0LL;
 }

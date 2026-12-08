@@ -90,7 +90,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
   int v59; // [rsp+B4h] [rbp-294h] BYREF
   __int128 v60; // [rsp+B8h] [rbp-290h] BYREF
   char v61[4]; // [rsp+C8h] [rbp-280h] BYREF
-  float v62; // [rsp+CCh] [rbp-27Ch] BYREF
+  int v62; // [rsp+CCh] [rbp-27Ch] BYREF
   _QWORD v63[2]; // [rsp+D0h] [rbp-278h] BYREF
   int v64[4]; // [rsp+E0h] [rbp-268h] BYREF
   __int128 v65; // [rsp+F0h] [rbp-258h] BYREF
@@ -136,7 +136,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
       v58[0] = *((_BYTE *)a5 + 44);
       v80 = a5[4];
       v81[0] = a5[3];
-      v62 = *((float *)a5 + 1);
+      v62 = a5[1];
       LODWORD(v63[0]) = a5[2];
       HIDWORD(v63[0]) = a5[6];
       v59 = *a5;
@@ -173,7 +173,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
   *((float *)a8 + 3) = v18;
   *a9 = 0;
   *a10 = 0;
-  v19 = *((_BYTE *)a5 + 44) || *((_BYTE *)a5 + 45);
+  v19 = *((_WORD *)a5 + 22) != 0;
   *(_QWORD *)&v60 = 0LL;
   *((_QWORD *)&v60 + 1) = *((_QWORD *)a5 + 8);
   if ( KeyboardHosting::IsRectNull((KeyboardHosting *)(a5 + 14), v14) )
@@ -202,7 +202,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
       if ( ViewRectRelativeToInside < 0 )
       {
         v46 = 87LL;
-        goto LABEL_72;
+        goto LABEL_68;
       }
     }
     else
@@ -228,10 +228,10 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
       if ( ViewRectRelativeToInside < 0 )
       {
         v46 = 92LL;
-        goto LABEL_72;
+        goto LABEL_68;
       }
     }
-    goto LABEL_19;
+    goto LABEL_15;
   }
   if ( *a5 == 2 )
   {
@@ -263,9 +263,9 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
     if ( ViewRectRelativeToInside < 0 )
     {
       v46 = 100LL;
-      goto LABEL_72;
+      goto LABEL_68;
     }
-    goto LABEL_19;
+    goto LABEL_15;
   }
   if ( *a5 != 3 )
   {
@@ -410,7 +410,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
                                      - v18)
                              - (float)a5[4];
       }
-      goto LABEL_19;
+      goto LABEL_15;
     }
     v82 = *(struct tagRECT *)*(_QWORD *)&v82.left;
     v66 = *(_OWORD *)a5;
@@ -422,7 +422,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
     if ( v39 < 0 )
     {
       v40 = 137LL;
-LABEL_52:
+LABEL_48:
       wil::details::in1diag3::Return_Hr(
         retaddr,
         v40,
@@ -439,7 +439,7 @@ LABEL_52:
         {
           v59 = HIDWORD(v60);
           v63[0] = *(_QWORD *)((char *)&v60 + 4);
-          v62 = *(float *)&v60;
+          v62 = v60;
           *(_QWORD *)&v82.left = "ViewRectProvider::GetViewRectFromPositionAndSizeRequest - RelativeToWindow occluding ca"
                                  "ret, falling back to RelativeToCaret";
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
@@ -483,7 +483,7 @@ LABEL_52:
       if ( ViewRectRelativeToInside < 0 )
       {
         v46 = 152LL;
-LABEL_72:
+LABEL_68:
         wil::details::in1diag3::Return_Hr(
           retaddr,
           v46,
@@ -491,11 +491,11 @@ LABEL_72:
           (const char *)(unsigned int)ViewRectRelativeToInside);
         return (unsigned int)ViewRectRelativeToInside;
       }
-      goto LABEL_19;
+      goto LABEL_15;
     }
-LABEL_73:
+LABEL_69:
     v13 = (bool *)v65;
-    goto LABEL_19;
+    goto LABEL_15;
   }
   v82 = *(struct tagRECT *)v71[0];
   v66 = *(_OWORD *)a5;
@@ -507,11 +507,11 @@ LABEL_73:
   if ( v39 < 0 )
   {
     v40 = 115LL;
-    goto LABEL_52;
+    goto LABEL_48;
   }
   if ( !KeyboardHosting::ViewRectProvider::IsViewOccludingCaret(v47, (struct Windows::Foundation::Rect *)&v60, a2) )
   {
-    goto LABEL_73;
+    goto LABEL_69;
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TKEMLogging>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TKEMLogging>::GetImpl'::`2'::impl) )
   {
@@ -520,7 +520,7 @@ LABEL_73:
     {
       v59 = HIDWORD(v60);
       v63[0] = *(_QWORD *)((char *)&v60 + 4);
-      v62 = *(float *)&v60;
+      v62 = v60;
       *(_QWORD *)&v82.left = "ViewRectProvider::GetViewRectFromPositionAndSizeRequest - TextboxOverlay occluding caret, f"
                              "alling back to RelativeToCaret";
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
@@ -564,9 +564,9 @@ LABEL_73:
   if ( ViewRectRelativeToInside < 0 )
   {
     v46 = 131LL;
-    goto LABEL_72;
+    goto LABEL_68;
   }
-LABEL_19:
+LABEL_15:
   if ( KeyboardHosting::IsRectNull((KeyboardHosting *)(a5 + 14), v20) )
   {
     *(_OWORD *)a8 = v60;
@@ -587,7 +587,7 @@ LABEL_19:
       v57 = *a9;
       v59 = a8[3];
       v63[0] = *(_QWORD *)(a8 + 1);
-      v62 = *(float *)a8;
+      v62 = *a8;
       *(_QWORD *)&v82.left = "ViewRectProvider::GetViewRectFromPositionAndSizeRequest - Exit";
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>>(
         (__int64)v55,

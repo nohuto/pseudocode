@@ -7,7 +7,12 @@
  *     RtlCountSetBitsAffinityEx
  */
 
-char __fastcall PPmHeteroHgsUpdateOrderValue(__int64 a1, __int64 a2, __int64 a3, unsigned int a4, char a5)
+char __fastcall PPmHeteroHgsUpdateOrderValue(
+        __int64 a1,
+        __int64 a2,
+        struct _KAFFINITY_EX *a3,
+        unsigned int a4,
+        char a5)
 {
   char v5; // r13
   __int64 v6; // r12
@@ -108,13 +113,13 @@ char __fastcall PPmHeteroHgsUpdateOrderValue(__int64 a1, __int64 a2, __int64 a3,
   }
   for ( k = 0; ; ++k )
   {
-    if ( k >= *(_WORD *)a3 )
+    if ( k >= a3->Count )
     {
       v18 = 0;
       v42 = 1;
       goto LABEL_20;
     }
-    if ( *(_QWORD *)(a3 + 8LL * k + 8) )
+    if ( a3->Bitmap[k] )
     {
       break;
     }
@@ -122,8 +127,8 @@ char __fastcall PPmHeteroHgsUpdateOrderValue(__int64 a1, __int64 a2, __int64 a3,
   v18 = 1;
   v42 = 2;
 LABEL_20:
-  v19 = *(_QWORD *)(a3 + 8);
-  for ( m = 0; ; v19 = *(_QWORD *)(a3 + 8LL * m + 8) )
+  v19 = a3->Bitmap[0];
+  for ( m = 0; ; v19 = a3->Bitmap[m] )
   {
     while ( v19 )
     {
@@ -144,7 +149,7 @@ LABEL_20:
         *(_BYTE *)(v22 + 4 * v6 + 5) = 0;
       }
     }
-    if ( ++m >= *(_WORD *)a3 )
+    if ( ++m >= a3->Count )
     {
       break;
     }

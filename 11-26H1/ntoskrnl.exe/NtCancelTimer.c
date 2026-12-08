@@ -131,7 +131,7 @@ NTSTATUS NtCancelTimer(HANDLE TimerHandle, PBOOLEAN CurrentState)
           ExfTryToWakePushLock((volatile signed __int64 *)&ExpWakeTimerLock);
         }
         KeAbPostRelease((ULONG_PTR)&ExpWakeTimerLock);
-        KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+        KiLeaveCriticalRegionUnsafe(CurrentThread);
       }
       if ( CurrentState )
       {

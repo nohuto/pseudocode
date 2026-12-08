@@ -125,7 +125,7 @@ __int64 __fastcall MiHandleInsertedImageVad(__int64 a1)
       *(_DWORD *)(a1 + 52) = 1073741838;
     }
   }
-  if ( (PerfGlobalGroupMask & 0x8000) != 0 )
+  if ( (PerfGlobalGroupMask[0] & 0x8000) != 0 )
   {
     MiLogMapFileEvent(v2, 0x425u);
   }

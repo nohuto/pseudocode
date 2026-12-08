@@ -305,7 +305,7 @@ LABEL_58:
 LABEL_13:
   if ( v16 != -1LL )
   {
-    RtlSetBitsEx((__int64)a1, v16, a2);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)a1, v16, a2);
   }
   return v16;
 }

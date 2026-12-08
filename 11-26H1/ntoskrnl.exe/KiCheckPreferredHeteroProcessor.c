@@ -19,21 +19,21 @@
  *     RtlCopyVolatileMemory
  */
 
-_BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3)
+_BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, struct _KPRCB *a2, int a3)
 {
   __int64 v5; // r12
   struct _KPRCB *CurrentPrcb; // r14
-  __int64 v7; // rdi
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rdi
   _WORD *v8; // rdx
-  __int64 v9; // rax
+  __int64 Group; // rax
   __int64 v10; // rdx
   __int64 v11; // rbx
-  __int64 v12; // rax
-  __int64 v13; // rbx
+  unsigned __int64 IdleNonParkedCpuSet; // rax
+  unsigned __int64 v13; // rbx
   __int64 v14; // r14
-  __int64 v15; // r15
-  __int64 v16; // rdx
-  __int64 v17; // r12
+  unsigned __int64 v15; // r15
+  unsigned __int64 IdleSmtSet; // rdx
+  unsigned __int64 v17; // r12
   __int64 v18; // r8
   unsigned __int8 i; // dl
   unsigned __int64 v20; // r14
@@ -65,58 +65,60 @@ _BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3
     return 0LL;
   }
   KiHeteroComputeThreadWorkloadProperties(v5, (__int64)v32);
-  v7 = *(_QWORD *)(a2 + 192);
+  SchedulerSubNode = a2->SchedulerSubNode;
   v8 = *(_WORD **)(v5 + 576);
-  v9 = *(unsigned __int16 *)(v7 + 136);
-  v10 = (unsigned __int16)v9 >= *v8 ? 0LL : *(_QWORD *)&v8[4 * v9 + 4];
-  if ( (v10 & *(_QWORD *)(v7 + 128)) == 0 )
+  Group = SchedulerSubNode->Affinity.Group;
+  v10 = (unsigned __int16)Group >= *v8 ? 0LL : *(_QWORD *)&v8[4 * Group + 4];
+  if ( (v10 & SchedulerSubNode->Affinity.Mask) == 0 )
   {
     return 0LL;
   }
-  KiGenerateHeteroSets(*(_QWORD *)(a2 + 192), v10, v32[1], SDWORD1(v32[0]), SDWORD2(v32[0]), (__int64 *)&v34);
+  KiGenerateHeteroSets((__int64)a2->SchedulerSubNode, v10, v32[1], SDWORD1(v32[0]), SDWORD2(v32[0]), (__int64 *)&v34);
   v11 = v35;
-  if ( (v35 & *(_QWORD *)(a2 + 200)) == 0 )
+  if ( (v35 & a2->GroupSetMember) == 0 )
   {
     return 1LL;
   }
   if ( (unsigned int)Feature_HeteroRescheduleFixes__private_IsEnabledNoReportingNoInline() )
   {
-    v12 = a3 ? *(_QWORD *)(v7 + 8) : *(_QWORD *)(v7 + 8) & CurrentPrcb->GroupSetMember;
+    IdleNonParkedCpuSet = a3
+                        ? SchedulerSubNode->IdleNonParkedCpuSet
+                        : SchedulerSubNode->IdleNonParkedCpuSet & CurrentPrcb->GroupSetMember;
   }
   else
   {
-    v12 = *(_QWORD *)(v7 + 8);
+    IdleNonParkedCpuSet = SchedulerSubNode->IdleNonParkedCpuSet;
   }
-  v13 = v12 & v11;
+  v13 = IdleNonParkedCpuSet & v11;
   if ( KiIsQosGroupingActive()
     && KiIsQosGroupingClass(SDWORD1(v32[0]))
     && KeHeteroSystemQos
-    && (*(_QWORD *)(v7 + 328) & v13) != 0
-    && (*(_QWORD *)(v7 + 328) & *(_QWORD *)(a2 + 200)) == 0LL )
+    && (SchedulerSubNode->PpmQosGroupingSets.SmtSet & v13) != 0
+    && (SchedulerSubNode->PpmQosGroupingSets.SmtSet & a2->GroupSetMember) == 0 )
   {
     return 1LL;
   }
   v14 = v34;
-  if ( ((unsigned __int64)v34 & *(_QWORD *)(a2 + 200)) != 0 )
+  if ( ((unsigned __int64)v34 & a2->GroupSetMember) != 0 )
   {
     return 0LL;
   }
   if ( (unsigned int)Feature_HeteroRescheduleFixes__private_IsEnabledNoReportingNoInline() || a3 )
   {
-    v15 = *(_QWORD *)(a2 + 200) | *(_QWORD *)(v7 + 16);
-    v16 = *(_QWORD *)(v7 + 24);
-    if ( (v15 & *(_QWORD *)(a2 + 36640)) == *(_QWORD *)(a2 + 36640) || (v16 & v13) != 0 )
+    v15 = a2->GroupSetMember | SchedulerSubNode->IdleCpuSet;
+    IdleSmtSet = SchedulerSubNode->IdleSmtSet;
+    if ( (v15 & a2->CoreProcessorSet) == a2->CoreProcessorSet || (IdleSmtSet & v13) != 0 )
     {
-      v13 &= v16;
+      v13 &= IdleSmtSet;
     }
-    if ( (*(_BYTE *)(v7 + 184) & 4) != 0 )
+    if ( (*(_BYTE *)&SchedulerSubNode->Flags & 4) != 0 )
     {
-      v17 = v13 & *(_QWORD *)(a2 + 36664);
-      RtlCopyVolatileMemory(Destination, (const volatile void *)(v7 + 576), 0x40uLL);
+      v17 = v13 & a2->GroupModuleProcessorSet;
+      RtlCopyVolatileMemory(Destination, &SchedulerSubNode->ModuleShareCounts, 0x40uLL);
       v18 = 0LL;
       for ( i = 0; i < 0x40u; ++i )
       {
-        if ( _bittest64(&v13, i) && Destination[i] < Destination[*(unsigned __int8 *)(a2 + 209)] )
+        if ( _bittest64((const __int64 *)&v13, i) && Destination[i] < Destination[a2->GroupIndex] )
         {
           v18 |= 1LL << i;
         }
@@ -131,10 +133,10 @@ _BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3
     if ( !(unsigned int)Feature_HeteroRescheduleFixes__private_IsEnabledNoReportingNoInline() || a3 )
     {
       v20 = v13 & *((_QWORD *)&v34 + 1) & ~v14;
-      ProcessorClassForPolicy = KiGetProcessorClassForPolicy(a2, SHIDWORD(v32[0]), v32[1]);
+      ProcessorClassForPolicy = KiGetProcessorClassForPolicy((__int64)a2, SHIDWORD(v32[0]), v32[1]);
       while ( v20 )
       {
-        v27 = *(unsigned __int16 *)(v7 + 136) << 6;
+        v27 = SchedulerSubNode->Affinity.Group << 6;
         _BitScanReverse64(&v28, v20);
         LODWORD(v33) = 0;
         if ( (unsigned __int8)KiGetProcessorClassForPolicy(
@@ -149,13 +151,13 @@ _BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3
       if ( *(_QWORD *)((char *)v32 + 4) == 0x100000000LL
         && (unsigned int)(v22 - 1) <= 1
         && !DWORD1(v32[1])
-        && !*(_DWORD *)(a2 + 33880)
-        && !*(_DWORD *)(*(_QWORD *)(a2 + 36616) + 8LL) )
+        && !a2->ReadySummary
+        && !a2->SharedReadyQueue->ReadySummary )
       {
-        v24 = *((_QWORD *)&v34 + 1) & *(_QWORD *)(v7 + 80) & ~v15;
-        if ( (*(_BYTE *)(v7 + 184) & 2) != 0 && (v15 & *(_QWORD *)(a2 + 36640)) == *(_QWORD *)(a2 + 36640) )
+        v24 = *((_QWORD *)&v34 + 1) & SchedulerSubNode->NonParkedSet & ~v15;
+        if ( (*(_BYTE *)&SchedulerSubNode->Flags & 2) != 0 && (v15 & a2->CoreProcessorSet) == a2->CoreProcessorSet )
         {
-          RtlCopyVolatileMemory(Destination, (const volatile void *)(v7 + 512), 0x40uLL);
+          RtlCopyVolatileMemory(Destination, &SchedulerSubNode->CoreShareCounts, 0x40uLL);
           v30 = 0LL;
           for ( j = 0; j < 0x40u; ++j )
           {
@@ -180,7 +182,7 @@ _BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3
           if ( KiHeteroScanQueueForPreemptionSwapTarget(
                  *(_QWORD *)(KiProcessorBlock[BiasedProcessorIndex] + 36616),
                  v26,
-                 a2,
+                 (__int64)a2,
                  v24,
                  (__int64)v32) )
           {

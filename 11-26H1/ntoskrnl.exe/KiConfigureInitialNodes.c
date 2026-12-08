@@ -8,7 +8,7 @@
  *     KiInitializeSchedulerSubNode
  */
 
-PVOID __fastcall KiConfigureInitialNodes(__int64 a1)
+PVOID __fastcall KiConfigureInitialNodes(struct _KPRCB *a1)
 {
   __m128i si128; // xmm0
   PVOID result; // rax
@@ -44,10 +44,10 @@ PVOID __fastcall KiConfigureInitialNodes(__int64 a1)
   qword_140F281E0 = word_140E14F00;
   dword_140F281B4 = 1;
   KiAllocateProcessorNumber(0, (__int64)&v4);
-  result = KiAssignProcessorNumberToPrcb(a1, (char *)&v4, 0);
+  result = KiAssignProcessorNumberToPrcb((__int64)a1, (char *)&v4, 0);
   qword_140E14FA0 |= 1uLL;
   qword_140E14F50 |= 1uLL;
-  *(_BYTE *)(a1 + 35) = 1;
+  a1->IdleState = 1;
   qword_140FC3930[0] |= 1uLL;
   return result;
 }

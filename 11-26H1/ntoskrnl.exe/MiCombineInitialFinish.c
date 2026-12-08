@@ -39,7 +39,7 @@ void __fastcall MiCombineInitialFinish(
 {
   _QWORD *v7; // rax
   unsigned __int64 v8; // r12
-  __int64 v10; // rdi
+  unsigned __int64 v10; // rdi
   __int64 *v11; // r12
   __int64 v12; // rsi
   __int64 v13; // rdi
@@ -74,7 +74,7 @@ void __fastcall MiCombineInitialFinish(
   __int64 v42; // [rsp+78h] [rbp-69h]
   ULONG_PTR ContainingPageTable; // [rsp+80h] [rbp-61h]
   __int64 v44; // [rsp+88h] [rbp-59h]
-  __int64 v45; // [rsp+90h] [rbp-51h]
+  _QWORD *v45; // [rsp+90h] [rbp-51h]
   _QWORD *v46; // [rsp+98h] [rbp-49h]
   __int128 v47; // [rsp+A0h] [rbp-41h] BYREF
   __int128 v48; // [rsp+B0h] [rbp-31h]
@@ -89,7 +89,7 @@ void __fastcall MiCombineInitialFinish(
   v37 = *v7;
   v44 = a3;
   v40 = a2;
-  v10 = (__int64)(a2 + 4);
+  v10 = (unsigned __int64)(a2 + 4);
   v11 = (__int64 *)(((v8 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v35 = v11;
   v36 = a2 + 4;
@@ -98,8 +98,8 @@ void __fastcall MiCombineInitialFinish(
   v42 = v10 & 0x7FFFFFFFFFFFFFFFLL;
   v41 = (__int64)(a5 + 0x220000000000LL) / 48;
   v49[0] = (__int64)BugCheckParameter2[0x22000000000LL].m128i_i64 / 48;
-  v45 = (__int64)v39[14];
-  v38 = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(v45 + 174));
+  v45 = v39[14];
+  v38 = *((_QWORD *)qword_140E2EF88 + *((unsigned __int16 *)v45 + 87));
   v33 = v37 != v38;
   v40[7] = 1LL;
   if ( a4 )
@@ -130,7 +130,7 @@ void __fastcall MiCombineInitialFinish(
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v34);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v34);
     }
     while ( *(__int64 *)(v12 - 0x21FFFFFFFFE8LL) < 0 );
   }
@@ -145,7 +145,7 @@ void __fastcall MiCombineInitialFinish(
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v33);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v33);
     }
     while ( *(__int64 *)(a5 + 24) < 0 );
   }
@@ -214,8 +214,8 @@ void __fastcall MiCombineInitialFinish(
     v22 = *(_QWORD *)(v44 + 16) & 0xFFFFFFFFFFFFF000uLL;
     *(_QWORD *)(v44 + 16) = BugCheckParameter2;
     MiInsertTbFlushEntry(a4, v22, 1LL, 0);
-    v24 = v45;
-    if ( (*(_DWORD *)(v45 + 184) & 0xF) == 0 )
+    v24 = (__int64)v45;
+    if ( (v45[23] & 0xF) == 0 )
     {
       MiSetWsleProtection(v23, v22, 0);
     }

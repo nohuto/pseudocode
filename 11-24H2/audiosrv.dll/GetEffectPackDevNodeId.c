@@ -63,7 +63,7 @@ LABEL_14:
         v9 = 29LL;
         goto LABEL_8;
       }
-      v6 = _AllocString<CTCoAllocPolicy>(v8, v7, pvar.bstrVal, a2);
+      v6 = _AllocString<CTCoAllocPolicy>(v8, v7, pvar.bstrVal, (IMMDevice *)a2);
       v4 = v6;
       if ( v6 >= 0 )
       {

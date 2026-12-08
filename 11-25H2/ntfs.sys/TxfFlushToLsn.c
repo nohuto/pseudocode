@@ -64,7 +64,7 @@ __int64 __fastcall TxfFlushToLsn(__int64 a1, __int64 a2)
   }
   if ( v4 )
   {
-    NtfsCleanupIrpContext(v4, 0LL);
+    NtfsCleanupIrpContext((__int64)v4, 0);
   }
   return v7;
 }

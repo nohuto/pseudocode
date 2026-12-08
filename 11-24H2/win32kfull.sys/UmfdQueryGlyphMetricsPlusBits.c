@@ -7,14 +7,20 @@
  *     ?UmfdClientSendAndWaitForCompletion@@YAJW4FontDriverType@@PEAVFontDriverDdiRequest@@@Z
  */
 
-__int64 __fastcall UmfdQueryGlyphMetricsPlusBits(__int64 a1, __int64 a2, int a3, int a4, __int64 a5, __int64 a6)
+__int64 __fastcall UmfdQueryGlyphMetricsPlusBits(
+        __int64 a1,
+        struct _FONTOBJ *a2,
+        int a3,
+        int a4,
+        __int64 a5,
+        __int64 a6)
 {
   int v10; // eax
   unsigned int v11; // ecx
   _QWORD v13[6]; // [rsp+28h] [rbp-49h] BYREF
   int v14; // [rsp+58h] [rbp-19h]
   int v15; // [rsp+5Ch] [rbp-15h]
-  __int64 v16; // [rsp+60h] [rbp-11h]
+  struct _FONTOBJ *v16; // [rsp+60h] [rbp-11h]
   __int128 v17; // [rsp+68h] [rbp-9h]
   int v18; // [rsp+78h] [rbp+7h]
   int v19; // [rsp+7Ch] [rbp+Bh]
@@ -38,7 +44,7 @@ __int64 __fastcall UmfdQueryGlyphMetricsPlusBits(__int64 a1, __int64 a2, int a3,
   v17 = 0LL;
   v18 = a4;
   v19 = -1;
-  v10 = UmfdClientSendAndWaitForCompletion(*(_DWORD *)(*(_QWORD *)(a2 + 24) + 20LL), (__int64)v13);
+  v10 = UmfdClientSendAndWaitForCompletion(*(_DWORD *)(a2->iFile + 20), (__int64)v13);
   v11 = v19;
   if ( v10 < 0 )
   {

@@ -29,7 +29,7 @@ ULONG McTemplateU0qx_EventWriteTransfer(__int64 a1, __int64 a2, __int64 a3, ...)
   v10 = 0;
   v9 = 8;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_DEBUG_FRAME_COUNTER_EVENT,
            a3,
            3u,

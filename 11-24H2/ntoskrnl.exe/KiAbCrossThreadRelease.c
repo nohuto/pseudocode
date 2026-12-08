@@ -13,7 +13,7 @@ __int64 __fastcall KiAbCrossThreadRelease(__int64 a1, __int64 a2, struct _KTHREA
   int v6; // r8d
   __int64 result; // rax
 
-  KiAbEntryRemoveFromTree((char *)a2, a2);
+  KiAbEntryRemoveFromTree((_KLOCK_ENTRY *)a2, a2);
   v6 = *(_DWORD *)(a2 + 80);
   *(_DWORD *)(a2 + 80) = 0;
   *(_BYTE *)(a2 + 10) = 0;

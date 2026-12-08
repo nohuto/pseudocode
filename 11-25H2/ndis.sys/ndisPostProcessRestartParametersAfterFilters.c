@@ -22,7 +22,7 @@ char __fastcall ndisPostProcessRestartParametersAfterFilters(
   unsigned int v12; // [rsp+58h] [rbp+10h] BYREF
   union _NET_LUID_LH v13; // [rsp+60h] [rbp+18h] BYREF
 
-  ndisEnumerateFilterInstances((__int64)a1, (__int64)&a2->FilterInstanceBuffer);
+  ndisEnumerateFilterInstances(a1, &a2->FilterInstanceBuffer);
   m_numElements = a2->FilterInstanceBuffer.m_numElements;
   if ( m_numElements )
   {

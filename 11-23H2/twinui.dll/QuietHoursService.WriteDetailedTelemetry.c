@@ -19,7 +19,7 @@ void __fastcall QuietHoursService::WriteDetailedTelemetry(
         const unsigned __int16 *a6)
 {
   __int64 v9; // rcx
-  LPWSTR FileNameW; // rbx
+  WCHAR *FileNameW; // rbx
   _DWORD *v11; // rcx
   __int64 v12; // r9
   __int64 v13; // r8

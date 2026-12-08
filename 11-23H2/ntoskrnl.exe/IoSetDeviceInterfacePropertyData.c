@@ -16,7 +16,7 @@ NTSTATUS IoSetDeviceInterfacePropertyData(
         PVOID Data)
 {
   return PnpSetDeviceInterfacePropertyData(
-           (__int64)SymbolicLinkName,
+           SymbolicLinkName,
            (__int64)PropertyKey,
            Lcid,
            Data != 0LL ? Type : 0,

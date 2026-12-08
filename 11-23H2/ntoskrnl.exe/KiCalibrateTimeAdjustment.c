@@ -125,7 +125,7 @@ void __fastcall KiCalibrateTimeAdjustment(ULONG_PTR Argument)
     while ( *(_DWORD *)(Argument + 28) );
   }
   v19 = v5 & 1;
-  if ( KiSelectActiveTimerTable((__int64)CurrentPrcb, 1) )
+  if ( KiSelectActiveTimerTable(CurrentPrcb, 1) )
   {
     KeRemoveQueueDpc(&CurrentPrcb->TimerExpirationDpc);
     KeInsertQueueDpc(

@@ -18,7 +18,7 @@ void __fastcall KiSetSystemTimeDpc(__int64 a1, __int64 a2, volatile signed __int
 {
   signed __int32 v6; // eax
   unsigned int v7; // edi
-  volatile signed __int32 v8; // eax
+  signed __int32 v8; // eax
   unsigned int v9; // r14d
   char v10; // r15
   struct _KPRCB *CurrentPrcb; // rsi
@@ -44,7 +44,7 @@ void __fastcall KiSetSystemTimeDpc(__int64 a1, __int64 a2, volatile signed __int
   bool j; // zf
   int v32; // esi
   signed __int32 v33; // eax
-  __int64 v34; // rcx
+  struct _KPRCB *v34; // rcx
   signed __int32 v35; // edx
   bool k; // zf
   int v37; // esi
@@ -213,7 +213,7 @@ LABEL_25:
   {
     if ( p_TimerTable )
     {
-      KiAdjustTimerDueTimes((__int64)CurrentPrcb, p_TimerTable, a2);
+      KiAdjustTimerDueTimes(CurrentPrcb, p_TimerTable, a2);
     }
     v26 = _InterlockedDecrement((volatile signed __int32 *)a4);
     v27 = ~v26 & 0x80000000;
@@ -270,7 +270,7 @@ LABEL_25:
       KeWakeAddressAll(a4);
     }
   }
-  v34 = (__int64)v41;
+  v34 = v41;
   _InterlockedDecrement(v40);
   KiExitDispatcher(v34, 0LL, 1, 0, 2u);
 }

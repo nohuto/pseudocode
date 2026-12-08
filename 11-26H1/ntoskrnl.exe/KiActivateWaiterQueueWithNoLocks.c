@@ -16,23 +16,23 @@
  *     KiWakePriQueueWaiter
  */
 
-unsigned __int64 __fastcall KiActivateWaiterQueueWithNoLocks(__int64 a1, unsigned __int64 a2, _QWORD *a3)
+unsigned __int64 __fastcall KiActivateWaiterQueueWithNoLocks(struct _KTHREAD *a1, unsigned __int64 a2, _QWORD *a3)
 {
-  _DWORD *v5; // rbx
+  LONG *v5; // rbx
   unsigned __int64 result; // rax
   int v7; // ett
-  ULONG_PTR v8; // rdi
-  __int64 v9; // rax
-  _QWORD *v10; // rcx
-  __int64 v11; // rsi
+  _DISPATCHER_HEADER *volatile Queue; // rdi
+  _QWORD *v9; // rax
+  _QWORD **v10; // rcx
+  __int64 Value; // rsi
   unsigned __int64 *v12; // rcx
   _QWORD *v13; // rbx
-  __int64 v14; // rcx
-  void *retaddr; // [rsp+48h] [rbp+0h]
-  int v16; // [rsp+50h] [rbp+8h] BYREF
+  __int64 QueuePriority; // rcx
+  __int64 retaddr; // [rsp+48h] [rbp+0h]
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+50h] [rbp+8h] BYREF
 
-  v5 = (_DWORD *)((char *)&KiObjectRundownLocks + 64 * ((a2 >> 4) & 0x3F));
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  v5 = &KiObjectRundownLocks[16 * ((a2 >> 4) & 0x3F)];
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     _m_prefetchw(v5);
     LODWORD(result) = *v5 & 0x7FFFFFFF;
@@ -55,78 +55,79 @@ unsigned __int64 __fastcall KiActivateWaiterQueueWithNoLocks(__int64 a1, unsigne
   {
     result = ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v5, 0xFFu);
   }
-  v8 = *(_QWORD *)(a1 + 232);
-  if ( v8 )
+  Queue = a1->Queue;
+  if ( Queue )
   {
-    KiAcquireKobjectLockSafe(*(volatile signed __int32 **)(a1 + 232));
-    result = *(_QWORD *)(a1 + 232);
+    KiAcquireKobjectLockSafe(&a1->Queue->Lock);
+    result = (unsigned __int64)a1->Queue;
     if ( !result )
     {
-      _InterlockedAnd((volatile signed __int32 *)v8, 0xFFFFFF7F);
-      v8 = 0LL;
+      _InterlockedAnd(&Queue->Lock, 0xFFFFFF7F);
+      Queue = 0LL;
     }
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
+    || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
   {
     _InterlockedAnd(v5, 0xBFFFFFFF);
     _InterlockedDecrement(v5);
   }
   else
   {
-    result = ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v5, retaddr);
+    ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v5, retaddr);
   }
-  if ( v8 )
+  if ( Queue )
   {
     if ( a3 )
     {
-      if ( (*(_BYTE *)v8 & 0x7F) == 0x15 )
+      if ( (Queue->Type & 0x7F) == 0x15 )
       {
-        v16 = 0;
-        while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+        v16.Value = 0;
+        while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
         {
           do
           {
-            KeYieldProcessorEx((unsigned int *)&v16);
+            KeYieldProcessorEx(&v16);
           }
-          while ( *(_QWORD *)(a1 + 64) );
+          while ( a1->ThreadLock );
         }
-        v14 = (unsigned __int8)*(_DWORD *)(a1 + 540);
-        *(_DWORD *)(a1 + 540) = (unsigned __int8)*(_DWORD *)(a1 + 540) | 0x100;
-        _InterlockedDecrement((volatile signed __int32 *)(v8 + 4 * v14 + 536));
-        *(_QWORD *)(a1 + 64) = 0LL;
+        QueuePriority = (unsigned __int8)a1->QueuePriority;
+        a1->QueuePriority = (unsigned __int8)a1->QueuePriority | 0x100;
+        _InterlockedDecrement((volatile signed __int32 *)&Queue[22].WaitListHead + QueuePriority);
+        a1->ThreadLock = 0LL;
       }
       else
       {
-        _InterlockedDecrement((volatile signed __int32 *)(v8 + 40));
+        _InterlockedDecrement((volatile signed __int32 *)&Queue[1].WaitListHead.Blink);
       }
-      v9 = *a3;
-      if ( *(_QWORD **)(*a3 + 8LL) != a3 || (v10 = (_QWORD *)a3[1], (_QWORD *)*v10 != a3) )
+      v9 = (_QWORD *)*a3;
+      if ( *(_QWORD **)(*a3 + 8LL) != a3 || (v10 = (_QWORD **)a3[1], *v10 != a3) )
       {
 LABEL_28:
         __fastfail(3u);
       }
       *v10 = v9;
-      *(_QWORD *)(v9 + 8) = v10;
-      *(_QWORD *)(a1 + 232) = 0LL;
+      v9[1] = v10;
+      a1->Queue = 0LL;
     }
-    if ( (*(_BYTE *)v8 & 0x7F) == 0x15 )
+    if ( (Queue->Type & 0x7F) == 0x15 )
     {
-      result = v8 + 8;
-      v16 = 0;
+      result = (unsigned __int64)&Queue->WaitListHead;
+      v16.Value = 0;
       if ( *(_QWORD *)result != result )
       {
-        if ( *(_DWORD *)(v8 + 4) )
+        if ( Queue->SignalState )
         {
-          result = (unsigned __int64)KiAttemptFastRemovePriQueue(v8, (unsigned int *)&v16, -1);
+          result = (unsigned __int64)KiAttemptFastRemovePriQueue((ULONG_PTR)Queue, (unsigned int *)&v16, -1);
           v13 = (_QWORD *)result;
           if ( result )
           {
-            v11 = v16;
-            result = KiWakePriQueueWaiter((__int64)KeGetCurrentPrcb(), v8, result, v16);
+            Value = (int)v16.Value;
+            result = KiWakePriQueueWaiter(KeGetCurrentPrcb(), (__int64)Queue, result, v16.Value);
             if ( !(_BYTE)result )
             {
-              ++*(_DWORD *)(v8 + 4);
-              v12 = (unsigned __int64 *)(v8 + 16 * v11 + 24);
+              ++Queue->SignalState;
+              v12 = (unsigned __int64 *)((char *)&Queue[1] + 16 * Value);
               result = *v12;
               if ( *(unsigned __int64 **)(*v12 + 8) != v12 )
               {
@@ -140,11 +141,11 @@ LABEL_28:
           }
         }
       }
-      _InterlockedAnd((volatile signed __int32 *)v8, 0xFFFFFF7F);
+      _InterlockedAnd(&Queue->Lock, 0xFFFFFF7F);
     }
     else
     {
-      return KiActivateWaiterKQueue(v8);
+      return KiActivateWaiterKQueue((__int64)Queue);
     }
   }
   return result;

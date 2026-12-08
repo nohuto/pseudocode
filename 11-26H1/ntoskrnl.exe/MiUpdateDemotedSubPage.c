@@ -11,7 +11,7 @@
 __int64 __fastcall MiUpdateDemotedSubPage(__int64 a1, __int64 a2, int a3)
 {
   unsigned int v3; // esi
-  unsigned int v8; // [rsp+50h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v8; // [rsp+50h] [rbp+18h] BYREF
 
   v3 = 0;
   if ( a3 == 3 )
@@ -27,7 +27,7 @@ __int64 __fastcall MiUpdateDemotedSubPage(__int64 a1, __int64 a2, int a3)
   {
     if ( a2 != a1 )
     {
-      v8 = 0;
+      v8.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
       {
         do

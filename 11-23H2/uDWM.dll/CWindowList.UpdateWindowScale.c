@@ -206,9 +206,9 @@ __int64 __fastcall CWindowList::UpdateWindowScale(
     *(_QWORD *)(v17 + 128) = v59;
     if ( (*(_BYTE *)(v17 + 92) & 1) != 0 )
     {
-      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v17 + 24LL))(v17, 16LL);
+      (*(void (__fastcall **)(__int64, __int64, __int64, int *))(*(_QWORD *)v17 + 24LL))(v17, 16LL, a3, a4);
     }
-    (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v17 + 24LL))(v17, 2LL);
+    (*(void (__fastcall **)(__int64, __int64, __int64, int *))(*(_QWORD *)v17 + 24LL))(v17, 2LL, a3, a4);
   }
   v60 = *(struct tagPOINT *)(v17 + 272);
   if ( (*(_BYTE *)(v17 + 624) & 0x20) != 0 )

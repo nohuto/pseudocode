@@ -8,19 +8,19 @@
  *     <none>
  */
 
-__int64 __fastcall BmlGetModeCategoryForRegion(unsigned int *a1, unsigned int *a2, char a3)
+__int64 __fastcall BmlGetModeCategoryForRegion(struct _D3DKMDT_2DREGION *a1, unsigned int *a2, char a3)
 {
-  unsigned int v3; // r9d
-  unsigned int v4; // eax
+  UINT cx; // r9d
+  UINT cy; // eax
   bool v6; // cf
 
-  v3 = *a1;
-  if ( *a1 > *a2 )
+  cx = a1->cx;
+  if ( a1->cx > *a2 )
   {
     return 1LL;
   }
-  v4 = a1[1];
-  if ( v4 > a2[1] )
+  cy = a1->cy;
+  if ( cy > a2[1] )
   {
     return 1LL;
   }
@@ -28,19 +28,19 @@ __int64 __fastcall BmlGetModeCategoryForRegion(unsigned int *a1, unsigned int *a
   {
     return 3LL;
   }
-  if ( v3 >= 0x400 )
+  if ( cx >= 0x400 )
   {
-    if ( v3 == 1024 )
+    if ( cx == 1024 )
     {
-      v6 = v4 < 0x300;
-      if ( v4 == 768 )
+      v6 = cy < 0x300;
+      if ( cy == 768 )
       {
         return 3LL;
       }
     }
     else
     {
-      v6 = v4 < 0x300;
+      v6 = cy < 0x300;
     }
     if ( !v6 )
     {

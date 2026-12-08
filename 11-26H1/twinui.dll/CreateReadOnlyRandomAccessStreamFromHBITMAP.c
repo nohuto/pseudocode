@@ -45,7 +45,7 @@ __int64 __fastcall CreateReadOnlyRandomAccessStreamFromHBITMAP(
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
       v9 = GUID_WICPixelFormat32bppBGRA;
       StreamOfWICBitmapSourceWithOptions = GetStreamOfWICBitmapSourceWithOptions(
-                                             ppv,
+                                             (struct IWICImagingFactory *)ppv,
                                              v12,
                                              (__int64)&GUID_ContainerFormatBmp,
                                              &v9,

@@ -82,7 +82,7 @@ LABEL_18:
         goto LABEL_23;
       }
     }
-    inited = InitPropVariantFromStringEx((__int16 *)pv, v3, (__int64)&pvar);
+    inited = InitPropVariantFromStringEx((__int16 *)pv, v3, &pvar);
     if ( inited < 0 )
     {
 LABEL_17:

@@ -17,14 +17,15 @@ void __fastcall CServiceModule::SetServiceStatusHelper(CServiceModule *this, int
   __int64 v5; // r8
   __int64 v6; // r9
   SERVICE_STATUS_HANDLE v7; // rcx
-  struct _GUID *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   __int64 v9; // [rsp+20h] [rbp-18h]
   int v11; // [rsp+48h] [rbp+10h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x61u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::SetServiceStatusHelper",
@@ -47,15 +48,15 @@ void __fastcall CServiceModule::SetServiceStatusHelper(CServiceModule *this, int
     goto LABEL_11;
   }
   v8 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     return;
   }
-  if ( (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     LODWORD(v9) = GetLastError();
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x62u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::SetServiceStatusHelper",
@@ -63,10 +64,10 @@ void __fastcall CServiceModule::SetServiceStatusHelper(CServiceModule *this, int
 LABEL_11:
     v8 = WPP_GLOBAL_Control;
   }
-  if ( v8 != (struct _GUID *)&WPP_GLOBAL_Control && (v8[1].Data4[4] & 0x10) != 0 )
+  if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v8[1].Data1,
+      v8->Logger,
       0x63u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::SetServiceStatusHelper");

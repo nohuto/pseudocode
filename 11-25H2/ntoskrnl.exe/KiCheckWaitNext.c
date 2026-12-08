@@ -15,7 +15,7 @@
  *     RtlGetInterruptTimePrecise
  */
 
-__int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, _DWORD *a5)
+__int64 __fastcall KiCheckWaitNext(struct _KTHREAD *a1, __int64 a2, char a3, _QWORD *a4, _DWORD *a5)
 {
   unsigned int v5; // ebx
   unsigned __int8 CurrentIrql; // di
@@ -37,29 +37,27 @@ __int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, 
   struct _LIST_ENTRY *v27; // rcx
   struct _LIST_ENTRY *Blink; // rax
   struct _KPRCB *v29; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   bool v31; // r8
   struct _KPRCB *v32; // rcx
-  unsigned __int32 *v33; // r8
-  unsigned __int32 v34; // eax
-  __int64 v35; // rdx
-  unsigned __int32 v36; // ett
-  struct _KPRCB *v37; // rcx
-  unsigned __int32 *v38; // r8
-  unsigned __int32 v39; // eax
-  __int64 v40; // rdx
-  unsigned __int32 v41; // ett
-  unsigned __int32 v42; // eax
-  __int64 v43; // rdx
-  unsigned __int32 v44; // ett
-  unsigned __int32 v45; // ett
-  signed __int32 v46[18]; // [rsp+0h] [rbp-48h] BYREF
+  signed __int32 *v33; // r8
+  signed __int32 v34; // eax
+  signed __int32 v35; // ett
+  struct _KPRCB *v36; // rcx
+  signed __int32 *v37; // r8
+  signed __int32 v38; // eax
+  signed __int32 v39; // ett
+  signed __int32 v40; // eax
+  signed __int32 v41; // ett
+  signed __int32 *v42; // r8
+  signed __int32 v43; // ett
+  signed __int32 v44[18]; // [rsp+0h] [rbp-48h] BYREF
   LARGE_INTEGER PerformanceCounter; // [rsp+50h] [rbp+8h] BYREF
 
   v5 = 0;
-  if ( _bittestandreset((signed __int32 *)(a1 + 116), 2u) )
+  if ( _bittestandreset((signed __int32 *)&a1->116, 2u) )
   {
-    v5 = (2 * _bittestandreset((signed __int32 *)(a1 + 116), 0x10u)) | 1;
+    v5 = (2 * _bittestandreset((signed __int32 *)&a1->116, 0x10u)) | 1;
   }
   else
   {
@@ -69,7 +67,7 @@ __int64 __fastcall KiCheckWaitNext(__int64 a1, __int64 a2, char a3, _QWORD *a4, 
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    *(_BYTE *)(a1 + 390) = CurrentIrql;
+    a1->WaitIrql = CurrentIrql;
   }
   CurrentPrcb = KeGetCurrentPrcb();
   if ( CurrentPrcb->NestingLevel <= 1u )
@@ -117,7 +115,7 @@ LABEL_33:
       if ( v21 )
       {
         v29 = KeGetCurrentPrcb();
-        SchedulerAssist = (unsigned __int32 *)v29->SchedulerAssist;
+        SchedulerAssist = (signed __int32 *)v29->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
@@ -125,14 +123,12 @@ LABEL_33:
           do
           {
             v35 = v34;
-            LODWORD(v35) = v34 & 0xFFDFFFFF;
-            v36 = v34;
-            v34 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v34 & 0xFFDFFFFF, v34);
+            v34 = _InterlockedCompareExchange(SchedulerAssist, v34 & 0xFFDFFFFF, v34);
           }
-          while ( v36 != v34 );
+          while ( v35 != v34 );
           if ( (v34 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v29, v35, SchedulerAssist);
+            KiRemoveSystemWorkPriorityKick((__int64)v29);
           }
         }
         _enable();
@@ -183,28 +179,26 @@ LABEL_7:
           if ( CurrentPrcb->RcuData.GracePeriodNeeded && !CurrentPrcb->RcuData.NestingLevel )
           {
             CurrentPrcb->RcuData.GracePeriodNeeded = 0;
-            _InterlockedOr(v46, 0);
+            _InterlockedOr(v44, 0);
             CurrentPrcb->RcuData.GraceSequenceQuiescent = qword_140F11E68;
           }
           if ( v31 )
           {
             v32 = KeGetCurrentPrcb();
-            v33 = (unsigned __int32 *)v32->SchedulerAssist;
+            v33 = (signed __int32 *)v32->SchedulerAssist;
             if ( v33 )
             {
               _m_prefetchw(v33);
-              v42 = *v33;
+              v40 = *v33;
               do
               {
-                v43 = v42;
-                LODWORD(v43) = v42 & 0xFFDFFFFF;
-                v44 = v42;
-                v42 = _InterlockedCompareExchange((volatile signed __int32 *)v33, v42 & 0xFFDFFFFF, v42);
+                v41 = v40;
+                v40 = _InterlockedCompareExchange(v33, v40 & 0xFFDFFFFF, v40);
               }
-              while ( v44 != v42 );
-              if ( (v42 & 0x200000) != 0 )
+              while ( v41 != v40 );
+              if ( (v40 & 0x200000) != 0 )
               {
-                KiRemoveSystemWorkPriorityKick(v32, v43, v33);
+                KiRemoveSystemWorkPriorityKick((__int64)v32);
               }
             }
             _enable();
@@ -224,24 +218,22 @@ LABEL_7:
         }
         goto LABEL_9;
       }
-      v37 = KeGetCurrentPrcb();
-      v38 = (unsigned __int32 *)v37->SchedulerAssist;
-      if ( !v38 )
+      v36 = KeGetCurrentPrcb();
+      v37 = (signed __int32 *)v36->SchedulerAssist;
+      if ( !v37 )
       {
 LABEL_52:
         _enable();
         goto LABEL_7;
       }
-      _m_prefetchw(v38);
-      v39 = *v38;
+      _m_prefetchw(v37);
+      v38 = *v37;
       do
       {
-        v40 = v39;
-        LODWORD(v40) = v39 & 0xFFDFFFFF;
-        v41 = v39;
-        v39 = _InterlockedCompareExchange((volatile signed __int32 *)v38, v39 & 0xFFDFFFFF, v39);
+        v39 = v38;
+        v38 = _InterlockedCompareExchange(v37, v38 & 0xFFDFFFFF, v38);
       }
-      while ( v41 != v39 );
+      while ( v39 != v38 );
     }
     else
     {
@@ -249,26 +241,24 @@ LABEL_52:
       {
         goto LABEL_7;
       }
-      v37 = KeGetCurrentPrcb();
-      v38 = (unsigned __int32 *)v37->SchedulerAssist;
-      if ( !v38 )
+      v36 = KeGetCurrentPrcb();
+      v42 = (signed __int32 *)v36->SchedulerAssist;
+      if ( !v42 )
       {
         goto LABEL_52;
       }
-      _m_prefetchw(v38);
-      v39 = *v38;
+      _m_prefetchw(v42);
+      v38 = *v42;
       do
       {
-        v40 = v39;
-        LODWORD(v40) = v39 & 0xFFDFFFFF;
-        v45 = v39;
-        v39 = _InterlockedCompareExchange((volatile signed __int32 *)v38, v39 & 0xFFDFFFFF, v39);
+        v43 = v38;
+        v38 = _InterlockedCompareExchange(v42, v38 & 0xFFDFFFFF, v38);
       }
-      while ( v45 != v39 );
+      while ( v43 != v38 );
     }
-    if ( (v39 & 0x200000) != 0 )
+    if ( (v38 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v37, v40, v38);
+      KiRemoveSystemWorkPriorityKick((__int64)v36);
     }
     goto LABEL_52;
   }
@@ -289,7 +279,7 @@ LABEL_9:
       }
       v16 = InterruptTimePrecise - InterruptTimeBias;
       v17 = a5;
-      *a4 = v16 - *(_QWORD *)a2 - *(_QWORD *)(a1 + 248);
+      *a4 = v16 - *(_QWORD *)a2 - a1->RelativeTimerBias;
       *v17 = 2;
     }
     else

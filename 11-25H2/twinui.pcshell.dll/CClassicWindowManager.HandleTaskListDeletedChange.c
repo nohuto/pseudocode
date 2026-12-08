@@ -14,8 +14,8 @@ void __fastcall CClassicWindowManager::HandleTaskListDeletedChange(CClassicWindo
 {
   unsigned __int64 v4; // r15
   unsigned __int64 i; // rdi
-  __int64 (__fastcall ***v6)(__int64, __int64, CClassicWindow **); // rbx
-  __int64 (__fastcall *v7)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v6)(__int64, GUID *, CClassicWindow **); // rbx
+  __int64 (__fastcall *v7)(__int64, GUID *, CClassicWindow **); // rax
   int v8; // eax
   bool (__fastcall *v9)(HWND *, HWND); // rax
   bool IsEqualByHWND; // al
@@ -23,8 +23,8 @@ void __fastcall CClassicWindowManager::HandleTaskListDeletedChange(CClassicWindo
   CClassicWindow *v12; // rcx
   int v13; // eax
   CClassicWindow *v14; // rcx
-  __int64 (__fastcall ***v15)(__int64, __int64, CClassicWindow **); // rcx
-  __int64 (__fastcall *v16)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v15)(__int64, GUID *, CClassicWindow **); // rcx
+  __int64 (__fastcall *v16)(__int64, GUID *, CClassicWindow **); // rax
   int v17; // eax
   unsigned int PropW; // eax
   CClassicWindow *v19; // [rsp+80h] [rbp+48h] BYREF
@@ -39,10 +39,10 @@ void __fastcall CClassicWindowManager::HandleTaskListDeletedChange(CClassicWindo
   for ( i = 0LL; i < *((_QWORD *)this + 11); ++i )
   {
     v22 = 0LL;
-    v6 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*((_QWORD *)this + 10) + 8 * i);
+    v6 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*((_QWORD *)this + 10) + 8 * i);
     if ( v6 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v6)[1])(v6);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v6)[1])(v6);
     }
     v19 = 0LL;
     v7 = **v6;
@@ -50,12 +50,12 @@ void __fastcall CClassicWindowManager::HandleTaskListDeletedChange(CClassicWindo
     {
       v8 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
              (__int64)v6,
-             (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+             &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
              &v19);
     }
     else
     {
-      v8 = v7((__int64)v6, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v19);
+      v8 = v7((__int64)v6, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v19);
     }
     if ( v8 >= 0
       && ((v9 = *(bool (__fastcall **)(HWND *, HWND))(*(_QWORD *)v19 + 192LL), v9 != CClassicWindow::IsEqualByHWND)
@@ -75,7 +75,7 @@ void __fastcall CClassicWindowManager::HandleTaskListDeletedChange(CClassicWindo
       v19 = 0LL;
       (*(void (__fastcall **)(CClassicWindow *))(*(_QWORD *)v12 + 16LL))(v12);
     }
-    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v6)[2])(v6);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v6)[2])(v6);
     if ( !v11 )
     {
       v4 = i;
@@ -87,14 +87,14 @@ void __fastcall CClassicWindowManager::HandleTaskListDeletedChange(CClassicWindo
 LABEL_18:
   if ( v13 >= 0 )
   {
-    v15 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*((_QWORD *)this + 10) + 8 * v4);
+    v15 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*((_QWORD *)this + 10) + 8 * v4);
     v16 = **v15;
     v17 = (char *)v16 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface
         ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
             (__int64)v15,
-            (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+            &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
             &v20)
-        : v16((__int64)v15, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v20);
+        : v16((__int64)v15, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v20);
     if ( v17 >= 0 )
     {
       PropW = (unsigned int)GetPropW(a2, L"ITaskList_Deleted");

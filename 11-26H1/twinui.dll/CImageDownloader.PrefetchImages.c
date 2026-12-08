@@ -59,7 +59,7 @@ __int64 __fastcall CImageDownloader::PrefetchImages(
     v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)&v15,
            (__int64)a4,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v6 >= 0 )
     {
       v6 = CImageDownloader::_CheckIfShutdown((RTL_SRWLOCK *)this);

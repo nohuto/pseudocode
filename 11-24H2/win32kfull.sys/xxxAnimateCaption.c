@@ -25,7 +25,7 @@ void __fastcall xxxAnimateCaption(struct tagWND *a1, __int64 a2, struct tagRECT 
   __int64 v11; // rcx
   __int64 v12; // rcx
   __int64 UserSessionState; // rax
-  HDC CompatibleDC; // rdi
+  Gre::Base *CompatibleDC; // rdi
   LONG left; // ecx
   LONG top; // eax
   LONG v17; // ebp
@@ -43,33 +43,38 @@ void __fastcall xxxAnimateCaption(struct tagWND *a1, __int64 a2, struct tagRECT 
   __int64 v29; // rcx
   __int64 v30; // rcx
   unsigned int v31; // ecx
-  int v32; // eax
-  int v33; // eax
+  __int16 v32; // ax
+  __int64 v33; // rdx
   __int64 v34; // rcx
-  __int64 v35; // rdx
-  int v36; // r15d
+  __int64 v35; // rcx
+  int v36; // eax
+  __int64 v37; // rcx
+  __int64 v38; // rdx
+  int v39; // r15d
   ULONG64 i; // rax
-  int v38; // r8d
-  unsigned int v39; // ecx
-  unsigned __int16 v40; // cx
-  __int64 v41; // rdx
-  unsigned __int64 v42; // [rsp+60h] [rbp-B8h]
-  int v43; // [rsp+68h] [rbp-B0h]
-  LONG v44; // [rsp+6Ch] [rbp-ACh]
-  int v45; // [rsp+6Ch] [rbp-ACh]
-  LONG v46; // [rsp+70h] [rbp-A8h]
-  int v47; // [rsp+70h] [rbp-A8h]
-  unsigned __int64 v48; // [rsp+74h] [rbp-A4h]
-  struct tagWND *v50; // [rsp+80h] [rbp-98h]
-  unsigned int v51; // [rsp+80h] [rbp-98h]
-  unsigned __int64 v53; // [rsp+88h] [rbp-90h]
-  __int64 v55; // [rsp+98h] [rbp-80h]
+  int v41; // r8d
+  unsigned int v42; // ecx
+  unsigned __int16 v43; // cx
+  __int64 v44; // rdx
+  __int64 v45; // rcx
+  __int64 v46; // rdx
+  unsigned __int64 v47; // [rsp+60h] [rbp-B8h]
+  int v48; // [rsp+68h] [rbp-B0h]
+  LONG v49; // [rsp+6Ch] [rbp-ACh]
+  int v50; // [rsp+6Ch] [rbp-ACh]
+  LONG v51; // [rsp+70h] [rbp-A8h]
+  int v52; // [rsp+70h] [rbp-A8h]
+  unsigned __int64 v53; // [rsp+74h] [rbp-A4h]
+  struct tagWND *v55; // [rsp+80h] [rbp-98h]
+  unsigned int v56; // [rsp+80h] [rbp-98h]
+  unsigned __int64 v58; // [rsp+88h] [rbp-90h]
+  __int64 v60; // [rsp+98h] [rbp-80h]
   __int64 CompatibleBitmap; // [rsp+A0h] [rbp-78h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+A8h] [rbp-70h] BYREF
-  RECT v58; // [rsp+B8h] [rbp-60h] BYREF
+  RECT v63; // [rsp+B8h] [rbp-60h] BYREF
 
-  v50 = (struct tagWND *)WindowFromDC(a2);
-  if ( v50 )
+  v55 = (struct tagWND *)WindowFromDC(a2);
+  if ( v55 )
   {
     DpiForSystem = GetDpiForSystem();
     v9 = GetDpiDependentMetric(2, DpiForSystem) - 1;
@@ -79,7 +84,7 @@ void __fastcall xxxAnimateCaption(struct tagWND *a1, __int64 a2, struct tagRECT 
       if ( (*(_DWORD *)(v12 + 2236) & 2) == 0 )
       {
         UserSessionState = W32GetUserSessionState(v12);
-        CompatibleDC = (HDC)GreCreateCompatibleDC(*(_QWORD *)(UserSessionState + 44440));
+        CompatibleDC = (Gre::Base *)GreCreateCompatibleDC(*(_QWORD *)(UserSessionState + 44440));
         if ( CompatibleDC )
         {
           left = a4->left;
@@ -87,9 +92,9 @@ void __fastcall xxxAnimateCaption(struct tagWND *a1, __int64 a2, struct tagRECT 
           v17 = a3->top;
           v18 = a3->left;
           v19 = a4->right - a4->left;
-          v44 = left;
+          v49 = left;
           v20 = a3->right - a3->left;
-          v46 = top;
+          v51 = top;
           WindowBorders = GetWindowBorders(
                             *(_DWORD *)(*((_QWORD *)a1 + 5) + 28LL),
                             *(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL));
@@ -102,100 +107,100 @@ void __fastcall xxxAnimateCaption(struct tagWND *a1, __int64 a2, struct tagRECT 
             v17 += WindowBorders;
             v20 -= v24;
           }
-          v25 = (unsigned int)(a4->bottom - v46);
+          v25 = (unsigned int)(a4->bottom - v51);
           if ( (int)v25 > DpiDependentMetric )
           {
-            v44 += WindowBorders;
-            v46 += WindowBorders;
+            v49 += WindowBorders;
+            v51 += WindowBorders;
             v19 -= v24;
           }
-          v43 = v18;
+          v48 = v18;
           v26 = v19;
-          v42 = __PAIR64__(v17, v20);
-          v58.left = 0;
+          v47 = __PAIR64__(v17, v20);
+          v63.left = 0;
           if ( v20 > v19 )
           {
             v26 = v20;
           }
-          v58.top = v9;
-          v58.right = v26;
-          v58.bottom = 2 * v9;
+          v63.top = v9;
+          v63.right = v26;
+          v63.bottom = 2 * v9;
           v27 = W32GetUserSessionState(v25);
           CompatibleBitmap = GreCreateCompatibleBitmapEx(
                                *(Gre::Base **)(*(_QWORD *)(v27 + 44480) + 64LL),
-                               v58.right,
+                               v63.right,
                                2 * v9,
                                0,
                                0LL,
                                0LL);
-          v28 = v50;
-          v55 = GreSelectBitmap((__int64)CompatibleDC, CompatibleBitmap);
-          Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)v50);
+          v28 = v55;
+          v60 = GreSelectBitmap((__int64)CompatibleDC, CompatibleBitmap);
+          Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)v55);
           if ( *(_DWORD *)(W32GetUserSessionState(v29) + 44456)
             || (v31 = *(_DWORD *)(W32GetUserSessionState(v30) + 54356) & 0x80000010, v32 = 45, v31 != -2147483632) )
           {
             v32 = 13;
           }
-          xxxDrawCaptionTemp(a1, CompatibleDC, &v58, 0LL, 0LL, v32);
-          UserSessionSwitchLeaveCrit();
+          xxxDrawCaptionTemp(a1, CompatibleDC, &v63, 0LL, 0LL, 0LL, v32);
+          UserSessionSwitchLeaveCrit(v34, v33);
           EnterSharedCrit(0LL, 1LL);
-          EnterSharedRenderCrit();
-          v53 = SaveScreen(v50, 0, 0LL, v18, v17, v20, v9);
-          if ( v53
-            || (v33 = GreBitBltInternal((__int64)CompatibleDC, 0, 0, v20, v9, a2, v18, v17, 0xCC0020u, 0, 0),
-                v35 = 0LL,
-                v33) )
+          EnterSharedRenderCrit(v35);
+          v58 = SaveScreen(v55, 0, 0LL, v18, v17, v20, v9);
+          if ( v58
+            || (v36 = GreBitBltInternal((__int64)CompatibleDC, 0, 0, v20, v9, a2, v18, v17, 0xCC0020u, 0, 0),
+                v38 = 0LL,
+                v36) )
           {
-            v45 = v44 - v18;
-            v47 = v46 - v17;
-            v36 = v19 - v20;
+            v50 = v49 - v18;
+            v52 = v51 - v17;
+            v39 = v19 - v20;
             GreBitBltInternal(a2, v18, v17, v20, v9, (__int64)CompatibleDC, 0, v9, 0xCC0020u, 0, 0);
             for ( i = SharedUserData.TickCountQuad; ; i = SharedUserData.TickCountQuad )
             {
-              v40 = ((i * SharedUserData.TickCountMultiplier) >> 24)
+              v43 = ((i * SharedUserData.TickCountMultiplier) >> 24)
                   - ((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24);
-              if ( v40 > 0xFAu )
+              if ( v43 > 0xFAu )
               {
                 break;
               }
-              v38 = v40;
-              v39 = (int)((unsigned __int64)(274877907LL * (v45 * v40 + 125)) >> 32) >> 4;
-              v51 = v18 + (v39 >> 31) + v39;
-              HIDWORD(v48) = v17 + (v47 * v38 + 125) / 250;
-              LODWORD(v48) = v20 + (v36 * v38 + 125) / 250;
+              v41 = v43;
+              v42 = (int)((unsigned __int64)(274877907LL * (v50 * v43 + 125)) >> 32) >> 4;
+              v56 = v18 + (v42 >> 31) + v42;
+              HIDWORD(v53) = v17 + (v52 * v41 + 125) / 250;
+              LODWORD(v53) = v20 + (v39 * v41 + 125) / 250;
               UserSleep(1LL);
-              if ( v53 )
+              if ( v58 )
               {
-                SaveScreen(v28, 1u, v53, v43, SHIDWORD(v42), v42, v9);
-                v42 = v48;
-                v43 = v51;
-                v53 = SaveScreen(v28, 0, 0LL, v51, SHIDWORD(v48), v48, v9);
+                SaveScreen(v28, 1u, v58, v48, SHIDWORD(v47), v47, v9);
+                v47 = v53;
+                v48 = v56;
+                v58 = SaveScreen(v28, 0, 0LL, v56, SHIDWORD(v53), v53, v9);
               }
               else
               {
-                GreBitBltInternal(a2, v43, SHIDWORD(v42), v42, v9, (__int64)CompatibleDC, 0, 0, 0xCC0020u, 0, 0);
-                v42 = v48;
-                v43 = v51;
-                GreBitBltInternal((__int64)CompatibleDC, 0, 0, v48, v9, a2, v51, HIDWORD(v48), 0xCC0020u, 0, 0);
+                GreBitBltInternal(a2, v48, SHIDWORD(v47), v47, v9, (__int64)CompatibleDC, 0, 0, 0xCC0020u, 0, 0);
+                v47 = v53;
+                v48 = v56;
+                GreBitBltInternal((__int64)CompatibleDC, 0, 0, v53, v9, a2, v56, HIDWORD(v53), 0xCC0020u, 0, 0);
               }
-              GreBitBltInternal(a2, v51, SHIDWORD(v48), v48, v9, (__int64)CompatibleDC, 0, v9, 0xCC0020u, 0, 0);
+              GreBitBltInternal(a2, v56, SHIDWORD(v53), v53, v9, (__int64)CompatibleDC, 0, v9, 0xCC0020u, 0, 0);
             }
-            if ( v53 )
+            if ( v58 )
             {
-              SaveScreen(v28, 1u, v53, v43, SHIDWORD(v42), v42, v9);
+              SaveScreen(v28, 1u, v58, v48, SHIDWORD(v47), v47, v9);
             }
             else
             {
-              GreBitBltInternal(a2, v43, SHIDWORD(v42), v42, v9, (__int64)CompatibleDC, 0, 0, 0xCC0020u, 0, 0);
+              GreBitBltInternal(a2, v48, SHIDWORD(v47), v47, v9, (__int64)CompatibleDC, 0, 0, 0xCC0020u, 0, 0);
             }
           }
-          LeaveRenderCrit(v34, v35);
-          UserSessionSwitchLeaveCrit();
+          LeaveRenderCrit(v37, v38);
+          UserSessionSwitchLeaveCrit(v45, v44);
           EnterCrit(1LL, 0LL);
-          GreSelectBitmap((__int64)CompatibleDC, v55);
+          GreSelectBitmap((__int64)CompatibleDC, v60);
           GreDeleteObject(CompatibleBitmap);
           GreDeleteDC((__int64)CompatibleDC);
-          Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v41);
+          Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v46);
         }
       }
     }

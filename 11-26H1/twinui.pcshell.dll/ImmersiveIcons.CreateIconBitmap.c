@@ -66,7 +66,7 @@ __int64 __fastcall ImmersiveIcons::CreateIconBitmap(
   IBindCtx *pbc; // [rsp+38h] [rbp-38h] BYREF
   void *v42; // [rsp+40h] [rbp-30h] BYREF
   void *ppv; // [rsp+48h] [rbp-28h] BYREF
-  __int64 *v44[2]; // [rsp+50h] [rbp-20h] BYREF
+  struct tagRECT v44; // [rsp+50h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
   ImmersiveIcons *v46; // [rsp+B0h] [rbp+40h] BYREF
   struct tagSIZE v47; // [rsp+B8h] [rbp+48h] BYREF
@@ -145,12 +145,16 @@ LABEL_38:
     }
     HIDWORD(a8) = cy;
     _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-      v44,
+      &v44,
       (__int64)&v42,
       (__int64)&ppv);
     v40 = 0LL;
     LODWORD(a7) = 0;
-    v26 = lambda_e790194634984fe3bcb6a30812220d1f_::operator()(v44, (unsigned int)a8, (__int64)&a7, (__int64)&v40);
+    v26 = lambda_e790194634984fe3bcb6a30812220d1f_::operator()(
+            (__int64 **)&v44,
+            (unsigned int)a8,
+            (__int64)&a7,
+            (__int64)&v40);
     v17 = v26;
     if ( v26 < 0 )
     {
@@ -176,7 +180,7 @@ LABEL_38:
             (fmax(v32, v33) + 0.05) / (fmin(v32, v33) + 0.05) < 2.5) )
       {
         CTSmartObj<HFONT__ *,CAutoHandle_Policy<HFONT__ *>>::Release((void **)&v40);
-        v34 = lambda_e790194634984fe3bcb6a30812220d1f_::operator()(v44, v9, (__int64)&a7, (__int64)&v40);
+        v34 = lambda_e790194634984fe3bcb6a30812220d1f_::operator()((__int64 **)&v44, v9, (__int64)&a7, (__int64)&v40);
         v17 = v34;
         if ( v34 < 0 )
         {

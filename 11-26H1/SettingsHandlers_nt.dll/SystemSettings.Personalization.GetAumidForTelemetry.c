@@ -27,14 +27,14 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
   const unsigned __int16 *v3; // rax
   __int64 **PackagesForUser; // rax
   winrt *v5; // rax
-  __int64 v6; // rbx
+  const wchar_t *v6; // rbx
   _BYTE v7[8]; // [rsp+20h] [rbp-58h] BYREF
   __int64 v8[4]; // [rsp+28h] [rbp-50h] BYREF
   _QWORD v9[6]; // [rsp+48h] [rbp-30h] BYREF
   unsigned __int16 *v10; // [rsp+90h] [rbp+18h] BYREF
-  __int64 v11; // [rsp+98h] [rbp+20h] BYREF
+  struct IUnknown v11; // [rsp+98h] [rbp+20h] BYREF
   struct IUnknown v12; // [rsp+A0h] [rbp+28h] BYREF
-  volatile signed __int32 *v13; // [rsp+A8h] [rbp+30h] BYREF
+  RTL_SRWLOCK v13; // [rsp+A8h] [rbp+30h] BYREF
 
   if ( !*(_QWORD *)(a1 + 16) )
   {
@@ -75,7 +75,7 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
     return 0LL;
   }
   v5 = winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::Current(
-         &v11,
+         (__int64 *)&v11,
          (winrt *)v7);
   winrt::impl::consume_Windows_ApplicationModel_IPackage2<winrt::Windows::ApplicationModel::Package>::PublisherDisplayName(
     (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))v5,
@@ -84,16 +84,16 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
   if ( winrt::operator==((__int64 *)&v13, (__int64)L"Microsoft Corporation")
     || winrt::operator==((__int64 *)&v13, (__int64)L"Microsoft Windows") )
   {
-    v6 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
+    v6 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v13);
     _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v11);
     wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v10);
     _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v12);
-    return (const wchar_t *)v6;
+    return v6;
   }
   else
   {
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v13);
     _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v11);
     wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v10);
     _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v12);

@@ -191,7 +191,7 @@ LABEL_25:
     v13 = FsRtlpAttachOplockKey(Irp);
     v53 = v13;
   }
-  FsRtlpOplockStoreKeyForDeleteOperation(Oplock, (__int64)Irp, v10);
+  FsRtlpOplockStoreKeyForDeleteOperation(Oplock, Irp, v10);
   if ( v15 != *Oplock )
   {
     v15 = (char *)*Oplock;
@@ -411,16 +411,7 @@ LABEL_126:
           v44 = (IRP *)P;
           if ( !v43 )
           {
-            v45 = FsRtlpOplockBreakToII(
-                    (__int64)v15,
-                    (__int64)CurrentStackLocation,
-                    (__int64)P,
-                    v54,
-                    v46,
-                    v66,
-                    v65,
-                    &v47,
-                    &v50);
+            v45 = FsRtlpOplockBreakToII((__int64)v15, CurrentStackLocation, (__int64)P, v54, v46, v66, v65, &v47, &v50);
 LABEL_130:
             v13 = v45;
             v53 = v45;
@@ -458,16 +449,7 @@ LABEL_137:
       {
         v10 = v54;
         v44 = (IRP *)P;
-        v45 = FsRtlpOplockBreakToNone(
-                (__int64)v15,
-                (__int64)CurrentStackLocation,
-                (__int64)P,
-                v54,
-                v46,
-                v66,
-                v65,
-                &v47,
-                &v50);
+        v45 = FsRtlpOplockBreakToNone((__int64)v15, CurrentStackLocation, (__int64)P, v54, v46, v66, v65, &v47, &v50);
         goto LABEL_130;
       }
       v10 = v54;

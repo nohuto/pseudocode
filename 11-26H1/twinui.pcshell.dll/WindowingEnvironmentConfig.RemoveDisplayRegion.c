@@ -59,7 +59,7 @@ __int64 __fastcall WindowingEnvironmentConfig::RemoveDisplayRegion(
         v12[0]);
     }
     v6 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-           v12,
+           (struct tagRECT *)v12,
            (__int64)this - 32,
            (__int64)&v15);
     CurrentThreadId = GetCurrentThreadId();

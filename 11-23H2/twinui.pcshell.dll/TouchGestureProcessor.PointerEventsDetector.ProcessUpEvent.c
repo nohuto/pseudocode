@@ -53,7 +53,7 @@ void __fastcall TouchGestureProcessor::PointerEventsDetector::ProcessUpEvent(
         0);
       v5 = (_DWORD *)((char *)v3 + 16);
       v6 = v3;
-      std::shared_ptr<KBViewInfo>::operator=(v4, (__int64 *)&v5);
+      std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v4, (__int64 *)&v5);
       if ( v6 )
       {
         std::_Ref_count_base::_Decref(v6);

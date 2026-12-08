@@ -28,9 +28,9 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   RTL_SRWLOCK *v8; // rbp
   __int64 v9; // rsi
   Microsoft::WRL::Details::EventTargetArray *v10; // rbx
-  _QWORD *v11; // rax
+  char *v11; // rax
   volatile int *v12; // rdx
-  __int64 v13; // rdi
+  char *v13; // rdi
   int v14; // esi
   __int64 v15; // rax
   bool v16; // cf
@@ -47,14 +47,14 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   volatile int *v28; // rdx
   RTL_SRWLOCK *v29; // [rsp+30h] [rbp-48h] BYREF
   RTL_SRWLOCK *v30; // [rsp+38h] [rbp-40h] BYREF
-  __int64 v31; // [rsp+80h] [rbp+8h] BYREF
+  RTL_SRWLOCK v31; // [rsp+80h] [rbp+8h] BYREF
   void *v32; // [rsp+90h] [rbp+18h]
-  __int64 v33; // [rsp+98h] [rbp+20h] BYREF
+  RTL_SRWLOCK v33; // [rsp+98h] [rbp+20h] BYREF
 
   v32 = a3;
   v7 = 0LL;
   *a4 = 0LL;
-  v33 = 0LL;
+  v33.Ptr = 0LL;
   v8 = a1 + 2;
   AcquireSRWLockExclusive(a1 + 2);
   v30 = v8;
@@ -67,9 +67,9 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
     v9 = 1LL;
   }
   v10 = 0LL;
-  v31 = 0LL;
-  v11 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
-  v13 = (__int64)v11;
+  v31.Ptr = 0LL;
+  v11 = (char *)operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
+  v13 = v11;
   if ( !v11 )
   {
     v14 = -2147024882;
@@ -88,9 +88,9 @@ LABEL_22:
   }
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IUnknown>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IUnknown>(v11);
   *(_QWORD *)v13 = &Microsoft::WRL::Details::EventTargetArray::`vftable';
-  *(_QWORD *)(v13 + 16) = 0LL;
-  *(_QWORD *)(v13 + 24) = 0LL;
-  *(_QWORD *)(v13 + 32) = 0LL;
+  *((_QWORD *)v13 + 2) = 0LL;
+  *((_QWORD *)v13 + 3) = 0LL;
+  *((_QWORD *)v13 + 4) = 0LL;
   v15 = 8 * v9;
   if ( !is_mul_ok(v9, 8uLL) )
   {
@@ -113,38 +113,40 @@ LABEL_22:
       v9,
       (void (__fastcall *)(char *))bond::nullable<bond::TypeDef,void>::nullable<bond::TypeDef,void>);
   }
-  *(_QWORD *)(v13 + 16) = v7;
+  *((_QWORD *)v13 + 2) = v7;
   v19 = 8 * v9;
   if ( !is_mul_ok(v9, 8uLL) )
   {
     v19 = -1LL;
   }
   v20 = operator new[](v19, (const struct std::nothrow_t *)&std::nothrow);
-  *(_QWORD *)(v13 + 32) = v20;
-  v22 = *(char **)(v13 + 16);
+  *((_QWORD *)v13 + 4) = v20;
+  v22 = (char *)*((_QWORD *)v13 + 2);
   if ( v22 )
   {
     if ( v20 )
     {
-      *(_QWORD *)(v13 + 24) = v22;
+      *((_QWORD *)v13 + 3) = v22;
       v14 = 0;
       goto LABEL_19;
     }
     Microsoft::WRL::ComPtr<IUnknown>::`vector deleting destructor'(v22);
   }
-  operator delete(*(void **)(v13 + 32));
-  *(_QWORD *)(v13 + 16) = 0LL;
-  *(_QWORD *)(v13 + 32) = 0LL;
+  operator delete(*((void **)v13 + 4));
+  *((_QWORD *)v13 + 2) = 0LL;
+  *((_QWORD *)v13 + 4) = 0LL;
   v14 = -2147024882;
 LABEL_19:
   if ( v14 >= 0 )
   {
     Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v13 + 12), v21);
     v10 = (Microsoft::WRL::Details::EventTargetArray *)v13;
-    v31 = v13;
+    v31.Ptr = v13;
     v14 = 0;
   }
-  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v13, v21);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
+    (__int64)v13,
+    v21);
   if ( v14 < 0 )
   {
     goto LABEL_22;
@@ -162,17 +164,21 @@ LABEL_19:
   *a4 = a2;
   Microsoft::WRL::Details::EventTargetArray::AddTail(v10, a2, v32);
   wil::AcquireSRWLockExclusive(&v29, a1 + 1);
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v33, (volatile int *)a1);
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)a1, (volatile int *)&v31);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v33, a1);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(a1, &v31);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v29);
-  if ( v31 )
+  if ( v31.Ptr )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v31, v27);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
+      (__int64)v31.Ptr,
+      v27);
   }
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v30);
-  if ( v33 )
+  if ( v33.Ptr )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v33, v28);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
+      (__int64)v33.Ptr,
+      v28);
   }
   return 0LL;
 }

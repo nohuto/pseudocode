@@ -116,11 +116,13 @@
 
 void CmpUnlockRegistry()
 {
-  unsigned __int64 SharedLockHandle; // rbx
-  ULONG_PTR v1; // rbx
-  volatile signed __int64 **v2; // rdi
-  ULONG_PTR v3; // rsi
-  volatile signed __int64 *v4; // rcx
+  unsigned __int64 *SharedLockHandle; // rbx
+  __int64 v1; // r8
+  struct _SINGLE_LIST_ENTRY *v2; // r9
+  ULONG_PTR v3; // rbx
+  volatile signed __int64 **v4; // rdi
+  ULONG_PTR v5; // rsi
+  volatile signed __int64 *v6; // rcx
 
   if ( !BYTE5(NlsMbOemCodePageTag) )
   {
@@ -128,36 +130,36 @@ void CmpUnlockRegistry()
     {
       if ( CmpTestRegistryLockExclusive() )
       {
-        v1 = CmpRegistryLock;
-        v2 = (volatile signed __int64 **)CmpRegistryLock;
-        v3 = CmpRegistryLock + 256;
+        v3 = CmpRegistryLock;
+        v4 = (volatile signed __int64 **)CmpRegistryLock;
+        v5 = CmpRegistryLock + 256;
         if ( CmpRegistryLock < CmpRegistryLock + 256 )
         {
           do
           {
-            v4 = *v2;
-            if ( (_InterlockedExchangeAdd64(*v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+            v6 = *v4;
+            if ( (_InterlockedExchangeAdd64(*v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock(v4);
+              ExfTryToWakePushLock(v6);
             }
-            ++v2;
+            ++v4;
           }
-          while ( (unsigned __int64)v2 < v3 );
+          while ( (unsigned __int64)v4 < v5 );
         }
-        KeAbPostRelease(v1);
+        KeAbPostRelease(v3);
       }
       else
       {
-        SharedLockHandle = CmpGetSharedLockHandle();
+        SharedLockHandle = (unsigned __int64 *)CmpGetSharedLockHandle();
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)SharedLockHandle, 0LL, 17LL) != 17 )
         {
           ExfReleasePushLockShared(SharedLockHandle);
         }
-        KeAbPostRelease(*(_QWORD *)(SharedLockHandle + 16));
+        KeAbPostRelease(SharedLockHandle[2]);
       }
     }
     CmpRecordRegistryLockRelease();
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-    PsBoostThreadIo((LegacyAutoBoost *)KeGetCurrentThread());
+    PsBoostThreadIo((LegacyAutoBoost *)KeGetCurrentThread(), 1, v1, v2);
   }
 }

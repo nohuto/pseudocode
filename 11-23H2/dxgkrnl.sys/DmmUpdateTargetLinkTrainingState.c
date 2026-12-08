@@ -15,16 +15,16 @@ __int64 __fastcall DmmUpdateTargetLinkTrainingState(
         struct _DXGK_DISPLAY_SCENARIO_CONTEXT *a3,
         unsigned __int8 a4)
 {
-  VIDPN_MGR *Flink; // rbx
+  _LIST_ENTRY *Flink; // rbx
   __int64 v10; // [rsp+40h] [rbp+8h] BYREF
 
   if ( !DXGADAPTER::IsCoreResourceExclusiveOwner(a1) )
   {
     WdLogSingleEntry0(1LL);
   }
-  Flink = (VIDPN_MGR *)a1[365][1].SystemResourcesList.Flink;
+  Flink = a1[365][1].SystemResourcesList.Flink;
   EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v10, (__int64)Flink);
-  LODWORD(Flink) = VIDPN_MGR::UpdateTargetLinkTrainingStatus(Flink, a2, 1u, a3, a4);
+  LODWORD(Flink) = VIDPN_MGR::UpdateTargetLinkTrainingStatus((VIDPN_MGR *)Flink, a2, 1u, a3, a4);
   DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v10 + 40));
   return (unsigned int)Flink;
 }

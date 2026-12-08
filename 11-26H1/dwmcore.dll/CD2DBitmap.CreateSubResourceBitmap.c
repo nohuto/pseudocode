@@ -30,7 +30,7 @@ __int64 __fastcall CD2DBitmap::CreateSubResourceBitmap(CD2DBitmap *this, __int64
     v11 = 401;
     goto LABEL_13;
   }
-  v6 = (*(__int64 (__fastcall **)(CD2DBitmap *))(*(_QWORD *)this + 24LL))(this);
+  v6 = (*(__int64 (__fastcall **)(CD2DBitmap *, __int64))(*(_QWORD *)this + 24LL))(this, a2);
   v7 = v6;
   if ( v6 < 0 )
   {

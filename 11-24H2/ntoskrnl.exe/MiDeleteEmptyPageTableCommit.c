@@ -13,20 +13,19 @@
  *     MiUnlockWorkingSetShared
  */
 
-unsigned __int64 __fastcall MiDeleteEmptyPageTableCommit(__int64 *a1, unsigned __int64 a2)
+unsigned __int64 __fastcall MiDeleteEmptyPageTableCommit(__int64 *a1, unsigned __int64 a2, __int64 a3)
 {
-  __int64 v4; // rax
-  unsigned __int64 v5; // rsi
-  unsigned __int64 v6; // r9
+  __int64 v5; // rax
+  unsigned __int64 v6; // rsi
+  unsigned __int64 v7; // r9
   unsigned __int64 LeafVa; // r13
-  unsigned __int64 v8; // rax
-  unsigned __int64 v9; // r8
-  unsigned __int64 v10; // r12
+  unsigned __int64 v9; // rax
+  unsigned __int64 v10; // r8
+  unsigned __int64 v11; // r12
   char *PreviousVad; // r14
   char *NextVad; // rdi
   _KPROCESS *Process; // r15
-  unsigned __int8 v14; // bl
-  __int64 v15; // rdx
+  unsigned __int8 v15; // bl
   __int64 v16; // rcx
   unsigned __int64 result; // rax
   __int128 v18; // [rsp+40h] [rbp-C0h] BYREF
@@ -50,92 +49,91 @@ unsigned __int64 __fastcall MiDeleteEmptyPageTableCommit(__int64 *a1, unsigned _
 
   memset_0(&v18, 0, 0x88uLL);
   memset_0(&v27, 0, 0x88uLL);
-  v4 = a1[23];
+  v5 = a1[23];
   v35 = 0;
-  v36 = v4;
-  v5 = *(_QWORD *)(v4 + 80);
+  v36 = v5;
+  v6 = *(_QWORD *)(v5 + 80);
   LeafVa = MiGetLeafVa(a2);
   if ( LeafVa < a1[5] )
   {
     LeafVa = a1[5];
   }
-  v8 = MiGetLeafVa(v6);
-  v9 = 128LL;
-  v10 = v8 - 1;
-  if ( v8 - 1 > a1[6] )
+  v9 = MiGetLeafVa(v7);
+  v10 = 128LL;
+  v11 = v9 - 1;
+  if ( v9 - 1 > a1[6] )
   {
-    v10 = a1[6];
+    v11 = a1[6];
   }
-  if ( LeafVa == (*(unsigned int *)(v5 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v5 + 32) << 32)) << 12 )
+  if ( LeafVa == (*(unsigned int *)(v6 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v6 + 32) << 32)) << 12 )
   {
-    PreviousVad = (char *)MiGetPreviousVad((unsigned __int64 *)v5);
+    PreviousVad = (char *)MiGetPreviousVad((unsigned __int64 *)v6);
   }
   else
   {
-    if ( _bittest((const signed __int32 *)(v5 + 48), 0x15u) )
+    if ( _bittest((const signed __int32 *)(v6 + 48), 0x15u) )
     {
-      v18 = *(_OWORD *)v5;
-      v19 = *(_OWORD *)(v5 + 16);
-      v20 = *(_OWORD *)(v5 + 32);
-      v21 = *(_OWORD *)(v5 + 48);
+      v18 = *(_OWORD *)v6;
+      v19 = *(_OWORD *)(v6 + 16);
+      v20 = *(_OWORD *)(v6 + 32);
+      v21 = *(_OWORD *)(v6 + 48);
     }
     else
     {
-      v18 = *(_OWORD *)v5;
-      v19 = *(_OWORD *)(v5 + 16);
-      v20 = *(_OWORD *)(v5 + 32);
-      v21 = *(_OWORD *)(v5 + 48);
-      v22 = *(_OWORD *)(v5 + 64);
-      v23 = *(_OWORD *)(v5 + 80);
-      v24 = *(_OWORD *)(v5 + 96);
-      v25 = *(_OWORD *)(v5 + 112);
-      v26[0] = *(_QWORD *)(v5 + 128);
+      v18 = *(_OWORD *)v6;
+      v19 = *(_OWORD *)(v6 + 16);
+      v20 = *(_OWORD *)(v6 + 32);
+      v21 = *(_OWORD *)(v6 + 48);
+      v22 = *(_OWORD *)(v6 + 64);
+      v23 = *(_OWORD *)(v6 + 80);
+      v24 = *(_OWORD *)(v6 + 96);
+      v25 = *(_OWORD *)(v6 + 112);
+      v26[0] = *(_QWORD *)(v6 + 128);
     }
     HIDWORD(v19) = (LeafVa >> 12) - 1;
     BYTE1(v20) = ((LeafVa >> 12) - 1) >> 32;
     PreviousVad = (char *)&v18 + 1;
   }
-  if ( v10 == (((*(unsigned int *)(v5 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v5 + 33) << 32)) << 12) | 0xFFF) )
+  if ( v11 == (((*(unsigned int *)(v6 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v6 + 33) << 32)) << 12) | 0xFFF) )
   {
-    NextVad = (char *)MiGetNextVad(v5);
+    NextVad = (char *)MiGetNextVad(v6);
   }
   else
   {
-    if ( _bittest((const signed __int32 *)(v5 + 48), 0x15u) )
+    if ( _bittest((const signed __int32 *)(v6 + 48), 0x15u) )
     {
-      v27 = *(_OWORD *)v5;
-      v28 = *(_OWORD *)(v5 + 16);
-      v29 = *(_OWORD *)(v5 + 32);
-      v30 = *(_OWORD *)(v5 + 48);
+      v27 = *(_OWORD *)v6;
+      v28 = *(_OWORD *)(v6 + 16);
+      v29 = *(_OWORD *)(v6 + 32);
+      v30 = *(_OWORD *)(v6 + 48);
     }
     else
     {
-      v27 = *(_OWORD *)v5;
-      v28 = *(_OWORD *)(v5 + 16);
-      v29 = *(_OWORD *)(v5 + 32);
-      v30 = *(_OWORD *)(v5 + 48);
-      v31 = *(_OWORD *)(v5 + 64);
-      v32 = *(_OWORD *)(v5 + 80);
-      v33 = *(_OWORD *)(v5 + 96);
-      *(_OWORD *)&v26[v9 / 8] = *(_OWORD *)(v5 + 112);
-      *(_QWORD *)((char *)&v27 + v9) = *(_QWORD *)(v5 + v9);
+      v27 = *(_OWORD *)v6;
+      v28 = *(_OWORD *)(v6 + 16);
+      v29 = *(_OWORD *)(v6 + 32);
+      v30 = *(_OWORD *)(v6 + 48);
+      v31 = *(_OWORD *)(v6 + 64);
+      v32 = *(_OWORD *)(v6 + 80);
+      v33 = *(_OWORD *)(v6 + 96);
+      *(_OWORD *)&v26[v10 / 8] = *(_OWORD *)(v6 + 112);
+      *(_QWORD *)((char *)&v27 + v10) = *(_QWORD *)(v6 + v10);
     }
-    DWORD2(v28) = (v10 >> 12) + 1;
-    LOBYTE(v29) = ((v10 >> 12) + 1) >> 32;
+    DWORD2(v28) = (v11 >> 12) + 1;
+    LOBYTE(v29) = ((v11 >> 12) + 1) >> 32;
     NextVad = (char *)&v27 + 1;
   }
   Process = KeGetCurrentThread()->ApcState.Process;
-  v14 = MiLockWorkingSetShared(a1[4]);
-  MiCaptureDeleteHierarchy(LeafVa, v10, v14, (__int64)&v35);
-  LOBYTE(v15) = v14;
+  v15 = MiLockWorkingSetShared((_KPROCESS *)a1[4]);
+  MiCaptureDeleteHierarchy(LeafVa, v11, v15, (__int64)&v35);
   MiUnlockWorkingSetShared(a1[4], v15);
   MiReturnPageTablePageCommitment(
     LeafVa,
-    v10,
+    v11,
     (unsigned __int64)Process,
     (unsigned __int64)PreviousVad,
     (unsigned __int64)NextVad,
-    v5,
+    v6,
     &v35);
   v16 = *(_QWORD *)(v36 + 8);
   result = *(_QWORD *)(v16 + 24);

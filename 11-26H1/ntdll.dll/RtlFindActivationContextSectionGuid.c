@@ -192,7 +192,7 @@ LABEL_30:
   }
   *(_OWORD *)((char *)Key + 12) = 0LL;
   Key[0] = *GuidToFind;
-  v16 = bsearch(Key, v16, v13, 0x1CuLL, RtlpCompareProtectedPolicyEntry);
+  v16 = bsearch(Key, v16, v13, 0x1CuLL, (_CoreCrtNonSecureSearchSortCompareFunction)RtlpCompareProtectedPolicyEntry);
 LABEL_29:
   if ( !v16 || !v16[4] )
   {
@@ -233,7 +233,7 @@ LABEL_29:
   }
   NextActivationContextSection = RtlpFindActivationContextSection_FillOutReturnedData(
                                    Flags,
-                                   (__int64)ReturnedData,
+                                   ReturnedData,
                                    v24,
                                    (__int64)v32,
                                    (__int64)v12,

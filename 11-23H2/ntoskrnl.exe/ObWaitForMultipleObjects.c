@@ -75,7 +75,7 @@ __int64 __fastcall ObWaitForMultipleObjects(
   int v38; // eax
   unsigned __int64 v39; // rsi
   __int64 v40; // rbx
-  BOOL v41; // ecx
+  _BOOL8 v41; // rcx
   __int64 v42; // rax
   struct _OBJECT_TYPE *v43; // rdi
   __int64 DefaultObject; // rbx
@@ -307,7 +307,7 @@ LABEL_95:
         }
         if ( v40 )
         {
-          v41 = Feature_2661683513__private_IsEnabledDeviceUsage() != 0;
+          v41 = (unsigned int)Feature_2661683513__private_IsEnabledDeviceUsage() != 0;
           v42 = *(_QWORD *)(v40 + 16);
           if ( v41 )
           {

@@ -20,7 +20,7 @@ void __fastcall BadgeWindowController::TryMoveForegroundToBadgeWindow(BadgeWindo
   v1 = (_QWORD *)((char *)this + 24);
   v2 = *(_QWORD *)*wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
                      (__int64)this + 400,
-                     v4)
+                     (_EVENT_DATA_DESCRIPTOR *)v4)
     && *v1;
   wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v4);
   if ( v2 )

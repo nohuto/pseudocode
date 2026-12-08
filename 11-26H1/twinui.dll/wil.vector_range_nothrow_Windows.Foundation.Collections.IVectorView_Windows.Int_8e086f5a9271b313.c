@@ -7,10 +7,10 @@
  */
 
 __int64 __fastcall wil::vector_range_nothrow<Windows::Foundation::Collections::IVectorView<Windows::Internal::Feedback::FeedbackItem *>>::vector_iterator_nothrow::operator+=(
-        __int64 a1)
+        HSTRING_HEADER *a1)
 {
   wil::vector_range_nothrow<Windows::Foundation::Collections::IVectorView<Windows::Internal::Feedback::FeedbackItem *>>::get_at_current(
-    *(__int64 **)a1,
-    ++*(_DWORD *)(a1 + 8));
-  return a1;
+    (__int64 *)a1->Reserved.Reserved1,
+    ++*(_DWORD *)&a1->Reserved.Reserved2[8]);
+  return (__int64)a1;
 }

@@ -41,7 +41,7 @@ __int64 PopThermalSxExit()
         }
         ZwUpdateWnfStateData(&WNF_PO_THERMAL_HIBERNATE_OCCURRED, 0LL, 0, 0LL, 0LL, 0, 0);
       }
-      PopReleaseRwLock(&PopThermalStateTransitionContext);
+      PopReleaseRwLock((UNICODE_STRING *)&PopThermalStateTransitionContext);
       v2 = KeAcquireSpinLockRaiseToDpc(&PopThermalEventTransitionContext);
       dword_140F0BDAC = -1;
       byte_140F0BDA8 = 1;
@@ -61,12 +61,12 @@ __int64 PopThermalSxExit()
         {
           IoCancelIrp((PIRP)v3[7]);
         }
-        PopReleaseRwLock((signed __int64 *)v3 + 54);
+        PopReleaseRwLock((UNICODE_STRING *)v3 + 27);
         v3 = (PVOID *)*v3;
       }
       while ( v3 != &PopThermal );
     }
-    PopReleaseRwLock(&PopPolicyDeviceLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
     PopCoolingSxTransition(0);
     PopPowerLimitSxTransition(0);
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopThermalStateTransitionContext);
@@ -75,7 +75,7 @@ __int64 PopThermalSxExit()
     {
       PopQueueWorkItem((__int64)&PopThermalStateTransitionWorkItem, DelayedWorkQueue);
     }
-    return PopReleaseRwLock(&PopThermalStateTransitionContext);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopThermalStateTransitionContext);
   }
   return result;
 }

@@ -15,7 +15,7 @@ __int64 __fastcall CRemoteAppRenderTarget::SendMetaData(
         CRemoteAppRenderTarget *this,
         const struct _DWMIndirectMetaData *a2)
 {
-  __int64 v3; // rax
+  struct ID3D11Texture2D *v3; // rax
   __int64 (__fastcall ***v4)(_QWORD, GUID *, CRemoteAppRenderTarget **); // rbx
   signed __int32 v5; // eax
   unsigned int v6; // ebx
@@ -27,10 +27,10 @@ __int64 __fastcall CRemoteAppRenderTarget::SendMetaData(
   v9 = this;
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     &v11,
-    **((_QWORD **)g_pComposition + 82));
+    **((struct ID3D11Texture2D ***)g_pComposition + 82));
   if ( v11 )
   {
-    v3 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 224LL))(v11);
+    v3 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 224LL))(v11);
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       &v10,
       v3);

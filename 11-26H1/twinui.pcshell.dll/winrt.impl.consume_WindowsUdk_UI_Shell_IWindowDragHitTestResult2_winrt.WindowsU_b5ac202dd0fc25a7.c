@@ -12,7 +12,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult2<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>::SuggestedWindowPositions(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
-        __int64 a2)
+        struct tagRECT *a2)
 {
   __int64 (__fastcall ***v3)(_QWORD, void *, __int64 *); // rcx
   signed int v4; // eax
@@ -21,7 +21,7 @@ __int64 __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestRe
   unsigned int v8; // [rsp+28h] [rbp-18h] BYREF
   __int128 v9; // [rsp+30h] [rbp-10h]
   __int64 v10; // [rsp+60h] [rbp+20h] BYREF
-  int v11; // [rsp+68h] [rbp+28h] BYREF
+  LONG v11; // [rsp+68h] [rbp+28h] BYREF
   int v12; // [rsp+6Ch] [rbp+2Ch]
   __int64 v13; // [rsp+70h] [rbp+30h] BYREF
   __int64 v14; // [rsp+78h] [rbp+38h] BYREF
@@ -48,10 +48,10 @@ __int64 __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestRe
   winrt::check_hresult((signed int *)&v10, v4, &v8);
   v8 = 0;
   v9 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(__int64, int *, __int64 *))(*(_QWORD *)v5 + 48LL))(v5, &v11, &v14);
+  v6 = (*(__int64 (__fastcall **)(__int64, LONG *, __int64 *))(*(_QWORD *)v5 + 48LL))(v5, &v11, &v14);
   winrt::check_hresult((signed int *)&v10, v6, &v8);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
-  *(_QWORD *)a2 = v14;
-  *(_DWORD *)(a2 + 8) = v11;
-  return a2;
+  *(_QWORD *)&a2->left = v14;
+  a2->right = v11;
+  return (__int64)a2;
 }

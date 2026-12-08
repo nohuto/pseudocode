@@ -46,7 +46,7 @@ LABEL_10:
 LABEL_11:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&IommupHvGlobalPushLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&IommupHvGlobalPushLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&IommupHvGlobalPushLock);
   }
   KeAbPostRelease((ULONG_PTR)&IommupHvGlobalPushLock);
   return (unsigned int)v1;

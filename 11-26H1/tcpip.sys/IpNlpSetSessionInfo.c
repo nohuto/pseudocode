@@ -118,7 +118,7 @@ __int64 __fastcall IpNlpSetSessionInfo(__int64 a1)
   int v70; // eax
   char v71; // bl
   __int64 CurrentProcess; // rax
-  _BYTE *ProcessImageFileName; // rcx
+  char *ProcessImageFileName; // rcx
   __int64 v74; // r8
   __int64 v75; // rax
   int v76; // eax
@@ -170,7 +170,7 @@ __int64 __fastcall IpNlpSetSessionInfo(__int64 a1)
   int v122; // eax
   int v123; // r14d
   __int64 v124; // rax
-  _BYTE *v125; // rcx
+  char *v125; // rcx
   __int64 v126; // r8
   __int64 v127; // rax
   __int64 v128; // rax
@@ -271,7 +271,7 @@ __int64 __fastcall IpNlpSetSessionInfo(__int64 a1)
   __int64 v224; // [rsp+108h] [rbp+8h]
   __int64 *v225; // [rsp+110h] [rbp+10h]
   __int64 v226; // [rsp+118h] [rbp+18h]
-  _BYTE *v227; // [rsp+120h] [rbp+20h]
+  char *v227; // [rsp+120h] [rbp+20h]
   int v228; // [rsp+128h] [rbp+28h]
   int v229; // [rsp+12Ch] [rbp+2Ch]
   int *v230; // [rsp+130h] [rbp+30h]
@@ -718,7 +718,7 @@ LABEL_220:
         v217 = 0x2000000LL;
         v226 = 8LL;
         CurrentProcess = PsGetCurrentProcess(qword_14022C460, 0x400000000000LL, v14, v13);
-        ProcessImageFileName = (_BYTE *)PsGetProcessImageFileName(CurrentProcess);
+        ProcessImageFileName = (char *)PsGetProcessImageFileName(CurrentProcess);
         if ( ProcessImageFileName )
         {
           v75 = -1LL;
@@ -731,7 +731,7 @@ LABEL_220:
         }
         else
         {
-          ProcessImageFileName = &unk_1401E7888;
+          ProcessImageFileName = byte_1401E7888;
           v76 = 1;
         }
         v16 = v210;
@@ -1694,7 +1694,7 @@ LABEL_353:
         v216 = 0x2000000LL;
         v226 = 8LL;
         v124 = PsGetCurrentProcess(qword_14022C460, 0x400000000000LL, v14, v13);
-        v125 = (_BYTE *)PsGetProcessImageFileName(v124);
+        v125 = (char *)PsGetProcessImageFileName(v124);
         if ( v125 )
         {
           v127 = -1LL;
@@ -1707,7 +1707,7 @@ LABEL_353:
         }
         else
         {
-          v125 = &unk_1401E7888;
+          v125 = byte_1401E7888;
         }
         v227 = v125;
         v230 = &v215;

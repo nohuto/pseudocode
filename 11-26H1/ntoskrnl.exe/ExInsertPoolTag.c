@@ -19,7 +19,7 @@ __int64 __fastcall ExInsertPoolTag(unsigned int a1, unsigned __int64 a2, unsigne
   __int64 v6; // rsi
   char v7; // r15
   unsigned int v10; // ebx
-  void *v11; // rcx
+  unsigned __int64 v11; // rcx
   unsigned __int64 v12; // rdi
   __int64 v13; // rax
   __int16 v14; // dx
@@ -39,12 +39,12 @@ __int64 __fastcall ExInsertPoolTag(unsigned int a1, unsigned __int64 a2, unsigne
   v10 = 1;
   if ( (a5 & 1) != 0 )
   {
-    v11 = (void *)(a2 + a3);
+    v11 = a2 + a3;
     if ( (((_DWORD)a2 + (_DWORD)a3) & 0xFFF) != 0 )
     {
       v7 = LOBYTE(SharedUserData.TickCount.LowPart) | 1;
-      v5 = (unsigned __int16)(4096 - ((unsigned __int16)v11 & 0xFFF));
-      memset_0(v11, LOBYTE(SharedUserData.TickCount.LowPart) | 1, v5);
+      v5 = (unsigned __int16)(4096 - (v11 & 0xFFF));
+      memset_0((void *)v11, LOBYTE(SharedUserData.TickCount.LowPart) | 1, v5);
     }
   }
   if ( a3 >= a3 + 4095 )

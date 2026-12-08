@@ -20,22 +20,22 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CPenWorkspaceExperienceManager::QueryInterface(
         CPenWorkspaceExperienceManager *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   void *v5; // r8
-  _DWORD *v6; // rcx
-  _DWORD *v7; // rcx
+  GUID *v6; // rcx
+  GUID *v7; // rcx
   void *v8; // r8
-  _DWORD *v9; // rcx
-  _DWORD *v10; // rcx
+  GUID *v9; // rcx
+  GUID *v10; // rcx
   void *v11; // r8
   _DWORD *v12; // r9
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v4, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *a3 = v5;
@@ -48,7 +48,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::QueryInterface(
     *a3 = v8;
     CanCastTo = 0;
 LABEL_11:
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
     return (unsigned int)CanCastTo;
   }
   if ( InlineIsEqualGUID(v9, &GUID_8d4d1ec2_4740_4fc5_b4b1_6dc3722a2eeb)

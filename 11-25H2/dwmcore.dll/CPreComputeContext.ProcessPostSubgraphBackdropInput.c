@@ -75,37 +75,36 @@ __int64 __fastcall CPreComputeContext::ProcessPostSubgraphBackdropInput(
   void **v44; // rdi
   CVisualTreePath *v45; // rbx
   DwmDbg::Backdrops *v46; // rax
-  char v47; // [rsp+38h] [rbp-99h] BYREF
-  unsigned __int8 v48; // [rsp+39h] [rbp-98h]
-  void *v49; // [rsp+40h] [rbp-91h] BYREF
-  char *v50[3]; // [rsp+48h] [rbp-89h] BYREF
-  char *v51; // [rsp+60h] [rbp-71h] BYREF
-  struct D2D_RECT_F v52; // [rsp+68h] [rbp-69h] BYREF
-  struct D2D_RECT_F v53; // [rsp+78h] [rbp-59h] BYREF
-  int v54; // [rsp+88h] [rbp-49h]
-  int v55; // [rsp+8Ch] [rbp-45h]
-  _BYTE v56[56]; // [rsp+90h] [rbp-41h] BYREF
+  char v47[8]; // [rsp+38h] [rbp-99h] BYREF
+  void *v48; // [rsp+40h] [rbp-91h] BYREF
+  char *v49[3]; // [rsp+48h] [rbp-89h] BYREF
+  char *v50; // [rsp+60h] [rbp-71h] BYREF
+  struct D2D_RECT_F v51; // [rsp+68h] [rbp-69h] BYREF
+  struct D2D_RECT_F v52; // [rsp+78h] [rbp-59h] BYREF
+  int v53; // [rsp+88h] [rbp-49h]
+  int v54; // [rsp+8Ch] [rbp-45h]
+  _BYTE v55[56]; // [rsp+90h] [rbp-41h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+130h] [rbp+5Fh]
 
   v3 = *((_DWORD *)this + 354);
   v4 = 0;
-  v48 = a3;
+  v47[1] = a3;
   v5 = a3;
-  v47 = 0;
+  v47[0] = 0;
   if ( !v3 )
   {
     return 0LL;
   }
-  v54 = 0;
+  v53 = 0;
   v8 = v3 - 1;
-  v55 = 0;
+  v54 = 0;
   *((_DWORD *)this + 354) = v8;
   v9 = *(_QWORD *)this;
   v10 = v8;
   v11 = *((_QWORD *)this + 176);
-  v53 = 0LL;
+  v52 = 0LL;
   v12 = (__m128)_mm_loadu_si128((const __m128i *)(v11 + 16 * v10));
-  *(__m128 *)&v50[1] = v12;
+  *(__m128 *)&v49[1] = v12;
   TopByReference = CMatrixStack::GetTopByReference((CMatrixStack *)(v9 + 272));
   v14 = *(_QWORD *)(v9 + 328);
   v15 = (float *)(v14 + 80);
@@ -113,54 +112,54 @@ __int64 __fastcall CPreComputeContext::ProcessPostSubgraphBackdropInput(
   {
     v15 = (float *)((char *)a2 + 152);
   }
-  CMILMatrix::Transform3DBoundsHelper<1>((__int64)TopByReference, v15, &v53.left);
+  CMILMatrix::Transform3DBoundsHelper<1>((__int64)TopByReference, v15, &v52.left);
   v18 = *(_DWORD *)(v9 + 304);
   if ( v18 )
   {
     v19 = (__m128)_mm_loadu_si128((const __m128i *)(*(_QWORD *)(v9 + 296) + 16LL * (unsigned int)(v18 - 1)));
-    v52 = (struct D2D_RECT_F)v19;
+    v51 = (struct D2D_RECT_F)v19;
     left = v19.m128_f32[0];
-    if ( v53.left > v19.m128_f32[0] )
+    if ( v52.left > v19.m128_f32[0] )
     {
-      v52.left = v53.left;
-      left = v53.left;
-      v19 = (__m128)v52;
+      v51.left = v52.left;
+      left = v52.left;
+      v19 = (__m128)v51;
     }
     top = _mm_shuffle_ps(v19, v19, 85).m128_f32[0];
-    if ( v53.top > top )
+    if ( v52.top > top )
     {
-      v52.top = v53.top;
-      top = v53.top;
-      v19 = (__m128)v52;
+      v51.top = v52.top;
+      top = v52.top;
+      v19 = (__m128)v51;
     }
     right = _mm_shuffle_ps(v19, v19, 170).m128_f32[0];
-    if ( right > v53.right )
+    if ( right > v52.right )
     {
-      v52.right = v53.right;
-      right = v53.right;
-      v19 = (__m128)v52;
+      v51.right = v52.right;
+      right = v52.right;
+      v19 = (__m128)v51;
     }
     bottom = _mm_shuffle_ps(v19, v19, 255).m128_f32[0];
-    if ( bottom > v53.bottom )
+    if ( bottom > v52.bottom )
     {
-      v52.bottom = v53.bottom;
-      bottom = v53.bottom;
-      v19 = (__m128)v52;
+      v51.bottom = v52.bottom;
+      bottom = v52.bottom;
+      v19 = (__m128)v51;
     }
     if ( right <= left || bottom <= top )
     {
-      v52.bottom = 0.0;
-      v52.right = 0.0;
-      v52.top = 0.0;
-      v52.left = 0.0;
+      v51.bottom = 0.0;
+      v51.right = 0.0;
+      v51.top = 0.0;
+      v51.left = 0.0;
       v19 = 0u;
     }
   }
   else
   {
-    v19 = (__m128)v53;
+    v19 = (__m128)v52;
   }
-  v52 = (struct D2D_RECT_F)v19;
+  v51 = (struct D2D_RECT_F)v19;
   v24 = 1;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_CompositionMagnifier_Iter2>::__private_IsEnabled(
          (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_CompositionMagnifier_Iter2>::GetImpl'::`2'::impl,
@@ -172,7 +171,7 @@ __int64 __fastcall CPreComputeContext::ProcessPostSubgraphBackdropInput(
       : (v27 = CEffectBrush::IsOfType(v25, 0x24uLL)),
         v27) )
   {
-    v4 = CVisual::NotifyDirtyRegionBehindMagnifier(a2, *(const struct CVisualTree **)(v9 + 328), (__int64)&v50[1]);
+    v4 = CVisual::NotifyDirtyRegionBehindMagnifier(a2, *(const struct CVisualTree **)(v9 + 328), (__int64)&v49[1]);
     if ( !v4 )
     {
       goto LABEL_27;
@@ -188,7 +187,7 @@ __int64 __fastcall CPreComputeContext::ProcessPostSubgraphBackdropInput(
     v29 = _mm_shuffle_ps(v12, v12, 255).m128_f32[0];
     v30 = _mm_shuffle_ps(v12, v12, 85).m128_f32[0];
     if ( v29 <= v30
-      || IsEmpty(&v52)
+      || IsEmpty(&v51)
       || v28 <= v19.m128_f32[0]
       || _mm_shuffle_ps(v19, v19, 170).m128_f32[0] <= v12.m128_f32[0]
       || v29 <= _mm_shuffle_ps(v19, v19, 85).m128_f32[0]
@@ -200,7 +199,7 @@ __int64 __fastcall CPreComputeContext::ProcessPostSubgraphBackdropInput(
   }
   if ( CPreComputeContext::SubTreeContext::IsDirtyCollectionEnabled((CPreComputeContext::SubTreeContext *)v9) )
   {
-    v40 = CPreComputeContext::SubTreeContext::AddWorldBoundsToDirtyRegion(v39, (__int64)a2, &v52);
+    v40 = CPreComputeContext::SubTreeContext::AddWorldBoundsToDirtyRegion(v39, (__int64)a2, &v51);
     v41 = v40;
     if ( v40 < 0 )
     {
@@ -211,10 +210,10 @@ __int64 __fastcall CPreComputeContext::ProcessPostSubgraphBackdropInput(
         (const char *)(unsigned int)v40);
       return v41;
     }
-    v5 = v48;
+    v5 = v47[1];
   }
 LABEL_27:
-  if ( IsEmpty(&v52) )
+  if ( IsEmpty(&v51) )
   {
     CVisual::ResetAllBackdropVisualImagesForVisualTree(a2, *(const struct CVisualTree **)(v9 + 328));
     goto LABEL_44;
@@ -230,36 +229,36 @@ LABEL_27:
     CVisual::MarkAllBackdropVisualImagesDirty(a2, v32);
     goto LABEL_35;
   }
-  v33 = CBackdropVisualImage::RequireClippedBounds(&v53.left);
-  v34 = &v53;
+  v33 = CBackdropVisualImage::RequireClippedBounds(&v52.left);
+  v34 = &v52;
   if ( v33 )
   {
-    v34 = &v52;
+    v34 = &v51;
   }
-  v53 = *v34;
+  v52 = *v34;
   if ( DwmDbg::Backdrops::IsEtwEnabled((DwmDbg::Backdrops *)v34) )
   {
-    v42 = *DwmDbg::DbgString::DbgString(v50, (const struct D2D_RECT_F *)&v50[1]);
-    v43 = DwmDbg::DbgString::DbgString((char **)&v49, &v53);
+    v42 = *DwmDbg::DbgString::DbgString(v49, (const struct D2D_RECT_F *)&v49[1]);
+    v43 = DwmDbg::DbgString::DbgString((char **)&v48, &v52);
     v44 = (void **)DwmDbg::DbgString::DbgString(
-                     &v51,
+                     &v50,
                      "fNodeHasDirtyBackdrop=%d, boundsDirty=%d, bviBounds=[%s], dirtyRegionBehindBackdrop=[%s]",
                      v4,
                      v5,
                      *v43,
                      v42);
-    v45 = CVisualTreePath::CVisualTreePath((CVisualTreePath *)v56, v32);
-    v46 = DwmDbg::DbgString::DbgString((char **)&v52, "PreCompute-BackdropInputBVIUpdate");
+    v45 = CVisualTreePath::CVisualTreePath((CVisualTreePath *)v55, v32);
+    v46 = DwmDbg::DbgString::DbgString((char **)&v51, "PreCompute-BackdropInputBVIUpdate");
     DwmDbg::Backdrops::LogTreeWalkEtwEvent(v46, a2, (__int64 *)v32, (__int64)v45, v44);
-    detail::vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>::~vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>((__int64)v56);
-    std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(&v49);
-    std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)v50);
+    detail::vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>::~vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>((__int64)v55);
+    std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(&v48);
+    std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)v49);
   }
-  updated = CPreComputeContext::UpdateBVIForVisual((__int64)this, (__int64 *)a2, &v53.left, v4, &v47);
+  updated = CPreComputeContext::UpdateBVIForVisual((__int64)this, (__int64 *)a2, &v52.left, v4, v47);
   v36 = updated;
   if ( updated >= 0 )
   {
-    v24 = v47;
+    v24 = v47[0];
 LABEL_35:
     if ( !v24 )
     {

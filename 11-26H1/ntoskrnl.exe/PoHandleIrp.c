@@ -27,7 +27,7 @@ char __fastcall PoHandleIrp(PIRP Irp, _DWORD *a2)
   signed __int32 v13; // ett
   _DWORD *v14; // rdi
   int v15; // eax
-  __int64 v17; // rcx
+  IRP *v17; // rcx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
 
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
@@ -53,7 +53,7 @@ char __fastcall PoHandleIrp(PIRP Irp, _DWORD *a2)
       KeAcquireInStackQueuedSpinLock(&PopIrpLock, &LockHandle);
       PopIrpLockThread = (__int64)KeGetCurrentThread();
       _InterlockedAnd((volatile signed __int32 *)(v8 + 296), 0xFFFF7FFF);
-      v17 = *(_QWORD *)(v8 + 264);
+      v17 = *(IRP **)(v8 + 264);
       if ( v17 )
       {
         PopEnableIrpWatchdog(v17);
@@ -73,7 +73,7 @@ char __fastcall PoHandleIrp(PIRP Irp, _DWORD *a2)
       while ( v13 != v12 );
       if ( (v12 & 0x8000) != 0 )
       {
-        PopDiagTraceDIrpAfterSx((__int64)Irp);
+        PopDiagTraceDIrpAfterSx(Irp);
       }
     }
 LABEL_12:
@@ -84,7 +84,7 @@ LABEL_12:
     }
     goto LABEL_17;
   }
-  PoDeviceReleaseIrp((__int64)Irp, *(_BYTE *)(v6 + 184), v9);
+  PoDeviceReleaseIrp(Irp, *(_BYTE *)(v6 + 184), v9);
   v14 = (_DWORD *)(DeviceObject + 48);
   v15 = *(_DWORD *)(DeviceObject + 48);
   if ( (v15 & 0x8000) != 0 || (v15 & 0x2000) != 0 && KeGetCurrentIrql() == 2 )
@@ -93,7 +93,7 @@ LABEL_12:
   }
   v10 = 0;
 LABEL_17:
-  PoDeviceAcquireIrp((__int64)Irp, CurrentStackLocation->MinorFunction, DeviceObject);
+  PoDeviceAcquireIrp(Irp, CurrentStackLocation->MinorFunction, DeviceObject);
   if ( !v10 )
   {
     return v10;

@@ -44,7 +44,7 @@ void __fastcall MiNoPagesLastChance(__int64 a1, unsigned int a2)
   KIRQL v21; // al
   __int64 v22; // rdi
   __int64 v23; // rcx
-  __int64 v24; // rdx
+  int v24; // edx
   __int64 v25; // rdi
   LONG *v26; // r14
   __int64 v27; // r12
@@ -242,8 +242,7 @@ LABEL_13:
         ExReleaseSpinLockExclusiveFromDpcLevel(v26);
         if ( KiIrqlFlags )
         {
-          LOBYTE(v24) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v24);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
         v26 += 22;

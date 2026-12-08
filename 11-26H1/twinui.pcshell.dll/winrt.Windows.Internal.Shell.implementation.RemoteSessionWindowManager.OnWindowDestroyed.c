@@ -92,11 +92,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   __int64 *v31; // rax
   char v32[8]; // [rsp+30h] [rbp-2F8h] BYREF
   __int64 *v33; // [rsp+38h] [rbp-2F0h] BYREF
-  RTL_SRWLOCK *v34; // [rsp+40h] [rbp-2E8h] BYREF
+  struct IUnknown v34; // [rsp+40h] [rbp-2E8h] BYREF
   volatile signed __int32 *v35; // [rsp+48h] [rbp-2E0h] BYREF
   volatile signed __int32 *v36; // [rsp+50h] [rbp-2D8h] BYREF
   int NetworkConnectivityLevel; // [rsp+58h] [rbp-2D0h] BYREF
-  volatile signed __int32 *v38; // [rsp+60h] [rbp-2C8h] BYREF
+  IUnknown v38; // [rsp+60h] [rbp-2C8h] BYREF
   RTL_SRWLOCK *v39; // [rsp+68h] [rbp-2C0h] BYREF
   volatile signed __int32 *v40; // [rsp+70h] [rbp-2B8h] BYREF
   int BootToCloudModeType; // [rsp+78h] [rbp-2B0h] BYREF
@@ -116,26 +116,26 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
     CorrelationId = winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCorrelationId(
                       (winrt::hstring *)&v33,
                       (__int64 *)&c_bootSystemId);
-    v34 = (RTL_SRWLOCK *)winrt::hstring::c_str(CorrelationId);
+    v34.lpVtbl = (IUnknownVtbl *)winrt::hstring::c_str(CorrelationId);
     CloudPCTelemetry::B2CSystemShuttingDown<unsigned short const *>((const WCHAR **)&v34);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v33);
     return;
   }
-  v38 = 0LL;
-  v34 = 0LL;
+  v38.lpVtbl = 0LL;
+  v34.lpVtbl = 0LL;
   v6 = tip2::details::tip_make_shared_nothrow<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,_GUID * &>(
          (__int64 *)&v33,
          (__int64 *)&v34);
   wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::operator=(
-    &v38,
+    (volatile signed __int32 **)&v38,
     (volatile signed __int32 **)v6);
   wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v33);
   tip2::tip_test<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::watch_errors(
-    &v38,
+    (volatile signed __int32 **)&v38,
     (__int64)v43);
   *(_OWORD *)v42 = 0LL;
   winrt::hstring::hstring((winrt::hstring *)&v40, &::pvData);
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v34, this + 7);
+  Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)&v34, this + 7);
   winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetSystemId(&v36, a2);
   if ( !(unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode() )
   {
@@ -194,7 +194,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
       {
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v33);
         winrt::handle_type<winrt::impl::hstring_traits>::close(&v36);
-        wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v34);
+        wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)&v34);
         winrt::handle_type<winrt::impl::hstring_traits>::close(&v40);
         if ( v42[1] )
         {
@@ -202,7 +202,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
         }
 LABEL_17:
         tip2::test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((__int64)v43);
-        wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>(&v38);
+        wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v38);
         return;
       }
       if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v33) == 3 )
@@ -264,18 +264,18 @@ LABEL_17:
             if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::State(v44) == 98 )
             {
               *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::operator->(
-                            &v38,
+                            (volatile signed __int32 **)&v38,
                             (__int64 *)&v39)
                        + 309) = 1;
               tip2::test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((volatile signed __int32 **)&v39);
-              tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)&v38);
+              tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete(&v38);
               if ( v45 )
               {
                 std::_Ref_count_base::_Decref(v45);
               }
               winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v33);
               winrt::handle_type<winrt::impl::hstring_traits>::close(&v36);
-              wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v34);
+              wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)&v34);
               winrt::handle_type<winrt::impl::hstring_traits>::close(&v40);
               if ( v42[1] )
               {
@@ -325,13 +325,13 @@ LABEL_17:
   else
   {
     *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::operator->(
-                  &v38,
+                  (volatile signed __int32 **)&v38,
                   (__int64 *)&v44)
              + 308) = 1;
     tip2::test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((volatile signed __int32 **)&v44);
   }
   winrt::handle_type<winrt::impl::hstring_traits>::close(&v36);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v34);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)&v34);
   if ( !v42[0] )
   {
     goto LABEL_50;
@@ -340,7 +340,7 @@ LABEL_17:
   {
     wil::AcquireSRWLockExclusive(&v39, this + 7);
     v31 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-            (__int64 *)v42[0],
+            (RTL_SRWLOCK *)v42[0],
             (__int64 *)&v44);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)v31,
@@ -352,7 +352,7 @@ LABEL_17:
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v34);
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v39);
 LABEL_50:
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)&v38);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete(&v38);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v40);
     if ( v42[1] )
     {
@@ -365,7 +365,7 @@ LABEL_50:
   {
     wil::AcquireSRWLockExclusive(&v39, this + 7);
     v30 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-            (__int64 *)v42[0],
+            (RTL_SRWLOCK *)v42[0],
             (__int64 *)&v44);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)v30,
@@ -388,5 +388,5 @@ LABEL_50:
   }
 LABEL_52:
   tip2::test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((__int64)v43);
-  wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>(&v38);
+  wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v38);
 }

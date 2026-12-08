@@ -24,7 +24,7 @@ __int64 __fastcall CPinnedList::_GetPinnableInfoImpl(
 {
   const ITEMIDLIST *v9; // r15
   int DestinationItem; // ebx
-  __int64 (__fastcall *v12)(CTaskbandPin *); // rax
+  __int64 (__fastcall *v12)(CTaskbandPin *, const ITEMIDLIST *, struct IShellLinkW *); // rax
   int IsAcceptableTarget; // eax
   __int64 (__fastcall *v14)(CTaskbandPin *); // rax
   int IsRestricted; // eax
@@ -49,7 +49,7 @@ __int64 __fastcall CPinnedList::_GetPinnableInfoImpl(
   }
   pv = 0LL;
   DestinationItem = 1;
-  v12 = *(__int64 (__fastcall **)(CTaskbandPin *))(*(_QWORD *)a1 + 104LL);
+  v12 = *(__int64 (__fastcall **)(CTaskbandPin *, const ITEMIDLIST *, struct IShellLinkW *))(*(_QWORD *)a1 + 104LL);
   if ( (char *)v12 == (char *)CTaskbandPin::v_IsAcceptableTarget )
   {
     IsAcceptableTarget = CTaskbandPin::v_IsAcceptableTarget(a1, a2, a3, a4, ppv, a7, (unsigned __int16 **)&pv, a6);
@@ -61,7 +61,7 @@ __int64 __fastcall CPinnedList::_GetPinnableInfoImpl(
   else
   {
     HIDWORD(v19) = HIDWORD(a7);
-    IsAcceptableTarget = v12(a1);
+    IsAcceptableTarget = v12(a1, a2, a3);
   }
   if ( IsAcceptableTarget )
   {
@@ -102,7 +102,7 @@ LABEL_17:
       }
       else
       {
-        SafeRelease<IViewSettings>((__int64 *)ppv);
+        SafeRelease<IViewSettings>((IUnknown *)ppv);
         DestinationItem = SHCreateItemFromIDList(v9, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)ppv);
       }
       goto LABEL_16;
@@ -118,10 +118,10 @@ LABEL_16:
         CoTaskMemFree(*a7);
         *a7 = 0LL;
       }
-      SafeRelease<IViewSettings>((__int64 *)ppv);
+      SafeRelease<IViewSettings>((IUnknown *)ppv);
       if ( a6 )
       {
-        SafeRelease<IViewSettings>((__int64 *)a6);
+        SafeRelease<IViewSettings>((IUnknown *)a6);
       }
     }
     goto LABEL_17;

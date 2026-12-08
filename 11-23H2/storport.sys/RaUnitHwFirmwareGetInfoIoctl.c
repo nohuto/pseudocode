@@ -99,7 +99,7 @@ LABEL_26:
       }
       else
       {
-        InfoBufferForMiniport = RaTranslateMiniportFirmwareInfoToHwFirmwareInfo((__int64)a2, (__int64)P);
+        InfoBufferForMiniport = RaTranslateMiniportFirmwareInfoToHwFirmwareInfo(a2, (__int64)P);
         if ( InfoBufferForMiniport == -1073741801 )
         {
           goto LABEL_16;

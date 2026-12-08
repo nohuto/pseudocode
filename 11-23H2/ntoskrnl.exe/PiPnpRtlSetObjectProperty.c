@@ -219,7 +219,7 @@ LABEL_18:
         {
           goto LABEL_21;
         }
-        PiAuditDeviceOperation((__int64)&DestinationString, v11, v23 >= 0);
+        PiAuditDeviceOperation(&DestinationString, v11, v23 >= 0);
       }
     }
 LABEL_21:

@@ -45,7 +45,7 @@ __int64 __fastcall IopReadFileScatter(
   ULONG v18; // r12d
   unsigned __int64 DeviceType; // rcx
   __int64 v20; // rdx
-  __int64 v21; // rcx
+  unsigned __int64 v21; // rcx
   int v22; // edi
   __int64 v23; // rax
   size_t v24; // r12
@@ -58,7 +58,7 @@ __int64 __fastcall IopReadFileScatter(
   __int64 v31; // r14
   unsigned int i; // edx
   _SLIST_ENTRY *Irp; // rax
-  __int64 v35; // r13
+  unsigned __int64 v35; // r13
   PVOID v36; // rax
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rdi
   struct _MDL *Mdl; // rax
@@ -251,7 +251,7 @@ LABEL_51:
   }
   if ( !v15 )
   {
-    IopResetEvent((__int64)BugCheckParameter2);
+    IopResetEvent(BugCheckParameter2);
   }
   Irp = IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, v42 ^ 1u);
   v13 = (IRP *)Irp;

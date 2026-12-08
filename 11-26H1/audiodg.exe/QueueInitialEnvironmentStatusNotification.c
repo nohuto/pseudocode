@@ -24,7 +24,7 @@ __int64 __fastcall QueueInitialEnvironmentStatusNotification(
         struct IPropertyStore *a2,
         _RTL_CRITICAL_SECTION *a3)
 {
-  BOOL v6; // esi
+  _BOOL8 v6; // rsi
   __int64 v7; // rcx
   __int64 v8; // r9
   unsigned int i; // ebx
@@ -52,7 +52,7 @@ __int64 __fastcall QueueInitialEnvironmentStatusNotification(
   v17 = a2;
   ((void (__fastcall *)(struct IPropertyStore *))a2->lpVtbl->AddRef)(a2);
   memset_0(v22, 0, 0x1000uLL);
-  v6 = 0;
+  LODWORD(v6) = 0;
   v16[0] = 0;
   if ( (int)wil::wnf_query_nothrow__QueueInitialEnvironmentStatusNotification_::_2_::WnfPayload4k_(v7, v16, v22, v8) >= 0
     && v16[0] )

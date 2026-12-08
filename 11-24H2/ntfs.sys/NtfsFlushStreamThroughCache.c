@@ -26,14 +26,14 @@
 
 __int64 __fastcall NtfsFlushStreamThroughCache(
         __int64 a1,
-        __int64 a2,
+        _IRP *a2,
         __int64 a3,
         LARGE_INTEGER *a4,
         __int64 a5,
         __int64 a6,
         _BYTE *a7)
 {
-  _FILE_OBJECT *v10; // rcx
+  _FILE_OBJECT *FileObject; // rcx
   __int64 v11; // rsi
   _BYTE *v12; // r13
   int v13; // eax
@@ -41,16 +41,16 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   __int64 v15; // rdx
   int v16; // eax
   __int64 v17; // r12
-  __int64 QuadPart; // rdx
-  __int64 v19; // rsi
+  LONGLONG QuadPart; // rdx
+  LONGLONG v19; // rsi
   bool v20; // cc
   __int64 v22; // rcx
   char v23; // cl
   LONGLONG v24; // r15
   __int64 v25; // r13
   char IsRangeAllocated; // al
-  __int64 v27; // r11
-  __int64 v28; // rcx
+  LONGLONG v27; // r11
+  LONGLONG v28; // rcx
   LONGLONG v29; // rdx
   LONGLONG v30; // r9
   int v31; // r8d
@@ -63,7 +63,7 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   signed __int64 v38; // rdx
   _QWORD *v39; // rcx
   signed __int64 v40; // r10
-  __int64 v41; // rax
+  LONGLONG v41; // rax
   __int64 v42; // rcx
   __int64 v43; // [rsp+30h] [rbp-78h] BYREF
   PMDL v44; // [rsp+38h] [rbp-70h] BYREF
@@ -75,14 +75,14 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   v44 = 0LL;
   MdlChain = 0LL;
   IoStatus = 0LL;
-  v10 = *(_FILE_OBJECT **)(*(_QWORD *)(a2 + 184) + 48LL);
-  v47 = v10;
+  FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
+  v47 = FileObject;
   v11 = *(_QWORD *)(*(_QWORD *)(a3 + 184) + 96LL);
   v46 = v11;
   v12 = a7;
   while ( 1 )
   {
-    CcCanIWrite(v10, 0x40000u, 1u, 0);
+    CcCanIWrite(FileObject, 0x40000u, 1u, 0);
     NtfsPurgeFileRecordCache(a1);
     NtfsAcquirePagingResourceExclusive(a1, a3, 1u);
     *v12 = 1;
@@ -319,12 +319,12 @@ LABEL_19:
     }
     *(_DWORD *)(a1 + 12) &= ~0x4000000u;
     NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)&IoStatus.0);
-    *(_DWORD *)(a2 + 48) = NtfsFlushUserStream(a1, a3, a4, v19, 0);
+    a2->IoStatus.Status = NtfsFlushUserStream(a1, a3, a4, v19, 0);
     if ( *(_DWORD *)(a1 + 20) == -1073741432 )
     {
       *(_DWORD *)(a1 + 384) = 13;
     }
-    NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)(a2 + 48));
+    NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)&a2->IoStatus.0);
     if ( *(_DWORD *)(a3 + 452) )
     {
       NtfsFreeReservedClusters(a1, a3, a4->QuadPart, v19, 1);
@@ -339,7 +339,7 @@ LABEL_19:
     v12 = a7;
     *a7 = 0;
     v11 = v46;
-    v10 = v47;
+    FileObject = v47;
   }
   v14 = -1073741816;
 LABEL_76:

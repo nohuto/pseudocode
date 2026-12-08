@@ -37,7 +37,7 @@ __int64 __fastcall MiCommitHotPatchTable(__int64 a1, unsigned __int64 a2, unsign
   unsigned __int64 UsedPtesHandle; // [rsp+30h] [rbp-58h]
   unsigned __int64 v23; // [rsp+38h] [rbp-50h]
   ULONG_PTR v24; // [rsp+40h] [rbp-48h]
-  __int64 v26; // [rsp+A8h] [rbp+20h]
+  _KPROCESS *v26; // [rsp+A8h] [rbp+20h]
   unsigned __int8 v27; // [rsp+A8h] [rbp+20h]
 
   Process = KeGetCurrentThread()->ApcState.Process;
@@ -46,7 +46,7 @@ __int64 __fastcall MiCommitHotPatchTable(__int64 a1, unsigned __int64 a2, unsign
   {
     v8 = 0LL;
     v9 = a3 + (((unsigned __int64)*(unsigned __int8 *)(a1 + 34) << 31) | *(_DWORD *)(a1 + 52) & 0x7FFFFFFF);
-    v26 = (__int64)&Process[1].ActiveProcessors.StaticBitmap[26];
+    v26 = (_KPROCESS *)((char *)Process + 1664);
     *(_DWORD *)(a1 + 52) ^= (v9 ^ *(_DWORD *)(a1 + 52)) & 0x7FFFFFFF;
     *(_BYTE *)(a1 + 34) = v9 >> 31;
     v10 = 0;
@@ -58,7 +58,7 @@ __int64 __fastcall MiCommitHotPatchTable(__int64 a1, unsigned __int64 a2, unsign
     v23 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     v15 = v23;
     v16 = v23 + 8 * (a3 - 1);
-    v17 = v26;
+    v17 = (__int64)v26;
     v24 = v16;
     v27 = MiLockWorkingSetShared(v26);
     if ( v23 <= v24 )

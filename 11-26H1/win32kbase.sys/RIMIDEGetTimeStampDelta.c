@@ -11,11 +11,11 @@
  *     WPP_RECORDER_AND_TRACE_SF_ii
  */
 
-__int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, __int64 a2, unsigned int *a3)
+__int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, POINTER_INFO *a2, unsigned int *a3)
 {
-  int v3; // r14d
+  DWORD dwTime; // r14d
   __int64 v4; // rax
-  unsigned __int64 v5; // r15
+  UINT64 PerformanceCount; // r15
   int v6; // esi
   char v7; // di
   char v8; // bp
@@ -43,7 +43,7 @@ __int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, __int64 a2, unsigned int 
   int v31; // r12d
   int v32; // eax
   __int64 v33; // rdx
-  unsigned __int64 v34; // r11
+  UINT64 v34; // r11
   char v35; // di
   char v36; // bp
   __int64 v37; // rax
@@ -59,9 +59,9 @@ __int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, __int64 a2, unsigned int 
   unsigned int v47; // [rsp+C8h] [rbp+10h]
   int v49; // [rsp+D8h] [rbp+20h]
 
-  v3 = *(_DWORD *)(a2 + 64);
+  dwTime = a2->dwTime;
   v4 = a1 + 256;
-  v5 = *(_QWORD *)(a2 + 80);
+  PerformanceCount = a2->PerformanceCount;
   v6 = 1;
   if ( !a1 )
   {
@@ -90,7 +90,9 @@ __int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, __int64 a2, unsigned int 
       *(_QWORD *)(v11 + 48) = 0LL;
       *(_DWORD *)(v11 + 56) = 0;
     }
-    if ( v3 && v5 || *(_DWORD *)(v11 + 20) && v5 || (v16 = *(_QWORD *)(v11 + 40)) != 0 && v3 )
+    if ( dwTime && PerformanceCount
+      || *(_DWORD *)(v11 + 20) && PerformanceCount
+      || (v16 = *(_QWORD *)(v11 + 40)) != 0 && dwTime )
     {
       v47 = 0;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -115,10 +117,15 @@ __int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, __int64 a2, unsigned int 
       }
       return v47;
     }
-    if ( v5 || v16 )
+    if ( PerformanceCount || v16 )
     {
       v31 = 0;
-      LOBYTE(v32) = RIMIDEValidateInjectionQpcCount(v5, v13, v15, *(_DWORD *)(v15 + 1024) == 0, *(_DWORD *)(v11 + 56));
+      LOBYTE(v32) = RIMIDEValidateInjectionQpcCount(
+                      PerformanceCount,
+                      v13,
+                      v15,
+                      *(_DWORD *)(v15 + 1024) == 0,
+                      *(_DWORD *)(v11 + 56));
       if ( !v32 )
       {
         v47 = 0;
@@ -138,16 +145,16 @@ __int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, __int64 a2, unsigned int 
             1u,
             0x40u,
             (GUID *)&WPP_26179b45b54132cb3a40ff6278335eb1_Traceguids,
-            v5,
+            PerformanceCount,
             v45);
         }
         return v47;
       }
-      if ( v5 <= v34 )
+      if ( PerformanceCount <= v34 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2913);
       }
-      v38 = 10000 * (v5 - *(_QWORD *)(v11 + 40)) / gliQpcFreq.QuadPart;
+      v38 = 10000 * (PerformanceCount - *(_QWORD *)(v11 + 40)) / gliQpcFreq.QuadPart;
       v20 = v38;
       if ( *(_DWORD *)(v15 + 1024) )
       {
@@ -160,7 +167,7 @@ __int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, __int64 a2, unsigned int 
           v46 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
           if ( v39 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            v40 = W32GetUserSessionState(0LL, 10000 * (v5 - *(_QWORD *)(v11 + 40)) % gliQpcFreq.QuadPart);
+            v40 = W32GetUserSessionState(0LL, 10000 * (PerformanceCount - *(_QWORD *)(v11 + 40)) % gliQpcFreq.QuadPart);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
               v39,
@@ -175,7 +182,7 @@ __int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, __int64 a2, unsigned int 
       }
       else
       {
-        *(_QWORD *)(v11 + 40) = v5;
+        *(_QWORD *)(v11 + 40) = PerformanceCount;
         v20 = 0;
       }
       goto LABEL_86;
@@ -187,10 +194,10 @@ __int64 __fastcall RIMIDEGetTimeStampDelta(__int64 a1, __int64 a2, unsigned int 
     else
     {
       v19 = 1;
-      if ( !v3 )
+      if ( !dwTime )
       {
 LABEL_33:
-        v20 = 10 * (v3 - *(_DWORD *)(v11 + 20));
+        v20 = 10 * (dwTime - *(_DWORD *)(v11 + 20));
         PerformanceCounter = KeQueryPerformanceCounter(0LL);
         v22 = (unsigned __int64)(10000 * (PerformanceCounter.QuadPart % gliQpcFreq.QuadPart)) % gliQpcFreq.QuadPart;
         v23 = 10000 * (PerformanceCounter.QuadPart / gliQpcFreq.QuadPart)
@@ -233,7 +240,7 @@ LABEL_33:
         }
         else
         {
-          *(_DWORD *)(v11 + 20) = v3;
+          *(_DWORD *)(v11 + 20) = dwTime;
           v20 = 0;
           *(_DWORD *)(v11 + 24) = v23;
         }
@@ -242,29 +249,29 @@ LABEL_86:
         *(_DWORD *)(v11 + 32) = v20;
         if ( v31 )
         {
-          if ( !v49 || v3 )
+          if ( !v49 || dwTime )
           {
             v6 = 0;
           }
           *(_DWORD *)(v11 + 36) = v6;
-          *(_DWORD *)(v11 + 28) = v3;
+          *(_DWORD *)(v11 + 28) = dwTime;
         }
         else
         {
-          if ( !v45 || v5 )
+          if ( !v45 || PerformanceCount )
           {
             v6 = 0;
           }
           *(_DWORD *)(v11 + 56) = v6;
-          *(_QWORD *)(v11 + 48) = v5;
+          *(_QWORD *)(v11 + 48) = PerformanceCount;
         }
         *a3 = v20;
         return v47;
       }
     }
-    if ( (v14 || v3)
+    if ( (v14 || dwTime)
       && !v19
-      && (!v14 && v3 && !*(_DWORD *)(v11 + 36) || v3 == v14 || (unsigned int)(v3 - v14) > *(_DWORD *)(v15 + 808)) )
+      && (!v14 && dwTime && !*(_DWORD *)(v11 + 36) || dwTime == v14 || dwTime - v14 > *(_DWORD *)(v15 + 808)) )
     {
       v47 = 0;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -286,7 +293,7 @@ LABEL_86:
           1u,
           0x3Fu,
           (GUID *)&WPP_26179b45b54132cb3a40ff6278335eb1_Traceguids,
-          v3,
+          dwTime,
           v14);
       }
       return v47;

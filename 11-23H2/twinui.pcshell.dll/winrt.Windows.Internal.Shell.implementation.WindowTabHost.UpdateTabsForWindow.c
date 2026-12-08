@@ -67,7 +67,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   _BYTE v35[80]; // [rsp+D8h] [rbp-50h] BYREF
   int v36; // [rsp+130h] [rbp+8h] BYREF
   unsigned __int64 v37; // [rsp+138h] [rbp+10h] BYREF
-  __int64 v38; // [rsp+140h] [rbp+18h] BYREF
+  RTL_SRWLOCK v38; // [rsp+140h] [rbp+18h] BYREF
   __int64 v39; // [rsp+148h] [rbp+20h] BYREF
 
   v37 = a2;
@@ -146,8 +146,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     AcquireSRWLockExclusive(v3);
     v34[2] = v3;
     v26 = 0LL;
-    v13 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v38 + 120LL))(
-            v38,
+    v13 = (*(__int64 (__fastcall **)(PVOID, _QWORD, __int64 *))(*(_QWORD *)v38.Ptr + 120LL))(
+            v38.Ptr,
             *((_QWORD *)this + 107),
             &v26);
     if ( v13 < 0 )
@@ -155,8 +155,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
       winrt::throw_hresult(v13);
     }
     v25 = 0LL;
-    v14 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v38 + 104LL))(
-            v38,
+    v14 = (*(__int64 (__fastcall **)(PVOID, _QWORD, __int64 *))(*(_QWORD *)v38.Ptr + 104LL))(
+            v38.Ptr,
             *((_QWORD *)this + 108),
             &v25);
     if ( v14 < 0 )
@@ -202,7 +202,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
       v37,
       (__int64 *)&v32,
       &v30);
-    if ( v38 )
+    if ( v38.Ptr )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v38);
     }
@@ -246,7 +246,7 @@ LABEL_4:
     }
     return;
   }
-  if ( v38 )
+  if ( v38.Ptr )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v38);
   }

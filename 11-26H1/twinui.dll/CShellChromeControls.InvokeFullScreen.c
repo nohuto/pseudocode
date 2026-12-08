@@ -23,7 +23,7 @@ __int64 __fastcall CShellChromeControls::InvokeFullScreen(__int64 a1, __int64 a2
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 136, &v12);
+  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 - 136), &v12);
   v5 = IUnknown_QueryService(
          *v4,
          (const GUID *const)&SID_FullScreenManager,

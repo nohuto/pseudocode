@@ -20,19 +20,19 @@ __int64 NtfsQueryQuotaUserSidList(_QWORD *a1, __int64 a2, unsigned int *a3, ...)
   unsigned int v13; // eax
   unsigned int v15; // [rsp+80h] [rbp+18h] BYREF
   unsigned int *v16; // [rsp+88h] [rbp+20h] BYREF
-  va_list va; // [rsp+88h] [rbp+20h]
-  unsigned int *v18; // [rsp+90h] [rbp+28h]
-  __int64 v19; // [rsp+98h] [rbp+30h]
+  unsigned int *v17; // [rsp+90h] [rbp+28h]
+  __int64 v18; // [rsp+98h] [rbp+30h]
   va_list va1; // [rsp+A0h] [rbp+38h] BYREF
+  va_list va; // [rsp+88h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v16 = va_arg(va1, unsigned int *);
-  v18 = va_arg(va1, unsigned int *);
-  v19 = va_arg(va1, _QWORD);
+  v17 = va_arg(va1, unsigned int *);
+  v18 = va_arg(va1, _QWORD);
   v3 = v16;
   v7 = v16;
-  v15 = *v18;
+  v15 = *v17;
   while ( 1 )
   {
     OwnerId = NtfsGetOwnerId(a1, a3 + 2, 0, 0LL);
@@ -50,7 +50,7 @@ __int64 NtfsQueryQuotaUserSidList(_QWORD *a1, __int64 a2, unsigned int *a3, ...)
     {
       break;
     }
-    if ( (_BYTE)v19 )
+    if ( (_BYTE)v18 )
     {
       break;
     }
@@ -64,9 +64,9 @@ __int64 NtfsQueryQuotaUserSidList(_QWORD *a1, __int64 a2, unsigned int *a3, ...)
     v3 = (unsigned int *)((char *)v3 + *v3);
     v16 = v3;
   }
-  v12 = v18;
+  v12 = v17;
   v13 = v15;
-  if ( v15 != *v18 )
+  if ( v15 != *v17 )
   {
     *v7 = 0;
     v10 = 0;

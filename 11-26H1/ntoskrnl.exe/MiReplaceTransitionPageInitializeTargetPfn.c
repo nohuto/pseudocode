@@ -22,7 +22,7 @@ __int64 __fastcall MiReplaceTransitionPageInitializeTargetPfn(__int64 a1)
   unsigned __int32 v9; // edx
   unsigned int v10; // edx
   char v11; // r8
-  __int64 v12; // r8
+  __int16 v12; // r8
   signed __int32 v13[10]; // [rsp+0h] [rbp-28h] BYREF
 
   v2 = (const __m128i *)(48LL * *(_QWORD *)(a1 + 16) - 0x220000000000LL);
@@ -68,10 +68,10 @@ __int64 __fastcall MiReplaceTransitionPageInitializeTargetPfn(__int64 a1)
   {
     MiSetPfnContainingFrame(v3, *(_QWORD *)(a1 + 24));
   }
-  v12 = 70LL;
+  v12 = 70;
   if ( (*(_DWORD *)(a1 + 44) & 4) == 0 )
   {
-    v12 = 6LL;
+    v12 = 6;
   }
   MiCopyPage(*(_QWORD *)(a1 + 24), *(_QWORD *)(a1 + 16), v12);
   _InterlockedOr(v13, 0);

@@ -24,5 +24,5 @@ void __fastcall CPinnedList::~CPinnedList(CPinnedList *this)
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
   *((_QWORD *)this + 6) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
 }

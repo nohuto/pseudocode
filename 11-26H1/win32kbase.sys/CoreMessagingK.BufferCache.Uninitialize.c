@@ -12,7 +12,7 @@ void __fastcall CoreMessagingK::BufferCache::Uninitialize(__int64 a1, __int64 a2
   _QWORD *v4; // rcx
   _QWORD *v5; // rbx
 
-  UserCoreMessagingSessionState = W32GetUserCoreMessagingSessionState(a1, a2, a3);
+  UserCoreMessagingSessionState = W32GetUserCoreMessagingSessionState(a1);
   v4 = *(_QWORD **)(UserCoreMessagingSessionState + 16);
   *(_QWORD *)(UserCoreMessagingSessionState + 16) = 0LL;
   if ( v4 )

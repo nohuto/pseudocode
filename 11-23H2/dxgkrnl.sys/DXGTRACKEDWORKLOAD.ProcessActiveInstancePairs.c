@@ -28,7 +28,7 @@ __int64 __fastcall DXGTRACKEDWORKLOAD::ProcessActiveInstancePairs(
         unsigned __int64 *a5)
 {
   __int64 v5; // r15
-  unsigned __int64 *pData; // rsi
+  _QWORD *pData; // rsi
   unsigned int v10; // r12d
   unsigned __int64 v11; // r14
   __int64 v12; // rdx
@@ -132,7 +132,7 @@ __int64 __fastcall DXGTRACKEDWORKLOAD::ProcessActiveInstancePairs(
           DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v44);
           return (unsigned int)v5;
         }
-        pData = (unsigned __int64 *)v43.pData;
+        pData = v43.pData;
       }
       v18 = pData[v14[2]] - pData[*v14];
       v19 = v18 < 0

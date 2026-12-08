@@ -16,8 +16,8 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, unsigned __int64 *a2, unsigned 
   unsigned __int64 v3; // r10
   signed __int64 v4; // rbp
   unsigned __int64 v5; // r15
-  __int64 v6; // rdi
-  int v7; // r12d
+  unsigned __int64 v6; // rdi
+  __int64 v7; // r12
   __int64 v9; // r11
   unsigned __int64 v10; // rax
   __int64 v11; // rbx
@@ -27,7 +27,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, unsigned __int64 *a2, unsigned 
   __int64 v15; // rdx
   volatile signed __int64 *v16; // r8
   unsigned __int64 v17; // rax
-  __int64 v18; // rsi
+  unsigned __int64 v18; // rsi
   __int64 v19; // r13
   unsigned __int64 v20; // rbx
   unsigned __int64 v21; // rcx
@@ -66,7 +66,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, unsigned __int64 *a2, unsigned 
   v10 = (__int64)((_QWORD)a2 << 25) >> 16;
   if ( v10 >= 0xFFFFF68000000000uLL && v10 <= 0xFFFFF6FFFFFFFFFFuLL )
   {
-    v7 = 2;
+    LODWORD(v7) = 2;
     v3 = (((v3 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL;
     v46 = v3;
     if ( a3 > (4096 - ((unsigned __int16)a2 & 0xFFFu)) >> 3 )
@@ -96,7 +96,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, unsigned __int64 *a2, unsigned 
         v28 |= qword_140E2DB00;
       }
     }
-    if ( v7 == 2 )
+    if ( (_DWORD)v7 == 2 )
     {
       v28 = v28 & 0xFFFFFFFFFFFFFC1FuLL | 0x200;
     }
@@ -108,7 +108,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, unsigned __int64 *a2, unsigned 
   v40 = v11;
   v13 = *(_QWORD *)(v9 + 80)
       + 72
-      * (v7 * (unsigned int)(unsigned __int16)KeNumberNodes + (unsigned __int64)SchedulerSubNode->Affinity.Reserved[0]);
+      * ((unsigned int)v7 * (unsigned __int16)KeNumberNodes + (unsigned __int64)SchedulerSubNode->Affinity.Reserved[0]);
   v37 = v13;
   _InterlockedOr(v36, 0);
   v14 = (unsigned __int16)KiTbFlushTimeStamp;
@@ -117,7 +117,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, unsigned __int64 *a2, unsigned 
   {
     do
     {
-      MiIssueFlushTbEntire(0LL, 1LL);
+      MiIssueFlushTbEntire(0, 1);
       _InterlockedOr(v36, 0);
       v45 = (unsigned __int16)KiTbFlushTimeStamp;
     }
@@ -128,7 +128,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, unsigned __int64 *a2, unsigned 
     v3 = v46;
     v9 = a1;
   }
-  if ( v7 != 2 )
+  if ( (_DWORD)v7 != 2 )
   {
     goto LABEL_7;
   }
@@ -182,7 +182,7 @@ LABEL_7:
     }
   }
   v18 = *a2;
-  if ( v7 == 2 )
+  if ( (_DWORD)v7 == 2 )
   {
     v17 = v17 & 0xFFFFFFFFFFFFFC1FuLL | 0x200;
   }

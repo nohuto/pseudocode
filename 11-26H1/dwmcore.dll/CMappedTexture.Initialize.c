@@ -29,7 +29,7 @@ __int64 __fastcall CMappedTexture::Initialize(
   struct CD3DDevice *v10; // rdi
   __int64 v11; // rbx
   char *v12; // r14
-  int v13; // eax
+  int Ptr; // eax
   struct IWarpPalLockSubresourceExtension *v14; // rcx
   int v15; // ebx
   __int64 v16; // rdx
@@ -46,48 +46,46 @@ __int64 __fastcall CMappedTexture::Initialize(
   struct CWarpLockSubresource **v28; // [rsp+20h] [rbp-69h]
   unsigned int v29; // [rsp+20h] [rbp-69h]
   unsigned int v30; // [rsp+50h] [rbp-39h] BYREF
-  struct IUnknown *v31; // [rsp+58h] [rbp-31h] BYREF
-  int v32; // [rsp+60h] [rbp-29h]
-  int v33; // [rsp+64h] [rbp-25h]
-  struct D3D10_MAPPED_TEXTURE2D v34; // [rsp+68h] [rbp-21h] BYREF
-  __int128 v35; // [rsp+78h] [rbp-11h] BYREF
-  __int128 v36; // [rsp+88h] [rbp-1h]
-  __int64 v37; // [rsp+98h] [rbp+Fh]
-  int v38; // [rsp+A0h] [rbp+17h]
+  _EVENT_DATA_DESCRIPTOR v31; // [rsp+58h] [rbp-31h] BYREF
+  struct D3D10_MAPPED_TEXTURE2D v32; // [rsp+68h] [rbp-21h] BYREF
+  __int128 v33; // [rsp+78h] [rbp-11h] BYREF
+  __int128 v34; // [rsp+88h] [rbp-1h]
+  __int64 v35; // [rsp+98h] [rbp+Fh]
+  int v36; // [rsp+A0h] [rbp+17h]
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
 
   v4 = (__int64 *)((char *)this + 48);
-  LODWORD(v31) = a3;
+  LODWORD(v31.Ptr) = a3;
   wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)this + 6);
   v8 = *(_QWORD *)a2;
   v30 = 0;
   v9 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(struct IDeviceTexture *, unsigned int *))(v8 + 120))(
                                    a2,
                                    &v30);
-  v37 = 0LL;
-  v38 = 0;
   v35 = 0LL;
-  v36 = 0LL;
-  ((void (__fastcall *)(struct ID3D11Texture2D *, __int128 *))v9->lpVtbl->GetDesc)(v9, &v35);
+  v36 = 0;
+  v33 = 0LL;
+  v34 = 0LL;
+  ((void (__fastcall *)(struct ID3D11Texture2D *, __int128 *))v9->lpVtbl->GetDesc)(v9, &v33);
   v10 = (struct CD3DDevice *)(*(__int64 (__fastcall **)(struct IDeviceTexture *))(*(_QWORD *)a2 + 40LL))(a2);
   v11 = *((_QWORD *)v10 + 118);
-  if ( *((_QWORD *)this + 2) != (_QWORD)v35
-    || (v12 = (char *)this + 24, *((_DWORD *)this + 6) != (_DWORD)v36)
+  if ( *((_QWORD *)this + 2) != (_QWORD)v33
+    || (v12 = (char *)this + 24, *((_DWORD *)this + 6) != (_DWORD)v34)
     || *(_QWORD *)((char *)this + 36) != v11 )
   {
     CMappedTexture::ReleaseBitmapAndUnmap(this);
     v12 = (char *)this + 24;
-    *((_QWORD *)this + 2) = v35;
-    *((_DWORD *)this + 6) = v36;
+    *((_QWORD *)this + 2) = v33;
+    *((_DWORD *)this + 6) = v34;
     *(_QWORD *)((char *)this + 36) = v11;
   }
-  v13 = (int)v31;
+  Ptr = v31.Ptr;
   *((_DWORD *)this + 8) = a4;
-  *((_DWORD *)v12 + 1) = v13;
+  *((_DWORD *)v12 + 1) = Ptr;
   v14 = (struct IWarpPalLockSubresourceExtension *)*((_QWORD *)v10 + 74);
   if ( v14 )
   {
-    v31 = 0LL;
+    v31.Ptr = 0LL;
     BitmapFromMemory = CWarpLockSubresource::Create(
                          v14,
                          v9,
@@ -97,9 +95,9 @@ __int64 __fastcall CMappedTexture::Initialize(
     v15 = BitmapFromMemory;
     if ( BitmapFromMemory >= 0 )
     {
-      v24 = v31;
-      v34 = 0LL;
-      v25 = CWarpLockSubresource::Lock((CWarpLockSubresource *)v31, &v34);
+      v24 = (struct IUnknown *)v31.Ptr;
+      v32 = 0LL;
+      v25 = CWarpLockSubresource::Lock((CWarpLockSubresource *)v31.Ptr, &v32);
       v26 = v25;
       if ( v25 < 0 )
       {
@@ -113,15 +111,15 @@ LABEL_21:
         wil::com_ptr_t<CMappedTexture,wil::err_returncode_policy>::~com_ptr_t<CMappedTexture,wil::err_returncode_policy>((__int64 *)&v31);
         return (unsigned int)v15;
       }
-      v27 = *((_DWORD *)this + 5) * v34.RowPitch;
+      v27 = *((_DWORD *)this + 5) * v32.RowPitch;
       wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset(v4);
       BitmapFromMemory = HrCreateBitmapFromMemoryEx(
                            *((_DWORD *)this + 4),
                            *((_DWORD *)this + 5),
                            (const struct PixelFormatInfo *)v12,
-                           v34.RowPitch,
+                           v32.RowPitch,
                            v27,
-                           (unsigned __int8 *)v34.pData,
+                           (unsigned __int8 *)v32.pData,
                            v24,
                            (struct IBitmapSource **)v4);
       v15 = BitmapFromMemory;
@@ -155,28 +153,28 @@ LABEL_8:
       (const char *)(unsigned int)v15);
     return (unsigned int)v15;
   }
-  v32 = *((_DWORD *)this + 4);
-  v33 = *((_DWORD *)this + 5);
+  v31.Size = *((_DWORD *)this + 4);
+  v31.Reserved = *((_DWORD *)this + 5);
   v28 = (struct CWarpLockSubresource **)*((_QWORD *)this + 7);
-  v31 = 0LL;
-  CD3DDevice::CopySubresourceRegion((__int64)v10, (__int64)v9, v30, (int *)&v31, (__int64)v28, 0, 0, 0, 0);
+  v31.Ptr = 0LL;
+  CD3DDevice::CopySubresourceRegion((__int64)v10, (__int64)v9, v30, &v31, (__int64)v28, 0, 0, 0, 0);
   v18 = (struct ID3D11Resource *)*((_QWORD *)this + 7);
-  v34 = 0LL;
-  v15 = CD3DDevice::Map(v10, v18, v19, 1LL, v29, (struct D3D11_MAPPED_SUBRESOURCE *)&v34);
+  v32 = 0LL;
+  v15 = CD3DDevice::Map(v10, v18, v19, 1LL, v29, (struct D3D11_MAPPED_SUBRESOURCE *)&v32);
   if ( v15 < 0 )
   {
     v16 = 84LL;
     goto LABEL_8;
   }
-  v20 = *((_DWORD *)this + 5) * v34.RowPitch;
-  pData = (unsigned __int8 *)v34.pData;
+  v20 = *((_DWORD *)this + 5) * v32.RowPitch;
+  pData = (unsigned __int8 *)v32.pData;
   *((_BYTE *)this + 64) = 1;
   wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset(v4);
   v15 = HrCreateBitmapFromMemoryEx(
           *((_DWORD *)this + 4),
           *((_DWORD *)this + 5),
           (const struct PixelFormatInfo *)v12,
-          v34.RowPitch,
+          v32.RowPitch,
           v20,
           pData,
           0LL,

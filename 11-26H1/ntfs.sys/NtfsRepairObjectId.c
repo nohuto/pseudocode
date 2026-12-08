@@ -137,7 +137,7 @@ LABEL_26:
         {
           NtOfsFreeReadContext(P);
         }
-        NtfsAcquireExclusiveVcb(a1, v3, 1);
+        NtfsAcquireExclusiveVcb((GUID *)a1, v3, 1);
         v7 = 1;
         if ( (*(_DWORD *)(v3 + 4) & 0x8000823) != 1 )
         {

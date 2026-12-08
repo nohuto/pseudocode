@@ -18,7 +18,7 @@ __int64 __fastcall AtmosCheck::QueueCompleteInitialization(__int64 a1)
   __int64 v4; // rcx
   int v6; // [rsp+20h] [rbp-28h] BYREF
   __int64 v7[4]; // [rsp+28h] [rbp-20h] BYREF
-  __int64 v8; // [rsp+50h] [rbp+8h] BYREF
+  struct _GUID v8; // [rsp+50h] [rbp+8h] BYREF
 
   v1 = a1;
   v6 = 1;
@@ -27,7 +27,7 @@ __int64 __fastcall AtmosCheck::QueueCompleteInitialization(__int64 a1)
     a1);
   v2 = (__int64 *)lambda_79d83f236f2335f5412cfcc9ebf65d68_::_lambda_79d83f236f2335f5412cfcc9ebf65d68_(
                     (__int64)v7,
-                    &v8,
+                    (__int64 *)&v8,
                     &v6);
   LODWORD(v1) = Windows::Internal::ComTaskPool::QueueTask__lambda_79d83f236f2335f5412cfcc9ebf65d68___(
                   v4,
@@ -35,6 +35,6 @@ __int64 __fastcall AtmosCheck::QueueCompleteInitialization(__int64 a1)
                   *(_DWORD *)(v1 + 252),
                   v2);
   ATL::CComQIPtr<IMMEndpointInternal,&__s_GUID const _GUID_4ad09240_33fe_47f1_b228_2ab7e800e564>::~CComQIPtr<IMMEndpointInternal,&__s_GUID const _GUID_4ad09240_33fe_47f1_b228_2ab7e800e564>(v7);
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v8);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v8);
   return (unsigned int)v1;
 }

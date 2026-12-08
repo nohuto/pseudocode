@@ -19,6 +19,6 @@ __int64 __fastcall MiGetWorkingSetSwapSupport(__int64 a1)
   }
   else
   {
-    return *((_QWORD *)MiGetSharedVm(a1) + 3);
+    return *((_QWORD *)MiGetSharedVm((_MMSUPPORT_FULL *)a1) + 3);
   }
 }

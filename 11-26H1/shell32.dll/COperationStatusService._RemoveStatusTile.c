@@ -53,12 +53,10 @@ __int64 __fastcall COperationStatusService::_RemoveStatusTile(COperationStatusSe
         if ( (int)COperationStatusService::_AddTileForPendingRemoval(this, v9) < 0 )
         {
           v9 = 0LL;
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
           {
-            WPP_SF_(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0xAu,
-              (__int64)&WPP_c5d796957c373b8dc77fcdc260f6c7fa_Traceguids);
+            WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_c5d796957c373b8dc77fcdc260f6c7fa_Traceguids);
           }
         }
         else

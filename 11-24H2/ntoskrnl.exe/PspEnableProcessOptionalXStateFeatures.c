@@ -63,7 +63,7 @@ __int64 __fastcall PspEnableProcessOptionalXStateFeatures(__int64 a1, int a2)
   __int128 v40; // [rsp+B0h] [rbp-19h]
   _DWORD v41[2]; // [rsp+C0h] [rbp-9h] BYREF
   __int64 v42; // [rsp+C8h] [rbp-1h]
-  __int64 v43; // [rsp+D0h] [rbp+7h]
+  struct _KTHREAD *v43; // [rsp+D0h] [rbp+7h]
   __int64 v44; // [rsp+D8h] [rbp+Fh]
   __int128 v45; // [rsp+E0h] [rbp+17h]
   char *v47; // [rsp+140h] [rbp+77h]
@@ -101,7 +101,7 @@ __int64 __fastcall PspEnableProcessOptionalXStateFeatures(__int64 a1, int a2)
     v10 = (__int64)CurrentThread;
     goto LABEL_52;
   }
-  PspLockProcessThreadListShared(v4, (__int64)CurrentThread);
+  PspLockProcessThreadListShared(v4, CurrentThread);
   v11 = (_QWORD **)(v4 + 880);
   v12 = *(_QWORD **)(v4 + 880);
   if ( v12 == (_QWORD *)(v4 + 880) )
@@ -145,7 +145,7 @@ LABEL_36:
         {
           KeInitializeApc(
             (__int64)&v32[128 * (unsigned __int64)v25],
-            *(_QWORD *)v26,
+            *(struct _KTHREAD **)v26,
             0,
             (__int64)KeEnableOptionalXStateFeaturesApc,
             0LL,
@@ -159,7 +159,7 @@ LABEL_36:
             {
               v42 = 0LL;
               v44 = v28;
-              v43 = *(_QWORD *)v26;
+              v43 = *(struct _KTHREAD **)v26;
               v45 = 0LL;
               v41[0] = 8;
               v41[1] = 5;

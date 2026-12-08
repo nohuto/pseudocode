@@ -86,7 +86,7 @@ LABEL_25:
             PropStringFromItem = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                                    v13,
                                    (__int64)v9,
-                                   0xFFFFFFFFFFFFFFFFuLL);
+                                   (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
             goto LABEL_26;
         }
 LABEL_19:

@@ -139,7 +139,7 @@ void __fastcall CDrawingContext::EtwLogCurrentState(CDrawingContext *this, __int
         }
         else
         {
-          v33(v32, v35);
+          ((void (__fastcall *)(__int64, _DWORD *, __int64))v33)(v32, v35, a3);
         }
         v13 = 0.0;
         v14 = 0.0;
@@ -255,7 +255,7 @@ void __fastcall CDrawingContext::EtwLogCurrentState(CDrawingContext *this, __int
       v63 = 68LL;
       v65 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWING_CONTEXT_STATE,
         a3,
         0xAu,

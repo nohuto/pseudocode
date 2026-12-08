@@ -32,7 +32,7 @@ _QWORD *__fastcall Microsoft::WRL::Details::Make_CDispatchNotification__lambda_b
     *((_DWORD *)v5 + 5) = *(_DWORD *)(a2 + 4);
     *((_DWORD *)v5 + 6) = *(_DWORD *)(a2 + 8);
     v5[4] = *(_QWORD *)(a2 + 16);
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v5 + 4);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)v5 + 4);
     v6 = *(_QWORD *)(a2 + 24);
     v5[5] = v6;
     if ( v6 )

@@ -18,8 +18,8 @@ bool __fastcall SnapLauncher::TryLaunchWithRegisteredAumidAndSnapId(
 {
   const WCHAR *v4; // rax
   bool v5; // bl
-  __int64 (__fastcall ***v7)(_QWORD, const IID *, __int64 *); // [rsp+30h] [rbp-39h] BYREF
-  __int64 v8; // [rsp+38h] [rbp-31h] BYREF
+  RTL_SRWLOCK v7; // [rsp+30h] [rbp-39h] BYREF
+  RTL_SRWLOCK v8; // [rsp+38h] [rbp-31h] BYREF
   LPITEMIDLIST ppidl; // [rsp+40h] [rbp-29h] BYREF
   SHELLEXECUTEINFOW pExecInfo; // [rsp+50h] [rbp-19h] BYREF
   int v11; // [rsp+E0h] [rbp+77h] BYREF
@@ -45,7 +45,7 @@ bool __fastcall SnapLauncher::TryLaunchWithRegisteredAumidAndSnapId(
       pExecInfo.lpIDList = ppidl;
       pExecInfo.lpParameters = winrt::hstring::c_str(a2);
       pExecInfo.hInstApp = (HINSTANCE)*winrt::com_ptr<IObjectWithSite>::as<IServiceProvider>(&v7, &v8);
-      if ( v8 )
+      if ( v8.Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v8);
       }
@@ -56,9 +56,9 @@ bool __fastcall SnapLauncher::TryLaunchWithRegisteredAumidAndSnapId(
     {
       v5 = 0;
     }
-    if ( v7 )
+    if ( v7.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v7);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v7);
     }
   }
   else
@@ -67,7 +67,7 @@ bool __fastcall SnapLauncher::TryLaunchWithRegisteredAumidAndSnapId(
   }
   if ( punk )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&punk);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&punk);
   }
   return v5;
 }

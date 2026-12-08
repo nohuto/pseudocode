@@ -18,5 +18,5 @@ __int64 __fastcall PopPowerAggregatorGetCurrentTargetState(__int64 a1)
   v3 = qword_140F09BD0;
   *(_OWORD *)(a1 + 16) = v2;
   *(_QWORD *)(a1 + 32) = v3;
-  return PopReleaseRwLock(&PopPowerAggregatorLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
 }

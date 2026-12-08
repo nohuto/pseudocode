@@ -30,7 +30,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,long,std::_Uhash_co
   float v13; // xmm1_4
   __int64 v14; // rax
   unsigned __int64 v15; // rax
-  _QWORD *v17; // [rsp+20h] [rbp-58h] BYREF
+  float *v17; // [rsp+20h] [rbp-58h] BYREF
   _QWORD *v18; // [rsp+28h] [rbp-50h]
   __int128 v19; // [rsp+30h] [rbp-48h] BYREF
 

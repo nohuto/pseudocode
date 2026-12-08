@@ -34,8 +34,8 @@ void __fastcall lambda_31a0a1389f2a17342555b3fdd039100d_::operator()_winrt::Wind
   v12 = a2;
   v11 = a1;
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-    a3,
-    &v13);
+    (RTL_SRWLOCK *)a3,
+    (RECT *)&v13);
   TouchGestureProcessor::PointerEventsDetector::ProcessDownEvent(
     (TouchGestureProcessor *)((char *)*a1 + 136),
     (const struct winrt::Windows::UI::Input::PointerPoint *)&v13);

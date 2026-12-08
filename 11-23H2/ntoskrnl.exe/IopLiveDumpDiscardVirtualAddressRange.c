@@ -31,7 +31,7 @@ void __fastcall IopLiveDumpDiscardVirtualAddressRange(__int64 a1, char *a2, unsi
           v6.QuadPart = (unsigned __int64)MmGetPhysicalAddress(v3).QuadPart >> 12;
           if ( v6.QuadPart < *(_QWORD *)(a1 + 576) )
           {
-            RtlClearBitsEx(a1 + 576, v6.QuadPart, 1uLL);
+            RtlClearBitsEx((_RTL_BITMAP_EX *)(a1 + 576), v6.QuadPart, 1uLL);
           }
         }
         v3 += 4096;

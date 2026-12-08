@@ -43,10 +43,10 @@ __int64 InetStartInspectModule()
     {
       v0 = 1;
       started = WfpStartStreamShim(
-                  (__int64)&InetInspectInjectSend,
-                  (__int64)&InetInspectInjectReceive,
-                  (__int64)&InetInspectInjectDisconnect,
-                  (__int64)&InetInspectInjectRemoteDisconnect,
+                  (__int64)InetInspectInjectSend,
+                  (__int64)InetInspectInjectReceive,
+                  (__int64)InetInspectInjectDisconnect,
+                  (__int64)InetInspectInjectRemoteDisconnect,
                   (__int64)InetInspectSendComplete,
                   (__int64)InetInspectReceiveComplete,
                   (__int64)InetInspectDisconnectComplete,

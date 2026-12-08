@@ -12,7 +12,7 @@
  *     RtlUShortAdd
  */
 
-NTSTATUS __fastcall RtlpCreateServerAcl(__int64 a1, char a2, unsigned __int8 *a3, ACL **a4, _BYTE *a5)
+NTSTATUS __fastcall RtlpCreateServerAcl(__int64 a1, char a2, ACL *a3, ACL **a4, _BYTE *a5)
 {
   USHORT v6; // cx
   _BYTE *v9; // rax
@@ -23,7 +23,7 @@ NTSTATUS __fastcall RtlpCreateServerAcl(__int64 a1, char a2, unsigned __int8 *a3
   __int64 v14; // r10
   NTSTATUS result; // eax
   USHORT v16; // dx
-  __int16 v17; // ax
+  __int64 v17; // rax
   __int64 v18; // r10
   __int64 v19; // r11
   ULONG v20; // ebx
@@ -33,13 +33,13 @@ NTSTATUS __fastcall RtlpCreateServerAcl(__int64 a1, char a2, unsigned __int8 *a3
   ACL *v24; // rbp
   NTSTATUS v25; // ebx
   unsigned int v26; // eax
-  char *v27; // rbx
+  ACL *v27; // rbx
   unsigned int v28; // esi
   unsigned __int8 *v29; // rbp
   char v30; // al
-  char *v31; // r12
+  ACL *v31; // r12
   unsigned __int8 *v32; // r15
-  char *v33; // rbx
+  USHORT *p_AceCount; // rbx
   char *v34; // rbx
   __int64 v35; // rcx
   __int16 v36; // ax
@@ -58,7 +58,7 @@ NTSTATUS __fastcall RtlpCreateServerAcl(__int64 a1, char a2, unsigned __int8 *a3
   }
   v10 = (unsigned __int16 *)(a1 + 8);
   v11 = *(unsigned __int16 *)(a1 + 4);
-  v12 = 4 * (a3[1] + 2);
+  v12 = 4 * (a3->Sbz1 + 2);
   v13 = 0;
   v14 = a1 + 8;
   if ( *(_WORD *)(a1 + 4) )
@@ -67,7 +67,7 @@ NTSTATUS __fastcall RtlpCreateServerAcl(__int64 a1, char a2, unsigned __int8 *a3
     {
       if ( a2 && *(_BYTE *)v14 == 4 )
       {
-        v17 = 4 * *(unsigned __int8 *)(v14 + 13);
+        v17 = (unsigned __int16)(4 * *(unsigned __int8 *)(v14 + 13));
         if ( (unsigned __int16)(v17 + 8) <= v12 )
         {
           v16 = v12 - v17 - 8;
@@ -129,7 +129,7 @@ LABEL_16:
     return result;
   }
   LOWORD(v26) = *(_WORD *)(a1 + 4);
-  v27 = (char *)&v24[1];
+  v27 = v24 + 1;
   v28 = 0;
   if ( (_WORD)v26 )
   {
@@ -148,22 +148,22 @@ LABEL_16:
         {
           v32 = (unsigned __int8 *)(v10 + 4);
         }
-        *(_QWORD *)v27 = *(_QWORD *)v10;
-        v33 = v27 + 12;
-        memmove(v33, v29, 4LL * v29[1] + 8);
-        v34 = &v33[(unsigned __int8)(4 * (v29[1] + 2))];
+        *v27 = *(ACL *)v10;
+        p_AceCount = &v27[1].AceCount;
+        memmove(p_AceCount, v29, 4LL * v29[1] + 8);
+        v34 = (char *)p_AceCount + (unsigned __int8)(4 * (v29[1] + 2));
         memmove(v34, v32, 4LL * v32[1] + 8);
         v35 = v32[1];
         v36 = v29[1] + 7;
-        *v31 = 4;
-        v27 = &v34[4 * v35 + 8];
-        *((_WORD *)v31 + 1) = 4 * (v36 + v35);
-        *((_WORD *)v31 + 4) = 1;
+        v31->AclRevision = 4;
+        v27 = (ACL *)&v34[4 * v35 + 8];
+        v31->AclSize = 4 * (v36 + v35);
+        *(_WORD *)&v31[1].AclRevision = 1;
       }
       else
       {
         memmove(v27, v10, v10[1]);
-        v27 += v10[1];
+        v27 = (ACL *)((char *)v27 + v10[1]);
       }
       ++v28;
       v10 = (unsigned __int16 *)((char *)v10 + v10[1]);

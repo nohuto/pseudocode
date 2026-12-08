@@ -52,7 +52,7 @@ void __stdcall MmProbeAndLockSelectedPages(
   __int64 *v27; // [rsp+88h] [rbp-78h]
   char v28; // [rsp+98h] [rbp-68h]
   int v29; // [rsp+B8h] [rbp-48h]
-  __int64 v30; // [rsp+C0h] [rbp-40h]
+  _KPROCESS *v30; // [rsp+C0h] [rbp-40h]
   __int64 v31; // [rsp+E0h] [rbp-20h]
   unsigned __int64 v32; // [rsp+F0h] [rbp-10h]
   unsigned __int64 v33; // [rsp+F8h] [rbp-8h]
@@ -78,7 +78,7 @@ void __stdcall MmProbeAndLockSelectedPages(
     }
   }
   memmove(PoolMm, SegmentArray, v10 * 8);
-  v11 = MiProbeAndLockPrepare((__int64)&v21, (__int64)MemoryDescriptorList, *PoolMm, 1uLL, &v20);
+  v11 = MiProbeAndLockPrepare((__int64)&v21, MemoryDescriptorList, *PoolMm, 1uLL, &v20);
   if ( v11 >= 0 )
   {
     v12 = &PoolMm[v10];
@@ -166,7 +166,7 @@ LABEL_13:
         if ( KeGetCurrentIrql() == 2 )
         {
           v28 = 17;
-          MiLockWorkingSetSharedAtDpc(v30);
+          MiLockWorkingSetSharedAtDpc((__int64)v30);
         }
         else
         {

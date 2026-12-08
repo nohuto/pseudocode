@@ -49,14 +49,14 @@ __int64 __fastcall CTaskbandPin::v_IsAcceptableTarget(
   ITEMIDLIST *v22; // rsi
   void *v23; // rbx
   int (__fastcall *v24)(void *, _QWORD, const GUID *, GUID *, struct IShellLinkW **); // rdi
-  struct IShellLinkW v25; // rax
+  struct IShellLinkWVtbl *v25; // rax
   HRESULT v26; // ebx
   void *v27; // rcx
   CPinnedList *v28; // rcx
   char v29; // bl
   void *v30; // rcx
   ITEMIDLIST *v31; // rcx
-  unsigned __int16 *v32; // rcx
+  const WCHAR *v32; // rcx
   HRESULT (__stdcall *QueryInterface)(IShellItem *, const IID *const, void **); // rax
   int v34; // eax
   int v35; // eax
@@ -87,15 +87,14 @@ __int64 __fastcall CTaskbandPin::v_IsAcceptableTarget(
   void *ppv; // [rsp+80h] [rbp-80h] BYREF
   struct IShellLinkW *v62; // [rsp+88h] [rbp-78h] BYREF
   struct IShellItem v63; // [rsp+90h] [rbp-70h] BYREF
-  LPITEMIDLIST ppidl[2]; // [rsp+98h] [rbp-68h] BYREF
-  __int64 v65; // [rsp+A8h] [rbp-58h]
+  LPITEMIDLIST ppidl[3]; // [rsp+98h] [rbp-68h] BYREF
   LPCITEMIDLIST pidl; // [rsp+B0h] [rbp-50h] BYREF
-  void *v67; // [rsp+B8h] [rbp-48h] BYREF
-  void *v68; // [rsp+C0h] [rbp-40h] BYREF
+  void *v66; // [rsp+B8h] [rbp-48h] BYREF
+  void *v67; // [rsp+C0h] [rbp-40h] BYREF
   LPCITEMIDLIST pidl1; // [rsp+C8h] [rbp-38h] BYREF
-  ITEMIDLIST *v70; // [rsp+D0h] [rbp-30h] BYREF
-  unsigned __int16 v71[264]; // [rsp+E0h] [rbp-20h] BYREF
-  unsigned __int16 v72[264]; // [rsp+2F0h] [rbp+1F0h] BYREF
+  ITEMIDLIST *v69; // [rsp+D0h] [rbp-30h] BYREF
+  unsigned __int16 v70[264]; // [rsp+E0h] [rbp-20h] BYREF
+  unsigned __int16 v71[264]; // [rsp+2F0h] [rbp+1F0h] BYREF
   char pszStr1[528]; // [rsp+500h] [rbp+400h] BYREF
 
   v8 = a4;
@@ -125,12 +124,12 @@ __int64 __fastcall CTaskbandPin::v_IsAcceptableTarget(
     v12 = 1614807040;
   }
   v52 = v12;
-  if ( (int)SHGetNameAndFlagsW(a2, 0xC000u, v72, 0x104u, &v52) >= 0 )
+  if ( (int)SHGetNameAndFlagsW(a2, 0xC000u, v71, 0x104u, &v52) >= 0 )
   {
     v55 = v8 & 2;
     if ( (v8 & 2) == 0
       || (v8 & 4) != 0
-      || (unsigned int)CPinnedList::_IsLocalHardDisk(v13, v72)
+      || (unsigned int)CPinnedList::_IsLocalHardDisk(v13, v71)
       || (v52 & 0x40000000) == 0 )
     {
       ppv = 0LL;
@@ -148,14 +147,12 @@ __int64 __fastcall CTaskbandPin::v_IsAcceptableTarget(
       {
         goto LABEL_24;
       }
-      ppidl[0] = 0LL;
-      ppidl[1] = 0LL;
-      v65 = 0LL;
+      memset(ppidl, 0, sizeof(ppidl));
       v17 = v62;
       SetIconLocation = v62->lpVtbl->SetIconLocation;
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)ppidl);
       ppidl[1] = (LPITEMIDLIST)-1LL;
-      v65 = -1LL;
+      ppidl[2] = (LPITEMIDLIST)-1LL;
       if ( ((int (__fastcall *)(struct IShellLinkW *, void *, LPITEMIDLIST *))SetIconLocation)(
              v17,
              &PKEY_AppUserModel_ParentID,
@@ -220,7 +217,7 @@ LABEL_124:
       }
       v51 = 0;
       v50 = 0;
-      memset_0(v71, 0, 0x208uLL);
+      memset_0(v70, 0, 0x208uLL);
       v62 = a3;
       if ( a3 )
       {
@@ -228,7 +225,7 @@ LABEL_124:
         a3 = v62;
       }
       v22 = 0LL;
-      v70 = 0LL;
+      v69 = 0LL;
       if ( !a3 )
       {
         v23 = ppv;
@@ -241,12 +238,12 @@ LABEL_124:
         a3 = v62;
       }
       pidl = 0LL;
-      v25.lpVtbl = a3->lpVtbl;
+      v25 = a3->lpVtbl;
       ppidl[0] = (LPITEMIDLIST)&pidl;
       ppidl[1] = 0LL;
-      LOBYTE(v65) = 1;
-      Instance = ((__int64 (__fastcall *)(struct IShellLinkW *, LPITEMIDLIST *))v25.lpVtbl->GetIDList)(a3, &ppidl[1]);
-      if ( (_BYTE)v65 )
+      LOBYTE(ppidl[2]) = 1;
+      Instance = ((__int64 (__fastcall *)(struct IShellLinkW *, LPITEMIDLIST *))v25->GetIDList)(a3, &ppidl[1]);
+      if ( LOBYTE(ppidl[2]) )
       {
         wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
           (void **)ppidl[0],
@@ -254,29 +251,29 @@ LABEL_124:
       }
       if ( Instance >= 0 )
       {
-        v68 = 0LL;
+        v67 = 0LL;
         ppidlLast = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v68);
-        if ( SHBindToParent(pidl, &GUID_000214e6_0000_0000_c000_000000000046, &v68, &ppidlLast) >= 0 )
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v67);
+        if ( SHBindToParent(pidl, &GUID_000214e6_0000_0000_c000_000000000046, &v67, &ppidlLast) >= 0 )
         {
           pidl1 = 0LL;
           ppidl[0] = (LPITEMIDLIST)&pidl1;
           ppidl[1] = 0LL;
-          LOBYTE(v65) = 1;
+          LOBYTE(ppidl[2]) = 1;
           v26 = SHGetKnownFolderIDList(&FOLDERID_AppsFolder, 0x4000u, 0LL, &ppidl[1]);
           wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)ppidl);
           if ( v26 >= 0 && ILIsParent(pidl1, pidl, 1) )
           {
-            v67 = 0LL;
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v67);
-            if ( SHCreateItemFromIDList(pidl, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &v67) >= 0 )
+            v66 = 0LL;
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v66);
+            if ( SHCreateItemFromIDList(pidl, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &v66) >= 0 )
             {
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v62);
               v27 = ppv;
-              ppv = v67;
-              v67 = v27;
+              ppv = v66;
+              v66 = v27;
             }
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v67);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v66);
           }
           wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
             (void **)&pidl1,
@@ -285,29 +282,29 @@ LABEL_124:
         if ( v62 )
         {
           v51 = 1;
-          if ( (int)GetAppPathFromShortcut(v62, (struct IShellItem *)ppv, 0x8000u, (char *)v71, 260) >= 0 )
+          if ( (int)GetAppPathFromShortcut(v62, (struct IShellItem *)ppv, 0x8000u, (char *)v70, 260) >= 0 )
           {
             if ( v55 )
             {
-              if ( v71[0] != 58 || v71[1] != 58 || v71[2] != 123 || (v29 = 1, !v71[3]) )
+              if ( v70[0] != 58 || v70[1] != 58 || v70[2] != 123 || (v29 = 1, !v70[3]) )
               {
                 v29 = 0;
               }
               v50 = v29;
-              if ( v54 || (unsigned int)CPinnedList::_IsLocalHardDisk(v28, v71) || v29 )
+              if ( v54 || (unsigned int)CPinnedList::_IsLocalHardDisk(v28, v70) || v29 )
               {
                 wistd::unique_ptr<_ITEMIDLIST_ABSOLUTE,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::swap(
-                  (__int64 *)&v70,
+                  (__int64 *)&v69,
                   (__int64 *)&pidl);
-                v22 = v70;
+                v22 = v69;
               }
             }
           }
         }
-        v30 = v68;
-        if ( v68 )
+        v30 = v67;
+        if ( v67 )
         {
-          v68 = 0LL;
+          v67 = 0LL;
           (*(void (__fastcall **)(void *))(*(_QWORD *)v30 + 16LL))(v30);
         }
       }
@@ -335,13 +332,11 @@ LABEL_118:
       }
       if ( !v51 || (int)GetAppPathFromShortcut(v62, (struct IShellItem *)ppv, 0x4000u, pszStr1, 260) >= 0 )
       {
-        *(_OWORD *)ppidl = *(_OWORD *)L"search-ms:";
-        LODWORD(v65) = *(_DWORD *)L"s:";
-        WORD2(v65) = aSearchMs[10];
-        v32 = v72;
+        wcscpy((wchar_t *)ppidl, L"search-ms:");
+        v32 = v71;
         if ( v51 )
         {
-          v32 = (unsigned __int16 *)pszStr1;
+          v32 = (const WCHAR *)pszStr1;
         }
         if ( !StrCmpNICW(v32, (LPCWSTR)ppidl, 10) )
         {
@@ -388,7 +383,7 @@ LABEL_66:
           {
             v37 = v22;
           }
-          if ( !v51 || v71[0] )
+          if ( !v51 || v70[0] )
           {
             v38 = v58;
             if ( v58 )
@@ -441,8 +436,8 @@ LABEL_90:
         {
           goto LABEL_118;
         }
-        if ( ((v52 & 0x40000000) == 0 || (unsigned int)CPinnedList::_IsLocalHardDisk(v40, v72))
-          && ((unsigned int)CPinnedList::_IsLocalHardDisk(v40, v71) || v50) )
+        if ( ((v52 & 0x40000000) == 0 || (unsigned int)CPinnedList::_IsLocalHardDisk(v40, v71))
+          && ((unsigned int)CPinnedList::_IsLocalHardDisk(v40, v70) || v50) )
         {
           Instance = 0;
           if ( !a5
@@ -464,7 +459,7 @@ LABEL_90:
               {
                 if ( a5 )
                 {
-                  SafeRelease<IViewSettings>((__int64 *)a5);
+                  SafeRelease<IViewSettings>((IUnknown *)a5);
                 }
               }
             }
@@ -473,19 +468,17 @@ LABEL_90:
         }
         goto LABEL_66;
       }
-      ppidl[0] = 0LL;
-      ppidl[1] = 0LL;
-      v65 = 0LL;
+      memset(ppidl, 0, sizeof(ppidl));
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)ppidl);
       ppidl[1] = (LPITEMIDLIST)-1LL;
-      v65 = -1LL;
+      ppidl[2] = (LPITEMIDLIST)-1LL;
       Instance = IShellItem_GetString((struct IShellItem *)ppv, &PKEY_AppUserModel_ID, (unsigned __int16 **)ppidl);
       if ( Instance < 0 )
       {
         Instance = CTaskbandPin::_GetApplication(
                      v41,
                      (struct IApplicationResolver *)v63.lpVtbl,
-                     (char *)v72,
+                     (char *)v71,
                      a5,
                      a6,
                      0LL);
@@ -533,9 +526,7 @@ LABEL_106:
           if ( Instance >= 0 )
           {
             v43 = ppidl[0];
-            ppidl[0] = 0LL;
-            v65 = 0LL;
-            ppidl[1] = 0LL;
+            memset(ppidl, 0, sizeof(ppidl));
             *a6 = &v43->mkid.cb;
             goto LABEL_115;
           }

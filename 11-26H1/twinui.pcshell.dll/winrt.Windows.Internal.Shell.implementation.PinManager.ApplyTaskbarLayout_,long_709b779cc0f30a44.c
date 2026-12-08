@@ -25,7 +25,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::
 {
   unsigned int v5; // ebx
   __int128 v7; // [rsp+20h] [rbp-39h] BYREF
-  __int64 v8; // [rsp+30h] [rbp-29h] BYREF
+  struct tagRECT v8; // [rsp+30h] [rbp-29h] BYREF
   volatile signed __int32 *v9; // [rsp+40h] [rbp-19h] BYREF
   unsigned int v10; // [rsp+48h] [rbp-11h] BYREF
   _BYTE v11[64]; // [rsp+50h] [rbp-9h] BYREF

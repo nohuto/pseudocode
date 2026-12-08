@@ -47,7 +47,7 @@ LABEL_5:
       (const char *)(unsigned int)v5);
     goto LABEL_12;
   }
-  v5 = BindCtx_AddObjectParam_7((__int64)pbc, v6, v7);
+  v5 = BindCtx_AddObjectParam_7(pbc, v6, v7);
   v8 = v5;
   if ( v5 < 0 )
   {

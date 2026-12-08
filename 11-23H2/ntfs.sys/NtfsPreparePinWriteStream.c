@@ -39,14 +39,17 @@ BOOLEAN __fastcall NtfsPreparePinWriteStream(
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x50673u);
     }
-    NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a2 + 176) + 8, *(_QWORD *)(a2 + 176), 329331LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal(
+      (_LIST_ENTRY *)a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(a2 + 176) + 8LL),
+      *(_LIST_ENTRY **)(a2 + 176),
+      329331LL);
   }
   result = CcPreparePinWrite(*(PFILE_OBJECT *)(a2 + 272), &v10, a4, 1u, *(_DWORD *)(a1 + 12) & 1, a6, a7);
   if ( !result )
   {
-    NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 329362LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 329362LL);
   }
   return result;
 }

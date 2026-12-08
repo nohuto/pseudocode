@@ -27,7 +27,7 @@ __int64 __fastcall IopCancelIrpsInThreadList(__int64 a1, __int64 a2)
              *(_QWORD *)(a2 + 96),
              *(_BYTE *)(a2 + 128));
   }
-  KeInitializeApc(a2, a1, 0, (__int64)IopCancelIrpsInCurrentThreadListSpecialApc, 0LL, 0LL, 0, 0LL);
+  KeInitializeApc(a2, (struct _KTHREAD *)a1, 0, (__int64)IopCancelIrpsInCurrentThreadListSpecialApc, 0LL, 0LL, 0, 0LL);
   if ( (unsigned __int8)KeInsertQueueApc(a2, (__int64)&v6, 0LL, 0LL) )
   {
     KeWaitForSingleObject((PVOID)(a2 + 104), Executive, 0, 0, 0LL);
@@ -37,7 +37,7 @@ __int64 __fastcall IopCancelIrpsInThreadList(__int64 a1, __int64 a2)
       KeInitializeEvent((PRKEVENT)(a2 + 104), NotificationEvent, 0);
       KeInitializeApc(
         a2,
-        a1,
+        (struct _KTHREAD *)a1,
         0,
         (__int64)AlpcMessageDeleteProcedure,
         0LL,

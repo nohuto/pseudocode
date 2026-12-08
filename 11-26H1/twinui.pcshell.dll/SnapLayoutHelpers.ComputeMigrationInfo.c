@@ -15,22 +15,22 @@
 __int64 __fastcall SnapLayoutHelpers::ComputeMigrationInfo(
         __int64 a1,
         int *a2,
-        _DWORD *a3,
-        unsigned int *a4,
+        struct tagRECT *a3,
+        struct tagRECT *a4,
         unsigned int nNumerator)
 {
   int v9; // ebx
   __int128 v10; // xmm6
   int v11; // r15d
   int v12; // esi
-  unsigned int v13; // ebx
+  LONG left; // ebx
   int v14; // eax
   int v15; // r8d
-  unsigned int v16; // edi
-  unsigned int v17; // ebx
+  LONG v16; // edi
+  LONG top; // ebx
   int v18; // edx
   int v19; // ecx
-  unsigned int v20; // ebx
+  LONG v20; // ebx
   int v21; // r8d
   int v22; // edx
   int v23; // ecx
@@ -46,7 +46,7 @@ __int64 __fastcall SnapLayoutHelpers::ComputeMigrationInfo(
   v10 = 0LL;
   v11 = SnapLayoutHelpers::DetermineSnapRegionFromMonitorWorkArea(a2, a3, v9);
   v30 = 0LL;
-  SnapLayoutHelpers::HandleMigrationRotation((__int64)&v31, v11, a2, a3, a4, v9, 0LL);
+  SnapLayoutHelpers::HandleMigrationRotation((__int64)&v31, v11, a2, a3, (unsigned int *)a4, v9, 0LL);
   v12 = 3;
   if ( !Geometry::CRect::IsEmpty((Geometry::CRect *)&v31) )
   {
@@ -55,7 +55,7 @@ __int64 __fastcall SnapLayoutHelpers::ComputeMigrationInfo(
   }
   if ( v11 != 9 )
   {
-    if ( v11 != 10 || (unsigned int)MulDiv(a4[3] - a4[1], 96, nNumerator) >= 0x738 )
+    if ( v11 != 10 || (unsigned int)MulDiv(a4->bottom - a4->top, 96, nNumerator) >= 0x738 )
     {
       goto LABEL_4;
     }
@@ -68,22 +68,22 @@ LABEL_7:
     goto LABEL_7;
   }
 LABEL_4:
-  v13 = *a4;
-  v14 = MulDiv(*a2 - *a3, a4[2] - *a4, a3[2] - *a3);
-  v15 = a3[3] - a3[1];
-  v16 = v14 + v13;
-  v17 = a4[1];
-  v18 = a4[3] - v17;
-  v19 = a2[1] - a3[1];
+  left = a4->left;
+  v14 = MulDiv(*a2 - a3->left, a4->right - a4->left, a3->right - a3->left);
+  v15 = a3->bottom - a3->top;
+  v16 = v14 + left;
+  top = a4->top;
+  v18 = a4->bottom - top;
+  v19 = a2[1] - a3->top;
   LODWORD(v30) = v16;
-  v20 = MulDiv(v19, v18, v15) + v17;
-  v21 = a3[2] - *a3;
-  v22 = a4[2] - *a4;
+  v20 = MulDiv(v19, v18, v15) + top;
+  v21 = a3->right - a3->left;
+  v22 = a4->right - a4->left;
   v23 = a2[2] - *a2;
   DWORD1(v30) = v20;
   v24 = MulDiv(v23, v22, v21);
-  v25 = a3[3] - a3[1];
-  v26 = a4[3] - a4[1];
+  v25 = a3->bottom - a3->top;
+  v26 = a4->bottom - a4->top;
   v27 = a2[3] - a2[1];
   DWORD2(v30) = v16 + v24;
   HIDWORD(v30) = v20 + MulDiv(v27, v26, v25);

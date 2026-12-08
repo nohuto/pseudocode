@@ -25,15 +25,11 @@ __int64 __fastcall ShowLogonUIWindowEnumWindowsCallbackProc(HWND a1, int a2)
       {
         if ( (WindowLongW & 0x10000000) == 0 )
         {
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
-            WPP_SF_q(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x23u,
-              (__int64)&WPP_f592a3da7af3313594c708efafaac5ed_Traceguids,
-              a1);
+            WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x23u, (__int64)&WPP_f592a3da7af3313594c708efafaac5ed_Traceguids, a1);
           }
           v5 = 5;
 LABEL_16:
@@ -42,26 +38,22 @@ LABEL_16:
       }
       else if ( (WindowLongW & 0x10000000) != 0 )
       {
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_q(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x24u,
-            (__int64)&WPP_f592a3da7af3313594c708efafaac5ed_Traceguids,
-            a1);
+          WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x24u, (__int64)&WPP_f592a3da7af3313594c708efafaac5ed_Traceguids, a1);
         }
         v5 = 0;
         goto LABEL_16;
       }
     }
-    else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-           && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+           && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_qS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x25u,
         (__int64)&WPP_f592a3da7af3313594c708efafaac5ed_Traceguids,
         a1,

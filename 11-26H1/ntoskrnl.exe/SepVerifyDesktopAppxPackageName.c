@@ -34,7 +34,7 @@ __int64 __fastcall SepVerifyDesktopAppxPackageName(__int64 a1, __int64 a2, _BYTE
   size_t v20; // [rsp+20h] [rbp-E0h]
   size_t v21; // [rsp+20h] [rbp-E0h]
   SIZE_T NumberOfBytes; // [rsp+60h] [rbp-A0h] BYREF
-  int v23; // [rsp+68h] [rbp-98h] BYREF
+  _PS_PKG_CLAIM v23; // [rsp+68h] [rbp-98h] BYREF
   UNICODE_STRING v24; // [rsp+70h] [rbp-90h] BYREF
   __int64 v25; // [rsp+80h] [rbp-80h]
   _BYTE *v26; // [rsp+88h] [rbp-78h]
@@ -45,7 +45,7 @@ __int64 __fastcall SepVerifyDesktopAppxPackageName(__int64 a1, __int64 a2, _BYTE
   v26 = a3;
   NumberOfBytes = 0LL;
   *a3 = 0;
-  v23 = 2;
+  v23.Flags = 2;
   v6 = 0;
   *(_DWORD *)(&v24.MaximumLength + 1) = 0;
   v24.Buffer = (wchar_t *)L"WIN://SYSAPPID";

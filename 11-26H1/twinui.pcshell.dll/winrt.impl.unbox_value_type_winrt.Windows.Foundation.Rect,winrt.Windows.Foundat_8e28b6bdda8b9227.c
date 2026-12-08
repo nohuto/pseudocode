@@ -41,7 +41,7 @@ _OWORD *__fastcall winrt::impl::unbox_value_type<winrt::Windows::Foundation::Rec
   v10 = v11;
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
     &v10,
-    a1);
+    (struct tagRECT *)a1);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   return a1;
 }

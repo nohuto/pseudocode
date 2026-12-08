@@ -38,7 +38,7 @@ __int64 __fastcall CDrawingContext::GetWindowBackgroundTreatmentEffectInput(
         const struct D2D_SIZE_F *a2,
         struct EffectInput *a3)
 {
-  const struct CVisualTree **v3; // r12
+  CVisual ***v3; // r12
   unsigned __int32 v4; // r13d
   struct _D3DCOLORVALUE v6; // xmm7
   const struct D2D_SIZE_F *v8; // rbx
@@ -60,7 +60,7 @@ __int64 __fastcall CDrawingContext::GetWindowBackgroundTreatmentEffectInput(
   __int64 (*v24)(void); // rax
   struct CVisual *VisualNoRef; // rax
   _LIST_ENTRY *v26; // rax
-  CVisual *v27; // rax
+  ULONGLONG v27; // rax
   __int64 **TreeData; // rax
   char v29; // cl
   int v30; // edx
@@ -108,7 +108,7 @@ __int64 __fastcall CDrawingContext::GetWindowBackgroundTreatmentEffectInput(
   char v73; // [rsp+38h] [rbp-D0h]
   bool v74; // [rsp+39h] [rbp-CFh] BYREF
   int v75; // [rsp+3Ch] [rbp-CCh]
-  CVisual *v76[2]; // [rsp+40h] [rbp-C8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v76; // [rsp+40h] [rbp-C8h] BYREF
   struct _D3DCOLORVALUE v77; // [rsp+50h] [rbp-B8h] BYREF
   __int128 v78; // [rsp+68h] [rbp-A0h] BYREF
   __int128 v79; // [rsp+78h] [rbp-90h]
@@ -157,25 +157,25 @@ __int64 __fastcall CDrawingContext::GetWindowBackgroundTreatmentEffectInput(
   v95.bottom = height;
   TopByReference = CMatrixStack::GetTopByReference((CMatrixStack *)(this + 36));
   CMILMatrix::Transform2DBoundsHelper<0>((__int64)TopByReference, &v95, (float *)v93);
-  *(_OWORD *)v76 = 0LL;
-  CDrawingContext::GetClipBoundsWorld((__int64)this, (float *)v76);
-  v14 = *(float *)v76;
-  if ( *(float *)v93 > *(float *)v76 )
+  v76 = 0LL;
+  CDrawingContext::GetClipBoundsWorld((__int64)this, &v76);
+  v14 = *(float *)&v76.Ptr;
+  if ( *(float *)v93 > *(float *)&v76.Ptr )
   {
     v14 = *(float *)v93;
   }
-  v15 = *((float *)v76 + 1);
-  if ( *((float *)v93 + 1) > *((float *)v76 + 1) )
+  v15 = *((float *)&v76.Ptr + 1);
+  if ( *((float *)v93 + 1) > *((float *)&v76.Ptr + 1) )
   {
     v15 = *((float *)v93 + 1);
   }
-  v16 = *(float *)&v76[1];
-  if ( *(float *)&v76[1] > *(float *)&v93[1] )
+  v16 = *(float *)&v76.Size;
+  if ( *(float *)&v76.Size > *(float *)&v93[1] )
   {
     v16 = *(float *)&v93[1];
   }
-  v17 = *((float *)&v76[1] + 1);
-  if ( *((float *)&v76[1] + 1) > *((float *)&v93[1] + 1) )
+  v17 = *(float *)&v76.Reserved;
+  if ( *(float *)&v76.Reserved > *((float *)&v93[1] + 1) )
   {
     v17 = *((float *)&v93[1] + 1);
   }
@@ -191,14 +191,14 @@ __int64 __fastcall CDrawingContext::GetWindowBackgroundTreatmentEffectInput(
   {
     goto LABEL_74;
   }
-  v3 = (const struct CVisualTree **)(this + 993);
+  v3 = this + 993;
   while ( (**((_DWORD **)CurrentVisual + 29) & 0x400000) == 0 )
   {
-    v3 = (const struct CVisualTree **)(this + 993);
+    v3 = this + 993;
     CVisual::CalcTransform(CurrentVisual, this[993], 0LL, &v74, (struct CMILMatrix *)v90, 0LL);
     CMILMatrix::Multiply((__m128 *)&v78, v90, (struct CMILMatrix *)&v78);
     v19 = this[993];
-    if ( !(*(unsigned __int8 (__fastcall **)(const struct CVisualTree *))(*(_QWORD *)*v3 + 184LL))(*v3) )
+    if ( !(*((unsigned __int8 (__fastcall **)(CVisual **))**v3 + 23))(*v3) )
     {
       TreeDataListHead = CVisual::GetTreeDataListHead(CurrentVisual);
       v37 = TreeDataListHead;
@@ -219,10 +219,10 @@ __int64 __fastcall CDrawingContext::GetWindowBackgroundTreatmentEffectInput(
 LABEL_16:
     if ( v20 )
     {
-      v21 = *v3;
-      if ( CurrentVisual != *((struct CVisual **)*v3 + 9) )
+      v21 = (const struct CVisualTree *)*v3;
+      if ( CurrentVisual != (*v3)[9] )
       {
-        v76[0] = 0LL;
+        v76.Ptr = 0LL;
         TransformParentDataInternal = CVisual::GetTransformParentDataInternal(CurrentVisual);
         if ( TransformParentDataInternal )
         {
@@ -236,17 +236,17 @@ LABEL_16:
           {
             VisualNoRef = (struct CVisual *)v24();
           }
-          v76[0] = VisualNoRef;
+          v76.Ptr = (ULONGLONG)VisualNoRef;
         }
         if ( (*(unsigned __int8 (__fastcall **)(const struct CVisualTree *))(*(_QWORD *)v21 + 184LL))(v21) )
         {
           v26 = (_LIST_ENTRY *)((char *)CurrentVisual + 328);
 LABEL_24:
-          if ( !v26 || !BYTE4(v26->Blink) || !v76[0] )
+          if ( !v26 || !BYTE4(v26->Blink) || !v76.Ptr )
           {
             goto LABEL_27;
           }
-          TreeData = CVisual::FindTreeData(v76[0], v21);
+          TreeData = CVisual::FindTreeData((CVisual *)v76.Ptr, v21);
           v29 = 1;
         }
         else
@@ -265,16 +265,16 @@ LABEL_24:
             }
           }
 LABEL_27:
-          v27 = (CVisual *)*((_QWORD *)CurrentVisual + 11);
+          v27 = *((_QWORD *)CurrentVisual + 11);
           v93[0] = 0LL;
-          v76[0] = v27;
+          v76.Ptr = v27;
           if ( (*(unsigned __int8 (__fastcall **)(const struct CVisualTree *))(*(_QWORD *)v21 + 184LL))(v21) )
           {
-            TreeData = (__int64 **)((char *)v76[0] + 328);
+            TreeData = (__int64 **)(v76.Ptr + 328);
           }
           else
           {
-            v42 = CVisual::GetTreeDataListHead(v76[0]);
+            v42 = CVisual::GetTreeDataListHead((CVisual *)v76.Ptr);
             if ( v42 )
             {
               for ( k = v42->Flink; k != v42; k = k->Flink )
@@ -312,7 +312,7 @@ LABEL_34:
   v4 = 0;
   if ( CurrentVisual )
   {
-    v31 = (*(__int64 (__fastcall **)(const struct CVisualTree *))(*(_QWORD *)*v3 + 184LL))(*v3);
+    v31 = (*((__int64 (__fastcall **)(CVisual **))**v3 + 23))(*v3);
     LOBYTE(v3) = v75;
     if ( v31 )
     {
@@ -328,7 +328,7 @@ LABEL_74:
   CachedWindowBackgroundTreatment = CVisual::GetCachedWindowBackgroundTreatment(v60);
   if ( CachedWindowBackgroundTreatment )
   {
-    v62 = (const struct RenderTargetInfo *)((__int64 (__fastcall *)(char *))this[3][2])((char *)this + 24);
+    v62 = (const struct RenderTargetInfo *)((__int64 (__fastcall *)(CVisual ***))this[3][2])(this + 3);
     if ( CCachedWindowBackgroundTreatment::HasValidRenderingRealization(CachedWindowBackgroundTreatment, v62) )
     {
       v9 = (struct IBitmapResource *)*((_QWORD *)CachedWindowBackgroundTreatment + 3);

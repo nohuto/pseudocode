@@ -48,7 +48,7 @@ __int64 __fastcall EtwpUpdateDisallowedGuids(
   void *v30; // rcx
   PVOID *v31; // rax
   PVOID *v32; // rcx
-  volatile signed __int64 *v33; // rdi
+  _EX_RUNDOWN_REF *v33; // rdi
   void *v34; // r14
   PVOID *v35; // rax
   _QWORD *v36; // rsi
@@ -96,7 +96,7 @@ __int64 __fastcall EtwpUpdateDisallowedGuids(
       goto LABEL_55;
     }
     memmove(Pool2, a3, 16 * v7);
-    qsort((void *)v13, v7, 0x10uLL, EtwpCompareGuid);
+    qsort((void *)v13, v7, 0x10uLL, (int (__cdecl *)(const void *, const void *))EtwpCompareGuid);
     v14 = 0;
     if ( (_DWORD)v7 != 1 )
     {
@@ -154,7 +154,7 @@ LABEL_34:
     if ( v20 >= v19 )
     {
 LABEL_45:
-      v33 = (volatile signed __int64 *)(a1 + 688);
+      v33 = (_EX_RUNDOWN_REF *)(a1 + 688);
       ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 688), 0);
       *(_WORD *)(a1 + 1064) = v7;
       v34 = *(void **)(a1 + 1072);

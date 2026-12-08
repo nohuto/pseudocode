@@ -114,7 +114,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, _QWORD *a2, __int64
                 SchedulerAssist[5] &= v20;
                 if ( v16 )
                 {
-                  KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                  KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                 }
               }
             }
@@ -149,7 +149,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, _QWORD *a2, __int64
     goto LABEL_35;
   }
   MiReturnCommit(*(_QWORD *)(qword_140C67488 + 8 * v23), v5);
-  if ( (_UNKNOWN *)v24 != &MiSystemPartition
+  if ( (unsigned __int16 *)v24 != MiSystemPartition
     || (v25 = KeGetCurrentPrcb(),
         CachedResidentAvailable = (int)v25->CachedResidentAvailable,
         (_DWORD)CachedResidentAvailable == -1) )

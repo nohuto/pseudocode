@@ -98,7 +98,7 @@ void __fastcall xxxHelpLoop(struct tagWND *a1, __int64 a2)
       {
         goto LABEL_35;
       }
-      if ( (unsigned int)xxxInternalGetMessage(&v38, 2, 0) )
+      if ( (unsigned int)xxxInternalGetMessage(&v38, 0LL, 0, 0, 2, 0) )
       {
         break;
       }
@@ -140,7 +140,7 @@ void __fastcall xxxHelpLoop(struct tagWND *a1, __int64 a2)
       xxxReleaseCapture(v25, v24);
       xxxRedrawTitle(a1, 0);
       SetOrClrWF(0, a1, 0x580u, 1);
-      xxxInternalGetMessage(&v38, 1, 1);
+      xxxInternalGetMessage(&v38, 0LL, 0, 0, 1, 1);
       xxxWindowEvent(0x800Au, a1, -2, 4, 0);
       xxxWindowEvent(0xDu, a1, 0, 0, 0);
       v26 = *((_QWORD *)v20 + 5);
@@ -193,15 +193,15 @@ LABEL_31:
     }
     zzzSetCursor(v15, v14);
 LABEL_16:
-    xxxInternalGetMessage(&v38, 1, 1);
-    xxxTranslateMessage((__int64)&v38, 0LL);
+    xxxInternalGetMessage(&v38, 0LL, 0, 0, 1, 1);
+    xxxTranslateMessage(&v38, 0LL);
     xxxDispatchMessage(&v38, v16);
   }
   if ( v38.message != 256 || v38.wParam != 27 )
   {
     goto LABEL_16;
   }
-  xxxInternalGetMessage(&v38, 1, 1);
+  xxxInternalGetMessage(&v38, 0LL, 0, 0, 1, 1);
 LABEL_35:
   xxxReleaseCapture(v12, v11);
   v35 = W32GetUserSessionState(v34);

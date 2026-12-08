@@ -19,9 +19,9 @@ __int64 __fastcall HalBuildMdlFromScatterGatherListV2(__int64 a1, unsigned int *
   unsigned int v13; // r12d
   unsigned int v14; // edx
   char v15; // cl
-  int *v16; // r13
-  int v17; // r10d
-  int v18; // r11d
+  unsigned int *v16; // r13
+  unsigned int v17; // r10d
+  unsigned int v18; // r11d
   unsigned int v19; // ebp
   _SLIST_ENTRY *Mdl; // rax
   _SLIST_ENTRY *v21; // rax
@@ -37,8 +37,8 @@ __int64 __fastcall HalBuildMdlFromScatterGatherListV2(__int64 a1, unsigned int *
   unsigned __int64 v31; // r9
   __int64 v32; // rax
   unsigned int v33; // [rsp+30h] [rbp-48h]
-  int v34; // [rsp+34h] [rbp-44h]
-  int v35; // [rsp+38h] [rbp-40h]
+  unsigned int v34; // [rsp+34h] [rbp-44h]
+  unsigned int v35; // [rsp+38h] [rbp-40h]
   int v36; // [rsp+90h] [rbp+18h]
 
   if ( !a3 )
@@ -66,7 +66,7 @@ __int64 __fastcall HalBuildMdlFromScatterGatherListV2(__int64 a1, unsigned int *
   v13 = 0;
   v14 = 0;
   v15 = 1;
-  v16 = (int *)(a2 + 4);
+  v16 = a2 + 4;
   if ( !v7 )
   {
 LABEL_30:

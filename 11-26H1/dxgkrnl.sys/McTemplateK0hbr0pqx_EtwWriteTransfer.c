@@ -18,7 +18,7 @@ NTSTATUS __fastcall McTemplateK0hbr0pqx_EtwWriteTransfer(
         char a8)
 {
   _EVENT_DATA_DESCRIPTOR v9; // [rsp+30h] [rbp-39h] BYREF
-  __int16 *v10; // [rsp+40h] [rbp-29h]
+  unsigned __int16 *v10; // [rsp+40h] [rbp-29h]
   __int64 v11; // [rsp+48h] [rbp-21h]
   __int64 v12; // [rsp+50h] [rbp-19h]
   int v13; // [rsp+58h] [rbp-11h]
@@ -34,7 +34,7 @@ NTSTATUS __fastcall McTemplateK0hbr0pqx_EtwWriteTransfer(
   v21 = a4;
   v11 = 2LL;
   v14 = 0;
-  v10 = (__int16 *)&v21;
+  v10 = &v21;
   v12 = a5;
   v13 = a4;
   v15 = &a6;

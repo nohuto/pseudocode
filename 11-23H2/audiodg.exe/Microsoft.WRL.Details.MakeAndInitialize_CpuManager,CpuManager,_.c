@@ -14,21 +14,21 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CpuManager,CpuManager,>(CpuManager **a1)
 {
-  CpuManager *v2; // rax
+  IUnknownVtbl *v2; // rax
   CpuManager *v4; // rbx
   _OWORD *v5; // rcx
   _OWORD *v6; // rax
   __int64 v7; // rdx
   _BYTE v8[280]; // [rsp+20h] [rbp-118h] BYREF
-  CpuManager *v9; // [rsp+140h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+140h] [rbp+8h] BYREF
 
   *a1 = 0LL;
-  v2 = (CpuManager *)operator new(568LL, (const struct std::nothrow_t *)&std::nothrow);
-  v9 = v2;
+  v2 = (IUnknownVtbl *)operator new(568LL, (const struct std::nothrow_t *)&std::nothrow);
+  v9.lpVtbl = v2;
   if ( v2 )
   {
-    v4 = CpuManager::CpuManager(v2);
-    v9 = v4;
+    v4 = CpuManager::CpuManager((CpuManager *)v2);
+    v9.lpVtbl = (IUnknownVtbl *)v4;
     *((_DWORD *)v4 + 68) = 0;
     memset_0(v8, 0, 0x108uLL);
     v5 = (_OWORD *)((char *)v4 + 280);
@@ -56,12 +56,12 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CpuManager,CpuMana
       (*(void (__fastcall **)(CpuManager *, _QWORD, __int64))(*(_QWORD *)v4 + 8LL))(v4, 0LL, 128LL);
     }
     *a1 = v4;
-    Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v9);
+    Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v9);
     return 0LL;
   }
   else
   {
-    Microsoft::WRL::Details::MakeAllocator<GraphStreamingResourceManager>::~MakeAllocator<GraphStreamingResourceManager>((void **)&v9);
+    Microsoft::WRL::Details::MakeAllocator<GraphStreamingResourceManager>::~MakeAllocator<GraphStreamingResourceManager>((void **)&v9.lpVtbl);
     return 2147942414LL;
   }
 }

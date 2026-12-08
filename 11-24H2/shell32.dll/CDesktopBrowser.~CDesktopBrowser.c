@@ -67,7 +67,12 @@ void __fastcall CDesktopBrowser::~CDesktopBrowser(CDesktopBrowser *this)
     }
     Microsoft::WRL::ComPtr<IWaitCursorManager>::InternalRelease((CSafeServiceSite **)&ppvOut);
   }
-  `eh vector copy constructor iterator'(v12, (char *)this + 448, 8LL, 21LL, Microsoft::WRL::AgileRef::AgileRef);
+  `eh vector copy constructor iterator'(
+    v12,
+    (char *)this + 448,
+    8LL,
+    21LL,
+    (void (*)(void *, void *))Microsoft::WRL::AgileRef::AgileRef);
   v3 = 0LL;
   v4 = (char *)operator new(0xB8uLL, (const struct std::nothrow_t *)&std::nothrow);
   v5 = v4;
@@ -75,7 +80,12 @@ void __fastcall CDesktopBrowser::~CDesktopBrowser(CDesktopBrowser *this)
   if ( v4 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v4);
-    `eh vector copy constructor iterator'(v5 + 16, v12, 8LL, 21LL, Microsoft::WRL::AgileRef::AgileRef);
+    `eh vector copy constructor iterator'(
+      v5 + 16,
+      v12,
+      8LL,
+      21LL,
+      (void (*)(void *, void *))Microsoft::WRL::AgileRef::AgileRef);
     *(_QWORD *)v5 = off_180631D38;
     v3 = (__int64)v5;
     ppvOut = 0LL;
@@ -110,7 +120,7 @@ void __fastcall CDesktopBrowser::~CDesktopBrowser(CDesktopBrowser *this)
     if ( v9 )
     {
       IUnknown_SetSite(v9, 0LL);
-      Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)this + 118);
+      Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)this + 118);
     }
   }
   CDesktopBrowser::_SetAcceleratorMenu(this, 0LL);
@@ -121,14 +131,14 @@ void __fastcall CDesktopBrowser::~CDesktopBrowser(CDesktopBrowser *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 22);
+  SafeRelease<IViewSettings>((IUnknown *)this + 22);
   v11 = (CDesktopWallpaper *)*((_QWORD *)this + 54);
   if ( v11 )
   {
     CDesktopWallpaper::`scalar deleting destructor'(v11);
   }
   wil::details::unique_storage<wil::details::resource_policy<GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,void (*)(GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *),&void UnregisterGamingFullScreenExperienceChangeNotification(GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *),wistd::integral_constant<unsigned __int64,0>,GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,void (*)(GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *),&void UnregisterGamingFullScreenExperienceChangeNotification(GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *),wistd::integral_constant<unsigned __int64,0>,GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION__ *,0,std::nullptr_t>>((__int64 *)this + 119);
-  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((__int64 *)this + 118);
+  Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)this + 118);
   winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((CDesktopBrowser *)((char *)this + 936));
   winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((CDesktopBrowser *)((char *)this + 928));
   std::_Hash<std::_Umap_traits<HMONITOR__ *,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK,std::_Uhash_compare<HMONITOR__ *,std::hash<HMONITOR__ *>,std::equal_to<HMONITOR__ *>>,std::allocator<std::pair<HMONITOR__ * const,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK>>,0>>::~_Hash<std::_Umap_traits<HMONITOR__ *,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK,std::_Uhash_compare<HMONITOR__ *,std::hash<HMONITOR__ *>,std::equal_to<HMONITOR__ *>>,std::allocator<std::pair<HMONITOR__ * const,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK>>,0>>((__int64 *)this + 108);

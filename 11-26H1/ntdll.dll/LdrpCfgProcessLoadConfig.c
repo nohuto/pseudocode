@@ -15,22 +15,22 @@
  *     ZwProtectVirtualMemory
  */
 
-NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __int64 a3)
+NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, PIMAGE_NT_HEADERS a2, __int64 a3)
 {
-  __int64 (__fastcall **v6)(); // r15
+  __int64 (__fastcall **v6)(__int64, __int64, __int64, __int64); // r15
   int v7; // r8d
   int v8; // edx
-  __int64 (__fastcall **v9)(); // r12
+  char (__fastcall **v9)(__int64); // r12
   size_t v10; // rdi
   int v11; // r14d
-  __int64 (__fastcall **v12)(); // r13
-  __int64 (__fastcall **v13)(); // r14
+  __int64 (__fastcall **v12)(__int64, __int64, __int64, __int64); // r13
+  unsigned __int64 (__fastcall **v13)(unsigned __int64, __int64, __int64, __int64); // r14
   size_t v14; // rbx
-  __int64 (__fastcall *v15)(); // rax
+  unsigned __int64 (__fastcall *v15)(unsigned __int64, __int64, __int64, __int64); // rax
   NTSTATUS result; // eax
   _DWORD *v17; // r8
   unsigned __int64 v18; // rcx
-  unsigned __int64 v19; // rdx
+  char *v19; // rdx
   unsigned __int64 v20; // rcx
   __int64 v21; // rax
   unsigned __int64 v22; // rdx
@@ -51,8 +51,8 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
   ULONG Size; // [rsp+34h] [rbp-75h] BYREF
   ULONG_PTR RegionSize; // [rsp+38h] [rbp-71h] BYREF
   PVOID BaseAddress; // [rsp+40h] [rbp-69h] BYREF
-  unsigned __int64 v40; // [rsp+48h] [rbp-61h]
-  __int64 (__fastcall **v41)(); // [rsp+50h] [rbp-59h]
+  PIMAGE_NT_HEADERS v40; // [rsp+48h] [rbp-61h]
+  unsigned __int64 (__fastcall **v41)(unsigned __int64, __int64, __int64, __int64); // [rsp+50h] [rbp-59h]
   __int64 Base; // [rsp+60h] [rbp-49h] BYREF
   _QWORD v43[11]; // [rsp+68h] [rbp-41h]
 
@@ -93,19 +93,19 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
       if ( v17 )
       {
         v18 = 0LL;
-        v19 = a2 + *(unsigned __int16 *)(a2 + 20) + 24LL;
-        while ( v18 < *(unsigned __int16 *)(a2 + 6) )
+        v19 = (char *)&a2->OptionalHeader + a2->FileHeader.SizeOfOptionalHeader;
+        while ( v18 < a2->FileHeader.NumberOfSections )
         {
-          if ( (unsigned int)(v17[3] - *(_DWORD *)(v19 + 12)) < *(_DWORD *)(v19 + 8) )
+          if ( (unsigned int)(v17[3] - *((_DWORD *)v19 + 3)) < *((_DWORD *)v19 + 2) )
           {
-            BaseAddress = (PVOID)(*(_QWORD *)(a1 + 48) + *(unsigned int *)(v19 + 12));
-            RegionSize = *(unsigned int *)(v19 + 8);
+            BaseAddress = (PVOID)(*(_QWORD *)(a1 + 48) + *((unsigned int *)v19 + 3));
+            RegionSize = *((unsigned int *)v19 + 2);
             LdrpMakePermanentImageCommit((__int64)BaseAddress, RegionSize);
             ZwProtectVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, &RegionSize, 2u, &NewProtection);
             break;
           }
           ++v18;
-          v19 += 40LL;
+          v19 += 40;
         }
       }
     }
@@ -113,7 +113,7 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
   v11 = *(_DWORD *)(a3 + 144);
   if ( (v11 & 0x1000000) != 0 )
   {
-    v9 = *(__int64 (__fastcall ***)())(a3 + 304);
+    v9 = *(char (__fastcall ***)(__int64))(a3 + 304);
     if ( v9
       && (v33 = *(_QWORD *)(a1 + 48), (unsigned __int64)v9 >= v33)
       && (unsigned __int64)v9 <= *(unsigned int *)(a1 + 64) + v33 - 8 )
@@ -129,9 +129,9 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
   }
   v41 = 0LL;
   v12 = 0LL;
-  if ( LdrControlFlowGuardEnforced() && (v11 & 0x100) != 0 && (*(_WORD *)(v40 + 94) & 0x4000) != 0 )
+  if ( LdrControlFlowGuardEnforced() && (v11 & 0x100) != 0 && (v40->OptionalHeader.DllCharacteristics & 0x4000) != 0 )
   {
-    v13 = *(__int64 (__fastcall ***)())(a3 + 112);
+    v13 = *(unsigned __int64 (__fastcall ***)(unsigned __int64, __int64, __int64, __int64))(a3 + 112);
     if ( v13
       && (v20 = *(_QWORD *)(a1 + 48), (unsigned __int64)v13 >= v20)
       && (unsigned __int64)v13 <= *(unsigned int *)(a1 + 64) + v20 - 8 )
@@ -145,7 +145,7 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
       v13 = 0LL;
     }
     v22 = *(_QWORD *)(a3 + 120);
-    v40 = v22;
+    v40 = (PIMAGE_NT_HEADERS)v22;
     if ( v22 && (v23 = *(_QWORD *)(a1 + 48), v22 >= v23) && v22 <= *(unsigned int *)(a1 + 64) + v23 - 8 )
     {
       if ( v10 >= 6 )
@@ -165,7 +165,7 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
     if ( !v25 )
     {
       v26 = *(_QWORD *)(a3 + 280);
-      v41 = (__int64 (__fastcall **)())v26;
+      v41 = (unsigned __int64 (__fastcall **)(unsigned __int64, __int64, __int64, __int64))v26;
       if ( v26 && (v27 = *(_QWORD *)(a1 + 48), v26 >= v27) && v26 <= *(unsigned int *)(a1 + 64) + v27 - 8 )
       {
         if ( v10 >= 6 )
@@ -180,7 +180,7 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
       {
         v41 = 0LL;
       }
-      v12 = *(__int64 (__fastcall ***)())(a3 + 288);
+      v12 = *(__int64 (__fastcall ***)(__int64, __int64, __int64, __int64))(a3 + 288);
       if ( v12
         && (v29 = *(_QWORD *)(a1 + 48), (unsigned __int64)v12 >= v29)
         && (unsigned __int64)v12 <= *(unsigned int *)(a1 + 64) + v29 - 8 )
@@ -197,7 +197,7 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
       {
         v12 = 0LL;
       }
-      v6 = *(__int64 (__fastcall ***)())(a3 + 296);
+      v6 = *(__int64 (__fastcall ***)(__int64, __int64, __int64, __int64))(a3 + 296);
       if ( v6
         && (v31 = *(_QWORD *)(a1 + 48), (unsigned __int64)v6 >= v31)
         && (unsigned __int64)v6 <= *(unsigned int *)(a1 + 64) + v31 - 8 )
@@ -222,7 +222,7 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
     v40 = 0LL;
     Size = 0;
   }
-  qsort(&Base, v10, 0x10uLL, LdrpSortLoadConfigFptrs);
+  qsort(&Base, v10, 0x10uLL, (_CoreCrtNonSecureSearchSortCompareFunction)LdrpSortLoadConfigFptrs);
   v14 = 0LL;
   while ( v14 < v10 )
   {
@@ -258,25 +258,25 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, unsigned __int64 a2, __
   {
     v15 = *v13;
     if ( (*v13 == LdrpValidateUserCallTarget
-       || v15 == (__int64 (__fastcall *)())qword_1801E0540
-       || v15 == (__int64 (__fastcall *)())qword_1801E0548
+       || v15 == (unsigned __int64 (__fastcall *)(unsigned __int64, __int64, __int64, __int64))LdrSystemDllInitBlock.ScpCfgCheckFunction
+       || v15 == (unsigned __int64 (__fastcall *)(unsigned __int64, __int64, __int64, __int64))LdrSystemDllInitBlock.ScpCfgCheckESFunction
        || v15 == LdrpValidateUserCallTargetES)
       && (!v40
-       || *(_QWORD *)v40 == qword_1801E0550
-       || *(__int64 (__fastcall **)())v40 == LdrpDispatchUserCallTarget
-       || *(__int64 (__fastcall **)())v40 == LdrpDispatchUserCallTargetES
-       || *(_QWORD *)v40 == qword_1801E0558)
+       || *(_QWORD *)&v40->Signature == LdrSystemDllInitBlock.ScpCfgDispatchFunction
+       || *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64))&v40->Signature == LdrpDispatchUserCallTarget
+       || *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64))&v40->Signature == LdrpDispatchUserCallTargetES
+       || *(_QWORD *)&v40->Signature == LdrSystemDllInitBlock.ScpCfgDispatchESFunction)
       && (!v41 || *v41 == v15)
       && (!v12
-       || *v12 == (__int64 (__fastcall *)())qword_1801E0550
+       || *v12 == (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))LdrSystemDllInitBlock.ScpCfgDispatchFunction
        || *v12 == LdrpDispatchUserCallTarget
        || *v12 == LdrpDispatchUserCallTargetES
-       || *v12 == (__int64 (__fastcall *)())qword_1801E0558)
+       || *v12 == (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))LdrSystemDllInitBlock.ScpCfgDispatchESFunction)
       && (!v6
-       || *v6 == (__int64 (__fastcall *)())qword_1801E0550
+       || *v6 == (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))LdrSystemDllInitBlock.ScpCfgDispatchFunction
        || *v6 == LdrpDispatchUserCallTarget
        || *v6 == LdrpDispatchUserCallTargetES
-       || *v6 == (__int64 (__fastcall *)())qword_1801E0558)
+       || *v6 == (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))LdrSystemDllInitBlock.ScpCfgDispatchESFunction)
       && (!v9 || *v9 == LdrpCgLogFailure) )
     {
       return 0;

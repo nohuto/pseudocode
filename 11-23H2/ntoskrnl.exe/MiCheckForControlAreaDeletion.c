@@ -44,7 +44,7 @@ int __fastcall MiCheckForControlAreaDeletion(__int64 a1)
       *(_QWORD *)(v4 + 1624) = v6;
       *(_DWORD *)(a1 + 56) |= 0x10000000u;
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v4 + 1408));
-      KeReleaseSemaphoreEx(v4 + 1584, 0, 1);
+      KeReleaseSemaphoreEx((_KSEMAPHORE *)(v4 + 1584), 0, 1);
       LODWORD(v1) = MiDecrementControlAreaCount(v4, (volatile signed __int64 *)(v4 + 1416));
     }
   }

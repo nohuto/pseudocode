@@ -97,7 +97,7 @@ LABEL_7:
             (*(void (__fastcall **)(_QWORD, unsigned int *))(*(_QWORD *)*v12 + 32LL))(*v12, v20);
             DestroyMenu(PopupMenu);
           }
-          SafeRelease<IUpdatableItemSet>((__int64 *)this + 42);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)this + 42);
         }
       }
     }

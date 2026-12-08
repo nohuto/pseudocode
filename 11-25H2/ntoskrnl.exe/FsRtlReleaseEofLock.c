@@ -25,7 +25,7 @@ void __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
   __int64 v5; // rdx
   __int64 *v6; // rbp
   unsigned __int8 CurrentIrql; // r12
-  __int64 *v8; // rsi
+  _KLOCK_ENTRY *v8; // rsi
   int v9; // r15d
   int i; // r14d
   signed __int32 v11; // eax
@@ -77,7 +77,7 @@ void __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
   if ( !_interlockedbittestandreset((volatile signed __int32 *)v4, 0) )
   {
     ++*(_DWORD *)(v4 + 16);
-    v8 = v6;
+    v8 = (_KLOCK_ENTRY *)v6;
     v9 = 1;
     for ( i = 4; ; i = 2 )
     {
@@ -106,7 +106,7 @@ void __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
       v9 = 3;
       if ( v8 )
       {
-        v8 = KeAbPreAcquire(v4, (__int64)v8);
+        v8 = (_KLOCK_ENTRY *)KeAbPreAcquire(v4, v8);
       }
     }
   }

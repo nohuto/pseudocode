@@ -165,7 +165,7 @@ LABEL_29:
   }
   v20 = 9541;
 LABEL_30:
-  if ( (unsigned int)(LoadStringW(&_ImageBase, v20, Buffer, 255) - 1) <= 0xFE )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, v20, Buffer, 255) - 1) <= 0xFE )
   {
     DeviceHierarchy::_ShowDevicesUIError(this, v21, Buffer);
   }

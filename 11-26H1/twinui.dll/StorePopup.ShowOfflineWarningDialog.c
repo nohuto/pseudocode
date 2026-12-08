@@ -21,7 +21,7 @@ __int64 __fastcall StorePopup::ShowOfflineWarningDialog(StorePopup *this, const 
   WCHAR Buffer[256]; // [rsp+40h] [rbp-218h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+258h] [rbp+0h]
 
-  if ( (unsigned int)(LoadStringW(&_ImageBase, 0x34B4u, Buffer, 256) - 1) <= 0xFF )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x34B4u, Buffer, 256) - 1) <= 0xFF )
   {
     v9[0] = 0LL;
     v5 = StorePopup::ShowDialog(Buffer, 0x3459u, (HWND *)0x3473, v3, v9);

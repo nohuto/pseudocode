@@ -96,7 +96,7 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::TargetedContent
   __int64 v63; // [rsp+C0h] [rbp-1F8h]
   _BYTE v64[32]; // [rsp+C8h] [rbp-1F0h] BYREF
   _QWORD v65[4]; // [rsp+E8h] [rbp-1D0h] BYREF
-  _QWORD v66[5]; // [rsp+108h] [rbp-1B0h] BYREF
+  struct WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ICuratedTileCollection *v66[5]; // [rsp+108h] [rbp-1B0h] BYREF
   struct WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ICuratedTileCollection *v67[42]; // [rsp+130h] [rbp-188h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+2B8h] [rbp+0h]
 

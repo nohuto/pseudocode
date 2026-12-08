@@ -8,10 +8,10 @@
  *     memmove
  */
 
-void __fastcall DpiProcessMiracastNotifyInterrupt(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall DpiProcessMiracastNotifyInterrupt(__int64 a1, struct _DXGKARGCB_NOTIFY_INTERRUPT_DATA *a2, __int64 a3)
 {
   __int64 v3; // rbx
-  int v4; // edi
+  NTSTATUS v4; // edi
   struct MIRACAST_CHUNK *v6; // rax
   struct MIRACAST_CHUNK *v7; // r14
   __int64 v8; // rax
@@ -24,31 +24,35 @@ void __fastcall DpiProcessMiracastNotifyInterrupt(__int64 a1, __int64 a2, __int6
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x400000000LL) != 0 )
     {
       McTemplateK0xqqqqqqqq_EtwWriteTransfer(
-        *(_QWORD *)(a2 + 24) >> 40,
-        a2,
+        a2->MiracastEncodeChunkCompleted.ChunkInfo.ChunkId.Value >> 40,
+        (__int64)a2,
         a3,
         *(_QWORD *)(v3 + 3256),
-        *(_DWORD *)(a2 + 8),
-        *(_DWORD *)(a2 + 16),
-        *(_DWORD *)(a2 + 24),
-        *(_QWORD *)(a2 + 24) >> 40,
-        *(_DWORD *)(a2 + 32),
-        *(_DWORD *)(a2 + 36),
-        *(_DWORD *)(a2 + 48),
-        *(_DWORD *)(a2 + 52));
+        a2->DmaCompleted.SubmissionFenceId,
+        a2->DmaCompleted.EngineOrdinal,
+        a2->CrtcVsync.PhysicalAdapterMask,
+        a2->MiracastEncodeChunkCompleted.ChunkInfo.ChunkId.Value >> 40,
+        a2->MiracastEncodeChunkCompleted.ChunkInfo.ProcessingTime,
+        a2->MiracastEncodeChunkCompleted.ChunkInfo.EncodeRate,
+        a2->MiracastEncodeChunkCompleted.PrivateDataDriverSize,
+        a2->MiracastEncodeChunkCompleted.Status);
     }
     if ( *(_QWORD *)(v3 + 3248) && !*(_BYTE *)(v3 + 3265) )
     {
-      if ( *(_DWORD *)(a2 + 8) == *(_DWORD *)(v3 + 3240) && *(_DWORD *)(a2 + 48) <= *(_DWORD *)(v3 + 3232) )
+      if ( a2->DmaCompleted.SubmissionFenceId == *(_DWORD *)(v3 + 3240)
+        && a2->MiracastEncodeChunkCompleted.PrivateDataDriverSize <= *(_DWORD *)(v3 + 3232) )
       {
         v6 = MIRACAST_CHUNK_LIST::RemoveHead(*(MIRACAST_CHUNK_LIST **)(v3 + 3272));
         v7 = v6;
         if ( v6 )
         {
-          *((_OWORD *)v6 + 1) = *(_OWORD *)(a2 + 16);
-          *((_QWORD *)v6 + 4) = *(_QWORD *)(a2 + 32);
-          *((_DWORD *)v6 + 10) = *(_DWORD *)(a2 + 48);
-          memmove((char *)v6 + 44, *(const void **)(a2 + 40), *(unsigned int *)(a2 + 48));
+          *((_OWORD *)v6 + 1) = *(_OWORD *)&a2->MiracastEncodeChunkCompleted.ChunkInfo.ChunkType;
+          *((_QWORD *)v6 + 4) = a2->CrtcVsyncWithMultiPlaneOverlay2.GpuFrequency;
+          *((_DWORD *)v6 + 10) = a2->MiracastEncodeChunkCompleted.PrivateDataDriverSize;
+          memmove(
+            (char *)v6 + 44,
+            a2->MiracastEncodeChunkCompleted.pPrivateDriverData,
+            a2->MiracastEncodeChunkCompleted.PrivateDataDriverSize);
           v8 = *(_QWORD *)(v3 + 3280);
           v9 = *(struct MIRACAST_CHUNK ***)(v8 + 8);
           if ( *v9 != (struct MIRACAST_CHUNK *)v8 )
@@ -65,12 +69,12 @@ void __fastcall DpiProcessMiracastNotifyInterrupt(__int64 a1, __int64 a2, __int6
         {
           WdLogSingleEntry1(3LL, v3);
           *(_BYTE *)(v3 + 3264) = 1;
-          v4 = -1073741801;
+          v4 = STATUS_NO_MEMORY;
         }
       }
       else
       {
-        v4 = -1073741811;
+        v4 = STATUS_INVALID_PARAMETER;
         WdLogSingleEntry2(2LL, v3, -1073741811LL);
         *(_BYTE *)(v3 + 3265) = 1;
       }
@@ -78,8 +82,8 @@ void __fastcall DpiProcessMiracastNotifyInterrupt(__int64 a1, __int64 a2, __int6
   }
   else
   {
-    v4 = -1073741811;
+    v4 = STATUS_INVALID_PARAMETER;
     WdLogSingleEntry2(2LL, *(_QWORD *)(a1 + 64), -1073741811LL);
   }
-  *(_DWORD *)(a2 + 52) = v4;
+  a2->MiracastEncodeChunkCompleted.Status = v4;
 }

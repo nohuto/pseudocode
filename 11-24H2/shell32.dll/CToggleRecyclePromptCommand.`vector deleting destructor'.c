@@ -13,7 +13,7 @@ CToggleRecyclePromptCommand *__fastcall CToggleRecyclePromptCommand::`vector del
         char a2)
 {
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
   if ( (a2 & 1) != 0 )
   {
     operator delete(this, (const struct std::nothrow_t *)0x20);

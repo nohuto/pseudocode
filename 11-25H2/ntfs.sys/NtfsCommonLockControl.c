@@ -151,7 +151,12 @@ LABEL_70:
   {
     goto LABEL_15;
   }
-  v24 = FsRtlCheckOplock((POPLOCK)(v6 + 88), Irp, Context, NtfsOplockComplete, (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
+  v24 = FsRtlCheckOplock(
+          (POPLOCK)(v6 + 88),
+          Irp,
+          Context,
+          (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+          (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
   v14 = v24;
   if ( NtfsStatusDebugFlags )
   {

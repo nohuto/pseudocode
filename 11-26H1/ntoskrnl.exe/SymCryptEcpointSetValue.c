@@ -31,7 +31,7 @@ __int64 __fastcall SymCryptEcpointSetValue(
   int v14; // eax
   unsigned __int64 v15; // rdx
   __int64 result; // rax
-  __int64 v17; // r13
+  unsigned __int64 v17; // r13
   unsigned int v18; // eax
   _DWORD *v19; // rsi
   unsigned int v20; // ebx

@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<LockScreenDirector
   volatile int *v4; // rdx
   int v5; // ebx
   _DWORD *v6; // rcx
-  _DWORD *v8; // r9
+  struct _GUID *v8; // r9
   int CanCastTo; // eax
 
   *a1 = 0LL;

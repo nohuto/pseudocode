@@ -48,7 +48,7 @@ __int64 __fastcall SystemSettings::Personalization::STAThreadProc(__int64 *lpThr
   unsigned int v21; // [rsp+30h] [rbp-208h]
   __int64 v22; // [rsp+38h] [rbp-200h] BYREF
   unsigned int v23; // [rsp+40h] [rbp-1F8h] BYREF
-  __int64 v24; // [rsp+48h] [rbp-1F0h] BYREF
+  RTL_SRWLOCK v24; // [rsp+48h] [rbp-1F0h] BYREF
   __int64 *v25; // [rsp+50h] [rbp-1E8h] BYREF
   unsigned int v26; // [rsp+58h] [rbp-1E0h] BYREF
   __int128 v27; // [rsp+60h] [rbp-1D8h] BYREF
@@ -154,9 +154,9 @@ __int64 __fastcall SystemSettings::Personalization::STAThreadProc(__int64 *lpThr
         if ( !v19[1] )
         {
           v13 = v20;
-          v24 = *v1;
+          v24.Ptr = (PVOID)*v1;
           Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v24);
-          v14 = ThemeAppModelWrapper::InstallThemePackFromExtension(&v24, v13);
+          v14 = ThemeAppModelWrapper::InstallThemePackFromExtension((__int64 *)&v24, v13);
           if ( v14 < 0 )
           {
             wil::details::in1diag3::Throw_Hr(

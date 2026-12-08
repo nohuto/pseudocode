@@ -23,7 +23,7 @@ char __fastcall KiInsertTimer2(__int64 a1, char a2, _BYTE *a3)
   if ( v8 )
   {
     KiHvEnlightenedGuestPriorityKick(
-      (__int64)KeGetCurrentPrcb(),
+      KeGetCurrentPrcb(),
       KiProcessorBlock[(unsigned int)KiClockTimerOwner],
       KiVpThreadSystemWorkPriority);
   }

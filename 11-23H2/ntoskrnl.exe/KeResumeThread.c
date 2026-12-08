@@ -12,7 +12,7 @@
 
 __int64 __fastcall KeResumeThread(__int64 a1, unsigned int a2)
 {
-  char CurrentIrql; // di
+  unsigned __int8 CurrentIrql; // di
   struct _KPRCB *CurrentPrcb; // r15
   volatile signed __int32 *v6; // r14
   unsigned int v7; // eax
@@ -23,7 +23,7 @@ __int64 __fastcall KeResumeThread(__int64 a1, unsigned int a2)
 
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
-  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)CurrentIrql <= 0xFu )
+  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
   {
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
     LODWORD(v12) = 4;
@@ -55,6 +55,6 @@ __int64 __fastcall KeResumeThread(__int64 a1, unsigned int a2)
     }
   }
   _InterlockedAnd(v6, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
   return v8;
 }

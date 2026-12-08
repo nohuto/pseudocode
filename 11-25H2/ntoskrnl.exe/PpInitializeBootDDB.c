@@ -26,7 +26,7 @@ __int64 __fastcall PpInitializeBootDDB(__int64 a1, int a2)
   memset_0(&PiDDBCacheTable, 0, sizeof(PiDDBCacheTable));
   PiDDBCacheTable.TableContext = 0LL;
   PiDDBCacheTable.CompareRoutine = (_RTL_GENERIC_COMPARE_RESULTS (__fastcall *)(_RTL_AVL_TABLE *, void *, void *))PiCompareDDBCacheEntries;
-  PiDDBCacheTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))&PnpAllocateGenericTableEntry;
+  PiDDBCacheTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))PnpAllocateGenericTableEntry;
   PiDDBCacheTable.FreeRoutine = (void (__fastcall *)(_RTL_AVL_TABLE *, void *))CMFFreeFn;
   qword_140FDB090 = (__int64)&PiDDBCacheList;
   PiDDBCacheList = (__int64)&PiDDBCacheList;

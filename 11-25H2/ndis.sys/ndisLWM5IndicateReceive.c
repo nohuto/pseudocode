@@ -11,7 +11,7 @@
  */
 
 void __fastcall ndisLWM5IndicateReceive(
-        __int64 a1,
+        struct _X_FILTER *a1,
         __int64 a2,
         const void *a3,
         unsigned int a4,
@@ -19,7 +19,7 @@ void __fastcall ndisLWM5IndicateReceive(
         unsigned int a6,
         size_t Size)
 {
-  __int64 v7; // rbx
+  _NDIS_MINIPORT_BLOCK *Miniport; // rbx
   _NPAGED_LOOKASIDE_LIST *v8; // r14
   size_t v10; // r15
   SIZE_T v12; // rdi
@@ -52,12 +52,12 @@ void __fastcall ndisLWM5IndicateReceive(
   PNDIS_BUFFER Buffer; // [rsp+60h] [rbp-10h] BYREF
   int Status; // [rsp+A0h] [rbp+30h] BYREF
 
-  v7 = *(_QWORD *)(a1 + 296);
+  Miniport = a1->Miniport;
   Status = 0;
   v8 = 0LL;
   Packet = 0LL;
   v10 = a4;
-  if ( (*(_DWORD *)(v7 + 120) & 0x20000000) != 0 )
+  if ( (Miniport->Flags & 0x20000000) != 0 )
   {
     v12 = a4 + (unsigned int)Size;
     if ( (unsigned int)v12 >= (unsigned int)Size )
@@ -157,11 +157,10 @@ LABEL_32:
             *((_QWORD *)&Packet->Private.PhysicalCount + 6 * (v30 / 3 - (unsigned __int64)ndisPacketStackSize) + v30 % 3) = 0LL;
             v29 = Packet;
           }
-          v20 = (*(__int64 (__fastcall **)(PNDIS_PACKET, int *, _QWORD, __int64, _DWORD, _DWORD))(*(_QWORD *)(v7 + 3760)
-                                                                                                + 216LL))(
+          v20 = ((__int64 (__fastcall *)(PNDIS_PACKET, int *, void *, __int64, _DWORD, _DWORD))Miniport->DriverHandle->MiniportDriverCharacteristics.ResetHandlerEx)(
                   v29,
                   &v35,
-                  *(_QWORD *)(v7 + 24),
+                  Miniport->MiniportAdapterContext,
                   a2,
                   0,
                   Size);
@@ -193,12 +192,12 @@ LABEL_30:
             {
 LABEL_25:
               *(unsigned int *)((char *)&Packet->Private.Count + Packet->Private.NdisPacketOobOffset) = 0;
-              if ( !*(_DWORD *)(v7 + 464) )
+              if ( Miniport->MediaType == NdisMedium802_3 )
               {
                 *(_DWORD *)((char *)&Packet->Private.Tail + Packet->Private.NdisPacketOobOffset) = 14;
               }
-              (*(void (__fastcall **)(__int64, PNDIS_PACKET *, __int64))(v7 + 432))(v7, &Packet, 1LL);
-              if ( (*(_DWORD *)(v7 + 120) & 0x40000) != 0 )
+              Miniport->PacketIndicateHandler(Miniport, &Packet, 1u);
+              if ( (Miniport->Flags & 0x40000) != 0 )
               {
                 return;
               }

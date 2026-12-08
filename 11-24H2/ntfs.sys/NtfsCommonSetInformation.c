@@ -393,7 +393,7 @@ LABEL_22:
         }
         if ( FsContext2 && *(_QWORD *)(FsContext2 + 80) )
         {
-          Statusa = TxfSetupTransactionContextFromCcb(a1, (__int64)Object, 1, 0, 0LL);
+          Statusa = TxfSetupTransactionContextFromCcb(a1, Object, 1, 0, 0LL);
           if ( Statusa )
           {
             if ( NtfsStatusDebugFlags
@@ -455,8 +455,8 @@ LABEL_22:
                       Irp,
                       v34,
                       (PVOID)a1,
-                      NtfsSetInformationOplockComplete,
-                      NtfsSetInformationOplockPrePostIrp);
+                      (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsSetInformationOplockComplete,
+                      (POPLOCK_FS_PREPOST_IRP)NtfsSetInformationOplockPrePostIrp);
               Status = v35;
               if ( v35 < 0 )
               {
@@ -530,7 +530,7 @@ LABEL_46:
       if ( Options == 4 )
       {
         v20 = Irp;
-        valid = NtfsSetBasicInfo(a1, (__int64)Object, (__int64)Irp, FsContext, FsContext2);
+        valid = NtfsSetBasicInfo(a1, Object, Irp, FsContext, FsContext2);
       }
       else
       {
@@ -553,19 +553,19 @@ LABEL_46:
             case 0xDu:
             case 0x40u:
               v20 = Irp;
-              valid = NtfsSetDispositionInfo(a1, Object, (__int64)Irp, FsContext, FsContext2);
+              valid = NtfsSetDispositionInfo(a1, Object, Irp, FsContext, FsContext2);
               goto LABEL_48;
             case 0xEu:
               v20 = Irp;
-              valid = NtfsSetPositionInfo((__int64)Object, (__int64)Irp);
+              valid = NtfsSetPositionInfo(Object, Irp);
               goto LABEL_48;
             case 0x13u:
               v20 = Irp;
-              valid = NtfsSetAllocationInfo(a1, Object, (__int64)Irp, FsContext, FsContext2, 0LL);
+              valid = NtfsSetAllocationInfo(a1, Object, Irp, FsContext, FsContext2, 0LL);
               goto LABEL_48;
             case 0x27u:
               v20 = Irp;
-              valid = NtfsSetValidDataLengthInfo(a1, (__int64)Irp, FsContext, FsContext2);
+              valid = NtfsSetValidDataLengthInfo(a1, Irp, FsContext, FsContext2);
               goto LABEL_48;
             case 0x28u:
               v22 = v56;
@@ -579,19 +579,19 @@ LABEL_46:
               goto LABEL_49;
             case 0x43u:
               v20 = Irp;
-              valid = NtfsSetDesiredStorageClassInfo(a1, (__int64)Irp, v59);
+              valid = NtfsSetDesiredStorageClassInfo(a1, Irp, v59);
               goto LABEL_48;
             case 0x47u:
               v20 = Irp;
-              valid = NtfsSetCaseSensitiveInfo(a1, 0x140000000LL, (__int64)Irp, FsContext, FsContext2);
+              valid = NtfsSetCaseSensitiveInfo(a1, 0x140000000LL, Irp, FsContext, FsContext2);
               goto LABEL_48;
             case 0x4Au:
               v20 = Irp;
-              valid = NtfsSetStorageReserveIdInfo(a1, (__int64)Irp, v59, FsContext2);
+              valid = NtfsSetStorageReserveIdInfo(a1, Irp, v59, FsContext2);
               goto LABEL_48;
             case 0x4Cu:
               v20 = Irp;
-              valid = NtfsSetKnownFolderInfo((_LIST_ENTRY *)a1, 0x140000000LL, (__int64)Irp, FsContext, FsContext2);
+              valid = NtfsSetKnownFolderInfo((_LIST_ENTRY *)a1, 0x140000000LL, Irp, FsContext, FsContext2);
               goto LABEL_48;
             default:
               v23 = -1073741811;

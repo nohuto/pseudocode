@@ -58,7 +58,7 @@ void __fastcall xxxMoveSize(struct tagWND *a1, int a2, int a3)
 {
   __int64 v6; // rax
   __int64 v7; // rbx
-  __int64 v8; // rbx
+  unsigned __int64 *v8; // rbx
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 v11; // r8
@@ -144,17 +144,17 @@ void __fastcall xxxMoveSize(struct tagWND *a1, int a2, int a3)
   v7 = *(_QWORD *)(gptiCurrent + 440LL);
   if ( *(_QWORD *)(v6 + 440) == v7 && !*(_QWORD *)(gptiCurrent + 680LL) )
   {
-    v8 = *(_QWORD *)(v7 + 120);
+    v8 = *(unsigned __int64 **)(v7 + 120);
     if ( v8 )
     {
-      if ( (*(_WORD *)(*(_QWORD *)(v8 + 40) + 42LL) & 0x2FFF) == 0x2A2
-        || (v8 = *(_QWORD *)(v8 + 104)) != 0 && (*(_WORD *)(*(_QWORD *)(v8 + 40) + 42LL) & 0x2FFF) == 0x2A2 )
+      if ( (*(_WORD *)(v8[5] + 42) & 0x2FFF) == 0x2A2
+        || (v8 = (unsigned __int64 *)v8[13]) != 0LL && (*(_WORD *)(v8[5] + 42) & 0x2FFF) == 0x2A2 )
       {
         *(_QWORD *)&v73 = *(_QWORD *)(gptiCurrent + 424LL);
         *(_QWORD *)(gptiCurrent + 424LL) = &v73;
         *((_QWORD *)&v73 + 1) = v8;
-        HMLockObject(v8);
-        xxxSendMessage(v8, 335LL, 0LL);
+        HMLockObject((__int64)v8);
+        xxxSendMessage(v8, 0x14Fu, 0LL, 0LL);
         ThreadUnlock1(v10, v9, v11);
       }
     }
@@ -336,7 +336,7 @@ LABEL_52:
           (LPGUID)&WPP_4ca377e5e46c35452bc0f5425c96fcc9_Traceguids,
           *(_QWORD *)a1);
       }
-      xxxSendMessage(a1, 561LL, 0LL);
+      xxxSendMessage((unsigned __int64 *)a1, 0x231u, 0LL, 0LL);
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
         || (v29 = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -473,7 +473,7 @@ LABEL_105:
             (LPGUID)&WPP_4ca377e5e46c35452bc0f5425c96fcc9_Traceguids,
             *(_QWORD *)a1);
         }
-        xxxSendMessage(a1, 562LL, 0LL);
+        xxxSendMessage((unsigned __int64 *)a1, 0x232u, 0LL, 0LL);
         v47 = (int)v78;
         ReportMoveSizeCompletionToShell(v13, (enum tagINPUT_MESSAGE_DEVICE_TYPE)v78);
         if ( (*((_DWORD *)v13 + 50) & 0x2000000) != 0 )

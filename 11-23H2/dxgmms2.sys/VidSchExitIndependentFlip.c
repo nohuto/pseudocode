@@ -21,7 +21,7 @@ __int64 __fastcall VidSchExitIndependentFlip(
         _LUID DestinationLuid)
 {
   _DWORD *v9; // rbx
-  _QWORD *v11; // rdi
+  __int64 *v11; // rdi
   __int64 result; // rax
   _QWORD v14[2]; // [rsp+40h] [rbp-40h] BYREF
   char v15; // [rsp+50h] [rbp-30h]
@@ -30,7 +30,7 @@ __int64 __fastcall VidSchExitIndependentFlip(
   __int64 v18; // [rsp+A0h] [rbp+20h] BYREF
 
   v9 = a8;
-  v11 = (_QWORD *)DestinationLuid;
+  v11 = (__int64 *)DestinationLuid;
   *a8 = 0;
   *v11 = 0LL;
   if ( *(_BYTE *)(a1 + 47) )
@@ -47,7 +47,7 @@ __int64 __fastcall VidSchExitIndependentFlip(
     VidSchExitIndependentFlipInternal(
       (struct HwQueueStagingList *)v14,
       a1,
-      (__int64 *)&DestinationLuid,
+      &DestinationLuid,
       a4,
       a6,
       a7,

@@ -41,7 +41,7 @@ __int64 __fastcall MiUpdateImagePfnImportRelocations(__int64 a1, unsigned __int6
   else
   {
     v9 = a2;
-    v10 = MiReservePtes(&qword_140E377E8, 1LL);
+    v10 = MiReservePtes((__int64)&qword_140E377E8, 1u);
     if ( !v10 )
     {
       if ( !a2 )
@@ -67,12 +67,12 @@ __int64 __fastcall MiUpdateImagePfnImportRelocations(__int64 a1, unsigned __int6
   }
   else
   {
-    MI_LOCK_RELOCATIONS_SHARED((__int64)CurrentThread, v8);
+    MI_LOCK_RELOCATIONS_SHARED(CurrentThread, v8);
   }
   MiUpdateRetpolineImportFixups(a2, *(_QWORD *)(v8 + 88), a3);
   if ( CurrentThread )
   {
-    MI_UNLOCK_RELOCATIONS_SHARED((__int64)CurrentThread, v8);
+    MI_UNLOCK_RELOCATIONS_SHARED(CurrentThread, v8);
   }
   if ( v10 )
   {

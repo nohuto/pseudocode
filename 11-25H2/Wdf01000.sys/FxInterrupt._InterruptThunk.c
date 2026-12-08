@@ -12,14 +12,14 @@
 unsigned __int8 __fastcall FxInterrupt::_InterruptThunk(struct _KINTERRUPT *Interrupt, FxInterrupt *ServiceContext)
 {
   unsigned __int8 (__fastcall **p_m_EvtInterruptIsr)(WDFINTERRUPT__ *, unsigned int); // rdi
-  void (__fastcall *v4)(unsigned __int8 (__fastcall **)(WDFINTERRUPT__ *, unsigned int), __int64, __int64, __int64, char); // rax
+  void (__fastcall *v4)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   unsigned __int16 m_ObjectSize; // cx
   __int64 MessageNumber; // rdx
   unsigned __int64 v7; // rbx
-  void (__fastcall *v9)(unsigned __int8 (__fastcall **)(WDFINTERRUPT__ *, unsigned int), __int64, __int64, __int64, char); // rax
+  void (__fastcall *v9)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   unsigned __int64 v10; // rcx
   unsigned __int8 v11; // di
-  void (__fastcall *v12)(unsigned __int8 (__fastcall **)(WDFINTERRUPT__ *, unsigned int), __int64, __int64, __int64, char); // rax
+  void (__fastcall *InterruptNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
 
   if ( ServiceContext->m_IsEdgeTriggeredNonMsiInterrupt != 1 )
   {
@@ -37,20 +37,20 @@ unsigned __int8 __fastcall FxInterrupt::_InterruptThunk(struct _KINTERRUPT *Inte
 LABEL_3:
   if ( ServiceContext->m_WakeInterruptMachine )
   {
-    v12 = *(void (__fastcall **)(unsigned __int8 (__fastcall **)(WDFINTERRUPT__ *, unsigned int), __int64, __int64, __int64, char))(unk_1400C8068 + 16LL);
-    if ( v12 )
+    InterruptNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->InterruptNotifyRoutine;
+    if ( InterruptNotifyRoutine )
     {
-      v12(&ServiceContext->m_EvtInterruptIsr, 8LL, 2181038080LL, 3937LL, 2);
+      InterruptNotifyRoutine(&ServiceContext->m_EvtInterruptIsr, 8u, 2181038080u, 3937u, 2u);
     }
     return FxInterrupt::WakeInterruptIsr(ServiceContext);
   }
   else if ( ServiceContext->m_PassiveHandling )
   {
     FxInterrupt::AcquireLock(ServiceContext);
-    v9 = *(void (__fastcall **)(unsigned __int8 (__fastcall **)(WDFINTERRUPT__ *, unsigned int), __int64, __int64, __int64, char))(unk_1400C8068 + 16LL);
+    v9 = FxLibraryGlobals.PerfTraceRoutines->InterruptNotifyRoutine;
     if ( v9 )
     {
-      v9(&ServiceContext->m_EvtInterruptIsr, 8LL, 2181038080LL, 3937LL, 2);
+      v9(&ServiceContext->m_EvtInterruptIsr, 8u, 2181038080u, 3937u, 2u);
     }
     v10 = (unsigned __int64)ServiceContext ^ 0xFFFFFFFFFFFFFFF8uLL;
     if ( !ServiceContext->m_ObjectSize )
@@ -64,10 +64,10 @@ LABEL_3:
   else
   {
     p_m_EvtInterruptIsr = &ServiceContext->m_EvtInterruptIsr;
-    v4 = *(void (__fastcall **)(unsigned __int8 (__fastcall **)(WDFINTERRUPT__ *, unsigned int), __int64, __int64, __int64, char))(unk_1400C8068 + 16LL);
+    v4 = FxLibraryGlobals.PerfTraceRoutines->InterruptNotifyRoutine;
     if ( v4 )
     {
-      v4(p_m_EvtInterruptIsr, 8LL, 2181038080LL, 3936LL, 2);
+      v4(p_m_EvtInterruptIsr, 8u, 2181038080u, 3936u, 2u);
     }
     m_ObjectSize = ServiceContext->m_ObjectSize;
     MessageNumber = ServiceContext->m_InterruptInfo.MessageNumber;

@@ -16,7 +16,7 @@ char __fastcall ExIsFastResourceHeld(ULONG_PTR BugCheckParameter2)
   unsigned __int8 v4; // bl
   _DWORD *SchedulerAssist; // r9
   int v6; // eax
-  bool v7; // si
+  char v7; // si
   unsigned __int8 v8; // al
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *v10; // r8

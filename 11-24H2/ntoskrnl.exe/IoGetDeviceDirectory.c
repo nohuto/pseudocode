@@ -28,7 +28,7 @@ NTSTATUS IoGetDeviceDirectory(
   void *v7; // rsi
   WCHAR *v8; // r15
   char *DeviceNode; // r14
-  int StateRootPath; // ebx
+  NTSTATUS StateRootPath; // ebx
   int ObjectProperty; // eax
   __int64 v14; // r12
   unsigned __int64 v15; // rcx
@@ -72,7 +72,7 @@ NTSTATUS IoGetDeviceDirectory(
     || DirectoryType )
   {
 LABEL_40:
-    StateRootPath = -1073741811;
+    StateRootPath = STATUS_INVALID_PARAMETER;
     goto LABEL_41;
   }
   StateRootPath = PiGetStateRootPath(

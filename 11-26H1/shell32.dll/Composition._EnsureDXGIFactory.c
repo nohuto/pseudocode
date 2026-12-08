@@ -15,29 +15,30 @@
 __int64 __fastcall Composition::_EnsureDXGIFactory(__int64 a1, __int64 *a2)
 {
   _RTL_CRITICAL_SECTION *v4; // rdi
-  __int64 *v5; // rbx
+  IUnknown *v5; // rbx
   HRESULT DXGIFactory1; // eax
   unsigned int v7; // esi
-  __int64 v9; // rcx
+  __int64 lpVtbl; // rcx
   __int64 v10; // rbx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   v4 = (_RTL_CRITICAL_SECTION *)(a1 + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 32));
-  v5 = (__int64 *)(a1 + 80);
-  if ( *v5 && (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)*v5 + 104LL))(*v5)
+  v5 = (IUnknown *)(a1 + 80);
+  if ( v5->lpVtbl
+    && (*((unsigned int (__fastcall **)(struct IUnknownVtbl *))v5->lpVtbl->QueryInterface + 13))(v5->lpVtbl)
     || (wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset(v5),
         wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset(v5),
-        DXGIFactory1 = CreateDXGIFactory1(&GUID_770aae78_f26f_4dba_a829_253c83d1b387, (void **)v5),
+        DXGIFactory1 = CreateDXGIFactory1(&GUID_770aae78_f26f_4dba_a829_253c83d1b387, (void **)&v5->lpVtbl),
         v7 = DXGIFactory1,
         DXGIFactory1 >= 0) )
   {
-    v9 = *v5;
+    lpVtbl = (__int64)v5->lpVtbl;
     v10 = *a2;
-    *a2 = v9;
-    if ( v9 )
+    *a2 = lpVtbl;
+    if ( lpVtbl )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)lpVtbl + 8LL))(lpVtbl);
     }
     if ( v10 )
     {

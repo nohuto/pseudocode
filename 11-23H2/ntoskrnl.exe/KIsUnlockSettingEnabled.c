@@ -53,7 +53,7 @@ __int64 __fastcall KIsUnlockSettingEnabled(UNICODE_STRING *a1, _DWORD *a2)
       }
     }
   }
-  AppModelFreeUnicodeString((__int64)&v8);
-  AppModelFreeUnicodeString((__int64)&DestinationString);
+  AppModelFreeUnicodeString(&v8);
+  AppModelFreeUnicodeString(&DestinationString);
   return (unsigned int)v4;
 }

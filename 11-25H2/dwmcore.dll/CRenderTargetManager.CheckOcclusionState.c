@@ -77,7 +77,7 @@ __int64 __fastcall CRenderTargetManager::CheckOcclusionState(CRenderTargetManage
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       (const EVENT_DESCRIPTOR *)"B",
       a3,
       1u,
@@ -218,7 +218,7 @@ LABEL_59:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_CHECKDEVICESTATE_Stop,
       v18,
       1u,

@@ -395,7 +395,7 @@ LABEL_79:
                           0,
                           *(PVOID *)(v8 + 176),
                           (PDRIVER_OBJECT)g_pDriverObject,
-                          DpiMiracastTargetDeviceChange,
+                          (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)DpiMiracastTargetDeviceChange,
                           (PVOID)v8,
                           (PVOID *)(v8 + 400));
                   if ( v56 >= 0 )
@@ -419,7 +419,7 @@ LABEL_79:
 LABEL_46:
               v11 = 0;
 LABEL_47:
-              DxgkFreeUnicodeString(v8 + 160);
+              DxgkFreeUnicodeString((struct _UNICODE_STRING *)(v8 + 160));
               goto LABEL_48;
             }
             WdLogSingleEntry1(2LL, v42);

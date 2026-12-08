@@ -27,12 +27,12 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowConsolidateRequested(
   __int64 *CachedView; // rax
   __int64 v9; // rdx
   __int64 (__fastcall ***v10)(_QWORD, GUID *, _QWORD *); // rbx
-  __int64 *v11; // rax
-  __int64 v12; // rcx
+  HSTRING_HEADER *v11; // rax
+  RTL_SRWLOCK *v12; // rcx
   RTL_SRWLOCK *v14; // [rsp+20h] [rbp-48h] BYREF
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v15; // [rsp+28h] [rbp-40h] BYREF
   std::_Ref_count_base *v16; // [rsp+30h] [rbp-38h]
-  std::_Ref_count_base *v17[2]; // [rsp+38h] [rbp-30h] BYREF
+  HSTRING_HEADER v17; // [rsp+38h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   int v19; // [rsp+78h] [rbp+10h] BYREF
   __int64 (__fastcall ***v20)(_QWORD, GUID *, _QWORD *); // [rsp+80h] [rbp+18h] BYREF
@@ -64,7 +64,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowConsolidateRequested(
       (int)v14);
   }
   v20 = 0LL;
-  *(_OWORD *)v17 = 0LL;
+  *(_OWORD *)&v17.Reserved.Reserved1 = 0LL;
   v6 = this + 59;
   AcquireSRWLockShared(this + 59);
   v14 = this + 59;
@@ -77,10 +77,10 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowConsolidateRequested(
   v10 = v20;
   if ( v20 )
   {
-    v11 = (__int64 *)((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **))(*v20)[33])(
-                       v20,
-                       &v15);
-    std::shared_ptr<ViewEventRegistration>::operator=(v17, v11);
+    v11 = (HSTRING_HEADER *)((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **))(*v20)[33])(
+                              v20,
+                              &v15);
+    std::shared_ptr<ViewEventRegistration>::operator=(&v17, v11);
     if ( v16 )
     {
       std::_Ref_count_base::_Decref(v16);
@@ -95,18 +95,18 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowConsolidateRequested(
     wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>::query<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>(
       &v20,
       &v15);
-    v12 = *((_QWORD *)v17[0] + 3);
-    v14 = (RTL_SRWLOCK *)v12;
+    v12 = (RTL_SRWLOCK *)*((_QWORD *)v17.Reserved.Reserved1 + 3);
+    v14 = v12;
     if ( v12 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 8LL))(v12);
+      (*((void (__fastcall **)(RTL_SRWLOCK *))v12->Ptr + 1))(v12);
     }
     UwpWindowEventDispatcher::RaiseViewEvent((__int64)v7, v15, 35, (__int64 *)&v14);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v15);
   }
-  if ( v17[1] )
+  if ( *(_QWORD *)&v17.Reserved.Reserved2[8] )
   {
-    std::_Ref_count_base::_Decref(v17[1]);
+    std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)&v17.Reserved.Reserved2[8]);
   }
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v20);
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);

@@ -31,7 +31,7 @@ _OWORD *__fastcall lambda_d0d4ed4ae20f08bb1b2e1f4766442458_::operator()_winrt::c
   }
   if ( *a3 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a3);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a3);
   }
   return a2;
 }

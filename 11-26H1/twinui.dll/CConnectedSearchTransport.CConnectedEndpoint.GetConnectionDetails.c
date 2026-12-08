@@ -26,7 +26,7 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::GetConnectionD
   {
     Microsoft::WRL::Wrappers::SRWLock::LockShared(&v10, (RTL_SRWLOCK *)this + 4);
     v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-           (__int64 *)this + 10,
+           (RTL_SRWLOCK *)this + 10,
            a4);
     if ( v8 >= 0 )
     {

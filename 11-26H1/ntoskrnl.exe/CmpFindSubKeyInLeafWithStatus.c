@@ -93,7 +93,7 @@ __int64 __fastcall CmpFindSubKeyInLeafWithStatus(
   int v73; // eax
   int v74; // edi
   int v75; // eax
-  __int64 v76; // rsi
+  ULONG_PTR v76; // rsi
   unsigned int v77; // edx
   unsigned __int64 v78; // rax
   const WCHAR *v79; // r13
@@ -103,7 +103,7 @@ __int64 __fastcall CmpFindSubKeyInLeafWithStatus(
   int v83; // ebx
   bool v84; // sf
   int v85; // ecx
-  __int64 v86; // rbx
+  ULONG_PTR v86; // rbx
   __int64 v87; // r13
   unsigned int v88; // edx
   unsigned __int64 v89; // rax
@@ -153,8 +153,8 @@ __int64 __fastcall CmpFindSubKeyInLeafWithStatus(
   unsigned int v133[2]; // [rsp+48h] [rbp-29h] BYREF
   unsigned int v134; // [rsp+50h] [rbp-21h] BYREF
   int v135; // [rsp+54h] [rbp-1Dh]
-  __int128 v136; // [rsp+58h] [rbp-19h] BYREF
-  __int128 v137; // [rsp+68h] [rbp-9h] BYREF
+  UNICODE_STRING v136; // [rsp+58h] [rbp-19h] BYREF
+  UNICODE_STRING v137; // [rsp+68h] [rbp-9h] BYREF
   __int64 v139; // [rsp+D0h] [rbp+5Fh] BYREF
   unsigned __int16 *v140; // [rsp+D8h] [rbp+67h]
   unsigned __int8 **v141; // [rsp+E0h] [rbp+6Fh]
@@ -184,7 +184,7 @@ __int64 __fastcall CmpFindSubKeyInLeafWithStatus(
     if ( ((v12 - 26220) & 0xFDFF) == 0 )
     {
       v13 = &v9[4 * v11];
-      *(_QWORD *)&v136 = v13;
+      *(_QWORD *)&v136.Length = v13;
       if ( v12 == 26220 )
       {
         v14 = 4;
@@ -237,7 +237,7 @@ __int64 __fastcall CmpFindSubKeyInLeafWithStatus(
                                                                      * (((v24 >> 4) & 0xF)
                                                                       + (unsigned int)*(unsigned __int16 *)(v23 + 2 * ((unsigned __int64)v24 >> 8))))));
               }
-              v13 = (__int16 *)v136;
+              v13 = *(__int16 **)&v136.Length;
               v20 = v24;
             }
           }
@@ -350,7 +350,7 @@ LABEL_37:
           }
           v36 = j - v34;
 LABEL_45:
-          v13 = (__int16 *)v136;
+          v13 = *(__int16 **)&v136.Length;
           v9 = (__int16 *)v139;
           v8 = v140;
           v7 = v141;
@@ -386,12 +386,12 @@ LABEL_108:
       else
       {
         v118 = *(unsigned __int16 *)(CellPaged + 72);
-        LOWORD(v137) = v118;
-        WORD1(v137) = v118;
-        *((_QWORD *)&v137 + 1) = CellPaged + 76;
+        v137.Length = v118;
+        v137.MaximumLength = v118;
+        v137.Buffer = (wchar_t *)(CellPaged + 76);
         if ( v7 )
         {
-          v36 = -(int)CmpCompareCompressedName((__int64)&v137, v7[1], *(_WORD *)v7, 0);
+          v36 = -(int)CmpCompareCompressedName(&v137, v7[1], *(_WORD *)v7, 0);
           goto LABEL_46;
         }
         v119 = RtlCompareUnicodeStrings(
@@ -426,12 +426,12 @@ LABEL_108:
     if ( (*(_BYTE *)(CellFlat + 2) & 0x20) == 0 )
     {
       v120 = *(unsigned __int16 *)(CellFlat + 72);
-      LOWORD(v136) = v120;
-      WORD1(v136) = v120;
-      *((_QWORD *)&v136 + 1) = CellFlat + 76;
+      v136.Length = v120;
+      v136.MaximumLength = v120;
+      v136.Buffer = (wchar_t *)(CellFlat + 76);
       if ( v7 )
       {
-        v46 = -(int)CmpCompareCompressedName((__int64)&v136, v7[1], *(_WORD *)v7, 0);
+        v46 = -(int)CmpCompareCompressedName(&v136, v7[1], *(_WORD *)v7, 0);
         goto LABEL_70;
       }
       v121 = RtlCompareUnicodeStrings(
@@ -608,12 +608,12 @@ LABEL_171:
     else
     {
       v126 = *(unsigned __int16 *)(v89 + 72);
-      LOWORD(v137) = v126;
-      WORD1(v137) = v126;
-      *((_QWORD *)&v137 + 1) = v89 + 76;
+      v137.Length = v126;
+      v137.MaximumLength = v126;
+      v137.Buffer = (wchar_t *)(v89 + 76);
       if ( v7 )
       {
-        v95 = -(int)CmpCompareCompressedName((__int64)&v137, v7[1], *(_WORD *)v7, 0);
+        v95 = -(int)CmpCompareCompressedName(&v137, v7[1], *(_WORD *)v7, 0);
         goto LABEL_172;
       }
       v127 = RtlCompareUnicodeStrings(
@@ -728,12 +728,12 @@ LABEL_197:
     else
     {
       v122 = *(unsigned __int16 *)(v99 + 72);
-      LOWORD(v137) = v122;
-      WORD1(v137) = v122;
-      *((_QWORD *)&v137 + 1) = v99 + 76;
+      v137.Length = v122;
+      v137.MaximumLength = v122;
+      v137.Buffer = (wchar_t *)(v99 + 76);
       if ( v52 )
       {
-        v104 = -(int)CmpCompareCompressedName((__int64)&v137, v52[1], *(_WORD *)v52, 0);
+        v104 = -(int)CmpCompareCompressedName(&v137, v52[1], *(_WORD *)v52, 0);
         goto LABEL_198;
       }
       v123 = RtlCompareUnicodeStrings(
@@ -908,12 +908,12 @@ LABEL_221:
       else
       {
         v128 = *(unsigned __int16 *)(v108 + 72);
-        LOWORD(v137) = v128;
-        WORD1(v137) = v128;
-        *((_QWORD *)&v137 + 1) = v108 + 76;
+        v137.Length = v128;
+        v137.MaximumLength = v128;
+        v137.Buffer = (wchar_t *)(v108 + 76);
         if ( v141 )
         {
-          v113 = -(int)CmpCompareCompressedName((__int64)&v137, v141[1], *(_WORD *)v141, 0);
+          v113 = -(int)CmpCompareCompressedName(&v137, v141[1], *(_WORD *)v141, 0);
           goto LABEL_222;
         }
         v129 = RtlCompareUnicodeStrings(
@@ -1053,12 +1053,12 @@ LABEL_122:
   if ( (*(_BYTE *)(v78 + 2) & 0x20) == 0 )
   {
     v124 = *(unsigned __int16 *)(v78 + 72);
-    LOWORD(v137) = v124;
-    WORD1(v137) = v124;
-    *((_QWORD *)&v137 + 1) = v78 + 76;
+    v137.Length = v124;
+    v137.MaximumLength = v124;
+    v137.Buffer = (wchar_t *)(v78 + 76);
     if ( v67 )
     {
-      v83 = -(int)CmpCompareCompressedName((__int64)&v137, v67[1], *(_WORD *)v67, 0);
+      v83 = -(int)CmpCompareCompressedName(&v137, v67[1], *(_WORD *)v67, 0);
       goto LABEL_155;
     }
     v125 = RtlCompareUnicodeStrings(

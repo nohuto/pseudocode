@@ -15,7 +15,7 @@
 
 __int64 __fastcall GreGetNearestColor(struct HOBJ__ *a1, tagPALETTEENTRY a2)
 {
-  __int64 v3; // rbx
+  SURFACE *v3; // rbx
   __int64 v4; // rdi
   HSEMAPHORE v5; // rbx
   int v6; // edx
@@ -29,7 +29,7 @@ __int64 __fastcall GreGetNearestColor(struct HOBJ__ *a1, tagPALETTEENTRY a2)
   {
     DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v10);
     DEVLOCKOBJ::vLockNoDrawing((DEVLOCKOBJ *)v10, (struct XDCOBJ *)v9);
-    v3 = *(_QWORD *)(v9[0] + 496LL);
+    v3 = *(SURFACE **)(v9[0] + 496LL);
     v4 = *(_QWORD *)(v9[0] + 88LL);
     if ( !v3 )
     {
@@ -37,7 +37,7 @@ __int64 __fastcall GreGetNearestColor(struct HOBJ__ *a1, tagPALETTEENTRY a2)
     }
     if ( (*(_DWORD *)(v9[0] + 32LL) & 0xFFFFFFFD) != 0 )
     {
-      v5 = *(HSEMAPHORE *)(v3 + 128);
+      v5 = (HSEMAPHORE)*((_QWORD *)v3 + 16);
     }
     else
     {

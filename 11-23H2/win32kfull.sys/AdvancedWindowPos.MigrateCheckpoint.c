@@ -26,7 +26,7 @@ void __fastcall AdvancedWindowPos::MigrateCheckpoint(AdvancedWindowPos *this, st
 
   v4 = 1;
   Prop = (struct tagRECT *)GetProp((__int64)this, atomCheckpointProp, 1u);
-  if ( Prop || (rcSrc1 = 0LL, GetRect(this, (__int64)&rcSrc1, 66), (Prop = CkptRestore(this, &rcSrc1)) != 0LL) )
+  if ( Prop || (rcSrc1 = 0LL, GetRect(this, &rcSrc1, 66), (Prop = CkptRestore(this, &rcSrc1)) != 0LL) )
   {
     AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v9);
     _InterlockedAdd((volatile signed __int32 *)qword_1C0364368, 1u);

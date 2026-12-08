@@ -38,8 +38,8 @@ void __fastcall CTemplateDownloader::CopyLocallyUpdateableFile(RTL_SRWLOCK *this
   __int64 v21; // [rsp+70h] [rbp-90h]
   __int64 v22; // [rsp+78h] [rbp-88h]
   RTL_SRWLOCK *v23; // [rsp+80h] [rbp-80h] BYREF
-  LPCWSTR pszStr2[3]; // [rsp+88h] [rbp-78h] BYREF
-  PCWSTR pszMore[4]; // [rsp+A0h] [rbp-60h] BYREF
+  HSTRING_HEADER pszStr2; // [rsp+88h] [rbp-78h] BYREF
+  HSTRING_HEADER pszMore; // [rsp+A0h] [rbp-60h] BYREF
   _WIN32_FIND_DATAW FindFileData; // [rsp+C0h] [rbp-40h] BYREF
   WCHAR pszPathOut[264]; // [rsp+310h] [rbp+210h] BYREF
   WCHAR FileName[264]; // [rsp+520h] [rbp+420h] BYREF
@@ -90,27 +90,27 @@ void __fastcall CTemplateDownloader::CopyLocallyUpdateableFile(RTL_SRWLOCK *this
             if ( SHGetKnownFolderPath(&FOLDERID_SearchTemplates, 0x8000u, 0LL, &ppszPath) >= 0 )
             {
               Ptr = this[6].Ptr;
-              memset(pszMore, 0, 24);
+              memset(&pszMore, 0, sizeof(pszMore));
               if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                          pszMore,
+                          &pszMore,
                           L"%s*.dll",
                           Ptr[(_QWORD)i]) >= 0
-                && PathCchCombine(FileName, 0x104uLL, ppszPath, pszMore[0]) >= 0 )
+                && PathCchCombine(FileName, 0x104uLL, ppszPath, (PCWSTR)pszMore.Reserved.Reserved1) >= 0 )
               {
                 memset_0(&FindFileData, 0, sizeof(FindFileData));
                 hFindFile = 0LL;
                 FirstFile = FindFirstFileExW(FileName, FindExInfoBasic, &FindFileData, FindExSearchNameMatch, 0LL, 0);
                 if ( ResultFromWin32Handle(FirstFile, &hFindFile) >= 0 )
                 {
-                  memset(pszStr2, 0, sizeof(pszStr2));
+                  memset(&pszStr2, 0, sizeof(pszStr2));
                   if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                              pszStr2,
+                              &pszStr2,
                               L"%s.dll",
                               a2) >= 0 )
                   {
                     do
                     {
-                      if ( StrCmpICW(FindFileData.cFileName, pszStr2[0]) )
+                      if ( StrCmpICW(FindFileData.cFileName, (LPCWSTR)pszStr2.Reserved.Reserved1) )
                       {
                         if ( PathCchCombine(v29, 0x104uLL, ppszPath, FindFileData.cFileName) >= 0 )
                         {
@@ -128,10 +128,10 @@ void __fastcall CTemplateDownloader::CopyLocallyUpdateableFile(RTL_SRWLOCK *this
                     while ( FindNextFileW(hFindFile, &FindFileData) );
                   }
                   FindClose(hFindFile);
-                  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)pszStr2);
+                  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszStr2);
                 }
               }
-              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)pszMore);
+              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszMore);
             }
             Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&ppszPath);
           }

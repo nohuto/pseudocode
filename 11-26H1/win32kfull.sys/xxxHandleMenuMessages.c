@@ -39,31 +39,31 @@
  *     xxxTranslateMessage
  */
 
-__int64 __fastcall xxxHandleMenuMessages(__int64 a1, __int64 a2, __int64 **a3)
+__int64 __fastcall xxxHandleMenuMessages(tagMSG *a1, __int64 a2, __int64 **a3)
 {
   __int64 *v3; // rax
-  __int64 v4; // rsi
+  void **v4; // rsi
   __int64 v6; // rdx
-  __int64 v9; // r12
-  unsigned int v10; // eax
-  __int64 v11; // rbx
-  unsigned int v12; // eax
+  LPARAM lParam; // r12
+  UINT message; // eax
+  unsigned __int64 wParam_low; // rbx
+  UINT v12; // eax
   __int64 v13; // rcx
-  unsigned int v15; // eax
-  unsigned int v16; // eax
-  unsigned int v17; // eax
-  unsigned int v18; // eax
-  unsigned int v19; // eax
-  unsigned int v20; // eax
-  unsigned int v21; // eax
-  unsigned __int16 v22; // bx
+  UINT v15; // eax
+  UINT v16; // eax
+  UINT v17; // eax
+  UINT v18; // eax
+  UINT v19; // eax
+  UINT v20; // eax
+  UINT v21; // eax
+  unsigned __int16 wParam; // bx
   struct tagTHREADINFO *v23; // rax
   int v24; // eax
   unsigned int v25; // eax
-  unsigned int v26; // eax
-  unsigned int v27; // eax
-  unsigned int v28; // eax
-  unsigned int v29; // eax
+  UINT v26; // eax
+  UINT v27; // eax
+  UINT v28; // eax
+  UINT v29; // eax
   int v30; // eax
   LONG x; // r8d
   __int64 v32; // r12
@@ -71,24 +71,24 @@ __int64 __fastcall xxxHandleMenuMessages(__int64 a1, __int64 a2, __int64 **a3)
   unsigned int v34; // ebx
   bool v35; // zf
   int v36; // edx
-  POINT v37; // r15
+  void **v37; // r15
   LONG v38; // r8d
-  __int64 v39; // rbx
+  _SLIST_HEADER **v39; // rbx
   int v40; // eax
   int v41; // r12d
   __int64 v42; // rdx
-  unsigned int v43; // eax
-  unsigned int v44; // eax
-  unsigned int v45; // eax
-  unsigned int v46; // eax
+  UINT v43; // eax
+  UINT v44; // eax
+  UINT v45; // eax
+  UINT v46; // eax
   __int64 v47; // rcx
   int v48; // ebx
   __int64 v49; // rdx
   int v50; // eax
-  __int64 MenuStateWindow; // rax
+  struct tagWND *MenuStateWindow; // rax
   __int64 v52; // rax
-  __int64 v53; // r15
-  __int64 v54; // rbx
+  unsigned __int64 v53; // r15
+  _SLIST_HEADER **v54; // rbx
   int v55; // eax
   __int64 v56; // rdx
   __int64 v57; // rdx
@@ -96,7 +96,7 @@ __int64 __fastcall xxxHandleMenuMessages(__int64 a1, __int64 a2, __int64 **a3)
   __int64 v59; // rdx
   __int64 v60; // rdx
   int v61; // eax
-  __int64 v62; // rcx
+  _SLIST_HEADER **v62; // rcx
   unsigned int v63; // [rsp+20h] [rbp-40h] BYREF
   RECT rc; // [rsp+28h] [rbp-38h] BYREF
   POINT pt; // [rsp+38h] [rbp-28h] BYREF
@@ -112,15 +112,15 @@ __int64 __fastcall xxxHandleMenuMessages(__int64 a1, __int64 a2, __int64 **a3)
   {
     goto LABEL_10;
   }
-  v9 = *(_QWORD *)(a1 + 24);
-  v10 = *(_DWORD *)(a1 + 8);
-  v11 = *(unsigned int *)(a1 + 16);
-  pt = (POINT)v9;
-  if ( v10 > 0x105 )
+  lParam = a1->lParam;
+  message = a1->message;
+  wParam_low = LODWORD(a1->wParam);
+  pt = (POINT)lParam;
+  if ( message > 0x105 )
   {
-    if ( v10 > 0x203 )
+    if ( message > 0x203 )
     {
-      v18 = v10 - 516;
+      v18 = message - 516;
       if ( !v18 )
       {
         goto LABEL_130;
@@ -134,11 +134,11 @@ __int64 __fastcall xxxHandleMenuMessages(__int64 a1, __int64 a2, __int64 **a3)
           v21 = v20 - 60;
           if ( !v21 || v21 == 4 )
           {
-            v22 = *(_WORD *)(a1 + 16);
+            wParam = a1->wParam;
             v23 = PtiCurrent();
-            if ( (unsigned int)IsPointerPrimary((__int64)v23, v22) )
+            if ( (unsigned int)IsPointerPrimary((__int64)v23, wParam) )
             {
-              if ( !xxxMNFindWindowFromPoint(a3, &v63, v9) )
+              if ( !xxxMNFindWindowFromPoint(a3, &v63, lParam) )
               {
                 xxxMNCancel(a2, 0, 0, 0LL);
               }
@@ -150,14 +150,14 @@ __int64 __fastcall xxxHandleMenuMessages(__int64 a1, __int64 a2, __int64 **a3)
       }
       goto LABEL_114;
     }
-    if ( v10 == 515 )
+    if ( message == 515 )
     {
 LABEL_105:
       *(_DWORD *)(a2 + 20) = -1;
       AdjustMouseCoordinates(*(struct tagWND **)(**a3 + 16), (__int64 *)&pt);
       v52 = xxxMNFindWindowFromPoint(a3, &v63, pt.x);
       v53 = v63;
-      v54 = v52;
+      v54 = (_SLIST_HEADER **)v52;
       if ( v52 || v63 )
       {
         if ( (*(_DWORD *)**a3 & 2) != 0 && v52 == 4294967291LL )
@@ -169,7 +169,7 @@ LABEL_105:
           LOBYTE(v55) = IsMFMWFPWindow(v52);
           if ( v55 )
           {
-            Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)BugCheckParameter3, v54);
+            Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)BugCheckParameter3, (__int64)v54);
             xxxSendMessage(v54, 497LL, v53, 0LL);
             Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v56);
             goto LABEL_37;
@@ -181,7 +181,7 @@ LABEL_105:
       }
       goto LABEL_78;
     }
-    v43 = v10 - 262;
+    v43 = message - 262;
     if ( v43 )
     {
       v44 = v43 - 18;
@@ -207,20 +207,20 @@ LABEL_7:
             v50 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v47, v49) + 21040) + 2168LL);
             rc.left -= v50;
             rc.right += v50;
-            pt.x = (__int16)v9;
-            pt.y = SWORD1(v9);
+            pt.x = (__int16)lParam;
+            pt.y = SWORD1(lParam);
             if ( !PtInRect(&rc, pt) )
             {
-              MenuStateWindow = GetMenuStateWindow((_QWORD *)a2);
+              MenuStateWindow = (struct tagWND *)GetMenuStateWindow((_QWORD *)a2);
               if ( MenuStateWindow )
               {
                 *(_DWORD *)(a2 + 8) |= 0x80u;
-                PostMessage(MenuStateWindow, 500LL, 0LL, 0LL);
+                PostMessage(MenuStateWindow, 0x1F4u, 0LL, 0LL);
               }
             }
           }
         }
-        xxxMNMouseMove(a3, a2, v9);
+        xxxMNMouseMove(a3, a2, lParam);
         goto LABEL_9;
       }
       v46 = v45 - 1;
@@ -236,17 +236,17 @@ LABEL_7:
     }
     goto LABEL_103;
   }
-  if ( v10 == 261 )
+  if ( message == 261 )
   {
-    if ( (_DWORD)v11 == 18 || (_DWORD)v11 == 121 )
+    if ( (_DWORD)wParam_low == 18 || (_DWORD)wParam_low == 121 )
     {
       goto LABEL_37;
     }
     goto LABEL_89;
   }
-  if ( v10 > 0xA5 )
+  if ( message > 0xA5 )
   {
-    v26 = v10 - 166;
+    v26 = message - 166;
     if ( !v26 )
     {
       goto LABEL_47;
@@ -256,25 +256,29 @@ LABEL_7:
     {
 LABEL_34:
       v30 = *(_DWORD *)(a2 + 8);
-      if ( (v30 & 8) != 0 && (_DWORD)v11 != 112 )
+      if ( (v30 & 8) != 0 && (_DWORD)wParam_low != 112 )
       {
-        if ( (v30 & 0x80u) != 0 && (_DWORD)v11 == 27 )
+        if ( (v30 & 0x80u) != 0 && (_DWORD)wParam_low == 27 )
         {
           *(_DWORD *)(a2 + 8) = v30 | 0x2000;
         }
         goto LABEL_37;
       }
       *(_DWORD *)(a2 + 20) = 1;
-      if ( (unsigned int)v11 > 0x25 )
+      if ( (unsigned int)wParam_low > 0x25 )
       {
-        if ( (_DWORD)v11 != 38 && (_DWORD)v11 != 39 && (_DWORD)v11 != 40 && (_DWORD)v11 != 112 && (_DWORD)v11 != 121 )
+        if ( (_DWORD)wParam_low != 38
+          && (_DWORD)wParam_low != 39
+          && (_DWORD)wParam_low != 40
+          && (_DWORD)wParam_low != 112
+          && (_DWORD)wParam_low != 121 )
         {
           goto LABEL_89;
         }
       }
-      else if ( (_DWORD)v11 != 37 && (_DWORD)v11 != 3 )
+      else if ( (_DWORD)wParam_low != 37 && (_DWORD)wParam_low != 3 )
       {
-        if ( (_DWORD)v11 == 9 )
+        if ( (_DWORD)wParam_low == 9 )
         {
           if ( (*(_DWORD *)**a3 & 1) != 0 && !*(_QWORD *)(**a3 + 56) )
           {
@@ -283,7 +287,7 @@ LABEL_78:
             goto LABEL_9;
           }
         }
-        else if ( (_DWORD)v11 == 13 || (_DWORD)v11 == 18 || (_DWORD)v11 == 27 )
+        else if ( (_DWORD)wParam_low == 13 || (_DWORD)wParam_low == 18 || (_DWORD)wParam_low == 27 )
         {
           goto LABEL_84;
         }
@@ -297,12 +301,12 @@ LABEL_89:
 LABEL_84:
       if ( !*(_QWORD *)(**a3 + 56) )
       {
-        xxxMNKeyDown(a3, a2, v11);
+        xxxMNKeyDown(a3, a2, wParam_low);
         goto LABEL_37;
       }
 LABEL_86:
       Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&rc, *(_QWORD *)(**a3 + 56));
-      xxxSendMessage(*(_QWORD *)(**a3 + 56), *(unsigned int *)(a1 + 8), v11, 0LL);
+      xxxSendMessage(*(_SLIST_HEADER ***)(**a3 + 56), a1->message, wParam_low, 0LL);
       Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&rc, v42);
       goto LABEL_37;
     }
@@ -323,19 +327,19 @@ LABEL_86:
 LABEL_103:
     if ( !*(_QWORD *)(**a3 + 56) )
     {
-      xxxMNChar(a3, a2, v11);
+      xxxMNChar(a3, a2, wParam_low);
       goto LABEL_37;
     }
     goto LABEL_86;
   }
-  if ( v10 == 165 )
+  if ( message == 165 )
   {
 LABEL_114:
     if ( (*(_DWORD *)**a3 & 0x40) == 0 )
     {
       if ( (*(_DWORD *)(a2 + 8) & 8) == 0 )
       {
-        if ( *(_DWORD *)(a1 + 8) == 517 && (*(_DWORD *)**a3 & 0x800) == 0 )
+        if ( a1->message == 517 && (*(_DWORD *)**a3 & 0x800) == 0 )
         {
           SmartObjStackRefBase<tagPOPUPMENU>::Init(&rc, 0LL);
           v58 = safe_cast_fnid_to_PMENUWND(*(_QWORD *)(**a3 + 56));
@@ -351,10 +355,10 @@ LABEL_114:
                   *(_QWORD *)(**(_QWORD **)&rc.left + 8LL));
                 if ( *(_QWORD *)(**(_QWORD **)&rc.left + 40LL) )
                 {
-                  v4 = **(_QWORD **)(**(_QWORD **)&rc.left + 40LL);
+                  v4 = **(void ****)(**(_QWORD **)&rc.left + 40LL);
                 }
                 xxxSendMessage(
-                  *(_QWORD *)(**(_QWORD **)&rc.left + 8LL),
+                  *(_SLIST_HEADER ***)(**(_QWORD **)&rc.left + 8LL),
                   290LL,
                   *(unsigned int *)(**(_QWORD **)&rc.left + 80LL),
                   v4);
@@ -371,7 +375,7 @@ LABEL_114:
     }
     goto LABEL_25;
   }
-  v12 = v10 - 160;
+  v12 = message - 160;
   if ( !v12 )
   {
     goto LABEL_7;
@@ -416,7 +420,7 @@ LABEL_38:
         }
         if ( (*(_DWORD *)(a2 + 8) & 0x500) != 0 )
         {
-          *(_DWORD *)(a2 + 76) = ((v11 & 2) != 0) + 1;
+          *(_DWORD *)(a2 + 76) = ((wParam_low & 2) != 0) + 1;
         }
         v34 = v63;
         if ( !v32 && !v63 )
@@ -463,7 +467,7 @@ LABEL_49:
         }
         v36 = 0;
 LABEL_51:
-        xxxMNRemoveMessage(*(_DWORD *)(a1 + 8), v36);
+        xxxMNRemoveMessage(a1->message, v36);
         goto LABEL_37;
       }
       goto LABEL_78;
@@ -490,16 +494,16 @@ LABEL_10:
       }
     }
     AdjustMouseCoordinates(*(struct tagWND **)(**a3 + 16), (__int64 *)&pt);
-    v37 = pt;
+    v37 = (void **)pt;
     v38 = pt.x;
     *(_DWORD *)(a2 + 12) = SLOWORD(pt.x);
-    *(_DWORD *)(a2 + 16) = SHIWORD(v37.x);
-    v39 = xxxMNFindWindowFromPoint(a3, &v63, v38);
-    LOBYTE(v40) = IsMFMWFPWindow(v39);
+    *(_DWORD *)(a2 + 16) = SWORD1(v37);
+    v39 = (_SLIST_HEADER **)xxxMNFindWindowFromPoint(a3, &v63, v38);
+    LOBYTE(v40) = IsMFMWFPWindow((__int64)v39);
     v41 = v40;
     if ( v40 )
     {
-      Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)BugCheckParameter3, v39);
+      Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)BugCheckParameter3, (__int64)v39);
     }
     v6 = v63;
     if ( (*(_DWORD *)**a3 & 2) != 0 )
@@ -508,7 +512,7 @@ LABEL_10:
       {
         goto LABEL_46;
       }
-      if ( v39 == 0xFFFFFFFFLL )
+      if ( v39 == (_SLIST_HEADER **)0xFFFFFFFFLL )
       {
         if ( (*(_DWORD *)**a3 & 4) != 0 && (*(_DWORD *)**a3 & 0x80u) != 0 )
         {
@@ -524,19 +528,19 @@ LABEL_60:
       if ( !v39 && !v63 && (*(_DWORD *)**a3 & 0x200) == 0 )
       {
         Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(&rc, *(_QWORD *)(**a3 + 16));
-        xxxSendMessage(*(_QWORD *)(**a3 + 16), 486LL, 0LL, 0LL);
+        xxxSendMessage(*(_SLIST_HEADER ***)(**a3 + 16), 486LL, 0LL, 0LL);
         Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&rc.left, v57);
         goto LABEL_37;
       }
       *(_DWORD *)**a3 &= ~0x200u;
-      if ( v39 == 0xFFFFFFFFLL )
+      if ( v39 == (_SLIST_HEADER **)0xFFFFFFFFLL )
       {
         goto LABEL_60;
       }
     }
     if ( v41 )
     {
-      ((void (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))xxxSendMessage)(v39, 495LL, (unsigned int)v6, v37);
+      xxxSendMessage(v39, 495LL, (unsigned int)v6, v37);
     }
     else
     {

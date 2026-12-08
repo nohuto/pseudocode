@@ -21,8 +21,8 @@ unsigned __int8 *__fastcall xxxClientLoadMenu(__int64 a1, char **a2)
 {
   __int64 v4; // r9
   unsigned __int8 *v5; // rdi
-  unsigned __int16 v6; // ax
-  __int64 v7; // rbx
+  __int16 v6; // ax
+  unsigned __int8 *v7; // rbx
   int v8; // ebx
   unsigned __int8 *result; // rax
   struct tagTHREADINFO *v10; // rax
@@ -102,7 +102,7 @@ LABEL_6:
   Destination = 0LL;
   RtlCopyFromUser(&Destination, Source, 8uLL);
   v18 = Destination;
-  v7 = HMValidateHandleNoRip(Destination, 2);
+  v7 = (unsigned __int8 *)HMValidateHandleNoRip(Destination, 2);
 LABEL_11:
   if ( v5 != (unsigned __int8 *)v19 && v5 != v20 )
   {
@@ -114,5 +114,5 @@ LABEL_11:
     }
     PopAndFreeAlwaysW32ThreadLock((__int64)&v16, (__int64)v11);
   }
-  return (unsigned __int8 *)v7;
+  return v7;
 }

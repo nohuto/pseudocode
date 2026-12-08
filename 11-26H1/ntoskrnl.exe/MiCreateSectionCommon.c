@@ -50,14 +50,14 @@ __int64 __fastcall MiCreateSectionCommon(
   void *v24; // rsi
   char v25; // al
   char v26; // cl
-  int i; // eax
+  int SessionId; // eax
   struct _FILE_OBJECT *v28; // rbx
   int inserted; // ebx
   int v30; // ecx
   int v31; // r14d
   unsigned __int64 v32; // rax
   __int64 v33; // rsi
-  int SessionId; // [rsp+70h] [rbp-78h]
+  int i; // [rsp+70h] [rbp-78h]
   PVOID Object; // [rsp+78h] [rbp-70h] BYREF
   __int64 v36[2]; // [rsp+80h] [rbp-68h] BYREF
   __int64 v37[11]; // [rsp+90h] [rbp-58h] BYREF
@@ -186,12 +186,10 @@ LABEL_11:
     }
     v41 = v26;
     SessionId = PsGetSessionIdEx(Process);
-    for ( i = MiCreateSection(&Object, a3, v18, a5, a6, v41, (__int64)v24, v13, a7, 0LL, a11, SessionId, (__int64)v37);
-          ;
-          i = MiCreateSection(&Object, a3, v18, a5, a6, v41, (__int64)v24, v13, a7, 0LL, a11, SessionId, (__int64)v37) )
+    for ( i = SessionId; ; SessionId = i )
     {
-      v31 = i;
-      if ( i != -1073741740 )
+      v31 = MiCreateSection(&Object, a3, v18, a5, a6, v41, (__int64)v24, v13, a7, 0LL, a11, SessionId, (__int64)v37);
+      if ( v31 != -1073741740 )
       {
         break;
       }

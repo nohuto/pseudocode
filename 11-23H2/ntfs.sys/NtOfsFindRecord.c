@@ -103,38 +103,40 @@ LABEL_8:
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x2D033Au);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 176) + 8, *(_QWORD *)(a2 + 176), 2949946LL);
+      NtfsRaiseStatusInternal(
+        a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a2 + 176) + 8LL),
+        *(_LIST_ENTRY **)(a2 + 176),
+        2949946LL);
+    }
+    if ( v27[38] == v27[12] )
+    {
+      *(_QWORD *)(v9 + 16) = 0LL;
+      *(_QWORD *)(v9 + 24) = v27[2];
+      v27[2] = 0LL;
+      if ( a6 )
+      {
+        *(_DWORD *)(a6 + 4) = 0;
+      }
     }
     else
     {
-      if ( v27[38] == v27[12] )
+      *(_QWORD *)(v9 + 16) = *(_QWORD *)(v27[38] + 8);
+      *(_QWORD *)(v9 + 24) = *(_QWORD *)v18;
+      *(_QWORD *)v18 = 0LL;
+      if ( a6 )
       {
-        *(_QWORD *)(v9 + 16) = 0LL;
-        *(_QWORD *)(v9 + 24) = v27[2];
-        v27[2] = 0LL;
-        if ( a6 )
-        {
-          *(_DWORD *)(a6 + 4) = 0;
-        }
+        *(_DWORD *)a6 = *(_DWORD *)(a2 + 660);
+        *(_DWORD *)(a6 + 4) = *(_DWORD *)(v18 + 24) - *(_DWORD *)(v18 + 8);
+        *(_QWORD *)(a6 + 8) = *(_QWORD *)(*(_QWORD *)(v18 + 8) + 8LL);
+        *(_QWORD *)(a6 + 16) = *(_QWORD *)(*(_QWORD *)(v18 + 8) + 16LL);
       }
-      else
-      {
-        *(_QWORD *)(v9 + 16) = *(_QWORD *)(v27[38] + 8);
-        *(_QWORD *)(v9 + 24) = *(_QWORD *)v18;
-        *(_QWORD *)v18 = 0LL;
-        if ( a6 )
-        {
-          *(_DWORD *)a6 = *(_DWORD *)(a2 + 660);
-          *(_DWORD *)(a6 + 4) = *(_DWORD *)(v18 + 24) - *(_DWORD *)(v18 + 8);
-          *(_QWORD *)(a6 + 8) = *(_QWORD *)(*(_QWORD *)(v18 + 8) + 8LL);
-          *(_QWORD *)(a6 + 16) = *(_QWORD *)(*(_QWORD *)(v18 + 8) + 16LL);
-        }
-      }
-      *(_QWORD *)(a4 + 8) = v19 + 8;
-      *(_DWORD *)a4 = v19[5];
-      *(_QWORD *)(a4 + 24) = (char *)v19 + *v19;
-      *(_DWORD *)(a4 + 16) = v19[1];
     }
+    *(_QWORD *)(a4 + 8) = v19 + 8;
+    *(_DWORD *)a4 = v19[5];
+    *(_QWORD *)(a4 + 24) = (char *)v19 + *v19;
+    *(_DWORD *)(a4 + 16) = v19[1];
   }
   else
   {

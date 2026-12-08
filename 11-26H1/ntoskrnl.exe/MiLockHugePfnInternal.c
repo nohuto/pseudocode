@@ -42,11 +42,11 @@ __int64 __fastcall MiLockHugePfnInternal(__int64 a1, char a2)
   signed __int32 v7; // edx
   bool v8; // zf
   signed __int32 v9; // eax
-  unsigned int v11; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v11; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = qword_140E2EFC8;
   v3 = (a1 - qword_140E2EFC0) >> 3;
-  v11 = 0;
+  v11.Value = 0;
   v4 = ((unsigned int)v3 >> 5) & 0x1FFFF;
   v5 = v3 & 0x1F;
   v6 = a2 & 1;

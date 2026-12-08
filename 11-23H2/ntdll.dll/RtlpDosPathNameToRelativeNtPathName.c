@@ -28,7 +28,7 @@ __int64 __fastcall RtlpDosPathNameToRelativeNtPathName(
         _UNICODE_STRING *a4,
         _UNICODE_STRING **a5,
         _QWORD *a6,
-        __int64 a7)
+        PRTL_RELATIVE_NAME_U a7)
 {
   _UNICODE_STRING *v9; // rbx
   bool v10; // cc
@@ -60,8 +60,8 @@ __int64 __fastcall RtlpDosPathNameToRelativeNtPathName(
   wchar_t v37; // cx
   unsigned __int16 *v38; // rax
   unsigned __int16 *v39; // r15
-  _WORD *v40; // rcx
-  __int16 v41; // bp
+  wchar_t *v40; // rcx
+  unsigned __int16 v41; // bp
   bool v42[4]; // [rsp+30h] [rbp-2A8h] BYREF
   unsigned int FullPathName_Ustr; // [rsp+34h] [rbp-2A4h]
   int v44; // [rsp+38h] [rbp-2A0h]
@@ -85,7 +85,7 @@ __int64 __fastcall RtlpDosPathNameToRelativeNtPathName(
       v37 = Buffer[1];
       if ( (v37 == 92 || v37 == 63) && Buffer[2] == 63 && Buffer[3] == 92 )
       {
-        return RtlpWin32NtNameToNtPathName(a2, a3, a4, a5, a6, a7);
+        return RtlpWin32NtNameToNtPathName(a2, a3, a4, a5, a6, (__int64)a7);
       }
       LOBYTE(a1) = v44;
     }
@@ -235,10 +235,10 @@ LABEL_19:
       if ( a7 )
       {
         v35 = v49 == 5;
-        *(_DWORD *)a7 = 0;
-        *(_QWORD *)(a7 + 8) = 0LL;
-        *(_QWORD *)(a7 + 16) = 0LL;
-        *(_QWORD *)(a7 + 24) = 0LL;
+        *(_DWORD *)&a7->RelativeName.Length = 0;
+        a7->RelativeName.Buffer = 0LL;
+        a7->ContainingDirectory = 0LL;
+        a7->CurDirRef = 0LL;
         if ( v35 )
         {
           v38 = RtlpReferenceCurrentDirectory(1);
@@ -250,17 +250,17 @@ LABEL_19:
               goto LABEL_70;
             }
             v40 = (wchar_t *)((char *)v9->Buffer + v19->Length + v39[12] - v47);
-            *(_QWORD *)(a7 + 8) = v40;
+            a7->RelativeName.Buffer = v40;
             v41 = v28 - v39[12];
-            *(_WORD *)a7 = v41;
+            a7->RelativeName.Length = v41;
             if ( *v40 == 92 )
             {
               v41 -= 2;
-              *(_WORD *)a7 = v41;
-              *(_QWORD *)(a7 + 8) = v40 + 1;
+              a7->RelativeName.Length = v41;
+              a7->RelativeName.Buffer = v40 + 1;
             }
             v35 = (v44 & 2) == 0;
-            *(_WORD *)(a7 + 2) = v41;
+            a7->RelativeName.MaximumLength = v41;
             if ( v35 )
             {
 LABEL_70:
@@ -272,8 +272,8 @@ LABEL_70:
             }
             else
             {
-              *(_QWORD *)(a7 + 24) = v39;
-              *(_QWORD *)(a7 + 16) = *((_QWORD *)v39 + 1);
+              a7->CurDirRef = (PRTLP_CURDIR_REF)v39;
+              a7->ContainingDirectory = (HANDLE)*((_QWORD *)v39 + 1);
             }
           }
           else

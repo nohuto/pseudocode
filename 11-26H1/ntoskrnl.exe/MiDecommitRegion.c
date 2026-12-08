@@ -24,7 +24,7 @@ __int64 __fastcall MiDecommitRegion(__int64 a1, unsigned __int64 a2)
   __int64 v6; // r10
   __int64 v7; // rsi
   int VadFlags; // ebx
-  int v9; // r10d
+  unsigned __int64 v9; // r10
   unsigned int v10; // eax
   __int64 v11; // r15
   __int64 v12; // rsi
@@ -55,7 +55,7 @@ __int64 __fastcall MiDecommitRegion(__int64 a1, unsigned __int64 a2)
   PteAddress = MiGetPteAddress(v4);
   v7 = ((PteAddress - v6) >> 3) + 1;
   VadFlags = MiReadVadFlags(a1);
-  v10 = MiDecommitPages(v9, v7, 0, (_DWORD)Process, a1, 1, 0LL, (__int64)&v23);
+  v10 = MiDecommitPages(v9, v7, 0LL, Process, (struct _LIST_ENTRY *)a1, 1, 0LL, (__int64)&v23);
   v11 = 0LL;
   v12 = v7 - *((_QWORD *)&v24 + 1);
   v13 = v10;

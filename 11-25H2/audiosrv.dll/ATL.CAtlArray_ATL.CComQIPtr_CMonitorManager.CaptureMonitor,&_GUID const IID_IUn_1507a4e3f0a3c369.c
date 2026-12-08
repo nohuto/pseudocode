@@ -25,7 +25,7 @@ unsigned __int64 __fastcall ATL::CAtlArray<ATL::CComQIPtr<CMonitorManager::Captu
   }
   ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
     (_QWORD *)(*a1 + 8 * v2),
-    a2);
+    (struct IAudioEndpointVolumeCallback *)a2);
   ++a1[1];
   return v2;
 }

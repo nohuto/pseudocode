@@ -49,7 +49,7 @@ void __fastcall KiUpdateCpuTargetByRate(struct _KSCHEDULING_GROUP *a1, unsigned 
   }
   else
   {
-    KiAcquirePrcbLocksForIsolationUnit(KiProcessorBlock[0], 0, &v23);
+    KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)KiProcessorBlock[0], 0, &v23);
     Parent = a1->PerProcessor[0].Parent;
     v5 = Parent->MinQuotaCycleTarget * a1->Policy.Weight / 0x2710;
     v6 = Parent->MaxQuotaCycleTarget * a1->Policy.MaxRate / 0x2710;
@@ -93,7 +93,7 @@ void __fastcall KiUpdateCpuTargetByRate(struct _KSCHEDULING_GROUP *a1, unsigned 
     v10 = (unsigned int)i;
     if ( v9 )
     {
-      KiAcquirePrcbLocksForIsolationUnit(KiProcessorBlock[i], 0, &v23);
+      KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)KiProcessorBlock[i], 0, &v23);
     }
     v11 = a1->PerProcessor[v10].PrcbLockFlags & 0xFFEF | v21;
     a1->PerProcessor[v10].MinQuotaCycleTarget = v5;

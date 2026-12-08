@@ -14,11 +14,11 @@ __int64 __fastcall winrt::impl::call_factory_cast<enum winrt::WindowsUdk::UI::Th
   signed int v1; // eax
   unsigned int v3; // [rsp+20h] [rbp-28h] BYREF
   __int128 v4; // [rsp+28h] [rbp-20h]
-  __int64 (__fastcall *v5)(const struct winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics *); // [rsp+50h] [rbp+8h] BYREF
+  __int64 (__fastcall *v5)(__int64 *); // [rsp+50h] [rbp+8h] BYREF
   signed int v6; // [rsp+58h] [rbp+10h] BYREF
   __int64 *v7; // [rsp+60h] [rbp+18h]
 
-  v5 = (__int64 (__fastcall *)(const struct winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics *))a1;
+  v5 = a1;
   v7 = &qword_1803A1D08;
   _InterlockedIncrement64(&qword_1803A1D08);
   if ( winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::UI::Themes::SystemVisualTheme,winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics> )
@@ -26,7 +26,8 @@ __int64 __fastcall winrt::impl::call_factory_cast<enum winrt::WindowsUdk::UI::Th
     LODWORD(v5) = 0;
     v3 = 0;
     v4 = 0LL;
-    v1 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall **)(const struct winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::UI::Themes::SystemVisualTheme,winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics> + 48LL))(
+    v1 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall **)(__int64 *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::UI::Themes::SystemVisualTheme,winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics>
+                                                                                + 48LL))(
            winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::UI::Themes::SystemVisualTheme,winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics>,
            &v5);
     winrt::check_hresult(&v6, v1, &v3);
@@ -36,9 +37,9 @@ __int64 __fastcall winrt::impl::call_factory_cast<enum winrt::WindowsUdk::UI::Th
   else
   {
     _InterlockedDecrement64(&qword_1803A1D08);
-    v5 = _lambda_95a7ded9384efa6b54b5506927790237_::_lambda_invoker_cdecl_;
+    v5 = (__int64 (__fastcall *)(__int64 *))_lambda_95a7ded9384efa6b54b5506927790237_::_lambda_invoker_cdecl_;
     return winrt::impl::factory_cache_entry<winrt::WindowsUdk::UI::Themes::SystemVisualTheme,winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics>::call<enum winrt::WindowsUdk::UI::Themes::VisualTheme (*)(winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics const &)>(
              0LL,
-             (__int64 (__fastcall **)(__int64 *))&v5);
+             &v5);
   }
 }

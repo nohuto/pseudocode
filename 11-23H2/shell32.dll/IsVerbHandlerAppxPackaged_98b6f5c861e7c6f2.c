@@ -23,14 +23,14 @@ char __fastcall IsVerbHandlerAppxPackaged(struct IAssociationArray *a1, const un
   __int64 v11; // [rsp+30h] [rbp-20h] BYREF
   LPVOID v12; // [rsp+38h] [rbp-18h] BYREF
   LPVOID pv; // [rsp+40h] [rbp-10h] BYREF
-  __int64 v14; // [rsp+48h] [rbp-8h] BYREF
+  struct _GUID var8; // [rsp+48h] [rbp-8h] BYREF
 
   v3 = 0;
   v11 = 0LL;
   pv = 0LL;
   v12 = 0LL;
   v4 = *(int (__fastcall **)(struct IAssociationArray *, __int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a1 + 64LL);
-  v5 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v11, &v14);
+  v5 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v11, &var8);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v5);
   if ( v4(a1, 35651598LL, 0LL, &GUID_d8f6ad5b_b44f_4bcc_88fd_eb3473db7502, v5) >= 0 )
   {

@@ -34,7 +34,7 @@ _QWORD *__fastcall EtwpCoverageFlushWorkItemCallback(__int64 a1)
   v3 = _InterlockedExchangeAdd64((volatile signed __int64 *)&EtwpCoverageLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v3 & 2) != 0 && (v3 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&EtwpCoverageLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EtwpCoverageLock);
   }
   KeAbPostRelease((ULONG_PTR)&EtwpCoverageLock);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

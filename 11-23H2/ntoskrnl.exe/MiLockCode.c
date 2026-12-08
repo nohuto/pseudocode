@@ -54,7 +54,7 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
   char v8; // di
   int v9; // ebp
   int SystemRegionType; // eax
-  char *AnyMultiplexedVm; // r13
+  _KPROCESS *AnyMultiplexedVm; // r13
   __int64 v12; // rsi
   unsigned __int64 v13; // r14
   ULONG_PTR v14; // rbx
@@ -105,7 +105,7 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
   unsigned __int8 v60; // [rsp+31h] [rbp-187h]
   __int64 DriverPage; // [rsp+38h] [rbp-180h]
   __int64 v62; // [rsp+48h] [rbp-170h]
-  char *SessionVm; // [rsp+58h] [rbp-160h]
+  _KPROCESS *SessionVm; // [rsp+58h] [rbp-160h]
   unsigned __int64 v65; // [rsp+60h] [rbp-158h]
   int v66; // [rsp+68h] [rbp-150h]
   char v67; // [rsp+6Ch] [rbp-14Ch]
@@ -147,7 +147,7 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
   {
     v71 = KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[25];
     v9 = 2;
-    SessionVm = (char *)MiGetSessionVm();
+    SessionVm = (_KPROCESS *)MiGetSessionVm();
     v68 = 2;
     AnyMultiplexedVm = SessionVm;
   }
@@ -156,13 +156,13 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
     v71 = 0LL;
     if ( SystemRegionType == 6 )
     {
-      AnyMultiplexedVm = MiGetAnyMultiplexedVm(2);
+      AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(2);
       SessionVm = AnyMultiplexedVm;
     }
     else
     {
-      AnyMultiplexedVm = (char *)&unk_140C69C00;
-      SessionVm = (char *)&unk_140C69C00;
+      AnyMultiplexedVm = (_KPROCESS *)&unk_140C69C00;
+      SessionVm = (_KPROCESS *)&unk_140C69C00;
     }
   }
   v66 = 0;
@@ -193,7 +193,7 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
   v81 = 0LL;
   v82 = 0LL;
   v65 = 0LL;
-  v60 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  v60 = MiLockWorkingSetShared(AnyMultiplexedVm);
   do
   {
     if ( v13 )
@@ -202,7 +202,7 @@ __int64 __fastcall MiLockCode(__int64 a1, unsigned __int64 a2, __int64 a3, char 
       {
         goto LABEL_12;
       }
-      MiFlushTbList(&v77);
+      MiFlushTbList((__int64)&v77);
       MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v13);
     }
     v13 = ((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -241,17 +241,17 @@ LABEL_12:
       v17 = 48 * v16 - 0x220000000000LL;
       if ( (*(_QWORD *)(v17 + 40) & 0x10000000000LL) == 0 && *(__int64 *)(v17 + 8) > 0 )
       {
-        MiFlushTbList(&v77);
+        MiFlushTbList((__int64)&v77);
         AnyMultiplexedVm = SessionVm;
         v51 = MiCopyOnWrite((__int64)((v5 << 25) - v7) >> 16, v5, 0xFFFFFFFFFFFFFFFFuLL, 0);
         if ( v51 < 0 )
         {
           MiUnlockPageTableInternal((__int64)SessionVm, v13);
-          MiUnlockWorkingSetShared(SessionVm, v60);
+          MiUnlockWorkingSetShared((__int64)SessionVm, v60);
           MiCopyOnWriteCheckConditions((__int64)SessionVm, v51);
           v13 = 0LL;
           v65 = 0LL;
-          MiLockWorkingSetShared((__int64)SessionVm);
+          MiLockWorkingSetShared(SessionVm);
         }
         goto LABEL_61;
       }
@@ -262,10 +262,10 @@ LABEL_12:
       }
       if ( v19 < 0 && (!v71 || v67 || v18) && (a4 & 1) != 0 )
       {
-        MiFlushTbList(&v77);
+        MiFlushTbList((__int64)&v77);
         AnyMultiplexedVm = SessionVm;
         MiUnlockPageTableInternal((__int64)SessionVm, v13);
-        MiUnlockWorkingSetShared(SessionVm, v60);
+        MiUnlockWorkingSetShared((__int64)SessionVm, v60);
         v39 = v72;
         if ( v18 )
         {
@@ -276,17 +276,17 @@ LABEL_12:
       }
       if ( (v14 & 0x800) == 0 && (v14 & 0x200) != 0 )
       {
-        MiFlushTbList(&v77);
+        MiFlushTbList((__int64)&v77);
         AnyMultiplexedVm = SessionVm;
         MiUnlockPageTableInternal((__int64)SessionVm, v13);
-        MiUnlockWorkingSetShared(SessionVm, v60);
+        MiUnlockWorkingSetShared((__int64)SessionVm, v60);
         v39 = v72;
         v40 = 1;
 LABEL_121:
         MiMakeDriverPagesPrivate(v73, v5, v39, v40);
         v13 = 0LL;
         v65 = 0LL;
-        MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+        MiLockWorkingSetShared(AnyMultiplexedVm);
         v12 = DriverPage;
 LABEL_61:
         v8 = v59;
@@ -525,7 +525,7 @@ LABEL_88:
         if ( (unsigned int)MiTradeActivePage(v17, 48 * DriverPage - 0x220000000000LL, v15, 0, 2, v66) == 1 )
         {
           *(_QWORD *)(v17 + 16) = ZeroPte;
-          MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(v17 + 16));
+          MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v17 + 16));
           MiReleaseFreshPage(v17);
           v17 = 48 * DriverPage - 0x220000000000LL;
           DriverPage = -1LL;
@@ -572,15 +572,15 @@ LABEL_35:
               {
                 if ( !*(_QWORD *)(v62 + 16264) || v16 < *(_QWORD *)(v62 + 16248) )
                 {
-                  MiFlushTbList(&v77);
+                  MiFlushTbList((__int64)&v77);
                   AnyMultiplexedVm = SessionVm;
                   MiUnlockPageTableInternal((__int64)SessionVm, v65);
-                  MiUnlockWorkingSetShared(SessionVm, v60);
+                  MiUnlockWorkingSetShared((__int64)SessionVm, v60);
                   v13 = 0LL;
                   DriverPage = MiAllocateDriverPage(v62, (*(_DWORD *)(v17 + 16) >> 5) & 0x1F, 0);
                   v65 = 0LL;
                   v12 = DriverPage;
-                  v42 = MiLockWorkingSetShared((__int64)SessionVm);
+                  v42 = MiLockWorkingSetShared(SessionVm);
                   v7 = v74;
                   v60 = v42;
                   goto LABEL_61;
@@ -610,27 +610,27 @@ LABEL_35:
       v29 = (v28 & 0x42) == 0;
       goto LABEL_35;
     }
-    MiFlushTbList(&v77);
+    MiFlushTbList((__int64)&v77);
     MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v13);
-    MiUnlockWorkingSetShared(AnyMultiplexedVm, v60);
-    v41 = MmAccessFault(0LL, (__int64)((v5 << 25) - v7) >> 16);
+    MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v60);
+    v41 = MmAccessFault(0LL, (__int64)((v5 << 25) - v7) >> 16, 0, 0LL);
     if ( v41 < 0 )
     {
       KeBugCheckEx(0x1Au, 0x3000uLL, (__int64)((v5 << 25) - v7) >> 16, v14, v41);
     }
     v13 = 0LL;
     v65 = 0LL;
-    MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+    MiLockWorkingSetShared(AnyMultiplexedVm);
   }
   while ( v5 <= v72 && v8 == 1 );
   if ( v60 != 17 )
   {
-    MiFlushTbList(&v77);
+    MiFlushTbList((__int64)&v77);
     if ( v13 )
     {
       MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v13);
     }
-    MiUnlockWorkingSetShared(AnyMultiplexedVm, v60);
+    MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v60);
   }
   if ( v12 != -1 )
   {

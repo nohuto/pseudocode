@@ -61,7 +61,7 @@ __int64 __fastcall CConnectedSearchShellService::GetCachedResponseIfAvailable(
       v17 = -1LL;
       Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)&v19, v10);
       ActiveSRVImpressionData = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                                  (__int64 *)v9 + 30,
+                                  (RTL_SRWLOCK *)v9 + 30,
                                   &v15);
       Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock((RTL_SRWLOCK **)&v19);
       if ( ActiveSRVImpressionData >= 0

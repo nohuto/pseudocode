@@ -55,75 +55,63 @@ __int64 __fastcall CMouseProcessor::ForwardInputToISM(
   __int128 v29; // xmm1
   __int64 v30; // rdx
   __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  __int64 v35; // r8
-  __int64 v36; // rdi
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // rbx
+  __int64 v32; // rdx
+  __int64 v33; // rcx
+  __int64 v34; // rdi
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  __int64 v37; // rbx
+  __int64 v38; // rdx
+  __int64 v39; // rcx
+  __int64 v40; // rdi
   __int64 v41; // rdx
   __int64 v42; // rcx
-  __int64 v43; // r8
-  __int64 v44; // rdi
-  __int64 v45; // rdx
-  __int64 v46; // rcx
-  __int64 v47; // r8
-  __int64 v48; // rbx
+  __int64 v43; // rbx
+  __int64 v44; // rdx
+  __int64 v45; // rcx
+  __int64 v46; // rax
+  __int64 v47; // rdx
+  __int64 v48; // rcx
   __int64 v49; // rdx
   __int64 v50; // rcx
-  __int64 v51; // r8
-  __int64 v52; // rax
+  int v51; // eax
+  struct tagTHREADINFO *ThreadInfo; // rax
   __int64 v53; // rdx
   __int64 v54; // rcx
-  __int64 v55; // r8
+  __int64 v55; // rbx
   __int64 v56; // rdx
   __int64 v57; // rcx
-  __int64 v58; // r8
-  int v59; // eax
-  struct tagTHREADINFO *ThreadInfo; // rax
-  __int64 v61; // rdx
-  __int64 v62; // rcx
-  __int64 v63; // r8
-  __int64 v64; // rbx
-  __int64 v65; // rdx
-  __int64 v66; // rcx
-  __int64 v67; // r8
-  int v68; // edi
-  __int64 v69; // rbx
-  __int64 v70; // rcx
-  int (*v71)(void); // rax
-  __int64 v72; // rcx
-  void (__fastcall *v73)(__int64); // rax
-  char v74; // bl
+  int v58; // edi
+  __int64 v59; // rbx
+  int (*v60)(void); // rax
+  void (__fastcall *v61)(__int64); // rax
+  char v62; // bl
   __int64 UserSessionState; // rax
-  struct CMouseProcessor::InputDeliveryContext *v76; // [rsp+48h] [rbp-B8h] BYREF
-  PERESOURCE *v77; // [rsp+50h] [rbp-B0h]
-  __int64 v78; // [rsp+58h] [rbp-A8h]
-  __int64 *v79; // [rsp+60h] [rbp-A0h]
-  __int128 v80; // [rsp+70h] [rbp-90h] BYREF
-  __int128 v81; // [rsp+80h] [rbp-80h] BYREF
-  _BYTE v82[16]; // [rsp+90h] [rbp-70h] BYREF
-  PERESOURCE *v83[8]; // [rsp+A0h] [rbp-60h] BYREF
-  _OWORD v84[45]; // [rsp+E0h] [rbp-20h] BYREF
-  _QWORD v85[38]; // [rsp+3B0h] [rbp+2B0h] BYREF
+  struct CMouseProcessor::InputDeliveryContext *v64; // [rsp+48h] [rbp-B8h] BYREF
+  PERESOURCE *v65; // [rsp+50h] [rbp-B0h]
+  __int64 v66; // [rsp+58h] [rbp-A8h]
+  __int64 *v67; // [rsp+60h] [rbp-A0h]
+  __int128 v68; // [rsp+70h] [rbp-90h] BYREF
+  __int128 v69; // [rsp+80h] [rbp-80h] BYREF
+  _BYTE v70[16]; // [rsp+90h] [rbp-70h] BYREF
+  PERESOURCE *v71[8]; // [rsp+A0h] [rbp-60h] BYREF
+  _OWORD v72[45]; // [rsp+E0h] [rbp-20h] BYREF
+  _QWORD v73[38]; // [rsp+3B0h] [rbp+2B0h] BYREF
 
   v8 = 1;
   v9 = *(_DWORD *)(a2 + 4);
-  v76 = a4;
-  v78 = a1;
-  v79 = a5;
+  v64 = a4;
+  v66 = a1;
+  v67 = a5;
   v13 = v9 == 2 || v9 == 3;
   v14 = v9 == 1 || v9 == 4;
   if ( !v13 && !v14 )
   {
     return 1LL;
   }
-  memset(v85, 0, sizeof(v85));
+  memset(v73, 0, sizeof(v73));
   v16 = *((_QWORD *)a3 + 1);
-  v85[0] = *(_QWORD *)(v16 + 8);
+  v73[0] = *(_QWORD *)(v16 + 8);
   *((_QWORD *)&v17 + 1) = *(_QWORD *)(v16 + 88);
   if ( !*((_QWORD *)&v17 + 1) )
   {
@@ -131,7 +119,7 @@ __int64 __fastcall CMouseProcessor::ForwardInputToISM(
         * (unsigned __int128)(SharedUserData.TickCountQuad << 8);
   }
   *(_QWORD *)&v17 = *((_QWORD *)a3 + 1);
-  v85[4] = *((_QWORD *)&v17 + 1);
+  v73[4] = *((_QWORD *)&v17 + 1);
   *(_QWORD *)&v17 = *(_QWORD *)(v17 + 96);
   if ( !(_QWORD)v17 )
   {
@@ -139,7 +127,7 @@ __int64 __fastcall CMouseProcessor::ForwardInputToISM(
   }
   v18 = *((_DWORD *)a3 + 4) == 3;
   v19 = *((_QWORD *)a3 + 1);
-  v85[5] = v17;
+  v73[5] = v17;
   if ( v18 )
   {
     v20 = *(_DWORD *)(a1 + 4172);
@@ -148,108 +136,108 @@ __int64 __fastcall CMouseProcessor::ForwardInputToISM(
   {
     v20 = *(_DWORD *)(a1 + 4168);
   }
-  HIDWORD(v85[37]) = v20;
-  LOWORD(v85[1]) = *(_WORD *)(v19 + 24);
-  WORD1(v85[1]) = *(_WORD *)(v19 + 36);
-  LODWORD(v85[2]) = *(_DWORD *)(v19 + 32);
-  HIDWORD(v85[3]) = *(_DWORD *)(v19 + 40);
-  (*(void (__fastcall **)(const struct CMouseProcessor::CMouseEvent *, _QWORD *))(*(_QWORD *)a3 + 24LL))(a3, &v85[1]);
-  v85[7] = *a5;
-  v80 = *(_OWORD *)RIMGetVirtualDesktopPhysicalSize((__int64)v82, v21, v22);
-  v81 = *InputConfig::Mouse::GetUnionRegion(v84, v23, v24);
-  ConvertPointCoordinates(v85[7], &v81, (int *)&v80, &v85[8]);
+  HIDWORD(v73[37]) = v20;
+  LOWORD(v73[1]) = *(_WORD *)(v19 + 24);
+  WORD1(v73[1]) = *(_WORD *)(v19 + 36);
+  LODWORD(v73[2]) = *(_DWORD *)(v19 + 32);
+  HIDWORD(v73[3]) = *(_DWORD *)(v19 + 40);
+  (*(void (__fastcall **)(const struct CMouseProcessor::CMouseEvent *, _QWORD *))(*(_QWORD *)a3 + 24LL))(a3, &v73[1]);
+  v73[7] = *a5;
+  v68 = *(_OWORD *)RIMGetVirtualDesktopPhysicalSize((__int64)v70, v21, v22);
+  v69 = *InputConfig::Mouse::GetUnionRegion(v72, v23, v24);
+  ConvertPointCoordinates(v73[7], &v69, (int *)&v68, &v73[8]);
   v25 = *(_OWORD *)(a2 + 16);
-  *(_OWORD *)&v85[9] = *(_OWORD *)a2;
-  LODWORD(v85[23]) = a6;
-  *(_OWORD *)&v85[13] = *(_OWORD *)(a2 + 32);
-  LODWORD(v85[24]) = a7;
+  *(_OWORD *)&v73[9] = *(_OWORD *)a2;
+  LODWORD(v73[23]) = a6;
+  *(_OWORD *)&v73[13] = *(_OWORD *)(a2 + 32);
+  LODWORD(v73[24]) = a7;
   v26 = *(_OWORD *)(a2 + 64);
-  *(_OWORD *)&v85[11] = v25;
+  *(_OWORD *)&v73[11] = v25;
   v27 = *(_OWORD *)(a2 + 48);
-  *(_OWORD *)&v85[17] = v26;
+  *(_OWORD *)&v73[17] = v26;
   v28 = *(_OWORD *)(a2 + 96);
-  *(_OWORD *)&v85[15] = v27;
+  *(_OWORD *)&v73[15] = v27;
   v29 = *(_OWORD *)(a2 + 80);
-  *(_OWORD *)&v85[21] = v28;
-  *(_OWORD *)&v85[19] = v29;
-  v36 = a8 | 1;
-  if ( (*(_BYTE *)(W32GetUserSessionState(v31, v30, v32) + 15344) & 4) == 0 )
+  *(_OWORD *)&v73[21] = v28;
+  *(_OWORD *)&v73[19] = v29;
+  v34 = a8 | 1;
+  if ( (*(_BYTE *)(W32GetUserSessionState(v31, v30) + 15344) & 4) == 0 )
   {
-    v36 = a8;
+    v34 = a8;
   }
-  v40 = v36 | 2;
-  if ( (*(_BYTE *)(W32GetUserSessionState(v34, v33, v35) + 15344) & 0x10) == 0 )
+  v37 = v34 | 2;
+  if ( (*(_BYTE *)(W32GetUserSessionState(v33, v32) + 15344) & 0x10) == 0 )
   {
-    v40 = v36;
+    v37 = v34;
   }
-  v44 = v40 | 0x10;
-  if ( (*(_BYTE *)(W32GetUserSessionState(v38, v37, v39) + 15345) & 1) == 0 )
+  v40 = v37 | 0x10;
+  if ( (*(_BYTE *)(W32GetUserSessionState(v36, v35) + 15345) & 1) == 0 )
   {
-    v44 = v40;
+    v40 = v37;
   }
-  v48 = v44 | 0x20;
-  if ( (*(_BYTE *)(W32GetUserSessionState(v42, v41, v43) + 15345) & 4) == 0 )
+  v43 = v40 | 0x20;
+  if ( (*(_BYTE *)(W32GetUserSessionState(v39, v38) + 15345) & 4) == 0 )
   {
-    v48 = v44;
+    v43 = v40;
   }
-  LOBYTE(v50) = *(_BYTE *)(W32GetUserSessionState(v46, v45, v47) + 15345);
-  v52 = v48 | 0x40;
-  v85[19] = 0LL;
-  if ( (v50 & 0x10) == 0 )
+  LOBYTE(v45) = *(_BYTE *)(W32GetUserSessionState(v42, v41) + 15345);
+  v46 = v43 | 0x40;
+  v73[19] = 0LL;
+  if ( (v45 & 0x10) == 0 )
   {
-    v52 = v48;
+    v46 = v43;
   }
-  v85[25] = v52;
-  if ( (*(_BYTE *)(W32GetUserSessionState(v50, v49, v51) + 15348) & 4) != 0 )
+  v73[25] = v46;
+  if ( (*(_BYTE *)(W32GetUserSessionState(v45, v44) + 15348) & 4) != 0 )
   {
-    LODWORD(v85[35]) |= 8u;
+    LODWORD(v73[35]) |= 8u;
   }
-  if ( (*(_BYTE *)(W32GetUserSessionState(v54, v53, v55) + 15348) & 1) != 0 )
+  if ( (*(_BYTE *)(W32GetUserSessionState(v48, v47) + 15348) & 1) != 0 )
   {
-    LODWORD(v85[35]) |= 4u;
+    LODWORD(v73[35]) |= 4u;
   }
-  v59 = *((_DWORD *)a3 + 4);
-  if ( v59 == 1 )
+  v51 = *((_DWORD *)a3 + 4);
+  if ( v51 == 1 )
   {
     if ( *(_DWORD *)(*((_QWORD *)a3 + 1) + 192LL) == 1 )
     {
-      LODWORD(v85[34]) |= 1u;
+      LODWORD(v73[34]) |= 1u;
     }
   }
-  else if ( v59 == 3 )
+  else if ( v51 == 3 )
   {
-    v64 = *(_QWORD *)(W32GetUserSessionState(v57, v56, v58) + 17760);
+    v55 = *(_QWORD *)(W32GetUserSessionState(v50, v49) + 17760);
     CInpLockGuardExclusiveIfNeeded::CInpLockGuardExclusiveIfNeeded(
-      (CInpLockGuardExclusiveIfNeeded *)v83,
-      (PERESOURCE *)(v64 + 8),
+      (CInpLockGuardExclusiveIfNeeded *)v71,
+      (PERESOURCE *)(v55 + 8),
       0LL);
-    v68 = (*(_DWORD *)v64)++;
-    if ( v68 == -1 )
+    v58 = (*(_DWORD *)v55)++;
+    if ( v58 == -1 )
     {
-      *(_DWORD *)v64 = 1;
-      v69 = *(_QWORD *)(W32GetUserSessionState(v66, v65, v67) + 20312);
-      v71 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v70) + 48) + 5536LL);
-      if ( v71 )
+      *(_DWORD *)v55 = 1;
+      v59 = *(_QWORD *)(W32GetUserSessionState(v57, v56) + 20312);
+      v60 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 5536LL);
+      if ( v60 )
       {
-        if ( v71() >= 0 )
+        if ( v60() >= 0 )
         {
-          v73 = *(void (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v72) + 48) + 5544LL);
-          if ( v73 )
+          v61 = *(void (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48) + 5544LL);
+          if ( v61 )
           {
-            v73(v69);
+            v61(v59);
           }
         }
       }
     }
-    CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v83);
-    HIDWORD(v85[34]) = v68;
+    CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v71);
+    HIDWORD(v73[34]) = v58;
   }
   ThreadInfo = CInputDest::GetThreadInfo((CInputDest *)a2);
   if ( ThreadInfo )
   {
-    HIDWORD(v85[23]) = IsMiPActive((__int64)ThreadInfo, 0LL);
+    HIDWORD(v73[23]) = IsMiPActive((__int64)ThreadInfo, 0LL);
   }
-  ApiSetEditionGetInputTransform(a2, (__int64)&v85[26]);
+  ApiSetEditionGetInputTransform(a2, (__int64)&v73[26]);
   if ( v9 != 2 )
   {
     goto LABEL_35;
@@ -259,24 +247,24 @@ __int64 __fastcall CMouseProcessor::ForwardInputToISM(
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 10241);
   }
   if ( CMouseProcessor::BufferedMouseInputList::AddInputToList(
-         (CMouseProcessor::BufferedMouseInputList *)(v78 + 4552),
+         (CMouseProcessor::BufferedMouseInputList *)(v66 + 4552),
          a3,
          (struct CInputDest *)a2,
-         v76,
-         &v85[6]) )
+         v64,
+         &v73[6]) )
   {
 LABEL_35:
-    v76 = 0LL;
-    v77 = (PERESOURCE *)(W32GetUserSessionState(v62, v61, v63) + 19832);
-    ExEnterCriticalRegionAndAcquireResourceShared(*v77);
-    InputConfig::Mouse::RegionFromPoint(*v79, &v76, 0LL);
-    if ( v76 )
+    v64 = 0LL;
+    v65 = (PERESOURCE *)(W32GetUserSessionState(v54, v53) + 19832);
+    ExEnterCriticalRegionAndAcquireResourceShared(*v65);
+    InputConfig::Mouse::RegionFromPoint(*v67, &v64, 0LL);
+    if ( v64 )
     {
-      *(_OWORD *)((char *)&v85[35] + 4) = *(_OWORD *)v76;
+      *(_OWORD *)((char *)&v73[35] + 4) = *(_OWORD *)v64;
     }
-    ExReleaseResourceAndLeaveCriticalRegion(*v77);
-    InputTraceLogging::Mouse::SendToUserMode((__int64)v85, (CInputDest *)a2, v9);
-    SendMessageTo(15LL, v85, 304LL);
+    ExReleaseResourceAndLeaveCriticalRegion(*v65);
+    InputTraceLogging::Mouse::SendToUserMode((__int64)v73, (CInputDest *)a2, v9);
+    SendMessageTo(15LL, v73, 304LL);
     if ( v9 == 2 )
     {
       if ( *(_DWORD *)a2 )
@@ -294,14 +282,14 @@ LABEL_35:
     {
       v8 = 0;
     }
-    v74 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    v62 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v8 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v61, v63);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v53);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v8,
-        v74,
+        v62,
         *(void **)(UserSessionState + 70512),
         2u,
         6u,

@@ -69,7 +69,7 @@ __int64 __fastcall InterfaceProfileKnobCollection::Open(PDRIVER_OBJECT **this, A
   *((_BYTE *)v3 + 16) = 0;
   v7 = v3 + 2;
   v35 = (__int64)this[3] + 12;
-  netsetupBuildObjectPath(2LL, (int *)v35, 0, 1, v39);
+  netsetupBuildObjectPath(2LL, (struct _GUID *)v35, 0, 1, v39);
   v8 = v39;
   v9 = 0x7FFFLL;
   v34 = 0LL;
@@ -111,7 +111,7 @@ __int64 __fastcall InterfaceProfileKnobCollection::Open(PDRIVER_OBJECT **this, A
   }
   if ( v12 == -1073741772 )
   {
-    netsetupBuildObjectPath(2LL, (int *)v35, 1, 1, v39);
+    netsetupBuildObjectPath(2LL, (struct _GUID *)v35, 1, 1, v39);
     v12 = KRegKey::Open((KRegKey *)&Handle, 1u, v39, 0LL);
   }
   if ( v12 < 0 )

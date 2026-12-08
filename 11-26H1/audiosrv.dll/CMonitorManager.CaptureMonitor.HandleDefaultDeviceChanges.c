@@ -25,7 +25,7 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::HandleDefaultDeviceChanges(C
   __int64 v7; // rbx
   int (__fastcall *v8)(__int64, __int64 *); // rdi
   _QWORD *v9; // rcx
-  _QWORD *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned __int16 v11; // dx
   __int64 v13; // [rsp+70h] [rbp+38h] BYREF
   __int64 v14; // [rsp+78h] [rbp+40h] BYREF
@@ -100,9 +100,9 @@ LABEL_13:
             if ( v2 < 0 )
             {
               v10 = WPP_GLOBAL_Control;
-              if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+                && WPP_GLOBAL_Control->Level >= 2u )
               {
                 v11 = 65;
                 goto LABEL_24;
@@ -113,13 +113,13 @@ LABEL_13:
         else
         {
           v10 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v11 = 64;
 LABEL_24:
-            WPP_SF_d(v10[2], v11, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v2);
+            WPP_SF_d(v10->Logger, v11, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v2);
           }
         }
       }

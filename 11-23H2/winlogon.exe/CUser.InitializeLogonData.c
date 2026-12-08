@@ -34,7 +34,7 @@ __int64 __fastcall CUser::InitializeLogonData(
   HANDLE v21; // rax
   void *v22; // rax
   void *v23; // rdi
-  CUser *v24; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v24; // rcx
   unsigned __int16 v25; // dx
   ULONG dwBytes[3]; // [rsp+34h] [rbp-34h] BYREF
 
@@ -48,11 +48,11 @@ __int64 __fastcall CUser::InitializeLogonData(
     if ( !v11 )
     {
       IsAdminFlag = 14;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
       }
       goto LABEL_44;
     }
@@ -61,9 +61,9 @@ __int64 __fastcall CUser::InitializeLogonData(
     {
       IsAdminFlag = RtlNtStatusToDosError(v13);
       v24 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v25 = 18;
         goto LABEL_19;
@@ -90,9 +90,9 @@ __int64 __fastcall CUser::InitializeLogonData(
       if ( IsAdminFlag )
       {
         v24 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v25 = 19;
           goto LABEL_19;
@@ -103,9 +103,9 @@ __int64 __fastcall CUser::InitializeLogonData(
       if ( IsAdminFlag )
       {
         v24 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v25 = 20;
           goto LABEL_19;
@@ -142,13 +142,13 @@ LABEL_35:
       if ( IsAdminFlag )
       {
         v24 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v25 = 21;
 LABEL_19:
-          WPP_SF_D(*((_QWORD *)v24 + 2), v25, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, IsAdminFlag);
+          WPP_SF_D(v24->Logger, v25, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, IsAdminFlag);
         }
       }
     }
@@ -164,9 +164,9 @@ LABEL_19:
       IsAdminFlag = RtlNtStatusToDosError(InformationToken);
     }
     v24 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v25 = 16;
       goto LABEL_19;

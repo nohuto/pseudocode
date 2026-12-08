@@ -32,7 +32,7 @@ __int64 __fastcall NtfsFlushDiskCache(_FILE_OBJECT *a1)
     CurrentStackLocation[-1].DeviceObject = SecurityDescriptor;
     KeInitializeEvent(&Event, NotificationEvent, 0);
     v6 = v4->Tail.Overlay.CurrentStackLocation;
-    v6[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsDsmMapOrAllocationCompletionRoutine;
+    v6[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsDsmMapOrAllocationCompletionRoutine;
     v6[-1].Context = &Event;
     v6[-1].Control = -32;
     --v4->CurrentLocation;

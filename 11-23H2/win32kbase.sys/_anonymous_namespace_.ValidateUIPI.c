@@ -19,7 +19,7 @@ char __fastcall anonymous_namespace_::ValidateUIPI(__int64 a1, _DWORD *a2)
 {
   __int64 PtiFromInputDest; // rax
   __int64 v4; // rdi
-  bool v6; // si
+  char v6; // si
   char v7; // bl
   __int64 v8; // [rsp+60h] [rbp+8h] BYREF
   int v9; // [rsp+68h] [rbp+10h]

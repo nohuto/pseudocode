@@ -6,34 +6,34 @@
  *     ViDdiBuildWmiRegInfoData
  */
 
-__int64 __fastcall ViDdiDispatchWmiRegInfoEx(__int64 a1, __int64 a2)
+__int64 __fastcall ViDdiDispatchWmiRegInfoEx(__int64 a1, IRP *a2)
 {
-  __int64 v2; // rbx
-  unsigned int *v4; // r14
-  unsigned int v5; // ebp
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // rbx
+  _DWORD *p_NamedPipeType; // r14
+  unsigned int LowPart; // ebp
   unsigned int v6; // eax
-  __int64 v7; // rsi
+  ULONG_PTR v7; // rsi
   __int64 result; // rax
 
-  v2 = *(_QWORD *)(a2 + 184);
-  if ( *(_QWORD *)(v2 + 8) == a1 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->Parameters.WMI.ProviderId == a1 )
   {
-    v4 = *(unsigned int **)(v2 + 32);
-    v5 = *(_DWORD *)(v2 + 24);
-    v6 = ViDdiBuildWmiRegInfoData(*(_DWORD *)(v2 + 16), 0LL);
+    p_NamedPipeType = &CurrentStackLocation->Parameters.CreatePipe.Parameters->NamedPipeType;
+    LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
+    v6 = ViDdiBuildWmiRegInfoData(CurrentStackLocation->Parameters.Create.Options, 0LL);
     v7 = v6;
-    if ( v6 <= v5 )
+    if ( v6 <= LowPart )
     {
-      ViDdiBuildWmiRegInfoData(*(_DWORD *)(v2 + 16), (__int64)v4);
+      ViDdiBuildWmiRegInfoData(CurrentStackLocation->Parameters.Create.Options, (__int64)p_NamedPipeType);
       result = 0LL;
-      *(_QWORD *)(a2 + 56) = v7;
+      a2->IoStatus.Information = v7;
       return result;
     }
-    if ( v5 >= 4 )
+    if ( LowPart >= 4 )
     {
-      *v4 = v6;
+      *p_NamedPipeType = v6;
       result = 3221225507LL;
-      *(_QWORD *)(a2 + 56) = 4LL;
+      a2->IoStatus.Information = 4LL;
       return result;
     }
   }

@@ -31,7 +31,7 @@ __int64 __fastcall ndisMPowerPolicy(
   _NDIS_DEVICE_POWER_STATE MinMagicPacketWakeUp; // r14d
   __int64 v6; // rdi
   unsigned int v7; // r12d
-  enum _DEVICE_POWER_STATE v9; // r15d
+  signed __int32 v9; // r15d
   GUID *v12; // rdx
   __int64 EnabledWoLPacketPatterns; // rcx
   _UNKNOWN **v14; // r8
@@ -52,7 +52,7 @@ __int64 __fastcall ndisMPowerPolicy(
   v6 = a2;
   v7 = 0;
   memset(v27, 0, 20);
-  v9 = PowerDeviceD3;
+  v9 = 4;
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     WPP_RECORDER_SF_qL(
@@ -382,19 +382,19 @@ LABEL_86:
           }
           if ( (*((_DWORD *)&a1->DeviceCaps + 1) & 0x1002) == 0x1002 )
           {
-            v9 = PowerDeviceD2;
+            v9 = 3;
             goto LABEL_81;
           }
         }
         if ( (*((_DWORD *)&a1->DeviceCaps + 1) & 0x801) == 0x801 )
         {
-          v9 = PowerDeviceD1;
+          v9 = 2;
           goto LABEL_81;
         }
       }
       if ( (*((_DWORD *)&a1->DeviceCaps + 1) & 0x400) != 0 )
       {
-        v9 = PowerDeviceD0;
+        v9 = 1;
         goto LABEL_81;
       }
 LABEL_87:

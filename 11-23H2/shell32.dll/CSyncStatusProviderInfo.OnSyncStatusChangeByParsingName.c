@@ -18,7 +18,7 @@ __int64 __fastcall CSyncStatusProviderInfo::OnSyncStatusChangeByParsingName(
   __int64 *v8; // rbx
   HRESULT v9; // ebx
   __int64 v11; // [rsp+30h] [rbp-38h] BYREF
-  _QWORD v12[6]; // [rsp+38h] [rbp-30h] BYREF
+  struct _GUID v12[3]; // [rsp+38h] [rbp-30h] BYREF
 
   v11 = 0LL;
   v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v11, v12);

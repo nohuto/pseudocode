@@ -19,7 +19,7 @@ __int64 __fastcall CCallbackPropertyBag::Release(CCallbackPropertyBag *this)
   if ( !v2 && this )
   {
     *(_QWORD *)this = &CCallbackPropertyBag::`vftable';
-    SafeRelease<IViewSettings>((__int64 *)this + 4);
+    SafeRelease<IViewSettings>((IUnknown *)this + 4);
     operator delete(this, (const struct std::nothrow_t *)0x28);
   }
   return v2;

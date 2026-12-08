@@ -35,7 +35,7 @@ void __fastcall TxfLogOldStreamData(
   BOOLEAN v20; // r13
   char v21; // r12
   __int64 *v22; // r15
-  __int64 v23; // rdi
+  PVOID v23; // rdi
   unsigned __int64 v24; // rcx
   unsigned int v25; // eax
   __int64 v26; // r13
@@ -65,7 +65,7 @@ void __fastcall TxfLogOldStreamData(
   __int64 v50; // [rsp+B0h] [rbp-48h]
   __int64 v51; // [rsp+B8h] [rbp-40h]
   PFILE_OBJECT FileObject; // [rsp+108h] [rbp+10h]
-  LARGE_INTEGER *FileOffset; // [rsp+118h] [rbp+20h]
+  PLARGE_INTEGER FileOffset; // [rsp+118h] [rbp+20h]
 
   FileOffset = a4;
   FileObject = (PFILE_OBJECT)a2;
@@ -87,7 +87,7 @@ void __fastcall TxfLogOldStreamData(
   v40 = 0;
   v22 = (__int64 *)(v50 + 280);
   VirtualAddress[1] = (PVOID)(v50 + 280);
-  v23 = (__int64)Buffer;
+  v23 = Buffer;
   if ( !Buffer && !a7 )
   {
     return;
@@ -100,32 +100,32 @@ void __fastcall TxfLogOldStreamData(
   }
   if ( v23 )
   {
-    *(CLFS_LSN *)(v23 + 16) = CLFS_LSN_INVALID_EXT;
-    *(_BYTE *)(v23 + 30) = 0;
+    *((CLFS_LSN *)v23 + 2) = CLFS_LSN_INVALID_EXT;
+    *((_BYTE *)v23 + 30) = 0;
     *(_QWORD *)v23 = (unsigned __int64)a4->QuadPart >> 12;
-    *(_DWORD *)(v23 + 24) = Length >> 12;
-    *(_QWORD *)(v23 + 8) = (unsigned int)((unsigned __int64)a5->QuadPart >> 12);
-    *(_WORD *)(v23 + 28) = a14;
+    *((_DWORD *)v23 + 6) = Length >> 12;
+    *((_QWORD *)v23 + 1) = (unsigned int)((unsigned __int64)a5->QuadPart >> 12);
+    *((_WORD *)v23 + 14) = a14;
     v24 = *(_QWORD *)(a3 + 96);
     if ( a4->QuadPart + (unsigned __int64)Length <= v24 )
     {
-      *(_DWORD *)(v23 + 32) = Length;
+      *((_DWORD *)v23 + 8) = Length;
     }
     else
     {
-      *(_DWORD *)(v23 + 32) = v24 - a4->QuadPart;
+      *((_DWORD *)v23 + 8) = v24 - a4->QuadPart;
     }
     ExAcquireFastMutex(*(PFAST_MUTEX *)(a3 + 256));
     v41 = 1;
-    v25 = *(_DWORD *)(v23 + 24);
+    v25 = *((_DWORD *)v23 + 6);
     if ( a12 )
     {
-      *(_BYTE *)(v23 + 30) |= 2u;
-      inserted = RtlInsertElementGenericTableAvl((PRTL_AVL_TABLE)(a3 + 152), (PVOID)v23, 16 * v25 + 36, &NewElement);
+      *((_BYTE *)v23 + 30) |= 2u;
+      inserted = RtlInsertElementGenericTableAvl((PRTL_AVL_TABLE)(a3 + 152), v23, 16 * v25 + 36, &NewElement);
     }
     else
     {
-      v45 = TxfInsertNewTopsRange(*(_QWORD *)(v50 + 16), a3, *(_QWORD *)(v23 + 8), v25, 0LL, &v40);
+      v45 = TxfInsertNewTopsRange(*(_QWORD *)(v50 + 16), a3, *((_QWORD *)v23 + 1), v25, 0LL, &v40);
     }
     ExReleaseFastMutex(*(PFAST_MUTEX *)(a3 + 256));
     v41 = 0;
@@ -173,16 +173,16 @@ void __fastcall TxfLogOldStreamData(
     v29 = 0LL;
     for ( j = 0LL; (unsigned int)j < Length; j = (unsigned int)(j + 512) )
     {
-      *(_WORD *)(v23 + 2 * v29 + 36) = *(_WORD *)((char *)VirtualAddress[0] + j);
-      *(_WORD *)((char *)VirtualAddress[0] + j) = *(_WORD *)(v23 + 28);
+      *((_WORD *)v23 + v29 + 18) = *(_WORD *)((char *)VirtualAddress[0] + j);
+      *(_WORD *)((char *)VirtualAddress[0] + j) = *((_WORD *)v23 + 14);
       v29 = (unsigned int)(v29 + 1);
     }
     v21 = 1;
   }
-  TxfDoWriteFileLogging(a1, a3, *((_QWORD **)FileObject->FsContext + 22), a7, a8, a9, v23, a11, a13);
+  TxfDoWriteFileLogging(a1, a3, *((_QWORD **)FileObject->FsContext + 22), a7, a8, a9, (__int64)v23, a11, a13);
   if ( v23 )
   {
-    if ( ClfsLsnInvalid((const CLFS_LSN *)(v23 + 16)) )
+    if ( ClfsLsnInvalid((const CLFS_LSN *)v23 + 2) )
     {
       if ( v21 )
       {
@@ -238,12 +238,12 @@ void __fastcall TxfLogOldStreamData(
         goto LABEL_60;
       }
       ExAcquireFastMutex(*(PFAST_MUTEX *)(a3 + 256));
-      v32[2] = *(_QWORD *)(v23 + 16);
+      v32[2] = *((_QWORD *)v23 + 2);
       *((_BYTE *)v32 + 30) |= 1u;
       v33 = 0LL;
       for ( ii = 0; ii < Length; ii += 512 )
       {
-        *((_WORD *)v32 + v33 + 18) = *(_WORD *)(v23 + 2 * v33 + 36);
+        *((_WORD *)v32 + v33 + 18) = *((_WORD *)v23 + v33 + 18);
         v33 = (unsigned int)(v33 + 1);
       }
     }

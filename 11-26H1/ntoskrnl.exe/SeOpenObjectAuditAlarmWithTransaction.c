@@ -490,7 +490,7 @@ LABEL_24:
         AccessState->PreviouslyGrantedAccess,
         0,
         0LL,
-        (__int64)AccessState);
+        AccessState);
     }
     goto LABEL_37;
   }

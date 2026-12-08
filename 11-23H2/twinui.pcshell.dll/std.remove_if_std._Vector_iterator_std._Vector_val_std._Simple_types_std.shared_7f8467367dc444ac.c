@@ -29,7 +29,7 @@ volatile signed __int32 *__fastcall std::remove_if_std::_Vector_iterator_std::_V
     {
       if ( !lambda_81c5145ef34e7f56f193ed620fca7ca3_::operator()(a1, (volatile signed __int32 ***)j) )
       {
-        std::shared_ptr<KBViewInfo>::operator=(i, j);
+        std::shared_ptr<KBViewInfo>::operator=((tagRECT *)i, j);
         i += 2;
       }
     }

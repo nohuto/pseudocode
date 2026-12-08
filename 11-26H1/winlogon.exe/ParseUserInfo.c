@@ -26,7 +26,7 @@ __int64 __fastcall ParseUserInfo(
   _BYTE *pszPassword; // rdi
   BOOL v13; // eax
   DWORD LastError; // ebx
-  CMachine *v15; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v15; // rcx
   unsigned __int16 v16; // dx
   SIZE_T v17; // rbx
   HANDLE ProcessHeap; // rax
@@ -43,7 +43,7 @@ __int64 __fastcall ParseUserInfo(
   unsigned int v29; // ebx
   HANDLE v30; // rax
   int v31; // r9d
-  CMachine *v32; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v32; // rcx
   unsigned __int16 v33; // dx
   HANDLE v34; // rax
   unsigned __int16 *v35; // rax
@@ -83,12 +83,12 @@ __int64 __fastcall ParseUserInfo(
   v43 = 0LL;
   if ( cbAuthBuffer < 0x38 )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xBu,
         (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
         cbAuthBuffer);
@@ -121,13 +121,13 @@ LABEL_61:
   if ( LastError != 122 )
   {
     v15 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v16 = 12;
 LABEL_27:
-      WPP_SF_d(*((_QWORD *)v15 + 2), v16, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, LastError);
+      WPP_SF_d(v15->Logger, v16, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, LastError);
       goto LABEL_62;
     }
     goto LABEL_62;
@@ -207,15 +207,11 @@ LABEL_21:
       v25 = CredUIParseUserNameW((PCWSTR)v11, user, 0x202u, domain, 0x152u);
       if ( v25 )
       {
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xEu,
-            (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
-            v25);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v25);
         }
         LastError = v25;
         goto LABEL_62;
@@ -241,15 +237,15 @@ LABEL_21:
       if ( v31 )
       {
         v32 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_55;
         }
         v33 = 15;
 LABEL_54:
-        WPP_SF_d(*((_QWORD *)v32 + 2), v33, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v31);
+        WPP_SF_d(v32->Logger, v33, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v31);
 LABEL_55:
         LastError = 87;
         goto LABEL_62;
@@ -271,9 +267,9 @@ LABEL_55:
       if ( v31 )
       {
         v32 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_55;
         }
@@ -301,9 +297,9 @@ LABEL_57:
   }
   LastError = GetLastError();
   v15 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     v16 = 13;
     goto LABEL_27;

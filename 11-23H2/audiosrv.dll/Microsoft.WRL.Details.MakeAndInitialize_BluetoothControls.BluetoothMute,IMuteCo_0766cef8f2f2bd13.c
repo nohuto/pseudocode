@@ -16,12 +16,12 @@
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<BluetoothControls::BluetoothMute,IMuteControlHandler,IMMDevice * &,IControlChangeNotify * &>(
         _QWORD *a1,
         struct IMMDevice **a2,
-        __int64 *a3)
+        IMMDevice *a3)
 {
   struct IControlChangeNotify *v6; // rax
   int v7; // edi
   BluetoothControls::BluetoothMute *v8; // rax
-  __int64 v9; // r8
+  struct IMMDeviceVtbl *lpVtbl; // r8
   struct IControlChangeNotify *v10; // rbx
   struct IControlChangeNotify *v12; // [rsp+30h] [rbp+8h] BYREF
   struct IControlChangeNotify *v13; // [rsp+48h] [rbp+20h] BYREF
@@ -36,12 +36,12 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<BluetoothControls:
     v12 = 0LL;
     Microsoft::WRL::ComPtr<BluetoothControls::BluetoothMute>::Attach((__int64 *)&v12, (__int64)v8);
     v13 = 0LL;
-    v9 = *a3;
+    lpVtbl = a3->lpVtbl;
     v10 = v12;
     v7 = BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControls::BluetoothMute>::RuntimeClassInitialize(
            (struct IControlChangeNotifyVtbl *)v12,
            *a2,
-           v9);
+           (__int64)lpVtbl);
     if ( v7 >= 0 )
     {
       v7 = ((__int64 (__fastcall *)(struct IControlChangeNotify *, GUID *, _QWORD *))v10->lpVtbl->QueryInterface)(

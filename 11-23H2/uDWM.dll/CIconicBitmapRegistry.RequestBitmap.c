@@ -91,130 +91,145 @@ __int64 __fastcall CIconicBitmapRegistry::RequestBitmap(CIconicBitmapRegistry *t
       }
     }
   }
-  if ( a3 )
+  if ( !a3 )
   {
-    if ( a2 == (struct CWindowData *)-2LL )
+    if ( a2 != (struct CWindowData *)-2LL )
     {
-      IsWindowTab((struct CWindowData *)0xFFFFFFFFFFFFFFFELL);
-    }
-    else
-    {
-      *(_QWORD *)&v35.right = a2;
-      v14 = *((unsigned int *)this + 18);
-      v15 = v14 + 1;
-      *(double *)&v35.left = *((double *)CDesktopManager::s_pDesktopManagerInstance + 33) + 10.0;
-      if ( (int)v14 + 1 < (unsigned int)v14 )
+      if ( !v4 )
       {
-        v3 = -2147024362;
-        v16 = 181;
-        v17 = -2147024362;
-LABEL_33:
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v3, v16);
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v17, 0x16Cu);
+        if ( a2 == (struct CWindowData *)-1LL || !*((_QWORD *)a2 + 107) )
+        {
+          return v3;
+        }
+        goto LABEL_11;
+      }
+      if ( a2 != (struct CWindowData *)-1LL )
+      {
+LABEL_11:
+        CIconicBitmapRegistry::RegisterBitmapPending(this, a2, 0);
+LABEL_12:
+        CIconicBitmapRegistry::UpdateIconicBitmapTimerEnabled(this);
         return v3;
       }
-      v17 = 0;
-      if ( v15 > *((_DWORD *)this + 17) )
+    }
+    *((_BYTE *)this + 89) = 0;
+    goto LABEL_12;
+  }
+  if ( a2 == (struct CWindowData *)-2LL )
+  {
+    IsWindowTab((struct CWindowData *)0xFFFFFFFFFFFFFFFELL);
+    goto LABEL_52;
+  }
+  *(_QWORD *)&v35.right = a2;
+  v14 = *((unsigned int *)this + 18);
+  v15 = v14 + 1;
+  *(double *)&v35.left = *((double *)CDesktopManager::s_pDesktopManagerInstance + 33) + 10.0;
+  if ( (int)v14 + 1 < (unsigned int)v14 )
+  {
+    v3 = -2147024362;
+    v16 = 181;
+    v17 = -2147024362;
+LABEL_32:
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v3, v16);
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v17, 0x16Cu);
+    return v3;
+  }
+  v17 = 0;
+  if ( v15 > *((_DWORD *)this + 17) )
+  {
+    v17 = DynArrayImpl<0>::AddMultipleAndSet((__int64)this + 48, 0x10u, 1, &v35);
+    v3 = v17;
+    if ( v17 < 0 )
+    {
+      v16 = 192;
+      goto LABEL_32;
+    }
+  }
+  else
+  {
+    *(struct tagRECT *)(*((_QWORD *)this + 6) + 16 * v14) = v35;
+    *((_DWORD *)this + 18) = v15;
+  }
+  if ( !IsWindowTab(a2) || a2 == (struct CWindowData *)-1LL )
+  {
+    v3 = v17;
+    if ( a2 != (struct CWindowData *)-1LL )
+    {
+LABEL_34:
+      v18 = (HWND)*((_QWORD *)a2 + 5);
+      CIconicBitmapRegistry::RegisterBitmapPending(this, a2, 1);
+      v3 = v17;
+      if ( v4 )
       {
-        v17 = DynArrayImpl<0>::AddMultipleAndSet((__int64)this + 48, 0x10u, 1, &v35);
-        v3 = v17;
-        if ( v17 < 0 )
+        goto LABEL_55;
+      }
+      if ( !v18 )
+      {
+        goto LABEL_55;
+      }
+      v38 = 0LL;
+      WindowDpiAwarenessContext = GetWindowDpiAwarenessContext(v18);
+      AwarenessFromDpiAwarenessContext = GetAwarenessFromDpiAwarenessContext(WindowDpiAwarenessContext);
+      if ( !(unsigned int)DwmGetIdealIconicThumbnailSize(
+                            AwarenessFromDpiAwarenessContext != DPI_AWARENESS_UNAWARE,
+                            &v38) )
+      {
+        goto LABEL_55;
+      }
+      v22 = (HWND)*((_QWORD *)a2 + 107);
+      if ( v22 )
+      {
+        WindowDataByHwnd = CWindowList::FindWindowDataByHwnd(
+                             *((CWindowList **)CDesktopManager::s_pDesktopManagerInstance + 54),
+                             v22);
+        if ( WindowDataByHwnd )
         {
-          v16 = 192;
-          goto LABEL_33;
+          WindowRestoreRect = CWindowData::GetWindowRestoreRect(WindowDataByHwnd, &v35, 1);
+          v3 = WindowRestoreRect;
+          if ( WindowRestoreRect < 0 )
+          {
+            MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, WindowRestoreRect, 0x19Bu);
+            return v3;
+          }
+          v25 = MonitorFromWindow(0LL, 1u);
+          if ( (unsigned int)GetDpiForMonitorInternal((__int64)v25, 0LL, (__int64)&nNumerator, (__int64)&v36) )
+          {
+            v26 = MulDiv(375, nNumerator, 96);
+            v27 = 0;
+            if ( v35.bottom - v35.top >= 0 )
+            {
+              v27 = v35.bottom - v35.top;
+            }
+            v38.cy = v26;
+            v28 = 0;
+            if ( v35.right - v35.left >= 0 )
+            {
+              v28 = v35.right - v35.left;
+            }
+            v38.cx = MulDiv(v26, v28, v27);
+          }
         }
+      }
+      v29 = LOWORD(v38.cy) | (LOWORD(v38.cx) << 16);
+      if ( CWindowData::IsImmersiveWindow(a2) )
+      {
+        v30 = *((_QWORD *)a2 + 5);
       }
       else
       {
-        *(struct tagRECT *)(*((_QWORD *)this + 6) + 16 * v14) = v35;
-        *((_DWORD *)this + 18) = v15;
+        v30 = 0LL;
       }
-      if ( IsWindowTab(a2) && a2 != (struct CWindowData *)-1LL )
-      {
-        if ( *((_DWORD *)a2 + 148) && *(_DWORD *)(**((_QWORD **)a2 + 71) + 73LL) )
-        {
-          return 0LL;
-        }
-        goto LABEL_36;
-      }
-      v3 = v17;
-      if ( a2 != (struct CWindowData *)-1LL )
-      {
-LABEL_36:
-        v18 = (HWND)*((_QWORD *)a2 + 5);
-        CIconicBitmapRegistry::RegisterBitmapPending(this, a2, 1);
-        v3 = v17;
-        if ( v4 )
-        {
-          goto LABEL_57;
-        }
-        if ( !v18 )
-        {
-          goto LABEL_57;
-        }
-        v38 = 0LL;
-        WindowDpiAwarenessContext = GetWindowDpiAwarenessContext(v18);
-        AwarenessFromDpiAwarenessContext = GetAwarenessFromDpiAwarenessContext(WindowDpiAwarenessContext);
-        if ( !(unsigned int)DwmGetIdealIconicThumbnailSize(
-                              AwarenessFromDpiAwarenessContext != DPI_AWARENESS_UNAWARE,
-                              &v38) )
-        {
-          goto LABEL_57;
-        }
-        v22 = (HWND)*((_QWORD *)a2 + 107);
-        if ( v22 )
-        {
-          WindowDataByHwnd = CWindowList::FindWindowDataByHwnd(
-                               *((CWindowList **)CDesktopManager::s_pDesktopManagerInstance + 54),
-                               v22);
-          if ( WindowDataByHwnd )
-          {
-            WindowRestoreRect = CWindowData::GetWindowRestoreRect(WindowDataByHwnd, &v35, 1);
-            v3 = WindowRestoreRect;
-            if ( WindowRestoreRect < 0 )
-            {
-              MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, WindowRestoreRect, 0x19Bu);
-              return v3;
-            }
-            v25 = MonitorFromWindow(0LL, 1u);
-            if ( (unsigned int)GetDpiForMonitorInternal((__int64)v25, 0LL, (__int64)&nNumerator, (__int64)&v36) )
-            {
-              v26 = MulDiv(375, nNumerator, 96);
-              v27 = 0;
-              if ( v35.bottom - v35.top >= 0 )
-              {
-                v27 = v35.bottom - v35.top;
-              }
-              v38.cy = v26;
-              v28 = 0;
-              if ( v35.right - v35.left >= 0 )
-              {
-                v28 = v35.right - v35.left;
-              }
-              v38.cx = MulDiv(v26, v28, v27);
-            }
-          }
-        }
-        v29 = LOWORD(v38.cy) | (LOWORD(v38.cx) << 16);
-        if ( CWindowData::IsImmersiveWindow(a2) )
-        {
-          v30 = *((_QWORD *)a2 + 5);
-        }
-        else
-        {
-          v30 = 0LL;
-        }
-        v31 = v29;
-        v32 = 803;
-        goto LABEL_56;
-      }
+      v31 = v29;
+      v32 = 803;
+      goto LABEL_54;
     }
+LABEL_52:
     v19 = *(_QWORD *)(*((_QWORD *)this + 12) + 72LL);
     v18 = *(HWND *)(v19 + 40);
     *((_BYTE *)this + 89) = 1;
     if ( v4 )
     {
-LABEL_57:
+LABEL_55:
       if ( (Microsoft_Windows_Dwm_UdwmEnableBits & 1) != 0 )
       {
         McTemplateU0qp_EtwEventWriteTransfer(v19, &UdwmManageIconicThumbnail_Info, 3LL, v18);
@@ -238,31 +253,13 @@ LABEL_57:
     v31 = 0LL;
     v32 = 806;
     v30 = 0LL;
-LABEL_56:
+LABEL_54:
     PostMessageW(v18, v32, v30, v31);
-    goto LABEL_57;
+    goto LABEL_55;
   }
-  if ( a2 == (struct CWindowData *)-2LL )
+  if ( !*((_DWORD *)a2 + 148) || !*(_DWORD *)(**((_QWORD **)a2 + 71) + 73LL) )
   {
-    goto LABEL_14;
+    goto LABEL_34;
   }
-  if ( !v4 )
-  {
-    if ( a2 == (struct CWindowData *)-1LL || !*((_QWORD *)a2 + 107) )
-    {
-      return v3;
-    }
-    goto LABEL_12;
-  }
-  if ( a2 == (struct CWindowData *)-1LL )
-  {
-LABEL_14:
-    *((_BYTE *)this + 89) = 0;
-    goto LABEL_13;
-  }
-LABEL_12:
-  CIconicBitmapRegistry::RegisterBitmapPending(this, a2, 0);
-LABEL_13:
-  CIconicBitmapRegistry::UpdateIconicBitmapTimerEnabled(this);
-  return v3;
+  return 0LL;
 }

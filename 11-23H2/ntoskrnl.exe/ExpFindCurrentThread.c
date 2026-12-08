@@ -11,49 +11,49 @@
  */
 
 _QWORD *__fastcall ExpFindCurrentThread(
-        __int64 a1,
+        _ERESOURCE *a1,
         __int64 a2,
         _KLOCK_QUEUE_HANDLE *a3,
         int a4,
         int a5,
         unsigned int a6)
 {
-  __int64 v6; // r10
+  ERESOURCE_THREAD OwnerThread; // r10
   _QWORD *result; // rax
-  _QWORD *v11; // r8
-  _QWORD *v12; // rbp
+  struct _OWNER_ENTRY *v11; // r8
+  OWNER_ENTRY *p_OwnerEntry; // rbp
   unsigned __int64 v13; // rbx
-  __int64 v14; // r9
+  POWNER_ENTRY v14; // r9
   unsigned __int64 v15; // r10
-  _QWORD *v16; // rdx
-  _QWORD *v17; // rcx
-  __int64 v18; // rcx
+  OWNER_ENTRY *v16; // rdx
+  OWNER_ENTRY *v17; // rcx
+  POWNER_ENTRY OwnerTable; // rcx
 
-  v6 = *(_QWORD *)(a1 + 48);
-  result = (_QWORD *)(a1 + 48);
-  if ( v6 == a2 )
+  OwnerThread = a1->OwnerEntry.OwnerThread;
+  result = &a1->OwnerEntry.OwnerThread;
+  if ( OwnerThread == a2 )
   {
     return result;
   }
   v11 = 0LL;
-  v12 = 0LL;
-  if ( !v6 )
+  p_OwnerEntry = 0LL;
+  if ( !OwnerThread )
   {
-    v12 = (_QWORD *)(a1 + 48);
+    p_OwnerEntry = &a1->OwnerEntry;
     if ( a5 )
     {
-      v12 = 0LL;
+      p_OwnerEntry = 0LL;
     }
   }
-  v13 = v6 != 0;
+  v13 = OwnerThread != 0;
   if ( a6 )
   {
-    v18 = *(_QWORD *)(a1 + 16);
-    if ( v18 )
+    OwnerTable = a1->OwnerTable;
+    if ( OwnerTable )
     {
-      if ( a6 < *(_DWORD *)(v18 + 8) )
+      if ( a6 < OwnerTable->TableSize )
       {
-        result = (_QWORD *)(v18 + 16LL * a6);
+        result = &OwnerTable[a6].OwnerThread;
         if ( *result == a2 )
         {
           return result;
@@ -61,20 +61,20 @@ _QWORD *__fastcall ExpFindCurrentThread(
       }
     }
   }
-  v14 = *(_QWORD *)(a1 + 16);
-  result = (_QWORD *)v14;
+  v14 = a1->OwnerTable;
+  result = &v14->OwnerThread;
   if ( v14 )
   {
-    v15 = *(unsigned int *)(a1 + 64) + (unsigned __int64)*(unsigned int *)(a1 + 72);
-    v11 = (_QWORD *)(v14 + 16LL * *(unsigned int *)(v14 + 8));
-    result = (_QWORD *)(v14 + 16);
+    v15 = a1->ActiveEntries + (unsigned __int64)a1->NumberOfSharedWaiters;
+    v11 = &v14[v14->TableSize];
+    result = &v14[1].OwnerThread;
     if ( v13 < v15 )
     {
       do
       {
         if ( *result == a2 )
         {
-          v16 = result;
+          v16 = (OWNER_ENTRY *)result;
           goto LABEL_10;
         }
         if ( *result )
@@ -87,30 +87,30 @@ _QWORD *__fastcall ExpFindCurrentThread(
         }
         else
         {
-          v17 = result;
-          if ( v12 )
+          v17 = (OWNER_ENTRY *)result;
+          if ( p_OwnerEntry )
           {
-            v17 = v12;
+            v17 = p_OwnerEntry;
           }
-          v12 = v17;
+          p_OwnerEntry = v17;
         }
         result += 2;
       }
-      while ( result != v11 );
+      while ( result != (_QWORD *)v11 );
     }
   }
   if ( !a4 )
   {
     return 0LL;
   }
-  if ( !v12 && (result >= v11 || (v12 = result) == 0LL) )
+  if ( !p_OwnerEntry && (result >= (_QWORD *)v11 || (p_OwnerEntry = (OWNER_ENTRY *)result) == 0LL) )
   {
     ExpExpandResourceOwnerTable(a1, a3);
     return 0LL;
   }
-  v16 = v12;
-  result = v12;
+  v16 = p_OwnerEntry;
+  result = &p_OwnerEntry->OwnerThread;
 LABEL_10:
-  KeGetCurrentThread()->ResourceIndex = ((__int64)v16 - v14) >> 4;
+  KeGetCurrentThread()->ResourceIndex = v16 - v14;
   return result;
 }

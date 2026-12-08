@@ -32,7 +32,7 @@ __int64 __fastcall MiOutSwapWorkingSetPte(__int64 a1, unsigned __int64 a2, int a
   __int64 v15; // rdx
   unsigned __int64 v16; // r8
   char v17; // cl
-  __int64 v18; // r14
+  unsigned __int64 v18; // r14
   __int64 v19; // rdx
   unsigned __int64 v21; // rax
   __int64 v22; // r12
@@ -73,7 +73,7 @@ __int64 __fastcall MiOutSwapWorkingSetPte(__int64 a1, unsigned __int64 a2, int a
   __int64 v57; // [rsp+38h] [rbp-40h]
   __int64 v58; // [rsp+80h] [rbp+8h]
   unsigned __int64 v59; // [rsp+80h] [rbp+8h]
-  unsigned int v60; // [rsp+90h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v60; // [rsp+90h] [rbp+18h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+98h] [rbp+20h]
 
   if ( a3 )
@@ -136,7 +136,7 @@ __int64 __fastcall MiOutSwapWorkingSetPte(__int64 a1, unsigned __int64 a2, int a
         {
           return 0LL;
         }
-        v60 = 0;
+        v60.Value = 0;
         v32 = (volatile signed __int32 *)(8 * v22 - 0x21FFFFFFFFE8LL);
         while ( _interlockedbittestandset64(v32, 0x3FuLL) )
         {

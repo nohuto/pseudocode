@@ -49,7 +49,7 @@ __int64 __fastcall NtfsUsnTrackModifiedRanges(_DWORD *a1, __int64 a2)
   __int64 v19; // rax
   bool v20; // zf
   __int64 v21; // rdx
-  __int64 v22; // rcx
+  _DWORD *v22; // rcx
   __int64 v23; // rdx
   int v24; // eax
   unsigned int v25; // eax
@@ -224,7 +224,7 @@ LABEL_38:
         if ( v16 == 2 )
         {
           NtfsReleaseVcb((__int64)a1, v8);
-          NtfsAcquireExclusiveVcb((__int64)a1, v8, 1);
+          NtfsAcquireExclusiveVcb((GUID *)a1, v8, 1);
         }
         v49 = ++v16;
         v17 = (unsigned __int64 *)(v8 + 656);
@@ -250,7 +250,7 @@ LABEL_38:
             goto LABEL_57;
           }
           v21 = v18;
-          v22 = (__int64)a1;
+          v22 = a1;
           if ( *(_QWORD *)(v18 + 112) )
           {
             goto LABEL_48;
@@ -292,9 +292,9 @@ LABEL_57:
         }
         NtfsReleaseFcbEx((__int64)a1, v18, 0);
         v21 = v18;
-        v22 = (__int64)a1;
+        v22 = a1;
 LABEL_48:
-        NtfsAcquirePagingResourceExclusive(v22, v21, 1u);
+        NtfsAcquirePagingResourceExclusive((__int64)v22, v21, 1u);
         v41 = 1;
         NtfsAcquireExclusiveFcb((__int64)a1, v18, 0LL, 1);
         goto LABEL_49;

@@ -13,7 +13,7 @@ __int64 __fastcall WorkspaceData::ReadShift(WorkspaceData *this, struct IStream 
   __int64 v5; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v4 = StreamHelper_Read<int>((__int64)this + 56, (__int64 *)a2);
+  v4 = StreamHelper_Read<int>((__int64)this + 56, a2);
   if ( v4 < 0 )
   {
     v5 = 121LL;
@@ -25,7 +25,7 @@ LABEL_3:
       (const char *)(unsigned int)v4);
     return (unsigned int)v4;
   }
-  v4 = StreamHelper_Read<int>((__int64)this + 60, (__int64 *)a2);
+  v4 = StreamHelper_Read<int>((__int64)this + 60, a2);
   if ( v4 < 0 )
   {
     v5 = 122LL;

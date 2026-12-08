@@ -14,7 +14,7 @@ LOGICAL NtUserGetWinStationInfo(PWSINFO WsInfo)
   __int64 v5; // r9
 
   EnterCrit(0LL, 0LL);
-  LODWORD(WsInfo) = GetWinStationInfo((ULONG64)WsInfo);
+  LODWORD(WsInfo) = GetWinStationInfo(WsInfo);
   UserSessionSwitchLeaveCrit(v3, v2, v4, v5);
   return (unsigned int)WsInfo;
 }

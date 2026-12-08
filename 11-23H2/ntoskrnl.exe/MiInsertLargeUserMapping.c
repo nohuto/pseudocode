@@ -15,7 +15,7 @@
 
 char __fastcall MiInsertLargeUserMapping(__int64 a1, unsigned __int64 a2, _QWORD **a3, int a4, unsigned int a5)
 {
-  __int64 v5; // r15
+  unsigned __int64 v5; // r15
   unsigned __int64 v6; // rsi
   _KPROCESS *Process; // r13
   __int64 v10; // rcx
@@ -38,7 +38,7 @@ char __fastcall MiInsertLargeUserMapping(__int64 a1, unsigned __int64 a2, _QWORD
   unsigned __int64 v28; // [rsp+20h] [rbp-58h]
   _KPROCESS *v29; // [rsp+28h] [rbp-50h]
   unsigned __int64 v30; // [rsp+80h] [rbp+8h]
-  __int64 v31; // [rsp+88h] [rbp+10h]
+  unsigned __int64 v31; // [rsp+88h] [rbp+10h]
   __int64 v32; // [rsp+90h] [rbp+18h]
   BOOL v33; // [rsp+98h] [rbp+20h]
 

@@ -24,7 +24,11 @@ void __fastcall CMultitaskingViewFrame::DestroyFrame(CMultitaskingViewFrame *thi
   v2 = (__int64 *)((char *)this + 2480);
   v6 = *((_QWORD *)this + 310);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v6);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v5, &v6, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v5,
+    &v6,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v6);
   v3 = *((_QWORD *)this + 315);
   if ( v3 )

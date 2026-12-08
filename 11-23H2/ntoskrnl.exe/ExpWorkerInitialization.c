@@ -125,7 +125,7 @@ __int64 ExpWorkerInitialization()
         v26 = (__int64)ObpTypeObjectType + 184;
         _disable();
         AbEntrySummary = v25->AbEntrySummary;
-        if ( v25->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v23, (__int64)v25)) != 0 )
+        if ( v25->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v23, v25)) != 0 )
         {
           _BitScanForward(&v28, AbEntrySummary);
           v37 = v28;

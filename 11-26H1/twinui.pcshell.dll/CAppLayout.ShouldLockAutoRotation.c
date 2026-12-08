@@ -11,12 +11,11 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CAppLayout::ShouldLockAutoRotation(RTL_SRWLOCK *this)
 {
-  RTL_SRWLOCK *v1; // rbx
-  RTL_SRWLOCK *v3; // [rsp+30h] [rbp+8h] BYREF
+  _BOOL8 v2; // rbx
+  RTL_SRWLOCK *v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = this;
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v3, this + 2);
-  LODWORD(v1) = (unsigned int)CAppLayout::_GetItemCountOfType((__int64)&v1[-5], 5) > 1;
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v3);
-  return (unsigned int)v1;
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v4, this + 2);
+  v2 = (unsigned int)CAppLayout::_GetItemCountOfType((__int64)&this[-5], 5) > 1;
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v4);
+  return v2;
 }

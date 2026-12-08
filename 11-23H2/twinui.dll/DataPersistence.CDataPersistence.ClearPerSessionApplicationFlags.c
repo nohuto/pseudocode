@@ -32,7 +32,7 @@ __int64 __fastcall DataPersistence::CDataPersistence::ClearPerSessionApplication
   unsigned int v14; // r14d
   _QWORD *v15; // rax
   __int64 v16; // [rsp+30h] [rbp-10h] BYREF
-  __int64 v17; // [rsp+38h] [rbp-8h] BYREF
+  const WCHAR *v17; // [rsp+38h] [rbp-8h] BYREF
   const WCHAR *v18; // [rsp+78h] [rbp+38h] BYREF
   int v19; // [rsp+80h] [rbp+40h] BYREF
   RTL_SRWLOCK *v20; // [rsp+88h] [rbp+48h] BYREF
@@ -64,7 +64,7 @@ __int64 __fastcall DataPersistence::CDataPersistence::ClearPerSessionApplication
   if ( !v19 )
   {
     LOBYTE(v16) = 0;
-    v17 = (__int64)a2;
+    v17 = a2;
     ___RemoveIfCallback_URemoveIfFreeString__1__DeleteItem___CStringHashTable_W4PERSISTED_APPLICATION_DATA_FLAGS__VCStringHashPolicy__VCStringCompare____QEAAJAEBQEBG_Z____CSimpleHashTable_PEBGW4PERSISTED_APPLICATION_DATA_FLAGS__VCStringHashPolicy__VCStringCompare__VCDefaultResizePolicy__VCDefaultRehashPolicy____QEAAXAEAURemoveIfFreeString__1__DeleteItem___CStringHashTable_W4PERSISTED_APPLICATION_DATA_FLAGS__VCStringHashPolicy__VCStringCompare____QEAAJAEBQEBG_Z__Z(
       (__int64)v11,
       (__int64)&v16);
@@ -101,8 +101,8 @@ LABEL_9:
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v16);
       v16 = a1 - 136;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v16);
-      v17 = v12;
-      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v17);
+      v17 = (const WCHAR *)v12;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v17);
       v14 = *(_DWORD *)(a1 + 32);
       v15 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
       if ( v15 )

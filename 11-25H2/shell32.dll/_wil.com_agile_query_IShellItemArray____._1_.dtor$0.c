@@ -14,7 +14,7 @@ __int64 __fastcall wil::com_agile_query_IShellItemArray____::_1_::dtor_0(__int64
   if ( (_DWORD)result )
   {
     *(_DWORD *)(a2 + 32) &= ~1u;
-    return wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(*(__int64 **)(a2 + 64));
+    return wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(*(_EVENT_DATA_DESCRIPTOR **)(a2 + 64));
   }
   return result;
 }

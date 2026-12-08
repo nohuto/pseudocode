@@ -23,7 +23,7 @@ void __fastcall PspChargeJobWakeCounter(
 {
   struct _KTHREAD *CurrentThread; // r13
   __int64 v8; // rsi
-  char *v9; // rbx
+  __int64 v9; // rbx
   __int64 v10; // r12
   unsigned int v11; // r15d
   __int64 v12; // rax
@@ -39,14 +39,14 @@ void __fastcall PspChargeJobWakeCounter(
 
   CurrentThread = KeGetCurrentThread();
   v8 = Object;
-  v9 = (char *)Object;
+  v9 = Object;
   v10 = a3;
   v21 = CurrentThread;
   v19 = 0LL;
   v11 = 1 << a3;
   if ( (a5 & 1) != 0 )
   {
-    PspLockRootJobShared(Object, (__int64)CurrentThread, &v19);
+    PspLockRootJobShared(Object, CurrentThread, &v19);
   }
   do
   {
@@ -59,10 +59,10 @@ void __fastcall PspChargeJobWakeCounter(
     {
       v12 = 8 * v10 + 1104;
     }
-    v13 = a4 + _InterlockedExchangeAdd64((volatile signed __int64 *)&v9[v12], a4);
+    v13 = a4 + _InterlockedExchangeAdd64((volatile signed __int64 *)(v9 + v12), a4);
     if ( (a5 & 4) != 0 )
     {
-      if ( *((_DWORD *)v9 + 262) )
+      if ( *(_DWORD *)(v9 + 1048) )
       {
         if ( (a5 & 2) != 0 && (_BYTE)KdDebuggerEnabled )
         {
@@ -80,14 +80,14 @@ void __fastcall PspChargeJobWakeCounter(
     }
     else
     {
-      v14 = *((_DWORD *)v9 + 384);
-      v15 = *((_QWORD *)v9 + 146);
+      v14 = *(_DWORD *)(v9 + 1536);
+      v15 = *(_QWORD *)(v9 + 1168);
       v20 = v15;
       v16 = (v14 & 0x800) != 0;
       if ( (v14 & 0x800) != 0 && !v13 && (HIDWORD(v15) & v11) == 0 )
       {
         v16 = 0;
-        _InterlockedOr((volatile signed __int32 *)v9 + 294, v11);
+        _InterlockedOr((volatile signed __int32 *)(v9 + 1176), v11);
       }
       if ( (a5 & 1) != 0 )
       {
@@ -105,15 +105,15 @@ void __fastcall PspChargeJobWakeCounter(
         {
           v18 = v17;
         }
-        PspSendWakeNotification(v9, v10, &v20, v13, v18);
+        PspSendWakeNotification((PVOID)v9, v10, &v20, v13, v18);
       }
       v8 = Object;
     }
-    v9 = (char *)*((_QWORD *)v9 + 161);
+    v9 = *(_QWORD *)(v9 + 1288);
   }
-  while ( v9 != a2 && (*((_DWORD *)v9 + 384) & 0x1000) != 0 );
+  while ( (char *)v9 != a2 && (*(_DWORD *)(v9 + 1536) & 0x1000) != 0 );
   if ( (a5 & 1) != 0 )
   {
-    PspUnlockJob(v19, (__int64)v21);
+    PspUnlockJob(v19, v21);
   }
 }

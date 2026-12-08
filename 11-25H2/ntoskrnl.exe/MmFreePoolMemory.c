@@ -26,7 +26,7 @@ __int64 __fastcall MmFreePoolMemory(unsigned __int64 *a1, ULONG_PTR *a2)
   unsigned int v5; // r8d
   __int64 v6; // r10
   __int64 v7; // r15
-  BOOL v8; // r12d
+  _BOOL8 v8; // r12
   int v9; // edi
   int v10; // ebx
   int v11; // eax

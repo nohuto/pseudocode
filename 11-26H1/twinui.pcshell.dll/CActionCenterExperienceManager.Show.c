@@ -57,15 +57,14 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
   unsigned int v19; // esi
   int v20; // eax
   unsigned int v21; // edi
-  __int64 v22; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v23[2]; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v24; // [rsp+40h] [rbp-38h] BYREF
-  __int64 (__fastcall *v25)(__int64, __int64); // [rsp+48h] [rbp-30h]
-  __int64 v26; // [rsp+50h] [rbp-28h]
+  HSTRING_HEADER v22; // [rsp+20h] [rbp-58h] BYREF
+  __int64 v23; // [rsp+40h] [rbp-38h] BYREF
+  __int64 (__fastcall *v24)(__int64, __int64); // [rsp+48h] [rbp-30h]
+  __int64 v25; // [rsp+50h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
-  __int64 v28; // [rsp+88h] [rbp+10h] BYREF
-  __int64 *v29; // [rsp+90h] [rbp+18h] BYREF
-  __int64 *v30; // [rsp+98h] [rbp+20h] BYREF
+  __int64 v27; // [rsp+88h] [rbp+10h] BYREF
+  __int64 *v28; // [rsp+90h] [rbp+18h] BYREF
+  __int64 *v29; // [rsp+98h] [rbp+20h] BYREF
 
   if ( *((_DWORD *)this + 42) == 2 )
   {
@@ -98,10 +97,10 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
       (struct _TP_TIMER *)0x2710,
       0);
   }
-  winrt::WindowsUdk::UI::Shell::ViewCoordinator::Current(&v29);
-  v28 = 0LL;
-  v30 = &v28;
-  v6 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v30);
+  winrt::WindowsUdk::UI::Shell::ViewCoordinator::Current(&v28);
+  v27 = 0LL;
+  v29 = &v27;
+  v6 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v29);
   v7 = Microsoft::WRL::AsWeak<CActionCenterExperienceManager>(this, v6);
   v8 = v7;
   if ( v7 < 0 )
@@ -111,12 +110,12 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
       964LL,
       (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\actioncenterexperiencemanager.cpp",
       (const char *)(unsigned int)v7);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v28);
     return v8;
   }
-  v9 = lambda_56f82e2d72bc142b92699b1566ad23a5_::_lambda_56f82e2d72bc142b92699b1566ad23a5_(&v22, (__int64)this, &v28);
-  v30 = v9;
+  v9 = lambda_56f82e2d72bc142b92699b1566ad23a5_::_lambda_56f82e2d72bc142b92699b1566ad23a5_(&v22, (__int64)this, &v27);
+  v29 = v9;
   v10 = (char *)operator new(32LL);
   winrt::impl::implements_delegate_base::implements_delegate_base((winrt::impl::implements_delegate_base *)(v10 + 8));
   v11[2] = *v9;
@@ -129,31 +128,31 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
   }
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *v11 = (__int64)off_1807747B0;
-  v30 = v11;
+  v29 = v11;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v12);
   v14 = winrt::impl::consume_WindowsUdk_UI_Shell_IViewCoordinator<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::HideViewRequested(
-          &v29,
-          v23,
+          &v28,
+          (__int64 *)&v22.Reserved.Reserved2[16],
           v13,
-          (__int64 *)&v30);
+          (__int64 *)&v29);
   v15 = v14[1];
   v16 = *v14;
   *v14 = 0LL;
-  v24 = v16;
-  v25 =  ISwitchItemController::`vcall'{112,{flat}};
-  v26 = v15;
-  if ( (__int64 *)((char *)this + 712) != &v24 )
+  v23 = v16;
+  v24 =  ISwitchItemController::`vcall'{112,{flat}};
+  v25 = v15;
+  if ( (__int64 *)((char *)this + 712) != &v23 )
   {
     winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::revoke((__int64)this + 712);
-    winrt::com_ptr<winrt::impl::IWeakReference>::operator=((__int64 *)this + 89, &v24);
-    *((_QWORD *)this + 90) = v25;
-    *((_QWORD *)this + 91) = v26;
+    winrt::com_ptr<winrt::impl::IWeakReference>::operator=((__int64 *)this + 89, &v23);
+    *((_QWORD *)this + 90) = v24;
+    *((_QWORD *)this + 91) = v25;
   }
-  winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::~event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>(&v24);
-  __1__event_revoker_UIViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BHA_AA_impl_winrt__QEAA_XZ(v23);
-  winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v30);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
+  winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::~event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>(&v23);
+  __1__event_revoker_UIViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BHA_AA_impl_winrt__QEAA_XZ((__int64 *)&v22.Reserved.Reserved2[16]);
+  winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v29);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v28);
   if ( *((_QWORD *)this + 19) )
   {
     v17 = CActionCenterExperienceManager::RaisePropertyChangedEvent(this, L"SuppressAnimations", *((_BYTE *)this + 376));

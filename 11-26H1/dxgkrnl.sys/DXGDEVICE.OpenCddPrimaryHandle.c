@@ -28,27 +28,26 @@ __int64 __fastcall DXGDEVICE::OpenCddPrimaryHandle(DXGDEVICE *this, unsigned int
   __int64 v8; // r14
   __int64 v9; // rdx
   __int64 v10; // rdi
-  unsigned int CddPrimaryShareResourceHandle; // eax
+  D3DKMT_HANDLE CddPrimaryShareResourceHandle; // eax
   unsigned int v12; // r14d
-  __int64 v13; // r15
-  int v14; // r13d
-  unsigned int v15; // eax
+  __int64 TotalPrivateDriverDataSize; // r15
+  UINT ResourcePrivateDriverDataSize; // r13d
+  UINT v15; // eax
   __int64 v16; // rsi
   PVOID v17; // r12
   unsigned __int64 v18; // rdx
-  int v19; // esi
+  UINT NumAllocations; // esi
   _BYTE *Pool2; // rax
   __int64 v22; // rdx
   __int64 v23; // r10
   __int64 v24; // rax
   int v25; // eax
   unsigned int v26; // ebx
-  __int128 v29; // [rsp+58h] [rbp-A8h] BYREF
-  __int128 v30; // [rsp+68h] [rbp-98h]
-  struct D3DDDI_MAPGPUVIRTUALADDRESS v31; // [rsp+80h] [rbp-80h] BYREF
+  struct _D3DKMT_QUERYRESOURCEINFO v29; // [rsp+58h] [rbp-A8h] BYREF
+  struct D3DDDI_MAPGPUVIRTUALADDRESS v30; // [rsp+80h] [rbp-80h] BYREF
   PVOID P; // [rsp+F0h] [rbp-10h]
-  _BYTE v33[320]; // [rsp+F8h] [rbp-8h] BYREF
-  int v34; // [rsp+238h] [rbp+138h]
+  _BYTE v32[320]; // [rsp+F8h] [rbp-8h] BYREF
+  UINT v33; // [rsp+238h] [rbp+138h]
 
   v4 = a4;
   v5 = a3;
@@ -138,48 +137,47 @@ __int64 __fastcall DXGDEVICE::OpenCddPrimaryHandle(DXGDEVICE *this, unsigned int
     v12 = CddPrimaryShareResourceHandle;
     if ( CddPrimaryShareResourceHandle )
     {
-      v29 = 0LL;
-      DWORD1(v29) = CddPrimaryShareResourceHandle;
-      v30 = 0LL;
+      memset(&v29, 0, sizeof(v29));
+      v29.hGlobalShare = CddPrimaryShareResourceHandle;
       if ( (int)DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(
                   (__int64)this,
                   &v29,
                   CddPrimaryShareResourceHandle) >= 0 )
       {
-        v13 = DWORD1(v30);
-        v14 = DWORD2(v30);
-        v15 = DWORD1(v30) + DWORD2(v30);
-        if ( (unsigned int)(DWORD1(v30) + DWORD2(v30)) >= DWORD1(v30) )
+        TotalPrivateDriverDataSize = v29.TotalPrivateDriverDataSize;
+        ResourcePrivateDriverDataSize = v29.ResourcePrivateDriverDataSize;
+        v15 = v29.TotalPrivateDriverDataSize + v29.ResourcePrivateDriverDataSize;
+        if ( v29.TotalPrivateDriverDataSize + v29.ResourcePrivateDriverDataSize >= v29.TotalPrivateDriverDataSize )
         {
           v16 = v15;
           v17 = operator new[](v15, 0x4B677844u, POOL_FLAG_PAGED);
           if ( v17 )
           {
-            memset(&v31, 0, 0x48uLL);
-            v19 = HIDWORD(v30);
+            memset(&v30, 0, 0x48uLL);
+            NumAllocations = v29.NumAllocations;
             P = 0LL;
-            v34 = 0;
-            if ( HIDWORD(v30) <= 4 )
+            v33 = 0;
+            if ( v29.NumAllocations <= 4 )
             {
-              Pool2 = v33;
-              P = v33;
-              if ( HIDWORD(v30) )
+              Pool2 = v32;
+              P = v32;
+              if ( v29.NumAllocations )
               {
-                memset(v33, 0, 80LL * HIDWORD(v30));
+                memset(v32, 0, 80LL * v29.NumAllocations);
                 Pool2 = P;
               }
             }
             else
             {
-              v18 = 0xFFFFFFFFFFFFFFFFuLL % HIDWORD(v30);
-              if ( 0xFFFFFFFFFFFFFFFFuLL / HIDWORD(v30) < 0x50 )
+              v18 = 0xFFFFFFFFFFFFFFFFuLL % v29.NumAllocations;
+              if ( 0xFFFFFFFFFFFFFFFFuLL / v29.NumAllocations < 0x50 )
               {
                 goto LABEL_28;
               }
-              Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 80LL * HIDWORD(v30), 'KgxD');
+              Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 80LL * v29.NumAllocations, 'KgxD');
               P = Pool2;
             }
-            v34 = v19;
+            v33 = NumAllocations;
             if ( !Pool2 )
             {
 LABEL_28:
@@ -196,7 +194,7 @@ LABEL_28:
                 0LL,
                 0LL);
               DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
-              if ( P != v33 )
+              if ( P != v32 )
               {
                 if ( P )
                 {
@@ -205,22 +203,22 @@ LABEL_28:
               }
               return 0LL;
             }
-            v31.hPagingQueue = 0;
-            *(&v31.hPagingQueue + 1) = v12;
-            LODWORD(v31.BaseAddress) = v19;
-            v31.MinimumAddress = (D3DGPU_VIRTUAL_ADDRESS)Pool2;
-            if ( v14 )
+            v30.hPagingQueue = 0;
+            *(&v30.hPagingQueue + 1) = v12;
+            LODWORD(v30.BaseAddress) = NumAllocations;
+            v30.MinimumAddress = (D3DGPU_VIRTUAL_ADDRESS)Pool2;
+            if ( ResourcePrivateDriverDataSize )
             {
-              v31.OffsetInPages = (D3DGPU_SIZE_T)v17 + v13;
+              v30.OffsetInPages = (D3DGPU_SIZE_T)v17 + TotalPrivateDriverDataSize;
             }
             else
             {
-              v31.OffsetInPages = 0LL;
+              v30.OffsetInPages = 0LL;
             }
-            LODWORD(v31.SizeInPages) = v14;
-            v31.Protection.Value = (UINT64)v17;
-            LODWORD(v31.DriverProtection) = v13;
-            if ( (_DWORD)v30 )
+            LODWORD(v30.SizeInPages) = ResourcePrivateDriverDataSize;
+            v30.Protection.Value = (UINT64)v17;
+            LODWORD(v30.DriverProtection) = TotalPrivateDriverDataSize;
+            if ( v29.PrivateRuntimeDataSize )
             {
               WdLogSingleEntry0(1LL);
               WdLogGlobalForLineNumber = 9976;
@@ -234,11 +232,11 @@ LABEL_28:
                 0LL,
                 0LL,
                 0LL);
-              v12 = *(&v31.hPagingQueue + 1);
+              v12 = *(&v30.hPagingQueue + 1);
             }
             if ( (int)DXGDEVICE::OpenResource<_D3DKMT_OPENRESOURCE>(
                         (ADAPTER_RENDER **)this,
-                        (__int64)&v31,
+                        (__int64)&v30,
                         v12,
                         0LL,
                         0,
@@ -271,12 +269,12 @@ LABEL_28:
               }
             }
             DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v17);
-            if ( P != v33 && P )
+            if ( P != v32 && P )
             {
               ExFreePoolWithTag(P, 0);
             }
             P = 0LL;
-            v34 = 0;
+            v33 = 0;
           }
           else
           {
@@ -337,18 +335,18 @@ LABEL_28:
       0LL);
   }
   if ( v5
-    && (memset(&v31, 0, sizeof(v31)),
+    && (memset(&v30, 0, sizeof(v30)),
         v23 = *((_QWORD *)this + 2),
-        v31.Protection.Value = 1LL,
-        v31.MinimumAddress = *(_QWORD *)(*(_QWORD *)(v23 + 16) + 3064LL),
+        v30.Protection.Value = 1LL,
+        v30.MinimumAddress = *(_QWORD *)(*(_QWORD *)(v23 + 16) + 3064LL),
         v24 = *((_QWORD *)this + v10 + 83),
-        v31.MaximumAddress = *(_QWORD *)(*(_QWORD *)(v23 + 16) + 3072LL),
+        v30.MaximumAddress = *(_QWORD *)(*(_QWORD *)(v23 + 16) + 3072LL),
         v25 = VIDMM_EXPORT::VidMmMapGpuVirtualAddress(
                 *(VIDMM_EXPORT **)(v23 + 760),
                 *(struct VIDMM_GLOBAL **)(v23 + 768),
                 0LL,
                 *(struct VIDMM_MULTI_ALLOC **)(*(_QWORD *)(v24 + 24) + 24LL),
-                &v31,
+                &v30,
                 0,
                 v4),
         v25 < 0) )

@@ -16,7 +16,7 @@ BOOL __fastcall CGlobalStore::FreeCredentialContext(__int64 a1, int a2)
 {
   void **v2; // rbx
   const char *v3; // r9
-  CMachine *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   unsigned __int16 v5; // dx
   BOOL result; // eax
 
@@ -29,9 +29,9 @@ BOOL __fastcall CGlobalStore::FreeCredentialContext(__int64 a1, int a2)
       return result;
     }
     v4 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 4) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
 LABEL_10:
       result = UHHeapFree(v2);
@@ -40,7 +40,7 @@ LABEL_10:
     }
     v5 = 26;
 LABEL_9:
-    WPP_SF_S(*((_QWORD *)v4 + 2), v5, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v3);
+    WPP_SF_S(v4->Logger, v5, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v3);
     goto LABEL_10;
   }
   v2 = (void **)(a1 + 128);
@@ -48,9 +48,9 @@ LABEL_9:
   if ( v3 )
   {
     v4 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 4) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_10;
     }

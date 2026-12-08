@@ -14,7 +14,7 @@ __int64 __fastcall std::optional<winrt::Windows::Management::Policies::NamedPoli
 
   if ( *(_BYTE *)(a1 + 8) )
   {
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)a1, a2);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)a1, (struct IUnknown *)a2);
   }
   else
   {

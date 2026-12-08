@@ -38,17 +38,18 @@ __int64 __fastcall VidSchWaitForCompletionEvent(__int64 a1, __int64 a2, __int64 
   unsigned int v10; // r12d
   __int64 v12; // rax
   __int64 *v13; // rbp
-  unsigned int v14; // r14d
-  unsigned __int64 v15; // rdi
-  unsigned __int64 v16; // rbx
-  __int64 v17; // rdx
-  __int64 v18; // rax
+  __int64 v14; // r13
+  int v15; // r14d
+  unsigned __int64 v16; // rdi
+  unsigned __int64 v17; // rbx
+  __int64 v18; // rdx
   __int64 v19; // rax
-  unsigned __int64 v20; // [rsp+30h] [rbp-48h]
-  __int64 v21; // [rsp+88h] [rbp+10h] BYREF
-  unsigned __int64 v22; // [rsp+98h] [rbp+20h] BYREF
+  __int64 v20; // rax
+  unsigned __int64 v21; // [rsp+30h] [rbp-48h]
+  __int64 v22; // [rsp+88h] [rbp+10h] BYREF
+  unsigned __int64 v23; // [rsp+98h] [rbp+20h] BYREF
 
-  v21 = 0LL;
+  v22 = 0LL;
   if ( (_DWORD)a3 != -1 && bTracingEnabled && (byte_140082201 & 1) != 0 )
   {
     McTemplateK0q_EtwWriteTransfer(a1, &EventBlockThread, a3, a3);
@@ -81,23 +82,23 @@ __int64 __fastcall VidSchWaitForCompletionEvent(__int64 a1, __int64 a2, __int64 
     }
     else
     {
-      v17 = *(_QWORD *)(a2 + 24);
-      v18 = *(int *)(a2 + 16);
-      if ( v17 )
+      v18 = *(_QWORD *)(a2 + 24);
+      v19 = *(int *)(a2 + 16);
+      if ( v18 )
       {
-        v19 = 56 * v18 + 328;
+        v20 = 56 * v19 + 328;
       }
       else
       {
-        v17 = 56 * v18;
+        v18 = 56 * v19;
         if ( (v5 & 1) != 0 )
         {
-          v7 = v6 + v17 + 240;
+          v7 = v6 + v18 + 240;
           goto LABEL_12;
         }
-        v19 = a1 + 1672;
+        v20 = a1 + 1672;
       }
-      v7 = v17 + v19;
+      v7 = v18 + v20;
     }
 LABEL_12:
     *(_QWORD *)(a2 + 72) = v7;
@@ -115,7 +116,7 @@ LABEL_13:
       *(_DWORD *)(a2 + 136) = v8 + 1;
     }
     if ( *(_DWORD *)(a2 + 20) == 1
-      && (v21 = -10000000LL * g_TdrConfig[1], *(_QWORD *)(a2 + 56) = &v21, VidSchiCheckTimeoutForced(a1)) )
+      && (v22 = -10000000LL * g_TdrConfig[1], *(_QWORD *)(a2 + 56) = &v22, VidSchiCheckTimeoutForced(a1)) )
     {
       v9 = 1;
       v10 = 258;
@@ -136,37 +137,39 @@ LABEL_13:
     {
       return v10;
     }
+    v14 = 0LL;
     if ( v9 )
     {
-      v14 = 1;
+      v15 = 1;
     }
     else if ( *(_DWORD *)(a2 + 16) == 3 )
     {
-      v14 = 3;
+      v15 = 3;
     }
     else
     {
-      v14 = 2;
+      v15 = 2;
+      v14 = v6;
     }
     if ( (*(_DWORD *)(*(_QWORD *)(a1 + 16) + 444LL) & 0x200) != 0 )
     {
-      v15 = __rdtsc();
-      v16 = __readmsr(0x400000F6u);
-      v20 = 10 * (v15 - v16) / *((unsigned int *)KeGetCurrentPrcb() + 17);
-      WdLogSingleEntry3(8LL, v16, v15, v20);
+      v16 = __rdtsc();
+      v17 = __readmsr(0x400000F6u);
+      v21 = 10 * (v16 - v17) / *((unsigned int *)KeGetCurrentPrcb() + 17);
+      WdLogSingleEntry3(8LL, v17, v16, v21);
       WdLogGlobalForLineNumber = 4750;
-      if ( v16 > v15 || v20 <= 10000000 * (unsigned __int64)g_TdrConfig[1] )
+      if ( v17 > v16 || v21 <= 10000000 * (unsigned __int64)g_TdrConfig[1] )
       {
         continue;
       }
     }
-    if ( VidSchIsTDRPending(a1) || v14 != 2 || !*(_BYTE *)(a1 + 44) )
+    if ( VidSchIsTDRPending(a1) || v15 != 2 || !*(_BYTE *)(a1 + 44) )
     {
       if ( !v6 )
       {
         goto LABEL_32;
       }
-      if ( v14 != 2 )
+      if ( v15 != 2 )
       {
         goto LABEL_62;
       }
@@ -181,7 +184,7 @@ LABEL_13:
 LABEL_60:
       if ( *(_DWORD *)(v6 + 2160) )
       {
-        v14 = (*(_BYTE *)(v6 + 2153) != 0) + 10;
+        v15 = (*(_BYTE *)(v6 + 2153) != 0) + 10;
       }
 LABEL_62:
       *(_BYTE *)(v6 + 2153) = 0;
@@ -189,17 +192,17 @@ LABEL_62:
       *(_BYTE *)(v6 + 2154) = 0;
       *(_DWORD *)(v6 + 2160) = 0;
 LABEL_32:
-      if ( VidSchIsTDRPending(a1) || (unsigned int)VidSchiReportHwHang(a1, *(_QWORD *)(a2 + 144), v14) )
+      if ( VidSchIsTDRPending(a1) || (unsigned int)VidSchiReportHwHang(a1, *(_QWORD *)(a2 + 144), v15, v14) )
       {
         return v10;
       }
     }
     else
     {
-      v22 = 0LL;
-      if ( !VidSchiPrepareToResetEngine(v6, (__int64 *)&v22) || !VidSchiResetEngines(v6, v22) )
+      v23 = 0LL;
+      if ( !VidSchiPrepareToResetEngine(v6, (__int64 *)&v23) || !VidSchiResetEngines(v6, v23) )
       {
-        v14 = 9;
+        v15 = 9;
         *(_DWORD *)(v6 + 2156) = 0;
         *(_BYTE *)(v6 + 2154) = 0;
         goto LABEL_32;

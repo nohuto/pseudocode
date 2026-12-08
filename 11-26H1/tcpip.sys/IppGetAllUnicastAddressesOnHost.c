@@ -23,7 +23,7 @@ __int64 __fastcall IppGetAllUnicastAddressesOnHost(__int64 a1, __int64 a2, _QWOR
   __int64 v9; // rax
   _QWORD *v10; // r14
   _QWORD *v11; // rbx
-  _QWORD *v12; // rax
+  _QWORD **v12; // rax
   unsigned int v13; // ebx
   __int64 v15; // r8
   __int64 v16; // r10
@@ -108,14 +108,18 @@ LABEL_9:
     RtlReleaseReadLock(v4 + 152, v18);
     if ( Pool2 )
     {
-      qsort(Pool2 + 3, *((unsigned int *)Pool2 + 4), 8uLL, QSortLocalAddrCompProc);
+      qsort(
+        Pool2 + 3,
+        *((unsigned int *)Pool2 + 4),
+        8uLL,
+        (int (__cdecl *)(const void *, const void *))QSortLocalAddrCompProc);
     }
   }
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8 * v9 + 24, 'sapI');
   if ( Pool2 )
   {
-    v12 = (_QWORD *)a3[1];
-    if ( (_QWORD *)*v12 != a3 )
+    v12 = (_QWORD **)a3[1];
+    if ( *v12 != a3 )
     {
       __fastfail(3u);
     }

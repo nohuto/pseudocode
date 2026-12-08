@@ -34,7 +34,7 @@ __int64 __fastcall IpFlcUpdateInterface(__int64 a1)
   __int128 v16; // xmm1
   __int128 v17; // xmm0
   __int128 v18; // xmm1
-  char v20; // al
+  int v20; // eax
   char v21; // al
   int v22; // [rsp+30h] [rbp-D0h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-C8h] BYREF
@@ -106,7 +106,7 @@ __int64 __fastcall IpFlcUpdateInterface(__int64 a1)
         {
           ;
         }
-        v20 = *(_BYTE *)(v1 + 394);
+        v20 = *(unsigned __int8 *)(v1 + 394);
         if ( (v20 & 0x30) != 0 )
         {
           KeReleaseInStackQueuedSpinLock(&LockHandle);

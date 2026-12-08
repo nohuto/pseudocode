@@ -25,7 +25,7 @@ __int64 __fastcall DpiSriovNotification(_QWORD *a1, struct _IRP *a2, __int64 a3,
   }
   if ( a4 >= 4 && a3 )
   {
-    VirtualGpuType = DpiFdoGetVirtualGpuType((__int64)a2);
+    VirtualGpuType = DpiFdoGetVirtualGpuType(a2);
     if ( *(_BYTE *)((VirtualGpuType != 0 ? 0x20 : 0) + v5 + 5524) )
     {
       v11 = VirtualGpuType != 0 ? 0x20 : 0;

@@ -35,18 +35,17 @@ __int64 __fastcall MiDeleteShadowStackPtes(
   _QWORD *v15; // r12
   _QWORD *v16; // r13
   __int64 v17; // rbx
-  __int64 v18; // rdx
-  _QWORD *v19; // rbp
-  __int64 v20; // rbx
+  _QWORD *v18; // rbp
+  __int64 v19; // rbx
   int IsPfnFromChargedSlabAllocation; // eax
-  __int64 v22; // rcx
-  volatile signed __int32 *v23; // rdi
-  int v24; // esi
-  int v25; // ecx
-  __int64 v27; // [rsp+30h] [rbp-78h]
-  unsigned __int8 v28; // [rsp+B0h] [rbp+8h]
+  __int64 v21; // rcx
+  volatile signed __int32 *v22; // rdi
+  int v23; // esi
+  int v24; // ecx
+  __int64 v26; // [rsp+30h] [rbp-78h]
+  unsigned __int8 v27; // [rsp+B0h] [rbp+8h]
 
-  v27 = 0LL;
+  v26 = 0LL;
   if ( a5 )
   {
     if ( (MiFlags & 0x80000000000LL) != 0 )
@@ -63,12 +62,12 @@ __int64 __fastcall MiDeleteShadowStackPtes(
   v12 = 0LL;
   if ( KeGetCurrentIrql() == 2 )
   {
-    v28 = 17;
+    v27 = 17;
     MiLockWorkingSetSharedAtDpc(a2);
   }
   else
   {
-    v28 = MiLockWorkingSetShared(a2);
+    v27 = MiLockWorkingSetShared((_KPROCESS *)a2);
   }
   v15 = 0LL;
   a5 = a3 + 8 * a4;
@@ -103,7 +102,7 @@ LABEL_10:
       *(_QWORD *)a3 = 0LL;
       v15 = (_QWORD *)v17;
       a3 += 8LL;
-      ++v27;
+      ++v26;
       if ( a3 >= a5 )
       {
         v12 = 0LL;
@@ -121,60 +120,59 @@ LABEL_10:
   }
   LOBYTE(v13) = 17;
   MiUnlockWorkingSetShared(a2, v13);
-  v19 = a6;
+  v18 = a6;
   while ( 1 )
   {
-    v20 = (__int64)v15;
+    v19 = (__int64)v15;
     if ( !v15 )
     {
       break;
     }
     v15 = (_QWORD *)*v15;
-    IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v20);
-    v22 = v12 + 1;
+    IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v19);
+    v21 = v12 + 1;
     LODWORD(a5) = 0;
-    v23 = (volatile signed __int32 *)(v20 + 24);
-    v24 = IsPfnFromChargedSlabAllocation;
+    v22 = (volatile signed __int32 *)(v19 + 24);
+    v23 = IsPfnFromChargedSlabAllocation;
     if ( !IsPfnFromChargedSlabAllocation )
     {
-      v22 = v12;
+      v21 = v12;
     }
-    v12 = v22;
-    while ( _interlockedbittestandset64(v23, 0x3FuLL) )
+    v12 = v21;
+    while ( _interlockedbittestandset64(v22, 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&a5);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&a5);
       }
-      while ( *(__int64 *)(v20 + 24) < 0 );
+      while ( *(__int64 *)(v19 + 24) < 0 );
     }
-    MiSetPfnIdentity(v20, 0);
-    *(_QWORD *)(v20 + 24) &= 0xC000000000000000uLL;
-    v25 = *(_DWORD *)(v20 + 32);
-    *(_DWORD *)(v20 + 32) = v25 ^ (unsigned __int16)(v25 ^ (v25 - 2));
-    if ( (_WORD)v25 == 2 )
+    MiSetPfnIdentity(v19, 0);
+    *(_QWORD *)(v19 + 24) &= 0xC000000000000000uLL;
+    v24 = *(_DWORD *)(v19 + 32);
+    *(_DWORD *)(v19 + 32) = v24 ^ (unsigned __int16)(v24 ^ (v24 - 2));
+    if ( (_WORD)v24 == 2 )
     {
-      MiInsertPageInFreeOrZeroedList((v20 + 0x220000000000LL) / 48, 2LL);
+      MiInsertPageInFreeOrZeroedList((v19 + 0x220000000000LL) / 48, 2);
     }
     else
     {
-      *(_DWORD *)(v20 + 32) |= 0x70000u;
-      *(_QWORD *)(v20 + 24) |= 0x4000000000000000uLL;
-      if ( !v24 )
+      *(_DWORD *)(v19 + 32) |= 0x70000u;
+      *(_QWORD *)(v19 + 24) |= 0x4000000000000000uLL;
+      if ( !v23 )
       {
-        ++v19[1];
+        ++v18[1];
       }
     }
-    _InterlockedAnd64((volatile signed __int64 *)v23, 0x7FFFFFFFFFFFFFFFuLL);
+    _InterlockedAnd64((volatile signed __int64 *)v22, 0x7FFFFFFFFFFFFFFFuLL);
   }
-  if ( v28 != 17 )
+  if ( v27 != 17 )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v18) = v28;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v18);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v27);
     }
-    __writecr8(v28);
+    __writecr8(v27);
   }
   return v12;
 }

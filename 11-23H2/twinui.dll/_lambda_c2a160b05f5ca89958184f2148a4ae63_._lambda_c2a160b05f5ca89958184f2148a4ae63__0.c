@@ -9,7 +9,7 @@
 
 __int64 __fastcall lambda_c2a160b05f5ca89958184f2148a4ae63_::_lambda_c2a160b05f5ca89958184f2148a4ae63__0(
         __int64 a1,
-        volatile int *a2,
+        _EVENT_DATA_DESCRIPTOR *a2,
         __int64 a3,
         __int64 *a4,
         __int64 a5,
@@ -18,15 +18,15 @@ __int64 __fastcall lambda_c2a160b05f5ca89958184f2148a4ae63_::_lambda_c2a160b05f5
         _DWORD *a8,
         _QWORD *a9)
 {
-  __int64 v10; // rcx
+  ULONGLONG Ptr; // rcx
   __int64 v11; // rax
   __int64 v12; // rdx
 
-  v10 = *(_QWORD *)a2;
-  *(_QWORD *)a1 = *(_QWORD *)a2;
-  if ( v10 )
+  Ptr = a2->Ptr;
+  *(_QWORD *)a1 = a2->Ptr;
+  if ( Ptr )
   {
-    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v10 + 244), a2);
+    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(Ptr + 244), (volatile int *)a2);
   }
   *(_QWORD *)(a1 + 16) = *(_QWORD *)(a3 + 8);
   *(_QWORD *)(a1 + 24) = *(_QWORD *)(a3 + 16);

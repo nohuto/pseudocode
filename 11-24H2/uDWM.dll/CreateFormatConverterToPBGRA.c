@@ -12,21 +12,21 @@
 __int64 __fastcall CreateFormatConverterToPBGRA(struct IWICBitmapSource *a1, struct IWICBitmap **a2)
 {
   __int64 v4; // rdi
-  __int64 (__fastcall *v5)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v5)(__int64, RTL_SRWLOCK *); // rbx
   int v6; // eax
   unsigned int v7; // ebx
   int v8; // eax
   int v9; // eax
-  __int64 v10; // rcx
-  __int64 v12; // rcx
-  __int64 v13; // rcx
-  __int64 v14; // rcx
+  PVOID v10; // rcx
+  PVOID v12; // rcx
+  PVOID v13; // rcx
+  PVOID Ptr; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
-  __int64 v16; // [rsp+70h] [rbp+30h] BYREF
+  RTL_SRWLOCK v16; // [rsp+70h] [rbp+30h] BYREF
 
-  v16 = 0LL;
+  v16.Ptr = 0LL;
   v4 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 30);
-  v5 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v4 + 80LL);
+  v5 = *(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v4 + 80LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v16);
   v6 = v5(v4, &v16);
   v7 = v6;
@@ -37,16 +37,16 @@ __int64 __fastcall CreateFormatConverterToPBGRA(struct IWICBitmapSource *a1, str
       25LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\bitmapsource.cpp",
       (const char *)(unsigned int)v6);
-    v14 = v16;
-    if ( v16 )
+    Ptr = v16.Ptr;
+    if ( v16.Ptr )
     {
-      v16 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+      v16.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
     }
     return v7;
   }
-  v8 = (*(__int64 (__fastcall **)(__int64, struct IWICBitmapSource *, GUID *, _QWORD, _QWORD, _QWORD, _DWORD))(*(_QWORD *)v16 + 64LL))(
-         v16,
+  v8 = (*(__int64 (__fastcall **)(PVOID, struct IWICBitmapSource *, GUID *, _QWORD, _QWORD, _QWORD, _DWORD))(*(_QWORD *)v16.Ptr + 64LL))(
+         v16.Ptr,
          a1,
          &GUID_WICPixelFormat32bppPBGRA,
          0LL,
@@ -61,19 +61,19 @@ __int64 __fastcall CreateFormatConverterToPBGRA(struct IWICBitmapSource *a1, str
       34LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\bitmapsource.cpp",
       (const char *)(unsigned int)v8);
-    v13 = v16;
-    if ( v16 )
+    v13 = v16.Ptr;
+    if ( v16.Ptr )
     {
-      v16 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+      v16.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v13 + 16LL))(v13);
     }
     return v7;
   }
-  v9 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64, struct IWICBitmap **))(**((_QWORD **)CDesktopManager::s_pDesktopManagerInstance
-                                                                                    + 30)
-                                                                                 + 144LL))(
+  v9 = (*(__int64 (__fastcall **)(_QWORD, PVOID, __int64, struct IWICBitmap **))(**((_QWORD **)CDesktopManager::s_pDesktopManagerInstance
+                                                                                  + 30)
+                                                                               + 144LL))(
          *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 30),
-         v16,
+         v16.Ptr,
          2LL,
          a2);
   v7 = v9;
@@ -84,11 +84,11 @@ __int64 __fastcall CreateFormatConverterToPBGRA(struct IWICBitmapSource *a1, str
       36LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\bitmapsource.cpp",
       (const char *)(unsigned int)v9);
-    v12 = v16;
-    if ( v16 )
+    v12 = v16.Ptr;
+    if ( v16.Ptr )
     {
-      v16 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+      v16.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v12 + 16LL))(v12);
     }
     return v7;
   }
@@ -103,11 +103,11 @@ __int64 __fastcall CreateFormatConverterToPBGRA(struct IWICBitmapSource *a1, str
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v16);
     return v7;
   }
-  v10 = v16;
-  if ( v16 )
+  v10 = v16.Ptr;
+  if ( v16.Ptr )
   {
-    v16 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+    v16.Ptr = 0LL;
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)v10 + 16LL))(v10);
   }
   return 0LL;
 }

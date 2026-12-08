@@ -9,56 +9,56 @@
  *     _guard_dispatch_icall_nop
  */
 
-void __fastcall ndisMDpcX(__int64 a1, __int64 a2)
+void __fastcall ndisMDpcX(__int64 a1, _NDIS_MINIPORT_INTERRUPT *a2)
 {
-  struct _NDIS_MINIPORT_BLOCK *v2; // rdi
+  _NDIS_MINIPORT_BLOCK *Miniport; // rdi
   __int64 Clock; // rbp
-  void (__fastcall *v5)(void *); // r14
+  void (__fastcall *MiniportDpc)(void *); // r14
   char v6; // si
   PKINTERRUPT *p_InterruptObject; // rcx
   KSYNCHRONIZE_ROUTINE *EnableInterruptHandler; // rdx
   __int64 v9; // rax
 
-  v2 = *(struct _NDIS_MINIPORT_BLOCK **)(a2 + 104);
+  Miniport = a2->Miniport;
   Clock = 0LL;
-  v5 = *(void (__fastcall **)(void *))(a2 + 32);
+  MiniportDpc = a2->MiniportDpc;
   if ( HIBYTE(dword_1C00F76B0) )
   {
     v6 = 1;
-    ndisTraceDpcStart(v2, 1u);
+    ndisTraceDpcStart(Miniport, 1u);
     Clock = WmiGetClock(0LL, 0LL);
   }
   else
   {
     v6 = 0;
   }
-  if ( *(_BYTE *)(a2 + 8) )
+  if ( a2->IsDeregistered )
   {
-    if ( _InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 112), 0xFFFFFFFF) == 1 )
+    if ( _InterlockedExchangeAdd(&a2->DpcCount, 0xFFFFFFFF) == 1 )
     {
-      KeSetEvent((PRKEVENT)(a2 + 120), 0, 0);
+      KeSetEvent(&a2->DpcsCompletedEvent, 0, 0);
     }
   }
   else
   {
-    v5(v2->MiniportAdapterContext);
-    if ( _InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 112), 0xFFFFFFFF) == 1 && *(_BYTE *)(a2 + 8) )
+    MiniportDpc(Miniport->MiniportAdapterContext);
+    if ( _InterlockedExchangeAdd(&a2->DpcCount, 0xFFFFFFFF) == 1 && a2->IsDeregistered )
     {
-      KeSetEvent((PRKEVENT)(a2 + 120), 0, 0);
+      KeSetEvent(&a2->DpcsCompletedEvent, 0, 0);
     }
-    p_InterruptObject = &v2->Interrupt->InterruptObject;
+    p_InterruptObject = &Miniport->Interrupt->InterruptObject;
     if ( p_InterruptObject )
     {
-      EnableInterruptHandler = (KSYNCHRONIZE_ROUTINE *)v2->EnableInterruptHandler;
+      EnableInterruptHandler = (KSYNCHRONIZE_ROUTINE *)Miniport->EnableInterruptHandler;
       if ( EnableInterruptHandler )
       {
-        KeSynchronizeExecution(*p_InterruptObject, EnableInterruptHandler, v2->MiniportAdapterContext);
+        KeSynchronizeExecution(*p_InterruptObject, EnableInterruptHandler, Miniport->MiniportAdapterContext);
       }
     }
   }
   if ( v6 )
   {
     v9 = WmiGetClock(0LL, 0LL);
-    ndisTraceDpcEnd(v2, 1u, v9 - Clock);
+    ndisTraceDpcEnd(Miniport, 1u, v9 - Clock);
   }
 }

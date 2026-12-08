@@ -37,22 +37,22 @@ __int64 NtfsUpdateAllInformation(__int64 a1, _QWORD *a2, ...)
   _WORD *v21; // rdx
   __int64 v22; // rcx
   __int64 v23; // [rsp+A0h] [rbp+18h] BYREF
-  va_list va; // [rsp+A0h] [rbp+18h]
-  __int16 *v25; // [rsp+A8h] [rbp+20h] BYREF
-  va_list va1; // [rsp+A8h] [rbp+20h]
+  __int16 *v24; // [rsp+A8h] [rbp+20h] BYREF
   va_list va2; // [rsp+B0h] [rbp+28h] BYREF
+  va_list va; // [rsp+A0h] [rbp+18h]
+  va_list va1; // [rsp+A8h] [rbp+20h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
   v23 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v25 = va_arg(va2, __int16 *);
+  v24 = va_arg(va2, __int16 *);
   v2 = *(_QWORD *)(a1 + 400);
   v5 = a2[14];
   v6 = a2[13];
   v7 = a2[12];
-  v8 = v25;
+  v8 = v24;
   NtfsUpdateScbFromFileObject(*(_QWORD *)(a2[22] + 48LL), v6, 1);
   if ( (*(_DWORD *)(v7 + 4) & 0x10) != 0 )
   {
@@ -111,9 +111,9 @@ __int64 NtfsUpdateAllInformation(__int64 a1, _QWORD *a2, ...)
       *(_QWORD *)(a1 + 400) = v2;
     }
     NtfsPrepareForUpdateDuplicate(a1, v7, (__int64 *)va, (__int64 *)va1, 1, 0);
-    v11 = v25;
+    v11 = v24;
     v12 = v23;
-    if ( !NtfsUpdateDuplicateInfo(a1, v7, v23, v25) )
+    if ( !NtfsUpdateDuplicateInfo(a1, v7, v23, v24) )
     {
       if ( v12 )
       {

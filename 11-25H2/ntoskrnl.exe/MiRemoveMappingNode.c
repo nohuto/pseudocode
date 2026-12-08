@@ -43,7 +43,7 @@ _QWORD *__fastcall MiRemoveMappingNode(ULONG_PTR BugCheckParameter2, ULONG_PTR B
   {
     KeBugCheckEx(0xDAu, 0x106uLL, BugCheckParameter2, v3, 0LL);
   }
-  RtlAvlRemoveNode((unsigned __int64 *)&qword_140E36130, (__int64)v5);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E36130, (__int64)v5);
   MiReleaseSpinLockExclusive(&dword_140E36128, v7);
   return v5;
 }

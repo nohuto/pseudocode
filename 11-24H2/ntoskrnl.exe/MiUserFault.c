@@ -76,8 +76,8 @@ __int64 __fastcall MiUserFault(unsigned __int64 a1)
   unsigned __int64 KernelWaitTime; // r8
   __int64 v42; // rcx
   unsigned __int64 v43; // rdx
-  __int64 v44; // rdi
-  __int64 v45; // rdx
+  _MMSUPPORT_FULL *v44; // rdi
+  unsigned __int8 v45; // dl
   _KPROCESS *v46; // rax
   unsigned __int64 v47; // rcx
   __int64 v48; // rax
@@ -467,12 +467,12 @@ LABEL_60:
     return 3221225494LL;
   }
 LABEL_78:
-  v44 = *(_QWORD *)v2;
+  v44 = *(_MMSUPPORT_FULL **)v2;
   MiUnlockFaultPageTable(v2);
-  v45 = *(unsigned __int8 *)(v2 + 12);
+  v45 = *(_BYTE *)(v2 + 12);
   if ( (*(_BYTE *)(v2 + 13) & 1) == 0 )
   {
-    MiUnlockWorkingSetShared(v44, v45);
+    MiUnlockWorkingSetShared((__int64)v44, v45);
     return valid;
   }
   MiUnlockWorkingSetExclusive(v44, v45);

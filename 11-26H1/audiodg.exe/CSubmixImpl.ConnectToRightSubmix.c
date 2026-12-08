@@ -237,7 +237,9 @@ LABEL_30:
       goto LABEL_52;
     }
   }
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)(a1 + 304), (__int64)a2);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    (__int64 *)(a1 + 304),
+    (struct IAudioProcessingObject *)a2);
   PublishDeviceGraphWnfState();
   v18 = pv;
   pv = 0LL;

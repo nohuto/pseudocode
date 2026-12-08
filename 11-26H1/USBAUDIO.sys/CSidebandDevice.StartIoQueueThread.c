@@ -18,7 +18,14 @@ __int64 __fastcall CSidebandDevice::StartIoQueueThread(char *StartContext)
   *(_OWORD *)(StartContext + 200) = 0LL;
   *(_OWORD *)(StartContext + 216) = 0LL;
   KeInitializeSemaphore((PRKSEMAPHORE)(StartContext + 200), 0, 0x7FFFFFFF);
-  v2 = PsCreateSystemThread(&ThreadHandle, 0x1FFFFFu, 0LL, 0LL, 0LL, CSidebandDevice::staticIoQueueThread, StartContext);
+  v2 = PsCreateSystemThread(
+         &ThreadHandle,
+         0x1FFFFFu,
+         0LL,
+         0LL,
+         0LL,
+         (PKSTART_ROUTINE)CSidebandDevice::staticIoQueueThread,
+         StartContext);
   if ( v2 >= 0 )
   {
     v2 = ObReferenceObjectByHandle(ThreadHandle, 0x1FFFFFu, 0LL, 0, (PVOID *)StartContext + 21, 0LL);

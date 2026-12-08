@@ -124,7 +124,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x160,
-                           (unsigned int)"pcshell\\twinui\\xamlexplorerhost\\lib\\XamlExplorerHostIslandWindow.cpp",
+                           (__int64)"pcshell\\twinui\\xamlexplorerhost\\lib\\XamlExplorerHostIslandWindow.cpp",
                            v13);
   }
   return result;

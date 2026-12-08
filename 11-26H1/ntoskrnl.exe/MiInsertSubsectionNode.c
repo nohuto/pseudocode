@@ -11,15 +11,15 @@
 
 void __fastcall MiInsertSubsectionNode(__int64 a1, __int64 a2, int a3)
 {
-  __int64 *v3; // r14
+  LIST_ENTRY *v3; // r14
   KIRQL v6; // di
-  _QWORD *v7; // r10
+  struct _LIST_ENTRY *Flink; // r10
   bool v8; // r8
   unsigned __int64 v9; // r8
   unsigned __int64 v10; // r9
-  _QWORD *v11; // rax
+  struct _LIST_ENTRY *Blink; // rax
 
-  v3 = (__int64 *)(a1 + 288);
+  v3 = (LIST_ENTRY *)(a1 + 288);
   if ( a3 )
   {
     v6 = 17;
@@ -28,37 +28,37 @@ void __fastcall MiInsertSubsectionNode(__int64 a1, __int64 a2, int a3)
   {
     v6 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 72));
   }
-  v7 = (_QWORD *)*v3;
+  Flink = v3->Flink;
   v8 = 0;
-  if ( !*v3 )
+  if ( !v3->Flink )
   {
     goto LABEL_10;
   }
   while ( 1 )
   {
     v9 = *(unsigned int *)(a2 + 36) | ((*(_DWORD *)(a2 + 32) & 0xFFC0LL) << 26);
-    v10 = *((unsigned int *)v7 - 5) | ((*(_DWORD *)(v7 - 3) & 0xFFC0LL) << 26);
-    if ( v9 <= v10 + *((unsigned int *)v7 - 4) - (*((_DWORD *)v7 - 6) < 0x100000u) && v9 < v10 )
+    v10 = HIDWORD(Flink[-2].Blink) | (((__int64)Flink[-2].Blink & 0xFFC0LL) << 26);
+    if ( v9 <= v10 + LODWORD(Flink[-1].Flink) - (LODWORD(Flink[-2].Blink) < 0x100000) && v9 < v10 )
     {
       break;
     }
-    v11 = (_QWORD *)v7[1];
-    if ( !v11 )
+    Blink = Flink->Blink;
+    if ( !Blink )
     {
       v8 = 1;
       goto LABEL_10;
     }
 LABEL_7:
-    v7 = v11;
+    Flink = Blink;
   }
-  v11 = (_QWORD *)*v7;
-  if ( *v7 )
+  Blink = Flink->Flink;
+  if ( Flink->Flink )
   {
     goto LABEL_7;
   }
   v8 = 0;
 LABEL_10:
-  RtlAvlInsertNodeEx(v3, (unsigned __int64)v7, v8, (_QWORD *)(a2 + 56));
+  RtlAvlInsertNodeEx(v3, (unsigned __int64)Flink, v8, (_QWORD *)(a2 + 56));
   ++*(_QWORD *)(a1 + 296);
   *(_QWORD *)(a1 + 304) = a2;
   if ( v6 != 17 )

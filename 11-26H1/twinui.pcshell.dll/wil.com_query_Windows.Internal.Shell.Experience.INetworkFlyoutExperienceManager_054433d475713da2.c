@@ -8,7 +8,7 @@
  */
 
 _QWORD *__fastcall wil::com_query<Windows::Internal::Shell::Experience::INetworkFlyoutExperienceManager,wil::com_ptr_t<IAgileReference,wil::err_exception_policy> &>(
-        _QWORD *a1,
+        RTL_SRWLOCK *a1,
         __int64 *a2)
 {
   __int64 v3; // rcx
@@ -17,8 +17,8 @@ _QWORD *__fastcall wil::com_query<Windows::Internal::Shell::Experience::INetwork
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v3 = *a2;
-  *a1 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64, GUID *, _QWORD *))(*(_QWORD *)v3 + 24LL))(
+  a1->Ptr = 0LL;
+  v4 = (*(__int64 (__fastcall **)(__int64, GUID *, RTL_SRWLOCK *))(*(_QWORD *)v3 + 24LL))(
          v3,
          &GUID_c9ddc674_b44b_4c67_9d79_2b237d9be05a,
          a1);
@@ -31,5 +31,5 @@ _QWORD *__fastcall wil::com_query<Windows::Internal::Shell::Experience::INetwork
       (const char *)(unsigned int)v4,
       v6);
   }
-  return a1;
+  return &a1->Ptr;
 }

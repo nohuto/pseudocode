@@ -26,10 +26,11 @@ void __fastcall CServiceModule::OnTabtipRequest(CServiceModule *this, struct CPe
   int v15; // [rsp+70h] [rbp+18h] BYREF
 
   v4 = a3;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x6Fu,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnTabtipRequest",
@@ -74,10 +75,11 @@ void __fastcall CServiceModule::OnTabtipRequest(CServiceModule *this, struct CPe
   {
     SetEvent(*((HANDLE *)a2 + 3));
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x70u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnTabtipRequest");

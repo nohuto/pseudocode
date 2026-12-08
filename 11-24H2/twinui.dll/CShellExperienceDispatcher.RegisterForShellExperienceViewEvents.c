@@ -226,7 +226,7 @@ LABEL_43:
       hstringHeader.Reserved.Reserved1 = v19;
       *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] = newString;
       *(_QWORD *)&hstringHeader.Reserved.Reserved2[16] = &v31;
-      v27 = wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf39856c2___((__int64 *)&hstringHeader);
+      v27 = wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf39856c2___(&hstringHeader);
       v18 = v27;
       if ( v27 < 0 )
       {

@@ -88,16 +88,16 @@ __int64 __fastcall CAudioSessionManager::Disconnect(_RTL_CRITICAL_SECTION *a1, u
   v5 = a1;
   v37 = a1;
   v6 = (RTL_SRWLOCK *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v7 = (const wchar_t *)&v5[6];
     if ( v5[6].LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
     {
       v7 = *(const wchar_t **)v7;
     }
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x22u, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, v7);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x22u, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, v7);
   }
   *(_OWORD *)v30 = 0LL;
   v31 = 0LL;

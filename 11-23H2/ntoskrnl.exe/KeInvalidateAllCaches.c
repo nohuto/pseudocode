@@ -47,7 +47,7 @@ BOOLEAN KeInvalidateAllCaches(void)
   CurrentPrcb = KeGetCurrentPrcb();
   if ( KxSetTimeStampBusy(&KiCacheFlushTimeStamp) )
   {
-    KiIpiSendRequestEx((__int64)CurrentPrcb, 1, 0LL, 0LL, 6LL, (void (__fastcall *)(__int64))KeSweepLocalCaches, 0LL);
+    KiIpiSendRequestEx(CurrentPrcb, 1, 0LL, 0LL, 6LL, (void (__fastcall *)(__int64))KeSweepLocalCaches, 0LL);
     _InterlockedIncrement(&KiCacheFlushTimeStamp);
   }
   if ( (_DWORD)KiIrqlFlags )
@@ -62,7 +62,7 @@ BOOLEAN KeInvalidateAllCaches(void)
       v7[5] &= v8;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(v6);
+        KiRemoveSystemWorkPriorityKick((__int64)v6);
       }
     }
   }

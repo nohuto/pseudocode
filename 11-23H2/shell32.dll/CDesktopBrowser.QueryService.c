@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CDesktopBrowser::QueryService(
         CDesktopBrowser *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         const struct _GUID *a3,
         void **a4)
 {

@@ -109,7 +109,7 @@ __int64 __fastcall IPSecNlSendTunnelDatagram(
               v14 = Parameter;
               NetioExpandKernelStackAndCallout(
                 gTunnelStackBlock,
-                IPSecNlSendTunnelDatagramExpandStack,
+                (PEXPAND_STACK_CALLOUT)IPSecNlSendTunnelDatagramExpandStack,
                 Parameter,
                 v24,
                 v31,
@@ -145,7 +145,7 @@ __int64 __fastcall IPSecNlSendTunnelDatagram(
   if ( byte_1C0222840 && (dword_1C021E6F8 & 2) != 0 )
   {
     v28 = WfpErrorToNtStatus(v15);
-    IpsecReportPacketDropToPktMon(a2, v28, 0, 0, 0, 0LL, 0LL, 0, 0, 0, -536838130);
+    IpsecReportPacketDropToPktMon((NET_BUFFER_LIST *)a2, v28, 0, 0, 0, 0LL, 0LL, 0, 0, 0, -536838130);
   }
   v29 = WfpErrorToNtStatus(v15);
   IPSecFireDiagEvent((int *)v34, 0LL, 0LL, 0, *(_DWORD *)(a3 + 216), v29, a2);

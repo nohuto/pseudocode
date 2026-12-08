@@ -299,7 +299,7 @@ __int64 __fastcall XamlAltTabViewHost::RuntimeClassInitialize(
     v58 = (winrt::impl::implements_delegate_base *)*((_QWORD *)XamlAltTabViewHost::s_cachedDataSource + 5);
     winrt::Windows::Foundation::IUnknown::add_ref(&v58);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, (__int64 *)&v58);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 19, (__int64 *)&v58);
   if ( v58 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v58);

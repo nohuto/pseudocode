@@ -18,6 +18,6 @@ _QWORD *__fastcall std::_Func_impl_no_alloc__lambda_aa732a8a991b7eb0f1632fe44cff
   a2[2] = a1[2];
   wil::com_ptr_t<IDuckingController,wil::err_returncode_policy>::com_ptr_t<IDuckingController,wil::err_returncode_policy>(
     a2 + 3,
-    a1[3]);
+    (_RTL_CRITICAL_SECTION *)a1[3]);
   return a2;
 }

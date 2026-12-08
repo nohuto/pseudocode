@@ -70,7 +70,7 @@ void __fastcall PopDiagTraceIrpFinishTelemetry(__int64 a1)
     v8 = &SourceString;
     if ( v2 < 0 && !*(_DWORD *)(v3 + 188) )
     {
-      DeviceThatFailedIrp = IoFindDeviceThatFailedIrp(a1);
+      DeviceThatFailedIrp = IoFindDeviceThatFailedIrp((IRP *)a1);
       if ( (int)PopDiagGetDriverName(DeviceThatFailedIrp, v39) >= 0 )
       {
         v8 = v39;
@@ -106,7 +106,13 @@ void __fastcall PopDiagTraceIrpFinishTelemetry(__int64 a1)
       v36 = 4LL;
       v20 = 0x1000000LL;
       v38 = 8LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E075F8, word_14004DD8A, 0LL, 0LL, 11, v21);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140E075F8,
+        (unsigned __int8 *)word_14004DD8A,
+        0LL,
+        0LL,
+        0xBu,
+        (PEVENT_DATA_DESCRIPTOR)v21);
     }
   }
 }

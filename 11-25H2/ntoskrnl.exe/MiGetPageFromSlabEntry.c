@@ -30,7 +30,8 @@ __int64 __fastcall MiGetPageFromSlabEntry(__int64 a1, __int64 a2)
   }
   v4 = (unsigned int *)(a1 + 64);
   v5 = *(_DWORD *)(a1 + 80) & (unsigned int)-(*(_DWORD *)(a1 + 80) < LODWORD(MiPageSizes[(*(_DWORD *)(a2 + 136) >> 4) & 3]));
-  if ( !_bittest64(*(const signed __int64 **)(a1 + 72), v5) && (unsigned int)RtlInterlockedSetClearRun(a1 + 64, v5, 1u) )
+  if ( !_bittest64(*(const signed __int64 **)(a1 + 72), v5)
+    && (unsigned int)RtlInterlockedSetClearRun((RTL_BITMAP *)(a1 + 64), v5, 1u) )
   {
     goto LABEL_14;
   }
@@ -89,7 +90,7 @@ LABEL_12:
       return -1LL;
     }
   }
-  while ( !(unsigned int)RtlInterlockedSetClearRun(a1 + 64, v15, 1u) );
+  while ( !(unsigned int)RtlInterlockedSetClearRun((RTL_BITMAP *)(a1 + 64), v15, 1u) );
 LABEL_14:
   _InterlockedDecrement((volatile signed __int32 *)(a1 + 84));
   _InterlockedDecrement((volatile signed __int32 *)(a2 + 96));

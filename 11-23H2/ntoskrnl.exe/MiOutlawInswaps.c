@@ -16,7 +16,7 @@ __int64 __fastcall MiOutlawInswaps(__int64 a1)
   __int64 v2; // rbx
   unsigned __int64 v3; // rsi
   __int64 WorkingSetSwapSupport; // rbp
-  __int64 v5; // rcx
+  _MMSUPPORT_FULL *v5; // rcx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -44,7 +44,7 @@ __int64 __fastcall MiOutlawInswaps(__int64 a1)
       SchedulerAssist[5] &= v10;
       if ( v11 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

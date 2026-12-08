@@ -81,7 +81,7 @@ __int64 __fastcall VirtualDesktopHotKeyWindow::CreateAdjacentDesktop(
   HWND TrayWindowForMonitor; // rax
   HWND v44; // r12
   __int64 v45; // rdi
-  __int64 (__fastcall *v46)(__int64, _QWORD, HWND, _QWORD, _QWORD, struct tagRECT *, GUID *, volatile signed __int32 **); // rbx
+  __int64 (__fastcall *v46)(__int64, _QWORD, HWND, _QWORD, _QWORD, struct tagRECT *, GUID *, VirtualDesktopGestureWindow **); // rbx
   int v47; // eax
   __int64 v48; // rdx
   void *v49; // r8
@@ -89,11 +89,11 @@ __int64 __fastcall VirtualDesktopHotKeyWindow::CreateAdjacentDesktop(
   __int64 v51; // rcx
   __int64 *v52; // rcx
   HWND WindowW; // rdi
-  void *dwData; // rbx
+  __int64 *dwData; // rbx
   __int64 v56; // rcx
   const char *v57; // r9
   int v58[2]; // [rsp+50h] [rbp-B0h] BYREF
-  volatile signed __int32 *v59; // [rsp+58h] [rbp-A8h] BYREF
+  VirtualDesktopGestureWindow *v59; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v60; // [rsp+60h] [rbp-A0h] BYREF
   struct IDCompThumbnail *v61; // [rsp+68h] [rbp-98h] BYREF
   int v62; // [rsp+70h] [rbp-90h] BYREF
@@ -160,14 +160,14 @@ __int64 __fastcall VirtualDesktopHotKeyWindow::CreateAdjacentDesktop(
         if ( tip2::details::shared_data<1,0,0>::is_running((__int64)(v71 + 2)) )
         {
           v17 = v71;
-          v59 = v71;
+          v59 = (VirtualDesktopGestureWindow *)v71;
           if ( v71 )
           {
             _InterlockedIncrement(v71 + 88);
           }
           tip2::details::shared_data<1,0,0>::begin_update((__int64)(v17 + 2));
           *((_BYTE *)v17 + 281) = 1;
-          tip2::test_data_control<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>::~test_data_control<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>(&v59);
+          tip2::test_data_control<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>::~test_data_control<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>((volatile signed __int32 **)&v59);
           tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)(v71 + 2));
         }
         tip2::test_watcher<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>::~test_watcher<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>((__int64)&v67);
@@ -363,7 +363,7 @@ LABEL_70:
             v75.bottom = Rect.bottom - Rect.top;
             v59 = 0LL;
             v45 = *((_QWORD *)this + 7);
-            v46 = *(__int64 (__fastcall **)(__int64, _QWORD, HWND, _QWORD, _QWORD, struct tagRECT *, GUID *, volatile signed __int32 **))(*(_QWORD *)v45 + 64LL);
+            v46 = *(__int64 (__fastcall **)(__int64, _QWORD, HWND, _QWORD, _QWORD, struct tagRECT *, GUID *, VirtualDesktopGestureWindow **))(*(_QWORD *)v45 + 64LL);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v59);
             v47 = v46(
                     v45,
@@ -389,7 +389,7 @@ LABEL_71:
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v60);
               goto LABEL_72;
             }
-            v47 = (*(__int64 (__fastcall **)(volatile signed __int32 *, tagRECT *, _QWORD, _QWORD))(*(_QWORD *)v59 + 24LL))(
+            v47 = (*(__int64 (__fastcall **)(VirtualDesktopGestureWindow *, tagRECT *, _QWORD, _QWORD))(*(_QWORD *)v59 + 24LL))(
                     v59,
                     &Rect,
                     0LL,
@@ -431,14 +431,14 @@ LABEL_61:
           CCoSimpleArray<ENUMERATED_WINDOW,4294967294,CSimpleArrayStandardCompareHelper<ENUMERATED_WINDOW>>::~CCoSimpleArray<ENUMERATED_WINDOW,4294967294,CSimpleArrayStandardCompareHelper<ENUMERATED_WINDOW>>((__int64)&v67);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v58);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v61);
-          __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((__int64)a4);
+          __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(a4);
           return 0LL;
         }
         WindowW = FindWindowW(L"Shell_TrayWnd", 0LL);
         if ( WindowW )
         {
-          dwData = operator new(72LL, (const struct std::nothrow_t *)&std::nothrow);
-          v59 = (volatile signed __int32 *)dwData;
+          dwData = (__int64 *)operator new(72LL, (const struct std::nothrow_t *)&std::nothrow);
+          v59 = (VirtualDesktopGestureWindow *)dwData;
           if ( !dwData )
           {
             LastError = -2147024882;
@@ -446,24 +446,24 @@ LABEL_61:
             v32 = 287LL;
             goto LABEL_70;
           }
-          *((_QWORD *)dwData + 1) = 0LL;
-          *((_QWORD *)dwData + 2) = 0LL;
-          *((_QWORD *)dwData + 5) = 0LL;
+          dwData[1] = 0LL;
+          dwData[2] = 0LL;
+          dwData[5] = 0LL;
           *((_DWORD *)dwData + 12) = 0;
-          *((_QWORD *)dwData + 7) = v10;
-          *((_QWORD *)dwData + 8) = 0LL;
-          v59 = (volatile signed __int32 *)this;
+          dwData[7] = (__int64)v10;
+          dwData[8] = 0LL;
+          v59 = this;
           Microsoft::WRL::ComPtr<VirtualDesktopGestureWindow>::InternalAddRef((__int64 *)&v59);
-          v56 = *((_QWORD *)dwData + 5);
-          *((_QWORD *)dwData + 5) = this;
+          v56 = dwData[5];
+          dwData[5] = (__int64)this;
           if ( v56 )
           {
             (*(void (__fastcall **)(__int64))(*(_QWORD *)(v56 + 16) + 16LL))(v56 + 16);
           }
           *((_DWORD *)dwData + 12) = a6->left;
-          Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)dwData + 1, (__int64)a3);
-          *(_QWORD *)dwData = *((_QWORD *)this + 25);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)dwData + 8);
+          Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=(dwData + 1, (__int64)a3);
+          *dwData = *((_QWORD *)this + 25);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(dwData + 8);
           if ( !SendMessageCallbackW(
                   WindowW,
                   0x5C1u,
@@ -494,7 +494,7 @@ LABEL_61:
         LastError = -2147467259;
 LABEL_74:
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v61);
-        __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((__int64)a4);
+        __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(a4);
         return LastError;
       }
       v28 = 240LL;
@@ -510,6 +510,6 @@ LABEL_74:
       (const char *)(unsigned int)BackgroundThumbnail);
     goto LABEL_74;
   }
-  __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((__int64)a4);
+  __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(a4);
   return 2147500037LL;
 }

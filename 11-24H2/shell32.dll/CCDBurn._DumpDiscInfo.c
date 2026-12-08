@@ -28,9 +28,9 @@ __int64 __fastcall CCDBurn::_DumpDiscInfo(const unsigned __int16 *a1)
       CachedMediaInfoKeyPath = (unsigned __int16)v3 | 0x80070000;
     }
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Du, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, a1);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x2Du, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, a1);
   }
   return (unsigned int)CachedMediaInfoKeyPath;
 }

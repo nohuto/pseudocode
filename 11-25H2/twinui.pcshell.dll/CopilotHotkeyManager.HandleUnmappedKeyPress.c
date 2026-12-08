@@ -23,7 +23,7 @@ void __fastcall CopilotHotkeyManager::HandleUnmappedKeyPress(CopilotHotkeyManage
   CopilotKeyAppHelpers *v5; // rcx
   bool IsDeviceRegionEEA; // bl
   volatile signed __int32 *v7; // rax
-  __int128 v8; // [rsp+20h] [rbp-50h] BYREF
+  GUID v8; // [rsp+20h] [rbp-50h] BYREF
   void **v9; // [rsp+30h] [rbp-40h] BYREF
   _BYTE v10[48]; // [rsp+38h] [rbp-38h] BYREF
   volatile signed __int32 *v11; // [rsp+68h] [rbp-8h]
@@ -59,7 +59,7 @@ void __fastcall CopilotHotkeyManager::HandleUnmappedKeyPress(CopilotHotkeyManage
   tip2::test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>((volatile signed __int32 **)&v8);
   v7 = v12;
   v12 = 0LL;
-  *(_QWORD *)&v8 = v7;
+  *(_QWORD *)&v8.Data1 = v7;
   if ( IsDeviceRegionEEA )
   {
     CopilotHotkeyManager::HandleUnmappedKeyPress_EEA((__int64)a1, a2, (volatile signed __int32 **)&v8);

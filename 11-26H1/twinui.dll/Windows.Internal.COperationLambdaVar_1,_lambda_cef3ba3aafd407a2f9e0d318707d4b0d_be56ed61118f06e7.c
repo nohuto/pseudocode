@@ -36,7 +36,7 @@ __int64 __fastcall Windows::Internal::COperationLambdaVar<1,_lambda_cef3ba3aafd4
            &v11);
     v8 = v11;
   }
-  v9 = _lambda_cef3ba3aafd407a2f9e0d318707d4b0d_::operator()(a1 + 8, a2, v5, (__int64)v8, a4);
+  v9 = _lambda_cef3ba3aafd407a2f9e0d318707d4b0d_::operator()(a1 + 8, a2, v5, v8, a4);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
   return v9;
 }

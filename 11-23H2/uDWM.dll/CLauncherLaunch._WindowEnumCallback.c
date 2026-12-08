@@ -17,7 +17,7 @@ char __fastcall CLauncherLaunch::_WindowEnumCallback(struct tagRECT *a1, struct 
   char v9; // r14
   CBaseObject *v10; // rdi
   int v11; // esi
-  int v12; // ecx
+  LONG v12; // ecx
   int v13; // eax
   struct CAnimationComponent *v15; // [rsp+68h] [rbp+20h] BYREF
 

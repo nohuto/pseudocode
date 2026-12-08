@@ -21,7 +21,7 @@ void __fastcall wistd::__function::__func<_lambda_27e2a3ac73e95be6f7403a2f326512
   {
     winrt::impl::as<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,0>(
       (__int64 *)&v2,
-      (volatile signed __int64 *)v1.lpVtbl);
+      v1.lpVtbl);
     SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting::UpdateOrganizationSetting(v2);
     if ( v2 )
     {

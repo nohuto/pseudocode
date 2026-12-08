@@ -12,7 +12,7 @@
 char __fastcall MiLaunchZeroWorkers(__int64 a1)
 {
   __int64 v1; // rbp
-  __int64 (__fastcall *v3)(); // r13
+  void (__fastcall *v3)(__int64); // r13
   _KTHREAD *CurrentThread; // rcx
   ULONG_PTR v5; // r12
   __int64 v6; // r15

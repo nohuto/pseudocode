@@ -17,7 +17,7 @@ struct wil::details::IFailureCallback *__fastcall tip2::tip_test<tip2::details::
 {
   volatile signed __int32 *v4; // rcx
   volatile signed __int32 **v5; // rax
-  __int128 v7; // [rsp+20h] [rbp-18h] BYREF
+  GUID v7; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = *a1;
   if ( v4 && tip2::details::shared_data<1,0,0>::has_ever_started((__int64)(v4 + 2)) )

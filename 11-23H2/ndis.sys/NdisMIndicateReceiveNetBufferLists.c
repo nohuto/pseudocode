@@ -128,7 +128,7 @@ void __stdcall NdisMIndicateReceiveNetBufferLists(
         if ( (*(_DWORD *)(v17 + 56) & 1) != 0 )
         {
           PktMonClientNblLogNdis(
-            (__int64)MiniportAdapterHandle + 5872,
+            (_PKTMON_EDGE_CONTEXT *)((char *)MiniportAdapterHandle + 5872),
             (__int64)NetBufferList,
             *(__int64 *)&PortNumber,
             1LL);

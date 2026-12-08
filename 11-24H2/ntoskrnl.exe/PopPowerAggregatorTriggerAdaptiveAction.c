@@ -73,7 +73,7 @@ LABEL_9:
     dword_140F09CD0 = a1;
   }
 LABEL_14:
-  result = PopReleaseRwLock(&PopPowerAggregatorLock);
+  result = PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   if ( v8[0] != 17 )
   {
     v7[2] = 0;

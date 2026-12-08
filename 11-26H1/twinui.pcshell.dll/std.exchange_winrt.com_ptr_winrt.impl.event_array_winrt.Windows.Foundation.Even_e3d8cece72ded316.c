@@ -8,24 +8,24 @@
 
 __int64 *__fastcall std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>>>(
         __int64 *a1,
-        __int64 *a2,
+        RTL_SRWLOCK *a2,
         __int64 *a3)
 {
-  __int64 v3; // rax
-  __int64 v7; // rax
+  PVOID Ptr; // rax
+  void *v7; // rax
 
-  v3 = *a2;
-  *a2 = 0LL;
-  *a1 = v3;
-  if ( a2 != a3 )
+  Ptr = a2->Ptr;
+  a2->Ptr = 0LL;
+  *a1 = (__int64)Ptr;
+  if ( a2 != (RTL_SRWLOCK *)a3 )
   {
-    if ( *a2 )
+    if ( a2->Ptr )
     {
-      winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref(a2);
+      winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)a2);
     }
-    v7 = *a3;
+    v7 = (void *)*a3;
     *a3 = 0LL;
-    *a2 = v7;
+    a2->Ptr = v7;
   }
   return a1;
 }

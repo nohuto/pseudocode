@@ -52,7 +52,7 @@ char __fastcall CcReapPrivateVolumeCachemapWorkerThread(_QWORD *a1)
     }
     *v7 = v5;
     *(_QWORD *)(v5 + 8) = v7;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -86,7 +86,7 @@ LABEL_16:
   *a1 = v1 + 96;
   *v9 = a1;
   *(_QWORD *)(v1 + 104) = a1;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v10 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

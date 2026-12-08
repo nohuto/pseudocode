@@ -25,7 +25,7 @@ __int64 __fastcall CDefView::_GetUIObjectFromItemArray(
   struct _DPA *v12[2]; // [rsp+50h] [rbp-18h] BYREF
 
   v12[0] = 0LL;
-  ChildIdArrayFromItemArray = CDefView::_GetChildIdArrayFromItemArray((__int64)this, (__int64)a2, v12, &v10, &pv);
+  ChildIdArrayFromItemArray = CDefView::_GetChildIdArrayFromItemArray((__int64)this, a2, v12, &v10, &pv);
   if ( ChildIdArrayFromItemArray >= 0 )
   {
     ChildIdArrayFromItemArray = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, LPVOID, struct _GUID *, _QWORD, void **))(**((_QWORD **)this + 75) + 80LL))(

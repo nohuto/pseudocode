@@ -45,7 +45,7 @@ __int64 __fastcall ACPIEcStartDevice(ULONG_PTR a1, __int64 a2)
   result = ACPIInitStartDevice(
              a1,
              v5,
-             (void (__fastcall *)(__int64, __int64, __int64))&ACPIEcStartDeviceCompletion,
+             (void (__fastcall *)(__int64, __int64, __int64))ACPIEcStartDeviceCompletion,
              a2,
              a2);
   if ( (int)result >= 0 )

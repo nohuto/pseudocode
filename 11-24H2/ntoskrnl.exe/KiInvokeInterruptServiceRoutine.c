@@ -33,7 +33,7 @@ bool __fastcall KiInvokeInterruptServiceRoutine(struct _KINTERRUPT *a1, unsigned
   __int64 v18; // [rsp+64h] [rbp-9Ch]
   int v19; // [rsp+6Ch] [rbp-94h]
   __int64 v20; // [rsp+70h] [rbp-90h]
-  void *v21; // [rsp+78h] [rbp-88h]
+  void (__fastcall __noreturn *v21)(__int64, __int64); // [rsp+78h] [rbp-88h]
   __int128 *p_Object; // [rsp+80h] [rbp-80h]
   __int64 v23; // [rsp+88h] [rbp-78h]
   __int64 v24; // [rsp+90h] [rbp-70h]
@@ -85,7 +85,7 @@ bool __fastcall KiInvokeInterruptServiceRoutine(struct _KINTERRUPT *a1, unsigned
       v26.DueTime.QuadPart = 0LL;
       v26.Header.WaitListHead.Blink = &v26.Header.WaitListHead;
       v26.Header.WaitListHead.Flink = &v26.Header.WaitListHead;
-      v21 = &KiPassiveIsrWatchdog;
+      v21 = KiPassiveIsrWatchdog;
       v26.Period = 0;
       v26.Processor = 0;
       v25 = 0LL;
@@ -109,7 +109,7 @@ bool __fastcall KiInvokeInterruptServiceRoutine(struct _KINTERRUPT *a1, unsigned
   v12 = v11;
   if ( v9 )
   {
-    PerfInfoLogInterrupt((__int64)a1, (a3 << 8) | v11, (__int64)v27);
+    PerfInfoLogInterrupt(a1, (a3 << 8) | v11, (__int64)v27);
   }
   if ( v14 && !KeCancelTimer(&v26) )
   {

@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall RtlpTimeToTimeFieldsNoLeapSeconds(__int64 *a1, _WORD *a2)
+__int64 __fastcall RtlpTimeToTimeFieldsNoLeapSeconds(__int64 *a1, PTIME_FIELDS a2)
 {
   __int64 v2; // r8
   __int64 v4; // rcx
@@ -49,7 +49,7 @@ __int64 __fastcall RtlpTimeToTimeFieldsNoLeapSeconds(__int64 *a1, _WORD *a2)
     v7 = -(__int64)v7;
   }
   v8 = v5 - 86400000 * v7;
-  a2[7] = ((int)v7 + 1) % 7u;
+  a2->Weekday = ((int)v7 + 1) % 7u;
   v9 = (100 * ((unsigned int)v7 % 0x23AB1) + 75) / 0x37BB49;
   v10 = (unsigned int)v7 % 0x23AB1 - 36524 * v9;
   v11 = (100 * (v10 % 0x5B5) + 75) / 0x8EAD;
@@ -67,14 +67,14 @@ __int64 __fastcall RtlpTimeToTimeFieldsNoLeapSeconds(__int64 *a1, _WORD *a2)
     v16 = LeapYearDayToMonth;
     v17 = LeapYearDaysPrecedingMonth[LeapYearDayToMonth[v15]];
   }
-  a2[1] = v16[v15] + 1;
-  a2[2] = v15 - v17 + 1;
+  a2->Month = v16[v15] + 1;
+  a2->Day = v15 - v17 + 1;
   v18 = v8 / 0x3E8 / 0x3C;
-  *a2 = v13 + 1601;
-  a2[3] = v18 / 0x3C;
-  a2[4] = v18 % 0x3C;
-  a2[5] = v8 / 0x3E8 % 0x3C;
+  a2->Year = v13 + 1601;
+  a2->Hour = v18 / 0x3C;
+  a2->Minute = v18 % 0x3C;
+  a2->Second = v8 / 0x3E8 % 0x3C;
   result = 1000LL;
-  a2[6] = v8 % 0x3E8;
+  a2->Milliseconds = v8 % 0x3E8;
   return result;
 }

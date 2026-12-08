@@ -11,5 +11,5 @@ void __fastcall PINENTRY::Destruct(PINENTRY *this)
 {
   ILFree(*(LPITEMIDLIST *)this);
   *((_DWORD *)this + 6) = 0;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

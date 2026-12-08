@@ -11,7 +11,7 @@
 int SystemSettings::DataModel::_dynamic_initializer_for__c_contextualReadingVerbosityItems__()
 {
   std::wstring::wstring(
-    (__int64)&unk_1803A48F0,
+    (__int64)byte_1803A48F0,
     (__int64)L"SystemSettings_Accessibility_Narrator_ContextualReadingAmount1");
   dword_1803A4910 = 1;
   byte_1803A4914 = 0;
@@ -35,5 +35,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_contextualReadingVerb
     (__int64)L"SystemSettings_Accessibility_Narrator_ContextualReadingAmount5");
   dword_1803A49B0 = 5;
   byte_1803A49B4 = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_contextualReadingVerbosityItems__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_contextualReadingVerbosityItems__);
 }

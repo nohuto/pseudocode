@@ -32,7 +32,7 @@ __int64 __fastcall PspSetupUserProcessAddressSpace(__int64 a1, _KPROCESS *a2, __
   __int64 result; // rax
   int v13; // r14d
   int v14; // ebx
-  __int64 ProcessServerSilo; // rax
+  _EJOB *ProcessServerSilo; // rax
   int inited; // ebx
   int v17; // r14d
   ULONG_PTR v18; // rcx
@@ -77,7 +77,7 @@ __int64 __fastcall PspSetupUserProcessAddressSpace(__int64 a1, _KPROCESS *a2, __
   {
     v8[259] = PsDefaultLoaderThreads;
   }
-  ProcessServerSilo = PsGetProcessServerSilo((__int64)a2);
+  ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)a2);
   if ( *((_BYTE *)PsGetServerSiloGlobals(ProcessServerSilo) + 1016) )
   {
     v8[2] = v14 | 0x20000000;

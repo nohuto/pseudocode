@@ -39,7 +39,7 @@ __int64 __fastcall MiProtectEnclavePages(
         __int64 *a11)
 {
   int v11; // eax
-  __int64 v12; // r15
+  unsigned __int64 v12; // r15
   __int64 v13; // rax
   __int64 v14; // r10
   __int64 result; // rax
@@ -50,7 +50,7 @@ __int64 __fastcall MiProtectEnclavePages(
   unsigned __int64 v20; // r15
   unsigned __int64 v21; // r14
   __int64 *ProcessorFlushList; // r13
-  char *p_Blink; // rbx
+  _KPROCESS *v23; // rbx
   unsigned __int64 ValidPte; // rdi
   unsigned __int8 v25; // al
   __int64 v26; // rcx
@@ -164,15 +164,15 @@ LABEL_29:
   v36 = -1LL;
   v39 = 0;
   ProcessorFlushList = 0LL;
-  p_Blink = (char *)&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-  v42 = (__int64)p_Blink;
+  v23 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+  v42 = (__int64)v23;
   if ( !v19 )
   {
     v18 = a7 & 2 | 4;
   }
   v41 = v19 != 0 ? 2 : 4;
   ValidPte = MiMakeValidPte(v20, -1LL, v18 | 0x80000000);
-  v25 = MiLockWorkingSetShared((__int64)p_Blink);
+  v25 = MiLockWorkingSetShared(v23);
   v38 = 0;
   v26 = -1LL;
   v35 = v25;
@@ -198,13 +198,13 @@ LABEL_29:
       }
       else
       {
-        if ( (unsigned int)MiWorkingSetIsContended((__int64)p_Blink, 0) || KeShouldYieldProcessor() )
+        if ( (unsigned int)MiWorkingSetIsContended((__int64)v23, 0) || KeShouldYieldProcessor() )
         {
           goto LABEL_40;
         }
         if ( v21 )
         {
-          if ( !(unsigned int)MiPageTableLockIsContended((__int64)p_Blink, v21) )
+          if ( !(unsigned int)MiPageTableLockIsContended((__int64)v23, v21) )
           {
             v28 = BugCheckParameter1;
 LABEL_46:
@@ -220,11 +220,11 @@ LABEL_40:
           ProcessorFlushList = 0LL;
           if ( v21 )
           {
-            MiUnlockPageTable((__int64)p_Blink, v21);
+            MiUnlockPageTable((__int64)v23, v21);
             v21 = 0LL;
           }
-          MiUnlockWorkingSetShared((__int64)p_Blink, v35);
-          MiLockWorkingSetShared((__int64)p_Blink);
+          MiUnlockWorkingSetShared((__int64)v23, v35);
+          MiLockWorkingSetShared(v23);
         }
       }
 LABEL_47:
@@ -233,7 +233,7 @@ LABEL_47:
       ProcessorFlushList = 0LL;
       if ( v21 )
       {
-        MiUnlockPageTable((__int64)p_Blink, v21);
+        MiUnlockPageTable((__int64)v23, v21);
       }
       v21 = ((BugCheckParameter1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       MiMakeSystemAddressValid(BugCheckParameter1, (*(_DWORD *)(v46 + 48) >> 12) & 0x7F, v35, 0);
@@ -290,7 +290,7 @@ LABEL_64:
       }
       v26 = v40;
       v16 = a8;
-      p_Blink = (char *)v42;
+      v23 = (_KPROCESS *)v42;
       v36 = v40;
 LABEL_72:
       v28 = BugCheckParameter1 + 8;
@@ -300,7 +300,7 @@ LABEL_72:
     v33 = v39;
     if ( ++v38 < v41 )
     {
-      p_Blink = (char *)v42;
+      v23 = (_KPROCESS *)v42;
       v27 = v44;
       v36 = v26;
       continue;

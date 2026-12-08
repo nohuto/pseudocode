@@ -21,7 +21,7 @@ __int64 __fastcall CBtLeAudioResourceManager::GetBTLEAudio_StreamContextFromStre
   int *v11; // r9
   __int64 v12; // rdx
   __int64 v13; // rcx
-  HINSTANCE__ *v14; // r8
+  IMAGE_DOS_HEADER *v14; // r8
   int v15; // edi
   unsigned int v16; // ebx
 

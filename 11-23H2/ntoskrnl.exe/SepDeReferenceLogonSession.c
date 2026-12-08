@@ -73,7 +73,7 @@ void __fastcall SepDeReferenceLogonSession(_DWORD *a1, _EJOB *a2)
     KeLeaveCriticalRegion();
     if ( (*(_DWORD *)(i + 32) & 4) != 0 && (*(_DWORD *)(i + 16) || *(_DWORD *)(i + 20)) )
     {
-      SepDeReferenceLogonSession(i + 16, *(_QWORD *)(i + 184));
+      SepDeReferenceLogonSession((_DWORD *)(i + 16), *(_EJOB **)(i + 184));
     }
     v10 = *(void **)(i + 48);
     if ( v10 )

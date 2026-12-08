@@ -14,9 +14,9 @@
 
 __int64 __fastcall CServiceModule::_EnableDisablePenProcessTypes(const struct _GUID *this, int a2)
 {
-  __int64 v4; // r8
+  TRACEHANDLE Logger; // r8
   int ManualOverride; // ebp
-  __int64 v6; // r8
+  TRACEHANDLE v6; // r8
   bool v7; // zf
   int v8; // eax
   unsigned int v9; // ebx
@@ -26,16 +26,16 @@ __int64 __fastcall CServiceModule::_EnableDisablePenProcessTypes(const struct _G
   int v13; // eax
   _DWORD v15[6]; // [rsp+20h] [rbp-38h] BYREF
 
-  v4 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
-  if ( v4 )
+  Logger = WPP_GLOBAL_Control[1].Logger;
+  if ( Logger )
   {
-    PrivateTraceEvent(this, 1561, v4, 1);
+    PrivateTraceEvent(this, 1561, Logger, 1);
   }
   ManualOverride = GetManualOverride();
-  v6 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
+  v6 = WPP_GLOBAL_Control[1].Logger;
   if ( v6 )
   {
-    PrivateTraceEvent(WPP_GLOBAL_Control, 1561, v6, 2);
+    PrivateTraceEvent((const struct _GUID *)WPP_GLOBAL_Control, 1561, v6, 2);
   }
   v15[0] = a2;
   v7 = GetSystemMetrics(67) == 0;

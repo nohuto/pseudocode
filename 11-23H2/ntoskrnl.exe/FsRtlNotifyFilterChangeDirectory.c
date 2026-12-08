@@ -178,7 +178,7 @@ LABEL_9:
     v24->Flink = &p_ListEntry->ListEntry;
     *((_QWORD *)Pool2 + 7) = p_ListEntry;
     _InterlockedAdd((volatile signed __int32 *)Pool2 + 28, v16);
-    FsRtlNotifySetCancelRoutine((__int64)NotifyIrp, 0LL);
+    FsRtlNotifySetCancelRoutine(NotifyIrp, 0LL);
     goto LABEL_39;
   }
   FsRtlCheckNotifyForDelete(NotifyList, (__int64)v12);

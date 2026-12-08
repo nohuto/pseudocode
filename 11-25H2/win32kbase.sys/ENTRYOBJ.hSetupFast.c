@@ -31,7 +31,7 @@ struct HOBJ__ *__fastcall ENTRYOBJ::hSetupFast(
   __int64 v17; // rax
   __int64 v18; // rax
   unsigned __int16 v19; // ax
-  unsigned __int64 v20; // rbx
+  struct HOBJ__ *v20; // rbx
   signed __int32 v22[8]; // [rsp+0h] [rbp-68h] BYREF
   unsigned __int16 v24; // [rsp+80h] [rbp+18h]
 
@@ -66,8 +66,7 @@ struct HOBJ__ *__fastcall ENTRYOBJ::hSetupFast(
   {
     if ( v14 )
     {
-      v16 = *(__int64 (__fastcall **)(struct _GRETHREAD *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v10, 1LL, v11, v12)
-                                                                      + 24)
+      v16 = *(__int64 (__fastcall **)(struct _GRETHREAD *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v10, 1LL) + 24)
                                                           + 1568LL);
       if ( v16 )
       {
@@ -120,9 +119,9 @@ struct HOBJ__ *__fastcall ENTRYOBJ::hSetupFast(
   }
   *((_BYTE *)EntrySkipInUseValidation + 7) = -1;
   *(_DWORD *)EntrySkipInUseValidation = a5;
-  v20 = (unsigned __int16)a5 | (unsigned __int64)(v19 << 16);
+  v20 = (struct HOBJ__ *)((unsigned __int16)a5 | (unsigned __int64)(v19 << 16));
   *(_QWORD *)a2 = v20;
   _InterlockedOr(v22, 0);
   GdiHandleManager::SetEntryObject(a1[709], a5, a2);
-  return (struct HOBJ__ *)v20;
+  return v20;
 }

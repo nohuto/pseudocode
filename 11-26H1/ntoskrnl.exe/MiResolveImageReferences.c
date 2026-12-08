@@ -48,7 +48,7 @@ __int64 __fastcall MiResolveImageReferences(
   _QWORD *v14; // rdi
   __int64 v15; // rax
   const char *v16; // rsi
-  NTSTATUS SystemImage; // ebx
+  NTSTATUS v17; // ebx
   const char *v18; // rax
   wchar_t *Buffer; // r15
   __int64 CurrentApiSetSchema; // rax
@@ -64,7 +64,7 @@ __int64 __fastcall MiResolveImageReferences(
   unsigned __int16 Length; // bx
   unsigned int v32; // ebx
   int CurrentProcessorColor; // eax
-  ULONG v34; // esi
+  int v34; // esi
   unsigned __int16 *v35; // rcx
   char v36; // [rsp+48h] [rbp-91h]
   unsigned int v37; // [rsp+4Ch] [rbp-8Dh]
@@ -135,7 +135,7 @@ LABEL_40:
   {
     v14 = 0LL;
     p_Length = 0LL;
-    SystemImage = STATUS_INSUFFICIENT_RESOURCES;
+    v17 = STATUS_INSUFFICIENT_RESOURCES;
     v18 = 0LL;
     goto LABEL_76;
   }
@@ -153,26 +153,21 @@ LABEL_7:
       v16 = &v5[v15];
       p_String1 = (UNICODE_STRING *)v7;
       RtlInitAnsiString(&DestinationString, &v5[v15]);
-      SystemImage = RtlAnsiStringToUnicodeString(&UnicodeString, &DestinationString, 1u);
+      v17 = RtlAnsiStringToUnicodeString(&UnicodeString, &DestinationString, 1u);
       v18 = 0LL;
-      if ( SystemImage < 0 )
+      if ( v17 < 0 )
       {
         goto LABEL_51;
       }
       Buffer = UnicodeString.Buffer;
       if ( !UnicodeString.Buffer )
       {
-        SystemImage = STATUS_INSUFFICIENT_RESOURCES;
+        v17 = STATUS_INSUFFICIENT_RESOURCES;
         goto LABEL_51;
       }
       CurrentApiSetSchema = PsQueryCurrentApiSetSchema();
-      SystemImage = ApiSetResolveToHost(
-                      CurrentApiSetSchema,
-                      &UnicodeString.Length,
-                      (__int64)a2,
-                      (char *)&v38,
-                      (__int64)P);
-      if ( SystemImage < 0 )
+      v17 = ApiSetResolveToHost(CurrentApiSetSchema, &UnicodeString.Length, (__int64)a2, (char *)&v38, (__int64)P);
+      if ( v17 < 0 )
       {
         goto LABEL_50;
       }
@@ -192,8 +187,8 @@ LABEL_7:
       v9 = v37;
       v8 += 5;
     }
-    SystemImage = MiDuplicateUnicodeString(&UnicodeString, (const UNICODE_STRING *)P, 0);
-    if ( SystemImage < 0 )
+    v17 = MiDuplicateUnicodeString(&UnicodeString, (const UNICODE_STRING *)P, 0);
+    if ( v17 < 0 )
     {
       goto LABEL_74;
     }
@@ -218,7 +213,7 @@ LABEL_14:
       if ( !String1.Buffer )
       {
         v9 = v37;
-        SystemImage = STATUS_INSUFFICIENT_RESOURCES;
+        v17 = STATUS_INSUFFICIENT_RESOURCES;
         v18 = 0LL;
         goto LABEL_51;
       }
@@ -248,7 +243,7 @@ LABEL_14:
     }
     if ( (*(_DWORD *)(MiGetBaseLoaderPortion((__int64)v23) + 184) & 0x80u) != 0 )
     {
-      SystemImage = STATUS_IMAGE_LOADED_AS_PATCH_IMAGE;
+      v17 = STATUS_IMAGE_LOADED_AS_PATCH_IMAGE;
 LABEL_71:
       v9 = v37;
       v18 = (const char *)v7;
@@ -288,7 +283,7 @@ LABEL_28:
           {
             v28 = -1073741213;
           }
-          SystemImage = v28;
+          v17 = v28;
           v18 = (const char *)MiSnapUnresolvedImport((__int64)v5, v26, v24);
           goto LABEL_51;
         }
@@ -313,7 +308,7 @@ LABEL_28:
 LABEL_59:
   if ( a5 )
   {
-    SystemImage = STATUS_INVALID_IMPORT_OF_NON_DLL;
+    v17 = STATUS_INVALID_IMPORT_OF_NON_DLL;
     goto LABEL_74;
   }
   if ( !(unsigned int)MiFormFullImageName(v22, (const STRING *)&UnicodeString, (STRING *)P) )
@@ -321,8 +316,8 @@ LABEL_59:
     goto LABEL_72;
   }
   v34 = Size[0];
-  SystemImage = MmLoadSystemImageEx((unsigned int)P, (_DWORD)a4, 0, 0, Size[0], (__int64)&v45, (__int64)&v47);
-  if ( SystemImage != STATUS_OBJECT_NAME_NOT_FOUND )
+  v17 = MmLoadSystemImageEx((UNICODE_STRING *)P, a4, 0LL, 0LL, Size[0], (__int64 *)&v45, &v47);
+  if ( v17 != STATUS_OBJECT_NAME_NOT_FOUND )
   {
     goto LABEL_68;
   }
@@ -339,14 +334,14 @@ LABEL_66:
     if ( !(unsigned int)MiFormFullImageName(v35, (const STRING *)&UnicodeString, (STRING *)P) )
     {
 LABEL_72:
-      SystemImage = STATUS_INSUFFICIENT_RESOURCES;
+      v17 = STATUS_INSUFFICIENT_RESOURCES;
       goto LABEL_74;
     }
-    SystemImage = MmLoadSystemImageEx((unsigned int)P, (_DWORD)a4, 0, 0, v34, (__int64)&v45, (__int64)&v47);
+    v17 = MmLoadSystemImageEx((UNICODE_STRING *)P, a4, 0LL, 0LL, v34, (__int64 *)&v45, &v47);
 LABEL_68:
     ExFreePoolWithTag(P[1], 0);
     v7 = 0LL;
-    if ( SystemImage < 0 )
+    if ( v17 < 0 )
     {
       goto LABEL_71;
     }
@@ -354,7 +349,7 @@ LABEL_68:
     v24 = v45[6];
     goto LABEL_25;
   }
-  SystemImage = STATUS_OBJECT_NAME_NOT_FOUND;
+  v17 = STATUS_OBJECT_NAME_NOT_FOUND;
 LABEL_74:
   v9 = v37;
 LABEL_50:
@@ -362,7 +357,7 @@ LABEL_50:
 LABEL_51:
   p_Length = &p_String1->Length;
 LABEL_76:
-  MiLogFailedDriverLoad(a2, p_Length, v18, SystemImage);
+  MiLogFailedDriverLoad(a2, p_Length, v18, v17);
   if ( v36 )
   {
     ExFreePoolWithTag(String1.Buffer, 0);
@@ -377,5 +372,5 @@ LABEL_76:
     MiDereferenceImports((unsigned __int64)v14);
     ExFreePoolWithTag(v14, 0);
   }
-  return (unsigned int)SystemImage;
+  return (unsigned int)v17;
 }

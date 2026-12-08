@@ -42,10 +42,11 @@ __int64 __fastcall CPenProcess::Stop(CPenProcess *this, __int64 a2)
   (*(void (__fastcall **)(CPenProcess *, __int64, const WCHAR *))(*(_QWORD *)this + 48LL))(this, a2, v3);
   if ( *((_QWORD *)this + 142) && *((_QWORD *)this + 143) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x13u,
         (__int64)&WPP_46032f1f096d379ab1372af41dd32552_Traceguids,
         "PENSERVICE_CPenProcess::Stop");

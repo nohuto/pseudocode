@@ -19,11 +19,11 @@ void __fastcall WLGeneric_DelayLock_Exit(struct _StateMachineCallContext *a1)
   __int64 v2; // rdi
   void *v3; // rcx
 
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xC9u, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xC9u, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
   }
   v2 = *((_QWORD *)a1 + 1);
   if ( byte_1400E4D4B )
@@ -41,20 +41,20 @@ void __fastcall WLGeneric_DelayLock_Exit(struct _StateMachineCallContext *a1)
   }
   else if ( !*((_DWORD *)a1 + 17) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCAu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xCAu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
     }
     CUser::StartUserPresencePolling(*(RTL_SRWLOCK **)(v2 + 32), 0);
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_PINResetModernStandbyAudioFix>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_PINResetModernStandbyAudioFix>::GetImpl'::`2'::impl) )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCBu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xCBu, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
       }
       NotifyPowerMgmt(0);
     }

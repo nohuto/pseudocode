@@ -10,7 +10,7 @@
 
 bool __fastcall SymCryptEcurveIsSame(__int64 a1, __int64 a2)
 {
-  char v4; // si
+  bool v4; // si
   __int64 v5; // rbx
   __int64 v6; // rax
 

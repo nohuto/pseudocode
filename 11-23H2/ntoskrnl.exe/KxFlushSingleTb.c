@@ -69,20 +69,13 @@ __int64 __fastcall KxFlushSingleTb(__int64 a1, unsigned int a2, int a3)
       0,
       sizeof(CurrentPrcb->StaticAffinity.KeSyncContextAffinity.8));
     KiCopyAffinityEx(
-      (__int64)&CurrentPrcb->StaticAffinity,
+      &CurrentPrcb->StaticAffinity,
       CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Size,
       &Process->ActiveProcessors.Count);
     KeRemoveProcessorAffinityEx(&CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Count, CurrentPrcb->Number);
     v7 = 0;
   }
-  KiIpiSendRequestEx(
-    (__int64)CurrentPrcb,
-    v7,
-    p_Count,
-    &v18,
-    v3,
-    (void (__fastcall *)(__int64))KiFlushSingleTbWorker,
-    (__int64)&v18);
+  KiIpiSendRequestEx(CurrentPrcb, v7, p_Count, &v18, v3, KiFlushSingleTbWorker, (__int64)&v18);
   if ( (_DWORD)KiIrqlFlags )
   {
     v12 = KeGetCurrentIrql();
@@ -95,7 +88,7 @@ __int64 __fastcall KxFlushSingleTb(__int64 a1, unsigned int a2, int a3)
       v14[5] &= v15;
       if ( v16 )
       {
-        KiRemoveSystemWorkPriorityKick(v13);
+        KiRemoveSystemWorkPriorityKick((__int64)v13);
       }
     }
   }

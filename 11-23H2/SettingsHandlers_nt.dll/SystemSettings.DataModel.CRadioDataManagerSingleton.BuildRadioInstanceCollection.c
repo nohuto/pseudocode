@@ -27,18 +27,18 @@ __int64 __fastcall SystemSettings::DataModel::CRadioDataManagerSingleton::BuildR
   __int64 v6; // rdi
   __int64 (__fastcall *v7)(__int64, __int64 *); // rbx
   void *v8; // rax
-  __int64 v9; // rdi
+  void *v9; // rdi
   unsigned int v10; // esi
   __int64 v11; // rbx
   __int64 (__fastcall *v12)(__int64, _QWORD, struct IUIRadioInstance **); // rdi
   __int64 v13; // rcx
   SystemSettings::DataModel::CRadioInstance *v14; // rdi
-  __int64 v15; // rax
+  PVOID Ptr; // rax
   __int64 v17; // [rsp+20h] [rbp-20h] BYREF
   __int64 v18; // [rsp+28h] [rbp-18h] BYREF
   SystemSettings::DataModel::CRadioInstance *v19[2]; // [rsp+30h] [rbp-10h] BYREF
   void *v20; // [rsp+70h] [rbp+30h] BYREF
-  __int64 v21; // [rsp+80h] [rbp+40h] BYREF
+  RTL_SRWLOCK v21; // [rsp+80h] [rbp+40h] BYREF
   struct IUIRadioInstance *v22; // [rsp+88h] [rbp+48h] BYREF
 
   v20 = a1;
@@ -53,22 +53,22 @@ __int64 __fastcall SystemSettings::DataModel::CRadioDataManagerSingleton::BuildR
     InitResult = v7(v6, &v17);
     if ( InitResult >= 0 )
     {
-      v21 = 0LL;
+      v21.Ptr = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v21);
-      v21 = 0LL;
+      v21.Ptr = 0LL;
       InitResult = 0;
       v8 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
       v20 = v8;
       v9 = 0LL;
       if ( v8 )
       {
-        v9 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v8);
+        v9 = (void *)Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v8);
         v20 = 0LL;
       }
       Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v20);
       if ( v9 )
       {
-        v21 = v9;
+        v21.Ptr = v9;
       }
       else
       {
@@ -104,7 +104,7 @@ __int64 __fastcall SystemSettings::DataModel::CRadioDataManagerSingleton::BuildR
                   if ( InitResult >= 0 )
                   {
                     InitResult = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
-                                   v21,
+                                   (__int64)v21.Ptr,
                                    0,
                                    v18,
                                    1);
@@ -129,9 +129,9 @@ __int64 __fastcall SystemSettings::DataModel::CRadioDataManagerSingleton::BuildR
               goto LABEL_25;
             }
           }
-          v15 = v21;
-          v21 = 0LL;
-          *a3 = v15;
+          Ptr = v21.Ptr;
+          v21.Ptr = 0LL;
+          *a3 = (__int64)Ptr;
         }
       }
 LABEL_25:

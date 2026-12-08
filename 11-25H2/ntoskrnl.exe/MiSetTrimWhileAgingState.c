@@ -11,13 +11,13 @@
 void __fastcall MiSetTrimWhileAgingState(__int64 a1, __int64 a2)
 {
   __int64 v2; // rbx
-  __int64 v3; // rsi
+  _MMSUPPORT_FULL *v3; // rsi
   unsigned __int8 v5; // dl
   __int64 v6; // rax
 
   v2 = *(_QWORD *)(a1 + 17600);
-  v3 = a1 + 18816;
-  v5 = MiLockWorkingSetExclusive(a1 + 18816);
+  v3 = (_MMSUPPORT_FULL *)(a1 + 18816);
+  v5 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)(a1 + 18816));
   v6 = 0LL;
   switch ( *(_DWORD *)a2 )
   {

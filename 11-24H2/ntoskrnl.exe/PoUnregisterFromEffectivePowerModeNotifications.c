@@ -20,7 +20,7 @@ NTSTATUS PoUnregisterFromEffectivePowerModeNotifications(PO_EPM_HANDLE Registrat
   }
   PopAcquireRwLockExclusive((unsigned __int64 *)RegistrationHandle + 5);
   *((_QWORD *)RegistrationHandle + 7) = 0LL;
-  PopReleaseRwLock((signed __int64 *)RegistrationHandle + 5);
+  PopReleaseRwLock((UNICODE_STRING *)(RegistrationHandle + 10));
   ExUnsubscribeWnfStateChange(*((_EX_RUNDOWN_REF **)RegistrationHandle + 3));
   ExFreePoolWithTag(RegistrationHandle, 'teSP');
   return v1;

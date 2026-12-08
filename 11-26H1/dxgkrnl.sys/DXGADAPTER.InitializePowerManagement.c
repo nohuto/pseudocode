@@ -567,7 +567,7 @@ __int64 __fastcall DXGADAPTER::InitializePowerManagement(DXGADAPTER *this, __int
   }
   if ( !*((_BYTE *)this + 3053) )
   {
-    WdLogSingleEntry0(3LL);
+    WdLogSingleEntry0(3LL, a2, a3);
     WdLogGlobalForLineNumber = 4772;
     return 0LL;
   }
@@ -1619,7 +1619,7 @@ LABEL_190:
                      &ObjectAttributes,
                      0LL,
                      0LL,
-                     DXGADAPTER::PowerRuntimeComponentIdleStateCallbackThread,
+                     (PKSTART_ROUTINE)DXGADAPTER::PowerRuntimeComponentIdleStateCallbackThread,
                      this);
             v8 = v159;
             if ( v159 < 0 )

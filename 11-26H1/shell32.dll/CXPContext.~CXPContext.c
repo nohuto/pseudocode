@@ -21,15 +21,15 @@ void __fastcall CXPContext::~CXPContext(CXPContext *this)
   __int64 v3; // rdx
   CXmlIndexMap *v4; // rbx
 
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
   v2 = *((_QWORD *)this + 6);
   *((_QWORD *)this + 6) = 0LL;
   if ( v2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 7);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 7);
   v4 = (CXmlIndexMap *)*((_QWORD *)this + 8);
   if ( v4 )
   {

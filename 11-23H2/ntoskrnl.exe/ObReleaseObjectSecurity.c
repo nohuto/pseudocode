@@ -18,8 +18,8 @@ void __stdcall ObReleaseObjectSecurity(PSECURITY_DESCRIPTOR SecurityDescriptor, 
   signed __int64 v4; // rcx
   signed __int64 v5; // rtt
   struct _KTHREAD *CurrentThread; // rbp
-  unsigned __int64 *v7; // rdi
-  volatile signed __int64 *v8; // rsi
+  _EX_RUNDOWN_REF *v7; // rdi
+  _EX_RUNDOWN_REF *v8; // rsi
   signed __int64 v9; // rcx
   bool v10; // cc
   signed __int64 v11; // rcx
@@ -45,10 +45,10 @@ LABEL_6:
           __fastfail(0xEu);
         }
         CurrentThread = KeGetCurrentThread();
-        v7 = (unsigned __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v2 + 4));
+        v7 = (_EX_RUNDOWN_REF *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v2 + 4));
         --CurrentThread->KernelApcDisable;
-        v8 = (volatile signed __int64 *)(v7 + 1);
-        ExAcquirePushLockExclusiveEx(v7, 0);
+        v8 = v7 + 1;
+        ExAcquirePushLockExclusiveEx(&v7->Count, 0);
         v9 = _InterlockedExchangeAdd64(v2 + 1, 0xFFFFFFFFFFFFFFFFuLL);
         v10 = v9 <= 1;
         v11 = v9 - 1;
@@ -58,14 +58,14 @@ LABEL_6:
           {
             __fastfail(0xEu);
           }
-          for ( i = (volatile signed __int64 *)*v8; i != v2; i = (volatile signed __int64 *)*i )
+          for ( i = (volatile signed __int64 *)v8->Count; i != v2; i = (volatile signed __int64 *)*i )
           {
-            v8 = i;
+            v8 = (_EX_RUNDOWN_REF *)i;
           }
-          *v8 = *v2;
+          v8->Count = *(unsigned __int64 *)v2;
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)v7);
+            ExfTryToWakePushLock(v7);
           }
           KeAbPostRelease((ULONG_PTR)v7);
           KeLeaveCriticalRegionThread((__int64)CurrentThread);
@@ -75,7 +75,7 @@ LABEL_6:
         {
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)v7);
+            ExfTryToWakePushLock(v7);
           }
           KeAbPostRelease((ULONG_PTR)v7);
           KeLeaveCriticalRegionThread((__int64)CurrentThread);

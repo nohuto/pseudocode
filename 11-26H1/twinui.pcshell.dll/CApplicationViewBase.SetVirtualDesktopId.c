@@ -19,7 +19,7 @@ __int64 __fastcall CApplicationViewBase::SetVirtualDesktopId(RTL_SRWLOCK *this, 
   HKEY *v8; // [rsp+20h] [rbp-50h] BYREF
   LPVOID pv[3]; // [rsp+28h] [rbp-48h] BYREF
   __int128 v10; // [rsp+40h] [rbp-30h] BYREF
-  __int64 v11; // [rsp+50h] [rbp-20h] BYREF
+  struct tagRECT v11; // [rsp+50h] [rbp-20h] BYREF
 
   v4 = (volatile signed __int32 *)&this[6];
   AcquireSRWLockExclusive(this + 6);

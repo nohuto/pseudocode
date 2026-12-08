@@ -12,12 +12,12 @@
  *     RtlRaiseStatus
  */
 
-__int64 __fastcall KeSuspendThread(__int64 a1)
+__int64 __fastcall KeSuspendThread(struct _KTHREAD *a1)
 {
   unsigned __int8 CurrentIrql; // bl
   struct _KPRCB *CurrentPrcb; // r14
-  volatile signed __int32 *v4; // rsi
-  unsigned int v5; // r15d
+  _KEVENT *p_SuspendEvent; // rsi
+  unsigned int SuspendCount; // r15d
   _DWORD *SchedulerAssist; // r9
   __int64 v8; // rax
   unsigned __int8 v9; // al
@@ -39,12 +39,12 @@ __int64 __fastcall KeSuspendThread(__int64 a1)
     SchedulerAssist[5] |= v8;
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v4 = (volatile signed __int32 *)(a1 + 736);
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)(a1 + 736));
-  v5 = *(char *)(a1 + 644);
-  if ( v5 == 127 )
+  p_SuspendEvent = &a1->SuspendEvent;
+  KiAcquireKobjectLockSafe(&a1->SuspendEvent.Header.Lock);
+  SuspendCount = a1->SuspendCount;
+  if ( SuspendCount == 127 )
   {
-    _InterlockedAnd(v4, 0xFFFFFF7F);
+    _InterlockedAnd(&p_SuspendEvent->Header.Lock, 0xFFFFFF7F);
     if ( (_DWORD)KiIrqlFlags )
     {
       v9 = KeGetCurrentIrql();
@@ -57,19 +57,19 @@ __int64 __fastcall KeSuspendThread(__int64 a1)
         v11[5] &= v12;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(v10);
+          KiRemoveSystemWorkPriorityKick((__int64)v10);
         }
       }
     }
     __writecr8(CurrentIrql);
     RtlRaiseStatus(STATUS_SUSPEND_COUNT_EXCEEDED);
   }
-  ++*(_BYTE *)(a1 + 644);
-  if ( !KiSuspendThread(a1, (__int64)CurrentPrcb) )
+  ++a1->SuspendCount;
+  if ( !KiSuspendThread((__int64)a1, (__int64)CurrentPrcb) )
   {
-    --*(_BYTE *)(a1 + 644);
+    --a1->SuspendCount;
   }
-  _InterlockedAnd(v4, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
-  return v5;
+  _InterlockedAnd(&p_SuspendEvent->Header.Lock, 0xFFFFFF7F);
+  KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
+  return SuspendCount;
 }

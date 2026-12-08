@@ -14,22 +14,24 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall lambda_a8635596ed7ae5e31c94755e25628c9f_::operator()(__int64 a1)
 {
-  __int64 v2; // rbx
-  __int64 v3; // rsi
+  struct IUnknown *v2; // rbx
+  struct IUnknown *v3; // rsi
   __int64 *v4; // rbx
   __int64 v5; // rdi
   __int64 v6; // rdx
   int v7; // eax
 
-  v2 = Platform::Details::ResolveWeakReference((__int64)&_uuidof__AUIXamlSwitcherWindowInteractionEvents__, a1);
-  v3 = __abi_winrt_ptr_ctor(v2);
+  v2 = (struct IUnknown *)Platform::Details::ResolveWeakReference(
+                            (__int64)&_uuidof__AUIXamlSwitcherWindowInteractionEvents__,
+                            a1);
+  v3 = (struct IUnknown *)__abi_winrt_ptr_ctor(v2);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v2);
   if ( v3 )
   {
     v4 = (__int64 *)(a1 + 8);
     v5 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IControlWindow<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>::AppWindow((__int64 *)(a1 + 8));
     LOBYTE(v6) = winrt::impl::consume_WindowsUdk_UI_Shell_IWebSearchProvider<winrt::WindowsUdk::UI::Shell::IWebSearchProvider>::IsSystemProvided(v4);
-    v7 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v3 + 48LL))(v3, v6, v5);
+    v7 = ((__int64 (__fastcall *)(struct IUnknown *, __int64, __int64))v3->lpVtbl[2].QueryInterface)(v3, v6, v5);
     __abi_ThrowIfFailed(v7);
   }
   return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);

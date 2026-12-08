@@ -32,7 +32,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
         __int64 a3)
 {
   _WORD *v4; // rbx
-  HINSTANCE__ *v5; // rdx
+  IMAGE_DOS_HEADER *v5; // rdx
   __int64 v6; // rcx
   const struct winrt::impl::slim_source_location *v7; // rax
   __int64 *v8; // rcx

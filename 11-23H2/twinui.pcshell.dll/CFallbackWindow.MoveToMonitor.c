@@ -9,7 +9,7 @@
 
 __int64 __fastcall CFallbackWindow::MoveToMonitor(CFallbackWindow *this, struct IImmersiveMonitor *a2)
 {
-  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 6, (__int64)a2);
+  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)this + 6, (__int64)a2);
   CFallbackWindow::_SizeWindow((HWND *)this - 9, a2);
   return 0LL;
 }

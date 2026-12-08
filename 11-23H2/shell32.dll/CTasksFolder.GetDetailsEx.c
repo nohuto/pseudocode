@@ -11,7 +11,7 @@
 __int64 __fastcall CTasksFolder::GetDetailsEx(
         CTasksFolder *this,
         const struct _ITEMID_CHILD *a2,
-        struct _tagpropertykey *a3,
+        const struct _tagpropertykey *a3,
         struct tagVARIANT *a4)
 {
   int PropertyFromIDList; // r10d

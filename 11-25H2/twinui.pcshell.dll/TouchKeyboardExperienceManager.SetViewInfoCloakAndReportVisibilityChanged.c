@@ -45,7 +45,7 @@ void __fastcall TouchKeyboardExperienceManager::SetViewInfoCloakAndReportVisibil
   wil::details *v12; // rcx
   KeyboardHosting::TabTipAdapter *v13; // rbx
   int *v14; // rax
-  __int64 *v15; // r14
+  IUnknown *v15; // r14
   volatile signed __int32 *v16; // rbx
   volatile signed __int32 *v17; // [rsp+20h] [rbp-40h] BYREF
   volatile signed __int32 *v18; // [rsp+28h] [rbp-38h] BYREF
@@ -108,7 +108,7 @@ void __fastcall TouchKeyboardExperienceManager::SetViewInfoCloakAndReportVisibil
           }
           CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v19);
         }
-        v15 = (__int64 *)(v10 + 72);
+        v15 = (IUnknown *)(v10 + 72);
         if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)(v10 + 72)) )
         {
           tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>>::data(

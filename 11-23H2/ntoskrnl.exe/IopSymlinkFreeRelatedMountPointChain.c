@@ -9,21 +9,21 @@
  *     ExFreePoolWithTag
  */
 
-void __fastcall IopSymlinkFreeRelatedMountPointChain(__int64 a1)
+void __fastcall IopSymlinkFreeRelatedMountPointChain(UNICODE_STRING *a1)
 {
-  _QWORD *v2; // rcx
-  _QWORD *v3; // rbx
+  wchar_t *Buffer; // rcx
+  wchar_t *v3; // rbx
 
-  v2 = *(_QWORD **)(a1 + 8);
-  if ( v2 )
+  Buffer = a1->Buffer;
+  if ( Buffer )
   {
     do
     {
-      v3 = (_QWORD *)v2[1];
-      ExFreePoolWithTag(v2, 'iSoI');
-      v2 = v3;
+      v3 = (wchar_t *)*((_QWORD *)Buffer + 1);
+      ExFreePoolWithTag(Buffer, 'iSoI');
+      Buffer = v3;
     }
     while ( v3 );
   }
-  *(_QWORD *)(a1 + 8) = 0LL;
+  a1->Buffer = 0LL;
 }

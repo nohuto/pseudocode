@@ -10,11 +10,11 @@
 
 __int64 __fastcall CMCEnumJob::InitializeEnum(CMCEnumJob *this, struct IUnknown *a2)
 {
-  __int64 *v2; // rbx
+  struct IUnknown *v2; // rbx
   struct IUnknown *v4; // [rsp+20h] [rbp-28h] BYREF
   int v5; // [rsp+28h] [rbp-20h] BYREF
 
-  v2 = (__int64 *)((char *)this + 56);
+  v2 = (struct IUnknown *)((char *)this + 56);
   *((_DWORD *)this + 20) = *((_DWORD *)this + 4);
   v5 = 1;
   v4 = a2;

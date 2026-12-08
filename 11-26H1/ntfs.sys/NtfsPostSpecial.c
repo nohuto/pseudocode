@@ -82,7 +82,7 @@ void __fastcall NtfsPostSpecial(__int64 a1, __int64 a2, __int64 (__fastcall *a3)
     LODWORD(v20) = v12;
     McTemplateK0pq_EtwWriteTransfer(v10, &WORKITEM_QUEUE, *(const GUID **)v9[7].Data4, v11, v20);
   }
-  if ( a3 == NtfsConsolidateAllFileRecords )
+  if ( (char *)a3 == (char *)NtfsConsolidateAllFileRecords )
   {
     NtfsInitializeIrpContextExtension((__int64)v9);
     **(_QWORD **)&v9[30].Data1 = *a4;

@@ -12,14 +12,14 @@
  *     KiStartThreadCycleAccumulation
  */
 
-__int64 **__fastcall KiIdleSchedule(__int64 a1)
+__int64 **__fastcall KiIdleSchedule(struct _KPRCB *a1)
 {
-  __int64 v2; // rdx
+  _KTHREAD *IdleThread; // rdx
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
-  __int64 **v5; // rax
-  __int64 **v6; // rdi
-  __int64 v7; // rdx
+  _KTHREAD *v5; // rax
+  _KTHREAD *v6; // rdi
+  _KTHREAD *v7; // rdx
   struct _KPRCB *v8; // rcx
   signed __int32 *v9; // r8
   signed __int32 v11; // eax
@@ -29,15 +29,15 @@ __int64 **__fastcall KiIdleSchedule(__int64 a1)
   __int64 v15; // [rsp+30h] [rbp+8h] BYREF
 
   v15 = 0LL;
-  KiAcquirePrcbLocksForIsolationUnit(a1, 0, &v15);
-  *(_BYTE *)(a1 + 13243) = 0;
-  v2 = *(_QWORD *)(a1 + 24);
-  if ( *(_QWORD *)(a1 + 16) == v2 )
+  KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, &v15);
+  a1->IdleSchedule = 0;
+  IdleThread = a1->IdleThread;
+  if ( a1->NextThread == IdleThread )
   {
-    *(_QWORD *)(a1 + 16) = 0LL;
+    a1->NextThread = 0LL;
   }
   _disable();
-  KiEndThreadCycleAccumulation(a1, v2, 0LL);
+  KiEndThreadCycleAccumulation(a1, (__int64)IdleThread, 0LL);
   CurrentPrcb = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
   if ( SchedulerAssist )
@@ -56,31 +56,31 @@ __int64 **__fastcall KiIdleSchedule(__int64 a1)
     }
   }
   _enable();
-  v5 = KiSearchForNewThread(a1, 1, &v15);
+  v5 = (_KTHREAD *)KiSearchForNewThread((__int64)a1, 1, &v15);
   v6 = v5;
   if ( !v5 )
   {
     goto LABEL_5;
   }
-  *(_QWORD *)(a1 + 16) = 0LL;
-  *(_QWORD *)(a1 + 8) = v5;
-  if ( *((_BYTE *)v5 + 388) == 1 )
+  a1->NextThread = 0LL;
+  a1->CurrentThread = v5;
+  if ( v5->WaitBlockFill6[68] == 1 )
   {
-    *((_DWORD *)v5 + 33) = *((_DWORD *)v5 + 33) - *((_DWORD *)v5 + 109) + SharedUserData.TickCount.LowPart;
+    v5->ReadyTime = v5->ReadyTime - v5->WaitBlock[2].SpareLong + SharedUserData.TickCount.LowPart;
   }
-  *((_BYTE *)v5 + 388) = 2;
+  v5->WaitBlockFill6[68] = 2;
   KiReleasePrcbLocksForIsolationUnit(&v15);
-  if ( v6 == *(__int64 ***)(a1 + 24) )
+  if ( v6 == a1->IdleThread )
   {
     v6 = 0LL;
 LABEL_5:
     if ( KeHeteroSystem && !KeHeteroSystemVirtual )
     {
-      KiSendHeteroRescheduleIntRequest((_QWORD *)a1);
+      KiSendHeteroRescheduleIntRequest(a1);
     }
-    v7 = *(_QWORD *)(a1 + 24);
+    v7 = a1->IdleThread;
     _disable();
-    KiStartThreadCycleAccumulation(a1, v7, 1);
+    KiStartThreadCycleAccumulation(a1, (__int64)v7, 1);
     v8 = KeGetCurrentPrcb();
     v9 = (signed __int32 *)v8->SchedulerAssist;
     if ( v9 )
@@ -100,5 +100,5 @@ LABEL_5:
     }
     _enable();
   }
-  return v6;
+  return (__int64 **)v6;
 }

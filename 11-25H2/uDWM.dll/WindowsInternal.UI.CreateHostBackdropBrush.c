@@ -22,18 +22,18 @@ __int64 __fastcall WindowsInternal::UI::CreateHostBackdropBrush(
         struct Windows::UI::Composition::ICompositionBrush **a3)
 {
   HRESULT v5; // eax
-  __int64 (__fastcall *v6)(WindowsInternal::UI *, GUID *, __int64 *); // rbx
-  __int64 (__fastcall *v7)(_QWORD, HSTRING, _QWORD); // rdi
+  PVOID Ptr; // rbx
+  __int64 (__fastcall *v7)(PVOID, HSTRING, _QWORD); // rdi
   HRESULT v8; // eax
   int v9; // eax
-  __int64 (__fastcall *v10)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v10)(PVOID, GUID *, __int64 *); // rdi
   int v11; // eax
   __int64 (__fastcall **v12)(WindowsInternal::UI *, GUID *, __int64 *); // rax
   __int64 *v13; // rax
   int v14; // eax
-  __int64 (__fastcall *v15)(__int64 (__fastcall *)(WindowsInternal::UI *, GUID *, __int64 *), __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)); // rdi
+  __int64 (__fastcall *v15)(_QWORD, _QWORD); // rdi
   int v16; // eax
-  __int64 (__fastcall *v17)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v17)(PVOID, GUID *, RTL_SRWLOCK *); // rdi
   int v18; // eax
   __int64 v19; // rdi
   __int64 v20; // rbx
@@ -41,11 +41,11 @@ __int64 __fastcall WindowsInternal::UI::CreateHostBackdropBrush(
   __int64 (__fastcall **v22)(WindowsInternal::UI *, GUID *, __int64 *); // rax
   __int64 *v23; // rax
   int v24; // eax
-  __int64 (__fastcall *v25)(_QWORD, __int64, _QWORD); // rdi
-  __int64 (__fastcall *v26)(__int64 (__fastcall *)(WindowsInternal::UI *, GUID *, __int64 *), __int64 (__fastcall **)(WindowsInternal::UI *, GUID *, __int64 *)); // rdi
-  __int64 v27; // rdi
+  __int64 (__fastcall *v25)(PVOID, __int64, void **); // rdi
+  __int64 (__fastcall *v26)(PVOID, RTL_SRWLOCK *); // rdi
+  PVOID v27; // rdi
   __int64 v28; // rax
-  __int64 (__fastcall *v29)(_QWORD, HSTRING, __int64); // rsi
+  __int64 (__fastcall *v29)(PVOID, HSTRING, PVOID); // rsi
   HRESULT v30; // eax
   __int64 v31; // rdx
   __int64 v32; // rcx
@@ -64,16 +64,16 @@ __int64 __fastcall WindowsInternal::UI::CreateHostBackdropBrush(
   __int64 v46; // rcx
   __int64 (__fastcall ***v47)(_QWORD, _QWORD, _QWORD); // rcx
   __int64 v48; // rcx
-  __int64 (__fastcall *v49)(WindowsInternal::UI *, GUID *, __int64 *); // [rsp+20h] [rbp-49h] BYREF
-  __int64 (__fastcall ***v50)(_QWORD, GUID *, __int64 *); // [rsp+28h] [rbp-41h] BYREF
+  void *v49; // [rsp+20h] [rbp-49h] BYREF
+  __int64 (__fastcall ***v50)(_QWORD, _QWORD, _QWORD); // [rsp+28h] [rbp-41h] BYREF
   __int64 v51; // [rsp+30h] [rbp-39h] BYREF
-  __int64 (__fastcall ***v52)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-31h] BYREF
+  __int64 (__fastcall ***v52)(_QWORD, _QWORD, _QWORD); // [rsp+38h] [rbp-31h] BYREF
   __int64 v53; // [rsp+40h] [rbp-29h] BYREF
-  __int64 (__fastcall *v54)(WindowsInternal::UI *, GUID *, __int64 *); // [rsp+48h] [rbp-21h] BYREF
-  __int64 (__fastcall *v55)(WindowsInternal::UI *, GUID *, __int64 *); // [rsp+50h] [rbp-19h] BYREF
-  __int64 (__fastcall *v56)(WindowsInternal::UI *, GUID *, __int64 *); // [rsp+58h] [rbp-11h] BYREF
-  __int64 v57; // [rsp+60h] [rbp-9h] BYREF
-  __int64 (__fastcall *v58)(WindowsInternal::UI *, GUID *, __int64 *); // [rsp+68h] [rbp-1h] BYREF
+  void *v54; // [rsp+48h] [rbp-21h] BYREF
+  RTL_SRWLOCK v55; // [rsp+50h] [rbp-19h] BYREF
+  RTL_SRWLOCK v56; // [rsp+58h] [rbp-11h] BYREF
+  RTL_SRWLOCK v57; // [rsp+60h] [rbp-9h] BYREF
+  RTL_SRWLOCK v58; // [rsp+68h] [rbp-1h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+70h] [rbp+7h] BYREF
   HSTRING string; // [rsp+88h] [rbp+1Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
@@ -91,16 +91,16 @@ __int64 __fastcall WindowsInternal::UI::CreateHostBackdropBrush(
     RaiseException(v5, 1u, 0, 0LL);
     __debugbreak();
   }
-  LODWORD(v6) = Windows::Foundation::GetActivationFactory<Microsoft::WRL::ComPtr<Windows::UI::Composition::ICompositionEffectSourceParameterFactory>>(
-                  (__int64)string,
-                  (__int64 *)&v49);
-  if ( (int)v6 < 0 )
+  LODWORD(Ptr) = Windows::Foundation::GetActivationFactory<Microsoft::WRL::ComPtr<Windows::UI::Composition::ICompositionEffectSourceParameterFactory>>(
+                   (__int64)string,
+                   (__int64 *)&v49);
+  if ( (int)Ptr < 0 )
   {
     goto LABEL_23;
   }
-  v6 = v49;
+  Ptr = v49;
   v50 = 0LL;
-  v7 = *(__int64 (__fastcall **)(_QWORD, HSTRING, _QWORD))(*(_QWORD *)v49 + 48LL);
+  v7 = *(__int64 (__fastcall **)(PVOID, HSTRING, _QWORD))(*(_QWORD *)v49 + 48LL);
   Microsoft::WRL::ComPtr<Windows::UI::Composition::ICompositionEffectSourceParameterFactory>::InternalRelease((__int64 *)&v50);
   string = 0LL;
   v8 = WindowsCreateStringReference(L"source", 6u, &hstringHeader, &string);
@@ -109,8 +109,8 @@ __int64 __fastcall WindowsInternal::UI::CreateHostBackdropBrush(
     RaiseException(v8, 1u, 0, 0LL);
     __debugbreak();
   }
-  v9 = v7(v6, string, &v50);
-  LODWORD(v6) = v9;
+  v9 = v7(Ptr, string, &v50);
+  LODWORD(Ptr) = v9;
   if ( v9 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -119,7 +119,7 @@ __int64 __fastcall WindowsInternal::UI::CreateHostBackdropBrush(
       (__int64)"onecoreuap\\restricted\\shell\\inc\\windowacrylicbackdrop.h",
       (const char *)(unsigned int)v9);
 LABEL_37:
-    v36 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v50;
+    v36 = v50;
     if ( v50 )
     {
       v50 = 0LL;
@@ -127,12 +127,12 @@ LABEL_37:
     }
     goto LABEL_39;
   }
-  v6 = (__int64 (__fastcall *)(WindowsInternal::UI *, GUID *, __int64 *))v50;
+  Ptr = v50;
   v51 = 0LL;
-  v10 = **v50;
+  v10 = (__int64 (__fastcall *)(PVOID, GUID *, __int64 *))**v50;
   Microsoft::WRL::ComPtr<Windows::UI::Composition::ICompositionEffectSourceParameterFactory>::InternalRelease(&v51);
-  v11 = v10(v6, &GUID_2d8f9ddc_4339_4eb9_9216_f9deb75658a2, &v51);
-  LODWORD(v6) = v11;
+  v11 = v10(Ptr, &GUID_2d8f9ddc_4339_4eb9_9216_f9deb75658a2, &v51);
+  LODWORD(Ptr) = v11;
   if ( v11 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -150,11 +150,11 @@ LABEL_35:
     goto LABEL_37;
   }
   v12 = *this;
-  v55 = 0LL;
-  v6 = *v12;
+  v55.Ptr = 0LL;
+  Ptr = *v12;
   v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<Windows::UI::Composition::IExpCompositionProjectedShadow>>((__int64 *)&v55);
-  v14 = v6((WindowsInternal::UI *)this, &GUID_735081dc_5e24_45da_a38f_e32cc349a9a0, v13);
-  LODWORD(v6) = v14;
+  v14 = ((__int64 (__fastcall *)(_QWORD, GUID *, __int64 *))Ptr)(this, &GUID_735081dc_5e24_45da_a38f_e32cc349a9a0, v13);
+  LODWORD(Ptr) = v14;
   if ( v14 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -163,15 +163,15 @@ LABEL_35:
       (__int64)"onecoreuap\\restricted\\shell\\inc\\windowacrylicbackdrop.h",
       (const char *)(unsigned int)v14);
 LABEL_34:
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v55);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v55);
     goto LABEL_35;
   }
-  v6 = v55;
+  Ptr = v55.Ptr;
   v52 = 0LL;
-  v15 = *(__int64 (__fastcall **)(__int64 (__fastcall *)(WindowsInternal::UI *, GUID *, __int64 *), __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)v55 + 64LL);
+  v15 = *(__int64 (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)v55.Ptr + 64LL);
   Microsoft::WRL::ComPtr<Windows::UI::Composition::ICompositionEffectSourceParameterFactory>::InternalRelease((__int64 *)&v52);
-  v16 = v15(v6, &v52);
-  LODWORD(v6) = v16;
+  v16 = v15(Ptr, &v52);
+  LODWORD(Ptr) = v16;
   if ( v16 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -180,7 +180,7 @@ LABEL_34:
       (__int64)"onecoreuap\\restricted\\shell\\inc\\windowacrylicbackdrop.h",
       (const char *)(unsigned int)v16);
 LABEL_32:
-    v34 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v52;
+    v34 = v52;
     if ( v52 )
     {
       v52 = 0LL;
@@ -188,12 +188,12 @@ LABEL_32:
     }
     goto LABEL_34;
   }
-  v6 = (__int64 (__fastcall *)(WindowsInternal::UI *, GUID *, __int64 *))v52;
-  v57 = 0LL;
-  v17 = **v52;
+  Ptr = v52;
+  v57.Ptr = 0LL;
+  v17 = (__int64 (__fastcall *)(PVOID, GUID *, RTL_SRWLOCK *))**v52;
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v57);
-  v18 = v17(v6, &GUID_ab0d7608_30c0_40e9_b568_b60a6bd1fb46, &v57);
-  LODWORD(v6) = v18;
+  v18 = v17(Ptr, &GUID_ab0d7608_30c0_40e9_b568_b60a6bd1fb46, &v57);
+  LODWORD(Ptr) = v18;
   if ( v18 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -205,19 +205,19 @@ LABEL_31:
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v57);
     goto LABEL_32;
   }
-  v56 = 0LL;
+  v56.Ptr = 0LL;
   v53 = 0LL;
-  LODWORD(v6) = Microsoft::WRL::Details::MakeAndInitialize<Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect,Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect,>(&v53);
-  if ( (int)v6 < 0 )
+  LODWORD(Ptr) = Microsoft::WRL::Details::MakeAndInitialize<Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect,Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect,>(&v53);
+  if ( (int)Ptr < 0 )
   {
     v39 = 40LL;
     goto LABEL_45;
   }
   *(_DWORD *)(v53 + 76) = 1;
-  LODWORD(v6) = Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect::put_BlurAmount(
-                  (Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect *)(v53 + 32),
-                  30.0);
-  if ( (int)v6 < 0 )
+  LODWORD(Ptr) = Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect::put_BlurAmount(
+                   (Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect *)(v53 + 32),
+                   30.0);
+  if ( (int)Ptr < 0 )
   {
     v39 = 43LL;
 LABEL_45:
@@ -225,7 +225,7 @@ LABEL_45:
       retaddr,
       v39,
       (__int64)"onecoreuap\\restricted\\shell\\inc\\windowacrylicbackdrop.h",
-      (const char *)(unsigned int)v6);
+      (const char *)(unsigned int)Ptr);
     goto LABEL_28;
   }
   v19 = v53;
@@ -244,11 +244,11 @@ LABEL_45:
     }
   }
   v22 = *this;
-  v58 = 0LL;
-  v6 = *v22;
+  v58.Ptr = 0LL;
+  Ptr = *v22;
   v23 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<Windows::UI::Composition::IExpCompositionProjectedShadow>>((__int64 *)&v58);
-  v24 = v6((WindowsInternal::UI *)this, &GUID_b403ca50_7f8c_4e83_985f_cc45060036d8, v23);
-  LODWORD(v6) = v24;
+  v24 = ((__int64 (__fastcall *)(_QWORD, GUID *, __int64 *))Ptr)(this, &GUID_b403ca50_7f8c_4e83_985f_cc45060036d8, v23);
+  LODWORD(Ptr) = v24;
   if ( v24 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -257,7 +257,7 @@ LABEL_45:
       (__int64)"onecoreuap\\restricted\\shell\\inc\\windowacrylicbackdrop.h",
       (const char *)(unsigned int)v24);
 LABEL_27:
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v58);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v58);
 LABEL_28:
     v33 = v53;
     if ( v53 )
@@ -265,33 +265,33 @@ LABEL_28:
       v53 = 0LL;
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Graphics::Effects::IGraphicsEffect,Windows::Graphics::Effects::IGraphicsEffectSource,Windows::Graphics::Effects::IGraphicsEffectD2D1Interop,Microsoft::Internal::UI::Composition::Effects::IGaussianBlurEffect>::Release(v33);
     }
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v56);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v56);
     goto LABEL_31;
   }
-  v6 = v58;
+  Ptr = v58.Ptr;
   v54 = 0LL;
-  v25 = *(__int64 (__fastcall **)(_QWORD, __int64, _QWORD))(*(_QWORD *)v58 + 88LL);
+  v25 = *(__int64 (__fastcall **)(PVOID, __int64, void **))(*(_QWORD *)v58.Ptr + 88LL);
   Microsoft::WRL::ComPtr<Windows::UI::Composition::ICompositionEffectSourceParameterFactory>::InternalRelease((__int64 *)&v54);
-  LODWORD(v6) = v25(v6, v53, &v54);
-  if ( (int)v6 < 0 )
+  LODWORD(Ptr) = v25(Ptr, v53, &v54);
+  if ( (int)Ptr < 0 )
   {
     v31 = 50LL;
     goto LABEL_25;
   }
-  v6 = v54;
-  v26 = *(__int64 (__fastcall **)(__int64 (__fastcall *)(WindowsInternal::UI *, GUID *, __int64 *), __int64 (__fastcall **)(WindowsInternal::UI *, GUID *, __int64 *)))(*(_QWORD *)v54 + 48LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v56);
-  LODWORD(v6) = v26(v6, &v56);
-  if ( (int)v6 < 0 )
+  Ptr = v54;
+  v26 = *(__int64 (__fastcall **)(PVOID, RTL_SRWLOCK *))(*(_QWORD *)v54 + 48LL);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v56);
+  LODWORD(Ptr) = v26(Ptr, &v56);
+  if ( (int)Ptr < 0 )
   {
     v31 = 51LL;
     goto LABEL_25;
   }
-  v6 = v56;
-  v27 = v57;
-  v28 = *(_QWORD *)v56;
+  Ptr = v56.Ptr;
+  v27 = v57.Ptr;
+  v28 = *(_QWORD *)v56.Ptr;
   string = 0LL;
-  v29 = *(__int64 (__fastcall **)(_QWORD, HSTRING, __int64))(v28 + 56);
+  v29 = *(__int64 (__fastcall **)(PVOID, HSTRING, PVOID))(v28 + 56);
   v30 = WindowsCreateStringReference(L"source", 6u, &hstringHeader, &string);
   if ( v30 < 0 )
   {
@@ -302,7 +302,7 @@ LABEL_23:
       retaddr,
       22LL,
       (__int64)"onecoreuap\\restricted\\shell\\inc\\windowacrylicbackdrop.h",
-      (const char *)(unsigned int)v6);
+      (const char *)(unsigned int)Ptr);
 LABEL_39:
     v37 = (__int64)v49;
     if ( v49 )
@@ -310,17 +310,17 @@ LABEL_39:
       v49 = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v37 + 16LL))(v37);
     }
-    return (unsigned int)v6;
+    return (unsigned int)Ptr;
   }
-  LODWORD(v6) = v29(v6, string, v27);
-  if ( (int)v6 < 0 )
+  LODWORD(Ptr) = v29(Ptr, string, v27);
+  if ( (int)Ptr < 0 )
   {
     v31 = 53LL;
     goto LABEL_25;
   }
   v40 = winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>((__int64)a2);
-  LODWORD(v6) = v42(v41, &GUID_ab0d7608_30c0_40e9_b568_b60a6bd1fb46, v40);
-  if ( (int)v6 < 0 )
+  LODWORD(Ptr) = v42(v41, &GUID_ab0d7608_30c0_40e9_b568_b60a6bd1fb46, v40);
+  if ( (int)Ptr < 0 )
   {
     v31 = 55LL;
 LABEL_25:
@@ -328,7 +328,7 @@ LABEL_25:
       retaddr,
       v31,
       (__int64)"onecoreuap\\restricted\\shell\\inc\\windowacrylicbackdrop.h",
-      (const char *)(unsigned int)v6);
+      (const char *)(unsigned int)Ptr);
     v32 = (__int64)v54;
     if ( v54 )
     {
@@ -343,29 +343,29 @@ LABEL_25:
     v54 = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v43 + 16LL))(v43);
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v58);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v58);
   v44 = v53;
   if ( v53 )
   {
     v53 = 0LL;
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Graphics::Effects::IGraphicsEffect,Windows::Graphics::Effects::IGraphicsEffectSource,Windows::Graphics::Effects::IGraphicsEffectD2D1Interop,Microsoft::Internal::UI::Composition::Effects::IGaussianBlurEffect>::Release(v44);
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v56);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v56);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v57);
-  v45 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v52;
+  v45 = v52;
   if ( v52 )
   {
     v52 = 0LL;
     ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD)))(*v45)[2])(v45);
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v55);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v55);
   v46 = v51;
   if ( v51 )
   {
     v51 = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v46 + 16LL))(v46);
   }
-  v47 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v50;
+  v47 = v50;
   if ( v50 )
   {
     v50 = 0LL;

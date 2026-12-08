@@ -13,20 +13,20 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall KiConfigureSchedulingInformation(__int64 a1, char a2)
+__int64 __fastcall KiConfigureSchedulingInformation(struct _KPRCB *a1, char a2)
 {
-  __int64 v2; // r14
-  __int64 v4; // rdi
-  unsigned int v5; // r10d
-  unsigned __int8 *v6; // r8
-  __int64 v7; // r12
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r14
+  struct _KPRCB *v4; // rdi
+  unsigned int CacheCount; // r10d
+  unsigned __int8 *p_Group; // r8
+  unsigned __int64 Mask; // r12
   __int64 v8; // rdx
-  __int64 v9; // rcx
+  char *v9; // rcx
   __int64 v10; // rcx
   __int64 v11; // r9
   unsigned int v12; // edx
   __int64 v13; // r11
-  __int64 v14; // rcx
+  char *v14; // rcx
   __int64 v15; // rcx
   unsigned __int64 v16; // rcx
   unsigned int v18; // ebx
@@ -53,73 +53,73 @@ __int64 __fastcall KiConfigureSchedulingInformation(__int64 a1, char a2)
   _DWORD *v39; // r8
   int v40; // eax
   bool v41; // zf
-  __int128 v42; // [rsp+30h] [rbp-38h] BYREF
+  _GROUP_AFFINITY v42; // [rsp+30h] [rbp-38h] BYREF
   unsigned __int16 *v43; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v44; // [rsp+48h] [rbp-20h]
-  __int16 v45; // [rsp+50h] [rbp-18h]
+  unsigned __int64 v44; // [rsp+48h] [rbp-20h]
+  unsigned __int16 Group; // [rsp+50h] [rbp-18h]
   int v46; // [rsp+52h] [rbp-16h]
   __int16 v47; // [rsp+56h] [rbp-12h]
   unsigned __int16 v49; // [rsp+B8h] [rbp+50h] BYREF
   int v50; // [rsp+C0h] [rbp+58h] BYREF
   int v51; // [rsp+C8h] [rbp+60h]
 
-  v2 = *(_QWORD *)(a1 + 192);
+  SchedulerSubNode = a1->SchedulerSubNode;
   v4 = a1;
   v46 = 0;
   v47 = 0;
   v49 = 0;
   v50 = 0;
   v42 = 0LL;
-  KiQuerySubNodeActiveAffinity(v2, (__int64)&v42, &v49);
-  v5 = *(_DWORD *)(v4 + 34452);
-  v6 = (unsigned __int8 *)(v4 + 208);
-  v7 = v42;
-  if ( v5 )
+  KiQuerySubNodeActiveAffinity((__int64)SchedulerSubNode, &v42, &v49);
+  CacheCount = v4->CacheCount;
+  p_Group = &v4->Group;
+  Mask = v42.Mask;
+  if ( CacheCount )
   {
-    v8 = *v6;
-    v9 = v4 + 264LL * (v5 - 1);
-    if ( (unsigned __int16)v8 >= *(_WORD *)(v9 + 40632) )
+    v8 = *p_Group;
+    v9 = (char *)v4 + 264 * CacheCount - 264;
+    if ( (unsigned __int16)v8 >= *((_WORD *)v9 + 20316) )
     {
       v10 = 0LL;
     }
     else
     {
-      v10 = *(_QWORD *)(v9 + 8 * v8 + 40640);
+      v10 = *(_QWORD *)&v9[8 * v8 + 40640];
     }
-    *(_QWORD *)(v4 + 34928) = v42 & v10;
+    v4->LLCMask = v42.Mask & v10;
   }
-  if ( !*(_QWORD *)(v4 + 34928) )
+  if ( !v4->LLCMask )
   {
-    *(_QWORD *)(v4 + 34928) = *(_QWORD *)(v4 + 200);
+    v4->LLCMask = v4->GroupSetMember;
   }
-  LODWORD(v11) = *(unsigned __int8 *)(v4 + 209);
+  LODWORD(v11) = v4->GroupIndex;
   v12 = 0;
-  if ( v5 )
+  if ( CacheCount )
   {
-    v13 = *v6;
+    v13 = *p_Group;
     while ( 1 )
     {
-      v14 = v4 + 264LL * v12;
-      v15 = (unsigned __int16)v13 >= *(_WORD *)(v14 + 40632) ? 0LL : *(_QWORD *)(v14 + 8 * v13 + 40640);
-      v16 = v7 & v15;
-      if ( (~*(_QWORD *)(v4 + 34912) & v16) != 0 )
+      v14 = (char *)v4 + 264 * v12;
+      v15 = (unsigned __int16)v13 >= *((_WORD *)v14 + 20316) ? 0LL : *(_QWORD *)&v14[8 * v13 + 40640];
+      v16 = Mask & v15;
+      if ( (~v4->CoreProcessorSet & v16) != 0 )
       {
         break;
       }
-      if ( ++v12 >= v5 )
+      if ( ++v12 >= CacheCount )
       {
         goto LABEL_15;
       }
     }
     _BitScanForward64((unsigned __int64 *)&v11, v16);
-    *(_QWORD *)(v4 + 34920) = v16;
+    v4->ScanSiblingMask = v16;
     v51 = v11;
   }
 LABEL_15:
-  *(_DWORD *)(v4 + 34900) = v11;
-  if ( a2 || *(_DWORD *)(v4 + 36) != *(_DWORD *)(v2 + 176) )
+  v4->ScanSiblingIndex = v11;
+  if ( a2 || v4->Number != SchedulerSubNode->Lowest )
   {
-    return KiConfigureCpuSetSchedulingInformation(v4);
+    return KiConfigureCpuSetSchedulingInformation((__int64)v4);
   }
   v18 = KiMaximumSharedReadyQueueSize;
   if ( KiMaximumSharedReadyQueueSize )
@@ -151,19 +151,19 @@ LABEL_15:
     {
       v36 = (-1LL << (CurrentIrql + 1)) & 4;
     }
-    v7 = v42;
+    Mask = v42.Mask;
     SchedulerAssist[5] |= v36;
   }
   v20 = v49;
-  *(_QWORD *)(v2 + 152) = 0LL;
+  SchedulerSubNode->SharedReadyQueueMask = 0LL;
   v21 = 0;
-  v44 = v7;
+  v44 = Mask;
   v43 = 0LL;
   v22 = (v18 + v20 - 1) / v18;
-  SharedReadyQueue = *(_KSHARED_READY_QUEUE **)(v4 + 34888);
+  SharedReadyQueue = v4->SharedReadyQueue;
   v24 = v20 / v22;
   v25 = v20 % v22;
-  v45 = WORD4(v42);
+  Group = v42.Group;
   while ( !(unsigned int)KeEnumerateNextProcessor(&v50, &v43) )
   {
     v26 = (struct _KPRCB *)KiProcessorBlock[v50];
@@ -198,8 +198,8 @@ LABEL_29:
   }
   v43 = 0LL;
   v4 = a1;
-  v45 = WORD4(v42);
-  v44 = v42;
+  Group = v42.Group;
+  v44 = v42.Mask;
   while ( !(unsigned int)KeEnumerateNextProcessor(&v50, &v43) )
   {
     v30 = KiProcessorBlock[v50];
@@ -241,5 +241,5 @@ LABEL_29:
     }
   }
   __writecr8(CurrentIrql);
-  return KiConfigureCpuSetSchedulingInformation(v4);
+  return KiConfigureCpuSetSchedulingInformation((__int64)v4);
 }

@@ -27,7 +27,7 @@ __int64 __fastcall lambda_7e2780c5544860c2230bb0766c4bf63e_::operator()(__int64 
   v2 = *(_QWORD *)a1;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(*(_QWORD *)a1 + 128LL),
-    **(_QWORD **)(a1 + 8));
+    **(IUnknown ***)(a1 + 8));
   v3 = *(int **)(a1 + 16);
   if ( *(_DWORD *)(v2 + 296) != *v3 )
   {

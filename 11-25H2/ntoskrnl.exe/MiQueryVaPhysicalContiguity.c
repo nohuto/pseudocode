@@ -62,7 +62,7 @@ __int64 __fastcall MiQueryVaPhysicalContiguity(__int64 a1, unsigned __int64 a2, 
   v27 = 0LL;
   v11 = 1;
   v26 = a4 & 1;
-  v33 = MiLockWorkingSetShared(a1);
+  v33 = MiLockWorkingSetShared((_KPROCESS *)a1);
   while ( v5 <= v6 )
   {
     v12 = 1LL;
@@ -180,7 +180,7 @@ LABEL_29:
         v7 = 0LL;
       }
       MiUnlockWorkingSetShared(a1, v33);
-      MiLockWorkingSetShared(a1);
+      MiLockWorkingSetShared((_KPROCESS *)a1);
     }
     v5 += 8 * v12;
     v6 = v29;

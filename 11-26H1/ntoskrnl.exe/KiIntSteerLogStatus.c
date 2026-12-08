@@ -38,7 +38,7 @@ char __fastcall KiIntSteerLogStatus(char a1)
   {
     v2 = PPM_ETW_INTERRUPT_STEERING_MASK_RUNDOWN;
   }
-  if ( KiIntSteerEtwEventEnabled((__int64)v2) )
+  if ( KiIntSteerEtwEventEnabled((const EVENT_DESCRIPTOR *)v2) )
   {
     *(_QWORD *)&UserData.Size = 4LL;
     UserData.Ptr = (ULONGLONG)&KiIntSteerLoadPercent;
@@ -48,7 +48,7 @@ char __fastcall KiIntSteerLogStatus(char a1)
     v14 = 4LL;
     v13 = &v9;
     v15 = KiIntSteerMask;
-    v17 = &qword_140F15DE8;
+    v17 = qword_140F15DE8;
     v18 = 8 * LOWORD(KiIntSteerMask[0]);
     v16 = 2LL;
     v19 = 0;
@@ -60,7 +60,7 @@ char __fastcall KiIntSteerLogStatus(char a1)
   {
     v3 = PPM_ETW_INTERRUPT_STEERING_STATE_RUNDOWN;
   }
-  LOBYTE(v4) = KiIntSteerEtwEventEnabled((__int64)v3);
+  LOBYTE(v4) = KiIntSteerEtwEventEnabled((const EVENT_DESCRIPTOR *)v3);
   if ( (_BYTE)v4 )
   {
     for ( i = (__int64 *)KiIntTrackRootList; i != &KiIntTrackRootList; i = (__int64 *)*i )

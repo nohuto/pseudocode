@@ -14,7 +14,7 @@
 
 __int64 __fastcall KeSetExpectedConcurrencyCountProcess(struct _KPROCESS *a1, unsigned int a2)
 {
-  int v3; // ebx
+  unsigned int v3; // ebx
   _KI_IDEAL_PROCESSOR_ASSIGNMENT_BLOCK *IdealProcessorAssignmentBlock; // rdi
   __int64 v5; // rdx
   __int64 result; // rax
@@ -33,11 +33,11 @@ __int64 __fastcall KeSetExpectedConcurrencyCountProcess(struct _KPROCESS *a1, un
     v3 = (KeMaximumProcessors << 18) - 1;
   }
   IdealProcessorAssignmentBlock = a1->IdealProcessorAssignmentBlock;
-  KiAcquireProcessLockExclusive((__int64)a1, v8);
+  KiAcquireProcessLockExclusive(a1, v8);
   KiSetProcessConcurrencyCount(a1, (union _KI_PROCESS_CONCURRENCY_COUNT)v3, &v7);
   LOBYTE(v5) = v8[0];
   IdealProcessorAssignmentBlock->AssignmentFlags.AllFlags |= 1u;
-  result = KiReleaseProcessLockExclusive((__int64)a1, v5);
+  result = KiReleaseProcessLockExclusive(a1, v5);
   if ( v7 )
   {
     memset(v9, 0, sizeof(v9));

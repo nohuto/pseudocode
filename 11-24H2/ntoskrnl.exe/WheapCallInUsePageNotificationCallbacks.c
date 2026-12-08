@@ -14,7 +14,11 @@
  *     WheaLogInternalEvent
  */
 
-__int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, __int64 a2, unsigned int a3, __int64 a4)
+__int64 __fastcall WheapCallInUsePageNotificationCallbacks(
+        __int64 a1,
+        __int64 a2,
+        unsigned int a3,
+        PWHEA_RECOVERY_CONTEXT a4)
 {
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v9; // rax
@@ -22,7 +26,7 @@ __int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, __int64 a
   __int64 *v11; // rdi
   PVOID *v12; // rdi
   unsigned int v13; // r14d
-  __int64 v14; // rsi
+  _WHEA_RECOVERY_CONTEXT_ACTION_TAKEN *p_ActionTaken; // rsi
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+38h] [rbp-48h] BYREF
   __int128 v16; // [rsp+58h] [rbp-28h]
   __int64 v17; // [rsp+68h] [rbp-18h]
@@ -55,7 +59,7 @@ __int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, __int64 a
   {
     do
     {
-      *(_DWORD *)(a4 + 32) = a3;
+      a4->PageCount = a3;
       guard_dispatch_icall_no_overrides(a1);
       Entry.Header.Type = WheaEventLogEntryTypeInformational;
       v13 = 0;
@@ -68,16 +72,16 @@ __int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, __int64 a
       Entry.Header.PayloadLength = 24;
       if ( a3 )
       {
-        v14 = a4 + 44;
+        p_ActionTaken = &a4->PageInfo[0].ActionTaken;
         do
         {
           LODWORD(v16) = v13 + a1;
-          *(_QWORD *)((char *)&v16 + 4) = *(unsigned int *)(v14 - 8);
-          HIDWORD(v16) = *(_DWORD *)v14;
-          v17 = *(_QWORD *)(v14 + 8);
+          *(_QWORD *)((char *)&v16 + 4) = *((unsigned int *)p_ActionTaken - 2);
+          SHIDWORD(v16) = *p_ActionTaken;
+          v17 = *((_QWORD *)p_ActionTaken + 1);
           WheaLogInternalEvent(&Entry);
           ++v13;
-          v14 += 24LL;
+          p_ActionTaken += 6;
         }
         while ( v13 < a3 );
       }

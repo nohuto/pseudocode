@@ -8,17 +8,17 @@
  *     PiSwRemovePdoAssociation
  */
 
-void __fastcall PiSwUnassociateDeviceObject(__int64 a1)
+void __fastcall PiSwUnassociateDeviceObject(PDEVICE_OBJECT a1)
 {
-  __int64 *v1; // rdi
+  __int64 *DeviceExtension; // rdi
   void *v2; // rbx
 
-  v1 = *(__int64 **)(a1 + 64);
-  v2 = (void *)*v1;
-  if ( *v1 )
+  DeviceExtension = (__int64 *)a1->DeviceExtension;
+  v2 = (void *)*DeviceExtension;
+  if ( *DeviceExtension )
   {
-    PiSwRemovePdoAssociation(*v1, a1);
+    PiSwRemovePdoAssociation(*DeviceExtension, (__int64)a1);
     PiSwDeviceDereference(v2);
-    *v1 = 0LL;
+    *DeviceExtension = 0LL;
   }
 }

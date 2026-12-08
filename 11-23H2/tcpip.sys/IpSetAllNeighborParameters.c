@@ -19,7 +19,7 @@ __int64 __fastcall IpSetAllNeighborParameters(__int64 *a1)
 {
   int v1; // r15d
   _QWORD *v2; // r14
-  _OWORD *v3; // r13
+  __int64 v3; // r13
   unsigned int v4; // ebx
   __int64 v6; // rax
   __int64 v7; // rdi
@@ -40,7 +40,7 @@ __int64 __fastcall IpSetAllNeighborParameters(__int64 *a1)
 
   v1 = *((_DWORD *)a1 + 12);
   v2 = (_QWORD *)a1[2];
-  v3 = (_OWORD *)a1[4];
+  v3 = a1[4];
   v21 = 0LL;
   v4 = 0;
   v6 = *a1;
@@ -58,7 +58,7 @@ LABEL_6:
     v10 = v22;
     if ( *((_DWORD *)a1 + 10) )
     {
-      v10 = v3;
+      v10 = (_OWORD *)v3;
     }
     SubInterfaceByLuid = IppFindSubInterfaceByLuid(v7, v2, v2 + 1);
     v12 = SubInterfaceByLuid;

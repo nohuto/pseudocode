@@ -79,7 +79,7 @@ void __fastcall _CloseSwitchItem__QIXamlMultitaskingViewController__XamlBaseView
       if ( v6 )
       {
         v7 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-               (__int64 *)(a1 + 96),
+               (RTL_SRWLOCK *)(a1 + 96),
                &v15);
         v8 = from_cx<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>((winrt *)v14, a2);
         v13 = 0LL;

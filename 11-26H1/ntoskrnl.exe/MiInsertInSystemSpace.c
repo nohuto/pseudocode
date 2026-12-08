@@ -62,9 +62,9 @@ __int64 __fastcall MiInsertInSystemSpace(
   int active; // ebx
   unsigned __int64 PageTablesForLargeMap; // rax
   _DWORD *PoolMm; // rax
-  __int64 v19; // r9
-  unsigned int v20; // ecx
-  void *v21; // rax
+  unsigned int v19; // ecx
+  void *v20; // rax
+  struct _KLOCK_ENTRIES *v21; // r9
   bool v22; // zf
   struct _KTHREAD *CurrentThread; // r13
   AutoBoost *v24; // rax
@@ -78,83 +78,84 @@ __int64 __fastcall MiInsertInSystemSpace(
   unsigned __int64 v32; // r8
   _QWORD *v33; // rax
   struct _KTHREAD *v34; // rax
-  AutoBoost *v35; // rax
-  AutoBoost *v36; // rbp
-  _QWORD *v37; // rdx
-  __int64 v38; // r8
-  unsigned int v39; // r13d
-  struct _KTHREAD *v40; // rbp
-  unsigned __int64 v41; // rdx
+  struct _KLOCK_ENTRIES *v35; // r9
+  AutoBoost *v36; // rax
+  AutoBoost *v37; // rbp
+  _QWORD *v38; // rdx
+  __int64 v39; // r8
+  unsigned int v40; // r13d
+  struct _KTHREAD *v41; // rbp
+  unsigned __int64 v42; // rdx
   __int64 i; // rcx
-  __int64 v44; // rbx
-  LONG *v45; // rbp
-  KIRQL v46; // r15
-  bool v47; // r8
-  _QWORD *v48; // rdx
-  unsigned __int64 v49; // r8
-  _QWORD *v50; // rax
-  unsigned __int64 v51; // rbp
-  unsigned __int64 v52; // r12
-  unsigned __int64 v53; // r15
-  __int64 v54; // rcx
-  _QWORD *v55; // rbx
-  _QWORD *v56; // r13
+  __int64 v45; // rbx
+  LONG *v46; // rbp
+  KIRQL v47; // r15
+  bool v48; // r8
+  _QWORD *v49; // rdx
+  unsigned __int64 v50; // r8
+  _QWORD *v51; // rax
+  unsigned __int64 v52; // rbp
+  unsigned __int64 v53; // r12
+  unsigned __int64 v54; // r15
+  __int64 v55; // rcx
+  _QWORD *v56; // rbx
+  _QWORD *v57; // r13
   char *AnyMultiplexedVm; // rax
-  unsigned int *v58; // rdx
-  unsigned int v59; // esi
-  __int64 v60; // rdi
-  char v61; // [rsp+40h] [rbp-128h]
-  unsigned int v62; // [rsp+44h] [rbp-124h] BYREF
-  unsigned int v63; // [rsp+48h] [rbp-120h]
-  unsigned int *v64; // [rsp+50h] [rbp-118h]
-  unsigned __int64 v65; // [rsp+58h] [rbp-110h]
-  __int64 v66; // [rsp+60h] [rbp-108h]
-  unsigned __int64 v67; // [rsp+68h] [rbp-100h] BYREF
-  unsigned __int64 v68; // [rsp+70h] [rbp-F8h]
-  _DWORD *v69; // [rsp+78h] [rbp-F0h]
-  unsigned __int64 v70[29]; // [rsp+80h] [rbp-E8h] BYREF
-  unsigned __int64 v71; // [rsp+170h] [rbp+8h]
+  unsigned int *v59; // rdx
+  unsigned int v60; // esi
+  __int64 v61; // rdi
+  char v62; // [rsp+40h] [rbp-128h]
+  unsigned int v63; // [rsp+44h] [rbp-124h] BYREF
+  unsigned int v64; // [rsp+48h] [rbp-120h]
+  unsigned int *v65; // [rsp+50h] [rbp-118h]
+  unsigned __int64 v66; // [rsp+58h] [rbp-110h]
+  ULONG_PTR *v67; // [rsp+60h] [rbp-108h]
+  unsigned __int64 v68; // [rsp+68h] [rbp-100h] BYREF
+  unsigned __int64 v69; // [rsp+70h] [rbp-F8h]
+  _DWORD *v70; // [rsp+78h] [rbp-F0h]
+  unsigned __int64 v71[29]; // [rsp+80h] [rbp-E8h] BYREF
+  unsigned __int64 v72; // [rsp+170h] [rbp+8h]
 
-  v67 = 0LL;
-  memset_0(v70, 0, 0xA0uLL);
+  v68 = 0LL;
+  memset_0(v71, 0, 0xA0uLL);
   v7 = 3;
-  v63 = 0x7FFFF;
+  v64 = 0x7FFFF;
   v8 = 0LL;
-  v61 = 0;
+  v62 = 0;
   v9 = 0LL;
-  v62 = 3;
+  v63 = 3;
   *a5 = 0LL;
   v10 = 0LL;
   v11 = 0LL;
   v12 = MiSectionControlArea(a2);
-  v64 = MiOffsetToProtos(v12, *a3, &v67);
-  if ( !v64 )
+  v65 = MiOffsetToProtos(v12, *a3, &v68);
+  if ( !v65 )
   {
     v14 = 0LL;
-    v65 = 0LL;
     v66 = 0LL;
+    v67 = 0LL;
 LABEL_43:
     active = -1073741801;
     goto LABEL_44;
   }
   v13 = ((a1 & 0xFFF) != 0) + (a1 >> 12);
   v14 = 16 * (((_WORD)a1 != 0) + (a1 >> 16));
-  v65 = v13;
-  v71 = v14;
-  v66 = *((_QWORD *)qword_140E2EF88 + (unsigned __int16)word_140E373AE);
+  v66 = v13;
+  v72 = v14;
+  v67 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + (unsigned __int16)word_140E373AE);
   if ( (*(_DWORD *)(v12 + 56) & 0x20) != 0 )
   {
     goto LABEL_3;
   }
-  active = MiReferenceDataSubsections(v12, a3, v13, &v62);
+  active = MiReferenceDataSubsections(v12, a3, v13, &v63);
   if ( active < 0 )
   {
 LABEL_44:
     _InterlockedIncrement(&dword_140E34DD0);
-    v39 = v62;
+    v40 = v63;
     if ( v11 )
     {
-      if ( v62 >= 3 )
+      if ( v63 >= 3 )
       {
         MiReleasePtes((__int64)&unk_140E34DA0, v11, v14);
       }
@@ -163,27 +164,27 @@ LABEL_44:
         MiUnmapLargePages(v8, v14 << 12, 8LL);
       }
     }
-    if ( v61 )
+    if ( v62 )
     {
-      MiDereferenceDataSubsections(v12, a3, v65, v39 < 3);
+      MiDereferenceDataSubsections(v12, a3, v66, v40 < 3);
     }
     if ( v10 )
     {
-      MiReturnCommit(v66, v10, 0);
+      MiReturnCommit((__int64)v67, v10, 0);
     }
     if ( v9 )
     {
       if ( (v9[7] & 0x20) != 0 )
       {
-        MiDereferencePerSessionProtos((__int64 *)v12, v63);
+        MiDereferencePerSessionProtos((__int64 *)v12, v64);
       }
       ExFreePoolWithTag(v9, 0);
     }
     return (unsigned int)active;
   }
-  v7 = v62;
-  v61 = 1;
-  if ( v62 >= 3 )
+  v7 = v63;
+  v62 = 1;
+  if ( v63 >= 3 )
   {
 LABEL_3:
     v15 = MiReservePtes((__int64)&unk_140E34DA0, v14);
@@ -191,15 +192,15 @@ LABEL_3:
     if ( v15 )
     {
       v8 = v15 << 25 >> 16;
-      v68 = v8;
+      v69 = v8;
       goto LABEL_9;
     }
 LABEL_85:
     active = -1073741670;
     goto LABEL_44;
   }
-  PageTablesForLargeMap = MiGetPageTablesForLargeMap(v14, 8, v62, 0);
-  v68 = PageTablesForLargeMap;
+  PageTablesForLargeMap = MiGetPageTablesForLargeMap(v14, 8, v63, 0);
+  v69 = PageTablesForLargeMap;
   v8 = PageTablesForLargeMap;
   if ( !PageTablesForLargeMap )
   {
@@ -212,22 +213,22 @@ LABEL_9:
              96LL,
              2002151757LL,
              KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0] | 0x80000000);
-  v69 = PoolMm;
+  v70 = PoolMm;
   v9 = PoolMm;
   if ( !PoolMm )
   {
     goto LABEL_85;
   }
-  v20 = PoolMm[14] & 0xFFFFFFF3 | (4 * (v7 & 3));
-  PoolMm[14] = v20;
+  v19 = PoolMm[14] & 0xFFFFFFF3 | (4 * (v7 & 3));
+  PoolMm[14] = v19;
   if ( (*(_DWORD *)(a2 + 56) & 0x40000000) != 0 )
   {
-    v20 |= 1u;
-    PoolMm[14] = v20;
+    v19 |= 1u;
+    PoolMm[14] = v19;
   }
   if ( (a4 & 1) != 0 )
   {
-    PoolMm[14] = v20 | 2;
+    PoolMm[14] = v19 | 2;
   }
   if ( (*(_DWORD *)(v12 + 56) & 0x20) == 0 )
   {
@@ -235,7 +236,7 @@ LABEL_9:
   }
   if ( (*(_DWORD *)(v12 + 56) & 8) != 0 && (*(_DWORD *)(v12 + 56) & 0x20) != 0 )
   {
-    v63 = -1;
+    v64 = -1;
     if ( (int)MiCreatePerSessionProtos((__int64 *)v12, 0xFFFFFFFF) >= 0 )
     {
       *((_DWORD *)v9 + 14) |= 0x20u;
@@ -245,76 +246,76 @@ LABEL_9:
   }
 LABEL_39:
   v10 = *(_QWORD *)(*(_QWORD *)v12 + 48LL);
-  if ( v10 && !(unsigned int)MiChargeCommit(v66, *(_QWORD *)(*(_QWORD *)v12 + 48LL), 0LL, v19) )
+  if ( v10 && !(unsigned int)MiChargeCommit(v67, *(_QWORD *)(*(_QWORD *)v12 + 48LL), 0) )
   {
     v10 = 0LL;
     active = -1073741523;
     goto LABEL_44;
   }
-  v64 = (unsigned int *)(v12 + 128);
+  v65 = (unsigned int *)(v12 + 128);
   active = MiReferenceActiveSubsection(v12 + 128, 70, 0x11u);
   if ( active < 0 )
   {
     goto LABEL_44;
   }
 LABEL_15:
-  v9[4] = v65 << 12;
-  v9[6] = v64;
+  v9[4] = v66 << 12;
+  v9[6] = v65;
   v9[3] = *a3 >> 12;
   v9[5] = v10;
   v9[11] = v8 | 2;
-  v21 = MiReferenceFileObjectForMap(a2);
-  v22 = v62 == 0;
-  v9[8] = v21;
+  v20 = MiReferenceFileObjectForMap(a2);
+  v22 = v63 == 0;
+  v9[8] = v20;
   CurrentThread = KeGetCurrentThread();
   if ( v22 )
   {
-    v44 = 16LL * (unsigned __int8)(v8 >> 30);
-    v45 = (LONG *)((char *)&unk_140E3520C + v44);
-    v46 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)((char *)&unk_140E3520C + v44));
-    v47 = 0;
-    ++*(_DWORD *)((char *)&unk_140E35208 + v44);
-    v48 = *(_QWORD **)((char *)&unk_140E35200 + v44);
-    if ( v48 )
+    v45 = 16LL * (unsigned __int8)(v8 >> 30);
+    v46 = (LONG *)((char *)&unk_140E3520C + v45);
+    v47 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)((char *)&unk_140E3520C + v45));
+    v48 = 0;
+    ++*(_DWORD *)((char *)&unk_140E35208 + v45);
+    v49 = *(_QWORD **)((char *)&unk_140E35200 + v45);
+    if ( v49 )
     {
       while ( 1 )
       {
-        v49 = v48[11] & 0xFFFFFFFFFFFFF000uLL;
-        if ( v8 >= v49 + v48[4] || v8 >= v49 )
+        v50 = v49[11] & 0xFFFFFFFFFFFFF000uLL;
+        if ( v8 >= v50 + v49[4] || v8 >= v50 )
         {
-          v50 = (_QWORD *)v48[1];
-          if ( !v50 )
+          v51 = (_QWORD *)v49[1];
+          if ( !v51 )
           {
-            v47 = 1;
+            v48 = 1;
             break;
           }
         }
         else
         {
-          v50 = (_QWORD *)*v48;
-          if ( !*v48 )
+          v51 = (_QWORD *)*v49;
+          if ( !*v49 )
           {
-            v47 = 0;
+            v48 = 0;
             break;
           }
         }
-        v48 = v50;
+        v49 = v51;
       }
     }
-    RtlAvlInsertNodeEx((__int64 *)((char *)&unk_140E35200 + v44), (unsigned __int64)v48, v47, v9);
-    if ( v46 == 17 )
+    RtlAvlInsertNodeEx((LIST_ENTRY *)((char *)&unk_140E35200 + v45), (unsigned __int64)v49, v48, v9);
+    if ( v47 == 17 )
     {
-      ExReleaseSpinLockExclusiveFromDpcLevel(v45);
+      ExReleaseSpinLockExclusiveFromDpcLevel(v46);
     }
     else
     {
-      ExReleaseSpinLockExclusive(v45, v46);
+      ExReleaseSpinLockExclusive(v46, v47);
     }
   }
   else
   {
     --CurrentThread->SpecialApcDisable;
-    v24 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&qword_140E34FC8, 0LL);
+    v24 = (AutoBoost *)KeAbPreAcquire((__int64)&qword_140E34FC8, 0LL, 0LL, v21);
     v26 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E34FC8, 0LL);
     v27 = v24;
     if ( v26 )
@@ -363,49 +364,49 @@ LABEL_15:
         v29 = v33;
       }
     }
-    RtlAvlInsertNodeEx((__int64 *)&P, (unsigned __int64)v29, v30, v9);
+    RtlAvlInsertNodeEx((LIST_ENTRY *)&P, (unsigned __int64)v29, v30, v9);
     MiUnlockVadTree(6, v31);
-    v70[0] = v12;
+    v71[0] = v12;
     v34 = KeGetCurrentThread();
     --v34->SpecialApcDisable;
-    v35 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v12 + 104), 0LL);
-    v36 = v35;
+    v36 = (AutoBoost *)KeAbPreAcquire(v12 + 104, 0LL, 0LL, v35);
+    v37 = v36;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v12 + 104), 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v12 + 104), v35, (struct _KTHREAD *)(v12 + 104));
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v12 + 104), v36, (struct _KTHREAD *)(v12 + 104));
     }
-    if ( v36 )
+    if ( v37 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        *((_BYTE *)v36 + 33) |= 2u;
+        *((_BYTE *)v37 + 33) |= 2u;
       }
       else
       {
-        *((_BYTE *)v36 + 10) = 1;
+        *((_BYTE *)v37 + 10) = 1;
       }
     }
     if ( (*(_DWORD *)(v12 + 56) & 0x400) == 0 )
     {
-      v37 = (_QWORD *)(v12 + 8);
-      v38 = *(_QWORD *)(v12 + 8);
-      if ( *(_QWORD *)(v38 + 8) != v12 + 8 )
+      v38 = (_QWORD *)(v12 + 8);
+      v39 = *(_QWORD *)(v12 + 8);
+      if ( *(_QWORD *)(v39 + 8) != v12 + 8 )
       {
         __fastfail(3u);
       }
-      v9[10] = v37;
-      v9[9] = v38;
-      *(_QWORD *)(v38 + 8) = v9 + 9;
-      *v37 = v9 + 9;
+      v9[10] = v38;
+      v9[9] = v39;
+      *(_QWORD *)(v39 + 8) = v9 + 9;
+      *v38 = v9 + 9;
     }
-    v40 = KeGetCurrentThread();
+    v41 = KeGetCurrentThread();
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v12 + 104), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock((volatile signed __int64 *)(v12 + 104));
     }
     KeAbPostRelease(v12 + 104);
-    v22 = v40->SpecialApcDisable++ == -1;
-    if ( v22 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)v40->ApcState.ApcListHead[0].Flink != &v40->152 )
+    v22 = v41->SpecialApcDisable++ == -1;
+    if ( v22 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)v41->ApcState.ApcListHead[0].Flink != &v41->152 )
     {
       KiCheckForKernelApcDelivery();
     }
@@ -424,47 +425,47 @@ LABEL_15:
   {
     _InterlockedAdd((volatile signed __int32 *)(v12 + 92), 1u);
   }
-  if ( v62 < 3 )
+  if ( v63 < 3 )
   {
-    v51 = MiPageSizes[v62];
-    v52 = 0LL;
-    v53 = v8;
-    v54 = *((_QWORD *)v64 + 1);
-    v55 = (_QWORD *)(v54 + 8 * v67);
-    v56 = (_QWORD *)(v54 + 8LL * v64[11]);
-    if ( v71 )
+    v52 = MiPageSizes[v63];
+    v53 = 0LL;
+    v54 = v8;
+    v55 = *((_QWORD *)v65 + 1);
+    v56 = (_QWORD *)(v55 + 8 * v68);
+    v57 = (_QWORD *)(v55 + 8LL * v65[11]);
+    if ( v72 )
     {
       AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
-      v59 = v62;
-      v60 = (__int64)AnyMultiplexedVm;
+      v60 = v63;
+      v61 = (__int64)AnyMultiplexedVm;
       do
       {
-        if ( v55 == v56 )
+        if ( v56 == v57 )
         {
-          v64 = (unsigned int *)*((_QWORD *)v58 + 2);
-          v55 = (_QWORD *)*((_QWORD *)v64 + 1);
-          v56 = &v55[v64[11]];
+          v65 = (unsigned int *)*((_QWORD *)v59 + 2);
+          v56 = (_QWORD *)*((_QWORD *)v65 + 1);
+          v57 = &v56[v65[11]];
         }
-        MiMapWithLargePages(v60, v53, (*v55 >> 12) & 0xFFFFFFFFFFLL, v51, v59, 4, 1);
-        v58 = v64;
-        v55 += v51;
-        v53 += v51 << 12;
-        v52 += v51;
+        MiMapWithLargePages(v61, v54, (*v56 >> 12) & 0xFFFFFFFFFFLL, v52, v60, 4, 1);
+        v59 = v65;
+        v56 += v52;
+        v54 += v52 << 12;
+        v53 += v52;
       }
-      while ( v52 < v71 );
-      v9 = v69;
-      v8 = v68;
+      while ( v53 < v72 );
+      v9 = v70;
+      v8 = v69;
     }
     active = 0;
   }
   else
   {
-    v41 = v65;
-    for ( i = 0LL; (unsigned int)i < v41; i = (unsigned int)(i + 1) )
+    v42 = v66;
+    for ( i = 0LL; (unsigned int)i < v42; i = (unsigned int)(i + 1) )
     {
       *(_QWORD *)(v11 + 8 * i) = 0LL;
     }
-    active = MiAddMappedPtes((__int64)&unk_140E37300, v11, v41, (_DWORD *)v12, a3, 0);
+    active = MiAddMappedPtes((__int64)&unk_140E37300, v11, v42, (_DWORD *)v12, a3, 0);
     if ( active < 0 )
     {
       _InterlockedIncrement(&dword_140E34DD0);

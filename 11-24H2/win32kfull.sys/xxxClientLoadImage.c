@@ -28,7 +28,7 @@ __int64 __fastcall xxxClientLoadImage(char **a1, __int64 a2, unsigned __int16 a3
   __int64 v14; // rcx
   __int64 v15; // rdx
   __int64 v16; // rcx
-  unsigned __int16 v17; // ax
+  __int16 v17; // ax
   int v18; // esi
   __int64 v19; // rdx
   __int64 v20; // rsi

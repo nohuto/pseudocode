@@ -34,7 +34,7 @@ void __fastcall TppGetCurrentThreadNumaNode(__int64 a1, int *a2, _BYTE *a3, _WOR
   if ( *(_DWORD *)(a1 + 424) != ActiveProcessorCount )
   {
     RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
-    TppAdjustRunningThreadGoalWithLock(a1);
+    TppAdjustRunningThreadGoalWithLock((_TP_POOL *)a1);
     RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
   }
   for ( i = 0; i < TppNumberNodes; ++i )

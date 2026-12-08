@@ -29,7 +29,7 @@ __int64 __fastcall CPipeInstance::CreateBridgeStreamPipeInstanceToTargetApo(
         struct SYSTEM_AUDIO_STREAM *a7,
         struct CPipeInstance **a8)
 {
-  BOOL v10; // r14d
+  _BOOL8 v10; // r14
   float v11; // xmm6_4
   struct tWAVEFORMATEX *v12; // r13
   int v13; // eax

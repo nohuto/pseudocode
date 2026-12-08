@@ -29,10 +29,10 @@ __int64 __fastcall EtwpGetGuidList(__int64 a1, int a2, __int64 a3, unsigned int 
       {
         goto LABEL_6;
       }
-      v14 = NextGuidEntry[5] - PrivateLoggerNotificationGuid;
+      v14 = NextGuidEntry[5] - *(_QWORD *)&PrivateLoggerNotificationGuid.Data1;
       if ( !v14 )
       {
-        v14 = NextGuidEntry[6] - *((_QWORD *)&PrivateLoggerNotificationGuid + 1);
+        v14 = NextGuidEntry[6] - *(_QWORD *)PrivateLoggerNotificationGuid.Data4;
       }
       if ( v14 )
       {

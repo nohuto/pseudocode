@@ -27,7 +27,13 @@
  *     SeSinglePrivilegeCheck
  */
 
-__int64 __fastcall PsOpenProcess(HANDLE *a1, int a2, __int64 a3, _OWORD *a4, char a5, KPROCESSOR_MODE AccessMode)
+__int64 __fastcall PsOpenProcess(
+        HANDLE *a1,
+        int a2,
+        POBJECT_ATTRIBUTES a3,
+        _OWORD *a4,
+        char a5,
+        KPROCESSOR_MODE AccessMode)
 {
   int v9; // r15d
   void *Process; // rdi
@@ -50,7 +56,7 @@ __int64 __fastcall PsOpenProcess(HANDLE *a1, int a2, __int64 a3, _OWORD *a4, cha
   bool v28; // [rsp+50h] [rbp-2F8h]
   int v29; // [rsp+54h] [rbp-2F4h]
   int v30; // [rsp+58h] [rbp-2F0h] BYREF
-  ULONG v31; // [rsp+60h] [rbp-2E8h] BYREF
+  int v31; // [rsp+60h] [rbp-2E8h] BYREF
   unsigned int v32; // [rsp+68h] [rbp-2E0h] BYREF
   int v33; // [rsp+70h] [rbp-2D8h]
   HANDLE Handle; // [rsp+80h] [rbp-2C8h] BYREF
@@ -63,7 +69,7 @@ __int64 __fastcall PsOpenProcess(HANDLE *a1, int a2, __int64 a3, _OWORD *a4, cha
   struct _ACCESS_STATE PassedAccessState; // [rsp+D0h] [rbp-278h] BYREF
   _QWORD v42[28]; // [rsp+170h] [rbp-1D8h] BYREF
   struct _EVENT_DATA_DESCRIPTOR v43; // [rsp+250h] [rbp-F8h] BYREF
-  ULONG *v44; // [rsp+260h] [rbp-E8h]
+  int *v44; // [rsp+260h] [rbp-E8h]
   __int64 v45; // [rsp+268h] [rbp-E0h]
   int *v46; // [rsp+270h] [rbp-D8h]
   __int64 v47; // [rsp+278h] [rbp-D0h]
@@ -75,7 +81,7 @@ __int64 __fastcall PsOpenProcess(HANDLE *a1, int a2, __int64 a3, _OWORD *a4, cha
   __int64 v53; // [rsp+2A8h] [rbp-A0h]
   int *v54; // [rsp+2B0h] [rbp-98h]
   __int64 v55; // [rsp+2B8h] [rbp-90h]
-  ULONG *v56; // [rsp+2C0h] [rbp-88h]
+  int *v56; // [rsp+2C0h] [rbp-88h]
   __int64 v57; // [rsp+2C8h] [rbp-80h]
   char *v58; // [rsp+2D0h] [rbp-78h]
   __int64 v59; // [rsp+2D8h] [rbp-70h]
@@ -99,10 +105,10 @@ __int64 __fastcall PsOpenProcess(HANDLE *a1, int a2, __int64 a3, _OWORD *a4, cha
     ULong64FromUser = RtlReadULong64FromUser((__int64)a1);
     RtlWriteULong64ToUser(a1, ULong64FromUser);
     v38 = 1LL;
-    ProbeForRead((volatile void *)a3, 1uLL, 4u);
-    v12 = RtlReadULong64FromUser(a3 + 16) != 0;
+    ProbeForRead(a3, 1uLL, 4u);
+    v12 = RtlReadULong64FromUser((__int64)&a3->ObjectName) != 0;
     v28 = v12;
-    LOWORD(v13) = RtlReadULongFromUser((unsigned int *)(a3 + 24)) & 0x1DF2;
+    LOWORD(v13) = RtlReadULongFromUser(&a3->Attributes) & 0x1DF2;
     HandleAttributes = (unsigned __int16)v13;
     v37 = (unsigned __int16)v13;
     if ( a4 )
@@ -121,13 +127,13 @@ __int64 __fastcall PsOpenProcess(HANDLE *a1, int a2, __int64 a3, _OWORD *a4, cha
   }
   else
   {
-    v12 = *(_QWORD *)(a3 + 16) != 0LL;
+    v12 = a3->ObjectName != 0LL;
     v15 = 73714;
     if ( AccessMode )
     {
       v15 = 7666;
     }
-    v13 = *(_DWORD *)(a3 + 24) & v15;
+    v13 = a3->Attributes & v15;
     HandleAttributes = v13;
     if ( a4 )
     {

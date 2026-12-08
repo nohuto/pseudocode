@@ -108,7 +108,7 @@ NTSTATUS IoOpenDriverRegistryKey(
   {
     if ( RegKeyType == DriverRegKeyPersistentState )
     {
-      ServiceNameInfo = PiGetServiceNameInfo((__int64)DriverObject, &DestinationString, &v28);
+      ServiceNameInfo = PiGetServiceNameInfo(DriverObject, &DestinationString, &v28);
       if ( ServiceNameInfo < 0 )
       {
         goto LABEL_23;
@@ -124,7 +124,7 @@ NTSTATUS IoOpenDriverRegistryKey(
     }
     if ( RegKeyType == DriverRegKeySharedPersistentState )
     {
-      ServiceNameInfo = PiGetServiceNameInfo((__int64)DriverObject, &DestinationString, &v28);
+      ServiceNameInfo = PiGetServiceNameInfo(DriverObject, &DestinationString, &v28);
       if ( ServiceNameInfo < 0 )
       {
         goto LABEL_23;

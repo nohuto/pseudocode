@@ -142,7 +142,7 @@ LABEL_57:
     NtfsStatusTraceAndDebugInternal(0LL, 0xC000000D, v17);
     return 3221225485LL;
   }
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(v7 + 184), v7, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v7 + 184), v7, 0);
   v11 = *(_DWORD *)(v7 + 512);
   if ( (v11 & 0x10000) != 0 )
   {

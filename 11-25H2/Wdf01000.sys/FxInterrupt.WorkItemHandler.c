@@ -12,14 +12,14 @@ void __fastcall FxInterrupt::WorkItemHandler(FxInterrupt *this)
   FxCallbackLock **p_m_CallbackLock; // rsi
   FxCallbackLock *m_CallbackLock; // rcx
   void (__fastcall **p_m_EvtInterruptWorkItem)(WDFINTERRUPT__ *, void *); // rdi
-  void (__fastcall *v5)(void (__fastcall **)(WDFINTERRUPT__ *, void *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *v5)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   FxDeviceBase *v6; // rdx
   unsigned __int16 v7; // ax
   unsigned __int64 v8; // rdx
   bool v9; // zf
   unsigned __int16 v10; // ax
   unsigned __int64 v11; // rbx
-  void (__fastcall *v12)(void (__fastcall **)(WDFINTERRUPT__ *, void *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *WorkItemNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   FxDeviceBase *m_DeviceBase; // rdx
   unsigned __int16 m_ObjectSize; // ax
   unsigned __int64 v15; // rdx
@@ -36,10 +36,10 @@ void __fastcall FxInterrupt::WorkItemHandler(FxInterrupt *this)
   {
     irql = 0;
     m_CallbackLock->Lock(m_CallbackLock, &irql);
-    v12 = *(void (__fastcall **)(void (__fastcall **)(WDFINTERRUPT__ *, void *), __int64, __int64, __int64, char))(unk_1400C8068 + 24LL);
-    if ( v12 )
+    WorkItemNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->WorkItemNotifyRoutine;
+    if ( WorkItemNotifyRoutine )
     {
-      v12(&this->m_EvtInterruptWorkItem, 8LL, 1207959552LL, 3943LL, 2);
+      WorkItemNotifyRoutine(&this->m_EvtInterruptWorkItem, 8u, 1207959552u, 3943u, 2u);
     }
     m_DeviceBase = this->m_DeviceBase;
     m_ObjectSize = m_DeviceBase->m_ObjectSize;
@@ -61,10 +61,10 @@ void __fastcall FxInterrupt::WorkItemHandler(FxInterrupt *this)
   }
   else
   {
-    v5 = *(void (__fastcall **)(void (__fastcall **)(WDFINTERRUPT__ *, void *), __int64, __int64, __int64, char))(unk_1400C8068 + 24LL);
+    v5 = FxLibraryGlobals.PerfTraceRoutines->WorkItemNotifyRoutine;
     if ( v5 )
     {
-      v5(&this->m_EvtInterruptWorkItem, 8LL, 1207959552LL, 3943LL, 2);
+      v5(&this->m_EvtInterruptWorkItem, 8u, 1207959552u, 3943u, 2u);
     }
     v6 = this->m_DeviceBase;
     v7 = v6->m_ObjectSize;

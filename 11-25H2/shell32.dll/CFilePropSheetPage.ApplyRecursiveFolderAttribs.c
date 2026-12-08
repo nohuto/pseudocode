@@ -17,7 +17,7 @@ _BOOL8 __fastcall CFilePropSheetPage::ApplyRecursiveFolderAttribs(CFilePropSheet
 
   v4 = SHCoInitialize();
   v5 = CFilePropSheetPage::_ApplyRecursiveFolderAttribsRetainElevatedHelper(this, a2);
-  SafeRelease<IViewSettings>((__int64 *)this + 178);
+  SafeRelease<IViewSettings>((IUnknown *)this + 178);
   if ( !v4 )
   {
     CoUninitialize();

@@ -45,16 +45,11 @@ __int64 __fastcall CAudioSessionManager::FindAudioSession(
     {
       *a3 = 0LL;
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_SS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xAu,
-        (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids,
-        0LL,
-        a2[9]);
+      WPP_SF_SS(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, 0LL, a2[9]);
     }
     if ( v6 )
     {

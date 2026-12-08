@@ -139,11 +139,11 @@ LABEL_36:
       {
         goto LABEL_36;
       }
-      NextRcvAddress = ndisIfFindNextRcvAddress((__int64)InterfaceByNetLuid, v7);
+      NextRcvAddress = ndisIfFindNextRcvAddress(InterfaceByNetLuid, v7);
     }
     else
     {
-      NextRcvAddress = ndisIfFindRcvAddress((__int64)InterfaceByNetLuid, v7);
+      NextRcvAddress = ndisIfFindRcvAddress(InterfaceByNetLuid, v7);
     }
     ifRcvAddressTable = NextRcvAddress;
 LABEL_31:

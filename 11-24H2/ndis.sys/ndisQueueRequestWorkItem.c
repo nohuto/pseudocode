@@ -207,7 +207,7 @@ LABEL_23:
 LABEL_24:
           RtlGetCallersAddress((PVOID *)&v10[1].List.Flink, (PVOID *)&v10[1].List.Blink);
           v10->Parameter = v10;
-          v10->WorkerRoutine = ndisDoOidRequests;
+          v10->WorkerRoutine = (void (__fastcall *)(void *))ndisDoOidRequests;
           v10->List.Flink = 0LL;
           if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {

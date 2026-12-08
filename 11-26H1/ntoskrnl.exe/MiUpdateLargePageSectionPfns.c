@@ -28,8 +28,7 @@ __int64 __fastcall MiUpdateLargePageSectionPfns(__int64 a1, ULONG_PTR a2, int a3
   __int64 result; // rax
   int v12; // edx
   unsigned __int8 CurrentIrql; // bp
-  __int64 v14; // rdx
-  unsigned int v15; // [rsp+80h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v14; // [rsp+80h] [rbp+18h] BYREF
 
   v3 = a3;
   v5 = a1;
@@ -57,12 +56,12 @@ __int64 __fastcall MiUpdateLargePageSectionPfns(__int64 a1, ULONG_PTR a2, int a3
       LOBYTE(v12) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v12);
     }
-    v15 = 0;
+    v14.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v15);
+        KeYieldProcessorEx(&v14);
       }
       while ( *(__int64 *)(v5 + 24) < 0 );
     }
@@ -82,8 +81,7 @@ __int64 __fastcall MiUpdateLargePageSectionPfns(__int64 a1, ULONG_PTR a2, int a3
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v14) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v14);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       result = CurrentIrql;
       __writecr8(CurrentIrql);

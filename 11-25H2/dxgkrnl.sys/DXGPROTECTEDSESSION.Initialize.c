@@ -17,7 +17,7 @@ __int64 __fastcall DXGPROTECTEDSESSION::Initialize(
         void **a5,
         unsigned int a6)
 {
-  _DWORD *v10; // rdi
+  struct DXGSYNCOBJECT *v10; // rdi
   __int64 v11; // r8
   void *v12; // rax
   ADAPTER_DISPLAY *v13; // rcx

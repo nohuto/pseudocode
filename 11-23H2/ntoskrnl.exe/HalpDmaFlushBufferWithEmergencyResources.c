@@ -26,7 +26,7 @@ void __fastcall HalpDmaFlushBufferWithEmergencyResources(
   MEMORY_CACHING_TYPE v12; // edi
   PVOID v13; // r14
   unsigned int v14; // edi
-  int v15; // ecx
+  unsigned int v15; // ecx
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -82,7 +82,7 @@ void __fastcall HalpDmaFlushBufferWithEmergencyResources(
     v11->StartVa = (PVOID)(a3 & 0xFFFFFFFFFFFFF000uLL);
     v11->ByteOffset = a3 & 0xFFF;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v22);
+  KxReleaseQueuedSpinLock(&v22);
   OldIrql = v22.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

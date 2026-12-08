@@ -12,9 +12,9 @@
  *     WdtpCancelTimer
  */
 
-__int64 __fastcall PnpCallDriverEntry(__int64 a1, __int64 a2)
+__int64 __fastcall PnpCallDriverEntry(struct _DRIVER_OBJECT *a1, __int64 a2)
 {
-  __int64 v4; // r8
+  PDRIVER_EXTENSION DriverExtension; // r8
   char *v5; // rsi
   unsigned int v6; // edi
   void *v7; // rbx
@@ -22,10 +22,10 @@ __int64 __fastcall PnpCallDriverEntry(__int64 a1, __int64 a2)
 
   v9[0] = 0LL;
   v9[1] = a1;
-  v4 = *(_QWORD *)(a1 + 48);
+  DriverExtension = a1->DriverExtension;
   v9[2] = KeGetCurrentThread();
-  v5 = PnpEnableWatchdog(5, (__int64)v9, (const UNICODE_STRING *)(v4 + 24));
-  v6 = (*(__int64 (__fastcall **)(__int64, __int64))(a1 + 88))(a1, a2);
+  v5 = PnpEnableWatchdog(5, (__int64)v9, &DriverExtension->ServiceKeyName);
+  v6 = ((__int64 (__fastcall *)(struct _DRIVER_OBJECT *, __int64))a1->DriverInit)(a1, a2);
   if ( v5 )
   {
     PnpWatchdogTimerPause(*((_QWORD *)v5 + 1));

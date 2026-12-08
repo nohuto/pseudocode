@@ -59,7 +59,14 @@ void __fastcall NtfsAddToNewThread(char *StartContext, PIRP Irp)
   ObjectAttributes.Attributes = OBJ_KERNEL_HANDLE;
   ObjectAttributes.ObjectName = 0LL;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
-  v8 = PsCreateSystemThread(&ThreadHandle, 0x1FFFFFu, &ObjectAttributes, 0LL, 0LL, NtfsFspDispatch, StartContext);
+  v8 = PsCreateSystemThread(
+         &ThreadHandle,
+         0x1FFFFFu,
+         &ObjectAttributes,
+         0LL,
+         0LL,
+         (PKSTART_ROUTINE)NtfsFspDispatch,
+         StartContext);
   v12 = v8;
   if ( v8 < 0 )
   {

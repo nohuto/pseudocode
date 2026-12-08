@@ -224,7 +224,7 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
     LODWORD(v32) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x1C7,
-                     (unsigned int)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
+                     (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
                      v7);
     return (unsigned int)v32;
   }

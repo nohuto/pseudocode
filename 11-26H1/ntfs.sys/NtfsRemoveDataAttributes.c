@@ -49,7 +49,7 @@ void __fastcall NtfsRemoveDataAttributes(
   __int64 v19; // rax
   signed int v20; // eax
   int v21; // esi
-  __int16 v22; // si
+  __int64 v22; // rsi
   __int64 v23; // r8
   __int64 v24; // r9
   _DWORD *v25; // rax

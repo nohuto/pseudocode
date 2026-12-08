@@ -12,7 +12,7 @@ __int64 __fastcall NtfsCountClustersToFill(__int64 a1, __int64 a2, LONGLONG a3, 
   __int64 v4; // rsi
   LONGLONG v7; // rdi
   __int64 v9; // r15
-  __int64 v10; // rbx
+  LONGLONG v10; // rbx
   LONGLONG v11; // rax
   bool v13; // zf
   LONGLONG SectorCountFromLbn; // [rsp+90h] [rbp+40h] BYREF

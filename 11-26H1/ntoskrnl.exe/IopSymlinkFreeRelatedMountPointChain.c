@@ -9,12 +9,12 @@
  *     ExFreePoolWithTag
  */
 
-_QWORD *__fastcall IopSymlinkFreeRelatedMountPointChain(__int64 a1)
+_QWORD *__fastcall IopSymlinkFreeRelatedMountPointChain(UNICODE_STRING *a1)
 {
   _QWORD *result; // rax
   _QWORD *v3; // rbx
 
-  result = *(_QWORD **)(a1 + 8);
+  result = a1->Buffer;
   if ( result )
   {
     do
@@ -25,6 +25,6 @@ _QWORD *__fastcall IopSymlinkFreeRelatedMountPointChain(__int64 a1)
     }
     while ( v3 );
   }
-  *(_QWORD *)(a1 + 8) = 0LL;
+  a1->Buffer = 0LL;
   return result;
 }

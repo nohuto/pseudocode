@@ -61,7 +61,7 @@ LABEL_14:
 LABEL_20:
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 1352), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 1352));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 1352));
       }
       KeAbPostRelease(a1 + 1352);
       goto LABEL_23;

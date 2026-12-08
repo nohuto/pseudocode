@@ -13,7 +13,7 @@
  *     SeAuditHeaderRequired
  */
 
-__int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, __int128 *a4, int a5, char **a6, _BYTE *a7)
+__int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, POBJECT_TYPE a3, __int128 *a4, int a5, char **a6, _BYTE *a7)
 {
   int v8; // ebx
   bool v10; // al
@@ -23,7 +23,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, __int128 *
   int v14; // r13d
   int v15; // r9d
   int v16; // r11d
-  char v17; // si
+  char ObjectTypeFlags; // si
   char v18; // cl
   char v19; // di
   char v20; // r12
@@ -38,7 +38,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, __int128 *
   __int128 v29; // xmm0
   char v30; // r8
   signed __int32 v31; // r9d
-  unsigned __int32 v32; // eax
+  unsigned int HighWaterNumberOfObjects; // eax
   unsigned __int32 i; // r9d
   unsigned __int8 v35; // r9
   int v36; // [rsp+20h] [rbp-58h]
@@ -78,17 +78,17 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, __int128 *
     v16 = 32;
     v11 |= 8u;
   }
-  v17 = *(_BYTE *)(a3 + 66);
+  ObjectTypeFlags = a3->TypeInfo.ObjectTypeFlags;
   v37 = v16;
   v18 = v11 | 4;
-  v19 = v17 & 0x10;
-  if ( (v17 & 0x10) == 0 )
+  v19 = ObjectTypeFlags & 0x10;
+  if ( (ObjectTypeFlags & 0x10) == 0 )
   {
     v18 = v11;
   }
   if ( *v13 )
   {
-    if ( (v17 & 2) != 0 )
+    if ( (ObjectTypeFlags & 2) != 0 )
     {
       return 3221225523LL;
     }
@@ -99,8 +99,8 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, __int128 *
     v14 = 0;
   }
   v20 = v18 | 1;
-  v21 = (v17 >> 7) & 0x30;
-  v22 = v17 & 0x20;
+  v21 = (ObjectTypeFlags >> 7) & 0x30;
+  v22 = ObjectTypeFlags & 0x20;
   if ( !v22 )
   {
     v20 = v18;
@@ -120,10 +120,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, __int128 *
   {
     return 3221225485LL;
   }
-  PoolWithTag = (char *)ExAllocatePoolWithTag(
-                          (POOL_TYPE)(*(_DWORD *)(a3 + 100) | 0x400),
-                          v23 + a5,
-                          *(_DWORD *)(a3 + 192));
+  PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)(a3->TypeInfo.PoolType | 0x400), v23 + a5, a3->Key);
   v25 = PoolWithTag;
   if ( !PoolWithTag )
   {
@@ -205,7 +202,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, __int128 *
   *((_QWORD *)v25 + 1) = 0LL;
   *(_QWORD *)v25 = 1LL;
   *((_QWORD *)v25 + 2) = 0LL;
-  v25[24] = ObHeaderCookie ^ *(_BYTE *)(a3 + 40) ^ BYTE1(v25);
+  v25[24] = ObHeaderCookie ^ a3->Index ^ BYTE1(v25);
   if ( !a2 )
   {
     v25[27] = v30 | 2;
@@ -230,9 +227,14 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, __int128 *
   }
   *((_QWORD *)v25 + 4) = a1;
   *((_QWORD *)v25 + 5) = 0LL;
-  v31 = _InterlockedExchangeAdd((volatile signed __int32 *)(a3 + 44), 1u);
-  v32 = *(_DWORD *)(a3 + 52);
-  for ( i = v31 + 1; i > v32; v32 = _InterlockedCompareExchange((volatile signed __int32 *)(a3 + 52), i, v32) )
+  v31 = _InterlockedExchangeAdd((volatile signed __int32 *)&a3->TotalNumberOfObjects, 1u);
+  HighWaterNumberOfObjects = a3->HighWaterNumberOfObjects;
+  for ( i = v31 + 1;
+        i > HighWaterNumberOfObjects;
+        HighWaterNumberOfObjects = _InterlockedCompareExchange(
+                                     (volatile signed __int32 *)&a3->HighWaterNumberOfObjects,
+                                     i,
+                                     HighWaterNumberOfObjects) )
   {
     ;
   }

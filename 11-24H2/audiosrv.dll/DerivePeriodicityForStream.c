@@ -134,7 +134,7 @@ __int64 __fastcall DerivePeriodicityForStream(
                                     &pvData,
                                     &a16,
                                     &a17,
-                                    &a14);
+                                    (GUID *)&a14);
     v27 = SharedModeEnginePeriodicity;
     if ( SharedModeEnginePeriodicity < 0 )
     {

@@ -28,7 +28,7 @@ LABEL_3:
     return (unsigned int)v4;
   }
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-         (__int64 *)this + 128,
+         (RTL_SRWLOCK *)this + 128,
          a2);
   if ( v4 < 0 )
   {

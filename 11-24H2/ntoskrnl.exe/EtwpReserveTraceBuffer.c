@@ -31,6 +31,7 @@
  *     ObGetCurrentIrql
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall EtwpReserveTraceBuffer(ULONG_PTR a1, unsigned int a2, __int64 a3, LARGE_INTEGER *a4, __int16 a5)
 {
   unsigned int v8; // r8d
@@ -58,9 +59,9 @@ __int64 __fastcall EtwpReserveTraceBuffer(ULONG_PTR a1, unsigned int a2, __int64
   unsigned __int32 v30; // eax
   __int64 v31; // rdx
   unsigned int *v32; // rdx
-  signed __int64 v33; // rax
-  signed __int64 i; // rcx
-  signed __int64 v35; // rtt
+  LONGLONG v33; // rax
+  LONGLONG i; // rcx
+  LONGLONG v35; // rtt
   __int64 result; // rax
   signed __int64 v37; // rax
   signed __int64 v38; // rtt

@@ -16,7 +16,7 @@ __int64 winrt::impl::call_factory_cast<winrt::Windows::UI::Color (*)(winrt::Wind
   unsigned int v2; // [rsp+20h] [rbp-20h] BYREF
   __int128 v3; // [rsp+28h] [rbp-18h]
   unsigned int v4; // [rsp+58h] [rbp+18h] BYREF
-  __int64 (__fastcall *v5)(const struct winrt::Windows::UI::IColorsStatics *); // [rsp+60h] [rbp+20h] BYREF
+  __int64 (__fastcall *v5)(__int64 **); // [rsp+60h] [rbp+20h] BYREF
   signed int v6; // [rsp+68h] [rbp+28h] BYREF
 
   _InterlockedIncrement64(&qword_1809478A8);

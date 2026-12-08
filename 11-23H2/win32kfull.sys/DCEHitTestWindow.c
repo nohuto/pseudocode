@@ -29,7 +29,7 @@ char __fastcall DCEHitTestWindow(
   v6 = 0;
   x = (float)a3->x;
   y = (float)a3->y;
-  BuildVertexList((__int64)v13, (__int64)a1, &a2->_11);
+  BuildVertexList((__int64)v13, a1, &a2->_11);
   v10 = 0;
   while ( !(unsigned int)DCEPointInTriangle((struct _D3DVERTEX *)&v13[2 * (unsigned int)(3 * v10)], x, y) )
   {

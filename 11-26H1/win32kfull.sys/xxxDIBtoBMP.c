@@ -56,7 +56,7 @@ __int64 __fastcall xxxDIBtoBMP(struct tagBITMAPINFO *a1, __int64 a2, unsigned in
   {
     return 0LL;
   }
-  BitmapBitsSize = GreGetBitmapBitsSize((__int64)a1);
+  BitmapBitsSize = GreGetBitmapBitsSize(a1);
   if ( !BitmapBitsSize )
   {
     return 0LL;

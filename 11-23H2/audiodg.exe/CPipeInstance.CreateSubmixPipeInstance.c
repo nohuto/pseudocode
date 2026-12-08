@@ -32,7 +32,7 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
         struct CPipeInstance **a3)
 {
   int v6; // edi
-  BOOL v7; // r15d
+  _BOOL8 v7; // r15
   int FxPropertyStore; // eax
   int v9; // eax
   unsigned int i; // r14d
@@ -86,11 +86,11 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
   v48 = 0LL;
   v49 = 10;
   v7 = *(_DWORD *)a2 != 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_605b3f8256e536826e03e3a93e9cec6e_Traceguids);
   }
   *a3 = 0LL;
   v42 = 0LL;
@@ -117,7 +117,7 @@ __int64 __fastcall CPipeInstance::CreateSubmixPipeInstance(
     if ( _bittest(&v23, i) )
     {
       v24 = *(GUID *)((char *)a2 + 68);
-      ATL::CComPtrBase<IPropertyStore>::CComPtrBase<IPropertyStore>(&v43, (__int64)v42);
+      ATL::CComPtrBase<IPropertyStore>::CComPtrBase<IPropertyStore>(&v43, v42);
       v6 |= 1u;
       v25 = v43;
       v26 = 2;

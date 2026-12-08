@@ -62,7 +62,7 @@ __int64 __fastcall CQuickConnectExperienceManager::FinalizeWindowPlacement(
       if ( !v9 || *v7 != v8 )
       {
         v12 = *v7;
-        CQuickConnectExperienceManager::ValidateBoundary((float *)this, *v7, v11, v10, (__int64)a4, (char *)&v15);
+        CQuickConnectExperienceManager::ValidateBoundary((float *)this, *v7, v11, v10, a4, (char *)&v15);
         if ( (_BYTE)v15 )
         {
           break;

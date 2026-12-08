@@ -55,13 +55,13 @@ __int64 __fastcall PfpProcessScenarioPhase(__int64 a1, char a2)
         {
           return v2;
         }
-        PfpScenCtxPrefetchWait((ULONG_PTR)&qword_140C65070, 3, 0x1388u);
+        PfpScenCtxPrefetchWait((ULONG_PTR)qword_140C65070, 3, 0x1388u);
         PfpLogScenarioEvent(3, 0, 0, dword_140C650A4, 0);
         v10 = 0LL;
         v13 = 3;
         v11 = 0;
 LABEL_30:
-        PfpScenCtxScenarioSet((ULONG_PTR)&qword_140C65070, v13, v11, v10);
+        PfpScenCtxScenarioSet((ULONG_PTR)qword_140C65070, v13, v11, v10);
         return v2;
       }
       ActiveConsoleId = RtlGetActiveConsoleId();
@@ -104,7 +104,7 @@ LABEL_29:
           v8 = RtlGetActiveConsoleId();
           if ( (unsigned int)PsGetCurrentProcessSessionId() == v8 )
           {
-            PfpScenCtxScenarioSet((ULONG_PTR)&qword_140C65070, 4, 0, 0LL);
+            PfpScenCtxScenarioSet((ULONG_PTR)qword_140C65070, 4, 0, 0LL);
             if ( dword_140C65418 < (unsigned int)dword_140C6541C )
             {
               PfpLogScenarioEvent(5, 2, 3, dword_140C650A4, 1);

@@ -211,7 +211,7 @@ LABEL_11:
     v2 = (RTL_SRWLOCK *)((char *)this + 144);
 LABEL_40:
     v26 = **(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))v4;
-    if ( (char *)v26 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IObjectArray>::QueryInterface )
+    if ( v26 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IObjectArray>::QueryInterface )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IObjectArray>::QueryInterface(
                     (__int64)v4,

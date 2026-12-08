@@ -20,7 +20,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetGlobalItemState(
         unsigned int a4)
 {
   int v5; // edi
-  _UNKNOWN **v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   int v9; // eax
   __int64 v10; // rdi
   unsigned int v11; // ebx
@@ -30,11 +30,11 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetGlobalItemState(
   int v16; // [rsp+38h] [rbp-40h] BYREF
 
   v5 = a3;
-  v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v8 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x25u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a3);
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x25u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a3);
+    v8 = WPP_GLOBAL_Control;
   }
   v9 = *(_DWORD *)(a1 + 512);
   if ( a2 == v9 && *(_BYTE *)(a1 + 516) )
@@ -56,11 +56,11 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::SetGlobalItemState(
   else
   {
     v11 = 1;
-    if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 8) != 0 )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 8) != 0 )
     {
       v14 = a2;
       v13 = v9;
-      WPP_SF_DDD((__int64)v8[2], 0x26u, a3, v5, v13, v14);
+      WPP_SF_DDD(v8->Logger, 0x26u, a3, v5, v13, v14);
     }
   }
   return v11;

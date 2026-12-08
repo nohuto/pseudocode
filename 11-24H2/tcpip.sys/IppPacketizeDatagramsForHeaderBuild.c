@@ -223,7 +223,7 @@ LABEL_4:
       }
       else
       {
-        DataBufferIfSafe = NetioGetDataBufferIfSafe((__int64)Alignment, v7, *(unsigned __int16 *)(v6 + 42));
+        DataBufferIfSafe = NetioGetDataBufferIfSafe(Alignment, v7, *(unsigned __int16 *)(v6 + 42));
         if ( !DataBufferIfSafe )
         {
           if ( (Feature_DPT_K2_IppBuildHeaderCleanup__private_featureState & 0x10) != 0 )
@@ -280,7 +280,7 @@ LABEL_17:
 LABEL_18:
       if ( (int *)v6 == &Ipv4Global )
       {
-        Ipv4pFillPacketChecksum((__int64)Alignment);
+        Ipv4pFillPacketChecksum(Alignment);
       }
       Alignment = (_NET_BUFFER *)Alignment->Link.Alignment;
       if ( !Alignment )

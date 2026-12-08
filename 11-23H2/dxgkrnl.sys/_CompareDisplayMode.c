@@ -6,63 +6,63 @@
  *     <none>
  */
 
-__int64 __fastcall CompareDisplayMode(int *a1, int *a2)
+__int64 __fastcall CompareDisplayMode(struct _D3DKMT_DISPLAYMODE *a1, int *a2)
 {
-  int v2; // eax
+  unsigned __int32 Width; // eax
   int v3; // r8d
-  int v5; // eax
+  D3DDDI_ROTATION DisplayOrientation; // eax
   int v6; // ecx
 
-  v2 = *a1;
+  Width = a1->Width;
   v3 = *a2;
-  if ( *a1 != *a2 )
+  if ( a1->Width != *a2 )
   {
-    return (unsigned int)(v2 - v3);
+    return Width - v3;
   }
-  v2 = a1[1];
+  Width = a1->Height;
   v3 = a2[1];
-  if ( v2 != v3 )
+  if ( Width != v3 )
   {
-    return (unsigned int)(v2 - v3);
+    return Width - v3;
   }
-  v2 = a1[2];
+  Width = a1->Format;
   v3 = a2[2];
-  if ( v2 != v3 )
+  if ( Width != v3 )
   {
-    return (unsigned int)(v2 - v3);
+    return Width - v3;
   }
-  v2 = ((unsigned int)a1[10] >> 4) & 1;
+  Width = (*((_DWORD *)&a1->Flags + 1) >> 4) & 1;
   v3 = ((unsigned int)a2[10] >> 4) & 1;
-  if ( v2 != v3 )
+  if ( Width != v3 )
   {
-    return (unsigned int)(v2 - v3);
+    return Width - v3;
   }
-  v2 = a1[3];
+  Width = a1->IntegerRefreshRate;
   v3 = a2[3];
-  if ( v2 != v3 )
+  if ( Width != v3 )
   {
-    return (unsigned int)(v2 - v3);
+    return Width - v3;
   }
-  v2 = a1[6];
+  Width = a1->ScanLineOrdering;
   v3 = a2[6];
-  if ( v2 != v3 )
+  if ( Width != v3 )
   {
-    return (unsigned int)(v2 - v3);
+    return Width - v3;
   }
-  v2 = a1[8];
+  Width = a1->DisplayFixedOutput;
   v3 = a2[8];
-  if ( v2 != v3 )
+  if ( Width != v3 )
   {
-    return (unsigned int)(v2 - v3);
+    return Width - v3;
   }
-  v5 = a1[7];
+  DisplayOrientation = a1->DisplayOrientation;
   v6 = a2[7];
-  if ( v5 == v6 )
+  if ( DisplayOrientation == v6 )
   {
     return 0LL;
   }
   else
   {
-    return (unsigned int)(v5 - v6);
+    return (unsigned int)(DisplayOrientation - v6);
   }
 }

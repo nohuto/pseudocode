@@ -55,7 +55,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   __int64 v19; // rcx
   __int64 *v20; // rax
   __int64 v21; // r8
-  __int64 *v22; // rcx
+  struct IUnknown *v22; // rcx
   int NetworkConnectivityLevel; // edi
   RTL_SRWLOCK *v24; // rax
   __int64 v25; // r8
@@ -65,31 +65,30 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   __int64 v29; // [rsp+40h] [rbp-B8h] BYREF
   struct winrt::Windows::System::User *v30; // [rsp+48h] [rbp-B0h] BYREF
   __int64 v31; // [rsp+50h] [rbp-A8h] BYREF
-  __int64 v32; // [rsp+58h] [rbp-A0h] BYREF
-  __int64 v33; // [rsp+60h] [rbp-98h] BYREF
-  __int64 v34; // [rsp+68h] [rbp-90h] BYREF
-  RTL_SRWLOCK *v35; // [rsp+70h] [rbp-88h] BYREF
-  struct winrt::Windows::System::User **v36; // [rsp+78h] [rbp-80h] BYREF
-  __int128 v37; // [rsp+80h] [rbp-78h] BYREF
-  __int64 v38; // [rsp+90h] [rbp-68h]
-  __int128 v39; // [rsp+98h] [rbp-60h] BYREF
-  __int64 v40; // [rsp+A8h] [rbp-50h]
-  __int64 *v41; // [rsp+B0h] [rbp-48h]
-  _BYTE v42[64]; // [rsp+B8h] [rbp-40h] BYREF
+  RECT v32; // [rsp+58h] [rbp-A0h] BYREF
+  __int64 v33; // [rsp+68h] [rbp-90h] BYREF
+  RTL_SRWLOCK *v34; // [rsp+70h] [rbp-88h] BYREF
+  struct winrt::Windows::System::User **v35; // [rsp+78h] [rbp-80h] BYREF
+  __int128 v36; // [rsp+80h] [rbp-78h] BYREF
+  __int64 v37; // [rsp+90h] [rbp-68h]
+  __int128 v38; // [rsp+98h] [rbp-60h] BYREF
+  __int64 v39; // [rsp+A8h] [rbp-50h]
+  __int64 *v40; // [rsp+B0h] [rbp-48h]
+  _BYTE v41[64]; // [rsp+B8h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+0h]
-  __int64 *v44; // [rsp+100h] [rbp+8h] BYREF
-  struct winrt::Windows::System::User *v45; // [rsp+108h] [rbp+10h] BYREF
-  __int64 v46; // [rsp+110h] [rbp+18h] BYREF
-  __int64 v47; // [rsp+118h] [rbp+20h] BYREF
+  RTL_SRWLOCK v43; // [rsp+100h] [rbp+8h] BYREF
+  struct winrt::Windows::System::User *v44; // [rsp+108h] [rbp+10h] BYREF
+  __int64 v45; // [rsp+110h] [rbp+18h] BYREF
+  __int64 v46; // [rsp+118h] [rbp+20h] BYREF
 
-  v45 = a2;
+  v44 = a2;
   v3 = (RTL_SRWLOCK *)((char *)this + 656);
   AcquireSRWLockShared((PSRWLOCK)this + 82);
   v5 = 0xCBF29CE484222325uLL;
   for ( i = 0LL; i < 8; ++i )
   {
     v7 = 0x100000001B3LL;
-    v5 = 0x100000001B3LL * (*((unsigned __int8 *)&v45 + i) ^ (unsigned __int64)v5);
+    v5 = 0x100000001B3LL * (*((unsigned __int8 *)&v44 + i) ^ (unsigned __int64)v5);
   }
   v8 = 2 * (v5 & *((_QWORD *)this + 89));
   v9 = *((_QWORD *)this + 86);
@@ -102,7 +101,7 @@ LABEL_8:
   else
   {
     v11 = *(_QWORD *)(v9 + 8 * v8);
-    while ( v45 != *(struct winrt::Windows::System::User **)(v10 + 16) )
+    while ( v44 != *(struct winrt::Windows::System::User **)(v10 + 16) )
     {
       if ( v10 == v11 )
       {
@@ -126,55 +125,55 @@ LABEL_8:
         1u,
         v7,
         v4);
-      v39 = 0LL;
-      v40 = 0LL;
-      v37 = 0LL;
       v38 = 0LL;
+      v39 = 0LL;
+      v36 = 0LL;
+      v37 = 0LL;
       v29 = 0LL;
       v20 = winrt::Windows::Internal::UI::Shell::WindowTabDataModel::TryGetForWindowAsync(
               &v31,
-              (const struct winrt::Windows::System::User *)(unsigned int)v45,
+              (const struct winrt::Windows::System::User *)(unsigned int)v44,
               &v29);
       winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Internal::UI::Shell::WindowTabDataModel>,winrt::Windows::Internal::UI::Shell::WindowTabDataModel>::get(
         v20,
-        (winrt *)&v44,
+        (winrt *)&v43,
         v21);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
-      v22 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-              (__int64 *)&v44,
-              &v32);
+      v22 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                                 &v43,
+                                 &v32);
       NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v22);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v32);
       if ( !NetworkConnectivityLevel )
       {
-        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v44);
+        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v43);
         return;
       }
-      wil::AcquireSRWLockExclusive(&v35, v3);
+      wil::AcquireSRWLockExclusive(&v34, v3);
       winrt::impl::consume_Windows_Internal_UI_Shell_IWindowTabDataModel<winrt::Windows::Internal::UI::Shell::IWindowTabDataModel>::TabsChanged(
-        &v44,
-        &v34,
+        (__int64 **)&v43,
+        &v33,
         (__int64 *)this + 112);
       winrt::impl::consume_WindowsUdk_UI_Shell_IViewCoordinator<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::HideViewRequested(
-        &v44,
-        &v33,
+        (__int64 **)&v43,
+        &v32.right,
         (__int64 *)this + 113);
       std::_Hash<std::_Umap_traits<unsigned __int64,winrt::Windows::Internal::Shell::implementation::WindowData,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64>>,std::allocator<std::pair<unsigned __int64 const,winrt::Windows::Internal::Shell::implementation::WindowData>>,0>>::_Try_emplace<unsigned __int64 const &,winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory> &,winrt::Windows::Internal::UI::Shell::WindowTabDataModel &,winrt::event_token &,winrt::event_token &>(
         (float *)this + 166,
-        (__int64)v42,
-        &v45,
-        (__int64 *)this + 17,
+        (__int64)v41,
         &v44,
-        &v34,
-        &v33);
+        (__int64 *)this + 17,
+        &v43,
+        &v33,
+        (__int64 *)&v32.right);
       v24 = (RTL_SRWLOCK *)std::unordered_map<unsigned __int64,winrt::Windows::Internal::Shell::implementation::WindowData>::at(
                              (_QWORD *)this + 83,
-                             (__int64 *)&v45);
+                             (__int64 *)&v44);
       winrt::Windows::Internal::Shell::implementation::WindowData::GetPendingTabChanges(
         v24,
-        (__int64)&v39,
-        (__int64)&v37);
+        (__int64)&v38,
+        (__int64)&v36);
       LOBYTE(v25) = 3;
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_WTMPublic>::ReportUsage(
         (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_WTMPublic>::GetImpl'::`2'::impl,
@@ -183,37 +182,37 @@ LABEL_8:
         v26);
       v27 = std::unordered_map<unsigned __int64,winrt::Windows::Internal::Shell::implementation::WindowData>::at(
               (_QWORD *)this + 83,
-              (__int64 *)&v45);
+              (__int64 *)&v44);
       winrt::Windows::Internal::Shell::implementation::WindowData::SyncWindowTabDataModel(
         v27,
         *((_DWORD *)this + 208),
         1LL);
-      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v35);
+      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v34);
       winrt::Windows::Internal::Shell::implementation::WindowTabHost::SyncGlobalTabOrder(
         (RTL_SRWLOCK *)this,
-        (__int64)v45,
-        (__int64 *)&v39,
-        &v37);
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v44);
-      if ( (_QWORD)v37 )
+        (__int64)v44,
+        (__int64 *)&v38,
+        &v36);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v43);
+      if ( (_QWORD)v36 )
       {
-        std::_Deallocate<16,0>((void *)v37, (const struct std::nothrow_t *)((v38 - v37) & 0xFFFFFFFFFFFFFFF0uLL));
+        std::_Deallocate<16,0>((void *)v36, (const struct std::nothrow_t *)((v37 - v36) & 0xFFFFFFFFFFFFFFF0uLL));
       }
-      v10 = v39;
-      if ( (_QWORD)v39 )
+      v10 = v38;
+      if ( (_QWORD)v38 )
       {
-        std::_Deallocate<16,0>((void *)v39, (const struct std::nothrow_t *)((v40 - v39) & 0xFFFFFFFFFFFFFFF0uLL));
+        std::_Deallocate<16,0>((void *)v38, (const struct std::nothrow_t *)((v39 - v38) & 0xFFFFFFFFFFFFFFF0uLL));
       }
     }
-    v30 = v45;
-    v36 = &v30;
-    v41 = &qword_18095E928;
+    v30 = v44;
+    v35 = &v30;
+    v40 = &qword_18095E928;
     _InterlockedIncrement64(&qword_18095E928);
     if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs,winrt::Windows::Internal::UI::Shell::IWindowTabsChangedEventArgsFactory> )
     {
       winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfoCollection<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfoCollection>::GetDisplayMonitorInfoForMonitor(
         (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs,winrt::Windows::Internal::UI::Shell::IWindowTabsChangedEventArgsFactory>,
-        &v46,
+        &v45,
         (__int64)v30);
       _InterlockedDecrement64(&qword_18095E928);
     }
@@ -222,20 +221,20 @@ LABEL_8:
       _InterlockedDecrement64(&qword_18095E928);
       winrt::impl::factory_cache_entry<winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs,winrt::Windows::Internal::UI::Shell::IWindowTabsChangedEventArgsFactory>::call<_lambda_e608e5034e30ee0eacecb96a86560567_ &>(
         (__int64 *)v10,
-        &v46,
-        (__int64 **)&v36);
+        &v45,
+        (__int64 **)&v35);
     }
     v13 = 0LL;
-    v47 = 0LL;
+    v46 = 0LL;
     _Platform_AcquireSRWLockExclusive((PSRWLOCK)this + 107);
     v14 = (volatile signed __int32 *)*((_QWORD *)this + 106);
     v15 = 0LL;
     if ( v14 )
     {
-      v47 = *((_QWORD *)this + 106);
+      v46 = *((_QWORD *)this + 106);
       _InterlockedIncrement(v14);
       v15 = v14;
-      v13 = v47;
+      v13 = v46;
     }
     ReleaseSRWLockExclusive_0((PSRWLOCK)this + 107);
     if ( v15 )
@@ -247,14 +246,14 @@ LABEL_8:
         if ( !winrt::impl::invoke<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>,winrt::Windows::Internal::Shell::implementation::WindowTabHost,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>(
                 (__int64 **)v17,
                 (__int64)this,
-                &v46) )
+                &v45) )
         {
           v28 = *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
                    v19,
-                   (PVOID *)&v44,
+                   &v43.Ptr,
                    v17);
           winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>::remove(
-            (__int64)this + 848,
+            (RTL_SRWLOCK *)this + 106,
             v28);
         }
         ++v17;
@@ -262,11 +261,11 @@ LABEL_8:
     }
     if ( v13 )
     {
-      winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>::unconditional_release_ref(&v47);
+      winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>::unconditional_release_ref(&v46);
     }
-    if ( v46 )
+    if ( v45 )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v46);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v45);
     }
   }
   catch ( ... )
@@ -274,7 +273,7 @@ LABEL_8:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xD6,
-      (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
       v16);
   }
 }

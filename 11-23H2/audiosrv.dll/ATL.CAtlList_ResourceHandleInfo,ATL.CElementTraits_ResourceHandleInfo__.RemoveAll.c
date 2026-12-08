@@ -12,26 +12,29 @@
  *     ?FreeNode@?$CAtlList@UResourceHandleInfo@@V?$CElementTraits@UResourceHandleInfo@@@ATL@@@ATL@@AEAAXPEAVCNode@12@@Z
  */
 
-void __fastcall ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll(__int64 a1)
+void __fastcall ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::RemoveAll(
+        _RTL_CRITICAL_SECTION *a1)
 {
-  ATL::CAtlPlex **v2; // rcx
+  PRTL_CRITICAL_SECTION_DEBUG *DebugInfo; // rdx
+  ATL::CAtlPlex **LockSemaphore; // rcx
 
-  while ( *(_QWORD *)(a1 + 16) )
+  while ( a1->OwningThread )
   {
-    if ( !*(_QWORD *)a1 )
+    DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG *)a1->DebugInfo;
+    if ( !a1->DebugInfo )
     {
       ATL::AtlThrowImpl(-2147467259);
     }
-    *(_QWORD *)a1 = **(_QWORD **)a1;
-    ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::FreeNode(a1);
+    a1->DebugInfo = *DebugInfo;
+    ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::FreeNode((__int64)a1, DebugInfo);
   }
-  *(_QWORD *)a1 = 0LL;
-  *(_QWORD *)(a1 + 8) = 0LL;
-  *(_QWORD *)(a1 + 32) = 0LL;
-  v2 = *(ATL::CAtlPlex ***)(a1 + 24);
-  if ( v2 )
+  a1->DebugInfo = 0LL;
+  *(_QWORD *)&a1->LockCount = 0LL;
+  a1->SpinCount = 0LL;
+  LockSemaphore = (ATL::CAtlPlex **)a1->LockSemaphore;
+  if ( LockSemaphore )
   {
-    ATL::CAtlPlex::FreeDataChain(v2);
-    *(_QWORD *)(a1 + 24) = 0LL;
+    ATL::CAtlPlex::FreeDataChain(LockSemaphore);
+    a1->LockSemaphore = 0LL;
   }
 }

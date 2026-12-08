@@ -23,7 +23,7 @@ __int64 __fastcall CDefView::GetItemPosition(IShellFolder **this, const ITEMIDLI
              this[161],
              &v7,
              a3);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v7);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v7);
   }
   return (unsigned int)Item;
 }

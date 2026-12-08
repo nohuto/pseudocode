@@ -9,12 +9,12 @@
  *     WPP_SF_qq
  */
 
-__int64 __fastcall StorpInitializeWorkItem(__int64 a1, _QWORD *a2)
+__int64 __fastcall StorpInitializeWorkItem(__int64 a1, _MDL *a2)
 {
   unsigned int v2; // ebx
   void **Adapter; // rax
   void **v6; // rdi
-  _QWORD *Pool; // r14
+  _MDL *Pool; // r14
   PIO_WORKITEM WorkItem; // rax
 
   v2 = 0;
@@ -34,15 +34,15 @@ __int64 __fastcall StorpInitializeWorkItem(__int64 a1, _QWORD *a2)
     v6 = Adapter;
     if ( Adapter )
     {
-      Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x20uLL, 0x49576152u, Adapter[1]);
+      Pool = (_MDL *)RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x20uLL, 0x49576152u, Adapter[1]);
       if ( Pool )
       {
         WorkItem = IoAllocateWorkItem((PDEVICE_OBJECT)v6[1]);
-        *Pool = WorkItem;
+        Pool->Next = (_MDL *)WorkItem;
         if ( WorkItem )
         {
           _InterlockedIncrement((volatile signed __int32 *)v6 + 1206);
-          *a2 = Pool;
+          a2->Next = Pool;
           return v2;
         }
         ExFreePoolWithTag(Pool, 'IWaR');

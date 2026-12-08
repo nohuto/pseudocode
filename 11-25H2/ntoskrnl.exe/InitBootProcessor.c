@@ -82,7 +82,7 @@ __int64 __fastcall InitBootProcessor(unsigned int *a1)
   char *v10; // rax
   unsigned __int64 v11; // rdx
   ULONG_PTR v12; // rax
-  unsigned int *v13; // rdx
+  ULONG_PTR v13; // rdx
   ULONG_PTR v14; // r8
   ULONG_PTR v15; // r9
   __int64 v16; // rax
@@ -211,16 +211,16 @@ LABEL_128:
     }
   }
   v12 = 0LL;
-  v13 = (unsigned int *)*((_QWORD *)a1 + 4);
-  while ( v13 != a1 + 8 )
+  v13 = *((_QWORD *)a1 + 4);
+  while ( (unsigned int *)v13 != a1 + 8 )
   {
-    v14 = *((_QWORD *)v13 + 4);
-    v15 = *((_QWORD *)v13 + 5);
+    v14 = *(_QWORD *)(v13 + 32);
+    v15 = *(_QWORD *)(v13 + 40);
     if ( v14 < v12 )
     {
-      KeBugCheckEx(0x31u, (ULONG_PTR)v13, v14, v15, v12);
+      KeBugCheckEx(0x31u, v13, v14, v15, v12);
     }
-    v13 = *(unsigned int **)v13;
+    v13 = *(_QWORD *)v13;
     v12 = v14 + v15;
   }
   v16 = *((_QWORD *)a1 + 28);

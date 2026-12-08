@@ -25,5 +25,5 @@ __int64 __fastcall KeSelectInitialIdealProcessorForThread(__int64 a1, __int64 a2
     v4 = *(_QWORD *)(v2 + 8 * v3 + 216);
   }
   v6 = v4;
-  return KeSelectIdealProcessor(a2, (_WORD *)(v2 + 16 + 2 * v3), (__int64)&v6, 1u);
+  return KeSelectIdealProcessor((_GROUP_AFFINITY *)a2, (_WORD *)(v2 + 16 + 2 * v3), (__int64)&v6, 1u);
 }

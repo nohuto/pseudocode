@@ -18,8 +18,12 @@ NTSTATUS __fastcall ExpressRootPortConnectInterrupt(__int64 a1, __int64 a2, __in
   v3 = (KSPIN_LOCK *)(a1 + 2560);
   v8 = 0LL;
   KeInitializeSpinLock((PKSPIN_LOCK)(a1 + 2560));
-  PciGetDriverProxyEndpoint(&v9, (__int64)ExpressRootPortInterruptRoutine);
-  PciGetDriverProxyEndpoint(&v8, (__int64)ExpressRootPortMessageRoutine);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v9,
+    (__int64)ExpressRootPortInterruptRoutine);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v8,
+    (__int64)ExpressRootPortMessageRoutine);
   result = ExpressBridgeConnectMessageInterrupt(
              a1,
              a2,

@@ -41,7 +41,7 @@ __int64 __fastcall WindowingEnvironmentManager::GetWindowingEnvironmentConfigByI
     while ( v6 != this[4].Ptr )
     {
       v7 = wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-             v13,
+             (HSTRING_HEADER *)v13,
              v6 + 5);
       wil::com_ptr_t<IWindowingEnvironmentConfigInternal,wil::err_exception_policy>::query<IWindowingEnvironmentConfig>(
         (Microsoft::WRL::FtmBase **)v7,

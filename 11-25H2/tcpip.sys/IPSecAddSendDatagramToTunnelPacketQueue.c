@@ -97,8 +97,8 @@ __int64 __fastcall IPSecAddSendDatagramToTunnelPacketQueue(_QWORD *a1)
     inserted = IPSecInsertPacketToPacketBatchQueue(
                  SaFromOutboundContext,
                  a1,
-                 (__int64)&IPsecTunnelSendPacketQueueWorker,
-                 (__int64)&IPsecTunnelSendPacketQueueInlineWorker,
+                 (__int64)IPsecTunnelSendPacketQueueWorker,
+                 (__int64)IPsecTunnelSendPacketQueueInlineWorker,
                  CurrentIrql >= 2u,
                  v19);
   }

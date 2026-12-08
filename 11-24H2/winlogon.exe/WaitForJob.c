@@ -28,11 +28,11 @@ __int64 __fastcall WaitForJob(struct _WINLOGON_JOB *a1, DWORD a2, __int64 a3)
   __int64 v15; // [rsp+28h] [rbp-20h]
 
   v3 = a2;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_ql(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Eu, a3, *((_QWORD *)a1 + 3), a2);
+    WPP_SF_ql(WPP_GLOBAL_Control->Logger, 0x1Eu, a3, *((_QWORD *)a1 + 3), a2);
   }
   while ( 1 )
   {
@@ -49,24 +49,24 @@ __int64 __fastcall WaitForJob(struct _WINLOGON_JOB *a1, DWORD a2, __int64 a3)
     RtlNtStatusToDosError(v7);
     if ( !NextProcessFromJob )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x1Fu,
           (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids,
           *((_QWORD *)a1 + 3));
       }
       return 1LL;
     }
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       LODWORD(v15) = v3;
-      WPP_SF_qql(*((_QWORD *)WPP_GLOBAL_Control + 2), v8, v9, NextProcessFromJob, *((_QWORD *)a1 + 3), v15);
+      WPP_SF_qql(WPP_GLOBAL_Control->Logger, v8, v9, NextProcessFromJob, *((_QWORD *)a1 + 3), v15);
     }
     TickCount = GetTickCount();
     v11 = WaitForSingleObjectEx(NextProcessFromJob, v3, 0);
@@ -81,12 +81,12 @@ __int64 __fastcall WaitForJob(struct _WINLOGON_JOB *a1, DWORD a2, __int64 a3)
       v3 += TickCount - v12;
     }
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x21u,
       (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids,
       *((_QWORD *)a1 + 3));

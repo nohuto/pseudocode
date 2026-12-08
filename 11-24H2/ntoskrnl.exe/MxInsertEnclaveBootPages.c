@@ -27,7 +27,7 @@ __int64 __fastcall MxInsertEnclaveBootPages(ULONG_PTR BugCheckParameter2, unsign
   ULONG_PTR v13; // rax
   unsigned __int64 v14; // rax
   ULONG_PTR v15; // rdi
-  unsigned __int64 *v16; // r15
+  __int64 *v16; // r15
   unsigned __int64 *v17; // rbx
   __int64 EnclavePageList; // rax
   __int64 v19; // rdx
@@ -94,7 +94,7 @@ __int64 __fastcall MxInsertEnclaveBootPages(ULONG_PTR BugCheckParameter2, unsign
       while ( v12 );
     }
     v15 = v3 - a2;
-    v16 = v8 - 6;
+    v16 = (__int64 *)(v8 - 6);
     v17 = &v8[-6 * a2];
     EnclavePageList = MiGetEnclavePageList((__int64)&MiSystemPartition, v15);
     v19 = EnclavePageList;

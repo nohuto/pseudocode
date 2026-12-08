@@ -21,36 +21,39 @@ __int64 __fastcall DynamicAudioEndpointManager::RemoveRule(
 {
   RTL_SRWLOCK *v5; // rdi
   __int64 v6; // rax
-  struct IUnknown *v7; // rbx
+  HRESULT (__stdcall *QueryInterface)(IControlChangeNotify *, const IID *const, void **); // rbx
   unsigned int v8; // ebx
   int v9; // eax
   RTL_SRWLOCK *v11; // [rsp+30h] [rbp-40h] BYREF
-  struct IUnknown *v12; // [rsp+38h] [rbp-38h] BYREF
-  __int64 v13; // [rsp+40h] [rbp-30h] BYREF
-  _BYTE v14[16]; // [rsp+48h] [rbp-28h] BYREF
-  __int64 v15; // [rsp+58h] [rbp-18h] BYREF
-  int v16; // [rsp+60h] [rbp-10h]
+  struct IControlChangeNotifyVtbl v12; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v13; // [rsp+58h] [rbp-18h] BYREF
+  int v14; // [rsp+60h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
 
-  v13 = a3;
-  v12 = 0LL;
-  v15 = 0LL;
-  v16 = 0;
+  v12.AddRef = (ULONG (__stdcall *)(IControlChangeNotify *))a3;
+  v12.QueryInterface = 0LL;
+  v13 = 0LL;
+  v14 = 0;
   v5 = (RTL_SRWLOCK *)((char *)this + 16);
   AcquireSRWLockExclusive((PSRWLOCK)this + 2);
   v11 = v5;
   v6 = std::map<__int64,Microsoft::WRL::ComPtr<IUnknown>>::_Try_emplace<__int64 const &,>(
          (_QWORD *)this + 81,
-         (__int64)v14,
-         &v13);
+         (__int64)&v12.Release,
+         (RTL_SRWLOCK *)&v12.AddRef);
   wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
-    (__int64 *)&v12,
-    *(_QWORD *)(*(_QWORD *)v6 + 40LL));
-  v7 = v12;
+    &v12,
+    *(struct IControlChangeNotify **)(*(_QWORD *)v6 + 40LL));
+  QueryInterface = v12.QueryInterface;
   wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v11);
-  if ( v7 )
+  if ( QueryInterface )
   {
-    v9 = DynamicAudioEndpointManager::RemoveRule((RTL_SRWLOCK *)this, a2, v7, 1, (bool (*const)[6])&v15);
+    v9 = DynamicAudioEndpointManager::RemoveRule(
+           (RTL_SRWLOCK *)this,
+           a2,
+           (struct IUnknown *)QueryInterface,
+           1,
+           (bool (*const)[6])&v13);
     v8 = v9;
     if ( v9 >= 0 )
     {
@@ -58,7 +61,7 @@ __int64 __fastcall DynamicAudioEndpointManager::RemoveRule(
       v11 = v5;
       std::_Tree<std::_Tmap_traits<__int64,Microsoft::WRL::ComPtr<IUnknown>,std::less<__int64>,std::allocator<std::pair<__int64 const,Microsoft::WRL::ComPtr<IUnknown>>>,0>>::erase(
         (__int64 *)this + 81,
-        &v13);
+        (__int64 *)&v12.AddRef);
       wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v11);
       v8 = 0;
     }

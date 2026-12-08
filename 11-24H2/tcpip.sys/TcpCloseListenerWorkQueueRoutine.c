@@ -15,7 +15,7 @@
 
 void __fastcall TcpCloseListenerWorkQueueRoutine(_QWORD *a1)
 {
-  __int64 v2; // rbx
+  _QWORD *v2; // rbx
   PERESOURCE *CompartmentContext; // rax
   void (__fastcall *v4)(_QWORD, _QWORD); // rax
   __int64 v5; // [rsp+20h] [rbp-48h]
@@ -24,26 +24,21 @@ void __fastcall TcpCloseListenerWorkQueueRoutine(_QWORD *a1)
 
   do
   {
-    v2 = (__int64)(a1 - 19);
+    v2 = a1 - 19;
     a1 = (_QWORD *)*a1;
     ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)v2);
-    if ( (*(_DWORD *)(v2 + 32) & 1) != 0 )
+    if ( (v2[4] & 1) != 0 )
     {
-      CompartmentContext = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, **(_DWORD **)(v2 + 96));
-      InetReleasePort(*CompartmentContext, *(_WORD *)(v2 + 122), v2 + 128, *(_QWORD *)(v2 + 104));
-      TcpCheckAndDeplumbWakePattern(
-        *(_QWORD *)(v2 + 48),
-        *(_QWORD *)(v2 + 112),
-        *(_QWORD *)(v2 + 104),
-        *(_WORD *)(v2 + 122),
-        v2 + 240);
+      CompartmentContext = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, *(_DWORD *)v2[12]);
+      InetReleasePort(*CompartmentContext, *((_WORD *)v2 + 61), (__int64)(v2 + 16), v2[13]);
+      TcpCheckAndDeplumbWakePattern(v2[6], v2[14], v2[13], *((_WORD *)v2 + 61), (__int64)(v2 + 30));
       if ( dword_140229424 )
       {
         v7 = 0LL;
         if ( (unk_1402339C6 & 0x10) != 0 )
         {
           LODWORD(v6) = 0;
-          LOWORD(v5) = __ROR2__(*(_WORD *)(v2 + 122), 8);
+          LOWORD(v5) = __ROR2__(*((_WORD *)v2 + 61), 8);
           v7 = (unsigned __int64)v2;
           McTemplateK0phqp_EtwWriteTransfer(
             MICROSOFT_TCPIP_PROVIDER_Context,
@@ -57,13 +52,13 @@ void __fastcall TcpCloseListenerWorkQueueRoutine(_QWORD *a1)
       }
       _InterlockedDecrement(&TcpListenerCount);
     }
-    TcpListenerAbortPendingConnections(v2);
-    v4 = *(void (__fastcall **)(_QWORD, _QWORD))(v2 + 160);
+    TcpListenerAbortPendingConnections((__int64)v2);
+    v4 = (void (__fastcall *)(_QWORD, _QWORD))v2[20];
     if ( v4 )
     {
-      v4(*(_QWORD *)(v2 + 168), 0LL);
+      v4(v2[21], 0LL);
     }
-    TcpDereferenceListener(v2);
+    TcpDereferenceListener((__int64)v2);
   }
   while ( a1 );
 }

@@ -121,7 +121,7 @@ __int64 __fastcall DxgkCddQueryInterface(struct _DXGKCDD_INTERFACE *a1, unsigned
       *((_QWORD *)a1 + 55) = DxgkCddCreatePagingQueue;
       *((_QWORD *)a1 + 56) = DxgkCddDestroyPagingQueue;
       *((_QWORD *)a1 + 57) = DxgkPresentVirtualFrameBuffer;
-      *((_QWORD *)a1 + 58) = &DxgkGetBootAnimationRelayState;
+      *((_QWORD *)a1 + 58) = DxgkGetBootAnimationRelayState;
       *((_QWORD *)a1 + 59) = DxgkSetBootAnimationRelayState;
       *((_QWORD *)a1 + 60) = DxgkShutdownBootGraphics;
       *((_QWORD *)a1 + 61) = DxgkGetVirtualFrameBufferAccessCount;

@@ -14,16 +14,16 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall IPropertyStore_GetString(__int64 *a1, __int64 a2, PWSTR *a3)
+__int64 __fastcall IPropertyStore_GetString(struct IPropertyStore *a1, __int64 a2, PWSTR *a3)
 {
-  __int64 v4; // rax
+  struct IPropertyStoreVtbl *lpVtbl; // rax
   HRESULT v5; // ebx
   PROPVARIANT propvar; // [rsp+20h] [rbp-28h] BYREF
 
   *a3 = 0LL;
-  v4 = *a1;
+  lpVtbl = a1->lpVtbl;
   memset(&propvar, 0, sizeof(propvar));
-  v5 = (*(__int64 (__fastcall **)(__int64 *, __int64, PROPVARIANT *))(v4 + 40))(a1, a2, &propvar);
+  v5 = ((__int64 (__fastcall *)(struct IPropertyStore *, __int64, PROPVARIANT *))lpVtbl->GetValue)(a1, a2, &propvar);
   if ( v5 >= 0 )
   {
     if ( propvar.vt )

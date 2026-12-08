@@ -21,9 +21,9 @@ __int64 __fastcall std::vector<DISPLAYCONFIG_PATH_INFO>::_Resize_reallocate<std:
   unsigned __int64 size_of; // rax
   _QWORD *v7; // r14
   __int64 v8; // r9
-  __int64 v9; // r8
+  unsigned __int64 v9; // r8
   __int64 v10; // rdx
-  __int64 v11; // rcx
+  const void **v11; // rcx
 
   if ( a2 > 0x38E38E38E38E38ELL )
   {
@@ -40,12 +40,12 @@ __int64 __fastcall std::vector<DISPLAYCONFIG_PATH_INFO>::_Resize_reallocate<std:
     v8 = v5;
     v9 = a2;
     v10 = (__int64)v7;
-    v11 = (__int64)a1;
+    v11 = a1;
   }
   catch ( ... )
   {
     std::_Deallocate<16,0>(v7, 72 * v5);
     throw;
   }
-  return std::vector<DISPLAYCONFIG_PATH_INFO>::_Change_array(v11, v10, v9, v8);
+  return std::vector<DISPLAYCONFIG_PATH_INFO>::_Change_array((__int64)v11, v10, v9, v8);
 }

@@ -37,7 +37,7 @@ void __fastcall CopilotHotkeyManager::TakeFocusAndHandleInputStream(CopilotHotke
   v14.cbSize = 80;
   memset_0(&v14.style, 0, 0x4CuLL);
   v14.lpfnWndProc = (WNDPROC)CWRLImpWndProc<CopilotHotkeyManager>::s_WndProcBase;
-  v14.hInstance = &_ImageBase;
+  v14.hInstance = (HINSTANCE)&_ImageBase;
   v14.hCursor = 0LL;
   v14.lpszClassName = L"CopilotKeyPressFocusFrame";
   v14.cbWndExtra = 8;
@@ -89,7 +89,7 @@ void __fastcall CopilotHotkeyManager::TakeFocusAndHandleInputStream(CopilotHotke
              v18 - Y,
              0LL,
              0LL,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              this);
   v8 = Window;
   v13 = Window;

@@ -15,7 +15,7 @@ __int64 __fastcall ExIsMultiSessionSku(char *a1)
   __int64 CurrentApiSetSchema; // rax
   char v5; // al
   _QWORD v6[2]; // [rsp+30h] [rbp-20h] BYREF
-  __int128 v7; // [rsp+40h] [rbp-10h] BYREF
+  UNICODE_STRING v7; // [rsp+40h] [rbp-10h] BYREF
   char v8; // [rsp+68h] [rbp+18h] BYREF
   unsigned int v9; // [rsp+70h] [rbp+20h] BYREF
 
@@ -35,11 +35,11 @@ __int64 __fastcall ExIsMultiSessionSku(char *a1)
                                               (unsigned __int16 *)v6,
                                               0LL,
                                               &v8,
-                                              (__int64)&v7);
+                                              &v7);
       if ( NumberOfInitialSessionsFromRegistry >= 0 )
       {
         v5 = v8;
-        if ( v8 && !(_WORD)v7 )
+        if ( v8 && !v7.Length )
         {
           v5 = 0;
         }

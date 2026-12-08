@@ -164,7 +164,7 @@ LABEL_29:
     LOBYTE(v5) = (unsigned int)MiCheckSlabPfnBitmap(v14, 1LL, 0) != 0;
     MiTradeActivePage(v14, v21, v8, 0, 2, v5);
     *(_QWORD *)(v14 + 16) = ZeroPte;
-    MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(v14 + 16));
+    MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v14 + 16));
     MiReleaseFreshPage(v14);
     goto LABEL_29;
   }

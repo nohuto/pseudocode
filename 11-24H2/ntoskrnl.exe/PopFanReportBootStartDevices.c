@@ -17,5 +17,5 @@ __int64 PopFanReportBootStartDevices()
   {
     PopSqmFanEnumeration();
   }
-  return PopReleaseRwLock(&PopPolicyDeviceLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
 }

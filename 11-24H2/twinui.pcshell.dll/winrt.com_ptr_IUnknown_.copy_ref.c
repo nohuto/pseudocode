@@ -10,20 +10,20 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall winrt::com_ptr<IUnknown>::copy_ref(__int64 *a1, __int64 a2)
+__int64 __fastcall winrt::com_ptr<IUnknown>::copy_ref(__int64 *a1, struct IUnknown *a2)
 {
   __int64 result; // rax
 
-  if ( *a1 != a2 )
+  if ( (struct IUnknown *)*a1 != a2 )
   {
     if ( *a1 )
     {
       result = winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
     }
-    *a1 = a2;
+    *a1 = (__int64)a2;
     if ( a2 )
     {
-      return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+      return ((__int64 (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
     }
   }
   return result;

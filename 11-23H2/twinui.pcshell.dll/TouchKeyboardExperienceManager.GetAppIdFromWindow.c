@@ -33,7 +33,7 @@ void **__fastcall TouchKeyboardExperienceManager::GetAppIdFromWindow(
   LPVOID pv; // [rsp+50h] [rbp+8h] BYREF
   DWORD dwProcessId; // [rsp+58h] [rbp+10h] BYREF
   LPCWSTR pszPath; // [rsp+60h] [rbp+18h] BYREF
-  HANDLE v20; // [rsp+68h] [rbp+20h] BYREF
+  void *v20; // [rsp+68h] [rbp+20h] BYREF
 
   pv = a1;
   *a1 = 0LL;

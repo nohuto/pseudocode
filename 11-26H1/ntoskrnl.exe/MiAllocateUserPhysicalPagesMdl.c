@@ -23,7 +23,7 @@ _DWORD *__fastcall MiAllocateUserPhysicalPagesMdl(int *a1, __int64 a2)
   unsigned __int64 v12; // rax
   _DWORD *v13; // r10
   int v14; // ecx
-  signed int v15; // r8d
+  int v15; // r8d
   unsigned int v16; // esi
   unsigned __int64 v17; // rbx
   int FastAwePages; // eax
@@ -41,7 +41,7 @@ _DWORD *__fastcall MiAllocateUserPhysicalPagesMdl(int *a1, __int64 a2)
   __int64 v30; // [rsp+60h] [rbp-68h]
   unsigned __int64 v31; // [rsp+68h] [rbp-60h]
   _QWORD *v32; // [rsp+70h] [rbp-58h]
-  signed int v33; // [rsp+D0h] [rbp+8h]
+  int v33; // [rsp+D0h] [rbp+8h]
   __int64 v35; // [rsp+E0h] [rbp+18h]
   signed __int64 v36; // [rsp+E8h] [rbp+20h]
 
@@ -49,7 +49,7 @@ _DWORD *__fastcall MiAllocateUserPhysicalPagesMdl(int *a1, __int64 a2)
   v28 = *((_QWORD *)a1 + 3);
   v31 = *((_QWORD *)a1 + 4);
   v35 = v2;
-  AweInfoPartition = MiGetAweInfoPartition(v2);
+  AweInfoPartition = MiGetAweInfoPartition((_KPROCESS *)v2);
   v7 = a1[35];
   v8 = (_QWORD *)(v5 + 16);
   v30 = AweInfoPartition;

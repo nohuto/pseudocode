@@ -70,7 +70,7 @@ void SeAdjustAccessStateForAccessConstraints(
     {
       v18 = (void *)(TrustLabelAce + 8);
       if ( TrustLabelAce == -8
-        || (TokenTrustLevel = SepLocateTokenTrustLevel(&AccessState->SubjectSecurityContext.ClientToken),
+        || (TokenTrustLevel = SepLocateTokenTrustLevel(&AccessState->SubjectSecurityContext),
             RtlSidDominatesForTrust(TokenTrustLevel, v18, &DominatesTrust),
             !DominatesTrust) )
       {

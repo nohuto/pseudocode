@@ -235,7 +235,7 @@ LABEL_23:
   v53.top = v12->top - v19;
   v53.right = v12->right - v18;
   v53.bottom = v12->bottom - v19;
-  ERECTL::operator+=((__int64)&v53, (__int64)v12);
+  ERECTL::operator+=(&v53, (__int64)v12);
   PIDLOCKSPRITEAREA::vLock((PIDLOCKSPRITEAREA *)v76, v20, &v53);
   if ( !v76[0] )
   {
@@ -405,7 +405,7 @@ LABEL_78:
 LABEL_79:
           OffBitBlt(
             (__int64 (__fastcall *)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int))v39,
-            (int *)v62,
+            v62,
             (__int64)v25,
             v61,
             (__int64)v27,
@@ -413,7 +413,7 @@ LABEL_79:
             *(__int64 *)&v53.left,
             (__int64)v71,
             &v84,
-            (__int64 *)&v85.left,
+            (struct _POINTL *)&v85,
             (__int64)&v60,
             (__int64)v74,
             v73,

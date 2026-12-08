@@ -17,19 +17,19 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
   int v3; // eax
   int v4; // eax
   int v5; // eax
-  bool v6; // bl
+  char v6; // bl
   int savedregs; // [rsp+20h] [rbp+0h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+8h]
-  __int64 v10; // [rsp+30h] [rbp+10h] BYREF
+  RTL_SRWLOCK v10; // [rsp+30h] [rbp+10h] BYREF
   int v11; // [rsp+38h] [rbp+18h] BYREF
-  __int64 v12; // [rsp+40h] [rbp+20h] BYREF
+  RTL_SRWLOCK v12; // [rsp+40h] [rbp+20h] BYREF
 
   LOBYTE(v11) = a2;
   v2 = *(_QWORD *)(a1 + 40);
   if ( v2 )
   {
-    v12 = 0LL;
-    v3 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v2 + 32LL))(v2, &v12);
+    v12.Ptr = 0LL;
+    v3 = (*(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v2 + 32LL))(v2, &v12);
     if ( v3 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -39,8 +39,8 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
         (const char *)(unsigned int)v3,
         savedregs);
     }
-    v10 = 0LL;
-    v4 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v12 + 144LL))(v12, &v10);
+    v10.Ptr = 0LL;
+    v4 = (*(__int64 (__fastcall **)(PVOID, RTL_SRWLOCK *))(*(_QWORD *)v12.Ptr + 144LL))(v12.Ptr, &v10);
     if ( v4 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -51,7 +51,7 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
         savedregs);
     }
     v11 = 1;
-    v5 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v10 + 40LL))(v10, &v11);
+    v5 = (*(__int64 (__fastcall **)(PVOID, int *))(*(_QWORD *)v10.Ptr + 40LL))(v10.Ptr, &v11);
     if ( v5 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -62,11 +62,11 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
         savedregs);
     }
     v6 = v11 != 0;
-    if ( v10 )
+    if ( v10.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
     }
-    if ( v12 )
+    if ( v12.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v12);
     }

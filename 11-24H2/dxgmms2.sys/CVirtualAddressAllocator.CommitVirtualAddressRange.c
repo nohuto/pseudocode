@@ -356,7 +356,7 @@ LABEL_2:
       1u);
     v71 = *(_DWORD *)(v29 + 16);
     *(_DWORD *)(v29 + 16) = v85;
-    VIDMM_PAGE_DIRECTORY::DestroyPageDirectory(v30, (struct CVirtualAddressAllocator *)a1, 0LL);
+    VIDMM_PAGE_DIRECTORY::DestroyPageDirectory(v30, (struct VIDMM_PROCESS **)a1, 0LL);
     *(_DWORD *)(v29 + 16) = v71;
     v60 = (int)CVirtualAddressAllocator::RecommitVirtualAddressRanges((struct _KTHREAD **)a1, 1LL << v81, a8);
     CVirtualAddressAllocator::FlushGpuVaTlb((CVirtualAddressAllocator *)a1, v81, 0LL, 0LL);
@@ -527,7 +527,7 @@ LABEL_41:
   }
   v55 = VIDMM_PAGE_DIRECTORY::CommitVirtualAddressRange(
           *(VIDMM_PAGE_DIRECTORY **)v29,
-          (struct CVirtualAddressAllocator *)a1,
+          (struct VIDMM_PROCESS **)a1,
           (const struct COMMIT_VA_STATE *)v95,
           v94,
           v43,

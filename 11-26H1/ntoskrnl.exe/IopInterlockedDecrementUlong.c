@@ -18,7 +18,7 @@ __int64 __fastcall IopInterlockedDecrementUlong(__int64 a1, _DWORD *a2)
   __int64 v6; // rdi
   volatile __int64 *v7; // rdx
   __int64 v8; // rcx
-  _QWORD *v9; // rax
+  struct _KLOCK_ENTRY *v9; // rax
   unsigned int v10; // esi
 
   v2 = a2;
@@ -36,9 +36,9 @@ __int64 __fastcall IopInterlockedDecrementUlong(__int64 a1, _DWORD *a2)
   v6 = 16 * a1;
   v7 = *(volatile __int64 **)&ArbitraryUserPointer[v6 + 8];
   v8 = (__int64)&ArbitraryUserPointer[v6];
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v9 = (_QWORD *)_InterlockedExchange64(v7, v8);
+    v9 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v7, v8);
     if ( v9 )
     {
       KxWaitForLockOwnerShip(v8, v9);

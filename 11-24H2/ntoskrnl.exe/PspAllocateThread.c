@@ -139,7 +139,7 @@ __int64 __fastcall PspAllocateThread(
   __int64 v93; // [rsp+108h] [rbp-110h]
   __int64 v94; // [rsp+110h] [rbp-108h]
   __int64 v95; // [rsp+120h] [rbp-F8h] BYREF
-  __int64 (__fastcall *v96)(); // [rsp+128h] [rbp-F0h]
+  void *v96; // [rsp+128h] [rbp-F0h]
   __int64 v97; // [rsp+130h] [rbp-E8h]
   __int64 v98; // [rsp+138h] [rbp-E0h]
   __int128 v99; // [rsp+140h] [rbp-D8h]
@@ -325,7 +325,7 @@ LABEL_13:
   v28 = v83 != 0;
   v83 = -v83;
   LODWORD(Size) = v82 + (v28 ? 1264 : 544);
-  v22 = ObCreateObjectEx(a3, PsThreadType, v23, a3, v63, Size, 0, Size, &Object, 0LL);
+  v22 = ObCreateObjectEx(a3, (POBJECT_TYPE)PsThreadType, v23, a3, v63, Size, 0, Size, &Object, 0LL);
   if ( v22 < 0 )
   {
 LABEL_74:

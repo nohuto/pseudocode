@@ -54,7 +54,7 @@ __int64 __fastcall MmAttachSession(_KPROCESS *BugCheckParameter1, __int64 a2)
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, v19);
   if ( (*(_DWORD *)(v2 + 4) & 2) != 0 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)v19);
+    KxReleaseQueuedSpinLock(v19);
     OldIrql = v19[0].OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -68,7 +68,7 @@ __int64 __fastcall MmAttachSession(_KPROCESS *BugCheckParameter1, __int64 a2)
         SchedulerAssist[5] &= v13;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -78,7 +78,7 @@ __int64 __fastcall MmAttachSession(_KPROCESS *BugCheckParameter1, __int64 a2)
   else
   {
     ++*(_DWORD *)(v2 + 76);
-    KxReleaseQueuedSpinLock((signed __int64)v19);
+    KxReleaseQueuedSpinLock(v19);
     v7 = v19[0].OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -92,7 +92,7 @@ __int64 __fastcall MmAttachSession(_KPROCESS *BugCheckParameter1, __int64 a2)
         v17[5] &= v18;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(v16);
+          KiRemoveSystemWorkPriorityKick((__int64)v16);
         }
       }
     }

@@ -118,71 +118,70 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
   __int64 v69; // [rsp+E0h] [rbp-108h] BYREF
   winrt::impl::implements_delegate_base *v70; // [rsp+E8h] [rbp-100h] BYREF
   winrt::impl::implements_delegate_base *v71; // [rsp+F0h] [rbp-F8h] BYREF
-  __int64 v72; // [rsp+F8h] [rbp-F0h] BYREF
+  RTL_SRWLOCK v72; // [rsp+F8h] [rbp-F0h] BYREF
   __int64 v73; // [rsp+100h] [rbp-E8h]
   winrt::impl::implements_delegate_base *v74; // [rsp+108h] [rbp-E0h] BYREF
   winrt::impl::implements_delegate_base *v75; // [rsp+110h] [rbp-D8h] BYREF
   winrt::impl::implements_delegate_base *v76; // [rsp+118h] [rbp-D0h] BYREF
-  __int64 (__fastcall *v77)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+120h] [rbp-C8h] BYREF
+  void (__fastcall *v77)(__int64, __int64 *); // [rsp+120h] [rbp-C8h] BYREF
   char v78[8]; // [rsp+128h] [rbp-C0h] BYREF
   __int64 v79; // [rsp+130h] [rbp-B8h] BYREF
   char v80[8]; // [rsp+138h] [rbp-B0h] BYREF
-  __int64 v81; // [rsp+140h] [rbp-A8h] BYREF
-  winrt::impl::implements_delegate_base **v82; // [rsp+148h] [rbp-A0h] BYREF
-  unsigned __int64 v83; // [rsp+150h] [rbp-98h] BYREF
-  int v84; // [rsp+158h] [rbp-90h]
-  __int64 *v85; // [rsp+160h] [rbp-88h]
-  __int64 v86[2]; // [rsp+168h] [rbp-80h] BYREF
-  unsigned int v87; // [rsp+178h] [rbp-70h] BYREF
-  __int128 v88; // [rsp+180h] [rbp-68h]
-  unsigned int v89; // [rsp+190h] [rbp-58h] BYREF
-  __int128 v90; // [rsp+198h] [rbp-50h]
+  RECT v81; // [rsp+140h] [rbp-A8h] BYREF
+  unsigned __int64 v82; // [rsp+150h] [rbp-98h] BYREF
+  int v83; // [rsp+158h] [rbp-90h]
+  __int64 *v84; // [rsp+160h] [rbp-88h]
+  __int64 v85[2]; // [rsp+168h] [rbp-80h] BYREF
+  unsigned int v86; // [rsp+178h] [rbp-70h] BYREF
+  __int128 v87; // [rsp+180h] [rbp-68h]
+  unsigned int v88; // [rsp+190h] [rbp-58h] BYREF
+  __int128 v89; // [rsp+198h] [rbp-50h]
   wil::details::in1diag3 *retaddr; // [rsp+1E8h] [rbp+0h]
-  __int64 *v92; // [rsp+1F0h] [rbp+8h] BYREF
-  volatile signed __int32 *v93; // [rsp+200h] [rbp+18h] BYREF
-  winrt::impl::implements_delegate_base *v94; // [rsp+208h] [rbp+20h] BYREF
+  __int64 *v91; // [rsp+1F0h] [rbp+8h] BYREF
+  volatile signed __int32 *v92; // [rsp+200h] [rbp+18h] BYREF
+  winrt::impl::implements_delegate_base *v93; // [rsp+208h] [rbp+20h] BYREF
 
-  v93 = 0LL;
-  v4 = tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::ensure_data(&v93);
+  v92 = 0LL;
+  v4 = tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>::ensure_data(&v92);
   tip2::details::shared_data<0,0,0>::start((__int64)(*v4 + 2), &v65);
   wil::com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>,wil::err_returncode_policy>::operator=(
     (volatile signed __int32 **)this + 95,
-    &v93);
-  wil::com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>,wil::err_returncode_policy>(&v93);
-  v83 = ((unsigned __int64)this + 24) & -(__int64)(this != 0LL);
+    &v92);
+  wil::com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>,wil::err_returncode_policy>(&v92);
+  v82 = ((unsigned __int64)this + 24) & -(__int64)(this != 0LL);
   try
   {
-    v84 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(
+    v83 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(
             ((unsigned __int64)this + 24) & -(__int64)(this != 0LL),
             1);
     Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)this + 10, *(_QWORD *)a2);
     Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)this + 11, *((_QWORD *)a2 + 5));
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 27,
-      *((_QWORD *)a2 + 3));
+      *((IUnknown **)a2 + 3));
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 28,
-      *((_QWORD *)a2 + 4));
+      *((IUnknown **)a2 + 4));
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 31,
-      *((_QWORD *)a2 + 8));
+      *((IUnknown **)a2 + 8));
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 33,
-      *((_QWORD *)a2 + 2));
+      *((IUnknown **)a2 + 2));
     if ( AreVirtualDesktopsEnabled() )
     {
       v6 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopDataSource>(
                         (winrt *)&v55,
                         *((struct IUnknown **)a2 + 10));
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 22, v6);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 22, v6);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v55);
       v7 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopController>(
                         (winrt *)&v62,
                         *((struct IUnknown **)a2 + 11));
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 24, v7);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 24, v7);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v62);
     }
-    v85 = &qword_18095F008;
+    v84 = &qword_18095F008;
     _InterlockedIncrement64(&qword_18095F008);
     if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::Shell::Multitasking::Desktop::DesktopThumbnailDevice,winrt::Windows::Foundation::IActivationFactory> )
     {
@@ -194,11 +193,11 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
     else
     {
       _InterlockedDecrement64(&qword_18095F008);
-      v77 = _lambda_daa8a7129eccaa5901c6a4f6d21d047a_::_lambda_invoker_cdecl_;
+      v77 = (void (__fastcall *)(__int64, __int64 *))_lambda_daa8a7129eccaa5901c6a4f6d21d047a_::_lambda_invoker_cdecl_;
       winrt::impl::factory_cache_entry<winrt::Windows::Internal::Shell::Multitasking::Desktop::DesktopThumbnailDevice,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Internal::Shell::Multitasking::Desktop::DesktopThumbnailDevice (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
         v5,
         (__int64)&v60,
-        (void (__fastcall **)(__int64, __int64 *))&v77);
+        &v77);
     }
     if ( v60 )
     {
@@ -213,7 +212,7 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
     {
       v59 = 0LL;
     }
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, &v59);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 19, &v59);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v59);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v60);
     v8 = 4 * (unsigned __int8)IsTaskGroupSettingEnabled(*((struct IImmersiveSettingsCache **)a2 + 15)) + 1;
@@ -256,16 +255,16 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
     v14 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
                        (winrt *)v78,
                        v54);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 20, v14);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 20, v14);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v78);
     v15 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
             (__int64 *)this + 20,
             &v79);
     v16 = (winrt::impl::implements_delegate_base **)((char *)this + 168);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 21, v15);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 21, v15);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v79);
     TaskGroupsDataSourceAdapter = (__int64 *)TryGetTaskGroupsDataSourceAdapter((winrt *)v80, *v9);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 25, TaskGroupsDataSourceAdapter);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 25, TaskGroupsDataSourceAdapter);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v80);
     v18 = (__int64 (__fastcall ***)(_QWORD, GUID *, char *))*((_QWORD *)a2 + 19);
     if ( v18 )
@@ -290,9 +289,9 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
     if ( AreVirtualDesktopsEnabled() )
     {
       v22 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-              (__int64 *)this + 22,
+              (RTL_SRWLOCK *)this + 22,
               &v81);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 23, v22);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 23, v22);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v81);
       v74 = (winrt::impl::implements_delegate_base *)*((_QWORD *)this + 24);
       v23 = v74;
@@ -311,7 +310,7 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
       winrt::Windows::Foundation::IUnknown::add_ref(&v58);
       v53 = &v56;
       v26 = (winrt::impl::implements_delegate_base *)operator new(40LL);
-      v94 = v26;
+      v93 = v26;
       *((_DWORD *)v26 + 2) = 1;
       v27 = v56;
       v56 = 0LL;
@@ -328,38 +327,38 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
       lambda_76d1f2626ede3eea74247fb28465c209_::__lambda_76d1f2626ede3eea74247fb28465c209_((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v56);
       v31 = winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItemDataView<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataView>::EvaluateItem(
               (__int64 **)this + 21,
-              v86,
+              v85,
               v30,
               (__int64 *)&v68);
       __4__event_revoker_UISwitchItemDataView_Multitasking_ComposableShell_Internal_Windows_winrt___MP8type___abi_UISwitchItemDataView_Multitasking_ComposableShell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
         (__int64 *)this + 87,
         v31);
-      __1__event_revoker_UISwitchItemDataView_Multitasking_ComposableShell_Internal_Windows_winrt___MP8type___abi_UISwitchItemDataView_Multitasking_ComposableShell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAA_XZ(v86);
+      __1__event_revoker_UISwitchItemDataView_Multitasking_ComposableShell_Internal_Windows_winrt___MP8type___abi_UISwitchItemDataView_Multitasking_ComposableShell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAA_XZ(v85);
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v68);
       v71 = *v16;
       v32 = v71;
       winrt::Windows::Foundation::IUnknown::add_ref(&v71);
-      v94 = v32;
-      winrt::Windows::Foundation::IUnknown::add_ref(&v94);
+      v93 = v32;
+      winrt::Windows::Foundation::IUnknown::add_ref(&v93);
       v33 = (winrt::impl::implements_delegate_base **)operator new(24LL);
       v53 = v33;
       *((_DWORD *)v33 + 2) = 1;
-      v34 = v94;
-      v94 = 0LL;
+      v34 = v93;
+      v93 = 0LL;
       v33[2] = v34;
       _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
       *v33 = (winrt::impl::implements_delegate_base *)off_1809528E0;
-      v82 = v33;
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v94);
+      *(_QWORD *)&v81.right = v33;
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v93);
       v69 = 0LL;
       v35 = *((_QWORD *)this + 22);
-      v87 = 0;
-      v88 = 0LL;
+      v86 = 0;
+      v87 = 0LL;
       v36 = (*(__int64 (__fastcall **)(__int64, winrt::impl::implements_delegate_base **, __int64 *))(*(_QWORD *)v35 + 72LL))(
               v35,
               v33,
               &v69);
-      winrt::check_hresult((signed int *)&v92, v36, &v87);
+      winrt::check_hresult((signed int *)&v91, v36, &v86);
       v37 = v69;
       v53 = (winrt::impl::implements_delegate_base **)v63;
       v63[0] = 0LL;
@@ -370,10 +369,10 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
       v38 = v63[0];
       v63[0] = 0LL;
       v73 = v37;
-      v72 = 0LL;
+      v72.Ptr = 0LL;
       v61 = v38;
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v72, (__int64 *)this + 89);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 89, &v61);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 89, &v61);
       if ( v61 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v61);
@@ -381,9 +380,9 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
       v39 = v73;
       v73 = *((_QWORD *)this + 90);
       *((_QWORD *)this + 90) = v39;
-      __1__event_revoker_UIVirtualDesktopDataSource_Multitasking_ComposableShell_Internal_Windows_winrt___MP8type___abi_UIVirtualDesktopDataSource_Multitasking_ComposableShell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ(&v72);
+      __1__event_revoker_UIVirtualDesktopDataSource_Multitasking_ComposableShell_Internal_Windows_winrt___MP8type___abi_UIVirtualDesktopDataSource_Multitasking_ComposableShell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ((__int64 *)&v72);
       __1__event_revoker_UIVirtualDesktopDataSource_Multitasking_ComposableShell_Internal_Windows_winrt___MP8type___abi_UIVirtualDesktopDataSource_Multitasking_ComposableShell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ(v63);
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v82);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v81.right);
       v70 = *v16;
       v40 = v70;
       winrt::Windows::Foundation::IUnknown::add_ref(&v70);
@@ -391,7 +390,7 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
       winrt::Windows::Foundation::IUnknown::add_ref(&v52);
       v53 = &v52;
       v41 = (__int64 *)operator new(24LL);
-      v92 = v41;
+      v91 = v41;
       *((_DWORD *)v41 + 2) = 1;
       v42 = v52;
       v52 = 0LL;
@@ -402,12 +401,12 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v52);
       v55 = 0LL;
       v43 = *((_QWORD *)this + 23);
-      v89 = 0;
-      v90 = 0LL;
+      v88 = 0;
+      v89 = 0LL;
       v44 = (*(__int64 (__fastcall **)(__int64, __int64 *, __int64 *))(*(_QWORD *)v43 + 64LL))(v43, v41, &v55);
-      winrt::check_hresult((signed int *)&v93, v44, &v89);
+      winrt::check_hresult((signed int *)&v92, v44, &v88);
       v45 = v55;
-      v92 = v64;
+      v91 = v64;
       v64[0] = 0LL;
       winrt::weak_ref<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource>::from_com_ref<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource const &>(
         v64,
@@ -417,12 +416,12 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
       v64[0] = 0LL;
       *((_QWORD *)&v65 + 1) = v45;
       *(_QWORD *)&v65 = 0LL;
-      v93 = v46;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v65, (__int64 *)this + 91);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 91, (__int64 *)&v93);
-      if ( v93 )
+      v92 = v46;
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)&v65, (__int64 *)this + 91);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 91, (__int64 *)&v92);
+      if ( v92 )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v93);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v92);
       }
       v47 = *((_QWORD *)&v65 + 1);
       *((_QWORD *)&v65 + 1) = *((_QWORD *)this + 92);
@@ -450,17 +449,17 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
       }
     }
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v54);
-    CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v83);
+    CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v82);
     result = 0LL;
   }
   catch ( ... )
   {
-    LODWORD(v92) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v91) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0xFE,
-                     (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewhost.cpp",
+                     (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewhost.cpp",
                      v49);
-    return (unsigned int)v92;
+    return (unsigned int)v91;
   }
   return result;
 }

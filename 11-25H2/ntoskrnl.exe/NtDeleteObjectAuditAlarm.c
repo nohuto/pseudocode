@@ -30,18 +30,12 @@ NTSTATUS __stdcall NtDeleteObjectAuditAlarm(PUNICODE_STRING SubsystemName, PVOID
   SeCaptureSubjectContext(&SubjectContext);
   if ( SubjectContext.PrimaryToken )
   {
-    if ( SeCheckAuditPrivilege((__int64 *)&SubjectContext, PreviousMode) )
+    if ( SeCheckAuditPrivilege(&SubjectContext, PreviousMode) )
     {
       v7 = SepProbeAndCaptureString_U((unsigned __int64)SubsystemName, (__int64)&P);
       if ( v7 >= 0 )
       {
-        SepAdtDeleteObjectAuditAlarm(
-          (unsigned __int16 *)P,
-          (unsigned __int64)HandleId,
-          (__int64 *)&SubjectContext,
-          0LL,
-          0LL,
-          0);
+        SepAdtDeleteObjectAuditAlarm((unsigned __int16 *)P, (unsigned __int64)HandleId, &SubjectContext, 0LL, 0LL, 0);
       }
     }
     else

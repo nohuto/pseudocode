@@ -95,7 +95,7 @@ LABEL_4:
     else
     {
       v8 = 1;
-      SetVisible(v5, 5LL);
+      SetVisible((__int64)v5, 5u);
     }
     SetOrClrWF(1, v5, 0x180u, 1);
     if ( v7 )
@@ -106,7 +106,7 @@ LABEL_4:
       v38 = *(_BYTE *)(*(_QWORD *)v6 + 16LL) & 0x40;
       if ( v37 )
       {
-        xxxSendMessage(v5, 175LL, a2, v38 != 0);
+        xxxSendMessage((_SLIST_HEADER **)v5, 175LL, (unsigned __int64)a2, (void **)(v38 != 0));
       }
       else
       {
@@ -120,7 +120,7 @@ LABEL_4:
       v12 = *(_BYTE *)(*(_QWORD *)v6 + 16LL) & 0x40;
       if ( v11 )
       {
-        xxxSendMessage(v5, 175LL, a2, v12 != 0);
+        xxxSendMessage((_SLIST_HEADER **)v5, 175LL, (unsigned __int64)a2, (void **)(v12 != 0));
       }
       else
       {
@@ -130,7 +130,7 @@ LABEL_4:
     SetOrClrWF(0, v5, 0x180u, 1);
     if ( v8 )
     {
-      SetVisible(v5, 0LL);
+      SetVisible((__int64)v5, 0);
     }
   }
   if ( (v3 & 4) == 0 )
@@ -162,18 +162,18 @@ LABEL_4:
     v40 = GreSetLayout((__int64)a2, (unsigned int)(v39 - 1), 1LL);
     if ( (v3 & 8) != 0 )
     {
-      xxxSendMessage(v5, 20LL, a2, 0LL);
+      xxxSendMessage((_SLIST_HEADER **)v5, 20LL, (unsigned __int64)a2, 0LL);
     }
-    xxxSendMessage(v5, 792LL, a2, v3);
+    xxxSendMessage((_SLIST_HEADER **)v5, 792LL, (unsigned __int64)a2, (void **)v3);
     GreSetLayout((__int64)a2, (unsigned int)(v39 - 1), v40);
   }
   else
   {
     if ( (v3 & 8) != 0 )
     {
-      xxxSendMessage(v5, 20LL, a2, 0LL);
+      xxxSendMessage((_SLIST_HEADER **)v5, 20LL, (unsigned __int64)a2, 0LL);
     }
-    xxxSendMessage(v5, 792LL, a2, v3);
+    xxxSendMessage((_SLIST_HEADER **)v5, 792LL, (unsigned __int64)a2, (void **)v3);
   }
   GreRestoreDC((__int64)a2, v13);
   v14 = *((_QWORD *)v5 + 5);
@@ -213,7 +213,7 @@ LABEL_4:
                 v43);
             }
             Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v5);
-            xxxSendMessage(v5, 791LL, a2, v3);
+            xxxSendMessage((_SLIST_HEADER **)v5, 791LL, (unsigned __int64)a2, (void **)v3);
             Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v24);
             GreRestoreDC((__int64)a2, v23);
           }
@@ -261,7 +261,7 @@ LABEL_43:
       v47 - *(_DWORD *)(*(_QWORD *)(v33 + 40) + 88LL),
       HIDWORD(v47) - *(_DWORD *)(*(_QWORD *)(v33 + 40) + 92LL));
     Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v33);
-    xxxSendMessage(v33, 791LL, a2, a3);
+    xxxSendMessage((_SLIST_HEADER **)v33, 791LL, (unsigned __int64)a2, (void **)a3);
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v42);
     GreRestoreDC((__int64)a2, v41);
     goto LABEL_43;

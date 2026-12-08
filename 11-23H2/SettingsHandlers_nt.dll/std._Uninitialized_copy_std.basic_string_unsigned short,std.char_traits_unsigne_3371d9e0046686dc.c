@@ -7,7 +7,7 @@
  *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@AEBV01@@Z
  */
 
-_QWORD *__fastcall std::_Uninitialized_copy<std::wstring *>(__int64 a1, __int64 a2, _QWORD *a3)
+_QWORD *__fastcall std::_Uninitialized_copy<std::wstring *>(__int64 a1, __int64 a2, _QWORD *a3, __int64 a4)
 {
   __int64 i; // rdi
 

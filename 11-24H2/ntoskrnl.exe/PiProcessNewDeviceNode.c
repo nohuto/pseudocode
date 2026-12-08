@@ -1178,7 +1178,7 @@ LABEL_216:
       PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v105, v106, 1);
       PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v107, *(unsigned __int16 **)(BugCheckParameter2 + 48), 14);
     }
-    PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ENUMERATED, (_QWORD *)v4);
+    PnpSetPlugPlayEvent(&GUID_DEVICE_ENUMERATED, (_QWORD *)v4);
     PnpNewDeviceNodeDependencyCheck(BugCheckParameter2);
   }
   if ( v85 )

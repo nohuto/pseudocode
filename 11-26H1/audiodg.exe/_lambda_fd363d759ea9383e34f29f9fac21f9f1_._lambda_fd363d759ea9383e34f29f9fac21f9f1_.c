@@ -14,9 +14,9 @@
  */
 
 _QWORD *__fastcall lambda_fd363d759ea9383e34f29f9fac21f9f1_::_lambda_fd363d759ea9383e34f29f9fac21f9f1_(
-        _QWORD *a1,
+        EVENT_DESCRIPTOR *a1,
         __int64 a2)
 {
-  *a1 = a2;
-  return a1;
+  *(_QWORD *)&a1->Id = a2;
+  return &a1->Id;
 }

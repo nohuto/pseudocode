@@ -91,7 +91,7 @@ __int64 __fastcall std::_Func_impl_no_alloc__CPreWalkVisual::ProcessVisuals_::_2
   v21 = v23;
   v22 = v24;
   stdext::checked_array_iterator<wil::com_ptr_t<CD2DBrush,wil::err_returncode_policy> *>::operator+=(&v21, 1LL);
-  v9 = (((__int64)v6 - v7) >> 3) - v5;
+  v9 = v8 - v5;
   if ( v8 - v5 > 1 )
   {
     v9 = 1LL;

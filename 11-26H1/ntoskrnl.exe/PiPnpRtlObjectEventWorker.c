@@ -43,7 +43,7 @@ void __fastcall PiPnpRtlObjectEventWorker(unsigned __int16 *a1, int a2, int a3, 
   const wchar_t *v17; // r14
   unsigned int v18; // r12d
   __int128 v19; // xmm0
-  unsigned int v20; // eax
+  int v20; // eax
   __int64 v21; // rdx
   int v22; // eax
   char *v23; // rcx
@@ -70,7 +70,7 @@ void __fastcall PiPnpRtlObjectEventWorker(unsigned __int16 *a1, int a2, int a3, 
   PVOID P; // [rsp+38h] [rbp-30h] BYREF
   __int128 v45; // [rsp+40h] [rbp-28h]
   __int128 v46; // [rsp+50h] [rbp-18h] BYREF
-  unsigned int v47; // [rsp+B8h] [rbp+50h] BYREF
+  int v47; // [rsp+B8h] [rbp+50h] BYREF
 
   v5 = 0LL;
   P = 0LL;
@@ -129,11 +129,12 @@ void __fastcall PiPnpRtlObjectEventWorker(unsigned __int16 *a1, int a2, int a3, 
           v16 = *(__int128 **)(a4 + 16);
           v17 = *(const wchar_t **)(a4 + 8);
           v18 = a5;
+          DWORD1(v46) = a5;
           v19 = *v16;
           v20 = *((_DWORD *)v16 + 4);
           v47 = v20;
           v45 = v19;
-          *(_QWORD *)&v46 = __PAIR64__(a5, v20);
+          LODWORD(v46) = v20;
           *((_QWORD *)&v46 + 1) = v17;
           while ( v14 < v15[19] )
           {

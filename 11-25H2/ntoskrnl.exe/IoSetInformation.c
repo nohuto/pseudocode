@@ -219,7 +219,7 @@ LABEL_54:
 LABEL_55:
       if ( *((_WORD *)FileInformation + 10) == 92 || *((_QWORD *)FileInformation + 1) )
       {
-        FinalStatus = IopOpenLinkOrRenameTarget(&Handle, (__int64)v16, (__int64)FileInformation, FileObject);
+        FinalStatus = IopOpenLinkOrRenameTarget(&Handle, v16, (__int64)FileInformation, FileObject);
         if ( FinalStatus < 0 )
         {
           v26 = 2;

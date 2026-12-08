@@ -189,7 +189,7 @@ LABEL_15:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x9CC,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
                            v9);
   }
   return result;

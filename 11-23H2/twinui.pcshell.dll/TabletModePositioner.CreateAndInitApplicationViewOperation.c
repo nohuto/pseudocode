@@ -32,7 +32,7 @@ __int64 __fastcall TabletModePositioner::CreateAndInitApplicationViewOperation(
   struct IApplicationView *v9; // rcx
   _DWORD *v10; // rcx
   _DWORD *v11; // rcx
-  _DWORD *v12; // r9
+  GUID *v12; // r9
   _DWORD *v13; // rdx
   _BYTE v15[24]; // [rsp+30h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
@@ -95,7 +95,7 @@ __int64 __fastcall TabletModePositioner::CreateAndInitApplicationViewOperation(
     *a3 = (struct IApplicationViewOperation *)v5;
     CanCastTo = 0;
 LABEL_8:
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+    (*(void (__fastcall **)(struct IApplicationViewOperation *))(*(_QWORD *)*a3 + 8LL))(*a3);
     goto LABEL_10;
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Windows::Internal::ComposableShell::Tabs::IApplicationViewTabOperation,Microsoft::WRL::FtmBase>::CanCastTo(

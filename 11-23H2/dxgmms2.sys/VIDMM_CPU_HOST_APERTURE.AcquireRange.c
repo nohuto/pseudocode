@@ -87,7 +87,7 @@ LABEL_8:
       {
         if ( g_IsInternalReleaseOrDbg )
         {
-          WdLogNewEntry5_WdTrace();
+          WdLogNewEntry5_WdTrace(v12);
         }
         v16 = *(PRKPROCESS **)(v15 + 8);
         memset(&v23, 0, sizeof(v23));

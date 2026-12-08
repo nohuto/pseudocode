@@ -37,7 +37,7 @@ __int64 *__fastcall std::vector<ShellItemData>::_Emplace_one_at_back<IShellItem 
   v8 = *a4;
   v9 = *a3;
   *(_QWORD *)v6 = *a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)v6);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)v6);
   *(_QWORD *)(v6 + 8) = v9;
   if ( v9 )
   {

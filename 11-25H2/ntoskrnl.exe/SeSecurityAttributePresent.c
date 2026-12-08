@@ -25,7 +25,6 @@
 
 __int64 __fastcall SeSecurityAttributePresent(__int64 a1, const UNICODE_STRING *a2)
 {
-  const UNICODE_STRING *v2; // r15
   char v4; // bp
   struct _KTHREAD *CurrentThread; // rax
   ULONG_PTR v6; // rbx
@@ -41,7 +40,6 @@ __int64 __fastcall SeSecurityAttributePresent(__int64 a1, const UNICODE_STRING *
   unsigned __int8 CurrentIrql; // cl
   struct _KTHREAD *v18; // rdx
 
-  v2 = a2;
   v4 = 0;
   if ( KeGetCurrentIrql() < 2u )
   {
@@ -78,8 +76,7 @@ __int64 __fastcall SeSecurityAttributePresent(__int64 a1, const UNICODE_STRING *
     }
     else
     {
-      LOBYTE(a2) = 1;
-      ExpAcquireResourceSharedLite(*(_QWORD *)(a1 + 48), a2);
+      ExpAcquireResourceSharedLite(*(_QWORD *)(a1 + 48), 1);
     }
     v4 = 1;
   }
@@ -92,7 +89,7 @@ __int64 __fastcall SeSecurityAttributePresent(__int64 a1, const UNICODE_STRING *
       for ( j = *(__int64 **)(v8 + 32); j != v10; j = (__int64 *)*j )
       {
         i = j - 2;
-        if ( (j[5] & 1) == 0 && AuthzBasepEqualUnicodeString((const void **)i + 4, v2) )
+        if ( (j[5] & 1) == 0 && AuthzBasepEqualUnicodeString((const void **)i + 4, a2) )
         {
           goto LABEL_18;
         }
@@ -101,8 +98,8 @@ __int64 __fastcall SeSecurityAttributePresent(__int64 a1, const UNICODE_STRING *
     }
     v14 = (const void **)(i + 4);
     v15 = KeGetCurrentIrql() >= 2u
-        ? AuthzBasepEqualUnicodeStringCaseSensitive(v14, (__int64)v2)
-        : RtlEqualUnicodeString((PCUNICODE_STRING)v14, v2, 1u);
+        ? AuthzBasepEqualUnicodeStringCaseSensitive(v14, a2)
+        : RtlEqualUnicodeString((PCUNICODE_STRING)v14, a2, 1u);
     if ( v15 )
     {
       break;

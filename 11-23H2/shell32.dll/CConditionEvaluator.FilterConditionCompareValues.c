@@ -49,7 +49,7 @@ __int64 __fastcall CConditionEvaluator::FilterConditionCompareValues(
   }
   if ( a11 )
   {
-    return (unsigned int)BitwiseCompareValues((__int64)a2, (__int64)a3, a11, a9, a14);
+    return (unsigned int)BitwiseCompareValues(a2, a3, a11, a9, a14);
   }
   v18 = _SimpleOpCompareValues(a2, a3, a5, a9, a14);
   if ( v18 >= 0 && !*a14 && a15 && a10 && (GetPropertyTypeFlags(a4, 2u) & 2) == 0 )

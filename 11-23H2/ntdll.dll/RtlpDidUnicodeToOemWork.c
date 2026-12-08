@@ -9,7 +9,7 @@
  *     RtlpIsUtf8Process
  */
 
-char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
+char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, PCUNICODE_STRING a2)
 {
   unsigned __int16 *v3; // rcx
   __int64 v4; // r8
@@ -17,7 +17,7 @@ char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
   unsigned int v6; // r10d
   unsigned int v7; // ecx
   unsigned int v9; // edx
-  unsigned int v10; // r11d
+  int v10; // r11d
   __int64 v11; // r14
   __int64 v12; // rcx
   __int64 v13; // rbp
@@ -50,7 +50,7 @@ char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
         {
           v14 = (char)v12 == LOBYTE(CodePageTable.DefaultChar);
         }
-        if ( v14 && *(_WORD *)(*(_QWORD *)(a2 + 8) + 2LL * v10) != CodePageTable.TransDefaultChar )
+        if ( v14 && a2->Buffer[v10] != CodePageTable.TransDefaultChar )
         {
           break;
         }
@@ -70,7 +70,7 @@ char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
         return v5;
       }
       while ( *(char *)(v7 + *(_QWORD *)(v4 + 8)) != LOBYTE(CodePageTable.DefaultChar)
-           || *(_WORD *)(*(_QWORD *)(a2 + 8) + 2LL * v7) == CodePageTable.TransDefaultChar )
+           || a2->Buffer[v7] == CodePageTable.TransDefaultChar )
       {
         if ( ++v7 >= v6 )
         {

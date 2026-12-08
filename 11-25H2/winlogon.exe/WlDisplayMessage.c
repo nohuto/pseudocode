@@ -24,16 +24,11 @@ __int64 __fastcall WlDisplayMessage(const char *a1, const char *a2, int a3, unsi
 
   if ( g_fLaunchedFirstLogonAnimation )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_SS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Fu,
-        (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
-        a1,
-        a2);
+      WPP_SF_SS(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids, a1, a2);
     }
     return 0LL;
   }
@@ -42,12 +37,12 @@ __int64 __fastcall WlDisplayMessage(const char *a1, const char *a2, int a3, unsi
     v7 = WluiDisplayMessage((__int64)a1, (__int64)a2, a3, a4);
     if ( v7 )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         WPP_SF_SSD(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x20u,
           (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
           a1,
@@ -55,16 +50,11 @@ __int64 __fastcall WlDisplayMessage(const char *a1, const char *a2, int a3, unsi
           v7);
       }
     }
-    else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-           && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+           && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_SS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x21u,
-        (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
-        a1,
-        a2);
+      WPP_SF_SS(WPP_GLOBAL_Control->Logger, 0x21u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids, a1, a2);
     }
     return v7;
   }

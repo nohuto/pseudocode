@@ -30,41 +30,40 @@ __int64 __fastcall InitUserScreen(__int64 a1, unsigned __int64 a2)
   _DWORD *v4; // rbx
   __int64 v5; // rcx
   __int64 v6; // rcx
-  bool v7; // bl
+  _BOOL8 v7; // rbx
   unsigned int v8; // edi
   __int64 v9; // rcx
-  __int64 v10; // rcx
-  __int64 v11; // rdx
-  __int16 v12; // bx
-  __int64 v13; // r8
+  __int64 v10; // rdx
+  __int16 v11; // bx
+  __int64 v12; // r8
   __int64 CurrentProcessWin32Process; // rax
-  unsigned int v15; // ebx
+  unsigned int v14; // ebx
+  _BOOL8 v15; // rdi
   bool v16; // di
-  char v17; // di
+  _BOOL8 v17; // rbx
   bool v18; // bl
-  char v19; // bl
+  _BOOL8 v19; // rdi
   bool v20; // di
-  char v21; // di
+  _BOOL8 v21; // rbx
   bool v22; // bl
-  char v23; // bl
+  _BOOL8 v23; // rdi
   bool v24; // di
-  char v25; // di
+  _BOOL8 v25; // rbx
   bool v26; // bl
-  char v27; // bl
+  _BOOL8 v27; // rdi
   bool v28; // di
-  char v29; // di
+  _BOOL8 v29; // rbx
   bool v30; // bl
-  char v31; // bl
+  _BOOL8 v31; // rsi
   bool v32; // si
-  char v33; // si
-  __int64 v34; // rbx
-  __int128 v36; // [rsp+40h] [rbp-38h] BYREF
-  __int64 v37; // [rsp+50h] [rbp-28h]
-  char v38; // [rsp+80h] [rbp+8h] BYREF
+  __int64 v33; // rbx
+  __int128 v35; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v36; // [rsp+50h] [rbp-28h]
+  char v37; // [rsp+80h] [rbp+8h] BYREF
 
+  v35 = 0LL;
   v36 = 0LL;
-  v37 = 0LL;
-  ProfileUserName = CreateProfileUserName((NSInstrumentation::CLeakTrackingAllocator *)&v36, a2);
+  ProfileUserName = CreateProfileUserName((NSInstrumentation::CLeakTrackingAllocator *)&v35, a2);
   v3 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 0x2000) != 0
     && WPP_GLOBAL_Control->Level >= 4u;
@@ -117,139 +116,139 @@ __int64 __fastcall InitUserScreen(__int64 a1, unsigned __int64 a2)
     GreSetDCOwnerEx((struct HOBJ__ *)ghdcMem2, 0, 0, 0);
     if ( CreateCachedMonitor() )
     {
-      v10 = *(_QWORD *)(SGDGetSessionState(v9) + 24);
-      v11 = *(unsigned __int16 *)(v10 + 1248);
-      *((_WORD *)gpsi + 3499) = v11;
+      v9 = *(_QWORD *)(SGDGetSessionState() + 24);
+      v10 = *(unsigned __int16 *)(v9 + 1248);
+      *((_WORD *)gpsi + 3499) = v10;
       ++*((_WORD *)gpsi + 3507);
-      v12 = *((_WORD *)gpsi + 3499);
-      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v10, v11, v13);
+      v11 = *((_WORD *)gpsi + 3499);
+      CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v9, v10, v12);
       if ( CurrentProcessWin32Process )
       {
         CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
       }
-      *(_WORD *)(CurrentProcessWin32Process + 284) = v12;
+      *(_WORD *)(CurrentProcessWin32Process + 284) = v11;
       if ( (unsigned int)ApiSetEditionInitGlobalCursorSizes() )
       {
-        AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v38);
+        AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v37);
         if ( (int)zzzUpdateUserScreen() < 0 )
         {
           v8 = 0;
-          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v38);
+          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v37);
         }
         else
         {
-          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v38);
+          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v37);
           ghrgnInv0 = (HRGN)CreateEmptyRgnPublic();
-          v15 = ghrgnInv0 != 0LL ? v8 : 0;
+          v14 = ghrgnInv0 != 0LL ? v8 : 0;
           ghrgnInv1 = (HRGN)CreateEmptyRgnPublic();
-          v16 = ghrgnInv1 != 0LL;
+          v15 = ghrgnInv1 != 0LL;
           ghrgnInv2 = (HRGN)CreateEmptyRgnPublic();
           if ( ghrgnInv2 )
           {
-            v17 = v15 & v16;
+            v16 = v14 & v15;
           }
           else
           {
-            v17 = 0;
+            v16 = 0;
           }
           ghrgnSPB1 = (HRGN)CreateEmptyRgnPublic();
-          v18 = ghrgnSPB1 != 0LL;
+          v17 = ghrgnSPB1 != 0LL;
           ghrgnSPB2 = (HRGN)CreateEmptyRgnPublic();
           if ( ghrgnSPB2 )
           {
-            v19 = v17 & v18;
+            v18 = v16 && v17;
           }
           else
           {
-            v19 = 0;
+            v18 = 0;
           }
           ghrgnSCR = (HRGN)CreateEmptyRgnPublic();
-          v20 = ghrgnSCR != 0LL;
+          v19 = ghrgnSCR != 0LL;
           ghrgnSW = (HRGN)CreateEmptyRgnPublic();
           if ( ghrgnSW )
           {
-            v21 = v19 & v20;
+            v20 = v18 && v19;
           }
           else
           {
-            v21 = 0;
+            v20 = 0;
           }
           ghrgnScrl1 = (HRGN)CreateEmptyRgnPublic();
-          v22 = ghrgnScrl1 != 0LL;
+          v21 = ghrgnScrl1 != 0LL;
           ghrgnScrl2 = (HRGN)CreateEmptyRgnPublic();
           if ( ghrgnScrl2 )
           {
-            v23 = v21 & v22;
+            v22 = v20 && v21;
           }
           else
           {
-            v23 = 0;
+            v22 = 0;
           }
           ghrgnScrlVis = (HRGN)CreateEmptyRgnPublic();
-          v24 = ghrgnScrlVis != 0LL;
+          v23 = ghrgnScrlVis != 0LL;
           ghrgnScrlSrc = (HRGN)CreateEmptyRgnPublic();
           if ( ghrgnScrlSrc )
           {
-            v25 = v23 & v24;
+            v24 = v22 && v23;
           }
           else
           {
-            v25 = 0;
+            v24 = 0;
           }
           ghrgnScrlDst = (HRGN)CreateEmptyRgnPublic();
-          v26 = ghrgnScrlDst != 0LL;
+          v25 = ghrgnScrlDst != 0LL;
           ghrgnScrlValid = (HRGN)CreateEmptyRgnPublic();
           if ( ghrgnScrlValid )
           {
-            v27 = v25 & v26;
+            v26 = v24 && v25;
           }
           else
           {
-            v27 = 0;
+            v26 = 0;
           }
           ghrgnInvalidSum = (HRGN)CreateEmptyRgnPublic();
-          v28 = ghrgnInvalidSum != 0LL;
+          v27 = ghrgnInvalidSum != 0LL;
           ghrgnVisNew = (HRGN)CreateEmptyRgnPublic();
           if ( ghrgnVisNew )
           {
-            v29 = v27 & v28;
+            v28 = v26 && v27;
           }
           else
           {
-            v29 = 0;
+            v28 = 0;
           }
           ghrgnSWP1 = (HRGN)CreateEmptyRgnPublic();
-          v30 = ghrgnSWP1 != 0LL;
+          v29 = ghrgnSWP1 != 0LL;
           ghrgnValid = (HRGN)CreateEmptyRgnPublic();
           if ( ghrgnValid )
           {
-            v31 = v29 & v30;
+            v30 = v28 && v29;
           }
           else
           {
-            v31 = 0;
+            v30 = 0;
           }
           ghrgnValidSum = (HRGN)CreateEmptyRgnPublic();
-          v32 = ghrgnValidSum != 0LL;
+          v31 = ghrgnValidSum != 0LL;
           ghrgnInvalid = (HRGN)CreateEmptyRgnPublic();
           if ( ghrgnInvalid )
           {
-            v33 = v31 & v32;
+            v32 = v30 && v31;
           }
           else
           {
-            v33 = 0;
+            v32 = 0;
           }
           ghrgnGDC = (HRGN)CreateEmptyRgnPublic();
-          LOBYTE(v8) = v33 & (ghrgnGDC != 0LL);
+          LOBYTE(v8) = v32 && ghrgnGDC != 0LL;
           GreLockVisRgn();
-          v34 = 5LL;
+          v33 = 5LL;
           do
           {
             v8 = (CreateCacheDC(0LL, 0x802u, 0LL) != 0) & (unsigned __int8)v8;
-            --v34;
+            --v33;
           }
-          while ( v34 );
+          while ( v33 );
           GreUnlockVisRgn();
           if ( v8 )
           {
@@ -276,7 +275,7 @@ LABEL_48:
 LABEL_44:
   if ( ProfileUserName && qword_1C028D558 )
   {
-    qword_1C028D558(&v36);
+    qword_1C028D558(&v35);
   }
   return v8;
 }

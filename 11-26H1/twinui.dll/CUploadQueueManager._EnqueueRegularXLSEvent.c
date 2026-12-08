@@ -49,13 +49,13 @@ __int64 __fastcall CUploadQueueManager::_EnqueueRegularXLSEvent(RTL_SRWLOCK *a1,
     v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             v8,
             a2,
-            0xFFFFFFFFFFFFFFFFuLL);
+            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v10 >= 0 )
     {
       v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               v9 + 3,
               a3,
-              0xFFFFFFFFFFFFFFFFuLL);
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       if ( v10 >= 0 )
       {
         wil::AcquireSRWLockExclusive(v16, a1 + 15);

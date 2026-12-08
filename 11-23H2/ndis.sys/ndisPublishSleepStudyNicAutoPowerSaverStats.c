@@ -68,7 +68,7 @@ void __fastcall ndisPublishSleepStudyNicAutoPowerSaverStats(
           a2);
       }
       ndisPublishSleepStudyNapsCustomData(
-        (__int64)a1,
+        a1,
         a2,
         (__int64)&v20,
         (__int64)v19,
@@ -76,7 +76,7 @@ void __fastcall ndisPublishSleepStudyNicAutoPowerSaverStats(
         (__int64)&SelectiveSuspend[92],
         (char *)&v15);
       ndisPublishSleepStudyNapsOidCustomData(
-        (__int64)a1,
+        a1,
         a2,
         (__int64)&v20,
         (__int64)v16,
@@ -84,6 +84,6 @@ void __fastcall ndisPublishSleepStudyNicAutoPowerSaverStats(
         (__int64)&SelectiveSuspend[190],
         &v15);
     }
-    ndisPublishSleepStudyNicAutoPowerSaverCustomData((__int64)a1, a2, a3, v18, QuadPart, v8, v9, v10);
+    ndisPublishSleepStudyNicAutoPowerSaverCustomData(a1, a2, a3, v18, QuadPart, v8, v9, v10);
   }
 }

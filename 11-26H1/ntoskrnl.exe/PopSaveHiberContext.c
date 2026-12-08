@@ -72,7 +72,7 @@ __int64 __fastcall PopSaveHiberContext(ULONG_PTR BugCheckParameter3)
   unsigned int v34; // eax
   unsigned int v35; // ecx
   unsigned __int64 v36; // rax
-  _QWORD *v37; // r14
+  ULONG_PTR v37; // r14
   _QWORD *v38; // rbx
   _QWORD *v39; // rax
   struct _MDL *v40; // rdi
@@ -120,7 +120,7 @@ __int64 __fastcall PopSaveHiberContext(ULONG_PTR BugCheckParameter3)
   __int64 v83; // [rsp+80h] [rbp-29h]
   __int64 v84; // [rsp+88h] [rbp-21h]
   __int128 v85; // [rsp+90h] [rbp-19h] BYREF
-  void *v86; // [rsp+A0h] [rbp-9h]
+  void (__fastcall *v86)(void *, void *, ULONG_PTR, ULONG); // [rsp+A0h] [rbp-9h]
   __int128 v87; // [rsp+A8h] [rbp-1h] BYREF
   __int64 v88; // [rsp+B8h] [rbp+Fh]
   char v89; // [rsp+110h] [rbp+67h]
@@ -298,8 +298,8 @@ LABEL_27:
     }
   }
   *(_QWORD *)&v85 = v19;
-  *((_QWORD *)&v85 + 1) = &PopHiberNotificationDiscardMemoryCallback;
-  v86 = &PopHiberNotificationDiscardPhysicalMemoryCallback;
+  *((_QWORD *)&v85 + 1) = PopHiberNotificationDiscardMemoryCallback;
+  v86 = PopHiberNotificationDiscardPhysicalMemoryCallback;
   PopSstInvokeNotificationHandlers(0, (__int64)&v85);
   ++*(_DWORD *)v19;
   v24 = (RTL_BITMAP *)(BugCheckParameter3 + 64);
@@ -360,7 +360,7 @@ LABEL_27:
     KeBugCheckEx(0xA0u, 0xCuLL, v32, *(_QWORD *)(BugCheckParameter3 + 184), 0LL);
   }
   PopMarkComponentsBootPhase((unsigned int *)BugCheckParameter3);
-  v37 = (_QWORD *)(BugCheckParameter3 + 80);
+  v37 = BugCheckParameter3 + 80;
   v38 = *(_QWORD **)(BugCheckParameter3 + 80);
   if ( v38 != (_QWORD *)(BugCheckParameter3 + 80) )
   {
@@ -384,10 +384,10 @@ LABEL_27:
           v40 = (struct _MDL *)((char *)v40 + (ByteCount >> 12));
         }
         while ( (unsigned __int64)v40 < v41 );
-        v37 = (_QWORD *)(BugCheckParameter3 + 80);
+        v37 = BugCheckParameter3 + 80;
       }
     }
-    while ( v38 != v37 );
+    while ( v38 != (_QWORD *)v37 );
     v24 = (RTL_BITMAP *)(BugCheckParameter3 + 64);
   }
   PopResetRangeEnum((_QWORD *)BugCheckParameter3);

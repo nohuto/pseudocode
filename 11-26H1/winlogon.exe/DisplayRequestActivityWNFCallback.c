@@ -28,9 +28,9 @@ __int64 __fastcall DisplayRequestActivityWNFCallback(
     v7 = 0;
     v8 = 0;
   }
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v9 = "Active";
     if ( !v7 )
@@ -38,7 +38,7 @@ __int64 __fastcall DisplayRequestActivityWNFCallback(
       v9 = "Inactive";
     }
     WPP_SF_sl(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0xE3u,
       (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
       v9,

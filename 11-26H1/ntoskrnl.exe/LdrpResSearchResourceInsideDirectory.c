@@ -16,7 +16,7 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
         __int64 a2,
         ULONGLONG a3,
         ULONGLONG a4,
-        __int64 a5,
+        PIMAGE_NT_HEADERS a5,
         __int64 a6,
         const wchar_t **a7,
         int a8,
@@ -31,16 +31,16 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   const wchar_t **v17; // rcx
   int v18; // r10d
   int v19; // r8d
-  unsigned __int64 v20; // rbx
+  ULONGLONG v20; // rbx
   unsigned int *v21; // rsi
   int v22; // eax
   int v23; // r8d
   __int64 result; // rax
   __int64 v25; // r9
-  unsigned __int64 v26; // rcx
+  ULONGLONG v26; // rcx
   unsigned int *v27; // r15
   const wchar_t *v28; // r8
-  char *v29; // rcx
+  ULONGLONG v29; // rcx
   int v30; // eax
   unsigned int *v31; // rcx
   unsigned int *v32; // rdx
@@ -54,8 +54,8 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   int v40; // r10d
   unsigned __int64 v41; // rbx
   ULONGLONG v42; // rdi
-  __int16 v43; // ax
-  unsigned int v44; // r9d
+  unsigned __int16 Magic; // ax
+  unsigned int VirtualAddress; // r9d
   __int64 v45; // r15
   __int64 v46; // rax
   __int64 v47; // r9
@@ -77,7 +77,7 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   __int64 v63; // rcx
   ULONGLONG v64; // rax
   unsigned int SectionSize; // r12d
-  unsigned int v66; // ecx
+  unsigned int FileAlignment; // ecx
   unsigned __int64 v67; // rcx
   unsigned __int64 v68; // rdx
   unsigned __int64 v69; // rdx
@@ -89,13 +89,13 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   int v75; // [rsp+58h] [rbp-D0h]
   ULONG pulResult; // [rsp+5Ch] [rbp-CCh] BYREF
   int v77; // [rsp+60h] [rbp-C8h] BYREF
-  unsigned __int64 v78; // [rsp+68h] [rbp-C0h]
+  ULONGLONG v78; // [rsp+68h] [rbp-C0h]
   unsigned __int64 v79; // [rsp+70h] [rbp-B8h]
   __int16 v80; // [rsp+78h] [rbp-B0h]
   int v81; // [rsp+7Ch] [rbp-ACh]
   int v82; // [rsp+80h] [rbp-A8h]
-  unsigned __int64 v83; // [rsp+88h] [rbp-A0h]
-  const wchar_t *v84; // [rsp+90h] [rbp-98h]
+  ULONGLONG v83; // [rsp+88h] [rbp-A0h]
+  unsigned __int64 v84; // [rsp+90h] [rbp-98h]
   int v85; // [rsp+98h] [rbp-90h]
   unsigned int *v86; // [rsp+A0h] [rbp-88h]
   unsigned int *v87; // [rsp+A8h] [rbp-80h]
@@ -103,7 +103,7 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   unsigned int *v89; // [rsp+B8h] [rbp-70h]
   __int128 v90; // [rsp+C0h] [rbp-68h]
   int v91; // [rsp+D0h] [rbp-58h]
-  unsigned __int64 v92; // [rsp+D8h] [rbp-50h]
+  ULONGLONG v92; // [rsp+D8h] [rbp-50h]
   const wchar_t **v93; // [rsp+E0h] [rbp-48h]
   char v95; // [rsp+138h] [rbp+10h]
   __int64 v96; // [rsp+138h] [rbp+10h]
@@ -111,7 +111,7 @@ __int64 __fastcall LdrpResSearchResourceInsideDirectory(
   unsigned int ullSubtrahenda; // [rsp+148h] [rbp+20h]
   char ullSubtrahendb; // [rsp+148h] [rbp+20h]
   int v101; // [rsp+158h] [rbp+30h]
-  ULONGLONG v102; // [rsp+158h] [rbp+30h]
+  unsigned __int64 v102; // [rsp+158h] [rbp+30h]
 
   v15 = a1;
   v77 = 0;
@@ -181,38 +181,38 @@ LABEL_95:
       }
       if ( (v15 & 1) != 0 )
       {
-        v43 = *(_WORD *)(a5 + 24);
-        if ( v43 == 267 )
+        Magic = a5->OptionalHeader.Magic;
+        if ( Magic == 267 )
         {
-          v44 = *(_DWORD *)(a5 + 136);
+          VirtualAddress = a5->OptionalHeader.DataDirectory[0].VirtualAddress;
         }
-        else if ( v43 == 523 )
+        else if ( Magic == 523 )
         {
-          v44 = *(_DWORD *)(a5 + 152);
+          VirtualAddress = a5->OptionalHeader.DataDirectory[2].VirtualAddress;
         }
         else
         {
-          v44 = 0;
+          VirtualAddress = 0;
         }
-        if ( !v44 )
+        if ( !VirtualAddress )
         {
           v74 = 0LL;
           return 3221225609LL;
         }
-        v45 = v44;
+        v45 = VirtualAddress;
         if ( (a12 & 0x1000) != 0 )
         {
-          if ( v44 + v41 < v41 )
+          if ( VirtualAddress + v41 < v41 )
           {
             goto LABEL_23;
           }
-          pullResult = v44 + v41;
+          pullResult = VirtualAddress + v41;
           if ( RtlULongLongSub(pullResult, a4, &pullResult) < 0 )
           {
             return 3221225595LL;
           }
         }
-        v46 = LdrpSectionTableFromVirtualAddress(v41, a3, a5, 0LL, v44, v95, 0);
+        v46 = LdrpSectionTableFromVirtualAddress(v41, a3, (__int64)a5, 0LL, VirtualAddress, v95, 0);
         if ( !v46 )
         {
           goto LABEL_116;
@@ -224,13 +224,13 @@ LABEL_95:
         else
         {
           ullSubtrahenda = *(_DWORD *)(v46 + 12);
-          v48 = LdrpSectionTableFromVirtualAddress(v41, a3, a5, v47, *v21, v95, v47);
+          v48 = LdrpSectionTableFromVirtualAddress(v41, a3, (__int64)a5, v47, *v21, v95, v47);
           if ( !v48 )
           {
             goto LABEL_116;
           }
           v49 = *(unsigned int *)(v48 + 12);
-          v50 = LdrpSectionTableFromVirtualAddress(v41, a3, a5, v47, v49, v95, v47);
+          v50 = LdrpSectionTableFromVirtualAddress(v41, a3, (__int64)a5, v47, v49, v95, v47);
           v52 = v50;
           if ( v50 )
           {
@@ -291,7 +291,7 @@ LABEL_95:
         goto LABEL_100;
       }
       ullSubtrahendb = v60 == 0;
-      v63 = LdrpSectionTableFromVirtualAddress(v41, a3, a5, 0LL, v59, v95, v60 == 0);
+      v63 = LdrpSectionTableFromVirtualAddress(v41, a3, (__int64)a5, 0LL, v59, v95, v60 == 0);
       v96 = v63;
       if ( v63 )
       {
@@ -302,15 +302,15 @@ LABEL_95:
           SectionSize = LdrpGetSectionSize(v63, ullSubtrahendb);
           if ( (unsigned int)Feature_Servicing_LdrpResSearchResourceInsideDirectory_BoundCheck_Fix__private_IsEnabledDeviceUsageNoInline() )
           {
-            v66 = *(_DWORD *)(a5 + 60);
-            if ( !v66
-              || (v66 & 0x1FF) != 0
-              || ((v66 - 1) & v66) != 0
-              || (v66 - SectionSize % v66) % v66 + SectionSize < SectionSize )
+            FileAlignment = a5->OptionalHeader.FileAlignment;
+            if ( !FileAlignment
+              || (FileAlignment & 0x1FF) != 0
+              || ((FileAlignment - 1) & FileAlignment) != 0
+              || (FileAlignment - SectionSize % FileAlignment) % FileAlignment + SectionSize < SectionSize )
             {
               goto LABEL_100;
             }
-            SectionSize += (v66 - SectionSize % v66) % v66;
+            SectionSize += (FileAlignment - SectionSize % FileAlignment) % FileAlignment;
           }
           v67 = *(unsigned int *)(v96 + 12);
           v68 = v67 + SectionSize;
@@ -400,7 +400,7 @@ LABEL_171:
     return 0LL;
   }
   v79 = (unsigned __int64)*v17;
-  v84 = (const wchar_t *)v79;
+  v84 = v79;
   if ( !v23 && a8 == 3 )
   {
     v83 = v20;
@@ -416,7 +416,7 @@ LABEL_171:
     if ( (~(_BYTE)v18 & 4) != 0 )
     {
       v79 = a9[2];
-      v84 = (const wchar_t *)v79;
+      v84 = v79;
     }
   }
   if ( (a12 & 0x1000) != 0 )
@@ -476,13 +476,13 @@ LABEL_171:
       {
         return 3221225595LL;
       }
-      v29 = (char *)v27 + pulResult;
-      if ( v29 < (char *)v27 )
+      v29 = (ULONGLONG)v27 + pulResult;
+      if ( v29 < (unsigned __int64)v27 )
       {
         goto LABEL_23;
       }
       pullResult = (ULONGLONG)v27 + pulResult;
-      if ( (unsigned __int64)v29 > a3 + (v15 & 0xFFFFFFFFFFFFFFFCuLL) )
+      if ( v29 > a3 + (v15 & 0xFFFFFFFFFFFFFFFCuLL) )
       {
         return 3221225595LL;
       }
@@ -522,7 +522,7 @@ LABEL_46:
     }
     v74 = (__int64)v21;
     v16 = *v27;
-    v84 = (const wchar_t *)*v27;
+    v84 = *v27;
     goto LABEL_95;
   }
 LABEL_52:
@@ -562,7 +562,7 @@ LABEL_86:
           {
             v28 = (const wchar_t *)a9[4 * (unsigned __int16)v39 + 2];
             v79 = (unsigned __int64)v28;
-            v84 = v28;
+            v84 = (unsigned __int64)v28;
             v27 = (unsigned int *)v90;
             v30 = v75;
             goto LABEL_52;
@@ -646,8 +646,8 @@ LABEL_85:
     {
       v31 = v86 + 2;
       v87 = v86 + 2;
-      v33 = (int)v84;
-      v34 = (int)v84;
+      v33 = v84;
+      v34 = v84;
       v32 = v89;
     }
     else
@@ -656,8 +656,8 @@ LABEL_85:
       v89 = v86 - 2;
       if ( ullSubtrahend )
       {
-        v33 = (int)v84;
-        v34 = (int)v84;
+        v33 = v84;
+        v34 = v84;
       }
       else
       {

@@ -38,7 +38,7 @@ NTSTATUS __fastcall ObGetSiloRootDirectoryPath(PEJOB Job, PUNICODE_STRING Destin
     }
     ReturnedSiloContext[0] = (PVOID)1441792;
     ReturnedSiloContext[1] = &v11;
-    SiloIdentifier = PsGetSiloIdentifier((__int64)Job);
+    SiloIdentifier = PsGetSiloIdentifier(Job);
     result = RtlIntegerToUnicodeString(SiloIdentifier, 0xAu, (PUNICODE_STRING)ReturnedSiloContext);
     if ( result >= 0 )
     {

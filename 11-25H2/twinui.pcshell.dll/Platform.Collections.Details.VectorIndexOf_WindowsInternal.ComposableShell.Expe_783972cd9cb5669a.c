@@ -24,7 +24,7 @@ bool __fastcall Platform::Collections::Details::VectorIndexOf<WindowsInternal::C
   bool v9; // bl
   CWin32ApplicationView *v11; // [rsp+50h] [rbp+8h]
 
-  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(a2);
+  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((struct IUnknown *)a2);
   v6 = *a1;
   v7 = a1[1];
   while ( v6 != v7 )

@@ -35,12 +35,12 @@
  *     <none>
  */
 
-KPROCESSOR_MODE __fastcall NtfsEffectiveMode(__int64 a1)
+KPROCESSOR_MODE __fastcall NtfsEffectiveMode(PIRP a1)
 {
-  char *v1; // rdx
-  char v2; // al
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  UCHAR MajorFunction; // al
   KPROCESSOR_MODE result; // al
-  int v4; // r8d
+  ULONG Options; // r8d
   unsigned __int64 v5; // rax
   __int64 v6; // r9
 
@@ -48,46 +48,48 @@ KPROCESSOR_MODE __fastcall NtfsEffectiveMode(__int64 a1)
   {
     return ExGetPreviousMode();
   }
-  v1 = *(char **)(a1 + 184);
-  v2 = *v1;
-  if ( !*v1 )
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
+  MajorFunction = CurrentStackLocation->MajorFunction;
+  if ( !CurrentStackLocation->MajorFunction )
   {
-    if ( (v1[2] & 1) == 0 )
+    if ( (CurrentStackLocation->Flags & 1) == 0 )
     {
-      return *(_BYTE *)(a1 + 64);
+      return a1->RequestorMode;
     }
     return 1;
   }
-  if ( v2 == 13 )
+  if ( MajorFunction == 13 )
   {
-    return *(_BYTE *)(a1 + 64) || v1[1] != 4;
+    return a1->RequestorMode || CurrentStackLocation->MinorFunction != 4;
   }
-  if ( v2 != 6 )
+  if ( MajorFunction != 6 )
   {
-    if ( v2 != 5 || *((_DWORD *)v1 + 4) != 71 || (v1[2] & 1) == 0 )
+    if ( MajorFunction != 5
+      || CurrentStackLocation->Parameters.Create.Options != 71
+      || (CurrentStackLocation->Flags & 1) == 0 )
     {
-      return *(_BYTE *)(a1 + 64);
+      return a1->RequestorMode;
     }
     return 1;
   }
-  v4 = *((_DWORD *)v1 + 4);
-  v5 = (unsigned int)(v4 - 10);
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  v5 = Options - 10;
   if ( (unsigned int)v5 <= 0x3E )
   {
     v6 = 0x4080000000000003LL;
     if ( _bittest64(&v6, v5) )
     {
-      return (v1[2] & 1) == 0;
+      return (CurrentStackLocation->Flags & 1) == 0;
     }
   }
-  if ( v4 != 71 )
+  if ( Options != 71 )
   {
-    return *(_BYTE *)(a1 + 64);
+    return a1->RequestorMode;
   }
   result = 1;
-  if ( (v1[2] & 1) == 0 )
+  if ( (CurrentStackLocation->Flags & 1) == 0 )
   {
-    return *(_BYTE *)(a1 + 64);
+    return a1->RequestorMode;
   }
   return result;
 }

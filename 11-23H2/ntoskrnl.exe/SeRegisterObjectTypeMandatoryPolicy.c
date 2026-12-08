@@ -84,7 +84,7 @@ LABEL_14:
   v13 = _InterlockedExchangeAdd64((volatile signed __int64 *)&SepMandatoryObjectTypePolicyLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v13 & 2) != 0 && (v13 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&SepMandatoryObjectTypePolicyLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&SepMandatoryObjectTypePolicyLock);
   }
   KeAbPostRelease((ULONG_PTR)&SepMandatoryObjectTypePolicyLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

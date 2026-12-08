@@ -29,10 +29,10 @@
  *     RtlRbRemoveNode
  */
 
-__int64 __fastcall KiAbEntryRemoveFromTree(char *a1, __int64 a2)
+__int64 __fastcall KiAbEntryRemoveFromTree(_KLOCK_ENTRY *a1, __int64 a2)
 {
-  __int64 v2; // rbx
-  char v4; // cl
+  _KLOCK_ENTRY_LOCK_STATE v2; // rbx
+  signed __int8 StaticByte; // cl
   unsigned __int64 v5; // rbx
   __int64 v6; // rax
   LONG *v7; // rsi
@@ -46,18 +46,18 @@ __int64 __fastcall KiAbEntryRemoveFromTree(char *a1, __int64 a2)
   int v15; // ecx
   unsigned __int64 v16; // rax
   unsigned __int64 v17; // rax
-  char *v18; // rsi
+  _KLOCK_ENTRY *v18; // rsi
   _QWORD *v19; // rdx
-  _RTL_RB_TREE *v20; // rcx
+  _RTL_RB_TREE *p_WaiterTree; // rcx
   __int64 Next; // rax
   bool v22; // zf
   unsigned __int8 Lock; // dl
   __int64 result; // rax
   __int64 v25; // r8
-  _RTL_RB_TREE *v26; // rcx
+  _RTL_RB_TREE *p_OwnerTree; // rcx
   unsigned __int64 Root; // rbx
   __int64 v28; // rdi
-  char *v29; // rdx
+  char *p_TreeNode; // rdx
   __int64 v30; // rcx
   char **v31; // rax
   _QWORD *v32; // rdx
@@ -74,17 +74,16 @@ __int64 __fastcall KiAbEntryRemoveFromTree(char *a1, __int64 a2)
   __int64 retaddr; // [rsp+88h] [rbp+38h]
   PEX_SPIN_LOCK SpinLock; // [rsp+98h] [rbp+48h]
 
-  v2 = *(_QWORD *)a1;
-  v4 = a1[8];
+  v2.0 = ($A1A49EE4C6E599293708B9EDC35F5B5E)a1->LockState;
+  StaticByte = a1->StaticByte;
   v42 = 0LL;
-  v5 = v2 & 0x7FFFFFFFFFFFFFFCLL;
+  v5 = *(_QWORD *)&v2.0 & 0x7FFFFFFFFFFFFFFCLL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   v41 = 0LL;
-  if ( v4 < 0 )
+  if ( StaticByte < 0 )
   {
-    v25 = *(_QWORD *)(*(_QWORD *)&a1[-88 * (v4 & 0x3F) - 16] + 544LL);
-    a2 = (unsigned int)(v5 >> 4) % *(_DWORD *)(v25 + 96);
-    v8 = *(_QWORD *)(v25 + 88) + 24 * a2;
+    v25 = *(_QWORD *)(a1[-(StaticByte & 0x3F) - 1].EntryLock + 544);
+    v8 = *(_QWORD *)(v25 + 88) + 24LL * ((unsigned int)(v5 >> 4) % *(_DWORD *)(v25 + 96));
     v7 = (LONG *)(v8 + 16);
   }
   else
@@ -100,15 +99,14 @@ __int64 __fastcall KiAbEntryRemoveFromTree(char *a1, __int64 a2)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  v10 = a1[11] & 1;
-  if ( (a1[11] & 1) != 0 )
+  v10 = a1->CrossThreadFlags & 1;
+  if ( (a1->CrossThreadFlags & 1) != 0 )
   {
     goto LABEL_77;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 && !PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 && !PopHibernateInProgress )
   {
-    LOBYTE(a2) = -1;
-    ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v7, a2);
+    ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v7, 0xFFu);
     goto LABEL_11;
   }
   _m_prefetchw(v7);
@@ -123,8 +121,7 @@ __int64 __fastcall KiAbEntryRemoveFromTree(char *a1, __int64 a2)
     }
   }
   while ( v11 >= 0 );
-  LOBYTE(a2) = -1;
-  ExpWaitForSpinLockSharedAndAcquire(v7, a2);
+  ExpWaitForSpinLockSharedAndAcquire(v7, 0xFFu);
   while ( 1 )
   {
 LABEL_11:
@@ -167,10 +164,10 @@ LABEL_98:
       v14 = v17;
     }
 LABEL_19:
-    v18 = (char *)(v14 - 16);
+    v18 = (_KLOCK_ENTRY *)(v14 - 16);
     LockHandle.LockQueue.Next = 0LL;
     LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)(v14 - 16 + 72);
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v19 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v14 - 16 + 72), (__int64)&LockHandle);
       if ( v19 )
@@ -188,15 +185,15 @@ LABEL_19:
     }
     if ( v10 )
     {
-      v20 = (_RTL_RB_TREE *)(v18 + 56);
-      if ( (*((_QWORD *)v18 + 7) || (v20 = (_RTL_RB_TREE *)(v18 + 40), *((_QWORD *)v18 + 5))) && v20 )
+      p_WaiterTree = &v18->WaiterTree;
+      if ( (v18->WaiterTree.Root || (p_WaiterTree = &v18->OwnerTree, v18->OwnerTree.Root)) && p_WaiterTree )
       {
-        Root = (unsigned __int64)v20->Root;
-        v28 = (__int64)&v20->Root[-1].Children[1];
-        RtlRbRemoveNode(v20, v20->Root);
-        v29 = v18 + 16;
-        *(_OWORD *)Root = *((_OWORD *)v18 + 1);
-        *(_QWORD *)(Root + 16) = *((_QWORD *)v18 + 4);
+        Root = (unsigned __int64)p_WaiterTree->Root;
+        v28 = (__int64)&p_WaiterTree->Root[-1].Children[1];
+        RtlRbRemoveNode(p_WaiterTree, p_WaiterTree->Root);
+        p_TreeNode = (char *)&v18->TreeNode;
+        *($B34E922DAC1C9835DEAE8F94C67461AF *)Root = v18->TreeNode.0;
+        *(_QWORD *)(Root + 16) = v18->TreeNode.ParentValue;
         if ( *(_QWORD *)Root )
         {
           *(_QWORD *)(*(_QWORD *)Root + 16LL) = Root | *(_DWORD *)(*(_QWORD *)Root + 16LL) & 3;
@@ -219,7 +216,7 @@ LABEL_19:
           {
             v39 = *(_QWORD *)(v8 + 8);
           }
-          if ( (char *)v39 == v29 )
+          if ( (char *)v39 == p_TreeNode )
           {
             if ( (v38 & 1) != 0 )
             {
@@ -240,7 +237,7 @@ LABEL_19:
         v31 = (char **)(*(_QWORD *)(Root + 16) & 0xFFFFFFFFFFFFFFFCuLL);
         if ( v31 )
         {
-          if ( *v31 == v29 )
+          if ( *v31 == p_TreeNode )
           {
             *v31 = (char *)Root;
           }
@@ -259,7 +256,7 @@ LABEL_19:
         }
         *((_QWORD *)&v41 + 1) = v28 + 72;
         *(_QWORD *)&v41 = 0LL;
-        if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
         {
           v32 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v28 + 72), (__int64)&v41);
           if ( v32 )
@@ -271,7 +268,7 @@ LABEL_19:
         {
           KiAcquireQueuedSpinLockInstrumented((__int64)&v41, (volatile __int64 *)(v28 + 72));
         }
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           *SpinLock = 0;
         }
@@ -279,24 +276,24 @@ LABEL_19:
         {
           ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(SpinLock, retaddr);
         }
-        *(_OWORD *)(v28 + 40) = *(_OWORD *)(v18 + 40);
-        *(_OWORD *)(v28 + 56) = *(_OWORD *)(v18 + 56);
-        *(_BYTE *)(v28 + 84) = v18[84];
-        v33 = *(_DWORD *)(v28 + 84) ^ (*((_DWORD *)v18 + 21) ^ *(_DWORD *)(v28 + 84)) & 0x7F00;
+        *($B27B6256FDCEA5BC64F9D3E7A2DA6528 *)(v28 + 40) = v18->40;
+        *(_RTL_RB_TREE *)(v28 + 56) = v18->WaiterTree;
+        *(_BYTE *)(v28 + 84) = *((_BYTE *)&v18->BoostBitmap.2 + 4);
+        v33 = *(_DWORD *)(v28 + 84) ^ (v18->BoostBitmap.WaiterCounts ^ *(_DWORD *)(v28 + 84)) & 0x7F00;
         *(_DWORD *)(v28 + 84) = v33;
-        if ( (v18[11] & 2) != 0 )
+        if ( (v18->CrossThreadFlags & 2) != 0 )
         {
           *(_BYTE *)(v28 + 84) = v33 - 1;
-          v18[11] &= ~2u;
+          v18->CrossThreadFlags &= ~2u;
         }
-        if ( (v18[11] & 4) != 0 )
+        if ( (v18->CrossThreadFlags & 4) != 0 )
         {
           *(_DWORD *)(v28 + 84) ^= ((unsigned __int16)*(_DWORD *)(v28 + 84) ^ (unsigned __int16)(((unsigned __int16)(*(_DWORD *)(v28 + 84) >> 8)
                                                                                                 - 1) << 8)) & 0x7F00;
-          v18[11] &= ~4u;
+          v18->CrossThreadFlags &= ~4u;
         }
         *(_BYTE *)(v28 + 11) |= 1u;
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           _m_prefetchw(&v41);
           v34 = v41;
@@ -326,7 +323,7 @@ LABEL_19:
       else
       {
         RtlRbRemoveNode((PRTL_RB_TREE)v8, (PRTL_BALANCED_NODE)v14);
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           *SpinLock = 0;
         }
@@ -334,22 +331,21 @@ LABEL_19:
         {
           ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(SpinLock, retaddr);
         }
-        if ( (v18[11] & 2) != 0 )
+        if ( (v18->CrossThreadFlags & 2) != 0 )
         {
-          --v18[84];
-          v18[11] &= ~2u;
+          --*((_BYTE *)&v18->BoostBitmap.2 + 4);
+          v18->CrossThreadFlags &= ~2u;
         }
-        if ( (v18[11] & 4) != 0 )
+        if ( (v18->CrossThreadFlags & 4) != 0 )
         {
-          *((_DWORD *)v18 + 21) ^= ((unsigned __int16)*((_DWORD *)v18 + 21) ^ (unsigned __int16)(((unsigned __int16)(*((_DWORD *)v18 + 21) >> 8)
-                                                                                                - 1) << 8)) & 0x7F00;
-          v18[11] &= ~4u;
+          v18->BoostBitmap.WaiterCounts ^= ((unsigned __int16)v18->BoostBitmap.WaiterCounts ^ (unsigned __int16)(((unsigned __int16)(v18->BoostBitmap.WaiterCounts >> 8) - 1) << 8)) & 0x7F00;
+          v18->CrossThreadFlags &= ~4u;
         }
       }
 LABEL_32:
-      v18[7] &= ~0x80u;
-      v18[11] &= ~1u;
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 )
+      v18->InTreeByte &= ~0x80u;
+      v18->CrossThreadFlags &= ~1u;
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 )
       {
         goto LABEL_33;
       }
@@ -360,7 +356,7 @@ LABEL_32:
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
     v10 = 1;
 LABEL_77:
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v36 = 0;
       if ( _interlockedbittestandset(v7, 0x1Fu) )
@@ -392,7 +388,7 @@ LABEL_77:
   }
   if ( v10 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *SpinLock = 0;
     }
@@ -401,7 +397,7 @@ LABEL_77:
       ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(SpinLock, retaddr);
     }
   }
-  else if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  else if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd(SpinLock, 0xBFFFFFFF);
     _InterlockedDecrement(SpinLock);
@@ -410,28 +406,27 @@ LABEL_77:
   {
     ExpReleaseSpinLockSharedFromDpcLevelInstrumented(SpinLock, retaddr);
   }
-  a1[7] &= ~0x80u;
-  if ( a1[9] )
+  a1->InTreeByte &= ~0x80u;
+  if ( a1->WaitingByte )
   {
-    v26 = (_RTL_RB_TREE *)(v18 + 56);
-    if ( (a1[11] & 2) != 0 )
+    p_OwnerTree = &v18->WaiterTree;
+    if ( (a1->CrossThreadFlags & 2) != 0 )
     {
-      --v18[84];
-      a1[11] &= ~2u;
+      --*((_BYTE *)&v18->BoostBitmap.2 + 4);
+      a1->CrossThreadFlags &= ~2u;
     }
-    if ( (a1[11] & 4) != 0 )
+    if ( (a1->CrossThreadFlags & 4) != 0 )
     {
-      *((_DWORD *)v18 + 21) ^= ((unsigned __int16)*((_DWORD *)v18 + 21) ^ (unsigned __int16)(((unsigned __int16)(*((_DWORD *)v18 + 21) >> 8)
-                                                                                            - 1) << 8)) & 0x7F00;
-      a1[11] &= ~4u;
+      v18->BoostBitmap.WaiterCounts ^= ((unsigned __int16)v18->BoostBitmap.WaiterCounts ^ (unsigned __int16)(((unsigned __int16)(v18->BoostBitmap.WaiterCounts >> 8) - 1) << 8)) & 0x7F00;
+      a1->CrossThreadFlags &= ~4u;
     }
   }
   else
   {
-    v26 = (_RTL_RB_TREE *)(v18 + 40);
+    p_OwnerTree = &v18->OwnerTree;
   }
-  RtlRbRemoveNode(v26, (PRTL_BALANCED_NODE)(a1 + 16));
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 )
+  RtlRbRemoveNode(p_OwnerTree, &a1->TreeNode);
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 )
   {
     goto LABEL_33;
   }
@@ -465,7 +460,9 @@ LABEL_33:
     KeWakeAddressAll(Next + 8);
   }
 LABEL_40:
-  _InterlockedDecrement8((volatile signed __int8 *)(*(_QWORD *)&a1[-88 * (a1[8] & 0x3F) - 16] - (a1[9] != 0) + 793LL));
+  _InterlockedDecrement8((volatile signed __int8 *)(a1[-(a1->StaticByte & 0x3F) - 1].EntryLock
+                                                  - (a1->WaitingByte != 0)
+                                                  + 793));
   if ( KiIrqlFlags )
   {
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

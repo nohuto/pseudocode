@@ -29,7 +29,7 @@ __int64 __fastcall HotswapBaseRustBinary(PCWSTR SourceString)
   memset(&DestinationString, 0, 48);
   RtlInitUnicodeString(&DestinationString.DriverName, SourceString);
   v4 = ZwSetSystemInformation(SystemLoadGdiDriverInSystemSpace, &DestinationString, 0x30uLL);
-  LOGGED_NTSTATUS::LOGGED_NTSTATUS((int *)&PrivilegeValue, v4, 2);
+  LOGGED_NTSTATUS::LOGGED_NTSTATUS(&PrivilegeValue, v4, 2);
   result = PrivilegeValue.LowPart;
   DestinationString.DriverName = 0LL;
   if ( (PrivilegeValue.LowPart & 0x80000000) == 0 )

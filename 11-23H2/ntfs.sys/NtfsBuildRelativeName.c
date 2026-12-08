@@ -62,7 +62,7 @@ __int64 __fastcall NtfsBuildRelativeName(_LIST_ENTRY *a1, _QWORD *a2, __int64 a3
   __int64 *v53; // [rsp+98h] [rbp-40h]
   char v54; // [rsp+F8h] [rbp+20h]
   char v55; // [rsp+100h] [rbp+28h]
-  PVOID v56; // [rsp+100h] [rbp+28h]
+  __int64 v56; // [rsp+100h] [rbp+28h]
 
   v53 = &v36;
   v9 = 0;
@@ -314,7 +314,7 @@ LABEL_28:
           {
 LABEL_25:
             PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v23, 'sFtN');
-            v56 = PoolWithTag;
+            v56 = (__int64)PoolWithTag;
             if ( *(_WORD *)(a5 + 8) )
             {
               memmove(PoolWithTag, *(const void **)(a5 + 16), *(unsigned __int16 *)(a5 + 8));

@@ -151,7 +151,7 @@ __int64 __fastcall DXGADAPTER::SubmitPresentHistoryTokenFromVm(
   unsigned int v103; // [rsp+184h] [rbp-2E4h]
   PVOID Object; // [rsp+188h] [rbp-2E0h] BYREF
   __int64 v105; // [rsp+190h] [rbp-2D8h]
-  _BYTE v106[16]; // [rsp+198h] [rbp-2D0h] BYREF
+  char v106[16]; // [rsp+198h] [rbp-2D0h] BYREF
   char v107[8]; // [rsp+1A8h] [rbp-2C0h] BYREF
   char *v108; // [rsp+1B0h] [rbp-2B8h]
   int v109; // [rsp+1B8h] [rbp-2B0h]
@@ -164,14 +164,14 @@ __int64 __fastcall DXGADAPTER::SubmitPresentHistoryTokenFromVm(
   ADAPTER_RENDER *v116; // [rsp+208h] [rbp-260h]
   unsigned __int64 *v117[2]; // [rsp+210h] [rbp-258h] BYREF
   int v118; // [rsp+220h] [rbp-248h]
-  _BYTE v119[24]; // [rsp+228h] [rbp-240h] BYREF
+  char v119[24]; // [rsp+228h] [rbp-240h] BYREF
   char v120[8]; // [rsp+240h] [rbp-228h] BYREF
   _BYTE v121[64]; // [rsp+248h] [rbp-220h] BYREF
   _BYTE v122[88]; // [rsp+288h] [rbp-1E0h] BYREF
   _KAPC_STATE ApcState; // [rsp+2E0h] [rbp-188h] BYREF
   char v124; // [rsp+310h] [rbp-158h]
   _BYTE v126[64]; // [rsp+320h] [rbp-148h] BYREF
-  _BYTE v127[64]; // [rsp+360h] [rbp-108h] BYREF
+  char v127[64]; // [rsp+360h] [rbp-108h] BYREF
   char v128[64]; // [rsp+3A0h] [rbp-C8h] BYREF
   _DWORD v129[16]; // [rsp+3E0h] [rbp-88h] BYREF
 

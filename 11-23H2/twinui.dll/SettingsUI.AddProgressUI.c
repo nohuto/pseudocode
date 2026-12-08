@@ -22,7 +22,7 @@ __int64 __fastcall SettingsUI::AddProgressUI(SettingsUI *this, const unsigned __
     memset(v8, 0, 24);
     v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
            (__int64)v8,
-           &_ImageBase,
+           (HINSTANCE)&_ImageBase,
            5625LL,
            a2);
     if ( v6 >= 0 )

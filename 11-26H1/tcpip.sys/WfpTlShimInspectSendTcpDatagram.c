@@ -45,7 +45,7 @@ __int64 __fastcall WfpTlShimInspectSendTcpDatagram(
   int v11; // r15d
   bool v12; // r12
   int ProfileIdFromInterface; // eax
-  unsigned __int16 v14; // r12
+  __int16 v14; // r12
   KIRQL v15; // di
   char v16; // bl
   __int64 v17; // rcx
@@ -60,7 +60,7 @@ __int64 __fastcall WfpTlShimInspectSendTcpDatagram(
   __int64 v26; // rcx
   signed __int64 v27; // rax
   _DWORD *v28; // rax
-  struct $::$38AB66A4EA7C49F20D686D738A108FEA::$013671E5920392F7B68C675C97F9F7D8 *v29; // rbx
+  __int64 v29; // rbx
   struct $::$38AB66A4EA7C49F20D686D738A108FEA::$013671E5920392F7B68C675C97F9F7D8 v30; // ebx
   const IN6_ADDR *v31; // r15
   SCOPE_LEVEL v32; // edx
@@ -85,7 +85,7 @@ __int64 __fastcall WfpTlShimInspectSendTcpDatagram(
   int v52; // [rsp+20h] [rbp-E0h]
   _WORD *v53; // [rsp+28h] [rbp-D8h]
   char v54; // [rsp+50h] [rbp-B0h]
-  unsigned int v55; // [rsp+60h] [rbp-A0h]
+  int v55; // [rsp+60h] [rbp-A0h]
   int v56; // [rsp+60h] [rbp-A0h]
   char v58; // [rsp+66h] [rbp-9Ah]
   KIRQL v59; // [rsp+67h] [rbp-99h]
@@ -207,19 +207,7 @@ LABEL_10:
         {
           v54 = v12;
           v14 = a3;
-          if ( !TlShimDirectClassify(
-                  (__int64)SpinLock,
-                  v7,
-                  v46,
-                  6,
-                  a3,
-                  v62,
-                  0LL,
-                  (__int64)a5,
-                  a6,
-                  0,
-                  v54,
-                  (int *)&ScopeId) )
+          if ( !TlShimDirectClassify((__int64)SpinLock, v7, v46, 6, a3, v62, 0LL, (__int64)a5, a6, 0, v54, &ScopeId) )
           {
             TlShimPurgeLayerCache((__int64)SpinLock, v46);
             TlShimReleaseLayerCache((__int64)&v70);
@@ -308,10 +296,10 @@ LABEL_16:
                   *((_QWORD *)v20 + 4) = v28;
                   KfdAleReleaseFlowHandleForFlow((__int64)SpinLock);
                 }
-                v29 = (struct $::$38AB66A4EA7C49F20D686D738A108FEA::$013671E5920392F7B68C675C97F9F7D8 *)a5[7];
+                v29 = a5[7];
                 if ( v29 )
                 {
-                  v30 = v29[2];
+                  v30 = *(struct $::$38AB66A4EA7C49F20D686D738A108FEA::$013671E5920392F7B68C675C97F9F7D8 *)(v29 + 8);
                   ScopeId.0 = v30;
                   if ( !*(_DWORD *)&v30 )
                   {

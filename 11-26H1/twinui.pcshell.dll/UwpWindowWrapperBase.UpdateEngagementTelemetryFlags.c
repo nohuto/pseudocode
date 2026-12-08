@@ -30,7 +30,7 @@ __int64 __fastcall UwpWindowWrapperBase::UpdateEngagementTelemetryFlags(
     if ( a2 )
     {
       v3 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-             v8,
+             (HSTRING_HEADER *)v8,
              (__int64)this - 16,
              (__int64)&v11,
              (__int64)&v12);

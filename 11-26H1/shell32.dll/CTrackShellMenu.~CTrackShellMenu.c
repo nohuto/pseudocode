@@ -21,6 +21,6 @@ void __fastcall CTrackShellMenu::~CTrackShellMenu(CTrackShellMenu *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
 }

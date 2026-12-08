@@ -39,7 +39,7 @@ __int64 __fastcall MulStrokePath(
   struct _DISPSURF *v23; // [rsp+D8h] [rbp-28h]
   SURFOBJ *v24; // [rsp+E0h] [rbp-20h]
   CLIPOBJ *v25; // [rsp+E8h] [rbp-18h]
-  int *v26; // [rsp+F0h] [rbp-10h]
+  struct _POINTL *v26; // [rsp+F0h] [rbp-10h]
   _BYTE v27[88]; // [rsp+100h] [rbp+0h] BYREF
   SURFOBJ *pso; // [rsp+158h] [rbp+58h]
   struct _RECTFX prectfx; // [rsp+170h] [rbp+70h] BYREF

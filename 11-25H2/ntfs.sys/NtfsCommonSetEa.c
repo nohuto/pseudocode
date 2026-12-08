@@ -87,7 +87,7 @@ __int64 __fastcall NtfsCommonSetEa(__int64 a1, PIRP Irp)
   memset(v42, 0, 0x58uLL);
   CurrentStackLocation = v4->Tail.Overlay.CurrentStackLocation;
   v41 = CurrentStackLocation;
-  v7 = NtfsDecodeFileObject(a1, (__int64)CurrentStackLocation->FileObject, &v37, v30, &v44, &v38, 1);
+  v7 = NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, &v37, v30, &v44, &v38, 1);
   v4->IoStatus.Information = 0LL;
   v4->IoStatus.Status = 0;
   if ( v38 && (*(_DWORD *)(v38 + 4) & 2) != 0 && (unsigned int)(v7 - 2) <= 1 )
@@ -202,7 +202,7 @@ LABEL_94:
       v29 = STATUS_FILE_DELETED;
       goto LABEL_94;
     }
-    v15 = (_FILE_FULL_EA_INFORMATION *)NtfsMapUserBuffer((__int64)Irp, 16);
+    v15 = (_FILE_FULL_EA_INFORMATION *)NtfsMapUserBuffer(Irp, 16);
     v39 = v15;
     if ( (_DWORD)Length && Irp->RequestorMode )
     {

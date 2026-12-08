@@ -17,7 +17,7 @@ __int64 __fastcall CVisual::CollectOcclusion(CVisual *this, struct COcclusionCon
 {
   CBrush *v5; // rcx
   const struct D2D_SIZE_F *v6; // r8
-  __int64 (__fastcall *v7)(CPrimitiveGroup *__hidden, struct COcclusionContext *, const struct D2D_SIZE_F *); // rax
+  __int64 (__fastcall *v7)(CPrimitiveGroup *, struct COcclusionContext *, const struct D2D_SIZE_F *); // rax
   signed __int32 v9; // eax
   unsigned __int32 v10; // ebx
   __int128 v11; // [rsp+30h] [rbp-28h] BYREF
@@ -28,7 +28,7 @@ __int64 __fastcall CVisual::CollectOcclusion(CVisual *this, struct COcclusionCon
     return 0LL;
   }
   v6 = (const struct D2D_SIZE_F *)((char *)this + 144);
-  v7 = *(__int64 (__fastcall **)(CPrimitiveGroup *__hidden, struct COcclusionContext *, const struct D2D_SIZE_F *))(*(_QWORD *)v5 + 192LL);
+  v7 = *(__int64 (__fastcall **)(CPrimitiveGroup *, struct COcclusionContext *, const struct D2D_SIZE_F *))(*(_QWORD *)v5 + 192LL);
   if ( v7 == CPrimitiveGroup::AddOcclusionInformation )
   {
     v11 = 0LL;

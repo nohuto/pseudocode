@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSearchSuggestions
   __int64 v5; // rbx
   __int64 v6; // rdx
   char v7; // r8
-  _DWORD *v8; // rcx
+  struct _GUID *v8; // rcx
   _DWORD *v9; // rcx
   void *v11; // [rsp+30h] [rbp+8h] BYREF
 

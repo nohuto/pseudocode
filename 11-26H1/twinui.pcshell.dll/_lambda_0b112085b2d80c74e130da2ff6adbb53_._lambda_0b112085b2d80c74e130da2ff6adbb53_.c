@@ -16,7 +16,7 @@ _QWORD *__fastcall lambda_0b112085b2d80c74e130da2ff6adbb53_::_lambda_0b112085b2d
 {
   *a1 = a2;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    a1 + 1,
+    (HSTRING_HEADER *)(a1 + 1),
     a3);
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
     a1 + 2,

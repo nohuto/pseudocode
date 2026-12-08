@@ -23,7 +23,7 @@ __int64 __fastcall RaUnitScsiMiniportIoctl(__int64 a1, _IRP *a2)
   v7 = 0;
   v10 = 0;
   v9 = 0;
-  SrbIoctlFromIrp = RaidGetSrbIoctlFromIrp((__int64)a2, &v8, &v7, &v10, 1);
+  SrbIoctlFromIrp = RaidGetSrbIoctlFromIrp(a2, &v8, &v7, &v10, 1);
   if ( SrbIoctlFromIrp < 0 )
   {
     return RaidCompleteRequestEx(a2, 0, SrbIoctlFromIrp);

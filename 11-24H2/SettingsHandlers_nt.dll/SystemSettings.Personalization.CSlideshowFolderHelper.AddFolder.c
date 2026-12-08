@@ -107,7 +107,10 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::AddF
   else
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v63);
-    Folders = SystemSettings::Personalization::CSlideshowFolderHelper::GetFolders(this);
+    Folders = SystemSettings::Personalization::CSlideshowFolderHelper::GetFolders(
+                (volatile signed __int64 **)this,
+                (struct SystemSettings::Personalization::ISlideshowSingleton *)a3,
+                (__int64 *)&v63);
   }
   v54 = 0;
   v57 = 0;
@@ -445,7 +448,7 @@ LABEL_100:
             SystemSettings::Personalization::CSlideshowFolderHelper::_LogSourceDirectoryCollectionInformation(this);
             goto LABEL_103;
           }
-          SystemSettings::Personalization::CSlideshowFolderHelper::SetErrorMessageCode((__int64)this, 1, (__int64)a3);
+          SystemSettings::Personalization::CSlideshowFolderHelper::SetErrorMessageCode((__int64)this, 1, a3);
           goto LABEL_100;
         }
         while ( v47 < (unsigned int)v58 )

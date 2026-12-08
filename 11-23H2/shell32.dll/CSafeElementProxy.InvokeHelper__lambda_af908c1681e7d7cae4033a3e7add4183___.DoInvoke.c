@@ -17,11 +17,11 @@ int __fastcall CSafeElementProxy::InvokeHelper__lambda_af908c1681e7d7cae4033a3e7
   __int64 v6; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = *(_QWORD *)(a1 + 24);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v5 = *(_DWORD *)(a1 + 16);
     WPP_SF_DD(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x49u,
       (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids,
       *(_DWORD *)(a1 + 12),

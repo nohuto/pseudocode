@@ -50,7 +50,7 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
 {
   unsigned int v9; // r12d
   bool v11; // zf
-  __int64 v13; // r15
+  unsigned __int64 v13; // r15
   unsigned __int64 ControlAreaPtes; // rax
   unsigned __int64 v15; // rdi
   unsigned __int64 v16; // r13
@@ -98,14 +98,14 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
   volatile signed __int64 *v58; // r9
   __int64 v59; // r8
   unsigned int Mdls; // eax
-  __int64 v61; // r15
+  struct _KTHREAD *v61; // r15
   unsigned int v62; // ecx
   __int64 v63; // rbx
   __int64 v64; // r14
   _DWORD *v65; // rax
   __int64 *SharedProtos; // rax
   int v67; // ecx
-  int NextPageColor; // eax
+  unsigned int NextPageColor; // eax
   int v69; // r9d
   __int64 SlabPage; // rax
   __int64 v71; // rcx
@@ -132,7 +132,7 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
   unsigned __int64 v92; // [rsp+D0h] [rbp-68h]
   __int64 AvailablePagesExcludeSlists; // [rsp+D8h] [rbp-60h]
   unsigned __int64 *v94; // [rsp+E0h] [rbp-58h]
-  _OWORD v95[5]; // [rsp+E8h] [rbp-50h] BYREF
+  LIST_ENTRY v95[5]; // [rsp+E8h] [rbp-50h] BYREF
   __int64 v97; // [rsp+148h] [rbp+10h] BYREF
   __int64 v98; // [rsp+158h] [rbp+20h]
 
@@ -199,7 +199,7 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
     }
     *(_QWORD *)v65 = 1LL;
     v65[2] = v64;
-    MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
   }
   v87 = 0LL;
   v20 = (*(unsigned __int16 *)(v13 + 160) >> 1) & 0x1F;
@@ -239,7 +239,7 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
   v25 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
   v86 = (_QWORD *)(v18 + 136);
   v94 = v25;
-  MiInitializePageColorBase((__int64)v25, v24, (__int64)v95);
+  MiInitializePageColorBase((__int64)v25, v24, v95);
   v74 = 0;
   v27 = 0LL;
   v84 = 0LL;
@@ -298,7 +298,7 @@ LABEL_54:
           {
             if ( (v38 & 0x800) == 0 || (_DWORD)result != -1073741078 )
             {
-              v61 = (__int64)CurrentThread;
+              v61 = CurrentThread;
 LABEL_123:
               if ( !v76 )
               {
@@ -310,10 +310,10 @@ LABEL_79:
               goto LABEL_69;
             }
             MiNotifyPageHeat((__int64)P);
-            v61 = (__int64)CurrentThread;
-            MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+            v61 = CurrentThread;
+            MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
             v74 = MiAddViewsForSection(v36, *(unsigned int *)(v36 + 44), v38 & 0xFFFFF7FF);
-            MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+            MiLockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
             result = v74;
             if ( (v74 & 0x80000000) != 0 )
             {
@@ -329,7 +329,7 @@ LABEL_79:
             if ( !v42 )
             {
               MiRemoveViewsFromSectionWithPfn(v36, *(unsigned int *)(v36 + 44), 4);
-              v61 = (__int64)CurrentThread;
+              v61 = CurrentThread;
               result = 3221225626LL;
               v74 = -1073741670;
               goto LABEL_69;
@@ -413,10 +413,10 @@ LABEL_32:
       if ( P )
       {
         MiNotifyPageHeat((__int64)P);
-        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+        MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
         v49 = a7;
         v74 = MiRefillPurgedExtents((__int64 *)BugCheckParameter2, (__int64)v22, a7);
-        MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+        MiLockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
         v67 = v74;
       }
       else
@@ -493,7 +493,13 @@ LABEL_21:
       {
         v69 = 8;
       }
-      SlabPage = MiGetSlabPage((_DWORD)ControlAreaPartition, v63, NextPageColor, v69, -1LL, 0x20000);
+      SlabPage = MiGetSlabPage(
+                   (__int64)ControlAreaPartition,
+                   v63,
+                   NextPageColor,
+                   v69,
+                   (__int64 *)0xFFFFFFFFFFFFFFFFLL,
+                   0x20000);
       if ( SlabPage == -1 )
       {
         v21 = v76;
@@ -580,7 +586,7 @@ LABEL_56:
     if ( !v46 )
     {
 LABEL_78:
-      v61 = (__int64)CurrentThread;
+      v61 = CurrentThread;
       goto LABEL_79;
     }
   }
@@ -589,7 +595,7 @@ LABEL_78:
   *(_DWORD *)(v18 + 92) = ((__int64)v86 - v18 - 136) >> 3;
   *(_QWORD *)(v18 + 96) = v47;
   Mdls = MiPfAllocateMdls(v18, v49, v59, v58);
-  v61 = (__int64)CurrentThread;
+  v61 = CurrentThread;
   v74 = Mdls;
   if ( *(_QWORD *)(v18 + 120) == v18 + 120 )
   {
@@ -606,7 +612,7 @@ LABEL_69:
     {
       MiNotifyPageHeat((__int64)P);
     }
-    MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, v61);
+    MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, v61);
     ExFreePoolWithTag(P, 0);
     result = v74;
   }

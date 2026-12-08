@@ -40,14 +40,14 @@ __int64 __fastcall DevicesCharmProjectionManager::ShowProjectConnectionErrorToas
     memset(v9, 0, sizeof(v9));
     v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
            (__int64)v9,
-           &_ImageBase,
+           (HINSTANCE)&_ImageBase,
            9585LL);
     if ( v6 >= 0 )
     {
       memset(v8, 0, sizeof(v8));
       v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
              (__int64)v8,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              9586LL);
       if ( v6 >= 0 )
       {

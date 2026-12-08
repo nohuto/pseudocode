@@ -26,7 +26,7 @@ winrt::Windows::Internal::Shell::implementation *__fastcall winrt::Windows::Inte
   volatile signed __int32 *v10; // [rsp+28h] [rbp-28h] BYREF
   _BYTE v11[8]; // [rsp+30h] [rbp-20h] BYREF
   _BYTE v12[24]; // [rsp+38h] [rbp-18h] BYREF
-  volatile signed __int32 *v13; // [rsp+90h] [rbp+40h] BYREF
+  struct IUnknown v13; // [rsp+90h] [rbp+40h] BYREF
   char v14; // [rsp+98h] [rbp+48h] BYREF
 
   v4 = 0;
@@ -55,7 +55,7 @@ winrt::Windows::Internal::Shell::implementation *__fastcall winrt::Windows::Inte
       (__int64)v12,
       v8,
       v6);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v13);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v10);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v11);

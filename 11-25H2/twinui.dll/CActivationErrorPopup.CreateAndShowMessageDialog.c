@@ -113,7 +113,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowMessageDialog(CActivation
     v50 = 0LL;
     v44[0] = 0;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             *(_DWORD *)(v5 + 16),
             v3,
             (const unsigned __int16 **)&v50,
@@ -230,7 +230,7 @@ LABEL_18:
       v45 = 0LL;
       v44[0] = 0;
       if ( !Windows::Internal::ResourceString::FindAndSize(
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               *(_DWORD *)(v21 + 28),
               v20,
               (const unsigned __int16 **)&v45,
@@ -306,7 +306,7 @@ LABEL_26:
     v45 = 0LL;
     v44[0] = 0;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             0x3550u,
             v29,
             (const unsigned __int16 **)&v45,
@@ -346,7 +346,12 @@ LABEL_35:
       v4 = -2147467259;
       v45 = 0LL;
       v44[0] = 0;
-      if ( !Windows::Internal::ResourceString::FindAndSize(&_ImageBase, v34, v31, (const unsigned __int16 **)&v45, v44)
+      if ( !Windows::Internal::ResourceString::FindAndSize(
+              (HINSTANCE)&_ImageBase,
+              v34,
+              v31,
+              (const unsigned __int16 **)&v45,
+              v44)
         || (v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                    (LPVOID *)&v53,
                    (__int64)v45,
@@ -380,7 +385,7 @@ LABEL_45:
     v45 = 0LL;
     v44[0] = 0;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             0x2979u,
             v31,
             (const unsigned __int16 **)&v45,

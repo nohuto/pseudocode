@@ -15,9 +15,9 @@ __int64 __fastcall RtlRemoveDynamicFunctionTable(__int64 a1)
 {
   unsigned int v1; // r15d
   struct _KTHREAD *CurrentThread; // rdi
-  _KPROCESS *Process; // rbx
-  volatile signed __int64 *p_UserCetLogging; // rsi
-  unsigned int *v5; // rbx
+  _EX_RUNDOWN_REF *Process; // rbx
+  _EX_RUNDOWN_REF *v4; // rsi
+  _DWORD *Count; // rbx
   unsigned int v6; // edx
   unsigned int v7; // ecx
   unsigned __int64 *v8; // rax
@@ -38,18 +38,18 @@ __int64 __fastcall RtlRemoveDynamicFunctionTable(__int64 a1)
   }
   v1 = -1073741569;
   CurrentThread = KeGetCurrentThread();
-  Process = CurrentThread->Process;
+  Process = (_EX_RUNDOWN_REF *)CurrentThread->Process;
   --CurrentThread->SpecialApcDisable;
-  p_UserCetLogging = (volatile signed __int64 *)&Process[1].UserCetLogging;
-  ExAcquirePushLockExclusiveEx((PULONG_PTR)&Process[1].UserCetLogging, 0);
-  v5 = *(unsigned int **)&Process[1].PrimaryGroup;
-  if ( v5 )
+  v4 = Process + 266;
+  ExAcquirePushLockExclusiveEx(&Process[266].Count, 0);
+  Count = (_DWORD *)Process[265].Count;
+  if ( Count )
   {
-    v6 = *v5;
+    v6 = *Count;
     v7 = 1;
-    if ( *v5 > 1 )
+    if ( *Count > 1u )
     {
-      v8 = (unsigned __int64 *)(v5 + 12);
+      v8 = (unsigned __int64 *)(Count + 12);
       while ( *v8 < v13 )
       {
         ++v7;
@@ -59,25 +59,25 @@ __int64 __fastcall RtlRemoveDynamicFunctionTable(__int64 a1)
           goto LABEL_15;
         }
       }
-      if ( *(_QWORD *)&v5[6 * v7 + 6] == v13 && v5[6 * v7 + 8] == (_DWORD)v14 - (_DWORD)v13 )
+      if ( *(_QWORD *)&Count[6 * v7 + 6] == v13 && Count[6 * v7 + 8] == (_DWORD)v14 - (_DWORD)v13 )
       {
         v9 = v6 - 1;
         if ( v7 != v6 - 1 )
         {
-          memmove(&v5[6 * v7 + 4], &v5[4 * v7 + 10 + 2 * v7], 24LL * (v6 - v7 - 1));
+          memmove(&Count[6 * v7 + 4], &Count[4 * v7 + 10 + 2 * v7], 24LL * (v6 - v7 - 1));
         }
         v1 = 0;
-        *v5 = v9;
+        *Count = v9;
       }
     }
   }
 LABEL_15:
-  v10 = _InterlockedExchangeAdd64(p_UserCetLogging, 0xFFFFFFFFFFFFFFFFuLL);
+  v10 = _InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v10 & 2) != 0 && (v10 & 4) == 0 )
   {
-    ExfTryToWakePushLock(p_UserCetLogging);
+    ExfTryToWakePushLock(v4);
   }
-  KeAbPostRelease((ULONG_PTR)p_UserCetLogging);
+  KeAbPostRelease((ULONG_PTR)v4);
   if ( CurrentThread->SpecialApcDisable++ == -1
     && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {

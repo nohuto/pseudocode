@@ -27,7 +27,7 @@ void __fastcall WindowWrapper::SetImageLocationNoLock(__int64 a1, float *a2)
     if ( *(_QWORD *)(a1 + 296) )
     {
       v4 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                         v8,
+                         (struct tagRECT *)v8,
                          a1,
                          (__int64)a2);
       CurrentThreadId = GetCurrentThreadId();

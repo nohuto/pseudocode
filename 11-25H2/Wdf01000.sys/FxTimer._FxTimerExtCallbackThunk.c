@@ -11,7 +11,7 @@
 void __fastcall FxTimer::_FxTimerExtCallbackThunk(struct _EX_TIMER *Timer, FxTimer *Context)
 {
   FxSystemWorkItem *m_SystemWorkItem; // rcx
-  void (__fastcall *v4)(void (__fastcall **)(WDFTIMER__ *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *DpcNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
 
   m_SystemWorkItem = Context->m_SystemWorkItem;
   if ( m_SystemWorkItem )
@@ -24,10 +24,10 @@ void __fastcall FxTimer::_FxTimerExtCallbackThunk(struct _EX_TIMER *Timer, FxTim
   }
   else
   {
-    v4 = *(void (__fastcall **)(void (__fastcall **)(WDFTIMER__ *), __int64, __int64, __int64, char))(unk_1400C8068 + 8LL);
-    if ( v4 )
+    DpcNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->DpcNotifyRoutine;
+    if ( DpcNotifyRoutine )
     {
-      v4(&Context->m_Callback, 8LL, 2164260864LL, 3938LL, 2);
+      DpcNotifyRoutine(&Context->m_Callback, 8u, 2164260864u, 3938u, 2u);
     }
     FxTimer::TimerHandler(Context);
   }

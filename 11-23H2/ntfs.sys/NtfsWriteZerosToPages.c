@@ -31,7 +31,7 @@ NTSTATUS __fastcall NtfsWriteZerosToPages(
   _DWORD *v14; // r15
   unsigned int v15; // r13d
   __int64 v16; // rbx
-  signed __int64 v17; // r12
+  __int64 v17; // r12
   PHYSICAL_ADDRESS v18; // rbx
   signed __int64 v19; // rdi
   __int64 v20; // rcx
@@ -125,7 +125,7 @@ NTSTATUS __fastcall NtfsWriteZerosToPages(
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v10, 0xC000009A, 0x50953u);
       }
-      NtfsRaiseStatusInternal(v10, -1073741670, 0, 0, 330067LL);
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)v10, 0xC000009A, 0LL, 0LL, 330067LL);
     }
     RtlFillNonVolatileMemory(*(PVOID *)(*(_QWORD *)(*(_QWORD *)(v10 + 96) + 10752LL) + 32LL), v21, v19, 0, 3u);
     MmUnmapIoSpace(v21, v19);

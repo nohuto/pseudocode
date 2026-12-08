@@ -33,7 +33,7 @@ __int64 __fastcall CPeopleBarFlyoutExperienceManager::RuntimeClassInitialize(
   HSTRING v17; // [rsp+88h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 41, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 41, (__int64)a2);
   v15 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,

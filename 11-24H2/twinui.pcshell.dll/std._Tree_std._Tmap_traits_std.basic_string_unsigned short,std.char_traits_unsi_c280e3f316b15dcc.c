@@ -44,7 +44,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,enum JavaOption,std
   *((_QWORD *)&v9 + 1) = 0LL;
   v8 = operator new(72LL);
   *((_QWORD *)&v9 + 1) = v8;
-  std::wstring::wstring((__int64)(v8 + 8), a3);
+  std::wstring::wstring((__int64)(v8 + 8), (_RTL_CRITICAL_SECTION *)a3);
   v8[16] = *(_DWORD *)(a3 + 32);
   *(_QWORD *)v8 = v7;
   *((_QWORD *)v8 + 1) = v7;

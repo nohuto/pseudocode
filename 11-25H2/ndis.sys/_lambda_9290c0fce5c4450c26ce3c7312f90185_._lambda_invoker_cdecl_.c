@@ -20,5 +20,5 @@ void __fastcall lambda_9290c0fce5c4450c26ce3c7312f90185_::_lambda_invoker_cdecl_
       *a2,
       (void (__fastcall *)(_LIST_ENTRY *))lambda_ecdb32753e2b7a1d37d87608ec168c64_::_lambda_invoker_cdecl_);
   }
-  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)a2);
+  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((KRef<NDIS_BIND_PROTOCOL_DRIVER> *)a2);
 }

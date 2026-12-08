@@ -35,14 +35,17 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::ApplicationHelpers:
   unsigned __int16 **v14; // [rsp+30h] [rbp-1A8h] BYREF
   __int64 v15; // [rsp+38h] [rbp-1A0h]
   __int64 v16; // [rsp+40h] [rbp-198h] BYREF
-  _BYTE v17[24]; // [rsp+48h] [rbp-190h] BYREF
+  HSTRING_HEADER v17; // [rsp+48h] [rbp-190h] BYREF
   _QWORD v18[42]; // [rsp+60h] [rbp-178h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1D8h] [rbp+0h]
 
   std::map<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>::map<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>(&v14);
   *(_QWORD *)(lParam + 8) = a2;
   ProcessWindowStation = GetProcessWindowStation();
-  EnumDesktopsW(ProcessWindowStation, SystemSettings::RadialControllerSettings::EnumAppDesktopProc, lParam);
+  EnumDesktopsW(
+    ProcessWindowStation,
+    (DESKTOPENUMPROCW)SystemSettings::RadialControllerSettings::EnumAppDesktopProc,
+    lParam);
   *(_QWORD *)(lParam + 8) = 0LL;
   InputDial::InputDialTraceProvider::Info(
     (const wchar_t *)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\applicationhelpers.cpp",
@@ -86,7 +89,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::ApplicationHelpers:
       {
         v9 = (_QWORD *)std::map<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>::_Try_emplace<std::wstring const &,>(
                          a2,
-                         (__int64)v17,
+                         &v17,
                          v8 + 16);
         SystemSettings::RadialControllerSettings::RadialControllerAppListInfo::operator=(*v9 + 64LL, (__int64)(v8 + 32));
       }

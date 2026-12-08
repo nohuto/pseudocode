@@ -10,9 +10,9 @@
  *     WPP_RECORDER_AND_TRACE_SF_d
  */
 
-__int64 __fastcall IsSidebandSupported(__int64 a1, BOOL *a2)
+__int64 __fastcall IsSidebandSupported(struct _KSDEVICE *a1, BOOL *a2)
 {
-  __int64 v2; // r14
+  char *Context; // r14
   __int64 v4; // rax
   _DWORD *v6; // r15
   unsigned int v7; // r12d
@@ -27,11 +27,11 @@ __int64 __fastcall IsSidebandSupported(__int64 a1, BOOL *a2)
   char v16; // dl
   __int64 v18; // [rsp+20h] [rbp-48h]
 
-  v2 = *(_QWORD *)(a1 + 16);
+  Context = (char *)a1->Context;
   v4 = pExtBusDeviceDispatchTable;
   *a2 = 0;
-  v6 = (_DWORD *)(v2 + 868);
-  v7 = (*(__int64 (__fastcall **)(__int64, __int64))(v4 + 40))(a1, v2 + 868);
+  v6 = Context + 868;
+  v7 = (*(__int64 (__fastcall **)(struct _KSDEVICE *, char *))(v4 + 40))(a1, Context + 868);
   v8 = 1;
   v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
@@ -48,14 +48,14 @@ __int64 __fastcall IsSidebandSupported(__int64 a1, BOOL *a2)
       0x13u,
       (GUID *)&WPP_36ecd4db00a936131fa2a547c127b75e_Traceguids);
   }
-  v10 = IsClassDriverOnly(a1);
-  v11 = IsSupportedSidebandTopology((struct _KSFILTER_DESCRIPTOR *)(v2 + 128));
+  v10 = IsClassDriverOnly((__int64)a1);
+  v11 = IsSupportedSidebandTopology((struct _KSFILTER_DESCRIPTOR *)(Context + 128));
   v12 = v11;
-  v13 = (unsigned int)(*v6 - 1) <= 1 && !*(_DWORD *)(v2 + 1008) && v10 && v11;
+  v13 = (unsigned int)(*v6 - 1) <= 1 && !*((_DWORD *)Context + 252) && v10 && v11;
   *a2 = v13;
   if ( !v13 )
   {
-    if ( *(_DWORD *)(v2 + 1008) )
+    if ( *((_DWORD *)Context + 252) )
     {
       v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
          && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
@@ -130,7 +130,7 @@ __int64 __fastcall IsSidebandSupported(__int64 a1, BOOL *a2)
           (GUID *)&WPP_36ecd4db00a936131fa2a547c127b75e_Traceguids);
       }
     }
-    *(_DWORD *)(v2 + 868) = 0;
+    *((_DWORD *)Context + 217) = 0;
   }
   return v7;
 }

@@ -774,7 +774,7 @@ LABEL_64:
           }
           KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&PspShortTime);
         }
-        PspLockUnlockProcessExclusive((__int64)Object, (__int64)P);
+        PspLockUnlockProcessExclusive((__int64)Object, (struct _KTHREAD *)P);
         ObfDereferenceObject(v42);
       }
       goto LABEL_171;
@@ -940,7 +940,7 @@ LABEL_171:
         return result;
       }
       v48 = P;
-      PspLockProcessExclusive((__int64)Object, (__int64)P);
+      PspLockProcessExclusive((__int64)Object, (struct _KTHREAD *)P);
       if ( v47 )
       {
         *((_DWORD *)Object + 226) |= 4u;
@@ -1425,7 +1425,7 @@ LABEL_144:
         goto LABEL_72;
       }
       v63 = P;
-      PspLockProcessExclusive((__int64)Object, (__int64)P);
+      PspLockProcessExclusive((__int64)Object, (struct _KTHREAD *)P);
       v64 = (volatile signed __int32 *)Object;
       v65 = *((_DWORD *)Object + 125);
       v66 = v267 << 27;
@@ -1729,7 +1729,7 @@ LABEL_359:
         goto LABEL_144;
       }
       v63 = P;
-      PspLockProcessExclusive((__int64)Object, (__int64)P);
+      PspLockProcessExclusive((__int64)Object, (struct _KTHREAD *)P);
       v72 = v71 << 12;
       v73 = (volatile signed __int32 *)Object;
       v74 = *((_DWORD *)Object + 124);
@@ -1859,7 +1859,7 @@ LABEL_359:
               goto LABEL_143;
             }
             v115 = P;
-            PspLockProcessExclusive((__int64)Object, (__int64)P);
+            PspLockProcessExclusive((__int64)Object, (struct _KTHREAD *)P);
             *((_QWORD *)Object + 45) = v113;
             v116 = Object;
             v117 = (volatile signed __int32 *)*((_QWORD *)Object + 110);
@@ -1968,7 +1968,7 @@ LABEL_90:
       {
         return STATUS_INVALID_PARAMETER;
       }
-      return PspSetProcessAffinityUpdateMode((__int64)CurrentThread, (int *)&v252);
+      return PspSetProcessAffinityUpdateMode(CurrentThread, (int *)&v252);
     case ProcessMemoryAllocationMode:
       if ( ProcessInformationLength != 4 )
       {

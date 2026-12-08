@@ -65,8 +65,8 @@ __int64 __fastcall SetPointerShapeForDisplaySource(
   UINT v26; // ecx
   UINT v27; // r9d
   UINT v28; // ecx
-  int Y; // r15d
-  int X; // ebx
+  __int32 Y; // r15d
+  __int32 X; // ebx
   const wchar_t *v31; // r9
   int v32; // ecx
   int v33; // ecx
@@ -88,19 +88,19 @@ __int64 __fastcall SetPointerShapeForDisplaySource(
   void *v49; // rcx
   UINT v50; // eax
   void *v51; // rcx
-  int v52; // r11d
-  int v53; // ecx
+  __int32 v52; // r11d
+  __int32 v53; // ecx
   __m128i v54; // xmm0
   int v55; // r8d
   int v56; // r10d
-  int v57; // r15d
-  int v58; // r9d
+  __int32 v57; // r15d
+  __int32 v58; // r9d
   signed int v59; // r12d
   signed int v60; // r15d
-  int v61; // eax
+  __int32 v61; // eax
   const struct _DXGKARG_SETPOINTERPOSITION *v62; // rcx
   int v63; // r9d
-  int v64; // eax
+  __int32 v64; // eax
   int v65; // eax
   __int64 v66; // rdx
   int v67; // r10d
@@ -108,15 +108,15 @@ __int64 __fastcall SetPointerShapeForDisplaySource(
   INT v69; // r8d
   INT v70; // edx
   UINT v71; // r8d
-  int v72; // r9d
+  __int32 v72; // r9d
   __int64 v73; // r8
   struct _DXGKARG_SETPOINTERSHAPE *v74; // rax
   const struct _DXGKARG_SETPOINTERSHAPE *v75; // r15
   __int64 v76; // r8
   __int64 v77; // rcx
   __int64 v78; // r8
-  char v79; // al
-  struct DISPLAY_SOURCE *PrimaryDisplaySource; // r15
+  __int8 v79; // al
+  __m128i *PrimaryDisplaySource; // r15
   struct _DXGKARG_SETPOINTERSHAPE *v81; // rax
   struct _DXGKARG_SETPOINTERSHAPE *v82; // rbx
   void *v83; // rcx
@@ -134,10 +134,10 @@ __int64 __fastcall SetPointerShapeForDisplaySource(
   char v96; // [rsp+50h] [rbp-B0h] BYREF
   char v97; // [rsp+51h] [rbp-AFh] BYREF
   int v98; // [rsp+54h] [rbp-ACh]
-  int v99; // [rsp+58h] [rbp-A8h]
+  __int32 v99; // [rsp+58h] [rbp-A8h]
   int v100; // [rsp+5Ch] [rbp-A4h] BYREF
   _BYTE v101[16]; // [rsp+60h] [rbp-A0h] BYREF
-  int v102; // [rsp+70h] [rbp-90h]
+  __int32 v102; // [rsp+70h] [rbp-90h]
   int v103; // [rsp+74h] [rbp-8Ch]
   int v104; // [rsp+78h] [rbp-88h]
   INT v105; // [rsp+7Ch] [rbp-84h]
@@ -697,7 +697,7 @@ LABEL_118:
   {
     goto LABEL_133;
   }
-  PrimaryDisplaySource = SESSION_VIEW::GetPrimaryDisplaySource(v109);
+  PrimaryDisplaySource = (__m128i *)SESSION_VIEW::GetPrimaryDisplaySource(v109);
   ADAPTER_DISPLAY::SavePointerInfo(
     *(ADAPTER_DISPLAY **)(v14 + 3168),
     v115.VidPnSourceId,
@@ -727,8 +727,7 @@ LABEL_118:
     v82->XHot = a3->XHot;
     v82->YHot = a3->YHot;
   }
-  if ( this == (__m128i *)PrimaryDisplaySource
-    && !(unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
+  if ( this == PrimaryDisplaySource && !(unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
   {
     DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v101);
     COREADAPTERACCESS::Release((COREADAPTERACCESS *)v116);

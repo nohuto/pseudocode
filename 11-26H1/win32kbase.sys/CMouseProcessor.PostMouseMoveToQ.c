@@ -25,18 +25,17 @@ void __fastcall CMouseProcessor::PostMouseMoveToQ(
         unsigned __int64 a10)
 {
   char v14; // di
-  __int64 v15; // r15
+  unsigned __int64 v15; // r15
   const struct tagINPUT_MESSAGE_SOURCE *v16; // r14
   __int64 v17; // rdx
-  __int64 v18; // r8
-  char v19; // si
+  char v18; // si
   __int64 UserSessionState; // rax
-  bool v21; // zf
-  __int64 v22; // rdx
-  const struct _InputDeviceHandle *v23; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v24; // [rsp+48h] [rbp-28h]
-  unsigned __int64 v25; // [rsp+58h] [rbp-18h]
-  const struct UIPrivilegeIsolation::SourceSecurityIdentity *v26; // [rsp+60h] [rbp-10h]
+  bool v20; // zf
+  __int64 v21; // rdx
+  const struct _InputDeviceHandle *v22; // [rsp+40h] [rbp-30h] BYREF
+  __int128 v23; // [rsp+48h] [rbp-28h]
+  unsigned __int64 v24; // [rsp+58h] [rbp-18h]
+  const struct UIPrivilegeIsolation::SourceSecurityIdentity *v25; // [rsp+60h] [rbp-10h]
 
   v14 = 0;
   if ( (unsigned int)Feature_ConsistentPendingMouse2__private_IsEnabledDeviceUsageNoInline() )
@@ -62,34 +61,34 @@ void __fastcall CMouseProcessor::PostMouseMoveToQ(
     {
       v14 = 1;
     }
-    v19 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    v18 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v14 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17, v18);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v14,
-        v19,
+        v18,
         *(void **)(UserSessionState + 70512),
         4u,
         6u,
         0x3Cu,
         (GUID *)&WPP_5e2dc4fa7e2a36245a5704cf822fe326_Traceguids);
     }
-    v21 = (unsigned int)Feature_NTUSER_Compartment__private_IsEnabledDeviceUsageNoInline() == 0;
-    v22 = *(unsigned __int16 *)a3 | (*((unsigned __int16 *)a3 + 2) << 16);
-    v23 = a9;
-    v25 = a10;
-    v24 = 0LL;
-    if ( v21 )
+    v20 = (unsigned int)Feature_NTUSER_Compartment__private_IsEnabledDeviceUsageNoInline() == 0;
+    v21 = *(unsigned __int16 *)a3 | (*((unsigned __int16 *)a3 + 2) << 16);
+    v22 = a9;
+    v24 = a10;
+    v23 = 0LL;
+    if ( v20 )
     {
-      v26 = 0LL;
+      v25 = 0LL;
     }
     else
     {
-      v26 = a8;
+      v25 = a8;
     }
-    ApiSetEditionPostMouseMoveToQ((__int64)a2, v22, a4, a5, v15, (__int64)v16, (__int64)&v23);
+    ApiSetEditionPostMouseMoveToQ((__int64)a2, v21, a4, a5, v15, (__int64)v16, (__int64)&v22);
   }
   *((_DWORD *)a2 + 139) &= ~0x20u;
   if ( !(unsigned int)Feature_ConsistentPendingMouse2__private_IsEnabledDeviceUsageNoInline() )

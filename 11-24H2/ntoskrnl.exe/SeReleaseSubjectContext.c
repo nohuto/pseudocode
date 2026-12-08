@@ -133,7 +133,7 @@
 
 void __stdcall SeReleaseSubjectContext(PSECURITY_SUBJECT_CONTEXT SubjectContext)
 {
-  unsigned __int64 v2; // r8
+  PACCESS_TOKEN v2; // r8
   _KPROCESS *Process; // rdx
   signed __int64 ActiveProcessors; // rax
   signed __int64 v5; // rtt
@@ -160,15 +160,15 @@ void __stdcall SeReleaseSubjectContext(PSECURITY_SUBJECT_CONTEXT SubjectContext)
       }
     }
   }
-  v2 = (unsigned __int64)SubjectContext->PrimaryToken;
+  v2 = SubjectContext->PrimaryToken;
   Process = KeGetCurrentThread()->ApcState.Process;
   _m_prefetchw(&Process[1].ActiveProcessors);
   ActiveProcessors = (signed __int64)Process[1].ActiveProcessors;
   do
   {
-    if ( (v2 ^ ActiveProcessors) >= 0xF )
+    if ( ((unsigned __int64)v2 ^ ActiveProcessors) >= 0xF )
     {
-      ObfDereferenceObjectWithTag((PVOID)v2, 'uSeS');
+      ObfDereferenceObjectWithTag(v2, 'uSeS');
       goto LABEL_7;
     }
     v5 = ActiveProcessors;
@@ -180,7 +180,7 @@ void __stdcall SeReleaseSubjectContext(PSECURITY_SUBJECT_CONTEXT SubjectContext)
   while ( v5 != ActiveProcessors );
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(v2 - 48);
+    ObpPushStackInfo((LIST_ENTRY *)v2 - 3, 0, 1u, 0x75536553u);
   }
 LABEL_7:
   ClientToken = SubjectContext->ClientToken;

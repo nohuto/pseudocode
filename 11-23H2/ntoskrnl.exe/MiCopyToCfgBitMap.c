@@ -49,14 +49,14 @@ __int64 __fastcall MiCopyToCfgBitMap(
   unsigned __int64 v26; // rsi
   unsigned __int64 v27; // rdi
   unsigned int v29; // eax
-  unsigned int *v30; // rbx
+  _DWORD *v30; // rbx
   unsigned int v31; // ecx
   int *v32; // r15
   bool v33; // zf
   int v34; // edx
   unsigned __int64 v35; // rax
   unsigned int *v36; // rsi
-  unsigned int v37; // ebx
+  int v37; // ebx
   unsigned int v38; // r10d
   __int64 v39; // rcx
   unsigned __int8 *v40; // r8
@@ -85,7 +85,7 @@ __int64 __fastcall MiCopyToCfgBitMap(
   unsigned int v63; // [rsp+100h] [rbp+0h]
   void *Src; // [rsp+108h] [rbp+8h]
   int v65; // [rsp+110h] [rbp+10h]
-  char *v66; // [rsp+118h] [rbp+18h]
+  unsigned __int64 v66; // [rsp+118h] [rbp+18h]
   unsigned __int64 v67; // [rsp+120h] [rbp+20h]
   __int64 v68; // [rsp+128h] [rbp+28h]
   unsigned __int64 v69; // [rsp+130h] [rbp+30h]
@@ -152,7 +152,7 @@ __int64 __fastcall MiCopyToCfgBitMap(
 LABEL_6:
   v17 = (char *)a5;
   Src = (void *)a5;
-  v66 = (char *)a5;
+  v66 = a5;
   v18 = Size;
   v80 = (Size & 0xFFF) + (unsigned int)(a5 & 0xFFF) + 4095;
   v75 = Size;
@@ -187,7 +187,7 @@ LABEL_6:
         if ( !*a8 )
         {
           *a8 = RtlEnumRvaListFirst(v12, a8 + 2, a8 + 1);
-          v29 = (unsigned int)v66;
+          v29 = v66;
         }
         v31 = *a8;
         v32 = a8 + 1;
@@ -244,7 +244,7 @@ LABEL_35:
               }
               else
               {
-                RtlSetBitsEx((__int64)&BitMapHeader, 2 * ((unsigned __int64)(v31 - v14) >> 4), 2uLL);
+                RtlSetBitsEx(&BitMapHeader, 2 * ((unsigned __int64)(v31 - v14) >> 4), 2uLL);
               }
             }
           }
@@ -321,14 +321,14 @@ LABEL_35:
               *v32 = v44;
             }
             v31 = *v36;
-            v29 = (unsigned int)v66;
+            v29 = v66;
             v10 = v73;
             v30 = a8;
           }
           else
           {
             v31 = 0;
-            v29 = (unsigned int)v66;
+            v29 = v66;
             v10 = v73;
             v30 = a8;
           }
@@ -345,7 +345,7 @@ LABEL_35:
           v68 += v52;
           v17 = (char *)Src + v53;
           Src = v17;
-          v66 = v17;
+          v66 = (unsigned __int64)v17;
           v18 -= v53;
           Size = v18;
         }
@@ -384,7 +384,7 @@ LABEL_35:
         }
         else
         {
-          RtlClearBitsEx((__int64)&BitMapHeader, v59, 2uLL);
+          RtlClearBitsEx(&BitMapHeader, v59, 2uLL);
         }
       }
       v68 += (unsigned int)v23 >> 1 << 7;
@@ -423,7 +423,7 @@ LABEL_11:
     }
     v17 = (char *)Src + v23;
     Src = v17;
-    v66 = v17;
+    v66 = (unsigned __int64)v17;
     v18 = Size - v23;
     Size -= v23;
     v15 = v69;

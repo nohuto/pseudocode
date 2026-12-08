@@ -21,7 +21,7 @@ bool __fastcall CCpuClippingData::ShouldRealizeCpuClipOnGpu(const struct CShape 
   __int64 v7; // rax
   char v8; // cl
   __int64 v9; // rax
-  __int64 (__fastcall *v10)(const struct CShape *, struct D2D_RECT_F *, const struct CMILMatrix *); // rax
+  __int64 (__fastcall *v10)(__int64, struct D2D_RECT_F *, __int64); // rax
   struct D2D_RECT_F *v11; // rcx
   unsigned __int64 v12; // rax
   unsigned __int64 v13; // rsi
@@ -109,8 +109,8 @@ LABEL_24:
 LABEL_9:
   v9 = *(_QWORD *)a1;
   v19 = 0LL;
-  v10 = *(__int64 (__fastcall **)(const struct CShape *, struct D2D_RECT_F *, const struct CMILMatrix *))(v9 + 48);
-  if ( (char *)v10 == (char *)CRectanglesShape::GetTightBounds )
+  v10 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(v9 + 48);
+  if ( v10 == CRectanglesShape::GetTightBounds )
   {
     v11 = (struct D2D_RECT_F *)*((_QWORD *)a1 + 2);
     v12 = (__int64)(*((_QWORD *)a1 + 3) - (_QWORD)v11) >> 4;
@@ -138,13 +138,13 @@ LABEL_9:
   }
   else
   {
-    if ( (char *)v10 == (char *)CRegionShape::GetTightBounds )
+    if ( v10 == CRegionShape::GetTightBounds )
     {
-      TightBounds = CRegionShape::GetTightBounds((__int64)a1, (__int64)&v19, (__int64)a2);
+      TightBounds = CRegionShape::GetTightBounds((__int64)a1, &v19, (__int64)a2);
     }
     else
     {
-      TightBounds = v10(a1, &v19, a2);
+      TightBounds = v10((__int64)a1, &v19, (__int64)a2);
     }
     if ( TightBounds < 0 )
     {

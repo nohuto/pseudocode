@@ -15,7 +15,7 @@
 
 void __fastcall CmpVolumeContextDecrementRefCount(PPRIVILEGE_SET Privileges)
 {
-  unsigned __int64 *v1; // rdi
+  _EX_RUNDOWN_REF *v1; // rdi
   signed __int64 v3; // rax
   signed __int64 i; // rcx
   signed __int64 v5; // rtt
@@ -25,7 +25,7 @@ void __fastcall CmpVolumeContextDecrementRefCount(PPRIVILEGE_SET Privileges)
   __int64 v9; // rdx
   PPRIVILEGE_SET *Luid; // rcx
 
-  v1 = *(unsigned __int64 **)&Privileges->Privilege[0].Attributes;
+  v1 = *(_EX_RUNDOWN_REF **)&Privileges->Privilege[0].Attributes;
   _m_prefetchw(&Privileges[1].Control);
   v3 = *(_QWORD *)&Privileges[1].Control;
   for ( i = v3 - 1; i > 0; i = v3 - 1 )
@@ -45,7 +45,7 @@ void __fastcall CmpVolumeContextDecrementRefCount(PPRIVILEGE_SET Privileges)
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v1, v6, (__int64)v1);
+    ExfAcquirePushLockExclusiveEx(&v1->Count, v6, (__int64)v1);
   }
   if ( v7 )
   {
@@ -56,7 +56,7 @@ void __fastcall CmpVolumeContextDecrementRefCount(PPRIVILEGE_SET Privileges)
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v1);
+      ExfTryToWakePushLock(v1);
     }
     KeAbPostRelease((ULONG_PTR)v1);
   }
@@ -76,7 +76,7 @@ void __fastcall CmpVolumeContextDecrementRefCount(PPRIVILEGE_SET Privileges)
     *(_QWORD *)(v9 + 8) = Luid;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v1);
+      ExfTryToWakePushLock(v1);
     }
     KeAbPostRelease((ULONG_PTR)v1);
     CmpVolumeContextCleanup((__int64)Privileges);

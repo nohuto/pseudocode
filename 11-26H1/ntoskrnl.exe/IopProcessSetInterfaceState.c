@@ -43,7 +43,7 @@ __int64 __fastcall IopProcessSetInterfaceState(UNICODE_STRING *a1, char a2, char
   struct _KTHREAD *v6; // rsi
   struct _DEVICE_OBJECT *v7; // r14
   WCHAR *v8; // rdi
-  unsigned __int64 Buffer; // rcx
+  __int64 Buffer; // rcx
   unsigned __int64 Length; // rdx
   __int64 MaximumLength; // r8
   WCHAR *Pool2; // rax
@@ -73,7 +73,7 @@ __int64 __fastcall IopProcessSetInterfaceState(UNICODE_STRING *a1, char a2, char
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+98h] [rbp-68h] BYREF
   UNICODE_STRING DestinationString; // [rsp+C8h] [rbp-38h] BYREF
   UNICODE_STRING LinkTarget; // [rsp+D8h] [rbp-28h] BYREF
-  __int128 v42; // [rsp+E8h] [rbp-18h] BYREF
+  GUID v42; // [rsp+E8h] [rbp-18h] BYREF
 
   NumberOfBytes[0] = 0;
   v36 = 0LL;
@@ -93,7 +93,7 @@ __int64 __fastcall IopProcessSetInterfaceState(UNICODE_STRING *a1, char a2, char
   {
     goto LABEL_28;
   }
-  Buffer = (unsigned __int64)a1->Buffer;
+  Buffer = (__int64)a1->Buffer;
   if ( !Buffer )
   {
     goto LABEL_28;
@@ -135,7 +135,7 @@ LABEL_28:
     v8 = (WCHAR *)Buffer;
   }
 LABEL_12:
-  DeviceInterfaceClassGuid = CmGetDeviceInterfaceClassGuid(Buffer, v8, (__int64)&v42);
+  DeviceInterfaceClassGuid = CmGetDeviceInterfaceClassGuid(Buffer, v8, &v42);
   if ( DeviceInterfaceClassGuid >= 0 )
   {
     DeviceInterfaceClassGuid = IopBuildGlobalSymbolicLinkString(&a1->Length, (UNICODE_STRING *)P);
@@ -355,7 +355,7 @@ LABEL_17:
     ExFreePool(P[1]);
     *(_OWORD *)P = 0LL;
   }
-  PnpUnicodeStringToWstrFree(v8, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v8, a1);
   if ( v7 )
   {
     ObfDereferenceObjectWithTag(v7, 'IpnP');

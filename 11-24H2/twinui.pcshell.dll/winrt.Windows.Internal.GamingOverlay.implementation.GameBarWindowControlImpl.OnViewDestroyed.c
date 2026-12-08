@@ -22,7 +22,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
   int v2; // eax
   unsigned int v3; // edi
   __int64 v5; // rdx
-  __int64 v6; // [rsp+20h] [rbp-28h] BYREF
+  struct IUnknown v6; // [rsp+20h] [rbp-28h] BYREF
   RTL_SRWLOCK *v7; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
@@ -33,12 +33,12 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
     winrt::impl::as<winrt::Windows::Internal::Shell::ViewManagerInterop::IClientWindowState,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
       &v6,
       *((__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))this + 3));
-    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v6 + 88LL))(v6, *((_QWORD *)this + 21));
+    (*((void (__fastcall **)(IUnknownVtbl *, _QWORD))v6.lpVtbl->QueryInterface + 11))(v6.lpVtbl, *((_QWORD *)this + 21));
     *((_QWORD *)this + 21) = 0LL;
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   }
-  v6 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 3, &v6);
+  v6.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 3, &v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   v2 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 4) + 32LL))(
          *((_QWORD *)this + 4),

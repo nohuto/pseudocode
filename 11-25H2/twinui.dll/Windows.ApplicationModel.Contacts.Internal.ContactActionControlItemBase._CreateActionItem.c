@@ -33,8 +33,8 @@ void __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionCont
   __int64 *v11; // rax
   __int64 v12; // rcx
   __int64 v13; // r8
-  int (__fastcall ***v14)(_QWORD, _QWORD, _QWORD); // rdi
-  int (__fastcall *v15)(_QWORD, GUID *, __int64 *); // rbx
+  HSTRING v14; // rdi
+  int (__fastcall *v15)(HSTRING, GUID *, __int64 *); // rbx
   __int64 v16; // rbx
   int (__fastcall *v17)(__int64, HSTRING *); // rdi
   HSTRING v18; // rcx
@@ -88,9 +88,9 @@ void __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionCont
             v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IImmersiveMonitor>>(&v34);
             if ( (int)HiddenProperties_GetPropStoreFromItem(v12, (IUnknown *)v39, v13, v11) < 0 )
             {
-              v14 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))this[8];
+              v14 = this[8];
               v32 = 0LL;
-              v15 = (int (__fastcall *)(_QWORD, GUID *, __int64 *))**v14;
+              v15 = **(int (__fastcall ***)(HSTRING, GUID *, __int64 *))v14;
               Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v32);
               if ( v15(v14, &GUID_811233d1_3151_4e14_83da_ad47404c0b41, &v32) >= 0 )
               {
@@ -119,7 +119,7 @@ void __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionCont
                       v23 = WindowsGetStringRawBuffer(v22, 0LL);
                       if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                                   (__int64)v35,
-                                  &_ImageBase,
+                                  (HINSTANCE)&_ImageBase,
                                   *(unsigned int *)((char *)&unk_180403B8C + v20 * 8),
                                   v23) >= 0 )
                       {

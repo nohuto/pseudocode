@@ -14,7 +14,7 @@
 
 __int64 __fastcall RaidBusEnumeratorIssueReportLuns(__int64 *a1, int a2, __int64 a3, _DWORD *a4, unsigned __int8 **a5)
 {
-  void **v5; // r12
+  __int64 v5; // r12
   unsigned int *v7; // rcx
   char v8; // bl
   SIZE_T v9; // r14
@@ -26,7 +26,7 @@ __int64 __fastcall RaidBusEnumeratorIssueReportLuns(__int64 *a1, int a2, __int64
   unsigned int v15; // ebp
   PMDL Mdl; // rax
   void *v17; // r13
-  unsigned __int64 v18; // rsi
+  __int64 v18; // rsi
   size_t v19; // r14
   __int64 v20; // r12
   int v21; // eax
@@ -49,7 +49,7 @@ __int64 __fastcall RaidBusEnumeratorIssueReportLuns(__int64 *a1, int a2, __int64
   unsigned __int64 v38; // rax
   __int64 v39; // r9
 
-  v5 = (void **)*a1;
+  v5 = *a1;
   v7 = (unsigned int *)a1[10];
   v8 = a2;
   v9 = (unsigned int)*a4;
@@ -61,17 +61,17 @@ __int64 __fastcall RaidBusEnumeratorIssueReportLuns(__int64 *a1, int a2, __int64
   {
     if ( *(_DWORD *)v5 == 1314275652 )
     {
-      v31 = (__int64)v5 + 274;
+      v31 = v5 + 274;
     }
     else if ( *(_DWORD *)v5 == 1094997074 )
     {
-      v31 = (__int64)v5 + 482;
+      v31 = v5 + 482;
     }
     else
     {
       v31 = 98LL;
     }
-    Srb = RaidAllocateSrb(v5[1], 0, *(_BYTE *)v31, 1);
+    Srb = RaidAllocateSrb(*(void **)(v5 + 8), 0, *(_BYTE *)v31, 1);
     a1[10] = (__int64)Srb;
     if ( !Srb )
     {
@@ -80,7 +80,7 @@ __int64 __fastcall RaidBusEnumeratorIssueReportLuns(__int64 *a1, int a2, __int64
   }
   if ( !a1[11] )
   {
-    Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x12uLL, 0x4E536152u, v5[1]);
+    Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x12uLL, 0x4E536152u, *(void **)(v5 + 8));
     a1[11] = (__int64)Pool;
     if ( !Pool )
     {
@@ -106,7 +106,7 @@ __int64 __fastcall RaidBusEnumeratorIssueReportLuns(__int64 *a1, int a2, __int64
   {
     ExFreePoolWithTag(v11, 'lRaR');
   }
-  v12 = v5[1];
+  v12 = *(void **)(v5 + 8);
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v9, 'lRaR');
   if ( !Pool2 && v12 )
   {

@@ -49,7 +49,7 @@ __int64 __fastcall _BrowseDlgProc(HWND hWnd, unsigned int a2, unsigned __int64 a
     {
       if ( WindowLongPtrW && *(_QWORD *)(WindowLongPtrW + 96) )
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)(WindowLongPtrW + 96));
+        SafeRelease<IUpdatableItemSet>((IUnknown *)(WindowLongPtrW + 96));
       }
       return 1LL;
     }

@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall RtlpApplyAclToObject(__int64 a1, _DWORD *a2)
+__int64 __fastcall RtlpApplyAclToObject(__int64 a1, PGENERIC_MAPPING a2)
 {
   unsigned __int8 *v3; // r8
   unsigned int v4; // r11d
@@ -31,29 +31,29 @@ __int64 __fastcall RtlpApplyAclToObject(__int64 a1, _DWORD *a2)
           v6 = *((_DWORD *)v3 + 1);
           if ( v6 < 0 )
           {
-            v6 |= *a2;
+            v6 |= a2->GenericRead;
           }
           if ( (v6 & 0x40000000) != 0 )
           {
-            v6 |= a2[1];
+            v6 |= a2->GenericWrite;
           }
           if ( (v6 & 0x20000000) != 0 )
           {
-            v6 |= a2[2];
+            v6 |= a2->GenericExecute;
           }
           if ( (v6 & 0x10000000) != 0 )
           {
-            v6 |= a2[3];
+            v6 |= a2->GenericAll;
           }
           v7 = v6 & 0xFFFFFFF;
           *((_DWORD *)v3 + 1) = v7;
           if ( (unsigned __int8)v5 <= 0xAu && (v8 = 1651, _bittest(&v8, v5)) )
           {
-            *((_DWORD *)v3 + 1) = a2[3] & v7;
+            *((_DWORD *)v3 + 1) = a2->GenericAll & v7;
           }
           else
           {
-            *((_DWORD *)v3 + 1) = v7 & (a2[3] | 0x1000000);
+            *((_DWORD *)v3 + 1) = v7 & (a2->GenericAll | 0x1000000);
           }
         }
         ++v4;

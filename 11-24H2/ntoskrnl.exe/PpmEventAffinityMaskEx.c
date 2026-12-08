@@ -26,7 +26,7 @@ void __fastcall PpmEventAffinityMaskEx(PCEVENT_DESCRIPTOR EventDescriptor, _WORD
     {
       PpmEventAddAffinityMaskAsSubset(
         0LL,
-        a2,
+        (struct _KAFFINITY_EX *)a2,
         (__int64)v5,
         (__int64)v8,
         (__int64)&UserData.Data2,

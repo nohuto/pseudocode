@@ -17,10 +17,10 @@ void __fastcall WPP_IFR_SF_DqD(
         const void *flags,
         unsigned int id)
 {
-  if ( (unk_1400C7D84 & 0x20000) != 0 && unk_1400C7D81 >= 2u )
+  if ( (WPP_GLOBAL_WDF_Control[0].Control.Flags[0] & 0x20000) != 0 && WPP_GLOBAL_WDF_Control[0].Control.Level >= 2u )
   {
     FxWmiTraceMessage(
-      unk_1400C7D70,
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
       43LL,
       (_GUID *)WPP_FxVerifierLock_cpp_Traceguids,
       0x1Bu,

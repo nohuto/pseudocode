@@ -19,7 +19,7 @@ __int64 __fastcall PciRcecInterface_Constructor(
   __int64 v8; // rdx
   __int64 v9; // rax
   unsigned int v10; // ecx
-  char *v11; // rcx
+  unsigned __int8 *v11; // rcx
   __int64 v12; // rdx
   __int128 v13; // xmm1
 
@@ -43,8 +43,10 @@ __int64 __fastcall PciRcecInterface_Constructor(
   memset(a5, 0, 0x468uLL);
   *(_DWORD *)a5 = 66664;
   *((_QWORD *)a5 + 1) = a1;
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 2, (__int64)PciRefDereferenceNoop);
-  PciGetDriverProxyEndpoint((_QWORD *)a5 + 3, v8);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+    (__int64)PciRefDereferenceNoop);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 24), v8);
   *((_WORD *)a5 + 16) = *(unsigned __int8 *)(a1 + 64);
   if ( *(_BYTE *)(a1 + 64) )
   {
@@ -60,7 +62,7 @@ __int64 __fastcall PciRcecInterface_Constructor(
     {
       PciReadDeviceConfig(a1, a5 + 92, v10, 0x38u);
     }
-    v11 = (char *)(a5 + 152);
+    v11 = a5 + 152;
     v12 = *(_QWORD *)(a1 + 216) + 1431LL;
     do
     {

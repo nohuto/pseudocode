@@ -13,7 +13,7 @@
  *     PspExpandQuota
  */
 
-__int64 __fastcall PspChargeQuota(__int64 a1, __int64 a2, int a3, unsigned __int64 a4)
+__int64 __fastcall PspChargeQuota(_KSCHEDULING_GROUP *a1, __int64 a2, int a3, unsigned __int64 a4)
 {
   __int64 v4; // r13
   unsigned __int64 *v7; // rdi
@@ -34,7 +34,7 @@ __int64 __fastcall PspChargeQuota(__int64 a1, __int64 a2, int a3, unsigned __int
   unsigned __int64 i; // [rsp+60h] [rbp+8h] BYREF
 
   v4 = a3;
-  v7 = (unsigned __int64 *)(a1 + ((__int64)a3 << 7));
+  v7 = (unsigned __int64 *)(&a1->Policy + 16 * (__int64)a3);
   v8 = 8LL * a3;
   v9 = PspResourceFlags[v8];
   _m_prefetchw(v7);

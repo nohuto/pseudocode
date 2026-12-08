@@ -46,35 +46,32 @@ MAPPER *__fastcall MAPPER::MAPPER(
   char v33; // cl
   unsigned int *v34; // rax
   DC **v35; // rsi
-  unsigned int v36; // r9d
+  int v36; // r9d
   DC *v37; // r10
   __int64 v38; // rax
   char v39; // bl
   __int64 v40; // r11
-  __int64 v41; // r8
+  int v41; // r8d
   int v42; // eax
   __int16 *v43; // rax
   __int16 v44; // cx
-  __int64 v45; // rdx
+  int v45; // r8d
   unsigned int CurrentThreadDpiAwarenessContext; // eax
-  __int64 v47; // r8
-  const struct tagENUMLOGFONTEXDVW *v48; // rcx
-  __int64 v49; // rdx
+  int v47; // eax
+  unsigned int v48; // eax
+  const struct tagENUMLOGFONTEXDVW *v49; // rcx
   int v50; // eax
   unsigned int v51; // eax
-  const struct tagENUMLOGFONTEXDVW *v52; // rcx
-  int v53; // eax
-  unsigned int v54; // eax
-  int v55; // edx
-  bool v56; // cf
-  int v57; // r8d
-  const struct tagENUMLOGFONTEXDVW *v58; // rax
-  int v59; // ecx
-  int v60; // edx
-  int v61; // r8d
-  bool v62; // sf
-  int v63; // ecx
-  __int64 v65; // [rsp+70h] [rbp+8h] BYREF
+  int v52; // edx
+  bool v53; // cf
+  int v54; // r8d
+  const struct tagENUMLOGFONTEXDVW *v55; // rax
+  int v56; // ecx
+  int v57; // edx
+  int v58; // r8d
+  bool v59; // sf
+  int v60; // ecx
+  __int64 v62; // [rsp+70h] [rbp+8h] BYREF
 
   v10 = a6;
   v14 = 0;
@@ -150,7 +147,7 @@ MAPPER *__fastcall MAPPER::MAPPER(
             if ( (unsigned int)dword_1C035A1B8 > 5 && tlgKeywordOn((__int64)&dword_1C035A1B8, 0x400000000000LL) )
             {
               LODWORD(a6) = 1;
-              v65 = 0x1000000LL;
+              v62 = 0x1000000LL;
               a8 = 0;
               LODWORD(Src) = 111969;
               _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
@@ -159,7 +156,7 @@ MAPPER *__fastcall MAPPER::MAPPER(
                 v30,
                 v31,
                 (__int64)&Src,
-                (__int64)&v65,
+                (__int64)&v62,
                 (__int64)&a6,
                 (__int64)&a8);
               *((_DWORD *)this + 24) = v14;
@@ -233,13 +230,13 @@ LABEL_24:
   v41 = v36;
   if ( *(_BYTE *)(v40 + 26) == 2 && !(unsigned int)DC::bDpiScaleTransform(v37) )
   {
-    LODWORD(v41) = v41 | 0x8000;
+    v41 |= 0x8000u;
     *((_DWORD *)this + 63) = v41;
   }
   v42 = *(_DWORD *)(v40 + 16);
   if ( v42 == 400 || v42 == 700 )
   {
-    LODWORD(v41) = v41 | 0x10000000;
+    v41 |= 0x10000000u;
     *((_DWORD *)this + 63) = v41;
   }
   v43 = (__int16 *)*((_QWORD *)this + 2);
@@ -271,7 +268,7 @@ LABEL_24:
       {
         goto LABEL_78;
       }
-      LODWORD(v41) = v41 | 0x800000;
+      v45 = v41 | 0x800000;
     }
     else
     {
@@ -279,10 +276,10 @@ LABEL_24:
       {
         goto LABEL_78;
       }
-      LODWORD(v41) = v41 | 0x2000000;
+      v45 = v41 | 0x2000000;
     }
 LABEL_77:
-    *((_DWORD *)this + 63) = v41;
+    *((_DWORD *)this + 63) = v45;
     goto LABEL_78;
   }
   if ( v43[1] != 89 )
@@ -295,85 +292,82 @@ LABEL_77:
     {
       goto LABEL_78;
     }
-    LODWORD(v41) = v41 | 0x4000000;
+    v45 = v41 | 0x4000000;
     goto LABEL_77;
   }
-  LODWORD(v41) = v41 | 0x2000;
-  *((_DWORD *)this + 63) = v41;
+  *((_DWORD *)this + 63) = v41 | 0x2000;
   if ( (*(_BYTE *)(v40 + 27) & 0xF) == 1 )
   {
     *((_QWORD *)this + 2) = L"FIXEDSYS";
   }
 LABEL_78:
   *((_DWORD *)this + 41) = *(_DWORD *)v40;
-  v45 = (unsigned int)(*(int *)(v40 + 4) >> 31);
-  *((_DWORD *)this + 42) = (v45 ^ *(_DWORD *)(v40 + 4)) - v45;
+  *((_DWORD *)this + 42) = abs32(*(_DWORD *)(v40 + 4));
   a6 = (const struct tagENUMLOGFONTEXDVW *)*((_QWORD *)*v35 + 6);
-  CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext(a6, v45, v41);
-  v48 = a6;
-  v49 = *(unsigned int *)&a6->elfEnumLogfontEx.elfLogFont.lfFaceName[6];
-  if ( (v49 & 1) != 0 && (v49 = (CurrentThreadDpiAwarenessContext & 0xF) - 1, (unsigned int)v49 > 1) )
+  CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext();
+  if ( (*(_DWORD *)&a6->elfEnumLogfontEx.elfLogFont.lfFaceName[6] & 1) != 0
+    && (CurrentThreadDpiAwarenessContext & 0xF) - 1 > 1 )
   {
-    v50 = (CurrentThreadDpiAwarenessContext >> 8) & 0x1FF;
+    v47 = (CurrentThreadDpiAwarenessContext >> 8) & 0x1FF;
   }
   else
   {
-    v50 = *(_DWORD *)&a6[5].elfEnumLogfontEx.elfLogFont.lfFaceName[8];
+    v47 = *(_DWORD *)&a6[5].elfEnumLogfontEx.elfLogFont.lfFaceName[8];
   }
-  *((_DWORD *)this + 61) = v50;
-  v51 = W32GetCurrentThreadDpiAwarenessContext(v48, v49, v47);
-  v52 = a6;
-  if ( (*(_DWORD *)&a6->elfEnumLogfontEx.elfLogFont.lfFaceName[6] & 1) != 0 && (v51 & 0xF) - 1 > 1 )
+  *((_DWORD *)this + 61) = v47;
+  v48 = W32GetCurrentThreadDpiAwarenessContext();
+  v49 = a6;
+  if ( (*(_DWORD *)&a6->elfEnumLogfontEx.elfLogFont.lfFaceName[6] & 1) != 0 && (v48 & 0xF) - 1 > 1 )
   {
-    v53 = (v51 >> 8) & 0x1FF;
+    v50 = (v48 >> 8) & 0x1FF;
   }
   else
   {
-    v53 = *(_DWORD *)&a6[5].elfEnumLogfontEx.elfLogFont.lfFaceName[10];
+    v50 = *(_DWORD *)&a6[5].elfEnumLogfontEx.elfLogFont.lfFaceName[10];
   }
-  *((_DWORD *)this + 62) = v53;
-  *((_DWORD *)this + 63) |= (*(_DWORD *)&v52[5].elfEnumLogfontEx.elfLogFont.lfFaceName[12] >> 5) & 0x100;
-  *((_DWORD *)this + 63) |= (*(_DWORD *)&v52[5].elfEnumLogfontEx.elfLogFont.lfFaceName[12] & 8) << 7;
-  v54 = PDEVOBJ::cFonts((PDEVOBJ *)&a6);
-  v55 = 0x10000;
-  v56 = v54 != 0;
-  v57 = 0x20000000;
-  v58 = a6;
-  *((_DWORD *)this + 63) |= v56 ? 0x200 : 0;
-  v59 = *((_DWORD *)this + 41);
-  if ( v58[5].elfEnumLogfontEx.elfLogFont.lfEscapement )
+  *((_DWORD *)this + 62) = v50;
+  *((_DWORD *)this + 63) |= (*(_DWORD *)&v49[5].elfEnumLogfontEx.elfLogFont.lfFaceName[12] >> 5) & 0x100;
+  *((_DWORD *)this + 63) |= (*(_DWORD *)&v49[5].elfEnumLogfontEx.elfLogFont.lfFaceName[12] & 8) << 7;
+  v51 = PDEVOBJ::cFonts((PDEVOBJ *)&a6);
+  v52 = 0x10000;
+  v53 = v51 != 0;
+  v54 = 0x20000000;
+  v55 = a6;
+  *((_DWORD *)this + 63) |= v53 ? 0x200 : 0;
+  v56 = *((_DWORD *)this + 41);
+  if ( v55[5].elfEnumLogfontEx.elfLogFont.lfEscapement )
   {
-    v55 = 0;
+    v52 = 0;
   }
-  v60 = *((_DWORD *)this + 63) | v55;
-  *((_DWORD *)this + 63) = v60;
-  if ( v58[5].elfEnumLogfontEx.elfLogFont.lfEscapement != 4 )
+  v57 = *((_DWORD *)this + 63) | v52;
+  *((_DWORD *)this + 63) = v57;
+  if ( v55[5].elfEnumLogfontEx.elfLogFont.lfEscapement != 4 )
   {
-    v57 = 0;
+    v54 = 0;
   }
-  v61 = v60 | v57;
-  *((_DWORD *)this + 63) = v61;
-  v62 = v59 < 0;
-  if ( !v59 )
+  v58 = v57 | v54;
+  *((_DWORD *)this + 63) = v58;
+  v59 = v56 < 0;
+  if ( !v56 )
   {
-    v59 = *(_DWORD *)&v58[4].elfEnumLogfontEx.elfFullName[12];
-    v61 |= 8u;
-    *((_DWORD *)this + 63) = v61;
-    v62 = v59 < 0;
-    *((_DWORD *)this + 41) = v59;
+    v56 = *(_DWORD *)&v55[4].elfEnumLogfontEx.elfFullName[12];
+    v58 |= 8u;
+    *((_DWORD *)this + 63) = v58;
+    v59 = v56 < 0;
+    *((_DWORD *)this + 41) = v56;
   }
-  if ( v62 )
+  if ( v59 )
   {
-    v61 |= 2u;
-    *((_DWORD *)this + 63) = v61;
-    *((_DWORD *)this + 41) = -v59;
+    v58 |= 2u;
+    *((_DWORD *)this + 63) = v58;
+    *((_DWORD *)this + 41) = -v56;
   }
-  v63 = *(_DWORD *)(*((_QWORD *)this + 1) + 16LL);
-  *((_DWORD *)this + 43) = v63;
-  if ( !v63 )
+  v60 = *(_DWORD *)(*((_QWORD *)this + 1) + 16LL);
+  *((_DWORD *)this + 43) = v60;
+  if ( !v60 )
   {
     *((_DWORD *)this + 43) = 400;
-    *((_DWORD *)this + 63) = v61 | 0x200000;
+    *((_DWORD *)this + 63) = v58 | 0x200000;
   }
   if ( !**((_WORD **)this + 2) )
   {

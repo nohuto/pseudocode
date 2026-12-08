@@ -36,7 +36,7 @@ __int64 __fastcall xxxTargetingHitTest(
   bool v9; // zf
   unsigned int v10; // r13d
   __int64 v11; // r10
-  tagRECT *v12; // r8
+  RECT *v12; // r8
   int v14; // edi
   const struct tagWND *v16; // rsi
   __int64 v17; // r12
@@ -60,7 +60,7 @@ __int64 __fastcall xxxTargetingHitTest(
   unsigned int v35; // r15d
   __int64 v36; // r8
   const RECT *v37; // rdx
-  __int64 v38; // rcx
+  struct tagWND **v38; // rcx
   __int64 v39; // rdx
   __int64 v40; // rcx
   __int64 v41; // r8
@@ -226,14 +226,9 @@ __int64 __fastcall xxxTargetingHitTest(
     {
       ++*(_DWORD *)(a4 + 88);
       ThreadLock(*((_QWORD *)v16 + 14), (__int64)&v57);
-      v38 = *((_QWORD *)v16 + 14);
+      v38 = (struct tagWND **)*((_QWORD *)v16 + 14);
       v55 = rcDst;
-      v17 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD))xxxWindowHitTestWithTargeting)(
-              v38,
-              v50,
-              a4,
-              &v55,
-              (unsigned __int16)a7);
+      v17 = xxxWindowHitTestWithTargeting(v38, v50, a4, &v55, (unsigned __int16)a7);
       ThreadUnlock1(v40, v39, v41);
       --*(_DWORD *)(a4 + 88);
 LABEL_42:

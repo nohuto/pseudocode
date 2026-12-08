@@ -64,7 +64,7 @@ __int64 __fastcall DXGPROCESS::CreateDxgProcess(
   unsigned int v37; // [rsp+28h] [rbp-50h]
   _BYTE v38[16]; // [rsp+50h] [rbp-28h] BYREF
 
-  CurrentProcess = PsGetCurrentProcess(a1, a2);
+  CurrentProcess = PsGetCurrentProcess();
   v10 = 0;
   v11 = (struct _EPROCESS *)CurrentProcess;
   if ( !a2 )

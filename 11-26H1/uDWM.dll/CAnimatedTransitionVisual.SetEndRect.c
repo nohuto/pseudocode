@@ -46,7 +46,7 @@ void __fastcall CAnimatedTransitionVisual::SetEndRect(CAnimatedTransitionVisual 
 {
   int *v2; // rax
   __int64 v3; // r8
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   *(struct tagRECT *)((char *)this + 808) = *a2;
   v2 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v4);

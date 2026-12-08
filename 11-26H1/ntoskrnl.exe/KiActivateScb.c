@@ -9,33 +9,33 @@
  *     <none>
  */
 
-__int16 __fastcall KiActivateScb(__int64 a1, __int64 a2)
+__int16 __fastcall KiActivateScb(struct _KPRCB *a1, struct _KSCB *a2)
 {
-  __int64 v2; // rcx
-  _QWORD *v3; // r8
+  _LIST_ENTRY *p_ActiveScbList; // rcx
+  struct _LIST_ENTRY *Blink; // r8
   __int16 result; // ax
 
-  v2 = a1 + 35672;
-  while ( a2 && (*(_WORD *)(a2 + 128) & 0x200) == 0 )
+  p_ActiveScbList = &a1->ActiveScbList;
+  while ( a2 && (a2->PrcbLockFlags & 0x200) == 0 )
   {
-    v3 = *(_QWORD **)(v2 + 8);
-    if ( *v3 != v2 )
+    Blink = p_ActiveScbList->Blink;
+    if ( Blink->Flink != p_ActiveScbList )
     {
       __fastfail(3u);
     }
-    *(_QWORD *)(a2 + 96) = v3;
-    *(_QWORD *)(a2 + 88) = v2;
-    *v3 = a2 + 88;
-    *(_QWORD *)(v2 + 8) = a2 + 88;
-    v2 = a2 + 88;
-    result = *(_WORD *)(a2 + 128) & 0xF1FF | 0x200;
-    *(_WORD *)(a2 + 128) = result;
-    a2 = *(_QWORD *)(a2 + 440);
+    a2->PerProcessorActiveList.Blink = Blink;
+    a2->PerProcessorActiveList.Flink = p_ActiveScbList;
+    Blink->Flink = &a2->PerProcessorActiveList;
+    p_ActiveScbList->Blink = &a2->PerProcessorActiveList;
+    p_ActiveScbList = &a2->PerProcessorActiveList;
+    result = a2->PrcbLockFlags & 0xF1FF | 0x200;
+    a2->PrcbLockFlags = result;
+    a2 = a2->Parent;
     if ( !a2 )
     {
       break;
     }
-    ++*(_QWORD *)(a2 + 416);
+    ++a2->ActiveChildScbs;
   }
   return result;
 }

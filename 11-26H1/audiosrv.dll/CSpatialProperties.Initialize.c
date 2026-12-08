@@ -26,7 +26,7 @@
 __int64 __fastcall CSpatialProperties::Initialize(
         CSpatialProperties *this,
         struct EffectPack *a2,
-        struct tWAVEFORMATEX *a3)
+        const struct tWAVEFORMATEX *a3)
 {
   wchar_t *v4; // r12
   __int64 *v5; // r14
@@ -88,7 +88,7 @@ __int64 __fastcall CSpatialProperties::Initialize(
   struct WAVEFORMATEXTENSIBLE v62; // [rsp+78h] [rbp-11h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
 
-  v58 = a3;
+  v58 = (struct tWAVEFORMATEX *)a3;
   v56 = a2;
   v4 = *(wchar_t **)(*((_QWORD *)this + 5) + 48LL);
   v60 = this;

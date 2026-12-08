@@ -30,14 +30,14 @@ __int64 __fastcall CWin32ApplicationView::GetPosition(CWin32ApplicationView *thi
   IUnknown *punk; // [rsp+30h] [rbp-40h] BYREF
   volatile signed __int32 *v17; // [rsp+38h] [rbp-38h] BYREF
   CWin32ApplicationView *v18; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v19; // [rsp+48h] [rbp-28h]
+  struct _GUID v19; // [rsp+48h] [rbp-28h]
   void **v20; // [rsp+58h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+18h]
 
   v4 = 0;
   *a3 = 0LL;
   v18 = this;
-  v19 = (__int128)*a2;
+  v19 = *a2;
   v20 = a3;
   punk = 0LL;
   GlobalsUtility::CGlobals_ApplicationViewManagement::CGlobals_::Get__lambda_45f761d2d247477984b20cf6ec7ae807___((__int64 *)&punk);

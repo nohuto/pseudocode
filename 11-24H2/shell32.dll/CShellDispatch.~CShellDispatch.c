@@ -13,7 +13,7 @@ void __fastcall CShellDispatch::~CShellDispatch(CShellDispatch *this)
   *((_QWORD *)this + 1) = &CShellDispatch::`vftable'{for `CObjectSafety'};
   *((_QWORD *)this + 3) = &CShellDispatch::`vftable'{for `CImpIDispatch'};
   *((_QWORD *)this + 8) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
   *((_QWORD *)this + 3) = &CImpIDispatch::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
 }

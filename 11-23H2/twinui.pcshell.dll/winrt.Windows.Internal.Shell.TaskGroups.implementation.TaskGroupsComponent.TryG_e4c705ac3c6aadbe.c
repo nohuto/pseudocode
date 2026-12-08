@@ -50,7 +50,7 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::
       (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v14);
     if ( v9 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v14);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&v14);
     }
   }
   else

@@ -28,7 +28,7 @@ PRTL_DYNAMIC_HASH_TABLE_ENTRY RtlStronglyEnumerateEntryHashTable(
     }
     else
     {
-      result = (PRTL_DYNAMIC_HASH_TABLE_ENTRY)RtlpGetChainHead((__int64)v4, BucketIndex);
+      result = (PRTL_DYNAMIC_HASH_TABLE_ENTRY)RtlpGetChainHead(v4, BucketIndex);
       ChainHead = result;
     }
     while ( 1 )

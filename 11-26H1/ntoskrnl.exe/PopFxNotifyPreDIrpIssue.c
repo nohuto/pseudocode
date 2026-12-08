@@ -10,9 +10,9 @@
  *     PopFxNextParentRelationSafe
  */
 
-bool __fastcall PopFxNotifyPreDIrpIssue(__int64 a1, __int64 a2)
+bool __fastcall PopFxNotifyPreDIrpIssue(__int64 a1, PIRP a2)
 {
-  __int64 v2; // rsi
+  PIRP v2; // rsi
   __int64 v4; // rbx
   signed __int32 v5; // eax
   signed __int32 v6; // ett
@@ -27,7 +27,7 @@ bool __fastcall PopFxNotifyPreDIrpIssue(__int64 a1, __int64 a2)
   __int64 v16; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = a2;
-  v4 = *(_QWORD *)(a2 + 72LL * *(char *)(a2 + 66) + 200);
+  v4 = *((_QWORD *)&a2->Tail.CompletionKey + 9 * a2->StackCount + 10);
   if ( *(_DWORD *)(v4 + 192) == 1 )
   {
     goto LABEL_7;
@@ -42,7 +42,7 @@ bool __fastcall PopFxNotifyPreDIrpIssue(__int64 a1, __int64 a2)
   while ( v6 != v5 );
   if ( (v5 & 0x4000) == 0 )
   {
-    PopDiagTraceFxDeviceInvalidTransition(a1, a2);
+    PopDiagTraceFxDeviceInvalidTransition(a1, (__int64)a2);
   }
   if ( *(_DWORD *)(v4 + 192) == 1 )
   {
@@ -93,5 +93,5 @@ LABEL_7:
       KeReleaseSpinLock((PKSPIN_LOCK)(a1 + 1192), v14);
     }
   }
-  return v2 != 0;
+  return v2 != 0LL;
 }

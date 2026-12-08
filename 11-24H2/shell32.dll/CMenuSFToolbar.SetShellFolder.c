@@ -13,14 +13,14 @@
 
 __int64 __fastcall CMenuSFToolbar::SetShellFolder(CMenuSFToolbar *this, IUnknown *a2, const ITEMIDLIST *a3)
 {
-  __int64 *v5; // rsi
+  IUnknown *v5; // rsi
   unsigned int v6; // ebp
-  __int64 v7; // rcx
+  IUnknown v7; // rcx
   _DWORD *v8; // rax
   _DWORD *v9; // rbx
   unsigned int v11; // [rsp+20h] [rbp-28h] BYREF
 
-  v5 = (__int64 *)((char *)this + 520);
+  v5 = (IUnknown *)((char *)this + 520);
   v6 = CSFToolbar::SetShellFolder(this, a2, a3);
   SafeRelease<IViewSettings>(v5);
   if ( a2 )
@@ -30,13 +30,13 @@ __int64 __fastcall CMenuSFToolbar::SetShellFolder(CMenuSFToolbar *this, IUnknown
       &GUID_2f711b17_773c_41d4_93fa_7f23edcecb66,
       (char *)this + 520);
   }
-  v7 = *v5;
-  if ( *v5 )
+  v7.lpVtbl = v5->lpVtbl;
+  if ( v5->lpVtbl )
   {
     if ( (*((_DWORD *)this + 106) & 0x200) != 0 )
     {
       v11 = 0;
-      if ( (*(int (__fastcall **)(__int64, _QWORD, unsigned int *))(*(_QWORD *)v7 + 128LL))(v7, 0LL, &v11) >= 0 )
+      if ( (*((int (__fastcall **)(IUnknown, _QWORD, unsigned int *))v7.lpVtbl->QueryInterface + 16))(v7, 0LL, &v11) >= 0 )
       {
         v8 = operator new(0x38uLL);
         v9 = v8;
@@ -44,7 +44,10 @@ __int64 __fastcall CMenuSFToolbar::SetShellFolder(CMenuSFToolbar *this, IUnknown
         {
           *v8 = 56;
           v8[1] = 16;
-          if ( (*(int (__fastcall **)(__int64, _QWORD, _DWORD *))(*(_QWORD *)*v5 + 144LL))(*v5, v11, v8) >= 0 )
+          if ( (*((int (__fastcall **)(struct IUnknownVtbl *, _QWORD, _DWORD *))v5->lpVtbl->QueryInterface + 18))(
+                 v5->lpVtbl,
+                 v11,
+                 v8) >= 0 )
           {
             *((_DWORD *)this + 135) = v9[12];
           }

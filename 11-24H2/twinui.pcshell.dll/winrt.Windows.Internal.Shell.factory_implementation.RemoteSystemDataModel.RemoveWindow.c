@@ -57,7 +57,7 @@ char __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   v4 = (const struct winrt::hstring *)std::optional<winrt::hstring>::value((__int64)v14);
   winrt::hstring::hstring((winrt::hstring *)&v19, v4);
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Remove(
-    (__int64 *)this + 19,
+    (struct IUnknown *)this + 19,
     (__int64 *)a2);
   v15 = v19;
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>::TryLookup(

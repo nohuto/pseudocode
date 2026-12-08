@@ -13,67 +13,67 @@
  *     <none>
  */
 
-__int64 __fastcall NvmeProtocolSpecificRequestGetData(__int64 a1, char a2, _QWORD *a3, char *a4)
+__int64 __fastcall NvmeProtocolSpecificRequestGetData(PIRP a1, char a2, _QWORD *a3, char *a4)
 {
-  __int64 v4; // rax
-  unsigned int v7; // r10d
-  int v8; // eax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  unsigned int Options; // r10d
+  unsigned int LowPart; // eax
   char v9; // r9
   char v10; // r11
-  __int64 *v11; // r8
-  _QWORD *v12; // rdx
-  __int64 *v13; // rcx
+  _IRP *MasterIrp; // r8
+  _IRP *p_MdlAddress; // rdx
+  _IRP *v13; // rcx
   __int64 v14; // rax
   int v15; // eax
   int v16; // eax
   bool v17; // cf
   __int64 result; // rax
 
-  v4 = *(_QWORD *)(a1 + 184);
+  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
   *a3 = 0LL;
   *a4 = 0;
-  v7 = *(_DWORD *)(v4 + 16);
-  if ( v7 < 8 )
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  if ( Options < 8 )
   {
     return 3221225485LL;
   }
-  v8 = *(_DWORD *)(v4 + 24);
+  LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   v9 = 1;
-  if ( v8 == 2954240 )
+  if ( LowPart == 2954240 )
   {
     v10 = 1;
   }
   else
   {
-    if ( v8 != 2987004 )
+    if ( LowPart != 2987004 )
     {
       return 3221225485LL;
     }
     v10 = 0;
   }
-  v11 = *(__int64 **)(a1 + 24);
+  MasterIrp = a1->AssociatedIrp.MasterIrp;
   if ( a2 )
   {
-    v12 = *(_QWORD **)(a1 + 24);
-    v13 = (__int64 *)((char *)v11 + v7 - 8);
-    v14 = *v13;
+    p_MdlAddress = a1->AssociatedIrp.MasterIrp;
+    v13 = (_IRP *)((char *)MasterIrp + Options - 8);
+    v14 = *(_QWORD *)&v13->Type;
   }
   else
   {
-    v14 = *v11;
-    v12 = v11 + 1;
-    v13 = *(__int64 **)(a1 + 24);
+    v14 = *(_QWORD *)&MasterIrp->Type;
+    p_MdlAddress = (_IRP *)&MasterIrp->MdlAddress;
+    v13 = a1->AssociatedIrp.MasterIrp;
   }
-  if ( !HIDWORD(*v13) )
+  if ( !HIDWORD(*(_QWORD *)&v13->Type) )
   {
     v15 = v14 - 49;
     if ( v15 && (v16 = v15 - 1) != 0 )
     {
-      if ( (unsigned int)(v16 - 17) <= 1 && v7 >= 0x50 )
+      if ( (unsigned int)(v16 - 17) <= 1 && Options >= 0x50 )
       {
-        ++v12;
+        p_MdlAddress = (_IRP *)((char *)p_MdlAddress + 8);
 LABEL_20:
-        *a3 = v12;
+        *a3 = p_MdlAddress;
         result = 0LL;
         *a4 = v9;
         return result;
@@ -83,11 +83,11 @@ LABEL_20:
     {
       if ( v10 )
       {
-        v17 = v7 < 0x30;
+        v17 = Options < 0x30;
       }
       else
       {
-        v17 = v7 < 0x48;
+        v17 = Options < 0x48;
       }
       if ( !v17 )
       {

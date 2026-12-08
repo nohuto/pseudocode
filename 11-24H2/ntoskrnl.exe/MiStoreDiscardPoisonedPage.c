@@ -161,7 +161,7 @@ LABEL_16:
       }
       MiDecommitInitializePacket((__int64)v39, v5, 1LL, 0LL, (__int64)PageTablePfnBuddyRaw, v17, 1, &v33, (__int64)v37);
       p_Blink = (__int64)&PageTablePfnBuddyRaw[2].ReadyListHead.Blink;
-      v30 = MiLockWorkingSetShared((__int64)&PageTablePfnBuddyRaw[2].ReadyListHead.Blink);
+      v30 = MiLockWorkingSetShared((PEPROCESS)((char *)PageTablePfnBuddyRaw + 1024));
       MiMakeSystemAddressValid(v5, (*(_DWORD *)(v17 + 48) >> 12) & 0x7F, v30, 0);
       v20 = *(_QWORD *)v5;
       v19 = ((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;

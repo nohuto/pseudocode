@@ -26,10 +26,10 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, __int64 *a2, char a3)
   __int64 *v10; // r15
   __int64 v11; // r8
   __int64 v12[9]; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v13; // [rsp+80h] [rbp+8h]
+  _DWORD *v13; // [rsp+80h] [rbp+8h]
   char v15; // [rsp+98h] [rbp+20h] BYREF
 
-  v13 = (__int64)a1;
+  v13 = a1;
   v4 = *a2;
   v5 = 0;
   v15 = 0;
@@ -104,7 +104,7 @@ void __fastcall TxfUndoChangesToTxfFcb(_DWORD *a1, __int64 *a2, char a3)
       {
         if ( (*(_DWORD *)(v7 + 4) & 1) != 0 )
         {
-          TxfTransRemoveTxfFcbFromPendingList(v13, *(_QWORD *)(v7 + 24), v7, &v15);
+          TxfTransRemoveTxfFcbFromPendingList((__int64)v13, *(_QWORD *)(v7 + 24), v7, &v15);
           *(_DWORD *)(v7 + 4) &= 0xFBFFFFFE;
           *(_QWORD *)(v7 + 24) = 0LL;
           v6 = 1;

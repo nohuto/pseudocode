@@ -13,21 +13,22 @@
  *     RtlSidDominatesForTrust
  */
 
-__int64 __fastcall SepLocateTokenTrustLevel(__int64 *a1)
+__int64 __fastcall SepLocateTokenTrustLevel(SECURITY_SUBJECT_CONTEXT *a1)
 {
-  __int64 v1; // rbx
-  __int64 v2; // r11
+  _QWORD *ClientToken; // rbx
+  _QWORD *PrimaryToken; // r11
   BOOLEAN DominatesTrust; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *a1;
-  v2 = a1[2];
+  ClientToken = a1->ClientToken;
+  PrimaryToken = a1->PrimaryToken;
   DominatesTrust = 0;
-  if ( v1 && (RtlSidDominatesForTrust(*(PSID *)(v2 + 1104), *(PSID *)(v1 + 1104), &DominatesTrust), DominatesTrust) )
+  if ( ClientToken
+    && (RtlSidDominatesForTrust((PSID)PrimaryToken[138], (PSID)ClientToken[138], &DominatesTrust), DominatesTrust) )
   {
-    return *(_QWORD *)(v1 + 1104);
+    return ClientToken[138];
   }
   else
   {
-    return *(_QWORD *)(v2 + 1104);
+    return PrimaryToken[138];
   }
 }

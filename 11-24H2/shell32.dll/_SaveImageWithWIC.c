@@ -30,7 +30,7 @@ __int64 __fastcall _SaveImageWithWIC(
   {
     StreamOfWICBitmapSourceWithOptions = 0;
   }
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v10);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&v10);
   if ( !v10 )
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);

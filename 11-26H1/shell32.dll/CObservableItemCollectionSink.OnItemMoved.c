@@ -14,17 +14,18 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall CObservableItemCollectionSink::OnItemMoved(RTL_SRWLOCK *this, struct IItem *a2, struct IItem *a3)
 {
-  void *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   int v8; // [rsp+20h] [rbp-48h]
   _EVENT_DATA_DESCRIPTOR v9; // [rsp+30h] [rbp-38h] BYREF
   struct IItem *v10; // [rsp+40h] [rbp-28h] BYREF
   struct IItem *v11; // [rsp+48h] [rbp-20h] BYREF
 
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
   {
     v8 = BYTE5(this[13].Ptr);
-    WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, (__int64)a3, (__int64)this, v8);
+    WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)a3, (__int64)this, v8);
   }
   if ( BYTE5(this[13].Ptr) )
   {

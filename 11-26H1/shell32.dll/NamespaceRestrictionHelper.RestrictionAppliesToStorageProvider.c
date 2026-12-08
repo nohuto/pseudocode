@@ -18,12 +18,12 @@ __int64 __fastcall NamespaceRestrictionHelper::RestrictionAppliesToStorageProvid
   int v7; // eax
   unsigned int v8; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  const unsigned __int16 *v11; // [rsp+30h] [rbp+8h] BYREF
+  NamespaceRestrictionHelper *v11; // [rsp+30h] [rbp+8h] BYREF
 
-  v11 = (const unsigned __int16 *)this;
+  v11 = this;
   *a4 = 0;
   LOBYTE(v11) = 0;
-  if ( (int)IsShellItemUnderStorageProviderAndShowsState((__int64)a2, &v11) < 0 )
+  if ( (int)IsShellItemUnderStorageProviderAndShowsState(a2, (const unsigned __int16 **)&v11) < 0 )
   {
     return 0LL;
   }

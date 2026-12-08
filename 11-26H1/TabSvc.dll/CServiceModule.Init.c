@@ -19,7 +19,7 @@ __int64 __fastcall CServiceModule::Init(
         unsigned int a3,
         unsigned __int16 **a4)
 {
-  struct _GUID *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned int v7; // ebp
   __int64 v8; // rcx
   __int64 v9; // r8
@@ -33,31 +33,32 @@ __int64 __fastcall CServiceModule::Init(
   _QWORD *v17; // rax
   _QWORD *v18; // rax
   _QWORD *v19; // rax
-  struct _GUID *v20; // r10
+  WPP_TRACE_CONTROL_BLOCK *v20; // r10
   __int64 v21; // rbx
   __int64 v22; // rcx
   __int64 v23; // r8
   __int64 v24; // r9
-  const char *v26; // [rsp+78h] [rbp+10h] BYREF
+  const unsigned __int16 *v26; // [rsp+78h] [rbp+10h] BYREF
   unsigned __int16 **v27; // [rsp+88h] [rbp+20h]
 
   v27 = a4;
-  v26 = (const char *)a2;
+  v26 = a2;
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x10u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::Init");
     v6 = WPP_GLOBAL_Control;
   }
   v7 = 1;
-  if ( v6 != (struct _GUID *)&WPP_GLOBAL_Control && (v6[1].Data4[4] & 0x10) != 0 )
+  if ( v6 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v6->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sS(
-      *(_QWORD *)&v6[1].Data1,
+      v6->Logger,
       0x11u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::Init",
@@ -66,13 +67,13 @@ __int64 __fastcall CServiceModule::Init(
   TraceLoggingRegisterEx_EtwEventRegister_EtwEventSetInformation((char *)&dword_1800491A8);
   if ( (unsigned int)dword_1800491A8 > 5 && tlgKeywordOn((__int64)&dword_1800491A8, 0x4000000LL) )
   {
-    v26 = (const char *)L"TextInputManagementService";
+    v26 = L"TextInputManagementService";
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
       v8,
       byte_180041DF9,
       v9,
       v10,
-      (const WCHAR **)&v26);
+      &v26);
   }
   *((_QWORD *)this + 3) = 0LL;
   *((_QWORD *)this + 8) = 0LL;
@@ -198,10 +199,10 @@ __int64 __fastcall CServiceModule::Init(
     if ( !*(_QWORD *)v12 )
     {
       v7 = 0;
-      if ( v20 != (struct _GUID *)&WPP_GLOBAL_Control && (v20[1].Data4[4] & 4) != 0 )
+      if ( v20 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v20->Flags[0] & 4) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&v20[1].Data1,
+          v20->Logger,
           0x12u,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::Init");
@@ -209,13 +210,13 @@ __int64 __fastcall CServiceModule::Init(
       }
       if ( (unsigned int)dword_1800491A8 > 5 && tlgKeywordOn((__int64)&dword_1800491A8, 0x4000000LL) )
       {
-        v26 = "Failed to allocate ProcessInfo.";
+        v26 = (const unsigned __int16 *)"Failed to allocate ProcessInfo.";
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>>(
           v22,
           byte_1800421E5,
           v23,
           v24,
-          (const unsigned __int16 **)&v26);
+          &v26);
         v20 = WPP_GLOBAL_Control;
       }
     }
@@ -228,10 +229,11 @@ __int64 __fastcall CServiceModule::Init(
   {
     *((_DWORD *)this + 22) = 1;
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x13u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::Init");

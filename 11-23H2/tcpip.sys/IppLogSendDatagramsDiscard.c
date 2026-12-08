@@ -59,7 +59,7 @@ void __fastcall IppLogSendDatagramsDiscard(__int64 a1, _QWORD *a2, __int64 a3, _
     a5,
     PacketCount,
     0,
-    (__int64)a4,
+    (NET_BUFFER_LIST *)a4,
     v16,
     v17,
     a6);

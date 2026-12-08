@@ -46,7 +46,7 @@ __int64 __fastcall SystemSettings::DataModel::CLanguageAddInputMethodSetting::Ge
              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
              a3);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 34);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)this + 34);
   *v7 = 0LL;
   v8 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v13 = v8;

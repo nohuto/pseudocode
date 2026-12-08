@@ -32,7 +32,7 @@ __int64 __fastcall MiInitializeNewUltraHugeContext(__int64 a1, __int64 a2)
   __int64 v16; // rcx
   __int64 result; // rax
   __int64 v18; // r14
-  _OWORD v19[4]; // [rsp+20h] [rbp-48h] BYREF
+  LIST_ENTRY v19[4]; // [rsp+20h] [rbp-48h] BYREF
   int v21; // [rsp+78h] [rbp+10h] BYREF
 
   v2 = *(_QWORD *)(a2 + 176);
@@ -54,7 +54,7 @@ __int64 __fastcall MiInitializeNewUltraHugeContext(__int64 a1, __int64 a2)
   *(_QWORD *)(a2 + 104) = a2 + 112;
   *(_DWORD *)(a2 + 324) = 1;
   *(_BYTE *)(a2 + 112) |= 1u;
-  MiInitializePageColorBase(0LL, *(_DWORD *)(a2 + 320) + 1, (__int64)v19);
+  MiInitializePageColorBase(0LL, *(_DWORD *)(a2 + 320) + 1, v19);
   UltraThreadContext = MiCreateUltraThreadContext(a2 + 184, (__int64)v19, 1, 1);
   if ( v5 )
   {

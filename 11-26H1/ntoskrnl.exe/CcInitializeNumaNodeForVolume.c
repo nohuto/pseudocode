@@ -24,7 +24,7 @@ char __fastcall CcInitializeNumaNodeForVolume(__int64 a1, _DWORD *a2, __int64 a3
   _QWORD *v17; // rax
   unsigned int v18; // ebp
   _QWORD *v19; // rax
-  _QWORD *v20; // rax
+  _DWORD **v20; // rax
   _QWORD *v21; // rax
   _QWORD *v22; // rax
 
@@ -142,8 +142,8 @@ LABEL_4:
     v19[2] = CcCachemapUninitWorkerThread;
     v19[3] = v19;
     *v19 = 0LL;
-    v20 = (_QWORD *)*((_QWORD *)a2 + 21);
-    if ( (_DWORD *)*v20 != a2 + 40 )
+    v20 = (_DWORD **)*((_QWORD *)a2 + 21);
+    if ( *v20 != a2 + 40 )
     {
       goto LABEL_10;
     }

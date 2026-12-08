@@ -12,16 +12,16 @@
  *     KiInitializeTimer2Data
  */
 
-__int64 __fastcall KeInitializeTimerTable(__int64 a1)
+__int64 __fastcall KeInitializeTimerTable(struct _KPRCB *a1)
 {
-  __int64 v2; // rax
+  _LIST_ENTRY *p_Entry; // rax
   __int64 v3; // rdx
   __int64 v4; // rcx
   __int64 v6; // rdi
   PVOID Pool2; // rdx
   __int64 v8; // rcx
 
-  if ( !*(_DWORD *)(a1 + 36) )
+  if ( !a1->Number )
   {
     if ( KiSerializeTimerExpiration )
     {
@@ -36,10 +36,10 @@ __int64 __fastcall KeInitializeTimerTable(__int64 a1)
     }
     KiInitializeTimer2Data();
   }
-  if ( !KiPendingTimerBitmaps[2 * *(unsigned __int8 *)(a1 + 208) + 1] )
+  if ( !KiPendingTimerBitmaps[2 * a1->Group + 1] )
   {
     v6 = 0x4000LL;
-    if ( *(_BYTE *)(a1 + 208) )
+    if ( a1->Group )
     {
       if ( KiSerializeTimerExpiration )
       {
@@ -62,35 +62,35 @@ __int64 __fastcall KeInitializeTimerTable(__int64 a1)
         v6 = 32LL;
       }
     }
-    v8 = 2LL * *(unsigned __int8 *)(a1 + 208);
+    v8 = 2LL * a1->Group;
     KiPendingTimerBitmaps[v8] = 8 * v6;
     KiPendingTimerBitmaps[v8 + 1] = (__int64)Pool2;
   }
-  *(_DWORD *)(a1 + 14528) = SharedUserData.TickCount.LowPart;
-  KeInitializeDpc((PRKDPC)(a1 + 33776), (PKDEFERRED_ROUTINE)KiTimerExpirationDpc, 0LL);
-  if ( !*(_QWORD *)(a1 + 33832) )
+  a1->LastTick = SharedUserData.TickCount.LowPart;
+  KeInitializeDpc(&a1->TimerExpirationDpc, (PKDEFERRED_ROUTINE)KiTimerExpirationDpc, 0LL);
+  if ( !a1->TimerExpirationDpc.DpcData )
   {
-    *(_WORD *)(a1 + 33778) = *(_DWORD *)(a1 + 36) + 2048;
+    a1->TimerExpirationDpc.Number = a1->Number + 2048;
   }
-  v2 = a1 + 17160;
+  p_Entry = &a1->TimerTable.TimerEntries[0][0].Entry;
   v3 = 2LL;
   do
   {
     v4 = 256LL;
     do
     {
-      *(_QWORD *)(v2 - 8) = 0LL;
-      *(_QWORD *)(v2 + 8) = v2;
-      *(_QWORD *)v2 = v2;
-      *(_DWORD *)(v2 + 20) = -1;
-      *(_DWORD *)(v2 + 16) = 0;
-      v2 += 32LL;
+      p_Entry[-1].Blink = 0LL;
+      p_Entry->Blink = p_Entry;
+      p_Entry->Flink = p_Entry;
+      HIDWORD(p_Entry[1].Flink) = -1;
+      LODWORD(p_Entry[1].Flink) = 0;
+      p_Entry += 2;
       --v4;
     }
     while ( v4 );
     --v3;
   }
   while ( v3 );
-  KiInitializeForceIdle(a1);
+  KiInitializeForceIdle((__int64)a1);
   return 0LL;
 }

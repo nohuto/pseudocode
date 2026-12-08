@@ -31,13 +31,13 @@ __int64 __fastcall VisualCollection::InsertRelative(
   const char *v8; // r9
   char v9; // bl
   int v10; // esi
-  CBaseObject *v12; // r10
+  CBaseObject ***v12; // r10
   unsigned int v14; // r13d
   unsigned int v15; // eax
   __int64 v16; // r8
   char *v17; // r14
   __int64 v18; // rdx
-  struct CVisual *v19; // rcx
+  CBaseObject ***v19; // rcx
   unsigned int v20; // edx
   __int64 v21; // rcx
   int v22; // eax
@@ -50,7 +50,7 @@ __int64 __fastcall VisualCollection::InsertRelative(
   CBaseObject **v29; // rdx
   CBaseObject **v30; // r8
   struct CVisualProxy *v31; // r8
-  CBaseObject *v33; // rax
+  CBaseObject ***v33; // rax
   unsigned int v34; // ecx
   __int64 v35; // r8
   __int64 v36; // rcx
@@ -75,7 +75,7 @@ __int64 __fastcall VisualCollection::InsertRelative(
   v9 = 0;
   v44 = v4;
   v10 = -1;
-  v12 = (CBaseObject *)a2;
+  v12 = a2;
   v14 = -1;
   if ( a3 != a2 )
   {
@@ -153,7 +153,7 @@ LABEL_17:
             v34 = *((_DWORD *)v17 + 6);
           }
           while ( v14 < v34 - 1 );
-          v12 = v45;
+          v12 = (CBaseObject ***)v45;
         }
         *((_DWORD *)v17 + 6) = v34 - 1;
         if ( v9 )
@@ -252,7 +252,7 @@ LABEL_61:
       }
       else
       {
-        v22 = (*(__int64 (__fastcall **)(CBaseObject *, const char *))(*(_QWORD *)v12 + 56LL))(v12, v8);
+        v22 = ((__int64 (__fastcall *)(CBaseObject ***, const char *))(*v12)[7])(v12, v8);
         v5 = v22;
         if ( v22 >= 0 )
         {
@@ -272,7 +272,7 @@ LABEL_75:
       v18 = 0LL;
       do
       {
-        v19 = *(struct CVisual **)(v16 + v18);
+        v19 = *(CBaseObject ****)(v16 + v18);
         if ( v19 == v12 )
         {
           if ( v10 == -1 )
@@ -281,7 +281,7 @@ LABEL_75:
           }
           v14 = v15;
         }
-        if ( v19 == (struct CVisual *)a3 )
+        if ( v19 == a3 )
         {
           v10 = v15;
           v7 = *(_QWORD *)(v16 + v18);
@@ -296,7 +296,7 @@ LABEL_75:
     v21 = 0LL;
     while ( 1 )
     {
-      v33 = *(CBaseObject **)(v16 + v21);
+      v33 = *(CBaseObject ****)(v16 + v21);
       if ( v33 == v12 )
       {
         v14 = v20;

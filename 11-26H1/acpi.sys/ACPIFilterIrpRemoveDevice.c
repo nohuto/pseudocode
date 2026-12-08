@@ -88,7 +88,7 @@ LABEL_10:
   v11[-1].FileObject = v11->FileObject;
   v11[-1].Control = 0;
   v12 = a2->Tail.Overlay.CurrentStackLocation;
-  v12[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))&ACPIRootIrpCompleteRoutine;
+  v12[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))ACPIRootIrpCompleteRoutine;
   v12[-1].Context = &Event;
   v12[-1].Control = -32;
   Status = IofCallDriver(*(PDEVICE_OBJECT *)(DeviceExtension + 776), a2);

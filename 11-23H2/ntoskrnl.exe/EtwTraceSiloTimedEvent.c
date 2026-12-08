@@ -22,18 +22,16 @@ __int64 __fastcall EtwTraceSiloTimedEvent(__int64 a1, __int16 a2, __int64 a3, __
   _DWORD *v19; // rcx
   __int64 v20; // rax
   unsigned int v21; // ecx
-  __int64 v22; // [rsp+38h] [rbp-28h] BYREF
-  int v23; // [rsp+40h] [rbp-20h]
-  int v24; // [rsp+44h] [rbp-1Ch]
-  __int64 v25; // [rsp+48h] [rbp-18h]
-  int v26; // [rsp+50h] [rbp-10h]
-  int v27; // [rsp+54h] [rbp-Ch]
+  struct _EVENT_DATA_DESCRIPTOR v22; // [rsp+38h] [rbp-28h] BYREF
+  __int64 v23; // [rsp+48h] [rbp-18h]
+  int v24; // [rsp+50h] [rbp-10h]
+  int v25; // [rsp+54h] [rbp-Ch]
 
   result = EtwpHostSiloState;
-  v27 = 0;
-  v25 = a4;
+  v25 = 0;
+  v23 = a4;
   v10 = *(_DWORD *)(EtwpHostSiloState + 4248);
-  v26 = 32;
+  v24 = 32;
   while ( 1 )
   {
     v14 = !_BitScanForward(&v15, v10);
@@ -48,16 +46,16 @@ __int64 __fastcall EtwTraceSiloTimedEvent(__int64 a1, __int16 a2, __int64 a3, __
     if ( v12 && (*v12 & 0x2000) != 0 )
     {
       v13 = *(unsigned __int8 *)(EtwpHostSiloState + 2 * v11 + 4233);
-      v24 = 0;
-      v23 = 8;
-      v22 = a7 + 8 * (v13 - 1);
-      result = EtwpLogKernelEvent(
-                 (unsigned int)&v22,
-                 EtwpHostSiloState,
-                 *(unsigned __int8 *)(EtwpHostSiloState + 2 * v11 + 4232),
-                 2,
-                 a2,
-                 4200450);
+      v22.Reserved = 0;
+      v22.Size = 8;
+      v22.Ptr = a7 + 8 * (v13 - 1);
+      EtwpLogKernelEvent(
+        &v22,
+        EtwpHostSiloState,
+        *(unsigned __int8 *)(EtwpHostSiloState + 2 * v11 + 4232),
+        2u,
+        a2,
+        4200450);
     }
   }
   if ( a1 )
@@ -83,16 +81,10 @@ __int64 __fastcall EtwTraceSiloTimedEvent(__int64 a1, __int16 a2, __int64 a3, __
           if ( (*v19 & 0x2000) != 0 )
           {
             v20 = *(unsigned __int8 *)(v16 + 2 * v18 + 4233);
-            v24 = 0;
-            v23 = 8;
-            v22 = a7 + 8 * (v20 - 1);
-            result = EtwpLogKernelEvent(
-                       (unsigned int)&v22,
-                       v16,
-                       *(unsigned __int8 *)(v16 + 2 * v18 + 4232),
-                       2,
-                       a2,
-                       4200450);
+            v22.Reserved = 0;
+            v22.Size = 8;
+            v22.Ptr = a7 + 8 * (v20 - 1);
+            EtwpLogKernelEvent(&v22, v16, *(unsigned __int8 *)(v16 + 2 * v18 + 4232), 2u, a2, 4200450);
           }
         }
       }

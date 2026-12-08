@@ -1637,7 +1637,7 @@ __security_check_cookie	0x58A00	.text	__security_check_cookie.c	4917cd7ac77f520c
 __scrt_acquire_startup_lock	0x58B64	.text	__scrt_acquire_startup_lock.c	aded445845c5c3df
 __scrt_initialize_crt	0x58BA4	.text	__scrt_initialize_crt.c	f832309e7cfb5615
 __scrt_initialize_onexit_tables	0x58BE4	.text	__scrt_initialize_onexit_tables.c	dc66284993231602
-__scrt_is_nonwritable_in_current_image	0x58C78	.text	__scrt_is_nonwritable_in_current_image.c	b80b83a0096ac1c0
+__scrt_is_nonwritable_in_current_image	0x58C78	.text	__scrt_is_nonwritable_in_current_image.c	ec668b753b138049
 __scrt_release_startup_lock	0x58D18	.text	__scrt_release_startup_lock.c	90d914e77c33fe63
 __scrt_uninitialize_crt	0x58D44	.text	__scrt_uninitialize_crt.c	587967f792775359
 _onexit	0x58D74	.text	_onexit.c	38489ac20a451a2a
@@ -1891,7 +1891,7 @@ wistd::__function::__func__lambda_6d485ab87584f259c6e1e7241a6db9e9__void___cdecl
 ?AddRef@?$CComObject@VCAudioProcessor@@@ATL@@WBA@EAAKXZ	0x5C520	.text	ATL.CComObject_CAudioProcessor_.AddRef.c	93f662d09581a74b
 ?Clear@ThreadLocalData@details_abi@wil@@QEAAXXZ	0x5C530	.text	wil.details_abi.ThreadLocalData.Clear.c	a4f297c7a876d572
 ?ConvertOrientationType@@YAJW4DisplayRotation@Core@Display@Devices@Windows@@PEAW4DEVICE_ORIENTATION_TYPE@@@Z	0x5C5F0	.text	ConvertOrientationType.c	f99023b44e5f6ac2
-?CreateFromValueInternal@SemaphoreValue@details_abi@wil@@AEAAJPEBG_N_K@Z	0x5C654	.text	wil.details_abi.SemaphoreValue.CreateFromValueInternal.c	f3ab454f1f9f90f0
+?CreateFromValueInternal@SemaphoreValue@details_abi@wil@@AEAAJPEBG_N_K@Z	0x5C654	.text	wil.details_abi.SemaphoreValue.CreateFromValueInternal.c	e4893d0a6976d011
 ?CreateInstance@?$CComCreator@V?$CComAggObject@VCAPOWrapperSrv@@@ATL@@@ATL@@SAJPEAXAEBU_GUID@@PEAPEAX@Z	0x5C764	.text	ATL.CComCreator_ATL.CComAggObject_CAPOWrapperSrv__.CreateInstance.c	472ad36c471790ea
 ?CreateInstance@?$CComCreator@V?$CComAggObject@VCAudioDeviceGraph@@@ATL@@@ATL@@SAJPEAXAEBU_GUID@@PEAPEAX@Z	0x5C888	.text	ATL.CComCreator_ATL.CComAggObject_CAudioDeviceGraph__.CreateInstance.c	6f56a696447d4c9e
 ?CreateInstance@?$CComCreator@V?$CComAggObject@VCStreamInstance@@@ATL@@@ATL@@SAJPEAXAEBU_GUID@@PEAPEAX@Z	0x5C9A4	.text	ATL.CComCreator_ATL.CComAggObject_CStreamInstance__.CreateInstance.c	3d6facb914c7c5f9

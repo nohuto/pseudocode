@@ -8,7 +8,7 @@
  *     __security_check_cookie
  */
 
-void __fastcall CWallpaperRenderer::_DetermineImageScale(__int64 a1, _DWORD *a2, int a3, char a4, int *a5, int *a6)
+void __fastcall CWallpaperRenderer::_DetermineImageScale(__int64 a1, RECT *a2, int a3, char a4, int *a5, int *a6)
 {
   _DWORD *v7; // rdi
   int SystemMetrics; // ebx
@@ -61,8 +61,8 @@ LABEL_5:
     *a6 = (int)((float)((float)*a6 * v15) + 0.5);
     return;
   }
-  SystemMetrics = a2[2] - *a2;
-  v9 = a2[3] - a2[1];
+  SystemMetrics = a2->right - a2->left;
+  v9 = a2->bottom - a2->top;
   v10 = a3 - 2;
   if ( !v10 )
   {

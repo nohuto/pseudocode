@@ -59,7 +59,7 @@ void __fastcall winrt::Udwm::Transitions::implementation::UserResizeVisual::Star
   lambda_545816354afdfcb0efb7a4f85f5e27cb_::__lambda_545816354afdfcb0efb7a4f85f5e27cb_((__int64 *)&v13);
   if ( v11 )
   {
-    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v11);
+    winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)&v11);
   }
   if ( *(_QWORD *)a2 )
   {

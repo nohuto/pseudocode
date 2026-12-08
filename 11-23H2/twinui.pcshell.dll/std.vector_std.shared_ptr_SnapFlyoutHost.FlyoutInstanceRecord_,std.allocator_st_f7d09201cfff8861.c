@@ -27,7 +27,7 @@ __int64 **__fastcall std::vector<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceR
     {
       do
       {
-        std::shared_ptr<KBViewInfo>::operator=(v9, v4);
+        std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v9, v4);
         v9 += 2;
         v4 += 2;
       }

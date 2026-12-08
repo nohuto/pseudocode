@@ -74,7 +74,7 @@ void __fastcall AcpiDiagTraceThermalZoneRundown(__int64 a1)
   {
     if ( EtwEventEnabled(AcpiDiagHandle, &ACPI_ETW_EVENT_THERMAL_ZONE_RUNDOWN) )
     {
-      if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), (__int64)&DestinationString, 1) >= 0 )
+      if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), &DestinationString, 1) >= 0 )
       {
         v7 = *v3;
         v8 = 30;

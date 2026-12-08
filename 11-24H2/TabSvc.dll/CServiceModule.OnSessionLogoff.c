@@ -25,10 +25,11 @@ void __fastcall CServiceModule::OnSessionLogoff(__int64 **this, int a2)
 
   v9 = a2;
   v2 = a2;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x6Du,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::OnSessionLogoff");
@@ -55,10 +56,11 @@ void __fastcall CServiceModule::OnSessionLogoff(__int64 **this, int a2)
     v2 = v9;
   }
   CServiceModule::RemovePenSession((CServiceModule *)this, v2);
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x6Eu,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::OnSessionLogoff");

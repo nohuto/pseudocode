@@ -41,6 +41,6 @@ void __stdcall ExConvertExclusiveToSharedLite(PERESOURCE Resource)
   }
   else
   {
-    ExpConvertExclusiveToSharedLite((__int64)Resource);
+    ExpConvertExclusiveToSharedLite(Resource);
   }
 }

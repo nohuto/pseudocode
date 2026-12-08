@@ -22,7 +22,7 @@ char __fastcall ObpAuditObjectAccess(__int64 a1, unsigned __int64 a2, __int64 *a
   void **v13; // rax
   unsigned int v14; // r8d
   void *v15; // r10
-  __int64 v16; // rcx
+  unsigned __int64 v16; // rcx
   signed __int32 v18[12]; // [rsp+0h] [rbp-78h] BYREF
   void *v19; // [rsp+30h] [rbp-48h]
 

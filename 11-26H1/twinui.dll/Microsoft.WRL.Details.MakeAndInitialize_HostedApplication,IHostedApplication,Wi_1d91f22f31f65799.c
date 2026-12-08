@@ -26,9 +26,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<HostedApplication,
   struct IPrivilegedWindowOwnershipOperations *v9; // r8
   HostedApplication *v10; // rbx
   volatile int *v11; // rdx
-  _DWORD *v12; // rcx
-  _DWORD *v13; // r9
-  _DWORD *v14; // rcx
+  struct _GUID *v12; // rcx
+  GUID *v13; // r9
+  struct _GUID *v14; // rcx
   HostedApplication *v15; // r8
   _DWORD *v16; // r9
   HostedApplication *v18; // [rsp+30h] [rbp+8h] BYREF

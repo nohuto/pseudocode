@@ -139,7 +139,7 @@ LABEL_84:
       ExQueryHandleExceptionsPermanency(Count, v44, &v42);
       if ( (*(_BYTE *)(Count + 44) & 0x10) != 0 && v42 )
       {
-        ExHandleLogBadReference(Count, v4);
+        ExHandleLogBadReference(Count, v4, a2);
       }
       if ( a2 )
       {
@@ -286,7 +286,7 @@ LABEL_84:
     --*(_DWORD *)(v13 + 24);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v13);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v13);
     }
     KeAbPostRelease(v13);
     KeLeaveCriticalRegion();
@@ -349,7 +349,7 @@ LABEL_27:
             v32 = KeGetCurrentThread();
             v46 = (unsigned __int64)v30;
             --v32->KernelApcDisable;
-            v33 = KeAbPreAcquire(v30 + 74, 0LL, 1LL);
+            v33 = KeAbPreAcquire((__int64)(v30 + 74), 0LL);
             if ( !_interlockedbittestandset64(v30 + 74, 0LL) )
             {
               break;

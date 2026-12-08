@@ -83,7 +83,7 @@ __int64 __fastcall EQoSpPolicyParseUrl(__int64 a1, __int64 a2, unsigned int a3)
   v36 = a2;
   v34[1] = a3;
   v34[0] = a3 - 2;
-  v9 = RtlCanonicalizeUrl((__int64)v34, v6, v7, (__int64)&DestinationString);
+  v9 = RtlCanonicalizeUrl((__int64)v34, v6, v7, &DestinationString);
   if ( v9 < 0 )
   {
     v10 = WPP_GLOBAL_Control;

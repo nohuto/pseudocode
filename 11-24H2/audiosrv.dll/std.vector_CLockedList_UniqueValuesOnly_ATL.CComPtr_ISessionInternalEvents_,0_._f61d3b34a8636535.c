@@ -10,34 +10,34 @@
 
 // Hidden C++ exception states: #wind=1
 void __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>::_Tidy(
-        __int64 a1)
+        _RTL_CRITICAL_SECTION *a1)
 {
-  char *v2; // rbx
-  char *v3; // rsi
-  char *v4; // rcx
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rbx
+  _RTL_CRITICAL_SECTION_DEBUG *v3; // rsi
+  PRTL_CRITICAL_SECTION_DEBUG v4; // rcx
   const struct std::nothrow_t *v5; // rdx
-  char *v6; // r8
+  _RTL_CRITICAL_SECTION_DEBUG *v6; // r8
   char *v7; // rcx
 
-  v2 = *(char **)a1;
-  if ( *(_QWORD *)a1 )
+  DebugInfo = a1->DebugInfo;
+  if ( a1->DebugInfo )
   {
-    v3 = *(char **)(a1 + 8);
-    while ( v2 != v3 )
+    v3 = *(_RTL_CRITICAL_SECTION_DEBUG **)&a1->LockCount;
+    while ( DebugInfo != v3 )
     {
-      if ( *(_QWORD *)v2 )
+      if ( *(_QWORD *)&DebugInfo->Type )
       {
-        (*(void (__fastcall **)(_QWORD))(**(_QWORD **)v2 + 16LL))(*(_QWORD *)v2);
+        (*(void (__fastcall **)(_QWORD))(**(_QWORD **)&DebugInfo->Type + 16LL))(*(_QWORD *)&DebugInfo->Type);
       }
-      v2 += 16;
+      DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)((char *)DebugInfo + 16);
     }
-    v4 = *(char **)a1;
-    v5 = (const struct std::nothrow_t *)((*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFF0uLL);
+    v4 = a1->DebugInfo;
+    v5 = (const struct std::nothrow_t *)(((PRTL_CRITICAL_SECTION_DEBUG)a1->OwningThread - a1->DebugInfo) & 0xFFFFFFFFFFFFFFF0uLL);
     if ( (unsigned __int64)v5 >= 0x1000 )
     {
       v5 = (const struct std::nothrow_t *)((char *)v5 + 39);
-      v6 = (char *)*((_QWORD *)v4 - 1);
-      v7 = (char *)(v4 - v6);
+      v6 = *(_RTL_CRITICAL_SECTION_DEBUG **)&v4[-1].Flags;
+      v7 = (char *)((char *)v4 - (char *)v6);
       if ( (unsigned __int64)(v7 - 8) > 0x1F )
       {
         _o__invalid_parameter_noinfo_noreturn(v7, v5);
@@ -47,8 +47,8 @@ void __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionIn
       v4 = v6;
     }
     operator delete(v4, v5);
-    *(_QWORD *)a1 = 0LL;
-    *(_QWORD *)(a1 + 8) = 0LL;
-    *(_QWORD *)(a1 + 16) = 0LL;
+    a1->DebugInfo = 0LL;
+    *(_QWORD *)&a1->LockCount = 0LL;
+    a1->OwningThread = 0LL;
   }
 }

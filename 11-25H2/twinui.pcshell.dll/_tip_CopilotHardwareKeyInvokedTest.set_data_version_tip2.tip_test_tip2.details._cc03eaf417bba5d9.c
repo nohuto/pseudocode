@@ -18,7 +18,7 @@ _OWORD *__fastcall _tip_CopilotHardwareKeyInvokedTest::set_data_version<tip2::ti
 {
   char IsEnabled; // al
   volatile signed __int32 **v4; // rax
-  __int128 v6; // [rsp+20h] [rbp-18h] BYREF
+  GUID v6; // [rsp+20h] [rbp-18h] BYREF
 
   IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_61746113>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61746113>::GetImpl'::`2'::impl);
   tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::config_set_data_version(

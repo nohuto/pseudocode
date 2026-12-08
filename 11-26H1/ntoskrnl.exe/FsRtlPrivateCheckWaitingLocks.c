@@ -25,27 +25,26 @@
 
 void __fastcall FsRtlPrivateCheckWaitingLocks(_QWORD *a1, KSPIN_LOCK *a2, KIRQL a3)
 {
-  _QWORD **v4; // rsi
-  __int64 v5; // r13
+  KSPIN_LOCK *v4; // rsi
+  KSPIN_LOCK v5; // r13
   __int64 v6; // r12
   char v7; // al
   char v8; // r15
   char v9; // bl
   char inserted; // r12
   volatile signed __int64 *v11; // rbx
-  _QWORD *v12; // rdi
+  KSPIN_LOCK *v12; // rdi
   __int128 v13; // [rsp+30h] [rbp-30h] BYREF
   PVOID Object[2]; // [rsp+40h] [rbp-20h]
   __int128 v15; // [rsp+50h] [rbp-10h]
-  int v17; // [rsp+A8h] [rbp+48h] BYREF
-  KIRQL NewIrql; // [rsp+B0h] [rbp+50h]
+  struct _IO_STATUS_BLOCK v17; // [rsp+A8h] [rbp+48h] BYREF
 
-  NewIrql = a3;
-  v17 = 0;
-  v4 = (_QWORD **)(a2 + 3);
+  LOBYTE(v17.Information) = a3;
+  v17.Status = 0;
+  v4 = a2 + 3;
   while ( 1 )
   {
-    v12 = *v4;
+    v12 = (KSPIN_LOCK *)*v4;
     if ( !*v4 )
     {
       break;
@@ -87,8 +86,8 @@ void __fastcall FsRtlPrivateCheckWaitingLocks(_QWORD *a1, KSPIN_LOCK *a2, KIRQL 
     if ( v9 )
     {
       inserted = FsRtlPrivateInsertLock(a1, *(_QWORD *)(v6 + 48), &v13);
-      *v4 = (_QWORD *)*v12;
-      if ( v12 == (_QWORD *)a2[4] )
+      *v4 = *v12;
+      if ( v12 == (KSPIN_LOCK *)a2[4] )
       {
         a2[4] = (KSPIN_LOCK)v4;
       }
@@ -96,7 +95,7 @@ void __fastcall FsRtlPrivateCheckWaitingLocks(_QWORD *a1, KSPIN_LOCK *a2, KIRQL 
       {
         *(_QWORD *)(v5 + 56) = 0LL;
       }
-      KeReleaseSpinLock(a2, NewIrql);
+      KeReleaseSpinLock(a2, v17.Information);
       v11 = (volatile signed __int64 *)Object[1];
       if ( ObpTraceFlags )
       {
@@ -106,20 +105,20 @@ void __fastcall FsRtlPrivateCheckWaitingLocks(_QWORD *a1, KSPIN_LOCK *a2, KIRQL 
       FsRtlCompleteLockIrpReal(a1[1], v12[2], (IRP *)v5, inserted == 0 ? 0xC000009A : 0, &v17, (__int64)Object[1]);
       if ( inserted )
       {
-        if ( v17 < 0 )
+        if ( v17.Status < 0 )
         {
           FsRtlPrivateRemoveLock(a1, (__int64)&v13, 0);
         }
       }
       ObfDereferenceObjectWithTag(Object[1], 'tlfD');
-      NewIrql = KeAcquireSpinLockRaiseToDpc(a2);
-      v4 = (_QWORD **)(a2 + 3);
+      LOBYTE(v17.Information) = KeAcquireSpinLockRaiseToDpc(a2);
+      v4 = a2 + 3;
       ExFreeToNPagedLookasideList(&FsRtlWaitingLockLookasideList, v12);
     }
     else
     {
 LABEL_19:
-      v4 = (_QWORD **)v12;
+      v4 = v12;
     }
   }
 }

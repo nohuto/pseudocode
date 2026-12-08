@@ -16,7 +16,7 @@ __int64 __fastcall UserSetMITInputCallbacks(__int64 a1)
   char v4; // dl
   char v5; // r8
   __int64 v6; // rcx
-  _QWORD *v7; // rdi
+  __int64 *v7; // rdi
   __int64 v8; // rax
   unsigned int v9; // edi
   char v10; // dl
@@ -51,7 +51,7 @@ __int64 __fastcall UserSetMITInputCallbacks(__int64 a1)
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 310);
   }
-  v7 = *(_QWORD **)(SGDGetUserSessionState(v2) + 16048);
+  v7 = *(__int64 **)(SGDGetUserSessionState(v2) + 16048);
   if ( *v7 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 45);

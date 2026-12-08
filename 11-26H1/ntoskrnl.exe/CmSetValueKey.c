@@ -612,7 +612,7 @@ LABEL_131:
       goto LABEL_71;
     }
     CmpTransEnlistUowInKcb(UnitOfWork, v9.QuadPart);
-    v80 = CmpTransEnlistUowInCmTrans(v79, (__int64)v8);
+    v80 = CmpTransEnlistUowInCmTrans(v79, (struct _KLOCK_ENTRIES *)v8);
     v18 = 0;
     NameInListWithStatus = v80;
     v19 = v80;
@@ -1235,7 +1235,8 @@ LABEL_71:
   v53 = v152;
   if ( v19 >= 0 && a7 && v152 )
   {
-    *(_QWORD *)&v159 = __PAIR64__(a5, v135);
+    LODWORD(v159) = v135;
+    DWORD1(v159) = a5;
     *((_QWORD *)&v159 + 1) = v150;
     SeAdtRegistryValueChangedAuditAlarm(0LL, (__int64)v152, 0LL, &String2->Length, v136, v156, (__int64)&v158, v138);
   }

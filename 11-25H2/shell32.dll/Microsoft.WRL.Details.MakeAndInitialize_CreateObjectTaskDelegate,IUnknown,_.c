@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CreateObjectTaskDe
   unsigned int v2; // ebx
   _QWORD *v3; // rax
   _QWORD *v4; // rdi
-  _DWORD *v6; // rcx
+  GUID *v6; // rcx
   volatile int *v7; // rdx
   void *v8; // [rsp+30h] [rbp+8h] BYREF
 

@@ -46,7 +46,7 @@ void __fastcall NtfsLogTornWriteWorker(__int64 a1, char *P)
     v16[0] = 0LL;
   }
   NtfsFillVcbVolumeGuid(a1);
-  NtfsRepairGetVolumeId(a1, v4, 1, (__int64)&v12, &v10);
+  NtfsRepairGetVolumeId(a1, v4, 1, &v12, &v10);
   NtfsBuildPathNameForEventLog(a1, *(_QWORD *)(P + 140), v6, 1, v8, &DestinationString, (_BYTE *)&v10 + 1);
   if ( P[172] )
   {

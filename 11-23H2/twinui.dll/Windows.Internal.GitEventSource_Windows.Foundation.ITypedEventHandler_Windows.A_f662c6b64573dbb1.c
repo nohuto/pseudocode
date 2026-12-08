@@ -10,7 +10,7 @@
 
 __int64 __fastcall Windows::Internal::GitEventSource<Windows::Foundation::ITypedEventHandler<Windows::ApplicationModel::Activation::SplashScreen *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<-2>>::Add(
         __int64 a1,
-        __int64 a2,
+        IUnknown *a2,
         struct IUnknown **a3)
 {
   int v7; // ebx
@@ -23,7 +23,7 @@ __int64 __fastcall Windows::Internal::GitEventSource<Windows::Foundation::ITyped
   v8 = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v8);
   v7 = Windows::Internal::Details::CreateGitHelper<Windows::Foundation::ITypedEventHandler<Windows::ApplicationModel::Activation::SplashScreen *,IInspectable *>,Windows::Internal::GitPtr>(
-         a2,
+         (__int64)a2,
          &v8);
   if ( v7 >= 0 )
   {
@@ -32,7 +32,7 @@ __int64 __fastcall Windows::Internal::GitEventSource<Windows::Foundation::ITyped
       v7 = Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Storage::Pickers::Provider::FileSavePickerUI *,Windows::Storage::Pickers::Provider::TargetFileRequestedEventArgs *>,Microsoft::WRL::InvokeModeOptions<-2>>::AddInternal(
              a1,
              v8,
-             *(void **)(*(_QWORD *)a2 + 24LL),
+             a2->lpVtbl[1].QueryInterface,
              a3);
     }
     else

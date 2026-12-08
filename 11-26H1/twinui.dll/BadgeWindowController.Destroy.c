@@ -36,7 +36,7 @@ void __fastcall BadgeWindowController::Destroy(BadgeWindowController *this)
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 4);
   v4 = (__int64 **)wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
                      (__int64)this + 400,
-                     v5);
+                     (_EVENT_DATA_DESCRIPTOR *)v5);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(*v4);
   wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v5);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 6);

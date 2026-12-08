@@ -59,7 +59,7 @@ NTSTATUS __fastcall NtfsCheckpointForLogFileFull(_LIST_ENTRY *a1)
   Parameter = a1;
   v5 = 0LL;
   result = KeExpandKernelStackAndCalloutEx(
-             NtfsCheckpointForLogFileFullCallout,
+             (PEXPAND_STACK_CALLOUT)NtfsCheckpointForLogFileFullCallout,
              &Parameter,
              0x3000uLL,
              0,

@@ -19,26 +19,25 @@ __int64 __fastcall GreHidePointer(Gre::Base *a1)
   struct Gre::Base::SESSION_GLOBALS *v2; // rax
   unsigned int v3; // edi
   __int64 v4; // rbx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
+  __int64 v5; // rcx
   unsigned int updated; // ebp
-  __int64 v9; // rsi
-  struct _CURSINFO *v10; // rcx
-  int v11; // edx
-  unsigned int v12; // r8d
-  unsigned int v13; // r9d
+  __int64 v8; // rsi
+  struct _CURSINFO *v9; // rcx
+  int v10; // edx
+  unsigned int v11; // r8d
+  unsigned int v12; // r9d
   HDEV HDEV; // [rsp+48h] [rbp+10h] BYREF
-  char v15; // [rsp+50h] [rbp+18h] BYREF
-  __int64 v16; // [rsp+58h] [rbp+20h] BYREF
+  char v14; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v15; // [rsp+58h] [rbp+20h] BYREF
 
   v1 = (unsigned int)a1;
   v2 = Gre::Base::Globals(a1);
-  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v16, v2);
+  SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v15, v2);
   v3 = 0;
   HDEV = (HDEV)UserGetHDEV();
   if ( HDEV )
   {
-    NEEDGRELOCK::vLock((__int64)&v15, (__int64)&HDEV);
+    NEEDGRELOCK::vLock((__int64)&v14, (__int64)&HDEV);
     v4 = *((_QWORD *)HDEV + 7);
     GreAcquireSemaphoreInternal(v4);
     GrepAcquireLockValidate<4>();
@@ -51,30 +50,30 @@ __int64 __fastcall GreHidePointer(Gre::Base *a1)
       }
       else
       {
-        v9 = *(_QWORD *)(W32GetSessionState(v6, v5) + 96);
-        if ( *(_DWORD *)(v9 + 76) )
+        v8 = *(_QWORD *)(W32GetSessionState(v5) + 96);
+        if ( *(_DWORD *)(v8 + 76) )
         {
-          if ( *(_BYTE *)(v9 + 44) )
+          if ( *(_BYTE *)(v8 + 44) )
           {
-            v10 = *(struct _CURSINFO **)(v9 + 24);
-            v11 = *(_DWORD *)(v9 + 32);
-            v12 = *(_DWORD *)(v9 + 36);
-            v13 = *(_DWORD *)(v9 + 40);
+            v9 = *(struct _CURSINFO **)(v8 + 24);
+            v10 = *(_DWORD *)(v8 + 32);
+            v11 = *(_DWORD *)(v8 + 36);
+            v12 = *(_DWORD *)(v8 + 40);
           }
           else
           {
-            v10 = 0LL;
+            v9 = 0LL;
+            v10 = 0;
             v11 = 0;
             v12 = 0;
-            v13 = 0;
           }
-          GreSetPointer(v10, v11, v12, v13);
-          *(_DWORD *)(v9 + 76) = 0;
+          GreSetPointer(v9, v10, v11, v12);
+          *(_DWORD *)(v8 + 76) = 0;
         }
-        if ( *(_DWORD *)(v9 + 80) )
+        if ( *(_DWORD *)(v8 + 80) )
         {
-          GreMovePointer((__int64)HDEV, *(unsigned int *)(v9 + 56), *(_DWORD *)(v9 + 60), *(_DWORD *)(v9 + 64));
-          *(_DWORD *)(v9 + 80) = 0;
+          GreMovePointer((__int64)HDEV, *(unsigned int *)(v8 + 56), *(_DWORD *)(v8 + 60), *(_DWORD *)(v8 + 64));
+          *(_DWORD *)(v8 + 80) = 0;
         }
       }
     }
@@ -82,9 +81,9 @@ __int64 __fastcall GreHidePointer(Gre::Base *a1)
     {
       GreReleaseSemaphoreCommon<4,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v4);
     }
-    NEEDGRELOCK::vUnlock((__int64)&v15);
+    NEEDGRELOCK::vUnlock((__int64)&v14);
     v3 = updated;
   }
-  GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v16);
+  GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v15);
   return v3;
 }

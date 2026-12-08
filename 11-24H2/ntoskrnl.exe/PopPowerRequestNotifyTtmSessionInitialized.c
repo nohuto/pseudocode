@@ -30,5 +30,5 @@ __int64 PopPowerRequestNotifyTtmSessionInitialized()
     }
   }
   PopPowerRequestUnrevokeRequests(1);
-  return PopReleaseRwLock(&PopPowerRequestLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
 }

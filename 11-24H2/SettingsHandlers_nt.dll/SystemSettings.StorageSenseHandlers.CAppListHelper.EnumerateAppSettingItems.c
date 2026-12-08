@@ -31,10 +31,10 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
   int v9; // edi
   __int64 v10; // rbx
   int v11; // r15d
-  __int64 *v12; // rsi
+  PVOID *v12; // rsi
   __int64 v13; // r13
-  __int64 v14; // rax
-  unsigned int v15; // eax
+  PVOID v14; // rax
+  unsigned int Ptr; // eax
   unsigned int v16; // r12d
   char v17; // r15
   __int64 (__fastcall *v18)(__int64, _QWORD, struct SystemSettings::DataModel::IPackageInfo **); // rbx
@@ -44,24 +44,24 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
   __int64 v22; // rbx
   __int128 *v23; // rax
   __int64 v24; // rax
-  __int64 *v25; // r12
+  __int64 v25; // r12
   __int64 v26; // rbx
-  __int64 v27; // rbx
+  void *v27; // rbx
   HSTRING string; // [rsp+20h] [rbp-49h] BYREF
   struct SystemSettings::DataModel::IPackageInfo *v30; // [rsp+28h] [rbp-41h] BYREF
   __int64 v31; // [rsp+30h] [rbp-39h] BYREF
-  __int128 *v32; // [rsp+38h] [rbp-31h] BYREF
+  PVOID v32; // [rsp+38h] [rbp-31h] BYREF
   __int128 *v33; // [rsp+40h] [rbp-29h] BYREF
   __int128 v34; // [rsp+48h] [rbp-21h] BYREF
   __int64 v35; // [rsp+58h] [rbp-11h]
-  __int64 v36; // [rsp+60h] [rbp-9h]
+  void *v36; // [rsp+60h] [rbp-9h]
   __int64 v37; // [rsp+68h] [rbp-1h] BYREF
   __int128 **v38; // [rsp+70h] [rbp+7h] BYREF
   _RTL_CRITICAL_SECTION *v39; // [rsp+78h] [rbp+Fh] BYREF
-  __int128 *v40; // [rsp+D0h] [rbp+67h] BYREF
+  RTL_SRWLOCK v40; // [rsp+D0h] [rbp+67h] BYREF
   int v41; // [rsp+D8h] [rbp+6Fh] BYREF
   char v42; // [rsp+E0h] [rbp+77h]
-  __int128 **v43; // [rsp+E8h] [rbp+7Fh] BYREF
+  RTL_SRWLOCK *v43; // [rsp+E8h] [rbp+7Fh] BYREF
 
   v6 = (_RTL_CRITICAL_SECTION *)(a1 + 296);
   EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 296));
@@ -79,20 +79,20 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
   {
     v10 = *(_QWORD *)(a1 + 264);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
-    v9 = (*(__int64 (__fastcall **)(_QWORD, __int128 **))(**(_QWORD **)(v10 + 72) + 72LL))(*(_QWORD *)(v10 + 72), &v32);
+    v9 = (*(__int64 (__fastcall **)(_QWORD, PVOID *))(**(_QWORD **)(v10 + 72) + 72LL))(*(_QWORD *)(v10 + 72), &v32);
   }
   v11 = 0;
   LODWORD(v43) = 0;
   if ( v9 >= 0 )
   {
-    v12 = (__int64 *)(a1 + 280);
+    v12 = (PVOID *)(a1 + 280);
     do
     {
       if ( v11 >= 2 )
       {
         break;
       }
-      v12 = (__int64 *)(a1 + 280);
+      v12 = (PVOID *)(a1 + 280);
       if ( v11 )
       {
         if ( !*v12 )
@@ -100,7 +100,7 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
           break;
         }
         LOBYTE(v41) = 0;
-        v14 = (__int64)v32;
+        v14 = v32;
         v13 = *(_QWORD *)(a1 + 288);
       }
       else
@@ -110,17 +110,17 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
         v14 = *v12;
       }
       v36 = v14;
-      LODWORD(v40) = 0;
+      LODWORD(v40.Ptr) = 0;
       v34 = 0LL;
       v35 = 0LL;
-      v9 = (*(__int64 (__fastcall **)(__int64, __int128 **))(*(_QWORD *)v13 + 56LL))(v13, &v40);
+      v9 = (*(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v13 + 56LL))(v13, &v40);
       if ( v9 >= 0 )
       {
-        v15 = (unsigned int)v40;
-        LODWORD(v34) = (_DWORD)v40;
+        Ptr = (unsigned int)v40.Ptr;
+        LODWORD(v34) = v40.Ptr;
         v16 = 0;
         v17 = v41;
-        while ( v16 < v15 )
+        while ( v16 < Ptr )
         {
           v30 = 0LL;
           string = 0LL;
@@ -138,7 +138,7 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
             {
               v41 = 0;
               if ( v36
-                && (*(int (__fastcall **)(__int64, HSTRING, int *))(*(_QWORD *)v36 + 48LL))(v36, string, &v41) >= 0 )
+                && (*(int (__fastcall **)(void *, HSTRING, int *))(*(_QWORD *)v36 + 48LL))(v36, string, &v41) >= 0 )
               {
                 WindowsGetStringRawBuffer(string, 0LL);
                 v42 = 1;
@@ -211,7 +211,7 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
           {
             break;
           }
-          v15 = (unsigned int)v40;
+          Ptr = (unsigned int)v40.Ptr;
         }
         v11 = (int)v43;
       }
@@ -225,17 +225,17 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
         v34 = 0LL;
         v35 = 0LL;
         DWORD1(v34) = 1;
-        v40 = &v34;
+        v40.Ptr = &v34;
         v43 = &v40;
         SystemSettings::DataModel::CSingletonHelper<SystemSettings::StorageSenseHandlers::AppEnumNotification *>::_Notify<_lambda_9f92fee3653201d4170fdcd481e78715_>(
           a1,
-          &v43);
-        v25 = (__int64 *)(a1 + 280);
-        v12 = (__int64 *)(a1 + 280);
+          (_QWORD **)&v43);
+        v25 = a1 + 280;
+        v12 = (PVOID *)(a1 + 280);
       }
       else
       {
-        v25 = (__int64 *)(a1 + 280);
+        v25 = a1 + 280;
       }
       v26 = v31;
       if ( *(_QWORD *)(a1 + 288) != v31 )
@@ -244,17 +244,17 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppListHelper::Enumera
         {
           (*(void (__fastcall **)(__int64))(*(_QWORD *)v31 + 8LL))(v31);
         }
-        v40 = *(__int128 **)(a1 + 288);
+        v40.Ptr = *(PVOID *)(a1 + 288);
         *(_QWORD *)(a1 + 288) = v26;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
-        v12 = v25;
+        v12 = (PVOID *)v25;
       }
-      v27 = (__int64)v32;
-      if ( (__int128 *)*v12 != v32 )
+      v27 = v32;
+      if ( *v12 != v32 )
       {
-        v40 = v32;
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v40);
-        v40 = (__int128 *)*v12;
+        v40.Ptr = v32;
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v40);
+        v40.Ptr = *v12;
         *v12 = v27;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
       }

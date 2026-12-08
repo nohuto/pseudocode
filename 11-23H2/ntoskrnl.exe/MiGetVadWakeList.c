@@ -23,7 +23,7 @@ unsigned __int64 __fastcall MiGetVadWakeList(__int64 a1, int a2)
   _KPROCESS *Process; // rbp
   int *v7; // rdi
   unsigned __int8 CurrentIrql; // r14
-  unsigned int v9; // ebx
+  int v9; // ebx
   unsigned __int64 v10; // rcx
   unsigned __int64 v12; // rdx
   _DWORD *SchedulerAssist; // r9
@@ -55,7 +55,7 @@ unsigned __int64 __fastcall MiGetVadWakeList(__int64 a1, int a2)
     }
     SchedulerAssist[5] |= v14;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented(v7, CurrentIrql);
   }
@@ -76,7 +76,7 @@ unsigned __int64 __fastcall MiGetVadWakeList(__int64 a1, int a2)
         && (HvlEnlightenments & 0x40) != 0
         && KiCheckVpBackingLongSpinWaitHypercall() )
       {
-        HvlNotifyLongSpinWait(v9);
+        HvlNotifyLongSpinWait();
       }
       else
       {
@@ -112,6 +112,6 @@ unsigned __int64 __fastcall MiGetVadWakeList(__int64 a1, int a2)
     }
     while ( v12 );
   }
-  MiUnlockWorkingSetExclusive((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], CurrentIrql);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26], CurrentIrql);
   return v2;
 }

@@ -30,7 +30,7 @@ __int64 __fastcall PopPowerRequestHandleClose(_BYTE *Object)
   Object[32] = 1;
   PopPowerRequestEvaluatePendingRequestStatus(Object, v8);
   v2 = v8[0] != (_QWORD)v8;
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -47,7 +47,7 @@ __int64 __fastcall PopPowerRequestHandleClose(_BYTE *Object)
       SchedulerAssist[5] &= result;
       if ( v7 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -36,7 +36,7 @@ __int64 __fastcall TryToSetClearStateAndToast(char a1, const unsigned __int16 *a
   unsigned __int64 v16; // rbx
   unsigned __int64 v17; // r8
   volatile signed __int32 **v18; // rax
-  __int128 v20; // [rsp+20h] [rbp-30h] BYREF
+  IID v20; // [rsp+20h] [rbp-30h] BYREF
   const unsigned __int16 *v21; // [rsp+30h] [rbp-20h] BYREF
   volatile signed __int32 *v22; // [rsp+38h] [rbp-18h] BYREF
   unsigned int v23; // [rsp+40h] [rbp-10h] BYREF

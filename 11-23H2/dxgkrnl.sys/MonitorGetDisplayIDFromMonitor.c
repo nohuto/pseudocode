@@ -11,7 +11,7 @@
  *     memmove
  */
 
-__int64 __fastcall MonitorGetDisplayIDFromMonitor(__int64 a1, unsigned int a2, unsigned int *a3, void *a4)
+__int64 __fastcall MonitorGetDisplayIDFromMonitor(__int64 a1, unsigned int a2, struct _LUID *a3, void *a4)
 {
   char *v7; // rbx
   __int64 v8; // rcx
@@ -19,7 +19,7 @@ __int64 __fastcall MonitorGetDisplayIDFromMonitor(__int64 a1, unsigned int a2, u
   void *v11; // rsi
   void *Src; // [rsp+40h] [rbp+8h] BYREF
 
-  *a3 = 0;
+  a3->LowPart = 0;
   if ( a1 )
   {
     MONITOR_MGR::AcquireMonitorShared(&Src, a1);
@@ -29,13 +29,13 @@ __int64 __fastcall MonitorGetDisplayIDFromMonitor(__int64 a1, unsigned int a2, u
       v8 = *(_QWORD *)(*((_QWORD *)Src + 27) + 136LL);
       if ( v8 )
       {
-        (*(void (__fastcall **)(__int64, void **, unsigned int *))(*(_QWORD *)v8 + 232LL))(v8, &Src, a3);
+        (*(void (__fastcall **)(__int64, void **, struct _LUID *))(*(_QWORD *)v8 + 232LL))(v8, &Src, a3);
         v11 = Src;
         if ( Src )
         {
-          if ( a4 && a2 && a2 >= *a3 )
+          if ( a4 && a2 && a2 >= a3->LowPart )
           {
-            memmove(a4, Src, *a3);
+            memmove(a4, Src, a3->LowPart);
             Src = 0LL;
             if ( v11 )
             {
@@ -57,7 +57,7 @@ __int64 __fastcall MonitorGetDisplayIDFromMonitor(__int64 a1, unsigned int a2, u
       }
       else
       {
-        *a3 = 0;
+        a3->LowPart = 0;
         v9 = -1071841279;
       }
     }

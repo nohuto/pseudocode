@@ -54,5 +54,5 @@ NTSTATUS MmProbeAndLockPagesEx(PMDL MemoryDescriptorList, MM_PROBE_AND_LOCK_FLAG
     ProbeFlags.EntireField = ProbeFlags.EntireField & 0xFFFFFFFFFFFFFFF9uLL | 2;
   }
   v4[0] = ProbeFlags.EntireField;
-  return MiProbeAndLockPages((__int64)MemoryDescriptorList, v4);
+  return MiProbeAndLockPages(MemoryDescriptorList, v4);
 }

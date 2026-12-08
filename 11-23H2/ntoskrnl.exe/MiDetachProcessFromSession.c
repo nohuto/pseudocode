@@ -90,7 +90,7 @@ LABEL_7:
     _InterlockedOr(v14, 0);
     *a1 = KiTbFlushTimeStamp;
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v15);
+  result = (__int64)KxReleaseQueuedSpinLock(&v15);
   OldIrql = v15.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -107,7 +107,7 @@ LABEL_7:
       SchedulerAssist[5] &= result;
       if ( v11 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

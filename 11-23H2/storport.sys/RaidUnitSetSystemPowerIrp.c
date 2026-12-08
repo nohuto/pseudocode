@@ -38,7 +38,7 @@ __int64 __fastcall RaidUnitSetSystemPowerIrp(__int64 a1, _IRP *a2)
     {
       StorpTelemetryLogUnitS4WhenAdaptiveIdleEngaged(a1);
     }
-    v9 = RaidUnitSetDevicePowerCompletionRoutine;
+    v9 = (REQUEST_POWER_COMPLETE *)RaidUnitSetDevicePowerCompletionRoutine;
     Context = a2;
     a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   }

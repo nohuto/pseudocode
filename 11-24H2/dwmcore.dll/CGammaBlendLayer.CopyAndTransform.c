@@ -162,7 +162,7 @@ __int64 __fastcall CGammaBlendLayer::CopyAndTransform(
     v25 = 185;
     goto LABEL_14;
   }
-  v18 = (*(__int64 (__fastcall **)(_QWORD *))(*((_QWORD *)a2 + 3) + 16LL))((_QWORD *)a2 + 3);
+  v18 = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)a2 + 3) + 16LL))((char *)a2 + 24);
   SurfacePixelShaderNoRef = CSurfaceShaderComposer::UpdateSDRBoostConstantBuffer(v9, *(float *)(v18 + 16));
   v11 = SurfacePixelShaderNoRef;
   if ( SurfacePixelShaderNoRef < 0 )

@@ -16,13 +16,13 @@ __int64 __fastcall MiProcessCommitIntact(unsigned __int64 a1)
   unsigned int v2; // ebx
   _KPROCESS *Process; // rcx
   char v4; // al
-  __int64 v5; // rcx
+  _MMSUPPORT_FULL *v5; // rcx
   __int64 **Address; // rax
 
   v2 = 1;
   Process = KeGetCurrentThread()->ApcState.Process;
   v4 = HIBYTE(Process[1].IdealProcessor[31]);
-  v5 = (__int64)&Process[1].ActiveProcessors.StaticBitmap[26];
+  v5 = (_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26];
   if ( (v4 & 0x60) == 0x60 && *((_QWORD *)MiGetSharedVm(v5) + 4) && a1 < 0xFFFF800000000000uLL )
   {
     MiLockVadTree(1);

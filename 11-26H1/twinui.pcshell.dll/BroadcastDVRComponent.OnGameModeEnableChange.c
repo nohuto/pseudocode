@@ -22,9 +22,9 @@ __int64 __fastcall BroadcastDVRComponent::OnGameModeEnableChange(BroadcastDVRCom
   char v13; // [rsp+38h] [rbp-20h]
   BroadcastDVRComponent *v14; // [rsp+40h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  volatile signed __int32 *v16; // [rsp+60h] [rbp+8h] BYREF
+  BroadcastDVRComponent *v16; // [rsp+60h] [rbp+8h] BYREF
 
-  v16 = (volatile signed __int32 *)this;
+  v16 = this;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v16);
   v12 = a2;
   v13 = a3;
@@ -32,11 +32,11 @@ __int64 __fastcall BroadcastDVRComponent::OnGameModeEnableChange(BroadcastDVRCom
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v14);
   v6 = *((_DWORD *)this + 60);
   v7 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_29434eac48e771f96d62fc3fdb3bf30f_____lambda_29434eac48e771f96d62fc3fdb3bf30f___(
-         &v16,
+         (volatile signed __int32 **)&v16,
          (__int64)&v12);
   v8 = (__int64)*v7;
   *v7 = 0LL;
-  v9 = v16;
+  v9 = (volatile signed __int32 *)v16;
   if ( v16 )
   {
     v16 = 0LL;

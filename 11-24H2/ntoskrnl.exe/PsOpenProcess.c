@@ -22,10 +22,16 @@
  *     SeSinglePrivilegeCheck
  */
 
-__int64 __fastcall PsOpenProcess(unsigned __int64 a1, int a2, __int64 a3, _OWORD *a4, char a5, KPROCESSOR_MODE a6)
+__int64 __fastcall PsOpenProcess(
+        unsigned __int64 a1,
+        int a2,
+        OBJECT_ATTRIBUTES *a3,
+        _OWORD *a4,
+        char a5,
+        KPROCESSOR_MODE a6)
 {
   PEPROCESS v10; // rdi
-  __int64 v11; // rcx
+  unsigned __int64 v11; // rcx
   bool v12; // cl
   ULONG v13; // r14d
   char v14; // al
@@ -43,7 +49,7 @@ __int64 __fastcall PsOpenProcess(unsigned __int64 a1, int a2, __int64 a3, _OWORD
   ULONG HandleAttributes; // [rsp+50h] [rbp-2E8h]
   int v29; // [rsp+54h] [rbp-2E4h]
   int v30; // [rsp+58h] [rbp-2E0h] BYREF
-  ULONG v31; // [rsp+60h] [rbp-2D8h] BYREF
+  int v31; // [rsp+60h] [rbp-2D8h] BYREF
   unsigned int v32; // [rsp+68h] [rbp-2D0h] BYREF
   int Flink; // [rsp+70h] [rbp-2C8h]
   unsigned int ProcessId; // [rsp+74h] [rbp-2C4h] BYREF
@@ -56,7 +62,7 @@ __int64 __fastcall PsOpenProcess(unsigned __int64 a1, int a2, __int64 a3, _OWORD
   struct _ACCESS_STATE PassedAccessState; // [rsp+C0h] [rbp-278h] BYREF
   _QWORD v42[28]; // [rsp+160h] [rbp-1D8h] BYREF
   struct _EVENT_DATA_DESCRIPTOR v43; // [rsp+240h] [rbp-F8h] BYREF
-  ULONG *v44; // [rsp+250h] [rbp-E8h]
+  int *v44; // [rsp+250h] [rbp-E8h]
   __int64 v45; // [rsp+258h] [rbp-E0h]
   int *v46; // [rsp+260h] [rbp-D8h]
   __int64 v47; // [rsp+268h] [rbp-D0h]
@@ -68,7 +74,7 @@ __int64 __fastcall PsOpenProcess(unsigned __int64 a1, int a2, __int64 a3, _OWORD
   __int64 v53; // [rsp+298h] [rbp-A0h]
   int *v54; // [rsp+2A0h] [rbp-98h]
   __int64 v55; // [rsp+2A8h] [rbp-90h]
-  ULONG *v56; // [rsp+2B0h] [rbp-88h]
+  int *v56; // [rsp+2B0h] [rbp-88h]
   __int64 v57; // [rsp+2B8h] [rbp-80h]
   char *v58; // [rsp+2C0h] [rbp-78h]
   int v59; // [rsp+2C8h] [rbp-70h]
@@ -97,12 +103,12 @@ __int64 __fastcall PsOpenProcess(unsigned __int64 a1, int a2, __int64 a3, _OWORD
       v11 = a1;
     }
     *(_QWORD *)v11 = *(_QWORD *)v11;
-    if ( (a3 & 3) != 0 )
+    if ( ((unsigned __int8)a3 & 3) != 0 )
     {
       ExRaiseDatatypeMisalignment();
     }
-    v12 = *(_QWORD *)(a3 + 16) != 0LL;
-    v13 = *(_DWORD *)(a3 + 24) & 0x1DF2;
+    v12 = a3->ObjectName != 0LL;
+    v13 = a3->Attributes & 0x1DF2;
     HandleAttributes = v13;
     if ( a4 )
     {
@@ -123,14 +129,14 @@ __int64 __fastcall PsOpenProcess(unsigned __int64 a1, int a2, __int64 a3, _OWORD
   }
   else
   {
-    v12 = *(_QWORD *)(a3 + 16) != 0LL;
+    v12 = a3->ObjectName != 0LL;
     v16 = 73714;
     AccessMode = a6;
     if ( a6 )
     {
       v16 = 7666;
     }
-    v13 = *(_DWORD *)(a3 + 24) & v16;
+    v13 = a3->Attributes & v16;
     HandleAttributes = v13;
     if ( a4 )
     {

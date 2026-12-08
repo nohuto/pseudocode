@@ -13,10 +13,10 @@
 
 __int64 __fastcall Ipv4pUpdatePathMtu(__int64 a1, __int64 a2, __int64 a3)
 {
-  unsigned int *v3; // rdi
+  _LIST_ENTRY *v3; // rdi
   char v6; // r12
   bool v7; // si
-  __int64 v9; // r13
+  __int64 Flink; // r13
   unsigned int ScopeId; // eax
   __int64 Path; // rax
   __int64 v13; // rbx
@@ -29,17 +29,17 @@ __int64 __fastcall Ipv4pUpdatePathMtu(__int64 a1, __int64 a2, __int64 a3)
   bool v20; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-48h] BYREF
 
-  v3 = *(unsigned int **)(a1 + 8);
+  v3 = *(_LIST_ENTRY **)(a1 + 8);
   v6 = 0;
   v7 = 0;
-  v9 = *(_QWORD *)v3;
+  Flink = (__int64)v3->Flink;
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( ***(_DWORD ***)(a1 + 16) != *(_DWORD *)(a3 + 12) )
   {
     return 3221226011LL;
   }
   ScopeId = IppGetScopeId(v3, a3 + 16);
-  Path = IppFindPath(v9, 0LL, (const void *)(a3 + 16), ScopeId, (__int64)v3, a1);
+  Path = IppFindPath(Flink, 0LL, (const void *)(a3 + 16), ScopeId, (__int64)v3, a1);
   v13 = Path;
   if ( !Path )
   {
@@ -53,7 +53,7 @@ __int64 __fastcall Ipv4pUpdatePathMtu(__int64 a1, __int64 a2, __int64 a3)
     if ( v16 < v14 || (v16 -= (unsigned __int8)(4 * (*(_BYTE *)a3 & 0xF)), v16 <= v14) )
     {
       v17 = 0;
-      v18 = (unsigned int *)&Ipv4pMtuTable;
+      v18 = Ipv4pMtuTable;
       while ( *v18 >= v16 )
       {
         ++v17;
@@ -86,7 +86,7 @@ LABEL_16:
     }
     if ( v14 > v15 || v7 )
     {
-      RtlAcquireScalableWriteLock(v9 + 768, &LockHandle);
+      RtlAcquireScalableWriteLock(Flink + 768, &LockHandle);
       if ( *(_DWORD *)(v13 + 92) > v15 || v7 )
       {
         v6 = 1;
@@ -96,7 +96,7 @@ LABEL_16:
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       if ( v6 )
       {
-        IppUpdatePathNotification(v9, v13);
+        IppUpdatePathNotification(Flink, v13);
       }
     }
   }

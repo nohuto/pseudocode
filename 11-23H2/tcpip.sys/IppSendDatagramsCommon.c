@@ -208,8 +208,8 @@ void IppSendDatagramsCommon(__int64 a1, char a2, __int64 a3, __int64 a4, ...)
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+160h] [rbp+60h] BYREF
   char v157; // [rsp+1C0h] [rbp+C0h]
   _QWORD **v160; // [rsp+1E0h] [rbp+E0h] BYREF
-  va_list va; // [rsp+1E0h] [rbp+E0h]
   va_list va1; // [rsp+1E8h] [rbp+E8h] BYREF
+  va_list va; // [rsp+1E0h] [rbp+E0h]
 
   va_start(va1, a4);
   va_start(va, a4);
@@ -819,7 +819,7 @@ LABEL_116:
                                        0LL,
                                        0LL,
                                        0LL,
-                                       (__int64)&TlShimNblEventNotifyFn,
+                                       (__int64)TlShimNblEventNotifyFn,
                                        v132);
                               v56 = v134;
                               v53 = a3;
@@ -859,7 +859,7 @@ LABEL_116:
                                        0LL,
                                        0LL,
                                        0LL,
-                                       (__int64)&TlShimNblEventNotifyFn,
+                                       (__int64)TlShimNblEventNotifyFn,
                                        v132);
                               v125 = v136;
                               v56 = v134;
@@ -892,7 +892,7 @@ LABEL_110:
                                     0LL,
                                     0LL,
                                     0LL,
-                                    (__int64)&TlShimNblEventNotifyFn,
+                                    (__int64)TlShimNblEventNotifyFn,
                                     v132);
                             v56 = v134;
                             v53 = a3;
@@ -1051,7 +1051,7 @@ LABEL_239:
                     if ( *(_DWORD *)(v44 + 64) > 1u )
                     {
 LABEL_139:
-                      IppResolveNeighbor(v44, 0LL, 0LL, 0LL);
+                      IppResolveNeighbor(v44, 0LL, 0, 0);
                       goto LABEL_79;
                     }
                   }
@@ -1117,7 +1117,7 @@ LABEL_40:
       }
       if ( *(_DWORD *)(**(_QWORD **)(*(_QWORD *)v25 + 8LL) + 20LL) != v25[6] )
       {
-        IppValidatePath();
+        IppValidatePath((__int64)v25);
       }
       v62 = *(_QWORD **)(v7 + 200);
       v63 = **(_QWORD **)(*v62 + 8LL) + 768LL;
@@ -1237,12 +1237,12 @@ LABEL_155:
             goto LABEL_18;
           }
           NextHopAndSource = IppFindNextHopAndSource(
-                               **((_QWORD **)v151 + 1),
+                               **((_QWORD ***)v151 + 1),
                                *((_QWORD *)v151 + 1),
-                               *(_QWORD *)(v7 + 240),
+                               *(unsigned __int8 **)(v7 + 240),
                                v80,
                                (__int64)v151,
-                               v7 + 208,
+                               (__int64 *)(v7 + 208),
                                (__int64)&v153,
                                0LL,
                                0LL);

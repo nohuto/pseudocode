@@ -12,7 +12,7 @@ __int64 __fastcall winrt::iterable_base<winrt::impl::vector_impl<winrt::Windows:
         __m128i *a2)
 {
   __m128i v4; // xmm1
-  __int64 *v5; // rsi
+  struct MenuItem *v5; // rsi
   unsigned int v6; // edi
   __int64 *v7; // rbx
   unsigned int v8; // ebp
@@ -22,7 +22,7 @@ __int64 __fastcall winrt::iterable_base<winrt::impl::vector_impl<winrt::Windows:
     (winrt::impl::collection_version::iterator_type *)(a1 + 24),
     (const struct winrt::impl::collection_version *)(*(_QWORD *)(a1 + 32) + 40LL));
   v4 = *a2;
-  v5 = *(__int64 **)(a1 + 40);
+  v5 = *(struct MenuItem **)(a1 + 40);
   v6 = _mm_srli_si128(*a2, 8).m128i_u32[0];
   if ( v6 >= (unsigned int)((__int64)(*(_QWORD *)(a1 + 48) - (_QWORD)v5) >> 3) )
   {
@@ -30,7 +30,7 @@ __int64 __fastcall winrt::iterable_base<winrt::impl::vector_impl<winrt::Windows:
   }
   if ( v6 )
   {
-    winrt::Windows::Foundation::IUnknown::operator=((__int64 *)v4.m128i_i64[0], *(__int64 **)(a1 + 40));
+    winrt::Windows::Foundation::IUnknown::operator=((__int64 *)v4.m128i_i64[0], *(struct MenuItem **)(a1 + 40));
     v7 = (__int64 *)(v4.m128i_i64[0] + 8);
     v8 = v6 - 1;
     if ( v6 != 1 )

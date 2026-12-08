@@ -33,7 +33,7 @@ __int64 __fastcall CStreamInstance::CreateBridgeStreamToTargetStreamGroup(
   __int64 (__fastcall *v12)(__int64, struct IAudioProcessingObject **); // rsi
   struct IAudioProcessingObject *v13; // rcx
   int v14; // eax
-  struct tWAVEFORMATEX *v15; // rbx
+  struct SYSTEM_AUDIO_STREAM *v15; // rbx
   void *v16; // rax
   int DeviceGraphObjectCache; // esi
   struct CPipeInstance *v18; // r9
@@ -104,7 +104,7 @@ LABEL_10:
         wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
           (void **)&a5,
           v16);
-        v15 = (struct tWAVEFORMATEX *)a5;
+        v15 = a5;
         if ( !a5 )
         {
           v10 = -2147024882;
@@ -127,7 +127,7 @@ LABEL_15:
                                  *((const unsigned __int16 **)a2 + 7),
                                  *((_QWORD *)a2 + 6),
                                  *((_DWORD *)a2 + 2) == 1,
-                                 v15,
+                                 (struct tWAVEFORMATEX *)v15,
                                  &v26);
       if ( DeviceGraphObjectCache < 0 )
       {
@@ -152,7 +152,7 @@ LABEL_19:
               a2,
               v31,
               v18,
-              v15,
+              (struct tWAVEFORMATEX *)v15,
               (struct SYSTEM_AUDIO_STREAM *)v25,
               &v27);
       v10 = v20;

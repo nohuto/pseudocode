@@ -24,7 +24,7 @@ NTSTATUS __fastcall UsbAudioIrpDispatcher(PDEVICE_OBJECT FunctionalDeviceObject,
   if ( DeviceForDeviceObject )
   {
     Context = (char *)DeviceForDeviceObject->Context;
-    if ( (unsigned int)IsSidebandIrp(FunctionalDeviceObject, (__int64)Irp) )
+    if ( (unsigned int)IsSidebandIrp(FunctionalDeviceObject, Irp) )
     {
       return SidebandDispatchIrp(FunctionalDeviceObject, Irp);
     }

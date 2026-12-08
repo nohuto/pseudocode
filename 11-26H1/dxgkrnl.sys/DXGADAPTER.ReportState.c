@@ -128,7 +128,7 @@ void __fastcall DXGADAPTER::ReportState(DXGADAPTER *this)
         *(_QWORD *)((char *)this + 4884));
     }
   }
-  DpiReportAdapter(*((_QWORD *)this + 27), (__int64)this);
+  DpiReportAdapter(*((PDEVICE_OBJECT *)this + 27), (__int64)this);
   if ( bTracingEnabled && *((_DWORD *)this + 870) )
   {
     v44 = 0LL;

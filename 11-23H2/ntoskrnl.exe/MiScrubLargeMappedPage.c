@@ -35,7 +35,7 @@ __int64 __fastcall MiScrubLargeMappedPage(unsigned __int64 *a1, __int64 a2, unsi
   unsigned int v10; // r13d
   __int64 v11; // rcx
   unsigned __int64 v12; // rax
-  unsigned __int64 *v13; // r15
+  _KPROCESS *v13; // r15
   __int64 v14; // rdi
   unsigned __int64 v15; // rbx
   __int64 v16; // rdi
@@ -63,7 +63,7 @@ __int64 __fastcall MiScrubLargeMappedPage(unsigned __int64 *a1, __int64 a2, unsi
   BOOL v39; // [rsp+38h] [rbp-C8h]
   int v40; // [rsp+3Ch] [rbp-C4h]
   unsigned __int64 v41; // [rsp+40h] [rbp-C0h]
-  unsigned __int64 *v42; // [rsp+48h] [rbp-B8h]
+  _KPROCESS *v42; // [rsp+48h] [rbp-B8h]
   unsigned __int64 valid; // [rsp+50h] [rbp-B0h]
   unsigned int v44; // [rsp+58h] [rbp-A8h]
   __int64 v45; // [rsp+60h] [rbp-A0h]
@@ -122,7 +122,7 @@ __int64 __fastcall MiScrubLargeMappedPage(unsigned __int64 *a1, __int64 a2, unsi
     v12 = 16LL;
   }
   v46 = v12;
-  v13 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+  v13 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
   v42 = v13;
   v14 = ((v9 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v49 = v14;
@@ -130,7 +130,7 @@ __int64 __fastcall MiScrubLargeMappedPage(unsigned __int64 *a1, __int64 a2, unsi
   {
     v56 = 0LL;
     v55 = 0LL;
-    v36 = MiLockWorkingSetShared((__int64)v13);
+    v36 = MiLockWorkingSetShared(v13);
     valid = MiLockLowestValidPageTable((__int64)v13, v9, &v51);
     v15 = valid;
     if ( valid != v14 )

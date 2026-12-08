@@ -100,7 +100,7 @@ void __fastcall DXGDEVICE::DestroyDeferredAllocations(DXGDEVICE *this, struct DX
   __int64 v72; // [rsp+140h] [rbp-48h]
   char v73; // [rsp+148h] [rbp-40h]
   struct _DXGKARG_DESTROYALLOCATION v74; // [rsp+150h] [rbp-38h] BYREF
-  _BYTE v75[16]; // [rsp+170h] [rbp-18h] BYREF
+  char v75[16]; // [rsp+170h] [rbp-18h] BYREF
   char v76[8]; // [rsp+180h] [rbp-8h] BYREF
   _KAPC_STATE ApcState; // [rsp+188h] [rbp+0h] BYREF
   _BYTE v78[128]; // [rsp+1B8h] [rbp+30h] BYREF

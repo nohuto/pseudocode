@@ -42,7 +42,8 @@ __int64 __fastcall IopWaitAndAcquireFileObjectLock(
   char v7; // r15
   struct _KTHREAD *v9; // rbp
   NTSTATUS v10; // esi
-  __int64 v12[9]; // [rsp+30h] [rbp-48h] BYREF
+  struct _KLOCK_ENTRIES *v11; // r9
+  __int64 v13[9]; // [rsp+30h] [rbp-48h] BYREF
   int Priority; // [rsp+80h] [rbp+8h] BYREF
 
   v7 = (char)a2;
@@ -74,7 +75,7 @@ __int64 __fastcall IopWaitAndAcquireFileObjectLock(
     v10 = IopWaitForLockAlertable(v9, v7, a3);
     if ( a4 )
     {
-      a4 = (AutoBoost *)KeAbPreAcquire(v9, a4);
+      a4 = (AutoBoost *)KeAbPreAcquire((__int64)v9, (__int64)a4, 0LL, v11);
     }
   }
   while ( v10 >= 0 );
@@ -82,7 +83,7 @@ __int64 __fastcall IopWaitAndAcquireFileObjectLock(
   if ( !*((_DWORD *)SiloContext + 29) && *((_DWORD *)SiloContext + 28) )
   {
     Priority = KeGetCurrentThread()->Priority;
-    KeSetEventBoostPriorityEx((__int64)v9, v12, &Priority, v9, 0, 1);
+    KeSetEventBoostPriorityEx((__int64)v9, v13, &Priority, v9, 0, 1);
   }
   if ( a4 )
   {

@@ -16,7 +16,7 @@ __int64 __fastcall CUser::CreatePreNotifyEnvironment(CUser *this, unsigned __int
   HANDLE ProcessHeap; // rax
   unsigned __int16 *v5; // rax
   ULONG v6; // esi
-  CMachine *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   unsigned __int16 v8; // dx
   int v9; // r9d
   const WCHAR *v10; // rdx
@@ -42,7 +42,7 @@ __int64 __fastcall CUser::CreatePreNotifyEnvironment(CUser *this, unsigned __int
   WCHAR *v30; // rdi
   unsigned int v31; // r15d
   DWORD LastError; // eax
-  CMachine *v33; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v33; // rcx
   WCHAR *i; // rax
   _UNICODE_STRING DestinationString; // [rsp+38h] [rbp-40h] BYREF
   ULONG nSize; // [rsp+90h] [rbp+18h] BYREF
@@ -63,15 +63,15 @@ __int64 __fastcall CUser::CreatePreNotifyEnvironment(CUser *this, unsigned __int
   if ( v6 )
   {
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v8 = 33;
 LABEL_9:
       v9 = v6;
 LABEL_10:
-      WPP_SF_d(*((_QWORD *)v7 + 2), v8, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v9);
+      WPP_SF_d(v7->Logger, v8, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v9);
     }
   }
   else
@@ -95,9 +95,9 @@ LABEL_10:
     if ( v12 )
     {
       v7 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v8 = 34;
         goto LABEL_9;
@@ -124,9 +124,9 @@ LABEL_10:
       if ( v16 )
       {
         v7 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v8 = 35;
           goto LABEL_9;
@@ -149,9 +149,9 @@ LABEL_10:
         if ( v22 && (v6 = NotifySetEnvironmentVariable(a2, L"LOGONSERVER", v22), UHHeapFree(&v38), v6) )
         {
           v7 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v8 = 36;
             goto LABEL_9;
@@ -165,9 +165,9 @@ LABEL_10:
                 (v6 = v24) != 0) )
           {
             v7 = WPP_GLOBAL_Control;
-            if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+              && WPP_GLOBAL_Control->Level >= 2u )
             {
               v8 = 37;
               v9 = v24;
@@ -182,9 +182,9 @@ LABEL_10:
                   (v6 = v26) != 0) )
             {
               v7 = WPP_GLOBAL_Control;
-              if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-                && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+                && WPP_GLOBAL_Control->Level >= 2u )
               {
                 v8 = 38;
                 v9 = v26;
@@ -202,9 +202,9 @@ LABEL_10:
                     (v6 = v29) != 0) )
               {
                 v7 = WPP_GLOBAL_Control;
-                if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-                  && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-                  && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+                  && WPP_GLOBAL_Control->Level >= 2u )
                 {
                   v8 = 39;
                   v9 = v29;
@@ -249,12 +249,12 @@ LABEL_10:
                     }
                   }
                   v33 = WPP_GLOBAL_Control;
-                  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-                    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-                    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+                  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+                    && WPP_GLOBAL_Control->Level >= 2u )
                   {
                     WPP_SF_d(
-                      *((_QWORD *)WPP_GLOBAL_Control + 2),
+                      WPP_GLOBAL_Control->Logger,
                       0x28u,
                       (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
                       v6);
@@ -275,11 +275,11 @@ LABEL_10:
                         goto LABEL_88;
                       }
                     }
-                    if ( v33 != (CMachine *)&WPP_GLOBAL_Control
-                      && (*((_BYTE *)v33 + 28) & 0x20) != 0
-                      && *((_BYTE *)v33 + 25) >= 2u )
+                    if ( v33 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                      && (v33->Flags[0] & 0x20) != 0
+                      && v33->Level >= 2u )
                     {
-                      WPP_SF_(*((_QWORD *)v33 + 2), 0x29u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+                      WPP_SF_(v33->Logger, 0x29u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
                     }
                   }
 LABEL_88:

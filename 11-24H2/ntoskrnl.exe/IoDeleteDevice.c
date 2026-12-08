@@ -82,7 +82,7 @@ void __stdcall IoDeleteDevice(PDEVICE_OBJECT DeviceObject)
   Timer = DeviceObject->Timer;
   if ( Timer )
   {
-    IopRemoveTimerFromTimerList((__int64)DeviceObject->Timer);
+    IopRemoveTimerFromTimerList(DeviceObject->Timer);
     ExFreePoolWithTag(Timer, 0);
   }
   if ( (DeviceObject->Flags & 0x40) != 0 )
@@ -90,7 +90,7 @@ void __stdcall IoDeleteDevice(PDEVICE_OBJECT DeviceObject)
     ObMakeTemporaryObject(DeviceObject);
   }
   PoRunDownDeviceObject(DeviceObject);
-  PnpFreeInterruptInformation((__int64)DeviceObject);
+  PnpFreeInterruptInformation(DeviceObject);
   v6 = KeAcquireQueuedSpinLock(0xAuLL);
   DeviceObject->DeviceObjectExtension->ExtensionFlags |= 2u;
   if ( DeviceObject->ReferenceCount )
@@ -99,6 +99,6 @@ void __stdcall IoDeleteDevice(PDEVICE_OBJECT DeviceObject)
   }
   else
   {
-    IopCompleteUnloadOrDelete(DeviceObject);
+    IopCompleteUnloadOrDelete(DeviceObject, 0, v6);
   }
 }

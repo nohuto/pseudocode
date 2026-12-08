@@ -170,30 +170,24 @@ __int64 __fastcall CPenProcess::CreateProcessW(CPenProcess *this, HKEY a2)
   }
   StartupInfo.lpDesktop = (LPWSTR)&v69;
   memset(&ProcessInformation, 0, sizeof(ProcessInformation));
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     v17 = L"<no command line>";
     if ( lpCommandLine )
     {
       v17 = lpCommandLine;
     }
-    WPP_SF_sSSS(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
-      (__int64)v17,
-      v7,
-      (__int64)v8,
-      v6,
-      (const wchar_t *)this + 279,
-      v17);
+    WPP_SF_sSSS(WPP_GLOBAL_Control->Logger, (__int64)v17, v7, (__int64)v8, v6, (const wchar_t *)this + 279, v17);
   }
   Environment = 0LL;
   if ( !CreateEnvironmentBlock(&Environment, v2, 0)
-    && WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-    && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     LODWORD(ReturnLength) = GetLastError();
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x11u,
       (__int64)ATL::Sids::SecurityNTAuthority.SubAuthority,
       "PENSERVICE_CPenProcess::CreateProcessW",
@@ -411,11 +405,11 @@ __int64 __fastcall CPenProcess::CreateProcessW(CPenProcess *this, HKEY a2)
   operator delete[](lpCommandLine);
   if ( !v44 )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       LODWORD(ReturnLengtha) = GetLastError();
       WPP_SF_sl(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x12u,
         (__int64)ATL::Sids::SecurityNTAuthority.SubAuthority,
         "PENSERVICE_CPenProcess::CreateProcessW",

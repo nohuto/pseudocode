@@ -10,7 +10,7 @@
  *     <none>
  */
 
-int __fastcall GetIconSize(int a1, int *a2)
+int __fastcall GetIconSize(int a1, struct tagSIZE *a2)
 {
   int result; // eax
   int v4; // ecx
@@ -31,7 +31,7 @@ int __fastcall GetIconSize(int a1, int *a2)
   {
     result = GetSystemMetrics(11);
 LABEL_10:
-    *a2 = result;
+    a2->cx = result;
     goto LABEL_8;
   }
   v5 = v4 - 1;
@@ -51,16 +51,16 @@ LABEL_10:
   if ( v6 != 1 )
   {
 LABEL_12:
-    *a2 = result;
+    a2->cx = result;
     goto LABEL_8;
   }
   SystemMetrics = GetSystemMetrics(11);
   v8 = 8;
   v9 = 11;
 LABEL_7:
-  *a2 = 3 * SystemMetrics / v8;
+  a2->cx = 3 * SystemMetrics / v8;
   result = 3 * GetSystemMetrics(v9) / v8;
 LABEL_8:
-  a2[1] = result;
+  a2->cy = result;
   return result;
 }

@@ -256,7 +256,7 @@ LABEL_69:
     v54 = 0;
     v55 = 4;
 LABEL_123:
-    RootDevices = PnpGetDeviceResourcesFromRegistry((__int64)DeviceObject, v54, v55, v56, &NumberOfBytes);
+    RootDevices = PnpGetDeviceResourcesFromRegistry(DeviceObject, v54, v55, v56, &NumberOfBytes);
     if ( RootDevices == STATUS_OBJECT_NAME_NOT_FOUND )
     {
       goto LABEL_10;

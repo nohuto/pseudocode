@@ -73,5 +73,5 @@ LABEL_16:
     return;
   }
 LABEL_18:
-  ExpConvertExclusiveToSharedLite((__int64)Resource);
+  ExpConvertExclusiveToSharedLite(Resource);
 }

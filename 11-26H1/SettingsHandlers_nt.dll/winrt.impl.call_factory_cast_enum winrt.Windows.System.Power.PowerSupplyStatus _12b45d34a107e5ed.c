@@ -15,11 +15,11 @@ __int64 __fastcall winrt::impl::call_factory_cast<enum winrt::Windows::System::P
   signed int v1; // eax
   unsigned int v3; // [rsp+20h] [rbp-28h] BYREF
   __int128 v4; // [rsp+28h] [rbp-20h]
-  __int64 (__fastcall *v5)(const struct winrt::Windows::System::Power::IPowerManagerStatics *); // [rsp+50h] [rbp+8h] BYREF
+  __int64 (__fastcall *v5)(__int64 *); // [rsp+50h] [rbp+8h] BYREF
   signed int v6; // [rsp+58h] [rbp+10h] BYREF
   __int64 *v7; // [rsp+60h] [rbp+18h]
 
-  v5 = (__int64 (__fastcall *)(const struct winrt::Windows::System::Power::IPowerManagerStatics *))a1;
+  v5 = a1;
   v7 = &qword_1803A1B58;
   _InterlockedIncrement64(&qword_1803A1B58);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::System::Power::PowerManager,winrt::Windows::System::Power::IPowerManagerStatics> )
@@ -27,7 +27,8 @@ __int64 __fastcall winrt::impl::call_factory_cast<enum winrt::Windows::System::P
     LODWORD(v5) = 0;
     v3 = 0;
     v4 = 0LL;
-    v1 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall **)(const struct winrt::Windows::System::Power::IPowerManagerStatics *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::Windows::System::Power::PowerManager,winrt::Windows::System::Power::IPowerManagerStatics> + 96LL))(
+    v1 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall **)(__int64 *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::Windows::System::Power::PowerManager,winrt::Windows::System::Power::IPowerManagerStatics>
+                                                                                + 96LL))(
            winrt::impl::factory_cache_entry_v<winrt::Windows::System::Power::PowerManager,winrt::Windows::System::Power::IPowerManagerStatics>,
            &v5);
     winrt::check_hresult(&v6, v1, &v3);
@@ -37,9 +38,9 @@ __int64 __fastcall winrt::impl::call_factory_cast<enum winrt::Windows::System::P
   else
   {
     _InterlockedDecrement64(&qword_1803A1B58);
-    v5 = _lambda_d6f5de8facc06583c35b6799ac4a0daa_::_lambda_invoker_cdecl_;
+    v5 = (__int64 (__fastcall *)(__int64 *))_lambda_d6f5de8facc06583c35b6799ac4a0daa_::_lambda_invoker_cdecl_;
     return winrt::impl::factory_cache_entry<winrt::Windows::System::Power::PowerManager,winrt::Windows::System::Power::IPowerManagerStatics>::call<enum winrt::Windows::System::Power::PowerSupplyStatus (*)(winrt::Windows::System::Power::IPowerManagerStatics const &)>(
              0LL,
-             (__int64 (__fastcall **)(__int64 *))&v5);
+             &v5);
   }
 }

@@ -13,9 +13,9 @@
 void __fastcall NtfsDeleteCcb(__int64 a1, __int16 **a2)
 {
   __int16 *v2; // rax
-  __int64 v5; // rax
+  __int16 *v5; // rax
   __int64 v6; // rdx
-  _QWORD *v7; // rcx
+  __int16 **v7; // rcx
   __int64 v8; // rdi
   int v9; // eax
   __int16 *v10; // rcx
@@ -31,8 +31,8 @@ void __fastcall NtfsDeleteCcb(__int64 a1, __int16 **a2)
   __int64 v20; // r15
   char v21; // cl
   __int64 v22; // r14
-  GUID *v23; // rcx
-  GUID *v24; // [rsp+60h] [rbp+8h] BYREF
+  _QWORD *Buffer; // rcx
+  CLFS_WRITE_ENTRY v24; // [rsp+60h] [rbp+8h] BYREF
 
   v2 = *a2;
   if ( **a2 == 1800 )
@@ -75,13 +75,13 @@ void __fastcall NtfsDeleteCcb(__int64 a1, __int16 **a2)
     ExFreePoolWithTag(*((PVOID *)*a2 + 3), 0);
   }
   ExAcquireFastMutex((PFAST_MUTEX)(*(_QWORD *)(a1 + 104) + 8LL));
-  v5 = (__int64)(*a2 + 20);
+  v5 = *a2 + 20;
   v6 = *(_QWORD *)v5;
-  if ( *(_QWORD *)(*(_QWORD *)v5 + 8LL) != v5 || (v7 = (_QWORD *)*((_QWORD *)*a2 + 6), *v7 != v5) )
+  if ( *(__int16 **)(*(_QWORD *)v5 + 8LL) != v5 || (v7 = (__int16 **)*((_QWORD *)*a2 + 6), *v7 != v5) )
   {
     __fastfail(3u);
   }
-  *v7 = v6;
+  *v7 = (__int16 *)v6;
   *(_QWORD *)(v6 + 8) = v7;
   *((_QWORD *)*a2 + 6) = 2989LL;
   *((_QWORD *)*a2 + 5) = 2989LL;
@@ -90,22 +90,22 @@ void __fastcall NtfsDeleteCcb(__int64 a1, __int16 **a2)
   if ( v8 )
   {
     v9 = *(_DWORD *)(v8 + 4);
-    v24 = 0LL;
+    v24.Buffer = 0LL;
     if ( (v9 & 0x20) != 0 )
     {
-      TxfTransMgrSearchAddTrans(*(_QWORD *)(a1 + 320), 0LL, *(void **)(v8 + 56), 0x54u, 0LL, &v24);
-      if ( v24 )
+      TxfTransMgrSearchAddTrans(*(_QWORD *)(a1 + 320), 0LL, *(void **)(v8 + 56), 0x54u, 0LL, (GUID **)&v24);
+      if ( v24.Buffer )
       {
-        ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)v24[1].Data4 + 80LL), 1u);
-        v23 = v24;
-        if ( *(_QWORD *)(v8 + 64) == *(_QWORD *)&v24[19].Data1 && *(_DWORD *)&v24->Data4[4] >= 2u )
+        ExAcquireResourceExclusiveLite((PERESOURCE)(*((_QWORD *)v24.Buffer + 3) + 80LL), 1u);
+        Buffer = v24.Buffer;
+        if ( *(_QWORD *)(v8 + 64) == *((_QWORD *)v24.Buffer + 38) && *((_DWORD *)v24.Buffer + 3) >= 2u )
         {
-          --*(_DWORD *)&v24->Data2;
-          *(_DWORD *)&v24->Data4[4] = *(_DWORD *)&v24->Data4[4] & 1 | (2 * (*(_DWORD *)&v24->Data4[4] >> 1) - 2);
-          v23 = v24;
+          --*((_DWORD *)v24.Buffer + 1);
+          *((_DWORD *)v24.Buffer + 3) = *((_DWORD *)v24.Buffer + 3) & 1 | (2 * (*((_DWORD *)v24.Buffer + 3) >> 1) - 2);
+          Buffer = v24.Buffer;
         }
-        ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)v23[1].Data4 + 80LL));
-        TxfDereferenceTransaction((__int64 *)&v24, 1);
+        ExReleaseResourceLite((PERESOURCE)(Buffer[3] + 80LL));
+        TxfDereferenceTransaction(&v24, 1);
       }
     }
     if ( (*(_DWORD *)(v8 + 4) & 2) == 0 )

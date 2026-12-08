@@ -19,7 +19,7 @@ signed __int32 InitSecurityCookie()
   if ( result == 1 )
   {
     v1 = LdrpGenRandom();
-    result = LdrInitSecurityCookie(0LL, 0, &_security_cookie, v1 ^ (unsigned int)dword_1801EF4E8, 0LL);
+    result = LdrInitSecurityCookie(0LL, 0, &_security_cookie, v1 ^ LdrSystemDllInitBlock.RngData, 0LL);
     _InterlockedOr(v2, 0);
     SecurityCookieInitialized = 1;
   }

@@ -41,11 +41,11 @@ void __fastcall SharingUI::_ActivateApplication(SharingUI *this, struct DirectUI
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
   if ( v6(v5, &v14) < 0 )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 2u )
     {
-      WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x11u, &WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids, this);
+      WPP_SF_q(WPP_GLOBAL_Control[2].Logger, 0x11u, &WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids, this);
     }
   }
   else
@@ -53,11 +53,11 @@ void __fastcall SharingUI::_ActivateApplication(SharingUI *this, struct DirectUI
     v16 = 0LL;
     if ( (*(int (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v14 + 64LL))(v14, &v16) < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 2u )
       {
-        WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x10u, &WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids, this);
+        WPP_SF_q(WPP_GLOBAL_Control[2].Logger, 0x10u, &WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids, this);
       }
     }
     else
@@ -65,11 +65,11 @@ void __fastcall SharingUI::_ActivateApplication(SharingUI *this, struct DirectUI
       string = 0LL;
       if ( (*(int (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v14 + 48LL))(v14, &string) < 0 )
       {
-        if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control[2].Level >= 2u )
         {
-          WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xFu, &WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids, this);
+          WPP_SF_q(WPP_GLOBAL_Control[2].Logger, 0xFu, &WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids, this);
         }
       }
       else
@@ -92,9 +92,9 @@ void __fastcall SharingUI::_ActivateApplication(SharingUI *this, struct DirectUI
                     (const WCHAR **)this + 34,
                     (struct SHARING_ACTIVATION_INFO *)v13) < 0 )
         {
-          if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control[2].Level >= 2u )
           {
             v10 = WindowsGetStringRawBuffer(string, 0LL);
             v11 = WindowsGetStringRawBuffer(v16, 0LL);
@@ -111,7 +111,7 @@ void __fastcall SharingUI::_ActivateApplication(SharingUI *this, struct DirectUI
               v12 = "SUS_UNINITIALIZED";
             }
             WPP_SF_qsSSS(
-              *((_QWORD *)WPP_GLOBAL_Control + 12),
+              WPP_GLOBAL_Control[2].Logger,
               (unsigned int)(*((_DWORD *)this + 74) - 1),
               *(_QWORD *)v9,
               this,

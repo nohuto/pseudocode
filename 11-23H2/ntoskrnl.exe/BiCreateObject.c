@@ -16,22 +16,22 @@
  *     RtlStringFromGUIDEx
  */
 
-NTSTATUS __fastcall BiCreateObject(__int64 a1, __int64 a2, unsigned int *a3, __int64 a4, _QWORD *a5)
+NTSTATUS __fastcall BiCreateObject(__int64 a1, __int64 a2, PBCD_OBJECT_DESCRIPTION a3, __int64 a4, _QWORD *a5)
 {
-  __int64 v6; // r9
-  __int64 v8; // r8
+  __int64 Type; // r9
+  __int64 Version; // r8
   void *v9; // rsi
   void *v10; // rdi
   __int64 v11; // r8
   _QWORD *v12; // r10
   char v13; // r11
-  unsigned int v14; // eax
+  ULONG v14; // eax
   int v15; // ecx
   int v16; // eax
   int v17; // ecx
   __int64 v18; // rax
   GUID *p_Uuid; // r10
-  int v20; // ebx
+  NTSTATUS v20; // ebx
   int v21; // ecx
   int v22; // eax
   int v23; // eax
@@ -48,19 +48,19 @@ NTSTATUS __fastcall BiCreateObject(__int64 a1, __int64 a2, unsigned int *a3, __i
   v27 = 0LL;
   v26 = 0LL;
   *a5 = 0LL;
-  v6 = a3[1];
+  Type = a3->Type;
   v29 = 0LL;
   GuidString.Buffer = 0LL;
-  v8 = *a3;
+  Version = a3->Version;
   v9 = 0LL;
   Uuid = 0LL;
   v10 = 0LL;
-  BiLogMessage(2LL, (__int64)L"Creating object. Version: %d. Type: 0x%08x", v8, v6);
-  if ( !*a3 )
+  BiLogMessage(2LL, (__int64)L"Creating object. Version: %d. Type: 0x%08x", Version, Type);
+  if ( !a3->Version )
   {
     return STATUS_NOT_SUPPORTED;
   }
-  v14 = a3[1];
+  v14 = a3->Type;
   if ( !(v14 >> 28) )
   {
     return STATUS_NOT_SUPPORTED;

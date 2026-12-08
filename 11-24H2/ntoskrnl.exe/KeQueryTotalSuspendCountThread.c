@@ -8,12 +8,12 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall KeQueryTotalSuspendCountThread(__int64 a1)
+__int64 __fastcall KeQueryTotalSuspendCountThread(PETHREAD a1)
 {
   unsigned __int8 CurrentIrql; // di
-  volatile signed __int32 *v3; // rbx
+  _KEVENT *p_SuspendEvent; // rbx
   int v4; // eax
-  unsigned int v5; // ecx
+  unsigned int SuspendCount; // ecx
   unsigned int v6; // esi
 
   CurrentIrql = KeGetCurrentIrql();
@@ -22,16 +22,16 @@ __int64 __fastcall KeQueryTotalSuspendCountThread(__int64 a1)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  v3 = (volatile signed __int32 *)(a1 + 736);
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)(a1 + 736));
-  v4 = *(_DWORD *)(a1 + 120);
-  v5 = *(char *)(a1 + 644);
-  v6 = v5 + 1;
+  p_SuspendEvent = &a1->SuspendEvent;
+  KiAcquireKobjectLockSafe(&a1->SuspendEvent.Header.Lock);
+  v4 = *(&a1->MiscFlags + 1);
+  SuspendCount = a1->SuspendCount;
+  v6 = SuspendCount + 1;
   if ( (v4 & 0x4000) == 0 )
   {
-    v6 = v5;
+    v6 = SuspendCount;
   }
-  _InterlockedAnd(v3, 0xFFFFFF7F);
+  _InterlockedAnd(&p_SuspendEvent->Header.Lock, 0xFFFFFF7F);
   if ( KiIrqlFlags )
   {
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

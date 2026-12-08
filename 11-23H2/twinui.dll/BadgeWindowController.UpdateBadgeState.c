@@ -17,7 +17,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall BadgeWindowController::UpdateBadgeState(BadgeWindowController *a1, int a2, __int64 a3, int *a4)
 {
-  _QWORD **v6; // r14
+  char *v6; // r14
   struct IApplicationView *v7; // rdx
   int v8; // eax
   unsigned int v9; // ebx
@@ -30,21 +30,21 @@ __int64 __fastcall BadgeWindowController::UpdateBadgeState(BadgeWindowController
   int v17; // [rsp+4Ch] [rbp-1Ch]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
-  v6 = (_QWORD **)((char *)a1 + 384);
+  v6 = (char *)a1 + 384;
   v12[0] = (char *)a1 + 384;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::GetImpl'::`2'::impl,
     1u,
     a3,
     a4);
-  v12[1] = v6 + 2;
-  EnterCriticalSection((LPCRITICAL_SECTION)(v6 + 2));
+  v12[1] = v6 + 16;
+  EnterCriticalSection((LPCRITICAL_SECTION)(v6 + 16));
   v13 = 0LL;
   v14 = 0;
   v15 = 0;
   v16 = 0;
   v17 = 100;
-  v7 = (struct IApplicationView *)*v6;
+  v7 = *(struct IApplicationView **)v6;
   if ( a2 == 1 )
   {
     v8 = BadgeWindowController::ComputeExpandedBadgePositionForView(a1, v7, (struct BadgePosition *)&v13);
@@ -72,16 +72,16 @@ LABEL_8:
       goto LABEL_8;
     }
   }
-  v8 = (*(__int64 (__fastcall **)(_QWORD *, __int128 *))(**((_QWORD **)a1 + 3) + 96LL))(*((_QWORD **)a1 + 3), &v13);
+  v8 = (*(__int64 (__fastcall **)(_QWORD, __int128 *))(**((_QWORD **)a1 + 3) + 96LL))(*((_QWORD *)a1 + 3), &v13);
   v9 = v8;
   if ( v8 < 0 )
   {
     v10 = 796LL;
     goto LABEL_8;
   }
-  if ( v6 != (_QWORD **)-16LL )
+  if ( v6 != (char *)-16LL )
   {
-    LeaveCriticalSection((LPCRITICAL_SECTION)(v6 + 2));
+    LeaveCriticalSection((LPCRITICAL_SECTION)(v6 + 16));
   }
   return 0LL;
 }

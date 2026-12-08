@@ -35,7 +35,7 @@ unsigned __int64 __fastcall CcSlowReferenceSharedCacheMapFileObject(__int64 a1)
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(&CcChangeSharedCacheMapFileLock);
+    ExfReleasePushLockShared((signed __int64 *)&CcChangeSharedCacheMapFileLock);
   }
   KeAbPostRelease((ULONG_PTR)&CcChangeSharedCacheMapFileLock);
   return v3;

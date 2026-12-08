@@ -64,7 +64,7 @@ __int64 __fastcall AppViewIconFactory::CreateInstance(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x6F,
-                           (unsigned int)"pcshell\\private\\shell\\inc\\appviewdatasource\\AppViewIconFactory.h",
+                           (__int64)"pcshell\\private\\shell\\inc\\appviewdatasource\\AppViewIconFactory.h",
                            v7);
   }
   return result;

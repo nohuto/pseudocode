@@ -68,7 +68,7 @@ __int64 __fastcall NtfsLockVolume(_LIST_ENTRY *Context1, _IRP *a2)
   v4 = *(_FILE_OBJECT **)(v35 + 48);
   FileObject = v4;
   v34 = v4;
-  NtfsDecodeFileObject((__int64)Context1, (__int64)v4, (__int64)&v29, &v31, (__int64)&v32, (__int64)&v38, 1);
+  NtfsDecodeFileObject((__int64)Context1, v4, (__int64)&v29, &v31, (__int64)&v32, (__int64)&v38, 1);
   if ( v38 && _bittest16((const signed __int16 *)(v38 + 104), 9u) )
   {
     p_ByteOffset = &a2->Tail.Overlay.CurrentStackLocation[-1].Parameters.Read.ByteOffset;

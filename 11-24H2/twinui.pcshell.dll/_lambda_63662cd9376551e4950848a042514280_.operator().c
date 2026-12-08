@@ -56,7 +56,7 @@ __int64 __fastcall lambda_63662cd9376551e4950848a042514280_::operator()(__int64 
   __int64 v33; // [rsp+58h] [rbp-39h] BYREF
   __int64 v34; // [rsp+60h] [rbp-31h] BYREF
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v35; // [rsp+68h] [rbp-29h] BYREF
-  __int64 (__fastcall ***v36)(_QWORD, GUID *, __int64 *); // [rsp+70h] [rbp-21h] BYREF
+  __int64 (__fastcall ***v36)(_QWORD, _QWORD, _QWORD); // [rsp+70h] [rbp-21h] BYREF
   HWND v37; // [rsp+78h] [rbp-19h] BYREF
   __int64 v38; // [rsp+80h] [rbp-11h] BYREF
   __int64 v39; // [rsp+88h] [rbp-9h] BYREF
@@ -215,7 +215,7 @@ LABEL_24:
       Windows::Internal::ShellHelpers::PropertySetHelper::Remove(
         (Windows::Internal::ShellHelpers::PropertySetHelper *)&v34,
         v22);
-      v36 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v2;
+      v36 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))*v2;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v36);
       v23 = Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IAsyncCallback::___long__::DelegateInvokeHelper_IAsyncCallback__lambda_e8510bf5f3c3fdd20a56d4d8f2422311___1_long___lambda_e8510bf5f3c3fdd20a56d4d8f2422311___(
               &v41,

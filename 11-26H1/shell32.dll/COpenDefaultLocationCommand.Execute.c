@@ -19,7 +19,7 @@
 __int64 __fastcall COpenDefaultLocationCommand::Execute(COpenDefaultLocationCommand *this)
 {
   COpenDefaultLocationCommand *v2; // rcx
-  HRESULT NavTarget; // ebx
+  int NavTarget; // ebx
   void (__fastcall ***v4)(_QWORD, GUID *, __int64 *); // rbx
   IShellItem *v5; // rcx
   int FileExplorerDefaultNavigationTarget; // [rsp+20h] [rbp-E0h] BYREF
@@ -39,7 +39,7 @@ __int64 __fastcall COpenDefaultLocationCommand::Execute(COpenDefaultLocationComm
     SHCreateShellItemArrayFromShellItem(psi[0], &GUID_b63ea76d_1f85_456f_a19c_48159efa858b, &ppv);
     CExecuteItem::_InitMembers((CExecuteItem *)v10);
     v4 = (void (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 5);
-    SafeRelease<IUpdatableItemSet>(v14);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)v14);
     if ( v4 )
     {
       (**v4)(v4, &GUID_00000000_0000_0000_c000_000000000046, v14);

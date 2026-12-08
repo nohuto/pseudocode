@@ -22,8 +22,8 @@ __int64 __fastcall TouchpadActionsGestureHandler_CreateInstance(const struct _GU
   volatile int *v4; // rax
   volatile int *v5; // rdx
   volatile int *v6; // r8
-  _DWORD *v7; // rcx
-  _DWORD *v8; // r9
+  GUID *v7; // rcx
+  GUID *v8; // r9
   _DWORD *v9; // rdx
   int CanCastTo; // ebx
   __int64 v12; // rdx
@@ -76,7 +76,7 @@ LABEL_15:
       *a2 = (void *)v15;
       CanCastTo = 0;
 LABEL_7:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 8LL))(*a2);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a2 + 8LL))(*a2);
       goto LABEL_8;
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ITouchpadGesture>::CanCastTo(

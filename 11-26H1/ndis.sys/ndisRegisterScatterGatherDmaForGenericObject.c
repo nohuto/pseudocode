@@ -11,11 +11,11 @@
  *     WPP_RECORDER_SF_q
  */
 
-__int64 __fastcall ndisRegisterScatterGatherDmaForGenericObject(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall ndisRegisterScatterGatherDmaForGenericObject(__int64 a1, PNDIS_SG_DMA_DESCRIPTION a2, _QWORD *a3)
 {
-  int v6; // edx
+  unsigned int Flags; // edx
   unsigned int v7; // ebx
-  _DEVICE_OBJECT *v8; // rcx
+  _DEVICE_OBJECT *PdoOverride; // rcx
   struct _DMA_ADAPTER *v9; // rsi
   _DWORD *v10; // rax
   ULONG NumberOfMapRegisters; // [rsp+30h] [rbp-39h] BYREF
@@ -24,14 +24,14 @@ __int64 __fastcall ndisRegisterScatterGatherDmaForGenericObject(__int64 a1, __in
   struct _DEVICE_DESCRIPTION DeviceDescription; // [rsp+50h] [rbp-19h] BYREF
 
   memset(&DeviceDescription, 0, sizeof(DeviceDescription));
-  v6 = *(_DWORD *)(a2 + 4);
+  Flags = a2->Flags;
   DeviceDescription.Version = 3;
   *(_WORD *)&DeviceDescription.Master = 257;
   DeviceDescription.InterfaceType = InterfaceTypeUndefined;
-  DeviceDescription.MaximumLength = *(_DWORD *)(a2 + 8);
+  DeviceDescription.MaximumLength = a2->MaximumPhysicalMapping;
   v7 = 0;
-  DeviceDescription.DmaAddressWidth = (v6 & 1) != 0 ? 64 : 32;
-  if ( (v6 & 4) != 0 )
+  DeviceDescription.DmaAddressWidth = (Flags & 1) != 0 ? 64 : 32;
+  if ( (Flags & 4) != 0 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
     {
@@ -45,9 +45,9 @@ __int64 __fastcall ndisRegisterScatterGatherDmaForGenericObject(__int64 a1, __in
     DeviceDescription.Reserved1 = 1;
     DeviceDescription.InterfaceType = PCIBus;
   }
-  v8 = *(_DEVICE_OBJECT **)(a2 + 40);
+  PdoOverride = a2->PdoOverride;
   NumberOfMapRegisters = 0;
-  DmaAdapter = IoGetDmaAdapter(v8, &DeviceDescription, &NumberOfMapRegisters);
+  DmaAdapter = IoGetDmaAdapter(PdoOverride, &DeviceDescription, &NumberOfMapRegisters);
   v9 = DmaAdapter;
   if ( DmaAdapter )
   {
@@ -57,14 +57,14 @@ __int64 __fastcall ndisRegisterScatterGatherDmaForGenericObject(__int64 a1, __in
     {
       *v14 = 11534607;
       *((_QWORD *)v10 + 2) = a1;
-      *((_QWORD *)v10 + 3) = *(_QWORD *)(a2 + 40);
-      v10[17] = *(_DWORD *)(a2 + 8);
-      v10[16] = *(_DWORD *)(a2 + 4);
+      *((_QWORD *)v10 + 3) = a2->PdoOverride;
+      v10[17] = a2->MaximumPhysicalMapping;
+      v10[16] = a2->Flags;
       *((_QWORD *)v10 + 5) = v9;
       DmaAdapter = 0LL;
       _InterlockedIncrement(v10 + 22);
       *a3 = v10;
-      *(_DWORD *)(a2 + 32) = 0;
+      a2->ScatterGatherListSize = 0;
       goto LABEL_14;
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -85,7 +85,7 @@ __int64 __fastcall ndisRegisterScatterGatherDmaForGenericObject(__int64 a1, __in
       1u,
       0x1Au,
       (LPGUID)&WPP_407ea9eeeedc372ae5fce7cbec7f7f91_Traceguids,
-      *(_QWORD *)(a2 + 40));
+      a2->PdoOverride);
   }
   v7 = -1073741670;
 LABEL_14:

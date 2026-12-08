@@ -10,7 +10,7 @@
 
 __int64 __fastcall CApplicationManager::InitializePrivilegedOperations(
         CApplicationManager *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         struct IUnknown *a3)
 {
   __int64 v4; // rax

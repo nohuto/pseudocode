@@ -18,5 +18,5 @@ void __fastcall CRegTreeOptions::~CRegTreeOptions(CRegTreeOptions *this)
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)this + 8);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 6);
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
 }

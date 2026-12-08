@@ -13,13 +13,13 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
         __int64 a1,
         const WCHAR *a2,
         void *a3,
-        __int64 a4,
+        const DEVPROPKEY *a4,
         _DWORD *a5,
         unsigned __int64 a6,
         unsigned int a7,
         _DWORD *a8)
 {
-  HANDLE v8; // r10
+  void *v8; // r10
   void *v9; // r14
   unsigned int v11; // esi
   __int64 v12; // rax
@@ -51,30 +51,30 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromRegValue(
   {
     v11 = 0;
   }
-  if ( *(_DWORD *)(a4 + 16) != 2 )
+  if ( a4->pid != 2 )
   {
     return (unsigned int)-1073741264;
   }
-  v12 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
-  if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
+  v12 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
+  if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
   {
-    v12 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
+    v12 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
   }
   if ( v12 )
   {
     return (unsigned int)-1073741264;
   }
   v13 = 0;
-  v14 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
-  if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
+  v14 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1;
+  if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data1 )
   {
-    v14 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
+    v14 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceInterfaceClass_DefaultInterface.fmtid.Data4;
   }
   if ( !v14 )
   {
     if ( !a3 )
     {
-      v13 = CmOpenInterfaceClassRegKey(a1, a2, (__int64)a2, a4, 1u, 0, &Handle, 0LL);
+      v13 = CmOpenInterfaceClassRegKey(a1, a2, (__int64)a2, (__int64)a4, 1u, 0, &Handle, 0LL);
       if ( v13 < 0 )
       {
         goto LABEL_18;

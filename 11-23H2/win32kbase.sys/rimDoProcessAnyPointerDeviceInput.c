@@ -25,7 +25,7 @@ void __fastcall rimDoProcessAnyPointerDeviceInput(HANDLE *a1, LARGE_INTEGER *a2)
 {
   LARGE_INTEGER v3; // rax
   LARGE_INTEGER v4; // rbx
-  unsigned int LowPart; // esi
+  ULONG LowPart; // esi
   unsigned __int8 *v6; // r12
   __int64 v7; // r15
   int v8; // r13d

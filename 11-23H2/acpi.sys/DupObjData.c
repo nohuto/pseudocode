@@ -59,7 +59,7 @@ __int64 __fastcall DupObjData(void *a1, __int64 a2, __int64 a3)
         v11 = *(_DWORD **)(a2 + 32);
         for ( *v11 = *v9; v10 < *v9; ++v10 )
         {
-          v6 = DupObjData(a1, &v11[10 * v10 + 2], &v9[10 * v10 + 2]);
+          v6 = DupObjData(a1, (__int64)&v11[10 * v10 + 2], (__int64)&v9[10 * v10 + 2]);
           if ( v6 )
           {
             break;

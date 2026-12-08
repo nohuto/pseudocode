@@ -61,7 +61,7 @@ LABEL_7:
     return (unsigned int)v5;
   }
   *((_DWORD *)this + 33) = 13;
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 7, (__int64)this);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 7, (IUnknown *)this);
   QuickConnectTelemetry::ExperienceManager_StartedLifeTime(v7);
   QueryService = a2->lpVtbl->QueryService;
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 51);

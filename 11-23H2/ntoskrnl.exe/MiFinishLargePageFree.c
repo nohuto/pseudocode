@@ -55,7 +55,7 @@ unsigned __int64 __fastcall MiFinishLargePageFree(__int64 a1, unsigned int a2, i
   }
   MiReturnCommit(v8, inserted);
   v16 = v15;
-  if ( (_UNKNOWN *)v8 != &MiSystemPartition )
+  if ( (unsigned __int16 *)v8 != MiSystemPartition )
   {
     goto LABEL_13;
   }

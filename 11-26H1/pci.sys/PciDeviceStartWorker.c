@@ -45,7 +45,7 @@
 void __fastcall PciDeviceStartWorker(__int64 a1, __int64 a2)
 {
   _IRP *v4; // r14
-  _DWORD *v5; // r15
+  _CM_RESOURCE_LIST *v5; // r15
   char v6; // r13
   ULONG_PTR v7; // rdi
   __int64 v8; // rsi
@@ -124,7 +124,7 @@ void __fastcall PciDeviceStartWorker(__int64 a1, __int64 a2)
   memset(Descriptor, 0, sizeof(Descriptor));
   memset(Buf2, 0, 0x104uLL);
   v4 = *(_IRP **)a2;
-  v5 = *(_DWORD **)(a2 + 8);
+  v5 = *(_CM_RESOURCE_LIST **)(a2 + 8);
   v6 = 0;
   v7 = *(_QWORD *)(a1 + 64);
   v8 = *(_QWORD *)(a2 + 16);

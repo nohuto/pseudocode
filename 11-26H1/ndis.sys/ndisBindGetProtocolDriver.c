@@ -72,11 +72,11 @@ struct NDIS_BIND_PROTOCOL_DRIVER **__fastcall ndisBindGetProtocolDriver(
         {
           *a1 = 0LL;
         }
-        KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)&v19);
+        KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((KRef<NDIS_BIND_PROTOCOL_DRIVER> *)&v19);
         goto LABEL_23;
       }
       *a1 = 0LL;
-      KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)&v19);
+      KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((KRef<NDIS_BIND_PROTOCOL_DRIVER> *)&v19);
 LABEL_12:
       ExReleasePushLockExclusiveEx(v4, 0);
       KeLeaveCriticalRegion();

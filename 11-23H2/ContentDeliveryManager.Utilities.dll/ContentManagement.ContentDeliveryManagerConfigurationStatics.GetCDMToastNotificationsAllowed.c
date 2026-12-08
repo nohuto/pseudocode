@@ -26,7 +26,7 @@ __int64 __fastcall ContentManagement::ContentDeliveryManagerConfigurationStatics
 
   *a2 = 1;
   ppv = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppv);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&ppv);
   v3 = CoCreateInstance(
          &GUID_d18705be_fc2f_44c8_aeff_1cd49aea8fc1,
          0LL,
@@ -39,7 +39,7 @@ __int64 __fastcall ContentManagement::ContentDeliveryManagerConfigurationStatics
     v12 = 0LL;
     v5 = ppv;
     v6 = *(__int64 (__fastcall **)(LPVOID, const wchar_t *, __int64 *))(*(_QWORD *)ppv + 24LL);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
     v7 = v6(v5, L"Windows.SystemToast.Suggested", &v12);
     v4 = v7;
     if ( v7 >= 0 )
@@ -49,7 +49,7 @@ __int64 __fastcall ContentManagement::ContentDeliveryManagerConfigurationStatics
       if ( v7 >= 0 )
       {
         *a2 = v11;
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
         v4 = 0;
         goto LABEL_9;
       }
@@ -65,7 +65,7 @@ __int64 __fastcall ContentManagement::ContentDeliveryManagerConfigurationStatics
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\contentdeliverymanagerconfiguration\\contentdeliv"
                "erymanagerconfiguration.cpp",
       (const char *)(unsigned int)v7);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v12);
   }
   else
   {
@@ -77,6 +77,6 @@ __int64 __fastcall ContentManagement::ContentDeliveryManagerConfigurationStatics
       (const char *)(unsigned int)v3);
   }
 LABEL_9:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppv);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&ppv);
   return v4;
 }

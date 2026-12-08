@@ -341,7 +341,7 @@ __int64 __fastcall NtfsProcessRepairVerbConnect(__int64 a1, __int64 a2, __int64 
       goto LABEL_238;
     }
     v118 = (unsigned __int64)(unsigned int)v21 << *(_BYTE *)(*(_QWORD *)v93 + 492LL);
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v93 + 48LL) + 184LL), 0LL, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v93 + 48LL) + 184LL), 0LL, 0);
     v81 = 1;
     v24 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v93 + 48LL) + 32LL);
     v25 = v118 == v24;
@@ -575,7 +575,7 @@ LABEL_72:
           {
             Scb = NtfsCreateScb(a1, v44, 160, &NtfsFileNameIndex, 0, 0LL, 0LL);
             v94 = Scb;
-            NtfsAcquireSharedFcb(a1, *((_QWORD *)Scb + 23), (__int64)Scb, 0);
+            NtfsAcquireSharedFcb((GUID *)a1, *((_QWORD *)Scb + 23), (__int64)Scb, 0);
             v47 = NtfsVerifyFileNameInIndex((_QWORD *)a1, *(__int64 *)v95, (__int64)v103, (__int64)Scb);
             v48 = (unsigned __int8)v96;
             if ( v47 )
@@ -633,9 +633,10 @@ LABEL_111:
         v52 = memset(v120, 0, 0x58uLL);
         LOBYTE(v52) = 0;
         LODWORD(v96) = (_DWORD)v52;
-        *(_WORD *)&v88[3] = 0;
+        v88[3] = 0;
         v84 = 0;
         v97 = (int)v52;
+        v88[4] = 0;
       }
     }
     NtfsCleanupAttributeContext(v36, v120);

@@ -136,7 +136,7 @@ LABEL_21:
   }
   if ( (a3 & 1) != 0 && (v21.Flags & 0x20) != 0 )
   {
-    v10 = SepDesktopAppModifyTokenBreakaway((__int64)TokenHandle, (int *)&v21, 0);
+    v10 = SepDesktopAppModifyTokenBreakaway((__int64)TokenHandle, &v21, 0);
     if ( v10 < 0 )
     {
       return (unsigned int)v10;
@@ -147,7 +147,7 @@ LABEL_21:
   {
     if ( (a3 & 2) != 0 && (Flags & 0x20) == 0 )
     {
-      v10 = SepDesktopAppModifyTokenBreakaway((__int64)TokenHandle, (int *)&v21, 1);
+      v10 = SepDesktopAppModifyTokenBreakaway((__int64)TokenHandle, &v21, 1);
       if ( v10 < 0 )
       {
         return (unsigned int)v10;
@@ -189,7 +189,7 @@ LABEL_21:
       --CurrentThread->KernelApcDisable;
       ExAcquireResourceExclusiveLite(TokenHandle[6], 1u);
       _InterlockedOr(v15, 0);
-      v10 = AuthzBasepSetSecurityAttributesToken(TokenHandle[97], (int *)&v27, (__int64)v26);
+      v10 = AuthzBasepSetSecurityAttributesToken(TokenHandle[97], &v27, (__int64)v26);
       TokenHandle[7] = (PERESOURCE)(ExpLuidIncrement + _InterlockedExchangeAdd64(&ExpLuid, ExpLuidIncrement));
       _InterlockedOr(v15, 0);
       ExReleaseResourceLite(TokenHandle[6]);

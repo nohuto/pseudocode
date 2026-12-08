@@ -32,7 +32,7 @@ char __fastcall KiIntSteerLogState(__int64 a1, const EVENT_DESCRIPTOR *a2)
   __int64 v20; // [rsp+B0h] [rbp+37h]
   __int64 v21; // [rsp+B8h] [rbp+3Fh]
 
-  result = KiIntSteerEtwEventEnabled((__int64)a2);
+  result = KiIntSteerEtwEventEnabled(a2);
   if ( result )
   {
     v5 = *(_QWORD *)(v4 + 16);

@@ -27,7 +27,7 @@ _QWORD *__fastcall NtfsRestoreScbSnapshots(__int64 a1, unsigned __int8 a2)
 {
   unsigned __int8 v2; // r9
   __int64 v4; // r13
-  __int64 v5; // r15
+  _QWORD *v5; // r15
   _QWORD *result; // rax
   int v7; // edx
   __int64 v8; // rbx
@@ -73,11 +73,11 @@ _QWORD *__fastcall NtfsRestoreScbSnapshots(__int64 a1, unsigned __int8 a2)
   LONGLONG SectorCount; // [rsp+38h] [rbp-80h] BYREF
   LONGLONG Vbn; // [rsp+40h] [rbp-78h] BYREF
   __int64 v50; // [rsp+48h] [rbp-70h]
-  __int64 v51; // [rsp+50h] [rbp-68h]
+  _QWORD *v51; // [rsp+50h] [rbp-68h]
   __int64 v52; // [rsp+58h] [rbp-60h]
   __int64 v53; // [rsp+60h] [rbp-58h]
   __int64 v54; // [rsp+68h] [rbp-50h]
-  _QWORD **v55; // [rsp+70h] [rbp-48h]
+  __int64 v55; // [rsp+70h] [rbp-48h]
   _BYTE *v56; // [rsp+78h] [rbp-40h]
   char v58; // [rsp+D0h] [rbp+18h]
   LONGLONG Lbn; // [rsp+D8h] [rbp+20h] BYREF
@@ -86,7 +86,7 @@ _QWORD *__fastcall NtfsRestoreScbSnapshots(__int64 a1, unsigned __int8 a2)
   v4 = *(_QWORD *)(a1 + 104);
   v50 = v4;
   v54 = v4;
-  v55 = (_QWORD **)(a1 + 280);
+  v55 = a1 + 280;
   v5 = 0LL;
   result = *(_QWORD **)(a1 + 280);
   v7 = 1831;
@@ -94,7 +94,7 @@ _QWORD *__fastcall NtfsRestoreScbSnapshots(__int64 a1, unsigned __int8 a2)
   {
     if ( *((_WORD *)result - 4) == 1831 )
     {
-      v5 = (__int64)(result - 1);
+      v5 = result - 1;
       break;
     }
     result = (_QWORD *)*result;
@@ -107,11 +107,11 @@ _QWORD *__fastcall NtfsRestoreScbSnapshots(__int64 a1, unsigned __int8 a2)
       return result;
     }
     v53 = 0LL;
-    v8 = *(_QWORD *)(v5 + 80);
+    v8 = v5[10];
     v52 = v8;
     if ( !v8 )
     {
-      v9 = v55;
+      v9 = (_QWORD **)v55;
       goto LABEL_10;
     }
     v58 = 0;
@@ -124,11 +124,11 @@ _QWORD *__fastcall NtfsRestoreScbSnapshots(__int64 a1, unsigned __int8 a2)
     }
     _InterlockedIncrement((volatile signed __int32 *)(v8 + 208));
     v46 = 0;
-    v11 = *(_QWORD *)(v5 + 96);
+    v11 = v5[12];
     if ( v11 == a1 || v11 == *(_QWORD *)(a1 + 144) )
     {
       v12 = *(_QWORD *)(v8 + 24);
-      v13 = *(_QWORD *)(v5 + 24);
+      v13 = v5[3];
       v14 = v2;
       if ( v2 == v13 >= v12 )
       {
@@ -138,7 +138,7 @@ _QWORD *__fastcall NtfsRestoreScbSnapshots(__int64 a1, unsigned __int8 a2)
         }
         *(_QWORD *)(v8 + 24) = v13;
         ClearFlagInterlocked((unsigned int *)(v8 + 200), 8);
-        SetFlagInterlocked(v15, *(_DWORD *)(v5 + 88) & 8);
+        SetFlagInterlocked(v15, v5[11] & 8);
         if ( *(_DWORD *)(v8 + 452) )
         {
           if ( (*(_DWORD *)(*(_QWORD *)(v8 + 192) + 4LL) & 0x4000005) == 1
@@ -168,7 +168,7 @@ _QWORD *__fastcall NtfsRestoreScbSnapshots(__int64 a1, unsigned __int8 a2)
       }
       FsRtlAcquireHeaderMutex(v8 + 120, v8 + 160);
       v19 = *(_QWORD *)(v8 + 32);
-      v20 = *(_QWORD *)(v5 + 32);
+      v20 = v5[4];
       v21 = 0;
       if ( a2 )
       {
@@ -186,7 +186,7 @@ _QWORD *__fastcall NtfsRestoreScbSnapshots(__int64 a1, unsigned __int8 a2)
           v23 = *(_QWORD *)(v8 + 464);
           if ( v20 < v23 )
           {
-            v23 = *(_QWORD *)(v5 + 32);
+            v23 = v5[4];
           }
           v24 = *(_QWORD *)(v8 + 40);
           if ( v23 > v24 )
@@ -225,15 +225,15 @@ LABEL_54:
             *(_QWORD *)(v8 + 40) = v23;
           }
         }
-        *(_QWORD *)(v8 + 32) = *(_QWORD *)(v5 + 32);
+        *(_QWORD *)(v8 + 32) = v5[4];
         v46 = 1;
       }
-      v28 = *(_QWORD *)(v5 + 40);
+      v28 = v5[5];
       if ( v14 == v28 > *(_QWORD *)(v8 + 40) )
       {
         if ( (*(_DWORD *)(v8 + 200) & 0x200) != 0 )
         {
-          v28 = *(_QWORD *)(v5 + 40);
+          v28 = v5[5];
         }
         v29 = *(_DWORD *)(v8 + 200);
         if ( (v29 & 0x20000) != 0 )
@@ -250,21 +250,21 @@ LABEL_54:
           if ( !*(_QWORD *)(*(_QWORD *)(v8 + 288) + 16LL) || v28 == 0x7FFFFFFFFFFFFFFFLL )
           {
 LABEL_66:
-            v31 = *(_QWORD *)(v5 + 40);
+            v31 = v5[5];
 LABEL_67:
             *(_QWORD *)(v8 + 464) = v31;
           }
           else if ( (__int64)((v28 + 4095) & 0xFFFFFFFFFFFFF000uLL) < v30 )
           {
-            v31 = (*(_QWORD *)(v5 + 40) + 4095LL) & 0xFFFFFFFFFFFFF000uLL;
+            v31 = (v5[5] + 4095LL) & 0xFFFFFFFFFFFFF000uLL;
             goto LABEL_67;
           }
         }
 LABEL_68:
-        *(_QWORD *)(v8 + 40) = *(_QWORD *)(v5 + 40);
+        *(_QWORD *)(v8 + 40) = v5[5];
         if ( (*(_DWORD *)(v8 + 200) & 0x20000) != 0 )
         {
-          *(_QWORD *)(v8 + 464) = *(_QWORD *)(v5 + 48);
+          *(_QWORD *)(v8 + 464) = v5[6];
         }
       }
       if ( (*(_DWORD *)(v8 + 200) & 0x10) != 0 )
@@ -278,7 +278,7 @@ LABEL_68:
     {
       if ( *(_BYTE *)(v8 + 460) || (*(_DWORD *)(v8 + 512) & 1) != 0 )
       {
-        *(_QWORD *)(v8 + 464) = *(_QWORD *)(v5 + 48);
+        *(_QWORD *)(v8 + 464) = v5[6];
       }
       if ( (*(_DWORD *)(v8 + 200) & 8) != 0 )
       {
@@ -369,17 +369,17 @@ LABEL_103:
       }
       else
       {
-        v38 = *(_QWORD *)(v5 + 64);
+        v38 = v5[8];
         if ( v38 != 0x7FFFFFFFFFFFFFFFLL && v8 != *(_QWORD *)(v4 + 48) && v8 != *(_QWORD *)(v4 + 208) )
         {
-          NtfsUnloadNtfsMcbRange((_QWORD *)(v8 + 400), v38, *(_QWORD *)(v5 + 72), 0, 0);
+          NtfsUnloadNtfsMcbRange((_QWORD *)(v8 + 400), v38, v5[9], 0, 0);
         }
       }
-      if ( (*(_DWORD *)(v8 + 512) & 0x400000) != 0 && *(_QWORD *)(v5 + 64) != 0x7FFFFFFFFFFFFFFFLL )
+      if ( (*(_DWORD *)(v8 + 512) & 0x400000) != 0 && v5[8] != 0x7FFFFFFFFFFFFFFFLL )
       {
         NtfsPreloadAllocationInternal(a1, v8, 0, 0LL, 0x7FFFFFFFFFFFFFFFLL, 0LL);
       }
-      *(_QWORD *)(v8 + 472) = *(_QWORD *)(v5 + 56);
+      *(_QWORD *)(v8 + 472) = v5[7];
       if ( (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 4) != 0 )
       {
         McTemplateU0pp_EtwWriteTransfer(v10, &strucsup_c10563, v8);
@@ -412,7 +412,7 @@ LABEL_125:
     if ( !a2 )
     {
       ClearFlagInterlocked((unsigned int *)(v8 + 200), 0x2000);
-      if ( (*(_DWORD *)(v5 + 88) & 0x200) == 0 )
+      if ( (v5[11] & 0x200) == 0 )
       {
         ClearFlagInterlocked((unsigned int *)(v8 + 200), 544);
       }
@@ -479,8 +479,8 @@ LABEL_125:
     v9 = (_QWORD **)(a1 + 280);
     v7 = 1831;
 LABEL_10:
-    result = NtfsFindRollbackStructByType(v9, v7, v5);
-    v5 = (__int64)result;
+    result = NtfsFindRollbackStructByType(v9, v7, (__int64)v5);
+    v5 = result;
     v2 = a2;
   }
 }

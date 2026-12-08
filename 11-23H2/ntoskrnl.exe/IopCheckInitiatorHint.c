@@ -69,7 +69,7 @@ __int64 __fastcall IopCheckInitiatorHint(__int64 a1, struct _FILE_OBJECT *a2)
           if ( (v7 & 1) != 0 )
           {
             *(_DWORD *)(a1 + 80) |= 0x20000000u;
-            IopSetFileObjectExtensionFlag(a1, 8, 0);
+            IopSetFileObjectExtensionFlag((PFILE_OBJECT)a1, 8, 0);
           }
         }
       }

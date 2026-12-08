@@ -34,24 +34,23 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
   int v26; // eax
   int v27; // edx
   char v28; // r8
-  _QWORD *v29; // rax
+  __int64 *v29; // rax
   int v30; // r8d
   __int64 v31; // rdx
-  _QWORD *v32; // r8
+  __int64 **v32; // r8
   _KMUTANT *v33; // rcx
   void *v34; // rcx
-  __int64 v35; // rcx
+  _QWORD *Buffer; // rcx
   _QWORD *v36; // rax
   bool v37; // zf
   __int128 v38; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v39; // [rsp+B0h] [rbp+50h] BYREF
-  char v40; // [rsp+B8h] [rbp+58h]
+  CLFS_WRITE_ENTRY v39; // [rsp+B0h] [rbp+50h] BYREF
 
-  v39 = a3;
+  v39.Buffer = (PVOID)a3;
   v5 = 0LL;
   v6 = 0;
   v7 = 0;
-  v40 = 0;
+  LOBYTE(v39.ByteLength) = 0;
   v9 = a3;
   v38 = 0LL;
   if ( !a4 )
@@ -82,7 +81,7 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
       ;
     }
     v9 = (__int64)(i - 52);
-    v39 = v9;
+    v39.Buffer = (PVOID)v9;
   }
   if ( !ExIsResourceAcquiredExclusiveLite((PERESOURCE)(*(_QWORD *)(v9 + 24) + 80LL)) )
   {
@@ -115,7 +114,7 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
   if ( (*(_DWORD *)(v9 + 16) & 0x2000) == 0 && (*(_DWORD *)(v9 + 436) & 1) == 0 )
   {
     v5 = *(void **)(v9 + 240);
-    v40 = 1;
+    LOBYTE(v39.ByteLength) = 1;
     ObfReferenceObject(v5);
   }
   if ( !v6 )
@@ -178,7 +177,7 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
   {
     v25 = 0;
   }
-  if ( v40 )
+  if ( LOBYTE(v39.ByteLength) )
   {
     v7 = TmRollbackEnlistment((PKENLISTMENT)v5, 0LL);
     ObfDereferenceObject(v5);
@@ -209,12 +208,12 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
       v26 = *(_DWORD *)(v9 + 436);
       v27 = v26 + 4;
       v28 = v26 ^ (v26 + 4);
-      v29 = (_QWORD *)(v9 + 416);
+      v29 = (__int64 *)(v9 + 416);
       v30 = v27 ^ v28 & 3;
       v31 = a2 + 192;
       *(_DWORD *)(v9 + 436) = v30;
-      v32 = *(_QWORD **)(a2 + 200);
-      if ( *v32 != a2 + 192 )
+      v32 = *(__int64 ***)(a2 + 200);
+      if ( *v32 != (__int64 *)(a2 + 192) )
       {
         __fastfail(3u);
       }
@@ -234,11 +233,11 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
     {
       ZwClose(v34);
     }
-    v35 = v39;
-    v36 = (_QWORD *)(v39 + 416);
-    *(_QWORD *)(v39 + 424) = v39 + 416;
+    Buffer = v39.Buffer;
+    v36 = (char *)v39.Buffer + 416;
+    *((_QWORD *)v39.Buffer + 53) = (char *)v39.Buffer + 416;
     *v36 = v36;
-    *(_QWORD *)(v35 + 440) = 0LL;
+    Buffer[55] = 0LL;
   }
   TxfDereferenceTransaction(&v39, 0);
 LABEL_66:

@@ -34,7 +34,7 @@ void __fastcall MmSessionSetUnloadAddress(__int64 a1)
   {
     *(_QWORD *)(v3 + 608) = v2;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v10);
+  KxReleaseQueuedSpinLock(&v10);
   OldIrql = v10.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

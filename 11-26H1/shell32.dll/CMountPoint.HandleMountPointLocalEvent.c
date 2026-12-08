@@ -48,7 +48,8 @@ void __fastcall CMountPoint::HandleMountPointLocalEvent(unsigned __int16 *a1, in
     {
       v7 = StringCchCopyW(v5, 4uLL, a1);
       *((_DWORD *)v6 + 2) = v3;
-      if ( v7 < 0 || !QueueUserWorkItem(CMountPoint::HandleMountPointLocalEventThreadProc, v6, 0) )
+      if ( v7 < 0
+        || !QueueUserWorkItem((LPTHREAD_START_ROUTINE)CMountPoint::HandleMountPointLocalEventThreadProc, v6, 0) )
       {
         LocalFree(v6);
       }

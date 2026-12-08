@@ -27,7 +27,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmIoCtxQueueWork(struct _KTHREAD *
   int v6; // r14d
   void *v8; // rbx
   __int64 v9; // r13
-  __int64 v10; // r14
+  struct _KTHREAD *v10; // r14
   __int128 v11; // xmm0
   __int64 v12; // r12
   int v13; // esi
@@ -86,7 +86,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmIoCtxQueueWork(struct _KTHREAD *
       v5 = (__int128 *)*((_QWORD *)&v34 + 1);
       v8 = v32;
     }
-    v10 = (__int64)a1;
+    v10 = a1;
     if ( !v8 )
     {
       if ( v23 )
@@ -104,7 +104,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmIoCtxQueueWork(struct _KTHREAD *
   }
   else
   {
-    v10 = (__int64)a1;
+    v10 = a1;
   }
   *(_QWORD *)a4 = *(_DWORD *)a4 & 7 | ((*(_QWORD *)v5 & 0xFFFFFFFFFFFFFFF8uLL) + 8);
   *(_QWORD *)v5 = a4 | *(_DWORD *)v5 & 7;
@@ -139,7 +139,7 @@ LABEL_8:
     {
       *(_QWORD *)v5 = *(_QWORD *)v5 & 7LL | (8LL * (*(_QWORD *)v5 >> 3) - 8);
     }
-    SMKM_STORE_MGR<SM_TRAITS>::SmWorkItemFreeResource(a2, v14, v10);
+    SMKM_STORE_MGR<SM_TRAITS>::SmWorkItemFreeResource(a2, v14, (__int64)v10);
     v5 = (__int128 *)*((_QWORD *)&v34 + 1);
   }
   if ( v13 < 0 )

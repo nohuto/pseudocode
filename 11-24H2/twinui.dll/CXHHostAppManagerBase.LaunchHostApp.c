@@ -63,10 +63,10 @@ __int64 __fastcall CXHHostAppManagerBase::LaunchHostApp(const WCHAR *this, const
     }
     CloudExperienceHostCoreTelemetry::CoreEvent1<char const (&)[25],unsigned short const (&)[24]>(v11, v10);
     wil::details::SetEvent(*((wil::details **)this - 1), v12);
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
       v16 = *((unsigned __int8 *)this - 15);
-      WPP_SF_dd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, &WPP_3160cf87fdc033f1fabda1333f57d4e3_Traceguids, v6, v16);
+      WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_3160cf87fdc033f1fabda1333f57d4e3_Traceguids, v6, v16);
     }
   }
   (*(void (__fastcall **)(char *, _QWORD))(*((_QWORD *)this - 5) + 32LL))((char *)this - 40, v6);

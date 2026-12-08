@@ -81,14 +81,14 @@ void __fastcall PerfLogImageUnload(
         Pool2[17] = ImageBase;
         KeInitializeApc(
           (__int64)Pool2,
-          (__int64)KeGetCurrentThread(),
+          KeGetCurrentThread(),
           0,
           (__int64)xHalTimerWatchdogStop,
           (__int64)EtwpCancelTraceImageUnloadApc,
           (__int64)EtwpTraceImageUnloadApc,
           0,
           (__int64)Pool2);
-        if ( (unsigned __int8)KeInsertQueueApc(Pool2, 0LL, 0LL, 0LL) )
+        if ( (unsigned __int8)KeInsertQueueApc((__int64)Pool2, 0LL, 0LL, 0) )
         {
           return;
         }

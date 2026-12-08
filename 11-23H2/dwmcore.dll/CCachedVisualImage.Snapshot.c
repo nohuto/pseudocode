@@ -18,7 +18,7 @@
 __int64 __fastcall CCachedVisualImage::Snapshot(_RTL_CRITICAL_SECTION *this)
 {
   struct IMonitorTarget *PrimaryMonitorTarget; // rax
-  struct IMonitorTarget *v3; // rcx
+  __int64 (__fastcall ***v3)(_QWORD, char *); // rcx
   __int64 v4; // rax
   struct IRenderTargetBitmap *v5; // rdi
   char *v6; // rcx
@@ -42,10 +42,10 @@ __int64 __fastcall CCachedVisualImage::Snapshot(_RTL_CRITICAL_SECTION *this)
   PrimaryMonitorTarget = CRenderTargetManager::GetPrimaryMonitorTarget(*((CRenderTargetManager **)g_pComposition + 27));
   if ( PrimaryMonitorTarget )
   {
-    v3 = (struct IMonitorTarget *)((char *)PrimaryMonitorTarget
-                                 + *(int *)(*((_QWORD *)PrimaryMonitorTarget + 1) + 12LL)
-                                 + 8);
-    v4 = (**(__int64 (__fastcall ***)(struct IMonitorTarget *, char *))v3)(v3, v16);
+    v3 = (__int64 (__fastcall ***)(_QWORD, char *))((char *)PrimaryMonitorTarget
+                                                  + *(int *)(*((_QWORD *)PrimaryMonitorTarget + 1) + 12LL)
+                                                  + 8);
+    v4 = (**v3)(v3, v16);
     v14 = *(_OWORD *)v4;
     v15 = *(_QWORD *)(v4 + 16);
   }

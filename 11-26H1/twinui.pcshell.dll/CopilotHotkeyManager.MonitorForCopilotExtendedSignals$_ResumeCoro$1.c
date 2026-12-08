@@ -115,7 +115,7 @@ LABEL_9:
               CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID &,unsigned short const *,unsigned int,unsigned int,_GUID &>(
                 (int *)a1 + 32,
                 (const WCHAR **)a1 + 9,
-                (int *)a1 + 17,
+                (struct IUnknown *)(a1 + 68),
                 (int *)a1 + 16,
                 v9);
             }
@@ -150,7 +150,7 @@ LABEL_9:
             CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID &,unsigned short const *,unsigned int,unsigned int,_GUID &>(
               (int *)a1 + 32,
               (const WCHAR **)a1 + 12,
-              (int *)a1 + 23,
+              (struct IUnknown *)(a1 + 92),
               (int *)a1 + 22,
               v11);
           }
@@ -172,7 +172,7 @@ LABEL_21:
           *(_DWORD *)(v3 + 668) = 1;
         }
         CopilotHotkeyManager::TryInvokeCopilotOrCustomAppFromHardwareKeyAsync(v3, a1 + 32, *((_DWORD *)v4 + 28));
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v3 + 568));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v3 + 568));
         wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)(v3 + 568));
         *((_QWORD *)a1 + 5) = 0LL;
         wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::operator=(

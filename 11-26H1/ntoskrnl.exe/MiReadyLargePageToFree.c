@@ -23,9 +23,8 @@ _BOOL8 __fastcall MiReadyLargePageToFree(unsigned __int64 a1, int a2, char a3)
   int v12; // r12d
   unsigned __int64 v13; // rdi
   unsigned __int8 v14; // di
-  __int64 v15; // rdx
-  __int64 v16; // rsi
-  unsigned int v17; // [rsp+58h] [rbp+10h] BYREF
+  __int64 v15; // rsi
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+58h] [rbp+10h] BYREF
 
   v4 = a1;
   v5 = MiPageSizes[a2];
@@ -46,12 +45,12 @@ _BOOL8 __fastcall MiReadyLargePageToFree(unsigned __int64 a1, int a2, char a3)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  v17 = 0;
+  v16.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v17);
+      KeYieldProcessorEx(&v16);
     }
     while ( *(__int64 *)(v6 + 24) < 0 );
   }
@@ -61,8 +60,7 @@ _BOOL8 __fastcall MiReadyLargePageToFree(unsigned __int64 a1, int a2, char a3)
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v11) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }
@@ -90,7 +88,6 @@ _BOOL8 __fastcall MiReadyLargePageToFree(unsigned __int64 a1, int a2, char a3)
     return 1LL;
   }
   v14 = KeGetCurrentIrql();
-  v15 = 2LL;
   if ( v14 != 2 )
   {
     __writecr8(2uLL);
@@ -99,26 +96,25 @@ _BOOL8 __fastcall MiReadyLargePageToFree(unsigned __int64 a1, int a2, char a3)
   {
     KiRaiseIrqlProcessIrqlFlags(v14, 2);
   }
-  v17 = 0;
+  v16.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v17);
+      KeYieldProcessorEx(&v16);
     }
     while ( *(__int64 *)(v6 + 24) < 0 );
   }
-  v16 = (*(_QWORD *)v6 & 0xFFFFFFFFFFLL) - v9;
-  *(_QWORD *)v6 = v16 ^ (v16 ^ *(_QWORD *)v6) & 0xFFFFFF0000000000uLL;
+  v15 = (*(_QWORD *)v6 & 0xFFFFFFFFFFLL) - v9;
+  *(_QWORD *)v6 = v15 ^ (v15 ^ *(_QWORD *)v6) & 0xFFFFFF0000000000uLL;
   _InterlockedAnd64((volatile signed __int64 *)(v6 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( v14 < 2u )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v15) = v14;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v15);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v14);
     }
     __writecr8(v14);
   }
-  return v16 == 0;
+  return v15 == 0;
 }

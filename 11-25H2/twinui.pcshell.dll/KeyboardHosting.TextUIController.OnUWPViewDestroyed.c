@@ -68,7 +68,7 @@ __int64 __fastcall KeyboardHosting::TextUIController::OnUWPViewDestroyed(
       {
         *((_BYTE *)this + 548) = 0;
         v10 = 0LL;
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 70, &v10);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 70, &v10);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
         KeyboardHosting::TextUIController::UpdateShellRunningAnimationInShellPreference(
           this,

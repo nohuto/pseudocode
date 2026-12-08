@@ -76,11 +76,11 @@ __int64 __fastcall AlpcpCreateClientPort(
   v36 = 0LL;
   if ( a5 )
   {
-    result = ObReferenceObjectByNameEx(a5, 0LL, 1, (__int64)AlpcPortObjectType, PreviousMode, 0LL, &v33);
+    result = ObReferenceObjectByNameEx(a5, 0LL, 1, AlpcPortObjectType, PreviousMode, 0LL, &v33);
   }
   else
   {
-    result = ObReferenceObjectByName(a4, 0LL, 0LL, 1, (__int64)AlpcPortObjectType, PreviousMode, 0LL, &v33);
+    result = ObReferenceObjectByName(a4, 0LL, 0LL, 1, AlpcPortObjectType, PreviousMode, 0LL, &v33);
   }
   if ( (int)result >= 0 )
   {
@@ -98,7 +98,7 @@ __int64 __fastcall AlpcpCreateClientPort(
       *((_DWORD *)v14 + 104) &= ~0x2000u;
       if ( (_InterlockedExchangeAdd64(v32, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v14 + 44);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v14 + 44);
       }
       KeAbPostRelease((ULONG_PTR)(v14 + 352));
       v14 = (char *)v33;
@@ -177,13 +177,13 @@ LABEL_18:
           *(_QWORD *)(v24 + 8) = v25;
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v14 + 44, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)v14 + 44);
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v14 + 44);
           }
           KeAbPostRelease((ULONG_PTR)(v14 + 352));
           v27 = *((_QWORD *)v14 + 2);
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v27 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)(v27 - 16));
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v27 - 16));
           }
           KeAbPostRelease(v27 - 16);
           Message = AlpcInitializeHandleTable((__int64)(v35 + 40));

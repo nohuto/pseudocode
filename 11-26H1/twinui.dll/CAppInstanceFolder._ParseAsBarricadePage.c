@@ -18,7 +18,7 @@ __int64 __fastcall CAppInstanceFolder::_ParseAsBarricadePage(
 {
   __int64 *v5; // rax
   int v6; // ebx
-  __int64 *v8; // [rsp+38h] [rbp+10h] BYREF
+  struct IPropertyStore *v8; // [rsp+38h] [rbp+10h] BYREF
   __int64 v9; // [rsp+48h] [rbp+20h] BYREF
 
   v8 = 0LL;
@@ -26,18 +26,14 @@ __int64 __fastcall CAppInstanceFolder::_ParseAsBarricadePage(
   v6 = PSCreateMemoryPropertyStore(&GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, (void **)v5);
   if ( v6 >= 0 )
   {
-    v6 = IPropertyStore_SetBool((__int64)v8, (__int64)&PKEY_IsBarricadePage, 1);
+    v6 = IPropertyStore_SetBool(v8, (__int64)&PKEY_IsBarricadePage, 1);
     if ( v6 >= 0 )
     {
       v6 = IPropertyStore_SetString(v8, (__int64)&PKEY_ItemNameDisplay, (__int64)&pszDefault);
       if ( v6 >= 0 )
       {
         v9 = 0x300000001LL;
-        v6 = CItemIDFactory<APPINSTITEM,1346449985>::s_CreateItemID(
-               &v9,
-               (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v8,
-               (__int64 *)a3,
-               *((_QWORD *)this + 7));
+        v6 = CItemIDFactory<APPINSTITEM,1346449985>::s_CreateItemID(&v9, v8, (__int64 *)a3, *((_QWORD *)this + 7));
       }
     }
   }

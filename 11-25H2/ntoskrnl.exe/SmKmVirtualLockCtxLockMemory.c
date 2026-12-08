@@ -18,7 +18,7 @@ __int64 __fastcall SmKmVirtualLockCtxLockMemory(signed __int64 *BugCheckParamete
   int v4; // ebp
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v6; // rdi
-  unsigned __int64 *v7; // rsi
+  signed __int64 *v7; // rsi
   signed __int64 v8; // rax
   unsigned __int64 i; // rdx
   signed __int64 v10; // rtt
@@ -44,7 +44,7 @@ __int64 __fastcall SmKmVirtualLockCtxLockMemory(signed __int64 *BugCheckParamete
     {
       *((_BYTE *)v6 + 10) = 1;
     }
-    v7 = (unsigned __int64 *)(BugCheckParameter2 + 2);
+    v7 = BugCheckParameter2 + 2;
     if ( !v4 )
     {
       v8 = BugCheckParameter2[1];

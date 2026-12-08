@@ -27,7 +27,7 @@ __int64 __fastcall PnpGetObjectPropertyWorker(
         int a3,
         char *a4,
         const WCHAR *a5,
-        __int64 a6,
+        const DEVPROPKEY *a6,
         int *a7,
         char *a8,
         ULONG a9,
@@ -36,7 +36,6 @@ __int64 __fastcall PnpGetObjectPropertyWorker(
 {
   __int64 v11; // r15
   char *v12; // r12
-  int v13; // r14d
   ULONG v16; // edx
   __int64 (__fastcall *v17)(__int64, wchar_t *, int, int, __int64); // rax
   int v18; // eax
@@ -71,7 +70,7 @@ __int64 __fastcall PnpGetObjectPropertyWorker(
   _QWORD *v48; // [rsp+D8h] [rbp-38h]
   wchar_t pszDest[4]; // [rsp+E0h] [rbp-30h] BYREF
   const WCHAR *v50; // [rsp+E8h] [rbp-28h]
-  __int64 v51; // [rsp+F0h] [rbp-20h]
+  const DEVPROPKEY *v51; // [rsp+F0h] [rbp-20h]
   int *v52; // [rsp+F8h] [rbp-18h]
   char *v53; // [rsp+100h] [rbp-10h]
   ULONG v54; // [rsp+108h] [rbp-8h]
@@ -83,7 +82,6 @@ __int64 __fastcall PnpGetObjectPropertyWorker(
 
   v11 = 0LL;
   v12 = a8;
-  v13 = (int)a1;
   v45 = a4;
   v48 = a1;
   v41 = a7;
@@ -135,7 +133,7 @@ LABEL_47:
       }
       else if ( (char *)v17 == (char *)PnpDispatchDeviceInterface )
       {
-        v18 = PnpDispatchDeviceInterface((_DWORD)a1, (_DWORD)a2, a3, 8, (__int64)pszDest);
+        v18 = PnpDispatchDeviceInterface(a1, a2, (unsigned int)a3, 8, (__int64)pszDest);
       }
       else if ( v17 == DrvDbDispatchDriverPackage )
       {
@@ -154,7 +152,7 @@ LABEL_47:
       {
         goto LABEL_16;
       }
-      v19 = PnpOpenObjectRegKey(v13, (_DWORD)a2, a3, 33554433, 0, (__int64)&Handle);
+      v19 = PnpOpenObjectRegKey(a1, a2, a3, 33554433, 0, (__int64)&Handle);
       if ( v19 >= 0 )
       {
         v45 = (char *)Handle;
@@ -185,18 +183,18 @@ LABEL_16:
                 0LL,
                 0x800u,
                 L"{%08lx-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x}\\%04lX",
-                *(_DWORD *)a6,
-                *(unsigned __int16 *)(a6 + 4),
-                *(unsigned __int16 *)(a6 + 6),
-                *(unsigned __int8 *)(a6 + 8),
-                *(unsigned __int8 *)(a6 + 9),
-                *(unsigned __int8 *)(a6 + 10),
-                *(unsigned __int8 *)(a6 + 11),
-                *(unsigned __int8 *)(a6 + 12),
-                *(unsigned __int8 *)(a6 + 13),
-                *(unsigned __int8 *)(a6 + 14),
-                *(unsigned __int8 *)(a6 + 15),
-                *(_DWORD *)(a6 + 16),
+                a6->fmtid.Data1,
+                a6->fmtid.Data2,
+                a6->fmtid.Data3,
+                a6->fmtid.Data4[0],
+                a6->fmtid.Data4[1],
+                a6->fmtid.Data4[2],
+                a6->fmtid.Data4[3],
+                a6->fmtid.Data4[4],
+                a6->fmtid.Data4[5],
+                a6->fmtid.Data4[6],
+                a6->fmtid.Data4[7],
+                a6->pid,
                 v38);
         if ( v19 < 0 )
         {

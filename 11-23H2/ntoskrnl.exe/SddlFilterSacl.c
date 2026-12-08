@@ -6,14 +6,14 @@
  *     memmove
  */
 
-__int64 __fastcall SddlFilterSacl(__int64 *a1, __int64 a2, unsigned int *a3, unsigned int a4)
+__int64 __fastcall SddlFilterSacl(PACL a1, __int64 AceCount, unsigned int *a3, unsigned int a4)
 {
   __int64 result; // rax
-  unsigned __int16 *v5; // rbp
+  PACL v5; // rbp
   __int64 v6; // r14
   int v9; // r10d
-  unsigned __int8 *v10; // r11
-  unsigned int v11; // ecx
+  PACL v10; // r11
+  unsigned int AclRevision; // ecx
   unsigned int v12; // ecx
   unsigned int v13; // ecx
   bool v14; // zf
@@ -32,23 +32,23 @@ __int64 __fastcall SddlFilterSacl(__int64 *a1, __int64 a2, unsigned int *a3, uns
   unsigned int v27; // ecx
   unsigned int v28; // ecx
 
-  result = *((unsigned __int16 *)a1 + 2);
-  v5 = (unsigned __int16 *)(a1 + 1);
-  v6 = a2;
-  LODWORD(a2) = 0;
+  result = a1->AceCount;
+  v5 = a1 + 1;
+  v6 = AceCount;
+  LODWORD(AceCount) = 0;
   v9 = 8;
-  v10 = (unsigned __int8 *)(a1 + 1);
+  v10 = a1 + 1;
   if ( (_WORD)result )
   {
-    a2 = *((unsigned __int16 *)a1 + 2);
+    AceCount = a1->AceCount;
     while ( 1 )
     {
-      v11 = *v10;
-      if ( v11 <= 0xF )
+      AclRevision = v10->AclRevision;
+      if ( AclRevision <= 0xF )
       {
         break;
       }
-      v12 = v11 - 16;
+      v12 = AclRevision - 16;
       if ( !v12 )
       {
         break;
@@ -73,7 +73,7 @@ __int64 __fastcall SddlFilterSacl(__int64 *a1, __int64 a2, unsigned int *a3, uns
               goto LABEL_9;
             }
 LABEL_8:
-            v9 += *((unsigned __int16 *)v10 + 1);
+            v9 += v10->AclSize;
             goto LABEL_9;
           }
           if ( v25 != 1 )
@@ -97,9 +97,9 @@ LABEL_7:
         goto LABEL_8;
       }
 LABEL_9:
-      result = *((unsigned __int16 *)v10 + 1);
-      v10 += result;
-      if ( !--a2 )
+      result = v10->AclSize;
+      v10 = (PACL)((char *)v10 + result);
+      if ( !--AceCount )
       {
         goto LABEL_10;
       }
@@ -114,16 +114,16 @@ LABEL_10:
     *a3 = v15;
     return result;
   }
-  result = *a1;
+  result = (__int64)*a1;
   v16 = (char *)(v6 + 8);
-  *(_QWORD *)v6 = *a1;
-  v17 = a2;
+  *(ACL *)v6 = *a1;
+  v17 = AceCount;
   *(_DWORD *)(v6 + 2) = 8;
-  if ( (unsigned __int16)a2 < *((_WORD *)a1 + 2) )
+  if ( (unsigned __int16)AceCount < a1->AceCount )
   {
     while ( 1 )
     {
-      v18 = *(unsigned __int8 *)v5;
+      v18 = v5->AclRevision;
       if ( v18 <= 0xF )
       {
         break;
@@ -174,14 +174,14 @@ LABEL_10:
 LABEL_19:
       if ( !v22 )
       {
-        memmove(v16, v5, v5[1]);
+        memmove(v16, v5, v5->AclSize);
         ++*(_WORD *)(v6 + 4);
-        *(_WORD *)(v6 + 2) += v5[1];
-        v16 += v5[1];
+        *(_WORD *)(v6 + 2) += v5->AclSize;
+        v16 += v5->AclSize;
       }
       ++v17;
-      v5 = (unsigned __int16 *)((char *)v5 + v5[1]);
-      result = *((unsigned __int16 *)a1 + 2);
+      v5 = (PACL)((char *)v5 + v5->AclSize);
+      result = a1->AceCount;
       if ( v17 >= (unsigned int)result )
       {
         return result;

@@ -16,7 +16,7 @@ void __fastcall CRudeWindowManager::~CRudeWindowManager(CRudeWindowManager *this
 {
   __int64 v2; // rcx
 
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)this + 248);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)((char *)this + 248));
   v2 = *((_QWORD *)this + 30);
   if ( v2 )
   {

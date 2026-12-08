@@ -48,7 +48,7 @@ __int64 __fastcall EQoSQueryActiveStoreNetPolicy(
   v23 = 0;
   v8 = a3;
   v20 = 0LL;
-  if ( !a1 && !a2 )
+  if ( __PAIR128__((unsigned __int64)a1, (unsigned __int64)a2) == 0 )
   {
     return 3221225485LL;
   }
@@ -73,7 +73,7 @@ __int64 __fastcall EQoSQueryActiveStoreNetPolicy(
       RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)(*(_QWORD *)(v14 + 136) + 16LL));
       EQoSpReturnNetPolicy((__int64)v13, v15 - 40, (unsigned __int16 *)v15, a5, (__int64)&v21, &v20);
       v19 = *(_QWORD *)(v15 + 136);
-LABEL_21:
+LABEL_20:
       _InterlockedDecrement((volatile signed __int32 *)(v19 + 24));
       v12 = v22 < v23 ? 0xC0000023 : 0;
       *a7 = v23;
@@ -91,7 +91,7 @@ LABEL_21:
             if ( (unsigned int)i >= *v16 )
             {
               v7 = v26;
-              goto LABEL_18;
+              goto LABEL_17;
             }
             v18 = 24 * i;
             if ( EQoSEqualUnicodeString(a2, (__int64)&v16[24 * i + 2]) )
@@ -102,11 +102,11 @@ LABEL_21:
           RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)(*(_QWORD *)&v16[v18 + 24] + 16LL));
           EQoSpReturnUrlPolicy((__int64)v13, (unsigned __int16 *)&v16[v18 + 2], (__int64)&v21, &v20);
           v19 = *(_QWORD *)&v16[v18 + 24];
-          goto LABEL_21;
+          goto LABEL_20;
         }
       }
     }
-LABEL_18:
+LABEL_17:
     v13 = (__int64 *)*v13;
     v8 = v25;
   }

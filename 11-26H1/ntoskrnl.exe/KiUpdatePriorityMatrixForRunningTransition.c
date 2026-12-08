@@ -12,62 +12,62 @@
  *     <none>
  */
 
-__int16 __fastcall KiUpdatePriorityMatrixForRunningTransition(__int64 a1, __int64 a2)
+__int16 __fastcall KiUpdatePriorityMatrixForRunningTransition(struct _KPRCB *a1, _KTHREAD *a2)
 {
-  __int64 v3; // r9
-  __int64 v4; // rcx
-  __int64 v5; // rax
-  __int64 v6; // rcx
-  __int64 v7; // rcx
-  __int64 v8; // r8
-  _QWORD *v9; // rdx
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r9
+  unsigned __int64 GroupSetMember; // rcx
+  unsigned __int64 StealableStandbyThreads; // rax
+  _KSCHEDULING_GROUP *volatile SchedulingGroup; // rcx
+  char *v7; // rcx
+  _LIST_ENTRY *p_ActiveScbList; // r8
+  struct _LIST_ENTRY *Blink; // rdx
 
-  *(_QWORD *)(a1 + 8) = a2;
-  if ( *(_BYTE *)(a2 + 388) == 1 )
+  a1->CurrentThread = a2;
+  if ( a2->WaitBlockFill6[68] == 1 )
   {
-    *(_DWORD *)(a2 + 132) += SharedUserData.TickCount.LowPart - *(_DWORD *)(a2 + 436);
+    a2->ReadyTime += SharedUserData.TickCount.LowPart - a2->WaitBlock[2].SpareLong;
   }
-  *(_BYTE *)(a2 + 388) = 2;
-  v3 = *(_QWORD *)(a1 + 192);
-  v4 = *(_QWORD *)(a1 + 200);
-  v5 = *(_QWORD *)(v3 + 400);
-  if ( (v5 & v4) != 0 )
+  a2->WaitBlockFill6[68] = 2;
+  SchedulerSubNode = a1->SchedulerSubNode;
+  GroupSetMember = a1->GroupSetMember;
+  StealableStandbyThreads = SchedulerSubNode->StealableStandbyThreads;
+  if ( (StealableStandbyThreads & GroupSetMember) != 0 )
   {
-    _InterlockedAnd64((volatile signed __int64 *)(v3 + 400), ~v4);
+    _InterlockedAnd64((volatile signed __int64 *)&SchedulerSubNode->StealableStandbyThreads, ~GroupSetMember);
   }
-  v6 = *(_QWORD *)(a2 + 104);
-  if ( v6 )
+  SchedulingGroup = a2->SchedulingGroup;
+  if ( SchedulingGroup )
   {
-    v5 = *(unsigned int *)(a1 + 216);
-    v7 = v5 + v6;
+    StealableStandbyThreads = a1->ScbOffset;
+    v7 = (char *)SchedulingGroup + StealableStandbyThreads;
     if ( v7 )
     {
-      if ( (*(_WORD *)(v7 + 128) & 0x200) == 0 )
+      if ( (*((_WORD *)v7 + 64) & 0x200) == 0 )
       {
-        v8 = a1 + 35672;
-        while ( (*(_WORD *)(v7 + 128) & 0x200) == 0 )
+        p_ActiveScbList = &a1->ActiveScbList;
+        while ( (*((_WORD *)v7 + 64) & 0x200) == 0 )
         {
-          v9 = *(_QWORD **)(v8 + 8);
-          if ( *v9 != v8 )
+          Blink = p_ActiveScbList->Blink;
+          if ( Blink->Flink != p_ActiveScbList )
           {
             __fastfail(3u);
           }
-          *(_QWORD *)(v7 + 88) = v8;
-          *(_QWORD *)(v7 + 96) = v9;
-          *v9 = v7 + 88;
-          *(_QWORD *)(v8 + 8) = v7 + 88;
-          v8 = v7 + 88;
-          LOWORD(v5) = *(_WORD *)(v7 + 128) & 0xF1FF | 0x200;
-          *(_WORD *)(v7 + 128) = v5;
-          v7 = *(_QWORD *)(v7 + 440);
+          *((_QWORD *)v7 + 11) = p_ActiveScbList;
+          *((_QWORD *)v7 + 12) = Blink;
+          Blink->Flink = (struct _LIST_ENTRY *)(v7 + 88);
+          p_ActiveScbList->Blink = (struct _LIST_ENTRY *)(v7 + 88);
+          p_ActiveScbList = (_LIST_ENTRY *)(v7 + 88);
+          LOWORD(StealableStandbyThreads) = *((_WORD *)v7 + 64) & 0xF1FF | 0x200;
+          *((_WORD *)v7 + 64) = StealableStandbyThreads;
+          v7 = (char *)*((_QWORD *)v7 + 55);
           if ( !v7 )
           {
             break;
           }
-          ++*(_QWORD *)(v7 + 416);
+          ++*((_QWORD *)v7 + 52);
         }
       }
     }
   }
-  return v5;
+  return StealableStandbyThreads;
 }

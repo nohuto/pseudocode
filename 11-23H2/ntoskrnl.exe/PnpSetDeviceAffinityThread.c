@@ -36,7 +36,7 @@ __int64 __fastcall PnpSetDeviceAffinityThread(__int64 a1, _GROUP_AFFINITY *a2)
     return 0LL;
   }
   KeQueryNodeActiveAffinity(*(_WORD *)(v3 + 660), &Affinity, 0LL);
-  KeAndGroupAffinityEx(KeActiveProcessors, (__int64)&Affinity, (char *)&Affinity);
+  KeAndGroupAffinityEx(KeActiveProcessors, &Affinity, &Affinity);
   if ( !Affinity.Mask )
   {
     return 0LL;

@@ -116,7 +116,7 @@ void __fastcall Win32KDriverUnload(struct _DRIVER_OBJECT *a1)
   }
   if ( Gre::Base::IsSessionGlobalsAreaAllocated(v4) )
   {
-    v6 = *(_QWORD *)(SGDGetSessionState(v5) + 24);
+    v6 = *(_QWORD *)(SGDGetSessionState() + 24);
     v7 = *(OPM **)(v6 + 3824);
     if ( v7 )
     {

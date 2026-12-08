@@ -44,7 +44,7 @@ LABEL_3:
   }
   *((_DWORD *)this + 22) = a2 != 0;
   v9 = (struct IUnknown **)((char *)this + 792);
-  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)this + 99, (__int64)a3);
+  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)this + 99, (struct IAudioMediaType *)a3);
   if ( *((struct IUnknown **)this + 100) != *v9 )
   {
     ATL::AtlComQIPtrAssign((struct IUnknown **)this + 100, *v9, &GUID_6749eb56_8b5f_4af1_861d_715c84e9094a);

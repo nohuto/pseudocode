@@ -10,26 +10,26 @@
  */
 
 // Hidden C++ exception states: #wind=7
-__int64 __fastcall EffectPack::EffectPack(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4)
+__int64 __fastcall EffectPack::EffectPack(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4, __int64 a5)
 {
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // r8
-  __int64 v25; // r9
+  __int64 v9; // r8
+  __int64 v10; // r9
+  __int64 v11; // r8
+  __int64 v12; // r9
+  __int64 v13; // r8
+  __int64 v14; // r9
+  __int64 v15; // r8
+  __int64 v16; // r9
+  __int64 v17; // r8
+  __int64 v18; // r9
+  __int64 v19; // r8
+  __int64 v20; // r9
+  __int64 v21; // r8
+  __int64 v22; // r9
+  __int64 v23; // r8
+  __int64 v24; // r9
+  __int64 v25; // r8
+  __int64 v26; // r9
 
   SystemEffectDescriptor::SystemEffectDescriptor((SystemEffectDescriptor *)a1, eHostProcessConnector);
   SystemEffectDescriptor::SystemEffectDescriptor((SystemEffectDescriptor *)(a1 + 96), eOffloadConnector);
@@ -49,18 +49,18 @@ __int64 __fastcall EffectPack::EffectPack(__int64 a1, __int64 a2, __int64 a3, _Q
   gsl::span<int,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
     (gsl::details *)(a1 + 1440),
     a1,
-    v8,
-    v9);
+    v9,
+    v10);
   gsl::span<int,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
     (gsl::details *)(a1 + 1456),
     a1 + 480,
-    v10,
-    v11);
+    v11,
+    v12);
   gsl::span<int,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
     (gsl::details *)(a1 + 1472),
     a1 + 960,
-    v12,
-    v13);
+    v13,
+    v14);
   *(_OWORD *)(a1 + 1488) = 0LL;
   *(_QWORD *)(a1 + 1504) = 0LL;
   `eh vector constructor iterator'(
@@ -71,16 +71,16 @@ __int64 __fastcall EffectPack::EffectPack(__int64 a1, __int64 a2, __int64 a3, _Q
   gsl::span<int,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
     (gsl::details *)(a1 + 1552),
     a1 + 1512,
-    v14,
-    v15);
+    v15,
+    v16);
   std::shared_ptr<std::wstring>::shared_ptr<std::wstring>((_QWORD *)(a1 + 1568), a4);
   *(_QWORD *)(a1 + 1584) = a3;
   *(_BYTE *)(a1 + 1592) = 0;
   gsl::span<int,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
     (gsl::details *)(a1 + 1616),
     a1 + 1596,
-    v16,
-    v17);
+    v17,
+    v18);
   `eh vector constructor iterator'(
     (char *)(a1 + 1632),
     16LL,
@@ -89,13 +89,13 @@ __int64 __fastcall EffectPack::EffectPack(__int64 a1, __int64 a2, __int64 a3, _Q
   gsl::span<int,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
     (gsl::details *)(a1 + 1712),
     a1 + 1632,
-    v18,
-    v19);
+    v19,
+    v20);
   gsl::span<int,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
     (gsl::details *)(a1 + 1752),
     a1 + 1728,
-    v20,
-    v21);
+    v21,
+    v22);
   `eh vector constructor iterator'(
     (char *)(a1 + 1768),
     24LL,
@@ -104,8 +104,8 @@ __int64 __fastcall EffectPack::EffectPack(__int64 a1, __int64 a2, __int64 a3, _Q
   gsl::span<int,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
     (gsl::details *)(a1 + 1888),
     a1 + 1768,
-    v22,
-    v23);
+    v23,
+    v24);
   `eh vector constructor iterator'(
     (char *)(a1 + 1904),
     16LL,
@@ -114,8 +114,8 @@ __int64 __fastcall EffectPack::EffectPack(__int64 a1, __int64 a2, __int64 a3, _Q
   gsl::span<int,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
     (gsl::details *)(a1 + 1984),
     a1 + 1904,
-    v24,
-    v25);
+    v25,
+    v26);
   *(_QWORD *)(a1 + 2000) = 0LL;
   *(_QWORD *)(a1 + 2008) = 0LL;
   SystemEffectDescriptor::SystemEffectDescriptor((SystemEffectDescriptor *)(a1 + 2016), eHostProcessConnector);

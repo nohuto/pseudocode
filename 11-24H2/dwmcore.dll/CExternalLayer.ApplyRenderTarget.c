@@ -53,7 +53,7 @@ __int64 __fastcall CExternalLayer::ApplyRenderTarget(CExternalLayer *this, struc
   struct D2D_SIZE_U (__fastcall *v27)(CRenderTargetBitmap *, _DWORD *); // rax
   DWORD v28; // ebx
   CDrawingContext *v29; // rcx
-  __int64 (__fastcall *v30)(CDrawingContext *, const struct _D3DCOLORVALUE *); // rax
+  __int64 (__fastcall *v30)(CDrawingContext *__hidden, const struct _D3DCOLORVALUE *); // rax
   signed __int32 v31; // eax
   unsigned __int32 v32; // ebx
   int v33; // eax
@@ -258,7 +258,7 @@ LABEL_27:
     return v28;
   }
   v29 = (struct CDrawingContext *)((char *)a2 + 16);
-  v30 = (__int64 (__fastcall *)(CDrawingContext *, const struct _D3DCOLORVALUE *))**((_QWORD **)a2 + 2);
+  v30 = (__int64 (__fastcall *)(CDrawingContext *__hidden, const struct _D3DCOLORVALUE *))**((_QWORD **)a2 + 2);
   if ( v30 == CDrawingContext::Clear )
   {
     v31 = CDrawingContext::Clear(v29, &`CVisual::SetBlurredWallpaperSurfaceRect'::`2'::sc_defaultValue);

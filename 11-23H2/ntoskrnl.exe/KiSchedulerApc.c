@@ -187,7 +187,7 @@ unsigned int __fastcall KiSchedulerApc(ULONG_PTR a1)
   *(_DWORD *)(a1 + 116) &= ~0x40000u;
   if ( v4 )
   {
-    if ( KiIsProcessTerminationRequested(a1, &v30) )
+    if ( KiIsProcessTerminationRequested((struct _KTHREAD *)a1, &v30) )
     {
       v34[0] = v30;
       v34[1] = 1;
@@ -227,10 +227,10 @@ unsigned int __fastcall KiSchedulerApc(ULONG_PTR a1)
       }
       *(_BYTE *)(a1 + 730) = 1;
       KiInsertQueueApc(v6);
-      KiSignalThreadForApc((__int64)v8, a1 + 648, v7);
+      KiSignalThreadForApc(v8, a1 + 648, v7);
     }
     *(_QWORD *)(a1 + 64) = 0LL;
-    return KiExitDispatcher((__int64)v8, 0, (_PROCESSOR_NUMBER)1, 0, v7);
+    return KiExitDispatcher(v8, 0, (_PROCESSOR_NUMBER)1, 0, v7);
   }
   return result;
 }

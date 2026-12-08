@@ -41,7 +41,7 @@ __int64 __fastcall CDrawListEntryBuilder::Insert(
 {
   __int8 v4; // al
   char v5; // r12
-  D2D1_MATRIX_3X2_F *v6; // rbx
+  struct D2D_MATRIX_3X2_F *v6; // rbx
   DWORD v10; // esi
   signed __int32 inserted; // eax
   __int64 v13; // rcx
@@ -132,7 +132,7 @@ __int64 __fastcall CDrawListEntryBuilder::Insert(
       v70[0] = matrix;
       goto LABEL_13;
     }
-    v6 = (D2D1_MATRIX_3X2_F *)((char *)this + 32);
+    v6 = (struct D2D_MATRIX_3X2_F *)((char *)this + 32);
   }
   if ( !v6 )
   {

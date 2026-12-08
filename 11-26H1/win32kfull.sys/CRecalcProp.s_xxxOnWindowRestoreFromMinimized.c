@@ -18,13 +18,13 @@ char __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimized(struct tagWND *a1
   CRecalcProp *v6; // rbp
   char v7; // si
   char v8; // r14
-  __int64 v9; // rdi
+  HWND v9; // rdi
   __int64 v10; // rcx
   int v11; // ebx
   __int64 UserSessionState; // rax
   char v14; // bp
   char v15; // r14
-  __int64 v16; // rbx
+  HWND v16; // rbx
   __int64 v17; // rax
   HWND v18; // rcx
   __int64 v19; // [rsp+28h] [rbp-70h]
@@ -53,7 +53,7 @@ char __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimized(struct tagWND *a1
     v8 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v9 = *(_QWORD *)a1;
+      v9 = *(HWND *)a1;
       v10 = *(_QWORD *)(*((_QWORD *)RecalcProperty + 4) + 16LL);
       v11 = *(_DWORD *)(v10 + 12);
       UserSessionState = W32GetUserSessionState(v10, v5);
@@ -66,7 +66,7 @@ char __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimized(struct tagWND *a1
         v19,
         0x61u,
         v20,
-        v9,
+        (char)v9,
         v11,
         "explicit restore from minimize");
     }
@@ -79,7 +79,7 @@ char __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimized(struct tagWND *a1
   v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    v16 = *(_QWORD *)a1;
+    v16 = *(HWND *)a1;
     v17 = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,

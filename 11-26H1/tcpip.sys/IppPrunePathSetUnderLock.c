@@ -16,7 +16,7 @@ __int64 __fastcall IppPrunePathSetUnderLock(__int64 a1, __int64 a2, unsigned int
   __int64 *v5; // rbx
   __int64 result; // rax
   __int64 **v7; // rax
-  __int64 *v8; // r14
+  __int64 v8; // r14
   _RTL_DYNAMIC_HASH_TABLE *v9; // r9
   unsigned int v10; // r13d
   __int64 v11; // rdx
@@ -51,7 +51,7 @@ __int64 __fastcall IppPrunePathSetUnderLock(__int64 a1, __int64 a2, unsigned int
       goto LABEL_17;
     }
     *v7 = v5;
-    v8 = (__int64 *)(a2 + 384);
+    v8 = a2 + 384;
     v5[1] = (__int64)v7;
     *(_QWORD *)(a2 + 408) = v4;
     *v4 = (__int64)v4;
@@ -60,7 +60,7 @@ __int64 __fastcall IppPrunePathSetUnderLock(__int64 a1, __int64 a2, unsigned int
   result = *(unsigned int *)(a2 + 324);
   if ( *(_DWORD *)(a2 + 364) >= (unsigned int)result )
   {
-    v8 = (__int64 *)(a2 + 384);
+    v8 = a2 + 384;
     *(_DWORD *)(a2 + 340) = 0;
     v5 = *(__int64 **)(a2 + 384);
     *(_DWORD *)(a2 + 332) = 0;
@@ -76,7 +76,7 @@ LABEL_8:
     {
       if ( i >= a3 )
       {
-        if ( v5 == v8 )
+        if ( v5 == (__int64 *)v8 )
         {
 LABEL_22:
           result = *(unsigned int *)(a2 + 340);
@@ -97,7 +97,7 @@ LABEL_22:
 LABEL_17:
         __fastfail(3u);
       }
-      if ( v5 == v8 )
+      if ( v5 == (__int64 *)v8 )
       {
         goto LABEL_22;
       }

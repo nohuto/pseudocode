@@ -22,7 +22,7 @@ void __fastcall detail::buffer_impl<CBlurredBackdropCache::CachedBlur,2,1,detail
   unsigned __int64 v6; // rbp
   LPVOID v7; // rsi
   _QWORD *v8; // rbx
-  _QWORD *v9; // rdi
+  CBlurredBackdropCache::CachedBlur *v9; // rdi
   __int64 v10; // rdx
   _QWORD *v11; // rax
   CBlurredBackdropCache::CachedBlur *v12; // rcx
@@ -50,7 +50,7 @@ void __fastcall detail::buffer_impl<CBlurredBackdropCache::CachedBlur,2,1,detail
     v7 = operator new[](saturated_mul(v6, 0x80uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v14, (__int64)v7, v5);
     v8 = *(_QWORD **)(a1 + 8);
-    v9 = *(_QWORD **)a1;
+    v9 = *(CBlurredBackdropCache::CachedBlur **)a1;
     v10 = ((__int64)v8 - *(_QWORD *)a1) >> 7;
     v16 = v14;
     v17 = v15;

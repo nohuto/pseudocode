@@ -61,9 +61,9 @@ __int64 __fastcall lambda_35a99e81c10ac42a3cc1e4a4d339e353_::operator()(CAudioSe
   __int64 v41; // [rsp+80h] [rbp+40h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+68h]
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     v4 = (GUID **)a1[1];
     v5 = &GUID_00000000_0000_0000_0000_000000000000;
@@ -72,7 +72,7 @@ __int64 __fastcall lambda_35a99e81c10ac42a3cc1e4a4d339e353_::operator()(CAudioSe
       v5 = *v4;
     }
     WPP_SF_S_guid_(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       (__int64)WPP_GLOBAL_Control,
       a3,
       *((const wchar_t **)*a1 + 82),
@@ -147,11 +147,11 @@ __int64 __fastcall lambda_35a99e81c10ac42a3cc1e4a4d339e353_::operator()(CAudioSe
   }
   (*(void (__fastcall **)(CAudioSession *))(*(_QWORD *)*a1 + 8LL))(*a1);
   wil::critical_section::lock((_RTL_CRITICAL_SECTION *)((char *)*a1 + 736), (_RTL_CRITICAL_SECTION **)&v34);
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_Sg(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x40u, v19, *((const wchar_t **)*a1 + 82), *((float *)*a1 + 194));
+    WPP_SF_Sg(WPP_GLOBAL_Control->Logger, 0x40u, v19, *((const wchar_t **)*a1 + 82), *((float *)*a1 + 194));
   }
   v20 = *((_DWORD *)*a1 + 194);
   v21 = *((_DWORD *)*a1 + 195);
@@ -185,12 +185,12 @@ __int64 __fastcall lambda_35a99e81c10ac42a3cc1e4a4d339e353_::operator()(CAudioSe
   v37 = v25;
   CLockedList<ATL::CComPtr<ISessionInternalEvents>,0,0>::ForEachEntry(v23, (void (__fastcall ***)(_QWORD, void **))&v37);
 LABEL_30:
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x41u,
       (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
       *((const wchar_t **)*a1 + 82));

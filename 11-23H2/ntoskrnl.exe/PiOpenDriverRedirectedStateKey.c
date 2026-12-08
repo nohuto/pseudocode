@@ -43,7 +43,7 @@ __int64 __fastcall PiOpenDriverRedirectedStateKey(unsigned __int16 *a1, __int64 
       }
       else if ( v8 <= 0xFFFE )
       {
-        StateRootPath = IopAllocateUnicodeString((__int64)&UnicodeString, v8);
+        StateRootPath = IopAllocateUnicodeString(&UnicodeString, v8);
         if ( StateRootPath >= 0 )
         {
           StateRootPath = RtlUnicodeStringPrintfEx(&UnicodeString, 0LL, 0x800u, L"%wZ\\%wZ", &DestinationString, a1);

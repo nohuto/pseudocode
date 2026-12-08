@@ -12,8 +12,8 @@
 
 void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLIPBDATA *a2)
 {
-  __int64 v2; // rbx
-  __int64 ClipboardData; // rbp
+  void *v2; // rbx
+  void *ClipboardData; // rbp
   struct tagCLIP *ClipFormat; // rax
   void *result; // rax
   struct tagCLIP *v8; // rax
@@ -21,7 +21,7 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   __int64 v10; // rbx
   __int64 v11; // rdx
   __int64 v12; // rcx
-  __int64 v13; // rbx
+  void *v13; // rbx
   __int64 v14; // r8
   struct tagCLIP *v15; // rax
   struct tagCLIP *v16; // rsi
@@ -39,7 +39,7 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
   ClipFormat = FindClipFormat(a1, 0x11u, 1);
   if ( ClipFormat
     && *((_QWORD *)ClipFormat + 1) != 2LL
-    && (result = (void *)xxxGetClipboardData(a1, 0x11u, a2), (v2 = (__int64)result) != 0) )
+    && (result = xxxGetClipboardData(a1, 0x11u, a2), (v2 = result) != 0LL) )
   {
     *(_DWORD *)a2 = 17;
     *((_QWORD *)a2 + 1) = ClipboardData;
@@ -51,10 +51,10 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
     {
       v2 = xxxGetClipboardData(a1, 8u, a2);
     }
-    if ( v2 && (v9 = HMValidateHandleNoRip(v2, 6), (v10 = v9) != 0) )
+    if ( v2 && (v9 = HMValidateHandleNoRip((__int64)v2, 6), (v10 = v9) != 0) )
     {
       ThreadLock(v9, (__int64)&v17);
-      v13 = xxxDIBtoBMP((const struct tagBITMAPINFO *)(v10 + 20), ClipboardData, *(_DWORD *)(v10 + 16));
+      v13 = (void *)xxxDIBtoBMP((const struct tagBITMAPINFO *)(v10 + 20), (__int64)ClipboardData, *(_DWORD *)(v10 + 16));
       if ( v13 )
       {
         v15 = FindClipFormat(a1, 2u, 1);
@@ -63,17 +63,17 @@ void *__fastcall xxxGetDummyBitmap(struct tagWINDOWSTATION *a1, struct tagGETCLI
         {
           UT_FreeCBFormat(v15);
           *((_QWORD *)v16 + 1) = v13;
-          GreSetBitmapOwner(v13, 0LL);
+          GreSetBitmapOwner((__int64)v13, 0LL);
           *(_DWORD *)a2 = 2;
         }
         else
         {
-          GreDeleteObject(v13);
+          GreDeleteObject((__int64)v13);
           v13 = 0LL;
         }
       }
       ThreadUnlock1(v12, v11, v14);
-      return (void *)v13;
+      return v13;
     }
     else
     {

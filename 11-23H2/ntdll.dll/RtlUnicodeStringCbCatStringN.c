@@ -7,7 +7,7 @@
  *     RtlWideCharArrayCopyStringWorker
  */
 
-__int64 __fastcall RtlUnicodeStringCbCatStringN(_WORD *a1, _WORD *a2, unsigned __int64 a3)
+__int64 __fastcall RtlUnicodeStringCbCatStringN(_UNICODE_STRING *a1, _WORD *a2, unsigned __int64 a3)
 {
   __int64 result; // rax
   unsigned __int64 v7; // rdi
@@ -30,7 +30,7 @@ __int64 __fastcall RtlUnicodeStringCbCatStringN(_WORD *a1, _WORD *a2, unsigned _
       v8 = v10;
       v12 = 0LL;
       result = RtlWideCharArrayCopyStringWorker(v11[0] + 2 * v10, v9 - v10, &v12, a2, v7);
-      *a1 = 2 * (v12 + v8);
+      a1->Length = 2 * (v12 + v8);
     }
   }
   return result;

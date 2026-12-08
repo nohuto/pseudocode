@@ -165,5 +165,5 @@ void __fastcall CMetadataExtractorWorkItem::_ExtractSelection(
       }
     }
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)&v14);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)&v14);
 }

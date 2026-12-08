@@ -87,12 +87,12 @@ __int64 __fastcall DeviceStart(struct _KSDEVICE *a1, __int64 a2, __int64 a3)
     {
       goto LABEL_54;
     }
-    FilterContext = FilterCreateFilterContext((__int64)a1, (char **)Context + 16);
+    FilterContext = FilterCreateFilterContext(a1, (char **)Context + 16);
     if ( FilterContext < 0 )
     {
       goto LABEL_54;
     }
-    FilterContext = IsSidebandSupported((__int64)a1, &v29);
+    FilterContext = IsSidebandSupported(a1, &v29);
     v8 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
       && WPP_GLOBAL_Control->Level >= 4u;
@@ -137,7 +137,7 @@ LABEL_53:
     }
     else
     {
-      FilterContext = FilterCreateFilterFactory((__int64)a1);
+      FilterContext = FilterCreateFilterFactory(a1);
       if ( FilterContext >= 0 )
       {
         PhysicalDeviceObject = a1->PhysicalDeviceObject;
@@ -191,7 +191,11 @@ LABEL_53:
             if ( Pool2 )
             {
               KeInitializeEvent(Pool2, NotificationEvent, 0);
-              IoQueueWorkItemEx(WorkItem, SidebandCapableDeferredFilterFactoryCreate, CriticalWorkQueue, a1);
+              IoQueueWorkItemEx(
+                WorkItem,
+                (PIO_WORKITEM_ROUTINE_EX)SidebandCapableDeferredFilterFactoryCreate,
+                CriticalWorkQueue,
+                a1);
               KeWaitForSingleObject(Context + 960, Executive, 0, 0, 0LL);
               goto LABEL_84;
             }
@@ -248,7 +252,7 @@ LABEL_53:
     }
 LABEL_54:
     KeWaitForSingleObject(Context + 752, Executive, 0, 0, 0LL);
-    DeInitSideband((__int64)a1);
+    DeInitSideband(a1);
     KeReleaseMutex((PRKMUTEX)(Context + 752), 0);
     Context[64] = 1;
     v6 = WPP_GLOBAL_Control;

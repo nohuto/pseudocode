@@ -41,7 +41,7 @@ __int64 __fastcall MiSharePagePrepare(__int64 a1)
   v7 = *(_QWORD *)(v6 + 32);
   *(_DWORD *)(*(_QWORD *)a1 + 152LL) = ((*(_DWORD *)(v7 + 184) & 0xF) != 0) + 1;
   *(_DWORD *)(a1 + 20) |= 0x20u;
-  *(_BYTE *)(a1 + 48) = MiLockWorkingSetShared(v7);
+  *(_BYTE *)(a1 + 48) = MiLockWorkingSetShared((_KPROCESS *)v7);
   if ( !v4[37] )
   {
     return 3221225473LL;

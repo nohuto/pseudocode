@@ -35,7 +35,7 @@ struct _GUID *__fastcall CXvmPowerReferenceManager::CXvmPowerReferenceManager(
   if ( *(_QWORD *)&pv[8].Data1 )
   {
     *(_QWORD *)pv[7].Data4 = CreateThreadpoolTimer(
-                               lambda_a5b20f628b6b681ff62fc21fdf557568_::_lambda_invoker_cdecl_,
+                               (PTP_TIMER_CALLBACK)lambda_a5b20f628b6b681ff62fc21fdf557568_::_lambda_invoker_cdecl_,
                                pv,
                                0LL);
   }

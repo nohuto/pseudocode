@@ -35,7 +35,7 @@ __int64 __fastcall NtfsQueryStorageReserve(_LIST_ENTRY *a1, _IRP *a2)
   unsigned int v22; // edi
   __int64 i; // rcx
   unsigned int v24; // r8d
-  __int64 v25; // rsi
+  _LIST_ENTRY *v25; // rsi
   char v27; // [rsp+30h] [rbp-A8h]
   unsigned int v28; // [rsp+34h] [rbp-A4h]
   int v30; // [rsp+40h] [rbp-98h]
@@ -266,13 +266,13 @@ LABEL_57:
   NtfsTelemetryGuard(0x1000u);
   if ( NtfsStatusDebugFlags && v28 && v28 - 298 > 1 && v28 + 2147483643 > 1 )
   {
-    v25 = (__int64)a1;
+    v25 = a1;
     NtfsStatusTraceAndDebugInternal(a1, v28, 0x450519u);
   }
   else
   {
-    v25 = (__int64)a1;
+    v25 = a1;
   }
-  NtfsExtendedCompleteRequestInternal(v25, v2, v28, v2 != 0LL, (v28 & 0x80000000) == 0);
+  NtfsExtendedCompleteRequestInternal((__int64)v25, v2, v28, v2 != 0LL, (v28 & 0x80000000) == 0);
   return v28;
 }

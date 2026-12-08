@@ -11,7 +11,7 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromComposite(
         __int64 a1,
         __int64 a2,
         void *a3,
-        __int64 a4,
+        const DEVPROPKEY *a4,
         _DWORD *a5,
         __int64 a6,
         ULONG a7,
@@ -21,7 +21,7 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromComposite(
   _DWORD *v10; // rbx
   __int64 v11; // r10
   ULONG v12; // r11d
-  unsigned int v13; // ecx
+  unsigned int pid; // ecx
   __int64 result; // rax
   __int64 v15; // rcx
   int v16; // [rsp+88h] [rbp+20h] BYREF
@@ -41,18 +41,18 @@ __int64 __fastcall CmGetInterfaceClassMappedPropertyFromComposite(
   {
     v12 = 0;
   }
-  v13 = *(_DWORD *)(a4 + 16);
-  if ( v13 < 2 )
+  pid = a4->pid;
+  if ( pid < 2 )
   {
     return 3221226032LL;
   }
   result = 0LL;
-  if ( v13 == 10 )
+  if ( pid == 10 )
   {
-    v15 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1;
-    if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1 )
+    v15 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1;
+    if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1 )
     {
-      v15 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_NAME.fmtid.Data4;
+      v15 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_NAME.fmtid.Data4;
     }
     if ( !v15 )
     {

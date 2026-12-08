@@ -25,11 +25,12 @@ __int64 __fastcall AddUserAgentString(int a1)
          0LL);
   if ( v1 )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       LODWORD(lpData) = v1;
       WPP_SF_sD(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x14u,
         (__int64)&WPP_f79c4a7dc4b1377fcdf65dcd386ba367_Traceguids,
         "PENSERVICE_AddUserAgentString",
@@ -39,11 +40,13 @@ __int64 __fastcall AddUserAgentString(int a1)
   else
   {
     v1 = RegSetValueExW(hKey, L"Tablet PC 2.0", 0, 1u, (const BYTE *)&Class, 2u);
-    if ( v1 && WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( v1
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       LODWORD(lpDataa) = v1;
       WPP_SF_sD(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x13u,
         (__int64)&WPP_f79c4a7dc4b1377fcdf65dcd386ba367_Traceguids,
         "PENSERVICE_AddUserAgentString",

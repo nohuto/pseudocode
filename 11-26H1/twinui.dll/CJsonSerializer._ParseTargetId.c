@@ -34,7 +34,7 @@ __int64 __fastcall CJsonSerializer::_ParseTargetId(
   v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          (LPVOID *)&v13,
          (__int64)a2,
-         0xFFFFFFFFFFFFFFFFuLL);
+         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   if ( v7 >= 0 )
   {
     v8 = wcsrchr(a2, 0x2Cu);
@@ -68,7 +68,7 @@ __int64 __fastcall CJsonSerializer::_ParseTargetId(
       v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
              (LPVOID *)&v16,
              (__int64)(v8 + 1),
-             0xFFFFFFFFFFFFFFFFuLL);
+             (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       if ( v7 >= 0 )
       {
         *a4 = v16;

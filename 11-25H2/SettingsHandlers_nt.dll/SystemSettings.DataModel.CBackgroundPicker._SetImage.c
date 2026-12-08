@@ -29,7 +29,7 @@ __int64 __fastcall SystemSettings::DataModel::CBackgroundPicker::_SetImage(
   SystemSettings::Personalization *StringRawBuffer; // rax
   const unsigned __int16 *v8; // rdx
   __int64 v10; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 (__fastcall ***v11)(_QWORD, GUID *, __int64 *); // [rsp+28h] [rbp-D8h] BYREF
+  RTL_SRWLOCK v11; // [rsp+28h] [rbp-D8h] BYREF
   HSTRING string[2]; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v13[42]; // [rsp+40h] [rbp-C0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1A8h] [rbp+A8h]
@@ -38,8 +38,8 @@ __int64 __fastcall SystemSettings::DataModel::CBackgroundPicker::_SetImage(
   v13[0] = (__int64)&ThemeSettingsTelemetry::SetStartImageFromPicker::`vftable';
   ThemeSettingsTelemetry::SetStartImageFromPicker::StartActivity((ThemeSettingsTelemetry::SetStartImageFromPicker *)v13);
   string[0] = 0LL;
-  v11 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a3;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
+  v11.Ptr = a3;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
   v10 = 0LL;
   updated = Microsoft::WRL::ComPtr<Windows::Storage::IStorageFolder>::As<Windows::Storage::IStorageItem>(&v11, &v10);
   v5 = updated;

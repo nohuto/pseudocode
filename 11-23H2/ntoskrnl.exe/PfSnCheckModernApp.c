@@ -18,7 +18,7 @@ __int64 __fastcall PfSnCheckModernApp(int *a1, _DWORD *a2, WCHAR *a3, ULONG_PTR 
   unsigned int v12; // esi
   int v13; // edi
   __int64 v15; // r8
-  __int64 v16; // r10
+  signed __int64 v16; // r10
   __int64 v17; // r9
   unsigned __int64 v18; // r11
   __int64 v19; // rcx

@@ -43,7 +43,7 @@ unsigned __int64 __fastcall MiResolveSharedZeroFault(unsigned int *a1)
   unsigned __int64 v28; // rsi
   unsigned __int64 v29; // rdi
   __int64 v30; // rdx
-  __int64 v31; // r8
+  unsigned __int64 v31; // r8
   _QWORD *v32; // rax
   unsigned __int64 v33; // rdx
   __int64 v34; // rax

@@ -423,7 +423,7 @@ LABEL_33:
       v31 = 1;
       NtfsReportDirNotify(
         a1,
-        (__int64)v62[8],
+        (PFILE_OBJECT)v62[8],
         *(_QWORD *)(v7 + 96),
         (unsigned __int16 *)&v62[1],
         v56,

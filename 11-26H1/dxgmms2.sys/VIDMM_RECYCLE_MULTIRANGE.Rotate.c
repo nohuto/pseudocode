@@ -26,8 +26,8 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
 {
   char v8; // r14
   __int64 v9; // rdi
-  __int64 v10; // r15
-  NTSTATUS v12; // r13d
+  __int64 QuadPart; // r15
+  int v12; // r13d
   __int64 v13; // rbx
   __int64 v14; // r8
   __int64 v15; // rdx
@@ -74,7 +74,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
   LARGE_INTEGER Interval; // [rsp+80h] [rbp-19h] BYREF
   ULONG_PTR v57; // [rsp+88h] [rbp-11h] BYREF
   LARGE_INTEGER v58; // [rsp+90h] [rbp-9h] BYREF
-  __int64 QuadPart; // [rsp+E8h] [rbp+4Fh]
+  LARGE_INTEGER v59; // [rsp+E8h] [rbp+4Fh]
   PVOID VirtualAddress; // [rsp+F0h] [rbp+57h] BYREF
   int v61; // [rsp+F8h] [rbp+5Fh]
   PMDL NewMdl; // [rsp+100h] [rbp+67h]
@@ -82,10 +82,10 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
   NewMdl = a4;
   v61 = a3;
   VirtualAddress = a2;
-  QuadPart = a1.QuadPart;
+  v59 = a1;
   v8 = 0;
   v9 = a3;
-  v10 = a1.QuadPart;
+  QuadPart = a1.QuadPart;
   if ( g_Feature_IntelligentCarveout )
   {
     return VIDMM_RECYCLE_MULTIRANGE::Rotate_New(a1, (ULONG_PTR)a2, a3, a4, Size, CopyFunction, Context, a8);
@@ -112,9 +112,9 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
         WdLogSingleEntry3(
           3LL,
           v13,
-          v10,
-          *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v10 + 80) + 32LL) + 8LL) + 8LL) + 16LL));
-        v16 = *(_QWORD *)(v10 + 80);
+          QuadPart,
+          *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(QuadPart + 80) + 32LL) + 8LL) + 8LL) + 16LL));
+        v16 = *(_QWORD *)(QuadPart + 80);
         WdLogGlobalForLineNumber = 3442;
         VIDMM_RECYCLE_HEAP_MGR::AddToUnlockDebounce(
           *(VIDMM_RECYCLE_HEAP_MGR **)(*(_QWORD *)(v16 + 32) + 8LL),
@@ -122,7 +122,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
         return (unsigned int)v12;
       }
     }
-    if ( v13 == *(_QWORD *)(v10 + 72) )
+    if ( v13 == *(_QWORD *)(QuadPart + 72) )
     {
       break;
     }
@@ -135,8 +135,8 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
       v13 = v14 - 120;
     }
   }
-  VirtualAddress = *(PVOID *)(v10 + 48);
-  if ( !VIDMM_RECYCLE_MULTIRANGE::IsRotateVAD((VIDMM_RECYCLE_MULTIRANGE *)v10) )
+  VirtualAddress = *(PVOID *)(QuadPart + 48);
+  if ( !VIDMM_RECYCLE_MULTIRANGE::IsRotateVAD((VIDMM_RECYCLE_MULTIRANGE *)QuadPart) )
   {
     if ( (unsigned int)v9 >= 2 )
     {
@@ -147,7 +147,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
       }
       CurrentProcess = PsGetCurrentProcess(v50);
       g_DxgMmsBugcheckExportIndex = 1;
-      WdLogSingleEntry5(0LL, 270LL, 1LL, CurrentProcess, v10, v9);
+      WdLogSingleEntry5(0LL, 270LL, 1LL, CurrentProcess, QuadPart, v9);
       WdLogGlobalForLineNumber = 217;
     }
     return (unsigned int)-1073741823;
@@ -156,10 +156,10 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
   {
     v18 = Size;
     v52 = Size;
-    if ( !*(_QWORD *)(v10 + 144) )
+    if ( !*(_QWORD *)(QuadPart + 144) )
     {
       v19 = MmSecureVirtualMemory(v17, Size, 4u);
-      *(_QWORD *)(v10 + 144) = v19;
+      *(_QWORD *)(QuadPart + 144) = v19;
       if ( !v19 )
       {
         _InterlockedAdd(&dword_14008C858, 1u);
@@ -181,7 +181,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
   }
   else
   {
-    v18 = *(_QWORD *)(v10 + 104);
+    v18 = *(_QWORD *)(QuadPart + 104);
     v52 = v18;
   }
   v22 = a8;
@@ -193,7 +193,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
     {
       NumberOfBytes = v23;
       v12 = MmRotatePhysicalView(v17, &NumberOfBytes, NewMdl, MmToRegularMemory, CopyFunction, Context);
-      if ( v12 != STATUS_WAS_LOCKED )
+      if ( v12 != 1073741849 )
       {
         break;
       }
@@ -231,7 +231,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
       v31 = Context;
       v32 = CopyFunction;
       v33 = VirtualAddress;
-      while ( MmRotatePhysicalView(v33, v55, *(PMDL *)(v10 + 112), MmToFrameBufferNoCopy, v32, v31) < 0 )
+      while ( MmRotatePhysicalView(v33, v55, *(PMDL *)(QuadPart + 112), MmToFrameBufferNoCopy, v32, v31) < 0 )
       {
         KeDelayExecutionThread(0, 0, &v54);
       }
@@ -245,7 +245,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
   {
     if ( (a8 & 2) != 0 )
     {
-      v34 = *(_MDL **)(v10 + 112);
+      v34 = *(_MDL **)(QuadPart + 112);
       NewMdl = v34;
     }
     else
@@ -255,7 +255,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
     v57 = v18;
     if ( g_bInjectRotateFailure )
     {
-      v12 = STATUS_UNSUCCESSFUL;
+      v12 = -1073741823;
     }
     else
     {
@@ -269,17 +269,17 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
     {
       goto LABEL_45;
     }
-    ExFreePoolWithTag(*(PVOID *)(v10 + 112), 0);
-    *(_QWORD *)(v10 + 112) = 0LL;
+    ExFreePoolWithTag(*(PVOID *)(QuadPart + 112), 0);
+    *(_QWORD *)(QuadPart + 112) = 0LL;
   }
   if ( v12 >= 0 )
   {
     goto LABEL_69;
   }
 LABEL_45:
-  if ( v12 == STATUS_PROCESS_IS_TERMINATING && (unsigned int)(v9 - 2) <= 1 )
+  if ( v12 == -1073741558 && (unsigned int)(v9 - 2) <= 1 )
   {
-    v35 = *(_QWORD *)(v10 + 112);
+    v35 = *(_QWORD *)(QuadPart + 112);
     if ( v35 )
     {
       v36 = 1LL;
@@ -323,7 +323,7 @@ LABEL_45:
         }
         while ( v41 );
         v22 = a8;
-        v10 = QuadPart;
+        QuadPart = v59.QuadPart;
         LODWORD(v9) = v61;
       }
       v55[0] = v36 << 12;
@@ -340,14 +340,14 @@ LABEL_45:
       }
       if ( (v22 & 2) == 0 )
       {
-        ExFreePoolWithTag(*(PVOID *)(v10 + 112), 0);
-        *(_QWORD *)(v10 + 112) = 0LL;
+        ExFreePoolWithTag(*(PVOID *)(QuadPart + 112), 0);
+        *(_QWORD *)(QuadPart + 112) = 0LL;
       }
-      *(_BYTE *)(v10 + 96) = 0;
+      *(_BYTE *)(QuadPart + 96) = 0;
       goto LABEL_64;
     }
     g_DxgMmsBugcheckExportIndex = 1;
-    WdLogSingleEntry5(0LL, 270LL, 4LL, v10, -1073741558LL, 0LL);
+    WdLogSingleEntry5(0LL, 270LL, 4LL, QuadPart, -1073741558LL, 0LL);
     WdLogGlobalForLineNumber = 217;
 LABEL_69:
     if ( (unsigned int)v9 <= 1 )
@@ -355,33 +355,33 @@ LABEL_69:
       v47 = v52;
       v8 = 1;
       v49 = NewMdl;
-      *(_QWORD *)(v10 + 104) = v52;
-      *(_QWORD *)(v10 + 112) = v49;
+      *(_QWORD *)(QuadPart + 104) = v52;
+      *(_QWORD *)(QuadPart + 112) = v49;
     }
     else
     {
       if ( (v22 & 2) == 0 )
       {
-        ExFreePoolWithTag(*(PVOID *)(v10 + 112), 0);
-        v24 = *(void **)(v10 + 144);
-        *(_QWORD *)(v10 + 112) = 0LL;
+        ExFreePoolWithTag(*(PVOID *)(QuadPart + 112), 0);
+        v24 = *(void **)(QuadPart + 144);
+        *(_QWORD *)(QuadPart + 112) = 0LL;
         if ( v24 )
         {
           MmUnsecureVirtualMemory(v24);
-          *(_QWORD *)(v10 + 144) = 0LL;
+          *(_QWORD *)(QuadPart + 144) = 0LL;
         }
       }
       v47 = v52;
     }
-    *(_BYTE *)(v10 + 96) = v8;
+    *(_BYTE *)(QuadPart + 96) = v8;
     goto LABEL_67;
   }
 LABEL_64:
-  v24 = *(void **)(v10 + 144);
+  v24 = *(void **)(QuadPart + 144);
   if ( v24 )
   {
     MmUnsecureVirtualMemory(v24);
-    *(_QWORD *)(v10 + 144) = 0LL;
+    *(_QWORD *)(QuadPart + 144) = 0LL;
   }
   v47 = v52;
 LABEL_67:

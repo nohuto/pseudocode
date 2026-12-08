@@ -11,7 +11,7 @@
  *     RtlLocateExtendedFeature
  */
 
-__int64 __fastcall KiInitializePrcbContext(__int64 a1, int a2)
+__int64 __fastcall KiInitializePrcbContext(struct _KPRCB *a1, int a2)
 {
   char v2; // r8
   void *v4; // rdi
@@ -20,12 +20,12 @@ __int64 __fastcall KiInitializePrcbContext(__int64 a1, int a2)
   void *IndependentPages; // rax
   __int64 v9; // rdx
   int v10; // r11d
-  unsigned __int64 v11; // rcx
+  _XSAVE_AREA *v11; // rcx
   int v12; // r11d
-  _DWORD *v13; // rdx
-  unsigned int v14; // eax
-  __int64 v15; // rdx
-  __int64 v16; // r8
+  unsigned __int64 v13; // rdx
+  int v14; // eax
+  _CONTEXT *Context; // rdx
+  __int64 P3Home_low; // r8
   unsigned __int64 v17; // rax
 
   v2 = 0;
@@ -46,47 +46,47 @@ __int64 __fastcall KiInitializePrcbContext(__int64 a1, int a2)
     }
     v9 = (unsigned int)KiXSaveAreaLengthFull;
     v10 = KeXStateLength;
-    v11 = ((unsigned __int64)v4 + 63) & 0xFFFFFFFFFFFFFFC0uLL;
-    *(_QWORD *)(a1 + 37008) = v11;
+    v11 = (_XSAVE_AREA *)(((unsigned __int64)v4 + 63) & 0xFFFFFFFFFFFFFFC0uLL);
+    a1->ExtendedState = v11;
     v12 = v10 - 512;
-    v13 = (_DWORD *)((v11 + v9 + 15) & 0xFFFFFFFFFFFFFFF0uLL);
+    v13 = ((unsigned __int64)&v11->LegacyState.Reserved2 + v9 + 1) & 0xFFFFFFFFFFFFFFF0uLL;
     v2 = 1;
-    v13[310] = -1232;
-    v13[311] = 1232;
-    v13[313] = v12;
-    v13[308] = -1232;
-    v13[312] = (((_DWORD)v13 + 1327) & 0xFFFFFFC0) - ((_DWORD)v13 + 1232);
-    v13[309] = (((_DWORD)v13 + 1327) & 0xFFFFFFC0) - (_DWORD)v13 + v12;
+    *(_DWORD *)(v13 + 1240) = -1232;
+    *(_DWORD *)(v13 + 1244) = 1232;
+    *(_DWORD *)(v13 + 1252) = v12;
+    *(_DWORD *)(v13 + 1232) = -1232;
+    *(_DWORD *)(v13 + 1248) = ((v13 + 1327) & 0xFFFFFFC0) - (v13 + 1232);
+    *(_DWORD *)(v13 + 1236) = ((v13 + 1327) & 0xFFFFFFC0) - v13 + v12;
     if ( (_BYTE)KiKernelCetEnabled )
     {
-      v13[315] = 24;
-      v14 = (((((_DWORD)v13 + 1327) & 0xFFFFFFC0) + v12 + 7) & 0xFFFFFFF8) - ((_DWORD)v13 + 1232);
-      v13[314] = v14;
-      v13[309] = v14 + 1256;
+      *(_DWORD *)(v13 + 1260) = 24;
+      v14 = ((((v13 + 1327) & 0xFFFFFFC0) + v12 + 7) & 0xFFFFFFF8) - (v13 + 1232);
+      *(_DWORD *)(v13 + 1256) = v14;
+      *(_DWORD *)(v13 + 1236) = v14 + 1256;
     }
-    *(_QWORD *)(a1 + 36992) = v13;
+    a1->Context = (_CONTEXT *)v13;
   }
-  *(_DWORD *)(a1 + 37000) = 1048587;
-  if ( v2 && !*(_DWORD *)(a1 + 36) )
+  a1->ContextFlagsInit = 1048587;
+  if ( v2 && !a1->Number )
   {
-    v15 = *(_QWORD *)(a1 + 36992);
-    *(_DWORD *)(a1 + 37000) = 1048651;
-    v16 = *(int *)(v15 + 1248);
-    *(_QWORD *)(a1 + 34712) = v16 + v15 + 1232;
+    Context = a1->Context;
+    a1->ContextFlagsInit = 1048651;
+    P3Home_low = SLODWORD(Context[1].P3Home);
+    a1->ContextXStateHeader = (_XSAVE_AREA_HEADER *)((char *)&Context[1] + P3Home_low);
     if ( (_BYTE)KiKernelCetEnabled )
     {
-      *(_DWORD *)(a1 + 37000) = 1048779;
-      *(_QWORD *)(a1 + 34728) = v15 + *(int *)(v15 + 1256) + 1232LL;
+      a1->ContextFlagsInit = 1048779;
+      a1->ContextKernelCet = (_KERNEL_CET_CONTEXT *)((char *)&Context[1] + SLODWORD(Context[1].P4Home));
     }
     if ( (SharedUserData.XState.ControlFlags & 2) != 0 )
     {
       v17 = (KeEnabledSupervisorXStateFeatures | SharedUserData.XState.EnabledFeatures) & 0xFFFFFFFFFFFFFFFCuLL;
-      *(_QWORD *)(a1 + 34704) = v17;
-      *(_QWORD *)(v16 + v15 + 1240) = v17 | 0x8000000000000000uLL;
+      a1->CompactionMaskInit = v17;
+      *(unsigned __int64 *)((char *)&Context[1].P2Home + P3Home_low) = v17 | 0x8000000000000000uLL;
     }
     if ( RtlGetEnabledExtendedFeatures(0x80000uLL) )
     {
-      *(_QWORD *)(a1 + 34720) = RtlLocateExtendedFeature((PCONTEXT_EX)(*(_QWORD *)(a1 + 36992) + 1232LL), 0x13u, 0LL);
+      a1->ContextApxFState = (_XSAVE_APX_F_FORMAT *)RtlLocateExtendedFeature((PCONTEXT_EX)&a1->Context[1], 0x13u, 0LL);
     }
   }
   return 0LL;

@@ -49,7 +49,7 @@ __int64 __fastcall HalpAllocateCommonBufferVectorInternal(
   unsigned __int64 v23; // r14
   PHYSICAL_ADDRESS v24; // r8
   ULONG Flags; // r10d
-  PHYSICAL_ADDRESS v26; // rax
+  unsigned __int64 v26; // rax
   unsigned __int64 v27; // rdx
   struct _MDL *PagesForMdl; // rax
   __int64 v29; // rcx
@@ -171,7 +171,7 @@ LABEL_21:
     if ( 1LL << v29 == v23 )
     {
       v24.QuadPart = v23;
-      v26.QuadPart = a2;
+      v26 = a2;
       v30 = *(_DWORD *)(a1 + 448);
       if ( v30 < 0x40 )
       {
@@ -200,19 +200,19 @@ LABEL_21:
   }
   v24.QuadPart = 0LL;
   Flags = 20;
-  v26.QuadPart = 0LL;
+  v26 = 0LL;
   v27 = -1LL;
 LABEL_14:
   *(_DWORD *)(v18 + 24) = a7;
   *(_QWORD *)(v18 + 16) = v23;
   if ( IdealNode == 0x80000000 )
   {
-    PagesForMdl = MmAllocatePagesForMdlEx(v26, (PHYSICAL_ADDRESS)v27, v24, v23 * a7, a4, Flags);
+    PagesForMdl = MmAllocatePagesForMdlEx((PHYSICAL_ADDRESS)v26, (PHYSICAL_ADDRESS)v27, v24, v23 * a7, a4, Flags);
   }
   else
   {
     PagesForMdl = MmAllocatePartitionNodePagesForMdlEx(
-                    v26,
+                    (PHYSICAL_ADDRESS)v26,
                     (PHYSICAL_ADDRESS)v27,
                     v24,
                     v23 * a7,

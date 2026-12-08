@@ -25,8 +25,8 @@ void __fastcall vSolidLine(
   int *v12; // r8
   __int64 v13; // rdx
   __int64 v14; // rcx
-  unsigned int v15; // ebx
-  int v16; // ebx
+  int v15; // ebx
+  unsigned int v16; // ebx
   unsigned int v17; // ebx
   RECTL rclBounds; // xmm0
   int v19; // ecx
@@ -39,8 +39,8 @@ void __fastcall vSolidLine(
   int v26; // esi
   char v27; // r8
   __int64 v28; // rdx
-  int *v29; // r15
-  int *v30; // rcx
+  struct _POINTFIX *v29; // r15
+  struct _POINTFIX *v30; // rcx
   __int64 v31; // r12
   unsigned int v32; // [rsp+40h] [rbp-91h]
   int *v33; // [rsp+48h] [rbp-89h]
@@ -48,8 +48,8 @@ void __fastcall vSolidLine(
   int v35; // [rsp+60h] [rbp-71h]
   __int64 v36; // [rsp+68h] [rbp-69h]
   __int64 v37; // [rsp+70h] [rbp-61h]
-  __int64 v38; // [rsp+78h] [rbp-59h] BYREF
-  __int64 v39; // [rsp+80h] [rbp-51h] BYREF
+  struct _POINTFIX v38; // [rsp+78h] [rbp-59h] BYREF
+  struct _POINTFIX v39; // [rsp+80h] [rbp-51h] BYREF
   __int64 v40; // [rsp+88h] [rbp-49h] BYREF
   int v41; // [rsp+90h] [rbp-41h]
   RECTL v42; // [rsp+A0h] [rbp-31h] BYREF
@@ -162,15 +162,15 @@ LABEL_17:
       v28 = *((_QWORD *)&v34 + 1);
       if ( (v34 & 1) != 0 )
       {
-        v29 = (int *)(*((_QWORD *)&v34 + 1) + 8LL);
-        v39 = **((_QWORD **)&v34 + 1);
+        v29 = (struct _POINTFIX *)(*((_QWORD *)&v34 + 1) + 8LL);
+        v39 = (struct _POINTFIX)**((_QWORD **)&v34 + 1);
         v26 = DWORD1(v34) - 1;
-        v30 = (int *)*((_QWORD *)&v34 + 1);
+        v30 = (struct _POINTFIX *)*((_QWORD *)&v34 + 1);
       }
       else
       {
-        v30 = (int *)&v38;
-        v29 = (int *)*((_QWORD *)&v34 + 1);
+        v30 = &v38;
+        v29 = (struct _POINTFIX *)*((_QWORD *)&v34 + 1);
       }
       if ( v26 )
       {
@@ -178,8 +178,7 @@ LABEL_17:
         do
         {
           vDrawLine(v30, v29, v31, v32, v15, v33, v22, v36);
-          v30 = v29;
-          v29 += 2;
+          v30 = v29++;
           --v26;
         }
         while ( v26 );
@@ -189,16 +188,16 @@ LABEL_17:
         v11 = (struct _PATHOBJ *)v40;
         v24 = v35;
       }
-      v38 = *(_QWORD *)(v28 + 8LL * (unsigned int)(v25 - 1));
+      v38 = *(struct _POINTFIX *)(v28 + 8LL * (unsigned int)(v25 - 1));
       if ( (v27 & 8) != 0 )
       {
-        vDrawLine((int *)&v38, (int *)&v39, v37, v32, v15, v33, v22, v36);
+        vDrawLine(&v38, &v39, v37, v32, v15, v33, v22, v36);
       }
     }
     while ( v24 );
   }
   else
   {
-    vDrawLine((int *)a3, (int *)&a3[1], v6, v9, v15, v12, v22, v7);
+    vDrawLine(a3, a3 + 1, v6, v9, v15, v12, v22, v7);
   }
 }

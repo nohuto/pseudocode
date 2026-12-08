@@ -13,20 +13,21 @@
  *     <none>
  */
 
-PSLIST_ENTRY __fastcall FreeNVMeSGLBufferContext(__int64 a1, __int64 a2, char a3)
+PSLIST_ENTRY __fastcall FreeNVMeSGLBufferContext(__int64 a1, _IRP *a2, char a3)
 {
-  __int64 v3; // r8
+  _LIST_ENTRY *Blink; // r8
 
   if ( a3 )
   {
-    v3 = *(_QWORD *)(*(_QWORD *)(a2 + 40) + 184LL);
-    *(_QWORD *)(v3 + 8) = *(_QWORD *)(a2 + 48);
-    *(_QWORD *)(v3 + 24) = *(_QWORD *)(a2 + 56);
+    Blink = a2->ThreadListEntry.Blink[11].Blink;
+    Blink->Blink = (_LIST_ENTRY *)a2->IoStatus.Pointer;
+    Blink[1].Blink = (_LIST_ENTRY *)a2->IoStatus.Information;
   }
-  *(_QWORD *)(a2 + 24) = 0LL;
-  *(_QWORD *)(a2 + 88) = 0LL;
-  *(_BYTE *)(a2 + 126) = 0;
+  a2->AssociatedIrp.MasterIrp = 0LL;
+  a2->Overlay.AllocationSize.QuadPart = 0LL;
+  BYTE6(a2->Tail.CompletionKey) = 0;
   return ExpInterlockedPushEntrySList(
-           *(PSLIST_HEADER *)(*(_QWORD *)(a1 + 896) + 8LL * *(unsigned int *)(a2 + 120)),
+           *(PSLIST_HEADER *)(*(_QWORD *)(a1 + 896)
+                            + 8LL * LODWORD(a2->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink)),
            (PSLIST_ENTRY)a2);
 }

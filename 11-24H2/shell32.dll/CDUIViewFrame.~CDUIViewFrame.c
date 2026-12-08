@@ -24,7 +24,7 @@ void __fastcall CDUIViewFrame::~CDUIViewFrame(CDUIViewFrame *this)
   *((_QWORD *)this + 8) = &CDUIViewFrame::`vftable'{for `IPropertyBag'};
   *((_QWORD *)this + 9) = &CDUIViewFrame::`vftable'{for `IShellSearchTarget'};
   *((_QWORD *)this + 10) = &CDUIViewFrame::`vftable'{for `IOleWindow'};
-  SafeRelease<IViewSettings>((__int64 *)this + 35);
+  SafeRelease<IViewSettings>((IUnknown *)this + 35);
   v3 = *((_QWORD *)this + 14);
   *((_QWORD *)this + 14) = 0LL;
   if ( v3 )
@@ -35,5 +35,5 @@ void __fastcall CDUIViewFrame::~CDUIViewFrame(CDUIViewFrame *this)
     (__int64)this + 344,
     v2);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

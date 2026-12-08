@@ -44,7 +44,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::im
                  (__int64 *)(a1 + 48),
                  v10,
                  a3);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, XamlType);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, XamlType);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v10);
   }
   return a2;

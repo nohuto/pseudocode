@@ -83,7 +83,7 @@ void __fastcall TouchEdgeGestureProcessor::Initialize(__int64 a1, __int64 a2, __
     v14 = (__int64 *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
                        (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v22,
                        v13);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 104), v14);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 104), v14);
     if ( v22 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v22);

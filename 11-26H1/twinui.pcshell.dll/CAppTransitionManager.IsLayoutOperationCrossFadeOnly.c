@@ -42,7 +42,7 @@ bool __fastcall CAppTransitionManager::IsLayoutOperationCrossFadeOnly(
   v6 = *(_QWORD *)a2;
   *(_QWORD *)&rcDst.left = 0LL;
   v7 = *(int (__fastcall **)(struct IAppLayoutOperationItem *, GUID *, __int64 *))(v6 + 32);
-  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&rcDst.left);
+  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&rcDst);
   if ( v7(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v8) >= 0 )
   {
     v9 = *((_QWORD *)this + 26);

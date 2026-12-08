@@ -63,7 +63,9 @@ LABEL_3:
       (const char *)(unsigned int)v10);
     return (unsigned int)v10;
   }
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)this + 10, (__int64)a2);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    (__int64 *)this + 10,
+    (struct IAudioProcessingObject *)a2);
   v21[1] = 0;
   v13 = a5;
   v21[0] = a5;

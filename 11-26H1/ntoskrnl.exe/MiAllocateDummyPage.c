@@ -25,7 +25,7 @@ __int64 MiAllocateDummyPage()
   int v4; // edx
   unsigned __int8 CurrentIrql; // si
   __int128 v7; // [rsp+20h] [rbp-28h] BYREF
-  unsigned int v8; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v8; // [rsp+50h] [rbp+8h] BYREF
 
   v7 = 0LL;
   MiAcquireNonPagedResources(&MiSystemPartition, 1uLL, 0LL, 1LL);
@@ -50,7 +50,7 @@ __int64 MiAllocateDummyPage()
     LOBYTE(v4) = 2;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v4);
   }
-  v8 = 0;
+  v8.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
   {
     do

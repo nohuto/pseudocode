@@ -32,10 +32,10 @@ void __fastcall ndis5InterruptDpc(_KDPC *Dpc, _QWORD *DeferredContext, PVOID Sys
   }
   else if ( (v4->Flags & 0x40000) != 0 )
   {
-    ndisMDpcX(v6, (__int64)DeferredContext);
+    ndisMDpcX(v6, (_NDIS_MINIPORT_INTERRUPT *)DeferredContext);
   }
   else
   {
-    ndisMDpc(v6, (__int64)DeferredContext);
+    ndisMDpc(v6, (_NDIS_MINIPORT_INTERRUPT *)DeferredContext);
   }
 }

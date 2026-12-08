@@ -15,20 +15,20 @@ void __fastcall ShellTargetingTracker::UpdateTarget(
         int a2,
         __int64 (__fastcall ***a3)(__int64 a1, GUID *a2, __int64 *a3))
 {
-  __int64 (__fastcall ****v3)(__int64, GUID *, __int64 *); // rdi
-  __int64 (__fastcall ***v7)(__int64, GUID *, __int64 *); // rcx
-  __int64 (__fastcall **v8)(__int64, GUID *, __int64 *); // rax
-  __int64 (__fastcall *v9)(__int64, GUID *, __int64 *); // rax
+  struct IUnknown **v3; // rdi
+  struct IUnknown *v7; // rcx
+  __int64 (__fastcall **lpVtbl)(struct IUnknown *, GUID *, __int64 *); // rax
+  __int64 (__fastcall *v9)(struct IUnknown *, GUID *, __int64 *); // rax
   int v10; // eax
   __int64 (__fastcall *v11)(__int64, GUID *, __int64 *); // rax
   int v12; // eax
   int v13; // esi
   int v14; // eax
-  __int64 (__fastcall ***v15)(__int64, GUID *, __int64 *); // rcx
+  struct IUnknown *v15; // rcx
   __int64 v16; // [rsp+50h] [rbp+30h] BYREF
   __int64 v17; // [rsp+68h] [rbp+48h] BYREF
 
-  v3 = a1 + 37;
+  v3 = (struct IUnknown **)(a1 + 37);
   if ( a2 != *((_DWORD *)a1 + 76) )
   {
     goto LABEL_16;
@@ -38,12 +38,12 @@ void __fastcall ShellTargetingTracker::UpdateTarget(
   {
     goto LABEL_16;
   }
-  if ( v7 != a3 )
+  if ( v7 != (struct IUnknown *)a3 )
   {
-    v8 = *v7;
+    lpVtbl = (__int64 (__fastcall **)(struct IUnknown *, GUID *, __int64 *))v7->lpVtbl;
     v17 = 0LL;
     v16 = 0LL;
-    v9 = *v8;
+    v9 = *lpVtbl;
     if ( (char *)v9 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
     {
       v10 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
@@ -53,12 +53,12 @@ void __fastcall ShellTargetingTracker::UpdateTarget(
     }
     else
     {
-      v10 = (char *)v9 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
+      v10 = v9 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
           ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-              (__int64)v7,
+              v7,
               &GUID_00000000_0000_0000_c000_000000000046,
               &v17)
-          : v9((__int64)v7, &GUID_00000000_0000_0000_c000_000000000046, &v17);
+          : v9(v7, &GUID_00000000_0000_0000_c000_000000000046, &v17);
     }
     if ( v10 < 0 )
     {
@@ -75,7 +75,7 @@ void __fastcall ShellTargetingTracker::UpdateTarget(
     else if ( (char *)v11 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface )
     {
       v12 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-              (__int64)a3,
+              (struct IUnknown *)a3,
               &GUID_00000000_0000_0000_c000_000000000046,
               &v16);
     }
@@ -102,17 +102,17 @@ LABEL_14:
     {
 LABEL_16:
       *((_DWORD *)a1 + 76) = a2;
-      if ( *v3 != a3 )
+      if ( *v3 != (struct IUnknown *)a3 )
       {
         if ( a3 )
         {
           ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *)))(*a3)[1])(a3);
         }
         v15 = *v3;
-        *v3 = a3;
+        *v3 = (struct IUnknown *)a3;
         if ( v15 )
         {
-          ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *)))(*v15)[2])(v15);
+          ((void (__fastcall *)(struct IUnknown *))v15->lpVtbl->Release)(v15);
         }
       }
       ShellTargetingTracker::QueueTargetChangeNotifications((ShellTargetingTracker *)a1);

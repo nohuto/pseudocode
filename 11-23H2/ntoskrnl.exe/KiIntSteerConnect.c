@@ -62,7 +62,11 @@ __int64 __fastcall KiIntSteerConnect(__int64 *a1, unsigned int a2, __int64 a3, _
   *a4 = 0;
   if ( v6 )
   {
-    EtwRegister(&INTSTEER_ETW_PROVIDER, KiIntSteerEventTraceControlCallback, 0LL, &KiIntSteerEtwHandle);
+    EtwRegister(
+      &INTSTEER_ETW_PROVIDER,
+      (PETWENABLECALLBACK)KiIntSteerEventTraceControlCallback,
+      0LL,
+      &KiIntSteerEtwHandle);
   }
   if ( (int)KiIntSteerGetLineInformation((int *)a3, &v38, &v36) < 0 )
   {

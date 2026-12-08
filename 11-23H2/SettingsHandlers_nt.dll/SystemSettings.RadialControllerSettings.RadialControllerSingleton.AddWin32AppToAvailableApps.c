@@ -23,7 +23,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSin
   __int64 v10; // rbx
   const char *v11; // r9
   __int64 result; // rax
-  _BYTE v13[24]; // [rsp+28h] [rbp-C0h] BYREF
+  HSTRING_HEADER v13; // [rsp+28h] [rbp-C0h] BYREF
   __int64 *v14[2]; // [rsp+40h] [rbp-A8h] BYREF
   __m128i si128; // [rsp+50h] [rbp-98h]
   char v16[16]; // [rsp+60h] [rbp-88h] BYREF
@@ -67,7 +67,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSin
     std::wstring::assign(v16, a4, v7);
     v10 = *(_QWORD *)std::map<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>::_Try_emplace<std::wstring const &,>(
                        (__int64 *)this + 54,
-                       (__int64)v13,
+                       &v13,
                        v14);
     std::wstring::operator=((char *)(v10 + 64), (char *)v14);
     std::wstring::operator=((char *)(v10 + 96), v16);

@@ -25,11 +25,11 @@ __int64 __fastcall IconNameTable::ReadIcons(char **this, struct IStream *a2)
   void *v3; // r15
   int v4; // eax
   unsigned int v5; // ebx
-  _QWORD *v7; // r12
+  char **v7; // r12
   char **v8; // rax
   __int64 v9; // rcx
   char *v10; // rdx
-  _QWORD *v11; // rbx
+  char **v11; // rbx
   void **unique; // rax
   void *v13; // rcx
   __int64 v14; // rdx
@@ -48,7 +48,7 @@ __int64 __fastcall IconNameTable::ReadIcons(char **this, struct IStream *a2)
   void **cotaskmem_string_nothrow; // rax
   unsigned __int64 v28; // r8
   void *v29; // [rsp+30h] [rbp-29h] BYREF
-  char *v30; // [rsp+38h] [rbp-21h]
+  char **v30; // [rsp+38h] [rbp-21h]
   struct IStream *v31; // [rsp+40h] [rbp-19h]
   LPVOID pv[3]; // [rsp+48h] [rbp-11h] BYREF
   char v33; // [rsp+60h] [rbp+7h]
@@ -61,7 +61,7 @@ __int64 __fastcall IconNameTable::ReadIcons(char **this, struct IStream *a2)
   v31 = a2;
   v3 = 0LL;
   v35 = 0LL;
-  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v35, (__int64 *)a2);
+  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v35, a2);
   v5 = v4;
   if ( v4 < 0 )
   {
@@ -97,7 +97,7 @@ __int64 __fastcall IconNameTable::ReadIcons(char **this, struct IStream *a2)
     goto LABEL_11;
   }
   v11 = this + 4;
-  v30 = (char *)(this + 4);
+  v30 = this + 4;
   unique = (void **)wil::make_unique_nothrow<int [0]>(&lpMem, v35);
   wistd::unique_ptr<int [0],wistd::default_delete<int [0]>>::operator=((void **)this + 4, unique);
   v13 = lpMem;
@@ -125,7 +125,7 @@ LABEL_14:
   {
     return 0LL;
   }
-  v17 = (LPVOID *)(*v7 + 8 * v16);
+  v17 = (LPVOID *)&(*v7)[8 * v16];
   pv[1] = v17;
   v33 = 1;
   pv[2] = 0LL;
@@ -223,7 +223,7 @@ LABEL_14:
   v3 = 0LL;
   if ( (v20 & 0x80000000) == 0 )
   {
-    v22 = *(_WORD **)(*v7 + 8 * v16);
+    v22 = *(_WORD **)&(*v7)[8 * v16];
     v23 = 0;
     v24 = -1LL;
     do
@@ -236,7 +236,7 @@ LABEL_14:
     {
       if ( v22 == v25 )
       {
-        *(_DWORD *)(*v11 + 4 * v16++) = v23;
+        *(_DWORD *)&(*v11)[4 * v16++] = v23;
         v15 = v35;
         goto LABEL_14;
       }

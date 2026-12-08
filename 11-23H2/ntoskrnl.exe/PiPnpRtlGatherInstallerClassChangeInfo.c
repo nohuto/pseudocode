@@ -70,7 +70,7 @@ LABEL_16:
   {
     goto LABEL_16;
   }
-  Object = PnpStringFromGuid((int *)v13, v14);
+  Object = PnpStringFromGuid((GUID *)v13, v14);
   if ( Object < 0 )
   {
     goto LABEL_16;

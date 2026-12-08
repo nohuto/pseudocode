@@ -73,7 +73,7 @@ void __fastcall SymCryptIntExtendedGcd(
   __int64 v43; // rax
   __int64 v44; // rax
   __int64 v45; // rax
-  __int64 v46; // rbx
+  _KSEMAPHORE *v46; // rbx
   __int64 v47; // rax
   __int64 v48; // rdi
   __int64 v49; // rax
@@ -183,7 +183,7 @@ void __fastcall SymCryptIntExtendedGcd(
         if ( a6 )
         {
           v45 = SymCryptIntFromDivisor((__int64)v29);
-          v46 = (__int64)a2;
+          v46 = a2;
           SymCryptIntDivMod((__int64)a2, v25, v45, 0LL, v28, v30);
           v47 = SymCryptIntFromDivisor((__int64)v29);
           SymCryptIntToDivisor(v47, (__int64)v29, 1LL, 0LL, (__int64)v28, v30);
@@ -192,13 +192,13 @@ void __fastcall SymCryptIntExtendedGcd(
         }
         else
         {
-          v46 = (__int64)a2;
+          v46 = a2;
           v48 = v55;
         }
         if ( v32 )
         {
           v49 = SymCryptIntFromDivisor((__int64)v29);
-          SymCryptIntCopyMixedSize(v46, v49);
+          SymCryptIntCopyMixedSize((__int64)v46, v49);
           v50 = SymCryptIntFromDivisor((__int64)v29);
           SymCryptIntToDivisor(v50, (__int64)v29, 1LL, 0LL, (__int64)v28, v30);
           SymCryptIntMulMixedSize(v48, (__int64)a1, v33, (__int64)v28, v30);

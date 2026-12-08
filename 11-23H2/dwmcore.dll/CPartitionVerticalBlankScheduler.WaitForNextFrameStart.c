@@ -57,7 +57,7 @@ void __fastcall CPartitionVerticalBlankScheduler::WaitForNextFrameStart(CPartiti
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 4) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_WFVB_Start,
       1LL,
       1u,
@@ -206,7 +206,7 @@ LABEL_25:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 4) != 0 )
   {
     McTemplateU0qq_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_WFVB_Stop,
       v4,
       v6 != 0 ? v3 : 0);

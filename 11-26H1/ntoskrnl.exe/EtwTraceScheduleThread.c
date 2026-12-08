@@ -27,7 +27,7 @@
  *     EtwTraceSiloKernelEvent
  */
 
-void __fastcall EtwTraceScheduleThread(__int64 a1, __int64 a2, __int64 *a3)
+void __fastcall EtwTraceScheduleThread(__int64 a1, struct _KPRCB *a2, __int64 *a3)
 {
   __int64 v3; // r10
   int v4; // r9d
@@ -54,7 +54,7 @@ void __fastcall EtwTraceScheduleThread(__int64 a1, __int64 a2, __int64 *a3)
   *(_WORD *)&v8[1] = 0;
   v5 = 1;
   v6[0] = *(_DWORD *)(a1 + 1296);
-  v6[1] = *(_DWORD *)(a2 + 36);
+  v6[1] = a2->Number;
   v9[1] = 12LL;
   v9[0] = v6;
   *(_WORD *)v8 = v4 != 0;

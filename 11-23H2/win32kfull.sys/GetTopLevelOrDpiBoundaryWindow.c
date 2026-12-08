@@ -15,6 +15,7 @@
 
 const struct tagWND *__fastcall GetTopLevelOrDpiBoundaryWindow(const struct tagWND *a1)
 {
+  const struct tagWND *v1; // rbp
   const struct tagWND **v2; // r15
   __int64 v3; // rcx
   __int64 v4; // rax
@@ -35,19 +36,20 @@ const struct tagWND *__fastcall GetTopLevelOrDpiBoundaryWindow(const struct tagW
   INT a[4]; // [rsp+30h] [rbp-38h] BYREF
   __int64 v21; // [rsp+70h] [rbp+8h]
 
-  if ( !*(_DWORD *)(*(_QWORD *)(SGDGetSessionState() + 32) + 8720LL) )
+  v1 = a1;
+  if ( !*(_DWORD *)(*(_QWORD *)(SGDGetSessionState(a1) + 32) + 8720LL) )
   {
-    return (const struct tagWND *)GetTopLevelWindow((__int64)a1);
+    return (const struct tagWND *)GetTopLevelWindow((__int64)v1);
   }
-  if ( a1 )
+  if ( v1 )
   {
     do
     {
-      v2 = (const struct tagWND **)((char *)a1 + 104);
-      v3 = *((_QWORD *)a1 + 13);
+      v2 = (const struct tagWND **)((char *)v1 + 104);
+      v3 = *((_QWORD *)v1 + 13);
       if ( v3 )
       {
-        v4 = *((_QWORD *)a1 + 3);
+        v4 = *((_QWORD *)v1 + 3);
         v5 = 0LL;
         if ( v4 )
         {
@@ -61,22 +63,22 @@ const struct tagWND *__fastcall GetTopLevelOrDpiBoundaryWindow(const struct tagW
         {
           break;
         }
-        v7 = *((_QWORD *)a1 + 3);
+        v7 = *((_QWORD *)v1 + 3);
         if ( (!v7 || (v8 = *(_QWORD *)(v7 + 8)) == 0 || v3 != *(_QWORD *)(v8 + 24))
-          && (((unsigned __int16)(*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) >> 8) ^ (unsigned __int16)(*(_DWORD *)(*(_QWORD *)(v3 + 40) + 288LL) >> 8)) & 0x1FF) != 0 )
+          && (((unsigned __int16)(*(_DWORD *)(*((_QWORD *)v1 + 5) + 288LL) >> 8) ^ (unsigned __int16)(*(_DWORD *)(*(_QWORD *)(v3 + 40) + 288LL) >> 8)) & 0x1FF) != 0 )
         {
-          WindowCoordinateSpaceDpi = GetWindowCoordinateSpaceDpi(a1);
+          WindowCoordinateSpaceDpi = GetWindowCoordinateSpaceDpi(v1);
           if ( WindowCoordinateSpaceDpi != (unsigned __int16)GetWindowCoordinateSpaceDpi(*v2) )
           {
             break;
           }
-          v11 = ValidateHmonitorNoRip(*(_QWORD *)(*((_QWORD *)a1 + 5) + 256LL));
+          v11 = ValidateHmonitorNoRip(*(_QWORD *)(*((_QWORD *)v1 + 5) + 256LL));
           v12 = v11;
           if ( v11 )
           {
             v13 = *(_QWORD *)(v11 + 40);
             v14 = *(_WORD *)(v13 + 60);
-            v15 = *(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) >> 8;
+            v15 = *(_DWORD *)(*((_QWORD *)v1 + 5) + 288LL) >> 8;
             *(_OWORD *)a = *(_OWORD *)(v13 + 28);
             v16 = v15 & 0x1FF;
             if ( v16 )
@@ -85,7 +87,7 @@ const struct tagWND *__fastcall GetTopLevelOrDpiBoundaryWindow(const struct tagW
               v18 = *(_QWORD *)a;
               LODWORD(v21) = EngMulDiv(a[0], v16, v17);
               HIDWORD(v21) = EngMulDiv(a[1], v16, v17);
-              ScaleDPIRect(a, (__m128i *)a, v16, v14, v21, v18);
+              ScaleDPIRect((RECT *)a, (__m128i *)a, v16, v14, v21, v18);
             }
             v19 = *(_QWORD *)(v12 + 40);
             if ( *(_DWORD *)(v19 + 28) != a[0] || *(_DWORD *)(v19 + 32) != a[1] )
@@ -95,9 +97,9 @@ const struct tagWND *__fastcall GetTopLevelOrDpiBoundaryWindow(const struct tagW
           }
         }
       }
-      a1 = *v2;
+      v1 = *v2;
     }
     while ( *v2 );
   }
-  return a1;
+  return v1;
 }

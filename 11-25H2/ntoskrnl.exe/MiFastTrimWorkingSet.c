@@ -38,7 +38,7 @@ char __fastcall MiFastTrimWorkingSet(__int64 a1, unsigned __int8 a2)
   int v18; // esi
   __int64 v19; // rcx
   bool v20; // zf
-  __int64 v21; // rdx
+  unsigned __int8 v21; // dl
   unsigned __int64 v22; // rbx
   __int64 v24; // [rsp+20h] [rbp-68h]
   unsigned __int64 v25; // [rsp+28h] [rbp-60h]
@@ -185,11 +185,11 @@ LABEL_16:
     {
       if ( (*(_DWORD *)a1 & 4) != 0 )
       {
-        LOBYTE(active) = MiLockWorkingSetShared(v2);
+        LOBYTE(active) = MiLockWorkingSetShared((_KPROCESS *)v2);
       }
       else
       {
-        LOBYTE(active) = MiLockWorkingSetExclusive(v2);
+        LOBYTE(active) = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)v2);
       }
       *(_DWORD *)(a1 + 4) &= ~1u;
     }
@@ -201,16 +201,16 @@ LABEL_16:
         LODWORD(active) = MiWorkingSetIsContended(v2, (*(_DWORD *)a1 & 4) == 0);
         if ( (_DWORD)active || *(_BYTE *)(a1 + 9) < 2u && (LODWORD(active) = KeShouldYieldProcessor(), (_DWORD)active) )
         {
-          v21 = *(unsigned __int8 *)(a1 + 9);
+          v21 = *(_BYTE *)(a1 + 9);
           if ( (*(_DWORD *)a1 & 4) != 0 )
           {
             MiUnlockWorkingSetShared(v2, v21);
-            LOBYTE(active) = MiLockWorkingSetShared(v2);
+            LOBYTE(active) = MiLockWorkingSetShared((_KPROCESS *)v2);
           }
           else
           {
-            MiUnlockWorkingSetExclusive(v2, v21);
-            LOBYTE(active) = MiLockWorkingSetExclusive(v2);
+            MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)v2, v21);
+            LOBYTE(active) = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)v2);
           }
         }
       }

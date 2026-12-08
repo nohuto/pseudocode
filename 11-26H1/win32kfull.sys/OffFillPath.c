@@ -12,7 +12,7 @@
 
 __int64 __fastcall OffFillPath(
         __int64 (__fastcall *a1)(SURFOBJ *, struct _PATHOBJ *, CLIPOBJ *, BRUSHOBJ *, POINTL *, MIX, FLONG),
-        int *a2,
+        struct _POINTL *a2,
         SURFOBJ *a3,
         struct _PATHOBJ *a4,
         CLIPOBJ *pco,
@@ -21,8 +21,8 @@ __int64 __fastcall OffFillPath(
         MIX a8,
         FLONG a9)
 {
-  int v9; // edi
-  int v11; // ebx
+  LONG y; // edi
+  LONG x; // ebx
   POINTL *pptlBrushOrg; // rsi
   FLONG flOptions; // r12d
   MIX mix; // r13d
@@ -33,17 +33,17 @@ __int64 __fastcall OffFillPath(
   SURFOBJ *pso; // [rsp+90h] [rbp+18h]
 
   pso = a3;
-  v9 = a2[1];
-  v11 = *a2;
-  PATHOBJ_vOffset(a4, *a2, v9);
-  CLIPOBJ_vOffset(pco, v11, v9);
+  y = a2->y;
+  x = a2->x;
+  PATHOBJ_vOffset(a4, a2->x, y);
+  CLIPOBJ_vOffset(pco, x, y);
   pptlBrushOrg = a7;
   v21 = 0LL;
   if ( a7 )
   {
-    LODWORD(v21) = v11 + a7->x;
+    LODWORD(v21) = x + a7->x;
     pptlBrushOrg = (POINTL *)&v21;
-    HIDWORD(v21) = v9 + a7->y;
+    HIDWORD(v21) = y + a7->y;
   }
   flOptions = a9;
   mix = a8;
@@ -52,8 +52,8 @@ __int64 __fastcall OffFillPath(
   {
     v16 = EngFillPath(pso, a4, pco, pbo, pptlBrushOrg, mix, flOptions);
   }
-  v17 = -v9;
-  v18 = -v11;
+  v17 = -y;
+  v18 = -x;
   PATHOBJ_vOffset(a4, v18, v17);
   CLIPOBJ_vOffset(pco, v18, v17);
   return v16;

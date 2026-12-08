@@ -36,7 +36,7 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
   __int64 v15; // rax
   NTSTATUS v16; // eax
   NTSTATUS v17; // ebx
-  __int128 v18; // [rsp+30h] [rbp-40h] BYREF
+  struct _IO_STATUS_BLOCK v18; // [rsp+30h] [rbp-40h] BYREF
   _KLOCK_QUEUE_HANDLE v19; // [rsp+40h] [rbp-30h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+58h] [rbp-18h] BYREF
   LARGE_INTEGER v21; // [rsp+B0h] [rbp+40h] BYREF
@@ -159,8 +159,8 @@ LABEL_4:
       return CcPurgeCacheSection(SectionObjectPointer, &FileOffset, 0, 0) == 0 ? 0xC0000435 : 0;
     }
     MmFlushSection((__int64 *)SectionObjectPointer, (unsigned __int64 *)&FileOffset.QuadPart, 1LL, 0LL, &v18, 0);
-    result = v18;
-    if ( (int)v18 >= 0 )
+    result = v18.Status;
+    if ( v18.Status >= 0 )
     {
       return CcPurgeCacheSection(SectionObjectPointer, &FileOffset, 0, 0) == 0 ? 0xC0000435 : 0;
     }

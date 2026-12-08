@@ -43,8 +43,8 @@ __int64 __fastcall NtGdiGetDIBitsInternal(
   int v26; // ecx
   unsigned int v27; // eax
   unsigned int v28; // ecx
-  int v29; // eax
-  int v30; // edx
+  signed int v29; // eax
+  unsigned int v30; // edx
   unsigned int v31; // eax
   bool v32; // zf
   unsigned int BitmapBitsSize; // r13d
@@ -353,7 +353,7 @@ LABEL_66:
           if ( *v9 < 0x28u || (v35 = v9[4], v35 != 1) && v35 != 2 || v9[5] )
           {
             BitmapBitsSize = a8;
-            if ( a8 || (BitmapBitsSize = GreGetBitmapBitsSize((__int64)v9)) != 0 )
+            if ( a8 || (BitmapBitsSize = GreGetBitmapBitsSize((struct tagBITMAPINFO *)v9)) != 0 )
             {
               inited = umptr_w<unsigned char>::init_probe((__int64)v59, v34, BitmapBitsSize, 4u);
               v52 = *(_QWORD *)inited;

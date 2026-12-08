@@ -16,6 +16,6 @@ void __fastcall CFilterCondition::~CFilterCondition(CFilterCondition *this)
   CDPA<IShellItem,CTContainer_PolicyUnOwned<IShellItem>>::DestroyCallback((struct _DPA **)this + 9);
   SysFreeString(*((BSTR *)this + 3));
   SysFreeString(*((BSTR *)this + 4));
-  SafeRelease<IViewSettings>((__int64 *)this + 8);
+  SafeRelease<IViewSettings>((IUnknown *)this + 8);
   CDPA_Base<VIEWSTATE_POSITION __unaligned,CTContainer_PolicyUnOwned<VIEWSTATE_POSITION __unaligned>>::~CDPA_Base<VIEWSTATE_POSITION __unaligned,CTContainer_PolicyUnOwned<VIEWSTATE_POSITION __unaligned>>((struct _DPA **)this + 9);
 }

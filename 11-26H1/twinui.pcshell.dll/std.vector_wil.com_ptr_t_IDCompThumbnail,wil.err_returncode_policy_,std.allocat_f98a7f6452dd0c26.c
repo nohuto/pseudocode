@@ -11,7 +11,7 @@ char *__fastcall std::vector<wil::com_ptr_t<IDCompThumbnail,wil::err_returncode_
         __int64 a1,
         __int64 *a2)
 {
-  __int64 v3; // rcx
+  char *v3; // rcx
 
   if ( *(_QWORD *)(a1 + 8) == *(_QWORD *)(a1 + 16) )
   {
@@ -22,8 +22,8 @@ char *__fastcall std::vector<wil::com_ptr_t<IDCompThumbnail,wil::err_returncode_
   }
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     *(_QWORD **)(a1 + 8),
-    *a2);
-  v3 = *(_QWORD *)(a1 + 8);
+    (struct IInspectable *)*a2);
+  v3 = *(char **)(a1 + 8);
   *(_QWORD *)(a1 + 8) = v3 + 8;
-  return (char *)v3;
+  return v3;
 }

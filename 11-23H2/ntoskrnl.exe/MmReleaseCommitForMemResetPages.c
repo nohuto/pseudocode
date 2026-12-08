@@ -20,7 +20,7 @@
 
 __int64 __fastcall MmReleaseCommitForMemResetPages(_KPROCESS *BugCheckParameter1, int a2)
 {
-  __int64 v3; // rsi
+  _MMSUPPORT_FULL *v3; // rsi
   unsigned int v5; // edi
   _QWORD *SharedVm; // r13
   int v7; // r15d
@@ -40,17 +40,17 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(_KPROCESS *BugCheckParameter1
 
   Object = 393216LL;
   v19[1] = v19;
-  v3 = (__int64)&BugCheckParameter1[1].ActiveProcessors.StaticBitmap[26];
+  v3 = (_MMSUPPORT_FULL *)&BugCheckParameter1[1].ActiveProcessors.StaticBitmap[26];
   v19[0] = v19;
   memset(v21, 0, sizeof(v21));
   v5 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  SharedVm = MiGetSharedVm((__int64)&BugCheckParameter1[1].ActiveProcessors.StaticBitmap[26]);
-  if ( (*(_BYTE *)(v3 + 187) & 0x60) == 0x40 )
+  SharedVm = MiGetSharedVm((_MMSUPPORT_FULL *)&BugCheckParameter1[1].ActiveProcessors.StaticBitmap[26]);
+  if ( (v3->Instance.Flags.u2 & 0x60) == 0x40 )
   {
     KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
-    v7 = MiPrepareAttachThread((__int64)BugCheckParameter1, v3);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    v7 = MiPrepareAttachThread((__int64)BugCheckParameter1, (__int64)v3);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -78,7 +78,7 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(_KPROCESS *BugCheckParameter1
       v14 = (LONG *)MiGetSharedVm(v3);
       v15 = ExAcquireSpinLockExclusive(v14);
       v14[1] = 0;
-      if ( (*(_BYTE *)(v3 + 187) & 0x60) == 0x40 )
+      if ( (v3->Instance.Flags.u2 & 0x60) == 0x40 )
       {
         v16 = SharedVm[4];
         if ( !*(_QWORD *)(v16 + 40) )
@@ -88,7 +88,7 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(_KPROCESS *BugCheckParameter1
           MiUnlockWorkingSetExclusive(v3, v15);
           KeRetryOutswapProcess(&BugCheckParameter1->Header.Lock);
           KeForceDetachProcess((__int64 *)v21, 0);
-          MiAttachThreadDone(v3);
+          MiAttachThreadDone((__int64)v3);
           KeWaitForSingleObject(&Object, WrKernel, 0, 0, 0LL);
           return v5;
         }
@@ -103,7 +103,7 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(_KPROCESS *BugCheckParameter1
         MiUnlockWorkingSetExclusive(v3, v15);
       }
       KeForceDetachProcess((__int64 *)v21, 0);
-      MiAttachThreadDone(v3);
+      MiAttachThreadDone((__int64)v3);
     }
     else
     {

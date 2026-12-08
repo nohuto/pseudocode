@@ -22,7 +22,7 @@ __int64 __fastcall PopManageTransitionRecordRequest(char a1, __int64 a2, unsigne
   PEPROCESS v13; // r14
   PETHREAD *v14; // rbp
   PEPROCESS v15; // rcx
-  _QWORD *v16; // rax
+  __int64 v16; // rax
   PETHREAD *v17; // rcx
   int v18; // edx
   PETHREAD Thread; // [rsp+30h] [rbp-48h] BYREF
@@ -83,14 +83,14 @@ __int64 __fastcall PopManageTransitionRecordRequest(char a1, __int64 a2, unsigne
     {
       return (unsigned int)-1073741811;
     }
-    v16 = (_QWORD *)(a2 + 16);
+    v16 = a2 + 16;
     v13 = *(PEPROCESS *)(a2 + 16);
     v17 = (PETHREAD *)(a2 + 24);
     v18 = *(_DWORD *)(a2 + 40);
     CurrentThread = *v17;
-    if ( v18 == 1 || (v10 = v16, v14 = v17, v18 == 2) )
+    if ( v18 == 1 || (v10 = (_QWORD *)v16, v14 = v17, v18 == 2) )
     {
-      v10 = v16;
+      v10 = (_QWORD *)v16;
       v14 = v17;
       if ( *(_QWORD *)(a2 + 48) )
       {

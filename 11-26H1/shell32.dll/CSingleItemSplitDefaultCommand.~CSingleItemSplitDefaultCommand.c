@@ -13,6 +13,6 @@ void __fastcall CSingleItemSplitDefaultCommand::~CSingleItemSplitDefaultCommand(
   *(_QWORD *)this = &CSingleItemSplitDefaultCommand::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 2) = &CSingleItemSplitDefaultCommand::`vftable'{for `IUICommand2'};
   (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 7) + 16LL))(*((_QWORD *)this + 7));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
   CSimpleUICommand::~CSimpleUICommand(this);
 }

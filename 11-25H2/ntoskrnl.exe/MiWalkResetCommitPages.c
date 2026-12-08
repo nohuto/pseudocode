@@ -21,7 +21,7 @@ __int64 __fastcall MiWalkResetCommitPages(__int64 a1)
   _KPROCESS *v10; // [rsp+40h] [rbp-49h]
   unsigned __int64 v11; // [rsp+48h] [rbp-41h]
   __int64 v12; // [rsp+50h] [rbp-39h]
-  void *v13; // [rsp+C8h] [rbp+3Fh]
+  __int64 (__fastcall *v13)(__int64, _QWORD *, int); // [rsp+C8h] [rbp+3Fh]
   __int64 *v14; // [rsp+D8h] [rbp+4Fh]
   __int64 v15; // [rsp+F0h] [rbp+67h] BYREF
 
@@ -32,14 +32,14 @@ __int64 __fastcall MiWalkResetCommitPages(__int64 a1)
   Process = KeGetCurrentThread()->ApcState.Process;
   v14 = &v15;
   Process = (_KPROCESS *)((char *)Process + 1024);
-  v13 = &MiWalkResetCommitPte;
+  v13 = MiWalkResetCommitPte;
   v5 = *(unsigned int *)(a1 + 24) | v3;
   v8[0] = 7;
   v6 = ((*(unsigned int *)(a1 + 28) | (unsigned __int64)(v2 << 32)) << 12) | 0xFFF;
   v11 = v5 << 12;
   v12 = v6;
   v10 = Process;
-  v9 = MiLockWorkingSetShared((__int64)Process);
+  v9 = MiLockWorkingSetShared(Process);
   MiWalkPageTables((__int64)v8);
   MiUnlockWorkingSetShared((__int64)Process, v9);
   return v15;

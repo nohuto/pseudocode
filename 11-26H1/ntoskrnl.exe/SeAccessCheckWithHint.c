@@ -44,22 +44,22 @@
 char __fastcall SeAccessCheckWithHint(
         __int64 a1,
         int a2,
-        __int64 a3,
+        struct _SECURITY_SUBJECT_CONTEXT *a3,
         char a4,
         int a5,
         unsigned int a6,
         LUID **a7,
-        _DWORD *a8,
+        PGENERIC_MAPPING a8,
         char a9,
         unsigned int *a10,
         int *a11)
 {
-  __int64 v14; // rcx
+  LUID **v14; // rcx
   char v15; // r13
-  unsigned int v16; // eax
+  ACCESS_MASK v16; // eax
   unsigned int v18; // r14d
   int v19; // eax
-  void *v20; // rax
+  PACCESS_TOKEN ClientToken; // rax
   int v21; // eax
   char v22; // r15
   _DWORD *v23; // rdx
@@ -83,8 +83,8 @@ char __fastcall SeAccessCheckWithHint(
   int v41; // r13d
   unsigned int v42; // r13d
   unsigned int v43; // eax
-  __int64 v44; // r9
-  __int64 v45; // r8
+  PACCESS_TOKEN v44; // r9
+  PACCESS_TOKEN PrimaryToken; // r8
   char v46; // al
   void *v47; // r11
   int v48; // eax
@@ -154,7 +154,7 @@ char __fastcall SeAccessCheckWithHint(
   int v112; // [rsp+120h] [rbp+0h] BYREF
   int v113; // [rsp+124h] [rbp+4h]
   LUID **v114; // [rsp+128h] [rbp+8h]
-  _DWORD *v115; // [rsp+130h] [rbp+10h]
+  _DWORD *p_GenericRead; // [rsp+130h] [rbp+10h]
   __int128 v116; // [rsp+138h] [rbp+18h] BYREF
   _OWORD SecurityDescriptor[2]; // [rsp+148h] [rbp+28h] BYREF
   __int64 v118; // [rsp+168h] [rbp+48h]
@@ -166,14 +166,14 @@ char __fastcall SeAccessCheckWithHint(
   v109 = 0;
   v89 = 0;
   v95 = a1;
-  v14 = (__int64)a7;
+  v14 = a7;
   v94 = a2;
   v15 = a2;
   *a10 = 0;
   HIDWORD(v102) = 0;
   *a11 = -1073741790;
   v114 = a7;
-  v115 = a8;
+  p_GenericRead = &a8->GenericRead;
   v86 = 0;
   P = 0LL;
   v99 = 0;
@@ -196,7 +196,7 @@ char __fastcall SeAccessCheckWithHint(
     v16 = a5;
     if ( (a5 & 0x2000000) != 0 )
     {
-      v16 = a8[3] | a5 & 0xFDFFFFFF;
+      v16 = a8->GenericAll | a5 & 0xFDFFFFFF;
     }
     *a10 = a6 | v16;
     *a11 = 0;
@@ -208,7 +208,7 @@ LABEL_190:
     *a11 = -1073741790;
     return 0;
   }
-  if ( *(_QWORD *)a3 && *(int *)(a3 + 8) < 2 )
+  if ( a3->ClientToken && a3->ImpersonationLevel < SecurityImpersonation )
   {
     *a11 = -1073741659;
     return 0;
@@ -230,9 +230,9 @@ LABEL_190:
   }
   if ( !a4 )
   {
-    SeLockSubjectContext((PSECURITY_SUBJECT_CONTEXT)a3);
+    SeLockSubjectContext(a3);
   }
-  v19 = SepTrustLevelCheck(v14, a1, (struct _SECURITY_SUBJECT_CONTEXT *)a3, 0LL, 0LL, 0, &v104);
+  v19 = SepTrustLevelCheck((__int64)v14, a1, a3, 0LL, 0LL, 0, &v104);
   *a11 = v19;
   if ( v19 < 0 )
   {
@@ -244,22 +244,22 @@ LABEL_190:
     *a11 = -1073741790;
     if ( (v15 & 8) == 0 )
     {
-      TokenTrustLevel = SepLocateTokenTrustLevel((__int64 *)a3);
+      TokenTrustLevel = SepLocateTokenTrustLevel(a3);
       SeLogAccessFailure(v84, 0LL, 0LL, (ULONGLONG)TokenTrustLevel, v95, a6 | a5, 0);
     }
     goto LABEL_188;
   }
   *a11 = 0;
-  v20 = *(void **)a3;
-  Object = v20;
-  if ( !v20 )
+  ClientToken = a3->ClientToken;
+  Object = ClientToken;
+  if ( !ClientToken )
   {
-    v20 = *(void **)(a3 + 16);
-    Object = v20;
+    ClientToken = a3->PrimaryToken;
+    Object = ClientToken;
   }
   if ( (v94 & 4) == 0 )
   {
-    v21 = SepFilterCheck(v95, &P, (volatile signed __int32 *)v20, 0, (__int64)&v102);
+    v21 = SepFilterCheck(v95, &P, (volatile signed __int32 *)ClientToken, 0, (__int64)&v102);
     *a11 = v21;
     if ( v21 < 0 )
     {
@@ -312,7 +312,7 @@ LABEL_34:
   LOBYTE(v96) = 0;
   if ( !v25 )
   {
-    v27 = SepMandatoryIntegrityCheck(v115, v95, v24, (__int64)Object, 0, (__int64)&v116);
+    v27 = SepMandatoryIntegrityCheck(p_GenericRead, v95, v24, (__int64)Object, 0, (__int64)&v116);
     *a11 = v27;
     if ( v27 < 0 )
     {
@@ -330,7 +330,7 @@ LABEL_34:
 LABEL_188:
       if ( !a4 )
       {
-        SeUnlockSubjectContext((PSECURITY_SUBJECT_CONTEXT)a3);
+        SeUnlockSubjectContext(a3);
       }
       return 0;
     }
@@ -349,13 +349,13 @@ LABEL_50:
   v31 = 0;
   if ( IsEnabledDeviceUsageNoInline )
   {
-    v32 = SepMandatoryAccessCheck(v95, (struct _SECURITY_SUBJECT_CONTEXT *)a3, 0LL, a4 == 0, a5, (int *)&v89);
+    v32 = SepMandatoryAccessCheck(v95, a3, 0LL, a4 == 0, a5, (int *)&v89);
     v31 = 0;
     if ( v32 < 0 || (v109 = v89, (a5 & v89 & 0xFDFFFFFF) != 0) )
     {
       if ( !a4 )
       {
-        SeUnlockSubjectContext((PSECURITY_SUBJECT_CONTEXT)a3);
+        SeUnlockSubjectContext(a3);
       }
       *a10 = 0;
       *a11 = -1073741376;
@@ -395,7 +395,7 @@ LABEL_70:
     {
       goto LABEL_70;
     }
-    ScopedPolicySid = (void *)SepGetScopedPolicySid((__int64)v37);
+    ScopedPolicySid = (void *)SepGetScopedPolicySid(v37);
     if ( !ScopedPolicySid )
     {
       v34 = v95;
@@ -482,7 +482,7 @@ LABEL_105:
 LABEL_113:
       if ( !a4 )
       {
-        SeUnlockSubjectContext((PSECURITY_SUBJECT_CONTEXT)a3);
+        SeUnlockSubjectContext(a3);
       }
       *a10 = v42;
       *a11 = 0;
@@ -523,19 +523,19 @@ LABEL_104:
 LABEL_75:
   v43 = v89;
 LABEL_76:
-  v44 = *(_QWORD *)a3;
-  v45 = *(_QWORD *)(a3 + 16);
+  v44 = a3->ClientToken;
+  PrimaryToken = a3->PrimaryToken;
   LODWORD(v119[0]) = v43;
   memset((char *)v119 + 4, 0, 24);
   v46 = SepAccessCheck(
           v95,
           0LL,
-          v45,
-          v44,
+          (__int64)PrimaryToken,
+          (__int64)v44,
           v18,
           0LL,
           0,
-          v115,
+          p_GenericRead,
           v42,
           a9,
           a10,
@@ -613,7 +613,7 @@ LABEL_165:
       if ( (v91 || v92 || !HIDWORD(v119[0]) && (*v98 & 0x4000) != 0 && (*a11 < 0 || BYTE7(v119[1]))) && !v110 )
       {
         v80 = *a11 >= 0;
-        v81 = SepLocateTokenTrustLevel((__int64 *)a3);
+        v81 = SepLocateTokenTrustLevel(a3);
         SeLogAccessFailure((char *)Object, 0LL, 0LL, (ULONGLONG)v81, v95, v82, v80);
         LOBYTE(v47) = 0;
       }
@@ -629,7 +629,7 @@ LABEL_165:
     }
     if ( !a4 )
     {
-      SeUnlockSubjectContext((PSECURITY_SUBJECT_CONTEXT)a3);
+      SeUnlockSubjectContext(a3);
     }
     SepFreeResourceInfo((char *)P);
     if ( !v93 || !v86 )
@@ -654,7 +654,7 @@ LABEL_165:
     v52 = P;
     if ( !P )
     {
-      v53 = AuthzBasepInitializeResourceClaimsFromSacl((__int64)v111, &P);
+      v53 = AuthzBasepInitializeResourceClaimsFromSacl(v111, &P);
       v47 = 0LL;
       v52 = P;
       v54 = (unsigned __int8)v94;
@@ -735,12 +735,12 @@ LABEL_128:
     v74 = SepAccessCheck(
             (__int64)SecurityDescriptor,
             0LL,
-            *(_QWORD *)(a3 + 16),
-            *(_QWORD *)a3,
+            (__int64)a3->PrimaryToken,
+            (__int64)a3->ClientToken,
             v73,
             0LL,
             0,
-            v115,
+            p_GenericRead,
             v72,
             a9,
             &v103,
@@ -824,7 +824,7 @@ LABEL_141:
 LABEL_143:
   if ( !a4 )
   {
-    SeUnlockSubjectContext((PSECURITY_SUBJECT_CONTEXT)a3);
+    SeUnlockSubjectContext(a3);
   }
   SepRmDereferenceCap((__int64)v105);
   v76 = (int)v100;

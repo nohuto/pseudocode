@@ -124,7 +124,7 @@ LABEL_6:
         {
           PspEnumJobsAndProcessesInJobHierarchy(
             (_QWORD *)v7,
-            (__int64 (__fastcall *)(__int64, __int64))PspSetCpuRateControlJobPreCallback,
+            PspSetCpuRateControlJobPreCallback,
             (unsigned int (__fastcall *)(__int64, __int64))PspSetCpuRateControlJobPostCallback,
             0LL,
             0LL,
@@ -132,7 +132,7 @@ LABEL_6:
         }
         PspEnumJobsAndProcessesInJobHierarchy(
           (_QWORD *)v7,
-          (__int64 (__fastcall *)(__int64, __int64))PspSetCpuRateControlJobPreCallback,
+          PspSetCpuRateControlJobPreCallback,
           (unsigned int (__fastcall *)(__int64, __int64))PspSetCpuRateControlJobPostCallback,
           0LL,
           *(_QWORD *)(v7 + 1224),

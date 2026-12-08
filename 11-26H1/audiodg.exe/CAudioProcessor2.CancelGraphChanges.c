@@ -29,7 +29,7 @@ __int64 __fastcall CAudioProcessor2::CancelGraphChanges(CAudioProcessor2 *this, 
   PVOID *v7; // r14
   __int64 v8; // rax
   __int64 ***v9; // r12
-  LPCRITICAL_SECTION v10; // r13
+  _RTL_CRITICAL_SECTION *v10; // r13
   _BYTE *v11; // r15
   __int64 v12; // rcx
   _QWORD *v13; // rax
@@ -86,7 +86,7 @@ __int64 __fastcall CAudioProcessor2::CancelGraphChanges(CAudioProcessor2 *this, 
           try
           {
             v6 = 0;
-            v10 = (LPCRITICAL_SECTION)((char *)v5 + 184);
+            v10 = (_RTL_CRITICAL_SECTION *)((char *)v5 + 184);
             lpCriticalSection = (LPCRITICAL_SECTION)((char *)v5 + 184);
             ATL::CAtlList<CAPONode *,CAPONodeTraits>::AddHeadList(v9, (__int64)v5 + 184);
           }
@@ -120,7 +120,7 @@ __int64 __fastcall CAudioProcessor2::CancelGraphChanges(CAudioProcessor2 *this, 
         {
           v31 = (char *)v5 + 785;
           *((_BYTE *)v5 + 785) = 1;
-          ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)v10);
+          ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll(v10);
           v25 = 0LL;
           (*(void (__fastcall **)(_QWORD, LPCRITICAL_SECTION *, _QWORD **, _QWORD))(**((_QWORD **)v5 + 100) + 24LL))(
             *((_QWORD *)v5 + 100),

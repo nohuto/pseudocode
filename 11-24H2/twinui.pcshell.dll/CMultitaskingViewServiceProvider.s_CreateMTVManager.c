@@ -77,7 +77,7 @@ __int64 __fastcall CMultitaskingViewServiceProvider::s_CreateMTVManager(
   if ( v2 >= 0 )
   {
     v51[0] = 0LL;
-    v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)v51);
+    v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)v51);
     v6 = CMarshaledInterface::_Unmarshal(
            (struct CMultitaskingViewServiceProvider::INIT_THREAD_DATA *)((char *)this + 8),
            &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,

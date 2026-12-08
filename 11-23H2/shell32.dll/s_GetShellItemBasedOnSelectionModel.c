@@ -20,14 +20,15 @@ __int64 __fastcall s_GetShellItemBasedOnSelectionModel(
         struct IShellItemArray *a1,
         struct IUnknown *a2,
         int a3,
-        _QWORD *a4)
+        _QWORD *a4,
+        __int64 a5)
 {
   int EstimatedCount; // ebx
   void *ppvOut; // [rsp+20h] [rbp-20h] BYREF
-  struct IUnknown *v11; // [rsp+28h] [rbp-18h] BYREF
+  struct IUnknown *v12; // [rsp+28h] [rbp-18h] BYREF
 
   EstimatedCount = -2147467259;
-  v11 = 0LL;
+  v12 = 0LL;
   *a4 = 0LL;
   if ( a1 )
   {
@@ -40,12 +41,12 @@ __int64 __fastcall s_GetShellItemBasedOnSelectionModel(
         EstimatedCount = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, struct IUnknown **))a1->lpVtbl->GetItemAt)(
                            a1,
                            0LL,
-                           &v11);
+                           &v12);
         if ( EstimatedCount >= 0 )
         {
-          if ( a3 != 7 && !IsLibrary((struct IShellItem *)v11) )
+          if ( a3 != 7 && !IsLibrary((struct IShellItem *)v12) )
           {
-            ATL::AtlComPtrAssign(&v11, 0LL);
+            ATL::AtlComPtrAssign(&v12, 0LL);
             EstimatedCount = -2147467259;
           }
           if ( EstimatedCount >= 0 )
@@ -69,8 +70,8 @@ __int64 __fastcall s_GetShellItemBasedOnSelectionModel(
       EstimatedCount = (*(__int64 (__fastcall **)(void *, GUID *, struct IUnknown **))(*(_QWORD *)ppvOut + 40LL))(
                          ppvOut,
                          &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
-                         &v11);
-      if ( EstimatedCount >= 0 && !IsLibrary((struct IShellItem *)v11) )
+                         &v12);
+      if ( EstimatedCount >= 0 && !IsLibrary((struct IShellItem *)v12) )
       {
         EstimatedCount = -2147467259;
       }
@@ -80,11 +81,11 @@ __int64 __fastcall s_GetShellItemBasedOnSelectionModel(
   if ( EstimatedCount >= 0 )
   {
 LABEL_18:
-    ((void (__fastcall *)(struct IUnknown *, GUID *, _QWORD *))v11->lpVtbl->QueryInterface)(
-      v11,
+    ((void (__fastcall *)(struct IUnknown *, GUID *, _QWORD *))v12->lpVtbl->QueryInterface)(
+      v12,
       &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
       a4);
   }
-  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v11);
+  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v12);
   return (unsigned int)EstimatedCount;
 }

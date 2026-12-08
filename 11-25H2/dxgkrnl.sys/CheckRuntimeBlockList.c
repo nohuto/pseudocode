@@ -70,7 +70,7 @@ __int64 __fastcall CheckRuntimeBlockList(
     v10 = &v13;
     do
     {
-      DxgkFreeUnicodeString((__int64)v10++);
+      DxgkFreeUnicodeString(v10++);
       --v7;
     }
     while ( v7 );

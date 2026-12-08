@@ -9,7 +9,7 @@
  *     GetPropertyFromLeafCondition
  */
 
-__int64 __fastcall GetPropertyFromFilterCondition(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall GetPropertyFromFilterCondition(__int64 a1, __int64 a2, PROPVARIANT *a3)
 {
   int PropertyFromLeafCondition; // ebx
   DWORD pid; // r14d
@@ -31,8 +31,8 @@ __int64 __fastcall GetPropertyFromFilterCondition(__int64 a1, __int64 a2, __int6
 
   if ( a3 )
   {
-    *(_OWORD *)a3 = 0LL;
-    *(_QWORD *)(a3 + 16) = 0LL;
+    *(_OWORD *)&a3->vt = 0LL;
+    a3->bstrblobVal.pData = 0LL;
   }
   PropertyFromLeafCondition = (*(__int64 (__fastcall **)(__int64, struct ICondition **))(*(_QWORD *)a1 + 88LL))(
                                 a1,
@@ -67,7 +67,7 @@ __int64 __fastcall GetPropertyFromFilterCondition(__int64 a1, __int64 a2, __int6
             {
               break;
             }
-            PropertyFromLeafCondition = GetPropertyFromLeafCondition((struct ICondition *)v14, &v19, (__int64)&pvar);
+            PropertyFromLeafCondition = GetPropertyFromLeafCondition((struct ICondition *)v14, &v19, &pvar);
             if ( PropertyFromLeafCondition >= 0 )
             {
               if ( pid )
@@ -126,9 +126,9 @@ LABEL_30:
             if ( PropertyFromLeafCondition >= 0 && a3 )
             {
               pData = v17.bstrblobVal.pData;
-              *(_OWORD *)a3 = *(_OWORD *)&v17.vt;
+              *(_OWORD *)&a3->vt = *(_OWORD *)&v17.vt;
               v17.bstrblobVal.pData = 0LL;
-              *(_QWORD *)(a3 + 16) = pData;
+              a3->bstrblobVal.pData = pData;
               *(_OWORD *)&v17.vt = 0LL;
             }
           }

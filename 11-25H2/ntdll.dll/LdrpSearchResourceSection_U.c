@@ -40,10 +40,10 @@ void __fastcall LdrpSearchResourceSection_U(PVOID BaseOfImage, __int64 a2, unsig
   __int64 *v6; // r13
   unsigned __int64 v7; // r12
   __int64 v8; // rbx
-  int v9; // ecx
+  unsigned int v9; // ecx
   char v10; // di
   unsigned __int16 v11; // si
-  unsigned __int64 v12; // rcx
+  const wchar_t *v12; // rcx
   _DWORD *v13; // rax
   unsigned __int64 v14; // rdi
   int v15; // eax
@@ -63,8 +63,8 @@ void __fastcall LdrpSearchResourceSection_U(PVOID BaseOfImage, __int64 a2, unsig
   PIMAGE_NT_HEADERS v29; // r9
   int CurrentLocale_low; // esi
   int v31; // r14d
-  int v32; // eax
-  int v33; // ecx
+  unsigned int v32; // eax
+  unsigned int v33; // ecx
   int v34; // r9d
   __int64 v35; // r12
   unsigned int v36; // eax
@@ -132,8 +132,8 @@ void __fastcall LdrpSearchResourceSection_U(PVOID BaseOfImage, __int64 a2, unsig
   const wchar_t **v98; // r14
   unsigned int v99; // ebx
   unsigned int **v100; // rsi
-  signed int v101; // eax
-  signed int v102; // r8d
+  ULONG v101; // eax
+  ULONG v102; // r8d
   int v103; // r9d
   int v104; // eax
   __int64 v105; // r9
@@ -154,7 +154,7 @@ void __fastcall LdrpSearchResourceSection_U(PVOID BaseOfImage, __int64 a2, unsig
   unsigned __int16 v120; // [rsp+90h] [rbp-178h]
   int v121; // [rsp+98h] [rbp-170h]
   __int64 v122; // [rsp+A0h] [rbp-168h]
-  int v123; // [rsp+A8h] [rbp-160h]
+  unsigned int v123; // [rsp+A8h] [rbp-160h]
   const wchar_t **v124; // [rsp+B0h] [rbp-158h]
   DWORD v125; // [rsp+B8h] [rbp-150h] BYREF
   PIMAGE_NT_HEADERS OutHeaders; // [rsp+C0h] [rbp-148h] BYREF
@@ -188,9 +188,7 @@ void __fastcall LdrpSearchResourceSection_U(PVOID BaseOfImage, __int64 a2, unsig
   const wchar_t *v154; // [rsp+198h] [rbp-70h]
   const wchar_t *v155; // [rsp+1A0h] [rbp-68h]
   __int64 v156; // [rsp+1A8h] [rbp-60h]
-  const wchar_t *v157; // [rsp+1B0h] [rbp-58h]
-  __int64 v158; // [rsp+1B8h] [rbp-50h]
-  __int64 v159; // [rsp+1C0h] [rbp-48h]
+  _QWORD v157[3]; // [rsp+1B0h] [rbp-58h] BYREF
 
   v5 = a4;
   v109 = a4;
@@ -225,7 +223,7 @@ void __fastcall LdrpSearchResourceSection_U(PVOID BaseOfImage, __int64 a2, unsig
   v115 = v9;
   v123 = v9;
   v10 = ~(_BYTE)a4;
-  if ( (~(_BYTE)a4 & 0x10) == 0 || (unsigned int)(v9 - 1) > 2 )
+  if ( (~(_BYTE)a4 & 0x10) == 0 || v9 - 1 > 2 )
   {
     goto LABEL_23;
   }
@@ -238,9 +236,9 @@ void __fastcall LdrpSearchResourceSection_U(PVOID BaseOfImage, __int64 a2, unsig
     v11 = 0;
   }
   v112 = v11;
-  v12 = *(_QWORD *)a2;
+  v12 = *(const wchar_t **)a2;
   if ( (((*(_QWORD *)a2 - 16LL) & 0xFFFFFFFFFFFFFFF7uLL) == 0
-     || (v12 & 0xFFFFFFFFFFFF0000uLL) != 0 && !wcsicmp((const wchar_t *)v12, L"MUI"))
+     || ((unsigned __int64)v12 & 0xFFFFFFFFFFFF0000uLL) != 0 && !wcsicmp(v12, L"MUI"))
     && (v10 & 8) != 0
     && (v11 & 0xF3FF) == 0
     && v11 != 3072 )
@@ -263,10 +261,10 @@ void __fastcall LdrpSearchResourceSection_U(PVOID BaseOfImage, __int64 a2, unsig
   }
   if ( !v13 )
   {
-    v157 = L"MUI";
-    v158 = 1LL;
-    v159 = 0LL;
-    v104 = LdrpSearchResourceSection_U((PVOID)v7, (__int64)&v128);
+    v157[0] = L"MUI";
+    v157[1] = 1LL;
+    v157[2] = 0LL;
+    LdrpSearchResourceSection_U((PVOID)v7, (__int64)v157, 3u, 0x2000030u, (__int64)&v128);
     v129 = v104;
     if ( v104 < 0 )
     {

@@ -63,11 +63,11 @@ __int64 __fastcall NtfsCheckpointForVolumeSnapshot(__int64 a1, _DWORD *a2)
   {
     return 0LL;
   }
-  NtfsAcquireCheckpointSynchronization(a1, v5, 82LL);
-  NtfsAcquireExclusiveVcb(a1, v5, 1);
+  NtfsAcquireCheckpointSynchronization(a1, v5, 82);
+  NtfsAcquireExclusiveVcb((GUID *)a1, v5, 1);
   if ( NtfsIsVcbAvailableForThisRequest(a1, v5) )
   {
-    NtfsFlushVolume(a1);
+    NtfsFlushVolume((unsigned int *)a1, v5, 5u);
     Priority = KeSetPriorityThread(KeGetCurrentThread(), 16);
     v25 = Priority != 16;
     NtfsAcquireAllFiles(a1, v5, 63);
@@ -92,7 +92,7 @@ __int64 __fastcall NtfsCheckpointForVolumeSnapshot(__int64 a1, _DWORD *a2)
     }
     SetFlagInterlocked((unsigned int *)(v5 + 4), 0x200u);
     *(_DWORD *)(a1 + 392) = 10;
-    NtfsCheckpointVolume((PVOID)a1, 0, 0, *(_QWORD *)(v5 + 824));
+    NtfsCheckpointVolume((unsigned int *)a1, v5, 1, 1, 0, 0, *(_QWORD *)(v5 + 824));
     NtfsCommitCurrentTransaction(a1);
     TxfSeekFirstRM(v5, v20);
     while ( 1 )
@@ -117,7 +117,7 @@ __int64 __fastcall NtfsCheckpointForVolumeSnapshot(__int64 a1, _DWORD *a2)
     if ( v3 >= 0 )
     {
       *(_DWORD *)(a1 + 392) = 10;
-      NtfsCheckpointVolume((PVOID)a1, 0, 4, *(_QWORD *)(v5 + 824));
+      NtfsCheckpointVolume((unsigned int *)a1, v5, 1, 1, 0, 4, *(_QWORD *)(v5 + 824));
       NtfsCommitCurrentTransaction(a1);
     }
     ClearFlagInterlocked((unsigned int *)(v5 + 4), 512);

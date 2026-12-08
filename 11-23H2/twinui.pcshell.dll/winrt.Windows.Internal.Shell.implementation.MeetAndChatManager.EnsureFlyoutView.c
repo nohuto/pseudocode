@@ -46,7 +46,7 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatM
   __int64 *ApplicationFlyoutView; // rax
   __int64 v14; // rax
   std::_Ref_count_base *v15; // rdi
-  __int64 v17; // [rsp+30h] [rbp-50h] BYREF
+  RTL_SRWLOCK v17; // [rsp+30h] [rbp-50h] BYREF
   Utils::ProtocolLauncher *v18; // [rsp+38h] [rbp-48h] BYREF
   void *v19; // [rsp+40h] [rbp-40h] BYREF
   void *v20; // [rsp+48h] [rbp-38h] BYREF
@@ -115,7 +115,7 @@ LABEL_9:
     }
     else
     {
-      v11 = winrt::immersive_shell_component::get_site<IUnknown>((RTL_SRWLOCK *)(a1 + 16), &v17);
+      v11 = winrt::immersive_shell_component::get_site<IUnknown>((RTL_SRWLOCK *)(a1 + 16), (__int64 *)&v17);
       FallbackFlyoutView = MakeFallbackFlyoutView((IUnknown *)&v19, (IUnknown *)*v11);
       std::unique_ptr<FlyoutView>::operator=<std::default_delete<FlyoutView>,0>(
         &v20,
@@ -124,7 +124,7 @@ LABEL_9:
       {
         operator delete(v19);
       }
-      if ( v17 )
+      if ( v17.Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v17);
       }
@@ -149,10 +149,10 @@ LABEL_9:
     v15 = v22[0];
     if ( v22[0] )
     {
-      LODWORD(v17) = (*(__int64 (__fastcall **)(std::_Ref_count_base *))(*(_QWORD *)v22[0] + 24LL))(v22[0]);
+      LODWORD(v17.Ptr) = (*(__int64 (__fastcall **)(std::_Ref_count_base *))(*(_QWORD *)v22[0] + 24LL))(v22[0]);
       MeetAndChatTelemetry::PreviousViewThrownOut<unsigned int>((int *)&v17);
-      (*(void (__fastcall **)(std::_Ref_count_base *, __int64 *, _QWORD))(*(_QWORD *)v15 + 16LL))(v15, &v17, 0LL);
-      if ( v17 )
+      (*(void (__fastcall **)(std::_Ref_count_base *, RTL_SRWLOCK *, _QWORD))(*(_QWORD *)v15 + 16LL))(v15, &v17, 0LL);
+      if ( v17.Ptr )
       {
         winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v17);
       }

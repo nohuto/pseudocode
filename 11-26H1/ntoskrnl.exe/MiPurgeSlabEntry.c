@@ -15,10 +15,10 @@ void __fastcall MiPurgeSlabEntry(unsigned __int64 a1, unsigned __int64 a2, __int
 {
   __int64 v4; // rsi
   unsigned __int64 v6; // rdi
-  __int64 v7; // rbx
+  unsigned __int64 v7; // rbx
   int v8; // r14d
   int v9; // ebp
-  unsigned int v10; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+50h] [rbp+8h] BYREF
 
   if ( a3 )
   {
@@ -33,7 +33,7 @@ void __fastcall MiPurgeSlabEntry(unsigned __int64 a1, unsigned __int64 a2, __int
       {
         return;
       }
-      v10 = 0;
+      v10.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
       {
         do

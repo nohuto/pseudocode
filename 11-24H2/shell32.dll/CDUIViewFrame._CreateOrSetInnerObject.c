@@ -178,7 +178,7 @@ LABEL_26:
         ((void (__fastcall *)(IUnknown *))punk->lpVtbl[2].QueryInterface)(punk);
         ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
       }
-      SafeRelease<IViewSettings>((__int64 *)&pv[1]);
+      SafeRelease<IViewSettings>((IUnknown *)&pv[1]);
       CoTaskMemFree(pv[0]);
     }
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);

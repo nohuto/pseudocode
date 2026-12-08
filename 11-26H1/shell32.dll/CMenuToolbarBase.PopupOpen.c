@@ -39,6 +39,6 @@ __int64 __fastcall CMenuToolbarBase::PopupOpen(
   {
     CMenuToolbarBase::_PressBtn((HWND *)this, a2, 0);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)(*((_QWORD *)this + 5) + 320LL));
+  SafeRelease<IUpdatableItemSet>((IUnknown *)(*((_QWORD *)this + 5) + 320LL));
   return v8;
 }

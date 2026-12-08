@@ -37,7 +37,7 @@ void __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpView
         __int64 a3)
 {
   char v5; // si
-  _QWORD *v6; // r13
+  __int64 *v6; // r13
   __int64 v7; // rbx
   __int64 (__fastcall ***v8)(_QWORD, void *, _QWORD *); // r15
   HSTRING v9; // rax
@@ -206,7 +206,7 @@ void __fastcall _GetContextMenu__QIXamlMultitaskingViewController__XamlAllUpView
   {
     (*(void (__fastcall **)(HSTRING))(*(_QWORD *)View + 16LL))(View);
   }
-  v35 = (*(__int64 (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v6 + 224LL))(*v6, a2);
+  v35 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)*v6 + 224LL))(*v6, a2);
   if ( v35 < 0 )
   {
     __abi_WinRTraiseException(v35);

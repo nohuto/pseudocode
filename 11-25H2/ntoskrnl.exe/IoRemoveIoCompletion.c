@@ -131,7 +131,7 @@ NTSTATUS IoRemoveIoCompletion(
         {
           if ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 96), 0LL) )
           {
-            KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(v13 + 96));
+            KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)(v13 + 96));
           }
         }
         else

@@ -14,7 +14,7 @@ void __fastcall lambda_d0bbc5df9903ce20d8cc22f10d54c074_::operator()(__int64 *a1
   __int64 v1; // rdi
   _DWORD *v2; // rbx
   __int64 v3; // r9
-  __int64 v4; // rcx
+  struct _GUID *v4; // rcx
   int v5; // edx
   int *v6; // rax
   __int128 v7; // xmm0
@@ -33,7 +33,7 @@ void __fastcall lambda_d0bbc5df9903ce20d8cc22f10d54c074_::operator()(__int64 *a1
   {
     if ( tlgKeywordOn(*(_QWORD *)(*a1 + 1752), 16LL) )
     {
-      v4 = *(_QWORD *)(v3 + 8);
+      v4 = *(struct _GUID **)(v3 + 8);
       v5 = **(_DWORD **)(v3 + 24);
       v11 = (__int64)&GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf;
       v6 = *(int **)(v3 + 16);

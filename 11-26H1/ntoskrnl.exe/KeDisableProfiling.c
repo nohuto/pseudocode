@@ -7,22 +7,22 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall KeDisableProfiling(__int64 a1, __int64 a2)
+__int64 __fastcall KeDisableProfiling(PETHREAD a1, __int64 a2)
 {
   __int64 result; // rax
-  __int64 v4; // rcx
-  void *v5; // rcx
+  _QWORD *SparePtr; // rcx
+  PVOID v5; // rcx
 
   result = 3221226242LL;
-  v4 = *(_QWORD *)(a1 + 360);
-  if ( v4 )
+  SparePtr = a1->WaitBlock[0].SparePtr;
+  if ( SparePtr )
   {
-    if ( *(_QWORD *)(v4 + 8) == a2 )
+    if ( SparePtr[1] == a2 )
     {
-      _interlockedbittestandreset((volatile signed __int32 *)a1, 0x11u);
-      _interlockedbittestandreset((volatile signed __int32 *)a1, 0x10u);
-      v5 = *(void **)(a1 + 360);
-      *(_QWORD *)(a1 + 360) = 0LL;
+      _interlockedbittestandreset(&a1->Header.Lock, 0x11u);
+      _interlockedbittestandreset(&a1->Header.Lock, 0x10u);
+      v5 = a1->WaitBlock[0].SparePtr;
+      a1->WaitBlock[0].SparePtr = 0LL;
       ExFreePoolWithTag(v5, 0);
       return 0LL;
     }

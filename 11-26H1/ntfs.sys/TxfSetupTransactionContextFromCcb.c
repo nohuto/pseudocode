@@ -28,11 +28,11 @@
  *     TxfTransMgrSearchAddTrans
  */
 
-__int64 __fastcall TxfSetupTransactionContextFromCcb(__int64 a1, __int64 a2, int a3, char a4, __int64 a5)
+__int64 __fastcall TxfSetupTransactionContextFromCcb(__int64 a1, PFILE_OBJECT a2, int a3, char a4, __int64 a5)
 {
   char v5; // r10
-  __int64 v8; // r15
-  __int64 v9; // r14
+  unsigned __int16 *FsContext2; // r15
+  _QWORD *FsContext; // r14
   __int64 v10; // r13
   __int64 v11; // rcx
   __int64 v12; // rax
@@ -63,53 +63,53 @@ __int64 __fastcall TxfSetupTransactionContextFromCcb(__int64 a1, __int64 a2, int
   v34 = a3;
   v5 = a4;
   v33 = 0LL;
-  v8 = *(_QWORD *)(a2 + 32);
-  v9 = *(_QWORD *)(a2 + 24);
-  a5 = v9;
-  v10 = *(_QWORD *)(v8 + 80);
-  if ( (*(_DWORD *)(v8 + 8) & 2) != 0 || a1 && (*(_DWORD *)(a1 + 436) & 0x80008) != 0 )
+  FsContext2 = (unsigned __int16 *)a2->FsContext2;
+  FsContext = a2->FsContext;
+  a5 = (__int64)FsContext;
+  v10 = *((_QWORD *)FsContext2 + 10);
+  if ( (*((_DWORD *)FsContext2 + 2) & 2) != 0 || a1 && (*(_DWORD *)(a1 + 436) & 0x80008) != 0 )
   {
     return 0LL;
   }
   if ( v10 && *(_QWORD *)(v10 + 8) && (*(_DWORD *)(v10 + 4) & 2) != 0 )
   {
-    ExAcquireResourceExclusiveLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(v9 + 528) + 64LL) + 136LL), 1u);
-    ExAcquireFastMutex(*(PFAST_MUTEX *)(*(_QWORD *)(v8 + 80) + 40LL));
-    v11 = *(_QWORD *)(v8 + 80);
+    ExAcquireResourceExclusiveLite(*(PERESOURCE *)(*(_QWORD *)(FsContext[66] + 64LL) + 136LL), 1u);
+    ExAcquireFastMutex(*(PFAST_MUTEX *)(*((_QWORD *)FsContext2 + 10) + 40LL));
+    v11 = *((_QWORD *)FsContext2 + 10);
     v12 = *(_QWORD *)(v11 + 8);
     if ( v12 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(v12 + 4));
-      ++*(_DWORD *)(*(_QWORD *)(v8 + 80) + 36LL);
-      ExReleaseFastMutex(*(PFAST_MUTEX *)(*(_QWORD *)(v8 + 80) + 40LL));
+      ++*(_DWORD *)(*((_QWORD *)FsContext2 + 10) + 36LL);
+      ExReleaseFastMutex(*(PFAST_MUTEX *)(*((_QWORD *)FsContext2 + 10) + 40LL));
       goto LABEL_9;
     }
     ExReleaseFastMutex(*(PFAST_MUTEX *)(v11 + 40));
-    ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(v9 + 528) + 64LL) + 136LL));
+    ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(FsContext[66] + 64LL) + 136LL));
     v5 = v35;
     a3 = v34;
   }
-  v14 = *(_DWORD *)(v8 + 4);
-  if ( v14 >= 0 && ((v15 = *(_QWORD *)(v8 + 80)) == 0 || !*(_QWORD *)(v15 + 56))
-    || *(_DWORD *)(v9 + 256) == 160 && v14 < 0 )
+  v14 = *((_DWORD *)FsContext2 + 1);
+  if ( v14 >= 0 && ((v15 = *((_QWORD *)FsContext2 + 10)) == 0 || !*(_QWORD *)(v15 + 56))
+    || *((_DWORD *)FsContext + 64) == 160 && v14 < 0 )
   {
     if ( !a3 || v14 < 0 )
     {
-      v20 = *(_QWORD *)(v9 + 528);
+      v20 = FsContext[66];
       if ( !v20 )
       {
         return 0LL;
       }
       ExAcquireResourceExclusiveLite(*(PERESOURCE *)(*(_QWORD *)(v20 + 64) + 136LL), 1u);
-      TxfReferenceTxfVscbForDefaultReader(*(_QWORD *)(v9 + 528), a2, v8);
+      TxfReferenceTxfVscbForDefaultReader(FsContext[66], (__int64)a2, (__int64)FsContext2);
 LABEL_9:
-      ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(v9 + 528) + 64LL) + 136LL));
+      ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(FsContext[66] + 64LL) + 136LL));
       return 0LL;
     }
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
     {
-      v16 = *(_QWORD *)(v9 + 192);
+      v16 = FsContext[24];
       v17 = *(_QWORD *)(v16 + 248);
       v18 = *(_WORD *)(v17 + 6);
       if ( v18 > 0x40u || (v18 & 1) != 0 )
@@ -117,7 +117,7 @@ LABEL_9:
         v18 = 0;
       }
       McTemplateU0ppwwpipdwd_EtwWriteTransfer(
-        *(unsigned __int16 *)(v8 + 16) >> 1,
+        FsContext2[8] >> 1,
         &txftrans_c1121,
         KeGetCurrentThread(),
         v16,
@@ -125,13 +125,13 @@ LABEL_9:
         *(_QWORD *)(v16 + 7880),
         v18 >> 1,
         v17 + 32,
-        *(_QWORD *)(v9 + 184),
-        *(_QWORD *)(*(_QWORD *)(v9 + 184) + 8LL),
-        v9,
-        *(_DWORD *)(v9 + 256),
-        *(unsigned __int16 *)(v8 + 16) >> 1,
-        *(_QWORD *)(v8 + 24),
-        *(_DWORD *)(v8 + 4));
+        FsContext[23],
+        *(_QWORD *)(FsContext[23] + 8LL),
+        FsContext,
+        *((_DWORD *)FsContext + 64),
+        FsContext2[8] >> 1,
+        *((_QWORD *)FsContext2 + 3),
+        *((_DWORD *)FsContext2 + 1));
     }
     if ( !NtfsStatusDebugFlags )
     {
@@ -140,18 +140,18 @@ LABEL_9:
     v19 = 3212402;
     goto LABEL_113;
   }
-  v21 = *(_QWORD *)(v8 + 80);
-  if ( !v21 || (v22 = *(_KTRANSACTION **)(v21 + 56)) == 0LL || (v23 = *(_QWORD *)(*(_QWORD *)(v9 + 184) + 320LL)) == 0 )
+  v21 = *((_QWORD *)FsContext2 + 10);
+  if ( !v21 || (v22 = *(_KTRANSACTION **)(v21 + 56)) == 0LL || (v23 = *(_QWORD *)(FsContext[23] + 320LL)) == 0 )
   {
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
     {
-      v32 = *(_WORD *)(*(_QWORD *)(*(_QWORD *)(v9 + 192) + 248LL) + 6LL);
+      v32 = *(_WORD *)(*(_QWORD *)(FsContext[24] + 248LL) + 6LL);
       if ( v32 > 0x40u || (v32 & 1) != 0 )
       {
         v32 = 0;
       }
-      McTemplateU0ppwwpippppz_EtwWriteTransfer(*(_QWORD *)(v9 + 184), v32 >> 1, KeGetCurrentThread());
+      McTemplateU0ppwwpippppz_EtwWriteTransfer(FsContext[23], v32 >> 1, KeGetCurrentThread());
     }
     if ( !NtfsStatusDebugFlags )
     {
@@ -177,7 +177,9 @@ LABEL_38:
     return v25;
   }
   v26 = v33;
-  if ( v33 && *(_QWORD *)(v33 + 304) != *(_QWORD *)(*(_QWORD *)(v8 + 80) + 64LL) && (*(_DWORD *)(v10 + 4) & 0x20) != 0 )
+  if ( v33
+    && *(_QWORD *)(v33 + 304) != *(_QWORD *)(*((_QWORD *)FsContext2 + 10) + 64LL)
+    && (*(_DWORD *)(v10 + 4) & 0x20) != 0 )
   {
     TxfDereferenceTransaction(&v33, 1);
     if ( NtfsStatusDebugFlags )
@@ -274,19 +276,16 @@ LABEL_70:
   }
   v29 = v34;
   if ( v34
-    && (*(_WORD *)(v8 + 104) & 0x116) == 0
-    && !*(_BYTE *)(a2 + 75)
-    && !*(_BYTE *)(a2 + 76)
-    && *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v9 + 184) + 328LL) + 24LL) != v26 )
+    && (FsContext2[52] & 0x116) == 0
+    && !a2->WriteAccess
+    && !a2->DeleteAccess
+    && *(_QWORD *)(*(_QWORD *)(FsContext[23] + 328LL) + 24LL) != v26 )
   {
     TxfDereferenceTransaction(&v33, 1);
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
     {
-      McTemplateU0ppwwpipwddd_EtwWriteTransfer(
-        *(unsigned __int8 *)(a2 + 75),
-        *(unsigned __int16 *)(v8 + 104),
-        KeGetCurrentThread());
+      McTemplateU0ppwwpipwddd_EtwWriteTransfer(a2->WriteAccess, FsContext2[52], KeGetCurrentThread());
     }
     if ( !NtfsStatusDebugFlags )
     {
@@ -297,7 +296,7 @@ LABEL_113:
     NtfsStatusTraceAndDebugInternal(0LL, 0xC0000022, v19);
     return 3221225506LL;
   }
-  v30 = *(_QWORD *)(v8 + 80);
+  v30 = *((_QWORD *)FsContext2 + 10);
   v31 = *(_QWORD *)(v30 + 8);
   if ( !*(_WORD *)(v31 + 304) || (*(_DWORD *)(v31 + 8) & 0x2000) == 0 || !*(_DWORD *)(v30 + 36) )
   {
@@ -308,12 +307,12 @@ LABEL_113:
     v25 = TxfSavepointProcessing(
             a1,
             v26,
-            *(_QWORD *)(v9 + 184),
-            v9,
-            *(_QWORD *)(v8 + 72),
-            a2,
+            FsContext[23],
+            (__int64)FsContext,
+            *((_QWORD *)FsContext2 + 9),
+            (__int64)a2,
             0,
-            *(_DWORD *)(*(_QWORD *)(v8 + 80) + 36LL) == 0,
+            *(_DWORD *)(*((_QWORD *)FsContext2 + 10) + 36LL) == 0,
             v29);
     if ( a1 )
     {

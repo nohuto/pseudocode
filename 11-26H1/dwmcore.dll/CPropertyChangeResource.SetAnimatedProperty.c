@@ -322,7 +322,10 @@ LABEL_4:
                    *(_BYTE *)a3);
             goto LABEL_21;
           case 52:
-            v9 = CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)this, *(_DWORD *)a2, (__int64 *)a3);
+            v9 = CPropertyChangeResource::NotifyVector3PropertyChanged(
+                   (__int64)this,
+                   *(_DWORD *)a2,
+                   (struct D2D_VECTOR_3F *)a3);
             goto LABEL_21;
           case 69:
             v9 = CPropertyChangeResource::NotifyVector4PropertyChanged(

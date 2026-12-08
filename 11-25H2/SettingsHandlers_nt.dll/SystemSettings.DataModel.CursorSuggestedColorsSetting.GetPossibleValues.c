@@ -72,8 +72,8 @@ LABEL_27:
       (const char *)v8);
     goto LABEL_29;
   }
-  v10 = (unsigned int *)&unk_1803756E0;
-  for ( i = (unsigned int *)&unk_1803756E0; ; ++i )
+  v10 = dword_1803756E0;
+  for ( i = dword_1803756E0; ; ++i )
   {
     if ( (__int64)i >= (__int64)&dword_1803756FC )
     {

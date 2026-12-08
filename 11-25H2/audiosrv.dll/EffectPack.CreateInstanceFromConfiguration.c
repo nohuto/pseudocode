@@ -74,7 +74,7 @@ __int64 __fastcall EffectPack::CreateInstanceFromConfiguration(_QWORD *a1, __int
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x101,
-                           (unsigned int)"avcore\\audiocore\\server\\lib\\audioserviceutil\\effectpack.cpp",
+                           (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\effectpack.cpp",
                            v8);
   }
   return result;

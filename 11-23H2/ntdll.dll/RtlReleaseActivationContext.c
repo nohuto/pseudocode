@@ -56,7 +56,7 @@ LABEL_7:
     {
       if ( g_SxsKeepActivationContextsAlive )
       {
-        RtlpMoveActCtxToFreeList((__int64)ActivationContext);
+        RtlpMoveActCtxToFreeList(ActivationContext);
       }
       else
       {

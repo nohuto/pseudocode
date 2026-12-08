@@ -26,7 +26,7 @@ __int64 __fastcall SeQuerySecurityAttributesTokenAccessInformation(
     if ( a4 )
     {
 LABEL_3:
-      SepTokenFromAccessInformation(a1, (__int64)v12);
+      SepTokenFromAccessInformation((PTOKEN_ACCESS_INFORMATION)a1, (__int64)v12);
       return SepInternalQuerySecurityAttributesTokenEx((__int64)v12, v10, a2, a3, 0, a4, a5, a6);
     }
   }

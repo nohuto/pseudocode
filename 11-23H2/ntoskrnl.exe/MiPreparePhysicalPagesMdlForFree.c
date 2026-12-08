@@ -8,12 +8,12 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall MiPreparePhysicalPagesMdlForFree(__int64 a1, unsigned __int64 a2)
+__int64 __fastcall MiPreparePhysicalPagesMdlForFree(PMDL a1, unsigned __int64 a2)
 {
-  _QWORD *v2; // r14
-  _DWORD *v3; // r8
+  PMDL v2; // r14
+  ULONG *p_ByteCount; // r8
   unsigned __int64 v4; // rcx
-  _QWORD *v5; // r10
+  struct _MDL **v5; // r10
   unsigned __int64 v6; // r9
   __int64 v7; // r15
   unsigned __int64 v8; // rsi
@@ -36,28 +36,28 @@ __int64 __fastcall MiPreparePhysicalPagesMdlForFree(__int64 a1, unsigned __int64
   __int64 result; // rax
   int v26; // [rsp+50h] [rbp+8h] BYREF
 
-  *(_DWORD *)(a1 + 44) = 0;
-  v2 = (_QWORD *)(a1 + 48);
-  v3 = (_DWORD *)(a1 + 40);
+  a1->ByteOffset = 0;
+  v2 = a1 + 1;
+  p_ByteCount = &a1->ByteCount;
   if ( a2 != 1 )
   {
-    v4 = (unsigned __int64)(unsigned int)*v3 >> 12;
-    v5 = &v2[a2 * v4];
+    v4 = (unsigned __int64)*p_ByteCount >> 12;
+    v5 = &v2->Next + a2 * v4;
     do
     {
       --v4;
       v5 -= a2;
       v6 = 1LL;
-      for ( *v5 = v2[v4]; v6 < a2; ++v6 )
+      for ( *v5 = (struct _MDL *)*((_QWORD *)&v2->Next + v4); v6 < a2; ++v6 )
       {
-        v5[v6] = v5[v6 - 1] + 1LL;
+        v5[v6] = (struct _MDL *)((char *)&v5[v6 - 1]->Next + 1);
       }
     }
     while ( v4 );
-    *v3 *= (_DWORD)a2;
+    *p_ByteCount *= (_DWORD)a2;
   }
   v7 = 0LL;
-  v8 = (unsigned __int64)(unsigned int)*v3 >> 12;
+  v8 = (unsigned __int64)*p_ByteCount >> 12;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
@@ -75,7 +75,7 @@ __int64 __fastcall MiPreparePhysicalPagesMdlForFree(__int64 a1, unsigned __int64
   }
   for ( ; v8; --v8 )
   {
-    v12 = 48LL * *v2 - 0x220000000000LL;
+    v12 = 48 * (__int64)v2->Next - 0x220000000000LL;
     v26 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v12 + 24), 0x3FuLL) )
     {
@@ -122,7 +122,7 @@ __int64 __fastcall MiPreparePhysicalPagesMdlForFree(__int64 a1, unsigned __int64
         v19[5] |= v20;
       }
     }
-    ++v2;
+    v2 = (PMDL)((char *)v2 + 8);
   }
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -16,7 +16,7 @@ void __fastcall CortanaSharedExperienceManager::~CortanaSharedExperienceManager(
   __int64 *v2; // rdi
   _TP_TIMER *v3; // rcx
   _TP_TIMER *v4; // rcx
-  __int64 v5; // rdx
+  struct IServiceProvider *v5; // rdx
 
   *(_QWORD *)this = &CortanaSharedExperienceManager::`vftable'{for `Windows::Internal::Shell::Experience::ICortanaExperienceManager'};
   *((_QWORD *)this + 1) = &CortanaSharedExperienceManager::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Windows::Foundation::IClosable,IInitializeTrustedComponentForegroundControl>'};
@@ -47,7 +47,7 @@ void __fastcall CortanaSharedExperienceManager::~CortanaSharedExperienceManager(
   {
     wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(v4);
   }
-  v5 = *((_QWORD *)this + 53);
+  v5 = (struct IServiceProvider *)*((_QWORD *)this + 53);
   *((_QWORD *)this + 53) = 0LL;
   if ( v5 )
   {

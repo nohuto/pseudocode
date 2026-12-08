@@ -108,12 +108,12 @@ void __fastcall RecordBlackboxInfo(const unsigned __int16 *Src, int a2, struct _
             *((_QWORD *)&InputBuffer + 1) = v10;
             v14 = NtPowerInformation(UpdateBlackBoxRecorder, &InputBuffer, 0x20u, 0LL, 0);
             if ( v14 < 0
-              && WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-              && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+              && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+              && WPP_GLOBAL_Control->Level >= 2u )
             {
               WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0x9Au,
                 (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
                 v14);
@@ -121,21 +121,18 @@ void __fastcall RecordBlackboxInfo(const unsigned __int16 *Src, int a2, struct _
             v15 = GetProcessHeap();
             HeapFree(v15, 0, v13);
           }
-          else if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-                 && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-                 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                 && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+                 && WPP_GLOBAL_Control->Level >= 2u )
           {
-            WPP_SF_(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x99u,
-              (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
+            WPP_SF_(WPP_GLOBAL_Control->Logger, 0x99u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
           }
         }
-        else if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-               && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-               && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+        else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+               && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+               && WPP_GLOBAL_Control->Level >= 5u )
         {
-          WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x98u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
+          WPP_SF_(WPP_GLOBAL_Control->Logger, 0x98u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
         }
       }
     }

@@ -30,17 +30,18 @@ NTSTATUS __fastcall ObpSetDeviceMap(PVOID Object, __int64 a2, void *a3, KPROCESS
   _QWORD *v10; // rbp
   HANDLE *Pool2; // rax
   HANDLE *v12; // rdi
-  NTSTATUS v13; // r14d
+  int v13; // r14d
   char *ServerSiloGlobals; // rax
   struct _KTHREAD *CurrentThread; // rcx
   _QWORD *v16; // r13
   volatile signed __int32 *v17; // r14
-  AutoBoost *v18; // rax
-  void *v19; // rdx
-  AutoBoost *v20; // rsi
-  __int64 v21; // rsi
-  unsigned __int64 v22; // rdx
-  int v23; // ebx
+  struct _KLOCK_ENTRIES *v18; // r9
+  AutoBoost *v19; // rax
+  void *v20; // rdx
+  AutoBoost *v21; // rsi
+  __int64 v22; // rsi
+  unsigned __int64 v23; // rdx
+  NTSTATUS v24; // ebx
   PVOID Objecta; // [rsp+40h] [rbp-38h] BYREF
 
   v6 = 0LL;
@@ -52,17 +53,17 @@ NTSTATUS __fastcall ObpSetDeviceMap(PVOID Object, __int64 a2, void *a3, KPROCESS
     v10 = Objecta;
     if ( (a5 & 4) == 0 && (*((_DWORD *)Objecta + 84) & 4) != 0 )
     {
-      v23 = -1073741811;
+      v24 = STATUS_INVALID_PARAMETER;
       goto LABEL_33;
     }
     Pool2 = (HANDLE *)ExAllocatePool2(POOL_FLAG_PAGED, 0x128uLL, 'mDbO');
     v12 = Pool2;
     if ( !Pool2 )
     {
-      v23 = -1073741670;
+      v24 = STATUS_INSUFFICIENT_RESOURCES;
 LABEL_33:
       ObfDereferenceObject(v10);
-      return v23;
+      return v24;
     }
     Pool2[30] = (HANDLE)1;
     *Pool2 = v10;
@@ -74,40 +75,40 @@ LABEL_33:
         ObfReferenceObjectWithTag(Object, 'mDbO');
         v12[2] = Object;
       }
-      ServerSiloGlobals = (char *)PsGetServerSiloGlobals((__int64)Object);
+      ServerSiloGlobals = (char *)PsGetServerSiloGlobals((_EJOB *)Object);
       CurrentThread = KeGetCurrentThread();
       v16 = ServerSiloGlobals;
       --CurrentThread->SpecialApcDisable;
       v17 = (volatile signed __int32 *)(ServerSiloGlobals + 120);
-      v18 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(ServerSiloGlobals + 120), 0LL);
-      v20 = v18;
+      v19 = (AutoBoost *)KeAbPreAcquire((__int64)(ServerSiloGlobals + 120), 0LL, 0LL, v18);
+      v21 = v19;
       if ( _interlockedbittestandset64(v17, 0LL) )
       {
-        ExfAcquirePushLockExclusiveEx(v16 + 15, v18, (struct _KTHREAD *)(v16 + 15));
+        ExfAcquirePushLockExclusiveEx(v16 + 15, v19, (struct _KTHREAD *)(v16 + 15));
       }
-      if ( v20 )
+      if ( v21 )
       {
         if ( (KiAbpGlobalState & 1) != 0 )
         {
-          AutoBoost::KiAbpPostAcquire(v20, v19);
+          AutoBoost::KiAbpPostAcquire(v21, v20);
         }
         else
         {
-          *((_BYTE *)v20 + 10) = 1;
+          *((_BYTE *)v21 + 10) = 1;
         }
       }
-      v21 = v10[38];
-      if ( v21 )
+      v22 = v10[38];
+      if ( v22 )
       {
         v6 = v12;
-        if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v21 + 240), 1uLL) <= 0 )
+        if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v22 + 240), 1uLL) <= 0 )
         {
           __fastfail(0xEu);
         }
       }
       else
       {
-        v21 = (__int64)v12;
+        v22 = (__int64)v12;
         if ( (a5 & 1) != 0 )
         {
           if ( _InterlockedExchangeAdd64((volatile signed __int64 *)v12 + 30, 0x10uLL) <= 0 )
@@ -119,25 +120,25 @@ LABEL_33:
         v10[38] = v12;
         if ( (a5 & 2) != 0 )
         {
-          v22 = *v16 & 0xFFFFFFFFFFFFFFF0uLL;
-          if ( v10 != *(_QWORD **)v22 )
+          v23 = *v16 & 0xFFFFFFFFFFFFFFF0uLL;
+          if ( v10 != *(_QWORD **)v23 )
           {
-            v12[1] = *(HANDLE *)v22;
-            if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v22 + 240), 1uLL) <= 0 )
+            v12[1] = *(HANDLE *)v23;
+            if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v23 + 240), 1uLL) <= 0 )
             {
               __fastfail(0xEu);
             }
-            v12[3] = (HANDLE)v22;
+            v12[3] = (HANDLE)v23;
           }
         }
       }
       if ( a2 )
       {
-        if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v21 + 240), 0x10uLL) <= 0 )
+        if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v22 + 240), 0x10uLL) <= 0 )
         {
           __fastfail(0xEu);
         }
-        v8 = _InterlockedExchange64((volatile __int64 *)(a2 + 792), (v21 | 0xF) & -(__int64)(v21 != 0));
+        v8 = _InterlockedExchange64((volatile __int64 *)(a2 + 792), (v22 | 0xF) & -(__int64)(v22 != 0));
       }
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v17, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
@@ -156,11 +157,11 @@ LABEL_33:
       }
       if ( a6 )
       {
-        *a6 = v21;
+        *a6 = v22;
       }
       else
       {
-        ObDereferenceDeviceMap(v21, 1u);
+        ObDereferenceDeviceMap(v22, 1u);
       }
       return 0;
     }

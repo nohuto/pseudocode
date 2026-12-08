@@ -129,7 +129,7 @@ void __fastcall CProcessAttributionReporter::Report(CProcessAttributionReporter 
       v51 = v8;
       v53 = 0;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_PROCESS_ATTRIBUTION,
         v10,
         0xBu,

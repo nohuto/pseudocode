@@ -18,7 +18,7 @@ __int64 __fastcall SepIsSystemAppTCB(
         char *a6,
         unsigned __int8 *a7)
 {
-  PESILO CurrentServerSilo; // rax
+  _EJOB *CurrentServerSilo; // rax
   const UNICODE_STRING **ServerSiloGlobals; // rax
   const UNICODE_STRING **v13; // rbp
   const UNICODE_STRING *v14; // r9
@@ -31,7 +31,7 @@ __int64 __fastcall SepIsSystemAppTCB(
 
   v21 = 0LL;
   CurrentServerSilo = PsGetCurrentServerSilo();
-  ServerSiloGlobals = (const UNICODE_STRING **)PsGetServerSiloGlobals((__int64)CurrentServerSilo);
+  ServerSiloGlobals = (const UNICODE_STRING **)PsGetServerSiloGlobals(CurrentServerSilo);
   v13 = ServerSiloGlobals;
   if ( !String2 )
   {

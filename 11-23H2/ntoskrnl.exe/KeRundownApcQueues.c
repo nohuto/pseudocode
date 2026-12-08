@@ -13,7 +13,7 @@
  *     KiFlushQueueApc
  */
 
-_QWORD *__fastcall KeRundownApcQueues(__int64 a1)
+_QWORD *__fastcall KeRundownApcQueues(struct _KTHREAD *a1)
 {
   _QWORD *v2; // rax
   _QWORD *v3; // rsi
@@ -23,12 +23,12 @@ _QWORD *__fastcall KeRundownApcQueues(__int64 a1)
   void (*v7)(void); // rax
   unsigned __int8 CurrentIrql; // cl
 
-  --*(_WORD *)(a1 + 484);
-  *(_DWORD *)(a1 + 116) &= ~0x4000u;
-  KiAcquireReleaseThreadLock(a1);
+  --a1->KernelApcDisable;
+  a1->MiscFlags &= ~0x4000u;
+  KiAcquireReleaseThreadLock((__int64)a1);
   KeForceResumeThread(a1);
-  KeLeaveCriticalRegionThread(a1);
-  v2 = KiFlushQueueApc(a1, 1);
+  KeLeaveCriticalRegionThread((__int64)a1);
+  v2 = KiFlushQueueApc((__int64)a1, 1);
   v3 = v2;
   if ( v2 )
   {
@@ -49,11 +49,11 @@ _QWORD *__fastcall KeRundownApcQueues(__int64 a1)
     }
     while ( v5 != v3 );
   }
-  result = KiFlushQueueApc(a1, 0);
-  if ( result || *(_DWORD *)(a1 + 484) )
+  result = KiFlushQueueApc((__int64)a1, 0);
+  if ( result || a1->WaitBlock[3].SpareLong )
   {
     CurrentIrql = KeGetCurrentIrql();
-    KeBugCheckEx(0x20u, (ULONG_PTR)result, *(unsigned int *)(a1 + 484), CurrentIrql, 0LL);
+    KeBugCheckEx(0x20u, (ULONG_PTR)result, a1->CombinedApcDisable, CurrentIrql, 0LL);
   }
   return result;
 }

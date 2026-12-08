@@ -11,7 +11,7 @@ void __fastcall _GetLargeIconSizeCB(struct tagSIZE *a1)
 {
   unsigned int cx; // ebx
 
-  GetIconSize(1, (int *)a1);
+  GetIconSize(1, a1);
   cx = a1->cx;
   if ( !IsProcessDPIAware() )
   {

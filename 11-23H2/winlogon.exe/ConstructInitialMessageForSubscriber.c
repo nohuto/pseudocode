@@ -22,16 +22,12 @@ void __fastcall ConstructInitialMessageForSubscriber(
   else
   {
     Buffer[0] = 0;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       LastError = GetLastError();
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x4Eu,
-        (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids,
-        LastError);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x4Eu, (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids, LastError);
     }
   }
 }

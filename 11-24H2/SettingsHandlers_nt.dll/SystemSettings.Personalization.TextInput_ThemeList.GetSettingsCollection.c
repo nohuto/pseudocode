@@ -81,10 +81,10 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_ThemeList::GetSett
       }
       v50 = 0LL;
       IsAppLightTheme = SystemSettings::Personalization::IsAppLightTheme(v3, v2, v4, v5);
-      v32 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight;
+      v32 = SystemSettings::Personalization::preBakedTextInputThemeListLight;
       if ( !IsAppLightTheme )
       {
-        v32 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark;
+        v32 = SystemSettings::Personalization::preBakedTextInputThemeListDark;
       }
       v33 = &v32[144 * i];
       v39 = *(_OWORD *)v33;
@@ -225,10 +225,10 @@ LABEL_30:
   {
     v51 = 0LL;
     v16 = SystemSettings::Personalization::IsAppLightTheme(v11, v10, v12, v13);
-    v17 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListLight;
+    v17 = SystemSettings::Personalization::preBakedTextInputThemeListLight;
     if ( !v16 )
     {
-      v17 = (char *)&SystemSettings::Personalization::preBakedTextInputThemeListDark;
+      v17 = SystemSettings::Personalization::preBakedTextInputThemeListDark;
     }
     v18 = &v17[144 * j];
     v39 = *(_OWORD *)v18;

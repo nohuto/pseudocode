@@ -104,16 +104,16 @@ __int64 __fastcall xxxSystemParametersInfoWorker(
   unsigned __int64 CurrentProcessWin32Process; // rax
   __int64 v8; // rcx
   int v9; // r13d
-  int v10; // esi
-  int v11; // r14d
+  unsigned int v10; // esi
+  unsigned int v11; // r14d
   unsigned int PointerDeviceSettingsFull; // edi
   __int64 v13; // rdx
   __int64 v14; // rcx
   __int64 v15; // rcx
   __int64 v16; // rdx
   bool v17; // zf
-  int v18; // ecx
-  int v19; // esi
+  __int64 v18; // rcx
+  unsigned int v19; // esi
   int updated; // r13d
   unsigned int v21; // ecx
   _OWORD *v23; // rcx
@@ -161,7 +161,7 @@ __int64 __fastcall xxxSystemParametersInfoWorker(
   __int64 v65; // rax
   __int64 v66; // rcx
   unsigned int v67; // edi
-  BOOL v68; // ebx
+  _BOOL8 v68; // rbx
   __int64 v69; // r8
   unsigned int v70; // ebx
   struct _UNICODE_STRING *v71; // rax
@@ -221,9 +221,9 @@ __int64 __fastcall xxxSystemParametersInfoWorker(
   __int64 v125; // rdx
   __int64 v126; // rcx
   __int64 v127; // rcx
-  int v128; // ebx
-  int v129; // eax
-  int v130; // r15d
+  signed int v128; // ebx
+  signed int v129; // eax
+  unsigned int v130; // r15d
   __int64 v131; // rcx
   int v132; // esi
   int v133; // eax
@@ -444,7 +444,7 @@ __int64 __fastcall xxxSystemParametersInfoWorker(
   __int64 v348; // rcx
   struct tagWND *v349; // rcx
   __int64 v350; // rax
-  int v351; // r15d
+  unsigned int v351; // r15d
   __int64 v352; // rbx
   __int64 v353; // rax
   int v354; // ebx
@@ -480,19 +480,19 @@ __int64 __fastcall xxxSystemParametersInfoWorker(
   int v384; // [rsp+94h] [rbp-3D4h] BYREF
   int v385; // [rsp+98h] [rbp-3D0h]
   char v386; // [rsp+9Ch] [rbp-3CCh]
-  int v387; // [rsp+A0h] [rbp-3C8h]
+  signed int v387; // [rsp+A0h] [rbp-3C8h]
   struct tagMOUSEKEYS *Current; // [rsp+A8h] [rbp-3C0h] BYREF
   int v389; // [rsp+B0h] [rbp-3B8h] BYREF
   __int64 v390; // [rsp+B8h] [rbp-3B0h] BYREF
   char v391; // [rsp+C0h] [rbp-3A8h]
   int v392; // [rsp+C4h] [rbp-3A4h]
-  int v393; // [rsp+C8h] [rbp-3A0h]
+  unsigned int v393; // [rsp+C8h] [rbp-3A0h]
   int v394; // [rsp+CCh] [rbp-39Ch]
   unsigned int v395; // [rsp+D0h] [rbp-398h]
   struct tagPROCESSINFO *v396; // [rsp+D8h] [rbp-390h]
   struct tagSOUNDSENTRYW *v397; // [rsp+E0h] [rbp-388h]
   struct tagRECT v398; // [rsp+F0h] [rbp-378h] BYREF
-  int v399; // [rsp+100h] [rbp-368h]
+  unsigned int v399; // [rsp+100h] [rbp-368h]
   struct tagRECT v400; // [rsp+110h] [rbp-358h] BYREF
   tagRECT rcDst; // [rsp+140h] [rbp-328h] BYREF
   __int128 v402; // [rsp+150h] [rbp-318h]
@@ -809,7 +809,7 @@ LABEL_16:
   {
     if ( v6 == 100 )
     {
-      v18 = *(_DWORD *)(W32GetUserSessionState(v15) + 17304);
+      LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(v15) + 17304);
       goto LABEL_29;
     }
     if ( v6 > 0x2B )
@@ -1528,7 +1528,7 @@ LABEL_141:
           {
             if ( v6 == 98 )
             {
-              v18 = *(_DWORD *)(W32GetUserSessionState(v15) + 17300);
+              LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(v15) + 17300);
               goto LABEL_29;
             }
             if ( v10 )
@@ -1688,14 +1688,14 @@ LABEL_149:
             {
               if ( v6 == 5 )
               {
-                v18 = *(_DWORD *)(GetDpiServerInfoForCurrentThread() + 4);
+                LODWORD(v18) = *(_DWORD *)(GetDpiServerInfoForCurrentThread() + 4);
                 goto LABEL_29;
               }
               if ( v6 != 6 )
               {
                 if ( v6 == 10 )
                 {
-                  v18 = *(_DWORD *)(W32GetUserSessionState(13LL) + 13892) & 0x1F;
+                  LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(13LL) + 13892) & 0x1F;
                   goto LABEL_29;
                 }
                 if ( v6 != 11 )
@@ -1962,7 +1962,7 @@ LABEL_292:
           {
             if ( v6 == 22 )
             {
-              v18 = (*(int *)(W32GetUserSessionState(13LL) + 13892) >> 5) & 3;
+              LODWORD(v18) = (*(int *)(W32GetUserSessionState(13LL) + 13892) >> 5) & 3;
               goto LABEL_29;
             }
             if ( v6 != 23 )
@@ -2419,7 +2419,7 @@ LABEL_113:
       {
         if ( v6 == 168 )
         {
-          v18 = *(_DWORD *)(W32GetUserSessionState(v15) + 53608);
+          LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(v15) + 53608);
           goto LABEL_29;
         }
         if ( v6 != 169 )
@@ -2427,7 +2427,7 @@ LABEL_113:
           switch ( v6 )
           {
             case 0xAAu:
-              v18 = *(_DWORD *)(W32GetUserSessionState(v15) + 53604);
+              LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(v15) + 53604);
               goto LABEL_29;
             case 0xABu:
               v305 = *(_QWORD *)(W32GetUserSessionState(v15) + 51064);
@@ -2510,7 +2510,7 @@ LABEL_834:
         v315[2] = HIDWORD(v402);
         goto LABEL_30;
       }
-      v18 = DWORD2(v402);
+      LODWORD(v18) = DWORD2(v402);
       goto LABEL_29;
     }
     switch ( v6 )
@@ -2664,7 +2664,7 @@ LABEL_257:
             }
             goto LABEL_250;
           case 'z':
-            v18 = *(_DWORD *)(W32GetUserSessionState(v15) + 37608);
+            LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(v15) + 37608);
             goto LABEL_29;
           case '{':
             if ( (unsigned int)CheckDesktopPolicy(0LL, 622LL) )
@@ -2687,7 +2687,7 @@ LABEL_257:
             }
             goto LABEL_250;
           case '|':
-            v18 = *(_DWORD *)(W32GetUserSessionState(v15) + 37604);
+            LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(v15) + 37604);
             goto LABEL_29;
         }
         v280 = v6 - 125;
@@ -2751,7 +2751,7 @@ LABEL_810:
   }
   if ( v6 == 120 )
   {
-    v18 = *(_DWORD *)(W32GetUserSessionState(v15) + 56696);
+    LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(v15) + 56696);
     goto LABEL_29;
   }
   if ( v6 <= 0x6F )
@@ -2779,7 +2779,7 @@ LABEL_810:
         }
         goto LABEL_250;
       case 'f':
-        v18 = *(_DWORD *)(W32GetUserSessionState(v15) + 17308);
+        LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(v15) + 17308);
         goto LABEL_29;
       case 'g':
         v267 = 10;
@@ -2806,7 +2806,7 @@ LABEL_810:
         }
         goto LABEL_250;
       case 'j':
-        v18 = *(_DWORD *)(W32GetUserSessionState(v15) + 53544);
+        LODWORD(v18) = *(_DWORD *)(W32GetUserSessionState(v15) + 53544);
         goto LABEL_29;
       case 'k':
         if ( (unsigned int)CheckDesktopPolicy(0LL, 94LL) )

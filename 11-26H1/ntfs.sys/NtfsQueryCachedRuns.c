@@ -15,12 +15,12 @@
  *     NtfsUserDataAccessExceptionFilter
  */
 
-__int64 __fastcall NtfsQueryCachedRuns(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsQueryCachedRuns(__int64 a1, PIRP a2)
 {
-  __int64 v4; // rcx
-  __int64 v5; // r9
-  __int64 v6; // r11
-  __int64 v7; // r9
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
+  PFILE_OBJECT FileObject; // r9
+  _QWORD *FsContext; // r11
+  _BYTE *FsContext2; // r9
   __int64 v8; // r12
   int v9; // eax
   int v10; // edi
@@ -28,10 +28,10 @@ __int64 __fastcall NtfsQueryCachedRuns(__int64 a1, __int64 a2)
   unsigned int v12; // r8d
   __int64 v14; // rbx
   unsigned __int16 v15; // dx
-  unsigned int v16; // eax
-  __m128i *v17; // rdi
-  __int64 v18; // r15
-  _DWORD *v19; // rbx
+  unsigned int Options; // eax
+  __m128i *Parameters; // rdi
+  __int64 Length; // r15
+  _DWORD *UserBuffer; // rbx
   int v20; // eax
   unsigned int v21; // r8d
   char v22; // di
@@ -45,14 +45,14 @@ __int64 __fastcall NtfsQueryCachedRuns(__int64 a1, __int64 a2)
   __int64 v30; // r11
   unsigned __int64 v31; // rdi
   unsigned __int64 v32; // r9
-  __int64 v33; // rax
+  ULONG_PTR v33; // rax
   unsigned int v34; // [rsp+58h] [rbp-D0h]
   __int64 v35; // [rsp+70h] [rbp-B8h] BYREF
   int v36; // [rsp+78h] [rbp-B0h]
   _DWORD *v37; // [rsp+80h] [rbp-A8h] BYREF
   unsigned int v38; // [rsp+88h] [rbp-A0h]
   __int64 v39; // [rsp+90h] [rbp-98h]
-  unsigned int v40; // [rsp+98h] [rbp-90h]
+  ULONG v40; // [rsp+98h] [rbp-90h]
   unsigned __int64 v41; // [rsp+A0h] [rbp-88h]
   __int64 v42; // [rsp+A8h] [rbp-80h]
   __int64 v43; // [rsp+B0h] [rbp-78h]
@@ -68,23 +68,23 @@ __int64 __fastcall NtfsQueryCachedRuns(__int64 a1, __int64 a2)
   v45 = 0LL;
   v46 = 0LL;
   v47 = 0LL;
-  v4 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v36 = 0;
   LOWORD(v35) = 0;
-  v5 = *(_QWORD *)(v4 + 48);
-  v6 = *(_QWORD *)(v5 + 24);
-  if ( v6 )
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( FsContext )
   {
-    v7 = *(_QWORD *)(v5 + 32);
-    v8 = *(_QWORD *)(v6 + 192);
+    FsContext2 = FileObject->FsContext2;
+    v8 = FsContext[24];
     v42 = v8;
     v44 = v8;
     v9 = *(_DWORD *)(v8 + 4);
-    if ( (v9 & 1) == 0 && (!v7 || *(_BYTE *)(v7 + 88) != 4 || (v9 & 2) == 0) )
+    if ( (v9 & 1) == 0 && (!FsContext2 || FsContext2[88] != 4 || (v9 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
     }
-    if ( !v7 )
+    if ( !FsContext2 )
     {
 LABEL_11:
       v11 = -1073741811;
@@ -92,7 +92,7 @@ LABEL_11:
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC000000D, 0x129489u);
       }
-      NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741811, a2 != 0LL, 0);
       if ( NtfsStatusDebugFlags )
       {
         v12 = 1217674;
@@ -102,29 +102,29 @@ LABEL_15:
       }
       return v11;
     }
-    v10 = *(unsigned __int8 *)(v7 + 88);
+    v10 = (unsigned __int8)FsContext2[88];
   }
   else
   {
     v8 = 0LL;
     v42 = 0LL;
     v44 = 0LL;
-    v7 = 0LL;
+    FsContext2 = 0LL;
     v10 = 1;
   }
   if ( (unsigned int)(v10 - 2) > 2 && v10 != 6 )
   {
     goto LABEL_11;
   }
-  if ( (*(_WORD *)(v7 + 104) & 0x200) != 0 )
+  if ( (*((_WORD *)FsContext2 + 52) & 0x200) != 0 )
   {
-    v16 = *(_DWORD *)(v4 + 16);
-    v17 = *(__m128i **)(v4 + 32);
-    v18 = *(unsigned int *)(v4 + 8);
-    v40 = *(_DWORD *)(v4 + 8);
-    v19 = *(_DWORD **)(a2 + 112);
-    v37 = v19;
-    if ( v16 < 0x28 || (unsigned int)v18 < 0xC )
+    Options = CurrentStackLocation->Parameters.Create.Options;
+    Parameters = (__m128i *)CurrentStackLocation->Parameters.CreatePipe.Parameters;
+    Length = CurrentStackLocation->Parameters.Read.Length;
+    v40 = CurrentStackLocation->Parameters.Read.Length;
+    UserBuffer = a2->UserBuffer;
+    v37 = UserBuffer;
+    if ( Options < 0x28 || (unsigned int)Length < 0xC )
     {
       v11 = -1073741789;
       if ( NtfsStatusDebugFlags )
@@ -134,14 +134,14 @@ LABEL_15:
       }
       goto LABEL_75;
     }
-    if ( *(_BYTE *)(a2 + 64) )
+    if ( a2->RequestorMode )
     {
-      ProbeForRead(v17, v16, 4u);
-      ProbeForWrite(v19, (unsigned int)v18, 4u);
+      ProbeForRead(Parameters, Options, 4u);
+      ProbeForWrite(UserBuffer, (unsigned int)Length, 4u);
       LOBYTE(v35) = 0;
     }
-    else if ( v17 != (__m128i *)(((unsigned __int64)v17->m128i_u64 + 3) & 0xFFFFFFFFFFFFFFFCuLL)
-           || v19 != (_DWORD *)(((unsigned __int64)v19 + 3) & 0xFFFFFFFFFFFFFFFCuLL) )
+    else if ( Parameters != (__m128i *)(((unsigned __int64)Parameters->m128i_u64 + 3) & 0xFFFFFFFFFFFFFFFCuLL)
+           || UserBuffer != (_DWORD *)(((unsigned __int64)UserBuffer + 3) & 0xFFFFFFFFFFFFFFFCuLL) )
     {
       v11 = -1073741592;
       if ( NtfsStatusDebugFlags )
@@ -152,9 +152,9 @@ LABEL_15:
       goto LABEL_75;
     }
     LOBYTE(v35) = 1;
-    v45 = *v17;
-    v46 = v17[1];
-    v47 = v17[2].m128i_i64[0];
+    v45 = *Parameters;
+    v46 = Parameters[1];
+    v47 = Parameters[2].m128i_i64[0];
     LOBYTE(v35) = 0;
     v20 = _mm_cvtsi128_si32(v45);
     if ( v20 )
@@ -163,7 +163,7 @@ LABEL_15:
       {
         if ( (*(_DWORD *)(v8 + 4) & 1) != 0 )
         {
-          NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(v8 + 72) + 184LL), *(_QWORD *)(v8 + 72), 4);
+          NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(v8 + 72) + 184LL), *(_QWORD *)(v8 + 72), 4);
           v22 = 1;
           BYTE1(v35) = 1;
           if ( (*(_DWORD *)(v8 + 4) & 1) == 0 )
@@ -176,13 +176,13 @@ LABEL_15:
             HIDWORD(v35) = -1073741202;
             goto LABEL_76;
           }
-          v23 = (unsigned __int64)v19 + v18;
-          v41 = (unsigned __int64)v19 + v18;
-          v24 = v19;
-          v50 = v19;
-          *v19 = v45.m128i_i32[0];
+          v23 = (unsigned __int64)UserBuffer + Length;
+          v41 = (unsigned __int64)UserBuffer + Length;
+          v24 = UserBuffer;
+          v50 = UserBuffer;
+          *UserBuffer = v45.m128i_i32[0];
           LOBYTE(v35) = 0;
-          v25 = v19 + 3;
+          v25 = UserBuffer + 3;
           v37 = v25;
           v26 = *(__int64 **)(v8 + 512);
           while ( v26 != (__int64 *)(v8 + 512) )
@@ -266,12 +266,12 @@ LABEL_15:
           LOBYTE(v35) = 0;
           if ( (unsigned __int64)v25 <= v23 )
           {
-            *(_QWORD *)(a2 + 56) = v33;
+            a2->IoStatus.Information = v33;
             v11 = 0;
           }
           else
           {
-            *(_QWORD *)(a2 + 56) = v40;
+            a2->IoStatus.Information = v40;
             v11 = -2147483643;
           }
         }
@@ -317,7 +317,7 @@ LABEL_76:
     {
       NtfsStatusTraceAndDebugInternal(a1, v11, 0x12958Au);
     }
-    NtfsExtendedCompleteRequestInternal(a1, a2, v11, a2 != 0, (v11 & 0x80000000) == 0);
+    NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, v11, a2 != 0LL, (v11 & 0x80000000) == 0);
     return v11;
   }
   if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
@@ -329,7 +329,7 @@ LABEL_76:
     {
       v15 = 0;
     }
-    v34 = *(unsigned __int16 *)(v7 + 16) >> 1;
+    v34 = *((unsigned __int16 *)FsContext2 + 8) >> 1;
     McTemplateU0ppwwdpiwd_EtwWriteTransfer(
       v34,
       &fsctrl_c38031,
@@ -340,11 +340,11 @@ LABEL_76:
       v15 >> 1,
       v14 + 32,
       v10,
-      *(_QWORD *)(v6 + 184),
-      *(_QWORD *)(*(_QWORD *)(v6 + 184) + 8LL),
+      FsContext[23],
+      *(_QWORD *)(FsContext[23] + 8LL),
       v34,
-      *(_QWORD *)(v7 + 24),
-      *(unsigned __int16 *)(v7 + 104),
+      *((_QWORD *)FsContext2 + 3),
+      *((unsigned __int16 *)FsContext2 + 52),
       v35);
   }
   v11 = -1073741790;
@@ -352,7 +352,7 @@ LABEL_76:
   {
     NtfsStatusTraceAndDebugInternal(a1, 0xC0000022, 0x12949Fu);
   }
-  NtfsExtendedCompleteRequestInternal(a1, a2, -1073741790, a2 != 0, 0);
+  NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741790, a2 != 0LL, 0);
   if ( NtfsStatusDebugFlags )
   {
     v12 = 1217696;

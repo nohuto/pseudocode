@@ -31,8 +31,8 @@ DWORD RtlGetImageFileMachines(PCWSTR DosFileName, IMAGE_FILE_MACHINES *MachineTy
   NTSTATUS v13; // eax
   unsigned __int64 v14; // rcx
   unsigned __int64 v15; // rax
-  _DWORD *v16; // rcx
-  _DWORD *v17; // rcx
+  IMAGE_FILE_MACHINES *v16; // rcx
+  IMAGE_FILE_MACHINES *v17; // rcx
   PVOID BaseOfImage; // [rsp+58h] [rbp-130h] BYREF
   HANDLE SectionHandle; // [rsp+68h] [rbp-120h] BYREF
   ULONG_PTR ViewSize; // [rsp+78h] [rbp-110h] BYREF

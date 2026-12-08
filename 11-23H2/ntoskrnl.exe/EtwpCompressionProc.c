@@ -38,7 +38,7 @@ void __fastcall EtwpCompressionProc(unsigned int *a1)
     EtwpRelinquishCompressionTarget((__int64)a1);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)a1 + 143, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)a1 + 143);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a1 + 143);
     }
     KeAbPostRelease((ULONG_PTR)(a1 + 286));
   }

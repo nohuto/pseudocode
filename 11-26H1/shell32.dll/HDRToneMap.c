@@ -16,7 +16,7 @@
  */
 
 // Hidden C++ exception states: #wind=22
-__int64 __fastcall HDRToneMap(__int64 a1, __int64 *a2, float *a3, __int64 a4, float a5, __int64 *a6)
+__int64 __fastcall HDRToneMap(__int64 a1, __int64 *a2, float *a3, IWICBitmapSource *a4, float a5, __int64 *a6)
 {
   float v9; // xmm6_4
   int v10; // ebx
@@ -99,7 +99,7 @@ __int64 __fastcall HDRToneMap(__int64 a1, __int64 *a2, float *a3, __int64 a4, fl
   v70 = *a3;
   v9 = a5;
   v78 = 0LL;
-  v10 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)a4 + 32LL))(a4, &v78);
+  v10 = ((__int64 (__fastcall *)(IWICBitmapSource *, __int128 *))a4->lpVtbl->GetPixelFormat)(a4, &v78);
   if ( v10 < 0 )
   {
     v11 = 147LL;
@@ -118,7 +118,10 @@ LABEL_5:
   v13 = *(_DWORD *)(*(_QWORD *)a1 + 8LL);
   v69 = 0;
   v68 = 0;
-  v10 = (*(__int64 (__fastcall **)(__int64, unsigned int *, unsigned int *))(*(_QWORD *)a4 + 24LL))(a4, &v69, &v68);
+  v10 = ((__int64 (__fastcall *)(IWICBitmapSource *, unsigned int *, unsigned int *))a4->lpVtbl->GetSize)(
+          a4,
+          &v69,
+          &v68);
   if ( v10 < 0 )
   {
     v11 = 157LL;
@@ -130,7 +133,7 @@ LABEL_5:
   }
   v72 = 0.0;
   v73 = 0.0;
-  v10 = (*(__int64 (__fastcall **)(__int64, double *, double *))(*(_QWORD *)a4 + 40LL))(a4, &v72, &v73);
+  v10 = ((__int64 (__fastcall *)(IWICBitmapSource *, double *, double *))a4->lpVtbl->GetResolution)(a4, &v72, &v73);
   if ( v10 < 0 )
   {
     v11 = 165LL;
@@ -176,7 +179,7 @@ LABEL_82:
   v56 = 0LL;
   v57 = *(ID2D1ColorContext **)v58;
   v61 = 0LL;
-  HDRMaxLuminance = (*(__int64 (__fastcall **)(ID2D1DeviceContext *, __int64, _DWORD *, struct ID2D1Bitmap1 **))(*(_QWORD *)v65 + 464LL))(
+  HDRMaxLuminance = (*(__int64 (__fastcall **)(ID2D1DeviceContext *, IWICBitmapSource *, _DWORD *, struct ID2D1Bitmap1 **))(*(_QWORD *)v65 + 464LL))(
                       v65,
                       a4,
                       v55,

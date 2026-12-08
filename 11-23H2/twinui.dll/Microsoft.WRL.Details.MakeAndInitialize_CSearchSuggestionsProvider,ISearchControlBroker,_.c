@@ -24,7 +24,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSearchSuggestions
   __int64 v6; // rdx
   __int64 v7; // r8
   int *v8; // r9
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   _DWORD *v10; // rcx
   CSearchSuggestionsProvider *v12; // [rsp+30h] [rbp+8h] BYREF
   IUnknown *v13; // [rsp+38h] [rbp+10h] BYREF

@@ -40,7 +40,7 @@ NTSTATUS __fastcall VidSchDdiNotifyDpc(__int64 a1, __int64 a2, __int64 a3)
   {
     v15 = 0;
   }
-  ((void (__fastcall *)(int *, __int64))DxgCoreInterface[82])(&v13, 5043LL);
+  ((void (__fastcall *)(int *, __int64, __int64))DxgCoreInterface[82])(&v13, 5043LL, a3);
   if ( (DpiGetSchedulerCallbackState(a1) & 1) != 0 )
   {
     memset(&LockHandle, 0, sizeof(LockHandle));

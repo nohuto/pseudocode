@@ -52,7 +52,7 @@ void __fastcall TxfSetShortNameInfo(
   int v36; // [rsp+7Ch] [rbp-DCh] BYREF
   __int16 *v37; // [rsp+80h] [rbp-D8h] BYREF
   unsigned __int16 *v38; // [rsp+88h] [rbp-D0h]
-  ULONGLONG v39; // [rsp+90h] [rbp-C8h] BYREF
+  CLFS_LSN v39; // [rsp+90h] [rbp-C8h] BYREF
   char *v40; // [rsp+98h] [rbp-C0h] BYREF
   __int64 SnappedDupInfo; // [rsp+A0h] [rbp-B8h]
   char *v42[2]; // [rsp+A8h] [rbp-B0h] BYREF
@@ -99,7 +99,7 @@ void __fastcall TxfSetShortNameInfo(
     TxfAddUnicodeStringToLogRec((__int64)v44, v33, &v34, (_WORD *)PoolWithTag + 84, a5);
   }
   PoolWithTag[174] = a6;
-  v39 = TxfTransWriteLogArray(v43, v44, v33[0], 0, a1, 1, 1, (*PoolWithTag & 2) != 0 ? v34 : 0, 0LL);
+  v39.Internal = TxfTransWriteLogArray(v43, v44, v33[0], 0, a1, 1, 1, (*PoolWithTag & 2) != 0 ? v34 : 0, 0LL);
   TxfUpdateTxfDataAttributeMembers(
     (_LIST_ENTRY *)a1,
     a2[23],

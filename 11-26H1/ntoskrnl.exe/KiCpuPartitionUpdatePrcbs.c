@@ -8,7 +8,7 @@
  *     KeYieldProcessorEx
  */
 
-__int64 __fastcall KiCpuPartitionUpdatePrcbs(__int64 a1, __int64 a2)
+__int64 __fastcall KiCpuPartitionUpdatePrcbs(__int64 a1, struct _KAFFINITY_EX *a2)
 {
   __int64 Prcb; // rbx
   __int64 result; // rax
@@ -17,14 +17,14 @@ __int64 __fastcall KiCpuPartitionUpdatePrcbs(__int64 a1, __int64 a2)
   int v7; // [rsp+32h] [rbp-Eh]
   __int16 v8; // [rsp+36h] [rbp-Ah]
   unsigned int v9; // [rsp+58h] [rbp+18h] BYREF
-  unsigned int v10; // [rsp+60h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+60h] [rbp+20h] BYREF
 
   v7 = 0;
   v8 = 0;
   v9 = 0;
   v6 = 0;
-  v5[1] = *(unsigned __int16 **)(a2 + 8);
-  v5[0] = (unsigned __int16 *)a2;
+  v5[1] = (unsigned __int16 *)a2->Bitmap[0];
+  v5[0] = &a2->Count;
   while ( 1 )
   {
     result = KeEnumerateNextProcessor(&v9, v5);
@@ -33,7 +33,7 @@ __int64 __fastcall KiCpuPartitionUpdatePrcbs(__int64 a1, __int64 a2)
       break;
     }
     Prcb = KeGetPrcb(v9);
-    v10 = 0;
+    v10.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(Prcb + 48), 0LL) )
     {
       do

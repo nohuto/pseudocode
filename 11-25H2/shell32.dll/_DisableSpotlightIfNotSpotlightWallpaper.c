@@ -35,7 +35,7 @@ __int64 __fastcall _DisableSpotlightIfNotSpotlightWallpaper(unsigned __int16 *a1
   int v9; // edi
   __int64 v10; // rdx
   bool v11; // si
-  WCHAR *v12; // r14
+  unsigned __int16 *v12; // r14
   unsigned __int16 *v13; // rcx
   unsigned __int8 v14; // di
   char **v15; // rax
@@ -48,7 +48,7 @@ __int64 __fastcall _DisableSpotlightIfNotSpotlightWallpaper(unsigned __int16 *a1
   __int64 v23; // [rsp+40h] [rbp-29h]
   __int64 v24; // [rsp+48h] [rbp-21h]
   char *v25; // [rsp+50h] [rbp-19h] BYREF
-  const unsigned __int16 *v26; // [rsp+70h] [rbp+7h] BYREF
+  unsigned __int16 *v26; // [rsp+70h] [rbp+7h] BYREF
   int v27; // [rsp+78h] [rbp+Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
@@ -110,7 +110,7 @@ LABEL_29:
   v11 = IsDesktopSpotlightEnabled(v8);
   v21[0] = v11;
   v20 = 1;
-  v12 = (WCHAR *)&pszStart;
+  v12 = (unsigned __int16 *)&pszStart;
   if ( v11 )
   {
     v13 = (unsigned __int16 *)&pszStart;

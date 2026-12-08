@@ -30,7 +30,7 @@ __int64 __fastcall FsRtlAcquireFileExclusiveCommon(
   int v8; // ebx
   PDEVICE_OBJECT *v9; // rdi
   char v10; // r15
-  PDEVICE_OBJECT RelatedDeviceObject; // rbp
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // rbp
   PDEVICE_OBJECT BaseFileSystemDeviceObject; // rax
   __int64 v13; // r9
   PDEVICE_OBJECT DeviceAttachmentBaseRef; // r13
@@ -87,11 +87,12 @@ __int64 __fastcall FsRtlAcquireFileExclusiveCommon(
   {
     LOBYTE(v8) = 1;
   }
-  result = FsFilterCtrlInit((__int64)v33, 255, (__int64)RelatedDeviceObject, v13, (__int64)FileObject, v8);
+  result = FsFilterCtrlInit((__int64)v33, 255, RelatedDeviceObject, v13, (__int64)FileObject, v8);
   if ( (int)result >= 0 )
   {
     v33[4] = v31;
-    v33[5] = (PDEVICE_OBJECT)__PAIR64__(a5, v30);
+    LODWORD(v33[5]) = v30;
+    HIDWORD(v33[5]) = a5;
     v33[3] = (PDEVICE_OBJECT)__PAIR64__(v29, a2);
     v20 = KeGetCurrentThread();
     --v20->KernelApcDisable;

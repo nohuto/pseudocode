@@ -24,7 +24,7 @@ int __fastcall CHardwareButtonFlyout::Launch(
   v9 = 0LL;
   v10 = 0LL;
   *((_BYTE *)this + 400) = 0;
-  result = CDUINativeHwndHost::Create((__int64)this, (__int64)a2, a3, a4, &_ImageBase, &v10);
+  result = CDUINativeHwndHost::Create((__int64)this, (__int64)a2, a3, a4, (HINSTANCE)&_ImageBase, &v10);
   if ( result >= 0 )
   {
     v6 = v10;

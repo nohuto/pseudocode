@@ -51,7 +51,7 @@ __int64 __fastcall AppViewSwitchItemZOrderSort_CreateInstance(const struct _GUID
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x82,
-                           (unsigned int)"pcshell\\twinui\\appviewdatasource\\lib\\appviewswitchitemzordersort.cpp",
+                           (__int64)"pcshell\\twinui\\appviewdatasource\\lib\\appviewswitchitemzordersort.cpp",
                            v4);
   }
   return result;

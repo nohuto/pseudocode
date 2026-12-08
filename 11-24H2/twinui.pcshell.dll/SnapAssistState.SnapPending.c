@@ -19,7 +19,7 @@ void __fastcall SnapAssistState::SnapPending(
   HWND PropW; // rax
   HWND v8; // rbx
   HWND v9; // r8
-  __int64 *v10; // rax
+  struct IUnknown *v10; // rax
   _QWORD *v11; // rbx
   char v12; // [rsp+20h] [rbp-18h] BYREF
   __int64 v13; // [rsp+40h] [rbp+8h] BYREF
@@ -54,12 +54,12 @@ void __fastcall SnapAssistState::SnapPending(
     {
       v9 = v8;
 LABEL_7:
-      v10 = winrt::impl::consume_Windows_Internal_Shell_WindowSnapping_ISnapAssistCallback2<winrt::Windows::Internal::Shell::WindowSnapping::ISnapAssistCallback2>::TagWindowForSnapAnimation(
-              (__int64 *)this + 24,
-              &v13,
-              (__int64)v9,
-              (__int128 *)a3);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 26, v10);
+      v10 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_WindowSnapping_ISnapAssistCallback2<winrt::Windows::Internal::Shell::WindowSnapping::ISnapAssistCallback2>::TagWindowForSnapAnimation(
+                                 (__int64 *)this + 24,
+                                 &v13,
+                                 (__int64)v9,
+                                 (__int128 *)a3);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 26, v10);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
     }
   }

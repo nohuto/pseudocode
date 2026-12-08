@@ -24,7 +24,7 @@ KIRQL __fastcall MiLockWorkingSetForLargeMapping(__int64 a1, __int64 a2, int a3)
 
   if ( (*(_BYTE *)(a1 + 184) & 7) != 0 )
   {
-    SharedVm = (LONG *)MiGetSharedVm(a1);
+    SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     v9 = ExAcquireSpinLockExclusive(SharedVm);
     goto LABEL_10;
   }
@@ -39,7 +39,7 @@ KIRQL __fastcall MiLockWorkingSetForLargeMapping(__int64 a1, __int64 a2, int a3)
       memset(PoolMm, 0, 0x800uLL);
     }
   }
-  v7 = (LONG *)MiGetSharedVm(a1);
+  v7 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
   v8 = ExAcquireSpinLockExclusive(v7);
   v7[1] = 0;
   v9 = v8;
@@ -50,9 +50,9 @@ KIRQL __fastcall MiLockWorkingSetForLargeMapping(__int64 a1, __int64 a2, int a3)
       *(_QWORD *)(v5 + 624) = v4;
       return v9;
     }
-    MiUnlockWorkingSetExclusive(a1, v8);
+    MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)a1, v8);
     ExFreePoolWithTag(v4, 0);
-    SharedVm = (LONG *)MiGetSharedVm(a1);
+    SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
     ExAcquireSpinLockExclusive(SharedVm);
 LABEL_10:
     SharedVm[1] = 0;

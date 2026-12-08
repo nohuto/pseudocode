@@ -73,11 +73,11 @@ void __fastcall CDriverListener::HandleShellWarningAccepted(CDriverListener *thi
               v5 < 0) )
         {
 LABEL_11:
-          if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+            && WPP_GLOBAL_Control->Level >= 5u )
           {
-            WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, &WPP_640341ffe704312f5290c3b127ee24a4_Traceguids, v5);
+            WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, &WPP_640341ffe704312f5290c3b127ee24a4_Traceguids, v5);
           }
         }
       }

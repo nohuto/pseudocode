@@ -9,16 +9,16 @@
  */
 
 // Hidden C++ exception states: #wind=1
-_QWORD *__fastcall CAutoplayDeviceData::GetAutoPlayExtension(__int64 a1, _QWORD *a2)
+_QWORD *__fastcall CAutoplayDeviceData::GetAutoPlayExtension(__int64 a1, CLSID *a2)
 {
   __int64 v4; // rcx
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_62141177>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_62141177>::GetImpl'::`2'::impl);
   v4 = *(_QWORD *)(a1 + 544);
-  *a2 = v4;
+  *(_QWORD *)&a2->Data1 = v4;
   if ( v4 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
   }
-  return a2;
+  return &a2->Data1;
 }

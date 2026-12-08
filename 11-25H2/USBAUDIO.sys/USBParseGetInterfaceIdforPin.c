@@ -54,7 +54,7 @@ LABEL_9:
                                         36,
                                         7uLL);
           Descriptor = USBParseFindDescriptor(
-                         *(_QWORD *)(a1 + 40),
+                         *(struct _USB_CONFIGURATION_DESCRIPTOR **)(a1 + 40),
                          DescriptorInConfiguration,
                          *(unsigned __int16 *)&DescriptorInConfiguration[2].bDescriptorType,
                          &DescriptorInConfiguration->bLength + DescriptorInConfiguration->bLength);
@@ -79,7 +79,7 @@ LABEL_9:
                 *a3 = Descriptor[2].bLength;
               }
               Descriptor = USBParseFindDescriptor(
-                             *(_QWORD *)(a1 + 40),
+                             *(struct _USB_CONFIGURATION_DESCRIPTOR **)(a1 + 40),
                              DescriptorInConfiguration,
                              *(unsigned __int16 *)&DescriptorInConfiguration[2].bDescriptorType,
                              &Descriptor->bLength + Descriptor->bLength);

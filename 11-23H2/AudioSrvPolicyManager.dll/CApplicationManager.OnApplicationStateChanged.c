@@ -38,16 +38,16 @@ __int64 __fastcall CApplicationManager::OnApplicationStateChanged(
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
   v19 = v9;
   v11 = a5;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v12 = "LAUNCHED";
     if ( a5 )
     {
       v12 = "PENDING_TERMINATION";
     }
-    WPP_SF_Ss(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)"PENDING_TERMINATION", v10, a2, v12);
+    WPP_SF_Ss(WPP_GLOBAL_Control->Logger, (__int64)"PENDING_TERMINATION", v10, a2, v12);
   }
   v20 = 0LL;
   Application = CApplicationManager::GetApplication(v8, a2, a3, a4, &v20, 0, 0LL);

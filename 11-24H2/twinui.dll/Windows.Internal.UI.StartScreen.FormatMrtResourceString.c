@@ -62,7 +62,7 @@ LABEL_4:
     goto LABEL_8;
   }
   v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-          pv,
+          (HSTRING_HEADER *)pv,
           L"@{%s?%s}",
           a2,
           this);

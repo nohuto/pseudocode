@@ -28,7 +28,7 @@ __int64 __fastcall ConnectorSupportsFormat(
   int v5; // r14d
   unsigned int v6; // esi
   int SharedModeEnginePeriodicity; // eax
-  _QWORD *v9; // rbx
+  __int64 v9; // rbx
   HRESULT Instance; // ebx
   __int64 v11; // rax
   int v12; // eax
@@ -76,9 +76,9 @@ __int64 __fastcall ConnectorSupportsFormat(
   if ( (((_DWORD)a2 - 1) & 0xFFFFFFFD) == 0 )
   {
     v45[0] = 0LL;
-    v9 = *(_QWORD **)a1;
+    v9 = *(_QWORD *)a1;
     wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset(v45);
-    wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>::copy_to<CAudioSession>(v9 + 5, v45);
+    wil::com_ptr_t<CAudioSession,wil::err_returncode_policy>::copy_to<CAudioSession>((__int64 *)(v9 + 40), v45);
     *(_QWORD *)&v46.Data1 = 0LL;
     v47 = (__int64 *)&v46;
     ppv = 0LL;

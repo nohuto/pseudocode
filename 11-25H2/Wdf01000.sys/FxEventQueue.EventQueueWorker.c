@@ -29,7 +29,8 @@ void __fastcall FxEventQueue::EventQueueWorker(FxEventQueue *this)
   m_Globals = this->m_PkgPnp->m_Globals;
   if ( m_Globals->FxTrackDriverForMiniDumpLog )
   {
-    *(_QWORD *)((unsigned int)(unk_1400C8040 * HIDWORD(KeGetPcr()[1].LockArray)) + unk_1400C8030) = m_Globals;
+    *(_FX_DRIVER_GLOBALS *volatile *)((char *)&FxLibraryGlobals.DriverTracker.m_DriverUsage->FxDriverGlobals
+                                    + FxLibraryGlobals.DriverTracker.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) = m_Globals;
   }
   m_PkgPnp = this->m_PkgPnp;
   v4 = KeAcquireSpinLockRaiseToDpc(&this->m_QueueLock.m_Lock);

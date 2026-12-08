@@ -12,16 +12,21 @@
 
 __int64 __fastcall SeCreateAccessStateFromSubjectContext(__int64 a1, _QWORD *a2, _QWORD *a3, int a4, _DWORD *a5)
 {
-  void *v7; // rcx
+  PVOID v7; // rcx
   int AccessStateFromSubjectContext; // edi
 
-  v7 = *(void **)a1;
+  v7 = *(PVOID *)a1;
   if ( v7 )
   {
     PsReferenceSiloContext(v7);
   }
   PsReferenceSiloContext(*(PVOID *)(a1 + 16));
-  AccessStateFromSubjectContext = SepCreateAccessStateFromSubjectContext((_OWORD *)a1, a2, a3, a4, a5);
+  AccessStateFromSubjectContext = SepCreateAccessStateFromSubjectContext(
+                                    (_OWORD *)a1,
+                                    (struct _ACCESS_STATE *)a2,
+                                    (struct _KLOCK_ENTRIES *)a3,
+                                    a4,
+                                    a5);
   if ( AccessStateFromSubjectContext < 0 )
   {
     if ( *(_QWORD *)a1 )

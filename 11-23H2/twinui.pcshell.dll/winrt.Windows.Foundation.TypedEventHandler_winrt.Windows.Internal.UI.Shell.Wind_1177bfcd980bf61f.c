@@ -7,7 +7,7 @@
  */
 
 _QWORD *__fastcall winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelTabsChangedEventArgs>::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelTabsChangedEventArgs>(
-        _QWORD *a1,
+        GUID *a1,
         __int64 a2,
         __m128d *a3)
 {
@@ -24,6 +24,6 @@ _QWORD *__fastcall winrt::Windows::Foundation::TypedEventHandler<winrt::Windows:
   _InterlockedExchangeAdd(&`winrt::get_module_lock'::`2'::s_lock, 1u);
   *((_DWORD *)v7 + 8) = 1;
   *(_QWORD *)v7 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelTabsChangedEventArgs>,_lambda_69f91e77421940a58b7abb1c2dc0e920_>::`vftable';
-  *a1 = v7;
-  return a1;
+  *(_QWORD *)&a1->Data1 = v7;
+  return &a1->Data1;
 }

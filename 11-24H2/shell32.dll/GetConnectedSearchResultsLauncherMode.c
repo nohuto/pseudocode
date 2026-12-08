@@ -18,11 +18,11 @@ __int64 __fastcall GetConnectedSearchResultsLauncherMode(struct IUnknown *a1, HW
   HMONITOR v6; // rsi
   IUnknown *v7; // rcx
   IUnknown *v8; // rdx
-  struct IUnknown *v9; // rbx
+  IUnknown *v9; // rbx
   __int64 v10; // rax
   IUnknown *v11; // rbx
   IUnknown *punkSite; // [rsp+20h] [rbp-60h] BYREF
-  struct IUnknown *v14; // [rsp+28h] [rbp-58h] BYREF
+  struct IShellItem v14; // [rsp+28h] [rbp-58h] BYREF
   int v15; // [rsp+30h] [rbp-50h] BYREF
   HWND v16; // [rsp+38h] [rbp-48h] BYREF
   tagRECT Rect; // [rsp+40h] [rbp-40h] BYREF
@@ -42,7 +42,7 @@ __int64 __fastcall GetConnectedSearchResultsLauncherMode(struct IUnknown *a1, HW
       && (Rect.left != mi.rcMonitor.left || Rect.right != mi.rcMonitor.right) )
     {
       *(_QWORD *)&Rect.left = 0LL;
-      LODWORD(v14) = 0;
+      LODWORD(v14.lpVtbl) = 0;
       v5 = Microsoft::WRL::Details::MakeAndInitialize<CLauncherUIModeWithDesktopSwitch,CLauncherUIModeWithDesktopSwitch,enum EC_HOST_UI_MODE &,enum LAUNCHER_SERVICES_OPTIONS,IUnknown * &>(
              (__int64 *)&Rect.left,
              &v15,
@@ -60,7 +60,7 @@ __int64 __fastcall GetConnectedSearchResultsLauncherMode(struct IUnknown *a1, HW
         }
         IUnknown_SetSite(v7, punkSite);
         punkSite = 0LL;
-        LODWORD(v14) = 0;
+        LODWORD(v14.lpVtbl) = 0;
         *(_DWORD *)(*(_QWORD *)&Rect.left + 180LL) = 16;
         Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalRelease((__int64 *)&punkSite);
         v5 = Microsoft::WRL::Details::MakeAndInitialize<CSourceViewSizePreference,CSourceViewSizePreference,enum APPLICATION_VIEW_SIZE_PREFERENCE,unsigned short const (&)[18],HWND__ * &>(
@@ -80,9 +80,9 @@ __int64 __fastcall GetConnectedSearchResultsLauncherMode(struct IUnknown *a1, HW
           }
           v9 = punkSite;
           IUnknown_SetSite(punkSite, v8);
-          v14 = v9;
-          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v14);
-          v14 = 0LL;
+          v14.lpVtbl = (struct IShellItemVtbl *)v9;
+          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v14);
+          v14.lpVtbl = 0LL;
           *a3 = v9;
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
         }
@@ -92,7 +92,7 @@ __int64 __fastcall GetConnectedSearchResultsLauncherMode(struct IUnknown *a1, HW
     else
     {
       *(_QWORD *)&Rect.left = 0LL;
-      LODWORD(v14) = 0;
+      LODWORD(v14.lpVtbl) = 0;
       v5 = Microsoft::WRL::Details::MakeAndInitialize<CLauncherUIModeWithDesktopSwitch,CLauncherUIModeWithDesktopSwitch,enum EC_HOST_UI_MODE &,enum LAUNCHER_SERVICES_OPTIONS,IUnknown * &>(
              (__int64 *)&Rect.left,
              &v15,
@@ -115,7 +115,7 @@ __int64 __fastcall GetConnectedSearchResultsLauncherMode(struct IUnknown *a1, HW
           v11 = 0LL;
         }
         punkSite = v11;
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&punkSite);
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&punkSite);
         punkSite = 0LL;
         *a3 = v11;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&punkSite);

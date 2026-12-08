@@ -76,7 +76,7 @@ _QWORD *PsUpdateActiveProcessAffinity()
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PspAffinityUpdateLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PspAffinityUpdateLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PspAffinityUpdateLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspAffinityUpdateLock);
   return KeLeaveCriticalRegionThread((__int64)CurrentThread);

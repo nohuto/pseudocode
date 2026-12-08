@@ -15,7 +15,7 @@ __int64 __fastcall CMenuDeskBar::Popup(unsigned __int64 this, struct _POINTL *a2
   const RECT *v5; // rbp
   struct _POINTL *v6; // r14
   __int64 v9; // rcx
-  char *v10; // r15
+  unsigned __int64 v10; // r15
   IUnknown *v11; // rcx
   int v12; // r12d
   __int64 v13; // rcx
@@ -41,12 +41,12 @@ __int64 __fastcall CMenuDeskBar::Popup(unsigned __int64 this, struct _POINTL *a2
   else
   {
     v9 = *(_QWORD *)(this + 40);
-    v10 = (char *)(this - 136);
+    v10 = this - 136;
     if ( v9 )
     {
       (*(void (__fastcall **)(__int64, _QWORD, __int64))(*(_QWORD *)v9 + 80LL))(
         v9,
-        this & ((unsigned __int128)-(__int128)(unsigned __int64)v10 >> 64),
+        this & ((unsigned __int128)-(__int128)v10 >> 64),
         1LL);
     }
     v11 = *(IUnknown **)(this - 72);
@@ -89,7 +89,7 @@ __int64 __fastcall CMenuDeskBar::Popup(unsigned __int64 this, struct _POINTL *a2
           0LL);
       }
     }
-    SafeRelease<IViewSettings>((__int64 *)&ppvOut);
+    SafeRelease<IViewSettings>((IUnknown *)&ppvOut);
     return (unsigned int)v12;
   }
 }

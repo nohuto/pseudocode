@@ -26,7 +26,7 @@ __int64 __fastcall PipEnumerateCompleted(_QWORD *MaxDataSize)
   _QWORD *v1; // rdi
   unsigned int *v3; // rcx
   unsigned int i; // edi
-  ULONG_PTR v5; // rdx
+  struct _DEVICE_OBJECT *v5; // rdx
   struct _KTHREAD *CurrentThread; // rax
   char *Children; // rax
   __int64 v8; // r8
@@ -38,7 +38,7 @@ __int64 __fastcall PipEnumerateCompleted(_QWORD *MaxDataSize)
   __int64 v14; // rcx
   __int64 v16; // rsi
   char *j; // rdi
-  PDEVICE_OBJECT ChildPdo; // rax
+  struct _DEVICE_OBJECT *ChildPdo; // rax
   bool v19; // zf
   __int64 v20; // rax
   PVOID P; // [rsp+50h] [rbp+8h] BYREF
@@ -69,7 +69,7 @@ __int64 __fastcall PipEnumerateCompleted(_QWORD *MaxDataSize)
   {
     for ( i = 0; i < *v3; ++i )
     {
-      v5 = *(_QWORD *)&v3[2 * i + 2];
+      v5 = *(struct _DEVICE_OBJECT **)&v3[2 * i + 2];
       if ( !v5 )
       {
         IoAddTriageDumpDataBlock((__int64)MaxDataSize, (PVOID)0x388);
@@ -111,7 +111,7 @@ __int64 __fastcall PipEnumerateCompleted(_QWORD *MaxDataSize)
       ChildPdo = PiSwGetChildPdo((PDEVICE_OBJECT)MaxDataSize[4], (__int64)j, v8);
       if ( ChildPdo )
       {
-        PipProcessEnumeratedChildDevice((__int64)MaxDataSize, (ULONG_PTR)ChildPdo);
+        PipProcessEnumeratedChildDevice((__int64)MaxDataSize, ChildPdo);
       }
     }
   }

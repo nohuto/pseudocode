@@ -60,7 +60,7 @@ __int64 __fastcall ACPIBuildProcessThermalZoneCheckType(__int64 a1)
   {
     v7 = ACPIVerifyAndCopyFirmwareDependencies(*(__int64 **)(v1 + 760), a1 + 80, (_QWORD *)(v1 + 648));
     dword_1C006F938 = 0;
-    pszDest = 0;
+    pszDest[0] = 0;
     v8 = v7;
     FreeDataBuffs(a1 + 80, 1LL, v9);
     if ( v8 >= 0 )
@@ -119,7 +119,7 @@ __int64 __fastcall ACPIBuildProcessThermalZoneCheckType(__int64 a1)
         v25 = gdwfAMLI;
         *(_QWORD *)(a1 + 56) = v4;
         dword_1C006F938 = 0;
-        pszDest = 0;
+        pszDest[0] = 0;
         if ( (v25 & 4) != 0 )
         {
           _InterlockedIncrement(v4 + 2);
@@ -145,7 +145,7 @@ __int64 __fastcall ACPIBuildProcessThermalZoneCheckType(__int64 a1)
         v27 = gdwfAMLI;
         *(_QWORD *)(a1 + 56) = v14;
         dword_1C006F938 = 0;
-        pszDest = 0;
+        pszDest[0] = 0;
         if ( (v27 & 4) != 0 )
         {
           _InterlockedIncrement((volatile signed __int32 *)v14 + 2);

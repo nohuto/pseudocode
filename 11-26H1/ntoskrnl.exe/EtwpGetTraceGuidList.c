@@ -46,7 +46,7 @@ LABEL_12:
       }
       if ( v10 <= a3 )
       {
-        *(_OWORD *)(a2 + 16LL * (v10 - 1)) = *(_OWORD *)&(*(&EtwpUmglProviders)[2 * i])[0];
+        *(GUID *)(a2 + 16LL * (v10 - 1)) = *(&EtwpUmglProviders)[2 * i];
       }
     }
     if ( a3 >= v10 )

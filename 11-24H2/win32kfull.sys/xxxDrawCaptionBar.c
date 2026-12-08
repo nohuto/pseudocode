@@ -116,7 +116,7 @@ char __fastcall xxxDrawCaptionBar(struct tagWND *a1, Gre::Base *a2, __int16 a3)
       return v6;
     }
   }
-  GetRect(a1, (__int64)&qrc, 34);
+  GetRect(a1, &qrc, 34);
   if ( *(_DWORD *)(W32GetUserSessionState(v7) + 44456)
     || (v8 = *(_DWORD *)(W32GetUserSessionState(v8) + 54356) & 0x80000010, (_DWORD)v8 != -2147483632) )
   {

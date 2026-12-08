@@ -92,7 +92,7 @@ NTSTATUS __fastcall NvmeAdapterSurpriseRemovalIrp(__int64 a1, _IRP *a2)
       NvmeAdapterCompleteAllRequestsForSurpriseRemove(v4);
     }
     NvmeAdapterReleaseRemoveLockAndWait(v4);
-    NvmeAdapterReleaseResources(v4, (__int64)a2, v10);
+    NvmeAdapterReleaseResources(v4, a2, v10);
   }
   if ( StorEtwLoggingEnabled )
   {

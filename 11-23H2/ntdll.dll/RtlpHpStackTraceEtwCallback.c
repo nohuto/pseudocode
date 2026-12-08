@@ -17,7 +17,7 @@ void __fastcall RtlpHpStackTraceEtwCallback(LPCGUID SourceId, ULONG IsEnabled, U
   __int128 v7; // [rsp+30h] [rbp-48h] BYREF
   int HeapInformation; // [rsp+40h] [rbp-38h] BYREF
   __int64 v9; // [rsp+48h] [rbp-30h]
-  __int64 (__fastcall *v10)(void *, size_t); // [rsp+50h] [rbp-28h]
+  __int64 (__fastcall *v10)(char *, size_t, int *); // [rsp+50h] [rbp-28h]
   signed __int32 *v11; // [rsp+58h] [rbp-20h]
 
   if ( IsEnabled == 2 )

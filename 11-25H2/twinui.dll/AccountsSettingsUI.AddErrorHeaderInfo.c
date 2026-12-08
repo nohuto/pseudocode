@@ -25,7 +25,12 @@ void __fastcall AccountsSettingsUI::AddErrorHeaderInfo(AccountsSettingsUI *this,
     memset(v7, 0, 24);
     v9 = 0LL;
     v8 = 0;
-    if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, a2, v6, (const unsigned __int16 **)&v9, &v8)
+    if ( Windows::Internal::ResourceString::FindAndSize(
+           (HINSTANCE)&_ImageBase,
+           a2,
+           v6,
+           (const unsigned __int16 **)&v9,
+           &v8)
       && (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                 (LPVOID *)v7,
                 (__int64)v9,

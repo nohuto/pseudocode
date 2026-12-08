@@ -40,7 +40,7 @@ __int64 __fastcall CGlobalRudeWindowManager::RuntimeClassInitialize(
   {
     v4 = std::make_shared<wil::srwlock,>(v13);
     std::shared_ptr<wil::srwlock>::operator=((__int64 *)this + 98, v4);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v13);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v13);
     v18 = 0LL;
     v5 = *(__int64 (**)(void))(**(_QWORD **)v3 + 88LL);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
@@ -51,7 +51,7 @@ __int64 __fastcall CGlobalRudeWindowManager::RuntimeClassInitialize(
     LODWORD(v18) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x8A,
-                     (unsigned int)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
+                     (__int64)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
                      (const char *)&v18);
     return (unsigned int)v18;
   }

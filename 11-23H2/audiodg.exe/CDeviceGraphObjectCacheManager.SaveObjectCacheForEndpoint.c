@@ -16,25 +16,25 @@ __int64 __fastcall CDeviceGraphObjectCacheManager::SaveObjectCacheForEndpoint(
         struct CDeviceGraphObjectCache *a3)
 {
   char *v5; // rbx
-  IUnknownVtbl *lpVtbl; // [rsp+50h] [rbp+18h] BYREF
+  struct IUnknown v7; // [rsp+50h] [rbp+18h] BYREF
   struct IUnknown v8; // [rsp+58h] [rbp+20h] BYREF
 
   v8.lpVtbl = 0LL;
   v5 = (char *)a3 + 16;
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v8);
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v8);
   if ( (int)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IDeviceGraphObjectCache,IDeviceGraphObjectCacheInternal>::GetWeakReference(
               (__int64)v5,
               &v8) < 0 )
   {
     JUMPOUT(0x140048110LL);
   }
-  lpVtbl = v8.lpVtbl;
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>::InternalAddRef((__int64 *)&lpVtbl);
+  v7.lpVtbl = v8.lpVtbl;
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>>::InternalAddRef((__int64 *)&v7);
   ATL::CAtlMap<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,Microsoft::WRL::ComPtr<IWeakReference>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>,ATL::CElementTraits<Microsoft::WRL::ComPtr<IWeakReference>>>::SetAt(
     (__int64)this + 24,
     a2,
-    (__int64 *)&lpVtbl);
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&lpVtbl);
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)&v8);
+    (__int64 *)&v7);
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v7);
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&v8);
   return 0LL;
 }

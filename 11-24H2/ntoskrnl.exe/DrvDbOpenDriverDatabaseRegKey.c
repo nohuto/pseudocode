@@ -65,7 +65,7 @@ __int64 __fastcall DrvDbOpenDriverDatabaseRegKey(
   v15 = v16[0];
   --CurrentThread->KernelApcDisable;
   ExAcquireResourceExclusiveLite((PERESOURCE)v15[9].Buffer, 1u);
-  if ( (*(_DWORD *)&v15[4].Length & 1) != 0 || (v12 = DrvDbLoadDatabaseNode(a1, v15), v12 >= 0) )
+  if ( (*(_DWORD *)&v15[4].Length & 1) != 0 || (v12 = DrvDbLoadDatabaseNode(a1, (__int64)v15), v12 >= 0) )
   {
     v12 = PnpCtxRegOpenKey(*(_QWORD *)a1, *(char **)&v15[6].Length, 0LL, 0, a3, a5);
     if ( (*(_DWORD *)&v15[4].Length & 1) == 0 )

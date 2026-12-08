@@ -11,12 +11,12 @@ void __fastcall CDisplayElement::OnDestroy(CDisplayElement *this)
 {
   __int64 v2; // rcx
 
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 26);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 26);
   v2 = *((_QWORD *)this + 28);
   if ( v2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 104LL))(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 28);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 28);
   DirectUI::Element::OnDestroy((__int64)this);
 }

@@ -25,7 +25,7 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
         const void **a2,
         struct CMILMatrix *a3,
         __m128 *a4,
-        __int64 a5)
+        struct D2D_SIZE_F *a5)
 {
   char v8; // r12
   char v9; // r15
@@ -52,7 +52,7 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
   int v31; // eax
   DWORD v32; // r9d
   __int64 v33; // rax
-  char *v34; // rdx
+  const void **v34; // rdx
   unsigned int v35; // [rsp+20h] [rbp-51h]
   float v36; // [rsp+30h] [rbp-41h] BYREF
   __int64 v37; // [rsp+34h] [rbp-3Dh]
@@ -102,13 +102,13 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
           v33 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 1) + 144LL))(*((_QWORD *)this + 1));
           if ( a2 )
           {
-            v34 = (char *)(a2 + 2);
+            v34 = a2 + 2;
           }
           else
           {
             v34 = 0LL;
           }
-          (*(void (__fastcall **)(__int64, char *))(*(_QWORD *)v33 + 112LL))(v33, v34);
+          (*(void (__fastcall **)(__int64, const void **))(*(_QWORD *)v33 + 112LL))(v33, v34);
         }
         v14 = *((_QWORD *)this + 32);
         if ( *((_QWORD *)this + 31) )
@@ -120,7 +120,8 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
           }
           CTreeEffectLayer::PushLayerTransformOnExplicitSurfaceInput(this);
           *(_QWORD *)(v15 + 8) = this;
-          v16 = (*(__int64 (__fastcall **)(_QWORD, const void **, __int64, _QWORD))(**((_QWORD **)this + 31) + 208LL))(
+          v16 = (*(__int64 (__fastcall **)(_QWORD, const void **, struct D2D_SIZE_F *, _QWORD))(**((_QWORD **)this + 31)
+                                                                                              + 208LL))(
                   *((_QWORD *)this + 31),
                   a2,
                   a5,
@@ -150,12 +151,12 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
           v41.top = v21 - v24;
           v25 = (float)(v21 - v24) + *((float *)this + 60);
           v41.left = v20 - _mm_cvtepi32_ps(v22).m128_f32[0];
-          v26 = *(float *)a5 - 0.0;
+          v26 = a5->width - 0.0;
           v41.right = v41.left + *((float *)this + 59);
           v41.bottom = v25;
           v27 = v26 / (v41.right - v41.left);
           v28 = v27;
-          v22.m128i_i32[0] = *(_DWORD *)(a5 + 4);
+          v22.m128i_i32[0] = LODWORD(a5->height);
           v36 = v28;
           v29 = 0.0 - v27 * v41.left;
           v39 = v29;

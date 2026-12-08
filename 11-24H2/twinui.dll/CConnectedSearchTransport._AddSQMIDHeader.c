@@ -12,30 +12,30 @@ __int64 __fastcall CConnectedSearchTransport::_AddSQMIDHeader(CConnectedSearchTr
 {
   __int64 v2; // r8
   int Error; // ebx
-  LPCWSTR lpszHeaders[3]; // [rsp+20h] [rbp-30h] BYREF
-  _QWORD v7[3]; // [rsp+38h] [rbp-18h] BYREF
+  HSTRING_HEADER lpszHeaders; // [rsp+20h] [rbp-30h] BYREF
+  HSTRING_HEADER v7; // [rsp+38h] [rbp-18h] BYREF
 
   v2 = *((_QWORD *)this + 11);
   Error = 0;
-  memset(v7, 0, sizeof(v7));
+  memset(&v7, 0, sizeof(v7));
   if ( v2 )
   {
     if ( *((_QWORD *)this + 8) )
     {
       Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                v7,
+                &v7,
                 L"M=%s;U=%s");
       if ( Error >= 0 )
       {
-        memset(lpszHeaders, 0, sizeof(lpszHeaders));
+        memset(&lpszHeaders, 0, sizeof(lpszHeaders));
         Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                  lpszHeaders,
+                  &lpszHeaders,
                   L"%s: %s",
                   L"X-SQM",
-                  v7[0]);
+                  v7.Reserved.Reserved1);
         if ( Error >= 0 )
         {
-          if ( HttpAddRequestHeadersW(a2, lpszHeaders[0], 0xFFFFFFFF, 0x20000000u) )
+          if ( HttpAddRequestHeadersW(a2, (LPCWSTR)lpszHeaders.Reserved.Reserved1, 0xFFFFFFFF, 0x20000000u) )
           {
             Error = 0;
           }
@@ -44,10 +44,10 @@ __int64 __fastcall CConnectedSearchTransport::_AddSQMIDHeader(CConnectedSearchTr
             Error = ResultFromKnownLastError();
           }
         }
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)lpszHeaders);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpszHeaders);
       }
     }
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v7);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v7);
   return (unsigned int)Error;
 }

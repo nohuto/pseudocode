@@ -12,7 +12,7 @@
 char __fastcall lambda_8fda44886fd2153a186b4a4a7446e511_::operator()(__int64 *a1, __int64 a2)
 {
   __int64 v4; // rsi
-  const RECT **v6; // rdi
+  __int64 v6; // rdi
   const RECT *v7; // r14
   const RECT *i; // rbx
   _QWORD v9[2]; // [rsp+20h] [rbp-58h] BYREF
@@ -30,19 +30,20 @@ char __fastcall lambda_8fda44886fd2153a186b4a4a7446e511_::operator()(__int64 *a1
     && ((*(unsigned __int8 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(v4 + 800) + 24LL))(*(_QWORD *)(v4 + 800), a2)
      || CGlobalRudeWindowManager::IsUsingPositioner(v4, a2, 3)) )
   {
-    v6 = (const RECT **)a1[1];
-    v7 = v6[1];
-    for ( i = *v6;
+    v6 = a1[1];
+    v7 = *(const RECT **)(v6 + 8);
+    for ( i = *(const RECT **)v6;
           i != v7
        && (!IntersectRect(&rcDst, i, &rcSrc2)
-        || *(_QWORD *)&rcDst.left != *(_QWORD *)&i->left
+        || rcDst.left != i->left
+        || rcDst.top != i->top
         || rcDst.right != i->right
         || rcDst.bottom != i->bottom);
           ++i )
     {
       ;
     }
-    if ( i != v6[1] )
+    if ( i != *(const RECT **)(v6 + 8) )
     {
       std::_Hash<std::_Uset_traits<HWND__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<HWND__ *>,0>>::_Insert<HWND__ * const &,std::_Nil>(
         (__int64 **)(v4 + 656),

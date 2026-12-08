@@ -51,9 +51,10 @@ char __fastcall PciUpdateSaveRestoreData(__int64 a1, __int64 a2)
   {
     PciReadDeviceConfig(a1, v16, 0x19u, 1u);
     PciReadDeviceConfig(a1, &v16[1], 0x1Au, 1u);
-    if ( !*(_WORD *)v16 )
+    if ( !v16[0] && !v16[1] )
     {
-      *(_WORD *)v16 = *(_WORD *)(a1 + 1360);
+      v16[0] = *(_BYTE *)(a1 + 1360);
+      v16[1] = *(_BYTE *)(a1 + 1361);
     }
     PciReadDeviceConfig(a1, (unsigned __int8 *)&v15 + 6, 0x3Eu, 2u);
   }

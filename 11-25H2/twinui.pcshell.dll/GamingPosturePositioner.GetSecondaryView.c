@@ -18,7 +18,7 @@
 __int64 *__fastcall GamingPosturePositioner::GetSecondaryView(RTL_SRWLOCK *this, __int64 *a2, struct IUnknown *a3)
 {
   HWND v6; // rax
-  __int64 v7; // rdi
+  signed __int64 v7; // rdi
   __int64 (__fastcall ****Ptr)(CWin32ApplicationView *, struct _GUID *, void **); // rdi
   __int64 (__fastcall ****v9)(CWin32ApplicationView *, struct _GUID *, void **); // r12
   struct IApplicationView *v10; // rdx
@@ -59,7 +59,7 @@ __int64 *__fastcall GamingPosturePositioner::GetSecondaryView(RTL_SRWLOCK *this,
               if ( (_DWORD)v17 == dwProcessId )
               {
                 wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-                  a2,
+                  (HSTRING_HEADER *)a2,
                   (__int64 *)Ptr);
                 goto LABEL_15;
               }

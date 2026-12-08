@@ -82,7 +82,7 @@ void __fastcall ndisDevicePnPEventNotifyMiniport(
         }
         else
         {
-          ndisWdfSetBusySync((__int64)a1, 0x25u, 0);
+          ndisWdfSetBusySync(a1, 0x25u, 0);
         }
       }
       ndisMInvokeDevicePnPEventNotifyHandler(a1, &NetDevicePnPEvent);

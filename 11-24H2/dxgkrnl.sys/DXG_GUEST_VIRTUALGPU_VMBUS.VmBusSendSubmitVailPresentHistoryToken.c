@@ -16,7 +16,7 @@ __int64 __fastcall DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSubmitVailPresentHistory
         __int64 a3,
         __int64 a4,
         __int64 a5,
-        __int64 a6,
+        struct _D3DKMT_PRESENTHISTORYTOKEN *a6,
         __int64 a7,
         __int64 a8,
         __int64 a9,
@@ -30,7 +30,7 @@ __int64 __fastcall DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSubmitVailPresentHistory
   int v20; // eax
   int v21; // edx
   _OWORD *v22; // rdx
-  _OWORD *v23; // rax
+  struct _D3DKMT_PRESENTHISTORYTOKEN *v23; // rax
   __int64 v24; // r9
   __int128 v25; // xmm1
   bool v26; // zf
@@ -90,28 +90,28 @@ __int64 __fastcall DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSubmitVailPresentHistory
     }
     *((_DWORD *)v16 + 17) = v21;
     v22 = v16 + 72;
-    v23 = (_OWORD *)a6;
+    v23 = a6;
     v24 = 8LL;
     do
     {
-      *v22 = *v23;
-      v22[1] = v23[1];
-      v22[2] = v23[2];
-      v22[3] = v23[3];
-      v22[4] = v23[4];
-      v22[5] = v23[5];
-      v22[6] = v23[6];
+      *v22 = *(_OWORD *)&v23->Model;
+      v22[1] = *(_OWORD *)&v23->Token.Flip.FenceValue;
+      v22[2] = *((_OWORD *)&v23->Token.SurfaceComplete + 1);
+      v22[3] = *((_OWORD *)&v23->Token.SurfaceComplete + 2);
+      v22[4] = *((_OWORD *)&v23->Token.SurfaceComplete + 3);
+      v22[5] = *((_OWORD *)&v23->Token.SurfaceComplete + 4);
+      v22[6] = *((_OWORD *)&v23->Token.SurfaceComplete + 5);
       v22 += 8;
-      v25 = v23[7];
-      v23 += 8;
+      v25 = *((_OWORD *)&v23->Token.SurfaceComplete + 6);
+      v23 = (struct _D3DKMT_PRESENTHISTORYTOKEN *)((char *)v23 + 128);
       *(v22 - 1) = v25;
       --v24;
     }
     while ( v24 );
-    *v22 = *v23;
-    v22[1] = v23[1];
-    v22[2] = v23[2];
-    *((_QWORD *)v22 + 6) = *((_QWORD *)v23 + 6);
+    *v22 = *(_OWORD *)&v23->Model;
+    v22[1] = *(_OWORD *)&v23->Token.Flip.FenceValue;
+    v22[2] = *((_OWORD *)&v23->Token.SurfaceComplete + 1);
+    *((_QWORD *)v22 + 6) = v23->Token.Flip.PresentLimitSemaphoreId;
     v26 = *((_DWORD *)v16 + 18) == 2;
     *((_QWORD *)v16 + 10) = a11;
     if ( v26 )
@@ -120,7 +120,7 @@ __int64 __fastcall DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSubmitVailPresentHistory
       *((_QWORD *)v16 + 15) = 0LL;
       *((_QWORD *)v16 + 12) = a10;
       *((_DWORD *)v16 + 33) = *((_DWORD *)v16 + 33) & 0xDDFFFFFF | 0x20000000;
-      *(_DWORD *)(a6 + 60) |= 0x20000000u;
+      a6->Token.Flip.Flags.Value |= 0x20000000u;
       *((_QWORD *)v16 + 18) = 0LL;
     }
     if ( a7 )

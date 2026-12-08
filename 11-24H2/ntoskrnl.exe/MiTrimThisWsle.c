@@ -26,7 +26,7 @@ __int64 __fastcall MiTrimThisWsle(
   unsigned int v15; // ebx
   unsigned __int64 v16; // r11
   int v17; // ebx
-  int v18; // eax
+  __int64 v18; // rax
   __int64 v19; // rax
   char PagePrivilege; // al
   __int64 v22; // r10
@@ -117,13 +117,13 @@ LABEL_10:
           {
             goto LABEL_13;
           }
-          v18 = v14 & (*(_DWORD *)(a1 + 184) >> 11);
+          LODWORD(v18) = v14 & (*(_DWORD *)(a1 + 184) >> 11);
         }
         else
         {
           v18 = *(_QWORD *)(a1 + 624) != 0LL;
         }
-        if ( !v18 )
+        if ( !(_DWORD)v18 )
         {
           goto LABEL_13;
         }

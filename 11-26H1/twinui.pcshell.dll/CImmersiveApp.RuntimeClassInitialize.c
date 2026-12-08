@@ -43,7 +43,7 @@ __int64 __fastcall CImmersiveApp::RuntimeClassInitialize(
   unsigned int v15; // r14d
   unsigned int v16; // edi
   int v17; // eax
-  int (__fastcall *v18)(volatile signed __int32 *, GUID *, GUID *, struct IImmersiveMonitor **); // rbx
+  int (__fastcall *v18)(struct IIAMServiceProvider *, GUID *, GUID *, struct IImmersiveMonitor **); // rbx
   __int64 v19; // rdi
   int (__fastcall *v20)(__int64, __int64 *); // rbx
   __int64 v21; // rdx
@@ -57,7 +57,7 @@ __int64 __fastcall CImmersiveApp::RuntimeClassInitialize(
   int v30; // [rsp+3Ch] [rbp-C4h]
   struct IImmersiveMonitor *v31; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v32; // [rsp+48h] [rbp-B8h] BYREF
-  volatile signed __int32 *v33; // [rsp+50h] [rbp-B0h] BYREF
+  struct IIAMServiceProvider *v33; // [rsp+50h] [rbp-B0h] BYREF
   volatile signed __int32 *v34; // [rsp+58h] [rbp-A8h] BYREF
   const unsigned __int16 *v35; // [rsp+60h] [rbp-A0h]
   unsigned __int16 *v36[3]; // [rsp+68h] [rbp-98h] BYREF
@@ -65,7 +65,7 @@ __int64 __fastcall CImmersiveApp::RuntimeClassInitialize(
 
   v35 = a3;
   v31 = a5;
-  v33 = (volatile signed __int32 *)a7;
+  v33 = a7;
   wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
     (__int64)v37,
     (__int64)"Initialization");
@@ -145,7 +145,7 @@ __int64 __fastcall CImmersiveApp::RuntimeClassInitialize(
       }
       (*(void (__fastcall **)(_QWORD, int *))(**((_QWORD **)this + 54) + 208LL))(*((_QWORD *)this + 54), &v29);
       v31 = 0LL;
-      v18 = *(int (__fastcall **)(volatile signed __int32 *, GUID *, GUID *, struct IImmersiveMonitor **))(*(_QWORD *)v33 + 24LL);
+      v18 = *(int (__fastcall **)(struct IIAMServiceProvider *, GUID *, GUID *, struct IImmersiveMonitor **))(*(_QWORD *)v33 + 24LL);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
       if ( v18(v33, &GUID_33ebffef_6a18_4802_8f40_9330e473ed1c, &GUID_33ebffef_6a18_4802_8f40_9330e473ed1c, &v31) >= 0 )
       {
@@ -177,11 +177,11 @@ __int64 __fastcall CImmersiveApp::RuntimeClassInitialize(
       {
         *(_QWORD *)v28 = v32;
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)v28);
-        CAsyncCallbackWithLambda__lambda_ac3f0695b3e319a649b082bba763ceda_____lambda_ac3f0695b3e319a649b082bba763ceda = Microsoft::WRL::Details::Make_CAsyncCallbackWithLambda__lambda_ac3f0695b3e319a649b082bba763ceda_____lambda_ac3f0695b3e319a649b082bba763ceda___(&v33, (volatile signed __int32 *)v28);
+        CAsyncCallbackWithLambda__lambda_ac3f0695b3e319a649b082bba763ceda_____lambda_ac3f0695b3e319a649b082bba763ceda = Microsoft::WRL::Details::Make_CAsyncCallbackWithLambda__lambda_ac3f0695b3e319a649b082bba763ceda_____lambda_ac3f0695b3e319a649b082bba763ceda___((volatile signed __int32 **)&v33, (volatile signed __int32 *)v28);
         v23 = (__int64)*CAsyncCallbackWithLambda__lambda_ac3f0695b3e319a649b082bba763ceda_____lambda_ac3f0695b3e319a649b082bba763ceda;
         v34 = *CAsyncCallbackWithLambda__lambda_ac3f0695b3e319a649b082bba763ceda_____lambda_ac3f0695b3e319a649b082bba763ceda;
         *CAsyncCallbackWithLambda__lambda_ac3f0695b3e319a649b082bba763ceda_____lambda_ac3f0695b3e319a649b082bba763ceda = 0LL;
-        v24 = v33;
+        v24 = (volatile signed __int32 *)v33;
         if ( v33 )
         {
           v33 = 0LL;

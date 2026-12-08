@@ -20,30 +20,30 @@
  *     SetPrpFromBuffer
  */
 
-__int64 __fastcall NvmeNamespaceStorageProtocolCommandIoctl(__int64 a1, __int64 a2, _BYTE *a3)
+__int64 __fastcall NvmeNamespaceStorageProtocolCommandIoctl(__int64 a1, PIRP a2, _BYTE *a3)
 {
   int v3; // ebx
-  __int64 v5; // rdx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
   __int64 v7; // rcx
   char *v8; // r12
   unsigned int v9; // esi
   PHYSICAL_ADDRESS *ExtendedCommand; // r15
   int ProtocolCommandEffects; // edi
-  _DWORD *v12; // rsi
+  _IRP *MasterIrp; // rsi
   bool v13; // zf
   unsigned __int64 v14; // rcx
-  __int64 v15; // rdx
-  int *v16; // rax
+  _IO_STACK_LOCATION *v15; // rdx
+  int *Information; // rax
   int v18; // eax
-  unsigned int v19; // eax
-  __int64 v20; // r12
+  unsigned int Flink_high; // eax
+  __int64 Pointer_high; // r12
   int v21; // edi
   __int64 v22; // r8
   int v23; // edx
   int v24; // eax
   int v25; // ecx
   const EVENT_DESCRIPTOR *v26; // rdx
-  __int64 v27; // rdx
+  __int64 SecurityContext; // rdx
   char v28; // r15
   _BYTE *v29; // r9
   unsigned __int8 v30; // r10
@@ -74,7 +74,7 @@ __int64 __fastcall NvmeNamespaceStorageProtocolCommandIoctl(__int64 a1, __int64 
   v3 = 0;
   v51 = a3;
   v48 = 0;
-  v5 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   *a3 = 1;
   v7 = *(_QWORD *)(a1 + 16);
   v8 = 0LL;
@@ -85,29 +85,29 @@ __int64 __fastcall NvmeNamespaceStorageProtocolCommandIoctl(__int64 a1, __int64 
   ExtendedCommand = 0LL;
   if ( (*(_BYTE *)(v7 + 136) & 2) == 0 )
   {
-    v12 = *(_DWORD **)(a2 + 24);
-    if ( !v12 )
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
+    if ( !MasterIrp )
     {
       ProtocolCommandEffects = -1073741811;
 LABEL_5:
       v9 = 0;
       goto LABEL_6;
     }
-    if ( *(_DWORD *)(v5 + 16) < 0x10u )
+    if ( CurrentStackLocation->Parameters.Create.Options < 0x10 )
     {
       ProtocolCommandEffects = -1073741820;
       goto LABEL_5;
     }
-    if ( (int)v12[3] < 0 )
+    if ( SHIDWORD(MasterIrp->MdlAddress) < 0 )
     {
-      return NvmeAdapterDeviceControlIrpFromNamespace(*(_QWORD *)(v7 + 128), (_SLIST_HEADER *)v7, a2);
+      return NvmeAdapterDeviceControlIrpFromNamespace(*(_QWORD *)(v7 + 128), (_SLIST_HEADER *)v7, (__int64)a2);
     }
-    ProtocolCommandEffects = NvmeValidateProtocolCommandIoctl(v7, a2);
+    ProtocolCommandEffects = NvmeValidateProtocolCommandIoctl(v7, (__int64)a2);
     if ( ProtocolCommandEffects < 0 )
     {
       goto LABEL_5;
     }
-    ProtocolCommandEffects = NvmeGetProtocolCommandEffects(*(_QWORD *)(a1 + 16), a2, &v48, v49);
+    ProtocolCommandEffects = NvmeGetProtocolCommandEffects(*(_QWORD *)(a1 + 16), (__int64)a2, &v48, v49);
     if ( ProtocolCommandEffects < 0 )
     {
       goto LABEL_5;
@@ -115,39 +115,40 @@ LABEL_5:
     if ( v48 )
     {
       v7 = *(_QWORD *)(a1 + 16);
-      return NvmeAdapterDeviceControlIrpFromNamespace(*(_QWORD *)(v7 + 128), (_SLIST_HEADER *)v7, a2);
+      return NvmeAdapterDeviceControlIrpFromNamespace(*(_QWORD *)(v7 + 128), (_SLIST_HEADER *)v7, (__int64)a2);
     }
-    v18 = v12[20] & 3;
+    v18 = (__int64)MasterIrp->UserEvent & 3;
     if ( v18 )
     {
       if ( v18 != 1 )
       {
-        if ( v18 != 2 || v12[8] || !v12[9] )
+        if ( v18 != 2 || LODWORD(MasterIrp->ThreadListEntry.Flink) || !HIDWORD(MasterIrp->ThreadListEntry.Flink) )
         {
           goto LABEL_31;
         }
         goto LABEL_38;
       }
-      if ( !v12[8] )
+      if ( !LODWORD(MasterIrp->ThreadListEntry.Flink) )
       {
         goto LABEL_31;
       }
     }
-    else if ( v12[8] )
+    else if ( LODWORD(MasterIrp->ThreadListEntry.Flink) )
     {
 LABEL_31:
-      v12[4] = 3;
+      MasterIrp->Flags = 3;
       ProtocolCommandEffects = -1056964602;
       goto LABEL_5;
     }
-    if ( v12[9] )
+    if ( HIDWORD(MasterIrp->ThreadListEntry.Flink) )
     {
       goto LABEL_31;
     }
 LABEL_38:
-    if ( v12[14] == 2 && !_bittest64((const signed __int64 *)(*(_QWORD *)(a1 + 16) + 584LL), 0x25u) )
+    if ( LODWORD(MasterIrp->IoStatus.Information) == 2
+      && !_bittest64((const signed __int64 *)(*(_QWORD *)(a1 + 16) + 584LL), 0x25u) )
     {
-      v12[4] = 3;
+      MasterIrp->Flags = 3;
       ProtocolCommandEffects = -1056964601;
       goto LABEL_5;
     }
@@ -157,33 +158,33 @@ LABEL_38:
       ProtocolCommandEffects = -1073741670;
       goto LABEL_5;
     }
-    v19 = v12[9];
-    if ( v19 )
+    Flink_high = HIDWORD(MasterIrp->ThreadListEntry.Flink);
+    if ( Flink_high )
     {
-      v20 = (unsigned int)v12[13];
+      Pointer_high = HIDWORD(MasterIrp->IoStatus.Pointer);
     }
     else
     {
-      v19 = v12[8];
-      if ( !v19 )
+      Flink_high = (unsigned int)MasterIrp->ThreadListEntry.Flink;
+      if ( !Flink_high )
       {
         v21 = 0;
         goto LABEL_54;
       }
-      v20 = (unsigned int)v12[12];
+      Pointer_high = (unsigned int)MasterIrp->IoStatus.Status;
     }
-    v8 = (char *)v12 + v20;
-    LODWORD(Size) = v19;
+    v8 = (char *)MasterIrp + Pointer_high;
+    LODWORD(Size) = Flink_high;
     if ( v8 )
     {
-      ProtocolCommandEffects = NvmeAllocateDmaBuffer(*(_QWORD *)(a1 + 16), v19, (__int64)a3, v52, &v52[1], 0);
+      ProtocolCommandEffects = NvmeAllocateDmaBuffer(*(_QWORD *)(a1 + 16), Flink_high, (__int64)a3, v52, &v52[1], 0);
       if ( ProtocolCommandEffects < 0 )
       {
         v9 = Size;
         goto LABEL_6;
       }
       v21 = Size;
-      if ( v12[9] )
+      if ( HIDWORD(MasterIrp->ThreadListEntry.Flink) )
       {
         memset_0(v52[0], 0, (unsigned int)Size);
       }
@@ -197,7 +198,7 @@ LABEL_38:
       v21 = Size;
     }
 LABEL_54:
-    *(_DWORD *)(ExtendedCommand->QuadPart + 4256) = (v12[14] == 1) | *(_DWORD *)(ExtendedCommand->QuadPart + 4256) & 0xFFFFFFFE;
+    *(_DWORD *)(ExtendedCommand->QuadPart + 4256) = (LODWORD(MasterIrp->IoStatus.Information) == 1) | *(_DWORD *)(ExtendedCommand->QuadPart + 4256) & 0xFFFFFFFE;
     *(_DWORD *)(ExtendedCommand->QuadPart + 4256) |= 0x20u;
     *(_DWORD *)(ExtendedCommand->QuadPart + 4256) = (v8 != 0LL ? 2 : 0) | *(_DWORD *)(ExtendedCommand->QuadPart + 4256) & 0xFFFFFFFD;
     *(_DWORD *)(ExtendedCommand->QuadPart + 4256) &= ~0x40u;
@@ -212,17 +213,17 @@ LABEL_54:
     *(_DWORD *)(ExtendedCommand->QuadPart + 4248) = v21;
     v22 = ExtendedCommand->QuadPart + 4096;
     v23 = *(_DWORD *)(a1 + 56);
-    *(_BYTE *)v22 = *((_BYTE *)v12 + 80);
+    *(_BYTE *)v22 = MasterIrp->UserEvent;
     v24 = *(_DWORD *)v22;
-    v25 = v12[20] ^ *(_DWORD *)v22;
+    v25 = LODWORD(MasterIrp->UserEvent) ^ *(_DWORD *)v22;
     *(_DWORD *)(v22 + 4) = v23;
     *(_DWORD *)v22 = v24 ^ v25 & 0x300;
-    *(_DWORD *)(v22 + 40) = v12[30];
-    *(_DWORD *)(v22 + 44) = v12[31];
-    *(_DWORD *)(v22 + 48) = v12[32];
-    *(_DWORD *)(v22 + 52) = v12[33];
-    *(_DWORD *)(v22 + 56) = v12[34];
-    *(_DWORD *)(v22 + 60) = v12[35];
+    *(_DWORD *)(v22 + 40) = MasterIrp->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink;
+    *(_DWORD *)(v22 + 44) = MasterIrp->Tail.Apc.SpareLong0;
+    *(_DWORD *)(v22 + 48) = *((_DWORD *)&MasterIrp->Tail.CompletionKey + 2);
+    *(_DWORD *)(v22 + 52) = *((_DWORD *)&MasterIrp->Tail.CompletionKey + 3);
+    *(_DWORD *)(v22 + 56) = MasterIrp->Tail.Overlay.DeviceQueueEntry.SortKey;
+    *(_DWORD *)(v22 + 60) = *((_DWORD *)&MasterIrp->Tail.CompletionKey + 5);
     v9 = Size;
     if ( !v8
       || (unsigned int)SetPrpFromBuffer(
@@ -248,27 +249,27 @@ LABEL_54:
   }
   ProtocolCommandEffects = -1073741637;
 LABEL_6:
-  *(_QWORD *)(a2 + 56) = 0LL;
+  a2->IoStatus.Information = 0LL;
   if ( ExtendedCommand )
   {
     _interlockedbittestandreset((volatile signed __int32 *)(ExtendedCommand->QuadPart + 4256), 3u);
-    NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), (__int64)ExtendedCommand);
+    NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), (_IRP *)ExtendedCommand);
   }
   if ( v52[0] )
   {
     NvmeFreeDmaBuffer(*(_QWORD *)(a1 + 16), v9, (__int64)a3, (__int64)v52[0], (__int64)v52[1]);
   }
   v13 = StorEtwLoggingEnabled == 0;
-  *(_BYTE *)(a2 + 141) = -84;
-  *(_DWORD *)(a2 + 48) = ProtocolCommandEffects;
+  *((_BYTE *)&a2->Tail.CompletionKey + 21) = -84;
+  a2->IoStatus.Status = ProtocolCommandEffects;
   if ( v13 )
   {
     goto LABEL_117;
   }
   Guid = 0LL;
-  IoGetActivityIdIrp((PIRP)a2, &Guid);
-  v15 = *(_QWORD *)(a2 + 184);
-  if ( *(_BYTE *)v15 == 14 )
+  IoGetActivityIdIrp(a2, &Guid);
+  v15 = a2->Tail.Overlay.CurrentStackLocation;
+  if ( v15->MajorFunction == 14 )
   {
     if ( (byte_140176512 & 8) == 0 )
     {
@@ -277,24 +278,24 @@ LABEL_6:
     v26 = &EventNonReadWriteRequestComplete;
     goto LABEL_116;
   }
-  if ( *(_BYTE *)v15 != 15 )
+  if ( v15->MajorFunction != 15 )
   {
-    if ( *(_BYTE *)v15 != 27 )
+    if ( v15->MajorFunction != 27 )
     {
       goto LABEL_117;
     }
-    if ( *(_BYTE *)(v15 + 1) == 7 && !*(_DWORD *)(v15 + 8) )
+    if ( v15->MinorFunction == 7 && !v15->Parameters.Read.Length )
     {
       if ( (byte_140176512 & 0x40) != 0 )
       {
-        v16 = *(int **)(a2 + 56);
-        if ( v16 )
+        Information = (int *)a2->IoStatus.Information;
+        if ( Information )
         {
-          v3 = *v16;
+          v3 = *Information;
         }
-        LODWORD(v47) = *(_DWORD *)(a2 + 48);
+        LODWORD(v47) = a2->IoStatus.Status;
         LODWORD(v46) = v3;
-        McTemplateK0pqd_EtwWriteTransfer(v14, v15, &Guid, a2, v46, v47);
+        McTemplateK0pqd_EtwWriteTransfer(v14, (__int64)v15, &Guid, a2, v46, v47);
       }
       goto LABEL_117;
     }
@@ -304,7 +305,7 @@ LABEL_6:
     }
     v26 = &EventPnpRequestComplete;
 LABEL_116:
-    LODWORD(v46) = *(_DWORD *)(a2 + 48);
+    LODWORD(v46) = a2->IoStatus.Status;
     McTemplateK0pd_EtwWriteTransfer(v14, v26, &Guid, a2, v46);
     goto LABEL_117;
   }
@@ -312,7 +313,7 @@ LABEL_116:
   {
     goto LABEL_117;
   }
-  v27 = *(_QWORD *)(v15 + 8);
+  SecurityContext = (__int64)v15->Parameters.Create.SecurityContext;
   v28 = 0;
   v29 = 0LL;
   v48 = 0;
@@ -320,13 +321,13 @@ LABEL_116:
   v31 = 0;
   v32 = 0;
   v33 = 0;
-  if ( *(_BYTE *)(v27 + 2) != 40 )
+  if ( *(_BYTE *)(SecurityContext + 2) != 40 )
   {
-    v40 = *(_BYTE *)(v27 + 72);
-    v29 = *(_BYTE **)(v27 + 32);
-    v30 = *(_BYTE *)(v27 + 11);
-    v28 = *(_BYTE *)(v27 + 4);
-    if ( !*(_BYTE *)(v27 + 2) )
+    v40 = *(_BYTE *)(SecurityContext + 72);
+    v29 = *(_BYTE **)(SecurityContext + 32);
+    v30 = *(_BYTE *)(SecurityContext + 11);
+    v28 = *(_BYTE *)(SecurityContext + 4);
+    if ( !*(_BYTE *)(SecurityContext + 2) )
     {
       goto LABEL_92;
     }
@@ -334,11 +335,11 @@ LABEL_116:
   }
   v34 = 0LL;
   v49[0] = 0;
-  if ( *(_DWORD *)(v27 + 20) )
+  if ( *(_DWORD *)(SecurityContext + 20) )
   {
     goto LABEL_117;
   }
-  v35 = *(_DWORD *)(v27 + 56);
+  v35 = *(_DWORD *)(SecurityContext + 56);
   v14 = 0LL;
   Size = v35;
   if ( !v35 )
@@ -346,14 +347,14 @@ LABEL_116:
     goto LABEL_89;
   }
   v36 = Size;
-  v37 = (unsigned int *)(v27 + 120);
-  v51 = (_BYTE *)(v27 + 120);
+  v37 = (unsigned int *)(SecurityContext + 120);
+  v51 = (_BYTE *)(SecurityContext + 120);
   while ( 1 )
   {
     v38 = *v37;
     if ( (unsigned int)v38 >= 0x80 )
     {
-      v39 = *(unsigned int *)(v27 + 16);
+      v39 = *(unsigned int *)(SecurityContext + 16);
       if ( (unsigned int)v38 < (unsigned int)v39 )
       {
         break;
@@ -369,34 +370,34 @@ LABEL_83:
       goto LABEL_89;
     }
   }
-  if ( *(_DWORD *)(v27 + v38) != 64 )
+  if ( *(_DWORD *)(SecurityContext + v38) != 64 )
   {
-    v14 = (unsigned int)(*(_DWORD *)(v27 + v38) - 65);
-    if ( *(_DWORD *)(v27 + v38) == 65 )
+    v14 = (unsigned int)(*(_DWORD *)(SecurityContext + v38) - 65);
+    if ( *(_DWORD *)(SecurityContext + v38) == 65 )
     {
       v14 = v38 + 56;
       if ( v38 + 56 <= v39 )
       {
         v49[0] = 1;
-        if ( *(_BYTE *)(v27 + v38 + 10) )
+        if ( *(_BYTE *)(SecurityContext + v38 + 10) )
         {
-          v34 = (char *)(v38 + v27 + 24);
+          v34 = (char *)(v38 + SecurityContext + 24);
         }
-        v28 = *(_BYTE *)(v27 + v38 + 8);
-        v29 = *(_BYTE **)(v27 + v38 + 16);
-        v30 = *(_BYTE *)(v27 + v38 + 9);
+        v28 = *(_BYTE *)(SecurityContext + v38 + 8);
+        v29 = *(_BYTE **)(SecurityContext + v38 + 16);
+        v30 = *(_BYTE *)(SecurityContext + v38 + 9);
       }
     }
-    else if ( *(_DWORD *)(v27 + v38) == 66 )
+    else if ( *(_DWORD *)(SecurityContext + v38) == 66 )
     {
       v14 = v38 + 40;
       if ( v38 + 40 <= v39 )
       {
-        if ( *(_DWORD *)(v27 + v38 + 12) )
+        if ( *(_DWORD *)(SecurityContext + v38 + 12) )
         {
-          v34 = (char *)(v38 + v27 + 32);
+          v34 = (char *)(v38 + SecurityContext + 32);
         }
-        v29 = *(_BYTE **)(v27 + v38 + 24);
+        v29 = *(_BYTE **)(SecurityContext + v38 + 24);
         goto LABEL_88;
       }
     }
@@ -414,14 +415,14 @@ LABEL_81:
     v36 = Size;
     goto LABEL_83;
   }
-  if ( *(_BYTE *)(v27 + v38 + 10) )
+  if ( *(_BYTE *)(SecurityContext + v38 + 10) )
   {
-    v34 = (char *)(v38 + v27 + 24);
+    v34 = (char *)(v38 + SecurityContext + 24);
   }
-  v29 = *(_BYTE **)(v27 + v38 + 16);
+  v29 = *(_BYTE **)(SecurityContext + v38 + 16);
 LABEL_88:
-  v30 = *(_BYTE *)(v27 + v38 + 9);
-  v28 = *(_BYTE *)(v27 + v38 + 8);
+  v30 = *(_BYTE *)(SecurityContext + v38 + 9);
+  v28 = *(_BYTE *)(SecurityContext + v38 + 8);
 LABEL_89:
   if ( v34 )
   {
@@ -431,7 +432,7 @@ LABEL_92:
     LOBYTE(v14) = v40 - 8;
     if ( (v14 & 0x5D) == 0 )
     {
-      if ( *(_BYTE *)(v27 + 3) == 1 || !v29 || !v30 )
+      if ( *(_BYTE *)(SecurityContext + 3) == 1 || !v29 || !v30 )
       {
         goto LABEL_112;
       }
@@ -491,12 +492,12 @@ LABEL_112:
         v31 = 0;
         v45 = 0;
       }
-      LOBYTE(v47) = *(_BYTE *)(v27 + 3);
-      LODWORD(v46) = *(_DWORD *)(a2 + 48);
-      McTemplateK0pduuuuup_EtwWriteTransfer(v14, v27, &Guid, a2, v46, v47, v28, v31, v3, v45, a2);
+      LOBYTE(v47) = *(_BYTE *)(SecurityContext + 3);
+      LODWORD(v46) = a2->IoStatus.Status;
+      McTemplateK0pduuuuup_EtwWriteTransfer(v14, SecurityContext, &Guid, a2, v46, v47, v28, v31, v3, v45, a2);
     }
   }
 LABEL_117:
-  IofCompleteRequest((PIRP)a2, 0);
+  IofCompleteRequest(a2, 0);
   return (unsigned int)ProtocolCommandEffects;
 }

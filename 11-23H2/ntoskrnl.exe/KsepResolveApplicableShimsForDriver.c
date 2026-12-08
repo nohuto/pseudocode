@@ -94,7 +94,7 @@ __int64 __fastcall KsepResolveApplicableShimsForDriver(_QWORD *a1, unsigned int 
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C64E20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C64E20);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C64E20);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C64E20);
   KeLeaveCriticalRegion();
@@ -130,7 +130,7 @@ LABEL_12:
         }
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C64E20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C64E20);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C64E20);
         }
         KeAbPostRelease((ULONG_PTR)&qword_140C64E20);
         KeLeaveCriticalRegion();
@@ -155,7 +155,7 @@ LABEL_12:
 LABEL_17:
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C64E20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C64E20);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C64E20);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140C64E20);
       KeLeaveCriticalRegion();
@@ -217,7 +217,7 @@ LABEL_33:
 LABEL_37:
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C64E20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C64E20);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C64E20);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140C64E20);
       KeLeaveCriticalRegion();
@@ -242,7 +242,7 @@ LABEL_37:
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C64E20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C64E20);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C64E20);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C64E20);
     KeLeaveCriticalRegion();

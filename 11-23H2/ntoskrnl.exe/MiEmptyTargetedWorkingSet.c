@@ -43,7 +43,7 @@ void __fastcall MiEmptyTargetedWorkingSet(__int64 a1)
     *(_QWORD *)(v3 + 8) = v4;
     *v2 = 0LL;
     *(_BYTE *)(a1 + 185) = *(_BYTE *)(a1 + 185) & 0xF9 | 2;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -70,7 +70,7 @@ void __fastcall MiEmptyTargetedWorkingSet(__int64 a1)
     *(_BYTE *)(a1 + 185) &= 0xF9u;
     MiReturnWsToExpansionList(a1, 0);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v11 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

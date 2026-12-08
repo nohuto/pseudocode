@@ -2,10 +2,10 @@ name	rva	section	file	instruction_hash
 PciBusInterface_SetBusData	0x1010	.text	PciBusInterface_SetBusData.c	c2403262f5f96be2
 PciCfgCaptureDataBufferForLog	0x10C4	.text	PciCfgCaptureDataBufferForLog.c	15f1e1bc0b320817
 PciWriteDeviceSpace	0x1104	.text	PciWriteDeviceSpace.c	02b51efdc43f6d4f
-PciExternalWriteDeviceConfig	0x1194	.text	PciExternalWriteDeviceConfig.c	60db3817063e82dc
+PciExternalWriteDeviceConfig	0x1194	.text	PciExternalWriteDeviceConfig.c	4f66ce101f53af68
 PciIsDeviceConfigSpaceUnavailable	0x1354	.text	PciIsDeviceConfigSpaceUnavailable.c	08f72b75851aa9b4
 PciIsDeviceContained	0x138C	.text	PciIsDeviceContained.c	5fef88604d6dccf9
-PciWriteDeviceConfigEx	0x13C8	.text	PciWriteDeviceConfigEx.c	862f975285e26503
+PciWriteDeviceConfigEx	0x13C8	.text	PciWriteDeviceConfigEx.c	72e615e66eb3d511
 PciBusInterface_GetBusData	0x1540	.text	PciBusInterface_GetBusData.c	aec88e5f0b126019
 wil_details_FeatureReporting_ReportUsageToService	0x1C30	.text	wil_details_FeatureReporting_ReportUsageToService.c	c15ee0d504f5b7cb
 wil_details_FeatureReporting_ReportUsageToServiceDirect	0x1D60	.text	wil_details_FeatureReporting_ReportUsageToServiceDirect.c	e8dcdbb7029a8c40
@@ -642,7 +642,7 @@ PciRcec_Stop	0x2C430	.text	PciRcec_Stop.c	a74efad9bf696f73
 PciRcec_SurpriseRemoval	0x2C480	.text	PciRcec_SurpriseRemoval.c	7cf649341ab090af
 PciIsFixedRequirement	0x2C4DC	.text	PciIsFixedRequirement.c	49fd975367452746
 PciResourceFromRomBar	0x2C534	.text	PciResourceFromRomBar.c	6b8c6aa464e1b79d
-PciAccessRom	0x2C590	.text	PciAccessRom.c	93bd0db7c96a821a
+PciAccessRom	0x2C590	.text	PciAccessRom.c	b19d9bfb928dd9d9
 PciDestroyRootBus	0x2C768	.text	PciDestroyRootBus.c	28f616f9440b7a60
 PciD3ColdAuxPowerAndTimingAggregationInfoInit	0x2C89C	.text	PciD3ColdAuxPowerAndTimingAggregationInfoInit.c	6564a9fc2db9e369
 PciD3ColdAuxPowerAndTimingDeviceInfoLink	0x2C958	.text	PciD3ColdAuxPowerAndTimingDeviceInfoLink.c	aed6ba5d5e4a02b0
@@ -685,7 +685,7 @@ PciFindErrorDevice	0x2ED4C	.text	PciFindErrorDevice.c	09f89ce9a012eb01
 PciInitWheaErrorPacket	0x2EDF0	.text	PciInitWheaErrorPacket.c	1df0ffc2ae8c47a9
 PciRpRcecHandleAerInterrupt	0x2F018	.text	PciRpRcecHandleAerInterrupt.c	29e00c77501b940a
 PciWheaCorrectErrorSource	0x2F3E0	.text	PciWheaCorrectErrorSource.c	eb6e54623cb6939d
-PciWheaCreateErrorRecord	0x2F410	.text	PciWheaCreateErrorRecord.c	7348129427fbd26c
+PciWheaCreateErrorRecord	0x2F410	.text	PciWheaCreateErrorRecord.c	62513023376731e2
 PciWheaRecoverErrorSource	0x2F6E0	.text	PciWheaRecoverErrorSource.c	f749ab09e3d15170
 PciWheaReportSpuriousError	0x2F774	.text	PciWheaReportSpuriousError.c	6f95393cda4b93d9
 PciWheaUninit	0x2F814	.text	PciWheaUninit.c	f843f080aae01fed
@@ -1078,8 +1078,8 @@ PciQueryEjectionRelations	0x6C554	PAGE	PciQueryEjectionRelations.c	4cb9c8b3e2b40
 PciReserveUsb4PowerDependency	0x6C6FC	PAGE	PciReserveUsb4PowerDependency.c	a5da374e28fa1e40
 PciUsb4RegisterDriverCallback	0x6CA88	PAGE	PciUsb4RegisterDriverCallback.c	2a539821e3ac88d4
 PciDiagRebuildSleepstudyTreeWorker	0x6CAF0	PAGE	PciDiagRebuildSleepstudyTreeWorker.c	61f43fd0da1502be
-PciDiagTraceControlCallback	0x6CC80	PAGE	PciDiagTraceControlCallback.c	ec08edda6edc573d
-PciDiagUninitialize	0x6CCC8	PAGE	PciDiagUninitialize.c	706b88efa6d66894
+PciDiagTraceControlCallback	0x6CC80	PAGE	PciDiagTraceControlCallback.c	1a1d09a0cdb9430b
+PciDiagUninitialize	0x6CCC8	PAGE	PciDiagUninitialize.c	7908c305a2ea78de
 PciDiagWnfCallback	0x6CD60	PAGE	PciDiagWnfCallback.c	c4b67b49fa3b2da5
 PciDispatchCreate	0x6CDD0	PAGE	PciDispatchCreate.c	9b804ff2001377ca
 PciAttemptDeviceReset	0x6CE24	PAGE	PciAttemptDeviceReset.c	b319eb28db30eef1

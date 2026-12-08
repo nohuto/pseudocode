@@ -19,7 +19,7 @@ void __fastcall CAssocApplicationElement::_CacheAppDisplayInfo(CAssocApplication
 {
   const WCHAR *v3; // r8
   unsigned __int64 v4; // r9
-  int v5; // eax
+  int String; // eax
   char **v6; // rdi
   char **v7; // rbx
   void *v8; // rcx
@@ -40,13 +40,13 @@ void __fastcall CAssocApplicationElement::_CacheAppDisplayInfo(CAssocApplication
         ++v4;
       }
       while ( v3[v4] );
-      v5 = _AllocStringWorker<CTCoAllocPolicy>((__int64)this, a2, v3, v4, v9, (char **)&pv);
+      String = _AllocStringWorker<CTCoAllocPolicy>((__int64)this, a2, v3, v4, v9, (char **)&pv);
     }
     else
     {
-      v5 = CAssocApplicationElement::QueryString((char *)this + 8, 34013210LL, 0LL, &pv);
+      String = CAssocApplicationElement::QueryString((__int64)this + 8, 0x207001Au, 0LL, (PCWSTR *)&pv);
     }
-    if ( v5 >= 0 )
+    if ( String >= 0 )
     {
       v6 = (char **)((char *)this + 208);
       _GetMuiStringFromApplicationsRegistration((const unsigned __int16 *)pv, L"FriendlyAppName", (char **)this + 26);

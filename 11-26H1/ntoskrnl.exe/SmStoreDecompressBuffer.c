@@ -22,15 +22,15 @@ __int64 __fastcall SmStoreDecompressBuffer(
         PVOID WorkSpace,
         PSLIST_ENTRY *a7)
 {
-  __int64 v7; // r15
-  UCHAR *v8; // r14
+  unsigned __int8 *v7; // r15
+  char *v8; // r14
   __int64 v9; // r12
   __int64 v10; // rdi
   int v11; // ebx
   __int64 v12; // r8
   struct _KLOCK_ENTRIES *CompressedBufferSize; // r9
   unsigned int v14; // r13d
-  PSLIST_ENTRY Descriptor; // rsi
+  _SLIST_ENTRY *Descriptor; // rsi
   unsigned int j; // edi
   PSLIST_ENTRY v18; // rbx
   char v19; // dl
@@ -53,14 +53,14 @@ __int64 __fastcall SmStoreDecompressBuffer(
   __int128 v36; // [rsp+70h] [rbp-68h]
   __int128 v37; // [rsp+80h] [rbp-58h]
   UCHAR *v38; // [rsp+90h] [rbp-48h]
-  __int64 v39; // [rsp+98h] [rbp-40h]
+  unsigned __int8 *v39; // [rsp+98h] [rbp-40h]
   unsigned __int64 v40; // [rsp+A0h] [rbp-38h]
   int v41; // [rsp+E0h] [rbp+8h] BYREF
   unsigned int v42; // [rsp+F0h] [rbp+18h] BYREF
 
   v42 = a3;
-  v7 = (__int64)a4;
-  v8 = (UCHAR *)a2;
+  v7 = a4;
+  v8 = a2;
   v41 = 0;
   v35 = 0LL;
   v36 = 0LL;
@@ -77,13 +77,13 @@ __int64 __fastcall SmStoreDecompressBuffer(
       v11 = -1073741566;
     }
     v14 = DWORD1(v37);
-    Descriptor = (PSLIST_ENTRY)*((_QWORD *)&v35 + 1);
+    Descriptor = (_SLIST_ENTRY *)*((_QWORD *)&v35 + 1);
     goto LABEL_6;
   }
   v18 = *a7;
   if ( *a7 == (PSLIST_ENTRY)2 )
   {
-    Descriptor = (PSLIST_ENTRY)*((_QWORD *)&v35 + 1);
+    Descriptor = (_SLIST_ENTRY *)*((_QWORD *)&v35 + 1);
   }
   else
   {
@@ -118,10 +118,11 @@ __int64 __fastcall SmStoreDecompressBuffer(
   *((_QWORD *)&v36 + 1) = WorkSpace;
   if ( Descriptor )
   {
-    for ( i = v7 & 0xFFFFFFFFFFFFF000uLL; ; i += 4096LL )
+    for ( i = (unsigned __int64)v7 & 0xFFFFFFFFFFFFF000uLL; ; i += 4096LL )
     {
       v40 = i;
-      if ( i >= (v7 & 0xFFFFFFFFFFFFF000uLL) + (((v7 & 0xFFF) + a5 + 4095) & 0xFFFFF000) )
+      if ( i >= ((unsigned __int64)v7 & 0xFFFFFFFFFFFFF000uLL)
+              + ((((unsigned __int16)v7 & 0xFFF) + a5 + 4095) & 0xFFFFF000) )
       {
         break;
       }
@@ -133,8 +134,8 @@ __int64 __fastcall SmStoreDecompressBuffer(
   if ( (_DWORD)v10 == 2 )
   {
     v30 = 0;
-    v23 = (UCHAR *)(v7 + 2);
-    v38 = (UCHAR *)(v7 + 2);
+    v23 = v7 + 2;
+    v38 = v7 + 2;
     v24 = v20 - 2;
     v29 = v20 - 2;
     v31 = 0;
@@ -154,8 +155,8 @@ __int64 __fastcall SmStoreDecompressBuffer(
       }
       else
       {
-        CompressedBufferSize = (struct _KLOCK_ENTRIES *)*(unsigned __int16 *)(v7 + 2 * v25);
-        v27 = *(unsigned __int16 *)(v7 + 2 * v25);
+        CompressedBufferSize = (struct _KLOCK_ENTRIES *)*(unsigned __int16 *)&v7[2 * v25];
+        v27 = *(unsigned __int16 *)&v7[2 * v25];
         LODWORD(v25) = v30;
       }
       if ( !v24 || (unsigned int)CompressedBufferSize > v24 )
@@ -170,7 +171,7 @@ __int64 __fastcall SmStoreDecompressBuffer(
       }
       v22 = RtlDecompressBufferEx(
               word_140016C48[v10],
-              v8,
+              (PUCHAR)v8,
               v12,
               v23,
               (ULONG)CompressedBufferSize,
@@ -246,7 +247,7 @@ LABEL_57:
     v27 = 0;
     if ( Descriptor )
     {
-      v22 = SmHwAcceleratorIssueRequest((__int64)Descriptor, 0, 1, (__int64)v8, v12, v7, v20);
+      v22 = SmHwAcceleratorIssueRequest((__int64)Descriptor, 0, 1, (__int64)v8, v12, (__int64)v7, v20);
       HIDWORD(v37) = v22;
       if ( v22 >= 0 )
       {
@@ -261,7 +262,7 @@ LABEL_53:
       v12 = v42;
       goto LABEL_54;
     }
-    v22 = RtlDecompressBufferEx(word_140016C48[v10], v8, v12, (PUCHAR)v7, v20, &v27, CompressedBufferSize);
+    v22 = RtlDecompressBufferEx(word_140016C48[v10], (PUCHAR)v8, v12, v7, v20, &v27, CompressedBufferSize);
     HIDWORD(v37) = v22;
     if ( v22 < 0 )
     {
@@ -307,7 +308,7 @@ LABEL_6:
     {
       SmHwAcceleratorWaitForRequest((__int64)Descriptor, j, 0LL, &v27, &v42);
     }
-    SmHwAcceleratorPartitionMgrFreeDescriptor(v9, (__int64)Descriptor, v12, CompressedBufferSize);
+    SmHwAcceleratorPartitionMgrFreeDescriptor(v9, Descriptor, v12, CompressedBufferSize);
   }
   return (unsigned int)v11;
 }

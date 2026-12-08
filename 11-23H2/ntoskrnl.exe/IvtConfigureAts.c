@@ -59,7 +59,7 @@ __int64 __fastcall IvtConfigureAts(__int64 a1, unsigned __int64 a2, __int64 a3, 
     v22 = 0;
     v21 = v4;
     IvtUpdateScalableModeContextEntry(a1, &v21, v20, v6 + 2, 0, v17, v18, 0);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     if ( (_DWORD)KiIrqlFlags )
     {
       v12 = KeGetCurrentIrql();

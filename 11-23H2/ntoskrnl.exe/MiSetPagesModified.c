@@ -48,110 +48,106 @@ __int64 __fastcall MiSetPagesModified(__int64 a1, unsigned int a2)
   unsigned __int64 valid; // rax
   unsigned __int64 v15; // r13
   unsigned __int64 v16; // rbx
-  __int64 v17; // rdx
-  __int64 v18; // rdx
   __int64 CommittedPages; // r14
-  __int64 v20; // rcx
-  unsigned __int64 v21; // r15
-  ULONG_PTR v22; // rbx
-  struct _KTHREAD *v23; // r15
-  __int64 v24; // r14
+  __int64 v18; // rcx
+  unsigned __int64 v19; // r15
+  ULONG_PTR v20; // rbx
+  struct _KTHREAD *v21; // r15
+  __int64 v22; // r14
   unsigned int AbEntrySummary; // eax
-  unsigned int v26; // ecx
+  unsigned int v24; // ecx
   struct _KPRCB *CurrentPrcb; // r8
   signed __int32 *SchedulerAssist; // rdx
-  signed __int32 v29; // eax
-  signed __int32 v30; // ett
+  signed __int32 v27; // eax
+  signed __int32 v28; // ett
   int SessionId; // eax
-  __int64 v32; // rcx
-  $BE8551F3C114A96E87D3A3CCB9AD3082 *v34; // rdx
-  char v35; // [rsp+30h] [rbp-128h]
-  __int64 v36; // [rsp+38h] [rbp-120h]
-  __int64 v37; // [rsp+40h] [rbp-118h]
-  unsigned __int64 v38; // [rsp+40h] [rbp-118h]
-  unsigned int v39; // [rsp+48h] [rbp-110h]
-  unsigned __int64 v40; // [rsp+58h] [rbp-100h]
-  __int64 v41; // [rsp+60h] [rbp-F8h]
-  int v42; // [rsp+70h] [rbp-E8h] BYREF
-  __int64 v43; // [rsp+78h] [rbp-E0h]
-  __int64 v44; // [rsp+80h] [rbp-D8h]
-  __int64 v45; // [rsp+88h] [rbp-D0h]
-  _QWORD v46[6]; // [rsp+90h] [rbp-C8h] BYREF
-  unsigned __int64 v47; // [rsp+C0h] [rbp-98h]
-  unsigned __int64 v48; // [rsp+C8h] [rbp-90h] BYREF
-  unsigned __int64 v49; // [rsp+D0h] [rbp-88h]
-  _QWORD v50[10]; // [rsp+E0h] [rbp-78h] BYREF
+  bool v30; // zf
+  unsigned __int8 v31; // [rsp+30h] [rbp-128h]
+  _KPROCESS *v32; // [rsp+38h] [rbp-120h]
+  __int64 v33; // [rsp+40h] [rbp-118h]
+  unsigned __int64 v34; // [rsp+40h] [rbp-118h]
+  unsigned int v35; // [rsp+48h] [rbp-110h]
+  unsigned __int64 v36; // [rsp+58h] [rbp-100h]
+  __int64 v37; // [rsp+60h] [rbp-F8h]
+  int v38; // [rsp+70h] [rbp-E8h] BYREF
+  __int64 v39; // [rsp+78h] [rbp-E0h]
+  __int64 v40; // [rsp+80h] [rbp-D8h]
+  __int64 v41; // [rsp+88h] [rbp-D0h]
+  _QWORD v42[6]; // [rsp+90h] [rbp-C8h] BYREF
+  unsigned __int64 v43; // [rsp+C0h] [rbp-98h]
+  unsigned __int64 v44; // [rsp+C8h] [rbp-90h] BYREF
+  unsigned __int64 v45; // [rsp+D0h] [rbp-88h]
+  _QWORD v46[10]; // [rsp+E0h] [rbp-78h] BYREF
 
-  v48 = 0LL;
-  memset(v50, 0, sizeof(v50));
+  v44 = 0LL;
+  memset(v46, 0, sizeof(v46));
   v4 = *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(a1 + 60) & 0x3FF));
-  v44 = v4;
-  v45 = *(_QWORD *)a1;
-  v46[2] = v45;
-  v5 = *(unsigned int *)(v45 + 8);
-  v46[3] = v5;
+  v40 = v4;
+  v41 = *(_QWORD *)a1;
+  v42[2] = v41;
+  v5 = *(unsigned int *)(v41 + 8);
+  v42[3] = v5;
   if ( !(unsigned int)MiChargeCommit(v4, (unsigned int)v5, 0) )
   {
     return 3221225773LL;
   }
-  v40 = *(_QWORD *)(a1 + 136);
-  v47 = v40 + 8 * v5;
+  v36 = *(_QWORD *)(a1 + 136);
+  v43 = v36 + 8 * v5;
   CurrentThread = KeGetCurrentThread();
-  v46[1] = CurrentThread;
+  v42[1] = CurrentThread;
   EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)CurrentThread);
   if ( EffectivePagePriorityThread > 5 )
   {
     EffectivePagePriorityThread = 5;
   }
-  MiPrefetchControlArea(a1, CLFS_LSN_NULL_EXT, 0LL, EffectivePagePriorityThread, 0, a2);
-  v9 = MiMapImageInSystemSpace((__int64 *)a1, 3, (__int64)v50);
+  MiPrefetchControlArea(a1, CLFS_LSN_NULL_EXT[0], 0LL, EffectivePagePriorityThread, 0, a2);
+  v9 = MiMapImageInSystemSpace((__int64 *)a1, 3, (__int64)v46);
   if ( v9 >= 0 )
   {
-    v36 = v50[3];
-    v10 = v50[0];
-    v41 = v50[0];
-    v11 = ((v50[0] >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+    v32 = (_KPROCESS *)v46[3];
+    v10 = v46[0];
+    v37 = v46[0];
+    v11 = ((v46[0] >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     v12 = 0LL;
-    v43 = 0LL;
-    v13 = v40;
+    v39 = 0LL;
+    v13 = v36;
     while ( 1 )
     {
-      v46[5] = v10;
-      v46[4] = v11;
-      if ( v13 >= v47 )
+      v42[5] = v10;
+      v42[4] = v11;
+      if ( v13 >= v43 )
       {
         break;
       }
-      v46[0] = MI_READ_PTE_LOCK_FREE(v13);
-      if ( v46[0] )
+      v42[0] = MI_READ_PTE_LOCK_FREE(v13);
+      if ( v42[0] )
       {
         while ( 1 )
         {
-          v35 = MiLockWorkingSetShared(v36);
-          valid = MiLockLowestValidPageTable(v36, v11, &v48);
-          v49 = valid;
+          v31 = MiLockWorkingSetShared(v32);
+          valid = MiLockLowestValidPageTable((__int64)v32, v11, &v44);
+          v45 = valid;
           if ( valid == ((v11 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL && (*(_BYTE *)v11 & 1) != 0 )
           {
             break;
           }
-          MiUnlockPageTableInternal(v36, valid);
-          LOBYTE(v18) = v35;
-          MiUnlockWorkingSetShared(v36, v18);
+          MiUnlockPageTableInternal((__int64)v32, valid);
+          MiUnlockWorkingSetShared((__int64)v32, v31);
         }
-        v37 = ++v12;
-        v43 = v12;
-        v46[0] = MI_READ_PTE_LOCK_FREE(v11);
-        v15 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)v46) >> 12) & 0xFFFFFFFFFFLL)
+        v33 = ++v12;
+        v39 = v12;
+        v42[0] = MI_READ_PTE_LOCK_FREE(v11);
+        v15 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)v42) >> 12) & 0xFFFFFFFFFFLL)
             - 0x220000000000LL;
         if ( *(__int64 *)(v15 + 40) < 0 )
         {
           v16 = 0LL;
-          v42 = 0;
+          v38 = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v15 + 24), 0x3FuLL) )
           {
             do
             {
-              KeYieldProcessorEx(&v42);
+              KeYieldProcessorEx(&v38);
             }
             while ( *(__int64 *)(v15 + 24) < 0 );
           }
@@ -165,91 +161,88 @@ __int64 __fastcall MiSetPagesModified(__int64 a1, unsigned int a2)
           {
             MiReleasePageFileInfo(*(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(v15 + 40) >> 43) & 0x3FFLL)), v16, 1);
           }
-          v12 = v37;
+          v12 = v33;
         }
-        MiUnlockPageTableInternal(v36, v49);
-        LOBYTE(v17) = v35;
-        MiUnlockWorkingSetShared(v36, v17);
+        MiUnlockPageTableInternal((__int64)v32, v45);
+        MiUnlockWorkingSetShared((__int64)v32, v31);
       }
-      v13 = v40 + 8;
-      v40 += 8LL;
+      v13 = v36 + 8;
+      v36 += 8LL;
       v11 += 8LL;
-      v10 = v41 + 4096;
-      v41 += 4096LL;
+      v10 = v37 + 4096;
+      v37 += 4096LL;
     }
-    MiUnmapImageInSystemSpace(v50);
+    MiUnmapImageInSystemSpace(v46);
     CommittedPages = MiGetCommittedPages((_QWORD *)a1);
-    v20 = CommittedPages - v12;
-    v21 = CommittedPages - v12 + v5;
-    if ( v21 )
+    v18 = CommittedPages - v12;
+    v19 = CommittedPages - v12 + v5;
+    if ( v19 )
     {
-      MiReturnCommit(v44, v21);
+      MiReturnCommit(v40, v19);
     }
-    v38 = v12 - CommittedPages;
+    v34 = v12 - CommittedPages;
     if ( v12 != CommittedPages )
     {
       --CurrentThread->SpecialApcDisable;
-      v22 = v45 + 40;
-      v23 = KeGetCurrentThread();
-      v24 = 0LL;
+      v20 = v41 + 40;
+      v21 = KeGetCurrentThread();
+      v22 = 0LL;
       _disable();
-      AbEntrySummary = v23->AbEntrySummary;
-      if ( v23->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v20, (__int64)v23)) != 0 )
+      AbEntrySummary = v21->AbEntrySummary;
+      if ( v21->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v18, v21)) != 0 )
       {
-        _BitScanForward(&v26, AbEntrySummary);
-        v39 = v26;
-        v23->AbEntrySummary = AbEntrySummary & ~(1 << v26);
+        _BitScanForward(&v24, AbEntrySummary);
+        v35 = v24;
+        v21->AbEntrySummary = AbEntrySummary & ~(1 << v24);
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
-          v29 = *SchedulerAssist;
+          v27 = *SchedulerAssist;
           do
           {
-            v30 = v29;
-            v29 = _InterlockedCompareExchange(SchedulerAssist, v29 & 0xFFDFFFFF, v29);
+            v28 = v27;
+            v27 = _InterlockedCompareExchange(SchedulerAssist, v27 & 0xFFDFFFFF, v27);
           }
-          while ( v30 != v29 );
-          if ( (v29 & 0x200000) != 0 )
+          while ( v28 != v27 );
+          if ( (v27 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();
-        v24 = (__int64)(&v23[1].Process + 12 * v39);
-        if ( v22 - qword_140C65AA8 >= 0x8000000000LL )
+        v22 = (__int64)(&v21[1].Process + 12 * v35);
+        if ( v20 - qword_140C65AA8 >= 0x8000000000LL )
         {
           SessionId = -1;
         }
         else
         {
-          SessionId = MmGetSessionIdEx((__int64)v23->ApcState.Process);
+          SessionId = MmGetSessionIdEx((__int64)v21->ApcState.Process);
         }
-        *(_DWORD *)(v24 + 8) = SessionId;
-        *(_QWORD *)v24 = v22 & 0x7FFFFFFFFFFFFFFCLL;
+        *(_DWORD *)(v22 + 8) = SessionId;
+        *(_QWORD *)v22 = v20 & 0x7FFFFFFFFFFFFFFCLL;
       }
-      if ( _interlockedbittestandset64((volatile signed __int32 *)v22, 0LL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)v20, 0LL) )
       {
-        ExfAcquirePushLockExclusiveEx(v22, v24, v22);
+        ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v20, (__int64 *)v22, v20);
       }
-      if ( v24 )
+      if ( v22 )
       {
-        *(_BYTE *)(v24 + 18) = 1;
+        *(_BYTE *)(v22 + 18) = 1;
       }
-      MiUpdateControlAreaCommitCount(a1, v38);
-      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v22, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      MiUpdateControlAreaCommitCount(a1, v34);
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v20, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v22);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v20);
       }
-      KeAbPostRelease(v22);
-      if ( CurrentThread->SpecialApcDisable++ == -1 )
+      KeAbPostRelease(v20);
+      v30 = CurrentThread->SpecialApcDisable++ == -1;
+      if ( v30
+        && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
-        v34 = &CurrentThread->152;
-        if ( ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v34->ApcState.ApcListHead[0].Flink != v34 )
-        {
-          KiCheckForKernelApcDelivery(v32, v34);
-        }
+        KiCheckForKernelApcDelivery();
       }
     }
     MiDeleteFileExtents(a1);

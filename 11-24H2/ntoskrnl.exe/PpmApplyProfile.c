@@ -53,7 +53,7 @@ void __fastcall PpmApplyProfile(__int64 *a1, __int64 a2, int a3)
   }
   if ( PpmCurrentProfile == v6 )
   {
-    PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
     PpmReleaseLock(&PpmPerfPolicyLock);
   }
   else

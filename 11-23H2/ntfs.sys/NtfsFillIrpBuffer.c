@@ -15,7 +15,7 @@
  *     NtfsUserDataAccessExceptionFilter
  */
 
-void __fastcall NtfsFillIrpBuffer(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4, unsigned __int8 a5)
+void __fastcall NtfsFillIrpBuffer(__int64 a1, _IRP *a2, unsigned int a3, unsigned int a4, unsigned __int8 a5)
 {
   __int64 v5; // rdi
   char *v9; // rax
@@ -35,6 +35,6 @@ void __fastcall NtfsFillIrpBuffer(__int64 a1, __int64 a2, unsigned int a3, unsig
   }
   else
   {
-    NtfsFillMdl(a1, *(_QWORD *)(a2 + 8), a3, v5, a5);
+    NtfsFillMdl(a1, a2->MdlAddress, a3, v5, a5);
   }
 }

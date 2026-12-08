@@ -26,11 +26,11 @@ __int64 __fastcall CApplicationManager::ReadBackgroundMediaRecordingCapability(
     v5 = v4 < 0;
   }
   if ( v5
-    && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 3u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x16u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v4);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x16u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v4);
   }
   if ( (_BYTE)v7 )
   {

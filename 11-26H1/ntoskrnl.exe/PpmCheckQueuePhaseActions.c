@@ -13,7 +13,7 @@
  *     RtlCountSetBitsAffinityEx
  */
 
-__int64 __fastcall PpmCheckQueuePhaseActions(__int64 a1, char a2)
+__int64 __fastcall PpmCheckQueuePhaseActions(struct _KAFFINITY_EX *a1, char a2)
 {
   __int64 result; // rax
   unsigned int v5; // ebx
@@ -25,13 +25,13 @@ __int64 __fastcall PpmCheckQueuePhaseActions(__int64 a1, char a2)
   signed __int32 v11; // eax
   signed __int32 v12; // ett
 
-  result = RtlCountSetBitsAffinityEx((unsigned __int16 *)a1);
+  result = RtlCountSetBitsAffinityEx(&a1->Count);
   v5 = result;
   if ( (_DWORD)result )
   {
     PpmCheckBeginNewAccountingPeriod(PpmCheckCurrentActionAccountingBucket);
     _InterlockedAdd(&PpmCheckActionCount, v5);
-    v6 = *(_QWORD *)(a1 + 8);
+    v6 = a1->Bitmap[0];
     v7 = 0;
     v8 = 1 << a2;
     while ( 1 )
@@ -55,11 +55,11 @@ __int64 __fastcall PpmCheckQueuePhaseActions(__int64 a1, char a2)
         }
       }
       result = ++v7;
-      if ( v7 >= *(_WORD *)a1 )
+      if ( v7 >= a1->Count )
       {
         break;
       }
-      v6 = *(_QWORD *)(a1 + 8LL * v7 + 8);
+      v6 = a1->Bitmap[v7];
     }
   }
   return result;

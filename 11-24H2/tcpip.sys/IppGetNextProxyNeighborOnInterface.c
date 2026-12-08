@@ -13,10 +13,10 @@
 __int64 __fastcall IppGetNextProxyNeighborOnInterface(__int64 *a1, const void *a2, _QWORD *a3, _BYTE *a4)
 {
   __int64 v4; // rax
-  _QWORD *v5; // r13
-  _QWORD *v9; // rbx
+  __int64 *v5; // r13
+  __int64 *v9; // rbx
   size_t v10; // rbp
-  _QWORD *v11; // rsi
+  __int64 *v11; // rsi
   _QWORD *v12; // rcx
   KIRQL v14; // [rsp+60h] [rbp+8h] BYREF
   _QWORD *v15; // [rsp+70h] [rbp+18h]
@@ -28,8 +28,8 @@ __int64 __fastcall IppGetNextProxyNeighborOnInterface(__int64 *a1, const void *a
   v9 = 0LL;
   v10 = *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v4 + 40) + 16LL) + 6LL);
   RtlAcquireReadLock((volatile signed __int32 *)a1 + 94, &v14);
-  v11 = (_QWORD *)*v5;
-  if ( (_QWORD *)*v5 != v5 )
+  v11 = (__int64 *)*v5;
+  if ( (__int64 *)*v5 != v5 )
   {
     do
     {
@@ -37,7 +37,7 @@ __int64 __fastcall IppGetNextProxyNeighborOnInterface(__int64 *a1, const void *a
       {
         v9 = v11;
       }
-      v11 = (_QWORD *)*v11;
+      v11 = (__int64 *)*v11;
     }
     while ( v11 != v5 );
     if ( v9 )

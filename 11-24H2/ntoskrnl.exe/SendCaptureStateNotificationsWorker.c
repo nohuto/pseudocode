@@ -31,8 +31,8 @@ void __fastcall SendCaptureStateNotificationsWorker(__int16 *a1)
   __int64 *v3; // rax
   __int64 *v4; // rbx
   __int64 v5; // r12
-  _DWORD *Pool2; // rax
-  _DWORD *v7; // rdi
+  GUID *Pool2; // rax
+  GUID *v7; // rdi
   __int64 v8; // rsi
   _QWORD *GuidEntryByGuid; // rax
   _QWORD *v10; // r13
@@ -84,7 +84,7 @@ void __fastcall SendCaptureStateNotificationsWorker(__int16 *a1)
   v27 = 1;
   if ( *((_DWORD *)a1 + 80) && (v5 = *(unsigned __int16 *)(v2 + 16), (_WORD)v5) )
   {
-    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 16LL * *(unsigned __int16 *)(v2 + 16), 'twtE');
+    Pool2 = (GUID *)ExAllocatePool2(POOL_FLAG_PAGED, 16LL * *(unsigned __int16 *)(v2 + 16), 'twtE');
     *((_QWORD *)&v33 + 1) = Pool2;
     v7 = Pool2;
     if ( Pool2 )
@@ -123,7 +123,7 @@ void __fastcall SendCaptureStateNotificationsWorker(__int16 *a1)
         }
         v16 = v10[7];
         v10[84] = KeGetCurrentThread();
-        *(_OWORD *)((char *)&v34[2] + 8) = *(_OWORD *)v7;
+        *(GUID *)((char *)&v34[2] + 8) = *v7;
         while ( (_QWORD *)v16 != v10 + 7 )
         {
           v17 = (*(_BYTE *)(v16 + 98) & 1) == 0;
@@ -171,7 +171,7 @@ LABEL_23:
         EtwpUnreferenceGuidEntry(v10);
         v8 = v31;
 LABEL_31:
-        v7 += 4;
+        ++v7;
         v31 = --v8;
         if ( !v8 )
         {
@@ -204,7 +204,7 @@ LABEL_31:
   else
   {
 LABEL_41:
-    v7 = (_DWORD *)*((_QWORD *)&v33 + 1);
+    v7 = (GUID *)*((_QWORD *)&v33 + 1);
   }
   if ( v7 )
   {

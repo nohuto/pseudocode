@@ -27,7 +27,7 @@ void __fastcall CcLogExtraWBThreadAction(__int64 a1, __int64 a2, int a3)
   v6 = *(_QWORD *)(a1 + 1056);
   v7 = *(_QWORD *)(a1 + 1080);
   v8 = *(_DWORD *)(a2 + 152);
-  KxReleaseQueuedSpinLock((signed __int64)&v15);
+  KxReleaseQueuedSpinLock(&v15);
   OldIrql = v15.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

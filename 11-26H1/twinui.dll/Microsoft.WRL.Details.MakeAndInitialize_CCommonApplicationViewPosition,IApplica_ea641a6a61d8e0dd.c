@@ -19,9 +19,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CCommonApplication
         _OWORD *a2)
 {
   tagRECT *v4; // rdi
-  _DWORD *v6; // rcx
+  struct _GUID *v6; // rcx
   __int64 v7; // r8
-  _DWORD *v8; // r9
+  GUID *v8; // r9
   _DWORD *v9; // rdx
   __int64 v10; // r8
   int CanCastTo; // edi

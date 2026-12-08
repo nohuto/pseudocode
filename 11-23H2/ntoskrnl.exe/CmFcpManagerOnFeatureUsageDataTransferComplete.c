@@ -13,7 +13,7 @@
 
 signed __int32 __fastcall CmFcpManagerOnFeatureUsageDataTransferComplete(__int64 a1)
 {
-  unsigned __int64 *v1; // rbx
+  _EX_RUNDOWN_REF *v1; // rbx
   int v3; // ebp
   __int64 *v4; // rax
   __int64 *v5; // rsi
@@ -23,13 +23,13 @@ signed __int32 __fastcall CmFcpManagerOnFeatureUsageDataTransferComplete(__int64
   _QWORD *v9; // rax
   signed __int32 v11[10]; // [rsp+0h] [rbp-28h] BYREF
 
-  v1 = (unsigned __int64 *)(a1 + 1352);
+  v1 = (_EX_RUNDOWN_REF *)(a1 + 1352);
   v3 = 0;
   v4 = (__int64 *)KeAbPreAcquire(a1 + 1352, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v1, v4, (__int64)v1);
+    ExfAcquirePushLockExclusiveEx(&v1->Count, v4, (__int64)v1);
   }
   if ( v5 )
   {
@@ -73,7 +73,7 @@ LABEL_13:
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v1);
+    ExfTryToWakePushLock(v1);
   }
   return KeAbPostRelease((ULONG_PTR)v1);
 }

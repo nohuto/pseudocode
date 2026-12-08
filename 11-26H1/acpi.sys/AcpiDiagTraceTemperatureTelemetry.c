@@ -33,7 +33,7 @@ void __fastcall AcpiDiagTraceTemperatureTelemetry(__int64 a1)
   if ( AcpiDiagThermalTelemetryEnabled )
   {
     v2 = *(_QWORD *)(a1 + 200);
-    if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), (__int64)&DestinationString, 1) >= 0
+    if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), &DestinationString, 1) >= 0
       && (unsigned int)dword_140089310 > 5
       && tlgKeywordOn((__int64)&dword_140089310, 0x400000000000LL) )
     {

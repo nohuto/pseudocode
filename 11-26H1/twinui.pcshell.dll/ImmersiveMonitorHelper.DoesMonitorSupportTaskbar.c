@@ -12,17 +12,17 @@ char __fastcall ImmersiveMonitorHelper::DoesMonitorSupportTaskbar(
         ImmersiveMonitorHelper *this,
         struct IImmersiveMonitor *a2)
 {
-  _QWORD *v3[5]; // [rsp+20h] [rbp-28h] BYREF
+  HSTRING_HEADER v3; // [rsp+20h] [rbp-28h] BYREF
   struct IImmersiveMonitor *v4; // [rsp+58h] [rbp+10h] BYREF
   char v5; // [rsp+60h] [rbp+18h] BYREF
 
   v4 = a2;
   v5 = 0;
   _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-    v3,
+    &v3,
     (__int64)&v4,
     (__int64)this,
     (__int64)&v5);
-  lambda_a985b020a13f4078209f30758df17eff_::operator()(v3);
+  lambda_a985b020a13f4078209f30758df17eff_::operator()(&v3);
   return v5;
 }

@@ -21,11 +21,11 @@ __int64 __fastcall CPerStreamVolumeAudioSession::SetVolume(
   unsigned int v9; // edi
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Sg(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, (__int64)a3, *((const wchar_t **)this + 82), a2);
+    WPP_SF_Sg(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)a3, *((const wchar_t **)this + 82), a2);
   }
   if ( ValidateAudioLevel(a2) )
   {

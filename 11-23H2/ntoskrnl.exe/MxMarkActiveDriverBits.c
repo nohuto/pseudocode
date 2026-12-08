@@ -20,9 +20,8 @@ unsigned __int64 __fastcall MxMarkActiveDriverBits(
   unsigned __int64 v5; // rsi
   unsigned __int64 v6; // rdi
   unsigned __int64 v7; // r15
-  int v8; // r12d
   unsigned __int64 result; // rax
-  __int64 v11; // rbx
+  unsigned __int64 v11; // rbx
   signed __int64 *v12; // rdx
   unsigned __int64 v13; // rbx
   unsigned __int64 v14; // rbp
@@ -30,7 +29,6 @@ unsigned __int64 __fastcall MxMarkActiveDriverBits(
   v5 = 0LL;
   v6 = a2;
   v7 = a3;
-  v8 = a4;
   if ( a2 < *(_QWORD *)(a4 + 16LL * a5) )
   {
     v6 = *(_QWORD *)(a4 + 16LL * a5);
@@ -52,7 +50,7 @@ unsigned __int64 __fastcall MxMarkActiveDriverBits(
         if ( a5 == 1 )
         {
           v12 = (signed __int64 *)a1[1];
-          v13 = ((v11 << 25 >> 16) - a1[4]) >> 21;
+          v13 = (((__int64)(v11 << 25) >> 16) - a1[4]) >> 21;
           v14 = (unsigned __int64)v12 + (v13 >> 3);
           result = 0xFFFFF68000000000uLL;
           if ( (*(_DWORD *)(((v14 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) & 0x800LL) == 0 )
@@ -70,7 +68,7 @@ unsigned __int64 __fastcall MxMarkActiveDriverBits(
         }
         else
         {
-          result = MxMarkActiveDriverBits((_DWORD)a1, v11, (int)v11 + 4088, v8, a5 - 1);
+          result = MxMarkActiveDriverBits(a1, v11, v11 + 4088, a4, a5 - 1);
         }
       }
       v6 += 8LL;

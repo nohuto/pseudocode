@@ -8,7 +8,12 @@
  *     PropVariantClear_0
  */
 
-__int64 __fastcall IPropertyStore_SetFileTime(__int64 a1, __int64 a2, FILETIME a3, __int16 a4, __int16 a5)
+__int64 __fastcall IPropertyStore_SetFileTime(
+        struct IPropertyStore *a1,
+        __int64 a2,
+        FILETIME a3,
+        __int16 a4,
+        __int16 a5)
 {
   int v6; // ebx
   VARTYPE v7; // ax
@@ -40,7 +45,7 @@ __int64 __fastcall IPropertyStore_SetFileTime(__int64 a1, __int64 a2, FILETIME a
     v7 = 7;
   }
   pvar.vt = v7;
-  v6 = (*(__int64 (__fastcall **)(__int64, const PROPERTYKEY *, PROPVARIANT *))(*(_QWORD *)a1 + 48LL))(
+  v6 = ((__int64 (__fastcall *)(struct IPropertyStore *, const PROPERTYKEY *, PROPVARIANT *))a1->lpVtbl->SetValue)(
          a1,
          &PKEY_DateModified,
          &pvar);

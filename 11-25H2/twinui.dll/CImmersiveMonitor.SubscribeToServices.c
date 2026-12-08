@@ -25,7 +25,7 @@ __int64 __fastcall CImmersiveMonitor::SubscribeToServices(RTL_SRWLOCK *this)
   RTL_SRWLOCK *v5; // r15
   unsigned int i; // r14d
   CCriticalFailureHandler *v7; // rcx
-  __int64 (__fastcall *v8)(CEdgeUiManager *, struct IServiceProvider *); // rax
+  __int64 (__fastcall *v8)(CEdgeUiManager *__hidden, struct IServiceProvider *); // rax
   int v9; // eax
   struct IObjectArray *v10; // rbx
   HRESULT (__stdcall *GetAt)(IObjectArray *, UINT, const IID *const, void **); // rdi
@@ -67,7 +67,7 @@ __int64 __fastcall CImmersiveMonitor::SubscribeToServices(RTL_SRWLOCK *this)
              &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4,
              &v15) >= 0 )
       {
-        v8 = *(__int64 (__fastcall **)(CEdgeUiManager *, struct IServiceProvider *))(*(_QWORD *)v15 + 32LL);
+        v8 = *(__int64 (__fastcall **)(CEdgeUiManager *__hidden, struct IServiceProvider *))(*(_QWORD *)v15 + 32LL);
         if ( v8 == CEdgeUiManager::SubscribeToServices )
         {
           v9 = CEdgeUiManager::SubscribeToServices(v15, &v16);

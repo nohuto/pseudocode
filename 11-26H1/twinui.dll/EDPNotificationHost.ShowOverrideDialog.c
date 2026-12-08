@@ -47,7 +47,7 @@ __int64 __fastcall EDPNotificationHost::ShowOverrideDialog(__int64 a1, __int64 a
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
     (LPVOID *)&v16,
     a4,
-    0xFFFFFFFFFFFFFFFFuLL);
+    (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   v20[1] = v17;
   v20[2] = v18;
   v20[0] = v16;

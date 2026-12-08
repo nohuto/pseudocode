@@ -21,15 +21,15 @@
 
 __int64 __fastcall CPinList::Load(HDSA *this, struct CPinnedList *a2)
 {
-  HDSA v4; // rax
+  struct _DSA *v4; // rax
   int v5; // ebx
-  __int64 v7; // rax
+  struct _DSA *v7; // rax
   int j; // ebx
-  struct _DSA *v9; // rcx
+  HDSA v9; // rcx
   int v10; // eax
   PVOID v11; // rax
   int i; // ebx
-  struct _DSA *v13; // rcx
+  HDSA v13; // rcx
   int v14; // eax
   _DWORD *ItemPtr; // rax
   IStream *v16; // rcx
@@ -62,8 +62,8 @@ __int64 __fastcall CPinList::Load(HDSA *this, struct CPinnedList *a2)
       ((void (__fastcall *)(struct IEnumFullIDList *))v18->lpVtbl->Release)(v18);
       if ( v5 >= 0 )
       {
-        v7 = (*(__int64 (__fastcall **)(struct CPinnedList *, _QWORD))(*(_QWORD *)a2 + 48LL))(a2, 0LL);
-        this[1] = (HDSA)v7;
+        v7 = (struct _DSA *)(*(__int64 (__fastcall **)(struct CPinnedList *, _QWORD))(*(_QWORD *)a2 + 48LL))(a2, 0LL);
+        this[1] = v7;
         if ( v7 )
         {
           for ( i = 0; ; ++i )
@@ -104,7 +104,7 @@ LABEL_12:
             }
             v11 = DSA_GetItemPtr(v9, j);
             *((_DWORD *)v11 + 6) = 0;
-            SafeRelease<IUpdatableItemSet>((__int64 *)v11 + 1);
+            SafeRelease<IUpdatableItemSet>((IUnknown *)v11 + 1);
           }
         }
         return 0;

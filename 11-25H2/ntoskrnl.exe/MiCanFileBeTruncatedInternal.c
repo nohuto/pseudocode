@@ -13,40 +13,45 @@
  *     MiReleaseSpinLockExclusive
  */
 
-__int64 __fastcall MiCanFileBeTruncatedInternal(__int64 *a1, unsigned __int64 *a2, int a3, int a4, KIRQL *a5)
+__int64 __fastcall MiCanFileBeTruncatedInternal(
+        PSECTION_OBJECT_POINTERS a1,
+        unsigned __int64 *a2,
+        int a3,
+        int a4,
+        KIRQL *a5)
 {
   bool v9; // zf
   KIRQL v10; // al
   KIRQL v11; // di
-  __int64 v12; // rbx
+  LONG *DataSectionObject; // rbx
   __int64 LastSubsection; // rax
   __int64 i; // rcx
   unsigned __int64 v15; // rax
   unsigned __int64 v16; // rax
   unsigned __int8 v18; // dl
   KIRQL v19; // al
-  unsigned __int64 v20; // rdi
+  LONG *ImageSectionObject; // rdi
   unsigned __int8 v21; // bl
 
   while ( 1 )
   {
-    v9 = a1[2] == 0;
+    v9 = a1->ImageSectionObject == 0LL;
     *a5 = 17;
     if ( !v9 )
     {
       while ( 1 )
       {
         v19 = ExAcquireSpinLockExclusive(&dword_140E2CE80);
-        v20 = a1[2];
+        ImageSectionObject = (LONG *)a1->ImageSectionObject;
         v21 = v19;
-        if ( !v20 )
+        if ( !ImageSectionObject )
         {
           MiReleaseSpinLockExclusive(&dword_140E2CE80, v19);
 LABEL_25:
           v11 = ExAcquireSpinLockExclusive(&dword_140E2CE80);
           goto LABEL_3;
         }
-        if ( ExTryAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v20 + 72)) )
+        if ( ExTryAcquireSpinLockExclusiveAtDpcLevel(ImageSectionObject + 18) )
         {
           break;
         }
@@ -55,7 +60,7 @@ LABEL_22:
         MiReleaseSpinLockExclusive(&dword_140E2CE80, v18);
       }
       ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E2CE80);
-      if ( MiAttemptSectionDelete(v20, v21, 0) )
+      if ( MiAttemptSectionDelete((unsigned __int64)ImageSectionObject, v21, 0) )
       {
         goto LABEL_25;
       }
@@ -63,39 +68,39 @@ LABEL_22:
     }
     v10 = ExAcquireSpinLockExclusive(&dword_140E2CE80);
     v11 = v10;
-    if ( a1[2] )
+    if ( a1->ImageSectionObject )
     {
       v18 = v10;
       goto LABEL_22;
     }
 LABEL_3:
-    v12 = *a1;
-    if ( !*a1 )
+    DataSectionObject = (LONG *)a1->DataSectionObject;
+    if ( !a1->DataSectionObject )
     {
       MiReleaseSpinLockExclusive(&dword_140E2CE80, v11);
       *a5 = 0;
       return 0LL;
     }
-    if ( ExTryAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v12 + 72)) )
+    if ( ExTryAcquireSpinLockExclusiveAtDpcLevel(DataSectionObject + 18) )
     {
       break;
     }
     MiReleaseSpinLockExclusive(&dword_140E2CE80, v11);
   }
   ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E2CE80);
-  if ( !(*(_DWORD *)(v12 + 56) & 1 | ((*(_DWORD *)(v12 + 56) & 2) != 0))
-    && (*(_QWORD *)(v12 + 112) <= 1uLL || (*(_DWORD *)(v12 + 56) & 8) != 0 || a4) )
+  if ( !(DataSectionObject[14] & 1 | ((DataSectionObject[14] & 2) != 0))
+    && (*((_QWORD *)DataSectionObject + 14) <= 1uLL || (DataSectionObject[14] & 8) != 0 || a4) )
   {
-    if ( !*(_QWORD *)(v12 + 48) || a3 && (!*(_QWORD *)(v12 + 40) || a4) )
+    if ( !*((_QWORD *)DataSectionObject + 6) || a3 && (!*((_QWORD *)DataSectionObject + 5) || a4) )
     {
       goto LABEL_17;
     }
     if ( a2 )
     {
-      LastSubsection = v12 + 128;
-      if ( *(_QWORD *)(v12 + 64) )
+      LastSubsection = (__int64)(DataSectionObject + 32);
+      if ( *((_QWORD *)DataSectionObject + 8) )
       {
-        LastSubsection = MiFindLastSubsection(v12, 1);
+        LastSubsection = MiFindLastSubsection((__int64)DataSectionObject, 1);
       }
       for ( i = *(_QWORD *)(LastSubsection + 16); i; i = *(_QWORD *)(i + 16) )
       {
@@ -111,10 +116,10 @@ LABEL_3:
         }
 LABEL_17:
         *a5 = v11;
-        return v12;
+        return (__int64)DataSectionObject;
       }
     }
   }
-  MiReleaseSpinLockExclusive((_DWORD *)(v12 + 72), v11);
+  MiReleaseSpinLockExclusive(DataSectionObject + 18, v11);
   return 0LL;
 }

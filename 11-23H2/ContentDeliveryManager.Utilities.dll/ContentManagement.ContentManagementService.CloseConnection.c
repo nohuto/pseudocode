@@ -36,7 +36,7 @@ void __fastcall ContentManagement::ContentManagementService::CloseConnection(
       }
       *((_QWORD *)this + 17) = 0LL;
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 16);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)((char *)this + 128));
   }
   if ( SRWLock )
   {

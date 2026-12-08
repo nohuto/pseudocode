@@ -52,7 +52,7 @@ void __fastcall NtfsFreeBitmapRun(__int64 a1, _QWORD *a2, LARGE_INTEGER a3, __in
   PVOID v41; // [rsp+78h] [rbp-C0h] BYREF
   LARGE_INTEGER v42; // [rsp+80h] [rbp-B8h]
   LARGE_INTEGER FileOffset; // [rsp+88h] [rbp-B0h] BYREF
-  __int64 v44; // [rsp+90h] [rbp-A8h] BYREF
+  unsigned __int64 v44; // [rsp+90h] [rbp-A8h] BYREF
   PVOID v45; // [rsp+98h] [rbp-A0h] BYREF
   RTL_BITMAP BitMapHeader; // [rsp+A0h] [rbp-98h] BYREF
   __int64 *v47; // [rsp+B0h] [rbp-88h]
@@ -164,7 +164,20 @@ void __fastcall NtfsFreeBitmapRun(__int64 a1, _QWORD *a2, LARGE_INTEGER a3, __in
   {
     v54 = (unsigned __int64)v6.QuadPart;
     *((_QWORD *)&v54 + 1) = *v5;
-    NtfsWriteLog(a1, a2[9], (_DWORD)v9, 10, (__int64)&v54, 16, 0, 0LL, 0, 0LL, 0, 0, 0);
+    NtfsWriteLog(
+      (_LIST_ENTRY *)a1,
+      (_CC_FILE_SIZES *)a2[9],
+      v9,
+      10,
+      (unsigned __int64 *)&v54,
+      16,
+      0,
+      0LL,
+      0,
+      0LL,
+      0,
+      0,
+      0);
     v9 = v41;
   }
   while ( *v5 > 0 )
@@ -203,8 +216,12 @@ void __fastcall NtfsFreeBitmapRun(__int64 a1, _QWORD *a2, LARGE_INTEGER a3, __in
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x505E9u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(v17 + 184) + 8, *(_QWORD *)(v17 + 184), 329193LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        (_LIST_ENTRY *)a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(v17 + 184) + 8LL),
+        *(_LIST_ENTRY **)(v17 + 184),
+        329193LL);
     }
     if ( (*(_DWORD *)(v17 + 512) & 1) != 0 )
     {
@@ -212,8 +229,7 @@ void __fastcall NtfsFreeBitmapRun(__int64 a1, _QWORD *a2, LARGE_INTEGER a3, __in
     }
     if ( !CcPinRead(*(PFILE_OBJECT *)(v17 + 280), &FileOffset, v15, *(_DWORD *)(a1 + 12) & 1, &v41, &v45) )
     {
-      NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 329219LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 329219LL);
     }
     RtlInitializeBitMap(&BitMapHeader, (PULONG)v45, v14);
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
@@ -239,14 +255,14 @@ void __fastcall NtfsFreeBitmapRun(__int64 a1, _QWORD *a2, LARGE_INTEGER a3, __in
       LODWORD(v44) = v6.LowPart - v12;
       HIDWORD(v44) = v31;
       NtfsWriteLog(
-        a1,
-        a2[9],
-        (_DWORD)v41,
+        (_LIST_ENTRY *)a1,
+        (_CC_FILE_SIZES *)a2[9],
+        v41,
         22,
-        (__int64)&v44,
+        &v44,
         8,
         21,
-        (__int64)&v44,
+        &v44,
         8,
         v12 >> 3,
         0,

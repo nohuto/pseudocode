@@ -17,7 +17,7 @@ __int64 __fastcall NtfsCorruptLogWriteRecord(
         __int64 a5,
         __int64 *a6)
 {
-  unsigned __int64 v6; // rdi
+  __int64 v6; // rdi
   __int64 v9; // rdx
   __int64 v10; // rsi
   int v12; // eax

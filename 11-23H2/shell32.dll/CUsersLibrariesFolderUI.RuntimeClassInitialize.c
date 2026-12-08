@@ -19,7 +19,7 @@ __int64 __fastcall CUsersLibrariesFolderUI::RuntimeClassInitialize(
   struct _ITEMIDLIST_RELATIVE *v9; // [rsp+28h] [rbp-20h] BYREF
   char v10; // [rsp+30h] [rbp-18h]
 
-  Microsoft::WRL::ComPtr<IShellFolder>::operator=((__int64 *)this + 2, (__int64)a2);
+  Microsoft::WRL::ComPtr<IShellFolder>::operator=((__int64 *)this + 2, a2);
   v8 = (void **)((char *)this + 24);
   v9 = 0LL;
   v10 = 1;

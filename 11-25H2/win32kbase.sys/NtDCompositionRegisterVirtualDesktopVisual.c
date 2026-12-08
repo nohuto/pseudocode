@@ -30,10 +30,8 @@ __int64 __fastcall NtDCompositionRegisterVirtualDesktopVisual(__int64 a1, volati
   __int64 v18; // r15
   __int64 v19; // rdx
   __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  __int64 (__fastcall *v23)(__int64, __int64, PVOID, PVOID); // rax
-  int v25; // [rsp+20h] [rbp-48h]
+  __int64 (__fastcall *v21)(__int64, __int64, PVOID, PVOID); // rax
+  int v23; // [rsp+20h] [rbp-48h]
   PVOID Object; // [rsp+88h] [rbp+20h] BYREF
 
   Object = 0LL;
@@ -48,16 +46,16 @@ __int64 __fastcall NtDCompositionRegisterVirtualDesktopVisual(__int64 a1, volati
     {
       GreLockDwmState(v7, v6, v9, v10);
       Object = 0LL;
-      v8 = OpenDwmHandle(v11, ExCompositionObjectType, 3u, v12, v25, &Object);
+      v8 = OpenDwmHandle(v11, ExCompositionObjectType, 3u, v12, v23, &Object);
       if ( v8 >= 0 )
       {
         v17 = Object;
         v18 = UserReferenceDwmApiPort(v14, v13, v15, v16);
-        v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v20, v19, v21, v22) + 24);
-        v23 = *(__int64 (__fastcall **)(__int64, __int64, PVOID, PVOID))(v14 + 2688);
-        if ( v23 )
+        v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v20, v19) + 24);
+        v21 = *(__int64 (__fastcall **)(__int64, __int64, PVOID, PVOID))(v14 + 2688);
+        if ( v21 )
         {
-          v8 = v23(v18, a1, v5, v17);
+          v8 = v21(v18, a1, v5, v17);
         }
         else
         {

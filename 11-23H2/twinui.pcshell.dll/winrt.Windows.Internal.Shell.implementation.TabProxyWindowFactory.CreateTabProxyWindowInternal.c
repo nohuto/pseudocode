@@ -18,15 +18,15 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
         struct Windows::Internal::Shell::ITabProxyWindowInternal **a3)
 {
   const char *v4; // r9
-  struct Windows::Internal::Shell::ITabProxyWindowInternal *v5; // rbx
+  struct Windows::Internal::Shell::ITabProxyWindowInternal *Ptr; // rbx
   __int64 result; // rax
   __int64 v7; // [rsp+30h] [rbp-18h] BYREF
   __int64 (__fastcall ***v8[2])(_QWORD, void *, __int64 *); // [rsp+38h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  struct Windows::Internal::Shell::ITabProxyWindowInternal *v10; // [rsp+68h] [rbp+20h] BYREF
+  RTL_SRWLOCK v10; // [rsp+68h] [rbp+20h] BYREF
 
   v7 = 0LL;
-  v10 = 0LL;
+  v10.Ptr = 0LL;
   try
   {
     winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory::CreateTabProxyWindow(
@@ -35,7 +35,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
       (struct winrt::Windows::Internal::UI::Shell::WindowTabDataModel *)&v10,
       (struct winrt::Windows::Internal::UI::Shell::WindowTabView *)&v7,
       a2);
-    if ( v10 )
+    if ( v10.Ptr )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v10);
     }
@@ -46,15 +46,15 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
     winrt::impl::as<Windows::Internal::Shell::ITabProxyWindowInternal,winrt::Windows::Internal::Shell::implementation::TabProxyWindow,0>(
       &v10,
       v8[0]);
-    v5 = v10;
-    if ( v10 )
+    Ptr = (struct Windows::Internal::Shell::ITabProxyWindowInternal *)v10.Ptr;
+    if ( v10.Ptr )
     {
-      (*(void (__fastcall **)(struct Windows::Internal::Shell::ITabProxyWindowInternal *))(*(_QWORD *)v10 + 8LL))(v10);
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v10.Ptr + 8LL))(v10.Ptr);
     }
-    *a3 = v5;
-    if ( v5 )
+    *a3 = Ptr;
+    if ( Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v10);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
     }
     if ( v8[0] )
     {

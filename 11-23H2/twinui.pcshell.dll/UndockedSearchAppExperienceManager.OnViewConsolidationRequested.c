@@ -34,7 +34,7 @@
 __int64 __fastcall UndockedSearchAppExperienceManager::OnViewConsolidationRequested(volatile signed __int32 **this)
 {
   _DWORD *v2; // rcx
-  _QWORD *v3; // r14
+  volatile signed __int32 **v3; // r14
   __int64 v4; // r8
   int *v5; // r9
   volatile signed __int32 **v6; // rbx
@@ -139,7 +139,7 @@ __int64 __fastcall UndockedSearchAppExperienceManager::OnViewConsolidationReques
     {
       if ( *v3 )
       {
-        tip2::details::shared_data<0,0,0>::complete_without_lock(*v3 + 8LL);
+        tip2::details::shared_data<0,0,0>::complete_without_lock((__int64)(*v3 + 2));
       }
       wil::com_ptr_t<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>,wil::err_returncode_policy>::reset(this + 108);
     }

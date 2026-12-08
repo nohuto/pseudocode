@@ -69,7 +69,7 @@ char __fastcall lambda_79d83f236f2335f5412cfcc9ebf65d68_::operator()(__int64 a1)
           if ( !RegisterWaitForSingleObject(
                   (PHANDLE)(*(_QWORD *)a1 + 112LL),
                   *(HANDLE *)(*(_QWORD *)a1 + 104LL),
-                  AtmosCheck::StaticClientAtmosCheckEventFired,
+                  (WAITORTIMERCALLBACK)AtmosCheck::StaticClientAtmosCheckEventFired,
                   *(PVOID *)a1,
                   0xFFFFFFFF,
                   0x18u) )

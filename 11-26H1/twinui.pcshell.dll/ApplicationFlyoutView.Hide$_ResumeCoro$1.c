@@ -39,9 +39,7 @@ void __fastcall ApplicationFlyoutView::Hide__ResumeCoro_1(__int64 a1)
     case 2:
       try
       {
-        *(_QWORD *)(a1 + 48) = Utils::FindWindowByPropertyName(
-                                 (Utils *)L"MeetAndChatFlyout",
-                                 (const unsigned __int16 *)&_ImageBase);
+        *(_QWORD *)(a1 + 48) = Utils::FindWindowByPropertyName((Utils *)L"MeetAndChatFlyout", &_ImageBase.e_magic);
         *(_QWORD *)(v1 + 64) = v1 - 112;
         v4 = *(unsigned int *)(v1 - 112 + 96);
         if ( (_DWORD)v4 == 2 )

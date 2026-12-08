@@ -14,28 +14,28 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsLookupStreamFromCluster(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsLookupStreamFromCluster(__int64 a1, PIRP a2)
 {
-  __int64 v4; // r13
+  _IO_STACK_LOCATION *CurrentStackLocation; // r13
   unsigned int *v5; // r14
-  __int64 v6; // rcx
-  __int64 v7; // rbx
-  __int64 v8; // rcx
+  PFILE_OBJECT FileObject; // rcx
+  _QWORD *FsContext; // rbx
+  const signed __int16 *FsContext2; // rcx
   __int64 v9; // rbx
   int v10; // eax
   int v11; // eax
   unsigned int v12; // r8d
-  unsigned __int64 v13; // rdx
-  unsigned int *v14; // r15
+  unsigned __int64 Options; // rdx
+  _IRP *MasterIrp; // r15
   __int64 v15; // rax
-  int v16; // ecx
+  unsigned int v16; // ecx
   unsigned int v17; // r8d
   __int64 v18; // rdx
   int v19; // ebx
   __int64 *i; // r12
   unsigned int v21; // edx
-  unsigned int v22; // ecx
-  __int64 v23; // rax
+  ULONG v22; // ecx
+  ULONG_PTR MdlAddress_low; // rax
   _QWORD *v24; // r14
   __int64 v25; // rcx
   void *v26; // rcx
@@ -49,29 +49,29 @@ __int64 __fastcall NtfsLookupStreamFromCluster(__int64 a1, _QWORD *a2)
 
   v33 = 0LL;
   v34 = 0LL;
-  v4 = a2[23];
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v5 = 0LL;
-  v6 = *(_QWORD *)(v4 + 48);
-  v7 = *(_QWORD *)(v6 + 24);
-  if ( v7 )
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( FsContext )
   {
-    v8 = *(_QWORD *)(v6 + 32);
-    v9 = *(_QWORD *)(v7 + 192);
+    FsContext2 = (const signed __int16 *)FileObject->FsContext2;
+    v9 = FsContext[24];
     v10 = *(_DWORD *)(v9 + 4);
-    if ( (v10 & 1) == 0 && (!v8 || *(_BYTE *)(v8 + 88) != 4 || (v10 & 2) == 0) )
+    if ( (v10 & 1) == 0 && (!FsContext2 || *((_BYTE *)FsContext2 + 88) != 4 || (v10 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
     }
-    if ( !v8 )
+    if ( !FsContext2 )
     {
       goto LABEL_10;
     }
-    v11 = *(unsigned __int8 *)(v8 + 88);
+    v11 = *((unsigned __int8 *)FsContext2 + 88);
   }
   else
   {
     v9 = 0LL;
-    v8 = 0LL;
+    FsContext2 = 0LL;
     v11 = 1;
   }
   if ( v11 != 4 )
@@ -91,10 +91,10 @@ LABEL_84:
     NtfsStatusTraceAndDebugInternal(0LL, 0xC000000D, v12);
     return 3221225485LL;
   }
-  if ( v8 && _bittest16((const signed __int16 *)(v8 + 104), 9u) )
+  if ( FsContext2 && _bittest16(FsContext2 + 52, 9u) )
   {
-    v13 = *(unsigned int *)(v4 + 16);
-    if ( (unsigned int)v13 < 0x10 )
+    Options = CurrentStackLocation->Parameters.Create.Options;
+    if ( (unsigned int)Options < 0x10 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -108,7 +108,7 @@ LABEL_84:
       v12 = 1202586;
       goto LABEL_84;
     }
-    if ( *(_DWORD *)(v4 + 8) < 0xCu )
+    if ( CurrentStackLocation->Parameters.Read.Length < 0xC )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -122,8 +122,8 @@ LABEL_84:
       v12 = 1202592;
       goto LABEL_84;
     }
-    v14 = (unsigned int *)a2[3];
-    if ( *v14 )
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
+    if ( *(_DWORD *)&MasterIrp->Type )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -137,8 +137,8 @@ LABEL_84:
       v12 = 1202605;
       goto LABEL_84;
     }
-    v15 = v14[1] - 1;
-    if ( (unsigned int)v15 > 0x1FFFFFFB || v13 < 8 * v15 + 16 )
+    v15 = (unsigned int)(*(_DWORD *)(&MasterIrp->Size + 1) - 1);
+    if ( (unsigned int)v15 > 0x1FFFFFFB || Options < 8 * v15 + 16 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -154,12 +154,12 @@ LABEL_84:
     }
     NtfsAcquireSharedVcb(a1, v9, 1);
     v16 = 0;
-    v17 = v14[1];
+    v17 = *(_DWORD *)(&MasterIrp->Size + 1);
     if ( v17 )
     {
       while ( 1 )
       {
-        v18 = *(_QWORD *)&v14[2 * v16 + 2];
+        v18 = *((_QWORD *)&MasterIrp->MdlAddress + v16);
         if ( v18 < 0 || v18 >= *(_QWORD *)(v9 + 296) )
         {
           break;
@@ -184,7 +184,7 @@ LABEL_84:
     }
 LABEL_37:
     NtfsReleaseVcb(a1, v9);
-    *((_QWORD *)&v34 + 1) = v14;
+    *((_QWORD *)&v34 + 1) = MasterIrp;
     *(_QWORD *)&v34 = (char *)&v33 + 8;
     *((_QWORD *)&v33 + 1) = (char *)&v33 + 8;
     v19 = NtfsIterateMft(
@@ -210,17 +210,17 @@ LABEL_37:
       }
       else
       {
-        memset(v14, 0, *(unsigned int *)(v4 + 8));
-        *(_QWORD *)v14 = 16LL;
-        v14[2] = 16;
-        a2[7] = 16LL;
+        memset(MasterIrp, 0, CurrentStackLocation->Parameters.Read.Length);
+        *(_QWORD *)&MasterIrp->Type = 16LL;
+        LODWORD(MasterIrp->MdlAddress) = 16;
+        a2->IoStatus.Information = 16LL;
         for ( i = (__int64 *)*((_QWORD *)&v33 + 1); i != (__int64 *)((char *)&v33 + 8); i = (__int64 *)*i )
         {
           v21 = (*((unsigned __int16 *)i + 16) + 39) & 0xFFFFFFF8;
-          ++v14[1];
-          v22 = v21 + v14[2];
-          v14[2] = v22;
-          if ( v22 <= *(_DWORD *)(v4 + 8) )
+          ++*(_DWORD *)(&MasterIrp->Size + 1);
+          v22 = v21 + LODWORD(MasterIrp->MdlAddress);
+          LODWORD(MasterIrp->MdlAddress) = v22;
+          if ( v22 <= CurrentStackLocation->Parameters.Read.Length )
           {
             if ( v5 )
             {
@@ -228,7 +228,7 @@ LABEL_37:
             }
             else
             {
-              v5 = (unsigned int *)((char *)v14 + *v14);
+              v5 = (unsigned int *)((char *)MasterIrp + *(unsigned int *)&MasterIrp->Type);
             }
             *v5 = v21;
             v5[1] = *((_DWORD *)i + 6);
@@ -242,13 +242,13 @@ LABEL_37:
         {
           *v5 = 0;
         }
-        v23 = v14[2];
-        if ( (unsigned int)v23 > *(_DWORD *)(v4 + 8) )
+        MdlAddress_low = LODWORD(MasterIrp->MdlAddress);
+        if ( (unsigned int)MdlAddress_low > CurrentStackLocation->Parameters.Read.Length )
         {
           v19 = -2147483643;
-          v23 = *(unsigned int *)(v4 + 8);
+          MdlAddress_low = CurrentStackLocation->Parameters.Read.Length;
         }
-        a2[7] = v23;
+        a2->IoStatus.Information = MdlAddress_low;
       }
     }
     v24 = (_QWORD *)*((_QWORD *)&v33 + 1);
@@ -295,9 +295,9 @@ LABEL_37:
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
     {
-      if ( v8 )
+      if ( FsContext2 )
       {
-        v30 = *(unsigned __int16 *)(v8 + 104);
+        v30 = *((unsigned __int16 *)FsContext2 + 52);
       }
       else
       {

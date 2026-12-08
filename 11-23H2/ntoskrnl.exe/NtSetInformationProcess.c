@@ -165,15 +165,15 @@ NTSTATUS NtSetInformationProcess(
   NTSTATUS v39; // ebx
   PVOID v40; // rcx
   unsigned __int8 v41; // bl
-  __int64 v42; // r13
+  struct _KTHREAD *v42; // r13
   __int16 v43; // r8
   unsigned int v44; // ebx
   bool v45; // zf
   __int64 v46; // rcx
-  __int64 v47; // r13
+  struct _KTHREAD *v47; // r13
   signed __int64 *v48; // rbx
   _BOOL8 v49; // rdi
-  __int64 v50; // r13
+  struct _KTHREAD *v50; // r13
   PVOID v51; // rcx
   _QWORD *j; // rbx
   void *v53; // rbx
@@ -207,7 +207,7 @@ NTSTATUS NtSetInformationProcess(
   bool v81; // r9
   unsigned __int64 v82; // r8
   __int16 v83; // r8
-  __int64 v84; // r13
+  struct _KTHREAD *v84; // r13
   PVOID v85; // r8
   volatile signed __int32 *v86; // rcx
   __int16 v87; // r8
@@ -615,7 +615,7 @@ NTSTATUS NtSetInformationProcess(
                  0LL);
       if ( result >= 0 )
       {
-        PspSetProcessDefaultHardErrorMode((__int64)Object, (__int64)v260, v251);
+        PspSetProcessDefaultHardErrorMode((__int64)Object, v260, v251);
 LABEL_95:
         v15 = Object;
 LABEL_96:
@@ -854,7 +854,7 @@ LABEL_1037:
           return STATUS_INFO_LENGTH_MISMATCH;
         }
         return PspAssignPrimaryToken(
-                 (__int64)CurrentThread,
+                 CurrentThread,
                  PreviousMode,
                  (ULONG_PTR)ProcessHandle,
                  *(void **)ProcessInformation);
@@ -981,8 +981,8 @@ LABEL_157:
         {
           return result;
         }
-        v42 = (__int64)v260;
-        PspLockProcessExclusive((__int64)Object, (__int64)v260);
+        v42 = v260;
+        PspLockProcessExclusive((__int64)Object, v260);
         if ( v41 )
         {
           *((_DWORD *)Object + 382) |= 4u;
@@ -1000,7 +1000,7 @@ LABEL_157:
           }
         }
         KeSetAutoAlignmentProcess((__int64)Object, v41);
-        PspUnlockProcessExclusive((__int64)Object, v42);
+        PspUnlockProcessExclusive((__int64)Object, (__int64)v42);
         goto LABEL_95;
       case ProcessPriorityClass:
         if ( ProcessInformationLength != 2 )
@@ -1102,7 +1102,7 @@ LABEL_157:
           ObfDereferenceObjectWithTag(Object, 'yQsP');
           return STATUS_INVALID_PARAMETER;
         }
-        KeQueryPrimaryGroupProcess((__int64)Object, &v258);
+        KeQueryPrimaryGroupProcess((_KPROCESS *)Object, &v258);
         if ( (_DWORD)v4 == 8 )
         {
           v46 = v321 & qword_140D1EFF8[v258];
@@ -1115,8 +1115,8 @@ LABEL_149:
           WORD4(v321) = v258;
           *(_QWORD *)&v321 = v46;
         }
-        v47 = (__int64)v260;
-        KeEnterCriticalRegionThread((__int64)v260);
+        v47 = v260;
+        KeEnterCriticalRegionThread(v260);
         if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)Object + 139) )
         {
           ExAcquirePushLockSharedEx((PULONG_PTR)Object + 135, 0);
@@ -1132,10 +1132,10 @@ LABEL_149:
           {
             if ( v276 )
             {
-              PspWritePebAffinityInfo(v47, (__int64)Object);
+              PspWritePebAffinityInfo((__int64)v47, (__int64)Object);
             }
             _InterlockedOr((volatile signed __int32 *)Object + 280, 0x200000u);
-            KeLeaveCriticalRegionThread(v47);
+            KeLeaveCriticalRegionThread((__int64)v47);
 LABEL_86:
             ObfDereferenceObjectWithTag(Object, 'yQsP');
             return v12;
@@ -1145,7 +1145,7 @@ LABEL_86:
         {
           v12 = STATUS_PROCESS_IS_TERMINATING;
         }
-        KeLeaveCriticalRegionThread(v47);
+        KeLeaveCriticalRegionThread((__int64)v47);
         goto LABEL_86;
       case ProcessPriorityBoost:
         if ( ProcessInformationLength != 4 )
@@ -1171,8 +1171,8 @@ LABEL_86:
         {
           goto LABEL_133;
         }
-        v50 = (__int64)v260;
-        PspLockProcessExclusive((__int64)Object, (__int64)v260);
+        v50 = v260;
+        PspLockProcessExclusive((__int64)Object, v260);
         KeSetDisableBoostProcess((__int64)Object, v49);
         v51 = Object;
         for ( j = (_QWORD *)*((_QWORD *)Object + 188); j != (_QWORD *)((char *)Object + 1504); v51 = Object )
@@ -1408,8 +1408,8 @@ LABEL_247:
         }
         if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)Object + 139) )
         {
-          v50 = (__int64)v260;
-          PspLockProcessExclusive((__int64)Object, (__int64)v260);
+          v50 = v260;
+          PspLockProcessExclusive((__int64)Object, v260);
           v59 = (volatile signed __int32 *)Object;
           v60 = *((_DWORD *)Object + 281);
           v61 = v270 << 27;
@@ -1437,7 +1437,7 @@ LABEL_247:
             while ( v63 != (volatile signed __int64 *)((char *)Object + 1504) );
           }
 LABEL_284:
-          PspUnlockProcessExclusive((__int64)v51, v50);
+          PspUnlockProcessExclusive((__int64)v51, (__int64)v50);
 LABEL_132:
           ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)Object + 139);
         }
@@ -1494,8 +1494,8 @@ LABEL_133:
         {
           goto LABEL_133;
         }
-        v50 = (__int64)v260;
-        PspLockProcessExclusive((__int64)Object, (__int64)v260);
+        v50 = v260;
+        PspLockProcessExclusive((__int64)Object, v260);
         v69 = v67 << 12;
         v70 = (volatile signed __int32 *)Object;
         v71 = *((_DWORD *)Object + 280);
@@ -1625,8 +1625,8 @@ LABEL_233:
             v79 = (_EX_RUNDOWN_REF *)Object;
             if ( (v7 & 0x80000000) == 0 )
             {
-              v84 = (__int64)v260;
-              PspLockProcessExclusive((__int64)Object, (__int64)v260);
+              v84 = v260;
+              PspLockProcessExclusive((__int64)Object, v260);
               *((_QWORD *)Object + 123) = v75;
               v85 = Object;
               v86 = (volatile signed __int32 *)*((_QWORD *)Object + 188);
@@ -1651,7 +1651,7 @@ LABEL_233:
                   v75 = *((_QWORD *)&v279 + 1);
                 }
               }
-              PspUnlockProcessExclusive((__int64)v85, v84);
+              PspUnlockProcessExclusive((__int64)v85, (__int64)v84);
               ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)Object + 139);
               goto LABEL_233;
             }
@@ -1679,7 +1679,7 @@ LABEL_104:
         {
           return STATUS_INVALID_PARAMETER;
         }
-        return PspSetProcessAffinityUpdateMode((__int64)CurrentThread, (int *)&v259);
+        return PspSetProcessAffinityUpdateMode(CurrentThread, (int *)&v259);
       case ProcessMemoryAllocationMode:
         if ( ProcessInformationLength != 4 )
         {

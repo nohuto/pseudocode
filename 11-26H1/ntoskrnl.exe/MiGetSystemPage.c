@@ -16,17 +16,17 @@ __int64 __fastcall MiGetSystemPage(__int64 a1, int a2, __int64 a3)
   BOOL v6; // edi
   unsigned int v7; // ebx
   __int64 Page; // rax
-  __int64 v9; // rdx
+  int v9; // edx
   __int64 v10; // rbx
   unsigned __int8 CurrentIrql; // di
-  unsigned int v13; // [rsp+48h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+48h] [rbp+10h] BYREF
 
   v3 = *(_DWORD *)(a3 + 8);
   v6 = a2 != 0;
   v7 = v3 ^ (unsigned __int8)(_InterlockedExchangeAdd(*(volatile signed __int32 **)a3, 1u) ^ v3);
   while ( 1 )
   {
-    Page = MiGetPage(a1, v7, (unsigned int)(v6 + 48));
+    Page = MiGetPage(a1, v7, v6 + 48);
     if ( Page != -1 )
     {
       break;
@@ -41,7 +41,7 @@ __int64 __fastcall MiGetSystemPage(__int64 a1, int a2, __int64 a3)
   if ( a2 )
   {
     CurrentIrql = 17;
-    v13 = 0;
+    v13.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
     {
       do
@@ -63,7 +63,7 @@ __int64 __fastcall MiGetSystemPage(__int64 a1, int a2, __int64 a3)
       LOBYTE(v9) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v9);
     }
-    v13 = 0;
+    v13.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
     {
       do
@@ -79,8 +79,7 @@ __int64 __fastcall MiGetSystemPage(__int64 a1, int a2, __int64 a3)
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v9) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }

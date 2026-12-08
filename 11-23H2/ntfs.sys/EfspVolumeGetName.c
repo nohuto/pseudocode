@@ -7,7 +7,7 @@
  *     memmove
  */
 
-__int64 __fastcall EfspVolumeGetName(void *a1, __int64 a2)
+__int64 __fastcall EfspVolumeGetName(void *a1, UNICODE_STRING *a2)
 {
   NTSTATUS v3; // ebx
   ULONG ReturnLength[4]; // [rsp+20h] [rbp-B8h] BYREF
@@ -17,14 +17,14 @@ __int64 __fastcall EfspVolumeGetName(void *a1, __int64 a2)
   v3 = ObQueryNameString(a1, &ObjectNameInfo, 0x90u, ReturnLength);
   if ( v3 >= 0 )
   {
-    if ( *(_WORD *)(a2 + 2) < ObjectNameInfo.Name.Length )
+    if ( a2->MaximumLength < ObjectNameInfo.Name.Length )
     {
       return (unsigned int)-1073741789;
     }
     else
     {
-      memmove(*(void **)(a2 + 8), ObjectNameInfo.Name.Buffer, ObjectNameInfo.Name.Length);
-      *(_WORD *)a2 = ObjectNameInfo.Name.Length;
+      memmove(a2->Buffer, ObjectNameInfo.Name.Buffer, ObjectNameInfo.Name.Length);
+      a2->Length = ObjectNameInfo.Name.Length;
     }
   }
   return (unsigned int)v3;

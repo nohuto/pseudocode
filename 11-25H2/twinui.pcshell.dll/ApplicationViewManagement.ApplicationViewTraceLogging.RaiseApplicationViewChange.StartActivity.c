@@ -25,7 +25,7 @@ void __fastcall ApplicationViewManagement::ApplicationViewTraceLogging::RaiseApp
         int a3,
         __int64 a4)
 {
-  __int64 (__fastcall *v8)(__int64, int *, __int64 *); // rsi
+  __int64 (__fastcall *v8)(__int64, struct _GUID *, __int64 *); // rsi
   __int64 (__fastcall *v9)(CWin32ApplicationView *, unsigned __int16 **); // rax
   RTL_SRWLOCK *v10; // rbx
   RTL_SRWLOCK *v11; // rbx
@@ -73,7 +73,7 @@ void __fastcall ApplicationViewManagement::ApplicationViewTraceLogging::RaiseApp
   __int64 v53; // [rsp+F8h] [rbp-8h]
 
   v30 = 0LL;
-  v8 = **(__int64 (__fastcall ***)(__int64, int *, __int64 *))a2;
+  v8 = **(__int64 (__fastcall ***)(__int64, struct _GUID *, __int64 *))a2;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
   if ( (char *)v8 == (char *)CWin32ApplicationView::QueryInterface )
   {
@@ -83,12 +83,12 @@ void __fastcall ApplicationViewManagement::ApplicationViewTraceLogging::RaiseApp
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
       (__int64)a2,
-      (int *)&GUID_979cde28_2164_437c_b963_55e5d4ac1d02,
+      &GUID_979cde28_2164_437c_b963_55e5d4ac1d02,
       (__int64 *)&v30);
   }
   else
   {
-    v8((__int64)a2, (int *)&GUID_979cde28_2164_437c_b963_55e5d4ac1d02, (__int64 *)&v30);
+    v8((__int64)a2, &GUID_979cde28_2164_437c_b963_55e5d4ac1d02, (__int64 *)&v30);
   }
   pv = 0LL;
   v9 = *(__int64 (__fastcall **)(CWin32ApplicationView *, unsigned __int16 **))(*(_QWORD *)v30 + 32LL);

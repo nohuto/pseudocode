@@ -109,7 +109,7 @@ __int64 __fastcall xxxRealDrawMenuItem(Gre::Base *a1, __int64 *a2, int a3, int a
   __int64 v77; // r11
   int v78; // r12d
   __int64 v79; // rcx
-  HDC v80; // r12
+  Gre::Base *v80; // r12
   __int64 v81; // r11
   int v82; // ebx
   UINT v83; // eax
@@ -635,7 +635,7 @@ LABEL_100:
 LABEL_130:
         v61 = v121;
 LABEL_131:
-        v80 = (HDC)a1;
+        v80 = a1;
         goto LABEL_132;
       }
       v13 = v78 - v119;
@@ -877,7 +877,7 @@ LABEL_175:
     v110 = *(_DWORD *)(*(_QWORD *)v11 + 72LL) - *(_DWORD *)(*(_QWORD *)v11 + 80LL) - v119;
   }
   v111 = v100;
-  v80 = (HDC)a1;
+  v80 = a1;
   xxxPSMTextOut(
     a1,
     v110,
@@ -920,7 +920,7 @@ LABEL_132:
         {
           v90 = v86[18] - v88;
         }
-        BltColor(v80, 0LL, v85, v90, v89, v88, v87, *v84, v84[1], 1);
+        BltColor((HDC)v80, 0LL, v85, v90, v89, v88, v87, *v84, v84[1], 1);
       }
     }
   }

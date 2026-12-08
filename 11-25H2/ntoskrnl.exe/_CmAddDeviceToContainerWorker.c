@@ -200,7 +200,7 @@ LABEL_3:
   *(_OWORD *)Handle = 0LL;
   if ( v17 )
   {
-    PnpDeviceRaisePropertyChangeEventWorker(a1, a4, 0LL, 0LL, (__int64)&DEVPKEY_Device_ContainerId, v17);
+    PnpDeviceRaisePropertyChangeEventWorker(a1, a4, 0LL, 0LL, &DEVPKEY_Device_ContainerId, v17);
   }
 LABEL_4:
   if ( v26 )

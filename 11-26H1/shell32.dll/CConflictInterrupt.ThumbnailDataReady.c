@@ -19,7 +19,7 @@ __int64 __fastcall CConflictInterrupt::ThumbnailDataReady(__int64 a1, unsigned i
   int v15; // [rsp+28h] [rbp-50h]
 
   v8 = L"src";
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     if ( (a3 & 1) != 0 )
     {
@@ -33,12 +33,7 @@ __int64 __fastcall CConflictInterrupt::ThumbnailDataReady(__int64 a1, unsigned i
         v9 = L"unknown";
       }
     }
-    WPP_SF_DS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x17u,
-      (__int64)&WPP_cd9026c71398368309631e6d142004f4_Traceguids,
-      a2,
-      v9);
+    WPP_SF_DS(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_cd9026c71398368309631e6d142004f4_Traceguids, a2, v9);
   }
   v10 = *(_QWORD *)(a1 + 40);
   v11 = 0;
@@ -46,7 +41,7 @@ __int64 __fastcall CConflictInterrupt::ThumbnailDataReady(__int64 a1, unsigned i
   {
     v12 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, __int64))(*(_QWORD *)v10 + 24LL))(v10, a2, a3, a4);
     v11 = v12;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
       if ( (a3 & 1) == 0 )
       {
@@ -57,7 +52,7 @@ __int64 __fastcall CConflictInterrupt::ThumbnailDataReady(__int64 a1, unsigned i
         }
       }
       v15 = v12;
-      WPP_SF_DSD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, v13, a2, v8, v15);
+      WPP_SF_DSD(WPP_GLOBAL_Control->Logger, 0x18u, v13, a2, v8, v15);
     }
   }
   return v11;

@@ -33,7 +33,7 @@ void __fastcall RmpCpuSetManagerApplyProcessPolicy(struct _RM_CPU_SET_MANAGER *a
   __int16 v18; // [rsp+50h] [rbp-B0h]
   _BYTE v19[256]; // [rsp+60h] [rbp-A0h] BYREF
 
-  CempListEntryRemoveAndClear((_QWORD *)a2 + 5);
+  CempListEntryRemoveAndClear((_LIST_ENTRY *)((char *)a2 + 40));
   memset_0(v19, 0, sizeof(v19));
   v4 = 0LL;
   for ( i = (struct _RM_CPU_SET_PROCESS *)*((_QWORD *)a2 + 3);

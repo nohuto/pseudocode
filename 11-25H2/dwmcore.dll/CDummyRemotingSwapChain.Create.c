@@ -78,7 +78,7 @@ __int64 __fastcall CDummyRemotingSwapChain::Create(struct IDXGIOutputDWM *a1, st
             v13);
           wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
             (_QWORD *)(v11 + 56),
-            (__int64)a1);
+            (struct ID3D11Texture2D *)a1);
           *(_QWORD *)(v11 + 64) = LibraryA;
           *(_QWORD *)(v11 + 72) = 0LL;
           *(_QWORD *)(v11 + 80) = 0LL;
@@ -88,7 +88,7 @@ __int64 __fastcall CDummyRemotingSwapChain::Create(struct IDXGIOutputDWM *a1, st
             (char *)(v11 + 104),
             96LL,
             2LL,
-            (CDirtyRegionAnnotation *(__fastcall *)(CDirtyRegionAnnotation *))CDummyRemotingSwapChain::CPresentStats::CPresentStats);
+            CDummyRemotingSwapChain::CPresentStats::CPresentStats);
           *(_DWORD *)(v11 + 296) = 0;
           v17 = v11;
           CMILRefCountImpl::AddReference((CMILRefCountImpl *)(v11 + 16));

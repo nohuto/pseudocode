@@ -13,18 +13,18 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall KiBeginThreadWait(ULONG_PTR BugCheckParameter1, char a2, int a3, char a4, char a5)
+__int64 __fastcall KiBeginThreadWait(struct _KTHREAD *BugCheckParameter1, char a2, int a3, char a4, char a5)
 {
-  unsigned __int64 v5; // r15
+  unsigned __int64 WaitIrql; // r15
   unsigned int v7; // r14d
   unsigned int v9; // eax
   unsigned int v10; // ebx
   unsigned __int8 CurrentIrql; // cl
-  char v12; // bp
+  unsigned __int8 v12; // bp
   unsigned int v13; // esi
   char v14; // bl
   __int64 result; // rax
-  int v16; // ecx
+  int Alerted; // ecx
   unsigned int i; // ecx
   __int64 v18; // rdx
   __int64 v19; // r8
@@ -32,22 +32,22 @@ __int64 __fastcall KiBeginThreadWait(ULONG_PTR BugCheckParameter1, char a2, int 
   int v21; // [rsp+70h] [rbp+18h]
 
   v21 = a3;
-  v5 = *(unsigned __int8 *)(BugCheckParameter1 + 390);
+  WaitIrql = BugCheckParameter1->WaitIrql;
   v20.Next = 0LL;
   v7 = a2;
   while ( 1 )
   {
-    v9 = *(_DWORD *)(BugCheckParameter1 + 116) & 0xFFFFFFEF;
-    *(_BYTE *)(BugCheckParameter1 + 112) = 0;
-    *(_BYTE *)(BugCheckParameter1 + 391) = v7;
-    *(_DWORD *)(BugCheckParameter1 + 116) = v9;
+    v9 = BugCheckParameter1->MiscFlags & 0xFFFFFFEF;
+    BugCheckParameter1->WaitRegister.Flags = 0;
+    BugCheckParameter1->WaitMode = v7;
+    BugCheckParameter1->MiscFlags = v9;
     if ( a4 )
     {
-      *(_DWORD *)(BugCheckParameter1 + 116) = v9 | 0x10;
+      BugCheckParameter1->MiscFlags = v9 | 0x10;
     }
     v10 = 0;
 LABEL_5:
-    if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 64), 0LL) )
+    if ( _interlockedbittestandset64((volatile signed __int32 *)&BugCheckParameter1->ThreadLock, 0LL) )
     {
       while ( 1 )
       {
@@ -74,23 +74,23 @@ LABEL_45:
         }
         _mm_pause();
 LABEL_8:
-        if ( !*(_QWORD *)(BugCheckParameter1 + 64) )
+        if ( !BugCheckParameter1->ThreadLock )
         {
           goto LABEL_5;
         }
       }
     }
-    if ( !*(_BYTE *)(BugCheckParameter1 + 193) || *(_WORD *)(BugCheckParameter1 + 486) || (_BYTE)v5 )
+    if ( !BugCheckParameter1->ApcState.KernelApcPending || BugCheckParameter1->SpecialApcDisable || (_BYTE)WaitIrql )
     {
       break;
     }
-    *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
+    BugCheckParameter1->ThreadLock = 0LL;
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1LL);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
     }
     __writecr8(1uLL);
-    KiDeliverApc(0LL, 0LL, 0LL);
+    KiDeliverApc(0, 0LL, 0LL);
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
     {
@@ -100,23 +100,24 @@ LABEL_8:
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    *(_BYTE *)(BugCheckParameter1 + 390) = 0;
+    BugCheckParameter1->WaitIrql = 0;
   }
   v12 = v21;
   if ( a4 )
   {
-    v16 = *(unsigned __int8 *)(BugCheckParameter1 + 113);
-    if ( _bittest(&v16, v7) )
+    Alerted = BugCheckParameter1->Alerted;
+    if ( _bittest(&Alerted, v7) )
     {
       v13 = 257;
-      *(_BYTE *)(BugCheckParameter1 + 113) = v16 & ~(1 << v7);
+      BugCheckParameter1->Alerted = Alerted & ~(1 << v7);
     }
-    else if ( !(_BYTE)v7 || *(_QWORD *)(BugCheckParameter1 + 168) == BugCheckParameter1 + 168 )
+    else if ( !(_BYTE)v7
+           || (unsigned __int8 *)BugCheckParameter1->ApcState.ApcListHead[1].Flink == &BugCheckParameter1->ApcStateFill[16] )
     {
-      if ( (v16 & 1) != 0 )
+      if ( (Alerted & 1) != 0 )
       {
         v13 = 257;
-        *(_BYTE *)(BugCheckParameter1 + 113) = v16 & 0xFE;
+        BugCheckParameter1->Alerted = Alerted & 0xFE;
       }
       else
       {
@@ -125,7 +126,7 @@ LABEL_8:
     }
     else
     {
-      *(_BYTE *)(BugCheckParameter1 + 194) |= 2u;
+      BugCheckParameter1->ApcState.UserApcPendingAll |= 2u;
       v13 = 192;
     }
     if ( v13 )
@@ -133,14 +134,14 @@ LABEL_8:
       goto LABEL_24;
     }
 LABEL_35:
-    *(_BYTE *)(BugCheckParameter1 + 388) = 5;
-    *(_BYTE *)(BugCheckParameter1 + 643) = v12;
-    *(_DWORD *)(BugCheckParameter1 + 436) = SharedUserData.TickCount.LowPart;
+    BugCheckParameter1->WaitBlockFill6[68] = 5;
+    BugCheckParameter1->WaitReason = v12;
+    BugCheckParameter1->WaitBlock[2].SpareLong = SharedUserData.TickCount.LowPart;
     result = 0LL;
-    *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
+    BugCheckParameter1->ThreadLock = 0LL;
     return result;
   }
-  if ( (*(_BYTE *)(BugCheckParameter1 + 194) & 2) == 0 || !(_BYTE)v7 )
+  if ( (BugCheckParameter1->ApcState.UserApcPendingAll & 2) == 0 || !(_BYTE)v7 )
   {
     goto LABEL_35;
   }
@@ -150,22 +151,22 @@ LABEL_24:
   v20.Next = 0LL;
   if ( (a5 & 2) != 0 )
   {
-    KiClearPriorityFloor(BugCheckParameter1, &v20, *(char *)(BugCheckParameter1 + 795), 1);
-    *(_BYTE *)(BugCheckParameter1 + 795) = 32;
+    KiClearPriorityFloor((ULONG_PTR)BugCheckParameter1, &v20, BugCheckParameter1->WobPriority, 1);
+    BugCheckParameter1->WobPriority = 32;
   }
-  *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
+  BugCheckParameter1->ThreadLock = 0LL;
   if ( (v14 & 1) != 0 )
   {
-    KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v20, (unsigned __int8)v5);
+    KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v20, WaitIrql);
     return v13;
   }
   else
   {
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v5);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), WaitIrql);
     }
-    __writecr8(v5);
+    __writecr8(WaitIrql);
     return v13;
   }
 }

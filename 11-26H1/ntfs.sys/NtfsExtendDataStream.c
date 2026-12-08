@@ -18,19 +18,19 @@ __int64 __fastcall NtfsExtendDataStream(_QWORD *a1, __int64 a2, __int64 a3, int 
 {
   __int64 v4; // r12
   signed __int64 v6; // rbx
-  unsigned __int64 *v10; // rsi
+  LARGE_INTEGER *v10; // rsi
   signed __int64 v11; // rdx
-  __int64 v12; // rbx
-  signed __int64 v13; // r9
+  LONGLONG v12; // rbx
+  LARGE_INTEGER v13; // r9
   LARGE_INTEGER v14; // rdx
   LARGE_INTEGER v15; // rax
   int v16; // r8d
   unsigned __int8 v17; // cf
-  signed __int64 v18; // rcx
+  signed __int64 QuadPart; // rcx
   __int64 result; // rax
   signed __int64 v20; // r8
   LARGE_INTEGER v21; // rbx
-  int v22; // eax
+  ULONG LowPart; // eax
   unsigned int v23; // eax
   signed __int64 v24; // r8
   signed __int64 v25; // r9
@@ -45,7 +45,7 @@ __int64 __fastcall NtfsExtendDataStream(_QWORD *a1, __int64 a2, __int64 a3, int 
   v4 = a1[13];
   v6 = *(unsigned int *)(a3 + 28) * (unsigned __int64)(unsigned int)(a4 + 1);
   NtfsSnapshotScb(a1, a2);
-  v10 = (unsigned __int64 *)(a2 + 24);
+  v10 = (LARGE_INTEGER *)(a2 + 24);
   v11 = *(_QWORD *)(a2 + 24);
   if ( v6 > v11 )
   {
@@ -53,14 +53,21 @@ __int64 __fastcall NtfsExtendDataStream(_QWORD *a1, __int64 a2, __int64 a3, int 
                   * (unsigned __int64)(-*(_DWORD *)(a3 + 32) & (unsigned int)(*(_DWORD *)(a3 + 32) + a4))
                   - v11) >> *(_BYTE *)(v4 + 488);
     NtfsCheckRecordStackUsage((__int64)a1);
-    NtfsAddAllocation((_DWORD)a1, v12, 0, 0LL);
+    NtfsAddAllocation(
+      (__int64)a1,
+      *(_FILE_OBJECT **)(a2 + 280),
+      a2,
+      (v10->QuadPart + *(unsigned int *)(v4 + 480)) >> *(_BYTE *)(v4 + 488),
+      v12,
+      0,
+      0LL);
   }
-  v13 = *(_QWORD *)(a2 + 40);
-  v14.QuadPart = *v10;
-  if ( (__int64)*v10 > v13 && a2 != *(_QWORD *)(v4 + 48) )
+  v13 = *(LARGE_INTEGER *)(a2 + 40);
+  v14 = *v10;
+  if ( v10->QuadPart > v13.QuadPart && a2 != *(_QWORD *)(v4 + 48) )
   {
-    NtfsWriteBytes((int)a1, v4, a2, v13, 0LL, *(_DWORD *)v10 - v13, ((unsigned int)dword_1400998B8 >> 19) & 4);
-    v14.QuadPart = *v10;
+    NtfsWriteBytes((__int64)a1, v4, a2, v13, 0LL, v10->LowPart - v13.LowPart, ((unsigned int)dword_1400998B8 >> 19) & 4);
+    v14 = *v10;
   }
   v15 = *(LARGE_INTEGER *)(a2 + 40);
   v16 = *(_DWORD *)(a2 + 200);
@@ -101,50 +108,50 @@ LABEL_31:
     }
   }
   v17 = _bittest((const signed __int32 *)(a2 + 200), 9u);
-  v18 = *v10;
-  *(_QWORD *)(a2 + 32) = *v10;
+  QuadPart = v10->QuadPart;
+  *(LARGE_INTEGER *)(a2 + 32) = *v10;
   if ( v17 )
   {
-    v18 = *v10;
+    QuadPart = v10->QuadPart;
   }
   if ( (*(_DWORD *)(a2 + 200) & 0x20000) != 0 )
   {
     v20 = *(_QWORD *)(a2 + 464);
-    if ( v20 < v18 )
+    if ( v20 < QuadPart )
     {
       goto LABEL_37;
     }
-    if ( *(_QWORD *)(a2 + 40) <= v18 )
+    if ( *(_QWORD *)(a2 + 40) <= QuadPart )
     {
       goto LABEL_10;
     }
-    if ( !*(_QWORD *)(*(_QWORD *)(a2 + 288) + 16LL) || v18 == 0x7FFFFFFFFFFFFFFFLL )
+    if ( !*(_QWORD *)(*(_QWORD *)(a2 + 288) + 16LL) || QuadPart == 0x7FFFFFFFFFFFFFFFLL )
     {
 LABEL_37:
-      v26 = *v10;
+      v26 = v10->QuadPart;
     }
     else
     {
-      if ( (__int64)((v18 + 4095) & 0xFFFFFFFFFFFFF000uLL) >= v20 )
+      if ( (__int64)((QuadPart + 4095) & 0xFFFFFFFFFFFFF000uLL) >= v20 )
       {
         goto LABEL_10;
       }
-      v26 = (*v10 + 4095) & 0xFFFFFFFFFFFFF000uLL;
+      v26 = (v10->QuadPart + 4095) & 0xFFFFFFFFFFFFF000uLL;
     }
     *(_QWORD *)(a2 + 464) = v26;
   }
 LABEL_10:
-  *(_QWORD *)(a2 + 40) = *v10;
+  *(LARGE_INTEGER *)(a2 + 40) = *v10;
   NtfsWriteFileSizes((__int64)a1, a2, 0LL, 1, 1, 1);
   result = NtfsSetCcFileSizes(*(_FILE_OBJECT **)(a2 + 280), a2, (_CC_FILE_SIZES *)(a2 + 24));
   if ( a2 == *(_QWORD *)(v4 + 48) && (int)result >= 0 )
   {
     v21 = FileOffset;
-    v22 = *(_DWORD *)v10;
+    LowPart = v10->LowPart;
     Bcb = 0LL;
     v32 = 0LL;
     IoStatus = 0LL;
-    v23 = v22 - FileOffset.LowPart;
+    v23 = LowPart - FileOffset.LowPart;
     if ( v23 )
     {
       do
@@ -165,9 +172,9 @@ LABEL_10:
           Bcb = 0LL;
         }
         v21.QuadPart += v27;
-        v23 = *(_DWORD *)v10 - v21.LowPart;
+        v23 = v10->LowPart - v21.LowPart;
       }
-      while ( *(_DWORD *)v10 != v21.LowPart );
+      while ( v10->LowPart != v21.LowPart );
       v21.LowPart = FileOffset.LowPart;
     }
     CcFlushCache(

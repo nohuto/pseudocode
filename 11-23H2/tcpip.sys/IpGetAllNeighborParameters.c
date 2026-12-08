@@ -100,7 +100,11 @@ LABEL_9:
     }
     if ( _InterlockedExchangeAdd((volatile signed __int32 *)v9 + 8, 0xFFFFFFFF) == 1 )
     {
-      IoQueueWorkItem((PIO_WORKITEM)v9[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v9);
+      IoQueueWorkItem(
+        (PIO_WORKITEM)v9[16],
+        (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+        DelayedWorkQueue,
+        v9);
     }
   }
   v10 = *(_DWORD *)(a1 + 32);

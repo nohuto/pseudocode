@@ -21,7 +21,7 @@ __int64 __fastcall NtfsFillStatInfoFromMftRecord(
         int a5,
         int *a6)
 {
-  __int64 v8; // r10
+  _LIST_ENTRY *v8; // r10
   __int64 v9; // r13
   _LIST_ENTRY *Blink; // r14
   unsigned int *v11; // r15
@@ -58,7 +58,7 @@ __int64 __fastcall NtfsFillStatInfoFromMftRecord(
   char v43; // [rsp+E0h] [rbp+8h]
 
   Flink = a1[6].Flink;
-  v8 = (__int64)Flink;
+  v8 = Flink;
   v38 = 0LL;
   Bcb = 0LL;
   *(_QWORD *)v35 = 0LL;
@@ -68,7 +68,7 @@ __int64 __fastcall NtfsFillStatInfoFromMftRecord(
   Blink = Flink[50].Blink;
   v40 = Blink;
   ++Blink[v9 + 36].Flink;
-  NtfsReadFileRecord((__int64)a1, v8, 0LL, a6, 0LL, &Bcb, (PVOID *)&v38, v35);
+  NtfsReadFileRecord((__int64)a1, (__int64)v8, 0LL, a6, 0LL, &Bcb, (PVOID *)&v38, v35);
   v11 = *(unsigned int **)v35;
   *(_QWORD *)v34 = *(_QWORD *)v35;
   if ( NtfsFindInFileRecord(a1, 0LL, *(unsigned int **)v35, (unsigned __int64 *)v34, 0x20u, 0LL, 0, 0LL, 0, a6) )

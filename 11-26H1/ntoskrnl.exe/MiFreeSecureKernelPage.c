@@ -14,7 +14,14 @@
  *     MiSetPfnIdentity
  */
 
-void __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, __int64 a4, _DWORD *a5, int a6, int a7)
+void __fastcall MiFreeSecureKernelPage(
+        ULONG_PTR a1,
+        __int64 a2,
+        int a3,
+        __int64 a4,
+        _DWORD *a5,
+        _KSCHEDULING_GROUP_POLICY a6,
+        int a7)
 {
   __int64 v10; // rdi
   int v11; // edx
@@ -22,10 +29,8 @@ void __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, __int64
   ULONG_PTR v13; // r10
   char SecurePageState; // r15
   unsigned __int8 v15; // si
-  __int64 v16; // rdx
   unsigned __int8 CurrentIrql; // si
-  __int64 v18; // rcx
-  __int64 v19; // rdx
+  __int64 v17; // rcx
 
   v10 = 48 * a1 - 0x220000000000LL;
   SecurePageState = MiGetSecurePageState(v10);
@@ -34,12 +39,12 @@ void __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, __int64
     if ( a7 )
     {
       CurrentIrql = 17;
-      a6 = 0;
+      a6.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&a6);
+          KeYieldProcessorEx(&a6);
         }
         while ( *(__int64 *)(v10 + 24) < 0 );
       }
@@ -56,12 +61,12 @@ void __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, __int64
         LOBYTE(v11) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v11);
       }
-      a6 = 0;
+      a6.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&a6);
+          KeYieldProcessorEx(&a6);
         }
         while ( *(__int64 *)(v10 + 24) < 0 );
       }
@@ -73,8 +78,7 @@ void __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, __int64
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v19) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v19);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
     }
@@ -84,12 +88,12 @@ void __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, __int64
     if ( a7 )
     {
       v15 = 17;
-      a6 = 0;
+      a6.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&a6);
+          KeYieldProcessorEx(&a6);
         }
         while ( *(__int64 *)(v10 + 24) < 0 );
       }
@@ -106,12 +110,12 @@ void __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, __int64
         LOBYTE(v11) = 2;
         KiRaiseIrqlProcessIrqlFlags(v15, v11);
       }
-      a6 = 0;
+      a6.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&a6);
+          KeYieldProcessorEx(&a6);
         }
         while ( *(__int64 *)(v10 + 24) < 0 );
       }
@@ -126,8 +130,7 @@ void __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, __int64
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v16) = v15;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v16);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v15);
       }
       __writecr8(v15);
     }
@@ -140,10 +143,10 @@ void __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, __int64
   }
   else
   {
-    v18 = (unsigned int)*a5;
-    *(_QWORD *)(v12 + 8 * v18 + 48) = a1;
-    *a5 = v18 + 1;
-    if ( (_DWORD)v18 == 15 )
+    v17 = (unsigned int)*a5;
+    *(_QWORD *)(v12 + 8 * v17 + 48) = a1;
+    *a5 = v17 + 1;
+    if ( (_DWORD)v17 == 15 )
     {
       *(_QWORD *)v12 = 0LL;
       *(_DWORD *)(v12 + 8) = 131248;

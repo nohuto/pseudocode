@@ -43,10 +43,11 @@ void __fastcall CServiceModule::OnSessionLogon(CServiceModule *this, ULONG a2, c
       (__int64)"drivers\\tablet\\platform\\pen\\penservice\\penservice.cpp",
       v6);
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x6Au,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::OnSessionLogon");
@@ -83,11 +84,12 @@ void __fastcall CServiceModule::OnSessionLogon(CServiceModule *this, ULONG a2, c
     v8 = v7;
     if ( v7 && *((_BYTE *)v7 + 18) )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         UserDataCount = *((_DWORD *)v7 + 3);
         WPP_SF_sd(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x6Bu,
           (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
           "PENSERVICE_CServiceModule::OnSessionLogon");
@@ -97,10 +99,11 @@ void __fastcall CServiceModule::OnSessionLogon(CServiceModule *this, ULONG a2, c
     }
     CServiceModule::_StartPenProcessesWorker(this, a2, 0LL, 0, UserDataCount, 0);
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x6Cu,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::OnSessionLogon");

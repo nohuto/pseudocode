@@ -70,7 +70,7 @@ __int64 __fastcall WfpAleAuthorizeAccept(
   char v41; // r14
   __int64 v42; // r8
   UINT64 v43; // rax
-  __int16 v44; // si
+  unsigned __int16 v44; // si
   int **v45; // rdi
   unsigned int ProfileIdFromPacketInbound; // r12d
   int v47; // r14d
@@ -102,7 +102,7 @@ __int64 __fastcall WfpAleAuthorizeAccept(
   NTSTATUS v74; // r15d
   unsigned int *v75; // rsi
   __int16 v76; // r14
-  __int16 v77; // di
+  unsigned __int16 v77; // di
   __int64 v78; // rcx
   char v79; // r8
   unsigned __int16 v80; // dx
@@ -140,7 +140,7 @@ __int64 __fastcall WfpAleAuthorizeAccept(
   char v113; // [rsp+EAh] [rbp-76h] BYREF
   char v114[5]; // [rsp+EBh] [rbp-75h] BYREF
   NET_BUFFER_LIST *v115; // [rsp+F0h] [rbp-70h]
-  int v116; // [rsp+F8h] [rbp-68h]
+  unsigned int v116; // [rsp+F8h] [rbp-68h]
   int v117; // [rsp+FCh] [rbp-64h]
   __int64 v118; // [rsp+100h] [rbp-60h]
   char v119[4]; // [rsp+108h] [rbp-58h] BYREF
@@ -696,7 +696,7 @@ LABEL_44:
     {
       if ( v115 )
       {
-        ProfileIdFromPacketInbound = WfpGetProfileIdFromPacketInbound(v125, (__int64)v115, (__int64)v115);
+        ProfileIdFromPacketInbound = WfpGetProfileIdFromPacketInbound(v125, (__int64)v115, v115);
       }
       goto LABEL_106;
     }
@@ -799,7 +799,11 @@ LABEL_212:
       }
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)v54 + 8, 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem((PIO_WORKITEM)v54[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v54);
+        IoQueueWorkItem(
+          (PIO_WORKITEM)v54[16],
+          (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+          DelayedWorkQueue,
+          v54);
       }
       if ( v56 )
       {
@@ -811,7 +815,11 @@ LABEL_212:
         {
           if ( _InterlockedExchangeAdd((volatile signed __int32 *)v56 + 38, 0xFFFFFFFF) == 1 )
           {
-            IoQueueWorkItem((PIO_WORKITEM)v56[18], IppCleanupInterfaceWorkerRoutine, DelayedWorkQueue, v56);
+            IoQueueWorkItem(
+              (PIO_WORKITEM)v56[18],
+              (PIO_WORKITEM_ROUTINE)IppCleanupInterfaceWorkerRoutine,
+              DelayedWorkQueue,
+              v56);
           }
 LABEL_78:
           v58 = **v125;
@@ -980,7 +988,11 @@ LABEL_218:
             }
             if ( _InterlockedExchangeAdd((volatile signed __int32 *)v61 + 8, 0xFFFFFFFF) == 1 )
             {
-              IoQueueWorkItem((PIO_WORKITEM)v61[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v61);
+              IoQueueWorkItem(
+                (PIO_WORKITEM)v61[16],
+                (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+                DelayedWorkQueue,
+                v61);
             }
             if ( v63 )
             {
@@ -992,7 +1004,11 @@ LABEL_218:
               {
                 if ( _InterlockedExchangeAdd((volatile signed __int32 *)v63 + 38, 0xFFFFFFFF) == 1 )
                 {
-                  IoQueueWorkItem((PIO_WORKITEM)v63[18], IppCleanupInterfaceWorkerRoutine, DelayedWorkQueue, v63);
+                  IoQueueWorkItem(
+                    (PIO_WORKITEM)v63[18],
+                    (PIO_WORKITEM_ROUTINE)IppCleanupInterfaceWorkerRoutine,
+                    DelayedWorkQueue,
+                    v63);
                   v48 = v116;
                   v50 = 1;
                 }

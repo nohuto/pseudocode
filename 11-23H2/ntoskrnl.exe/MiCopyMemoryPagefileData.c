@@ -277,5 +277,6 @@ LABEL_17:
     v7 = (__int64)(v10 << 25) >> 16;
   }
   memmove((void *)v7, (const void *)v17, v5 << 12);
-  return MiReleasePtes(&qword_140C69A00, v10, (unsigned int)v5);
+  LOBYTE(result) = MiReleasePtes((__int64)&qword_140C69A00, v10, v5);
+  return result;
 }

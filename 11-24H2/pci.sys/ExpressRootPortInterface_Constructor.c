@@ -32,10 +32,18 @@ __int64 __fastcall ExpressRootPortInterface_Constructor(__int64 a1, __int64 a2, 
       *(_OWORD *)(a5 + 32) = 0LL;
       *(_DWORD *)a5 = 65584;
       *(_QWORD *)(a5 + 8) = Pool2;
-      PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)ExpressRootPortInterfaceReference);
-      PciGetDriverProxyEndpoint((_QWORD *)(v9 + 24), (__int64)ExpressRootPortInterfaceDereference);
-      PciGetDriverProxyEndpoint((_QWORD *)(v10 + 32), (__int64)ExpressRootPortReadConfigSpace);
-      PciGetDriverProxyEndpoint((_QWORD *)(v11 + 40), (__int64)ExpressRootPortWriteConfigSpace);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+        (__int64)ExpressRootPortInterfaceReference);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v9 + 24),
+        (__int64)ExpressRootPortInterfaceDereference);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v10 + 32),
+        (__int64)ExpressRootPortReadConfigSpace);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v11 + 40),
+        (__int64)ExpressRootPortWriteConfigSpace);
       return 0LL;
     }
     else

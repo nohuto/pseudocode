@@ -58,7 +58,7 @@ __int64 __fastcall PiDqObjectManagerEnumerateAndRegisterQuery(PERESOURCE Resourc
   PVOID P; // [rsp+38h] [rbp-A1h] BYREF
   _OWORD v34[2]; // [rsp+40h] [rbp-99h] BYREF
   __int128 v35; // [rsp+60h] [rbp-79h]
-  int *v36; // [rsp+70h] [rbp-69h]
+  GUID *v36; // [rsp+70h] [rbp-69h]
   __int128 v37; // [rsp+78h] [rbp-61h] BYREF
   __int128 v38; // [rsp+88h] [rbp-51h]
   wchar_t v39[40]; // [rsp+A0h] [rbp-39h] BYREF

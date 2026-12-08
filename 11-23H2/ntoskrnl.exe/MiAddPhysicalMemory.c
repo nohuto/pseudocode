@@ -178,7 +178,7 @@ LABEL_17:
       if ( (v7 & 0x20000) == 0 )
       {
         v41 = 1;
-        MiLockDynamicMemoryExclusive((__int64)MiSystemPartition, (__int64)CurrentThread);
+        MiLockDynamicMemoryExclusive((__int64)MiSystemPartition, CurrentThread);
       }
       if ( !byte_140C657E8 )
       {
@@ -193,7 +193,7 @@ LABEL_17:
     if ( (v7 & 2) != 0 )
     {
       v17 = CurrentThread;
-      MiLockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+      MiLockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
       v18 = 0LL;
       if ( *(_DWORD *)MmPhysicalMemoryBlock )
       {
@@ -208,7 +208,7 @@ LABEL_17:
               if ( v12 < *v19 + v20 )
               {
 LABEL_43:
-                MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+                MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
                 v10 = -1073741800;
                 v35 = -1073741800;
                 goto LABEL_63;
@@ -225,7 +225,7 @@ LABEL_43:
         while ( v18 < *(unsigned int *)MmPhysicalMemoryBlock );
       }
       byte_140C657E8 = 1;
-      MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, (__int64)CurrentThread);
+      MiUnlockDynamicMemoryShared((__int64)MiSystemPartition, CurrentThread);
       v21 = v7 & 8;
       v22 = v7 & 0x40000;
       v39 = v7 & 0x100000;
@@ -352,7 +352,7 @@ LABEL_62:
 LABEL_63:
         if ( v41 )
         {
-          MiUnlockDynamicMemoryExclusive((__int64)MiSystemPartition, (__int64)v17);
+          MiUnlockDynamicMemoryExclusive((__int64)MiSystemPartition, v17);
         }
         if ( v45 )
         {

@@ -36,7 +36,7 @@ void __fastcall ExpCenturyDpcRoutine(__int64 a1, __int64 a2, __int64 a3, unsigne
     *(_QWORD *)(a1 + 48) ^= a3;
     KiCustomAccessRoutine9((unsigned int *)a2);
   }
-  v9 = *((_QWORD *)PsGetServerSiloGlobals(a2) + 153);
+  v9 = *((_QWORD *)PsGetServerSiloGlobals((_EJOB *)a2) + 153);
   if ( _InterlockedIncrement((volatile signed __int32 *)(v9 + 928)) == 1 )
   {
     if ( a2 )

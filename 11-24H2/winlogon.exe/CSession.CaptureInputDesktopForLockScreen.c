@@ -62,13 +62,13 @@ void __fastcall CSession::CaptureInputDesktopForLockScreen(CSession *this)
       }
       else
       {
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           LastError = GetLastError();
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x5Au,
             (__int64)&WPP_f736d656469236756c15358f2086e881_Traceguids,
             LastError);
@@ -80,16 +80,12 @@ void __fastcall CSession::CaptureInputDesktopForLockScreen(CSession *this)
     }
     else
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v4 = GetLastError();
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x5Bu,
-          (__int64)&WPP_f736d656469236756c15358f2086e881_Traceguids,
-          v4);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x5Bu, (__int64)&WPP_f736d656469236756c15358f2086e881_Traceguids, v4);
       }
       v6 = 6;
       v7 = GetLastError();

@@ -12,7 +12,7 @@ char __fastcall ndisBindReadFilterDriverConfiguration(struct NDIS_BIND_FILTER_DR
   char result; // al
 
   a1->FilterBindFlags = 0;
-  if ( ndisBindReadFilterDriverFromV3Registry((__int64)a1) )
+  if ( ndisBindReadFilterDriverFromV3Registry(a1) )
   {
     return (a1->FilterBindFlags & 2) != 0 || a1->FilterClass.__ptr_.__value_ != 0LL;
   }

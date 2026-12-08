@@ -11,7 +11,7 @@
 
 __int64 QueryRemoteSessionInitialApplication()
 {
-  CMachine *v0; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v0; // rcx
   unsigned __int16 v1; // dx
   unsigned int v2; // ebx
   __int64 *v3; // rbx
@@ -28,15 +28,15 @@ __int64 QueryRemoteSessionInitialApplication()
   if ( !IsWinStationGetInitialApplicationPresent() )
   {
     v0 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_7;
     }
     v1 = 11;
 LABEL_6:
-    WPP_SF_(*((_QWORD *)v0 + 2), v1, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
+    WPP_SF_(v0->Logger, v1, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
 LABEL_7:
     v2 = 0;
     goto LABEL_17;
@@ -51,9 +51,9 @@ LABEL_7:
                            (__int64)&v7) )
   {
     v0 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       goto LABEL_7;
     }

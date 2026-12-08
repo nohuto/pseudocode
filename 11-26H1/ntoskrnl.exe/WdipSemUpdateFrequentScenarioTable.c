@@ -84,7 +84,7 @@ __int64 __fastcall WdipSemUpdateFrequentScenarioTable(
     || (v13 = qword_140F04FC8,
         v13 != _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140F04FC8, v12, qword_140F04FC8)) )
   {
-    ExfReleasePushLock(&qword_140F04FC8);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&qword_140F04FC8);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140F04FC8);
   KeLeaveCriticalRegion();

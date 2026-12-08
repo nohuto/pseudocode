@@ -32,5 +32,5 @@ void __fastcall CBaseShellFolderViewCB::~CBaseShellFolderViewCB(CBaseShellFolder
   *((_QWORD *)this + 5) = &CBaseShellFolderViewCB::`vftable'{for `CObjectWithSite'};
   ILFree(*((LPITEMIDLIST *)this + 9));
   *((_QWORD *)this + 5) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
 }

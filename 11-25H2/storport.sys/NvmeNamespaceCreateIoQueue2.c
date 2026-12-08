@@ -150,7 +150,7 @@ _DWORD *__fastcall NvmeNamespaceCreateIoQueue2(void **DeferredContext, char a2)
       *((_QWORD *)v5 + 3) = v22;
       if ( v22 )
       {
-        KeInitializeDpc(v22, NvmeLowPriorityIoDpcRoutine, DeferredContext);
+        KeInitializeDpc(v22, (PKDEFERRED_ROUTINE)NvmeLowPriorityIoDpcRoutine, DeferredContext);
         KeSetImportanceDpc(*((PRKDPC *)v5 + 3), MediumHighImportance);
         return v5;
       }

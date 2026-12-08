@@ -19,7 +19,7 @@
 
 BOOLEAN __fastcall ObpCheckObjectReference(
         volatile signed __int64 *a1,
-        __int64 a2,
+        struct _ACCESS_STATE *a2,
         BOOLEAN a3,
         char a4,
         PNTSTATUS AccessStatus)
@@ -27,7 +27,7 @@ BOOLEAN __fastcall ObpCheckObjectReference(
   __int64 v7; // rax
   __int64 v9; // rbx
   NTSTATUS ObjectSecurity; // eax
-  void **v11; // r14
+  SECURITY_SUBJECT_CONTEXT *p_SubjectSecurityContext; // r14
   GENERIC_MAPPING *GenericMapping; // rcx
   __int64 v13; // rbx
   BOOLEAN v14; // al
@@ -35,14 +35,14 @@ BOOLEAN __fastcall ObpCheckObjectReference(
   ACCESS_MASK v16; // ecx
   signed __int64 v17; // rax
   signed __int64 v18; // rtt
-  int v20; // r12d
-  int v21; // r13d
-  void *v22; // r8
+  ACCESS_MASK PreviouslyGrantedAccess; // r12d
+  ACCESS_MASK RemainingDesiredAccess; // r13d
+  PACCESS_TOKEN ClientToken; // r8
   ACCESS_MASK v23; // r12d
   __int16 v24; // ax
   ACL *v25; // rdx
   ACL *v26; // rcx
-  void *v27; // r8
+  PACCESS_TOKEN PrimaryToken; // r8
   __int16 v28; // ax
   __int64 v29; // rax
   ACL *v30; // rdx
@@ -67,16 +67,16 @@ BOOLEAN __fastcall ObpCheckObjectReference(
     *AccessStatus = ObjectSecurity;
     return 0;
   }
-  v11 = (void **)(a2 + 32);
-  SeLockSubjectContext((PSECURITY_SUBJECT_CONTEXT)(a2 + 32));
+  p_SubjectSecurityContext = &a2->SubjectSecurityContext;
+  SeLockSubjectContext(&a2->SubjectSecurityContext);
   GenericMapping = (GENERIC_MAPPING *)(v9 + 76);
   v13 = (__int64)SecurityDescriptor;
   v14 = SeAccessCheck(
           SecurityDescriptor,
-          (PSECURITY_SUBJECT_CONTEXT)(a2 + 32),
+          &a2->SubjectSecurityContext,
           1u,
-          *(_DWORD *)(a2 + 16),
-          *(_DWORD *)(a2 + 20),
+          a2->RemainingDesiredAccess,
+          a2->PreviouslyGrantedAccess,
           0LL,
           GenericMapping,
           a4,
@@ -86,8 +86,8 @@ BOOLEAN __fastcall ObpCheckObjectReference(
   if ( v14 )
   {
     v16 = GrantedAccess;
-    *(_DWORD *)(a2 + 20) |= GrantedAccess;
-    *(_DWORD *)(a2 + 16) &= ~v16;
+    a2->PreviouslyGrantedAccess |= GrantedAccess;
+    a2->RemainingDesiredAccess &= ~v16;
   }
   if ( v13 )
   {
@@ -95,15 +95,15 @@ BOOLEAN __fastcall ObpCheckObjectReference(
     LOBYTE(SecurityDescriptor) = 0;
     if ( a4 )
     {
-      v20 = *(_DWORD *)(a2 + 20);
-      v21 = *(_DWORD *)(a2 + 16);
-      if ( SepAdtAuditThisEventWithContext(0x79u, v14, 0, (struct _SECURITY_SUBJECT_CONTEXT *)(a2 + 32)) )
+      PreviouslyGrantedAccess = a2->PreviouslyGrantedAccess;
+      RemainingDesiredAccess = a2->RemainingDesiredAccess;
+      if ( SepAdtAuditThisEventWithContext(0x79u, v14, 0, &a2->SubjectSecurityContext) )
       {
-        v22 = *v11;
-        v23 = v21 | v20;
-        if ( !*v11 )
+        ClientToken = p_SubjectSecurityContext->ClientToken;
+        v23 = RemainingDesiredAccess | PreviouslyGrantedAccess;
+        if ( !p_SubjectSecurityContext->ClientToken )
         {
-          v22 = *(void **)(a2 + 48);
+          ClientToken = a2->SubjectSecurityContext.PrimaryToken;
         }
         v24 = *(_WORD *)(v13 + 2);
         if ( (v24 & 0x10) != 0 )
@@ -142,11 +142,11 @@ BOOLEAN __fastcall ObpCheckObjectReference(
         }
         v26 = 0LL;
 LABEL_21:
-        SeExamineSacl(v26, v25, v22, v23, v15, &GenerateAudit, (PBOOLEAN)&SecurityDescriptor);
-        v27 = *v11;
-        if ( !*v11 )
+        SeExamineSacl(v26, v25, ClientToken, v23, v15, &GenerateAudit, (PBOOLEAN)&SecurityDescriptor);
+        PrimaryToken = p_SubjectSecurityContext->ClientToken;
+        if ( !p_SubjectSecurityContext->ClientToken )
         {
-          v27 = *(void **)(a2 + 48);
+          PrimaryToken = a2->SubjectSecurityContext.PrimaryToken;
         }
         v28 = *(_WORD *)(v13 + 2);
         if ( (v28 & 0x10) == 0 )
@@ -172,19 +172,19 @@ LABEL_27:
         SeExamineGlobalSacl(
           (PUNICODE_STRING)(ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *((_BYTE *)a1 - 24) ^ v35)] + 16),
           v30,
-          v27,
+          PrimaryToken,
           v23,
           v15,
           &GenerateAudit,
           (PBOOLEAN)&SecurityDescriptor);
         if ( GenerateAudit || (_BYTE)SecurityDescriptor )
         {
-          SepAdtObjectReferenceAuditAlarm(a1, (__int64 *)(a2 + 32), v23, v15);
+          SepAdtObjectReferenceAuditAlarm(a1, (__int64 *)&a2->SubjectSecurityContext, v23, v15);
         }
       }
     }
   }
-  SeUnlockSubjectContext((PSECURITY_SUBJECT_CONTEXT)(a2 + 32));
+  SeUnlockSubjectContext(&a2->SubjectSecurityContext);
   if ( v13 )
   {
     if ( v33[0] )

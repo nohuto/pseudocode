@@ -14,18 +14,18 @@
 _QWORD *__fastcall CmFcpManagerRetryUsageNotificationsWorker(__int64 a1, __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 *v3; // rdi
+  _EX_RUNDOWN_REF *v3; // rdi
   __int64 *v5; // rax
   __int64 *v6; // rsi
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (unsigned __int64 *)(a2 + 328);
+  v3 = (_EX_RUNDOWN_REF *)(a2 + 328);
   --CurrentThread->KernelApcDisable;
   v5 = (__int64 *)KeAbPreAcquire(a2 + 328, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v3, v5, (__int64)v3);
+    ExfAcquirePushLockExclusiveEx(&v3->Count, v5, (__int64)v3);
   }
   if ( v6 )
   {
@@ -36,7 +36,7 @@ _QWORD *__fastcall CmFcpManagerRetryUsageNotificationsWorker(__int64 a1, __int64
   CmFcpManagerDrainUsageNotifications(a2, 1);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v3);
+    ExfTryToWakePushLock(v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

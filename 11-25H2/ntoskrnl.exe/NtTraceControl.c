@@ -266,7 +266,7 @@ LABEL_26:
       }
       if ( (_DWORD)v6 == 32 )
       {
-        GuidList = EtwpGetGuidList((__int64)v11, 2u, (__int64)v7, v16 >> 4, &Size);
+        GuidList = EtwpGetGuidList(v11, 2u, (__int64)v7, v16 >> 4, &Size);
         goto LABEL_116;
       }
       if ( (_DWORD)v6 != 26 )
@@ -335,7 +335,7 @@ LABEL_198:
             {
               LoggerId = v11->SystemLoggerSettings.EtwpSystemLogger[0].LoggerId;
             }
-            v32 = EtwpAcquireLoggerContextByLoggerId((__int64)v11, LoggerId, 0);
+            v32 = EtwpAcquireLoggerContextByLoggerId(v11, LoggerId, 0);
             if ( v32 )
             {
               Size = 4;
@@ -386,7 +386,7 @@ LABEL_198:
       case '\'':
         if ( v17 >= 2 && v16 >= 8 )
         {
-          PrivateSessionTraceHandle = EtwpRegisterPrivateSession((__int64)v11, *(_WORD *)v7, (_WORD *)v7 + 2, v7);
+          PrivateSessionTraceHandle = EtwpRegisterPrivateSession(v11, *(_WORD *)v7, (_WORD *)v7 + 2, v7);
           if ( !PrivateSessionTraceHandle )
           {
             Size = 8;
@@ -432,7 +432,7 @@ LABEL_174:
   {
     if ( v17 == 4 && v16 == 16 )
     {
-      PrivateSessionTraceHandle = EtwpQueryReferenceTime((__int64)v41, *v7, v7);
+      PrivateSessionTraceHandle = EtwpQueryReferenceTime(v41, *v7, v7);
       Size = 16;
       goto LABEL_209;
     }
@@ -454,7 +454,7 @@ LABEL_174:
         case 0xF:
           if ( v17 == 160 && v16 - 160 <= 0xFF60 )
           {
-            updated = EtwpRegisterUMProvider((__int64)v11, (ULONGLONG)v7, v16, v38, (__int64)&Size);
+            updated = EtwpRegisterUMProvider(v11, (ULONGLONG)v7, v16, v38, (__int64)&Size);
             goto LABEL_48;
           }
           break;
@@ -514,7 +514,7 @@ LABEL_208:
         if ( v17 == 16 )
         {
           Size = v16;
-          updated = EtwpGetTraceGuidInfo((__int64)v41, v7, v7, &Size);
+          updated = EtwpGetTraceGuidInfo(v41, v7, v7, &Size);
           goto LABEL_48;
         }
       }
@@ -590,10 +590,10 @@ LABEL_209:
       {
         case 1:
           *((_QWORD *)v7 + 10) = (unsigned __int8)v38 | *((_QWORD *)v7 + 10) & 0xFFFFFFFFFFFFFFFEuLL;
-          started = EtwpStartTrace((__int64)v11, (__int64)v7);
+          started = EtwpStartTrace(v11, (__int64)v7);
           break;
         case 2:
-          started = EtwpStopTrace((__int64)v11, v7, 0);
+          started = EtwpStopTrace(v11, v7, 0);
           break;
         case 3:
           started = EtwpQueryTrace((__int64)v11, v7);
@@ -602,7 +602,7 @@ LABEL_209:
           started = EtwpUpdateTrace((__int64)v11, (__int64)v7);
           break;
         case 5:
-          started = EtwpFlushTrace((__int64)v11, (__int64)v7);
+          started = EtwpFlushTrace(v11, (__int64)v7);
           break;
         case 6:
           started = EtwpIncrementTraceFile((__int64)v11, v7);

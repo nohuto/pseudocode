@@ -60,7 +60,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   __int64 v20; // r8
   int *v21; // r9
   PVOID Ptr; // rsi
-  void (__fastcall *v23)(PVOID, __int64, _BYTE *); // r15
+  void (__fastcall *v23)(PVOID, __int64, int *); // r15
   __int64 v24; // rdx
   __int64 v25; // r8
   int *v26; // r9
@@ -74,7 +74,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   const unsigned __int8 *v34; // rax
   __int64 v35; // rcx
   char v36[4]; // [rsp+40h] [rbp-298h] BYREF
-  _BYTE v37[12]; // [rsp+44h] [rbp-294h] BYREF
+  int v37[3]; // [rsp+44h] [rbp-294h] BYREF
   volatile signed __int32 *v38; // [rsp+50h] [rbp-288h] BYREF
   int BootToCloudModeType; // [rsp+58h] [rbp-280h] BYREF
   __int64 v40; // [rsp+60h] [rbp-278h] BYREF
@@ -93,7 +93,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   {
     v40 = 0x1000000LL;
     v41 = (__int64)v6;
-    *(_DWORD *)v37 = *a3;
+    v37[0] = *a3;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
       v9,
       (unsigned __int8 *)dword_18087C419,
@@ -107,39 +107,39 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   try
   {
     v12 = winrt::Windows::Internal::Shell::ProcessTracker::Current((char *)&v40);
-    *(_DWORD *)v37 = 0;
-    v13 = (*(__int64 (__fastcall **)(_QWORD, _BYTE *))(**(_QWORD **)v12 + 64LL))(*(_QWORD *)v12, v37);
+    v37[0] = 0;
+    v13 = (*(__int64 (__fastcall **)(_QWORD, int *))(**(_QWORD **)v12 + 64LL))(*(_QWORD *)v12, v37);
     if ( v13 < 0 )
     {
       winrt::throw_hresult(v13);
     }
-    v14 = *(_DWORD *)v37 == 0;
+    v14 = v37[0] == 0;
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)&v40);
     if ( v14 )
     {
       wil::srwlock::lock_exclusive(this + 7, (RTL_SRWLOCK **)&v40);
-      winrt::hstring::hstring((winrt::hstring *)&v37[4], L"SystemId_boot");
-      winrt::to_hstring(&v38, (winrt::impl **)&v37[4]);
-      winrt::hstring::~hstring((volatile signed __int32 **)&v37[4]);
+      winrt::hstring::hstring((winrt::hstring *)&v37[1], L"SystemId_boot");
+      winrt::to_hstring(&v38, (winrt::impl **)&v37[1]);
+      winrt::hstring::~hstring((volatile signed __int32 **)&v37[1]);
       v16 = this + 9;
       std::_Hash<std::_Umap_traits<winrt::hstring,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>>,0>>::find<void>(
         &this[9].Ptr,
-        &v37[4],
+        &v37[1],
         (__int64 *)&v38);
       winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetRemoteSystem((char *)&v41, &v38);
       if ( !BYTE1(this[31].Ptr) )
       {
-        v18 = *(_QWORD *)&v37[4];
-        if ( *(PVOID *)&v37[4] != this[10].Ptr )
+        v18 = *(_QWORD *)&v37[1];
+        if ( *(PVOID *)&v37[1] != this[10].Ptr )
         {
           CloudPCHelpers::GetCorrelationId(pvData, (wchar_t *)L"SystemId_boot", v17);
           if ( (unsigned int)winrt::impl::consume_Windows_Internal_Shell_IRemoteSystemStateChangedEventArgs<winrt::Windows::Internal::Shell::IRemoteSystemStateChangedEventArgs>::State(&v41) == 3 )
           {
             Ptr = this[5].Ptr;
-            v23 = *(void (__fastcall **)(PVOID, __int64, _BYTE *))(*(_QWORD *)Ptr + 32LL);
-            winrt::hstring::hstring((winrt::hstring *)&v37[4], &Buffer);
-            v23(Ptr, v18 + 24, &v37[4]);
-            winrt::hstring::~hstring((volatile signed __int32 **)&v37[4]);
+            v23 = *(void (__fastcall **)(PVOID, __int64, int *))(*(_QWORD *)Ptr + 32LL);
+            winrt::hstring::hstring((winrt::hstring *)&v37[1], &Buffer);
+            v23(Ptr, v18 + 24, &v37[1]);
+            winrt::hstring::~hstring((volatile signed __int32 **)&v37[1]);
             wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_DedicatedCloudOnly>::__private_IsEnabled(
               `wil::Feature<__WilFeatureTraits_Feature_W365Boot_DedicatedCloudOnly>::GetImpl'::`2'::impl,
               v24,
@@ -149,28 +149,29 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
             v42 = winrt::hstring::c_str((winrt::hstring *)&v38);
             if ( (_BYTE)v27 )
             {
-              *(_DWORD *)v37 = 0;
+              v37[0] = 0;
               BootToCloudModeType = CloudPCHelpers::GetBootToCloudModeType(v28, v27, v29, v30);
-              *(_DWORD *)&v37[4] = 1;
+              v37[1] = 1;
               CloudPCTelemetryCore::CPCProviderAppClose<unsigned int,unsigned int,unsigned short (&)[260],unsigned short const *,bool,enum CloudPCTelemetryCore::SourceOfDisconnect>(
-                (int *)&v37[4],
+                &v37[1],
                 &BootToCloudModeType,
                 (__int64)pvData,
                 (__int64 *)&v42,
                 v36,
-                (int *)v37);
+                v37);
             }
             else
             {
+              v37[1] = 0;
               BootToCloudModeType = 0;
-              *(_QWORD *)v37 = 1LL;
+              v37[0] = 1;
               CloudPCTelemetryCore::CPCProviderAppClose<unsigned int,int,unsigned short (&)[260],unsigned short const *,bool,enum CloudPCTelemetryCore::SourceOfDisconnect>(
-                (int *)v37,
+                v37,
                 &BootToCloudModeType,
                 (__int64)pvData,
                 (__int64 *)&v42,
                 v36,
-                (int *)&v37[4]);
+                &v37[1]);
             }
           }
           else

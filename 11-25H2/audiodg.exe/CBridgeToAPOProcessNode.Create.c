@@ -26,13 +26,13 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
   int v11; // esi
   __int64 *v12; // rax
   char v13; // bl
-  __int64 v14; // rdi
+  struct IAudioMediaType *v14; // rdi
   __int64 *v15; // rax
   __int64 v16; // rdx
   _QWORD *v17; // rax
   _QWORD *v18; // rbx
   int v19; // edx
-  __int64 v21; // [rsp+20h] [rbp-40h] BYREF
+  struct IAudioMediaType *v21; // [rsp+20h] [rbp-40h] BYREF
   IAudioMediaType *ppIAudioMediaType; // [rsp+28h] [rbp-38h] BYREF
   __int64 *v23; // [rsp+30h] [rbp-30h] BYREF
   __int64 v24; // [rsp+38h] [rbp-28h] BYREF
@@ -70,7 +70,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
           v15 = wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>(
                   &v26,
                   &v29);
-          v14 = *v15;
+          v14 = (struct IAudioMediaType *)*v15;
           v13 = 10;
         }
         else
@@ -88,7 +88,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
                 v27,
                 (__int64 *)&ppIAudioMediaType);
         v13 = 1;
-        v14 = *v12;
+        v14 = (struct IAudioMediaType *)*v12;
       }
       *v12 = 0LL;
       v21 = v14;
@@ -137,7 +137,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
             *((_DWORD *)v18 + 14) = *((_DWORD *)a1 + 4);
             v18[8] = *((_QWORD *)a1 + 3);
             *a4 = (struct CBridgeToAPOProcessNode *)v18;
-            ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v21);
+            ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v21);
             ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v29);
             v8 = 0;
             goto LABEL_29;
@@ -155,7 +155,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
           v16,
           (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\processnode.cpp",
           (const char *)v8);
-        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v21);
+        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v21);
         ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v29);
         goto LABEL_29;
       }
@@ -164,7 +164,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
         808LL,
         (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\processnode.cpp",
         (const char *)(unsigned int)v11);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v21);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v21);
       ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v29);
       v8 = v11;
     }

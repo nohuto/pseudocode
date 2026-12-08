@@ -29,7 +29,7 @@ __int64 __fastcall CDDisplayRenderTarget::ProcessUpdateTransform(
   __int64 v9; // rdx
   __int64 v10; // r8
   __int64 v11; // r9
-  unsigned int width; // xmm1_4
+  UINT32 width; // xmm1_4
   __int128 v13; // xmm0
   float v14; // xmm3_4
   int v15; // eax
@@ -37,8 +37,8 @@ __int64 __fastcall CDDisplayRenderTarget::ProcessUpdateTransform(
   struct D2D_SIZE_U v17; // rax
   CDDARenderTarget *v18; // rcx
   struct D2D_SIZE_U v19; // rdi
-  int v21; // [rsp+38h] [rbp-C8h]
-  int height; // [rsp+48h] [rbp-B8h]
+  UINT32 v21; // [rsp+38h] [rbp-C8h]
+  UINT32 height; // [rsp+48h] [rbp-B8h]
   __int128 v23; // [rsp+50h] [rbp-B0h] BYREF
   __int128 v24; // [rsp+60h] [rbp-A0h] BYREF
   _BYTE v25[208]; // [rsp+70h] [rbp-90h] BYREF

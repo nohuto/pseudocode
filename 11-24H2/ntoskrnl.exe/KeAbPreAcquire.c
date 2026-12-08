@@ -1040,38 +1040,36 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 *__fastcall KeAbPreAcquire(__int64 a1, __int64 a2)
+__int64 *__fastcall KeAbPreAcquire(__int64 a1, _KLOCK_ENTRY *a2)
 {
   struct _KTHREAD *CurrentThread; // rbx
   __int64 *v3; // rdi
   _KLOCK_ENTRIES *KernelAbEntries; // rsi
   unsigned int AvailableEntryBitmap; // eax
   struct _KPRCB *v7; // rcx
-  unsigned __int32 *v8; // r8
+  signed __int32 *v8; // r8
   signed __int16 OrphanedEntryBitmap; // dx
   unsigned int v11; // ecx
   struct _KPRCB *CurrentPrcb; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v14; // eax
-  __int64 v15; // rdx
-  unsigned __int32 v16; // ett
-  unsigned __int32 v17; // eax
-  __int64 v18; // rdx
-  unsigned __int32 v19; // ett
-  unsigned int v20; // [rsp+58h] [rbp+10h]
-  __int64 v21; // [rsp+68h] [rbp+20h] BYREF
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v14; // eax
+  signed __int32 v15; // ett
+  signed __int32 v16; // eax
+  signed __int32 v17; // ett
+  unsigned int v18; // [rsp+58h] [rbp+10h]
+  __int64 v19; // [rsp+68h] [rbp+20h] BYREF
 
   CurrentThread = KeGetCurrentThread();
   v3 = (__int64 *)a2;
-  v21 = 0LL;
+  v19 = 0LL;
   if ( a2 )
   {
-    if ( !*(_BYTE *)(a2 + 9) )
+    if ( !a2->WaitingByte )
     {
       goto LABEL_9;
     }
     _disable();
-    KiAbEntryFreeAndEnableInterrupts(a2, CurrentThread, a1, 0LL, &v21);
+    KiAbEntryFreeAndEnableInterrupts((__int64)a2, (__int64)CurrentThread, a1, 0, &v19);
 LABEL_15:
     *v3 = a1 & 0x7FFFFFFFFFFFFFFCLL;
     goto LABEL_9;
@@ -1083,10 +1081,10 @@ LABEL_15:
   {
 LABEL_13:
     _BitScanForward(&v11, AvailableEntryBitmap);
-    v20 = v11;
+    v18 = v11;
     KernelAbEntries->AvailableEntryBitmap = AvailableEntryBitmap & (unsigned __int8)~(1 << v11);
     CurrentPrcb = KeGetCurrentPrcb();
-    SchedulerAssist = (unsigned __int32 *)CurrentPrcb->SchedulerAssist;
+    SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
@@ -1094,18 +1092,16 @@ LABEL_13:
       do
       {
         v15 = v14;
-        LODWORD(v15) = v14 & 0xFFDFFFFF;
-        v16 = v14;
-        v14 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v14 & 0xFFDFFFFF, v14);
+        v14 = _InterlockedCompareExchange(SchedulerAssist, v14 & 0xFFDFFFFF, v14);
       }
-      while ( v16 != v14 );
+      while ( v15 != v14 );
       if ( (v14 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb, v15, SchedulerAssist);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
-    v3 = (__int64 *)&KernelAbEntries->Entries[v20];
+    v3 = (__int64 *)&KernelAbEntries->Entries[v18];
     goto LABEL_15;
   }
   if ( KernelAbEntries->OrphanedEntryBitmap )
@@ -1124,22 +1120,20 @@ LABEL_13:
     _interlockedbittestandset((volatile signed __int32 *)&CurrentThread->116 + 1, 0x10u);
   }
   v7 = KeGetCurrentPrcb();
-  v8 = (unsigned __int32 *)v7->SchedulerAssist;
+  v8 = (signed __int32 *)v7->SchedulerAssist;
   if ( v8 )
   {
     _m_prefetchw(v8);
-    v17 = *v8;
+    v16 = *v8;
     do
     {
-      v18 = v17;
-      LODWORD(v18) = v17 & 0xFFDFFFFF;
-      v19 = v17;
-      v17 = _InterlockedCompareExchange((volatile signed __int32 *)v8, v17 & 0xFFDFFFFF, v17);
+      v17 = v16;
+      v16 = _InterlockedCompareExchange(v8, v16 & 0xFFDFFFFF, v16);
     }
-    while ( v19 != v17 );
-    if ( (v17 & 0x200000) != 0 )
+    while ( v17 != v16 );
+    if ( (v16 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v7, v18, v8);
+      KiRemoveSystemWorkPriorityKick((__int64)v7);
     }
   }
   _enable();
@@ -1148,9 +1142,9 @@ LABEL_13:
     EtwTraceAutoBoostEntryExhaustion((__int64)CurrentThread, a1);
   }
 LABEL_9:
-  if ( (_DWORD)v21 )
+  if ( (_DWORD)v19 )
   {
-    KiAbThreadRemoveBoostsSlow(CurrentThread);
+    KiAbThreadRemoveBoostsSlow(CurrentThread, a1, v19, 0LL);
   }
   return v3;
 }

@@ -17,12 +17,12 @@
  */
 
 int __fastcall PspProcessContainmentConfigurationAttributeForProcessCreation(
-        __int64 a1,
+        struct _PS_ATTRIBUTE *a1,
         KPROCESSOR_MODE a2,
         __int64 a3)
 {
   int result; // eax
-  volatile void *v6; // rdx
+  ULONG_PTR Value; // rdx
   _DWORD *Pool2; // rax
   int IsEnabledDeviceUsageNoInline; // eax
   __int64 v9; // r8
@@ -44,22 +44,22 @@ int __fastcall PspProcessContainmentConfigurationAttributeForProcessCreation(
   v20 = 0LL;
   Destination = 0LL;
   v17 = 0LL;
-  if ( *(_QWORD *)(a1 + 8) < 0x20uLL )
+  if ( a1->Size < 0x20 )
   {
     return -1073741811;
   }
-  v6 = *(volatile void **)(a1 + 16);
+  Value = a1->Value;
   if ( a2 )
   {
-    if ( ((unsigned __int8)v6 & 3) != 0 )
+    if ( (Value & 3) != 0 )
     {
       ExRaiseDatatypeMisalignment();
     }
-    RtlCopyFromUser(&Destination, v6, 0x20uLL);
+    RtlCopyFromUser(&Destination, (volatile void *)Value, 0x20uLL);
   }
   else
   {
-    RtlCopyVolatileMemory(&Destination, v6, 0x20uLL);
+    RtlCopyVolatileMemory(&Destination, (const volatile void *)Value, 0x20uLL);
   }
   if ( !(_DWORD)Destination )
   {

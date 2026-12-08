@@ -30,9 +30,9 @@ bool __fastcall IsAdmin(HANDLE hExistingToken)
     0LL);
   if ( !DuplicateTokenEx(hExistingToken, 0x2000Cu, 0LL, SecurityImpersonation, TokenImpersonation, TokenHandle) )
   {
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_21;
     }
@@ -43,20 +43,16 @@ bool __fastcall IsAdmin(HANDLE hExistingToken)
   cbSid = 68;
   if ( !CreateWellKnownSid(WinBuiltinAdministratorsSid, 0LL, pSid, &cbSid) )
   {
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_21;
     }
     LastError = GetLastError();
     v3 = 134;
 LABEL_11:
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      v3,
-      (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
-      LastError);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, v3, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids, LastError);
 LABEL_21:
     v4 = 0;
     goto LABEL_35;
@@ -70,16 +66,12 @@ LABEL_21:
       0LL);
     if ( !GetTokenInformation(TokenHandle[0], TokenLinkedToken, &TokenInformation, 8u, &cbSid) )
     {
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v5 = GetLastError();
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x87u,
-          (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
-          v5);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x87u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids, v5);
       }
       goto LABEL_20;
     }
@@ -96,9 +88,9 @@ LABEL_21:
         wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(&TokenInformation);
         goto LABEL_35;
       }
-      if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_33;
       }
@@ -107,16 +99,16 @@ LABEL_21:
     }
     else
     {
-      if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_33;
       }
       v6 = GetLastError();
       v7 = 136;
     }
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), v7, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids, v6);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, v7, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids, v6);
 LABEL_33:
     wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(&phNewToken);
 LABEL_20:

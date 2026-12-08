@@ -36,7 +36,7 @@
 __int64 __fastcall PsCreateSystemThreadEx(
         __int64 a1,
         int a2,
-        __int64 a3,
+        POBJECT_ATTRIBUTES a3,
         ULONG_PTR a4,
         volatile void *a5,
         __int64 a6,
@@ -53,7 +53,7 @@ __int64 __fastcall PsCreateSystemThreadEx(
   int v17; // eax
   _BYTE *v18; // rcx
   __int64 v20; // rdi
-  int v21; // eax
+  ULONG Attributes; // eax
   __int128 v22; // xmm1
   __int128 v23; // xmm0
   PVOID Object; // [rsp+78h] [rbp-88h] BYREF
@@ -128,12 +128,12 @@ __int64 __fastcall PsCreateSystemThreadEx(
   }
   if ( a3 )
   {
-    v21 = *(_DWORD *)(a3 + 24);
-    v22 = *(_OWORD *)(a3 + 16);
-    *(_OWORD *)v26 = *(_OWORD *)a3;
-    v23 = *(_OWORD *)(a3 + 32);
+    Attributes = a3->Attributes;
+    v22 = *(_OWORD *)&a3->ObjectName;
+    *(_OWORD *)v26 = *(_OWORD *)&a3->Length;
+    v23 = *(_OWORD *)&a3->SecurityDescriptor;
     *(_OWORD *)&v26[16] = v22;
-    *(_DWORD *)&v26[24] = v21 | 0x200;
+    *(_DWORD *)&v26[24] = Attributes | 0x200;
     *(_OWORD *)&v26[32] = v23;
   }
   else

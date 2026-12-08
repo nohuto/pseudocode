@@ -14,8 +14,8 @@ __int64 __fastcall CClassicWindowManager::SetCloak(__int64 a1, HWND a2, int a3, 
 {
   unsigned __int64 v8; // r12
   unsigned __int64 i; // rdi
-  __int64 (__fastcall ***v10)(__int64, __int64, CClassicWindow **); // rbx
-  __int64 (__fastcall *v11)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v10)(__int64, GUID *, CClassicWindow **); // rbx
+  __int64 (__fastcall *v11)(__int64, GUID *, CClassicWindow **); // rax
   int v12; // eax
   bool (__fastcall *v13)(HWND *, HWND); // rax
   bool IsEqualByHWND; // al
@@ -24,7 +24,7 @@ __int64 __fastcall CClassicWindowManager::SetCloak(__int64 a1, HWND a2, int a3, 
   int v17; // ebx
   __int64 v18; // rcx
   _QWORD **v20; // rcx
-  __int64 (__fastcall *v21)(__int64, __int64, _QWORD *); // rax
+  __int64 (__fastcall *v21)(__int64, GUID *, _QWORD *); // rax
   int v22; // eax
   PVOID Ptr; // rcx
   __int64 (__fastcall *v24)(__int64, __int64, int); // rax
@@ -45,11 +45,11 @@ __int64 __fastcall CClassicWindowManager::SetCloak(__int64 a1, HWND a2, int a3, 
   for ( i = 0LL; i < *(_QWORD *)(a1 + 104); ++i )
   {
     v28[2] = 0LL;
-    v10 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*(_QWORD *)(a1 + 96) + 8 * i);
+    v10 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*(_QWORD *)(a1 + 96) + 8 * i);
     v28[3] = v10;
     if ( v10 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v10)[1])(v10);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v10)[1])(v10);
     }
     v27 = 0LL;
     v11 = **v10;
@@ -57,12 +57,12 @@ __int64 __fastcall CClassicWindowManager::SetCloak(__int64 a1, HWND a2, int a3, 
     {
       v12 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
               (__int64)v10,
-              (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+              &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
               &v27);
     }
     else
     {
-      v12 = v11((__int64)v10, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v27);
+      v12 = v11((__int64)v10, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v27);
     }
     if ( v12 >= 0
       && ((v13 = *(bool (__fastcall **)(HWND *, HWND))(*(_QWORD *)v27 + 192LL), v13 != CClassicWindow::IsEqualByHWND)
@@ -82,7 +82,7 @@ __int64 __fastcall CClassicWindowManager::SetCloak(__int64 a1, HWND a2, int a3, 
       v27 = 0LL;
       (*(void (__fastcall **)(CClassicWindow *))(*(_QWORD *)v16 + 16LL))(v16);
     }
-    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v10)[2])(v10);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v10)[2])(v10);
     if ( !v15 )
     {
       v8 = i;
@@ -95,13 +95,13 @@ LABEL_19:
   if ( v17 >= 0 )
   {
     v20 = *(_QWORD ***)(*(_QWORD *)(a1 + 96) + 8 * v8);
-    v21 = (__int64 (__fastcall *)(__int64, __int64, _QWORD *))**v20;
+    v21 = (__int64 (__fastcall *)(__int64, GUID *, _QWORD *))**v20;
     v22 = v21 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface
         ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
             (__int64)v20,
-            (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+            &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
             v28)
-        : v21((__int64)v20, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, v28);
+        : v21((__int64)v20, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, v28);
     v17 = v22;
     if ( v22 >= 0 )
     {

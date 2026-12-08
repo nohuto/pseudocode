@@ -33,12 +33,12 @@ __int64 __fastcall NtfsCallQueryTieringRegionIoctl(
   unsigned int v19; // r8d
   unsigned int v20; // ecx
   unsigned int v21; // eax
-  _IRP *PoolWithTag; // rsi
+  _DWORD *PoolWithTag; // rsi
   _OWORD *v23; // rcx
   __int64 v24; // rdx
   unsigned int v25; // eax
   unsigned int v26; // eax
-  __int64 SystemBuffer_high; // rdx
+  __int64 v27; // rdx
   unsigned __int64 v28; // rax
   unsigned int v29; // ecx
   bool v30; // al
@@ -46,14 +46,14 @@ __int64 __fastcall NtfsCallQueryTieringRegionIoctl(
   unsigned int v32; // r8d
   char v33; // [rsp+40h] [rbp-58h]
   char v34; // [rsp+41h] [rbp-57h]
-  unsigned int Flink; // [rsp+58h] [rbp-40h]
-  bool v39; // [rsp+F0h] [rbp+58h]
+  unsigned int v35; // [rsp+58h] [rbp-40h]
+  bool v38; // [rsp+F0h] [rbp+58h]
 
   v10 = a4;
   v11 = 1;
   v33 = 1;
   v12 = 0;
-  Flink = 0;
+  v35 = 0;
   *a8 = 0LL;
   v13 = 16LL * a6;
   if ( v13 > 0xFFFFFFFF )
@@ -138,7 +138,7 @@ LABEL_15:
   do
   {
 LABEL_26:
-    v39 = 0;
+    v38 = 0;
     if ( v18 == -2147483643 && v11 )
     {
       v33 = 0;
@@ -148,12 +148,12 @@ LABEL_26:
     {
       v34 = 1;
       v17 = 1024;
-      PoolWithTag = (_IRP *)ExAllocateFromLookasideListEx(&NtfsDeviceManageDataSetAttributesLookasideList);
+      PoolWithTag = ExAllocateFromLookasideListEx(&NtfsDeviceManageDataSetAttributesLookasideList);
     }
     else
     {
       v34 = 0;
-      PoolWithTag = (_IRP *)ExAllocatePoolWithTag(NonPagedPoolNx, v17, 'fFtN');
+      PoolWithTag = ExAllocatePoolWithTag(NonPagedPoolNx, v17, 'fFtN');
       if ( !PoolWithTag )
       {
         if ( NtfsStatusDebugFlags )
@@ -164,22 +164,22 @@ LABEL_26:
       }
     }
     memset(PoolWithTag, 0, v17);
-    *(_DWORD *)&PoolWithTag->Type = 28;
-    *(_DWORD *)(&PoolWithTag->Size + 1) = -2147483637;
-    LODWORD(PoolWithTag->MdlAddress) = 1;
-    HIDWORD(PoolWithTag->MdlAddress) = 32;
-    PoolWithTag->Flags = v14;
-    HIDWORD(PoolWithTag->ThreadListEntry.Flink) = v14;
-    LODWORD(PoolWithTag->ThreadListEntry.Flink) = 32;
-    LODWORD(PoolWithTag->ThreadListEntry.Blink) = a5;
-    HIDWORD(PoolWithTag->ThreadListEntry.Blink) = a6;
+    *PoolWithTag = 28;
+    PoolWithTag[1] = -2147483637;
+    PoolWithTag[2] = 1;
+    PoolWithTag[3] = 32;
+    PoolWithTag[4] = v14;
+    PoolWithTag[9] = v14;
+    PoolWithTag[8] = 32;
+    PoolWithTag[10] = a5;
+    PoolWithTag[11] = a6;
     if ( a6 )
     {
       v23 = a7;
       v24 = a6;
       do
       {
-        *(_OWORD *)((char *)v23 + (char *)&PoolWithTag->ThreadListEntry - (char *)a7 + 16) = *v23;
+        *(_OWORD *)((char *)v23 + (char *)(PoolWithTag + 8) - (char *)a7 + 16) = *v23;
         ++v23;
         --v24;
       }
@@ -190,7 +190,7 @@ LABEL_26:
     {
       v25 = v10;
     }
-    v26 = NtfsDeviceIoControl2(a1, *(_DEVICE_OBJECT **)(a2 + 224), a2, 0x2D9404u, PoolWithTag, v17, v25, 3);
+    v26 = NtfsDeviceIoControl2(a1, *(_DEVICE_OBJECT **)(a2 + 224), a2, 0x2D9404u, (_IRP *)PoolWithTag, v17, v25, 3);
     v18 = v26;
     if ( NtfsStatusDebugFlags
       && v26 != 294
@@ -209,9 +209,9 @@ LABEL_26:
     {
       goto LABEL_70;
     }
-    Flink = (unsigned int)PoolWithTag->ThreadListEntry.Flink;
-    SystemBuffer_high = HIDWORD(PoolWithTag->AssociatedIrp.SystemBuffer);
-    v28 = 32LL * *(unsigned int *)((char *)&PoolWithTag->AssociatedIrp.IrpCount + SystemBuffer_high);
+    v35 = PoolWithTag[8];
+    v27 = (unsigned int)PoolWithTag[7];
+    v28 = 32LL * *(unsigned int *)((char *)PoolWithTag + v27 + 24);
     if ( v28 > 0xFFFFFFFF )
     {
       v12 = -1;
@@ -235,8 +235,8 @@ LABEL_69:
       v18 = -1073741675;
       goto LABEL_70;
     }
-    v12 = SystemBuffer_high + v29;
-    if ( (unsigned int)SystemBuffer_high + v29 < v29 )
+    v12 = v27 + v29;
+    if ( (unsigned int)v27 + v29 < v29 )
     {
       v12 = -1;
       if ( NtfsStatusDebugFlags )
@@ -249,12 +249,12 @@ LABEL_68:
       goto LABEL_69;
     }
     v30 = (v18 & 0x80000000) == 0 || !v33;
-    v39 = v30;
+    v38 = v30;
     if ( v30 )
     {
-      memmove(PoolWithTag, (char *)PoolWithTag + SystemBuffer_high, LODWORD(PoolWithTag->ThreadListEntry.Flink));
+      memmove(PoolWithTag, (char *)PoolWithTag + v27, (unsigned int)PoolWithTag[8]);
 LABEL_70:
-      v30 = v39;
+      v30 = v38;
     }
     if ( !v30 )
     {
@@ -275,11 +275,11 @@ LABEL_70:
     v11 = v33;
   }
   while ( v33 );
-  *a8 = PoolWithTag;
+  *a8 = (_IRP *)PoolWithTag;
   *a9 = v34;
   if ( a10 )
   {
-    *a10 = Flink;
+    *a10 = v35;
   }
   return v18;
 }

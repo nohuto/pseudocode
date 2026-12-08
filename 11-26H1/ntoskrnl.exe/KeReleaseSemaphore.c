@@ -202,6 +202,6 @@ LABEL_23:
   }
 LABEL_26:
   _InterlockedAnd(&Semaphore->Header.Lock, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)CurrentPrcb, v4 != 0 ? 3 : 0, 1, v23, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, v4 != 0 ? (struct _KTHREAD *)3 : 0, 1, v23, CurrentIrql);
   return SignalState;
 }

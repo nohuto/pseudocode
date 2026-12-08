@@ -31,30 +31,24 @@ void __fastcall DXGADAPTER::AcquireCoreResourceExclusive(__int64 a1, int a2, cha
   __int64 v9; // r8
   bool v10; // zf
   DXGGLOBAL *v11; // rbx
-  __int64 v12; // rdx
-  __int64 v13; // rcx
+  struct _EPROCESS *v12; // rax
+  DXGGLOBAL *v13; // rbx
   struct _EPROCESS *v14; // rax
-  DXGGLOBAL *v15; // rbx
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  struct _EPROCESS *v18; // rax
-  __int64 v19; // r8
-  char v20; // r15
-  __int64 v21; // r8
+  __int64 v15; // r8
+  char v16; // r15
+  __int64 v17; // r8
   struct DXGPROCESS *Current; // rax
-  struct DXGPROCESS *v23; // r15
-  int v24; // r12d
+  struct DXGPROCESS *v19; // r15
+  int v20; // r12d
   DXGGLOBAL *Global; // rbx
-  __int64 v26; // rdx
-  __int64 v27; // rcx
   struct _EPROCESS *CurrentProcess; // rax
-  char v29; // dl
-  __int64 v30; // r8
-  __int64 v31; // r8
-  __int64 v32; // rax
-  __int64 v33; // rax
-  __int64 v34; // [rsp+20h] [rbp-58h]
-  char v35; // [rsp+88h] [rbp+10h]
+  char v23; // dl
+  __int64 v24; // r8
+  __int64 v25; // r8
+  __int64 v26; // rax
+  __int64 v27; // rax
+  __int64 v28; // [rsp+20h] [rbp-58h]
+  char v29; // [rsp+88h] [rbp+10h]
 
   if ( ExIsResourceAcquiredSharedLite(*(PERESOURCE *)(a1 + 168)) )
   {
@@ -65,9 +59,9 @@ void __fastcall DXGADAPTER::AcquireCoreResourceExclusive(__int64 a1, int a2, cha
   {
     KeEnterCriticalRegion();
     Current = DXGPROCESS::GetCurrent();
-    v23 = Current;
-    v24 = a3 & 2;
-    if ( v24 )
+    v19 = Current;
+    v20 = a3 & 2;
+    if ( v20 )
     {
       if ( !Current )
       {
@@ -76,46 +70,46 @@ void __fastcall DXGADAPTER::AcquireCoreResourceExclusive(__int64 a1, int a2, cha
         DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pProcess", 4201LL, 0LL, 0LL, 0LL, 0LL);
       }
       KeEnterCriticalRegion();
-      ExAcquirePushLockExclusiveEx((PULONG_PTR)v23 + 27, 0);
-      *((_QWORD *)v23 + 28) = KeGetCurrentThread();
-      DXGPROCESS::AcquireDeviceLockForAllDevices((struct _KTHREAD **)v23, (struct DXGADAPTER *)a1);
-      v33 = *(_QWORD *)(a1 + 3176);
-      if ( v33 && *(_QWORD *)(v33 + 744) )
+      ExAcquirePushLockExclusiveEx((PULONG_PTR)v19 + 27, 0);
+      *((_QWORD *)v19 + 28) = KeGetCurrentThread();
+      DXGPROCESS::AcquireDeviceLockForAllDevices((struct _KTHREAD **)v19, (struct DXGADAPTER *)a1);
+      v27 = *(_QWORD *)(a1 + 3176);
+      if ( v27 && *(_QWORD *)(v27 + 744) )
       {
-        DXGPROCESS::FlushAllDevice((struct _KTHREAD **)v23, (const struct DXGADAPTER *)a1);
+        DXGPROCESS::FlushAllDevice((struct _KTHREAD **)v19, (const struct DXGADAPTER *)a1);
       }
     }
     Global = DXGGLOBAL::GetGlobal();
-    CurrentProcess = (struct _EPROCESS *)PsGetCurrentProcess(v27, v26);
+    CurrentProcess = (struct _EPROCESS *)PsGetCurrentProcess();
     DXGGLOBAL::StartCoreDripsBlockerTracking(Global, *(_QWORD *)(a1 + 232), 0LL, CurrentProcess);
-    v29 = DXGADAPTER::TryWakeUpFromD3State((DXGADAPTER *)a1);
-    v35 = v29;
+    v23 = DXGADAPTER::TryWakeUpFromD3State((DXGADAPTER *)a1);
+    v29 = v23;
     if ( bTracingEnabled
       && (qword_1401694D0 & 0x1000000) != 0
       && (qword_1401694D0 & 0x2000) == 0
       && (Microsoft_Windows_DxgKrnlEnableBits & 0x40000000000LL) != 0 )
     {
-      LODWORD(v34) = 1;
-      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPreAcquireAdapterLock, v30, a1, v34);
-      v29 = v35;
+      LODWORD(v28) = 1;
+      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPreAcquireAdapterLock, v24, a1, v28);
+      v23 = v29;
     }
-    DXGADAPTER::AcquireCoreResourceExclusiveWithTracking(a1, 3, v29 != 0);
+    DXGADAPTER::AcquireCoreResourceExclusiveWithTracking(a1, 3, v23 != 0);
     if ( bTracingEnabled
       && (qword_1401694D0 & 0x1000000) != 0
       && (qword_1401694D0 & 0x2000) == 0
       && (Microsoft_Windows_DxgKrnlEnableBits & 0x40000000000LL) != 0 )
     {
-      LODWORD(v34) = 1;
-      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPostAcquireAdapterLock, v31, a1, v34);
+      LODWORD(v28) = 1;
+      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPostAcquireAdapterLock, v25, a1, v28);
     }
     if ( *(_DWORD *)(a1 + 200) == 1 )
     {
       DpiEnableD3Requests(*(_QWORD *)(a1 + 216));
     }
-    v32 = *(_QWORD *)(a1 + 3176);
-    if ( v32 && *(_QWORD *)(v32 + 744) )
+    v26 = *(_QWORD *)(a1 + 3176);
+    if ( v26 && *(_QWORD *)(v26 + 744) )
     {
-      if ( *(_BYTE *)(v32 + 752) )
+      if ( *(_BYTE *)(v26 + 752) )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 4244;
@@ -151,11 +145,11 @@ void __fastcall DXGADAPTER::AcquireCoreResourceExclusive(__int64 a1, int a2, cha
     {
       ADAPTER_DISPLAY::Flush(*(ADAPTER_DISPLAY **)(a1 + 3168));
     }
-    if ( v24 )
+    if ( v20 )
     {
-      DXGPROCESS::ReleaseDeviceLockForAllDevices((struct _KTHREAD **)v23, (struct DXGADAPTER *)a1);
-      *((_QWORD *)v23 + 28) = 0LL;
-      ExReleasePushLockExclusiveEx((PULONG_PTR)v23 + 27, 0);
+      DXGPROCESS::ReleaseDeviceLockForAllDevices((struct _KTHREAD **)v19, (struct DXGADAPTER *)a1);
+      *((_QWORD *)v19 + 28) = 0LL;
+      ExReleasePushLockExclusiveEx((PULONG_PTR)v19 + 27, 0);
       KeLeaveCriticalRegion();
     }
     goto LABEL_13;
@@ -163,26 +157,26 @@ void __fastcall DXGADAPTER::AcquireCoreResourceExclusive(__int64 a1, int a2, cha
   KeEnterCriticalRegion();
   if ( (a3 & 1) == 0 )
   {
-    v15 = DXGGLOBAL::GetGlobal();
-    v18 = (struct _EPROCESS *)PsGetCurrentProcess(v17, v16);
-    DXGGLOBAL::StartCoreDripsBlockerTracking(v15, *(_QWORD *)(a1 + 232), 0LL, v18);
-    v20 = DXGADAPTER::TryWakeUpFromD3State((DXGADAPTER *)a1);
+    v13 = DXGGLOBAL::GetGlobal();
+    v14 = (struct _EPROCESS *)PsGetCurrentProcess();
+    DXGGLOBAL::StartCoreDripsBlockerTracking(v13, *(_QWORD *)(a1 + 232), 0LL, v14);
+    v16 = DXGADAPTER::TryWakeUpFromD3State((DXGADAPTER *)a1);
     if ( bTracingEnabled
       && (qword_1401694D0 & 0x1000000) != 0
       && (qword_1401694D0 & 0x2000) == 0
       && (Microsoft_Windows_DxgKrnlEnableBits & 0x40000000000LL) != 0 )
     {
-      LODWORD(v34) = 1;
-      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPreAcquireAdapterLock, v19, a1, v34);
+      LODWORD(v28) = 1;
+      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPreAcquireAdapterLock, v15, a1, v28);
     }
-    DXGADAPTER::AcquireCoreResourceExclusiveWithTracking(a1, a2, v20 != 0);
+    DXGADAPTER::AcquireCoreResourceExclusiveWithTracking(a1, a2, v16 != 0);
     if ( bTracingEnabled
       && (qword_1401694D0 & 0x1000000) != 0
       && (qword_1401694D0 & 0x2000) == 0
       && (Microsoft_Windows_DxgKrnlEnableBits & 0x40000000000LL) != 0 )
     {
-      LODWORD(v34) = 1;
-      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPostAcquireAdapterLock, v21, a1, v34);
+      LODWORD(v28) = 1;
+      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPostAcquireAdapterLock, v17, a1, v28);
     }
     if ( *(_DWORD *)(a1 + 200) == 1 )
     {
@@ -195,8 +189,8 @@ void __fastcall DXGADAPTER::AcquireCoreResourceExclusive(__int64 a1, int a2, cha
     && (qword_1401694D0 & 0x2000) == 0
     && (Microsoft_Windows_DxgKrnlEnableBits & 0x40000000000LL) != 0 )
   {
-    LODWORD(v34) = 1;
-    McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPreAcquireAdapterLock, v6, a1, v34);
+    LODWORD(v28) = 1;
+    McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPreAcquireAdapterLock, v6, a1, v28);
   }
   ExAcquireResourceExclusiveLite(*(PERESOURCE *)(a1 + 168), 0);
   if ( ExIsResourceAcquiredSharedLite(*(PERESOURCE *)(a1 + 168)) )
@@ -210,12 +204,12 @@ void __fastcall DXGADAPTER::AcquireCoreResourceExclusive(__int64 a1, int a2, cha
       && (qword_1401694D0 & 0x2000) == 0
       && (Microsoft_Windows_DxgKrnlEnableBits & 0x40000000000LL) != 0 )
     {
-      LODWORD(v34) = 1;
-      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPostAcquireAdapterLock, v9, a1, v34);
+      LODWORD(v28) = 1;
+      McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPostAcquireAdapterLock, v9, a1, v28);
     }
     v11 = DXGGLOBAL::GetGlobal();
-    v14 = (struct _EPROCESS *)PsGetCurrentProcess(v13, v12);
-    DXGGLOBAL::StartCoreDripsBlockerTracking(v11, *(_QWORD *)(a1 + 232), 0LL, v14);
+    v12 = (struct _EPROCESS *)PsGetCurrentProcess();
+    DXGGLOBAL::StartCoreDripsBlockerTracking(v11, *(_QWORD *)(a1 + 232), 0LL, v12);
 LABEL_11:
     if ( !*(_QWORD *)(a1 + 3176) )
     {
@@ -230,8 +224,8 @@ LABEL_13:
     && (qword_1401694D0 & 0x2000) == 0
     && (Microsoft_Windows_DxgKrnlEnableBits & 0x40000000000LL) != 0 )
   {
-    LODWORD(v34) = 0;
-    McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPostAcquireAdapterLock, v7, a1, v34);
+    LODWORD(v28) = 0;
+    McTemplateK0pt_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, &EventPostAcquireAdapterLock, v7, a1, v28);
   }
   KeLeaveCriticalRegion();
 }

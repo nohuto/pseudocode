@@ -48,20 +48,20 @@
 
 volatile signed __int32 **__fastcall Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
         volatile signed __int32 **a1,
-        volatile int *a2)
+        RTL_SRWLOCK *a2)
 {
-  volatile signed __int32 *v2; // r8
+  volatile signed __int32 *Ptr; // r8
   volatile signed __int32 *v4; // rcx
 
-  v2 = *(volatile signed __int32 **)a2;
-  if ( *a1 != *(volatile signed __int32 **)a2 )
+  Ptr = (volatile signed __int32 *)a2->Ptr;
+  if ( *a1 != a2->Ptr )
   {
-    if ( v2 )
+    if ( Ptr )
     {
-      Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v2 + 3), a2);
+      Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(Ptr + 3), (volatile int *)a2);
     }
     v4 = *a1;
-    *a1 = v2;
+    *a1 = Ptr;
     if ( v4 )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v4);

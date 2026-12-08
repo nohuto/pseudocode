@@ -49,7 +49,7 @@ void __fastcall KiSetAffinityThread(__int64 a1, struct _SINGLE_LIST_ENTRY *a2, s
   volatile __int64 *v29; // [rsp+68h] [rbp-41h] BYREF
   __int64 v30; // [rsp+70h] [rbp-39h] BYREF
   struct _KPRCB *v31; // [rsp+78h] [rbp-31h] BYREF
-  __int128 v32; // [rsp+80h] [rbp-29h] BYREF
+  _GROUP_AFFINITY v32; // [rsp+80h] [rbp-29h] BYREF
   struct _SINGLE_LIST_ENTRY *v33; // [rsp+90h] [rbp-19h]
   __int128 v34; // [rsp+98h] [rbp-11h] BYREF
   _QWORD v35[3]; // [rsp+A8h] [rbp-1h] BYREF
@@ -102,12 +102,12 @@ void __fastcall KiSetAffinityThread(__int64 a1, struct _SINGLE_LIST_ENTRY *a2, s
       v20 = a3->Bitmap[i];
       if ( v20 )
       {
-        WORD4(v32) = i;
-        *(_QWORD *)&v32 = v20;
+        v32.Group = i;
+        v32.Mask = v20;
         goto LABEL_25;
       }
     }
-    i = WORD4(v32);
+    i = v32.Group;
 LABEL_25:
     v25[0] = (unsigned __int8)*v13;
     v21 = *(_QWORD *)(*(_QWORD *)(a1 + 544) + 184LL);
@@ -122,7 +122,7 @@ LABEL_25:
       v22 = *(_QWORD *)(v21 + 8LL * i + 216);
     }
     v35[2] = v22;
-    v23 = KeSelectIdealProcessor((__int64)&v32, v25, (__int64)v35, 3u);
+    v23 = KeSelectIdealProcessor(&v32, v25, (__int64)v35, 3u);
     v8 = v23;
     *(_DWORD *)(a1 + 196) = v23;
     LODWORD(v10) = v23;
@@ -140,14 +140,19 @@ LABEL_25:
   else
   {
     v34 = 0LL;
-    v16 = KiAcquireThreadStateLockForWrite(a1, (__int64 *)&v31, &v30, &v29, (volatile signed __int64 **)&v34);
+    v16 = KiAcquireThreadStateLockForWrite(
+            (struct _KTHREAD *)a1,
+            (__int64 *)&v31,
+            &v30,
+            &v29,
+            (volatile signed __int64 **)&v34);
     KiCopyAffinityEx(*(struct _KAFFINITY_EX **)(a1 + 576), *(_WORD *)(*(_QWORD *)(a1 + 576) + 2LL), a3);
-    if ( !(unsigned int)KiComputeThreadAffinity(a1) )
+    if ( !(unsigned int)KiComputeThreadAffinity((_KTHREAD *)a1) )
     {
       *(_DWORD *)(a1 + 588) = v10;
       *(_WORD *)(a1 + 584) = *(unsigned __int8 *)(v11 + 208);
-      KiUpdateNodeAffinitizedFlag(a1);
-      KiUpdateSharedReadyQueueAffinityThread(v11, a1);
+      KiUpdateNodeAffinitizedFlag((_KTHREAD *)a1);
+      KiUpdateSharedReadyQueueAffinityThread(v11, (struct _KTHREAD *)a1);
     }
     v18 = *(_DWORD *)(a1 + 588);
     KiRescheduleThreadAfterAffinityChange(
@@ -162,7 +167,7 @@ LABEL_25:
       v33);
     v15 = 1;
   }
-  if ( (WORD2(PerfGlobalGroupMask) & 0x1000) != 0 )
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x1000) != 0 )
   {
     EtwTraceThreadAffinity(a1, *(_WORD *)(a1 + 560), v14, 0, *(unsigned __int16 **)(a1 + 552), 1335);
     if ( v15 )

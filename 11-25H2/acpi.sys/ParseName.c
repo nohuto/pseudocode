@@ -28,7 +28,7 @@ __int64 __fastcall ParseName(__int64 a1, char **a2, char *a3)
   char *v17; // r9
   unsigned __int64 v18; // rdx
   unsigned __int64 v19; // r8
-  __int64 v20; // r10
+  signed __int64 v20; // r10
   char v21; // cl
   char *v22; // rcx
   int v23; // edx
@@ -47,7 +47,7 @@ __int64 __fastcall ParseName(__int64 a1, char **a2, char *a3)
   unsigned int v37; // ecx
   __int64 v38; // r8
   __int64 v39; // r10
-  __int64 v40; // r9
+  signed __int64 v40; // r9
   char v41; // cl
   char *v42; // rcx
   __int64 v43; // rdx
@@ -65,7 +65,7 @@ __int64 __fastcall ParseName(__int64 a1, char **a2, char *a3)
   char v55; // al
   char *v56; // rax
   unsigned int v57; // r14d
-  _BYTE *v58; // rax
+  char *v58; // rax
   char *v59; // rcx
 
   v6 = **a2;

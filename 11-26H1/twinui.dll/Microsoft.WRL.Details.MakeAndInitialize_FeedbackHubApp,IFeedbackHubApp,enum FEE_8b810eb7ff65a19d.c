@@ -27,7 +27,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<FeedbackHubApp,IFe
   volatile signed __int32 *v12; // rax
   const WCHAR *v13; // r9
   volatile signed __int32 *v14; // rbx
-  _DWORD *v15; // rcx
+  GUID *v15; // rcx
   void *v17; // [rsp+30h] [rbp-18h] BYREF
   volatile signed __int32 *v18; // [rsp+50h] [rbp+8h] BYREF
 

@@ -55,7 +55,7 @@ LABEL_19:
     }
     return (unsigned int)v9;
   }
-  v9 = ACPIAmliBuildObjectPathnameUnicode((__int64 *)a1, (__int64)P, 1);
+  v9 = ACPIAmliBuildObjectPathnameUnicode((__int64 *)a1, (UNICODE_STRING *)P, 1);
   if ( v9 < 0 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -85,7 +85,7 @@ LABEL_19:
   Pool2[5] = a2;
   Pool2[6] = a3;
   dword_1C006F938 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( (gdwfAMLI & 4) != 0 )
   {
     _InterlockedIncrement(a1 + 2);

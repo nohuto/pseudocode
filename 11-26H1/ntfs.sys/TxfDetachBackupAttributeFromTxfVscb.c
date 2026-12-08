@@ -14,7 +14,7 @@ void __fastcall TxfDetachBackupAttributeFromTxfVscb(__int64 *a1)
 {
   __int64 v2; // rbp
   __int64 v3; // rbx
-  _KEVENT **v4; // rdi
+  __int64 *v4; // rdi
   __int64 v5; // rcx
   _KEVENT Event; // [rsp+30h] [rbp-28h] BYREF
 
@@ -24,11 +24,11 @@ void __fastcall TxfDetachBackupAttributeFromTxfVscb(__int64 *a1)
   v2 = a1[14];
   v3 = a1[15];
   TxfDecrementBackupAttributeDependencies(v2);
-  v4 = (_KEVENT **)(a1 + 16);
+  v4 = a1 + 16;
   while ( *(_DWORD *)(*(_QWORD *)(v2 + 528) + 36LL) )
   {
     KeClearEvent(&Event);
-    *v4 = &Event;
+    *v4 = (__int64)&Event;
     ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(v2 + 528) + 64LL) + 136LL));
     KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
     ExAcquireResourceExclusiveLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(v2 + 528) + 64LL) + 136LL), 1u);

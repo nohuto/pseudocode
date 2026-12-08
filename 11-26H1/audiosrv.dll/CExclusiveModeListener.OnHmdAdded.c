@@ -21,35 +21,36 @@ __int64 __fastcall CExclusiveModeListener::OnHmdAdded(
         struct Windows::Graphics::Holographic::IHolographicDisplay *a3)
 {
   _RTL_CRITICAL_SECTION *v5; // rdi
-  __int64 v6; // r14
+  HRESULT (__stdcall *QueryInterface)(IControlChangeNotify *, const IID *const, void **); // r14
   int v7; // ebx
   __int64 v8; // rdx
   int v10; // eax
   __int64 v11; // rbx
   __int64 v12; // r8
   __int64 v13; // r9
-  char v14; // al
+  char Release; // al
   _DWORD *v15; // rcx
   int updated; // eax
   _BYTE v17[8]; // [rsp+30h] [rbp-78h] BYREF
   __int64 v18; // [rsp+38h] [rbp-70h] BYREF
-  __int64 (__fastcall ***v19)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp-68h] BYREF
-  __int128 v20; // [rsp+48h] [rbp-60h]
-  LPCRITICAL_SECTION lpCriticalSection[2]; // [rsp+58h] [rbp-50h] BYREF
-  _BYTE v22[16]; // [rsp+68h] [rbp-40h] BYREF
-  __int128 v23; // [rsp+78h] [rbp-30h] BYREF
+  struct IControlChangeNotifyVtbl v19; // [rsp+40h] [rbp-68h] BYREF
+  _RTL_CRITICAL_SECTION *v20; // [rsp+60h] [rbp-48h]
+  _BYTE v21[16]; // [rsp+68h] [rbp-40h] BYREF
+  __int128 v22; // [rsp+78h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
 
   v5 = (_RTL_CRITICAL_SECTION *)((char *)this + 80);
-  lpCriticalSection[0] = (LPCRITICAL_SECTION)((char *)this + 80);
+  v19.OnNotify = (HRESULT (__stdcall *)(IControlChangeNotify *, DWORD, LPCGUID))((char *)this + 80);
   EnterCriticalSection((LPCRITICAL_SECTION)this + 2);
-  lpCriticalSection[1] = v5;
-  v19 = 0LL;
-  v20 = 0LL;
-  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)&v19, (__int64)a3);
+  v20 = v5;
+  memset(&v19, 0, 24);
+  wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(&v19, (struct IControlChangeNotify *)a3);
   v18 = 0LL;
-  v6 = (__int64)v19;
-  v7 = (**v19)(v19, &GUID_2396ae05_f3f5_49e9_954b_d178b5677fd7, &v18);
+  QueryInterface = v19.QueryInterface;
+  v7 = (**(__int64 (__fastcall ***)(HRESULT (__stdcall *)(IControlChangeNotify *, const IID *const, void **), GUID *, __int64 *))v19.QueryInterface)(
+         v19.QueryInterface,
+         &GUID_2396ae05_f3f5_49e9_954b_d178b5677fd7,
+         &v18);
   if ( v7 < 0 )
   {
     v8 = 171LL;
@@ -67,8 +68,8 @@ LABEL_3:
     }
     return (unsigned int)v7;
   }
-  v23 = 0LL;
-  v10 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v18 + 48LL))(v18, &v23);
+  v22 = 0LL;
+  v10 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v18 + 48LL))(v18, &v22);
   v7 = v10;
   if ( v10 < 0 )
   {
@@ -77,11 +78,13 @@ LABEL_3:
   }
   try
   {
-    v11 = *(_QWORD *)std::map<_GUID,HmdInfo>::_Try_emplace<_GUID const &,>((__int64 *)this + 20, (__int64)v22, &v23);
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)(v11 + 48), v6);
-    *(_QWORD *)(v11 + 56) = v20;
-    v14 = BYTE8(v20);
-    *(_BYTE *)(v11 + 64) = BYTE8(v20);
+    v11 = *(_QWORD *)std::map<_GUID,HmdInfo>::_Try_emplace<_GUID const &,>((__int64 *)this + 20, (__int64)v21, &v22);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+      (struct IControlChangeNotifyVtbl *)(v11 + 48),
+      (struct IControlChangeNotify *)QueryInterface);
+    *(_QWORD *)(v11 + 56) = v19.AddRef;
+    Release = (char)v19.Release;
+    *(_BYTE *)(v11 + 64) = v19.Release;
   }
   catch ( std::bad_alloc )
   {
@@ -92,26 +95,26 @@ LABEL_3:
       (const char *)0x8007000ELL);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v18);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v19);
-    if ( lpCriticalSection[0] )
+    if ( v19.OnNotify )
     {
-      LeaveCriticalSection(lpCriticalSection[0]);
+      LeaveCriticalSection((LPCRITICAL_SECTION)v19.OnNotify);
     }
     return 2147942414LL;
   }
   v15 = (_DWORD *)*((_QWORD *)this + 44);
   if ( *v15 > 4u )
   {
-    v17[0] = v14;
-    lpCriticalSection[0] = (LPCRITICAL_SECTION)&v23;
+    v17[0] = Release;
+    v19.OnNotify = (HRESULT (__stdcall *)(IControlChangeNotify *, DWORD, LPCGUID))&v22;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperByVal<1>>(
       (__int64)v15,
       byte_1801C02CE,
       v12,
       v13,
-      (__int64 *)lpCriticalSection,
+      (__int64 *)&v19.OnNotify,
       (__int64)v17);
   }
-  *(_OWORD *)((char *)this + 136) = v23;
+  *(_OWORD *)((char *)this + 136) = v22;
   updated = CExclusiveModeListener::UpdateExclusiveViewingMode(this);
   if ( updated < 0 )
   {

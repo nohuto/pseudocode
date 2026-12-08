@@ -36,7 +36,7 @@ __int64 __fastcall wil::AsyncEventSourceT<Windows::Foundation::ITypedEventHandle
 
   v13 = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v14, (RTL_SRWLOCK *)Parameter + 1);
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v13, (volatile int *)Parameter);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v13, (RTL_SRWLOCK *)Parameter);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v14);
   if ( !v13 )
   {
@@ -44,7 +44,7 @@ __int64 __fastcall wil::AsyncEventSourceT<Windows::Foundation::ITypedEventHandle
   }
   if ( !InitOnceExecuteOnce(
           (PINIT_ONCE)Parameter + 3,
-          _lambda_baf814ee9ae89b980ad734f70dac785d_::_lambda_invoker_cdecl_,
+          (PINIT_ONCE_FN)_lambda_baf814ee9ae89b980ad734f70dac785d_::_lambda_invoker_cdecl_,
           Parameter,
           0LL) )
   {

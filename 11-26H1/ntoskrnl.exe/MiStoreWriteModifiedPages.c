@@ -112,12 +112,15 @@ __int64 __fastcall MiStoreWriteModifiedPages(__int64 a1, int a2)
         (PKAFFINITY_EX)(v6 + 1808),
         0LL,
         &SequenceNumber);
-      if ( (unsigned int)RtlAndAffinityEx((unsigned __int16 *)(v6 + 1544), (unsigned __int16 *)(v6 + 1808), v6 + 1544) )
+      if ( (unsigned int)RtlAndAffinityEx(
+                           (unsigned __int16 *)(v6 + 1544),
+                           (unsigned __int16 *)(v6 + 1808),
+                           (struct _KAFFINITY_EX *)(v6 + 1544)) )
       {
-        KeSetUserAffinityThread((__int64)CurrentThread, (struct _KAFFINITY_EX *)(v6 + 1544));
+        KeSetUserAffinityThread(CurrentThread, (struct _KAFFINITY_EX *)(v6 + 1544));
         memset_0((void *)(v6 + 1552), 0, 8LL * (unsigned __int16)*v26);
         *v26 = 1;
-        KeSetUserAffinityThread((__int64)CurrentThread, (struct _KAFFINITY_EX *)(v6 + 1544));
+        KeSetUserAffinityThread(CurrentThread, (struct _KAFFINITY_EX *)(v6 + 1544));
       }
     }
     v5 = 0;

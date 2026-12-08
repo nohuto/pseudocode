@@ -16,27 +16,27 @@
  *     SmpFpWaitForResource
  */
 
-__int64 __fastcall SmFpAllocate(LONG *SpinLock, int a2, struct _KTHREAD *a3, __int64 a4, int a5)
+__int64 __fastcall SmFpAllocate(LONG *SpinLock, int a2, struct _KTHREAD *a3, struct _MDL *a4, int a5)
 {
-  void *v9; // rbx
+  PVOID MappedSystemVa; // rbx
   void *MdlForLock; // rax
   void *v11; // rax
   ULONG Tag; // [rsp+58h] [rbp+10h]
 
   if ( a2 >= 5 )
   {
-    if ( (*(_BYTE *)(a4 + 10) & 5) != 0 )
+    if ( (a4->MdlFlags & 5) != 0 )
     {
-      v9 = *(void **)(a4 + 24);
+      MappedSystemVa = a4->MappedSystemVa;
       goto LABEL_14;
     }
-    MdlForLock = MmMapLockedPagesSpecifyCache((PMDL)a4, 0, MmCached, 0LL, 0, 0x40000010u);
+    MdlForLock = MmMapLockedPagesSpecifyCache(a4, 0, MmCached, 0LL, 0, 0x40000010u);
 LABEL_13:
-    v9 = MdlForLock;
+    MappedSystemVa = MdlForLock;
 LABEL_14:
-    if ( v9 )
+    if ( MappedSystemVa )
     {
-      return (__int64)v9;
+      return (__int64)MappedSystemVa;
     }
     goto LABEL_15;
   }
@@ -65,16 +65,16 @@ LABEL_14:
       MdlForLock = ExAllocatePool2(POOL_FLAG_NON_PAGED, *((unsigned __int16 *)SpinLock + a2 + 48), Tag);
       goto LABEL_13;
   }
-  v9 = 0LL;
+  MappedSystemVa = 0LL;
 LABEL_15:
   if ( a5 )
   {
     v11 = (void *)SmpFpWaitForResource(SpinLock, a2, a3);
-    v9 = v11;
+    MappedSystemVa = v11;
     if ( a2 >= 5 )
     {
-      MmMapLockedPagesWithReservedMapping(v11, 'mRms', (PMDL)a4, MmCached);
+      MmMapLockedPagesWithReservedMapping(v11, 'mRms', a4, MmCached);
     }
   }
-  return (__int64)v9;
+  return (__int64)MappedSystemVa;
 }

@@ -99,7 +99,7 @@ void __fastcall UwpWindowWrapperBase::ReconcileSessionIdleTaskCompletion(UwpWind
     v21 = this;
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v22,
-      (__int64)this);
+      (struct IInspectable *)this);
     v23 = (void **)v4;
     v24 = dwProcessId;
     wil::ActivityBase<ViewManagerInteropLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<ViewManagerInteropLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
@@ -144,7 +144,7 @@ void __fastcall UwpWindowWrapperBase::ReconcileSessionIdleTaskCompletion(UwpWind
     v21 = this;
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v22,
-      (__int64)this);
+      (struct IInspectable *)this);
     wil::ActivityBase<ViewManagerInteropLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<ViewManagerInteropLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
       (__int64)&v23,
       (__int64)&v17);

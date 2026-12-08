@@ -49,9 +49,9 @@
  *     ZwQueryValueKey
  */
 
-__int64 RtlpQueryRegistryValues(int a1, const WCHAR *a2, _QWORD *a3, __int64 a4, ...)
+__int64 RtlpQueryRegistryValues(int a1, const WCHAR *a2, PRTL_QUERY_REGISTRY_TABLE a3, __int64 a4, ...)
 {
-  __int64 v4; // rsi
+  void *v4; // rsi
   __int64 result; // rax
   int v9; // r13d
   const WCHAR *v10; // rdx
@@ -60,10 +60,10 @@ __int64 RtlpQueryRegistryValues(int a1, const WCHAR *a2, _QWORD *a3, __int64 a4,
   unsigned __int16 *v13; // rdi
   int v14; // ebx
   __int64 Length; // r15
-  int *v16; // r12
+  unsigned int *p_Flags; // r12
   __int64 v17; // r8
-  int v18; // eax
-  const WCHAR *v19; // rdx
+  unsigned int v18; // eax
+  wchar_t *Name; // rdx
   int v20; // esi
   int v21; // eax
   int v22; // eax
@@ -86,15 +86,15 @@ __int64 RtlpQueryRegistryValues(int a1, const WCHAR *a2, _QWORD *a3, __int64 a4,
   UNICODE_STRING DestinationString; // [rsp+80h] [rbp-21h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+90h] [rbp-11h] BYREF
   __int64 v42; // [rsp+118h] [rbp+77h] BYREF
-  va_list va; // [rsp+118h] [rbp+77h]
-  __int64 v44; // [rsp+120h] [rbp+7Fh]
+  __int64 v43; // [rsp+120h] [rbp+7Fh]
   va_list va1; // [rsp+128h] [rbp+87h] BYREF
+  va_list va; // [rsp+118h] [rbp+77h]
 
   va_start(va1, a4);
   va_start(va, a4);
   v42 = va_arg(va1, _QWORD);
-  v44 = va_arg(va1, _QWORD);
-  v4 = a4;
+  v43 = va_arg(va1, _QWORD);
+  v4 = (void *)a4;
   memset(&ObjectAttributes, 0, 44);
   Handle = 0LL;
   v33 = 0;
@@ -127,9 +127,9 @@ __int64 RtlpQueryRegistryValues(int a1, const WCHAR *a2, _QWORD *a3, __int64 a4,
     *(_QWORD *)v35 = 134LL;
     KeyHandle = Handle;
 LABEL_6:
-    v16 = (int *)(a3 + 1);
+    p_Flags = &a3->Flags;
     v17 = 0LL;
-    if ( !*a3 && (*v16 & 0x21) == 0 )
+    if ( !a3->QueryRoutine && (*p_Flags & 0x21) == 0 )
     {
 LABEL_31:
       if ( Handle && !v9 )
@@ -146,8 +146,8 @@ LABEL_31:
       RtlpAllocDeallocQueryBuffer(0LL, v13, v17, 0LL);
       return (unsigned int)v14;
     }
-    v18 = *v16;
-    if ( (*v16 & 0x20) != 0 && (!a3[2] || (v18 & 1) != 0 || *a3) )
+    v18 = *p_Flags;
+    if ( (*p_Flags & 0x20) != 0 && (!a3->Name || (v18 & 1) != 0 || a3->QueryRoutine) )
     {
 LABEL_76:
       v14 = -1073741811;
@@ -158,14 +158,14 @@ LABEL_76:
       ZwClose(KeyHandle);
       KeyHandle = Handle;
     }
-    v19 = (const WCHAR *)a3[2];
-    if ( (*v16 & 1) != 0 )
+    Name = a3->Name;
+    if ( (*p_Flags & 1) != 0 )
     {
-      if ( !v19 )
+      if ( !Name )
       {
         goto LABEL_76;
       }
-      RtlInitUnicodeString(&DestinationString, v19);
+      RtlInitUnicodeString(&DestinationString, Name);
       ObjectAttributes.RootDirectory = Handle;
       ObjectAttributes.Length = 48;
       ObjectAttributes.ObjectName = &DestinationString;
@@ -176,16 +176,16 @@ LABEL_76:
       {
         goto LABEL_31;
       }
-      if ( !*a3 )
+      if ( !a3->QueryRoutine )
       {
         goto LABEL_23;
       }
     }
     else
     {
-      if ( v19 )
+      if ( Name )
       {
-        RtlInitUnicodeString(&ValueName, v19);
+        RtlInitUnicodeString(&ValueName, Name);
         v20 = 0;
         while ( 1 )
         {
@@ -205,7 +205,7 @@ LABEL_76:
           {
             if ( v14 == -1073741772 )
             {
-              v32 = v44;
+              v32 = v43;
               *((_DWORD *)v13 + 1) = 0;
               *((_DWORD *)v13 + 3) = 0;
               v33 = Length;
@@ -225,7 +225,7 @@ LABEL_76:
               *((_DWORD *)v13 + 3) += 2;
             }
             v33 = Length;
-            v22 = RtlpCallQueryRegistryRoutine(KeyHandle, (__int64)a3, v13, (int *)&v33, a4, ResultLength, v44);
+            v22 = RtlpCallQueryRegistryRoutine(KeyHandle, (__int64)a3, v13, (int *)&v33, a4, ResultLength, v43);
             LODWORD(v42) = v22;
             v14 = v22;
             if ( v22 != -1073741789 )
@@ -234,16 +234,16 @@ LABEL_76:
               {
                 goto LABEL_31;
               }
-              if ( (*v16 & 0x40) != 0 )
+              if ( (*p_Flags & 0x40) != 0 )
               {
                 ZwDeleteValueKey(KeyHandle, &ValueName);
               }
 LABEL_22:
-              v4 = a4;
+              v4 = (void *)a4;
 LABEL_23:
               if ( v14 >= 0 )
               {
-                a3 += 7;
+                ++a3;
                 goto LABEL_6;
               }
               goto LABEL_31;
@@ -264,15 +264,9 @@ LABEL_23:
           *(_QWORD *)v35 = Length;
         }
       }
-      if ( (*v16 & 8) != 0 )
+      if ( (*p_Flags & 8) != 0 )
       {
-        v14 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, __int64, _QWORD))*a3)(
-                0LL,
-                0LL,
-                0LL,
-                0LL,
-                v4,
-                a3[3]);
+        v14 = a3->QueryRoutine(0LL, 0LL, 0LL, 0LL, v4, a3->EntryContext);
         goto LABEL_23;
       }
     }
@@ -292,7 +286,7 @@ LABEL_23:
       if ( v14 >= 0 )
       {
         v33 = v35[0];
-        v14 = RtlpCallQueryRegistryRoutine(KeyHandle, (__int64)a3, v13, (int *)&v33, a4, ResultLengtha, v44);
+        v14 = RtlpCallQueryRegistryRoutine(KeyHandle, (__int64)a3, v13, (int *)&v33, a4, ResultLengtha, v43);
         LODWORD(v42) = v14;
       }
       if ( v14 == -1073741789 )
@@ -326,7 +320,7 @@ LABEL_60:
           goto LABEL_31;
         }
         v25 = 0;
-        if ( (*v16 & 0x40) != 0 )
+        if ( (*p_Flags & 0x40) != 0 )
         {
           ValueName.Buffer = v13 + 10;
           ValueName.Length = v13[8];
@@ -338,7 +332,7 @@ LABEL_60:
         }
       }
     }
-    if ( i || (v14 = -1073741772, (*v16 & 4) == 0) )
+    if ( i || (v14 = -1073741772, (*p_Flags & 4) == 0) )
     {
       v14 = 0;
     }

@@ -7,7 +7,7 @@
  *     RtlGetProcessorSignature
  */
 
-signed __int64 *__fastcall RtlInitFunctionOverrideCapabilities(signed __int64 *a1)
+signed __int64 *__fastcall RtlInitFunctionOverrideCapabilities(struct _MDL *a1)
 {
   unsigned __int64 v2; // r9
   __int64 *v4; // r10
@@ -16,7 +16,7 @@ signed __int64 *__fastcall RtlInitFunctionOverrideCapabilities(signed __int64 *a
   __int64 v12; // r11
   unsigned int v17; // esi
   __int128 v18; // xmm0
-  unsigned __int64 v19; // rbx
+  ULONG *p_ByteCount; // rbx
   unsigned int v20; // ecx
   unsigned __int64 v21; // rdx
   bool v22; // cf
@@ -88,7 +88,7 @@ signed __int64 *__fastcall RtlInitFunctionOverrideCapabilities(signed __int64 *a
       if ( (v29 & 2) != 0 )
       {
         _bittestandset64(
-          (signed __int64 *)((unsigned __int64)(a1 + 5) & -(__int64)(HIDWORD(v29) < 0x140)),
+          (signed __int64 *)((unsigned __int64)&a1->ByteCount & -(__int64)(HIDWORD(v29) < 0x140)),
           HIDWORD(v29));
       }
     }
@@ -113,38 +113,38 @@ signed __int64 *__fastcall RtlInitFunctionOverrideCapabilities(signed __int64 *a
       goto LABEL_8;
     }
 LABEL_24:
-    v19 = (unsigned __int64)(a1 + 5);
+    p_ByteCount = &a1->ByteCount;
     goto LABEL_9;
   }
 LABEL_8:
-  _bittestandset64(a1, v2);
-  v19 = (unsigned __int64)(a1 + 5);
-  _bittestandset64(a1 + 5, v2);
-  *a1 |= 0x80uLL;
-  a1[5] |= 0x80uLL;
+  _bittestandset64((signed __int64 *)a1, v2);
+  p_ByteCount = &a1->ByteCount;
+  _bittestandset64((signed __int64 *)&a1->ByteCount, v2);
+  a1->Next = (struct _MDL *)((unsigned __int64)a1->Next | 0x80);
+  *(_QWORD *)&a1->ByteCount |= 0x80uLL;
 LABEL_9:
   v20 = v36 + 11;
   v21 = v20;
   _bittestandset64((signed __int64 *)((unsigned __int64)a1 & -(__int64)(v20 < 0x140)), v20);
   v22 = v20 < 0x140;
   v23 = v37 + 27;
-  _bittestandset64((signed __int64 *)(v19 & -(__int64)v22), v21);
+  _bittestandset64((signed __int64 *)((unsigned __int64)p_ByteCount & -(__int64)v22), v21);
   v24 = v23;
   _bittestandset64((signed __int64 *)((unsigned __int64)a1 & -(__int64)(v23 < 0x140)), v23);
   v22 = v23 < 0x140;
   v25 = v38 + 43;
-  _bittestandset64((signed __int64 *)(v19 & -(__int64)v22), v24);
+  _bittestandset64((signed __int64 *)((unsigned __int64)p_ByteCount & -(__int64)v22), v24);
   v26 = v25;
   _bittestandset64((signed __int64 *)((unsigned __int64)a1 & -(__int64)(v25 < 0x140)), v25);
   v22 = v25 < 0x140;
   v27 = v39 + 59;
-  _bittestandset64((signed __int64 *)(v19 & -(__int64)v22), v26);
+  _bittestandset64((signed __int64 *)((unsigned __int64)p_ByteCount & -(__int64)v22), v26);
   _bittestandset64((signed __int64 *)((unsigned __int64)a1 & -(__int64)(v27 < 0x140)), v27);
-  result = (signed __int64 *)(v19 & -(__int64)(v27 < 0x140));
+  result = (signed __int64 *)((unsigned __int64)p_ByteCount & -(__int64)(v27 < 0x140));
   _bittestandset64(result, v27);
-  a1[4] |= 0x800000000000000uLL;
-  *(_QWORD *)(v19 + 32) |= 0x800000000000000uLL;
-  *a1 |= 0x20uLL;
-  *(_QWORD *)v19 |= 0x40uLL;
+  a1->StartVa = (PVOID)((unsigned __int64)a1->StartVa | 0x800000000000000LL);
+  *((_QWORD *)p_ByteCount + 4) |= 0x800000000000000uLL;
+  a1->Next = (struct _MDL *)((unsigned __int64)a1->Next | 0x20);
+  *(_QWORD *)p_ByteCount |= 0x40uLL;
   return result;
 }

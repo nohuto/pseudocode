@@ -29,7 +29,7 @@ void __fastcall CACBackgroundJobInitData::~CACBackgroundJobInitData(CACBackgroun
     CloseHandle(v4);
   }
   ILFree(*((LPITEMIDLIST *)this + 1));
-  SafeRelease<IViewSettings>((__int64 *)this + 3);
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
-  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 3);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
+  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)((char *)this + 72));
 }

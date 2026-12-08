@@ -27,7 +27,7 @@
 __int64 __fastcall MiFillPerSessionProtos(
         __int64 *a1,
         __int64 a2,
-        __int64 *a3,
+        struct _MDL *a3,
         unsigned int a4,
         unsigned int a5,
         unsigned int a6,
@@ -37,7 +37,7 @@ __int64 __fastcall MiFillPerSessionProtos(
 {
   __int64 v9; // r15
   unsigned int v11; // r14d
-  __int64 v12; // r11
+  __int64 *v12; // r11
   __int64 v14; // r8
   _QWORD *v15; // r13
   __int64 DriverPage; // rsi
@@ -53,14 +53,14 @@ __int64 __fastcall MiFillPerSessionProtos(
   unsigned int v26; // [rsp+44h] [rbp-54h]
   unsigned __int64 v27; // [rsp+48h] [rbp-50h]
   __int64 ControlAreaPartition; // [rsp+50h] [rbp-48h]
-  __int128 v29; // [rsp+58h] [rbp-40h] BYREF
+  LIST_ENTRY v29; // [rsp+58h] [rbp-40h] BYREF
   __int64 v31; // [rsp+A8h] [rbp+10h]
 
   v25 = 0;
   v9 = 0LL;
   v26 = 0;
   v11 = a4;
-  v12 = (__int64)a1;
+  v12 = a1;
   v29 = 0LL;
   if ( !a8 )
   {
@@ -73,9 +73,9 @@ __int64 __fastcall MiFillPerSessionProtos(
         return 3221225626LL;
       }
     }
-    MiInitializePageColorBase(0LL, 0, (__int64)&v29);
+    MiInitializePageColorBase(0LL, 0, &v29);
   }
-  ControlAreaPartition = MiGetControlAreaPartition(v12);
+  ControlAreaPartition = MiGetControlAreaPartition((__int64)v12);
   v15 = (_QWORD *)ControlAreaPartition;
   if ( v11 )
   {
@@ -105,15 +105,15 @@ __int64 __fastcall MiFillPerSessionProtos(
         break;
       }
       v20 = a9;
-      v21 = KeCopyPrivilegedPage(DriverPage, a9, *a3, a8, 0LL, 0);
+      v21 = KeCopyPrivilegedPage(DriverPage, a9, (__int64)a3->Next, a8, 0LL, 0);
       if ( v21 < 0 )
       {
-        KeBugCheckEx(0x1Au, 0x5150AuLL, *a3, DriverPage, v21);
+        KeBugCheckEx(0x1Au, 0x5150AuLL, (ULONG_PTR)a3->Next, DriverPage, v21);
       }
       MiMarkPfnVerified(48 * DriverPage - 0x220000000000LL, 0);
 LABEL_29:
       ++a6;
-      ++a3;
+      a3 = (struct _MDL *)((char *)a3 + 8);
       --v11;
       if ( a8 )
       {
@@ -126,7 +126,7 @@ LABEL_29:
       }
       v15 = (_QWORD *)ControlAreaPartition;
     }
-    MiCopyPage(DriverPage, *a3, 72);
+    MiCopyPage(DriverPage, (ULONG_PTR)a3->Next, 72);
     if ( !a7 )
     {
 LABEL_28:
@@ -167,7 +167,7 @@ LABEL_26:
 LABEL_34:
   if ( v9 )
   {
-    MiReleasePtes(&qword_140C69A00, v9, v26);
+    MiReleasePtes((__int64)&qword_140C69A00, v9, v26);
   }
   return 0LL;
 }

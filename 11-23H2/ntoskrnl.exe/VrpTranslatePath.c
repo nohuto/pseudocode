@@ -45,17 +45,17 @@ __int64 __fastcall VrpTranslatePath(
   unsigned __int64 v18; // rdi
   __int64 v19; // rcx
   wchar_t *Buffer; // r14
-  unsigned __int16 v21; // r15
+  __int64 v21; // r15
   NTSTATUS v22; // edi
   UNICODE_STRING v23; // xmm6
   int v24; // ecx
   int v25; // r13d
   int v26; // ecx
   int v27; // eax
-  char *v28; // rdi
+  void *v28; // rdi
   char v29; // dl
   int v30; // r8d
-  PVOID v31; // rax
+  void *v31; // rax
   __int64 v32; // r15
   wchar_t *v33; // r12
   unsigned __int16 Length; // di
@@ -116,17 +116,17 @@ __int64 __fastcall VrpTranslatePath(
     {
       do
       {
-        VrpGetNextToken(&v42.Length, (__int64 *)&v41, (__int64)&Source_8);
+        VrpGetNextToken(&v42.Length, (__int64 *)&v41, &Source_8);
         --v18;
       }
       while ( v18 );
       v19 = v41;
     }
     Buffer = v42.Buffer;
-    v21 = v42.Length - 2 * v19;
+    v21 = (unsigned __int16)(v42.Length - 2 * v19);
     Source_8.Buffer = &v42.Buffer[v19];
-    Source_8.Length = v21;
-    Source_8.MaximumLength = v21;
+    Source_8.Length = v42.Length - 2 * v19;
+    Source_8.MaximumLength = Source_8.Length;
     v49 = v17 + 12;
     v22 = VrpBuildKeyPath((PCUNICODE_STRING)(v17 + 12), &Source_8, &DestinationString);
     if ( v22 < 0 )
@@ -150,8 +150,8 @@ __int64 __fastcall VrpTranslatePath(
     }
     v26 = v17[32];
     v27 = v25 | 0x20000000;
-    v28 = (char *)*((_QWORD *)v17 + 2);
-    if ( v21 )
+    v28 = (void *)*((_QWORD *)v17 + 2);
+    if ( (_WORD)v21 )
     {
       v27 = v25;
     }
@@ -219,7 +219,7 @@ LABEL_25:
               {
                 do
                 {
-                  VrpGetNextToken(&v42.Length, (__int64 *)&v41, (__int64)&Source_8);
+                  VrpGetNextToken(&v42.Length, (__int64 *)&v41, &Source_8);
                   ++v36;
                 }
                 while ( (int)v36 < v53 );
@@ -260,7 +260,7 @@ LABEL_38:
     {
       ObfDereferenceObjectWithTag(v10, 'geRV');
     }
-    v10 = v28;
+    v10 = (char *)v28;
   }
   v22 = STATUS_OBJECT_NAME_NOT_FOUND;
 LABEL_39:

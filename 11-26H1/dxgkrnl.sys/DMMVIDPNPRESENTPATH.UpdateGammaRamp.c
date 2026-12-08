@@ -28,8 +28,8 @@ __int64 __fastcall DMMVIDPNPRESENTPATH::UpdateGammaRamp(DMMVIDPNPRESENTPATH *thi
   int v7; // edi
   DXGGLOBAL *Global; // rax
   const void **DefaultColorSpaceTransform; // r14
-  ReferenceCounted *v11; // rax
-  ReferenceCounted *v12; // rbx
+  _WORD *v11; // rax
+  _WORD *v12; // rbx
   int v13; // eax
   int v14; // ebx
   __int64 v15; // rcx
@@ -79,22 +79,25 @@ __int64 __fastcall DMMVIDPNPRESENTPATH::UpdateGammaRamp(DMMVIDPNPRESENTPATH *thi
     && (Global = DXGGLOBAL::GetGlobal(),
         (DefaultColorSpaceTransform = (const void **)DXGGLOBAL::GetDefaultColorSpaceTransform(Global)) != 0LL) )
   {
-    v11 = (ReferenceCounted *)operator new(0x30uLL, 0x4B677844u, POOL_FLAG_PAGED);
+    v11 = operator new(0x30uLL, 0x4B677844u, POOL_FLAG_PAGED);
     v12 = v11;
     if ( v11 )
     {
-      *((_WORD *)v11 + 20) = 0;
+      v11[20] = 0;
       *((_DWORD *)v11 + 4) = 1;
       *(_QWORD *)v11 = &rc_buffer<DispBroker::AlpcRequest<7>>::`vftable';
       *((_DWORD *)v11 + 2) = 1;
       *(_QWORD *)v11 = &DXGK_GAMMA_RAMP::`vftable';
       *((_QWORD *)v11 + 3) = 0LL;
       *((_QWORD *)v11 + 4) = 0LL;
-      v13 = DXGK_GAMMA_RAMP::Initialize(v11, D3DDDI_GAMMARAMP_MATRIX_3x4, 0LL);
+      v13 = DXGK_GAMMA_RAMP::Initialize((DXGK_GAMMA_RAMP *)v11, D3DDDI_GAMMARAMP_MATRIX_3x4, 0LL);
       v7 = v13;
       if ( v13 >= 0 )
       {
-        v16 = ColorSpaceTransformCombine(DefaultColorSpaceTransform + 2, (int *)(v2 + 16), (__int64)v12 + 16);
+        v16 = ColorSpaceTransformCombine(
+                DefaultColorSpaceTransform + 2,
+                (struct _D3DKMDT_GAMMA_RAMP *)(v2 + 16),
+                (struct _D3DKMDT_GAMMA_RAMP *)(v12 + 8));
         v7 = v16;
         if ( v16 < 0 )
         {
@@ -129,7 +132,7 @@ __int64 __fastcall DMMVIDPNPRESENTPATH::UpdateGammaRamp(DMMVIDPNPRESENTPATH *thi
     DMMVIDPNPRESENTPATH::SetGammaRamp(this, (const struct DXGK_GAMMA_RAMP *)DefaultColorSpaceTransform);
     if ( v12 )
     {
-      ReferenceCounted::Release(v12);
+      ReferenceCounted::Release((ReferenceCounted *)v12);
     }
   }
   else

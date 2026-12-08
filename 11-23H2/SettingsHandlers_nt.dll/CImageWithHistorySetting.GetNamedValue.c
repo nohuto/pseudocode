@@ -29,17 +29,17 @@ __int64 __fastcall CImageWithHistorySetting::GetNamedValue(
     return Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
              *((_QWORD *)this + 27),
              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-             a3);
+             (struct IInspectable *)a3);
   }
   v5 = *(__int64 (__fastcall **)(CImageWithHistorySetting *, char *))(*(_QWORD *)this + 264LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 27);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)this + 27);
   result = v5(this, (char *)this + 216);
   if ( (int)result >= 0 )
   {
     return Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
              *((_QWORD *)this + 27),
              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-             a3);
+             (struct IInspectable *)a3);
   }
   return result;
 }

@@ -9,14 +9,14 @@
  *     EtwTraceKernelEvent
  */
 
-void __fastcall EtwTraceJobSetQuery(__int64 a1, int a2, __int64 a3, int *a4, char a5, unsigned __int16 a6)
+void __fastcall EtwTraceJobSetQuery(PEJOB a1, int a2, __int64 a3, int *a4, char a5, unsigned __int16 a6)
 {
-  __int128 v7; // xmm0
-  __int16 v8; // r9
+  _GUID ContainerId; // xmm0
+  unsigned __int16 v8; // r9
   unsigned int v9; // r10d
   __int64 v10; // r9
   __int64 v11; // r11
-  char **v12; // rbx
+  __int64 *v12; // rbx
   __int64 *v13; // rdi
   char *v14; // rsi
   __int64 *v15; // r14
@@ -36,7 +36,7 @@ void __fastcall EtwTraceJobSetQuery(__int64 a1, int a2, __int64 a3, int *a4, cha
   char *v29; // [rsp+38h] [rbp-C8h] BYREF
   char *v30; // [rsp+40h] [rbp-C0h] BYREF
   _QWORD v31[2]; // [rsp+50h] [rbp-B0h] BYREF
-  char *v32; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v32; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v33; // [rsp+68h] [rbp-98h] BYREF
   __int64 v34; // [rsp+70h] [rbp-90h] BYREF
   __int64 v35; // [rsp+78h] [rbp-88h] BYREF
@@ -93,23 +93,23 @@ void __fastcall EtwTraceJobSetQuery(__int64 a1, int a2, __int64 a3, int *a4, cha
   __int64 *v86; // [rsp+240h] [rbp+140h]
   __int64 *v87; // [rsp+248h] [rbp+148h]
   _DWORD *v88; // [rsp+250h] [rbp+150h]
-  __int128 v89; // [rsp+258h] [rbp+158h] BYREF
-  int v90; // [rsp+268h] [rbp+168h]
+  _GUID v89; // [rsp+258h] [rbp+158h] BYREF
+  unsigned int JobId; // [rsp+268h] [rbp+168h]
   int v91; // [rsp+26Ch] [rbp+16Ch]
 
   v28 = 0;
   v30 = 0LL;
   v29 = 0LL;
-  v89 = 0uLL;
+  v89 = (_GUID)0LL;
   if ( a1 )
   {
-    v7 = *(_OWORD *)(a1 + 1472);
-    v90 = *(_DWORD *)(a1 + 1468);
-    v89 = v7;
+    ContainerId = a1->ContainerId;
+    JobId = a1->JobId;
+    v89 = ContainerId;
   }
   else
   {
-    v90 = 0;
+    JobId = 0;
   }
   v8 = a6;
   v91 = a2;
@@ -120,7 +120,7 @@ void __fastcall EtwTraceJobSetQuery(__int64 a1, int a2, __int64 a3, int *a4, cha
     switch ( a2 )
     {
       case 15:
-        v32 = (char *)a3;
+        v32 = a3;
         v34 = a3 + 4;
         v9 = 3;
         v33 = 4LL;
@@ -171,7 +171,7 @@ LABEL_7:
         v19 = (char *)&v55 + 4;
         break;
       case 32:
-        v32 = (char *)a3;
+        v32 = a3;
         v62 = &v43;
         v10 = a3 + 8;
         v33 = 4LL;
@@ -179,7 +179,7 @@ LABEL_7:
         v11 = a3 + 16;
         v34 = a3 + 8;
         v64 = &v44;
-        v12 = (char **)&v38;
+        v12 = &v38;
         v35 = 8LL;
         v65 = &v45;
         v13 = &v39;
@@ -221,7 +221,7 @@ LABEL_7:
         return;
     }
     v88 = v19;
-    *v12 = (char *)(a3 + 40);
+    *v12 = a3 + 40;
     v20 = v62;
     *(_DWORD *)v13 = 4;
     *(_DWORD *)v14 = 0;
@@ -276,7 +276,7 @@ LABEL_7:
     {
       return;
     }
-    v32 = (char *)a3;
+    v32 = a3;
     v34 = a3 + 4;
     v9 = 19;
     v33 = 4LL;
@@ -320,7 +320,7 @@ LABEL_7:
   if ( (unsigned int)a6 - 1831 <= 1 )
   {
     v33 = 4LL;
-    v32 = &a5;
+    v32 = (__int64)&a5;
     v9 = 2;
     goto LABEL_7;
   }

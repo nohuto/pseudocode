@@ -51,13 +51,13 @@ __int64 __fastcall PciStartHotPlugController(__int64 a1)
   __int64 v36; // [rsp+38h] [rbp-79h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-71h] BYREF
   _EVENT_DATA_DESCRIPTOR v38[2]; // [rsp+58h] [rbp-59h] BYREF
-  _BYTE v39[16]; // [rsp+78h] [rbp-39h] BYREF
-  _BYTE v40[16]; // [rsp+88h] [rbp-29h] BYREF
-  _BYTE v41[16]; // [rsp+98h] [rbp-19h] BYREF
-  _BYTE v42[16]; // [rsp+A8h] [rbp-9h] BYREF
-  _BYTE v43[16]; // [rsp+B8h] [rbp+7h] BYREF
-  _BYTE v44[16]; // [rsp+C8h] [rbp+17h] BYREF
-  _BYTE v45[16]; // [rsp+D8h] [rbp+27h] BYREF
+  _EVENT_DATA_DESCRIPTOR v39; // [rsp+78h] [rbp-39h] BYREF
+  _EVENT_DATA_DESCRIPTOR v40; // [rsp+88h] [rbp-29h] BYREF
+  _EVENT_DATA_DESCRIPTOR v41; // [rsp+98h] [rbp-19h] BYREF
+  _EVENT_DATA_DESCRIPTOR v42; // [rsp+A8h] [rbp-9h] BYREF
+  _EVENT_DATA_DESCRIPTOR v43; // [rsp+B8h] [rbp+7h] BYREF
+  _EVENT_DATA_DESCRIPTOR v44; // [rsp+C8h] [rbp+17h] BYREF
+  _EVENT_DATA_DESCRIPTOR v45; // [rsp+D8h] [rbp+27h] BYREF
 
   v36 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -73,43 +73,43 @@ __int64 __fastcall PciStartHotPlugController(__int64 a1)
       {
         v7 = v6;
       }
-      tlgCreate1Sz_char((__int64)v39, v7);
+      tlgCreate1Sz_char(&v39, v7);
       v10 = v9;
       if ( !*(_BYTE *)(v4 + a1 + 456) )
       {
         v10 = v8;
       }
-      tlgCreate1Sz_char((__int64)v40, v10);
+      tlgCreate1Sz_char(&v40, v10);
       v13 = v12;
       if ( !*(_BYTE *)(v4 + a1 + 457) )
       {
         v13 = v11;
       }
-      tlgCreate1Sz_char((__int64)v41, v13);
+      tlgCreate1Sz_char(&v41, v13);
       v16 = v15;
       if ( !*(_BYTE *)(v4 + a1 + 458) )
       {
         v16 = v14;
       }
-      tlgCreate1Sz_char((__int64)v42, v16);
+      tlgCreate1Sz_char(&v42, v16);
       v19 = v18;
       if ( !*(_BYTE *)(v4 + a1 + 459) )
       {
         v19 = v17;
       }
-      tlgCreate1Sz_char((__int64)v43, v19);
+      tlgCreate1Sz_char(&v43, v19);
       v22 = v21;
       if ( !*(_BYTE *)(v4 + a1 + 460) )
       {
         v22 = v20;
       }
-      tlgCreate1Sz_char((__int64)v44, v22);
+      tlgCreate1Sz_char(&v44, v22);
       v25 = v24;
       if ( !*(_BYTE *)(v4 + a1 + 461) )
       {
         v25 = v23;
       }
-      tlgCreate1Sz_char((__int64)v45, v25);
+      tlgCreate1Sz_char(&v45, v25);
       tlgWriteTransfer_EtwWriteTransfer((__int64)v38, (unsigned __int8 *)dword_14004F5EA, v26, v27, 9u, v38);
     }
     v28 = *(_DWORD *)(v4 + a1 + 256);

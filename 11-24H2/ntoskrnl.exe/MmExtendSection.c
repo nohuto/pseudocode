@@ -44,22 +44,18 @@ __int64 __fastcall MmExtendSection(__int64 a1, LARGE_INTEGER *a2, int a3)
   __int64 *v19; // rax
   __int64 *v20; // rsi
   LARGE_INTEGER *v21; // rcx
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  __int64 v25; // r9
-  bool v26; // zf
-  PFILE_OBJECT v27; // r14
-  int v28; // eax
-  unsigned __int64 v29; // rax
-  _OWORD v30[2]; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v31; // [rsp+50h] [rbp-10h]
+  bool v22; // zf
+  PFILE_OBJECT v23; // r14
+  int v24; // eax
+  unsigned __int64 v25; // rax
+  _OWORD v26[2]; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v27; // [rsp+50h] [rbp-10h]
   LARGE_INTEGER FileSize; // [rsp+A0h] [rbp+40h] BYREF
   PFILE_OBJECT FileObject; // [rsp+B8h] [rbp+58h] BYREF
 
   FileSize.QuadPart = 0LL;
-  memset(v30, 0, sizeof(v30));
-  v31 = 0LL;
+  memset(v26, 0, sizeof(v26));
+  v27 = 0LL;
   v6 = MiSectionControlArea(a1);
   v7 = v6;
   if ( (*(_DWORD *)(v6 + 56) & 0x420) != 0 || !*(_QWORD *)(v6 + 64) )
@@ -70,16 +66,16 @@ __int64 __fastcall MmExtendSection(__int64 a1, LARGE_INTEGER *a2, int a3)
   {
     v8 = *(_QWORD *)v6;
     v9 = a2->QuadPart + 4095;
-    DWORD2(v30[0]) = 16;
+    DWORD2(v26[0]) = 16;
     v10 = v9 >> 12;
-    MiLockControlAreaSectionExtend(v6, (__int64)v30);
+    MiLockControlAreaSectionExtend(v6, (__int64)v26);
     if ( (*(_DWORD *)(v7 + 56) & 0x8000) == 0 )
     {
-      v29 = *(_QWORD *)(a1 + 48);
-      if ( a2->QuadPart <= v29 )
+      v25 = *(_QWORD *)(a1 + 48);
+      if ( a2->QuadPart <= v25 )
       {
-        a2->QuadPart = v29;
-        MiUnlockControlAreaSectionExtend(v7, (__int64)v30);
+        a2->QuadPart = v25;
+        MiUnlockControlAreaSectionExtend(v7, (__int64)v26);
         return 0LL;
       }
     }
@@ -87,15 +83,15 @@ __int64 __fastcall MmExtendSection(__int64 a1, LARGE_INTEGER *a2, int a3)
     {
       goto LABEL_6;
     }
-    MiUnlockControlAreaSectionExtend(v7, (__int64)v30);
+    MiUnlockControlAreaSectionExtend(v7, (__int64)v26);
     FileObject = (PFILE_OBJECT)MiReferenceControlAreaFile(v7);
-    DWORD2(v30[0]) = 32;
+    DWORD2(v26[0]) = 32;
     v17 = FileObject;
-    MiLockControlAreaSectionExtend(v7, (__int64)v30);
+    MiLockControlAreaSectionExtend(v7, (__int64)v26);
     v11 = FsRtlGetFileSize(v17, &FileSize);
     if ( v11 < 0 )
     {
-      v27 = FileObject;
+      v23 = FileObject;
     }
     else
     {
@@ -126,17 +122,17 @@ LABEL_19:
             ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2CD90);
           }
           KeAbPostRelease((ULONG_PTR)&qword_140E2CD90);
-          v26 = CurrentThread->SpecialApcDisable++ == -1;
-          if ( v26
+          v22 = CurrentThread->SpecialApcDisable++ == -1;
+          if ( v22
             && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
           {
-            KiCheckForKernelApcDelivery(v23, v22, v24, v25);
+            KiCheckForKernelApcDelivery();
           }
         }
-        MiUnlockControlAreaSectionExtend(v7, (__int64)v30);
+        MiUnlockControlAreaSectionExtend(v7, (__int64)v26);
         MiDereferenceControlAreaFile(v7, (unsigned __int64)FileObject);
-        DWORD2(v30[0]) = 16;
-        MiLockControlAreaSectionExtend(v7, (__int64)v30);
+        DWORD2(v26[0]) = 16;
+        MiLockControlAreaSectionExtend(v7, (__int64)v26);
 LABEL_6:
         v11 = 0;
         FileObject = 0LL;
@@ -180,31 +176,31 @@ LABEL_6:
             *(LARGE_INTEGER *)(a1 + 48) = *a2;
           }
         }
-        MiUnlockControlAreaSectionExtend(v7, (__int64)v30);
+        MiUnlockControlAreaSectionExtend(v7, (__int64)v26);
         if ( FileObject )
         {
           return (unsigned int)MiUpdateActiveSubsection(FileObject);
         }
         return (unsigned int)v11;
       }
-      v27 = FileObject;
+      v23 = FileObject;
       if ( (*(_DWORD *)(a1 + 60) & 0x44) != 0 )
       {
         FileSize = *a2;
-        v28 = FsRtlSetFileSize(FileObject, (__int64 *)&FileSize);
-        if ( v28 >= 0 )
+        v24 = FsRtlSetFileSize(FileObject, (__int64 *)&FileSize);
+        if ( v24 >= 0 )
         {
           goto LABEL_19;
         }
-        v11 = v28;
+        v11 = v24;
       }
       else
       {
         v11 = STATUS_SECTION_NOT_EXTENDED;
       }
     }
-    MiUnlockControlAreaSectionExtend(v7, (__int64)v30);
-    MiDereferenceControlAreaFile(v7, (unsigned __int64)v27);
+    MiUnlockControlAreaSectionExtend(v7, (__int64)v26);
+    MiDereferenceControlAreaFile(v7, (unsigned __int64)v23);
     return (unsigned int)v11;
   }
   return 3221225536LL;

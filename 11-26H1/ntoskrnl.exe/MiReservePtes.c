@@ -74,7 +74,7 @@ __int64 __fastcall MiReservePtes(__int64 a1, unsigned int a2)
   __int64 v12; // r13
   unsigned __int64 v14; // rsi
   unsigned __int64 v15; // r8
-  unsigned __int64 *v16; // r13
+  _KTIMER *v16; // r13
   __int64 v17; // rcx
   unsigned __int64 ClearBits; // rax
   unsigned __int64 v19; // rdx
@@ -119,8 +119,8 @@ __int64 __fastcall MiReservePtes(__int64 a1, unsigned int a2)
   unsigned __int64 v58; // r10
   unsigned __int64 v59; // r9
   signed __int32 v60[8]; // [rsp+0h] [rbp-100h] BYREF
-  unsigned int v61; // [rsp+30h] [rbp-D0h] BYREF
-  unsigned __int64 v62; // [rsp+38h] [rbp-C8h]
+  _KSCHEDULING_GROUP_POLICY v61; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 v62; // [rsp+38h] [rbp-C8h]
   __int128 v63; // [rsp+40h] [rbp-C0h] BYREF
   struct _LIST_ENTRY **v64; // [rsp+50h] [rbp-B0h] BYREF
   BOOL v65; // [rsp+58h] [rbp-A8h]
@@ -173,7 +173,7 @@ LABEL_13:
     }
   }
   v14 = 0LL;
-  v61 = 0;
+  v61.Value = 0;
   while ( 1 )
   {
 LABEL_17:
@@ -183,7 +183,7 @@ LABEL_17:
       goto LABEL_142;
     }
     v14 = *(_QWORD *)(a1 + 72);
-    v16 = (unsigned __int64 *)a1;
+    v16 = (_KTIMER *)a1;
     if ( v14 )
     {
       v17 = *(_QWORD *)(a1 + 8);
@@ -193,7 +193,7 @@ LABEL_17:
       }
       else
       {
-        v16 = (unsigned __int64 *)&v63;
+        v16 = (_KTIMER *)&v63;
         *(_QWORD *)&v63 = *(_QWORD *)a1 - v14;
         *((_QWORD *)&v63 + 1) = v17 + 8 * (v14 >> 6);
         if ( v15 )
@@ -217,16 +217,16 @@ LABEL_142:
       {
         goto LABEL_5;
       }
-      if ( v61 != 6 )
+      if ( v61.Value != 6 )
       {
-        v61 = 6;
+        v61.Value = 6;
         MiEmptyPteBins(a1, BugCheckParameter4, 1);
         continue;
       }
       goto LABEL_13;
     }
     v20 = ClearBits & 0x1F;
-    v21 = (volatile signed __int32 *)(((ClearBits >> 3) + v16[1]) & 0xFFFFFFFFFFFFFFFCuLL);
+    v21 = (volatile signed __int32 *)(((unsigned __int64)v16->Header.WaitListHead.Flink + (ClearBits >> 3)) & 0xFFFFFFFFFFFFFFFCuLL);
     if ( v20 + v5 <= 0x20 )
     {
       break;
@@ -259,7 +259,7 @@ LABEL_25:
         if ( v5 != v22 )
         {
           v54 = v5 - v22;
-          v55 = (volatile signed __int32 *)(v16[1] + 4 * (v19 >> 5));
+          v55 = (volatile signed __int32 *)v16->Header.WaitListHead.Flink + (v19 >> 5);
           if ( v20 + v54 <= 0x20 )
           {
             goto LABEL_117;
@@ -302,7 +302,7 @@ LABEL_128:
       }
     }
     v54 = v5 - v22;
-    v55 = (volatile signed __int32 *)(v16[1] + 4 * (v19 >> 5));
+    v55 = (volatile signed __int32 *)v16->Header.WaitListHead.Flink + (v19 >> 5);
     if ( v20 + v54 > 0x20 )
     {
       if ( v20 )
@@ -349,7 +349,7 @@ LABEL_117:
   while ( v26 != v24 );
 LABEL_27:
   _InterlockedAdd64((volatile signed __int64 *)(a1 + 88), -(__int64)BugCheckParameter4);
-  if ( v16 == (unsigned __int64 *)&v63 )
+  if ( v16 == (_KTIMER *)&v63 )
   {
     v19 += v14;
   }
@@ -532,7 +532,7 @@ LABEL_93:
           {
             break;
           }
-          v61 = 0;
+          v61.Value = 0;
           _InterlockedOr(v60, 0);
           while ( _bittest(&KiTbFlushTimeStamp, 0) )
           {

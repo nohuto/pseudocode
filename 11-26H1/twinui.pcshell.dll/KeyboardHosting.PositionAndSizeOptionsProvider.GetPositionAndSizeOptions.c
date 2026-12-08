@@ -100,11 +100,11 @@ __int64 __fastcall KeyboardHosting::PositionAndSizeOptionsProvider::GetPositionA
   __m256i v82; // [rsp+138h] [rbp+20h]
   __int128 v83; // [rsp+158h] [rbp+40h] BYREF
   __int128 v84; // [rsp+168h] [rbp+50h]
-  float v85[4]; // [rsp+178h] [rbp+60h] BYREF
+  _QWORD v85[2]; // [rsp+178h] [rbp+60h] BYREF
   int v86[4]; // [rsp+188h] [rbp+70h] BYREF
   int v87; // [rsp+198h] [rbp+80h] BYREF
   int v88; // [rsp+19Ch] [rbp+84h] BYREF
-  float v89; // [rsp+1A0h] [rbp+88h] BYREF
+  int v89; // [rsp+1A0h] [rbp+88h] BYREF
   int v90; // [rsp+1A4h] [rbp+8Ch] BYREF
   int v91; // [rsp+1A8h] [rbp+90h] BYREF
   int v92; // [rsp+1ACh] [rbp+94h] BYREF
@@ -127,12 +127,12 @@ __int64 __fastcall KeyboardHosting::PositionAndSizeOptionsProvider::GetPositionA
       v75 = *((_DWORD *)a4 + 3);
       v87 = *((_DWORD *)a4 + 2);
       v88 = *((_DWORD *)a4 + 1);
-      v89 = *a4;
+      v89 = *(_DWORD *)a4;
       v90 = *((_DWORD *)a3 + 3);
       v91 = *((_DWORD *)a3 + 2);
       v92 = *((_DWORD *)a3 + 1);
       *(float *)&v93 = *a3;
-      v85[0] = a2[3];
+      *(float *)v85 = a2[3];
       *(float *)&v80 = a2[2];
       *(float *)&v74 = a2[1];
       *(float *)&v71 = *a2;
@@ -173,7 +173,7 @@ __int64 __fastcall KeyboardHosting::PositionAndSizeOptionsProvider::GetPositionA
     v97 = *(_OWORD *)(Snapshot + 48);
     v98 = *(__m128 *)(Snapshot + 64);
     v74 = (unsigned int)(int)_mm_shuffle_ps(v98, v98, 85).m128_f32[0];
-    *(_QWORD *)v85 = (unsigned int)(int)_mm_shuffle_ps(v98, v98, 170).m128_f32[0];
+    v85[0] = (unsigned int)(int)_mm_shuffle_ps(v98, v98, 170).m128_f32[0];
     v17 = *(float *)&v96.m256i_i32[3];
     v71 = *(_OWORD *)((char *)&v96.m256i_u64[1] + 4);
     v18 = (RTL_SRWLOCK *)(a1 + 16);
@@ -230,7 +230,7 @@ __int64 __fastcall KeyboardHosting::PositionAndSizeOptionsProvider::GetPositionA
     HIDWORD(v78) = 0;
     v76.m128i_i32[0] = 2;
     v77.m256i_i32[0] = v74;
-    *(float *)&v76.m128i_i32[3] = v85[0];
+    v76.m128i_i32[3] = v85[0];
     *(_OWORD *)((char *)v77.m256i_i64 + 4) = __PAIR64__(v19, HIDWORD(v80));
     v26 = a2[1] + a2[3];
     v27 = fminf(*a2 - v17, (float)(int)v74);
@@ -296,7 +296,7 @@ LABEL_8:
     *(_OWORD *)&v77.m256i_u64[2] = v36;
     v78 = v37;
     v77.m256i_i32[0] = v74;
-    *(float *)&v76.m128i_i32[3] = v85[0];
+    v76.m128i_i32[3] = v85[0];
     v77.m256i_i32[2] = (int)(float)(v29 * 0.5);
     v77.m256i_i32[1] = (int)v32;
     v77.m256i_i32[5] = v79;

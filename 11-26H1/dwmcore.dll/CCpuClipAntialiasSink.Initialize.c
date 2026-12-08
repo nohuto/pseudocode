@@ -149,7 +149,7 @@ __int64 __fastcall CCpuClipAntialiasSink::Initialize(
   }
   LODWORD(v54) = 0;
   v53[0] = 0;
-  CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)a5, (float *)&v54, (float *)v53, 0LL);
+  CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)a5, (struct D2D_VECTOR_2F *)&v54, (float *)v53, 0LL);
   v8 = CMILMatrix::Is2DAxisAlignedPreserving(a5);
   v9 = (__m128)(unsigned int)v54;
   v10 = (__m128)(unsigned int)v53[0];

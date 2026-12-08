@@ -29,9 +29,9 @@ _UNKNOWN **__fastcall CcForEachPartition(
   char v5; // di
   _QWORD *i; // rcx
   _UNKNOWN **result; // rax
-  _QWORD *v12; // rbp
+  _UNKNOWN **v12; // rbp
   KIRQL v13; // al
-  __int64 v14; // rcx
+  _QWORD *v14; // rcx
   unsigned __int64 v15; // rsi
   char v16; // al
   char v17; // si
@@ -59,13 +59,13 @@ _UNKNOWN **__fastcall CcForEachPartition(
     v15 = v13;
     if ( v14 )
     {
-      v4 = v12[1];
-      if ( *(_BYTE *)(v14 + 1294) >= 2u )
+      v4 = (__int64)v12[1];
+      if ( *((_BYTE *)v14 + 1294) >= 2u )
       {
         if ( a3 )
         {
-          _m_prefetchw((const void *)(v14 + 1296));
-          v18 = *(_QWORD *)(v14 + 1296);
+          _m_prefetchw(v14 + 162);
+          v18 = v14[162];
           for ( j = v18 + 1; j > 1; j = v18 + 1 )
           {
             v20 = v18;
@@ -84,7 +84,7 @@ _UNKNOWN **__fastcall CcForEachPartition(
       }
       else
       {
-        if ( _InterlockedIncrement64((volatile signed __int64 *)(v14 + 1296)) <= 1 )
+        if ( _InterlockedIncrement64(v14 + 162) <= 1 )
         {
           __fastfail(0xEu);
         }
@@ -108,7 +108,7 @@ LABEL_6:
         SchedulerAssist[5] &= v24;
         if ( v25 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

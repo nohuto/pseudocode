@@ -23,7 +23,7 @@ __int64 __fastcall PopPowerRequestSpecialRequestSet(__int64 a1, int a2, ULONG_PT
   v3 = 0;
   if ( a2 == 3 && *(_BYTE *)(a1 + 152) )
   {
-    v5 = ObpReferenceObjectByHandleWithTag(a3, 'rPoP', (__int64)&Object, 0LL, 0LL);
+    v5 = ObpReferenceObjectByHandleWithTag(a3, 0x2000, (__int64)PsProcessType, 1, 'rPoP', &Object, 0LL, 0LL);
     if ( v5 >= 0 )
     {
       v6 = Object;
@@ -40,7 +40,7 @@ __int64 __fastcall PopPowerRequestSpecialRequestSet(__int64 a1, int a2, ULONG_PT
         v5 = 0;
         *(_QWORD *)(a1 + 144) = v7;
       }
-      PopReleaseRwLock(&PopPowerRequestLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
       if ( v3 )
       {
         if ( v7 )

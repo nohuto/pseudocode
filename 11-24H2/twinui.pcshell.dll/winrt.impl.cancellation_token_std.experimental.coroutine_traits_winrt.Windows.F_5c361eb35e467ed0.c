@@ -30,7 +30,7 @@ void __fastcall winrt::impl::cancellation_token<std::experimental::coroutine_tra
   }
   else
   {
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v3[11], a2);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v3 + 11, (struct IUnknown *)a2);
     ReleaseSRWLockExclusive_0(v4);
   }
 }

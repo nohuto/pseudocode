@@ -45,9 +45,9 @@
  *     DxgkAcquireAdapterCoreSync
  */
 
-__int64 __fastcall DpiAcquireCoreSyncAccessSafe(__int64 a1, char a2)
+__int64 __fastcall DpiAcquireCoreSyncAccessSafe(PDEVICE_OBJECT a1, char a2)
 {
-  __int64 v2; // rsi
+  _QWORD *DeviceExtension; // rsi
   __int64 v4; // rax
   __int64 v5; // rbx
   char IsPowerRuntimeDStateTransition; // al
@@ -55,8 +55,8 @@ __int64 __fastcall DpiAcquireCoreSyncAccessSafe(__int64 a1, char a2)
   int v8; // r9d
   unsigned int v9; // edi
 
-  v2 = *(_QWORD *)(a1 + 64);
-  v4 = *(_QWORD *)(v2 + 32);
+  DeviceExtension = a1->DeviceExtension;
+  v4 = DeviceExtension[4];
   v5 = *(_QWORD *)(v4 + 64);
   if ( *(_BYTE *)(v5 + 482) )
   {
@@ -70,8 +70,10 @@ __int64 __fastcall DpiAcquireCoreSyncAccessSafe(__int64 a1, char a2)
     WdLogSingleEntry2(3LL, *(_QWORD *)(v5 + 24), -1073741810LL);
     WdLogGlobalForLineNumber = 147;
   }
-  else if ( *(_DWORD *)(v2 + 16) == 1953656900
-         && (*(_DWORD *)(v2 + 20) == 6 || *(_DWORD *)(v2 + 20) == 5 || *(_DWORD *)(v2 + 20) == 2) )
+  else if ( *((_DWORD *)DeviceExtension + 4) == 1953656900
+         && (*((_DWORD *)DeviceExtension + 5) == 6
+          || *((_DWORD *)DeviceExtension + 5) == 5
+          || *((_DWORD *)DeviceExtension + 5) == 2) )
   {
     IsPowerRuntimeDStateTransition = DpiIsPowerRuntimeDStateTransition(v5);
     if ( IsPowerRuntimeDStateTransition || v8 != 1 && *(_DWORD *)(v5 + 284) == 1 )
@@ -105,7 +107,7 @@ __int64 __fastcall DpiAcquireCoreSyncAccessSafe(__int64 a1, char a2)
   else
   {
     v9 = -1073741637;
-    WdLogSingleEntry2(2LL, *(_QWORD *)(v2 + 24), -1073741637LL);
+    WdLogSingleEntry2(2LL, DeviceExtension[3], -1073741637LL);
     WdLogGlobalForLineNumber = 209;
   }
   if ( *(_BYTE *)(v5 + 482) )

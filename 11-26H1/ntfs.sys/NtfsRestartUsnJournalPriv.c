@@ -34,7 +34,7 @@ __int64 __fastcall NtfsRestartUsnJournalPriv(__int64 a1, __int64 a2)
   v5 = 0;
   v6 = 0;
   *(_DWORD *)(a1 + 12) |= 1u;
-  v7 = NtfsAcquireExclusiveVcb(a1, a2, 0);
+  v7 = NtfsAcquireExclusiveVcb((GUID *)a1, a2, 0);
   if ( v7 )
   {
     SetFlagInterlocked((unsigned int *)(a2 + 24), 0x80000000);

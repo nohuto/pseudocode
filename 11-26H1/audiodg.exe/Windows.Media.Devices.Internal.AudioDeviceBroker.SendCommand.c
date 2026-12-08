@@ -44,7 +44,7 @@ LABEL_7:
     v7 = -2147467261;
     goto LABEL_8;
   }
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(&v13, *((_QWORD *)a2 + 12));
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(&v13, *((struct IAudioProcessingObject **)a2 + 12));
   if ( !v13 )
   {
     v8 = 1483LL;

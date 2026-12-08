@@ -31,7 +31,7 @@ __int64 __fastcall CApplicationManager::SetMonitorOverride(CApplicationManager *
   if ( a2 )
   {
     LODWORD(CApplicationManagerUtility::g_pIAMGlobals[5].Ptr) = 2;
-    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)&v4[6], (__int64)a2);
+    Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=(v4 + 6, (__int64)a2);
     v4 = CApplicationManagerUtility::g_pIAMGlobals;
   }
   else

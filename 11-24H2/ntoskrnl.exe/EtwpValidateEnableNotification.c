@@ -41,10 +41,10 @@ __int64 __fastcall EtwpValidateEnableNotification(
     {
       return 3221225506LL;
     }
-    v13 = PrivateLoggerNotificationGuid - *(_QWORD *)(a2 + 40);
-    if ( (_QWORD)PrivateLoggerNotificationGuid == *(_QWORD *)(a2 + 40) )
+    v13 = *(_QWORD *)&PrivateLoggerNotificationGuid.Data1 - *(_QWORD *)(a2 + 40);
+    if ( *(_QWORD *)&PrivateLoggerNotificationGuid.Data1 == *(_QWORD *)(a2 + 40) )
     {
-      v13 = *((_QWORD *)&PrivateLoggerNotificationGuid + 1) - *(_QWORD *)(a2 + 48);
+      v13 = *(_QWORD *)PrivateLoggerNotificationGuid.Data4 - *(_QWORD *)(a2 + 48);
     }
     if ( v13 )
     {

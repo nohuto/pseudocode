@@ -46,7 +46,7 @@ __int64 __fastcall DrvSetDisconnectedGraphicsDevice(__int64 a1)
   v2 = 0;
   v15 = 0;
   wcscpy(ValueName, L"\\Device\\Disc");
-  v3 = *(_QWORD **)(SGDGetSessionState(a1) + 24);
+  v3 = *(_QWORD **)(SGDGetSessionState() + 24);
   if ( v1 )
   {
     if ( v3[174] )

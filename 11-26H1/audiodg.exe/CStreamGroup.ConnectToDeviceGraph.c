@@ -27,7 +27,7 @@ __int64 __fastcall CStreamGroup::ConnectToDeviceGraph(
   const struct _tlgProvider_t *v12; // rax
   __int64 v13; // r8
   __int64 v14; // r9
-  __int64 v15; // [rsp+30h] [rbp-D0h] BYREF
+  struct IAudioProcessingObject *v15; // [rsp+30h] [rbp-D0h] BYREF
   __int64 (__fastcall ***v16)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-C8h] BYREF
   __int64 v17; // [rsp+40h] [rbp-C0h] BYREF
   LARGE_INTEGER PerformanceCount; // [rsp+50h] [rbp-B0h] BYREF
@@ -37,7 +37,7 @@ __int64 __fastcall CStreamGroup::ConnectToDeviceGraph(
   CPerfTracker::CPerfTracker(&PerformanceCount, v6, "SrvStreamGroup_ConnectToDeviceGraph", 0LL);
   EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 200));
   v15 = 0LL;
-  v7 = (**a2)(a2, &GUID_c3876f08_e8f4_47e9_b42f_3bc3418c0675, &v15);
+  v7 = (**a2)(a2, &GUID_c3876f08_e8f4_47e9_b42f_3bc3418c0675, (__int64 *)&v15);
   v8 = v7;
   if ( v7 < 0 )
   {
@@ -48,7 +48,7 @@ __int64 __fastcall CStreamGroup::ConnectToDeviceGraph(
       (const char *)(unsigned int)v7);
     if ( v15 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+      ((void (__fastcall *)(struct IAudioProcessingObject *))v15->lpVtbl->Release)(v15);
     }
 LABEL_4:
     if ( a1 != -200 )
@@ -67,7 +67,7 @@ LABEL_4:
       (const char *)0x887C002ELL);
     if ( v15 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+      ((void (__fastcall *)(struct IAudioProcessingObject *))v15->lpVtbl->Release)(v15);
     }
     goto LABEL_4;
   }
@@ -77,7 +77,10 @@ LABEL_4:
   }
   else
   {
-    v10 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)(a1 + 24) + 240LL))(a1 + 24, v15, a3);
+    v10 = (*(__int64 (__fastcall **)(__int64, struct IAudioProcessingObject *, _QWORD))(*(_QWORD *)(a1 + 24) + 240LL))(
+            a1 + 24,
+            v15,
+            a3);
     v8 = v10;
     if ( v10 < 0 )
     {
@@ -88,7 +91,7 @@ LABEL_4:
         (const char *)(unsigned int)v10);
       if ( v15 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+        ((void (__fastcall *)(struct IAudioProcessingObject *))v15->lpVtbl->Release)(v15);
       }
       goto LABEL_4;
     }
@@ -110,7 +113,7 @@ LABEL_4:
   }
   if ( v15 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+    ((void (__fastcall *)(struct IAudioProcessingObject *))v15->lpVtbl->Release)(v15);
   }
   if ( a1 != -200 )
   {

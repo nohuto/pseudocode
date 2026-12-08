@@ -169,7 +169,7 @@ LABEL_40:
         AwePageSize = v32;
       }
       v26 = v30;
-      v27 = MiLockAwePagesShared(v17, (__int64)CurrentThread);
+      v27 = MiLockAwePagesShared(v17, CurrentThread);
       if ( !v10
         || (v13 = MiReferenceIncomingPhysicalPages(
                     v17,
@@ -185,12 +185,12 @@ LABEL_40:
       }
       if ( v27 )
       {
-        MiUnlockAweVadsShared((__int64)CurrentThread, v27);
+        MiUnlockAweVadsShared(CurrentThread, v27);
       }
     }
     if ( v33 )
     {
-      MiUnlockAweVadsShared((__int64)CurrentThread, v33);
+      MiUnlockAweVadsShared(CurrentThread, v33);
     }
   }
   v28 = &v34;

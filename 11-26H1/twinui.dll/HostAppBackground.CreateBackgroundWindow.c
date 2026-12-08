@@ -25,7 +25,7 @@ __int64 __fastcall HostAppBackground::CreateBackgroundWindow(HWND *this)
   v12.cbSize = 80;
   memset_0(&v12.style, 0, 0x4CuLL);
   v12.lpfnWndProc = (WNDPROC)HostAppBackground::s_WndProc;
-  v12.hInstance = &_ImageBase;
+  v12.hInstance = (HINSTANCE)&_ImageBase;
   v12.hbrBackground = (HBRUSH)GetStockObject(4);
   v12.lpszClassName = L"UserOOBEWindowClass";
   if ( !RegisterClassExW(&v12) && GetLastError() != 1410 )

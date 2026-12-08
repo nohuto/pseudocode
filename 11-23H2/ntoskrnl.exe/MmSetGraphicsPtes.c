@@ -77,13 +77,13 @@ LABEL_38:
     if ( (v18 & 0x70) == 0x30 )
     {
       v14 = 1;
-      MiLockAweVadsExclusive((__int64)CurrentThread);
+      MiLockAweVadsExclusive(CurrentThread);
       AwePageSizeFromVa = MiGetAwePageSizeFromVa(BugCheckParameter2);
       if ( !AwePageSizeFromVa )
       {
         v19 = -1073741585;
 LABEL_34:
-        MiUnlockAweVadsExclusive((__int64)CurrentThread);
+        MiUnlockAweVadsExclusive(CurrentThread);
         goto LABEL_37;
       }
 LABEL_17:

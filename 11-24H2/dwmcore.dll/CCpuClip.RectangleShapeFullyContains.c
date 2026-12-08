@@ -14,7 +14,7 @@
 bool __fastcall CCpuClip::RectangleShapeFullyContains(__int64 *a1, __m128 *a2, __int64 a3)
 {
   __int64 v3; // rax
-  void (__fastcall *v6)(__int64 *, struct D2D_RECT_F *, _QWORD); // rax
+  __int64 (__fastcall *v6)(__int64, struct D2D_RECT_F *, __int64); // rax
   float v7; // xmm6_4
   float v8; // xmm7_4
   float v9; // xmm9_4
@@ -32,18 +32,18 @@ bool __fastcall CCpuClip::RectangleShapeFullyContains(__int64 *a1, __m128 *a2, _
 
   v3 = *a1;
   v20 = 0LL;
-  v6 = *(void (__fastcall **)(__int64 *, struct D2D_RECT_F *, _QWORD))(v3 + 48);
-  if ( (char *)v6 == (char *)CRectanglesShape::GetTightBounds )
+  v6 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(v3 + 48);
+  if ( v6 == CRectanglesShape::GetTightBounds )
   {
     CRectanglesShape::GetTightBounds((__int64)a1, &v20, 0LL);
   }
-  else if ( (char *)v6 == (char *)CRegionShape::GetTightBounds )
+  else if ( v6 == CRegionShape::GetTightBounds )
   {
-    CRegionShape::GetTightBounds((__int64)a1, (__int64)&v20, 0LL);
+    CRegionShape::GetTightBounds((__int64)a1, &v20, 0LL);
   }
   else
   {
-    v6(a1, &v20, 0LL);
+    v6((__int64)a1, &v20, 0LL);
   }
   if ( v20.right <= v20.left )
   {
@@ -103,7 +103,7 @@ bool __fastcall CCpuClip::RectangleShapeFullyContains(__int64 *a1, __m128 *a2, _
   }
   if ( (char)(4 * *(_BYTE *)(a3 + 64)) >> 6 == 1 )
   {
-    goto LABEL_27;
+    goto LABEL_26;
   }
   if ( (char)(4 * *(_BYTE *)(a3 + 64)) >> 6 >= 0 )
   {
@@ -116,7 +116,7 @@ bool __fastcall CCpuClip::RectangleShapeFullyContains(__int64 *a1, __m128 *a2, _
     }
     *(_BYTE *)(a3 + 64) &= ~0x20u;
     *(_BYTE *)(a3 + 64) |= 0x10u;
-LABEL_27:
+LABEL_26:
     if ( CMILMatrix::IsTranslateAndScaleIgnoreZ<1>(a3) )
     {
       v11.m128_f32[0] = (float)(*(float *)a3 * a2->m128_f32[0]) + *(float *)(a3 + 48);

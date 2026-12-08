@@ -27,7 +27,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundCycleSlideshow::Ge
         struct IInspectable **a2)
 {
   HSTRING v3; // rax
-  __int64 v4; // rbx
+  void *v4; // rbx
   int v5; // ebx
   unsigned __int64 v6; // r9
   __int64 v7; // rdx
@@ -36,7 +36,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundCycleSlideshow::Ge
   __int64 v10; // rsi
   HSTRING *v11; // r8
   int v12; // eax
-  __int64 v14; // [rsp+20h] [rbp-E0h] BYREF
+  RTL_SRWLOCK v14; // [rsp+20h] [rbp-E0h] BYREF
   HSTRING string; // [rsp+28h] [rbp-D8h] BYREF
   struct IInspectable *v16[2]; // [rsp+30h] [rbp-D0h] BYREF
   volatile signed __int32 *v17[40]; // [rsp+40h] [rbp-C0h] BYREF
@@ -48,21 +48,21 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundCycleSlideshow::Ge
   v17[0] = (volatile signed __int32 *)&PersonalizeSettingsTelemetry::BackgroundCycleSlideshowGetPossibleValues::`vftable';
   PersonalizeSettingsTelemetry::BackgroundCycleSlideshowGetPossibleValues::StartActivity((PersonalizeSettingsTelemetry::BackgroundCycleSlideshowGetPossibleValues *)v17);
   *a2 = 0LL;
-  v14 = 0LL;
+  v14.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v14);
-  v14 = 0LL;
+  v14.Ptr = 0LL;
   v3 = (HSTRING)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   string = v3;
   v4 = 0LL;
   if ( v3 )
   {
-    v4 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v3);
+    v4 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v3);
     string = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&string);
   if ( v4 )
   {
-    v14 = v4;
+    v14.Ptr = v4;
     v5 = 0;
   }
   else
@@ -85,7 +85,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundCycleSlideshow::Ge
         if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(string, v16) >= 0 )
         {
           Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-            v14,
+            (__int64)v14.Ptr,
             0,
             (__int64)v16[0],
             1);
@@ -102,9 +102,9 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundCycleSlideshow::Ge
     }
     while ( v10 );
     v12 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-            v14,
+            (__int64)v14.Ptr,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-            a2);
+            (struct IInspectable *)a2);
     v5 = v12;
     if ( v12 >= 0 )
     {

@@ -95,7 +95,7 @@ char __fastcall Ipv6pAdvertiseRoute(
             v26 = v30;
           }
           *(_DWORD *)(v32 + 4) = v29;
-          CopyPrefix(v32 + 8, (__int64)Address, v31, v26);
+          CopyPrefix((IN6_ADDR *)(v32 + 8), (IN6_ADDR *)Address, v31, v26);
         }
       }
     }

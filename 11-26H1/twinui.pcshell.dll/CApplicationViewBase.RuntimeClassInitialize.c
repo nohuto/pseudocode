@@ -16,7 +16,7 @@ __int64 __fastcall CApplicationViewBase::RuntimeClassInitialize(CApplicationView
   int v2; // eax
   unsigned int v3; // ebx
   __int128 v5; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v6; // [rsp+30h] [rbp-38h] BYREF
+  struct tagRECT v6; // [rsp+30h] [rbp-38h] BYREF
   LPVOID pv[5]; // [rsp+40h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 

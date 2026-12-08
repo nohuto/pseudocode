@@ -16,18 +16,18 @@ __int64 __fastcall SystemSettings::Personalization::CBackgroundSourceManager::_G
         struct IInspectable **a2)
 {
   int Folders; // ebx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v5; // [rsp+30h] [rbp+8h] BYREF
   __int64 v6; // [rsp+38h] [rbp+10h] BYREF
 
   *a2 = 0LL;
-  v5 = 0LL;
+  v5.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v5);
-  Folders = SystemSettings::Personalization::CBackgroundSingleton::GetFolders((__int64)&qword_180387B88, &v5);
+  Folders = SystemSettings::Personalization::CBackgroundSingleton::GetFolders((__int64)&qword_180387B88, (__int64 *)&v5);
   v6 = 0LL;
   if ( Folders >= 0 )
   {
     Folders = Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::As<Windows::Foundation::Collections::IVector<SystemSettings::DataModel::ISettingItem *>>(
-                &v5,
+                (__int64 *)&v5,
                 &v6);
     if ( Folders >= 0 )
     {

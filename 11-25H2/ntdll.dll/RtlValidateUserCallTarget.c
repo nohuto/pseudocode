@@ -18,7 +18,7 @@ void RtlValidateUserCallTarget(PVOID Address, PULONG Flags)
   int v7; // eax
 
   v3 = (char)Address;
-  v4 = CfgAddressToBitState((unsigned __int64)Address, (const signed __int64 *)qword_1801F0508);
+  v4 = CfgAddressToBitState((unsigned __int64)Address, (const signed __int64 *)LdrSystemDllInitBlock.CfgBitMap);
   v5 = 0;
   if ( !v4 )
   {

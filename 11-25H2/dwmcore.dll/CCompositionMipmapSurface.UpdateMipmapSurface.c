@@ -90,7 +90,16 @@ LABEL_13:
             v14 = *((_QWORD *)this + 12);
             v15 = *(_QWORD *)(*((_QWORD *)this + 21) + 128LL);
             v16 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v24 + 120LL))(v24);
-            CD3DDevice::CopySubresourceRegion((__int64)v22, v16, 0, (int *)(v7 + v14 + 8), v15, i, 0, 0, 0);
+            CD3DDevice::CopySubresourceRegion(
+              (__int64)v22,
+              v16,
+              0,
+              (_EVENT_DATA_DESCRIPTOR *)(v7 + v14 + 8),
+              v15,
+              i,
+              0,
+              0,
+              0);
             *(_BYTE *)(*((_QWORD *)this + 12) + v7 + 24) = 0;
             Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v24);
             Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v23);

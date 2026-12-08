@@ -6,10 +6,10 @@
  *     <none>
  */
 
-__int64 __fastcall ACPIEcGetResources(_DWORD *a1, _DWORD *a2, __int64 a3)
+__int64 __fastcall ACPIEcGetResources(_IO_SECURITY_CONTEXT *a1, _DWORD *a2, __int64 a3)
 {
   unsigned int v5; // r11d
-  _DWORD *i; // rdx
+  unsigned int *i; // rdx
   __int64 v7; // r9
   _DWORD *v8; // rax
   unsigned int j; // ecx
@@ -18,16 +18,16 @@ __int64 __fastcall ACPIEcGetResources(_DWORD *a1, _DWORD *a2, __int64 a3)
   {
     return 2147483674LL;
   }
-  if ( !*a1 )
+  if ( !LODWORD(a1->SecurityQos) )
   {
     return 3221225473LL;
   }
   v5 = 0;
-  for ( i = a1 + 5; v5 < a1[4]; i += 5 )
+  for ( i = &a1->FullCreateOptions; v5 < a1->DesiredAccess; i += 5 )
   {
     if ( *(_BYTE *)i == 1 )
     {
-      v7 = (unsigned int)i[1];
+      v7 = i[1];
       if ( v5 )
       {
         if ( v5 == 1 )

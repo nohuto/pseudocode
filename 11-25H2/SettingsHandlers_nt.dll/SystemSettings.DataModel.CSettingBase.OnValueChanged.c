@@ -479,7 +479,7 @@ void __fastcall SystemSettings::DataModel::CSettingBase::OnValueChanged(
   if ( v4->Ptr )
   {
     v14.Ptr = v4->Ptr;
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((__int64 *)&v14, v8);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef(&v14, v8);
     v7 = v9;
   }
   if ( v4 != (RTL_SRWLOCK *)-8LL )

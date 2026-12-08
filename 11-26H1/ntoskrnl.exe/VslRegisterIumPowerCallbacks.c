@@ -24,8 +24,18 @@ void VslRegisterIumPowerCallbacks()
         0,
         (__int64)VslpConnectedStandbyWnfCallback,
         0LL);
-      PoRegisterPowerSettingCallback(0LL, &GUID_LOW_POWER_EPOCH, VslpConnectedStandbyPoCallback, 0LL, 0LL);
-      PoRegisterPowerSettingCallback(0LL, &GUID_PDC_IDLE_RESILIENCY_ENGAGED, VslpConnectedStandbyPoCallback, 0LL, 0LL);
+      PoRegisterPowerSettingCallback(
+        0LL,
+        &GUID_LOW_POWER_EPOCH,
+        (PPOWER_SETTING_CALLBACK)VslpConnectedStandbyPoCallback,
+        0LL,
+        0LL);
+      PoRegisterPowerSettingCallback(
+        0LL,
+        &GUID_PDC_IDLE_RESILIENCY_ENGAGED,
+        (PPOWER_SETTING_CALLBACK)VslpConnectedStandbyPoCallback,
+        0LL,
+        0LL);
     }
   }
 }

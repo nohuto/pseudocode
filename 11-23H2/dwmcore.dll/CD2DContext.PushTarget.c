@@ -20,7 +20,7 @@
 
 __int64 __fastcall CD2DContext::PushTarget(__int64 this, struct ID2DContextOwner *a2, struct IDeviceTarget *a3)
 {
-  char *v3; // rsi
+  unsigned __int64 v3; // rsi
   int v4; // eax
   struct ID2D1PrivateDepthBuffer *v5; // r15
   __int64 v6; // r13
@@ -32,7 +32,7 @@ __int64 __fastcall CD2DContext::PushTarget(__int64 this, struct ID2DContextOwner
   signed __int32 v14; // eax
   __int64 v15; // rcx
   struct ID2D1PrivateCompositorRenderer **v16; // r14
-  _QWORD *v17; // rax
+  struct ID2DContextOwner **v17; // rax
   struct ID2D1Bitmap1 *v18; // rcx
   unsigned int v19; // eax
   struct ID2D1PrivateCompositorRenderer *v20; // r8
@@ -57,7 +57,7 @@ __int64 __fastcall CD2DContext::PushTarget(__int64 this, struct ID2DContextOwner
   struct ID2D1PrivateCompositorRenderer *v40; // [rsp+88h] [rbp+20h] BYREF
 
   v39 = 0LL;
-  v3 = (char *)(this + 328);
+  v3 = this + 328;
   v4 = *(_DWORD *)(this + 352);
   v5 = 0LL;
   v6 = 0LL;
@@ -116,7 +116,7 @@ LABEL_23:
       if ( v25 )
       {
         v40 = v25;
-        v27 = *((_DWORD *)v3 + 6);
+        v27 = *(_DWORD *)(v3 + 24);
         v28 = v27 + 1;
         if ( v27 + 1 < v27 )
         {
@@ -127,13 +127,13 @@ LABEL_23:
         else
         {
           v29 = 0;
-          if ( v28 <= *((_DWORD *)v3 + 5) )
+          if ( v28 <= *(_DWORD *)(v3 + 20) )
           {
             *(_QWORD *)(*(_QWORD *)v3 + 8LL * v27) = v26;
-            *((_DWORD *)v3 + 6) = v28;
+            *(_DWORD *)(v3 + 24) = v28;
             goto LABEL_28;
           }
-          v34 = DynArrayImpl<0>::AddMultipleAndSet((unsigned __int64)v3, 8u, 1, &v40);
+          v34 = DynArrayImpl<0>::AddMultipleAndSet(v3, 8u, 1, &v40);
           v29 = v34;
           v12 = v34;
           if ( v34 >= 0 )
@@ -164,14 +164,14 @@ LABEL_47:
     goto LABEL_17;
   }
   v16 = (struct ID2D1PrivateCompositorRenderer **)(v9 + 424);
-  v17 = *(_QWORD **)(v9 + 424);
-  if ( !v17 || (v18 = (struct ID2D1Bitmap1 *)v17[4], v39 != v18) || v5 != (struct ID2D1PrivateDepthBuffer *)v17[5] )
+  v17 = *(struct ID2DContextOwner ***)(v9 + 424);
+  if ( !v17 || (v18 = v17[4], v39 != v18) || v5 != v17[5] )
   {
     SAFE_DELETE<CD2DTarget>((CD2DTarget **)(v9 + 424));
     goto LABEL_23;
   }
   *v17 = a2;
-  v19 = *((_DWORD *)v3 + 6);
+  v19 = *(_DWORD *)(v3 + 24);
   v20 = *v16;
   v40 = *v16;
   v21 = v19 + 1;
@@ -184,16 +184,16 @@ LABEL_47:
   else
   {
     v22 = 0;
-    if ( v21 <= *((_DWORD *)v3 + 5) )
+    if ( v21 <= *(_DWORD *)(v3 + 20) )
     {
       *(_QWORD *)(*(_QWORD *)v3 + 8LL * v19) = v20;
-      *((_DWORD *)v3 + 6) = v21;
+      *(_DWORD *)(v3 + 24) = v21;
 LABEL_16:
       v12 = v22;
       *v16 = 0LL;
       goto LABEL_17;
     }
-    v32 = DynArrayImpl<0>::AddMultipleAndSet((unsigned __int64)v3, 8u, 1, &v40);
+    v32 = DynArrayImpl<0>::AddMultipleAndSet(v3, 8u, 1, &v40);
     v22 = v32;
     v12 = v32;
     if ( v32 >= 0 )

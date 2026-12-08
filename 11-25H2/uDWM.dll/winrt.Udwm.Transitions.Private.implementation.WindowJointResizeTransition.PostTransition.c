@@ -25,15 +25,15 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowJointRe
 {
   __int64 *v2; // rsi
   int i; // ebx
-  __int64 v4; // rax
+  IUnknownVtbl *lpVtbl; // rax
   _QWORD v5[2]; // [rsp+28h] [rbp-40h] BYREF
   _BYTE v6[8]; // [rsp+38h] [rbp-30h] BYREF
   int v7; // [rsp+40h] [rbp-28h]
   _BYTE v8[8]; // [rsp+48h] [rbp-20h] BYREF
   int v9; // [rsp+50h] [rbp-18h]
-  __int64 v10; // [rsp+90h] [rbp+28h] BYREF
+  struct IUnknown v10; // [rsp+90h] [rbp+28h] BYREF
   __int64 v11; // [rsp+98h] [rbp+30h] BYREF
-  __int64 v12; // [rsp+A0h] [rbp+38h] BYREF
+  struct IUnknown v12; // [rsp+A0h] [rbp+38h] BYREF
   __int64 v13; // [rsp+A8h] [rbp+40h] BYREF
 
   v2 = (__int64 *)((char *)this + 40);
@@ -41,7 +41,7 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowJointRe
   {
     *((_DWORD *)this + 44) = winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Udwm::Transitions::UserResizeVisual>::Size(v2);
     winrt::make_weak<winrt::Udwm::Transitions::ITransitionState>(
-      &v12,
+      (__int64 *)&v12,
       (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 4);
     winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IVector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Udwm::Transitions::UserResizeVisual>::begin(
       (__int64)v2,
@@ -57,13 +57,13 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowJointRe
       winrt::impl::root_implements<winrt::Udwm::Transitions::implementation::UserResizeVisual,winrt::Udwm::Transitions::UserResizeVisual,IUserResizeVisualNative>::get_weak<winrt::Udwm::Transitions::implementation::UserResizeVisual>(
         (__int64)this + 16,
         &v10);
-      v4 = v10;
-      v10 = 0LL;
-      v5[0] = v4;
-      v5[1] = v12;
-      if ( v12 )
+      lpVtbl = v10.lpVtbl;
+      v10.lpVtbl = 0LL;
+      v5[0] = lpVtbl;
+      v5[1] = v12.lpVtbl;
+      if ( v12.lpVtbl )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 8LL))(v12);
+        (*((void (__fastcall **)(IUnknownVtbl *))v12.lpVtbl->QueryInterface + 1))(v12.lpVtbl);
       }
       winrt::Udwm::Transitions::UnloadDelegate::UnloadDelegate__lambda_824c6eb626f18db003f69816ba8f789d___(
         &v11,
@@ -75,7 +75,7 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowJointRe
       {
         winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v11);
       }
-      if ( v10 )
+      if ( v10.lpVtbl )
       {
         winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v10);
       }
@@ -83,7 +83,7 @@ void __fastcall winrt::Udwm::Transitions::Private::implementation::WindowJointRe
       ++i;
     }
     winrt::impl::consume_Udwm_Transitions_ITopLevelWindow3DWrapper<winrt::Udwm::Transitions::ITopLevelWindow3DWrapper>::CancelPendingAnimations(v2);
-    if ( v12 )
+    if ( v12.lpVtbl )
     {
       winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v12);
     }

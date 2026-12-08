@@ -150,7 +150,7 @@ __int64 __fastcall PrepareIndependentFlipToken(
   unsigned int v106; // edx
   __int64 v107; // rsi
   struct CRefCountedBuffer *v108; // rcx
-  struct DXGK_PRESENT_PARAMS *v109; // r15
+  unsigned __int64 v109; // r15
   __int16 v110; // r9
   _EX_RUNDOWN_REF *v111; // rdx
   __int64 AllocationGpuVirtualAddress; // rax
@@ -184,7 +184,7 @@ __int64 __fastcall PrepareIndependentFlipToken(
   _EX_RUNDOWN_REF **v140; // [rsp+D8h] [rbp-370h]
   _EX_RUNDOWN_REF *v141; // [rsp+E0h] [rbp-368h] BYREF
   int v142; // [rsp+E8h] [rbp-360h] BYREF
-  struct DXGK_PRESENT_PARAMS *v143; // [rsp+F0h] [rbp-358h]
+  unsigned __int64 v143; // [rsp+F0h] [rbp-358h]
   struct _VIDSCH_LAYER_ATTRIBUTE *v144; // [rsp+F8h] [rbp-350h]
   int v145; // [rsp+100h] [rbp-348h]
   struct _D3DKMT_PRESENTHISTORYTOKEN *v146; // [rsp+108h] [rbp-340h]
@@ -236,7 +236,7 @@ __int64 __fastcall PrepareIndependentFlipToken(
   v165 = a4;
   v7 = a3;
   v162 = a3;
-  v143 = (struct DXGK_PRESENT_PARAMS *)a2;
+  v143 = a2;
   v146 = a1;
   v171 = a1;
   v173 = a2;
@@ -303,7 +303,7 @@ LABEL_42:
   }
   if ( a4 )
   {
-    v148 = (struct CRefCountedBuffer *)*((_QWORD *)v143 + 187);
+    v148 = *(struct CRefCountedBuffer **)(v143 + 1496);
     v157 = v148;
   }
   else
@@ -846,7 +846,7 @@ LABEL_124:
     {
       v81 = v71;
       v158 = v71;
-      LODWORD(v159) = *(_DWORD *)(*(_QWORD *)(*((_QWORD *)v143 + 187) + 8LL * v71) + 388LL);
+      LODWORD(v159) = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v143 + 1496) + 8LL * v71) + 388LL);
       v161 = 0;
       v82 = (_DWORD *)(*(_QWORD *)(v163 + 1456) + 4LL * (v71 - 1));
       if ( v82 + 1 < v82 || (unsigned __int64)(v82 + 1) > MmUserProbeAddress )
@@ -884,7 +884,7 @@ LABEL_124:
         goto LABEL_183;
       }
       v86 = v158;
-      v181 = *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v143 + 187) + 8 * v158) + 16LL);
+      v181 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v143 + 1496) + 8 * v158) + 16LL);
       v182 = v80;
       if ( *(_QWORD *)(*(_QWORD *)(v80[1].Count + 16) + 16LL) != *(_QWORD *)(*(_QWORD *)(v181 + 16) + 16LL) )
       {
@@ -892,7 +892,7 @@ LABEL_124:
         v84 = -1073741811;
         WdLogSingleEntry3(
           2LL,
-          *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v143 + 187) + 8 * v158) + 16LL),
+          *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v143 + 1496) + 8 * v158) + 16LL),
           (__int64)v80,
           -1073741811LL);
         WdLogGlobalForLineNumber = 2509;
@@ -901,7 +901,7 @@ LABEL_124:
           0x40000LL,
           0xFFFFFFFFLL,
           L"Device 0x%p does not match allocation 0x%p owner, returning 0x%I64x",
-          *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v143 + 187) + 8 * v158) + 16LL),
+          *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v143 + 1496) + 8 * v158) + 16LL),
           (__int64)*v140,
           -1073741811LL,
           0LL,
@@ -929,7 +929,7 @@ LABEL_124:
       *(_QWORD *)v90 = v87;
       if ( !*((_BYTE *)v131 + 3105) )
       {
-        v91 = *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v143 + 187) + 8 * v86) + 184LL);
+        v91 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v143 + 1496) + 8 * v86) + 184LL);
         v133 = v91;
         if ( *((_BYTE *)v7 + 356) )
         {
@@ -943,7 +943,7 @@ LABEL_124:
         *(_QWORD *)v92 = v91;
       }
       *((_DWORD *)v7 + 34) |= 1 << (char)v159;
-      v93 = *(_QWORD *)(*((_QWORD *)v143 + 187) + 8 * v86);
+      v93 = *(_QWORD *)(*(_QWORD *)(v143 + 1496) + 8 * v86);
       if ( (*(_DWORD *)(v93 + 392) & 0x10) == 0 )
       {
         *(_QWORD *)((char *)v7 + 8 * v86 + *((unsigned int *)v7 + 138)) = *(_QWORD *)(v93 + 256);
@@ -1165,7 +1165,7 @@ LABEL_215:
     {
       if ( v24 )
       {
-        v110 = *(_WORD *)(*(_QWORD *)((char *)v108 + *((_QWORD *)v109 + 187)) + 388LL);
+        v110 = *(_WORD *)(*(_QWORD *)((char *)v108 + *(_QWORD *)(v109 + 1496)) + 388LL);
         v108 = v147;
       }
       else
@@ -1183,7 +1183,7 @@ LABEL_215:
       }
       if ( v24 )
       {
-        v105 = *(_BYTE *)(*(_QWORD *)((char *)v108 + *((_QWORD *)v109 + 187)) + 435LL);
+        v105 = *(_BYTE *)(*(_QWORD *)((char *)v108 + *(_QWORD *)(v109 + 1496)) + 435LL);
         v128 = v105;
       }
       *(_EX_RUNDOWN_REF *)((char *)&v183.pAllocationList->hDeviceSpecificAllocation + v107) = v111[4];

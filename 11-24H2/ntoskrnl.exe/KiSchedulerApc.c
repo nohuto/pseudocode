@@ -22,86 +22,83 @@
 
 void __fastcall KiSchedulerApc(__int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  int v6; // r14d
-  KPROCESSOR_MODE v7; // di
-  bool v8; // si
-  __int64 v9; // rsi
-  KPROCESSOR_MODE v10; // si
-  bool v11; // zf
-  int v12; // eax
-  unsigned int v13; // eax
+  int v2; // edx
+  int v3; // r14d
+  KPROCESSOR_MODE v4; // di
+  bool v5; // si
+  __int64 v6; // rsi
+  KPROCESSOR_MODE v7; // si
+  bool v8; // zf
+  int v9; // eax
+  unsigned int v10; // eax
   unsigned __int8 CurrentIrql; // r14
   struct _KPRCB *CurrentPrcb; // r15
-  unsigned int v16; // esi
-  unsigned __int8 v17; // dl
-  unsigned __int8 v18[16]; // [rsp+30h] [rbp-99h] BYREF
-  _DWORD v19[44]; // [rsp+40h] [rbp-89h] BYREF
+  unsigned int v13; // esi
+  unsigned __int8 v14; // dl
+  unsigned __int8 v15[16]; // [rsp+30h] [rbp-99h] BYREF
+  _DWORD v16[44]; // [rsp+40h] [rbp-89h] BYREF
 
-  memset_0(v19, 0, 0x98uLL);
-  v6 = *(_DWORD *)(a1 + 120) & 0x8000;
-  v18[0] = 0;
-  if ( (*(_DWORD *)(a1 + 120) & 0x400) != 0 && !v6 )
+  memset_0(v16, 0, 0x98uLL);
+  v3 = *(_DWORD *)(a1 + 120) & 0x8000;
+  v15[0] = 0;
+  if ( (*(_DWORD *)(a1 + 120) & 0x400) != 0 && !v3 )
   {
     KiHandleDeferredPreemption(a1);
   }
-  if ( !*(_DWORD *)(a1 + 740) && !v6 )
+  if ( !*(_DWORD *)(a1 + 740) && !v3 )
   {
-    v7 = (*(_DWORD *)(a1 + 116) & 0x40000) != 0;
+    v4 = (*(_DWORD *)(a1 + 116) & 0x40000) != 0;
     if ( (*(_DWORD *)(a1 + 116) & 0x40000) == 0 )
     {
-      v9 = *(_QWORD *)(a1 + 144);
-      if ( v9 )
+      v6 = *(_QWORD *)(a1 + 144);
+      if ( v6 )
       {
         --*(_WORD *)(a1 + 486);
-        v10 = *(_BYTE *)(v9 + 368) & 1;
-        v11 = (*(_WORD *)(a1 + 486))++ == 0xFFFF;
-        v7 = v10;
-        if ( v11 && *(_QWORD *)(a1 + 152) != a1 + 152 )
+        v7 = *(_BYTE *)(v6 + 368) & 1;
+        v8 = (*(_WORD *)(a1 + 486))++ == 0xFFFF;
+        v4 = v7;
+        if ( v8 && *(_QWORD *)(a1 + 152) != a1 + 152 )
         {
-          KiCheckForKernelApcDelivery(v3, v2, v4, v5);
+          KiCheckForKernelApcDelivery();
         }
       }
     }
-    v8 = (*(_BYTE *)(a1 + 194) & 2) != 0;
+    v5 = (*(_BYTE *)(a1 + 194) & 2) != 0;
     if ( (*(_BYTE *)(a1 + 194) & 2) != 0 )
     {
-      KiAcquireThreadLockRaiseToDpc(a1, v18);
-      v17 = v18[0];
-      v8 = (*(_BYTE *)(a1 + 194) & 2) != 0;
+      KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)a1, v15);
+      v14 = v15[0];
+      v5 = (*(_BYTE *)(a1 + 194) & 2) != 0;
       *(_BYTE *)(a1 + 194) &= ~2u;
-      KiReleaseThreadLockLowerIrql(a1, v17);
+      KiReleaseThreadLockLowerIrql((struct _KTHREAD *)a1, v14);
     }
     *(_DWORD *)(a1 + 116) |= 0x80000u;
-    KeWaitForSingleObject((PVOID)(a1 + 736), Suspended, v7, 0, 0LL);
+    KeWaitForSingleObject((PVOID)(a1 + 736), Suspended, v4, 0, 0LL);
     *(_DWORD *)(a1 + 116) &= ~0x80000u;
-    if ( v8 )
+    if ( v5 )
     {
-      KiAcquireThreadLockRaiseToDpc(a1, v18);
+      KiAcquireThreadLockRaiseToDpc((struct _KTHREAD *)a1, v15);
       if ( *(_QWORD *)(a1 + 168) != a1 + 168 )
       {
         *(_BYTE *)(a1 + 194) |= 2u;
       }
-      KiReleaseThreadLockLowerIrql(a1, v18[0]);
+      KiReleaseThreadLockLowerIrql((struct _KTHREAD *)a1, v15[0]);
     }
   }
   *(_DWORD *)(a1 + 116) &= ~0x40000u;
-  if ( v6 )
+  if ( v3 )
   {
-    v12 = *(_DWORD *)(a1 + 120);
-    v19[40] = -1073741523;
-    v19[41] = -1073739996;
-    v19[42] = -1073739995;
-    v13 = v12 & 0xC0000;
-    if ( v13 )
+    v9 = *(_DWORD *)(a1 + 120);
+    v16[40] = -1073741523;
+    v16[41] = -1073739996;
+    v16[42] = -1073739995;
+    v10 = v9 & 0xC0000;
+    if ( v10 )
     {
-      v19[1] = 1;
-      v19[0] = v19[((unsigned __int64)v13 >> 18) + 39];
-      DbgkForwardException((__int64)v19, 1, 1);
-      DbgkForwardException((__int64)v19, 0, 1);
+      v16[1] = 1;
+      v16[0] = v16[((unsigned __int64)v10 >> 18) + 39];
+      DbgkForwardException((__int64)v16, 1, 1);
+      DbgkForwardException((__int64)v16, 0, 1);
     }
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(2uLL);
@@ -111,17 +108,17 @@ void __fastcall KiSchedulerApc(__int64 a1)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v2);
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    v16 = 0;
-    v18[0] = CurrentIrql;
+    v13 = 0;
+    v15[0] = CurrentIrql;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
     {
       do
       {
-        if ( (++v16 & HvlLongSpinCountMask) == 0
+        if ( (++v13 & HvlLongSpinCountMask) == 0
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v16);
+          HvlNotifyLongSpinWait(v13);
         }
         else
         {
@@ -132,18 +129,18 @@ void __fastcall KiSchedulerApc(__int64 a1)
     }
     if ( (*(_DWORD *)(a1 + 116) & 0x4000) != 0 )
     {
-      v11 = *(_BYTE *)(a1 + 730) == 0;
+      v8 = *(_BYTE *)(a1 + 730) == 0;
       *(_QWORD *)(a1 + 680) = KiSchedulerApcTerminate;
       *(_BYTE *)(a1 + 729) = 1;
-      if ( !v11 )
+      if ( !v8 )
       {
         KiRemoveQueueApc(a1 + 648);
       }
       *(_BYTE *)(a1 + 730) = 1;
       KiInsertQueueApc(a1 + 648);
-      KiSignalThreadForApc((__int64)CurrentPrcb, a1 + 648, CurrentIrql, 0);
+      KiSignalThreadForApc(CurrentPrcb, a1 + 648, CurrentIrql, 0);
     }
     *(_QWORD *)(a1 + 64) = 0LL;
-    KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, 0, CurrentIrql);
+    KiExitDispatcher(CurrentPrcb, 0, 1, 0, CurrentIrql);
   }
 }

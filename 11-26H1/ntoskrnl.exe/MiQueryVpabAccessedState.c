@@ -72,7 +72,7 @@ __int64 __fastcall MiQueryVpabAccessedState(__int64 a1, __int64 a2, int a3)
       *(_DWORD *)(a1 + 4) &= ~1u;
       return 1LL;
     }
-    MiUnlockWorkingSetExclusive(*(_QWORD *)(a1 + 32), 0x11u);
+    MiUnlockWorkingSetExclusive(*(_MMSUPPORT_FULL **)(a1 + 32), 0x11u);
     result = 0LL;
 LABEL_14:
     *(_DWORD *)v3 = 0;

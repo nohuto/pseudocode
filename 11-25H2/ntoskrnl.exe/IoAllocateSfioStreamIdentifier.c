@@ -22,7 +22,7 @@ NTSTATUS __stdcall IoAllocateSfioStreamIdentifier(
   }
   if ( Signature )
   {
-    return IopGetSetStreamIdentifier((__int64)FileObject, Length, (__int64)Signature, StreamIdentifier, 1);
+    return IopGetSetStreamIdentifier(FileObject, Length, (__int64)Signature, StreamIdentifier, 1);
   }
   return STATUS_INVALID_PARAMETER_3;
 }

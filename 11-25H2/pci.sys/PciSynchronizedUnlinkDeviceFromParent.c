@@ -20,6 +20,8 @@ BOOLEAN __fastcall PciSynchronizedUnlinkDeviceFromParent(__int64 a1)
   {
     return PciSynchronizedUnlinkDeviceFromParentRoutine(v1);
   }
-  PciGetDriverProxyEndpoint(&SynchronizeRoutine, (__int64)PciSynchronizedUnlinkDeviceFromParentRoutine);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&SynchronizeRoutine,
+    (__int64)PciSynchronizedUnlinkDeviceFromParentRoutine);
   return KeSynchronizeExecution(v3, SynchronizeRoutine, v4);
 }

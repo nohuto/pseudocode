@@ -37,7 +37,7 @@ __int64 __fastcall TcpCreateEndpoint(
   __int64 v16; // r8
   __int64 v17; // r9
   __int64 v18; // rdi
-  PVOID ClientProcess; // rax
+  void *ClientProcess; // rax
   struct _KTHREAD *CurrentThread; // rcx
   int ProcessObjectCompartmentId; // eax
   char v22; // bp
@@ -83,7 +83,7 @@ __int64 __fastcall TcpCreateEndpoint(
     }
     else
     {
-      ClientProcess = (PVOID)InetGetClientProcess();
+      ClientProcess = (void *)InetGetClientProcess();
     }
     *(_QWORD *)(v18 + 40) = ClientProcess;
     ObfReferenceObject(ClientProcess);

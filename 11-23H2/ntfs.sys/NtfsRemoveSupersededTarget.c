@@ -409,7 +409,7 @@ LABEL_78:
   v51 = v119;
   v52 = NtfsCheckFileForDelete(
           a1,
-          (__int64)Irp,
+          Irp,
           v119,
           a8,
           *(_QWORD *)(v20 + 16),
@@ -436,8 +436,8 @@ LABEL_78:
                                    v54 + 11,
                                    Irp,
                                    PoolWithTag,
-                                   NtfsRenameOplockComplete,
-                                   NtfsRenameOplockPrePostIrp);
+                                   (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsRenameOplockComplete,
+                                   (POPLOCK_FS_PREPOST_IRP)NtfsRenameOplockPrePostIrp);
           if ( IsPosixRenameAllowed )
           {
             break;

@@ -63,7 +63,7 @@ __int64 __fastcall MiZeroPageCalibrateDpc(__int64 a1, __int64 a2, volatile signe
         }
         else
         {
-          KeYieldProcessorEx((unsigned int *)&PerformanceFrequency);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&PerformanceFrequency);
         }
       }
       if ( (_DWORD)result == 2 )

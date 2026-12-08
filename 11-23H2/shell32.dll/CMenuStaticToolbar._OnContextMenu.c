@@ -18,8 +18,8 @@
 __int64 __fastcall CMenuStaticToolbar::_OnContextMenu(CMenuStaticToolbar *this, __int64 a2, unsigned __int64 a3)
 {
   HWND v5; // rcx
-  LPARAM *p_lParam; // rsi
-  int x; // r14d
+  tagPOINT *p_lParam; // rsi
+  LONG x; // r14d
   unsigned __int64 v8; // rdi
   int v9; // r15d
   int v10; // edi
@@ -59,7 +59,7 @@ __int64 __fastcall CMenuStaticToolbar::_OnContextMenu(CMenuStaticToolbar *this, 
         SendMessageW(*((HWND *)this + 2), 0x41Du, v11, (LPARAM)&lParam);
         MapWindowPoints(*((HWND *)this + 2), 0LL, &lParam, 2u);
         x = lParam.x;
-        p_lParam = (LPARAM *)&lParam;
+        p_lParam = &lParam;
         v9 = y;
         goto LABEL_8;
       }
@@ -91,7 +91,7 @@ LABEL_8:
     {
       if ( p_lParam )
       {
-        v14 = *(_OWORD *)p_lParam;
+        v14 = *(_OWORD *)&p_lParam->x;
         v30 = 20;
         v31 = v14;
       }
@@ -126,7 +126,7 @@ LABEL_8:
         (*(void (__fastcall **)(_QWORD, int *))(*(_QWORD *)*v13 + 32LL))(*v13, &v21);
         DestroyMenu(PopupMenu);
       }
-      SafeRelease<IContextMenu>((__int64 *)this + 42);
+      SafeRelease<IContextMenu>((IUnknown *)this + 42);
     }
     goto LABEL_14;
   }

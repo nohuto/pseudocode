@@ -14,10 +14,10 @@ void __fastcall DUI_SendInitializationToUnknown(struct IUnknown *a1)
 {
   struct IUnknownVtbl *lpVtbl; // rax
   const struct _GUID *v2; // rcx
-  __int64 v3; // r8
+  TRACEHANDLE Logger; // r8
   void (*v4)(void); // rax
   const struct _GUID *v5; // rcx
-  __int64 v6; // r8
+  TRACEHANDLE v6; // r8
   CPreviewMetadataInner *v7; // [rsp+30h] [rbp+8h] BYREF
 
   lpVtbl = a1->lpVtbl;
@@ -27,10 +27,10 @@ void __fastcall DUI_SendInitializationToUnknown(struct IUnknown *a1)
          &GUID_1d3293bc_ec01_400f_8179_8de5d53abeb7,
          &v7) >= 0 )
   {
-    v3 = *((_QWORD *)WPP_GLOBAL_Control + 7);
-    if ( v3 )
+    Logger = WPP_GLOBAL_Control[1].Logger;
+    if ( Logger )
     {
-      ShellPrivateTraceEvent(v2, 6, v3, 1);
+      ShellPrivateTraceEvent(v2, 6, Logger, 1);
     }
     v4 = *(void (**)(void))(*(_QWORD *)v7 + 24LL);
     if ( (char *)v4 == (char *)CAppControlsModule::LayoutInitialized )
@@ -50,7 +50,7 @@ void __fastcall DUI_SendInitializationToUnknown(struct IUnknown *a1)
       v4();
     }
     (*(void (__fastcall **)(CPreviewMetadataInner *))(*(_QWORD *)v7 + 16LL))(v7);
-    v6 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+    v6 = WPP_GLOBAL_Control[1].Logger;
     if ( v6 )
     {
       ShellPrivateTraceEvent(v5, 6, v6, 2);

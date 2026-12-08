@@ -62,7 +62,7 @@ __int64 __fastcall PopPowerRequestReferenceRelease(_DWORD *Object, unsigned int 
     {
       v8 = -1073741637;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -76,7 +76,7 @@ __int64 __fastcall PopPowerRequestReferenceRelease(_DWORD *Object, unsigned int 
         SchedulerAssist[5] &= v14;
         if ( v15 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

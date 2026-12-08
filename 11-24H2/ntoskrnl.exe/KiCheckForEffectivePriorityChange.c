@@ -60,7 +60,7 @@ LABEL_6:
   AllFields = PriorityState->AllFields;
   if ( (NextThread->Header.Size & 4) != 0 )
   {
-    v9 = AllFields ^ KiQueryEffectivePriorityThread((__int64)NextThread, a1);
+    v9 = AllFields ^ KiQueryEffectivePriorityThread(NextThread, a1);
   }
   else
   {

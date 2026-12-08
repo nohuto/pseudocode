@@ -15,11 +15,11 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Management_Deployment_IPackageMa
         __int64 **a1,
         _QWORD *a2,
         _QWORD *a3,
-        __int64 *a4)
+        HSTRING_HEADER *a4)
 {
   __int64 *v4; // rcx
   __int64 v7; // rax
-  __int64 v8; // r8
+  PVOID Reserved1; // r8
   signed int v9; // eax
   unsigned int v11; // [rsp+38h] [rbp-20h] BYREF
   __int128 v12; // [rsp+40h] [rbp-18h]
@@ -31,9 +31,9 @@ _QWORD *__fastcall winrt::impl::consume_Windows_Management_Deployment_IPackageMa
   v13 = 0LL;
   v11 = 0;
   v7 = *v4;
-  v8 = *a4;
+  Reserved1 = a4->Reserved.Reserved1;
   v12 = 0LL;
-  v9 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64, __int64 *))(v7 + 160))(v4, *a3, v8, &v13);
+  v9 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, PVOID, __int64 *))(v7 + 160))(v4, *a3, Reserved1, &v13);
   winrt::check_hresult((signed int *)&v14, v9, &v11);
   *a2 = v13;
   return a2;

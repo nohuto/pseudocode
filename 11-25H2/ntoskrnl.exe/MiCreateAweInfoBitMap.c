@@ -18,7 +18,7 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
   __int16 v4; // ax
   unsigned __int64 v5; // rax
   unsigned __int64 v6; // rbx
-  void *Pool; // rbp
+  PVOID Pool; // rbp
   int v8; // esi
   __int64 result; // rax
 
@@ -29,7 +29,7 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
   }
   else
   {
-    v3 = *(_QWORD *)(MiGetAweInfoPartition(a1) + 18504);
+    v3 = *(_QWORD *)(MiGetAweInfoPartition((_KPROCESS *)a1) + 18504);
   }
   if ( Process[1].ReadyTime )
   {
@@ -39,7 +39,7 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
       v3 = 0xFFFFFFFFLL;
     }
   }
-  v5 = MiPageChainCount(a1);
+  v5 = MiPageChainCount((_KPROCESS *)a1);
   if ( v5 == 1 )
   {
     v6 = v3 + 1;
@@ -52,7 +52,7 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
   {
     return 3221225626LL;
   }
-  Pool = (void *)MiAllocatePool(0x40uLL, 8 * ((v6 >> 6) + ((v6 & 0x3F) != 0)));
+  Pool = MiAllocatePool(0x40uLL, 8 * ((v6 >> 6) + ((v6 & 0x3F) != 0)), 1281646934);
   if ( !Pool )
   {
     return 3221225626LL;

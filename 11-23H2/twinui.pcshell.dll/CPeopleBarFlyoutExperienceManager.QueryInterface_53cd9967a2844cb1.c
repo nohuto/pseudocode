@@ -15,6 +15,6 @@ __int64 __fastcall CPeopleBarFlyoutExperienceManager::QueryInterface(__int64 thi
 {
   return Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IPeopleBarFlyoutExperienceManager,ILightDismissNotification,Windows::Foundation::IClosable,IImmersiveWindowMessageNotification,IImmersiveSessionIdleNotification>>(
            this,
-           a2,
+           (GUID *)a2,
            a3);
 }

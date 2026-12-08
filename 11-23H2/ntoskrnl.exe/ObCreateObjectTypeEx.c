@@ -270,7 +270,7 @@ LABEL_85:
         }
         if ( !*((_QWORD *)a2 + 11) )
         {
-          v19[19] = &SeDefaultObjectMethod;
+          v19[19] = SeDefaultObjectMethod;
         }
         v19[23] = 0LL;
         v19[1] = v19;

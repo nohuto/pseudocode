@@ -58,16 +58,7 @@ __int64 __fastcall CmpCreateRegistryRoot(__int64 a1, __int64 a2)
       RtlInitUnicodeString(&DestinationString, L"REGISTRY");
       LODWORD(v11) = 0;
       LODWORD(v10) = CmpHashUnicodeComponent(&DestinationString.Length);
-      inserted = CmpCreateKeyControlBlock(
-                   CmpMasterHive,
-                   (int)v14,
-                   0LL,
-                   0LL,
-                   0,
-                   (__int64)&DestinationString,
-                   v10,
-                   v11,
-                   &Entry);
+      inserted = CmpCreateKeyControlBlock(CmpMasterHive, (int)v14, 0LL, 0LL, 0, &DestinationString, v10, v11, &Entry);
       if ( inserted >= 0 )
       {
         v7 = Object;

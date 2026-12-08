@@ -24,7 +24,7 @@ __int64 __fastcall CmpTransMgrCommit(__int64 a1, __int64 a2, _DWORD *a3)
   __int64 v10; // [rsp+48h] [rbp-21h]
   __int64 v11; // [rsp+50h] [rbp-19h]
   _KAPC_STATE ApcState; // [rsp+58h] [rbp-11h] BYREF
-  _BYTE v13[32]; // [rsp+88h] [rbp+1Fh] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v13[2]; // [rsp+88h] [rbp+1Fh] BYREF
 
   Interval.HighPart = -1;
   *a3 = 0;
@@ -33,7 +33,7 @@ __int64 __fastcall CmpTransMgrCommit(__int64 a1, __int64 a2, _DWORD *a3)
   Interval.LowPart = -1000000;
   if ( (unsigned int)dword_140E09F68 > 5 && tlgKeywordOn((__int64)&dword_140E09F68, 1LL) )
   {
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E09F68, word_140057392, 0LL, 0LL, 2, v13);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E09F68, (unsigned __int8 *)word_140057392, 0LL, 0LL, 2u, v13);
   }
   CmpAttachToRegistryProcess(&ApcState);
   v4 = 1;
@@ -65,7 +65,7 @@ __int64 __fastcall CmpTransMgrCommit(__int64 a1, __int64 a2, _DWORD *a3)
   CmpDetachFromRegistryProcess((__int64)&ApcState);
   if ( (unsigned int)dword_140E09F68 > 5 && tlgKeywordOn((__int64)&dword_140E09F68, 1LL) )
   {
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E09F68, qword_140057370, 0LL, 0LL, 2, v13);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E09F68, (unsigned __int8 *)qword_140057370, 0LL, 0LL, 2u, v13);
   }
   return (unsigned int)v6;
 }

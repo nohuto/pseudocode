@@ -175,5 +175,14 @@ void __fastcall WindowActions::xxxInterceptMinimizeOnMigrate(
       v32.workArea.right - v32.workArea.left,
       v32.workArea.bottom - v32.workArea.top);
   }
-  xxxSendTransformableMessageTimeout(this, 0x346u, 0, 0, 0LL, 1, 1);
+  xxxSendTransformableMessageTimeout(
+    (const struct tagTHREADINFO **)this,
+    838LL,
+    0LL,
+    (ULONG_PTR *)&v32,
+    0,
+    0,
+    0LL,
+    1u,
+    1);
 }

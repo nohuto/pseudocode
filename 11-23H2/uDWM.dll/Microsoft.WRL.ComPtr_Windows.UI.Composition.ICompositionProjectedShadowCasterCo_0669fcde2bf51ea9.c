@@ -85,5 +85,5 @@
 __int64 __fastcall Microsoft::WRL::ComPtr<Windows::UI::Composition::ICompositionProjectedShadowCasterCollection>::~ComPtr<Windows::UI::Composition::ICompositionProjectedShadowCasterCollection>(
         __int64 *a1)
 {
-  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1);
+  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)a1);
 }

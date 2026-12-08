@@ -20,7 +20,7 @@ __int64 __fastcall DpiPdoDispatchIoctl(__int64 a1, _IRP *a2)
   struct _DEVICE_OBJECT *v8; // rcx
   unsigned int Length; // r13d
   _QWORD *DeviceExtension; // rdi
-  int MonitorInstance; // ebx
+  NTSTATUS MonitorInstance; // ebx
   __int64 v12; // r8
   __int64 v13; // rbx
   __int64 v14; // rsi
@@ -69,10 +69,10 @@ __int64 __fastcall DpiPdoDispatchIoctl(__int64 a1, _IRP *a2)
     && LowPart != 2298888 )
   {
 LABEL_20:
-    MonitorInstance = -1073741637;
+    MonitorInstance = STATUS_NOT_SUPPORTED;
     goto LABEL_15;
   }
-  MonitorInstance = DpiAcquireCoreSyncAccessSafe(a1, 0);
+  MonitorInstance = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0);
   if ( MonitorInstance >= 0 )
   {
     v13 = DeviceExtension[489];
@@ -114,9 +114,9 @@ LABEL_20:
         WdLogSingleEntry1(2LL, v13);
       }
     }
-    MonitorInstance = -1073741811;
+    MonitorInstance = STATUS_INVALID_PARAMETER;
 LABEL_14:
-    DpiReleaseCoreSyncAccessSafe(a1, 0, v12);
+    DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 0, v12);
   }
 LABEL_15:
   a2->IoStatus.Information = v18;

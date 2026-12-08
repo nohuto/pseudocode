@@ -22,7 +22,7 @@
 __int64 __fastcall PiDevCfgProcessDeviceCallback(__int64 a1, __int64 a2)
 {
   bool v4; // zf
-  __int64 v5; // rsi
+  UNICODE_STRING *v5; // rsi
   const wchar_t *v6; // rdx
   unsigned int v7; // r9d
   __int64 v9; // rcx
@@ -30,8 +30,8 @@ __int64 __fastcall PiDevCfgProcessDeviceCallback(__int64 a1, __int64 a2)
   int v11; // eax
   __int64 v12; // rcx
   int v13; // r9d
-  _QWORD *Pool2; // rax
-  _QWORD *v15; // rbx
+  UNICODE_STRING *Pool2; // rax
+  _QWORD *p_Length; // rbx
   _QWORD *v16; // rax
   _QWORD *v17; // rcx
   int v18; // [rsp+40h] [rbp-69h]
@@ -54,7 +54,7 @@ __int64 __fastcall PiDevCfgProcessDeviceCallback(__int64 a1, __int64 a2)
   {
     if ( *(_QWORD *)(a1 + 48) )
     {
-      v5 = a1 + 40;
+      v5 = (UNICODE_STRING *)(a1 + 40);
       if ( (int)CmOpenDeviceRegKey(
                   *(__int64 *)&PiPnpRtlCtx,
                   *(const wchar_t **)(a1 + 48),
@@ -111,25 +111,25 @@ __int64 __fastcall PiDevCfgProcessDeviceCallback(__int64 a1, __int64 a2)
           }
           else
           {
-            Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x20uLL, 'cdpP');
-            v15 = Pool2;
+            Pool2 = (UNICODE_STRING *)ExAllocatePool2(POOL_FLAG_PAGED, 0x20uLL, 'cdpP');
+            p_Length = &Pool2->Length;
             if ( Pool2 )
             {
-              if ( PnpDuplicateUnicodeString((__int64)(Pool2 + 2), v5) )
+              if ( PnpDuplicateUnicodeString(Pool2 + 1, v5) )
               {
                 v16 = *(_QWORD **)(a2 + 8);
                 if ( *v16 != a2 )
                 {
                   __fastfail(3u);
                 }
-                *v15 = a2;
-                v15[1] = v16;
-                *v16 = v15;
-                *(_QWORD *)(a2 + 8) = v15;
+                *p_Length = a2;
+                p_Length[1] = v16;
+                *v16 = p_Length;
+                *(_QWORD *)(a2 + 8) = p_Length;
               }
               else
               {
-                ExFreePoolWithTag(v15, 0);
+                ExFreePoolWithTag(p_Length, 0);
               }
             }
           }

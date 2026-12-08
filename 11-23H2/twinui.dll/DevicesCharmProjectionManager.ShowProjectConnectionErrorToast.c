@@ -26,14 +26,14 @@ __int64 DevicesCharmProjectionManager::ShowProjectConnectionErrorToast()
     memset(v5, 0, sizeof(v5));
     v2 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
            (__int64)v5,
-           &_ImageBase,
+           (HINSTANCE)&_ImageBase,
            9585LL);
     if ( v2 >= 0 )
     {
       memset(v4, 0, sizeof(v4));
       v2 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
              (__int64)v4,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              9586LL);
       if ( v2 >= 0 )
       {

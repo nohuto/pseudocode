@@ -24,7 +24,7 @@ __int64 __fastcall WeakReference::CWeakReference<MultitaskingViewGestureHandler>
   }
   v5 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IMultitaskingViewGestureHandler,ITouchpadGesture,ITouchSwipe>>(
          v3,
-         a2,
+         (GUID *)a2,
          a3);
   v6 = v5;
   if ( v5 < 0 )

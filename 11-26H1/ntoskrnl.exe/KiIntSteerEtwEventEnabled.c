@@ -8,12 +8,12 @@
  *     EtwpLevelKeywordEnabled
  */
 
-char __fastcall KiIntSteerEtwEventEnabled(__int64 a1)
+char __fastcall KiIntSteerEtwEventEnabled(const EVENT_DESCRIPTOR *a1)
 {
   char v1; // r10
   __int64 v3; // rcx
   unsigned __int8 v4; // al
-  __int64 v5; // r8
+  unsigned __int64 Keyword; // r8
 
   v1 = 0;
   if ( !KiIntSteerEtwHandle )
@@ -24,21 +24,21 @@ char __fastcall KiIntSteerEtwEventEnabled(__int64 a1)
   if ( *(_DWORD *)(v3 + 96) )
   {
     v4 = *(_BYTE *)(v3 + 100);
-    if ( *(_BYTE *)(a1 + 4) <= v4 || !v4 )
+    if ( a1->Level <= v4 || !v4 )
     {
-      v5 = *(_QWORD *)(a1 + 8);
-      if ( (*(_DWORD *)(v3 + 104) & 0x40) != 0 && !v5 )
+      Keyword = a1->Keyword;
+      if ( (*(_DWORD *)(v3 + 104) & 0x40) != 0 && !Keyword )
       {
         return 1;
       }
-      if ( (v5 & *(_QWORD *)(v3 + 112)) != 0 && (v5 & *(_QWORD *)(v3 + 120)) == *(_QWORD *)(v3 + 120) )
+      if ( (Keyword & *(_QWORD *)(v3 + 112)) != 0 && (Keyword & *(_QWORD *)(v3 + 120)) == *(_QWORD *)(v3 + 120) )
       {
         return 1;
       }
     }
   }
   if ( *(_WORD *)(KiIntSteerEtwHandle + 102)
-    && EtwpLevelKeywordEnabled(*(_QWORD *)(KiIntSteerEtwHandle + 40) + 96LL, *(_BYTE *)(a1 + 4), *(_QWORD *)(a1 + 8)) )
+    && EtwpLevelKeywordEnabled(*(_QWORD *)(KiIntSteerEtwHandle + 40) + 96LL, a1->Level, a1->Keyword) )
   {
     return 1;
   }

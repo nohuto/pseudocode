@@ -18,8 +18,8 @@
 void __fastcall RetailDemoExperienceManager::_ParseExperienceArguments(__int64 a1)
 {
   __int64 *v2; // rdx
-  __int64 v3; // rsi
-  __int64 v4; // r14
+  _RTL_CRITICAL_SECTION *v3; // rsi
+  _RTL_CRITICAL_SECTION *v4; // r14
   char *v5; // rbx
   _QWORD *v6; // rcx
   DWORD pdwDefaultLayout; // [rsp+20h] [rbp-29h] BYREF
@@ -30,8 +30,8 @@ void __fastcall RetailDemoExperienceManager::_ParseExperienceArguments(__int64 a
 
   RetailDemoExperienceManager::_SetDefaults((RetailDemoExperienceManager *)a1);
   RetailDemoExperienceManager::_SplitString(v8, v2, 38);
-  v3 = v8[0];
-  v4 = v8[1];
+  v3 = (_RTL_CRITICAL_SECTION *)v8[0];
+  v4 = (_RTL_CRITICAL_SECTION *)v8[1];
   while ( v3 != v4 )
   {
     std::wstring::wstring((__int64)v11, v3);
@@ -110,7 +110,7 @@ void __fastcall RetailDemoExperienceManager::_ParseExperienceArguments(__int64 a
     }
     std::vector<std::wstring>::_Tidy((__int64)v9);
     std::wstring::_Tidy_deallocate(v11);
-    v3 += 32LL;
+    v3 = (_RTL_CRITICAL_SECTION *)((char *)v3 + 32);
   }
   std::vector<std::wstring>::_Tidy((__int64)v8);
 }

@@ -55,7 +55,7 @@ __int64 __fastcall CDesktopWallpaper::ScaleSpotlightImageFile(
           (CDesktopWallpaper *)((char *)this + 16),
           a2,
           a3,
-          (struct tagRECT *)pt);
+          (const struct tagRECT *)pt);
   DesktopWallpaperTelemetry::TraceLoggingInfo(
     "CDesktopWallpaper::ScaleSpotlightImage Spotlight Image rescaled for height=%d width=%d",
     y,

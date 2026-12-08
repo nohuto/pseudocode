@@ -50,7 +50,7 @@ void __fastcall xxxMetricsRecalc(char a1, int a2, int a3, int a4, int a5, int a6
   char v35; // dl
   int v36; // edi
   int v37; // esi
-  BOOL v38; // edx
+  _BOOL8 v38; // rdx
   int v39; // esi
   __int64 v40; // rcx
   int v41; // r8d
@@ -224,7 +224,7 @@ LABEL_35:
           && (v37 = v36 + v8, v36 += v8, (v25 & 0x41) == 0x41)
           && (*(_WORD *)(*(_QWORD *)(*((_QWORD *)v15 + 13) + 40LL) + 42LL) & 0x2FFF) == 0x2A7 )
         {
-          v38 = Feature_AsyncSpiSetNonClientMetrics_BackportNi__private_IsEnabledDeviceUsage() != 0;
+          v38 = (unsigned int)Feature_AsyncSpiSetNonClientMetrics_BackportNi__private_IsEnabledDeviceUsage() != 0;
           v39 = v37 - DWORD1(v48);
           v40 = *(_QWORD *)(*((_QWORD *)v15 + 13) + 40LL);
           v41 = v48 - *(_DWORD *)(v40 + 88);

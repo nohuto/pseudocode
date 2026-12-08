@@ -13,6 +13,9 @@
 CActionCenterExperienceManager *__fastcall CActionCenterExperienceManager::CActionCenterExperienceManager(
         CActionCenterExperienceManager *this)
 {
+  __int64 v2; // rcx
+  __int64 v3; // rcx
+
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,ILightDismissNotification,Windows::Internal::Shell::Experience::IBaseExperienceManager,Windows::Internal::Shell::Experience::IActionCenterExperienceManager,IEdgeUiInvocation,IEdgeUiTouchInvocation,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,Windows::Foundation::IClosable,IInputHostLayoutChanges>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,ILightDismissNotification,Windows::Internal::Shell::Experience::IBaseExperienceManager,Windows::Internal::Shell::Experience::IActionCenterExperienceManager,IEdgeUiInvocation,IEdgeUiTouchInvocation,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,Windows::Foundation::IClosable,IInputHostLayoutChanges>(this);
   *(_QWORD *)this = &CActionCenterExperienceManager::`vftable'{for `IInspectable'};
   *((_QWORD *)this + 1) = &CActionCenterExperienceManager::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,ILightDismissNotification,IWeakReferenceSource,Windows::Internal::Shell::Experience::IBaseExperienceManager,Windows::Internal::Shell::Experience::IActionCenterExperienceManager,IEdgeUiInvocation,IEdgeUiTouchInvocation,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,Windows::Foundation::IClosable,IInputHostLayoutChanges>'};
@@ -47,7 +50,7 @@ CActionCenterExperienceManager *__fastcall CActionCenterExperienceManager::CActi
   *((_QWORD *)this + 56) = 0LL;
   *((_QWORD *)this + 71) = 0LL;
   *((_DWORD *)this + 144) = 0;
-  *((_DWORD *)this + 146) = SHTaskPoolGetUniqueContext();
+  *((_DWORD *)this + 146) = SHTaskPoolGetUniqueContext(v2);
   *(_QWORD *)((char *)this + 588) = 0LL;
   *((_DWORD *)this + 149) = 0;
   *((_QWORD *)this + 75) = 0LL;
@@ -59,7 +62,7 @@ CActionCenterExperienceManager *__fastcall CActionCenterExperienceManager::CActi
   *((_QWORD *)this + 81) = 0LL;
   *((_OWORD *)this + 41) = 0LL;
   *((_QWORD *)this + 84) = 0LL;
-  *((_DWORD *)this + 170) = SHTaskPoolGetUniqueContext();
+  *((_DWORD *)this + 170) = SHTaskPoolGetUniqueContext(v3);
   *((_QWORD *)this + 86) = 0LL;
   *((_QWORD *)this + 87) = 0LL;
   *((_BYTE *)this + 704) = 0;

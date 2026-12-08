@@ -69,14 +69,14 @@ __int64 __fastcall MiMakeSystemAddressValid(
   int v17; // eax
   ULONG_PTR SharedVm; // rdi
   unsigned __int64 v19; // rdx
-  _DWORD v20[26]; // [rsp+30h] [rbp-A8h] BYREF
+  _DWORD v20[28]; // [rsp+30h] [rbp-A8h] BYREF
   unsigned __int64 v21; // [rsp+E0h] [rbp+8h] BYREF
   __int64 v22; // [rsp+E8h] [rbp+10h]
   unsigned __int8 v23; // [rsp+F8h] [rbp+20h]
 
   v23 = a4;
   v22 = a2;
-  memset(v20, 0, sizeof(v20));
+  memset(v20, 0, 0x68uLL);
   v7 = a5;
   Process = KeGetCurrentThread()->ApcState.Process;
   if ( (a5 & 4) != 0 )
@@ -141,13 +141,13 @@ __int64 __fastcall MiMakeSystemAddressValid(
     }
     if ( v13 )
     {
-      MiUnlockWorkingSetExclusive((__int64)AnyMultiplexedVm, v23);
+      MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)AnyMultiplexedVm, v23);
     }
     else
     {
-      MiUnlockWorkingSetShared(AnyMultiplexedVm, v23);
+      MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v23);
     }
-    v17 = MmAccessFault(2uLL, BugCheckParameter1);
+    v17 = MmAccessFault(2uLL, BugCheckParameter1, 0, (ULONG_PTR)v20 + 1);
     SharedVm = v17;
     a5 = v17;
     if ( v17 < 0 && !v10 )
@@ -157,14 +157,14 @@ __int64 __fastcall MiMakeSystemAddressValid(
     }
     if ( v13 )
     {
-      SharedVm = (ULONG_PTR)MiGetSharedVm((__int64)AnyMultiplexedVm);
+      SharedVm = (ULONG_PTR)MiGetSharedVm((_MMSUPPORT_FULL *)AnyMultiplexedVm);
       ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)SharedVm);
       *(_DWORD *)(SharedVm + 4) = 0;
       LODWORD(SharedVm) = a5;
     }
     else
     {
-      MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+      MiLockWorkingSetShared((_KPROCESS *)AnyMultiplexedVm);
     }
   }
   while ( !v10 || (SharedVm & 0x80000000) == 0LL );

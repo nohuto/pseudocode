@@ -18,7 +18,7 @@ __int64 __fastcall CVirtualTouchpadExperienceManager::Close(CVirtualTouchpadExpe
   int v2; // eax
   unsigned int v3; // edi
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v6; // [rsp+30h] [rbp+8h] BYREF
 
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 31);
   v2 = CVirtualTouchpadExperienceManager::DestroyFrame((CVirtualTouchpadExperienceManager *)((char *)this - 32));
@@ -28,8 +28,8 @@ __int64 __fastcall CVirtualTouchpadExperienceManager::Close(CVirtualTouchpadExpe
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>>::operator=((void (__fastcall ****)(_QWORD, __int64))this + 95);
     _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 102);
     _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 104);
-    v6 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 101, &v6);
+    v6.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 101, &v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
     return 0LL;
   }

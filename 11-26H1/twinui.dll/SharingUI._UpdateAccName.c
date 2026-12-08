@@ -39,7 +39,7 @@ void __fastcall SharingUI::_UpdateAccName(SharingUI *this)
   {
     if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                 (__int64)v16,
-                &_ImageBase,
+                (HINSTANCE)&_ImageBase,
                 2722LL,
                 *((_QWORD *)this + 36)) >= 0 )
     {
@@ -77,7 +77,7 @@ void __fastcall SharingUI::_UpdateAccName(SharingUI *this)
       if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                   (LPVOID *)v16,
                   v15,
-                  0xFFFFFFFFFFFFFFFFuLL) >= 0 )
+                  (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL) >= 0 )
       {
         DUI_SetElementStringProperty(
           *((struct DirectUI::Element **)this + 75),

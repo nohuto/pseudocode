@@ -11,5 +11,5 @@ void __fastcall CRefCountedCriticalSection::~CRefCountedCriticalSection(CRefCoun
   *(_QWORD *)this = &CRefCountedCriticalSection::`vftable'{for `ICriticalSection'};
   *((_QWORD *)this + 1) = &CRefCountedCriticalSection::`vftable'{for `IAgileObject'};
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 24));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
 }

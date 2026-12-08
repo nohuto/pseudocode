@@ -17,7 +17,7 @@
 
 NTSTATUS __fastcall MiSynchronousPageWrite(
         struct _FILE_OBJECT *a1,
-        __int64 a2,
+        struct _MDL *a2,
         _QWORD *a3,
         _SLIST_ENTRY *a4,
         char a5,
@@ -40,7 +40,7 @@ NTSTATUS __fastcall MiSynchronousPageWrite(
   if ( SectionObjectPointer && SectionObjectPointer->SharedCacheMap )
   {
     __incgsdword(0x89F4u);
-    __addgsdword(0x89F8u, (unsigned int)(*(_DWORD *)(a2 + 40) + 4095) >> 12);
+    __addgsdword(0x89F8u, (a2->ByteCount + 4095) >> 12);
   }
   RelatedDeviceObject = IoGetRelatedDeviceObject(a1);
   Irp = IopAllocateIrpExReturn((__int64)RelatedDeviceObject, RelatedDeviceObject->StackSize, 0);
@@ -96,11 +96,11 @@ LABEL_8:
   Irp[5].Next = a4;
   LODWORD(Irp[1].Next) = ((v17 << 17) + 0x20000) | v18;
   *((_QWORD *)&Irp[4].Next + 1) = a7;
-  Irp[7].Next = (_SLIST_ENTRY *)(*(_QWORD *)(a2 + 32) + *(unsigned int *)(a2 + 44));
+  Irp[7].Next = (_SLIST_ENTRY *)((char *)a2->StartVa + a2->ByteOffset);
   Irp[12].Next = (_SLIST_ENTRY *)a1;
   *((_QWORD *)&Irp[9].Next + 1) = KeGetCurrentThread();
   *(_BYTE *)(v16 - 72) = 4;
-  *(_DWORD *)(v16 - 64) = *(_DWORD *)(a2 + 40);
+  *(_DWORD *)(v16 - 64) = a2->ByteCount;
   *(_QWORD *)(v16 - 48) = *a3;
   *(_BYTE *)(v16 - 70) |= a5;
   *(_QWORD *)(v16 - 24) = a1;

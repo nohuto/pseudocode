@@ -17,21 +17,21 @@ bool __fastcall CAppArrangementSingleTransitionTarget::v_ShouldUseGhostWindow(
   bool v3; // di
   int (__fastcall *v5)(struct IAppLayoutOperationItem *, GUID *, __int64 *); // rbx
   __int64 *v6; // rax
-  __int64 v8; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v8; // [rsp+38h] [rbp+10h] BYREF
 
   v3 = 0;
-  v8 = 0LL;
+  v8.lpVtbl = 0LL;
   if ( (*(unsigned int (__fastcall **)(struct IAppLayoutOperationItem *))(*(_QWORD *)a2 + 88LL))(a2)
-    && (!Geometry::operator==((_DWORD *)this + 43, (_DWORD *)this + 47)
+    && (!Geometry::operator==((_DWORD *)this + 43, (struct tagRECT *)((char *)this + 188))
      || !(*(unsigned int (__fastcall **)(struct IAppLayoutOperationItem *))(*(_QWORD *)a2 + 80LL))(a2)) )
   {
     v5 = *(int (__fastcall **)(struct IAppLayoutOperationItem *, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
     v6 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v8);
     if ( v5(a2, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v6) >= 0 )
     {
-      v3 = (CAppTransitionTargetBase::_GetSpecialTransitionInfo((__int64)this, v8) & 1) == 0;
+      v3 = (CAppTransitionTargetBase::_GetSpecialTransitionInfo((__int64)this, (__int64)v8.lpVtbl) & 1) == 0;
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v8);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v8);
   return v3;
 }

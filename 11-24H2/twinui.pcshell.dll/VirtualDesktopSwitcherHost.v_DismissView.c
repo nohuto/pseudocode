@@ -54,7 +54,7 @@ void __fastcall VirtualDesktopSwitcherHost::v_DismissView(VirtualDesktopSwitcher
   int v22; // [rsp+30h] [rbp-20h]
   unsigned int v23; // [rsp+38h] [rbp-18h] BYREF
   __int128 v24; // [rsp+40h] [rbp-10h]
-  __int64 v25; // [rsp+90h] [rbp+40h] BYREF
+  struct IUnknown v25; // [rsp+90h] [rbp+40h] BYREF
   __int64 v26; // [rsp+98h] [rbp+48h] BYREF
   __int64 v27; // [rsp+A0h] [rbp+50h] BYREF
 
@@ -70,8 +70,8 @@ void __fastcall VirtualDesktopSwitcherHost::v_DismissView(VirtualDesktopSwitcher
   if ( v5 )
   {
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v5 + 72LL))(v5, *((_QWORD *)this + 53));
-    v25 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 52, &v25);
+    v25.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 52, &v25);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
   }
   v6 = *((_QWORD *)this + 36);
@@ -132,11 +132,11 @@ void __fastcall VirtualDesktopSwitcherHost::v_DismissView(VirtualDesktopSwitcher
   }
   _revoke___event_revoker_UIUIElement_Xaml_UI_Windows_winrt___MP8type___abi_UIUIElement_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BCBA_AA_impl_winrt__QEAAXXZ((__int64 *)this + 30);
   _revoke___event_revoker_UIUIElement_Xaml_UI_Windows_winrt___MP8type___abi_UIUIElement_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BCAA_AA_impl_winrt__QEAAXXZ((__int64 *)this + 32);
-  v25 = 0LL;
+  v25.lpVtbl = 0LL;
   v14 = *((_QWORD *)this + 41);
   *((_QWORD *)this + 41) = 0LL;
   v26 = v14;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 41, &v25);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 41, &v25);
   v15 = winrt::weak_ref<winrt::Windows::UI::Xaml::IUIElement4>::get(&v26, &v27);
   _revoke_impl___event_revoker_UIUIElement4_Xaml_UI_Windows_winrt___MP8type___abi_UIUIElement4_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BII_AA_impl_winrt__AEAAXUIUIElement4_Xaml_UI_Windows_3__Z(
     (__int64)this + 328,
@@ -145,16 +145,16 @@ void __fastcall VirtualDesktopSwitcherHost::v_DismissView(VirtualDesktopSwitcher
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);
   }
-  if ( v25 )
+  if ( v25.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v25);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v25);
   }
   _revoke___event_revoker_UIFrameworkElement_Xaml_UI_Windows_winrt___MP8type___abi_UIFrameworkElement_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BBGA_AA_impl_winrt__QEAAXXZ((__int64 *)this + 50);
-  v25 = 0LL;
+  v25.lpVtbl = 0LL;
   v16 = *((_QWORD *)this + 37);
   *((_QWORD *)this + 37) = 0LL;
   v26 = v16;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 37, &v25);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 37, &v25);
   v17 = winrt::weak_ref<winrt::Windows::UI::Xaml::Controls::IListViewBase>::get(&v26, &v27);
   _revoke_impl___event_revoker_UIListViewBase_Controls_Xaml_UI_Windows_winrt___MP8type___abi_UIListViewBase_Controls_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BNA_AA_impl_winrt__AEAAXUIListViewBase_Controls_Xaml_UI_Windows_3__Z(
     (__int64)this + 296,
@@ -163,18 +163,18 @@ void __fastcall VirtualDesktopSwitcherHost::v_DismissView(VirtualDesktopSwitcher
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);
   }
-  if ( v25 )
+  if ( v25.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v25);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v25);
   }
   _revoke___event_revoker_UIListViewBase4_Controls_Xaml_UI_Windows_winrt___MP8type___abi_UIListViewBase4_Controls_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAAXXZ((__int64 *)this + 39);
   _revoke___event_revoker_UIUIElement_Xaml_UI_Windows_winrt___MP8type___abi_UIUIElement_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BBHA_AA_impl_winrt__QEAAXXZ((__int64 *)this + 43);
   _revoke___event_revoker_UIUIElement_Xaml_UI_Windows_winrt___MP8type___abi_UIUIElement_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BBIA_AA_impl_winrt__QEAAXXZ((__int64 *)this + 45);
-  v25 = 0LL;
+  v25.lpVtbl = 0LL;
   v18 = *((_QWORD *)this + 34);
   *((_QWORD *)this + 34) = 0LL;
   v26 = v18;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 34, &v25);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 34, &v25);
   v19 = winrt::weak_ref<winrt::Windows::UI::Xaml::IUIElement3>::get(&v26, &v27);
   _revoke_impl___event_revoker_UITileCollection_StartScreen_UI_WindowsUdk_winrt___MP8type___abi_UITileCollection_StartScreen_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BFI_AA_impl_winrt__AEAAXUITileCollection_StartScreen_UI_WindowsUdk_3__Z(
     (__int64)this + 272,
@@ -183,15 +183,15 @@ void __fastcall VirtualDesktopSwitcherHost::v_DismissView(VirtualDesktopSwitcher
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);
   }
-  if ( v25 )
+  if ( v25.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v25);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v25);
   }
   if ( *((_QWORD *)this + 49) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 49);
-    v25 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 49, &v25);
+    v25.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 49, &v25);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
   }
   if ( v13 != &v20 )

@@ -54,80 +54,81 @@ __int64 __fastcall ObQueryNameStringMode(volatile signed __int64 *a1, __int64 a2
   volatile signed __int64 *v10; // r13
   volatile signed __int64 *v11; // r15
   __int64 v12; // rdx
-  PESILO CurrentSilo; // rax
+  _EJOB *CurrentSilo; // rax
   volatile signed __int64 *v15; // rax
-  ULONG_PTR v16; // rcx
+  struct _KLOCK_ENTRIES *v16; // r9
+  char *v17; // rcx
   struct _KTHREAD *CurrentThread; // rax
-  _BYTE *v18; // rdx
-  volatile signed __int64 *v19; // r10
-  ULONG_PTR v20; // rax
-  volatile signed __int64 *v21; // rcx
-  unsigned int v22; // edx
-  struct _KTHREAD *v23; // rax
-  _BYTE *v24; // rdx
-  volatile signed __int64 *v25; // r10
-  signed __int64 v26; // r8
-  char v27; // cl
-  PVOID *v28; // rdx
-  ULONG_PTR v29; // rcx
-  char v30; // al
-  unsigned __int64 v31; // r9
-  char *v32; // rax
+  _BYTE *v19; // rdx
+  unsigned __int64 *v20; // r10
+  ULONG_PTR v21; // rax
+  volatile signed __int64 *v22; // rcx
+  unsigned int v23; // edx
+  struct _KTHREAD *v24; // rax
+  _BYTE *v25; // rdx
+  unsigned __int64 *v26; // r10
+  signed __int64 v27; // r8
+  char v28; // cl
+  PVOID *v29; // rdx
+  ULONG_PTR v30; // rcx
+  char v31; // al
+  struct _KLOCK_ENTRIES *v32; // rax
   char v33; // dl
   size_t v34; // r8
-  char *v35; // rax
+  struct _KLOCK_ENTRIES *v35; // rax
   volatile void *v36; // r9
-  struct _KTHREAD *v37; // rax
-  AutoBoost *v38; // rdx
-  volatile signed __int64 *v39; // r10
-  volatile signed __int64 *v40; // rdx
-  char *v41; // r9
-  char *v42; // rax
-  char *v43; // rax
-  char v44; // cl
-  int v45; // edx
-  char v46; // al
-  char *v47; // rax
-  struct _KTHREAD *v48; // rax
-  AutoBoost *v49; // rdx
-  volatile signed __int64 *v50; // r10
-  signed __int64 v51; // r8
-  size_t v52; // r8
-  char *v53; // rax
-  volatile void *v54; // rdx
-  ULONG_PTR v55; // rdx
-  ULONG_PTR v56; // rcx
-  char *v57; // rax
-  char v58; // [rsp+40h] [rbp-F8h]
-  char v59; // [rsp+41h] [rbp-F7h]
+  struct _KLOCK_ENTRIES *v37; // r9
+  struct _KTHREAD *v38; // rax
+  AutoBoost *v39; // rdx
+  unsigned __int64 *v40; // r10
+  struct _KLOCK_ENTRIES *v41; // r9
+  volatile signed __int64 *v42; // rdx
+  struct _KLOCK_ENTRIES *v43; // rax
+  struct _KLOCK_ENTRIES *v44; // rax
+  char v45; // cl
+  int v46; // edx
+  char v47; // al
+  char *v48; // rax
+  struct _KTHREAD *v49; // rax
+  AutoBoost *v50; // rdx
+  unsigned __int64 *v51; // r10
+  signed __int64 v52; // r8
+  size_t v53; // r8
+  char *v54; // rax
+  volatile void *v55; // rdx
+  ULONG_PTR v56; // rdx
+  ULONG_PTR v57; // rcx
+  char *v58; // rax
+  char v59; // [rsp+40h] [rbp-F8h]
+  char v60; // [rsp+41h] [rbp-F7h]
   unsigned int Src; // [rsp+48h] [rbp-F0h]
-  char *Srca; // [rsp+48h] [rbp-F0h]
-  char *Srcb; // [rsp+48h] [rbp-F0h]
+  struct _KLOCK_ENTRIES *Srca; // [rsp+48h] [rbp-F0h]
+  struct _KLOCK_ENTRIES *Srcb; // [rsp+48h] [rbp-F0h]
   char *Srcc; // [rsp+48h] [rbp-F0h]
   ULONG_PTR BugCheckParameter2; // [rsp+50h] [rbp-E8h]
-  volatile signed __int64 *BugCheckParameter2a; // [rsp+50h] [rbp-E8h]
-  volatile signed __int64 *BugCheckParameter2b; // [rsp+50h] [rbp-E8h]
-  char *v67; // [rsp+58h] [rbp-E0h]
-  __int64 v68; // [rsp+58h] [rbp-E0h]
-  _BYTE *v69; // [rsp+60h] [rbp-D8h]
+  unsigned __int64 *BugCheckParameter2a; // [rsp+50h] [rbp-E8h]
+  unsigned __int64 *BugCheckParameter2b; // [rsp+50h] [rbp-E8h]
+  char *v68; // [rsp+58h] [rbp-E0h]
+  __int64 v69; // [rsp+58h] [rbp-E0h]
   _BYTE *v70; // [rsp+60h] [rbp-D8h]
-  volatile signed __int64 *v71; // [rsp+60h] [rbp-D8h]
-  char *v72; // [rsp+60h] [rbp-D8h]
-  int v73; // [rsp+68h] [rbp-D0h]
-  unsigned int v74; // [rsp+7Ch] [rbp-BCh]
-  int v75; // [rsp+84h] [rbp-B4h]
-  volatile signed __int64 *v76; // [rsp+90h] [rbp-A8h]
-  int v77; // [rsp+A0h] [rbp-98h]
-  _BYTE *v78; // [rsp+C0h] [rbp-78h]
-  volatile signed __int64 *v79; // [rsp+D0h] [rbp-68h]
-  AutoBoost *v80; // [rsp+D0h] [rbp-68h]
+  _BYTE *v71; // [rsp+60h] [rbp-D8h]
+  volatile signed __int64 *v72; // [rsp+60h] [rbp-D8h]
+  char *v73; // [rsp+60h] [rbp-D8h]
+  int v74; // [rsp+68h] [rbp-D0h]
+  unsigned int v75; // [rsp+7Ch] [rbp-BCh]
+  int v76; // [rsp+84h] [rbp-B4h]
+  volatile signed __int64 *v77; // [rsp+90h] [rbp-A8h]
+  int v78; // [rsp+A0h] [rbp-98h]
+  _BYTE *v79; // [rsp+C0h] [rbp-78h]
+  volatile signed __int64 *v80; // [rsp+D0h] [rbp-68h]
   AutoBoost *v81; // [rsp+D0h] [rbp-68h]
+  AutoBoost *v82; // [rsp+D0h] [rbp-68h]
 
   v9 = 0;
-  v74 = 0;
+  v75 = 0;
   v10 = 0LL;
   v11 = a1 - 6;
-  v78 = (char *)a1 - 22;
+  v79 = (char *)a1 - 22;
   if ( (*((_BYTE *)a1 - 22) & 2) != 0 )
   {
     BugCheckParameter2 = (ULONG_PTR)v11 - (unsigned __int8)ObpInfoMaskToOffset[*((_BYTE *)a1 - 22) & 3];
@@ -142,18 +143,18 @@ __int64 __fastcall ObQueryNameStringMode(volatile signed __int64 *a1, __int64 a2
   }
   if ( !*(_QWORD *)(ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *((_BYTE *)a1 - 24) ^ BYTE1(v11))] + 160) )
   {
-    v59 = 1;
-    v58 = 0;
-    v73 = -1073741823;
+    v60 = 1;
+    v59 = 0;
+    v74 = -1073741823;
     CurrentSilo = PsGetCurrentSilo();
-    v15 = (volatile signed __int64 *)OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO((__int64)CurrentSilo);
-    v76 = v15;
-    v16 = BugCheckParameter2;
+    v15 = (volatile signed __int64 *)OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO(CurrentSilo);
+    v77 = v15;
+    v17 = (char *)BugCheckParameter2;
     while ( 1 )
     {
       while ( 1 )
       {
-        if ( !v16 )
+        if ( !v17 )
         {
           *a4 = 16;
           if ( a3 < 0x10 )
@@ -173,189 +174,197 @@ __int64 __fastcall ObQueryNameStringMode(volatile signed __int64 *a1, __int64 a2
         }
         if ( a1 == v15 || a1 == ObpRootDirectoryObject )
         {
-          v22 = 2;
+          v23 = 2;
 LABEL_48:
-          v74 = v22 + 18;
-          *a4 = v22 + 18;
-          if ( a3 < v22 + 18 )
+          v75 = v23 + 18;
+          *a4 = v23 + 18;
+          if ( a3 < v23 + 18 )
           {
-            v30 = 0;
-            v73 = -1073741820;
-            v59 = 0;
+            v31 = 0;
+            v74 = -1073741820;
+            v60 = 0;
           }
           else
           {
-            v30 = v59;
+            v31 = v60;
           }
         }
         else
         {
           CurrentThread = KeGetCurrentThread();
           --CurrentThread->KernelApcDisable;
-          v18 = (_BYTE *)KeAbPreAcquire((struct _KTHREAD *)(a1 - 4), 0LL);
-          v69 = v18;
-          v19 = a1 - 4;
+          v19 = (_BYTE *)KeAbPreAcquire((__int64)(a1 - 4), 0LL, 0LL, v16);
+          v70 = v19;
+          v20 = (unsigned __int64 *)(a1 - 4);
           if ( _InterlockedCompareExchange64(a1 - 4, 17LL, 0LL) )
           {
-            ExfAcquirePushLockSharedEx(a1 - 4, 0LL, v18, a1 - 4);
-            v19 = a1 - 4;
-            v18 = v69;
+            ExfAcquirePushLockSharedEx(
+              (unsigned __int64 *)a1 - 4,
+              0,
+              (AutoBoost *)v19,
+              (struct _KLOCK_ENTRIES *)(a1 - 4));
+            v20 = (unsigned __int64 *)(a1 - 4);
+            v19 = v70;
           }
-          if ( v18 )
+          if ( v19 )
           {
             if ( (KiAbpGlobalState & 1) != 0 )
             {
-              AutoBoost::KiAbpPostAcquire((AutoBoost *)v18, v18);
+              AutoBoost::KiAbpPostAcquire((AutoBoost *)v19, v19);
             }
             else
             {
-              v18[10] = 1;
+              v19[10] = 1;
             }
           }
-          v20 = BugCheckParameter2;
-          v67 = *(char **)BugCheckParameter2;
+          v21 = BugCheckParameter2;
+          v68 = *(char **)BugCheckParameter2;
           if ( *(_QWORD *)BugCheckParameter2 )
           {
             PsReferenceSiloContext(*(PVOID *)BugCheckParameter2);
-            v10 = (volatile signed __int64 *)v67;
-            v20 = BugCheckParameter2;
-            v19 = a1 - 4;
+            v10 = (volatile signed __int64 *)v68;
+            v21 = BugCheckParameter2;
+            v20 = (unsigned __int64 *)(a1 - 4);
           }
-          Src = *(unsigned __int16 *)(v20 + 8) + 2;
-          if ( _InterlockedCompareExchange64(v19, 0LL, 17LL) != 17 )
+          Src = *(unsigned __int16 *)(v21 + 8) + 2;
+          if ( _InterlockedCompareExchange64((volatile signed __int64 *)v20, 0LL, 17LL) != 17 )
           {
-            ExfReleasePushLockShared(v19);
-            v19 = a1 - 4;
+            ExfReleasePushLockShared(v20);
+            v20 = (unsigned __int64 *)(a1 - 4);
           }
-          KeAbPostRelease((ULONG_PTR)v19);
+          KeAbPostRelease((ULONG_PTR)v20);
           KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-          v21 = (volatile signed __int64 *)v67;
-          v22 = Src;
-          while ( v21 != v76 && v21 != ObpRootDirectoryObject && v21 && (v21[42] & 0x20) == 0 )
+          v22 = (volatile signed __int64 *)v68;
+          v23 = Src;
+          while ( v22 != v77 && v22 != ObpRootDirectoryObject && v22 && (v22[42] & 0x20) == 0 )
           {
-            v79 = v21 - 6;
-            v23 = KeGetCurrentThread();
-            --v23->KernelApcDisable;
-            BugCheckParameter2a = v21 - 4;
-            v24 = (_BYTE *)KeAbPreAcquire((struct _KTHREAD *)(v21 - 4), 0LL);
-            v70 = v24;
-            v25 = BugCheckParameter2a;
-            v26 = 17LL;
-            if ( _InterlockedCompareExchange64(BugCheckParameter2a, 17LL, 0LL) )
+            v80 = v22 - 6;
+            v24 = KeGetCurrentThread();
+            --v24->KernelApcDisable;
+            BugCheckParameter2a = (unsigned __int64 *)(v22 - 4);
+            v25 = (_BYTE *)KeAbPreAcquire((__int64)(v22 - 4), 0LL, 0LL, v16);
+            v71 = v25;
+            v26 = BugCheckParameter2a;
+            v27 = 17LL;
+            if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2a, 17LL, 0LL) )
             {
-              ExfAcquirePushLockSharedEx(BugCheckParameter2a, 0LL, v24, BugCheckParameter2a);
-              v25 = BugCheckParameter2a;
-              v24 = v70;
-              v26 = 17LL;
+              ExfAcquirePushLockSharedEx(
+                BugCheckParameter2a,
+                0,
+                (AutoBoost *)v25,
+                (struct _KLOCK_ENTRIES *)BugCheckParameter2a);
+              v26 = BugCheckParameter2a;
+              v25 = v71;
+              v27 = 17LL;
             }
-            if ( v24 )
+            if ( v25 )
             {
               if ( (KiAbpGlobalState & 1) != 0 )
               {
-                AutoBoost::KiAbpPostAcquire((AutoBoost *)v24, v24);
+                AutoBoost::KiAbpPostAcquire((AutoBoost *)v25, v25);
               }
               else
               {
-                v24[10] = 1;
+                v25[10] = 1;
               }
             }
-            v27 = *(v67 - 22);
-            if ( (v27 & 2) != 0 )
+            v28 = *(v68 - 22);
+            if ( (v28 & 2) != 0 )
             {
-              v28 = (PVOID *)((char *)v79 - (unsigned __int8)ObpInfoMaskToOffset[v27 & 3]);
+              v29 = (PVOID *)((char *)v80 - (unsigned __int8)ObpInfoMaskToOffset[v28 & 3]);
             }
             else
             {
-              v28 = 0LL;
+              v29 = 0LL;
             }
-            if ( !v28 || (v67 = (char *)*v28) == 0LL )
+            if ( !v29 || (v68 = (char *)*v29) == 0LL )
             {
-              if ( v26 != _InterlockedCompareExchange64(v25, 0LL, v26) )
+              if ( v27 != _InterlockedCompareExchange64((volatile signed __int64 *)v26, 0LL, v27) )
               {
-                ExfReleasePushLockShared(v25);
-                v25 = BugCheckParameter2a;
+                ExfReleasePushLockShared(v26);
+                v26 = BugCheckParameter2a;
               }
-              KeAbPostRelease((ULONG_PTR)v25);
+              KeAbPostRelease((ULONG_PTR)v26);
               KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-              v22 = Src + 8;
+              v23 = Src + 8;
               break;
             }
-            Src += *((unsigned __int16 *)v28 + 4) + 2;
-            PsReferenceSiloContext(*v28);
-            v29 = (ULONG_PTR)BugCheckParameter2a;
-            if ( _InterlockedCompareExchange64(BugCheckParameter2a, 0LL, 17LL) != 17 )
+            Src += *((unsigned __int16 *)v29 + 4) + 2;
+            PsReferenceSiloContext(*v29);
+            v30 = (ULONG_PTR)BugCheckParameter2a;
+            if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2a, 0LL, 17LL) != 17 )
             {
               ExfReleasePushLockShared(BugCheckParameter2a);
-              v29 = (ULONG_PTR)BugCheckParameter2a;
+              v30 = (ULONG_PTR)BugCheckParameter2a;
             }
-            KeAbPostRelease(v29);
+            KeAbPostRelease(v30);
             KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
             ObfDereferenceObject((PVOID)v10);
-            v21 = (volatile signed __int64 *)v67;
-            v10 = (volatile signed __int64 *)v67;
-            v22 = Src;
+            v22 = (volatile signed __int64 *)v68;
+            v10 = (volatile signed __int64 *)v68;
+            v23 = Src;
             if ( Src > 0xFFFF )
             {
               goto LABEL_54;
             }
           }
-          if ( v22 <= 0xFFFF )
+          if ( v23 <= 0xFFFF )
           {
             goto LABEL_48;
           }
 LABEL_54:
-          v30 = 0;
-          v73 = -1073741562;
-          v59 = 0;
+          v31 = 0;
+          v74 = -1073741562;
+          v60 = 0;
         }
         if ( v10 )
         {
           ObfDereferenceObject((PVOID)v10);
           v10 = 0LL;
-          v30 = v59;
+          v31 = v60;
         }
-        if ( !v30 )
+        if ( !v31 )
         {
-          v9 = v73;
+          v9 = v74;
           goto LABEL_8;
         }
-        v16 = (*v78 & 2) != 0 ? (ULONG_PTR)v11 - (unsigned __int8)ObpInfoMaskToOffset[*v78 & 3] : 0LL;
-        BugCheckParameter2 = v16;
-        if ( v16 )
+        v17 = (*v79 & 2) != 0 ? (char *)v11 - (unsigned __int8)ObpInfoMaskToOffset[*v79 & 3] : 0LL;
+        BugCheckParameter2 = (ULONG_PTR)v17;
+        if ( v17 )
         {
           break;
         }
 LABEL_141:
-        v15 = v76;
+        v15 = v77;
       }
-      v31 = a2 + 16;
-      v32 = (char *)(a2 + v74 - 2);
+      v16 = (struct _KLOCK_ENTRIES *)(a2 + 16);
+      v32 = (struct _KLOCK_ENTRIES *)(a2 + v75 - 2);
       Srca = v32;
       v33 = a5;
       if ( a5 )
       {
-        RtlWriteUShortToUser((_WORD *)(a2 + v74 - 2), 0);
-        v16 = BugCheckParameter2;
-        v32 = (char *)(a2 + v74 - 2);
+        RtlWriteUShortToUser((_WORD *)(a2 + v75 - 2), 0);
+        v17 = (char *)BugCheckParameter2;
+        v32 = (struct _KLOCK_ENTRIES *)(a2 + v75 - 2);
         v33 = a5;
-        v31 = a2 + 16;
+        v16 = (struct _KLOCK_ENTRIES *)(a2 + 16);
       }
       else
       {
-        *(_WORD *)v32 = 0;
+        LOWORD(v32->Thread) = 0;
       }
-      if ( a1 != v76 && a1 != ObpRootDirectoryObject )
+      if ( a1 != v77 && a1 != ObpRootDirectoryObject )
       {
-        v34 = *(unsigned __int16 *)(v16 + 8);
-        v35 = &v32[-v34];
+        v34 = *((unsigned __int16 *)v17 + 4);
+        v35 = (struct _KLOCK_ENTRIES *)((char *)v32 - v34);
         Srca = v35;
-        if ( (unsigned __int64)v35 <= v31 )
+        if ( v35 <= v16 )
         {
-          v46 = 1;
-          v58 = 1;
+          v47 = 1;
+          v59 = 1;
           goto LABEL_136;
         }
-        v36 = *(volatile void **)(v16 + 16);
+        v36 = (volatile void *)*((_QWORD *)v17 + 2);
         if ( v33 )
         {
           RtlCopyToUser(v35, v36, v34);
@@ -364,244 +373,244 @@ LABEL_141:
         {
           RtlCopyVolatileMemory(v35, v36, v34);
         }
-        v37 = KeGetCurrentThread();
-        --v37->KernelApcDisable;
-        v38 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(a1 - 4), 0LL);
-        v80 = v38;
-        v39 = a1 - 4;
+        v38 = KeGetCurrentThread();
+        --v38->KernelApcDisable;
+        v39 = (AutoBoost *)KeAbPreAcquire((__int64)(a1 - 4), 0LL, 0LL, v37);
+        v81 = v39;
+        v40 = (unsigned __int64 *)(a1 - 4);
         if ( _InterlockedCompareExchange64(a1 - 4, 17LL, 0LL) )
         {
-          ExfAcquirePushLockSharedEx(a1 - 4, 0LL, v38, a1 - 4);
-          v39 = a1 - 4;
-          v38 = v80;
+          ExfAcquirePushLockSharedEx((unsigned __int64 *)a1 - 4, 0, v39, (struct _KLOCK_ENTRIES *)(a1 - 4));
+          v40 = (unsigned __int64 *)(a1 - 4);
+          v39 = v81;
         }
-        if ( v38 )
+        if ( v39 )
         {
           if ( (KiAbpGlobalState & 1) != 0 )
           {
-            AutoBoost::KiAbpPostAcquire(v38, v38);
+            AutoBoost::KiAbpPostAcquire(v39, v39);
           }
           else
           {
-            *((_BYTE *)v38 + 10) = 1;
+            *((_BYTE *)v39 + 10) = 1;
           }
         }
-        v71 = *(volatile signed __int64 **)BugCheckParameter2;
+        v72 = *(volatile signed __int64 **)BugCheckParameter2;
         if ( *(_QWORD *)BugCheckParameter2 )
         {
           PsReferenceSiloContext(*(PVOID *)BugCheckParameter2);
-          v10 = v71;
-          v39 = a1 - 4;
+          v10 = v72;
+          v40 = (unsigned __int64 *)(a1 - 4);
         }
-        if ( _InterlockedCompareExchange64(v39, 0LL, 17LL) != 17 )
+        if ( _InterlockedCompareExchange64((volatile signed __int64 *)v40, 0LL, 17LL) != 17 )
         {
-          ExfReleasePushLockShared(v39);
-          v39 = a1 - 4;
+          ExfReleasePushLockShared(v40);
+          v40 = (unsigned __int64 *)(a1 - 4);
         }
-        KeAbPostRelease((ULONG_PTR)v39);
+        KeAbPostRelease((ULONG_PTR)v40);
         KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
         while ( 1 )
         {
-          v40 = v71;
-          if ( v71 == v76 || v71 == ObpRootDirectoryObject || !v71 )
+          v42 = v72;
+          if ( v72 == v77 || v72 == ObpRootDirectoryObject || !v72 )
           {
             break;
           }
-          v42 = Srca;
-          if ( (v71[42] & 0x20) != 0 )
+          v43 = Srca;
+          if ( (v72[42] & 0x20) != 0 )
           {
-            v41 = (char *)(a2 + 16);
+            v16 = (struct _KLOCK_ENTRIES *)(a2 + 16);
             goto LABEL_82;
           }
-          v47 = Srca - 2;
-          Srcc = Srca - 2;
+          v48 = (char *)&Srca[-1].Entries[0].BoostBitmap.2 + 6;
+          Srcc = (char *)&Srca[-1].Entries[0].BoostBitmap.2 + 6;
           if ( a5 )
           {
-            RtlWriteUShortToUser(v47, 92);
-            v40 = v71;
+            RtlWriteUShortToUser(v48, 92);
+            v42 = v72;
           }
           else
           {
-            *(_WORD *)v47 = 92;
+            *(_WORD *)v48 = 92;
           }
-          if ( (*((_BYTE *)v40 - 22) & 2) != 0 )
+          if ( (*((_BYTE *)v42 - 22) & 2) != 0 )
           {
-            v68 = (__int64)v40 - (unsigned __int8)ObpInfoMaskToOffset[*((_BYTE *)v40 - 22) & 3] - 48;
+            v69 = (__int64)v42 - (unsigned __int8)ObpInfoMaskToOffset[*((_BYTE *)v42 - 22) & 3] - 48;
           }
           else
           {
-            v68 = 0LL;
+            v69 = 0LL;
           }
-          v48 = KeGetCurrentThread();
-          --v48->KernelApcDisable;
-          BugCheckParameter2b = v40 - 4;
-          v49 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v40 - 4), 0LL);
-          v81 = v49;
-          v50 = BugCheckParameter2b;
-          v51 = 17LL;
-          if ( _InterlockedCompareExchange64(BugCheckParameter2b, 17LL, 0LL) )
+          v49 = KeGetCurrentThread();
+          --v49->KernelApcDisable;
+          BugCheckParameter2b = (unsigned __int64 *)(v42 - 4);
+          v50 = (AutoBoost *)KeAbPreAcquire((__int64)(v42 - 4), 0LL, 0LL, v41);
+          v82 = v50;
+          v51 = BugCheckParameter2b;
+          v52 = 17LL;
+          if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2b, 17LL, 0LL) )
           {
-            ExfAcquirePushLockSharedEx(BugCheckParameter2b, 0LL, v49, BugCheckParameter2b);
-            v50 = BugCheckParameter2b;
-            v49 = v81;
-            v51 = 17LL;
+            ExfAcquirePushLockSharedEx(BugCheckParameter2b, 0, v50, (struct _KLOCK_ENTRIES *)BugCheckParameter2b);
+            v51 = BugCheckParameter2b;
+            v50 = v82;
+            v52 = 17LL;
           }
-          if ( v49 )
+          if ( v50 )
           {
             if ( (KiAbpGlobalState & 1) != 0 )
             {
-              AutoBoost::KiAbpPostAcquire(v49, v49);
+              AutoBoost::KiAbpPostAcquire(v50, v50);
             }
             else
             {
-              *((_BYTE *)v49 + 10) = 1;
+              *((_BYTE *)v50 + 10) = 1;
             }
           }
-          if ( !v68 || !*(_QWORD *)v68 )
+          if ( !v69 || !*(_QWORD *)v69 )
           {
-            if ( v51 != _InterlockedCompareExchange64(v50, 0LL, v51) )
+            if ( v52 != _InterlockedCompareExchange64((volatile signed __int64 *)v51, 0LL, v52) )
             {
-              ExfReleasePushLockShared(v50);
-              v50 = BugCheckParameter2b;
+              ExfReleasePushLockShared(v51);
+              v51 = BugCheckParameter2b;
             }
-            KeAbPostRelease((ULONG_PTR)v50);
+            KeAbPostRelease((ULONG_PTR)v51);
             KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-            v57 = Srcc - 6;
-            Srca = v57;
-            if ( (unsigned __int64)v57 >= a2 + 16 )
+            v58 = Srcc - 6;
+            Srca = (struct _KLOCK_ENTRIES *)v58;
+            if ( (unsigned __int64)v58 >= a2 + 16 )
             {
-              v72 = v57;
+              v73 = v58;
             }
             else
             {
-              v57 = (char *)(a2 + 16);
-              Srca = (char *)(a2 + 16);
-              v72 = (char *)(a2 + 16);
+              v58 = (char *)(a2 + 16);
+              Srca = (struct _KLOCK_ENTRIES *)(a2 + 16);
+              v73 = (char *)(a2 + 16);
             }
             if ( a5 )
             {
-              RtlCopyToUser(v57, L"...", 6uLL);
+              RtlCopyToUser(v58, L"...", 6uLL);
             }
             else
             {
-              RtlCopyVolatileMemory(v57, L"...", 6uLL);
+              RtlCopyVolatileMemory(v58, L"...", 6uLL);
             }
-            v41 = (char *)(a2 + 16);
-            if ( v72 == (char *)(a2 + 16) )
+            v16 = (struct _KLOCK_ENTRIES *)(a2 + 16);
+            if ( v73 == (char *)(a2 + 16) )
             {
-              v42 = v72 + 2;
+              v43 = (struct _KLOCK_ENTRIES *)(v73 + 2);
               goto LABEL_82;
             }
             goto LABEL_81;
           }
           ObfDereferenceObject((PVOID)v10);
-          v10 = *(volatile signed __int64 **)v68;
-          v71 = *(volatile signed __int64 **)v68;
-          PsReferenceSiloContext(*(PVOID *)v68);
-          v52 = *(unsigned __int16 *)(v68 + 8);
-          v53 = &Srcc[-v52];
-          Srca = v53;
-          if ( (unsigned __int64)v53 <= a2 + 16 )
+          v10 = *(volatile signed __int64 **)v69;
+          v72 = *(volatile signed __int64 **)v69;
+          PsReferenceSiloContext(*(PVOID *)v69);
+          v53 = *(unsigned __int16 *)(v69 + 8);
+          v54 = &Srcc[-v53];
+          Srca = (struct _KLOCK_ENTRIES *)v54;
+          if ( (unsigned __int64)v54 <= a2 + 16 )
           {
-            v58 = 1;
-            v56 = (ULONG_PTR)BugCheckParameter2b;
-            if ( _InterlockedCompareExchange64(BugCheckParameter2b, 0LL, 17LL) != 17 )
+            v59 = 1;
+            v57 = (ULONG_PTR)BugCheckParameter2b;
+            if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2b, 0LL, 17LL) != 17 )
             {
               ExfReleasePushLockShared(BugCheckParameter2b);
-              v56 = (ULONG_PTR)BugCheckParameter2b;
+              v57 = (ULONG_PTR)BugCheckParameter2b;
             }
-            KeAbPostRelease(v56);
+            KeAbPostRelease(v57);
             KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-            v46 = 1;
+            v47 = 1;
             goto LABEL_136;
           }
-          v54 = *(volatile void **)(v68 + 16);
+          v55 = *(volatile void **)(v69 + 16);
           if ( a5 )
           {
-            RtlCopyToUser(v53, v54, v52);
+            RtlCopyToUser(v54, v55, v53);
           }
           else
           {
-            RtlCopyVolatileMemory(v53, v54, v52);
+            RtlCopyVolatileMemory(v54, v55, v53);
           }
-          v55 = (ULONG_PTR)BugCheckParameter2b;
-          if ( _InterlockedCompareExchange64(BugCheckParameter2b, 0LL, 17LL) != 17 )
+          v56 = (ULONG_PTR)BugCheckParameter2b;
+          if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2b, 0LL, 17LL) != 17 )
           {
             ExfReleasePushLockShared(BugCheckParameter2b);
-            v55 = (ULONG_PTR)BugCheckParameter2b;
+            v56 = (ULONG_PTR)BugCheckParameter2b;
           }
-          KeAbPostRelease(v55);
+          KeAbPostRelease(v56);
           KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
         }
       }
-      v41 = (char *)(a2 + 16);
+      v16 = (struct _KLOCK_ENTRIES *)(a2 + 16);
 LABEL_81:
-      v42 = Srca;
+      v43 = Srca;
 LABEL_82:
-      v43 = v42 - 2;
-      Srcb = v43;
-      v44 = a5;
+      v44 = (struct _KLOCK_ENTRIES *)((char *)v43 - 2);
+      Srcb = v44;
+      v45 = a5;
       if ( a5 )
       {
-        RtlWriteUShortToUser(v43, 92);
-        v44 = a5;
-        v41 = (char *)(a2 + 16);
+        RtlWriteUShortToUser(v44, 92);
+        v45 = a5;
+        v16 = (struct _KLOCK_ENTRIES *)(a2 + 16);
       }
       else
       {
-        *(_WORD *)v43 = 92;
+        LOWORD(v44->Thread) = 92;
       }
-      v45 = (unsigned __int16)(a2 + v74 - (_WORD)Srcb);
-      v75 = v45;
-      HIWORD(v77) = a2 + v74 - (_WORD)Srcb;
-      LOWORD(v77) = v45 - 2;
-      if ( v44 )
+      v46 = (unsigned __int16)(a2 + v75 - (_WORD)Srcb);
+      v76 = v46;
+      HIWORD(v78) = a2 + v75 - (_WORD)Srcb;
+      LOWORD(v78) = v46 - 2;
+      if ( v45 )
       {
-        RtlWriteULongToUser((_DWORD *)a2, v77);
+        RtlWriteULongToUser((_DWORD *)a2, v78);
         RtlWriteULong64ToUser((_QWORD *)(a2 + 8), a2 + 16);
-        v44 = a5;
-        LOWORD(v45) = v75;
-        v41 = (char *)(a2 + 16);
+        v45 = a5;
+        LOWORD(v46) = v76;
+        v16 = (struct _KLOCK_ENTRIES *)(a2 + 16);
       }
       else
       {
-        *(_DWORD *)a2 = v77;
-        *(_QWORD *)(a2 + 8) = v41;
+        *(_DWORD *)a2 = v78;
+        *(_QWORD *)(a2 + 8) = v16;
       }
-      if ( v41 != Srcb )
+      if ( v16 != Srcb )
       {
-        if ( v44 )
+        if ( v45 )
         {
-          RtlMoveToUserFromUser(v41, Srcb, (unsigned __int16)v45);
+          RtlMoveToUserFromUser(v16, Srcb, (unsigned __int16)v46);
         }
         else
         {
-          memmove(v41, Srcb, (unsigned __int16)v45);
+          memmove(v16, Srcb, (unsigned __int16)v46);
         }
-        *a4 = v75 + 16;
+        *a4 = v76 + 16;
       }
-      v46 = 0;
+      v47 = 0;
 LABEL_136:
       if ( v10 )
       {
         ObfDereferenceObject((PVOID)v10);
-        v46 = v58;
+        v47 = v59;
       }
-      if ( !v46 )
+      if ( !v47 )
       {
         goto LABEL_9;
       }
-      if ( (*v78 & 2) == 0 )
+      if ( (*v79 & 2) == 0 )
       {
-        v16 = 0LL;
+        v17 = 0LL;
         BugCheckParameter2 = 0LL;
-        v58 = 0;
+        v59 = 0;
         goto LABEL_141;
       }
-      v16 = (ULONG_PTR)v11 - (unsigned __int8)ObpInfoMaskToOffset[*v78 & 3];
-      BugCheckParameter2 = v16;
-      v58 = 0;
-      v15 = v76;
+      v17 = (char *)v11 - (unsigned __int8)ObpInfoMaskToOffset[*v79 & 3];
+      BugCheckParameter2 = (ULONG_PTR)v17;
+      v59 = 0;
+      v15 = v77;
     }
   }
   if ( BugCheckParameter2 && *(_WORD *)(BugCheckParameter2 + 8) )

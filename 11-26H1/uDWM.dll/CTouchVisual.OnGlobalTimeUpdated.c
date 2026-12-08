@@ -11,7 +11,7 @@ __int64 __fastcall CTouchVisual::OnGlobalTimeUpdated(CTouchVisual *this)
 {
   _DWORD *v1; // rax
   __int64 v2; // r9
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v4);
   (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v2 + 24LL))(v2, (unsigned int)*v1);

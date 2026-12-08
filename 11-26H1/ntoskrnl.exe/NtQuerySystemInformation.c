@@ -109,7 +109,7 @@ LABEL_20:
       goto LABEL_18;
     }
 LABEL_19:
-    PrimaryGroupThread = KeQueryPrimaryGroupThread((__int64)KeGetCurrentThread());
+    PrimaryGroupThread = KeQueryPrimaryGroupThread(KeGetCurrentThread());
     goto LABEL_20;
   }
   v14 = SystemInformationClass - 100;

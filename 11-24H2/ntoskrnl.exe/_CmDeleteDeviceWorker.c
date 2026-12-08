@@ -27,11 +27,11 @@ __int64 __fastcall CmDeleteDeviceWorker(_QWORD *a1, WCHAR *a2, __int16 a3)
 {
   WCHAR *v5; // r13
   PVOID v6; // r14
-  PVOID Pool2; // rsi
+  GUID *Pool2; // rsi
   unsigned int v8; // r15d
   int DeviceContainerIdFromBase; // ebx
   int DeviceRegProp; // eax
-  int v11; // r15d
+  WCHAR *v11; // r15
   int ObjectProperty; // eax
   const WCHAR *v13; // rdi
   int MatchingFilteredDeviceInterfaceList; // eax
@@ -53,7 +53,7 @@ __int64 __fastcall CmDeleteDeviceWorker(_QWORD *a1, WCHAR *a2, __int16 a3)
   unsigned __int64 v31; // rbx
   unsigned int i; // eax
   __int64 v33; // rax
-  unsigned int v34; // [rsp+40h] [rbp-C0h]
+  ULONG v34; // [rsp+40h] [rbp-C0h]
   unsigned int NumberOfBytes; // [rsp+60h] [rbp-A0h] BYREF
   unsigned int NumberOfBytes_4; // [rsp+64h] [rbp-9Ch] BYREF
   unsigned int v37; // [rsp+68h] [rbp-98h] BYREF
@@ -83,19 +83,11 @@ __int64 __fastcall CmDeleteDeviceWorker(_QWORD *a1, WCHAR *a2, __int16 a3)
   {
     return (unsigned int)-1073741811;
   }
-  DeviceContainerIdFromBase = CmOpenDeviceRegKey((_DWORD)a1, (_DWORD)a2, 16, 0, 33619970, 0, (__int64)&Handle, 0LL);
+  DeviceContainerIdFromBase = CmOpenDeviceRegKey(a1, a2, 16, 0, 33619970, 0, (__int64)&Handle, 0LL);
   if ( DeviceContainerIdFromBase >= 0 )
   {
     NumberOfBytes = 78;
-    DeviceRegProp = CmGetDeviceRegProp(
-                      (_DWORD)a1,
-                      (_DWORD)a2,
-                      (_DWORD)Handle,
-                      37,
-                      (__int64)v43,
-                      (__int64)v45,
-                      (__int64)&NumberOfBytes,
-                      0);
+    DeviceRegProp = CmGetDeviceRegProp(a1, a2, (char *)Handle, 37, v43, v45, (int *)&NumberOfBytes, 0);
     DeviceContainerIdFromBase = DeviceRegProp;
     if ( DeviceRegProp < 0 )
     {
@@ -115,16 +107,16 @@ LABEL_5:
         while ( 1 )
         {
           v34 = v8;
-          v11 = (int)a2;
+          v11 = a2;
           ObjectProperty = PnpGetObjectProperty(
-                             (_DWORD)a1,
-                             (_DWORD)a2,
-                             1,
-                             (_DWORD)Handle,
+                             a1,
+                             a2,
+                             1u,
+                             (char *)Handle,
                              0LL,
                              (__int64)&DEVPKEY_Device_PanelId,
-                             (__int64)&v42,
-                             (__int64)Pool2,
+                             &v42,
+                             Pool2,
                              v34,
                              (__int64)&NumberOfBytes,
                              0);
@@ -138,7 +130,7 @@ LABEL_5:
             ExFreePoolWithTag(Pool2, 0);
           }
           v8 = NumberOfBytes;
-          Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, NumberOfBytes, 'RPNP');
+          Pool2 = (GUID *)ExAllocatePool2(POOL_FLAG_PAGED, NumberOfBytes, 'RPNP');
           if ( !Pool2 )
           {
             DeviceContainerIdFromBase = -1073741801;
@@ -171,15 +163,15 @@ LABEL_39:
         {
           v13 = v5;
           MatchingFilteredDeviceInterfaceList = CmGetMatchingFilteredDeviceInterfaceList(
-                                                  (_DWORD)a1,
-                                                  0,
+                                                  a1,
+                                                  0LL,
                                                   v11,
                                                   0,
                                                   0LL,
                                                   0LL,
-                                                  (__int64)v5,
+                                                  v5,
                                                   i,
-                                                  (__int64)&v37,
+                                                  &v37,
                                                   0);
           DeviceContainerIdFromBase = MatchingFilteredDeviceInterfaceList;
           if ( MatchingFilteredDeviceInterfaceList != -1073741789 )
@@ -227,7 +219,7 @@ LABEL_39:
             v17 = v16;
             MatchingDeviceList = CmGetMatchingDeviceList(
                                    (__int64)a1,
-                                   (__int64)&CmMatchLastKnownParentCallback,
+                                   (__int64)CmMatchLastKnownParentCallback,
                                    (__int64)v41,
                                    v16,
                                    v15,

@@ -28,7 +28,7 @@ char __fastcall IppForwardPacketsPostInspection(int *a1, __int64 a2, _DWORD *a3,
   unsigned int PacketCount; // eax
   __int64 v19; // r9
   __int64 v20; // r8
-  __int64 *v21; // r8
+  __int64 v21; // r8
   unsigned __int8 *v22; // rdx
   __int64 v23; // rbp
   int v24; // r14d
@@ -84,7 +84,7 @@ char __fastcall IppForwardPacketsPostInspection(int *a1, __int64 a2, _DWORD *a3,
           }
           else
           {
-            DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_QWORD *)(*(_QWORD *)(a4 + 8) + 8LL), 0x28u, 1);
+            DataBufferIfSafe = NetioGetDataBufferIfSafe(*(_NET_BUFFER **)(*(_QWORD *)(a4 + 8) + 8LL), 0x28u, 1);
             if ( DataBufferIfSafe )
             {
               *(_DWORD *)DataBufferIfSafe = *(_DWORD *)DataBufferIfSafe & 0xFFFF3FF0 | _byteswap_ulong(NetBufferListTrafficClass2 << 22);
@@ -170,7 +170,7 @@ LABEL_15:
     *a5 = 264;
     return 0;
   }
-  v21 = (__int64 *)(a4 + 8);
+  v21 = a4 + 8;
   v22 = *(unsigned __int8 **)(a2 + 48);
   v23 = *(_QWORD *)(*v17 + 8);
   v24 = v22[1];
@@ -197,9 +197,9 @@ LABEL_15:
       }
       goto LABEL_47;
     }
-    v21 = (__int64 *)(a4 + 8);
+    v21 = a4 + 8;
   }
-  v28 = v21;
+  v28 = (__int64 *)v21;
 LABEL_47:
   NetioAdvanceNetBufferList(*v17, *v22);
   v34 = NetioAllocateAndReferenceCloneNetBufferList(*v28, 0LL);

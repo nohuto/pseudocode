@@ -16,18 +16,18 @@ __int64 __fastcall SnapInteraction::InteractionTracker::WindowSnapStateChanged(
         int a3,
         const char *a4)
 {
-  __int64 v6; // rbx
+  __int64 Ptr; // rbx
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK v9; // [rsp+38h] [rbp+10h] BYREF
 
-  v6 = 0LL;
-  v9 = 0LL;
+  Ptr = 0LL;
+  v9.Ptr = 0LL;
   if ( a2 )
   {
-    v6 = a2;
-    v9 = a2;
-    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v9);
+    Ptr = a2;
+    v9.Ptr = (PVOID)a2;
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v9);
   }
   try
   {
@@ -36,14 +36,14 @@ __int64 __fastcall SnapInteraction::InteractionTracker::WindowSnapStateChanged(
       if ( a3 == 1 )
       {
         SnapInteraction::InteractionTracker::OnViewSnapped(a1 - 8, (unsigned __int64 *)&v9);
-        v6 = v9;
+        Ptr = (__int64)v9.Ptr;
       }
     }
     else
     {
       SnapInteraction::InteractionTracker::OnViewUnsnapped((RTL_SRWLOCK *)(a1 - 8), &v9);
     }
-    if ( v6 )
+    if ( Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v9);
     }

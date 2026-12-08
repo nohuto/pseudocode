@@ -33,7 +33,7 @@ signed __int64 __fastcall std::_Sort_heap_unchecked<std::shared_ptr<PenWorkspace
       v10 = *(std::_Ref_count_base **)(v6 + 8);
       *(_QWORD *)v6 = 0LL;
       *(_QWORD *)(v6 + 8) = 0LL;
-      std::shared_ptr<KBViewInfo>::operator=((_QWORD *)v6, a1);
+      std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)v6, (HSTRING_HEADER *)a1);
       std::_Pop_heap_hole_by_index<std::shared_ptr<PenWorkspace::Discover::AppUsageData> *,std::shared_ptr<PenWorkspace::Discover::AppUsageData>,bool (*)(std::shared_ptr<PenWorkspace::Discover::AppUsageData> &,std::shared_ptr<PenWorkspace::Discover::AppUsageData> &)>(
         (__int64)a1,
         0LL,

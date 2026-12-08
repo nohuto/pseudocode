@@ -43,7 +43,7 @@ __int64 __fastcall PpmInstallCoordinatedIdleStates(unsigned int *a1)
   __int64 v23; // r15
   unsigned __int16 *v24; // r13
   char *v25; // r14
-  __int64 v26; // rbx
+  _KSTATIC_AFFINITY_BLOCK *v26; // rbx
   __int64 v27; // r8
   __int64 v28; // rcx
   __int64 v29; // rcx
@@ -210,7 +210,7 @@ LABEL_15:
   v25 = (char *)v14 + v69;
   do
   {
-    v26 = (__int64)(v22 - 2);
+    v26 = (_KSTATIC_AFFINITY_BLOCK *)(v22 - 2);
     *(_OWORD *)(v22 + 262) = *(_OWORD *)(v24 - 18);
     *(_QWORD *)(v22 - 66) = *(_QWORD *)(v24 - 10);
     *(_DWORD *)(v22 + 2) = 0;

@@ -22,7 +22,7 @@
  *     qsort
  */
 
-__int64 __fastcall MiBuildPhysicalPageFreeChain(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall MiBuildPhysicalPageFreeChain(_KPROCESS *a1, __int64 a2, __int64 a3)
 {
   unsigned __int64 *v4; // r15
   _QWORD *v6; // rax
@@ -71,17 +71,17 @@ __int64 __fastcall MiBuildPhysicalPageFreeChain(__int64 a1, __int64 a2, __int64 
   v28 = 0LL;
   LODWORD(v11) = 0;
   ProcessorFlushList = 0LL;
-  if ( (*(_DWORD *)(a1 + 8) & 1) != 0 )
+  if ( ((__int64)a1->Header.WaitListHead.Flink & 1) != 0 )
   {
     v23 = 0LL;
     v22 = MiLockAweVadsShared((__int64)CurrentThread);
-    MiLockAwePagesExclusive(a1, (__int64)CurrentThread);
+    MiLockAwePagesExclusive((__int64)a1, CurrentThread);
   }
   else
   {
     --CurrentThread->SpecialApcDisable;
     v22 = 0LL;
-    v23 = ExAcquireAutoExpandPushLockShared(a1 + 64, 0LL);
+    v23 = ExAcquireAutoExpandPushLockShared((ULONG_PTR)&a1->ProcessLock, 0LL);
   }
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -96,7 +96,7 @@ __int64 __fastcall MiBuildPhysicalPageFreeChain(__int64 a1, __int64 a2, __int64 
   while ( (unsigned __int64)v4 < v24 )
   {
     v15 = *v4;
-    v16 = MiDecrementAweMapCount(a1, *v4, 1, (unsigned __int64 **)a3);
+    v16 = MiDecrementAweMapCount((__int64)a1, *v4, 1, (unsigned __int64 **)a3);
     if ( v16 == -1 )
     {
       LODWORD(v11) = v28;
@@ -105,7 +105,7 @@ __int64 __fastcall MiBuildPhysicalPageFreeChain(__int64 a1, __int64 a2, __int64 
     }
     if ( v16 )
     {
-      if ( (*(_DWORD *)(a1 + 8) & 1) == 0 )
+      if ( ((__int64)a1->Header.WaitListHead.Flink & 1) == 0 )
       {
         goto LABEL_22;
       }
@@ -119,7 +119,7 @@ __int64 __fastcall MiBuildPhysicalPageFreeChain(__int64 a1, __int64 a2, __int64 
           8,
           1);
       }
-      MiUnmapLegacyAwePage(a1, v15, (__int64)ProcessorFlushList, (unsigned __int64 **)a3);
+      MiUnmapLegacyAwePage((__int64)a1, v15, (__int64)ProcessorFlushList, (unsigned __int64 **)a3);
       v26 = MiFlushTbNowToAvoidOverflow((__int64)ProcessorFlushList);
     }
     if ( v15 != -1LL )
@@ -159,7 +159,7 @@ LABEL_22:
 LABEL_37:
   if ( *(_BYTE *)(a3 + 20) )
   {
-    v20 = !(*(_BYTE *)(a1 + 8) & 1);
+    v20 = !((__int64)a1->Header.WaitListHead.Flink & 1);
     MI_FLUSH_ENTIRE_TB(v20 + 1, v20);
     if ( ProcessorFlushList )
     {
@@ -183,12 +183,12 @@ LABEL_42:
   __writecr8(CurrentIrql);
   if ( v22 )
   {
-    MiUnlockAwePagesExclusive(a1, (__int64)CurrentThread);
-    MiUnlockAweVadsShared((__int64)CurrentThread, v22);
+    MiUnlockAwePagesExclusive((__int64)a1, CurrentThread);
+    MiUnlockAweVadsShared(CurrentThread, v22);
   }
   else
   {
-    MiUnlockAweVadsShared((__int64)CurrentThread, v23);
+    MiUnlockAweVadsShared(CurrentThread, v23);
   }
   *(_DWORD *)(a2 + 44) = v11;
   result = v19;

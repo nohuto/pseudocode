@@ -10,5 +10,5 @@ __int64 *__fastcall CVirtualDesktopManager::SetRemoteSessionWindowManager(__int6
 {
   return wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
            (__int64 *)(a1 + 216),
-           *a2);
+           (IUnknown *)*a2);
 }

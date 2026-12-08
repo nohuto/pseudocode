@@ -183,7 +183,7 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
   __int64 (__fastcall *v121)(__int64, __int64 *); // rbx
   int v122; // eax
   __int64 v123; // rbx
-  __int64 (__fastcall *v124)(__int64, __int64 **); // rdi
+  __int64 (__fastcall *v124)(__int64, __int64 *); // rdi
   int v125; // eax
   _BYTE *v126; // r13
   struct EndpointCharacteristicsDescriptor **v127; // r12
@@ -226,7 +226,7 @@ __int64 __fastcall CAudioResourceManager::CreateStream(
   char v164; // di
   _RTL_CRITICAL_SECTION *v165; // rbx
   int v166; // eax
-  __int64 (__fastcall *v167)(struct IDeviceGraphManager *, __int64, __int64 *, bool, _QWORD); // rbx
+  __int64 (__fastcall *v167)(struct IDeviceGraphManager *, __int64, __int64, bool, _QWORD); // rbx
   char v168; // al
   int v169; // eax
   __int64 v170; // rcx
@@ -1136,9 +1136,9 @@ LABEL_108:
   }
   v201 = 0LL;
   v123 = v208;
-  v124 = *(__int64 (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v208 + 224LL);
+  v124 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v208 + 224LL);
   wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)&v201);
-  v125 = v124(v123, &v201);
+  v125 = v124(v123, (__int64 *)&v201);
   v35 = v125;
   if ( v125 < 0 )
   {
@@ -1547,9 +1547,10 @@ LABEL_197:
     }
     std::unique_ptr<SaDeviceParams>::~unique_ptr<SaDeviceParams>(&v215);
 LABEL_202:
-    v167 = *(__int64 (__fastcall **)(struct IDeviceGraphManager *, __int64, __int64 *, bool, _QWORD))(*(_QWORD *)g_DeviceGraphManager + 32LL);
+    v167 = *(__int64 (__fastcall **)(struct IDeviceGraphManager *, __int64, __int64, bool, _QWORD))(*(_QWORD *)g_DeviceGraphManager
+                                                                                                  + 32LL);
     v168 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v208 + 240LL))(v208);
-    v169 = v167(g_DeviceGraphManager, v208, v201, v168 == 0, *(_QWORD *)v247);
+    v169 = v167(g_DeviceGraphManager, v208, (__int64)v201, v168 == 0, *(_QWORD *)v247);
     v35 = v169;
     if ( v169 < 0 )
     {

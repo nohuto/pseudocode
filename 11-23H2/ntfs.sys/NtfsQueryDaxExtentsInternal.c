@@ -48,7 +48,7 @@ __int64 __fastcall NtfsQueryDaxExtentsInternal(
   unsigned int v14; // ecx
   unsigned int v15; // edx
   _IRP *PoolWithTag; // r13
-  __int64 v18; // rcx
+  LONGLONG v18; // rcx
   char v19; // al
   int v20; // eax
   int v21; // ebx
@@ -467,7 +467,7 @@ LABEL_15:
       {
         v47 = v86 << *(_BYTE *)(v54 + 488);
       }
-      v18 = (__int64)v84;
+      v18 = (LONGLONG)v84;
       *(_LIST_ENTRY **)((char *)&v84->ThreadListEntry.Blink + v88) = (_LIST_ENTRY *)v47;
       v52 -= v86;
       v94 = v52;

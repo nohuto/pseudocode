@@ -129,7 +129,7 @@ LABEL_22:
       }
       else
       {
-        v20 = ILCompareRelIDs((__int64 *)a1, (unsigned __int16 *)a3, (unsigned __int16 *)a4, a2);
+        v20 = ILCompareRelIDs(a1, (unsigned __int16 *)a3, (unsigned __int16 *)a4, a2);
       }
       v7 = v20;
       VariantClear(&var2);

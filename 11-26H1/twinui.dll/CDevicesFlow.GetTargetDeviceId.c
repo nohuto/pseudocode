@@ -8,11 +8,11 @@
 
 __int64 __fastcall CDevicesFlow::GetTargetDeviceId(CDevicesFlow *this, unsigned __int16 **a2)
 {
-  __int64 *v2; // rcx
+  RTL_SRWLOCK *v2; // rcx
 
-  v2 = (__int64 *)((char *)this + 88);
+  v2 = (RTL_SRWLOCK *)((char *)this + 88);
   *a2 = 0LL;
-  if ( *v2 )
+  if ( v2->Ptr )
   {
     return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(v2, a2);
   }

@@ -12,7 +12,7 @@
 __int64 __fastcall KeSwitchFrozenProcessor(ULONG a1)
 {
   __int64 v1; // rbx
-  __int64 v2; // rcx
+  struct _KPRCB *v2; // rcx
   struct _KPRCB *CurrentPrcb; // rbx
   volatile signed __int32 *SchedulerAssist; // rax
   volatile signed __int32 *v6; // rcx
@@ -21,8 +21,8 @@ __int64 __fastcall KeSwitchFrozenProcessor(ULONG a1)
   if ( a1 < KeQueryActiveProcessorCountEx(0xFFFFu) && !PoAllProcIntrDisabled )
   {
     _mm_lfence();
-    v2 = KiProcessorBlock[v1];
-    if ( ((*(_DWORD *)(v2 + 11656) - 2) & 0xFFFFFFFD) == 0 )
+    v2 = (struct _KPRCB *)KiProcessorBlock[v1];
+    if ( ((v2->IpiFrozen - 2) & 0xFFFFFFFD) == 0 )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       KiSetDebuggerOwner(v2);

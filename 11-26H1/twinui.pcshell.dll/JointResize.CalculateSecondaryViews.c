@@ -264,7 +264,7 @@ __int64 __fastcall JointResize::CalculateSecondaryViews(JointResize *this)
         v13 = (ApplicationViewHelpers *)ApplicationViewHelpers::GetWindowForView(v9, v11);
         wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
           &v34,
-          (__int64)v9);
+          (struct IInspectable *)v9);
         v35 = *v4;
         v36 = 0;
         v37 = v13;

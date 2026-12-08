@@ -107,7 +107,7 @@ LABEL_30:
   }
   if ( *((_QWORD *)this + 7) )
   {
-    v24 = StreamHelper_Write<int>(0x10003u, a3, (__int64 *)a2, L"  Version: %08X");
+    v24 = StreamHelper_Write<int>(0x10003u, a3, a2, L"  Version: %08X");
     v22 = v24;
     if ( v24 < 0 )
     {

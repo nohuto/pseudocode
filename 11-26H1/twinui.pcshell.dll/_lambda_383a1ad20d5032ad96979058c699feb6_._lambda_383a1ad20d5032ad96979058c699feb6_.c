@@ -8,16 +8,16 @@
  */
 
 __int64 *__fastcall lambda_383a1ad20d5032ad96979058c699feb6_::_lambda_383a1ad20d5032ad96979058c699feb6_(
-        __int64 *a1,
+        HSTRING_HEADER *a1,
         __int64 *a2)
 {
   __int64 v3; // rcx
 
   v3 = *a2;
-  *a1 = *a2;
+  a1->Reserved.Reserved1 = (PVOID)*a2;
   if ( v3 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 8LL))(v3);
   }
-  return a1;
+  return (__int64 *)a1;
 }

@@ -29,7 +29,7 @@ char __fastcall FileExplorerColumnFilterTelemetryProvider::GetLocationType(
   std::_Ref_count_base *v9; // [rsp+28h] [rbp-D8h] BYREF
   char v10; // [rsp+30h] [rbp-D0h]
   const ITEMIDLIST *v11; // [rsp+38h] [rbp-C8h] BYREF
-  __int64 v12[2]; // [rsp+40h] [rbp-C0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+40h] [rbp-C0h] BYREF
   _BYTE v13[208]; // [rsp+50h] [rbp-B0h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_61613503>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61613503>::GetImpl'::`2'::impl);
@@ -37,15 +37,15 @@ char __fastcall FileExplorerColumnFilterTelemetryProvider::GetLocationType(
     && wil::details::FeatureImpl<__WilFeatureTraits_Feature_61632625>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61632625>::GetImpl'::`2'::impl) )
   {
     v2 = *a1;
-    v12[0] = 0LL;
-    if ( (*v2)(a1, &GUID_1079acfc_29bd_11d3_8e0d_00c04f6837d5, v12) >= 0 )
+    v12.Ptr = 0LL;
+    if ( (*v2)(a1, &GUID_1079acfc_29bd_11d3_8e0d_00c04f6837d5, (__int64 *)&v12) >= 0 )
     {
       v11 = 0LL;
-      v3 = *(_QWORD *)v12[0];
+      v3 = *(_QWORD *)v12.Ptr;
       v8 = &v11;
       v9 = 0LL;
       v10 = 1;
-      v4 = (*(__int64 (__fastcall **)(__int64, std::_Ref_count_base **))(v3 + 40))(v12[0], &v9);
+      v4 = (*(__int64 (__fastcall **)(ULONGLONG, std::_Ref_count_base **))(v3 + 40))(v12.Ptr, &v9);
       wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v8);
       if ( v4 >= 0 )
       {
@@ -62,7 +62,7 @@ char __fastcall FileExplorerColumnFilterTelemetryProvider::GetLocationType(
           wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
             (void **)&v11,
             0LL);
-          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(v12);
+          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v12);
           return v6;
         }
         std::_Optional_destruct_base<FileExplorerTelemetryCommon::PiiSafeShellitemTelemetryProperties,0>::~_Optional_destruct_base<FileExplorerTelemetryCommon::PiiSafeShellitemTelemetryProperties,0>((FileExplorerTelemetryCommon::PiiSafeShellitemTelemetryProperties *)v13);
@@ -71,7 +71,7 @@ char __fastcall FileExplorerColumnFilterTelemetryProvider::GetLocationType(
         (void **)&v11,
         0LL);
     }
-    wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(v12);
+    wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v12);
   }
   return 0;
 }

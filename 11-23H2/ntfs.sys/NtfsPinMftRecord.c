@@ -34,42 +34,29 @@ char __fastcall NtfsPinMftRecord(
         LARGE_INTEGER FileOffset)
 {
   char v7; // r13
-  unsigned int *v8; // r15
-  __int64 v9; // rdi
-  __int64 v10; // rbx
   LARGE_INTEGER v11; // r10
   LONGLONG v12; // r11
   __int64 v13; // r14
   LARGE_INTEGER v14; // rax
   LARGE_INTEGER *v15; // rdx
   LARGE_INTEGER v16; // rcx
-  PVOID *v17; // r12
-  unsigned int v18; // eax
-  __int64 v19; // r9
-  PVOID *v20; // r14
-  unsigned int v21; // edx
-  unsigned int v22; // edx
-  int v23; // ecx
-  int v24; // ecx
-  int v25; // ecx
-  __int64 v26; // rdi
-  _DWORD *v27; // rdi
-  char v28; // al
-  bool v29; // cf
-  void *v30; // rcx
-  __int64 v31; // rcx
-  _OWORD *v32; // rax
-  int v33; // ecx
-  LARGE_INTEGER v35; // [rsp+40h] [rbp-48h]
-  char v39; // [rsp+A8h] [rbp+20h]
+  unsigned int v17; // eax
+  __int64 v18; // r9
+  unsigned int v19; // edx
+  int v20; // ecx
+  int v21; // ecx
+  int v22; // ecx
+  __int64 v23; // rdi
+  _DWORD *v24; // rdi
+  char v25; // al
+  bool v26; // cf
+  void *v27; // rcx
+  __int64 v28; // rcx
+  _OWORD *v29; // rax
+  int v30; // ecx
 
-  v39 = a4;
   v7 = a4;
-  v8 = a3;
-  v9 = a2;
-  v10 = a1;
   v11.QuadPart = (*(_QWORD *)a3 & 0xFFFFFFFFFFFFLL) << *(_BYTE *)(a2 + 492);
-  v35 = v11;
   if ( FileOffset.QuadPart )
   {
     *(_QWORD *)FileOffset.QuadPart = v11.QuadPart;
@@ -84,160 +71,129 @@ char __fastcall NtfsPinMftRecord(
     || v12 > v16.QuadPart - v11.QuadPart )
   {
     NtfsAttachCorruption_BadOrOrphanFRS(
-      v10,
+      a1,
       2,
       0x6400050622LL,
       a4,
       (_DWORD *)(*(_QWORD *)(v13 + 176) + 8LL),
       *(_QWORD *)(v13 + 176),
       0);
-    NtfsAttachRepairInfoPriv(v10, 256, 0LL, (_LIST_ENTRY *)0x6400050622LL);
+    NtfsAttachRepairInfoPriv(a1, 256, 0LL, (_LIST_ENTRY *)0x6400050622LL);
     if ( NtfsStatusDebugFlags )
     {
-      NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v10, 0xC0000102, 0x50622u);
+      NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x50622u);
     }
-    v21 = NtfsRaiseStatusInternal(
-            v10,
-            -1073741566,
-            (unsigned int)*(_QWORD *)(v13 + 176) + 8,
-            *(_QWORD *)(v13 + 176),
-            329250LL);
-    if ( NtfsStatusDebugFlags
-      && v21 != 294
-      && v21
-      && v21 - 298 > 1
-      && v21 < 0xFFFFFFED
-      && v21 != -1073741608
-      && v21 != -1073741802
-      && v21 != -1073741807
-      && v21 + 2147483643 > 1
-      && v21 != 259 )
-    {
-      NtfsStatusTraceAndDebugInternal(0LL, v21, 0x170333u);
-    }
-    v10 = a1;
-    if ( a1 )
-    {
-      *(_DWORD *)(a1 + 4) &= ~0x100u;
-    }
-    v17 = Buffer;
-    v20 = Bcb;
-    v9 = a2;
-    LOBYTE(v18) = NtfsPinStream(a1, *(_QWORD *)(a2 + 56), v35, *(unsigned int *)(a2 + 360), Bcb, Buffer);
-    v7 = v39;
-    v8 = a3;
+    NtfsRaiseStatusInternal(
+      (_LIST_ENTRY *)a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(v13 + 176) + 8LL),
+      *(_LIST_ENTRY **)(v13 + 176),
+      329250LL);
   }
-  else
+  if ( (*(_DWORD *)(v13 + 496) & 1) != 0 )
   {
-    if ( (*(_DWORD *)(v13 + 496) & 1) != 0 )
-    {
-      FileOffset.QuadPart = v11.QuadPart - v15[244].QuadPart;
-    }
-    v17 = Buffer;
-    LOBYTE(v18) = CcPinRead(*(PFILE_OBJECT *)(v13 + 272), &FileOffset, v12, *(_DWORD *)(v10 + 12) & 1, Bcb, Buffer);
-    if ( !(_BYTE)v18 )
-    {
-      NtfsRaiseStatusInternal(v10, -1073741608, 0, 0, 329276LL);
-      __debugbreak();
-    }
-    v20 = Bcb;
+    FileOffset.QuadPart = v11.QuadPart - v15[244].QuadPart;
+  }
+  LOBYTE(v17) = CcPinRead(*(PFILE_OBJECT *)(v13 + 272), &FileOffset, v12, *(_DWORD *)(a1 + 12) & 1, Bcb, Buffer);
+  if ( !(_BYTE)v17 )
+  {
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 329276LL);
   }
   if ( !v7 )
   {
-    LOBYTE(v18) = FileSignature;
-    if ( *(_DWORD *)*v17 != FileSignature )
+    LOBYTE(v17) = FileSignature;
+    if ( *(_DWORD *)*Buffer != FileSignature )
     {
-      NtfsAttachCorruption_BadOrOrphanFRS(v10, 2, 0x1360017034DLL, v19, v8, 0LL, 0);
-      NtfsAttachRepairInfoPriv(v10, 256, 0LL, (_LIST_ENTRY *)0x1360017034DLL);
+      NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x1360017034DLL, v18, a3, 0LL, 0);
+      NtfsAttachRepairInfoPriv(a1, 256, 0LL, (_LIST_ENTRY *)0x1360017034DLL);
       if ( NtfsStatusDebugFlags )
       {
-        NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v10, 0xC0000102, 0x17034Du);
+        NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x17034Du);
       }
-      NtfsRaiseStatusInternal(v10, -1073741566, (_DWORD)v8, 0, 1508173LL);
-      JUMPOUT(0x1C01EA06FLL);
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, (__int64 *)a3, 0LL, 1508173LL);
     }
   }
-  if ( *(_DWORD *)(v9 + 256) )
+  if ( *(_DWORD *)(a2 + 256) )
   {
-    v22 = *v8;
-    v23 = *(_DWORD *)(v10 + 288);
-    if ( !v23 )
+    v19 = *a3;
+    v20 = *(_DWORD *)(a1 + 288);
+    if ( !v20 )
     {
-      goto LABEL_36;
+      goto LABEL_22;
     }
-    v24 = v23 - 1;
-    if ( !v24 )
+    v21 = v20 - 1;
+    if ( !v21 )
     {
-      goto LABEL_62;
+      goto LABEL_47;
     }
-    v25 = v24 - 1;
-    if ( v25 )
+    v22 = v21 - 1;
+    if ( v22 )
     {
-      v33 = v25 - 1;
-      if ( v33 )
-      {
-        if ( v33 != 1 )
-        {
-          goto LABEL_36;
-        }
-        v26 = v10 + 344;
-        if ( *(_DWORD *)(*(_QWORD *)(v10 + 344) + 44LL) == v22 )
-        {
-          goto LABEL_37;
-        }
-      }
-      v26 = v10 + 328;
-      if ( *(_DWORD *)(*(_QWORD *)(v10 + 328) + 44LL) == v22 )
-      {
-        goto LABEL_37;
-      }
-    }
-    v26 = v10 + 312;
-    if ( *(_DWORD *)(*(_QWORD *)(v10 + 312) + 44LL) != v22 )
-    {
-LABEL_62:
-      v26 = v10 + 296;
-      if ( *(_DWORD *)(*(_QWORD *)(v10 + 296) + 44LL) != v22 )
-      {
-LABEL_36:
-        v26 = 0LL;
-      }
-    }
-LABEL_37:
-    if ( v26 )
-    {
-      v30 = *(void **)(v26 + 8);
+      v30 = v22 - 1;
       if ( v30 )
       {
-        CcUnpinData(v30);
-        *(_QWORD *)(v26 + 8) = 0LL;
+        if ( v30 != 1 )
+        {
+          goto LABEL_22;
+        }
+        v23 = a1 + 344;
+        if ( *(_DWORD *)(*(_QWORD *)(a1 + 344) + 44LL) == v19 )
+        {
+          goto LABEL_23;
+        }
       }
-      v31 = (unsigned int)(*(_DWORD *)(v10 + 288) - 1);
-      *(_DWORD *)(v10 + 288) = v31;
-      v32 = (_OWORD *)(16 * v31 + v10 + 296);
-      if ( v32 != (_OWORD *)v26 )
+      v23 = a1 + 328;
+      if ( *(_DWORD *)(*(_QWORD *)(a1 + 328) + 44LL) == v19 )
       {
-        *(_OWORD *)v26 = *v32;
+        goto LABEL_23;
       }
     }
-    v27 = *v17;
-    v28 = *(_BYTE *)(v10 + 28);
-    v29 = v28 == 3;
-    LOBYTE(v18) = v28 - 3;
-    if ( !v29 && (_BYTE)v18 != 1 && *(_DWORD *)(v10 + 288) < 4u )
+    v23 = a1 + 312;
+    if ( *(_DWORD *)(*(_QWORD *)(a1 + 312) + 44LL) != v19 )
     {
-      v18 = *((unsigned __int16 *)v27 + 10);
-      if ( v18 > ((2 * (*(_DWORD *)(*(_QWORD *)(v10 + 96) + 360LL) >> 9) + 51) & 0xFFFFFFF8) )
+LABEL_47:
+      v23 = a1 + 296;
+      if ( *(_DWORD *)(*(_QWORD *)(a1 + 296) + 44LL) != v19 )
       {
-        v18 = *v8;
-        if ( v27[11] == *v8 )
+LABEL_22:
+        v23 = 0LL;
+      }
+    }
+LABEL_23:
+    if ( v23 )
+    {
+      v27 = *(void **)(v23 + 8);
+      if ( v27 )
+      {
+        CcUnpinData(v27);
+        *(_QWORD *)(v23 + 8) = 0LL;
+      }
+      v28 = (unsigned int)(*(_DWORD *)(a1 + 288) - 1);
+      *(_DWORD *)(a1 + 288) = v28;
+      v29 = (_OWORD *)(16 * v28 + a1 + 296);
+      if ( v29 != (_OWORD *)v23 )
+      {
+        *(_OWORD *)v23 = *v29;
+      }
+    }
+    v24 = *Buffer;
+    v25 = *(_BYTE *)(a1 + 28);
+    v26 = v25 == 3;
+    LOBYTE(v17) = v25 - 3;
+    if ( !v26 && (_BYTE)v17 != 1 && *(_DWORD *)(a1 + 288) < 4u )
+    {
+      v17 = *((unsigned __int16 *)v24 + 10);
+      if ( v17 > ((2 * (*(_DWORD *)(*(_QWORD *)(a1 + 96) + 360LL) >> 9) + 51) & 0xFFFFFFF8) )
+      {
+        v17 = *a3;
+        if ( v24[11] == *a3 )
         {
-          *(_QWORD *)(v10 + 16 * (*(unsigned int *)(v10 + 288) + 19LL)) = CcRemapBcb(*v20);
-          v18 = 2 * *(_DWORD *)(v10 + 288);
-          *(_QWORD *)(v10 + 16LL * (unsigned int)(*(_DWORD *)(v10 + 288))++ + 296) = v27;
+          *(_QWORD *)(a1 + 16 * (*(unsigned int *)(a1 + 288) + 19LL)) = CcRemapBcb(*Bcb);
+          v17 = 2 * *(_DWORD *)(a1 + 288);
+          *(_QWORD *)(a1 + 16LL * (unsigned int)(*(_DWORD *)(a1 + 288))++ + 296) = v24;
         }
       }
     }
   }
-  return v18;
+  return v17;
 }

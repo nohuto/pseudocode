@@ -11,18 +11,18 @@
 __int64 __fastcall AlpcpRegisterCompletionListDatabase(__int64 **a1)
 {
   __int64 *v2; // rdx
-  unsigned __int64 v3; // rcx
-  __int64 **v4; // rax
+  __int64 *v3; // rcx
+  __int64 *v4; // rax
   unsigned int v5; // ebx
 
   ExAcquirePushLockExclusiveEx(&AlpcpCompletionListDatabase, 0);
   v2 = (__int64 *)qword_140C40790;
   if ( (__int64 *)qword_140C40790 != &qword_140C40790 )
   {
-    v3 = (unsigned __int64)a1[2];
-    while ( v2[2] <= v3 )
+    v3 = a1[2];
+    while ( v2[2] <= (unsigned __int64)v3 )
     {
-      if ( v2[2] == v3 )
+      if ( (__int64 *)v2[2] == v3 )
       {
         if ( v2[5] >= (unsigned __int64)a1[6] )
         {
@@ -41,21 +41,21 @@ __int64 __fastcall AlpcpRegisterCompletionListDatabase(__int64 **a1)
       }
     }
   }
-  v4 = (__int64 **)v2[1];
-  if ( *v4 != v2 )
+  v4 = (__int64 *)v2[1];
+  if ( (__int64 *)*v4 != v2 )
   {
     __fastfail(3u);
   }
   *a1 = v2;
-  a1[1] = (__int64 *)v4;
-  *v4 = (__int64 *)a1;
+  a1[1] = v4;
+  *v4 = (__int64)a1;
   v2[1] = (__int64)a1;
   v5 = 1;
   ++dword_140C40788;
 LABEL_12:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&AlpcpCompletionListDatabase, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&AlpcpCompletionListDatabase);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&AlpcpCompletionListDatabase);
   }
   KeAbPostRelease((ULONG_PTR)&AlpcpCompletionListDatabase);
   return v5;

@@ -117,7 +117,7 @@ __int64 __fastcall PopFxRegisterDeviceWorker(
   __int64 v95; // [rsp+98h] [rbp-50h]
   __int64 v96; // [rsp+A0h] [rbp-48h]
   char *v97; // [rsp+A8h] [rbp-40h]
-  int v101; // [rsp+110h] [rbp+28h]
+  unsigned int v101; // [rsp+110h] [rbp+28h]
   unsigned int v102; // [rsp+110h] [rbp+28h]
 
   v9 = a5;

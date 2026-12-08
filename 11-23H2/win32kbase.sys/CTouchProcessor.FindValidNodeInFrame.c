@@ -23,7 +23,7 @@ struct CPointerInfoNode *__fastcall CTouchProcessor::FindValidNodeInFrame(
 {
   __int64 v8; // rcx
   CPointerInfoNode *NodeInFrame; // rax
-  CPointerInfoNode *v10; // rbx
+  struct CPointerInfoNode *v10; // rbx
   __int64 v11; // rcx
   unsigned int v13[9]; // [rsp+24h] [rbp-24h] BYREF
 

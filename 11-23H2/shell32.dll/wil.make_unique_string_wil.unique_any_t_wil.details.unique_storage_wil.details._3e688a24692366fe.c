@@ -21,7 +21,7 @@ _QWORD *__fastcall wil::make_unique_string<wil::unique_any_t<wil::details::uniqu
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-    a1,
+    (CLSID *)a1,
     a2,
     a3,
     a4);

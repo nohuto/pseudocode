@@ -53,10 +53,11 @@ __int64 __fastcall ProcessSpatialAudioFormatElement(__int64 *a1, char *a2, __int
   v7 = 0LL;
   *a5 = 0;
   v33 = 0LL;
-  v8 = (**(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))*a1)(
+  v8 = (**(__int64 (__fastcall ***)(__int64, GUID *, __int64 *, __int64))*a1)(
          *a1,
          &GUID_1b0d3570_0877_5ec2_8a2c_3b9539506aca,
-         &v33);
+         &v33,
+         a4);
   v9 = v8;
   if ( v8 < 0 )
   {
@@ -147,7 +148,7 @@ LABEL_8:
     v22 = 32LL * v16;
     *(_BYTE *)(v22 + a3) = 1;
     wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-      &pv,
+      (struct _tagpropertykey *)&pv,
       a2,
       0xFFFFFFFFFFFFFFFFuLL,
       v21);

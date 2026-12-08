@@ -29,14 +29,14 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
   char v13; // cl
   int v14; // edx
   char v15; // si
-  __int64 v16; // rbx
+  struct IAudioMediaType *v16; // rbx
   __int64 v17; // rdx
   _QWORD *v18; // rax
   _QWORD *v19; // rdi
-  BOOL v20; // ecx
+  _BOOL8 v20; // rcx
   IAudioMediaType *ppIAudioMediaType; // [rsp+20h] [rbp-30h] BYREF
   __int64 v23; // [rsp+28h] [rbp-28h] BYREF
-  __int64 v24; // [rsp+30h] [rbp-20h] BYREF
+  struct IAudioMediaType *v24; // [rsp+30h] [rbp-20h] BYREF
   __int64 v25; // [rsp+38h] [rbp-18h] BYREF
   __int64 *v26; // [rsp+40h] [rbp-10h] BYREF
   _QWORD *v27; // [rsp+48h] [rbp-8h] BYREF
@@ -88,7 +88,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
         v14 = 0;
         v15 = 1;
       }
-      v16 = *v12;
+      v16 = (struct IAudioMediaType *)*v12;
       *v12 = 0LL;
       v24 = v16;
       if ( v14 )
@@ -107,7 +107,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
           850LL,
           (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\processnode.cpp",
           (const char *)(unsigned int)v11);
-        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v24);
+        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v24);
         ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v23);
         ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&ppIAudioMediaType);
         v8 = v11;
@@ -137,7 +137,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
           *((_DWORD *)v19 + 14) = *((_DWORD *)a1 + 4);
           v19[8] = *((_QWORD *)a1 + 3);
           *a4 = (struct CBridgeToAPOProcessNode *)v19;
-          ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v24);
+          ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v24);
           ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v23);
           ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&ppIAudioMediaType);
           v8 = 0;
@@ -156,7 +156,7 @@ __int64 __fastcall CBridgeToAPOProcessNode::Create(
         v17,
         (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\processnode.cpp",
         (const char *)v8);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v24);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v24);
       ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v23);
     }
     else

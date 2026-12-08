@@ -21,11 +21,11 @@ __int64 __fastcall ViDdiDispatchWmi(__int64 a1, IRP *a2)
     {
       goto LABEL_6;
     }
-    AllData = ViDdiDispatchWmiRegInfoEx(a1, (__int64)a2);
+    AllData = ViDdiDispatchWmiRegInfoEx(a1, a2);
   }
   else
   {
-    AllData = ViDdiDispatchWmiQueryAllData(a1, (__int64)a2);
+    AllData = ViDdiDispatchWmiQueryAllData(a1, a2);
   }
   Status = AllData;
   if ( AllData != STATUS_NOT_SUPPORTED )

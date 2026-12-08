@@ -12,17 +12,17 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         struct _GUID *a2)
 {
-  _DWORD *v4; // rcx
-  _QWORD *v5; // r8
-  _DWORD *v6; // rcx
+  struct _GUID *v4; // rcx
+  __int64 *v5; // r8
+  struct _GUID *v6; // rcx
   void **v7; // r8
   __int64 v8; // r9
   __int64 result; // rax
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
+  struct _GUID *v10; // rcx
+  struct _GUID *v11; // rcx
   _QWORD *v12; // r8
   __int64 v13; // r9
-  _DWORD *v14; // rcx
+  struct _GUID *v14; // rcx
   _QWORD *v15; // r8
   __int64 v16; // r9
 

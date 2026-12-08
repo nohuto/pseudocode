@@ -40,7 +40,7 @@ winrt::Windows::UI::Xaml::Media::ThemeShadow *__fastcall winrt::Windows::UI::Xam
       &v5,
       v3);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, &v5);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this, &v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
   if ( v4 )
   {

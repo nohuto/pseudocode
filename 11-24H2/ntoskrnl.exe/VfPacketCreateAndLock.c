@@ -10,7 +10,7 @@
  *     VfIrpDatabaseEntryInsertAndLock
  */
 
-_DWORD *__fastcall VfPacketCreateAndLock(unsigned __int64 a1)
+_DWORD *__fastcall VfPacketCreateAndLock(IRP *a1)
 {
   _DWORD *v2; // rax
   __int64 v3; // rdx
@@ -30,7 +30,7 @@ _DWORD *__fastcall VfPacketCreateAndLock(unsigned __int64 a1)
   v2[14] = 0;
   *((_QWORD *)v2 + 9) = v2 + 16;
   *((_QWORD *)v2 + 8) = v2 + 16;
-  *((_BYTE *)v2 + 80) = *(_BYTE *)(a1 + 66);
+  *((_BYTE *)v2 + 80) = a1->StackCount;
   *((_QWORD *)v2 + 12) = 0LL;
   *((_BYTE *)v2 + 104) = 0;
   *((_QWORD *)v2 + 14) = 0LL;
@@ -47,6 +47,6 @@ _DWORD *__fastcall VfPacketCreateAndLock(unsigned __int64 a1)
   *((_QWORD *)v2 + 31) = 0LL;
   *((_QWORD *)v2 + 28) = 0LL;
   v2[58] = MmVerifierData;
-  VfIrpDatabaseEntryInsertAndLock(a1, v3, (__int64)v2);
+  VfIrpDatabaseEntryInsertAndLock((unsigned __int64)a1, v3, (__int64)v2);
   return v4;
 }

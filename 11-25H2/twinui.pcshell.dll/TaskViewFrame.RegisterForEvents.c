@@ -48,7 +48,7 @@
 void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
 {
   __int64 (__fastcall ***v2)(_QWORD, void *, wchar_t **); // rcx
-  CWin32ApplicationView *v3; // rbx
+  struct IUnknown *v3; // rbx
   int v4; // eax
   CWin32ApplicationView *v5; // r15
   wchar_t *v6; // rbx
@@ -83,16 +83,16 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
   __int64 v35; // r8
   __int64 *v36; // rax
   __int128 v37[2]; // [rsp+30h] [rbp-59h] BYREF
-  __int64 (__fastcall *v38)(); // [rsp+50h] [rbp-39h] BYREF
+  CWin32ApplicationView *v38; // [rsp+50h] [rbp-39h] BYREF
   int v39; // [rsp+58h] [rbp-31h]
-  CWin32ApplicationView *v40; // [rsp+70h] [rbp-19h] BYREF
+  struct IUnknown *v40; // [rsp+70h] [rbp-19h] BYREF
   _QWORD v41[2]; // [rsp+78h] [rbp-11h] BYREF
   int v42; // [rsp+88h] [rbp-1h]
   int v43; // [rsp+8Ch] [rbp+3h]
   __int64 v44; // [rsp+90h] [rbp+7h]
   __int64 v45[9]; // [rsp+98h] [rbp+Fh] BYREF
   wchar_t *v46; // [rsp+F0h] [rbp+67h] BYREF
-  CWin32ApplicationView *v47; // [rsp+F8h] [rbp+6Fh] BYREF
+  struct IUnknown *v47; // [rsp+F8h] [rbp+6Fh] BYREF
   const wchar_t *v48; // [rsp+100h] [rbp+77h] BYREF
   CWin32ApplicationView *v49; // [rsp+108h] [rbp+7Fh]
 
@@ -103,12 +103,12 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
   {
     v4 = (**v2)(v2, &_uuidof__AUISwitcherViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__, &v46);
     __abi_ThrowIfFailed(v4);
-    v3 = (CWin32ApplicationView *)v46;
+    v3 = (struct IUnknown *)v46;
   }
   v47 = v3;
-  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v3);
+  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v3);
   v49 = v5;
-  __abi_winrt_ptr_dtor(v3);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v3);
   v46 = (wchar_t *)Platform::Details::Heap::Allocate(24LL, 304LL);
   v6 = (wchar_t *)WindowsInternal::ComposableShell::Experiences::Switcher::TaskViewContainerNavigationEventHandler::TaskViewContainerNavigationEventHandler(
                     v46,
@@ -226,7 +226,7 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
   v28 = (CWin32ApplicationView *)Windows::UI::Xaml::RoutedEventHandler::RoutedEventHandler(
                                    v46,
                                    *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 16));
-  v38 = (__int64 (__fastcall *)())v28;
+  v38 = v28;
   v29 = (__int64 (__fastcall ***)(_QWORD, void *, wchar_t **))*((_QWORD *)this + 18);
   v30 = 0LL;
   v46 = 0LL;
@@ -266,7 +266,7 @@ void __fastcall TaskViewFrame::RegisterForEvents(TaskViewFrame *this)
     v46 = v32;
     *(_QWORD *)&v37[0] = WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitcherControlBasePublicNonVirtuals::DismissAnimated;
     DWORD2(v37[0]) = 0;
-    v38 = _add__Q__IVirtualDesktopBarElementViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__VirtualDesktopInvoked_VirtualDesktopBarElementViewModel_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAVVirtualDesktopInvokedEventHandler_2345__Z;
+    v38 = (CWin32ApplicationView *)_add__Q__IVirtualDesktopBarElementViewModelPublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__VirtualDesktopInvoked_VirtualDesktopBarElementViewModel_2345_UE_AAA_AVEventRegistrationToken_Foundation_Windows__PE_AAVVirtualDesktopInvokedEventHandler_2345__Z;
     v39 = 0;
     v33 = (__int64 *)wil::details::make_unique_winrt_event_token_cx<WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel,Windows::Foundation::EventRegistrationToken (WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::*)(WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler __gc *)__gc ,void (WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopBarElementViewModel::*)(Windows::Foundation::EventRegistrationToken)__gc ,WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler>(
                        (__int64)&v40,

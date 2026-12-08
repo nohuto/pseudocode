@@ -12,7 +12,7 @@
  *     ObfReferenceObjectWithTag
  */
 
-__int64 __fastcall MmChangeSectionBackingFile(_QWORD *a1, _QWORD *a2, int a3)
+__int64 __fastcall MmChangeSectionBackingFile(PFILE_OBJECT a1, PFILE_OBJECT a2, int a3)
 {
   void *v4; // rdi
   __int64 v5; // rax
@@ -31,11 +31,11 @@ __int64 __fastcall MmChangeSectionBackingFile(_QWORD *a1, _QWORD *a2, int a3)
   v4 = a1;
   if ( (a3 & 0xFFFFFFFC) == 0 && a3 != 3 )
   {
-    if ( a1 && a1[5] != a2[5] )
+    if ( a1 && a1->SectionObjectPointer != a2->SectionObjectPointer )
     {
       return 3221225712LL;
     }
-    v5 = MiLockSectionControlArea((_QWORD *)a2[5], a3 & 1, &v16);
+    v5 = MiLockSectionControlArea(a2->SectionObjectPointer, a3 & 1, &v16);
     v6 = v5;
     if ( !v5 )
     {
@@ -83,7 +83,7 @@ LABEL_9:
         SchedulerAssist[5] &= v14;
         if ( v15 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

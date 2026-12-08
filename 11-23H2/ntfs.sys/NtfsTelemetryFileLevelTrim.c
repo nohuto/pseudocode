@@ -118,7 +118,7 @@ void __fastcall NtfsTelemetryFileLevelTrim(__int64 a1)
   if ( *(_QWORD *)&SharedUserData.SystemTime.LowPart - *(_QWORD *)(a1 + 9776) >= qword_1C00A7D60
     && *(_QWORD *)(a1 + 9784) )
   {
-    NtfsRepairGetVolumeId(0LL, a1, 1, (__int64)P, v8);
+    NtfsRepairGetVolumeId(0LL, a1, 1, (UNICODE_STRING *)P, v8);
     if ( !*v2 )
     {
       *v2 = *(_QWORD *)(a1 + 6704);

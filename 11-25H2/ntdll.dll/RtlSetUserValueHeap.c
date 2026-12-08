@@ -46,7 +46,7 @@ BOOLEAN RtlSetUserValueHeap(HANDLE HeapHandle, ULONG Flags, PVOID BaseAddress, P
     v10 = *((_DWORD *)HeapHandle + 29) | Flags;
     if ( (v10 & 0x61000000) != 0 && (v10 & 0x10000000) == 0 )
     {
-      return RtlDebugSetUserValueHeap(HeapHandle);
+      return RtlDebugSetUserValueHeap((PRTL_CRITICAL_SECTION *)HeapHandle, v10, (char *)BaseAddress, UserValue);
     }
     if ( (*((_BYTE *)HeapHandle + 120) & 1) == 0 )
     {

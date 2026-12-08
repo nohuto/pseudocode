@@ -33,7 +33,7 @@ __int64 __fastcall IppIpsL2ForwardPackets(
   char v17; // r15
   SLIST_HEADER *v18; // r12
   char v19; // di
-  const NET_BUFFER_LIST *v20; // rax
+  NET_BUFFER_LIST *v20; // rax
   NET_BUFFER_LIST *v21; // rax
   NET_BUFFER_LIST *v22; // [rsp+40h] [rbp-58h] BYREF
   _QWORD *v23; // [rsp+48h] [rbp-50h] BYREF
@@ -75,7 +75,7 @@ __int64 __fastcall IppIpsL2ForwardPackets(
           LODWORD(v25) = 0;
           v20 = Alignment;
           Alignment = (NET_BUFFER_LIST *)Alignment->Link.Alignment;
-          v22 = (NET_BUFFER_LIST *)v20;
+          v22 = v20;
           v20->Link.Alignment = 0LL;
           if ( IppIpsPrepareNblForL2Forward(
                  (const NET_BUFFER_LIST **)&v22,

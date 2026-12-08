@@ -24,7 +24,7 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
         int a1,
         _BYTE *a2,
         CDirectFnEnt *a3,
-        __int64 a4,
+        PCONTEXT a4,
         char *a5,
         void **a6,
         __int64 *a7,
@@ -34,7 +34,7 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
   CDirectFnEnt *v10; // r12
   __int64 v13; // rdx
   _DWORD *v14; // rax
-  _QWORD *v15; // r15
+  unsigned __int64 *v15; // r15
   _QWORD *v16; // rbx
   __int64 result; // rax
   _BYTE *v18; // r15
@@ -42,7 +42,7 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
   __int64 v20; // r15
   _BYTE *v21; // rcx
   unsigned __int16 v22; // ax
-  char *v23; // rax
+  char *Rsp; // rax
   int v24; // ebx
   _BYTE *v25; // rbx
   char v26; // cl
@@ -59,18 +59,18 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
   char v37; // al
   _QWORD *Context; // rax
   __int64 v39; // rbx
-  _QWORD **v40; // r12
+  unsigned __int64 **p_Rsp; // r12
   size_t v41; // rdx
-  _QWORD *v42; // rbx
+  unsigned __int64 *v42; // rbx
   __int64 v43; // rcx
   __int64 v44; // rax
   char v45; // cl
   int v46; // edx
-  _QWORD *v47; // r9
+  unsigned __int64 *v47; // r9
   unsigned int v48; // ebx
   __int64 v49; // rdx
-  _QWORD *v50; // rcx
-  _QWORD *v51; // rcx
+  unsigned __int64 *v50; // rcx
+  unsigned __int64 *v51; // rcx
   unsigned __int8 v52; // r9
   __int16 v53; // ax
   unsigned int v54; // r11d
@@ -87,7 +87,7 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
   int v65; // [rsp+70h] [rbp-98h]
   char v66; // [rsp+74h] [rbp-94h]
   int v67; // [rsp+74h] [rbp-94h]
-  _QWORD *v68; // [rsp+78h] [rbp-90h]
+  unsigned __int64 *v68; // [rsp+78h] [rbp-90h]
   __int64 v69; // [rsp+80h] [rbp-88h]
   enum _EXCEPTION_DISPOSITION (*v70)(struct _EXCEPTION_RECORD *, void *, struct _CONTEXT *, void *); // [rsp+88h] [rbp-80h] BYREF
   _QWORD *v71; // [rsp+90h] [rbp-78h]
@@ -117,7 +117,7 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
                a1,
                (unsigned __int64)a2,
                a3,
-               a4,
+               (__int64)a4,
                a5,
                a6,
                a7,
@@ -189,9 +189,9 @@ LABEL_30:
     }
     if ( !v65 )
     {
-      v23 = *(char **)(a4 + 152);
+      Rsp = (char *)a4->Rsp;
 LABEL_36:
-      *a7 = (__int64)v23;
+      *a7 = (__int64)Rsp;
       if ( v61 )
       {
         goto LABEL_144;
@@ -256,7 +256,12 @@ LABEL_141:
             goto LABEL_144;
           }
         }
-        RtlpUnwindEpilogue<CDirectFnEnt,CDirectMemoryAccessors,_CONTEXT *>((unsigned __int64)a2, v55 - v56, v10, a4, a9);
+        RtlpUnwindEpilogue<CDirectFnEnt,CDirectMemoryAccessors,_CONTEXT *>(
+          (unsigned __int64)a2,
+          v55 - v56,
+          v10,
+          (__int64)a4,
+          a9);
         goto LABEL_127;
       }
       v25 = a2;
@@ -328,18 +333,18 @@ LABEL_87:
                         switch ( v36 )
                         {
                           case -125:
-                            *(_QWORD *)(a4 + 152) += (char)a2[3];
+                            a4->Rsp += (char)a2[3];
                             goto LABEL_90;
                           case -127:
-                            *(_QWORD *)(a4 + 152) += *(int *)(a2 + 3);
+                            a4->Rsp += *(int *)(a2 + 3);
                             goto LABEL_98;
                           case -115:
                             v37 = a2[2] & 0xF8;
                             if ( v37 == 96 )
                             {
-                              Context = RtlpAmd64GetContextGp<_CONTEXT *>(a4, v62);
-                              *(_QWORD *)(a4 + 152) = Context;
-                              *(_QWORD *)(a4 + 152) = (char *)Context + (char)a2[3];
+                              Context = RtlpAmd64GetContextGp<_CONTEXT *>((__int64)a4, v62);
+                              a4->Rsp = (unsigned __int64)Context;
+                              a4->Rsp = (unsigned __int64)Context + (char)a2[3];
 LABEL_90:
                               v34 = a2 + 4;
                               goto LABEL_99;
@@ -347,7 +352,7 @@ LABEL_90:
                             if ( v37 == -96 )
                             {
                               v39 = *(int *)(a2 + 3);
-                              *(_QWORD *)(a4 + 152) = (char *)RtlpAmd64GetContextGp<_CONTEXT *>(a4, v62) + v39;
+                              a4->Rsp = (unsigned __int64)RtlpAmd64GetContextGp<_CONTEXT *>((__int64)a4, v62) + v39;
 LABEL_98:
                               v34 = a2 + 7;
 LABEL_99:
@@ -356,14 +361,14 @@ LABEL_99:
                             break;
                         }
                       }
-                      v40 = (_QWORD **)(a4 + 152);
+                      p_Rsp = (unsigned __int64 **)&a4->Rsp;
                       while ( 1 )
                       {
                         if ( (v35 & 0xF8) == 0x58 )
                         {
                           v41 = v35 & 7;
                           v79 = v35 & 7;
-                          v42 = *v40;
+                          v42 = *p_Rsp;
                           if ( (unsigned __int64)a2 < 0x7FFFFFFF0000LL )
                           {
                             v73 = 1LL;
@@ -376,13 +381,13 @@ LABEL_99:
                           {
                             return 3221225512LL;
                           }
-                          RtlpAmd64SetContextGp<_CONTEXT *>(a4, v41, *v42);
+                          RtlpAmd64SetContextGp<_CONTEXT *>((__int64)a4, v41, *v42);
                           v43 = *(_QWORD *)(a9 + 16);
                           if ( v43 )
                           {
                             *(_QWORD *)(v43 + 8LL * v79 + 128) = v42;
                           }
-                          ++*v40;
+                          ++*p_Rsp;
                           v35 = v34[1];
                           v44 = 1LL;
                         }
@@ -393,18 +398,18 @@ LABEL_99:
                             if ( (unsigned __int64)a2 < 0x7FFFFFFF0000LL )
                             {
                               v75 = 8LL;
-                              v50 = *v40;
+                              v50 = *p_Rsp;
                               v75 = 1LL;
                               ProbeForRead(v50, 1uLL, 4u);
                             }
                             if ( !*v71
-                              || (unsigned __int64)*v40 >= *(_QWORD *)*v71
-                              && (unsigned __int64)*v40 <= **(_QWORD **)(a9 + 8) - 8LL )
+                              || (unsigned __int64)*p_Rsp >= *(_QWORD *)*v71
+                              && (unsigned __int64)*p_Rsp <= **(_QWORD **)(a9 + 8) - 8LL )
                             {
-                              v51 = *v40;
-                              *(_QWORD *)(a4 + 248) = **v40;
-                              *v40 = v51 + 1;
-                              RtlpVirtualPopShadowStack<_CONTEXT *>((_DWORD *)a4, 1, 1);
+                              v51 = *p_Rsp;
+                              a4->Rip = **p_Rsp;
+                              *p_Rsp = v51 + 1;
+                              RtlpVirtualPopShadowStack<_CONTEXT *>(a4, 1, 1);
 LABEL_127:
                               if ( a5 )
                               {
@@ -417,7 +422,7 @@ LABEL_148:
                               }
                               if ( v60 && v65 )
                               {
-                                *a7 = *(_QWORD *)(a4 + 152) - 8LL;
+                                *a7 = a4->Rsp - 8;
                               }
                               return 0LL;
                             }
@@ -425,8 +430,8 @@ LABEL_148:
                           }
                           v46 = v45 & 7;
                           v67 = v46;
-                          v47 = *v40;
-                          v68 = *v40;
+                          v47 = *p_Rsp;
+                          v68 = *p_Rsp;
                           if ( (unsigned __int64)a2 < 0x7FFFFFFF0000LL )
                           {
                             v74 = 1LL;
@@ -441,13 +446,13 @@ LABEL_148:
                             return 3221225512LL;
                           }
                           v48 = v46 | (8 * (v35 & 1));
-                          RtlpAmd64SetContextGp<_CONTEXT *>(a4, v48, *v47);
+                          RtlpAmd64SetContextGp<_CONTEXT *>((__int64)a4, v48, *v47);
                           v49 = *(_QWORD *)(a9 + 16);
                           if ( v49 )
                           {
                             *(_QWORD *)(v49 + 8LL * v48 + 128) = v68;
                           }
-                          ++*v40;
+                          ++*p_Rsp;
                           v35 = v34[2];
                           v44 = 2LL;
                         }
@@ -459,7 +464,7 @@ LABEL_144:
                                (unsigned __int64)a2,
                                *a7,
                                (__int64)v10,
-                               a4,
+                               (__int64)a4,
                                a5,
                                a9);
                     if ( (int)result >= 0 )
@@ -529,12 +534,12 @@ LABEL_144:
     }
 LABEL_35:
     v24 = (unsigned __int8)v18[3];
-    v23 = (char *)RtlpAmd64GetContextGp<_CONTEXT *>(a4, v18[3] & 0xF) - (v24 & 0xFFFFFFF0);
+    Rsp = (char *)RtlpAmd64GetContextGp<_CONTEXT *>((__int64)a4, v18[3] & 0xF) - (v24 & 0xFFFFFFF0);
     goto LABEL_36;
   }
-  v15 = (_QWORD *)(a4 + 152);
-  v70 = (enum _EXCEPTION_DISPOSITION (*)(struct _EXCEPTION_RECORD *, void *, struct _CONTEXT *, void *))(a4 + 152);
-  v16 = *(_QWORD **)(a4 + 152);
+  v15 = &a4->Rsp;
+  v70 = (enum _EXCEPTION_DISPOSITION (*)(struct _EXCEPTION_RECORD *, void *, struct _CONTEXT *, void *))&a4->Rsp;
+  v16 = (_QWORD *)a4->Rsp;
   if ( (unsigned __int64)a2 < 0x7FFFFFFF0000LL )
   {
     v72 = 1LL;
@@ -548,9 +553,9 @@ LABEL_35:
   }
   if ( a2 != (_BYTE *)*v16 )
   {
-    *(_QWORD *)(a4 + 248) = *v16;
+    a4->Rip = *v16;
     *v15 += 8LL;
-    RtlpVirtualPopShadowStack<_CONTEXT *>((_DWORD *)a4, 1, 1);
+    RtlpVirtualPopShadowStack<_CONTEXT *>(a4, 1, 1);
     *a7 = (__int64)v16;
     if ( a5 )
     {

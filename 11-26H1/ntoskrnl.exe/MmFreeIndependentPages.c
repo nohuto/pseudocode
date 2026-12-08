@@ -41,28 +41,27 @@ unsigned __int64 __fastcall MmFreeIndependentPages(__int64 a1, unsigned __int64 
   unsigned __int64 v9; // rbp
   __int64 v10; // rdi
   __int64 v11; // rcx
-  ULONG_PTR v12; // rdi
+  unsigned __int64 v12; // rdi
   int IsPfnFromChargedSlabAllocation; // ebx
   ULONG_PTR v14; // r9
   int v15; // eax
   __int64 v16; // rax
-  __int64 v17; // rdx
+  int v17; // edx
   unsigned __int8 v18; // cl
-  __int64 v19; // rdx
   unsigned __int64 result; // rax
-  unsigned int v21; // [rsp+B0h] [rbp+8h] BYREF
-  __int64 v22; // [rsp+B8h] [rbp+10h]
-  _QWORD *v23; // [rsp+C0h] [rbp+18h]
-  _QWORD *v24; // [rsp+C8h] [rbp+20h]
+  _KSCHEDULING_GROUP_POLICY v20; // [rsp+B0h] [rbp+8h] BYREF
+  __int64 v21; // [rsp+B8h] [rbp+10h]
+  _QWORD *v22; // [rsp+C0h] [rbp+18h]
+  _QWORD *v23; // [rsp+C8h] [rbp+20h]
 
   v2 = (a2 & 0xFFF) != 0;
   v3 = a2 >> 12;
   v4 = v3 + v2;
   v5 = v3 + v2;
   v6 = (_QWORD *)((((a1 & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
-  v22 = 0LL;
-  v24 = v6;
-  v23 = &v6[v3 + v2];
+  v21 = 0LL;
+  v23 = v6;
+  v22 = &v6[v3 + v2];
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
   {
@@ -92,12 +91,12 @@ unsigned __int64 __fastcall MmFreeIndependentPages(__int64 a1, unsigned __int64 
     {
       ++v8;
     }
-    v21 = 0;
+    v20.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v12 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v21);
+        KeYieldProcessorEx(&v20);
       }
       while ( *(__int64 *)(v12 + 24) < 0 );
     }
@@ -113,12 +112,11 @@ unsigned __int64 __fastcall MmFreeIndependentPages(__int64 a1, unsigned __int64 
     }
     MiDecreaseUsedPtesInPfn(v12, 1uLL);
     _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-    if ( (++v22 & 0x3F) == 0 )
+    if ( (++v21 & 0x3F) == 0 )
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v17) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v17);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
       v18 = KeGetCurrentIrql();
@@ -133,16 +131,14 @@ unsigned __int64 __fastcall MmFreeIndependentPages(__int64 a1, unsigned __int64 
       }
     }
     ++v6;
-    v19 = 0xFFFFFFFFFFLL;
   }
-  while ( v6 < v23 );
+  while ( v6 < v22 );
   if ( KiIrqlFlags )
   {
-    LOBYTE(v19) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v19);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
-  MiReleasePtes((__int64)&qword_140E369E8, (unsigned __int64)v24, v4);
+  MiReleasePtes((__int64)&qword_140E369E8, (unsigned __int64)v23, v4);
   result = qword_140E3DC18;
   if ( qword_140E3DC18 )
   {

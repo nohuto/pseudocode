@@ -42,7 +42,7 @@ LABEL_18:
   }
   memset(Pool2, 0, 0x400uLL);
   Destination.MaximumLength = 1024;
-  Name = EfspVolumeGetName(StartContext, (__int64)&Destination);
+  Name = EfspVolumeGetName(StartContext, &Destination);
   if ( Name >= 0 )
   {
     Name = RtlAppendUnicodeToString(&Destination, L"\\System Volume Information");

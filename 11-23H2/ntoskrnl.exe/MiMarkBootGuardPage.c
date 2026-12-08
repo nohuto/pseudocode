@@ -19,8 +19,8 @@
 void __fastcall MiMarkBootGuardPage(unsigned __int64 a1)
 {
   unsigned __int64 v2; // rbp
-  ULONG_PTR v3; // r15
-  ULONG_PTR v4; // r12
+  struct _KTHREAD *v3; // r15
+  struct _KTHREAD *v4; // r12
   unsigned __int64 v5; // rbx
   unsigned __int16 *v6; // rsi
   int v7; // r14d
@@ -33,10 +33,12 @@ void __fastcall MiMarkBootGuardPage(unsigned __int64 a1)
   }
   v2 = (__int64)(a1 << 25) >> 16;
   v9 = MI_READ_PTE_LOCK_FREE(a1);
-  v3 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v9) >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-  v4 = 48 * (*(_QWORD *)(v3 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
+  v3 = (struct _KTHREAD *)(48
+                         * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v9) >> 12) & 0xFFFFFFFFFFLL)
+                         - 0x220000000000LL);
+  v4 = (struct _KTHREAD *)(48 * ((__int64)v3->InitialStack & 0xFFFFFFFFFFLL) - 0x220000000000LL);
   v5 = ZeroPte;
-  v6 = (unsigned __int16 *)MiPartitionIdToPointer((*(_QWORD *)(v3 + 40) >> 43) & 0x3FF);
+  v6 = (unsigned __int16 *)MiPartitionIdToPointer(((unsigned __int64)v3->InitialStack >> 43) & 0x3FF);
   v7 = 0;
   if ( MiPteInShadowRange(a1) )
   {

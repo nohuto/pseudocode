@@ -43,7 +43,7 @@ __int64 __fastcall SettingsUI::Create(struct AppInfo *a1, struct IPopupBase *a2,
   memset(v12, 0, sizeof(v12));
   v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
          (__int64)v12,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          5621LL);
   if ( v6 >= 0 )
   {

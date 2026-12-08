@@ -91,7 +91,7 @@ __int16 __fastcall PpmUpdateProcessorPolicy(_WORD *a1, __int64 a2)
         a2 = *(_QWORD *)a2;
       }
       PopExecuteOnTargetProcessors(
-        (__int64)&PpmPerfStatesRegistered,
+        &PpmPerfStatesRegistered,
         (__int64)PpmUpdateProcessorPolicyCallback,
         (__int64)v15,
         (__int64)(v5 + 5));

@@ -443,7 +443,7 @@ LABEL_26:
       }
       if ( *(_QWORD *)(a1 + 392) )
       {
-        TxfDereferenceTransaction((__int64 *)(a1 + 392), 1);
+        TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)(a1 + 392), 1);
       }
       goto LABEL_30;
     }
@@ -472,7 +472,7 @@ LABEL_25:
     goto LABEL_25;
   }
 LABEL_30:
-  NtfsCleanupIrpContext(a1, 1LL);
+  NtfsCleanupIrpContext(a1, 1);
   v11 = v36;
   v7 = v41;
   v6 = v39;

@@ -27,10 +27,10 @@
  *     memset_0
  */
 
-void __fastcall RtlSetBitsEx(__int64 a1, unsigned __int64 a2, unsigned __int64 a3)
+void __fastcall RtlSetBitsEx(_RTL_BITMAP_EX *a1, unsigned __int64 a2, unsigned __int64 a3)
 {
   unsigned __int64 v3; // rbx
-  __int64 v5; // rdx
+  unsigned __int64 v5; // rdx
   _BYTE *v6; // rsi
   char v7; // al
 
@@ -38,7 +38,7 @@ void __fastcall RtlSetBitsEx(__int64 a1, unsigned __int64 a2, unsigned __int64 a
   {
     v3 = a3;
     v5 = a2 & 7;
-    v6 = (_BYTE *)(*(_QWORD *)(a1 + 8) + (a2 >> 3));
+    v6 = (char *)a1->Buffer + (a2 >> 3);
     if ( v5 + a3 <= 8 )
     {
       v7 = byte_14002C8B0[a3] << v5;

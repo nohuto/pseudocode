@@ -22,7 +22,7 @@ __int64 __fastcall PopEsPowerSettingBatteryThresholdCallback(__int64 a1, int *a2
     {
       dword_140F0D0B0 = 100;
     }
-    PopReleaseRwLock(&PopEsLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
     PopEsWorkItemSchedule(2);
   }
   return v4;

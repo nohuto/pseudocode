@@ -35,7 +35,7 @@ void __fastcall KeInitializeProfile(
   *(_DWORD *)(a1 + 76) = 0;
   *(_WORD *)(a1 + 72) = 1;
   memset_0((void *)(a1 + 80), 0, 0x100uLL);
-  if ( !a9 || !(unsigned int)RtlAndAffinityEx(a9, &KeActiveProcessors.Count, (__int64)v9) )
+  if ( !a9 || !(unsigned int)RtlAndAffinityEx(a9, &KeActiveProcessors.Count, v9) )
   {
     RtlpCopyAffinityEx(v9, *(_WORD *)(a1 + 74), &KeActiveProcessors);
   }

@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _DWORD *v5; // r11
   __int64 v6; // rbx
   _DWORD *v7; // rcx
-  _QWORD *v8; // r8
+  __int64 *v8; // r8
   _DWORD *v9; // rcx
   _QWORD *v10; // r8
   __int64 v11; // r9
@@ -40,7 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     v3 = a1 + 8;
     result = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                a1 + 8,
-               a2,
+               (struct _GUID *)a2,
                a3);
     if ( (_DWORD)result == -2147467262 )
     {

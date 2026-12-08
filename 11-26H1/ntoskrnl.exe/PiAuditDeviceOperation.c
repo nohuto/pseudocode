@@ -15,7 +15,7 @@
  *     SeAuditPlugAndPlay
  */
 
-__int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
+__int64 __fastcall PiAuditDeviceOperation(UNICODE_STRING *a1, int a2, char a3)
 {
   int v4; // edx
   int v5; // edx
@@ -38,7 +38,7 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
   PVOID v23; // rax
   int v24; // eax
   __int16 v25; // ax
-  __int64 v26; // rdx
+  wchar_t *Buffer; // rdx
   SIZE_T j; // rdx
   PVOID v28; // rax
   void *v29; // rsi
@@ -58,7 +58,7 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
   ULONG v43; // [rsp+78h] [rbp-88h] BYREF
   int v44; // [rsp+7Ch] [rbp-84h] BYREF
   const WCHAR *v45; // [rsp+80h] [rbp-80h] BYREF
-  unsigned __int16 *v46; // [rsp+88h] [rbp-78h]
+  UNICODE_STRING *v46; // [rsp+88h] [rbp-78h]
   __int128 v47; // [rsp+90h] [rbp-70h] BYREF
   __int128 v48; // [rsp+A0h] [rbp-60h] BYREF
   __int128 v49; // [rsp+B0h] [rbp-50h] BYREF
@@ -68,7 +68,7 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
   __int128 v53; // [rsp+E8h] [rbp-18h] BYREF
 
   NumberOfBytes_4 = a3;
-  v46 = (unsigned __int16 *)a1;
+  v46 = a1;
   NumberOfBytes = 0;
   v45 = 0LL;
   v43 = 0;
@@ -144,7 +144,7 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
     }
     ObjectProperty = PnpGetObjectProperty(
                        *(__int64 *)&PiPnpRtlCtx,
-                       *(_QWORD *)(a1 + 8),
+                       (__int64)a1->Buffer,
                        1u,
                        0LL,
                        0LL,
@@ -184,7 +184,7 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
     {
       v20 = PnpGetObjectProperty(
               *(__int64 *)&PiPnpRtlCtx,
-              *(_QWORD *)(a1 + 8),
+              (__int64)a1->Buffer,
               1u,
               0LL,
               0LL,
@@ -232,7 +232,7 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
       }
       v24 = PnpGetObjectProperty(
               *(__int64 *)&PiPnpRtlCtx,
-              *(_QWORD *)(a1 + 8),
+              (__int64)a1->Buffer,
               1u,
               0LL,
               0LL,
@@ -255,14 +255,14 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
           v16 = 0LL;
           HIDWORD(v39) = 0;
         }
-        v26 = *(_QWORD *)(a1 + 8);
+        Buffer = a1->Buffer;
         LOWORD(v47) = v25;
         WORD1(v47) = v25;
         v44 = 16;
         *((_QWORD *)&v47 + 1) = v16;
         if ( (int)PnpGetObjectProperty(
                     *(__int64 *)&PiPnpRtlCtx,
-                    v26,
+                    (__int64)Buffer,
                     1u,
                     0LL,
                     0LL,
@@ -288,7 +288,7 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
           }
           v30 = PnpGetObjectProperty(
                   *(__int64 *)&PiPnpRtlCtx,
-                  *(_QWORD *)(a1 + 8),
+                  (__int64)a1->Buffer,
                   1u,
                   0LL,
                   0LL,
@@ -314,7 +314,7 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
             {
               for ( k = PnpGetObjectProperty(
                           *(__int64 *)&PiPnpRtlCtx,
-                          *(_QWORD *)(a1 + 8),
+                          (__int64)a1->Buffer,
                           1u,
                           0LL,
                           0LL,
@@ -327,7 +327,7 @@ __int64 __fastcall PiAuditDeviceOperation(__int64 a1, int a2, char a3)
                     ;
                     k = PnpGetObjectProperty(
                           *(__int64 *)&PiPnpRtlCtx,
-                          *((_QWORD *)v46 + 1),
+                          (__int64)v46->Buffer,
                           1u,
                           0LL,
                           0LL,
@@ -386,7 +386,7 @@ LABEL_78:
               }
               RtlInitUnicodeString(&v52, v37);
               SeAuditPlugAndPlay(
-                v46,
+                &v46->Length,
                 &v52.Length,
                 (unsigned __int16 *)&v49,
                 (unsigned __int16 *)&v48,

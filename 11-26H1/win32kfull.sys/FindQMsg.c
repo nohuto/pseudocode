@@ -26,7 +26,7 @@ __int64 __fastcall FindQMsg(__int64 a1, __int64 a2, _QWORD *a3, unsigned int a4,
   __int64 v16; // rdx
   __int64 v17; // rcx
   __int64 v18; // rdi
-  _QWORD *v19; // r14
+  _QWORD **v19; // r14
   unsigned int v20; // eax
   int v21; // eax
   bool v22; // zf
@@ -190,14 +190,14 @@ LABEL_56:
     v15 = W32GetUserSessionState(a1, a2);
     v18 = *(_DWORD *)(W32GetUserSessionState(v17, v16) + 21064) * (unsigned int)(unsigned __int16)v10
         + *(_QWORD *)(v15 + 21056);
-    v19 = (_QWORD *)HMPkheFromPhe(v18);
+    v19 = (_QWORD **)HMPkheFromPhe(v18);
     LOWORD(v10) = WORD1(v10) & 0x7FFF;
     if ( (WORD1(v10) & 0x7FFF) != *(_WORD *)(v18 + 26)
       && (_WORD)v10 != 0x7FFF
       && ((_WORD)v10 || !PsGetCurrentProcessWow64Process())
       || (*(_BYTE *)(v18 + 25) & 1) != 0
       || *(_BYTE *)(v18 + 24) != 1
-      || (v11 = (_QWORD *)*v19) == 0LL )
+      || (v11 = *v19) == 0LL )
     {
       v9 = (__int64 *)v43;
       goto LABEL_27;

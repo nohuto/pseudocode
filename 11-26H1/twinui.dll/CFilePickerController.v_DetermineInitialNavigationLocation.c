@@ -36,7 +36,7 @@ void __fastcall CFilePickerController::v_DetermineInitialNavigationLocation(CFil
   void (__fastcall ***v10)(_QWORD, _QWORD, _QWORD); // rbx
   void (__fastcall *v11)(_QWORD, GUID *, char *); // rdi
   __int64 v12; // rax
-  __int64 v13; // rdx
+  struct IShellItem *v13; // rdx
   struct IShellItem **v14; // rdi
   __int64 v15; // r8
   int v16; // ebx
@@ -66,7 +66,7 @@ void __fastcall CFilePickerController::v_DetermineInitialNavigationLocation(CFil
     || !CFilePickerController::_ShouldShowAppList((CFilePickerController *)((char *)this - 48)) )
   {
     v12 = *((_QWORD *)this + 32);
-    v13 = *(_QWORD *)(v12 + 56);
+    v13 = *(struct IShellItem **)(v12 + 56);
     if ( v13 )
     {
       v14 = (struct IShellItem **)((char *)this + 144);

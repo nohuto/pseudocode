@@ -11,16 +11,16 @@
  *     RaMiniportIsFeatureSupported
  */
 
-__int64 __fastcall RaidAdapterSendPowerToMiniport(__int64 a1, __int64 a2)
+__int64 __fastcall RaidAdapterSendPowerToMiniport(__int64 a1, _IRP *a2)
 {
   unsigned int v4; // ebx
   char v5; // al
-  __int64 v6; // rcx
+  _IO_STACK_LOCATION *v6; // rcx
   __int64 (__fastcall *v7)(__int64, __int64, _DWORD *); // rax
   int v8; // eax
   _DWORD *v10; // rax
   int v11; // eax
-  __int64 v12; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   __int64 v13; // rcx
   _DWORD *v14; // r9
   __int64 v15; // rcx
@@ -41,8 +41,8 @@ __int64 __fastcall RaidAdapterSendPowerToMiniport(__int64 a1, __int64 a2)
   _DWORD *v30; // r9
   _DWORD v31[2]; // [rsp+20h] [rbp-28h] BYREF
   __int64 v32; // [rsp+28h] [rbp-20h]
-  int v33; // [rsp+30h] [rbp-18h]
-  int v34; // [rsp+34h] [rbp-14h]
+  unsigned int EaLength; // [rsp+30h] [rbp-18h]
+  unsigned int LowPart; // [rsp+34h] [rbp-14h]
 
   v4 = -1073741637;
   if ( !KsrPowerDownOptimizationEnabled )
@@ -73,8 +73,10 @@ LABEL_12:
     }
   }
 LABEL_13:
-  v12 = *(_QWORD *)(a2 + 184);
-  if ( *(_DWORD *)(v12 + 32) == 5 && *(_DWORD *)(v12 + 24) == 4 && RaidIsAdapterControlSupported(a1 + 376, 26) )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->Parameters.Create.EaLength == 5
+    && CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 4
+    && RaidIsAdapterControlSupported(a1 + 376, 26) )
   {
     return (unsigned int)RaCallMiniportAdapterControl(a1 + 376, 26LL, 0LL);
   }
@@ -134,11 +136,11 @@ LABEL_4:
   if ( v5 )
   {
     v32 = 0LL;
-    v6 = *(_QWORD *)(a2 + 184);
+    v6 = a2->Tail.Overlay.CurrentStackLocation;
     v31[0] = 1;
     v31[1] = 24;
-    v33 = *(_DWORD *)(v6 + 32);
-    v34 = *(_DWORD *)(v6 + 24);
+    EaLength = v6->Parameters.Create.EaLength;
+    LowPart = v6->Parameters.Read.ByteOffset.LowPart;
     v7 = *(__int64 (__fastcall **)(__int64, __int64, _DWORD *))(*(_QWORD *)(a1 + 608) + 120LL);
     if ( v7 )
     {

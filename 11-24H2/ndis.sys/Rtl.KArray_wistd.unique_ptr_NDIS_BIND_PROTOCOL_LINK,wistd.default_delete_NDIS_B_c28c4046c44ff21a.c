@@ -11,33 +11,33 @@
  */
 
 char __fastcall Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::insertAt(
-        __int64 a1,
+        Ndis::BindStack *a1,
         unsigned __int64 a2,
         __int64 *a3)
 {
-  unsigned __int64 v3; // rax
+  unsigned __int64 m_numElements; // rax
   unsigned __int64 v7; // r9
 
-  v3 = *(unsigned int *)(a1 + 4);
-  if ( a2 > v3
+  m_numElements = a1->Protocols.m_numElements;
+  if ( a2 > m_numElements
     || !Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::grow(
-          (unsigned int *)a1,
-          (unsigned int)(v3 + 1)) )
+          &a1->Protocols.m_bufferSize,
+          (unsigned int)(m_numElements + 1)) )
   {
     return 0;
   }
-  v7 = *(unsigned int *)(a1 + 4);
+  v7 = a1->Protocols.m_numElements;
   if ( a2 < v7 )
   {
     Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::moveElements(
-      a1,
+      (__int64)a1,
       a2,
       a2 + 1,
       v7 - a2);
   }
   wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>(
-    (_QWORD *)(*(_QWORD *)(a1 + 8) + 8 * a2),
+    &a1->Protocols._p[a2].__ptr_.__value_,
     a3);
-  ++*(_DWORD *)(a1 + 4);
+  ++a1->Protocols.m_numElements;
   return 1;
 }

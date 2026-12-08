@@ -87,7 +87,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
                   64LL,
                   0LL,
                   0,
-                  (__int64)ObpSymbolicLinkObjectType,
+                  ObpSymbolicLinkObjectType,
                   0,
                   0LL,
                   &Object) >= 0 )
@@ -101,7 +101,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
                   64LL,
                   0LL,
                   0,
-                  (__int64)ObpSymbolicLinkObjectType,
+                  ObpSymbolicLinkObjectType,
                   0,
                   0LL,
                   &Object) >= 0 )
@@ -115,7 +115,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
                   64LL,
                   0LL,
                   0,
-                  (__int64)ObpSymbolicLinkObjectType,
+                  ObpSymbolicLinkObjectType,
                   0,
                   0LL,
                   &Object) >= 0 )

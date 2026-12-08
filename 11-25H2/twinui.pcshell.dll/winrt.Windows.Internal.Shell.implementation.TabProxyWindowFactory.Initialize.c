@@ -40,8 +40,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
   int ppva; // [rsp+20h] [rbp-28h]
   int ppvb; // [rsp+20h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  winrt::Windows::Internal::Shell::implementation::TabProxyWindowFactory *v23; // [rsp+58h] [rbp+10h] BYREF
-  char v24; // [rsp+60h] [rbp+18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v23; // [rsp+58h] [rbp+10h] BYREF
 
   v1 = this;
   v2 = winrt::Windows::Internal::Shell::implementation::TabProxyWindow::RegisterClass();
@@ -133,31 +132,31 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x1F,
-        (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindowfactory.cpp",
+        (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindowfactory.cpp",
         v11);
       v1 = this;
     }
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_64618900>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_64618900>::GetImpl'::`2'::impl) )
     {
-      v23 = 0LL;
+      v23.Ptr = 0LL;
       v12 = (__int64 *)winrt::Windows::Internal::Tiles::TileStore::TileStore(
-                         (winrt::Windows::Internal::Tiles::TileStore *)&v24,
+                         (winrt::Windows::Internal::Tiles::TileStore *)&v23.Size,
                          (const struct winrt::Windows::System::User *)&v23);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v1 + 9, v12);
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v1 + 9, v12);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23.Size);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     }
-    v23 = 0LL;
+    v23.Ptr = 0LL;
     if ( v1 )
     {
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
-      v23 = v1;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v23);
+      v23.Ptr = (ULONGLONG)v1;
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v23);
     }
     Thread = (wil::details *)CreateThread(
                                0LL,
                                0LL,
-                               lambda_6253fb7fa39e306eb5856bbeabd9d57d_::_lambda_invoker_cdecl_,
+                               (LPTHREAD_START_ROUTINE)lambda_6253fb7fa39e306eb5856bbeabd9d57d_::_lambda_invoker_cdecl_,
                                v1,
                                0,
                                0LL);
@@ -172,7 +171,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
         (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindowfactory.cpp",
         v14);
     }
-    v23 = 0LL;
+    v23.Ptr = 0LL;
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     result = 0LL;
   }

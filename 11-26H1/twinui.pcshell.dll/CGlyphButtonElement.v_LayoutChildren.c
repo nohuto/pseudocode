@@ -21,7 +21,7 @@ void __fastcall CGlyphButtonElement::v_LayoutChildren(CGlyphButtonElement *this)
   int v5; // eax
   int v6; // ecx
   __int64 v7; // rcx
-  __int64 v8[2]; // [rsp+30h] [rbp-40h] BYREF
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+30h] [rbp-40h] BYREF
   unsigned __int64 v9; // [rsp+40h] [rbp-30h] BYREF
   int v10; // [rsp+48h] [rbp-28h]
   int v11; // [rsp+4Ch] [rbp-24h]
@@ -31,7 +31,7 @@ void __fastcall CGlyphButtonElement::v_LayoutChildren(CGlyphButtonElement *this)
 
   v9 = *((_QWORD *)this + 47);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v9);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v8, (__int64 *)&v9, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v8, (__int64 *)&v9, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v9);
   v2 = (__int64 *)*((_QWORD *)this + 11);
   v3 = *v2;
@@ -56,5 +56,5 @@ void __fastcall CGlyphButtonElement::v_LayoutChildren(CGlyphButtonElement *this)
   {
     (*(void (__fastcall **)(__int64, __int64 *, _QWORD, _QWORD))(*(_QWORD *)v7 + 24LL))(v7, &v12, 0LL, 0LL);
   }
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v8);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v8);
 }

@@ -29,11 +29,11 @@ __int64 __fastcall RegRtlCreateKeyTransacted(
         ULONG *Disposition,
         __int64 a9)
 {
-  HANDLE v12; // rdi
+  void *v12; // rdi
   __int64 v13; // rcx
   int inited; // ebx
   __int64 v15; // r9
-  int v16; // ecx
+  ULONG v16; // ecx
   int v18; // [rsp+28h] [rbp-51h]
   HANDLE Handle; // [rsp+48h] [rbp-31h] BYREF
   UNICODE_STRING DestinationString; // [rsp+50h] [rbp-29h] BYREF
@@ -42,7 +42,7 @@ __int64 __fastcall RegRtlCreateKeyTransacted(
   Handle = 0LL;
   memset(&ObjectAttributes, 0, 44);
   DestinationString = 0LL;
-  v12 = (HANDLE)a1;
+  v12 = (void *)a1;
   if ( !RegRtlIsPredefinedKey(a1) || (inited = RegRtlOpenPredefinedKey(v13, (__int64)&Handle), inited >= 0) )
   {
     inited = RtlInitUnicodeStringEx(&DestinationString, a2);

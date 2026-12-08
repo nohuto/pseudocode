@@ -24,8 +24,8 @@ __int64 __fastcall DXGDEVICE::CreatePagingQueue(
   _QWORD *v8; // rax
   struct COREDEVICEACCESS *v9; // rdx
   __int64 v10; // rbp
-  DXGPAGINGQUEUE *v11; // rax
-  DXGPAGINGQUEUE **v12; // rcx
+  struct DXGPAGINGQUEUE *v11; // rax
+  struct DXGPAGINGQUEUE **v12; // rcx
   __int64 v13; // rdx
   DXGPROCESS *v15; // rcx
   int v16; // ebx
@@ -84,7 +84,7 @@ __int64 __fastcall DXGDEVICE::CreatePagingQueue(
       {
 LABEL_11:
         v11 = *a4;
-        v12 = (DXGPAGINGQUEUE **)((char *)this + 528);
+        v12 = (struct DXGPAGINGQUEUE **)((char *)this + 528);
         v13 = *((_QWORD *)this + 66);
         if ( *(DXGDEVICE **)(v13 + 8) != (DXGDEVICE *)((char *)this + 528) )
         {

@@ -22,7 +22,7 @@ __int64 __fastcall PresentStatsDwm2Property(struct _KTHREAD **a1, struct _D3DKMT
   __int64 v6; // rdx
   __int64 v7; // r8
   unsigned int v8; // eax
-  __int64 v9; // rdx
+  char *v9; // rdx
   int v10; // ecx
   __int64 v11; // rdi
   __int64 v12; // rax
@@ -67,16 +67,16 @@ __int64 __fastcall PresentStatsDwm2Property(struct _KTHREAD **a1, struct _D3DKMT
   {
     goto LABEL_30;
   }
-  v9 = (__int64)a1[35] + 16 * v8;
-  if ( ((v2 >> 25) & 0x60) != (*(_BYTE *)(v9 + 8) & 0x60) )
+  v9 = (char *)a1[35] + 16 * v8;
+  if ( ((v2 >> 25) & 0x60) != (v9[8] & 0x60) )
   {
     goto LABEL_30;
   }
-  if ( (*(_DWORD *)(v9 + 8) & 0x2000) != 0 )
+  if ( (*((_DWORD *)v9 + 2) & 0x2000) != 0 )
   {
     goto LABEL_30;
   }
-  v10 = *(_DWORD *)(v9 + 8) & 0x1F;
+  v10 = *((_DWORD *)v9 + 2) & 0x1F;
   if ( !v10 )
   {
     goto LABEL_30;

@@ -15,7 +15,7 @@
 __int64 __fastcall NtUserSetCursor(unsigned __int64 a1)
 {
   __int64 v2; // rdx
-  __int64 v3; // rcx
+  unsigned __int64 v3; // rcx
   __int64 v4; // rdi
   unsigned __int64 v5; // rsi
   __int64 v6; // rcx

@@ -12,7 +12,7 @@
 
 __int64 __fastcall PipAddDependencyEdgeBetweenNodes(__int64 a1, __int64 a2, PCUNICODE_STRING *a3)
 {
-  _QWORD *v5; // rdx
+  __int64 v5; // rdx
   _QWORD *v7; // r9
   _QWORD *v8; // rax
   __int64 v9; // rcx
@@ -20,9 +20,9 @@ __int64 __fastcall PipAddDependencyEdgeBetweenNodes(__int64 a1, __int64 a2, PCUN
   __int64 v11; // r11
   _QWORD *NewDependencyEdge; // rax
 
-  v5 = (_QWORD *)(a1 + 16);
+  v5 = a1 + 16;
   v7 = *(_QWORD **)(a1 + 16);
-  while ( v7 != v5 )
+  while ( v7 != (_QWORD *)v5 )
   {
     v8 = v7;
     v9 = (__int64)v7;

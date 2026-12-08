@@ -106,7 +106,7 @@ LABEL_26:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x4000) != 0 )
         {
           McTemplateU0pq_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &MANIPULATION_CONTEXT_NEW_CONTACT,
             (__int64)v25,
             a3);
@@ -152,7 +152,7 @@ LABEL_26:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x4000) != 0 )
     {
       McTemplateU0pq_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &MANIPULATION_CONTEXT_CREATED,
         (__int64)v10,
         a3);

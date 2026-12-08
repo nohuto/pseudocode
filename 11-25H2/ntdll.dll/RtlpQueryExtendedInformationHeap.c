@@ -41,7 +41,7 @@ __int64 __fastcall RtlpQueryExtendedInformationHeap(__int64 a1, __int64 a2)
   char v25; // r14
   __int16 v26; // bx
   unsigned __int64 v27; // r15
-  unsigned __int64 v28; // rbx
+  __int64 v28; // rbx
   int HeapProtection; // ebx
   unsigned __int64 v30; // rax
   unsigned __int64 v31; // rbx

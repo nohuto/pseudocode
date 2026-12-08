@@ -37,9 +37,8 @@ NTSTATUS LdrUnloadDll(PVOID DllHandle)
   __int64 v7; // rdi
   NTSTATUS v8; // ebx
   char *v9; // rcx
-  int v11; // r9d
-  char *v12; // rcx
-  int v13; // [rsp+48h] [rbp+10h] BYREF
+  char *v11; // rcx
+  int v12; // [rsp+48h] [rbp+10h] BYREF
 
   if ( byte_1801D7928 )
   {
@@ -112,16 +111,16 @@ LABEL_19:
     return STATUS_DLL_NOT_FOUND;
   }
   v6 = *(_QWORD *)(v2 + 152);
-  v13 = 0;
+  v12 = 0;
   if ( *(_DWORD *)(v6 + 24) == 1 )
   {
     goto LABEL_33;
   }
   RtlAcquireSRWLockExclusive(&LdrpModuleDatatableLock);
   v7 = *(_QWORD *)(v2 + 152);
-  v8 = LdrpDecrementNodeLoadCountLockHeld(v7, 1, &v13);
+  v8 = LdrpDecrementNodeLoadCountLockHeld(v7, 1, &v12);
   RtlReleaseSRWLockExclusive(&LdrpModuleDatatableLock);
-  if ( v13 )
+  if ( v12 )
   {
     LdrpAcquireLoaderLock();
     LdrpUnloadNode(v7);
@@ -129,13 +128,12 @@ LABEL_19:
     v9 = RtlGetCurrentServiceSessionId() ? (char *)NtCurrentPeb()->SharedData + 554 : (_BYTE *)(&SharedUserData + 900);
     if ( *v9 && (NtCurrentPeb()->TracingFlags & 4) != 0 )
     {
-      v12 = RtlGetCurrentServiceSessionId()
+      v11 = RtlGetCurrentServiceSessionId()
           ? (char *)NtCurrentPeb()->SharedData + 555
           : (_BYTE *)(&SharedUserData + 901);
-      if ( (*v12 & 0x20) != 0 )
+      if ( (*v11 & 0x20) != 0 )
       {
-        LOBYTE(v11) = 8;
-        LdrpLogEtwEvent(5282, 0, 0, v11, 0LL, 0LL);
+        LdrpLogEtwEvent(5282, 0LL, 0, 8, 0LL, 0LL);
       }
     }
   }

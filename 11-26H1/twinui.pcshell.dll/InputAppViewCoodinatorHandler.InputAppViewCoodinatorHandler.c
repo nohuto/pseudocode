@@ -11,7 +11,7 @@
 // Hidden C++ exception states: #wind=5
 __int64 __fastcall InputAppViewCoodinatorHandler::InputAppViewCoodinatorHandler(__int64 a1, int a2)
 {
-  __int64 *v3; // rax
+  struct IUnknown *v3; // rax
   int v5; // [rsp+38h] [rbp+10h] BYREF
   char v6; // [rsp+40h] [rbp+18h] BYREF
 
@@ -26,9 +26,9 @@ __int64 __fastcall InputAppViewCoodinatorHandler::InputAppViewCoodinatorHandler(
   *(_QWORD *)(a1 + 56) = 0LL;
   *(_BYTE *)(a1 + 64) = 0;
   *(_QWORD *)(a1 + 72) = 0LL;
-  v3 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                    (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v6,
-                    (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v5);
+  v3 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                            (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v6,
+                            (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v5);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 8), v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   return a1;

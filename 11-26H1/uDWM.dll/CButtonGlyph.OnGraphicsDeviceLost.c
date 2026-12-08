@@ -12,7 +12,7 @@ void __fastcall CButtonGlyph::OnGraphicsDeviceLost(CButtonGlyph *this)
 {
   char *v1; // rbx
   _DWORD *v2; // rax
-  int v3; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v3; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = (char *)this - 208;
   CSpriteVisual::SetBrush<std::nullptr_t>((__int64)this - 208);

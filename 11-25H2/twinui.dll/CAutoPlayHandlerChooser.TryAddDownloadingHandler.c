@@ -34,7 +34,7 @@ __int64 __fastcall CAutoPlayHandlerChooser::TryAddDownloadingHandler(HWND *this)
   int *v18; // rdx
   __int64 v19; // rdx
   const WCHAR *v20; // r8
-  _QWORD *p_psz1; // r9
+  HSTRING_HEADER *p_psz1; // r9
   __int64 v22; // rdx
   __int64 v23; // rdx
   __int64 v24; // rdx
@@ -182,7 +182,7 @@ __int64 __fastcall CAutoPlayHandlerChooser::TryAddDownloadingHandler(HWND *this)
           {
             if ( *(_DWORD *)(v46 + 48 * v14 + 32) == 8210 )
             {
-              p_psz1 = &psz1;
+              p_psz1 = (HSTRING_HEADER *)&psz1;
 LABEL_43:
               _AllocString<CTCoAllocPolicy>(6 * v14, 0LL, v20, p_psz1);
               v6 = *((_QWORD *)&DEVPKEY_DeviceSetup_DCA_State + 1);
@@ -211,7 +211,7 @@ LABEL_43:
           {
             if ( *(_DWORD *)(v46 + 48 * v14 + 32) == 18 )
             {
-              p_psz1 = &psz2;
+              p_psz1 = (HSTRING_HEADER *)&psz2;
               goto LABEL_43;
             }
           }
@@ -230,7 +230,7 @@ LABEL_43:
           {
             if ( *(_DWORD *)(v46 + 48 * v14 + 32) == 18 )
             {
-              p_psz1 = &pv;
+              p_psz1 = (HSTRING_HEADER *)&pv;
               goto LABEL_43;
             }
           }
@@ -249,7 +249,7 @@ LABEL_43:
           {
             if ( *(_DWORD *)(v46 + 48 * v14 + 32) == 18 )
             {
-              p_psz1 = &v45;
+              p_psz1 = (HSTRING_HEADER *)&v45;
               goto LABEL_43;
             }
           }

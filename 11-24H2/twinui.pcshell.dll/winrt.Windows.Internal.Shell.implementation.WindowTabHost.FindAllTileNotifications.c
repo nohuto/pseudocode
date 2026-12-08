@@ -26,10 +26,10 @@
 void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::FindAllTileNotifications(
         winrt::Windows::Internal::Shell::implementation::WindowTabHost *this)
 {
-  __int64 v2; // rbx
-  __int64 *TileNotifications; // rax
+  PVOID Ptr; // rbx
+  struct IUnknown *TileNotifications; // rax
   const char *v4; // r9
-  __int64 *v5; // rax
+  RTL_SRWLOCK *v5; // rax
   int v6; // r14d
   unsigned int v7; // r15d
   int NetworkConnectivityLevel; // r12d
@@ -38,7 +38,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   __int64 *v11; // rax
   int v12; // edi
   __int64 *v13; // rax
-  __int64 v14; // [rsp+20h] [rbp-68h] BYREF
+  RTL_SRWLOCK v14; // [rsp+20h] [rbp-68h] BYREF
   __int64 v15; // [rsp+28h] [rbp-60h] BYREF
   __int64 v16; // [rsp+30h] [rbp-58h] BYREF
   __int64 v17; // [rsp+38h] [rbp-50h] BYREF
@@ -50,32 +50,32 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   __int64 v23; // [rsp+A0h] [rbp+18h] BYREF
   volatile signed __int32 *v24; // [rsp+A8h] [rbp+20h] BYREF
 
-  v2 = 0LL;
-  v14 = 0LL;
+  Ptr = 0LL;
+  v14.Ptr = 0LL;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_WindowTabHostTileNotificationResilience>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_WindowTabHostTileNotificationResilience>::GetImpl'::`2'::impl) )
   {
     try
     {
       v22 = 0LL;
-      TileNotifications = winrt::impl::consume_Windows_Internal_Tiles_ITileStore<winrt::Windows::Internal::Tiles::ITileStore>::FindTileNotifications(
-                            (__int64 **)this + 54,
-                            &v23,
-                            *((_QWORD *)this + 56),
-                            &v22);
+      TileNotifications = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Tiles_ITileStore<winrt::Windows::Internal::Tiles::ITileStore>::FindTileNotifications(
+                                               (__int64 **)this + 54,
+                                               &v23,
+                                               *((_QWORD *)this + 56),
+                                               &v22);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v14, TileNotifications);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
-      v2 = v14;
+      Ptr = v14.Ptr;
     }
     catch ( const winrt::hresult_error *v18 )
     {
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x1A9,
-        (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
+        (__int64)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
         v4);
       LODWORD(v22) = *((_DWORD *)v18 + 3);
-      WindowTabHostTelemetry::WindowTabHostFindTileNotificationsFailed<winrt::hresult>(&v22);
+      WindowTabHostTelemetry::WindowTabHostFindTileNotificationsFailed<winrt::hresult>((int *)&v22);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
       return;
     }
@@ -83,16 +83,16 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   else
   {
     v23 = 0LL;
-    v5 = winrt::impl::consume_Windows_Internal_Tiles_ITileStore<winrt::Windows::Internal::Tiles::ITileStore>::FindTileNotifications(
-           (__int64 **)this + 54,
-           &v22,
-           *((_QWORD *)this + 56),
-           &v23);
+    v5 = (RTL_SRWLOCK *)winrt::impl::consume_Windows_Internal_Tiles_ITileStore<winrt::Windows::Internal::Tiles::ITileStore>::FindTileNotifications(
+                          (__int64 **)this + 54,
+                          &v22,
+                          *((_QWORD *)this + 56),
+                          &v23);
     if ( &v14 != v5 )
     {
-      v2 = *v5;
-      *v5 = 0LL;
-      v14 = v2;
+      Ptr = v5->Ptr;
+      v5->Ptr = 0LL;
+      v14.Ptr = Ptr;
     }
     if ( v22 )
     {
@@ -102,11 +102,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   v6 = 0;
   LODWORD(v23) = 0;
   v7 = 0;
-  NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v14);
+  NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v14);
   while ( v7 != NetworkConnectivityLevel )
   {
     winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::UI::Shell::WindowTabView>,winrt::Windows::Internal::UI::Shell::WindowTabView>::GetAt(
-      &v14,
+      (__int64 *)&v14,
       (winrt *)&v15,
       v7);
     LODWORD(v22) = 0;
@@ -165,8 +165,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   {
     WindowTabHostTelemetry::WindowTabHostNewPinnedSite();
   }
-  if ( v2 )
+  if ( Ptr )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v14);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v14);
   }
 }

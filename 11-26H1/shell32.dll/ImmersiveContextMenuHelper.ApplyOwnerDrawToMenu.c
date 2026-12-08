@@ -45,7 +45,7 @@ __int64 __fastcall ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu(
   int pvParam; // [rsp+4Ch] [rbp-B4h] BYREF
   INPUT_MESSAGE_SOURCE inputMessageSource; // [rsp+50h] [rbp-B0h] BYREF
   unsigned int v24; // [rsp+58h] [rbp-A8h]
-  int v25; // [rsp+5Ch] [rbp-A4h]
+  unsigned int v25; // [rsp+5Ch] [rbp-A4h]
   HWND v26; // [rsp+60h] [rbp-A0h] BYREF
   int v27[2]; // [rsp+68h] [rbp-98h]
   tagMENUITEMINFOW mii; // [rsp+70h] [rbp-90h] BYREF
@@ -123,7 +123,7 @@ LABEL_39:
           v26 = 0LL;
           Error = ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
                     v24,
-                    (__int64)&v30,
+                    &v30,
                     v31,
                     *(POINT **)v27,
                     hData,
@@ -201,14 +201,14 @@ LABEL_31:
           {
             if ( v25 )
             {
-              ImmersiveContextMenuHelper::HandleMergedMenus(mii.hSubMenu, (HMENU)a2, v10);
+              ImmersiveContextMenuHelper::HandleMergedMenus(mii.hSubMenu, a2, v10);
             }
             else
             {
               ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu(
-                (int)mii.hSubMenu,
-                (int)a2,
-                v27[0],
+                mii.hSubMenu,
+                a2,
+                *(HWND *)v27,
                 inputMessageSource.deviceType,
                 hData);
             }

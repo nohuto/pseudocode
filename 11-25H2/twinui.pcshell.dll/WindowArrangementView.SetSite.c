@@ -22,7 +22,7 @@ __int64 __fastcall WindowArrangementView::SetSite(WindowArrangementView *this, s
   __int64 v10; // rcx
   IUnknown *v11; // rcx
   __int64 *v12; // rax
-  __int64 v13; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v13; // [rsp+40h] [rbp+8h] BYREF
 
   v4 = (IUnknown **)((char *)this + 16);
   if ( !*((_QWORD *)this + 2) && a2 )
@@ -55,7 +55,7 @@ LABEL_4:
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 17);
   SmartCookie::Unregister((WindowArrangementView *)((char *)this + 160));
   *((_BYTE *)this + 314) = 1;
-  v13 = 0LL;
+  v13.lpVtbl = 0LL;
   v6 = (_DWORD *)((char *)this + 320);
   if ( *((_DWORD *)this + 80) )
   {
@@ -66,17 +66,17 @@ LABEL_4:
            &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
            (void **)v12) >= 0 )
     {
-      (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v13 + 104LL))(v13, (unsigned int)*v6);
+      (*((void (__fastcall **)(IUnknownVtbl *, _QWORD))v13.lpVtbl->QueryInterface + 13))(v13.lpVtbl, (unsigned int)*v6);
       *v6 = 0;
     }
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
   v5 = 0;
 LABEL_5:
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)v4, (__int64)a2);
   if ( v5 )
   {
-    v13 = 0LL;
+    v13.lpVtbl = 0LL;
     if ( !*v6 )
     {
       v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v13);
@@ -86,13 +86,13 @@ LABEL_5:
              &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
              (void **)v7) >= 0 )
       {
-        (*(void (__fastcall **)(__int64, unsigned __int64, _DWORD *))(*(_QWORD *)v13 + 96LL))(
-          v13,
+        (*((void (__fastcall **)(IUnknownVtbl *, unsigned __int64, _DWORD *))v13.lpVtbl->QueryInterface + 12))(
+          v13.lpVtbl,
           ((unsigned __int64)this + 40) & -(__int64)(this != 0LL),
           v6);
       }
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
   }
   return 0LL;
 }

@@ -396,7 +396,7 @@ LABEL_273:
           v181 = 18;
           v182 = 0;
           memset(v179, 0, sizeof(v179));
-          v23 = DynArray<CExpressionValue,1>::AddAndSet((unsigned __int64)a2 + 24, (__int64)_ImageBase, (__int64)v179);
+          v23 = DynArray<CExpressionValue,1>::AddAndSet((unsigned __int64)a2 + 24, (__int64)&_ImageBase, (__int64)v179);
           v25 = v23;
           v20 = v23;
           if ( v23 < 0 )
@@ -672,7 +672,7 @@ LABEL_277:
         MilInstrumentationCheckHR_MaybeFailFast(v9, &dword_18033C0D8, 2u, v56, 0x35Bu, 0LL);
         goto LABEL_278;
       case 0x16:
-        v57 = CExpressionValueStack::Transform(a2, (__int64)_ImageBase, v17, v11);
+        v57 = CExpressionValueStack::Transform(a2, (__int64)&_ImageBase, v17, v11);
         v20 = v57;
         if ( v57 >= 0 )
         {

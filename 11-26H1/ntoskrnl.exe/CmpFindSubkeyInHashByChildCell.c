@@ -52,10 +52,10 @@ __int64 __fastcall CmpFindSubkeyInHashByChildCell(char *Entry, void *a2, ULONG_P
   __int64 v32; // rdi
   __int64 v33; // rcx
   __int64 v34; // rax
-  signed __int64 *v35; // rbx
-  signed __int64 v36; // rax
+  struct _LIST_ENTRY *v35; // rbx
+  signed __int64 Flink; // rax
   signed __int64 v37; // r8
-  signed __int64 v38; // rtt
+  struct _LIST_ENTRY *v38; // rtt
   char *v40; // rbx
   unsigned __int16 v41; // cx
   int v42; // ecx
@@ -290,15 +290,17 @@ LABEL_22:
   v33 = 3LL * (v22 & (*(_DWORD *)(*(_QWORD *)v21 + 1656LL) - 1));
   v34 = *(_QWORD *)(*(_QWORD *)v21 + 1648LL);
   *(_QWORD *)(v34 + 8 * v33 + 8) = 0LL;
-  v35 = (signed __int64 *)(v34 + 8 * v33);
+  v35 = (struct _LIST_ENTRY *)(v34 + 8 * v33);
   _m_prefetchw(v35);
-  v36 = *v35;
-  v37 = *v35 - 16;
-  if ( (unsigned __int64)*v35 >> 4 <= 1 )
+  Flink = (signed __int64)v35->Flink;
+  v37 = (signed __int64)&v35->Flink[-1];
+  if ( (unsigned __int64)v35->Flink >> 4 <= 1 )
   {
     v37 = 0LL;
   }
-  if ( (v36 & 2) != 0 || (v38 = *v35, v38 != _InterlockedCompareExchange64(v35, v37, v36)) )
+  if ( (Flink & 2) != 0
+    || (v38 = v35->Flink,
+        v38 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v35, v37, Flink)) )
   {
     ExfReleasePushLock(v35);
   }

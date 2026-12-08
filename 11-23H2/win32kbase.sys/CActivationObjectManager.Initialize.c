@@ -139,7 +139,7 @@ LABEL_3:
     1,
     2u,
     UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64,
-    (__int64)&lambda_e0b5bc6a6e53c9aba0ac2786547e6048_::_lambda_invoker_cdecl_);
+    (__int64)lambda_e0b5bc6a6e53c9aba0ac2786547e6048_::_lambda_invoker_cdecl_);
   if ( !unk_1C0286808 )
   {
     return (unsigned int)-1073741801;

@@ -14,10 +14,10 @@ LOGICAL __stdcall ExTryConvertSharedSpinLockExclusive(PEX_SPIN_LOCK SpinLock)
 {
   LONG v2; // ecx
   __int64 retaddr; // [rsp+28h] [rbp+0h]
-  unsigned int v5; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v5; // [rsp+38h] [rbp+10h] BYREF
 
-  v5 = 0;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 && !PopHibernateInProgress )
+  v5.Value = 0;
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 && !PopHibernateInProgress )
   {
     return ExpTryConvertSharedSpinLockExclusiveInstrumented(SpinLock, retaddr);
   }

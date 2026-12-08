@@ -23,7 +23,7 @@ __int64 __fastcall SystemSettings::Personalization::ColorSetting_SuggestedColors
         struct IInspectable **a2)
 {
   struct IInspectable *v3; // rax
-  __int64 v4; // rbx
+  void *v4; // rbx
   int v5; // ebx
   unsigned __int64 v6; // r9
   __int64 v7; // rdx
@@ -35,26 +35,26 @@ __int64 __fastcall SystemSettings::Personalization::ColorSetting_SuggestedColors
   int v13; // esi
   __int64 v14; // rdx
   struct IInspectable *v16; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v17; // [rsp+28h] [rbp-D8h] BYREF
+  RTL_SRWLOCK v17; // [rsp+28h] [rbp-D8h] BYREF
   unsigned int v18[4]; // [rsp+30h] [rbp-D0h] BYREF
   unsigned int v19[48]; // [rsp+40h] [rbp-C0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+128h] [rbp+28h]
 
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
-  v17 = 0LL;
+  v17.Ptr = 0LL;
   v3 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v16 = v3;
   v4 = 0LL;
   if ( v3 )
   {
-    v4 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v3);
+    v4 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v3);
     v16 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v16);
   if ( v4 )
   {
-    v17 = v4;
+    v17.Ptr = v4;
     v5 = 0;
   }
   else
@@ -81,7 +81,7 @@ __int64 __fastcall SystemSettings::Personalization::ColorSetting_SuggestedColors
           goto LABEL_19;
         }
         v13 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                v17,
+                (__int64)v17.Ptr,
                 0,
                 (__int64)v16,
                 1);
@@ -108,9 +108,9 @@ LABEL_19:
         v9,
         v10);
       ColorChoicesSortedForUI = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                                  v17,
+                                  (__int64)v17.Ptr,
                                   &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                                  a2);
+                                  (struct IInspectable *)a2);
       v5 = ColorChoicesSortedForUI;
       if ( ColorChoicesSortedForUI >= 0 )
       {

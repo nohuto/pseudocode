@@ -18,9 +18,9 @@
  *     PspTerminateThreadByPointer
  */
 
-__int64 __fastcall PspTerminateAllThreads(PVOID SystemArgument1, ULONG_PTR a2, int a3, unsigned int a4)
+__int64 __fastcall PspTerminateAllThreads(PVOID SystemArgument1, struct _KTHREAD *a2, int a3, unsigned int a4)
 {
-  PVOID v8; // r15
+  _KPROCESS *Process; // r15
   ULONG_PTR PreviousProcessThread; // rbp
   unsigned int v10; // ebx
   unsigned int v11; // esi
@@ -37,12 +37,12 @@ __int64 __fastcall PspTerminateAllThreads(PVOID SystemArgument1, ULONG_PTR a2, i
     ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)SystemArgument1);
     PspCatchCriticalBreak(
       (__int64)"Terminating critical process 0x%p (%s)\n",
-      (ULONG_PTR)SystemArgument1,
+      (struct _KTHREAD *)SystemArgument1,
       (const char *)SystemArgument1 + 824,
       ProcessServerSilo,
       a3);
   }
-  v8 = *(PVOID *)(a2 + 184);
+  Process = a2->ApcState.Process;
   PreviousProcessThread = PspGetPreviousProcessThread((__int64)SystemArgument1, 0LL);
   v10 = a4 & 4 | (2 * (a4 & 1)) | (a4 >> 1) & 1;
   v11 = 290;
@@ -62,7 +62,7 @@ __int64 __fastcall PspTerminateAllThreads(PVOID SystemArgument1, ULONG_PTR a2, i
       v12 = 0;
       do
       {
-        if ( PreviousProcessThread != a2 )
+        if ( (struct _KTHREAD *)PreviousProcessThread != a2 )
         {
           if ( (v10 & 4) != 0 )
           {
@@ -88,7 +88,7 @@ __int64 __fastcall PspTerminateAllThreads(PVOID SystemArgument1, ULONG_PTR a2, i
         PreviousProcessThread = PspGetPreviousProcessThread((__int64)SystemArgument1, (_QWORD *)PreviousProcessThread);
       }
       while ( PreviousProcessThread );
-      if ( v12 && SystemArgument1 == v8 )
+      if ( v12 && SystemArgument1 == Process )
       {
         KeFlushProcessWriteBuffers(0);
       }
@@ -111,16 +111,16 @@ __int64 __fastcall PspTerminateAllThreads(PVOID SystemArgument1, ULONG_PTR a2, i
       v16 = 1700033360;
     }
     ObfDereferenceObjectWithTag(v15, v16);
-    if ( (v10 & 2) != 0 && *(PVOID *)(a2 + 544) == SystemArgument1 )
+    if ( (v10 & 2) != 0 && a2->Process == SystemArgument1 )
     {
-      PspTerminateThreadByPointer(a2, a3, 0);
+      PspTerminateThreadByPointer((ULONG_PTR)a2, a3, 0);
     }
   }
-  if ( SystemArgument1 != v8 && a3 == 1073807364 )
+  if ( SystemArgument1 != Process && a3 == 1073807364 )
   {
     DbgkClearProcessDebugObject((PRKPROCESS)SystemArgument1, 0LL);
   }
-  if ( (v11 == 290 || *((_QWORD *)SystemArgument1 + 97) && SystemArgument1 != v8)
+  if ( (v11 == 290 || *((_QWORD *)SystemArgument1 + 97) && SystemArgument1 != Process)
     && !PspRundownSingleProcess((char *)SystemArgument1, 0)
     && v11 == 290 )
   {

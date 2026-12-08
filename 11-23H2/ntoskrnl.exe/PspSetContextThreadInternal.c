@@ -135,7 +135,7 @@ LABEL_6:
           }
           BYTE1(v24[3].Header.WaitListHead.Blink) = v11 & 0xFD | (2 * (a5 & 1)) | 1;
           KeInitializeEvent(&v24[4], NotificationEvent, 0);
-          KeInitializeApc((__int64)v24, (__int64)Thread, 0, (__int64)PspGetSetContextSpecialApc, 0LL, 0LL, 0, 0LL);
+          KeInitializeApc((__int64)v24, Thread, 0, (__int64)PspGetSetContextSpecialApc, 0LL, 0LL, 0, 0LL);
           if ( (unsigned __int8)KeInsertQueueApc((__int64)v24, 1LL, (__int64)Thread, 2) )
           {
             KeWaitForSingleObject(&v24[4], Executive, 0, 0, 0LL);
@@ -145,7 +145,7 @@ LABEL_14:
             {
               EtwTiLogSetContextThread(
                 KeGetCurrentThread()->PreviousMode,
-                (__int64)Thread,
+                Thread,
                 *(__int64 *)&v24[5].Header.Lock,
                 ContextFlags);
             }

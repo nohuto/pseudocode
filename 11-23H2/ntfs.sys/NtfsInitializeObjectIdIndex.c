@@ -24,7 +24,7 @@ void __fastcall NtfsInitializeObjectIdIndex(_LIST_ENTRY *a1, __int64 a2, __int64
   memset(v10, 0, sizeof(v10));
   NtfsAcquireExclusiveFcb((__int64)a1, a2, 0LL, 0);
   if ( (int)NtOfsCreateIndex(a1, a2, &v9, v6, v7, 0x13u, (__int64)NtOfsCollateUlongs, v8, (__int64 *)(a3 + 160)) >= 0
-    && (int)NtfsGetObjectIdInternal(a1, *(_QWORD *)(*(_QWORD *)(a3 + 192) + 176LL), 0, v10) >= 0 )
+    && (int)NtfsGetObjectIdInternal(a1, *(_QWORD *)(*(_QWORD *)(a3 + 192) + 176LL), 0, (_IRP *)v10) >= 0 )
   {
     *(_OWORD *)(a3 + 4944) = v10[0];
     SetFlagInterlocked((unsigned int *)(a3 + 4), 0x20000u);

@@ -170,7 +170,7 @@ NTSTATUS NtSetUuidSeed(PCHAR Seed)
     v18 = _InterlockedExchangeAdd64((volatile signed __int64 *)&ExpUuidLock, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v18 & 2) != 0 && (v18 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpUuidLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);

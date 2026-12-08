@@ -31,7 +31,7 @@ _QWORD *__fastcall std::list<wil::com_ptr_t<IImmersiveMonitor,wil::err_exception
   v7 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     v7 + 2,
-    *a3);
+    (struct IInspectable *)*a3);
   ++*(_QWORD *)(a1 + 8);
   v8 = *(_QWORD **)(a2 + 8);
   *v7 = a2;

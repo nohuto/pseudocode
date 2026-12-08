@@ -29,7 +29,7 @@ __int64 __fastcall PnpGetDeviceInstanceCsConfigFlags(unsigned __int16 *a1, __int
   if ( (int)result >= 0 )
   {
     RegistryValue = CmOpenDeviceRegKey(*(__int64 *)&PiPnpRtlCtx, v9, 528, 0, 131097, 0, (__int64)&Handle, 0LL);
-    PnpUnicodeStringToWstrFree(v9, (__int64)a1);
+    PnpUnicodeStringToWstrFree(v9, (UNICODE_STRING *)a1);
     if ( RegistryValue >= 0 )
     {
       RegistryValue = IopGetRegistryValue(Handle, L"CSConfigFlags", 0, P);

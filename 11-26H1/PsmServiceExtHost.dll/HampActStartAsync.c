@@ -135,7 +135,7 @@ LABEL_56:
               v35 = *(_QWORD *)(a1 + 64);
               v36 = ((*(_DWORD *)(a1 + 552) & 2) == 0) | 2;
               v40 = 0;
-              HampHostQueueTerminateEx(v39, 1LL, 5376LL, v35, v36, 0, 0LL, &v40);
+              HampHostQueueTerminateEx((__int64)v39, 1, 5376, v35, v36, 0, 0LL, &v40);
             }
             v19 = *(_QWORD *)(a1 + 80);
             v20 = *(_QWORD *)(a1 + 400);

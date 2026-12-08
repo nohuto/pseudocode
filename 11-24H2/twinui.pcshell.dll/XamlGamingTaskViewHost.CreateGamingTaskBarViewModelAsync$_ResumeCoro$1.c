@@ -34,7 +34,7 @@ void __fastcall XamlGamingTaskViewHost::CreateGamingTaskBarViewModelAsync__Resum
   __int64 v7; // rcx
   __int64 v8; // r8
   void **v9; // r9
-  CWin32ApplicationView *v10; // r14
+  struct IUnknown *v10; // r14
   CWin32ApplicationView *v11; // rsi
   int v12; // eax
 
@@ -89,15 +89,15 @@ LABEL_11:
         *(_QWORD *)(v1 + 80) = 0LL;
         v6 = to_cx((__int64 *)(v1 + 40));
         *(_QWORD *)(v1 + 96) = v6;
-        v10 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::GamingTaskBarElementViewModel::GamingTaskBarElementViewModel(
-                                         v7,
-                                         (__int64)v6,
-                                         v8,
-                                         v9);
+        v10 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::GamingTaskBarElementViewModel::GamingTaskBarElementViewModel(
+                                   v7,
+                                   (__int64)v6,
+                                   v8,
+                                   v9);
         *(_QWORD *)(v1 + 88) = v10;
-        v11 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v10);
+        v11 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v10);
         *(_QWORD *)(v1 + 72) = v11;
-        __abi_winrt_ptr_dtor(v10);
+        __abi_winrt_ptr_dtor((CWin32ApplicationView *)v10);
         WindowsDeleteString_0(v6);
         v12 = (*(__int64 (__fastcall **)(_QWORD, CWin32ApplicationView *))(**(_QWORD **)(*(_QWORD *)(v1 + 113) + 600LL)
                                                                          + 64LL))(

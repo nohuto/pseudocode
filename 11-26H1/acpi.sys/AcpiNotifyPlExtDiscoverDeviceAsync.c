@@ -57,7 +57,7 @@ LABEL_3:
     }
     return (unsigned int)v9;
   }
-  v9 = ACPIAmliBuildObjectPathnameUnicode((__int64 *)hHeap, (__int64)P, 1);
+  v9 = ACPIAmliBuildObjectPathnameUnicode((__int64 *)hHeap, (UNICODE_STRING *)P, 1);
   if ( v9 < 0 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

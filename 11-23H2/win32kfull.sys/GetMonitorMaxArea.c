@@ -45,7 +45,7 @@ __m128i *__fastcall GetMonitorMaxArea(__m128i *__return_ptr retstr, const struct
     if ( v13 )
     {
       v14 = ExpandMonitorSpaceVertex(v13, v11, retstr->m128i_i64[0]);
-      ScaleDPIRect(retstr, retstr, v13, v12, v14, retstr->m128i_i64[0]);
+      ScaleDPIRect((RECT *)retstr, retstr, v13, v12, v14, retstr->m128i_i64[0]);
     }
   }
   return retstr;

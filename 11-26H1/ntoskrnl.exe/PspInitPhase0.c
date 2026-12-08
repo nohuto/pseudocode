@@ -63,9 +63,9 @@ char __fastcall PspInitPhase0(PVOID StartContext)
   int v33; // [rsp+84h] [rbp-7Ch]
   int v34; // [rsp+88h] [rbp-78h]
   int v35; // [rsp+8Ch] [rbp-74h]
-  __int64 (__fastcall *v36)(); // [rsp+98h] [rbp-68h]
-  void (__fastcall *v37)(__int64, __int64); // [rsp+A0h] [rbp-60h]
-  void (__fastcall *v38)(__int64); // [rsp+A8h] [rbp-58h]
+  void *v36; // [rsp+98h] [rbp-68h]
+  void *v37; // [rsp+A0h] [rbp-60h]
+  void *v38; // [rsp+A8h] [rbp-58h]
   int v39; // [rsp+D8h] [rbp-28h]
   __int128 v40; // [rsp+E0h] [rbp-20h] BYREF
   __int64 v41; // [rsp+F0h] [rbp-10h]
@@ -193,7 +193,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
   RtlInitUnicodeString(&DestinationString, L"Session");
   v35 = 40;
   v31 = 983043;
-  v38 = (void (__fastcall *)(__int64))PsSessionObjectDelete;
+  v38 = PsSessionObjectDelete;
   BYTE2(v28) = 12;
   v30 = PspSessionMapping;
   if ( (int)ObCreateObjectType(&DestinationString, &v28, 0LL, &MmSessionObjectType) >= 0 )
@@ -202,7 +202,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
     BYTE2(v28) &= 0x7Bu;
     v38 = PspJobDelete;
     v29 = 2048LL;
-    v37 = (void (__fastcall *)(__int64, __int64))&PspJobClose;
+    v37 = PspJobClose;
     v34 = 0;
     v35 = 1848;
     v31 = 2031679;
@@ -213,11 +213,11 @@ char __fastcall PspInitPhase0(PVOID StartContext)
       HIDWORD(v29) = 176;
       RtlInitUnicodeString(&DestinationString, L"Process");
       BYTE2(v28) |= 0xC2u;
-      v38 = (void (__fastcall *)(__int64))PspProcessDelete;
+      v38 = PspProcessDelete;
       LODWORD(v29) = 32;
-      v36 = (__int64 (__fastcall *)())PspProcessOpen;
+      v36 = PspProcessOpen;
       v34 = 4096;
-      v37 = (void (__fastcall *)(__int64, __int64))&PspProcessClose;
+      v37 = PspProcessClose;
       v35 = 2112;
       v31 = 0x1FFFFF;
       v32 = 1052672;
@@ -229,9 +229,9 @@ char __fastcall PspInitPhase0(PVOID StartContext)
       {
         RtlInitUnicodeString(&DestinationString, L"Thread");
         BYTE2(v28) |= 0x80u;
-        v38 = (void (__fastcall *)(__int64))PspThreadDelete;
+        v38 = PspThreadDelete;
         LODWORD(v29) = 4;
-        v36 = (__int64 (__fastcall *)())PspThreadOpen;
+        v36 = PspThreadOpen;
         v34 = 0;
         v35 = 1944;
         v37 = 0LL;
@@ -250,7 +250,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
           BYTE2(v28) = 12;
           v37 = PspClosePartitionHandle;
           HIDWORD(v29) = 16;
-          v38 = (void (__fastcall *)(__int64))PspDeletePartition;
+          v38 = PspDeletePartition;
           v31 = 2031619;
           v33 = 512;
           v30 = PspPartitionMapping;
@@ -286,7 +286,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
                 HIDWORD(v29) = 402;
                 v31 = 2031616;
                 v30 = PspActivityReferenceMapping;
-                v37 = (void (__fastcall *)(__int64, __int64))PspCloseActivityReference;
+                v37 = PspCloseActivityReference;
                 BYTE2(v28) = 4;
                 if ( (int)ObCreateObjectType(&DestinationString, &v28, 0LL, &PspActivityReferenceObjectType) >= 0 )
                 {
@@ -301,7 +301,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
                   v36 = 0LL;
                   v30 = PspProcessStateChangeMapping;
                   v37 = 0LL;
-                  v38 = (void (__fastcall *)(__int64))PspDeleteProcessStateChange;
+                  v38 = PspDeleteProcessStateChange;
                   if ( (int)ObCreateObjectType(&DestinationString, &v28, 0LL, &PspProcessStateChangeType) >= 0 )
                   {
                     RtlInitUnicodeString(&DestinationString, L"ThreadStateChange");
@@ -315,7 +315,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
                     v34 = 24;
                     v36 = 0LL;
                     v37 = 0LL;
-                    v38 = (void (__fastcall *)(__int64))PspDeleteThreadStateChange;
+                    v38 = PspDeleteThreadStateChange;
                     if ( (int)ObCreateObjectType(&DestinationString, &v28, 0LL, &PspThreadStateChangeType) >= 0 )
                     {
                       RtlInitUnicodeString(&DestinationString, L"CpuPartition");
@@ -343,7 +343,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
                         v34 = 248;
                         v36 = 0LL;
                         v37 = 0LL;
-                        v38 = (void (__fastcall *)(__int64))PspSchedulerSharedDataRegionDelete;
+                        v38 = PspSchedulerSharedDataRegionDelete;
                         if ( (int)ObCreateObjectType(&DestinationString, &v28, 0LL, &PspSchedulerSharedDataType) >= 0 )
                         {
                           if ( PspInitializeJobStructures() )
@@ -416,7 +416,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
                                                  0LL,
                                                  0LL,
                                                  0LL,
-                                                 Phase1Initialization,
+                                                 (PKSTART_ROUTINE)Phase1Initialization,
                                                  StartContext) >= 0 )
                                           {
                                             ObCloseHandle(ThreadHandle, 0);

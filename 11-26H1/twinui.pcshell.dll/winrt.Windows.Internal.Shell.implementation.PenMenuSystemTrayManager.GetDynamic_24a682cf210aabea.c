@@ -21,9 +21,9 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::PenMenuSyste
   float v7; // xmm1_4
   const char *v8; // r9
   __int64 result; // rax
-  __int128 v10; // [rsp+20h] [rbp-38h] BYREF
-  __int128 v11; // [rsp+30h] [rbp-28h] BYREF
-  __int128 v12; // [rsp+40h] [rbp-18h] BYREF
+  struct tagRECT v10; // [rsp+20h] [rbp-38h] BYREF
+  struct tagRECT v11; // [rsp+30h] [rbp-28h] BYREF
+  struct tagRECT v12; // [rsp+40h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
   __int64 v14; // [rsp+60h] [rbp+8h] BYREF
 

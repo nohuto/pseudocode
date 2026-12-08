@@ -8,20 +8,20 @@
  *     <none>
  */
 
-PVOID __fastcall OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO(__int64 a1)
+PVOID __fastcall OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO(PESILO a1)
 {
-  __int64 v1; // rcx
+  struct _PSP_STORAGE *Storage; // rcx
   __int64 v2; // rax
   __int64 v3; // rdx
   PVOID result; // rax
 
   if ( a1 )
   {
-    v1 = *(_QWORD *)(a1 + 1520);
+    Storage = a1->Storage;
   }
   else
   {
-    v1 = qword_140D49ED0;
+    Storage = (struct _PSP_STORAGE *)qword_140D49ED0;
   }
   v2 = PsObjectDirectorySiloContextSlot;
   if ( PsObjectDirectorySiloContextSlot >= 0x20 )
@@ -31,13 +31,13 @@ PVOID __fastcall OBP_GET_SILO_ROOT_DIRECTORY_FROM_SILO(__int64 a1)
     {
       return ObpRootDirectoryObject;
     }
-    v1 = *(_QWORD *)(v1 + 512);
-    if ( !v1 )
+    Storage = (struct _PSP_STORAGE *)*((_QWORD *)Storage + 64);
+    if ( !Storage )
     {
       return ObpRootDirectoryObject;
     }
   }
-  v3 = *(_QWORD *)(v1 + 16 * v2 + 8);
+  v3 = *((_QWORD *)Storage + 2 * v2 + 1);
   result = (PVOID)(v3 & 0xFFFFFFFFFFFFFFFEuLL);
   if ( (v3 & 0xFFFFFFFFFFFFFFFEuLL) == 0 || (v3 & 1) == 0 )
   {

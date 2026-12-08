@@ -28,7 +28,10 @@ void __fastcall UndockedSearchAppExperienceManager::StartDeferredSuspensionTimer
     tlgWriteTransfer_EventWriteTransfer((__int64)v2, (unsigned __int8 *)dword_180854892, 0LL, 0LL, 2u, &v7);
   }
   pftDueTime = (_FILETIME)-50000000LL;
-  ThreadpoolTimer = CreateThreadpoolTimer(lambda_6658f1f8a43dfdccf56aab26c5777bf2_::_lambda_invoker_cdecl_, pv, 0LL);
+  ThreadpoolTimer = CreateThreadpoolTimer(
+                      (PTP_TIMER_CALLBACK)lambda_6658f1f8a43dfdccf56aab26c5777bf2_::_lambda_invoker_cdecl_,
+                      pv,
+                      0LL);
   wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(
     pv + 94,
     ThreadpoolTimer);

@@ -146,9 +146,9 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
   __int128 v97; // [rsp+BCh] [rbp-44h]
   int v98; // [rsp+CCh] [rbp-34h]
   char *v99; // [rsp+D0h] [rbp-30h] BYREF
-  __int128 v100; // [rsp+D8h] [rbp-28h] BYREF
-  __int128 v101; // [rsp+E8h] [rbp-18h] BYREF
-  __int128 v102; // [rsp+F8h] [rbp-8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v100; // [rsp+D8h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v101; // [rsp+E8h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v102; // [rsp+F8h] [rbp-8h] BYREF
   int v103; // [rsp+108h] [rbp+8h]
   int v104; // [rsp+10Ch] [rbp+Ch]
   void *retaddr; // [rsp+168h] [rbp+68h]
@@ -216,10 +216,10 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
   v102 = 0LL;
   v18 = (void (__fastcall ***)(_QWORD, void **))(v16 + 8 + *(int *)(v17 + 16));
   (**v18)(v18, &lpMem);
-  *(_QWORD *)&v100 = 0LL;
+  v100.Ptr = 0LL;
   v19 = *((_QWORD *)this + 113);
-  *((float *)&v100 + 2) = (float)(int)lpMem;
-  *((float *)&v100 + 3) = (float)SHIDWORD(lpMem);
+  *(float *)&v100.Size = (float)(int)lpMem;
+  *(float *)&v100.Reserved = (float)SHIDWORD(lpMem);
   if ( v19 == *((_QWORD *)this + 112) || !*(_QWORD *)(v19 - 184) )
   {
     v102 = v100;
@@ -248,12 +248,12 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
       CDebugVisualImage::s_renderTargetSize = *(CDisplayManager **)v22;
     }
   }
-  PixelAlign((int *)&v100, (float *)&v101);
-  *(float *)&v101 = (float)(int)v100;
-  *((float *)&v101 + 1) = (float)SDWORD1(v100);
-  *((float *)&v101 + 2) = (float)SDWORD2(v100);
-  *((float *)&v101 + 3) = (float)SHIDWORD(v100);
-  if ( (float)SDWORD2(v100) > (float)(int)v100 && (float)SHIDWORD(v100) > (float)SDWORD1(v100) )
+  PixelAlign((int *)&v100, &v101);
+  *(float *)&v101.Ptr = (float)SLODWORD(v100.Ptr);
+  *((float *)&v101.Ptr + 1) = (float)SHIDWORD(v100.Ptr);
+  *(float *)&v101.Size = (float)(int)v100.Size;
+  *(float *)&v101.Reserved = (float)(int)v100.Reserved;
+  if ( (float)(int)v100.Size > (float)SLODWORD(v100.Ptr) && (float)(int)v100.Reserved > (float)SHIDWORD(v100.Ptr) )
   {
     (*(void (__fastcall **)(struct CVisualTree *))(*(_QWORD *)a2 + 192LL))(a2);
     v23 = *((_QWORD *)this + 26);
@@ -288,10 +288,10 @@ __int64 __fastcall CDrawingContext::DrawVisualTree(
         ModuleFailFastForHRESULT(0x8007000E, retaddr);
       }
       v32 = (char *)(v30 + 3);
-      *(_QWORD *)&v100 = 0LL;
+      v100.Ptr = 0LL;
       *v31 = (__int64)v32;
       v31[1] = (__int64)v32;
-      *((_QWORD *)&v100 + 1) = a2;
+      *(_QWORD *)&v100.Size = a2;
       v31[2] = (__int64)(v31 + 7);
       v33 = (_OWORD *)detail::vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>::reserve_region(
                         v31,
@@ -442,9 +442,9 @@ LABEL_105:
       {
         v73 = (unsigned int)(v72 - 1);
         *((_DWORD *)this + 92) = v73;
-        v102 = *(_OWORD *)(*((_QWORD *)this + 48) + 16 * v73);
+        v102 = *(_EVENT_DATA_DESCRIPTOR *)(*((_QWORD *)this + 48) + 16 * v73);
       }
-      if ( *((_QWORD *)&v102 + 1) )
+      if ( *(_QWORD *)&v102.Size )
       {
         CWatermarkStack<unsigned int,64,2,10>::Pop((int *)this + 116);
       }

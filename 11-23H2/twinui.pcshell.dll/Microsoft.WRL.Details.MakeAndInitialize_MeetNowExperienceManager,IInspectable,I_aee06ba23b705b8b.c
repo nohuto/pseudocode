@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<MeetNowExperienceM
   MeetNowExperienceManager *v4; // rax
   int CanCastTo; // edi
   MeetNowExperienceManager *v6; // rsi
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   _DWORD *v8; // rdx
 
   *a1 = 0LL;

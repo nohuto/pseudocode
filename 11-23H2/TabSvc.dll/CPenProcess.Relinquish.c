@@ -34,10 +34,11 @@ __int64 __fastcall CPenProcess::Relinquish(CPenProcess *this)
   }
   if ( !WaitForSingleObject(v3, 0) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_sS(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x14u,
         (__int64)ATL::Sids::SecurityNTAuthority.SubAuthority,
         "PENSERVICE_CPenProcess::Relinquish",

@@ -82,7 +82,7 @@ __int64 __fastcall KiInsertQueueDpc(
   v47 = 0LL;
   v42 = 0;
   v8 = 0;
-  v44 = DWORD1(PerfGlobalGroupMask) & 0x40000;
+  v44 = DWORD1(PerfGlobalGroupMask[0]) & 0x40000;
   v56 = 0;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(0xFuLL);
@@ -120,7 +120,7 @@ __int64 __fastcall KiInsertQueueDpc(
   {
     v13 = v12 + 14400;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 && !PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 && !PopHibernateInProgress )
   {
     KiAcquireSpinLockInstrumented((volatile signed __int32 *)(v13 + 16));
 LABEL_14:
@@ -129,7 +129,7 @@ LABEL_14:
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 16), 0LL) )
   {
-    KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(v13 + 16));
+    KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)(v13 + 16));
     goto LABEL_14;
   }
 LABEL_15:
@@ -235,7 +235,7 @@ LABEL_18:
   {
     _InterlockedAnd(a4, ~((a5 << 24) | 0x80));
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd64((volatile signed __int64 *)(v13 + 16), 0LL);
   }

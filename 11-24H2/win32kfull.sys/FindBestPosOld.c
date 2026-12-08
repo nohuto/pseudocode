@@ -35,13 +35,13 @@ __int64 __fastcall FindBestPosOld(
   unsigned int *v16; // rcx
   const struct tagWND *v17; // r14
   unsigned int *v18; // rcx
-  BOOL v19; // edx
+  unsigned int v19; // edx
   __int64 CurrentProcessWin32Process; // rax
   struct tagRECT *v21; // rax
   RECT v22; // xmm0
   unsigned int **v23; // rax
   LONG bottom; // ecx
-  int v25; // r14d
+  unsigned int v25; // r14d
   __int64 v26; // r8
   int v27; // ecx
   __int64 v28; // r15

@@ -12,10 +12,10 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall TagLibraryWithUserSID(__int64 a1, char a2)
+__int64 __fastcall TagLibraryWithUserSID(struct IUnknown *a1, char a2)
 {
   int v4; // ebx
-  __int64 (__fastcall *v5)(__int64, __int64, GUID *, __int64 *); // rbx
+  HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rbx
   int v6; // edi
   int v7; // eax
   LPCWSTR pszStr2; // [rsp+30h] [rbp-50h] BYREF
@@ -24,13 +24,17 @@ __int64 __fastcall TagLibraryWithUserSID(__int64 a1, char a2)
   __int64 v12; // [rsp+68h] [rbp-18h] BYREF
 
   pszStr1 = 0LL;
-  v4 = SHGetUserSid(a1, (LPWSTR *)&pszStr1);
+  v4 = SHGetUserSid((__int64)a1, (LPWSTR *)&pszStr1);
   if ( v4 >= 0 )
   {
     v12 = 0LL;
-    v5 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)a1 + 96LL);
+    QueryInterface = a1->lpVtbl[4].QueryInterface;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
-    v4 = v5(a1, 17LL, &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, &v12);
+    v4 = ((__int64 (__fastcall *)(struct IUnknown *, __int64, GUID *, __int64 *))QueryInterface)(
+           a1,
+           17LL,
+           &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
+           &v12);
     if ( v4 < 0 )
     {
       goto LABEL_18;
@@ -84,7 +88,7 @@ LABEL_18:
     }
     if ( (a2 & 1) == 0 )
     {
-      v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 144LL))(a1);
+      v4 = ((__int64 (__fastcall *)(struct IUnknown *))a1->lpVtbl[6].QueryInterface)(a1);
     }
     goto LABEL_18;
   }

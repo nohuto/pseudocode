@@ -86,7 +86,7 @@ __int64 __fastcall ndisAttachFilterInner(
   struct NDISWATCHDOG__ **v16; // r14
   struct Rtl::KString *v17; // rax
   void *v18; // rcx
-  unsigned __int16 v19; // bx
+  __int64 v19; // rbx
   _WORD *v20; // rax
   struct NDISWATCHDOG__ *Watchdog; // rax
   const struct _NDIS_FILTER_BLOCK *v22; // rcx
@@ -116,8 +116,8 @@ __int64 __fastcall ndisAttachFilterInner(
   _NDIS_IF_BLOCK *IfBlock; // rdx
   _NET_IF_MEDIA_CONNECT_STATE MediaConnectState; // ecx
   void (__stdcall *v48)(PVOID); // rax
-  void (*v49)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int); // rcx
-  void (*v50)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int); // rdx
+  void *v49; // rcx
+  void *v50; // rdx
   _NDIS_MEDIUM MediaType; // eax
   const struct _EVENT_DESCRIPTOR *v52; // rdx
   __int64 v53; // rcx
@@ -315,8 +315,8 @@ LABEL_118:
     v82 = v105;
     goto LABEL_119;
   }
-  v19 = v10->DefaultFilterCharacteristics.FriendlyName.Length + 14 + v9->pAdapterInstanceName->Length;
-  v20 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, v19 + 16LL, 'tsDN');
+  v19 = (unsigned __int16)(v10->DefaultFilterCharacteristics.FriendlyName.Length + 14 + v9->pAdapterInstanceName->Length);
+  v20 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, (unsigned __int16)v19 + 16LL, 'tsDN');
   *(_QWORD *)(v15 + 48) = v20;
   if ( !v20 )
   {

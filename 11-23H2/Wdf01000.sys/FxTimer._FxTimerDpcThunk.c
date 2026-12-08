@@ -15,7 +15,7 @@ void __fastcall FxTimer::_FxTimerDpcThunk(
         void *SystemArgument2)
 {
   FxSystemWorkItem *m_SystemWorkItem; // rcx
-  void (__fastcall *v6)(void (__fastcall **)(WDFTIMER__ *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *DpcNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
 
   m_SystemWorkItem = DeferredContext->m_SystemWorkItem;
   if ( m_SystemWorkItem )
@@ -28,10 +28,10 @@ void __fastcall FxTimer::_FxTimerDpcThunk(
   }
   else
   {
-    v6 = *(void (__fastcall **)(void (__fastcall **)(WDFTIMER__ *), __int64, __int64, __int64, char))(unk_1C009FF30 + 8LL);
-    if ( v6 )
+    DpcNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->DpcNotifyRoutine;
+    if ( DpcNotifyRoutine )
     {
-      v6(&DeferredContext->m_Callback, 8LL, 2164260864LL, 3938LL, 2);
+      DpcNotifyRoutine(&DeferredContext->m_Callback, 8u, 2164260864u, 3938u, 2u);
     }
     FxTimer::TimerHandler(DeferredContext);
   }

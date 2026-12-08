@@ -7,17 +7,17 @@
  *     memcpy_0
  */
 
-_WORD *__fastcall std::_Mpunct<wchar_t>::_Getvals<wchar_t>(__int64 a1, __int64 a2, __int64 a3)
+_WORD *__fastcall std::_Mpunct<wchar_t>::_Getvals<wchar_t>(__int64 a1, __int64 a2, struct lconv *a3)
 {
-  _WORD *v5; // rbp
+  wchar_t *W_int_curr_symbol; // rbp
   __int64 v6; // rsi
   unsigned __int64 v7; // rsi
   void *v8; // rbx
-  const wchar_t *v9; // rbp
+  wchar_t *W_positive_sign; // rbp
   __int64 v10; // rsi
   unsigned __int64 v11; // rsi
   void *v12; // rbx
-  const wchar_t *v13; // rbp
+  wchar_t *W_negative_sign; // rbp
   __int64 v14; // rsi
   unsigned __int64 v15; // rsi
   void *v16; // rbx
@@ -25,54 +25,54 @@ _WORD *__fastcall std::_Mpunct<wchar_t>::_Getvals<wchar_t>(__int64 a1, __int64 a
 
   if ( *(_BYTE *)(a1 + 68) )
   {
-    v5 = *(_WORD **)(a3 + 104);
+    W_int_curr_symbol = a3->_W_int_curr_symbol;
   }
   else
   {
-    v5 = *(_WORD **)(a3 + 112);
+    W_int_curr_symbol = a3->_W_currency_symbol;
   }
   v6 = -1LL;
   do
   {
     ++v6;
   }
-  while ( v5[v6] );
+  while ( W_int_curr_symbol[v6] );
   v7 = v6 + 1;
   v8 = operator new[](saturated_mul(v7, 2uLL));
-  memcpy_0(v8, v5, 2 * v7);
+  memcpy_0(v8, W_int_curr_symbol, 2 * v7);
   *(_QWORD *)(a1 + 32) = v8;
-  v9 = &word_1800E7994;
-  if ( *(_BYTE *)(a3 + 86) <= 4u )
+  W_positive_sign = word_1800E7994;
+  if ( a3->p_sign_posn <= 4u )
   {
-    v9 = *(const wchar_t **)(a3 + 136);
+    W_positive_sign = a3->_W_positive_sign;
   }
   v10 = -1LL;
   do
   {
     ++v10;
   }
-  while ( v9[v10] );
+  while ( W_positive_sign[v10] );
   v11 = v10 + 1;
   v12 = operator new[](saturated_mul(v11, 2uLL));
-  memcpy_0(v12, v9, 2 * v11);
+  memcpy_0(v12, W_positive_sign, 2 * v11);
   *(_QWORD *)(a1 + 40) = v12;
-  v13 = L"-";
-  if ( *(_BYTE *)(a3 + 87) <= 4u )
+  W_negative_sign = L"-";
+  if ( a3->n_sign_posn <= 4u )
   {
-    v13 = *(const wchar_t **)(a3 + 144);
+    W_negative_sign = a3->_W_negative_sign;
   }
   v14 = -1LL;
   do
   {
     ++v14;
   }
-  while ( v13[v14] );
+  while ( W_negative_sign[v14] );
   v15 = v14 + 1;
   v16 = operator new[](saturated_mul(v15, 2uLL));
-  memcpy_0(v16, v13, 2 * v15);
+  memcpy_0(v16, W_negative_sign, 2 * v15);
   *(_QWORD *)(a1 + 48) = v16;
-  *(_WORD *)(a1 + 24) = **(_WORD **)(a3 + 120);
-  result = *(_WORD **)(a3 + 128);
+  *(_WORD *)(a1 + 24) = *a3->_W_mon_decimal_point;
+  result = a3->_W_mon_thousands_sep;
   *(_WORD *)(a1 + 26) = *result;
   return result;
 }

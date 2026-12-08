@@ -24,7 +24,7 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::GetAppViewManager(
 
   *a2 = 0LL;
   v9 = 0LL;
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v9);
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)&v9);
   v3 = CoCreateInstance(&CLSID_ImmersiveShell, 0LL, 4u, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa, &v9);
   try
   {
@@ -59,7 +59,7 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::GetAppViewManager(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x367,
-                           (unsigned int)"pcshell\\twinui\\taskflowbroker\\lib\\taskflowimmersiveshellbroker.cpp",
+                           (__int64)"pcshell\\twinui\\taskflowbroker\\lib\\taskflowimmersiveshellbroker.cpp",
                            v5);
   }
   return result;

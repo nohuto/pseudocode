@@ -14,29 +14,29 @@
 
 int __fastcall LockAndRebootDevice(CFveAutoPtr *this, PSID pSid, unsigned __int16 *a3, unsigned __int16 *a4)
 {
-  CMachine *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   int v9; // eax
   unsigned __int16 v10; // dx
   int result; // eax
   DWORD LastError; // eax
 
   v8 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Du, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Du, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids);
     v8 = WPP_GLOBAL_Control;
   }
   if ( !*(_DWORD *)this )
   {
     v9 = -2147024875;
 LABEL_10:
-    if ( v8 != (CMachine *)&WPP_GLOBAL_Control && (*((_DWORD *)v8 + 7) & 0x1000) != 0 && *((_BYTE *)v8 + 25) >= 2u )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 0x1000) != 0 && v8->Level >= 2u )
     {
       v10 = 47;
 LABEL_19:
-      WPP_SF_d(*((_QWORD *)v8 + 2), v10, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v9);
+      WPP_SF_d(v8->Logger, v10, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v9);
       goto LABEL_20;
     }
     goto LABEL_20;
@@ -56,9 +56,9 @@ LABEL_19:
   if ( v9 )
   {
     v8 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v10 = 46;
       goto LABEL_19;
@@ -66,24 +66,24 @@ LABEL_19:
   }
 LABEL_20:
   CFveAutoPtr::Free(this);
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x30u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x30u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids);
   }
   WLEventWrite(&WLEvt_EASDeviceRebootWarning_Info, pSid, a3, a4);
   result = ExitWindowsEx(0x16u, 0x20013u);
   if ( !result )
   {
     result = (int)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       LastError = GetLastError();
       return WPP_SF_d(
-               *((_QWORD *)WPP_GLOBAL_Control + 2),
+               WPP_GLOBAL_Control->Logger,
                0x31u,
                (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
                LastError);

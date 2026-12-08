@@ -36,7 +36,7 @@ __int64 (__fastcall **__fastcall winrt::impl::call_factory_cast<winrt::Windows::
   else
   {
     _InterlockedDecrement64(&qword_180762EC8);
-    v8 = _lambda_e9bebc7f8c018e57c97e4fe07c36625e_::_lambda_invoker_cdecl_;
+    v8 = (__int64 (__fastcall *)(const struct winrt::Windows::System::IDispatcherQueueControllerStatics *))_lambda_e9bebc7f8c018e57c97e4fe07c36625e_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::System::DispatcherQueue,winrt::Windows::System::IDispatcherQueueStatics>::call<winrt::Windows::System::DispatcherQueue (*)(winrt::Windows::System::IDispatcherQueueStatics const &)>(
       0LL,
       (__int64)a1,

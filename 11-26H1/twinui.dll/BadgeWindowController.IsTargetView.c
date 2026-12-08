@@ -22,7 +22,7 @@ bool __fastcall BadgeWindowController::IsTargetView(BadgeWindowController *this,
 
   v3 = (struct IUnknown ***)wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
                               (__int64)this + 400,
-                              v5);
+                              (_EVENT_DATA_DESCRIPTOR *)v5);
   LOBYTE(a2) = (unsigned int)SHIsSameObject(**v3, a2) != 0;
   wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v5);
   return (char)a2;

@@ -42,7 +42,7 @@ void __fastcall TouchKeyboardTelemetry::HostInvokedMethod<unsigned short const *
         char *a30)
 {
   const unsigned __int16 *v33; // r8
-  unsigned __int16 *v34; // rcx
+  TouchKeyboardTelemetry *v34; // rcx
   char v35; // [rsp+E0h] [rbp-A8h]
   char v36; // [rsp+E8h] [rbp-A0h]
   int v37; // [rsp+F0h] [rbp-98h]
@@ -76,10 +76,10 @@ void __fastcall TouchKeyboardTelemetry::HostInvokedMethod<unsigned short const *
     v33 = *a2;
     v35 = *a27;
     v39 = GUID_NULL;
-    v34 = (unsigned __int16 *)*a18;
+    v34 = (TouchKeyboardTelemetry *)*a18;
     LOBYTE(v34) = *a8;
     TouchKeyboardTelemetry::HostInvokedMethod_(
-      (TouchKeyboardTelemetry *)v34,
+      v34,
       *a1,
       v33,
       L"UNKNOWN",

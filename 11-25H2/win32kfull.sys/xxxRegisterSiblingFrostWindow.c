@@ -33,8 +33,8 @@ __int64 __fastcall xxxRegisterSiblingFrostWindow(HWND a1, HWND a2)
   __int64 v12; // rdx
   __int64 v13; // rdx
   __int64 v14; // rdx
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-28h] BYREF
-  ULONG_PTR v17[3]; // [rsp+30h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+20h] [rbp-28h] BYREF
+  RECT v17; // [rsp+30h] [rbp-18h] BYREF
 
   v4 = 0;
   if ( !(unsigned int)IsCurrentProcessDwm() )
@@ -46,7 +46,7 @@ __int64 __fastcall xxxRegisterSiblingFrostWindow(HWND a1, HWND a2)
   v6 = (struct tagWND *)v5;
   if ( v5 )
   {
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v17, v5);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&v17, v5);
     if ( !(unsigned int)_ShouldFrostSiblingWindow(v6) )
     {
       goto LABEL_19;
@@ -56,7 +56,7 @@ __int64 __fastcall xxxRegisterSiblingFrostWindow(HWND a1, HWND a2)
     {
       goto LABEL_19;
     }
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v8);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)v8);
     if ( (unsigned int)SetFrostProp((struct tagWND *)v8, (__int64)a2) )
     {
       if ( (unsigned int)SetFrostProp(v6, (__int64)a1) )
@@ -81,9 +81,9 @@ __int64 __fastcall xxxRegisterSiblingFrostWindow(HWND a1, HWND a2)
       RemoveFrostProp((struct tagWND *)v8, v10);
     }
 LABEL_18:
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v9);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v9);
 LABEL_19:
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v17, v7);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&v17, v7);
   }
   return v4;
 }

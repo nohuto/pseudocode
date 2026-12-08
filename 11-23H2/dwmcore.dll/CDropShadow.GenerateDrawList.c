@@ -35,267 +35,269 @@ __int64 __fastcall CDropShadow::GenerateDrawList(
         struct CDrawListCache *a4)
 {
   int v8; // esi
-  float Radius; // xmm6_4
-  struct CVisual *v10; // rax
+  float Radius; // xmm0_4
+  float v10; // xmm6_4
+  struct CVisual *v11; // rax
   float *EffectiveShadowIntermediates; // rax
-  struct CDrawingContext *v12; // rdx
-  float v13; // xmm2_4
+  struct CDrawingContext *v13; // rdx
   float v14; // xmm2_4
-  int v15; // xmm1_4
-  struct CDrawListBrush *v16; // rcx
+  float v15; // xmm2_4
+  int v16; // xmm1_4
+  struct CDrawListBrush *v17; // rcx
   signed __int32 ShadowOpacityBrush; // ebx
-  __int64 (__fastcall ***v18)(_QWORD, __int64); // rax
-  __int64 v19; // rcx
+  __int64 (__fastcall ***v19)(_QWORD, __int64); // rax
+  __int64 v20; // rcx
   FLOAT width; // xmm1_4
-  float v21; // xmm5_4
+  float v22; // xmm5_4
   float height; // xmm0_4
-  float v23; // xmm1_4
-  float v24; // xmm5_4
-  float v25; // xmm10_4
-  float v26; // xmm7_4
-  float v27; // xmm3_4
-  float v28; // xmm2_4
-  float v29; // xmm6_4
-  FLOAT v30; // xmm4_4
-  float v31; // xmm6_4
-  float v32; // xmm4_4
-  float v33; // xmm5_4
-  CGeometryOnlyDrawListBrush *v34; // rcx
-  CGeometryOnlyDrawListBrush *v35; // rax
-  __int128 v36; // xmm0
-  CNineGridDrawListBrush *v37; // rcx
-  float v38; // xmm0_4
-  __int64 v39; // r9
+  float v24; // xmm1_4
+  float v25; // xmm5_4
+  float v26; // xmm10_4
+  float v27; // xmm7_4
+  float v28; // xmm3_4
+  float v29; // xmm2_4
+  float v30; // xmm6_4
+  FLOAT v31; // xmm4_4
+  float v32; // xmm6_4
+  float v33; // xmm4_4
+  float v34; // xmm5_4
+  CGeometryOnlyDrawListBrush *v35; // rcx
+  CGeometryOnlyDrawListBrush *v36; // rax
+  __int128 v37; // xmm0
+  CNineGridDrawListBrush *v38; // rcx
+  float v39; // xmm0_4
+  __int64 v40; // r9
   signed __int32 DrawList; // eax
-  __int64 v41; // rcx
   __int64 v42; // rcx
-  CGeometryOnlyDrawListBrush *v44; // [rsp+30h] [rbp-D0h] BYREF
-  struct D2D_RECT_F v45; // [rsp+38h] [rbp-C8h] BYREF
-  char v46; // [rsp+48h] [rbp-B8h]
-  struct CDrawListBrush *v47[2]; // [rsp+50h] [rbp-B0h] BYREF
-  char v48; // [rsp+60h] [rbp-A0h]
-  __int128 v49; // [rsp+68h] [rbp-98h] BYREF
-  char v50; // [rsp+78h] [rbp-88h]
-  CNineGridDrawListBrush *v51; // [rsp+80h] [rbp-80h] BYREF
-  __int128 v52; // [rsp+90h] [rbp-70h] BYREF
-  int v53; // [rsp+A0h] [rbp-60h]
-  int v54; // [rsp+ECh] [rbp-14h]
-  char v55; // [rsp+F0h] [rbp-10h]
-  _BYTE v56[64]; // [rsp+100h] [rbp+0h] BYREF
-  int v57; // [rsp+140h] [rbp+40h]
-  _BYTE v58[16]; // [rsp+150h] [rbp+50h] BYREF
-  int v59; // [rsp+160h] [rbp+60h]
-  __int128 v60; // [rsp+164h] [rbp+64h]
-  volatile signed __int32 *v61[560]; // [rsp+1A0h] [rbp+A0h] BYREF
+  __int64 v43; // rcx
+  CGeometryOnlyDrawListBrush *v45; // [rsp+30h] [rbp-D0h] BYREF
+  struct D2D_RECT_F v46; // [rsp+38h] [rbp-C8h] BYREF
+  char v47; // [rsp+48h] [rbp-B8h]
+  struct CDrawListBrush *v48[2]; // [rsp+50h] [rbp-B0h] BYREF
+  char v49; // [rsp+60h] [rbp-A0h]
+  __int128 v50; // [rsp+68h] [rbp-98h] BYREF
+  char v51; // [rsp+78h] [rbp-88h]
+  CNineGridDrawListBrush *v52; // [rsp+80h] [rbp-80h] BYREF
+  __int128 v53; // [rsp+90h] [rbp-70h] BYREF
+  int v54; // [rsp+A0h] [rbp-60h]
+  int v55; // [rsp+ECh] [rbp-14h]
+  char v56; // [rsp+F0h] [rbp-10h]
+  _BYTE v57[64]; // [rsp+100h] [rbp+0h] BYREF
+  int v58; // [rsp+140h] [rbp+40h]
+  _BYTE v59[16]; // [rsp+150h] [rbp+50h] BYREF
+  int v60; // [rsp+160h] [rbp+60h]
+  __int128 v61; // [rsp+164h] [rbp+64h]
+  volatile signed __int32 *v62[560]; // [rsp+1A0h] [rbp+A0h] BYREF
 
-  CBrushDrawListGenerator::CBrushDrawListGenerator((CBrushDrawListGenerator *)v58, a2, a3);
-  v54 = 257;
-  v53 = 0;
-  v52 = 0LL;
-  v55 = 0;
+  CBrushDrawListGenerator::CBrushDrawListGenerator((CBrushDrawListGenerator *)v59, a2, a3);
+  v55 = 257;
+  v54 = 0;
+  v53 = 0LL;
+  v56 = 0;
   v8 = 0;
-  v51 = 0LL;
+  v52 = 0LL;
   Radius = CDropShadow::GetRadius(this);
-  v10 = (struct CVisual *)(*(__int64 (__fastcall **)(char *))(*((_QWORD *)a2 + 3) + 32LL))((char *)a2 + 24);
-  EffectiveShadowIntermediates = (float *)CDropShadow::GetEffectiveShadowIntermediates(this, v10);
-  v13 = *((float *)this + 23) * EffectiveShadowIntermediates[16];
-  if ( v13 >= 1.0 )
+  v10 = Radius;
+  v11 = (struct CVisual *)(*(__int64 (__fastcall **)(char *))(*((_QWORD *)a2 + 3) + 32LL))((char *)a2 + 24);
+  EffectiveShadowIntermediates = (float *)CDropShadow::GetEffectiveShadowIntermediates(this, v11);
+  v14 = *((float *)this + 23) * EffectiveShadowIntermediates[16];
+  if ( v14 >= 1.0 )
   {
-    v60 = *(_OWORD *)((char *)this + 72);
+    v61 = *(_OWORD *)((char *)this + 72);
   }
   else
   {
-    v14 = v13 * *((float *)this + 21);
-    v15 = *((_DWORD *)this + 19);
-    LODWORD(v60) = *((_DWORD *)this + 18);
-    DWORD2(v60) = *((_DWORD *)this + 20);
-    *((float *)&v60 + 3) = v14;
-    DWORD1(v60) = v15;
+    v15 = v14 * *((float *)this + 21);
+    v16 = *((_DWORD *)this + 19);
+    LODWORD(v61) = *((_DWORD *)this + 18);
+    DWORD2(v61) = *((_DWORD *)this + 20);
+    *((float *)&v61 + 3) = v15;
+    DWORD1(v61) = v16;
   }
-  v44 = 0LL;
-  v47[0] = (struct CDrawListBrush *)&v44;
-  v47[1] = 0LL;
-  v48 = 1;
+  v45 = 0LL;
+  v48[0] = (struct CDrawListBrush *)&v45;
+  v48[1] = 0LL;
+  v49 = 1;
   ShadowOpacityBrush = CDropShadow::ShadowIntermediates::CreateShadowOpacityBrush(
                          (CDropShadow::ShadowIntermediates *)EffectiveShadowIntermediates,
-                         v12,
+                         v13,
                          a3,
                          Radius,
-                         &v47[1]);
-  if ( v48 )
+                         &v48[1]);
+  if ( v49 )
   {
-    v16 = v47[1];
-    v18 = *(__int64 (__fastcall ****)(_QWORD, __int64))v47[0];
-    *(_QWORD *)v47[0] = v47[1];
-    if ( v18 )
+    v17 = v48[1];
+    v19 = *(__int64 (__fastcall ****)(_QWORD, __int64))v48[0];
+    *(_QWORD *)v48[0] = v48[1];
+    if ( v19 )
     {
-      std::default_delete<CDrawListBrush>::operator()((__int64)v16, v18);
+      std::default_delete<CDrawListBrush>::operator()((__int64)v17, v19);
     }
   }
   if ( ShadowOpacityBrush < 0 )
   {
-    MilInstrumentationCheckHR_MaybeFailFast((__int64)v16, &dword_1803B84B8, 3u, ShadowOpacityBrush, 0x163u, 0LL);
-    if ( v44 )
+    MilInstrumentationCheckHR_MaybeFailFast((__int64)v17, &dword_1803B84B8, 3u, ShadowOpacityBrush, 0x163u, 0LL);
+    if ( v45 )
     {
-      std::default_delete<CDrawListBrush>::operator()(v42, (__int64 (__fastcall ***)(_QWORD, __int64))v44);
+      std::default_delete<CDrawListBrush>::operator()(v43, (__int64 (__fastcall ***)(_QWORD, __int64))v45);
     }
     goto LABEL_45;
   }
-  if ( v44 )
+  if ( v45 )
   {
-    CBrushDrawListGenerator::AttachInput((__int64)v58, 1u, &v44);
-    if ( v44 )
+    CBrushDrawListGenerator::AttachInput((__int64)v59, 1u, &v45);
+    if ( v45 )
     {
-      std::default_delete<CDrawListBrush>::operator()(v19, (__int64 (__fastcall ***)(_QWORD, __int64))v44);
+      std::default_delete<CDrawListBrush>::operator()(v20, (__int64 (__fastcall ***)(_QWORD, __int64))v45);
     }
   }
-  v57 = 0;
-  CMatrixStack::Top((struct CDrawingContext *)((char *)a2 + 400), (struct CMILMatrix *)v56);
-  if ( COERCE_FLOAT(*((_DWORD *)this + 26) & _xmm) >= 0.0000011920929 && !CMILMatrix::ProducesUniformZ<1>((__int64)v56) )
+  v58 = 0;
+  CMatrixStack::Top((struct CDrawingContext *)((char *)a2 + 400), (struct CMILMatrix *)v57);
+  if ( COERCE_FLOAT(*((_DWORD *)this + 26) & _xmm) >= 0.0000011920929 && !CMILMatrix::ProducesUniformZ<1>((__int64)v57) )
   {
     goto LABEL_36;
   }
   width = a3->width;
-  v47[0] = 0LL;
-  LODWORD(v21) = *((_DWORD *)this + 25) ^ _xmm;
+  v48[0] = 0LL;
+  LODWORD(v22) = *((_DWORD *)this + 25) ^ _xmm;
   height = a3->height;
-  v47[1] = (struct CDrawListBrush *)__PAIR64__(LODWORD(height), LODWORD(width));
-  v23 = v21 + *((float *)this + 28);
-  v24 = v21 + *((float *)this + 30);
-  v45.top = v23;
-  v49 = *(_OWORD *)v47;
-  v25 = 0.0 - Radius;
-  v26 = 0.0 - Radius;
-  v27 = *(float *)&v47[1] + Radius;
-  v28 = height + Radius;
-  v45.bottom = v24;
-  LODWORD(v29) = *((_DWORD *)this + 24) ^ _xmm;
-  *(_QWORD *)&v49 = __PAIR64__(LODWORD(v26), LODWORD(v25));
-  v30 = v29 + *((float *)this + 27);
-  v31 = v29 + *((float *)this + 29);
-  *((_QWORD *)&v49 + 1) = __PAIR64__(LODWORD(v28), LODWORD(v27));
-  v45.left = v30;
-  v45.right = v31;
-  if ( v30 < v25 )
+  v48[1] = (struct CDrawListBrush *)__PAIR64__(LODWORD(height), LODWORD(width));
+  v24 = v22 + *((float *)this + 28);
+  v25 = v22 + *((float *)this + 30);
+  v46.top = v24;
+  v50 = *(_OWORD *)v48;
+  v26 = 0.0 - v10;
+  v27 = 0.0 - v10;
+  v28 = *(float *)&v48[1] + v10;
+  v29 = height + v10;
+  v46.bottom = v25;
+  LODWORD(v30) = *((_DWORD *)this + 24) ^ _xmm;
+  *(_QWORD *)&v50 = __PAIR64__(LODWORD(v27), LODWORD(v26));
+  v31 = v30 + *((float *)this + 27);
+  v32 = v30 + *((float *)this + 29);
+  *((_QWORD *)&v50 + 1) = __PAIR64__(LODWORD(v29), LODWORD(v28));
+  v46.left = v31;
+  v46.right = v32;
+  if ( v31 < v26 )
   {
-    v45.left = v25;
+    v46.left = v26;
   }
-  if ( v23 < v26 )
+  if ( v24 < v27 )
   {
-    v45.top = v26;
-    v23 = v26;
+    v46.top = v27;
+    v24 = v27;
   }
-  if ( v27 < v31 )
+  if ( v28 < v32 )
   {
-    v45.right = v27;
-    v31 = v27;
+    v46.right = v28;
+    v32 = v28;
   }
-  if ( v28 < v24 )
+  if ( v29 < v25 )
   {
-    v45.bottom = v28;
+    v46.bottom = v29;
   }
-  if ( IsEmpty(&v45) )
+  if ( IsEmpty(&v46) )
   {
     goto LABEL_36;
   }
-  v44 = 0LL;
-  *(_QWORD *)&v45.right = 0LL;
-  v46 = 1;
-  *(float *)v47 = v32 - v25;
-  *((float *)v47 + 1) = v23 - v26;
-  *(float *)&v47[1] = v27 - v31;
-  *((float *)&v47[1] + 1) = v28 - v33;
-  *(_QWORD *)&v45.left = &v44;
-  ShadowOpacityBrush = CGeometryOnlyDrawListBrush::Create((struct CGeometryOnlyDrawListBrush **)&v45.right);
-  if ( v46 )
+  v45 = 0LL;
+  *(_QWORD *)&v46.right = 0LL;
+  v47 = 1;
+  *(float *)v48 = v33 - v26;
+  *((float *)v48 + 1) = v24 - v27;
+  *(float *)&v48[1] = v28 - v32;
+  *((float *)&v48[1] + 1) = v29 - v34;
+  *(_QWORD *)&v46.left = &v45;
+  ShadowOpacityBrush = CGeometryOnlyDrawListBrush::Create((struct CGeometryOnlyDrawListBrush **)&v46.right);
+  if ( v47 )
   {
-    v34 = **(CGeometryOnlyDrawListBrush ***)&v45.left;
-    **(_QWORD **)&v45.left = *(_QWORD *)&v45.right;
-    if ( v34 )
+    v35 = **(CGeometryOnlyDrawListBrush ***)&v46.left;
+    **(_QWORD **)&v46.left = *(_QWORD *)&v46.right;
+    if ( v35 )
     {
-      CGeometryOnlyDrawListBrush::`vector deleting destructor'(v34, 1);
+      CGeometryOnlyDrawListBrush::`vector deleting destructor'(v35, 1);
     }
   }
   if ( ShadowOpacityBrush < 0 )
   {
-    MilInstrumentationCheckHR_MaybeFailFast((__int64)v34, &dword_1803B84B8, 3u, ShadowOpacityBrush, 0x186u, 0LL);
+    MilInstrumentationCheckHR_MaybeFailFast((__int64)v35, &dword_1803B84B8, 3u, ShadowOpacityBrush, 0x186u, 0LL);
 LABEL_40:
-    if ( v44 )
+    if ( v45 )
     {
-      CGeometryOnlyDrawListBrush::`vector deleting destructor'(v44, 1);
+      CGeometryOnlyDrawListBrush::`vector deleting destructor'(v45, 1);
     }
     goto LABEL_45;
   }
-  v35 = v44;
-  v36 = v49;
-  *((_QWORD *)&v49 + 1) = 0LL;
-  v50 = 1;
-  *((_BYTE *)v44 + 52) = 1;
-  *((_OWORD *)v35 + 2) = v36;
-  *((_DWORD *)v35 + 12) = 50529027;
-  *(_QWORD *)&v49 = &v51;
-  *(_QWORD *)&v45.left = v44;
-  v44 = 0LL;
+  v36 = v45;
+  v37 = v50;
+  *((_QWORD *)&v50 + 1) = 0LL;
+  v51 = 1;
+  *((_BYTE *)v45 + 52) = 1;
+  *((_OWORD *)v36 + 2) = v37;
+  *((_DWORD *)v36 + 12) = 50529027;
+  *(_QWORD *)&v50 = &v52;
+  *(_QWORD *)&v46.left = v45;
+  v45 = 0LL;
   ShadowOpacityBrush = CNineGridDrawListBrush::Create(
-                         (struct CNineGridDrawListBrush *)&v45,
-                         v47,
-                         v47,
+                         (struct CNineGridDrawListBrush *)&v46,
+                         v48,
+                         v48,
                          1,
-                         (CNineGridDrawListBrush **)&v49 + 1);
-  if ( *(_QWORD *)&v45.left )
+                         (CNineGridDrawListBrush **)&v50 + 1);
+  if ( *(_QWORD *)&v46.left )
   {
     std::default_delete<CDrawListBrush>::operator()(
-      (__int64)v37,
-      *(__int64 (__fastcall ****)(_QWORD, __int64))&v45.left);
+      (__int64)v38,
+      *(__int64 (__fastcall ****)(_QWORD, __int64))&v46.left);
   }
-  if ( v50 )
+  if ( v51 )
   {
-    v37 = *(CNineGridDrawListBrush **)v49;
-    *(_QWORD *)v49 = *((_QWORD *)&v49 + 1);
-    if ( v37 )
+    v38 = *(CNineGridDrawListBrush **)v50;
+    *(_QWORD *)v50 = *((_QWORD *)&v50 + 1);
+    if ( v38 )
     {
-      CNineGridDrawListBrush::`scalar deleting destructor'(v37, 1);
+      CNineGridDrawListBrush::`scalar deleting destructor'(v38, 1);
     }
   }
   if ( ShadowOpacityBrush < 0 )
   {
-    MilInstrumentationCheckHR_MaybeFailFast((__int64)v37, &dword_1803B84B8, 3u, ShadowOpacityBrush, 0x18Eu, 0LL);
+    MilInstrumentationCheckHR_MaybeFailFast((__int64)v38, &dword_1803B84B8, 3u, ShadowOpacityBrush, 0x18Eu, 0LL);
     goto LABEL_40;
   }
-  LODWORD(v38) = *((_DWORD *)this + 26) & _xmm;
-  *(_QWORD *)&v52 = v51;
-  if ( v38 >= 0.0000011920929 )
+  LODWORD(v39) = *((_DWORD *)this + 26) & _xmm;
+  *(_QWORD *)&v53 = v52;
+  if ( v39 >= 0.0000011920929 )
   {
     v8 = 128;
   }
-  if ( v44 )
+  if ( v45 )
   {
-    CGeometryOnlyDrawListBrush::`vector deleting destructor'(v44, 1);
+    CGeometryOnlyDrawListBrush::`vector deleting destructor'(v45, 1);
   }
 LABEL_36:
-  v59 = v8;
-  CDrawListEntryBuilder::CDrawListEntryBuilder((CDrawListEntryBuilder *)v61);
+  v60 = v8;
+  CDrawListEntryBuilder::CDrawListEntryBuilder((CDrawListEntryBuilder *)v62);
   DrawList = CBrushDrawListGenerator::GenerateDrawList(
-               (CBrushDrawListGenerator *)v58,
-               (const struct CBrushDrawListGenerator::GenerateDrawListProperties *)&v52,
-               (struct CDrawListEntryBuilder *)v61,
-               v39);
+               (CBrushDrawListGenerator *)v59,
+               (const struct CBrushDrawListGenerator::GenerateDrawListProperties *)&v53,
+               (struct CDrawListEntryBuilder *)v62,
+               v40);
   ShadowOpacityBrush = DrawList;
   if ( DrawList >= 0 )
   {
-    CDrawListCache::Update(a4, a2, (struct CDrawListEntryBuilder *)v61);
-    CDrawListEntryBuilder::~CDrawListEntryBuilder(v61);
+    CDrawListCache::Update(a4, a2, (struct CDrawListEntryBuilder *)v62);
+    CDrawListEntryBuilder::~CDrawListEntryBuilder(v62);
     goto LABEL_46;
   }
-  MilInstrumentationCheckHR_MaybeFailFast(v41, &dword_1803B84B8, 3u, DrawList, 0x1A2u, 0LL);
-  CDrawListEntryBuilder::~CDrawListEntryBuilder(v61);
+  MilInstrumentationCheckHR_MaybeFailFast(v42, &dword_1803B84B8, 3u, DrawList, 0x1A2u, 0LL);
+  CDrawListEntryBuilder::~CDrawListEntryBuilder(v62);
 LABEL_45:
-  CBrushDrawListGenerator::Reset((CBrushDrawListGenerator *)v58);
+  CBrushDrawListGenerator::Reset((CBrushDrawListGenerator *)v59);
 LABEL_46:
-  if ( v51 )
+  if ( v52 )
   {
-    CNineGridDrawListBrush::`scalar deleting destructor'(v51, 1);
+    CNineGridDrawListBrush::`scalar deleting destructor'(v52, 1);
   }
-  CBrushDrawListGenerator::~CBrushDrawListGenerator((CBrushDrawListGenerator *)v58);
+  CBrushDrawListGenerator::~CBrushDrawListGenerator((CBrushDrawListGenerator *)v59);
   return (unsigned int)ShadowOpacityBrush;
 }

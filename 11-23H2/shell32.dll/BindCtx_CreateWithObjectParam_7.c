@@ -18,7 +18,7 @@ __int64 __fastcall BindCtx_CreateWithObjectParam_7(__int64 a1, __int64 a2, LPBC 
   v4 = CreateBindCtx(0, &ppbc);
   if ( v4 >= 0 )
   {
-    v4 = BindCtx_AddObjectParam_3((__int64)ppbc, (__int64)L"Parse Translate Aliases", 0LL);
+    v4 = BindCtx_AddObjectParam_3(ppbc, (__int64)L"Parse Translate Aliases", 0LL);
     if ( v4 >= 0 )
     {
       v5 = ppbc;

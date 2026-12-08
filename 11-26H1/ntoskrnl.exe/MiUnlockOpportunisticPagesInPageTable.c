@@ -184,7 +184,7 @@ LABEL_12:
       LOBYTE(v25) = a2;
       MiUnlockWorkingSetShared(a1, v25);
       MiInvokeIoReleasePages((__int64)&v29);
-      MiLockWorkingSetShared(a1);
+      MiLockWorkingSetShared((_KPROCESS *)a1);
       MiLockPageTableInternal(a1, v9, 0);
       MiLockIoPfnTree(5);
     }
@@ -198,7 +198,7 @@ LABEL_13:
     LOBYTE(v27) = v5;
     MiUnlockWorkingSetShared(a1, v27);
     MiInvokeIoReleasePages((__int64)&v29);
-    MiLockWorkingSetShared(a1);
+    MiLockWorkingSetShared((_KPROCESS *)a1);
     MiLockPageTableInternal(a1, v9, 0);
   }
   return v8;

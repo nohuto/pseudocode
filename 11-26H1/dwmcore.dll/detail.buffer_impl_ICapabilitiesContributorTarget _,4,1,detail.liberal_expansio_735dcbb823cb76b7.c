@@ -24,9 +24,9 @@ unsigned __int64 __fastcall detail::buffer_impl<ICapabilitiesContributorTarget *
   unsigned __int64 v9; // rax
   LPVOID v10; // rsi
   __int64 v11; // rbx
-  _QWORD *v12; // rdi
+  void *v12; // rdi
   _QWORD *v13; // rcx
-  _QWORD *v14; // rcx
+  __int64 v14; // rcx
   __int128 v15; // [rsp+20h] [rbp-58h] BYREF
   __int64 v16; // [rsp+30h] [rbp-48h]
   __int128 v17; // [rsp+40h] [rbp-38h] BYREF
@@ -57,7 +57,7 @@ unsigned __int64 __fastcall detail::buffer_impl<ICapabilitiesContributorTarget *
     v10 = operator new[](saturated_mul(v7, 8uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v15, (__int64)v10, v5);
     v11 = a1[1];
-    v12 = (_QWORD *)*a1;
+    v12 = (void *)*a1;
     v17 = v15;
     v18 = v16;
     stdext::checked_array_iterator<char *>::_Verify_offset((__int64)&v17, (v11 - (__int64)v12) >> 3);
@@ -72,9 +72,9 @@ unsigned __int64 __fastcall detail::buffer_impl<ICapabilitiesContributorTarget *
       v13 = 0LL;
     }
     operator delete(v13);
-    v14 = (_QWORD *)*a1;
+    v14 = *a1;
     a1[1] = *a1 + 8 * v5;
-    result = (unsigned __int64)&v14[v7];
+    result = v14 + 8 * v7;
     a1[2] = result;
   }
   return result;

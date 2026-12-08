@@ -72,7 +72,8 @@ LABEL_19:
     pofxSettings.PoFxDeviceFlags = 0LL;
     pofxSettings.DirectedPoFxEnabled = WdfFalse;
     pofxSettings.Size = 88;
-    if ( unk_1400C809A || *(_DWORD *)(*(_QWORD *)&DriverGlobals[-3].DriverName[8] + 20LL) >= 0x1Fu )
+    if ( FxLibraryGlobals.WdfDirectedPowerTransitionEnabled
+      || *(_DWORD *)(*(_QWORD *)&DriverGlobals[-3].DriverName[8] + 20LL) >= 0x1Fu )
     {
       pofxSettings.DirectedPoFxEnabled = WdfTrue;
     }

@@ -46,14 +46,14 @@ __int64 __fastcall ExpWnfResolveScopeInstance(_EX_RUNDOWN_REF **a1, __int64 a2, 
   __int64 v18; // rax
   __int64 *v19; // r12
   volatile signed __int64 v20; // rax
-  volatile signed __int64 *v21; // rdi
+  _EX_RUNDOWN_REF *v21; // rdi
   _QWORD **v22; // r12
   __int64 v23; // rbx
   _EX_RUNDOWN_REF *ScopeInstance; // rax
   int v25; // ebx
   PVOID Pool2; // rax
-  __int64 v27; // rax
-  __int64 v28; // rbx
+  __int64 *v27; // rax
+  __int64 *v28; // rbx
   _EX_RUNDOWN_REF *v29; // rax
   __int64 v30; // rbx
   _QWORD *v31; // rax
@@ -76,7 +76,7 @@ __int64 __fastcall ExpWnfResolveScopeInstance(_EX_RUNDOWN_REF **a1, __int64 a2, 
   }
   else
   {
-    v18 = PdcCreateWatchdogAroundClientCall();
+    v18 = PdcCreateWatchdogAroundClientCall(a1, a2, a3, a4);
     CurrentServerSiloGlobals = (char *)PsGetServerSiloGlobals(v18);
   }
   v10 = (volatile signed __int64 *)(CurrentServerSiloGlobals + 912);
@@ -198,12 +198,12 @@ LABEL_28:
     goto LABEL_14;
   }
   v20 = *v10;
-  v21 = (volatile signed __int64 *)(*v10 + 8 * (3 * v6 + 4));
+  v21 = (_EX_RUNDOWN_REF *)(*v10 + 8 * (3 * v6 + 4));
   v22 = (_QWORD **)(v20 + 8 * (3 * v6 + 5));
-  v23 = KeAbPreAcquire(v21, 0LL, 0LL);
-  if ( _InterlockedCompareExchange64(v21, 17LL, 0LL) )
+  v23 = KeAbPreAcquire((__int64)v21, 0LL);
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v21, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(v21, 0LL, v23, v21);
+    ExfAcquirePushLockSharedEx((signed __int64 *)v21, 0, (__int64 *)v23, (__int64)v21);
   }
   if ( v23 )
   {
@@ -214,7 +214,7 @@ LABEL_28:
   if ( ScopeInstance )
   {
     v25 = ExAcquireRundownProtection_0(ScopeInstance + 1);
-    if ( _InterlockedCompareExchange64(v21, 0LL, 17LL) != 17 )
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)v21, 0LL, 17LL) != 17 )
     {
       ExfReleasePushLockShared((signed __int64 *)v21);
     }
@@ -222,7 +222,7 @@ LABEL_28:
   }
   else
   {
-    if ( _InterlockedCompareExchange64(v21, 0LL, 17LL) != 17 )
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)v21, 0LL, 17LL) != 17 )
     {
       ExfReleasePushLockShared((signed __int64 *)v21);
     }
@@ -232,15 +232,15 @@ LABEL_28:
     {
       goto LABEL_16;
     }
-    v27 = KeAbPreAcquire(v21, 0LL, 0LL);
+    v27 = (__int64 *)KeAbPreAcquire((__int64)v21, 0LL);
     v28 = v27;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v21, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(v21, v27, v21);
+      ExfAcquirePushLockExclusiveEx(&v21->Count, v27, (__int64)v21);
     }
     if ( v28 )
     {
-      *(_BYTE *)(v28 + 18) = 1;
+      *((_BYTE *)v28 + 18) = 1;
     }
     v29 = (_EX_RUNDOWN_REF *)ExpWnfFindScopeInstance(v22, v12, NumberOfBytes[0]);
     v16 = v29;
@@ -258,7 +258,7 @@ LABEL_28:
       v32[1] = v22;
       v31[1] = v32;
       *v22 = v32;
-      if ( (_InterlockedExchangeAdd64(v21, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v21, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock(v21);
       }
@@ -272,7 +272,7 @@ LABEL_28:
       goto LABEL_15;
     }
     v25 = ExAcquireRundownProtection_0(v29 + 1);
-    if ( (_InterlockedExchangeAdd64(v21, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v21, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v21);
     }

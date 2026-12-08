@@ -17,7 +17,7 @@
 
 unsigned __int64 __fastcall MiLockDownWorkingSet(_KPROCESS *a1, int a2)
 {
-  __int64 v3; // rsi
+  _MMSUPPORT_FULL *v3; // rsi
   LONG *SharedVm; // rbx
   KIRQL v5; // al
   unsigned __int8 v6; // bp
@@ -25,7 +25,7 @@ unsigned __int64 __fastcall MiLockDownWorkingSet(_KPROCESS *a1, int a2)
   int v9; // [rsp+20h] [rbp-48h] BYREF
   _OWORD v10[3]; // [rsp+28h] [rbp-40h] BYREF
 
-  v3 = (__int64)&a1[1].ActiveProcessors.StaticBitmap[26];
+  v3 = (_MMSUPPORT_FULL *)&a1[1].ActiveProcessors.StaticBitmap[26];
   memset(v10, 0, sizeof(v10));
   KiStackAttachProcess(a1, 0, (__int64)v10);
   SharedVm = (LONG *)MiGetSharedVm(v3);

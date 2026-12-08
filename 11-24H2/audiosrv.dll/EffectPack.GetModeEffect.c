@@ -28,19 +28,19 @@ __int64 __fastcall EffectPack::GetModeEffect(
 {
   unsigned int v7; // ebx
   unsigned __int64 v8; // r13
-  EffectPack *v9; // rdi
+  _QWORD *v9; // rdi
   __int64 v10; // r14
   __int64 v11; // rax
   __int64 v12; // rdx
-  __int128 v14[4]; // [rsp+60h] [rbp-48h] BYREF
-  __int128 *v15; // [rsp+B8h] [rbp+10h]
+  struct _GUID v14; // [rsp+60h] [rbp-48h] BYREF
+  struct _GUID *v15; // [rsp+B8h] [rbp+10h]
   unsigned int v16; // [rsp+C0h] [rbp+18h]
 
   v16 = (unsigned int)a3;
-  v15 = (__int128 *)a2;
+  v15 = a2;
   v7 = 0;
   v8 = (int)a4;
-  v9 = (EffectPack *)this;
+  v9 = (_QWORD *)this;
   if ( a5 )
   {
     *a5 = 0LL;
@@ -59,53 +59,53 @@ __int64 __fastcall EffectPack::GetModeEffect(
   }
   v10 = 96LL * (int)a4;
   SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + *(_QWORD *)(this + 1448)));
-  if ( v8 >= *((_QWORD *)v9 + 182) )
+  if ( v8 >= v9[182] )
   {
     goto LABEL_36;
   }
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + *((_QWORD *)v9 + 183)));
-  if ( v8 >= *((_QWORD *)v9 + 184) )
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + v9[183]));
+  if ( v8 >= v9[184] )
   {
     goto LABEL_36;
   }
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + *((_QWORD *)v9 + 185)));
-  if ( v8 >= *((_QWORD *)v9 + 202) )
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + v9[185]));
+  if ( v8 >= v9[202] )
   {
     goto LABEL_36;
   }
-  if ( *(_DWORD *)(*((_QWORD *)v9 + 203) + 4 * v8) )
+  if ( *(_DWORD *)(v9[203] + 4 * v8) )
   {
-    if ( v16 || (v14[0] = *v15, (unsigned int)EffectPack::IsAPOModeSupported(v9, 0LL, v14, (unsigned int)v8)) )
+    if ( v16 || (v14 = *v15, (unsigned int)EffectPack::IsAPOModeSupported(v9, 0LL, (__int128 *)&v14, (unsigned int)v8)) )
     {
-      v14[0] = *v15;
+      v14 = *v15;
       if ( (_DWORD)v8
-        || (this = *((_QWORD *)v9 + 198), *(_BYTE *)(this + 8235))
+        || (this = v9[198], *(_BYTE *)(this + 8235))
         || CEndpointCharacteristics::AreEnhancementsEnabled((CEndpointCharacteristics *)this) )
       {
-        if ( v8 >= *((_QWORD *)v9 + 180) )
+        if ( v8 >= v9[180] )
         {
           goto LABEL_36;
         }
-        SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + *((_QWORD *)v9 + 181)));
-        if ( v8 >= *((_QWORD *)v9 + 182) )
+        SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + v9[181]));
+        if ( v8 >= v9[182] )
         {
           goto LABEL_36;
         }
-        SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + *((_QWORD *)v9 + 183)));
-        if ( v8 >= *((_QWORD *)v9 + 184) )
+        SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + v9[183]));
+        if ( v8 >= v9[184] )
         {
           goto LABEL_36;
         }
-        SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + *((_QWORD *)v9 + 185)));
-        if ( v8 >= *((_QWORD *)v9 + 214) )
+        SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v10 + v9[185]));
+        if ( v8 >= v9[214] )
         {
           goto LABEL_36;
         }
-        v11 = *((_QWORD *)v9 + 215) + 16 * v8;
+        v11 = v9[215] + 16 * v8;
       }
       else
       {
-        v11 = (__int64)v9 + 2000;
+        v11 = (__int64)(v9 + 250);
       }
       this = 0LL;
       a4 = 1LL;
@@ -116,10 +116,10 @@ __int64 __fastcall EffectPack::GetModeEffect(
           goto LABEL_27;
         }
         a3 = (_QWORD *)(*(_QWORD *)v11 + 16LL * (int)this);
-        a2 = (struct _GUID *)(*a3 - *(_QWORD *)&v14[0]);
-        if ( *a3 == *(_QWORD *)&v14[0] )
+        a2 = (struct _GUID *)(*a3 - *(_QWORD *)&v14.Data1);
+        if ( *a3 == *(_QWORD *)&v14.Data1 )
         {
-          a2 = (struct _GUID *)(a3[1] - *((_QWORD *)&v14[0] + 1));
+          a2 = (struct _GUID *)(a3[1] - *(_QWORD *)v14.Data4);
         }
         if ( !a2 )
         {
@@ -132,16 +132,16 @@ __int64 __fastcall EffectPack::GetModeEffect(
 LABEL_27:
         a4 = 0LL;
       }
-      if ( v8 < *((_QWORD *)v9 + 182) )
+      if ( v8 < v9[182] )
       {
-        v12 = v10 + *((_QWORD *)v9 + 183);
-        v14[0] = *v15;
+        v12 = v10 + v9[183];
+        v14 = *v15;
         return (unsigned int)EffectPack::GetInitializedSystemEffectInterface(
                                (__int64)v9,
                                v12,
                                2,
                                a4,
-                               v14,
+                               (__int128 *)&v14,
                                v16,
                                0,
                                v8,

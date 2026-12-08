@@ -6,15 +6,15 @@
  *     AcpiRegisterDeviceFirmwareLockHandler
  */
 
-__int64 __fastcall ACPIIoctlRegisterDeviceFirmwareLock(void *a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlRegisterDeviceFirmwareLock(void *a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  unsigned int v3; // eax
+  unsigned int Options; // eax
   unsigned int v5; // ebx
   _IRP *MasterIrp; // rax
 
-  v3 = *(_DWORD *)(a3 + 16);
+  Options = a3->Parameters.Create.Options;
   a2->IoStatus.Information = 32LL;
-  if ( v3 >= 0x20 )
+  if ( Options >= 0x20 )
   {
     MasterIrp = a2->AssociatedIrp.MasterIrp;
     if ( *(_DWORD *)&MasterIrp->Type == 1382433857 && MasterIrp->AllocationProcessorNumber )

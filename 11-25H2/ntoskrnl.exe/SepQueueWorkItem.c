@@ -16,7 +16,7 @@
 
 char __fastcall SepQueueWorkItem(__int64 a1, __int64 a2, _BYTE *a3)
 {
-  __int64 v4; // rcx
+  _EJOB *v4; // rcx
   char v7; // bp
   char v8; // r12
   _BYTE *v9; // r8
@@ -27,7 +27,7 @@ char __fastcall SepQueueWorkItem(__int64 a1, __int64 a2, _BYTE *a3)
   __int64 *v14; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
 
-  v4 = *(_QWORD *)(a2 + 56);
+  v4 = *(_EJOB **)(a2 + 56);
   memset(&LockHandle, 0, sizeof(LockHandle));
   v7 = 0;
   v8 = 0;

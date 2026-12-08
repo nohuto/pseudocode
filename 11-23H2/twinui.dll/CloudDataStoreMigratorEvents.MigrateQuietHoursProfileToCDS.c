@@ -62,7 +62,7 @@ void __fastcall CloudDataStoreMigratorEvents::MigrateQuietHoursProfileToCDS(
   __int64 v31; // [rsp+118h] [rbp-180h] BYREF
   __int64 v32; // [rsp+128h] [rbp-170h] BYREF
   __int64 v33; // [rsp+138h] [rbp-160h] BYREF
-  _QWORD v34[7]; // [rsp+148h] [rbp-150h] BYREF
+  __int64 v34[7]; // [rsp+148h] [rbp-150h] BYREF
   __int64 v35[4]; // [rsp+180h] [rbp-118h] BYREF
   const void *v36[4]; // [rsp+1A0h] [rbp-F8h] BYREF
   const void *v37[4]; // [rsp+1C0h] [rbp-D8h] BYREF

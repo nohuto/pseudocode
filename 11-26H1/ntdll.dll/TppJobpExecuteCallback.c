@@ -44,7 +44,7 @@ void __fastcall TppJobpExecuteCallback(__int64 a1, __int64 a2, __int64 a3, __int
     if ( !v11 )
     {
 LABEL_3:
-      TppCleanupGroupMemberCallbackProlog(a1, (__int64)v6);
+      TppCleanupGroupMemberCallbackProlog((_TP_CALLBACK_INSTANCE *)a1, (__int64)v6);
       v12 = (_BYTE *)(&SharedUserData + 902);
       if ( RtlGetCurrentServiceSessionId() )
       {

@@ -18,15 +18,15 @@ void __fastcall EnterpriseChromeServiceProvider::StopEnterpriseChromeManagerThre
 {
   __int64 *v2; // rax
   void *v3; // rcx
-  _QWORD v4[3]; // [rsp+20h] [rbp-18h] BYREF
+  tagTRACKMOUSEEVENT v4; // [rsp+20h] [rbp-18h] BYREF
 
   wil::locked_struct<EnterpriseChromeServiceProvider::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)this + 176,
-    v4);
-  if ( *(_QWORD *)v4[0] )
+    &v4);
+  if ( **(_QWORD **)&v4.cbSize )
   {
-    (*(void (__fastcall **)(_QWORD))(**(_QWORD **)v4[0] + 32LL))(*(_QWORD *)v4[0]);
-    v2 = (__int64 *)std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ViewSizePair>>>::operator->((__int64)v4);
+    (*(void (__fastcall **)(_QWORD))(***(_QWORD ***)&v4.cbSize + 32LL))(**(_QWORD **)&v4.cbSize);
+    v2 = (__int64 *)std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ViewSizePair>>>::operator->((__int64)&v4);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v2);
   }
   v3 = (void *)*((_QWORD *)this + 29);
@@ -36,5 +36,5 @@ void __fastcall EnterpriseChromeServiceProvider::StopEnterpriseChromeManagerThre
     CAutoHandle<void *>::~CAutoHandle<void *>((void **)this + 29);
   }
   *((_BYTE *)this + 226) = 0;
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v4);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v4);
 }

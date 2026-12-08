@@ -27,7 +27,7 @@ __int64 __fastcall CWindowList::BringDesktopToFront(CContainerVisual ***this, __
   signed __int32 v6; // eax
   unsigned __int32 v7; // edi
   signed __int32 v8; // eax
-  CBaseObject ***v9; // rdx
+  CContainerVisual **v9; // rdx
   __int64 v10; // rdx
   __int64 v11; // r8
   __int64 v13; // [rsp+30h] [rbp-28h] BYREF
@@ -64,14 +64,14 @@ __int64 __fastcall CWindowList::BringDesktopToFront(CContainerVisual ***this, __
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_FindMyMouse_Prototype>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_FindMyMouse_Prototype>::GetImpl'::`2'::impl) )
       {
         CVisual::RemoveSelfFromParent(this[16]);
-        v9 = (CBaseObject ***)this[16];
+        v9 = this[16];
       }
       else
       {
         CVisual::RemoveSelfFromParent(this[11]);
-        v9 = (CBaseObject ***)this[11];
+        v9 = this[11];
       }
-      CContainerVisual::AddChild(RenderTargetRootVisualForDesktop, v9);
+      CContainerVisual::AddChild(RenderTargetRootVisualForDesktop, (CBaseObject ***)v9);
       (*((void (__fastcall **)(CContainerVisual **))*this[10] + 6))(this[10]);
       CCompositor::ForceRender(*((CCompositor **)CDesktopManager::s_pDesktopManagerInstance + 6), v10, v11);
     }

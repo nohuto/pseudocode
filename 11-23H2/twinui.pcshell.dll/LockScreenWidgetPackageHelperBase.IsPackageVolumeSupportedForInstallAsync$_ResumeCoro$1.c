@@ -43,7 +43,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::IsPackageVolumeSupportedForIn
       if ( winrt::impl::consume_Windows_Management_Deployment_IPackageVolume2<winrt::Windows::Management::Deployment::PackageVolume>::IsAppxInstallSupported((__int64 *)(a1 + 121))
         && (winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
               (winrt::Windows::Foundation::IUnknown *)(a1 + 16),
-              (_QWORD *)(a1 + 121)),
+              (RTL_SRWLOCK *)(a1 + 121)),
             LockScreenWidgetPackageHelperBase::IsFileSystemSupported(
               v4,
               (struct winrt::impl::shared_hstring_header *)(a1 + 16))) )
@@ -52,7 +52,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::IsPackageVolumeSupportedForIn
         {
           winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
             (winrt::Windows::Foundation::IUnknown *)(a1 + 24),
-            (_QWORD *)(a1 + 121));
+            (RTL_SRWLOCK *)(a1 + 121));
           v5 = LockScreenWidgetPackageHelperBase::TryEnableVolumeForPackageInstallAsync(
                  *(_QWORD *)(a1 + 113),
                  (winrt::Windows::Foundation::IUnknown *)(a1 + 32),

@@ -10,7 +10,7 @@
  */
 
 __int64 __fastcall ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::GetNode(
-        __int64 a1,
+        _RTL_CRITICAL_SECTION *a1,
         __int64 a2,
         unsigned int *a3,
         _DWORD *a4,
@@ -20,14 +20,14 @@ __int64 __fastcall ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryC
   __int64 result; // rax
 
   *a4 = a2;
-  *a3 = (unsigned int)a2 % *(_DWORD *)(a1 + 16);
-  if ( !*(_QWORD *)a1 )
+  *a3 = (unsigned int)a2 % LODWORD(a1->OwningThread);
+  if ( !a1->DebugInfo )
   {
     return 0LL;
   }
   v6 = 0LL;
   *a5 = 0LL;
-  result = *(_QWORD *)(*(_QWORD *)a1 + 8LL * *a3);
+  result = *((_QWORD *)&a1->DebugInfo->Type + *a3);
   if ( !result )
   {
     return 0LL;

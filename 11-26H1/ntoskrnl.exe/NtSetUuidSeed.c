@@ -182,7 +182,7 @@ NTSTATUS NtSetUuidSeed(PCHAR Seed)
       ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
   SeReleaseSubjectContext(&SubjectSecurityContext);
   return AccessStatus;

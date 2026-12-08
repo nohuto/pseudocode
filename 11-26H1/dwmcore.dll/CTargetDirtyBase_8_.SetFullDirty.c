@@ -82,7 +82,7 @@ void __fastcall CTargetDirtyBase<8>::SetFullDirty(__int64 a1)
       *(_BYTE *)(a1 + 1857) = 1;
     }
     CMergedRectBase<8>::Reset(a1 + 16);
-    CMergedRectBase<8>::Add(v3, (__int64)&v7, v4, v5);
+    CMergedRectBase<8>::Add(v3, (D2D_RECT_F *)&v7, v4, v5);
     if ( *(_QWORD *)(a1 + 464) )
     {
       (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a1 + 8LL))(a1, 0LL);

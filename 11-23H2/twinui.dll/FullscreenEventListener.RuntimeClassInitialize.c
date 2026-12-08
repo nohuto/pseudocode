@@ -25,7 +25,7 @@ HRESULT __fastcall FullscreenEventListener::RuntimeClassInitialize(
   HRESULT result; // eax
   __int64 v10; // r8
   int v11; // eax
-  HRESULT v12; // edi
+  int v12; // edi
   __int64 v13; // r8
   int v14; // eax
   signed __int64 v15; // rtt

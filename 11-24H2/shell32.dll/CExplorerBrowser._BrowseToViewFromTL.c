@@ -29,7 +29,7 @@ __int64 __fastcall CExplorerBrowser::_BrowseToViewFromTL(CExplorerBrowser *this,
   {
     if ( v13 )
     {
-      SafeRelease<IViewSettings>((__int64 *)this + 64);
+      SafeRelease<IViewSettings>((IUnknown *)this + 64);
       PersistedFrame = CoCreateInstance(
                          (const IID *const)rclsid.Data4,
                          0LL,

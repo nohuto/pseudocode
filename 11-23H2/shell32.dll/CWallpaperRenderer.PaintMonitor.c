@@ -37,7 +37,7 @@ void __fastcall CWallpaperRenderer::PaintMonitor(
   __int64 v9; // r15
   CWallpaperRenderer *v10; // rdi
   HDC v11; // r14
-  const struct tagRECT *v12; // rsi
+  struct tagRECT *v12; // rsi
   const struct tagRECT *v13; // r12
   bool v14; // r13
   int *v15; // r9
@@ -185,7 +185,7 @@ LABEL_15:
         wil::details::in1diag3::Log_CaughtException(
           retaddr,
           (void *)0x1AE0,
-          (unsigned int)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
+          (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
           (const char *)v18);
         v10 = v38;
         LODWORD(v9) = a2;

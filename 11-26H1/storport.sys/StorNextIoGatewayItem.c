@@ -16,10 +16,10 @@ KSPIN_LOCK __fastcall StorNextIoGatewayItem(__int64 SpinLock, _QWORD *a2)
 {
   KSPIN_LOCK v2; // rbx
   char v3; // si
-  KSPIN_LOCK v4; // rax
+  __int64 v4; // rax
   PSLIST_ENTRY IoResource; // r14
-  PKSPIN_LOCK v9; // rax
-  KSPIN_LOCK v10; // rcx
+  _QWORD *v9; // rax
+  __int64 v10; // rcx
   unsigned int v11; // eax
   bool v12; // zf
   __int64 v13; // rcx
@@ -28,8 +28,8 @@ KSPIN_LOCK __fastcall StorNextIoGatewayItem(__int64 SpinLock, _QWORD *a2)
   __int64 v16; // rdx
   _QWORD *v17; // rax
   __int64 v18; // rdx
-  PKSPIN_LOCK v19; // rax
-  KSPIN_LOCK v20; // rcx
+  _QWORD *v19; // rax
+  __int64 v20; // rcx
   int v21; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
@@ -73,7 +73,7 @@ LABEL_4:
             goto LABEL_31;
           }
           v2 = *(_QWORD *)(SpinLock + 8);
-          v19 = (PKSPIN_LOCK)(SpinLock + 8);
+          v19 = (_QWORD *)(SpinLock + 8);
           if ( *(_QWORD *)(v2 + 8) != SpinLock + 8 )
           {
             goto LABEL_42;
@@ -104,7 +104,7 @@ LABEL_4:
             goto LABEL_31;
           }
           v2 = *(_QWORD *)(SpinLock + 8);
-          v9 = (PKSPIN_LOCK)(SpinLock + 8);
+          v9 = (_QWORD *)(SpinLock + 8);
           if ( *(_QWORD *)(v2 + 8) != SpinLock + 8 )
           {
             goto LABEL_42;

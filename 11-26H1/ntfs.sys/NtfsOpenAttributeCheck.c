@@ -249,7 +249,12 @@ LABEL_81:
       NtfsRaiseStatusInternal((__int64)Context, -1073741598, 0, 0, 672247LL);
     }
   }
-  v8 = FsRtlCheckOplock((POPLOCK)(v10 + 88), a2, Context, NtfsOplockComplete, NtfsOplockPrePostIrp);
+  v8 = FsRtlCheckOplock(
+         (POPLOCK)(v10 + 88),
+         a2,
+         Context,
+         (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+         (POPLOCK_FS_PREPOST_IRP)NtfsOplockPrePostIrp);
   if ( v8 != 259 )
   {
 LABEL_51:

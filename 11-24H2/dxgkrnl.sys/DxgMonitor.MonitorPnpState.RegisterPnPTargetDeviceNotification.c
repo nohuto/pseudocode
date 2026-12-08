@@ -21,7 +21,7 @@ __int64 __fastcall DxgMonitor::MonitorPnpState::RegisterPnPTargetDeviceNotificat
         int (*a3)(void *, void *))
 {
   void *v5; // rcx
-  unsigned __int16 v6; // ax
+  __int64 v6; // rax
   PVOID v7; // rax
   __int64 result; // rax
   __int64 v9; // rcx
@@ -53,9 +53,9 @@ __int64 __fastcall DxgMonitor::MonitorPnpState::RegisterPnPTargetDeviceNotificat
     *((_QWORD *)this + 9) = 0LL;
   }
   *((_WORD *)this + 32) = 0;
-  v6 = SourceString->Length + 2;
+  v6 = (unsigned __int16)(SourceString->Length + 2);
   *((_WORD *)this + 33) = v6;
-  v7 = operator new[](v6, 0x4D677844u, POOL_FLAG_PAGED);
+  v7 = operator new[]((unsigned __int16)v6, 0x4D677844u, POOL_FLAG_PAGED);
   *((_QWORD *)this + 9) = v7;
   if ( !v7 )
   {
@@ -116,7 +116,7 @@ __int64 __fastcall DxgMonitor::MonitorPnpState::RegisterPnPTargetDeviceNotificat
             0,
             *((PVOID *)this + 5),
             (PDRIVER_OBJECT)g_pDriverObject,
-            DXGMONITOR::_PnPTargetDeviceChangeNotification,
+            (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)DXGMONITOR::_PnPTargetDeviceChangeNotification,
             Context,
             (PVOID *)this + 3);
     v13 = v16;

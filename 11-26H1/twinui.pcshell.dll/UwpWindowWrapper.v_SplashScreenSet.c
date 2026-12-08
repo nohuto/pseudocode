@@ -33,7 +33,7 @@ void __fastcall UwpWindowWrapper::v_SplashScreenSet(UwpWindowWrapper *this)
     && v2[18].m128_u64[1] )
   {
     v4 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-           v9,
+           (struct tagRECT *)v9,
            (__int64)this - 8,
            (__int64)v8);
     CurrentThreadId = GetCurrentThreadId();

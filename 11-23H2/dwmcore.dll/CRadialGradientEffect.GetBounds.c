@@ -18,7 +18,9 @@ __int64 __fastcall CRadialGradientEffect::GetBounds(__int64 a1, float *a2, int a
   {
     do
     {
-      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(v4, a2);
+      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+        (_EVENT_DATA_DESCRIPTOR *)v4,
+        (_EVENT_DATA_DESCRIPTOR *)a2);
       a2 = (float *)(v5 + 16);
     }
     while ( v6 != 1 );

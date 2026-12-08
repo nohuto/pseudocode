@@ -21,7 +21,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::impleme
   __int64 result; // rax
   int v7; // [rsp+30h] [rbp+8h] BYREF
   int v8; // [rsp+34h] [rbp+Ch]
-  void (__fastcall ***v9)(_QWORD, __int64 *, __int64 *); // [rsp+40h] [rbp+18h] BYREF
+  struct IUnknown v9; // [rsp+40h] [rbp+18h] BYREF
   void (__fastcall ***v10)(_QWORD, __int64 *, __int64 *); // [rsp+48h] [rbp+20h] BYREF
 
   v8 = HIDWORD(a1);
@@ -38,7 +38,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::impleme
     v10 = 0LL;
     v7 = 3;
     if ( !winrt::Windows::Foundation::operator!=(&v9, &v10)
-      || !(unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v9) )
+      || !(unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v9) )
     {
       v5 = 0;
     }

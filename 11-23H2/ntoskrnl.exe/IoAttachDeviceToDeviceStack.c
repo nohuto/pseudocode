@@ -9,5 +9,5 @@
 
 PDEVICE_OBJECT __stdcall IoAttachDeviceToDeviceStack(PDEVICE_OBJECT SourceDevice, PDEVICE_OBJECT TargetDevice)
 {
-  return (PDEVICE_OBJECT)IopAttachDeviceToDeviceStackSafe((__int64)SourceDevice, (__int64)TargetDevice, 0LL);
+  return (PDEVICE_OBJECT)IopAttachDeviceToDeviceStackSafe(SourceDevice, (__int64)TargetDevice, 0LL);
 }

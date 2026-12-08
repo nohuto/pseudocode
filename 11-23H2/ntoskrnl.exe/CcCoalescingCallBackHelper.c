@@ -55,7 +55,7 @@ char __fastcall CcCoalescingCallBackHelper(__int64 a1, _BYTE *a2, int *a3)
     {
       CcScheduleLazyWriteScan((_BYTE *)a1, a2, 1, 0);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -110,7 +110,7 @@ char __fastcall CcCoalescingCallBackHelper(__int64 a1, _BYTE *a2, int *a3)
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 768), &LockHandle);
     CcScheduleLazyWriteScan((_BYTE *)a1, a2, 1, 0);
 LABEL_7:
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {

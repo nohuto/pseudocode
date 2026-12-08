@@ -87,11 +87,11 @@ char __fastcall AdvancedWindowPos::xxxUpdatePosAndStateForAction(
   char v58; // r13
   const char *v59; // rdi
   __int64 v60; // rax
-  __int64 v61; // rdi
+  struct tagMONITOR *v61; // rdi
   __int64 v62; // rax
   unsigned int v63; // r8d
   struct tagRECT *v64; // rcx
-  __int64 v65; // rdx
+  unsigned int v65; // edx
   __int64 v66; // rdx
   int v67; // eax
   char v68; // di
@@ -106,7 +106,7 @@ char __fastcall AdvancedWindowPos::xxxUpdatePosAndStateForAction(
   __int64 v78; // [rsp+98h] [rbp-51h] BYREF
   __int16 v79; // [rsp+A0h] [rbp-49h]
   int v80; // [rsp+A8h] [rbp-41h]
-  __int64 v81; // [rsp+B0h] [rbp-39h] BYREF
+  struct tagMONITOR *v81; // [rsp+B0h] [rbp-39h] BYREF
   struct tagRECT *v82; // [rsp+B8h] [rbp-31h]
   __int64 v83; // [rsp+C0h] [rbp-29h]
   int v84; // [rsp+C8h] [rbp-21h]
@@ -372,12 +372,12 @@ LABEL_171:
             }
             v62 = MonitorFromRect((__int64)v64, 2u, v63);
           }
-          v61 = v62;
+          v61 = (struct tagMONITOR *)v62;
         }
 LABEL_181:
         if ( (*(_DWORD *)(v10 + 4) & 0x200) != 0 )
         {
-          v61 = MonitorFromPoint(*(_QWORD *)(v10 + 100), 2u, 0x12u);
+          v61 = (struct tagMONITOR *)MonitorFromPoint(*(_QWORD *)(v10 + 100), 2u, 0x12u);
           if ( !(unsigned int)Feature_ApplyWindowActionConvergence3__private_IsEnabledDeviceUsageNoInline() )
           {
             v23 |= 0x80u;
@@ -387,7 +387,7 @@ LABEL_181:
         {
           v23 |= 0x80u;
         }
-        Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)&BugCheckParameter3, v61);
+        Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)&BugCheckParameter3, (__int64)v61);
         v81 = v61;
         if ( (unsigned int)Feature_ApplyWindowActionConvergence3__private_IsEnabledDeviceUsageNoInline() )
         {
@@ -582,13 +582,13 @@ LABEL_48:
     *(_QWORD *)&v71.right = 0LL;
     ++*(_DWORD *)(v44 + 58088);
     AtomicExecutionCheck::Arm((AtomicExecutionCheck *)&v71);
-    v45 = xxxEndDeferWindowPosEx((struct tagSMWP *)v35);
+    v45 = xxxEndDeferWindowPosEx((struct tagSMWP *)v35, 0LL);
     AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v71);
     zzzEndDeferWinEventNotify();
   }
   else
   {
-    v45 = xxxEndDeferWindowPosEx((struct tagSMWP *)v35);
+    v45 = xxxEndDeferWindowPosEx((struct tagSMWP *)v35, 0LL);
   }
   if ( !v45 )
   {

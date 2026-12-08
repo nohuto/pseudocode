@@ -20,7 +20,7 @@ __int64 __fastcall MiMakeProtoPoolReadOnly(_QWORD *a1)
   __int64 v5; // rcx
   unsigned __int64 v7; // rax
   __int64 v8; // rsi
-  unsigned int v9; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = MiLockProtoPoolPage(a1[22], 0LL);
   v3 = v2;
@@ -41,7 +41,7 @@ LABEL_9:
         a1[21] = v3;
         return 0LL;
       }
-      v9 = 0;
+      v9.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
       {
         do
@@ -61,7 +61,7 @@ LABEL_9:
           MiReleasePageFileInfo(*((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v3 + 40) >> 43) & 0x3FFLL)), v7, 1);
         }
         v8 = a1[33];
-        v9 = 0;
+        v9.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
         {
           do

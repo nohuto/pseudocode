@@ -20,7 +20,12 @@ bool __fastcall EtwpIsGuidAllowed(__int64 a1, const void *a2)
   ExAcquirePushLockSharedEx((PULONG_PTR)(a1 + 688), 0);
   if ( *(_WORD *)(a1 + 1064) )
   {
-    v5 = bsearch(a2, *(const void **)(a1 + 1072), *(unsigned __int16 *)(a1 + 1064), 0x10uLL, EtwpCompareGuid) == 0LL;
+    v5 = bsearch(
+           a2,
+           *(const void **)(a1 + 1072),
+           *(unsigned __int16 *)(a1 + 1064),
+           0x10uLL,
+           (int (__cdecl *)(const void *, const void *))EtwpCompareGuid) == 0LL;
   }
   else
   {

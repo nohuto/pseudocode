@@ -21,7 +21,7 @@ __int64 __fastcall PopPowerAggregatorDisplayPoweringOnStateHandler(__int64 a1)
     memset(v5, 0, sizeof(v5));
     PopPowerAggregatorSetCurrentState(a1, (__int64)v5);
     v2 = *(_DWORD *)(a1 + 24);
-    PopReleaseRwLock(&PopPowerAggregatorLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
     MonitorReasonFromPowerEventId = PopGetMonitorReasonFromPowerEventId(v2);
     PopSleepstudyStartNextSession(0, MonitorReasonFromPowerEventId & 0xFFFFFF);
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerAggregatorLock);

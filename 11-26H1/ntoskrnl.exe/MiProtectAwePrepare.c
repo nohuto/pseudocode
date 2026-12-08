@@ -56,7 +56,7 @@ __int64 __fastcall MiProtectAwePrepare(__int64 a1)
   VadFlags = MiReadVadFlags(v6);
   v8 = *(_QWORD *)(AweNode + 48);
   v9 = VadFlags;
-  MiUnlockAweVadsShared((__int64)CurrentThread, v10);
+  MiUnlockAweVadsShared(CurrentThread, v10);
   v11 = *(_DWORD *)(a1 + 32);
   *(_QWORD *)(a1 + 96) = v8;
   if ( v11 == 24 )
@@ -107,7 +107,7 @@ LABEL_14:
     v18 = 0x80000000;
   }
   *(_DWORD *)(a1 + 64) = v18;
-  MiPageChainCount(v8);
+  MiPageChainCount((_KPROCESS *)v8);
   AweViewPageSize = MiGetAweViewPageSize(AweNode);
   if ( !AweViewPageSize )
   {

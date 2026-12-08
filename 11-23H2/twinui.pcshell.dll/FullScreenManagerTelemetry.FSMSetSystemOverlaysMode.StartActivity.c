@@ -14,9 +14,12 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall FullScreenManagerTelemetry::FSMSetSystemOverlaysMode::StartActivity(__int64 a1, __int64 a2, int a3)
+void __fastcall FullScreenManagerTelemetry::FSMSetSystemOverlaysMode::StartActivity(
+        __int64 a1,
+        struct IUnknown *a2,
+        int a3)
 {
-  void (__fastcall *v6)(__int64, __int64 *); // rbx
+  ULONG (__cdecl *AddRef)(IUnknown *); // rbx
   __int64 v7; // rbx
   __int64 v8; // rcx
   _DWORD *v9; // rcx
@@ -35,11 +38,11 @@ void __fastcall FullScreenManagerTelemetry::FSMSetSystemOverlaysMode::StartActiv
   v15 = 0LL;
   v16 = 0LL;
   v17 = 0LL;
-  v6 = *(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a2 + 32LL);
+  AddRef = a2->lpVtbl[1].AddRef;
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v15);
   v16 = -1LL;
   v17 = -1LL;
-  v6(a2, &v15);
+  ((void (__fastcall *)(struct IUnknown *, __int64 *))AddRef)(a2, &v15);
   wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
     a1,
     &SRWLock);

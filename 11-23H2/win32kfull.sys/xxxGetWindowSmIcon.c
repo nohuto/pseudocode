@@ -40,7 +40,16 @@ __int64 __fastcall xxxGetWindowSmIcon(struct tagWND *BugCheckParameter2, int a2)
         goto LABEL_6;
       }
       v11 = 0LL;
-      if ( xxxSendTransformableMessageTimeout((ULONG_PTR)BugCheckParameter2, 0, 100, (__int64)&v11, 1, 0) )
+      if ( xxxSendTransformableMessageTimeout(
+             (unsigned __int64 *)BugCheckParameter2,
+             0x37u,
+             0LL,
+             0LL,
+             0,
+             0x64u,
+             (unsigned __int64 *)&v11,
+             1,
+             0) )
       {
         v5 = v11;
       }

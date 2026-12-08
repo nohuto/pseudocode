@@ -62,7 +62,7 @@ void __fastcall xxxFW_DestroyAllChildren(struct tagWND *a1)
     v7 = (struct tagQ **)*((_QWORD *)v3 + 2);
     if ( v7 == (struct tagQ **)gptiCurrent )
     {
-      xxxFreeWindow(v3);
+      xxxFreeWindow(v3, (__int64)&v11);
     }
     else
     {

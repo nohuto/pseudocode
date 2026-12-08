@@ -120,7 +120,7 @@ __int64 __fastcall DpiFdoSetAdapterPowerState(
           }
           v11 = v12;
         }
-        DpiRequestIoPowerState((__int64)DeviceObject, 1, v10, v11);
+        DpiRequestIoPowerState(DeviceObject, 1, v10, v11);
         v13 = DpiDxgkDdiSetPowerState(
                 *((_QWORD *)DeviceExtension + 5),
                 *((_QWORD *)DeviceExtension + 6),
@@ -313,7 +313,7 @@ LABEL_68:
         xmmword_14016D158 = 0LL;
         memset(&unk_14016D178, 0, 0x80uLL);
       }
-      v14 = DpiRequestIoPowerState((__int64)DeviceObject, 2, v32, 0);
+      v14 = DpiRequestIoPowerState(DeviceObject, 2, v32, 0);
       KeEnterCriticalRegion();
       ExAcquireResourceExclusiveLite((PERESOURCE)(DeviceExtension + 3928), 1u);
       *((POWER_STATE *)DeviceExtension + 71) = State;
@@ -330,7 +330,7 @@ LABEL_68:
           WorkItem = IoAllocateWorkItem(DeviceObject);
           if ( WorkItem )
           {
-            IoQueueWorkItemEx(WorkItem, DpiFdoInvalidateChildWorkItem, DelayedWorkQueue, 0LL);
+            IoQueueWorkItemEx(WorkItem, (PIO_WORKITEM_ROUTINE_EX)DpiFdoInvalidateChildWorkItem, DelayedWorkQueue, 0LL);
           }
           else
           {
@@ -374,7 +374,7 @@ LABEL_68:
 LABEL_85:
   if ( (*((_DWORD *)DeviceExtension + 688) & 1) == 0 )
   {
-    DpiFdoDisarmWaitWake((__int64)DeviceObject);
+    DpiFdoDisarmWaitWake(DeviceObject);
   }
   PoSetPowerState(DeviceObject, DevicePowerState, State);
   return v14;

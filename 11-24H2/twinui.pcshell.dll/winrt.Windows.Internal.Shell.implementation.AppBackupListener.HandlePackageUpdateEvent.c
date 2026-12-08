@@ -27,17 +27,17 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v4; // rsi
   struct winrt::impl::hstring_header *hstring_on_heap; // rax
   volatile signed __int32 *v7; // rbx
-  __int64 *v8; // rax
+  RTL_SRWLOCK *v8; // rax
   volatile signed __int32 **v9; // rax
   winrt::Windows::Internal::Shell::implementation::AppBackupListener *v10; // rcx
   winrt::hstring *v11; // r14
   struct winrt::impl::hstring_header *v12; // rdx
-  __int64 v13; // rax
+  _DWORD *v13; // rax
   __int64 v14; // rcx
   volatile signed __int32 *v15; // [rsp+20h] [rbp-58h] BYREF
   __int64 v16; // [rsp+28h] [rbp-50h] BYREF
   struct winrt::impl::hstring_header *v17; // [rsp+30h] [rbp-48h] BYREF
-  _QWORD v18[8]; // [rsp+38h] [rbp-40h] BYREF
+  const WCHAR *v18[8]; // [rsp+38h] [rbp-40h] BYREF
   __int64 v23; // [rsp+98h] [rbp+20h] BYREF
 
   v3 = a3;
@@ -47,12 +47,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   {
     v7 = (volatile signed __int32 *)hstring_on_heap;
     v15 = (volatile signed __int32 *)hstring_on_heap;
-    v8 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
-           v3,
-           &v16);
+    v8 = (RTL_SRWLOCK *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDraggingEventArgs<winrt::WindowsUdk::UI::Shell::IWindowDraggingEventArgs>::HitTestResult(
+                          v3,
+                          &v16);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       v8,
-      &v23);
+      (RECT *)&v23);
     if ( v16 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
@@ -69,12 +69,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       v15 = v7;
     }
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v17);
-    if ( winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete(v3)
+    if ( winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete((RTL_SRWLOCK *)v3)
       && winrt::Windows::Internal::Shell::implementation::AppBackupListener::ShouldBackupPackage(
            v10,
            (struct winrt::Windows::ApplicationModel::PackageId *)&v23) )
     {
-      v18[1] = v18;
+      v18[1] = (const WCHAR *)v18;
       v11 = winrt::hstring::hstring((winrt::hstring *)v18, L"Update");
       v17 = winrt::impl::duplicate_hstring((winrt::impl *)v7, v12);
       winrt::Windows::Internal::Shell::implementation::AppBackupListener::HandlePackageEventHelper(

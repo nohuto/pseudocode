@@ -57,7 +57,7 @@ __int64 __fastcall CSwitchItemGrid::SetItems(CSwitchItemGrid *this, struct IObse
     {
       v19 = 0LL;
       v10 = *(__int64 (__fastcall **)(struct IObservableObjectArray *, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-      v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v19);
+      v11 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v19);
       v12 = v10(a2, i, &GUID_00000000_0000_0000_c000_000000000046, v11);
       v8 = v12;
       if ( v12 < 0 )

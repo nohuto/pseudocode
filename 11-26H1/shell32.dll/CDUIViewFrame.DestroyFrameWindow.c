@@ -25,16 +25,16 @@ __int64 __fastcall CDUIViewFrame::DestroyFrameWindow(CDUIViewFrame *this)
   CDSA_Base<MODULEENTRY>::DestroyCallback((struct _DSA **)this + 27);
   CDUIViewFrame::_DisconnectShellView(v1);
   CDUIViewFrame::_ProfferToBrowser(v1, 0);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 15);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 15);
   v3 = *((_QWORD *)this + 11);
   *((_QWORD *)this + 11) = 0LL;
   if ( v3 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 29);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 33);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 39);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 29);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 33);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 39);
   DestroyWindow(*((HWND *)this + 10));
   *((_QWORD *)this + 10) = 0LL;
   CDUIViewFrame::_SetElementProvider(v1, 0LL);

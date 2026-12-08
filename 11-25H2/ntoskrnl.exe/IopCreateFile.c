@@ -76,7 +76,7 @@ __int64 __fastcall IopCreateFile(
   int v30; // edx
   NTSTATUS *v31; // r12
   __int64 v32; // r14
-  KPROCESSOR_MODE v33; // r13
+  char v33; // r13
   _OWORD *v34; // r14
   char *v35; // rax
   NTSTATUS Parameter; // r15d
@@ -120,7 +120,7 @@ __int64 __fastcall IopCreateFile(
   PVOID Pool2; // rax
   struct _KPRCB *v76; // rdx
   _GENERAL_LOOKASIDE *v77; // rcx
-  NTSTATUS v78; // r14d
+  int v78; // r14d
   _OWORD *v79; // rax
   char v80; // al
   char v81; // al
@@ -460,8 +460,15 @@ LABEL_44:
             CurrentThread = KeGetCurrentThread();
             ++CurrentThread->OtherOperationCount;
             __incgsdword(0x2EE4u);
-            LOBYTE(v24) = v33;
-            v38 = ObOpenObjectByNameEx(v32, IoFileObjectType, v24, 0LL, a2, v21, *(_QWORD *)(v21 + 192), &Handle);
+            v38 = ObOpenObjectByNameEx(
+                    v32,
+                    (struct _OBJECT_TYPE *)IoFileObjectType,
+                    v33,
+                    0LL,
+                    a2,
+                    v21,
+                    *(PESILO *)(v21 + 192),
+                    &Handle);
             v83 = v38;
             v39 = *(void **)(v21 + 72);
             if ( v39 )

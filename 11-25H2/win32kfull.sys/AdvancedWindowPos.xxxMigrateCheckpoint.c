@@ -32,7 +32,7 @@ void __fastcall AdvancedWindowPos::xxxMigrateCheckpoint(struct tagRECT *this, st
   Prop = (CHECKPOINT *)GetProp((__int64)this, *(unsigned __int16 *)(UserSessionState + 42534), 1u);
   if ( Prop
     || (v12 = 0LL,
-        GetRect((const struct tagWND *)this, (__int64)&v12, 66),
+        GetRect((const struct tagWND *)this, &v12, 66),
         (Prop = CHECKPOINT::Restore((struct tagWND *)this, &v12)) != 0LL) )
   {
     CThreadLockedCurrentMonitorTopologyPtr::CThreadLockedCurrentMonitorTopologyPtr(

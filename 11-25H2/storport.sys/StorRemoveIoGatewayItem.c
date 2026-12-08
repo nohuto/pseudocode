@@ -370,7 +370,7 @@ LABEL_115:
           *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v9 + 48) + 960LL) + 240LL) = *(_QWORD *)(v9 + 240);
           IoQueueWorkItem(
             *(PIO_WORKITEM *)(*(_QWORD *)(*(_QWORD *)(v9 + 48) + 960LL) + 312LL),
-            GatewayWaitForForwardIo,
+            (PIO_WORKITEM_ROUTINE)GatewayWaitForForwardIo,
             DelayedWorkQueue,
             *(PVOID *)(v9 + 48));
           return v3;

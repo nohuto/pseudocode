@@ -21,15 +21,15 @@
 __int64 __fastcall CExtensionList::CreateInstance(
         const unsigned __int16 *a1,
         const unsigned __int16 *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   volatile int *v8; // rdx
   __int64 v9; // r8
   void *Ptr; // rbx
   int CanCastTo; // edi
-  _DWORD *v12; // rcx
-  _DWORD *v13; // rcx
+  struct _GUID *v12; // rcx
+  struct _GUID *v13; // rcx
   void *v14; // r8
   _EVENT_DATA_DESCRIPTOR v16; // [rsp+30h] [rbp-48h] BYREF
 
@@ -54,7 +54,7 @@ __int64 __fastcall CExtensionList::CreateInstance(
   if ( CanCastTo >= 0 )
   {
     *a4 = 0LL;
-    if ( !InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046) )
+    if ( !InlineIsEqualGUID((struct _GUID *)a3, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       if ( InlineIsEqualGUID(v12, &GUID_d4a2dedc_093c_4f38_8499_10818ff121e2) )
       {
@@ -66,7 +66,7 @@ __int64 __fastcall CExtensionList::CreateInstance(
         {
           CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>::CanCastTo(
                         (__int64)v14 + 8,
-                        a3,
+                        (GUID *)a3,
                         a4);
           if ( CanCastTo < 0 )
           {
@@ -78,7 +78,7 @@ __int64 __fastcall CExtensionList::CreateInstance(
       }
       CanCastTo = 0;
 LABEL_13:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
       goto LABEL_15;
     }
     *a4 = Ptr;

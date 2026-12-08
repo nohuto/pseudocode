@@ -39,7 +39,7 @@ __int64 PopDiagInitialize()
   __int64 *v16; // [rsp+A8h] [rbp+37h]
   __int64 v17; // [rsp+B0h] [rbp+3Fh]
 
-  if ( EtwRegister(&POP_ETW_PROVIDER, PopDiagTraceControlCallback, &PopDiagHandle, &PopDiagHandle) >= 0 )
+  if ( EtwRegister(&POP_ETW_PROVIDER, (PETWENABLECALLBACK)PopDiagTraceControlCallback, &PopDiagHandle, &PopDiagHandle) >= 0 )
   {
     PopDiagHandleRegistered = 1;
     EtwSetInformation(
@@ -72,9 +72,9 @@ __int64 PopDiagInitialize()
       {
         PopDiagTraceThermalZoneEnumeration((__int64)i);
       }
-      PopReleaseRwLock((signed __int64 *)i + 54);
+      PopReleaseRwLock((UNICODE_STRING *)i + 27);
     }
-    PopReleaseRwLock(&PopPolicyDeviceLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
   }
   PopDiagSleepStudyInitialize();
   if ( (int)TraceLoggingRegisterEx_EtwRegister_EtwSetInformation((__int64)&dword_140E08398, 0LL, 0LL) >= 0 )

@@ -107,7 +107,7 @@ LABEL_68:
     ObfReferenceObject(p_Type);
     if ( *(_QWORD *)(v6 + 584) )
     {
-      NtfsAcquireSharedFcb((__int64)Context, v21, v6, 0);
+      NtfsAcquireSharedFcb((GUID *)Context, v21, v6, 0);
       v19 = 1;
     }
     else
@@ -126,7 +126,12 @@ LABEL_68:
     {
       goto LABEL_27;
     }
-    v13 = FsRtlCheckOplock((POPLOCK)(v6 + 88), Irp, Context, NtfsOplockComplete, (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
+    v13 = FsRtlCheckOplock(
+            (POPLOCK)(v6 + 88),
+            Irp,
+            Context,
+            (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+            (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
     v12 = v13;
     if ( NtfsStatusDebugFlags )
     {

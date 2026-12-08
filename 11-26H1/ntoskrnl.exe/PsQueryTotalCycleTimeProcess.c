@@ -19,7 +19,7 @@ ULONG64 PsQueryTotalCycleTimeProcess(PEPROCESS Process, PULONG64 CycleTimeStamp)
   CurrentThread = KeGetCurrentThread();
   KeFlushProcessWriteBuffers(1);
   KeUpdateTotalCyclesCurrentThread((__int64)CurrentThread, CycleTimeStamp);
-  PspLockProcessThreadListShared((__int64)Process, (__int64)CurrentThread);
+  PspLockProcessThreadListShared((__int64)Process, CurrentThread);
   CycleTime = Process->CycleTime;
   UserCetLogging = (struct _KPROCESS *)Process[1].UserCetLogging;
   while ( UserCetLogging != (struct _KPROCESS *)&Process[1].UserCetLogging )

@@ -45,7 +45,7 @@ __int64 __fastcall CHolographicFrameProcessor::InitializeWithD3DDevice(
     }
     else
     {
-      Microsoft::WRL::ComPtr<ID3D11Device1>::operator=(v3, (__int64)a2);
+      Microsoft::WRL::ComPtr<ID3D11Device1>::operator=(v3, a2);
       v9 = *v3;
       v10 = *(void (__fastcall **)(__int64, char *))(*(_QWORD *)v9 + 320LL);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 7);

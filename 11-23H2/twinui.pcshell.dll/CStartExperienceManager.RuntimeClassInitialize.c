@@ -118,7 +118,7 @@ LABEL_4:
     goto LABEL_4;
   }
   *((_DWORD *)this + 95) = 6;
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 66, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 66, (__int64)a2);
   QueryService = a2->lpVtbl->QueryService;
   v16 = (_QWORD *)((char *)this + 560);
   Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 70);

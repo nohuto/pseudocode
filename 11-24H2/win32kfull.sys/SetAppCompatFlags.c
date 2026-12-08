@@ -323,5 +323,5 @@ LABEL_22:
   *(_DWORD *)(a1 + 688) = Value;
   *(WCHAR *)((char *)SourceString + v31) = 0;
   RtlInitUnicodeString(&DestinationString, SourceString);
-  return SetAppImeCompatFlags(a1, (__int64)&DestinationString);
+  return SetAppImeCompatFlags(a1, &DestinationString);
 }

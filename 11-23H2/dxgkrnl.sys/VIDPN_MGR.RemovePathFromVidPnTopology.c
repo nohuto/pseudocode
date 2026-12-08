@@ -316,7 +316,7 @@ LABEL_45:
       {
         v54.Format.Graphics.Stride = DMMVIDPNSOURCEMODE::GetGraphicsInfo((DMMVIDPNSOURCEMODE *)v35)->Stride;
       }
-      if ( DMMVIDPNSOURCEMODE::operator==(v35, (__int64)&v54) )
+      if ( DMMVIDPNSOURCEMODE::operator==(v35, &v54) )
       {
         break;
       }

@@ -13,7 +13,7 @@ char __fastcall ExTryAcquireCacheAwarePushLockExclusiveEx(
         volatile signed __int32 **BugCheckParameter2,
         ULONG_PTR BugCheckParameter1)
 {
-  ULONG_PTR v3; // rbp
+  volatile signed __int32 **v3; // rbp
   volatile signed __int32 **v4; // rdi
   ULONG_PTR v5; // rsi
   volatile signed __int32 *v7; // rcx
@@ -22,7 +22,7 @@ char __fastcall ExTryAcquireCacheAwarePushLockExclusiveEx(
   {
     KeBugCheckEx(0x152u, (unsigned int)BugCheckParameter1, (ULONG_PTR)BugCheckParameter2, 0LL, 0LL);
   }
-  v3 = (ULONG_PTR)(BugCheckParameter2 + 32);
+  v3 = BugCheckParameter2 + 32;
   v4 = BugCheckParameter2;
   if ( (BugCheckParameter1 & 2) != 0 )
   {
@@ -32,7 +32,7 @@ char __fastcall ExTryAcquireCacheAwarePushLockExclusiveEx(
   {
     v5 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
   }
-  if ( (unsigned __int64)BugCheckParameter2 >= v3 )
+  if ( BugCheckParameter2 >= v3 )
   {
 LABEL_9:
     if ( v5 )
@@ -45,7 +45,7 @@ LABEL_9:
   {
     while ( !_interlockedbittestandset64(*v4, 0LL) )
     {
-      if ( (unsigned __int64)++v4 >= v3 )
+      if ( ++v4 >= v3 )
       {
         goto LABEL_9;
       }
@@ -55,7 +55,7 @@ LABEL_9:
       v7 = *--v4;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)*v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v7);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v7);
       }
     }
     if ( v5 )

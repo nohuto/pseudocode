@@ -15,7 +15,7 @@
 __int64 __fastcall CUser::GetPwdResetInfo(CUser *this, struct _FILETIME *a2, unsigned __int16 **a3)
 {
   NTSTATUS v6; // ebx
-  CUser *v7; // rax
+  WPP_TRACE_CONTROL_BLOCK *v7; // rax
   unsigned __int16 v8; // dx
   int v9; // r9d
   struct _FILETIME *v10; // r14
@@ -67,9 +67,9 @@ __int64 __fastcall CUser::GetPwdResetInfo(CUser *this, struct _FILETIME *a2, uns
             {
               v6 = STATUS_INVALID_PARAMETER;
               v7 = WPP_GLOBAL_Control;
-              if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+                && WPP_GLOBAL_Control->Level >= 2u )
               {
                 v8 = 181;
                 v9 = -1073741811;
@@ -97,9 +97,9 @@ __int64 __fastcall CUser::GetPwdResetInfo(CUser *this, struct _FILETIME *a2, uns
               {
                 v6 = STATUS_NO_MEMORY;
                 v7 = WPP_GLOBAL_Control;
-                if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-                  && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-                  && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+                  && WPP_GLOBAL_Control->Level >= 2u )
                 {
                   v8 = 183;
                   v9 = -1073741801;
@@ -110,9 +110,9 @@ __int64 __fastcall CUser::GetPwdResetInfo(CUser *this, struct _FILETIME *a2, uns
             }
             v6 = STATUS_BAD_DATA;
             v7 = WPP_GLOBAL_Control;
-            if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-              || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-              || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+            if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+              || WPP_GLOBAL_Control->Level < 2u )
             {
               goto LABEL_47;
             }
@@ -122,9 +122,9 @@ __int64 __fastcall CUser::GetPwdResetInfo(CUser *this, struct _FILETIME *a2, uns
           {
             v6 = STATUS_BAD_DATA;
             v7 = WPP_GLOBAL_Control;
-            if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-              || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-              || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+            if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+              || WPP_GLOBAL_Control->Level < 2u )
             {
               goto LABEL_47;
             }
@@ -134,9 +134,9 @@ __int64 __fastcall CUser::GetPwdResetInfo(CUser *this, struct _FILETIME *a2, uns
           goto LABEL_7;
         }
         v7 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v8 = 179;
           goto LABEL_6;
@@ -145,9 +145,9 @@ __int64 __fastcall CUser::GetPwdResetInfo(CUser *this, struct _FILETIME *a2, uns
       else
       {
         v7 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v8 = 178;
           goto LABEL_6;
@@ -157,9 +157,9 @@ __int64 __fastcall CUser::GetPwdResetInfo(CUser *this, struct _FILETIME *a2, uns
     else
     {
       v7 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v8 = 177;
         goto LABEL_6;
@@ -169,15 +169,15 @@ __int64 __fastcall CUser::GetPwdResetInfo(CUser *this, struct _FILETIME *a2, uns
   else
   {
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v8 = 176;
 LABEL_6:
       v9 = v6;
 LABEL_7:
-      WPP_SF_D(*((_QWORD *)v7 + 2), v8, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, v9);
+      WPP_SF_D(v7->Logger, v8, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, v9);
     }
   }
 LABEL_47:

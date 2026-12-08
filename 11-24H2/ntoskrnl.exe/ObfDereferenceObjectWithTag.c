@@ -691,7 +691,7 @@ LONG_PTR __stdcall ObfDereferenceObjectWithTag(PVOID Object, ULONG Tag)
   v2 = (char *)Object - 48;
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo((_DWORD)v2);
+    ObpPushStackInfo((LIST_ENTRY *)v2, 0, 1u, Tag);
   }
   v4 = _InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL);
   v5 = v4 <= 1;
@@ -748,6 +748,6 @@ LONG_PTR __stdcall ObfDereferenceObjectWithTag(PVOID Object, ULONG Tag)
   {
     ObpDeregisterObject((__int64)v2);
   }
-  ObpRemoveObjectRoutine(v2, 0LL);
+  ObpRemoveObjectRoutine((__int64)v2, 0);
   return BugCheckParameter4;
 }

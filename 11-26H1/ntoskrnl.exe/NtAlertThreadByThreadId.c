@@ -27,7 +27,7 @@ NTSTATUS NtAlertThreadByThreadId(HANDLE ThreadId)
   signed __int64 *v3; // rax
   signed __int64 *v4; // rdi
   int v5; // eax
-  unsigned __int64 HandlePointer; // rbx
+  ULONG_PTR HandlePointer; // rbx
   PESILO CurrentServerSilo; // rax
   NTSTATUS v8; // edi
   bool v9; // zf
@@ -143,7 +143,7 @@ LABEL_10:
   {
     if ( *(_KPROCESS **)(HandlePointer + 544) == CurrentThread->Process )
     {
-      KeAlertThreadByThreadIdEx(HandlePointer, 0LL, v1);
+      KeAlertThreadByThreadIdEx((struct _KTHREAD *)HandlePointer, 0LL, v1);
       ObfDereferenceObject((PVOID)HandlePointer);
       return 0;
     }

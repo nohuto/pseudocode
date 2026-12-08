@@ -55,20 +55,20 @@ NTSTATUS __fastcall AlpcpAcceptConnectPort(
         unsigned __int64 a11,
         char a12)
 {
-  HANDLE v12; // rbx
+  void *v12; // rbx
   __int64 v13; // r9
   KPROCESSOR_MODE PreviousMode; // al
   char v15; // r12
-  __int64 v16; // rbx
+  unsigned __int64 v16; // rbx
   int v17; // r8d
   __int64 v18; // rcx
   __int64 v19; // rdx
   __int64 v20; // rdx
   NTSTATUS result; // eax
   __int64 v22; // rcx
-  __int64 v23; // rax
+  unsigned __int64 v23; // rax
   _QWORD *v24; // r13
-  int inserted; // esi
+  NTSTATUS inserted; // esi
   ULONG_PTR v26; // r15
   int v27; // ecx
   int v28; // ebx
@@ -109,7 +109,7 @@ NTSTATUS __fastcall AlpcpAcceptConnectPort(
   __int128 v64; // [rsp+C0h] [rbp-1D8h]
   __int64 v65; // [rsp+D0h] [rbp-1C8h]
   __int64 v66; // [rsp+D8h] [rbp-1C0h]
-  __int64 v67; // [rsp+E0h] [rbp-1B8h]
+  _OWORD *v67; // [rsp+E0h] [rbp-1B8h]
   int *v68; // [rsp+E8h] [rbp-1B0h]
   _OWORD *v69; // [rsp+F0h] [rbp-1A8h]
   PVOID v70; // [rsp+F8h] [rbp-1A0h]
@@ -136,7 +136,7 @@ NTSTATUS __fastcall AlpcpAcceptConnectPort(
   v69 = (_OWORD *)a11;
   v62 = a10;
   v56 = (__int64)Source;
-  v67 = (__int64)a7;
+  v67 = a7;
   v68 = a8;
   memset_0(v80, 0, 0x40uLL);
   v63 = 0LL;
@@ -357,7 +357,7 @@ LABEL_82:
           if ( (*(_DWORD *)(v37 + 416) & 0x20) != 0 )
           {
             v28 = 1;
-            inserted = -1073741769;
+            inserted = STATUS_PORT_DISCONNECTED;
             goto LABEL_53;
           }
           if ( (v24[32] & 0x100000) == 0 )
@@ -366,7 +366,7 @@ LABEL_82:
             if ( KeGetCurrentThread()->ApcState.Process != (_KPROCESS *)v24[3] )
             {
 LABEL_51:
-              inserted = -1073741281;
+              inserted = STATUS_REPLY_MESSAGE_MISMATCH;
 LABEL_52:
               v28 = 0;
               goto LABEL_53;
@@ -444,7 +444,7 @@ LABEL_52:
               AlpcpUnlockBlobUncachedExclusive(v42);
               v82 = v63 + 40;
               v83 = 11;
-              inserted = AlpcpSetupMessageDataForDeferredCopy(v26, v67, a2, v63, 0, AccessMode);
+              inserted = AlpcpSetupMessageDataForDeferredCopy(v26, (__int64)v67, a2, v63, 0, AccessMode);
               if ( inserted >= 0 )
               {
                 if ( !a12 || !*(_QWORD *)(v26 + 144) )
@@ -551,7 +551,7 @@ LABEL_135:
           goto LABEL_54;
         }
 LABEL_134:
-        inserted = -1073740030;
+        inserted = STATUS_INVALID_MESSAGE;
         v29 = SiloContext;
         goto LABEL_135;
       }
@@ -573,7 +573,7 @@ LABEL_134:
     goto LABEL_82;
   }
   v28 = 1;
-  inserted = -1073740029;
+  inserted = STATUS_REQUEST_CANCELED;
 LABEL_53:
   v29 = SiloContext;
 LABEL_54:

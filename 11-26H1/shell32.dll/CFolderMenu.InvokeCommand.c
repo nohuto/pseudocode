@@ -80,7 +80,7 @@ __int64 __fastcall CFolderMenu::InvokeCommand(HMENU *this, struct _CMINVOKECOMMA
       }
       IUnknown_SetSite(*((IUnknown **)v5 + 2), 0LL);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&v9);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&v9);
   }
   else
   {

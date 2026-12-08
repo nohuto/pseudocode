@@ -18,7 +18,7 @@ int __fastcall KiRaiseException(EXCEPTION_RECORD *a1, __int64 a2, __int64 a3, __
   __int64 p_NumberParameters; // rax
   int v10; // ebx
   int result; // eax
-  unsigned __int64 v12; // rax
+  char *v12; // rax
   struct _KTHREAD *CurrentThread; // rdx
   unsigned __int8 CurrentIrql; // bl
   unsigned __int8 v15; // r11
@@ -43,8 +43,8 @@ int __fastcall KiRaiseException(EXCEPTION_RECORD *a1, __int64 a2, __int64 a3, __
     {
       return -1073741811;
     }
-    v12 = (unsigned __int64)a1 + (unsigned int)(8 * v10 + 32);
-    if ( v12 > 0x7FFFFFFF0000LL || v12 < (unsigned __int64)a1 )
+    v12 = (char *)a1 + (unsigned int)(8 * v10 + 32);
+    if ( (unsigned __int64)v12 > 0x7FFFFFFF0000LL || v12 < (char *)a1 )
     {
       MEMORY[0x7FFFFFFF0000] = 0;
     }
@@ -52,7 +52,7 @@ int __fastcall KiRaiseException(EXCEPTION_RECORD *a1, __int64 a2, __int64 a3, __
     a1 = (EXCEPTION_RECORD *)v22;
     v22[6] = v10;
   }
-  result = KyRaiseException((__int64)a1, a2, a3, a4);
+  result = KyRaiseException(a1, a2, a3, a4);
   if ( result >= 0 )
   {
     a1->ExceptionCode &= ~0x10000000u;

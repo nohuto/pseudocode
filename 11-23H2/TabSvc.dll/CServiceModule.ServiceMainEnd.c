@@ -14,8 +14,8 @@
 
 void __fastcall CServiceModule::ServiceMainEnd(CServiceModule *this)
 {
-  struct _GUID *v2; // rcx
-  __int64 v3; // rax
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
+  TRACEHANDLE Logger; // rax
   __int64 v4; // rcx
   void *v5; // rcx
   unsigned int i; // esi
@@ -27,7 +27,7 @@ void __fastcall CServiceModule::ServiceMainEnd(CServiceModule *this)
   __int64 v12; // rax
   __int64 v13; // r8
   int *v14; // r9
-  struct _GUID *v15; // rax
+  WPP_TRACE_CONTROL_BLOCK *v15; // rax
   __int64 v16; // rcx
   __int16 v17; // [rsp+20h] [rbp-40h] BYREF
   __int128 v18; // [rsp+22h] [rbp-3Eh]
@@ -36,8 +36,8 @@ void __fastcall CServiceModule::ServiceMainEnd(CServiceModule *this)
   __int16 v21; // [rsp+56h] [rbp-Ah]
 
   v2 = WPP_GLOBAL_Control;
-  v3 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
-  if ( v3 )
+  Logger = WPP_GLOBAL_Control[1].Logger;
+  if ( Logger )
   {
     v17 = 56;
     *(_OWORD *)&v19[16] = 0LL;
@@ -49,13 +49,13 @@ void __fastcall CServiceModule::ServiceMainEnd(CServiceModule *this)
     BYTE2(v18) = 1;
     *(_OWORD *)&v19[6] = MobTabEventGuid;
     WORD2(v18) = 1554;
-    EtwLogTraceEvent(v3, (__int64)&v17);
+    EtwLogTraceEvent(Logger, (__int64)&v17);
     v2 = WPP_GLOBAL_Control;
   }
-  if ( v2 != (struct _GUID *)&WPP_GLOBAL_Control && (v2[1].Data4[4] & 0x10) != 0 )
+  if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v2[1].Data1,
+      v2->Logger,
       0x90u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::ServiceMainEnd");
@@ -104,16 +104,17 @@ void __fastcall CServiceModule::ServiceMainEnd(CServiceModule *this)
   CTabTipProcessInfo::_AddRemoveUserAgentStringKey(0);
   CServiceModule::ShutdownDisabledPenProcesses(this, 0LL, v13, v14);
   v15 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x91u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::ServiceMainEnd");
     v15 = WPP_GLOBAL_Control;
   }
-  v16 = *(_QWORD *)v15[3].Data4;
+  v16 = v15[1].Logger;
   if ( v16 )
   {
     *(_OWORD *)&v19[16] = 0LL;

@@ -82,7 +82,7 @@ LABEL_39:
             }
             return v8;
           }
-          ScopeId = IppGetScopeId((unsigned int *)v6, v2 + 16);
+          ScopeId = IppGetScopeId(v6, v2 + 16);
           Path = IppFindOrCreatePath(
                    (__int64)v6->Flink,
                    (void *)(v2 + 16),

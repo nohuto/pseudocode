@@ -6,14 +6,14 @@
  *     <none>
  */
 
-__int64 __fastcall KiGetCurrentScheduledThreadProcessor(__int64 a1)
+__int64 __fastcall KiGetCurrentScheduledThreadProcessor(struct _KPRCB *a1)
 {
   __int64 result; // rax
 
-  result = *(_QWORD *)(a1 + 16);
+  result = (__int64)a1->NextThread;
   if ( !result )
   {
-    return *(_QWORD *)(a1 + 8);
+    return (__int64)a1->CurrentThread;
   }
   return result;
 }

@@ -20,7 +20,7 @@ void __fastcall HandleSizingAwayFromDockTarget(struct MOVESIZEDATA *a1, const st
 {
   __m128i *MonitorWorkRectForWindow; // rax
   struct tagRECT *v7; // rdx
-  __m128i v8; // xmm0
+  RECT v8; // xmm0
   __int64 v9; // rax
   struct tagRECT *v10; // rax
   int v11; // r14d
@@ -37,12 +37,15 @@ void __fastcall HandleSizingAwayFromDockTarget(struct MOVESIZEDATA *a1, const st
   __int64 v22; // rax
   int v23; // eax
   int v24; // eax
-  __m128i v25; // [rsp+40h] [rbp-29h] BYREF
-  __m128i v26[3]; // [rsp+50h] [rbp-19h] BYREF
+  RECT v25; // [rsp+40h] [rbp-29h] BYREF
+  RECT v26[3]; // [rsp+50h] [rbp-19h] BYREF
 
-  MonitorWorkRectForWindow = GetMonitorWorkRectForWindow(v26, *((_QWORD *)a1 + 28), *((const struct tagWND **)a1 + 2));
+  MonitorWorkRectForWindow = GetMonitorWorkRectForWindow(
+                               (__m128i *)v26,
+                               *((_QWORD *)a1 + 28),
+                               *((const struct tagWND **)a1 + 2));
   v7 = (struct tagRECT *)*((_QWORD *)a1 + 2);
-  v8 = *MonitorWorkRectForWindow;
+  v8 = (RECT)*MonitorWorkRectForWindow;
   v9 = *((_QWORD *)a1 + 28);
   v25 = v8;
   v10 = WindowMargins::ReduceRect(
@@ -50,10 +53,10 @@ void __fastcall HandleSizingAwayFromDockTarget(struct MOVESIZEDATA *a1, const st
           v7,
           (struct MOVESIZEDATA *)((char *)a1 + 40),
           (const struct tagRECT *)*(unsigned __int16 *)(*(_QWORD *)(v9 + 40) + 60LL));
-  v26[1] = _mm_load_si128((const __m128i *)&_xmm);
-  v26[0] = *(__m128i *)v10;
-  v26[2] = _mm_load_si128((const __m128i *)&_xmm);
-  v11 = ~v26[0].m128i_i32[*((int *)a1 + 44) + 3] & GetFrameBoundsOverlapInfo(&v25, v26, 0);
+  v26[1] = (RECT)_mm_load_si128((const __m128i *)&_xmm);
+  v26[0] = *v10;
+  v26[2] = (RECT)_mm_load_si128((const __m128i *)&_xmm);
+  v11 = ~*(&v26[0].bottom + *((int *)a1 + 44)) & GetFrameBoundsOverlapInfo(&v25, v26, 0);
   v12 = v11 && v11 != 15 && ((v11 - 1) & v11) != 0;
   v13 = *((_DWORD *)a1 + 50);
   v14 = v13 & 0x80000;
@@ -118,7 +121,7 @@ void __fastcall HandleSizingAwayFromDockTarget(struct MOVESIZEDATA *a1, const st
     }
     if ( v15 )
     {
-      v26[0] = *(__m128i *)((char *)a2 + 20);
+      v26[0] = *(RECT *)((char *)a2 + 20);
       UpdateDragRectForSizingAway((__int64)a1, (__int64)&v25, v26, v11);
       SetDragInThresholdAlways(a1);
       if ( (unsigned int)Feature_ApplyWindowActionConvergence3__private_IsEnabledDeviceUsageNoInline()

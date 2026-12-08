@@ -17,11 +17,11 @@ __int64 __fastcall ProjectCharmSession::Startup(ProjectCharmSession *this, unsig
   ProjectCharmSession *v7; // [rsp+30h] [rbp+8h] BYREF
 
   DevicesCharmProjectionManagerInstance = 0;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xAu, (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids, a2);
+    WPP_SF_l(WPP_GLOBAL_Control[2].Logger, 0xAu, (__int64)&WPP_08a38aee5c4c3eec5ed65a40d635d4f6_Traceguids, a2);
   }
   *((_BYTE *)this + 112) = a2;
   v5 = (_QWORD *)((char *)this + 120);

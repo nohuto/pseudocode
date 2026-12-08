@@ -26,7 +26,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CPlayToReceiverMan
   {
     v4 = CPlayToReceiverManager::CPlayToReceiverManager((CPlayToReceiverManager *)v2);
     v5 = **(__int64 (__fastcall ***)(__int64, GUID *, _QWORD *))v4;
-    if ( (char *)v5 == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,IPlayToReceiverRegKeyChangeNotify>> )
+    if ( v5 == Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,IPlayToReceiverRegKeyChangeNotify>> )
     {
       v6 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,IPlayToReceiverRegKeyChangeNotify>>(
              (__int64)v4,

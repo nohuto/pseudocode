@@ -19,11 +19,11 @@ __int64 __fastcall PciType1_GetResources(__int64 a1, _CM_PARTIAL_RESOURCE_DESCRI
   unsigned int v4; // r14d
   __int64 result; // rax
   char v6; // r11
-  __int64 v7; // r8
+  _IO_RESOURCE_DESCRIPTOR *v7; // r8
   unsigned int v8; // esi
   int *v9; // r15
   _CM_PARTIAL_RESOURCE_DESCRIPTOR *v10; // r9
-  char v11; // cl
+  unsigned __int8 Type; // cl
   int v12; // edx
   unsigned int v13; // eax
   _LARGE_INTEGER v14; // r8
@@ -59,14 +59,14 @@ __int64 __fastcall PciType1_GetResources(__int64 a1, _CM_PARTIAL_RESOURCE_DESCRI
   PciReadDeviceConfig(a1, (unsigned __int8 *)&v21[8], 0x20u, 0x14u);
   PciReadDeviceConfig(a1, (unsigned __int8 *)&v21[14], 0x38u, 4u);
   v6 = v21[1];
-  v7 = a1 + 488;
+  v7 = (_IO_RESOURCE_DESCRIPTOR *)(a1 + 488);
   v8 = 0;
   v9 = &v21[4];
   v10 = a2;
   do
   {
-    v11 = *(_BYTE *)(v7 + 1);
-    if ( v11 && (((v11 - 3) & 0xFB) != 0 || (v6 & 2) != 0) && (v11 != 1 || (v6 & 1) != 0) )
+    Type = v7->Type;
+    if ( Type && (((Type - 3) & 0xFB) != 0 || (v6 & 2) != 0) && (Type != 1 || (v6 & 1) != 0) )
     {
       if ( v8 )
       {
@@ -76,7 +76,7 @@ __int64 __fastcall PciType1_GetResources(__int64 a1, _CM_PARTIAL_RESOURCE_DESCRI
       {
         v12 = v21[5];
       }
-      result = PciResourceFromBar(*v9, v12, v7, (__int64)v10);
+      result = PciResourceFromBar(*v9, v12, v7, v10);
       v4 = result;
       if ( (int)result < 0 )
       {
@@ -89,7 +89,7 @@ __int64 __fastcall PciType1_GetResources(__int64 a1, _CM_PARTIAL_RESOURCE_DESCRI
     }
     ++v8;
     ++v10;
-    v7 += 32LL;
+    ++v7;
     ++v9;
   }
   while ( v8 < 2 );
@@ -155,7 +155,7 @@ LABEL_40:
   }
   if ( (v6 & 2) != 0 && (v21[14] & 1) != 0 )
   {
-    return (unsigned int)PciResourceFromRomBar(v21[14], a1 + 680, (__int64)&a2[6]);
+    return (unsigned int)PciResourceFromRomBar(v21[14], a1 + 680, a2 + 6);
   }
   return v4;
 }

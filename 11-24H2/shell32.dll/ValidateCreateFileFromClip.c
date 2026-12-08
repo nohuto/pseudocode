@@ -185,8 +185,8 @@ LABEL_28:
       if ( (unsigned int)((_DWORD)pidl - 2) >= 2 )
       {
 LABEL_43:
-        SafeRelease<IViewSettings>((__int64 *)&v24);
-        SafeRelease<IViewSettings>((__int64 *)&ppv);
+        SafeRelease<IViewSettings>((IUnknown *)&v24);
+        SafeRelease<IViewSettings>((IUnknown *)&ppv);
         v16 = v18;
         goto LABEL_44;
       }

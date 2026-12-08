@@ -30,9 +30,9 @@ __int64 __fastcall AutoPlayTile::CreateAndInitInProgress(
   int inited; // ebx
   __int64 v18; // rdx
   __int64 v19; // rcx
-  const unsigned __int16 *v20; // rsi
-  char *v21; // rdx
-  const unsigned __int16 *v22; // r8
+  unsigned __int16 *v20; // rsi
+  unsigned __int16 *v21; // rdx
+  unsigned __int16 *v22; // r8
   unsigned __int16 v23; // ax
   __int64 Descendent; // rax
   unsigned __int16 v25; // ax
@@ -47,12 +47,12 @@ __int64 __fastcall AutoPlayTile::CreateAndInitInProgress(
   v16 = (__int64)v13;
   if ( v13 )
   {
-    inited = _AllocString<CTCoAllocPolicy>(v15, v14, a4, (_QWORD *)v13 + 52);
+    inited = _AllocString<CTCoAllocPolicy>(v15, v14, a4, (HSTRING_HEADER *)((char *)v13 + 416));
     if ( inited < 0 )
     {
       goto LABEL_20;
     }
-    inited = _AllocString<CTCoAllocPolicy>(v19, v18, a5, (_QWORD *)(v16 + 424));
+    inited = _AllocString<CTCoAllocPolicy>(v19, v18, a5, (HSTRING_HEADER *)(v16 + 424));
     if ( inited < 0 )
     {
       goto LABEL_20;
@@ -77,10 +77,10 @@ __int64 __fastcall AutoPlayTile::CreateAndInitInProgress(
       goto LABEL_20;
     }
     v20 = a6;
-    v21 = (char *)a7;
+    v21 = a7;
     v22 = a6;
     *(_DWORD *)(v16 + 432) = a8;
-    inited = AutoPlayTile::InitUI((AutoPlayTile *)v16, v21, v22, 0LL);
+    inited = AutoPlayTile::InitUI((AutoPlayTile *)v16, (char *)v21, v22, 0LL);
     if ( inited < 0 )
     {
       goto LABEL_20;

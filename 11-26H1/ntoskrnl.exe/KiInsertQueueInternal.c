@@ -47,11 +47,11 @@
  *     KiSignalThread
  */
 
-char __fastcall KiInsertQueueInternal(__int64 a1, _QWORD *a2)
+char __fastcall KiInsertQueueInternal(__int64 a1, LIST_ENTRY *a2)
 {
   unsigned int v2; // r14d
   __int64 *v3; // r13
-  _QWORD *v4; // r15
+  LIST_ENTRY *v4; // r15
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r12
   _KTHREAD *CurrentThread; // rbx
@@ -62,7 +62,7 @@ char __fastcall KiInsertQueueInternal(__int64 a1, _QWORD *a2)
   __int64 **v13; // rax
   char v14; // r12
   __int64 v15; // rsi
-  _QWORD *v16; // rax
+  struct _LIST_ENTRY *v16; // rax
   int v17; // ecx
   __int64 v18; // rbx
   __int64 *v19; // r14
@@ -75,7 +75,7 @@ char __fastcall KiInsertQueueInternal(__int64 a1, _QWORD *a2)
 
   v2 = 0;
   v3 = (__int64 *)(a1 + 8);
-  *a2 = 0LL;
+  a2->Flink = 0LL;
   v4 = a2;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -90,7 +90,7 @@ char __fastcall KiInsertQueueInternal(__int64 a1, _QWORD *a2)
   CurrentPrcb = KeGetCurrentPrcb();
   v26 = (__int64)CurrentPrcb;
   CurrentThread = CurrentPrcb->CurrentThread;
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
     v9 = CurrentThread->WaitBlockFill6[68] == 2 && CurrentThread->NextProcessor == KeGetPcr()->Prcb.Number;
     EtwTraceEnqueueWork((__int64)CurrentPrcb->CurrentThread, (__int64)v4, v9);
@@ -120,15 +120,15 @@ char __fastcall KiInsertQueueInternal(__int64 a1, _QWORD *a2)
 LABEL_38:
     v17 = *(_DWORD *)(a1 + 4);
     *(_DWORD *)(a1 + 4) = v17 + 1;
-    v16 = *(_QWORD **)(a1 + 32);
-    if ( *v16 != a1 + 24 )
+    v16 = *(struct _LIST_ENTRY **)(a1 + 32);
+    if ( v16->Flink != (struct _LIST_ENTRY *)(a1 + 24) )
     {
 LABEL_39:
       __fastfail(3u);
     }
-    *v4 = a1 + 24;
-    v4[1] = v16;
-    *v16 = v4;
+    v4->Flink = (struct _LIST_ENTRY *)(a1 + 24);
+    v4->Blink = v16;
+    v16->Flink = v4;
     *(_QWORD *)(a1 + 32) = v4;
     if ( !v17 && (__int64 *)*v3 != v3 )
     {
@@ -147,7 +147,7 @@ LABEL_39:
           *v19 = v24;
           *(_QWORD *)(v24 + 8) = v19;
           *(_BYTE *)(v18 + 17) = 5;
-          LOBYTE(v16) = KiInsertQueueInternal(*(_QWORD *)(v18 + 24), v18);
+          LOBYTE(v16) = KiInsertQueueInternal(*(_QWORD *)(v18 + 24), (LIST_ENTRY *)v18);
         }
         else
         {
@@ -256,7 +256,7 @@ LABEL_37:
         goto LABEL_37;
       }
     }
-    *v4 = 0LL;
+    v4->Flink = 0LL;
   }
   _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
   return (char)v16;

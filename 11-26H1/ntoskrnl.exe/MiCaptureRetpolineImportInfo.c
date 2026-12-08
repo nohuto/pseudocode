@@ -60,9 +60,9 @@ __int64 __fastcall MiCaptureRetpolineImportInfo(__int64 a1, __int64 a2)
   if ( (int)result >= 0 )
   {
 LABEL_6:
-    MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v6);
+    MI_LOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v6);
     *(_QWORD *)(*(_QWORD *)(v6 + 88) + 16LL) = PoolMm;
-    MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v6);
+    MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v6);
     return 0LL;
   }
   return result;

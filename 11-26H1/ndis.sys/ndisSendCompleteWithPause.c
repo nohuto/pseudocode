@@ -43,5 +43,5 @@ void __fastcall ndisSendCompleteWithPause(__int64 a1, struct _NDIS_PACKET *a2, u
   {
     KeSetEvent((PRKEVENT)(a1 + 648), 0, 0);
   }
-  ndisMDereferenceOpenUnlocked(a1, 9u);
+  ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)a1, 9u);
 }

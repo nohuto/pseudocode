@@ -10,54 +10,54 @@
  *     KiBeginCounterAccumulation
  */
 
-void __fastcall KiEndDebugAccumulation(__int64 a1)
+void __fastcall KiEndDebugAccumulation(struct _KPRCB *a1)
 {
   LARGE_INTEGER PerformanceCounter; // rax
-  char v3; // cl
-  LARGE_INTEGER v4; // rdi
+  unsigned __int8 QpcToTscIncrementShift; // cl
+  unsigned __int64 QuadPart; // rdi
   LARGE_INTEGER v5; // rdx
-  unsigned __int64 v6; // rbp
-  __int64 v7; // r14
+  unsigned __int64 StartCyclesQpc; // rbp
+  unsigned __int64 v7; // r14
   __int64 v8; // rsi
-  __int64 v9; // rcx
-  __int64 v10; // rax
-  __int64 v11; // rcx
+  unsigned __int64 v9; // rcx
+  _KTHREAD *CurrentThread; // rax
+  _KTHREAD *v11; // rcx
   unsigned __int64 v12; // [rsp+20h] [rbp-28h]
 
-  if ( !*(_BYTE *)(a1 + 32) && *(_BYTE *)(a1 + 34652) && !PoAllProcIntrDisabled )
+  if ( !a1->NestingLevel && a1->CycleAccumulationInitialized && !PoAllProcIntrDisabled )
   {
-    *(_BYTE *)(a1 + 32) = 1;
+    a1->NestingLevel = 1;
     PerformanceCounter = KeQueryPerformanceCounter(0LL);
-    v3 = *(_BYTE *)(a1 + 172);
-    v4 = PerformanceCounter;
+    QpcToTscIncrementShift = a1->QpcToTscIncrementShift;
+    QuadPart = PerformanceCounter.QuadPart;
     v5 = PerformanceCounter;
-    if ( v3 )
+    if ( QpcToTscIncrementShift )
     {
-      v5.QuadPart = PerformanceCounter.QuadPart << v3;
+      v5.QuadPart = PerformanceCounter.QuadPart << QpcToTscIncrementShift;
     }
-    v6 = *(_QWORD *)(a1 + 34680);
-    v7 = ((unsigned __int64)v5.QuadPart * (unsigned __int128)*(unsigned __int64 *)(a1 + 176)) >> 64;
-    v8 = v7 - *(_QWORD *)(a1 + 34560);
+    StartCyclesQpc = a1->StartCyclesQpc;
+    v7 = ((unsigned __int64)v5.QuadPart * (unsigned __int128)a1->QpcToTscIncrement) >> 64;
+    v8 = v7 - a1->StartCycles;
     if ( KiTickAccumulationFromAccountingPeriods )
     {
       LODWORD(v12) = 3;
-      KiAccumulateTicksFromCycles(a1, 0LL, v6, PerformanceCounter.LowPart, v12);
+      KiAccumulateTicksFromCycles((__int64)a1, 0LL, StartCyclesQpc, PerformanceCounter.LowPart, v12);
     }
-    v9 = v8 + *(_QWORD *)(a1 + 34808);
-    *(_QWORD *)(a1 + 34688) = v4.QuadPart + *(_QWORD *)(a1 + 34688) - v6;
-    v10 = *(_QWORD *)(a1 + 8);
-    *(_QWORD *)(a1 + 34808) = v9;
-    if ( (*(_BYTE *)(v10 + 2) & 0x20) != 0 )
+    v9 = v8 + a1->CycleTime;
+    a1->CycleTimeQpc = QuadPart + a1->CycleTimeQpc - StartCyclesQpc;
+    CurrentThread = a1->CurrentThread;
+    a1->CycleTime = v9;
+    if ( (CurrentThread->Header.Size & 0x20) != 0 )
     {
-      KiAccumulateProcessorCycleStats(a1, v8);
+      KiAccumulateProcessorCycleStats((__int64)a1, v8);
     }
-    *(LARGE_INTEGER *)(a1 + 34680) = v4;
-    *(_QWORD *)(a1 + 34560) = v7;
-    v11 = *(_QWORD *)(a1 + 8);
-    if ( (*(_BYTE *)(v11 + 2) & 2) != 0 )
+    a1->StartCyclesQpc = QuadPart;
+    a1->StartCycles = v7;
+    v11 = a1->CurrentThread;
+    if ( (v11->Header.Size & 2) != 0 )
     {
-      KiBeginCounterAccumulation(v11, 0);
+      KiBeginCounterAccumulation((__int64)v11, 0);
     }
-    *(_BYTE *)(a1 + 32) = 0;
+    a1->NestingLevel = 0;
   }
 }

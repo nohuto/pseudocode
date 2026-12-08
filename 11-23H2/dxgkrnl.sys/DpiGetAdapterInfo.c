@@ -13,9 +13,9 @@
  *     memset
  */
 
-__int64 __fastcall DpiGetAdapterInfo(__int64 a1, __int64 a2, _QWORD *a3, _OWORD *a4)
+__int64 __fastcall DpiGetAdapterInfo(PDEVICE_OBJECT a1, __int64 a2, _QWORD *a3, _OWORD *a4)
 {
-  __int64 v8; // r14
+  unsigned __int16 *DeviceExtension; // r14
   char v9; // r13
   __int64 v10; // rbx
   size_t v11; // r8
@@ -55,73 +55,73 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, __int64 a2, _QWORD *a3, _OWORD 
 
   v39 = 0LL;
   memset(QueryTable, 0, sizeof(QueryTable));
-  v8 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (unsigned __int16 *)a1->DeviceExtension;
   v9 = 1;
-  v10 = *(_QWORD *)(v8 + 40);
+  v10 = *((_QWORD *)DeviceExtension + 5);
   if ( a3 )
   {
     memset(a3, 0, 0x508uLL);
     v11 = 78LL;
-    *a3 = *(_QWORD *)(v8 + 48);
+    *a3 = *((_QWORD *)DeviceExtension + 6);
     v12 = 1;
-    if ( *(_DWORD *)(v8 + 504) )
+    if ( *((_DWORD *)DeviceExtension + 126) )
     {
-      v12 = *(_DWORD *)(v8 + 504);
+      v12 = *((_DWORD *)DeviceExtension + 126);
     }
     *((_DWORD *)a3 + 2) = v12;
-    *(_OWORD *)((char *)a3 + 12) = *(_OWORD *)(v8 + 2656);
-    *(_OWORD *)((char *)a3 + 28) = *(_OWORD *)(v8 + 4800);
-    if ( *(_WORD *)(v8 + 4768) < 0x4Eu )
+    *(_OWORD *)((char *)a3 + 12) = *((_OWORD *)DeviceExtension + 166);
+    *(_OWORD *)((char *)a3 + 28) = *((_OWORD *)DeviceExtension + 300);
+    if ( DeviceExtension[2384] < 0x4Eu )
     {
-      v11 = *(unsigned __int16 *)(v8 + 4768);
+      v11 = DeviceExtension[2384];
     }
-    memmove((char *)a3 + 44, *(const void **)(v8 + 4776), v11);
-    *(_QWORD *)((char *)a3 + 124) = *(_QWORD *)(v8 + 2672);
-    *((_DWORD *)a3 + 33) = *(_DWORD *)(v8 + 1124);
-    *((_DWORD *)a3 + 34) = *(_DWORD *)(v8 + 1128);
-    *((_DWORD *)a3 + 35) = *(_DWORD *)(v8 + 1132);
-    *((_DWORD *)a3 + 36) = *(_DWORD *)(v8 + 1136);
-    *((_DWORD *)a3 + 37) = *(_DWORD *)(v8 + 1140);
-    *((_DWORD *)a3 + 38) = *(_DWORD *)(v8 + 1120);
-    v13 = *((_DWORD *)a3 + 39) & 0xFFFFFFFE | (*(_BYTE *)(v8 + 1152) != 0);
+    memmove((char *)a3 + 44, *((const void **)DeviceExtension + 597), v11);
+    *(_QWORD *)((char *)a3 + 124) = *((_QWORD *)DeviceExtension + 334);
+    *((_DWORD *)a3 + 33) = *((_DWORD *)DeviceExtension + 281);
+    *((_DWORD *)a3 + 34) = *((_DWORD *)DeviceExtension + 282);
+    *((_DWORD *)a3 + 35) = *((_DWORD *)DeviceExtension + 283);
+    *((_DWORD *)a3 + 36) = *((_DWORD *)DeviceExtension + 284);
+    *((_DWORD *)a3 + 37) = *((_DWORD *)DeviceExtension + 285);
+    *((_DWORD *)a3 + 38) = *((_DWORD *)DeviceExtension + 280);
+    v13 = *((_DWORD *)a3 + 39) & 0xFFFFFFFE | (*((_BYTE *)DeviceExtension + 1152) != 0);
     *((_DWORD *)a3 + 39) = v13;
-    v14 = v13 & 0xFFFFFFFD | (*(_BYTE *)(v8 + 1153) != 0 ? 2 : 0);
+    v14 = v13 & 0xFFFFFFFD | (*((_BYTE *)DeviceExtension + 1153) != 0 ? 2 : 0);
     *((_DWORD *)a3 + 39) = v14;
-    v15 = v14 & 0xFFFFFFFB | (*(_BYTE *)(v8 + 480) != 0 ? 4 : 0);
+    v15 = v14 & 0xFFFFFFFB | (*((_BYTE *)DeviceExtension + 480) != 0 ? 4 : 0);
     *((_DWORD *)a3 + 39) = v15;
-    v16 = v15 & 0xFFFFFFF7 | (*(_BYTE *)(v8 + 2692) != 0 ? 8 : 0);
+    v16 = v15 & 0xFFFFFFF7 | (*((_BYTE *)DeviceExtension + 2692) != 0 ? 8 : 0);
     *((_DWORD *)a3 + 39) = v16;
-    v17 = v16 & 0xFFFFFFEF | (*(_BYTE *)(v8 + 2693) != 0 ? 0x10 : 0);
+    v17 = v16 & 0xFFFFFFEF | (*((_BYTE *)DeviceExtension + 2693) != 0 ? 0x10 : 0);
     *((_DWORD *)a3 + 39) = v17;
-    v18 = v17 & 0xFFFFFFDF | (*(_BYTE *)(v8 + 1154) != 0 ? 0x20 : 0);
+    v18 = v17 & 0xFFFFFFDF | (*((_BYTE *)DeviceExtension + 1154) != 0 ? 0x20 : 0);
     *((_DWORD *)a3 + 39) = v18;
-    v19 = v18 & 0xFFFFBFFF | (*(_BYTE *)(v8 + 481) != 0 ? 0x4000 : 0);
+    v19 = v18 & 0xFFFFBFFF | (*((_BYTE *)DeviceExtension + 481) != 0 ? 0x4000 : 0);
     *((_DWORD *)a3 + 39) = v19;
-    v20 = v19 & 0xFFFFEFFF | (*(_DWORD *)(v8 + 3500) != -1 ? 0x1000 : 0);
+    v20 = v19 & 0xFFFFEFFF | (*((_DWORD *)DeviceExtension + 875) != -1 ? 0x1000 : 0);
     *((_DWORD *)a3 + 39) = v20;
-    v21 = v20 & 0xFFFFFFBF | (*(_DWORD *)(v8 + 3240) != -1 ? 0x40 : 0);
+    v21 = v20 & 0xFFFFFFBF | (*((_DWORD *)DeviceExtension + 810) != -1 ? 0x40 : 0);
     *((_DWORD *)a3 + 39) = v21;
-    v22 = v21 & 0xFFFFFF7F | (*(_BYTE *)(v8 + 2740) != 0 ? 0x80 : 0);
+    v22 = v21 & 0xFFFFFF7F | (*((_BYTE *)DeviceExtension + 2740) != 0 ? 0x80 : 0);
     *((_DWORD *)a3 + 39) = v22;
-    v23 = v22 & 0xFFFFFEFF | (*(_BYTE *)(v8 + 1159) != 0 ? 0x100 : 0);
+    v23 = v22 & 0xFFFFFEFF | (*((_BYTE *)DeviceExtension + 1159) != 0 ? 0x100 : 0);
     *((_DWORD *)a3 + 39) = v23;
-    v24 = v23 & 0xFFFFFDFF | (*(_BYTE *)(v8 + 2695) != 0 ? 0x200 : 0);
+    v24 = v23 & 0xFFFFFDFF | (*((_BYTE *)DeviceExtension + 2695) != 0 ? 0x200 : 0);
     *((_DWORD *)a3 + 39) = v24;
-    v25 = v24 & 0xFFFFDFFF | (*(_BYTE *)(v8 + 2694) != 0 ? 0x2000 : 0);
+    v25 = v24 & 0xFFFFDFFF | (*((_BYTE *)DeviceExtension + 2694) != 0 ? 0x2000 : 0);
     *((_DWORD *)a3 + 39) = v25;
-    v26 = v25 & 0xFFFFFBFF | (*(_BYTE *)(v8 + 2699) != 0 ? 0x400 : 0);
+    v26 = v25 & 0xFFFFFBFF | (*((_BYTE *)DeviceExtension + 2699) != 0 ? 0x400 : 0);
     *((_DWORD *)a3 + 39) = v26;
-    v27 = v26 & 0xFFFFF7FF | (*(_BYTE *)(v8 + 2700) != 0 ? 0x800 : 0);
+    v27 = v26 & 0xFFFFF7FF | (*((_BYTE *)DeviceExtension + 2700) != 0 ? 0x800 : 0);
     *((_DWORD *)a3 + 39) = v27;
-    v28 = v27 & 0xFFFF7FFF | (*(_BYTE *)(v8 + 2741) != 0 ? 0x8000 : 0);
+    v28 = v27 & 0xFFFF7FFF | (*((_BYTE *)DeviceExtension + 2741) != 0 ? 0x8000 : 0);
     *((_DWORD *)a3 + 39) = v28;
-    v29 = v28 & 0xFFFEFFFF | (*(_BYTE *)(v8 + 2742) != 0 ? 0x10000 : 0);
+    v29 = v28 & 0xFFFEFFFF | (*((_BYTE *)DeviceExtension + 2742) != 0 ? 0x10000 : 0);
     *((_DWORD *)a3 + 39) = v29;
-    v30 = v29 ^ (v29 ^ (*(_DWORD *)(v8 + 1300) << 13)) & 0x20000;
+    v30 = v29 ^ (v29 ^ (*((_DWORD *)DeviceExtension + 325) << 13)) & 0x20000;
     *((_DWORD *)a3 + 39) = v30;
-    v31 = v30 & 0xFFFBFFFF | (*(_BYTE *)(v8 + 1160) != 0 ? 0x40000 : 0);
+    v31 = v30 & 0xFFFBFFFF | (*((_BYTE *)DeviceExtension + 1160) != 0 ? 0x40000 : 0);
     *((_DWORD *)a3 + 39) = v31;
-    *((_DWORD *)a3 + 39) = v31 & 0xFFF7FFFF | (*(_BYTE *)(v8 + 2698) != 0 ? 0x80000 : 0);
+    *((_DWORD *)a3 + 39) = v31 & 0xFFF7FFFF | (*((_BYTE *)DeviceExtension + 2698) != 0 ? 0x80000 : 0);
     if ( !*(_QWORD *)(v10 + 184) || (v32 = 1, !*(_QWORD *)(v10 + 192)) )
     {
       v32 = 0;
@@ -242,10 +242,10 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, __int64 a2, _QWORD *a3, _OWORD 
       a3[92] = *(_QWORD *)(v10 + 968);
       a3[93] = *(_QWORD *)(v10 + 976);
       a3[94] = *(_QWORD *)(v10 + 984);
-      a3[95] = v8 + 4896;
-      a3[97] = v8 + 5024;
-      a3[96] = v8 + 5160;
-      a3[98] = v8 + 5216;
+      a3[95] = DeviceExtension + 2448;
+      a3[97] = DeviceExtension + 2512;
+      a3[96] = DeviceExtension + 2580;
+      a3[98] = DeviceExtension + 2608;
     }
     if ( *(_DWORD *)(v10 + 28) >= 0x6002u )
     {
@@ -341,14 +341,14 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, __int64 a2, _QWORD *a3, _OWORD 
     }
     if ( *(_DWORD *)(v10 + 28) >= 0xC002u )
     {
-      a3[144] = v8 + 5472;
+      a3[144] = DeviceExtension + 2736;
     }
     if ( *(_DWORD *)(v10 + 28) >= 0xC004u )
     {
-      a3[146] = v8 + 5528;
+      a3[146] = DeviceExtension + 2764;
       if ( *(_DWORD *)(v10 + 28) >= 0xC004u )
       {
-        a3[145] = v8 + 5600;
+        a3[145] = DeviceExtension + 2800;
       }
     }
     if ( *(_DWORD *)(v10 + 28) >= 0xE003u )
@@ -380,7 +380,7 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, __int64 a2, _QWORD *a3, _OWORD 
   }
   v33 = 0;
   *(_BYTE *)a2 = 0;
-  if ( *(_BYTE *)(v8 + 2693) )
+  if ( *((_BYTE *)DeviceExtension + 2693) )
   {
     *(_DWORD *)(a2 + 8) = 7471218;
     *(_QWORD *)(a2 + 16) = L"d3d10warp.dll";
@@ -391,31 +391,31 @@ __int64 __fastcall DpiGetAdapterInfo(__int64 a1, __int64 a2, _QWORD *a3, _OWORD 
     *(_DWORD *)(a2 + 184) = 1966110;
     *(_DWORD *)(a2 + 200) = 1966110;
 LABEL_122:
-    *(_QWORD *)(a2 + 168) = *(_QWORD *)(v8 + 4832);
-    *(_QWORD *)(a2 + 176) = v8 + 2744;
-    *(_DWORD *)(a2 + 104) = *(_DWORD *)(v8 + 2684);
-    *(_DWORD *)(a2 + 108) = *(_DWORD *)(v8 + 3496);
-    *(_DWORD *)(a2 + 112) = *(_DWORD *)(v8 + 2680) - *(_DWORD *)(v8 + 3496);
-    *(_QWORD *)(a2 + 248) = *(_QWORD *)(v8 + 4840);
-    *(_QWORD *)(a2 + 256) = *(_QWORD *)(v8 + 4848);
-    *(_DWORD *)(a2 + 264) = *(_DWORD *)(v8 + 4856);
-    *(_DWORD *)(a2 + 304) = *(unsigned __int16 *)(v8 + 4682);
-    *a4 = *(_OWORD *)(v8 + 1000);
-    a4[1] = *(_OWORD *)(v8 + 1016);
-    a4[2] = *(_OWORD *)(v8 + 1032);
-    a4[3] = *(_OWORD *)(v8 + 1048);
-    a4[4] = *(_OWORD *)(v8 + 1064);
-    a4[5] = *(_OWORD *)(v8 + 1080);
-    a4[6] = *(_OWORD *)(v8 + 1096);
+    *(_QWORD *)(a2 + 168) = *((_QWORD *)DeviceExtension + 604);
+    *(_QWORD *)(a2 + 176) = DeviceExtension + 1372;
+    *(_DWORD *)(a2 + 104) = *((_DWORD *)DeviceExtension + 671);
+    *(_DWORD *)(a2 + 108) = *((_DWORD *)DeviceExtension + 874);
+    *(_DWORD *)(a2 + 112) = *((_DWORD *)DeviceExtension + 670) - *((_DWORD *)DeviceExtension + 874);
+    *(_QWORD *)(a2 + 248) = *((_QWORD *)DeviceExtension + 605);
+    *(_QWORD *)(a2 + 256) = *((_QWORD *)DeviceExtension + 606);
+    *(_DWORD *)(a2 + 264) = *((_DWORD *)DeviceExtension + 1214);
+    *(_DWORD *)(a2 + 304) = DeviceExtension[2341];
+    *a4 = *(_OWORD *)(DeviceExtension + 500);
+    a4[1] = *(_OWORD *)(DeviceExtension + 508);
+    a4[2] = *(_OWORD *)(DeviceExtension + 516);
+    a4[3] = *(_OWORD *)(DeviceExtension + 524);
+    a4[4] = *(_OWORD *)(DeviceExtension + 532);
+    a4[5] = *(_OWORD *)(DeviceExtension + 540);
+    a4[6] = *(_OWORD *)(DeviceExtension + 548);
     return v33;
   }
-  if ( *(_BYTE *)(*(_QWORD *)(v8 + 40) + 133LL) || *(_BYTE *)(v8 + 481) )
+  if ( *(_BYTE *)(*((_QWORD *)DeviceExtension + 5) + 133LL) || *((_BYTE *)DeviceExtension + 481) )
   {
     goto LABEL_122;
   }
   *(_BYTE *)a2 = 1;
   DestinationString = 0LL;
-  v34 = DpiOpenPnpRegistryKey(a1, 2, 0x20019u, &v39);
+  v34 = DpiOpenPnpRegistryKey((__int64)a1, 2, 0x20019u, &v39);
   v33 = v34;
   if ( v34 >= 0 )
   {
@@ -519,8 +519,8 @@ LABEL_94:
     if ( *(_WORD *)(a2 + 120) && **(_WORD **)(a2 + 128) == 35 )
     {
       Handle = 0LL;
-      DxgkFreeUnicodeString(a2 + 120);
-      DxgkFreeUnicodeString(a2 + 144);
+      DxgkFreeUnicodeString((struct _UNICODE_STRING *)(a2 + 120));
+      DxgkFreeUnicodeString((struct _UNICODE_STRING *)(a2 + 144));
       RtlInitUnicodeString(&v43, L"OpenGL");
       ObjectAttributes.RootDirectory = v39;
       ObjectAttributes.Length = 48;
@@ -582,7 +582,7 @@ LABEL_94:
       }
       else
       {
-        v36 = *(const WCHAR **)(v8 + 536);
+        v36 = (const WCHAR *)*((_QWORD *)DeviceExtension + 67);
         v37 = 0;
       }
       if ( RtlQueryRegistryValuesEx(v37, v36, QueryTable, 0LL, 0LL) < 0 )

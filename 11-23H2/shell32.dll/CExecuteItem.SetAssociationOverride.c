@@ -19,7 +19,9 @@ __int64 __fastcall CExecuteItem::SetAssociationOverride(CExecuteItem *this, __in
   CLSID clsid; // [rsp+40h] [rbp-28h] BYREF
 
   v9 = 0LL;
-  v5 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v9, &v10);
+  v5 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                     (__int64)&v9,
+                     (struct _GUID *)&v10);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v5);
   clsid = CLSID_QueryAssociations;
   v6 = AssocCreate(&clsid, &GUID_c46ca590_3c3f_11d2_bee6_0000f805ca57, (void **)v5);

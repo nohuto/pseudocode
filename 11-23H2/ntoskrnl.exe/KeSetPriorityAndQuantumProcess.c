@@ -36,37 +36,36 @@ __int64 __fastcall KeSetPriorityAndQuantumProcess(__int64 a1, int a2, char a3, i
   char v21; // si
   char v22; // al
   volatile signed __int32 *p_Lock; // rcx
-  __int64 v24; // r8
   _DWORD *SchedulerAssist; // r9
-  __int64 v26; // rax
-  _KTHREAD *v27; // rbx
-  char v28; // si
-  int v29; // ecx
-  int v30; // edi
-  char v31; // al
-  int v32; // esi
-  int v33; // eax
-  volatile signed __int32 *v34; // rcx
-  int v35; // [rsp+30h] [rbp-50h]
+  __int64 v25; // rax
+  _KTHREAD *v26; // rbx
+  char v27; // si
+  int v28; // ecx
+  int v29; // edi
+  char v30; // al
+  int v31; // esi
+  int v32; // eax
+  volatile signed __int32 *v33; // rcx
+  int v34; // [rsp+30h] [rbp-50h]
   int Priority; // [rsp+34h] [rbp-4Ch]
-  int v37; // [rsp+38h] [rbp-48h]
-  int v38; // [rsp+3Ch] [rbp-44h]
-  int v39; // [rsp+40h] [rbp-40h]
-  __int64 v40; // [rsp+48h] [rbp-38h] BYREF
-  int v41; // [rsp+50h] [rbp-30h] BYREF
-  int v42; // [rsp+54h] [rbp-2Ch] BYREF
+  int v36; // [rsp+38h] [rbp-48h]
+  int v37; // [rsp+3Ch] [rbp-44h]
+  int v38; // [rsp+40h] [rbp-40h]
+  __int64 v39; // [rsp+48h] [rbp-38h] BYREF
+  int v40; // [rsp+50h] [rbp-30h] BYREF
+  int v41; // [rsp+54h] [rbp-2Ch] BYREF
   struct _KPRCB *CurrentPrcb; // [rsp+58h] [rbp-28h]
   _KTHREAD *CurrentThread; // [rsp+60h] [rbp-20h]
-  _QWORD *v45; // [rsp+68h] [rbp-18h]
+  __int64 v44; // [rsp+68h] [rbp-18h]
   PEX_SPIN_LOCK SpinLock; // [rsp+70h] [rbp-10h]
-  __int64 v47; // [rsp+78h] [rbp-8h]
-  int v48; // [rsp+C0h] [rbp+40h] BYREF
-  char v49; // [rsp+C8h] [rbp+48h]
-  int v50; // [rsp+D8h] [rbp+58h]
+  __int64 v46; // [rsp+78h] [rbp-8h]
+  int v47; // [rsp+C0h] [rbp+40h] BYREF
+  char v48; // [rsp+C8h] [rbp+48h]
+  int v49; // [rsp+D8h] [rbp+58h]
 
-  v50 = a4;
+  v49 = a4;
   result = (unsigned int)*(char *)(a1 + 640);
-  v48 = 0;
+  v47 = 0;
   if ( (_DWORD)result == a2 && (a4 == a5 || a2 >= 16) )
   {
     if ( a3 )
@@ -77,30 +76,30 @@ __int64 __fastcall KeSetPriorityAndQuantumProcess(__int64 a1, int a2, char a3, i
   }
   else if ( (_UNKNOWN *)a1 != &KiInitialProcess )
   {
-    v35 = 0;
+    v34 = 0;
     v9 = 1;
     Priority = 0;
     if ( a2 )
     {
       v9 = a2;
     }
-    v49 = 0;
-    v40 = 0LL;
-    v39 = WORD2(PerfGlobalGroupMask[0]) & 0x2000;
+    v48 = 0;
+    v39 = 0LL;
+    v38 = WORD2(PerfGlobalGroupMask[0]) & 0x2000;
     v10 = 0;
     v11 = 0;
     CurrentIrql = KeGetCurrentIrql();
-    v47 = CurrentIrql;
+    v46 = CurrentIrql;
     __writecr8(2uLL);
     if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)CurrentIrql <= 0xFu )
     {
       SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
-      LODWORD(v26) = 4;
+      LODWORD(v25) = 4;
       if ( (_BYTE)CurrentIrql != 2 )
       {
-        v26 = (-1LL << ((unsigned __int8)CurrentIrql + 1)) & 4;
+        v25 = (-1LL << ((unsigned __int8)CurrentIrql + 1)) & 4;
       }
-      SchedulerAssist[5] |= v26;
+      SchedulerAssist[5] |= v25;
     }
     CurrentPrcb = KeGetCurrentPrcb();
     CurrentThread = CurrentPrcb->CurrentThread;
@@ -111,12 +110,12 @@ __int64 __fastcall KeSetPriorityAndQuantumProcess(__int64 a1, int a2, char a3, i
       *(_BYTE *)(a1 + 641) = a3;
     }
     v13 = *(char *)(a1 + 640);
-    v37 = v13;
-    v38 = v9 - v13;
+    v36 = v13;
+    v37 = v9 - v13;
     *(_BYTE *)(a1 + 640) = v9;
     KeFlushProcessWriteBuffers(1);
     v14 = *(_QWORD **)(a1 + 48);
-    v45 = (_QWORD *)(a1 + 48);
+    v44 = a1 + 48;
     if ( v14 != (_QWORD *)(a1 + 48) )
     {
       if ( v9 < 16 )
@@ -130,12 +129,12 @@ __int64 __fastcall KeSetPriorityAndQuantumProcess(__int64 a1, int a2, char a3, i
             v16->SchedulerApc.SpareByte1 = a3;
           }
           v17 = v16 == CurrentThread;
-          v42 = 0;
+          v41 = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)&v16->ThreadLock, 0LL) )
           {
             do
             {
-              KeYieldProcessorEx(&v42);
+              KeYieldProcessorEx(&v41);
             }
             while ( v16->ThreadLock );
           }
@@ -147,13 +146,13 @@ __int64 __fastcall KeSetPriorityAndQuantumProcess(__int64 a1, int a2, char a3, i
           v16->ThreadLock = 0LL;
 LABEL_36:
           v14 = (_QWORD *)*v14;
-          if ( v14 == v45 )
+          if ( v14 == (_QWORD *)v44 )
           {
             goto LABEL_37;
           }
         }
-        v19 = BasePriority + v38;
-        if ( BasePriority + v38 >= 16 )
+        v19 = BasePriority + v37;
+        if ( BasePriority + v37 >= 16 )
         {
           v19 = 15;
         }
@@ -162,10 +161,10 @@ LABEL_36:
           v19 = 1;
         }
         Saturation = v16->Saturation;
-        v48 = v19;
+        v47 = v19;
         if ( Saturation )
         {
-          if ( v37 < 16 )
+          if ( v36 < 16 )
           {
             v21 = 0;
             goto LABEL_33;
@@ -178,157 +177,156 @@ LABEL_36:
           {
             v19 = 1;
           }
-          v48 = v19;
+          v47 = v19;
         }
-        KiSetQuantumTargetThread((__int64)(v14 - 95), (__int64)CurrentPrcb, v17);
+        KiSetQuantumTargetThread((PKTHREAD)(v14 - 95), CurrentPrcb, v17);
         if ( !v15 || (v21 = 0, v19 != BasePriority) )
         {
-          v35 = KiSetBasePriorityAndClearDecrement((__int64)(v14 - 95), &v48, v50);
+          v34 = KiSetBasePriorityAndClearDecrement((PKTHREAD)(v14 - 95), &v47, v49);
           v21 = 1;
         }
         v22 = 0;
         if ( v15 )
         {
-          v22 = KiApplyForegroundBoostThread((__int64)(v14 - 95), &v40);
+          v22 = KiApplyForegroundBoostThread((__int64)(v14 - 95), &v39);
         }
         if ( v21 )
         {
           if ( !v22 )
           {
             Priority = v16->Priority;
-            if ( KiSetPriorityThread((__int64)(v14 - 95), (unsigned __int64)&v40, v35) )
+            if ( KiSetPriorityThread((__int64)(v14 - 95), (unsigned __int64)&v39, v34) )
             {
-              v35 = v16->Priority;
-              v49 = 1;
+              v34 = v16->Priority;
+              v48 = 1;
             }
           }
           p_Lock = &v16->Queue->Lock;
           if ( p_Lock && (*(_BYTE *)p_Lock & 0x7F) == 0x15 )
           {
-            KiPriQueueThreadPriorityChanged(p_Lock, (__int64)(v14 - 95));
-            v19 = v48;
+            KiPriQueueThreadPriorityChanged(p_Lock, (PKTHREAD)(v14 - 95));
+            v19 = v47;
             goto LABEL_34;
           }
-          v19 = v48;
+          v19 = v47;
         }
 LABEL_33:
         v16->ThreadLock = 0LL;
 LABEL_34:
-        if ( v39 )
+        if ( v38 )
         {
-          if ( v49 )
+          if ( v48 )
           {
-            v49 = 0;
-            EtwTracePriority((__int64)(v14 - 95), 0x530u, Priority, v35, 0LL);
+            v48 = 0;
+            EtwTracePriority((__int64)(v14 - 95), 0x530u, Priority, v34, 0LL);
           }
           if ( v21 )
           {
             if ( BasePriority != v19 )
             {
-              EtwTracePriority((__int64)(v14 - 95), 0x531u, BasePriority, v19, &v48);
+              EtwTracePriority((__int64)(v14 - 95), 0x531u, BasePriority, v19, &v47);
             }
           }
         }
-        v13 = v37;
+        v13 = v36;
         goto LABEL_36;
       }
       do
       {
-        v27 = (_KTHREAD *)(v14 - 95);
+        v26 = (_KTHREAD *)(v14 - 95);
         if ( a3 )
         {
-          v27->SchedulerApc.SpareByte1 = a3;
+          v26->SchedulerApc.SpareByte1 = a3;
         }
-        v28 = v27 == CurrentThread;
-        v41 = 0;
-        while ( _interlockedbittestandset64((volatile signed __int32 *)&v27->ThreadLock, 0LL) )
+        v27 = v26 == CurrentThread;
+        v40 = 0;
+        while ( _interlockedbittestandset64((volatile signed __int32 *)&v26->ThreadLock, 0LL) )
         {
           do
           {
-            KeYieldProcessorEx(&v41);
+            KeYieldProcessorEx(&v40);
           }
-          while ( v27->ThreadLock );
+          while ( v26->ThreadLock );
         }
-        v29 = v27->BasePriority;
-        v30 = v29 + v38;
-        if ( v29 + v38 >= 16 )
+        v28 = v26->BasePriority;
+        v29 = v28 + v37;
+        if ( v28 + v37 >= 16 )
         {
-          if ( v30 > 31 )
+          if ( v29 > 31 )
           {
-            v30 = 31;
+            v29 = 31;
           }
-          v48 = v30;
+          v47 = v29;
         }
         else
         {
-          v30 = 16;
-          v48 = 16;
+          v29 = 16;
+          v47 = 16;
         }
-        v31 = v27->Saturation;
-        if ( v31 )
+        v30 = v26->Saturation;
+        if ( v30 )
         {
-          if ( v37 >= 16 )
+          if ( v36 >= 16 )
           {
-            v32 = Priority;
+            v31 = Priority;
 LABEL_82:
-            v27->ThreadLock = 0LL;
+            v26->ThreadLock = 0LL;
             goto LABEL_83;
           }
-          if ( v31 <= 0 )
+          if ( v30 <= 0 )
           {
-            v48 = 16;
+            v47 = 16;
           }
           else
           {
-            v48 = 31;
+            v47 = 31;
           }
         }
-        v10 = v29;
-        KiSetQuantumTargetThread((__int64)(v14 - 95), (__int64)CurrentPrcb, v28);
-        v33 = KiSetBasePriorityAndClearDecrement((__int64)(v14 - 95), &v48, 0);
-        v32 = v27->Priority;
-        Priority = v32;
-        v35 = v33;
+        v10 = v28;
+        KiSetQuantumTargetThread((PKTHREAD)(v14 - 95), CurrentPrcb, v27);
+        v32 = KiSetBasePriorityAndClearDecrement((PKTHREAD)(v14 - 95), &v47, 0);
+        v31 = v26->Priority;
+        Priority = v31;
+        v34 = v32;
         v11 = 1;
-        if ( KiSetPriorityThread((__int64)(v14 - 95), (unsigned __int64)&v40, v33) )
+        if ( KiSetPriorityThread((__int64)(v14 - 95), (unsigned __int64)&v39, v32) )
         {
-          v35 = v27->Priority;
-          v49 = 1;
+          v34 = v26->Priority;
+          v48 = 1;
         }
-        v34 = &v27->Queue->Lock;
-        if ( !v34 || (*(_BYTE *)v34 & 0x7F) != 0x15 )
+        v33 = &v26->Queue->Lock;
+        if ( !v33 || (*(_BYTE *)v33 & 0x7F) != 0x15 )
         {
-          v30 = v48;
+          v29 = v47;
           goto LABEL_82;
         }
-        KiPriQueueThreadPriorityChanged(v34, (__int64)(v14 - 95));
-        v30 = v48;
+        KiPriQueueThreadPriorityChanged(v33, (PKTHREAD)(v14 - 95));
+        v29 = v47;
 LABEL_83:
-        if ( v39 )
+        if ( v38 )
         {
-          if ( v49 )
+          if ( v48 )
           {
-            v49 = 0;
-            EtwTracePriority((__int64)(v14 - 95), 0x530u, v32, v35, 0LL);
+            v48 = 0;
+            EtwTracePriority((__int64)(v14 - 95), 0x530u, v31, v34, 0LL);
           }
           if ( v11 )
           {
             v11 = 0;
-            if ( v10 != v30 )
+            if ( v10 != v29 )
             {
-              EtwTracePriority((__int64)(v14 - 95), 0x531u, v10, v30, &v48);
+              EtwTracePriority((__int64)(v14 - 95), 0x531u, v10, v29, &v47);
             }
           }
         }
         v14 = (_QWORD *)*v14;
       }
-      while ( v14 != v45 );
+      while ( v14 != (_QWORD *)v44 );
     }
 LABEL_37:
     ExReleaseSpinLockExclusiveFromDpcLevel(SpinLock);
-    LOBYTE(v24) = v47;
-    KiProcessDeferredReadyList(CurrentPrcb, &v40, v24);
-    return (unsigned int)v37;
+    KiProcessDeferredReadyList((__int64)CurrentPrcb, &v39, v46);
+    return (unsigned int)v36;
   }
   return result;
 }

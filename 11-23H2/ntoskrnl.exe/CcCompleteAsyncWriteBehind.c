@@ -21,7 +21,7 @@ char __fastcall CcCompleteAsyncWriteBehind(PSLIST_ENTRY ListEntry, char a2)
   unsigned __int8 v7; // al
   unsigned __int8 v8; // r14
   unsigned __int8 *v9; // rsi
-  _QWORD *v10; // rax
+  PSLIST_ENTRY *v10; // rax
   __int64 v11; // rcx
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
@@ -30,7 +30,7 @@ char __fastcall CcCompleteAsyncWriteBehind(PSLIST_ENTRY ListEntry, char a2)
   int v16; // eax
   bool v17; // zf
   unsigned int v18; // eax
-  _QWORD *v19; // rax
+  PSLIST_ENTRY *v19; // rax
   __int64 v20; // rdx
   unsigned __int64 v21; // rbx
   unsigned __int8 v22; // al
@@ -68,7 +68,7 @@ char __fastcall CcCompleteAsyncWriteBehind(PSLIST_ENTRY ListEntry, char a2)
     {
       LODWORD(ListEntry[8].Next) = 7;
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)&v6[52], &LockHandle);
-      v10 = (_QWORD *)(v3 + 312);
+      v10 = (PSLIST_ENTRY *)(v3 + 312);
       v11 = *(_QWORD *)(v3 + 312);
       if ( *(_QWORD *)(v11 + 8) != v3 + 312 )
       {
@@ -78,7 +78,7 @@ char __fastcall CcCompleteAsyncWriteBehind(PSLIST_ENTRY ListEntry, char a2)
       *((_QWORD *)&ListEntry->Next + 1) = v10;
       *(_QWORD *)(v11 + 8) = ListEntry;
       *v10 = ListEntry;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -110,7 +110,7 @@ char __fastcall CcCompleteAsyncWriteBehind(PSLIST_ENTRY ListEntry, char a2)
       *((_DWORD *)&Next[15].Next + 2) = v18 + 1;
       LODWORD(ListEntry[8].Next) = 7;
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)&v6[52], &LockHandle);
-      v19 = (_QWORD *)(v3 + 312);
+      v19 = (PSLIST_ENTRY *)(v3 + 312);
       v20 = *(_QWORD *)(v3 + 312);
       if ( *(_QWORD *)(v20 + 8) != v3 + 312 )
       {
@@ -121,7 +121,7 @@ LABEL_20:
       *((_QWORD *)&ListEntry->Next + 1) = v19;
       *(_QWORD *)(v20 + 8) = ListEntry;
       *v19 = ListEntry;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v21 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

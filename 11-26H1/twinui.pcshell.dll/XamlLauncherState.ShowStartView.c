@@ -78,69 +78,70 @@ __int64 __fastcall XamlLauncherState::ShowStartView(__int64 a1, int a2, unsigned
   char v9; // cl
   char v10; // bl
   bool v11; // di
-  __int64 v12; // rdi
-  __int64 (__fastcall *v13)(__int64, SID *, GUID *, unsigned __int16 **); // rbx
-  int v14; // eax
-  unsigned int v15; // ebx
-  unsigned __int16 *v17; // rbx
-  __int64 (__fastcall *v18)(unsigned __int16 *, _QWORD, _QWORD, __int64 *); // rdi
-  int v19; // eax
-  int v20; // ebx
-  char v21; // bl
-  TabletModeHelpers *v22; // rcx
-  __int64 v23; // rbx
+  __int64 v12; // rcx
+  __int64 v13; // rdi
+  __int64 (__fastcall *v14)(__int64, SID *, GUID *, unsigned __int16 **); // rbx
+  int v15; // eax
+  unsigned int v16; // ebx
+  unsigned __int16 *v18; // rbx
+  __int64 (__fastcall *v19)(unsigned __int16 *, _QWORD, _QWORD, RTL_SRWLOCK *); // rdi
+  int v20; // eax
+  int v21; // ebx
+  char v22; // bl
+  TabletModeHelpers *v23; // rcx
+  __int64 v24; // rbx
   FocusHoldingTank **unique; // rax
-  __int64 v25; // rdx
-  int v26; // ecx
+  __int64 v26; // rdx
   int v27; // ecx
-  int v28; // eax
-  int v29; // ebx
-  HRESULT v30; // eax
-  void **v31; // rax
-  HRESULT v32; // eax
-  unsigned __int16 *v33; // rbx
-  int v34; // eax
-  wil::details::in1diag3 *v35; // rcx
-  unsigned __int64 v36; // r9
-  __int64 v37; // rdx
-  __int64 v38; // rax
-  __int64 v39; // rcx
-  int v40; // edi
-  _QWORD *v41; // rax
-  _QWORD *v42; // rdi
+  int v28; // ecx
+  int v29; // eax
+  int v30; // ebx
+  HRESULT v31; // eax
+  void **v32; // rax
+  HRESULT v33; // eax
+  unsigned __int16 *v34; // rbx
+  int v35; // eax
+  wil::details::in1diag3 *v36; // rcx
+  unsigned __int64 v37; // r9
+  __int64 v38; // rdx
+  __int64 v39; // rax
+  __int64 v40; // rcx
+  int v41; // edi
+  _QWORD *v42; // rax
+  _QWORD *v43; // rdi
   int event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z; // eax
-  FocusHoldingTank *v44; // rbx
-  volatile signed __int32 **v45; // rax
-  void *v46; // rdx
-  _QWORD *v47; // rbx
-  GUID *v48; // rdi
-  __int64 v49; // rcx
-  __int64 v50; // r8
-  __int64 *v51; // rax
-  unsigned int v52; // edi
+  FocusHoldingTank *v45; // rbx
+  volatile signed __int32 **v46; // rax
+  void *v47; // rdx
+  _QWORD *v48; // rbx
+  GUID *v49; // rdi
+  __int64 v50; // rcx
+  __int64 v51; // r8
+  __int64 *v52; // rax
+  unsigned int v53; // edi
   char IsSearchDisabledByPolicy; // bl
-  __int64 v54; // r8
-  __int64 v55; // rdx
-  int v56; // edi
-  char v57; // [rsp+30h] [rbp-D0h]
-  unsigned __int16 *v58; // [rsp+38h] [rbp-C8h] BYREF
-  __int64 v59; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v55; // r8
+  __int64 v56; // rdx
+  int v57; // edi
+  char v58; // [rsp+30h] [rbp-D0h]
+  unsigned __int16 *v59; // [rsp+38h] [rbp-C8h] BYREF
+  RTL_SRWLOCK v60; // [rsp+40h] [rbp-C0h] BYREF
   FocusHoldingTank *p_pguid; // [rsp+48h] [rbp-B8h] BYREF
-  int v61; // [rsp+50h] [rbp-B0h]
-  int v62[2]; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v63; // [rsp+60h] [rbp-A0h]
-  char v64; // [rsp+68h] [rbp-98h]
-  _BYTE v65[64]; // [rsp+70h] [rbp-90h] BYREF
+  int v62; // [rsp+50h] [rbp-B0h]
+  int v63[2]; // [rsp+58h] [rbp-A8h] BYREF
+  __int64 v64; // [rsp+60h] [rbp-A0h]
+  char v65; // [rsp+68h] [rbp-98h]
+  _BYTE v66[64]; // [rsp+70h] [rbp-90h] BYREF
   GUID pguid; // [rsp+B0h] [rbp-50h] BYREF
-  _BYTE v67[32]; // [rsp+C0h] [rbp-40h] BYREF
-  _BYTE v68[32]; // [rsp+E0h] [rbp-20h] BYREF
-  volatile signed __int32 *v69[42]; // [rsp+100h] [rbp+0h] BYREF
-  volatile signed __int32 *v70[42]; // [rsp+250h] [rbp+150h] BYREF
+  _BYTE v68[32]; // [rsp+C0h] [rbp-40h] BYREF
+  _BYTE v69[32]; // [rsp+E0h] [rbp-20h] BYREF
+  volatile signed __int32 *v70[42]; // [rsp+100h] [rbp+0h] BYREF
+  volatile signed __int32 *v71[42]; // [rsp+250h] [rbp+150h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+3E8h] [rbp+2E8h]
 
-  v61 = a2;
-  LODWORD(v59) = a2;
-  LODWORD(v58) = a3;
+  v62 = a2;
+  LODWORD(v60.Ptr) = a2;
+  LODWORD(v59) = a3;
   v6 = a1 - 24;
   if ( !XamlLauncherState::IsSessionIdle((XamlLauncherState *)(a1 - 24)) || *(_BYTE *)(a1 + 1062) )
   {
@@ -151,17 +152,17 @@ __int64 __fastcall XamlLauncherState::ShowStartView(__int64 a1, int a2, unsigned
       if ( !v9 )
       {
         StartWindowTelemetry::StartShowDelayedDueToReadiness<enum IMMERSIVELAUNCHERSHOWMETHOD const &,enum IMMERSIVELAUNCHERSHOWFLAGS const &>(
-          (int *)&v59,
-          (int *)&v58);
+          (int *)&v60,
+          (int *)&v59);
         *(_DWORD *)(a1 + 1096) = a2;
         *(_BYTE *)(a1 + 1104) = 1;
 LABEL_25:
         *(_DWORD *)(a1 + 1100) = a3;
         if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_RLTM>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_RLTM>::GetImpl'::`2'::impl) )
         {
-          if ( TabletModeHelpers::IsTabletMode(v22) )
+          if ( TabletModeHelpers::IsTabletMode(v23) )
           {
-            v23 = a1 + 1088;
+            v24 = a1 + 1088;
             if ( !*(_QWORD *)(a1 + 1088) )
             {
               unique = wil::make_unique_nothrow<FocusHoldingTank,>(&p_pguid);
@@ -169,12 +170,12 @@ LABEL_25:
                 (FocusHoldingTank **)(a1 + 1088),
                 unique);
               wistd::unique_ptr<FocusHoldingTank,wistd::default_delete<FocusHoldingTank>>::reset(&p_pguid, 0LL);
-              if ( *(_QWORD *)v23 )
+              if ( *(_QWORD *)v24 )
               {
-                v25 = *(_QWORD *)(a1 + 64);
-                if ( v25 )
+                v26 = *(_QWORD *)(a1 + 64);
+                if ( v26 )
                 {
-                  Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(*(_QWORD *)v23 + 16LL), v25);
+                  Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(*(_QWORD *)v24 + 16LL), v26);
                 }
               }
             }
@@ -184,17 +185,17 @@ LABEL_25:
       }
 LABEL_31:
       *(_WORD *)(a1 + 1058) = 0;
-      v26 = *(_DWORD *)(a1 + 40);
-      v62[0] = v26;
-      v62[1] = *(_DWORD *)&pguid.Data2;
-      v63 = v6;
-      v64 = 1;
-      if ( v26 )
+      v27 = *(_DWORD *)(a1 + 40);
+      v63[0] = v27;
+      v63[1] = *(_DWORD *)&pguid.Data2;
+      v64 = v6;
+      v65 = 1;
+      if ( v27 )
       {
-        v27 = v26 - 6;
-        if ( v27 )
+        v28 = v27 - 6;
+        if ( v28 )
         {
-          if ( v27 == 1 )
+          if ( v28 == 1 )
           {
             *(_DWORD *)(a1 + 40) = 4;
             if ( (a3 & 8) == 0 )
@@ -203,88 +204,88 @@ LABEL_31:
             }
           }
 LABEL_42:
-          wil::ActivityBase<LauncherTelemetryLogging,1,70368744177664,4,50331648,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<LauncherTelemetryLogging,1,70368744177664,4,50331648,_TlgReflectorTag_Param0IsProviderType>((struct wil::details::IFailureCallback *)v70);
-          v70[0] = (volatile signed __int32 *)&CommonStartTelemetry::LauncherInvokeActivity::`vftable';
-          v57 = 0;
+          wil::ActivityBase<LauncherTelemetryLogging,1,70368744177664,4,50331648,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<LauncherTelemetryLogging,1,70368744177664,4,50331648,_TlgReflectorTag_Param0IsProviderType>((struct wil::details::IFailureCallback *)v71);
+          v71[0] = (volatile signed __int32 *)&CommonStartTelemetry::LauncherInvokeActivity::`vftable';
+          v58 = 0;
           if ( **(_DWORD **)(a1 + 560) == 1 )
           {
             goto LABEL_56;
           }
           pguid = 0LL;
-          v30 = CoCreateGuid(&pguid);
-          if ( v30 < 0 )
+          v31 = CoCreateGuid(&pguid);
+          if ( v31 < 0 )
           {
             wil::details::in1diag3::_Log_Hr(
               retaddr,
               753LL,
               (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
-              (const char *)(unsigned int)v30);
+              (const char *)(unsigned int)v31);
           }
-          v58 = 0LL;
-          v31 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v58);
-          v32 = StringFromCLSID(&pguid, (LPOLESTR *)v31);
-          if ( v32 < 0 )
+          v59 = 0LL;
+          v32 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v59);
+          v33 = StringFromCLSID(&pguid, (LPOLESTR *)v32);
+          if ( v33 < 0 )
           {
             wil::details::in1diag3::_Log_Hr(
               retaddr,
               755LL,
               (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
-              (const char *)(unsigned int)v32);
+              (const char *)(unsigned int)v33);
           }
-          v33 = L"{0}";
-          if ( v58 )
+          v34 = L"{0}";
+          if ( v59 )
           {
-            v33 = v58;
+            v34 = v59;
           }
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_DeferStartLaunchSessionIdWrite>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DeferStartLaunchSessionIdWrite>::GetImpl'::`2'::impl) )
           {
-            v38 = std::wstring::wstring((__int64)v68, (__int64)v33);
-            std::wstring::wstring((__int64)v67, v38);
-            v40 = Windows::Internal::ComTaskPool::QueueTask__lambda_8822491b60b2a665635dc14ca89b263d___(
-                    v39,
-                    (__int64)v67);
-            std::wstring::_Tidy_deallocate((__int64)v67);
+            v39 = std::wstring::wstring((__int64)v69, (__int64)v34);
+            std::wstring::wstring((__int64)v68, v39);
+            v41 = Windows::Internal::ComTaskPool::QueueTask__lambda_8822491b60b2a665635dc14ca89b263d___(
+                    v40,
+                    (__int64)v68);
             std::wstring::_Tidy_deallocate((__int64)v68);
-            v35 = retaddr;
-            if ( v40 < 0 )
+            std::wstring::_Tidy_deallocate((__int64)v69);
+            v36 = retaddr;
+            if ( v41 < 0 )
             {
-              v36 = (unsigned int)v40;
-              v37 = 767LL;
+              v37 = (unsigned int)v41;
+              v38 = 767LL;
               goto LABEL_54;
             }
           }
           else
           {
-            v34 = SHRegSetString(
+            v35 = SHRegSetString(
                     HKEY_CURRENT_USER,
                     L"Software\\Microsoft\\Windows\\CurrentVersion\\Start",
                     L"LaunchSessionId",
-                    (BYTE *)v33);
-            v35 = retaddr;
-            if ( v34 < 0 )
+                    (BYTE *)v34);
+            v36 = retaddr;
+            if ( v35 < 0 )
             {
-              v36 = (unsigned int)v34;
-              v37 = 771LL;
+              v37 = (unsigned int)v35;
+              v38 = 771LL;
 LABEL_54:
               wil::details::in1diag3::_Log_Hr(
-                v35,
-                v37,
+                v36,
+                v38,
                 (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
-                (const char *)v36);
+                (const char *)v37);
             }
           }
-          wil::ActivityBase<LauncherTelemetryLogging,1,70368744177664,4,50331648,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<LauncherTelemetryLogging,1,70368744177664,4,50331648,_TlgReflectorTag_Param0IsProviderType>((struct wil::details::IFailureCallback *)v69);
-          v69[0] = (volatile signed __int32 *)&CommonStartTelemetry::LauncherInvokeActivity::`vftable';
-          CommonStartTelemetry::LauncherInvokeActivity::StartActivity((__int64)v69, 23, v61, v33);
-          CommonStartTelemetry::LauncherInvokeActivity::operator=((__int64)v70, (__int64)v69);
-          CommonStartTelemetry::LauncherInvokeActivity::~LauncherInvokeActivity(v69);
-          v41 = CommonStartTelemetry::LauncherInvokeActivity::Split((__int64)v70, v69);
-          CommonStartTelemetry::LauncherInvokeActivity::operator=(a1 + 288, (__int64)v41);
-          CommonStartTelemetry::LauncherInvokeActivity::~LauncherInvokeActivity(v69);
-          v57 = 1;
-          wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v58);
+          wil::ActivityBase<LauncherTelemetryLogging,1,70368744177664,4,50331648,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<LauncherTelemetryLogging,1,70368744177664,4,50331648,_TlgReflectorTag_Param0IsProviderType>((struct wil::details::IFailureCallback *)v70);
+          v70[0] = (volatile signed __int32 *)&CommonStartTelemetry::LauncherInvokeActivity::`vftable';
+          CommonStartTelemetry::LauncherInvokeActivity::StartActivity((__int64)v70, 23, v62, v34);
+          CommonStartTelemetry::LauncherInvokeActivity::operator=((__int64)v71, (__int64)v70);
+          CommonStartTelemetry::LauncherInvokeActivity::~LauncherInvokeActivity(v70);
+          v42 = CommonStartTelemetry::LauncherInvokeActivity::Split((__int64)v71, v70);
+          CommonStartTelemetry::LauncherInvokeActivity::operator=(a1 + 288, (__int64)v42);
+          CommonStartTelemetry::LauncherInvokeActivity::~LauncherInvokeActivity(v70);
+          v58 = 1;
+          wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v59);
 LABEL_56:
-          v42 = (_QWORD *)(a1 + 968);
+          v43 = (_QWORD *)(a1 + 968);
           if ( !tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)(a1 + 968))
             && !g_suppressStartMenuTipInUnitTest )
           {
@@ -292,17 +293,17 @@ LABEL_56:
             tip2::tip_test<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>::data(
               (volatile signed __int32 **)(a1 + 968),
               (__int64 *)&p_pguid);
-            v58 = 0LL;
-            event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z = _create___event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z((wil::details **)&v58, 1, L"ShellDesktopSwitchEvent");
-            v44 = p_pguid;
+            v59 = 0LL;
+            event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z = _create___event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z((wil::details **)&v59, 1, L"ShellDesktopSwitchEvent");
+            v45 = p_pguid;
             if ( event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z >= 0 )
             {
               if ( !_wait___event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEBA_NKH_Z(
-                      (HANDLE *)&v58,
+                      (HANDLE *)&v59,
                       0) )
               {
-                *((_BYTE *)v44 + 337) = 1;
-                StartWindowTelemetry::StartInvoke_DesktopSwitchTimedOut<enum IMMERSIVELAUNCHERSHOWMETHOD const &>((int *)&v59);
+                *((_BYTE *)v45 + 337) = 1;
+                StartWindowTelemetry::StartInvoke_DesktopSwitchTimedOut<enum IMMERSIVELAUNCHERSHOWMETHOD const &>((int *)&v60);
               }
             }
             else
@@ -313,71 +314,71 @@ LABEL_56:
                 (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
                 (const char *)(unsigned int)event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z);
             }
-            *((_BYTE *)v44 + 364) = v61 == 15;
+            *((_BYTE *)v45 + 364) = v62 == 15;
             if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort>::GetImpl'::`2'::impl) )
             {
-              *(_QWORD *)(a1 + 960) = *std::chrono::steady_clock::now(&v59);
+              *(_QWORD *)(a1 + 960) = *std::chrono::steady_clock::now(&v60);
             }
-            if ( *v42 && tip2::details::shared_data<1,0,0>::has_ever_started(*v42 + 8LL) )
+            if ( *v43 && tip2::details::shared_data<1,0,0>::has_ever_started(*v43 + 8LL) )
             {
               wil::com_ptr_t<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)(a1 + 968));
             }
-            v45 = tip2::tip_test<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>::ensure_data((volatile signed __int32 **)(a1 + 968));
-            tip2::details::shared_data<1,0,0>::start((__int64)(*v45 + 2), &pguid);
+            v46 = tip2::tip_test<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>::ensure_data((volatile signed __int32 **)(a1 + 968));
+            tip2::details::shared_data<1,0,0>::start((__int64)(*v46 + 2), &pguid);
             __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
-              (wil::details **)&v58,
-              v46);
+              (wil::details **)&v59,
+              v47);
             tip2::test_data_control<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>::~test_data_control<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>((volatile signed __int32 **)&p_pguid);
           }
           tip2::tip_test<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>::watch_errors(
             (volatile signed __int32 **)(a1 + 968),
-            (__int64)v65);
-          v47 = (_QWORD *)(a1 + 976);
+            (__int64)v66);
+          v48 = (_QWORD *)(a1 + 976);
           if ( !tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)(a1 + 976)) )
           {
-            v48 = (GUID *)(a1 + 984);
+            v49 = (GUID *)(a1 + 984);
             if ( memcmp_0((const void *)(a1 + 984), &GUID_NULL, 0x10uLL) )
             {
-              pguid = *v48;
+              pguid = *v49;
               p_pguid = (FocusHoldingTank *)&pguid;
-              if ( !*v47 || tip2::details::shared_data<1,0,0>::has_ever_started(*v47 + 8LL) )
+              if ( !*v48 || tip2::details::shared_data<1,0,0>::has_ever_started(*v48 + 8LL) )
               {
-                v51 = tip2::details::tip_make_shared_nothrow<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>,_GUID * &>(
-                        (__int64 *)&v58,
+                v52 = tip2::details::tip_make_shared_nothrow<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>,_GUID * &>(
+                        (__int64 *)&v59,
                         (__int64 *)&p_pguid);
                 wil::com_ptr_t<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>,wil::err_returncode_policy>::operator=(
                   (volatile signed __int32 **)(a1 + 976),
-                  (volatile signed __int32 **)v51);
-                wil::com_ptr_t<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v58);
+                  (volatile signed __int32 **)v52);
+                wil::com_ptr_t<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v59);
               }
               else
               {
-                tip2::details::shared_data<1,0,0>::open_without_lock(v49, (__int64)&pguid, v50);
+                tip2::details::shared_data<1,0,0>::open_without_lock(v50, (__int64)&pguid, v51);
               }
-              if ( !tip2::details::shared_data<1,0,0>::has_ever_started(*v47 + 8LL) )
+              if ( !tip2::details::shared_data<1,0,0>::has_ever_started(*v48 + 8LL) )
               {
-                *v48 = GUID_NULL;
+                *v49 = GUID_NULL;
               }
             }
           }
           XamlLauncherState::BeginStartTelemetryTimeout((_TP_TIMER **)v6);
-          v52 = v61;
-          *(_DWORD *)(a1 + 272) = v61;
+          v53 = v62;
+          *(_DWORD *)(a1 + 272) = v62;
           *(_DWORD *)(a1 + 276) = a3;
           IsSearchDisabledByPolicy = XamlLauncherState::IsSearchDisabledByPolicy((XamlLauncherState *)v6);
-          if ( !IsSearchDisabledByPolicy || (LOBYTE(v54) = 1, (a3 & 8) != 0) )
+          if ( !IsSearchDisabledByPolicy || (LOBYTE(v55) = 1, (a3 & 8) != 0) )
           {
-            LOBYTE(v54) = 0;
+            LOBYTE(v55) = 0;
           }
-          v55 = a3 >> 2;
-          LOBYTE(v55) = (a3 & 4) != 0;
-          v56 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64, _QWORD))(**(_QWORD **)(a1 + 56) + 56LL))(
+          v56 = a3 >> 2;
+          LOBYTE(v56) = (a3 & 4) != 0;
+          v57 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64, _QWORD))(**(_QWORD **)(a1 + 56) + 56LL))(
                   *(_QWORD *)(a1 + 56),
+                  v56,
                   v55,
-                  v54,
-                  v52);
+                  v53);
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_AgentSessionsBaseSupport>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_AgentSessionsBaseSupport>::GetImpl'::`2'::impl)
-            && v56 < 0 )
+            && v57 < 0 )
           {
             *(_DWORD *)(a1 + 40) = 0;
           }
@@ -385,41 +386,41 @@ LABEL_56:
           {
             *(_BYTE *)(a1 + 1056) = 1;
           }
-          if ( v57 )
+          if ( v58 )
           {
             wil::ActivityBase<LauncherTelemetryLogging,1,70368744177664,4,50331648,_TlgReflectorTag_Param0IsProviderType>::Stop(
-              v70,
+              v71,
               0);
           }
-          tip2::test_watcher<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>::~test_watcher<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>((__int64)v65);
-          CommonStartTelemetry::LauncherInvokeActivity::~LauncherInvokeActivity(v70);
-          v64 = 0;
+          tip2::test_watcher<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>::~test_watcher<tip2::details::merged_data<_tip_StartMenuInvokeTest,_tip_StartMenuInvokeTest>>((__int64)v66);
+          CommonStartTelemetry::LauncherInvokeActivity::~LauncherInvokeActivity(v71);
+          v65 = 0;
           StartWindowTelemetry::ShowStartView<enum XamlLauncherState::InternalState const &,enum XamlLauncherState::InternalState &>(
-            v62,
+            v63,
             (int *)(v6 + 64));
           return 0LL;
         }
         StartWindowTelemetry::CortanaLauncherInvokeActivity::TransferToCurrentThread(
           a1 + 624,
-          (struct wil::details::IFailureCallback *)v69);
-        v28 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 64) + 96LL))(*(_QWORD *)(a1 + 64));
-        v29 = v28;
-        if ( v28 < 0 )
+          (struct wil::details::IFailureCallback *)v70);
+        v29 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 64) + 96LL))(*(_QWORD *)(a1 + 64));
+        v30 = v29;
+        if ( v29 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
             retaddr,
             688LL,
             (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
-            (const char *)(unsigned int)v28);
+            (const char *)(unsigned int)v29);
         }
-        if ( *v69[34] == 1 )
+        if ( *v70[34] == 1 )
         {
           XamlLauncherState::CompleteCortanaTelemetry(
             (XamlLauncherState *)v6,
-            (struct StartWindowTelemetry::CortanaLauncherInvokeActivity *)v69,
-            v29);
+            (struct StartWindowTelemetry::CortanaLauncherInvokeActivity *)v70,
+            v30);
         }
-        StartWindowTelemetry::CortanaLauncherInvokeActivity::~CortanaLauncherInvokeActivity(v69);
+        StartWindowTelemetry::CortanaLauncherInvokeActivity::~CortanaLauncherInvokeActivity(v70);
       }
       *(_BYTE *)(a1 + 1060) = 0;
       *(_DWORD *)(a1 + 40) = XamlLauncherState::IsSearchDisabledByPolicy((XamlLauncherState *)v6) != 0 ? 15 : 1;
@@ -429,7 +430,7 @@ LABEL_56:
     v11 = 0;
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_57721926>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_57721926>::GetImpl'::`2'::impl) )
     {
-      v11 = (unsigned int)IsGamingFullScreenExperienceActive() != 0;
+      v11 = (unsigned int)IsGamingFullScreenExperienceActive(v12) != 0;
       v10 |= v11;
     }
     if ( !v10 )
@@ -440,44 +441,44 @@ LABEL_56:
       && v11 )
     {
       StartWindowTelemetry::StartShowDelayedDueToFullScreenExperience<enum IMMERSIVELAUNCHERSHOWMETHOD const &,enum IMMERSIVELAUNCHERSHOWFLAGS const &>(
-        (int *)&v59,
-        (int *)&v58);
+        (int *)&v60,
+        (int *)&v59);
       if ( !_InterlockedCompareExchange8((volatile signed __int8 *)(a1 + 1108), 1, 0) )
       {
         *(_QWORD *)&pguid.Data1 = v6;
         pguid.Data4[0] = 1;
-        v58 = 0LL;
-        v12 = *(_QWORD *)(a1 + 96);
-        v13 = *(__int64 (__fastcall **)(__int64, SID *, GUID *, unsigned __int16 **))(*(_QWORD *)v12 + 24LL);
-        Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&v58);
-        v14 = v13(v12, &SID_GamingPostureController, &GUID_21c3337a_afaf_5470_aa95_90fc8d496d8c, &v58);
-        v15 = v14;
-        if ( v14 < 0 )
+        v59 = 0LL;
+        v13 = *(_QWORD *)(a1 + 96);
+        v14 = *(__int64 (__fastcall **)(__int64, SID *, GUID *, unsigned __int16 **))(*(_QWORD *)v13 + 24LL);
+        Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&v59);
+        v15 = v14(v13, &SID_GamingPostureController, &GUID_21c3337a_afaf_5470_aa95_90fc8d496d8c, &v59);
+        v16 = v15;
+        if ( v15 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             606LL,
             (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
-            (const char *)(unsigned int)v14);
+            (const char *)(unsigned int)v15);
 LABEL_15:
-          Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&v58);
+          Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&v59);
           *(_BYTE *)(v6 + 1132) = 0;
-          return v15;
+          return v16;
         }
-        v59 = 0LL;
-        v17 = v58;
-        v18 = *(__int64 (__fastcall **)(unsigned __int16 *, _QWORD, _QWORD, __int64 *))(*(_QWORD *)v58 + 56LL);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v59);
-        v19 = v18(v17, 0LL, 0LL, &v59);
-        v15 = v19;
-        if ( v19 < 0 )
+        v60.Ptr = 0LL;
+        v18 = v59;
+        v19 = *(__int64 (__fastcall **)(unsigned __int16 *, _QWORD, _QWORD, RTL_SRWLOCK *))(*(_QWORD *)v59 + 56LL);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v60);
+        v20 = v19(v18, 0LL, 0LL, &v60);
+        v16 = v20;
+        if ( v20 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             609LL,
             (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
-            (const char *)(unsigned int)v19);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v59);
+            (const char *)(unsigned int)v20);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v60);
           goto LABEL_15;
         }
         p_pguid = (FocusHoldingTank *)(a1 & -(__int64)(v6 != 0));
@@ -485,13 +486,13 @@ LABEL_15:
         *(_QWORD *)&pguid.Data1 = a1 & -(__int64)(v6 != 0);
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&pguid);
         *(_QWORD *)pguid.Data4 = v6;
-        v20 = wil::details::RunWhenCompleteAction_IUnknown_Windows::Foundation::IAsyncAction____lambda_232367220d2c2b8e4be2dfdb82c1d4b2___(
-                v59,
+        v21 = wil::details::RunWhenCompleteAction_IUnknown_Windows::Foundation::IAsyncAction____lambda_232367220d2c2b8e4be2dfdb82c1d4b2___(
+                (__int64)v60.Ptr,
                 (__int64 *)&pguid);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&pguid);
-        if ( v20 >= 0 )
+        if ( v21 >= 0 )
         {
-          v21 = 0;
+          v22 = 0;
         }
         else
         {
@@ -499,13 +500,13 @@ LABEL_15:
             retaddr,
             628LL,
             (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
-            (const char *)(unsigned int)v20);
-          v21 = 1;
+            (const char *)(unsigned int)v21);
+          v22 = 1;
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&p_pguid);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v59);
-        Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&v58);
-        if ( v21 )
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v60);
+        Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&v59);
+        if ( v22 )
         {
           *(_BYTE *)(v6 + 1132) = 0;
         }
@@ -514,10 +515,10 @@ LABEL_15:
     else
     {
       StartWindowTelemetry::StartShowDelayedDueToReadiness<enum IMMERSIVELAUNCHERSHOWMETHOD const &,enum IMMERSIVELAUNCHERSHOWFLAGS const &>(
-        (int *)&v59,
-        (int *)&v58);
+        (int *)&v60,
+        (int *)&v59);
     }
-    *(_DWORD *)(a1 + 1096) = v61;
+    *(_DWORD *)(a1 + 1096) = v62;
     *(_BYTE *)(a1 + 1104) = 1;
     goto LABEL_25;
   }

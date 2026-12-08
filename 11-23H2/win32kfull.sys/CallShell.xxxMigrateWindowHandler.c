@@ -75,7 +75,7 @@ char __fastcall CallShell::xxxMigrateWindowHandler(
   __int128 v55; // [rsp+B0h] [rbp-58h]
   unsigned __int16 v56; // [rsp+C0h] [rbp-48h]
   struct tagRECT v57; // [rsp+C4h] [rbp-44h]
-  __m128i v58; // [rsp+D4h] [rbp-34h]
+  RECT v58; // [rsp+D4h] [rbp-34h]
   unsigned __int16 v59; // [rsp+E4h] [rbp-24h]
   RECT v60; // [rsp+E8h] [rbp-20h]
   int v61; // [rsp+F8h] [rbp-10h]
@@ -105,7 +105,7 @@ char __fastcall CallShell::xxxMigrateWindowHandler(
   v53 = a2;
   v56 = a5;
   v57 = v14;
-  v58 = *(__m128i *)(v19 + 44);
+  v58 = *(RECT *)(v19 + 44);
   v59 = *(_WORD *)(v19 + 60);
   v60 = 0LL;
   v61 = 3;
@@ -186,12 +186,12 @@ char __fastcall CallShell::xxxMigrateWindowHandler(
   }
   if ( v25 || v26 )
   {
-    LODWORD(rcSrc2) = v58.m128i_i32[3] - v58.m128i_i32[1];
-    LODWORD(v47) = v58.m128i_i32[2] - v58.m128i_i32[0];
-    LODWORD(v46) = v58.m128i_i32[3];
-    LODWORD(v45) = v58.m128i_i32[2];
-    LODWORD(v44) = v58.m128i_i32[1];
-    LODWORD(v43) = v58.m128i_i32[0];
+    LODWORD(rcSrc2) = v58.bottom - v58.top;
+    LODWORD(v47) = v58.right - v58.left;
+    LODWORD(v46) = v58.bottom;
+    LODWORD(v45) = v58.right;
+    LODWORD(v44) = v58.top;
+    LODWORD(v43) = v58.left;
     WPP_RECORDER_AND_TRACE_SF_dddddd(
       WPP_GLOBAL_Control->Logger,
       v25,
@@ -305,7 +305,7 @@ char __fastcall CallShell::xxxMigrateWindowHandler(
       if ( v32 == 3 )
       {
         v37 = (__m128i)v60;
-        rcSrc2_8 = (RECT)v58;
+        rcSrc2_8 = v58;
         rcSrc1 = v60;
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 8) == 0

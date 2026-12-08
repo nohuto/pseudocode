@@ -37,16 +37,16 @@
  *     ?Release@ReferenceCounted@@QEBA_KXZ
  */
 
-__int64 __fastcall auto_rc<DMMVIDPN>::reset(__int64 *a1, __int64 a2)
+__int64 __fastcall auto_rc<DMMVIDPN>::reset(_LIST_ENTRY *a1, __int64 a2)
 {
-  __int64 v4; // rcx
+  _LIST_ENTRY *Flink; // rcx
   __int64 result; // rax
 
-  v4 = *a1;
-  if ( v4 && a2 != v4 )
+  Flink = a1->Flink;
+  if ( Flink && (_LIST_ENTRY *)a2 != Flink )
   {
-    result = ReferenceCounted::Release((ReferenceCounted *)(v4 + 24));
+    result = ReferenceCounted::Release((ReferenceCounted *)&Flink[1].Blink);
   }
-  *a1 = a2;
+  a1->Flink = (_LIST_ENTRY *)a2;
   return result;
 }

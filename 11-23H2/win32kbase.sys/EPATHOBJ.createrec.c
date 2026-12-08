@@ -17,7 +17,7 @@
 __int64 __fastcall EPATHOBJ::createrec(__int64 this, struct EXFORMOBJ *a2, __int64 a3, struct _POINTFIX *a4)
 {
   __int64 v4; // r10
-  struct _PATHDATAL *v5; // rdi
+  __int64 v5; // rdi
   struct EXFORMOBJ *v7; // r11
   EPATHOBJ *v8; // rbx
   __int64 v9; // r14
@@ -44,7 +44,7 @@ __int64 __fastcall EPATHOBJ::createrec(__int64 this, struct EXFORMOBJ *a2, __int
 
   v29 = a2;
   v4 = *(_QWORD *)(this + 8);
-  v5 = (struct _PATHDATAL *)a3;
+  v5 = a3;
   LODWORD(a3) = 0;
   v7 = a2;
   v8 = (EPATHOBJ *)this;
@@ -58,14 +58,14 @@ __int64 __fastcall EPATHOBJ::createrec(__int64 this, struct EXFORMOBJ *a2, __int
       a3 = (__int64)(v10 - this) >> 3;
     }
   }
-  v11 = *((_DWORD *)v5 + 8);
+  v11 = *(_DWORD *)(v5 + 32);
   v12 = *(_DWORD *)(v4 + 80) & 1;
   if ( (v11 & 0x10) != 0 && (_DWORD)a3 )
   {
     this = ((unsigned int)a3 - v12) % 3;
     LODWORD(a3) = 3 * (((unsigned int)a3 - v12) / 3) + v12;
   }
-  if ( (unsigned int)a3 < v12 + *((_DWORD *)v5 + 9) && (unsigned int)a3 < 8 )
+  if ( (unsigned int)a3 < v12 + *(_DWORD *)(v5 + 36) && (unsigned int)a3 < 8 )
   {
     v13 = newpathalloc(this);
     v9 = v13;
@@ -79,7 +79,7 @@ LABEL_11:
     v7 = v29;
     *(_QWORD *)v13 = *(_QWORD *)(*((_QWORD *)v8 + 1) + 24LL);
     *(_QWORD *)(*((_QWORD *)v8 + 1) + 24LL) = v13;
-    v11 = *((_DWORD *)v5 + 8);
+    v11 = *(_DWORD *)(v5 + 32);
     LODWORD(a3) = (unsigned int)(*(_DWORD *)(v13 + 16) - *(_DWORD *)(v13 + 8) + v13 - 24) >> 3;
     if ( (v11 & 0x10) != 0 )
     {
@@ -87,7 +87,7 @@ LABEL_11:
     }
   }
   v15 = *(_QWORD *)(v9 + 8);
-  v16 = v12 + *((_DWORD *)v5 + 9);
+  v16 = v12 + *(_DWORD *)(v5 + 36);
   if ( (unsigned int)a3 <= v16 )
   {
     v16 = a3;
@@ -115,32 +115,32 @@ LABEL_11:
   }
   if ( a4 )
   {
-    vOffsetPoints(v15 + 8 * (v12 + 3LL), (__int64)v5, v16, a4->x, a4->y);
+    vOffsetPoints(v15 + 8 * (v12 + 3LL), v5, v16, a4->x, a4->y);
   }
   else if ( v7 )
   {
-    EXFORMOBJ::bXformRound((__int64)v7, v5, (unsigned int *)(v15 + 8 * (v12 + 3LL)), v16);
+    EXFORMOBJ::bXformRound((__int64)v7, (_QWORD *)v5, (unsigned int *)(v15 + 8 * (v12 + 3LL)), v16);
   }
   else
   {
-    umptr_r<_POINTL>::read<_POINTFIX>((__int64)v5, (void *)(v15 + 8 * (v12 + 3LL)), v16);
+    umptr_r<_POINTL>::read<_POINTFIX>(v5, (void *)(v15 + 8 * (v12 + 3LL)), v16);
   }
-  if ( *((_BYTE *)v5 + 25) || *((_BYTE *)v5 + 24) )
+  if ( *(_BYTE *)(v5 + 25) || *(_BYTE *)(v5 + 24) )
   {
     goto LABEL_11;
   }
-  *((_DWORD *)v5 + 9) -= v16;
-  v20 = *((_QWORD *)v5 + 2);
+  *(_DWORD *)(v5 + 36) -= v16;
+  v20 = *(_QWORD *)(v5 + 16);
   v28 = 0LL;
-  if ( umptr<_POINTL>::ssizet_add_to_sizet(v20, v16, (__int64 *)&v28) && v28 <= *((_QWORD *)v5 + 1) )
+  if ( umptr<_POINTL>::ssizet_add_to_sizet(v20, v16, (__int64 *)&v28) && v28 <= *(_QWORD *)(v5 + 8) )
   {
-    *((_QWORD *)v5 + 2) = v28;
+    *(_QWORD *)(v5 + 16) = v28;
   }
   else
   {
-    *((_BYTE *)v5 + 24) = 1;
+    *(_BYTE *)(v5 + 24) = 1;
   }
-  *((_DWORD *)v5 + 8) &= 0xFFFFFFFA;
+  *(_DWORD *)(v5 + 32) &= 0xFFFFFFFA;
   v22 = (struct _POINTFIX *)(v15 + 24);
   v23 = *((_QWORD *)v8 + 1);
   if ( *(_QWORD *)(v23 + 40) == v21 )

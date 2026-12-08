@@ -39,8 +39,8 @@ __int64 __fastcall CConnectedSearchShellService::_EnsureDownloaderInitialized(CC
       if ( v2 >= 0 )
       {
         Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=(
-          (__int64 *)(*((_QWORD *)this + 88) + 40LL),
-          ((unsigned __int64)this + 104) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64));
+          (RTL_SRWLOCK *)(*((_QWORD *)this + 88) + 40LL),
+          (struct INamedPropertyStore *)(((unsigned __int64)this + 104) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64)));
         v2 = 0;
       }
       *((_BYTE *)this + 696) = v2 >= 0;

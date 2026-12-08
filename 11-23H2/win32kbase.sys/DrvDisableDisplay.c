@@ -26,21 +26,28 @@ __int64 __fastcall DrvDisableDisplay(HSEMAPHORE *a1, int a2)
   int v7; // edx
   int v8; // ecx
   HSEMAPHORE v9; // rcx
-  __int64 (__fastcall *v10)(_QWORD, _QWORD); // rax
+  HSEMAPHORE v10; // rax
   unsigned int v11; // edi
   _ERESOURCE *v12; // rcx
-  _ERESOURCE *v13; // rcx
+  __int64 v13; // rcx
   _ERESOURCE *v14; // rcx
-  _ERESOURCE *v15; // rcx
+  __int64 v15; // rcx
   _ERESOURCE *v16; // rcx
-  _ERESOURCE *v17; // rcx
+  __int64 v17; // rcx
   _ERESOURCE *v18; // rcx
-  HSEMAPHORE *v20; // [rsp+60h] [rbp-38h] BYREF
-  _DWORD v21[4]; // [rsp+68h] [rbp-30h] BYREF
+  __int64 v19; // rcx
+  _ERESOURCE *v20; // rcx
+  __int64 v21; // rcx
+  _ERESOURCE *v22; // rcx
+  __int64 v23; // rcx
+  _ERESOURCE *v24; // rcx
+  __int64 v25; // rcx
+  HSEMAPHORE *v27; // [rsp+60h] [rbp-38h] BYREF
+  _DWORD v28[4]; // [rsp+68h] [rbp-30h] BYREF
 
   v2 = a2;
-  v20 = a1;
-  v4 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v27 = a1;
+  v4 = *(_QWORD *)(SGDGetSessionState() + 24);
   WdLogSingleEntry2(4LL, (__int64)a1, v2);
   GreSuspendDirectDraw((struct PDEV *)a1, 0);
   EngAcquireSemaphore(*(HSEMAPHORE *)(v4 + 80));
@@ -65,10 +72,10 @@ __int64 __fastcall DrvDisableDisplay(HSEMAPHORE *a1, int a2)
       v6 = a1[316];
       v7 = *((_DWORD *)v6 + 15);
       v8 = *((_DWORD *)v6 + 14);
-      v21[0] = 0;
-      v21[1] = 0;
-      v21[2] = v8;
-      v21[3] = v7;
+      v28[0] = 0;
+      v28[1] = 0;
+      v28[2] = v8;
+      v28[3] = v7;
       if ( qword_1C028C7A0 )
       {
         if ( (int)qword_1C028C7A0() >= 0 )
@@ -82,7 +89,7 @@ __int64 __fastcall DrvDisableDisplay(HSEMAPHORE *a1, int a2)
               0LL,
               0LL,
               0LL,
-              v21,
+              v28,
               0LL,
               0LL,
               0LL,
@@ -97,7 +104,7 @@ __int64 __fastcall DrvDisableDisplay(HSEMAPHORE *a1, int a2)
               0LL,
               0LL,
               0LL,
-              v21,
+              v28,
               0LL,
               0LL,
               0LL,
@@ -109,7 +116,7 @@ __int64 __fastcall DrvDisableDisplay(HSEMAPHORE *a1, int a2)
     }
   }
   PDEVOBJ::vSync(
-    (PDEVOBJ *)&v20,
+    (PDEVOBJ *)&v27,
     (struct _SURFOBJ *)((unsigned __int64)(a1[316] + 6) & ((unsigned __int128)-(__int128)(unsigned __int64)a1[316] >> 64)),
     0LL,
     0);
@@ -121,10 +128,10 @@ __int64 __fastcall DrvDisableDisplay(HSEMAPHORE *a1, int a2)
   {
     *((_DWORD *)a1 + 648) = 4;
   }
-  v10 = (__int64 (__fastcall *)(_QWORD, _QWORD))a1[338];
+  v10 = a1[338];
   if ( v10 )
   {
-    v11 = v10(a1[221], 0LL);
+    v11 = ((__int64 (__fastcall *)(HSEMAPHORE, _QWORD))v10)(a1[221], 0LL);
   }
   else
   {
@@ -133,7 +140,7 @@ __int64 __fastcall DrvDisableDisplay(HSEMAPHORE *a1, int a2)
   *((_DWORD *)a1 + 648) = 0;
   if ( v11 )
   {
-    PDEVOBJ::bDisabled((PDEVOBJ *)&v20, 1);
+    PDEVOBJ::bDisabled((PDEVOBJ *)&v27, 1);
     v5 = 0;
   }
   *(_DWORD *)(v4 + 1428) = v5;
@@ -142,53 +149,53 @@ __int64 __fastcall DrvDisableDisplay(HSEMAPHORE *a1, int a2)
   if ( v12 )
   {
     ExReleaseResourceAndLeaveCriticalRegion(v12);
-    PsLeavePriorityRegion();
+    PsLeavePriorityRegion(v13);
   }
   EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemHT", *(_QWORD *)(v4 + 136));
-  v13 = *(_ERESOURCE **)(v4 + 136);
-  if ( v13 )
-  {
-    ExReleaseResourceAndLeaveCriticalRegion(v13);
-    PsLeavePriorityRegion();
-  }
-  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemSprite", *(_QWORD *)(v4 + 112));
-  v14 = *(_ERESOURCE **)(v4 + 112);
+  v14 = *(_ERESOURCE **)(v4 + 136);
   if ( v14 )
   {
     ExReleaseResourceAndLeaveCriticalRegion(v14);
-    PsLeavePriorityRegion();
+    PsLeavePriorityRegion(v15);
   }
-  EtwTraceGreLockReleaseSemaphore((__int64)L"po.hsemPointer()", (__int64)a1[7]);
-  v15 = (_ERESOURCE *)a1[7];
-  if ( v15 )
-  {
-    ExReleaseResourceAndLeaveCriticalRegion(v15);
-    PsLeavePriorityRegion();
-  }
-  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDCVisRgn", *(_QWORD *)(v4 + 88));
-  v16 = *(_ERESOURCE **)(v4 + 88);
+  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemSprite", *(_QWORD *)(v4 + 112));
+  v16 = *(_ERESOURCE **)(v4 + 112);
   if ( v16 )
   {
     ExReleaseResourceAndLeaveCriticalRegion(v16);
-    PsLeavePriorityRegion();
+    PsLeavePriorityRegion(v17);
   }
-  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemGreLock", *(_QWORD *)(v4 + 120));
-  v17 = *(_ERESOURCE **)(v4 + 120);
-  if ( v17 )
-  {
-    ExReleaseResourceAndLeaveCriticalRegion(v17);
-    PsLeavePriorityRegion();
-  }
-  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDynamicModeChange", *(_QWORD *)(v4 + 80));
-  v18 = *(_ERESOURCE **)(v4 + 80);
+  EtwTraceGreLockReleaseSemaphore((__int64)L"po.hsemPointer()", (__int64)a1[7]);
+  v18 = (_ERESOURCE *)a1[7];
   if ( v18 )
   {
     ExReleaseResourceAndLeaveCriticalRegion(v18);
-    PsLeavePriorityRegion();
+    PsLeavePriorityRegion(v19);
+  }
+  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDCVisRgn", *(_QWORD *)(v4 + 88));
+  v20 = *(_ERESOURCE **)(v4 + 88);
+  if ( v20 )
+  {
+    ExReleaseResourceAndLeaveCriticalRegion(v20);
+    PsLeavePriorityRegion(v21);
+  }
+  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemGreLock", *(_QWORD *)(v4 + 120));
+  v22 = *(_ERESOURCE **)(v4 + 120);
+  if ( v22 )
+  {
+    ExReleaseResourceAndLeaveCriticalRegion(v22);
+    PsLeavePriorityRegion(v23);
+  }
+  EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDynamicModeChange", *(_QWORD *)(v4 + 80));
+  v24 = *(_ERESOURCE **)(v4 + 80);
+  if ( v24 )
+  {
+    ExReleaseResourceAndLeaveCriticalRegion(v24);
+    PsLeavePriorityRegion(v25);
   }
   if ( !v11 )
   {
-    GreIncrementDisplaySettingsUniqueness((__int64)v18);
+    GreIncrementDisplaySettingsUniqueness((__int64)v24);
   }
   WdLogSingleEntry1(5LL, (int)v11);
   return v11;

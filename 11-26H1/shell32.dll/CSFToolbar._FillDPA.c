@@ -64,7 +64,7 @@ void __fastcall CSFToolbar::_FillDPA(CSFToolbar *this, unsigned int a2)
           v14 = v6;
           AddMNEnumTask(v8, (struct CMNLock *)v5, (struct MNITEM *)v12);
           CTaskLock::Release((CTaskLock *)v5);
-          SafeRelease<IUpdatableItemSet>((__int64 *)&v15);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)&v15);
         }
       }
     }

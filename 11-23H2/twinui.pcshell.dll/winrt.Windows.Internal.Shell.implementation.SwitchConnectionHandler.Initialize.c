@@ -18,30 +18,30 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
   __int64 *v5; // rsi
   int v6; // eax
   __int64 v7; // rbx
-  __int64 v8; // rdi
+  PVOID Ptr; // rdi
   __int64 v9; // rbx
-  __int64 v10; // rdi
+  PVOID v10; // rdi
   __int64 v11; // rbx
-  __int64 v12; // rdi
-  __int64 *v13; // rdi
-  __int64 v14; // rbx
+  PVOID v12; // rdi
+  _QWORD *v13; // rdi
+  PVOID v14; // rbx
   int v15; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v17; // [rsp+48h] [rbp+10h] BYREF
+  RTL_SRWLOCK v17; // [rsp+48h] [rbp+10h] BYREF
 
-  v17 = 0LL;
-  ((void (__fastcall *)(struct IServiceProvider *, SID *, GUID *, __int64 *))a2->lpVtbl->QueryService)(
+  v17.Ptr = 0LL;
+  ((void (__fastcall *)(struct IServiceProvider *, SID *, GUID *, RTL_SRWLOCK *))a2->lpVtbl->QueryService)(
     a2,
     &SID_VirtualDesktopManager,
     &GUID_4970ba3d_fd4e_4647_bea3_d89076ef4b9c,
     &v17);
-  if ( v17 )
+  if ( v17.Ptr )
   {
     QueryService = a2->lpVtbl->QueryService;
     v5 = (__int64 *)((char *)this + 168);
     if ( *((_QWORD *)this + 21) )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 21);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 21);
     }
     v6 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, char *))QueryService)(
            a2,
@@ -58,66 +58,66 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
         v15);
     }
     v7 = *((_QWORD *)this + 11);
-    v8 = v17;
-    if ( *(_QWORD *)(v7 + 8) != v17 )
+    Ptr = v17.Ptr;
+    if ( *(PVOID *)(v7 + 8) != v17.Ptr )
     {
       if ( *(_QWORD *)(v7 + 8) )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)(v7 + 8));
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)(v7 + 8));
       }
-      *(_QWORD *)(v7 + 8) = v8;
-      if ( v8 )
+      *(_QWORD *)(v7 + 8) = Ptr;
+      if ( Ptr )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 8LL))(v8);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 8LL))(Ptr);
       }
     }
     winrt::com_ptr<IApplicationViewCollection>::copy_ref((__int64 *)(v7 + 32), *v5);
     v9 = *((_QWORD *)this + 13);
-    v10 = v17;
-    if ( *(_QWORD *)(v9 + 8) != v17 )
+    v10 = v17.Ptr;
+    if ( *(PVOID *)(v9 + 8) != v17.Ptr )
     {
       if ( *(_QWORD *)(v9 + 8) )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)(v9 + 8));
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)(v9 + 8));
       }
       *(_QWORD *)(v9 + 8) = v10;
       if ( v10 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 8LL))(v10);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v10 + 8LL))(v10);
       }
     }
     winrt::com_ptr<IApplicationViewCollection>::copy_ref((__int64 *)(v9 + 32), *v5);
     v11 = *((_QWORD *)this + 15);
-    v12 = v17;
-    if ( *(_QWORD *)(v11 + 8) != v17 )
+    v12 = v17.Ptr;
+    if ( *(PVOID *)(v11 + 8) != v17.Ptr )
     {
       if ( *(_QWORD *)(v11 + 8) )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)(v11 + 8));
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)(v11 + 8));
       }
       *(_QWORD *)(v11 + 8) = v12;
       if ( v12 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 8LL))(v12);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v12 + 8LL))(v12);
       }
     }
     winrt::com_ptr<IApplicationViewCollection>::copy_ref((__int64 *)(v11 + 32), *v5);
-    v13 = (__int64 *)((char *)this + 152);
-    v14 = v17;
-    if ( *((_QWORD *)this + 19) != v17 )
+    v13 = (_QWORD *)((char *)this + 152);
+    v14 = v17.Ptr;
+    if ( (PVOID)*((_QWORD *)this + 19) != v17.Ptr )
     {
       if ( *v13 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 19);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 19);
       }
       *v13 = v14;
       if ( v14 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 8LL))(v14);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)v14 + 8LL))(v14);
       }
     }
   }
-  if ( v17 )
+  if ( v17.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v17);
   }

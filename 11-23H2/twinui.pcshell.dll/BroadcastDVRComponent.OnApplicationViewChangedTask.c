@@ -396,7 +396,7 @@ LABEL_9:
   v12 = hWnd;
   GetWindowThreadProcessId(hWnd, &dwProcessId);
   v13 = std::make_shared<BroadcastDVRActiveAppInfo,>(&v90);
-  std::shared_ptr<KBViewInfo>::operator=(v69, v13);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v69, v13);
   if ( v91 )
   {
     std::_Ref_count_base::_Decref(v91);

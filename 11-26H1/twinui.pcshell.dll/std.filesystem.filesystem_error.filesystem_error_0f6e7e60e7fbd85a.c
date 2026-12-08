@@ -17,38 +17,39 @@ __int64 __fastcall std::filesystem::filesystem_error::filesystem_error(
         __int64 a1,
         __int64 **a2,
         __int64 **a3,
-        __int128 *a4)
+        __int128 *a4,
+        __int64 a5)
 {
-  const char *v6; // rax
-  __int64 v7; // rcx
-  __int128 v9; // [rsp+20h] [rbp-68h] BYREF
-  __int64 v10; // [rsp+30h] [rbp-58h]
-  _OWORD v11[2]; // [rsp+40h] [rbp-48h] BYREF
+  const char *v7; // rax
+  __int64 v8; // rcx
+  __int128 v10; // [rsp+20h] [rbp-68h] BYREF
+  __int64 v11; // [rsp+30h] [rbp-58h]
+  _OWORD v12[2]; // [rsp+40h] [rbp-48h] BYREF
 
-  v10 = a1;
-  v9 = *a4;
-  std::system_error::system_error((_QWORD *)a1, &v9, a2);
+  v11 = a1;
+  v10 = *a4;
+  std::system_error::system_error((_QWORD *)a1, &v10, a2);
   *(_QWORD *)a1 = &std::filesystem::filesystem_error::`vftable';
   std::wstring::wstring((_QWORD *)(a1 + 40), a3);
   *(_OWORD *)(a1 + 72) = 0LL;
   *(_OWORD *)(a1 + 88) = 0LL;
   std::wstring::wstring(a1 + 72);
-  memset(v11, 0, sizeof(v11));
-  std::wstring::wstring((__int64)v11);
-  v6 = "Unknown exception";
+  memset(v12, 0, sizeof(v12));
+  std::wstring::wstring((__int64)v12);
+  v7 = "Unknown exception";
   if ( *(_QWORD *)(a1 + 8) )
   {
-    v6 = *(const char **)(a1 + 8);
+    v7 = *(const char **)(a1 + 8);
   }
-  v7 = -1LL;
+  v8 = -1LL;
   do
   {
-    ++v7;
+    ++v8;
   }
-  while ( v6[v7] );
-  *(_QWORD *)&v9 = v6;
-  *((_QWORD *)&v9 + 1) = v7;
-  std::filesystem::filesystem_error::_Pretty_message((_QWORD *)(a1 + 104), (__int64)&v9, a3, v11);
-  std::wstring::_Tidy_deallocate((__int64)v11);
+  while ( v7[v8] );
+  *(_QWORD *)&v10 = v7;
+  *((_QWORD *)&v10 + 1) = v8;
+  std::filesystem::filesystem_error::_Pretty_message((_QWORD *)(a1 + 104), (__int64)&v10, a3, v12);
+  std::wstring::_Tidy_deallocate((__int64)v12);
   return a1;
 }

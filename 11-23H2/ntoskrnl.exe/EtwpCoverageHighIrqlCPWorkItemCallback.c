@@ -13,7 +13,7 @@
 
 void __fastcall EtwpCoverageHighIrqlCPWorkItemCallback(int **a1)
 {
-  __int64 v1; // rdi
+  int *v1; // rdi
   __int64 **v2; // r14
   KIRQL v3; // al
   __int64 *v4; // rbx
@@ -34,10 +34,10 @@ void __fastcall EtwpCoverageHighIrqlCPWorkItemCallback(int **a1)
   _QWORD v19[11]; // [rsp+20h] [rbp-58h] BYREF
   int v21; // [rsp+88h] [rbp+10h] BYREF
 
-  v1 = (__int64)(*a1 + 6);
+  v1 = *a1 + 6;
   v21 = 0;
   memset(v19, 0, 24);
-  v2 = (__int64 **)(v1 + 16);
+  v2 = (__int64 **)(v1 + 4);
   while ( 1 )
   {
     v3 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v1);
@@ -92,14 +92,14 @@ LABEL_8:
         v9 += (unsigned int)(v21 + 1);
       }
       while ( (unsigned __int64)v9 < v8 );
-      v2 = (__int64 **)(v1 + 16);
+      v2 = (__int64 **)(v1 + 4);
     }
     if ( v6 )
     {
       ExFreePoolWithTag(v4, 'VwtE');
     }
   }
-  v4 = *(__int64 **)(v1 + 8);
+  v4 = (__int64 *)*((_QWORD *)v1 + 1);
   if ( v4[4] < (unsigned __int64)v4[3] )
   {
     v6 = 0;
@@ -107,7 +107,7 @@ LABEL_8:
   }
   v4[3] = (__int64)(v4 + 5);
   v4[4] = (__int64)(v4 + 5);
-  *(_DWORD *)(v1 + 72) = 0;
+  v1[18] = 0;
   KxReleaseSpinLock((volatile signed __int64 *)v1);
   if ( (_DWORD)KiIrqlFlags )
   {

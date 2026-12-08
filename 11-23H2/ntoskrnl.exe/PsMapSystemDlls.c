@@ -15,7 +15,7 @@ __int64 __fastcall PsMapSystemDlls(__int64 a1, int a2)
 {
   int v2; // ebx
   int v5; // r14d
-  int v6; // ebp
+  __int64 v6; // rbp
   int v7; // r15d
   __int64 v8; // rsi
   _UNKNOWN **v9; // rdx
@@ -35,7 +35,7 @@ __int64 __fastcall PsMapSystemDlls(__int64 a1, int a2)
   v6 = *(_QWORD *)(a1 + 1408) != 0LL;
   if ( (*(_BYTE *)(a1 + 992) & 1) != 0 )
   {
-    v6 = 2;
+    LODWORD(v6) = 2;
   }
   v7 = 0;
   v8 = 0LL;
@@ -46,14 +46,14 @@ __int64 __fastcall PsMapSystemDlls(__int64 a1, int a2)
     {
       if ( v8 )
       {
-        if ( v6 == 1 )
+        if ( (_DWORD)v6 == 1 )
         {
           if ( v7 != (unsigned int)PsWow64GetProcessNtdllType(a1) )
           {
             goto LABEL_7;
           }
         }
-        else if ( v6 != 2 || ((_DWORD)v9[1] & 0x40) == 0 )
+        else if ( (_DWORD)v6 != 2 || ((_DWORD)v9[1] & 0x40) == 0 )
         {
           goto LABEL_7;
         }
@@ -71,7 +71,7 @@ LABEL_7:
       goto LABEL_8;
     }
   }
-  if ( v6 == 1 )
+  if ( (_DWORD)v6 == 1 )
   {
     v2 = -1073741405;
   }

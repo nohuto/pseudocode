@@ -12,7 +12,7 @@
 
 void __fastcall MiProtectNonPagedPool(volatile __int64 *a1, unsigned int a2, __int64 *a3)
 {
-  signed __int64 v3; // rbx
+  volatile __int64 v3; // rbx
   __int64 v5; // rbp
   __int64 v7; // rcx
   __int64 v8; // rsi
@@ -25,8 +25,8 @@ void __fastcall MiProtectNonPagedPool(volatile __int64 *a1, unsigned int a2, __i
   __int16 v15; // r10
   __int64 v16; // rdx
   __int64 v17; // rdi
-  unsigned __int64 v18; // rbx
-  unsigned int v19; // [rsp+68h] [rbp+10h] BYREF
+  volatile __int64 v18; // rbx
+  _KSCHEDULING_GROUP_POLICY v19; // [rsp+68h] [rbp+10h] BYREF
 
   v3 = *a1;
   v5 = a2;
@@ -37,7 +37,7 @@ void __fastcall MiProtectNonPagedPool(volatile __int64 *a1, unsigned int a2, __i
     if ( a2 == 24 )
     {
       TransitionPte = MiMakeTransitionPte(v7, 24);
-      v19 = 0;
+      v19.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
       {
         do
@@ -64,7 +64,7 @@ void __fastcall MiProtectNonPagedPool(volatile __int64 *a1, unsigned int a2, __i
       goto LABEL_18;
     }
     ValidPte = MiMakeValidPte((unsigned __int64)a1, ((unsigned __int64)v3 >> 12) & 0xFFFFFFFFFFLL, a2 | 0x80000000);
-    v19 = 0;
+    v19.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
     {
       do
@@ -117,7 +117,7 @@ LABEL_18:
     v16 = (v13 >> 12) & 0xFFFFFFFFFFLL;
     v17 = 48 * v16 - 0x220000000000LL;
     v18 = MiMakeValidPte((unsigned __int64)a1, v16, (unsigned int)v5 | 0x80000000);
-    v19 = 0;
+    v19.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 24), 0x3FuLL) )
     {
       do

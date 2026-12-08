@@ -38,7 +38,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootPhysicalDev
   HMODULE KernelBaseModuleHandle; // rax
   HMONITOR v7; // rsi
   bool IsTransitionScreenShown; // al
-  __int64 v9; // rcx
+  RTL_SRWLOCK *v9; // rcx
   __int64 *v10; // rbx
   unsigned int *v11; // rax
   __int64 *v12; // rbx
@@ -53,7 +53,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootPhysicalDev
   POINT pt; // [rsp+100h] [rbp+67h] BYREF
   unsigned int v22; // [rsp+108h] [rbp+6Fh] BYREF
   __int64 v23; // [rsp+110h] [rbp+77h] BYREF
-  volatile signed __int32 *v24; // [rsp+118h] [rbp+7Fh] BYREF
+  struct IUnknown v24; // [rsp+118h] [rbp+7Fh] BYREF
 
   pt = a1;
   tip2::open_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>>(
@@ -95,11 +95,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootPhysicalDev
   pt = 0LL;
   v7 = MonitorFromPoint(0LL, 1u);
   IsTransitionScreenShown = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::IsTransitionScreenShown(*(RTL_SRWLOCK **)a2);
-  v9 = *(_QWORD *)a2;
+  v9 = *(RTL_SRWLOCK **)a2;
   if ( IsTransitionScreenShown )
   {
     v10 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen(
-            v9,
+            (__int64)v9,
             (__int64 *)&v24);
     v23 = 1200000000LL;
     pt.x = 7;
@@ -109,19 +109,19 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootPhysicalDev
     winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
       (__int64 **)v10,
       v11,
-      (unsigned int *)&pt,
+      &pt,
       &v23);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
   }
   else
   {
-    v12 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen(v9, &v17);
+    v12 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen((__int64)v9, &v17);
     pt.x = 2;
     v20 = v14;
     v15 = 1200000000LL;
     v22 = 7;
     v13 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-            *(__int64 **)a2,
+            *(RTL_SRWLOCK **)a2,
             &v16);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)v13,
@@ -135,8 +135,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootPhysicalDev
       &v20,
       (__int64)v7,
       0,
-      (int *)&pt);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v24);
+      &pt);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v24);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
     winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::IsTransitionScreenShown(

@@ -68,7 +68,7 @@ __int64 __fastcall CExtensionListContextMenu::_AddPinUnpinVerb(__int64 a1, unsig
       v8 = -2147467259;
       memset(string, 0, 24);
       if ( Windows::Internal::ResourceString::FindAndSize(
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              (v27 != 0) + 8901,
              v9,
              (const unsigned __int16 **)&v29,

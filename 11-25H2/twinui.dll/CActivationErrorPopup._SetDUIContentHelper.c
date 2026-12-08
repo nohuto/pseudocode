@@ -97,7 +97,7 @@ LABEL_14:
                 v24 = 0LL;
                 v22 = 0;
                 if ( Windows::Internal::ResourceString::FindAndSize(
-                       &_ImageBase,
+                       (HINSTANCE)&_ImageBase,
                        v14,
                        v13,
                        (const unsigned __int16 **)&v24,

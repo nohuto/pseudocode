@@ -13,7 +13,7 @@
  *     KiSetVirtualHeteroClockIntervalRequest
  */
 
-__int64 __fastcall KeUpdatePendingQosRequest(__int64 a1)
+__int64 __fastcall KeUpdatePendingQosRequest(struct _KPRCB *a1)
 {
   char v1; // bl
   __int64 result; // rax
@@ -30,14 +30,14 @@ __int64 __fastcall KeUpdatePendingQosRequest(__int64 a1)
   v1 = 0;
   if ( !KiClockTimerPerCpuTickScheduling )
   {
-    if ( (*(_DWORD *)(a1 + 236) & 0x300) != 0 )
+    if ( (a1->PrcbFlags.PrcbFlags & 0x300) != 0 )
     {
       result = (unsigned int)_InterlockedIncrement(&KiPendingVirtualHeteroRequest);
       if ( (_DWORD)result != 1 )
       {
         return result;
       }
-      if ( !*(_BYTE *)(a1 + 33) )
+      if ( !a1->ClockOwner )
       {
 LABEL_5:
         if ( !qword_140C42738 )
@@ -56,7 +56,7 @@ LABEL_5:
       {
         return result;
       }
-      if ( !*(_BYTE *)(a1 + 33) )
+      if ( !a1->ClockOwner )
       {
         goto LABEL_5;
       }
@@ -79,7 +79,7 @@ LABEL_5:
     }
     SchedulerAssist[5] |= v7;
   }
-  if ( (*(_DWORD *)(a1 + 236) & 0x300) != 0 )
+  if ( (a1->PrcbFlags.PrcbFlags & 0x300) != 0 )
   {
     if ( KiQosHysteresisTimerPeriod )
     {
@@ -102,7 +102,7 @@ LABEL_5:
       v10[5] &= v11;
       if ( v4 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

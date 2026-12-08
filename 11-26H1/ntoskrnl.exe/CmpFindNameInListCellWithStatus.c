@@ -47,7 +47,7 @@ __int64 __fastcall CmpFindNameInListCellWithStatus(
   WCHAR v30; // [rsp+30h] [rbp-68h]
   __int64 v31; // [rsp+38h] [rbp-60h] BYREF
   unsigned int *v32; // [rsp+40h] [rbp-58h]
-  __int128 v33; // [rsp+48h] [rbp-50h] BYREF
+  UNICODE_STRING v33; // [rsp+48h] [rbp-50h] BYREF
   int v37; // [rsp+C0h] [rbp+28h]
 
   v31 = 0LL;
@@ -75,14 +75,14 @@ __int64 __fastcall CmpFindNameInListCellWithStatus(
       v14 = (*(_BYTE *)(CellPaged + 16) & 1) == 0;
       v18 = (const WCHAR *)(CellPaged + 20);
       v19 = *(unsigned __int16 *)(CellPaged + 2);
-      *((_QWORD *)&v33 + 1) = CellPaged + 20;
-      LOWORD(v33) = v19;
-      WORD1(v33) = v19;
+      v33.Buffer = (wchar_t *)(CellPaged + 20);
+      v33.Length = v19;
+      v33.MaximumLength = v19;
       if ( v14 )
       {
         if ( v12 )
         {
-          v22 = -(int)CmpCompareCompressedName((__int64)&v33, v8[1], *(_WORD *)v8, 0);
+          v22 = -(int)CmpCompareCompressedName(&v33, v8[1], *(_WORD *)v8, 0);
         }
         else
         {

@@ -80,7 +80,7 @@ LABEL_7:
   v12 = (int)*(float *)(a1 + 152);
   pt.x = v11;
   v15 = v12;
-  SoftLandingTelemetry::SoftLandingBubbleDimensions<int &,int &>((int *)&pt, &v15);
+  SoftLandingTelemetry::SoftLandingBubbleDimensions<int &,int &>(&pt, &v15);
   rcWork = mi.rcWork;
   if ( a2 < 2 )
   {

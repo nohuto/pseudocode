@@ -21,8 +21,8 @@ __int64 __fastcall CUploadQueueManager::_FlushLayoutQueueToXml(
         unsigned int *a3)
 {
   int v6; // esi
-  __int64 Ptr; // r14
-  unsigned __int64 v8; // r12
+  _QWORD *Ptr; // r14
+  PVOID v8; // r12
   LoggerHelpers *v9; // rcx
   unsigned int v10; // edi
   LoggerHelpers *UnixTimestamp; // r15
@@ -43,27 +43,27 @@ __int64 __fastcall CUploadQueueManager::_FlushLayoutQueueToXml(
 
   v6 = 0;
   wil::AcquireSRWLockExclusive(&v26, this + 10);
-  Ptr = (__int64)this[11].Ptr;
-  v8 = (unsigned __int64)this[12].Ptr;
+  Ptr = this[11].Ptr;
+  v8 = this[12].Ptr;
   v25[2] = (__int64)this[13].Ptr;
   v25[3] = (__int64)this[14].Ptr;
-  v25[0] = Ptr;
-  v25[1] = v8;
+  v25[0] = (__int64)Ptr;
+  v25[1] = (__int64)v8;
   this[11].Ptr = 0LL;
   this[13].Ptr = 0LL;
   this[12].Ptr = 0LL;
   this[14].Ptr = 0LL;
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v26);
-  *a3 = v8;
+  *a3 = (unsigned int)v8;
   v10 = 0;
-  while ( v10 < v8 )
+  while ( v10 < (unsigned __int64)v8 )
   {
     UnixTimestamp = (LoggerHelpers *)LoggerHelpers::GetUnixTimestamp(v9);
     v22 = 0LL;
     v23 = 0LL;
     v24 = 0LL;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v22);
-    v12 = *(_QWORD *)(Ptr + 8LL * v10);
+    v12 = Ptr[v10];
     v23 = -1LL;
     v24 = -1LL;
     v6 = CJsonSerializer::StringifyJsonArray(
@@ -82,15 +82,10 @@ __int64 __fastcall CUploadQueueManager::_FlushLayoutQueueToXml(
       if ( v6 >= 0 )
       {
         v15 = v22;
-        v6 = XMLSerializer::AddEvent(a2, **(const WCHAR ***)(Ptr + 8LL * v10), (const WCHAR *)v19, v22, 1);
+        v6 = XMLSerializer::AddEvent(a2, *(const WCHAR **)Ptr[v10], (const WCHAR *)v19, v22, 1);
         if ( v6 >= 0 && (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
         {
-          McTemplateU0zzz_EventWriteTransfer(
-            v17,
-            v16,
-            **(const wchar_t ***)(Ptr + 8LL * v10),
-            (const wchar_t *)v19,
-            v15);
+          McTemplateU0zzz_EventWriteTransfer(v17, v16, *(const wchar_t **)Ptr[v10], (const wchar_t *)v19, v15);
         }
       }
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);

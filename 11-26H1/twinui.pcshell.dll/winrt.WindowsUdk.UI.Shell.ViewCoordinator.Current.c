@@ -20,7 +20,7 @@ _QWORD *__fastcall winrt::WindowsUdk::UI::Shell::ViewCoordinator::Current(_QWORD
   {
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::UI::Shell::ViewCoordinator,winrt::WindowsUdk::UI::Shell::IViewCoordinatorStatics>,
-      a1);
+      (struct IUnknown *)a1);
     _InterlockedDecrement64(&qword_18092FAC8);
   }
   else

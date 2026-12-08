@@ -14,7 +14,7 @@ NTSTATUS __fastcall RaUnitStorageNotificationGetInfoIoctl(__int64 a1, __int64 a2
   int v3; // ebx
   __int64 v5; // rax
   __int64 v6; // rcx
-  int v7; // r15d
+  NTSTATUS v7; // r15d
   bool v9; // zf
   unsigned __int64 v10; // rcx
   __int64 v11; // rdx
@@ -48,7 +48,7 @@ NTSTATUS __fastcall RaUnitStorageNotificationGetInfoIoctl(__int64 a1, __int64 a2
   *(_QWORD *)(a2 + 56) = 0LL;
   if ( *(_DWORD *)(v5 + 16) < 0x28u || *(_DWORD *)(v5 + 8) < 0x1028u )
   {
-    v7 = -1073741789;
+    v7 = STATUS_BUFFER_TOO_SMALL;
   }
   else
   {
@@ -61,11 +61,11 @@ NTSTATUS __fastcall RaUnitStorageNotificationGetInfoIoctl(__int64 a1, __int64 a2
         *(_QWORD *)(a2 + 184) = v5 + 72;
         return IofCallDriver(*(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 24) + 8LL), (PIRP)a2);
       }
-      v7 = -1073741822;
+      v7 = STATUS_NOT_IMPLEMENTED;
     }
     else
     {
-      v7 = -1073741811;
+      v7 = STATUS_INVALID_PARAMETER;
     }
   }
   v9 = StorEtwLoggingEnabled == 0;

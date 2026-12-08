@@ -37,7 +37,7 @@ void __fastcall CProjectedShadowScene::~CProjectedShadowScene(CProjectedShadowSc
   {
     CBaseObject::Release(v5);
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 6);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 5);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 6);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 5);
   CBaseObject::~CBaseObject(this);
 }

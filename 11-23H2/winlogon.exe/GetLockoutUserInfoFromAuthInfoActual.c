@@ -35,7 +35,7 @@ __int64 __fastcall GetLockoutUserInfoFromAuthInfoActual(
   unsigned __int16 *v19; // r15
   __int64 v20; // r9
   int ConnectedAccountUserInfo; // ebx
-  CUser *v22; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v22; // rcx
   unsigned __int16 v23; // dx
   int v25; // [rsp+20h] [rbp-10h]
 
@@ -56,15 +56,11 @@ __int64 __fastcall GetLockoutUserInfoFromAuthInfoActual(
   v17 = ParseUserInfo(a4, cbAuthBuffer, &a8, &a7, (unsigned __int16 **)&lpAccountName);
   if ( v17 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x24u,
-        (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
-        v17);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x24u, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, v17);
     }
     goto LABEL_7;
   }
@@ -80,9 +76,9 @@ __int64 __fastcall GetLockoutUserInfoFromAuthInfoActual(
       if ( ConnectedAccountUserInfo )
       {
         v22 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_24;
         }
@@ -96,19 +92,15 @@ __int64 __fastcall GetLockoutUserInfoFromAuthInfoActual(
       if ( ConnectedAccountUserInfo )
       {
         v22 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_24;
         }
         v23 = 37;
 LABEL_23:
-        WPP_SF_D(
-          *((_QWORD *)v22 + 2),
-          v23,
-          (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids,
-          ConnectedAccountUserInfo);
+        WPP_SF_D(v22->Logger, v23, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, ConnectedAccountUserInfo);
 LABEL_24:
         v13 = ConnectedAccountUserInfo;
         goto LABEL_16;

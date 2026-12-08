@@ -101,8 +101,8 @@ void __stdcall KeUnstackDetachProcess(PRKAPC_STATE ApcState)
         {
           break;
         }
-        KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 0);
-        KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, &v33);
+        KiReleaseThreadLockLowerIrql(CurrentThread, 0);
+        KiAcquireThreadLockRaiseToDpc(CurrentThread, &v33);
       }
       if ( !CurrentThread->ApcStateIndex
         || (CurrentThread->ApcState.InProgressFlags & 1) != 0

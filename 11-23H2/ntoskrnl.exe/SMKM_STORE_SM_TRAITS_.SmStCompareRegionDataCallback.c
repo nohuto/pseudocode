@@ -26,8 +26,8 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStCompareRegionDataCallback(
   _BYTE *v11; // r8
   __int64 v12; // rcx
   unsigned __int64 v13; // r12
-  unsigned int *v14; // r13
-  unsigned int *v15; // rax
+  unsigned __int16 *v14; // r13
+  unsigned __int16 *v15; // rax
   unsigned __int64 v16; // rax
   unsigned int *v17; // r10
   __int64 v18; // rax
@@ -40,7 +40,7 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStCompareRegionDataCallback(
   void *Buf2; // [rsp+48h] [rbp-70h]
   void *Buf1; // [rsp+50h] [rbp-68h]
   unsigned __int64 v27; // [rsp+60h] [rbp-58h]
-  unsigned int *i; // [rsp+68h] [rbp-50h]
+  unsigned __int16 *i; // [rsp+68h] [rbp-50h]
   unsigned int *v29; // [rsp+C0h] [rbp+8h]
 
   v5 = 0;
@@ -66,8 +66,8 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStCompareRegionDataCallback(
   {
     v11 = (_BYTE *)(v7 + 6021);
 LABEL_8:
-    v14 = (unsigned int *)(a2 + 4);
-    v15 = (unsigned int *)((char *)a2 + a2[3]);
+    v14 = a2 + 4;
+    v15 = (unsigned __int16 *)((char *)a2 + a2[3]);
     for ( i = v15; ; v15 = i )
     {
       if ( v14 >= v15 )
@@ -76,11 +76,11 @@ LABEL_24:
         v10 = (volatile signed __int32 *)(v7 + 6596);
         goto LABEL_25;
       }
-      Buf1 = (void *)(v13 + *v14);
+      Buf1 = (void *)(v13 + *(unsigned int *)v14);
       *((_BYTE *)v14 + 7) = 16;
-      v16 = (unsigned __int64)&v14[2 * *((unsigned __int8 *)v14 + 6) + 2];
+      v16 = (unsigned __int64)&v14[4 * *((unsigned __int8 *)v14 + 6) + 4];
       v27 = v16;
-      v17 = v14 + 2;
+      v17 = (unsigned int *)(v14 + 4);
       while ( 1 )
       {
         v29 = v17;
@@ -133,11 +133,11 @@ LABEL_20:
         }
 LABEL_33:
         Buf2 = (void *)(v6 + v17[1]);
-        if ( (unsigned int)SMKM_STORE<SM_TRAITS>::SmStCheckResident((__int64)Buf2, *((unsigned __int16 *)v14 + 2)) == 1 )
+        if ( (unsigned int)SMKM_STORE<SM_TRAITS>::SmStCheckResident((__int64)Buf2, v14[2]) == 1 )
         {
-          if ( !memcmp(Buf1, Buf2, *((unsigned __int16 *)v14 + 2)) )
+          if ( !memcmp(Buf1, Buf2, v14[2]) )
           {
-            *((_BYTE *)v14 + 7) = ((char *)v29 - (char *)(v14 + 2)) >> 3;
+            *((_BYTE *)v14 + 7) = ((char *)v29 - (char *)(v14 + 4)) >> 3;
           }
           if ( *((_BYTE *)v14 + 7) != 16 )
           {
@@ -148,7 +148,7 @@ LABEL_33:
         v11 = (_BYTE *)(v7 + 6021);
         v16 = v27;
       }
-      v14 += 2 * *((unsigned __int8 *)v14 + 6) + 2;
+      v14 += 4 * *((unsigned __int8 *)v14 + 6) + 4;
       v11 = (_BYTE *)(v7 + 6021);
     }
   }

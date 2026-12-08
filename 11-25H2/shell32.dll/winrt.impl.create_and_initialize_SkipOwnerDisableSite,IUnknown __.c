@@ -8,26 +8,26 @@
  *     ??2@YAPEAX_K@Z
  */
 
-_QWORD *winrt::impl::create_and_initialize<SkipOwnerDisableSite,IUnknown *>()
+_QWORD *winrt::impl::create_and_initialize<SkipOwnerDisableSite,IUnknown *>(__int64 a1)
 {
-  _QWORD *v0; // rax
-  _QWORD *v1; // rbx
-  _QWORD *v2; // rcx
-  __int64 v3; // r9
+  _QWORD *v1; // rax
+  _QWORD *v2; // rbx
+  _QWORD *v3; // rcx
+  struct IUnknown *v4; // r9
 
-  v0 = operator new(0x20uLL);
-  v1 = v0;
-  if ( !v0 )
+  v1 = operator new(0x20uLL);
+  v2 = v1;
+  if ( !v1 )
   {
     return 0LL;
   }
-  winrt::impl::producers_base<SkipOwnerDisableSite,std::tuple<IServiceProvider>>::producers_base<SkipOwnerDisableSite,std::tuple<IServiceProvider>>(v0);
+  winrt::impl::producers_base<SkipOwnerDisableSite,std::tuple<IServiceProvider>>::producers_base<SkipOwnerDisableSite,std::tuple<IServiceProvider>>(v1);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  v2[2] = 1LL;
+  v3[2] = 1LL;
+  *v3 = &winrt::impl::heap_implements<SkipOwnerDisableSite>::`vftable'{for `winrt::impl::producers_base<SkipOwnerDisableSite,std::tuple<IServiceProvider>>'};
+  v3[1] = &winrt::impl::heap_implements<SkipOwnerDisableSite>::`vftable'{for `winrt::impl::root_implements<SkipOwnerDisableSite,IServiceProvider>'};
+  wil::com_ptr_t<CFSIDLData,wil::err_returncode_policy>::com_ptr_t<CFSIDLData,wil::err_returncode_policy>(v3 + 3, v4);
   *v2 = &winrt::impl::heap_implements<SkipOwnerDisableSite>::`vftable'{for `winrt::impl::producers_base<SkipOwnerDisableSite,std::tuple<IServiceProvider>>'};
   v2[1] = &winrt::impl::heap_implements<SkipOwnerDisableSite>::`vftable'{for `winrt::impl::root_implements<SkipOwnerDisableSite,IServiceProvider>'};
-  wil::com_ptr_t<CFSIDLData,wil::err_returncode_policy>::com_ptr_t<CFSIDLData,wil::err_returncode_policy>(v2 + 3, v3);
-  *v1 = &winrt::impl::heap_implements<SkipOwnerDisableSite>::`vftable'{for `winrt::impl::producers_base<SkipOwnerDisableSite,std::tuple<IServiceProvider>>'};
-  v1[1] = &winrt::impl::heap_implements<SkipOwnerDisableSite>::`vftable'{for `winrt::impl::root_implements<SkipOwnerDisableSite,IServiceProvider>'};
-  return v1;
+  return v2;
 }

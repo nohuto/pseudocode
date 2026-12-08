@@ -27,7 +27,7 @@ void __fastcall CTouchProcessor::UpdateThreadPointerList(
   WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   char v11; // dl
   char v12; // r8
-  _ERESOURCE **v13; // rbx
+  PERESOURCE *v13; // rbx
   _ERESOURCE *v14; // rcx
   USHORT v15; // ax
   __int64 v16; // r15
@@ -43,7 +43,7 @@ void __fastcall CTouchProcessor::UpdateThreadPointerList(
   __int64 v26; // rax
   char v27[24]; // [rsp+48h] [rbp-50h] BYREF
   char v28; // [rsp+60h] [rbp-38h]
-  struct _KTHREAD **v29; // [rsp+68h] [rbp-30h]
+  PERESOURCE *v29; // [rsp+68h] [rbp-30h]
 
   v6 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
@@ -63,7 +63,7 @@ void __fastcall CTouchProcessor::UpdateThreadPointerList(
   }
   v8 = this + 4;
   v28 = 0;
-  v29 = (struct _KTHREAD **)(this + 4);
+  v29 = this + 4;
   if ( ExIsResourceAcquiredExclusiveLite(this[4]) || ExIsResourceAcquiredSharedLite(*v8) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 119);
@@ -170,11 +170,11 @@ LABEL_47:
     }
   }
 LABEL_23:
-  v13 = (_ERESOURCE **)v29;
-  if ( v29[1] != KeGetCurrentThread() )
+  v13 = v29;
+  if ( v29[1] != (PERESOURCE)KeGetCurrentThread() )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 324);
-    v13 = (_ERESOURCE **)v29;
+    v13 = v29;
   }
   if ( v28 )
   {
@@ -184,7 +184,7 @@ LABEL_23:
     }
     v26 = SGDGetUserSessionState(v10);
     CTouchProcessor::UnreferenceMsgDataFromGuard(*(struct _KTHREAD ***)(v26 + 3424), 0LL);
-    v13 = (_ERESOURCE **)v29;
+    v13 = v29;
   }
   if ( !ExIsResourceAcquiredExclusiveLite(*v13) && !ExIsResourceAcquiredSharedLite(*v13) )
   {

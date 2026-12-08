@@ -11,14 +11,14 @@
 
 __int64 __fastcall IopValidateQueryInformationParameters(
         char a1,
-        __int64 a2,
-        unsigned __int64 a3,
+        struct _KTHREAD *a2,
+        PIO_STATUS_BLOCK a3,
         unsigned __int64 a4,
         unsigned int Length,
         signed int a6)
 {
   unsigned int v6; // eax
-  __int64 v7; // rax
+  _KPROCESS *Process; // rax
   unsigned __int64 v9; // rcx
   unsigned __int64 v10; // rcx
   __int16 v11; // dx
@@ -38,13 +38,14 @@ __int64 __fastcall IopValidateQueryInformationParameters(
   }
   if ( Length >= v6 )
   {
-    if ( a3 >= 0x7FFFFFFF0000LL )
+    if ( (unsigned __int64)a3 >= 0x7FFFFFFF0000LL )
     {
-      a3 = 0x7FFFFFFF0000LL;
+      a3 = (PIO_STATUS_BLOCK)0x7FFFFFFF0000LL;
     }
-    *(_DWORD *)a3 = *(_DWORD *)a3;
-    v7 = *(_QWORD *)(a2 + 184);
-    if ( *(_QWORD *)(v7 + 1408) && ((v11 = *(_WORD *)(v7 + 2412), v11 == 332) || v11 == 452) )
+    a3->Status = a3->Status;
+    Process = a2->ApcState.Process;
+    if ( Process[1].Affinity.StaticBitmap[30]
+      && ((v11 = WORD2(Process[2].Affinity.StaticBitmap[20]), v11 == 332) || v11 == 452) )
     {
       ProbeForWrite((volatile void *)a4, Length, 4u);
     }

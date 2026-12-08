@@ -13,7 +13,7 @@
 
 __int64 __fastcall MmStoreIsVirtualAddressPoisoned(unsigned __int64 a1)
 {
-  struct _LIST_ENTRY **p_Blink; // rsi
+  _KPROCESS *v2; // rsi
   struct _LIST_ENTRY *VadForAddress; // rbx
   ULONG_PTR v4; // rdi
   KIRQL v5; // bp
@@ -22,10 +22,10 @@ __int64 __fastcall MmStoreIsVirtualAddressPoisoned(unsigned __int64 a1)
   unsigned __int64 v8; // rax
   __int64 v9; // rdx
 
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
+  v2 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
   VadForAddress = MiStoreGetVadForAddress(a1);
   v4 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v5 = MiLockWorkingSetShared((__int64)p_Blink);
+  v5 = MiLockWorkingSetShared(v2);
   MiMakeSystemAddressValid(v4, (LODWORD(VadForAddress[3].Flink) >> 10) & 0x7F, v5, 2);
   v6 = *(_QWORD *)v4;
   v7 = 0;
@@ -48,8 +48,8 @@ __int64 __fastcall MmStoreIsVirtualAddressPoisoned(unsigned __int64 a1)
       LOBYTE(v7) = ((v6 >> 5) & 0x1F) == 24;
     }
   }
-  MiUnlockPageTableInternal((__int64)p_Blink, ((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+  MiUnlockPageTableInternal((__int64)v2, ((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   LOBYTE(v9) = v5;
-  MiUnlockWorkingSetShared((__int64)p_Blink, v9);
+  MiUnlockWorkingSetShared((__int64)v2, v9);
   return v7;
 }

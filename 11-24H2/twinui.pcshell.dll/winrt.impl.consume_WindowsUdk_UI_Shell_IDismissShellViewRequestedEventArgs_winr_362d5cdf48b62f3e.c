@@ -35,21 +35,22 @@
  */
 
 __int64 __fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-        __int64 *a1)
+        struct IUnknown *a1,
+        __int64 a2)
 {
-  __int64 v1; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   __int64 result; // rax
-  __int64 v3; // r8
-  unsigned int v4; // [rsp+20h] [rbp-28h] BYREF
-  __int128 v5; // [rsp+28h] [rbp-20h]
+  __int64 v4; // r8
+  unsigned int v5; // [rsp+20h] [rbp-28h] BYREF
+  __int128 v6; // [rsp+28h] [rbp-20h]
 
-  v1 = *a1;
-  v4 = 0;
-  v5 = 0LL;
-  result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 72LL))(v1);
+  lpVtbl = a1->lpVtbl;
+  v5 = 0;
+  v6 = 0LL;
+  result = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64))lpVtbl->QueryInterface + 9))(lpVtbl, a2);
   if ( (int)result < 0 )
   {
-    winrt::throw_hresult(result, &v4, v3);
+    winrt::throw_hresult(result, &v5, v4);
   }
   return result;
 }

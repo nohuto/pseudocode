@@ -28,7 +28,7 @@ void __fastcall CImage::SetBitmapSource(CImage *this, struct CBitmapSource *a2)
 {
   CBaseObject *v2; // r8
   _DWORD *v4; // rax
-  int v5; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v5; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (CBaseObject *)*((_QWORD *)this + 29);
   if ( v2 != a2 )

@@ -18,7 +18,7 @@ __int64 __fastcall CUser::RetrieveLastLogonInfo(_LUID *this)
   NTSTATUS LogonSessionData; // esi
   char *v4; // r8
   int v5; // eax
-  CUser *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned __int16 v7; // dx
   void *v8; // rax
   __int64 v9; // rax
@@ -32,12 +32,12 @@ __int64 __fastcall CUser::RetrieveLastLogonInfo(_LUID *this)
   LogonSessionData = LsaGetLogonSessionData(this + 16, (PSECURITY_LOGON_SESSION_DATA *)&Buffer);
   if ( LogonSessionData < 0 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x96u,
         (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
         LogonSessionData);
@@ -53,13 +53,13 @@ __int64 __fastcall CUser::RetrieveLastLogonInfo(_LUID *this)
     {
       v2 = 5;
       v6 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v7 = 148;
 LABEL_22:
-        WPP_SF_(*((_QWORD *)v6 + 2), v7, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+        WPP_SF_(v6->Logger, v7, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
         goto LABEL_28;
       }
       goto LABEL_28;
@@ -106,9 +106,9 @@ LABEL_11:
     }
   }
   v6 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v7 = 149;
     goto LABEL_22;

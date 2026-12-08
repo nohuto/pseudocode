@@ -15,7 +15,7 @@ __int64 __fastcall wil::details::lambda_call__lambda_a1f4628bae528cdac4594b5dcc8
   if ( a1[8] )
   {
     a1[8] = 0;
-    return wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(*(_QWORD *)a1 + 144LL));
+    return wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)(*(_QWORD *)a1 + 144LL));
   }
   return result;
 }

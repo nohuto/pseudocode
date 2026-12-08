@@ -51,7 +51,7 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
   void *p; // [rsp+58h] [rbp-21h] BYREF
   void *v26; // [rsp+60h] [rbp-19h] BYREF
   void *v27; // [rsp+68h] [rbp-11h] BYREF
-  __int64 v28; // [rsp+70h] [rbp-9h] BYREF
+  IEnumAssocHandlers *v28; // [rsp+70h] [rbp-9h] BYREF
   __int64 v29; // [rsp+78h] [rbp-1h] BYREF
   LPVOID pv; // [rsp+80h] [rbp+7h] BYREF
   __int64 v31; // [rsp+88h] [rbp+Fh]
@@ -65,7 +65,7 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
     goto LABEL_49;
   }
   v28 = 0LL;
-  appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, const GUID *, GUID *, __int64 *))(**((_QWORD **)this + 5) + 24LL))(
+  appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, const GUID *, GUID *, IEnumAssocHandlers **))(**((_QWORD **)this + 5) + 24LL))(
                *((_QWORD *)this + 5),
                0LL,
                &BHID_EnumAssocHandlers,
@@ -187,7 +187,7 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
             (*(void (__fastcall **)(void *))(*(_QWORD *)v26 + 16LL))(v26);
           }
         }
-        DPA_DestroyCallback((HDPA)v13, DPA_ReleaseCB<IChildId>, 0LL);
+        DPA_DestroyCallback((HDPA)v13, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IChildId>, 0LL);
         v23 = 0LL;
       }
       else
@@ -196,7 +196,7 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
       }
       if ( v10 )
       {
-        DPA_DestroyCallback(v10, DPA_ReleaseCB<IChildId>, 0LL);
+        DPA_DestroyCallback(v10, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IChildId>, 0LL);
         v10 = 0LL;
         hdpa = 0LL;
       }
@@ -214,10 +214,10 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v20 + 16LL))(v20);
       }
     }
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 16LL))(v28);
+    ((void (__fastcall *)(IEnumAssocHandlers *))v28->lpVtbl->Release)(v28);
     if ( v10 )
     {
-      DPA_DestroyCallback(v10, CQueueItem::AppliesTo, 0LL);
+      DPA_DestroyCallback(v10, (PFNDAENUMCALLBACK)CQueueItem::AppliesTo, 0LL);
       DPA_Destroy(0LL);
     }
     if ( appended >= 0 )

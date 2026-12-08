@@ -41,8 +41,7 @@ void __fastcall MiMirrorComplete(__int64 a1, __int64 a2)
     v3 = *(unsigned __int8 *)(a1 + 20);
     if ( KiIrqlFlags )
     {
-      LOBYTE(a2) = *(_BYTE *)(a1 + 20);
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), *(_BYTE *)(a1 + 20));
     }
     __writecr8(v3);
   }
@@ -56,7 +55,7 @@ void __fastcall MiMirrorComplete(__int64 a1, __int64 a2)
     _InterlockedDecrement(&dword_140E36998);
     KeSetEvent(&stru_140E2F070, 0, 0);
   }
-  MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, *(_QWORD *)(a1 + 24));
+  MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, *(struct _KTHREAD **)(a1 + 24));
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E2EF48, 0LL, 17LL) != 17 )
   {
     ExfReleasePushLockShared(&qword_140E2EF48);

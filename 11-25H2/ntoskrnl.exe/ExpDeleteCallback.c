@@ -15,7 +15,7 @@ _QWORD *__fastcall ExpDeleteCallback(__int64 a1)
   _QWORD *v5; // rax
 
   CurrentThread = KeGetCurrentThread();
-  ExpLockCallbackListExclusive((__int64)CurrentThread);
+  ExpLockCallbackListExclusive(CurrentThread);
   v3 = (_QWORD *)(a1 + 40);
   v4 = *v3;
   if ( *(_QWORD **)(*v3 + 8LL) != v3 || (v5 = (_QWORD *)v3[1], (_QWORD *)*v5 != v3) )
@@ -24,5 +24,5 @@ _QWORD *__fastcall ExpDeleteCallback(__int64 a1)
   }
   *v5 = v4;
   *(_QWORD *)(v4 + 8) = v5;
-  return ExpUnlockCallbackListExclusive((__int64)CurrentThread);
+  return ExpUnlockCallbackListExclusive(CurrentThread);
 }

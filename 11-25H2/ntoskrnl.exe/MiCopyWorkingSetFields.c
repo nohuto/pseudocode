@@ -35,7 +35,7 @@ char __fastcall MiCopyWorkingSetFields(__int64 a1, __int64 a2, __int64 a3)
   {
     v8 = (_QWORD *)(a2 + 192);
   }
-  v9 = MiLockWorkingSetShared(a2);
+  v9 = MiLockWorkingSetShared((_KPROCESS *)a2);
   MiLockWorkingSetCoreExclusive(a2);
   v10 = 8LL;
   *(_QWORD *)(a1 + 112) = *(_QWORD *)(a2 + 112);

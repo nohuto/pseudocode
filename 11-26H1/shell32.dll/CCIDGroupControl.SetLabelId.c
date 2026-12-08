@@ -11,14 +11,14 @@
 
 __int64 __fastcall CCIDGroupControl::SetLabelId(LPVOID *this, const unsigned __int16 *a2)
 {
-  const unsigned __int16 **v2; // rbx
+  LPVOID *v2; // rbx
   __int64 v5; // rdx
   __int64 v6; // rcx
   __int64 result; // rax
   HINSTANCE v8; // r9
   const unsigned __int16 *v9; // r8
 
-  v2 = (const unsigned __int16 **)(this + 27);
+  v2 = this + 27;
   CoTaskMemFree(this[27]);
   result = 0LL;
   *v2 = 0LL;
@@ -28,7 +28,7 @@ __int64 __fastcall CCIDGroupControl::SetLabelId(LPVOID *this, const unsigned __i
     v9 = (const unsigned __int16 *)this[29];
     if ( v9 )
     {
-      return DUI_SetDescendentElementText((struct DirectUI::Element *)this, *v2, v9, v8);
+      return DUI_SetDescendentElementText((struct DirectUI::Element *)this, (const unsigned __int16 *)*v2, v9, v8);
     }
   }
   return result;

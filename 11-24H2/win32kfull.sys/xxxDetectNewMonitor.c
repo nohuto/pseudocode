@@ -203,7 +203,7 @@ __int64 __fastcall xxxDetectNewMonitor(struct MOVESIZEDATA *this, struct tagRECT
       v48 = *(_QWORD *)(v91 + 40);
       v49 = *(_WORD *)(*(_QWORD *)(v14 + 40) + 60LL);
       *(_OWORD *)BugCheckParameter3 = 0LL;
-      TransformRectAroundPoint(&v98, *(_WORD *)(v48 + 60), v12, BugCheckParameter3, v49, v78);
+      TransformRectAroundPoint(&v98, *(_WORD *)(v48 + 60), v12, (RECT *)BugCheckParameter3, v49, v78);
       if ( IsNewMonitorRectMostOccupied(
              (RECT *)BugCheckParameter3,
              (RECT *)(*(_QWORD *)(v89 + 40) + 28LL),

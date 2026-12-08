@@ -26,13 +26,13 @@ __int64 __fastcall CCommandWidget::Initialize__lambda_35ada134f71dcf261adcd76b23
   result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
              (LPVOID *)(a1 + 8),
              a3,
-             0xFFFFFFFFFFFFFFFFuLL);
+             (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   if ( (int)result >= 0 )
   {
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
       (LPVOID *)(a1 + 32),
       a4,
-      0xFFFFFFFFFFFFFFFFuLL);
+      (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     *(_DWORD *)(a1 + 64) = a2;
     v9 = (ICommandInvoker *)operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
     v10 = v9;

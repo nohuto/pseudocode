@@ -71,7 +71,7 @@ __int64 RtlpQueryLowBoxId()
       {
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(v2 - 48);
+          ObpPushStackInfo((LIST_ENTRY *)(v2 - 48), 0, 1u, 0x6D6F7441u);
         }
         return (unsigned int)TokenInformation;
       }

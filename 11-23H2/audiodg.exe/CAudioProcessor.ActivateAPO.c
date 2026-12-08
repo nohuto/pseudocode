@@ -77,7 +77,7 @@ __int64 __fastcall CAudioProcessor::ActivateAPO(__int64 a1, __int64 a2, __int64 
   __int64 v53; // [rsp+C8h] [rbp-4C0h]
   __int64 v54; // [rsp+D0h] [rbp-4B8h]
   __int64 *v55; // [rsp+D8h] [rbp-4B0h] BYREF
-  CAPONode **p_APOInList; // [rsp+E8h] [rbp-4A0h]
+  __int64 p_APOInList; // [rsp+E8h] [rbp-4A0h]
   char v57; // [rsp+F0h] [rbp-498h]
   __int64 *v58; // [rsp+F8h] [rbp-490h] BYREF
   __int128 v59; // [rsp+128h] [rbp-460h]
@@ -89,7 +89,7 @@ __int64 __fastcall CAudioProcessor::ActivateAPO(__int64 a1, __int64 a2, __int64 
   v53 = a4;
   v54 = a1;
   *(_QWORD *)&v48 = a1;
-  p_APOInList = (CAPONode **)a4;
+  p_APOInList = a4;
   if ( !a3 )
   {
     v26 = 1982LL;
@@ -229,7 +229,7 @@ LABEL_64:
           (__int64)"avcore\\audiocore\\Engine\\Include\\AudioEngineObjects.h",
           (const char *)(unsigned int)v21);
       }
-      p_APOInList = &APOInList;
+      p_APOInList = (__int64)&APOInList;
       v57 = 1;
       v23 = 0LL;
       v37 = 0LL;

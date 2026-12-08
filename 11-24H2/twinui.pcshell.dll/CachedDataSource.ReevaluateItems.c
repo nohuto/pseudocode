@@ -10,12 +10,12 @@
 
 void __fastcall CachedDataSource::ReevaluateItems(CachedDataSource *this, __int64 a2)
 {
-  __int64 *v3; // rcx
+  struct IUnknown *v3; // rcx
   __int64 v4; // rcx
   void (__fastcall *v5)(__int64, int); // rax
 
-  v3 = (__int64 *)((char *)this + 32);
-  if ( *v3 )
+  v3 = (struct IUnknown *)((char *)this + 32);
+  if ( v3->lpVtbl )
   {
     winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
       v3,

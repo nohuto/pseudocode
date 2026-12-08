@@ -156,9 +156,11 @@
  *     EtwpLogKernelEvent
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall EtwTraceKernelEvent(int a1, int a2, unsigned int a3, __int16 a4, int a5)
 {
   unsigned __int64 v6; // rdi
+  struct _EVENT_DATA_DESCRIPTOR *v8; // r15
   unsigned int v9; // ebx
   bool i; // zf
   __int64 v11; // r10
@@ -166,6 +168,7 @@ __int64 __fastcall EtwTraceKernelEvent(int a1, int a2, unsigned int a3, __int16 
   __int64 v13; // rcx
 
   v6 = a3;
+  v8 = *(struct _EVENT_DATA_DESCRIPTOR **)&a1;
   v9 = *(_DWORD *)(EtwpHostSiloState + 4520);
   for ( i = !_BitScanForward((unsigned int *)&v11, v9); !i; i = !_BitScanForward((unsigned int *)&v11, v9) )
   {
@@ -177,13 +180,13 @@ __int64 __fastcall EtwTraceKernelEvent(int a1, int a2, unsigned int a3, __int16 
       result = v6 >> 29;
       if ( ((unsigned int)v6 & *(_DWORD *)(v13 + 4 * (v6 >> 29)) & 0x1FFFFFFF) != 0 )
       {
-        result = EtwpLogKernelEvent(
-                   a1,
-                   EtwpHostSiloState,
-                   *(unsigned __int8 *)(EtwpHostSiloState + 2 * v11 + 4504),
-                   a2,
-                   a4,
-                   a5);
+        EtwpLogKernelEvent(
+          v8,
+          (_SLIST_ENTRY *)EtwpHostSiloState,
+          *(unsigned __int8 *)(EtwpHostSiloState + 2 * v11 + 4504),
+          a2,
+          a4,
+          a5);
       }
     }
   }

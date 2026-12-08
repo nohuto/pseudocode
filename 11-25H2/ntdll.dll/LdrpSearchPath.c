@@ -40,7 +40,7 @@ __int64 __fastcall LdrpSearchPath(
   wchar_t v16; // ax
   int v17; // r8d
   wchar_t v18; // ax
-  int UnicodeString; // edi
+  int v19; // edi
   wchar_t *Buffer; // rbp
   wchar_t *v21; // r15
   wchar_t *v22; // rbx
@@ -88,8 +88,8 @@ __int64 __fastcall LdrpSearchPath(
   LdrpLogInternal((__int64)"minkernel\\ldr\\ldrfind.c", 1213LL, "LdrpSearchPath", 5, "%wZ\n", (char)v12);
   if ( !*a2 )
   {
-    UnicodeString = LdrpComputeLazyDllPath((__int64)a2);
-    if ( UnicodeString < 0 )
+    v19 = LdrpComputeLazyDllPath((__int64)a2);
+    if ( v19 < 0 )
     {
       goto LABEL_47;
     }
@@ -146,8 +146,8 @@ LABEL_7:
     }
   }
   while ( v14 == a2[2] && !a3 );
-  UnicodeString = LdrpAllocateUnicodeString((__int64)&Destination, v12->Length + 2 + v13);
-  if ( UnicodeString < 0 )
+  v19 = LdrpAllocateUnicodeString(&Destination, v12->Length + 2 + v13);
+  if ( v19 < 0 )
   {
     goto LABEL_47;
   }
@@ -204,7 +204,7 @@ LABEL_7:
           Destination.Length = (_WORD)v24 - (_WORD)Buffer;
           RtlAppendUnicodeStringToString(&Destination, v12);
           v27 = LdrpResolveDllName(&Destination.Length, v44, v46, a7, 0);
-          UnicodeString = v27;
+          v19 = v27;
           if ( v25 )
           {
             if ( v27 >= 0 )
@@ -258,12 +258,12 @@ LABEL_35:
     v21 = *a2;
     v22 = *a2;
   }
-  UnicodeString = -1073741515;
+  v19 = -1073741515;
 LABEL_38:
   v28 = BaseAddress;
   if ( BaseAddress )
   {
-    if ( UnicodeString < 0
+    if ( v19 < 0
       || RtlCompareUnicodeStrings(
            a7->Buffer,
            (unsigned __int64)a7->Length >> 1,
@@ -279,7 +279,7 @@ LABEL_38:
       v32 = *(unsigned __int16 *)v28 + 2;
       v52 = 0;
       v51 = v32;
-      if ( UnicodeString >= 0 )
+      if ( v19 >= 0 )
       {
         v53 = a7->Buffer;
         Length = a7->Length;
@@ -287,11 +287,11 @@ LABEL_38:
         v54 = Length + 2;
       }
       v34 = (const EVENT_DESCRIPTOR *)"\v";
-      if ( UnicodeString < 0 )
+      if ( v19 < 0 )
       {
         v34 = &CurDirDllLoadFailureError;
       }
-      EtwEventWriteNoRegistration(&UserLoaderGuid, v34, (UnicodeString >> 31) + 3, &UserData);
+      EtwEventWriteNoRegistration(&UserLoaderGuid, v34, (v19 >> 31) + 3, &UserData);
     }
     RtlFreeHeap(LdrpHeap, 0, v28);
   }
@@ -301,7 +301,7 @@ LABEL_38:
     Destination.Buffer = 0LL;
   }
   *(_DWORD *)&Destination.Length = 0;
-  if ( UnicodeString >= 0 )
+  if ( v19 >= 0 )
   {
     if ( a4 )
     {
@@ -319,7 +319,7 @@ LABEL_38:
     LdrpSaveLocationsSearched((__int64)a2, (unsigned __int64)v22, v29);
   }
 LABEL_47:
-  LdrpLogInternal((__int64)"minkernel\\ldr\\ldrfind.c", 1533LL, "LdrpSearchPath", 4, "Status: 0x%08lx\n", UnicodeString);
-  LdrpLogInternal((__int64)"minkernel\\ldr\\ldrfind.c", 1534LL, "LdrpSearchPath", 6, "%x\n", UnicodeString);
-  return (unsigned int)UnicodeString;
+  LdrpLogInternal((__int64)"minkernel\\ldr\\ldrfind.c", 1533LL, "LdrpSearchPath", 4, "Status: 0x%08lx\n", v19);
+  LdrpLogInternal((__int64)"minkernel\\ldr\\ldrfind.c", 1534LL, "LdrpSearchPath", 6, "%x\n", v19);
+  return (unsigned int)v19;
 }

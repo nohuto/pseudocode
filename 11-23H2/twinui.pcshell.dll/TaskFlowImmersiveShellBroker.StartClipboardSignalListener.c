@@ -52,7 +52,7 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::StartClipboardSignalListener(
       wil::GetActivationFactory<Windows::Internal::Shell::TaskFlow::DataEngine::IClipboardSignalListenerFactory>((const WCHAR *)&v16);
       v8 = v16;
       v9 = *(__int64 (__fastcall **)(__int64, __int64, char *))(*(_QWORD *)v16 + 48LL);
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 32);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)this + 32);
       v10 = v9(v8, v7, (char *)this + 256);
       v11 = v10;
       if ( v10 < 0 )
@@ -97,7 +97,7 @@ __int64 __fastcall TaskFlowImmersiveShellBroker::StartClipboardSignalListener(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x2FD,
-                           (unsigned int)"pcshell\\twinui\\taskflowbroker\\lib\\taskflowimmersiveshellbroker.cpp",
+                           (__int64)"pcshell\\twinui\\taskflowbroker\\lib\\taskflowimmersiveshellbroker.cpp",
                            v5);
   }
   return result;

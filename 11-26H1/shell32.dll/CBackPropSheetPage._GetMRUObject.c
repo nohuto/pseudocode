@@ -23,7 +23,7 @@ __int64 __fastcall CBackPropSheetPage::_GetMRUObject(CBackPropSheetPage *this, L
                  0LL);
     if ( Instance < 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)ppv);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)ppv);
     }
   }
   return (unsigned int)Instance;

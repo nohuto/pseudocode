@@ -68,7 +68,7 @@ __int64 __fastcall CTouchProcessor::GenerateMessage(
   HWND v38; // [rsp+20h] [rbp-88h]
   USHORT v39; // [rsp+30h] [rbp-78h]
   __int16 v40; // [rsp+50h] [rbp-58h]
-  unsigned __int64 v41; // [rsp+58h] [rbp-50h]
+  __int64 v41; // [rsp+58h] [rbp-50h]
 
   v41 = a3;
   v10 = (CTouchProcessor *)WPP_GLOBAL_Control;
@@ -122,7 +122,7 @@ __int64 __fastcall CTouchProcessor::GenerateMessage(
       v35 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v34 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17, v18);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v34,
@@ -284,7 +284,7 @@ LABEL_43:
   v32 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v31 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v33 = W32GetUserSessionState(WPP_GLOBAL_Control, v17, v18);
+    v33 = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v31,

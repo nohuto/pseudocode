@@ -59,7 +59,7 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
   __int64 v9; // r9
   unsigned __int64 first_of; // rbx
   __int64 v11; // r8
-  __int64 *v12; // rdx
+  const void *v12; // rdx
   int v13; // ebx
   signed int v14; // eax
   __int64 *v15; // rax
@@ -75,8 +75,8 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
   void *v25; // rsi
   unsigned __int16 *v26; // rax
   __int64 v27; // r8
-  char *v28; // rbx
-  char *v29; // r14
+  _RTL_CRITICAL_SECTION *v28; // rbx
+  _RTL_CRITICAL_SECTION *v29; // r14
   void **v30; // rax
   __int64 v31; // rcx
   __int64 v32; // r8
@@ -95,8 +95,8 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
   __int64 v45; // r8
   unsigned __int64 v46; // rbx
   __int128 *v47; // rdx
-  char *v48; // rbx
-  char *v49; // r14
+  _RTL_CRITICAL_SECTION *v48; // rbx
+  _RTL_CRITICAL_SECTION *v49; // r14
   void **v50; // rax
   __int64 v51; // rcx
   __int64 v52; // r8
@@ -113,8 +113,8 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
   __int64 *v64; // [rsp+78h] [rbp-88h]
   __int64 v65; // [rsp+80h] [rbp-80h] BYREF
   volatile signed __int32 *v66; // [rsp+88h] [rbp-78h] BYREF
-  void **v67; // [rsp+90h] [rbp-70h] BYREF
-  char *v68; // [rsp+98h] [rbp-68h]
+  _RTL_CRITICAL_SECTION *v67; // [rsp+90h] [rbp-70h] BYREF
+  _RTL_CRITICAL_SECTION *v68; // [rsp+98h] [rbp-68h]
   _BYTE v69[32]; // [rsp+B0h] [rbp-50h] BYREF
   __int64 v70[5]; // [rsp+D0h] [rbp-30h] BYREF
   __int128 v71; // [rsp+F8h] [rbp-8h] BYREF
@@ -210,7 +210,7 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
   std::wstring::wstring(&v107, L"SingleTap");
   v63 = (volatile signed __int32 **)v105;
   v64 = &v108;
-  std::vector<std::wstring>::vector<std::wstring>(&v67, (__int64 *)&v63);
+  std::vector<std::wstring>::vector<std::wstring>((void ***)&v67, (__int64 *)&v63);
   `eh vector destructor iterator'((char *)v105, 32LL, 3LL, (void (__fastcall *)(char *))std::wstring::_Tidy_deallocate);
   v70[0] = (__int64)v61[0];
   v66 = 0LL;
@@ -248,10 +248,10 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
       {
         first_of = *(_QWORD *)(a3 + 16);
       }
-      v12 = (__int64 *)a3;
+      v12 = (const void *)a3;
       if ( *(_QWORD *)(a3 + 24) > 7uLL )
       {
-        v12 = *(__int64 **)a3;
+        v12 = *(const void **)a3;
       }
       std::wstring::_Construct<1,unsigned short const *>(&v71, v12, first_of);
       std::wstring::operator=((__int64)&v77, (__int64)&v71);
@@ -336,57 +336,57 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
           v26 = (unsigned __int16 *)winrt::hstring::c_str((winrt::hstring *)v60);
           std::wstring::assign((void **)&v82, v26);
           std::wstring::operator=((char *)&v85, (char *)&v71, v27);
-          v28 = (char *)v67;
+          v28 = v67;
           v29 = v68;
           while ( v28 != v29 )
           {
             v62[0] = (__int64 *)v56;
             *(_QWORD *)v56 = v57;
             winrt::Windows::Foundation::IUnknown::add_ref((winrt::impl::implements_delegate_base **)v56);
-            v30 = (void **)std::wstring::wstring((__int64)v69, (__int64)v28);
+            v30 = (void **)std::wstring::wstring((__int64)v69, v28);
             CopilotHotkeyManager::GetTargetAppExtensionHelper(
               v31,
               v73,
               v30,
               (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v56);
-            if ( std::wstring::_Equal(v28, (char *)L"PressAndHoldStart") )
+            if ( std::wstring::_Equal((char *)v28, (char *)L"PressAndHoldStart") )
             {
               std::wstring::operator=((char *)&v89, v73[0].m128i_i8, v32);
               LOBYTE(v92) = v74;
               HIDWORD(v92) = v75;
             }
-            else if ( std::wstring::_Equal(v28, (char *)L"PressAndHoldStop") )
+            else if ( std::wstring::_Equal((char *)v28, (char *)L"PressAndHoldStop") )
             {
               std::wstring::operator=((char *)v93, v73[0].m128i_i8, v33);
               LOBYTE(v94) = v74;
               HIDWORD(v94) = v75;
             }
-            else if ( std::wstring::_Equal(v28, (char *)L"SingleTap") )
+            else if ( std::wstring::_Equal((char *)v28, (char *)L"SingleTap") )
             {
               std::wstring::operator=((char *)v87, v73[0].m128i_i8, v34);
               LOBYTE(v88) = v74;
               HIDWORD(v88) = v75;
             }
-            else if ( std::wstring::_Equal(v28, (char *)L"PenButtonSingleClick") )
+            else if ( std::wstring::_Equal((char *)v28, (char *)L"PenButtonSingleClick") )
             {
               std::wstring::operator=((char *)&v95, v73[0].m128i_i8, v35);
               LOBYTE(v98) = v74;
               HIDWORD(v98) = v75;
             }
-            else if ( std::wstring::_Equal(v28, (char *)L"PenButtonDoubleClick") )
+            else if ( std::wstring::_Equal((char *)v28, (char *)L"PenButtonDoubleClick") )
             {
               std::wstring::operator=((char *)v99, v73[0].m128i_i8, v36);
               LOBYTE(v100) = v74;
               HIDWORD(v100) = v75;
             }
-            else if ( std::wstring::_Equal(v28, (char *)L"PenButtonPressAndHold") )
+            else if ( std::wstring::_Equal((char *)v28, (char *)L"PenButtonPressAndHold") )
             {
               std::wstring::operator=((char *)&v101, v73[0].m128i_i8, v37);
               LOBYTE(v104) = v74;
               HIDWORD(v104) = v75;
             }
             std::wstring::_Tidy_deallocate((void **)v73);
-            v28 += 32;
+            v28 = (_RTL_CRITICAL_SECTION *)((char *)v28 + 32);
           }
         }
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v57);
@@ -470,39 +470,39 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
         std::wstring::_Construct<1,unsigned short const *>(&v77, v47, v46);
         std::wstring::operator=((__int64)&v85, (__int64)&v77);
         std::wstring::_Tidy_deallocate((void **)&v77);
-        v48 = (char *)v67;
+        v48 = v67;
         v49 = v68;
         while ( v48 != v49 )
         {
           v63 = &v59;
           v59 = v60[0];
           winrt::Windows::Foundation::IUnknown::add_ref((winrt::impl::implements_delegate_base **)&v59);
-          v50 = (void **)std::wstring::wstring((__int64)v69, (__int64)v48);
+          v50 = (void **)std::wstring::wstring((__int64)v69, v48);
           CopilotHotkeyManager::GetTargetAppExtensionHelper(
             v51,
             v73,
             v50,
             (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v59);
-          if ( std::wstring::_Equal(v48, (char *)L"PressAndHoldStart") )
+          if ( std::wstring::_Equal((char *)v48, (char *)L"PressAndHoldStart") )
           {
             std::wstring::operator=((char *)&v89, v73[0].m128i_i8, v52);
             LOBYTE(v92) = v74;
             HIDWORD(v92) = v75;
           }
-          else if ( std::wstring::_Equal(v48, (char *)L"PressAndHoldStop") )
+          else if ( std::wstring::_Equal((char *)v48, (char *)L"PressAndHoldStop") )
           {
             std::wstring::operator=((char *)v93, v73[0].m128i_i8, v53);
             LOBYTE(v94) = v74;
             HIDWORD(v94) = v75;
           }
-          else if ( std::wstring::_Equal(v48, (char *)L"SingleTap") )
+          else if ( std::wstring::_Equal((char *)v48, (char *)L"SingleTap") )
           {
             std::wstring::operator=((char *)v87, v73[0].m128i_i8, v54);
             LOBYTE(v88) = v74;
             HIDWORD(v88) = v75;
           }
           std::wstring::_Tidy_deallocate((void **)v73);
-          v48 += 32;
+          v48 = (_RTL_CRITICAL_SECTION *)((char *)v48 + 32);
         }
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v60);
         if ( v43 )

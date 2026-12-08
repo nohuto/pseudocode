@@ -29,7 +29,7 @@ void __fastcall lambda_31a0a1389f2a17342555b3fdd039100d_::operator()_winrt::Wind
   __int128 v10; // [rsp+28h] [rbp-20h]
   TouchGestureProcessor **v11; // [rsp+50h] [rbp+8h] BYREF
   __int64 v12; // [rsp+58h] [rbp+10h] BYREF
-  __int64 v13; // [rsp+68h] [rbp+20h] BYREF
+  struct IUnknown v13; // [rsp+68h] [rbp+20h] BYREF
 
   v12 = a2;
   v11 = a1;
@@ -44,7 +44,7 @@ void __fastcall lambda_31a0a1389f2a17342555b3fdd039100d_::operator()_winrt::Wind
     v4 = *((_QWORD *)*a1 + 4);
     v9 = 0;
     v10 = 0LL;
-    v5 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v4 + 200LL))(v4, v13);
+    v5 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *))(*(_QWORD *)v4 + 200LL))(v4, v13.lpVtbl);
     try
     {
       winrt::check_hresult((signed int *)&v12, v5, &v9);
@@ -54,7 +54,7 @@ void __fastcall lambda_31a0a1389f2a17342555b3fdd039100d_::operator()_winrt::Wind
         v7 = *((_QWORD *)*a1 + 5);
         v9 = 0;
         v10 = 0LL;
-        v8 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v7 + 320LL))(v7, v13);
+        v8 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *))(*(_QWORD *)v7 + 320LL))(v7, v13.lpVtbl);
         winrt::check_hresult((signed int *)&v12, v8, &v9);
       }
     }
@@ -63,7 +63,7 @@ void __fastcall lambda_31a0a1389f2a17342555b3fdd039100d_::operator()_winrt::Wind
       TouchGestureProcessor::HandleRecognizerException(*v11);
     }
   }
-  LODWORD(v11) = winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::PointerId(&v13);
+  LODWORD(v11) = winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::PointerId((__int64 *)&v13);
   TouchGestureTelemetry::PointerPressed<unsigned int>((int *)&v11);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
 }

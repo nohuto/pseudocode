@@ -46,7 +46,7 @@ LABEL_14:
       v5 = v11;
       goto LABEL_16;
     }
-    if ( RtlCompareMemory(v3 + 4, PMEM_ERROR_SECTION_GUID, 0x10uLL) == 16 )
+    if ( RtlCompareMemory(v3 + 4, &PMEM_ERROR_SECTION_GUID, 0x10uLL) == 16 )
     {
       v12 = *v3;
       v13 = v12 + v3[1];

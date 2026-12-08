@@ -7,7 +7,7 @@
  *     TxfLookupNextIsoName
  */
 
-__int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, UNICODE_STRING *a3, __int64 a4)
 {
   const void *v7; // rbx
   RTL_AVL_TABLE *v8; // rcx
@@ -15,7 +15,7 @@ __int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   unsigned int v10; // edi
   __int64 v11; // rsi
   __int16 v12; // ax
-  __int64 v13; // rax
+  WCHAR *v13; // rax
   __int64 v14; // rcx
   RTL_AVL_TABLE *v15; // rcx
   _QWORD *v16; // rax
@@ -26,10 +26,10 @@ __int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   __int16 v21; // cx
   bool v22; // zf
   unsigned __int16 v23; // cx
-  __int16 v24; // ax
+  __int64 v24; // rax
   PVOID RestartKey[3]; // [rsp+30h] [rbp-58h] BYREF
   __int64 Buffer; // [rsp+48h] [rbp-40h] BYREF
-  __int64 v28; // [rsp+50h] [rbp-38h]
+  PWCH v28; // [rsp+50h] [rbp-38h]
   _QWORD *v29; // [rsp+90h] [rbp+8h] BYREF
   __int64 v30; // [rsp+98h] [rbp+10h]
 
@@ -44,8 +44,8 @@ __int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   }
   ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(a2 + 528) + 64LL) + 136LL), 1u);
   LOWORD(Buffer) = 0;
-  WORD1(Buffer) = (unsigned __int8)(*(_WORD *)a3 >> 1);
-  v28 = *(_QWORD *)(a3 + 8);
+  WORD1(Buffer) = (unsigned __int8)(a3->Length >> 1);
+  v28 = a3->Buffer;
   v8 = (RTL_AVL_TABLE *)(*(_QWORD *)(a2 + 528) + 120LL);
   RestartKey[1] = 0LL;
   v9 = RtlLookupElementGenericTableAvl(v8, &Buffer);
@@ -97,12 +97,12 @@ LABEL_33:
           {
             if ( v12 == 1 )
             {
-              v13 = v11 + 16;
+              v13 = (WCHAR *)(v11 + 16);
             }
             else
             {
               v22 = v12 == 2;
-              v13 = v11 + 102;
+              v13 = (WCHAR *)(v11 + 102);
               if ( !v22 )
               {
                 v13 = 0LL;
@@ -111,7 +111,7 @@ LABEL_33:
           }
           else
           {
-            v13 = *(_QWORD *)(v11 + 8);
+            v13 = *(WCHAR **)(v11 + 8);
           }
           v28 = v13;
           while ( 1 )
@@ -169,13 +169,13 @@ LABEL_33:
           v23 = 2 * *(unsigned __int8 *)(v11 + 2);
           *(_WORD *)a4 = v23;
           v24 = *(_WORD *)v11 & 3;
-          if ( v24 )
+          if ( (_WORD)v24 )
           {
-            if ( v24 == 1 )
+            if ( (_WORD)v24 == 1 )
             {
               v7 = (const void *)(v11 + 16);
             }
-            else if ( v24 == 2 )
+            else if ( (_WORD)v24 == 2 )
             {
               v7 = (const void *)(v11 + 102);
             }

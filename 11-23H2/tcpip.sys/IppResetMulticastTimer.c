@@ -38,7 +38,11 @@ LABEL_3:
     if ( !a5 && (*(_BYTE *)(v6 + 410) & 4) == 0 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(v6 + 152));
-      IoQueueWorkItem(*(PIO_WORKITEM *)(v6 + 760), IppMulticastWorkerRoutine, DelayedWorkQueue, (PVOID)v6);
+      IoQueueWorkItem(
+        *(PIO_WORKITEM *)(v6 + 760),
+        (PIO_WORKITEM_ROUTINE)IppMulticastWorkerRoutine,
+        DelayedWorkQueue,
+        (PVOID)v6);
       *(_BYTE *)(v6 + 410) |= 4u;
     }
     started = TtStartTimerEx(a1, a2, v9, a5);

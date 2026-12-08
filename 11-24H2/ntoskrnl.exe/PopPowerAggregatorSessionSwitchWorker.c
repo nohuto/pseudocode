@@ -31,7 +31,7 @@ __int64 PopPowerAggregatorSessionSwitchWorker()
     byte_140F09BF9 = 1;
     v1 = 1;
   }
-  result = PopReleaseRwLock(&PopPowerAggregatorLock);
+  result = PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   if ( v0 )
   {
     return PdcTaskClientRequest(PopSleepStudyTaskClientActivator, 0);

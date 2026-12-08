@@ -19,7 +19,7 @@ void __fastcall xxxDrawClipboard(struct tagWINDOWSTATION *a1)
   __int64 v3; // rdx
   _QWORD *v4; // r8
   __int64 v5; // rdx
-  __int64 i; // rdi
+  struct tagWND *i; // rdi
   __int64 v7; // rcx
   ULONG_PTR *v8; // rax
   ULONG_PTR v9; // xmm0_8
@@ -46,11 +46,11 @@ void __fastcall xxxDrawClipboard(struct tagWINDOWSTATION *a1)
     *((_QWORD *)a1 + 7) = 0LL;
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v5);
   }
-  for ( i = *((_QWORD *)a1 + 15); i; i = *(_QWORD *)(i + 240) )
+  for ( i = (struct tagWND *)*((_QWORD *)a1 + 15); i; i = (struct tagWND *)*((_QWORD *)i + 30) )
   {
     v14 = 0LL;
     v15 = 0;
-    v7 = *(_QWORD *)(*(_QWORD *)(i + 16) + 456LL);
+    v7 = *(_QWORD *)(*((_QWORD *)i + 2) + 456LL);
     v8 = (ULONG_PTR *)(v7 + 304);
     if ( !v7 )
     {
@@ -61,6 +61,6 @@ void __fastcall xxxDrawClipboard(struct tagWINDOWSTATION *a1)
     BugCheckParameter3 = v9;
     v13 = v10;
     v11 = CountNumClipFormatForIL((const struct tagUIPI_INFO *)&BugCheckParameter3, (__int64)a1);
-    PostMessage(i, 797LL, v11, 0LL);
+    PostMessage(i, 0x31Du, v11, 0LL);
   }
 }

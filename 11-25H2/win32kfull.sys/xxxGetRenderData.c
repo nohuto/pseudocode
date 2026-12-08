@@ -34,7 +34,7 @@ void *__fastcall xxxGetRenderData(struct tagWINDOWSTATION *a1, unsigned int a2)
   LONGLONG TimeQuadPart; // [rsp+58h] [rbp-28h] BYREF
   LONGLONG v23; // [rsp+60h] [rbp-20h] BYREF
   __int64 v24; // [rsp+68h] [rbp-18h] BYREF
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+70h] [rbp-10h] BYREF
+  RECT BugCheckParameter3; // [rsp+70h] [rbp-10h] BYREF
   int v26; // [rsp+A0h] [rbp+20h] BYREF
   unsigned int ThreadProcessId; // [rsp+B0h] [rbp+30h] BYREF
   unsigned int CurrentProcessId; // [rsp+B8h] [rbp+38h] BYREF
@@ -67,7 +67,7 @@ void *__fastcall xxxGetRenderData(struct tagWINDOWSTATION *a1, unsigned int a2)
     }
     v14 = *((_DWORD *)a1 + 16);
     *((_DWORD *)a1 + 16) = v14 | 0x80;
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, *((_QWORD *)a1 + 14));
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, *((_QWORD *)a1 + 14));
     v15 = xxxSendTransformableMessageTimeout(
             *((const struct tagTHREADINFO ***)a1 + 14),
             773LL,
@@ -90,10 +90,10 @@ void *__fastcall xxxGetRenderData(struct tagWINDOWSTATION *a1, unsigned int a2)
     *((_DWORD *)a1 + 16) = v18 & 0xFFFFFF7F;
     if ( !v15 )
     {
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v16);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v16);
       return 0LL;
     }
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v16);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v16);
   }
   ClipFormat = FindClipFormat(a1, v3, 1);
   if ( !ClipFormat )

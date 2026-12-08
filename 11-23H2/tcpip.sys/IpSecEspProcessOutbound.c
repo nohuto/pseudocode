@@ -64,7 +64,7 @@ __int64 __fastcall IpSecEspProcessOutbound(__int64 a1, UCHAR *a2, UCHAR *a3, ULO
       IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(v10 + 8), &v24);
       IPSecGetDstIPsecIPAddrFromFilter(v18, &v22);
       v19 = WfpErrorToNtStatus(v14);
-      IpsecReportPacketDropToPktMon(a1, v19, 50, a5, 0, &v24, &v22, 0, 0, 0, -536838137);
+      IpsecReportPacketDropToPktMon((NET_BUFFER_LIST *)a1, v19, 50, a5, 0, &v24, &v22, 0, 0, 0, -536838137);
     }
     v20 = WfpErrorToNtStatus(v14);
     IPSecFireDiagEvent((int *)(v10 + 8), 0LL, 0LL, 0, *(_DWORD *)(CurrentSecurityInfo + 4), v20, a1);

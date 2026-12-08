@@ -208,7 +208,7 @@ LABEL_30:
 LABEL_25:
   v27 = &qword_140E2EE38;
 LABEL_26:
-  RtlAvlInsertNodeEx(v27, (unsigned __int64)v28, v30, (_QWORD *)a1);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)v27, (unsigned __int64)v28, v30, (_QWORD *)a1);
   ExReleaseSpinLockExclusiveFromDpcLevel(v34);
   return 1LL;
 }

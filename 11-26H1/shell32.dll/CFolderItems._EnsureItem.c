@@ -25,8 +25,8 @@ __int64 __fastcall CFolderItems::_EnsureItem(HDPA *this, unsigned int a2, struct
   struct _ITEMID_CHILD *Ptr; // rax
   unsigned int v7; // edi
   HDPA v8; // rcx
-  __int64 *v9; // r14
-  __int64 v10; // rcx
+  HDPA *v9; // r14
+  HDPA v10; // rcx
   bool v12; // zf
   const ITEMIDLIST **v13; // rcx
   __int64 i; // r14
@@ -95,12 +95,12 @@ __int64 __fastcall CFolderItems::_EnsureItem(HDPA *this, unsigned int a2, struct
       }
       *((_DWORD *)this + 25) = 1;
     }
-    v7 = CFolderItems::_EnsureItem((CFolderItems *)this, a2, a3);
+    v7 = CFolderItems::_EnsureItem(this, a2, a3);
 LABEL_28:
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
     return v7;
   }
-  v9 = (__int64 *)(this + 13);
+  v9 = this + 13;
   if ( this[13] )
   {
     goto LABEL_7;
@@ -108,11 +108,11 @@ LABEL_28:
   v15 = this[10];
   if ( v15 )
   {
-    (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, char *))(**((_QWORD **)v15 + 13) + 32LL))(
+    (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, HDPA *))(**((_QWORD **)v15 + 13) + 32LL))(
       *((_QWORD *)v15 + 13),
       0LL,
       *((unsigned int *)this + 29),
-      (char *)this + 104);
+      this + 13);
   }
   if ( *v9 )
   {
@@ -121,13 +121,13 @@ LABEL_7:
     {
       v10 = *v9;
       hMem = 0LL;
-      if ( (*(unsigned int (__fastcall **)(__int64, __int64, HLOCAL *, _QWORD))(*(_QWORD *)v10 + 24LL))(
+      if ( (*(unsigned int (__fastcall **)(HDPA, __int64, HLOCAL *, _QWORD))(*(_QWORD *)v10 + 24LL))(
              v10,
              1LL,
              &hMem,
              0LL) )
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
         goto LABEL_10;
       }
       v16 = this[10];
@@ -151,5 +151,5 @@ LABEL_7:
 LABEL_10:
     *((_DWORD *)this + 25) = 1;
   }
-  return (unsigned int)CFolderItems::_EnsureItem((CFolderItems *)this, a2, a3);
+  return (unsigned int)CFolderItems::_EnsureItem(this, a2, a3);
 }

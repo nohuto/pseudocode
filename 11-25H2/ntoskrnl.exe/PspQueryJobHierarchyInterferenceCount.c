@@ -16,7 +16,7 @@ __int64 __fastcall PspQueryJobHierarchyInterferenceCount(_QWORD *Object, _QWORD 
   __int64 v8; // [rsp+60h] [rbp+8h] BYREF
 
   CurrentThread = KeGetCurrentThread();
-  PspLockJobShared((__int64)Object, (__int64)CurrentThread);
+  PspLockJobShared((_EJOB *)Object, CurrentThread);
   v8 = 0LL;
   v7[0] = (__int64)&v8;
   v7[1] = (__int64)Object;
@@ -27,7 +27,7 @@ __int64 __fastcall PspQueryJobHierarchyInterferenceCount(_QWORD *Object, _QWORD 
          (__int64 (__fastcall *)(__int64, __int64))PspQueryProcessInterferenceCountCallback,
          (unsigned __int64 *)v7,
          1);
-  PspUnlockJob((__int64)Object, (__int64)CurrentThread);
+  PspUnlockJob((__int64)Object, CurrentThread);
   if ( v5 >= 0 )
   {
     *a2 = v8;

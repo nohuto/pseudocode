@@ -33,7 +33,7 @@ void __fastcall TouchGestureProcessor::StartSwipe(
   int v5; // edx
   int SwipeType; // r14d
   int v7; // r15d
-  std::_Ref_count_base *v8; // rdi
+  _DWORD *v8; // rdi
   __int64 *v9; // rax
   __int64 v10; // rcx
   __int64 v11; // rbx
@@ -49,24 +49,24 @@ void __fastcall TouchGestureProcessor::StartSwipe(
   __int64 v21; // rax
   __int64 *v22; // rax
   __int64 v23; // rcx
-  float *v24; // r13
+  float *Ptr; // r13
   __int64 v25; // rcx
   __int64 *v26; // rcx
   __int64 *i; // rax
   __int64 *j; // rcx
   int v29; // r14d
   std::_Ref_count_base *v30; // rdi
-  __int64 *v31; // rax
-  __int64 v32; // rcx
-  __int64 v33; // rbx
+  void **v31; // rax
+  volatile signed __int32 *v32; // rcx
+  void *v33; // rbx
   __int64 v34; // rax
-  void *v35; // rbx
+  PVOID v35; // rbx
   __int64 v36; // rcx
   __int64 *v37; // rcx
   __int64 *k; // rax
   __int64 *m; // rcx
-  void *v40; // [rsp+30h] [rbp-D0h] BYREF
-  _DWORD *v41; // [rsp+38h] [rbp-C8h] BYREF
+  RTL_SRWLOCK v40; // [rsp+30h] [rbp-D0h] BYREF
+  RTL_SRWLOCK v41; // [rsp+38h] [rbp-C8h] BYREF
   std::_Ref_count_base *v42; // [rsp+40h] [rbp-C0h]
   std::_Ref_count_base *v43[2]; // [rsp+48h] [rbp-B8h] BYREF
   std::_Ref_count_base *v44[2]; // [rsp+58h] [rbp-A8h] BYREF
@@ -88,10 +88,10 @@ void __fastcall TouchGestureProcessor::StartSwipe(
   __int64 v60; // [rsp+F0h] [rbp-10h] BYREF
   float v61; // [rsp+F8h] [rbp-8h] BYREF
   float v62[16]; // [rsp+100h] [rbp+0h] BYREF
-  float *v63; // [rsp+160h] [rbp+60h] BYREF
-  std::_Ref_count_base *v64; // [rsp+168h] [rbp+68h] BYREF
+  RTL_SRWLOCK v63; // [rsp+160h] [rbp+60h] BYREF
+  _DWORD *v64; // [rsp+168h] [rbp+68h] BYREF
 
-  v63 = (float *)a3;
+  v63.Ptr = a3;
   SwipeType = TouchGestureProcessor::GetSwipeType((__int64)this, *(float *)a3, *((float *)a3 + 1));
   if ( SwipeType )
   {
@@ -101,19 +101,19 @@ void __fastcall TouchGestureProcessor::StartSwipe(
       v7 = *((_DWORD *)this + 23);
     }
     *(_OWORD *)v43 = 0LL;
-    v8 = (std::_Ref_count_base *)operator new(240LL);
+    v8 = operator new(240LL);
     v64 = v8;
     *(_OWORD *)v8 = 0LL;
-    *((_DWORD *)v8 + 2) = 1;
-    *((_DWORD *)v8 + 3) = 1;
+    v8[2] = 1;
+    v8[3] = 1;
     *(_QWORD *)v8 = &std::_Ref_count_obj2<tip::details::test_merged_data<_tip_TouchGestureTest>>::`vftable';
     tip::details::test_merged_data<_tip_TouchGestureTest>::test_merged_data<_tip_TouchGestureTest>(
-      (__int64)v8 + 16,
+      (__int64)(v8 + 4),
       0LL,
       0);
-    v41 = (_DWORD *)((char *)v8 + 16);
-    v42 = v8;
-    std::shared_ptr<KBViewInfo>::operator=(v43, (__int64 *)&v41);
+    v41.Ptr = v8 + 4;
+    v42 = (std::_Ref_count_base *)v8;
+    std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v43, (__int64 *)&v41);
     if ( v42 )
     {
       std::_Ref_count_base::_Decref(v42);
@@ -167,8 +167,8 @@ void __fastcall TouchGestureProcessor::StartSwipe(
     {
       std::_Ref_count_base::_Decref(v43[1]);
     }
-    TouchGestureSettings::GetTouchGestureTarget(*((_QWORD *)this + 2), &v40, v7, SwipeType);
-    if ( v40 )
+    TouchGestureSettings::GetTouchGestureTarget(*((_QWORD *)this + 2), &v40.Ptr, v7, SwipeType);
+    if ( v40.Ptr )
     {
       *(_OWORD *)v44 = 0LL;
       v17 = (std::_Ref_count_base *)operator new(240LL);
@@ -183,7 +183,7 @@ void __fastcall TouchGestureProcessor::StartSwipe(
         0);
       v54 = (_DWORD *)((char *)v17 + 16);
       v55 = v17;
-      std::shared_ptr<KBViewInfo>::operator=(v44, (__int64 *)&v54);
+      std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v44, (__int64 *)&v54);
       if ( v55 )
       {
         std::_Ref_count_base::_Decref(v55);
@@ -224,9 +224,9 @@ void __fastcall TouchGestureProcessor::StartSwipe(
       v48 = 1;
       v46[0] = SwipeType;
       v46[1] = a2;
-      v24 = v63;
-      *(float *)&v47 = *TouchGestureProcessor::PixelToHimetric(v23, &v61, v63);
-      *((float *)&v47 + 1) = TouchGestureProcessor::PixelToHimetric(v25, v62, v24)[1];
+      Ptr = (float *)v63.Ptr;
+      *(float *)&v47 = *TouchGestureProcessor::PixelToHimetric(v23, &v61, (float *)v63.Ptr);
+      *((float *)&v47 + 1) = TouchGestureProcessor::PixelToHimetric(v25, v62, Ptr)[1];
       v26 = (__int64 *)*((_QWORD *)this + 15);
       if ( *((_BYTE *)v26 + 25) )
       {
@@ -254,8 +254,8 @@ void __fastcall TouchGestureProcessor::StartSwipe(
           }
         }
       }
-      v29 = (*(__int64 (__fastcall **)(void *, _QWORD, _DWORD *))(*(_QWORD *)v40 + 24LL))(
-              v40,
+      v29 = (*(__int64 (__fastcall **)(PVOID, _QWORD, _DWORD *))(*(_QWORD *)v40.Ptr + 24LL))(
+              v40.Ptr,
               *((unsigned int *)i + 7),
               v46);
       *(_OWORD *)v45 = 0LL;
@@ -271,24 +271,24 @@ void __fastcall TouchGestureProcessor::StartSwipe(
         0);
       v58 = (_DWORD *)((char *)v30 + 16);
       v59 = v30;
-      std::shared_ptr<KBViewInfo>::operator=(v45, (__int64 *)&v58);
+      std::shared_ptr<KBViewInfo>::operator=((tagRECT *)v45, (__int64 *)&v58);
       if ( v59 )
       {
         std::_Ref_count_base::_Decref(v59);
       }
       if ( tip::tip_test<_tip_TouchGestureTest>::operator bool((__int64 *)v45) )
       {
-        v31 = tip::tip_test<_tip_TouchGestureTest>::ensure_data(v45);
-        v32 = v31[1];
+        v31 = (void **)tip::tip_test<_tip_TouchGestureTest>::ensure_data(v45);
+        v32 = (volatile signed __int32 *)v31[1];
         if ( v32 )
         {
-          _InterlockedIncrement((volatile signed __int32 *)(v32 + 8));
+          _InterlockedIncrement(v32 + 2);
         }
         v33 = *v31;
-        v41 = (_DWORD *)v33;
+        v41.Ptr = v33;
         v42 = (std::_Ref_count_base *)v31[1];
-        tip::details::test_common_data<1>::begin_update(v33 + 8);
-        v34 = v33 + 200;
+        tip::details::test_common_data<1>::begin_update((__int64)v33 + 8);
+        v34 = (__int64)v33 + 200;
         if ( !v33 )
         {
           v34 = 24LL;
@@ -305,31 +305,31 @@ void __fastcall TouchGestureProcessor::StartSwipe(
         std::_Ref_count_base::_Decref(v45[1]);
       }
       *((_DWORD *)this + 23) = v7;
-      v35 = v40;
-      if ( *(void **)this != v40 )
+      v35 = v40.Ptr;
+      if ( *(PVOID *)this != v40.Ptr )
       {
         if ( *(_QWORD *)this )
         {
-          winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this);
+          winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this);
         }
         *(_QWORD *)this = v35;
         if ( v35 )
         {
-          (*(void (__fastcall **)(void *))(*(_QWORD *)v35 + 8LL))(v35);
+          (*(void (__fastcall **)(PVOID))(*(_QWORD *)v35 + 8LL))(v35);
         }
       }
       *((_WORD *)this + 134) = 0;
       *((_DWORD *)this + 66) = 0;
-      v63 = 0LL;
+      v63.Ptr = 0LL;
       winrt::com_ptr<ITouchSwipe>::operator=((__int64 *)this + 1, (__int64 *)&v63);
-      if ( v63 )
+      if ( v63.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v63);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v63);
       }
       TouchGestureTelemetry::TouchSwipeStarted(v36);
-      v41 = *(_DWORD **)(*((_QWORD *)this + 2) + 24LL);
+      v41.Ptr = *(PVOID *)(*((_QWORD *)this + 2) + 24LL);
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v41);
-      LOBYTE(v63) = *((_QWORD *)this + 1) != 0LL;
+      LOBYTE(v63.Ptr) = *((_QWORD *)this + 1) != 0LL;
       v37 = (__int64 *)*((_QWORD *)this + 15);
       if ( *((_BYTE *)v37 + 25) )
       {
@@ -361,18 +361,18 @@ void __fastcall TouchGestureProcessor::StartSwipe(
       TouchGestureTelemetry::ReportTouchSwipePerformed<unsigned int,unsigned int &,float const &,float const &,bool,winrt::com_ptr<IServiceProvider>>(
         (unsigned int *)&v64,
         (int *)this + 23,
-        v24,
-        v24 + 1,
+        Ptr,
+        Ptr + 1,
         (char *)&v63,
         (__int64 *)&v41);
-      if ( v41 )
+      if ( v41.Ptr )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v41);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v41);
       }
     }
-    if ( v40 )
+    if ( v40.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v40);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v40);
     }
   }
 }

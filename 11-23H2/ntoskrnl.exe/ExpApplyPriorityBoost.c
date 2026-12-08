@@ -31,7 +31,7 @@
  *     PsGetIoPriorityThread
  */
 
-__int64 __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, __int64 a3)
+__int64 __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, struct _KTHREAD *a3)
 {
   __int64 result; // rax
   bool v4; // zf
@@ -42,7 +42,7 @@ __int64 __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, __int64 a3)
   int v12; // r14d
   unsigned __int8 CurrentIrql; // dl
   _QWORD *v14; // rdx
-  unsigned __int8 v15; // dl
+  char Priority; // dl
   char v16; // cl
   unsigned __int64 v17; // rax
   int v18; // edx
@@ -90,7 +90,7 @@ __int64 __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, __int64 a3)
   signed __int32 v60[8]; // [rsp+0h] [rbp-68h] BYREF
   int v61; // [rsp+20h] [rbp-48h]
   int v62; // [rsp+24h] [rbp-44h]
-  __int64 CurrentPrcb; // [rsp+28h] [rbp-40h]
+  struct _KPRCB *CurrentPrcb; // [rsp+28h] [rbp-40h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-38h] BYREF
   __int64 retaddr; // [rsp+88h] [rbp+20h]
   unsigned __int8 v66; // [rsp+90h] [rbp+28h]
@@ -105,7 +105,7 @@ __int64 __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, __int64 a3)
   {
     return result;
   }
-  IoPriorityThread = PsGetIoPriorityThread(a3);
+  IoPriorityThread = PsGetIoPriorityThread((__int64)a3);
   if ( IoPriorityThread <= 2 )
   {
     IoPriorityThread = 2;
@@ -121,7 +121,7 @@ __int64 __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, __int64 a3)
   v69 = 0;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
-  CurrentPrcb = 4LL;
+  CurrentPrcb = (struct _KPRCB *)4;
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
   {
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
@@ -136,7 +136,7 @@ __int64 __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, __int64 a3)
     SchedulerAssist[5] |= v27;
   }
   LockHandle.OldIrql = CurrentIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     KiAcquireQueuedSpinLockInstrumented((__int64)&LockHandle, (volatile __int64 *)(a1 + 96));
   }
@@ -147,7 +147,7 @@ __int64 __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, __int64 a3)
     {
       goto LABEL_7;
     }
-    KxWaitForLockOwnerShip((__int64)&LockHandle, v14);
+    KxWaitForLockOwnerShip(&LockHandle, v14);
   }
   v9 = v61;
 LABEL_7:
@@ -161,13 +161,13 @@ LABEL_7:
   }
   if ( v9 )
   {
-    v15 = *(_BYTE *)(a3 + 195);
-    if ( (char)v15 > (int)*(unsigned __int8 *)(a1 + 27) )
+    Priority = a3->Priority;
+    if ( Priority > (int)*(unsigned __int8 *)(a1 + 27) )
     {
       v16 = 15;
-      if ( v15 < 0xFu )
+      if ( (unsigned __int8)Priority < 0xFu )
       {
-        v16 = *(_BYTE *)(a3 + 195);
+        v16 = a3->Priority;
       }
       *(_BYTE *)(a1 + 27) = v16;
     }
@@ -178,9 +178,9 @@ LABEL_7:
   {
     if ( v18 && (*(_DWORD *)(a1 + 56) & 1) == 0 && (unsigned int)PsGetBaseIoPriorityThread(v17) < 2 )
     {
-      v12 = CurrentPrcb;
-      v69 = CurrentPrcb;
-      PsBoostThreadIoEx(v20, 0LL, 0LL, 0LL);
+      v12 = (int)CurrentPrcb;
+      v69 = (int)CurrentPrcb;
+      PsBoostThreadIoEx(v20, 0, 0, 0LL);
       *(_DWORD *)(a1 + 56) |= 1u;
       v19 = v61;
     }
@@ -198,7 +198,7 @@ LABEL_7:
           v41 = KeGetCurrentPrcb()->SchedulerAssist;
           if ( v39 == 2 )
           {
-            LODWORD(v42) = CurrentPrcb;
+            LODWORD(v42) = (_DWORD)CurrentPrcb;
           }
           else
           {
@@ -206,8 +206,8 @@ LABEL_7:
           }
           v41[5] |= v42;
         }
-        CurrentPrcb = (__int64)KeGetCurrentPrcb();
-        if ( (unsigned int)KiAbThreadInsertList(v20, (_QWORD *)(CurrentPrcb + 35704), (_QWORD *)(v20 + 808)) )
+        CurrentPrcb = KeGetCurrentPrcb();
+        if ( (unsigned int)KiAbThreadInsertList(v20, &CurrentPrcb->AbPropagateBoostsList, (_QWORD *)(v20 + 808)) )
         {
           KiAbQueueAutoBoostDpc(CurrentPrcb);
         }
@@ -224,7 +224,7 @@ LABEL_7:
             v46[5] &= v47;
             if ( v4 )
             {
-              KiRemoveSystemWorkPriorityKick(v45);
+              KiRemoveSystemWorkPriorityKick((__int64)v45);
               v40 = v68;
             }
           }
@@ -244,11 +244,11 @@ LABEL_7:
       v21 = (volatile signed __int64 *)(v20 - 48);
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v20 - 48);
+        ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(v20 - 48), 1, 1, 1953261124);
         v21 = (volatile signed __int64 *)(v20 - 48);
       }
       ObpIncrPointerCount(v21);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       v66 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
@@ -264,7 +264,7 @@ LABEL_7:
           v50[5] = v22;
           if ( v4 )
           {
-            KiRemoveSystemWorkPriorityKick(v49);
+            KiRemoveSystemWorkPriorityKick((__int64)v49);
             OldIrql = v66;
           }
         }
@@ -290,7 +290,7 @@ LABEL_7:
       if ( (v12 & 0xFF00) != 0 )
       {
         __incgsdword(0x8AE8u);
-        KeSetPriorityBoost(v20, *(unsigned __int8 *)(a1 + 27), v22);
+        KeSetPriorityBoost((_KTHREAD *)v20, *(unsigned __int8 *)(a1 + 27), v22);
       }
       v69 = 0;
       ObDereferenceObjectDeferDeleteWithTag((PVOID)v20, 'tlfD');
@@ -318,7 +318,7 @@ LABEL_7:
           if ( v62 && (*(_DWORD *)(v28 + 8) & 1) == 0 && (unsigned int)PsGetBaseIoPriorityThread(v30) < 2 )
           {
             v69 |= 4u;
-            PsBoostThreadIoEx(v31, 0LL, 0LL, 0LL);
+            PsBoostThreadIoEx(v31, 0, 0, 0LL);
             *(_DWORD *)(v28 + 8) |= 1u;
           }
           if ( v11 && (*(_DWORD *)(v28 + 8) & 4) == 0 )
@@ -346,7 +346,7 @@ LABEL_7:
           if ( v33 )
           {
             ObfReferenceObjectWithTag((PVOID)v31, 'tlfD');
-            KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+            KxReleaseQueuedSpinLock(&LockHandle);
             v35 = LockHandle.OldIrql;
             v67 = LockHandle.OldIrql;
             if ( (_DWORD)KiIrqlFlags )
@@ -362,7 +362,7 @@ LABEL_7:
                 v54[5] = v34;
                 if ( v4 )
                 {
-                  KiRemoveSystemWorkPriorityKick(v53);
+                  KiRemoveSystemWorkPriorityKick((__int64)v53);
                   v35 = v67;
                 }
               }
@@ -388,7 +388,7 @@ LABEL_7:
             if ( (v36 & 0xFF00) != 0 )
             {
               __incgsdword(0x8AECu);
-              KeSetPriorityBoost(v31, *(unsigned __int8 *)(a1 + 27), v34);
+              KeSetPriorityBoost((_KTHREAD *)v31, *(unsigned __int8 *)(a1 + 27), v34);
             }
             ObDereferenceObjectDeferDeleteWithTag((PVOID)v31, 'tlfD');
             v69 = 0;
@@ -398,7 +398,7 @@ LABEL_7:
             {
               break;
             }
-            v32 = CurrentPrcb;
+            v32 = (unsigned int)CurrentPrcb;
             if ( *(_DWORD *)(v37 + 8) != (_DWORD)CurrentPrcb )
             {
               break;
@@ -407,7 +407,7 @@ LABEL_7:
           else
           {
 LABEL_54:
-            v32 = CurrentPrcb;
+            v32 = (unsigned int)CurrentPrcb;
           }
           ++v29;
         }
@@ -415,7 +415,7 @@ LABEL_54:
       }
     }
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 )
   {
     _m_prefetchw(&LockHandle);
     Next = (__int64)LockHandle.LockQueue.Next;
@@ -428,7 +428,7 @@ LABEL_54:
       {
         goto LABEL_44;
       }
-      Next = KxWaitForLockChainValid((__int64 *)&LockHandle);
+      Next = KxWaitForLockChainValid(&LockHandle);
     }
     LockHandle.LockQueue.Next = 0LL;
     Lock = (unsigned __int8)LockHandle.LockQueue.Lock;
@@ -441,7 +441,7 @@ LABEL_54:
     }
     goto LABEL_44;
   }
-  KiReleaseQueuedSpinLockInstrumented((__int64 *)&LockHandle, retaddr);
+  KiReleaseQueuedSpinLockInstrumented(&LockHandle, retaddr);
 LABEL_44:
   result = (unsigned int)KiIrqlFlags;
   v25 = LockHandle.OldIrql;
@@ -457,7 +457,7 @@ LABEL_44:
       v59[5] &= result;
       if ( v4 )
       {
-        result = KiRemoveSystemWorkPriorityKick(v58);
+        KiRemoveSystemWorkPriorityKick((__int64)v58);
       }
     }
   }

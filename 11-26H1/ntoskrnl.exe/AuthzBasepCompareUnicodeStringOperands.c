@@ -49,7 +49,7 @@ __int64 __fastcall AuthzBasepCompareUnicodeStringOperands(unsigned __int8 a1, __
   BOOLEAN v34; // al
   signed int v35; // eax
   BOOL v36; // ecx
-  BOOL v37; // eax
+  _BOOL8 v37; // rax
   _WORD v38[2]; // [rsp+20h] [rbp-68h]
   int v39; // [rsp+24h] [rbp-64h]
   __int64 v40; // [rsp+28h] [rbp-60h]
@@ -123,7 +123,7 @@ LABEL_6:
         }
         else if ( v9 )
         {
-          v28 = AuthzBasepEqualUnicodeStringCaseSensitive((const void **)&Name, (__int64)&Expression);
+          v28 = AuthzBasepEqualUnicodeStringCaseSensitive((const void **)&Name, &Expression);
           *v3 = v28;
         }
         else

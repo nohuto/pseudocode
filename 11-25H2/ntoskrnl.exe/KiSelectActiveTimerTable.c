@@ -7,13 +7,13 @@
  *     <none>
  */
 
-__int64 __fastcall KiSelectActiveTimerTable(__int64 a1, char a2)
+__int64 __fastcall KiSelectActiveTimerTable(struct _KPRCB *a1, char a2)
 {
   if ( !KiSerializeTimerExpiration )
   {
-    return a1 + 16640;
+    return (__int64)&a1->TimerTable;
   }
-  if ( a2 && !*(_BYTE *)(a1 + 33) )
+  if ( a2 && !a1->ClockOwner )
   {
     return 0LL;
   }

@@ -17,7 +17,7 @@ __int64 __fastcall GetIdentityItemName(struct IShellItem *a1, __int64 a2, unsign
 
   *a3 = 0LL;
   v4 = a2;
-  Related = GetRelatedItem<IIdentityName>((__int64)a1, a2, (__int64)a3);
+  Related = GetRelatedItem<IIdentityName>(a1, a2, (__int64)a3);
   if ( Related >= 0 )
   {
     Related = (*(__int64 (__fastcall **)(__int64, _QWORD, unsigned __int16 **))(*(_QWORD *)v7 + 40LL))(v7, v4, a3);

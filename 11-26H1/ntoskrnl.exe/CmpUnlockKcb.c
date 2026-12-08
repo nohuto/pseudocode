@@ -80,7 +80,7 @@ void __fastcall CmpUnlockKcb(char *Entry)
   if ( (v3 & 2) != 0
     || (v5 = *((_QWORD *)Entry + 6), v5 != _InterlockedCompareExchange64((volatile signed __int64 *)Entry + 6, v4, v3)) )
   {
-    ExfReleasePushLock((_QWORD *)Entry + 6);
+    ExfReleasePushLock((struct _LIST_ENTRY *)Entry + 3);
   }
   KeAbPostRelease((ULONG_PTR)(Entry + 48));
   if ( v2 )

@@ -47,17 +47,17 @@ char __fastcall KeRevertToUserMultipleGroupAffinityThread(__int64 a1)
   __int64 v15; // rdx
   __int64 v16; // r8
   struct _SINGLE_LIST_ENTRY *v17; // r8
-  _WORD *v18; // rbp
+  _KSTATIC_AFFINITY_BLOCK *v18; // rbp
   _QWORD *v19; // rbx
   int v20; // ebp
   char v21; // di
-  ULONG_PTR v22; // rbp
+  struct _KTHREAD *v22; // rbp
   int v23; // ecx
   struct _KPRCB *v24; // rdi
   __int64 NextThread; // rbx
   unsigned __int64 v26; // r9
   unsigned __int64 v27; // r8
-  __int64 v28; // rax
+  __int64 CurrentRunTime; // rax
   unsigned __int64 v29; // rcx
   unsigned __int64 v30; // rax
   struct _KPRCB *v31; // rcx
@@ -76,7 +76,7 @@ char __fastcall KeRevertToUserMultipleGroupAffinityThread(__int64 a1)
   __int64 (__fastcall *v44)(_QWORD, _DWORD *, int *, _QWORD, _PROCESSOR_NUMBER *); // rax
   __int16 v45; // r12
   unsigned int *v46; // rbx
-  unsigned __int64 v47; // rdi
+  unsigned __int64 Mask; // rdi
   unsigned __int8 v48; // si
   bool v49; // zf
   __int64 (__fastcall *v50)(_QWORD, _DWORD *, __int128 *, __int64, _DWORD *); // rax
@@ -103,7 +103,7 @@ char __fastcall KeRevertToUserMultipleGroupAffinityThread(__int64 a1)
   unsigned __int64 v72; // [rsp+D0h] [rbp-298h] BYREF
   int v73; // [rsp+D8h] [rbp-290h] BYREF
   __int128 v74; // [rsp+DCh] [rbp-28Ch]
-  __int128 v75; // [rsp+F0h] [rbp-278h] BYREF
+  _GROUP_AFFINITY v75; // [rsp+F0h] [rbp-278h] BYREF
   _QWORD v76[34]; // [rsp+100h] [rbp-268h] BYREF
   _QWORD v77[34]; // [rsp+210h] [rbp-158h] BYREF
   int v78; // [rsp+360h] [rbp-8h]
@@ -194,14 +194,17 @@ char __fastcall KeRevertToUserMultipleGroupAffinityThread(__int64 a1)
       {
         KeBugCheckEx(0x1E8u, (ULONG_PTR)CurrentThread, 2uLL, 0LL, 0LL);
       }
-      KiCopyAffinityEx(*(_QWORD *)(a1 + 24), *(_WORD *)(*(_QWORD *)(a1 + 24) + 2LL), (unsigned __int16 *)v17[3].Next);
+      KiCopyAffinityEx(
+        *(_KSTATIC_AFFINITY_BLOCK **)(a1 + 24),
+        *(_WORD *)(*(_QWORD *)(a1 + 24) + 2LL),
+        (unsigned __int16 *)v17[3].Next);
     }
   }
 LABEL_31:
-  v18 = *(_WORD **)(a1 + 24);
+  v18 = *(_KSTATIC_AFFINITY_BLOCK **)(a1 + 24);
   if ( (unsigned int)KeIsEmptyAffinityEx(v18) )
   {
-    KiCopyAffinityEx((__int64)v18, v18[1], &CurrentThread->UserAffinity->Count);
+    KiCopyAffinityEx(v18, v18->KeFlushTbAffinity.Size, &CurrentThread->UserAffinity->Count);
     CurrentThread->MiscFlags &= ~8u;
     UserIdealProcessor = CurrentThread->UserIdealProcessor;
   }
@@ -223,26 +226,26 @@ LABEL_31:
       }
       if ( (v21 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
     }
     while ( v19 );
   }
-  LOBYTE(MiscFlags) = KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+  LOBYTE(MiscFlags) = KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
   if ( CurrentIrql < 2u )
   {
-    v22 = (ULONG_PTR)CurrentPrcb->CurrentThread;
+    v22 = CurrentPrcb->CurrentThread;
     if ( CurrentPrcb->NextThread )
     {
-      v23 = *(unsigned __int8 *)(v22 + 792) | *(unsigned __int8 *)(v22 + 870);
+      v23 = v22->AbEntrySummary | v22->AbOrphanedEntrySummary;
       v62 = 0LL;
       if ( v23 != 63 )
       {
         v24 = KeGetCurrentPrcb();
         v65 = 0LL;
-        KiAbProcessThreadLocks(v22, 1, 1, 1, (unsigned __int64)&v62, &v65, &v24->AbSelfIoBoostsList.Next);
+        KiAbProcessThreadLocks((__int64)v22, 1, 1, 1, (unsigned __int64)&v62, &v65, &v24->AbSelfIoBoostsList.Next);
         KiAbPropagateBoosts(&v65, &v24->AbSelfIoBoostsList.Next, (unsigned __int64)&v62);
-        KiReadyDeferredReadyList((__int64)v24, &v62);
+        KiReadyDeferredReadyList(v24, &v62);
       }
       v61 = 0;
       v72 = (unsigned __int64)CurrentPrcb & 0xFFFFFFFFFFFFFFFEuLL;
@@ -260,20 +263,20 @@ LABEL_31:
       CurrentPrcb->NestingLevel = 1;
       v26 = __rdtsc();
       v27 = v26 - CurrentPrcb->StartCycles;
-      *(_QWORD *)(v22 + 72) += v27;
-      v28 = *(unsigned int *)(v22 + 80);
+      v22->CycleTime += v27;
+      CurrentRunTime = v22->CurrentRunTime;
       v29 = v27 * CurrentPrcb->CpuCycleScalingFactor;
       CurrentPrcb->StartCycles = v26;
-      v30 = (v29 >> 16) + v28;
+      v30 = (v29 >> 16) + CurrentRunTime;
       if ( v30 > 0xFFFFFFFF )
       {
         LODWORD(v30) = -1;
       }
-      v36 = (*(_BYTE *)(v22 + 2) & 0xBE) == 0;
-      *(_DWORD *)(v22 + 80) = v30;
+      v36 = (v22->Header.Size & 0xBE) == 0;
+      v22->CurrentRunTime = v30;
       if ( !v36 )
       {
-        KiEndThreadAccountingPeriodEx(CurrentPrcb, v22, v27, 1);
+        KiEndThreadAccountingPeriodEx(CurrentPrcb, (__int64)v22, v27, 1);
       }
       v31 = KeGetCurrentPrcb();
       v32 = (signed __int32 *)v31->SchedulerAssist;
@@ -301,15 +304,15 @@ LABEL_31:
                                       + SharedUserData.TickCount.LowPart;
       }
       *(_BYTE *)(NextThread + 388) = 2;
-      *(_BYTE *)(v22 + 390) = CurrentIrql;
-      *(_BYTE *)(v22 + 643) = 32;
+      v22->WaitIrql = CurrentIrql;
+      v22->WaitReason = 32;
       KiQueueReadyThread(CurrentPrcb, (__int64 *)&v72, v22);
       LOBYTE(v35) = CurrentIrql;
-      v36 = (unsigned __int8)KiSwapContext(v22, NextThread, v35) == 0;
+      v36 = (unsigned __int8)KiSwapContext((__int64)v22, NextThread, v35) == 0;
     }
     else
     {
-      v36 = (*(_DWORD *)(v22 + 116) & 0x40) == 0;
+      v36 = (v22->MiscFlags & 0x40) == 0;
     }
     if ( !v36 )
     {
@@ -329,7 +332,7 @@ LABEL_31:
         }
       }
       __writecr8(1uLL);
-      *(_DWORD *)(v22 + 116) &= ~0x40u;
+      v22->MiscFlags &= ~0x40u;
       KiDeliverApc(0, 0LL, 0LL);
     }
     if ( (_DWORD)KiIrqlFlags )
@@ -409,14 +412,14 @@ LABEL_31:
     ProcNumber = 0;
     while ( (unsigned __int64)v46 < HalpInterruptClusterDataEnd )
     {
-      if ( (unsigned int)KeAndGroupAffinityEx(v76, (__int64)(v46 + 2), (char *)&v75) )
+      if ( (unsigned int)KeAndGroupAffinityEx(v76, (_GROUP_AFFINITY *)(v46 + 2), &v75) )
       {
-        v47 = v75;
+        Mask = v75.Mask;
         v48 = 0;
         LODWORD(v58) = 6;
-        v49 = (_QWORD)v75 == 0LL;
+        v49 = v75.Mask == 0;
         *((_QWORD *)&v58 + 1) = *v46;
-        ProcNumber.Group = WORD4(v75);
+        ProcNumber.Group = v75.Group;
         while ( 1 )
         {
           ProcNumber.Number = v48;
@@ -424,15 +427,15 @@ LABEL_31:
           {
             break;
           }
-          if ( (v47 & 1) != 0 )
+          if ( (Mask & 1) != 0 )
           {
             v54[0] = KeGetProcessorIndexFromNumber(&ProcNumber);
             v20 |= *(_DWORD *)(HalpInterruptTargets + 24LL * v54[0] + 12);
             HIDWORD(v58) = v20;
           }
           ++v48;
-          v47 >>= 1;
-          v49 = v47 == 0;
+          Mask >>= 1;
+          v49 = Mask == 0;
         }
         v66[0] = -1;
         v66[1] = 1;

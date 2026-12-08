@@ -27,7 +27,7 @@ void __fastcall CConfirmationDlgBase::ApplyTheme(CConfirmationDlgBase *this, HWN
   __int64 v7; // rcx
   HBRUSH SolidBrush; // rax
   volatile signed __int32 *v9; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v10; // [rsp+28h] [rbp-28h] BYREF
+  IID v10; // [rsp+28h] [rbp-28h] BYREF
   int pvAttribute; // [rsp+38h] [rbp-18h] BYREF
   volatile signed __int32 *v12; // [rsp+40h] [rbp-10h] BYREF
 
@@ -46,11 +46,11 @@ void __fastcall CConfirmationDlgBase::ApplyTheme(CConfirmationDlgBase *this, HWN
                 &v9)
   + 272) = 1;
   tip2::test_data_control<tip2::details::merged_data<CopyEngineDialogTip::_tip_ConfirmationDialogTipTest,CopyEngineDialogTip::_tip_ConfirmationDialogTipTest>>::~test_data_control<tip2::details::merged_data<CopyEngineDialogTip::_tip_ConfirmationDialogTipTest,CopyEngineDialogTip::_tip_ConfirmationDialogTipTest>>(&v9);
-  v10 = *(_OWORD *)(*(__int64 (__fastcall **)(CConfirmationDlgBase *))(*(_QWORD *)this + 8LL))(this);
+  v10 = *(IID *)(*(__int64 (__fastcall **)(CConfirmationDlgBase *))(*(_QWORD *)this + 8LL))(this);
   LODWORD(v9) = 1;
   CopyEngineDialogTelemetry::CopyEngineConfirmationDialogShown<enum DialogHost,_GUID &,int &>(
     (int *)&v9,
-    &v10,
+    (__int128 *)&v10,
     &pvAttribute);
   if ( (_BYTE)v3 )
   {
@@ -63,7 +63,7 @@ void __fastcall CConfirmationDlgBase::ApplyTheme(CConfirmationDlgBase *this, HWN
     (void **)this + 2,
     SolidBrush);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_DarkModeForFileOperationsEngine>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DarkModeForFileOperationsEngine>::GetImpl'::`2'::impl);
-  EnumChildWindows(a2, lambda_cc87f15ad2d06e41b2bb6d58889b2587_::_lambda_invoker_cdecl_, v3);
+  EnumChildWindows(a2, (WNDENUMPROC)lambda_cc87f15ad2d06e41b2bb6d58889b2587_::_lambda_invoker_cdecl_, v3);
   *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<CopyEngineDialogTip::_tip_ConfirmationDialogTipTest,CopyEngineDialogTip::_tip_ConfirmationDialogTipTest>>::operator->(
                 &v12,
                 &v9)

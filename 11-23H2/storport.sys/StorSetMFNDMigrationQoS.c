@@ -11,9 +11,9 @@
  *     StorSetMFNDOperationPrivilege
  */
 
-__int64 __fastcall StorSetMFNDMigrationQoS(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall StorSetMFNDMigrationQoS(__int64 a1, _IRP *a2, _QWORD *a3)
 {
-  __int64 v6; // rdi
+  _MDL **p_MdlAddress; // rdi
   char v7; // r13
   void *v8; // rsi
   unsigned __int16 v9; // r12
@@ -26,7 +26,7 @@ __int64 __fastcall StorSetMFNDMigrationQoS(__int64 a1, __int64 a2, _QWORD *a3)
   int v17; // [rsp+E0h] [rbp+67h] BYREF
   int v18; // [rsp+E8h] [rbp+6Fh] BYREF
 
-  v6 = 0LL;
+  p_MdlAddress = 0LL;
   v7 = 0;
   v8 = 0LL;
   memset_0(v15, 0, 0x40uLL);
@@ -46,19 +46,19 @@ LABEL_30:
     v17 = -1073741436;
     goto LABEL_30;
   }
-  if ( *(_DWORD *)(*(_QWORD *)(a2 + 184) + 16LL) < 0x28u )
+  if ( a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options < 0x28 )
   {
     v17 = -1073741585;
     goto LABEL_30;
   }
-  v6 = *(_QWORD *)(a2 + 24) + 8LL;
-  if ( *(_WORD *)v6 == 1
-    && *(_DWORD *)(*(_QWORD *)(a2 + 24) + 12LL) >= 0x20u
-    && (unsigned int)(*(_DWORD *)(*(_QWORD *)(a2 + 24) + 16LL) - 1) <= 2
-    && *(_DWORD *)(*(_QWORD *)(a2 + 24) + 20LL)
-    && *(_DWORD *)(*(_QWORD *)(a2 + 24) + 24LL)
-    && *(_DWORD *)(*(_QWORD *)(a2 + 24) + 28LL)
-    && *(_DWORD *)(*(_QWORD *)(a2 + 24) + 32LL) )
+  p_MdlAddress = &a2->AssociatedIrp.MasterIrp->MdlAddress;
+  if ( *(_WORD *)p_MdlAddress == 1
+    && HIDWORD(a2->AssociatedIrp.MasterIrp->MdlAddress) >= 0x20
+    && a2->AssociatedIrp.MasterIrp->Flags - 1 <= 2
+    && *(&a2->AssociatedIrp.MasterIrp->Flags + 1)
+    && a2->AssociatedIrp.MasterIrp->AssociatedIrp.IrpCount
+    && HIDWORD(a2->AssociatedIrp.MasterIrp->AssociatedIrp.SystemBuffer)
+    && LODWORD(a2->AssociatedIrp.MasterIrp->ThreadListEntry.Flink) )
   {
     if ( *(_DWORD *)(a1 + 5960) != 1 )
     {
@@ -76,7 +76,7 @@ LABEL_30:
       v17 = -1073741670;
       goto LABEL_30;
     }
-    switch ( *(_DWORD *)(v6 + 8) )
+    switch ( *((_DWORD *)p_MdlAddress + 2) )
     {
       case 1:
         *Pool = 0;
@@ -88,10 +88,10 @@ LABEL_30:
         *Pool = 2;
         break;
     }
-    *((_DWORD *)Pool + 3) = *(_DWORD *)(v6 + 12);
-    *((_DWORD *)Pool + 4) = *(_DWORD *)(v6 + 16);
-    *((_DWORD *)Pool + 7) = *(_DWORD *)(v6 + 20);
-    *((_DWORD *)Pool + 8) = *(_DWORD *)(v6 + 24);
+    *((_DWORD *)Pool + 3) = *((_DWORD *)p_MdlAddress + 3);
+    *((_DWORD *)Pool + 4) = *((_DWORD *)p_MdlAddress + 4);
+    *((_DWORD *)Pool + 7) = *((_DWORD *)p_MdlAddress + 5);
+    *((_DWORD *)Pool + 8) = *((_DWORD *)p_MdlAddress + 6);
     LODWORD(v15[0]) = v15[0] & 0xFFFFFF00 | 9;
     v16 = v16 & 0xFFFFFF00 | 0xD3;
     v11 = StorSendMFNDCommand(a1, Pool, 0LL, 0x40u, v15, v14, 1u, 1, 0, 0LL, &v18);
@@ -116,6 +116,6 @@ LABEL_31:
   {
     StorSetMFNDOperationPrivilege(a1, 0);
   }
-  StorLogMFNDSetMigrationQoS(a1, v6, v9, v12);
+  StorLogMFNDSetMigrationQoS(a1, (__int64)p_MdlAddress, v9, v12);
   return (unsigned int)v12;
 }

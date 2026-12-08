@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_204
   int v10; // eax
   unsigned int v11; // ebx
   int MatchingRestrictedErrorInfo; // eax
-  volatile int *v14; // [rsp+68h] [rbp+10h] BYREF
+  RTL_SRWLOCK v14; // [rsp+68h] [rbp+10h] BYREF
   volatile int *v15; // [rsp+78h] [rbp+20h]
 
   v4 = a2;
@@ -34,9 +34,9 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_204
   v15 = 0LL;
   if ( a2 )
   {
-    v14 = a2;
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((__int64 *)&v14, a2);
-    v14 = 0LL;
+    v14.Ptr = (PVOID)a2;
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef(&v14, a2);
+    v14.Ptr = 0LL;
     v7 = v4;
     v15 = v4;
   }
@@ -65,12 +65,12 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_204
       if ( (unsigned int)IsErrorPropagationEnabled() )
       {
         v11 = v6;
-        v14 = 0LL;
+        v14.Ptr = 0LL;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
         MatchingRestrictedErrorInfo = RoGetMatchingRestrictedErrorInfo(v6, (__int64)&v14);
         if ( MatchingRestrictedErrorInfo >= 0 )
         {
-          MatchingRestrictedErrorInfo = RoReportFailedDelegate((__int64)*i, (__int64)v14);
+          MatchingRestrictedErrorInfo = RoReportFailedDelegate((__int64)*i, (__int64)v14.Ptr);
         }
         v6 = 0;
         if ( MatchingRestrictedErrorInfo < 0 )

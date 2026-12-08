@@ -22,7 +22,7 @@ __int64 __fastcall MiProtectValidPte(__int64 a1, unsigned __int64 *a2, unsigned 
   unsigned __int64 v9; // rbx
   __int64 v10; // rdx
   int ProtoPrivate; // eax
-  __int64 v13; // rcx
+  _KPROCESS *v13; // rcx
 
   updated = *(_DWORD *)(a1 + 28);
   if ( !*(_QWORD *)(a1 + 72) )
@@ -51,7 +51,7 @@ __int64 __fastcall MiProtectValidPte(__int64 a1, unsigned __int64 *a2, unsigned 
       }
       else
       {
-        v13 = *(_QWORD *)(a1 + 8);
+        v13 = *(_KPROCESS **)(a1 + 8);
         *(_QWORD *)(a1 + 56) = 0LL;
         MiLockWorkingSetShared(v13);
       }

@@ -14,10 +14,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<IInspectab
 {
   int v4; // edi
   void *v5; // r8
-  volatile int *v6; // rax
+  volatile int *Ptr; // rax
   volatile int *v7; // rbx
   volatile int *v9; // [rsp+40h] [rbp+20h] BYREF
-  volatile int *v10; // [rsp+48h] [rbp+28h] BYREF
+  RTL_SRWLOCK v10; // [rsp+48h] [rbp+28h] BYREF
   __int64 v11; // [rsp+50h] [rbp+30h] BYREF
 
   *a2 = 0LL;
@@ -30,22 +30,22 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<IInspectab
     (__int64 *)&v10,
     &v11,
     v5);
-  v6 = v10;
-  if ( v10 )
+  Ptr = (volatile int *)v10.Ptr;
+  if ( v10.Ptr )
   {
-    v10 = 0LL;
-    v9 = v6;
+    v10.Ptr = 0LL;
+    v9 = Ptr;
   }
   else
   {
     v4 = -2147024882;
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::SimpleVectorView<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,XWinRT::IntVersionTag,1>>::InternalRelease(&v10);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::SimpleVectorView<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,XWinRT::IntVersionTag,1>>::InternalRelease((volatile int **)&v10);
   if ( v4 >= 0 )
   {
     v7 = v9;
-    v10 = v9;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v10);
+    v10.Ptr = (PVOID)v9;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v10);
     *a2 = v7;
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::SimpleVectorView<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,XWinRT::IntVersionTag,1>>::InternalRelease(&v9);

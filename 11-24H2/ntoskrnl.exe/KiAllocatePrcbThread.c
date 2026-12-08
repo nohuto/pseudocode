@@ -49,7 +49,7 @@ __int64 __fastcall KiAllocatePrcbThread(
   Object = 0LL;
   v12 = ObCreateObject(
           0,
-          PsThreadType,
+          (POBJECT_TYPE)PsThreadType,
           0LL,
           0,
           0,

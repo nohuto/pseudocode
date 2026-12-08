@@ -24,14 +24,14 @@
  */
 
 __int64 __fastcall _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(
-        __int64 a1,
-        _QWORD *a2,
+        HSTRING_HEADER *a1,
+        HSTRING_HEADER *a2,
         _OWORD *a3)
 {
   __int64 result; // rax
 
-  *(_QWORD *)a1 = *a2;
-  result = a1;
-  *(_OWORD *)(a1 + 8) = *a3;
+  a1->Reserved.Reserved1 = a2->Reserved.Reserved1;
+  result = (__int64)a1;
+  *(_OWORD *)&a1->Reserved.Reserved2[8] = *a3;
   return result;
 }

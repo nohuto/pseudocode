@@ -8,14 +8,14 @@
  *     <none>
  */
 
-char __fastcall CreateBroadcastAddress(char *a1, unsigned int a2, unsigned int a3, char a4, __int64 a5)
+char __fastcall CreateBroadcastAddress(char *a1, unsigned int a2, unsigned int a3, char a4, IN_ADDR *a5)
 {
   __int64 v6; // rbx
-  int v7; // edi
+  unsigned int v7; // edi
   unsigned int v8; // r9d
   char *v10; // r11
   char result; // al
-  __int64 v12; // r8
+  signed __int64 v12; // r8
   unsigned int v13; // ecx
   char *v14; // rdx
   char v15; // r9
@@ -29,7 +29,7 @@ char __fastcall CreateBroadcastAddress(char *a1, unsigned int a2, unsigned int a
   result = -1;
   if ( a3 )
   {
-    v12 = a5 - (_QWORD)a1;
+    v12 = (char *)a5 - a1;
     if ( a4 )
     {
       do
@@ -75,12 +75,12 @@ char __fastcall CreateBroadcastAddress(char *a1, unsigned int a2, unsigned int a
     v16 = v10[v6];
     if ( a4 )
     {
-      *(_BYTE *)(v6 + a5) = result & v16;
+      *(&a5->S_un.S_un_b.s_b1 + v6) = result & v16;
     }
     else
     {
       result = v16 | ~result;
-      *(_BYTE *)(v6 + a5) = result;
+      *(&a5->S_un.S_un_b.s_b1 + v6) = result;
     }
   }
   return result;

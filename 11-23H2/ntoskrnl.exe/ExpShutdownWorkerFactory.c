@@ -74,7 +74,7 @@ char __fastcall ExpShutdownWorkerFactory(char *Object)
     *(_BYTE *)(v5 + 32) = 1;
     v6 = 1;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v16);
+  KxReleaseQueuedSpinLock(&v16);
   OldIrql = v16.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -112,7 +112,7 @@ char __fastcall ExpShutdownWorkerFactory(char *Object)
              0,
              0LL,
              0,
-             *(_BYTE **)(*((_QWORD *)Object + 2) + 16LL),
+             *(PIO_MINI_COMPLETION_PACKET_USER *)(*((_QWORD *)Object + 2) + 16LL),
              0,
              0);
   }

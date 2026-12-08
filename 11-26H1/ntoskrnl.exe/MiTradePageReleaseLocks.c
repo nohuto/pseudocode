@@ -49,7 +49,7 @@ __int64 __fastcall MiTradePageReleaseLocks(__int64 a1)
   if ( *(_DWORD *)(a1 + 56) == 2 )
   {
     v3 = (_DWORD *)(*(_QWORD *)(a1 + 232) + 200LL);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *v3 = 0;
     }

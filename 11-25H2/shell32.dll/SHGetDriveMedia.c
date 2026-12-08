@@ -14,10 +14,10 @@ HRESULT __stdcall SHGetDriveMedia(PCWSTR pszDrive, DWORD *pdwMediaContent)
 {
   HRESULT v2; // ebx
   HRESULT v4; // edi
-  CMountPoint *v5; // rbp
+  CMountPoint *Ptr; // rbp
   CMtPtLocal *v6; // r14
   DWORD v7; // eax
-  CMountPoint *v9; // [rsp+40h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v9; // [rsp+40h] [rbp+8h] BYREF
   CMtPtLocal *v10; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = 0;
@@ -27,12 +27,12 @@ HRESULT __stdcall SHGetDriveMedia(PCWSTR pszDrive, DWORD *pdwMediaContent)
     if ( pdwMediaContent )
     {
       *pdwMediaContent = 0;
-      v9 = 0LL;
+      v9.Ptr = 0LL;
       if ( (int)CMountPoint::GetMountPoint((WCHAR *)pszDrive, 1, &v9) >= 0 )
       {
-        v5 = v9;
+        Ptr = (CMountPoint *)v9.Ptr;
         v10 = 0LL;
-        if ( (int)CMountPoint::GetLocalMountPoint(v9, &v10) >= 0 )
+        if ( (int)CMountPoint::GetLocalMountPoint((CMountPoint *)v9.Ptr, &v10) >= 0 )
         {
           v6 = v10;
           v4 = 0;
@@ -47,7 +47,7 @@ HRESULT __stdcall SHGetDriveMedia(PCWSTR pszDrive, DWORD *pdwMediaContent)
           *pdwMediaContent = v7;
           CMountPoint::Release(v6);
         }
-        CMountPoint::Release(v5);
+        CMountPoint::Release(Ptr);
       }
     }
   }

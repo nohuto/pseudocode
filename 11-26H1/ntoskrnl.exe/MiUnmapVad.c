@@ -41,7 +41,7 @@ void __fastcall MiUnmapVad(ULONG_PTR BugCheckParameter2, ULONG_PTR a2, int a3)
       }
     }
   }
-  if ( (PerfGlobalGroupMask & 0x8000) != 0 && *(_QWORD *)(BugCheckParameter2 + 80) )
+  if ( (PerfGlobalGroupMask[0] & 0x8000) != 0 && *(_QWORD *)(BugCheckParameter2 + 80) )
   {
     MiLogMapFileEvent(BugCheckParameter2, 0x426u);
   }

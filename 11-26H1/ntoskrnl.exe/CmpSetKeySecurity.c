@@ -48,7 +48,7 @@
 
 __int64 __fastcall CmpSetKeySecurity(__int64 a1, unsigned int *a2, __int64 a3, ULONG_PTR a4, int a5, __int64 a6)
 {
-  char *v7; // r12
+  struct _KLOCK_ENTRIES *v7; // r12
   char v8; // r13
   char v9; // r15
   _QWORD *v10; // r14
@@ -75,7 +75,7 @@ __int64 __fastcall CmpSetKeySecurity(__int64 a1, unsigned int *a2, __int64 a3, U
   void **v32; // [rsp+80h] [rbp-80h] BYREF
   __int64 v33; // [rsp+88h] [rbp-78h] BYREF
   _QWORD v34[2]; // [rsp+90h] [rbp-70h] BYREF
-  char *v35; // [rsp+A0h] [rbp-60h] BYREF
+  struct _KLOCK_ENTRIES *v35; // [rsp+A0h] [rbp-60h] BYREF
   unsigned int *v36; // [rsp+A8h] [rbp-58h]
   __int64 v37; // [rsp+B0h] [rbp-50h]
   ULONG_PTR v38; // [rsp+B8h] [rbp-48h]
@@ -146,7 +146,7 @@ LABEL_87:
     }
     if ( *(_QWORD *)(a1 + 56) || *(_QWORD *)(a1 + 64) )
     {
-      started = CmpTransSearchAddTransFromKeyBody(a1, &v35);
+      started = CmpTransSearchAddTransFromKeyBody(a1, (char **)&v35);
       if ( started < 0 )
       {
         goto LABEL_34;
@@ -202,7 +202,7 @@ LABEL_87:
           if ( UnitOfWork )
           {
             CmpTransEnlistUowInKcb(UnitOfWork, v11);
-            started = CmpTransEnlistUowInCmTrans(v10, (__int64)v7);
+            started = CmpTransEnlistUowInCmTrans(v10, v7);
             if ( started < 0 )
             {
               goto LABEL_62;

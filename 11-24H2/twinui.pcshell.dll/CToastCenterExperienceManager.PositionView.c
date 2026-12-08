@@ -324,7 +324,7 @@ LABEL_76:
       {
         winrt::impl::consume_WindowsUdk_UI_Shell_IDisplayMonitorInfo<winrt::WindowsUdk::UI::Shell::IDisplayMonitorInfo>::DynamicSafeWorkArea(
           (__int64 *)&v38,
-          v41);
+          (RECT *)v41);
         if ( v30 == 2 )
         {
           v33 = mi.rcMonitor.right - (int)(float)(*(float *)&v41[8] + *(float *)v41);

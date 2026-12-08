@@ -27,7 +27,7 @@ struct tagTHREADINFO *__fastcall xxxDeactivate(ULONG_PTR a1, int a2, char a3)
   struct tagTHREADINFO *result; // rax
   __int64 v7; // rdx
   __int64 *v8; // rdi
-  __int64 v9; // r12
+  struct tagTHREADINFO *v9; // r12
   volatile signed __int32 *v10; // r14
   __int64 v11; // rbx
   unsigned __int64 v12; // r13
@@ -60,7 +60,7 @@ struct tagTHREADINFO *__fastcall xxxDeactivate(ULONG_PTR a1, int a2, char a3)
   v4 = a2;
   result = PtiCurrent();
   v8 = (__int64 *)(a1 + 464);
-  v9 = (__int64)result;
+  v9 = result;
   v33 = 0;
   if ( !*(_QWORD *)(*(_QWORD *)(a1 + 464) + 144LL) )
   {
@@ -79,8 +79,8 @@ struct tagTHREADINFO *__fastcall xxxDeactivate(ULONG_PTR a1, int a2, char a3)
   v7 = *(_QWORD *)(*v8 + 128);
   if ( v7 )
   {
-    Win32HM_LockIntoThread<0>(v9, v7, v28);
-    xxxSendMessage(*(_QWORD *)(*v8 + 128), 31LL, 0LL, 0LL);
+    Win32HM_LockIntoThread<0>((__int64)v9, v7, v28);
+    xxxSendMessage(*(_SLIST_HEADER ***)(*v8 + 128), 31LL, 0LL, 0LL);
     SetWakeBit(a1, 2LL);
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v28, v23);
   }
@@ -89,10 +89,10 @@ struct tagTHREADINFO *__fastcall xxxDeactivate(ULONG_PTR a1, int a2, char a3)
   {
     a1 = *(_QWORD *)(v11 + 16);
     Win32RawLockedW32Thread::Win32RawLockedW32Thread((Win32RawLockedW32Thread *)v31, (struct _W32THREAD *)a1);
-    Win32HM_LockIntoThread<0>(v9, v11, v28);
+    Win32HM_LockIntoThread<0>((__int64)v9, v11, v28);
     v12 = (unsigned __int64)(*(_BYTE *)(*(_QWORD *)(v11 + 40) + 31LL) & 0x20) << 16;
     v13 = a3 & 1;
-    if ( !v13 && !xxxSendMessage(v11, 134LL, 0LL, 0LL) )
+    if ( !v13 && !xxxSendMessage((_SLIST_HEADER **)v11, 134LL, 0LL, 0LL) )
     {
       result = (struct tagTHREADINFO *)Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v28, v14);
       if ( v32 != -1 )
@@ -101,7 +101,7 @@ struct tagTHREADINFO *__fastcall xxxDeactivate(ULONG_PTR a1, int a2, char a3)
       }
       goto LABEL_28;
     }
-    xxxSendMessage(v11, 6LL, v12, 0LL);
+    xxxSendMessage((_SLIST_HEADER **)v11, 6LL, v12, 0LL);
     v15 = *v8;
     if ( *(_QWORD *)(*v8 + 144) == v11 )
     {
@@ -141,10 +141,10 @@ struct tagTHREADINFO *__fastcall xxxDeactivate(ULONG_PTR a1, int a2, char a3)
   {
     goto LABEL_21;
   }
-  Win32HM_LockIntoThread<1>(v9, v11, (__int64 *)BugCheckParameter3);
+  Win32HM_LockIntoThread<1>((__int64)v9, v11, (__int64 *)BugCheckParameter3);
   if ( v13 || anonymous_namespace_::xxxSendNCActivateMessage((struct tagWND *)v11, 0LL, 0LL) )
   {
-    xxxSendMessage(v11, 6LL, 0LL, 0LL);
+    xxxSendMessage((_SLIST_HEADER **)v11, 6LL, 0LL, 0LL);
     Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v25);
     result = (struct tagTHREADINFO *)*v8;
     if ( *(_QWORD *)(*v8 + 144) == v11 )
@@ -161,12 +161,12 @@ LABEL_21:
       v17 = (__int64 *)result;
       if ( result )
       {
-        Win32HM_LockIntoThread<0>(v9, (__int64)result, v28);
+        Win32HM_LockIntoThread<0>((__int64)v9, (__int64)result, v28);
         if ( *v8 == *(_QWORD *)(W32GetUserSessionState(v19, v18) + 20056) )
         {
           zzzInputFocusLostWindowEvent(v17, 8LL);
         }
-        xxxSendMessage(v17, 8LL, 0LL, 0LL);
+        xxxSendMessage((_SLIST_HEADER **)v17, 8LL, 0LL, 0LL);
         if ( (**(_DWORD **)(W32GetUserSessionState(v21, v20) + 21040) & 4) != 0 )
         {
           xxxFocusSetInputContext((struct tagWND *)v17, 0LL, 0);

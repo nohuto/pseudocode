@@ -128,7 +128,7 @@ LABEL_14:
       ExfReleasePushLockShared(&ExpPlatformBinaryLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpPlatformBinaryLock);
-    KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+    KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
     v4 = 0;
     if ( NumberOfBytes_4 )
     {
@@ -191,7 +191,7 @@ LABEL_14:
           ExfTryToWakePushLock((volatile signed __int64 *)&ExpPlatformBinaryLock);
         }
         KeAbPostRelease((ULONG_PTR)&ExpPlatformBinaryLock);
-        KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+        KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
         goto LABEL_14;
       }
     }
@@ -307,7 +307,7 @@ LABEL_74:
     ExfReleasePushLockShared(&ExpPlatformBinaryLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpPlatformBinaryLock);
-  KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+  KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
 LABEL_77:
   if ( BaseAddress )
   {

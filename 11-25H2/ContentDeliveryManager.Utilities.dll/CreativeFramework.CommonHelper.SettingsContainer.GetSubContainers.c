@@ -23,7 +23,7 @@ __int64 __fastcall CreativeFramework::CommonHelper::SettingsContainer::GetSubCon
   int v10; // eax
   __int64 v11; // rdx
   __int64 v12; // rax
-  __int64 v14[2]; // [rsp+20h] [rbp-10h] BYREF
+  _QWORD v14[2]; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
   int v16; // [rsp+50h] [rbp+20h] BYREF
   __int64 v17; // [rsp+60h] [rbp+30h] BYREF
@@ -44,7 +44,7 @@ __int64 __fastcall CreativeFramework::CommonHelper::SettingsContainer::GetSubCon
     v17 = 0LL;
     v9 = *(_QWORD *)v14[0];
     v17 = 0LL;
-    v10 = (*(__int64 (__fastcall **)(__int64, __int64 *))(v9 + 48))(v14[0], &v17);
+    v10 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(v9 + 48))(v14[0], &v17);
     v8 = v10;
     if ( v10 >= 0 )
     {
@@ -57,8 +57,8 @@ __int64 __fastcall CreativeFramework::CommonHelper::SettingsContainer::GetSubCon
         v17 = 0LL;
         *a3 = v12;
         *a2 = v16;
-        wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v17);
-        wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(v14);
+        wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v17);
+        wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)v14);
         v8 = 0;
         goto LABEL_9;
       }
@@ -73,8 +73,8 @@ __int64 __fastcall CreativeFramework::CommonHelper::SettingsContainer::GetSubCon
       v11,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\commonhelpers\\applicationsettingshelper.cpp",
       (const char *)(unsigned int)v10);
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v17);
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(v14);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v17);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)v14);
   }
   else
   {
@@ -85,6 +85,6 @@ __int64 __fastcall CreativeFramework::CommonHelper::SettingsContainer::GetSubCon
       (const char *)(unsigned int)v7);
   }
 LABEL_9:
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v18);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v18);
   return v8;
 }

@@ -18,9 +18,8 @@ __int64 __fastcall MiSetPageTablePfnBuddy(__int64 a1, unsigned __int64 a2, char 
 {
   unsigned __int8 CurrentIrql; // si
   int v6; // ebp
-  __int64 v7; // rdx
   __int64 result; // rax
-  int v9; // [rsp+60h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v8; // [rsp+60h] [rbp+18h] BYREF
 
   CurrentIrql = 17;
   v6 = a3 & 1;
@@ -28,12 +27,12 @@ __int64 __fastcall MiSetPageTablePfnBuddy(__int64 a1, unsigned __int64 a2, char 
   {
     if ( (a3 & 0x10) != 0 )
     {
-      v9 = a3 & 1;
+      v8.Value = a3 & 1;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v9);
+          KeYieldProcessorEx(&v8);
         }
         while ( *(__int64 *)(a1 + 24) < 0 );
       }
@@ -49,12 +48,12 @@ __int64 __fastcall MiSetPageTablePfnBuddy(__int64 a1, unsigned __int64 a2, char 
       {
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
       }
-      v9 = 0;
+      v8.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v9);
+          KeYieldProcessorEx(&v8);
         }
         while ( *(__int64 *)(a1 + 24) < 0 );
       }
@@ -64,7 +63,6 @@ __int64 __fastcall MiSetPageTablePfnBuddy(__int64 a1, unsigned __int64 a2, char 
   {
     a2 = ((a2 - qword_140E37F50) >> 4) + 1;
   }
-  v7 = 2 * a2;
   *(_QWORD *)a1 = (2 * a2) ^ (*(_QWORD *)a1 ^ (2 * a2)) & 0xFFFFFFFF00000001uLL;
   result = *(unsigned int *)(a1 + 36);
   *(_DWORD *)(a1 + 36) = ((unsigned int)(a2 >> 31) << 16) ^ (result ^ ((unsigned int)(a2 >> 31) << 16)) & 0xFC00FFFF;
@@ -76,8 +74,7 @@ __int64 __fastcall MiSetPageTablePfnBuddy(__int64 a1, unsigned __int64 a2, char 
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v7) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v7);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       result = CurrentIrql;
       __writecr8(CurrentIrql);

@@ -35,7 +35,7 @@ __int64 __fastcall DesktopData::ReadWorkspaces(DesktopData *this, struct IStream
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
 
   v18 = 0LL;
-  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v18, (__int64 *)a2);
+  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v18, a2);
   if ( v4 < 0 )
   {
     v10 = 967LL;
@@ -81,7 +81,7 @@ LABEL_12:
         for ( j = 0LL; j < v18; ++j )
         {
           LODWORD(lpMem) = 0;
-          v15 = StreamHelper_Read<int>((__int64)&lpMem, (__int64 *)a2);
+          v15 = StreamHelper_Read<int>((__int64)&lpMem, a2);
           v16 = v15;
           if ( v15 < 0 )
           {

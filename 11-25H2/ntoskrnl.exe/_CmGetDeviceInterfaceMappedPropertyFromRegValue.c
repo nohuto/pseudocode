@@ -17,7 +17,7 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromRegValue(
         _QWORD *a1,
         const WCHAR *a2,
         void *a3,
-        __int64 a4,
+        DEVPROPKEY *a4,
         _DWORD *a5,
         __int64 a6,
         unsigned int a7,
@@ -28,13 +28,13 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromRegValue(
   _DWORD *v11; // r8
   _BYTE *v14; // r13
   unsigned int v15; // r15d
-  unsigned int v16; // r12d
+  unsigned int pid; // r12d
   unsigned int v17; // r10d
   DEVPROPKEY **v18; // rdx
   DEVPROPKEY *v19; // r9
   DEVPROPKEY **v20; // r11
   __int64 v21; // rcx
-  int v22; // eax
+  unsigned int v22; // eax
   __int64 v23; // rax
   __int64 v25; // rax
   HANDLE v26; // rcx
@@ -78,8 +78,8 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromRegValue(
   {
     v15 = 0;
   }
-  v16 = *(_DWORD *)(a4 + 16);
-  if ( v16 < 2 )
+  pid = a4->pid;
+  if ( pid < 2 )
   {
     return (unsigned int)-1073741264;
   }
@@ -89,12 +89,12 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromRegValue(
   {
     v19 = *v18;
     v20 = v18;
-    if ( v16 == (*v18)->pid )
+    if ( pid == (*v18)->pid )
     {
-      v21 = *(_QWORD *)a4 - *(_QWORD *)&v19->fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&v19->fmtid.Data1 )
+      v21 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&v19->fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&v19->fmtid.Data1 )
       {
-        v21 = *(_QWORD *)(a4 + 8) - *(_QWORD *)v19->fmtid.Data4;
+        v21 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)v19->fmtid.Data4;
       }
       if ( !v21 )
       {
@@ -119,15 +119,15 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromRegValue(
     }
     v11 = a5;
   }
-  v22 = *(_DWORD *)(a4 + 16);
+  v22 = a4->pid;
   if ( v22 != 2 )
   {
     if ( v22 == 3 )
     {
-      v23 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceInterface_Enabled.fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceInterface_Enabled.fmtid.Data1 )
+      v23 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceInterface_Enabled.fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceInterface_Enabled.fmtid.Data1 )
       {
-        v23 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceInterface_Enabled.fmtid.Data4;
+        v23 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceInterface_Enabled.fmtid.Data4;
       }
       if ( !v23 )
       {
@@ -163,10 +163,10 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromRegValue(
     }
     if ( v22 == 256 )
     {
-      v34 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_Device_InstanceId.fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_Device_InstanceId.fmtid.Data1 )
+      v34 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_InstanceId.fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_InstanceId.fmtid.Data1 )
       {
-        v34 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_Device_InstanceId.fmtid.Data4;
+        v34 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_InstanceId.fmtid.Data4;
       }
       if ( !v34 )
       {
@@ -199,10 +199,10 @@ LABEL_67:
     inited = -1073741264;
     goto LABEL_22;
   }
-  v25 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceInterface_FriendlyName.fmtid.Data1;
-  if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceInterface_FriendlyName.fmtid.Data1 )
+  v25 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceInterface_FriendlyName.fmtid.Data1;
+  if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceInterface_FriendlyName.fmtid.Data1 )
   {
-    v25 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceInterface_FriendlyName.fmtid.Data4;
+    v25 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceInterface_FriendlyName.fmtid.Data4;
   }
   if ( v25 )
   {

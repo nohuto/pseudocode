@@ -56,7 +56,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
                   &v14,
                   i);
         winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::GamingOverlay::GameBarWindowControl,enum winrt::Windows::Internal::GamingOverlay::GameBarWindowState>>::remove(
-          (__int64)a1,
+          a1,
           *token);
       }
     }

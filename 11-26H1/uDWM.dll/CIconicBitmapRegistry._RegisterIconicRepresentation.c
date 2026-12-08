@@ -54,7 +54,8 @@ __int64 __fastcall CIconicBitmapRegistry::_RegisterIconicRepresentation(
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_TabThumbnailsRefreshedOnDemand>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_TabThumbnailsRefreshedOnDemand>::GetImpl'::`2'::impl,
     1u,
-    (__int64)a3);
+    (__int64)a3,
+    a4);
 LABEL_4:
   if ( (unsigned __int64)a2 <= 0xFFFFFFFFFFFFFFFDuLL && a8 != (*(_DWORD *)a9 == 2) )
   {

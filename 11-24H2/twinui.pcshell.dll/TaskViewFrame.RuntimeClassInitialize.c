@@ -37,7 +37,7 @@ __int64 __fastcall TaskViewFrame::RuntimeClassInitialize(
   winrt::impl::implements_delegate_base **updated; // rax
   DWORD v17; // edx
   int v18; // r8d
-  __int64 *v19; // rax
+  struct IUnknown *v19; // rax
   __int64 v20; // rbx
   __int64 v21; // rcx
   float v23[6]; // [rsp+20h] [rbp-18h] BYREF
@@ -47,10 +47,10 @@ __int64 __fastcall TaskViewFrame::RuntimeClassInitialize(
   winrt::Windows::Foundation::IUnknown::operator=((TaskViewFrame *)((char *)this + 80), a5);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 2,
-    (__int64)a3);
+    (IUnknown *)a3);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 3,
-    a4);
+    (IUnknown *)a4);
   *((_OWORD *)this + 3) = *(_OWORD *)GetWorkArea(v23, a3);
   updated = TaskViewFrame::UpdateWorkAreaAsync((__int64)this, &v24, (__int64)a3);
   wil::details::WaitForCompletion<ABI::Windows::Foundation::IAsyncAction *>(
@@ -64,13 +64,13 @@ __int64 __fastcall TaskViewFrame::RuntimeClassInitialize(
   __abi_winrt_ptr_assign((_QWORD *)this + 16, a10);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 4,
-    a11);
+    (IUnknown *)a11);
   winrt::Windows::Foundation::IUnknown::operator=((TaskViewFrame *)((char *)this + 168), a12);
-  v19 = (__int64 *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
-                     (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)&v24,
-                     5,
-                     (TaskViewFrame *)((char *)this + 48));
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 9, v19);
+  v19 = (struct IUnknown *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
+                             (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)&v24,
+                             5,
+                             (TaskViewFrame *)((char *)this + 48));
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 9, v19);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
   v20 = *((_QWORD *)this + 5);
   v21 = a13;

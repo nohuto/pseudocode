@@ -6,12 +6,12 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsSetPositionInfo(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsSetPositionInfo(_FILE_OBJECT *a1, PIRP a2)
 {
-  _QWORD *v2; // rax
+  LARGE_INTEGER *MasterIrp; // rax
 
-  v2 = *(_QWORD **)(a2 + 24);
-  if ( (__int64)*v2 < 0 )
+  MasterIrp = (LARGE_INTEGER *)a2->AssociatedIrp.MasterIrp;
+  if ( MasterIrp->QuadPart < 0 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -21,7 +21,7 @@ __int64 __fastcall NtfsSetPositionInfo(__int64 a1, __int64 a2)
   }
   else
   {
-    *(_QWORD *)(a1 + 104) = *v2;
+    a1->CurrentByteOffset = *MasterIrp;
     return 0LL;
   }
 }

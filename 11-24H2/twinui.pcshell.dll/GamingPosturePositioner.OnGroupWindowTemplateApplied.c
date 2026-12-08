@@ -44,7 +44,7 @@ void __fastcall GamingPosturePositioner::OnGroupWindowTemplateApplied(
   const char *v12; // rdx
   wil::ActivityThreadWatcher *v13; // rax
   __int64 v14; // rdi
-  int (__fastcall *v15)(__int64, const WCHAR *, __int64 *); // rbx
+  int (__fastcall *v15)(__int64, const WCHAR *, struct IUnknown **); // rbx
   int *v16; // rdx
   int *v17; // r9
   unsigned int *v18; // r10
@@ -53,7 +53,7 @@ void __fastcall GamingPosturePositioner::OnGroupWindowTemplateApplied(
   int v21; // eax
   __int64 v22; // rax
   const char *v23; // r9
-  __int64 v24; // [rsp+30h] [rbp-228h] BYREF
+  struct IUnknown *v24; // [rsp+30h] [rbp-228h] BYREF
   const WCHAR *v25; // [rsp+38h] [rbp-220h] BYREF
   const WCHAR *v26; // [rsp+40h] [rbp-218h] BYREF
   struct IUnknown *v27; // [rsp+48h] [rbp-210h] BYREF
@@ -89,8 +89,8 @@ void __fastcall GamingPosturePositioner::OnGroupWindowTemplateApplied(
     wil::ActivityThreadWatcher::~ActivityThreadWatcher((wil::ActivityThreadWatcher *)v29);
     v24 = 0LL;
     v14 = *((_QWORD *)this + 16);
-    v15 = *(int (__fastcall **)(__int64, const WCHAR *, __int64 *))(*(_QWORD *)v14 + 48LL);
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(&v24);
+    v15 = *(int (__fastcall **)(__int64, const WCHAR *, struct IUnknown **))(*(_QWORD *)v14 + 48LL);
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v24);
     if ( v15(v14, a2, &v24) >= 0 && v24 )
     {
       v25 = anonymous_namespace_::TrackedWindowStateToString(a4);
@@ -139,13 +139,13 @@ void __fastcall GamingPosturePositioner::OnGroupWindowTemplateApplied(
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v25);
       }
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v27);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v24);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v24);
       std::string::_Tidy_deallocate((__int64)v32);
       std::_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>::~_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>((wil::ActivityThreadWatcher *)v28);
     }
     else
     {
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v24);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v24);
       std::string::_Tidy_deallocate((__int64)v32);
       std::_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>::~_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>((wil::ActivityThreadWatcher *)v28);
     }

@@ -12,8 +12,6 @@
 struct _KTHREAD *ObDisableEtwReferenceTrace()
 {
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v1; // rdx
-  __int64 v2; // rcx
   struct _KTHREAD *result; // rax
 
   CurrentThread = KeGetCurrentThread();
@@ -22,7 +20,7 @@ struct _KTHREAD *ObDisableEtwReferenceTrace()
   ObpTraceFlags &= ~4u;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ObpStackTraceLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ObpStackTraceLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ObpStackTraceLock);
   }
   KeAbPostRelease((ULONG_PTR)&ObpStackTraceLock);
   result = KeGetCurrentThread();
@@ -31,7 +29,7 @@ struct _KTHREAD *ObDisableEtwReferenceTrace()
     result = (struct _KTHREAD *)((char *)result + 152);
     if ( *(struct _KTHREAD **)&result->Header.Lock != result )
     {
-      return (struct _KTHREAD *)KiCheckForKernelApcDelivery(v2, v1);
+      KiCheckForKernelApcDelivery();
     }
   }
   return result;

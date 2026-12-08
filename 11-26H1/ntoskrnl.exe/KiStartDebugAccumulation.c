@@ -7,14 +7,14 @@
  *     KiUpdateTotalCyclesCurrentThread
  */
 
-unsigned __int64 __fastcall KiStartDebugAccumulation(__int64 a1)
+unsigned __int64 __fastcall KiStartDebugAccumulation(struct _KPRCB *a1)
 {
   unsigned __int64 result; // rax
 
   result = 0LL;
-  if ( !*(_BYTE *)(a1 + 32) && *(_BYTE *)(a1 + 34652) && !PoAllProcIntrDisabled )
+  if ( !a1->NestingLevel && a1->CycleAccumulationInitialized && !PoAllProcIntrDisabled )
   {
-    return KiUpdateTotalCyclesCurrentThread(a1, *(_QWORD *)(a1 + 8), 0LL);
+    return KiUpdateTotalCyclesCurrentThread(a1, (__int64)a1->CurrentThread, 0LL);
   }
   return result;
 }

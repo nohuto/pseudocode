@@ -16,7 +16,7 @@ __int64 RtlpQueryLowBoxId()
 {
   ULONG_PTR v0; // rax
   int v1; // edi
-  ULONG_PTR v2; // rbx
+  signed __int64 v2; // rbx
   _KPROCESS *Process; // rcx
   signed __int64 ActiveProcessors; // rax
   signed __int64 v5; // rtt
@@ -47,7 +47,7 @@ __int64 RtlpQueryLowBoxId()
       {
         ObfDereferenceObjectWithTag((PVOID)v2, 'motA');
       }
-      v2 = (ULONG_PTR)v8;
+      v2 = (signed __int64)v8;
       v1 = 1;
     }
     else
@@ -62,7 +62,7 @@ __int64 RtlpQueryLowBoxId()
     Process = KeGetCurrentThread()->ApcState.Process;
     _m_prefetchw(&Process[1].ActiveProcessors);
     ActiveProcessors = (signed __int64)Process[1].ActiveProcessors;
-    while ( (v2 ^ ActiveProcessors) < 0xF )
+    while ( (v2 ^ (unsigned __int64)ActiveProcessors) < 0xF )
     {
       v5 = ActiveProcessors;
       ActiveProcessors = _InterlockedCompareExchange64(
@@ -73,7 +73,7 @@ __int64 RtlpQueryLowBoxId()
       {
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(v2 - 48, 0xFFFFFFFFLL, 1836020801LL);
+          ObpPushStackInfo(v2 - 48, -1, 0x6D6F7441u);
         }
         return (unsigned int)TokenInformation;
       }

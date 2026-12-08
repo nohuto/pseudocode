@@ -9,41 +9,45 @@
  *     StringCchPrintfW
  */
 
-__int64 __fastcall AdtpBuildIPv4Strings(const struct in_addr *a1, __int64 a2, _BYTE *a3, __int64 a4, _BYTE *a5)
+__int64 __fastcall AdtpBuildIPv4Strings(
+        const struct in_addr *a1,
+        UNICODE_STRING *a2,
+        _BYTE *a3,
+        UNICODE_STRING *a4,
+        _BYTE *a5)
 {
-  PVOID v9; // rax
+  wchar_t *v9; // rax
   __int64 v10; // rax
   unsigned int v11; // ebx
-  PVOID Pool2; // rax
+  wchar_t *Pool2; // rax
 
   if ( a1->S_un.S_un_w.s_w1 == 2 )
   {
     if ( a2 && a3 )
     {
-      *(_WORD *)(a2 + 2) = 32;
-      Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x20uLL, 'kAeS');
-      *(_QWORD *)(a2 + 8) = Pool2;
+      a2->MaximumLength = 32;
+      Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 0x20uLL, 'kAeS');
+      a2->Buffer = Pool2;
       if ( !Pool2 )
       {
         v11 = -1073741801;
         goto LABEL_20;
       }
       *a3 = 1;
-      *(_WORD *)a2 = 2
-                   * ((__int64)((unsigned int)RtlIpv4AddressToStringW(a1 + 1, *(PWSTR *)(a2 + 8)) - *(_DWORD *)(a2 + 8)) >> 1);
+      a2->Length = 2 * ((__int64)((unsigned int)RtlIpv4AddressToStringW(a1 + 1, a2->Buffer) - LODWORD(a2->Buffer)) >> 1);
     }
     if ( !a4 || !a5 )
     {
       return 0;
     }
-    *(_WORD *)(a4 + 2) = 16;
-    v9 = ExAllocatePool2(POOL_FLAG_PAGED, 0x10uLL, 'kAeS');
-    *(_QWORD *)(a4 + 8) = v9;
+    a4->MaximumLength = 16;
+    v9 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 0x10uLL, 'kAeS');
+    a4->Buffer = v9;
     if ( v9 )
     {
       *a5 = 1;
       if ( StringCchPrintfW(
-             *(STRSAFE_LPWSTR *)(a4 + 8),
+             a4->Buffer,
              8uLL,
              L"%d",
              (unsigned __int16)(a1->S_un.S_un_w.s_w2 << 8) | HIBYTE(a1->S_un.S_un_w.s_w2)) >= 0 )
@@ -53,8 +57,8 @@ __int64 __fastcall AdtpBuildIPv4Strings(const struct in_addr *a1, __int64 a2, _B
         {
           ++v10;
         }
-        while ( *(_WORD *)(*(_QWORD *)(a4 + 8) + 2 * v10) );
-        *(_WORD *)a4 = 2 * v10;
+        while ( a4->Buffer[v10] );
+        a4->Length = 2 * v10;
         return 0;
       }
       v11 = -1073741811;
@@ -74,13 +78,13 @@ LABEL_20:
     if ( *a3 )
     {
       *a3 = 0;
-      ExFreePoolWithTag(*(PVOID *)(a2 + 8), 0);
+      ExFreePoolWithTag(a2->Buffer, 0);
     }
   }
   if ( a5 && *a5 )
   {
     *a5 = 0;
-    ExFreePoolWithTag(*(PVOID *)(a4 + 8), 0);
+    ExFreePoolWithTag(a4->Buffer, 0);
   }
   return v11;
 }

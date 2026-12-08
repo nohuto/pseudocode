@@ -10,29 +10,29 @@
 
 __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation(
         _DWORD *a1,
-        unsigned int *a2,
+        PACTIVATION_CONTEXT_QUERY_INDEX a2,
         _DWORD *a3,
         size_t a4,
         size_t *a5)
 {
   size_t *v5; // rsi
   unsigned int v6; // ebx
-  unsigned int v10; // r8d
+  DWORD ulAssemblyIndex; // r8d
   int v11; // edx
   __int64 v12; // r15
-  unsigned int v13; // r8d
-  unsigned int v14; // ecx
+  DWORD ulFileIndexInAssembly; // r8d
+  DWORD v14; // ecx
   int v15; // r9d
   __int64 v16; // rbp
   unsigned int v17; // edx
   __int64 v18; // r14
   _DWORD *v19; // rdi
-  unsigned __int64 v20; // rcx
+  size_t v20; // rcx
   _WORD *v21; // rsi
   _WORD *v22; // rsi
   __int64 v23; // r14
   unsigned int v24; // ebp
-  unsigned __int64 v25; // r13
+  char *v25; // r13
   __int64 v26; // rcx
   __int64 v28; // [rsp+38h] [rbp-60h]
   int v29; // [rsp+A0h] [rbp+8h] BYREF
@@ -48,16 +48,16 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
   {
     *a5 = 0LL;
   }
-  v10 = *a2;
+  ulAssemblyIndex = a2->ulAssemblyIndex;
   v11 = *(_DWORD *)((char *)a1 + (unsigned int)a1[6] + 8);
-  if ( v10 >= v11 - 1 )
+  if ( ulAssemblyIndex >= v11 - 1 )
   {
     DbgPrintEx(
       0x33u,
       0,
       "SXS: %s() received invalid sub-instance index %lu out of %lu Assemblies in the Acitvation Context\n",
       "RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation",
-      v10,
+      ulAssemblyIndex,
       v11);
     return (unsigned int)-1073741811;
   }
@@ -67,18 +67,18 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
     return v30;
   }
   v12 = v31;
-  v13 = a2[1];
+  ulFileIndexInAssembly = a2->ulFileIndexInAssembly;
   v14 = *(_DWORD *)(v31 + 20);
-  if ( v13 >= v14 )
+  if ( ulFileIndexInAssembly >= v14 )
   {
     DbgPrintEx(
       0x33u,
       0,
       "SXS: %s() received invalid file index (%u, max is %u) in Assembly (%u)\n",
       "RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation",
-      v13,
+      ulFileIndexInAssembly,
       v14,
-      *a2);
+      a2->ulAssemblyIndex);
     return (unsigned int)-1073741811;
   }
   if ( !*(_DWORD *)(v31 + 24) )
@@ -95,7 +95,7 @@ __int64 __fastcall RtlpQueryFilesInAssemblyInformationActivationContextDetailedI
   while ( 1 )
   {
     v18 = 3LL * v17;
-    if ( *(_DWORD *)(v16 + 24LL * v17 + 20) == *a2 + 1 )
+    if ( *(_DWORD *)(v16 + 24LL * v17 + 20) == a2->ulAssemblyIndex + 1 )
     {
       break;
     }
@@ -105,7 +105,7 @@ LABEL_15:
       return (unsigned int)-1072365547;
     }
   }
-  if ( v15 != v13 || !*(_DWORD *)(v16 + 24LL * v17 + 12) )
+  if ( v15 != ulFileIndexInAssembly || !*(_DWORD *)(v16 + 24LL * v17 + 12) )
   {
     ++v15;
     goto LABEL_15;
@@ -164,11 +164,11 @@ LABEL_37:
           *v21 = 0;
           return v6;
         }
-        v25 = (unsigned __int64)a3 + a4;
+        v25 = (char *)a3 + a4;
         while ( 1 )
         {
           v26 = *(unsigned int *)(v23 + 8LL * v24 + 4);
-          if ( (unsigned __int64)v21 + v26 + 2 > v25 )
+          if ( (char *)v21 + v26 + 2 > v25 )
           {
             return (unsigned int)-1072365547;
           }

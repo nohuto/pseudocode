@@ -35,23 +35,22 @@ __int64 __fastcall CReadingPaneUpdateWorkItem::DoWork(CReadingPaneUpdateWorkItem
   char v14; // [rsp+64h] [rbp-45h]
   __int16 v15; // [rsp+65h] [rbp-44h]
   char v16; // [rsp+67h] [rbp-42h]
-  __int64 v17; // [rsp+68h] [rbp-41h] BYREF
-  int v18; // [rsp+70h] [rbp-39h] BYREF
-  struct IShellItemArray *v19; // [rsp+78h] [rbp-31h] BYREF
-  _BYTE v20[80]; // [rsp+80h] [rbp-29h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+68h] [rbp-41h] BYREF
+  struct IShellItemArray *v18; // [rsp+78h] [rbp-31h] BYREF
+  _BYTE v19[80]; // [rsp+80h] [rbp-29h] BYREF
 
   GIT_RegisterProgress(
     *((_DWORD *)this + 20),
     (__int64)&GUID_7dc63744_308a_41b0_b21f_52e7edbce935,
     (unsigned int *)this + 21);
-  v19 = 0LL;
-  PreviewItemFromArray = CMarshalInterfaceOnce<IShellItemArray>::Unmarshal((__int64 *)this + 8, (LPVOID *)&v19);
+  v18 = 0LL;
+  PreviewItemFromArray = CMarshalInterfaceOnce<IShellItemArray>::Unmarshal((__int64 *)this + 8, (LPVOID *)&v18);
   if ( PreviewItemFromArray < 0 )
   {
     goto LABEL_5;
   }
   v7 = 0LL;
-  PreviewItemFromArray = GetPreviewItemFromArray(v19, v2, (void **)&v7);
+  PreviewItemFromArray = GetPreviewItemFromArray(v18, v2, (void **)&v7);
   if ( PreviewItemFromArray >= 0 )
   {
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_60997921>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60997921>::GetImpl'::`2'::impl) )
@@ -76,24 +75,24 @@ LABEL_8:
 LABEL_20:
       if ( CFrameWorkItem::_ShouldContinue(this) )
       {
-        v17 = 0LL;
+        v17.Ptr = 0LL;
         lpVtbl = v7->lpVtbl;
-        v17 = 0LL;
-        if ( ((int (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 *))lpVtbl->BindToHandler)(
+        v17.Ptr = 0LL;
+        if ( ((int (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, _EVENT_DATA_DESCRIPTOR *))lpVtbl->BindToHandler)(
                v7,
                0LL,
                &BHID_AssociationArray,
                &GUID_c46ca590_3c3f_11d2_bee6_0000f805ca57,
                &v17) >= 0 )
         {
-          v18 = 39;
-          v8 = (*(int (__fastcall **)(__int64, __int64, __int64, const wchar_t *, _BYTE *, int *))(*(_QWORD *)v17 + 32LL))(
-                 v17,
+          v17.Size = 39;
+          v8 = (*(int (__fastcall **)(ULONGLONG, __int64, __int64, const wchar_t *, _BYTE *, ULONG *))(*(_QWORD *)v17.Ptr + 32LL))(
+                 v17.Ptr,
                  16LL,
                  16LL,
                  L"{e357fccd-a995-4576-b01f-234630154e96}",
-                 v20,
-                 &v18) >= 0;
+                 v19,
+                 &v17.Size) >= 0;
         }
         wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&v17);
       }
@@ -136,9 +135,9 @@ LABEL_3:
   }
 LABEL_5:
   GIT_UnregisterProgress(*((_DWORD *)this + 20), &GUID_7dc63744_308a_41b0_b21f_52e7edbce935, *((_DWORD *)this + 21));
-  if ( v19 )
+  if ( v18 )
   {
-    ((void (__fastcall *)(struct IShellItemArray *))v19->lpVtbl->Release)(v19);
+    ((void (__fastcall *)(struct IShellItemArray *))v18->lpVtbl->Release)(v18);
   }
   return (unsigned int)PreviewItemFromArray;
 }

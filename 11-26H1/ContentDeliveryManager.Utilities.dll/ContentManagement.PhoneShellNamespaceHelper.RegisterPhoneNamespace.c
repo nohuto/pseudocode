@@ -34,92 +34,92 @@ __int64 __fastcall ContentManagement::PhoneShellNamespaceHelper::RegisterPhoneNa
   int v14; // eax
   ContentManagement::PhoneShellNamespaceHelper *v15; // rcx
   bool *v16; // r8
-  unsigned __int64 v17; // xmm0_8
+  unsigned __int64 v17; // rcx
   const WCHAR *v18; // rbx
   int v19; // eax
   int v20; // edi
-  unsigned __int64 v21; // xmm0_8
+  unsigned __int64 v21; // rcx
   int v22; // eax
-  unsigned __int64 v23; // xmm0_8
+  unsigned __int64 v23; // rcx
   int v24; // eax
-  unsigned __int64 v25; // xmm0_8
+  unsigned __int64 v25; // rcx
   int v26; // eax
-  unsigned __int64 v27; // xmm0_8
+  unsigned __int64 v27; // rcx
   PCWSTR v28; // rax
   __int64 v29; // rsi
   __int64 v30; // r9
   int v31; // eax
-  unsigned __int64 v32; // xmm0_8
+  unsigned __int64 v32; // rcx
   int v33; // eax
-  unsigned __int64 v34; // xmm0_8
+  unsigned __int64 v34; // rcx
   int v35; // eax
   ContentManagement::PhoneShellNamespaceHelper *v36; // rcx
   bool *v37; // r8
-  unsigned __int64 v38; // xmm0_8
+  unsigned __int64 v38; // rcx
   int v39; // eax
-  unsigned __int64 v40; // xmm0_8
+  unsigned __int64 v40; // rcx
   int v41; // eax
-  unsigned __int64 v42; // xmm0_8
+  unsigned __int64 v42; // rcx
   int v43; // eax
   ContentManagement::PhoneShellNamespaceHelper *v44; // rcx
   bool *v45; // r8
-  unsigned __int64 v46; // xmm0_8
+  unsigned __int64 v46; // rcx
   const WCHAR *v47; // rdi
   int v48; // eax
   int v49; // r14d
-  unsigned __int64 v50; // xmm0_8
+  unsigned __int64 v50; // rcx
   int v51; // eax
-  unsigned __int64 v52; // xmm0_8
+  unsigned __int64 v52; // rcx
   int v53; // eax
-  unsigned __int64 v54; // xmm0_8
+  unsigned __int64 v54; // rcx
   int v55; // eax
   ContentManagement::PhoneShellNamespaceHelper *v56; // rcx
   bool *v57; // r8
-  unsigned __int64 v58; // xmm0_8
+  unsigned __int64 v58; // rcx
   const WCHAR *v59; // rdi
   int v60; // eax
-  unsigned __int64 v61; // xmm0_8
+  unsigned __int64 v61; // rcx
   int v62; // eax
-  unsigned __int64 v63; // xmm0_8
+  unsigned __int64 v63; // rcx
   int v64; // eax
   ContentManagement::PhoneShellNamespaceHelper *v65; // rcx
   bool *v66; // r8
-  unsigned __int64 v67; // xmm0_8
+  unsigned __int64 v67; // rcx
   const WCHAR *v68; // rdi
   int v69; // eax
-  unsigned __int64 v70; // xmm0_8
+  unsigned __int64 v70; // rcx
   int v71; // eax
   int v72; // esi
-  unsigned __int64 v73; // xmm0_8
+  unsigned __int64 v73; // rcx
   int v74; // eax
-  unsigned __int64 v75; // xmm0_8
+  unsigned __int64 v75; // rcx
   int v76; // eax
   ContentManagement::PhoneShellNamespaceHelper *v77; // rcx
   bool *v78; // r8
-  unsigned __int64 v79; // xmm0_8
+  unsigned __int64 v79; // rcx
   const WCHAR *v80; // rbx
   int v81; // eax
-  unsigned __int64 v82; // xmm0_8
+  unsigned __int64 v82; // rcx
   int v83; // eax
-  unsigned __int64 v84; // xmm0_8
+  unsigned __int64 v84; // rcx
   int v85; // eax
-  unsigned __int64 v86; // xmm0_8
+  unsigned __int64 v86; // rcx
   PCWSTR v87; // rax
   int v88; // eax
   ContentManagement::PhoneShellNamespaceHelper *v89; // rcx
   bool *v90; // r8
-  unsigned __int64 v91; // xmm0_8
+  unsigned __int64 v91; // rcx
   int v92; // eax
-  unsigned __int64 v93; // xmm0_8
+  unsigned __int64 v93; // rcx
   int v94; // eax
   ContentManagement::PhoneShellNamespaceHelper *v95; // rcx
   bool *v96; // r8
-  unsigned __int64 v97; // xmm0_8
+  unsigned __int64 v97; // rcx
   int v98; // eax
-  unsigned __int64 v99; // xmm0_8
+  unsigned __int64 v99; // rcx
   const WCHAR *v100; // rax
   int v101; // eax
-  unsigned __int64 v102; // xmm0_8
+  unsigned __int64 v102; // rcx
   const unsigned __int16 *v103; // rax
   ContentManagement::PhoneShellNamespaceHelper *v104; // rcx
   int v105; // eax
@@ -178,8 +178,8 @@ __int64 __fastcall ContentManagement::PhoneShellNamespaceHelper::RegisterPhoneNa
       (const char *)(unsigned int)v14);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v17 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v17 + 48) + 56LL))(v17 + 48, *v111);
+    v17 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v17 + 56LL))(v17, *v111);
     goto LABEL_71;
   }
   v18 = (const WCHAR *)v108[0];
@@ -194,8 +194,8 @@ __int64 __fastcall ContentManagement::PhoneShellNamespaceHelper::RegisterPhoneNa
       (const char *)(unsigned int)v19);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v21 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v21 + 48) + 56LL))(v21 + 48, *v111);
+    v21 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v21 + 56LL))(v21, *v111);
 LABEL_7:
     v11 = v20;
     goto LABEL_71;
@@ -215,8 +215,8 @@ LABEL_7:
       (const char *)(unsigned int)v22);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v23 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v23 + 48) + 56LL))(v23 + 48, *v111);
+    v23 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v23 + 56LL))(v23, *v111);
     goto LABEL_7;
   }
   v24 = CreativeFramework::ContentDeliveryManagerSettings::Details::SetSettingValue<unsigned long,4>(
@@ -233,8 +233,8 @@ LABEL_7:
       (const char *)(unsigned int)v24);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v25 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v25 + 48) + 56LL))(v25 + 48, *v111);
+    v25 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v25 + 56LL))(v25, *v111);
     goto LABEL_7;
   }
   v26 = CreativeFramework::ContentDeliveryManagerSettings::Details::SetSettingValue<unsigned long,4>(
@@ -251,8 +251,8 @@ LABEL_7:
       (const char *)(unsigned int)v26);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v27 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v27 + 48) + 56LL))(v27 + 48, *v111);
+    v27 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v27 + 56LL))(v27, *v111);
     goto LABEL_7;
   }
   v28 = WindowsGetStringRawBuffer(a3, 0LL);
@@ -278,8 +278,8 @@ LABEL_7:
       (const char *)(unsigned int)v31);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v32 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v32 + 48) + 56LL))(v32 + 48, *v111);
+    v32 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v32 + 56LL))(v32, *v111);
     goto LABEL_7;
   }
   v33 = CreativeFramework::ContentDeliveryManagerSettings::Details::SetSettingValue<unsigned long,4>(
@@ -296,8 +296,8 @@ LABEL_7:
       (const char *)(unsigned int)v33);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v34 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v34 + 48) + 56LL))(v34 + 48, *v111);
+    v34 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v34 + 56LL))(v34, *v111);
     goto LABEL_7;
   }
   memset(v109, 0, sizeof(v109));
@@ -317,8 +317,8 @@ LABEL_7:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v38 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v38 + 48) + 56LL))(v38 + 48, *v111);
+    v38 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v38 + 56LL))(v38, *v111);
     goto LABEL_7;
   }
   v39 = ContentManagement::PhoneShellNamespaceHelper::EnsureRegKeyExists(v36, (const unsigned __int16 *)v109[0], v37);
@@ -333,8 +333,8 @@ LABEL_7:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v40 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v40 + 48) + 56LL))(v40 + 48, *v111);
+    v40 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v40 + 56LL))(v40, *v111);
     goto LABEL_7;
   }
   v41 = CreativeFramework::ContentDeliveryManagerSettings::SetStringSetting(
@@ -353,8 +353,8 @@ LABEL_7:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v42 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v42 + 48) + 56LL))(v42 + 48, *v111);
+    v42 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v42 + 56LL))(v42, *v111);
     goto LABEL_7;
   }
   memset(v110, 0, 24);
@@ -375,8 +375,8 @@ LABEL_7:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v46 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v46 + 48) + 56LL))(v46 + 48, *v111);
+    v46 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v46 + 56LL))(v46, *v111);
     goto LABEL_7;
   }
   v47 = (const WCHAR *)v110[0];
@@ -393,8 +393,8 @@ LABEL_7:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v50 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v50 + 48) + 56LL))(v50 + 48, *v111);
+    v50 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v50 + 56LL))(v50, *v111);
 LABEL_30:
     v11 = v49;
     goto LABEL_71;
@@ -416,8 +416,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v52 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v52 + 48) + 56LL))(v52 + 48, *v111);
+    v52 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v52 + 56LL))(v52, *v111);
     goto LABEL_30;
   }
   v53 = CreativeFramework::ContentDeliveryManagerSettings::SetStringSetting(
@@ -437,8 +437,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v54 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v54 + 48) + 56LL))(v54 + 48, *v111);
+    v54 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v54 + 56LL))(v54, *v111);
     goto LABEL_7;
   }
   memset(v112, 0, sizeof(v112));
@@ -460,8 +460,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v58 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v58 + 48) + 56LL))(v58 + 48, *v111);
+    v58 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v58 + 56LL))(v58, *v111);
     goto LABEL_7;
   }
   v59 = (const WCHAR *)v112[0];
@@ -479,8 +479,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v61 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v61 + 48) + 56LL))(v61 + 48, *v111);
+    v61 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v61 + 56LL))(v61, *v111);
     goto LABEL_30;
   }
   v62 = CreativeFramework::ContentDeliveryManagerSettings::SetStringSetting(
@@ -501,8 +501,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v63 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v63 + 48) + 56LL))(v63 + 48, *v111);
+    v63 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v63 + 56LL))(v63, *v111);
     goto LABEL_30;
   }
   memset(v113, 0, sizeof(v113));
@@ -525,8 +525,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v67 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v67 + 48) + 56LL))(v67 + 48, *v111);
+    v67 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v67 + 56LL))(v67, *v111);
     goto LABEL_7;
   }
   v68 = (const WCHAR *)v113[0];
@@ -545,8 +545,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v70 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v70 + 48) + 56LL))(v70 + 48, *v111);
+    v70 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v70 + 56LL))(v70, *v111);
     goto LABEL_30;
   }
   do
@@ -573,8 +573,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v73 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v73 + 48) + 56LL))(v73 + 48, *v111);
+    v73 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v73 + 56LL))(v73, *v111);
     v11 = v72;
     goto LABEL_71;
   }
@@ -596,8 +596,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v75 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v75 + 48) + 56LL))(v75 + 48, *v111);
+    v75 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v75 + 56LL))(v75, *v111);
     goto LABEL_7;
   }
   memset(v114, 0, sizeof(v114));
@@ -621,8 +621,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v79 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v79 + 48) + 56LL))(v79 + 48, *v111);
+    v79 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v79 + 56LL))(v79, *v111);
     goto LABEL_71;
   }
   v80 = (const WCHAR *)v114[0];
@@ -642,8 +642,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v82 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v82 + 48) + 56LL))(v82 + 48, *v111);
+    v82 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v82 + 56LL))(v82, *v111);
     goto LABEL_7;
   }
   v83 = CreativeFramework::ContentDeliveryManagerSettings::Details::SetSettingValue<unsigned long,4>(
@@ -665,8 +665,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v84 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v84 + 48) + 56LL))(v84 + 48, *v111);
+    v84 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v84 + 56LL))(v84, *v111);
     goto LABEL_7;
   }
   v85 = CreativeFramework::ContentDeliveryManagerSettings::Details::SetSettingValue<unsigned long,4>(
@@ -761,8 +761,8 @@ LABEL_30:
               Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
               Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
               RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-              v102 = _mm_srli_si128(v107, 8).m128i_u64[0];
-              (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v102 + 48) + 56LL))(v102 + 48, *v111);
+              v102 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+              (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v102 + 56LL))(v102, *v111);
             }
           }
           else
@@ -780,8 +780,8 @@ LABEL_30:
             Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
             Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
             RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-            v99 = _mm_srli_si128(v107, 8).m128i_u64[0];
-            (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v99 + 48) + 56LL))(v99 + 48, *v111);
+            v99 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+            (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v99 + 56LL))(v99, *v111);
           }
         }
         else
@@ -799,8 +799,8 @@ LABEL_30:
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
           RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-          v97 = _mm_srli_si128(v107, 8).m128i_u64[0];
-          (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v97 + 48) + 56LL))(v97 + 48, *v111);
+          v97 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+          (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v97 + 56LL))(v97, *v111);
         }
       }
       else
@@ -818,8 +818,8 @@ LABEL_30:
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
         RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-        v93 = _mm_srli_si128(v107, 8).m128i_u64[0];
-        (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v93 + 48) + 56LL))(v93 + 48, *v111);
+        v93 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+        (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v93 + 56LL))(v93, *v111);
       }
     }
     else
@@ -837,8 +837,8 @@ LABEL_30:
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
       RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-      v91 = _mm_srli_si128(v107, 8).m128i_u64[0];
-      (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v91 + 48) + 56LL))(v91 + 48, *v111);
+      v91 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+      (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v91 + 56LL))(v91, *v111);
     }
   }
   else
@@ -855,8 +855,8 @@ LABEL_30:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v109);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v108);
     RemoveDirectoryW(*(LPCWSTR *)v107.m128i_i64[0]);
-    v86 = _mm_srli_si128(v107, 8).m128i_u64[0];
-    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)(v86 + 48) + 56LL))(v86 + 48, *v111);
+    v86 = _mm_srli_si128(v107, 8).m128i_u64[0] + 48;
+    (*(void (__fastcall **)(unsigned __int64, _QWORD))(*(_QWORD *)v86 + 56LL))(v86, *v111);
   }
 LABEL_71:
   wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&lpData);

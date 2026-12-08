@@ -24,14 +24,14 @@ __int64 __fastcall PiDmGetReferencedObjectFromProperty(
   int CachedObjectReference; // eax
   unsigned int Object; // ebx
   int ObjectProperty; // eax
-  PVOID v11; // rdi
-  unsigned __int16 *v12; // rdx
-  __int64 v13; // [rsp+60h] [rbp-A8h] BYREF
+  PVOID v13; // rdi
+  unsigned __int16 *v14; // rdx
+  __int64 v15; // [rsp+60h] [rbp-A8h] BYREF
   PVOID P; // [rsp+68h] [rbp-A0h] BYREF
-  __int64 v15; // [rsp+70h] [rbp-98h] BYREF
-  wchar_t v16[40]; // [rsp+80h] [rbp-88h] BYREF
+  __int64 v17; // [rsp+70h] [rbp-98h] BYREF
+  wchar_t v18[40]; // [rsp+80h] [rbp-88h] BYREF
 
-  LODWORD(v13) = 0;
+  LODWORD(v15) = 0;
   P = 0LL;
   *a7 = 0LL;
   CachedObjectReference = PiDmObjectGetCachedObjectReference(a1, a2, a3, a5, a7);
@@ -50,35 +50,35 @@ __int64 __fastcall PiDmGetReferencedObjectFromProperty(
   {
     return Object;
   }
-  ObjectProperty = PnpGetObjectProperty('ZpnP', 0LL, 0LL, a5, (__int64)&v13, (__int64)&P, (__int64)&v15, 0);
-  v11 = P;
+  ObjectProperty = PnpGetObjectProperty('ZpnP', 16, a2, a1, 0LL, 0LL, a5, (int *)&v15, &P, &v17, 0);
+  v13 = P;
   Object = ObjectProperty;
   if ( ObjectProperty >= 0 )
   {
-    if ( (_DWORD)v13 == 13 )
+    if ( (_DWORD)v15 == 13 )
     {
-      Object = PnpStringFromGuid((int *)P, v16);
+      Object = PnpStringFromGuid((const GUID *)P, v18);
       if ( (Object & 0x80000000) != 0 )
       {
         goto LABEL_14;
       }
-      v12 = v16;
+      v14 = v18;
     }
     else
     {
-      if ( (_DWORD)v13 != 18 )
+      if ( (_DWORD)v15 != 18 )
       {
         Object = -1073741772;
         goto LABEL_14;
       }
-      v12 = (unsigned __int16 *)P;
+      v14 = (unsigned __int16 *)P;
     }
-    Object = PiDmGetObject(a6, v12, a7);
+    Object = PiDmGetObject(a6, v14, a7);
   }
 LABEL_14:
-  if ( v11 )
+  if ( v13 )
   {
-    ExFreePoolWithTag(v11, 'ZpnP');
+    ExFreePoolWithTag(v13, 'ZpnP');
   }
   return Object;
 }

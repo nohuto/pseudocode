@@ -63,8 +63,8 @@ __int64 __fastcall DxgkGetMonitorDescriptor(
   struct _LUID v37; // [rsp+58h] [rbp-A8h] BYREF
   struct _LUID v38; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v39; // [rsp+68h] [rbp-98h] BYREF
-  void *v40; // [rsp+70h] [rbp-90h]
-  unsigned int *v41; // [rsp+78h] [rbp-88h]
+  unsigned __int8 *v40; // [rsp+70h] [rbp-90h]
+  struct _LUID *v41; // [rsp+78h] [rbp-88h]
   int v42; // [rsp+80h] [rbp-80h] BYREF
   __int64 v43; // [rsp+88h] [rbp-78h]
   char v44; // [rsp+90h] [rbp-70h]
@@ -74,7 +74,7 @@ __int64 __fastcall DxgkGetMonitorDescriptor(
   v42 = -1;
   v6 = a3;
   LowPart = a1.LowPart;
-  v41 = a5;
+  v41 = (struct _LUID *)a5;
   v40 = a6;
   v8 = a4;
   v9 = a2;
@@ -184,7 +184,7 @@ __int64 __fastcall DxgkGetMonitorDescriptor(
       }
       if ( v6 )
       {
-        EdidFromMonitor = MonitorGetEdidFromMonitor(v19, v8, v41, v40);
+        EdidFromMonitor = MonitorGetEdidFromMonitor(v19, v8, (unsigned int *)v41, v40);
         if ( EdidFromMonitor < 0 )
         {
           v32 = EdidFromMonitor;

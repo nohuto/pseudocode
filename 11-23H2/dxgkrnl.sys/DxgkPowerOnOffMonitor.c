@@ -76,7 +76,7 @@ __int64 __fastcall DxgkPowerOnOffMonitor(
   unsigned int v54; // [rsp+68h] [rbp-71h]
   PVOID P; // [rsp+70h] [rbp-69h]
   unsigned int *v56; // [rsp+78h] [rbp-61h]
-  __int64 v57; // [rsp+80h] [rbp-59h]
+  struct _DEVICE_OBJECT *v57; // [rsp+80h] [rbp-59h]
   LARGE_INTEGER Timeout; // [rsp+88h] [rbp-51h] BYREF
   PKWAIT_BLOCK WaitBlockArray; // [rsp+90h] [rbp-49h]
   _KEVENT Event; // [rsp+98h] [rbp-41h] BYREF
@@ -92,7 +92,7 @@ __int64 __fastcall DxgkPowerOnOffMonitor(
   v56 = a3;
   v54 = a2;
   LODWORD(v12) = 0;
-  v57 = a1;
+  v57 = (struct _DEVICE_OBJECT *)a1;
   v13 = 0;
   Timeout.QuadPart = (LONGLONG)a6;
   InputBuffer = 0;
@@ -119,12 +119,12 @@ __int64 __fastcall DxgkPowerOnOffMonitor(
   else
   {
     DisplayLogSetMonitorPowerStage((__int64)a6, 1LL, 0LL, (__int64)&v62);
-    LODWORD(v12) = DpiAcquireCoreSyncAccessSafe(a1, 1);
+    LODWORD(v12) = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1);
     if ( (int)v12 >= 0 )
     {
       DxgkReportMonitorPowerRapidHpdTrigerEvent(*(_QWORD *)(v6 + 3912), 1u);
       MonitorEnableDisableMonitor(*(struct DXGADAPTER **)(v6 + 3912), a2, v56, 0, WaitMode, 1uLL, a6);
-      DpiReleaseCoreSyncAccessSafe(a1, 1, v14);
+      DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1, v14);
     }
     DisplayLogSetMonitorPowerStage((__int64)a6, 2147483649LL, (unsigned int)v12, (__int64)&v62);
   }
@@ -140,7 +140,7 @@ __int64 __fastcall DxgkPowerOnOffMonitor(
     if ( *(_BYTE *)(v6 + 3529) && *v8 == 1 )
     {
       DisplayLogSetMonitorPowerStage((__int64)a6, 2LL, 0LL, (__int64)&v62);
-      DpiFdoInvalidateChildRelations(a1, 6u, (__int64)a6);
+      DpiFdoInvalidateChildRelations((PDEVICE_OBJECT)a1, 6u, (__int64)a6);
       DisplayLogSetMonitorPowerStage((__int64)a6, 2147483650LL, 0LL, (__int64)&v62);
     }
     DisplayLogSetMonitorPowerStage((__int64)a6, 4LL, 0LL, (__int64)&v62);
@@ -229,7 +229,7 @@ LABEL_20:
                         DpiCheckForOutstandingD3Requests(DeviceExtension);
                       }
                       ExAcquireResourceExclusiveLite(*(PERESOURCE *)(DeviceExtension + 168), 1u);
-                      LODWORD(v12) = DpiPdoSetDevicePower(v22[6], *v53, 0);
+                      LODWORD(v12) = DpiPdoSetDevicePower((PDEVICE_OBJECT)v22[6], *v53, 0);
                       if ( *(_BYTE *)(DeviceExtension + 484) )
                       {
                         DpiEnableD3Requests(*(_QWORD *)(DeviceExtension + 24));

@@ -26,30 +26,27 @@ __int64 __fastcall QueryStringSerializer::SerializeSuggestion(
   __int64 v10; // r13
   int QSFromSuggestionAtIndex; // ebx
   __int64 v14; // rax
-  int v16; // [rsp+28h] [rbp-79h]
-  __int64 v19; // [rsp+58h] [rbp-49h] BYREF
-  __int64 v20; // [rsp+60h] [rbp-41h]
-  __int64 v21; // [rsp+68h] [rbp-39h]
-  LPWSTR v22; // [rsp+70h] [rbp-31h] BYREF
-  __int64 v23; // [rsp+78h] [rbp-29h]
-  __int64 v24; // [rsp+80h] [rbp-21h]
-  unsigned int v25[2]; // [rsp+88h] [rbp-19h] BYREF
-  __int64 v26; // [rsp+90h] [rbp-11h]
-  __int64 v27; // [rsp+98h] [rbp-9h]
-  unsigned int v28[2]; // [rsp+A0h] [rbp-1h] BYREF
-  __int64 v29; // [rsp+A8h] [rbp+7h]
-  __int64 v30; // [rsp+B0h] [rbp+Fh]
+  HSTRING_HEADER v16; // [rsp+58h] [rbp-49h] BYREF
+  LPWSTR v17; // [rsp+70h] [rbp-31h] BYREF
+  __int64 v18; // [rsp+78h] [rbp-29h]
+  __int64 v19; // [rsp+80h] [rbp-21h]
+  unsigned int v20[2]; // [rsp+88h] [rbp-19h] BYREF
+  __int64 v21; // [rsp+90h] [rbp-11h]
+  __int64 v22; // [rsp+98h] [rbp-9h]
+  unsigned int v23[2]; // [rsp+A0h] [rbp-1h] BYREF
+  __int64 v24; // [rsp+A8h] [rbp+7h]
+  __int64 v25; // [rsp+B0h] [rbp+Fh]
 
   v8 = a8;
   v10 = a2;
-  *(_QWORD *)v28 = 0LL;
-  v29 = 0LL;
+  *(_QWORD *)v23 = 0LL;
+  v24 = 0LL;
   *a8 = 0LL;
-  v30 = 0LL;
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v28);
-  v29 = -1LL;
-  v30 = -1LL;
-  QSFromSuggestionAtIndex = LoggerHelpers::GetQSFromSuggestionAtIndex(a1, a4, (struct IObjectArray *)a5, v28);
+  v25 = 0LL;
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v23);
+  v24 = -1LL;
+  v25 = -1LL;
+  QSFromSuggestionAtIndex = LoggerHelpers::GetQSFromSuggestionAtIndex(a1, a4, (struct IObjectArray *)a5, v23);
   if ( QSFromSuggestionAtIndex >= 0 )
   {
     v14 = *(_QWORD *)a4;
@@ -57,60 +54,55 @@ __int64 __fastcall QueryStringSerializer::SerializeSuggestion(
     QSFromSuggestionAtIndex = (*(__int64 (__fastcall **)(const unsigned __int16 *, _QWORD **))(v14 + 24))(a4, &a8);
     if ( QSFromSuggestionAtIndex >= 0 )
     {
-      *(_QWORD *)v25 = 0LL;
-      v26 = 0LL;
-      v27 = 0LL;
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v25);
-      v26 = -1LL;
-      v27 = -1LL;
-      QSFromSuggestionAtIndex = LoggerHelpers::EncodeSuggestionsInSKFormat(a1, a4, (struct IObjectArray *)a5, v25);
+      *(_QWORD *)v20 = 0LL;
+      v21 = 0LL;
+      v22 = 0LL;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v20);
+      v21 = -1LL;
+      v22 = -1LL;
+      QSFromSuggestionAtIndex = LoggerHelpers::EncodeSuggestionsInSKFormat(a1, a4, (struct IObjectArray *)a5, v20);
       if ( QSFromSuggestionAtIndex >= 0 )
       {
-        v22 = 0LL;
-        v23 = 0LL;
-        v24 = 0LL;
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v22);
-        v23 = -1LL;
-        v24 = -1LL;
-        QSFromSuggestionAtIndex = UrlEncode(a3, &v22);
+        v17 = 0LL;
+        v18 = 0LL;
+        v19 = 0LL;
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v17);
+        v18 = -1LL;
+        v19 = -1LL;
+        QSFromSuggestionAtIndex = UrlEncode(a3, &v17);
         if ( QSFromSuggestionAtIndex >= 0 )
         {
-          v16 = (int)a8;
-          v19 = 0LL;
-          v20 = 0LL;
-          v21 = 0LL;
+          memset(&v16, 0, sizeof(v16));
           QSFromSuggestionAtIndex = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                                      &v19,
+                                      &v16,
                                       L"QS=%s&PQ=%s&SC=%d-%d&SP=%d&SK=%s&CVID=%s",
-                                      *(_QWORD *)v28,
-                                      v22,
-                                      v16,
+                                      *(_QWORD *)v23,
+                                      v17,
+                                      (_DWORD)a8,
                                       a6,
                                       a5,
-                                      *(_QWORD *)v25,
+                                      *(_QWORD *)v20,
                                       a7);
           if ( QSFromSuggestionAtIndex >= 0 )
           {
             QSFromSuggestionAtIndex = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
-                                        &v19,
+                                        &v16,
                                         L"&form=WB%s%s",
                                         off_1804039A0[v10],
                                         L"AS");
             if ( QSFromSuggestionAtIndex >= 0 )
             {
-              *v8 = v19;
-              v19 = 0LL;
-              v21 = 0LL;
-              v20 = 0LL;
+              *v8 = v16.Reserved.Reserved1;
+              memset(&v16, 0, sizeof(v16));
             }
           }
-          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
+          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
         }
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v22);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v17);
       }
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v25);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v20);
     }
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v28);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v23);
   return (unsigned int)QSFromSuggestionAtIndex;
 }

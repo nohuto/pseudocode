@@ -71,7 +71,7 @@ __int64 __fastcall GamingOverlayExperienceManagerFactory::CreateInstance(
 LABEL_11:
     CanCastTo = 0;
 LABEL_17:
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
     goto LABEL_19;
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(

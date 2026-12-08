@@ -91,7 +91,7 @@ void __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementati
       *(_QWORD *)(a1 + 336) = 0LL;
       v4 = **(__int64 (__fastcall *****)(_QWORD, GUID *, __int64))(a1 + 1449);
       v5 = **v4;
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(a1 + 336));
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)(a1 + 336));
       v6 = v5(v4, &GUID_0000010e_0000_0000_c000_000000000046, a1 + 336);
       if ( v6 < 0 )
       {

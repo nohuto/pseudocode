@@ -45,9 +45,9 @@ __int64 __fastcall CGlobalStore::SetCredentialContext(__int64 a1, _WORD *a2, int
     {
       *(_QWORD *)(a1 + 120) = v10;
     }
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v12 = L" at source";
       if ( a3 )
@@ -55,7 +55,7 @@ __int64 __fastcall CGlobalStore::SetCredentialContext(__int64 a1, _WORD *a2, int
         v12 = L" at target";
       }
       WPP_SF_SS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x19u,
         (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids,
         v10,

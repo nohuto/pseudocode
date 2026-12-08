@@ -29,15 +29,27 @@ __int64 __fastcall DxgkCreateRemoteCompositionSurfaceObjectForPairing(
   struct DXGPROCESS *Current; // rbp
   DXGGLOBAL *Global; // rax
   DXGSESSIONDATA *SessionData; // rax
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  __int64 v18; // r9
   unsigned int CurrentProcessSessionId; // eax
-  unsigned int v16; // eax
-  int v17; // eax
-  void *v18; // [rsp+50h] [rbp-48h] BYREF
-  _BYTE v19[24]; // [rsp+58h] [rbp-40h] BYREF
-  unsigned int v20; // [rsp+B8h] [rbp+20h] BYREF
+  __int64 v20; // rdx
+  __int64 v21; // rcx
+  __int64 v22; // r8
+  __int64 v23; // r9
+  unsigned int v24; // eax
+  int v25; // eax
+  __int64 v26; // [rsp+20h] [rbp-78h]
+  __int64 v27; // [rsp+20h] [rbp-78h]
+  __int64 v28; // [rsp+28h] [rbp-70h]
+  __int64 v29; // [rsp+28h] [rbp-70h]
+  void *v30; // [rsp+50h] [rbp-48h] BYREF
+  _BYTE v31[24]; // [rsp+58h] [rbp-40h] BYREF
+  unsigned int v32; // [rsp+B8h] [rbp+20h] BYREF
 
-  v20 = 0;
-  v18 = 0LL;
+  v32 = 0;
+  v30 = 0LL;
   v6 = 0LL;
   v7 = operator new(0x40uLL, 0x4B677844u, POOL_FLAG_PAGED);
   if ( !v7 )
@@ -87,8 +99,8 @@ LABEL_18:
     return 3221225485LL;
   }
   KeEnterCriticalRegion();
-  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v19, (struct DXGPROCESS *)((char *)Current + 104), 0);
-  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v19);
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v31, (struct DXGPROCESS *)((char *)Current + 104), 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v31);
   v10 = (DXGCOMPOSITIONSURFACEPROXY *)v7;
   if ( *((_DWORD *)Current + 122) && (*((_DWORD *)Current + 102) & 4) != 0 )
   {
@@ -98,28 +110,28 @@ LABEL_18:
       SessionData = DXGGLOBAL::GetSessionData(Global);
       if ( SessionData )
       {
-        v17 = DXGSESSIONDATA::VailSendCreateCompositionSurface(SessionData, &v20, &v18);
-        v9 = v17;
-        if ( v17 < 0 )
+        v25 = DXGSESSIONDATA::VailSendCreateCompositionSurface(SessionData, &v32, &v30);
+        v9 = v25;
+        if ( v25 < 0 )
         {
-          WdLogSingleEntry1(3LL, v17);
+          WdLogSingleEntry1(3LL, v25);
           WdLogGlobalForLineNumber = 1854;
         }
-        v6 = v18;
+        v6 = v30;
       }
       else
       {
         v9 = -1073741811;
-        CurrentProcessSessionId = PsGetCurrentProcessSessionId();
+        CurrentProcessSessionId = PsGetCurrentProcessSessionId(v16, v15, v17, v18, v26, v28);
         WdLogSingleEntry2(2LL, CurrentProcessSessionId, -1073741811LL);
         WdLogGlobalForLineNumber = 1848;
-        v16 = PsGetCurrentProcessSessionId();
+        v24 = PsGetCurrentProcessSessionId(v21, v20, v22, v23, v27, v29);
         DxgkLogInternalTriageEvent(
           0LL,
           0x40000LL,
           0xFFFFFFFFLL,
           L"Cannot find the session data for session 0x%I64x, returning 0x%I64x.",
-          v16,
+          v24,
           -1073741811LL,
           0LL,
           0LL,
@@ -135,13 +147,13 @@ LABEL_18:
     }
   }
   KeLeaveCriticalRegion();
-  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v19);
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v31);
   if ( (v9 & 0x80000000) != 0 )
   {
     *a3 = 0LL;
     goto LABEL_18;
   }
-  *((_DWORD *)v10 + 5) = v20;
+  *((_DWORD *)v10 + 5) = v32;
   *((_QWORD *)v10 + 4) = v6;
   *((_QWORD *)v10 + 3) = a1;
   *a2 = v10;

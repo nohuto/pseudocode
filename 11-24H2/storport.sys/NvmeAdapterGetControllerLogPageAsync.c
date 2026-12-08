@@ -85,7 +85,7 @@ LABEL_14:
           0LL,
           0LL,
           0,
-          (__int64)&NvmeAdapterCompleteGetControllerLogPageRequestAsyncEvent,
+          (__int64)NvmeAdapterCompleteGetControllerLogPageRequestAsyncEvent,
           a9);
   if ( v14 < 0 )
   {

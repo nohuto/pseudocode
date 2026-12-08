@@ -31,48 +31,49 @@ __int64 __fastcall IopTrackLink(
         KPROCESSOR_MODE AccessMode)
 {
   SIZE_T v6; // r13
-  struct _FILE_OBJECT *v9; // rsi
+  struct _FILE_OBJECT *v10; // rsi
   unsigned int *Pool2; // rdi
-  void *v11; // rcx
-  __int64 v12; // rdx
-  NTSTATUS v13; // ebx
+  void *v12; // rcx
+  __int64 v13; // rdx
+  int v14; // ebx
   NTSTATUS SetObjectId; // eax
-  _KEVENT *v15; // r13
-  char v16; // r12
-  NTSTATUS v17; // eax
-  signed __int64 v18; // rax
-  NTSTATUS v19; // eax
-  signed __int64 v20; // rax
-  NTSTATUS v21; // eax
-  signed __int64 v22; // rax
-  ULONG v23; // r9d
-  ULONG v24; // r8d
-  struct _IRP *v25; // rdx
-  NTSTATUS v26; // eax
+  _KEVENT *v16; // r13
+  char v17; // r12
+  NTSTATUS v18; // eax
+  signed __int64 v19; // rax
+  NTSTATUS v20; // eax
+  signed __int64 v21; // rax
+  NTSTATUS v22; // eax
+  signed __int64 v23; // rax
+  ULONG v24; // r9d
+  ULONG v25; // r8d
+  struct _IRP *v26; // rdx
+  NTSTATUS v27; // eax
   NTSTATUS VolumeId; // eax
-  NTSTATUS v28; // eax
-  __int64 v29; // rdx
+  int v29; // eax
+  __int64 v30; // rdx
   PVOID Object; // [rsp+48h] [rbp-2B0h] BYREF
   PVOID P; // [rsp+50h] [rbp-2A8h]
-  __int64 v33; // [rsp+58h] [rbp-2A0h]
+  _KEVENT *v34; // [rsp+58h] [rbp-2A0h]
   LIST_ENTRY ThreadListEntry; // [rsp+60h] [rbp-298h] BYREF
-  __int128 v35; // [rsp+70h] [rbp-288h]
-  __int128 v36; // [rsp+80h] [rbp-278h]
-  __int128 v37; // [rsp+90h] [rbp-268h]
-  struct _IRP v38; // [rsp+A0h] [rbp-258h] BYREF
-  _OWORD v39[3]; // [rsp+170h] [rbp-188h] BYREF
+  __int128 v36; // [rsp+70h] [rbp-288h]
+  __int128 v37; // [rsp+80h] [rbp-278h]
+  __int128 v38; // [rsp+90h] [rbp-268h]
+  struct _IRP v39; // [rsp+A0h] [rbp-258h] BYREF
+  _OWORD v40[3]; // [rsp+170h] [rbp-188h] BYREF
   _BYTE Src[8]; // [rsp+1A0h] [rbp-158h] BYREF
+  int v42; // [rsp+1A8h] [rbp-150h]
 
   v6 = a4;
-  v33 = (__int64)a5;
+  v34 = a5;
   P = 0LL;
-  v9 = 0LL;
+  v10 = 0LL;
   Object = 0LL;
-  memset(&v38.Overlay.AllocationSize + 1, 0, 20);
-  memset_0(&v38.ThreadListEntry, 0, 0x40uLL);
-  memset_0(&v38.Tail.CompletionKey + 1, 0, 0x40uLL);
-  memset(&v38, 0, 20);
-  memset_0(&v38.Tail.CompletionKey + 9, 0, 0x40uLL);
+  memset(&v39.Overlay.AllocationSize + 1, 0, 20);
+  memset_0(&v39.ThreadListEntry, 0, 0x40uLL);
+  memset_0(&v39.Tail.CompletionKey + 1, 0, 0x40uLL);
+  memset(&v39, 0, 20);
+  memset_0(&v39.Tail.CompletionKey + 9, 0, 0x40uLL);
   memset_0(Src, 0, 0x110uLL);
   if ( AccessMode )
   {
@@ -88,7 +89,7 @@ __int64 __fastcall IopTrackLink(
     Pool2 = (unsigned int *)a3;
     P = a3;
   }
-  v11 = *(void **)Pool2;
+  v12 = *(void **)Pool2;
   if ( !*(_QWORD *)Pool2 && AccessMode == 1 )
   {
 LABEL_97:
@@ -105,8 +106,8 @@ LABEL_97:
   }
   else
   {
-    v12 = Pool2[2];
-    if ( (int)v6 - 12 < (unsigned int)v12 )
+    v13 = Pool2[2];
+    if ( (int)v6 - 12 < (unsigned int)v13 )
     {
       if ( !AccessMode )
       {
@@ -114,33 +115,33 @@ LABEL_97:
       }
       goto LABEL_97;
     }
-    if ( (unsigned __int64)(v12 + 36) <= 0x100 )
+    if ( (unsigned __int64)(v13 + 36) <= 0x100 )
     {
-      if ( v11 )
+      if ( v12 )
       {
         Object = 0LL;
-        v13 = ObReferenceObjectByHandle(v11, 2u, (POBJECT_TYPE)IoFileObjectType, AccessMode, &Object, 0LL);
-        v9 = (struct _FILE_OBJECT *)Object;
-        if ( v13 < 0 )
+        v14 = ObReferenceObjectByHandle(v12, 2u, (POBJECT_TYPE)IoFileObjectType, AccessMode, &Object, 0LL);
+        v10 = (struct _FILE_OBJECT *)Object;
+        if ( v14 < 0 )
         {
           if ( AccessMode )
           {
             ExFreePoolWithTag(Pool2, 0);
           }
-          return (unsigned int)v13;
+          return (unsigned int)v14;
         }
       }
       if ( (SiloContext->DeviceObject->Characteristics & 0x10) != 0 )
       {
-        SetObjectId = IopGetSetObjectId(SiloContext, (struct _IRP *)&v38.ThreadListEntry, 0x40u, 0x9009Cu);
-        v13 = SetObjectId;
+        SetObjectId = IopGetSetObjectId(SiloContext, (struct _IRP *)&v39.ThreadListEntry, 0x40u, 0x9009Cu);
+        v14 = SetObjectId;
         if ( SetObjectId != STATUS_OBJECT_NAME_NOT_FOUND )
         {
           if ( SetObjectId < 0 )
           {
             goto LABEL_12;
           }
-          if ( RtlCompareMemoryUlong(&v38.RequestorMode, 0x10uLL, 0) != 16 )
+          if ( RtlCompareMemoryUlong(&v39.RequestorMode, 0x10uLL, 0) != 16 )
           {
             if ( !IoGetTransactionParameterBlock(SiloContext) )
             {
@@ -148,91 +149,91 @@ LABEL_97:
               {
 LABEL_80:
                 if ( IoGetTransactionParameterBlock(SiloContext)
-                  || *(_QWORD *)Pool2 && IoGetTransactionParameterBlock(v9) )
+                  || *(_QWORD *)Pool2 && IoGetTransactionParameterBlock(v10) )
                 {
                   goto LABEL_83;
                 }
-                v26 = IopSetRemoteLink(SiloContext, v29, Pool2);
+                v27 = IopSetRemoteLink(SiloContext, v30, Pool2);
                 goto LABEL_69;
               }
-              if ( !IoGetTransactionParameterBlock(v9) )
+              if ( !IoGetTransactionParameterBlock(v10) )
               {
                 if ( *(_QWORD *)Pool2 )
                 {
-                  if ( (v9->DeviceObject->Characteristics & 0x10) != 0 )
+                  if ( (v10->DeviceObject->Characteristics & 0x10) != 0 )
                   {
-                    v13 = IopGetSetObjectId(v9, &v38, 0x14u, 0x1400E8u);
-                    if ( v13 < 0 )
+                    v14 = IopGetSetObjectId(v10, &v39, 0x14u, 0x1400E8u);
+                    if ( v14 < 0 )
                     {
                       goto LABEL_12;
                     }
-                    v13 = IopGetSetObjectId(v9, (struct _IRP *)(&v38.Tail.CompletionKey + 9), 0x40u, 0x900C0u);
-                    if ( v13 < 0 )
+                    v14 = IopGetSetObjectId(v10, (struct _IRP *)(&v39.Tail.CompletionKey + 9), 0x40u, 0x900C0u);
+                    if ( v14 < 0 )
                     {
                       goto LABEL_12;
                     }
-                    IopMarshalIds((__int64)Src, (__int64)&v38, &v38.Tail.CompletionKey + 9, (__int64)Pool2);
-                    v15 = a5;
-                    v28 = IopTrackLink(SiloContext, (__int64)a5, 0);
+                    IopMarshalIds((__int64)Src, &v39, &v39.Tail.CompletionKey + 9, (__int64)Pool2);
+                    v16 = a5;
+                    v29 = IopTrackLink(SiloContext, a2, Src, v42 + 12, a5, 0);
 LABEL_65:
-                    v13 = v28;
-                    if ( v28 >= 0 )
+                    v14 = v29;
+                    if ( v29 >= 0 )
                     {
-                      *(LIST_ENTRY *)(&v38.Tail.CompletionKey + 1) = v38.ThreadListEntry;
-                      *(_OWORD *)(&v38.Tail.CompletionKey + 3) = *(_OWORD *)&v38.IoStatus.Status;
-                      *(_OWORD *)(&v38.Tail.CompletionKey + 5) = *(_OWORD *)&v38.RequestorMode;
-                      *(_OWORD *)(&v38.Tail.CompletionKey + 7) = *(_OWORD *)&v38.UserEvent;
-                      *((_BYTE *)&v38.Tail.CompletionKey + 24) = _mm_cvtsi128_si32(*(__m128i *)&v38.IoStatus.Status) | 1;
-                      v13 = IopGetSetObjectId(v9, (struct _IRP *)(&v38.Tail.CompletionKey + 3), 0x30u, 0x900BCu);
-                      if ( v13 < 0 )
+                      *(LIST_ENTRY *)(&v39.Tail.CompletionKey + 1) = v39.ThreadListEntry;
+                      *(_OWORD *)(&v39.Tail.CompletionKey + 3) = *(_OWORD *)&v39.IoStatus.Status;
+                      *(_OWORD *)(&v39.Tail.CompletionKey + 5) = *(_OWORD *)&v39.RequestorMode;
+                      *(_OWORD *)(&v39.Tail.CompletionKey + 7) = *(_OWORD *)&v39.UserEvent;
+                      *((_BYTE *)&v39.Tail.CompletionKey + 24) = _mm_cvtsi128_si32(*(__m128i *)&v39.IoStatus.Status) | 1;
+                      v14 = IopGetSetObjectId(v10, (struct _IRP *)(&v39.Tail.CompletionKey + 3), 0x30u, 0x900BCu);
+                      if ( v14 < 0 )
                       {
-                        IopGetSetObjectId(SiloContext, (struct _IRP *)&v38.ThreadListEntry, 0x40u, 0x90098u);
+                        IopGetSetObjectId(SiloContext, (struct _IRP *)&v39.ThreadListEntry, 0x40u, 0x90098u);
                       }
                     }
                     goto LABEL_84;
                   }
-                  VolumeId = IopGetVolumeId(v9, (__int64)&v38);
+                  VolumeId = IopGetVolumeId(v10, (__int64)&v39);
 LABEL_61:
-                  v13 = VolumeId;
+                  v14 = VolumeId;
                   if ( VolumeId < 0 )
                   {
                     goto LABEL_12;
                   }
-                  v13 = IopGetSetObjectId(v9, (struct _IRP *)(&v38.Tail.CompletionKey + 9), 0x40u, 0x900C0u);
-                  if ( v13 < 0 )
+                  v14 = IopGetSetObjectId(v10, (struct _IRP *)(&v39.Tail.CompletionKey + 9), 0x40u, 0x900C0u);
+                  if ( v14 < 0 )
                   {
                     goto LABEL_12;
                   }
-                  IopMarshalIds((__int64)Src, (__int64)&v38, &v38.Tail.CompletionKey + 9, (__int64)Pool2);
-                  v15 = a5;
-                  v13 = IopTrackLink(SiloContext, (__int64)a5, 0);
-                  if ( v13 < 0 )
+                  IopMarshalIds((__int64)Src, &v39, &v39.Tail.CompletionKey + 9, (__int64)Pool2);
+                  v16 = a5;
+                  v14 = IopTrackLink(SiloContext, a2, Src, v42 + 12, a5, 0);
+                  if ( v14 < 0 )
                   {
                     goto LABEL_84;
                   }
-                  v28 = IopGetSetObjectId(SiloContext, 0LL, 0, 0x900A0u);
+                  v29 = IopGetSetObjectId(SiloContext, 0LL, 0, 0x900A0u);
                   goto LABEL_65;
                 }
                 goto LABEL_80;
               }
             }
 LABEL_83:
-            v13 = STATUS_NO_LINK_TRACKING_IN_TRANSACTION;
+            v14 = -1072103335;
             goto LABEL_12;
           }
         }
       }
       else if ( *(_QWORD *)Pool2 )
       {
-        if ( (v9->DeviceObject->Characteristics & 0x10) != 0 )
+        if ( (v10->DeviceObject->Characteristics & 0x10) != 0 )
         {
-          if ( IopGetSetObjectId(SiloContext, (struct _IRP *)&v38.ThreadListEntry, 0x40u, 0x9009Cu) >= 0
-            && RtlCompareMemoryUlong(&v38.RequestorMode, 0x10uLL, 0) != 16 )
+          if ( IopGetSetObjectId(SiloContext, (struct _IRP *)&v39.ThreadListEntry, 0x40u, 0x9009Cu) >= 0
+            && RtlCompareMemoryUlong(&v39.RequestorMode, 0x10uLL, 0) != 16 )
           {
             if ( !IoGetTransactionParameterBlock(SiloContext)
-              && (!*(_QWORD *)Pool2 || !IoGetTransactionParameterBlock(v9)) )
+              && (!*(_QWORD *)Pool2 || !IoGetTransactionParameterBlock(v10)) )
             {
-              VolumeId = IopGetSetObjectId(v9, &v38, 0x14u, 0x1400E8u);
+              VolumeId = IopGetSetObjectId(v10, &v39, 0x14u, 0x1400E8u);
               goto LABEL_61;
             }
             goto LABEL_83;
@@ -240,108 +241,108 @@ LABEL_83:
         }
         else
         {
-          v16 = 0;
-          v17 = IopGetSetObjectId(SiloContext, (struct _IRP *)&v38.ThreadListEntry, 0x40u, 0x9009Cu);
-          v13 = v17;
-          if ( v17 != STATUS_OBJECT_NAME_NOT_FOUND )
+          v17 = 0;
+          v18 = IopGetSetObjectId(SiloContext, (struct _IRP *)&v39.ThreadListEntry, 0x40u, 0x9009Cu);
+          v14 = v18;
+          if ( v18 != STATUS_OBJECT_NAME_NOT_FOUND )
           {
-            if ( v17 < 0 )
+            if ( v18 < 0 )
             {
               goto LABEL_12;
             }
-            if ( RtlCompareMemoryUlong(&v38.RequestorMode, 0x10uLL, 0) != 16 )
+            if ( RtlCompareMemoryUlong(&v39.RequestorMode, 0x10uLL, 0) != 16 )
             {
               if ( !IoGetTransactionParameterBlock(SiloContext)
-                && (!*(_QWORD *)Pool2 || !IoGetTransactionParameterBlock(v9)) )
+                && (!*(_QWORD *)Pool2 || !IoGetTransactionParameterBlock(v10)) )
               {
-                v13 = IopGetVolumeId(v9, (__int64)&v38);
-                if ( v13 >= 0 )
+                v14 = IopGetVolumeId(v10, (__int64)&v39);
+                if ( v14 >= 0 )
                 {
-                  v13 = IopGetVolumeId(SiloContext, (__int64)&v38.Overlay.AsynchronousParameters.UserApcContext);
-                  if ( v13 >= 0 )
+                  v14 = IopGetVolumeId(SiloContext, (__int64)&v39.Overlay.AsynchronousParameters.UserApcContext);
+                  if ( v14 >= 0 )
                   {
-                    v13 = IopGetSetObjectId(SiloContext, 0LL, 0, 0x900A0u);
-                    if ( v13 >= 0 )
+                    v14 = IopGetSetObjectId(SiloContext, 0LL, 0, 0x900A0u);
+                    if ( v14 >= 0 )
                     {
-                      *(LIST_ENTRY *)(&v38.Tail.CompletionKey + 9) = v38.ThreadListEntry;
-                      v39[0] = *(_OWORD *)&v38.IoStatus.Status;
-                      v39[1] = *(_OWORD *)&v38.RequestorMode;
-                      v39[2] = *(_OWORD *)&v38.UserEvent;
-                      *(LIST_ENTRY *)(&v38.Tail.CompletionKey + 1) = v38.ThreadListEntry;
-                      *(_OWORD *)(&v38.Tail.CompletionKey + 3) = *(_OWORD *)&v38.IoStatus.Status;
-                      *(_OWORD *)(&v38.Tail.CompletionKey + 5) = *(_OWORD *)&v38.RequestorMode;
-                      *(_OWORD *)(&v38.Tail.CompletionKey + 7) = *(_OWORD *)&v38.UserEvent;
-                      v18 = *(_QWORD *)(&v38.Size + 1) - *(_QWORD *)((char *)&v38.Overlay.AllocationSize + 12);
-                      if ( *(_QWORD *)(&v38.Size + 1) == *(_QWORD *)((char *)&v38.Overlay.AllocationSize + 12) )
+                      *(LIST_ENTRY *)(&v39.Tail.CompletionKey + 9) = v39.ThreadListEntry;
+                      v40[0] = *(_OWORD *)&v39.IoStatus.Status;
+                      v40[1] = *(_OWORD *)&v39.RequestorMode;
+                      v40[2] = *(_OWORD *)&v39.UserEvent;
+                      *(LIST_ENTRY *)(&v39.Tail.CompletionKey + 1) = v39.ThreadListEntry;
+                      *(_OWORD *)(&v39.Tail.CompletionKey + 3) = *(_OWORD *)&v39.IoStatus.Status;
+                      *(_OWORD *)(&v39.Tail.CompletionKey + 5) = *(_OWORD *)&v39.RequestorMode;
+                      *(_OWORD *)(&v39.Tail.CompletionKey + 7) = *(_OWORD *)&v39.UserEvent;
+                      v19 = *(_QWORD *)(&v39.Size + 1) - *(_QWORD *)((char *)&v39.Overlay.AllocationSize + 12);
+                      if ( *(_QWORD *)(&v39.Size + 1) == *(_QWORD *)((char *)&v39.Overlay.AllocationSize + 12) )
                       {
-                        v18 = *(char **)((char *)&v38.MdlAddress + 4) - *(char **)((char *)&v38.CancelRoutine + 4);
+                        v19 = *(char **)((char *)&v39.MdlAddress + 4) - *(char **)((char *)&v39.CancelRoutine + 4);
                       }
-                      if ( v18 )
+                      if ( v19 )
                       {
-                        *((_BYTE *)&v38.Tail.CompletionKey + 24) = LOBYTE(v38.IoStatus.Status) | 1;
+                        *((_BYTE *)&v39.Tail.CompletionKey + 24) = LOBYTE(v39.IoStatus.Status) | 1;
                       }
-                      v19 = IopGetSetObjectId(v9, (struct _IRP *)(&v38.Tail.CompletionKey + 1), 0x40u, 0x90098u);
-                      v13 = v19;
-                      if ( v19 == STATUS_DUPLICATE_NAME || v19 == STATUS_OBJECT_NAME_COLLISION )
+                      v20 = IopGetSetObjectId(v10, (struct _IRP *)(&v39.Tail.CompletionKey + 1), 0x40u, 0x90098u);
+                      v14 = v20;
+                      if ( v20 == STATUS_DUPLICATE_NAME || v20 == STATUS_OBJECT_NAME_COLLISION )
                       {
-                        v13 = IopGetSetObjectId(v9, (struct _IRP *)(&v38.Tail.CompletionKey + 9), 0x40u, 0x900C0u);
-                        if ( v13 >= 0 )
+                        v14 = IopGetSetObjectId(v10, (struct _IRP *)(&v39.Tail.CompletionKey + 9), 0x40u, 0x900C0u);
+                        if ( v14 >= 0 )
                         {
-                          v13 = IopGetSetObjectId(v9, (struct _IRP *)(&v38.Tail.CompletionKey + 3), 0x30u, 0x900BCu);
+                          v14 = IopGetSetObjectId(v10, (struct _IRP *)(&v39.Tail.CompletionKey + 3), 0x30u, 0x900BCu);
                         }
                       }
-                      if ( v13 < 0 )
+                      if ( v14 < 0 )
                       {
                         goto LABEL_38;
                       }
-                      v16 = 1;
-                      v20 = *(_QWORD *)(&v38.Size + 1) - *(_QWORD *)((char *)&v38.Overlay.AllocationSize + 12);
-                      if ( *(_QWORD *)(&v38.Size + 1) == *(_QWORD *)((char *)&v38.Overlay.AllocationSize + 12) )
+                      v17 = 1;
+                      v21 = *(_QWORD *)(&v39.Size + 1) - *(_QWORD *)((char *)&v39.Overlay.AllocationSize + 12);
+                      if ( *(_QWORD *)(&v39.Size + 1) == *(_QWORD *)((char *)&v39.Overlay.AllocationSize + 12) )
                       {
-                        v20 = *(char **)((char *)&v38.MdlAddress + 4) - *(char **)((char *)&v38.CancelRoutine + 4);
+                        v21 = *(char **)((char *)&v39.MdlAddress + 4) - *(char **)((char *)&v39.CancelRoutine + 4);
                       }
-                      if ( v20 )
+                      if ( v21 )
                       {
-                        IopMarshalIds((__int64)Src, (__int64)&v38, &v38.Tail.CompletionKey + 9, (__int64)Pool2);
-                        ThreadListEntry = v38.ThreadListEntry;
-                        v35 = *(_OWORD *)&v38.IoStatus.Status;
-                        v36 = *(_OWORD *)&v38.RequestorMode;
-                        v37 = *(_OWORD *)&v38.UserEvent;
-                        LOBYTE(v35) = _mm_cvtsi128_si32(*(__m128i *)&v38.IoStatus.Status) & 0xFE;
-                        v13 = IopSendMessageToTrackService(
-                                (__int64)&v38.Overlay.AsynchronousParameters.UserApcContext,
+                        IopMarshalIds((__int64)Src, &v39, &v39.Tail.CompletionKey + 9, (__int64)Pool2);
+                        ThreadListEntry = v39.ThreadListEntry;
+                        v36 = *(_OWORD *)&v39.IoStatus.Status;
+                        v37 = *(_OWORD *)&v39.RequestorMode;
+                        v38 = *(_OWORD *)&v39.UserEvent;
+                        LOBYTE(v36) = _mm_cvtsi128_si32(*(__m128i *)&v39.IoStatus.Status) & 0xFE;
+                        v14 = IopSendMessageToTrackService(
+                                (__int64)&v39.Overlay.AsynchronousParameters.UserApcContext,
                                 &ThreadListEntry,
                                 (__int64)Src);
                       }
-                      if ( v13 < 0 )
+                      if ( v14 < 0 )
                       {
 LABEL_38:
-                        v21 = 0;
-                        if ( v16 )
+                        v22 = 0;
+                        if ( v17 )
                         {
-                          v22 = (char *)v38.Tail.Overlay.OriginalFileObject - (char *)v38.ThreadListEntry.Flink;
-                          if ( v38.Tail.Overlay.OriginalFileObject == (PFILE_OBJECT)v38.ThreadListEntry.Flink )
+                          v23 = (char *)v39.Tail.Overlay.OriginalFileObject - (char *)v39.ThreadListEntry.Flink;
+                          if ( v39.Tail.Overlay.OriginalFileObject == (PFILE_OBJECT)v39.ThreadListEntry.Flink )
                           {
-                            v22 = *((_QWORD *)&v38.Tail.CompletionKey + 10)
-                                - (unsigned __int64)v38.ThreadListEntry.Blink;
+                            v23 = *((_QWORD *)&v39.Tail.CompletionKey + 10)
+                                - (unsigned __int64)v39.ThreadListEntry.Blink;
                           }
-                          if ( v22 )
+                          if ( v23 )
                           {
-                            v23 = 590012;
-                            v24 = 48;
-                            v25 = (struct _IRP *)v39;
+                            v24 = 590012;
+                            v25 = 48;
+                            v26 = (struct _IRP *)v40;
                           }
                           else
                           {
-                            v23 = 589984;
-                            v24 = 0;
-                            v25 = 0LL;
+                            v24 = 589984;
+                            v25 = 0;
+                            v26 = 0LL;
                           }
-                          v21 = IopGetSetObjectId(v9, v25, v24, v23);
+                          v22 = IopGetSetObjectId(v10, v26, v25, v24);
                         }
-                        if ( v21 >= 0 )
+                        if ( v22 >= 0 )
                         {
-                          IopGetSetObjectId(SiloContext, (struct _IRP *)&v38.ThreadListEntry, 0x40u, 0x90098u);
+                          IopGetSetObjectId(SiloContext, (struct _IRP *)&v39.ThreadListEntry, 0x40u, 0x90098u);
                         }
                       }
                     }
@@ -356,50 +357,50 @@ LABEL_38:
       }
       else
       {
-        v13 = IopGetVolumeId(SiloContext, (__int64)&v38.Overlay.AsynchronousParameters.UserApcContext);
-        if ( v13 < 0 )
+        v14 = IopGetVolumeId(SiloContext, (__int64)&v39.Overlay.AsynchronousParameters.UserApcContext);
+        if ( v14 < 0 )
         {
           goto LABEL_12;
         }
-        v13 = IopGetSetObjectId(SiloContext, (struct _IRP *)&v38.ThreadListEntry, 0x40u, 0x9009Cu);
-        if ( v13 < 0 )
+        v14 = IopGetSetObjectId(SiloContext, (struct _IRP *)&v39.ThreadListEntry, 0x40u, 0x9009Cu);
+        if ( v14 < 0 )
         {
           goto LABEL_12;
         }
-        if ( RtlCompareMemoryUlong(&v38.RequestorMode, 0x10uLL, 0) != 16 )
+        if ( RtlCompareMemoryUlong(&v39.RequestorMode, 0x10uLL, 0) != 16 )
         {
-          if ( IoGetTransactionParameterBlock(SiloContext) || *(_QWORD *)Pool2 && IoGetTransactionParameterBlock(v9) )
+          if ( IoGetTransactionParameterBlock(SiloContext) || *(_QWORD *)Pool2 && IoGetTransactionParameterBlock(v10) )
           {
             goto LABEL_83;
           }
-          ThreadListEntry = v38.ThreadListEntry;
-          v35 = *(_OWORD *)&v38.IoStatus.Status;
-          v36 = *(_OWORD *)&v38.RequestorMode;
-          v37 = *(_OWORD *)&v38.UserEvent;
-          LOBYTE(v35) = _mm_cvtsi128_si32(*(__m128i *)&v38.IoStatus.Status) & 0xFE;
-          v26 = IopSendMessageToTrackService(
-                  (__int64)&v38.Overlay.AsynchronousParameters.UserApcContext,
+          ThreadListEntry = v39.ThreadListEntry;
+          v36 = *(_OWORD *)&v39.IoStatus.Status;
+          v37 = *(_OWORD *)&v39.RequestorMode;
+          v38 = *(_OWORD *)&v39.UserEvent;
+          LOBYTE(v36) = _mm_cvtsi128_si32(*(__m128i *)&v39.IoStatus.Status) & 0xFE;
+          v27 = IopSendMessageToTrackService(
+                  (__int64)&v39.Overlay.AsynchronousParameters.UserApcContext,
                   &ThreadListEntry,
                   (__int64)Pool2);
 LABEL_69:
-          v13 = v26;
+          v14 = v27;
           goto LABEL_12;
         }
       }
-      v13 = 0;
+      v14 = 0;
 LABEL_12:
-      v15 = a5;
+      v16 = a5;
 LABEL_84:
       if ( AccessMode )
       {
         ExFreePoolWithTag(Pool2, 0);
       }
-      if ( v9 )
+      if ( v10 )
       {
-        ObfDereferenceObject(v9);
+        ObfDereferenceObject(v10);
       }
-      KeSetEvent(v15, 0, 0);
-      return (unsigned int)v13;
+      KeSetEvent(v16, 0, 0);
+      return (unsigned int)v14;
     }
     if ( AccessMode )
     {

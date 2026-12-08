@@ -11,33 +11,34 @@
 
 __int64 __fastcall PfLockSharedTryAcquire(struct _KTHREAD *a1)
 {
+  struct _KLOCK_ENTRIES *v1; // r9
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 v3; // rbx
+  unsigned __int64 v4; // rbx
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire(a1, 0LL);
+  v4 = KeAbPreAcquire((__int64)a1, 0LL, 1LL, v1);
   if ( !_InterlockedCompareExchange64((volatile signed __int64 *)&a1->Header.Lock, 17LL, 0LL)
     || ExfTryAcquirePushLockSharedEx((unsigned __int64 *)a1, 0) )
   {
-    if ( v3 )
+    if ( v4 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        *(_BYTE *)(v3 + 33) |= 2u;
+        *(_BYTE *)(v4 + 33) |= 2u;
       }
       else
       {
-        *(_BYTE *)(v3 + 10) = 1;
+        *(_BYTE *)(v4 + 10) = 1;
       }
     }
     return 1LL;
   }
   else
   {
-    if ( v3 )
+    if ( v4 )
     {
-      KeAbPostReleaseEx(a1, v3);
+      KeAbPostReleaseEx(a1, v4);
     }
     KeLeaveCriticalRegion();
     return 0LL;

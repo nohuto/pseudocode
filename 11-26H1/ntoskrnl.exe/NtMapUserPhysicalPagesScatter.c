@@ -31,7 +31,7 @@ NTSTATUS NtMapUserPhysicalPagesScatter(PVOID *VirtualAddresses, SIZE_T NumberOfP
   char *p_Destination; // rbp
   unsigned __int64 v15; // rbx
   __int64 AweNode; // rax
-  __int64 v17; // r12
+  _KPROCESS *v17; // r12
   unsigned __int64 *v18; // rbx
   __int64 v19; // r10
   __int64 v20; // r14
@@ -105,7 +105,7 @@ LABEL_24:
     }
     else
     {
-      v17 = *(_QWORD *)(AweNode + 48);
+      v17 = *(_KPROCESS **)(AweNode + 48);
       v18 = (unsigned __int64 *)PoolMm;
       v27 = AweNode;
       v20 = MiPageChainCount(v17);
@@ -129,7 +129,7 @@ LABEL_24:
           || v23 > (((*(unsigned int *)(v19 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v19 + 33) << 32)) << 12) | 0xFFF) )
         {
           v24 = MiGetAweNode(*v18);
-          if ( !v24 || (*(_DWORD *)(v24 + 56) & 3) != 0 || *(_QWORD *)(v24 + 48) != v17 )
+          if ( !v24 || (*(_DWORD *)(v24 + 56) & 3) != 0 || *(_KPROCESS **)(v24 + 48) != v17 )
           {
             goto LABEL_24;
           }
@@ -139,10 +139,10 @@ LABEL_24:
       }
       while ( v18 < (unsigned __int64 *)&PoolMm[8 * NumberOfPages] );
       v13 = 0;
-      v25 = MiLockAwePagesShared(v17, (__int64)CurrentThread);
+      v25 = MiLockAwePagesShared((__int64)v17, CurrentThread);
       if ( (unsigned __int64)p_Destination > 1
         && (v13 = MiReferenceIncomingPhysicalPages(
-                    v17,
+                    (__int64)v17,
                     (__int64)p_Destination,
                     NumberOfPages,
                     (__int64)PoolMm,
@@ -161,7 +161,7 @@ LABEL_24:
       }
       if ( v25 )
       {
-        MiUnlockAweVadsShared((__int64)CurrentThread, v25);
+        MiUnlockAweVadsShared(CurrentThread, v25);
       }
     }
     goto LABEL_15;
@@ -174,7 +174,7 @@ LABEL_15:
   }
   if ( v12 )
   {
-    MiUnlockAweVadsShared((__int64)CurrentThread, v12);
+    MiUnlockAweVadsShared(CurrentThread, v12);
   }
   if ( PoolMm != v30 )
   {

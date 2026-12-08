@@ -300,7 +300,7 @@ LABEL_29:
           {
             v29 = v58;
             v30 = *(int (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v58 + 32LL);
-            v31 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&ppvOut);
+            v31 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&ppvOut);
             if ( v30(v29, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v31) >= 0
               && TabletModePositionerHelpers::IsControlledView((TabletModePositionerHelpers *)ppvOut, v32) )
             {

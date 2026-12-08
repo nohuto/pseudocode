@@ -596,7 +596,7 @@ LABEL_57:
             v38 = v35 + 20;
             if ( (a5 & 0x4000) != 0 )
             {
-              RtlpNormalizeAcl((__int64)v38, (__int64)v26, (_DWORD *)v147);
+              RtlpNormalizeAcl((__int64)v38, (__int64)v26, (PGENERIC_MAPPING)v147);
               if ( !*((_WORD *)v35 + 12) )
               {
                 goto LABEL_160;
@@ -606,7 +606,7 @@ LABEL_57:
             else
             {
               memmove(v38, v26, v26[1]);
-              RtlpApplyAclToObject((__int64)(v35 + 20), (_DWORD *)v147);
+              RtlpApplyAclToObject((__int64)(v35 + 20), (PGENERIC_MAPPING)v147);
               v39 = v26[1];
               if ( (unsigned int)v33 > (unsigned int)v39 )
               {
@@ -633,7 +633,7 @@ LABEL_42:
             if ( v28 )
             {
               memmove(v41 + 20, v28, v28[1]);
-              RtlpApplyAclToObject((__int64)(v41 + 20), (_DWORD *)v147);
+              RtlpApplyAclToObject((__int64)(v41 + 20), (PGENERIC_MAPPING)v147);
               *((_DWORD *)v35 + 4) = v42 - (_DWORD)v35;
               v44 = v28[1];
               if ( (unsigned int)v34 > (unsigned int)v44 )

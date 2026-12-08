@@ -53,7 +53,7 @@ __int64 __fastcall CAuthenticationManager::_LoadRequest(CAuthenticationManager *
     ActivationFactory = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                           v1,
                           (__int64)v5,
-                          0xFFFFFFFFFFFFFFFFuLL);
+                          (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( ActivationFactory >= 0 )
     {
       v18 = 0LL;

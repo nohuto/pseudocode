@@ -362,7 +362,7 @@ LABEL_21:
         }
         InformationActivationContextDetailedInformation = RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation(
                                                             NotificationContext,
-                                                            (unsigned int *)v8,
+                                                            v8,
                                                             ActivationContextInformation,
                                                             ActivationContextInformationLength,
                                                             ReturnLength);

@@ -17,7 +17,7 @@ __int64 __fastcall CPublishBaseWithOwner::GetOwner(
         unsigned __int16 **a5,
         unsigned __int16 **a6)
 {
-  __int64 **v6; // rdi
+  struct INamedPropertyStore **v6; // rdi
   char *v9; // rsi
   int String; // ebx
   __int64 v11; // rdx
@@ -34,7 +34,7 @@ __int64 __fastcall CPublishBaseWithOwner::GetOwner(
   LPVOID v23; // [rsp+60h] [rbp-19h] BYREF
   LPVOID v24; // [rsp+68h] [rbp-11h] BYREF
 
-  v6 = (__int64 **)((char *)this + 24);
+  v6 = (struct INamedPropertyStore **)((char *)this + 24);
   v20 = a2;
   v19 = this;
   v22 = 0LL;

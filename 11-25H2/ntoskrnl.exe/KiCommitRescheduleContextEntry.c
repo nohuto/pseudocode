@@ -33,7 +33,7 @@ char __fastcall KiCommitRescheduleContextEntry(
   _KTHREAD *CompareThread; // rsi
   struct _KPRCB *v7; // r12
   char v9; // r13
-  __int64 NextThread; // rcx
+  struct _KTHREAD *NextThread; // rcx
   BOOL v11; // r15d
   unsigned __int8 v12; // dl
   _KTHREAD *v13; // rcx
@@ -67,7 +67,7 @@ char __fastcall KiCommitRescheduleContextEntry(
   char v42; // r8
   unsigned __int8 v43; // dl
   __int64 v44; // rcx
-  __int64 *v45; // r9
+  struct _SINGLE_LIST_ENTRY *v45; // r9
   char v46; // al
   char v47; // al
   char v48; // al
@@ -108,7 +108,7 @@ char __fastcall KiCommitRescheduleContextEntry(
     PriorityState = (unsigned __int8 *)Prcb->PriorityState;
     if ( (CompareThread->Header.Size & 4) != 0 )
     {
-      EffectivePriorityThread = KiQueryEffectivePriorityThread((__int64)CompareThread, Prcb);
+      EffectivePriorityThread = KiQueryEffectivePriorityThread(CompareThread, Prcb);
     }
     else
     {
@@ -138,11 +138,11 @@ char __fastcall KiCommitRescheduleContextEntry(
       CurrentRunTime = CompareThread->ExpectedRunTime;
     }
     v59[64].AllFields = (CurrentRunTime >= KiDynamicHeteroCpuPolicyExpectedCycles ? 0x40 : 0) | v61 & 0xBF;
-    KiUpdateThreadQosGroupingSummaries((__int64)Prcb);
-    KiUpdateStandbyStealSummaryForStandbyChange((__int64)Prcb);
+    KiUpdateThreadQosGroupingSummaries(Prcb);
+    KiUpdateStandbyStealSummaryForStandbyChange(Prcb);
     return 0;
   }
-  NextThread = (__int64)Prcb->NextThread;
+  NextThread = Prcb->NextThread;
   v70 = 0;
   v11 = 0;
   if ( NextThread )
@@ -165,7 +165,7 @@ char __fastcall KiCommitRescheduleContextEntry(
   }
   else
   {
-    if ( !KiIsPrcbThread((__int64)Prcb->CurrentThread) && v13->WaitBlockFill6[68] == v12 && (a1->___u5[0] & v12) == 0 )
+    if ( !KiIsPrcbThread(Prcb->CurrentThread) && v13->WaitBlockFill6[68] == v12 && (a1->___u5[0] & v12) == 0 )
     {
       v13->Preempted = 1;
     }
@@ -185,7 +185,7 @@ char __fastcall KiCommitRescheduleContextEntry(
     {
       if ( (CompareThread->Header.Size & 4) != 0 )
       {
-        Priority = KiQueryEffectivePriorityThread((__int64)CompareThread, Prcb);
+        Priority = KiQueryEffectivePriorityThread(CompareThread, Prcb);
         v14 = a3;
         LOBYTE(v15) = 0;
       }
@@ -233,7 +233,7 @@ char __fastcall KiCommitRescheduleContextEntry(
     {
       if ( (NewThread->Header.Size & 4) != 0 )
       {
-        v47 = KiQueryEffectivePriorityThread((__int64)NewThread, Prcb);
+        v47 = KiQueryEffectivePriorityThread(NewThread, Prcb);
         v14 = a3;
         v19 = v47;
         LOBYTE(v15) = 0;
@@ -292,13 +292,13 @@ char __fastcall KiCommitRescheduleContextEntry(
       {
         v28 = (char)v15;
       }
-      KiSetProcessorIdle((__int64)Prcb, 1, v28);
+      KiSetProcessorIdle(Prcb, 1, v28);
     }
     else
     {
       if ( v11 )
       {
-        KiSetProcessorIdle((__int64)Prcb, 0, 0);
+        KiSetProcessorIdle(Prcb, 0, 0);
       }
       v7 = a2;
     }
@@ -311,7 +311,7 @@ char __fastcall KiCommitRescheduleContextEntry(
     v31 = a1->CompareThread;
     if ( (v31->Header.Size & 4) != 0 )
     {
-      v48 = KiQueryEffectivePriorityThread((__int64)a1->CompareThread, Prcb);
+      v48 = KiQueryEffectivePriorityThread(a1->CompareThread, Prcb);
       v14 = a3;
       v32 = v48;
       LOBYTE(v15) = 0;
@@ -356,15 +356,15 @@ char __fastcall KiCommitRescheduleContextEntry(
       {
         v42 = (char)v15;
       }
-      KiSetProcessorIdle((__int64)Prcb, 1, v42);
+      KiSetProcessorIdle(Prcb, 1, v42);
     }
     else if ( v11 )
     {
-      KiSetProcessorIdle((__int64)Prcb, 0, 0);
+      KiSetProcessorIdle(Prcb, 0, 0);
     }
   }
-  KiUpdateThreadQosGroupingSummaries((__int64)Prcb);
-  KiUpdateStandbyStealSummaryForStandbyChange((__int64)Prcb);
+  KiUpdateThreadQosGroupingSummaries(Prcb);
+  KiUpdateStandbyStealSummaryForStandbyChange(Prcb);
   if ( v70 && v7 != Prcb )
   {
     v9 = 1;

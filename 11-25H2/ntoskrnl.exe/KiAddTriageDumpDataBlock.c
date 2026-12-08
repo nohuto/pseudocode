@@ -9,22 +9,22 @@
  *     KiCheckRangeOverlap
  */
 
-__int64 __fastcall KiAddTriageDumpDataBlock(_DWORD *a1, const void *a2, unsigned __int64 a3, int a4)
+__int64 __fastcall KiAddTriageDumpDataBlock(PKTRIAGE_DUMP_DATA_ARRAY a1, const void *a2, unsigned __int64 a3, int a4)
 {
-  unsigned __int64 v4; // rsi
+  void *v4; // rsi
   int v5; // r12d
-  unsigned __int64 v8; // rdi
+  SIZE_T v8; // rdi
   unsigned int v9; // r15d
   __int64 i; // r14
   unsigned __int64 *v12; // rdx
   int v13; // eax
-  unsigned __int64 v14; // [rsp+40h] [rbp-20h] BYREF
+  void *v14; // [rsp+40h] [rbp-20h] BYREF
   unsigned __int64 v15; // [rsp+48h] [rbp-18h]
   __int128 v16; // [rsp+50h] [rbp-10h] BYREF
 
-  v4 = (unsigned __int64)a2;
+  v4 = (void *)a2;
   v5 = a4;
-  v14 = (unsigned __int64)a2;
+  v14 = (void *)a2;
   v15 = a3;
   v8 = a3;
   v9 = 0;
@@ -41,14 +41,14 @@ __int64 __fastcall KiAddTriageDumpDataBlock(_DWORD *a1, const void *a2, unsigned
   {
     return 0LL;
   }
-  for ( i = 0LL; (unsigned int)i < a1[4]; i = (unsigned int)(i + 1) )
+  for ( i = 0LL; (unsigned int)i < a1->NumBlocksUsed; i = (unsigned int)(i + 1) )
   {
-    v12 = (unsigned __int64 *)&a1[4 * i + 12];
-    if ( v4 < *v12 + *(_QWORD *)&a1[4 * (unsigned int)i + 14] && v4 + a3 > *v12 )
+    v12 = (unsigned __int64 *)&a1->Blocks[i];
+    if ( (unsigned __int64)v4 < *v12 + a1->Blocks[(unsigned int)i].Size && (unsigned __int64)v4 + a3 > *v12 )
     {
-      if ( KiCheckRangeOverlap(&v14, v12, &v16) )
+      if ( KiCheckRangeOverlap((unsigned __int64 *)&v14, v12, &v16) )
       {
-        v13 = KiAddTriageDumpDataBlock(a1, v16, *((_QWORD *)&v16 + 1), (unsigned int)++v5);
+        v13 = KiAddTriageDumpDataBlock(a1, (const void *)v16, *((unsigned __int64 *)&v16 + 1), ++v5);
         v9 = v13;
         if ( v13 < 0 )
         {
@@ -75,18 +75,18 @@ __int64 __fastcall KiAddTriageDumpDataBlock(_DWORD *a1, const void *a2, unsigned
   }
   if ( v8 )
   {
-    if ( a1[4] == a1[5] )
+    if ( a1->NumBlocksUsed == a1->NumBlocksTotal )
     {
       return 3221225507LL;
     }
-    if ( a3 > (unsigned int)(a1[7] - a1[6]) )
+    if ( a3 > a1->MaxDataSize - a1->DataSize )
     {
       return 3221225626LL;
     }
-    *(_QWORD *)&a1[4 * i + 12] = v4;
-    *(_QWORD *)&a1[4 * (unsigned int)i + 14] = v8;
-    ++a1[4];
-    a1[6] += v8;
+    a1->Blocks[i].Address = v4;
+    a1->Blocks[(unsigned int)i].Size = v8;
+    ++a1->NumBlocksUsed;
+    a1->DataSize += v8;
   }
   return v9;
 }

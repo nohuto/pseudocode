@@ -34,8 +34,8 @@ void __fastcall IppDeleteAutoConfiguredRoutesForAddress(__int64 a1, char a2)
   }
   IppUpdateUnicastRouteUnderLock(
     3,
-    (_DWORD)v2,
-    0,
+    v2,
+    0LL,
     **(_QWORD **)(a1 + 16),
     8 * *(_BYTE *)(*(_QWORD *)(v7 + 16) + 6LL),
     0LL,

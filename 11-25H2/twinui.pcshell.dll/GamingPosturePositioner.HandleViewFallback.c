@@ -56,7 +56,7 @@ void __fastcall GamingPosturePositioner::HandleViewFallback(GamingPosturePositio
            &v15,
            (__int64)v11);
     v7 = winrt::Windows::System::Threading::ThreadPoolTimer::CreateTimer(&v10, v6, &v9);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 132, v7);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 132, v7);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
     if ( v15 )
     {

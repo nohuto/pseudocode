@@ -43,13 +43,13 @@ void __fastcall CDefView::_FillDone(CDefView *this)
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v6);
     if ( v5(v4, &GUID_4e91d91e_d2a0_47df_9345_428e9843b1ee, &v6) >= 0
       && (*((_DWORD *)this + 222) & 0x10000000) != 0
-      && !(unsigned int)IListControl_GetItemCount(*((_QWORD *)this + 162), 0LL) )
+      && !(unsigned int)IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 162), 0LL) )
     {
       CDefView::OnPaintDone((CDefView *)((char *)this + 344));
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v6);
   }
-  else if ( !(unsigned int)IListControl_GetItemCount(*((_QWORD *)this + 162), 0LL) )
+  else if ( !(unsigned int)IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 162), 0LL) )
   {
     CDefView::OnPaintDone((CDefView *)((char *)this + 344));
   }

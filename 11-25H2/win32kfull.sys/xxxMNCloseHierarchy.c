@@ -35,7 +35,7 @@
 _QWORD *__fastcall xxxMNCloseHierarchy(__int64 a1, __int64 a2)
 {
   __int64 v3; // rdx
-  struct tagWND *v4; // rbx
+  const struct tagTHREADINFO **v4; // rbx
   struct tagTHREADINFO *v5; // rax
   int v6; // eax
   __int64 v7; // rdx
@@ -53,10 +53,10 @@ _QWORD *__fastcall xxxMNCloseHierarchy(__int64 a1, __int64 a2)
   __int64 v20[2]; // [rsp+58h] [rbp-29h] BYREF
   ULONG_PTR v21[2]; // [rsp+68h] [rbp-19h] BYREF
   _QWORD v22[2]; // [rsp+78h] [rbp-9h] BYREF
-  ULONG_PTR v23[3]; // [rsp+88h] [rbp+7h] BYREF
+  RECT v23; // [rsp+88h] [rbp+7h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+A0h] [rbp+1Fh] BYREF
-  ULONG_PTR v25[2]; // [rsp+B0h] [rbp+2Fh] BYREF
-  ULONG_PTR v26[3]; // [rsp+C0h] [rbp+3Fh] BYREF
+  RECT v25; // [rsp+B0h] [rbp+2Fh] BYREF
+  RECT v26; // [rsp+C0h] [rbp+3Fh] BYREF
 
   SmartObjStackRefBase<tagPOPUPMENU>::Init(v20, a1);
   MNAnimate(a2, 0LL);
@@ -67,20 +67,22 @@ _QWORD *__fastcall xxxMNCloseHierarchy(__int64 a1, __int64 a2)
       FindTimer(*(_QWORD *)(*(_QWORD *)v20[0] + 16LL), 0xFFFFLL, 0, 1, 0LL);
       **(_DWORD **)v20[0] &= ~0x4000u;
     }
-    v4 = *(struct tagWND **)(*(_QWORD *)v20[0] + 24LL);
+    v4 = *(const struct tagTHREADINFO ***)(*(_QWORD *)v20[0] + 24LL);
     if ( v4 )
     {
       v5 = PtiCurrent();
       Win32HM_LockIntoThread<0>((__int64)v5, (__int64)v4, v21);
-      xxxSendTransformableMessageTimeout(v4, 0x1E4u, 0, 0, 0LL, 1, 1);
+      xxxSendTransformableMessageTimeout(v4, 484LL, 0LL, 0LL, 0, 0, 0LL, 1, 1);
       v6 = *(_DWORD *)(a2 + 8);
       if ( (v6 & 0x100) != 0 && (v6 & 4) != 0 && (**(_DWORD **)v20[0] & 1) == 0 )
       {
-        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v23, *(_QWORD *)(*(_QWORD *)v20[0] + 16LL));
-        xxxActivateWindowWithOptions(*(_QWORD *)(*(_QWORD *)v20[0] + 16LL), 0LL, 0LL, 1LL, 0);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v23, v7);
+        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(
+          &v23,
+          *(_QWORD *)(*(_QWORD *)v20[0] + 16LL));
+        xxxActivateWindowWithOptions(*(struct tagWND **)(*(_QWORD *)v20[0] + 16LL), 0, 0, 1, 0);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&v23, v7);
       }
-      xxxWindowEvent(7u, v4, -4, 0, 0);
+      xxxWindowEvent(7u, (struct tagWND *)v4, -4, 0, 0);
       if ( Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(v21, v8) )
       {
         if ( !(unsigned int)xxxDestroyWindow(v4) )
@@ -113,18 +115,20 @@ _QWORD *__fastcall xxxMNCloseHierarchy(__int64 a1, __int64 a2)
       v13 = *(struct tagWND **)(v12 + 8);
       if ( v13 )
       {
-        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v26, *(_QWORD *)(v12 + 8));
-        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v25, *(_QWORD *)(*(_QWORD *)v20[0] + 16LL));
+        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&v26, *(_QWORD *)(v12 + 8));
+        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(
+          &v25,
+          *(_QWORD *)(*(_QWORD *)v20[0] + 16LL));
         Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(
           BugCheckParameter3,
           *(_QWORD *)(*(_QWORD *)v20[0] + 40LL));
         v14 = *(_DWORD *)(*(_QWORD *)v20[0] + 80LL);
-        SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v23, *(_QWORD *)(*(_QWORD *)v20[0] + 40LL));
-        xxxSendMenuSelect(v13, *(struct tagWND **)(*(_QWORD *)v20[0] + 16LL), (__int64 **)v23, v14, a2);
-        SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v23, v15);
+        SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(&v23, *(_QWORD *)(*(_QWORD *)v20[0] + 40LL));
+        xxxSendMenuSelect(v13, *(struct tagWND **)(*(_QWORD *)v20[0] + 16LL), (__int64 **)&v23, v14, a2);
+        SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)&v23.left, v15);
         Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v16);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v25, v17);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v26, v18);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&v25, v17);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&v26, v18);
       }
     }
   }

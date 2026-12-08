@@ -191,7 +191,7 @@ LABEL_19:
           v39->IoStatus.Information = v33;
           if ( v19 > v27 )
           {
-            NtfsFillIrpBuffer(v18, (__int64)v39, v19 - v27, v27, 0);
+            NtfsFillIrpBuffer(v18, v39, v19 - v27, v27, 0);
           }
         }
         else

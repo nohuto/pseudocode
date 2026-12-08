@@ -23,7 +23,7 @@ __int64 __fastcall CEnumerableObjectCollection::AddObject(CEnumerableObjectColle
   unsigned __int64 v11; // rcx
   unsigned __int64 v12; // r15
   __int64 v13; // rdx
-  _QWORD *v14; // r8
+  struct IUnknown **v14; // r8
   ULONG (__cdecl *AddRef)(IUnknown *); // rax
   char *v16; // rbp
   unsigned __int64 v17; // r12
@@ -99,7 +99,7 @@ __int64 __fastcall CEnumerableObjectCollection::AddObject(CEnumerableObjectColle
                (IMalloc *)v2),
         v5 >= 0) )
   {
-    v14 = (_QWORD *)(*(_QWORD *)v3 + 8 * (*((_QWORD *)v3 + 1))++);
+    v14 = (struct IUnknown **)(*(_QWORD *)v3 + 8 * (*((_QWORD *)v3 + 1))++);
     if ( v14 )
     {
       *v14 = a2;

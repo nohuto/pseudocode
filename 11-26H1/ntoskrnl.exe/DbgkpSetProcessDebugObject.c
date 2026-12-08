@@ -40,8 +40,8 @@ __int64 DbgkpSetProcessDebugObject(ULONG_PTR BugCheckParameter1, PRKEVENT Event,
   char v25; // [rsp+A8h] [rbp+48h]
   char v26; // [rsp+B0h] [rbp+50h]
   __int64 v27; // [rsp+B8h] [rbp+58h] BYREF
-  va_list va; // [rsp+B8h] [rbp+58h]
   va_list va1; // [rsp+C0h] [rbp+60h] BYREF
+  va_list va; // [rsp+B8h] [rbp+58h]
 
   va_start(va1, a3);
   va_start(va, a3);

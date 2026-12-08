@@ -17,7 +17,7 @@ __int64 __fastcall StartDocked::IsPinnedToStart(__int64 *a1, __int64 *a2, __int6
   __int64 *v6; // rax
   int UdkTileIdFromUnifiedTileIdentifier; // eax
   unsigned int v8; // ebx
-  _QWORD *v9; // rcx
+  __int64 v9; // rcx
   __int64 v10; // rax
   int v11; // eax
   int v12; // r8d
@@ -36,10 +36,10 @@ __int64 __fastcall StartDocked::IsPinnedToStart(__int64 *a1, __int64 *a2, __int6
   if ( UdkTileIdFromUnifiedTileIdentifier >= 0 )
   {
     v18 = 0LL;
-    v9 = (_QWORD *)*a1;
+    v9 = *a1;
     v10 = *(_QWORD *)*a1;
     v18 = 0LL;
-    v11 = (*(__int64 (__fastcall **)(_QWORD *, __int64, _QWORD))(v10 + 48))(v9, v15, &v18);
+    v11 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(v10 + 48))(v9, v15, &v18);
     v8 = v11;
     if ( v11 >= 0 )
     {
@@ -47,7 +47,7 @@ __int64 __fastcall StartDocked::IsPinnedToStart(__int64 *a1, __int64 *a2, __int6
       v8 = v11;
       if ( v11 >= 0 )
       {
-        wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v18);
+        wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v18);
         v8 = 0;
         goto LABEL_9;
       }
@@ -62,7 +62,7 @@ __int64 __fastcall StartDocked::IsPinnedToStart(__int64 *a1, __int64 *a2, __int6
       v13,
       (__int64)"shellcommon\\internal\\Shell\\inc\\Private\\StartAppServiceHelpers.h",
       (const char *)(unsigned int)v11);
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v18);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v18);
   }
   else
   {
@@ -73,8 +73,8 @@ __int64 __fastcall StartDocked::IsPinnedToStart(__int64 *a1, __int64 *a2, __int6
       (const char *)(unsigned int)UdkTileIdFromUnifiedTileIdentifier);
   }
 LABEL_9:
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v15);
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(a1);
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(a2);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v15);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)a1);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)a2);
   return v8;
 }

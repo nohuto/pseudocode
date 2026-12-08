@@ -51,6 +51,6 @@ __int64 __fastcall CNewMenu::_CopyTemplate(CNewMenu *this, struct IStream *a2, c
   PathCchAppend(pszPath, 0x104uLL, L"ShellNew");
   PathCchCombine(pszPathOut, 0x104uLL, pszPath, *v6);
 LABEL_12:
-  LOBYTE(v5) = (int)StgCopyFileToStream(pszPathOut, (__int64)a2) < 0;
+  LOBYTE(v5) = (int)StgCopyFileToStream(pszPathOut, a2) < 0;
   return v5;
 }

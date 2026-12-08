@@ -25,7 +25,7 @@ __int64 __fastcall CTabTipProcessInfo::_GetPath(CTabTipProcessInfo *this, unsign
   char *v13; // rax
   WCHAR *v14; // rsi
   DWORD v15; // eax
-  struct _GUID *v16; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v16; // rcx
   LPBYTE lpData; // [rsp+20h] [rbp-48h]
   DWORD cbData; // [rsp+30h] [rbp-38h] BYREF
   HKEY hKey; // [rsp+38h] [rbp-30h] BYREF
@@ -45,10 +45,11 @@ __int64 __fastcall CTabTipProcessInfo::_GetPath(CTabTipProcessInfo *this, unsign
     Type = 0;
     if ( RegQueryValueExW(hKey, 0LL, 0LL, &Type, (LPBYTE)a2, &cbData) || (v6 = Type, Type - 1 > 1) )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0xFu,
           (__int64)&WPP_3d795717020432ba380685b8f8c58ff8_Traceguids,
           "PENSERVICE_CTabTipProcessInfo::_GetPath");
@@ -106,10 +107,11 @@ LABEL_26:
     RegCloseKey(hKey);
     if ( v5 )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_sS(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x11u,
           (__int64)&WPP_3d795717020432ba380685b8f8c58ff8_Traceguids,
           "PENSERVICE_CTabTipProcessInfo::_GetPath",
@@ -120,17 +122,17 @@ LABEL_26:
     goto LABEL_33;
   }
   v16 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     return v5;
   }
-  if ( (WPP_GLOBAL_Control[1].Data4[4] & 0x10) == 0 )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
   {
     goto LABEL_34;
   }
   LODWORD(lpData) = GetLastError();
   WPP_SF_sd(
-    *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+    WPP_GLOBAL_Control->Logger,
     0x10u,
     (__int64)&WPP_3d795717020432ba380685b8f8c58ff8_Traceguids,
     "PENSERVICE_CTabTipProcessInfo::_GetPath",
@@ -138,10 +140,10 @@ LABEL_26:
 LABEL_33:
   v16 = WPP_GLOBAL_Control;
 LABEL_34:
-  if ( v16 != (struct _GUID *)&WPP_GLOBAL_Control && (v16[1].Data4[4] & 0x10) != 0 )
+  if ( v16 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v16->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v16[1].Data1,
+      v16->Logger,
       0x12u,
       (__int64)&WPP_3d795717020432ba380685b8f8c58ff8_Traceguids,
       "PENSERVICE_CTabTipProcessInfo::_GetPath");

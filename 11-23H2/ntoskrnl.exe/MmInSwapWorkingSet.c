@@ -30,12 +30,12 @@ __int64 __fastcall MmInSwapWorkingSet(PEPROCESS Process)
   __int64 v4; // r15
   unsigned __int64 v5; // rsi
   __int64 WorkingSetSwapSupport; // rax
-  __int64 v7; // rcx
+  _MMSUPPORT_FULL *v7; // rcx
   __int64 *v8; // rdi
   unsigned int v9; // ebx
   char v11; // bl
   __int64 v12; // rcx
-  __int64 v13; // rcx
+  _MMSUPPORT_FULL *v13; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -86,7 +86,7 @@ __int64 __fastcall MmInSwapWorkingSet(PEPROCESS Process)
           SchedulerAssist[5] &= v17;
           if ( v18 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -157,7 +157,7 @@ __int64 __fastcall MmInSwapWorkingSet(PEPROCESS Process)
       v21[5] &= v22;
       if ( v18 )
       {
-        KiRemoveSystemWorkPriorityKick(v20);
+        KiRemoveSystemWorkPriorityKick((__int64)v20);
       }
     }
   }

@@ -32,7 +32,7 @@ __int64 __fastcall PiCMGetDeviceIdList(_DWORD *a1, unsigned int a2, _DWORD *a3, 
   unsigned __int64 v16; // rax
   __int64 v17; // rcx
   struct _SECURITY_SUBJECT_CONTEXT *p_SubjectContext; // rcx
-  const WCHAR *v19; // r9
+  char (__fastcall *v19)(__int64, wchar_t *, int, struct _SECURITY_SUBJECT_CONTEXT *); // r9
   bool v20; // sf
   int v21; // edx
   int v22; // eax
@@ -167,13 +167,13 @@ __int64 __fastcall PiCMGetDeviceIdList(_DWORD *a1, unsigned int a2, _DWORD *a3, 
     }
     else
     {
-      v19 = (const WCHAR *)&PiCMMandatoryFilterCallback;
+      v19 = PiCMMandatoryFilterCallback;
     }
     DeviceRelationsList = CmGetMatchingFilteredDeviceList(
                             *(__int64 *)&PiPnpRtlCtx,
                             *((const WCHAR **)&v27 + 1),
                             v26,
-                            v19,
+                            (const WCHAR *)v19,
                             (const WCHAR *)p_SubjectContext,
                             Pool2,
                             v25,

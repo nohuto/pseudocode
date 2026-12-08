@@ -15,23 +15,23 @@
  *     memmove
  */
 
-char __fastcall PnpDuplicateUnicodeString(__int64 a1, __int64 a2)
+char __fastcall PnpDuplicateUnicodeString(UNICODE_STRING *a1, UNICODE_STRING *a2)
 {
-  PVOID Pool2; // rax
+  wchar_t *Pool2; // rax
 
-  if ( !*(_QWORD *)(a2 + 8) )
+  if ( !a2->Buffer )
   {
-    *(_QWORD *)(a1 + 8) = 0LL;
+    a1->Buffer = 0LL;
     goto LABEL_5;
   }
-  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, *(unsigned __int16 *)(a2 + 2), 'grtS');
-  *(_QWORD *)(a1 + 8) = Pool2;
+  Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, a2->MaximumLength, 'grtS');
+  a1->Buffer = Pool2;
   if ( Pool2 )
   {
-    memmove(Pool2, *(const void **)(a2 + 8), *(unsigned __int16 *)(a2 + 2));
+    memmove(Pool2, a2->Buffer, a2->MaximumLength);
 LABEL_5:
-    *(_WORD *)a1 = *(_WORD *)a2;
-    *(_WORD *)(a1 + 2) = *(_WORD *)(a2 + 2);
+    a1->Length = a2->Length;
+    a1->MaximumLength = a2->MaximumLength;
     LOBYTE(Pool2) = 1;
   }
   return (char)Pool2;

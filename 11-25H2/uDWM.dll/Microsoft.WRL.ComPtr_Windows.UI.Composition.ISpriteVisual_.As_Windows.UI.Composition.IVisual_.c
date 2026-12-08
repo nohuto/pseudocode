@@ -20,6 +20,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<Windows::UI::Composition::ISpriteVisua
 
   v3 = *a1;
   v4 = ***a1;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)a2);
   return v4(v3, &GUID_117e202d_a859_4c89_873b_c2aa566788e3, a2);
 }

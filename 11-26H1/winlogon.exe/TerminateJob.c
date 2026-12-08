@@ -34,12 +34,12 @@ __int64 __fastcall TerminateJob(struct _WINLOGON_JOB *a1, UINT a2)
     v5 = *((unsigned int *)a1 + 12);
     if ( (_DWORD)v5 )
     {
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
         WPP_SF_DDqqD(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x22u,
           v5,
           *((_DWORD *)a1 + 4),
@@ -56,12 +56,12 @@ __int64 __fastcall TerminateJob(struct _WINLOGON_JOB *a1, UINT a2)
       *((_DWORD *)a1 + 12) = v6;
       if ( v6 )
       {
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_DDqqD(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x23u,
             v6,
             *((_DWORD *)a1 + 4),
@@ -71,16 +71,16 @@ __int64 __fastcall TerminateJob(struct _WINLOGON_JOB *a1, UINT a2)
             v6);
         }
       }
-      else if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-             && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-             && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+             && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+             && WPP_GLOBAL_Control->Level >= 2u )
       {
         v7 = *((_QWORD *)a1 + 4);
         v8 = *((_QWORD *)a1 + 3);
         v9 = *((_DWORD *)a1 + 5);
         v10 = *((_DWORD *)a1 + 4);
         LastError = GetLastError();
-        WPP_SF_lDDqqD(*((_QWORD *)WPP_GLOBAL_Control + 2), v12, v13, LastError, v10, v9, v8, v7, 0);
+        WPP_SF_lDDqqD(WPP_GLOBAL_Control->Logger, v12, v13, LastError, v10, v9, v8, v7, 0);
       }
       v4 = *((_DWORD *)a1 + 12);
     }

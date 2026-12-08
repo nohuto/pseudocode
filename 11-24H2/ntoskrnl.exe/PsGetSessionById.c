@@ -38,7 +38,7 @@ _QWORD *__fastcall PsGetSessionById(unsigned int a1)
   CurrentServerSilo = PsGetCurrentServerSilo();
   CurrentThread = KeGetCurrentThread();
   v5 = CurrentServerSilo;
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   v6 = (_QWORD *)PspSessionIdNodes;
   while ( v6 )
   {
@@ -63,6 +63,6 @@ _QWORD *__fastcall PsGetSessionById(unsigned int a1)
       v2 = PspSelectSessionAttachProcess(v7);
     }
   }
-  PspUnlockProcessListExclusive((__int64)CurrentThread);
+  PspUnlockProcessListExclusive(CurrentThread);
   return v2;
 }

@@ -51,7 +51,7 @@ char __fastcall EffectPack::CanProcessingModeBeParameterized(
   }
   if ( (unsigned __int64)(int)a3 >= *((_QWORD *)this + 194) )
   {
-    _o_terminate((int)a3, a2, a3, a4);
+    _o_terminate((int)a3, a2);
     __debugbreak();
     __debugbreak();
     JUMPOUT(0x180027711LL);

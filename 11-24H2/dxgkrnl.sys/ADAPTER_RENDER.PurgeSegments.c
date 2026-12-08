@@ -17,7 +17,7 @@
 
 void __fastcall ADAPTER_RENDER::PurgeSegments(_EX_RUNDOWN_REF *a1, unsigned int a2, __int64 a3)
 {
-  int v6; // edi
+  unsigned int v6; // edi
   ULONG_PTR Count; // rcx
   __int64 v8; // r8
   ULONG_PTR v9; // rax

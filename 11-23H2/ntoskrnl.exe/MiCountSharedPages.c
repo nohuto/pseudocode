@@ -23,7 +23,7 @@
 
 signed __int64 __fastcall MiCountSharedPages(__int64 a1, unsigned __int64 a2, unsigned __int64 a3)
 {
-  unsigned __int64 *v5; // r14
+  _KPROCESS *v5; // r14
   unsigned __int8 v6; // al
   __int64 v7; // r13
   __int64 v8; // r12
@@ -50,7 +50,7 @@ signed __int64 __fastcall MiCountSharedPages(__int64 a1, unsigned __int64 a2, un
   signed __int64 v30; // [rsp+28h] [rbp-140h] BYREF
   __int64 v31; // [rsp+30h] [rbp-138h]
   unsigned __int64 v32; // [rsp+38h] [rbp-130h]
-  unsigned __int64 *v33; // [rsp+40h] [rbp-128h]
+  _KPROCESS *v33; // [rsp+40h] [rbp-128h]
   __int128 v34; // [rsp+48h] [rbp-120h] BYREF
   __int64 v35; // [rsp+58h] [rbp-110h]
   __int64 v36; // [rsp+60h] [rbp-108h]
@@ -58,9 +58,9 @@ signed __int64 __fastcall MiCountSharedPages(__int64 a1, unsigned __int64 a2, un
 
   v31 = a1;
   v30 = 0LL;
-  v5 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+  v5 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
   v33 = v5;
-  v6 = MiLockWorkingSetShared((__int64)v5);
+  v6 = MiLockWorkingSetShared(v5);
   v29 = v6;
   if ( a2 > a3 )
   {
@@ -102,7 +102,7 @@ LABEL_3:
     HIBYTE(v37[0]) = v29;
     v37[4] = (__int64)((a2 << 25) - v7) >> 16;
     v37[5] = v8;
-    MiWalkPageTables(v37);
+    MiWalkPageTables((__int64)v37);
     v13 = *((_QWORD *)&v34 + 1);
   }
   v14 = a3 + 8;
@@ -243,6 +243,6 @@ LABEL_25:
 LABEL_22:
   v6 = v29;
 LABEL_23:
-  MiUnlockWorkingSetShared(v5, v6);
+  MiUnlockWorkingSetShared((__int64)v5, v6);
   return v30;
 }

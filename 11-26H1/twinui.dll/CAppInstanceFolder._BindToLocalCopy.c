@@ -34,7 +34,7 @@ __int64 __fastcall CAppInstanceFolder::_BindToLocalCopy(
   LPVOID pv; // [rsp+40h] [rbp-10h] BYREF
   HANDLE hHandle; // [rsp+48h] [rbp-8h] BYREF
   unsigned int v20; // [rsp+70h] [rbp+20h] BYREF
-  __int64 v21; // [rsp+78h] [rbp+28h] BYREF
+  struct IPropertyStore *v21; // [rsp+78h] [rbp+28h] BYREF
 
   ppvItem = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvItem);
@@ -64,7 +64,7 @@ __int64 __fastcall CAppInstanceFolder::_BindToLocalCopy(
       else if ( !v11 )
       {
         v21 = 0LL;
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v21);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v21);
         SyncEventForDownload = CItemIDFactory<APPINSTITEM,1346449985>::GetPropertyStorageFromIDList(
                                  &a2->mkid.cb,
                                  v12,
@@ -77,7 +77,7 @@ __int64 __fastcall CAppInstanceFolder::_BindToLocalCopy(
           if ( SyncEventForDownload >= 0 )
           {
             v20 = 0;
-            SyncEventForDownload = IPropertyStore_GetUInt32(v21, v13, &v20);
+            SyncEventForDownload = IPropertyStore_GetUInt32((__int64)v21, v13, &v20);
             if ( SyncEventForDownload >= 0 )
             {
               v16 = 0LL;
@@ -102,7 +102,7 @@ __int64 __fastcall CAppInstanceFolder::_BindToLocalCopy(
           }
           CoTaskMemFree(pv);
         }
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v21);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v21);
       }
     }
     CAutoHandle<void *>::~CAutoHandle<void *>(&hHandle);

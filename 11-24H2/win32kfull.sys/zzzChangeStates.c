@@ -168,8 +168,8 @@ __int64 __fastcall zzzChangeStates(struct tagWND *a1, struct tagSMWP *a2)
   __int64 CurrentThreadWin32Thread; // [rsp+B8h] [rbp-48h]
   _BYTE v115[8]; // [rsp+C0h] [rbp-40h] BYREF
   __int64 v116; // [rsp+C8h] [rbp-38h]
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+D0h] [rbp-30h] BYREF
-  ULONG_PTR v118[2]; // [rsp+E0h] [rbp-20h] BYREF
+  RECT BugCheckParameter3; // [rsp+D0h] [rbp-30h] BYREF
+  RECT v118; // [rsp+E0h] [rbp-20h] BYREF
   tagRECT v119; // [rsp+F0h] [rbp-10h] BYREF
   tagRECT rcDst; // [rsp+100h] [rbp+0h] BYREF
   RECT v121; // [rsp+110h] [rbp+10h] BYREF
@@ -185,7 +185,7 @@ __int64 __fastcall zzzChangeStates(struct tagWND *a1, struct tagSMWP *a2)
   AtomicExecutionCheck::EnforceConsistency(a1);
   CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread(v6, v5);
   ++*(_DWORD *)(CurrentThreadWin32Thread + 28);
-  Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v118, (__int64)v4);
+  Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&v118, (__int64)v4);
   v8 = *((_QWORD *)v3 + 5);
   v9 = *((_DWORD *)v3 + 7) - 1;
   v103 = v9;
@@ -561,7 +561,7 @@ LABEL_94:
         }
       }
     }
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v11);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v11);
     v79 = *(_DWORD *)(v8 + 32);
     if ( (v79 & 0x40) == 0 )
     {
@@ -706,7 +706,7 @@ LABEL_156:
     {
       SelectWindowRgn((struct tagWND *)v11, v94, ((*(_DWORD *)(v8 + 32) >> 3) & 1) == 0);
     }
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v94);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v94);
 LABEL_161:
     v8 += 168LL;
     v103 = --v9;
@@ -719,7 +719,7 @@ LABEL_161:
   }
   LODWORD(v2) = updated;
 LABEL_165:
-  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v118, v7);
+  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&v118, v7);
   result = (unsigned int)v2;
   --*(_DWORD *)(CurrentThreadWin32Thread + 28);
   return result;

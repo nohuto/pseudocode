@@ -44,7 +44,7 @@ __int64 __fastcall CProjectedShadowRenderingEffect::SetStateOnDevice(
   CShaderCache *v20; // rcx
   int v21; // ebx
   int v22; // edi
-  CLinkedShader *v23; // rax
+  CLinkedShader *Ptr; // rax
   __int64 v24; // r14
   unsigned int v25; // edi
   void (__fastcall *v26)(__int64, struct ID3D11VertexShader *, _QWORD, _QWORD); // rbx
@@ -52,7 +52,7 @@ __int64 __fastcall CProjectedShadowRenderingEffect::SetStateOnDevice(
   _QWORD *v29; // rax
   _OWORD *ShaderLinkingBody; // rax
   unsigned int v31; // [rsp+20h] [rbp-E0h]
-  unsigned int v32[2]; // [rsp+30h] [rbp-D0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v32; // [rsp+30h] [rbp-D0h] BYREF
   struct ID3D11PixelShader *v33; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v34; // [rsp+48h] [rbp-B8h]
   unsigned int *v35; // [rsp+50h] [rbp-B0h]
@@ -127,11 +127,11 @@ __int64 __fastcall CProjectedShadowRenderingEffect::SetStateOnDevice(
         goto LABEL_21;
       }
       v18 = (char *)this + 2 * v11;
-      LOWORD(v32[0]) = *(_WORD *)&v18[v11 + 64];
-      BYTE2(v32[0]) = v18[v11 + 66];
+      LOWORD(v32.Ptr) = *(_WORD *)&v18[v11 + 64];
+      BYTE2(v32.Ptr) = v18[v11 + 66];
       ShaderResourceView = CD3DDevice::GetD3DSamplerStateNoRef(
                              (__int64)v5,
-                             (unsigned __int8 *)v32,
+                             (unsigned __int8 *)&v32,
                              (_QWORD *)&v39[-1] + v11);
       v17 = ShaderResourceView;
       if ( ShaderResourceView < 0 )
@@ -159,9 +159,9 @@ LABEL_21:
         std::unique_ptr<CShaderCache>::reset(&g_spProjectedShadowShaderCache, (CShaderCache *)v29),
         (v20 = g_spProjectedShadowShaderCache) != 0LL) )
   {
-    v23 = CShaderCache::LookupShader(v20, v21, (const struct ShaderLinkingConfig *)v41);
-    *(_QWORD *)v32 = v23;
-    if ( !v23 )
+    Ptr = CShaderCache::LookupShader(v20, v21, (const struct ShaderLinkingConfig *)v41);
+    v32.Ptr = (ULONGLONG)Ptr;
+    if ( !Ptr )
     {
       ShaderLinkingBody = (_OWORD *)ProjectedShadowRenderingShaderBody::GetShaderLinkingBody((__int64)v40, v22, v8);
       v36.Ptr = 0LL;
@@ -175,24 +175,24 @@ LABEL_21:
                              (__int64)v41,
                              (__int64 *)v39,
                              &v36,
-                             v32);
+                             &v32);
       v17 = ShaderResourceView;
       if ( ShaderResourceView < 0 )
       {
         v31 = 161;
         goto LABEL_21;
       }
-      v23 = *(CLinkedShader **)v32;
+      Ptr = (CLinkedShader *)v32.Ptr;
     }
-    v32[0] = 0;
-    ShaderResourceView = CLinkedShader::GetShadersNoRef(v23, (struct CD3DDevice *)v5, v32, &v33);
+    LODWORD(v32.Ptr) = 0;
+    ShaderResourceView = CLinkedShader::GetShadersNoRef(Ptr, (struct CD3DDevice *)v5, (unsigned int *)&v32, &v33);
     v17 = ShaderResourceView;
     if ( ShaderResourceView >= 0 )
     {
       v24 = v34;
-      v25 = v32[0];
+      v25 = v32.Ptr;
       v26 = *(void (__fastcall **)(__int64, struct ID3D11VertexShader *, _QWORD, _QWORD))(*(_QWORD *)v34 + 88LL);
-      VertexShaderNoRef = CD3DDevice::GetVertexShaderNoRef((CD3DDevice *)v5, v32[0]);
+      VertexShaderNoRef = CD3DDevice::GetVertexShaderNoRef((CD3DDevice *)v5, v32.Ptr);
       v26(v24, VertexShaderNoRef, 0LL, 0LL);
       (*(void (__fastcall **)(__int64, struct ID3D11PixelShader *, _QWORD, _QWORD))(*(_QWORD *)v24 + 72LL))(
         v24,

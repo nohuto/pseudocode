@@ -112,12 +112,12 @@ LABEL_4:
     SeAccessCheckWithHint(
       (__int64)Context,
       7,
-      (__int64)&SubjectContext,
+      &SubjectContext,
       0,
       1,
       0,
       0LL,
-      &ExpRestrictedGenericMapping,
+      (PGENERIC_MAPPING)&ExpRestrictedGenericMapping,
       1,
       &v14,
       &v13);

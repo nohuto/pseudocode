@@ -35,7 +35,7 @@ __int64 __fastcall InternalScrollDC(
   __int64 y; // r8
   __int64 v18; // r9
   unsigned int ClipBox; // r14d
-  struct tagPOINT *v20; // rcx
+  struct tagRECT *v20; // rcx
   __m128i v21; // xmm1
   unsigned int v22; // esi
   int v23; // eax
@@ -59,7 +59,7 @@ __int64 __fastcall InternalScrollDC(
   __int64 v41; // rax
   int v43; // eax
   __int64 v44; // rax
-  struct tagRECT v45; // xmm3
+  tagRECT v45; // xmm3
   LONG v46; // eax
   tagRECT v47; // xmm4
   __int64 v48; // r8
@@ -112,7 +112,7 @@ __int64 __fastcall InternalScrollDC(
   unsigned int v97; // [rsp+F4h] [rbp-Ch]
   struct tagPOINT v98[2]; // [rsp+100h] [rbp+0h] BYREF
   struct tagPOINT v99[2]; // [rsp+110h] [rbp+10h] BYREF
-  struct tagRECT v100; // [rsp+120h] [rbp+20h] BYREF
+  tagRECT v100; // [rsp+120h] [rbp+20h] BYREF
   tagRECT rcDst; // [rsp+130h] [rbp+30h] BYREF
   RECT rcSrc2; // [rsp+140h] [rbp+40h] BYREF
   struct tagPOINT v103[2]; // [rsp+150h] [rbp+50h] BYREF
@@ -150,13 +150,13 @@ __int64 __fastcall InternalScrollDC(
     v39 = 0LL;
     goto LABEL_220;
   }
-  v20 = v99;
+  v20 = (struct tagRECT *)v99;
   if ( a5 )
   {
-    v20 = (struct tagPOINT *)a5;
+    v20 = a5;
   }
-  v21 = *(__m128i *)&v20->x;
-  *(_OWORD *)&v98[0].x = *(_OWORD *)&v20->x;
+  v21 = *(__m128i *)v20;
+  *(struct tagRECT *)&v98[0].x = *v20;
   if ( a6 )
   {
     *(struct tagRECT *)&v103[0].x = *a6;

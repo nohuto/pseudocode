@@ -22,7 +22,7 @@ bool __fastcall PATH_CORE::createrec(
   struct PATHALLOC *v4; // r14
   __int64 v6; // r8
   const struct EXFORMOBJR *v8; // r10
-  PATH_CORE *v9; // rbx
+  __int64 v9; // rbx
   unsigned __int64 v10; // rax
   __int64 v11; // r9
   unsigned int v12; // r15d
@@ -46,7 +46,7 @@ bool __fastcall PATH_CORE::createrec(
   v4 = *(struct PATHALLOC **)this;
   v6 = 0LL;
   v8 = a2;
-  v9 = (PATH_CORE *)this;
+  v9 = this;
   if ( *(_QWORD *)this )
   {
     this = *((_QWORD *)v4 + 1) + 24LL;
@@ -57,7 +57,7 @@ bool __fastcall PATH_CORE::createrec(
     }
   }
   v11 = *((unsigned int *)a3 + 8);
-  v12 = *((_DWORD *)v9 + 12) & 1;
+  v12 = *(_DWORD *)(v9 + 48) & 1;
   if ( (v11 & 0x10) != 0 && (_DWORD)v6 )
   {
     this = ((unsigned int)v6 - v12) % 3;
@@ -94,17 +94,17 @@ LABEL_11:
   *(_QWORD *)v18 = 0LL;
   *(_DWORD *)(v18 + 16) = v20;
   *(_DWORD *)(v18 + 20) = v19;
-  *(_QWORD *)(v18 + 8) = *((_QWORD *)v9 + 2);
+  *(_QWORD *)(v18 + 8) = *(_QWORD *)(v9 + 16);
   if ( v12 )
   {
     v19 = (unsigned int)(v19 - 1);
-    *(_QWORD *)(v18 + 24) = *((_QWORD *)v9 + 5);
-    *(_DWORD *)(v18 + 16) = v20 | *((_DWORD *)v9 + 12) & 5;
-    *((_DWORD *)v9 + 12) &= 0xFFFFFFFA;
+    *(_QWORD *)(v18 + 24) = *(_QWORD *)(v9 + 40);
+    *(_DWORD *)(v18 + 16) = v20 | *(_DWORD *)(v9 + 48) & 5;
+    *(_DWORD *)(v9 + 48) &= 0xFFFFFFFA;
   }
   else
   {
-    v21 = *((_QWORD *)v9 + 2);
+    v21 = *(_QWORD *)(v9 + 16);
     if ( v21 )
     {
       *(_DWORD *)(v21 + 16) &= ~2u;
@@ -139,13 +139,13 @@ LABEL_11:
   }
   *((_DWORD *)a3 + 8) &= 0xFFFFFFFA;
   v24 = (struct _POINTFIX *)(v18 + 24);
-  v25 = (PATH_CORE *)((char *)v9 + 24);
-  if ( !*((_QWORD *)v9 + 2) )
+  v25 = (ERECTFX *)(v9 + 24);
+  if ( !*(_QWORD *)(v9 + 16) )
   {
     *(_DWORD *)v25 = v24->x;
-    *((_DWORD *)v9 + 8) = v24->x;
-    *((_DWORD *)v9 + 7) = *(_DWORD *)(v18 + 28);
-    *((_DWORD *)v9 + 9) = *(_DWORD *)(v18 + 28);
+    *(_DWORD *)(v9 + 32) = v24->x;
+    *(_DWORD *)(v9 + 28) = *(_DWORD *)(v18 + 28);
+    *(_DWORD *)(v9 + 36) = *(_DWORD *)(v18 + 28);
   }
   if ( v12 + (_DWORD)v19 )
   {
@@ -156,16 +156,16 @@ LABEL_11:
     }
     while ( v27 != 1 );
   }
-  v28 = (_QWORD *)*((_QWORD *)v9 + 2);
+  v28 = *(_QWORD **)(v9 + 16);
   if ( v28 )
   {
     *v28 = v18;
   }
   else
   {
-    *((_QWORD *)v9 + 1) = v18;
+    *(_QWORD *)(v9 + 8) = v18;
   }
-  *((_QWORD *)v9 + 2) = v18;
+  *(_QWORD *)(v9 + 16) = v18;
   result = 1;
   *((_QWORD *)v4 + 1) = v18 + 8 * (*(unsigned int *)(v18 + 20) + 3LL);
   return result;

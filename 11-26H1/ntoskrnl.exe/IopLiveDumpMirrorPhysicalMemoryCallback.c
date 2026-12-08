@@ -34,7 +34,7 @@ __int64 __fastcall IopLiveDumpMirrorPhysicalMemoryCallback(unsigned __int64 a1, 
   __int64 v23; // r13
   unsigned __int64 v24; // rcx
   unsigned __int64 v25; // rdx
-  __int64 v26; // rcx
+  _RTL_BITMAP_EX *v26; // rcx
   unsigned __int64 v27; // rsi
   __int64 v28; // rax
   unsigned __int64 v30; // [rsp+20h] [rbp-78h]
@@ -151,7 +151,7 @@ LABEL_26:
             if ( v33 - 1 <= 0x7FFFFFFEFFFELL )
             {
               v25 = v7 + v23;
-              v26 = v2 + 656;
+              v26 = (_RTL_BITMAP_EX *)(v2 + 656);
               goto LABEL_35;
             }
 LABEL_36:
@@ -166,7 +166,7 @@ LABEL_36:
           v24 = v7 + v23;
 LABEL_34:
           v25 = v24;
-          v26 = v2 + 600;
+          v26 = (_RTL_BITMAP_EX *)(v2 + 600);
 LABEL_35:
           RtlSetBitsEx(v26, v25, 1uLL);
           goto LABEL_36;

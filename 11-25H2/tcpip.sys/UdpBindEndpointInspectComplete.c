@@ -28,7 +28,7 @@ void __fastcall UdpBindEndpointInspectComplete(_QWORD *P, int a2)
   __int64 v10; // rax
   PIO_WORKITEM *v11; // rcx
   __int64 v12; // rax
-  __int64 (__fastcall *v13)(); // rax
+  void (__fastcall *v13)(__int64); // rax
   __int64 v14; // rcx
   KIRQL v15; // r12
   int v16; // r15d
@@ -138,7 +138,7 @@ void __fastcall UdpBindEndpointInspectComplete(_QWORD *P, int a2)
     v12 = *(_QWORD *)(v10 + 48);
     v30 = 0LL;
     v27 = v11;
-    v13 = *(__int64 (__fastcall **)())(v12 + 152);
+    v13 = *(void (__fastcall **)(__int64))(v12 + 152);
     if ( v13 == IpNlpDereferenceLocalAddress )
     {
       IppDereferenceNlClient(v11);
@@ -146,7 +146,7 @@ void __fastcall UdpBindEndpointInspectComplete(_QWORD *P, int a2)
     }
     else
     {
-      ((void (__fastcall *)(PIO_WORKITEM **))v13)(&v27);
+      v13((__int64)&v27);
     }
   }
   v14 = P[5];

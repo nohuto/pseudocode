@@ -31,22 +31,23 @@ __int64 __fastcall MiInitializePartialVad(char *P, __int64 a2)
   int v7; // ebp
   struct _KTHREAD *CurrentThread; // rax
   ULONG_PTR Process; // r15
-  __int64 v10; // r15
-  AutoBoost *v11; // rax
-  void *v12; // rdx
-  AutoBoost *v13; // r14
+  struct _KLOCK_ENTRIES *v10; // r9
+  __int64 v11; // r15
+  AutoBoost *v12; // rax
+  void *v13; // rdx
+  AutoBoost *v14; // r14
   __int64 result; // rax
   int PlaceholderStorage; // r14d
   ULONG_PTR *ProcessPartition; // rax
-  unsigned __int64 v17; // r9
-  int v18; // [rsp+60h] [rbp+8h]
-  __int64 v19; // [rsp+68h] [rbp+10h]
-  __int64 v20; // [rsp+70h] [rbp+18h]
+  unsigned __int64 v18; // r9
+  int v19; // [rsp+60h] [rbp+8h]
+  __int64 v20; // [rsp+68h] [rbp+10h]
+  __int64 v21; // [rsp+70h] [rbp+18h]
 
   v3 = *(_QWORD *)(a2 + 8);
-  v18 = *(_DWORD *)(a2 + 16);
-  v19 = *(_QWORD *)(a2 + 24);
-  v20 = *(_QWORD *)(a2 + 32);
+  v19 = *(_DWORD *)(a2 + 16);
+  v20 = *(_QWORD *)(a2 + 24);
+  v21 = *(_QWORD *)(a2 + 32);
   VadFlags = MiReadVadFlags(v3);
   MiCopyVadContents((__int64)P, (_DWORD *)v3);
   *((_DWORD *)P + 9) = 0;
@@ -74,35 +75,35 @@ __int64 __fastcall MiInitializePartialVad(char *P, __int64 a2)
     if ( !MiLocateLockedVadEvent(v3, 0x80u)
       || (PlaceholderStorage = MiCreatePlaceholderStorage(Process, (__int64)P), PlaceholderStorage >= 0) )
     {
-      if ( v18 == 1 || v18 == 3 && !*(_QWORD *)a2 )
+      if ( v19 == 1 || v19 == 3 && !*(_QWORD *)a2 )
       {
-        v10 = ((unsigned __int64)(v20 + 1) >> 12)
+        v11 = ((unsigned __int64)(v21 + 1) >> 12)
             - (*((unsigned int *)P + 6) | ((unsigned __int64)(unsigned __int8)P[32] << 32));
       }
       else
       {
-        *((_DWORD *)P + 7) = (unsigned __int64)(v19 - 1) >> 12;
-        v10 = 0LL;
-        P[33] = (unsigned __int64)(v19 - 1) >> 44;
+        *((_DWORD *)P + 7) = (unsigned __int64)(v20 - 1) >> 12;
+        v11 = 0LL;
+        P[33] = (unsigned __int64)(v20 - 1) >> 44;
       }
-      v11 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(P + 40), 0LL);
-      v13 = v11;
+      v12 = (AutoBoost *)KeAbPreAcquire((__int64)(P + 40), 0LL, 0LL, v10);
+      v14 = v12;
       if ( _interlockedbittestandset64(v6, 0LL) )
       {
-        ExfAcquirePushLockExclusiveEx((unsigned __int64 *)P + 5, v11, (struct _KTHREAD *)(P + 40));
+        ExfAcquirePushLockExclusiveEx((unsigned __int64 *)P + 5, v12, (struct _KTHREAD *)(P + 40));
       }
-      if ( v13 )
+      if ( v14 )
       {
         if ( (KiAbpGlobalState & 1) != 0 )
         {
-          AutoBoost::KiAbpPostAcquire(v13, v12);
+          AutoBoost::KiAbpPostAcquire(v14, v13);
         }
         else
         {
-          *((_BYTE *)v13 + 10) = 1;
+          *((_BYTE *)v14 + 10) = 1;
         }
       }
-      MiAdvanceVadView((__int64)P, v10, 0);
+      MiAdvanceVadView((__int64)P, v11, 0);
       if ( (VadFlags & 0x80000) == 0 )
       {
         MiClearVadTrimBehind((__int64)P, 0);
@@ -120,7 +121,7 @@ __int64 __fastcall MiInitializePartialVad(char *P, __int64 a2)
               ((*((unsigned int *)P + 7) | ((unsigned __int64)(unsigned __int8)P[33] << 32)) << 12) | 0xFFF,
               0)
         || (ProcessPartition = (ULONG_PTR *)MiGetProcessPartition((__int64)KeGetCurrentThread()->ApcState.Process),
-            (unsigned int)MiChargeResident(ProcessPartition, v17, 128LL)) )
+            (unsigned int)MiChargeResident(ProcessPartition, v18, 128LL)) )
       {
         *(_QWORD *)P = *(_QWORD *)a2;
         result = 0LL;

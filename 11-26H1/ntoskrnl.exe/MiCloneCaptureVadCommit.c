@@ -14,7 +14,7 @@ __int64 __fastcall MiCloneCaptureVadCommit(__int64 a1)
 {
   _QWORD *PoolMm; // rax
   _QWORD *v3; // rbx
-  struct _LIST_ENTRY **p_Blink; // r12
+  _MMSUPPORT_FULL *p_Blink; // r12
   unsigned __int64 v5; // rdi
   unsigned __int64 v6; // r15
   char v7; // r13
@@ -42,12 +42,12 @@ __int64 __fastcall MiCloneCaptureVadCommit(__int64 a1)
   }
   PoolMm[1] = 0LL;
   *PoolMm = 0LL;
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
+  p_Blink = (_MMSUPPORT_FULL *)&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
   v5 = ((8 * ((*(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32)) & 0xFFFFFFFFFLL)) & 0x7FFFFFFFFFFFFFLL)
      - 0x98000000000LL;
   v6 = ((8 * ((*(unsigned int *)(a1 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 33) << 32)) & 0xFFFFFFFFFLL)) & 0x7FFFFFFFFFFFFFLL)
      - 0x98000000000LL;
-  v7 = MiLockWorkingSetExclusive((__int64)p_Blink);
+  v7 = MiLockWorkingSetExclusive(p_Blink);
   v8 = 0LL;
   v19 = 0LL;
   while ( 1 )
@@ -55,7 +55,7 @@ __int64 __fastcall MiCloneCaptureVadCommit(__int64 a1)
     if ( v5 > v6 || (NextPageTable = MiGetNextPageTable(v5, v6, v7, 4, &v18)) == 0 )
     {
       v13 = 0;
-      MiUnlockWorkingSetExclusive((__int64)p_Blink, v7);
+      MiUnlockWorkingSetExclusive(p_Blink, v7);
       goto LABEL_10;
     }
     v10 = v3[1];
@@ -82,7 +82,7 @@ LABEL_7:
     ++v3[1];
     goto LABEL_8;
   }
-  MiUnlockWorkingSetExclusive((__int64)p_Blink, v7);
+  MiUnlockWorkingSetExclusive(p_Blink, v7);
   v17 = ExAllocatePoolMm(
           64LL,
           144LL,
@@ -93,7 +93,7 @@ LABEL_7:
     *v17 = v3;
     v3 = v17;
     v17[1] = 0LL;
-    MiLockWorkingSetExclusive((__int64)p_Blink);
+    MiLockWorkingSetExclusive(p_Blink);
     v10 = v3[1];
     v8 = v19;
     goto LABEL_7;

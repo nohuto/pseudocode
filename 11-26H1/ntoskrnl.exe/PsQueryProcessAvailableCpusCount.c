@@ -10,7 +10,7 @@ NTSTATUS PsQueryProcessAvailableCpusCount(PEPROCESS Process, PULONG AvailableCpu
 {
   if ( Process && AvailableCpuCount && SequenceNumber )
   {
-    return KeQueryProcessAvailableCpus((__int64)Process, 0LL, 0LL, SequenceNumber, AvailableCpuCount);
+    return KeQueryProcessAvailableCpus(Process, 0LL, 0LL, SequenceNumber, AvailableCpuCount);
   }
   else
   {

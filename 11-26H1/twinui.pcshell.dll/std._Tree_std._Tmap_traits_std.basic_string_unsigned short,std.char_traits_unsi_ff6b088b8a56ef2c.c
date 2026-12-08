@@ -8,39 +8,39 @@
  */
 
 _QWORD *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::find<unsigned short const *,std::less<void>,0>(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         _QWORD *a2,
         __int64 *a3)
 {
-  __int64 *v3; // rbx
-  __int64 *v7; // rsi
+  _BYTE *Ptr; // rbx
+  _BYTE *v7; // rsi
   int v8; // eax
-  __int64 *v9; // rcx
+  _BYTE *v9; // rcx
   int v10; // eax
   _QWORD *result; // rax
 
-  v3 = (__int64 *)*a1;
-  v7 = *(__int64 **)(*a1 + 8);
-  if ( !*((_BYTE *)v7 + 25) )
+  Ptr = a1->Ptr;
+  v7 = (_BYTE *)*((_QWORD *)a1->Ptr + 1);
+  if ( !v7[25] )
   {
     do
     {
-      LOBYTE(v8) = std::wstring::compare((__int64)(v7 + 4), *a3);
-      v9 = v7 + 2;
+      LOBYTE(v8) = std::wstring::compare((__int64)(v7 + 32), *a3);
+      v9 = v7 + 16;
       if ( v8 >= 0 )
       {
-        v3 = v7;
+        Ptr = v7;
         v9 = v7;
       }
-      v7 = (__int64 *)*v9;
+      v7 = *(_BYTE **)v9;
     }
-    while ( !*(_BYTE *)(*v9 + 25) );
+    while ( !*(_BYTE *)(*(_QWORD *)v9 + 25LL) );
   }
-  if ( *((_BYTE *)v3 + 25) || (LOBYTE(v10) = std::wstring::compare((__int64)(v3 + 4), *a3), v10 > 0) )
+  if ( Ptr[25] || (LOBYTE(v10) = std::wstring::compare((__int64)(Ptr + 32), *a3), v10 > 0) )
   {
-    v3 = (__int64 *)*a1;
+    Ptr = a1->Ptr;
   }
   result = a2;
-  *a2 = v3;
+  *a2 = Ptr;
   return result;
 }

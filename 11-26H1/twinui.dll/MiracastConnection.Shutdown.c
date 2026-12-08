@@ -21,11 +21,11 @@ void __fastcall MiracastConnection::Shutdown(MiracastConnection *this)
   v1 = (_RTL_CRITICAL_SECTION *)((char *)this + 104);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 104));
   v6 = v1;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_qS(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x15u, v3, this, *((_QWORD *)this + 7));
+    WPP_SF_qS(WPP_GLOBAL_Control[2].Logger, 0x15u, v3, this, *((_QWORD *)this + 7));
   }
   if ( !MiracastConnection::InTerminalState(this) )
   {

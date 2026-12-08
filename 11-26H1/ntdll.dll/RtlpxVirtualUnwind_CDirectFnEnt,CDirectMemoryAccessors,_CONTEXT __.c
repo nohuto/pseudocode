@@ -20,7 +20,7 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
         int a1,
         __int64 a2,
         CDirectFnEnt *a3,
-        __int64 a4,
+        PCONTEXT a4,
         char *a5,
         void **a6,
         __int64 *a7,
@@ -29,20 +29,20 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
 {
   _BYTE *v11; // rsi
   _DWORD *v12; // rax
-  _QWORD *v13; // rbx
+  DWORD64 *v13; // rbx
   __int64 result; // rax
-  unsigned int *v15; // r13
-  unsigned int *v16; // r8
+  _BYTE *v15; // r13
+  __int64 v16; // r8
   BOOL v17; // r15d
   unsigned int v18; // ebx
   __int64 v19; // r13
-  unsigned int *v20; // rcx
+  _BYTE *v20; // rcx
   unsigned __int16 v21; // ax
-  char *v22; // rax
+  char *Rsp; // rax
   int v23; // ebx
   _BYTE *v24; // rdx
   char v25; // cl
-  unsigned int *v26; // r10
+  _BYTE *v26; // r10
   __int64 v27; // rax
   int v28; // r9d
   char v29; // r8
@@ -57,15 +57,15 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
   char v38; // al
   _QWORD *Context; // rax
   __int64 v40; // rbx
-  __int64 **v41; // rbx
+  DWORD64 **p_Rsp; // rbx
   unsigned int v42; // r12d
-  __int64 *v43; // r15
+  DWORD64 *v43; // r15
   __int64 v44; // rcx
   __int64 v45; // rax
-  __int64 *v46; // r12
+  DWORD64 *v46; // r12
   __int64 v47; // r15
   __int64 v48; // rcx
-  __int64 *v49; // rcx
+  DWORD64 *v49; // rcx
   __int64 v50; // rcx
   unsigned int v51; // r11d
   int v52; // r10d
@@ -73,8 +73,8 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
   unsigned int v54; // r8d
   __int16 v55; // r9
   int v56; // [rsp+50h] [rbp-98h]
-  unsigned int *v57; // [rsp+58h] [rbp-90h]
-  unsigned int *v58; // [rsp+68h] [rbp-80h]
+  _BYTE *v57; // [rsp+58h] [rbp-90h]
+  __int64 v58; // [rsp+68h] [rbp-80h]
   unsigned int v59; // [rsp+70h] [rbp-78h]
   int v60; // [rsp+74h] [rbp-74h]
   enum _EXCEPTION_DISPOSITION (*v61)(struct _EXCEPTION_RECORD *, void *, struct _CONTEXT *, void *); // [rsp+88h] [rbp-60h] BYREF
@@ -90,23 +90,32 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
   }
   if ( *(_QWORD *)a3 )
   {
-    v15 = (unsigned int *)*((_QWORD *)a3 + 1);
+    v15 = (_BYTE *)*((_QWORD *)a3 + 1);
     v57 = v15;
-    v64 = *(_BYTE *)v15;
-    if ( (*(_BYTE *)v15 & 7u) >= 3 )
+    v64 = *v15;
+    if ( (*v15 & 7u) >= 3 )
     {
-      return RtlpxVirtualUnwindV3<CDirectFnEnt,CDirectMemoryAccessors,_CONTEXT *>(a1, a2, a3, a4, a5, a6, a7, a8, a9);
+      return RtlpxVirtualUnwindV3<CDirectFnEnt,CDirectMemoryAccessors,_CONTEXT *>(
+               a1,
+               a2,
+               a3,
+               (__int64)a4,
+               a5,
+               a6,
+               a7,
+               a8,
+               a9);
     }
     v56 = 0;
-    v16 = (unsigned int *)*((_QWORD *)a3 + 2);
-    v58 = (unsigned int *)*((_QWORD *)a3 + 2);
+    v16 = *((_QWORD *)a3 + 2);
+    v58 = *((_QWORD *)a3 + 2);
     if ( !a5 || *a5 )
     {
       v17 = 0;
-      if ( (*(_BYTE *)v15 & 6) == 0 )
+      if ( (*v15 & 6) == 0 )
       {
         v17 = RtlpxTrivialFunction<CDirectFnEnt>((__int64 *)a3) != 0;
-        LODWORD(v16) = (_DWORD)v58;
+        LODWORD(v16) = v58;
       }
     }
     else
@@ -114,10 +123,10 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
       v17 = 1;
     }
     v60 = 0;
-    if ( (*((_BYTE *)v15 + 3) & 0xF) != 0 )
+    if ( (v15[3] & 0xF) != 0 )
     {
-      v18 = (_DWORD)v11 - **(_DWORD **)a3 - (_DWORD)v16;
-      if ( v18 >= *((unsigned __int8 *)v15 + 1) || (*(_BYTE *)v15 & 0x20) != 0 )
+      v18 = (_DWORD)v11 - **(_DWORD **)a3 - v16;
+      if ( v18 >= (unsigned __int8)v15[1] || (*v15 & 0x20) != 0 )
       {
         v60 = 1;
       }
@@ -125,18 +134,18 @@ __int64 __fastcall RtlpxVirtualUnwind<CDirectFnEnt,CDirectMemoryAccessors,_CONTE
       {
         v19 = 0LL;
         v20 = v57;
-        if ( *((_BYTE *)v57 + 2) )
+        if ( v57[2] )
         {
           while ( 1 )
           {
-            v21 = *((_WORD *)v20 + v19 + 2);
+            v21 = *(_WORD *)&v20[2 * v19 + 4];
             if ( (HIBYTE(v21) & 0xF) == 3 )
             {
               break;
             }
             v19 = (unsigned int)RtlpUnwindOpSlots(v21) + (unsigned int)v19;
             v20 = v57;
-            if ( (unsigned int)v19 >= *((unsigned __int8 *)v57 + 2) )
+            if ( (unsigned int)v19 >= (unsigned __int8)v57[2] )
             {
               goto LABEL_27;
             }
@@ -157,14 +166,14 @@ LABEL_27:
     }
     if ( !v60 )
     {
-      v22 = *(char **)(a4 + 152);
+      Rsp = (char *)a4->Rsp;
       goto LABEL_33;
     }
 LABEL_32:
-    v23 = *((unsigned __int8 *)v15 + 3);
-    v22 = (char *)RtlpAmd64GetContextGp<_CONTEXT *>(a4, *((_BYTE *)v15 + 3) & 0xF) - (v23 & 0xFFFFFFF0);
+    v23 = (unsigned __int8)v15[3];
+    Rsp = (char *)RtlpAmd64GetContextGp<_CONTEXT *>((__int64)a4, v15[3] & 0xF) - (v23 & 0xFFFFFFF0);
 LABEL_33:
-    *a7 = (__int64)v22;
+    *a7 = (__int64)Rsp;
     if ( !v17 )
     {
       if ( (v64 & 6) == 0 )
@@ -196,7 +205,7 @@ LABEL_39:
             v59 = v28;
             if ( v28 )
             {
-              if ( v28 == (*((_BYTE *)v57 + 3) & 0xF) )
+              if ( v28 == (v57[3] & 0xF) )
               {
                 v29 = v11[2] & 0xF8;
                 if ( v29 == 96 )
@@ -258,7 +267,7 @@ LABEL_41:
                 {
                   v32 = *(_DWORD *)(v24 + 1) + 5;
                 }
-                v33 = v32 + v24 - (_BYTE *)v58;
+                v33 = (unsigned __int64)&v24[v32 - v58];
                 v34 = **(unsigned int **)a3;
                 if ( v33 < v34 || v33 >= *(unsigned int *)(*(_QWORD *)a3 + 4LL) )
                 {
@@ -274,7 +283,7 @@ LABEL_41:
                 {
                   goto LABEL_84;
                 }
-                v30 = (*(_BYTE *)v26 & 0x20) == 0;
+                v30 = (*v26 & 0x20) == 0;
 LABEL_72:
                 if ( v30 )
                 {
@@ -298,19 +307,19 @@ LABEL_86:
                     switch ( v11[1] )
                     {
                       case 0x83:
-                        *(_QWORD *)(a4 + 152) += (char)v11[3];
+                        a4->Rsp += (char)v11[3];
                         v11 += 4;
                         goto LABEL_97;
                       case 0x81:
-                        *(_QWORD *)(a4 + 152) += *(int *)(v11 + 3);
+                        a4->Rsp += *(int *)(v11 + 3);
                         goto LABEL_96;
                       case 0x8D:
                         v38 = v11[2] & 0xF8;
                         if ( v38 == 96 )
                         {
-                          Context = RtlpAmd64GetContextGp<_CONTEXT *>(a4, v59);
-                          *(_QWORD *)(a4 + 152) = Context;
-                          *(_QWORD *)(a4 + 152) = (char *)Context + (char)v11[3];
+                          Context = RtlpAmd64GetContextGp<_CONTEXT *>((__int64)a4, v59);
+                          a4->Rsp = (DWORD64)Context;
+                          a4->Rsp = (DWORD64)Context + (char)v11[3];
                           v11 += 4;
                           v36 = (_QWORD *)a9;
                           v35 = a9;
@@ -319,7 +328,7 @@ LABEL_86:
                         if ( v38 == -96 )
                         {
                           v40 = *(int *)(v11 + 3);
-                          *(_QWORD *)(a4 + 152) = (char *)RtlpAmd64GetContextGp<_CONTEXT *>(a4, v59) + v40;
+                          a4->Rsp = (DWORD64)RtlpAmd64GetContextGp<_CONTEXT *>((__int64)a4, v59) + v40;
                           v36 = (_QWORD *)a9;
                           v35 = a9;
 LABEL_96:
@@ -330,27 +339,27 @@ LABEL_97:
                         break;
                     }
                   }
-                  v41 = (__int64 **)(a4 + 152);
+                  p_Rsp = (DWORD64 **)&a4->Rsp;
                   while ( 1 )
                   {
                     if ( (v37 & 0xF8) == 0x58 )
                     {
                       v42 = v37 & 7;
-                      v43 = *v41;
+                      v43 = *p_Rsp;
                       if ( *v36
                         && ((unsigned __int64)v43 < *(_QWORD *)*v36
                          || (unsigned __int64)v43 > **(_QWORD **)(v35 + 8) - 8LL) )
                       {
                         return 3221225512LL;
                       }
-                      RtlpAmd64SetContextGp<_CONTEXT *>(a4, v37 & 7, *v43);
+                      RtlpAmd64SetContextGp<_CONTEXT *>((__int64)a4, v37 & 7, *v43);
                       v35 = a9;
                       v44 = *(_QWORD *)(a9 + 16);
                       if ( v44 )
                       {
                         *(_QWORD *)(v44 + 8LL * v42 + 128) = v43;
                       }
-                      ++*v41;
+                      ++*p_Rsp;
                       v37 = v11[1];
                       v45 = 1LL;
                     }
@@ -359,14 +368,14 @@ LABEL_97:
                       if ( (v37 & 0xF0) != 0x40 || (v11[1] & 0xF8) != 0x58 )
                       {
                         if ( !*v36
-                          || (unsigned __int64)*v41 >= *(_QWORD *)*v36
-                          && (unsigned __int64)*v41 <= **(_QWORD **)(v35 + 8) - 8LL )
+                          || (unsigned __int64)*p_Rsp >= *(_QWORD *)*v36
+                          && (unsigned __int64)*p_Rsp <= **(_QWORD **)(v35 + 8) - 8LL )
                         {
                           v31 = v56;
-                          v49 = *v41;
-                          *(_QWORD *)(a4 + 248) = **v41;
-                          *v41 = v49 + 1;
-                          RtlpVirtualPopShadowStack<_CONTEXT *>(a4);
+                          v49 = *p_Rsp;
+                          a4->Rip = **p_Rsp;
+                          *p_Rsp = v49 + 1;
+                          RtlpVirtualPopShadowStack<_CONTEXT *>((__int64)a4);
 LABEL_119:
                           if ( a5 )
                           {
@@ -379,13 +388,13 @@ LABEL_141:
                           }
                           if ( v31 && v60 )
                           {
-                            *a7 = *(_QWORD *)(a4 + 152) - 8LL;
+                            *a7 = a4->Rsp - 8;
                           }
                           return 0LL;
                         }
                         return 3221225512LL;
                       }
-                      v46 = *v41;
+                      v46 = *p_Rsp;
                       if ( *v36
                         && ((unsigned __int64)v46 < *(_QWORD *)*v36
                          || (unsigned __int64)v46 > **(_QWORD **)(v35 + 8) - 8LL) )
@@ -393,14 +402,14 @@ LABEL_141:
                         return 3221225512LL;
                       }
                       v47 = v11[1] & 7 | (8 * (v37 & 1u));
-                      RtlpAmd64SetContextGp<_CONTEXT *>(a4, (unsigned int)v47, *v46);
+                      RtlpAmd64SetContextGp<_CONTEXT *>((__int64)a4, (unsigned int)v47, *v46);
                       v35 = a9;
                       v48 = *(_QWORD *)(a9 + 16);
                       if ( v48 )
                       {
                         *(_QWORD *)(v48 + 8 * v47 + 128) = v46;
                       }
-                      ++*v41;
+                      ++*p_Rsp;
                       v37 = v11[2];
                       v45 = 2LL;
                     }
@@ -413,7 +422,7 @@ LABEL_137:
                            (int)v11,
                            *a7,
                            (__int64)a3,
-                           a4,
+                           (__int64)a4,
                            a5,
                            a9);
                 if ( (int)result >= 0 )
@@ -438,14 +447,14 @@ LABEL_40:
         v26 = v57;
         goto LABEL_41;
       }
-      if ( *((_BYTE *)v15 + 2) )
+      if ( v15[2] )
       {
         v50 = *((unsigned __int16 *)v15 + 2);
         LOWORD(v50) = BYTE1(v50);
         if ( (v50 & 0xF) == 6 )
         {
-          v51 = *((unsigned __int8 *)v15 + 4);
-          v52 = (_DWORD)v11 - (_DWORD)v58;
+          v51 = (unsigned __int8)v15[4];
+          v52 = (_DWORD)v11 - v58;
           if ( (v50 & 0x10) != 0 )
           {
             v53 = *(_DWORD *)(*(_QWORD *)a3 + 4LL) - v51;
@@ -459,17 +468,17 @@ LABEL_40:
           if ( !v31 )
           {
             v54 = 1;
-            if ( *((_BYTE *)v15 + 2) > 1u )
+            if ( v15[2] > 1u )
             {
               while ( 1 )
               {
-                v55 = HIBYTE(*((_WORD *)v15 + v54 + 2));
+                v55 = HIBYTE(*(_WORD *)&v15[2 * v54 + 4]);
                 LOBYTE(v50) = v55 & 0xF;
                 if ( (v55 & 0xF) != 6 )
                 {
                   goto LABEL_134;
                 }
-                v50 = *((unsigned __int8 *)v15 + 2 * v54 + 4);
+                v50 = (unsigned __int8)v15[2 * v54 + 4];
                 v53 = v50 | ((unsigned __int8)v55 >> 4 << 8);
                 if ( !v53 )
                 {
@@ -481,7 +490,7 @@ LABEL_40:
                 {
                   break;
                 }
-                if ( ++v54 >= *((unsigned __int8 *)v15 + 2) )
+                if ( ++v54 >= (unsigned __int8)v15[2] )
                 {
                   goto LABEL_134;
                 }
@@ -494,7 +503,12 @@ LABEL_134:
               goto LABEL_137;
             }
           }
-          RtlpUnwindEpilogue<CDirectFnEnt,CDirectMemoryAccessors,_CONTEXT *>(v50, v52 - v53, a3, a4, (_QWORD *)a9);
+          RtlpUnwindEpilogue<CDirectFnEnt,CDirectMemoryAccessors,_CONTEXT *>(
+            v50,
+            v52 - v53,
+            a3,
+            (__int64)a4,
+            (_QWORD *)a9);
           goto LABEL_119;
         }
       }
@@ -502,16 +516,16 @@ LABEL_134:
     v31 = 0;
     goto LABEL_137;
   }
-  v13 = *(_QWORD **)(a4 + 152);
+  v13 = (DWORD64 *)a4->Rsp;
   if ( *(_QWORD *)a9 && ((unsigned __int64)v13 < **(_QWORD **)a9 || (unsigned __int64)v13 > **(_QWORD **)(a9 + 8) - 8LL) )
   {
     return 3221225512LL;
   }
   if ( a2 != *v13 )
   {
-    *(_QWORD *)(a4 + 248) = *v13;
-    *(_QWORD *)(a4 + 152) += 8LL;
-    RtlpVirtualPopShadowStack<_CONTEXT *>(a4);
+    a4->Rip = *v13;
+    a4->Rsp += 8LL;
+    RtlpVirtualPopShadowStack<_CONTEXT *>((__int64)a4);
     *a7 = (__int64)v13;
     if ( a5 )
     {

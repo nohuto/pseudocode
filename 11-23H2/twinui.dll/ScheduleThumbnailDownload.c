@@ -42,7 +42,7 @@ void __fastcall ScheduleThumbnailDownload(
   __int64 v21; // [rsp+78h] [rbp+27h] BYREF
   __int64 v22; // [rsp+80h] [rbp+2Fh] BYREF
   IUnknown *v23; // [rsp+88h] [rbp+37h] BYREF
-  int v24; // [rsp+B8h] [rbp+67h] BYREF
+  _FILETIME v24; // [rsp+B8h] [rbp+67h] BYREF
 
   v17 = 0LL;
   GetObjectParam = a1->lpVtbl->GetObjectParam;
@@ -82,7 +82,7 @@ void __fastcall ScheduleThumbnailDownload(
           if ( v12 >= 0 )
           {
             v15 = 0LL;
-            v24 = 1;
+            v24.dwLowDateTime = 1;
             v23 = v17;
             Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v15);
             v12 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(

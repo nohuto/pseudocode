@@ -52,7 +52,7 @@ __int64 PopWin32kActivatorWorker()
       {
         break;
       }
-      PopReleaseRwLock(PopWin32kPowerRequestStatus);
+      PopReleaseRwLock((UNICODE_STRING *)PopWin32kPowerRequestStatus);
       v8 = PopWin32kRequestQueueTypeStrings[v0];
       *(_QWORD *)&v11[2] = 0LL;
       *(_QWORD *)&v12[0] = v8;
@@ -95,7 +95,7 @@ __int64 PopWin32kActivatorWorker()
     v7 = (unsigned int)v3;
     if ( PopWin32kPowerRequestStatus[v3 + 23] )
     {
-      PopReleaseRwLock(PopWin32kPowerRequestStatus);
+      PopReleaseRwLock((UNICODE_STRING *)PopWin32kPowerRequestStatus);
       Pdcv2ActivationClientDeactivate((int *)PopWin32kPowerRequestStatus[v7 + 23]);
       PopWin32kPowerRequestStatus[v7 + 23] = 0LL;
       PopAcquireRwLockExclusive((unsigned __int64 *)PopWin32kPowerRequestStatus);
@@ -103,5 +103,5 @@ __int64 PopWin32kActivatorWorker()
     *((_BYTE *)&PopWin32kPowerRequestStatus[19] + v7) = 0;
   }
   PopOkayToQueueNextWorkItem((__int64)&unk_140F0EE18);
-  return PopReleaseRwLock(PopWin32kPowerRequestStatus);
+  return PopReleaseRwLock((UNICODE_STRING *)PopWin32kPowerRequestStatus);
 }

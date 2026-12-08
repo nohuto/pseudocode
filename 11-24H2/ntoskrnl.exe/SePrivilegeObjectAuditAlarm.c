@@ -8,7 +8,7 @@
 
 char __fastcall SePrivilegeObjectAuditAlarm(
         unsigned __int64 a1,
-        __int64 *a2,
+        struct _SECURITY_SUBJECT_CONTEXT *a2,
         unsigned int a3,
         unsigned int *a4,
         char a5,
@@ -18,7 +18,17 @@ char __fastcall SePrivilegeObjectAuditAlarm(
 
   if ( a6 )
   {
-    return SepAdtPrivilegeObjectAuditAlarm(&SeSubsystemName, 0LL, 0LL, a1, *a2, a2[2], a2[3], a3, a4, a5);
+    return SepAdtPrivilegeObjectAuditAlarm(
+             &SeSubsystemName,
+             0LL,
+             0LL,
+             a1,
+             (__int64)a2->ClientToken,
+             (__int64)a2->PrimaryToken,
+             (__int64)a2->ProcessAuditId,
+             a3,
+             a4,
+             a5);
   }
   return result;
 }

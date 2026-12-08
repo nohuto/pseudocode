@@ -41,7 +41,7 @@ __int64 __fastcall HDXA_QueryContextMenu(
   unsigned int v14; // esi
   int MenuPosFromID; // r14d
   __int64 v16; // r15
-  int v17; // edi
+  unsigned int v17; // edi
   struct _GUID *v18; // rax
   unsigned int v20; // r13d
   __int64 v21; // rcx

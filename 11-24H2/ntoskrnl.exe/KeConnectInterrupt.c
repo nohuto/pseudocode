@@ -47,7 +47,7 @@ __int64 __fastcall KeConnectInterrupt(__int64 *a1, unsigned __int8 a2, __int64 a
   v27 = 0;
   v25 = 0LL;
   v26 = 0LL;
-  IsInterruptTypeSecondary = KiIsInterruptTypeSecondary((_DWORD *)a3);
+  IsInterruptTypeSecondary = KiIsInterruptTypeSecondary((_KEVENT *)a3);
   v28 = IsInterruptTypeSecondary;
   KiSetSystemPriorityThread((ULONG_PTR)KeGetCurrentThread(), 31, v7);
   v8 = 0;

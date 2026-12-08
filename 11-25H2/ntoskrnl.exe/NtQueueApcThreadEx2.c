@@ -25,10 +25,10 @@ NTSTATUS NtQueueApcThreadEx2(
   KPROCESSOR_MODE PreviousMode; // bp
   char v12; // r14
   NTSTATUS result; // eax
-  PVOID v14; // rsi
+  struct _KTHREAD *v14; // rsi
   _KPROCESS *Process; // rcx
   char *Pool2; // rbx
-  __int64 (__fastcall *v17)(int, int, int, int, __int64); // r9
+  void *v17; // r9
   void *v18; // rbp
   int v19; // ebx
   __int16 v20; // ax
@@ -59,9 +59,9 @@ LABEL_4:
   {
     return result;
   }
-  v14 = Object;
+  v14 = (struct _KTHREAD *)Object;
   if ( (*((_DWORD *)Object + 29) & 0x400) != 0
-    || (v14 = Object, Process = KeGetCurrentThread()->ApcState.Process, Process[1].ReadyTime)
+    || (v14 = (struct _KTHREAD *)Object, Process = KeGetCurrentThread()->ApcState.Process, Process[1].ReadyTime)
     && ((v20 = WORD2(Process[3].PerProcessorCycleTimes), v20 == 332) || v20 == 452)
     && ((v21 = *((_QWORD *)Object + 68), !*(_QWORD *)(v21 + 784)) || *(_WORD *)(v21 + 1772) == 0x8664)
     && (unsigned __int64)-((__int64)ApcRoutine >> 2) <= 0xFFFFFFFF )
@@ -82,18 +82,10 @@ LABEL_4:
     v18 = ExFreePool;
     if ( !v12 )
     {
-      v17 = (__int64 (__fastcall *)(int, int, int, int, __int64))PspUserApcKernelRoutine;
+      v17 = PspUserApcKernelRoutine;
     }
 LABEL_11:
-    KeInitializeApc(
-      (__int64)Pool2,
-      (__int64)v14,
-      0,
-      (__int64)v17,
-      (__int64)v18,
-      (__int64)ApcRoutine,
-      v10,
-      (__int64)ApcArgument1);
+    KeInitializeApc((__int64)Pool2, v14, 0, (__int64)v17, (__int64)v18, (__int64)ApcRoutine, v10, (__int64)ApcArgument1);
     if ( (ApcFlags & 0x10000) != 0 )
     {
       Pool2[1] |= 1u;
@@ -116,12 +108,12 @@ LABEL_11:
     if ( _InterlockedCompareExchange((volatile signed __int32 *)v23, 1, 0) )
     {
       ObfDereferenceObject(v23);
-      v14 = Object;
+      v14 = (struct _KTHREAD *)Object;
       v19 = -1073741584;
       goto LABEL_15;
     }
-    v17 = (__int64 (__fastcall *)(int, int, int, int, __int64))PspUserApcReserveKernelRoutine;
-    v14 = Object;
+    v17 = PspUserApcReserveKernelRoutine;
+    v14 = (struct _KTHREAD *)Object;
     v18 = PspUserApcReserveRundownRoutine;
     Pool2 = (char *)v23 + 8;
     goto LABEL_11;

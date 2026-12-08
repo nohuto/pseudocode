@@ -10,12 +10,12 @@
  *     GetModifierBits
  */
 
-char __fastcall VKFromVSC(unsigned __int8 *a1, char a2)
+char __fastcall VKFromVSC(struct _UNICODE_STRING *a1, char a2)
 {
-  __int16 v3; // di
-  __int64 v5; // rcx
+  USHORT v3; // di
+  __int64 Length_low; // rcx
   __int16 ActiveHKL; // si
-  char v7; // cl
+  char Length; // cl
   __int64 v8; // rax
   __int64 v9; // rax
   __int16 v10; // ax
@@ -28,25 +28,25 @@ char __fastcall VKFromVSC(unsigned __int8 *a1, char a2)
   __int64 v17; // rdx
 
   v3 = 255;
-  *((_WORD *)a1 + 1) = 255;
+  a1->MaximumLength = 255;
   ActiveHKL = GetActiveHKL();
   if ( ((*(_DWORD *)gpsi & 4) != 0 || IsWinstaLessSession()) && (unsigned __int16)((ActiveHKL & 0x3FF) - 17) <= 1u )
   {
-    v7 = *a1;
-    if ( (unsigned __int8)(*a1 - 113) <= 1u )
+    Length = a1->Length;
+    if ( (unsigned __int8)(LOBYTE(a1->Length) - 113) <= 1u )
     {
-      LOBYTE(v5) = v7 | 0x80;
+      LOBYTE(Length_low) = Length | 0x80;
       a2 = -32;
     }
     else
     {
-      LOBYTE(v5) = v7 & 0x7F;
+      LOBYTE(Length_low) = Length & 0x7F;
     }
-    *a1 = v5;
+    LOBYTE(a1->Length) = Length_low;
   }
   else
   {
-    *a1 &= ~0x80u;
+    LOBYTE(a1->Length) &= ~0x80u;
   }
   if ( gptiForeground && (v8 = *((_QWORD *)gptiForeground + 56)) != 0 )
   {
@@ -54,15 +54,15 @@ char __fastcall VKFromVSC(unsigned __int8 *a1, char a2)
   }
   else
   {
-    v9 = *(_QWORD *)(SGDGetUserSessionState(v5) + 13840);
+    v9 = *(_QWORD *)(SGDGetUserSessionState(Length_low) + 13840);
   }
   if ( a2 )
   {
     if ( a2 == -32 )
     {
-      LOBYTE(v5) = *a1;
+      LOBYTE(Length_low) = a1->Length;
       v3 = 511;
-      if ( *a1 == 42 || (_BYTE)v5 == 54 )
+      if ( LOBYTE(a1->Length) == 42 || (_BYTE)Length_low == 54 )
       {
         goto LABEL_32;
       }
@@ -80,8 +80,8 @@ LABEL_16:
     }
     if ( v11 && *(_WORD *)(v11 + 2) )
     {
-      LOBYTE(v5) = *a1;
-      while ( *(_BYTE *)v11 != (_BYTE)v5 )
+      LOBYTE(Length_low) = a1->Length;
+      while ( *(_BYTE *)v11 != (_BYTE)Length_low )
       {
         v11 += 4LL;
         if ( !*(_WORD *)(v11 + 2) )
@@ -94,19 +94,19 @@ LABEL_16:
   }
   else
   {
-    v5 = *a1;
-    if ( (unsigned __int8)v5 >= *(_BYTE *)(v9 + 56) )
+    Length_low = LOBYTE(a1->Length);
+    if ( (unsigned __int8)Length_low >= *(_BYTE *)(v9 + 56) )
     {
       goto LABEL_16;
     }
-    v3 = *(_WORD *)(*(_QWORD *)(v9 + 48) + 2 * v5);
+    v3 = *(_WORD *)(*(_QWORD *)(v9 + 48) + 2 * Length_low);
     if ( !v3 )
     {
       goto LABEL_16;
     }
   }
 LABEL_30:
-  if ( *(_DWORD *)(SGDGetUserSessionState(v5) + 13772) )
+  if ( *(_DWORD *)(SGDGetUserSessionState(Length_low) + 13772) )
   {
     *(_DWORD *)(SGDGetUserSessionState(v12) + 13772) = 0;
 LABEL_32:
@@ -115,7 +115,7 @@ LABEL_32:
   }
   if ( v3 == 19 )
   {
-    *a1 = 69;
+    LOBYTE(a1->Length) = 69;
     *(_DWORD *)(SGDGetUserSessionState(v12) + 13772) = 1;
   }
   else if ( (v3 & 0x200) != 0 )
@@ -136,7 +136,7 @@ LABEL_32:
             if ( *(_BYTE *)v17 == (_BYTE)v3 )
             {
               v10 = *(_WORD *)(v17 + 2);
-              *((_WORD *)a1 + 1) = v10;
+              a1->MaximumLength = v10;
               return v10;
             }
             v17 += 4LL;
@@ -145,7 +145,7 @@ LABEL_32:
       }
     }
   }
-  *((_WORD *)a1 + 1) = v3;
+  a1->MaximumLength = v3;
   LOBYTE(v10) = v3;
   return v10;
 }

@@ -84,7 +84,7 @@ LABEL_6:
     {
       v20 = 0LL;
     }
-    EtwTraceScheduleThread((__int64)NewThread, (__int64)Prcb, v20);
+    EtwTraceScheduleThread((__int64)NewThread, Prcb, v20);
   }
   if ( (a1->___u6[0] & 4) != 0 )
   {

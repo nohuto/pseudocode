@@ -96,7 +96,7 @@ void __fastcall NtfsVerifyAndFixMftBitmap(_QWORD *a1, _QWORD *a2, __int64 a3)
   RtlInitializeBitMap(&BitMapHeader, BitMapBuffer, 8 * v25);
   BitMapBuffer = (PULONG)((char *)BitMapBuffer + ((v7 >> 3) & 0xFFF));
   v12 *= 8;
-  v13 = NtfsAddDeallocatedRecords(v20, *(_QWORD *)(v20 + 48), v12, 0, (__int64)&BitMapHeader);
+  v13 = NtfsAddDeallocatedRecords(v20, *(_QWORD *)(v20 + 48), v12, 0, &BitMapHeader);
   v15 = v13;
   v14 = v7 - v12;
   if ( !_bittest64((const signed __int64 *)BitMapHeader.Buffer, v14) )
@@ -116,7 +116,7 @@ void __fastcall NtfsVerifyAndFixMftBitmap(_QWORD *a1, _QWORD *a2, __int64 a3)
   }
   if ( v13 )
   {
-    NtfsFreeBitmapBuffer((__int64)a1, (__int64)&BitMapHeader);
+    NtfsFreeBitmapBuffer((__int64)a1, &BitMapHeader);
   }
   if ( Bcb )
   {

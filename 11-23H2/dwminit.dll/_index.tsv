@@ -35,7 +35,7 @@ __scrt_dllmain_uninitialize_c	0x1FB4	.text	__scrt_dllmain_uninitialize_c.c	d6e5c
 __scrt_dllmain_uninitialize_critical	0x1FEC	.text	__scrt_dllmain_uninitialize_critical.c	b80afc1b230935fc
 __scrt_initialize_crt	0x2008	.text	__scrt_initialize_crt.c	d7ebf319330f2f5e
 __scrt_initialize_onexit_tables	0x2058	.text	__scrt_initialize_onexit_tables.c	dc66284993231602
-__scrt_is_nonwritable_in_current_image	0x20EC	.text	__scrt_is_nonwritable_in_current_image.c	122bfe28afe7bfb1
+__scrt_is_nonwritable_in_current_image	0x20EC	.text	__scrt_is_nonwritable_in_current_image.c	a9847d2ebb7978ed
 __scrt_release_startup_lock	0x218C	.text	__scrt_release_startup_lock.c	90d914e77c33fe63
 __scrt_uninitialize_crt	0x21B8	.text	__scrt_uninitialize_crt.c	94ed32c764b2b4c2
 _onexit	0x21E8	.text	_onexit.c	38489ac20a451a2a

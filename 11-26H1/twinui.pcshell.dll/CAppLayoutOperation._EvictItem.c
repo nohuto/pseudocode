@@ -25,7 +25,7 @@ __int64 __fastcall CAppLayoutOperation::_EvictItem(__int64 a1, unsigned int a2, 
   __int64 v15; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   __int64 v18; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v19; // [rsp+68h] [rbp+20h] BYREF
+  struct IUnknown v19; // [rsp+68h] [rbp+20h] BYREF
 
   v3 = *(_QWORD *)(a1 + 40);
   v18 = 0LL;
@@ -47,14 +47,14 @@ LABEL_12:
   if ( (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v18 + 24LL))(v18) == 1 )
   {
     v11 = v18;
-    v19 = 0LL;
+    v19.lpVtbl = 0LL;
     v12 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v18 + 48LL);
     v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v19);
     v14 = v12(v11, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v13);
     v9 = v14;
     if ( v14 >= 0 )
     {
-      v14 = CAppLayoutOperation::_EvictView(a1, v19, a3);
+      v14 = CAppLayoutOperation::_EvictView(a1, (__int64)v19.lpVtbl, a3);
       v9 = v14;
       if ( v14 >= 0 )
       {
@@ -72,7 +72,7 @@ LABEL_12:
       (__int64)"pcshell\\twinui\\applayout\\lib\\applayoutoperation.cpp",
       (const char *)(unsigned int)v14);
 LABEL_7:
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v19);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v19);
     goto LABEL_13;
   }
   v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 40) + 256LL))(*(_QWORD *)(a1 + 40), a2);

@@ -193,7 +193,7 @@ LABEL_10:
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)&BugCheckParameter4);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&BugCheckParameter4);
             }
             while ( *(__int64 *)(v30 + 24) < 0 );
           }
@@ -220,7 +220,7 @@ LABEL_10:
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)&BugCheckParameter4);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&BugCheckParameter4);
             }
             while ( *(__int64 *)(v31 + 24) < 0 );
           }
@@ -255,7 +255,7 @@ LABEL_10:
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&BugCheckParameter4);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&BugCheckParameter4);
     }
     while ( *(__int64 *)(v17 + 24) < 0 );
   }
@@ -268,7 +268,7 @@ LABEL_10:
     LOBYTE(v34) = *(_BYTE *)(a1 + 40);
     MiUnlockWorkingSetShared(v35 + 1024, v34);
     KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&MiShortTime);
-    *(_BYTE *)(a1 + 40) = MiLockWorkingSetShared(v35 + 1024);
+    *(_BYTE *)(a1 + 40) = MiLockWorkingSetShared((_KPROCESS *)(v35 + 1024));
     goto LABEL_11;
   }
   if ( (int)MiDuplicateCloneLeaf(a1) < 0 )

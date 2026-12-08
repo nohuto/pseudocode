@@ -15,7 +15,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 {
   _QWORD *v2; // r8
   __int64 v3; // r9
-  _DWORD *v4; // r10
+  struct _GUID *v4; // r10
 
   if ( !InlineIsEqualGUID(a2, &GUID_30d5a829_7fa4_4026_83bb_d75bae4ea99e) )
   {

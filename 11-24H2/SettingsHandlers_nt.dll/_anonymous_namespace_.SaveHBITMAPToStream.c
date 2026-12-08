@@ -28,7 +28,7 @@ __int64 __fastcall anonymous_namespace_::SaveHBITMAPToStream(__int64 a1, LPSTREA
   __int64 v12; // rax
   int v13; // eax
   __int64 v14; // rdx
-  LPSTREAM v15; // rax
+  IStream *v15; // rax
   int v17[2]; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v18; // [rsp+38h] [rbp-C8h] BYREF
   __int64 *v19; // [rsp+40h] [rbp-C0h] BYREF

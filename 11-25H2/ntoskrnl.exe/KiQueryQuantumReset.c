@@ -17,25 +17,25 @@
  *     <none>
  */
 
-__int64 __fastcall KiQueryQuantumReset(__int64 a1)
+__int64 __fastcall KiQueryQuantumReset(PKTHREAD a1)
 {
-  unsigned int v1; // edx
-  int v2; // ecx
+  unsigned int SpareByte1; // edx
+  int BamQosLevel; // ecx
   int v3; // ecx
   int v4; // ecx
   int v5; // ecx
   int v6; // ecx
   int v8; // ecx
 
-  v1 = *(unsigned __int8 *)(a1 + 651);
+  SpareByte1 = a1->SchedulerApc.SpareByte1;
   if ( (KiVelocityFlags & 0x40000) != 0 && KiVariableQuantumEnabled )
   {
-    v2 = *(unsigned __int8 *)(a1 + 516);
-    if ( !v2 )
+    BamQosLevel = a1->BamQosLevel;
+    if ( !BamQosLevel )
     {
       return 36;
     }
-    v3 = v2 - 1;
+    v3 = BamQosLevel - 1;
     if ( !v3 )
     {
       return 18;
@@ -61,5 +61,5 @@ __int64 __fastcall KiQueryQuantumReset(__int64 a1)
       return 2;
     }
   }
-  return v1;
+  return SpareByte1;
 }

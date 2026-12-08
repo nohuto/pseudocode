@@ -52,7 +52,7 @@ void __fastcall winrt::impl::promise_base_std::experimental::coroutine_traits_wi
   else
   {
     v5 = winrt::impl::make_agile_delegate<winrt::Windows::Foundation::AsyncActionCompletedHandler>(&v9, (IUnknown **)a2);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 80), v5);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 80), (struct IUnknown *)v5);
     if ( v9 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);

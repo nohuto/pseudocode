@@ -74,7 +74,7 @@ void __fastcall IopDeleteFile(ULONG_PTR BugCheckParameter1)
     IrpMustSucceed->Tail.Overlay.Thread = KeGetCurrentThread();
     IrpMustSucceed->AssociatedIrp.MasterIrp = 0LL;
     IrpMustSucceed->Flags = 1028;
-    IopQueueThreadIrp((__int64)IrpMustSucceed);
+    IopQueueThreadIrp(IrpMustSucceed);
     v8 = *(_QWORD *)(BugCheckParameter1 + 16);
     if ( v8 )
     {
@@ -137,6 +137,6 @@ void __fastcall IopDeleteFile(ULONG_PTR BugCheckParameter1)
   }
   if ( *(_QWORD *)(BugCheckParameter1 + 208) )
   {
-    IopDeleteFileObjectExtension((_QWORD *)BugCheckParameter1);
+    IopDeleteFileObjectExtension((PFILE_OBJECT)BugCheckParameter1);
   }
 }

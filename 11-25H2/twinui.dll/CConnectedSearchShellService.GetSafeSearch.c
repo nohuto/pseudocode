@@ -28,7 +28,7 @@ __int64 __fastcall CConnectedSearchShellService::GetSafeSearch(
              v5,
              v4,
              (const WCHAR *)(&CConnectedSearchShellService::c_pszSafeSearchString)[v6],
-             a2);
+             (HSTRING_HEADER *)a2);
   }
   return result;
 }

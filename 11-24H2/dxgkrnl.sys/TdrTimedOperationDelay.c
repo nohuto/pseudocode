@@ -20,7 +20,7 @@ __int64 __fastcall TdrTimedOperationDelay(
   __int64 TimeIncrement; // rbx
   __int64 v12; // rax
   union _LARGE_INTEGER v13; // rbx
-  __int64 v15; // rcx
+  LONGLONG v15; // rcx
   LARGE_INTEGER v16; // rax
   union _LARGE_INTEGER v17; // [rsp+20h] [rbp-38h] BYREF
   LARGE_INTEGER Interval; // [rsp+60h] [rbp+8h] BYREF

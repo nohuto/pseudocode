@@ -36,20 +36,23 @@ __int64 __fastcall UnsetLayeredWindow(__int64 a1, __int64 a2)
   __int64 v15; // rcx
   __int64 v16; // rax
   int v17; // r14d
-  __int64 v18; // rdi
-  int v19; // ebx
-  void *v20; // rax
+  __int64 v18; // rcx
+  __int64 v19; // rdi
+  int v20; // ebx
+  __int64 v21; // rdx
+  void *v22; // rax
   __int64 StyleWindow; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  __int64 v24; // rcx
-  __int64 v26; // rdi
-  int v27; // ebx
-  void *v28; // rax
-  __int64 v29; // rax
-  __int64 v30; // r8
-  _BYTE v31[8]; // [rsp+60h] [rbp-18h] BYREF
-  __int64 v32; // [rsp+68h] [rbp-10h]
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int64 v26; // rcx
+  __int64 v28; // rcx
+  __int64 v29; // rdi
+  int v30; // ebx
+  void *v31; // rax
+  __int64 v32; // rax
+  __int64 v33; // r8
+  _BYTE v34[8]; // [rsp+60h] [rbp-18h] BYREF
+  __int64 v35; // [rsp+68h] [rbp-10h]
 
   v2 = a2;
   UserSessionState = W32GetUserSessionState(a1, a2);
@@ -69,20 +72,21 @@ __int64 __fastcall UnsetLayeredWindow(__int64 a1, __int64 a2)
     && (v17 = SetLayeredWindowAttributes((struct tagWND *)a1, 0, 0xFFu, 18), v17 >= 0) )
   {
     *(_DWORD *)(*(_QWORD *)(a1 + 40) + 232LL) |= 2u;
-    v26 = *(_QWORD *)a1;
-    v27 = *(_DWORD *)(*(_QWORD *)(a1 + 40) + 232LL);
-    v28 = (void *)ReferenceDwmApiPort();
-    DwmAsyncChildStyleChange(v28, v26, -268435456, v27);
+    v28 = *(_QWORD *)(a1 + 40);
+    v29 = *(_QWORD *)a1;
+    v30 = *(_DWORD *)(v28 + 232);
+    v31 = (void *)ReferenceDwmApiPort(v28, v9);
+    DwmAsyncChildStyleChange(v31, v29, -268435456, v30);
   }
   else
   {
     if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 31LL) & 0x10) != 0 )
     {
-      v29 = W32GetUserSessionState(v10, v9);
+      v32 = W32GetUserSessionState(v10, v9);
       UpdateSprite(
-        *(HDEV *)(*(_QWORD *)(v29 + 44480) + 48LL),
+        *(HDEV *)(*(_QWORD *)(v32 + 44480) + 48LL),
         (struct tagWND *)a1,
-        v30,
+        v33,
         0LL,
         0LL,
         0LL,
@@ -106,35 +110,36 @@ __int64 __fastcall UnsetLayeredWindow(__int64 a1, __int64 a2)
     v17 = GreDeleteSprite(*(Gre::Base **)(*(_QWORD *)(v16 + 44480) + 48LL), v12, 0LL, v13);
     SetOrClrWF(0, (struct tagWND *)a1, 0xA08u, 1);
     RemoveVisRgnTracker(a1, 1);
-    v18 = *(_QWORD *)a1;
-    v19 = *(_DWORD *)(*(_QWORD *)(a1 + 40) + 232LL);
-    v20 = (void *)ReferenceDwmApiPort();
-    DwmAsyncChildStyleChange(v20, v18, -268435456, v19);
+    v18 = *(_QWORD *)(a1 + 40);
+    v19 = *(_QWORD *)a1;
+    v20 = *(_DWORD *)(v18 + 232);
+    v22 = (void *)ReferenceDwmApiPort(v18, v21);
+    DwmAsyncChildStyleChange(v22, v19, -268435456, v20);
     StyleWindow = GetStyleWindow(a1, 2848);
     if ( StyleWindow && StyleWindow != a1 )
     {
-      RedirectDCEs(a1, v22);
+      RedirectDCEs(a1, v24);
     }
     if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 31LL) & 0x10) != 0 )
     {
-      v32 = 0LL;
-      v31[0] = 0;
-      AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v31);
+      v35 = 0LL;
+      v34[0] = 0;
+      AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v34);
       zzzLockDisplayAreaAndInvalidateDCCache((struct tagWND *)a1, 17LL, 0LL);
-      if ( v31[0] )
+      if ( v34[0] )
       {
-        --*(_DWORD *)(v32 + 28);
+        --*(_DWORD *)(v35 + 28);
       }
     }
   }
-  v24 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v23, v22) + 44480) + 48LL);
+  v26 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v25, v24) + 44480) + 48LL);
   if ( v5 )
   {
-    GreUnlockVisRgnWithDmcLockAcquiredEx(v24);
+    GreUnlockVisRgnWithDmcLockAcquiredEx(v26);
   }
   else
   {
-    GreUnlockVisRgn(v24);
+    GreUnlockVisRgn(v26);
   }
   return (unsigned int)v17;
 }

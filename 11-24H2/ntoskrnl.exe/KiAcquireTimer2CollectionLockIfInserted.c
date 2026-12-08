@@ -17,11 +17,11 @@ char __fastcall KiAcquireTimer2CollectionLockIfInserted(__int64 a1)
   v1 = 0;
   if ( (*(_BYTE *)(a1 + 1) & 1) != 0 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       if ( _interlockedbittestandset64((volatile signed __int32 *)&KiTimer2CollectionLock, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&KiTimer2CollectionLock);
+        KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&KiTimer2CollectionLock);
       }
     }
     else

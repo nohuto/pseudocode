@@ -17,7 +17,7 @@ void __fastcall lambda_e01a74845eb5856ba032dc9cd6fa71ed_::operator()(__int64 a1,
   if ( !*(_DWORD *)(a2 + 1056) )
   {
     RIMLockExclusive((PULONG_PTR)(a2 + 104));
-    if ( !*(_BYTE *)(a2 + 81) && !*(_BYTE *)(a2 + 80) )
+    if ( !*(_WORD *)(a2 + 80) )
     {
       for ( i = 0; i <= 2; ++i )
       {

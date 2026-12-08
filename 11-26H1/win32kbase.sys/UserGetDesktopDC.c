@@ -22,33 +22,32 @@ __int64 __fastcall UserGetDesktopDC(unsigned int a1, int a2, int a3)
   struct tagTHREADINFO *v6; // rbp
   __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  HDEV v10; // r15
-  _QWORD *v11; // rcx
-  __int64 v12; // rcx
+  HDEV v9; // r15
+  _QWORD *v10; // rcx
+  __int64 v11; // rcx
   _KTHREAD *CurrentThread; // rdi
-  __int64 v14; // rcx
-  _KPROCESS *v15; // rbx
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
+  __int64 v13; // rcx
+  _KPROCESS *v14; // rbx
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // r8
   __int64 DisplayDC; // rax
   bool HasUILimit; // al
-  _QWORD *v21; // rcx
-  __int64 v22; // rcx
-  __int64 v23; // rbx
-  char v25; // [rsp+78h] [rbp+20h] BYREF
+  _QWORD *v20; // rcx
+  __int64 v21; // rcx
+  __int64 v22; // rbx
+  char v24; // [rsp+78h] [rbp+20h] BYREF
 
-  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v25);
+  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v24);
   v6 = PtiCurrent();
-  v10 = *(HDEV *)(*(_QWORD *)(W32GetUserSessionState(v8, v7, v9) + 58104) + 40LL);
+  v9 = *(HDEV *)(*(_QWORD *)(W32GetUserSessionState(v8, v7) + 58104) + 40LL);
   if ( (unsigned int)Feature_LearningModeExpansion__private_IsEnabledDeviceUsageNoInline() )
   {
     if ( a3 && a1 != 2 && !tagPROCESSINFO::CanPerformUIOperation(*((_QWORD *)v6 + 57), 1u) )
     {
-      v11 = *(_QWORD **)(*(_QWORD *)(*((_QWORD *)v6 + 61) + 8LL) + 24LL);
-      v12 = v11 ? *v11 : 0LL;
-      if ( !ValidateHwndEx(v12, 1LL, 0LL) )
+      v10 = *(_QWORD **)(*(_QWORD *)(*((_QWORD *)v6 + 61) + 8LL) + 24LL);
+      v11 = v10 ? *v10 : 0LL;
+      if ( !ValidateHwndEx(v11, 1LL, 0LL) )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2228);
       }
@@ -59,9 +58,9 @@ __int64 __fastcall UserGetDesktopDC(unsigned int a1, int a2, int a3)
     HasUILimit = tagPROCESSINFO::HasUILimit(*((tagPROCESSINFO **)v6 + 57), 1);
     if ( a3 && a1 != 2 && HasUILimit )
     {
-      v21 = *(_QWORD **)(*(_QWORD *)(*((_QWORD *)v6 + 61) + 8LL) + 24LL);
-      v22 = v21 ? *v21 : 0LL;
-      if ( !ValidateHwndEx(v22, 1LL, 0LL) )
+      v20 = *(_QWORD **)(*(_QWORD *)(*((_QWORD *)v6 + 61) + 8LL) + 24LL);
+      v21 = v20 ? *v20 : 0LL;
+      if ( !ValidateHwndEx(v21, 1LL, 0LL) )
       {
         goto LABEL_22;
       }
@@ -70,25 +69,25 @@ __int64 __fastcall UserGetDesktopDC(unsigned int a1, int a2, int a3)
   CurrentThread = KeGetCurrentThread();
   if ( a1
     || PsIsSystemThread(CurrentThread)
-    || (v15 = *(_KPROCESS **)(W32GetUserGdiSessionState(v14) + 40), PsGetThreadProcess(CurrentThread) == v15) )
+    || (v14 = *(_KPROCESS **)(W32GetUserGdiSessionState(v13) + 40), PsGetThreadProcess(CurrentThread) == v14) )
   {
-    DisplayDC = GreCreateDisplayDC(v10, a1, a2 != 0);
+    DisplayDC = GreCreateDisplayDC(v9, a1, a2 != 0);
     goto LABEL_24;
   }
-  v17 = *((_QWORD *)PtiCurrent() + 61);
-  if ( !v17 )
+  v16 = *((_QWORD *)PtiCurrent() + 61);
+  if ( !v16 )
   {
 LABEL_22:
-    v23 = 0LL;
+    v22 = 0LL;
     goto LABEL_25;
   }
-  DisplayDC = GetDCEx(*(struct tagWND **)(*(_QWORD *)(v17 + 8) + 24LL), 0LL, 0x80800003);
+  DisplayDC = GetDCEx(*(struct tagWND **)(*(_QWORD *)(v16 + 8) + 24LL), 0LL, 0x80800003);
 LABEL_24:
-  v23 = DisplayDC;
+  v22 = DisplayDC;
 LABEL_25:
-  if ( !v25 )
+  if ( !v24 )
   {
-    UserSessionSwitchLeaveCritWithNonPaged(v17, v16, v18);
+    UserSessionSwitchLeaveCritWithNonPaged(v16, v15, v17);
   }
-  return v23;
+  return v22;
 }

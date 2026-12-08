@@ -12,7 +12,7 @@ void __fastcall CCommandModuleSite::~CCommandModuleSite(CCommandModuleSite *this
   *(_QWORD *)this = &CCommandModuleSite::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 2) = &CCommandModuleSite::`vftable'{for `IServiceProvider'};
   *((_QWORD *)this + 3) = &CCommandModuleSite::`vftable'{for `IOleWindow'};
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

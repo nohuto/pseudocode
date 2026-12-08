@@ -206,111 +206,112 @@ NTSTATUS __stdcall NtPowerInformation(
   NTSTATUS WakeSource; // eax
   int v79; // ecx
   __int64 v80; // rax
-  unsigned int v81; // r13d
-  int v82; // ebx
-  char v83; // al
-  __int64 v84; // rbx
+  __int64 v81; // r9
+  unsigned int v82; // r13d
+  int v83; // ebx
+  char v84; // al
+  __int64 v85; // rbx
   NTSTATUS inserted; // eax
-  int v86; // esi
   int v87; // esi
   int v88; // esi
   int v89; // esi
-  __int64 *v90; // rdx
-  int v91; // eax
-  USHORT v92; // bx
-  __int64 v93; // rdx
+  int v90; // esi
+  __int64 *v91; // rdx
+  int v92; // eax
+  USHORT v93; // bx
+  __int64 v94; // rdx
   int WakeTimerList; // eax
-  int v95; // esi
   int v96; // esi
   int v97; // esi
   int v98; // esi
   int v99; // esi
-  int v100; // ecx
-  int v101; // esi
+  int v100; // esi
+  int v101; // ecx
   int v102; // esi
   int v103; // esi
   int v104; // esi
-  unsigned int v105; // eax
-  unsigned int v106; // ebx
-  __int64 v107; // rbx
-  int v108; // esi
+  int v105; // esi
+  unsigned int v106; // eax
+  unsigned int v107; // ebx
+  __int64 v108; // rbx
   int v109; // esi
   int v110; // esi
   int v111; // esi
-  unsigned int v112; // ecx
-  char *v113; // rax
-  unsigned int v114; // eax
+  int v112; // esi
+  unsigned int v113; // ecx
+  char *v114; // rax
+  unsigned int v115; // eax
   int UserModeRequest; // eax
-  int v116; // esi
   int v117; // esi
   int v118; // esi
-  char v119; // r13
-  __int64 v120; // rdx
-  __int64 v121; // rcx
+  int v119; // esi
+  char v120; // r13
+  __int64 v121; // rdx
+  __int64 v122; // rcx
   int SessionId; // eax
-  char v123; // si
-  int v124; // esi
+  char v124; // si
   int v125; // esi
   int v126; // esi
   int v127; // esi
-  unsigned int v128; // edx
-  _DWORD *v129; // rcx
-  int v130; // ebx
-  int v131; // ecx
-  int v132; // esi
+  int v128; // esi
+  unsigned int v129; // edx
+  _DWORD *v130; // rcx
+  int v131; // ebx
+  int v132; // ecx
   int v133; // esi
   int v134; // esi
   int v135; // esi
+  int v136; // esi
   ULONG Length; // [rsp+50h] [rbp-718h]
   unsigned int Length_4; // [rsp+54h] [rbp-714h] BYREF
   KPROCESSOR_MODE PreviousMode; // [rsp+58h] [rbp-710h]
-  _BYTE v139[3]; // [rsp+59h] [rbp-70Fh] BYREF
-  int v140; // [rsp+5Ch] [rbp-70Ch]
+  _BYTE v140[3]; // [rsp+59h] [rbp-70Fh] BYREF
+  int v141; // [rsp+5Ch] [rbp-70Ch]
   PVOID Src; // [rsp+60h] [rbp-708h] BYREF
-  char v142; // [rsp+68h] [rbp-700h]
-  char v143[7]; // [rsp+69h] [rbp-6FFh] BYREF
-  PVOID v144; // [rsp+70h] [rbp-6F8h]
-  int *v145; // [rsp+78h] [rbp-6F0h] BYREF
-  POWER_INFORMATION_LEVEL v147; // [rsp+84h] [rbp-6E4h]
-  __int64 v148; // [rsp+88h] [rbp-6E0h] BYREF
-  unsigned int *v149; // [rsp+90h] [rbp-6D8h] BYREF
+  char v143; // [rsp+68h] [rbp-700h]
+  char v144[7]; // [rsp+69h] [rbp-6FFh] BYREF
+  PVOID v145; // [rsp+70h] [rbp-6F8h]
+  int *v146; // [rsp+78h] [rbp-6F0h] BYREF
+  POWER_INFORMATION_LEVEL v148; // [rsp+84h] [rbp-6E4h]
+  __int64 v149; // [rsp+88h] [rbp-6E0h] BYREF
+  unsigned int *v150; // [rsp+90h] [rbp-6D8h] BYREF
   PVOID P[2]; // [rsp+98h] [rbp-6D0h] BYREF
-  __int64 v151; // [rsp+A8h] [rbp-6C0h] BYREF
-  __int64 v152; // [rsp+B0h] [rbp-6B8h]
-  __int64 v153; // [rsp+B8h] [rbp-6B0h]
-  int v154; // [rsp+C0h] [rbp-6A8h]
-  __int64 v155; // [rsp+C4h] [rbp-6A4h]
-  int v156; // [rsp+CCh] [rbp-69Ch]
-  LUID v157; // [rsp+D0h] [rbp-698h]
-  __int128 v158; // [rsp+E0h] [rbp-688h] BYREF
-  __int64 v159; // [rsp+F0h] [rbp-678h] BYREF
-  BOOL v160; // [rsp+F8h] [rbp-670h]
-  int v161; // [rsp+FCh] [rbp-66Ch]
-  __int64 v162; // [rsp+100h] [rbp-668h]
-  int v163; // [rsp+108h] [rbp-660h]
-  int v164; // [rsp+10Ch] [rbp-65Ch]
-  char v165; // [rsp+110h] [rbp-658h]
-  char v166; // [rsp+111h] [rbp-657h]
-  int v167; // [rsp+114h] [rbp-654h]
+  __int64 v152; // [rsp+A8h] [rbp-6C0h] BYREF
+  __int64 v153; // [rsp+B0h] [rbp-6B8h]
+  __int64 v154; // [rsp+B8h] [rbp-6B0h]
+  int v155; // [rsp+C0h] [rbp-6A8h]
+  __int64 v156; // [rsp+C4h] [rbp-6A4h]
+  int v157; // [rsp+CCh] [rbp-69Ch]
+  LUID v158; // [rsp+D0h] [rbp-698h]
+  __int128 v159; // [rsp+E0h] [rbp-688h] BYREF
+  __int64 v160; // [rsp+F0h] [rbp-678h] BYREF
+  BOOL v161; // [rsp+F8h] [rbp-670h]
+  int v162; // [rsp+FCh] [rbp-66Ch]
+  __int64 v163; // [rsp+100h] [rbp-668h]
+  int v164; // [rsp+108h] [rbp-660h]
+  int v165; // [rsp+10Ch] [rbp-65Ch]
+  char v166; // [rsp+110h] [rbp-658h]
+  char v167; // [rsp+111h] [rbp-657h]
+  int v168; // [rsp+114h] [rbp-654h]
   char IsEnabled; // [rsp+118h] [rbp-650h]
-  bool v169; // [rsp+119h] [rbp-64Fh]
+  bool v170; // [rsp+119h] [rbp-64Fh]
   wchar_t psz[32]; // [rsp+6E0h] [rbp-88h] BYREF
 
-  v147 = InformationLevel;
-  v143[0] = 0;
-  memset_0(&v158, 0, 0x600uLL);
-  LODWORD(v149) = 0;
-  v148 = 0LL;
+  v148 = InformationLevel;
+  v144[0] = 0;
+  memset_0(&v159, 0, 0x600uLL);
+  LODWORD(v150) = 0;
+  v149 = 0LL;
   Src = 0LL;
   Length_4 = 0;
   Pool2 = 0LL;
-  v144 = 0LL;
+  v145 = 0LL;
   P[0] = 0LL;
   LOBYTE(v11) = 0;
-  v142 = 0;
-  v139[0] = 0;
-  LODWORD(v145) = 0;
-  v140 = 0;
+  v143 = 0;
+  v140[0] = 0;
+  LODWORD(v146) = 0;
+  v141 = 0;
   if ( (unsigned int)InformationLevel > SystemPowerSourceState )
   {
     goto LABEL_284;
@@ -324,44 +325,44 @@ NTSTATUS __stdcall NtPowerInformation(
   v15 = (_WNF_STATE_NAME *)((unsigned __int64)OutputBuffer & -(__int64)(Length != 0));
   if ( v12 )
   {
-    v16 = v147;
-    if ( (unsigned int)v147 <= ProcessorCap && (v11 = 0x7C30200C0LL, _bittest64(&v11, v147))
-      || (v17 = (unsigned int)(v147 - 39), (unsigned int)v17 <= 0x3A)
+    v16 = v148;
+    if ( (unsigned int)v148 <= ProcessorCap && (v11 = 0x7C30200C0LL, _bittest64(&v11, v148))
+      || (v17 = (unsigned int)(v148 - 39), (unsigned int)v17 <= 0x3A)
       && (v11 = 0x4104F0071C2E50FLL, _bittest64(&v11, v17)) )
     {
       IsAppContainerOrIdentifyLevelContext = STATUS_ACCESS_DENIED;
       InputBuffer = v14;
-      Pool2 = (int *)v144;
+      Pool2 = (int *)v145;
       goto LABEL_285;
     }
-    v19 = (unsigned int)(v147 - 37);
+    v19 = (unsigned int)(v148 - 37);
     if ( (unsigned int)v19 <= 0x3A && (v11 = 0x608801808940903LL, _bittest64(&v11, v19))
-      || (unsigned int)(v147 - 2) <= 1 )
+      || (unsigned int)(v148 - 2) <= 1 )
     {
-      IsAppContainerOrIdentifyLevelContext = SeIsAppContainerOrIdentifyLevelContext(0LL, v143);
-      v140 = IsAppContainerOrIdentifyLevelContext;
+      IsAppContainerOrIdentifyLevelContext = SeIsAppContainerOrIdentifyLevelContext(0LL, v144);
+      v141 = IsAppContainerOrIdentifyLevelContext;
       if ( IsAppContainerOrIdentifyLevelContext < 0 )
       {
         InputBuffer = v14;
-        Pool2 = (int *)v144;
+        Pool2 = (int *)v145;
         goto LABEL_285;
       }
-      if ( v143[0] )
+      if ( v144[0] )
       {
         if ( v16 != 73 && v16 != 88 )
         {
           IsAppContainerOrIdentifyLevelContext = STATUS_ACCESS_DENIED;
-          v140 = -1073741790;
+          v141 = -1073741790;
           InputBuffer = v14;
-          Pool2 = (int *)v144;
+          Pool2 = (int *)v145;
           goto LABEL_285;
         }
         if ( !PopCapabilityCheck(L"ID_CAP_SCREENOFF") )
         {
           IsAppContainerOrIdentifyLevelContext = STATUS_ACCESS_DENIED;
-          v140 = -1073741790;
+          v141 = -1073741790;
           InputBuffer = v14;
-          Pool2 = (int *)v144;
+          Pool2 = (int *)v145;
           goto LABEL_285;
         }
       }
@@ -369,16 +370,16 @@ NTSTATUS __stdcall NtPowerInformation(
     }
     else
     {
-      IsAppContainerOrIdentifyLevelContext = v140;
+      IsAppContainerOrIdentifyLevelContext = v141;
     }
     if ( (unsigned int)(v16 - 92) <= 1 )
     {
       IsAppContainerOrIdentifyLevelContext = ExCheckFullProcessInformationAccess(v12);
-      v140 = IsAppContainerOrIdentifyLevelContext;
+      v141 = IsAppContainerOrIdentifyLevelContext;
       if ( IsAppContainerOrIdentifyLevelContext < 0 )
       {
         InputBuffer = v14;
-        Pool2 = (int *)v144;
+        Pool2 = (int *)v145;
         goto LABEL_285;
       }
     }
@@ -391,9 +392,9 @@ NTSTATUS __stdcall NtPowerInformation(
         if ( !PspIsContextAdmin() )
         {
           IsAppContainerOrIdentifyLevelContext = STATUS_ACCESS_DENIED;
-          v140 = -1073741790;
+          v141 = -1073741790;
           InputBuffer = v14;
-          Pool2 = (int *)v144;
+          Pool2 = (int *)v145;
           goto LABEL_285;
         }
       }
@@ -401,9 +402,9 @@ NTSTATUS __stdcall NtPowerInformation(
     if ( v16 == 71 && !PopIsRunningAsLocalSystem() )
     {
       IsAppContainerOrIdentifyLevelContext = STATUS_ACCESS_DENIED;
-      v140 = -1073741790;
+      v141 = -1073741790;
       InputBuffer = v14;
-      Pool2 = (int *)v144;
+      Pool2 = (int *)v145;
       goto LABEL_285;
     }
     if ( v14 )
@@ -414,9 +415,9 @@ NTSTATUS __stdcall NtPowerInformation(
         if ( PsIsCurrentThreadInServerSilo() )
         {
           IsAppContainerOrIdentifyLevelContext = STATUS_NOT_SUPPORTED;
-          v140 = -1073741637;
+          v141 = -1073741637;
           InputBuffer = v14;
-          Pool2 = (int *)v144;
+          Pool2 = (int *)v145;
           goto LABEL_285;
         }
       }
@@ -427,9 +428,9 @@ NTSTATUS __stdcall NtPowerInformation(
         if ( !PspIsContextAdmin() )
         {
           IsAppContainerOrIdentifyLevelContext = STATUS_ACCESS_DENIED;
-          v140 = -1073741790;
+          v141 = -1073741790;
           InputBuffer = v14;
-          Pool2 = (int *)v144;
+          Pool2 = (int *)v145;
           goto LABEL_285;
         }
       }
@@ -445,13 +446,13 @@ NTSTATUS __stdcall NtPowerInformation(
             {
               v28 = SeCreatePagefilePrivilege;
             }
-            v157 = v28;
+            v158 = v28;
             if ( !SeSinglePrivilegeCheck(v28, PreviousMode) )
             {
               IsAppContainerOrIdentifyLevelContext = STATUS_PRIVILEGE_NOT_HELD;
-              v140 = -1073741727;
+              v141 = -1073741727;
               InputBuffer = v14;
-              Pool2 = (int *)v144;
+              Pool2 = (int *)v145;
               goto LABEL_285;
             }
           }
@@ -462,17 +463,17 @@ NTSTATUS __stdcall NtPowerInformation(
         v29 = (unsigned __int64)v14 + v13;
         if ( v29 > 0x7FFFFFFF0000LL || v29 < (unsigned __int64)v14 )
         {
-          IsAppContainerOrIdentifyLevelContext = v140;
+          IsAppContainerOrIdentifyLevelContext = v141;
         }
       }
       if ( v13 > 0x40 )
       {
         Pool2 = (int *)ExAllocatePool2(POOL_FLAG_PAGED, v13, ' meM');
-        v144 = Pool2;
+        v145 = Pool2;
         if ( !Pool2 )
         {
           IsAppContainerOrIdentifyLevelContext = STATUS_INSUFFICIENT_RESOURCES;
-          v140 = -1073741670;
+          v141 = -1073741670;
           InputBuffer = v14;
           goto LABEL_285;
         }
@@ -480,26 +481,26 @@ NTSTATUS __stdcall NtPowerInformation(
       else
       {
         Pool2 = (int *)psz;
-        v144 = psz;
+        v145 = psz;
       }
       memmove(Pool2, v14, v13);
     }
     else
     {
-      Pool2 = (int *)v144;
+      Pool2 = (int *)v145;
     }
     if ( v15 )
     {
       ProbeForWrite(v15, Length, 1u);
     }
-    LOBYTE(v11) = v142;
+    LOBYTE(v11) = v143;
   }
   else
   {
     Pool2 = (int *)((unsigned __int64)InputBuffer & -(__int64)(v13 != 0));
-    v144 = Pool2;
-    IsAppContainerOrIdentifyLevelContext = v140;
-    v16 = v147;
+    v145 = Pool2;
+    IsAppContainerOrIdentifyLevelContext = v141;
+    v16 = v148;
   }
   if ( (unsigned int)v16 > 0x1F || (v30 = -234812256, !_bittest(&v30, v16)) )
   {
@@ -508,7 +509,7 @@ NTSTATUS __stdcall NtPowerInformation(
     {
       PopAcquirePolicyLock();
       LOBYTE(v11) = 1;
-      v142 = 1;
+      v143 = 1;
     }
   }
   if ( v16 > 50 )
@@ -527,15 +528,15 @@ NTSTATUS __stdcall NtPowerInformation(
           {
             goto LABEL_283;
           }
-          v130 = *Pool2;
-          if ( (unsigned int)(*Pool2 - 100) <= 0xF9B || v130 >= 4107 )
+          v131 = *Pool2;
+          if ( (unsigned int)(*Pool2 - 100) <= 0xF9B || v131 >= 4107 )
           {
             goto LABEL_283;
           }
-          if ( (unsigned int)(v130 - 4096) > 0xA )
+          if ( (unsigned int)(v131 - 4096) > 0xA )
           {
             WakeSource = PopPowerInformationInternal(
-                           (unsigned int)v130,
+                           (unsigned int)v131,
                            (unsigned int)Pool2[1],
                            (__int64)Pool2,
                            v13,
@@ -543,7 +544,7 @@ NTSTATUS __stdcall NtPowerInformation(
                            Length,
                            &Src,
                            &Length_4,
-                           v139);
+                           v140);
           }
           else
           {
@@ -554,36 +555,36 @@ NTSTATUS __stdcall NtPowerInformation(
               goto LABEL_106;
             }
             WakeSource = TtmDispatchApi(
-                           v130,
+                           v131,
                            (__int64)Pool2,
                            v13,
                            (__int64)v15,
                            Length,
                            (HANDLE **)&Src,
                            &Length_4,
-                           v139);
+                           v140);
           }
           goto LABEL_268;
         }
         if ( v16 > 81 )
         {
-          v124 = v16 - 82;
-          if ( !v124 )
+          v125 = v16 - 82;
+          if ( !v125 )
           {
             goto LABEL_502;
           }
-          v125 = v124 - 1;
-          if ( !v125 )
+          v126 = v125 - 1;
+          if ( !v126 )
           {
             if ( !Pool2 && v15 )
             {
-              PopCurrentPowerStatePrecise(&v158, 0LL);
+              PopCurrentPowerStatePrecise(&v159, 0LL);
               goto LABEL_85;
             }
             goto LABEL_283;
           }
-          v126 = v125 - 1;
-          if ( !v126 )
+          v127 = v126 - 1;
+          if ( !v127 )
           {
             if ( !Pool2 || v15 )
             {
@@ -596,10 +597,10 @@ NTSTATUS __stdcall NtPowerInformation(
             v64 = PopThermalProcessUsermodeEvent((__int64)Pool2);
             goto LABEL_623;
           }
-          v127 = v126 - 1;
-          if ( v127 )
+          v128 = v127 - 1;
+          if ( v128 )
           {
-            if ( v127 == 1 && Pool2 && v15 )
+            if ( v128 == 1 && Pool2 && v15 )
             {
               IsAppContainerOrIdentifyLevelContext = RtlStringCbLengthW((STRSAFE_PCNZWCH)Pool2, v13, 0LL);
               InputBuffer = v14;
@@ -607,26 +608,26 @@ NTSTATUS __stdcall NtPowerInformation(
               {
                 goto LABEL_285;
               }
-              IsAppContainerOrIdentifyLevelContext = PopBatteryDeviceState(Pool2, (__int64)&v158);
+              IsAppContainerOrIdentifyLevelContext = PopBatteryDeviceState(Pool2, (__int64)&v159);
               if ( IsAppContainerOrIdentifyLevelContext < 0 )
               {
                 goto LABEL_285;
               }
-              Src = &v158;
+              Src = &v159;
               Length_4 = 52;
               goto LABEL_625;
             }
             goto LABEL_283;
           }
-          v128 = Pool2[2];
-          v129 = *(_DWORD **)Pool2;
+          v129 = Pool2[2];
+          v130 = *(_DWORD **)Pool2;
           if ( *((_BYTE *)Pool2 + 12) )
           {
-            inserted = PopPowerRequestReferenceAcquire(v129, v128);
+            inserted = PopPowerRequestReferenceAcquire(v130, v129);
           }
           else
           {
-            inserted = PopPowerRequestReferenceRelease(v129, v128);
+            inserted = PopPowerRequestReferenceRelease(v130, v129);
           }
           goto LABEL_331;
         }
@@ -634,45 +635,45 @@ NTSTATUS __stdcall NtPowerInformation(
         {
           goto LABEL_502;
         }
-        v116 = v16 - 76;
-        if ( !v116 )
+        v117 = v16 - 76;
+        if ( !v117 )
         {
           if ( Pool2 || !v15 )
           {
             goto LABEL_283;
           }
-          LODWORD(v158) = qword_140F0CBB0;
-          *((_QWORD *)&v158 + 1) = qword_140F0CD60;
-          v159 = qword_140F0CD68;
+          LODWORD(v159) = qword_140F0CBB0;
+          *((_QWORD *)&v159 + 1) = qword_140F0CD60;
+          v160 = qword_140F0CD68;
           if ( !PopSleepStats )
           {
             IsAppContainerOrIdentifyLevelContext = STATUS_UNSUCCESSFUL;
             goto LABEL_106;
           }
-          v54 = &v158;
+          v54 = &v159;
           goto LABEL_157;
         }
-        v117 = v116 - 1;
-        if ( !v117 )
+        v118 = v117 - 1;
+        if ( !v118 )
         {
           if ( !Pool2 && !v15 )
           {
-            v119 = PopErrataReportingIncorrectLidState;
+            v120 = PopErrataReportingIncorrectLidState;
             if ( !TtmIsEnabled() )
             {
-              v123 = 0;
+              v124 = 0;
               if ( !PopLidOpened )
               {
-                v121 = 1LL;
-                v123 = PopConsoleExternalDisplayConnected == 0;
+                v122 = 1LL;
+                v124 = PopConsoleExternalDisplayConnected == 0;
               }
-              if ( !v123 )
+              if ( !v124 )
               {
                 PopEventCalloutDispatch(10, 6LL);
               }
-              if ( !v119 )
+              if ( !v120 )
               {
-                PopDiagTraceDisplayBurstWin32kCallout(v121, v120, v123);
+                PopDiagTraceDisplayBurstWin32kCallout(v122, v121, v124);
               }
               goto LABEL_625;
             }
@@ -689,8 +690,8 @@ NTSTATUS __stdcall NtPowerInformation(
           }
           goto LABEL_283;
         }
-        v118 = v117 - 1;
-        if ( !v118 )
+        v119 = v118 - 1;
+        if ( !v119 )
         {
           if ( PreviousMode != 1 )
           {
@@ -712,13 +713,13 @@ NTSTATUS __stdcall NtPowerInformation(
           inserted = PpmSetExitLatencySamplingPercentage((unsigned int *)Pool2, v11, v9);
           goto LABEL_331;
         }
-        v89 = v118 - 1;
-        if ( !v89 )
+        v90 = v119 - 1;
+        if ( !v90 )
         {
           goto LABEL_502;
         }
 LABEL_501:
-        if ( v89 != 1 )
+        if ( v90 != 1 )
         {
           goto LABEL_283;
         }
@@ -726,8 +727,8 @@ LABEL_501:
       }
       if ( v16 > 93 )
       {
-        v132 = v16 - 94;
-        if ( !v132 )
+        v133 = v16 - 94;
+        if ( !v133 )
         {
           if ( !Pool2 || v15 || Length )
           {
@@ -740,8 +741,8 @@ LABEL_501:
           v64 = PopBlackBoxUpdate((__int64)Pool2, PreviousMode);
           goto LABEL_623;
         }
-        v133 = v132 - 1;
-        if ( !v133 )
+        v134 = v133 - 1;
+        if ( !v134 )
         {
           if ( Pool2 && v13 == 1 && !v15 )
           {
@@ -750,8 +751,8 @@ LABEL_501:
           }
           goto LABEL_283;
         }
-        v134 = v133 - 1;
-        if ( !v134 )
+        v135 = v134 - 1;
+        if ( !v135 )
         {
           if ( !Pool2 || v15 )
           {
@@ -764,13 +765,13 @@ LABEL_501:
           v64 = PopSendSuspendResumeNotifications(*(_BYTE *)Pool2);
           goto LABEL_623;
         }
-        v135 = v134 - 1;
-        if ( v135 )
+        v136 = v135 - 1;
+        if ( v136 )
         {
-          if ( v135 == 1 && !Pool2 && v15 )
+          if ( v136 == 1 && !Pool2 && v15 )
           {
-            PopCurrentSystemPowerSourceState((__int64)&v158);
-            Src = &v158;
+            PopCurrentSystemPowerSourceState((__int64)&v159);
+            Src = &v159;
             Length_4 = 68;
             goto LABEL_625;
           }
@@ -780,16 +781,16 @@ LABEL_501:
         {
           if ( v13 >= 0x20 )
           {
-            v81 = Length;
+            v82 = Length;
             if ( Length >= 0x10 )
             {
-              IsAppContainerOrIdentifyLevelContext = PopBlackBoxDirectAccess((__int64)Pool2, &v158);
+              IsAppContainerOrIdentifyLevelContext = PopBlackBoxDirectAccess((__int64)Pool2, &v159);
               InputBuffer = v14;
               if ( IsAppContainerOrIdentifyLevelContext < 0 )
               {
                 goto LABEL_285;
               }
-              Src = &v158;
+              Src = &v159;
               Length_4 = 16;
               goto LABEL_626;
             }
@@ -806,7 +807,7 @@ LABEL_501:
         }
         if ( v13 == 8 )
         {
-          v81 = Length;
+          v82 = Length;
           if ( Length >= 0xC )
           {
             IsAppContainerOrIdentifyLevelContext = PopEtEnergyTrackerQuery(*(_QWORD *)Pool2, (__int64)v15, Length);
@@ -834,9 +835,9 @@ LABEL_501:
           }
           PopAcquireTransitionLock(6);
           PopAcquirePolicyLock();
-          IsAppContainerOrIdentifyLevelContext = PopSetHiberFileType(*Pool2, &v148, (int *)&v145);
+          IsAppContainerOrIdentifyLevelContext = PopSetHiberFileType(*Pool2, &v149, (int *)&v146);
           PopReleasePolicyLock();
-          v100 = 6;
+          v101 = 6;
           goto LABEL_397;
         }
         if ( v16 == 90 )
@@ -858,20 +859,20 @@ LABEL_501:
           {
             goto LABEL_105;
           }
-          v81 = Length;
+          v82 = Length;
           if ( Length != 8 )
           {
             goto LABEL_105;
           }
-          UserModeRequest = PopEtEnergyTrackerCreate(Pool2, (HANDLE *)&v158);
+          UserModeRequest = PopEtEnergyTrackerCreate(Pool2, (HANDLE *)&v159);
           goto LABEL_487;
         }
         if ( SSHSupportIsPlatformAoAc() )
         {
           if ( Pool2 && v13 == 336 && v15 )
           {
-            LOBYTE(v158) = PopFxIsDevicePotentialDripsConstraint(Pool2);
-            Src = &v158;
+            LOBYTE(v159) = PopFxIsDevicePotentialDripsConstraint(Pool2);
+            Src = &v159;
             Length_4 = 1;
             IsAppContainerOrIdentifyLevelContext = 0;
             goto LABEL_625;
@@ -889,7 +890,7 @@ LABEL_501:
         {
           goto LABEL_283;
         }
-        LODWORD(v158) = PopCapturePlatformRole();
+        LODWORD(v159) = PopCapturePlatformRole();
         goto LABEL_186;
       }
       if ( v16 <= 63 )
@@ -898,10 +899,10 @@ LABEL_501:
         {
           if ( !Pool2 && !v15 )
           {
-            v107 = (unsigned int)PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
-            PopPrintEx(3, (int)"PopAdaptive: Session %u is closed\n", v107);
-            PopDiagTraceSessionStates(&POP_ETW_ADPM_SESSION_CLOSED, v107, 0);
-            PopFreeSessionState(v107);
+            v108 = (unsigned int)PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
+            PopPrintEx(3, (int)"PopAdaptive: Session %u is closed\n", v108);
+            PopDiagTraceSessionStates(&POP_ETW_ADPM_SESSION_CLOSED, v108, 0);
+            PopFreeSessionState(v108);
             if ( TtmIsEnabled() )
             {
               PopPowerRequestNotifyTtmSessionUninitialized();
@@ -917,14 +918,9 @@ LABEL_501:
           {
             goto LABEL_502;
           }
-          v95 = v16 - 51;
-          if ( v95 )
+          v96 = v16 - 51;
+          if ( v96 )
           {
-            v96 = v95 - 1;
-            if ( !v96 )
-            {
-              goto LABEL_502;
-            }
             v97 = v96 - 1;
             if ( !v97 )
             {
@@ -936,26 +932,31 @@ LABEL_501:
               goto LABEL_502;
             }
             v99 = v98 - 1;
-            if ( v99 )
+            if ( !v99 )
             {
-              if ( v99 != 1 || !Pool2 || !v15 )
+              goto LABEL_502;
+            }
+            v100 = v99 - 1;
+            if ( v100 )
+            {
+              if ( v100 != 1 || !Pool2 || !v15 )
               {
                 goto LABEL_283;
               }
               if ( v13 == 8 )
               {
-                v81 = Length;
+                v82 = Length;
                 if ( Length == 4 )
                 {
                   IsAppContainerOrIdentifyLevelContext = PpmParkSetLpiCap(
                                                            *Pool2,
                                                            (unsigned int)Pool2[1],
-                                                           (unsigned int *)&v158);
+                                                           (unsigned int *)&v159);
                   if ( IsAppContainerOrIdentifyLevelContext < 0 )
                   {
                     goto LABEL_106;
                   }
-                  Src = &v158;
+                  Src = &v159;
                   Length_4 = 4;
                   goto LABEL_626;
                 }
@@ -992,20 +993,20 @@ LABEL_501:
           }
           PopAcquireTransitionLock(5);
           PopAcquirePolicyLock();
-          IsAppContainerOrIdentifyLevelContext = PopSetHiberFileSize(*Pool2, &v148, (int *)&v145);
+          IsAppContainerOrIdentifyLevelContext = PopSetHiberFileSize(*Pool2, &v149, (int *)&v146);
           PopReleasePolicyLock();
-          v100 = 5;
+          v101 = 5;
 LABEL_397:
-          PopReleaseTransitionLock(v100);
+          PopReleaseTransitionLock(v101);
           if ( IsAppContainerOrIdentifyLevelContext < 0 )
           {
-            v148 = (unsigned int)v145;
+            v149 = (unsigned int)v146;
           }
-          v59 = &v148;
+          v59 = &v149;
           goto LABEL_190;
         }
-        v101 = v16 - 58;
-        if ( !v101 )
+        v102 = v16 - 58;
+        if ( !v102 )
         {
           if ( !v15 )
           {
@@ -1018,8 +1019,8 @@ LABEL_397:
           SettingNotificationName = PopGetSettingNotificationName((__int64)Pool2, v15);
           goto LABEL_427;
         }
-        v102 = v101 - 1;
-        if ( !v102 )
+        v103 = v102 - 1;
+        if ( !v103 )
         {
           if ( !Pool2 || !v15 )
           {
@@ -1032,13 +1033,13 @@ LABEL_397:
           SettingNotificationName = PopGetSettingValue(Pool2, (unsigned int *)v15, Length);
           goto LABEL_427;
         }
-        v103 = v102 - 1;
-        if ( v103 )
+        v104 = v103 - 1;
+        if ( v104 )
         {
-          v104 = v103 - 1;
-          if ( v104 )
+          v105 = v104 - 1;
+          if ( v105 )
           {
-            if ( v104 == 1 && !(unsigned int)Feature_Servicing_PDCAgentSessions__private_IsEnabledDeviceUsageNoInline() )
+            if ( v105 == 1 && !(unsigned int)Feature_Servicing_PDCAgentSessions__private_IsEnabledDeviceUsageNoInline() )
             {
               if ( Pool2 )
               {
@@ -1046,19 +1047,19 @@ LABEL_397:
                 {
                   if ( v15 )
                   {
-                    v81 = Length;
+                    v82 = Length;
                     if ( Length == 16 )
                     {
-                      v105 = PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
-                      PopSessionConnectionChange(v105, (char *)v144, (__int64)v15);
                       v106 = PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
+                      PopSessionConnectionChange(v106, (char *)v145, (__int64)v15);
+                      v107 = PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
                       Feature_Servicing_PDCAgentSessions__private_IsEnabledDeviceUsageNoInline();
-                      Pool2 = (int *)v144;
+                      Pool2 = (int *)v145;
                       if ( qword_140E67858 )
                       {
-                        guard_dispatch_icall_no_overrides(v106);
+                        guard_dispatch_icall_no_overrides(v107);
                       }
-                      IsAppContainerOrIdentifyLevelContext = v140;
+                      IsAppContainerOrIdentifyLevelContext = v141;
                       goto LABEL_626;
                     }
                   }
@@ -1072,7 +1073,7 @@ LABEL_397:
             {
               if ( v15 )
               {
-                v81 = Length;
+                v82 = Length;
                 if ( Length == 8 )
                 {
                   IsAppContainerOrIdentifyLevelContext = STATUS_NOT_SUPPORTED;
@@ -1110,29 +1111,29 @@ LABEL_284:
           }
           goto LABEL_283;
         }
-        v108 = v16 - 64;
-        if ( !v108 )
+        v109 = v16 - 64;
+        if ( !v109 )
         {
           if ( Pool2 && v13 == 8 && !v15 )
           {
-            v114 = PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
-            Pool2 = (int *)v144;
-            PopSessionWinlogonNotification(v114, (__int64)v144);
-            IsAppContainerOrIdentifyLevelContext = v140;
+            v115 = PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
+            Pool2 = (int *)v145;
+            PopSessionWinlogonNotification(v115, (__int64)v145);
+            IsAppContainerOrIdentifyLevelContext = v141;
             goto LABEL_625;
           }
           goto LABEL_283;
         }
-        v109 = v108 - 1;
-        if ( v109 )
+        v110 = v109 - 1;
+        if ( v110 )
         {
-          v110 = v109 - 1;
-          if ( v110 )
+          v111 = v110 - 1;
+          if ( v111 )
           {
-            v111 = v110 - 1;
-            if ( v111 )
+            v112 = v111 - 1;
+            if ( v112 )
             {
-              if ( v111 != 1 || !Pool2 || v13 != 8 || v15 || Length )
+              if ( v112 != 1 || !Pool2 || v13 != 8 || v15 || Length )
               {
                 goto LABEL_283;
               }
@@ -1152,11 +1153,11 @@ LABEL_284:
           {
             goto LABEL_283;
           }
-          LOBYTE(v158) = SSHSupportIsPlatformAoAc();
-          v113 = (char *)&v158;
+          LOBYTE(v159) = SSHSupportIsPlatformAoAc();
+          v114 = (char *)&v159;
 LABEL_457:
-          Src = v113;
-          Length_4 = v112;
+          Src = v114;
+          Length_4 = v113;
           goto LABEL_625;
         }
         if ( !PsIsCurrentThreadInServerSilo() )
@@ -1165,13 +1166,13 @@ LABEL_457:
           {
             goto LABEL_283;
           }
-          PopFilterCapabilities((__int64)&PopCapabilities, (__int64)&v158);
-          if ( BYTE2(v159) )
+          PopFilterCapabilities((__int64)&PopCapabilities, (__int64)&v159);
+          if ( BYTE2(v160) )
           {
-            PopReadHiberbootPolicy((_BYTE *)&v159 + 2);
+            PopReadHiberbootPolicy((_BYTE *)&v160 + 2);
           }
-          v113 = (char *)&v159 + 2;
-          v112 = 1;
+          v114 = (char *)&v160 + 2;
+          v113 = 1;
           goto LABEL_457;
         }
 LABEL_459:
@@ -1195,12 +1196,12 @@ LABEL_482:
           {
             goto LABEL_105;
           }
-          v81 = Length;
+          v82 = Length;
           if ( Length != 8 )
           {
             goto LABEL_105;
           }
-          UserModeRequest = PopPowerRequestCreateUserModeRequest((__int64)Pool2, v16 == 72, (HANDLE *)&v158);
+          UserModeRequest = PopPowerRequestCreateUserModeRequest((__int64)Pool2, v16 == 72, (HANDLE *)&v159);
 LABEL_487:
           IsAppContainerOrIdentifyLevelContext = UserModeRequest;
           InputBuffer = v14;
@@ -1208,7 +1209,7 @@ LABEL_487:
           {
             goto LABEL_285;
           }
-          Src = &v158;
+          Src = &v159;
           Length_4 = 8;
           goto LABEL_626;
       }
@@ -1230,12 +1231,12 @@ LABEL_248:
     }
     if ( !Pool2 && !v15 )
     {
-      v131 = 23;
+      v132 = 23;
       if ( v16 != 88 )
       {
-        v131 = 11;
+        v132 = 11;
       }
-      PopScreenOff(v131);
+      PopScreenOff(v132);
       goto LABEL_587;
     }
     goto LABEL_283;
@@ -1259,10 +1260,10 @@ LABEL_248:
         {
           if ( !Pool2 && v15 )
           {
-            DWORD1(v158) = dword_140F0C444;
-            DWORD2(v158) = dword_140F0C44C - dword_140F0C448;
-            BYTE12(v158) = PopCoolingMode;
-            Src = &v158;
+            DWORD1(v159) = dword_140F0C444;
+            DWORD2(v159) = dword_140F0C44C - dword_140F0C448;
+            BYTE12(v159) = PopCoolingMode;
+            Src = &v159;
             Length_4 = 16;
             goto LABEL_625;
           }
@@ -1285,18 +1286,18 @@ LABEL_248:
                   {
                     if ( v35 == 1 && !Pool2 && v15 )
                     {
-                      PopCurrentPowerState(&v158);
+                      PopCurrentPowerState(&v159);
 LABEL_85:
-                      Src = &v158;
+                      Src = &v159;
                       Length_4 = 32;
 LABEL_625:
-                      v81 = Length;
+                      v82 = Length;
 LABEL_626:
                       if ( !Src || !v15 )
                       {
 LABEL_630:
                         InputBuffer = v14;
-                        if ( v147 != SystemHiberFileSize && v147 != SystemHiberFileType )
+                        if ( v148 != SystemHiberFileSize && v148 != SystemHiberFileType )
                         {
 LABEL_587:
                           IsAppContainerOrIdentifyLevelContext = 0;
@@ -1304,7 +1305,7 @@ LABEL_587:
                         }
                         goto LABEL_285;
                       }
-                      if ( v81 >= Length_4 )
+                      if ( v82 >= Length_4 )
                       {
                         memmove(v15, Src, Length_4);
                         goto LABEL_630;
@@ -1320,13 +1321,13 @@ LABEL_587:
 LABEL_92:
                       byte_140F0D309 = PopFullWake & 1;
                       byte_140F0D315 = PopDisksRegisteredForIdle();
-                      PopFilterCapabilities((__int64)&PopCapabilities, (__int64)&v158);
-                      Src = &v158;
+                      PopFilterCapabilities((__int64)&PopCapabilities, (__int64)&v159);
+                      Src = &v159;
                       Length_4 = 76;
 LABEL_93:
-                      IsAppContainerOrIdentifyLevelContext = v140;
+                      IsAppContainerOrIdentifyLevelContext = v141;
 LABEL_94:
-                      Pool2 = (int *)v144;
+                      Pool2 = (int *)v145;
                       goto LABEL_625;
                     }
                     goto LABEL_283;
@@ -1344,7 +1345,7 @@ LABEL_94:
                     qword_140F0D340 = *((_QWORD *)Pool2 + 8);
                     dword_140F0D348 = Pool2[18];
                     IsAppContainerOrIdentifyLevelContext = PopResetCurrentPolicies();
-                    v140 = IsAppContainerOrIdentifyLevelContext;
+                    v141 = IsAppContainerOrIdentifyLevelContext;
                     InputBuffer = v14;
                     if ( IsAppContainerOrIdentifyLevelContext < 0 )
                     {
@@ -1367,13 +1368,13 @@ LABEL_106:
               {
                 goto LABEL_105;
               }
-              IsAppContainerOrIdentifyLevelContext = PopVerifySystemPowerPolicy(Pool2, (__int64)&v158);
+              IsAppContainerOrIdentifyLevelContext = PopVerifySystemPowerPolicy(Pool2, (__int64)&v159);
               InputBuffer = v14;
               if ( IsAppContainerOrIdentifyLevelContext < 0 )
               {
                 goto LABEL_285;
               }
-              v36 = &v158;
+              v36 = &v159;
             }
             else
             {
@@ -1394,7 +1395,7 @@ LABEL_106:
               {
                 goto LABEL_283;
               }
-              v36 = (__int128 *)&unk_140F0CF84;
+              v36 = (__int128 *)dword_140F0CF84;
             }
 LABEL_100:
             Src = v36;
@@ -1418,7 +1419,7 @@ LABEL_100:
           if ( *((_QWORD *)&PopPowerStateHandlers + 3 * v37 + 1) )
           {
             if ( (_DWORD)v37 != 5
-              && ((_DWORD)v37 != 4 || (void (__fastcall __noreturn *)())qword_140F0D2A8 != PopShutdownHandler) )
+              && ((_DWORD)v37 != 4 || (void (__fastcall __noreturn *)(__int64))qword_140F0D2A8 != PopShutdownHandler) )
             {
               goto LABEL_283;
             }
@@ -1528,9 +1529,9 @@ LABEL_129:
             {
               goto LABEL_283;
             }
-            PrimaryGroupThread = KeQueryPrimaryGroupThread((__int64)KeGetCurrentThread());
-            v52 = PopProcessorInformation((__int64)&v158, v51, PrimaryGroupThread, (int *)&Length_4);
-            Pool2 = (int *)v144;
+            PrimaryGroupThread = KeQueryPrimaryGroupThread(KeGetCurrentThread());
+            v52 = PopProcessorInformation((__int64)&v159, v51, PrimaryGroupThread, (int *)&Length_4);
+            Pool2 = (int *)v145;
 LABEL_143:
             InputBuffer = v14;
             IsAppContainerOrIdentifyLevelContext = v52;
@@ -1538,7 +1539,7 @@ LABEL_143:
             {
               goto LABEL_285;
             }
-            Src = &v158;
+            Src = &v159;
             goto LABEL_625;
           }
           if ( !Pool2 || v15 )
@@ -1602,14 +1603,14 @@ LABEL_157:
               {
                 if ( v63 == 1 && !Pool2 && v15 )
                 {
-                  IsAppContainerOrIdentifyLevelContext = PopLoggingInformation(P, (unsigned int *)&v149);
+                  IsAppContainerOrIdentifyLevelContext = PopLoggingInformation(P, (unsigned int *)&v150);
                   InputBuffer = v14;
                   if ( IsAppContainerOrIdentifyLevelContext < 0 )
                   {
                     goto LABEL_285;
                   }
                   Src = P[0];
-                  Length_4 = (unsigned int)v149;
+                  Length_4 = (unsigned int)v150;
                   goto LABEL_625;
                 }
                 goto LABEL_283;
@@ -1653,14 +1654,14 @@ LABEL_157:
               }
               if ( dword_140E019F8 )
               {
-                LODWORD(v158) = v158 | 1;
+                LODWORD(v159) = v159 | 1;
               }
               if ( dword_140E019C8 )
               {
-                LODWORD(v158) = v158 | 2;
+                LODWORD(v159) = v159 | 2;
               }
 LABEL_186:
-              Src = &v158;
+              Src = &v159;
               Length_4 = 4;
               goto LABEL_625;
             }
@@ -1731,8 +1732,8 @@ LABEL_624:
         {
           if ( Pool2 && v13 == 4 && !v15 )
           {
-            LODWORD(v145) = *Pool2 != 0;
-            PopSetPowerSettingValueAcDc(&GUID_VIDEO_BRIGHTNESS_CAPABLE, 4u, &v145);
+            LODWORD(v146) = *Pool2 != 0;
+            PopSetPowerSettingValueAcDc(&GUID_VIDEO_BRIGHTNESS_CAPABLE, 4u, &v146);
             goto LABEL_625;
           }
           goto LABEL_283;
@@ -1743,23 +1744,23 @@ LABEL_624:
           {
             if ( v15 )
             {
-              v81 = Length;
+              v82 = Length;
               if ( Length == 64 )
               {
                 PopAcquireRwLockExclusive((unsigned __int64 *)&PopEsLock);
-                v82 = PopEsState;
-                PopReleaseRwLock(&PopEsLock);
-                v83 = v165;
-                if ( v82 == 1 )
+                v83 = PopEsState;
+                PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
+                v84 = v166;
+                if ( v83 == 1 )
                 {
-                  v83 = 1;
+                  v84 = 1;
                 }
-                v165 = v83;
+                v166 = v84;
                 IsEnabled = TtmIsEnabled();
                 if ( TtmIsEnabled() )
                 {
                   IsAppContainerOrIdentifyLevelContext = TtmInitCurrentSession();
-                  v140 = IsAppContainerOrIdentifyLevelContext;
+                  v141 = IsAppContainerOrIdentifyLevelContext;
                   InputBuffer = v14;
                   if ( IsAppContainerOrIdentifyLevelContext < 0 )
                   {
@@ -1768,27 +1769,27 @@ LABEL_624:
                   PopPowerRequestNotifyTtmSessionInitialized();
                 }
                 PopAcquirePolicyLock();
-                LODWORD(v159) = 0;
-                *(_QWORD *)&v158 = &PopNoMoreInput;
-                *((_QWORD *)&v158 + 1) = &PopHiberBootForceMonitorOff;
-                v160 = byte_140F0D071 != 0;
-                v161 = dword_140F0D06C;
-                HIDWORD(v159) = dword_140F0D08C;
-                v162 = qword_140F0D090;
-                v167 = HIDWORD(qword_140F0D098);
-                v163 = qword_140F0D098;
-                v164 = dword_140F0D0A0;
-                v166 = PopLidOpened;
+                LODWORD(v160) = 0;
+                *(_QWORD *)&v159 = &PopNoMoreInput;
+                *((_QWORD *)&v159 + 1) = &PopHiberBootForceMonitorOff;
+                v161 = byte_140F0D071 != 0;
+                v162 = dword_140F0D06C;
+                HIDWORD(v160) = dword_140F0D08C;
+                v163 = qword_140F0D090;
+                v168 = HIDWORD(qword_140F0D098);
+                v164 = qword_140F0D098;
+                v165 = dword_140F0D0A0;
+                v167 = PopLidOpened;
                 _m_prefetchw(&PopLidStateIsReliable);
-                v169 = _InterlockedOr(&PopLidStateIsReliable, 0) != 0;
-                Src = &v158;
+                v170 = _InterlockedOr(&PopLidStateIsReliable, 0) != 0;
+                Src = &v159;
                 Length_4 = 64;
-                v84 = (unsigned int)PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
-                PopPrintEx(3, (int)"PopAdaptive: Session %u is started\n", v84);
-                PopDiagTraceSessionStates(&POP_ETW_ADPM_SESSION_CREATED, v84, 0);
+                v85 = (unsigned int)PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
+                PopPrintEx(3, (int)"PopAdaptive: Session %u is started\n", v85);
+                PopDiagTraceSessionStates(&POP_ETW_ADPM_SESSION_CREATED, v85, 0);
                 PopReleasePolicyLock();
-                IsAppContainerOrIdentifyLevelContext = v140;
-                Pool2 = (int *)v144;
+                IsAppContainerOrIdentifyLevelContext = v141;
+                Pool2 = (int *)v145;
                 goto LABEL_626;
               }
             }
@@ -1835,18 +1836,22 @@ LABEL_307:
             goto LABEL_309;
           }
           v80 = (unsigned int)*Pool2;
-          v155 = 0LL;
-          v156 = 0;
-          LODWORD(v151) = v79;
-          HIDWORD(v151) = 40;
-          v152 = 0LL;
+          v81 = Pool2[2];
+          v156 = 0LL;
+          v157 = 0;
+          LODWORD(v152) = v79;
+          HIDWORD(v152) = 40;
           v153 = 0LL;
-          v154 = 0;
+          v154 = 0LL;
+          v155 = 0;
           IsAppContainerOrIdentifyLevelContext = DbgkWerCaptureLiveKernelDump2(
                                                    L"InvalidDisplayStateTransition",
+                                                   160,
+                                                   2049LL,
+                                                   v81,
                                                    v80,
                                                    0LL,
-                                                   (__int64)&v151);
+                                                   (__int64)&v152);
         }
         if ( Pool2[1] == 2 )
         {
@@ -1863,11 +1868,11 @@ LABEL_331:
       IsAppContainerOrIdentifyLevelContext = inserted;
       goto LABEL_625;
     }
-    v86 = v16 - 45;
-    if ( v86 )
+    v87 = v16 - 45;
+    if ( v87 )
     {
-      v87 = v86 - 1;
-      if ( !v87 )
+      v88 = v87 - 1;
+      if ( !v88 )
       {
         if ( !Pool2 )
         {
@@ -1881,25 +1886,25 @@ LABEL_331:
         {
           goto LABEL_283;
         }
-        v92 = *(_WORD *)Pool2;
-        if ( v92 >= KeQueryActiveGroupCount() )
+        v93 = *(_WORD *)Pool2;
+        if ( v93 >= KeQueryActiveGroupCount() )
         {
           goto LABEL_283;
         }
-        v52 = PopProcessorInformation((__int64)&v158, v93, v92, (int *)&Length_4);
+        v52 = PopProcessorInformation((__int64)&v159, v94, v93, (int *)&Length_4);
         goto LABEL_143;
       }
-      v88 = v87 - 1;
-      if ( !v88 )
+      v89 = v88 - 1;
+      if ( !v89 )
       {
         if ( Pool2 && v13 == 16 )
         {
-          v91 = PopUmpoSendLegacyEvent((__int128 *)Pool2);
-          IsAppContainerOrIdentifyLevelContext = v91;
-          if ( v91 < 0 )
+          v92 = PopUmpoSendLegacyEvent((__int128 *)Pool2);
+          IsAppContainerOrIdentifyLevelContext = v92;
+          if ( v92 < 0 )
           {
             InputBuffer = v14;
-            if ( v91 != -1073741536 )
+            if ( v92 != -1073741536 )
             {
               goto LABEL_285;
             }
@@ -1908,8 +1913,8 @@ LABEL_331:
         }
         goto LABEL_283;
       }
-      v89 = v88 - 1;
-      if ( !v89 )
+      v90 = v89 - 1;
+      if ( !v90 )
       {
         if ( !(_BYTE)KdDebuggerEnabled )
         {
@@ -1922,10 +1927,10 @@ LABEL_331:
         switch ( v13 )
         {
           case 0x10u:
-            v90 = 0LL;
+            v91 = 0LL;
             break;
           case 0x18u:
-            v90 = (__int64 *)(Pool2 + 4);
+            v91 = (__int64 *)(Pool2 + 4);
             break;
           case 2u:
             WakeSource = PpmParkClearForcedMask(Pool2, v11, v9);
@@ -1933,7 +1938,7 @@ LABEL_331:
           default:
             goto LABEL_275;
         }
-        WakeSource = PpmParkApplyForcedMask((__int64)Pool2, v90);
+        WakeSource = PpmParkApplyForcedMask((__int64)Pool2, v91);
         goto LABEL_268;
       }
       goto LABEL_501;
@@ -1950,7 +1955,7 @@ LABEL_363:
     {
       goto LABEL_285;
     }
-    v139[0] = 1;
+    v140[0] = 1;
     goto LABEL_625;
   }
   if ( v16 == 38 )
@@ -2006,7 +2011,7 @@ LABEL_275:
         if ( v74 )
         {
           Src = v74;
-          v139[0] = 1;
+          v140[0] = 1;
           memmove(v74 + 2, qword_140F0C7F8, (unsigned int)dword_140F0C800);
           *v75 = (unsigned int)dword_140F0C800 >> 4;
           goto LABEL_625;
@@ -2048,7 +2053,7 @@ LABEL_275:
     if ( (_BYTE)v11 )
     {
       PopReleasePolicyLock();
-      v142 = 0;
+      v143 = 0;
     }
     IsAppContainerOrIdentifyLevelContext = PopGetWakeSource(0LL, &Length_4);
     if ( IsAppContainerOrIdentifyLevelContext != STATUS_BUFFER_TOO_SMALL )
@@ -2063,7 +2068,7 @@ LABEL_149:
     {
       goto LABEL_224;
     }
-    v139[0] = 1;
+    v140[0] = 1;
     WakeSource = PopGetWakeSource(v76, &Length_4);
 LABEL_268:
     IsAppContainerOrIdentifyLevelContext = WakeSource;
@@ -2105,7 +2110,7 @@ LABEL_268:
       Src = ExAllocatePool2(POOL_FLAG_PAGED, 4uLL, ' meM');
       if ( Src )
       {
-        v139[0] = 1;
+        v140[0] = 1;
         *(_DWORD *)Src = PopConsoleDisplayState;
         goto LABEL_625;
       }
@@ -2136,13 +2141,13 @@ LABEL_427:
   {
     goto LABEL_283;
   }
-  v149 = (unsigned int *)(Pool2 + 6);
+  v150 = (unsigned int *)(Pool2 + 6);
   v66 = Pool2[6];
   if ( !v66 )
   {
     goto LABEL_283;
   }
-  v145 = Pool2 + 5;
+  v146 = Pool2 + 5;
   if ( (unsigned int)Pool2[5] > 2 )
   {
     goto LABEL_283;
@@ -2168,8 +2173,8 @@ LABEL_427:
       goto LABEL_283;
     }
     v69 = PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
-    Pool2 = (int *)v144;
-    v64 = PopSetPowerSettingValue((GUID *)((char *)v144 + 4), v69, *v145, *v149, (char *)v144 + 28);
+    Pool2 = (int *)v145;
+    v64 = PopSetPowerSettingValue((GUID *)((char *)v145 + 4), v69, *v146, *v150, (char *)v145 + 28);
     goto LABEL_623;
   }
 LABEL_285:
@@ -2177,11 +2182,11 @@ LABEL_285:
   {
     ExFreePoolWithTag(P[0], 0);
   }
-  if ( v139[0] )
+  if ( v140[0] )
   {
     ExFreePoolWithTag(Src, ' meM');
   }
-  if ( v142 )
+  if ( v143 )
   {
     PopReleasePolicyLock();
   }

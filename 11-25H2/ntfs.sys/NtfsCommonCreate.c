@@ -304,7 +304,7 @@ __int64 __fastcall NtfsCommonCreate(__int64 a1, _IRP *a2, __int64 a3)
   __int64 v233; // [rsp+1C0h] [rbp-110h] BYREF
   PVOID P[2]; // [rsp+1C8h] [rbp-108h] BYREF
   __int128 v235; // [rsp+1D8h] [rbp-F8h]
-  struct _KTHREAD *CurrentThread; // [rsp+1E8h] [rbp-E8h]
+  _IRP *CurrentThread; // [rsp+1E8h] [rbp-E8h]
   __int64 v237[2]; // [rsp+1F0h] [rbp-E0h] BYREF
   UNICODE_STRING v238; // [rsp+228h] [rbp-A8h]
   __int16 *v239; // [rsp+238h] [rbp-98h]
@@ -316,7 +316,7 @@ __int64 __fastcall NtfsCommonCreate(__int64 a1, _IRP *a2, __int64 a3)
   v3 = a1;
   v208 = (_LIST_ENTRY *)a1;
   Irp = a2;
-  CurrentThread = (struct _KTHREAD *)a2;
+  CurrentThread = a2;
   *(_QWORD *)&v235 = a2;
   *(_QWORD *)&v238.Length = a2;
   v6 = a3;
@@ -637,7 +637,7 @@ LABEL_214:
                         && ((v16 & 0x40) == 0
                          || ((unsigned __int16)v14[28] & *(_WORD *)(*(_QWORD *)(v6 + 176) + 24LL) & 0xA00) == 0) )
                       {
-                        v52 = NtfsEffectiveMode((__int64)Irp);
+                        v52 = NtfsEffectiveMode(Irp);
                         if ( !NtfsPrivilegeCheck(
                                 28,
                                 (_SECURITY_SUBJECT_CONTEXT *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v6 + 176) + 8LL) + 8LL)
@@ -1010,7 +1010,7 @@ LABEL_212:
           *(_QWORD *)&v235 = v86;
           *((_QWORD *)&v235 + 1) = v84 + 32;
           *(_OWORD *)CompletionRoutine = v235;
-          CurrentThread = KeGetCurrentThread();
+          CurrentThread = (_IRP *)KeGetCurrentThread();
           LODWORD(v203) = v81;
           LODWORD(v202) = (unsigned __int16)v85 >> 1;
           LODWORD(Timeout) = *(unsigned __int16 *)(v11 + 7872) >> 1;
@@ -1416,7 +1416,7 @@ LABEL_593:
               {
                 if ( !BYTE1(v211) )
                 {
-                  InformationForQueryOpen = NtfsQueryInformationForQueryOpen(v3, (__int64)Irp, v6);
+                  InformationForQueryOpen = NtfsQueryInformationForQueryOpen(v3, Irp, v6);
                   v183 = *(_QWORD *)(v6 + 104);
                   if ( !*(_DWORD *)(v183 + 208)
                     && !*(_DWORD *)(*(_QWORD *)(v183 + 184) + 268LL)
@@ -1488,7 +1488,7 @@ LABEL_593:
                 {
                   SetFlagInterlocked((unsigned int *)(*(_QWORD *)(v6 + 112) + 4LL), 0x80u);
                 }
-                NtfsSetCcbAccessFlags(v168, (__int64)Irp, v6);
+                NtfsSetCcbAccessFlags(v168, Irp, v6);
                 if ( (*(_DWORD *)(*(_QWORD *)(v6 + 176) + 16LL) & 0x1000) != 0 )
                 {
                   v171 = (unsigned int *)(*(_QWORD *)(v6 + 112) + 4LL);
@@ -1606,7 +1606,7 @@ LABEL_593:
             }
             NewFile = NtfsCompleteLargeAllocation(
                         v3,
-                        (__int64)Irp,
+                        Irp,
                         (__int64)v217,
                         *(_QWORD *)(v6 + 104),
                         *(_QWORD *)(v6 + 112),
@@ -1890,7 +1890,7 @@ LABEL_401:
       }
       if ( (*(_DWORD *)(v6 + 156) & 0x10) != 0 )
       {
-        NtfsAccessCheck(v3, v6, *(__int64 **)(v6 + 96), 0LL, (__int64)Irp, 32, 1, 0, 1);
+        NtfsAccessCheck(v3, v6, *(__int64 **)(v6 + 96), 0LL, Irp, 32, 1, 0, 1);
       }
       if ( !NtfsIsFileNameValid((unsigned __int16 *)v231, 0) )
       {
@@ -2341,11 +2341,11 @@ LABEL_383:
           v125 = *(_QWORD *)(v6 + 96);
           if ( (*(_DWORD *)(v125 + 176) & 0x10000000) != 0 )
           {
-            NtfsAccessCheck(v3, v6, (__int64 *)v125, 0LL, (__int64)Irp, 32, 1, 0, 1);
+            NtfsAccessCheck(v3, v6, (__int64 *)v125, 0LL, Irp, 32, 1, 0, 1);
           }
           else
           {
-            NtfsAccessCheck(v3, v6, (__int64 *)v125, 0LL, (__int64)Irp, 1179785, 1, 0, 0);
+            NtfsAccessCheck(v3, v6, (__int64 *)v125, 0LL, Irp, 1179785, 1, 0, 0);
           }
         }
         if ( *(_QWORD *)(v6 + 136) )

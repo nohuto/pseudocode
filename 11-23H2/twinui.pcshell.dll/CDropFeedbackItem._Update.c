@@ -20,7 +20,7 @@
 
 __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int64 a3)
 {
-  int v3; // esi
+  ULONG v3; // esi
   int v5; // ecx
   unsigned int v8; // r15d
   int v9; // ecx
@@ -34,7 +34,7 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
   __int64 v17; // rdx
   __int64 v18; // rcx
   __int64 *v19; // rbx
-  __int64 *v20; // rcx
+  _EVENT_DATA_DESCRIPTOR *v20; // rcx
   __int64 v21; // rcx
   __int64 v22; // rdx
   int v23; // r9d
@@ -48,12 +48,11 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
   __int64 v31; // rcx
   __int64 v32; // rcx
   bool v34; // [rsp+40h] [rbp-39h] BYREF
-  __int64 v35; // [rsp+48h] [rbp-31h] BYREF
-  __int128 v36; // [rsp+50h] [rbp-29h] BYREF
-  __int64 v37; // [rsp+60h] [rbp-19h] BYREF
-  int v38; // [rsp+68h] [rbp-11h]
+  _EVENT_DATA_DESCRIPTOR v35; // [rsp+48h] [rbp-31h] BYREF
+  bool *v36; // [rsp+58h] [rbp-21h]
+  _EVENT_DATA_DESCRIPTOR v37; // [rsp+60h] [rbp-19h] BYREF
   tagPOINT Points[2]; // [rsp+70h] [rbp-9h] BYREF
-  struct tagRECT v40; // [rsp+80h] [rbp+7h] BYREF
+  struct tagRECT v39; // [rsp+80h] [rbp+7h] BYREF
 
   v3 = 0;
   v5 = *(_DWORD *)(a1 + 68);
@@ -61,29 +60,29 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
   if ( !v5 )
   {
     v34 = 0;
-    *((_QWORD *)&v36 + 1) = &v34;
-    *(_QWORD *)&v36 = a1;
+    v36 = &v34;
+    *(_QWORD *)&v35.Size = a1;
     if ( a2 == 6 )
     {
-      *(_QWORD *)&v40.left = 0LL;
-      v35 = a1;
+      *(_QWORD *)&v39.left = 0LL;
+      v35.Ptr = a1;
       Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v35);
-      v19 = (__int64 *)*Microsoft::WRL::ComPtr<IImmersiveApplicationArrayService>::operator&((__int64)&v40, Points);
+      v19 = (__int64 *)*Microsoft::WRL::ComPtr<IImmersiveApplicationArrayService>::operator&((__int64)&v39, Points);
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v19);
-      v37 = a1;
+      v37.Ptr = a1;
       Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v37);
-      *(_QWORD *)&v36 = a1;
-      *((_QWORD *)&v36 + 1) = &v34;
+      *(_QWORD *)&v35.Size = a1;
+      v36 = &v34;
       if ( (int)DCompThumbnailHelpers::DCompThumbnail_MakeAnimationHandler__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_56efceb929603a68680b7e7e2fb7301f___(
-                  &v36,
-                  &v37,
+                  &v35.Size,
+                  (__int64 *)&v37,
                   a3,
                   v19) >= 0 )
       {
         (*(void (__fastcall **)(_QWORD, __int64, _QWORD))(**(_QWORD **)(a1 + 184) + 128LL))(
           *(_QWORD *)(a1 + 184),
           6LL,
-          *(_QWORD *)&v40.left);
+          *(_QWORD *)&v39.left);
       }
       v20 = &v35;
     }
@@ -116,24 +115,24 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
           v30,
           a2,
           0LL);
-        v35 = a1;
+        v35.Ptr = a1;
         Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v35);
-        v37 = a1;
+        v37.Ptr = a1;
         Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v37);
         v31 = *(_QWORD *)(a1 + 184);
-        v38 = v3;
+        v37.Size = v3;
         DCompThumbnailHelpers::DCompThumbnail_SetRectWithPreAndPostCallbacks__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_2d92cd2f02e6c81ca22f9b884cbeb9cb___(
           v31,
           (__int64)Points,
           a2,
-          &v36,
-          &v37,
+          (__int128 *)&v35.Size,
+          (__int64 *)&v37,
           a3);
-        v40 = 0LL;
-        CDropFeedbackItem::_ZoomRect(a1, 0, &v40);
+        v39 = 0LL;
+        CDropFeedbackItem::_ZoomRect(a1, 0, &v39);
         (*(void (__fastcall **)(_QWORD, struct tagRECT *, _QWORD, _QWORD))(**(_QWORD **)(a1 + 184) + 40LL))(
           *(_QWORD *)(a1 + 184),
-          &v40,
+          &v39,
           a2,
           0LL);
         *(_BYTE *)(a1 + 157) = 1;
@@ -148,28 +147,28 @@ __int64 __fastcall CDropFeedbackItem::_Update(__int64 a1, unsigned int a2, __int
             Points[1].x,
             Points[1].y);
         }
-        Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v35);
+        Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v35);
         return v8;
       }
-      *(_QWORD *)&v40.left = 0LL;
-      v37 = a1;
+      *(_QWORD *)&v39.left = 0LL;
+      v37.Ptr = a1;
       Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v37);
-      v35 = a1;
+      v35.Ptr = a1;
       Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v35);
       v21 = *(_QWORD *)(a1 + 184);
-      *((_QWORD *)&v36 + 1) = &v34;
-      *(_QWORD *)&v36 = a1;
+      v36 = &v34;
+      *(_QWORD *)&v35.Size = a1;
       DCompThumbnailHelpers::DCompThumbnail_SetOpacityWithPreAndPostCallbacks__lambda_ed8ffcce05179564df35e7d067b53c30___lambda_d7ed0ff1ab0fb52f1367a70480edc44d___(
         v21,
         v22,
         a2,
-        &v36,
-        &v35,
+        (__int128 *)&v35.Size,
+        (__int64 *)&v35,
         a3);
       v20 = &v37;
     }
-    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(v20);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v40.left);
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)v20);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v39.left);
     return v8;
   }
   v9 = v5 - 1;

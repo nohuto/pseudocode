@@ -59,7 +59,7 @@ __int64 __fastcall HalpIommuDeleteDevice(__int64 *a1)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&HalpIommuDeviceCreatedListPushLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&HalpIommuDeviceCreatedListPushLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&HalpIommuDeviceCreatedListPushLock);
   }
   KeAbPostRelease((ULONG_PTR)&HalpIommuDeviceCreatedListPushLock);
   if ( !v2 )

@@ -71,8 +71,8 @@ LABEL_7:
           v6 = v10;
           if ( v10 >= 0 )
           {
-            wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v15);
-            wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v16);
+            wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v15);
+            wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v16);
             return 0LL;
           }
           v12 = 31LL;
@@ -87,7 +87,7 @@ LABEL_7:
           (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\contentdeliverymanagernotificationextension\\lib\\"
                    "contentdeliverymanagerappinfoprovider.cpp",
           (const char *)(unsigned int)v10);
-        wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v15);
+        wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v15);
         goto LABEL_14;
       }
       v6 = (**(__int64 (__fastcall ***)(struct Windows::ApplicationModel::IAppInfo *, GUID *, struct Windows::ApplicationModel::IAppInfo **))v14)(
@@ -108,7 +108,7 @@ LABEL_7:
                "entdeliverymanagerappinfoprovider.cpp",
       (const char *)(unsigned int)v6);
 LABEL_14:
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v16);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v16);
     return (unsigned int)v6;
   }
   return 2147943568LL;

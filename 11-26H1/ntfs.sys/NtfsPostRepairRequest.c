@@ -33,7 +33,7 @@ __int64 __fastcall NtfsPostRepairRequest(__int64 a1, _IRP *a2)
   int v18; // eax
   LPCGUID ActivityIdThread; // rax
   unsigned __int64 *v20; // rdx
-  __int64 v21; // rcx
+  _IRP *v21; // rcx
   char v22; // al
   _IRP *MasterIrp; // rax
   _LIST_ENTRY *TopLevelIrpContext; // r14
@@ -188,7 +188,7 @@ LABEL_42:
            &ObjectAttributes,
            0LL,
            0LL,
-           NtfsProcessRepairQueue,
+           (PKSTART_ROUTINE)NtfsProcessRepairQueue,
            (PVOID)StartContext);
     if ( v5 < 0 )
     {
@@ -249,7 +249,7 @@ LABEL_41:
   ++*(_DWORD *)(StartContext + 5560);
   if ( v34 )
   {
-    v21 = *(_QWORD *)(*(_QWORD *)(a1 + 144) + 112LL);
+    v21 = *(_IRP **)(*(_QWORD *)(a1 + 144) + 112LL);
     *(_QWORD *)(v4 + 48) = v21;
     if ( !NtfsSetCancelRoutine(v21, (__int64)NtfsCancelRepairRequest, v4, 0) )
     {

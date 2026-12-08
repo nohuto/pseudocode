@@ -58,7 +58,7 @@ __int64 __fastcall SpatialAudioIO::Initialize(
 
   if ( a3 )
   {
-    Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)this + 66, (__int64)a3);
+    Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)this + 66, a3);
     Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)this + 67);
     return (*(unsigned int (__fastcall **)(SpatialAudioIO *))(*(_QWORD *)this + 8LL))(this);
   }

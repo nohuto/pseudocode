@@ -100,7 +100,7 @@ __int64 __fastcall ExpCopyProcessInfo(__int64 a1, __int64 a2, char a3, __int64 a
     {
       v12 += *((unsigned int *)v13 - 187);
       v14 += *((unsigned int *)v13 - 167);
-      KeQueryValuesThread((__int64)(v13 - 175), &v37);
+      KeQueryValuesThread((PETHREAD)(v13 - 175), &v37);
       *(_QWORD *)(a4 + 24) += *(v13 - 166);
       v16 += v38;
       v15 += DWORD1(v37);

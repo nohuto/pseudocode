@@ -191,7 +191,7 @@ LABEL_13:
       if ( (++v5 & 0x1F) == 0 && MiWorkingSetIsContended(v15) || KeShouldYieldProcessor() )
       {
         MiUnlockWorkingSetShared(v15, v20);
-        MiLockWorkingSetShared(v15);
+        MiLockWorkingSetShared((_KPROCESS *)v15);
       }
     }
     while ( v22 < v7 );

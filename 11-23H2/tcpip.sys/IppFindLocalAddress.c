@@ -28,7 +28,7 @@ char *__fastcall IppFindLocalAddress(__int64 a1, __int64 *a2)
   KIRQL v13; // bl
   char *AddressOnInterface; // rax
   bool v16; // zf
-  __int64 v17; // r9
+  char *v17; // r9
   KIRQL NewIrql; // [rsp+68h] [rbp+10h]
   unsigned int v19; // [rsp+70h] [rbp+18h] BYREF
   char *v20; // [rsp+78h] [rbp+20h]
@@ -39,7 +39,7 @@ char *__fastcall IppFindLocalAddress(__int64 a1, __int64 *a2)
     if ( *(_DWORD *)(v2 + 24) != 1 || *(int *)(v2 + 104) >= 3 )
     {
       CarAcquireCacheAwareReference(*(_QWORD *)(v2 + 32), 1);
-      return (char *)v17;
+      return v17;
     }
     return 0LL;
   }

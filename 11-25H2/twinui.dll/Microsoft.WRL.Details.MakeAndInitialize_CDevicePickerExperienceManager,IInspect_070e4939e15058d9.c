@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDevicePickerExper
   void *v4; // rax
   unsigned int v5; // ebx
   CDevicePickerExperienceManager *v6; // rax
-  __int64 v7; // rdx
+  struct IServiceProvider *v7; // rdx
   __int64 v8; // rdi
   void *v10; // [rsp+30h] [rbp+8h] BYREF
 
@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDevicePickerExper
   if ( v4 )
   {
     v6 = CDevicePickerExperienceManager::CDevicePickerExperienceManager((CDevicePickerExperienceManager *)v4);
-    v7 = *a2;
+    v7 = (struct IServiceProvider *)*a2;
     v8 = (__int64)v6;
     v10 = 0LL;
     Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)v6 + 8, v7);

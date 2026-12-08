@@ -92,7 +92,7 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
         LOBYTE(MobilityValue) = Mobility::Pinning::IsSystemProductValidForTaskbarIcon(v6);
         if ( (_BYTE)MobilityValue )
         {
-          LOBYTE(MobilityValue) = wil::details::FeatureImpl<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::__private_GetVariant((volatile signed __int64 *)&`wil::Feature<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::GetImpl'::`2'::impl);
+          LOBYTE(MobilityValue) = wil::details::FeatureImpl<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::__private_GetVariant((volatile signed __int64 *)`wil::Feature<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::GetImpl'::`2'::impl);
           if ( (_BYTE)MobilityValue == 3
             || (LOBYTE(MobilityValue) = Mobility::Pinning::IsInRestrictedRegion(v8), !(_BYTE)MobilityValue) )
           {
@@ -178,12 +178,12 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
                 }
                 MobilityExperience::Telemetry::MobilityExperienceTelemetry::YourPhoneTaskbarIconCreated<enum Mobility::Pinning::TaskbarPinReason &>((int *)&pdwValue);
                 wil::details::FeatureImpl<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::ReportUsage(
-                  (volatile signed __int32 *)&`wil::Feature<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::GetImpl'::`2'::impl,
+                  `wil::Feature<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::GetImpl'::`2'::impl,
                   1u,
                   0,
                   v20);
                 wil::details::FeatureImpl<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::ReportUsage(
-                  (volatile signed __int32 *)&`wil::Feature<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::GetImpl'::`2'::impl,
+                  `wil::Feature<__WilFeatureTraits_Feature_YourPhoneTaskbarIcon>::GetImpl'::`2'::impl,
                   1u,
                   1u,
                   v21);
@@ -214,8 +214,8 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
                   (const char *)(unsigned int)v26,
                   ppva);
               }
-              wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v32);
-              LOBYTE(MobilityValue) = wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v33);
+              wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v32);
+              LOBYTE(MobilityValue) = wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v33);
             }
           }
         }

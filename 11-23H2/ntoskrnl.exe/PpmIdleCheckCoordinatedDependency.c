@@ -29,7 +29,7 @@ __int64 __fastcall PpmIdleCheckCoordinatedDependency(
   __int64 v11; // rsi
   __int64 v13; // rax
   char v14; // al
-  __int64 v15; // r8
+  int *v15; // r8
   char v16; // dl
   __int64 v17; // rax
   __int64 v18; // rbx
@@ -91,7 +91,7 @@ __int64 __fastcall PpmIdleCheckCoordinatedDependency(
     if ( *(_BYTE *)(v19 + 24 * v17 + 1) != (_BYTE)v15 )
     {
       v32 = -1;
-      v18 = PpmIdleCheckCoordinatedStateEligibility(a1, a2, a3, a4, a5, v22, a6, (__int64)&v32, a9, (__int64)&v35);
+      v18 = PpmIdleCheckCoordinatedStateEligibility(a1, a2, a3, a4, a5, v22, a6, &v32, a9, &v35);
       if ( !v18 )
       {
         goto LABEL_17;
@@ -157,9 +157,9 @@ LABEL_25:
           *(_DWORD *)(v19 + 8 * v20 + 8),
           *(_QWORD *)(v19 + 8 * v20 + 16),
           v15,
-          v15,
-          (__int64)a10,
-          (__int64)&v35);
+          (__int64)v15,
+          a10,
+          &v35);
   v15 = 0LL;
   v18 = v26;
   if ( v26 )

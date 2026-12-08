@@ -48,7 +48,7 @@ void __fastcall MiFreeCombineBlock(__int64 a1, int a2)
     {
       v14 = ExAcquireSpinLockExclusive(v12);
     }
-    RtlAvlRemoveNode((__int64 *)(v13 + v5), a1);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)(v13 + v5), a1);
     if ( v14 == 17 )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel(v12);

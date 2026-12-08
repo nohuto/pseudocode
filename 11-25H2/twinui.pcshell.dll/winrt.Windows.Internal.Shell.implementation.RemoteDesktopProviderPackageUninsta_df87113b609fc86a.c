@@ -31,7 +31,7 @@ winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderPackageUni
   *((_QWORD *)this + 1) = 0LL;
   *((_QWORD *)this + 2) = 0LL;
   v2 = (__int64 *)winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v10);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, v2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this, v2);
   if ( v10 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v10);

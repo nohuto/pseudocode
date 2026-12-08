@@ -17,7 +17,7 @@ __int64 __fastcall winrt::immersive_shell_component::QueryService(
         void **a4)
 {
   RTL_SRWLOCK *v8; // r13
-  __int64 (__fastcall ***v9)(_QWORD, const struct _GUID *, void **); // rbx
+  __int64 (__fastcall ***v9)(void *, const struct _GUID *, void **); // rbx
   RTL_SRWLOCK *v10; // rsi
   _QWORD *Ptr; // rdx
   _QWORD *i; // rax
@@ -26,8 +26,8 @@ __int64 __fastcall winrt::immersive_shell_component::QueryService(
   __int64 result; // rax
   int v16; // edi
   int v17; // edi
-  __int64 v18; // [rsp+60h] [rbp+8h] BYREF
-  __int64 (__fastcall ***v19)(_QWORD, const struct _GUID *, void **); // [rsp+78h] [rbp+20h] BYREF
+  RTL_SRWLOCK v18; // [rsp+60h] [rbp+8h] BYREF
+  RTL_SRWLOCK v19; // [rsp+78h] [rbp+20h] BYREF
 
   *a4 = 0LL;
   v8 = this - 1;
@@ -35,9 +35,9 @@ __int64 __fastcall winrt::immersive_shell_component::QueryService(
   {
     return 0LL;
   }
-  LOBYTE(v18) = 0;
+  LOBYTE(v18.Ptr) = 0;
   v9 = 0LL;
-  v19 = 0LL;
+  v19.Ptr = 0LL;
   v10 = this + 9;
   AcquireSRWLockShared(this + 9);
   Ptr = this[6].Ptr;
@@ -55,15 +55,15 @@ __int64 __fastcall winrt::immersive_shell_component::QueryService(
   }
   if ( i == Ptr )
   {
-    v14 = v18;
+    v14 = (char)v18.Ptr;
   }
   else
   {
     v14 = 1;
     if ( i[2] )
     {
-      v9 = (__int64 (__fastcall ***)(_QWORD, const struct _GUID *, void **))i[2];
-      v19 = v9;
+      v9 = (__int64 (__fastcall ***)(void *, const struct _GUID *, void **))i[2];
+      v19.Ptr = v9;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v19);
     }
   }
@@ -78,7 +78,7 @@ __int64 __fastcall winrt::immersive_shell_component::QueryService(
       v16 = (**v9)(v9, a3, a4);
       if ( v16 < 0 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v19);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v19);
         return (unsigned int)v16;
       }
     }
@@ -92,34 +92,35 @@ __int64 __fastcall winrt::immersive_shell_component::QueryService(
     }
     goto LABEL_15;
   }
-  winrt::immersive_shell_component::get_site<IServiceProvider>(v8, &v18);
-  if ( v18 )
+  winrt::immersive_shell_component::get_site<IServiceProvider>(v8, (__int64 *)&v18);
+  if ( v18.Ptr )
   {
-    v17 = (*(__int64 (__fastcall **)(__int64, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)v18 + 24LL))(
-            v18,
+    v17 = (*(__int64 (__fastcall **)(PVOID, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)v18.Ptr
+                                                                                                + 24LL))(
+            v18.Ptr,
             a2,
             a3,
             a4);
     if ( v17 >= 0 )
     {
-      if ( v18 )
+      if ( v18.Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v18);
       }
 LABEL_15:
       if ( v9 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v19);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v19);
       }
       return 0LL;
     }
-    if ( v18 )
+    if ( v18.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v18);
     }
     if ( v9 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v19);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v19);
     }
     return (unsigned int)v17;
   }
@@ -127,7 +128,7 @@ LABEL_15:
   {
     if ( v9 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v19);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v19);
     }
     return 2147500033LL;
   }

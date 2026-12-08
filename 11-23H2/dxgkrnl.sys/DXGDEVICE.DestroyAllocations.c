@@ -180,7 +180,7 @@ void __fastcall DXGDEVICE::DestroyAllocations(
   __int64 v131; // [rsp+190h] [rbp+10h]
   char v132; // [rsp+198h] [rbp+18h]
   _BYTE v133[16]; // [rsp+1A0h] [rbp+20h] BYREF
-  _BYTE v134[16]; // [rsp+1B0h] [rbp+30h] BYREF
+  char v134[16]; // [rsp+1B0h] [rbp+30h] BYREF
   char v135[8]; // [rsp+1C0h] [rbp+40h] BYREF
   _KAPC_STATE ApcState; // [rsp+1C8h] [rbp+48h] BYREF
   _BYTE v137[128]; // [rsp+200h] [rbp+80h] BYREF
@@ -221,7 +221,7 @@ void __fastcall DXGDEVICE::DestroyAllocations(
   v125 = 0LL;
   if ( v10 && a3 )
   {
-    v77 = ((__int64 (*)(void))WdLogNewEntry5_WdTrace)();
+    v77 = WdLogNewEntry5_WdTrace(v14);
     *(_QWORD *)(v77 + 24) = v10;
     v14 = *((_QWORD *)v10 + 1);
     v13 = *(_QWORD *)(v14 + 40);

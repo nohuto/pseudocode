@@ -39,5 +39,5 @@ LABEL_3:
     NtSetInformationWorkerFactory(v6, WorkerFactoryBindingCount, &WorkerFactoryInformation, 4u);
   }
 LABEL_4:
-  TppCleanupGroupMemberDestroy(a1);
+  TppCleanupGroupMemberDestroy((_TP_IO *)a1);
 }

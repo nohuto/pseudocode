@@ -18,19 +18,21 @@ __int64 __fastcall SHELL32_CNetFolderUI_CreateInstance(__int64 a1, _DWORD *a2, _
 {
   int v5; // eax
   unsigned int v6; // ebx
-  __int64 (__fastcall *v7)(__int64, _DWORD *, __int64 *); // rax
+  HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   int Interface; // eax
-  Microsoft::WRL::Details *v9; // rcx
-  Microsoft::WRL::Details *v11; // rcx
+  struct IUnknown *v9; // rcx
+  struct IUnknown *v11; // rcx
   int v12[2]; // [rsp+20h] [rbp-38h] BYREF
-  Microsoft::WRL::Details *v13; // [rsp+28h] [rbp-30h] BYREF
+  struct IUnknown *v13; // [rsp+28h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
   *(_QWORD *)v12 = a1;
   *a3 = 0LL;
   v13 = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
-  v5 = Microsoft::WRL::Details::MakeAndInitialize<CNetFolderUI,IUnknown,IShellFolder * &>(&v13, (__int64 *)v12);
+  v5 = Microsoft::WRL::Details::MakeAndInitialize<CNetFolderUI,IUnknown,IShellFolder * &>(
+         (Microsoft::WRL::Details **)&v13,
+         (__int64 *)v12);
   v6 = v5;
   if ( v5 < 0 )
   {
@@ -43,27 +45,27 @@ __int64 __fastcall SHELL32_CNetFolderUI_CreateInstance(__int64 a1, _DWORD *a2, _
     if ( v13 )
     {
       v13 = 0LL;
-      (*(void (__fastcall **)(Microsoft::WRL::Details *))(*(_QWORD *)v11 + 16LL))(v11);
+      ((void (__fastcall *)(struct IUnknown *))v11->lpVtbl->Release)(v11);
     }
   }
   else
   {
-    v7 = **(__int64 (__fastcall ***)(__int64, _DWORD *, __int64 *))v13;
-    if ( v7 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface )
+    QueryInterface = v13->lpVtbl->QueryInterface;
+    if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface(
                     (__int64)v13,
                     a2,
                     a3);
     }
-    else if ( v7 == Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>> )
+    else if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>> )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>>(
-                    (__int64)v13,
-                    a2,
+                    v13,
+                    (GUID *)a2,
                     a3);
     }
-    else if ( v7 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface )
+    else if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface )
     {
       Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>::QueryInterface(
                     (__int64)v13,
@@ -72,7 +74,7 @@ __int64 __fastcall SHELL32_CNetFolderUI_CreateInstance(__int64 a1, _DWORD *a2, _
     }
     else
     {
-      Interface = v7((__int64)v13, a2, a3);
+      Interface = ((__int64 (__fastcall *)(struct IUnknown *, _DWORD *, __int64 *))QueryInterface)(v13, a2, a3);
     }
     v6 = Interface;
     if ( Interface >= 0 )
@@ -86,7 +88,7 @@ __int64 __fastcall SHELL32_CNetFolderUI_CreateInstance(__int64 a1, _DWORD *a2, _
       if ( v13 )
       {
         v13 = 0LL;
-        (*(void (__fastcall **)(Microsoft::WRL::Details *))(*(_QWORD *)v9 + 16LL))(v9);
+        ((void (__fastcall *)(struct IUnknown *))v9->lpVtbl->Release)(v9);
       }
     }
   }

@@ -15,7 +15,7 @@
 
 void __fastcall TouchGestureProcessor::FinishPreviousGestureIfNeeded(__int64 a1, __int64 **a2)
 {
-  __int64 *v2; // rbx
+  RTL_SRWLOCK *v2; // rbx
   __int64 *v3; // rcx
   __int64 v4; // rax
   __int64 (__fastcall *v5)(__int64 *, _DWORD *); // rax
@@ -26,7 +26,7 @@ void __fastcall TouchGestureProcessor::FinishPreviousGestureIfNeeded(__int64 a1,
   volatile signed __int32 *v10; // [rsp+50h] [rbp+10h] BYREF
   volatile signed __int32 *v11; // [rsp+60h] [rbp+20h] BYREF
 
-  v2 = (__int64 *)(a1 + 8);
+  v2 = (RTL_SRWLOCK *)(a1 + 8);
   v3 = *(__int64 **)(a1 + 8);
   if ( v3 && v3 != *a2 )
   {

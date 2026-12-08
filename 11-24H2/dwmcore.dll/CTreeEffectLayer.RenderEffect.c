@@ -25,7 +25,7 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
         const void **a2,
         __m128 *a3,
         __m128 *a4,
-        float *a5)
+        struct D2D_SIZE_F *a5)
 {
   char v8; // r14
   signed __int32 v9; // eax
@@ -47,11 +47,11 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
   FLOAT v26; // xmm4_4
   double v27; // xmm2_8
   double v28; // xmm2_8
-  double v29; // xmm2_8
+  double height; // xmm2_8
   double v30; // xmm2_8
   int v31; // eax
   __int64 v32; // rax
-  char *v33; // rdx
+  const void **v33; // rdx
   int v34; // [rsp+28h] [rbp-61h]
   _DWORD v35[6]; // [rsp+48h] [rbp-41h] BYREF
   struct D2D_RECT_F v36; // [rsp+60h] [rbp-29h] BYREF
@@ -69,7 +69,7 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
     }
     else
     {
-      CDrawingContext::GetClipBoundsWorld((__int64)a2, &v36.left);
+      CDrawingContext::GetClipBoundsWorld((__int64)a2, (_EVENT_DATA_DESCRIPTOR *)&v36);
       if ( v36.right > v36.left && v36.bottom > v36.top )
       {
         v11 = CDrawingContext::PushTransformInternal(a2, 0LL, a3, 0, 1);
@@ -94,12 +94,12 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
             if ( g_LockAndReadLayer )
             {
               v32 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 1) + 144LL))(*((_QWORD *)this + 1));
-              v33 = (char *)(a2 + 3);
+              v33 = a2 + 3;
               if ( !a2 )
               {
                 v33 = 0LL;
               }
-              (*(void (__fastcall **)(__int64, char *))(*(_QWORD *)v32 + 112LL))(v32, v33);
+              (*(void (__fastcall **)(__int64, const void **))(*(_QWORD *)v32 + 112LL))(v32, v33);
             }
             v14 = *((_QWORD *)this + 32);
             if ( *((_QWORD *)this + 31) )
@@ -109,8 +109,7 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
               {
                 CTreeEffectLayer::PushLayerTransformOnExplicitSurfaceInput(this);
                 *(_QWORD *)(v15 + 8) = this;
-                v16 = (*(__int64 (__fastcall **)(_QWORD, const void **, float *, _QWORD))(**((_QWORD **)this + 31)
-                                                                                        + 200LL))(
+                v16 = (*(__int64 (__fastcall **)(_QWORD, const void **, struct D2D_SIZE_F *, _QWORD))(**((_QWORD **)this + 31) + 200LL))(
                         *((_QWORD *)this + 31),
                         a2,
                         a5,
@@ -139,17 +138,17 @@ __int64 __fastcall CTreeEffectLayer::RenderEffect(
                 v36.top = v22 - _mm_cvtepi32_ps(v24).m128_f32[0];
                 v26 = v36.top + *((float *)this + 60);
                 v36.left = v21 - _mm_cvtepi32_ps(v23).m128_f32[0];
-                v27 = *a5 - 0.0;
+                v27 = a5->width - 0.0;
                 v36.right = v36.left + *((float *)this + 59);
                 v36.bottom = v26;
                 v28 = v27 / (v36.right - v36.left);
                 *(float *)v24.m128i_i32 = v28;
                 v35[0] = v24.m128i_i32[0];
                 *(double *)v24.m128i_i64 = 0.0 - v28 * v36.left;
-                v29 = a5[1];
+                height = a5->height;
                 *(float *)v24.m128i_i32 = *(double *)v24.m128i_i64;
                 v35[4] = v24.m128i_i32[0];
-                v30 = (v29 - 0.0) / (v26 - v36.top);
+                v30 = (height - 0.0) / (v26 - v36.top);
                 *(float *)v24.m128i_i32 = v30;
                 v35[3] = v24.m128i_i32[0];
                 *(float *)&v35[5] = 0.0 - v30 * v36.top;

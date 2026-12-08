@@ -22,7 +22,7 @@ void __fastcall VirtualDestopSwitcherViewChangeNotificationProxy::~VirtualDestop
   wistd::function<long (unsigned long)>::~function<long (unsigned long)>((__int64)this + 32);
   if ( *((_QWORD *)this + 3) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 3);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 3);
   }
   winrt::impl::root_implements<SnapLayoutProvider,IInspectable>::~root_implements<SnapLayoutProvider,IInspectable>((__int64)this + 8);
 }

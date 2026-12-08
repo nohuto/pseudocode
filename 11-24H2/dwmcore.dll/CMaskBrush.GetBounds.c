@@ -58,7 +58,7 @@ __int64 __fastcall CMaskBrush::GetBounds(__int64 a1, struct D2D_SIZE_F *a2, __in
                                                                                                   + 184LL);
         if ( (char *)v11 == (char *)CNineGridBrush::GetBounds )
         {
-          v12 = CNineGridBrush::GetBounds((__int64)v10, a2, (__int64)&v22);
+          v12 = CNineGridBrush::GetBounds((__int64)v10, a2, &v22);
         }
         else if ( v11 == CSurfaceBrush::GetBounds )
         {

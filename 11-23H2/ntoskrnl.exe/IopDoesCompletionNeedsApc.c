@@ -6,14 +6,14 @@
  *     IoGetRequestorProcess
  */
 
-bool __fastcall IopDoesCompletionNeedsApc(__int64 a1)
+bool __fastcall IopDoesCompletionNeedsApc(PIRP a1)
 {
-  int v1; // eax
+  NTSTATUS Status; // eax
   bool result; // al
 
-  result = (*(_BYTE *)(a1 + 16) & 0x50) == 0x50
-        && (v1 = *(_DWORD *)(a1 + 48), v1 != -2147483626)
-        && (v1 & 0xC0000000) != 0xC0000000
-        && IoGetRequestorProcess((PIRP)a1) != KeGetCurrentThread()->ApcState.Process;
+  result = (a1->Flags & 0x50) == 0x50
+        && (Status = a1->IoStatus.Status, Status != STATUS_VERIFY_REQUIRED)
+        && (Status & 0xC0000000) != 0xC0000000
+        && IoGetRequestorProcess(a1) != KeGetCurrentThread()->ApcState.Process;
   return result;
 }

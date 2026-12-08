@@ -44,7 +44,7 @@ void __fastcall NtfsRemoveLink(__int64 a1, LARGE_INTEGER *a2, __int64 a3, const 
   void *v15; // rcx
   __int64 v16; // rcx
   _OWORD *v17; // r8
-  char v18; // si
+  __int64 v18; // rsi
   __int64 v19; // r8
   __int64 v20; // r9
   LARGE_INTEGER *v21; // rdx
@@ -228,7 +228,7 @@ LABEL_21:
   NtfsDeleteIndexEntry(a1, a3, v12, (__int64)&a2[1], 0, 0LL);
   v18 = *(_BYTE *)(v12 + 65) & 3;
   NtfsDeleteAttributeRecord(a1, (__int64)a2, 7, (int **)&v39);
-  if ( (v18 & 3) != 0 && v18 != 3 )
+  if ( (v18 & 3) != 0 && (_BYTE)v18 != 3 )
   {
     NtfsRemoveLinkViaFlags(a1, (__int64)a2, a3, (v18 & 1) + 1, a5, 0LL);
   }

@@ -175,8 +175,8 @@ __int64 __fastcall MiZeroPageCalibrate(int *a1)
         *(_BYTE *)(((unsigned __int64)&v41 & 0xFFFFFFFFFFFFFFC0uLL) + 0x65) = 0;
         do
         {
-          *(_BYTE *)(v1 + 102 + v25) = 0;
-          *(_DWORD *)(((unsigned __int64)&v41 & 0xFFFFFFFFFFFFFFC0uLL) + 0x70 + 4 * v25++) = 0;
+          *(_BYTE *)(v1 + v25 + 102) = 0;
+          *(_DWORD *)(((unsigned __int64)&v41 & 0xFFFFFFFFFFFFFFC0uLL) + 4 * v25++ + 0x70) = 0;
         }
         while ( v25 < 2 );
         do

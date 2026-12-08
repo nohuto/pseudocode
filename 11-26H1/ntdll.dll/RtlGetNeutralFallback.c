@@ -21,7 +21,7 @@ __int64 __fastcall RtlGetNeutralFallback(__int64 a1, wchar_t *a2, _UNICODE_STRIN
   __int64 v9; // r13
   __int64 v10; // rsi
   int i; // ebx
-  const wchar_t *v12; // rcx
+  wchar_t *v12; // rcx
   int j; // ecx
   __int64 v14; // r8
   __int64 v15; // rdx
@@ -32,7 +32,7 @@ __int64 __fastcall RtlGetNeutralFallback(__int64 a1, wchar_t *a2, _UNICODE_STRIN
   __int64 v20; // r8
   __int64 v21; // rdx
   __int64 v22; // rax
-  const wchar_t *v23; // rcx
+  wchar_t *v23; // rcx
   size_t v24; // rax
   unsigned int v25; // edx
   unsigned __int64 v26; // rdi
@@ -63,7 +63,7 @@ __int64 __fastcall RtlGetNeutralFallback(__int64 a1, wchar_t *a2, _UNICODE_STRIN
       {
         for ( i = 0; i < *(unsigned __int16 *)(v10 + 6); ++i )
         {
-          v12 = (const wchar_t *)(*(_QWORD *)(v10 + 24) + 2LL * *(__int16 *)(*(_QWORD *)(v10 + 16) + 2LL * i));
+          v12 = (wchar_t *)(*(_QWORD *)(v10 + 24) + 2LL * *(__int16 *)(*(_QWORD *)(v10 + 16) + 2LL * i));
           if ( v12 == a2 || !wcsicmp(v12, a2) )
           {
             if ( i < 0 )
@@ -107,8 +107,8 @@ LABEL_13:
             v21 = *(__int16 *)(*(_QWORD *)(v20 + 16) + 2 * v19);
             v22 = *(_QWORD *)(v20 + 24);
             *(_QWORD *)&a3->Length = 0LL;
-            v23 = (const wchar_t *)(v22 + 2 * v21);
-            a3->Buffer = (wchar_t *)v23;
+            v23 = (wchar_t *)(v22 + 2 * v21);
+            a3->Buffer = v23;
             if ( v23 )
             {
               v24 = 2 * wcslen(v23);

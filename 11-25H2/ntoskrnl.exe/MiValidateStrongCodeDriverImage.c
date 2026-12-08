@@ -6,15 +6,15 @@
  *     <none>
  */
 
-__int64 __fastcall MiValidateStrongCodeDriverImage(__int64 a1)
+__int64 __fastcall MiValidateStrongCodeDriverImage(PIMAGE_NT_HEADERS a1)
 {
   unsigned int *v1; // rdx
   unsigned int *v2; // r10
   unsigned int v3; // r8d
   __int64 v5; // r9
 
-  v1 = (unsigned int *)(a1 + *(unsigned __int16 *)(a1 + 20) + 24LL);
-  v2 = &v1[10 * *(unsigned __int16 *)(a1 + 6)];
+  v1 = (unsigned int *)((char *)&a1->OptionalHeader.Magic + a1->FileHeader.SizeOfOptionalHeader);
+  v2 = &v1[10 * a1->FileHeader.NumberOfSections];
   while ( v1 < v2 )
   {
     v3 = v1[9];

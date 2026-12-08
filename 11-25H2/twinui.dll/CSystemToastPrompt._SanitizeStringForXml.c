@@ -30,7 +30,13 @@ __int64 __fastcall CSystemToastPrompt::_SanitizeStringForXml(CSystemToastPrompt 
   v18 = 0;
   sourceString = 0LL;
   StringRawBuffer = WindowsGetStringRawBuffer(a2, &v18);
-  v7 = _AllocStringWorker<CTCoAllocPolicy>(v6, v5, &pszDefault, v18 + 1, v17, &sourceString);
+  v7 = _AllocStringWorker<CTCoAllocPolicy>(
+         v6,
+         v5,
+         &pszDefault,
+         (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(v18 + 1),
+         v17,
+         &sourceString);
   v8 = (WCHAR *)sourceString;
   String = v7;
   if ( v7 >= 0 )

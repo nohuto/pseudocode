@@ -17,7 +17,7 @@ __int64 __fastcall PeoplePaneViewManager::FindPendingShareViewInfoByContactId(RT
   int v10; // eax
   unsigned int v11; // ebx
 
-  std::shared_ptr<PeoplePaneViewInfo>::reset(a3);
+  std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a3);
   v6 = a1 + 16;
   AcquireSRWLockShared(a1 + 16);
   Ptr = a1[18].Ptr;

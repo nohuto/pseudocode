@@ -19,7 +19,7 @@ void s_CreateAndShowTransparentOverlay(void)
 
   *(_QWORD *)&WndClass.style = 512LL;
   WndClass.lpfnWndProc = (WNDPROC)s_OverlayProc;
-  WndClass.hInstance = &_ImageBase;
+  WndClass.hInstance = (HINSTANCE)&_ImageBase;
   *(_QWORD *)&WndClass.cbClsExtra = 0LL;
   WndClass.hIcon = 0LL;
   WndClass.lpszMenuName = 0LL;

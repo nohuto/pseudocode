@@ -28,7 +28,7 @@ __int64 __fastcall winrt::impl::delegate<winrt::Windows::Foundation::TypedEventH
         v3);
     }
     v5 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)(a1 + 16) + 696LL), &v5);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(*(_QWORD *)(a1 + 16) + 696LL), &v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
     *(_BYTE *)(*(_QWORD *)(a1 + 16) + 768LL) = 0;
     result = 0LL;

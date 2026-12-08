@@ -23,7 +23,7 @@ void __fastcall CUser::NotifyPasswordExpirationIfNecessary(CUser *this)
   int v6; // ebx
   __int64 v7; // rcx
   int v8; // r15d
-  LONG dwHighDateTime; // eax
+  DWORD dwHighDateTime; // eax
   int ShouldPasswordExpirationWarningBeDisplayed; // ebx
   unsigned int WinlogonDWORD; // eax
   unsigned int v12; // r13d
@@ -57,15 +57,11 @@ void __fastcall CUser::NotifyPasswordExpirationIfNecessary(CUser *this)
   v6 = v5;
   if ( v5 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x45u,
-        (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
-        v5);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x45u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, v5);
     }
     v16 = L"LsaLookupUserAccountTypeFailed";
     goto LABEL_24;
@@ -82,12 +78,12 @@ void __fastcall CUser::NotifyPasswordExpirationIfNecessary(CUser *this)
       dwHighDateTime = v21.dwHighDateTime;
       goto LABEL_5;
     }
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x46u,
         (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
         PwdResetInfo);
@@ -111,12 +107,12 @@ LABEL_5:
   {
     goto LABEL_53;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     WPP_SF_ll(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x47u,
       (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
       v23,
@@ -131,15 +127,11 @@ LABEL_53:
       v14 = v13;
       if ( v13 )
       {
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_D(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x49u,
-            (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
-            v13);
+          WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x49u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, v13);
         }
         v15 = L"WlRemindersClearFailed";
         goto LABEL_16;
@@ -162,15 +154,11 @@ LABEL_48:
       v14 = v18;
       if ( v18 )
       {
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_D(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x48u,
-            (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids,
-            v18);
+          WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x48u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, v18);
         }
         v15 = L"WlRemindersDisplayFailed";
         goto LABEL_16;

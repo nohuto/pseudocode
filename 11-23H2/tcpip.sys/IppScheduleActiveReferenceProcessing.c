@@ -17,7 +17,7 @@ _DWORD *__fastcall IppScheduleActiveReferenceProcessing(__int64 a1, __int64 a2, 
   int v5; // esi
   char v6; // bp
   _DWORD *result; // rax
-  __int64 v10; // r9
+  _DWORD *v10; // r9
 
   v5 = a4;
   v6 = a3;
@@ -28,7 +28,7 @@ _DWORD *__fastcall IppScheduleActiveReferenceProcessing(__int64 a1, __int64 a2, 
     if ( result[5] != 131 )
     {
       result = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x30uLL, 'gnpI');
-      v10 = (__int64)result;
+      v10 = result;
       if ( result )
       {
         _InterlockedAdd((volatile signed __int32 *)(a1 + 152), 1u);
@@ -36,13 +36,13 @@ _DWORD *__fastcall IppScheduleActiveReferenceProcessing(__int64 a1, __int64 a2, 
         {
           CarAcquireCacheAwareReference(*(_QWORD *)(a2 + 32), 1);
         }
-        *(_DWORD *)(v10 + 32) = a5;
-        *(_QWORD *)(v10 + 16) = a1;
-        *(_QWORD *)(v10 + 8) = IppActiveReferenceWorker;
-        *(_BYTE *)(v10 + 24) = v6;
-        *(_DWORD *)(v10 + 28) = v5;
-        *(_QWORD *)(v10 + 40) = a2;
-        return (_DWORD *)NetioInsertWorkQueue(a1 + 248, v10);
+        v10[8] = a5;
+        *((_QWORD *)v10 + 2) = a1;
+        *((_QWORD *)v10 + 1) = IppActiveReferenceWorker;
+        *((_BYTE *)v10 + 24) = v6;
+        v10[7] = v5;
+        *((_QWORD *)v10 + 5) = a2;
+        return (_DWORD *)NetioInsertWorkQueue(a1 + 248, (__int64)v10);
       }
     }
   }

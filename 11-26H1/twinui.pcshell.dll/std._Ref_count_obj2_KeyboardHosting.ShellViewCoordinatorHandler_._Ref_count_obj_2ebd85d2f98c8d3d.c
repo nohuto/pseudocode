@@ -14,7 +14,7 @@ __int64 __fastcall std::_Ref_count_obj2<KeyboardHosting::ShellViewCoordinatorHan
         int *a2)
 {
   __int64 *v3; // rbx
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   int v6; // [rsp+30h] [rbp+8h] BYREF
   char v7; // [rsp+38h] [rbp+10h] BYREF
   __int64 v8; // [rsp+40h] [rbp+18h]
@@ -34,9 +34,9 @@ __int64 __fastcall std::_Ref_count_obj2<KeyboardHosting::ShellViewCoordinatorHan
   *(_QWORD *)(a1 + 64) = 0LL;
   *(_BYTE *)(a1 + 72) = 0;
   *(_QWORD *)(a1 + 80) = 0LL;
-  v4 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                    (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v7,
-                    (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v6);
+  v4 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                            (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v7,
+                            (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v6);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v3, v4);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
   return a1;

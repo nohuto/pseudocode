@@ -26,11 +26,11 @@ _QWORD *__fastcall std::_Pop_heap_hole_by_index<std::shared_ptr<PenWorkspace::Di
   for ( i = a2; i < v8; v9 = i )
   {
     i = 2LL - (a5(a1 + 16 * (2 * i + 2), a1 + 16 * (2 * i + 2) - 16) != 0) + 2 * i;
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 16 * v9), (__int64 *)(a1 + 16 * i));
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 16 * v9), (HSTRING_HEADER *)(a1 + 16 * i));
   }
   if ( i == v8 && (a3 & 1) == 0 )
   {
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 16 * v9), (__int64 *)(16 * a3 + a1 - 16));
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 16 * v9), (HSTRING_HEADER *)(16 * a3 + a1 - 16));
     v9 = v5;
   }
   if ( a2 < v9 )
@@ -42,10 +42,12 @@ _QWORD *__fastcall std::_Pop_heap_hole_by_index<std::shared_ptr<PenWorkspace::Di
       {
         break;
       }
-      std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 16 * v9), (__int64 *)(a1 + 16 * ((v9 - 1) >> 1)));
+      std::shared_ptr<KBViewInfo>::operator=(
+        (HSTRING_HEADER *)(a1 + 16 * v9),
+        (HSTRING_HEADER *)(a1 + 16 * ((v9 - 1) >> 1)));
       v9 = (v9 - 1) >> 1;
     }
     while ( a2 < v13 );
   }
-  return std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 16 * v9), a4);
+  return std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 16 * v9), (HSTRING_HEADER *)a4);
 }

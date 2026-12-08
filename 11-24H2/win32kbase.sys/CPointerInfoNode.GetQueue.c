@@ -19,10 +19,10 @@ struct CInputDest *__fastcall CPointerInfoNode::GetQueue(CPointerInfoNode *this,
 {
   __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // r8
-  int v7; // eax
-  __int64 v8; // rdi
-  __int64 v9; // rax
+  int v6; // eax
+  __int64 v7; // rdi
+  __int64 v8; // rax
+  __int64 v9; // r8
   bool v10; // zf
   char v11; // al
   PERESOURCE *v12; // rdi
@@ -40,12 +40,12 @@ struct CInputDest *__fastcall CPointerInfoNode::GetQueue(CPointerInfoNode *this,
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 649);
   }
-  v7 = *((_DWORD *)this + 111);
+  v6 = *((_DWORD *)this + 111);
   *a2 = 0;
-  if ( !v7 )
+  if ( !v6 )
   {
 LABEL_10:
-    v12 = *(PERESOURCE **)(W32GetUserSessionState(v5, v4, v6) + 3256);
+    v12 = *(PERESOURCE **)(W32GetUserSessionState(v5, v4) + 3256);
     PointerCaptureData = CTouchProcessor::GetPointerCaptureData(v12, *((_QWORD *)this + 2));
     if ( PointerCaptureData )
     {
@@ -70,11 +70,11 @@ LABEL_10:
     return 0LL;
   }
   v5 = *((_QWORD *)this + 24);
-  if ( v7 == 2 )
+  if ( v6 == 2 )
   {
-    v8 = *((_QWORD *)this + 54);
-    v9 = HMValidateHandleNoSecure(v5, 1);
-    if ( !v9 || (v10 = v9 == v8, v11 = 1, !v10) )
+    v7 = *((_QWORD *)this + 54);
+    v8 = HMValidateHandleNoSecure(v5, 1);
+    if ( !v8 || (v10 = v8 == v7, v11 = 1, !v10) )
     {
       v11 = 0;
     }
@@ -90,7 +90,7 @@ LABEL_9:
   }
   else
   {
-    if ( v7 != 1 )
+    if ( v6 != 1 )
     {
       goto LABEL_9;
     }
@@ -117,7 +117,7 @@ LABEL_31:
       return 0LL;
     }
     v21 = *((_QWORD *)this + 54);
-    v22 = ValidateHbwnd(v20, v4, v6);
+    v22 = ValidateHbwnd(v20, v4, v9);
   }
   if ( !v22 || v22 != v21 )
   {

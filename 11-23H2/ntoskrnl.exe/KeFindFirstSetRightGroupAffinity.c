@@ -21,15 +21,15 @@
  *     <none>
  */
 
-__int64 __fastcall KeFindFirstSetRightGroupAffinity(__int64 a1)
+__int64 __fastcall KeFindFirstSetRightGroupAffinity(_GROUP_AFFINITY *a1)
 {
-  unsigned __int64 v2; // rcx
+  unsigned __int64 Mask; // rcx
 
-  v2 = *(_QWORD *)a1;
-  if ( !v2 )
+  Mask = a1->Mask;
+  if ( !Mask )
   {
     return 0xFFFFFFFFLL;
   }
-  _BitScanForward64(&v2, v2);
-  return (unsigned int)KiProcessorNumberToIndexMappingTable[64 * *(unsigned __int16 *)(a1 + 8) + (unsigned int)v2];
+  _BitScanForward64(&Mask, Mask);
+  return (unsigned int)KiProcessorNumberToIndexMappingTable[64 * a1->Group + (unsigned int)Mask];
 }

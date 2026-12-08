@@ -68,8 +68,8 @@ __int64 __fastcall RtlpFreeHeapInternal(__int64 a1, unsigned __int64 a2, int a3,
   unsigned __int64 v36; // r8
   __int16 v37; // ax
   int v38; // ecx
-  BOOL v39; // r8d
-  unsigned __int64 v40; // r8
+  _BOOL8 v39; // r8
+  __int64 v40; // r8
   unsigned __int64 v41; // r14
   __int16 v42; // ax
   int v43; // eax
@@ -258,7 +258,7 @@ LABEL_159:
       }
       else
       {
-        v61 = RtlCSparseBitmapBitmaskRead((__int64)&::BaseAddress, 2 * ((v8 - qword_180188A88) >> 20));
+        v61 = RtlCSparseBitmapBitmaskRead((__int64)::BaseAddress, 2 * ((v8 - qword_180188A88) >> 20));
         if ( !v61 || (v43 = v61 - 1, v43 == 2) )
         {
           v51 = RtlpHpLargeFree(a1, v8, v13) != 0;
@@ -431,7 +431,7 @@ LABEL_56:
     }
     else
     {
-      v60 = RtlCSparseBitmapBitmaskRead((__int64)&::BaseAddress, 2 * ((v8 - qword_180188A88) >> 20));
+      v60 = RtlCSparseBitmapBitmaskRead((__int64)::BaseAddress, 2 * ((v8 - qword_180188A88) >> 20));
       if ( !v60 || (v16 = v60 - 1, v16 == 2) )
       {
         v40 = RtlpHpLargeAllocSize(a1, v8, v13, (int *)&v136);
@@ -552,7 +552,7 @@ LABEL_56:
           }
           else
           {
-            v39 = 0;
+            LODWORD(v39) = 0;
           }
           LODWORD(v136) = v39;
           v40 = v35;
@@ -569,7 +569,7 @@ LABEL_56:
     }
     v14 = a5;
 LABEL_33:
-    if ( v40 != -1LL )
+    if ( v40 != -1 )
     {
       if ( a4 )
       {

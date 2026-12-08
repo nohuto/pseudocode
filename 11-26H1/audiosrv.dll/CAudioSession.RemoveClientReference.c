@@ -49,11 +49,11 @@ __int64 __fastcall CAudioSession::RemoveClientReference(CAudioSession *this, cha
   if ( _InterlockedExchangeAdd((volatile signed __int32 *)this + 82, 0xFFFFFFFF) == 1 )
   {
     (*(void (__fastcall **)(CAudioSession *))(*(_QWORD *)this + 256LL))(this);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Cu, (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Cu, (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids);
     }
 LABEL_7:
     if ( this )
@@ -226,12 +226,12 @@ LABEL_40:
     _WorkTask::`scalar deleting destructor'((_WorkTask *)v11);
     goto LABEL_40;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_qdd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x3Du,
       (__int64)&WPP_8e8ffb3e526439d0704926ed02d12d50_Traceguids,
       this,

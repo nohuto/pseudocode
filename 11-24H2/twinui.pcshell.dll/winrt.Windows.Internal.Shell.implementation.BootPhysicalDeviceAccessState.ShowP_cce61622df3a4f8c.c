@@ -42,7 +42,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootPhysicalDev
   __int64 **v10; // rbx
   unsigned int *v11; // rax
   __int64 *v12; // rbx
-  __int64 *v13; // rax
+  winrt::impl::implements_delegate_base **v13; // rax
   volatile signed __int32 *v14; // [rsp+50h] [rbp-59h] BYREF
   volatile signed __int32 *v15; // [rsp+58h] [rbp-51h] BYREF
   volatile signed __int32 *v16; // [rsp+60h] [rbp-49h] BYREF
@@ -109,7 +109,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootPhysicalDev
     winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
       v10,
       v11,
-      (unsigned int *)&pt,
+      &pt,
       &v25);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v26);
   }
@@ -122,12 +122,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::BootPhysicalDev
     v22 = v14;
     v17 = 1200000000LL;
     v24 = 7;
-    v13 = (__int64 *)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-                       (winrt::impl::implements_delegate_base **)*a2,
-                       &v18);
+    v13 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
+            (winrt::impl::implements_delegate_base **)*a2,
+            &v18);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-      v13,
-      &v26);
+      (RTL_SRWLOCK *)v13,
+      (RECT *)&v26);
     winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Show(
       v12,
       &v25,

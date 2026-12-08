@@ -297,7 +297,7 @@ LABEL_5:
     }
     else if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(BugCheckParameter2);
+      ExfReleasePushLockShared((signed __int64 *)BugCheckParameter2);
     }
     KeAbPostRelease(BugCheckParameter2);
     KeLeaveCriticalRegionThread();

@@ -17,7 +17,7 @@ NTSTATUS IoSetShadowFileInformation(PFILE_OBJECT FileObject, PFILE_OBJECT Backin
   __int64 *v9; // [rsp+48h] [rbp+20h] BYREF
 
   v9 = 0LL;
-  result = IopAllocateFileObjectExtension((__int64)FileObject, &v9, 0);
+  result = IopAllocateFileObjectExtension(FileObject, &v9, 0);
   if ( result >= 0 )
   {
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x10uLL, 'fSoI');

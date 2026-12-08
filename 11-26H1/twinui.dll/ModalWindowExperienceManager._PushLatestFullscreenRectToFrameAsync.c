@@ -54,7 +54,7 @@ __int64 __fastcall ModalWindowExperienceManager::_PushLatestFullscreenRectToFram
       Init_thread_header(&dword_1804E1250);
       if ( dword_1804E1250 == -1 )
       {
-        dword_1804E1254 = SHTaskPoolGetUniqueContext();
+        dword_1804E1254 = SHTaskPoolGetUniqueContext(v8);
         Init_thread_footer(&dword_1804E1250);
       }
     }

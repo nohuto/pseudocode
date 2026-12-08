@@ -22,7 +22,7 @@ void __fastcall wil::com_ptr_t<Windows::Foundation::Collections::Internal::Agile
     v3 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
            v2,
            &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-           a2);
+           (struct IInspectable *)a2);
     if ( v3 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(

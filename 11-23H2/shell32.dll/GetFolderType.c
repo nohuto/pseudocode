@@ -41,7 +41,7 @@ GUID *__fastcall GetFolderType(GUID *a1, __int64 a2, unsigned __int16 *a3, const
   int (__fastcall *v18)(_QWORD, GUID *, __int64 *); // rdi
   const unsigned __int16 **v19; // rdx
   char v20; // al
-  const GUID *v21; // rcx
+  GUID *v21; // rcx
   void **ppv; // [rsp+20h] [rbp-E0h]
   IPropertyBag *propBag; // [rsp+30h] [rbp-D0h] BYREF
   PROPVARIANT pvar; // [rsp+38h] [rbp-C8h] BYREF
@@ -243,10 +243,10 @@ LABEL_48:
   if ( _(&FOLDERTYPEID_Invalid, a1) )
   {
     v20 = ShouldUseStorageProviderViews((Windows::Internal::SyncRootHelpers *)a3, v19);
-    v21 = &FOLDERTYPEID_StorageProviderGeneric;
+    v21 = (GUID *)&FOLDERTYPEID_StorageProviderGeneric;
     if ( !v20 )
     {
-      v21 = &FOLDERTYPEID_Generic;
+      v21 = (GUID *)&FOLDERTYPEID_Generic;
     }
     *a1 = *v21;
   }

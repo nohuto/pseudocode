@@ -81,7 +81,7 @@
  *     ZwClose
  */
 
-__int64 __fastcall PiProcessNewDeviceNode(ULONG_PTR BugCheckParameter2)
+__int64 __fastcall PiProcessNewDeviceNode(__int64 a1)
 {
   __int64 v2; // rcx
   PVOID v3; // rsi
@@ -288,18 +288,14 @@ __int64 __fastcall PiProcessNewDeviceNode(ULONG_PTR BugCheckParameter2)
   v164 = 0LL;
   if ( (byte_140EF466B & 0x10) != 0 )
   {
-    McTemplateK0p_EtwWriteTransfer(
-      v2,
-      (const EVENT_DESCRIPTOR *)KMPnPEvt_ProcessNewDevice_Start,
-      0LL,
-      BugCheckParameter2);
+    McTemplateK0p_EtwWriteTransfer(v2, (const EVENT_DESCRIPTOR *)KMPnPEvt_ProcessNewDevice_Start, 0LL, a1);
   }
   v155 = 0;
   v154 = 0;
   v3 = 0LL;
   v159 = 0;
   LowPart = SharedUserData.SystemTime.LowPart;
-  v5 = *(_QWORD **)(BugCheckParameter2 + 32);
+  v5 = *(_QWORD **)(a1 + 32);
   v173 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
   LOBYTE(LowPart) = 0;
   LODWORD(v166) = LowPart;
@@ -308,8 +304,8 @@ __int64 __fastcall PiProcessNewDeviceNode(ULONG_PTR BugCheckParameter2)
   v162 = 0;
   v171 = v5;
   PiPnpRtlBeginOperation((__int64 **)&v178);
-  PipClearDevNodeFlags(BugCheckParameter2, 0x2000000);
-  v6 = PnpQueryDeviceID(BugCheckParameter2, (wchar_t **)&v168, &v163);
+  PipClearDevNodeFlags(a1, 0x2000000);
+  v6 = PnpQueryDeviceID(a1, (wchar_t **)&v168, &v163);
   if ( v6 < 0 )
   {
     v7 = v6;
@@ -320,14 +316,14 @@ __int64 __fastcall PiProcessNewDeviceNode(ULONG_PTR BugCheckParameter2)
     v154 = v7;
   }
   v8 = PpIrpQueryCapabilities(v5, &v181);
-  PipClearDevNodeUserFlags(BugCheckParameter2, 2);
+  PipClearDevNodeUserFlags(a1, 2);
   v10 = v182;
   v11 = 0;
   if ( v8 >= 0 )
   {
     if ( (v182 & 0x20000) != 0 )
     {
-      PipSetDevNodeUserFlags(BugCheckParameter2, 2u);
+      PipSetDevNodeUserFlags(a1, 2u);
       v10 = v182;
     }
     if ( (v10 & 0x40) != 0 )
@@ -337,9 +333,9 @@ __int64 __fastcall PiProcessNewDeviceNode(ULONG_PTR BugCheckParameter2)
   }
   if ( (v10 & 0x20) != 0 )
   {
-    if ( *(_DWORD *)(BugCheckParameter2 + 568) == 4 )
+    if ( *(_DWORD *)(a1 + 568) == 4 )
     {
-      PpProfileCancelTransitioningDock(BugCheckParameter2, v9);
+      PpProfileCancelTransitioningDock(a1, v9);
     }
     v12 = 1;
   }
@@ -347,12 +343,12 @@ __int64 __fastcall PiProcessNewDeviceNode(ULONG_PTR BugCheckParameter2)
   {
     v12 = 0;
   }
-  *(_DWORD *)(BugCheckParameter2 + 568) = v12;
+  *(_DWORD *)(a1 + 568) = v12;
   v169 = -1LL;
   PnpQueryExtendedAddress(v5, &v169);
-  PnpQueryDeviceText(*(_QWORD **)(BugCheckParameter2 + 32), 0, v13, &v170);
-  PnpQueryDeviceText(*(_QWORD **)(BugCheckParameter2 + 32), 1, v14, &v172);
-  v15 = PnpIrpQueryID(*(_QWORD **)(BugCheckParameter2 + 32), 3, &P);
+  PnpQueryDeviceText(*(_QWORD **)(a1 + 32), 0, v13, &v170);
+  PnpQueryDeviceText(*(_QWORD **)(a1 + 32), 1, v14, &v172);
+  v15 = PnpIrpQueryID(*(_QWORD **)(a1 + 32), 3, &P);
   v16 = P;
   GloballyUniqueId = v15;
   v160 = P;
@@ -370,17 +366,16 @@ LABEL_24:
       goto LABEL_26;
     }
 LABEL_22:
-    PipSetDevNodeProblem(BugCheckParameter2, 9, GloballyUniqueId);
-    v18 = *(_QWORD *)(BugCheckParameter2 + 16);
+    PipSetDevNodeProblem(a1, 9, GloballyUniqueId);
+    v18 = *(_QWORD *)(a1 + 16);
     if ( (*(_DWORD *)(v18 + 396) & 0x200000) == 0 )
     {
       PipSetDevNodeFlags(v18, 0x200000u);
-      PnpSetInvalidIDEvent((const void **)(*(_QWORD *)(BugCheckParameter2 + 16) + 40LL));
+      PnpSetInvalidIDEvent((const void **)(*(_QWORD *)(a1 + 16) + 40LL));
     }
     goto LABEL_24;
   }
-  if ( !(2
-       * (unsigned int)PnpFixupID((int *)P, 0xC8u, 0, 0, (const void **)(*(_QWORD *)(BugCheckParameter2 + 16) + 56LL))) )
+  if ( !(2 * (unsigned int)PnpFixupID((int *)P, 0xC8u, 0, 0, (const void **)(*(_QWORD *)(a1 + 16) + 56LL))) )
   {
     GloballyUniqueId = -1073479624;
     goto LABEL_22;
@@ -390,14 +385,14 @@ LABEL_26:
   {
     if ( GloballyUniqueId == -1073741637 )
     {
-      PipSetDevNodeProblem(BugCheckParameter2, 9, -1073741637);
-      PipSetDevNodeFlags(*(_QWORD *)(BugCheckParameter2 + 16), 0x200000u);
-      PnpSetInvalidIDEvent((const void **)(*(_QWORD *)(BugCheckParameter2 + 16) + 40LL));
+      PipSetDevNodeProblem(a1, 9, -1073741637);
+      PipSetDevNodeFlags(*(_QWORD *)(a1 + 16), 0x200000u);
+      PnpSetInvalidIDEvent((const void **)(*(_QWORD *)(a1 + 16) + 40LL));
     }
   }
-  else if ( (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) == 0 || *(_DWORD *)(BugCheckParameter2 + 404) != 9 )
+  else if ( (*(_DWORD *)(a1 + 396) & 0x2000) == 0 || *(_DWORD *)(a1 + 404) != 9 )
   {
-    v19 = *(_QWORD **)(BugCheckParameter2 + 16);
+    v19 = *(_QWORD **)(a1 + 16);
     if ( v19 != IopRootDeviceNode )
     {
       v20 = v19[4];
@@ -416,9 +411,9 @@ LABEL_26:
   {
     if ( GloballyUniqueId < 0 )
     {
-      v23 = (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) == 0;
+      v23 = (*(_DWORD *)(a1 + 396) & 0x2000) == 0;
       v154 = GloballyUniqueId;
-      if ( v23 || *(_DWORD *)(BugCheckParameter2 + 404) != 9 )
+      if ( v23 || *(_DWORD *)(a1 + 404) != 9 )
       {
         if ( GloballyUniqueId == -1073741670 )
         {
@@ -430,22 +425,22 @@ LABEL_26:
           v24 = GloballyUniqueId;
           v25 = 19;
         }
-        PipSetDevNodeProblem(BugCheckParameter2, v25, v24);
+        PipSetDevNodeProblem(a1, v25, v24);
       }
       v22 = (wchar_t *)v160;
     }
-    v27 = PiBuildDeviceNodeInstancePath(BugCheckParameter2, (__int64)v168, (__int64)v21, (__int64)v22);
+    v27 = PiBuildDeviceNodeInstancePath(a1, (__int64)v168, (__int64)v21, (__int64)v22);
     if ( v27 >= 0 )
     {
       if ( (byte_140EF466B & 0x10) != 0 )
       {
         McTemplateK0pzz_EtwWriteTransfer(
-          *(_QWORD *)(*(_QWORD *)(BugCheckParameter2 + 16) + 48LL),
+          *(_QWORD *)(*(_QWORD *)(a1 + 16) + 48LL),
           v26,
           v28,
-          BugCheckParameter2,
-          *(_QWORD *)(BugCheckParameter2 + 48),
-          *(_QWORD *)(*(_QWORD *)(BugCheckParameter2 + 16) + 48LL));
+          a1,
+          *(_QWORD *)(a1 + 48),
+          *(_QWORD *)(*(_QWORD *)(a1 + 16) + 48LL));
       }
       CurrentThread = KeGetCurrentThread();
       P = 0LL;
@@ -454,7 +449,7 @@ LABEL_26:
       v156 = 0;
       --CurrentThread->KernelApcDisable;
       ExAcquireResourceSharedLite(&PnpRegistryDeviceResource, 1u);
-      v27 = CmCreateDevice(*(_QWORD **)&PiPnpRtlCtx, *(const wchar_t **)(BugCheckParameter2 + 48), 983103, &P, &v156, 0);
+      v27 = CmCreateDevice(*(_QWORD **)&PiPnpRtlCtx, *(const wchar_t **)(a1 + 48), 983103, &P, &v156, 0);
       if ( v27 >= 0 )
       {
         v30 = 2 - (v156 != 0);
@@ -473,7 +468,7 @@ LABEL_26:
       }
       else
       {
-        PipSetDevNodeProblem(BugCheckParameter2, 19, v27);
+        PipSetDevNodeProblem(a1, 19, v27);
       }
       v3 = P;
     }
@@ -483,12 +478,12 @@ LABEL_26:
     }
     v154 = v27;
     PpMarkDeviceStackExtensionFlag((__int64)v5, 16, 1);
-    v32 = *(_DWORD *)(BugCheckParameter2 + 300);
+    v32 = *(_DWORD *)(a1 + 300);
     if ( v32 == 769 )
     {
       v33 = 772;
 LABEL_61:
-      PipSetDevNodeState(BugCheckParameter2, v33);
+      PipSetDevNodeState(a1, v33);
       goto LABEL_62;
     }
     if ( v32 == 770 )
@@ -497,9 +492,9 @@ LABEL_61:
       goto LABEL_61;
     }
 LABEL_62:
-    if ( (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) != 0 )
+    if ( (*(_DWORD *)(a1 + 396) & 0x2000) != 0 )
     {
-      v34 = *(_DWORD *)(BugCheckParameter2 + 404);
+      v34 = *(_DWORD *)(a1 + 404);
       if ( v34 <= 0x13 )
       {
         v35 = 524808;
@@ -513,7 +508,7 @@ LABEL_62:
     {
       break;
     }
-    v36 = PnpDeviceObjectFromDeviceInstanceWithTag(BugCheckParameter2 + 40, 0x65706E50u);
+    v36 = PnpDeviceObjectFromDeviceInstanceWithTag(a1 + 40, 0x65706E50u);
     v37 = (ULONG_PTR)v36;
     if ( !v36 )
     {
@@ -619,7 +614,7 @@ LABEL_100:
     v182 &= ~0x40u;
     v3 = 0LL;
     v11 = 0;
-    PipSetDevNodeProblem(BugCheckParameter2, 42, 0);
+    PipSetDevNodeProblem(a1, 42, 0);
     v38 = *(_QWORD *)(*(_QWORD *)(v37 + 312) + 40LL);
     PnpLogDuplicateDevice((PCWSTR)v168, (PCWSTR)v160);
     if ( (byte_140EF466B & 0x40) != 0 )
@@ -632,19 +627,16 @@ LABEL_100:
         v21,
         (const wchar_t *)v160,
         *(const wchar_t **)(*(_QWORD *)(v38 + 16) + 48LL),
-        *(const wchar_t **)(*(_QWORD *)(BugCheckParameter2 + 16) + 48LL));
+        *(const wchar_t **)(*(_QWORD *)(a1 + 16) + 48LL));
     }
-    v23 = *(_QWORD *)(v38 + 16) == *(_QWORD *)(BugCheckParameter2 + 16);
+    v23 = *(_QWORD *)(v38 + 16) == *(_QWORD *)(a1 + 16);
     v5 = v171;
     if ( v23 )
     {
       PpvUtilFailDriver(0LL, *(const void **)(v171[1] + 328LL), v171, (const void *)v37);
     }
     ObfDereferenceObjectWithTag((PVOID)v37, 'epnP');
-    GloballyUniqueId = PipMakeGloballyUniqueId(
-                         *(_QWORD *)(*(_QWORD *)(BugCheckParameter2 + 16) + 32LL),
-                         (__int64)v160,
-                         &v164);
+    GloballyUniqueId = PipMakeGloballyUniqueId(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 32LL), (__int64)v160, &v164);
     if ( v160 )
     {
       ExFreePoolWithTag(v160, 0);
@@ -664,22 +656,14 @@ LABEL_100:
       ++v82;
     }
     while ( *((_WORD *)v170 + v82) );
-    CmSetDeviceRegProp(
-      *(__int64 *)&PiPnpRtlCtx,
-      *(const WCHAR **)(BugCheckParameter2 + 48),
-      v3,
-      1,
-      1u,
-      v170,
-      2 * v82 + 2,
-      v159);
+    CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, *(const WCHAR **)(a1 + 48), v3, 1, 1u, v170, 2 * v82 + 2, v159);
   }
   ExReleaseResourceLite(&PnpRegistryDeviceResource);
   KeLeaveCriticalRegion();
 LABEL_101:
-  if ( (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) != 0 && *(_DWORD *)(BugCheckParameter2 + 404) == 42 )
+  if ( (*(_DWORD *)(a1 + 396) & 0x2000) != 0 && *(_DWORD *)(a1 + 404) == 42 )
   {
-    PipClearDevNodeProblem(BugCheckParameter2);
+    PipClearDevNodeProblem(a1);
   }
 LABEL_104:
   v79 = v155;
@@ -690,23 +674,23 @@ LABEL_104:
   {
     if ( v155 != 1 )
     {
-      PnpClearDeviceTemporaryProperties(*(const wchar_t **)(BugCheckParameter2 + 48), (__int64)v3);
+      PnpClearDeviceTemporaryProperties(*(const wchar_t **)(a1 + 48), (__int64)v3);
     }
     v80 = v159;
     PnpSetObjectProperty(
       *(__int64 *)&PiPnpRtlCtx,
-      *(const wchar_t **)(BugCheckParameter2 + 48),
+      *(const wchar_t **)(a1 + 48),
       1u,
       (__int64)v3,
       0LL,
       (__int64)&DEVPKEY_Device_LastKnownParent,
       18,
-      *(_QWORD *)(*(_QWORD *)(BugCheckParameter2 + 16) + 48LL),
-      *(unsigned __int16 *)(*(_QWORD *)(BugCheckParameter2 + 16) + 40LL) + 2,
+      *(_QWORD *)(*(_QWORD *)(a1 + 16) + 48LL),
+      *(unsigned __int16 *)(*(_QWORD *)(a1 + 16) + 40LL) + 2,
       v159);
     PnpSetObjectProperty(
       *(__int64 *)&PiPnpRtlCtx,
-      *(const wchar_t **)(BugCheckParameter2 + 48),
+      *(const wchar_t **)(a1 + 48),
       1u,
       (__int64)v3,
       0LL,
@@ -717,7 +701,7 @@ LABEL_104:
       v80);
     PnpSetObjectProperty(
       *(__int64 *)&PiPnpRtlCtx,
-      *(const wchar_t **)(BugCheckParameter2 + 48),
+      *(const wchar_t **)(a1 + 48),
       1u,
       (__int64)v3,
       0LL,
@@ -728,7 +712,7 @@ LABEL_104:
       v80);
     PnpSetObjectProperty(
       *(__int64 *)&PiPnpRtlCtx,
-      *(const wchar_t **)(BugCheckParameter2 + 48),
+      *(const wchar_t **)(a1 + 48),
       1u,
       (__int64)v3,
       0LL,
@@ -744,13 +728,12 @@ LABEL_104:
   }
   if ( (v182 & 0x4000) != 0 )
   {
-    if ( (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) == 0
-      || (v83 = *(_DWORD *)(BugCheckParameter2 + 404), v83 != 1) && v83 != 14 )
+    if ( (*(_DWORD *)(a1 + 396) & 0x2000) == 0 || (v83 = *(_DWORD *)(a1 + 404), v83 != 1) && v83 != 14 )
     {
-      PnpDisableDevice(BugCheckParameter2, 29);
+      PnpDisableDevice(a1, 29);
     }
   }
-  if ( (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) == 0 )
+  if ( (*(_DWORD *)(a1 + 396) & 0x2000) == 0 )
   {
 LABEL_124:
     v85 = KeGetCurrentThread();
@@ -764,22 +747,14 @@ LABEL_124:
         ++v86;
       }
       while ( *((_WORD *)v172 + v86) );
-      CmSetDeviceRegProp(
-        *(__int64 *)&PiPnpRtlCtx,
-        *(const WCHAR **)(BugCheckParameter2 + 48),
-        v3,
-        14,
-        1u,
-        v172,
-        2 * v86 + 2,
-        v80);
+      CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, *(const WCHAR **)(a1 + 48), v3, 14, 1u, v172, 2 * v86 + 2, v80);
     }
-    PnpSaveDeviceCapabilities(BugCheckParameter2, &v181, v79 == 1);
+    PnpSaveDeviceCapabilities(a1, &v181, v79 == 1);
     if ( v169 != -1 )
     {
       PnpSetObjectProperty(
         *(__int64 *)&PiPnpRtlCtx,
-        *(const wchar_t **)(BugCheckParameter2 + 48),
+        *(const wchar_t **)(a1 + 48),
         1u,
         (__int64)v3,
         0LL,
@@ -789,7 +764,7 @@ LABEL_124:
         8u,
         v80);
     }
-    v87 = *(const wchar_t **)(BugCheckParameter2 + 48);
+    v87 = *(const wchar_t **)(a1 + 48);
     v165 = 4;
     if ( (int)CmGetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, v87, v3, 11, &v167, (wchar_t *)&v153, &v165, 0) >= 0
       && v167 == 4
@@ -813,7 +788,7 @@ LABEL_124:
         if ( (v153 & 0x40) == 0 )
         {
 LABEL_148:
-          v92 = PnpMapDeviceObjectToDeviceInstance(*(_QWORD *)(BugCheckParameter2 + 32), BugCheckParameter2 + 40);
+          v92 = PnpMapDeviceObjectToDeviceInstance(*(_QWORD *)(a1 + 32), a1 + 40);
           v93 = v154;
           if ( v92 < 0 )
           {
@@ -822,7 +797,7 @@ LABEL_148:
           v154 = v93;
           if ( PnpBootMode )
           {
-            *(_DWORD *)(BugCheckParameter2 + 704) |= 0x1000u;
+            *(_DWORD *)(a1 + 704) |= 0x1000u;
             LODWORD(v164) = 2;
           }
           else
@@ -850,7 +825,7 @@ LABEL_148:
     }
     if ( (v182 & 0x100) != 0 )
     {
-      v90 = *(const WCHAR **)(BugCheckParameter2 + 48);
+      v90 = *(const WCHAR **)(a1 + 48);
       v153 = v88 | 0x400;
       CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, v90, v3, 11, 4u, &v153, 4u, v80);
     }
@@ -858,18 +833,18 @@ LABEL_148:
     {
       if ( v89 == 28 )
       {
-        FailedInstallProblemStatus = PiDevCfgGetFailedInstallProblemStatus(*(_QWORD *)(BugCheckParameter2 + 48), v3);
+        FailedInstallProblemStatus = PiDevCfgGetFailedInstallProblemStatus(*(_QWORD *)(a1 + 48), v3);
         v89 = 28;
       }
       else
       {
         FailedInstallProblemStatus = 0;
       }
-      PipSetDevNodeProblem(BugCheckParameter2, v89, FailedInstallProblemStatus);
+      PipSetDevNodeProblem(a1, v89, FailedInstallProblemStatus);
     }
     goto LABEL_148;
   }
-  v84 = *(_DWORD *)(BugCheckParameter2 + 404);
+  v84 = *(_DWORD *)(a1 + 404);
   LOBYTE(v158) = 0;
   if ( v84 == 9 || v84 == 3 )
   {
@@ -881,7 +856,7 @@ LABEL_148:
   }
 LABEL_156:
   v94 = 0;
-  v95 = PnpIrpQueryID(*(_QWORD **)(BugCheckParameter2 + 32), 1, &v174);
+  v95 = PnpIrpQueryID(*(_QWORD **)(a1 + 32), 1, &v174);
   v96 = v174;
   P = v174;
   if ( v95 < 0 )
@@ -893,19 +868,18 @@ LABEL_156:
   }
   else
   {
-    v94 = 2
-        * PnpFixupID((int *)v174, 0x400u, 1, 0xFFFFFFFF, (const void **)(*(_QWORD *)(BugCheckParameter2 + 16) + 56LL));
+    v94 = 2 * PnpFixupID((int *)v174, 0x400u, 1, 0xFFFFFFFF, (const void **)(*(_QWORD *)(a1 + 16) + 56LL));
     if ( v94 )
     {
       goto LABEL_164;
     }
 LABEL_160:
-    PipSetDevNodeProblem(BugCheckParameter2, 9, -1073479624);
-    v97 = *(_QWORD *)(BugCheckParameter2 + 16);
+    PipSetDevNodeProblem(a1, 9, -1073479624);
+    v97 = *(_QWORD *)(a1 + 16);
     if ( (*(_DWORD *)(v97 + 396) & 0x200000) == 0 )
     {
       PipSetDevNodeFlags(v97, 0x200000u);
-      PnpSetInvalidIDEvent((const void **)(*(_QWORD *)(BugCheckParameter2 + 16) + 40LL));
+      PnpSetInvalidIDEvent((const void **)(*(_QWORD *)(a1 + 16) + 40LL));
     }
   }
   if ( v96 )
@@ -918,7 +892,7 @@ LABEL_160:
 LABEL_164:
   KseAddHardwareId(v96);
   v98 = 0;
-  v99 = PnpIrpQueryID(*(_QWORD **)(BugCheckParameter2 + 32), 2, &v175);
+  v99 = PnpIrpQueryID(*(_QWORD **)(a1 + 32), 2, &v175);
   v100 = v175;
   if ( v99 < 0 )
   {
@@ -929,19 +903,18 @@ LABEL_164:
   }
   else
   {
-    v98 = 2
-        * PnpFixupID((int *)v175, 0x400u, 1, 0xFFFFFFFF, (const void **)(*(_QWORD *)(BugCheckParameter2 + 16) + 56LL));
+    v98 = 2 * PnpFixupID((int *)v175, 0x400u, 1, 0xFFFFFFFF, (const void **)(*(_QWORD *)(a1 + 16) + 56LL));
     if ( v98 )
     {
       goto LABEL_172;
     }
 LABEL_168:
-    PipSetDevNodeProblem(BugCheckParameter2, 9, -1073479624);
-    v101 = *(_QWORD *)(BugCheckParameter2 + 16);
+    PipSetDevNodeProblem(a1, 9, -1073479624);
+    v101 = *(_QWORD *)(a1 + 16);
     if ( (*(_DWORD *)(v101 + 396) & 0x200000) == 0 )
     {
       PipSetDevNodeFlags(v101, 0x200000u);
-      PnpSetInvalidIDEvent((const void **)(*(_QWORD *)(BugCheckParameter2 + 16) + 40LL));
+      PnpSetInvalidIDEvent((const void **)(*(_QWORD *)(a1 + 16) + 40LL));
     }
   }
   if ( v100 )
@@ -951,8 +924,8 @@ LABEL_168:
     v98 = 0;
   }
 LABEL_172:
-  PnpGenerateDeviceIdsHash(v96, v100, (_DWORD *)(BugCheckParameter2 + 684));
-  PnpIrpQueryID(*(_QWORD **)(BugCheckParameter2 + 32), 5, &SourceString);
+  PnpGenerateDeviceIdsHash(v96, v100, (_DWORD *)(a1 + 684));
+  PnpIrpQueryID(*(_QWORD **)(a1 + 32), 5, &SourceString);
   v102 = (WCHAR *)SourceString;
   if ( SourceString )
   {
@@ -963,7 +936,7 @@ LABEL_172:
       v102 = 0LL;
     }
   }
-  if ( (int)PiQueryRemovableDeviceOverride(BugCheckParameter2, v96, v100, (bool *)&v157) >= 0 )
+  if ( (int)PiQueryRemovableDeviceOverride(a1, v96, v100, (bool *)&v157) >= 0 )
   {
     v103 = v157;
 LABEL_183:
@@ -972,7 +945,7 @@ LABEL_183:
     {
       v104 = v3;
     }
-    if ( (int)PipGenerateContainerID(BugCheckParameter2, v104, v103, v102, &v177) >= 0 )
+    if ( (int)PipGenerateContainerID(a1, v104, v103, v102, &v177) >= 0 )
     {
       if ( v102 )
       {
@@ -992,15 +965,14 @@ LABEL_183:
   }
 LABEL_189:
   if ( !v102
-    || (RtlInitUnicodeString(&DestinationString, v102),
-        RtlGUIDFromString(&DestinationString, (GUID *)(BugCheckParameter2 + 664)) < 0) )
+    || (RtlInitUnicodeString(&DestinationString, v102), RtlGUIDFromString(&DestinationString, (GUID *)(a1 + 664)) < 0) )
   {
-    *(_OWORD *)(BugCheckParameter2 + 664) = 0LL;
+    *(_OWORD *)(a1 + 664) = 0LL;
   }
   v105 = KeGetCurrentThread();
   --v105->KernelApcDisable;
   ExAcquireResourceSharedLite(&PnpRegistryDeviceResource, 1u);
-  PipSetDevNodeFlags(BugCheckParameter2, 0x20u);
+  PipSetDevNodeFlags(a1, 0x20u);
   ExReleaseResourceLite(&PnpRegistryDeviceResource);
   KeLeaveCriticalRegion();
   if ( v3 && v102 )
@@ -1008,7 +980,7 @@ LABEL_189:
     v106 = KeGetCurrentThread();
     --v106->KernelApcDisable;
     ExAcquireResourceExclusiveLite(&PnpRegistryDeviceResource, 1u);
-    PiDcUpdateDeviceContainerMembership(*(const wchar_t **)(BugCheckParameter2 + 48), v3, v102);
+    PiDcUpdateDeviceContainerMembership(*(const wchar_t **)(a1 + 48), v3, v102);
     ExReleaseResourceLite(&PnpRegistryDeviceResource);
     KeLeaveCriticalRegion();
   }
@@ -1020,7 +992,7 @@ LABEL_189:
     v108 = P;
     if ( !(_BYTE)v158 && v155 != 1 )
     {
-      v109 = PnpCheckDeviceIdsChanged(BugCheckParameter2, v3, (const WCHAR *)P, v94, 1, v152);
+      v109 = PnpCheckDeviceIdsChanged(a1, v3, (const WCHAR *)P, v94, 1, v152);
       v110 = v152[0];
       if ( v109 < 0 )
       {
@@ -1030,7 +1002,7 @@ LABEL_189:
       v152[0] = v110;
       if ( !(_BYTE)v110 )
       {
-        v111 = PnpCheckDeviceIdsChanged(BugCheckParameter2, v3, v100, v98, 0, v152);
+        v111 = PnpCheckDeviceIdsChanged(a1, v3, v100, v98, 0, v152);
         v112 = v152[0];
         if ( v111 < 0 )
         {
@@ -1041,28 +1013,12 @@ LABEL_189:
     }
     if ( v108 )
     {
-      CmSetDeviceRegProp(
-        *(__int64 *)&PiPnpRtlCtx,
-        *(const WCHAR **)(BugCheckParameter2 + 48),
-        v3,
-        2,
-        7u,
-        v108,
-        v94,
-        v159);
+      CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, *(const WCHAR **)(a1 + 48), v3, 2, 7u, v108, v94, v159);
     }
     v113 = v159;
     if ( v100 )
     {
-      CmSetDeviceRegProp(
-        *(__int64 *)&PiPnpRtlCtx,
-        *(const WCHAR **)(BugCheckParameter2 + 48),
-        v3,
-        3,
-        7u,
-        v100,
-        v98,
-        v159);
+      CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, *(const WCHAR **)(a1 + 48), v3, 3, 7u, v100, v98, v159);
     }
     if ( (_BYTE)v166 || (_BYTE)v163 )
     {
@@ -1074,7 +1030,7 @@ LABEL_189:
       }
       else
       {
-        v115 = PpDevCfgCheckDeviceNeedsUpdate(*(const wchar_t **)(BugCheckParameter2 + 48), v3, &v162);
+        v115 = PpDevCfgCheckDeviceNeedsUpdate(*(const wchar_t **)(a1 + 48), v3, &v162);
         v116 = v153;
         if ( v115 < 0 )
         {
@@ -1091,21 +1047,13 @@ LABEL_189:
       if ( (v117 & 0x20) != 0 || (v116 & 0x40000) != 0 )
       {
         v153 = v116 & 0xFFFBFFFF;
-        CmSetDeviceRegProp(
-          *(__int64 *)&PiPnpRtlCtx,
-          *(const WCHAR **)(BugCheckParameter2 + 48),
-          v3,
-          11,
-          4u,
-          &v153,
-          4u,
-          v113);
+        CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, *(const WCHAR **)(a1 + 48), v3, 11, 4u, &v153, 4u, v113);
         LOBYTE(v116) = v153;
       }
       if ( (v116 & 0x20) != 0 )
       {
         v114 = 1;
-        PipSetDevNodeProblem(BugCheckParameter2, 18, 0);
+        PipSetDevNodeProblem(a1, 18, 0);
       }
     }
     else
@@ -1182,7 +1130,7 @@ LABEL_240:
     v127 = v159;
     PnpSetObjectProperty(
       *(__int64 *)&PiPnpRtlCtx,
-      *(const wchar_t **)(BugCheckParameter2 + 48),
+      *(const wchar_t **)(a1 + 48),
       1u,
       (__int64)v3,
       0LL,
@@ -1191,13 +1139,13 @@ LABEL_240:
       (__int64)v170,
       v121,
       v159);
-    if ( (int)PnpGetDeviceLocationStrings(BugCheckParameter2, &v166, &v163) >= 0 )
+    if ( (int)PnpGetDeviceLocationStrings(a1, &v166, &v163) >= 0 )
     {
       v151 = v127;
       v128 = v166;
       PnpSetObjectProperty(
         *(__int64 *)&PiPnpRtlCtx,
-        *(const wchar_t **)(BugCheckParameter2 + 48),
+        *(const wchar_t **)(a1 + 48),
         1u,
         (__int64)v3,
         0LL,
@@ -1209,12 +1157,12 @@ LABEL_240:
       ExFreePoolWithTag(v128, 0);
     }
   }
-  PnpQueryBusInformation(BugCheckParameter2);
+  PnpQueryBusInformation(a1);
   memset_0(v180, 0, sizeof(v180));
-  PipDmgDestroyIommuExtension(BugCheckParameter2);
-  if ( (int)PiIommuGetInterface(*(_QWORD *)(BugCheckParameter2 + 32), (__int64)v180, v129, v130) >= 0 )
+  PipDmgDestroyIommuExtension(a1);
+  if ( (int)PiIommuGetInterface(*(_QWORD *)(a1 + 32), (__int64)v180, v129, v130) >= 0 )
   {
-    v133 = PipDmgInitializeIommuExtension(BugCheckParameter2, (ULONG_PTR)v180, v131, v132);
+    v133 = PipDmgInitializeIommuExtension(a1, (ULONG_PTR)v180, v131, v132);
     PiIommuPutInterface((__int64)v180);
     v134 = v154;
     if ( v133 < 0 )
@@ -1223,8 +1171,7 @@ LABEL_240:
     }
     v154 = v134;
   }
-  if ( (v182 & 0x4000) != 0
-    || (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) != 0 && *(_DWORD *)(BugCheckParameter2 + 404) == 14 )
+  if ( (v182 & 0x4000) != 0 || (*(_DWORD *)(a1 + 396) & 0x2000) != 0 && *(_DWORD *)(a1 + 404) == 14 )
   {
     goto LABEL_255;
   }
@@ -1232,7 +1179,7 @@ LABEL_240:
   {
     if ( v3 )
     {
-      PpDevCfgProcessDeviceOperations(BugCheckParameter2, v3);
+      PpDevCfgProcessDeviceOperations(a1, v3);
     }
 LABEL_255:
     v135 = v155;
@@ -1244,65 +1191,61 @@ LABEL_255:
   {
     v136 = (unsigned __int8)v164 | 1;
   }
-  PpDevCfgProcessDevice(BugCheckParameter2, v3, v136);
+  PpDevCfgProcessDevice(a1, v3, v136);
 LABEL_256:
-  PiQueryResourceRequirements(BugCheckParameter2);
-  if ( (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) == 0
-    || ((v137 = *(_DWORD *)(BugCheckParameter2 + 404), v137 > 0x1D) || (v138 = 541081600, !_bittest(&v138, v137)))
-    && *(_DWORD *)(BugCheckParameter2 + 404) != 9
-    && *(_DWORD *)(BugCheckParameter2 + 404) != 3
-    && *(_DWORD *)(BugCheckParameter2 + 404) != 19 )
+  PiQueryResourceRequirements(a1);
+  if ( (*(_DWORD *)(a1 + 396) & 0x2000) == 0
+    || ((v137 = *(_DWORD *)(a1 + 404), v137 > 0x1D) || (v138 = 541081600, !_bittest(&v138, v137)))
+    && *(_DWORD *)(a1 + 404) != 9
+    && *(_DWORD *)(a1 + 404) != 3
+    && *(_DWORD *)(a1 + 404) != 19 )
   {
-    PnpIsDeviceInstanceEnabled(v3, (unsigned __int16 *)(BugCheckParameter2 + 40), 1);
+    PnpIsDeviceInstanceEnabled(v3, (unsigned __int16 *)(a1 + 40), 1);
   }
   if ( v3 )
   {
-    PnpInitializeSessionId(BugCheckParameter2, (__int64)v3, v135 == 1);
-    PnpInitializeInheritedRestrictedSd(BugCheckParameter2, (__int64)v3, v135 == 1);
+    PnpInitializeSessionId(a1, (__int64)v3, v135 == 1);
+    PnpInitializeInheritedRestrictedSd(a1, (__int64)v3, v135 == 1);
   }
-  PiQueryAndAllocateBootResources(BugCheckParameter2);
-  if ( (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) == 0
-    || (v139 = *(_DWORD *)(BugCheckParameter2 + 404), v139 > 0x13)
+  PiQueryAndAllocateBootResources(a1);
+  if ( (*(_DWORD *)(a1 + 396) & 0x2000) == 0
+    || (v139 = *(_DWORD *)(a1 + 404), v139 > 0x13)
     || (v140 = 524808, !_bittest(&v140, v139)) )
   {
     v141 = KeGetCurrentThread();
     --v141->KernelApcDisable;
     ExAcquireResourceSharedLite(&PnpRegistryDeviceResource, 1u);
-    PnpSaveDeviceCapabilities(BugCheckParameter2, &v181, v135 == 1);
+    PnpSaveDeviceCapabilities(a1, &v181, v135 == 1);
     ExReleaseResourceLite(&PnpRegistryDeviceResource);
     KeLeaveCriticalRegion();
-    PpHotSwapUpdateRemovalPolicy(BugCheckParameter2);
+    PpHotSwapUpdateRemovalPolicy(a1);
     v142 = KeGetCurrentThread();
     --v142->KernelApcDisable;
     ExAcquireResourceExclusiveLite(&PnpRegistryDeviceResource, 1u);
-    v143 = PiDeviceRegistration(
-             (unsigned __int16 *)(BugCheckParameter2 + 40),
-             1,
-             (UNICODE_STRING *)(BugCheckParameter2 + 56));
+    v143 = PiDeviceRegistration((unsigned __int16 *)(a1 + 40), 1, (UNICODE_STRING *)(a1 + 56));
     ExReleaseResourceLite(&PnpRegistryDeviceResource);
     KeLeaveCriticalRegion();
     if ( v143 < 0 )
     {
-      PipSetDevNodeProblem(BugCheckParameter2, 19, v143);
+      PipSetDevNodeProblem(a1, 19, v143);
     }
   }
-  if ( (*(_DWORD *)(BugCheckParameter2 + 396) & 0x2000) == 0
-    || (v144 = *(_DWORD *)(BugCheckParameter2 + 404), v144 != 9) && v144 != 3 )
+  if ( (*(_DWORD *)(a1 + 396) & 0x2000) == 0 || (v144 = *(_DWORD *)(a1 + 404), v144 != 9) && v144 != 3 )
   {
     v145 = v171;
     PnpIrpDeviceEnumerated(v171);
     if ( v3 )
     {
-      PiUpdateDevicePanel(BugCheckParameter2, v3);
+      PiUpdateDevicePanel(a1, v3);
     }
-    v147 = *(const wchar_t **)(BugCheckParameter2 + 48);
+    v147 = *(const wchar_t **)(a1 + 48);
     if ( v147 )
     {
       PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v146, v147, 1);
-      PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v148, *(const wchar_t **)(BugCheckParameter2 + 48), 14);
+      PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v148, *(const wchar_t **)(a1 + 48), 14);
     }
-    PnpSetPlugPlayEvent((__int128 *)&GUID_DEVICE_ENUMERATED, v145);
-    PnpNewDeviceNodeDependencyCheck(BugCheckParameter2);
+    PnpSetPlugPlayEvent(&GUID_DEVICE_ENUMERATED, v145);
+    PnpNewDeviceNodeDependencyCheck(a1);
   }
   if ( P )
   {
@@ -1343,15 +1286,11 @@ LABEL_256:
   }
   if ( (byte_140EF466B & 0x10) != 0 )
   {
-    McTemplateK0p_EtwWriteTransfer(
-      (__int64)v149,
-      (const EVENT_DESCRIPTOR *)KMPnPEvt_ProcessNewDevice_Stop,
-      0LL,
-      BugCheckParameter2);
+    McTemplateK0p_EtwWriteTransfer((__int64)v149, (const EVENT_DESCRIPTOR *)KMPnPEvt_ProcessNewDevice_Stop, 0LL, a1);
   }
-  if ( *(_DWORD *)(BugCheckParameter2 + 568) )
+  if ( *(_DWORD *)(a1 + 568) )
   {
-    PnpTraceDockDeviceEnumeration(BugCheckParameter2, v154);
+    PnpTraceDockDeviceEnumeration(a1, v154);
   }
   return v154;
 }

@@ -22,15 +22,15 @@ __int64 __fastcall MiProcessWsInSwapSupportParallel(_QWORD *a1, LARGE_INTEGER a2
   unsigned __int64 v10; // rbp
   __int64 v11; // r13
   unsigned __int64 v12; // r14
-  __int64 Pool; // rax
+  _QWORD *Pool; // rax
   char *v14; // rsi
-  unsigned __int64 v15; // rcx
-  __int64 v16; // r14
+  char *v15; // rcx
+  char *v16; // r14
   _QWORD *v17; // rax
   LARGE_INTEGER v18; // rax
   __int128 v19; // xmm1
   __int64 v20; // xmm0_8
-  unsigned __int64 *v21; // rax
+  _QWORD *v21; // rax
   KPRIORITY PriorityThread; // ecx
   __int64 v23; // rbx
   _QWORD *v24; // r14
@@ -63,21 +63,21 @@ __int64 __fastcall MiProcessWsInSwapSupportParallel(_QWORD *a1, LARGE_INTEGER a2
     {
       v11 = (unsigned int)v10;
       v12 = (16 * ((unsigned int)v10 + 2 * v10) + 127) & 0xFFFFFFFFFFFFFFF8uLL;
-      Pool = MiAllocatePool(0x40uLL, v12 + ((unsigned __int64)(unsigned int)v10 << 16));
+      Pool = MiAllocatePool(0x40uLL, v12 + ((unsigned __int64)(unsigned int)v10 << 16), 1884319053);
       v14 = (char *)Pool;
       if ( Pool )
       {
-        v15 = Pool + v12;
-        *(_QWORD *)Pool = 0LL;
-        v16 = Pool + 96;
-        *(_DWORD *)(Pool + 88) = v10;
-        *(_WORD *)(Pool + 96) = 0;
-        v17 = (_QWORD *)(Pool + 104);
+        v15 = (char *)Pool + v12;
+        *Pool = 0LL;
+        v16 = (char *)(Pool + 12);
+        *((_DWORD *)Pool + 22) = v10;
+        *((_WORD *)Pool + 48) = 0;
+        v17 = Pool + 13;
         v17[1] = v17;
         *v17 = v17;
         v18 = Timeout;
-        *(_BYTE *)(v16 + 2) = 6;
-        *(_DWORD *)(v16 + 4) = 0;
+        v16[2] = 6;
+        *((_DWORD *)v16 + 1) = 0;
         *((LARGE_INTEGER *)v14 + 10) = v18;
         *((_QWORD *)v14 + 1) = *a1;
         *((_QWORD *)v14 + 2) = *a1 + 16LL * a1[2];
@@ -94,12 +94,12 @@ __int64 __fastcall MiProcessWsInSwapSupportParallel(_QWORD *a1, LARGE_INTEGER a2
         {
           *((_QWORD *)v14 + 7) = *a1;
         }
-        v21 = (unsigned __int64 *)(v14 + 160);
+        v21 = v14 + 160;
         do
         {
           *v21 = v15;
-          v15 += 0x10000LL;
-          *(v21 - 1) = (unsigned __int64)v14;
+          v15 += 0x10000;
+          *(v21 - 1) = v14;
           v21 += 6;
           --v11;
         }

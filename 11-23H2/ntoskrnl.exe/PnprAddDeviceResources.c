@@ -25,7 +25,7 @@ __int64 __fastcall PnprAddDeviceResources(__int64 a1, __int64 a2)
   v9 = 0;
   if ( PnprIsMemoryDevice(v2, v5) )
   {
-    return PnprAddMemoryResources((__int64)v2, (_DWORD **)(v4 + 24));
+    return PnprAddMemoryResources(v2, (_DWORD **)(v4 + 24));
   }
   if ( PnprIsProcessorDevice(v2, *(_BYTE *)a2, &v9, &v8) )
   {

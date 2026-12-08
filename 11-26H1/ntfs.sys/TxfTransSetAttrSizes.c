@@ -39,7 +39,7 @@ void __fastcall TxfTransSetAttrSizes(
         CLFS_LSN *a6,
         int a7)
 {
-  CLFS_LSN *v10; // rbx
+  __int64 v10; // rbx
   BOOLEAN v11; // al
   CLFS_LSN *v12; // rcx
   int v13; // ebx
@@ -50,7 +50,7 @@ void __fastcall TxfTransSetAttrSizes(
   __int64 v18; // rcx
   char v19; // si
   _QWORD *v20; // rsi
-  unsigned __int64 *v21; // r14
+  _QWORD *v21; // r14
   LARGE_INTEGER v22; // r12
   __int64 v23; // r9
   __int64 v24; // rax
@@ -79,7 +79,7 @@ void __fastcall TxfTransSetAttrSizes(
   ULONG v47; // ecx
   signed __int64 v48; // r8
   signed __int64 v49; // rdx
-  signed __int64 v50; // rcx
+  LARGE_INTEGER FileSize; // rcx
   ULONG v51; // edx
   signed __int64 v52; // r8
   signed __int64 v53; // r9
@@ -135,12 +135,12 @@ void __fastcall TxfTransSetAttrSizes(
   }
   else
   {
-    v10 = (CLFS_LSN *)(a3 + 104);
+    v10 = a3 + 104;
     v11 = ClfsLsnNull((const CLFS_LSN *)(a3 + 104));
     v12 = a6;
     if ( !v11 )
     {
-      v12 = v10;
+      v12 = (CLFS_LSN *)v10;
     }
     plsn1 = v12;
   }
@@ -489,12 +489,12 @@ LABEL_117:
     {
       goto LABEL_133;
     }
-    v50 = FsContext[19].FileSize.QuadPart;
-    if ( v88.QuadPart < v50 )
+    FileSize = FsContext[19].FileSize;
+    if ( v88.QuadPart < FileSize.QuadPart )
     {
-      v50 = v88.QuadPart;
+      FileSize = v88;
     }
-    if ( v50 <= FsContext[1].ValidDataLength.QuadPart )
+    if ( FileSize.QuadPart <= FsContext[1].ValidDataLength.QuadPart )
     {
       goto LABEL_133;
     }
@@ -502,17 +502,17 @@ LABEL_117:
     if ( (v51 & 0x20000) != 0 )
     {
       v52 = FsContext[19].FileSize.QuadPart;
-      if ( v52 < v50 )
+      if ( v52 < FileSize.QuadPart )
       {
 LABEL_131:
-        FsContext[19].FileSize.QuadPart = v50;
+        FsContext[19].FileSize = FileSize;
         goto LABEL_132;
       }
-      if ( FsContext[1].ValidDataLength.QuadPart > v50 )
+      if ( FsContext[1].ValidDataLength.QuadPart > FileSize.QuadPart )
       {
-        if ( *(_QWORD *)(FsContext[12].AllocationSize.QuadPart + 16) && v50 != 0x7FFFFFFFFFFFFFFFLL )
+        if ( *(_QWORD *)(FsContext[12].AllocationSize.QuadPart + 16) && FileSize.QuadPart != 0x7FFFFFFFFFFFFFFFLL )
         {
-          v53 = (v50 + 4095) & 0xFFFFFFFFFFFFF000uLL;
+          v53 = (FileSize.QuadPart + 4095) & 0xFFFFFFFFFFFFF000uLL;
           if ( v53 < v52 )
           {
             FsContext[19].FileSize.QuadPart = v53;
@@ -523,7 +523,7 @@ LABEL_131:
       }
     }
 LABEL_132:
-    FsContext[1].ValidDataLength.QuadPart = v50;
+    FsContext[1].ValidDataLength = FileSize;
 LABEL_133:
     FsContext[1].FileSize = v88;
     NtfsSetBothCacheSizes(a1, (_FILE_OBJECT *)FsContext[11].ValidDataLength.QuadPart, FsContext + 1, (__int64)FsContext);

@@ -14,7 +14,7 @@ HRESULT __fastcall CDefView::GetSelection(CDefView *this, int a2, struct IShellI
 
   *a3 = 0LL;
   v4 = (CDefView *)((char *)this - 8);
-  if ( !a2 || (unsigned int)IListControl_GetItemCount(*((_QWORD *)this + 161), 1LL) )
+  if ( !a2 || (unsigned int)IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 161), 1LL) )
   {
     return CDefView::_GetItems(v4, 1, 0, &GUID_b63ea76d_1f85_456f_a19c_48159efa858b, (void **)a3);
   }

@@ -201,7 +201,7 @@ LABEL_46:
                 while ( 1 )
                 {
                   RtlInitUnicodeString(&v27, v12);
-                  v20 = PiDevCfgParseInterfaceKeyName((__int64)&v27, &Guid, (__int64 *)&v29);
+                  v20 = PiDevCfgParseInterfaceKeyName(&v27, &Guid, (__int64 *)&v29);
                   v5 = v29;
                   if ( v20 )
                   {

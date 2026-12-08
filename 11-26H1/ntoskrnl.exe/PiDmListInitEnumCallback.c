@@ -85,7 +85,7 @@ __int64 __fastcall PiDmListInitEnumCallback(__int64 a1, __int64 a2, _BYTE *a3)
   {
     if ( v18 == 13 )
     {
-      PnpStringFromGuid(*(int **)a2, v20);
+      PnpStringFromGuid(*(const GUID **)a2, v20);
       v13 = v20;
     }
     else

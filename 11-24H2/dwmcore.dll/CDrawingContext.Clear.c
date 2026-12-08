@@ -98,7 +98,7 @@ __int64 __fastcall CDrawingContext::Clear(CDrawingContext *this, const struct _D
       v22 = v19;
       v21 = v20;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         (const EVENT_DESCRIPTOR *)"(",
         v14,
         5u,
@@ -110,7 +110,7 @@ __int64 __fastcall CDrawingContext::Clear(CDrawingContext *this, const struct _D
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_CLEAREVENT_Stop,
         v15,
         1u,

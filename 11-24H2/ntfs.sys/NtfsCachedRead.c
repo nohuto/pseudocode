@@ -30,7 +30,7 @@ __int64 __fastcall NtfsCachedRead(
   PVOID Buffer; // r12
   _DWORD *v17; // r13
   BOOLEAN v18; // r9
-  _IO_STATUS_BLOCK *p_IoStatus; // rbx
+  IO_STATUS_BLOCK *p_IoStatus; // rbx
   _CC_FILE_SIZES *v21; // r8
   int v22; // eax
   __int64 v23; // rax

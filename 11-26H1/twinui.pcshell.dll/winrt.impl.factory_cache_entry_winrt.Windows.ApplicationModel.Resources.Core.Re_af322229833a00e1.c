@@ -18,7 +18,7 @@ signed __int64 *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Appl
         signed __int64 *a2)
 {
   signed __int64 v3; // rbx
-  __int64 v4; // rax
+  signed __int64 *v4; // rax
   __int64 v5; // rcx
   __int64 v7[2]; // [rsp+20h] [rbp-40h] BYREF
   _DWORD *v8; // [rsp+30h] [rbp-30h] BYREF
@@ -38,11 +38,11 @@ signed __int64 *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Appl
   v11 = 0LL;
   if ( v7[0] )
   {
-    (**(void (__fastcall ***)(__int64, __int64 *, __int64 *))v7[0])(
+    (**(void (__fastcall ***)(__int64, __int64 *, signed __int64 **))v7[0])(
       v7[0],
       &winrt::impl::guid_v<winrt::impl::IAgileObject>,
-      (__int64 *)&v11);
-    v4 = (__int64)v11;
+      &v11);
+    v4 = v11;
   }
   else
   {

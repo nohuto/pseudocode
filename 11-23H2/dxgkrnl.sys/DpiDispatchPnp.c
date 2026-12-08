@@ -20,7 +20,7 @@ __int64 __fastcall DpiDispatchPnp(__int64 a1, _IRP *a2)
   __int64 v8; // rbx
   _IO_REMOVE_LOCK *v9; // r15
   NTSTATUS v10; // eax
-  unsigned int v11; // esi
+  unsigned __int32 v11; // esi
   __int64 (__fastcall *v12)(__int64, _IRP *); // rax
   UCHAR MinorFunction; // bl
   __int64 v14; // r8
@@ -35,7 +35,7 @@ __int64 __fastcall DpiDispatchPnp(__int64 a1, _IRP *a2)
   v2 = 0;
   if ( bTracingEnabled )
   {
-    EtwStackLocation = LoadEtwStackLocation(v17, (__int64)a2);
+    EtwStackLocation = LoadEtwStackLocation(v17, a2);
     v18 = *(_OWORD *)EtwStackLocation;
     v19 = *((_OWORD *)EtwStackLocation + 1);
     v20 = *((_OWORD *)EtwStackLocation + 2);
@@ -75,7 +75,7 @@ __int64 __fastcall DpiDispatchPnp(__int64 a1, _IRP *a2)
     }
     if ( *(_DWORD *)(v8 + 16) == 1953656900 && *(_DWORD *)(v8 + 20) == 6 )
     {
-      v11 = DpiGdoDispatchGdiPnp(a1, (__int64)a2);
+      v11 = DpiGdoDispatchGdiPnp(a1, a2);
     }
   }
   a2->IoStatus.Status = v11;

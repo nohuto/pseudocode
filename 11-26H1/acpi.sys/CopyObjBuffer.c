@@ -16,7 +16,7 @@
 __int64 __fastcall CopyObjBuffer(void *a1, size_t Size, __int64 a3)
 {
   unsigned int v4; // r14d
-  const void *v6; // rdi
+  void *v6; // rdi
   unsigned int v7; // ebx
   unsigned int v8; // esi
   const void *ObjectTypeName; // rax
@@ -25,15 +25,15 @@ __int64 __fastcall CopyObjBuffer(void *a1, size_t Size, __int64 a3)
   switch ( *(_WORD *)(a3 + 2) )
   {
     case 1:
-      v6 = (const void *)(a3 + 16);
+      v6 = (void *)(a3 + 16);
       v7 = 8;
       break;
     case 2:
-      v6 = *(const void **)(a3 + 32);
+      v6 = *(void **)(a3 + 32);
       v7 = *(_DWORD *)(a3 + 24) - 1;
       break;
     case 3:
-      v6 = *(const void **)(a3 + 32);
+      v6 = *(void **)(a3 + 32);
       v7 = *(_DWORD *)(a3 + 24);
       break;
     default:

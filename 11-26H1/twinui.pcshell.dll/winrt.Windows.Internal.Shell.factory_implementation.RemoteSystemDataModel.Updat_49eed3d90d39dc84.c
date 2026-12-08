@@ -72,11 +72,11 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   volatile signed __int32 *v37; // [rsp+98h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F0h] [rbp+5Fh]
   volatile signed __int32 *v39; // [rsp+F8h] [rbp+67h] BYREF
-  volatile signed __int32 *v40; // [rsp+108h] [rbp+77h] BYREF
+  const struct RemoteSystemData::RemoteSystem *v40; // [rsp+108h] [rbp+77h] BYREF
   int v41; // [rsp+110h] [rbp+7Fh] BYREF
 
   LOBYTE(v41) = a4;
-  v40 = (volatile signed __int32 *)a3;
+  v40 = a3;
   LOBYTE(v39) = 0;
   v7 = 0;
   v30 = 0;
@@ -244,7 +244,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
       (__int64 *)&v40,
       v26);
     *((_WORD *)v40 + 136) = v25;
-    tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(&v40);
+    tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>((volatile signed __int32 **)&v40);
     *(_QWORD *)&v36 = 600000000LL * v17;
     winrt::make<winrt::Windows::Internal::Shell::implementation::RemoteSystemTimeOutInfoChangedEventArgs,winrt::hstring const &,std::chrono::duration<__int64,std::ratio<1,10000000>> const &>(
       &v40,

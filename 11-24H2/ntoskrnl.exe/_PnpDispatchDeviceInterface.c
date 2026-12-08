@@ -21,7 +21,7 @@
 
 __int64 __fastcall PnpDispatchDeviceInterface(_QWORD *a1, const WCHAR *a2, __int64 a3, int a4, __int64 a5)
 {
-  __int64 (__fastcall *v5)(); // rbx
+  __int64 (__fastcall *v5)(__int64, __int64, int); // rbx
   __int128 *v8; // r8
   int v9; // r9d
   __int64 v10; // r9
@@ -37,7 +37,7 @@ __int64 __fastcall PnpDispatchDeviceInterface(_QWORD *a1, const WCHAR *a2, __int
   unsigned int v20; // ebp
   __int64 v21; // r12
   _DWORD *v22; // r13
-  __int64 v23; // r14
+  DEVPROPKEY *v23; // r14
   unsigned int DeviceInterfaceMappedPropertyFromRegValue; // ecx
   __int64 v25; // r9
   unsigned int DeviceInterface; // eax
@@ -162,7 +162,7 @@ LABEL_15:
   v20 = *(_DWORD *)(a5 + 40);
   v21 = *(_QWORD *)(a5 + 32);
   v22 = *(_DWORD **)(a5 + 24);
-  v23 = *(_QWORD *)(a5 + 16);
+  v23 = *(DEVPROPKEY **)(a5 + 16);
   DeviceInterfaceMappedPropertyFromRegValue = -1073741802;
   *v19 = 0;
   v32 = (int)v18;
@@ -171,12 +171,12 @@ LABEL_15:
     while ( (unsigned int)v8 < 3 )
     {
       v25 = (__int64)*(&off_140B547A0 + 2 * (unsigned int)v8);
-      if ( v25 && *(_DWORD *)(v23 + 16) == *(_DWORD *)(v25 + 16) )
+      if ( v25 && v23->pid == *(_DWORD *)(v25 + 16) )
       {
-        v31 = *(_QWORD *)v23 - *(_QWORD *)v25;
-        if ( *(_QWORD *)v23 == *(_QWORD *)v25 )
+        v31 = *(_QWORD *)&v23->fmtid.Data1 - *(_QWORD *)v25;
+        if ( *(_QWORD *)&v23->fmtid.Data1 == *(_QWORD *)v25 )
         {
-          v31 = *(_QWORD *)(v23 + 8) - *(_QWORD *)(v25 + 8);
+          v31 = *(_QWORD *)v23->fmtid.Data4 - *(_QWORD *)(v25 + 8);
         }
         if ( !v31 )
         {
@@ -202,12 +202,12 @@ LABEL_15:
     for ( i = 0; i < 4; ++i )
     {
       v29 = (__int64)*(&off_140B55000 + 2 * i);
-      if ( *(_DWORD *)(v23 + 16) == *(_DWORD *)(v29 + 16) )
+      if ( v23->pid == *(_DWORD *)(v29 + 16) )
       {
-        v30 = *(_QWORD *)v23 - *(_QWORD *)v29;
-        if ( *(_QWORD *)v23 == *(_QWORD *)v29 )
+        v30 = *(_QWORD *)&v23->fmtid.Data1 - *(_QWORD *)v29;
+        if ( *(_QWORD *)&v23->fmtid.Data1 == *(_QWORD *)v29 )
         {
-          v30 = *(_QWORD *)(v23 + 8) - *(_QWORD *)(v29 + 8);
+          v30 = *(_QWORD *)v23->fmtid.Data4 - *(_QWORD *)(v29 + 8);
         }
         if ( !v30 )
         {

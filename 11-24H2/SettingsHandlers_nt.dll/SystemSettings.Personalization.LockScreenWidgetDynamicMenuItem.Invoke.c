@@ -13,7 +13,7 @@
 __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuItem::Invoke(__int64 **this, HWND a2)
 {
   winrt::hstring *v3; // rax
-  volatile signed __int32 *v5[3]; // [rsp+20h] [rbp-18h] BYREF
+  struct IUnknown v5[3]; // [rsp+20h] [rbp-18h] BYREF
   int v6; // [rsp+40h] [rbp+8h] BYREF
   const WCHAR *v7; // [rsp+50h] [rbp+18h] BYREF
   const WCHAR *v8; // [rsp+58h] [rbp+20h] BYREF
@@ -29,6 +29,6 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuI
     &v8,
     &v7,
     &v6);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(v5);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v5);
   return 0LL;
 }

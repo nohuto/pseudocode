@@ -59,7 +59,7 @@ __int64 __fastcall KiComputeEffectivePriority(__int64 a1, __int64 a2, unsigned _
           {
             v11 = 2;
           }
-          KiComputeThreadPriority(a1, v11, 1);
+          KiComputeThreadPriority((PKTHREAD)a1, v11, 1);
           v12 = *(_BYTE *)(a1 + 870);
           *(_WORD *)(a1 + 518) &= 0xF00Fu;
           if ( v12 >= 1 )
@@ -110,7 +110,7 @@ LABEL_19:
       {
         v16 = 2;
       }
-      v15 = KiComputeThreadPriority(a1, v16, 1);
+      v15 = KiComputeThreadPriority((PKTHREAD)a1, v16, 1);
       v17 = *(_BYTE *)(a1 + 870);
       *(_WORD *)(a1 + 518) &= 0xF00Fu;
       if ( v17 >= 1 )
@@ -201,7 +201,7 @@ LABEL_19:
 LABEL_60:
   if ( v9 != 63 )
   {
-    KiUpdateThreadPriority(0LL, a2, a1, v9, 0);
+    KiUpdateThreadPriority(0LL, a2, (struct _KTHREAD *)a1, v9, 0);
   }
   if ( (v26 & 2) != 0 )
   {

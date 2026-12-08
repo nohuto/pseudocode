@@ -72,7 +72,7 @@ char __fastcall KiPreprocessFault(int *BugCheckParameter2, ULONG_PTR BugCheckPar
         v12 = 0x4000000;
         goto LABEL_8;
       case 268435472:
-        if ( (int)KiEnableOptionalXStateFeatures((__int64)KeGetCurrentThread(), *((_QWORD *)BugCheckParameter2 + 4)) >= 0 )
+        if ( (int)KiEnableOptionalXStateFeatures(KeGetCurrentThread(), *((_QWORD *)BugCheckParameter2 + 4)) >= 0 )
         {
           return 1;
         }

@@ -10,7 +10,7 @@
 
 __int64 __fastcall SHCreateNotConditionEx(
         __int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 *),
-        __int64 a2,
+        struct IConditionFactory2 *a2,
         __int64 a3,
         _QWORD *a4)
 {
@@ -25,7 +25,7 @@ __int64 __fastcall SHCreateNotConditionEx(
   v8 = (*v4)(a1, &GUID_0db8851d_2e5b_47eb_9208_d28c325a01d7, &v10);
   if ( v8 >= 0 )
   {
-    v8 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, __int64, __int64 *))(*(_QWORD *)a2 + 64LL))(
+    v8 = ((__int64 (__fastcall *)(struct IConditionFactory2 *, __int64, _QWORD, __int64, __int64 *))a2->lpVtbl->CreateNegation)(
            a2,
            v10,
            0LL,

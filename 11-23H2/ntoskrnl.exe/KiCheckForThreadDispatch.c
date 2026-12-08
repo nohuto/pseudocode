@@ -30,24 +30,24 @@
  *     memset
  */
 
-char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
+char __fastcall KiCheckForThreadDispatch(struct _KPRCB *a1, unsigned __int8 a2)
 {
-  __int64 v2; // rax
+  _KTHREAD *NextThread; // rax
   unsigned __int64 v3; // r12
-  ULONG_PTR v5; // r15
+  _KTHREAD *CurrentThread; // r15
   int v6; // ecx
   struct _KPRCB *CurrentPrcb; // rdi
-  __int64 v8; // rbx
+  _KTHREAD *v8; // rbx
   unsigned __int64 v9; // r9
   unsigned __int64 v10; // r8
-  __int64 v11; // rax
+  __int64 CurrentRunTime; // rax
   unsigned __int64 v12; // rcx
   unsigned __int64 v13; // rax
   struct _KPRCB *v14; // r8
   signed __int32 *SchedulerAssist; // rdx
   signed __int32 v16; // eax
   signed __int32 v17; // ett
-  __int64 v18; // r8
+  unsigned int v18; // r8d
   bool v19; // zf
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *v21; // rcx
@@ -56,7 +56,7 @@ char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
   _DWORD *v24; // r9
   __int64 (__fastcall *v25)(_QWORD, _DWORD *, int *, _QWORD, _PROCESSOR_NUMBER *); // rax
   unsigned int *v26; // rbx
-  unsigned __int64 v27; // rdi
+  unsigned __int64 Mask; // rdi
   int v28; // r15d
   unsigned __int8 v29; // r14
   __int64 (__fastcall *v30)(_QWORD, _DWORD *, __int128 *, __int64, _DWORD *); // rax
@@ -72,7 +72,7 @@ char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
   _QWORD *v41; // [rsp+70h] [rbp-2F8h] BYREF
   __int128 v42; // [rsp+78h] [rbp-2F0h] BYREF
   __int64 v43; // [rsp+88h] [rbp-2E0h]
-  __int64 v44; // [rsp+90h] [rbp-2D8h] BYREF
+  _SINGLE_LIST_ENTRY v44; // [rsp+90h] [rbp-2D8h] BYREF
   _DWORD v45[2]; // [rsp+98h] [rbp-2D0h] BYREF
   _DWORD v46[2]; // [rsp+A0h] [rbp-2C8h] BYREF
   _DWORD v47[2]; // [rsp+A8h] [rbp-2C0h] BYREF
@@ -82,58 +82,65 @@ char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
   unsigned __int64 v51; // [rsp+C8h] [rbp-2A0h] BYREF
   int v52; // [rsp+D0h] [rbp-298h] BYREF
   __int128 v53; // [rsp+D4h] [rbp-294h]
-  __int128 v54; // [rsp+E8h] [rbp-280h] BYREF
+  _GROUP_AFFINITY v54; // [rsp+E8h] [rbp-280h] BYREF
   _QWORD v55[34]; // [rsp+100h] [rbp-268h] BYREF
   _QWORD v56[34]; // [rsp+210h] [rbp-158h] BYREF
   int v57; // [rsp+360h] [rbp-8h]
 
-  v2 = *(_QWORD *)(a1 + 16);
+  NextThread = a1->NextThread;
   v3 = a2;
   if ( a2 < 2u )
   {
-    v5 = *(_QWORD *)(a1 + 8);
-    if ( v2 )
+    CurrentThread = a1->CurrentThread;
+    if ( NextThread )
     {
-      v6 = *(unsigned __int8 *)(v5 + 792) | *(unsigned __int8 *)(v5 + 870);
+      v6 = CurrentThread->AbEntrySummary | CurrentThread->AbOrphanedEntrySummary;
       v41 = 0LL;
       if ( v6 != 63 )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        v44 = 0LL;
-        KiAbProcessThreadLocks(v5, 1, 1, 1, (__int64)&v41, (__int64)&v44, (__int64)&CurrentPrcb->AbSelfIoBoostsList);
-        KiAbPropagateBoosts(&v44, &CurrentPrcb->AbSelfIoBoostsList, &v41);
-        KiReadyDeferredReadyList((__int64)CurrentPrcb, &v41);
+        v44.Next = 0LL;
+        KiAbProcessThreadLocks(
+          (__int64)CurrentThread,
+          1,
+          1,
+          1,
+          (unsigned __int64)&v41,
+          &v44,
+          &CurrentPrcb->AbSelfIoBoostsList);
+        KiAbPropagateBoosts(&v44, &CurrentPrcb->AbSelfIoBoostsList.Next, (unsigned __int64)&v41);
+        KiReadyDeferredReadyList(CurrentPrcb, &v41);
       }
       v40 = 0;
-      v51 = a1 & 0xFFFFFFFFFFFFFFFEuLL;
-      while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 48), 0LL) )
+      v51 = (unsigned __int64)a1 & 0xFFFFFFFFFFFFFFFEuLL;
+      while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
       {
         do
         {
           KeYieldProcessorEx(&v40);
         }
-        while ( *(_QWORD *)(a1 + 48) );
+        while ( a1->PrcbLock );
       }
-      v8 = *(_QWORD *)(a1 + 16);
-      *(_QWORD *)(a1 + 16) = 0LL;
+      v8 = a1->NextThread;
+      a1->NextThread = 0LL;
       _disable();
-      *(_BYTE *)(a1 + 32) = 1;
+      a1->NestingLevel = 1;
       v9 = __rdtsc();
-      v10 = v9 - *(_QWORD *)(a1 + 33152);
-      *(_QWORD *)(v5 + 72) += v10;
-      v11 = *(unsigned int *)(v5 + 80);
-      v12 = v10 * *(unsigned int *)(a1 + 33208);
-      *(_QWORD *)(a1 + 33152) = v9;
-      v13 = (v12 >> 16) + v11;
+      v10 = v9 - a1->StartCycles;
+      CurrentThread->CycleTime += v10;
+      CurrentRunTime = CurrentThread->CurrentRunTime;
+      v12 = v10 * a1->CpuCycleScalingFactor;
+      a1->StartCycles = v9;
+      v13 = (v12 >> 16) + CurrentRunTime;
       if ( v13 > 0xFFFFFFFF )
       {
         LODWORD(v13) = -1;
       }
-      v19 = (*(_BYTE *)(v5 + 2) & 0xBE) == 0;
-      *(_DWORD *)(v5 + 80) = v13;
+      v19 = (CurrentThread->Header.Size & 0xBE) == 0;
+      CurrentThread->CurrentRunTime = v13;
       if ( !v19 )
       {
-        KiEndThreadAccountingPeriodEx(a1, v5);
+        KiEndThreadAccountingPeriodEx(a1, (__int64)CurrentThread, v10, 1);
       }
       v14 = KeGetCurrentPrcb();
       SchedulerAssist = (signed __int32 *)v14->SchedulerAssist;
@@ -149,27 +156,27 @@ char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
         while ( v17 != v16 );
         if ( (v16 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v14);
+          KiRemoveSystemWorkPriorityKick((__int64)v14);
         }
       }
       _enable();
-      *(_QWORD *)(a1 + 8) = v8;
-      if ( *(_BYTE *)(v8 + 388) == 1 )
+      a1->CurrentThread = v8;
+      if ( v8->WaitBlockFill6[68] == 1 )
       {
-        *(_DWORD *)(v8 + 132) = *(_DWORD *)(v8 + 132) - *(_DWORD *)(v8 + 436) + SharedUserData.TickCount.LowPart;
+        v8->ReadyTime = v8->ReadyTime - v8->WaitBlock[2].SpareLong + SharedUserData.TickCount.LowPart;
       }
-      *(_BYTE *)(v8 + 388) = 2;
-      *(_BYTE *)(v5 + 390) = v3;
-      *(_BYTE *)(v5 + 643) = 32;
-      KiQueueReadyThread((struct _KPRCB *)a1, (__int64 *)&v51, v5);
+      v8->WaitBlockFill6[68] = 2;
+      CurrentThread->WaitIrql = v3;
+      CurrentThread->WaitReason = 32;
+      KiQueueReadyThread(a1, (__int64 *)&v51, CurrentThread);
       LOBYTE(v18) = v3;
-      LOBYTE(v2) = KiSwapContext(v5, v8, v18);
-      v19 = (_BYTE)v2 == 0;
+      LOBYTE(NextThread) = KiSwapContext((__int64)CurrentThread, (__int64)v8, v18);
+      v19 = (_BYTE)NextThread == 0;
     }
     else
     {
-      LODWORD(v2) = *(_DWORD *)(v5 + 116);
-      v19 = (v2 & 0x40) == 0;
+      LODWORD(NextThread) = CurrentThread->MiscFlags;
+      v19 = ((unsigned __int8)NextThread & 0x40) == 0;
     }
     if ( !v19 )
     {
@@ -184,50 +191,50 @@ char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
           v22[5] &= 0xFFFF0003;
           if ( v19 )
           {
-            KiRemoveSystemWorkPriorityKick(v21);
+            KiRemoveSystemWorkPriorityKick((__int64)v21);
           }
         }
       }
       __writecr8(1uLL);
-      *(_DWORD *)(v5 + 116) &= ~0x40u;
-      LOBYTE(v2) = KiDeliverApc(0LL, 0LL, 0LL);
+      CurrentThread->MiscFlags &= ~0x40u;
+      KiDeliverApc(0, 0LL, 0LL);
     }
     if ( (_DWORD)KiIrqlFlags )
     {
-      LOBYTE(v2) = KeGetCurrentIrql();
+      LOBYTE(NextThread) = KeGetCurrentIrql();
       if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 )
       {
-        LOBYTE(v2) = v2 - 2;
-        if ( (unsigned __int8)v2 <= 0xDu )
+        LOBYTE(NextThread) = (_BYTE)NextThread - 2;
+        if ( (unsigned __int8)NextThread <= 0xDu )
         {
           v23 = KeGetCurrentPrcb();
           v24 = v23->SchedulerAssist;
-          LODWORD(v2) = ~(unsigned __int16)(-1LL << ((unsigned __int8)v3 + 1));
-          v19 = ((unsigned int)v2 & v24[5]) == 0;
-          v24[5] &= v2;
+          LODWORD(NextThread) = ~(unsigned __int16)(-1LL << ((unsigned __int8)v3 + 1));
+          v19 = ((unsigned int)NextThread & v24[5]) == 0;
+          v24[5] &= (unsigned int)NextThread;
           if ( v19 )
           {
-            LOBYTE(v2) = KiRemoveSystemWorkPriorityKick(v23);
+            KiRemoveSystemWorkPriorityKick((__int64)v23);
           }
         }
       }
     }
     __writecr8(v3);
-    return v2;
+    return (char)NextThread;
   }
-  if ( !v2 )
+  if ( !NextThread )
   {
-    return v2;
+    return (char)NextThread;
   }
-  LOBYTE(v2) = *(_BYTE *)(a1 + 13242);
-  if ( (_BYTE)v2 )
+  LOBYTE(NextThread) = a1->DpcRoutineActive;
+  if ( (_BYTE)NextThread )
   {
-    return v2;
+    return (char)NextThread;
   }
-  if ( *(_BYTE *)(a1 + 32) )
+  if ( a1->NestingLevel )
   {
-    *(_BYTE *)(a1 + 6) = 1;
-    return v2;
+    a1->InterruptRequest = 1;
+    return (char)NextThread;
   }
   memset(&v55[1], 0, 0x100uLL);
   v53 = 0LL;
@@ -240,12 +247,17 @@ char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
     v35[0] = *(_DWORD *)(HalpInterruptIpiLines + 16);
     v25 = *(__int64 (__fastcall **)(_QWORD, _DWORD *, int *, _QWORD, _PROCESSOR_NUMBER *))(HalpInterruptController + 120);
     _disable();
-    LOBYTE(v2) = v25(*(_QWORD *)(HalpInterruptController + 16), v35, &v52, (unsigned int)(v37 + 46), &ProcNumber);
+    LOBYTE(NextThread) = v25(
+                           *(_QWORD *)(HalpInterruptController + 16),
+                           v35,
+                           &v52,
+                           (unsigned int)(v37 + 46),
+                           &ProcNumber);
     if ( (v57 & 0x200) != 0 )
     {
       _enable();
     }
-    return v2;
+    return (char)NextThread;
   }
   LODWORD(v55[0]) = 2097153;
   memset((char *)v55 + 4, 0, 0x104uLL);
@@ -259,8 +271,8 @@ char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
   v38 = 0LL;
   if ( qword_140C62608 )
   {
-    LOBYTE(v2) = qword_140C62608(v55, 47LL);
-    return v2;
+    LOBYTE(NextThread) = qword_140C62608(v55, 47LL);
+    return (char)NextThread;
   }
   LODWORD(v56[0]) = 2097153;
   memset((char *)v56 + 4, 0, 0x104uLL);
@@ -271,24 +283,24 @@ char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
     ProcNumber = 0;
     while ( (unsigned __int64)v26 < HalpInterruptClusterDataEnd )
     {
-      if ( (unsigned int)KeAndGroupAffinityEx(v55, (__int64)(v26 + 2), (char *)&v54) )
+      if ( (unsigned int)KeAndGroupAffinityEx(v55, (_GROUP_AFFINITY *)(v26 + 2), &v54) )
       {
-        v27 = v54;
+        Mask = v54.Mask;
         v28 = 0;
         LODWORD(v38) = 6;
         v29 = 0;
         *((_QWORD *)&v38 + 1) = *v26;
-        ProcNumber.Group = WORD4(v54);
-        for ( ProcNumber.Number = 0; v27; ProcNumber.Number = v29 )
+        ProcNumber.Group = v54.Group;
+        for ( ProcNumber.Number = 0; Mask; ProcNumber.Number = v29 )
         {
-          if ( (v27 & 1) != 0 )
+          if ( (Mask & 1) != 0 )
           {
             v35[0] = KeGetProcessorIndexFromNumber(&ProcNumber);
             v28 |= *(_DWORD *)(HalpInterruptTargets + 24LL * v35[0] + 12);
             HIDWORD(v38) = v28;
           }
           ++v29;
-          v27 >>= 1;
+          Mask >>= 1;
         }
         v45[0] = -1;
         v45[1] = 1;
@@ -296,14 +308,14 @@ char __fastcall KiCheckForThreadDispatch(__int64 a1, unsigned __int8 a2)
         v46[0] = *(_DWORD *)(HalpInterruptIpiLines + 16);
         v30 = *(__int64 (__fastcall **)(_QWORD, _DWORD *, __int128 *, __int64, _DWORD *))(HalpInterruptController + 120);
         _disable();
-        LODWORD(v2) = v30(*(_QWORD *)(HalpInterruptController + 16), v46, &v38, 47LL, v45);
+        LODWORD(NextThread) = v30(*(_QWORD *)(HalpInterruptController + 16), v46, &v38, 47LL, v45);
         if ( (v57 & 0x200) != 0 )
         {
           _enable();
         }
-        if ( (int)v2 < 0 )
+        if ( (int)NextThread < 0 )
         {
-          return v2;
+          return (char)NextThread;
         }
       }
       v26 += 6;
@@ -336,8 +348,8 @@ LABEL_58:
     LOWORD(v43) = 0;
     do
     {
-      LODWORD(v2) = KeEnumerateNextProcessor(v35, (unsigned __int16 **)&v42);
-      if ( (_DWORD)v2 )
+      LODWORD(NextThread) = KeEnumerateNextProcessor(v35, (unsigned __int16 **)&v42);
+      if ( (_DWORD)NextThread )
       {
         break;
       }
@@ -349,14 +361,14 @@ LABEL_58:
       v50[0] = *(_DWORD *)(HalpInterruptIpiLines + 16);
       v33 = *(__int64 (__fastcall **)(_QWORD, _DWORD *, __int128 *, __int64, _DWORD *))(HalpInterruptController + 120);
       _disable();
-      LODWORD(v2) = v33(*(_QWORD *)(HalpInterruptController + 16), v50, &v38, 47LL, v49);
+      LODWORD(NextThread) = v33(*(_QWORD *)(HalpInterruptController + 16), v50, &v38, 47LL, v49);
       if ( (v31 & 0x200) != 0 )
       {
         _enable();
       }
     }
-    while ( (int)v2 >= 0 );
-    return v2;
+    while ( (int)NextThread >= 0 );
+    return (char)NextThread;
   }
   v47[0] = -1;
   v47[1] = 1;
@@ -364,15 +376,15 @@ LABEL_58:
   v48[0] = *(_DWORD *)(HalpInterruptIpiLines + 16);
   v32 = *(__int64 (__fastcall **)(_QWORD, _DWORD *, __int128 *, __int64, _DWORD *))(HalpInterruptController + 120);
   _disable();
-  LODWORD(v2) = v32(*(_QWORD *)(HalpInterruptController + 16), v48, &v38, 47LL, v47);
+  LODWORD(NextThread) = v32(*(_QWORD *)(HalpInterruptController + 16), v48, &v38, 47LL, v47);
   v31 = v57;
   if ( (v57 & 0x200) != 0 )
   {
     _enable();
   }
-  if ( (int)v2 >= 0 )
+  if ( (int)NextThread >= 0 )
   {
     goto LABEL_58;
   }
-  return v2;
+  return (char)NextThread;
 }

@@ -19,7 +19,7 @@ unsigned __int64 __fastcall MiSwitchValidPteToTransition(__int64 a1, unsigned __
 {
   __int64 v2; // r8
   unsigned __int64 v3; // rbp
-  unsigned __int64 v4; // rsi
+  ULONG_PTR v4; // rsi
   __int64 *v6; // r12
   __int64 v7; // rdi
   ULONG_PTR v8; // rbx
@@ -31,7 +31,7 @@ unsigned __int64 __fastcall MiSwitchValidPteToTransition(__int64 a1, unsigned __
   unsigned __int64 v14; // r9
   __int64 v15; // rdx
   unsigned __int16 v16; // r8
-  unsigned int v18; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v18; // [rsp+70h] [rbp+8h] BYREF
   int updated; // [rsp+78h] [rbp+10h]
 
   v2 = *(_QWORD *)(a1 + 88);
@@ -90,7 +90,7 @@ unsigned __int64 __fastcall MiSwitchValidPteToTransition(__int64 a1, unsigned __
       *(_DWORD *)(v12 + 188) |= 0x80u;
     }
     MiSetPfnContainingFrame((__int64)v10, *(_QWORD *)(a1 + 40));
-    v18 = 0;
+    v18.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)v10 + 6, 0x3FuLL) )
     {
       do

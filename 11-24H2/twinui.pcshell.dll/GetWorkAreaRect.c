@@ -7,7 +7,7 @@
  *     __security_check_cookie
  */
 
-_OWORD *__fastcall GetWorkAreaRect(_OWORD *a1, __int64 a2)
+_OWORD *__fastcall GetWorkAreaRect(struct tagRECT *a1, __int64 a2)
 {
   HMONITOR v4; // rcx
   int v5; // r8d
@@ -25,11 +25,11 @@ _OWORD *__fastcall GetWorkAreaRect(_OWORD *a1, __int64 a2)
     v8[1] = (float)mi.rcWork.top;
     v8[2] = (float)(mi.rcWork.right - mi.rcWork.left);
     v8[3] = (float)(mi.rcWork.bottom - mi.rcWork.top);
-    *a1 = *(_OWORD *)KeyboardHosting::ScalingHelper::PhysicalRectToRelative(v7, v8, v5);
+    *a1 = *(struct tagRECT *)KeyboardHosting::ScalingHelper::PhysicalRectToRelative(v7, v8, v5);
   }
   else
   {
-    *a1 = *(_OWORD *)(a2 + 28);
+    *a1 = *(struct tagRECT *)(a2 + 28);
   }
-  return a1;
+  return &a1->left;
 }

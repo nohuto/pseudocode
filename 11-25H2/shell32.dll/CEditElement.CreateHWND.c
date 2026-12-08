@@ -120,7 +120,7 @@ HWND __fastcall CEditElement::CreateHWND(CEditElement *this, HWND a2)
     if ( Window < 0 )
     {
 LABEL_17:
-      SafeRelease<IViewSettings>((__int64 *)v5);
+      SafeRelease<IViewSettings>((IUnknown *)v5);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
   }

@@ -19,7 +19,7 @@ bool __fastcall UwpAppStateManager::IsAppActive(RTL_SRWLOCK *this, const unsigne
   v2 = this;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&v6, this + 6);
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::find<unsigned short const *,std::less<void>,0>(
-    (__int64 *)&v2[7],
+    v2 + 7,
     &v4,
     (__int64 *)&v5);
   LOBYTE(v2) = v4 != v2[7].Ptr;

@@ -43,7 +43,7 @@ __int64 __fastcall WindowEventDispatcher::SubscribeToServices(WindowEventDispatc
   CCriticalFailureHandler *v25; // rcx
   int v26; // eax
   CCriticalFailureHandler *v27; // rcx
-  __int64 *v28; // rax
+  HSTRING_HEADER *v28; // rax
   ConnectedStandbyHelper **v29; // rbx
   const char *v30; // r9
   CCriticalFailureHandler *v31; // rcx
@@ -289,9 +289,9 @@ LABEL_46:
         }
         try
         {
-          v28 = std::make_shared<ConnectedStandbyHelper,>(&v34);
+          v28 = (HSTRING_HEADER *)std::make_shared<ConnectedStandbyHelper,>(&v34);
           v29 = (ConnectedStandbyHelper **)((char *)this + 224);
-          std::shared_ptr<KBViewInfo>::operator=((_QWORD *)this + 28, v28);
+          std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)((char *)this + 224), v28);
           if ( v35 )
           {
             std::_Ref_count_base::_Decref(v35);

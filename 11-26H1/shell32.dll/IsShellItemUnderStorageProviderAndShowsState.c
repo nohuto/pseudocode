@@ -14,9 +14,9 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall IsShellItemUnderStorageProviderAndShowsState(__int64 a1, const unsigned __int16 **a2)
+__int64 __fastcall IsShellItemUnderStorageProviderAndShowsState(struct IShellItem *a1, const unsigned __int16 **a2)
 {
-  int (__fastcall *v4)(__int64, __int64, LPVOID *); // rbx
+  HRESULT (__stdcall *GetDisplayName)(IShellItem *, SIGDN, LPWSTR *); // rbx
   int v5; // eax
   unsigned int v6; // ebx
   LPVOID pv; // [rsp+20h] [rbp-18h] BYREF
@@ -24,11 +24,11 @@ __int64 __fastcall IsShellItemUnderStorageProviderAndShowsState(__int64 a1, cons
 
   *(_BYTE *)a2 = 0;
   pv = 0LL;
-  v4 = *(int (__fastcall **)(__int64, __int64, LPVOID *))(*(_QWORD *)a1 + 40LL);
+  GetDisplayName = a1->lpVtbl->GetDisplayName;
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
     &pv,
     0LL);
-  if ( v4(a1, 2147844096LL, &pv) < 0
+  if ( ((int (__fastcall *)(struct IShellItem *, __int64, LPVOID *))GetDisplayName)(a1, 2147844096LL, &pv) < 0
     || (v5 = IsPathUnderStorageProviderAndShowsState((Windows::Internal::SyncRootHelpers *)pv, a2, 0LL), v6 = v5, v5 >= 0) )
   {
     if ( pv )

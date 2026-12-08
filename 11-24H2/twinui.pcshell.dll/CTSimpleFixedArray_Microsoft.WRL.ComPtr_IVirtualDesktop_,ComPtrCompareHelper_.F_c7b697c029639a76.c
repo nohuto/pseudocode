@@ -22,10 +22,10 @@ __int64 __fastcall CTSimpleFixedArray<Microsoft::WRL::ComPtr<IVirtualDesktop>,Co
   unsigned __int64 i; // rdi
   CWin32ApplicationView *v8; // rcx
   CWin32ApplicationView *v9; // rbx
-  __int64 (__fastcall **v10)(__int64, int *, __int64 *); // rax
-  __int64 (__fastcall *v11)(__int64, int *, __int64 *); // rax
+  __int64 (__fastcall **v10)(__int64, struct _GUID *, __int64 *); // rax
+  __int64 (__fastcall *v11)(__int64, struct _GUID *, __int64 *); // rax
   int Interface; // eax
-  __int64 (__fastcall *v14)(__int64, int *, __int64 *); // rax
+  __int64 (__fastcall *v14)(__int64, struct _GUID *, __int64 *); // rax
   int v15; // eax
   int v16; // ebx
   void (*v17)(void); // rax
@@ -51,7 +51,7 @@ __int64 __fastcall CTSimpleFixedArray<Microsoft::WRL::ComPtr<IVirtualDesktop>,Co
         {
           break;
         }
-        v10 = *(__int64 (__fastcall ***)(__int64, int *, __int64 *))v8;
+        v10 = *(__int64 (__fastcall ***)(__int64, struct _GUID *, __int64 *))v8;
         v19 = 0LL;
         v20 = 0LL;
         v11 = *v10;
@@ -59,10 +59,10 @@ __int64 __fastcall CTSimpleFixedArray<Microsoft::WRL::ComPtr<IVirtualDesktop>,Co
         {
           Interface = CWin32ApplicationView::QueryInterface(v8, &GUID_00000000_0000_0000_c000_000000000046, &v19);
         }
-        else if ( v11 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
+        else if ( (char *)v11 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
         {
           Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface(
-                        (__int64)v8,
+                        (struct IUnknown *)v8,
                         &GUID_00000000_0000_0000_c000_000000000046,
                         (__int64 *)&v19);
         }
@@ -71,7 +71,7 @@ __int64 __fastcall CTSimpleFixedArray<Microsoft::WRL::ComPtr<IVirtualDesktop>,Co
           Interface = v11 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface
                     ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
                         (__int64)v8,
-                        (int *)&GUID_00000000_0000_0000_c000_000000000046,
+                        &GUID_00000000_0000_0000_c000_000000000046,
                         (__int64 *)&v19)
                     : ((__int64 (__fastcall *)(CWin32ApplicationView *, GUID *, void **, __int64 (__fastcall *)(CWin32ApplicationView *, struct _GUID *, void **)))v11)(
                         v8,
@@ -83,15 +83,15 @@ __int64 __fastcall CTSimpleFixedArray<Microsoft::WRL::ComPtr<IVirtualDesktop>,Co
         {
           goto LABEL_20;
         }
-        v14 = **(__int64 (__fastcall ***)(__int64, int *, __int64 *))v9;
+        v14 = **(__int64 (__fastcall ***)(__int64, struct _GUID *, __int64 *))v9;
         if ( (char *)v14 == (char *)CWin32ApplicationView::QueryInterface )
         {
           v15 = CWin32ApplicationView::QueryInterface(v9, &GUID_00000000_0000_0000_c000_000000000046, (void **)&v20);
         }
-        else if ( v14 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
+        else if ( (char *)v14 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
         {
           v15 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface(
-                  (__int64)v9,
+                  (struct IUnknown *)v9,
                   &GUID_00000000_0000_0000_c000_000000000046,
                   (__int64 *)&v20);
         }
@@ -100,9 +100,9 @@ __int64 __fastcall CTSimpleFixedArray<Microsoft::WRL::ComPtr<IVirtualDesktop>,Co
           v15 = v14 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface
               ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
                   (__int64)v9,
-                  (int *)&GUID_00000000_0000_0000_c000_000000000046,
+                  &GUID_00000000_0000_0000_c000_000000000046,
                   (__int64 *)&v20)
-              : v14((__int64)v9, (int *)&GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v20);
+              : v14((__int64)v9, &GUID_00000000_0000_0000_c000_000000000046, (__int64 *)&v20);
         }
         v16 = v15;
         if ( v15 >= 0 )

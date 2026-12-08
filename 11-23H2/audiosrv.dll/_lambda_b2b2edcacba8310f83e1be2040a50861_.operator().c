@@ -21,7 +21,7 @@ __int64 __fastcall lambda_b2b2edcacba8310f83e1be2040a50861_::operator()(_QWORD *
   _QWORD *i; // rsi
   int v7; // eax
   _QWORD *j; // rbx
-  __int64 *k; // rdi
+  struct IUnknown **k; // rdi
   __int64 v10; // rcx
   _QWORD *v11; // r14
   _BYTE v13[16]; // [rsp+20h] [rbp-60h] BYREF
@@ -98,7 +98,7 @@ LABEL_24:
             v5 = (unsigned int)k;
             goto LABEL_30;
           }
-          for ( k = (__int64 *)v16; k != *((__int64 **)&v16 + 1); ++k )
+          for ( k = (struct IUnknown **)v16; k != *((struct IUnknown ***)&v16 + 1); ++k )
           {
             v10 = *(_QWORD *)(*a1 + 56LL);
             if ( !v10 )
@@ -107,7 +107,7 @@ LABEL_24:
               __debugbreak();
               goto LABEL_24;
             }
-            if ( (*(unsigned __int8 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v10 + 16LL))(v10, k) )
+            if ( (*(unsigned __int8 (__fastcall **)(__int64, struct IUnknown **))(*(_QWORD *)v10 + 16LL))(v10, k) )
             {
               v11 = (_QWORD *)a1[1];
               wil::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>(

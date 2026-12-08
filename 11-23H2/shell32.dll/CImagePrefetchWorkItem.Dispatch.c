@@ -17,7 +17,7 @@ __int64 __fastcall CImagePrefetchWorkItem::Dispatch(CImagePrefetchWorkItem *this
   __int128 v6; // xmm0
   int v7; // eax
   int v8; // edi
-  __int64 v9; // rcx
+  _QWORD *v9; // rcx
   _DWORD v11[5]; // [rsp+30h] [rbp-58h] BYREF
   __int64 v12; // [rsp+44h] [rbp-44h]
   __int128 v13; // [rsp+4Ch] [rbp-3Ch]
@@ -54,15 +54,15 @@ __int64 __fastcall CImagePrefetchWorkItem::Dispatch(CImagePrefetchWorkItem *this
                (const struct IMAGE_PREFETCH_RESULT *)v11),
         v8 >= 0) )
   {
-    v9 = *((_QWORD *)this + 21);
+    v9 = (_QWORD *)*((_QWORD *)this + 21);
     if ( v9 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 24LL))(v9);
+      (*(void (__fastcall **)(_QWORD *, _QWORD, __int64))(*v9 + 24LL))(v9, *v9, a3);
     }
   }
   if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
   {
-    McGenEventWrite_EtwEventWriteTransfer(v9, &Shell32_ItemThumbnail_Prefetch_Dispatch_Stop, a3, 1u, &v15);
+    McGenEventWrite_EtwEventWriteTransfer((__int64)v9, &Shell32_ItemThumbnail_Prefetch_Dispatch_Stop, a3, 1u, &v15);
   }
   return (unsigned int)v8;
 }

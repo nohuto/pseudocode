@@ -44,7 +44,7 @@ void __fastcall TxfRedoUndoFcbInfoUpdateFile(__int64 a1, __int64 a2, _BYTE *a3, 
   __int64 v15; // rsi
   __int64 v16; // rcx
   __int64 v17; // rdx
-  __int16 v18; // ax
+  __int64 v18; // rax
   int v19; // edx
   int v20; // ecx
   const char *v21; // rax
@@ -82,7 +82,7 @@ void __fastcall TxfRedoUndoFcbInfoUpdateFile(__int64 a1, __int64 a2, _BYTE *a3, 
   __int64 v55; // [rsp+A8h] [rbp-140h] BYREF
   __int64 v56; // [rsp+B0h] [rbp-138h] BYREF
   CLFS_LSN *plsn1; // [rsp+B8h] [rbp-130h]
-  ULONGLONG v58; // [rsp+C0h] [rbp-128h] BYREF
+  CLFS_LSN v58; // [rsp+C0h] [rbp-128h] BYREF
   __int64 *v59; // [rsp+C8h] [rbp-120h]
   __int64 v60; // [rsp+D0h] [rbp-118h]
   __int64 v61; // [rsp+D8h] [rbp-110h]
@@ -214,7 +214,7 @@ void __fastcall TxfRedoUndoFcbInfoUpdateFile(__int64 a1, __int64 a2, _BYTE *a3, 
         {
           Internal = *(_QWORD *)(a2 + 296);
         }
-        v58 = Internal;
+        v58.Internal = Internal;
         v27 = *(_QWORD *)(v15 + 152);
         v28 = *(_DWORD *)(v15 + 176);
         *(_OWORD *)(v15 + 128) = *((_OWORD *)a3 + 6);

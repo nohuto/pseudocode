@@ -85,7 +85,7 @@ char __fastcall IopCompleteUnloadOrDelete(_QWORD *Object, unsigned __int8 a2, KI
             {
               if ( (MmVerifierData & 0x10) != 0 && (v19 = (struct _DRIVER_OBJECT *)Object[1], MmIsDriverVerifying(v19)) )
               {
-                v20 = VfFastIoSnapState((__int64)v19);
+                v20 = VfFastIoSnapState(v19);
               }
               else
               {
@@ -112,7 +112,7 @@ char __fastcall IopCompleteUnloadOrDelete(_QWORD *Object, unsigned __int8 a2, KI
       {
         ObDereferenceSecurityDescriptor(v21, 1u);
       }
-      IopInsertRemoveDevice(Object[1], (__int64)Object, 0);
+      IopInsertRemoveDevice((PDRIVER_OBJECT)Object[1], (__int64)Object, 0);
       ObfDereferenceObjectWithTag(Object, 'tlfD');
       v7 = 1;
       if ( !v8 )
@@ -175,7 +175,7 @@ LABEL_33:
     }
     return v7;
   }
-  DeviceAttachmentBase = IopGetDeviceAttachmentBase((__int64)Object);
+  DeviceAttachmentBase = IopGetDeviceAttachmentBase((struct _DEVICE_OBJECT *)Object);
   v30 = DeviceAttachmentBase;
   v11 = 0;
   v12 = &v30;

@@ -17,7 +17,7 @@ __int64 __fastcall ATL::IConnectionPointContainerImpl<CShellFolderViewOC>::FindC
   __int64 *i; // rbx
   __int64 v9; // rdi
   __int64 v10; // rax
-  _DWORD v11[4]; // [rsp+20h] [rbp-48h] BYREF
+  GUID v11; // [rsp+20h] [rbp-48h] BYREF
 
   if ( !a3 )
   {
@@ -33,8 +33,8 @@ __int64 __fastcall ATL::IConnectionPointContainerImpl<CShellFolderViewOC>::FindC
       break;
     }
     v9 = v10 + a1;
-    if ( (*(int (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)(v10 + a1) + 24LL))(v10 + a1, v11) >= 0
-      && InlineIsEqualGUID(a2, v11) )
+    if ( (*(int (__fastcall **)(__int64, GUID *))(*(_QWORD *)(v10 + a1) + 24LL))(v10 + a1, &v11) >= 0
+      && InlineIsEqualGUID((GUID *)a2, &v11) )
     {
       *a3 = v9;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);

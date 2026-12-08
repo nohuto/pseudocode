@@ -37,8 +37,8 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(RTL_SRWLOCK *this
   __int64 v5; // rdx
   __int64 *v6; // r14
   __int64 (__fastcall ***v7)(_QWORD, void *, __int64 *); // rbx
-  __int64 *v8; // rdi
-  __int64 *v9; // rax
+  RTL_SRWLOCK *v8; // rdi
+  struct IUnknown *v9; // rax
   float *v10; // rax
   float v11; // xmm2_4
   float v12; // xmm3_4
@@ -89,15 +89,17 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(RTL_SRWLOCK *this
     (float *)&v33);
   v6 = (__int64 *)&this[5];
   v7 = v34;
-  v8 = (__int64 *)&this[7];
+  v8 = this + 7;
   if ( v34 )
   {
-    v9 = winrt::Windows::Foundation::IUnknown::as<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>(&v34, &pvParam);
+    v9 = (struct IUnknown *)winrt::Windows::Foundation::IUnknown::as<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>(
+                              &v34,
+                              &pvParam);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v8, v9);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&pvParam);
     *((_DWORD *)a2 + 9) = 1;
     v10 = (float *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
-                     v8,
+                     (__int64 *)v8,
                      &pvParam);
     v11 = v10[3];
     v12 = v10[1];
@@ -107,13 +109,13 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(RTL_SRWLOCK *this
     *((_DWORD *)a2 + 11) = (int)v12;
     *((_DWORD *)a2 + 12) = (int)(float)(v14 + v13);
     *((_DWORD *)a2 + 13) = (int)(float)(v12 + v11);
-    v15 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction(v8);
+    v15 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction((__int64 *)v8);
     v19 = WindowDragInputProvider::DragCompletionActionToArragementAction(v15, v16, v17, v18);
     *((_DWORD *)a2 + 4) = v19;
     if ( v19 == 1 )
     {
       v20 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
-                       v8,
+                       (__int64 *)v8,
                        &pvParam);
       v21 = v20[3];
       v22 = v20[1];
@@ -124,7 +126,7 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(RTL_SRWLOCK *this
       *((_DWORD *)a2 + 7) = (int)(float)(v24 + v23);
       *((_DWORD *)a2 + 8) = (int)(float)(v22 + v21);
     }
-    if ( winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsActive(v8) )
+    if ( winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsActive((__int64 *)v8) )
     {
       pvParam.left = 0;
       if ( !SystemParametersInfoW(0x26u, 0, &pvParam, 0) || !pvParam.left )
@@ -149,8 +151,8 @@ void __fastcall WindowDragInputProvider::OnGetArrangementRects(RTL_SRWLOCK *this
     *((_QWORD *)a2 + 8) = v26;
 LABEL_10:
     v27 = *(_DWORD *)(winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult2<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>::SuggestedWindowPositions(
-                        (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v8,
-                        (__int64)&pvParam)
+                        v8,
+                        &pvParam)
                     + 8);
     v28 = *(winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **)&pvParam.left;
     if ( *(_QWORD *)&pvParam.left )
@@ -184,13 +186,13 @@ LABEL_10:
                                             v31,
                                             &pvParam,
                                             (const struct tagPOINT *)a2);
-  if ( v8 != (__int64 *)&v35 )
+  if ( v8 != (RTL_SRWLOCK *)&v35 )
   {
-    if ( *v8 )
+    if ( v8->Ptr )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v8);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)v8);
     }
-    *v8 = 0LL;
+    v8->Ptr = 0LL;
   }
 LABEL_22:
   if ( v7 )

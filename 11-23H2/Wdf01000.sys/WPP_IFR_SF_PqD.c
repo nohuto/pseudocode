@@ -19,10 +19,11 @@ void __fastcall WPP_IFR_SF_PqD(
   unsigned int _a3[4]; // [rsp+60h] [rbp-18h] BYREF
 
   _a3[0] = -1;
-  if ( (word_1C009FD34 & 0x4000) != 0 && unk_1C009FD31 >= 3u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x4000) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 3u )
   {
     FxWmiTraceMessage(
-      unk_1C009FD20,
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
       43LL,
       WPP_FxDmaEnablerAPI_cpp_Traceguids,
       0x12u,

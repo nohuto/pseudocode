@@ -74,30 +74,30 @@ NTSTATUS __stdcall NtQueryInformationFile(
   char v28; // bl
   IRP *Irp; // rax
   IRP *v30; // r14
-  __int64 v31; // rsi
+  IRP *v31; // rsi
   _KEVENT *p_Event; // rdx
   _DWORD *v33; // r13
   struct _IO_STACK_LOCATION *CurrentStackLocation; // r14
-  PVOID Pool2; // rax
+  struct _IRP *Pool2; // rax
   int v36; // edi
   struct _KTHREAD *v37; // rax
   char v38; // r10
   NTSTATUS NumaNodeInformation; // r14d
-  _DWORD *v40; // rdi
+  struct _FILE_OBJECT *v40; // rdi
   int ModeInformation; // eax
   int *v42; // r9
-  int *v43; // rcx
+  int *p_Type; // rcx
   int v44; // ebx
-  _DWORD *v45; // rdx
+  struct _IRP *MasterIrp; // rdx
   __int64 v46; // rax
   int v47; // ecx
-  _DWORD *v48; // rdx
+  struct _IRP *v48; // rdx
   int v49; // r8d
   struct _DEVICE_OBJECT *v50; // r15
   char v51; // cl
   int v52; // eax
   __int64 v53; // r9
-  __int64 v54; // rcx
+  _DWORD *FileObjectExtension; // rcx
   unsigned int v55; // eax
   int v56; // ebx
   struct _KTHREAD *v57; // rdx
@@ -177,8 +177,8 @@ NTSTATUS __stdcall NtQueryInformationFile(
   v81 = PreviousMode;
   result = IopValidateQueryInformationParameters(
              PreviousMode,
-             (__int64)CurrentThread,
-             (unsigned __int64)IoStatusBlock,
+             CurrentThread,
+             IoStatusBlock,
              (unsigned __int64)FileInformation,
              Length,
              FileInformationClass);
@@ -276,7 +276,7 @@ NTSTATUS __stdcall NtQueryInformationFile(
   {
     FileVolumeNameInformation = IopGetFileVolumeNameInformation(
                                   v14->DeviceObject,
-                                  (__int64)IoStatusBlock,
+                                  IoStatusBlock,
                                   FileInformation,
                                   NumberOfBytes);
 LABEL_28:
@@ -288,7 +288,7 @@ LABEL_28:
     v19 = (*p_Flags & 4) != 0;
     v20 = KeGetCurrentThread();
     --v20->KernelApcDisable;
-    v21 = KeAbPreAcquire((char *)v82 + 128, 0LL, 0LL);
+    v21 = KeAbPreAcquire((__int64)v82 + 128, 0LL);
     v78 = 0;
     if ( _InterlockedExchange((volatile __int32 *)v82 + 29, 1) )
     {
@@ -386,7 +386,7 @@ LABEL_40:
   Irp = IopAllocateIrpExReturn(v18, *(_BYTE *)(v18 + 76), 0);
   v30 = Irp;
   v88 = Irp;
-  v31 = (__int64)Irp;
+  v31 = Irp;
   v99 = (PIO_STATUS_BLOCK)Irp;
   v87 = Irp;
   if ( !Irp )
@@ -429,14 +429,14 @@ LABEL_40:
   CurrentStackLocation = v30->Tail.Overlay.CurrentStackLocation;
   CurrentStackLocation[-1].MajorFunction = 5;
   CurrentStackLocation[-1].FileObject = v14;
-  *(_QWORD *)(v31 + 112) = v89;
-  *(_QWORD *)(v31 + 24) = 0LL;
-  *(_QWORD *)(v31 + 8) = 0LL;
-  Pool2 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, (unsigned int)NumberOfBytes, 'BSoI');
-  *(_QWORD *)(v31 + 24) = Pool2;
+  v31->UserBuffer = v89;
+  v31->AssociatedIrp.MasterIrp = 0LL;
+  v31->MdlAddress = 0LL;
+  Pool2 = (struct _IRP *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, (unsigned int)NumberOfBytes, 'BSoI');
+  v31->AssociatedIrp.MasterIrp = Pool2;
   if ( !Pool2 )
   {
-    IopExceptionCleanupEx((volatile __int32 *)&v14->Type, (PIRP)v31, 0LL, 0LL, (v14->Flags & 2) != 0);
+    IopExceptionCleanupEx((volatile __int32 *)&v14->Type, v31, 0LL, 0LL, (v14->Flags & 2) != 0);
     if ( v76 )
     {
       KeSetKernelStackSwapEnable(1u);
@@ -461,63 +461,63 @@ LABEL_40:
   switch ( v9 )
   {
     case FileModeInformation:
-      v40 = v82;
+      v40 = (struct _FILE_OBJECT *)v82;
       ModeInformation = IopGetModeInformation((__int64)v82);
       *v42 = ModeInformation;
-      *(_QWORD *)(v31 + 56) = 4LL;
-      *(_DWORD *)(v31 + 48) = 0;
+      v31->IoStatus.Information = 4LL;
+      v31->IoStatus.Status = 0;
       goto LABEL_133;
     case FileAlignmentInformation:
-      **(_DWORD **)(v31 + 24) = DeviceObject->AlignmentRequirement;
-      *(_QWORD *)(v31 + 56) = 4LL;
-      v40 = v82;
-      *(_DWORD *)(v31 + 48) = 0;
+      *(_DWORD *)v31->AssociatedIrp.MasterIrp = DeviceObject->AlignmentRequirement;
+      v31->IoStatus.Information = 4LL;
+      v40 = (struct _FILE_OBJECT *)v82;
+      v31->IoStatus.Status = 0;
       goto LABEL_133;
     case FileIoCompletionNotificationInformation:
-      v43 = *(int **)(v31 + 24);
-      *v43 = 0;
-      v40 = v82;
+      p_Type = (int *)&v31->AssociatedIrp.MasterIrp->Type;
+      *p_Type = 0;
+      v40 = (struct _FILE_OBJECT *)v82;
       v44 = 0;
       if ( (*((_DWORD *)v82 + 20) & 0x4000000) != 0 )
       {
         v44 = 2;
-        *v43 = 2;
+        *p_Type = 2;
       }
-      if ( (v40[20] & 0x8000000) != 0 )
+      if ( (v40->Flags & 0x8000000) != 0 )
       {
         v44 |= 4u;
-        *v43 = v44;
+        *p_Type = v44;
       }
-      if ( (v40[20] & 0x2000000) != 0 )
+      if ( (v40->Flags & 0x2000000) != 0 )
       {
-        *v43 = v44 | 1;
+        *p_Type = v44 | 1;
       }
-      *(_QWORD *)(v31 + 56) = 4LL;
+      v31->IoStatus.Information = 4LL;
       v28 = v73;
-      *(_DWORD *)(v31 + 48) = 0;
+      v31->IoStatus.Status = 0;
       goto LABEL_133;
     case FileIoPriorityHintInformation:
-      v45 = *(_DWORD **)(v31 + 24);
-      v40 = v82;
+      MasterIrp = v31->AssociatedIrp.MasterIrp;
+      v40 = (struct _FILE_OBJECT *)v82;
       v46 = *((_QWORD *)v82 + 26);
       if ( v46 && (v47 = *(_DWORD *)(v46 + 88)) != 0 )
       {
-        *v45 = v47 - 1;
-        *(_QWORD *)(v31 + 56) = 4LL;
-        *(_DWORD *)(v31 + 48) = 0;
+        *(_DWORD *)&MasterIrp->Type = v47 - 1;
+        v31->IoStatus.Information = 4LL;
+        v31->IoStatus.Status = 0;
       }
       else
       {
-        *v45 = 2;
-        *(_QWORD *)(v31 + 56) = 4LL;
-        *(_DWORD *)(v31 + 48) = 0;
+        *(_DWORD *)&MasterIrp->Type = 2;
+        v31->IoStatus.Information = 4LL;
+        v31->IoStatus.Status = 0;
       }
       goto LABEL_133;
     case FileProcessIdsUsingFileInformation:
-      v48 = *(_DWORD **)(v31 + 24);
+      v48 = v31->AssociatedIrp.MasterIrp;
       v85 = 0;
       v49 = v36;
-      v40 = v82;
+      v40 = (struct _FILE_OBJECT *)v82;
       NumaNodeInformation = IopQueryProcessIdsUsingFile((__int64)v82, v48, v49, &v85);
       v77 = NumaNodeInformation;
       v38 = 1;
@@ -528,31 +528,31 @@ LABEL_40:
         v51 = v28;
         goto LABEL_96;
       }
-      *(_QWORD *)(v31 + 56) = v85;
+      v31->IoStatus.Information = v85;
       break;
     default:
-      v40 = v82;
+      v40 = (struct _FILE_OBJECT *)v82;
       if ( v9 == FileNumaNodeInformation )
       {
-        NumaNodeInformation = IopGetNumaNodeInformation((__int64)v82, *(USHORT **)(v31 + 24));
+        NumaNodeInformation = IopGetNumaNodeInformation((__int64)v82, (USHORT *)v31->AssociatedIrp.MasterIrp);
         v77 = NumaNodeInformation;
         v38 = 1;
         v50 = DeviceObject;
         v51 = v28;
         if ( NumaNodeInformation >= 0 )
         {
-          *(_QWORD *)(v31 + 56) = 2LL;
+          v31->IoStatus.Information = 2LL;
         }
         goto LABEL_96;
       }
       if ( v9 == FileAllInformation )
       {
-        *(_DWORD *)(*(_QWORD *)(v31 + 24) + 76LL) = HandleInformation.GrantedAccess;
+        HIDWORD(v31->AssociatedIrp.MasterIrp->UserIosb) = HandleInformation.GrantedAccess;
         v52 = IopGetModeInformation((__int64)v40);
         *(_DWORD *)(v53 + 88) = v52;
         v50 = DeviceObject;
         *(_DWORD *)(v53 + 92) = DeviceObject->AlignmentRequirement;
-        *(_QWORD *)(v31 + 56) = 12LL;
+        v31->IoStatus.Information = 12LL;
         goto LABEL_95;
       }
       break;
@@ -563,7 +563,7 @@ LABEL_95:
 LABEL_96:
   if ( v38 )
   {
-    *(_DWORD *)(v31 + 48) = NumaNodeInformation;
+    v31->IoStatus.Status = NumaNodeInformation;
   }
   else
   {
@@ -571,12 +571,12 @@ LABEL_96:
     {
       ObfReferenceObject(v40);
     }
-    v54 = *((_QWORD *)v40 + 26);
-    if ( v54 && *(_DWORD *)(v54 + 88) )
+    FileObjectExtension = v40->FileObjectExtension;
+    if ( FileObjectExtension && FileObjectExtension[22] )
     {
       v55 = *v33 & 0xFFF1FFFF;
       *v33 = v55;
-      v56 = *(_DWORD *)(v54 + 88);
+      v56 = FileObjectExtension[22];
     }
     else
     {
@@ -594,11 +594,11 @@ LABEL_96:
       v56 = v58 + 1;
       v55 = *v33 & 0xFFF1FFFF;
       *v33 = v55;
-      v40 = v82;
+      v40 = (struct _FILE_OBJECT *)v82;
     }
     v60 = v55 | (v56 << 17);
     *v33 = v60;
-    IoPriorityHint = IoGetIoPriorityHint((PIRP)v31);
+    IoPriorityHint = IoGetIoPriorityHint(v31);
     if ( !*(_BYTE *)p_Flags && IoPriorityHint < IoPriorityNormal )
     {
       v62 = *(_QWORD *)Entry;
@@ -608,7 +608,9 @@ LABEL_96:
         *v33 = v60 & 0xFFF1FFFF | 0x60000;
       }
     }
-    if ( *(char *)(v31 + 71) >= 0 && (v63 = *(_BYTE **)(v31 + 200)) != 0LL && (*v63 & 2) != 0 )
+    if ( (v31->AllocationFlags & 0x80u) == 0
+      && (v63 = (_BYTE *)*((_QWORD *)&v31->Tail.CompletionKey + 10)) != 0LL
+      && (*v63 & 2) != 0 )
     {
       v64 = 1;
     }
@@ -622,12 +624,12 @@ LABEL_96:
       ActivityId = 0LL;
       ActivityId = *(GUID *)(*((_QWORD *)&v88->Tail.CompletionKey + 10) + 24LL);
       v65 = IoSetActivityIdThread(&ActivityId);
-      NumaNodeInformation = IofCallDriver(v50, (PIRP)v31);
+      NumaNodeInformation = IofCallDriver(v50, v31);
       IoSetActivityIdThread(v65);
     }
     else
     {
-      NumaNodeInformation = IofCallDriver(v50, (PIRP)v31);
+      NumaNodeInformation = IofCallDriver(v50, v31);
     }
     v28 = v73;
     if ( !v73 )
@@ -644,13 +646,13 @@ LABEL_133:
       v66 = KeWaitForSingleObject(&Event, Executive, v74, 0, 0LL);
       if ( v66 == STATUS_ALERTED || v66 == STATUS_USER_APC )
       {
-        IopCancelAlertedRequest(&Event, (PIRP)v31);
+        IopCancelAlertedRequest(&Event, v31);
       }
       NumaNodeInformation = v109;
       *(_OWORD *)&v90->Status = v109;
       goto LABEL_152;
     }
-    NumaNodeInformation = IopWaitForSynchronousIo((IRP *)v31, v40, v74);
+    NumaNodeInformation = IopWaitForSynchronousIo(v31, v40, v74);
   }
   else
   {
@@ -663,7 +665,7 @@ LABEL_133:
     *p_SizeOfFastIoDispatch = v90;
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(1uLL);
-    IopCompleteRequest((char **)(v31 + 120), (__int64)&v108, &v102, (ULONG_PTR *)&v82, &v102);
+    IopCompleteRequest((char **)&v31->Tail, (__int64)&v108, &v102, (ULONG_PTR *)&v82, &v102);
     if ( (_DWORD)KiIrqlFlags )
     {
       v68 = KeGetCurrentIrql();
@@ -676,9 +678,9 @@ LABEL_133:
         SchedulerAssist[5] &= v71;
         if ( v72 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
-        v40 = v82;
+        v40 = (struct _FILE_OBJECT *)v82;
         NumaNodeInformation = v77;
       }
     }
@@ -688,7 +690,7 @@ LABEL_133:
       goto LABEL_152;
     }
   }
-  IopReleaseFileObjectLock(v40);
+  IopReleaseFileObjectLock((volatile __int32 *)&v40->Type);
 LABEL_152:
   if ( v76 )
   {

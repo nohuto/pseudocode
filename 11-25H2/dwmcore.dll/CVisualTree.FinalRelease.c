@@ -27,7 +27,7 @@ void __fastcall CVisualTree::FinalRelease(CVisualTree *this)
                (__int64)(*(_QWORD *)(v1 + 600) - *(_QWORD *)(v1 + 592)) >> 3);
         wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
           v4,
-          (__int64)this);
+          (struct ID3D11Texture2D *)this);
       }
       else
       {

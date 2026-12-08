@@ -41,7 +41,7 @@ __int64 __fastcall NtUserHwndQueryRedirectionInfo(__int64 a1, int a2, ULONG64 a3
   unsigned int v31; // [rsp+30h] [rbp-D8h] BYREF
   int v32; // [rsp+34h] [rbp-D4h]
   unsigned int v33; // [rsp+38h] [rbp-D0h] BYREF
-  __int64 v34; // [rsp+40h] [rbp-C8h] BYREF
+  struct _LUID v34; // [rsp+40h] [rbp-C8h] BYREF
   ULONG64 v35; // [rsp+48h] [rbp-C0h]
   __int64 v36; // [rsp+50h] [rbp-B8h] BYREF
   _QWORD v37[3]; // [rsp+58h] [rbp-B0h] BYREF
@@ -197,7 +197,7 @@ LABEL_49:
 LABEL_23:
   if ( !a2 )
   {
-    v34 = v41;
+    v34 = (struct _LUID)v41;
     DxSharedSurface = GreGetDxSharedSurface(*(Gre::Base **)v15, v37, &v34, &v33, &v31, &v36);
     if ( DxSharedSurface != -1071775484 )
     {
@@ -216,7 +216,7 @@ LABEL_25:
       {
         *(_QWORD *)&Destination = __PAIR64__(v31, v33);
         *((_QWORD *)&Destination + 1) = v36;
-        *(_QWORD *)&v41 = v34;
+        *(struct _LUID *)&v41 = v34;
         *((_QWORD *)&v41 + 1) = v37[0];
         goto LABEL_27;
       }

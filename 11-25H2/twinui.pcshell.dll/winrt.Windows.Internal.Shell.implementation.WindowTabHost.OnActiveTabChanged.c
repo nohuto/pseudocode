@@ -29,7 +29,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   __int64 v6; // rcx
   signed int v7; // eax
   char v8; // di
-  _QWORD *v9; // rax
+  _QWORD *InstanceAsync; // rax
   __int128 *v10; // rax
   __int64 *v11; // rax
   __int128 *v12; // rax
@@ -40,23 +40,22 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   winrt::impl::implements_delegate_base *v17; // [rsp+40h] [rbp-69h] BYREF
   void (__fastcall ***v18)(_QWORD, __int64 *, __int64 *); // [rsp+48h] [rbp-61h] BYREF
   __int64 v19; // [rsp+50h] [rbp-59h] BYREF
-  __int64 v20; // [rsp+58h] [rbp-51h] BYREF
-  __int64 v21; // [rsp+60h] [rbp-49h] BYREF
-  __int128 *v22[3]; // [rsp+68h] [rbp-41h] BYREF
-  unsigned int v23; // [rsp+80h] [rbp-29h] BYREF
-  __int128 v24; // [rsp+88h] [rbp-21h]
-  __int128 v25; // [rsp+98h] [rbp-11h] BYREF
-  __int128 v26; // [rsp+A8h] [rbp-1h] BYREF
-  __int128 v27; // [rsp+B8h] [rbp+Fh] BYREF
-  __int128 v28; // [rsp+C8h] [rbp+1Fh] BYREF
+  RECT v20; // [rsp+58h] [rbp-51h] BYREF
+  __int128 *v21[3]; // [rsp+68h] [rbp-41h] BYREF
+  unsigned int v22; // [rsp+80h] [rbp-29h] BYREF
+  __int128 v23; // [rsp+88h] [rbp-21h]
+  __int128 v24; // [rsp+98h] [rbp-11h] BYREF
+  __int128 v25; // [rsp+A8h] [rbp-1h] BYREF
+  struct tagRECT v26; // [rsp+B8h] [rbp+Fh] BYREF
+  struct tagRECT v27; // [rsp+C8h] [rbp+1Fh] BYREF
 
   v5 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::InstallType((__int64 *)a2);
   v16 = 0LL;
   v6 = *(_QWORD *)a3;
-  v23 = 0;
-  v24 = 0LL;
+  v22 = 0;
+  v23 = 0LL;
   v7 = (*(__int64 (__fastcall **)(__int64, winrt::impl::implements_delegate_base **))(*(_QWORD *)v6 + 56LL))(v6, &v16);
-  winrt::check_hresult((signed int *)&v14, v7, &v23);
+  winrt::check_hresult((signed int *)&v14, v7, &v22);
   v17 = v16;
   v8 = 2;
   LODWORD(v13) = 2;
@@ -71,41 +70,43 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   if ( winrt::Windows::Foundation::operator!=(&v15, &v18) )
   {
     v19 = 0LL;
-    v9 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-           (__int64 *)a3,
-           &v21);
-    if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v9, &v19) )
+    InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                      (RTL_SRWLOCK *)a3,
+                      (RECT *)&v20.right);
+    if ( winrt::Windows::Foundation::operator==(
+           (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))InstanceAsync,
+           &v19) )
     {
-      winrt::impl::call_factory_cast<winrt::guid (*)(winrt::Windows::Foundation::IGuidHelperStatics const &),winrt::Windows::Foundation::GuidHelper,winrt::Windows::Foundation::IGuidHelperStatics,_lambda_c3d528fab69363bea486f57b2866680a_>(&v25);
-      v10 = &v25;
+      winrt::impl::call_factory_cast<winrt::guid (*)(winrt::Windows::Foundation::IGuidHelperStatics const &),winrt::Windows::Foundation::GuidHelper,winrt::Windows::Foundation::IGuidHelperStatics,_lambda_c3d528fab69363bea486f57b2866680a_>(&v24);
+      v10 = &v24;
     }
     else
     {
       v11 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-              (__int64 *)a3,
+              (RTL_SRWLOCK *)a3,
               &v20);
       v8 = 3;
       v10 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
               v11,
-              &v27);
+              &v26);
     }
-    v26 = *v10;
+    v25 = *v10;
     if ( (v8 & 1) != 0 )
     {
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
     }
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20.right);
     v12 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
             (__int64 *)&v15,
-            &v28);
-    v22[0] = &v26;
-    v22[1] = v12;
-    v22[2] = (__int128 *)&qword_18095E988;
+            &v27);
+    v21[0] = &v25;
+    v21[1] = v12;
+    v21[2] = (__int128 *)&qword_18095E988;
     _InterlockedIncrement64(&qword_18095E988);
     if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::UI::Shell::ActiveTabChangedEventArgs,winrt::Windows::Internal::UI::Shell::IActiveTabChangedEventArgsFactory> )
     {
       _lambda_0f5d06b182220372552e751da5d9ab64_::operator()(
-        v22,
+        v21,
         &v14,
         (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::UI::Shell::ActiveTabChangedEventArgs,winrt::Windows::Internal::UI::Shell::IActiveTabChangedEventArgsFactory>);
       _InterlockedDecrement64(&qword_18095E988);
@@ -114,9 +115,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     {
       _InterlockedDecrement64(&qword_18095E988);
       winrt::impl::factory_cache_entry<winrt::Windows::Internal::UI::Shell::ActiveTabChangedEventArgs,winrt::Windows::Internal::UI::Shell::IActiveTabChangedEventArgsFactory>::call<_lambda_0f5d06b182220372552e751da5d9ab64_ &>(
-        (__int64)&v26,
+        (__int64)&v25,
         &v14,
-        v22);
+        v21);
     }
     winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::ActiveTabChangedEventArgs>>::operator()<winrt::Windows::Internal::Shell::implementation::WindowTabHost,winrt::Windows::Internal::UI::Shell::ActiveTabChangedEventArgs>(
       this + 109,

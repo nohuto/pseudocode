@@ -54,7 +54,7 @@ __int64 __fastcall PassThroughDropTarget::Drop(
     {
       ((void (__fastcall *)(int (__fastcall ***)(_QWORD, GUID *, struct IObjectWithSite **)))(*v10)[1])(v10);
     }
-    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this + 4);
+    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this + 4);
     (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v18 + 48LL))(v18, 1LL);
     v16[1] = (__int64)&v18;
     v17 = 1;

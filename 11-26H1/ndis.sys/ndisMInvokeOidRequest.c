@@ -119,7 +119,7 @@ __int64 __fastcall ndisMInvokeOidRequest(struct _NDIS_MINIPORT_BLOCK *a1, struct
         {
 LABEL_15:
           *((_DWORD *)v16 + 51) = v15;
-          *((_QWORD *)v16 + 26) = &ndisGlobalTriageBlock;
+          *((_QWORD *)v16 + 26) = ndisGlobalTriageBlock;
           *((_QWORD *)v16 + 27) = a1;
           *((_QWORD *)v16 + 28) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
           *((_QWORD *)v16 + 29) = KeGetCurrentThread();
@@ -178,7 +178,7 @@ LABEL_15:
     goto LABEL_15;
   }
 LABEL_16:
-  ndisAzTelemetryOidDelivered<_NDIS_MINIPORT_BLOCK>((__int64)a1, (__int64)v9);
+  ndisAzTelemetryOidDelivered<_NDIS_MINIPORT_BLOCK>((__int64)a1, v9);
   v25 = a1->DriverHandle;
   v26 = v25->UnhookedCharacteristics.__ptr_.__value_;
   if ( !v26 || v26->OidRequestHandler == v25->MiniportDriverCharacteristics.OidRequestHandler )

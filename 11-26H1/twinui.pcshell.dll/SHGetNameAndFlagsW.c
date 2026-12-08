@@ -23,8 +23,8 @@ __int64 __fastcall SHGetNameAndFlagsW(
   HRESULT v10; // esi
   struct IBindCtx *v11; // r8
   void *v12; // r12
-  int v13; // r15d
-  int v14; // r9d
+  unsigned int v13; // r15d
+  unsigned int v14; // r9d
   int AttributesFromFolderAndIDList; // eax
   unsigned int v16; // ebx
   unsigned int v18; // [rsp+30h] [rbp-20h] BYREF
@@ -61,7 +61,7 @@ LABEL_9:
   v10 = SHBindToParent(pidl, &GUID_000214e6_0000_0000_c000_000000000046, &ppv, &ppidlLast);
   if ( v10 >= 0 )
   {
-    if ( !a3 || (v10 = DisplayNameOfW((__int64)ppv, ppidlLast, a2, a3), v10 >= 0) )
+    if ( !a3 || (v10 = DisplayNameOfW((struct IShellFolder *)ppv, ppidlLast, a2, a3), v10 >= 0) )
     {
       if ( a5 )
       {

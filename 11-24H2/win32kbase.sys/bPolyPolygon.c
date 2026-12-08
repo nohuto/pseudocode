@@ -18,7 +18,7 @@ __int64 __fastcall bPolyPolygon(
         int a6)
 {
   int *v6; // rbx
-  unsigned __int64 v11; // r12
+  int *v11; // r12
   __int64 v12; // rdi
   _QWORD v14[3]; // [rsp+20h] [rbp-38h] BYREF
   __int16 v15; // [rsp+38h] [rbp-20h]
@@ -28,7 +28,7 @@ __int64 __fastcall bPolyPolygon(
   {
     return 1LL;
   }
-  v11 = (unsigned __int64)&a4[a5];
+  v11 = &a4[a5];
   while ( 1 )
   {
     v12 = *v6;
@@ -51,7 +51,7 @@ __int64 __fastcall bPolyPolygon(
     }
     ++v6;
     a3 += v12;
-    if ( (unsigned __int64)v6 >= v11 )
+    if ( v6 >= v11 )
     {
       return 1LL;
     }

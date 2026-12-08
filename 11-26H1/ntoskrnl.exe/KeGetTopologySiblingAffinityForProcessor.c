@@ -10,45 +10,45 @@
  *     memset_0
  */
 
-unsigned __int16 __fastcall KeGetTopologySiblingAffinityForProcessor(__int64 a1, int a2, unsigned __int16 *a3)
+unsigned __int16 __fastcall KeGetTopologySiblingAffinityForProcessor(struct _KPRCB *a1, int a2, unsigned __int16 *a3)
 {
   __int64 v5; // rax
   __int64 v6; // rdx
   unsigned __int16 v7; // ax
   unsigned __int16 v8; // r8
   unsigned __int16 result; // ax
-  __int64 v10; // r9
+  char *v10; // r9
   __int64 v11; // rdx
   __int64 v12; // rcx
   int v13; // edx
   int v14; // edx
-  __int64 v15; // rcx
-  __int64 v16; // rdx
+  __int64 Group; // rcx
+  unsigned __int64 GroupSetMember; // rdx
 
   switch ( a2 )
   {
     case 0:
       result = (unsigned __int16)memset_0(a3 + 4, 0, 8LL * *a3);
       *a3 = 1;
-      v16 = *(_QWORD *)(a1 + 200);
+      GroupSetMember = a1->GroupSetMember;
       goto LABEL_19;
     case 1:
       result = (unsigned __int16)memset_0(a3 + 4, 0, 8LL * *a3);
       *a3 = 1;
-      v16 = *(_QWORD *)(a1 + 36640);
+      GroupSetMember = a1->CoreProcessorSet;
 LABEL_19:
-      v15 = *(unsigned __int8 *)(a1 + 208);
-      if ( (_BYTE)v15 )
+      Group = a1->Group;
+      if ( (_BYTE)Group )
       {
-        result = *(unsigned __int8 *)(a1 + 208);
-        if ( a3[1] <= (unsigned __int16)v15 )
+        result = a1->Group;
+        if ( a3[1] <= (unsigned __int16)Group )
         {
           return result;
         }
-        result = v15 + 1;
-        *a3 = v15 + 1;
+        result = Group + 1;
+        *a3 = Group + 1;
       }
-      *(_QWORD *)&a3[4 * v15 + 4] |= v16;
+      *(_QWORD *)&a3[4 * Group + 4] |= GroupSetMember;
       return result;
     case 2:
       v5 = 40912LL;
@@ -81,7 +81,7 @@ LABEL_19:
       }
       break;
   }
-  v7 = *(_WORD *)(v5 + a1);
+  v7 = *(_WORD *)((char *)&a1->MxCsr + v5);
   v8 = a3[1];
   if ( v7 <= v8 )
   {
@@ -92,11 +92,11 @@ LABEL_19:
   *((_DWORD *)a3 + 1) = 0;
   if ( v8 )
   {
-    v10 = v6 + a1;
+    v10 = (char *)a1 + v6;
     do
     {
       v11 = result++;
-      *(_QWORD *)&a3[4 * v11 + 4] = *(_QWORD *)(v10 + 8 * v11);
+      *(_QWORD *)&a3[4 * v11 + 4] = *(_QWORD *)&v10[8 * v11];
     }
     while ( result < v8 );
   }

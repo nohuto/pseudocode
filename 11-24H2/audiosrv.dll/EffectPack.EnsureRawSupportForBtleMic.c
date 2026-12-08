@@ -27,7 +27,7 @@ __int64 __fastcall EffectPack::EnsureRawSupportForBtleMic(EffectPack *this)
   __int64 v12; // r9
   __int64 v13; // rax
   __int64 v14; // rdx
-  __int64 v15; // rax
+  struct _GUID *v15; // rax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v1 = *((_QWORD *)this + 198);
@@ -74,7 +74,9 @@ LABEL_7:
             v6 = 2528LL;
             goto LABEL_7;
           }
-          v15 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)this + 214, 0LL);
+          v15 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                                  (unsigned __int64 *)this + 214,
+                                  0LL);
           if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
                                 v15,
                                 &GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf) )

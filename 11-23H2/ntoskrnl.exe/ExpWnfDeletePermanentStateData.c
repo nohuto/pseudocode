@@ -18,8 +18,8 @@
 int __fastcall ExpWnfDeletePermanentStateData(__int64 a1, unsigned __int64 a2)
 {
   __int64 v3; // rbx
-  __int64 v4; // rsi
-  __int64 v5; // r14
+  unsigned __int64 v4; // rsi
+  unsigned __int64 v5; // r14
   int v6; // r12d
   int result; // eax
   NTSTATUS v8; // edi

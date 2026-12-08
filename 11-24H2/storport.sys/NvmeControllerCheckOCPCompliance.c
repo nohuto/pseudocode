@@ -82,7 +82,7 @@ __int64 __fastcall NvmeControllerCheckOCPCompliance(_SLIST_HEADER *SystemArgumen
       }
     }
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x200u, v11, v12, *((__int64 *)&v12 + 1));
   return (unsigned int)DmaBuffer;
 }

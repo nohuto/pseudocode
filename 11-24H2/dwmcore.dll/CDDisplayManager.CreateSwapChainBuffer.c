@@ -36,12 +36,12 @@ __int64 __fastcall CDDisplayManager::CreateSwapChainBuffer(
   __int64 (__fastcall *v23)(__int64, __int64, _QWORD, __int64, _QWORD, HANDLE *); // rbx
   signed __int32 v24; // eax
   __int64 v25; // rbx
-  __int64 (__fastcall *v26)(__int64, HANDLE, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v26)(__int64, HANDLE, GUID *, struct ID3D11Texture2D **); // rdi
   signed __int32 v27; // eax
   signed __int32 v28; // eax
   signed __int32 v29; // eax
   HANDLE hObject; // [rsp+40h] [rbp-10h] BYREF
-  __int64 v32; // [rsp+48h] [rbp-8h] BYREF
+  struct ID3D11Texture2D *v32; // [rsp+48h] [rbp-8h] BYREF
   __int64 v33; // [rsp+80h] [rbp+30h] BYREF
 
   v11 = a9;
@@ -80,10 +80,10 @@ __int64 __fastcall CDDisplayManager::CreateSwapChainBuffer(
       goto LABEL_17;
     }
     v25 = *(_QWORD *)(a2 + 552);
-    v26 = *(__int64 (__fastcall **)(__int64, HANDLE, GUID *, __int64 *))(*(_QWORD *)v25 + 384LL);
+    v26 = *(__int64 (__fastcall **)(__int64, HANDLE, GUID *, struct ID3D11Texture2D **))(*(_QWORD *)v25 + 384LL);
     if ( v32 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v32 + 16LL))(v32);
+      ((void (__fastcall *)(struct ID3D11Texture2D *))v32->lpVtbl->Release)(v32);
     }
     v27 = v26(v25, hObject, &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c, &v32);
     v21 = v27;
@@ -117,7 +117,7 @@ __int64 __fastcall CDDisplayManager::CreateSwapChainBuffer(
 LABEL_17:
   if ( v32 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v32 + 16LL))(v32);
+    ((void (__fastcall *)(struct ID3D11Texture2D *))v32->lpVtbl->Release)(v32);
   }
   if ( (char *)hObject - 1 <= (char *)0xFFFFFFFFFFFFFFFDLL )
   {

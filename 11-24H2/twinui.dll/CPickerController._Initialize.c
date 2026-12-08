@@ -25,7 +25,7 @@ __int64 __fastcall CPickerController::_Initialize(CPickerController *this, const
   __int64 v12; // rcx
 
   v3 = (HACCEL *)((char *)this + 520);
-  AcceleratorsW = LoadAcceleratorsW(&_ImageBase, (LPCWSTR)0x3E9);
+  AcceleratorsW = LoadAcceleratorsW((HINSTANCE)&_ImageBase, (LPCWSTR)0x3E9);
   CTSmartObj<HACCEL__ *,CAutoHandle_Policy<HACCEL__ *>>::Release(v3);
   *v3 = AcceleratorsW;
   if ( AcceleratorsW || (Error = ResultFromKnownLastError(), Error >= 0) )
@@ -40,21 +40,21 @@ __int64 __fastcall CPickerController::_Initialize(CPickerController *this, const
           || (Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 152),
               *((_QWORD *)this + 20) = -1LL,
               *((_QWORD *)this + 21) = -1LL,
-              Error = _AllocString<CTCoAllocPolicy>(v8, v7, a2[1], (_QWORD *)this + 19),
+              Error = _AllocString<CTCoAllocPolicy>(v8, v7, a2[1], (HSTRING_HEADER *)((char *)this + 152)),
               Error >= 0) )
         {
           if ( !*a2
             || (Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 648),
                 *((_QWORD *)this + 82) = -1LL,
                 *((_QWORD *)this + 83) = -1LL,
-                Error = _AllocString<CTCoAllocPolicy>(v10, v9, *a2, (_QWORD *)this + 81),
+                Error = _AllocString<CTCoAllocPolicy>(v10, v9, *a2, (HSTRING_HEADER *)this + 27),
                 Error >= 0) )
           {
             if ( !a2[2]
               || (Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 672),
                   *((_QWORD *)this + 85) = -1LL,
                   *((_QWORD *)this + 86) = -1LL,
-                  Error = _AllocString<CTCoAllocPolicy>(v12, v11, a2[2], (_QWORD *)this + 84),
+                  Error = _AllocString<CTCoAllocPolicy>(v12, v11, a2[2], (HSTRING_HEADER *)this + 28),
                   Error >= 0) )
             {
               Error = CPickerController::_SetContractID(this);

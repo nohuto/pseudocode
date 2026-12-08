@@ -91,7 +91,7 @@ BOOL NtUserClipCursor(const RECT *lpRect)
       HIDWORD(v15) = (v17.bottom + v17.top) / 2;
       CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext();
       v13 = GuessMonitorOverrideForCoordinateConversions(v15, CurrentThreadDpiAwarenessContext, 0);
-      LogicalToPhysicalDPIRect((__int64)&v17, &v17, CurrentThreadDpiAwarenessContext, &v15, v13);
+      LogicalToPhysicalDPIRect(&v17, &v17, CurrentThreadDpiAwarenessContext, &v15, v13);
       v16 = v17;
       CCursorClip::SetClip(gpCursorClip, &v16);
     }

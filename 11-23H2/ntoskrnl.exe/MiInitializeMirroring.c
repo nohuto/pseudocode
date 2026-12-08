@@ -42,15 +42,15 @@ __int64 MiInitializeMirroring()
     *v0 = 0LL;
     v0 += 2;
   }
-  MiLockDynamicMemoryExclusive((__int64)MiSystemPartition, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive((__int64)MiSystemPartition, CurrentThread);
   xmmword_140C67F50[0] = v7[0];
   xmmword_140C67F60 = v7[1];
-  MiUnlockDynamicMemoryExclusive((__int64)MiSystemPartition, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive((__int64)MiSystemPartition, CurrentThread);
   if ( (dword_140D1D1D4 & 1) != 0 )
   {
-    MiLockDynamicMemoryExclusive((__int64)MiSystemPartition, (__int64)CurrentThread);
+    MiLockDynamicMemoryExclusive((__int64)MiSystemPartition, CurrentThread);
     MiUpdateMirrorBitmaps();
-    MiUnlockDynamicMemoryExclusive((__int64)MiSystemPartition, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryExclusive((__int64)MiSystemPartition, CurrentThread);
   }
   return 1LL;
 }

@@ -113,7 +113,7 @@ __int64 __fastcall PopPowerAggregatorInitialize(int a1)
       Common = PoRegisterPowerSettingCallback(
                  0LL,
                  &GUID_LIDCLOSE_ACTION,
-                 PopPowerAggregatorPowerSettingCallback,
+                 (PPOWER_SETTING_CALLBACK)PopPowerAggregatorPowerSettingCallback,
                  0LL,
                  0LL);
       if ( Common < 0 )

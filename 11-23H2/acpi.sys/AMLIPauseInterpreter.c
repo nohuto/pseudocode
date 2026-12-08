@@ -17,7 +17,7 @@ __int64 __fastcall AMLIPauseInterpreter(_QWORD *a1)
 
   v1 = 0;
   dword_1C006F938 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( a1[2] )
   {
     v3 = KeAcquireSpinLockRaiseToDpc(&SpinLock);

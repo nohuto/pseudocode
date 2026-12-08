@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
         struct IUnknown *a2)
 {
   RTL_SRWLOCK *v2; // r14
-  __int64 v4; // rdi
+  PVOID v4; // rdi
   volatile int *v6; // rdx
   _QWORD *Ptr; // rax
   struct IUnknown **v8; // rcx
@@ -31,12 +31,12 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   RTL_SRWLOCK *v17; // [rsp+20h] [rbp-10h] BYREF
   RTL_SRWLOCK *v18; // [rsp+28h] [rbp-8h]
   Microsoft::WRL::Details::EventTargetArray *v19; // [rsp+70h] [rbp+40h] BYREF
-  __int64 v20; // [rsp+80h] [rbp+50h] BYREF
+  RTL_SRWLOCK v20; // [rsp+80h] [rbp+50h] BYREF
   RTL_SRWLOCK *v21; // [rsp+88h] [rbp+58h] BYREF
 
   v2 = a1 + 2;
   v4 = 0LL;
-  v20 = 0LL;
+  v20.Ptr = 0LL;
   AcquireSRWLockExclusive(a1 + 2);
   Ptr = a1->Ptr;
   v17 = v2;
@@ -82,7 +82,9 @@ LABEL_21:
       }
       if ( v4 )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v4, v6);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(
+          (__int64)v4,
+          v6);
       }
       return 0LL;
     }
@@ -106,16 +108,16 @@ LABEL_21:
       ++v14;
     }
     while ( v14 != *((struct IUnknown ***)a1->Ptr + 3) );
-    v4 = v20;
+    v4 = v20.Ptr;
     v2 = a1 + 2;
 LABEL_19:
     if ( v10 )
     {
       wil::AcquireSRWLockExclusive(&v21, a1 + 1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, (volatile int *)a1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)a1, (volatile int *)&v19);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, a1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(a1, (RTL_SRWLOCK *)&v19);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v21);
-      v4 = v20;
+      v4 = v20.Ptr;
       v9 = v19;
     }
     goto LABEL_21;

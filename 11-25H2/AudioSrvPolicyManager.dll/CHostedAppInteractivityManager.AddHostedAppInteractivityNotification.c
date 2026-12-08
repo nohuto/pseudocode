@@ -50,12 +50,12 @@ __int64 __fastcall CHostedAppInteractivityManager::AddHostedAppInteractivityNoti
                                              v15),
         CumulativeHostedAppInteractivity < 0) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x10u,
         &WPP_1c004e7844a83aef02453228989ecd61_Traceguids,
         CumulativeHostedAppInteractivity);

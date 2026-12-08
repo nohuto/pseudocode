@@ -14,14 +14,14 @@ void __fastcall SepLogUnmatchedSessionFlagImpersonationAttempt(__int64 a1, __int
 {
   unsigned __int16 *v2; // rdi
   _KPROCESS *Process; // rcx
-  PVOID v6; // rbx
+  wchar_t *Buffer; // rbx
   int v7; // ecx
   __int64 v8; // rax
   int v9; // ecx
   int v10; // [rsp+38h] [rbp-79h] BYREF
   int v11; // [rsp+3Ch] [rbp-75h] BYREF
   _QWORD v12[2]; // [rsp+40h] [rbp-71h] BYREF
-  PVOID P[2]; // [rsp+50h] [rbp-61h] BYREF
+  UNICODE_STRING P; // [rsp+50h] [rbp-61h] BYREF
   struct _EVENT_DATA_DESCRIPTOR v14; // [rsp+68h] [rbp-49h] BYREF
   int *v15; // [rsp+88h] [rbp-29h]
   __int64 v16; // [rsp+90h] [rbp-21h]
@@ -33,20 +33,20 @@ void __fastcall SepLogUnmatchedSessionFlagImpersonationAttempt(__int64 a1, __int
   _DWORD v22[2]; // [rsp+C0h] [rbp+Fh] BYREF
   _DWORD *v23; // [rsp+C8h] [rbp+17h]
   __int64 v24; // [rsp+D0h] [rbp+1Fh]
-  PVOID v25; // [rsp+D8h] [rbp+27h]
+  wchar_t *v25; // [rsp+D8h] [rbp+27h]
   _DWORD v26[2]; // [rsp+E0h] [rbp+2Fh] BYREF
 
   v12[0] = 0x20000LL;
   v12[1] = &cchOriginalDestLength;
   v2 = (unsigned __int16 *)v12;
-  *(_OWORD *)P = 0LL;
+  P = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
   if ( Process[1].ActiveProcessors.StaticBitmap[2] )
   {
     v2 = (unsigned __int16 *)Process[1].ActiveProcessors.StaticBitmap[2];
   }
-  EtwpQueryProcessCommandLine((__int64)Process, (__int64)P);
-  v6 = P[1];
+  EtwpQueryProcessCommandLine((__int64)Process, &P);
+  Buffer = P.Buffer;
   if ( (unsigned int)dword_140C06550 > 5 && tlgKeywordOn((__int64)&dword_140C06550, 0x400000000000LL) )
   {
     v7 = *(_DWORD *)(*(_QWORD *)(a1 + 216) + 32LL);
@@ -60,18 +60,18 @@ void __fastcall SepLogUnmatchedSessionFlagImpersonationAttempt(__int64 a1, __int
     v21 = *((_QWORD *)v2 + 1);
     v22[0] = *v2;
     v23 = v26;
-    v26[0] = LOWORD(P[0]);
+    v26[0] = P.Length;
     v11 = v9;
     v18 = 4LL;
     v20 = 2LL;
     v22[1] = 0;
     v24 = 2LL;
-    v25 = v6;
+    v25 = Buffer;
     v26[1] = 0;
     tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140C06550, (unsigned __int8 *)byte_1400344DB, 0LL, 0LL, 8u, &v14);
   }
-  if ( v6 )
+  if ( Buffer )
   {
-    ExFreePoolWithTag(v6, 0);
+    ExFreePoolWithTag(Buffer, 0);
   }
 }

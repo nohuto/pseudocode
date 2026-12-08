@@ -25,7 +25,7 @@ __int64 __fastcall JsonGameMruManager::JsonGameMruManager(
   v6 = (winrt::impl::implements_delegate_base **)(a1 + 8);
   *v6 = *(winrt::impl::implements_delegate_base **)a2;
   winrt::Windows::Foundation::IUnknown::add_ref(v6);
-  std::wstring::wstring(a1 + 16, (__int64)a3);
+  std::wstring::wstring(a1 + 16, (_RTL_CRITICAL_SECTION *)a3);
   *(_QWORD *)(a1 + 48) = 0LL;
   *(_QWORD *)(a1 + 56) = 0LL;
   *(_QWORD *)(a1 + 64) = 0LL;

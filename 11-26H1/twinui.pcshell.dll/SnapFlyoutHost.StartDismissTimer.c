@@ -64,7 +64,7 @@ void __fastcall SnapFlyoutHost::StartDismissTimer(__int64 a1, __int64 a2)
   }
   v11 = 10000 * qword_180933298;
   v6 = winrt::Windows::System::Threading::ThreadPoolTimer::CreateTimer(v7, &v10, &v11);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 64), v6);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 64), (struct IUnknown *)v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v7);
   if ( v10 )
   {

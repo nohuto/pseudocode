@@ -16,6 +16,6 @@ void __fastcall CMenuData::~CMenuData(CMenuData *this)
   v2[2] = 0LL;
   v2[1] = 0LL;
   IUnknown_Exec(*((_QWORD *)this + 4), (__int64)&CLSID_MenuBand, 18LL, 0LL, (__int64)v2, 0LL);
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
   *(_QWORD *)this = &IBDATA::`vftable';
 }

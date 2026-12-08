@@ -14,7 +14,7 @@
  *     RtlGetInterruptTimePrecise
  */
 
-__int64 __fastcall KeUpdatePendingQosRequest(__int64 a1)
+__int64 __fastcall KeUpdatePendingQosRequest(struct _KPRCB *a1)
 {
   unsigned __int8 CurrentIrql; // di
   ULONGLONG InterruptTimePrecise; // rax
@@ -39,7 +39,7 @@ __int64 __fastcall KeUpdatePendingQosRequest(__int64 a1)
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
     }
-    if ( (*(_DWORD *)(a1 + 236) & 0x100) != 0 )
+    if ( (a1->PrcbFlagsReserved & 0x100) != 0 )
     {
       if ( KiQosHysteresisTimerPeriod )
       {
@@ -56,7 +56,7 @@ __int64 __fastcall KeUpdatePendingQosRequest(__int64 a1)
     }
     else
     {
-      *(_BYTE *)(a1 + 38596) &= ~1u;
+      a1->ClockTimerState.ClockTimerEntries[6].TypeFlags &= ~1u;
       if ( (unsigned int)dword_140E06F48 > 5 )
       {
         PerformanceCounter.LowPart = 6;
@@ -82,14 +82,14 @@ __int64 __fastcall KeUpdatePendingQosRequest(__int64 a1)
     __writecr8(CurrentIrql);
     return result;
   }
-  if ( (*(_DWORD *)(a1 + 236) & 0x100) != 0 )
+  if ( (a1->PrcbFlagsReserved & 0x100) != 0 )
   {
     result = (unsigned int)_InterlockedIncrement(&KiPendingVirtualHeteroRequest);
     if ( (_DWORD)result != 1 )
     {
       return result;
     }
-    if ( *(_BYTE *)(a1 + 33) )
+    if ( a1->ClockOwner )
     {
       v5 = 0;
       return KiSetVirtualHeteroClockIntervalRequest(v5);
@@ -102,7 +102,7 @@ __int64 __fastcall KeUpdatePendingQosRequest(__int64 a1)
     {
       return result;
     }
-    if ( *(_BYTE *)(a1 + 33) )
+    if ( a1->ClockOwner )
     {
       v5 = 1;
       return KiSetVirtualHeteroClockIntervalRequest(v5);

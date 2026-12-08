@@ -18,7 +18,6 @@
  *     NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_4d7361c25cefbba13618e79d09554cff__unsigned___int64_&_
  */
 
-// local variable allocation has failed, the output may be wrong!
 PVOID __stdcall EngAllocMem(ULONG fl, ULONG cjMemSize, ULONG ulTag)
 {
   unsigned __int64 v3; // rsi
@@ -34,16 +33,17 @@ PVOID __stdcall EngAllocMem(ULONG fl, ULONG cjMemSize, ULONG ulTag)
   __int64 *v13; // rcx
   __int64 v14; // rdx
   _ERESOURCE *v15; // rcx
+  __int64 v16; // rcx
   PVOID UntrackedAllocation__lambda_4d7361c25cefbba13618e79d09554cff__unsigned___int64; // rax
-  _QWORD *v18; // rax
-  SIZE_T v19; // r10
-  char v20; // r12
-  __int64 v21; // [rsp+20h] [rbp-89h] BYREF
-  SIZE_T v22; // [rsp+28h] [rbp-81h] BYREF
-  _QWORD v23[2]; // [rsp+30h] [rbp-79h] BYREF
+  _QWORD *v19; // rax
+  SIZE_T v20; // r10
+  char v21; // r12
+  __int64 v22; // [rsp+20h] [rbp-89h] BYREF
+  SIZE_T v23; // [rsp+28h] [rbp-81h] BYREF
+  _QWORD v24[2]; // [rsp+30h] [rbp-79h] BYREF
   __m128i BackTrace[10]; // [rsp+40h] [rbp-69h] BYREF
   ULONG Tag; // [rsp+118h] [rbp+6Fh] BYREF
-  unsigned __int64 v26; // [rsp+128h] [rbp+7Fh] BYREF
+  unsigned __int64 v27; // [rsp+128h] [rbp+7Fh] BYREF
 
   v3 = ulTag;
   v4 = fl;
@@ -61,8 +61,8 @@ PVOID __stdcall EngAllocMem(ULONG fl, ULONG cjMemSize, ULONG ulTag)
   {
     v7 = gpLeakTrackingAllocator;
     Tag = ulTag;
-    v21 = 260LL;
-    v22 = v5;
+    v22 = 260LL;
+    v23 = v5;
     v8 = *(_DWORD *)gpLeakTrackingAllocator;
     if ( !*(_DWORD *)gpLeakTrackingAllocator )
     {
@@ -78,13 +78,13 @@ PVOID __stdcall EngAllocMem(ULONG fl, ULONG cjMemSize, ULONG ulTag)
       if ( NSInstrumentation::CLeakTrackingAllocator::EnsurePoolTagIncrement(gpLeakTrackingAllocator, ulTag)
         && v6 + 16 >= v6 )
       {
-        v18 = ExAllocatePool2((POOL_FLAGS)(v21 | 2), v6 + 16, Tag);
-        Pool2 = (__int64)v18;
-        if ( !v18
+        v19 = ExAllocatePool2((POOL_FLAGS)(v22 | 2), v6 + 16, Tag);
+        Pool2 = (__int64)v19;
+        if ( !v19
           || (_InterlockedIncrement64((volatile signed __int64 *)v7 + 14),
-              *v18 = v3,
-              Pool2 = (__int64)(v18 + 2),
-              v18 == (_QWORD *)-16LL) )
+              *v19 = v3,
+              Pool2 = (__int64)(v19 + 2),
+              v19 == (_QWORD *)-16LL) )
         {
           NSInstrumentation::CPointerHashTable::LookupInterlockedDecrement(
             *((NSInstrumentation::CPointerHashTable **)v7 + 1),
@@ -96,35 +96,35 @@ PVOID __stdcall EngAllocMem(ULONG fl, ULONG cjMemSize, ULONG ulTag)
     }
     if ( v8 == 2 )
     {
-      v26 = 0LL;
-      if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, ulTag, &v26) )
+      v27 = 0LL;
+      if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, ulTag, &v27) )
       {
-        v23[0] = &v21;
-        v23[1] = &Tag;
+        v24[0] = &v22;
+        v24[1] = &Tag;
         UntrackedAllocation__lambda_4d7361c25cefbba13618e79d09554cff__unsigned___int64 = NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_4d7361c25cefbba13618e79d09554cff__unsigned___int64___(
                                                                                            (__int64)v7,
-                                                                                           (__int64)v23,
-                                                                                           &v22);
+                                                                                           (__int64)v24,
+                                                                                           &v23);
         goto LABEL_19;
       }
-      v20 = 0;
+      v21 = 0;
       if ( v6 < 0x1000 || (v6 & 0xFFF) != 0 )
       {
-        v19 += 16LL;
-        v20 = 1;
-        v22 = v19;
+        v20 += 16LL;
+        v21 = 1;
+        v23 = v20;
       }
-      Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_SESSION|POOL_FLAG_PAGED, v19, v3);
+      Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_SESSION|POOL_FLAG_PAGED, v20, v3);
       if ( Pool2 )
       {
         _InterlockedIncrement64((volatile signed __int64 *)v7 + 16);
         NSInstrumentation::CBackTrace::CBackTrace((PVOID *)BackTrace);
-        if ( v20 && (unsigned __int64)(Pool2 & 0xFFF) + 16 < 0x1000 )
+        if ( v21 && (unsigned __int64)(Pool2 & 0xFFF) + 16 < 0x1000 )
         {
           if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
                  (__int64)v7,
                  (unsigned __int64 *)Pool2,
-                 v26,
+                 v27,
                  BackTrace) )
           {
             Pool2 += 16LL;
@@ -134,7 +134,7 @@ PVOID __stdcall EngAllocMem(ULONG fl, ULONG cjMemSize, ULONG ulTag)
         else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
                     (__int64)v7,
                     Pool2,
-                    v26,
+                    v27,
                     BackTrace) )
         {
           goto LABEL_7;
@@ -162,7 +162,7 @@ LABEL_7:
     {
       memset((void *)Pool2, 0, v6);
     }
-    v11 = *(_QWORD *)(SGDGetSessionState(*(_QWORD *)&fl) + 24);
+    v11 = *(_QWORD *)(SGDGetSessionState() + 24);
     *(_DWORD *)(Pool2 + 16) = 0;
     v12 = *(_ERESOURCE **)(v11 + 3216);
     if ( v12 )
@@ -187,7 +187,7 @@ LABEL_7:
       if ( v15 )
       {
         ExReleaseResourceAndLeaveCriticalRegion(v15);
-        PsLeavePriorityRegion();
+        PsLeavePriorityRegion(v16);
       }
     }
     Pool2 += 32LL;

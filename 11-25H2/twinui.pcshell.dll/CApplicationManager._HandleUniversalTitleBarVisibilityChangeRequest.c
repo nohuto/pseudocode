@@ -41,7 +41,7 @@ __int64 __fastcall CApplicationManager::_HandleUniversalTitleBarVisibilityChange
   v21 = 0;
   v4 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
          &v16,
-         (__int64)a2);
+         (struct IInspectable *)a2);
   try
   {
     v5 = wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>::query<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState>(
@@ -125,7 +125,7 @@ __int64 __fastcall CApplicationManager::_HandleUniversalTitleBarVisibilityChange
     LODWORD(v20) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x6EF,
-                     (unsigned int)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
+                     (__int64)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
                      v9);
     return (unsigned int)v20;
   }

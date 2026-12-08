@@ -64,22 +64,20 @@
 
 void __stdcall KeRevertToUserGroupAffinityThread(PGROUP_AFFINITY PreviousAffinity)
 {
-  __int64 v1; // rdx
-  PGROUP_AFFINITY v2; // rbx
+  PGROUP_AFFINITY v1; // rbx
   struct _KTHREAD *CurrentThread; // rdi
   struct _KAFFINITY_EX *UserAffinity; // rbp
   unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // r14
   struct _SINGLE_LIST_ENTRY *Next; // rcx
   unsigned int UserIdealProcessor; // eax
-  __int64 v9; // r8
-  unsigned __int64 v10; // rax
-  bool v11; // zf
-  unsigned int v12; // [rsp+68h] [rbp+10h] BYREF
-  __int64 v13; // [rsp+70h] [rbp+18h] BYREF
+  unsigned __int64 v8; // rax
+  bool v9; // zf
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+68h] [rbp+10h] BYREF
+  _QWORD *v11; // [rsp+70h] [rbp+18h] BYREF
 
-  v2 = PreviousAffinity;
-  v13 = 0LL;
+  v1 = PreviousAffinity;
+  v11 = 0LL;
   KeGetCurrentIrql();
   CurrentThread = KeGetCurrentThread();
   if ( (CurrentThread->MiscFlags & 8) == 0
@@ -95,14 +93,13 @@ void __stdcall KeRevertToUserGroupAffinityThread(PGROUP_AFFINITY PreviousAffinit
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v1) = 2;
-    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v1);
+    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  if ( !v2->Mask )
+  if ( !v1->Mask )
   {
     Next = CurrentThread->SystemAffinityTokenListHead.Next;
-    v2 = 0LL;
+    v1 = 0LL;
     if ( Next )
     {
       UserAffinity = (struct _KAFFINITY_EX *)Next[3].Next;
@@ -110,24 +107,24 @@ void __stdcall KeRevertToUserGroupAffinityThread(PGROUP_AFFINITY PreviousAffinit
     }
     goto LABEL_10;
   }
-  if ( v2->Group < KeActiveProcessors.Count )
+  if ( v1->Group < KeActiveProcessors.Count )
   {
-    v10 = KeActiveProcessors.Bitmap[v2->Group];
-    v11 = (v10 & v2->Mask) == 0;
-    v2->Mask &= v10;
-    if ( !v11 )
+    v8 = KeActiveProcessors.Bitmap[v1->Group];
+    v9 = (v8 & v1->Mask) == 0;
+    v1->Mask &= v8;
+    if ( !v9 )
     {
 LABEL_10:
-      v12 = 0;
+      v10.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
       {
         do
         {
-          KeYieldProcessorEx(&v12);
+          KeYieldProcessorEx(&v10);
         }
         while ( CurrentThread->ThreadLock );
       }
-      if ( UserAffinity || v2 )
+      if ( UserAffinity || v1 )
       {
         UserIdealProcessor = 2048;
       }
@@ -137,23 +134,15 @@ LABEL_10:
         UserIdealProcessor = CurrentThread->UserIdealProcessor;
         CurrentThread->MiscFlags &= ~8u;
       }
-      v13 = 0LL;
-      KiSetSystemAffinityThread(
-        (__int64)CurrentThread,
-        CurrentPrcb,
-        UserAffinity,
-        (__int64)v2,
-        UserIdealProcessor,
-        &v13);
-      LOBYTE(v9) = CurrentIrql;
-      KiProcessDeferredReadyList(CurrentPrcb, &v13, v9);
+      v11 = 0LL;
+      KiSetSystemAffinityThread(CurrentThread, CurrentPrcb, UserAffinity, v1, UserIdealProcessor, (__int64 *)&v11);
+      KiProcessDeferredReadyList(CurrentPrcb, &v11, CurrentIrql);
       return;
     }
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v1) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v1);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
 }

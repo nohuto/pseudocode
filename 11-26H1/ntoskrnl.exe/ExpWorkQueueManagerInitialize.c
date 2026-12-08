@@ -29,7 +29,7 @@ __int64 __fastcall ExpWorkQueueManagerInitialize(__int64 a1, __int64 a2, __int64
   result = __popcnt(Affinity.Mask);
   if ( (_DWORD)result )
   {
-    result = KeSelectIdealProcessor((__int64)&Affinity, (_WORD *)(a1 + 276), 0LL, 0);
+    result = KeSelectIdealProcessor(&Affinity, (_WORD *)(a1 + 276), 0LL, 0);
     *(_WORD *)(a1 + 276) = result;
   }
   return result;

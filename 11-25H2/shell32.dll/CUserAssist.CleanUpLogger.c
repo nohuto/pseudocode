@@ -7,7 +7,7 @@
  *     _GetGrpLog
  */
 
-__int64 __fastcall CUserAssist::CleanUpLogger(CUserAssist *this, struct _GUID *a2)
+__int64 __fastcall CUserAssist::CleanUpLogger(CUserAssist *this, const struct _GUID *a2)
 {
   HKEY *GrpLog; // rax
 

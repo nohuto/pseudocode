@@ -69,7 +69,7 @@ __int64 __fastcall CSharePickerExperienceManager::OnEventQueued(
   __int64 v45; // rdx
   HSTRING_HEADER *v46; // rax
   __int64 v47; // r8
-  volatile signed __int32 *v48; // [rsp+20h] [rbp-59h] BYREF
+  struct Windows::Foundation::Collections::IPropertySet *v48; // [rsp+20h] [rbp-59h] BYREF
   HSTRING string; // [rsp+28h] [rbp-51h] BYREF
   _BYTE v50[56]; // [rsp+30h] [rbp-49h] BYREF
   __int64 v51; // [rsp+68h] [rbp-11h] BYREF
@@ -104,7 +104,7 @@ __int64 __fastcall CSharePickerExperienceManager::OnEventQueued(
         goto LABEL_22;
       }
       string = 0LL;
-      v48 = (volatile signed __int32 *)a4;
+      v48 = a4;
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v48);
       WindowsDeleteString(string);
       string = 0LL;
@@ -137,7 +137,7 @@ __int64 __fastcall CSharePickerExperienceManager::OnEventQueued(
     else
     {
       string = 0LL;
-      v48 = (volatile signed __int32 *)a4;
+      v48 = a4;
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v48);
       WindowsDeleteString(string);
       string = 0LL;
@@ -221,10 +221,10 @@ LABEL_22:
         (__int64 *)&v48,
         &v51);
       *((_BYTE *)v48 + 272) = 1;
-      tip2::test_data_control<tip2::details::merged_data<_tip_ShareSheetResizeTest,_tip_ShareSheetResizeTest>>::~test_data_control<tip2::details::merged_data<_tip_ShareSheetResizeTest,_tip_ShareSheetResizeTest>>(&v48);
+      tip2::test_data_control<tip2::details::merged_data<_tip_ShareSheetResizeTest,_tip_ShareSheetResizeTest>>::~test_data_control<tip2::details::merged_data<_tip_ShareSheetResizeTest,_tip_ShareSheetResizeTest>>((volatile signed __int32 **)&v48);
     }
     string = 0LL;
-    v48 = (volatile signed __int32 *)a4;
+    v48 = a4;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v48);
     v46 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v52, (const WCHAR **)off_18040AF78);
     v44 = Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<Windows::Foundation::Size>(
@@ -263,10 +263,10 @@ LABEL_41:
         (__int64 *)&v48,
         &v51);
       *((_BYTE *)v48 + 272) = 1;
-      tip2::test_data_control<tip2::details::merged_data<_tip_ShareSheetResizeTest,_tip_ShareSheetResizeTest>>::~test_data_control<tip2::details::merged_data<_tip_ShareSheetResizeTest,_tip_ShareSheetResizeTest>>(&v48);
+      tip2::test_data_control<tip2::details::merged_data<_tip_ShareSheetResizeTest,_tip_ShareSheetResizeTest>>::~test_data_control<tip2::details::merged_data<_tip_ShareSheetResizeTest,_tip_ShareSheetResizeTest>>((volatile signed __int32 **)&v48);
     }
     string = 0LL;
-    v48 = (volatile signed __int32 *)a4;
+    v48 = a4;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v48);
     v42 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v52, (const WCHAR **)off_18040AF78);
     v44 = Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<Windows::Foundation::Size>(

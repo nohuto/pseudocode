@@ -14,7 +14,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
   __int64 v2; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = 0LL;
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 19, &v2);
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((IUnknownVtbl *)((char *)this + 152), &v2);
   if ( v2 )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v2);

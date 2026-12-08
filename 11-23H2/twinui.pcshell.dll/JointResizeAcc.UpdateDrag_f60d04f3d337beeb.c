@@ -43,7 +43,7 @@ void __fastcall JointResizeAcc::UpdateDrag(
     }
     ViewTitle = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
                   (__int64)&this[10],
-                  &_ImageBase,
+                  (HINSTANCE)&_ImageBase,
                   2012LL,
                   v10,
                   a3);

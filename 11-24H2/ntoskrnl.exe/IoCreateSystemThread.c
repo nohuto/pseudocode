@@ -42,7 +42,7 @@ NTSTATUS IoCreateSystemThread(
   SystemThread = PsCreateSystemThreadEx(
                    (__int64)ThreadHandle,
                    DesiredAccess,
-                   (__int128 *)ObjectAttributes,
+                   ObjectAttributes,
                    (ULONG_PTR)ProcessHandle,
                    (__int64)ClientId,
                    (__int64)IopThreadStart,

@@ -10,7 +10,7 @@
 _QWORD *__fastcall tip::start<tip::tip_test<_tip_IndexerUpToDateForFolderScope>>(_QWORD *a1)
 {
   _QWORD *v2; // rax
-  __int128 v4; // [rsp+20h] [rbp-18h] BYREF
+  IID v4; // [rsp+20h] [rbp-18h] BYREF
 
   *a1 = 0LL;
   a1[1] = 0LL;

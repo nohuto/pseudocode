@@ -72,7 +72,7 @@ LABEL_3:
   v20 = a1[8] - v14;
   if ( *a6 == v11 )
   {
-    RtlClearBitsEx((__int64)a1, v18, v17);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)a1, v18, v17);
     if ( !v16 )
     {
       *a6 = 1;

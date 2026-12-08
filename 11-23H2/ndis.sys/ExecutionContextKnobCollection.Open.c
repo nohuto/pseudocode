@@ -26,7 +26,7 @@ __int64 __fastcall ExecutionContextKnobCollection::Open(PDRIVER_OBJECT **this, u
   void **v3; // rsi
   __int64 result; // rax
   PDRIVER_OBJECT *v7; // r14
-  __int64 v8; // r14
+  struct _GUID *v8; // r14
   __int64 v9; // rdx
   signed int v10; // ebx
   HANDLE *v11; // r13
@@ -70,7 +70,7 @@ __int64 __fastcall ExecutionContextKnobCollection::Open(PDRIVER_OBJECT **this, u
   *((_BYTE *)v3 + 16) = 0;
   v7 = this[3];
   v38 = v3 + 2;
-  v8 = (__int64)v7 + 12;
+  v8 = (struct _GUID *)((char *)v7 + 12);
   netsetupBuildObjectPath(2, v8, 0, 1, v39);
   v10 = KRegKey::Open((KRegKey *)&Handle, 1u, v39, 0LL);
   if ( v10 == -1073741772 )
@@ -88,7 +88,7 @@ __int64 __fastcall ExecutionContextKnobCollection::Open(PDRIVER_OBJECT **this, u
         1u,
         0xAu,
         (LPGUID)&WPP_305c8e6892fe3ae606912da7400a78c3_Traceguids,
-        v8,
+        (__int64)v8,
         1,
         v10);
     }
@@ -112,7 +112,7 @@ LABEL_40:
       1u,
       v25,
       (LPGUID)&WPP_305c8e6892fe3ae606912da7400a78c3_Traceguids,
-      v8,
+      (__int64)v8,
       v10);
 LABEL_41:
     wistd::unique_ptr<Rtl::KString,wistd::default_delete<Rtl::KString>>::~unique_ptr<Rtl::KString,wistd::default_delete<Rtl::KString>>(&P);

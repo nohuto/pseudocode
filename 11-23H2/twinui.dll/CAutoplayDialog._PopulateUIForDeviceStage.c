@@ -19,7 +19,7 @@ __int64 __fastcall CAutoplayDialog::_PopulateUIForDeviceStage(CAutoplayDialog *t
   LPVOID ppv; // [rsp+80h] [rbp+30h] BYREF
   HLOCAL hMem; // [rsp+88h] [rbp+38h] BYREF
 
-  v4 = SHFormatResMessageArgAlloc(&_ImageBase, 0x26B9u, (WCHAR *)&hMem);
+  v4 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26B9u, (WCHAR *)&hMem);
   if ( v4 >= 0 )
   {
     ppv = 0LL;
@@ -36,7 +36,7 @@ __int64 __fastcall CAutoplayDialog::_PopulateUIForDeviceStage(CAutoplayDialog *t
           v4 = (*(__int64 (__fastcall **)(struct IAutoplayDeviceHandler *, LPVOID *))(*(_QWORD *)a2 + 72LL))(a2, v8);
           if ( v4 >= 0 )
           {
-            v4 = SHFormatResMessageArgAlloc(&_ImageBase, 0x26C8u, (WCHAR *)&v7, v8[0]);
+            v4 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26C8u, (WCHAR *)&v7, v8[0]);
             if ( v4 >= 0 )
             {
               v4 = (*(__int64 (__fastcall **)(LPVOID, LPVOID))(*(_QWORD *)ppv + 112LL))(ppv, v7);
@@ -70,7 +70,7 @@ __int64 __fastcall CAutoplayDialog::_PopulateUIForDeviceStage(CAutoplayDialog *t
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
     if ( v4 >= 0 )
     {
-      v4 = SHFormatResMessageArgAlloc(&_ImageBase, 0x26B0u, (WCHAR *)&hMem);
+      v4 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26B0u, (WCHAR *)&hMem);
       if ( v4 >= 0 )
       {
         ppv = 0LL;

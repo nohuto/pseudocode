@@ -108,7 +108,7 @@ __int64 __fastcall ObSetSecurityDescriptorInfo(
     goto LABEL_58;
   }
   v15 = 0LL;
-  v16 = RtlpSetSecurityObject(a1, *a2, a3, (__int64 *)&SecurityDescriptor, 0, a5, a6, 0LL);
+  v16 = RtlpSetSecurityObject(a1, *a2, a3, (__int64 *)&SecurityDescriptor, 0, a5, (PGENERIC_MAPPING)a6, 0LL);
   if ( v16 < 0 )
   {
 LABEL_58:
@@ -312,7 +312,7 @@ LABEL_55:
         goto LABEL_52;
       }
       SchedulingGroup = Process[1].SchedulingGroup;
-      if ( !v29 || (int)PspChargeQuota((__int64)Process[1].SchedulingGroup, 0LL, 1, v29) >= 0 )
+      if ( !v29 || (int)PspChargeQuota(Process[1].SchedulingGroup, 0LL, 1, v29) >= 0 )
       {
         _InterlockedIncrement((volatile signed __int32 *)&SchedulingGroup->PerProcessor[0].ReadyListHead[15]);
         v39 = (__int64)SchedulingGroup;

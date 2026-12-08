@@ -8,7 +8,7 @@
  *     DSA_GetItemPtr
  */
 
-__int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
+__int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, struct tagPROPVARIANT *a2)
 {
   HRESULT v4; // edi
   struct _DSA *v5; // rcx
@@ -27,14 +27,14 @@ __int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
   PWSTR bstrVal; // rax
   int v20; // [rsp+20h] [rbp-50h]
   __int128 v21; // [rsp+28h] [rbp-48h]
-  _OWORD *v22; // [rsp+38h] [rbp-38h]
-  _OWORD *v23; // [rsp+40h] [rbp-30h]
+  BYTE *v22; // [rsp+38h] [rbp-38h]
+  BYTE *v23; // [rsp+40h] [rbp-30h]
   __int64 v25; // [rsp+50h] [rbp-20h]
   PWSTR ppszOut; // [rsp+58h] [rbp-18h] BYREF
 
   v4 = -2147024809;
-  *(_OWORD *)a2 = 0LL;
-  *(_QWORD *)(a2 + 16) = 0LL;
+  *(_OWORD *)&a2->vt = 0LL;
+  a2->bstrblobVal.pData = 0LL;
   if ( a1 )
   {
     v5 = *a1;
@@ -60,7 +60,7 @@ __int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
         {
           v4 = -2147024882;
           v21 = 0LL;
-          v22 = CoTaskMemAlloc((unsigned int)(v11 * v6));
+          v22 = (BYTE *)CoTaskMemAlloc((unsigned int)(v11 * v6));
           if ( v22 )
           {
             DWORD2(v21) = 0;
@@ -77,8 +77,8 @@ __int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
               if ( v15 >= v12 )
               {
                 LOWORD(v21) = v8 | 0x1000;
-                *(_OWORD *)a2 = v21;
-                *(_QWORD *)(a2 + 16) = v22;
+                *(_OWORD *)&a2->vt = v21;
+                a2->bstrblobVal.pData = v22;
                 return (unsigned int)v4;
               }
               ItemPtr = (const PROPVARIANT *)DSA_GetItemPtr(*a1, v13);
@@ -111,7 +111,7 @@ LABEL_37:
                   if ( QuadPart )
                   {
                     v4 = 0;
-                    *v23 = *QuadPart;
+                    *(_OWORD *)v23 = *QuadPart;
                     goto LABEL_39;
                   }
                 }
@@ -125,12 +125,12 @@ LABEL_18:
               {
                 bstrVal = ppszOut;
 LABEL_38:
-                *((_QWORD *)v22 + v15) = bstrVal;
+                *(_QWORD *)&v22[8 * v15] = bstrVal;
                 goto LABEL_39;
               }
 LABEL_40:
               ++v15;
-              ++v23;
+              v23 += 16;
               v13 = v20 + 1;
               v12 = v25;
               ++v20;
@@ -148,14 +148,14 @@ LABEL_40:
                 goto LABEL_26;
               case 3u:
 LABEL_27:
-                *((_DWORD *)v22 + v15) = ItemPtr->lVal;
+                *(_DWORD *)&v22[4 * v15] = ItemPtr->lVal;
                 goto LABEL_39;
               case 5u:
                 goto LABEL_37;
               case 0xBu:
               case 0x12u:
 LABEL_26:
-                *((_WORD *)v22 + v15) = ItemPtr->iVal;
+                *(_WORD *)&v22[2 * v15] = ItemPtr->iVal;
 LABEL_39:
                 DWORD2(v21) = ++v14;
                 goto LABEL_40;

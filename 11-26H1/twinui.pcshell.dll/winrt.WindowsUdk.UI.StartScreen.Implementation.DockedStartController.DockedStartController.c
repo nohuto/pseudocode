@@ -15,7 +15,7 @@ winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController *__fas
         winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController *this)
 {
   _QWORD v3[4]; // [rsp+28h] [rbp-20h] BYREF
-  __int64 v4; // [rsp+68h] [rbp+20h] BYREF
+  struct IUnknown v4; // [rsp+68h] [rbp+20h] BYREF
   __int64 v5; // [rsp+70h] [rbp+28h] BYREF
   __int64 v6; // [rsp+78h] [rbp+30h] BYREF
 
@@ -29,7 +29,7 @@ winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController *__fas
   {
     _lambda_801d211dba091c701284f95d6b93acb3_::operator()(
       v3,
-      &v4,
+      (__int64 *)&v4,
       (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController,winrt::WindowsUdk::UI::StartScreen::Implementation::IDockedStartControllerFactory>);
     _InterlockedDecrement64(&qword_1809301B8);
   }
@@ -38,7 +38,7 @@ winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController *__fas
     _InterlockedDecrement64(&qword_1809301B8);
     winrt::impl::factory_cache_entry<winrt::WindowsUdk::UI::StartScreen::Implementation::DockedStartController,winrt::WindowsUdk::UI::StartScreen::Implementation::IDockedStartControllerFactory>::call<_lambda_801d211dba091c701284f95d6b93acb3_ &>(
       (__int64 *)this,
-      &v4,
+      (__int64 *)&v4,
       v3);
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, &v4);

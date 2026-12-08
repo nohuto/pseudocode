@@ -25,18 +25,17 @@ void __fastcall CMouseProcessor::CommitMousePosAndMoveCursor(
   int v11; // edx
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // r8
-  __int16 v15; // ax
-  __int64 v16; // rax
-  __int64 v17; // r8
-  int v18; // r9d
-  int v19; // r10d
-  int v20; // edx
-  __int64 v21; // [rsp+40h] [rbp-30h] BYREF
-  _WORD v22[4]; // [rsp+48h] [rbp-28h] BYREF
-  int v23; // [rsp+50h] [rbp-20h]
-  int v24; // [rsp+54h] [rbp-1Ch]
-  int v25; // [rsp+58h] [rbp-18h]
+  __int16 v14; // ax
+  __int64 v15; // rax
+  __int64 v16; // r8
+  int v17; // r9d
+  int v18; // r10d
+  int v19; // edx
+  __int64 v20; // [rsp+40h] [rbp-30h] BYREF
+  _WORD v21[4]; // [rsp+48h] [rbp-28h] BYREF
+  int v22; // [rsp+50h] [rbp-20h]
+  int v23; // [rsp+54h] [rbp-1Ch]
+  int v24; // [rsp+58h] [rbp-18h]
   int PublicExtraInfo; // [rsp+5Ch] [rbp-14h]
 
   if ( !CMouseProcessor::MouseInputDataEx::TestProcessingOption((__int64)a2, 16)
@@ -56,41 +55,41 @@ LABEL_18:
   {
     if ( CMouseProcessor::MouseInputDataEx::TestProcessingOption((__int64)a2, 0x8000) )
     {
-      LODWORD(v21) = 0x20000;
+      LODWORD(v20) = 0x20000;
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3307);
     }
     if ( (*((_DWORD *)a3 + 2) || *((_DWORD *)a3 + 3)) && (*((_BYTE *)a2 + 2) & 1) != 0 )
     {
-      LODWORD(v21) = 0x20000;
+      LODWORD(v20) = 0x20000;
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3315);
     }
-    v15 = *((_WORD *)a2 + 1) & 0xF;
-    v22[0] = 0;
-    v22[1] = v15;
-    v22[2] = *((_WORD *)a2 + 2);
-    v22[3] = *((_WORD *)a2 + 3);
-    v24 = *((_DWORD *)a3 + 2) + *((_DWORD *)a2 + 3);
-    v25 = *((_DWORD *)a3 + 3) + *((_DWORD *)a2 + 4);
+    v14 = *((_WORD *)a2 + 1) & 0xF;
+    v21[0] = 0;
+    v21[1] = v14;
+    v21[2] = *((_WORD *)a2 + 2);
+    v21[3] = *((_WORD *)a2 + 3);
+    v23 = *((_DWORD *)a3 + 2) + *((_DWORD *)a2 + 3);
+    v24 = *((_DWORD *)a3 + 3) + *((_DWORD *)a2 + 4);
     PublicExtraInfo = CMouseProcessor::MouseInputDataEx::GetPublicExtraInfo(a2);
-    v23 = 0;
+    v22 = 0;
     CMouseProcessor::MouseInputDataEx::TestProcessingOption((__int64)a2, 16);
     CMouseProcessor::MouseInputDataEx::TestProcessingOption((__int64)a2, 2);
     CMouseProcessor::MouseInputDataEx::TestProcessingOption((__int64)a2, 0x2000);
     CMouseProcessor::MouseInputDataEx::TestProcessingOption((__int64)a2, 0x10000);
-    v16 = CMouseProcessor::MouseInputDataEx::GetPublicExtraInfo(a2);
-    v20 = v18 | 0x10;
+    v15 = CMouseProcessor::MouseInputDataEx::GetPublicExtraInfo(a2);
+    v19 = v17 | 0x10;
     if ( (*((_WORD *)a2 + 1) & 0x100) == 0 )
     {
-      v20 = v18;
+      v19 = v17;
     }
     v10 = ApiSetEditionCommitMousePosAndMove(
             (__int64)a3,
-            v16,
-            (__int64)v22,
+            v15,
+            (__int64)v21,
             (__int64)a2 + 24,
+            v18,
+            v16,
             v19,
-            v17,
-            v20,
             (__int64)a4);
     if ( (v10 & 8) != 0 )
     {
@@ -103,11 +102,11 @@ LABEL_18:
     goto LABEL_18;
   }
 LABEL_19:
-  v21 = *(_QWORD *)(W32GetUserSessionState(v13, v12, v14) + 20368);
-  InputTraceLogging::Mouse::CommitPosition(*((_QWORD *)a2 + 7), (__int64)&v21, v10);
+  v20 = *(_QWORD *)(W32GetUserSessionState(v13, v12) + 20368);
+  InputTraceLogging::Mouse::CommitPosition(*((_QWORD *)a2 + 7), (__int64)&v20, v10);
   if ( v10 && (v10 & 1) == 0 )
   {
-    LODWORD(v21) = 0x20000;
+    LODWORD(v20) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2610);
   }
   *((_DWORD *)a2 + 25) = v10;

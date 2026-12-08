@@ -29,10 +29,10 @@ __int64 __fastcall xxxRequestAck(unsigned int *a1, __int64 *a2, struct tagDDECON
   int DDEFlags; // eax
   __int16 v13; // si
   __int64 v14; // rdx
-  BOOL v15; // ecx
+  _BOOL8 v15; // rcx
   unsigned int v16; // esi
   __int64 v17; // rdx
-  BOOL v18; // ecx
+  _BOOL8 v18; // rcx
   struct tagINTDDEINFO *v19; // r15
   __int16 v20; // ax
   int v21; // eax
@@ -45,7 +45,7 @@ __int64 __fastcall xxxRequestAck(unsigned int *a1, __int64 *a2, struct tagDDECON
   unsigned int v28; // esi
   __int64 v29; // rdx
   __int64 v30; // rdx
-  BOOL v31; // ecx
+  _BOOL8 v31; // rcx
   struct tagINTDDEINFO *v32; // [rsp+30h] [rbp-10h] BYREF
   void *v33; // [rsp+38h] [rbp-8h] BYREF
   unsigned int v34; // [rsp+80h] [rbp+40h] BYREF
@@ -75,7 +75,7 @@ __int64 __fastcall xxxRequestAck(unsigned int *a1, __int64 *a2, struct tagDDECON
     }
     else
     {
-      v15 = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
+      LODWORD(v15) = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
     }
     if ( !v15 || *((_QWORD *)a3 + 7) != v11 )
     {
@@ -93,7 +93,7 @@ __int64 __fastcall xxxRequestAck(unsigned int *a1, __int64 *a2, struct tagDDECON
     }
     else
     {
-      v18 = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
+      LODWORD(v18) = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
     }
     if ( v18 && *((_QWORD *)a3 + 7) == v11 )
     {
@@ -192,7 +192,7 @@ __int64 __fastcall xxxRequestAck(unsigned int *a1, __int64 *a2, struct tagDDECON
     }
     else
     {
-      v31 = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
+      LODWORD(v31) = (*(_BYTE *)(_HMPheFromObject((__int64)a3) + 25) & 1) == 0;
     }
     if ( v31 && (v3 = v28, v28 == 2) )
     {

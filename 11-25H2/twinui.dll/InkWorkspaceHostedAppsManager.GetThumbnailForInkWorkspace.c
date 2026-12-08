@@ -26,7 +26,7 @@ __int64 __fastcall InkWorkspaceHostedAppsManager::GetThumbnailForInkWorkspace(
   struct IWICBitmap **v7; // rbx
   const char *v8; // r9
   __int64 result; // rax
-  struct IWICBitmap **v10; // [rsp+20h] [rbp-1A8h] BYREF
+  __int64 *v10; // [rsp+20h] [rbp-1A8h] BYREF
   RTL_SRWLOCK *v11; // [rsp+28h] [rbp-1A0h] BYREF
   _BYTE v12[32]; // [rsp+30h] [rbp-198h] BYREF
   volatile signed __int32 *v13[42]; // [rsp+50h] [rbp-178h] BYREF
@@ -52,8 +52,8 @@ __int64 __fastcall InkWorkspaceHostedAppsManager::GetThumbnailForInkWorkspace(
     v6 = -2147023728;
     if ( v10 != this[7].Ptr )
     {
-      v7 = v10 + 6;
-      Microsoft::WRL::ComPtr<INotesManagerCallback>::InternalAddRef((__int64 *)v10 + 6);
+      v7 = (struct IWICBitmap **)(v10 + 6);
+      Microsoft::WRL::ComPtr<INotesManagerCallback>::InternalAddRef(v10 + 6);
       *a3 = *v7;
       v6 = 0;
     }

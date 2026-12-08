@@ -22,7 +22,7 @@ __int64 __fastcall SmKmStoreFileOpenVolume(__int64 a1, _QWORD *a2, PDEVICE_OBJEC
   int v7; // edi
   NTSTATUS v8; // eax
   PVOID v9; // rbx
-  PDEVICE_OBJECT RelatedDeviceObject; // rax
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // rax
   int v12; // [rsp+60h] [rbp-A0h] BYREF
   HANDLE FileHandle; // [rsp+68h] [rbp-98h] BYREF
   PVOID Object; // [rsp+70h] [rbp-90h] BYREF

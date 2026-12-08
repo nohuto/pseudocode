@@ -142,7 +142,7 @@ LABEL_22:
   v51 = 0;
   v47[0] = 0;
   DXGDMM::AutoRelease<_D3DKMDT_VIDPN_PRESENT_PATH const *,long (*)(D3DKMDT_HVIDPNTOPOLOGY__ *,_D3DKMDT_VIDPN_PRESENT_PATH const *),D3DKMDT_HVIDPNTOPOLOGY__ *>::Own(
-    (__int64)v47,
+    (struct _D3DKMT_DISPLAYMODE *)v47,
     (__int64)v57,
     v22,
     (__int64)a2);

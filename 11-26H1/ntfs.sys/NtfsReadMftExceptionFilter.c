@@ -8,7 +8,7 @@
 
 __int64 __fastcall NtfsReadMftExceptionFilter(__int64 a1, NTSTATUS **a2, __int64 a3, __int64 a4, char a5, char a6)
 {
-  unsigned int v10; // edx
+  unsigned __int32 v10; // edx
   __int64 v12; // rcx
   __int64 v13; // rax
   __int64 v14; // rdx

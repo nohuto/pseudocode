@@ -31,14 +31,14 @@ void __fastcall MiFreeRetpolineImportInfo(__int64 a1)
     CurrentThread = KeGetCurrentThread();
     v4 = v2;
     v5 = *(_QWORD *)((*(_QWORD *)(v2 + 96) & 0xFFFFFFFFFFFFFFF8uLL) + 32);
-    MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v5);
+    MI_LOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v5);
     v6 = *(_QWORD *)(v5 + 88);
     if ( v6 )
     {
       v1 = *(void **)(v6 + 16);
       *(_QWORD *)(v6 + 16) = 0LL;
     }
-    MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v5);
+    MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v5);
     if ( (MiFlags & 0x8000) != 0 )
     {
       v8 = VslFreeSecureImageIat(*(_QWORD *)((*(_QWORD *)(v4 + 96) & 0xFFFFFFFFFFFFFFF8uLL) + 64));

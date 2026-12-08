@@ -42,10 +42,8 @@ __int64 __fastcall MmResourcesAvailable(char a1, unsigned __int64 a2, int a3)
   _DWORD *v23; // r9
   int v24; // edx
   bool v25; // zf
-  __int64 v26; // rdx
-  $BE8551F3C114A96E87D3A3CCB9AD3082 *v27; // rcx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
-  unsigned int v29; // [rsp+60h] [rbp+8h]
+  unsigned int v27; // [rsp+60h] [rbp+8h]
 
   v3 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -79,7 +77,7 @@ __int64 __fastcall MmResourcesAvailable(char a1, unsigned __int64 a2, int a3)
       }
       if ( (a2 >> 12) + ((a2 & 0xFFF) != 0) > v10 )
       {
-        MiIssuePageExtendRequest((__int64)&MiSystemPartition, (a2 >> 12) + ((a2 & 0xFFF) != 0), 2, 0);
+        MiIssuePageExtendRequest((__int64)MiSystemPartition, (a2 >> 12) + ((a2 & 0xFFF) != 0), 2, 0);
         goto LABEL_15;
       }
     }
@@ -98,10 +96,10 @@ LABEL_15:
     v12 = KeGetCurrentThread();
     _disable();
     AbEntrySummary = v12->AbEntrySummary;
-    if ( v12->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v8, (__int64)v12)) != 0 )
+    if ( v12->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v8, v12)) != 0 )
     {
       _BitScanForward(&v14, AbEntrySummary);
-      v29 = v14;
+      v27 = v14;
       v12->AbEntrySummary = AbEntrySummary & ~(1 << v14);
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
@@ -117,11 +115,11 @@ LABEL_15:
         while ( v18 != v17 );
         if ( (v17 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
-      v3 = (__int64)(&v12[1].Process + 12 * v29);
+      v3 = (__int64)(&v12[1].Process + 12 * v27);
       if ( (unsigned __int64)&qword_140C699D8 - qword_140C65AA8 < 0x8000000000LL )
       {
         SessionId = MmGetSessionIdEx((__int64)v12->ApcState.Process);
@@ -135,7 +133,7 @@ LABEL_15:
     }
     if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140C699D8, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(&qword_140C699D8, v3, &qword_140C699D8);
+      ExfAcquirePushLockExclusiveEx(&qword_140C699D8, (__int64 *)v3, (__int64)&qword_140C699D8);
     }
     if ( v3 )
     {
@@ -147,17 +145,13 @@ LABEL_15:
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C699D8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C699D8);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C699D8);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C699D8);
     v25 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v25 )
+    if ( v25 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      v27 = &CurrentThread->152;
-      if ( ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v27->ApcState.ApcListHead[0].Flink != v27 )
-      {
-        KiCheckForKernelApcDelivery(v27, v26);
-      }
+      KiCheckForKernelApcDelivery();
     }
     goto LABEL_50;
   }
@@ -166,7 +160,7 @@ LABEL_15:
   {
     KePulseEvent(qword_140C6B620, 0, 0);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -183,7 +177,7 @@ LABEL_15:
       v23[5] &= v24;
       if ( v25 )
       {
-        KiRemoveSystemWorkPriorityKick(v22);
+        KiRemoveSystemWorkPriorityKick((__int64)v22);
       }
     }
   }

@@ -28,15 +28,15 @@ void __fastcall SplitFileRecord(_LIST_ENTRY *a1, __int64 a2, int a3, _QWORD *a4)
   int v8; // r13d
   __int64 v9; // r12
   __int64 v10; // r14
-  unsigned __int64 v11; // rbx
-  unsigned int v12; // r10d
-  __int64 v13; // rdx
-  unsigned int v14; // eax
-  __int64 v15; // rdx
-  unsigned int v16; // ecx
-  __int64 v17; // r14
-  unsigned int v18; // r9d
-  __int64 v19; // r8
+  unsigned int v11; // r10d
+  __int64 v12; // rdx
+  unsigned int v13; // eax
+  __int64 v14; // rdx
+  unsigned int v15; // ecx
+  unsigned int *v16; // r14
+  UNICODE_STRING *v17; // r9
+  __int64 v18; // r8
+  __int64 v19; // rbx
   __int64 i; // rcx
   __int16 *v21; // r13
   __int16 *v22; // r15
@@ -44,10 +44,10 @@ void __fastcall SplitFileRecord(_LIST_ENTRY *a1, __int64 a2, int a3, _QWORD *a4)
   __int64 v24; // rdx
   __int64 v25; // r15
   __int64 v26; // rcx
-  __int64 v27; // rax
+  UNICODE_STRING *v27; // rax
   char v28; // al
   __int64 v29; // r9
-  int v30; // ebx
+  __int64 *v30; // rbx
   __int64 v31; // rax
   PVOID v32; // rcx
   __int64 v33; // rcx
@@ -62,14 +62,14 @@ void __fastcall SplitFileRecord(_LIST_ENTRY *a1, __int64 a2, int a3, _QWORD *a4)
   unsigned int v43; // [rsp+80h] [rbp-1C8h]
   PVOID Bcb; // [rsp+88h] [rbp-1C0h] BYREF
   UNICODE_STRING v45; // [rsp+90h] [rbp-1B8h] BYREF
-  unsigned __int64 v46; // [rsp+A0h] [rbp-1A8h] BYREF
+  __int64 v46; // [rsp+A0h] [rbp-1A8h] BYREF
   __int64 v47; // [rsp+A8h] [rbp-1A0h] BYREF
   unsigned int v48; // [rsp+B0h] [rbp-198h]
   __int16 *v49; // [rsp+B8h] [rbp-190h]
   __int64 v50; // [rsp+C0h] [rbp-188h]
   int v51[2]; // [rsp+C8h] [rbp-180h]
-  _DWORD *v52; // [rsp+D0h] [rbp-178h]
-  _DWORD *v53; // [rsp+D8h] [rbp-170h]
+  unsigned int *v52; // [rsp+D0h] [rbp-178h]
+  __int64 *v53; // [rsp+D8h] [rbp-170h]
   _QWORD *v54; // [rsp+E0h] [rbp-168h]
   __int64 v55[12]; // [rsp+F0h] [rbp-158h] BYREF
   unsigned int *v56[12]; // [rsp+150h] [rbp-F8h] BYREF
@@ -91,61 +91,70 @@ void __fastcall SplitFileRecord(_LIST_ENTRY *a1, __int64 a2, int a3, _QWORD *a4)
   v9 = a4[1];
   v10 = *a4;
   v48 = *(_DWORD *)(v9 + 24);
-  v11 = a2 + 8;
-  v53 = (_DWORD *)(a2 + 8);
-  v38 = NtfsLookupInFileRecord((_DWORD)a1, a2, 0LL, 0LL, 0, 0LL, 0, (unsigned int)v55);
+  v53 = (__int64 *)(a2 + 8);
+  v38 = NtfsLookupInFileRecord(
+          a1,
+          a2,
+          (UNICODE_STRING *)(a2 + 8),
+          (UNICODE_STRING *)0x20,
+          0LL,
+          0LL,
+          0,
+          0LL,
+          0,
+          (unsigned __int64)v55);
   if ( v38 )
   {
-    v12 = 0;
+    v11 = 0;
   }
   else
   {
     v8 = LODWORD(v55[0]) - v9;
-    v12 = GetSizeForAttributeList(v9) + 24;
-    v43 = v12;
+    v11 = GetSizeForAttributeList(v9) + 24;
+    v43 = v11;
   }
   *(_QWORD *)&v45.Length = (unsigned int)(v10 - v9);
-  v13 = *(unsigned int *)(v9 + 24);
-  v14 = v13 + v12 - 8;
-  if ( ((unsigned __int64)((unsigned int)v13 + v12 + a3) + 52) >> 1 <= v13 - 8 + (unsigned __int64)v12 )
+  v12 = *(unsigned int *)(v9 + 24);
+  v13 = v12 + v11 - 8;
+  if ( ((unsigned __int64)((unsigned int)v12 + v11 + a3) + 52) >> 1 <= v12 - 8 + (unsigned __int64)v11 )
   {
-    v14 = ((unsigned __int64)((unsigned int)v13 + v12 + a3) + 52) >> 1;
+    v13 = ((unsigned __int64)((unsigned int)v12 + v11 + a3) + 52) >> 1;
   }
-  LODWORD(v46) = v14;
-  v15 = *(unsigned __int16 *)(v9 + 20);
+  LODWORD(v46) = v13;
+  v14 = *(unsigned __int16 *)(v9 + 20);
   v42 = *(unsigned __int16 *)(v9 + 20);
-  v16 = v42;
-  v17 = v9 + v15;
-  v52 = (_DWORD *)(v9 + v15);
+  v15 = v42;
+  v16 = (unsigned int *)(v9 + v14);
+  v52 = (unsigned int *)(v9 + v14);
   while ( 1 )
   {
-    v18 = *(_DWORD *)v17;
-    if ( *(_DWORD *)v17 == -1 )
+    v17 = (UNICODE_STRING *)*v16;
+    if ( (_DWORD)v17 == -1 )
     {
       break;
     }
-    if ( (_DWORD)v15 == v8 )
+    if ( (_DWORD)v14 == v8 )
     {
-      v16 += v12;
+      v15 += v11;
     }
-    if ( (_DWORD)v15 == *(_DWORD *)&v45.Length )
+    if ( (_DWORD)v14 == *(_DWORD *)&v45.Length )
     {
-      v16 += a3;
+      v15 += a3;
     }
-    v19 = *(unsigned int *)(v17 + 4);
-    v16 += v19;
-    if ( v18 > 0x20 && v16 >= v14 && (_DWORD)v15 != *(unsigned __int16 *)(v9 + 20) )
+    v18 = v16[1];
+    v15 += v18;
+    if ( (unsigned int)v17 > 0x20 && v15 >= v13 && (_DWORD)v14 != *(unsigned __int16 *)(v9 + 20) )
     {
       break;
     }
-    LODWORD(v15) = v19 + v15;
-    v42 = v15;
-    v17 += v19;
-    v52 = (_DWORD *)v17;
-    v14 = v46;
+    LODWORD(v14) = v18 + v14;
+    v42 = v14;
+    v16 = (unsigned int *)((char *)v16 + v18);
+    v52 = v16;
+    v13 = v46;
   }
-  Sizea = *(_DWORD *)(v9 + 24) - v15;
-  if ( v18 - 33 > 0xFFFFFFDD )
+  Sizea = *(_DWORD *)(v9 + 24) - v14;
+  if ( (unsigned int)((_DWORD)v17 - 33) > 0xFFFFFFDD )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -157,72 +166,66 @@ void __fastcall SplitFileRecord(_LIST_ENTRY *a1, __int64 a2, int a3, _QWORD *a4)
   if ( v38 )
   {
     v45 = 0LL;
-    v45.MaximumLength = 2 * *(unsigned __int8 *)(v17 + 9);
+    v45.MaximumLength = 2 * *((unsigned __int8 *)v16 + 9);
     v45.Length = v45.MaximumLength;
-    v45.Buffer = (PWCH)(v17 + *(unsigned __int16 *)(v17 + 10));
-    v27 = v17 + 16;
-    if ( *(_BYTE *)(v17 + 8) != 1 )
+    v45.Buffer = (PWCH)((char *)v16 + *((unsigned __int16 *)v16 + 5));
+    v27 = (UNICODE_STRING *)(v16 + 4);
+    if ( *((_BYTE *)v16 + 8) != 1 )
     {
       v27 = 0LL;
     }
-    v28 = NtfsLookupInFileRecord((_DWORD)a1, a2, &v45, v27, 0, 0LL, 0, (unsigned int)v56);
+    v28 = NtfsLookupInFileRecord(a1, a2, (UNICODE_STRING *)(a2 + 8), v17, &v45, v27, 0, 0LL, 0, (unsigned __int64)v56);
     while ( 1 )
     {
       if ( !v28 )
       {
-        v9 = 0x5C00035E44LL;
         NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0x5C00035E44LL, v29, (_DWORD *)(a2 + 8), a2, 0);
-        NtfsAttachRepairInfoPriv((__int64)a1, 256, v17, (_LIST_ENTRY *)0x5C00035E44LL);
+        NtfsAttachRepairInfoPriv((__int64)a1, 256, (__int64)v16, (_LIST_ENTRY *)0x5C00035E44LL);
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x35E44u);
         }
-        NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, a2 + 8, a2, 220740LL);
-        goto LABEL_48;
+        NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(a2 + 8), (_LIST_ENTRY *)a2, 220740LL);
       }
-      if ( (unsigned int *)v17 == v56[0] )
+      if ( v16 == v56[0] )
       {
         break;
       }
       if ( v56[5] )
       {
         LODWORD(v37) = 0;
-        v28 = NtfsLookupExternalAttribute(a1, a2, *(_DWORD *)v17, (__int64)&v45, 0LL, 0, 0LL, v37, v56);
+        v28 = NtfsLookupExternalAttribute(a1, a2, *v16, (__int64)&v45, 0LL, 0, 0LL, v37, v56);
       }
       else
       {
-        v28 = NtfsLookupInFileRecord((_DWORD)a1, a2, &v45, 0LL, 0, 0LL, 0, (unsigned int)v56);
+        v28 = NtfsLookupInFileRecord(a1, a2, 0LL, (UNICODE_STRING *)*v16, &v45, 0LL, 0, 0LL, 0, (unsigned __int64)v56);
       }
     }
-    LODWORD(v15) = v42;
-    v11 = *((_QWORD *)v56[4] + 2);
+    LODWORD(v14) = v42;
+    v19 = *((_QWORD *)v56[4] + 2);
   }
   else
   {
-    v11 = *(_QWORD *)v11;
+    v19 = *(_QWORD *)(a2 + 8);
   }
-  v46 = v11;
-  for ( i = v9 + (unsigned int)v15; ; i += *(unsigned int *)(i + 4) )
+  v46 = v19;
+  for ( i = v9 + (unsigned int)v14; ; i += *(unsigned int *)(i + 4) )
   {
     v49 = (__int16 *)i;
     if ( *(_DWORD *)i == -1 )
     {
       break;
     }
-    if ( *(_DWORD *)i == 128 )
+    if ( *(_DWORD *)i == 128 && !*(_BYTE *)(i + 8) && *(_DWORD *)(i + 16) )
     {
-LABEL_48:
-      if ( !*(_BYTE *)(i + 8) && *(_DWORD *)(i + 16) )
-      {
-        v39 = 1;
-        break;
-      }
+      v39 = 1;
+      break;
     }
   }
   v21 = (__int16 *)NtfsCloneFileRecord(a1, a2, 0, &Bcb, (LARGE_INTEGER)&v47);
   *(_QWORD *)&v45.Length = v47 & 0xFFFFFFFFFFFFLL;
   v22 = (__int16 *)((char *)v21 + (unsigned __int16)v21[10]);
-  memmove(v22, (const void *)v17, Sizea);
+  memmove(v22, v16, Sizea);
   *((_DWORD *)v21 + 6) = Sizea + (unsigned __int16)v21[10];
   while ( 1 )
   {
@@ -234,21 +237,14 @@ LABEL_48:
     }
     if ( v22 < v21 || v22 >= (__int16 *)((char *)v21 + *(unsigned int *)(v50 + 360)) )
     {
-      v30 = (int)v53;
+      v30 = v53;
       NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0xA800035E7FLL, v23, v53, 0LL, 0);
       NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, (_LIST_ENTRY *)0xA800035E7FLL);
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x35E7Fu);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, v30, 0, 220799LL);
-LABEL_54:
-      v31 = *(unsigned int *)(v9 + 24);
-      if ( (unsigned int)v31 < v48 )
-      {
-        memset((void *)(v9 + v31), 0, v48 - (unsigned int)v31);
-      }
-      goto LABEL_59;
+      NtfsRaiseStatusInternal(a1, 0xC0000102, v30, 0LL, 220799LL);
     }
     if ( v38 )
     {
@@ -280,13 +276,13 @@ LABEL_54:
                                  v57,
                                  8,
                                  4,
-                                 (unsigned __int64 *)v17,
+                                 (unsigned __int64 *)v16,
                                  Sizea,
-                                 (v11 & 0xFFFFFFFFFFFFLL) << *(_BYTE *)(v25 + 492),
+                                 (v19 & 0xFFFFFFFFFFFFLL) << *(_BYTE *)(v25 + 492),
                                  v42,
                                  0,
                                  *(_DWORD *)(v25 + 360));
-  NtfsRestartWriteEndOfFileRecord(v9, (void *)v17, v57, 8u);
+  NtfsRestartWriteEndOfFileRecord(v9, v16, v57, 8u);
   if ( !v38 )
   {
     NtfsCleanupAttributeContext(v26, v55);
@@ -296,9 +292,12 @@ LABEL_54:
   }
   if ( v39 )
   {
-    goto LABEL_54;
+    v31 = *(unsigned int *)(v9 + 24);
+    if ( (unsigned int)v31 < v48 )
+    {
+      memset((void *)(v9 + v31), 0, v48 - (unsigned int)v31);
+    }
   }
-LABEL_59:
   v32 = Bcb;
   if ( Bcb )
   {

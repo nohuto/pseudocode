@@ -27,40 +27,40 @@ __int64 __fastcall EBRUSHOBJ::vInitBrush(
   int v12; // edi
   __int64 v13; // r8
   __int64 v14; // rax
-  unsigned int v15; // r15d
-  unsigned int v16; // r9d
-  unsigned int v17; // r10d
+  int v15; // r15d
+  int v16; // r9d
+  int v17; // r10d
   void *v18; // r12
   unsigned int v19; // r11d
-  unsigned int v20; // ecx
+  int v20; // ecx
   __int64 v21; // rax
-  unsigned int v22; // eax
+  int v22; // eax
   int v23; // r12d
   __int64 v24; // rdi
   void *v25; // rcx
   __int64 v26; // rcx
-  unsigned int v27; // eax
+  int v27; // eax
   int v28; // r8d
-  unsigned int v29; // eax
-  unsigned int v30; // ecx
+  int v29; // eax
+  int v30; // ecx
   int v31; // eax
   int v32; // r15d
   int v33; // edx
   _DWORD *v34; // r12
   __int64 result; // rax
-  unsigned int v36; // eax
+  int v36; // eax
   int v37; // ecx
-  unsigned int v38; // eax
+  int v38; // eax
   unsigned int v39; // r8d
-  unsigned int v40; // eax
+  int v40; // eax
   int *v41; // r14
   volatile signed __int32 *v42; // rcx
   int v43; // edi
   bool v44; // zf
   void *v45; // rcx
-  unsigned int v46; // ecx
-  unsigned int v47; // eax
-  unsigned int v48; // eax
+  int v46; // ecx
+  int v47; // eax
+  int v48; // eax
   _DWORD *v49; // rcx
   int v50; // edx
   unsigned int v51; // ecx
@@ -70,7 +70,7 @@ __int64 __fastcall EBRUSHOBJ::vInitBrush(
   int v55; // edi
   int v56; // eax
   unsigned int v57; // r8d
-  unsigned int v58; // [rsp+20h] [rbp-48h]
+  int v58; // [rsp+20h] [rbp-48h]
   __int64 v59; // [rsp+28h] [rbp-40h]
   int v60; // [rsp+70h] [rbp+8h]
   unsigned int v62; // [rsp+78h] [rbp+10h]
@@ -93,7 +93,7 @@ __int64 __fastcall EBRUSHOBJ::vInitBrush(
       v12 = *(_DWORD *)(v11 + 32);
     }
   }
-  v13 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v13 = *(_QWORD *)(SGDGetSessionState() + 24);
   *((_QWORD *)a1 + 10) = a6;
   v14 = *(_QWORD *)(a2 + 976);
   v15 = *(_DWORD *)(a2 + 120);

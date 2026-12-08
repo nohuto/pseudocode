@@ -44,7 +44,7 @@ __int64 __fastcall XamlSnapAssistViewHost::RuntimeClassInitialize(
   __int64 *v18; // rcx
   __int64 v19; // rax
   int v20; // eax
-  __int64 *v21; // rax
+  struct IUnknown *v21; // rax
   __int64 v22; // rdx
   const char *v23; // r9
   __int64 result; // rax
@@ -135,10 +135,10 @@ __int64 __fastcall XamlSnapAssistViewHost::RuntimeClassInitialize(
         (const char *)(unsigned int)v20,
         v13);
     }
-    v21 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
-                       (winrt *)&v29,
-                       v27);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 29, v21);
+    v21 = (struct IUnknown *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
+                               (winrt *)&v29,
+                               v27);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 29, v21);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
     v22 = *((_QWORD *)a2 + 13);
     if ( v22 )
@@ -156,7 +156,7 @@ __int64 __fastcall XamlSnapAssistViewHost::RuntimeClassInitialize(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xDE,
-                           (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
+                           (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlsnapassistviewhost.cpp",
                            v23);
   }
   return result;

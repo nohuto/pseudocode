@@ -64,7 +64,7 @@ void __fastcall CMonitorDirty::AddTightDirtyRect(CMonitorDirty *this, const stru
     if ( (_BYTE)v6 )
     {
       v7 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 285) + 256LL))(*((_QWORD *)this + 285));
-      CMonitorTransform::GetClipBox(v7, (__int64)&v13, v6);
+      CMonitorTransform::GetClipBox(v7, &v13, v6);
       CRegion::AddRectangle(*((FastRegion::CRegion ***)this + 58), (struct tagRECT *)&v13);
     }
     else

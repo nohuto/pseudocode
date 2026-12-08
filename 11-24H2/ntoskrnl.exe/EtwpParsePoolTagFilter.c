@@ -6,20 +6,20 @@
  *     <none>
  */
 
-__int64 __fastcall EtwpParsePoolTagFilter(__int64 a1, __int64 a2)
+__int64 __fastcall EtwpParsePoolTagFilter(UNICODE_STRING *a1, __int64 a2)
 {
-  __int16 *v2; // r10
+  wchar_t *Buffer; // r10
   int v3; // r9d
   int v4; // r8d
   __int16 v5; // r11
   int v6; // eax
-  __int16 v7; // cx
+  wchar_t v7; // cx
   bool v8; // zf
   __int64 v9; // rcx
   __int64 v10; // rcx
   int v12; // [rsp+8h] [rbp+8h]
 
-  v2 = *(__int16 **)(a1 + 8);
+  Buffer = a1->Buffer;
   v12 = 0;
   v3 = 1;
   v4 = 0;
@@ -27,8 +27,8 @@ __int64 __fastcall EtwpParsePoolTagFilter(__int64 a1, __int64 a2)
   v6 = 0;
   while ( 1 )
   {
-    v7 = *v2;
-    if ( !*v2 )
+    v7 = *Buffer;
+    if ( !*Buffer )
     {
       break;
     }
@@ -41,7 +41,7 @@ __int64 __fastcall EtwpParsePoolTagFilter(__int64 a1, __int64 a2)
         v3 = 2;
       }
       ++v5;
-      *((_BYTE *)&v12 + v9) = *(_BYTE *)v2;
+      *((_BYTE *)&v12 + v9) = *(_BYTE *)Buffer;
       v6 = v12;
       if ( v5 == 4 )
       {
@@ -62,7 +62,7 @@ __int64 __fastcall EtwpParsePoolTagFilter(__int64 a1, __int64 a2)
       *(_DWORD *)(a2 + 4 * v10) = v6;
       v6 = 0;
     }
-    ++v2;
+    ++Buffer;
   }
   if ( v3 == 2 && (unsigned __int16)v4 < 4u )
   {

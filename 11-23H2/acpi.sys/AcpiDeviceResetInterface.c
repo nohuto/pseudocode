@@ -7,16 +7,16 @@
  *     memmove
  */
 
-__int64 __fastcall AcpiDeviceResetInterface(__int64 a1, __int64 a2)
+__int64 __fastcall AcpiDeviceResetInterface(__int64 a1, _IRP *a2)
 {
-  __int64 v2; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   _QWORD *v4; // r13
-  unsigned __int16 v5; // bp
-  unsigned __int16 v6; // cx
+  unsigned __int16 Version; // bp
+  unsigned __int16 Size; // cx
   char v7; // r15
-  _WORD *v8; // rsi
+  _WORD *QuadPart; // rsi
   bool v9; // cf
-  unsigned int v10; // edi
+  unsigned int Status; // edi
   KIRQL v11; // al
   KIRQL v12; // r9
   char v13; // bl
@@ -32,39 +32,39 @@ __int64 __fastcall AcpiDeviceResetInterface(__int64 a1, __int64 a2)
   __int64 v23; // [rsp+20h] [rbp-48h]
   char v24; // [rsp+70h] [rbp+8h]
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v4 = *(_QWORD **)(a1 + 64);
-  v5 = *(_WORD *)(v2 + 18);
-  v6 = *(_WORD *)(v2 + 16);
+  Version = CurrentStackLocation->Parameters.QueryInterface.Version;
+  Size = CurrentStackLocation->Parameters.QueryInterface.Size;
   v7 = 1;
-  v8 = *(_WORD **)(v2 + 24);
-  if ( v5 > 1u )
+  QuadPart = (_WORD *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
+  if ( Version > 1u )
   {
-    if ( v5 == 2 )
+    if ( Version == 2 )
     {
-      v9 = v6 < 0x48u;
+      v9 = Size < 0x48u;
     }
     else
     {
-      if ( v5 != 3 )
+      if ( Version != 3 )
       {
-        v10 = -1073741637;
+        Status = -1073741637;
         goto LABEL_43;
       }
-      v9 = v6 < 0x50u;
+      v9 = Size < 0x50u;
     }
   }
   else
   {
-    v9 = v6 < 0x38u;
+    v9 = Size < 0x38u;
   }
   if ( v9 )
   {
-    v10 = -1073741789;
+    Status = -1073741789;
     goto LABEL_43;
   }
   v11 = KeAcquireSpinLockRaiseToDpc(&AcpiPowerLock);
-  v10 = 0;
+  Status = 0;
   v23 = v4[62];
   v12 = v11;
   if ( v4[56] )
@@ -98,17 +98,17 @@ LABEL_12:
 LABEL_13:
   KeReleaseSpinLock(&AcpiPowerLock, v12);
   if ( !v23 && !v13 && !v7
-    || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned __int16)*v8 + 96LL, 'QpcA')) == 0LL )
+    || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned __int16)*QuadPart + 96LL, 'QpcA')) == 0LL )
   {
-    v10 = *(_DWORD *)(a2 + 48);
+    Status = a2->IoStatus.Status;
     goto LABEL_43;
   }
   ACPIInitReferenceDeviceExtension((__int64)v4);
   Pool2[1] = v4;
   *(_DWORD *)Pool2 = 1;
-  if ( *v8 )
+  if ( *QuadPart )
   {
-    memmove(Pool2 + 12, v8, (unsigned __int16)*v8);
+    memmove(Pool2 + 12, QuadPart, (unsigned __int16)*QuadPart);
     Pool2[10] = Pool2 + 12;
   }
   *((_BYTE *)Pool2 + 16) = v24;
@@ -129,44 +129,44 @@ LABEL_32:
   Pool2[8] = Pool2;
   Pool2[7] = AcpiDeviceResetCompleteResetWorker;
   Pool2[5] = 0LL;
-  if ( v5 > 1u )
+  if ( Version > 1u )
   {
-    *(_OWORD *)v8 = DeviceResetInterface;
-    *((_OWORD *)v8 + 1) = *(_OWORD *)&off_1C0060E30;
-    *((_OWORD *)v8 + 2) = *(_OWORD *)&off_1C0060E40;
-    *((_OWORD *)v8 + 3) = *(_OWORD *)&qword_1C0060E50;
-    if ( v5 == 2 )
+    *(_OWORD *)QuadPart = DeviceResetInterface;
+    *((_OWORD *)QuadPart + 1) = *(_OWORD *)&off_1C0060E30;
+    *((_OWORD *)QuadPart + 2) = *(_OWORD *)&off_1C0060E40;
+    *((_OWORD *)QuadPart + 3) = *(_OWORD *)&qword_1C0060E50;
+    if ( Version == 2 )
     {
-      *((_QWORD *)v8 + 8) = AcpiDeviceBusSpecificReset;
-      *(_DWORD *)v8 = 131144;
+      *((_QWORD *)QuadPart + 8) = AcpiDeviceBusSpecificReset;
+      *(_DWORD *)QuadPart = 131144;
     }
     else
     {
-      *((_OWORD *)v8 + 4) = *(_OWORD *)&off_1C0060E60;
+      *((_OWORD *)QuadPart + 4) = *(_OWORD *)&off_1C0060E60;
     }
   }
   else
   {
-    *(_OWORD *)v8 = DeviceResetInterface;
-    *((_OWORD *)v8 + 1) = *(_OWORD *)&off_1C0060E30;
-    *((_OWORD *)v8 + 2) = *(_OWORD *)&off_1C0060E40;
-    *((_QWORD *)v8 + 6) = 0LL;
-    *(_DWORD *)v8 = 65592;
+    *(_OWORD *)QuadPart = DeviceResetInterface;
+    *((_OWORD *)QuadPart + 1) = *(_OWORD *)&off_1C0060E30;
+    *((_OWORD *)QuadPart + 2) = *(_OWORD *)&off_1C0060E40;
+    *((_QWORD *)QuadPart + 6) = 0LL;
+    *(_DWORD *)QuadPart = 65592;
   }
-  *((_QWORD *)v8 + 1) = Pool2;
+  *((_QWORD *)QuadPart + 1) = Pool2;
   v20 = Pool2[10];
   if ( v20 && *(_QWORD *)(v20 + 32) )
   {
-    *((_DWORD *)v8 + 10) = *(_DWORD *)(v20 + 40);
+    *((_DWORD *)QuadPart + 10) = *(_DWORD *)(v20 + 40);
   }
   v21 = (v23 != 0) | 2;
   if ( !Pool2[9] )
   {
     v21 = v23 != 0;
   }
-  *((_DWORD *)v8 + 10) = v21;
+  *((_DWORD *)QuadPart + 10) = v21;
 LABEL_43:
-  result = v10;
-  *(_DWORD *)(a2 + 48) = v10;
+  result = Status;
+  a2->IoStatus.Status = Status;
   return result;
 }

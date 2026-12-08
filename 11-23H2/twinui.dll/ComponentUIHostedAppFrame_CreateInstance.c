@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall ComponentUIHostedAppFrame_CreateInstance(struct IHostedApplicationFrameWindow **a1)
 {
-  _DWORD *v3; // rcx
+  GUID *v3; // rcx
   struct IHostedApplicationFrameWindow *v4; // r9
   _DWORD *v5; // rcx
   int CanCastTo; // edi
@@ -42,7 +42,7 @@ __int64 __fastcall ComponentUIHostedAppFrame_CreateInstance(struct IHostedApplic
                     v5);
       if ( CanCastTo >= 0 )
       {
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+        (*(void (__fastcall **)(struct IHostedApplicationFrameWindow *))(*(_QWORD *)*a1 + 8LL))(*a1);
       }
     }
     v7 = v9;

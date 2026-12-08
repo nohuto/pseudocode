@@ -30,11 +30,11 @@ __int64 __fastcall lambda_183c6780391331a899f97b441430d141_::_lambda_183c6780391
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);
   }
   *(_QWORD *)(a1 + 16) = *a5;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 16));
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 16));
   *(_QWORD *)(a1 + 24) = *a6;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 24));
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 24));
   *(_QWORD *)(a1 + 32) = *a7;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 32));
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 32));
   v10 = *a8;
   *(_QWORD *)(a1 + 40) = *a8;
   if ( v10 )

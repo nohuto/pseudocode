@@ -25,8 +25,8 @@ void __fastcall WindowEventDispatcher::EnsureDuplicateViewDestroyed(RTL_SRWLOCK 
   __int64 (__fastcall *v6)(__int64, HSTRING *); // rbx
   int v7; // eax
   __int64 *v8; // r14
-  __int64 *Ptr; // r15
-  __int64 *v10; // r12
+  char *Ptr; // r15
+  char *v10; // r12
   __int64 *v11; // rsi
   int v12; // eax
   __int64 v13; // rbx
@@ -80,8 +80,8 @@ void __fastcall WindowEventDispatcher::EnsureDuplicateViewDestroyed(RTL_SRWLOCK 
   v8 = 0LL;
   v28 = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&v26, a1 + 59);
-  Ptr = (__int64 *)a1[46].Ptr;
-  v10 = (__int64 *)a1[47].Ptr;
+  Ptr = (char *)a1[46].Ptr;
+  v10 = (char *)a1[47].Ptr;
   v11 = (__int64 *)*((_QWORD *)&v27 + 1);
   while ( Ptr != v10 )
   {
@@ -125,22 +125,22 @@ void __fastcall WindowEventDispatcher::EnsureDuplicateViewDestroyed(RTL_SRWLOCK 
         std::vector<wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>>::_Emplace_reallocate<wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy> const &>(
           (__int64 **)&v27,
           v11,
-          Ptr);
+          (__int64 *)Ptr);
         v8 = v28;
         v11 = (__int64 *)*((_QWORD *)&v27 + 1);
       }
       else
       {
         wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-          v11++,
-          Ptr);
+          (HSTRING_HEADER *)v11++,
+          (__int64 *)Ptr);
         *((_QWORD *)&v27 + 1) = v11;
       }
     }
     WindowsDeleteString(string);
     string = 0LL;
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);
-    ++Ptr;
+    Ptr += 8;
   }
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v26);
   v17 = (__int64 *)v27;

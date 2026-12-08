@@ -15,23 +15,26 @@ __int64 __fastcall to_cx<Windows::Internal::ComposableShell::Multitasking::IVirt
         __int64 (__fastcall ****a1)(_QWORD, GUID *, CWin32ApplicationView **))
 {
   __int64 (__fastcall ***v1)(_QWORD, GUID *, CWin32ApplicationView **); // rcx
-  CWin32ApplicationView *v2; // rdi
+  struct IUnknown *v2; // rdi
   int v3; // eax
   __int64 v4; // rbx
-  CWin32ApplicationView *v6; // [rsp+30h] [rbp+8h] BYREF
-  CWin32ApplicationView *v7; // [rsp+38h] [rbp+10h]
+  struct IUnknown *v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *v7; // [rsp+38h] [rbp+10h]
 
   v1 = *a1;
   v2 = 0LL;
   v6 = 0LL;
   if ( v1 )
   {
-    v3 = (**v1)(v1, &_uuidof__AUIVirtualDesktopDataSource_Multitasking_ComposableShell_Internal_Windows__, &v6);
+    v3 = (**v1)(
+           v1,
+           &_uuidof__AUIVirtualDesktopDataSource_Multitasking_ComposableShell_Internal_Windows__,
+           (CWin32ApplicationView **)&v6);
     __abi_ThrowIfFailed(v3);
     v2 = v6;
   }
   v7 = v2;
-  v4 = __abi_winrt_ptr_ctor((__int64)v2);
-  __abi_winrt_ptr_dtor(v2);
+  v4 = __abi_winrt_ptr_ctor(v2);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v2);
   return v4;
 }

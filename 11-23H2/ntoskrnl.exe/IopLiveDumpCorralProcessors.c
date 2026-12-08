@@ -78,7 +78,7 @@ char __fastcall IopLiveDumpCorralProcessors(char *DeferredContext)
     SchedulerAssist[5] |= v7;
   }
   DeferredContext[88] = CurrentIrql;
-  KeInitializeDpc((PRKDPC)(DeferredContext + 24), IopLiveDumpCorralDpc, DeferredContext);
+  KeInitializeDpc((PRKDPC)(DeferredContext + 24), (PKDEFERRED_ROUTINE)IopLiveDumpCorralDpc, DeferredContext);
   DeferredContext[25] = 2;
   v13[1] = (unsigned __int16 *)qword_140D1EFF8[0];
   v13[0] = (unsigned __int16 *)KeActiveProcessors;

@@ -16,7 +16,7 @@ __int64 __fastcall KeSetDisableBoostProcess(__int64 a1, int a2)
   unsigned __int8 CurrentIrql; // di
   LONG *v5; // r14
   signed __int8 v6; // cf
-  _QWORD *v7; // rsi
+  __int64 v7; // rsi
   _QWORD *v8; // rbx
   unsigned int v9; // ebp
   struct _SINGLE_LIST_ENTRY v11; // [rsp+40h] [rbp+8h] BYREF
@@ -38,10 +38,10 @@ __int64 __fastcall KeSetDisableBoostProcess(__int64 a1, int a2)
   {
     v6 = _interlockedbittestandreset((volatile signed __int32 *)(a1 + 136), 1u);
   }
-  v7 = (_QWORD *)(a1 + 48);
+  v7 = a1 + 48;
   v8 = *(_QWORD **)(a1 + 48);
   v9 = v6;
-  while ( v8 != v7 )
+  while ( v8 != (_QWORD *)v7 )
   {
     KiSetDisableBoostThread((struct _KTHREAD *)(v8 - 95), a2, (__int64 *)&v11);
     v8 = (_QWORD *)*v8;

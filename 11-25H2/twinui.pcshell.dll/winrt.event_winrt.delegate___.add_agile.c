@@ -67,7 +67,7 @@ unsigned int *__fastcall winrt::event<winrt::delegate<>>::add_agile(RTL_SRWLOCK 
       }
     }
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v8[2 * v8[1]], (__int64 *)a3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)&v8[2 * v8[1]], (__int64 *)a3);
   token = winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
             v13,
             v21,

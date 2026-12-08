@@ -6,17 +6,17 @@
  *     <none>
  */
 
-__int64 __fastcall GreFillFontDir(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall GreFillFontDir(struct _IFIMETRICS *a1, int a2, __int64 a3)
 {
   unsigned int CurrentThreadId; // eax
   char v7; // al
   char v8; // al
   __int16 v9; // cx
   _BYTE *v10; // r8
-  __int16 v11; // ax
+  __int16 fwdAveCharWidth; // ax
   __int16 v12; // ax
   CHAR *v13; // rdi
-  _BYTE *v14; // r8
+  BYTE *v14; // r8
   const WCHAR *v15; // r9
   __int64 v16; // rsi
   __int64 v17; // rax
@@ -56,61 +56,59 @@ __int64 __fastcall GreFillFontDir(__int64 a1, int a2, __int64 a3)
     v7 = 3;
   }
   *(_BYTE *)(a3 + 70) = v7 | (a2 != 0 ? 0x80 : 0);
-  *(_BYTE *)(a3 + 71) = *(_BYTE *)(a1 + 52);
-  *(_BYTE *)(a3 + 72) = *(_BYTE *)(a1 + 56);
-  *(_BYTE *)(a3 + 73) = *(_BYTE *)(a1 + 57);
+  *(_BYTE *)(a3 + 71) = a1->fsSelection;
+  *(_BYTE *)(a3 + 72) = a1->fwdUnitsPerEm;
+  *(_BYTE *)(a3 + 73) = HIBYTE(a1->fwdUnitsPerEm);
   *(_WORD *)(a3 + 74) = 72;
   *(_WORD *)(a3 + 76) = 72;
-  *(_BYTE *)(a3 + 78) = *(_BYTE *)(a1 + 60);
-  *(_BYTE *)(a3 + 79) = *(_BYTE *)(a1 + 61);
-  *(_WORD *)(a3 + 80) = *(_WORD *)(a1 + 60) + *(_WORD *)(a1 + 62) - *(_WORD *)(a1 + 56);
-  v8 = *(_BYTE *)(a1 + 64) + *(_BYTE *)(a1 + 68) - *(_BYTE *)(a1 + 62) - *(_BYTE *)(a1 + 66) - *(_BYTE *)(a1 + 60);
-  if ( (__int16)(*(_WORD *)(a1 + 64)
-               + *(_WORD *)(a1 + 68)
-               - *(_WORD *)(a1 + 62)
-               - *(_WORD *)(a1 + 66)
-               - *(_WORD *)(a1 + 60)) <= 0 )
+  *(_BYTE *)(a3 + 78) = a1->fwdWinAscender;
+  *(_BYTE *)(a3 + 79) = HIBYTE(a1->fwdWinAscender);
+  *(_WORD *)(a3 + 80) = a1->fwdWinAscender + a1->fwdWinDescender - a1->fwdUnitsPerEm;
+  v8 = LOBYTE(a1->fwdMacAscender)
+     + LOBYTE(a1->fwdMacLineGap)
+     - LOBYTE(a1->fwdWinDescender)
+     - LOBYTE(a1->fwdMacDescender)
+     - LOBYTE(a1->fwdWinAscender);
+  if ( (__int16)(a1->fwdMacAscender + a1->fwdMacLineGap - a1->fwdWinDescender - a1->fwdMacDescender - a1->fwdWinAscender) <= 0 )
   {
     v8 = 0;
   }
   *(_BYTE *)(a3 + 82) = v8;
-  v9 = *(_WORD *)(a1 + 64) + *(_WORD *)(a1 + 68) - *(_WORD *)(a1 + 62) - *(_WORD *)(a1 + 66) - *(_WORD *)(a1 + 60);
+  v9 = a1->fwdMacAscender + a1->fwdMacLineGap - a1->fwdWinDescender - a1->fwdMacDescender - a1->fwdWinAscender;
   if ( v9 <= 0 )
   {
     HIBYTE(v9) = 0;
   }
   *(_BYTE *)(a3 + 83) = HIBYTE(v9);
-  *(_BYTE *)(a3 + 84) = -((*(_BYTE *)(a1 + 52) & 1) != 0);
-  *(_BYTE *)(a3 + 85) = -((*(_BYTE *)(a1 + 52) & 2) != 0);
-  *(_BYTE *)(a3 + 86) = -((*(_BYTE *)(a1 + 52) & 0x10) != 0);
-  *(_BYTE *)(a3 + 87) = *(_BYTE *)(a1 + 46);
-  *(_BYTE *)(a3 + 88) = *(_BYTE *)(a1 + 47);
-  *(_BYTE *)(a3 + 89) = *(_BYTE *)(a1 + 44);
+  *(_BYTE *)(a3 + 84) = -((a1->fsSelection & 1) != 0);
+  *(_BYTE *)(a3 + 85) = -((a1->fsSelection & 2) != 0);
+  *(_BYTE *)(a3 + 86) = -((a1->fsSelection & 0x10) != 0);
+  *(_BYTE *)(a3 + 87) = a1->usWinWeight;
+  *(_BYTE *)(a3 + 88) = HIBYTE(a1->usWinWeight);
+  *(_BYTE *)(a3 + 89) = a1->jWinCharSet;
   *(_WORD *)(a3 + 90) = 0;
-  *(_WORD *)(a3 + 92) = *(_WORD *)(a1 + 60) + *(_WORD *)(a1 + 62);
-  *(_BYTE *)(a3 + 94) = *(_BYTE *)(a1 + 45) & 0xF0 | (*(_DWORD *)(a1 + 48) >> 1) & 2 | ((*(_DWORD *)(a1 + 48) & 1) != 0
-                                                                                      ? 6
-                                                                                      : 0) | ((*(_DWORD *)(a1 + 48) & 0x401000) == 0);
+  *(_WORD *)(a3 + 92) = a1->fwdWinAscender + a1->fwdWinDescender;
+  *(_BYTE *)(a3 + 94) = a1->jWinPitchAndFamily & 0xF0 | (a1->flInfo >> 1) & 2 | ((a1->flInfo & 1) != 0 ? 6 : 0) | ((a1->flInfo & 0x401000) == 0);
   v10 = (_BYTE *)(a3 + 95);
-  v11 = *(_WORD *)(a1 + 76);
-  if ( !v11 )
+  fwdAveCharWidth = a1->fwdAveCharWidth;
+  if ( !fwdAveCharWidth )
   {
-    v11 = *(__int16 *)(a1 + 78) / 2;
+    fwdAveCharWidth = a1->fwdMaxCharInc / 2;
   }
-  *v10 = v11;
-  v12 = *(_WORD *)(a1 + 76);
+  *v10 = fwdAveCharWidth;
+  v12 = a1->fwdAveCharWidth;
   if ( !v12 )
   {
-    v12 = *(__int16 *)(a1 + 78) / 2;
+    v12 = a1->fwdMaxCharInc / 2;
   }
   v13 = (CHAR *)(a3 + 118);
   v10[1] = HIBYTE(v12);
   v14 = v10 + 2;
-  *v14 = *(_BYTE *)(a1 + 78);
-  v14[1] = *(_BYTE *)(a1 + 79);
+  *v14 = a1->fwdMaxCharInc;
+  v14[1] = HIBYTE(a1->fwdMaxCharInc);
   v14 += 2;
-  *v14++ = *(_BYTE *)(a1 + 108);
-  *v14++ = *(_BYTE *)(a1 + 109);
+  *v14++ = a1->chFirstChar;
+  *v14++ = a1->chLastChar;
   *(_WORD *)v14 = 513;
   v14 += 2;
   *v14++ = 0;
@@ -120,11 +118,11 @@ __int64 __fastcall GreFillFontDir(__int64 a1, int a2, __int64 a3)
   *v14++ = 0;
   *v14++ = 0;
   *(_DWORD *)v14 = 118;
-  v14[4] = *(_BYTE *)(a1 + 58);
-  v14[5] = *(_BYTE *)(a1 + 59);
-  v14[6] = *(_BYTE *)(a1 + 36);
-  v14[7] = *(_BYTE *)(a1 + 37);
-  v15 = (const WCHAR *)(a1 + *(int *)(a1 + 8));
+  v14[4] = a1->fwdLowestPPEm;
+  v14[5] = HIBYTE(a1->fwdLowestPPEm);
+  v14[6] = a1->lCharBias;
+  v14[7] = BYTE1(a1->lCharBias);
+  v15 = (const WCHAR *)((char *)a1 + a1->dpwszFamilyName);
   v16 = -1LL;
   v17 = -1LL;
   do
@@ -143,7 +141,7 @@ __int64 __fastcall GreFillFontDir(__int64 a1, int a2, __int64 a3)
   v19 = v18 + 1;
   v20 = &v13[v19];
   v21 = -1LL;
-  v22 = (const WCHAR *)(a1 + *(int *)(a1 + 16));
+  v22 = (const WCHAR *)((char *)a1 + a1->dpwszFaceName);
   do
   {
     ++v21;
@@ -160,7 +158,7 @@ __int64 __fastcall GreFillFontDir(__int64 a1, int a2, __int64 a3)
   v24 = v23 + 1;
   v25 = &v20[v24];
   v26 = -1LL;
-  v27 = (const WCHAR *)(a1 + *(int *)(a1 + 12));
+  v27 = (const WCHAR *)((char *)a1 + a1->dpwszStyleName);
   do
   {
     ++v26;

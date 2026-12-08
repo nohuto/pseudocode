@@ -464,7 +464,7 @@ LABEL_26:
   v34 = StateRepoHelpers::IterateThroughOneOrMultiplePropertySets<_lambda_9821f77c8078defda8eb326c50a5516d_>(
           v74,
           v31,
-          (__int64)&hstringHeader);
+          &hstringHeader);
   v7 = v34;
   if ( v34 < 0 )
   {

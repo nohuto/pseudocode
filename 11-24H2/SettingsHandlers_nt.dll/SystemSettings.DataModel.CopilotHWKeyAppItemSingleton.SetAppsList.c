@@ -41,7 +41,7 @@ void __fastcall SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::SetApps
     v5 -= 8LL;
     wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
       &v7,
-      *(_QWORD *)(v6 - 8));
+      *(RTL_SRWLOCK **)(v6 - 8));
     std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::push_back(
       v3,
       &v7);

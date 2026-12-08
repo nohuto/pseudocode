@@ -14,8 +14,8 @@ __int64 __fastcall CEffectBrush::GetSourceInputBoundsUnion(__int64 a1, _OWORD *a
   unsigned __int32 v4; // ebx
   signed __int32 SourceInputBounds; // eax
   __int64 v7; // rcx
-  float *v8; // rdx
-  __int64 v9; // rdx
+  _EVENT_DATA_DESCRIPTOR *v8; // rdx
+  _EVENT_DATA_DESCRIPTOR *v9; // rdx
   __int64 v10; // r10
   __int128 v12; // [rsp+30h] [rbp-38h] BYREF
   int v13; // [rsp+40h] [rbp-28h]
@@ -38,11 +38,11 @@ __int64 __fastcall CEffectBrush::GetSourceInputBoundsUnion(__int64 a1, _OWORD *a
     }
     else if ( v15 )
     {
-      v8 = (float *)v12;
+      v8 = (_EVENT_DATA_DESCRIPTOR *)v12;
       do
       {
-        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a4, v8);
-        v8 = (float *)(v9 + 16);
+        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((_EVENT_DATA_DESCRIPTOR *)a4, v8);
+        v8 = v9 + 1;
       }
       while ( v10 != 1 );
     }

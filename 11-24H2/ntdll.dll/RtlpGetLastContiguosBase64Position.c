@@ -17,7 +17,7 @@ __int64 __fastcall RtlpGetLastContiguosBase64Position(_BYTE *a1)
   unsigned int v7; // r10d
   __int64 v8; // rdi
 
-  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength(a1);
+  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength((PCORRELATION_VECTOR)a1);
   v6 = 0LL;
   do
   {

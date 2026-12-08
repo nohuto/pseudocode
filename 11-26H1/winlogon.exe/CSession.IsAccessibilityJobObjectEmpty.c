@@ -31,16 +31,12 @@ _BOOL8 __fastcall CSession::IsAccessibilityJobObjectEmpty(RTL_SRWLOCK *this)
     {
       v4 = DWORD2(v9) == 0;
     }
-    else if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-           && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+           && WPP_GLOBAL_Control->Level >= 2u )
     {
       LastError = GetLastError();
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x3Au,
-        (__int64)&WPP_06cd2323e91d3fe9f3ca9c8950c8fc2c_Traceguids,
-        LastError);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x3Au, (__int64)&WPP_06cd2323e91d3fe9f3ca9c8950c8fc2c_Traceguids, LastError);
     }
   }
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v7);

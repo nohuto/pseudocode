@@ -20,14 +20,14 @@ NTSTATUS __fastcall ExpWnfSpecializeSecurityDescriptor(PSECURITY_DESCRIPTOR Secu
   DaclPresent = 0;
   if ( RtlGetDaclSecurityDescriptor(SecurityDescriptor, &DaclPresent, &Dacl, &DaclDefaulted) >= 0 && DaclPresent && Dacl )
   {
-    RtlpApplyAclToObject((__int64)Dacl, &ExpWnfNotificationMapping);
+    RtlpApplyAclToObject(Dacl, &ExpWnfNotificationMapping);
   }
   result = RtlGetSaclSecurityDescriptor(SecurityDescriptor, &DaclPresent, &Dacl, &DaclDefaulted);
   if ( result >= 0 && DaclPresent )
   {
     if ( Dacl )
     {
-      return RtlpApplyAclToObject((__int64)Dacl, &ExpWnfNotificationMapping);
+      return RtlpApplyAclToObject(Dacl, &ExpWnfNotificationMapping);
     }
   }
   return result;

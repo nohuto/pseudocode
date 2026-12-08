@@ -51,12 +51,12 @@ void EtwTiLogProtectExecVm(_KPROCESS *a1, char a2, ...)
   unsigned __int64 v35; // [rsp+98h] [rbp-70h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData[31]; // [rsp+A8h] [rbp-60h] BYREF
   void *v37; // [rsp+2F8h] [rbp+1F0h] BYREF
-  va_list va; // [rsp+2F8h] [rbp+1F0h]
-  __int64 v39; // [rsp+300h] [rbp+1F8h] BYREF
-  va_list va1; // [rsp+300h] [rbp+1F8h]
-  __int64 v41; // [rsp+308h] [rbp+200h] BYREF
-  va_list va2; // [rsp+308h] [rbp+200h]
+  __int64 v38; // [rsp+300h] [rbp+1F8h] BYREF
+  __int64 v39; // [rsp+308h] [rbp+200h] BYREF
   va_list va3; // [rsp+310h] [rbp+208h] BYREF
+  va_list va; // [rsp+2F8h] [rbp+1F0h]
+  va_list va1; // [rsp+300h] [rbp+1F8h]
+  va_list va2; // [rsp+308h] [rbp+200h]
 
   va_start(va3, a2);
   va_start(va2, a2);
@@ -64,9 +64,9 @@ void EtwTiLogProtectExecVm(_KPROCESS *a1, char a2, ...)
   va_start(va, a2);
   v37 = va_arg(va1, void *);
   va_copy(va2, va1);
-  v39 = va_arg(va2, _QWORD);
+  v38 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v41 = va_arg(va3, _QWORD);
+  v39 = va_arg(va3, _QWORD);
   v31 = 0LL;
   LODWORD(v32) = 0;
   v4 = 0;

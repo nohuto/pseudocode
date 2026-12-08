@@ -18,24 +18,24 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::GetF
         unsigned int *a3)
 {
   int Folders; // ebx
-  unsigned int v7; // [rsp+40h] [rbp+18h] BYREF
-  __int64 v8; // [rsp+48h] [rbp+20h] BYREF
+  unsigned int v8; // [rsp+40h] [rbp+18h] BYREF
+  RTL_SRWLOCK v9; // [rsp+48h] [rbp+20h] BYREF
 
   *a3 = 0;
-  v8 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v8);
-  Folders = SystemSettings::Personalization::CSlideshowFolderHelper::GetFolders(this);
+  v9.Ptr = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v9);
+  Folders = SystemSettings::Personalization::CSlideshowFolderHelper::GetFolders(this, a2, (__int64 *)&v9);
   if ( Folders >= 0 )
   {
-    v7 = 0;
+    v8 = 0;
     Folders = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::get_Size(
                 *((_QWORD *)this + 66),
-                &v7);
+                &v8);
     if ( Folders >= 0 )
     {
-      *a3 = v7;
+      *a3 = v8;
     }
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v8);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v9);
   return (unsigned int)Folders;
 }

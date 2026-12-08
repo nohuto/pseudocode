@@ -34,7 +34,7 @@ __int64 __fastcall detail::vector_facade<wil::com_ptr_t<CVisualTree,wil::err_ret
   v6 = (a1[1] - *a1) >> 3;
   if ( a3 > v6 )
   {
-    std::_Xoverflow_error((__int64)"overflow");
+    std::_Xoverflow_error((__int64)"overflow", a2);
     __debugbreak();
   }
   v7 = (__int64 *)(v3 + 8 * v6);

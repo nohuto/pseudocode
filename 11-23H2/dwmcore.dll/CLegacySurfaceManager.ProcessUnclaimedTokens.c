@@ -40,7 +40,7 @@ __int64 __fastcall CLegacySurfaceManager::ProcessUnclaimedTokens(
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSDEFERREDTOKENS_Start,
         (__int64)a3,
         1u,
@@ -100,7 +100,7 @@ LABEL_10:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSDEFERREDTOKENS_Stop,
         (__int64)a3,
         1u,

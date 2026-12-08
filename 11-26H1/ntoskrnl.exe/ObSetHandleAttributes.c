@@ -114,7 +114,7 @@ __int64 __fastcall ObSetHandleAttributes(unsigned __int64 a1, char *a2, char a3)
 LABEL_27:
     v15 = -1073741790;
   }
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   if ( v3 )
   {
     KiUnstackDetachProcess((__int64)v18, 0);

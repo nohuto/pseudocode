@@ -120,7 +120,7 @@ __int64 __fastcall CShaderCache::CreateLinkedShader(
         return 0LL;
       }
       *(_OWORD *)v35 = *(_OWORD *)v35[0];
-      LinkedShader = CShaderCache::CreateLinkedShader((CShaderCache *)this, a2, (__int64)v35, (__int64)v34);
+      LinkedShader = CShaderCache::CreateLinkedShader(this, a2, (__int64)v37, a4, v35, v34);
       v13 = LinkedShader;
       if ( LinkedShader >= 0 )
       {

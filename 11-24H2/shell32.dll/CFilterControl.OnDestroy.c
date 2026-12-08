@@ -42,7 +42,7 @@ __int64 __fastcall CFilterControl::OnDestroy(CFilterControl *this)
     (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 6) + 56LL))(
       *((_QWORD *)this + 6),
       *((unsigned int *)this + 9));
-    SafeRelease<IViewSettings>((__int64 *)this + 6);
+    SafeRelease<IViewSettings>((IUnknown *)this + 6);
   }
   return 0LL;
 }

@@ -24,7 +24,7 @@ __int64 __fastcall NtUserEnumDisplaySettingsShared(
   EnterSharedCrit(0LL, 1LL, (__int64)a3);
   if ( *(_DWORD *)(W32GetUserGdiSessionState(v8) + 32) )
   {
-    UserSessionState = W32GetUserSessionState(v10, v9, v11);
+    UserSessionState = W32GetUserSessionState(v10, v9);
     v13 = DrvEnumDisplaySettings(
             a1,
             *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 96LL) + 80LL),

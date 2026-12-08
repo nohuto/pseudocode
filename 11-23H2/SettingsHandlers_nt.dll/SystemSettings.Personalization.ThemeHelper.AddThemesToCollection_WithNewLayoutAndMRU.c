@@ -26,7 +26,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemesToColl
         int a4,
         int a5)
 {
-  __int64 *v5; // r15
+  RTL_SRWLOCK *v5; // r15
   int AllThemesAsIndexList; // eax
   unsigned int v8; // ebx
   int v9; // r14d
@@ -52,7 +52,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemesToColl
   unsigned int v29; // r10d
   int v30; // eax
   __int64 v32; // [rsp+28h] [rbp-61h] BYREF
-  __int64 v33; // [rsp+30h] [rbp-59h] BYREF
+  __int64 Ptr; // [rsp+30h] [rbp-59h] BYREF
   unsigned int v34; // [rsp+38h] [rbp-51h] BYREF
   void *v35[2]; // [rsp+40h] [rbp-49h] BYREF
   __int64 v36; // [rsp+50h] [rbp-39h]
@@ -61,7 +61,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemesToColl
   _QWORD v39[10]; // [rsp+88h] [rbp-1h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E0h] [rbp+57h]
 
-  v5 = a2;
+  v5 = (RTL_SRWLOCK *)a2;
   *(_OWORD *)v35 = 0LL;
   v36 = 0LL;
   AllThemesAsIndexList = SystemSettings::Personalization::ThemeHelper::GetAllThemesAsIndexList(this, (__int64)v35);
@@ -84,10 +84,10 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemesToColl
     {
       if ( SystemSettings::Personalization::ThemeHelper::TryFindThemeWithFilePath(this, v12, &v34) && v9 < a5 )
       {
-        v33 = *v5;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef(&v33);
+        Ptr = (__int64)v5->Ptr;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef(&Ptr);
         v14 = v34;
-        v15 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection((__int64)this, &v33, v34);
+        v15 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection((__int64)this, &Ptr, v34);
         if ( v15 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -138,15 +138,15 @@ LABEL_32:
           (const char *)(unsigned int)ThemeCategory);
         std::vector<std::wstring>::_Tidy((__int64)v37);
         v8 = ThemeCategory;
-        v5 = a2;
+        v5 = (RTL_SRWLOCK *)a2;
         goto LABEL_51;
       }
       if ( v34 == 1 && v9 < a5 && a4 > 0 )
       {
-        v5 = a2;
-        v33 = *a2;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef(&v33);
-        v24 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection((__int64)this, &v33, v23);
+        v5 = (RTL_SRWLOCK *)a2;
+        Ptr = *a2;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef(&Ptr);
+        v24 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection((__int64)this, &Ptr, v23);
         if ( v24 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -162,7 +162,7 @@ LABEL_32:
       else
       {
         ++v20;
-        v5 = a2;
+        v5 = (RTL_SRWLOCK *)a2;
       }
     }
     v26 = v19;
@@ -171,15 +171,15 @@ LABEL_32:
       ThemeCategory = SystemSettings::Personalization::ThemeHelper::GetThemeCategory(
                         this,
                         *v26,
-                        (enum tagTHEMECAT *)&v33);
+                        (enum tagTHEMECAT *)&Ptr);
       if ( ThemeCategory < 0 )
       {
         v25 = 436LL;
         goto LABEL_32;
       }
-      if ( (_DWORD)v33 == 2 && v9 < a5 && a3 > 0 )
+      if ( (_DWORD)Ptr == 2 && v9 < a5 && a3 > 0 )
       {
-        v5 = a2;
+        v5 = (RTL_SRWLOCK *)a2;
         v32 = *a2;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef(&v32);
         v28 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection((__int64)this, &v32, v27);
@@ -198,7 +198,7 @@ LABEL_32:
       else
       {
         ++v26;
-        v5 = a2;
+        v5 = (RTL_SRWLOCK *)a2;
       }
     }
     while ( v19 != v21 )
@@ -209,7 +209,7 @@ LABEL_32:
       }
       else
       {
-        v32 = *v5;
+        v32 = (__int64)v5->Ptr;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::InternalAddRef(&v32);
         v30 = SystemSettings::Personalization::ThemeHelper::AddThemeToCollection((__int64)this, &v32, v29);
         if ( v30 < 0 )

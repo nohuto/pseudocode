@@ -19,11 +19,11 @@ _QWORD *__fastcall CreativeFramework::Actions::DeserializeUnifiedTileIdentifier(
   __int64 (__fastcall *v5)(__int64, PVOID, _QWORD *); // rdi
   HSTRING_HEADER *v6; // rax
   int v7; // eax
-  __int64 v9[2]; // [rsp+28h] [rbp-50h] BYREF
+  _QWORD v9[2]; // [rsp+28h] [rbp-50h] BYREF
   HSTRING_HEADER v10; // [rsp+38h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
 
-  v9[1] = (__int64)a1;
+  v9[1] = a1;
   wil::GetActivationFactory<WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifierStatics>((const WCHAR *)v9);
   *a1 = 0LL;
   v4 = v9[0];
@@ -39,6 +39,6 @@ _QWORD *__fastcall CreativeFramework::Actions::DeserializeUnifiedTileIdentifier(
       (const char *)(unsigned int)v7,
       1);
   }
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(v9);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)v9);
   return a1;
 }

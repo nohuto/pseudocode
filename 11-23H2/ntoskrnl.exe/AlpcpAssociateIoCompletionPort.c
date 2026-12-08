@@ -15,7 +15,7 @@
 
 __int64 __fastcall AlpcpAssociateIoCompletionPort(_QWORD *a1, void *a2, __int64 a3)
 {
-  volatile signed __int64 *v6; // rdi
+  _EX_RUNDOWN_REF *v6; // rdi
   NTSTATUS v7; // eax
   _DWORD *v8; // rdx
   unsigned int v9; // ebp
@@ -31,11 +31,11 @@ __int64 __fastcall AlpcpAssociateIoCompletionPort(_QWORD *a1, void *a2, __int64 
   {
     return 3221225485LL;
   }
-  v6 = a1 + 44;
+  v6 = (_EX_RUNDOWN_REF *)(a1 + 44);
   ExAcquirePushLockExclusiveEx(a1 + 44, 0);
   if ( a1[4] )
   {
-    if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v6);
     }
@@ -85,12 +85,12 @@ __int64 __fastcall AlpcpAssociateIoCompletionPort(_QWORD *a1, void *a2, __int64 
           }
           if ( (_InterlockedExchangeAdd64(a1 + 17, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock(a1 + 17);
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a1 + 17);
           }
           KeAbPostRelease((ULONG_PTR)(a1 + 17));
           v9 = 0;
 LABEL_16:
-          if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
             ExfTryToWakePushLock(v6);
           }
@@ -113,7 +113,7 @@ LABEL_16:
       }
       goto LABEL_16;
     }
-    if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v6);
     }

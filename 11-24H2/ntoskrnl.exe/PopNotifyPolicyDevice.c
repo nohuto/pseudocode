@@ -49,7 +49,7 @@ __int64 __fastcall PopNotifyPolicyDevice(char *NotificationStructure, PVOID Cont
   {
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopPolicyDeviceLock);
     PopConnectToPolicyDevice(v2, *((const UNICODE_STRING **)NotificationStructure + 5));
-    PopReleaseRwLock(&PopPolicyDeviceLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
   }
   return 0LL;
 }

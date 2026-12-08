@@ -19,21 +19,21 @@ __int64 *__fastcall std::vector<winrt::com_ptr<SystemSettings::DataModel::ISetti
         __int64 *a2,
         __int64 *a3)
 {
-  __int64 v5; // rsi
-  __int64 v6; // rax
+  signed __int64 v5; // rsi
+  signed __int64 v6; // rax
   __int64 v8; // r15
   __int64 v9; // r14
   __int64 size_of; // rax
   __int64 *v11; // rax
   __int64 v12; // rcx
   __int64 *v13; // rdi
-  __int64 *v14; // rsi
+  RTL_SRWLOCK *v14; // rsi
   __int64 *v15; // rdx
   __int64 *v16; // r8
   __int64 *v17; // rcx
   _QWORD v19[3]; // [rsp+20h] [rbp-58h] BYREF
-  __int64 *v20; // [rsp+38h] [rbp-40h]
-  __int64 *v21; // [rsp+40h] [rbp-38h]
+  void *v20; // [rsp+38h] [rbp-40h]
+  RTL_SRWLOCK *v21; // [rsp+40h] [rbp-38h]
 
   v5 = a2 - *a1;
   v6 = a1[1] - *a1;
@@ -49,8 +49,8 @@ __int64 *__fastcall std::vector<winrt::com_ptr<SystemSettings::DataModel::ISetti
   v13 = v11;
   v19[0] = a1;
   v19[2] = v9;
-  v14 = &v11[v5];
-  *v14 = v12;
+  v14 = (RTL_SRWLOCK *)&v11[v5];
+  v14->Ptr = (PVOID)v12;
   v21 = v14 + 1;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v14);
   v15 = a1[1];
@@ -64,7 +64,7 @@ __int64 *__fastcall std::vector<winrt::com_ptr<SystemSettings::DataModel::ISetti
       a2,
       v13);
     v15 = a1[1];
-    v16 = v14 + 1;
+    v16 = (__int64 *)&v14[1];
     v17 = a2;
     v20 = v13;
   }
@@ -75,5 +75,5 @@ __int64 *__fastcall std::vector<winrt::com_ptr<SystemSettings::DataModel::ISetti
   v19[1] = 0LL;
   std::vector<winrt::com_ptr<SystemSettings::DataModel::ISettingItem>>::_Change_array((__int64)a1, (__int64)v13, v8, v9);
   std::vector<winrt::com_ptr<SystemSettings::DataModel::ISettingItem>>::_Reallocation_guard::~_Reallocation_guard((__int64)v19);
-  return v14;
+  return (__int64 *)v14;
 }

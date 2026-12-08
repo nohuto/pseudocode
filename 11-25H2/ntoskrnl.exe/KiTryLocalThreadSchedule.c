@@ -8,13 +8,13 @@
  *     KiReduceByEffectiveIdleSmtSet
  */
 
-__int64 __fastcall KiTryLocalThreadSchedule(__int64 a1, __int64 a2, __int64 a3, _WORD *a4, __int64 a5)
+__int64 __fastcall KiTryLocalThreadSchedule(__int64 a1, __int64 a2, __int64 a3, struct _KAFFINITY_EX *a4, __int64 a5)
 {
   char *v5; // rdi
   bool v6; // zf
   __int64 v10; // rbp
   __int64 v11; // rax
-  __int64 v12; // rcx
+  unsigned __int64 v12; // rcx
   unsigned __int64 v13; // r14
   unsigned __int64 v14; // r8
   unsigned __int64 v15; // rdx
@@ -38,7 +38,7 @@ __int64 __fastcall KiTryLocalThreadSchedule(__int64 a1, __int64 a2, __int64 a3, 
   }
   v10 = *(_QWORD *)(a1 + 192);
   v11 = *(unsigned __int16 *)(v10 + 136);
-  v12 = (unsigned __int16)v11 >= *a4 ? 0LL : *(_QWORD *)&a4[4 * v11 + 4];
+  v12 = (unsigned __int16)v11 >= a4->Count ? 0LL : a4->Bitmap[v11];
   v13 = *(_QWORD *)(v10 + 8);
   v14 = v13 & v12 & *(_QWORD *)(v10 + 8LL * *(int *)(a5 + 4) + 16);
   v25 = v14;

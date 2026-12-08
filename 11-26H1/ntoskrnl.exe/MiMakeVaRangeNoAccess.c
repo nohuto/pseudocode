@@ -41,7 +41,7 @@ __int64 __fastcall MiMakeVaRangeNoAccess(__int64 a1, unsigned __int64 a2)
   BOOL v23; // r15d
   int v24; // ebp
   unsigned __int64 LeafVa; // rax
-  __int64 TransitionPte; // rax
+  unsigned __int64 TransitionPte; // rax
   _DWORD *v27; // [rsp+30h] [rbp-48h]
   __int64 v28; // [rsp+38h] [rbp-40h]
   BOOL v29; // [rsp+80h] [rbp+8h]
@@ -92,7 +92,7 @@ LABEL_27:
             TransitionPte = MiMakeTransitionPte(v20, (unsigned __int8)v24 + 24);
             if ( v19 )
             {
-              MiRewritePteWithLockBit(v30, 0LL, v3, TransitionPte);
+              MiRewritePteWithLockBit(v30, 0, v3, TransitionPte);
             }
             else
             {

@@ -8,7 +8,7 @@
 
 __int64 __fastcall CWRLExecuteCommandBase::SetAssocElement(CWRLExecuteCommandBase *this, IUnknown *a2)
 {
-  SafeRelease<IViewSettings>((__int64 *)this + 13);
+  SafeRelease<IViewSettings>((IUnknown *)this + 13);
   IUnknown_Set((IUnknown **)this + 12, a2);
   return 0LL;
 }

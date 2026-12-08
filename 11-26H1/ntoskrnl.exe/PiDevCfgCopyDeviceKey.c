@@ -112,7 +112,7 @@ __int64 __fastcall PiDevCfgCopyDeviceKey(
   unsigned int v76; // [rsp+E8h] [rbp-18h]
   ULONG v77; // [rsp+ECh] [rbp-14h]
   ULONG Disposition; // [rsp+F0h] [rbp-10h] BYREF
-  const WCHAR *v79; // [rsp+F8h] [rbp-8h]
+  __int64 v79; // [rsp+F8h] [rbp-8h]
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+100h] [rbp+0h] BYREF
   PVOID v81; // [rsp+130h] [rbp+30h] BYREF
   HANDLE KeyHandlea; // [rsp+138h] [rbp+38h]
@@ -142,7 +142,7 @@ __int64 __fastcall PiDevCfgCopyDeviceKey(
   v60 = 0;
   v69 = 0;
   v76 = a4;
-  v79 = (const WCHAR *)a3;
+  v79 = a3;
   memset(&ObjectAttributes, 0, 44);
   v75 = 1;
   v86 = 0LL;
@@ -345,7 +345,7 @@ LABEL_101:
           {
             goto LABEL_101;
           }
-          v35 = v79;
+          v35 = (const WCHAR *)v79;
           v36 = v25 & 0x200000;
           v37 = 0;
           if ( !v79 )
@@ -405,7 +405,7 @@ LABEL_84:
                 RegistryKeyInformation = v39;
                 v41 = v60;
                 v37 = v69;
-                v35 = v79;
+                v35 = (const WCHAR *)v79;
 LABEL_86:
                 if ( RegistryKeyInformation >= 0 && (v40 || !v41) )
                 {
@@ -499,7 +499,7 @@ LABEL_105:
             {
               goto LABEL_178;
             }
-            v8 = (__int64)v79;
+            v8 = v79;
             v15 = v14;
             v16 = v77;
             goto LABEL_112;

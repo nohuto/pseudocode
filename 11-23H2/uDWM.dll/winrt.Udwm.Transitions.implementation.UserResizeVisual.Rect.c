@@ -32,7 +32,7 @@ void __fastcall winrt::Udwm::Transitions::implementation::UserResizeVisual::Rect
     winrt::Udwm::Transitions::implementation::UserResizeVisual::UpdateIconPosition(this);
   }
   v8 = *a2;
-  v6 = (struct tagRECT *)winrt::Udwm::Transitions::Private::Utils::WFRectToDpiScaledMarginRect(v9, (__int64)&v8);
+  v6 = (struct tagRECT *)winrt::Udwm::Transitions::Private::Utils::WFRectToDpiScaledMarginRect(v9, &v8);
   v7 = (CAcrylicSheet *)*((_QWORD *)this + 5);
   v8 = *v6;
   CAcrylicSheet::UpdateRect(v7, &v8);

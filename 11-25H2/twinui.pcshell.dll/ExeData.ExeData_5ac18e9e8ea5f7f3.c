@@ -11,7 +11,7 @@
 ExeData *__fastcall ExeData::ExeData(ExeData *this, const struct ExeData *a2)
 {
   *(_DWORD *)this = *(_DWORD *)a2;
-  std::wstring::wstring((__int64)this + 8, (__int64)a2 + 8);
-  std::wstring::wstring((__int64)this + 40, (__int64)a2 + 40);
+  std::wstring::wstring((__int64)this + 8, (_RTL_CRITICAL_SECTION *)((char *)a2 + 8));
+  std::wstring::wstring((__int64)this + 40, (_RTL_CRITICAL_SECTION *)a2 + 1);
   return this;
 }

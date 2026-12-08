@@ -8,13 +8,13 @@
  *     _tlgKeywordOn
  */
 
-char __fastcall InputDial::InputDialTelemetry::OnScreenByContactMove<long &,long &>(int *a1, int *a2)
+char __fastcall InputDial::InputDialTelemetry::OnScreenByContactMove<long &,long &>(struct tagPOINT *a1, int *a2)
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
   __int64 v6; // r9
   int v8; // [rsp+50h] [rbp+18h] BYREF
-  int v9; // [rsp+58h] [rbp+20h] BYREF
+  LONG x; // [rsp+58h] [rbp+20h] BYREF
 
   v4 = InputDial::InputDialTelemetry::Provider((__int64)a1);
   if ( *(_DWORD *)v4 > 5u )
@@ -23,13 +23,13 @@ char __fastcall InputDial::InputDialTelemetry::OnScreenByContactMove<long &,long
     if ( (_BYTE)v4 )
     {
       v8 = *a2;
-      v9 = *a1;
+      x = a1->x;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
                      v6,
                      byte_180475BB9,
                      v5,
                      v6,
-                     (__int64)&v9,
+                     (__int64)&x,
                      (__int64)&v8);
     }
   }

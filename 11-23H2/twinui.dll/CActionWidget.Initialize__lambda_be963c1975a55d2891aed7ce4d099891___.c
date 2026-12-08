@@ -12,11 +12,13 @@ __int64 __fastcall CActionWidget::Initialize__lambda_be963c1975a55d2891aed7ce4d0
         __int64 a1,
         __int64 a2,
         __int64 a3,
-        __int128 *a4)
+        __int128 *a4,
+        __int64 a5,
+        __int64 a6)
 {
   __int64 result; // rax
-  _DWORD *v8; // rax
-  __int128 v9; // xmm0
+  _DWORD *v10; // rax
+  __int128 v11; // xmm0
 
   if ( !a2 )
   {
@@ -32,16 +34,16 @@ __int64 __fastcall CActionWidget::Initialize__lambda_be963c1975a55d2891aed7ce4d0
       a1 + 32,
       a3,
       0xFFFFFFFFFFFFFFFFuLL);
-    v8 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
-    if ( v8 )
+    v10 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+    if ( v10 )
     {
-      v9 = *a4;
-      *(_QWORD *)v8 = &ICommandInvoker::`vftable';
-      *(_QWORD *)v8 = off_18047FB58;
-      v8[2] = 1;
-      *((_OWORD *)v8 + 1) = v9;
+      v11 = *a4;
+      *(_QWORD *)v10 = &ICommandInvoker::`vftable';
+      *(_QWORD *)v10 = off_18047FB58;
+      v10[2] = 1;
+      *((_OWORD *)v10 + 1) = v11;
     }
-    Microsoft::WRL::ComPtr<ICommandInvoker>::Attach((ICommandInvoker **)(a1 + 56), (ICommandInvoker *)v8);
+    Microsoft::WRL::ComPtr<ICommandInvoker>::Attach((ICommandInvoker **)(a1 + 56), (ICommandInvoker *)v10);
     return *(_QWORD *)(a1 + 56) == 0LL ? 0x8007000E : 0;
   }
   return result;

@@ -35,7 +35,9 @@ __int64 __fastcall Windows::Media::Devices::SendCommandAsyncOperation::OnStart(
 
   v18 = 0LL;
   v17 = 0LL;
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(&v18, *(_QWORD *)(*((_QWORD *)this + 22) + 96LL));
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    &v18,
+    *(struct IAudioProcessingObject **)(*((_QWORD *)this + 22) + 96LL));
   v2 = v18;
   if ( v18 )
   {

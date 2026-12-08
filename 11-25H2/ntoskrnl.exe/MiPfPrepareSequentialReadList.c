@@ -92,16 +92,16 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
   __int64 v50; // rdx
   unsigned __int64 v51; // r12
   _QWORD *v52; // rbx
-  __int64 v53; // rcx
-  __int64 *v54; // rax
+  _QWORD *v53; // rcx
+  _QWORD *v54; // rax
   __int64 v55; // rbx
   __int64 *SharedProtos; // rax
   unsigned __int64 v57; // rbx
   unsigned __int64 v58; // rax
   unsigned __int64 v59; // rcx
   __int64 v60; // rdi
-  void *Pool; // rax
-  int NextPageColor; // eax
+  PVOID Pool; // rax
+  unsigned int NextPageColor; // eax
   __int64 SlabPage; // rax
   unsigned __int64 v64; // [rsp+70h] [rbp-90h]
   __int64 v65; // [rsp+70h] [rbp-90h]
@@ -190,7 +190,7 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
     {
       v60 = v31;
     }
-    Pool = (void *)MiAllocatePool(0x42uLL, 8 * v60 + 16);
+    Pool = MiAllocatePool(0x42uLL, 8 * v60 + 16, 1818782029);
     P = Pool;
     if ( !Pool )
     {
@@ -301,24 +301,24 @@ LABEL_54:
   {
     v51 = *((_QWORD *)v33 + 1);
     v52 = (_QWORD *)(v26 + 24);
-    v53 = *(_QWORD *)(v26 + 32);
+    v53 = *(_QWORD **)(v26 + 32);
     v64 = v51;
-    if ( (_QWORD *)*v52 == v52 || *(_DWORD *)(v53 + 16) == 5 )
+    if ( (_QWORD *)*v52 == v52 || *((_DWORD *)v53 + 4) == 5 )
     {
-      v53 = MiAllocatePool(0x100uLL, 0x40uLL);
+      v53 = MiAllocatePool(0x100uLL, 0x40uLL, 1817406797);
       if ( !v53 )
       {
         MiRemoveViewsFromSectionWithPfn((__int64 *)v33, v33[11], 4);
         Mdls = -1073741670;
         goto LABEL_17;
       }
-      v54 = *(__int64 **)(v26 + 32);
+      v54 = *(_QWORD **)(v26 + 32);
       if ( (_QWORD *)*v54 != v52 )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)v53 = v52;
-      *(_QWORD *)(v53 + 8) = v54;
+      *v53 = v52;
+      v53[1] = v54;
       *v54 = v53;
       *(_QWORD *)(v26 + 32) = v53;
     }
@@ -326,7 +326,7 @@ LABEL_54:
     {
       *(_QWORD *)(v26 + 16) = v33;
     }
-    *(_QWORD *)(v53 + 8LL * (unsigned int)(*(_DWORD *)(v53 + 16))++ + 24) = v33;
+    v53[(unsigned int)(*((_DWORD *)v53 + 4))++ + 3] = v33;
 LABEL_90:
     v35 = (unsigned __int64 *)(v51 + 8 * v78);
     v79 = v64 + 8LL * v33[11];
@@ -477,7 +477,13 @@ LABEL_15:
               && (v55 = v70, v70 <= 4) )
             {
               NextPageColor = MiGetNextPageColor((__int64)&v90);
-              SlabPage = MiGetSlabPage((_DWORD)ControlAreaPartition, v55, NextPageColor, 4, -1LL, 0x20000);
+              SlabPage = MiGetSlabPage(
+                           (__int64)ControlAreaPartition,
+                           v55,
+                           NextPageColor,
+                           4u,
+                           (__int64 *)0xFFFFFFFFFFFFFFFFLL,
+                           0x20000);
               if ( SlabPage == -1 )
               {
 LABEL_97:

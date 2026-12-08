@@ -21,7 +21,7 @@ __int64 __fastcall RIMApiSetValidateDeviceSignature(
         _HIDP_PREPARSED_DATA *a3,
         struct _HIDP_CAPS *a4,
         __int64 a5,
-        __int64 *a6)
+        UNICODE_STRING *a6)
 {
   unsigned int v7; // r15d
   unsigned __int16 v8; // si
@@ -36,21 +36,20 @@ __int64 __fastcall RIMApiSetValidateDeviceSignature(
   int SpecificValueCaps; // ebx
   __int64 v20; // xmm0_8
   __int64 v21; // rdx
-  __int64 v22; // r8
-  char v23; // r14
+  char v22; // r14
+  void *v23; // r9
   void *v24; // r9
-  void *v25; // r9
-  char v26; // r14
+  char v25; // r14
   USHORT ValueCapsLength[2]; // [rsp+50h] [rbp-30h] BYREF
-  unsigned __int16 v28; // [rsp+54h] [rbp-2Ch] BYREF
-  unsigned int v29; // [rsp+58h] [rbp-28h] BYREF
+  unsigned __int16 v27; // [rsp+54h] [rbp-2Ch] BYREF
+  unsigned int v28; // [rsp+58h] [rbp-28h] BYREF
   ULONG ReturnLength; // [rsp+5Ch] [rbp-24h] BYREF
   __int64 SystemInformation; // [rsp+60h] [rbp-20h] BYREF
   PVOID Buffer; // [rsp+68h] [rbp-18h]
-  _HID_COLLECTION_INFORMATION v33; // [rsp+70h] [rbp-10h] BYREF
+  _HID_COLLECTION_INFORMATION v32; // [rsp+70h] [rbp-10h] BYREF
 
   v7 = 0;
-  v28 = 0;
+  v27 = 0;
   v8 = 0;
   v10 = 197;
   if ( !RIMIsRunningOnDesktop((__int64)a1, (__int64)a2, (__int64)a3) )
@@ -80,7 +79,7 @@ __int64 __fastcall RIMApiSetValidateDeviceSignature(
     v7 = 3;
   }
   ValueCapsLength[0] = a4->NumberFeatureValueCaps;
-  v29 = v7;
+  v28 = v7;
   if ( (_WORD)NumberFeatureValueCaps )
   {
     ValueCaps = (_HIDP_VALUE_CAPS *)Win32AllocPoolZInitImpl(256LL, 72 * NumberFeatureValueCaps, 1668707157LL);
@@ -91,11 +90,11 @@ __int64 __fastcall RIMApiSetValidateDeviceSignature(
       if ( SpecificValueCaps >= 0 )
       {
 LABEL_10:
-        v20 = *a6;
-        *(_DWORD *)&v33.ProductID = *((_DWORD *)a6 + 2);
-        *(_QWORD *)&v33.DescriptorSize = v20;
-        RetrieveAndVerifySignature(a1, a2, v10, (struct _HIDP_VALUE_CAPS *)Buffer, a4, a3, &v33, v8, &v29);
-        v7 = v29;
+        v20 = *(_QWORD *)&a6->Length;
+        *(_DWORD *)&v32.ProductID = a6->Buffer;
+        *(_QWORD *)&v32.DescriptorSize = v20;
+        RetrieveAndVerifySignature(a1, a2, v10, (struct _HIDP_VALUE_CAPS *)Buffer, a4, a3, &v32, v8, &v28);
+        v7 = v28;
 LABEL_11:
         GreDeleteFastMutex((char *)Buffer);
         goto LABEL_12;
@@ -105,10 +104,10 @@ LABEL_11:
       ValueCapsLength[0] = a4->NumberFeatureValueCaps;
       if ( v15 )
       {
-        SpecificValueCaps = CheckForSegmentedSignatureBlob(a3, v21, (struct _HIDP_VALUE_CAPS *)Buffer, &v28);
+        SpecificValueCaps = CheckForSegmentedSignatureBlob(a3, v21, (struct _HIDP_VALUE_CAPS *)Buffer, &v27);
         if ( SpecificValueCaps >= 0 )
         {
-          v8 = v28;
+          v8 = v27;
           v10 = 199;
           goto LABEL_10;
         }
@@ -118,15 +117,15 @@ LABEL_11:
         {
           LOBYTE(v8) = 1;
         }
-        v23 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+        v22 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
         if ( (_BYTE)v8 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          v24 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, v22) + 20504);
+          v23 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, 0LL) + 20504);
           WPP_RECORDER_AND_TRACE_SF_D(
             WPP_GLOBAL_Control->Logger,
             v8,
+            v22,
             v23,
-            v24,
             3u,
             1u,
             0x1Fu,
@@ -142,15 +141,15 @@ LABEL_11:
         {
           LOBYTE(v8) = 1;
         }
-        v26 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+        v25 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
         if ( (_BYTE)v8 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          v25 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v21, 0LL) + 20504);
+          v24 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v21) + 20504);
           WPP_RECORDER_AND_TRACE_SF_D(
             WPP_GLOBAL_Control->Logger,
             v8,
-            v26,
             v25,
+            v24,
             3u,
             1u,
             0x20u,

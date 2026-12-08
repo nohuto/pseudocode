@@ -51,7 +51,7 @@ __int64 __fastcall xxxSystemParametersInfo(unsigned int a1, unsigned int a2, voi
   unsigned int v23; // eax
   unsigned int v24; // eax
   unsigned int v25; // eax
-  char *v26; // rsi
+  _DWORD *v26; // rsi
   int v27; // r15d
   int v28; // [rsp+30h] [rbp-39h] BYREF
   void *v29; // [rsp+38h] [rbp-31h] BYREF
@@ -139,10 +139,10 @@ LABEL_78:
       goto LABEL_59;
     }
 LABEL_79:
-    v26 = (char *)&gpviCPUserPreferences[4 * ((a1 - 0x2000) >> 1) + 4];
+    v26 = &gpviCPUserPreferences[4 * ((a1 - 0x2000) >> 1) + 4];
     if ( v12 )
     {
-      v14 = (unsigned int)FastWriteProfileValue(0LL, *((_DWORD *)v26 + 1), *((const WCHAR **)v26 + 1), 4u, &v29, 4u) != 0;
+      v14 = (unsigned int)FastWriteProfileValue(0LL, v26[1], *((const WCHAR **)v26 + 1), 4u, &v29, 4u) != 0;
       v11 = v14;
     }
     if ( !v14 )
@@ -150,7 +150,7 @@ LABEL_79:
       goto LABEL_85;
     }
     v27 = (int)v29;
-    *(_DWORD *)v26 = (_DWORD)v29;
+    *v26 = (_DWORD)v29;
     if ( a1 == 8225 )
     {
       *(_DWORD *)(SGDGetUserSessionState(v10) + 524) = v27;

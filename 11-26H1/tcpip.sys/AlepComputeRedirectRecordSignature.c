@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall AlepComputeRedirectRecordSignature(_WORD *a1)
+__int64 __fastcall AlepComputeRedirectRecordSignature(SOCKADDR *a1)
 {
   __int64 result; // rax
   unsigned int v2; // r10d
@@ -16,14 +16,14 @@ __int64 __fastcall AlepComputeRedirectRecordSignature(_WORD *a1)
 
   result = 0LL;
   v2 = 28;
-  if ( *a1 != 23 )
+  if ( a1->sa_family != 23 )
   {
     v2 = 16;
   }
   v3 = 0LL;
   do
   {
-    v4 = *((unsigned __int8 *)a1 + v3);
+    v4 = *((unsigned __int8 *)&a1->sa_family + v3);
     v3 = (unsigned int)(v3 + 1);
     result = v4 + 37 * result;
   }

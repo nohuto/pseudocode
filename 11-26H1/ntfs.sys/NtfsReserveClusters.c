@@ -175,7 +175,7 @@ bool __fastcall NtfsReserveClusters(__int64 a1, __int64 a2, __int64 a3, unsigned
         }
       }
     }
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(a2 + 184), a2, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a2 + 184), a2, 0);
     v13 |= 1u;
     NtfsPreloadAllocationInternal(
       a1,

@@ -32,7 +32,7 @@ __int64 __fastcall DxgkUpdateGdiInfo(
 {
   __int64 v5; // rbx
   unsigned int v6; // r12d
-  char *v7; // rdi
+  __int64 v7; // rdi
   __int64 v8; // r14
   int v9; // eax
   __int64 v10; // rsi
@@ -60,7 +60,7 @@ __int64 __fastcall DxgkUpdateGdiInfo(
   __int64 v33; // rdx
   __int64 v34; // rcx
   const wchar_t *v35; // r9
-  char *v36; // rbx
+  __int64 v36; // rbx
   __int64 v37; // r9
   unsigned int v38; // ebx
   const struct _DPI_SCALE_FACTOR_COLLECTION *v39; // r8
@@ -82,7 +82,7 @@ __int64 __fastcall DxgkUpdateGdiInfo(
   v5 = a4;
   v6 = a3;
   *(_QWORD *)(&v47.MaximumLength + 1) = a4;
-  v7 = (char *)a1;
+  v7 = a1;
   v8 = (unsigned int)a2;
   v48 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -127,7 +127,7 @@ __int64 __fastcall DxgkUpdateGdiInfo(
     {
       v26 = v11;
       CurrentProcess = PsGetCurrentProcess(v13, v12);
-      WdLogSingleEntry3(2LL, v14, CurrentProcess, (__int64)v7);
+      WdLogSingleEntry3(2LL, v14, CurrentProcess, v7);
       v30 = PsGetCurrentProcess(v29, v28);
     }
     else
@@ -151,7 +151,7 @@ __int64 __fastcall DxgkUpdateGdiInfo(
         if ( v15 < 0 )
         {
           v31 = PsGetCurrentProcess(v17, v16);
-          WdLogSingleEntry3(3LL, v18, v31, (__int64)v7);
+          WdLogSingleEntry3(3LL, v18, v31, v7);
         }
         v5 = *(_QWORD *)(&v47.MaximumLength + 1);
       }
@@ -166,7 +166,7 @@ __int64 __fastcall DxgkUpdateGdiInfo(
         {
           LODWORD(v5) = UpdateGdiInfoForVidPnSource(
                           *(const struct _DXGDMM_INTERFACE **)(&v47.MaximumLength + 1),
-                          v7,
+                          (_QWORD *)v7,
                           v8,
                           *(int *)&v47.Length,
                           v6,
@@ -208,15 +208,15 @@ __int64 __fastcall DxgkUpdateGdiInfo(
           }
           goto LABEL_13;
         }
-        v36 = (char *)v8;
+        v36 = v8;
         v37 = v8;
         v26 = DmmInterface;
-        WdLogSingleEntry3(2LL, DmmInterface, (__int64)v7, v37);
-        v30 = (__int64)v7;
+        WdLogSingleEntry3(2LL, DmmInterface, v7, v37);
+        v30 = v7;
         v35 = L"Failed DxgkQueryDmmInterface with Status = 0x%I64x, adapter = 0x%I64x, SourceId = 0x%I64x";
         v7 = v36;
 LABEL_27:
-        DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v35, v26, v30, (__int64)v7, 0LL, 0LL);
+        DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v35, v26, v30, v7, 0LL, 0LL);
         LODWORD(v5) = v14;
 LABEL_13:
         COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v52);
@@ -224,7 +224,7 @@ LABEL_13:
       }
       v26 = v19;
       v32 = PsGetCurrentProcess(v21, v20);
-      WdLogSingleEntry3(2LL, v14, v32, (__int64)v7);
+      WdLogSingleEntry3(2LL, v14, v32, v7);
       v30 = PsGetCurrentProcess(v34, v33);
     }
     v35 = L"Couldn't acquire shared adapter access, Status=0x%I64x EPROCESS=0x%I64x pAdapter=0x%I64x";

@@ -18,12 +18,12 @@ int __fastcall ProcessIcmpErrorClassify(
         __int16 a1,
         __int64 a2,
         __int64 a3,
-        __int64 a4,
+        NET_BUFFER_LIST *a4,
         unsigned int a5,
         unsigned int a6,
         int *a7)
 {
-  _NET_BUFFER *v7; // r15
+  _NET_BUFFER *FirstNetBuffer; // r15
   __int64 (__usercall *v11)@<rax>(PNET_BUFFER@<rcx>, __int64, __int64, __int64, __int64, __int64, __int64, int); // r10
   __int64 v12; // rdx
   int result; // eax
@@ -41,7 +41,7 @@ int __fastcall ProcessIcmpErrorClassify(
   __int64 v25; // [rsp+A8h] [rbp-19h]
   __int128 v26; // [rsp+B0h] [rbp-11h] BYREF
 
-  v7 = *(_NET_BUFFER **)(a4 + 8);
+  FirstNetBuffer = a4->FirstNetBuffer;
   v23 = 0;
   v19[0] = 0;
   v24 = 0;
@@ -60,7 +60,7 @@ int __fastcall ProcessIcmpErrorClassify(
   v17[0] = 0;
   v18 = 0;
   result = ((__int64 (__fastcall *)(_NET_BUFFER *, __int64, _QWORD, _QWORD, _QWORD, __int128 *, _QWORD, _BYTE *, ULONG *, _QWORD, _DWORD))v11)(
-             v7,
+             FirstNetBuffer,
              v12,
              0LL,
              0LL,
@@ -73,7 +73,7 @@ int __fastcall ProcessIcmpErrorClassify(
              0);
   if ( result < 0 )
   {
-    NetioRetreatNetBuffer(v7, v18, 0);
+    NetioRetreatNetBuffer(FirstNetBuffer, v18, 0);
     *a7 = 0;
     return WfpReportInetAction(0, "ProcessIcmpErrorClassify", 7577LL);
   }
@@ -82,13 +82,13 @@ int __fastcall ProcessIcmpErrorClassify(
     v14 = v17[0];
     if ( v18 )
     {
-      result = NetioRetreatNetBuffer(v7, v18, 0);
+      result = NetioRetreatNetBuffer(FirstNetBuffer, v18, 0);
     }
     if ( (_BYTE)v14 == 17 || (_BYTE)v14 == 6 )
     {
-      NetioAdvanceNetBuffer(v7, v18);
-      WfpGetTLInfoForReceiveOnRawEndpoint(a4, v14, &v22, v19, &v20);
-      result = NetioRetreatNetBuffer(v7, v18, 0);
+      NetioAdvanceNetBuffer(FirstNetBuffer, v18);
+      WfpGetTLInfoForReceiveOnRawEndpoint((__int64)a4, v14, &v22, v19, &v20);
+      result = NetioRetreatNetBuffer(FirstNetBuffer, v18, 0);
       v15 = v19[0];
       v16 = v20;
     }
@@ -110,7 +110,7 @@ int __fastcall ProcessIcmpErrorClassify(
                  *(_DWORD *)(a3 + 64),
                  BYTE4(v21),
                  BYTE5(v21),
-                 a4,
+                 (__int64)a4,
                  a5,
                  a6,
                  *(_BYTE *)(a3 + 16) & 1,
@@ -133,7 +133,7 @@ LABEL_12:
                  *(_DWORD *)(a3 + 64),
                  BYTE4(v21),
                  BYTE5(v21),
-                 a4,
+                 (__int64)a4,
                  a5,
                  a6,
                  *(_BYTE *)(a3 + 16) & 1,

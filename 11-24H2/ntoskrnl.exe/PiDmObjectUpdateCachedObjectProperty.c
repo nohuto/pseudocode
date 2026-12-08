@@ -46,14 +46,14 @@ void __fastcall PiDmObjectUpdateCachedObjectProperty(
   void *Buf1; // [rsp+68h] [rbp-18h] BYREF
   PVOID P; // [rsp+70h] [rbp-10h] BYREF
   unsigned int *v30; // [rsp+78h] [rbp-8h]
-  bool v31; // [rsp+C0h] [rbp+40h]
-  __int64 v32; // [rsp+C8h] [rbp+48h] BYREF
+  bool v32; // [rsp+C0h] [rbp+40h]
+  __int64 v33; // [rsp+C8h] [rbp+48h] BYREF
 
   P = 0LL;
-  LODWORD(v32) = 0;
+  LODWORD(v33) = 0;
   Buf1 = 0LL;
   LODWORD(Size) = 0;
-  v31 = 0;
+  v32 = 0;
   if ( !a4 )
   {
     switch ( a1 )
@@ -104,26 +104,18 @@ LABEL_4:
           v21 = (int)v10[v17 + 1];
           v22 = a6;
           PiDmCacheDataEncode(a6, Buf2, a8, v21, v20, v26);
-          v31 = v19 == 0;
+          v32 = v19 == 0;
         }
         PiDmObjectReleaseLock(v16);
-        if ( !v31 )
+        if ( !v32 )
         {
           goto LABEL_30;
         }
-        ObjectProperty = PnpGetObjectProperty(
-                           'ZpnP',
-                           0LL,
-                           0LL,
-                           v12,
-                           (__int64)&v32,
-                           (__int64)&Buf1,
-                           (__int64)&Size,
-                           0x10000);
+        ObjectProperty = PnpGetObjectProperty('ZpnP', a8, a2, a1, 0LL, 0LL, v12, (int *)&v33, &Buf1, &Size, 0x10000);
         v24 = Buf1;
         if ( ObjectProperty == -1073741275 )
         {
-          LODWORD(v32) = 0;
+          LODWORD(v33) = 0;
           if ( Buf1 )
           {
             ExFreePoolWithTag(Buf1, 'ZpnP');
@@ -139,7 +131,7 @@ LABEL_4:
           }
           v25 = Size;
         }
-        if ( v25 == a8 && (_DWORD)v32 == v22 )
+        if ( v25 == a8 && (_DWORD)v33 == v22 )
         {
           if ( v24 )
           {

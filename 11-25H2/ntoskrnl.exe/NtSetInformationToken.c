@@ -1380,7 +1380,7 @@ LABEL_71:
           v28 = (_WORD *)v158;
           if ( v158 )
           {
-            SepAppendDefaultDacl((__int64)v22, (unsigned __int16 *)v158);
+            SepAppendDefaultDacl((__int64)v22, (ACL *)v158);
           }
           SeTokenDefaultDaclChangedAuditAlarm(v27, (__int64)v22, (unsigned __int64)TokenHandle, (_WORD *)v172, v28);
           *((_QWORD *)v22 + 7) = ExpLuidIncrement + _InterlockedExchangeAdd64(&ExpLuid, ExpLuidIncrement);

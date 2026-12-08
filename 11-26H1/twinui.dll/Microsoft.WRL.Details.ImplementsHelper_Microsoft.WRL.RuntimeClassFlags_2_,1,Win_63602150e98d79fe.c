@@ -16,7 +16,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   __int64 v3; // r9
   _DWORD *v4; // r10
 
-  if ( !InlineIsEqualGUID(a2, &GUID_c50898f6_c536_5f47_8583_8b2c2438a13b) )
+  if ( !InlineIsEqualGUID((struct _GUID *)a2, &GUID_c50898f6_c536_5f47_8583_8b2c2438a13b) )
   {
     return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<FtmBaseEnableIfAgile<1>>>::CanCastTo(
              v3 + 8,

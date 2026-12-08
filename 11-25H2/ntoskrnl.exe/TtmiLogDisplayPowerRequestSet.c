@@ -18,7 +18,7 @@ char __fastcall TtmiLogDisplayPowerRequestSet(int a1, int a2, int a3, int a4)
   int v13; // [rsp+40h] [rbp-41h] BYREF
   int v14; // [rsp+44h] [rbp-3Dh] BYREF
   int v15; // [rsp+48h] [rbp-39h] BYREF
-  _BYTE v16[32]; // [rsp+58h] [rbp-29h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v16[2]; // [rsp+58h] [rbp-29h] BYREF
   int *v17; // [rsp+78h] [rbp-9h]
   int v18; // [rsp+80h] [rbp-1h]
   int v19; // [rsp+84h] [rbp+3h]
@@ -63,7 +63,13 @@ char __fastcall TtmiLogDisplayPowerRequestSet(int a1, int a2, int a3, int a4)
       v13 = a2;
       v14 = a3;
       v15 = a4;
-      LOBYTE(v4) = tlgWriteTransfer_EtwWriteTransfer(&dword_140FD9890, byte_140052D21, 0LL, 0LL, 7, v16);
+      LOBYTE(v4) = tlgWriteTransfer_EtwWriteTransfer(
+                     (__int64)&dword_140FD9890,
+                     (unsigned __int8 *)byte_140052D21,
+                     0LL,
+                     0LL,
+                     7u,
+                     v16);
     }
   }
   return (char)v4;

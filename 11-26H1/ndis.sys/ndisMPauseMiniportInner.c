@@ -88,7 +88,7 @@ void __fastcall ndisMPauseMiniportInner(struct _NDIS_MINIPORT_BLOCK *a1, unsigne
       }
       else if ( a1->SelectiveSuspend )
       {
-        ndisSetBusyAsync((__int64)a1, 1, 0x22u, 0LL, 0);
+        ndisSetBusyAsync(a1, 1, 0x22u, 0LL, 0);
       }
       KeInitializeEvent(&Event, NotificationEvent, 0);
       v9 = a1->MajorNdisVersion < 6u;

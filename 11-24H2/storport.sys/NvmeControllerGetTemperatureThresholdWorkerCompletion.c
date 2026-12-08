@@ -410,7 +410,7 @@ LABEL_30:
       *(_QWORD *)(*(_QWORD *)&a2->Type + 4168LL));
   }
   _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&a2->Type + 4256LL), 3u);
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)a2);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, a2);
   if ( v10 )
   {
     ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v10 + 152));

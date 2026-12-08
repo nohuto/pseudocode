@@ -11,15 +11,15 @@
  *     KiSetIdealProcessorThread
  */
 
-__int64 __fastcall KeSetIdealProcessorThreadEx(__int64 a1, int a2, _DWORD *a3)
+__int64 __fastcall KeSetIdealProcessorThreadEx(struct _KTHREAD *a1, int a2, _DWORD *a3)
 {
   unsigned __int8 CurrentIrql; // di
-  int v7; // r12d
-  int v8; // r13d
+  unsigned int IdealProcessor; // r12d
+  unsigned int UserIdealProcessor; // r13d
   char v9; // si
   int v10; // ebp
-  int v11; // r9d
-  int v12; // esi
+  unsigned int v11; // r9d
+  unsigned int v12; // esi
   _DWORD *SchedulerAssist; // r9
   __int64 v15; // rax
   unsigned __int8 v16; // cl
@@ -44,31 +44,31 @@ __int64 __fastcall KeSetIdealProcessorThreadEx(__int64 a1, int a2, _DWORD *a3)
     SchedulerAssist[5] |= v15;
   }
   v22 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
       KeYieldProcessorEx(&v22);
     }
-    while ( *(_QWORD *)(a1 + 64) );
+    while ( a1->ThreadLock );
   }
-  v7 = *(_DWORD *)(a1 + 588);
-  v8 = *(_DWORD *)(a1 + 196);
-  v9 = (*(_DWORD *)(a1 + 116) & 8) != 0 && (struct _KTHREAD *)a1 == KeGetCurrentThread();
-  v10 = KiSetIdealProcessorThread(a1, a2, v9, &v21);
+  IdealProcessor = a1->IdealProcessor;
+  UserIdealProcessor = a1->UserIdealProcessor;
+  v9 = (a1->MiscFlags & 8) != 0 && a1 == KeGetCurrentThread();
+  v10 = KiSetIdealProcessorThread((__int64)a1, a2, v9, &v21);
   if ( v10 >= 0 && !v9 )
   {
-    _interlockedbittestandset((volatile signed __int32 *)(a1 + 120), 0);
+    _interlockedbittestandset((volatile signed __int32 *)&a1->116 + 1, 0);
   }
-  v11 = *(_DWORD *)(a1 + 588);
-  v12 = *(_DWORD *)(a1 + 196);
-  *(_QWORD *)(a1 + 64) = 0LL;
+  v11 = a1->IdealProcessor;
+  v12 = a1->UserIdealProcessor;
+  a1->ThreadLock = 0LL;
   if ( (xmmword_140D1EAD0 & 0x8000000) != 0 )
   {
-    EtwTraceIdealProcessor(a1, 0x546u, v7, v11);
+    EtwTraceIdealProcessor((__int64)a1, 0x546u, IdealProcessor, v11);
     if ( (xmmword_140D1EAD0 & 0x8000000) != 0 )
     {
-      EtwTraceIdealProcessor(a1, 0x547u, v8, v12);
+      EtwTraceIdealProcessor((__int64)a1, 0x547u, UserIdealProcessor, v12);
     }
   }
   if ( (_DWORD)KiIrqlFlags )
@@ -83,7 +83,7 @@ __int64 __fastcall KeSetIdealProcessorThreadEx(__int64 a1, int a2, _DWORD *a3)
       v18[5] &= v19;
       if ( v20 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

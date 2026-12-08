@@ -28,9 +28,9 @@ void __fastcall RmpMemoryMonitorEmptyPolicyActOnHosts(
   __int64 v10; // r13
   char *v11; // rsi
   __int64 v12; // rbx
-  struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP *v13; // rax
+  struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **v13; // rax
   struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **v14; // rcx
-  char *v15; // rdi
+  unsigned __int64 *v15; // rdi
   unsigned __int64 v16; // r9
   __int64 v17; // r9
   char v18; // r11
@@ -39,7 +39,7 @@ void __fastcall RmpMemoryMonitorEmptyPolicyActOnHosts(
   int v21; // edx
   int v22; // r11d
   __int64 v23; // rcx
-  struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP *v24; // rax
+  struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **v24; // rax
   struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **v25; // rcx
   int v26; // eax
   int v27; // edx
@@ -50,7 +50,7 @@ void __fastcall RmpMemoryMonitorEmptyPolicyActOnHosts(
   __int64 v32; // [rsp+48h] [rbp-28h] BYREF
   __int64 v33; // [rsp+50h] [rbp-20h] BYREF
   __int64 v34; // [rsp+58h] [rbp-18h] BYREF
-  __int64 v35; // [rsp+60h] [rbp-10h] BYREF
+  unsigned __int64 v35; // [rsp+60h] [rbp-10h] BYREF
   __int64 v36; // [rsp+68h] [rbp-8h] BYREF
   struct _RM_ACTIVITY_HOST_METRICS *v37; // [rsp+B8h] [rbp+48h]
   unsigned int v38; // [rsp+C0h] [rbp+50h]
@@ -133,10 +133,10 @@ void __fastcall RmpMemoryMonitorEmptyPolicyActOnHosts(
         v23 = 24LL;
       }
       *(_DWORD *)(v12 + 1460) |= v22;
-      v15 = &v11[v23];
+      v15 = (unsigned __int64 *)&v11[v23];
       if ( (unsigned int)dword_1800E8278 > 4 && (byte_1800E8288 & 1) != 0 && (qword_1800E8290 & 1) == qword_1800E8290 )
       {
-        v35 = *(_QWORD *)v15;
+        v35 = *v15;
         v36 = *(_QWORD *)(v12 + 32);
         v31[0] = (v22 & 0x20) != 0;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<1>>(
@@ -149,16 +149,16 @@ void __fastcall RmpMemoryMonitorEmptyPolicyActOnHosts(
           (__int64)v31);
       }
       *(_QWORD *)(v12 + 1424) = a6;
-      v24 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP *)(v12 + 1432);
+      v24 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **)(v12 + 1432);
       v25 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **)*((_QWORD *)a6 + 1);
       if ( *v25 != a6 )
       {
 LABEL_29:
         __fastfail(3u);
       }
-      *(_QWORD *)v24 = a6;
+      *v24 = a6;
       *(_QWORD *)(v12 + 1440) = v25;
-      *v25 = v24;
+      *v25 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP *)v24;
       *((_QWORD *)a6 + 1) = v24;
       if ( _InterlockedIncrement64((volatile signed __int64 *)(v12 + 16)) <= 1 )
       {
@@ -183,29 +183,29 @@ LABEL_29:
           (__int64)&v32);
       }
       *(_QWORD *)(v12 + 1424) = a6;
-      v13 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP *)(v12 + 1432);
+      v13 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **)(v12 + 1432);
       v14 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP **)*((_QWORD *)a6 + 1);
       if ( *v14 != a6 )
       {
         goto LABEL_29;
       }
-      *(_QWORD *)v13 = a6;
+      *v13 = a6;
       *(_QWORD *)(v12 + 1440) = v14;
-      *v14 = v13;
+      *v14 = (struct _RM_ACTIVITY_HOST_REMEDIATION_GROUP *)v13;
       *((_QWORD *)a6 + 1) = v13;
       if ( _InterlockedIncrement64((volatile signed __int64 *)(v12 + 16)) <= 1 )
       {
         __fastfail(0xEu);
       }
       RmpActivityHostRevokeResourceSets(v12, 3, 4);
-      v15 = v11 + 24;
+      v15 = (unsigned __int64 *)(v11 + 24);
     }
     *a7 = 1;
-    if ( (a5 & 2) != 0 || *(_QWORD *)v15 > a4 )
+    if ( (a5 & 2) != 0 || *v15 > a4 )
     {
       return;
     }
-    v16 = a4 - *(_QWORD *)v15;
+    v16 = a4 - *v15;
     ++v9;
     v8 = a8;
     a3 = v38;

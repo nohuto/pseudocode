@@ -17,7 +17,7 @@ __int64 __fastcall DpiBrightnessStartDevice(struct _DEVICE_OBJECT *a1)
   KeInitializeMutex((PRKMUTEX)(DeviceExtension + 4544), 0);
   if ( *(_DWORD *)(*((_QWORD *)DeviceExtension + 5) + 28LL) < 0x700Au
     || (result = DpiQueryMiniportInterface(
-                   (__int64)a1,
+                   a1,
                    (__int64)&GUID_DEVINTERFACE_BRIGHTNESS_3,
                    72,
                    3,
@@ -29,7 +29,7 @@ __int64 __fastcall DpiBrightnessStartDevice(struct _DEVICE_OBJECT *a1)
     if ( (int)result < 0 )
     {
       result = DpiQueryMiniportInterface(
-                 (__int64)a1,
+                 a1,
                  (__int64)&GUID_DEVINTERFACE_BRIGHTNESS,
                  56,
                  1,

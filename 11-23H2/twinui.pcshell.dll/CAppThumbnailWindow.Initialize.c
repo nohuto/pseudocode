@@ -56,7 +56,7 @@ __int64 __fastcall CAppThumbnailWindow::Initialize(CAppThumbnailWindow *this)
           memset_0(&WndClass, 0, sizeof(WndClass));
           WndClass.lpszClassName = L"AppThumbnailWindow";
           WndClass.lpfnWndProc = (WNDPROC)CAppThumbnailWindow::s_WndProc;
-          WndClass.hInstance = &_ImageBase;
+          WndClass.hInstance = (HINSTANCE)&_ImageBase;
           WndClass.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
           WndClass.cbWndExtra = 8;
           RegisterClassW(&WndClass);

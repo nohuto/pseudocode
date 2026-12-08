@@ -16,15 +16,15 @@
 void __fastcall VmpCleanProcessAddressSpace(__int64 a1, __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v3; // rdi
+  _EX_RUNDOWN_REF *v3; // rdi
   unsigned __int64 ExtensionTable; // rax
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (volatile signed __int64 *)(a2 + 88);
+  v3 = (_EX_RUNDOWN_REF *)(a2 + 88);
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a2 + 88), 0);
   *(_WORD *)(a2 + 106) |= 1u;
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }

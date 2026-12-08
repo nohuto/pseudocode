@@ -12,7 +12,7 @@
 
 __int64 __fastcall RtlpCombineAcls(
         unsigned __int8 *a1,
-        unsigned __int8 *a2,
+        ACL *a2,
         unsigned __int8 *a3,
         unsigned __int8 *a4,
         unsigned __int8 *a5,
@@ -23,15 +23,15 @@ __int64 __fastcall RtlpCombineAcls(
   unsigned __int8 *v8; // r13
   unsigned int v9; // edi
   char *Pool2; // r12
-  unsigned int v14; // r15d
+  unsigned int AclRevision; // r15d
   unsigned int v15; // r10d
-  unsigned __int16 v16; // r8
-  unsigned __int8 *v17; // rcx
+  USHORT AceCount; // r8
+  ACL *v17; // rcx
   unsigned int v18; // r9d
-  unsigned __int16 v19; // dx
+  USHORT v19; // dx
   unsigned int v20; // ebx
   char *v21; // r15
-  unsigned __int16 *v22; // rbx
+  ACL *v22; // rbx
   unsigned int j; // ebp
   unsigned int v24; // ebx
   __int64 result; // rax
@@ -66,7 +66,7 @@ __int64 __fastcall RtlpCombineAcls(
   v8 = a5;
   v9 = 0;
   Pool2 = 0LL;
-  v14 = 2;
+  AclRevision = 2;
   if ( __PAIR128__((unsigned __int64)a1, (unsigned __int64)a2) != 0 || a3 || a4 || a5 || a6 )
   {
     v15 = 8;
@@ -94,9 +94,9 @@ __int64 __fastcall RtlpCombineAcls(
             {
               *a8 |= 8u;
             }
-            if ( *a1 > v14 )
+            if ( *a1 > AclRevision )
             {
-              v14 = *a1;
+              AclRevision = *a1;
             }
             break;
           default:
@@ -107,35 +107,35 @@ __int64 __fastcall RtlpCombineAcls(
     }
     if ( a2 )
     {
-      v16 = *((_WORD *)a2 + 2);
-      v17 = a2 + 8;
+      AceCount = a2->AceCount;
+      v17 = a2 + 1;
       v18 = 0;
-      if ( v16 )
+      if ( AceCount )
       {
         do
         {
-          v19 = v16;
-          if ( *v17 == 17 )
+          v19 = AceCount;
+          if ( v17->AclRevision == 17 )
           {
-            if ( v15 + *((unsigned __int16 *)v17 + 1) < v15 )
+            if ( v15 + v17->AclSize < v15 )
             {
               goto LABEL_112;
             }
-            v15 += *((unsigned __int16 *)v17 + 1);
-            v19 = v16;
+            v15 += v17->AclSize;
+            v19 = AceCount;
             if ( a8 )
             {
               *a8 |= 0x10u;
-              v19 = *((_WORD *)a2 + 2);
+              v19 = a2->AceCount;
             }
-            if ( *a2 > v14 )
+            if ( a2->AclRevision > AclRevision )
             {
-              v14 = *a2;
+              AclRevision = a2->AclRevision;
             }
           }
           ++v18;
-          v17 += *((unsigned __int16 *)v17 + 1);
-          v16 = v19;
+          v17 = (ACL *)((char *)v17 + v17->AclSize);
+          AceCount = v19;
         }
         while ( v18 < v19 );
       }
@@ -163,9 +163,9 @@ __int64 __fastcall RtlpCombineAcls(
               *a8 |= 0x80u;
               v29 = *((_WORD *)a5 + 2);
             }
-            if ( *a5 > v14 )
+            if ( *a5 > AclRevision )
             {
-              v14 = *a5;
+              AclRevision = *a5;
             }
           }
           ++v28;
@@ -198,9 +198,9 @@ __int64 __fastcall RtlpCombineAcls(
               *a8 |= 0x100u;
               v45 = *((_WORD *)a6 + 2);
             }
-            if ( *a6 > v14 )
+            if ( *a6 > AclRevision )
             {
-              v14 = *a6;
+              AclRevision = *a6;
             }
           }
           ++v44;
@@ -233,9 +233,9 @@ __int64 __fastcall RtlpCombineAcls(
               *a8 |= 0x20u;
               v35 = *((_WORD *)a3 + 2);
             }
-            if ( *a3 > v14 )
+            if ( *a3 > AclRevision )
             {
-              v14 = *a3;
+              AclRevision = *a3;
             }
           }
           ++v34;
@@ -268,9 +268,9 @@ __int64 __fastcall RtlpCombineAcls(
               *a8 |= 0x40u;
               v49 = *((_WORD *)a4 + 2);
             }
-            if ( *a4 > v14 )
+            if ( *a4 > AclRevision )
             {
-              v14 = *a4;
+              AclRevision = *a4;
             }
           }
           ++v48;
@@ -297,11 +297,11 @@ LABEL_112:
         }
         else
         {
-          if ( v14 - 2 <= 2 && v20 <= 0xFFFC )
+          if ( AclRevision - 2 <= 2 && v20 <= 0xFFFC )
           {
             memset(Pool2, 0, v20);
             *((_WORD *)Pool2 + 1) = v20;
-            *Pool2 = v14;
+            *Pool2 = AclRevision;
             v21 = 0LL;
             Pool2[1] = 0;
             *((_DWORD *)Pool2 + 1) = 0;
@@ -343,14 +343,14 @@ LABEL_112:
             }
             if ( a2 )
             {
-              v22 = (unsigned __int16 *)(a2 + 8);
-              for ( j = 0; j < *((unsigned __int16 *)a2 + 2); v22 = (unsigned __int16 *)((char *)v22 + v22[1]) )
+              v22 = a2 + 1;
+              for ( j = 0; j < a2->AceCount; v22 = (ACL *)((char *)v22 + v22->AclSize) )
               {
-                if ( *(_BYTE *)v22 == 17 )
+                if ( v22->AclRevision == 17 )
                 {
-                  memmove(v21, v22, v22[1]);
+                  memmove(v21, v22, v22->AclSize);
                   ++*((_WORD *)Pool2 + 2);
-                  v21 += v22[1];
+                  v21 += v22->AclSize;
                 }
                 ++j;
               }

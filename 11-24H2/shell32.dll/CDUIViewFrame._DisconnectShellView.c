@@ -11,12 +11,12 @@
 
 void __fastcall CDUIViewFrame::_DisconnectShellView(CDUIViewFrame *this)
 {
-  __int64 *v1; // rdi
+  IUnknown *v1; // rdi
   IUnknown *v3; // r9
   CDefView *v4; // rcx
   void (*v5)(void); // rax
 
-  v1 = (__int64 *)((char *)this + 216);
+  v1 = (IUnknown *)((char *)this + 216);
   v3 = (IUnknown *)*((_QWORD *)this + 27);
   if ( v3 )
   {

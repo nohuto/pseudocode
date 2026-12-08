@@ -17,7 +17,7 @@ void __fastcall NtfsAddEa(
         __int64 a3,
         _FILE_FULL_EA_INFORMATION *a4,
         ULONG EaLength,
-        __int64 a6)
+        IO_STATUS_BLOCK *a6)
 {
   char v10; // r9
   __int64 v11; // rcx
@@ -44,7 +44,7 @@ void __fastcall NtfsAddEa(
     v12 = IoCheckEaBufferValidity(a4, EaLength, &v14);
     if ( v12 < 0 )
     {
-      *(_QWORD *)(a6 + 8) = v14;
+      a6->Information = v14;
       if ( NtfsStatusDebugFlags
         && (unsigned int)v12 < 0xFFFFFFED
         && v12 != STATUS_MORE_PROCESSING_REQUIRED
@@ -56,8 +56,8 @@ void __fastcall NtfsAddEa(
       }
       NtfsRaiseStatusInternal(a1, v12, 0LL, 0LL, 672373LL);
     }
-    LOBYTE(v11) = NtfsEffectiveMode(*(_QWORD *)(a1 + 104)) == 0;
-    v13 = NtfsBuildEaList(v11, a2, (__int64)&v16, (__int64)a4, v11, (_QWORD *)(a6 + 8), &v15);
+    LOBYTE(v11) = NtfsEffectiveMode(*(PIRP *)(a1 + 104)) == 0;
+    v13 = NtfsBuildEaList(v11, a2, (__int64)&v16, (__int64)a4, v11, &a6->Information, &v15);
     if ( v13 < 0 )
     {
       if ( NtfsStatusDebugFlags

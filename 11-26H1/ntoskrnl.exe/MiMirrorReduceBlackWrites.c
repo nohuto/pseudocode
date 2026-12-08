@@ -18,13 +18,13 @@ __int64 __fastcall MiMirrorReduceBlackWrites(__int64 a1, __int64 a2)
   int v5; // r12d
   unsigned int v6; // r14d
   unsigned __int64 v8; // r8
-  unsigned __int64 v9; // rbx
+  __int64 v9; // rbx
   __int64 v10; // r15
   unsigned __int64 v11; // rbp
   unsigned __int64 v12; // rdi
   unsigned __int64 v13; // rdi
   __int64 v14; // rbp
-  __int64 v15; // rax
+  unsigned __int64 v15; // rax
   char *v16; // rdx
   unsigned __int64 v17; // rcx
   __int64 v18; // r10
@@ -84,10 +84,10 @@ LABEL_11:
       }
       else
       {
-        RtlInterlockedClearBitRunEx((__int64)&qword_140E2F0C8, v9, 1uLL);
+        RtlInterlockedClearBitRunEx((__int64)qword_140E2F0C8, v9, 1uLL);
         if ( *(_QWORD *)(*(_QWORD *)a2 + 24LL) )
         {
-          RtlClearBitsEx((__int64)&unk_140E2F0B8, v9, 1uLL);
+          RtlClearBitsEx((_RTL_BITMAP_EX *)qword_140E2F0B8, v9, 1uLL);
         }
         if ( (*(_DWORD *)(*(_QWORD *)a2 + 32LL) & 0x20) == 0 || dword_140E2F068 != 2 || (MiFlags & 0x3C000) != 0 )
         {
@@ -100,9 +100,9 @@ LABEL_11:
           if ( ((*(_QWORD *)(48 * v9 - 0x220000000000LL + 40) >> 60) & 7) != 3
             && *(__int64 *)(48 * v9 - 0x220000000000LL + 40) >= 0
             && (*(_DWORD *)(48 * v9 - 0x220000000000LL + 16) & 0x400LL) == 0
-            && v9 != -1LL )
+            && v9 != -1 )
           {
-            v15 = MiMapPageInHyperSpaceWorker(v9, 0LL, 0LL);
+            v15 = MiMapPageInHyperSpaceWorker(v9, 0LL, 0);
             if ( (v15 & 4) != 0 )
             {
               *(_DWORD *)v15 = -2;

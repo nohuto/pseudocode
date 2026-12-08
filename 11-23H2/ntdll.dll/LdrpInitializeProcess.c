@@ -369,7 +369,7 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   {
     LdrpSuppressedExportOverrideListPtr = (__int64)&LdrpSuppressedExportOverrideList;
   }
-  v21 = ((unsigned __int64)qword_18019C3B8 >> 4) & 3;
+  v21 = (*(_QWORD *)&dword_18019C3B8 >> 4) & 3;
   LdrpEnforceIntegrityContinuity = v21 == 1;
   LdrpAuditIntegrityContinuity = ((v21 - 1) & 0xFD) == 0;
   v22 = LdrpInitializeExecutionOptions(&v122.Length, ProcessEnvironmentBlock, (__int64)a2, &Handle, &v119, &v139);
@@ -498,7 +498,11 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   }
   while ( v31 <= qword_1801862E0 );
   *v31 = 0LL;
-  InterlockedPushListSList(&RtlCriticalSectionDebugSList, (signed __int64)&RtlpStaticDebugInfo, qword_180186310, 8);
+  InterlockedPushListSList(
+    &RtlCriticalSectionDebugSList,
+    (signed __int64)&RtlpStaticDebugInfo,
+    (PSLIST_ENTRY)qword_180186310,
+    8);
   *(_QWORD *)(ProcessEnvironmentBlock + 120) = &TlsBitMap;
   *(_QWORD *)(ProcessEnvironmentBlock + 568) = &TlsExpansionBitMap;
   memset_thunk_772440563353939046(&RtlpFlsContext, 0, 0x60uLL);
@@ -582,11 +586,11 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   {
     return (unsigned int)inited;
   }
-  if ( (((unsigned __int64)qword_18019C3B0 >> 12) & 3) == 1 )
+  if ( ((unk_18019C3B0 >> 12) & 3) == 1 )
   {
     RtlSetHeapInformation(0LL, HeapEnableTerminationOnCorruption, 0LL, 0LL);
   }
-  v36 = LdrpInitializeProcessHeap((__int64)Config, (__int64)OutHeaders, (__int64)v27);
+  v36 = LdrpInitializeProcessHeap((__int64)Config, OutHeaders, v27);
   v37 = v36;
   if ( !v36 )
   {
@@ -606,7 +610,7 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   {
     RtlInitializeExceptionLog();
   }
-  RtlpInitializeThreadActivationContextStack((__int64)v128);
+  RtlpInitializeThreadActivationContextStack(v128);
   LdrpHeap = v37;
   if ( ((unsigned __int8)&EtwpFreeRegistrationList & 0xF) != 0 )
   {
@@ -642,9 +646,17 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   }
   TraceLoggingRegisterEx_EtwEventRegister_EtwEventSetInformation((char *)&dword_1801814A0);
   EtwEventRegister(&PrivateLoggerNotificationGuid, 0LL, 0LL, &g_hPrivLoggerNotificationProvider);
-  EtwEventRegister(&UserDiagnosticGuid, UserDiagnosticProviderCallback, 0LL, &g_hUserDiagnosticProvider);
+  EtwEventRegister(
+    &UserDiagnosticGuid,
+    (PENABLECALLBACK)UserDiagnosticProviderCallback,
+    0LL,
+    &g_hUserDiagnosticProvider);
   TraceLoggingRegisterEx_EtwEventRegister_EtwEventSetInformation((char *)&dword_180181468);
-  EtwEventRegister(&WindowsHeapSnapshotProvider, RtlpHpStackTraceEtwCallback, 0LL, &RtlpHpStackTraceProviderHandle);
+  EtwEventRegister(
+    &WindowsHeapSnapshotProvider,
+    (PENABLECALLBACK)RtlpHpStackTraceEtwCallback,
+    0LL,
+    &RtlpHpStackTraceProviderHandle);
   if ( (RtlpHpHeapFeatures & 8) != 0 )
   {
     TraceLoggingRegisterEx_EtwEventRegister_EtwEventSetInformation((char *)&dword_180181430);
@@ -725,14 +737,14 @@ LABEL_116:
     v139.OptionalHeader.AddressOfEntryPoint = 48;
     v139.OptionalHeader.ImageBase = (unsigned __int64)LdrpKnownDllDirectoryHandle;
     *(_DWORD *)&v139.OptionalHeader.MajorOperatingSystemVersion = 64;
-    *(_QWORD *)&v139.OptionalHeader.SectionAlignment = &unk_180133D90;
+    *(_QWORD *)&v139.OptionalHeader.SectionAlignment = dword_180133D90;
     *(_OWORD *)&v139.OptionalHeader.MajorSubsystemVersion = 0LL;
     v48 = ZwOpenSymbolicLinkObject(&LinkHandle, 1u, (POBJECT_ATTRIBUTES)&v139.OptionalHeader.AddressOfEntryPoint);
     v109 = v48;
     if ( v48 < 0 )
     {
       LODWORD(v106) = v48;
-      CallerAddressb = (int *)&unk_180133D90;
+      CallerAddressb = dword_180133D90;
       v47 = 5716LL;
       goto LABEL_116;
     }

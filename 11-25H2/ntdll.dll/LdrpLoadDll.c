@@ -53,7 +53,7 @@ __int64 __fastcall LdrpLoadDll(UNICODE_STRING *OriginalName, __int64 a2, int a3,
     v13 = RtlGetCurrentServiceSessionId() ? (char *)NtCurrentPeb()->SharedData + 555 : (_BYTE *)(&SharedUserData + 901);
     if ( (*v13 & 0x20) != 0 )
     {
-      LdrpLogEtwEvent(5288, 0, 0, 0, (__int64)OriginalName, 0LL);
+      LdrpLogEtwEvent(5288, 0LL, 0, 0, OriginalName, 0LL);
     }
   }
   *(_DWORD *)&v17.Length = 0x1000000;
@@ -84,7 +84,7 @@ __int64 __fastcall LdrpLoadDll(UNICODE_STRING *OriginalName, __int64 a2, int a3,
     }
     if ( (*v10 & 0x20) != 0 )
     {
-      LdrpLogEtwEvent(5289, 0, 0, 0, (__int64)OriginalName, 0LL);
+      LdrpLogEtwEvent(5289, 0LL, 0, 0, OriginalName, 0LL);
     }
   }
   return (unsigned int)v15;

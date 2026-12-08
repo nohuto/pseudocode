@@ -60,7 +60,7 @@ LABEL_11:
           if ( FsContext2 )
           {
             v14 = FsContext2[2];
-            VirtualGpuType = DpiFdoGetVirtualGpuType((__int64)a2);
+            VirtualGpuType = DpiFdoGetVirtualGpuType(a2);
             DxgkDdiDestroyVirtualGpu(*(_QWORD **)FsContext2, VirtualGpuType, &v14, 0);
           }
         }

@@ -67,7 +67,7 @@ LABEL_12:
     }
   }
 LABEL_17:
-  KxReleaseQueuedSpinLock(a1);
+  KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)a1);
   v7 = *(unsigned __int8 *)(a1 + 16);
   if ( (_DWORD)KiIrqlFlags )
   {

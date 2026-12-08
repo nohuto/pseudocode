@@ -13,23 +13,23 @@
  *     ViIrpCheckKernelAddressForIrp
  */
 
-__int64 __fastcall VfBeforeCallDriver(__int64 a1, ULONG_PTR a2, __int64 a3)
+__int64 __fastcall VfBeforeCallDriver(struct _DEVICE_OBJECT *a1, IRP *a2, __int64 a3)
 {
-  ULONG_PTR v7; // rdx
+  void *MasterIrp; // rdx
   unsigned __int8 CurrentIrql; // al
-  __int64 v9; // rax
+  PKEVENT UserEvent; // rax
 
-  if ( *(_BYTE *)(a2 + 64) != 1 && (MmVerifierData & 0x100) != 0 && !*(_QWORD *)(a2 + 8) )
+  if ( a2->RequestorMode != 1 && (MmVerifierData & 0x100) != 0 && !a2->MdlAddress )
   {
-    if ( (*(_DWORD *)(a2 + 16) & 0x10) != 0 )
+    if ( (a2->Flags & 0x10) != 0 )
     {
-      v7 = *(_QWORD *)(a2 + 24);
+      MasterIrp = a2->AssociatedIrp.MasterIrp;
     }
     else
     {
-      v7 = *(_QWORD *)(a2 + 112);
+      MasterIrp = a2->UserBuffer;
     }
-    ViIrpCheckKernelAddressForIrp(a2, v7, a3);
+    ViIrpCheckKernelAddressForIrp((ULONG_PTR)a2, (ULONG_PTR)MasterIrp, a3);
   }
   if ( a3 )
   {
@@ -39,21 +39,21 @@ __int64 __fastcall VfBeforeCallDriver(__int64 a1, ULONG_PTR a2, __int64 a3)
       *(_OWORD *)&xmmword_140D70508 = 0LL;
       *(_QWORD *)&VfBugcheckTmpData = 196LL;
       BugCheckParameter1 = 192LL;
-      qword_140D70500 = a2;
+      qword_140D70500 = (ULONG_PTR)a2;
       VfBugCheckNoStackUsage();
     }
     *(_QWORD *)(a3 + 48) = VfGetPristineDispatchRoutine(
-                             *(struct _DRIVER_OBJECT **)(a1 + 8),
-                             *(unsigned __int8 *)(*(_QWORD *)(a2 + 184) - 72LL));
+                             a1->DriverObject,
+                             a2->Tail.Overlay.CurrentStackLocation[-1].MajorFunction);
     CurrentIrql = KeGetCurrentIrql();
     *(_BYTE *)(a3 + 156) = CurrentIrql;
     *(_DWORD *)(a3 + 188) = KeGetCurrentThread()->WaitBlock[3].SpareLong;
-    if ( *(char *)(a2 + 67) == *(char *)(a2 + 66) + 1 )
+    if ( a2->CurrentLocation == a2->StackCount + 1 )
     {
-      v9 = *(_QWORD *)(a2 + 80);
-      if ( v9 )
+      UserEvent = a2->UserEvent;
+      if ( UserEvent )
       {
-        if ( !*(_BYTE *)(a2 + 64) && *(_DWORD *)(v9 + 4) )
+        if ( !a2->RequestorMode && UserEvent->Header.SignalState )
         {
           *(_DWORD *)(a3 + 152) |= 2u;
         }

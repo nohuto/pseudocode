@@ -14,6 +14,6 @@
 __int64 __fastcall CreativeFramework::Triggers::PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>::~PropertySetHelperBase<&unsigned short const near * const RuntimeClass_Windows_Foundation_Collections_ValueSet>(
         __int64 *a1)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1 + 1);
-  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 1));
+  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a1);
 }

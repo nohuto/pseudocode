@@ -37,7 +37,7 @@ __int64 __fastcall _GetDelegateItem(struct IItem *a1, struct IShellItem **a2)
     if ( ((int (__fastcall *)(struct IShellItem *, __int64, int *))v13->lpVtbl->GetAttributes)(v13, 1610612736LL, &v14) >= 0
       && (v14 & 0x60000000) == 0x60000000 )
     {
-      Related = GetRelatedItem<IDelegateItem>((__int64)v13, v6, v7, v8, a2);
+      Related = GetRelatedItem<IDelegateItem>(v13, v6, v7, v8, a2);
     }
     else
     {

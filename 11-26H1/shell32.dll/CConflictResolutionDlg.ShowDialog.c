@@ -44,13 +44,11 @@ __int64 __fastcall CConflictResolutionDlg::ShowDialog(
   const WCHAR *pszVerificationText; // rcx
   HLOCAL hMem; // [rsp+30h] [rbp-D0h] BYREF
   HLOCAL v22; // [rsp+38h] [rbp-C8h] BYREF
-  __int128 v23; // [rsp+40h] [rbp-C0h] BYREF
-  __int128 v24; // [rsp+50h] [rbp-B0h]
-  __int128 v25; // [rsp+60h] [rbp-A0h]
+  struct CONFIRM_CONFLICT_ITEM v23; // [rsp+40h] [rbp-C0h] BYREF
   TASKDIALOGCONFIG pTaskConfig; // [rsp+70h] [rbp-90h] BYREF
   int pnButton; // [rsp+110h] [rbp+10h] BYREF
   LPCDLGTEMPLATEW hDialogTemplate; // [rsp+118h] [rbp+18h] BYREF
-  int v29; // [rsp+120h] [rbp+20h] BYREF
+  int v27; // [rsp+120h] [rbp+20h] BYREF
 
   *(_DWORD *)a3 = 0x80000000;
   *((_DWORD *)a3 + 1) = 0;
@@ -67,17 +65,20 @@ __int64 __fastcall CConflictResolutionDlg::ShowDialog(
     {
       if ( *((_DWORD *)a1 + 3) == 6 )
       {
-        v23 = 0LL;
-        v24 = 0LL;
-        v25 = 0LL;
-        inited = ((__int64 (__fastcall *)(struct ISyncMgrConflictItems *, _QWORD, __int128 *))a2->lpVtbl->GetItem)(
+        memset(&v23, 0, sizeof(v23));
+        inited = ((__int64 (__fastcall *)(struct ISyncMgrConflictItems *, _QWORD, struct CONFIRM_CONFLICT_ITEM *))a2->lpVtbl->GetItem)(
                    a2,
                    0LL,
                    &v23);
         if ( inited >= 0 )
         {
           v22 = 0LL;
-          inited = SHFormatResMessageArgAlloc(g_hinst, 0x4285u, (WCHAR *)&v22, *((_QWORD *)&v23 + 1), (_QWORD)v24);
+          inited = SHFormatResMessageArgAlloc(
+                     g_hinst,
+                     0x4285u,
+                     (WCHAR *)&v22,
+                     v23.pszOriginalName,
+                     v23.pszAlternateName);
           if ( inited >= 0 )
           {
             hMem = 0LL;
@@ -89,9 +90,12 @@ __int64 __fastcall CConflictResolutionDlg::ShowDialog(
             pTaskConfig.dwCommonButtons = 6;
             pTaskConfig.pszWindowTitle = (PCWSTR)17028;
             pTaskConfig.pszMainInstruction = (PCWSTR)v22;
-            v29 = 0;
-            if ( (*(int (__fastcall **)(_QWORD, __int64, int *))(*(_QWORD *)v23 + 48LL))(v23, 541065216LL, &v29) < 0
-              || (pTaskConfig.pszContent = (PCWSTR)17041, v29 != 0x20000000) )
+            v27 = 0;
+            if ( ((int (__fastcall *)(IShellItem2 *, __int64, int *))v23.pShellItem->lpVtbl->GetAttributes)(
+                   v23.pShellItem,
+                   541065216LL,
+                   &v27) < 0
+              || (pTaskConfig.pszContent = (PCWSTR)17041, v27 != 0x20000000) )
             {
               pTaskConfig.pszContent = (PCWSTR)17025;
             }
@@ -131,7 +135,7 @@ __int64 __fastcall CConflictResolutionDlg::ShowDialog(
             LocalFree(hMem);
             LocalFree(v22);
           }
-          FreeConfirmConflictItem((__int64 *)&v23);
+          FreeConfirmConflictItem(&v23);
         }
       }
       else

@@ -30,7 +30,7 @@ char __fastcall ExpTimerAdjust(PKTIMER Timer, unsigned int a2, __int64 a3, __int
   v19[0] = 0LL;
   v20 = 0;
   KxAcquireSpinLock((PKSPIN_LOCK)&Timer[1]);
-  v9 = KeCancelTimerInternal((__int64)Timer, v19, &v20, (unsigned int *)&Timer[5]);
+  v9 = KeCancelTimerInternal(Timer, v19, &v20, Timer + 5);
   if ( v9 )
   {
     v10 = 0LL;

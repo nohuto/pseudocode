@@ -35,7 +35,7 @@ __int64 __fastcall CCursorState::SetShape(
   __int64 v9; // r14
   unsigned int v10; // esi
   CSystemMemoryBitmap *v11; // rax
-  CSystemMemoryBitmap *v12; // rax
+  struct ID3D11Texture2D *v12; // rax
   CSystemMemoryBitmap *v13; // rdi
   unsigned int v14; // r15d
   int v15; // eax
@@ -74,7 +74,7 @@ __int64 __fastcall CCursorState::SetShape(
   v11 = (CSystemMemoryBitmap *)operator new(0x98uLL);
   if ( v11 )
   {
-    v12 = CSystemMemoryBitmap::CSystemMemoryBitmap(v11);
+    v12 = (struct ID3D11Texture2D *)CSystemMemoryBitmap::CSystemMemoryBitmap(v11);
   }
   else
   {
@@ -82,7 +82,7 @@ __int64 __fastcall CCursorState::SetShape(
   }
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     &v40,
-    (__int64)v12);
+    v12);
   v13 = v40;
   LODWORD(v41[0]) = 87;
   v14 = v10;

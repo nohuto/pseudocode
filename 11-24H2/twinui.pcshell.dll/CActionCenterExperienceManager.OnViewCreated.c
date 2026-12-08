@@ -25,7 +25,7 @@ __int64 __fastcall CActionCenterExperienceManager::OnViewCreated(
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v5; // rdx
   HWND v6; // rax
   HWND v7; // rbx
-  __int64 *v9; // rax
+  struct IUnknown *v9; // rax
   int v10; // eax
   int v11; // eax
   int v12[4]; // [rsp+20h] [rbp-18h] BYREF
@@ -59,10 +59,10 @@ __int64 __fastcall CActionCenterExperienceManager::OnViewCreated(
     if ( *((_DWORD *)this + 167) )
     {
       winrt::Windows::UI::Internal::Input::InputSite::GetForCurrentProcess(&v15);
-      v9 = (__int64 *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
-                        (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v14,
-                        &v15);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 84, v9);
+      v9 = (struct IUnknown *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
+                                (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v14,
+                                &v15);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 84, v9);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
       v14 = *((_DWORD *)this + 167);
       *(_QWORD *)v12 = &v14;

@@ -10,16 +10,16 @@
  */
 
 // Hidden C++ exception states: #wind=3
-char __fastcall SnapInteraction::SendTelemetryAsync(__int64 *a1, __int64 a2)
+char __fastcall SnapInteraction::SendTelemetryAsync(RTL_SRWLOCK *a1, __int64 a2)
 {
-  __int64 v4; // rax
+  PVOID Ptr; // rax
   void *v5; // r8
   _QWORD *v7; // [rsp+48h] [rbp+10h]
 
   v7 = operator new(48LL);
-  v4 = *a1;
-  *a1 = 0LL;
-  v7[3] = v4;
+  Ptr = a1->Ptr;
+  a1->Ptr = 0LL;
+  v7[3] = Ptr;
   v7[4] = a2;
   *v7 = SnapInteraction::SendTelemetryAsync__ResumeCoro_1;
   *((_DWORD *)v7 + 2) = 65538;

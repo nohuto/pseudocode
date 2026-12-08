@@ -23,7 +23,7 @@ void __fastcall CMonitorDirty::AddDirtyRegion(__int64 a1, __int64 a2, _QWORD *a3
   __int64 v12; // r8
   const char *v13; // r9
   const struct FastRegion::Internal::CRgnData **v14; // rcx
-  float v15[4]; // [rsp+40h] [rbp-49h] BYREF
+  D2D_RECT_F v15; // [rsp+40h] [rbp-49h] BYREF
   FastRegion::CRegion *v16; // [rsp+50h] [rbp-39h] BYREF
   int v17; // [rsp+58h] [rbp-31h] BYREF
 
@@ -49,16 +49,16 @@ void __fastcall CMonitorDirty::AddDirtyRegion(__int64 a1, __int64 a2, _QWORD *a3
       }
       CTreeDirty::GetOptimizedRect(
         a2,
-        (__int64)v15,
+        &v15,
         v10,
         v6,
         (__int64)SharedOcclusionContext,
         (const struct FastRegion::Internal::CRgnData **)((unsigned __int64)&v16 & -(__int64)(*(_QWORD *)(a1 + 464) != 0LL)),
         v9,
         a3);
-      if ( v15[2] > v15[0] && v15[3] > v15[1] )
+      if ( v15.right > v15.left && v15.bottom > v15.top )
       {
-        CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), (__int64)v15, v12, v13);
+        CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), &v15, v12, v13);
         v14 = *(const struct FastRegion::Internal::CRgnData ***)(a1 + 464);
         if ( v14 )
         {

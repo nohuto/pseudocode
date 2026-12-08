@@ -37,7 +37,7 @@ void __fastcall lambda_f11de0bc23a1be581f21c48152b34889_::operator()(
   int ApplicationViewForItemData; // eax
   __int64 v16; // rax
   int v17; // eax
-  __int64 v18; // [rsp+20h] [rbp-58h] BYREF
+  RTL_SRWLOCK v18; // [rsp+20h] [rbp-58h] BYREF
   struct _GUID v19; // [rsp+28h] [rbp-50h] BYREF
   __int64 v20; // [rsp+38h] [rbp-40h] BYREF
   LPVOID pv; // [rsp+40h] [rbp-38h] BYREF
@@ -81,7 +81,7 @@ void __fastcall lambda_f11de0bc23a1be581f21c48152b34889_::operator()(
         341LL,
         (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewframe.cpp",
         (const char *)(unsigned int)v10,
-        v18);
+        (int)v18.Ptr);
     }
   }
   else
@@ -101,9 +101,9 @@ void __fastcall lambda_f11de0bc23a1be581f21c48152b34889_::operator()(
         345LL,
         (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewframe.cpp",
         (const char *)(unsigned int)ApplicationViewForItemData,
-        v18);
+        (int)v18.Ptr);
     }
-    if ( v18 )
+    if ( v18.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v18);
     }
@@ -126,11 +126,11 @@ void __fastcall lambda_f11de0bc23a1be581f21c48152b34889_::operator()(
         359LL,
         (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewframe.cpp",
         (const char *)(unsigned int)v17,
-        v18);
+        (int)v18.Ptr);
     }
     if ( !(_DWORD)v24 )
     {
-      LODWORD(v18) = 1;
+      LODWORD(v18.Ptr) = 1;
       winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_IEvaluateItemEventArgs<winrt::Windows::Internal::ComposableShell::Multitasking::IEvaluateItemEventArgs>::EvaluationState(
         a3,
         (unsigned int *)&v18);

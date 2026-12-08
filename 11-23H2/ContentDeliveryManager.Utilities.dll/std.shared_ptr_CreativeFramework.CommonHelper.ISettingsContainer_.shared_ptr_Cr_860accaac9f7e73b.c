@@ -18,14 +18,13 @@
  */
 
 _QWORD *__fastcall std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>(
-        _QWORD *a1,
+        HSTRING_HEADER *a1,
         __int64 *a2)
 {
   __int64 v3; // r8
   __int64 v4; // rdx
 
-  *a1 = 0LL;
-  a1[1] = 0LL;
+  *(_OWORD *)&a1->Reserved.Reserved1 = 0uLL;
   v3 = a2[1];
   v4 = *a2;
   if ( v3 )
@@ -33,5 +32,5 @@ _QWORD *__fastcall std::shared_ptr<CreativeFramework::CommonHelper::ISettingsCon
     _InterlockedIncrement((volatile signed __int32 *)(v3 + 8));
   }
   std::_Ptr_base<CreativeFramework::CommonHelper::ISettingsContainer>::_Reset0(a1, v4, v3);
-  return a1;
+  return &a1->Reserved.Reserved1;
 }

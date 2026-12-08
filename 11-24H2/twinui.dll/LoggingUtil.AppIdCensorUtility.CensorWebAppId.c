@@ -18,21 +18,17 @@ void __fastcall LoggingUtil::AppIdCensorUtility::CensorWebAppId(
   char v5; // di
   wchar_t *v6; // rax
   const WCHAR *v7; // rbx
-  unsigned __int16 *v8; // [rsp+20h] [rbp-50h] BYREF
-  __int64 v9; // [rsp+28h] [rbp-48h]
-  __int64 v10; // [rsp+30h] [rbp-40h]
-  unsigned __int16 *v11; // [rsp+38h] [rbp-38h] BYREF
-  __int64 v12; // [rsp+40h] [rbp-30h]
-  __int64 v13; // [rsp+48h] [rbp-28h]
+  HSTRING_HEADER v8; // [rsp+20h] [rbp-50h] BYREF
+  unsigned __int16 *v9; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v10; // [rsp+40h] [rbp-30h]
+  __int64 v11; // [rsp+48h] [rbp-28h]
   PWSTR pszUrl; // [rsp+50h] [rbp-20h] BYREF
-  __int64 v15; // [rsp+58h] [rbp-18h]
-  __int64 v16; // [rsp+60h] [rbp-10h]
+  __int64 v13; // [rsp+58h] [rbp-18h]
+  __int64 v14; // [rsp+60h] [rbp-10h]
 
-  v8 = 0LL;
-  v9 = 0LL;
-  v10 = 0LL;
+  memset(&v8, 0, sizeof(v8));
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-    (LPVOID *)&v8,
+    &v8.Reserved.Reserved1,
     (__int64)L"Microsoft.Edge.",
     0xFFFFFFFFFFFFFFFFuLL);
   v5 = 0;
@@ -42,8 +38,8 @@ void __fastcall LoggingUtil::AppIdCensorUtility::CensorWebAppId(
     goto LABEL_10;
   }
   pszUrl = 0LL;
-  v15 = 0LL;
-  v16 = 0LL;
+  v13 = 0LL;
+  v14 = 0LL;
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
     (LPVOID *)&pszUrl,
     (__int64)v6,
@@ -55,20 +51,20 @@ void __fastcall LoggingUtil::AppIdCensorUtility::CensorWebAppId(
     {
       goto LABEL_9;
     }
-    v15 = -1LL;
+    v13 = -1LL;
   }
+  v9 = 0LL;
+  v10 = 0LL;
   v11 = 0LL;
-  v12 = 0LL;
-  v13 = 0LL;
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
-  v12 = -1LL;
-  v13 = -1LL;
-  v5 = LoggingUtil::AppIdCensorUtility::ExtractDomain(v7, &v11);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v9);
+  v10 = -1LL;
+  v11 = -1LL;
+  v5 = LoggingUtil::AppIdCensorUtility::ExtractDomain(v7, &v9);
   if ( v5 )
   {
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(&v8, (__int64)&v11);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(&v8, (__int64)&v9);
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v9);
 LABEL_9:
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszUrl);
   if ( !v5 )
@@ -79,9 +75,7 @@ LABEL_10:
       (char *)L"FailedToParseWebDomain",
       0x16uLL);
   }
-  *a3 = v8;
-  v8 = 0LL;
-  v10 = 0LL;
-  v9 = 0LL;
+  *a3 = (unsigned __int16 *)v8.Reserved.Reserved1;
+  memset(&v8, 0, sizeof(v8));
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v8);
 }

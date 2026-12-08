@@ -413,7 +413,7 @@ LABEL_37:
               Pool2[1] = v23;
               Pool2[2] = i;
               *((_QWORD *)Pool2 + 2) = WorkItem;
-              IoQueueWorkItem(WorkItem, DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
+              IoQueueWorkItem(WorkItem, (PIO_WORKITEM_ROUTINE)DelayedLogInErrorLog, DelayedWorkQueue, Pool2);
             }
             else
             {
@@ -474,7 +474,7 @@ LABEL_20:
         _m_prefetchw(&gDebugger);
         v51 = _InterlockedAnd(&gDebugger, 0xFFFFFFEF);
       }
-      v52 = (*(__int64 (__fastcall **)(_QWORD, __int64, _DWORD *, _QWORD, __int64 *, _QWORD, __int64 (__fastcall *)(), __int64))(RSAccess + 16))(
+      v52 = (*(__int64 (__fastcall **)(_QWORD, __int64, _DWORD *, _QWORD, __int64 *, _QWORD, __int64 (__fastcall *)(__int64), __int64))(RSAccess + 16))(
               0LL,
               a2 + 120,
               v66,

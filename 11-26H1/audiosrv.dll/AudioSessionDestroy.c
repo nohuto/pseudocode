@@ -71,11 +71,11 @@ __int64 __fastcall AudioSessionDestroy(volatile signed __int32 **a1)
     (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v3 + 104LL))(v3);
   }
   (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v3 + 16LL))(v3);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x28u, (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids, v13);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x28u, (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids, v13);
   }
   *a1 = 0LL;
   if ( v2 )

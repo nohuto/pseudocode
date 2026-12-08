@@ -14,7 +14,7 @@
 
 void __fastcall IovCompleteRequest(IRP *BugCheckParameter3, char a2)
 {
-  ULONG_PTR CancelRoutine; // r8
+  PDRIVER_CANCEL CancelRoutine; // r8
   ULONG_PTR Status; // rax
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   char Control; // al
@@ -38,25 +38,25 @@ void __fastcall IovCompleteRequest(IRP *BugCheckParameter3, char a2)
     if ( BugCheckParameter3->CurrentLocation > (char)(BugCheckParameter3->StackCount + 1)
       || BugCheckParameter3->Type != 6 )
     {
-      CarReportRuleViolationFromNt(0x44u, (ULONG_PTR)BugCheckParameter3, 0x310uLL, 0LL, 0LL, 4, 0LL);
+      CarReportRuleViolationFromNt(68, (__int64)BugCheckParameter3, 0x310uLL, 0LL, 0LL, 4u, 0LL);
     }
-    CancelRoutine = (ULONG_PTR)BugCheckParameter3->CancelRoutine;
+    CancelRoutine = BugCheckParameter3->CancelRoutine;
     if ( CancelRoutine )
     {
-      CarReportRuleViolationFromNt(0xC9u, 7uLL, CancelRoutine, (ULONG_PTR)BugCheckParameter3, 0LL, 4, 0LL);
+      CarReportRuleViolationFromNt(201, 7LL, (ULONG_PTR)CancelRoutine, (ULONG_PTR)BugCheckParameter3, 0LL, 4u, 0LL);
     }
     Status = BugCheckParameter3->IoStatus.Status;
     if ( (_DWORD)Status == 259 || (_DWORD)Status == -1 )
     {
-      CarReportRuleViolationFromNt(0xC9u, 6uLL, Status, (ULONG_PTR)BugCheckParameter3, 0LL, 4, 0LL);
+      CarReportRuleViolationFromNt(201, 6LL, Status, (ULONG_PTR)BugCheckParameter3, 0LL, 4u, 0LL);
     }
     if ( KeGetCurrentIrql() > 2u )
     {
-      CarReportRuleViolationFromNt(0xC9u, 0xEuLL, KeGetCurrentIrql(), (ULONG_PTR)BugCheckParameter3, 0LL, 4, 0LL);
+      CarReportRuleViolationFromNt(201, 14LL, KeGetCurrentIrql(), (ULONG_PTR)BugCheckParameter3, 0LL, 4u, 0LL);
     }
   }
   v9 = retaddr;
-  IovpCompleteRequest1((unsigned __int64)BugCheckParameter3, a2, (__int64)v8);
+  IovpCompleteRequest1(BugCheckParameter3, a2, (__int64)v8);
   if ( (!IovpDisabledWithoutReboot || *(_QWORD *)&v8[0])
     && BugCheckParameter3->CurrentLocation <= BugCheckParameter3->StackCount )
   {
@@ -97,7 +97,7 @@ LABEL_24:
 LABEL_13:
   if ( (IopFunctionPointerMask & 2) != 0 )
   {
-    IopPerfCompleteRequest((__int64)BugCheckParameter3, a2);
+    IopPerfCompleteRequest(BugCheckParameter3, a2);
   }
   else
   {

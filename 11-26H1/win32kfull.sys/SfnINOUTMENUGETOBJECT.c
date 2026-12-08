@@ -38,7 +38,7 @@ __int64 __fastcall SfnINOUTMENUGETOBJECT(
   int v18; // ebx
   __int64 v19; // rdx
   __int64 v20; // rcx
-  __int64 v21; // rdi
+  ULONG_PTR v21; // rdi
   _QWORD *v22; // rbx
   __int128 v24; // [rsp+60h] [rbp-B8h] BYREF
   volatile void *Address; // [rsp+70h] [rbp-A8h]
@@ -48,7 +48,7 @@ __int64 __fastcall SfnINOUTMENUGETOBJECT(
   __int64 v29; // [rsp+B0h] [rbp-68h]
   __int128 v30; // [rsp+B8h] [rbp-60h]
   __int128 v31; // [rsp+C8h] [rbp-50h]
-  __int64 v32; // [rsp+D8h] [rbp-40h]
+  ULONG_PTR v32; // [rsp+D8h] [rbp-40h]
   __int64 v33; // [rsp+E0h] [rbp-38h]
   volatile void *Source; // [rsp+120h] [rbp+8h] BYREF
   int v35; // [rsp+128h] [rbp+10h] BYREF

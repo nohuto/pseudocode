@@ -43,7 +43,13 @@ __int64 __fastcall CallerIdentity::GetStateRegKey(
     {
       lpSubKey = 0LL;
       CoTaskMemFree(0LL);
-      Error = _AllocStringWorker<CTCoAllocPolicy>(v10, v9, 0LL, v19, phkResult, &lpSubKey);
+      Error = _AllocStringWorker<CTCoAllocPolicy>(
+                v10,
+                v9,
+                0LL,
+                (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)v19,
+                phkResult,
+                &lpSubKey);
       if ( Error >= 0 )
       {
         hKey = 0LL;

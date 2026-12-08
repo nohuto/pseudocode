@@ -39,8 +39,8 @@ __int64 PopPowerRequestDebounceTimerWorker()
       v4[0] = 0LL;
       v4[1] = -1LL;
       KeSetTimer2((__int64)&PopPowerRequestDebounceTimer, -50000000LL, 0LL, (__int64)v4);
-      return PopReleaseRwLock(&PopPowerRequestLock);
+      return PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
     }
   }
-  return PopReleaseRwLock(&PopPowerRequestLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
 }

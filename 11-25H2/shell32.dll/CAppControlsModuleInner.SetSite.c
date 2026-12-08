@@ -10,17 +10,17 @@
 
 __int64 __fastcall CAppControlsModuleInner::SetSite(IUnknown **this, struct IUnknown *a2)
 {
-  __int64 *v2; // rdi
+  IUnknown *v2; // rdi
   __int64 v5; // rdx
   __int64 v6; // r8
 
-  v2 = (__int64 *)(this + 26);
+  v2 = (IUnknown *)(this + 26);
   if ( a2 != this[26] )
   {
     SafeRelease<IViewSettings>(v2);
     if ( a2 )
     {
-      *v2 = (__int64)a2;
+      v2->lpVtbl = (struct IUnknownVtbl *)a2;
       ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
       CAppControlsModuleInner::_CreateControls(this, v5, v6);
     }

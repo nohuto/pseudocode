@@ -13,7 +13,7 @@ __int64 __fastcall CServiceModule::Start(CServiceModule *this)
 {
   unsigned int v1; // edi
   int v2; // ebx
-  struct _GUID *v3; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
   unsigned __int16 v4; // dx
   __int64 v5; // rcx
   __int64 v6; // r8
@@ -21,10 +21,11 @@ __int64 __fastcall CServiceModule::Start(CServiceModule *this)
   CServiceModule *v9; // [rsp+50h] [rbp+8h] BYREF
 
   v9 = this;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x51u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::Start");
@@ -36,14 +37,15 @@ __int64 __fastcall CServiceModule::Start(CServiceModule *this)
   {
     v2 = -2147467259;
     v3 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control[1].Data4[4] & 0x10) == 0 )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
     {
       goto LABEL_21;
     }
     v4 = 82;
 LABEL_20:
     WPP_SF_s(
-      *(_QWORD *)&v3[1].Data1,
+      v3->Logger,
       v4,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::Start");
@@ -59,7 +61,8 @@ LABEL_21:
   {
     v2 = -2147467259;
     v3 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control[1].Data4[4] & 0x10) == 0 )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
     {
       goto LABEL_21;
     }
@@ -71,7 +74,8 @@ LABEL_21:
   {
     v2 = -2147467259;
     v3 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control[1].Data4[4] & 0x10) == 0 )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
     {
       goto LABEL_21;
     }
@@ -83,7 +87,8 @@ LABEL_21:
   {
     v2 = -2147467259;
     v3 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control[1].Data4[4] & 0x10) == 0 )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
     {
       goto LABEL_21;
     }
@@ -101,10 +106,11 @@ LABEL_22:
       v7,
       (__int64)&v9);
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x56u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::Start");

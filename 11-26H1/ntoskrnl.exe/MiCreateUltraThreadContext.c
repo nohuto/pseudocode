@@ -97,7 +97,7 @@ LABEL_25:
   {
     v15 = 2LL;
   }
-  if ( !(unsigned int)MiChargeCommit(&MiSystemPartition, v15, 0LL, a4) )
+  if ( !(unsigned int)MiChargeCommit(&MiSystemPartition, v15, 0) )
   {
 LABEL_28:
     _InterlockedDecrement(&dword_140E34FA4);
@@ -150,11 +150,11 @@ LABEL_17:
     {
       v24 = 12;
     }
-    SlabPage = MiGetSlabPage((unsigned int)&MiSystemPartition, 7, v22, v24, 0LL, 0);
+    SlabPage = MiGetSlabPage((_EX_RUNDOWN_REF *)&MiSystemPartition, 7, v22, v24, 0LL, 0);
     if ( SlabPage == -1 )
     {
 LABEL_40:
-      SlabPage = MiGetPage(&MiSystemPartition, v22, (unsigned int)(v7 != 0) + 176);
+      SlabPage = MiGetPage((__int64)&MiSystemPartition, v22, (unsigned int)(v7 != 0) + 176);
       if ( SlabPage == -1 )
       {
         break;

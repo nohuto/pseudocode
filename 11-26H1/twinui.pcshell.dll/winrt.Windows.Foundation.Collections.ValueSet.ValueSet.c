@@ -10,9 +10,9 @@
 
 struct IUnknown *__fastcall winrt::Windows::Foundation::Collections::ValueSet::ValueSet(struct IUnknown *this)
 {
-  void (__fastcall *v3)(__int64, __int64 *); // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *(__fastcall *v3)(struct IUnknown *, __int64 *); // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (void (__fastcall *)(__int64, __int64 *))&qword_18092F168;
+  v3 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&qword_18092F168;
   _InterlockedIncrement64(&qword_18092F168);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::Collections::ValueSet,winrt::Windows::Foundation::IActivationFactory> )
   {
@@ -24,11 +24,11 @@ struct IUnknown *__fastcall winrt::Windows::Foundation::Collections::ValueSet::V
   else
   {
     _InterlockedDecrement64(&qword_18092F168);
-    v3 = (void (__fastcall *)(__int64, __int64 *))_lambda_f635e0c3324166f0c8ad227de6175e83_::_lambda_invoker_cdecl_;
+    v3 = _lambda_f635e0c3324166f0c8ad227de6175e83_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::Foundation::Collections::ValueSet,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Foundation::Collections::ValueSet (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       (__int64)this,
       (__int64)this,
-      &v3);
+      (void (__fastcall **)(__int64, __int64 *))&v3);
   }
   return this;
 }

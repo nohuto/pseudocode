@@ -101,7 +101,7 @@ __int64 __fastcall DbgkRegisterErrorPort(void *Src, size_t Size)
       v7[1] = 0;
       Process = CurrentThread->ApcState.Process;
       ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)Process);
-      v12 = (char *)PsGetServerSiloGlobals((__int64)ProcessServerSilo) + 936;
+      v12 = (char *)PsGetServerSiloGlobals(ProcessServerSilo) + 936;
       --CurrentThread->KernelApcDisable;
       v13 = KeAbPreAcquire((__int64)v12, 0LL);
       v14 = v13;

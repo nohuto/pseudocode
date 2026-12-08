@@ -78,7 +78,7 @@ void PsEnterPriorityRegion()
     }
     CurrentPrcb = (_KDPC *)KeGetCurrentPrcb();
     if ( (unsigned int)KiAbThreadInsertList(
-                         (__int64)CurrentThread,
+                         CurrentThread,
                          &CurrentPrcb[581].DpcData,
                          &CurrentThread->PropagateBoostsEntry.Next) )
     {

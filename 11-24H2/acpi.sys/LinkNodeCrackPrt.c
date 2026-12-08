@@ -289,12 +289,12 @@ LABEL_64:
                 v24 = *(_QWORD *)v52;
               }
               dword_140089668 = 0;
-              ::pszDest = 0;
+              ::pszDest[0] = 0;
               v11 = v11 & 0xFFFFFF00 | (32 * (v24 & 7)) | (v24 >> 16) & 0x1F;
               ProgConfigHeader = -1073741811;
               FreeDataBuffs((__int64)&v51, 1LL, v23);
               dword_140089668 = 0;
-              ::pszDest = 0;
+              ::pszDest[0] = 0;
               FreeDataBuffs((__int64)v47, 1LL, v26);
               goto LABEL_64;
             }
@@ -314,21 +314,21 @@ LABEL_64:
                 }
               }
               dword_140089668 = 0;
-              ::pszDest = 0;
+              ::pszDest[0] = 0;
               FreeDataBuffs((__int64)&v57, 1LL, v23);
             }
           }
           dword_140089668 = 0;
-          ::pszDest = 0;
+          ::pszDest[0] = 0;
           FreeDataBuffs((__int64)&v51, 1LL, v23);
         }
         dword_140089668 = 0;
-        ::pszDest = 0;
+        ::pszDest[0] = 0;
         FreeDataBuffs((__int64)v47, 1LL, v23);
       }
       while ( !v20 );
       dword_140089668 = 0;
-      ::pszDest = 0;
+      ::pszDest[0] = 0;
       FreeDataBuffs((__int64)v60, 1LL, v22);
       ProgConfigHeader = -1073741275;
       if ( !v20 )
@@ -407,10 +407,10 @@ LABEL_64:
       AMLIDereferenceHandleEx(v4);
 LABEL_62:
       dword_140089668 = 0;
-      ::pszDest = 0;
+      ::pszDest[0] = 0;
       FreeDataBuffs((__int64)v49, 1LL, v29);
       dword_140089668 = 0;
-      ::pszDest = 0;
+      ::pszDest[0] = 0;
       FreeDataBuffs((__int64)&v54, 1LL, v35);
       return (unsigned int)ProgConfigHeader;
     }

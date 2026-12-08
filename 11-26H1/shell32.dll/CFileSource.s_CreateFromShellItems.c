@@ -17,8 +17,8 @@ __int64 __fastcall CFileSource::s_CreateFromShellItems(
         struct IShellItemArray *a2,
         struct CFileSource **a3)
 {
-  volatile signed __int32 *v6; // rax
-  volatile signed __int32 *v7; // rdi
+  _QWORD *v6; // rax
+  LPVOID v7; // rdi
   int Instance; // ebx
   LPITEMIDLIST v10; // rax
   struct IShellItemArrayVtbl *lpVtbl; // rax
@@ -32,14 +32,14 @@ __int64 __fastcall CFileSource::s_CreateFromShellItems(
   LPITEMIDLIST ppidl; // [rsp+78h] [rbp+48h] BYREF
 
   *a3 = 0LL;
-  v6 = (volatile signed __int32 *)operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v6 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
   v7 = v6;
   if ( v6 )
   {
-    *v6 = 1;
-    *((_QWORD *)v6 + 1) = 0LL;
-    *((_QWORD *)v6 + 2) = 0LL;
-    *((_QWORD *)v6 + 3) = 0LL;
+    *(_DWORD *)v6 = 1;
+    v6[1] = 0LL;
+    v6[2] = 0LL;
+    v6[3] = 0LL;
     v10 = ILClone(pidl);
     *((_QWORD *)v7 + 1) = v10;
     if ( v10 )
@@ -110,7 +110,7 @@ LABEL_10:
             if ( Instance >= 0 )
             {
 LABEL_12:
-              _InterlockedIncrement(v7);
+              _InterlockedIncrement((volatile signed __int32 *)v7);
               *a3 = (struct CFileSource *)v7;
             }
           }
@@ -118,7 +118,7 @@ LABEL_12:
       }
       else
       {
-        _InterlockedIncrement(v7);
+        _InterlockedIncrement((volatile signed __int32 *)v7);
         *a3 = (struct CFileSource *)v7;
         Instance = 0;
       }

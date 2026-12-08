@@ -44,7 +44,7 @@ __int64 __fastcall NtfsFsdPnp(__int64 a1, _IRP *a2)
   v16 = 0LL;
   v15 = 0;
   KeEnterCriticalRegion();
-  VcbFromIrp = NtfsGetVcbFromIrp((__int64)Irp);
+  VcbFromIrp = NtfsGetVcbFromIrp(Irp);
   if ( *(_BYTE *)(*(_QWORD *)(v5 + 184) + 1LL) == 1
     || *(_BYTE *)(*(_QWORD *)(v5 + 184) + 1LL) == 2
     || (v7 = *(unsigned __int8 *)(*(_QWORD *)(v5 + 184) + 1LL) - 3, *(_BYTE *)(*(_QWORD *)(v5 + 184) + 1LL) == 3)
@@ -82,7 +82,7 @@ LABEL_9:
   {
     goto LABEL_29;
   }
-  NtfsAcquireExclusiveVcb((__int64)v4, *(_QWORD *)v4[6].Data4, 1);
+  NtfsAcquireExclusiveVcb(v4, *(_QWORD *)v4[6].Data4, 1);
   _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)v4[6].Data4 + 260LL));
   NtfsReleaseVcbCheckDelete((__int64)v4, *(_QWORD *)v4[6].Data4);
   *(_DWORD *)&v4->Data4[4] &= ~0x10000u;

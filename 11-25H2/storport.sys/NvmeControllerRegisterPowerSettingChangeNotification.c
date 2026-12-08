@@ -39,7 +39,7 @@ __int64 __fastcall NvmeControllerRegisterPowerSettingChangeNotification(__int64 
       PoRegisterPowerSettingCallback(
         *(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 128) + 8LL),
         (LPCGUID)(*((_QWORD *)v4 + 1) + 16LL * (unsigned int)v5),
-        NvmePowerSettingCallback,
+        (PPOWER_SETTING_CALLBACK)NvmePowerSettingCallback,
         *(PVOID *)(a1 + 128),
         (PVOID *)(*((_QWORD *)v4 + 2) + 8 * v5));
       v5 = (unsigned int)(v5 + 1);

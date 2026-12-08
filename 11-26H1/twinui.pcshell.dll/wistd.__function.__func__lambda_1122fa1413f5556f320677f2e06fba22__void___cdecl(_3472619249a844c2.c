@@ -13,9 +13,9 @@ __int64 __fastcall wistd::__function::__func__lambda_1122fa1413f5556f320677f2e06
 {
   volatile int *v2; // rbx
   __int64 result; // rax
-  __int64 v4; // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v4; // [rsp+38h] [rbp+10h] BYREF
 
-  v4 = a2;
+  v4.Reserved.Reserved1 = (PVOID)a2;
   v2 = *(volatile int **)(a1 + 16);
   if ( v2 )
   {

@@ -113,7 +113,10 @@ unsigned __int64 __fastcall KiUpdateProcessConcurrencyCount(ULONG_PTR BugCheckPa
         while ( v17 != (_QWORD *)(BugCheckParameter1 + 48) );
         v6 = (LONG *)(BugCheckParameter1 + 64);
       }
-      KiCopyAffinityEx(BugCheckParameter1 + 2576, *(_WORD *)(BugCheckParameter1 + 2578), (unsigned __int16 *)v29);
+      KiCopyAffinityEx(
+        (_KSTATIC_AFFINITY_BLOCK *)(BugCheckParameter1 + 2576),
+        *(_WORD *)(BugCheckParameter1 + 2578),
+        (unsigned __int16 *)v29);
       *(_QWORD *)(BugCheckParameter1 + 2564) = v27;
       ExReleaseSpinLockExclusiveFromDpcLevel(v6);
       if ( (_DWORD)KiIrqlFlags )

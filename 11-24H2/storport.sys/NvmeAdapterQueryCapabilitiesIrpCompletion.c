@@ -27,7 +27,7 @@ __int64 __fastcall NvmeAdapterQueryCapabilitiesIrpCompletion(__int64 a1)
   int v16; // [rsp+3Ch] [rbp-1Ch]
   __int64 v17; // [rsp+40h] [rbp-18h]
 
-  NvmeAdapter = GetNvmeAdapter(a1);
+  NvmeAdapter = GetNvmeAdapter((_DEVICE_OBJECT *)a1);
   if ( *NvmeAdapter == 1314275652 )
   {
     v4 = (__int64)(NvmeAdapter + 46);

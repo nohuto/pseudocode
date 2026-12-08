@@ -39,7 +39,7 @@ __int64 __fastcall ExpSvmServicePageFault(char a1, signed __int64 a2, unsigned i
   Process = KeGetCurrentThread()->ApcState.Process;
   KeAcquireInStackQueuedSpinLock(&qword_140C2D438, &LockHandle);
   v8 = (_KPROCESS *)*((_QWORD *)qword_140C2D430 + 2 * v3);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

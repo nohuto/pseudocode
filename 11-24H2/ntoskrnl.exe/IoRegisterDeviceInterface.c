@@ -124,6 +124,6 @@ LABEL_23:
     goto LABEL_9;
   }
 LABEL_11:
-  PnpUnicodeStringToWstrFree(v9, (__int64)ReferenceString);
+  PnpUnicodeStringToWstrFree(v9, ReferenceString);
   return inited;
 }

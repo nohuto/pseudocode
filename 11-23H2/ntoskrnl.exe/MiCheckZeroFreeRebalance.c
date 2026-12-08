@@ -83,7 +83,7 @@ unsigned __int64 __fastcall MiCheckZeroFreeRebalance(__int64 a1, unsigned int a2
             *(_QWORD *)(a1 + 16472) = a1;
           }
         }
-        result = (unsigned __int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        result = (unsigned __int64)KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -100,7 +100,7 @@ unsigned __int64 __fastcall MiCheckZeroFreeRebalance(__int64 a1, unsigned int a2
             SchedulerAssist[5] &= result;
             if ( v15 )
             {
-              result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }

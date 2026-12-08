@@ -18,13 +18,13 @@ void __fastcall TouchEdgeGestureProcessor::~TouchEdgeGestureProcessor(TouchEdgeG
   __int64 v3; // rdx
   struct wil::details::wnf_subscription_state_base *v4; // rdx
   wil::details *v5; // rcx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v6; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (__int64 *)((char *)this + 104);
   if ( *((_QWORD *)this + 13) )
   {
     TouchEdgeGestureProcessor::UpdateTouchEdgeGestureRegistration((__int64)this, 0);
-    v6 = 0LL;
+    v6.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v2, &v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   }

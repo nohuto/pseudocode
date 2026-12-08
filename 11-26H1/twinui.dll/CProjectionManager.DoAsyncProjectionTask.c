@@ -43,7 +43,7 @@ __int64 __fastcall CProjectionManager::DoAsyncProjectionTask(
   int v14; // eax
   __int64 *v15; // rax
   volatile int *v16; // rdx
-  __int64 v17; // rdi
+  HWND v17; // rdi
   RTL_SRWLOCK *v18; // rcx
   IUnknown **v19; // rax
   __int64 v20; // rcx
@@ -53,7 +53,7 @@ __int64 __fastcall CProjectionManager::DoAsyncProjectionTask(
   RTL_SRWLOCK *v25; // [rsp+48h] [rbp-B8h] BYREF
   unsigned int v26; // [rsp+50h] [rbp-B0h] BYREF
   RTL_SRWLOCK *v27; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v28; // [rsp+60h] [rbp-A0h] BYREF
+  HWND v28; // [rsp+60h] [rbp-A0h] BYREF
   LPVOID v29[3]; // [rsp+68h] [rbp-98h] BYREF
   char v30; // [rsp+80h] [rbp-80h]
   LPVOID v31[3]; // [rsp+88h] [rbp-78h] BYREF
@@ -63,7 +63,7 @@ __int64 __fastcall CProjectionManager::DoAsyncProjectionTask(
 
   v26 = a2;
   v27 = a3;
-  v28 = (__int64)a4;
+  v28 = a4;
   if ( ProjectionManagerTelemetry::IsEnabled(a1) )
   {
     v12 = wil::details::static_lazy<ProjectionManagerTelemetry>::get(
@@ -131,7 +131,7 @@ LABEL_30:
     v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             v31,
             (__int64)a5,
-            0xFFFFFFFFFFFFFFFFuLL);
+            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v14 = 0;
   }
   else
@@ -147,7 +147,7 @@ LABEL_30:
       v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               v29,
               (__int64)a6,
-              0xFFFFFFFFFFFFFFFFuLL);
+              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     }
     v13 = v14;
     if ( v14 >= 0 )
@@ -163,7 +163,7 @@ LABEL_30:
       v15 = Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IAsyncCallback::___long__::DelegateInvokeHelper_IAsyncCallback__lambda_677d3530ae33a13a96cd12e1a78ad683_____1_long___lambda_677d3530ae33a13a96cd12e1a78ad683____(
               (__int64 *)&v25,
               (__int64)v33);
-      v17 = *v15;
+      v17 = (HWND)*v15;
       *v15 = 0LL;
       v18 = v25;
       v28 = v17;
@@ -176,7 +176,7 @@ LABEL_30:
       }
       ppvOut = 0LL;
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-      v19 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 104, &v27);
+      v19 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 - 104), &v27);
       v13 = IUnknown_QueryService(
               *v19,
               &IID_IImmersiveApplicationManager,
@@ -184,7 +184,7 @@ LABEL_30:
               &ppvOut);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v27);
       if ( v13 < 0
-        || (v13 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)ppvOut + 128LL))(ppvOut, v17), v13 < 0) )
+        || (v13 = (*(__int64 (__fastcall **)(void *, HWND))(*(_QWORD *)ppvOut + 128LL))(ppvOut, v17), v13 < 0) )
       {
         if ( ProjectionManagerTelemetry::IsEnabled(v20) )
         {
@@ -203,7 +203,7 @@ LABEL_30:
         v13 = -2147418113;
       }
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v28);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v28);
       lambda_677d3530ae33a13a96cd12e1a78ad683_::__lambda_677d3530ae33a13a96cd12e1a78ad683_(v33);
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v29);

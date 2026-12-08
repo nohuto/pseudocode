@@ -21,7 +21,7 @@ __int64 __fastcall lambda_bc3032ee7abc4c4e315774e366e0852a_::operator()(AtmosChe
   __int64 v7; // r9
   int (__fastcall *v8)(__int64, struct Windows::ApplicationModel::IPackage **); // rbx
   AtmosCheck *v9; // rcx
-  AtmosCheck *v10; // rcx
+  wil::details::in1diag3 *v10; // rcx
   __int64 v11; // r9
   AtmosCheck *v12; // rcx
   int refreshed; // eax

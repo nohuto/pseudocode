@@ -17,14 +17,14 @@ struct tagKL *__fastcall xxxActivateKeyboardLayout(
 {
   struct tagTHREADINFO *v4; // rbp
   struct tagKL *result; // rax
-  __int64 v9; // rbx
-  __int64 v10; // rbx
+  struct tagKL *v9; // rbx
+  struct tagKL *v10; // rbx
   _QWORD v11[5]; // [rsp+20h] [rbp-28h] BYREF
 
   v4 = gptiCurrent;
   v11[2] = 0LL;
   result = (struct tagKL *)HKLtoPKL((__int64)gptiCurrent, a2);
-  v9 = (__int64)result;
+  v9 = result;
   if ( result )
   {
     if ( (a3 & 8) != 0 )
@@ -34,10 +34,10 @@ struct tagKL *__fastcall xxxActivateKeyboardLayout(
     v11[0] = *((_QWORD *)v4 + 53);
     *((_QWORD *)v4 + 53) = v11;
     v11[1] = v9;
-    _InterlockedIncrement((volatile signed __int32 *)(v9 + 8));
-    v10 = xxxInternalActivateKeyboardLayout((__int64)a1, v9, a3, a4);
+    _InterlockedIncrement((volatile signed __int32 *)v9 + 2);
+    v10 = (struct tagKL *)xxxInternalActivateKeyboardLayout((__int64)a1, (__int64)v9, a3, a4);
     ThreadUnlock1();
-    return (struct tagKL *)v10;
+    return v10;
   }
   return result;
 }

@@ -29,7 +29,7 @@ __int64 __fastcall DxgkEnumAdapters2Impl(
   KPROCESSOR_MODE v5; // r13
   PVOID v8; // rax
   void *v9; // rdi
-  __m128i v10; // xmm6
+  struct _D3DKMT_ENUMADAPTERS2 v10; // xmm6
   char *v11; // r15
   int v12; // esi
   DXGGLOBAL *Global; // rax
@@ -134,15 +134,15 @@ __int64 __fastcall DxgkEnumAdapters2Impl(
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
-    v10 = *(__m128i *)a1;
+    v10 = *a1;
     v32 = *a1;
   }
   else
   {
-    v10 = *(__m128i *)a1;
+    v10 = *a1;
     v32 = *a1;
   }
-  v11 = (char *)_mm_srli_si128(v10, 8).m128i_u64[0];
+  v11 = (char *)_mm_srli_si128((__m128i)v10, 8).m128i_u64[0];
   if ( !v11 )
   {
     v12 = 0;
@@ -151,7 +151,7 @@ __int64 __fastcall DxgkEnumAdapters2Impl(
     goto LABEL_16;
   }
   v15 = DXGGLOBAL::GetGlobal();
-  v16 = _mm_cvtsi128_si32(v10);
+  v16 = _mm_cvtsi128_si32((__m128i)v10);
   if ( (unsigned int)DXGGLOBAL::GetMaximumAdapterCountInSession(v15) < v16 )
   {
     v17 = DXGGLOBAL::GetGlobal();

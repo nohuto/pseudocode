@@ -8,7 +8,13 @@
  *     SepSinglePrivilegeCheck
  */
 
-__int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, __int64 a4, __int64 a5, char a6)
+__int64 __fastcall SePrivilegePolicyCheck(
+        _DWORD *a1,
+        _DWORD *a2,
+        struct _SECURITY_SUBJECT_CONTEXT *a3,
+        __int64 ClientToken,
+        __int64 a5,
+        char a6)
 {
   char v8; // r15
   int v9; // ebp
@@ -31,10 +37,10 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
 
   if ( a3 )
   {
-    a4 = *a3;
-    if ( !*a3 )
+    ClientToken = (__int64)a3->ClientToken;
+    if ( !a3->ClientToken )
     {
-      a4 = a3[2];
+      ClientToken = (__int64)a3->PrimaryToken;
     }
   }
   if ( (*a1 & 0x1000000) != 0 )
@@ -45,8 +51,8 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
     if ( a6 )
     {
       LowPart = SeSecurityPrivilege.LowPart;
-      _InterlockedExchange64(&v26, *(_QWORD *)(a4 + 72));
-      _InterlockedExchange64(&v25, *(_QWORD *)(a4 + 64));
+      _InterlockedExchange64(&v26, *(_QWORD *)(ClientToken + 72));
+      _InterlockedExchange64(&v25, *(_QWORD *)(ClientToken + 64));
       v16 = v26 & v25;
       _InterlockedOr(v24, 0);
       if ( !_bittest64(&v16, LowPart) )
@@ -71,7 +77,7 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
   v13 = 0;
   if ( (*a1 & 0x80000) != 0 )
   {
-    if ( SepSinglePrivilegeCheck(SeTakeOwnershipPrivilege, a4, a6) )
+    if ( SepSinglePrivilegeCheck(SeTakeOwnershipPrivilege, ClientToken, a6) )
     {
       *v17 &= ~0x80000u;
       v13 = 1;
@@ -86,14 +92,14 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
       v11 = v9;
     }
   }
-  if ( v11 )
+  if ( !v11 )
   {
-    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)(12 * (v11 - 1) + 20), 'rPeS');
-    *(_QWORD *)a5 = Pool2;
-    if ( !Pool2 )
-    {
-      return 3221225626LL;
-    }
+    return 0LL;
+  }
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)(12 * (v11 - 1) + 20), 'rPeS');
+  *(_QWORD *)a5 = Pool2;
+  if ( Pool2 )
+  {
     *Pool2 = v11;
     *(_DWORD *)(*(_QWORD *)a5 + 4LL) = 0;
     if ( v13 )
@@ -115,6 +121,7 @@ __int64 __fastcall SePrivilegePolicyCheck(_DWORD *a1, _DWORD *a2, __int64 *a3, _
       *(_QWORD *)(*(_QWORD *)a5 + 4 * v23 + 8) = SeRelabelPrivilege;
       *(_DWORD *)(*(_QWORD *)a5 + 4 * v23 + 16) = 0x80000000;
     }
+    return 0LL;
   }
-  return 0LL;
+  return 3221225626LL;
 }

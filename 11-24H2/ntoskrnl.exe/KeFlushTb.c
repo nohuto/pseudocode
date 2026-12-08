@@ -244,7 +244,7 @@ LABEL_50:
     }
     else
     {
-      result = HvlpFastFlushAddressSpaceTb(v18, (__int64)v20, v19);
+      result = HvlpFastFlushAddressSpaceTb(v18, v20, v19);
     }
     goto LABEL_25;
   }

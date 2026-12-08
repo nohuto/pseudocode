@@ -34,9 +34,9 @@ unsigned __int16 *__fastcall xxxDrawMenuItemText(
   unsigned __int16 *result; // rax
   unsigned __int16 *SourceString; // rbx
   int v16; // r8d
-  __int64 v17; // rcx
+  __int64 *v17; // rcx
   __int64 v18; // r8
-  WCHAR *v19; // r12
+  __int16 *v19; // r12
   __int64 ThreadWin32Thread; // rax
   unsigned __int16 PrefixCount; // [rsp+40h] [rbp-288h]
   __int64 v22; // [rsp+50h] [rbp-278h]
@@ -70,12 +70,12 @@ unsigned __int16 *__fastcall xxxDrawMenuItemText(
     goto LABEL_15;
   }
   xxxClientExtTextOutW(a3, a4, a5, 0, 0LL, SourceString, v16);
-  v17 = (__int64)a1[2];
+  v17 = a1[2];
   if ( !v17 )
   {
-    v17 = **a1;
+    v17 = (__int64 *)**a1;
   }
-  if ( (unsigned int)MNGetpItemIndex(v17, a2) == -1 )
+  if ( (unsigned int)MNGetpItemIndex((__int64)v17, a2) == -1 )
   {
     goto LABEL_25;
   }
@@ -86,7 +86,7 @@ unsigned __int16 *__fastcall xxxDrawMenuItemText(
       goto LABEL_25;
     }
 LABEL_15:
-    v19 = (WCHAR *)a6;
+    v19 = a6;
 LABEL_16:
     if ( a8
       || (gdwPUDFlags & 0x20000) != 0
@@ -98,7 +98,7 @@ LABEL_16:
     {
       if ( (unsigned int)CALL_LPK(v22) )
       {
-        xxxPSMTextOut(a3, a4, a5, v19, a7, 0x200000);
+        xxxPSMTextOut(a3, a4, a5, (WCHAR *)v19, a7, 0x200000);
       }
       else
       {
@@ -108,7 +108,7 @@ LABEL_16:
     goto LABEL_25;
   }
   v18 = v13;
-  v19 = (WCHAR *)a6;
+  v19 = a6;
   if ( MNIspItemStringUnchanged((struct tagITEM *)a2, (unsigned __int16 *)a6, v18) )
   {
     goto LABEL_16;

@@ -13,9 +13,9 @@
 __int64 __fastcall MiCopyWorkingSetFields(_QWORD *a1, _QWORD *a2, __int64 a3)
 {
   _QWORD *SharedVm; // rdi
-  __int64 v7; // rdx
+  _MMSUPPORT_FULL *v7; // rdx
   _QWORD *v8; // rbx
-  __int64 v9; // rcx
+  _KPROCESS *v9; // rcx
   unsigned __int8 v10; // r15
   LONG *v11; // rax
   __int64 v12; // rdx
@@ -24,11 +24,11 @@ __int64 __fastcall MiCopyWorkingSetFields(_QWORD *a1, _QWORD *a2, __int64 a3)
   __int64 v15; // rax
   LONG *v16; // rax
 
-  SharedVm = MiGetSharedVm((__int64)a1);
+  SharedVm = MiGetSharedVm((_MMSUPPORT_FULL *)a1);
   v8 = MiGetSharedVm(v7);
   *(_DWORD *)SharedVm = 0;
   v10 = MiLockWorkingSetShared(v9);
-  v11 = (LONG *)MiGetSharedVm((__int64)a2);
+  v11 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a2);
   ExAcquireSpinLockExclusiveAtDpcLevel(v11 + 16);
   v12 = 8LL;
   a1[14] = a2[14];
@@ -49,7 +49,7 @@ __int64 __fastcall MiCopyWorkingSetFields(_QWORD *a1, _QWORD *a2, __int64 a3)
     --v12;
   }
   while ( v12 );
-  v16 = (LONG *)MiGetSharedVm((__int64)a2);
+  v16 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a2);
   ExReleaseSpinLockExclusiveFromDpcLevel(v16 + 16);
   return MiUnlockWorkingSetShared((__int64)a2, v10);
 }

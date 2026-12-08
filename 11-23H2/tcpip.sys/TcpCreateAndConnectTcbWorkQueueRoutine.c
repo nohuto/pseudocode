@@ -115,29 +115,29 @@ void __fastcall TcpCreateAndConnectTcbWorkQueueRoutine(_QWORD *a1)
   unsigned __int8 ProcessId; // al
   _KPROCESS *v89; // rcx
   char v90; // bl
-  char ProcessStartKey; // al
-  KIRQL v92; // cl
-  KIRQL v93; // bl
-  ADDRESS_FAMILY *v94; // r10
-  UCHAR v95; // al
-  unsigned __int8 v96; // r8
-  const void *v97; // r9
-  const void *v98; // r10
-  __int64 v99; // rax
-  __int16 v100; // cx
-  __int64 v101; // rax
-  __int16 v102; // cx
-  __int64 v103; // rax
-  __int64 v104; // rcx
-  __int16 v105; // dx
+  KIRQL v91; // cl
+  KIRQL v92; // bl
+  ADDRESS_FAMILY *v93; // r10
+  UCHAR v94; // al
+  unsigned __int8 v95; // r8
+  const void *v96; // r9
+  const void *v97; // r10
+  __int64 v98; // rax
+  __int16 v99; // cx
+  __int64 v100; // rax
+  __int16 v101; // cx
+  __int64 v102; // rax
+  __int64 v103; // rcx
+  __int16 v104; // dx
+  __int64 v105; // [rsp+30h] [rbp-D8h]
   __int64 v106; // [rsp+30h] [rbp-D8h]
-  __int64 v107; // [rsp+30h] [rbp-D8h]
+  __int64 v107; // [rsp+38h] [rbp-D0h]
   __int64 v108; // [rsp+38h] [rbp-D0h]
-  __int64 v109; // [rsp+38h] [rbp-D0h]
   void *Src; // [rsp+40h] [rbp-C8h]
   void *Srca; // [rsp+40h] [rbp-C8h]
+  char ProcessStartKey; // [rsp+60h] [rbp-A8h]
   KIRQL v112; // [rsp+68h] [rbp-A0h]
-  __int64 v113; // [rsp+70h] [rbp-98h]
+  _QWORD *v113; // [rsp+70h] [rbp-98h]
   _QWORD *v114; // [rsp+80h] [rbp-88h] BYREF
   volatile signed __int32 *v115; // [rsp+88h] [rbp-80h]
   int v116; // [rsp+90h] [rbp-78h]
@@ -158,7 +158,7 @@ void __fastcall TcpCreateAndConnectTcbWorkQueueRoutine(_QWORD *a1)
     v1 = a1;
     v2 = a1 - 88;
     v3 = a1;
-    v113 = (__int64)(a1 - 88);
+    v113 = a1 - 88;
     v118 = (_QWORD *)*a1;
     v4 = a1[20];
     *v1 = 0LL;
@@ -334,7 +334,7 @@ LABEL_21:
             (volatile signed __int32 *)(*v20 + 72LL * *(unsigned __int16 *)(v20[5] + 4LL) + 556),
             2u);
 LABEL_27:
-          v2 = (_QWORD *)v113;
+          v2 = v113;
 LABEL_28:
           v31 = v115;
           goto LABEL_29;
@@ -355,7 +355,7 @@ LABEL_28:
         }
         IppDereferenceCompartment((PVOID)v27);
       }
-      v2 = (_QWORD *)v113;
+      v2 = v113;
     }
     else if ( (int)v22((__int64)&v114) >= 0 )
     {
@@ -417,33 +417,33 @@ LABEL_39:
       {
         if ( (*(_DWORD *)(v40 + 28) & 8) != 0 )
         {
-          v101 = 20LL;
+          v100 = 20LL;
           if ( *(_WORD *)(v39 + 184) != 23 )
           {
-            v101 = 16LL;
+            v100 = 16LL;
           }
-          v102 = *(_WORD *)(v39 + 186);
-          *(_DWORD *)(v39 + 188) = *(_DWORD *)(v101 + v39 + 184);
+          v101 = *(_WORD *)(v39 + 186);
+          *(_DWORD *)(v39 + 188) = *(_DWORD *)(v100 + v39 + 184);
           *(_WORD *)(v39 + 184) = 2;
-          *(_WORD *)(v39 + 186) = v102;
+          *(_WORD *)(v39 + 186) = v101;
           *(_QWORD *)(v39 + 192) = 0LL;
         }
-        v103 = *(v3 - 2);
-        v104 = *(_QWORD *)(v103 + 72);
-        v45 = *(_QWORD *)(v104 + 96);
+        v102 = *(v3 - 2);
+        v103 = *(_QWORD *)(v102 + 72);
+        v45 = *(_QWORD *)(v103 + 96);
         if ( v45 )
         {
-          v52 = (sockaddr *)(v103 + 156);
-          port = *(_WORD *)(v104 + 114);
-          v54 = *(_WORD *)(v104 + 112);
+          v52 = (sockaddr *)(v102 + 156);
+          port = *(_WORD *)(v103 + 114);
+          v54 = *(_WORD *)(v103 + 112);
           goto LABEL_62;
         }
-        v105 = *(_WORD *)(v104 + 112);
-        if ( !v105 )
+        v104 = *(_WORD *)(v103 + 112);
+        if ( !v104 )
         {
-          v105 = *(_WORD *)(v103 + 184);
+          v104 = *(_WORD *)(v102 + 184);
         }
-        *(_WORD *)(v103 + 156) = v105;
+        *(_WORD *)(v102 + 156) = v104;
         v47 = *(v3 - 2);
         v48 = *(_WORD *)(*(_QWORD *)(v47 + 72) + 114LL);
 LABEL_47:
@@ -459,15 +459,15 @@ LABEL_47:
           {
             if ( (v42 & 8) != 0 )
             {
-              v99 = 20LL;
+              v98 = 20LL;
               if ( *(_WORD *)(v39 + 184) != 23 )
               {
-                v99 = 16LL;
+                v98 = 16LL;
               }
-              v100 = *(_WORD *)(v39 + 186);
-              *(_DWORD *)(v39 + 188) = *(_DWORD *)(v99 + v39 + 184);
+              v99 = *(_WORD *)(v39 + 186);
+              *(_DWORD *)(v39 + 188) = *(_DWORD *)(v98 + v39 + 184);
               *(_WORD *)(v39 + 184) = 2;
-              *(_WORD *)(v39 + 186) = v100;
+              *(_WORD *)(v39 + 186) = v99;
               *(_QWORD *)(v39 + 192) = 0LL;
             }
             v43 = *(v3 - 2);
@@ -516,7 +516,7 @@ LABEL_62:
                    0LL,
                    0LL,
                    (__int64)TcpCreateAndConnectTcbInspectConnectRequestComplete,
-                   v113,
+                   (__int64)v113,
                    6,
                    0LL,
                    (SOCKADDR *)(*(v3 - 2) + 156LL),
@@ -531,16 +531,16 @@ LABEL_62:
         {
           LODWORD(Srca) = Endpoint;
           v127 = (unsigned __int64)v113;
-          LODWORD(v109) = Endpoint >= 0;
-          LODWORD(v107) = 15;
+          LODWORD(v108) = Endpoint >= 0;
+          LODWORD(v106) = 15;
           McTemplateK0ppqqq_EtwWriteTransfer(
             MICROSOFT_TCPIP_PROVIDER_Context,
             &INET_INSPECT,
             (const GUID *)&v127,
             v113,
             v51,
-            v107,
-            v109,
+            v106,
+            v108,
             Srca);
         }
       }
@@ -548,11 +548,11 @@ LABEL_62:
       {
         goto LABEL_52;
       }
-      v93 = KfRaiseIrql(2u);
+      v92 = KfRaiseIrql(2u);
       SOCKADDR_SIZE(*(_WORD *)(*(v3 - 2) + 184LL));
-      v95 = SOCKADDR_SIZE(*v94);
-      TcpRecentFailureTrace(v95, v98, v96, v97, (_KPROCESS *)v3[19], Endpoint, 0, 0xAu);
-      v92 = v93;
+      v94 = SOCKADDR_SIZE(*v93);
+      TcpRecentFailureTrace(v94, v97, v95, v96, (_KPROCESS *)v3[19], Endpoint, 0, 0xAu);
+      v91 = v92;
       goto LABEL_112;
     }
     v35 = *(_QWORD *)(v34 + 72);
@@ -586,16 +586,16 @@ LABEL_34:
       {
         LODWORD(Src) = Endpoint;
         v125 = (unsigned __int64)v113;
-        LODWORD(v108) = Endpoint >= 0;
-        LODWORD(v106) = 16;
+        LODWORD(v107) = Endpoint >= 0;
+        LODWORD(v105) = 16;
         McTemplateK0ppqqq_EtwWriteTransfer(
           MICROSOFT_TCPIP_PROVIDER_Context,
           &INET_INSPECT,
           (const GUID *)&v125,
           v113,
           v3 + 26,
-          v106,
-          v108,
+          v105,
+          v107,
           Src);
       }
     }
@@ -656,16 +656,16 @@ LABEL_105:
           Endpoint,
           v90,
           0,
-          v113,
+          (char)v113,
           ProcessStartKey);
       }
     }
-    v92 = v112;
+    v91 = v112;
 LABEL_112:
-    KeLowerIrql(v92);
+    KeLowerIrql(v91);
 LABEL_53:
     TcpCreateAndConnectTcbInspectConnectRequestComplete(
-      v113,
+      (__int64)v113,
       Endpoint,
       *(_BYTE *)(*(v3 - 2) + 224LL),
       (__int128 *)(*(v3 - 2) + 156LL),

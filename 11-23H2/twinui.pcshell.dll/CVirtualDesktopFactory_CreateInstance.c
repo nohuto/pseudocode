@@ -19,7 +19,7 @@ __int64 __fastcall CVirtualDesktopFactory_CreateInstance(
 {
   int v5; // eax
   int v6; // ebx
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   CVirtualDesktopFactory *v8; // rcx
   unsigned __int64 v10; // r9
   __int64 v11; // rdx

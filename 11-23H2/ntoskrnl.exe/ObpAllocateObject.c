@@ -11,7 +11,14 @@
  *     SeAuditHeaderRequired
  */
 
-__int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4, int a5, _QWORD *a6, _BYTE *a7)
+__int64 __fastcall ObpAllocateObject(
+        _DWORD *a1,
+        char a2,
+        __int64 a3,
+        UNICODE_STRING *a4,
+        int a5,
+        _QWORD *a6,
+        _BYTE *a7)
 {
   int v8; // ebp
   char v11; // r8
@@ -35,7 +42,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
   __int64 v29; // rdx
   char v30; // r8
   unsigned __int32 v31; // edx
-  __int128 v33; // xmm0
+  UNICODE_STRING v33; // xmm0
   unsigned __int8 v34; // dl
   int v35; // [rsp+20h] [rbp-58h]
   int v36; // [rsp+24h] [rbp-54h]
@@ -74,7 +81,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
   {
     v17 = v11;
   }
-  if ( *a4 )
+  if ( a4->Length )
   {
     if ( (v16 & 2) != 0 )
     {
@@ -97,14 +104,14 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, _WORD *a4,
   if ( !a7 )
   {
     v37 = v21;
-LABEL_47:
+LABEL_46:
     v22 = 0;
     v39 = 0;
     goto LABEL_16;
   }
   if ( !*a7 && !a7[1] )
   {
-    goto LABEL_47;
+    goto LABEL_46;
   }
   v22 = 48;
   v37 = v21 | 0x40;
@@ -178,10 +185,10 @@ LABEL_16:
   }
   if ( v14 )
   {
-    v33 = *(_OWORD *)a4;
+    v33 = *a4;
     *(_QWORD *)PoolWithTag = 0LL;
     *((_DWORD *)PoolWithTag + 6) = 0;
-    *(_OWORD *)(PoolWithTag + 8) = v33;
+    *(UNICODE_STRING *)(PoolWithTag + 8) = v33;
     PoolWithTag += 32;
   }
   if ( v20 )

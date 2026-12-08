@@ -9,18 +9,18 @@
  *     <none>
  */
 
-void __fastcall SmpLockKnownSubSysList(char a1, int a2, __int64 a3)
+void __fastcall SmpLockKnownSubSysList(char a1, int a2, _UNICODE_STRING *a3)
 {
-  __int64 v3; // r9
+  WCHAR *v3; // r9
   _RTL_SRWLOCK *v4; // rcx
 
-  v3 = SmpKnownSubSysTable + 24LL * (a1 & 0x1F);
+  v3 = (WCHAR *)(SmpKnownSubSysTable + 24LL * (a1 & 0x1F));
   if ( a3 )
   {
-    *(_QWORD *)(a3 + 8) = v3;
-    *(_DWORD *)a3 = a2;
+    a3->Buffer = v3;
+    *(_DWORD *)&a3->Length = a2;
   }
-  v4 = (_RTL_SRWLOCK *)(v3 + 16);
+  v4 = (_RTL_SRWLOCK *)(v3 + 8);
   if ( a2 == 1 )
   {
     RtlAcquireSRWLockShared(v4);

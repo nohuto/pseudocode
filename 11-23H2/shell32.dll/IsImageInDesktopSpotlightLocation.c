@@ -32,7 +32,7 @@ bool __fastcall IsImageInDesktopSpotlightLocation(unsigned __int16 *a1)
   __int64 v3; // rcx
   __int64 v4; // rax
   char *v5; // r9
-  unsigned __int16 *v6; // rcx
+  char *v6; // rcx
   unsigned __int16 *v7; // rdx
   winrt::hstring *v8; // rax
   unsigned __int16 *v9; // rax
@@ -40,7 +40,7 @@ bool __fastcall IsImageInDesktopSpotlightLocation(unsigned __int16 *a1)
   unsigned __int16 *v11; // rcx
   unsigned __int16 *v12; // rdx
   char *v13; // r9
-  unsigned __int16 *v14; // rcx
+  char *v14; // rcx
   unsigned __int16 *v15; // rdx
   __int64 v16; // rdx
   int v17; // eax
@@ -136,10 +136,10 @@ bool __fastcall IsImageInDesktopSpotlightLocation(unsigned __int16 *a1)
     {
       v5 = *(char **)v61;
     }
-    v6 = (unsigned __int16 *)v61;
+    v6 = v61;
     if ( v63 >= 8 )
     {
-      v6 = *(unsigned __int16 **)v61;
+      v6 = *(char **)v61;
     }
     v7 = (unsigned __int16 *)v61;
     if ( v63 >= 8 )
@@ -149,7 +149,7 @@ bool __fastcall IsImageInDesktopSpotlightLocation(unsigned __int16 *a1)
     std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
       &v48,
       v7,
-      &v6[v62],
+      (unsigned __int16 *)&v6[2 * v62],
       v5,
       _o_towlower);
     v8 = (winrt::hstring *)winrt::impl::consume_WindowsUdk_ApplicationModel_AppExtensions_IAppExtension2<winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtension>::PackageFamilyName(
@@ -188,10 +188,10 @@ bool __fastcall IsImageInDesktopSpotlightLocation(unsigned __int16 *a1)
       {
         v13 = *(char **)v64;
       }
-      v14 = (unsigned __int16 *)v64;
+      v14 = v64;
       if ( v66 >= 8 )
       {
-        v14 = *(unsigned __int16 **)v64;
+        v14 = *(char **)v64;
       }
       v15 = (unsigned __int16 *)v64;
       if ( v66 >= 8 )
@@ -201,7 +201,7 @@ bool __fastcall IsImageInDesktopSpotlightLocation(unsigned __int16 *a1)
       std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
         &v46,
         v15,
-        &v14[v65],
+        (unsigned __int16 *)&v14[2 * v65],
         v13,
         _o_towlower);
       LOBYTE(v17) = std::wstring::compare(v61, v16, v65, v64);

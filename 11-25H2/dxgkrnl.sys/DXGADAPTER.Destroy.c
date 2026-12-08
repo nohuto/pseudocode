@@ -41,15 +41,15 @@ void __fastcall DXGADAPTER::Destroy(DXGADAPTER *this, struct _LUID *a2)
   DXGGLOBAL *Global; // rax
   ADAPTER_DISPLAY **v6; // rcx
   ADAPTER_RENDER *v7; // rcx
-  void (__fastcall *v8)(_QWORD); // rax
-  void (__fastcall *v9)(_QWORD); // rax
+  void (__fastcall *v8)(_QWORD, struct _LUID *); // rax
+  void (__fastcall *v9)(_QWORD, struct _LUID *); // rax
   const WNF_TYPE_ID *v10; // r9
   NTSTATUS updated; // eax
   __int64 v12; // rbx
   int v13; // edx
   struct _LUID *v14; // rdx
   DXGSESSIONDATA *SessionDataForSpecifiedSession; // rax
-  __int64 v16; // rcx
+  _DEVICE_OBJECT *v16; // rcx
   unsigned int v17; // r9d
   __int64 v18; // rcx
   DXGGLOBAL *v19; // rax
@@ -85,16 +85,16 @@ void __fastcall DXGADAPTER::Destroy(DXGADAPTER *this, struct _LUID *a2)
   {
     ADAPTER_RENDER::Destroy(v7);
   }
-  v8 = (void (__fastcall *)(_QWORD))*((_QWORD *)v4 + 271);
+  v8 = (void (__fastcall *)(_QWORD, struct _LUID *))*((_QWORD *)v4 + 271);
   if ( v8 )
   {
-    v8(*((_QWORD *)v4 + 269));
+    v8(*((_QWORD *)v4 + 269), a2);
     memset((char *)v4 + 2144, 0, 0xB8uLL);
   }
-  v9 = (void (__fastcall *)(_QWORD))*((_QWORD *)v4 + 295);
+  v9 = (void (__fastcall *)(_QWORD, struct _LUID *))*((_QWORD *)v4 + 295);
   if ( v9 )
   {
-    v9(*((_QWORD *)v4 + 293));
+    v9(*((_QWORD *)v4 + 293), a2);
     memset((char *)v4 + 2336, 0, 0x70uLL);
   }
   if ( *((_BYTE *)v4 + 4856) )
@@ -164,7 +164,7 @@ void __fastcall DXGADAPTER::Destroy(DXGADAPTER *this, struct _LUID *a2)
       *((_DWORD *)v4 + 61) = -1;
     }
   }
-  v16 = *((_QWORD *)v4 + 27);
+  v16 = (_DEVICE_OBJECT *)*((_QWORD *)v4 + 27);
   if ( v16 )
   {
     DpiReportAdapter(v16, (__int64)v4);

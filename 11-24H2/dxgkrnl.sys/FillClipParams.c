@@ -15,7 +15,7 @@ void __fastcall FillClipParams(
 {
   struct _DXGKARG_SETPOINTERPOSITION *v5; // r10
   __m128i v8; // xmm2
-  signed int v9; // ebp
+  __int32 v9; // ebp
   int v10; // esi
   int v11; // r12d
   int v12; // r8d

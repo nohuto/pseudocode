@@ -34,7 +34,7 @@ void __fastcall xxxCloseApplication(struct tagTHREADINFO *a1)
           Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, v7),
           v3) )
     {
-      PostMessage(v3, 274LL, 61536LL);
+      PostMessage(v3, 0x112u, 61536LL, 0LL);
     }
   }
 }

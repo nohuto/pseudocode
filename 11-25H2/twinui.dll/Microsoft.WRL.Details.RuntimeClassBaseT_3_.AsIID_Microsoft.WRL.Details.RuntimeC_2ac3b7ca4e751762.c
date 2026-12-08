@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
   int CanCastTo; // ebx
   const struct _GUID *v12; // rcx
   __int64 v13; // r10
-  _DWORD *v14; // r9
+  struct _GUID *v14; // r9
 
   *a3 = 0LL;
   if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)

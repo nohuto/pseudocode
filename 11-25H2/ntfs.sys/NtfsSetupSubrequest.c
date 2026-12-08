@@ -37,25 +37,25 @@ PIRP NtfsSetupSubrequest(__int64 a1, _IRP *a2, __int64 a3, ...)
   LARGE_INTEGER v28; // rax
   _IO_STACK_LOCATION *CurrentStackLocation; // [rsp+80h] [rbp+8h]
   __int64 v30; // [rsp+98h] [rbp+20h] BYREF
-  va_list va; // [rsp+98h] [rbp+20h]
-  LARGE_INTEGER v32; // [rsp+A0h] [rbp+28h]
-  __int64 v33; // [rsp+A8h] [rbp+30h]
+  LARGE_INTEGER v31; // [rsp+A0h] [rbp+28h]
+  __int64 v32; // [rsp+A8h] [rbp+30h]
   __int64 Length; // [rsp+B0h] [rbp+38h]
-  __int64 v35; // [rsp+B8h] [rbp+40h]
-  __int64 v36; // [rsp+C0h] [rbp+48h]
+  __int64 v34; // [rsp+B8h] [rbp+40h]
+  __int64 v35; // [rsp+C0h] [rbp+48h]
   va_list va1; // [rsp+C8h] [rbp+50h] BYREF
+  va_list va; // [rsp+98h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v30 = va_arg(va1, _QWORD);
-  v32.QuadPart = va_arg(va1, _QWORD);
-  v33 = va_arg(va1, _QWORD);
+  v31.QuadPart = va_arg(va1, _QWORD);
+  v32 = va_arg(va1, _QWORD);
   Length = va_arg(va1, _QWORD);
+  v34 = va_arg(va1, _QWORD);
   v35 = va_arg(va1, _QWORD);
-  v36 = va_arg(va1, _QWORD);
   v4 = *(_BYTE *)(a1 + 12) & 1;
-  v6 = v35;
-  v8 = (unsigned int)v33;
+  v6 = v34;
+  v8 = (unsigned int)v32;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( a2->AssociatedIrp.IrpCount
     || (**(_DWORD **)(a1 + 200) & 0x4000) == 0
@@ -127,7 +127,7 @@ LABEL_18:
     v18 = *(_QWORD *)(a3 + 504);
     if ( v18 )
     {
-      if ( (v36 & 6) == 0
+      if ( (v35 & 6) == 0
         && ((v16 & 0x6000000) == 0
          || (v16 & 0x2000000) != 0 && *(_QWORD *)(a3 + 632) > v30
          || (v16 & 0x4000000) != 0 && *(_QWORD *)(a3 + 632) <= v30) )
@@ -180,11 +180,11 @@ LABEL_38:
   v17[-1].Parameters.Read.Length = v15;
   if ( (**(_DWORD **)(a1 + 200) & 0x1000) != 0 )
   {
-    v28.QuadPart = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 96) + 11784LL) + 40LL) + v32.QuadPart;
+    v28.QuadPart = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 96) + 11784LL) + 40LL) + v31.QuadPart;
   }
   else
   {
-    v28 = v32;
+    v28 = v31;
   }
   v17[-1].Parameters.Read.ByteOffset = v28;
   v17[-1].Parameters.Read.Flags = v14->Parameters.Read.Flags;

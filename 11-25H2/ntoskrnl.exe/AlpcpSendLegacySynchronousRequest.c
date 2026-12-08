@@ -30,8 +30,8 @@
 
 __int64 __fastcall AlpcpSendLegacySynchronousRequest(__int64 a1, __int64 *a2, unsigned __int64 a3, char a4)
 {
-  __int64 v5; // r10
-  __int64 v7; // rdx
+  __int64 *v5; // r10
+  unsigned __int64 v7; // rdx
   int v8; // ecx
   _DWORD *v9; // r14
   int v10; // edi
@@ -44,7 +44,7 @@ __int64 __fastcall AlpcpSendLegacySynchronousRequest(__int64 a1, __int64 *a2, un
   signed __int64 *v17; // r15
   __int64 *v18; // rdi
   __int64 v19; // r14
-  _QWORD *v20; // rax
+  __int64 v20; // rax
   signed __int64 *v21; // rdi
   __int64 *v22; // rcx
   __int64 *v23; // rdi
@@ -52,7 +52,7 @@ __int64 __fastcall AlpcpSendLegacySynchronousRequest(__int64 a1, __int64 *a2, un
   struct _KTHREAD *v25; // rax
   ULONG_PTR v26; // rdi
   _QWORD *v27; // rax
-  _QWORD *v28; // rcx
+  __int64 v28; // rcx
   __int64 *v29; // rax
   __int64 *v30; // rdi
   _QWORD *v31; // rax
@@ -64,14 +64,14 @@ __int64 __fastcall AlpcpSendLegacySynchronousRequest(__int64 a1, __int64 *a2, un
   int v37; // r14d
   unsigned __int64 v38; // rax
   size_t v39; // rdx
-  __int64 v40; // rbx
+  __int64 *v40; // rbx
   ULONG_PTR v41; // rcx
   char v42; // [rsp+20h] [rbp-D8h]
   int v43; // [rsp+24h] [rbp-D4h]
   ULONG_PTR BugCheckParameter2; // [rsp+28h] [rbp-D0h] BYREF
-  _QWORD *v45; // [rsp+30h] [rbp-C8h]
+  __int64 v45; // [rsp+30h] [rbp-C8h]
   __int64 *v46; // [rsp+40h] [rbp-B8h]
-  __int64 v47; // [rsp+58h] [rbp-A0h]
+  __int64 *v47; // [rsp+58h] [rbp-A0h]
   _QWORD *v48; // [rsp+60h] [rbp-98h]
   __int128 Destination; // [rsp+68h] [rbp-90h] BYREF
   __int128 v50; // [rsp+78h] [rbp-80h]
@@ -82,9 +82,9 @@ __int64 __fastcall AlpcpSendLegacySynchronousRequest(__int64 a1, __int64 *a2, un
   __int64 v55; // [rsp+B0h] [rbp-48h]
 
   v42 = a4;
-  v5 = (__int64)a2;
-  v47 = (__int64)a2;
-  v45 = (_QWORD *)a1;
+  v5 = a2;
+  v47 = a2;
+  v45 = a1;
   v46 = a2;
   Destination = 0LL;
   v50 = 0LL;
@@ -111,12 +111,12 @@ __int64 __fastcall AlpcpSendLegacySynchronousRequest(__int64 a1, __int64 *a2, un
   }
   if ( DWORD2(v50) )
   {
-    return AlpcpSendMessage(v5, (__m256i *)a3, 0LL, a4);
+    return AlpcpSendMessage((__int64)v5, (__m256i *)a3, 0LL, a4);
   }
   v8 = *(_DWORD *)(a1 + 416);
   if ( (v8 & 0x2000) == 0 || (v8 & 6) != 4 || (v8 & 0x38) != 0 || WORD3(Destination) )
   {
-    return AlpcpSendMessage(v5, (__m256i *)a3, 0LL, a4);
+    return AlpcpSendMessage((__int64)v5, (__m256i *)a3, 0LL, a4);
   }
   if ( (unsigned __int64)WORD1(Destination) > *(_QWORD *)(a1 + 272) )
   {
@@ -204,12 +204,12 @@ LABEL_21:
       *((_BYTE *)v18 + 10) = 1;
     }
     v19 = *(_QWORD *)(a1 + 424);
-    v20 = *(_QWORD **)(a1 + 432);
+    v20 = *(_QWORD *)(a1 + 432);
     v45 = v20;
     if ( v19 && v20 )
     {
-      v21 = v20 + 44;
-      v22 = KeAbPreAcquire((__int64)(v20 + 44), 0LL);
+      v21 = (signed __int64 *)(v20 + 352);
+      v22 = KeAbPreAcquire(v20 + 352, 0LL);
       v46 = v22;
       if ( _InterlockedCompareExchange64(v21, 17LL, 0LL) )
       {
@@ -220,7 +220,7 @@ LABEL_21:
       {
         *((_BYTE *)v22 + 10) = 1;
       }
-      if ( (v45[52] & 0x20) != 0 )
+      if ( (*(_DWORD *)(v45 + 416) & 0x20) != 0 )
       {
         v43 = -1073741769;
         if ( _InterlockedCompareExchange64(v21, 0LL, 17LL) != 17 )
@@ -231,7 +231,7 @@ LABEL_21:
       }
       else
       {
-        *(_QWORD *)(BugCheckParameter2 + 120) = v45[7];
+        *(_QWORD *)(BugCheckParameter2 + 120) = *(_QWORD *)(v45 + 56);
         if ( _InterlockedCompareExchange64(v21, 0LL, 17LL) != 17 )
         {
           ExfReleasePushLockShared(v21);
@@ -263,7 +263,7 @@ LABEL_21:
           v27 = v48;
           *(_QWORD *)(v26 + 184) = v48;
           *(_QWORD *)(v26 + 192) = *v27;
-          *(_QWORD *)(v47 + 8) = v26;
+          v47[1] = v26;
           if ( AlpcpLogEnabled )
           {
             AlpcpLogSendMessage(v26);
@@ -290,12 +290,12 @@ LABEL_21:
             v48 = v31;
             if ( v31 != (_QWORD *)(v19 + 232) )
             {
-              v45 = v31 - 185;
+              v45 = (__int64)(v31 - 185);
               v32 = BugCheckParameter2;
               AlpcpInsertMessagePendingQueue(v19, BugCheckParameter2);
               ++*(_WORD *)v46;
               *(_DWORD *)(v32 + 40) |= 0x2000u;
-              v45[184] = v32;
+              *(_QWORD *)(v45 + 1472) = v32;
               v33 = v48;
               v34 = *v48;
               v35 = (_QWORD *)v48[1];
@@ -317,12 +317,12 @@ LABEL_21:
             v28 = v45;
           }
           v40 = v47;
-          *(_QWORD *)(v47 + 32) = 0LL;
-          *(_QWORD *)(v40 + 24) = 0LL;
-          *(_QWORD *)(v40 + 40) = 0LL;
+          v47[4] = 0LL;
+          v40[3] = 0LL;
+          v40[5] = 0LL;
           if ( v28 )
           {
-            *(_QWORD *)(v40 + 24) = v28;
+            v40[3] = v28;
           }
           else
           {
@@ -330,15 +330,15 @@ LABEL_21:
             if ( (*(_DWORD *)(v19 + 416) & 0x200) != 0 )
             {
               PsReferenceSiloContext((PVOID)v19);
-              *(_QWORD *)(v40 + 32) = v19;
-              *(_BYTE *)(v40 + 58) = 0;
+              v40[4] = v19;
+              *((_BYTE *)v40 + 58) = 0;
             }
           }
           AlpcpUnlockMessage(v26);
         }
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v19 + 352), 0LL, 17LL) != 17 )
         {
-          ExfReleasePushLockShared(v19 + 352);
+          ExfReleasePushLockShared((signed __int64 *)(v19 + 352));
         }
         v41 = v19 + 352;
       }

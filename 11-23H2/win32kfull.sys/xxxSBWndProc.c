@@ -61,7 +61,7 @@ unsigned __int64 __fastcall xxxSBWndProc(struct tagWND *a1, unsigned int a2, _DW
   char v23; // cl
   int nMax; // ebx
   int nMin; // r10d
-  int fMask; // r8d
+  UINT fMask; // r8d
   UINT cbSize; // ecx
   int v28; // eax
   int v29; // ecx
@@ -116,7 +116,7 @@ unsigned __int64 __fastcall xxxSBWndProc(struct tagWND *a1, unsigned int a2, _DW
   int v78; // [rsp+54h] [rbp-ACh] BYREF
   int v79; // [rsp+58h] [rbp-A8h]
   UINT v80; // [rsp+5Ch] [rbp-A4h]
-  __int64 v81; // [rsp+60h] [rbp-A0h] BYREF
+  struct tagPOINT v81; // [rsp+60h] [rbp-A0h] BYREF
   unsigned __int64 v82; // [rsp+68h] [rbp-98h] BYREF
   UINT v83; // [rsp+70h] [rbp-90h]
   int v84; // [rsp+74h] [rbp-8Ch]
@@ -531,8 +531,8 @@ LABEL_124:
           }
           v58 = 61440LL;
         }
-        LODWORD(v81) = (__int16)a4;
-        HIDWORD(v81) = SWORD1(a4);
+        v81.x = (__int16)a4;
+        v81.y = SWORD1(a4);
         ClientToScreen((__int64)a1, &v81);
         v59 = *((_QWORD *)a1 + 13);
         v60 = *(_QWORD *)(v59 + 40);
@@ -545,7 +545,7 @@ LABEL_124:
           v63,
           0x112u,
           v58 | ((((v61 & 0x40) == 0) ^ (unsigned __int64)((v62 & 0x40) != 0)) + 7),
-          (__int128 *)((unsigned __int16)v81 | (WORD2(v81) << 16)),
+          (__int128 *)(LOWORD(v81.x) | (LOWORD(v81.y) << 16)),
           0,
           0,
           0LL,

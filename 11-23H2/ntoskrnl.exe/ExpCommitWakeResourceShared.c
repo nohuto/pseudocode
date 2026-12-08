@@ -22,7 +22,7 @@ __int64 __fastcall ExpCommitWakeResourceShared(__int64 a1, volatile signed __int
   __int64 result; // rax
   char v8; // r14
   volatile signed __int32 *v9; // rbx
-  int v10; // esi
+  _PROCESSOR_NUMBER v10; // esi
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r15
   volatile signed __int32 *v13; // r12
@@ -45,7 +45,7 @@ __int64 __fastcall ExpCommitWakeResourceShared(__int64 a1, volatile signed __int
   char IsThreadRunning; // al
   __int64 v31; // r9
   __int64 v32; // r10
-  _QWORD *v33; // r10
+  LIST_ENTRY *p_WaitListHead; // r10
   __int64 v34; // rcx
   char v35; // al
   int v36; // r9d
@@ -53,8 +53,8 @@ __int64 __fastcall ExpCommitWakeResourceShared(__int64 a1, volatile signed __int
   struct _KPRCB *v38; // [rsp+38h] [rbp-60h]
   _KTHREAD *CurrentThread; // [rsp+40h] [rbp-58h]
   volatile signed __int32 *v40; // [rsp+48h] [rbp-50h]
-  char v41; // [rsp+50h] [rbp-48h]
-  __int64 v42; // [rsp+A0h] [rbp+8h]
+  unsigned __int8 v41; // [rsp+50h] [rbp-48h]
+  _KQUEUE *v42; // [rsp+A0h] [rbp+8h]
   volatile signed __int32 *v43; // [rsp+A8h] [rbp+10h]
   char i; // [rsp+C0h] [rbp+28h]
 
@@ -65,7 +65,7 @@ __int64 __fastcall ExpCommitWakeResourceShared(__int64 a1, volatile signed __int
     v8 |= 4u;
   }
   v9 = *a2;
-  v10 = 1;
+  v10 = (_PROCESSOR_NUMBER)1;
   if ( *a2 )
   {
     CurrentIrql = KeGetCurrentIrql();
@@ -134,7 +134,7 @@ LABEL_9:
               break;
             case 2:
               *(_BYTE *)(v18 + 17) = 5;
-              v42 = *(_QWORD *)(v18 + 24);
+              v42 = *(_KQUEUE **)(v18 + 24);
               *(_QWORD *)v18 = 0LL;
               v27 = KeGetCurrentIrql();
               __writecr8(2uLL);
@@ -153,26 +153,26 @@ LABEL_9:
               }
               v38 = KeGetCurrentPrcb();
               CurrentThread = v38->CurrentThread;
-              if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+              if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
               {
-                IsThreadRunning = KeIsThreadRunning((__int64)v38->CurrentThread);
+                IsThreadRunning = KeIsThreadRunning(v38->CurrentThread);
                 EtwTraceEnqueueWork(v31, v32, IsThreadRunning);
               }
-              KiAcquireKobjectLockSafe((volatile signed __int32 *)v42);
-              v33 = (_QWORD *)(v42 + 8);
-              v34 = v42;
-              if ( (_QWORD *)*v33 != v33
-                && *(_DWORD *)(v42 + 40) < *(_DWORD *)(v42 + 44)
-                && (CurrentThread->Queue != (_DISPATCHER_HEADER *volatile)v42 || CurrentThread->WaitReason != 15) )
+              KiAcquireKobjectLockSafe(&v42->Header.Lock);
+              p_WaitListHead = &v42->Header.WaitListHead;
+              v34 = (__int64)v42;
+              if ( p_WaitListHead->Flink != p_WaitListHead
+                && v42->CurrentCount < v42->MaximumCount
+                && ((_KQUEUE *)CurrentThread->Queue != v42 || CurrentThread->WaitReason != 15) )
               {
-                v35 = KiWakeQueueWaiter((__int64)v38, v42, (__int64)v43);
-                v34 = v42;
+                v35 = KiWakeQueueWaiter(v38, v42, (__int64)v43);
+                v34 = (__int64)v42;
                 if ( v35 )
                 {
                   *(_QWORD *)v43 = 0LL;
                   goto LABEL_51;
                 }
-                v33 = (_QWORD *)(v42 + 8);
+                p_WaitListHead = &v42->Header.WaitListHead;
               }
               v36 = *(_DWORD *)(v34 + 4);
               *(_DWORD *)(v34 + 4) = v36 + 1;
@@ -185,10 +185,10 @@ LABEL_9:
               *((_QWORD *)v43 + 1) = v37;
               *v37 = v43;
               *(_QWORD *)(v34 + 32) = v43;
-              if ( !v36 && (_QWORD *)*v33 != v33 )
+              if ( !v36 && p_WaitListHead->Flink != p_WaitListHead )
               {
                 KiWakeOtherQueueWaiters((__int64)v38, v34);
-                v34 = v42;
+                v34 = (__int64)v42;
               }
 LABEL_51:
               _InterlockedAnd((volatile signed __int32 *)v34, 0xFFFFFF7F);
@@ -219,10 +219,10 @@ LABEL_19:
       }
       v15 = v8 & 4;
     }
-    v25 = KiRemoveBoostThread((__int64)CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
+    v25 = KiRemoveBoostThread((__int64)CurrentPrcb, CurrentPrcb->CurrentThread);
     if ( a4 )
     {
-      v10 = 2;
+      v10 = (_PROCESSOR_NUMBER)2;
       if ( v25 > (char)a4 )
       {
         a4 = v25;
@@ -232,7 +232,7 @@ LABEL_19:
     {
       a4 = 1;
     }
-    KiExitDispatcher((_DWORD)CurrentPrcb, 0, v10, a4, v41);
+    KiExitDispatcher(CurrentPrcb, 0, v10, a4, v41);
     result = 0LL;
     *a2 = 0LL;
   }

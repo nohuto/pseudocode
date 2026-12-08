@@ -13,7 +13,7 @@ void __fastcall CSwitchThumbnailDeviceManager::AddThumbnailToUnregister(
 {
   _QWORD *v3; // rbx
   __int64 v5; // rdx
-  _QWORD *v6; // rdx
+  void **v6; // rdx
 
   v3 = (_QWORD *)((char *)this + 104);
   v5 = *((_QWORD *)this + 14);
@@ -27,7 +27,7 @@ void __fastcall CSwitchThumbnailDeviceManager::AddThumbnailToUnregister(
   }
   else
   {
-    v6 = (_QWORD *)(*v3 + 8 * v3[1]++);
+    v6 = (void **)(*v3 + 8 * v3[1]++);
     if ( v6 )
     {
       *v6 = a2;

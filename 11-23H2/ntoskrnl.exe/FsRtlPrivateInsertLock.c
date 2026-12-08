@@ -10,11 +10,11 @@
  *     FsRtlPrivateInsertSharedLock
  */
 
-char __fastcall FsRtlPrivateInsertLock(_QWORD *a1, __int64 a2, _OWORD *a3)
+char __fastcall FsRtlPrivateInsertLock(_QWORD *a1, PFILE_OBJECT a2, _OWORD *a3)
 {
   char *v6; // rax
   void *v7; // rbp
-  char *v8; // rdi
+  void *v8; // rdi
   char *v10; // rax
 
   if ( *((_BYTE *)a3 + 16) )
@@ -47,7 +47,7 @@ char __fastcall FsRtlPrivateInsertLock(_QWORD *a1, __int64 a2, _OWORD *a3)
     return 0;
   }
 LABEL_4:
-  *(_QWORD *)(a2 + 120) = v8;
+  a2->LastLock = v8;
   if ( *(_QWORD *)a3 < *a1 )
   {
     *a1 = *(_QWORD *)a3;

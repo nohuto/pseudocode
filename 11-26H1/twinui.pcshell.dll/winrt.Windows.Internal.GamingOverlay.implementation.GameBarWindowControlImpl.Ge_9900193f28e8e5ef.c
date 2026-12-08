@@ -19,7 +19,7 @@ char __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBar
   int v3; // eax
   LONG WindowLongW; // ebx
   DWORD LastError; // eax
-  bool v6; // bl
+  char v6; // bl
   int v8; // [rsp+20h] [rbp-48h]
   int v9; // [rsp+28h] [rbp-40h] BYREF
   __int128 v10; // [rsp+30h] [rbp-38h]

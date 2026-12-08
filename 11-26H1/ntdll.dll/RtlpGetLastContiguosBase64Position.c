@@ -16,7 +16,7 @@ __int64 __fastcall RtlpGetLastContiguosBase64Position(_BYTE *a1)
   __int64 v6; // rdx
   int v7; // eax
 
-  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength(a1);
+  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength((PCORRELATION_VECTOR)a1);
   while ( v2 < CorrelationVectorBufferLength )
   {
     LOBYTE(v1) = *(_BYTE *)(v4 + v2 + 1);

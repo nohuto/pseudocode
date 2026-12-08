@@ -31,7 +31,11 @@ __int64 __fastcall SmartCookie::Register<IImmersiveMonitorNotificationService,lo
   }
   else
   {
-    v8 =  IImmersiveApplicationNotificationService::`vcall'{24,{flat}}(a2, (a5 + 104) & -(__int64)(a5 != 0));
+    v8 =  IImmersiveApplicationNotificationService::`vcall'{24,{flat}}(
+           a2,
+           (a5 + 104) & -(__int64)(a5 != 0),
+           a1 + 120,
+           a4);
     v9 = v8;
     if ( v8 >= 0 )
     {

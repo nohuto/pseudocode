@@ -140,7 +140,7 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::EvictPageDirectory(
         v51 = *(VIDMM_PAGE_DIRECTORY **)(v20 + *((_QWORD *)this + 6));
         if ( v51 )
         {
-          VIDMM_PAGE_DIRECTORY::EvictPageDirectory(v51, (struct CVirtualAddressAllocator *)v9, v18, v8, a5);
+          VIDMM_PAGE_DIRECTORY::EvictPageDirectory(v51, v9, v18, v8, a5);
 LABEL_29:
           v19 = v73;
         }

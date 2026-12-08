@@ -25,7 +25,7 @@ FastRegion::CRegion **__fastcall CPrimitiveGroupDrawListGenerator::GetContentReg
   struct tagRECT v9; // [rsp+30h] [rbp-48h] BYREF
   int v10[4]; // [rsp+40h] [rbp-38h] BYREF
   char v11[8]; // [rsp+50h] [rbp-28h] BYREF
-  __int64 v12; // [rsp+58h] [rbp-20h]
+  const struct D2D_RECT_F *v12; // [rsp+58h] [rbp-20h]
 
   v1 = (FastRegion::CRegion ***)((char *)this + 96);
   if ( !*((_QWORD *)this + 12) )

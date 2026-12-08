@@ -144,7 +144,7 @@ void __fastcall NtfsScanEntireBitmap(__int64 **a1, __int64 a2, int a3, int a4)
   signed __int64 v101; // rcx
   signed __int64 v102; // rax
   PVOID v103; // rcx
-  __int64 *v104; // rax
+  unsigned __int64 v104; // rax
   signed __int64 v105; // rdx
   signed __int64 v106; // rcx
   signed __int64 v107; // rax
@@ -1061,10 +1061,10 @@ LABEL_238:
   {
     ExFreePoolWithTag(v7, 0);
   }
-  v104 = v5[2];
-  if ( ((unsigned __int16)v104 & 0x800) != 0 )
+  v104 = (unsigned __int64)v5[2];
+  if ( (v104 & 0x800) != 0 )
   {
-    v5[2] = (__int64 *)((unsigned __int64)v104 & 0xFFFFFFFFFFFFF7FFuLL);
+    v5[2] = (__int64 *)(v104 & 0xFFFFFFFFFFFFF7FFuLL);
   }
   if ( v8 )
   {

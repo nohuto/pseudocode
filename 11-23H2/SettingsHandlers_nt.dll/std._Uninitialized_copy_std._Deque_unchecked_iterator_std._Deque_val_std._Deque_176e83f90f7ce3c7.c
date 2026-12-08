@@ -11,20 +11,22 @@
 _QWORD *__fastcall std::_Uninitialized_copy<std::_Deque_unchecked_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>>(
         __int64 *a1,
         __int128 *a2,
-        _QWORD *a3)
+        _QWORD *a3,
+        __int64 a4,
+        __int64 a5)
 {
-  __int64 v4; // rdi
-  __int64 v5; // rsi
-  __int128 v7; // [rsp+30h] [rbp-38h]
+  __int64 v6; // rdi
+  __int64 v7; // rsi
+  __int128 v9; // [rsp+30h] [rbp-38h]
 
-  v7 = *a2;
-  v4 = a1[1];
-  v5 = *a1;
-  while ( v4 != *((_QWORD *)&v7 + 1) )
+  v9 = *a2;
+  v6 = a1[1];
+  v7 = *a1;
+  while ( v6 != *((_QWORD *)&v9 + 1) )
   {
-    std::wstring::wstring(a3, *(_QWORD *)(*(_QWORD *)(v5 + 8) + 8 * (v4 & (*(_QWORD *)(v5 + 16) - 1LL))));
+    std::wstring::wstring(a3, *(_QWORD *)(*(_QWORD *)(v7 + 8) + 8 * (v6 & (*(_QWORD *)(v7 + 16) - 1LL))));
     a3 += 4;
-    ++v4;
+    ++v6;
   }
   std::_Destroy_range<std::allocator<std::wstring>>((__int64)a3, (__int64)a3);
   return a3;

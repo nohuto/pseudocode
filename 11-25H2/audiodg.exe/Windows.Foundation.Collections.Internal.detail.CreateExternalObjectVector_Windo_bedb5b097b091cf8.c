@@ -17,13 +17,13 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExt
 {
   HRESULT v3; // eax
   int ActivationFactory; // ebx
-  __int64 v5; // rcx
-  __int64 v7; // rbx
-  __int64 v8; // rcx
-  __int64 v9; // rcx
-  __int64 v10; // rax
-  __int64 v11; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v12; // [rsp+28h] [rbp-D8h] BYREF
+  IUnknownVtbl *lpVtbl; // rcx
+  IUnknownVtbl *v7; // rbx
+  IUnknownVtbl *v8; // rcx
+  IUnknownVtbl *v9; // rcx
+  IUnknownVtbl *v10; // rax
+  struct IUnknown v11; // [rsp+20h] [rbp-E0h] BYREF
+  struct IUnknown v12; // [rsp+28h] [rbp-D8h] BYREF
   const WCHAR *v13[2]; // [rsp+30h] [rbp-D0h] BYREF
   _QWORD v14[3]; // [rsp+40h] [rbp-C0h] BYREF
   GUID v15; // [rsp+58h] [rbp-A8h]
@@ -54,7 +54,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExt
   v17 = GUID_6fbeabae_60e4_5839_b44e_5b46d4d85fa6;
   v18 = GUID_af4c50bf_f8e2_5d7e_a04c_d1dae1b23c36;
   v19 = GUID_1b52cd56_3a61_568f_973a_30a3e653fb18;
-  v11 = 0LL;
+  v11.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
   string = 0LL;
   v3 = WindowsCreateStringReference(L"Windows.Foundation.Collections.Detail.Vector", 0x2Cu, &hstringHeader, &string);
@@ -71,41 +71,41 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExt
                           (__int64)&v11);
     if ( ActivationFactory < 0 )
     {
-      v5 = v11;
-      if ( v11 )
+      lpVtbl = v11.lpVtbl;
+      if ( v11.lpVtbl )
       {
-        v11 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+        v11.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
       }
       return (unsigned int)ActivationFactory;
     }
-    v12 = 0LL;
-    v7 = v11;
+    v12.lpVtbl = 0LL;
+    v7 = v11.lpVtbl;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
     ActivationFactory =  Windows::Foundation::Collections::Detail::IVectorStatics::`vcall'{240,{flat}}(
-                          v7,
+                          (__int64)v7,
                           (__int64)v14,
                           (__int64)&v12);
     if ( ActivationFactory < 0 )
     {
-      v8 = v12;
-      if ( v12 )
+      v8 = v12.lpVtbl;
+      if ( v12.lpVtbl )
       {
-        v12 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+        v12.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))v8->QueryInterface + 2))(v8);
       }
-      v9 = v11;
-      if ( v11 )
+      v9 = v11.lpVtbl;
+      if ( v11.lpVtbl )
       {
-        v11 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+        v11.lpVtbl = 0LL;
+        (*((void (__fastcall **)(IUnknownVtbl *))v9->QueryInterface + 2))(v9);
       }
       return (unsigned int)ActivationFactory;
     }
   }
-  v10 = v12;
-  v12 = 0LL;
-  *a2 = v10;
+  v10 = v12.lpVtbl;
+  v12.lpVtbl = 0LL;
+  *a2 = (__int64)v10;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
   return 0LL;

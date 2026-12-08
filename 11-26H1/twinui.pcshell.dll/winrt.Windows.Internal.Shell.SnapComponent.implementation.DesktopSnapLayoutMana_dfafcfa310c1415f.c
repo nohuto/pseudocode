@@ -13,18 +13,18 @@ bool __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
 {
   float v2; // xmm0_4
   float v3; // xmm1_4
-  int v4; // r9d
+  LONG v4; // r9d
   float v5; // xmm0_4
-  int v6; // r10d
+  LONG v6; // r10d
   float v7; // xmm1_4
-  int v8; // r11d
+  LONG v8; // r11d
   float v9; // xmm0_4
-  int v10; // ebx
+  LONG v10; // ebx
   float v11; // xmm1_4
   int v12; // eax
   float v13; // xmm0_4
   int v14; // r8d
-  _DWORD v16[4]; // [rsp+20h] [rbp-28h] BYREF
+  struct tagRECT v16; // [rsp+20h] [rbp-28h] BYREF
   _DWORD v17[6]; // [rsp+30h] [rbp-18h] BYREF
 
   v2 = *((float *)this + 18);
@@ -32,15 +32,15 @@ bool __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   v4 = (int)v2;
   v5 = v2 + *((float *)this + 20);
   v6 = (int)v3;
-  v16[0] = v4;
+  v16.left = v4;
   v7 = v3 + *((float *)this + 21);
   v8 = (int)v5;
-  v16[1] = v6;
+  v16.top = v6;
   v9 = *(float *)a2;
   v10 = (int)v7;
-  v16[2] = v8;
+  v16.right = v8;
   v11 = *((float *)a2 + 1);
-  v16[3] = v10;
+  v16.bottom = v10;
   v12 = (int)v9;
   v13 = v9 + *((float *)a2 + 2);
   v14 = (int)(float)(v11 + *((float *)a2 + 3));
@@ -64,5 +64,5 @@ bool __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
     v10 = v14;
   }
   v17[3] = v10;
-  return Geometry::operator==(v17, v16);
+  return Geometry::operator==(v17, &v16);
 }

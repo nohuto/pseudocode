@@ -30,29 +30,29 @@ __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResourcesInGro
   const wchar_t *v10; // r8
   int v11; // r9d
   __int64 v12; // rcx
-  _QWORD *p_Type; // rax
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rax
   __int64 v14; // rbx
   __int64 v15; // rcx
   LPCRITICAL_SECTION v17[5]; // [rsp+30h] [rbp-28h] BYREF
-  _QWORD *v18; // [rsp+60h] [rbp+8h] BYREF
+  _RTL_CRITICAL_SECTION_DEBUG *v18; // [rsp+60h] [rbp+8h] BYREF
 
   v6 = 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     std::wstring::c_str((__int64)a2 + 64);
     PrintableId = EndpointInfo::GetPrintableId(v7);
     WPP_SF_SSd(*(_QWORD *)(v9 + 16), 0xEu, (__int64)v10, PrintableId, v10, v11);
   }
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-    (__int64)v17,
+    (struct _GUID *)v17,
     this + 2);
-  p_Type = &this[3].DebugInfo->Type;
-  v18 = p_Type;
-  while ( p_Type )
+  DebugInfo = this[3].DebugInfo;
+  v18 = DebugInfo;
+  while ( DebugInfo )
   {
-    v14 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v12, (__int64)p_Type);
+    v14 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v12, (__int64)DebugInfo);
     if ( EndpointInfo::operator==((__int64)a2, v14 + 304) && *(_DWORD *)(v14 + 436) )
     {
       ++v6;
@@ -60,19 +60,19 @@ __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResourcesInGro
     }
     ATL::CAtlList<ATL::CAutoPtr<ReacquireResourceWorkItem>,ATL::CAutoPtrElementTraits<ReacquireResourceWorkItem>>::GetNext(
       v15,
-      &v18);
-    p_Type = v18;
+      (_QWORD **)&v18);
+    DebugInfo = v18;
   }
   ATL::CCritSecLock::~CCritSecLock(v17);
   if ( a3 )
   {
-    CConstraintModelResourceManager::ProcessRevokedResources((CConstraintModelResourceManager *)this);
+    CConstraintModelResourceManager::ProcessRevokedResources(this);
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, v6);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, v6);
   }
   return 0LL;
 }

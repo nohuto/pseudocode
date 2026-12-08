@@ -20,7 +20,7 @@
 __int64 __fastcall MiMarkKernelImageCfgBits(unsigned __int64 a1, int a2)
 {
   bool v3; // bp
-  PIMAGE_NT_HEADERS v4; // rax
+  _IMAGE_NT_HEADERS64 *v4; // rax
   int KernelCfgBitmapPageTables; // ebx
   int v6; // ebx
   unsigned __int64 LoadedModuleDriverProxyEndpointTableAddress; // rax
@@ -50,7 +50,7 @@ __int64 __fastcall MiMarkKernelImageCfgBits(unsigned __int64 a1, int a2)
   v4 = RtlImageNtHeader(*(PVOID *)(a1 + 48));
   if ( v4 )
   {
-    v3 = RtlLookupImageSectionByName((__int64)v4, ".shsept") != 0LL;
+    v3 = RtlLookupImageSectionByName(v4, ".shsept") != 0LL;
   }
   MiAcquireKernelCfgLock();
   KernelCfgBitmapPageTables = MiAllocateKernelCfgBitmapPageTables(*(_QWORD *)(a1 + 48), *(_DWORD *)(a1 + 64), 1);

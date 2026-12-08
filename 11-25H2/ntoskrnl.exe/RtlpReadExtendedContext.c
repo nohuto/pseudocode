@@ -16,7 +16,7 @@
  *     RtlpValidateContextFlags
  */
 
-__int64 __fastcall RtlpReadExtendedContext(__int64 a1, char a2, __int64 a3, int a4, __int64 a5, int *a6)
+__int64 __fastcall RtlpReadExtendedContext(__int64 a1, char a2, PCONTEXT_EX a3, int a4, __int64 a5, int *a6)
 {
   __int64 v8; // r14
   int *v9; // rbx
@@ -27,7 +27,7 @@ __int64 __fastcall RtlpReadExtendedContext(__int64 a1, char a2, __int64 a3, int 
   unsigned __int64 v14; // rdx
   unsigned int v15; // r9d
   int *v16; // rax
-  __int64 v17; // rdx
+  char *v17; // rdx
   unsigned __int64 v18; // r8
   unsigned __int64 v19; // rcx
   __int64 v20; // rdx
@@ -128,12 +128,12 @@ __int64 __fastcall RtlpReadExtendedContext(__int64 a1, char a2, __int64 a3, int 
           }
         }
       }
-      result = RtlpCopyExtendedContext(a2, a3, 0LL, a4, v8, (__int64)v9);
+      result = RtlpCopyExtendedContext(a2, (__int64)a3, 0LL, a4, v8, (__int64)v9);
       v15 = result;
       v30 = result;
       if ( (int)result >= 0 )
       {
-        v16 = (int *)(a3 + *(int *)(a3 + 8));
+        v16 = (int *)((char *)&a3->All + a3->Legacy.Offset);
         if ( (a4 & 0x10000) == 0 )
         {
           if ( (a4 & 0x100000) != 0 )
@@ -142,13 +142,13 @@ __int64 __fastcall RtlpReadExtendedContext(__int64 a1, char a2, __int64 a3, int 
 LABEL_14:
             if ( (v12 & 2) != 0 )
             {
-              v17 = a3 + *(int *)(a3 + 16);
+              v17 = (char *)a3 + a3->XState.Offset;
               v18 = *(_QWORD *)v17 & (SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledUserVisibleSupervisorFeatures) & 0xFFFFFFFFFFFFFFFCuLL;
               *(_QWORD *)v17 = v18;
               if ( (SharedUserData.XState.ControlFlags & 2) != 0 )
               {
-                v19 = *(_QWORD *)(v17 + 8) & (SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledUserVisibleSupervisorFeatures | 0x8000000000000000uLL);
-                *(_QWORD *)(v17 + 8) = v19;
+                v19 = *((_QWORD *)v17 + 1) & (SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledUserVisibleSupervisorFeatures | 0x8000000000000000uLL);
+                *((_QWORD *)v17 + 1) = v19;
                 if ( (~v19 & v18) != 0 )
                 {
                   return 3221225485LL;
@@ -156,11 +156,11 @@ LABEL_14:
               }
               else
               {
-                *(_QWORD *)(v17 + 8) = 0LL;
+                *((_QWORD *)v17 + 1) = 0LL;
               }
-              *(_OWORD *)(v17 + 16) = 0LL;
-              *(_OWORD *)(v17 + 32) = 0LL;
-              *(_OWORD *)(v17 + 48) = 0LL;
+              *((_OWORD *)v17 + 1) = 0LL;
+              *((_OWORD *)v17 + 2) = 0LL;
+              *((_OWORD *)v17 + 3) = 0LL;
             }
             return v15;
           }

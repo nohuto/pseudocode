@@ -59,7 +59,7 @@ __int64 __fastcall TcpSelectWildcardPort(
   unsigned __int16 v42; // [rsp+60h] [rbp-71h]
   unsigned int v43; // [rsp+64h] [rbp-6Dh] BYREF
   PRTL_DYNAMIC_HASH_TABLE_ENTRY Entry; // [rsp+68h] [rbp-69h]
-  __int64 v45; // [rsp+70h] [rbp-61h]
+  const void *v45; // [rsp+70h] [rbp-61h]
   __int64 v46; // [rsp+78h] [rbp-59h]
   __int64 v47; // [rsp+80h] [rbp-51h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+88h] [rbp-49h] BYREF
@@ -70,7 +70,7 @@ __int64 __fastcall TcpSelectWildcardPort(
 
   v49 = a5;
   v51 = a6;
-  v45 = (__int64)a2;
+  v45 = a2;
   v11 = -1073741303;
   v46 = a1;
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -93,7 +93,7 @@ __int64 __fastcall TcpSelectWildcardPort(
   v42 = __ROR2__(v43, 8);
   v16 = v47;
   v17 = HIWORD(v43);
-  v18 = TcpInitializeWildcardPortSearch(a1, v45, a3, v47, (unsigned __int16 *)&v43);
+  v18 = TcpInitializeWildcardPortSearch(a1, (__int64)v45, a3, v47, (unsigned __int16 *)&v43);
   INETADDR_SETSOCKADDR(*(_WORD *)(v16 + 24), (PSOCKADDR)&v15[1], **(const void ***)(a1 + 16), 0, __ROR2__(v18, 8));
   LOBYTE(NewIrql) = KfRaiseIrql(2u);
   if ( (_WORD)v17 )
@@ -105,7 +105,7 @@ __int64 __fastcall TcpSelectWildcardPort(
         goto LABEL_25;
       }
       v19 = v40;
-      v20 = v45;
+      v20 = (__int64)v45;
       v21 = v46;
       v22 = __ROR2__(v18, 8);
       WORD1(v15[1].Linkage.Flink) = v22;

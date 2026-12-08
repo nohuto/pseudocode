@@ -20,16 +20,15 @@ void __fastcall BadgeWindow::EndDrag(BadgeWindow *this)
   __int64 (__fastcall *v3)(__int64, __int64); // rbx
   __int64 Rect; // rax
   int v5; // eax
-  _QWORD v6[2]; // [rsp+20h] [rbp-38h] BYREF
-  _BYTE v7[16]; // [rsp+30h] [rbp-28h] BYREF
+  tagTRACKMOUSEEVENT v6; // [rsp+20h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
   *((_BYTE *)this + 152) = 0;
   v2 = *(_QWORD *)*wil::locked_struct<EnterpriseChromeServiceProvider::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
                      (__int64)this + 32,
-                     v6);
+                     &v6);
   v3 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v2 + 32LL);
-  Rect = BadgeWindow::GetRect((__int64)this, (__int64)v7);
+  Rect = BadgeWindow::GetRect((__int64)this, (__int64)&v6.dwHoverTime);
   v5 = v3(v2, Rect);
   if ( v5 < 0 )
   {
@@ -39,5 +38,5 @@ void __fastcall BadgeWindow::EndDrag(BadgeWindow *this)
       (__int64)"shell\\twinui\\enterprisechrome\\lib\\badgewindow.cpp",
       (const char *)(unsigned int)v5);
   }
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v6);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v6);
 }

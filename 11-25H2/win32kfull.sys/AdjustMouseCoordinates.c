@@ -12,8 +12,7 @@ void __fastcall AdjustMouseCoordinates(struct tagWND *a1, __int64 *a2)
   __int64 v4; // rdx
   __int64 v5; // rcx
   struct tagTHREADINFO *v6; // rbx
-  int v7; // [rsp+30h] [rbp+8h] BYREF
-  int v8; // [rsp+34h] [rbp+Ch]
+  struct tagPOINT v7; // [rsp+30h] [rbp+8h] BYREF
 
   v6 = PtiCurrent();
   if ( *((_QWORD *)a1 + 27)
@@ -22,9 +21,9 @@ void __fastcall AdjustMouseCoordinates(struct tagWND *a1, __int64 *a2)
     && *((_DWORD *)v6 + 201) == *((_DWORD *)v6 + 204)
     && *((_DWORD *)v6 + 202) == *((_DWORD *)v6 + 205) )
   {
-    v7 = *(__int16 *)a2;
-    v8 = *((__int16 *)a2 + 1);
+    v7.x = *(__int16 *)a2;
+    v7.y = *((__int16 *)a2 + 1);
     PhysicalToLogicalInPlacePointWithParent(a1, &v7, 0LL);
-    *a2 = ((unsigned __int16)v8 << 16) | (unsigned __int16)v7;
+    *a2 = (LOWORD(v7.y) << 16) | LOWORD(v7.x);
   }
 }

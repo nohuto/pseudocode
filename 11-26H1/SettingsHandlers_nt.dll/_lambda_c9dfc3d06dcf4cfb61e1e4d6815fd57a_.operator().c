@@ -19,7 +19,7 @@ bool __fastcall lambda_c9dfc3d06dcf4cfb61e1e4d6815fd57a_::operator()(__int64 a1,
   __int64 v7; // rbx
   const unsigned __int16 *v8; // rax
   PCWSTR StringRawBuffer; // rax
-  bool v10; // bl
+  _BOOL8 v10; // rbx
   HSTRING string; // [rsp+20h] [rbp-68h] BYREF
   __int64 v13[4]; // [rsp+28h] [rbp-60h] BYREF
   __int64 v14[4]; // [rsp+48h] [rbp-40h] BYREF

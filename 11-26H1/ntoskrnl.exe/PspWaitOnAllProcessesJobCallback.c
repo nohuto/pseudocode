@@ -24,7 +24,7 @@ __int64 __fastcall PspWaitOnAllProcessesJobCallback(__int64 a1, __int64 a2)
   v5 = 0LL;
   while ( 1 )
   {
-    NextJobProcess = (_KPROCESS *)PspGetNextJobProcess(a1, (__int64)CurrentThread, &v9, v5);
+    NextJobProcess = (_KPROCESS *)PspGetNextJobProcess((PESILO)a1, (__int64)CurrentThread, &v9, v5);
     v7 = NextJobProcess;
     if ( !NextJobProcess )
     {

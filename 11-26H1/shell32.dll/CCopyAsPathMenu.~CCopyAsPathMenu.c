@@ -14,7 +14,7 @@ void __fastcall CCopyAsPathMenu::~CCopyAsPathMenu(CCopyAsPathMenu *this)
   *((_QWORD *)this + 2) = &CCopyAsPathMenu::`vftable'{for `IContextMenu'};
   *((_QWORD *)this + 3) = &CCopyAsPathMenu::`vftable'{for `IShellExtInit'};
   *((_QWORD *)this + 4) = &CCopyAsPathMenu::`vftable'{for `IExplorerCommand'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

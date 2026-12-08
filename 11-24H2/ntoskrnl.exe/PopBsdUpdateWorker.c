@@ -25,5 +25,5 @@ __int64 PopBsdUpdateWorker()
     PopBsdFlush(v0);
   }
   PopOkayToQueueNextWorkItem((__int64)&PopBsdUpdateWorkItem);
-  return PopReleaseRwLock(&PopBsdUpdateLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
 }

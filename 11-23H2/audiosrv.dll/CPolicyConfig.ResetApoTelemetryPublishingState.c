@@ -18,6 +18,6 @@ void __fastcall CPolicyConfig::ResetApoTelemetryPublishingState(CPolicyConfig *t
   }
   if ( v2 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v2);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v2);
   }
 }

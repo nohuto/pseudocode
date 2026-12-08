@@ -49,7 +49,7 @@ __int64 __fastcall CSuggestFilterWorker::_GetFolder(LPCITEMIDLIST *this, const s
           }
           ILFree((LPITEMIDLIST)pidl);
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v10);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&v10);
       }
       (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
     }

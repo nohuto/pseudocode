@@ -64,7 +64,7 @@ void __fastcall ndisPrepForLowPowerCommon(struct _NDIS_MINIPORT_BLOCK *a1, enum 
     Ndis::BindEngine::EndPolicyUpdates(&a1->BindEngine, v6);
     Ndis::BindEngine::ApplyBindChanges(&a1->BindEngine, RunSynchronous, 0);
   }
-  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire((__int64)&a1->MiniportOwner, 1);
+  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire(&a1->MiniportOwner, 1);
   if ( (a1->PnPFlags & 0x20) != 0 )
   {
     NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(a1, &NewIrql);

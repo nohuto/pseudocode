@@ -710,7 +710,7 @@ LABEL_266:
       }
       *(_QWORD *)(a2 + 56) = 0LL;
       _interlockedbittestandreset((volatile signed __int32 *)(ExtendedCommand->QuadPart + 4256), 3u);
-      NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), (__int64)ExtendedCommand);
+      NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), (_IRP *)ExtendedCommand);
     }
     else
     {

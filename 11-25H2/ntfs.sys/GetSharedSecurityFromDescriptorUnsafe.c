@@ -42,8 +42,7 @@ volatile signed __int32 *__fastcall GetSharedSecurityFromDescriptorUnsafe(
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000079, 0x1F0F62u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741703, 0, 0, 2035554LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000079, 0LL, 0LL, 2035554LL);
     }
     Buf2 = SecurityDescriptor;
     LODWORD(Size) = Length;
@@ -53,8 +52,7 @@ volatile signed __int32 *__fastcall GetSharedSecurityFromDescriptorUnsafe(
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000000D, 0x1F0F6Cu);
       }
-      NtfsRaiseStatusInternal(a1, -1073741811, 0, 0, 2035564LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000000D, 0LL, 0LL, 2035564LL);
     }
   }
   v7 = 0;
@@ -90,7 +88,7 @@ volatile signed __int32 *__fastcall GetSharedSecurityFromDescriptorUnsafe(
   if ( a5 )
   {
     memmove(PoolWithTag + 28, Buf2, (unsigned int)Size);
-LABEL_15:
+LABEL_14:
     *v11 = 1;
     *((_DWORD *)v11 + 1) = NtfsSecurityDescriptorFlags(v14);
     *((_DWORD *)v11 + 3) = 0;
@@ -102,13 +100,13 @@ LABEL_15:
   NewSecurityDescriptor = PoolWithTag + 28;
   if ( !RtlNormalizeSecurityDescriptor(&Buf2, Size, &NewSecurityDescriptor, (PDWORD)&Size, 0) )
   {
-    goto LABEL_15;
+    goto LABEL_14;
   }
   v7 = NtfsHashSecurityDescriptor(v14, Size);
   CachedSharedSecurityByHashUnsafe = FindCachedSharedSecurityByHashUnsafe(*(_QWORD *)(a1 + 96), v14, v15, v7);
   if ( !CachedSharedSecurityByHashUnsafe )
   {
-    goto LABEL_15;
+    goto LABEL_14;
   }
   ExFreePoolWithTag((PVOID)v11, 0);
   if ( _InterlockedIncrement(CachedSharedSecurityByHashUnsafe) <= 1 )

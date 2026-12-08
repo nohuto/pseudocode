@@ -28,12 +28,12 @@ void __fastcall CMonitor::OnPauseOnBatteryChanged(CMonitor *this, struct IMMDevi
   memset(&pvar, 0, sizeof(pvar));
   v10 = 0LL;
   ATL::CCritSecLock::CCritSecLock((ATL::CCritSecLock *)v7, (struct _RTL_CRITICAL_SECTION *)((char *)this + 32));
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_qD(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x1Eu,
       (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
       this,
@@ -50,15 +50,11 @@ void __fastcall CMonitor::OnPauseOnBatteryChanged(CMonitor *this, struct IMMDevi
                  &pvar),
           v5 < 0) )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x1Fu,
-          (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
-          v5);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids, v5);
       }
     }
     else if ( pvar.vt == 11 )

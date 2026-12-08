@@ -140,7 +140,7 @@ __int64 __fastcall IopCallDriverReference(PDEVICE_OBJECT DeviceObject, PIRP Irp,
       {
         KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)a4, 4uLL, BugCheckParameter4);
       }
-      ObpDeferObjectDeletion((signed __int64)(a4 - 6));
+      ObpDeferObjectDeletion((LIST_ENTRY *)a4 - 3);
     }
   }
   return v20;

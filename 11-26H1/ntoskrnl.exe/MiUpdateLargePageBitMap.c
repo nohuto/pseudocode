@@ -38,7 +38,7 @@ void __fastcall MiUpdateLargePageBitMap(__int64 a1, unsigned __int64 a2, unsigne
 {
   __int64 v5; // r14
   __int64 v7; // rbp
-  BOOL v8; // r8d
+  _BOOL8 v8; // r8
   int v9; // ecx
   int v10; // r9d
   int v11; // r11d
@@ -56,7 +56,7 @@ void __fastcall MiUpdateLargePageBitMap(__int64 a1, unsigned __int64 a2, unsigne
   unsigned __int64 v23; // r11
   bool v24; // zf
   unsigned __int64 v25; // r8
-  __int64 v26; // rcx
+  _RTL_BITMAP_EX *v26; // rcx
   unsigned __int64 v27; // r8
   __int64 v28; // rax
   unsigned __int64 v29; // rbx
@@ -252,7 +252,7 @@ LABEL_19:
       }
     }
     v25 = v16 - v14;
-    v26 = v13 + v7 + 16712;
+    v26 = (_RTL_BITMAP_EX *)(v13 + v7 + 16712);
     if ( v60 )
     {
       RtlSetBitsEx(v26, v14, v25);
@@ -396,7 +396,7 @@ LABEL_54:
 LABEL_26:
     v11 = v60;
     v7 = a1;
-    v8 = v60;
+    LODWORD(v8) = v60;
     v10 = v65;
     a2 = v29 << v62;
     a3 = v31 << v62;

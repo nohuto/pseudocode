@@ -28,7 +28,7 @@ __int64 __fastcall CAutoplayDeviceHandler::_GetAppsInfoFromMetadata(
   __int64 v17; // rcx
   __int64 v18; // rdx
   __int64 v19; // rcx
-  unsigned __int16 **v20; // r9
+  LPVOID *v20; // r9
   int v21; // eax
   __int64 v23; // [rsp+40h] [rbp-79h] BYREF
   unsigned int v24; // [rsp+48h] [rbp-71h] BYREF
@@ -127,7 +127,7 @@ LABEL_15:
         {
           continue;
         }
-        v20 = (unsigned __int16 **)a3;
+        v20 = a3;
       }
       else
       {
@@ -138,7 +138,7 @@ LABEL_15:
         {
           continue;
         }
-        v20 = (unsigned __int16 **)a4;
+        v20 = a4;
       }
       v21 = _AllocString<CTCoAllocPolicy>(v19, v18, *(const WCHAR **)(v19 + 40), v20);
       v8 = v24;

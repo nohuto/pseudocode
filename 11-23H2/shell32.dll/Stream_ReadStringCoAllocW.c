@@ -9,9 +9,9 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall Stream_ReadStringCoAllocW(__int64 *a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall Stream_ReadStringCoAllocW(IStream *a1, __int64 a2, _QWORD *a3)
 {
-  __int64 v5; // rax
+  struct IStreamVtbl *lpVtbl; // rax
   int v6; // ebx
   unsigned __int16 v7; // ax
   _WORD *v8; // rdi
@@ -19,9 +19,9 @@ __int64 __fastcall Stream_ReadStringCoAllocW(__int64 *a1, __int64 a2, _QWORD *a3
   _WORD *v11; // [rsp+38h] [rbp-30h] BYREF
 
   *a3 = 0LL;
-  v5 = *a1;
+  lpVtbl = a1->lpVtbl;
   v10 = 0;
-  v6 = (*(__int64 (__fastcall **)(__int64 *, unsigned __int16 *, __int64, _QWORD))(v5 + 24))(a1, &v10, 2LL, 0LL);
+  v6 = ((__int64 (__fastcall *)(IStream *, unsigned __int16 *, __int64, _QWORD))lpVtbl->Read)(a1, &v10, 2LL, 0LL);
   if ( v6 >= 0 )
   {
     v7 = v10;
@@ -35,7 +35,7 @@ __int64 __fastcall Stream_ReadStringCoAllocW(__int64 *a1, __int64 a2, _QWORD *a3
     if ( v6 >= 0 )
     {
       v8 = v11;
-      v6 = (*(__int64 (__fastcall **)(__int64 *, _WORD *, _QWORD, _QWORD))(*a1 + 24))(
+      v6 = ((__int64 (__fastcall *)(IStream *, _WORD *, _QWORD, _QWORD))a1->lpVtbl->Read)(
              a1,
              v11,
              2 * (unsigned int)v10,

@@ -176,17 +176,17 @@ LABEL_11:
       goto LABEL_11;
     }
     v8 = KeNodeBlock[(unsigned __int16)v30];
-    if ( !(unsigned int)MmInitializeProcessor(v9) )
+    if ( !(unsigned int)MmInitializeProcessor((struct _KPRCB *)v9) )
     {
       ProcessorNode = -1073741823;
       goto LABEL_11;
     }
-    ProcessorNode = KiInitializePrcbContext(v9, (unsigned __int16)v30);
+    ProcessorNode = KiInitializePrcbContext((struct _KPRCB *)v9, (unsigned __int16)v30);
     if ( ProcessorNode < 0 )
     {
       goto LABEL_11;
     }
-    ProcessorNode = KeInitializeTimerTable(v9);
+    ProcessorNode = KeInitializeTimerTable((struct _KPRCB *)v9);
     if ( ProcessorNode < 0 )
     {
       goto LABEL_11;
@@ -211,7 +211,7 @@ LABEL_11:
     {
       goto LABEL_11;
     }
-    ProcessorNode = EtwInitializeProcessor(v9);
+    ProcessorNode = EtwInitializeProcessor((struct _KPRCB *)v9);
     if ( ProcessorNode < 0 )
     {
       goto LABEL_11;
@@ -242,7 +242,7 @@ LABEL_11:
     {
       goto LABEL_11;
     }
-    ProcessorNode = VmInitializeProcessor(v9);
+    ProcessorNode = VmInitializeProcessor((struct _KPRCB *)v9);
     if ( ProcessorNode < 0 )
     {
       goto LABEL_11;

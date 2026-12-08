@@ -14,9 +14,9 @@ __int64 __fastcall CCDBurn::_DoDropOperation(CCDBurn *this, const ITEMIDLIST *a2
   __int64 v10; // [rsp+20h] [rbp-48h]
   void *ppv; // [rsp+40h] [rbp-28h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Fu, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids);
   }
   ppv = 0LL;
   v8 = SHCreateItemFromIDList(a2, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &ppv);

@@ -17,14 +17,14 @@
  *     KiSetAffinityThread
  */
 
-char __fastcall KeSetUserAffinityThread(__int64 a1, struct _KAFFINITY_EX *a2)
+char __fastcall KeSetUserAffinityThread(struct _KTHREAD *a1, struct _KAFFINITY_EX *Affinity)
 {
-  __int64 v2; // rdi
+  _KPROCESS *Process; // rdi
   unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // r15
   struct _SINGLE_LIST_ENTRY v8; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = *(_QWORD *)(a1 + 544);
+  Process = a1->Process;
   v8.Next = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -33,16 +33,16 @@ char __fastcall KeSetUserAffinityThread(__int64 a1, struct _KAFFINITY_EX *a2)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v2 + 64));
-  if ( !(unsigned int)KeIsSubsetAffinityEx(&a2->Count, *(unsigned __int16 **)(v2 + 80)) )
+  ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)&Process->ProcessLock);
+  if ( !(unsigned int)KeIsSubsetAffinityEx(&Affinity->Count, &Process->Affinity->Count) )
   {
-    KiExtendProcessAffinity(v2, &a2->Count);
+    KiExtendProcessAffinity((__int64)Process, &Affinity->Count);
   }
-  if ( (unsigned int)KeIsEmptyAffinityEx(&a2->Count) )
+  if ( (unsigned int)KeIsEmptyAffinityEx(&Affinity->Count) )
   {
-    a2 = *(struct _KAFFINITY_EX **)(v2 + 80);
+    Affinity = Process->Affinity;
   }
-  KiSetAffinityThread(a1, &v8, a2, CurrentIrql);
-  ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v2 + 64));
+  KiSetAffinityThread((__int64)a1, &v8, Affinity, CurrentIrql);
+  ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)&Process->ProcessLock);
   return KiProcessDeferredReadyList(CurrentPrcb, (__int64 *)&v8, CurrentIrql);
 }

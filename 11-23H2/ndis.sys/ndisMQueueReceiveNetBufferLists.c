@@ -27,11 +27,11 @@ void __fastcall ndisMQueueReceiveNetBufferLists(
   v9 = 0LL;
   if ( (a5 & 2) != 0 )
   {
-    v8 = ndisMPeriodicReceivesResources((__int64)a1, (__int64)a2, a3, a4, a5);
+    v8 = ndisMPeriodicReceivesResources(a1, (__int64)a2, a3, a4, a5);
   }
   else
   {
-    v8 = ndisMPeriodicPendingReceives((__int64)a1, a2, a3, a4, a5, &v9);
+    v8 = ndisMPeriodicPendingReceives(a1, a2, a3, a4, a5, &v9);
     v6 = v9;
   }
   if ( v8 )

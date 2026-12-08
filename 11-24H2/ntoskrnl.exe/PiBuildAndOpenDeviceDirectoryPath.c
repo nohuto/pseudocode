@@ -21,7 +21,7 @@ __int64 __fastcall PiBuildAndOpenDeviceDirectoryPath(
   void *v7; // rdi
   __int64 v10; // r9
   unsigned int v11; // edx
-  int UnicodeString; // ebx
+  int v12; // ebx
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-38h] BYREF
   __int64 v15; // [rsp+80h] [rbp+8h] BYREF
 
@@ -38,22 +38,22 @@ __int64 __fastcall PiBuildAndOpenDeviceDirectoryPath(
   v11 = *a2 + SourceString->Length + 20 + 2 * v10;
   if ( v11 <= 0xFFFE )
   {
-    UnicodeString = IopAllocateUnicodeString((__int64)&DestinationString, v11);
-    if ( UnicodeString >= 0 )
+    v12 = IopAllocateUnicodeString(&DestinationString, v11);
+    if ( v12 >= 0 )
     {
-      UnicodeString = RtlUnicodeStringPrintfEx(
-                        &DestinationString,
-                        0LL,
-                        0x800u,
-                        L"%wZ\\%ws\\%wZ\\%ws",
-                        SourceString,
-                        L"Devices",
-                        a2,
-                        a3);
-      if ( UnicodeString >= 0 )
+      v12 = RtlUnicodeStringPrintfEx(
+              &DestinationString,
+              0LL,
+              0x800u,
+              L"%wZ\\%ws\\%wZ\\%ws",
+              SourceString,
+              L"Devices",
+              a2,
+              a3);
+      if ( v12 >= 0 )
       {
-        UnicodeString = PiOpenDirectoryWithRoot(SourceString, &DestinationString, a4, 0, &v15);
-        if ( UnicodeString < 0 )
+        v12 = PiOpenDirectoryWithRoot(SourceString, &DestinationString, a4, 0, &v15);
+        if ( v12 < 0 )
         {
           v7 = (void *)v15;
         }
@@ -66,12 +66,12 @@ __int64 __fastcall PiBuildAndOpenDeviceDirectoryPath(
   }
   else
   {
-    UnicodeString = -2147483643;
+    v12 = -2147483643;
   }
   RtlFreeAnsiString(&DestinationString);
   if ( v7 )
   {
     ZwClose(v7);
   }
-  return (unsigned int)UnicodeString;
+  return (unsigned int)v12;
 }

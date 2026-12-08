@@ -72,6 +72,6 @@ __int64 __fastcall PopTriggerMonitorPowerEvent(char a1, int a2)
   {
     PopDiagTracePowerStateEvent(v4, 0);
   }
-  PopReleaseRwLock(&PopPowerEventLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerEventLock);
   return (unsigned int)v8;
 }

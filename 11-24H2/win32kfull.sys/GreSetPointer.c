@@ -31,7 +31,7 @@ __int64 __fastcall GreSetPointer(__int64 a1, __int64 a2, unsigned int a3, unsign
   int v16; // edx
   int v17; // ecx
   __int64 v18; // rdx
-  unsigned __int64 v19; // rcx
+  __int64 v19; // rcx
   __int64 v20; // r12
   int v21; // edx
   int v22; // ecx

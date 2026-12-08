@@ -21,10 +21,6 @@ unsigned __int64 __fastcall MiSelectRelocationStartHint(__int64 a1, unsigned __i
   signed __int8 v11; // cf
   __int64 *v12; // rsi
   unsigned __int64 ClearBits; // rsi
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
 
   v6 = a2;
   if ( !*(_QWORD *)(a1 + 8) )
@@ -60,7 +56,7 @@ unsigned __int64 __fastcall MiSelectRelocationStartHint(__int64 a1, unsigned __i
     if ( CurrentThread->SpecialApcDisable++ == -1
       && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v15, v14, v16, v17);
+      KiCheckForKernelApcDelivery();
     }
   }
   return ClearBits;

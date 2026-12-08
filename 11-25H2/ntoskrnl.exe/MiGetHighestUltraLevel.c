@@ -10,39 +10,39 @@
 
 unsigned __int64 __fastcall MiGetHighestUltraLevel(__int64 a1)
 {
-  unsigned __int64 *v2; // rsi
+  _RTL_BITMAP_EX *v2; // rsi
   unsigned __int64 v3; // r11
-  unsigned __int64 v4; // r14
+  unsigned __int64 *Buffer; // r14
   unsigned __int64 v5; // rdx
   unsigned __int64 i; // r9
-  _QWORD *v7; // rbx
+  unsigned __int64 *v7; // rbx
   __int64 j; // r8
-  unsigned __int64 v9; // rdx
+  unsigned __int64 SizeOfBitMap; // rdx
   unsigned __int64 v10; // rax
   unsigned __int64 v11; // rbx
   unsigned __int64 result; // rax
   unsigned __int64 v13; // r8
   unsigned __int64 v14; // r9
 
-  v2 = (unsigned __int64 *)(a1 + 24);
+  v2 = (_RTL_BITMAP_EX *)(a1 + 24);
 LABEL_2:
   v3 = *(_QWORD *)(a1 + 16);
-  v4 = v2[1];
-  v5 = *v2 - 1;
-  for ( i = v3 & -(__int64)(v3 < *v2); ; i = 0LL )
+  Buffer = v2->Buffer;
+  v5 = v2->SizeOfBitMap - 1;
+  for ( i = v3 & -(__int64)(v3 < v2->SizeOfBitMap); ; i = 0LL )
   {
     if ( v5 - i != -1LL )
     {
-      v7 = (_QWORD *)(v4 + 8 * (i >> 6));
+      v7 = &Buffer[i >> 6];
       for ( j = ~*v7 | ((1LL << (i & 0x3F)) - 1); j == -1; j = ~*v7 )
       {
-        if ( (unsigned __int64)++v7 > v4 + 8 * (v5 >> 6) )
+        if ( ++v7 > &Buffer[v5 >> 6] )
         {
           goto LABEL_7;
         }
       }
       _BitScanForward64(&v10, ~j);
-      v11 = v10 + ((__int64)((__int64)v7 - v4) >> 3 << 6);
+      v11 = v10 + ((v7 - Buffer) << 6);
       if ( v11 <= v5 && v11 != -1LL )
       {
         break;
@@ -53,7 +53,7 @@ LABEL_7:
     {
       MiIssueFlushTbEntire(0, 2);
       v13 = 0LL;
-      v14 = *v2 >> 6;
+      v14 = v2->SizeOfBitMap >> 6;
       if ( v14 )
       {
         do
@@ -66,14 +66,14 @@ LABEL_7:
       memset_0(*(void **)(a1 + 48), 0, 4 * ((*(_QWORD *)(a1 + 40) >> 5) + ((*(_QWORD *)(a1 + 40) & 0x1F) != 0)));
       goto LABEL_2;
     }
-    v9 = v3 + 1;
-    if ( v3 + 1 > *v2 )
+    SizeOfBitMap = v3 + 1;
+    if ( v3 + 1 > v2->SizeOfBitMap )
     {
-      v9 = *v2;
+      SizeOfBitMap = v2->SizeOfBitMap;
     }
-    v5 = v9 - 1;
+    v5 = SizeOfBitMap - 1;
   }
-  RtlClearBitsEx((__int64)v2, v11, 1uLL);
+  RtlClearBitsEx(v2, v11, 1uLL);
   result = *(_QWORD *)(a1 + 8) + (v11 << 30);
   *(_QWORD *)(a1 + 16) = v11 + 1;
   return result;

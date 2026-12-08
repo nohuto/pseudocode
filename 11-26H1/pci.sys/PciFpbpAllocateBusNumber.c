@@ -17,7 +17,7 @@ __int64 __fastcall PciFpbpAllocateBusNumber(
         char a6)
 {
   char v6; // di
-  int *v7; // r14
+  RTL_BITMAP *v7; // r14
   unsigned __int64 v12; // rax
   unsigned int NextConsecutiveRange; // eax
   unsigned int v14; // r8d
@@ -27,7 +27,7 @@ __int64 __fastcall PciFpbpAllocateBusNumber(
   unsigned __int64 v19; // [rsp+40h] [rbp+8h] BYREF
 
   v6 = a6;
-  v7 = a1 + 8;
+  v7 = (RTL_BITMAP *)(a1 + 8);
   if ( a6 )
   {
     v12 = PciFpbResourceDescriptorMaximumIndex(a1 + 8);

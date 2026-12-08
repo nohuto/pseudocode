@@ -38,7 +38,7 @@ void __fastcall winrt::Windows::Internal::GamingExperiences::Posture::implementa
         __int64 a3)
 {
   _WORD *v4; // r15
-  HINSTANCE__ *v5; // rdx
+  IMAGE_DOS_HEADER *v5; // rdx
   __int64 v6; // rcx
   const struct winrt::impl::slim_source_location *v7; // rax
   __int64 *v8; // rcx

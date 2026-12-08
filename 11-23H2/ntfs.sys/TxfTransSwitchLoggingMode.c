@@ -206,7 +206,7 @@ LABEL_39:
     ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(a1 + 24) + 80LL));
   }
   v17.Buffer = (PVOID)a1;
-  TxfDereferenceTransaction((__int64 *)&v17, 1);
+  TxfDereferenceTransaction(&v17, 1);
   HIDWORD(v24[1]) &= ~0x10000u;
   NtfsCleanupIrpContext((__int64)v24, 0);
   return (unsigned int)v14;

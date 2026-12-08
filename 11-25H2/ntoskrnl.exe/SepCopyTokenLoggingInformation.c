@@ -55,7 +55,7 @@ __int64 __fastcall SepCopyTokenLoggingInformation(
     v13 = 0;
   }
   *(_DWORD *)(a2 + 52) = v13;
-  SepCopyTokenIntegrity(a1, (__int64)Sid);
+  SepCopyTokenIntegrity(a1, (_SID_AND_ATTRIBUTES *)Sid);
   v14 = *RtlSubAuthorityCountSid(Sid[0]);
   if ( (_BYTE)v14 )
   {

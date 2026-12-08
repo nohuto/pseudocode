@@ -23,6 +23,6 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_LockWidgetCanv
     wil::com_ptr_t<tip2::details::merged_data<_tip_LockWidgetCanvasDelayedInitializationTest,_tip_LockWidgetCanvasDelayedInitializationTest>,wil::err_returncode_policy>::reset(a1);
   }
   v5 = tip2::tip_test<tip2::details::merged_data<_tip_LockWidgetCanvasDelayedInitializationTest,_tip_LockWidgetCanvasDelayedInitializationTest>>::ensure_data(a1);
-  tip2::details::shared_data<1,0,0>::start((__int64)(*v5 + 2), a2);
+  tip2::details::shared_data<1,0,0>::start((__int64)(*v5 + 2), (GUID *)a2);
   return a2;
 }

@@ -31,7 +31,7 @@ __int64 __fastcall CDrivesDefragmentCommand::GetState(
   *((_DWORD *)this + 146) = -1;
   if ( a2 )
   {
-    v7 = ((__int64 (__fastcall *)(struct IShellItemArray *, int *))a2->lpVtbl->GetCount)(a2, &v12);
+    v7 = ((__int64 (__fastcall *)(struct IShellItemArray *, int *, __int64))a2->lpVtbl->GetCount)(a2, &v12, a3);
     if ( v7 >= 0 )
     {
       if ( v12 )

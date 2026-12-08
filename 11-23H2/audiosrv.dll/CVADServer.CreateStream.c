@@ -338,7 +338,7 @@ LABEL_49:
       {
         SystemAudioStream::SystemAudioStream((SystemAudioStream *)v89);
         v38 = *(__int64 (__fastcall **)(struct IAudioResourceManager *, CEndpointCharacteristics **, __int64))(*(_QWORD *)g_AudioResourceManager + 104LL);
-        wil::com_ptr_t<IBridgeStreamInstanceProxy,wil::err_returncode_policy>::operator&((__int64 *)&v28[71]);
+        wil::com_ptr_t<IBridgeStreamInstanceProxy,wil::err_returncode_policy>::operator&(v28 + 71);
         StreamIdentifier = GenerateStreamIdentifier();
         v40 = v38(g_AudioResourceManager, v81, StreamIdentifier);
         v11 = v40;

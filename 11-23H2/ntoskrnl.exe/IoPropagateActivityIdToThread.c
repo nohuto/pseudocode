@@ -13,7 +13,7 @@ NTSTATUS IoPropagateActivityIdToThread(PIRP Irp, LPGUID PropagatedId, LPCGUID *O
   struct _KTHREAD *CurrentThread; // rcx
   const GUID *Flink; // rax
 
-  if ( !IopIrpHasExtensionType((__int64)Irp, 0) )
+  if ( !IopIrpHasExtensionType(Irp, 0) )
   {
     return STATUS_NOT_FOUND;
   }

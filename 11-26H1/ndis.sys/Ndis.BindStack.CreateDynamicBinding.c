@@ -17,41 +17,42 @@
  */
 
 Ndis::BindState *__fastcall Ndis::BindStack::CreateDynamicBinding(
-        __int64 a1,
+        Ndis::BindStack *a1,
         __int64 *a2,
-        __int64 a3,
+        struct _NDIS_MINIPORT_BLOCK *a3,
         enum Ndis::BindSource::Flags a4)
 {
-  _QWORD *v8; // r10
-  unsigned __int64 v9; // rdi
+  struct _NDIS_MINIPORT_BLOCK **v8; // r10
+  unsigned __int64 m_numElements; // rdi
   unsigned __int64 i; // r11
-  Ndis::BindState *v11; // rdi
+  Ndis::BindState *p_BindState; // rdi
   unsigned __int64 j; // rbx
   unsigned __int64 v13; // rax
   char v14; // al
-  __int64 *v15; // rbx
-  Ndis::BindState **v17; // rbx
+  KRef<NDIS_BIND_PROTOCOL_DRIVER> *v15; // rbx
+  wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *v17; // rbx
   PVOID P[5]; // [rsp+20h] [rbp-28h] BYREF
 
-  Ndis::BindStack::BuildProtocolLink((void *)a1, P, a2);
-  v8 = P[0];
+  Ndis::BindStack::BuildProtocolLink(a1, P, a2);
+  v8 = (struct _NDIS_MINIPORT_BLOCK **)P[0];
   if ( !P[0] )
   {
     return 0LL;
   }
-  v9 = *(unsigned int *)(a1 + 4);
-  for ( i = 0LL; i != v9; ++i )
+  m_numElements = a1->Protocols.m_numElements;
+  for ( i = 0LL; i != m_numElements; ++i )
   {
-    if ( i >= v9 )
+    if ( i >= m_numElements )
     {
       __fastfail(5u);
     }
-    v17 = (Ndis::BindState **)(*(_QWORD *)(a1 + 8) + 8 * i);
-    if ( (a4 != UnsolicitedOpen || !Ndis::BindState::IsAlive(*v17)) && (*v17)[1].m_AdditionalContext == (void *)v8[10] )
+    v17 = &a1->Protocols._p[i];
+    if ( (a4 != UnsolicitedOpen || !Ndis::BindState::IsAlive(&v17->__ptr_.__value_->BindState))
+      && (struct _NDIS_MINIPORT_BLOCK *)v17->__ptr_.__value_->BindDriver._p == v8[10] )
     {
-      Ndis::BindState::SetSource(*v17, AddBindSource, a4);
-      v11 = *v17;
-      v15 = (__int64 *)P[0];
+      Ndis::BindState::SetSource(&v17->__ptr_.__value_->BindState, AddBindSource, a4);
+      p_BindState = &v17->__ptr_.__value_->BindState;
+      v15 = (KRef<NDIS_BIND_PROTOCOL_DRIVER> *)P[0];
       P[0] = 0LL;
       goto LABEL_16;
     }
@@ -59,15 +60,17 @@ Ndis::BindState *__fastcall Ndis::BindStack::CreateDynamicBinding(
   *v8 = a3;
   NDIS_BIND_LINK_BASE::LinkToDriver((NDIS_BIND_LINK_BASE *)P[0], (struct NDIS_BIND_DRIVER_BASE *)*a2);
   Ndis::BindState::SetSource((Ndis::BindState *)P[0], AddBindSource, a4);
-  v11 = (Ndis::BindState *)P[0];
+  p_BindState = (Ndis::BindState *)P[0];
   for ( j = 0LL; ; ++j )
   {
-    v13 = *(unsigned int *)(a1 + 4);
+    v13 = a1->Protocols.m_numElements;
     if ( j >= v13 )
     {
       break;
     }
-    if ( !Ndis::sortProtocolsByPointer(*(_QWORD *)(a1 + 8) + 8 * j, (__int64)P) )
+    if ( !Ndis::sortProtocolsByPointer(
+            &a1->Protocols._p[j],
+            (wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK> > *)P) )
     {
       v14 = Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::insertAt(
               a1,
@@ -77,18 +80,18 @@ Ndis::BindState *__fastcall Ndis::BindStack::CreateDynamicBinding(
     }
   }
   v14 = Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::grow(
-          (unsigned int *)a1,
+          &a1->Protocols.m_bufferSize,
           (unsigned int)(v13 + 1));
   if ( v14 )
   {
     wistd::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>(
-      (_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL * *(unsigned int *)(a1 + 4)),
+      &a1->Protocols._p[a1->Protocols.m_numElements].__ptr_.__value_,
       (__int64 *)P);
-    ++*(_DWORD *)(a1 + 4);
+    ++a1->Protocols.m_numElements;
     v14 = 1;
   }
 LABEL_8:
-  v15 = (__int64 *)P[0];
+  v15 = (KRef<NDIS_BIND_PROTOCOL_DRIVER> *)P[0];
   P[0] = 0LL;
   if ( !v14 )
   {
@@ -100,8 +103,8 @@ LABEL_8:
     }
     return 0LL;
   }
-  ++*(_DWORD *)(a1 + 96);
-  *(_BYTE *)(a3 + 5224) = 1;
+  ++a1->ChangeEpoch;
+  a3->BindEngine.m_isDirty = 1;
 LABEL_16:
   if ( v15 )
   {
@@ -109,5 +112,5 @@ LABEL_16:
     NDIS_BIND_LINK_BASE::~NDIS_BIND_LINK_BASE((NDIS_BIND_LINK_BASE *)v15);
     ExFreePoolWithTag(v15, 'LtPB');
   }
-  return v11;
+  return p_BindState;
 }

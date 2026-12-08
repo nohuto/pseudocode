@@ -71,7 +71,7 @@ __int64 __fastcall CCaptureRenderTarget::CreateRenderTargetForFrameBuffer(CCaptu
   __int64 v48; // [rsp+D0h] [rbp+67h] BYREF
   struct IRenderTargetBitmap *v49; // [rsp+D8h] [rbp+6Fh] BYREF
   __int64 v50; // [rsp+E0h] [rbp+77h] BYREF
-  __int64 v51; // [rsp+E8h] [rbp+7Fh] BYREF
+  struct ID3D11Texture2D *v51; // [rsp+E8h] [rbp+7Fh] BYREF
 
   v1 = (char *)this + 1912;
   v51 = 0LL;
@@ -107,7 +107,7 @@ LABEL_7:
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
   }
-  v10 = ((__int64 (__fastcall *)(struct IDXGIResource *, GUID *, __int64 *))v9->lpVtbl->QueryInterface)(
+  v10 = ((__int64 (__fastcall *)(struct IDXGIResource *, GUID *, struct ID3D11Texture2D **))v9->lpVtbl->QueryInterface)(
           v9,
           &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c,
           &v51);
@@ -147,7 +147,14 @@ LABEL_7:
       v18 = v45;
       v22 = *((_DWORD *)this + 29);
       v44 = 0LL;
-      v23 = CD3DDevice::CreateStereoRenderTargetBitmap((__int64)v45, v51, v22, v16, DisplayId::All, SLODWORD(v17), &v44);
+      v23 = CD3DDevice::CreateStereoRenderTargetBitmap(
+              (__int64)v45,
+              (__int64)v51,
+              v22,
+              v16,
+              DisplayId::All,
+              SLODWORD(v17),
+              &v44);
       LODWORD(v48) = v23;
       v12 = v23;
       if ( v23 < 0 )
@@ -321,6 +328,6 @@ LABEL_54:
   }
   wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::~com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>((__int64)&v50);
   wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::~com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>((__int64)&v49);
-  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v51);
+  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v51);
   return (unsigned int)v12;
 }

@@ -62,7 +62,7 @@ __int64 __fastcall NtfsCommonFlushBuffers(__int64 a1, _IRP *a2)
   _IO_STACK_LOCATION *v23; // r14
   IO_STATUS_BLOCK *p_IoStatus; // r14
   bool v25; // r14
-  PFILE_OBJECT v26; // r14
+  _FILE_OBJECT *v26; // r14
   int v27; // edx
   int v28; // edx
   __int64 v29; // r14
@@ -138,7 +138,7 @@ __int64 __fastcall NtfsCommonFlushBuffers(__int64 a1, _IRP *a2)
   v82 = CurrentStackLocation;
   v84[1] = CurrentStackLocation;
   FileObject = CurrentStackLocation->FileObject;
-  v6 = NtfsDecodeFileObject(a1, (__int64)FileObject, (__int64)&v74, &v78, (__int64)&v76, (__int64)&v79, 1);
+  v6 = NtfsDecodeFileObject(a1, FileObject, (__int64)&v74, &v78, (__int64)&v76, (__int64)&v79, 1);
   if ( v6 == 1 )
   {
     if ( NtfsStatusDebugFlags )
@@ -476,7 +476,7 @@ LABEL_33:
     {
       NtfsWriteFileSizes(a1, (__int64)v15, 0LL, 1, 1, 1);
     }
-    NtfsUpdateScbFromFileObject((__int64)FileObject, (__int64)v15, 1);
+    NtfsUpdateScbFromFileObject(FileObject, (__int64)v15, 1);
     v25 = v23->MinorFunction != 4 || (*(_DWORD *)(v8 + 184) & 0x5FFFFF8F) != 0;
     if ( v25 && (*(_DWORD *)(v8 + 4) & 0x10) != 0 )
     {
@@ -503,7 +503,7 @@ LABEL_33:
             {
               NtfsReportDirNotify(
                 a1,
-                (__int64)v26,
+                v26,
                 *(_QWORD *)(v8 + 96),
                 (unsigned __int16 *)(v79 + 16),
                 *(unsigned __int16 *)(v79 + 32),
@@ -695,14 +695,14 @@ LABEL_165:
         *((_QWORD *)v55 + 3) = v84[0];
       }
       v56 = a2->Tail.Overlay.CurrentStackLocation;
-      v56[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsFlushCompletionRoutine;
+      v56[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsFlushCompletionRoutine;
       v56[-1].Context = v55;
       v56[-1].Control = -32;
     }
     else
     {
       v66 = a2->Tail.Overlay.CurrentStackLocation;
-      v66[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsFlushCompletionRoutine;
+      v66[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsFlushCompletionRoutine;
       v66[-1].Context = (PVOID)v75;
       v66[-1].Control = -32;
     }

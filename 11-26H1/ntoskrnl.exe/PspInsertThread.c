@@ -90,7 +90,7 @@ __int64 __fastcall PspInsertThread(
   struct _LIST_ENTRY *Flink; // rcx
   PEPROCESS v35; // rdx
   char v36; // al
-  char *v37; // rdx
+  _QWORD *v37; // rdx
   volatile signed __int64 *v38; // rax
   _BYTE *v39; // r13
   __int64 v40; // rdx
@@ -303,14 +303,14 @@ LABEL_39:
       KeSuspendThread((struct _KTHREAD *)Object, 0LL, 0LL);
       if ( (*Pa & 1) != 0 )
       {
-        KeForceResumeThread((__int64)Object);
+        KeForceResumeThread((struct _KTHREAD *)Object);
       }
     }
     if ( ((__int64)Process[4].IdealProcessorAssignmentBlock & 1) != 0 )
     {
       KeEnableCoreIsolationMitigationPolicyThread((__int64)Object);
     }
-    Thread = PspRecheckThreadOptionalXStateFeatures((__int64)Process, (__int64)Object);
+    Thread = PspRecheckThreadOptionalXStateFeatures(Process, (__int64)Object);
     if ( Thread >= 0 )
     {
       Thread = PspRecheckThreadPasidMsrState((__int64)Process, (__int64)Object);
@@ -360,7 +360,7 @@ LABEL_39:
         }
         if ( Destination )
         {
-          v37 = (char *)(Object + 161);
+          v37 = Object + 161;
           if ( v36 )
           {
             RtlCopyToUser(Destination, v37, 0x10uLL);
@@ -387,7 +387,7 @@ LABEL_39:
       KeAbPostRelease((ULONG_PTR)v38);
       if ( (*a4 & 1) != 0 )
       {
-        KeForceResumeThread((__int64)Object);
+        KeForceResumeThread((struct _KTHREAD *)Object);
       }
       v39 = a6;
       if ( a6 && *a6 )
@@ -488,7 +488,7 @@ LABEL_39:
       {
         if ( (*a4 & 1) != 0 )
         {
-          KeForceResumeThread((__int64)Object);
+          KeForceResumeThread((struct _KTHREAD *)Object);
         }
       }
       else

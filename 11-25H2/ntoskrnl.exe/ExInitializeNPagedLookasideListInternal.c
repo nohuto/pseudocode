@@ -26,7 +26,7 @@
  */
 
 void __fastcall ExInitializeNPagedLookasideListInternal(
-        __int64 a1,
+        _NPAGED_LOOKASIDE_LIST *a1,
         PVOID (*a2)(POOL_TYPE PoolType, SIZE_T NumberOfBytes, ULONG Tag),
         void (__stdcall *a3)(PVOID P),
         int a4,
@@ -38,34 +38,34 @@ void __fastcall ExInitializeNPagedLookasideListInternal(
   PVOID (*v12)(POOL_TYPE, SIZE_T, ULONG); // rax
   void (__stdcall *v13)(PVOID); // rax
   KIRQL v14; // dl
-  _QWORD *v15; // rax
-  _QWORD *v16; // rbp
+  struct _LIST_ENTRY *v15; // rax
+  _LIST_ENTRY *p_ListEntry; // rbp
 
-  InitializeSListHead((PSLIST_HEADER)a1);
-  *(_WORD *)(a1 + 16) = ExMinimumLookasideDepth;
-  *(_DWORD *)(a1 + 40) = a6;
-  *(_DWORD *)(a1 + 44) = a5;
+  InitializeSListHead(&a1->L.ListHead);
+  a1->L.Depth = ExMinimumLookasideDepth;
+  a1->L.Tag = a6;
+  a1->L.Size = a5;
   v12 = ExAllocatePoolZero;
   if ( a2 )
   {
     v12 = a2;
   }
-  *(_WORD *)(a1 + 18) = 256;
-  *(_QWORD *)(a1 + 20) = 0LL;
-  *(_QWORD *)(a1 + 28) = 0LL;
-  *(_DWORD *)(a1 + 36) = a4;
-  *(_QWORD *)(a1 + 48) = v12;
+  a1->L.MaximumDepth = 256;
+  *(_QWORD *)&a1->L.TotalAllocates = 0LL;
+  *(_QWORD *)&a1->L.TotalFrees = 0LL;
+  a1->L.Type = a4;
+  a1->L.AllocateEx = (void *(__fastcall *)(_POOL_TYPE, unsigned __int64, unsigned int, _LOOKASIDE_LIST_EX *))v12;
   v13 = ExFreePool;
   if ( a3 )
   {
     v13 = a3;
   }
-  *(_QWORD *)(a1 + 56) = v13;
-  *(_QWORD *)(a1 + 80) = 0LL;
+  a1->L.FreeEx = (void (__fastcall *)(void *, _LOOKASIDE_LIST_EX *))v13;
+  *(_QWORD *)&a1->L.LastTotalAllocates = 0LL;
   v14 = KeAcquireSpinLockRaiseToDpc(&ExNPagedLookasideLock);
   if ( a8 )
   {
-    *(_WORD *)(a1 + 16) = a7;
+    a1->L.Depth = a7;
   }
   else
   {
@@ -73,19 +73,19 @@ void __fastcall ExInitializeNPagedLookasideListInternal(
     {
       goto LABEL_7;
     }
-    *(_WORD *)(a1 + 16) = 0;
+    a1->L.Depth = 0;
   }
-  *(_WORD *)(a1 + 18) = -1;
+  a1->L.MaximumDepth = -1;
 LABEL_7:
-  v15 = (_QWORD *)qword_140EFAEC8;
-  v16 = (_QWORD *)(a1 + 64);
+  v15 = (struct _LIST_ENTRY *)qword_140EFAEC8;
+  p_ListEntry = &a1->L.ListEntry;
   if ( *(__int64 **)qword_140EFAEC8 != &ExNPagedLookasideListHead )
   {
     __fastfail(3u);
   }
-  *v16 = &ExNPagedLookasideListHead;
-  v16[1] = v15;
-  *v15 = v16;
-  qword_140EFAEC8 = (__int64)v16;
+  p_ListEntry->Flink = (struct _LIST_ENTRY *)&ExNPagedLookasideListHead;
+  p_ListEntry->Blink = v15;
+  v15->Flink = p_ListEntry;
+  qword_140EFAEC8 = (__int64)p_ListEntry;
   KeReleaseSpinLock(&ExNPagedLookasideLock, v14);
 }

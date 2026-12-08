@@ -10,13 +10,13 @@
  *     KiExpireTimerTable
  */
 
-__int64 __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, char a4, _DWORD *a5)
+__int64 __fastcall KiTimerExpiration(struct _KPRCB *a1, int a2, unsigned __int64 a3, char a4, _DWORD *a5)
 {
   __int64 result; // rax
   __int64 v9; // r12
-  __int64 v10; // rbx
+  __int64 TimerExpirationTraceCount; // rbx
   unsigned __int64 v11; // rbp
-  unsigned __int64 v12; // rsi
+  __int64 v12; // rsi
   unsigned int v13; // ebx
   int v14; // r14d
   int v15; // ebp
@@ -27,7 +27,7 @@ __int64 __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, ch
   v18 = 0LL;
   if ( KiSerializeTimerExpiration )
   {
-    if ( !*(_BYTE *)(a1 + 33) )
+    if ( !a1->ClockOwner )
     {
       return result;
     }
@@ -35,23 +35,23 @@ __int64 __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, ch
   }
   else
   {
-    result = a1;
+    result = (__int64)a1;
   }
   v9 = result + 16768;
   if ( result != -16768 )
   {
-    v10 = 2LL * *(unsigned int *)(a1 + 38144);
-    *(_DWORD *)(a1 + 38144) = ((unsigned __int8)*(_DWORD *)(a1 + 38144) + 1) & 0xF;
-    *(_QWORD *)(a1 + 8 * v10 + 38152) = a3;
-    *(LARGE_INTEGER *)(a1 + 8 * v10 + 38160) = KeQueryPerformanceCounter(0LL);
+    TimerExpirationTraceCount = a1->TimerExpirationTraceCount;
+    a1->TimerExpirationTraceCount = ((unsigned __int8)a1->TimerExpirationTraceCount + 1) & 0xF;
+    a1->TimerExpirationTrace[TimerExpirationTraceCount].InterruptTime = a3;
+    a1->TimerExpirationTrace[TimerExpirationTraceCount].PerformanceCounter = KeQueryPerformanceCounter(0LL);
     v11 = a3 >> 18;
-    if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+    if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
     {
       *(_QWORD *)&v18 = a3;
       v17[0] = &v18;
       BYTE8(v18) = 0;
       v17[1] = 16LL;
-      EtwTraceKernelEvent((unsigned int)v17, 1, 1073872896, 3920, 1538);
+      EtwTraceKernelEvent((__int64)v17, 1u, 0x40020000u, 3920, 0x602u);
     }
     v12 = 0LL;
     v13 = v11 - a2 + 1;
@@ -77,28 +77,28 @@ __int64 __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, ch
           v15 = 24;
         }
       }
-      KiExpireTimerTable(a1, v9, a2, v14, v15, v12, 0, a5);
+      KiExpireTimerTable((__int64)a1, v9, a2, v14, v15, v12, 0, a5);
       if ( a4 )
       {
-        KiExpireTimerTable(a1, v9, a2, v14, v15, v12, 1u, a5);
+        KiExpireTimerTable((__int64)a1, v9, a2, v14, v15, v12, 1u, a5);
       }
       v13 -= v14;
       a2 += v14;
       result = 24LL;
     }
     while ( v13 );
-    if ( (*(_BYTE *)(a1 + 14652) & 8) == 0 )
+    if ( (a1->DpcRequestSummary & 8) == 0 )
     {
-      *(_DWORD *)(a1 + 34532) = 0;
-      result = *(unsigned int *)(a1 + 34536);
+      a1->PeriodicCount = 0;
+      result = a1->PeriodicBias;
       if ( (unsigned int)result >= KePseudoHrTimeIncrement )
       {
         result = (unsigned int)(result - KePseudoHrTimeIncrement);
-        *(_DWORD *)(a1 + 34536) = result;
+        a1->PeriodicBias = result;
       }
       else
       {
-        *(_DWORD *)(a1 + 34536) = 0;
+        a1->PeriodicBias = 0;
       }
     }
   }

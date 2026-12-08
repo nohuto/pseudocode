@@ -20,7 +20,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall AtmosCheck::RefreshLicenseStatus(AtmosCheck *this, const unsigned __int16 *a2)
 {
-  const unsigned __int16 *v2; // rsi
+  const wchar_t *v2; // rsi
   __int64 v4; // r14
   int v5; // r13d
   unsigned int v6; // ebx
@@ -44,7 +44,7 @@ __int64 __fastcall AtmosCheck::RefreshLicenseStatus(AtmosCheck *this, const unsi
   const wchar_t *v25; // [rsp+60h] [rbp-29h] BYREF
   const wchar_t *v26; // [rsp+68h] [rbp-21h] BYREF
   _EVENT_DATA_DESCRIPTOR v27; // [rsp+70h] [rbp-19h] BYREF
-  const unsigned __int16 *v28; // [rsp+90h] [rbp+7h]
+  const wchar_t *v28; // [rsp+90h] [rbp+7h]
   int v29; // [rsp+98h] [rbp+Fh]
   int v30; // [rsp+9Ch] [rbp+13h]
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]

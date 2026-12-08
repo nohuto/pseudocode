@@ -44,7 +44,7 @@
 
 char __fastcall ExpRefreshTimeZoneInformation(char a1)
 {
-  PESILO CurrentServerSilo; // rax
+  _EJOB *CurrentServerSilo; // rax
   _QWORD *ServerSiloGlobals; // rax
   void *v4; // rcx
   __int64 v5; // r8
@@ -105,7 +105,7 @@ char __fastcall ExpRefreshTimeZoneInformation(char a1)
   LocalTime.QuadPart = 0LL;
   Buffer = 0LL;
   CurrentServerSilo = PsGetCurrentServerSilo();
-  ServerSiloGlobals = PsGetServerSiloGlobals((__int64)CurrentServerSilo);
+  ServerSiloGlobals = PsGetServerSiloGlobals(CurrentServerSilo);
   v7 = ServerSiloGlobals[153];
   if ( *(_QWORD *)(v7 + 592) )
   {

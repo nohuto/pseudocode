@@ -3296,7 +3296,7 @@ void __stdcall ExFreePoolWithTag(PVOID P, ULONG Tag)
   __int128 v189; // [rsp+90h] [rbp-11h]
   __int128 v190; // [rsp+A0h] [rbp-1h] BYREF
   __int128 v191; // [rsp+B0h] [rbp+Fh]
-  void *retaddr; // [rsp+100h] [rbp+5Fh]
+  __int64 retaddr; // [rsp+100h] [rbp+5Fh]
   PVOID v193; // [rsp+108h] [rbp+67h] BYREF
   __int64 v194; // [rsp+118h] [rbp+77h] BYREF
   char v195; // [rsp+120h] [rbp+7Fh] BYREF
@@ -3332,7 +3332,7 @@ LABEL_5:
   }
   v190 = 0LL;
   v191 = 0LL;
-  RtlpHpVaMgrCtxQuery((__int64)&unk_140E687D8, v2, (__int64)&v190);
+  RtlpHpVaMgrCtxQuery((__int64)dword_140E687D8, v2, (__int64)&v190);
   v6 = *(_QWORD *)v191;
 LABEL_6:
   v194 = v6;
@@ -3342,7 +3342,7 @@ LABEL_6:
   }
   if ( ExpSpecialAllocations )
   {
-    for ( i = &qword_140EEF0C0; (__int64)i < (__int64)qword_140EEF0E0; ++i )
+    for ( i = qword_140EEF0C0; (__int64)i < (__int64)qword_140EEF0E0; ++i )
     {
       if ( v6 == *i )
       {
@@ -3583,7 +3583,7 @@ LABEL_108:
               }
               if ( ObpTraceFlags )
               {
-                ObpPushStackInfo((_DWORD)v98 - 48);
+                ObpPushStackInfo((__int64)&v98[-1].ExtendedFeatureDisableMask, 0, 1u, v95);
               }
               v112 = _InterlockedExchangeAdd64(
                        (volatile signed __int64 *)&v98[-1].ExtendedFeatureDisableMask,
@@ -3836,7 +3836,7 @@ LABEL_122:
       }
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v115 - 48);
+        ObpPushStackInfo(v115 - 48, 0, 1u, v11);
       }
       v142 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v115 - 48), 0xFFFFFFFFFFFFFFFFuLL);
       v113 = v142 <= 1;
@@ -4231,7 +4231,7 @@ LABEL_59:
               *((_BYTE *)v45 + v58 + 92) = 1;
               if ( !(BYTE1(**(_QWORD **)(*v45 + 56)) == 1 ? ExpHpGCScheduledNonPaged : ExpHpGCScheduledPaged) )
               {
-                RtlpHpEnvCompactionSchedule(*(_QWORD *)(*v45 + 56));
+                RtlpHpEnvCompactionSchedule(*(_QWORD **)(*v45 + 56));
               }
             }
             if ( BYTE2(BugCheckParameter3_4) == 1 )

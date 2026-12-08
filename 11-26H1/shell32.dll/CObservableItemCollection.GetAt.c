@@ -96,9 +96,10 @@ LABEL_29:
         v20 = 0;
         v14 = CObservableItemCollectionSink::MapIndex(*((RTL_SRWLOCK **)this + 23), v4, v7, &v20);
         v15 = v20;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
         {
-          WPP_SF_qddd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, v22, (__int64)this, v4, v22, v20);
+          WPP_SF_qddd(WPP_GLOBAL_Control->Logger, 0x11u, v22, (__int64)this, v4, v22, v20);
         }
         if ( !v14 )
         {
@@ -120,14 +121,14 @@ LABEL_28:
         }
         CurrentVersion = 0;
         *a3 = 0LL;
-        if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
         {
           goto LABEL_33;
         }
-        if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           WPP_SF_q(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x12u,
             (__int64)&WPP_fea04c2d41103fcae52dd3504ca0936b_Traceguids,
             (__int64)this);
@@ -136,11 +137,12 @@ LABEL_28:
     }
   }
 LABEL_30:
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
   {
     LODWORD(v19) = CurrentVersion;
     LODWORD(v18) = v4;
-    WPP_SF_qdqd(*((_QWORD *)WPP_GLOBAL_Control + 2), v6, v7, (__int64)this, v18, *a3, v19);
+    WPP_SF_qdqd(WPP_GLOBAL_Control->Logger, v6, v7, (__int64)this, v18, *a3, v19);
   }
 LABEL_33:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);

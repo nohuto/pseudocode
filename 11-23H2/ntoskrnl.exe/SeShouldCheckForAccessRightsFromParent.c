@@ -33,7 +33,7 @@ BOOLEAN SeShouldCheckForAccessRightsFromParent(
     if ( TrustLabelAce != -8 )
     {
       DominatesTrust = 0;
-      TokenTrustLevel = (void *)SepLocateTokenTrustLevel((__int64 *)&AccessState->SubjectSecurityContext);
+      TokenTrustLevel = (void *)SepLocateTokenTrustLevel(&AccessState->SubjectSecurityContext);
       RtlSidDominatesForTrust(TokenTrustLevel, v10, &DominatesTrust);
       v4 = DominatesTrust;
     }

@@ -7,16 +7,21 @@
  *     ??$ndisIterativeDPGetNumNbls@$01@@YAKPEAU_NET_BUFFER_LIST@@@Z
  */
 
-__int64 __fastcall ndisIterativeDPAddNblsToTracker<2>(_QWORD *a1, __int64 *a2, int a3, int a4, unsigned int a5)
+__int64 __fastcall ndisIterativeDPAddNblsToTracker<2>(
+        _QWORD *a1,
+        struct _NET_BUFFER_LIST *a2,
+        int a3,
+        int a4,
+        unsigned int a5)
 {
   __int64 result; // rax
   __int64 v6; // rcx
   int v7; // eax
   __int64 v8; // rdx
-  _QWORD *v9; // rcx
+  __int64 *v9; // rcx
   _QWORD *v10; // r9
   unsigned int v11; // r8d
-  __int64 v12; // rcx
+  unsigned __int64 Alignment; // rcx
 
   result = (__int64)(a1 + 1);
   if ( !*a1 )
@@ -30,14 +35,14 @@ __int64 __fastcall ndisIterativeDPAddNblsToTracker<2>(_QWORD *a1, __int64 *a2, i
     *(_QWORD *)(v6 + 112) = a2;
 LABEL_12:
     *(_QWORD *)result = a2;
-    a2[14] = 0LL;
-    v12 = *a2;
-    *((_DWORD *)a2 + 33) = a3;
-    *((_DWORD *)a2 + 35) = a4;
-    if ( v12 )
+    a2->Scratch = 0LL;
+    Alignment = a2->Link.Alignment;
+    a2->ChildRefCount = a3;
+    a2->Status = a4;
+    if ( Alignment )
     {
       result = a5;
-      *(_QWORD *)(v12 + 112) = a5;
+      *(_QWORD *)(Alignment + 112) = a5;
     }
     return result;
   }
@@ -52,7 +57,7 @@ LABEL_12:
   if ( *v9 )
   {
     result = v11;
-    *(_QWORD *)(*v9 + 112LL) = v11;
+    *(_QWORD *)(*v9 + 112) = v11;
   }
   return result;
 }

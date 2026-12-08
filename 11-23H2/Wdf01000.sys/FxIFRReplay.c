@@ -47,7 +47,7 @@ void __fastcall FxIFRReplay(unsigned __int64 LoggerHandle)
   fxGlobalsForReplay.WdfLogHeader = 0LL;
   if ( LoggerHandle )
   {
-    if ( unk_1C009FF60 )
+    if ( FxLibraryGlobals.IfrDisabled )
     {
       WPP_IFR_SF_(&fxGlobalsForReplay, 2u, 0x16u, 0xEu, WPP_TracingIfrReplay_cpp_Traceguids);
     }

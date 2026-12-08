@@ -10,11 +10,11 @@
  *     ExAcquireAutoExpandPushLockExclusive
  */
 
-ULONG __fastcall MiLockAweVadsExclusive(__int64 a1)
+ULONG __fastcall MiLockAweVadsExclusive(struct _KTHREAD *a1)
 {
-  __int64 v2; // rcx
+  unsigned __int64 v2; // rcx
 
-  v2 = *(_QWORD *)(*(_QWORD *)(a1 + 184) + 1680LL);
-  --*(_WORD *)(a1 + 486);
+  v2 = a1->ApcState.Process[1].ActiveProcessors.StaticBitmap[28];
+  --a1->SpecialApcDisable;
   return ExAcquireAutoExpandPushLockExclusive(v2 + 392, 0LL);
 }

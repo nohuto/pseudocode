@@ -32,7 +32,7 @@ __int64 __fastcall SepInsertOrReferenceSharedSidEntries(unsigned int **a1, unsig
   ULONG_PTR v17; // r8
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v18; // rdi
   __int64 v19; // rax
-  volatile signed __int64 *v20; // rdi
+  _EX_RUNDOWN_REF *v20; // rdi
   unsigned int v23; // [rsp+78h] [rbp+20h]
 
   CurrentThread = KeGetCurrentThread();
@@ -119,7 +119,7 @@ LABEL_16:
     while ( v8 );
   }
 LABEL_23:
-  v20 = (volatile signed __int64 *)g_SepSidMapping;
+  v20 = (_EX_RUNDOWN_REF *)g_SepSidMapping;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)g_SepSidMapping, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v20);

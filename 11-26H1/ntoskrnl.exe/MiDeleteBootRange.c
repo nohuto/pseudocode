@@ -21,7 +21,7 @@ void __fastcall MiDeleteBootRange(unsigned __int64 a1, __int64 a2)
 {
   __int64 v2; // r14
   unsigned __int64 v4; // r12
-  char *AnyMultiplexedVm; // rbp
+  _KPROCESS *AnyMultiplexedVm; // rbp
   __int64 v6; // rdx
   __int64 v7; // rcx
   unsigned __int64 v8; // rbx
@@ -50,7 +50,7 @@ void __fastcall MiDeleteBootRange(unsigned __int64 a1, __int64 a2)
   v2 = a2;
   memset(v24, 0, sizeof(v24));
   v4 = (((a1 - 8 + 8 * a2) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
   MiDecommitPages(a1, v6, 0LL, 0LL, 0LL, 32, 0LL, (__int64)v24);
   v7 = *(_QWORD *)&v24[0];
   if ( *(_QWORD *)&v24[0] != v2 )
@@ -59,7 +59,7 @@ void __fastcall MiDeleteBootRange(unsigned __int64 a1, __int64 a2)
   }
   *(_QWORD *)&v24[0] = v7;
   v8 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v10 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  v10 = MiLockWorkingSetShared(AnyMultiplexedVm);
   if ( v8 <= v4 )
   {
     v11 = 0LL;
@@ -171,7 +171,7 @@ LABEL_40:
         MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v23);
         MiReturnSystemVa((__int64)(v8 << 25) >> 16 << 25 >> 16, ((__int64)(v8 << 25) >> 16 << 25 >> 16) + 0x200000, 11);
         v11 = 0LL;
-        v10 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+        v10 = MiLockWorkingSetShared(AnyMultiplexedVm);
       }
     }
     goto LABEL_40;

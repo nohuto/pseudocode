@@ -43,10 +43,10 @@ void __fastcall NtfsCreateAttribute(
   __int64 v18; // rcx
   __int64 v19; // rax
   char v20; // r13
-  __int64 v21; // r9
+  unsigned __int8 *v21; // r9
   PVOID v22; // rcx
   __int16 v23; // bx
-  __int64 v24; // rbx
+  unsigned __int8 *v24; // rbx
   __int64 v25; // r9
   __int64 v26; // r8
   LARGE_INTEGER *v27; // r13
@@ -156,7 +156,7 @@ LABEL_18:
     v31 = *v16;
     v32 = v14 | *v16 & 0x4000;
     v14 = v32;
-    v21 = (__int64)a6;
+    v21 = a6;
     a7 = a6;
     if ( a6 )
     {
@@ -177,12 +177,12 @@ LABEL_18:
         *(_QWORD *)(a1 + 16) |= 4uLL;
         NtfsPostUsnChangeWithOverrideOption(a1, a4, 0x8000, 0, 0LL, 0LL, 0LL);
       }
-      v21 = (__int64)a7;
+      v21 = a7;
     }
   }
   else
   {
-    v21 = (__int64)a6;
+    v21 = a6;
     a7 = a6;
   }
   if ( (v14 & 0x80FF) != 0 )
@@ -193,13 +193,13 @@ LABEL_18:
     {
       v30 = 16 << *(_DWORD *)(v29 + 488);
     }
-    v21 = -v30 & (unsigned __int64)((int)(v30 - 1) + v21);
-    a7 = (unsigned __int8 *)v21;
-    a6 = (unsigned __int8 *)v21;
+    v21 = (unsigned __int8 *)(-v30 & (unsigned __int64)&v21[v30 - 1]);
+    a7 = v21;
+    a6 = v21;
   }
   if ( v20 || v21 )
   {
-    v35 = v21;
+    v35 = (__int64)v21;
     if ( v14 < 0 )
     {
       v35 = 0LL;
@@ -259,7 +259,7 @@ LABEL_18:
   NtfsUpdateScbFromAttribute(a1, a4, (__int64)v22);
   if ( v23 )
   {
-    v24 = (__int64)a7;
+    v24 = a7;
     if ( a7 )
     {
       if ( !*v15 )
@@ -347,7 +347,7 @@ LABEL_18:
                    *(_DWORD *)(*(_QWORD *)(a3 + 96) + 360LL));
         *v15 = 1;
       }
-      NtfsAddSparseAllocation(a1, 0LL, a4, 0LL, v24);
+      NtfsAddSparseAllocation(a1, 0LL, a4, 0LL, (__int64)v24);
     }
   }
   if ( v40[2] )

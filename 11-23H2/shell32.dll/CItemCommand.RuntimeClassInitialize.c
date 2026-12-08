@@ -44,7 +44,7 @@ LABEL_6:
         *((_DWORD *)this + 61) = a5;
         *((_BYTE *)this + 240) = a2;
         Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)this + 32, (__int64)a3);
-        Microsoft::WRL::ComPtr<IContextMenu>::operator=((__int64 *)this + 31, (__int64)a4);
+        Microsoft::WRL::ComPtr<IContextMenu>::operator=((__int64 *)this + 31, a4);
         return (unsigned int)v13;
       }
     }

@@ -23,7 +23,7 @@ HPOWERNOTIFY *__fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopSle
   int v7; // eax
   _QWORD Recipient[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  HPOWERNOTIFY *v11; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK v11; // [rsp+40h] [rbp+8h] BYREF
   __int64 *v12; // [rsp+48h] [rbp+10h] BYREF
 
   SystemSettings::RemoteDesktopHandlers::RemoteDesktopCheckBoxLinkHandler::RemoteDesktopCheckBoxLinkHandler(
@@ -31,7 +31,7 @@ HPOWERNOTIFY *__fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopSle
     L"SystemSettings_RemoteDesktop_CheckBox_Sleep_Description",
     a3,
     L"shell:::{025A5937-A6BE-4686-A844-36FE4BEC8B6D}");
-  v11 = this;
+  v11.Ptr = this;
   *this = &SystemSettings::RemoteDesktopHandlers::RemoteDesktopSleepHandler::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
   this[30] = 0LL;
   this[1] = &SystemSettings::Personalization::ThemePreviewItem::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource,SystemSettings::DataModel::ISettingItemTelemetry,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
@@ -40,7 +40,7 @@ HPOWERNOTIFY *__fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopSle
   this[4] = &SystemSettings::Personalization::TextInput_CustomTheme_TouchKeyboard_Preview_Button::`vftable'{for `SystemSettings::DataModel::ISettingItem2'};
   this[5] = &SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
   this[31] = 0LL;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
   v12 = (__int64 *)(this + 31);
   v4 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v12);
   v5 = Microsoft::WRL::AsWeak<SystemSettings::DataModel::ISettingItem>(

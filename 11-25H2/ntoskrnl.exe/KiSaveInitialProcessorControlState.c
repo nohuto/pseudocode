@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall KiSaveInitialProcessorControlState(__int64 _RCX)
+__int64 __fastcall KiSaveInitialProcessorControlState(_KPROCESSOR_STATE *_RCX)
 {
   unsigned __int64 v1; // rax
   unsigned __int64 v2; // rax
@@ -15,22 +15,22 @@ __int64 __fastcall KiSaveInitialProcessorControlState(__int64 _RCX)
   __int64 result; // rax
 
   v1 = __readcr0();
-  *(_QWORD *)_RCX = v1;
+  _RCX->SpecialRegisters.Cr0 = v1;
   v2 = __readcr2();
-  *(_QWORD *)(_RCX + 8) = v2;
+  _RCX->SpecialRegisters.Cr2 = v2;
   v3 = __readcr3();
-  *(_QWORD *)(_RCX + 16) = v3;
+  _RCX->SpecialRegisters.Cr3 = v3;
   v4 = __readcr4();
-  *(_QWORD *)(_RCX + 24) = v4;
+  _RCX->SpecialRegisters.Cr4 = v4;
   result = KeGetCurrentIrql();
-  *(_QWORD *)(_RCX + 160) = result;
-  __sgdt((void *)(_RCX + 86));
-  __sidt((void *)(_RCX + 102));
+  _RCX->SpecialRegisters.Cr8 = result;
+  __sgdt(&_RCX->SpecialRegisters.Gdtr.Limit);
+  __sidt(&_RCX->SpecialRegisters.Idtr.Limit);
   __asm
   {
     str     word ptr [rcx+70h]
     sldt    word ptr [rcx+72h]
   }
-  *(_DWORD *)(_RCX + 116) = _mm_getcsr();
+  _RCX->SpecialRegisters.MxCsr = _mm_getcsr();
   return result;
 }

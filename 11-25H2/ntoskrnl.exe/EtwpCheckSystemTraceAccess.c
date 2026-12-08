@@ -17,6 +17,6 @@ __int64 __fastcall EtwpCheckSystemTraceAccess(__int64 a1, ACCESS_MASK a2)
   }
   else
   {
-    return EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, a2, 0LL);
+    return EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, a2, 0LL);
   }
 }

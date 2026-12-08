@@ -30,7 +30,7 @@ __int64 __fastcall NvmeAdapterSetSystemPowerCompletion(__int64 a1)
   int v19; // eax
 
   v1 = 1;
-  NvmeAdapter = GetNvmeAdapter(a1);
+  NvmeAdapter = GetNvmeAdapter((_DEVICE_OBJECT *)a1);
   v5 = *(_DWORD *)(v3 + 48);
   v6 = NvmeAdapter;
   if ( v5 < 0 )

@@ -75,7 +75,7 @@ char __fastcall KeRegisterObjectDpc(__int64 a1, ULONG_PTR a2, __int64 a3, char a
     *(_BYTE *)(a3 + 17) = 5;
     KiInsertQueueDpc(a2, a1, a3, 0LL, 0);
     _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-    KiExitDispatcher((__int64)KeGetCurrentPrcb(), 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
+    KiExitDispatcher(KeGetCurrentPrcb(), 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
   }
   return v11;
 }

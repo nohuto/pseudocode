@@ -12,7 +12,7 @@
 LONG __fastcall IppLocalitySetOtherStatefulAddressConfig(__int128 *a1, _RTL_DYNAMIC_HASH_TABLE_ENTRY *a2)
 {
   KIRQL v2; // bl
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY NetworkTableEntry; // r10
+  _RTL_DYNAMIC_HASH_TABLE_ENTRY *NetworkTableEntry; // r10
   char v4; // di
   LONG result; // eax
   bool v7; // zf

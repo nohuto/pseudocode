@@ -76,15 +76,9 @@ __int64 __fastcall CFrameApplicationPresentation::RuntimeClassInitialize(
     v11 = v13(v12, a2, a3, &v27);
     if ( v11 < 0 )
     {
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_Sd(
-          *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-          0xAu,
-          &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids,
-          a2,
-          a3);
+        WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids, a2, a3);
       }
     }
     else
@@ -172,12 +166,11 @@ __int64 __fastcall CFrameApplicationPresentation::RuntimeClassInitialize(
               (char *)this + 648);
     }
   }
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(v24) = a3;
     WPP_SF_Sdd(
-      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+      WPP_GLOBAL_Control->Logger,
       0xBu,
       &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids,
       a2,

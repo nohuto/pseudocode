@@ -31,10 +31,10 @@ __int64 __fastcall RtlpConsoleFallbackNameFromLocaleName(
   int v18; // r14d
   unsigned int v19; // eax
   int v20; // edx
-  const WCHAR *v21; // rdx
+  wchar_t *v21; // rdx
   __int16 i; // cx
   wchar_t *v24; // rbx
-  const wchar_t *v25; // rsi
+  wchar_t *v25; // rsi
   int v26; // eax
   __int64 v27; // rax
   int v28; // r13d

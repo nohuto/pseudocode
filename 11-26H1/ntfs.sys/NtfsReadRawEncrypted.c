@@ -332,7 +332,7 @@ LABEL_14:
   }
   v19 = *(_QWORD *)(v6.QuadPart + 32);
   Length = *(_DWORD *)(v6.QuadPart + 16);
-  v20 = (LARGE_INTEGER *)NtfsMapUserBuffer(a2, 16);
+  v20 = (LARGE_INTEGER *)NtfsMapUserBuffer((PIRP)a2, 16);
   if ( !*(_QWORD *)(a2 + 8) )
   {
     v4 = *(_BYTE *)(a2 + 64);

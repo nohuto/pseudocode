@@ -32,7 +32,7 @@ __int64 __fastcall CIconLoader::LoadIconW(
   struct IIconLoadingFunctions *v12; // rcx
   int v13; // eax
   struct IIconLoadingFunctions *v14; // rcx
-  __int64 (__fastcall *v15)(struct IApplicationView *, GUID *, __int64 *); // rbx
+  int (__fastcall *v15)(struct IApplicationView *, GUID *, CWin32ApplicationView **); // rbx
   __int64 *v16; // rax
   int v17; // eax
   __int64 v18; // rdx
@@ -51,9 +51,9 @@ __int64 __fastcall CIconLoader::LoadIconW(
   if ( v7((struct IApplicationView *)a2, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, v8) < 0 )
   {
     v20 = 0LL;
-    v15 = (__int64 (__fastcall *)(struct IApplicationView *, GUID *, __int64 *))**a2;
-    v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v20);
-    v17 = v15((struct IApplicationView *)a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v16);
+    v15 = **a2;
+    v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v20);
+    v17 = v15((struct IApplicationView *)a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, (CWin32ApplicationView **)v16);
     v11 = v17;
     if ( v17 >= 0 )
     {

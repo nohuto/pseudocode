@@ -13,13 +13,13 @@ unsigned __int64 __fastcall lambda_2c25b7b9a89fbc49c9e3f36f5a02f98b_::operator()
 {
   __int64 v2; // rbp
   __int64 v3; // rsi
-  __int64 v4; // rbx
+  PVOID Ptr; // rbx
   __int64 v5; // rcx
   unsigned __int64 result; // rax
   __int128 v7; // xmm1
   __int128 v8; // [rsp+30h] [rbp-48h] BYREF
   _BYTE v9[24]; // [rsp+40h] [rbp-38h]
-  __int64 v10; // [rsp+80h] [rbp+8h] BYREF
+  RTL_SRWLOCK v10; // [rsp+80h] [rbp+8h] BYREF
   __int64 v11; // [rsp+88h] [rbp+10h] BYREF
 
   v11 = a1[3];
@@ -29,7 +29,7 @@ unsigned __int64 __fastcall lambda_2c25b7b9a89fbc49c9e3f36f5a02f98b_::operator()
     &v11);
   v2 = 0LL;
   v3 = 0LL;
-  v4 = v10;
+  Ptr = v10.Ptr;
   while ( 1 )
   {
     v5 = *a1;
@@ -46,15 +46,15 @@ unsigned __int64 __fastcall lambda_2c25b7b9a89fbc49c9e3f36f5a02f98b_::operator()
       v2 = v7;
     }
     v8 = *(_OWORD *)&v9[8];
-    (*(void (__fastcall **)(__int64, _QWORD, __int64, __int128 *, int))(*(_QWORD *)v4 + 56LL))(
-      v4,
+    (*(void (__fastcall **)(PVOID, _QWORD, __int64, __int128 *, int))(*(_QWORD *)Ptr + 56LL))(
+      Ptr,
       v7,
       v2,
       &v8,
       (_DWORD)v3 != 0 ? 8 : 4);
     v3 = (unsigned int)(v3 + 1);
   }
-  if ( v4 )
+  if ( Ptr )
   {
     return winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
   }

@@ -22,7 +22,7 @@ _BOOL8 __fastcall ShouldAllowLibraryEditing(struct IShellItem *a1)
   struct IShellItemVtbl *lpVtbl; // rax
   struct ILibraryDescription *v5; // [rsp+30h] [rbp-18h] BYREF
 
-  v2 = IsItemInNamespace((__int64 *)a1, &CLSID_UsersLibrariesFolder);
+  v2 = IsItemInNamespace(a1, &CLSID_UsersLibrariesFolder);
   if ( v2 )
   {
     LODWORD(v5) = 0;
@@ -47,7 +47,7 @@ _BOOL8 __fastcall ShouldAllowLibraryEditing(struct IShellItem *a1)
       v2 = DoesCurrentUserOwnLibrary(v5);
       if ( v2 )
       {
-        v2 = !IsItemInNamespace((__int64 *)a1, &CLSID_PublishedItemsFolder);
+        v2 = !IsItemInNamespace(a1, &CLSID_PublishedItemsFolder);
       }
       (*(void (__fastcall **)(struct ILibraryDescription *))(*(_QWORD *)v5 + 16LL))(v5);
     }

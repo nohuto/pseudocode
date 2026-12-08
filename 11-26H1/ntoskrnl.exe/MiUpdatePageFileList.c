@@ -38,7 +38,7 @@ void __fastcall MiUpdatePageFileList(__int64 a1, char a2)
   }
   if ( (a2 & 1) == 0 )
   {
-    RtlAvlRemoveNode(&qword_140E36300, (__int64)v4);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E36300, (__int64)v4);
     goto LABEL_14;
   }
   v6 = *(_QWORD *)(a1 + 24);
@@ -66,7 +66,7 @@ LABEL_12:
   }
   v7 = 1;
 LABEL_10:
-  RtlAvlInsertNodeEx(&qword_140E36300, (unsigned __int64)v8, v7, v4);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)&qword_140E36300, (unsigned __int64)v8, v7, v4);
 LABEL_14:
   if ( v5 == 17 )
   {

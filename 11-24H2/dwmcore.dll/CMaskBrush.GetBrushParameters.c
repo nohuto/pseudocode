@@ -40,7 +40,7 @@ __int64 __fastcall CMaskBrush::GetBrushParameters(CMaskBrush *this, struct CBrus
   struct CBrushDrawListGenerator *v16; // r8
   CSurfaceBrush *v17; // rcx
   unsigned int v18; // xmm1_4
-  __int64 (__fastcall *v19)(CSurfaceBrush *, struct CBrushDrawListGenerator *); // rax
+  __int64 (__fastcall *v19)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CBrushDrawListGenerator *); // rax
   signed __int32 v20; // eax
   CSurfaceDrawListBrush *v21; // rcx
   __int64 v22; // rax
@@ -178,7 +178,7 @@ __int64 __fastcall CMaskBrush::GetBrushParameters(CMaskBrush *this, struct CBrus
         v34 = &v26;
         v35 = 4LL;
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_MASKBRUSH_DRAW_ERROR_INVALID_INPUT,
           (__int64)v16,
           2u,
@@ -225,22 +225,22 @@ __int64 __fastcall CMaskBrush::GetBrushParameters(CMaskBrush *this, struct CBrus
     *(_QWORD *)&v32[8] = 0x3F8000003F800000LL;
     *(_DWORD *)&v32[16] = 1065353216;
     *(_DWORD *)&v32[20] = 1065353216;
-    v19 = *(__int64 (__fastcall **)(CSurfaceBrush *, struct CBrushDrawListGenerator *))(*(_QWORD *)v17 + 336LL);
-    if ( v19 == CSurfaceBrush::GetBrushParameters )
+    v19 = *(__int64 (__fastcall **)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CBrushDrawListGenerator *))(*(_QWORD *)v17 + 336LL);
+    if ( (char *)v19 == (char *)CSurfaceBrush::GetBrushParameters )
     {
       v20 = CSurfaceBrush::GetBrushParameters(v17, (struct CBrushDrawListGenerator *)&v27);
     }
-    else if ( v19 == CNineGridBrush::GetBrushParameters )
+    else if ( (char *)v19 == (char *)CNineGridBrush::GetBrushParameters )
     {
       v20 = CNineGridBrush::GetBrushParameters(v17, (struct CBrushDrawListGenerator *)&v27);
     }
-    else if ( (char *)v19 == (char *)CBitmapRenderStrategy::GetBrushParameters )
+    else if ( v19 == CBitmapRenderStrategy::GetBrushParameters )
     {
       v20 = CBitmapRenderStrategy::GetBrushParameters(v17, (const struct CSurfaceBrush *)&v27, v16);
     }
     else
     {
-      v20 = v19(v17, (struct CBrushDrawListGenerator *)&v27);
+      v20 = ((__int64 (__fastcall *)(CSurfaceBrush *, __int64 *))v19)(v17, &v27);
     }
     v7 = v20;
     if ( v20 >= 0 )

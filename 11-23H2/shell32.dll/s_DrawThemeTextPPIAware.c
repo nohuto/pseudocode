@@ -48,7 +48,7 @@ __int64 __fastcall s_DrawThemeTextPPIAware(HTHEME hTheme, int a2, __int64 a3, __
   int yoriginDest; // [rsp+8Ch] [rbp-74h]
   int wDest; // [rsp+90h] [rbp-70h]
   int xoriginDest; // [rsp+94h] [rbp-6Ch]
-  void *v40; // [rsp+98h] [rbp-68h]
+  HTHEME v40; // [rsp+98h] [rbp-68h]
   __int64 v41; // [rsp+A0h] [rbp-60h]
   __int64 v42; // [rsp+A8h] [rbp-58h]
   tagRECT v43; // [rsp+B0h] [rbp-50h] BYREF
@@ -214,7 +214,7 @@ LABEL_33:
                     v28,
                     v27,
                     v17,
-                    (__int64)&v53,
+                    &v53,
                     &v54,
                     &v43),
           Error >= 0)

@@ -36,7 +36,7 @@ void __fastcall ndisDataPathExpandStackCallback<0,void (void *,_NET_BUFFER_LIST 
       {
         if ( (*((_DWORD *)CompContext + 14) & 1) != 0 )
         {
-          PktMonClientNblLogNdis((__int64)&v8->PktMonEdgeUpper, v5, a3, 2LL);
+          PktMonClientNblLogNdis(&v8->PktMonEdgeUpper, v5, a3, 2LL);
         }
       }
     }

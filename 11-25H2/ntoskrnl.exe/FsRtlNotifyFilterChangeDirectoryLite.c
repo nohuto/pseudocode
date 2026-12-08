@@ -38,8 +38,8 @@ void __fastcall FsRtlNotifyFilterChangeDirectoryLite(
   char *Pool2; // rbx
   char v18; // cl
   int LowPart; // eax
-  _QWORD *v20; // rax
-  _QWORD *v21; // rcx
+  __int64 *v20; // rax
+  __int64 **v21; // rcx
   struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *p_ListEntry; // rax
   struct _LIST_ENTRY *v23; // rdx
   __int16 v24; // cx
@@ -149,9 +149,9 @@ LABEL_12:
       {
         ObfReferenceObjectWithTag(*((PVOID *)Pool2 + 15), 'tNsF');
       }
-      v20 = Pool2 + 32;
-      v21 = *(_QWORD **)(a2 + 8);
-      if ( *v21 != a2 )
+      v20 = (__int64 *)(Pool2 + 32);
+      v21 = *(__int64 ***)(a2 + 8);
+      if ( *v21 != (__int64 *)a2 )
       {
         __fastfail(3u);
       }
@@ -175,7 +175,7 @@ LABEL_12:
     v23->Flink = &p_ListEntry->ListEntry;
     *((_QWORD *)Pool2 + 7) = p_ListEntry;
     _InterlockedAdd((volatile signed __int32 *)Pool2 + 28, v14);
-    FsRtlNotifySetCancelRoutine((__int64)v12, 0LL);
+    FsRtlNotifySetCancelRoutine(v12, 0LL);
     goto LABEL_36;
   }
   FsRtlCheckNotifyForDeleteLite((_QWORD **)a2);

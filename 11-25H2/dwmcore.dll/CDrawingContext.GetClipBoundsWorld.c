@@ -22,7 +22,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CDrawingContext::GetClipBoundsWorld(__int64 a1, float *a2)
+__int64 __fastcall CDrawingContext::GetClipBoundsWorld(__int64 a1, _EVENT_DATA_DESCRIPTOR *a2)
 {
   __int64 result; // rax
   int v5; // eax
@@ -37,7 +37,7 @@ __int64 __fastcall CDrawingContext::GetClipBoundsWorld(__int64 a1, float *a2)
   float v14; // xmm0_4
   __int64 v15; // rcx
   struct D2D_SIZE_U (__fastcall *v16)(__int64, int *); // rax
-  float v17; // xmm1_4
+  ULONG v17; // xmm1_4
   int v18; // eax
   int v19; // [rsp+48h] [rbp+20h] BYREF
   int v20; // [rsp+4Ch] [rbp+24h]
@@ -45,7 +45,7 @@ __int64 __fastcall CDrawingContext::GetClipBoundsWorld(__int64 a1, float *a2)
   result = *(_QWORD *)(a1 + 752);
   if ( result == *(_QWORD *)(a1 + 744) )
   {
-    *(_OWORD *)a2 = TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::sc_rcInfinite;
+    *a2 = (_EVENT_DATA_DESCRIPTOR)TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::sc_rcInfinite;
   }
   else
   {
@@ -54,11 +54,11 @@ __int64 __fastcall CDrawingContext::GetClipBoundsWorld(__int64 a1, float *a2)
       v5 = *(_DWORD *)(a1 + 3120);
       if ( v5 )
       {
-        *(_OWORD *)a2 = *(_OWORD *)(*(_QWORD *)(a1 + 3112) + 16LL * (unsigned int)(v5 - 1));
+        *a2 = *(_EVENT_DATA_DESCRIPTOR *)(*(_QWORD *)(a1 + 3112) + 16LL * (unsigned int)(v5 - 1));
       }
       else
       {
-        *(_OWORD *)a2 = TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::sc_rcInfinite;
+        *a2 = (_EVENT_DATA_DESCRIPTOR)TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::sc_rcInfinite;
       }
     }
     else
@@ -73,11 +73,11 @@ __int64 __fastcall CDrawingContext::GetClipBoundsWorld(__int64 a1, float *a2)
       {
         v16(v15, &v19);
       }
-      v17 = (float)v19;
+      *(float *)&v17 = (float)v19;
       v18 = v20;
-      *(_QWORD *)a2 = 0LL;
-      a2[2] = v17;
-      a2[3] = (float)v18;
+      a2->Ptr = 0LL;
+      a2->Size = v17;
+      *(float *)&a2->Reserved = (float)v18;
     }
     result = *(_QWORD *)(a1 + 752);
     if ( result != *(_QWORD *)(a1 + 744) && *(_QWORD *)(result - 168) )
@@ -93,37 +93,37 @@ __int64 __fastcall CDrawingContext::GetClipBoundsWorld(__int64 a1, float *a2)
       {
         v7 = (__m128)_xmm;
       }
-      v8 = *a2;
-      if ( v7.m128_f32[0] > *a2 )
+      v8 = *(float *)&a2->Ptr;
+      if ( v7.m128_f32[0] > *(float *)&a2->Ptr )
       {
-        *a2 = v7.m128_f32[0];
+        LODWORD(a2->Ptr) = v7.m128_i32[0];
         v8 = v7.m128_f32[0];
       }
-      v9 = a2[1];
+      v9 = *((float *)&a2->Ptr + 1);
       v10 = _mm_shuffle_ps(v7, v7, 85).m128_f32[0];
       if ( v10 > v9 )
       {
-        a2[1] = v10;
+        *((float *)&a2->Ptr + 1) = v10;
         v9 = v10;
       }
-      v11 = a2[2];
+      v11 = *(float *)&a2->Size;
       v12 = _mm_shuffle_ps(v7, v7, 170).m128_f32[0];
       if ( v11 > v12 )
       {
-        a2[2] = v12;
+        *(float *)&a2->Size = v12;
         v11 = v12;
       }
-      v13 = a2[3];
+      v13 = *(float *)&a2->Reserved;
       v14 = _mm_shuffle_ps(v7, v7, 255).m128_f32[0];
       if ( v13 > v14 )
       {
-        a2[3] = v14;
+        *(float *)&a2->Reserved = v14;
         v13 = v14;
       }
       if ( v11 <= v8 || v13 <= v9 )
       {
-        *((_QWORD *)a2 + 1) = 0LL;
-        *(_QWORD *)a2 = 0LL;
+        *(_QWORD *)&a2->Size = 0LL;
+        a2->Ptr = 0LL;
       }
     }
   }

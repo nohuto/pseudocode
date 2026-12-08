@@ -41,7 +41,7 @@ __int64 __fastcall MulTransparentBlt(
   Gre::Base *v19; // rcx
   int v20; // edi
   SURFOBJ *v21; // r8
-  CLIPOBJ *v22; // rsi
+  void *v22; // rsi
   int v23; // edi
   __int64 v24; // r15
   PVOID *p_pvScan0; // r9
@@ -59,9 +59,9 @@ __int64 __fastcall MulTransparentBlt(
   __int64 v37; // rcx
   ULONG *v38; // r11
   int inited; // eax
-  int v40; // r9d
+  ULONG v40; // r9d
   unsigned int v41; // eax
-  int NearestIndexFromColorref; // eax
+  ULONG NearestIndexFromColorref; // eax
   BOOL (__stdcall *v43)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, RECTL *, ULONG, ULONG); // rcx
   BOOL v45; // [rsp+60h] [rbp-A0h]
   struct Gre::Base::SESSION_GLOBALS *v46; // [rsp+68h] [rbp-98h]
@@ -145,7 +145,7 @@ LABEL_58:
         goto LABEL_56;
       }
       v21 = psoSrc;
-      v22 = (CLIPOBJ *)a4;
+      v22 = a4;
       v23 = 0;
       v24 = *(_QWORD *)v63 - 24LL;
       p_pvScan0 = &psoSrc[-1].pvScan0;
@@ -240,7 +240,7 @@ LABEL_27:
         {
           v23 = 1;
 LABEL_45:
-          v22 = (CLIPOBJ *)a4;
+          v22 = a4;
           goto LABEL_46;
         }
         v31 = *((_DWORD *)p_pvScan0 + 24) == v11->iBitmapFormat;

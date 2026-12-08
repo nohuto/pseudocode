@@ -47,7 +47,7 @@ __int64 __fastcall AppResizeView::CommitResize(AppResizeView *this, const struct
                        *((_QWORD *)this + 8),
                        v23);
     v4 = *(__m128i *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                       v23,
+                       (struct tagRECT *)v23,
                        (__int64)this,
                        (__int64)&v20);
     v21 = v4;

@@ -123,7 +123,7 @@ __int64 __fastcall VirtualDesktopGestureWindow::CreateAdjacentDesktop(
   int v89[2]; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v90; // [rsp+68h] [rbp-98h] BYREF
   struct tagRECT v91; // [rsp+70h] [rbp-90h] BYREF
-  struct tagRECT v92; // [rsp+80h] [rbp-80h] BYREF
+  tagRECT v92; // [rsp+80h] [rbp-80h] BYREF
   __int64 v93; // [rsp+90h] [rbp-70h] BYREF
   int v94; // [rsp+98h] [rbp-68h] BYREF
   int BackgroundThumbnailFromThumbnailCache; // [rsp+9Ch] [rbp-64h] BYREF
@@ -419,7 +419,7 @@ LABEL_50:
         (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopgesturehandler.cpp",
         (const char *)(unsigned int)BackgroundThumbnail);
 LABEL_51:
-      __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((__int64)&v92);
+      __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(&v92);
       v27 = (__int64 *)&v87;
       goto LABEL_11;
     }
@@ -791,7 +791,7 @@ LABEL_99:
                   0x5C1u,
                   dwData,
                   0LL,
-                  VirtualDesktopGestureWindow::s_GetTrayBitmapResult,
+                  (SENDASYNCPROC)VirtualDesktopGestureWindow::s_GetTrayBitmapResult,
                   dwData) )
           {
             VirtualDesktopGestureWindow::GetTrayBitmapCallbackData::`scalar deleting destructor'((VirtualDesktopGestureWindow::GetTrayBitmapCallbackData *)dwData);
@@ -808,7 +808,7 @@ LABEL_99:
         CCoSimpleArray<ENUMERATED_WINDOW,4294967294,CSimpleArrayStandardCompareHelper<ENUMERATED_WINDOW>>::~CCoSimpleArray<ENUMERATED_WINDOW,4294967294,CSimpleArrayStandardCompareHelper<ENUMERATED_WINDOW>>((__int64)&v97);
         CCoSimpleArray<ENUMERATED_WINDOW,4294967294,CSimpleArrayStandardCompareHelper<ENUMERATED_WINDOW>>::~CCoSimpleArray<ENUMERATED_WINDOW,4294967294,CSimpleArrayStandardCompareHelper<ENUMERATED_WINDOW>>((__int64)&v101);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v89);
-        __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((__int64)&v92);
+        __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(&v92);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v87);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v85);
 LABEL_127:

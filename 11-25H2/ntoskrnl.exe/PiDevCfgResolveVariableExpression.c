@@ -76,7 +76,7 @@ __int64 __fastcall PiDevCfgResolveVariableExpression(__int64 a1, void *a2, __int
   char *v56; // r15
   char *v57; // rdx
   char *v58; // rcx
-  BOOL v59; // ecx
+  _BOOL8 v59; // rcx
   int v60; // ecx
   int v61; // ecx
   int v62; // ecx
@@ -112,7 +112,7 @@ __int64 __fastcall PiDevCfgResolveVariableExpression(__int64 a1, void *a2, __int
   int v92; // ecx
   int v93; // r8d
   unsigned int v94; // r9d
-  int v95; // eax
+  __int64 v95; // rax
   int v96; // ecx
   int v97; // ecx
   int v98; // ecx
@@ -143,7 +143,7 @@ __int64 __fastcall PiDevCfgResolveVariableExpression(__int64 a1, void *a2, __int
   int v123; // ecx
   int v124; // ecx
   unsigned int v125; // eax
-  BOOL v126; // ecx
+  _BOOL8 v126; // rcx
   char *v127; // rax
   char *v128; // r13
   bool v129; // zf
@@ -848,7 +848,7 @@ LABEL_117:
         }
         if ( v44 == 15 )
         {
-          v59 = RtlCompareUnicodeStrings(v43, v41 >> 1, v42, v19 >> 1, 1u) == 0;
+          LODWORD(v59) = RtlCompareUnicodeStrings(v43, v41 >> 1, v42, v19 >> 1, 1u) == 0;
           goto LABEL_117;
         }
         v45 = v44 - 1;
@@ -1135,7 +1135,7 @@ LABEL_192:
           }
           if ( v84 )
           {
-            v95 = v82 / v84;
+            LODWORD(v95) = v82 / v84;
 LABEL_187:
             LODWORD(v21) = v95;
 LABEL_50:
@@ -1287,7 +1287,12 @@ LABEL_280:
         }
         else
         {
-          v126 = RtlCompareUnicodeStrings(v114, (unsigned __int64)v113 >> 1, v116, (unsigned __int64)v115 >> 1, 1u) == 0;
+          LODWORD(v126) = RtlCompareUnicodeStrings(
+                            v114,
+                            (unsigned __int64)v113 >> 1,
+                            v116,
+                            (unsigned __int64)v115 >> 1,
+                            1u) == 0;
         }
         LODWORD(v21) = v126;
         goto LABEL_279;

@@ -34,7 +34,7 @@ __int64 __fastcall DesktopBlueLightReductionManager::PublishServices(
         (const char *)(unsigned int)v6,
         v8);
     }
-    wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 17, (__int64)a2);
+    wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 17, a2);
   }
   return 0LL;
 }

@@ -112,7 +112,7 @@ LABEL_22:
     }
     ppvOut = 0LL;
     v19 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-    v20 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&ppvOut);
+    v20 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&ppvOut);
     v21 = v19(a2, 0LL, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v20);
     v22 = retaddr;
     if ( v21 >= 0 )
@@ -156,7 +156,7 @@ LABEL_29:
     {
       ppvOut = 0LL;
       v11 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-      v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&ppvOut);
+      v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&ppvOut);
       v13 = v11(a2, 0LL, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v12);
       if ( v13 >= 0 )
       {

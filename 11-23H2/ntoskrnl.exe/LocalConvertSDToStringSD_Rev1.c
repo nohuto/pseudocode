@@ -28,11 +28,11 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
         wchar_t **a6,
         unsigned int *a7)
 {
-  int StringForSid; // r13d
+  ULONG StringForSid; // r13d
   unsigned int v9; // edi
   PSID v10; // r15
   PSID v11; // r12
-  __int64 *v12; // rsi
+  ACL *v12; // rsi
   __int16 v13; // bx
   int OwnerSecurityDescriptor; // eax
   unsigned int v15; // ebx
@@ -140,12 +140,12 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
     {
       return RtlNtStatusToDosError(SaclSecurityDescriptor);
     }
-    v12 = (__int64 *)Sacl;
+    v12 = Sacl;
     if ( (_BYTE)SaclPresent )
     {
       if ( Sacl )
       {
-        SddlFilterSacl((__int64 *)Sacl, 0LL, (unsigned int *)&Size, v15);
+        SddlFilterSacl(Sacl, 0LL, (unsigned int *)&Size, v15);
         v17 = SddlpAlloc((unsigned int)Size);
         v48 = v17;
         if ( !v17 )
@@ -154,7 +154,7 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
           goto LABEL_94;
         }
         SddlFilterSacl(v12, (__int64)v17, (unsigned int *)&Size, v15);
-        v12 = (__int64 *)v48;
+        v12 = (ACL *)v48;
       }
     }
   }
@@ -194,7 +194,7 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
     v20 = SaclPresent;
     if ( (_BYTE)SaclPresent )
     {
-      StringForSid = LocalConvertAclToString((__int64)v12, SaclPresent, 0, &v51, (unsigned int *)&Size, 0LL, 0LL, 0, 1);
+      StringForSid = LocalConvertAclToString(v12, SaclPresent, 0, &v51, (unsigned int *)&Size, 0LL, 0LL, 0, 1);
       if ( StringForSid )
       {
         goto LABEL_74;
@@ -204,16 +204,7 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
     v21 = DaclPresent;
     if ( DaclPresent )
     {
-      StringForSid = LocalConvertAclToString(
-                       (__int64)Dacl,
-                       DaclPresent,
-                       1,
-                       (PVOID *)&Src,
-                       (unsigned int *)&Size,
-                       0LL,
-                       0LL,
-                       0,
-                       1);
+      StringForSid = LocalConvertAclToString(Dacl, DaclPresent, 1, (PVOID *)&Src, (unsigned int *)&Size, 0LL, 0LL, 0, 1);
       if ( StringForSid )
       {
         goto LABEL_74;

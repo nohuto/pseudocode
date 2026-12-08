@@ -45,7 +45,7 @@ NTSTATUS RtlReportException(PEXCEPTION_RECORD ExceptionRecord, PCONTEXT ContextR
     v3 = 1;
   }
   v8 = RtlReportExceptionHelper(
-         (__int64)ExceptionRecord,
+         ExceptionRecord,
          ContextRecord,
          Flags,
          (LARGE_INTEGER *)((unsigned __int64)&v11 & -(__int64)(v3 != 0)));

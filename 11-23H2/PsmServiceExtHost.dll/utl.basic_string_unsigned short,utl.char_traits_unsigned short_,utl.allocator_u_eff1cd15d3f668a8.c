@@ -9,12 +9,12 @@
 
 _QWORD *__fastcall utl::basic_string<unsigned short,utl::char_traits<unsigned short>,utl::allocator<unsigned short>>::_GrowAlloc(
         _QWORD *a1,
-        _QWORD *a2,
+        EVENT_DESCRIPTOR *a2,
         unsigned __int64 a3)
 {
   __int64 v4; // rax
   unsigned __int64 v5; // rdi
-  unsigned __int64 v6; // rdi
+  ULONGLONG v6; // rdi
   __int64 v7; // rcx
   void *v8; // rax
 
@@ -43,9 +43,9 @@ _QWORD *__fastcall utl::basic_string<unsigned short,utl::char_traits<unsigned sh
 LABEL_11:
     v8 = operator new(2 * v7, (const struct std::nothrow_t *)&std::nothrow);
 LABEL_13:
-    *a2 = v8;
-    a2[1] = v6;
-    return a2;
+    *(_QWORD *)&a2->Id = v8;
+    a2->Keyword = v6;
+    return &a2->Id;
   }
   if ( a3 <= 0x3FFFFFFFFFFFFFF7LL )
   {
@@ -53,7 +53,7 @@ LABEL_13:
     v7 = 0x3FFFFFFFFFFFFFF8LL;
     goto LABEL_11;
   }
-  *a2 = 0LL;
-  a2[1] = 0LL;
-  return a2;
+  *(_QWORD *)&a2->Id = 0LL;
+  a2->Keyword = 0LL;
+  return &a2->Id;
 }

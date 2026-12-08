@@ -26,7 +26,7 @@ __int64 __fastcall ScaleImageWithWIC(
 
   v12 = a1;
   *a5 = 0LL;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v12);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&v12);
   if ( v12
     || (Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12),
         Instance = CoCreateInstance(

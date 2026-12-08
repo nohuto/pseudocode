@@ -11,9 +11,9 @@
 struct IUnknown *__fastcall winrt::impl::call_factory_cast<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions (*)(winrt::Windows::Foundation::IActivationFactory const &),winrt::WindowsUdk::UI::Shell::DismissShellViewOptions,winrt::Windows::Foundation::IActivationFactory,_lambda_0df55e773ac92632ea908e96f7e5a375_>(
         struct IUnknown *a1)
 {
-  void (__fastcall *v3)(__int64, __int64 *); // [rsp+48h] [rbp+10h] BYREF
+  struct IUnknown *(__fastcall *v3)(struct IUnknown *, __int64 *); // [rsp+48h] [rbp+10h] BYREF
 
-  v3 = (void (__fastcall *)(__int64, __int64 *))&qword_18092F9E8;
+  v3 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&qword_18092F9E8;
   _InterlockedIncrement64(&qword_18092F9E8);
   if ( winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions,winrt::Windows::Foundation::IActivationFactory> )
   {
@@ -25,11 +25,11 @@ struct IUnknown *__fastcall winrt::impl::call_factory_cast<winrt::WindowsUdk::UI
   else
   {
     _InterlockedDecrement64(&qword_18092F9E8);
-    v3 = (void (__fastcall *)(__int64, __int64 *))_lambda_0df55e773ac92632ea908e96f7e5a375_::_lambda_invoker_cdecl_;
+    v3 = _lambda_0df55e773ac92632ea908e96f7e5a375_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions,winrt::Windows::Foundation::IActivationFactory>::call<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       (__int64)a1,
       (__int64)a1,
-      &v3);
+      (void (__fastcall **)(__int64, __int64 *))&v3);
   }
   return a1;
 }

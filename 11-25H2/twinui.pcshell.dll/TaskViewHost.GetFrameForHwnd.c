@@ -19,7 +19,7 @@ __int64 *__fastcall TaskViewHost::GetFrameForHwnd(__int64 a1, __int64 *a2, __int
     if ( (*(unsigned __int8 (__fastcall **)(__int64, __int64))(*(_QWORD *)*v3 + 32LL))(*v3, a3) )
     {
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        a2,
+        (HSTRING_HEADER *)a2,
         v3);
       return a2;
     }

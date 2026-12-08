@@ -19,7 +19,7 @@ PVOID __fastcall MiValidateSectionRevertRelocations(__int64 a1)
   unsigned int v5; // esi
   int CurrentProcessorColor; // eax
   PVOID result; // rax
-  __int64 v8; // r14
+  PVOID v8; // r14
   PVOID v9; // r12
   __int64 v10; // rdi
 
@@ -38,7 +38,7 @@ PVOID __fastcall MiValidateSectionRevertRelocations(__int64 a1)
   }
   CurrentProcessorColor = MmGetCurrentProcessorColor();
   result = ExAllocatePoolMm(256LL, v5 << 12, 1749642573LL, CurrentProcessorColor | 0x80000000);
-  v8 = (__int64)result;
+  v8 = result;
   if ( result )
   {
     v9 = result;
@@ -48,8 +48,8 @@ PVOID __fastcall MiValidateSectionRevertRelocations(__int64 a1)
       KeCopyPageNoOverride((__int64)v9 + 4096 * v4, (v4 << 12) + v10);
       ++v4;
     }
-    MiRevertRelocations(v8, v2, v5);
-    return (PVOID)v8;
+    MiRevertRelocations((__int64)v8, v2, v5);
+    return v8;
   }
   return result;
 }

@@ -46,7 +46,7 @@ LABEL_8:
       while ( v8 )
       {
         Win32HM_ExchangeThreadLock<1>((__int64)v8, (__int64)BugCheckParameter3);
-        xxxUpdateOtherThreadsWindows(v8, a2);
+        xxxUpdateOtherThreadsWindows((struct tagWND **)v8, a2);
         v8 = (struct tagWND *)*((_QWORD *)v8 + 11);
       }
       Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v9);

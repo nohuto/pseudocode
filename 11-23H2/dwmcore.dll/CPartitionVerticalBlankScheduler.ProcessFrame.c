@@ -110,7 +110,7 @@ void __fastcall CPartitionVerticalBlankScheduler::ProcessFrame(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_PROCESS_FRAME_Start,
       a3,
       1u,
@@ -127,7 +127,7 @@ void __fastcall CPartitionVerticalBlankScheduler::ProcessFrame(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_RENDER_Start,
       v5,
       1u,
@@ -159,7 +159,7 @@ void __fastcall CPartitionVerticalBlankScheduler::ProcessFrame(
   }
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
-    McTemplateU0q_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_SCHEDULE_RENDER_Stop, v12);
+    McTemplateU0q_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_SCHEDULE_RENDER_Stop, v12);
   }
   CPartitionVerticalBlankScheduler::UpdateCurrentTime((LARGE_INTEGER *)this);
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
@@ -211,7 +211,7 @@ void __fastcall CPartitionVerticalBlankScheduler::ProcessFrame(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McTemplateU0qqqq_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_PROCESS_FRAME,
       1LL,
       v13,
@@ -220,7 +220,7 @@ void __fastcall CPartitionVerticalBlankScheduler::ProcessFrame(
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_SCHEDULE_PROCESS_FRAME_Stop,
         v25,
         1u,

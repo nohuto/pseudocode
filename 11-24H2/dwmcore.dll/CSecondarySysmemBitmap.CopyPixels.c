@@ -25,7 +25,9 @@ __int64 __fastcall CSecondarySysmemBitmap::CopyPixels(
   signed __int32 v14; // eax
   unsigned int v15; // ebx
 
-  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain((unsigned int *)(a1 + 24), a2)
+  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(
+          (unsigned int *)(a1 + 24),
+          (tagRECT *)a2)
     || TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(v9) )
   {
     v15 = -2147024809;

@@ -56,7 +56,7 @@ __int64 __fastcall SmscpExecuteInitialCommand(unsigned int a1, int *a2, const UN
   CurrentDirectory = 0LL;
   Source = 0LL;
   v7 = 0LL;
-  v8 = SmpParseCommandLine((__int64)a3, &v16, &UnicodeString, &CurrentDirectory, &Source);
+  v8 = SmpParseCommandLine(a3, &v16, &UnicodeString, &CurrentDirectory, &Source);
   if ( v8 < 0 )
   {
     if ( a3 )
@@ -125,7 +125,7 @@ LABEL_16:
     _InterlockedOr(v14, 0);
     *((_DWORD *)SmscpSharedWindow + 2) = 1084;
     *((_DWORD *)SmscpSharedWindow + 1) = v8;
-    *((_QWORD *)SmscpSharedWindow + 2) = &SmscpExecuteInitialCommand;
+    *((_QWORD *)SmscpSharedWindow + 2) = SmscpExecuteInitialCommand;
     if ( a3 )
     {
       v7 = a3->Buffer;
@@ -151,7 +151,7 @@ LABEL_16:
     _InterlockedOr(v14, 0);
     *((_DWORD *)SmscpSharedWindow + 2) = 1107;
     *((_DWORD *)SmscpSharedWindow + 1) = v8;
-    *((_QWORD *)SmscpSharedWindow + 2) = &SmscpExecuteInitialCommand;
+    *((_QWORD *)SmscpSharedWindow + 2) = SmscpExecuteInitialCommand;
     NtTerminateProcess(ProcessHandle.ProcessHandle, v8);
     return (unsigned int)v8;
   }

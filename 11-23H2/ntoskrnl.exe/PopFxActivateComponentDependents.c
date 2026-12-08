@@ -116,7 +116,7 @@ NTSTATUS __fastcall PopFxActivateComponentDependents(__int64 a1)
         SchedulerAssist[5] &= v20;
         if ( v16 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -198,7 +198,7 @@ NTSTATUS __fastcall PopFxActivateComponentDependents(__int64 a1)
           v34[5] &= v35;
           if ( v16 )
           {
-            KiRemoveSystemWorkPriorityKick(v33);
+            KiRemoveSystemWorkPriorityKick((__int64)v33);
           }
         }
       }
@@ -229,7 +229,7 @@ NTSTATUS __fastcall PopFxActivateComponentDependents(__int64 a1)
             v42[5] &= v43;
             if ( v16 )
             {
-              KiRemoveSystemWorkPriorityKick(v41);
+              KiRemoveSystemWorkPriorityKick((__int64)v41);
             }
           }
         }
@@ -259,7 +259,7 @@ NTSTATUS __fastcall PopFxActivateComponentDependents(__int64 a1)
             v49[5] &= v50;
             if ( v16 )
             {
-              KiRemoveSystemWorkPriorityKick(v48);
+              KiRemoveSystemWorkPriorityKick((__int64)v48);
             }
           }
         }
@@ -314,7 +314,7 @@ LABEL_68:
       v56[5] &= v57;
       if ( v16 )
       {
-        KiRemoveSystemWorkPriorityKick(v55);
+        KiRemoveSystemWorkPriorityKick((__int64)v55);
       }
     }
   }

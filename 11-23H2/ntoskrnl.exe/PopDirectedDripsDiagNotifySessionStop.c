@@ -104,13 +104,19 @@ ULONG __fastcall PopDirectedDripsDiagNotifySessionStop(__int64 a1, int a2, int a
       v33 = 112;
       v36 = 224;
       v15 = 0x1000000LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140D53950, &byte_1400320FF, 0LL, 0LL, 10, v16);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140D53950,
+        (unsigned __int8 *)&byte_1400320FF,
+        0LL,
+        0LL,
+        0xAu,
+        (PEVENT_DATA_DESCRIPTOR)v16);
     }
     PopDirectedDripsDiagRundownBroadcastTrees();
     PopDirectedDripsDiagRundownDevices();
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopDirectedDripsDiagLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&PopDirectedDripsDiagLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopDirectedDripsDiagLock);
     }
     return KeAbPostRelease((ULONG_PTR)&PopDirectedDripsDiagLock);
   }

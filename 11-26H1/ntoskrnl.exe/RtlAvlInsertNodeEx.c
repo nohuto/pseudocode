@@ -55,9 +55,9 @@
  *     RtlpRbReportFatalError
  */
 
-char __fastcall RtlAvlInsertNodeEx(__int64 *a1, unsigned __int64 a2, bool a3, _QWORD *a4)
+char __fastcall RtlAvlInsertNodeEx(LIST_ENTRY *a1, unsigned __int64 a2, bool a3, _QWORD *a4)
 {
-  __int64 v4; // rax
+  unsigned __int64 v4; // rax
   bool v5; // r14
   __int64 v6; // rdi
   unsigned __int64 v7; // rbx
@@ -101,7 +101,7 @@ char __fastcall RtlAvlInsertNodeEx(__int64 *a1, unsigned __int64 a2, bool a3, _Q
   a4[2] = a2;
   if ( !a2 )
   {
-    *a1 = (__int64)a4;
+    a1->Flink = (struct _LIST_ENTRY *)a4;
     return v4;
   }
   *(_QWORD *)(a2 + 8LL * a3) = a4;
@@ -238,7 +238,7 @@ LABEL_48:
     }
     else
     {
-      v26 = a1;
+      v26 = (__int64 *)a1;
     }
     if ( *v26 != v7 )
     {
@@ -277,11 +277,11 @@ LABEL_48:
   }
   else
   {
-    if ( *a1 != v7 )
+    if ( a1->Flink != (struct _LIST_ENTRY *)v7 )
     {
-      RtlpRbReportFatalError(*a1, v7, (__int64)a1);
+      RtlpRbReportFatalError((__int64)a1->Flink, v7, (__int64)a1);
     }
-    *a1 = v6;
+    a1->Flink = (struct _LIST_ENTRY *)v6;
   }
   *(_QWORD *)(v6 + 16) ^= (*(_QWORD *)(v6 + 16) ^ v30) & 0xFFFFFFFFFFFFFFFCuLL;
   v32 = *(_QWORD *)(v6 + 8 * v27);

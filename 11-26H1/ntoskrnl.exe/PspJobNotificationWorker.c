@@ -42,12 +42,12 @@ signed __int64 PspJobNotificationWorker()
       if ( (v2 & 0x20000) != 0 )
       {
         CurrentThread = KeGetCurrentThread();
-        PspLockJobExclusive(v0, (__int64)CurrentThread);
+        PspLockJobExclusive(v0, CurrentThread);
         if ( *(_QWORD *)(v0 + 552) && (*(_DWORD *)(v0 + 1104) & 0x1000) != 0 )
         {
           PspSendReliableJobNotification(v0, 0xCuLL);
         }
-        PspUnlockJobExclusive(v0, (__int64)CurrentThread);
+        PspUnlockJobExclusive(v0, CurrentThread);
       }
       ObfDereferenceObjectWithTag((PVOID)v0, 'oNsP');
       v0 = v1;

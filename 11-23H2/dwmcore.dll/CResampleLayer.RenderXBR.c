@@ -144,9 +144,9 @@ LABEL_5:
     v32 = (float)*((int *)this + 7);
     v48[0] = v30;
     v48[1] = v45;
-    *(float *)v31.m128i_i32 = (float)(_mm_cvtepi32_ps(v31).m128_f32[0] * *((float *)this + 34)) + 0.5;
+    *(float *)v31.m128i_i32 = _mm_cvtepi32_ps(v31).m128_f32[0] * *((float *)this + 34);
     v33 = (int)floorf_0((float)(v32 * *((float *)this + 35)) + 0.5);
-    v34 = floorf_0(*(float *)v31.m128i_i32);
+    v34 = floorf_0(*(float *)v31.m128i_i32 + 0.5);
     v28 = FillXBRPass2Buffer(a2, *((_DWORD *)this + 6), *((_DWORD *)this + 7), (int)v34, v33);
     v15 = v28;
     if ( v28 >= 0 )

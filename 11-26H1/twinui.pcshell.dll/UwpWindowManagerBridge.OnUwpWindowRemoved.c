@@ -16,7 +16,10 @@ __int64 __fastcall UwpWindowManagerBridge::OnUwpWindowRemoved(__int64 a1, __int6
   __int64 v8; // [rsp+50h] [rbp+18h] BYREF
 
   v8 = a3;
-  v3 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v7, a1, (__int64)&v8);
+  v3 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+         (struct tagRECT *)v7,
+         a1,
+         (__int64)&v8);
   CurrentThreadId = GetCurrentThreadId();
   return Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_fbd0919f36cc4b7416384f679bf84dc8___(
            v5,

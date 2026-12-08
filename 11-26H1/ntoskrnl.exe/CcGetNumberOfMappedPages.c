@@ -51,7 +51,7 @@ void __fastcall CcGetNumberOfMappedPages(__int64 a1, _QWORD *a2, _QWORD *a3, str
       || (v10 = *(_QWORD *)(v4 + 104),
           v10 != _InterlockedCompareExchange64((volatile signed __int64 *)(v4 + 104), v9, v8)) )
     {
-      ExfReleasePushLock((_QWORD *)(v4 + 104));
+      ExfReleasePushLock((struct _LIST_ENTRY *)(v4 + 104));
     }
     KeAbPostRelease(v4 + 104);
   }

@@ -126,7 +126,7 @@ NTSTATUS __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,
   v26 = 1;
   v22 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
   result = STATUS_INVALID_PARAMETER;
-  if ( (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))qword_1C027E390 == TlgAggregateInternalRegisteredProviderEtwCallback )
+  if ( (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_1C027E390 == TlgAggregateInternalRegisteredProviderEtwCallback )
   {
     AggregateFieldTypes = ExtractAggregateFieldTypes(
                             (__int64)TlgAggregateInternalRegisteredProviderEtwCallback,

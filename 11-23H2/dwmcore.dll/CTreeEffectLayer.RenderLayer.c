@@ -272,7 +272,7 @@ LABEL_21:
     if ( (int)CDrawingContext::PushOffScreenRenderingLayer(
                 a2,
                 (CDeviceManager *)&v101,
-                (float *)&v102,
+                &v102,
                 *(_DWORD *)(v15 + 8),
                 1,
                 &v93) >= 0 )

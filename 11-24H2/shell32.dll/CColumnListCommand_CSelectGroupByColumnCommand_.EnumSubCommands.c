@@ -173,7 +173,7 @@ LABEL_34:
 LABEL_12:
           ViewSettingsFromSite = CColumnListCommand<CSelectGroupByColumnCommand>::_AppendCommandForColumn(
                                    (__int64)v4,
-                                   (__int64)&PKEY_Null,
+                                   &PKEY_Null,
                                    &hdpa);
           if ( ViewSettingsFromSite >= 0 )
           {
@@ -191,7 +191,7 @@ LABEL_12:
 LABEL_14:
         if ( hdpa )
         {
-          DPA_DestroyCallback(hdpa, DPA_ReleaseCB<IChildId>, 0LL);
+          DPA_DestroyCallback(hdpa, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IChildId>, 0LL);
           hdpa = 0LL;
           DPA_Destroy(0LL);
         }

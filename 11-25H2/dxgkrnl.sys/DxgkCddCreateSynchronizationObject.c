@@ -12,5 +12,5 @@ __int64 __fastcall DxgkCddCreateSynchronizationObject(struct _D3DKMT_CREATESYNCH
   {
     a1->Info.Flags.Value |= 0x80u;
   }
-  return DxgkCreateSynchronizationObjectImpl((ULONG64)a1, 0xFu, 0LL, 0LL, 0LL);
+  return DxgkCreateSynchronizationObjectImpl(a1, 0xFu, 0LL, 0LL, 0LL);
 }

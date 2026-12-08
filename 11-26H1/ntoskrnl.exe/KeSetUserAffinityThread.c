@@ -18,12 +18,12 @@
  *     KiUpdateProcessAvailableCpuState
  */
 
-void __fastcall KeSetUserAffinityThread(__int64 a1, struct _KAFFINITY_EX *a2)
+void __fastcall KeSetUserAffinityThread(struct _KTHREAD *a1, struct _KAFFINITY_EX *a2)
 {
-  __int64 v2; // rdi
+  _KPROCESS *Process; // rdi
   unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // r12
-  unsigned __int16 *v7; // r8
+  struct _KAFFINITY_EX *Affinity; // r8
   struct _KAFFINITY_EX *v8; // r9
   struct _KAFFINITY_EX *v9; // rax
   struct _KAFFINITY_EX *v10; // r10
@@ -33,7 +33,7 @@ void __fastcall KeSetUserAffinityThread(__int64 a1, struct _KAFFINITY_EX *a2)
   unsigned __int16 j; // cx
   _QWORD *v15; // [rsp+50h] [rbp+8h] BYREF
 
-  v2 = *(_QWORD *)(a1 + 544);
+  Process = a1->Process;
   v15 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -45,33 +45,33 @@ void __fastcall KeSetUserAffinityThread(__int64 a1, struct _KAFFINITY_EX *a2)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v2 + 64));
-  v7 = *(unsigned __int16 **)(v2 + 80);
-  if ( a2->Count >= *v7 )
+  ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)&Process->ProcessLock);
+  Affinity = Process->Affinity;
+  if ( a2->Count >= Affinity->Count )
   {
     v8 = a2;
-    v9 = *(struct _KAFFINITY_EX **)(v2 + 80);
+    v9 = Process->Affinity;
     v10 = a2;
   }
   else
   {
-    v8 = *(struct _KAFFINITY_EX **)(v2 + 80);
+    v8 = Process->Affinity;
     v9 = a2;
     v10 = v8;
   }
   for ( i = 0; i < v9->Count; ++i )
   {
     v12 = a2->Bitmap[i];
-    if ( (v12 & *(_QWORD *)&v7[4 * i + 4]) != v12 )
+    if ( (v12 & Affinity->Bitmap[i]) != v12 )
     {
 LABEL_16:
-      KiExtendProcessAffinity(v2, (__int16 *)a2);
+      KiExtendProcessAffinity(Process, a2);
       v13 = 1;
       goto LABEL_17;
     }
   }
   v13 = 0;
-  if ( v8 != (struct _KAFFINITY_EX *)v7 )
+  if ( v8 != Affinity )
   {
     while ( i < v10->Count )
     {
@@ -90,18 +90,18 @@ LABEL_17:
       goto LABEL_22;
     }
   }
-  a2 = *(struct _KAFFINITY_EX **)(v2 + 80);
+  a2 = Process->Affinity;
 LABEL_22:
-  KiSetUserAffinityThread(a1, (__int64 *)&v15, &a2->Count, CurrentIrql);
-  ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v2 + 64));
+  KiSetUserAffinityThread((__int64)a1, (__int64 *)&v15, &a2->Count, CurrentIrql);
+  ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)&Process->ProcessLock);
   KiProcessDeferredReadyList(CurrentPrcb, &v15, CurrentIrql);
   if ( v13 )
   {
-    KiUpdateProcessAvailableCpuState(v2, 0);
-    KiNotifyAvailableCpusChangeProcess(v2);
+    KiUpdateProcessAvailableCpuState(Process, 0);
+    KiNotifyAvailableCpusChangeProcess((__int64)Process);
   }
   if ( (WORD2(xmmword_140FC1C10) & 0x200) != 0 )
   {
-    KiCpuPartitionCheckAffinitization(v2, a1, a2, 0);
+    KiCpuPartitionCheckAffinitization(Process, (__int64)a1, a2, 0);
   }
 }

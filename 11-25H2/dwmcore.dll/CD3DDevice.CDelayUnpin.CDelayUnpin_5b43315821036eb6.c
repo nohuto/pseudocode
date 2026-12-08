@@ -16,7 +16,7 @@ CD3DDevice::CDelayUnpin *__fastcall CD3DDevice::CDelayUnpin::CDelayUnpin(
 {
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     this,
-    (__int64)a2);
+    (struct ID3D11Texture2D *)a2);
   *((_QWORD *)this + 1) = (char *)this + 32;
   *((_QWORD *)this + 2) = (char *)this + 32;
   *((_QWORD *)this + 3) = (char *)this + 64;

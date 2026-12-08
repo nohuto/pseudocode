@@ -54,7 +54,7 @@ LABEL_11:
     goto LABEL_11;
   }
   v7 = KeAcquireSpinLockRaiseToDpc(&AcpiButtonLock);
-  _InterlockedExchange64((volatile __int64 *)(a2 + 104), (__int64)&ACPIButtonCancelRequest);
+  _InterlockedExchange64((volatile __int64 *)(a2 + 104), (__int64)ACPIButtonCancelRequest);
   if ( *(_BYTE *)(a2 + 68) && _InterlockedExchange64((volatile __int64 *)(a2 + 104), 0LL) )
   {
     KeReleaseSpinLock(&AcpiButtonLock, v7);

@@ -42,9 +42,9 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall KxWaitForLockChainValid(__int64 *a1)
+__int64 __fastcall KxWaitForLockChainValid(_KLOCK_QUEUE_HANDLE *a1)
 {
-  unsigned int v2; // ebx
+  int v2; // ebx
   __int64 result; // rax
 
   v2 = 0;
@@ -54,14 +54,14 @@ __int64 __fastcall KxWaitForLockChainValid(__int64 *a1)
       && (HvlEnlightenments & 0x40) != 0
       && KiCheckVpBackingLongSpinWaitHypercall() )
     {
-      HvlNotifyLongSpinWait(v2);
+      HvlNotifyLongSpinWait();
     }
     else
     {
       _mm_pause();
     }
-    result = *a1;
+    result = (__int64)a1->LockQueue.Next;
   }
-  while ( !*a1 );
+  while ( !a1->LockQueue.Next );
   return result;
 }

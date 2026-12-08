@@ -11,7 +11,7 @@
 
 void __fastcall NtfsAddToNewThread(char *StartContext, PIRP Irp)
 {
-  const GUID *v4; // rbx
+  char *v4; // rbx
   NTSTATUS ActivityIdIrp; // eax
   __int64 v6; // rcx
   __int64 v7; // r9
@@ -31,12 +31,12 @@ void __fastcall NtfsAddToNewThread(char *StartContext, PIRP Irp)
   *(&ObjectAttributes.Length + 1) = 0;
   if ( Irp )
   {
-    v4 = (const GUID *)(StartContext + 120);
+    v4 = StartContext + 120;
     ActivityIdIrp = IoGetActivityIdIrp(Irp, (LPGUID)(StartContext + 120));
     v8 = 0LL;
     if ( ActivityIdIrp >= 0 )
     {
-      v8 = v4;
+      v8 = (const GUID *)v4;
     }
     goto LABEL_7;
   }
@@ -62,7 +62,14 @@ LABEL_9:
   ObjectAttributes.Length = 48;
   ObjectAttributes.Attributes = OBJ_KERNEL_HANDLE;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
-  v10 = PsCreateSystemThread(&ThreadHandle, 0x1FFFFFu, &ObjectAttributes, 0LL, 0LL, NtfsFspDispatch, StartContext);
+  v10 = PsCreateSystemThread(
+          &ThreadHandle,
+          0x1FFFFFu,
+          &ObjectAttributes,
+          0LL,
+          0LL,
+          (PKSTART_ROUTINE)NtfsFspDispatch,
+          StartContext);
   v14 = v10;
   if ( v10 < 0 )
   {

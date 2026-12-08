@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall CommonPrefixLength(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall CommonPrefixLength(IN6_ADDR *a1, __int64 a2, int a3)
 {
   int v3; // ebx
   unsigned int i; // eax
@@ -21,7 +21,7 @@ __int64 __fastcall CommonPrefixLength(__int64 a1, __int64 a2, int a3)
     {
       return 8 * i;
     }
-    v5 = *(unsigned __int8 *)(i + a1);
+    v5 = a1->u.Byte[i];
     v6 = *(unsigned __int8 *)(i + a2);
     if ( (_BYTE)v5 != (_BYTE)v6 )
     {

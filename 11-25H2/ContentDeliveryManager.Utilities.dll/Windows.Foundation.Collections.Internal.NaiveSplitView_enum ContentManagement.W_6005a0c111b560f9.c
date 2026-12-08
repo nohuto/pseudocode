@@ -15,7 +15,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
   volatile int *v2; // rdx
   __int64 v3; // rcx
 
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1 + 12);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a1 + 4);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>>::InternalRelease(a1 + 11);
   v3 = a1[10];
   if ( v3 )

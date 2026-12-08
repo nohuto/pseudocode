@@ -21,15 +21,11 @@ void __fastcall CPerStreamVolumeAudioSession::~CPerStreamVolumeAudioSession(_RTL
   this->LockSemaphore = &CAudioSession::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IAudioSessionInfoInternal,IAudioSessionDuckingControl,IInspectable>'};
   this->SpinCount = (ULONG_PTR)&CAudioSession::`vftable'{for `IAudioSessionDuckingControl'};
   this[1].DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)&Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,Microsoft::WRL::ChainInterfaces<IAudioSessionPolicyControl,IAudioSessionInfo,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IAudioSessionInfoInternal,IAudioSessionDuckingControl,IInspectable>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IInspectable>'};
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x2Cu,
-      (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids,
-      this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x2Cu, (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids, this);
   }
   CAudioSession::FinalRelease((CAudioSession *)this);
   v3 = *(_QWORD *)&this[26].LockCount;

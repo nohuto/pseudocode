@@ -22,7 +22,7 @@ __int64 __fastcall DxgkSignalSynchronizationObjectFromGpu2Impl(
         unsigned __int64 *a2,
         __int64 a3)
 {
-  const struct _D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU2 *v4; // rsi
+  _OWORD *p_ObjectCount; // rsi
   __int64 v5; // rdx
   __int64 v6; // rcx
   __int64 CurrentProcess; // rax
@@ -75,7 +75,7 @@ __int64 __fastcall DxgkSignalSynchronizationObjectFromGpu2Impl(
   _BYTE v55[64]; // [rsp+F8h] [rbp-80h] BYREF
   int v56; // [rsp+138h] [rbp-40h]
 
-  v4 = a1;
+  p_ObjectCount = &a1->ObjectCount;
   v41 = -1;
   v42 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -158,16 +158,16 @@ LABEL_6:
   v48 = 0LL;
   v49 = 0LL;
   v50 = 0LL;
-  if ( (unsigned __int64)v4 >= MmUserProbeAddress )
+  if ( (unsigned __int64)p_ObjectCount >= MmUserProbeAddress )
   {
-    v4 = (const struct _D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU2 *)MmUserProbeAddress;
+    p_ObjectCount = (_OWORD *)MmUserProbeAddress;
   }
-  *(_OWORD *)Src = *(_OWORD *)&v4->ObjectCount;
-  *(_OWORD *)v46 = *(_OWORD *)&v4->Flags.0;
-  v47 = *(_OWORD *)&v4->FenceValue;
-  v48 = *(_OWORD *)&v4->Reserved[2];
-  v49 = *(_OWORD *)&v4->Reserved[4];
-  v50 = *(_OWORD *)&v4->Reserved[6];
+  *(_OWORD *)Src = *p_ObjectCount;
+  *(_OWORD *)v46 = p_ObjectCount[1];
+  v47 = p_ObjectCount[2];
+  v48 = p_ObjectCount[3];
+  v49 = p_ObjectCount[4];
+  v50 = p_ObjectCount[5];
   v13 = LODWORD(Src[0]);
   if ( LODWORD(Src[0]) )
   {

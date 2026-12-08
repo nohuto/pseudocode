@@ -11,6 +11,6 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponen
         PVOID *a2)
 {
   winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::remove(
-    (__int64)this + 160,
+    (RTL_SRWLOCK *)this + 20,
     *a2);
 }

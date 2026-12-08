@@ -18,11 +18,11 @@ __int64 __fastcall CVirtualProtectedOutput::SetPolicy(CVirtualProtectedOutput *t
          a2);
   if ( v4 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_54b82945556c3d10a6b677da0424b62c_Traceguids, v4);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_54b82945556c3d10a6b677da0424b62c_Traceguids, v4);
     }
     AudDGTraceLoggingErrorHelper("CVirtualProtectedOutput::SetPolicy", 350, v4);
   }

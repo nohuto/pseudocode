@@ -24,7 +24,7 @@ void __fastcall RaidAdapterRestartQueues(__int64 a1, char a2)
   __int64 v5; // rsi
   KSPIN_LOCK v6; // rax
   __int64 v7; // rcx
-  __int64 *v8; // r14
+  __int64 v8; // r14
   __int64 *j; // rbx
   KIRQL v10; // r15
   KIRQL v11; // al
@@ -86,8 +86,8 @@ void __fastcall RaidAdapterRestartQueues(__int64 a1, char a2)
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 136), &LockHandle);
   }
-  v8 = (__int64 *)(a1 + 144);
-  for ( j = *(__int64 **)(a1 + 144); j != v8; j = (__int64 *)*j )
+  v8 = a1 + 144;
+  for ( j = *(__int64 **)(a1 + 144); j != (__int64 *)v8; j = (__int64 *)*j )
   {
     i = 0LL;
     v33 = 0LL;
@@ -219,7 +219,7 @@ LABEL_36:
           *(_QWORD *)(*(j - 4) + 72) = 0LL;
           IoQueueWorkItem(
             *(PIO_WORKITEM *)(*(j - 4) + 64),
-            RaAcquirePowerRefWorkRoutine,
+            (PIO_WORKITEM_ROUTINE)RaAcquirePowerRefWorkRoutine,
             CriticalWorkQueue,
             (PVOID)(*(j - 4) + 64));
         }

@@ -22,12 +22,12 @@ __int64 __fastcall PfpPartitionIterate(__int64 a1, char a2, __int64 a3)
 {
   unsigned int v3; // edi
   unsigned __int8 CurrentIrql; // bl
-  _QWORD *v7; // rdx
-  PEX_RUNDOWN_REF_CACHE_AWARE *i; // rsi
+  struct _KLOCK_ENTRY *v7; // rdx
+  _QWORD *i; // rsi
   int v9; // r15d
   __int64 v10; // rbp
   unsigned __int8 v11; // si
-  _QWORD *v12; // rdx
+  struct _KLOCK_ENTRY *v12; // rdx
   _QWORD *v13; // r14
   _QWORD *v14; // rbp
   int v16; // edx
@@ -60,9 +60,9 @@ __int64 __fastcall PfpPartitionIterate(__int64 a1, char a2, __int64 a3)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   LockHandle.OldIrql = CurrentIrql;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v7 = (_QWORD *)_InterlockedExchange64(&qword_140E675C8, (__int64)&LockHandle);
+    v7 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(&qword_140E675C8, (__int64)&LockHandle);
     if ( v7 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v7);
@@ -72,7 +72,7 @@ __int64 __fastcall PfpPartitionIterate(__int64 a1, char a2, __int64 a3)
   {
     KiAcquireQueuedSpinLockInstrumented((__int64)&LockHandle, &qword_140E675C8);
   }
-  for ( i = (PEX_RUNDOWN_REF_CACHE_AWARE *)qword_140E675D0[0]; ; i = (PEX_RUNDOWN_REF_CACHE_AWARE *)*i )
+  for ( i = (_QWORD *)qword_140E675D0[0]; ; i = (_QWORD *)*i )
   {
     if ( i == qword_140E675D0 )
     {
@@ -80,13 +80,13 @@ __int64 __fastcall PfpPartitionIterate(__int64 a1, char a2, __int64 a3)
       return v3;
     }
     v22 = (__int64)(i - 3);
-    if ( ExAcquireRundownProtectionCacheAware(*(i - 1)) )
+    if ( ExAcquireRundownProtectionCacheAware((PEX_RUNDOWN_REF_CACHE_AWARE)*(i - 1)) )
     {
       break;
     }
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
-  if ( i != (PEX_RUNDOWN_REF_CACHE_AWARE *)24 )
+  if ( i != (_QWORD *)24 )
   {
     v25 = a2 & 8;
     v24 = a2 & 2;
@@ -131,9 +131,9 @@ __int64 __fastcall PfpPartitionIterate(__int64 a1, char a2, __int64 a3)
         KiRaiseIrqlProcessIrqlFlags(v11, v16);
       }
       v28.OldIrql = v11;
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
-        v12 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v10 + 888), (__int64)&v28);
+        v12 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(v10 + 888), (__int64)&v28);
         if ( v12 )
         {
           KxWaitForLockOwnerShip((__int64)&v28, v12);

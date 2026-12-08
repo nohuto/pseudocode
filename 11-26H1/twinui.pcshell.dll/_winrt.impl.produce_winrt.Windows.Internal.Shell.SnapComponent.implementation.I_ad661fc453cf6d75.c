@@ -10,5 +10,5 @@ __int64 __fastcall winrt::impl::produce_winrt::Windows::Internal::Shell::SnapCom
         __int64 a1,
         __int64 a2)
 {
-  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(__int64 **)(a2 + 120));
+  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(*(RTL_SRWLOCK **)(a2 + 120));
 }

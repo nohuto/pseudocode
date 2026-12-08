@@ -25,7 +25,7 @@ wil::details::_dynamic_initializer_for__g_header_init_WilInitialize_ResultMacros
 wil::details::_dynamic_initializer_for__g_processLocalData__	0x1E20	.text	wil.details._dynamic_initializer_for__g_processLocalData__.c	df57b6f43feb7107
 wil::details::_dynamic_atexit_destructor_for__g_threadFailureCallbacks__	0x1E40	.text	wil.details._dynamic_atexit_destructor_for__g_threadFailureCallbacks__.c	1d857aa651c22228
 OOBE::Health::details::_dynamic_initializer_for__s_traits__	0x1E60	.text	OOBE.Health.details._dynamic_initializer_for__s_traits__.c	da9f0449ec290222
-OOBE::Health::details::_dynamic_initializer_for__s_traits___0	0x1E90	.text	OOBE.Health.details._dynamic_initializer_for__s_traits___0.c	f4865d3eeedbce49
+OOBE::Health::details::_dynamic_initializer_for__s_traits___0	0x1E90	.text	OOBE.Health.details._dynamic_initializer_for__s_traits___0.c	ff8d16e84a2e9611
 _dynamic_initializer_for__CEasPolicySettings::EasPolicySettings__	0x1EC0	.text	_dynamic_initializer_for__CEasPolicySettings.EasPolicySettings__.c	2a01c76c268400ae
 wil::details::_dynamic_initializer_for__g_header_init_InitializeResultExceptions__	0x1EF0	.text	wil.details._dynamic_initializer_for__g_header_init_InitializeResultExceptions__.c	89830cac03835f8e
 _dynamic_initializer_for__g_ProviderRegistrationMicrosoft_Windows_Deplorch__	0x1F40	.text	_dynamic_initializer_for__g_ProviderRegistrationMicrosoft_Windows_Deplorch__.c	ebe136f6f811c74b
@@ -691,7 +691,7 @@ WPP_SF_DS	0x425E4	.text	WPP_SF_DS_49a5e709b7571b53.c	1fedbcbf881e4397
 ??1?$ProcessLocalStorage@UProcessLocalData@details_abi@wil@@@details_abi@wil@@QEAA@XZ	0x428D0	.text	wil.details_abi.ProcessLocalStorage_wil.details_abi.ProcessLocalData_.~ProcessL_87f23062c630877f.c	08830d0a158141ff
 ??3@YAXPEAX@Z	0x428F0	.text	operator delete.c	0ce9e32e77bd156c
 ??2@YAPEAX_K@Z	0x428FC	.text	operator new_d6f367d88c490f9a.c	214cc471ac016538
-pre_c_init	0x42940	.text	pre_c_init.c	032127ba83d7feb1
+pre_c_init	0x42940	.text	pre_c_init.c	d31ab9b2bd309d65
 pre_cpp_init	0x42A20	.text	pre_cpp_init.c	b8afee4cd0b39b12
 WinMainCRTStartup	0x42A80	.text	WinMainCRTStartup.c	750ddac3615c26e6
 __mainCRTStartup	0x42A98	.text	__mainCRTStartup.c	090d08b019e7455e
@@ -1581,7 +1581,7 @@ WPP_SF_sS	0x7D620	.text	WPP_SF_sS_a25c24a4f58d0e22.c	b98c14a75e33124d
 ?GetShellNameFromRegistry@@YAJPEAGIW4ConfigScope@@@Z	0x7F274	.text	GetShellNameFromRegistry.c	5a4aaa37285df9d3
 ?GetShellProgramWithPolicyOverride@@YAJPEAGIW4ConfigScope@@@Z	0x7F2EC	.text	GetShellProgramWithPolicyOverride.c	01f648c812359fc5
 ?GetSizeSwitchUserLogonInfo@CGlobalStore@@SAKPEAU_SWITCH_USER_LOGON_INFO@1@@Z	0x7F3DC	.text	CGlobalStore.GetSizeSwitchUserLogonInfo.c	93d9121ad9a9c22a
-?ReportApplicationEvent@CGlobalStore@@QEAAKGKKPEAXKZZ	0x7F438	.text	CGlobalStore.ReportApplicationEvent.c	583fdccdfc3ab1b9
+?ReportApplicationEvent@CGlobalStore@@QEAAKGKKPEAXKZZ	0x7F438	.text	CGlobalStore.ReportApplicationEvent.c	7c783f1ca6dd74a6
 ?Return_Win32@in1diag3@details@wil@@YAJPEAXIPEBDK@Z	0x7F5DC	.text	wil.details.in1diag3.Return_Win32.c	3e92449425f28d40
 ?RtlULongLongSub@@YAJ_K0PEA_K@Z	0x7F600	.text	RtlULongLongSub.c	b5f02338257fb64f
 ?SetCredentialContext@CGlobalStore@@QEAAJPEBGW4CredentialContextType@1@@Z	0x7F628	.text	CGlobalStore.SetCredentialContext.c	1ad39af419c4d5ba

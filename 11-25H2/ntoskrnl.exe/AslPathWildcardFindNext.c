@@ -38,10 +38,10 @@ __int64 __fastcall AslPathWildcardFindNext(wchar_t *a1, ULONGLONG a2, ULONGLONG 
   ULONGLONG v18; // rcx
   __int64 v19; // r9
   char *v20; // rsi
-  __int64 v21; // rbx
+  ULONGLONG v21; // rbx
   ULONGLONG v22; // r10
   ULONGLONG v23; // rcx
-  unsigned __int64 v24; // r8
+  ULONGLONG v24; // r8
   ULONGLONG v25; // rdx
   ULONGLONG v26; // rsi
   void *v27; // r15
@@ -57,7 +57,7 @@ __int64 __fastcall AslPathWildcardFindNext(wchar_t *a1, ULONGLONG a2, ULONGLONG 
   ULONGLONG v37; // r13
   ULONGLONG v38; // r9
   ULONGLONG v39; // rcx
-  __int64 v40; // rsi
+  ULONGLONG v40; // rsi
   ULONGLONG v41; // rdx
   ULONGLONG v42; // rsi
   void *v43; // r15

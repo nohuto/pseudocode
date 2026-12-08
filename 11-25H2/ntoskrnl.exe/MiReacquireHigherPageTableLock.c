@@ -26,7 +26,7 @@ __int64 __fastcall MiReacquireHigherPageTableLock(__int64 a1, unsigned __int64 a
   unsigned __int64 v9; // r8
   __int64 result; // rax
   unsigned __int64 v11; // rcx
-  __int64 v12; // rsi
+  unsigned __int64 v12; // rsi
   int v13; // eax
   volatile signed __int32 *v14; // rcx
   struct _KPRCB *v15; // rdx
@@ -47,7 +47,7 @@ __int64 __fastcall MiReacquireHigherPageTableLock(__int64 a1, unsigned __int64 a
   __int64 v30; // rcx
   int *v31; // rbx
   int v32; // eax
-  __int64 (__fastcall *v33)(); // rax
+  __int64 (__fastcall *v33)(__int64); // rax
   __int64 v34; // rsi
   int v35; // esi
   unsigned int v36; // eax
@@ -298,7 +298,7 @@ LABEL_55:
     *(_QWORD *)(a1 + 72) = a2;
     *v31 = v32 ^ ((unsigned __int8)v32 ^ (unsigned __int8)(4 * a3)) & 0x1C;
   }
-  v33 = *(__int64 (__fastcall **)())(a1 + 176);
+  v33 = *(__int64 (__fastcall **)(__int64))(a1 + 176);
   *v31 |= 0x20u;
   if ( !v33 )
   {
@@ -307,7 +307,8 @@ LABEL_55:
   if ( v33 == MiAgeWorkingSetTail )
   {
     v34 = *(_QWORD *)(a1 + 184);
-    if ( (*(_DWORD *)v34 & 3) == 0 && *(__int64 (__fastcall **)())(a1 + 168) != MiSimpleAgePte )
+    if ( (*(_DWORD *)v34 & 3) == 0
+      && *(__int64 (__fastcall **)(__int64, unsigned __int64, int))(a1 + 168) != MiSimpleAgePte )
     {
       v27 = 0;
     }

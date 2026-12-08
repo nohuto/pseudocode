@@ -52,7 +52,7 @@ BOOLEAN __fastcall ExpDeleteTimer(PKTIMER a1)
     v9 = 0LL;
     _disable();
     AbEntrySummary = v8->AbEntrySummary;
-    if ( v8->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)a1, (__int64)v8)) != 0 )
+    if ( v8->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)a1, v8)) != 0 )
     {
       _BitScanForward(&v11, AbEntrySummary);
       v25 = v11;
@@ -106,7 +106,7 @@ BOOLEAN __fastcall ExpDeleteTimer(PKTIMER a1)
     p_WaitListHead->Flink = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpWakeTimerLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ExpWakeTimerLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpWakeTimerLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpWakeTimerLock);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);

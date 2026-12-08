@@ -26,12 +26,12 @@ void __fastcall TryDetachShellFrame(__int64 a1, __int64 a2, int a3, int a4)
   __int64 v11; // rdx
   __int64 v12; // rbp
   __int64 v13; // rcx
-  __int64 v14; // rcx
+  struct tagWND *v14; // rcx
   __int64 v15; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-38h] BYREF
   ULONG_PTR BugCheckParameter2[5]; // [rsp+30h] [rbp-28h] BYREF
 
-  if ( (*(_DWORD *)(a2 + 1360) & 0x100000LL) == 0
+  if ( (*(_DWORD *)(a2 + 1360) & 0x100000) == 0
     && !FindShellFrameThreadFromAssociation((struct tagTHREADINFO *)a2, a2)
     && !IsDebuggerAttached(*(const struct tagPROCESSINFO **)(a1 + 456))
     && !IsDebuggerAttached(*(const struct tagPROCESSINFO **)(a2 + 456))
@@ -60,10 +60,10 @@ void __fastcall TryDetachShellFrame(__int64 a1, __int64 a2, int a3, int a4)
           tagQ::LockFocusWnd(v13, v12, 0LL);
         }
       }
-      v14 = *(_QWORD *)(a1 + 1640);
+      v14 = *(struct tagWND **)(a1 + 1640);
       if ( v14 )
       {
-        PostMessage(v14, 840LL, 1LL, 0LL);
+        PostMessage(v14, 0x348u, 1LL, 0LL);
       }
     }
     LOBYTE(v11) = 1;

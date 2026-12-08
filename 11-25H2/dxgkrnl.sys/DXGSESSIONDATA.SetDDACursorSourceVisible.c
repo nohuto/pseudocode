@@ -12,7 +12,7 @@ void __fastcall DXGSESSIONDATA::SetDDACursorSourceVisible(
         int a3,
         const struct tagPOINT *a4)
 {
-  __int64 v8; // rax
+  struct tagPOINT v8; // rax
 
   if ( *((struct _KTHREAD **)this + 2320) != KeGetCurrentThread() )
   {
@@ -21,8 +21,8 @@ void __fastcall DXGSESSIONDATA::SetDDACursorSourceVisible(
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_CursorUpdateLock.IsOwner()", 518LL, 0LL, 0LL, 0LL, 0LL);
   }
   *((struct _LUID *)this + 2324) = *a2;
-  v8 = (__int64)*a4;
+  v8 = *a4;
   *((_DWORD *)this + 4650) = a3;
-  *(_QWORD *)((char *)this + 18604) = v8;
+  *(struct tagPOINT *)((char *)this + 18604) = v8;
   *((_BYTE *)this + 18612) = 1;
 }

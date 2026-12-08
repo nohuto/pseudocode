@@ -27,8 +27,8 @@ __int64 __fastcall CTemplateDownloader::RuntimeClassInitialize(
   int v11; // [rsp+50h] [rbp+8h] BYREF
 
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 4,
-    (__int64)a2);
+    (RTL_SRWLOCK *)this + 4,
+    (struct IWICBitmapSource *)a2);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 80);
   *((_QWORD *)this + 11) = -1LL;
   *((_QWORD *)this + 12) = -1LL;

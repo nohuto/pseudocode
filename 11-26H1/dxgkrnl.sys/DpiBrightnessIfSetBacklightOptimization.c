@@ -37,11 +37,11 @@ __int64 __fastcall DpiBrightnessIfSetBacklightOptimization(struct _DEVICE_OBJECT
   }
   if ( *(_QWORD *)v8 )
   {
-    v7 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+    v7 = DpiAcquireCoreSyncAccessSafe(a1, 0);
     if ( v7 >= 0 )
     {
       v7 = DpiBrightnessSetBacklightOptimizationHelper(a1, a2);
-      DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v10);
+      DpiReleaseCoreSyncAccessSafe(a1, 0, v10);
     }
   }
   KeReleaseMutex((PRKMUTEX)(DeviceExtension + 4544), 0);

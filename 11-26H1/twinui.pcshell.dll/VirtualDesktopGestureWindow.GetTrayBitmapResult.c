@@ -18,33 +18,35 @@ __int64 __fastcall VirtualDesktopGestureWindow::GetTrayBitmapResult(
         int a3,
         __int64 a4,
         _QWORD *a5,
-        __int64 a6)
+        __int64 a6,
+        __int64 a7,
+        __int64 a8)
 {
-  void *v8; // rcx
-  unsigned int v10; // ebx
-  __int64 v11; // rdi
-  __int64 (__fastcall *v12)(__int64, _QWORD, _QWORD, __int64, GUID *, __int64 *); // rbx
-  int v13; // eax
-  __int64 v14; // rdx
-  __int64 v15; // rbx
-  __int64 (__fastcall *v16)(__int64, __int64, _QWORD, __int64, GUID *, __int64 *); // rdi
-  void *v17; // r8
-  __int64 v18; // rdx
-  __int64 *v19; // rcx
-  __int64 v20; // [rsp+40h] [rbp-79h] BYREF
-  __int64 v21; // [rsp+48h] [rbp-71h]
-  __int64 v22; // [rsp+50h] [rbp-69h] BYREF
-  __int128 v23; // [rsp+60h] [rbp-59h]
+  void *v10; // rcx
+  unsigned int v12; // ebx
+  __int64 v13; // rdi
+  __int64 (__fastcall *v14)(__int64, _QWORD, _QWORD, __int64, GUID *, __int64 *); // rbx
+  int v15; // eax
+  __int64 v16; // rdx
+  __int64 v17; // rbx
+  __int64 (__fastcall *v18)(__int64, __int64, _QWORD, __int64, GUID *, __int64 *); // rdi
+  void *v19; // r8
+  __int64 v20; // rdx
+  __int64 *v21; // rcx
+  __int64 v22; // [rsp+40h] [rbp-79h] BYREF
+  __int64 v23; // [rsp+48h] [rbp-71h]
+  __int64 v24; // [rsp+50h] [rbp-69h] BYREF
+  __int128 v25; // [rsp+60h] [rbp-59h]
   _OWORD pv[2]; // [rsp+70h] [rbp-49h] BYREF
-  __int64 v25; // [rsp+90h] [rbp-29h]
+  __int64 v27; // [rsp+90h] [rbp-29h]
   tagPOINT Points[2]; // [rsp+A0h] [rbp-19h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+4Fh]
 
-  *(_QWORD *)&v23 = a4;
-  v22 = a2;
-  v25 = a6;
-  v8 = *(void **)(a2 + 16);
-  if ( !v8 )
+  *(_QWORD *)&v25 = a4;
+  v24 = a2;
+  v27 = a6;
+  v10 = *(void **)(a2 + 16);
+  if ( !v10 )
   {
     return 0LL;
   }
@@ -53,69 +55,69 @@ __int64 __fastcall VirtualDesktopGestureWindow::GetTrayBitmapResult(
     return 2147947423LL;
   }
   memset(pv, 0, sizeof(pv));
-  if ( GetObjectW(v8, 32, pv) )
+  if ( GetObjectW(v10, 32, pv) )
   {
-    v20 = 0LL;
+    v22 = 0LL;
     if ( *(_BYTE *)(a1 + 224) )
     {
-      v11 = *(_QWORD *)(a1 + 56);
-      v12 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, __int64, GUID *, __int64 *))(*(_QWORD *)v11 + 72LL);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
-      v21 = *(_QWORD *)((char *)pv + 4);
-      v13 = v12(
-              v11,
+      v13 = *(_QWORD *)(a1 + 56);
+      v14 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, __int64, GUID *, __int64 *))(*(_QWORD *)v13 + 72LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
+      v23 = *(_QWORD *)((char *)pv + 4);
+      v15 = v14(
+              v13,
               *(_QWORD *)(a1 + 160),
               *(_QWORD *)((char *)pv + 4),
               1LL,
               &GUID_47267895_a4f8_4012_9e98_087c619e7cfc,
-              &v20);
-      v10 = v13;
-      if ( v13 < 0 )
+              &v22);
+      v12 = v15;
+      if ( v15 < 0 )
       {
-        v14 = 381LL;
+        v16 = 381LL;
         goto LABEL_15;
       }
     }
     else
     {
-      v15 = *(_QWORD *)(a1 + 56);
-      v16 = *(__int64 (__fastcall **)(__int64, __int64, _QWORD, __int64, GUID *, __int64 *))(*(_QWORD *)v15 + 72LL);
+      v17 = *(_QWORD *)(a1 + 56);
+      v18 = *(__int64 (__fastcall **)(__int64, __int64, _QWORD, __int64, GUID *, __int64 *))(*(_QWORD *)v17 + 72LL);
       if ( *(_DWORD *)(a1 + 228) == 2 )
       {
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
-        v21 = *(_QWORD *)((char *)pv + 4);
-        v13 = v16(v15, v25, *(_QWORD *)((char *)pv + 4), 1LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &v20);
-        v10 = v13;
-        if ( v13 < 0 )
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
+        v23 = *(_QWORD *)((char *)pv + 4);
+        v15 = v18(v17, v27, *(_QWORD *)((char *)pv + 4), 1LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &v22);
+        v12 = v15;
+        if ( v15 < 0 )
         {
-          v14 = 387LL;
+          v16 = 387LL;
           goto LABEL_15;
         }
       }
       else
       {
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
-        v21 = *(_QWORD *)((char *)pv + 4);
-        v13 = v16(
-                v15,
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
+        v23 = *(_QWORD *)((char *)pv + 4);
+        v15 = v18(
+                v17,
                 *(_QWORD *)(a1 + 160),
                 *(_QWORD *)((char *)pv + 4),
                 1LL,
                 &GUID_47267895_a4f8_4012_9e98_087c619e7cfc,
-                &v20);
-        v10 = v13;
-        if ( v13 < 0 )
+                &v22);
+        v12 = v15;
+        if ( v15 < 0 )
         {
-          v14 = 391LL;
+          v16 = 391LL;
           goto LABEL_15;
         }
       }
     }
-    (*(void (__fastcall **)(__int64, __int64 (__fastcall *)(HDC, int *, __int64), __int64 *))(*(_QWORD *)v20 + 88LL))(
-      v20,
+    (*(void (__fastcall **)(__int64, __int64 (__fastcall *)(HDC, int *, __int64), __int64 *))(*(_QWORD *)v22 + 88LL))(
+      v22,
       LambdaCustomPaintProc__lambda_d3abd6ab41d60b184e65902b31428481__HDC___,
-      &v22);
-    *(_OWORD *)&Points[0].x = *(_OWORD *)v23;
+      &v24);
+    *(_OWORD *)&Points[0].x = *(_OWORD *)v25;
     MapWindowPoints(0LL, *(HWND *)(a1 + 8), Points, 2u);
     if ( *(_BYTE *)(a1 + 224) || *(_DWORD *)(a1 + 228) != 2 )
     {
@@ -124,59 +126,59 @@ __int64 __fastcall VirtualDesktopGestureWindow::GetTrayBitmapResult(
     }
     else
     {
-      LODWORD(v23) = 0;
-      DWORD1(v23) = Points[0].y;
-      DWORD2(v23) = Points[1].x - Points[0].x;
-      HIDWORD(v23) = Points[1].y;
-      *(_OWORD *)&Points[0].x = v23;
+      LODWORD(v25) = 0;
+      DWORD1(v25) = Points[0].y;
+      DWORD2(v25) = Points[1].x - Points[0].x;
+      HIDWORD(v25) = Points[1].y;
+      *(_OWORD *)&Points[0].x = v25;
     }
-    v13 = (*(__int64 (__fastcall **)(__int64, tagPOINT *, _QWORD, _QWORD))(*(_QWORD *)v20 + 24LL))(
-            v20,
+    v15 = (*(__int64 (__fastcall **)(__int64, tagPOINT *, _QWORD, _QWORD))(*(_QWORD *)v22 + 24LL))(
+            v22,
             Points,
             0LL,
             0LL);
-    v10 = v13;
-    if ( v13 >= 0 )
+    v12 = v15;
+    if ( v15 >= 0 )
     {
-      v18 = a5[1];
-      if ( v18 != a5[3]
-        || (v13 = CTSimpleArray<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>>>::_EnsureCapacity(
+      v20 = a5[1];
+      if ( v20 != a5[3]
+        || (v15 = CTSimpleArray<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>>>::_EnsureCapacity(
                     (__int64)a5,
-                    v18 + 1,
-                    v17),
-            v10 = v13,
-            v13 >= 0) )
+                    v20 + 1,
+                    v19),
+            v12 = v15,
+            v15 >= 0) )
       {
-        v19 = (__int64 *)(*a5 + 8 * a5[1]++);
-        if ( v19 )
+        v21 = (__int64 *)(*a5 + 8 * a5[1]++);
+        if ( v21 )
         {
-          *v19 = v20;
-          Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v19);
+          *v21 = v22;
+          Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v21);
         }
-        v10 = 0;
+        v12 = 0;
         goto LABEL_28;
       }
-      v14 = 424LL;
+      v16 = 424LL;
     }
     else
     {
-      v14 = 423LL;
+      v16 = 423LL;
     }
 LABEL_15:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v14,
+      v16,
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopgesturehandler.cpp",
-      (const char *)(unsigned int)v13);
+      (const char *)(unsigned int)v15);
 LABEL_28:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
-    return v10;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
+    return v12;
   }
-  v10 = -2147467259;
+  v12 = -2147467259;
   wil::details::in1diag3::Return_Hr(
     retaddr,
     377LL,
     (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopgesturehandler.cpp",
     (const char *)0x80004005LL);
-  return v10;
+  return v12;
 }

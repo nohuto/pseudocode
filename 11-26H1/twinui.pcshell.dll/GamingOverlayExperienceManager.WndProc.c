@@ -32,7 +32,7 @@ LRESULT __fastcall GamingOverlayExperienceManager::WndProc(
   unsigned __int8 *LockSemaphore; // rax
   unsigned __int8 *v18; // rbx
   const char *idProcess; // [rsp+20h] [rbp-F8h]
-  HWINEVENTHOOK v20; // [rsp+40h] [rbp-D8h] BYREF
+  void *v20; // [rsp+40h] [rbp-D8h] BYREF
   unsigned __int8 *v21; // [rsp+48h] [rbp-D0h] BYREF
   unsigned __int8 *v22; // [rsp+50h] [rbp-C8h]
   __int64 v23; // [rsp+58h] [rbp-C0h]
@@ -108,10 +108,10 @@ LRESULT __fastcall GamingOverlayExperienceManager::WndProc(
         v22 = SpinCount;
         v23 = v15;
         v24 = v14;
-        v20 = (HWINEVENTHOOK)a4;
+        v20 = a4;
         std::_Hash<std::_Umap_traits<unsigned __int64,GamingOverlayExperienceManager::TargetWindowContext,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64>>,std::allocator<std::pair<unsigned __int64 const,GamingOverlayExperienceManager::TargetWindowContext>>,0>>::emplace<unsigned __int64,GamingOverlayExperienceManager::TargetWindowContext>(
           (float *)this + 176,
-          (__int64)&v25,
+          &v25,
           (unsigned __int8 *)&v20,
           (__int64 *)&v21);
         v18 = v21;

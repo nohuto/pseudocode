@@ -212,7 +212,7 @@ LABEL_20:
     goto LABEL_23;
   }
   *((_BYTE *)v13 + 41) = 0;
-  v13[4] = AlepComputeRedirectRecordSignature(Src);
+  v13[4] = AlepComputeRedirectRecordSignature((SOCKADDR *)Src);
   AleAcquireEndpointLockEx((PKSPIN_LOCK)SpinLock, &LockHandle, "AlepCreateRedirectRecord");
   v21 = WfpHashtableInsert(*((_RTL_DYNAMIC_HASH_TABLE **)SpinLock + 86), (_RTL_DYNAMIC_HASH_TABLE_ENTRY *)(v13 + 2));
   if ( !v21 )

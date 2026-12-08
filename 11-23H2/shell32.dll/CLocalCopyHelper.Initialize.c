@@ -37,7 +37,7 @@ __int64 __fastcall CLocalCopyHelper::Initialize(CLocalCopyHelper *this, struct I
   unsigned __int16 *v21; // [rsp+40h] [rbp-30h] BYREF
   LPVOID pv; // [rsp+48h] [rbp-28h] BYREF
   int v23; // [rsp+50h] [rbp-20h] BYREF
-  __int64 v24; // [rsp+58h] [rbp-18h] BYREF
+  struct IPropertyStore *v24; // [rsp+58h] [rbp-18h] BYREF
   __int64 v25; // [rsp+60h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
 
@@ -180,7 +180,7 @@ LABEL_11:
           CoTaskMemFree(v21);
           CoTaskMemFree(pv);
 LABEL_35:
-          ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v24);
+          ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&v24);
           ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v25);
           return (unsigned int)v5;
         }
@@ -202,7 +202,7 @@ LABEL_35:
   }
   CoTaskMemFree(v21);
   CoTaskMemFree(pv);
-  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v24);
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&v24);
   ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v25);
   return 0LL;
 }

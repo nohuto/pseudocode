@@ -24,7 +24,7 @@ __int64 __fastcall RtlGuardCheckExceptionHandler(PVOID BaseAddress, char a2, cha
   __int64 v14; // [rsp+50h] [rbp-28h]
   ULONG Size; // [rsp+98h] [rbp+20h] BYREF
 
-  if ( !qword_1801EF508 || (dword_1801EF4EC & 1) != 0 )
+  if ( !LdrSystemDllInitBlock.CfgBitMap || (LdrSystemDllInitBlock.Flags & 1) != 0 )
   {
     if ( a3 )
     {

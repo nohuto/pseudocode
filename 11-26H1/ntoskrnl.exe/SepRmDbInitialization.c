@@ -20,7 +20,7 @@ char SepRmDbInitialization()
 {
   __int64 i; // rbp
   __int64 v1; // r14
-  _QWORD *v2; // rbx
+  _ERESOURCE *v2; // rbx
   __int64 v3; // rax
   bool v4; // zf
   KSPIN_LOCK *v5; // rdi
@@ -40,7 +40,7 @@ char SepRmDbInitialization()
   for ( i = 0LL; i != 4; ++i )
   {
     v1 = 104 * i;
-    v2 = (_QWORD *)((char *)&SepRmDbLock + 104 * i);
+    v2 = (_ERESOURCE *)((char *)&SepRmDbLock + 104 * i);
     if ( (unsigned __int64)v2 < 0xFFFF800000000000uLL
       || MmDeterminePoolType((unsigned __int64)&SepRmDbLock + 104 * i) == 256 )
     {
@@ -50,7 +50,7 @@ char SepRmDbInitialization()
     v3 = 0LL;
     *(_QWORD *)((char *)&SepRmDbLock + v1 + 8) = v2;
     v4 = (NtGlobalFlag & 0x2000) == 0;
-    *v2 = v2;
+    v2->SystemResourcesList.Flink = &v2->SystemResourcesList;
     *(_QWORD *)((char *)&SepRmDbLock + v1 + 32) = 0LL;
     *(_QWORD *)((char *)&SepRmDbLock + v1 + 40) = 0LL;
     *(_QWORD *)((char *)&SepRmDbLock + v1 + 96) = 0LL;

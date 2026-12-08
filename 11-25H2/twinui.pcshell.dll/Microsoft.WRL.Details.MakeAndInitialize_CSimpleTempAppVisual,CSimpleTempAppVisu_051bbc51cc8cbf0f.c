@@ -14,8 +14,8 @@
 
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSimpleTempAppVisual,CSimpleTempAppVisual,tagRECT const &,tagRECT const &,enum TEMPORARY_APP_VISUAL_TYPE const &,HWND__ * const &,HWND__ * const &,IApplicationView * &>(
         __int64 *a1,
-        _DWORD *a2,
-        _DWORD *a3,
+        struct tagRECT *a2,
+        struct tagRECT *a3,
         _DWORD *a4,
         _QWORD *a5,
         _QWORD *a6,
@@ -24,14 +24,14 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSimpleTempAppVisu
   unsigned int v7; // ebx
   void *v12; // rax
   CSimpleTempAppVisual *v13; // rax
-  int v14; // ecx
-  int v15; // edx
-  int v16; // r8d
+  LONG top; // ecx
+  LONG right; // edx
+  LONG bottom; // r8d
   __int64 v17; // rdi
   __int64 v18; // r10
-  int v19; // ecx
-  int v20; // r8d
-  int v21; // r9d
+  LONG v19; // ecx
+  LONG v20; // r8d
+  LONG v21; // r9d
   _QWORD *v22; // rax
   void *v24; // [rsp+20h] [rbp-28h] BYREF
   __int64 v25; // [rsp+50h] [rbp+8h] BYREF
@@ -45,20 +45,20 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSimpleTempAppVisu
     v13 = CSimpleTempAppVisual::CSimpleTempAppVisual((CSimpleTempAppVisual *)v12);
     v25 = 0LL;
     Microsoft::WRL::ComPtr<CAppLayoutItem>::Attach(&v25, (__int64)v13);
-    v14 = a2[1];
-    v15 = a2[2];
-    v16 = a2[3];
+    top = a2->top;
+    right = a2->right;
+    bottom = a2->bottom;
     v17 = v25;
     v24 = 0LL;
     v18 = *a7;
-    *(_DWORD *)(v25 + 48) = *a2;
-    *(_DWORD *)(v17 + 52) = v14;
-    *(_DWORD *)(v17 + 56) = v15;
-    *(_DWORD *)(v17 + 60) = v16;
-    v19 = a3[1];
-    v20 = a3[2];
-    v21 = a3[3];
-    *(_DWORD *)(v17 + 64) = *a3;
+    *(_DWORD *)(v25 + 48) = a2->left;
+    *(_DWORD *)(v17 + 52) = top;
+    *(_DWORD *)(v17 + 56) = right;
+    *(_DWORD *)(v17 + 60) = bottom;
+    v19 = a3->top;
+    v20 = a3->right;
+    v21 = a3->bottom;
+    *(_DWORD *)(v17 + 64) = a3->left;
     *(_DWORD *)(v17 + 68) = v19;
     *(_DWORD *)(v17 + 72) = v20;
     *(_DWORD *)(v17 + 76) = v21;

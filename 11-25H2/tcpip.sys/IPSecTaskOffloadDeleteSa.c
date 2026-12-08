@@ -23,7 +23,7 @@ __int64 __fastcall IPSecTaskOffloadDeleteSa(
         unsigned int a5)
 {
   __int64 v5; // rsi
-  __int64 v8; // r13
+  WPP_TRACE_CONTROL_BLOCK *v8; // r13
   __int64 v9; // r12
   __int64 v10; // r14
   int v11; // edx
@@ -49,7 +49,7 @@ __int64 __fastcall IPSecTaskOffloadDeleteSa(
 
   v31 = a3;
   v5 = 0LL;
-  v8 = (__int64)a1;
+  v8 = a1;
   if ( !gInvalidVersionDeleteSaTelemFired )
   {
     MicrosoftTelemetryAssertTriggeredArgsMsgKM("ipsec.dll", a4, 0, (__int64)"invalid offloadVersion");
@@ -103,24 +103,24 @@ LABEL_14:
         ExAcquireFastMutex((PFAST_MUTEX)(a2 + 152));
         if ( _InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 136), 0xFFFFFFFF) == 1 )
         {
-          *(_QWORD *)(v8 + 8) = *(_QWORD *)(a2 + 144);
+          v8->ControlGuid = *(LPCGUID *)(a2 + 144);
           *(_QWORD *)(a2 + 144) = 0LL;
         }
         NlInterfaceForProvider = IPSecGetNlInterfaceForProvider(v13, a2);
-        v17 = IPSecSetInterfaceProperty(v16, NlInterfaceForProvider, 0LL, -67042810, 16, v8);
+        v17 = IPSecSetInterfaceProperty(v16, NlInterfaceForProvider, 0LL, -67042810, 16, (__int64)v8);
         v18 = (_FAST_MUTEX *)(a2 + 152);
         v19 = v17;
         ExReleaseFastMutex(v18);
         goto LABEL_23;
       }
       v21 = IPSecGetNlInterfaceForProvider(RefedProviderContext, a2);
-      v23 = IPSecSetInterfaceProperty(v22, v21, 0LL, -67042813, 8, v8);
+      v23 = IPSecSetInterfaceProperty(v22, v21, 0LL, -67042813, 8, (__int64)v8);
     }
     else
     {
       v24 = IPSecGetNlInterfaceForProvider(RefedProviderContext, a2);
       LOBYTE(v25) = 1;
-      v23 = IPSecSetInterfaceProperty(v26, v24, v25, -66911741, 24, v8);
+      v23 = IPSecSetInterfaceProperty(v26, v24, v25, -66911741, 24, (__int64)v8);
       v14 = v31;
     }
     v19 = v23;

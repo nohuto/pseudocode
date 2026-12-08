@@ -63,11 +63,11 @@ void __fastcall lambda_3299b7567c8e16a49084b1350d61b7f6_::operator()(_QWORD *a1)
       ShowWindowAsync(*(HWND *)(a1[1] + 128LL), 4);
     }
     AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       v10 = *(_DWORD *)(a1[1] + 48LL);
       v11 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 32LL))(*a1);
-      WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids, v11, v10);
+      WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0xDu, &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids, v11, v10);
     }
     v6 = **(_QWORD **)(a1[1] + 104LL);
     v19 = v6;

@@ -22,7 +22,7 @@ __int64 __fastcall lambda_67f0fced1d981ef80ea3a06f45134b83_::_lambda_67f0fced1d9
   __int64 *v10; // rcx
   __int64 *v11; // r8
 
-  std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>((_QWORD *)a1, a2);
+  std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>((IID *)a1, a2);
   v10 += 2;
   *v10 = *v11;
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::TaskFlow::DataEngine::ITaskDataArbiter>::InternalAddRef(v10);

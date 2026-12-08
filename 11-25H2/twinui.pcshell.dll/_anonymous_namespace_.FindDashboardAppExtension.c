@@ -95,7 +95,7 @@ winrt::Windows::Foundation::IUnknown *__fastcall anonymous_namespace_::FindDashb
                       (const struct winrt::param::hstring *)&v18,
                       (const enum winrt::WindowsUdk::ApplicationModel::AppExtensions::AppExtensionOptions *)v16,
                       (unsigned int *)&v17);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, v6);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this, v6);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
     winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v19);
   }

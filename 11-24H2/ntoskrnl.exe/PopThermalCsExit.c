@@ -25,6 +25,6 @@ char PopThermalCsExit()
     PopThermalStandbyNotify(0);
     HIBYTE(word_140F0BEB0) = 0;
   }
-  PopReleaseRwLock(&PopSystemThermalInfo);
+  PopReleaseRwLock((UNICODE_STRING *)&PopSystemThermalInfo);
   return PopQueueWorkItem((__int64)&stru_140F0BF68, DelayedWorkQueue);
 }

@@ -23,7 +23,7 @@ __int64 __fastcall MiTradeStackPageFast(const __m128i *a1, __int64 a2)
   __int64 v9; // r14
   __int64 v10; // rax
   unsigned __int64 DemandZeroPte; // rax
-  unsigned int v12; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+60h] [rbp+8h] BYREF
 
   v2 = a1->m128i_i64[1] | 0x8000000000000000uLL;
   v6 = *(_QWORD *)v2;
@@ -42,7 +42,7 @@ __int64 __fastcall MiTradeStackPageFast(const __m128i *a1, __int64 a2)
   }
   v8 = (a2 + 0x220000000000LL) / 48;
   MiFlushSingleTbEntry((__int64)(v2 << 25) >> 16, 2, 2);
-  v12 = 0;
+  v12.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 24), 0x3FuLL) )
   {
     do
@@ -52,7 +52,7 @@ __int64 __fastcall MiTradeStackPageFast(const __m128i *a1, __int64 a2)
     while ( *(__int64 *)(a2 + 24) < 0 );
   }
   MiCopyPfnEntryEx(a2, a1, 2);
-  MiCopyPage((a2 + 0x220000000000LL) / 48, (__int64)a1[0x22000000000LL].m128i_i64 / 48, 68LL);
+  MiCopyPage((a2 + 0x220000000000LL) / 48, (__int64)a1[0x22000000000LL].m128i_i64 / 48, 68);
   v9 = v8 << 12;
   if ( (MiFlags & 0x8000000) != 0 )
   {

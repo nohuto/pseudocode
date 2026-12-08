@@ -20,7 +20,7 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBroker::Runtime
         void *a2)
 {
   void *v4; // rax
-  __int64 v5; // rbx
+  IUnknownVtbl *v5; // rbx
   __int64 v6; // rcx
   int v7; // eax
   unsigned int v8; // edi
@@ -40,7 +40,7 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBroker::Runtime
   __int64 v23; // [rsp+80h] [rbp+38h] BYREF
   void *v24; // [rsp+88h] [rbp+40h] BYREF
   __int64 v25; // [rsp+90h] [rbp+48h] BYREF
-  __int64 v26; // [rsp+98h] [rbp+50h] BYREF
+  struct IUnknown v26; // [rsp+98h] [rbp+50h] BYREF
 
   v24 = a2;
   v23 = 0LL;
@@ -52,15 +52,15 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBroker::Runtime
   v4 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
   if ( v4 )
   {
-    v5 = Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *>,Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>>::*)(Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_29cc984d3fc8a0f639482bc84a6e6ba6_,-1,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_29cc984d3fc8a0f639482bc84a6e6ba6_,-1,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>(
-           (__int64)v4,
-           (__int64)v19);
+    v5 = (IUnknownVtbl *)Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *>,Windows::Foundation::Internal::AggregateType<Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>>::*)(Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_29cc984d3fc8a0f639482bc84a6e6ba6_,-1,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,_lambda_29cc984d3fc8a0f639482bc84a6e6ba6_,-1,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice *,Windows::Media::Devices::Internal::IAudioDeviceBrokerChangedEventArgs *>(
+                           (__int64)v4,
+                           (__int64)v19);
   }
   else
   {
     v5 = 0LL;
   }
-  v26 = v5;
+  v26.lpVtbl = v5;
   if ( !a2 )
   {
     v15 = -2147467261;
@@ -95,7 +95,7 @@ LABEL_35:
       (const char *)(unsigned int)v7);
     if ( v5 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+      (*((void (__fastcall **)(IUnknownVtbl *))v5->QueryInterface + 2))(v5);
     }
     return v8;
   }
@@ -126,7 +126,7 @@ LABEL_35:
       (const char *)v8);
     if ( v5 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+      (*((void (__fastcall **)(IUnknownVtbl *))v5->QueryInterface + 2))(v5);
     }
     return v8;
   }
@@ -144,7 +144,7 @@ LABEL_35:
       (const char *)(unsigned int)v12);
     if ( v5 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+      (*((void (__fastcall **)(IUnknownVtbl *))v5->QueryInterface + 2))(v5);
     }
     if ( v23 )
     {
@@ -153,7 +153,7 @@ LABEL_35:
     return v8;
   }
   v13 = v23;
-  v14 = (*(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v23 + 64LL))(v23, v5, &v25);
+  v14 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *, __int64 *))(*(_QWORD *)v23 + 64LL))(v23, v5, &v25);
   v15 = v14;
   if ( v14 < 0 )
   {
@@ -165,7 +165,7 @@ LABEL_35:
   (*(void (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 9) + 104LL))(*((_QWORD *)this + 9), v25);
   if ( v5 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+    (*((void (__fastcall **)(IUnknownVtbl *))v5->QueryInterface + 2))(v5);
   }
   if ( v13 )
   {

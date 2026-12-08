@@ -34,14 +34,14 @@ void __fastcall CSharedStreamGroupProxy::DeleteAuxiliaryInputForStreamGroupInter
   __int64 v10[7]; // [rsp+50h] [rbp+17h] BYREF
   _QWORD *v11; // [rsp+88h] [rbp+4Fh]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+5Fh]
-  _WORD *v13; // [rsp+A8h] [rbp+6Fh] BYREF
+  const unsigned __int16 *v13; // [rsp+A8h] [rbp+6Fh] BYREF
   __int64 v14; // [rsp+B0h] [rbp+77h] BYREF
   __int64 (__fastcall ***v15)(_QWORD, GUID *, __int64 *); // [rsp+B8h] [rbp+7Fh] BYREF
 
   v13 = a2;
   Microsoft::WRL::ComPtr<IStreamGroupProxy>::ComPtr<IStreamGroupProxy>((__int64 *)&v15, (__int64)this);
   v14 = 0LL;
-  std::make_shared<std::wstring,unsigned short const * &>(&v6, &v13);
+  std::make_shared<std::wstring,unsigned short const * &>(&v6, (_WORD **)&v13);
   v5 = &v14;
   v2 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v5);
   if ( (int)Microsoft::WRL::AsWeak<IStreamGroupProxy>(v15, v2) >= 0 )

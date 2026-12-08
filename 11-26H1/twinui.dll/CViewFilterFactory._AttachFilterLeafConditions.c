@@ -17,7 +17,7 @@
  */
 
 // Hidden C++ exception states: #wind=7
-__int64 __fastcall CViewFilterFactory::_AttachFilterLeafConditions(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall CViewFilterFactory::_AttachFilterLeafConditions(__int64 a1, int a2, struct IObjectCollection *a3)
 {
   int Instance; // ebx
   __int64 *v7; // rax
@@ -26,7 +26,7 @@ __int64 __fastcall CViewFilterFactory::_AttachFilterLeafConditions(__int64 a1, i
   const WCHAR *StringRawBuffer; // rax
   __int64 v11; // rdx
   __int64 v12; // rcx
-  WCHAR *v13; // r14
+  WCHAR *Reserved1; // r14
   PWSTR v14; // rax
   __int64 v15; // r9
   PWSTR v16; // rsi
@@ -42,10 +42,8 @@ __int64 __fastcall CViewFilterFactory::_AttachFilterLeafConditions(__int64 a1, i
   unsigned __int64 i; // rsi
   struct IObjectCollection *v28; // [rsp+30h] [rbp-30h] BYREF
   void *v29; // [rsp+38h] [rbp-28h] BYREF
-  PCWSTR pszStart; // [rsp+40h] [rbp-20h] BYREF
-  __int64 v31; // [rsp+48h] [rbp-18h]
-  __int64 v32; // [rsp+50h] [rbp-10h]
-  struct IObjectCollection *v33; // [rsp+A0h] [rbp+40h] BYREF
+  HSTRING_HEADER pszStart; // [rsp+40h] [rbp-20h] BYREF
+  struct IObjectCollection *v31; // [rsp+A0h] [rbp+40h] BYREF
   HSTRING string; // [rsp+B8h] [rbp+58h] BYREF
 
   Instance = 0;
@@ -53,61 +51,64 @@ __int64 __fastcall CViewFilterFactory::_AttachFilterLeafConditions(__int64 a1, i
   {
     goto LABEL_42;
   }
-  v33 = 0LL;
-  v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IImmersiveMonitor>>((__int64 *)&v33);
+  v31 = 0LL;
+  v7 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IImmersiveMonitor>>((__int64 *)&v31);
   Instance = CEnumerableObjectCollection::CreateInstance(v9, v8, (void **)v7);
   if ( Instance >= 0 )
   {
-    pszStart = 0LL;
-    v31 = 0LL;
-    v32 = 0LL;
+    memset(&pszStart, 0, sizeof(pszStart));
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszStart);
-    v31 = -1LL;
-    v32 = -1LL;
+    *(_QWORD *)&pszStart.Reserved.Reserved2[8] = -1LL;
+    *(_QWORD *)&pszStart.Reserved.Reserved2[16] = -1LL;
     StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)(a1 + 56), 0LL);
     Instance = _AllocString<CTCoAllocPolicy>(v12, v11, StringRawBuffer, &pszStart);
     if ( Instance >= 0 )
     {
-      v13 = (WCHAR *)pszStart;
+      Reserved1 = (WCHAR *)pszStart.Reserved.Reserved1;
       do
       {
-        v14 = StrChrW(v13, 0x3Bu);
+        v14 = StrChrW(Reserved1, 0x3Bu);
         v16 = v14;
         if ( v14 )
         {
           *v14 = 0;
         }
         string = 0LL;
-        Instance = CViewFilterFactory::_CreateFileExtensionLeafCondition((LPVOID *)a1, a2, v13, v15, (void **)&string);
+        Instance = CViewFilterFactory::_CreateFileExtensionLeafCondition(
+                     (LPVOID *)a1,
+                     a2,
+                     Reserved1,
+                     v15,
+                     (void **)&string);
         if ( Instance >= 0 )
         {
-          Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, HSTRING))v33->lpVtbl->AddObject)(v33, string);
+          Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, HSTRING))v31->lpVtbl->AddObject)(v31, string);
         }
         v17 = v16 + 1;
         if ( !v16 )
         {
-          v17 = v13;
+          v17 = Reserved1;
         }
-        v13 = v17;
+        Reserved1 = v17;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
       }
       while ( v16 && Instance >= 0 );
       if ( Instance >= 0 )
       {
         if ( !*(_QWORD *)(a1 + 48)
-          || (Instance = ((__int64 (__fastcall *)(struct IObjectCollection *))v33->lpVtbl->AddObject)(v33), Instance >= 0) )
+          || (Instance = ((__int64 (__fastcall *)(struct IObjectCollection *))v31->lpVtbl->AddObject)(v31), Instance >= 0) )
         {
           string = 0LL;
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
           Instance = CViewFilterFactory::_CreateAndOrCondition(
                        (LPVOID *)a1,
                        1u,
-                       (struct IObjectArray *)v33,
+                       (struct IObjectArray *)v31,
                        v18,
                        (void **)&string);
           if ( Instance >= 0 )
           {
-            Instance = (*(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)a3 + 40LL))(a3, string);
+            Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, HSTRING))a3->lpVtbl->AddObject)(a3, string);
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
         }
@@ -115,7 +116,7 @@ __int64 __fastcall CViewFilterFactory::_AttachFilterLeafConditions(__int64 a1, i
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszStart);
   }
-  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v33);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v31);
   if ( Instance >= 0 )
   {
 LABEL_42:
@@ -126,12 +127,12 @@ LABEL_42:
       Instance = CEnumerableObjectCollection::CreateInstance(v21, v20, (void **)v19);
       if ( Instance >= 0 )
       {
-        LODWORD(v33) = 0;
+        LODWORD(v31) = 0;
         Instance = (*(__int64 (__fastcall **)(_QWORD, struct IObjectCollection **))(**(_QWORD **)(a1 + 8) + 56LL))(
                      *(_QWORD *)(a1 + 8),
-                     &v33);
+                     &v31);
         v22 = 0;
-        if ( (_DWORD)v33 )
+        if ( (_DWORD)v31 )
         {
           while ( Instance >= 0 )
           {
@@ -154,7 +155,7 @@ LABEL_42:
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
             }
             Windows::Internal::String::~String(&string);
-            if ( ++v22 >= (unsigned int)v33 )
+            if ( ++v22 >= (unsigned int)v31 )
             {
               goto LABEL_31;
             }
@@ -175,7 +176,9 @@ LABEL_31:
                          (void **)&string);
             if ( Instance >= 0 )
             {
-              Instance = (*(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)a3 + 40LL))(a3, string);
+              Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, HSTRING))a3->lpVtbl->AddObject)(
+                           a3,
+                           string);
             }
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
           }
@@ -186,7 +189,7 @@ LABEL_31:
   }
   for ( i = 0LL;
         Instance >= 0;
-        Instance = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a3 + 40LL))(
+        Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, _QWORD))a3->lpVtbl->AddObject)(
                      a3,
                      *(_QWORD *)(*(_QWORD *)(a1 + 16) + 8 * i++)) )
   {

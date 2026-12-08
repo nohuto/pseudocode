@@ -27,7 +27,7 @@ __int64 __fastcall WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::
   unsigned int v9; // ebx
   HRESULT v10; // eax
   HRESULT v12; // eax
-  __int64 *v13; // rax
+  HSTRING_HEADER *v13; // rax
   HRESULT v14; // eax
   __int64 v15; // [rsp+20h] [rbp-30h] BYREF
   std::_Ref_count_base *v16; // [rsp+28h] [rbp-28h]
@@ -91,8 +91,8 @@ LABEL_17:
       goto LABEL_17;
     }
   }
-  v13 = std::make_shared<std::wstring,unsigned short * &>(&v15, &pvarg.bstrVal);
-  std::shared_ptr<KBViewInfo>::operator=(a3, v13);
+  v13 = (HSTRING_HEADER *)std::make_shared<std::wstring,unsigned short * &>(&v15, &pvarg.bstrVal);
+  std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)a3, v13);
   if ( v16 )
   {
     std::_Ref_count_base::_Decref(v16);

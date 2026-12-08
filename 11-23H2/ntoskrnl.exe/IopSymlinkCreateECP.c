@@ -13,7 +13,7 @@ __int64 __fastcall IopSymlinkCreateECP(PIRP Irp, __int64 a2, unsigned __int16 *a
   unsigned int v5; // r11d
   char v9; // r15
   unsigned __int16 v10; // r10
-  __int64 v11; // rcx
+  struct _FILE_OBJECT *v11; // rcx
   _QWORD *v12; // r14
   unsigned __int16 v13; // r8
   __int64 result; // rax
@@ -36,7 +36,7 @@ __int64 __fastcall IopSymlinkCreateECP(PIRP Irp, __int64 a2, unsigned __int16 *a
     v9 = 1;
     *a3 = v5 - 2;
   }
-  v11 = *(_QWORD *)(a2 + 64);
+  v11 = *(struct _FILE_OBJECT **)(a2 + 64);
   v12 = a5;
   if ( !v11 )
   {

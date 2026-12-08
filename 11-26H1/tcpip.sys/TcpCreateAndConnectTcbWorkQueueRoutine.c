@@ -24,7 +24,7 @@
 void __fastcall TcpCreateAndConnectTcbWorkQueueRoutine(char *a1)
 {
   char *v2; // rbx
-  __int64 v3; // r13
+  char *v3; // r13
   char *v4; // r15
   char *v5; // rdi
   __int64 v6; // rcx
@@ -112,16 +112,16 @@ void __fastcall TcpCreateAndConnectTcbWorkQueueRoutine(char *a1)
   volatile signed __int32 **v88; // [rsp+48h] [rbp-19h]
   UCHAR v89; // [rsp+68h] [rbp+7h]
   KIRQL v90; // [rsp+69h] [rbp+8h]
-  __int64 v91; // [rsp+70h] [rbp+Fh]
+  char *v91; // [rsp+70h] [rbp+Fh]
   unsigned __int128 v92; // [rsp+78h] [rbp+17h] BYREF
   __int64 v93; // [rsp+88h] [rbp+27h]
 
   do
   {
     v2 = a1;
-    v3 = (__int64)(a1 - 696);
+    v3 = a1 - 696;
     v4 = a1;
-    v91 = (__int64)(a1 - 696);
+    v91 = a1 - 696;
     v5 = a1;
     a1 = *(char **)a1;
     v6 = *((_QWORD *)v2 + 20);
@@ -207,7 +207,7 @@ void __fastcall TcpCreateAndConnectTcbWorkQueueRoutine(char *a1)
               0,
               0,
               v49,
-              v3,
+              (char)v3,
               0);
             v50 = *((_QWORD *)v2 - 2);
           }
@@ -263,7 +263,7 @@ LABEL_55:
             0,
             0,
             *v59,
-            v3,
+            (char)v3,
             0);
         }
       }
@@ -391,7 +391,7 @@ LABEL_55:
           Endpoint,
           v69,
           0,
-          v91,
+          (char)v91,
           ProcessStartKey);
       }
       else
@@ -500,7 +500,7 @@ LABEL_32:
             0LL,
             0LL,
             (__int64)TcpCreateAndConnectTcbInspectConnectRequestComplete,
-            v3,
+            (__int64)v3,
             6,
             0LL,
             (void *)(*((_QWORD *)v2 - 2) + 156LL),
@@ -540,7 +540,7 @@ LABEL_32:
     KeLowerIrql(v76);
 LABEL_39:
     TcpCreateAndConnectTcbInspectConnectRequestComplete(
-      v3,
+      (__int64)v3,
       Endpoint,
       *(_BYTE *)(*((_QWORD *)v2 - 2) + 224LL),
       (_OWORD *)(*((_QWORD *)v2 - 2) + 156LL),

@@ -47,26 +47,26 @@ NTSTATUS __stdcall KeQueryLogicalProcessorRelationship(
   ULONG v22; // edx
   unsigned int v23; // esi
   ULONG v24; // r9d
-  __int64 v25; // r13
+  struct _KPRCB *v25; // r13
   int v26; // eax
-  __int64 v27; // r12
+  unsigned __int64 CoreProcessorSet; // r12
   BOOL v28; // eax
   struct _KAFFINITY_EX *v29; // rdx
   bool v30; // al
   int v31; // eax
   int v32; // eax
   unsigned int v33; // eax
-  __int64 v34; // rdi
-  __int64 v35; // rcx
+  __int64 Group; // rdi
+  __int64 CacheProcessorSet; // rcx
   __int64 v36; // r12
   __int64 v37; // rax
-  __int64 v38; // r12
+  unsigned __int64 v38; // r12
   size_t v39; // r8
   __int64 v40; // rax
   struct _KAFFINITY_EX *v41; // rdx
   int v42; // eax
   struct _KAFFINITY_EX *v43; // rdx
-  unsigned __int16 Group; // r10
+  unsigned __int16 v44; // r10
   unsigned __int16 v45; // cx
   unsigned __int64 v46; // rdx
   USHORT v47; // r8
@@ -109,7 +109,7 @@ NTSTATUS __stdcall KeQueryLogicalProcessorRelationship(
   ULONG v85; // [rsp+68h] [rbp-69h]
   ULONG v86; // [rsp+6Ch] [rbp-65h]
   ULONG v87; // [rsp+70h] [rbp-61h]
-  __int128 v88; // [rsp+78h] [rbp-59h] BYREF
+  unsigned __int128 v88; // [rsp+78h] [rbp-59h] BYREF
   PVOID P; // [rsp+88h] [rbp-49h]
   __int64 v90; // [rsp+90h] [rbp-41h]
   _QWORD v91[6]; // [rsp+98h] [rbp-39h] BYREF
@@ -260,7 +260,7 @@ LABEL_38:
     v99 = WORD4(v88);
     while ( 1 )
     {
-      v25 = KiProcessorBlock[v22];
+      v25 = (struct _KPRCB *)KiProcessorBlock[v22];
       if ( v4 == RelationProcessorPackage || v4 == RelationAll )
       {
         KeGetTopologySiblingAffinityForProcessor(v25, 4, &v18->Count);
@@ -330,13 +330,13 @@ LABEL_71:
         }
         v33 = 0;
         v82 = 0;
-        if ( !*(_DWORD *)(v25 + 35924) )
+        if ( !v25->CacheCount )
         {
           goto LABEL_126;
         }
-        LOWORD(v34) = v99;
-        v35 = v25 + 44800;
-        v84 = v25 + 44800;
+        LOWORD(Group) = v99;
+        CacheProcessorSet = (__int64)v25->CacheProcessorSet;
+        v84 = (__int64)v25->CacheProcessorSet;
         while ( 2 )
         {
           v36 = v33;
@@ -344,25 +344,25 @@ LABEL_71:
           v90 = v36;
           if ( KiSplitLargeCaches )
           {
-            v34 = *(unsigned __int8 *)(v25 + 208);
-            if ( (unsigned __int16)v34 >= *(_WORD *)(v37 + v25 + 44800) )
+            Group = v25->Group;
+            if ( (unsigned __int16)Group >= v25->CacheProcessorSet[(unsigned __int64)v37 / 0x108].Count )
             {
               v38 = 0LL;
             }
             else
             {
-              v38 = *(_QWORD *)(v25 + v37 + 8 * v34 + 44808);
+              v38 = v25->CacheProcessorSet[0].Bitmap[Group + (unsigned __int64)v37 / 8];
             }
             v39 = 8LL * v18->Count;
-            v100 = *(_BYTE *)(v25 + 208);
+            v100 = v25->Group;
             *(_QWORD *)&v88 = v38;
             memset_0(&v18->8, 0, v39);
             v18->Count = 1;
-            if ( (_BYTE)v34 )
+            if ( (_BYTE)Group )
             {
-              if ( v18->Size > (unsigned __int16)v34 )
+              if ( v18->Size > (unsigned __int16)Group )
               {
-                v18->Count = v34 + 1;
+                v18->Count = Group + 1;
                 goto LABEL_93;
               }
             }
@@ -372,11 +372,11 @@ LABEL_93:
               v18->Bitmap[v100] |= v38;
             }
             v36 = v90;
-            v40 = v25 + 44800;
+            v40 = (__int64)v25->CacheProcessorSet;
           }
           else
           {
-            RtlpCopyAffinityEx(v18, v18->Size, (struct _KAFFINITY_EX *)(v37 + v35));
+            RtlpCopyAffinityEx(v18, v18->Size, (struct _KAFFINITY_EX *)(v37 + CacheProcessorSet));
             v40 = v84;
           }
           v41 = (struct _KAFFINITY_EX *)v91[v36 + 1];
@@ -384,10 +384,10 @@ LABEL_93:
           v42 = RtlpAndAffinityExNoResult(v18, v41);
           if ( ProcessorNumber || !v42 )
           {
-            RtlOrAffinityEx(v18, v43, (__int64)v43);
+            RtlOrAffinityEx(v18, v43, v43);
             if ( ProcessorNumber )
             {
-              Group = ProcessorNumber->Group;
+              v44 = ProcessorNumber->Group;
             }
             else
             {
@@ -406,11 +406,11 @@ LABEL_93:
                     goto LABEL_105;
                   }
                 }
-                LOWORD(v34) = v45;
+                LOWORD(Group) = v45;
                 v88 = v46;
               }
 LABEL_105:
-              Group = v34;
+              v44 = Group;
             }
             v47 = 0;
             if ( v18->Count )
@@ -436,26 +436,26 @@ LABEL_105:
             {
               v5->Relationship = RelationCache;
               v5->Size = v49;
-              LOWORD(v34) = Group;
-              v5->Processor.Flags = *(_BYTE *)(v25 + 12 * v36 + 35864);
-              v5->Processor.EfficiencyClass = *(_BYTE *)(v25 + 12 * v36 + 35865);
-              v5->Cache.LineSize = *(_WORD *)(v25 + 12 * v36 + 35866);
-              v5->Cache.CacheSize = *(_DWORD *)(v25 + 12 * v36 + 35868);
-              v5->Cache.Type = *(_DWORD *)(v25 + 12 * v36 + 35872);
+              LOWORD(Group) = v44;
+              v5->Processor.Flags = v25->Cache[v36].Level;
+              v5->Processor.EfficiencyClass = v25->Cache[v36].Associativity;
+              v5->Cache.LineSize = v25->Cache[v36].LineSize;
+              v5->Cache.CacheSize = v25->Cache[v36].Size;
+              v5->Cache.Type = v25->Cache[v36].Type;
               v5->Cache.GroupCount = v47;
               *(_OWORD *)&v5->SharedComputeUnit.Reserved[4] = 0LL;
               WORD2(v5->SharedComputeUnit.GroupMasks[0].Mask) = 0;
-              if ( Group >= v18->Count )
+              if ( v44 >= v18->Count )
               {
                 v50 = 0LL;
               }
               else
               {
-                v50 = v18->Bitmap[Group];
+                v50 = v18->Bitmap[v44];
               }
               *(_OWORD *)&v5->SharedComputeUnit.GroupMasks[0].Group = 0LL;
               v5->Cache.GroupMask.Mask = v50;
-              v5->Cache.GroupMask.Group = Group;
+              v5->Cache.GroupMask.Group = v44;
               v51 = 1;
               Count = v18->Count;
               *(_QWORD *)&v88 = v50;
@@ -464,9 +464,9 @@ LABEL_105:
               {
                 do
                 {
-                  if ( v53 != Group )
+                  if ( v53 != v44 )
                   {
-                    LOWORD(v34) = v53;
+                    LOWORD(Group) = v53;
                     if ( v53 >= Count )
                     {
                       *(_QWORD *)&v88 = 0LL;
@@ -492,12 +492,12 @@ LABEL_105:
               v5 = (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX)((char *)v5 + v49);
             }
           }
-          v35 = v84;
+          CacheProcessorSet = v84;
           v33 = v82 + 1;
           v82 = v33;
-          if ( v33 >= *(_DWORD *)(v25 + 35924) )
+          if ( v33 >= v25->CacheCount )
           {
-            v99 = v34;
+            v99 = Group;
             v4 = RelationshipType;
             goto LABEL_126;
           }
@@ -539,11 +539,11 @@ LABEL_126:
         goto LABEL_128;
       }
     }
-    v27 = *(_QWORD *)(v25 + 36640);
-    v99 = *(unsigned __int8 *)(v25 + 208);
+    CoreProcessorSet = v25->CoreProcessorSet;
+    v99 = v25->Group;
     WORD4(v88) = v99;
-    *(_QWORD *)&v88 = v27;
-    v28 = KeAndGroupAffinityEx(v92, (__int64)&v88, 0LL);
+    *(_QWORD *)&v88 = CoreProcessorSet;
+    v28 = KeAndGroupAffinityEx(v92, (_GROUP_AFFINITY *)&v88, 0LL);
     if ( !ProcessorNumber && v28 )
     {
 LABEL_70:
@@ -559,9 +559,9 @@ LABEL_70:
       }
       v92->Count = v99 + 1;
     }
-    v29->Bitmap[(unsigned __int8)v99] |= v27;
+    v29->Bitmap[(unsigned __int8)v99] |= CoreProcessorSet;
 LABEL_64:
-    v30 = *(_QWORD *)(v25 + 200) != v27;
+    v30 = v25->GroupSetMember != CoreProcessorSet;
     v23 += 48;
     if ( v23 > v83 )
     {
@@ -575,11 +575,11 @@ LABEL_64:
       *(_OWORD *)&v5->SharedComputeUnit.Reserved[8] = 0LL;
       v5->Cache.GroupMask.Mask = 0LL;
       v5->Processor.Flags = v30;
-      v5->Processor.EfficiencyClass = *(_BYTE *)(v25 + 35488) != 0;
+      v5->Processor.EfficiencyClass = v25->PowerState.ArchitecturalEfficiencyClass != 0;
       if ( (unsigned int)Feature_GlpiRelativePerformanceEfficiency__private_IsEnabledDeviceUsageNoInline() )
       {
-        v5->Cache.LineSize = *(_WORD *)(v25 + 47956);
-        *(_WORD *)v5->Group.Reserved = *(_WORD *)(v25 + 47958);
+        v5->Cache.LineSize = v25->NormalizedRelativePerformance;
+        *(_WORD *)v5->Group.Reserved = v25->NormalizedRelativeEfficiency;
       }
       else
       {
@@ -587,8 +587,8 @@ LABEL_64:
       }
       v5->Processor.GroupCount = 1;
       v5->SharedComputeUnit.GroupMasks[0] = 0LL;
-      v5->Processor.GroupMask[0].Group = *(unsigned __int8 *)(v25 + 208);
-      v5->Processor.GroupMask[0].Mask = *(_QWORD *)(v25 + 36640);
+      v5->Processor.GroupMask[0].Group = v25->Group;
+      v5->Processor.GroupMask[0].Mask = v25->CoreProcessorSet;
       v5 = (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX)((char *)v5 + 48);
     }
     goto LABEL_70;

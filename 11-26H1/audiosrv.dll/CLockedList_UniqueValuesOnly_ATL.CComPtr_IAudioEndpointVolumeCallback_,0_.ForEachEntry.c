@@ -14,22 +14,20 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolum
         LPCRITICAL_SECTION lpCriticalSection,
         void (__fastcall ***a2)(_QWORD, LPCRITICAL_SECTION *))
 {
-  __int64 *i; // rdi
+  struct IAudioEndpointVolumeCallback **i; // rdi
   const char *v5; // r9
   __int64 result; // rax
   void (__fastcall *v7)(_QWORD, LPCRITICAL_SECTION *); // rbx
-  __int128 v8; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v9; // [rsp+30h] [rbp-18h]
+  _RTL_CRITICAL_SECTION v8; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  LPCRITICAL_SECTION v11; // [rsp+50h] [rbp+8h] BYREF
+  LPCRITICAL_SECTION v10; // [rsp+50h] [rbp+8h] BYREF
 
-  v8 = 0LL;
-  v9 = 0LL;
+  memset(&v8, 0, 24);
   EnterCriticalSection(lpCriticalSection);
   try
   {
-    v11 = lpCriticalSection;
-    if ( &v8 != (__int128 *)&lpCriticalSection[1] )
+    v10 = lpCriticalSection;
+    if ( &v8 != &lpCriticalSection[1] )
     {
       std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry>>::_Assign_counted_range<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry *>(
         (__int64 **)&v8,
@@ -40,13 +38,15 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolum
     {
       LeaveCriticalSection(lpCriticalSection);
     }
-    for ( i = (__int64 *)v8; i != *((__int64 **)&v8 + 1); i += 2 )
+    for ( i = (struct IAudioEndpointVolumeCallback **)v8.DebugInfo;
+          i != *(struct IAudioEndpointVolumeCallback ***)&v8.LockCount;
+          i += 2 )
     {
       v7 = **a2;
-      ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v11, *i);
-      v7(a2, &v11);
+      ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v10, *i);
+      v7(a2, &v10);
     }
-    std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry>>::_Tidy((__int64)&v8);
+    std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry>>::_Tidy(&v8);
     result = 0LL;
   }
   catch ( ... )
@@ -54,7 +54,7 @@ __int64 __fastcall CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolum
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xC7,
-                           (unsigned int)"avcore\\audiocore\\Include\\LockedList.h",
+                           (__int64)"avcore\\audiocore\\Include\\LockedList.h",
                            v5);
   }
   return result;

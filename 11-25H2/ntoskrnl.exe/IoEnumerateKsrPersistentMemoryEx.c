@@ -24,7 +24,7 @@ NTSTATUS IoEnumerateKsrPersistentMemoryEx(
   {
     KeBugCheckEx(0x121u, 1uLL, KeGetCurrentIrql(), 0LL, 0LL);
   }
-  result = PipGetDriverKsrGuid((__int64)DriverObject, &v11);
+  result = PipGetDriverKsrGuid(DriverObject, &v11);
   if ( result >= 0 )
   {
     v10[0] = DriverObject;

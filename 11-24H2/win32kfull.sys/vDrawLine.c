@@ -43,20 +43,28 @@
  *     vLineCallbackOctant34
  */
 
-void __fastcall vDrawLine(int *a1, int *a2, __int64 a3, unsigned int a4, unsigned int a5, int *a6, int a7, __int64 a8)
+void __fastcall vDrawLine(
+        struct _POINTFIX *a1,
+        struct _POINTFIX *a2,
+        __int64 a3,
+        unsigned int a4,
+        unsigned int a5,
+        int *a6,
+        int a7,
+        __int64 a8)
 {
   __int64 v9; // rdi
   unsigned int v12; // ebx
   int v13; // ecx
-  int v14; // ecx
-  int v15; // r10d
-  int v16; // r9d
-  int v17; // r14d
+  FIX y; // ecx
+  FIX x; // r10d
+  FIX v16; // r9d
+  FIX v17; // r14d
   int v18; // r10d
   int v19; // ecx
   int v20; // edx
   int v21; // r13d
-  int v22; // r11d
+  FIX v22; // r11d
   int v23; // r8d
   int v24; // r9d
   int v25; // ecx
@@ -72,7 +80,7 @@ void __fastcall vDrawLine(int *a1, int *a2, __int64 a3, unsigned int a4, unsigne
   int v35; // r9d
   int v36; // edx
   int v37; // eax
-  int v38; // eax
+  FIX v38; // eax
   unsigned int v39; // [rsp+30h] [rbp-98h]
   int v40; // [rsp+34h] [rbp-94h]
   __int64 v41; // [rsp+38h] [rbp-90h] BYREF
@@ -81,7 +89,7 @@ void __fastcall vDrawLine(int *a1, int *a2, __int64 a3, unsigned int a4, unsigne
   __int64 v44; // [rsp+58h] [rbp-70h]
   int v45; // [rsp+60h] [rbp-68h]
   __int64 v46; // [rsp+68h] [rbp-60h]
-  int *v47; // [rsp+70h] [rbp-58h]
+  struct _POINTFIX *v47; // [rsp+70h] [rbp-58h]
   __int128 v48; // [rsp+78h] [rbp-50h] BYREF
 
   v9 = a3;
@@ -99,16 +107,16 @@ void __fastcall vDrawLine(int *a1, int *a2, __int64 a3, unsigned int a4, unsigne
     v13 = a7;
   }
   v39 = v13;
-  v14 = a2[1];
-  v15 = *a2;
-  if ( ((v15 | v14 | *a1 | a1[1]) & 0xF) != 0 )
+  y = a2->y;
+  x = a2->x;
+  if ( ((x | y | a1->x | a1->y) & 0xF) != 0 )
   {
     goto LABEL_39;
   }
-  v16 = *a1 >> 4;
-  v17 = a1[1] >> 4;
-  v18 = v15 >> 4;
-  v19 = v14 >> 4;
+  v16 = a1->x >> 4;
+  v17 = a1->y >> 4;
+  v18 = x >> 4;
+  v19 = y >> 4;
   HIDWORD(v41) = v16;
   LODWORD(v42) = v17;
   v20 = 0;
@@ -162,7 +170,7 @@ void __fastcall vDrawLine(int *a1, int *a2, __int64 a3, unsigned int a4, unsigne
   if ( v18 < v34 || v21 >= v35 || v19 < v45 || v22 >= v40 )
   {
 LABEL_39:
-    if ( (unsigned int)bGIQtoIntegerLine((int *)v48, v47, (__int64)a6, &v41) && SDWORD1(v42) > 0 )
+    if ( (unsigned int)bGIQtoIntegerLine((int *)v48, (int *)v47, (__int64)a6, &v41) && SDWORD1(v42) > 0 )
     {
       if ( (v41 & 2) != 0 )
       {

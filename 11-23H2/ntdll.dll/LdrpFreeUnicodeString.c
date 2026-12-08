@@ -17,17 +17,17 @@
  *     NtdllpFreeStringRoutine
  */
 
-LOGICAL __fastcall LdrpFreeUnicodeString(__int64 a1)
+LOGICAL __fastcall LdrpFreeUnicodeString(UNICODE_STRING *a1)
 {
-  void *v2; // rcx
+  wchar_t *Buffer; // rcx
   LOGICAL result; // eax
 
-  v2 = *(void **)(a1 + 8);
-  if ( v2 )
+  Buffer = a1->Buffer;
+  if ( Buffer )
   {
-    result = NtdllpFreeStringRoutine(v2);
-    *(_QWORD *)(a1 + 8) = 0LL;
+    result = NtdllpFreeStringRoutine(Buffer);
+    a1->Buffer = 0LL;
   }
-  *(_DWORD *)a1 = 0;
+  *(_DWORD *)&a1->Length = 0;
   return result;
 }

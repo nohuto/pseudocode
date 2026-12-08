@@ -9,7 +9,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall BindCtx_AddObjectParam_0(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall BindCtx_AddObjectParam_0(LPBC a1, __int64 a2, __int64 a3)
 {
   CDummyUnknown *v3; // rbx
   unsigned int v5; // edi
@@ -31,7 +31,7 @@ __int64 __fastcall BindCtx_AddObjectParam_0(__int64 a1, __int64 a2, __int64 a3)
     }
     v3 = v8;
   }
-  v5 = (*(__int64 (__fastcall **)(__int64, const wchar_t *))(*(_QWORD *)a1 + 72LL))(a1, L"UI During Binding");
+  v5 = ((__int64 (__fastcall *)(LPBC, const wchar_t *))a1->lpVtbl->RegisterObjectParam)(a1, L"UI During Binding");
   if ( v3 )
   {
     CDummyUnknown::Release(v3);

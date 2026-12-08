@@ -18,35 +18,35 @@
  *     RtlWriteAcquireTickLock
  */
 
-__int64 __fastcall KiUpdateProcessAvailableCpuState(__int64 a1, char a2)
+__int64 __fastcall KiUpdateProcessAvailableCpuState(struct _KPROCESS *a1, char a2)
 {
-  __int64 v2; // rdi
+  _KPROCESS_AVAILABLE_CPU_STATE *AvailableCpuState; // rdi
   unsigned __int8 CurrentIrql; // si
-  struct _KAFFINITY_EX *v6; // rdx
+  struct _KAFFINITY_EX *Affinity; // rdx
   __int64 result; // rax
-  _WORD *v8; // rcx
+  struct _KAFFINITY_EX *v8; // rcx
 
-  v2 = *(_QWORD *)(a1 + 448);
+  AvailableCpuState = a1->AvailableCpuState;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  RtlWriteAcquireTickLock((signed __int64 *)v2);
-  v6 = *(struct _KAFFINITY_EX **)(v2 + 24);
-  *(_QWORD *)(v2 + 8) = KiCpuSetSequence;
-  KiQueryCpuPartitionAffinityProcess(a1, v6, a2);
-  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
-  KeAndAffinityEx2(*(struct _KAFFINITY_EX **)(v2 + 24), *(struct _KAFFINITY_EX **)(a1 + 80), *(_QWORD *)(v2 + 24));
-  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
+  RtlWriteAcquireTickLock((signed __int64 *)AvailableCpuState);
+  Affinity = AvailableCpuState->Affinity;
+  AvailableCpuState->CpuSetSequenceNumber = KiCpuSetSequence;
+  KiQueryCpuPartitionAffinityProcess((__int64)a1, Affinity, a2);
+  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
+  KeAndAffinityEx2(AvailableCpuState->Affinity, a1->Affinity, AvailableCpuState->Affinity);
+  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
   if ( KeIsForceParkingEnabled() )
   {
-    v8 = *(_WORD **)(v2 + 24);
-    *(_QWORD *)(v2 + 16) = KiForceParkingSequence;
+    v8 = AvailableCpuState->Affinity;
+    AvailableCpuState->ForceParkSequenceNumber = KiForceParkingSequence;
     KiRemoveForceParkedProcessorsFromAffinity(v8);
   }
-  ++*(_QWORD *)v2;
+  ++AvailableCpuState->SequenceNumber.AsULong64;
   if ( KiIrqlFlags )
   {
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

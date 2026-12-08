@@ -29,7 +29,7 @@ NTSTATUS __stdcall IoRegisterContainerNotification(
 {
   PIO_CONTAINER_NOTIFICATION_FUNCTION v6; // r15
   NTSTATUS v7; // ebx
-  __int64 v9; // rsi
+  struct _FILE_OBJECT *v9; // rsi
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v11; // rax
   __int64 *v12; // rdi
@@ -39,7 +39,7 @@ NTSTATUS __stdcall IoRegisterContainerNotification(
   _QWORD *v16; // rdi
   PVOID v17; // rbp
   void *SessionObjectById; // r12
-  void *v19; // r14
+  void *DeviceObject; // r14
   signed __int64 v20; // rdx
   ULONG_PTR v21; // rtt
   struct _DEVICE_OBJECT *DevicePDO; // rax
@@ -57,7 +57,7 @@ NTSTATUS __stdcall IoRegisterContainerNotification(
   {
     return STATUS_INVALID_PARAMETER_4;
   }
-  v9 = *((_QWORD *)NotificationInformation + 1);
+  v9 = (struct _FILE_OBJECT *)*((_QWORD *)NotificationInformation + 1);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v11 = KeAbPreAcquire((__int64)&IopSessionNotificationLock, 0LL);
@@ -77,7 +77,7 @@ NTSTATUS __stdcall IoRegisterContainerNotification(
     {
       v14 = v13;
       v13 = (PVOID *)*v13;
-      if ( v14[5] == (PVOID)v9 )
+      if ( v14[5] == v9 )
       {
         v7 = STATUS_ALREADY_COMMITTED;
         goto LABEL_24;
@@ -88,20 +88,20 @@ NTSTATUS __stdcall IoRegisterContainerNotification(
   v16 = Pool2;
   if ( Pool2 )
   {
-    v17 = ExRegisterCallback(IopSessionCallbackObject, IopDispatchSessionNotifications, Pool2);
+    v17 = ExRegisterCallback(IopSessionCallbackObject, (PCALLBACK_FUNCTION)IopDispatchSessionNotifications, Pool2);
     if ( !v17 )
     {
       v7 = STATUS_INSUFFICIENT_RESOURCES;
       goto LABEL_22;
     }
     SessionObjectById = 0LL;
-    switch ( *(_WORD *)v9 )
+    switch ( v9->Type )
     {
       case 3:
-        v19 = *(void **)(v9 + 8);
-        if ( (*(_DWORD *)(*(_QWORD *)(v9 + 312) + 32LL) & 0x400) != 0 )
+        DeviceObject = v9->DeviceObject;
+        if ( (*((_DWORD *)v9[1].FileName.Buffer + 8) & 0x400) != 0 )
         {
-          DevicePDO = (struct _DEVICE_OBJECT *)IopGetDevicePDO(v9);
+          DevicePDO = (struct _DEVICE_OBJECT *)IopGetDevicePDO((__int64)v9);
           v23 = DevicePDO;
           if ( DevicePDO )
           {
@@ -111,13 +111,13 @@ NTSTATUS __stdcall IoRegisterContainerNotification(
           }
           v6 = CallbackFunction;
         }
-        *(_DWORD *)(*(_QWORD *)(v9 + 312) + 32LL) |= 0x1000u;
+        *((_DWORD *)v9[1].FileName.Buffer + 8) |= 0x1000u;
         break;
       case 4:
-        v19 = (void *)v9;
+        DeviceObject = v9;
         break;
       case 5:
-        v19 = *(void **)(*(_QWORD *)(v9 + 8) + 8LL);
+        DeviceObject = v9->DeviceObject->DriverObject;
         v7 = IopSetFileObjectExtensionFlag(v9, 2u);
         if ( v7 < 0 )
         {
@@ -134,9 +134,9 @@ LABEL_22:
         v7 = STATUS_INVALID_PARAMETER_3;
         goto LABEL_22;
     }
-    PsReferenceSiloContext(v19);
+    PsReferenceSiloContext(DeviceObject);
     v16[5] = v9;
-    v16[2] = v19;
+    v16[2] = DeviceObject;
     v16[4] = v17;
     v16[8] = *((_QWORD *)NotificationInformation + 3);
     *((_DWORD *)v16 + 14) = *((_DWORD *)NotificationInformation + 4);

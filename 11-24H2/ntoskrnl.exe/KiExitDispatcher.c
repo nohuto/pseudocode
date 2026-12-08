@@ -80,13 +80,13 @@
  *     KiUpdatePriorityMatrixForRunningTransition
  */
 
-void __fastcall KiExitDispatcher(unsigned __int64 a1, char a2, char a3, char a4, unsigned __int8 a5)
+void __fastcall KiExitDispatcher(struct _KPRCB *a1, char a2, char a3, char a4, unsigned __int8 a5)
 {
   char v6; // bl
   unsigned __int64 v9; // rsi
-  _KTHREAD *v10; // rax
+  _KTHREAD *NextThread; // rax
   _KTHREAD *v11; // rbp
-  _KTHREAD *v12; // rcx
+  _KTHREAD *CurrentThread; // rcx
   unsigned __int8 v13; // al
   _KTHREAD *v14; // rbx
   bool v15; // al
@@ -96,40 +96,39 @@ void __fastcall KiExitDispatcher(unsigned __int64 a1, char a2, char a3, char a4,
   unsigned __int64 v19; // [rsp+20h] [rbp-38h] BYREF
   int v20; // [rsp+28h] [rbp-30h] BYREF
   __int128 v21; // [rsp+2Ch] [rbp-2Ch]
-  unsigned __int64 v22; // [rsp+60h] [rbp+8h] BYREF
+  struct _KPRCB *v22; // [rsp+60h] [rbp+8h] BYREF
 
   v6 = a2 & 1;
-  if ( *(_QWORD *)(a1 + 11528)
-    && (!v6 && (a2 & 4) == 0 || !KiDirectSwitchThread((struct _KPRCB *)a1, a4, (a2 & 2) != 0)) )
+  if ( a1->DeferredReadyListHead.Next && (!v6 && (a2 & 4) == 0 || !KiDirectSwitchThread(a1, a4, (a2 & 2) != 0)) )
   {
-    KiProcessThreadWaitList((struct _KPRCB *)a1, a3, a4, 0);
+    KiProcessThreadWaitList(a1, a3, a4, 0);
   }
   if ( v6 )
   {
-    v12 = *(_KTHREAD **)(a1 + 8);
+    CurrentThread = a1->CurrentThread;
     v13 = a5;
-    v12->MiscFlags |= 4u;
-    v12->WaitIrql = v13;
+    CurrentThread->MiscFlags |= 4u;
+    CurrentThread->WaitIrql = v13;
     return;
   }
   v9 = a5;
-  v10 = *(_KTHREAD **)(a1 + 16);
+  NextThread = a1->NextThread;
   if ( a5 < 2u )
   {
-    v11 = *(_KTHREAD **)(a1 + 8);
-    if ( v10 )
+    v11 = a1->CurrentThread;
+    if ( NextThread )
     {
       KiAbProcessPreContextSwitch(v11, 0);
       v22 = a1;
-      v19 = a1 & 0xFFFFFFFFFFFFFFFEuLL;
+      v19 = (unsigned __int64)a1 & 0xFFFFFFFFFFFFFFFEuLL;
       KiAcquireMultiplePrcbLocks((__int64 *)&v22, 1u);
-      v14 = *(_KTHREAD **)(a1 + 16);
-      *(_QWORD *)(a1 + 16) = 0LL;
-      KiCaptureTotalCyclesCurrentThread((struct _KPRCB *)a1, (__int64)v11);
-      KiUpdatePriorityMatrixForRunningTransition((_QWORD *)a1, (__int64)v14);
+      v14 = a1->NextThread;
+      a1->NextThread = 0LL;
+      KiCaptureTotalCyclesCurrentThread(a1, (__int64)v11);
+      KiUpdatePriorityMatrixForRunningTransition(a1, v14);
       v11->WaitReason = 32;
       v11->WaitIrql = v9;
-      KiQueueReadyThread((struct _KPRCB *)a1, (__int64 *)&v19, (__int64)v11);
+      KiQueueReadyThread(a1, (__int64 *)&v19, (__int64)v11);
       LOBYTE(v14) = KiSwapContext((__int64)v11, (__int64)v14, (unsigned __int8)v9);
       KiAbProcessPostContextSwitch((__int64)v11);
       if ( !(_BYTE)v14 )
@@ -160,14 +159,14 @@ LABEL_12:
     }
     __writecr8(1uLL);
     v11->MiscFlags &= ~0x40u;
-    KiDeliverApc(0LL, 0LL, 0LL);
+    KiDeliverApc(0, 0LL, 0LL);
     goto LABEL_12;
   }
-  if ( v10 && !*(_BYTE *)(a1 + 14522) )
+  if ( NextThread && !a1->DpcRoutineActive )
   {
-    if ( *(_BYTE *)(a1 + 32) )
+    if ( a1->NestingLevel )
     {
-      *(_BYTE *)(a1 + 6) = 1;
+      a1->InterruptRequest = 1;
     }
     else
     {

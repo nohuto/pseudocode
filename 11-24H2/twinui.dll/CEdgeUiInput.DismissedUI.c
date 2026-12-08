@@ -16,8 +16,8 @@ __int64 __fastcall CEdgeUiInput::DismissedUI(__int64 a1, char a2)
   bool v5; // r15
   int v6; // esi
   char v7; // cl
-  _QWORD **v8; // rdi
-  __int64 (__fastcall *v9)(__int64, _DWORD *, __int64 *, __int64); // r14
+  __int64 (__fastcall ***v8)(__int64, GUID *, __int64 *, __int64); // rdi
+  __int64 (__fastcall *v9)(__int64, GUID *, __int64 *, __int64); // r14
   __int64 v10; // r9
   int v11; // eax
   void *v12; // rcx
@@ -41,8 +41,8 @@ __int64 __fastcall CEdgeUiInput::DismissedUI(__int64 a1, char a2)
     if ( !v7 )
     {
       v15 = 0LL;
-      v8 = *(_QWORD ***)(a1 - 8);
-      v9 = (__int64 (__fastcall *)(__int64, _DWORD *, __int64 *, __int64))**v8;
+      v8 = *(__int64 (__fastcall ****)(__int64, GUID *, __int64 *, __int64))(a1 - 8);
+      v9 = **v8;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v15);
       if ( v9 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IImmersiveShellHookNotification,Microsoft::WRL::ChainInterfaces<IImmersiveMonitorNotificationSync,IImmersiveMonitorNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IImmersiveSystemModeNotification,IImmersiveLayoutChanges,IFullScreenPositionerNotification,IRudeWindowManagerEvents,IInputHostLayoutChanges,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IEdgeUiManager,IEdgeUiManagerInternal,IEdgeUiInputCallback,IEdgeUiPolicy,ITabletModeChangeListener>>::QueryInterface )
       {
@@ -54,7 +54,7 @@ __int64 __fastcall CEdgeUiInput::DismissedUI(__int64 a1, char a2)
       }
       else
       {
-        v11 = ((__int64 (__fastcall *)(_QWORD **, GUID *, __int64 *))v9)(
+        v11 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *, __int64), GUID *, __int64 *))v9)(
                 v8,
                 &GUID_bd9269d0_df79_47e0_8cd2_78762eb6d1bb,
                 &v15);

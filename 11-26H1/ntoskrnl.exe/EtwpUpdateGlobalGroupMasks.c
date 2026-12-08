@@ -85,7 +85,7 @@ __int64 __fastcall EtwpUpdateGlobalGroupMasks(__int64 a1, unsigned int a2, unsig
         if ( (NextJob[194] & 0x40000000) != 0 && PsIsServerSilo((__int64)NextJob) )
         {
 LABEL_11:
-          v12 = *((_QWORD *)PsGetServerSiloGlobals((__int64)v10) + 104);
+          v12 = *((_QWORD *)PsGetServerSiloGlobals((_EJOB *)v10) + 104);
           if ( v12 )
           {
             for ( j = 0LL; j != 8; ++j )

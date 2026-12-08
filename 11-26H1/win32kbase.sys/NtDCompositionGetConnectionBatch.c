@@ -56,10 +56,10 @@ __int64 __fastcall NtDCompositionGetConnectionBatch(__int64 a1, volatile void *a
   __int64 v44; // [rsp+78h] [rbp-50h] BYREF
   __int64 v45; // [rsp+80h] [rbp-48h]
   struct UCE_RDP_HEADER *v46; // [rsp+D8h] [rbp+10h] BYREF
-  _QWORD *v47; // [rsp+E0h] [rbp+18h]
+  WPP_TRACE_CONTROL_BLOCK *v47; // [rsp+E0h] [rbp+18h]
   struct UCE_RDP_HEADER *v48; // [rsp+E8h] [rbp+20h]
 
-  v47 = a3;
+  v47 = (WPP_TRACE_CONTROL_BLOCK *)a3;
   Batches = 0;
   v5 = 0LL;
   v40 = 0LL;

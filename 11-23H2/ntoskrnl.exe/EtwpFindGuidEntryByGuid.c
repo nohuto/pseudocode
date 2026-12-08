@@ -19,7 +19,7 @@
  *     KeLeaveCriticalRegion
  */
 
-_QWORD *__fastcall EtwpFindGuidEntryByGuid(__int64 a1, _DWORD *a2, int a3)
+_QWORD *__fastcall EtwpFindGuidEntryByGuid(__int64 a1, GUID *a2, int a3)
 {
   _QWORD *v4; // rbp
   __int64 v5; // rcx
@@ -30,7 +30,10 @@ _QWORD *__fastcall EtwpFindGuidEntryByGuid(__int64 a1, _DWORD *a2, int a3)
   __int64 v10; // rax
 
   v4 = 0LL;
-  v5 = 56LL * (((unsigned __int8)*a2 ^ (unsigned __int8)(a2[1] ^ a2[2] ^ a2[3])) & 0x3F) + a1 + 464;
+  v5 = 56LL
+     * (((unsigned __int8)a2->Data1 ^ (unsigned __int8)(*(_DWORD *)&a2->Data2 ^ *(_DWORD *)a2->Data4 ^ *(_DWORD *)&a2->Data4[4])) & 0x3F)
+     + a1
+     + 464;
   CurrentThread = KeGetCurrentThread();
   v7 = (_QWORD **)(v5 + 16LL * a3);
   --CurrentThread->KernelApcDisable;
@@ -41,10 +44,10 @@ _QWORD *__fastcall EtwpFindGuidEntryByGuid(__int64 a1, _DWORD *a2, int a3)
   {
     while ( 1 )
     {
-      v10 = *(_QWORD *)a2 - v9[5];
-      if ( *(_QWORD *)a2 == v9[5] )
+      v10 = *(_QWORD *)&a2->Data1 - v9[5];
+      if ( *(_QWORD *)&a2->Data1 == v9[5] )
       {
-        v10 = *((_QWORD *)a2 + 1) - v9[6];
+        v10 = *(_QWORD *)a2->Data4 - v9[6];
       }
       if ( !v10 && EtwpReferenceGuidEntry((ULONG_PTR)v9) )
       {

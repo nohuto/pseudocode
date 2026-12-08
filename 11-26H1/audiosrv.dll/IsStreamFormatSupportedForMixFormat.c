@@ -38,68 +38,70 @@ __int64 __fastcall IsStreamFormatSupportedForMixFormat(
 {
   __int64 v8; // rbx
   unsigned __int16 *v9; // rsi
-  const struct tWAVEFORMATEX *v10; // r15
+  struct tWAVEFORMATEX *v10; // r15
   __int64 cbSize; // r14
   char *v12; // rax
   char *v13; // rdi
   __int64 v14; // r14
   unsigned __int16 *v15; // rax
-  __int64 j; // r9
-  __int64 v17; // r8
-  __int64 v18; // rax
+  BOOL v16; // r8d
+  __int64 v17; // rax
   __int64 k; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // rax
-  unsigned __int16 v22; // ax
-  _QWORD *v23; // rbx
-  __int64 v24; // r15
-  __int64 v25; // r13
+  __int64 v19; // rcx
+  __int64 v20; // rax
+  unsigned __int16 v21; // ax
+  _QWORD *v22; // rbx
+  __int64 v23; // r15
+  __int64 v24; // r8
+  __int64 v25; // r9
+  __int64 v26; // r13
   HRESULT AudioMediaType; // r12d
-  struct _GUID *v27; // r15
-  struct _GUID v28; // xmm6
-  __int64 v29; // r14
-  int v30; // r8d
-  __int64 v31; // r11
-  __int64 v32; // r10
-  IAudioMediaType **v33; // rcx
-  unsigned __int64 v34; // rax
-  __int64 v35; // rcx
-  unsigned __int16 v36; // ax
-  __int64 v37; // rax
+  struct _GUID *v28; // r15
+  struct _GUID v29; // xmm6
+  __int64 v30; // r14
+  int v31; // r8d
+  __int64 v32; // r11
+  __int64 j; // r9
+  __int64 v34; // r10
+  IAudioMediaType **v35; // rcx
+  unsigned __int64 v36; // rax
+  __int64 v37; // rcx
+  unsigned __int16 v38; // ax
+  __int64 v39; // rax
   HRESULT InitializedSystemEffectInterface; // eax
-  CEndpointCharacteristics **v39; // r14
-  bool v40; // zf
-  __int64 v41; // rax
-  int v42; // eax
-  struct tWAVEFORMATEX **v43; // r15
-  bool v45; // r14
-  void *v46; // rcx
-  const struct tWAVEFORMATEX *v47; // r12
-  __int64 v48; // r14
-  struct tWAVEFORMATEX *v49; // rax
-  struct tWAVEFORMATEX *v50; // rcx
-  int v51; // r15d
+  CEndpointCharacteristics **v41; // r14
+  bool v42; // zf
+  __int64 v43; // rax
+  int v44; // eax
+  struct tWAVEFORMATEX **v45; // r15
+  bool v47; // r14
+  void *v48; // rcx
+  const struct tWAVEFORMATEX *v49; // r12
+  __int64 v50; // r14
+  struct tWAVEFORMATEX *v51; // rax
+  struct tWAVEFORMATEX *v52; // rcx
+  int v53; // r15d
   __int64 i; // rcx
-  __int64 v53; // r8
-  unsigned __int64 v54; // rax
-  __int64 v55; // rdx
-  __int64 *v56; // rax
-  _QWORD *v57; // rax
-  __int64 v58; // rcx
-  std::_Ref_count_base *v59; // r15
-  IAudioMediaType *v60; // [rsp+68h] [rbp-79h] BYREF
-  __int64 v61; // [rsp+70h] [rbp-71h] BYREF
-  __int64 v62[2]; // [rsp+78h] [rbp-69h] BYREF
+  __int64 v55; // r8
+  unsigned __int64 v56; // rax
+  __int64 v57; // rdx
+  __int64 *v58; // rax
+  _QWORD *v59; // rax
+  __int64 v60; // rcx
+  std::_Ref_count_base *v61; // r15
+  IAudioMediaType *v62; // [rsp+68h] [rbp-79h] BYREF
+  __int64 v63; // [rsp+70h] [rbp-71h] BYREF
+  __int64 v64[2]; // [rsp+78h] [rbp-69h] BYREF
   IAudioMediaType *ppIAudioMediaType[2]; // [rsp+88h] [rbp-59h] BYREF
-  struct tWAVEFORMATEX *v64[2]; // [rsp+98h] [rbp-49h] BYREF
-  char v65; // [rsp+A8h] [rbp-39h]
-  struct _GUID v66; // [rsp+B8h] [rbp-29h] BYREF
-  char *v67; // [rsp+C8h] [rbp-19h]
-  __int128 v68; // [rsp+D0h] [rbp-11h]
+  struct tWAVEFORMATEX *v66[2]; // [rsp+98h] [rbp-49h] BYREF
+  char v67; // [rsp+A8h] [rbp-39h]
+  struct _GUID v68; // [rsp+B8h] [rbp-29h] BYREF
+  char *v69; // [rsp+C8h] [rbp-19h]
+  __int128 v70; // [rsp+D0h] [rbp-11h]
 
-  LODWORD(v60) = 0;
+  LODWORD(v62) = 0;
   v8 = 0LL;
-  v62[0] = 0LL;
+  v64[0] = 0LL;
   if ( a6 )
   {
     *a6 = 0LL;
@@ -116,7 +118,7 @@ __int64 __fastcall IsStreamFormatSupportedForMixFormat(
     goto LABEL_82;
   }
   memcpy_0(v12, v10, cbSize + 18);
-  v67 = v13;
+  v69 = v13;
   v14 = a4->cbSize;
   v15 = (unsigned __int16 *)CoTaskMemAlloc(v14 + 18);
   v9 = v15;
@@ -127,44 +129,43 @@ __int64 __fastcall IsStreamFormatSupportedForMixFormat(
     goto LABEL_82;
   }
   memcpy_0(v15, a4, v14 + 18);
-  *(_QWORD *)&v68 = v9;
+  *(_QWORD *)&v70 = v9;
   if ( (*((_WORD *)v13 + 7) & 0xFFF8u) > 0x100 )
   {
     AudioMediaType = -2004287480;
     goto LABEL_82;
   }
-  j = 65534LL;
   if ( *(_WORD *)v13 != 0xFFFE )
   {
-    v17 = 1LL;
+    v16 = 1;
     if ( *(_WORD *)v13 != 1 )
     {
 LABEL_8:
-      LODWORD(v60) = v17;
-      v18 = *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1;
+      LODWORD(v62) = v16;
+      v17 = *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1;
       k = *(_QWORD *)GUID_00000001_0000_0010_8000_00aa00389b71.Data4;
       goto LABEL_9;
     }
     *(_WORD *)v13 = 3;
 LABEL_52:
     *((_WORD *)v13 + 7) = 32;
-    v36 = 4 * *((_WORD *)v13 + 1);
-    *((_WORD *)v13 + 6) = v36;
-    *((_DWORD *)v13 + 2) = *((_DWORD *)v13 + 1) * v36;
+    v38 = 4 * *((_WORD *)v13 + 1);
+    *((_WORD *)v13 + 6) = v38;
+    *((_DWORD *)v13 + 2) = *((_DWORD *)v13 + 1) * v38;
     goto LABEL_8;
   }
-  v17 = (v13[18] & 7) == 0;
-  LODWORD(v60) = (v13[18] & 7) == 0;
-  v18 = *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1;
+  v16 = (v13[18] & 7) == 0;
+  LODWORD(v62) = v16;
+  v17 = *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1;
   k = *(_QWORD *)GUID_00000001_0000_0010_8000_00aa00389b71.Data4;
-  v35 = *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1 - *((_QWORD *)v13 + 3);
+  v37 = *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1 - *((_QWORD *)v13 + 3);
   if ( *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1 == *((_QWORD *)v13 + 3) )
   {
-    v35 = *(_QWORD *)GUID_00000001_0000_0010_8000_00aa00389b71.Data4 - *((_QWORD *)v13 + 4);
+    v37 = *(_QWORD *)GUID_00000001_0000_0010_8000_00aa00389b71.Data4 - *((_QWORD *)v13 + 4);
   }
-  if ( !v35 )
+  if ( !v37 )
   {
-    LODWORD(v60) = v17;
+    LODWORD(v62) = v16;
     if ( (v13[18] & 7) == 0 )
     {
       *(GUID *)(v13 + 24) = GUID_00000003_0000_0010_8000_00aa00389b71;
@@ -173,84 +174,84 @@ LABEL_52:
     }
   }
 LABEL_9:
-  v20 = *v9;
-  if ( (_WORD)v20 == 1 )
+  v19 = *v9;
+  if ( (_WORD)v19 == 1 )
   {
     *v9 = 3;
-    LODWORD(v60) = v17;
+    LODWORD(v62) = v16;
     goto LABEL_17;
   }
-  if ( (_WORD)v20 == 0xFFFE )
+  if ( (_WORD)v19 == 0xFFFE )
   {
-    v21 = v18 - *((_QWORD *)v9 + 3);
-    if ( !v21 )
+    v20 = v17 - *((_QWORD *)v9 + 3);
+    if ( !v20 )
     {
-      v21 = k - *((_QWORD *)v9 + 4);
+      v20 = k - *((_QWORD *)v9 + 4);
     }
-    if ( !v21 )
+    if ( !v20 )
     {
-      LODWORD(v60) = v17;
+      LODWORD(v62) = v16;
       if ( (v9[9] & 7) == 0 )
       {
         *(GUID *)(v9 + 12) = GUID_00000003_0000_0010_8000_00aa00389b71;
         v9[9] = 32;
-        LOBYTE(v60) = v17;
+        LOBYTE(v62) = v16;
 LABEL_17:
         v9[7] = 32;
-        v22 = 4 * v9[1];
-        v9[6] = v22;
-        v20 = *((_DWORD *)v9 + 1) * (unsigned int)v22;
-        *((_DWORD *)v9 + 2) = v20;
+        v21 = 4 * v9[1];
+        v9[6] = v21;
+        v19 = *((_DWORD *)v9 + 1) * (unsigned int)v21;
+        *((_DWORD *)v9 + 2) = v19;
       }
     }
   }
-  v23 = (_QWORD *)*((_QWORD *)a1 + 1);
-  if ( (unsigned __int64)a3 >= v23[180] )
+  v22 = (_QWORD *)*((_QWORD *)a1 + 1);
+  if ( (unsigned __int64)a3 >= v22[180] )
   {
     goto LABEL_157;
   }
-  v24 = 96LL * a3;
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v24 + v23[181]));
-  if ( (unsigned __int64)a3 >= v23[182] )
+  v23 = 96LL * a3;
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v23 + v22[181]));
+  if ( (unsigned __int64)a3 >= v22[182] )
   {
     goto LABEL_157;
   }
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v24 + v23[183]));
-  if ( (unsigned __int64)a3 >= v23[184] )
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v23 + v22[183]));
+  if ( (unsigned __int64)a3 >= v22[184] )
   {
     goto LABEL_157;
   }
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v24 + v23[185]));
-  if ( (unsigned __int64)a3 >= v23[202] )
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v23 + v22[185]));
+  if ( (unsigned __int64)a3 >= v22[202] )
   {
     goto LABEL_157;
   }
-  v25 = *((_QWORD *)a1 + 1);
-  if ( !*(_DWORD *)(v23[203] + 4LL * a3) )
+  v26 = *((_QWORD *)a1 + 1);
+  if ( !*(_DWORD *)(v22[203] + 4LL * a3) )
   {
     AudioMediaType = 0;
     v8 = 0LL;
-    v62[0] = 0LL;
+    v64[0] = 0LL;
     if ( a3 != 3
       && !(unsigned int)EffectPack::EndpointConnectorSupportsProcessingModes(
-                          (EffectPack *)v25,
+                          (EffectPack *)v26,
                           (unsigned int)a3,
-                          v17,
-                          j) )
+                          v24,
+                          v25) )
     {
-      *(GUID *)v64 = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
-      v55 = gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)(v25 + 1440), a3);
+      *(GUID *)v66 = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
+      v57 = gsl::span<SystemEffectDescriptor,-1>::operator[]((_RTL_CRITICAL_SECTION *)(v26 + 1440), a3);
       InitializedSystemEffectInterface = EffectPack::GetInitializedSystemEffectInterface(
-                                           v25,
-                                           v55,
+                                           v26,
+                                           v57,
                                            1,
                                            0,
-                                           (__m128i *)v64,
+                                           (__m128i *)v66,
                                            0,
                                            1,
                                            a3,
                                            0LL,
-                                           v62,
+                                           v64,
                                            0LL);
       goto LABEL_65;
     }
@@ -258,114 +259,114 @@ LABEL_17:
   }
   AudioMediaType = 0;
   v8 = 0LL;
-  v62[0] = 0LL;
-  if ( (unsigned __int64)a3 >= *(_QWORD *)(v25 + 1440) )
+  v64[0] = 0LL;
+  if ( (unsigned __int64)a3 >= *(_QWORD *)(v26 + 1440) )
   {
     goto LABEL_157;
   }
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v24 + *(_QWORD *)(v25 + 1448)));
-  if ( (unsigned __int64)a3 >= *(_QWORD *)(v25 + 1456) )
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v23 + *(_QWORD *)(v26 + 1448)));
+  if ( (unsigned __int64)a3 >= *(_QWORD *)(v26 + 1456) )
   {
     goto LABEL_157;
   }
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v24 + *(_QWORD *)(v25 + 1464)));
-  if ( (unsigned __int64)a3 >= *(_QWORD *)(v25 + 1472) )
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v23 + *(_QWORD *)(v26 + 1464)));
+  if ( (unsigned __int64)a3 >= *(_QWORD *)(v26 + 1472) )
   {
     goto LABEL_157;
   }
-  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v24 + *(_QWORD *)(v25 + 1480)));
-  if ( (unsigned __int64)a3 >= *(_QWORD *)(v25 + 1616) )
+  SystemEffectDescriptor::ResolveAllOverridingChains((SystemEffectDescriptor *)(v23 + *(_QWORD *)(v26 + 1480)));
+  if ( (unsigned __int64)a3 >= *(_QWORD *)(v26 + 1616) )
   {
     goto LABEL_157;
   }
-  if ( !*(_DWORD *)(*(_QWORD *)(v25 + 1624) + 4LL * a3) )
+  if ( !*(_DWORD *)(*(_QWORD *)(v26 + 1624) + 4LL * a3) )
   {
     goto LABEL_66;
   }
-  v27 = a2;
-  v28 = *a2;
-  if ( (unsigned __int64)a3 >= *(_QWORD *)(v25 + 1440) )
+  v28 = a2;
+  v29 = *a2;
+  if ( (unsigned __int64)a3 >= *(_QWORD *)(v26 + 1440) )
   {
     goto LABEL_157;
   }
-  v29 = *(_QWORD *)(v25 + 1448) + 96LL * a3;
-  if ( CEndpointCharacteristics::AreEnhancementsEnabled(*(CEndpointCharacteristics **)(v25 + 1584)) || a3 == 3 )
+  v30 = *(_QWORD *)(v26 + 1448) + 96LL * a3;
+  if ( CEndpointCharacteristics::AreEnhancementsEnabled(*(CEndpointCharacteristics **)(v26 + 1584)) || a3 == 3 )
   {
-    *(struct _GUID *)ppIAudioMediaType = v28;
-    if ( *(_BYTE *)(v29 + 52) )
+    *(struct _GUID *)ppIAudioMediaType = v29;
+    if ( *(_BYTE *)(v30 + 52) )
     {
-      *(struct _GUID *)v64 = v28;
-      v51 = 0;
-      for ( i = 0LL; ; i = v61 + 16 )
+      *(struct _GUID *)v66 = v29;
+      v53 = 0;
+      for ( i = 0LL; ; i = v63 + 16 )
       {
-        v61 = i;
-        if ( v51 >= *(_DWORD *)(v29 + 40) )
+        v63 = i;
+        if ( v53 >= *(_DWORD *)(v30 + 40) )
         {
           goto LABEL_32;
         }
-        if ( v51 < 0 )
+        if ( v53 < 0 )
         {
           ATL::_AtlRaiseException(0xC000008C);
           __debugbreak();
         }
-        if ( *(_BYTE *)(*(_QWORD *)(i + *(_QWORD *)(v29 + 32)) + 20LL) )
+        if ( *(_BYTE *)(*(_QWORD *)(i + *(_QWORD *)(v30 + 32)) + 20LL) )
         {
-          v56 = (__int64 *)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
-                             v29 + 32,
-                             v51);
-          if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(*v56, ppIAudioMediaType) != -1 )
+          v58 = (__int64 *)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
+                             v30 + 32,
+                             v53);
+          if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(*v58, ppIAudioMediaType) != -1 )
           {
             break;
           }
         }
-        ++v51;
+        ++v53;
       }
-      EnterCriticalSection((LPCRITICAL_SECTION)(v29 + 56));
-      v61 = v29 + 56;
-      v57 = (_QWORD *)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
-                        v29 + 32,
-                        v51);
-      v58 = v57[1];
-      if ( v58 )
+      EnterCriticalSection((LPCRITICAL_SECTION)(v30 + 56));
+      v63 = v30 + 56;
+      v59 = (_QWORD *)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
+                        v30 + 32,
+                        v53);
+      v60 = v59[1];
+      if ( v60 )
       {
-        _InterlockedIncrement((volatile signed __int32 *)(v58 + 8));
+        _InterlockedIncrement((volatile signed __int32 *)(v60 + 8));
       }
-      *(_QWORD *)&v66.Data1 = *v57;
-      v59 = (std::_Ref_count_base *)v57[1];
-      *(_QWORD *)v66.Data4 = v59;
+      *(_QWORD *)&v68.Data1 = *v59;
+      v61 = (std::_Ref_count_base *)v59[1];
+      *(_QWORD *)v68.Data4 = v61;
       if ( (int)SystemEffectChainDescriptor::Resolve(
-                  *(SystemEffectChainDescriptor **)&v66.Data1,
-                  (struct SystemEffectDescriptor *)v29) < 0 )
+                  *(SystemEffectChainDescriptor **)&v68.Data1,
+                  (struct SystemEffectDescriptor *)v30) < 0 )
       {
-        if ( v59 )
+        if ( v61 )
         {
-          std::_Ref_count_base::_Decref(v59);
+          std::_Ref_count_base::_Decref(v61);
         }
-        if ( v29 != -56 )
+        if ( v30 != -56 )
         {
-          LeaveCriticalSection((LPCRITICAL_SECTION)(v29 + 56));
+          LeaveCriticalSection((LPCRITICAL_SECTION)(v30 + 56));
         }
         goto LABEL_110;
       }
-      if ( v59 )
+      if ( v61 )
       {
-        std::_Ref_count_base::_Decref(v59);
+        std::_Ref_count_base::_Decref(v61);
       }
-      if ( v29 != -56 )
+      if ( v30 != -56 )
       {
-        LeaveCriticalSection((LPCRITICAL_SECTION)(v29 + 56));
+        LeaveCriticalSection((LPCRITICAL_SECTION)(v30 + 56));
       }
     }
     else
     {
-      *(struct _GUID *)v64 = v28;
+      *(struct _GUID *)v66 = v29;
     }
 LABEL_32:
-    v30 = 0;
-    v31 = 0LL;
+    v31 = 0;
+    v32 = 0LL;
     for ( j = 0LL; ; j += 16LL )
     {
-      if ( v31 >= *(int *)(v29 + 40) )
+      if ( v32 >= *(int *)(v30 + 40) )
       {
         goto LABEL_110;
       }
@@ -374,20 +375,20 @@ LABEL_32:
         ATL::_AtlRaiseException(0xC000008C);
         __debugbreak();
       }
-      v32 = *(_QWORD *)(j + *(_QWORD *)(v29 + 32));
+      v34 = *(_QWORD *)(j + *(_QWORD *)(v30 + 32));
       for ( k = 0LL; ; k = (unsigned int)(k + 1) )
       {
-        if ( (int)k >= *(_DWORD *)(v32 + 8) )
+        if ( (int)k >= *(_DWORD *)(v34 + 8) )
         {
           goto LABEL_124;
         }
-        v33 = (IAudioMediaType **)(*(_QWORD *)v32 + 16LL * (int)k);
-        v34 = (char *)*v33 - (char *)ppIAudioMediaType[0];
-        if ( *v33 == ppIAudioMediaType[0] )
+        v35 = (IAudioMediaType **)(*(_QWORD *)v34 + 16LL * (int)k);
+        v36 = (char *)*v35 - (char *)ppIAudioMediaType[0];
+        if ( *v35 == ppIAudioMediaType[0] )
         {
-          v34 = (char *)v33[1] - (char *)ppIAudioMediaType[1];
+          v36 = (char *)v35[1] - (char *)ppIAudioMediaType[1];
         }
-        if ( !v34 )
+        if ( !v36 )
         {
           break;
         }
@@ -397,102 +398,95 @@ LABEL_32:
         break;
       }
 LABEL_124:
-      ++v30;
       ++v31;
+      ++v32;
     }
-    if ( v30 != -1 )
+    if ( v31 != -1 )
     {
-      if ( v30 < 0 || v30 >= *(_DWORD *)(v29 + 40) )
+      if ( v31 < 0 || v31 >= *(_DWORD *)(v30 + 40) )
       {
         ATL::_AtlRaiseException(0xC000008C);
         __debugbreak();
       }
-      v20 = 2LL * v30;
-      if ( !*(_QWORD *)(*(_QWORD *)(v29 + 32) + 16LL * v30) )
+      v19 = 2LL * v31;
+      if ( !*(_QWORD *)(*(_QWORD *)(v30 + 32) + 16LL * v31) )
       {
         goto LABEL_66;
       }
       goto LABEL_62;
     }
 LABEL_110:
-    v53 = *(_QWORD *)(v29 + 16);
-    if ( !v53 )
+    v55 = *(_QWORD *)(v30 + 16);
+    if ( !v55 )
     {
       goto LABEL_66;
     }
-    k = 0LL;
-    j = *(unsigned int *)(v53 + 8);
-    while ( 1 )
+    for ( k = 0LL; ; k = (unsigned int)(k + 1) )
     {
-      if ( (int)k >= (int)j )
+      if ( (int)k >= *(_DWORD *)(v55 + 8) )
       {
         goto LABEL_66;
       }
-      v20 = *(_QWORD *)v53 + 16LL * (int)k;
-      v54 = *(_QWORD *)v20 - (unsigned __int64)v64[0];
-      if ( *(struct tWAVEFORMATEX **)v20 == v64[0] )
+      v19 = *(_QWORD *)v55 + 16LL * (int)k;
+      v56 = *(_QWORD *)v19 - (unsigned __int64)v66[0];
+      if ( *(struct tWAVEFORMATEX **)v19 == v66[0] )
       {
-        v54 = *(_QWORD *)(v20 + 8) - (unsigned __int64)v64[1];
+        v56 = *(_QWORD *)(v19 + 8) - (unsigned __int64)v66[1];
       }
-      if ( !v54 )
+      if ( !v56 )
       {
         break;
       }
-      k = (unsigned int)(k + 1);
     }
     if ( (_DWORD)k == -1 )
     {
       goto LABEL_66;
     }
 LABEL_62:
-    v27 = a2;
+    v28 = a2;
     goto LABEL_63;
   }
-  *(struct _GUID *)v64 = v28;
-  k = 0LL;
-  j = *(_QWORD *)v28.Data4;
-  while ( (int)k < *(_DWORD *)(v29 + 8) )
+  *(struct _GUID *)v66 = v29;
+  for ( k = 0LL; (int)k < *(_DWORD *)(v30 + 8); k = (unsigned int)(k + 1) )
   {
-    v20 = *(_QWORD *)v29 + 16LL * (int)k;
-    v37 = *(_QWORD *)v20 - *(_QWORD *)&v28.Data1;
-    if ( *(_QWORD *)v20 == *(_QWORD *)&v28.Data1 )
+    v19 = *(_QWORD *)v30 + 16LL * (int)k;
+    v39 = *(_QWORD *)v19 - *(_QWORD *)&v29.Data1;
+    if ( *(_QWORD *)v19 == *(_QWORD *)&v29.Data1 )
     {
-      v37 = *(_QWORD *)(v20 + 8) - *(_QWORD *)v28.Data4;
+      v39 = *(_QWORD *)(v19 + 8) - *(_QWORD *)v29.Data4;
     }
-    if ( !v37 )
+    if ( !v39 )
     {
       goto LABEL_59;
     }
-    k = (unsigned int)(k + 1);
   }
   k = 0xFFFFFFFFLL;
 LABEL_59:
   if ( (_DWORD)k != -1 )
   {
 LABEL_63:
-    v17 = a3;
-    if ( (unsigned __int64)a3 < *(_QWORD *)(v25 + 1440) )
+    if ( (unsigned __int64)a3 < *(_QWORD *)(v26 + 1440) )
     {
-      v66 = *v27;
+      v68 = *v28;
       InitializedSystemEffectInterface = EffectPack::GetInitializedSystemEffectInterface(
-                                           v25,
-                                           *(_QWORD *)(v25 + 1448) + 96LL * a3,
+                                           v26,
+                                           *(_QWORD *)(v26 + 1448) + 96LL * a3,
                                            1,
                                            0,
-                                           (__m128i *)&v66,
+                                           (__m128i *)&v68,
                                            0,
                                            0,
                                            a3,
                                            0LL,
-                                           v62,
+                                           v64,
                                            0LL);
 LABEL_65:
-      v8 = v62[0];
+      v8 = v64[0];
       AudioMediaType = InitializedSystemEffectInterface;
       goto LABEL_66;
     }
 LABEL_157:
-    _o_terminate(v20, k, v17, j);
+    _o_terminate(v19, k);
     __debugbreak();
     JUMPOUT(0x180011B6FLL);
   }
@@ -509,7 +503,7 @@ LABEL_66:
       goto LABEL_82;
     }
     if ( *((_DWORD *)v13 + 1) == *((_DWORD *)v9 + 1)
-      && (_BYTE)v60
+      && (_BYTE)v62
       && *((_WORD *)v13 + 1) == v9[1]
       && !(unsigned int)ValidateWaveFormatEx(Src) )
     {
@@ -517,12 +511,12 @@ LABEL_66:
       goto LABEL_82;
     }
     AudioMediaType = 1;
-    v39 = (CEndpointCharacteristics **)a1;
+    v41 = (CEndpointCharacteristics **)a1;
     goto LABEL_81;
   }
   ppIAudioMediaType[0] = 0LL;
-  v60 = 0LL;
-  v61 = 0LL;
+  v62 = 0LL;
+  v63 = 0LL;
   AudioMediaType = CreateAudioMediaType((const WAVEFORMATEX *)v9, v9[8] + 18, ppIAudioMediaType);
   if ( AudioMediaType < 0 )
   {
@@ -533,94 +527,94 @@ LABEL_66:
   }
   else
   {
-    AudioMediaType = CreateAudioMediaType((const WAVEFORMATEX *)v13, *((unsigned __int16 *)v13 + 8) + 18, &v60);
+    AudioMediaType = CreateAudioMediaType((const WAVEFORMATEX *)v13, *((unsigned __int16 *)v13 + 8) + 18, &v62);
     if ( AudioMediaType < 0 )
     {
-      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v61);
-      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v60);
+      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v63);
+      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v62);
       wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)ppIAudioMediaType);
       goto LABEL_82;
     }
-    v39 = (CEndpointCharacteristics **)a1;
-    v40 = (*(unsigned int (__fastcall **)(_QWORD))(**(_QWORD **)a1 + 56LL))(*(_QWORD *)a1) == 0;
-    v41 = *(_QWORD *)v8;
-    if ( v40 )
+    v41 = (CEndpointCharacteristics **)a1;
+    v42 = (*(unsigned int (__fastcall **)(_QWORD))(**(_QWORD **)a1 + 56LL))(*(_QWORD *)a1) == 0;
+    v43 = *(_QWORD *)v8;
+    if ( v42 )
     {
-      v42 = (*(__int64 (__fastcall **)(__int64, IAudioMediaType *, IAudioMediaType *, __int64 *))(v41 + 56))(
+      v44 = (*(__int64 (__fastcall **)(__int64, IAudioMediaType *, IAudioMediaType *, __int64 *))(v43 + 56))(
               v8,
               ppIAudioMediaType[0],
-              v60,
-              &v61);
+              v62,
+              &v63);
     }
     else
     {
-      v42 = (*(__int64 (__fastcall **)(__int64, IAudioMediaType *, IAudioMediaType *, __int64 *))(v41 + 64))(
+      v44 = (*(__int64 (__fastcall **)(__int64, IAudioMediaType *, IAudioMediaType *, __int64 *))(v43 + 64))(
               v8,
               ppIAudioMediaType[0],
-              v60,
-              &v61);
+              v62,
+              &v63);
     }
-    AudioMediaType = v42;
-    if ( v42 >= 0 )
+    AudioMediaType = v44;
+    if ( v44 >= 0 )
     {
-      if ( v42 == 1 || (unsigned int)ValidateWaveFormatEx(Src) )
+      if ( v44 == 1 || (unsigned int)ValidateWaveFormatEx(Src) )
       {
         AudioMediaType = 1;
       }
-      if ( v61 )
+      if ( v63 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v61 + 16LL))(v61);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v63 + 16LL))(v63);
       }
-      if ( v60 )
+      if ( v62 )
       {
-        ((void (__fastcall *)(IAudioMediaType *))v60->lpVtbl->Release)(v60);
+        ((void (__fastcall *)(IAudioMediaType *))v62->lpVtbl->Release)(v62);
       }
       if ( ppIAudioMediaType[0] )
       {
         ((void (__fastcall *)(IAudioMediaType *))ppIAudioMediaType[0]->lpVtbl->Release)(ppIAudioMediaType[0]);
       }
 LABEL_81:
-      v43 = a6;
+      v45 = a6;
       if ( a6 && AudioMediaType )
       {
         Src = 0LL;
-        v64[0] = (struct tWAVEFORMATEX *)&Src;
-        v64[1] = 0LL;
-        v65 = 1;
-        LODWORD(v60) = 1;
-        v66 = *a2;
-        v45 = (int)CEndpointCharacteristics::TryGetOverridingMixFormat(
-                     *v39,
+        v66[0] = (struct tWAVEFORMATEX *)&Src;
+        v66[1] = 0LL;
+        v67 = 1;
+        LODWORD(v62) = 1;
+        v68 = *a2;
+        v47 = (int)CEndpointCharacteristics::TryGetOverridingMixFormat(
+                     *v41,
                      (enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001)a3,
-                     &v66,
-                     &v64[1]) >= 0
+                     &v68,
+                     &v66[1]) >= 0
            && Src;
-        if ( v65 )
+        if ( v67 )
         {
-          v46 = *(void **)v64[0];
-          *(_QWORD *)v64[0] = v64[1];
-          if ( v46 )
+          v48 = *(void **)v66[0];
+          *(_QWORD *)v66[0] = v66[1];
+          if ( v48 )
           {
-            CoTaskMemFree(v46);
+            CoTaskMemFree(v48);
           }
         }
-        v47 = a4;
-        if ( v45 )
+        v49 = a4;
+        if ( v47 )
         {
-          v47 = Src;
+          v49 = Src;
         }
-        v48 = v47->cbSize;
-        v49 = (struct tWAVEFORMATEX *)operator new[](v48 + 18, (const struct std::nothrow_t *)&std::nothrow);
-        *v43 = v49;
-        if ( v49 )
+        v50 = v49->cbSize;
+        v51 = (struct tWAVEFORMATEX *)operator new[](v50 + 18, (const struct std::nothrow_t *)&std::nothrow);
+        *v45 = v51;
+        if ( v51 )
         {
-          memcpy_0(v49, v47, v48 + 18);
+          memcpy_0(v51, v49, v50 + 18);
           AudioMediaType = 1;
-          v50 = Src;
+          v52 = Src;
           Src = 0LL;
-          if ( v50 )
+          if ( v52 )
           {
-            CoTaskMemFree(v50);
+            CoTaskMemFree(v52);
           }
         }
         else
@@ -633,13 +627,13 @@ LABEL_81:
       }
       goto LABEL_82;
     }
-    if ( v61 )
+    if ( v63 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v61 + 16LL))(v61);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v63 + 16LL))(v63);
     }
-    if ( v60 )
+    if ( v62 )
     {
-      ((void (__fastcall *)(IAudioMediaType *))v60->lpVtbl->Release)(v60);
+      ((void (__fastcall *)(IAudioMediaType *))v62->lpVtbl->Release)(v62);
     }
     if ( ppIAudioMediaType[0] )
     {

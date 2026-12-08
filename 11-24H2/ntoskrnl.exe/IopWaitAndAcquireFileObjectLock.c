@@ -64,7 +64,7 @@ __int64 __fastcall IopWaitAndAcquireFileObjectLock(
     v9 = IopWaitForLockAlertable((PVOID)(SiloContext + 32), v7, a3);
     if ( a4 )
     {
-      a4 = (char *)KeAbPreAcquire((__int64)(SiloContext + 32), (__int64)a4);
+      a4 = (char *)KeAbPreAcquire((__int64)(SiloContext + 32), (_KLOCK_ENTRY *)a4);
     }
   }
   while ( v9 >= 0 );

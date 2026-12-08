@@ -128,7 +128,7 @@ LABEL_12:
     lParam[2] = (LPARAM)v25;
     ApplicationViewManagement::AssociatedWindowWin32Calls::EnumThreadWindows(
       WindowThreadProcessId,
-      EnumWindowsHelpers::LambdaEnumWindowsProc<_lambda_df7356024bf744f3615be68a3ea90a6d_>,
+      (WNDENUMPROC)EnumWindowsHelpers::LambdaEnumWindowsProc<_lambda_df7356024bf744f3615be68a3ea90a6d_>,
       (LPARAM)lParam);
     if ( v35 || v41 != 15 )
     {

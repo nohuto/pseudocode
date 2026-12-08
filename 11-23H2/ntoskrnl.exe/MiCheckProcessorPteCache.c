@@ -112,7 +112,7 @@ __int64 __fastcall MiCheckProcessorPteCache(unsigned __int64 a1)
       v52[5] &= v53;
       if ( v29 )
       {
-        KiRemoveSystemWorkPriorityKick(v51);
+        KiRemoveSystemWorkPriorityKick((__int64)v51);
       }
     }
   }
@@ -128,7 +128,7 @@ __int64 __fastcall MiCheckProcessorPteCache(unsigned __int64 a1)
       while ( qword_140C69A00 < v20 )
       {
         KeAcquireInStackQueuedSpinLock(&qword_140C69A28, &LockHandle);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -142,7 +142,7 @@ __int64 __fastcall MiCheckProcessorPteCache(unsigned __int64 a1)
             v57[5] &= v58;
             if ( v29 )
             {
-              KiRemoveSystemWorkPriorityKick(v56);
+              KiRemoveSystemWorkPriorityKick((__int64)v56);
             }
           }
         }
@@ -512,7 +512,7 @@ LABEL_13:
           v61[5] &= v62;
           if ( v29 )
           {
-            KiRemoveSystemWorkPriorityKick(v60);
+            KiRemoveSystemWorkPriorityKick((__int64)v60);
           }
         }
       }

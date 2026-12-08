@@ -13,9 +13,9 @@ void __fastcall WfpAleFreeTokenInformation(__int64 a1)
 {
   void *v2; // rdx
   void *v3; // rcx
-  void *v4; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = (void *)a1;
+  v4 = a1;
   if ( *(_QWORD *)(a1 + 144) )
   {
     WfpAleFree((*(_DWORD *)(a1 + 28) & 2) != 0, (__int64)fqbnAttributesLookasideList, *(void **)(a1 + 144));
@@ -49,6 +49,6 @@ void __fastcall WfpAleFreeTokenInformation(__int64 a1)
   }
   else
   {
-    WfpPoolFree(&v4);
+    WfpPoolFree((void **)&v4);
   }
 }

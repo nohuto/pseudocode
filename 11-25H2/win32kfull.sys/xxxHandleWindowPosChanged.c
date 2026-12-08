@@ -34,7 +34,12 @@ __int64 __fastcall xxxHandleWindowPosChanged(__int64 a1, __int64 a2)
       v14 = v11 - *(_DWORD *)(v12 + 108);
       v13 = v10 - *(_DWORD *)(v12 + 104);
     }
-    xxxSendTransformableMessage(a1, 3, 0, (unsigned __int16)v13 | ((unsigned __int16)v14 << 16), 0);
+    xxxSendTransformableMessage(
+      (const struct tagTHREADINFO **)a1,
+      3LL,
+      0LL,
+      (ULONG_PTR *)((unsigned __int16)v13 | ((unsigned __int16)v14 << 16)),
+      0);
   }
   result = *(_DWORD *)(a2 + 32) & 0x8800;
   if ( (_DWORD)result != 2048 )

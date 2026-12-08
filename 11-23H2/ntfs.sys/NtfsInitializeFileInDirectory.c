@@ -94,7 +94,7 @@ int *__fastcall NtfsInitializeFileInDirectory(
   int v45; // [rsp+108h] [rbp-178h] BYREF
   PVOID v46; // [rsp+110h] [rbp-170h] BYREF
   int *v47; // [rsp+118h] [rbp-168h]
-  __int64 v48; // [rsp+120h] [rbp-160h]
+  const UNICODE_STRING *v48; // [rsp+120h] [rbp-160h]
   __int64 *v49; // [rsp+128h] [rbp-158h] BYREF
   __int64 v50; // [rsp+130h] [rbp-150h]
   LARGE_INTEGER FileOffset; // [rsp+138h] [rbp-148h] BYREF
@@ -103,7 +103,7 @@ int *__fastcall NtfsInitializeFileInDirectory(
   _QWORD v54[12]; // [rsp+158h] [rbp-128h] BYREF
   _QWORD v55[16]; // [rsp+1B8h] [rbp-C8h] BYREF
 
-  v48 = (__int64)a4;
+  v48 = a4;
   v10 = a3;
   v50 = a2;
   v52 = a1;
@@ -137,7 +137,7 @@ int *__fastcall NtfsInitializeFileInDirectory(
   memset(v55, 0, 0x74uLL);
   v55[0] = *(_QWORD *)(*v14 + 8);
   LOBYTE(v55[8]) = (unsigned __int16)Length >> 1;
-  memmove((char *)&v55[8] + 2, *(const void **)(v48 + 8), Length);
+  memmove((char *)&v55[8] + 2, v48->Buffer, Length);
   memset(v54, 0, 0x58uLL);
   IndexEntry = NtfsFindIndexEntry(a1, a2, (__int64)v55, 0, 0LL, &v46, &v49, 0LL);
   v18 = IndexEntry;
@@ -187,7 +187,7 @@ int *__fastcall NtfsInitializeFileInDirectory(
       }
       if ( (v45 & 1) != 0 )
       {
-        v48 = 0xCC000349B4LL;
+        v48 = (const UNICODE_STRING *)0xCC000349B4LL;
         NtfsAttachCorruptionSimple((__int64)a1, 2u, 2, 0xCC000349B4LL, 0);
         NtfsAttachRepairInfoPriv((__int64)a1, 0, 0LL, (_LIST_ENTRY *)0xCC000349B4LL);
         if ( NtfsStatusDebugFlags )
@@ -295,7 +295,7 @@ int *__fastcall NtfsInitializeFileInDirectory(
               *(_DWORD *)(v28 + 360));
       *((LARGE_INTEGER *)v41 + 1) = v30;
     }
-    *((_WORD *)v13 + 17) = NtfsSystemFileExId((const UNICODE_STRING *)v48);
+    *((_WORD *)v13 + 17) = NtfsSystemFileExId(v48);
     NtfsUpdateFcbInfoFromDisk(a1, 1, 1, (__int64)v13, 0LL, 0LL);
   }
   NtfsCleanupAttributeContext(v17, v54);

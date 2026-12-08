@@ -11,13 +11,13 @@
  *     KeAbPreAcquire
  */
 
-char *__fastcall ExpLockHandleTableExclusive(__int64 a1, __int64 a2)
+char *__fastcall ExpLockHandleTableExclusive(__int64 a1, struct _KTHREAD *a2)
 {
   unsigned __int64 *v2; // rdi
   char *result; // rax
   char *v4; // rbx
 
-  --*(_WORD *)(a2 + 484);
+  --a2->KernelApcDisable;
   v2 = (unsigned __int64 *)(a1 + 56);
   result = (char *)KeAbPreAcquire(a1 + 56, 0LL);
   v4 = result;

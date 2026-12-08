@@ -14,18 +14,14 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::LocalMemPo
   char *v3; // rdx
   unsigned __int64 v4; // r8
   int v5; // ebx
-  __int64 v7; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v8; // [rsp+28h] [rbp-20h]
-  __int64 v9; // [rsp+30h] [rbp-18h]
+  HSTRING_HEADER v7; // [rsp+20h] [rbp-28h] BYREF
 
   *a2 = 0LL;
   v3 = *(char **)a1;
   if ( *(_QWORD *)a1 )
   {
     v4 = *(_QWORD *)(a1 + 8);
-    v7 = 0LL;
-    v8 = 0LL;
-    v9 = 0LL;
+    memset(&v7, 0, sizeof(v7));
     if ( v4 == -1LL )
     {
       do
@@ -40,12 +36,10 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::LocalMemPo
            v4);
     if ( v5 >= 0 )
     {
-      *a2 = v7;
-      v7 = 0LL;
-      v9 = 0LL;
-      v8 = 0LL;
+      *a2 = v7.Reserved.Reserved1;
+      memset(&v7, 0, sizeof(v7));
     }
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&v7);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v7);
   }
   else
   {

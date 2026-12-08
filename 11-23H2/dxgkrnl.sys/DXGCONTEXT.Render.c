@@ -377,7 +377,7 @@ LABEL_159:
           {
             goto LABEL_44;
           }
-          v39 = (const EVENT_DESCRIPTOR *)&EventRender;
+          v39 = &EventRender;
         }
         McTemplateK0p_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, v39, AllocationCount, v23);
       }

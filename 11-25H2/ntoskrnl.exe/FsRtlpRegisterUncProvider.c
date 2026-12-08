@@ -12,17 +12,21 @@
  *     ZwClose
  */
 
-__int64 __fastcall FsRtlpRegisterUncProvider(__int64 a1, __int64 a2, __int64 a3, HANDLE *a4)
+__int64 __fastcall FsRtlpRegisterUncProvider(
+        PCUNICODE_STRING a1,
+        __int64 a2,
+        const FSRTL_UNC_PROVIDER_REGISTRATION *a3,
+        HANDLE *a4)
 {
   int v8; // esi
   HANDLE Handle; // [rsp+60h] [rbp+8h] BYREF
 
   Handle = (HANDLE)-1LL;
-  if ( a1 && *(_QWORD *)(a1 + 8) && *(_WORD *)a1 && *(_WORD *)(a1 + 2) && (*(_WORD *)(a3 + 2) < 0x101u || a2) )
+  if ( a1 && a1->Buffer && a1->Length && a1->MaximumLength && (a3->Version < 0x101u || a2) )
   {
     KeWaitForSingleObject(&FsRtlpUncSemaphore, Executive, 0, 0, 0LL);
     v8 = FsRtlpOpenDev(&Handle);
-    if ( v8 < 0 || (v8 = FsRtlpRegisterProviderWithMUP(Handle, (const void **)a1, a2, a3), v8 < 0) )
+    if ( v8 < 0 || (v8 = FsRtlpRegisterProviderWithMUP(Handle, (const void **)a1, a2, (__int64)a3), v8 < 0) )
     {
       if ( (char *)Handle - 1 <= (char *)0xFFFFFFFFFFFFFFFDLL )
       {

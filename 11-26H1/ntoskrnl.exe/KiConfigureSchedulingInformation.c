@@ -8,9 +8,9 @@
  *     KiQuerySubNodeActiveAffinity
  */
 
-__int64 __fastcall KiConfigureSchedulingInformation(__int64 a1)
+__int64 __fastcall KiConfigureSchedulingInformation(struct _KPRCB *a1)
 {
-  __int64 v1; // rcx
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rcx
   __int64 v2; // r9
   unsigned int v3; // r11d
   __int64 v4; // rdx
@@ -26,9 +26,9 @@ __int64 __fastcall KiConfigureSchedulingInformation(__int64 a1)
   __int128 v15; // [rsp+20h] [rbp-18h] BYREF
   int v16; // [rsp+48h] [rbp+10h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 192);
+  SchedulerSubNode = a1->SchedulerSubNode;
   v15 = 0LL;
-  KiQuerySubNodeActiveAffinity(v1, (__int64)&v15, &v16);
+  KiQuerySubNodeActiveAffinity((__int64)SchedulerSubNode, (__int64)&v15, &v16);
   v3 = *(_DWORD *)(v2 + 35924);
   if ( v3 )
   {

@@ -30,7 +30,7 @@ __int64 __fastcall GetDefaultPropValue(struct _tagpropertykey *a1, struct tagPRO
          || v3->pid == 36867 && IsEqualGUID(v3, &PKEY_Photo_DateTaken) )
   {
     GetSystemTime(&SystemTime);
-    return (unsigned int)InitPropVariantFromSystemTimeEx((const FILETIME *)&SystemTime, 256, 257, (__int64)a2);
+    return (unsigned int)InitPropVariantFromSystemTimeEx((const FILETIME *)&SystemTime, 256, 257, a2);
   }
   return v4;
 }

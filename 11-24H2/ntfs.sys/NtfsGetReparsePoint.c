@@ -231,7 +231,7 @@ LABEL_11:
       }
       else
       {
-        v36 = TxfSetupTransactionContextFromCcb(a1, (__int64)CurrentStackLocation->FileObject, 0, 0, 0LL);
+        v36 = TxfSetupTransactionContextFromCcb(a1, CurrentStackLocation->FileObject, 0, 0, 0LL);
         if ( v36 < 0 )
         {
           goto LABEL_89;

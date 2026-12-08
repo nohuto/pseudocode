@@ -20,7 +20,7 @@ __int64 __fastcall NtfsNonCachedNonAlignedIo(_LIST_ENTRY *a1, _IRP *a2, __int64 
 
   v9 = *(_DWORD *)(*(_QWORD *)(a3 + 192) + 364LL);
   NtfsLockUserBuffer((__int64)a1, a2, IoWriteAccess, a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length);
-  NtfsBuildAlignedMdl(a1, (__int64)a2, a3, a4, a5, v9, &a1[12].Blink[2].Flink);
+  NtfsBuildAlignedMdl(a1, a2, a3, a4, a5, v9, &a1[12].Blink[2].Flink);
   MdlAddress = a2->MdlAddress;
   UserBuffer = a2->UserBuffer;
   Flink = a1[12].Blink[2].Flink;

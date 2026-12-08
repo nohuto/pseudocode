@@ -18,13 +18,17 @@
  *     ZwOpenKey
  */
 
-__int64 __fastcall PiDevCfgBuildIndirectString(__int64 a1, unsigned __int16 *a2, __int64 a3, UNICODE_STRING *a4)
+__int64 __fastcall PiDevCfgBuildIndirectString(
+        __int64 a1,
+        unsigned __int16 *a2,
+        UNICODE_STRING *a3,
+        UNICODE_STRING *a4)
 {
   unsigned __int64 v4; // rax
   NTSTATUS v9; // ebx
   unsigned int *v10; // rdi
   _WORD *v11; // rcx
-  unsigned __int16 v12; // ax
+  __int64 v12; // rax
   unsigned __int64 v13; // rbx
   wchar_t *StringRoutine; // rax
   const WCHAR *v15; // rsi
@@ -56,11 +60,11 @@ __int64 __fastcall PiDevCfgBuildIndirectString(__int64 a1, unsigned __int16 *a2,
   UnicodeString = 0LL;
   if ( (unsigned int)v4 <= 4 || (v11 = (_WORD *)*((_QWORD *)a2 + 1), *v11 != 37) || v11[(v4 >> 1) - 1] != 37 )
   {
-    if ( PnpDuplicateUnicodeString(a3, (__int64)a2) )
+    if ( PnpDuplicateUnicodeString(a3, (UNICODE_STRING *)a2) )
     {
       if ( a4 )
       {
-        *a4 = *(UNICODE_STRING *)a3;
+        *a4 = *a3;
       }
       goto LABEL_19;
     }
@@ -75,9 +79,9 @@ __int64 __fastcall PiDevCfgBuildIndirectString(__int64 a1, unsigned __int16 *a2,
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
   if ( ZwOpenKey(&KeyHandle, KEY_READ, &ObjectAttributes) >= 0 )
   {
-    v12 = *a2 - 4;
-    v13 = v12;
-    UnicodeString.Length = v12;
+    v12 = (unsigned __int16)(*a2 - 4);
+    v13 = (unsigned __int16)v12;
+    UnicodeString.Length = *a2 - 4;
     UnicodeString.MaximumLength = v12 + 2;
     StringRoutine = (wchar_t *)ExpAllocateStringRoutine((unsigned __int16)(v12 + 2));
     UnicodeString.Buffer = StringRoutine;
@@ -152,10 +156,10 @@ LABEL_24:
   }
   v23 = DestinationString;
   DestinationString = 0LL;
-  *(UNICODE_STRING *)a3 = v23;
+  *a3 = v23;
   if ( a4 )
   {
-    RtlInitUnicodeString(a4, (PCWSTR)(*(_QWORD *)(a3 + 8) + 2 * v22));
+    RtlInitUnicodeString(a4, &a3->Buffer[v22]);
   }
 LABEL_19:
   RtlFreeUnicodeString(&DestinationString);

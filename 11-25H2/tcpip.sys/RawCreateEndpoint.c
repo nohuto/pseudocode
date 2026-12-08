@@ -117,7 +117,7 @@ LABEL_17:
       -1073700845);
     return 3221266451LL;
   }
-  v17 = InetFindAndReferenceAf((__int64)&RawInetTransport, v8);
+  v17 = InetFindAndReferenceAf((__int64)RawInetTransport, v8);
   if ( !v17 )
   {
     if ( !dword_140229424 || Microsoft_Windows_TCPIPEnableBits >= 0 )

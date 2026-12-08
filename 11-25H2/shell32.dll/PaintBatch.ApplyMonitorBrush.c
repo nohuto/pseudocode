@@ -99,11 +99,11 @@ char __fastcall PaintBatch::ApplyMonitorBrush(volatile signed __int32 **this, co
   void (__fastcall ***v60)(_QWORD, void *, __int64 *); // [rsp+100h] [rbp-68h] BYREF
   __int64 (__fastcall ***v61)(_QWORD, void *, __int64 *); // [rsp+108h] [rbp-60h] BYREF
   void (__fastcall ***v62)(_QWORD, void *, __int64 *); // [rsp+110h] [rbp-58h] BYREF
-  PaintBatch *v63; // [rsp+118h] [rbp-50h] BYREF
+  volatile signed __int32 **v63; // [rsp+118h] [rbp-50h] BYREF
   int v64; // [rsp+120h] [rbp-48h]
   __int64 v65; // [rsp+128h] [rbp-40h] BYREF
 
-  v63 = (PaintBatch *)this;
+  v63 = this;
   v4 = 0;
   v5 = 0;
   LODWORD(v38) = 0;

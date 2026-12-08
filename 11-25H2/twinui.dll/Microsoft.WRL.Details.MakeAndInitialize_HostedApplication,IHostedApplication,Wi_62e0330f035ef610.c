@@ -35,7 +35,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<HostedApplication,
   const struct _GUID *v19; // r9
   const struct _GUID *v20; // rcx
   HostedApplication *v21; // r8
-  _DWORD *v22; // r9
+  struct _GUID *v22; // r9
   HostedApplication *v23; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   void *v25; // [rsp+40h] [rbp+8h] BYREF

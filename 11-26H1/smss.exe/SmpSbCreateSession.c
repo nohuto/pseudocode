@@ -15,9 +15,14 @@
  *     SmpWaitForStatusChange
  */
 
-NTSTATUS __fastcall SmpSbCreateSession(unsigned int a1, void *a2, __int128 *a3, __int64 a4, __int128 *a5)
+NTSTATUS __fastcall SmpSbCreateSession(
+        unsigned int a1,
+        void *a2,
+        _RTL_USER_PROCESS_INFORMATION *a3,
+        __int64 a4,
+        __int128 *a5)
 {
-  int v8; // r13d
+  ULONG SubSystemType; // r13d
   __int64 v9; // rbx
   __int64 v10; // rdi
   _QWORD *i; // rcx
@@ -43,7 +48,7 @@ NTSTATUS __fastcall SmpSbCreateSession(unsigned int a1, void *a2, __int128 *a3, 
   __int64 v31; // rcx
   _UNICODE_STRING DestinationString; // [rsp+40h] [rbp-C0h] BYREF
   ULONG_PTR BufferLength; // [rsp+50h] [rbp-B0h] BYREF
-  _QWORD v34[2]; // [rsp+58h] [rbp-A8h] BYREF
+  _UNICODE_STRING v34; // [rsp+58h] [rbp-A8h] BYREF
   unsigned __int64 Parameters[3]; // [rsp+68h] [rbp-98h] BYREF
   _PORT_MESSAGE ReceiveMessage; // [rsp+80h] [rbp-80h] BYREF
   int v37; // [rsp+A8h] [rbp-58h]
@@ -67,20 +72,20 @@ NTSTATUS __fastcall SmpSbCreateSession(unsigned int a1, void *a2, __int128 *a3, 
   HANDLE ThreadHandle; // [rsp+200h] [rbp+100h] BYREF
 
   memset_0(&ReceiveMessage, 0, 0x120uLL);
-  v8 = *((_DWORD *)a3 + 18);
+  SubSystemType = a3->ImageInformation.SubSystemType;
   ThreadHandle = 0LL;
   BufferLength = 0LL;
   v9 = 0LL;
-  v34[0] = 1LL;
+  *(_QWORD *)&v34.Length = 1LL;
   v10 = SmpKnownSubSysTable + 24LL * (a1 & 0x1F);
-  v34[1] = v10;
+  v34.Buffer = (PWCH)v10;
   RtlAcquireSRWLockShared((PRTL_SRWLOCK)(v10 + 16));
   for ( i = *(_QWORD **)v10; i != (_QWORD *)v10; i = (_QWORD *)*i )
   {
     if ( *((_DWORD *)i - 2) == a1 )
     {
       v14 = (volatile signed __int32 *)(i - 9);
-      if ( *((_DWORD *)i - 12) != v8 )
+      if ( *((_DWORD *)i - 12) != SubSystemType )
       {
         v14 = (volatile signed __int32 *)v9;
       }
@@ -88,7 +93,7 @@ NTSTATUS __fastcall SmpSbCreateSession(unsigned int a1, void *a2, __int128 *a3, 
       if ( v14 )
       {
         _InterlockedIncrement(v14);
-        SmpUnlockKnownSubSysList((__int64)v34);
+        SmpUnlockKnownSubSysList(&v34);
 LABEL_4:
         LODWORD(DestinationString.Buffer) = 0;
         *(_QWORD *)&DestinationString.Length = 0LL;
@@ -103,12 +108,12 @@ LABEL_4:
             }
 LABEL_49:
             v13 = 0;
-            SmpLockKnownSubSysList(*(_DWORD *)(v9 + 64), 1, (__int64)&DestinationString);
+            SmpLockKnownSubSysList(*(_DWORD *)(v9 + 64), 1, &DestinationString);
             if ( !(unsigned int)SmpCheckSubSysStatus(v9) )
             {
               v13 = SmpWaitForStatusChange(v31, !(*(_BYTE *)(v9 + 8) & 1), (int *)&DestinationString);
             }
-            SmpUnlockKnownSubSysList((__int64)&DestinationString);
+            SmpUnlockKnownSubSysList(&DestinationString);
             if ( v13 < 0 )
             {
 LABEL_16:
@@ -175,7 +180,7 @@ LABEL_7:
           goto LABEL_16;
         }
         memset_0(&ReceiveMessage, 0, 0xA8uLL);
-        v20 = a3[1];
+        v20 = *(_OWORD *)&a3->ThreadHandle;
         v47 = 0LL;
         v49 = 0LL;
         v50 = 0LL;
@@ -183,18 +188,18 @@ LABEL_7:
         v52 = 0LL;
         v53 = 0LL;
         v54 = 0LL;
-        v21 = *a3;
+        v21 = *(_OWORD *)&a3->Length;
         *(_OWORD *)SourceHandle = v20;
-        v22 = a3[3];
+        v22 = *(_OWORD *)&a3->ImageInformation.ZeroBits;
         *(_OWORD *)TargetHandle = v21;
-        v23 = a3[2];
+        v23 = *(_OWORD *)&a3->ClientId.UniqueThread;
         v43 = v22;
-        v24 = a3[5];
+        v24 = *(_OWORD *)&a3->ImageInformation.MajorOperatingSystemVersion;
         v42 = v23;
-        v25 = a3[4];
+        v25 = *(_OWORD *)&a3->ImageInformation.CommittedStackSize;
         v45 = v24;
         v44 = v25;
-        v46 = *((_QWORD *)a3 + 12);
+        v46 = *(_QWORD *)&a3->ImageInformation.ImageFileSize;
         if ( a5 )
         {
           v48 = *a5;
@@ -203,14 +208,14 @@ LABEL_7:
         {
           v48 = 0LL;
         }
-        v26 = NtDuplicateObject(a2, *((HANDLE *)a3 + 1), *(HANDLE *)(v9 + 32), &TargetHandle[1], 0x1FFFFFu, 0, 0);
+        v26 = NtDuplicateObject(a2, a3->ProcessHandle, *(HANDLE *)(v9 + 32), &TargetHandle[1], 0x1FFFFFu, 0, 0);
         v13 = v26;
         if ( v26 < 0 )
         {
           SmLogFailureInt("SmpSbCreateSession", 179, a1, 0LL, v26);
           goto LABEL_17;
         }
-        v27 = NtDuplicateObject(a2, *((HANDLE *)a3 + 2), *(HANDLE *)(v9 + 32), SourceHandle, 0x1FFFFFu, 0, 0);
+        v27 = NtDuplicateObject(a2, a3->ThreadHandle, *(HANDLE *)(v9 + 32), SourceHandle, 0x1FFFFFu, 0, 0);
         v13 = v27;
         if ( v27 < 0 )
         {
@@ -250,16 +255,16 @@ LABEL_7:
       }
     }
   }
-  SmpUnlockKnownSubSysList((__int64)v34);
+  SmpUnlockKnownSubSysList(&v34);
   if ( v9 )
   {
     goto LABEL_4;
   }
-  if ( *((_DWORD *)a3 + 18) != 1 )
+  if ( a3->ImageInformation.SubSystemType != 1 )
   {
     return STATUS_NO_SUCH_PACKAGE;
   }
-  result = NtDuplicateObject(a2, *((HANDLE *)a3 + 2), (HANDLE)0xFFFFFFFFFFFFFFFFLL, &ThreadHandle, 2u, 0, 0);
+  result = NtDuplicateObject(a2, a3->ThreadHandle, (HANDLE)0xFFFFFFFFFFFFFFFFLL, &ThreadHandle, 2u, 0, 0);
   if ( result >= 0 )
   {
     v30 = NtResumeThread(ThreadHandle, 0LL);

@@ -16,7 +16,7 @@
 
 void __fastcall MiMakePageBad(ULONG_PTR a1, char a2)
 {
-  __int64 v4; // rdi
+  ULONG_PTR v4; // rdi
   PVOID Pool; // rbp
   unsigned __int64 v6; // rsi
   unsigned __int8 CurrentIrql; // al

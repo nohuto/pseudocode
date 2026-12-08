@@ -43,7 +43,9 @@ __int64 __fastcall ExpressProcessAerCapability(__int64 a1)
   PciWriteDeviceConfig(v5, (unsigned __int8 *)&v9, *(unsigned __int8 *)(v5 + 64) + 10, 2u);
   if ( *(_WORD *)(a1 + 114) )
   {
-    PciGetDriverProxyEndpoint(&v10, (__int64)ExpressPcProcessWorkQueueItem);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v10,
+      (__int64)ExpressPcProcessWorkQueueItem);
     ExpressPcInitWorkQueue(v6, v10);
     v7 = *(unsigned __int16 *)(a1 + 114) + 6;
     *(_WORD *)(a1 + 198) = *(_WORD *)(a1 + 198) & 0xFFFC | 1;

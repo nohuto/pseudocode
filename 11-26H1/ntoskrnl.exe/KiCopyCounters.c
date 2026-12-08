@@ -33,11 +33,11 @@
  *     KiUpdateStibpPairing
  */
 
-struct _KPRCB *__fastcall KiCopyCounters(__int64 a1)
+struct _KPRCB *__fastcall KiCopyCounters(struct _KTHREAD *a1)
 {
-  __int64 v1; // rbp
+  PVOID SparePtr; // rbp
   unsigned __int8 CurrentIrql; // bl
-  __int64 v4; // rsi
+  volatile unsigned __int64 CycleTime; // rsi
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v7; // eax
@@ -45,7 +45,7 @@ struct _KPRCB *__fastcall KiCopyCounters(__int64 a1)
   int v9; // eax
   struct _KPRCB *result; // rax
 
-  v1 = *(_QWORD *)(a1 + 360);
+  SparePtr = a1->WaitBlock[0].SparePtr;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 1 )
   {
@@ -57,7 +57,7 @@ struct _KPRCB *__fastcall KiCopyCounters(__int64 a1)
   }
   do
   {
-    v4 = *(_QWORD *)(a1 + 72);
+    CycleTime = a1->CycleTime;
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( SchedulerAssist )
@@ -76,10 +76,10 @@ struct _KPRCB *__fastcall KiCopyCounters(__int64 a1)
       }
     }
     _enable();
-    v9 = KiCopyCountersWorker(a1, v1);
+    v9 = KiCopyCountersWorker((__int64)a1, (__int64)SparePtr);
     _disable();
   }
-  while ( !v9 && v4 != *(_QWORD *)(a1 + 72) );
+  while ( !v9 && CycleTime != a1->CycleTime );
   if ( KiIrqlFlags )
   {
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

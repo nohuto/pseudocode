@@ -34,7 +34,7 @@ __int64 __fastcall RaAdapterSetTemperatureThresholdIoctl(__int64 a1, _IRP *a2)
     {
       LOWORD(MasterIrp->MdlAddress) = MdlAddress | 1;
     }
-    v8 = RaBuildSetTemperatureThresholdBufferForMiniport(*(_QWORD **)(a1 + 8), (__int64)a2, &P, &v10);
+    v8 = RaBuildSetTemperatureThresholdBufferForMiniport(*(_QWORD **)(a1 + 8), a2, &P, &v10);
     v2 = P;
     if ( v8 >= 0 && P )
     {

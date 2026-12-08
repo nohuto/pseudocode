@@ -34,7 +34,7 @@ __int64 __fastcall CImmersiveOpenWithUI::SetTileDescriptionText(
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v15);
   v16 = -1LL;
   v17 = -1LL;
-  v8 = SHFormatResMessageArgAlloc(&_ImageBase, a2, (WCHAR *)&v15);
+  v8 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, a2, (WCHAR *)&v15);
   v9 = v8;
   if ( v8 >= 0 )
   {

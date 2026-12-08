@@ -62,8 +62,9 @@ LABEL_3:
   v22 = 0;
   v20[1] = (struct ID3D11Texture2D *)__PAIR64__(a4, v25.Format);
   *(_QWORD *)&v21 = __PAIR64__(a4, v25.Format);
-  *((_QWORD *)&v21 + 1) = __PAIR64__(a8, a7);
-  v15 = CD2DBitmap::Create(v17, v16, (__int64)v20[0], (__int64)&v25, &v21, a5, a6, v19, a9);
+  DWORD2(v21) = a7;
+  HIDWORD(v21) = a8;
+  v15 = CD2DBitmap::Create(v17, v16, v20[0], &v25, &v21, a5, a6, v19, a9);
   v11 = v15;
   if ( v15 < 0 )
   {

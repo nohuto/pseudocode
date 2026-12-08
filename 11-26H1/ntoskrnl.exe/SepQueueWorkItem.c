@@ -16,7 +16,7 @@
 
 char __fastcall SepQueueWorkItem(__int64 a1, __int64 a2, _BYTE *a3)
 {
-  __int64 v4; // rcx
+  _EJOB *v4; // rcx
   _BYTE *v7; // r8
   char v8; // r15
   unsigned __int8 CurrentIrql; // r14
@@ -27,7 +27,7 @@ char __fastcall SepQueueWorkItem(__int64 a1, __int64 a2, _BYTE *a3)
   __int64 *v15; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
 
-  v4 = *(_QWORD *)(a2 + 56);
+  v4 = *(_EJOB **)(a2 + 56);
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( (unsigned int)PsGetServerSiloState(v4) == 1 )
   {

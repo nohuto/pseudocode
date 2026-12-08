@@ -22,7 +22,7 @@ __int64 __fastcall MiMapNewPfns(__int64 a1)
   __int64 v4; // r8
   __int64 v5; // rax
   unsigned __int64 v6; // r12
-  __int64 v7; // r15
+  unsigned __int64 v7; // r15
   __int64 v8; // rdx
   __int64 result; // rax
   int v10; // eax
@@ -52,11 +52,11 @@ __int64 __fastcall MiMapNewPfns(__int64 a1)
     {
       if ( PteAddress != (PteAddress & 0xFFFFFFFFFFFFF000uLL) )
       {
-        LODWORD(PteAddress) = PteAddress & 0xFFFFF000;
+        PteAddress &= 0xFFFFFFFFFFFFF000uLL;
       }
       if ( v7 != (v7 & 0xFFFFFFFFFFFFF000uLL | 0xFF8) )
       {
-        LODWORD(v7) = v7 & 0xFFFFF000 | 0xFF8;
+        v7 = v7 & 0xFFFFFFFFFFFFF000uLL | 0xFF8;
       }
     }
     v10 = MiPageToNode(*(_QWORD *)(a1 + 16));
@@ -71,7 +71,7 @@ __int64 __fastcall MiMapNewPfns(__int64 a1)
     if ( (v12 & 2) != 0 )
     {
       CurrentThread = KeGetCurrentThread();
-      MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+      MiLockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
     }
     else
     {
@@ -92,7 +92,7 @@ __int64 __fastcall MiMapNewPfns(__int64 a1)
       MiRemoveIoPageExclusion((__int64)&v16);
       if ( CurrentThread )
       {
-        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
       }
       return 0LL;
     }
@@ -100,7 +100,7 @@ __int64 __fastcall MiMapNewPfns(__int64 a1)
     {
       if ( CurrentThread )
       {
-        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
       }
       MiRemoveIoPageExclusion((__int64)&v16);
       return 3221225626LL;

@@ -32,12 +32,12 @@ void __fastcall DeviceUninstaller::UninstallDevQueryCallback(
       {
         return;
       }
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 4u )
       {
         WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
+          WPP_GLOBAL_Control[2].Logger,
           0x12u,
           (__int64)&WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids,
           *((const wchar_t **)this + 11));
@@ -46,12 +46,12 @@ void __fastcall DeviceUninstaller::UninstallDevQueryCallback(
     }
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 48));
     v9 = (_RTL_CRITICAL_SECTION *)((char *)this + 48);
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
       WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
+        WPP_GLOBAL_Control[2].Logger,
         0x11u,
         (__int64)&WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids,
         *((const wchar_t **)this + 11));
@@ -63,16 +63,11 @@ void __fastcall DeviceUninstaller::UninstallDevQueryCallback(
   {
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 48));
     v9 = (_RTL_CRITICAL_SECTION *)((char *)this + 48);
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_Sl(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
-        v3,
-        v4,
-        *((const wchar_t **)this + 11),
-        *((unsigned __int8 *)this + 128));
+      WPP_SF_Sl(WPP_GLOBAL_Control[2].Logger, v3, v4, *((const wchar_t **)this + 11), *((unsigned __int8 *)this + 128));
     }
     v5 = *((_BYTE *)this + 128);
     Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v9);
@@ -89,15 +84,11 @@ LABEL_19:
              (volatile signed __int32 *)v8);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v8);
       if ( v7 < 0
-        && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 12),
-          0x14u,
-          (__int64)&WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids,
-          v7);
+        WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0x14u, (__int64)&WPP_b7de0248b7c038f71740ea2c863b9c97_Traceguids, v7);
       }
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v9);
     }

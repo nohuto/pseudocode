@@ -84,7 +84,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x6F8,
-        (unsigned int)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
+        (__int64)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
         v6);
       v4 = v27;
       v3 = (__int128 *)v26;

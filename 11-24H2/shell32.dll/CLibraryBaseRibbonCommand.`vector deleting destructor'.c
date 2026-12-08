@@ -13,7 +13,7 @@ CLibraryBaseRibbonCommand *__fastcall CLibraryBaseRibbonCommand::`vector deletin
 {
   *((_QWORD *)this + 2) = &CLibraryBaseRibbonCommand::`vftable'{for `IExplorerCommand'};
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
   if ( (a2 & 1) != 0 )
   {
     operator delete(this, (const struct std::nothrow_t *)0x20);

@@ -51,7 +51,7 @@ void __fastcall CComposition::ActiveAnimationsTelemetry(CComposition *this, __in
             v17 = 8LL;
             v19 = 8LL;
             McGenEventWrite_EventWriteTransfer(
-              &Microsoft_Windows_Dwm_Core_Provider_Context,
+              Microsoft_Windows_Dwm_Core_Provider_Context,
               &CHANNELANIMATIONS_ACTIVE,
               a3,
               5u,

@@ -48,7 +48,7 @@ __int64 __fastcall NtfsFsdFileSystemControl(__int64 a1, _IRP *a2)
     IsOperationSynchronous = 1;
   }
   KeEnterCriticalRegion();
-  VcbFromIrp = NtfsGetVcbFromIrp((__int64)a2);
+  VcbFromIrp = NtfsGetVcbFromIrp(a2);
   v15 = NtfsInitializeTopLevelIrp((__int64)v16, 0, VcbFromIrp);
   NtfsInitializeIrpContextInternal(a2, IsOperationSynchronous, 1, (GUID **)&StartContext);
   v5 = (char *)StartContext;
@@ -65,7 +65,7 @@ __int64 __fastcall NtfsFsdFileSystemControl(__int64 a1, _IRP *a2)
   }
   else if ( MinorFunction == 2 )
   {
-    v11 = NtfsVerifyVolumeRequest((unsigned int *)v5, (__int64)a2);
+    v11 = NtfsVerifyVolumeRequest((unsigned int *)v5, a2);
   }
   else
   {

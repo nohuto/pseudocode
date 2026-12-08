@@ -59,7 +59,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<ITaskViewFrame,wil::err_exception
   try
   {
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      v14,
+      (HSTRING_HEADER *)v14,
       a3);
     v20 = v14;
     v15 = *(__int64 **)(a1 + 8);

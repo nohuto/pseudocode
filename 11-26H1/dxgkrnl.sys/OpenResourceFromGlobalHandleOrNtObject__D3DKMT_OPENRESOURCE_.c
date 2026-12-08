@@ -75,7 +75,7 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCE>(
   char v29; // di
   int StandardAllocation; // r14d
   char v31; // al
-  _DWORD *v32; // rdi
+  unsigned int *v32; // rdi
   unsigned int i; // edi
   unsigned int v34; // eax
   unsigned int v35; // edx
@@ -129,7 +129,7 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCE>(
   void *v87; // [rsp+D0h] [rbp-358h]
   volatile void *v88; // [rsp+D8h] [rbp-350h]
   _BYTE v89[16]; // [rsp+E0h] [rbp-348h] BYREF
-  _DWORD *v90; // [rsp+F0h] [rbp-338h]
+  unsigned int *v90; // [rsp+F0h] [rbp-338h]
   __int64 v91; // [rsp+F8h] [rbp-330h]
   volatile void *v92; // [rsp+100h] [rbp-328h]
   volatile void *v93; // [rsp+108h] [rbp-320h]

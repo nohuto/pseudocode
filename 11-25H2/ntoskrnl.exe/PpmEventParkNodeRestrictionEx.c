@@ -50,7 +50,7 @@ char __fastcall PpmEventParkNodeRestrictionEx(char a1, __int64 a2)
       {
         PpmEventAddAffinityMaskAsSubset(
           0LL,
-          (_WORD *)(a2 + 48),
+          (struct _KAFFINITY_EX *)(a2 + 48),
           (__int64)v17,
           (__int64)v20,
           (__int64)UserData,

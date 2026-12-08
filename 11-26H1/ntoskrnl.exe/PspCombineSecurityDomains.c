@@ -73,7 +73,12 @@ __int64 __fastcall PspCombineSecurityDomains(PEPROCESS Process, signed __int32 *
       }
     }
   }
-  v10 = SepCreateAccessStateFromSubjectContext(&SubjectContext, &PassedAccessState, v20, 40, v8);
+  v10 = SepCreateAccessStateFromSubjectContext(
+          &SubjectContext,
+          &PassedAccessState,
+          (struct _KLOCK_ENTRIES *)v20,
+          40,
+          v8);
   if ( v10 >= 0 )
   {
     v11 = ObOpenObjectByPointer(Process, 0x600u, &PassedAccessState, 0, (POBJECT_TYPE)PsProcessType, 0, &Handle);
@@ -84,7 +89,12 @@ __int64 __fastcall PspCombineSecurityDomains(PEPROCESS Process, signed __int32 *
       v13 = (_DWORD *)PsProcessType + 19;
       memset(&SubjectContext, 0, sizeof(SubjectContext));
       SeCaptureSubjectContextEx(0LL, Process, &SubjectContext);
-      v10 = SepCreateAccessStateFromSubjectContext(&SubjectContext, &PassedAccessState, v20, 40, v13);
+      v10 = SepCreateAccessStateFromSubjectContext(
+              &SubjectContext,
+              &PassedAccessState,
+              (struct _KLOCK_ENTRIES *)v20,
+              40,
+              v13);
       if ( v10 < 0 )
       {
         goto LABEL_15;

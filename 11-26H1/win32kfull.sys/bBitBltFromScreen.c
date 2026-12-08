@@ -257,7 +257,7 @@ LABEL_29:
           }
           v13 &= OffBitBlt(
                    (__int64 (__fastcall *)(__int64, __int64, __int64, __int64, __int64, _DWORD *, __int64 *, __int64, __int64, __int64 *, int))v37,
-                   (int *)&v45,
+                   &v45,
                    (__int64)v26,
                    v57,
                    v55,
@@ -265,7 +265,7 @@ LABEL_29:
                    (__int64)a4,
                    (__int64)v28,
                    &v41,
-                   (__int64 *)&v38,
+                   &v38,
                    (__int64)v50,
                    (__int64)v44,
                    v49,

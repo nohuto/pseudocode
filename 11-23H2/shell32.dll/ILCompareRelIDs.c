@@ -13,7 +13,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall ILCompareRelIDs(__int64 a1, unsigned __int16 *a2, unsigned __int16 *a3, __int64 a4)
+__int64 __fastcall ILCompareRelIDs(struct IShellFolder2 *a1, unsigned __int16 *a2, unsigned __int16 *a3, __int64 a4)
 {
   const struct _ITEMIDLIST_RELATIVE *v5; // rsi
   const struct _ITEMIDLIST_RELATIVE *v7; // rdi
@@ -38,7 +38,7 @@ __int64 __fastcall ILCompareRelIDs(__int64 a1, unsigned __int16 *a2, unsigned __
     v8 = SHILCloneFirst(v9, (struct _ITEMID_CHILD **)&pv);
     if ( v8 >= 0 )
     {
-      v8 = (*(__int64 (__fastcall **)(__int64, LPVOID, _QWORD, GUID *, __int64 *))(*(_QWORD *)a1 + 40LL))(
+      v8 = ((__int64 (__fastcall *)(struct IShellFolder2 *, LPVOID, _QWORD, GUID *, __int64 *))a1->lpVtbl->BindToObject)(
              a1,
              pv,
              0LL,

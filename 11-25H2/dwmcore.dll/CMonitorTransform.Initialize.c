@@ -161,7 +161,7 @@ void __fastcall CMonitorTransform::Initialize(
   {
     CMonitorTransform::Initialize_Old(
       (__int64)this,
-      (int *)a2,
+      a2,
       a3,
       a4,
       a5,

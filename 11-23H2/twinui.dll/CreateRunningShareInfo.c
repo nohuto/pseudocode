@@ -17,7 +17,7 @@ __int64 __fastcall CreateRunningShareInfo(
 {
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int128 v11; // xmm0
+  struct _GUID v11; // xmm0
   unsigned __int64 v12; // rdi
   unsigned __int64 v13; // r9
   const unsigned __int16 *v14; // r8
@@ -36,12 +36,12 @@ __int64 __fastcall CreateRunningShareInfo(
   memset_0(a5, 0, 0x48uLL);
   *((_DWORD *)a5 + 4) = *((_DWORD *)a2 + 2);
   *((_WORD *)a5 + 28) = *((_WORD *)a2 + 20);
-  v11 = (__int128)*a1;
+  v11 = *a1;
   *((_DWORD *)a5 + 15) = a3;
   v12 = -1LL;
   *((_DWORD *)a5 + 16) = a4;
   v13 = -1LL;
-  *(_OWORD *)a5 = v11;
+  *(struct _GUID *)a5 = v11;
   v14 = (const unsigned __int16 *)*((_QWORD *)a2 + 6);
   do
   {

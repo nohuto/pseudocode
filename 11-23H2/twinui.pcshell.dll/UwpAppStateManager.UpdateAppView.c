@@ -32,14 +32,14 @@ void __fastcall UwpAppStateManager::UpdateAppView(RTL_SRWLOCK *a1, RTL_SRWLOCK *
   char v11; // r15
   char v12; // r12
   RTL_SRWLOCK *v13; // rdi
-  __int64 *v14; // r14
+  RTL_SRWLOCK *v14; // r14
   __int64 *v15; // rbx
   __int64 v16; // rcx
   __int64 v17; // r8
   __int64 *v18; // rbx
   std::_Ref_count_base *v19; // rcx
   std::_Ref_count_base *v20; // rax
-  __int128 *v21; // rdx
+  __int64 v21; // rdx
   LPVOID pv; // [rsp+20h] [rbp-51h] BYREF
   __int64 v23; // [rsp+28h] [rbp-49h] BYREF
   RTL_SRWLOCK *v24; // [rsp+30h] [rbp-41h] BYREF
@@ -74,7 +74,7 @@ void __fastcall UwpAppStateManager::UpdateAppView(RTL_SRWLOCK *a1, RTL_SRWLOCK *
   v13 = a1 + 6;
   AcquireSRWLockExclusive(a1 + 6);
   v24 = a1 + 6;
-  v14 = (__int64 *)&a1[7];
+  v14 = a1 + 7;
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
     v14,
     (__int64)v27,
@@ -84,7 +84,7 @@ void __fastcall UwpAppStateManager::UpdateAppView(RTL_SRWLOCK *a1, RTL_SRWLOCK *
           v16,
           (__int64)v28,
           (char *)&v29)
-    || v15 == (__int64 *)*v14 )
+    || v15 == v14->Ptr )
   {
     if ( a3 != 1 )
     {
@@ -96,7 +96,7 @@ void __fastcall UwpAppStateManager::UpdateAppView(RTL_SRWLOCK *a1, RTL_SRWLOCK *
       v26 = v20;
       UwpAppPackageInfo::UpdateView((__int64)v20 + 16, v23, a3);
       std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Emplace<std::wstring const &,std::shared_ptr<UwpAppPackageInfo> &>(
-        v14,
+        (__int64 *)v14,
         (__int64)v27,
         (char *)&v29,
         &v25);
@@ -131,13 +131,13 @@ void __fastcall UwpAppStateManager::UpdateAppView(RTL_SRWLOCK *a1, RTL_SRWLOCK *
   }
   if ( v11 || v12 )
   {
-    v21 = &v29;
+    v21 = (__int64)&v29;
     if ( v30 >= 8 )
     {
-      v21 = (__int128 *)v29;
+      v21 = v29;
     }
     LOBYTE(v17) = v11;
-    (*(void (__fastcall **)(__int64, __int128 *, __int64))(*(_QWORD *)a4 + 24LL))(a4, v21, v17);
+    (*(void (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)a4 + 24LL))(a4, v21, v17);
   }
   std::wstring::_Tidy_deallocate((__int64)&v29);
   if ( pv )

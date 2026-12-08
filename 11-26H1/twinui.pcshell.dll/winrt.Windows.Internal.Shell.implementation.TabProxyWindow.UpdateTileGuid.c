@@ -30,7 +30,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
   __int64 *v7; // [rsp+20h] [rbp-30h] BYREF
   volatile signed __int32 *v8; // [rsp+28h] [rbp-28h] BYREF
   __int64 v9; // [rsp+30h] [rbp-20h] BYREF
-  __int128 v10; // [rsp+38h] [rbp-18h] BYREF
+  struct tagRECT v10; // [rsp+38h] [rbp-18h] BYREF
 
   v8 = 0LL;
   winrt::impl::consume_Windows_Internal_Tiles_ITileStore<winrt::Windows::Internal::Tiles::ITileStore>::FindTiles(

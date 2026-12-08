@@ -16,7 +16,7 @@ int __fastcall PciType0_GetRequirements(__int64 a1, __int64 a2)
 {
   unsigned int v4; // esi
   unsigned int v5; // edx
-  __int64 v6; // rbx
+  _IO_RESOURCE_DESCRIPTOR *v6; // rbx
   int result; // eax
   char v8; // al
   __int16 v9; // ax
@@ -31,14 +31,14 @@ int __fastcall PciType0_GetRequirements(__int64 a1, __int64 a2)
   PciProbeDeviceConfig(a1, (unsigned __int8 *)&v11[24], &v11[4], 0x10u, 0x18u);
   v4 = 4;
   PciProbeDeviceConfig(a1, (unsigned __int8 *)&v11[32], &v11[12], 0x30u, 4u);
-  if ( *(_BYTE *)(a1 + 45) != 1 || *(_BYTE *)(a1 + 46) != 1 || (*(_BYTE *)(a1 + 47) & 5) == 5 )
+  if ( *(_WORD *)(a1 + 45) != 257 || (*(_BYTE *)(a1 + 47) & 5) == 5 )
   {
     v4 = 0;
   }
   while ( 1 )
   {
     v5 = v4 >= 5 ? 0 : v11[v4 + 5];
-    v6 = a2 + 32LL * v4;
+    v6 = (_IO_RESOURCE_DESCRIPTOR *)(a2 + 32LL * v4);
     result = PciRequirementFromBar(v11[v4 + 4], v5, v6, &v12);
     if ( result < 0 )
     {
@@ -51,36 +51,36 @@ int __fastcall PciType0_GetRequirements(__int64 a1, __int64 a2)
       {
         if ( v8 == 3 && !*(_BYTE *)(a1 + 46) )
         {
-LABEL_15:
-          if ( *(_BYTE *)(v6 + 1) == 1 && !PciOnPostPathStrict(a1) )
+LABEL_14:
+          if ( v6->Type == 1 && !PciOnPostPathStrict(a1) )
           {
-            *(_WORD *)v6 = 0;
-            *(_WORD *)(v6 + 4) = 0;
+            *(_WORD *)&v6->Option = 0;
+            v6->Flags = 0;
           }
         }
       }
       else if ( *(_BYTE *)(a1 + 46) == 1 )
       {
-        goto LABEL_15;
+        goto LABEL_14;
       }
     }
     if ( *(_WORD *)(a1 + 40) == 21299 )
     {
       v9 = *(_WORD *)(a1 + 42);
-      if ( (v9 == -30480 || v9 == -30592) && *(_BYTE *)(v6 + 1) == 3 && *(_DWORD *)(v6 + 8) == 0x2000000 )
+      if ( (v9 == -30480 || v9 == -30592) && v6->Type == 3 && v6->u.Port.Length == 0x2000000 )
       {
-        *(_DWORD *)(v6 + 8) = 0x4000000;
+        v6->u.Port.Length = 0x4000000;
       }
     }
     if ( *(_WORD *)(a1 + 40) == 4115
       && *(_WORD *)(a1 + 42) == 160
       && v4 == 1
-      && *(_BYTE *)(v6 + 1) == 1
-      && *(_DWORD *)(v6 + 8) == 1024
+      && v6->Type == 1
+      && v6->u.Port.Length == 1024
       && (v11[25] & 0xFFFFFFFC) == 0 )
     {
-      *(_WORD *)v6 = 0;
-      *(_WORD *)(v6 + 4) = 0;
+      *(_WORD *)&v6->Option = 0;
+      v6->Flags = 0;
     }
     if ( v12 && v4 != 5 )
     {

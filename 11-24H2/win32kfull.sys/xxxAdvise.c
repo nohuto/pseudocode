@@ -40,7 +40,13 @@ __int64 __fastcall xxxAdvise(unsigned int *a1, __int64 *a2, struct tagDDECONV *a
     {
       v9 = v15;
       *a1 |= 0x80000000;
-      v10 = AnticipatePost(*((struct tagDDECONV **)a3 + 4), xxxAdviseAck, (__int64)v14, 0LL, v13, v9);
+      v10 = AnticipatePost(
+              *((struct tagDDECONV **)a3 + 4),
+              (unsigned int (*)(unsigned int *, __int64 *, struct tagDDECONV *))xxxAdviseAck,
+              (__int64)v14,
+              0LL,
+              v13,
+              v9);
       v11 = 2;
       *a2 = (__int64)v10;
       if ( !v10 )

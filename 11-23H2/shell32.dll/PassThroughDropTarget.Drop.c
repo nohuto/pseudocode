@@ -43,7 +43,7 @@ __int64 __fastcall PassThroughDropTarget::Drop(
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);
   }
-  wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)this, (__int64)a2);
+  wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)this, a2);
   (*(void (__fastcall **)(__int64, _QWORD, unsigned int *, __int64))(*(_QWORD *)v17 + 40LL))(
     v17,
     (unsigned int)(*((_DWORD *)this + 2) | *((_DWORD *)this + 3)),
@@ -57,7 +57,7 @@ __int64 __fastcall PassThroughDropTarget::Drop(
     {
       ((void (__fastcall *)(int (__fastcall ***)(_QWORD, GUID *, struct IObjectWithSite **)))(*v10)[1])(v10);
     }
-    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this + 4);
+    wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this + 4);
     (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v17 + 48LL))(v17, 1LL);
     v18 = &v17;
     v19 = 1;

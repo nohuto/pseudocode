@@ -24,7 +24,7 @@ _QWORD *__fastcall CmpDelayDerefKeyControlBlock(ULONG_PTR BugCheckParameter2, __
 {
   __int64 v2; // r8
   _QWORD *result; // rax
-  unsigned __int64 v4; // r9
+  char *v4; // r9
   _QWORD *v5; // r11
   bool v6; // r10
   _QWORD *v7; // r8
@@ -33,16 +33,16 @@ _QWORD *__fastcall CmpDelayDerefKeyControlBlock(ULONG_PTR BugCheckParameter2, __
   result = *(_QWORD **)BugCheckParameter2;
   while ( (unsigned __int64)result > 1 )
   {
-    v4 = (unsigned __int64)result - 1;
+    v4 = (char *)result - 1;
     v5 = result;
     v6 = result == (_QWORD *)3 && (*(_DWORD *)(BugCheckParameter2 + 184) & 0x40000) != 0 && *(_BYTE *)(v2 + 2952) == 1;
     result = (_QWORD *)_InterlockedCompareExchange64(
                          (volatile signed __int64 *)BugCheckParameter2,
-                         v4,
+                         (signed __int64)v4,
                          (signed __int64)result);
     if ( result == v5 )
     {
-      if ( (unsigned __int64)result < v4 )
+      if ( result < (_QWORD *)v4 )
       {
         KeBugCheckEx(0x51u, 0x25uLL, BugCheckParameter2, 0LL, 0LL);
       }

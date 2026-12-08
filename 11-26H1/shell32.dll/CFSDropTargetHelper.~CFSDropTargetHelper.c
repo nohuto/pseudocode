@@ -12,10 +12,10 @@ void __fastcall CFSDropTargetHelper::~CFSDropTargetHelper(CFSDropTargetHelper *t
 {
   __int64 v2; // rcx
 
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 9);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 11);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 9);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 11);
   v2 = *((_QWORD *)this + 12);
   *((_QWORD *)this + 12) = 0LL;
   if ( v2 )

@@ -15,7 +15,7 @@ NTSTATUS __fastcall TlgAggregateAbsorbEvent(__int64 a1, __int128 *a2, unsigned _
 
   UserDataCount = a3;
   result = STATUS_INVALID_PARAMETER;
-  if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(a1 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+  if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, __int64, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(a1 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
   {
     AggregateFieldTypes = ExtractAggregateFieldTypes(
                             (__int64)TlgAggregateInternalRegisteredProviderEtwCallback,

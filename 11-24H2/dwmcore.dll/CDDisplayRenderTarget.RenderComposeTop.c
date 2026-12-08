@@ -33,10 +33,10 @@ __int64 __fastcall CDDisplayRenderTarget::RenderComposeTop(
   __int64 TreeBounds; // rax
   signed __int32 v11; // eax
   char v12; // r8
-  float v13; // xmm7_4
-  float v14; // xmm8_4
-  float v15; // xmm6_4
-  float v16; // xmm9_4
+  float top_low; // xmm7_4
+  float right_low; // xmm8_4
+  float left_low; // xmm6_4
+  float bottom_low; // xmm9_4
   signed __int32 v17; // eax
   signed __int32 v18; // eax
   __int64 v19; // rax
@@ -50,10 +50,7 @@ __int64 __fastcall CDDisplayRenderTarget::RenderComposeTop(
   _OWORD v28[4]; // [rsp+48h] [rbp-89h] BYREF
   int v29; // [rsp+88h] [rbp-49h]
   __m128 v30; // [rsp+98h] [rbp-39h] BYREF
-  int v31; // [rsp+A8h] [rbp-29h] BYREF
-  int v32; // [rsp+ACh] [rbp-25h]
-  int v33; // [rsp+B0h] [rbp-21h]
-  int v34; // [rsp+B4h] [rbp-1Dh]
+  struct D2D_RECT_F v31; // [rsp+A8h] [rbp-29h] BYREF
 
   v5 = 0;
   v6 = 0;
@@ -65,16 +62,16 @@ __int64 __fastcall CDDisplayRenderTarget::RenderComposeTop(
     }
     v12 = *((_BYTE *)this + 19313);
     v27 = 0LL;
-    CMonitorTransform::GetClipBox((__int64)this + 30496, (__int64)&v31, v12);
-    v13 = (float)v32;
+    CMonitorTransform::GetClipBox((__int64)this + 30496, &v31, v12);
+    top_low = (float)SLODWORD(v31.top);
     v6 = 1;
-    v14 = (float)v33;
-    v15 = (float)v31;
-    v16 = (float)v34;
-    v30.m128_f32[0] = (float)v31;
-    v30.m128_f32[1] = (float)v32;
-    v30.m128_f32[3] = (float)v34;
-    v30.m128_f32[2] = (float)v33;
+    right_low = (float)SLODWORD(v31.right);
+    left_low = (float)SLODWORD(v31.left);
+    bottom_low = (float)SLODWORD(v31.bottom);
+    v30.m128_f32[0] = (float)SLODWORD(v31.left);
+    v30.m128_f32[1] = (float)SLODWORD(v31.top);
+    v30.m128_f32[3] = (float)SLODWORD(v31.bottom);
+    v30.m128_f32[2] = (float)SLODWORD(v31.right);
     v17 = CDrawingContext::PushGpuClipRectInternal((__int64)a2, 0LL, &v30, 1, 0);
     v5 = v17;
     if ( v17 < 0 )
@@ -94,21 +91,21 @@ __int64 __fastcall CDDisplayRenderTarget::RenderComposeTop(
     }
     else
     {
-      if ( v15 > v27.left )
+      if ( left_low > v27.left )
       {
-        v27.left = v15;
+        v27.left = left_low;
       }
-      if ( v13 > v27.top )
+      if ( top_low > v27.top )
       {
-        v27.top = v13;
+        v27.top = top_low;
       }
-      if ( v27.right > v14 )
+      if ( v27.right > right_low )
       {
-        v27.right = v14;
+        v27.right = right_low;
       }
-      if ( v27.bottom > v16 )
+      if ( v27.bottom > bottom_low )
       {
-        v27.bottom = v16;
+        v27.bottom = bottom_low;
       }
       if ( IsEmpty(&v27) )
       {

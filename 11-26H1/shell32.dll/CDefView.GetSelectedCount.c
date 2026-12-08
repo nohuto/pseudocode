@@ -8,6 +8,6 @@
 
 __int64 __fastcall CDefView::GetSelectedCount(CDefView *this, unsigned int *a2)
 {
-  *a2 = IListControl_GetItemCount(*((_QWORD *)this + 159), 1LL);
+  *a2 = IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 159), 1LL);
   return 0LL;
 }

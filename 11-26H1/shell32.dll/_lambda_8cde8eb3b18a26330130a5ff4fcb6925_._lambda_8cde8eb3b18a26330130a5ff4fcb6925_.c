@@ -17,7 +17,9 @@ _QWORD *__fastcall lambda_8cde8eb3b18a26330130a5ff4fcb6925_::_lambda_8cde8eb3b18
 {
   __int64 v8; // rcx
 
-  wil::com_ptr_t<CFSIDLData,wil::err_returncode_policy>::com_ptr_t<CFSIDLData,wil::err_returncode_policy>(a1, *a2);
+  wil::com_ptr_t<CFSIDLData,wil::err_returncode_policy>::com_ptr_t<CFSIDLData,wil::err_returncode_policy>(
+    a1,
+    (struct IUnknown *)*a2);
   v8 = *a3;
   a1[1] = *a3;
   if ( v8 )

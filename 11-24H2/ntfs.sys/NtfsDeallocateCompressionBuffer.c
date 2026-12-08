@@ -16,13 +16,13 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-void __fastcall NtfsDeallocateCompressionBuffer(__int64 a1, __int64 a2, __int64 a3, char a4)
+void __fastcall NtfsDeallocateCompressionBuffer(__int64 a1, _IRP *a2, __int64 a3, char a4)
 {
   __int64 v5; // rbx
-  __int64 v7; // r14
+  ULONG *p_Flags; // r14
   signed int v8; // edi
   void *v9; // rcx
-  __int64 v10; // rax
+  _MDL *v10; // rax
   __int64 v11; // rax
   _QWORD *v12; // rcx
   __int64 v13; // rdx
@@ -51,7 +51,7 @@ void __fastcall NtfsDeallocateCompressionBuffer(__int64 a1, __int64 a2, __int64 
   __int64 v36; // rax
   unsigned __int8 v37; // r9
   __int64 v38; // rcx
-  __int64 v40; // r15
+  PMDL MdlAddress; // r15
   void *v41; // r12
   __int64 v42; // rcx
   __int64 v43; // rdx
@@ -88,11 +88,11 @@ void __fastcall NtfsDeallocateCompressionBuffer(__int64 a1, __int64 a2, __int64 
   v5 = a3;
   if ( a1 )
   {
-    v7 = *(_QWORD *)(a1 + 96);
+    p_Flags = *(ULONG **)(a1 + 96);
   }
   else
   {
-    v7 = *(_QWORD *)(*(_QWORD *)(a2 + 184) + 40LL) + 384LL;
+    p_Flags = &a2->Tail.Overlay.CurrentStackLocation->DeviceObject[1].Flags;
   }
   v8 = 0;
   if ( !*(_QWORD *)(a3 + 48) )
@@ -104,7 +104,7 @@ void __fastcall NtfsDeallocateCompressionBuffer(__int64 a1, __int64 a2, __int64 
     }
     if ( v9 != (void *)qword_140099C78 && v9 != (void *)qword_140099C90 && v9 != (void *)qword_140099CC0 )
     {
-      v43 = *(_QWORD *)(v7 + 5512);
+      v43 = *((_QWORD *)p_Flags + 689);
       if ( v9 == *(void **)(v43 + 128) )
       {
         _InterlockedExchange64((volatile __int64 *)(v43 + 8), 0LL);
@@ -123,21 +123,24 @@ LABEL_112:
     _InterlockedExchange64(&qword_140099BC0, 0LL);
     goto LABEL_5;
   }
-  *(_DWORD *)(*(_QWORD *)(a2 + 8) + 40LL) = *(_DWORD *)(a3 + 40);
-  v40 = *(_QWORD *)(a2 + 8);
+  a2->MdlAddress->ByteCount = *(_DWORD *)(a3 + 40);
+  MdlAddress = a2->MdlAddress;
   v41 = *(void **)(a3 + 32);
-  if ( v40 )
+  if ( MdlAddress )
   {
-    if ( v40 != qword_140099C80 && v40 != qword_140099C98 && v40 != qword_140099CB0 && v40 != qword_140099CC8 )
+    if ( MdlAddress != (PMDL)qword_140099C80
+      && MdlAddress != (PMDL)qword_140099C98
+      && MdlAddress != (PMDL)qword_140099CB0
+      && MdlAddress != (PMDL)qword_140099CC8 )
     {
-      v63 = *(_QWORD *)(v7 + 5512);
-      if ( v40 != *(_QWORD *)(v63 + 136) || v63 == -128 )
+      v63 = *((_QWORD *)p_Flags + 689);
+      if ( MdlAddress != *(PMDL *)(v63 + 136) || v63 == -128 )
       {
-        if ( (*(_BYTE *)(v40 + 10) & 1) != 0 )
+        if ( (MdlAddress->MdlFlags & 1) != 0 )
         {
-          MmUnmapLockedPages(*(PVOID *)(v40 + 24), *(PMDL *)(a2 + 8));
+          MmUnmapLockedPages(MdlAddress->MappedSystemVa, a2->MdlAddress);
         }
-        IoFreeMdl((PMDL)v40);
+        IoFreeMdl(MdlAddress);
       }
     }
   }
@@ -151,7 +154,7 @@ LABEL_112:
       }
       goto LABEL_112;
     }
-    v42 = *(_QWORD *)(v7 + 5512);
+    v42 = *((_QWORD *)p_Flags + 689);
     if ( v41 == *(void **)(v42 + 128) )
     {
       _InterlockedExchange64((volatile __int64 *)(v42 + 8), 0LL);
@@ -162,11 +165,11 @@ LABEL_112:
     }
   }
 LABEL_5:
-  v10 = *(_QWORD *)(v5 + 48);
+  v10 = *(_MDL **)(v5 + 48);
   if ( v10 )
   {
-    *(_QWORD *)(a2 + 8) = v10;
-    *(_QWORD *)(a2 + 112) = *(_QWORD *)(v5 + 56);
+    a2->MdlAddress = v10;
+    a2->UserBuffer = *(PVOID *)(v5 + 56);
   }
   v11 = *(_QWORD *)(v5 + 96);
   v12 = (_QWORD *)(v5 + 96);
@@ -182,7 +185,7 @@ LABEL_5:
     }
     else
     {
-      v13 = *(_QWORD *)(v7 + 5512);
+      v13 = *((_QWORD *)p_Flags + 689);
       if ( v11 == *(_QWORD *)(v13 + 128) )
       {
         _InterlockedExchange64((volatile __int64 *)(v13 + 8), 0LL);

@@ -143,7 +143,13 @@ LABEL_57:
       v42 = v1;
       v55 = 4LL;
       tlgCreate1Sz_char((__int64)v56, v33);
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140C04320, qword_140035788, 0LL, 0LL, 9, v43);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140C04320,
+        (unsigned __int8 *)qword_140035788,
+        0LL,
+        0LL,
+        9u,
+        (PEVENT_DATA_DESCRIPTOR)v43);
     }
     return v8;
   }
@@ -187,7 +193,7 @@ LABEL_57:
         SchedulerAssist[5] &= v23;
         if ( v19 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -243,7 +249,7 @@ LABEL_57:
         v30[5] &= v31;
         if ( v19 )
         {
-          KiRemoveSystemWorkPriorityKick(v29);
+          KiRemoveSystemWorkPriorityKick((__int64)v29);
         }
       }
     }
@@ -267,7 +273,7 @@ LABEL_57:
       v18[5] &= v17;
       if ( v19 )
       {
-        KiRemoveSystemWorkPriorityKick(v16);
+        KiRemoveSystemWorkPriorityKick((__int64)v16);
       }
     }
   }

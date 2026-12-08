@@ -12,5 +12,5 @@ int dynamic_initializer_for__c_retailDemoHotspot___0()
 {
   std::wstring::wstring((__int64)&unk_1804DBF70, L"WindowsRetailDemo");
   std::wstring::wstring((__int64)&unk_1804DBF90, L"Y24k8UPs");
-  return atexit((void (__cdecl *)())dynamic_atexit_destructor_for__c_retailDemoHotspot___0);
+  return atexit(dynamic_atexit_destructor_for__c_retailDemoHotspot___0);
 }

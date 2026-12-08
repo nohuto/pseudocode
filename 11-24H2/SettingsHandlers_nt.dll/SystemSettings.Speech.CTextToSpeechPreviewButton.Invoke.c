@@ -24,7 +24,7 @@ __int64 __fastcall SystemSettings::Speech::CTextToSpeechPreviewButton::Invoke(
         SystemSettings::Speech::CTextToSpeechPreviewButton *this,
         HWND a2)
 {
-  __int64 *v3; // rdi
+  RTL_SRWLOCK *v3; // rdi
   __int64 v4; // rbx
   int v5; // ebx
   __int64 v6; // rdx
@@ -52,12 +52,12 @@ __int64 __fastcall SystemSettings::Speech::CTextToSpeechPreviewButton::Invoke(
   __int64 (__fastcall ***v29)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-9h] BYREF
   HSTRING v30; // [rsp+58h] [rbp-1h] BYREF
   __int64 v31; // [rsp+60h] [rbp+7h] BYREF
-  __int64 v32; // [rsp+68h] [rbp+Fh] BYREF
+  RTL_SRWLOCK v32; // [rsp+68h] [rbp+Fh] BYREF
   HSTRING string; // [rsp+70h] [rbp+17h] BYREF
   __int64 v34; // [rsp+78h] [rbp+1Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+5Fh]
 
-  v3 = (__int64 *)((char *)this + 216);
+  v3 = (RTL_SRWLOCK *)((char *)this + 216);
   if ( *((_QWORD *)this + 27)
     || (v26 = 0LL,
         Microsoft::WRL::Wrappers::HStringReference::CreateReference(
@@ -66,7 +66,7 @@ __int64 __fastcall SystemSettings::Speech::CTextToSpeechPreviewButton::Invoke(
           0x26u,
           0x25u),
         v4 = v26,
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v3),
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v3),
         v5 = Windows::Foundation::ActivateInstance<Windows::UI::Xaml::Controls::IMediaElement>(v4, v3),
         v5 >= 0) )
   {
@@ -189,18 +189,20 @@ LABEL_18:
       v5 = v19;
       if ( v19 >= 0 )
       {
-        v32 = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+        v32.Ptr = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
         Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v3);
-        v32 = *v3;
-        v23 = _lambda_3026eb9f1c4b9955999f043778b2a10c_::_lambda_3026eb9f1c4b9955999f043778b2a10c_(&v27, &v32);
+        v32.Ptr = v3->Ptr;
+        v23 = _lambda_3026eb9f1c4b9955999f043778b2a10c_::_lambda_3026eb9f1c4b9955999f043778b2a10c_(
+                &v27,
+                (__int64 *)&v32);
         v5 = StartOperationAndThen<Windows::Media::SpeechSynthesis::SpeechSynthesisStream *,_lambda_3026eb9f1c4b9955999f043778b2a10c_>(
                *((_QWORD *)this + 29),
                v23);
         _lambda_3026eb9f1c4b9955999f043778b2a10c_::~_lambda_3026eb9f1c4b9955999f043778b2a10c_(&v27);
         if ( v5 >= 0 )
         {
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
           WindowsDeleteString(v28);
           v5 = 0;
           goto LABEL_30;
@@ -210,7 +212,7 @@ LABEL_18:
           960LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\speech\\lib\\speech.cpp",
           (const char *)(unsigned int)v5);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
 LABEL_24:
         WindowsDeleteString(v28);
 LABEL_30:

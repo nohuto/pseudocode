@@ -132,7 +132,7 @@ LABEL_23:
           }
           wil::last_error_context::last_error_context((wil::last_error_context *)&pftDueTime);
           ThreadpoolTimer = CreateThreadpoolTimer(
-                              _lambda_d51448ba32f8ef42e59400edd4566183_::_lambda_invoker_cdecl_,
+                              (PTP_TIMER_CALLBACK)_lambda_d51448ba32f8ef42e59400edd4566183_::_lambda_invoker_cdecl_,
                               &wil::details::g_featureStateManager,
                               0LL);
           v14 = pti;

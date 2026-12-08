@@ -36,18 +36,18 @@ __int64 Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemB
   _QWORD *v19; // [rsp+130h] [rbp+30h] BYREF
   int v20; // [rsp+140h] [rbp+40h] BYREF
   __int64 v21; // [rsp+148h] [rbp+48h] BYREF
-  va_list va; // [rsp+148h] [rbp+48h]
-  __int64 v23; // [rsp+150h] [rbp+50h] BYREF
-  va_list va1; // [rsp+150h] [rbp+50h]
+  __int64 v22; // [rsp+150h] [rbp+50h] BYREF
   HSTRING string; // [rsp+158h] [rbp+58h]
   va_list va2; // [rsp+160h] [rbp+60h] BYREF
+  va_list va; // [rsp+148h] [rbp+48h]
+  va_list va1; // [rsp+150h] [rbp+50h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v21 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v23 = va_arg(va2, _QWORD);
+  v22 = va_arg(va2, _QWORD);
   string = va_arg(va2, HSTRING);
   v20 = a3;
   v19 = a1;

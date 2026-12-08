@@ -98,7 +98,7 @@ LABEL_35:
         }
         HistoryTable->LocalHint = LocalHint + 1;
         *ImageBase = v29;
-        return (PRUNTIME_FUNCTION)RtlpConvertFunctionEntry((__int64)FunctionEntry, v29);
+        return (PRUNTIME_FUNCTION)RtlpConvertFunctionEntry(FunctionEntry, v29);
       }
     }
 LABEL_10:

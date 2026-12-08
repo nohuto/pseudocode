@@ -20,7 +20,7 @@ __int64 __fastcall FxLibraryCommonDecommission()
   }
   if ( FxLibraryGlobals.InternalTracingInitialized )
   {
-    IoWMIRegistrationControl(&WPP_GLOBAL_WDF_Control, 0x80000002);
+    IoWMIRegistrationControl((PDEVICE_OBJECT)WPP_GLOBAL_WDF_Control, 0x80000002);
     FxLibraryGlobals.InternalTracingInitialized = 0;
   }
   UninitializeTelemetryAssertsKM();

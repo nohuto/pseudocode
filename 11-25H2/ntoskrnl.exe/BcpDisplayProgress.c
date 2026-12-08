@@ -23,9 +23,9 @@ __int64 __fastcall BcpDisplayProgress(unsigned int a1, int a2, __int64 a3)
   int v11; // r13d
   unsigned int v12; // ebx
   unsigned int v13; // esi
-  char *v14; // rax
+  _DWORD *v14; // rax
   unsigned int v15; // r12d
-  char *v16; // rcx
+  _DWORD *v16; // rcx
   int v17; // r14d
   unsigned int v18; // edi
   unsigned __int64 v20; // [rsp+48h] [rbp-19h]
@@ -33,13 +33,12 @@ __int64 __fastcall BcpDisplayProgress(unsigned int a1, int a2, __int64 a3)
   int v22; // [rsp+5Ch] [rbp-5h] BYREF
   unsigned __int64 v23; // [rsp+60h] [rbp-1h] BYREF
   int v24; // [rsp+68h] [rbp+7h]
-  __int64 v25; // [rsp+70h] [rbp+Fh] BYREF
-  char *v26; // [rsp+78h] [rbp+17h]
-  char v27; // [rsp+80h] [rbp+1Fh] BYREF
+  UNICODE_STRING v25; // [rsp+70h] [rbp+Fh] BYREF
+  char v26; // [rsp+80h] [rbp+1Fh] BYREF
 
   v21 = 0;
   v22 = 0;
-  v5 = 84LL * a2;
+  v5 = 21LL * a2;
   v23 = 0LL;
   v6 = &stru_140E3EC60;
   v24 = 0;
@@ -47,35 +46,35 @@ __int64 __fastcall BcpDisplayProgress(unsigned int a1, int a2, __int64 a3)
   {
     v6 = &stru_140E3EC80;
   }
-  BcpDisplayCriticalString(v6, *(_DWORD *)((char *)&unk_140E0F070 + v5 + 8), a3, a2);
-  v25 = 0x80000LL;
-  v26 = &v27;
-  BcpConvertProgressToString(a1, (__int64)&v25);
-  BcpDisplayCriticalString(&v25, *(_DWORD *)((char *)&unk_140E0F070 + v5 + 8), v7, a2);
+  BcpDisplayCriticalString(v6, dword_140E0F070[v5 + 2], a3, a2);
+  *(_QWORD *)&v25.Length = 0x80000LL;
+  v25.Buffer = (wchar_t *)&v26;
+  BcpConvertProgressToString(a1, &v25);
+  BcpDisplayCriticalString(&v25, dword_140E0F070[v5 + 2], v7, a2);
   v9 = &stru_140E3EC70;
   if ( a1 != 1 )
   {
     v9 = &stru_140E3EC90;
   }
-  BcpDisplayCriticalString(v9, *(_DWORD *)((char *)&unk_140E0F070 + v5 + 8), v8, a2);
+  BcpDisplayCriticalString(v9, dword_140E0F070[v5 + 2], v8, a2);
   v10 = *(_QWORD *)&BcpCursor;
   v11 = dword_140EF00F0;
-  v25 = *(_QWORD *)&BcpCursor;
-  LODWORD(v26) = dword_140EF00F0;
+  *(_QWORD *)&v25.Length = *(_QWORD *)&BcpCursor;
+  LODWORD(v25.Buffer) = dword_140EF00F0;
   if ( BcpCursorLessThan(&v25) )
   {
     v12 = BcpCursor;
     v13 = *(&BcpCursor + 1);
-    v14 = (char *)&unk_140E0F070 + v5;
+    v14 = &dword_140E0F070[v5];
     v15 = *(_DWORD *)(*(_QWORD *)(qword_140E3ED20 + 24) + 40LL);
-    v16 = (char *)&unk_140E0F070 + v5;
+    v16 = &dword_140E0F070[v5];
     if ( BcpTextBoxLeftEdgeOverride )
     {
       v17 = *(_DWORD *)BcpTextBoxLeftEdgeOverride;
     }
     else
     {
-      v17 = *((_DWORD *)v16 + 4) + *((_DWORD *)v14 + 8);
+      v17 = v16[4] + v14[8];
     }
     if ( BcpTextBoxRightEdgeOverride )
     {
@@ -83,7 +82,7 @@ __int64 __fastcall BcpDisplayProgress(unsigned int a1, int a2, __int64 a3)
     }
     else
     {
-      v18 = *((_DWORD *)v14 + 8) + *((_DWORD *)v16 + 4) + *(_DWORD *)((char *)&unk_140E0F070 + v5 + 24);
+      v18 = v14[8] + v16[4] + dword_140E0F070[v5 + 6];
     }
 LABEL_12:
     v23 = __PAIR64__(v13, v12);
@@ -102,7 +101,7 @@ LABEL_12:
         goto LABEL_12;
       }
     }
-    v10 = v25;
+    v10 = *(_QWORD *)&v25.Length;
   }
   if ( (dword_140EF0630 & 0x1000000) == 0 )
   {

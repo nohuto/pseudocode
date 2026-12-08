@@ -26,7 +26,7 @@ unsigned __int8 __fastcall ADAPTER_RENDER::IsMultiPlaneOverlaySupported(ADAPTER_
     && (v4 = *(_QWORD *)(v2 + 216),
         v5 = 0LL,
         v6 = 0LL,
-        DxgkGetAdapterMiracastInfo(v4, (__int64)&v5),
+        DxgkGetAdapterMiracastInfo(v4, (struct _D3DKMT_DISPLAYMODELIST *)&v5),
         (BYTE8(v6) & 4) != 0) )
   {
     return 0;

@@ -28,7 +28,7 @@ _QWORD *__fastcall std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair
   v9 = (char *)(v8 + 4);
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     v8 + 4,
-    *a4);
+    (struct IInspectable *)*a4);
   *((_QWORD *)v9 + 1) = 0LL;
   *((_QWORD *)v9 + 2) = 0LL;
   v10 = a5[1];

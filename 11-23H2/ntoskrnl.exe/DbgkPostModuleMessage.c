@@ -35,10 +35,11 @@ NTSTATUS __fastcall DbgkPostModuleMessage(
   *(_OWORD *)P = 0LL;
   memset(&ObjectAttributes, 0, 44);
   memset(v16, 0, sizeof(v16));
+  HIDWORD(v16[8]) = a5;
   LODWORD(v16[5]) = 5;
   v16[7] = a3;
-  v16[8] = (HANDLE)__PAIR64__(a5, a4);
-  if ( (int)MmGetFileNameForAddress((unsigned __int64)a3, (__int64)P) >= 0 )
+  LODWORD(v16[8]) = a4;
+  if ( (int)MmGetFileNameForAddress((unsigned __int64)a3, (UNICODE_STRING *)P) >= 0 )
   {
     ObjectAttributes.ObjectName = (PUNICODE_STRING)P;
     ObjectAttributes.Length = 48;

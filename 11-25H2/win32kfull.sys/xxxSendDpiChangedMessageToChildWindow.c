@@ -13,13 +13,13 @@
 __int64 __fastcall xxxSendDpiChangedMessageToChildWindow(HWND a1, int a2)
 {
   __int64 v3; // rax
-  struct tagWND *v4; // rbx
+  const struct tagTHREADINFO **v4; // rbx
   __int64 v5; // rcx
   __int64 v6; // rdx
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+50h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+50h] [rbp-18h] BYREF
 
   v3 = HMValidateHandleNoSecure((int)a1, 1);
-  v4 = (struct tagWND *)v3;
+  v4 = (const struct tagTHREADINFO **)v3;
   if ( !v3 )
   {
     return 0LL;
@@ -29,12 +29,12 @@ __int64 __fastcall xxxSendDpiChangedMessageToChildWindow(HWND a1, int a2)
   {
     return 0LL;
   }
-  Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v3);
-  xxxSendTransformableMessageTimeout(v4, 739 - (a2 != 0), 0, 0, 0LL, 1, 1);
+  Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v3);
+  xxxSendTransformableMessageTimeout(v4, 739 - (unsigned int)(a2 != 0), 0LL, 0LL, 0, 0, 0LL, 1, 1);
   if ( a2 )
   {
-    xxxSetWindowPos(v4, 0, 0, 55);
+    xxxSetWindowPos((struct tagWND *)v4, 0LL, 0, 0, 0, 0, 55);
   }
-  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v6);
+  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v6);
   return 1LL;
 }

@@ -64,7 +64,7 @@ __int64 __fastcall EtwpEnableGuid(volatile signed __int32 *a1, __int64 a2, char 
   unsigned int *v15; // rsi
   int CurrentThreadProcessId; // eax
   char v17; // di
-  __int128 *v18; // rdx
+  GUID *v18; // rdx
   int v19; // r15d
   bool v20; // zf
   volatile signed __int32 *v21; // rcx
@@ -142,7 +142,7 @@ __int64 __fastcall EtwpEnableGuid(volatile signed __int32 *a1, __int64 a2, char 
   char *v94; // [rsp+B8h] [rbp-48h]
   __int64 v95; // [rsp+C0h] [rbp-40h]
   HANDLE Handle; // [rsp+C8h] [rbp-38h] BYREF
-  ULONGLONG v97; // [rsp+D0h] [rbp-30h]
+  __int64 v97; // [rsp+D0h] [rbp-30h]
   __int128 v98; // [rsp+D8h] [rbp-28h] BYREF
   int v99; // [rsp+E8h] [rbp-18h]
   unsigned int *v100; // [rsp+F0h] [rbp-10h]
@@ -161,11 +161,12 @@ __int64 __fastcall EtwpEnableGuid(volatile signed __int32 *a1, __int64 a2, char 
   Object = 0LL;
   Src = 0LL;
   v88 = 0;
+  v81[1] = 0;
   v80 = 0;
   v99 = 0;
   LOBYTE(v87) = 0;
   v7 = 0LL;
-  *(_WORD *)v81 = 0;
+  v81[0] = 0;
   v98 = 0LL;
   v78 = 0;
   v8 = 0LL;
@@ -263,7 +264,7 @@ LABEL_10:
   }
   CurrentThreadProcessId = PsGetCurrentThreadProcessId();
   v17 = BYTE2(v99);
-  v18 = &PrivateLoggerNotificationGuid;
+  v18 = (GUID *)&PrivateLoggerNotificationGuid;
   v19 = v79;
   v20 = BYTE2(v99) == 0;
   v21 = v85;
@@ -271,7 +272,7 @@ LABEL_10:
   *(_DWORD *)(a2 + 36) = CurrentThreadProcessId;
   if ( v20 )
   {
-    v18 = (__int128 *)(a2 + 40);
+    v18 = (GUID *)(a2 + 40);
   }
   GuidEntryByGuid = (char *)EtwpFindGuidEntryByGuid((__int64)v21, v18, v22);
   if ( GuidEntryByGuid )

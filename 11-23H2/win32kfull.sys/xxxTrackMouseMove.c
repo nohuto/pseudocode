@@ -30,7 +30,7 @@
 
 __int64 __fastcall xxxTrackMouseMove(struct tagDESKTOP *a1, struct tagWND *a2, int a3)
 {
-  const struct tagWND *v3; // rdi
+  struct tagDESKTOP *v3; // rdi
   unsigned int v4; // r14d
   int v6; // esi
   char v7; // r15
@@ -69,7 +69,7 @@ __int64 __fastcall xxxTrackMouseMove(struct tagDESKTOP *a1, struct tagWND *a2, i
   __int64 v41; // [rsp+80h] [rbp+Fh]
   __int128 v42; // [rsp+88h] [rbp+17h] BYREF
   __int64 v43; // [rsp+98h] [rbp+27h]
-  const struct tagWND *v44; // [rsp+D8h] [rbp+67h]
+  struct tagDESKTOP *v44; // [rsp+D8h] [rbp+67h]
 
   v3 = a1;
   v41 = 0LL;
@@ -96,7 +96,7 @@ __int64 __fastcall xxxTrackMouseMove(struct tagDESKTOP *a1, struct tagWND *a2, i
     }
   }
   v10 = (struct tagTHREADINFO ***)(v8 + 192);
-  v44 = *(const struct tagWND **)(v8 + 192);
+  v44 = *(struct tagDESKTOP **)(v8 + 192);
   if ( (*(_DWORD *)(v8 + 48) & 0xDC0) != 0 && *(_QWORD *)(v8 + 192) )
   {
     IsEnabledDeviceUsage = Feature_Backport_UserModeTooltips__private_IsEnabledDeviceUsage();

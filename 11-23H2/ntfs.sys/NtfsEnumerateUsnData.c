@@ -47,14 +47,7 @@ __int64 __fastcall NtfsEnumerateUsnData(__int64 a1, _IRP *a2)
   v6 = 2;
   v7 = 2;
   *(_DWORD *)(a1 + 12) |= 1u;
-  NtfsDecodeFileObject(
-    a1,
-    (__int64)CurrentStackLocation->FileObject,
-    (__int64)&v23,
-    v19,
-    (__int64)&v25,
-    (__int64)&v24,
-    0);
+  NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v23, v19, (__int64)&v25, (__int64)&v24, 0);
   if ( !v24 || !_bittest16((const signed __int16 *)(v24 + 104), 9u) )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0

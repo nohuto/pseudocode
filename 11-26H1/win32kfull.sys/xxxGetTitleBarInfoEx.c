@@ -27,7 +27,7 @@ __int64 __fastcall xxxGetTitleBarInfoEx(struct tagWND *a1, struct tagTITLEBARINF
   int v13; // eax
   DWORD *v15; // rsi
   int v16; // ebx
-  DWORD *v17; // rdi
+  RECT *v17; // rdi
   ULONG v18; // eax
   __int64 v19; // [rsp+80h] [rbp+50h] BYREF
   int v20; // [rsp+88h] [rbp+58h] BYREF
@@ -78,7 +78,7 @@ LABEL_8:
     xxxCommonGetTitleBarInfo(a1, a2);
     v15 = &a2->rgstate[2];
     v16 = 2;
-    v17 = &a2[1].rgstate[3];
+    v17 = (RECT *)&a2[1].rgstate[3];
     do
     {
       if ( (*v15 & 0x8000) == 0 )
@@ -88,7 +88,7 @@ LABEL_8:
         xxxCalcCaptionButton(a1, v16, &v19, v17, &v20, 1);
       }
       ++v16;
-      v17 += 4;
+      ++v17;
       ++v15;
     }
     while ( v16 <= 5 );

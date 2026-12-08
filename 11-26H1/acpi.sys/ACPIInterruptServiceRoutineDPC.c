@@ -19,7 +19,7 @@ void __fastcall ACPIInterruptServiceRoutineDPC(
   signed __int32 v5; // edi
   signed __int32 v6; // ebx
   signed __int32 v7; // ecx
-  int v8; // edx
+  __int64 v8; // rdx
   __int16 v9; // [rsp+68h] [rbp+10h] BYREF
 
   while ( 1 )
@@ -54,13 +54,13 @@ void __fastcall ACPIInterruptServiceRoutineDPC(
     v8 = (v6 & 0x100) != 0;
     if ( (v6 & 0x200) != 0 )
     {
-      v8 = ((v6 & 0x100) != 0) + 2;
+      LODWORD(v8) = ((v6 & 0x100) != 0) + 2;
     }
-    if ( v8 )
+    if ( (_DWORD)v8 )
     {
       if ( (v6 & 0x8000) != 0 )
       {
-        v8 = 0x80000000;
+        LODWORD(v8) = 0x80000000;
       }
       ACPIButtonEvent(FixedButtonDeviceObject, v8);
     }

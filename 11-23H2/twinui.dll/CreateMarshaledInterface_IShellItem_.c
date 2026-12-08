@@ -17,7 +17,7 @@ __int64 *__fastcall CreateMarshaledInterface<IShellItem>(__int64 *a1, IUnknown *
   _QWORD *v4; // rax
   __int64 v5; // rcx
   __int64 *v6; // rbx
-  int v8; // [rsp+30h] [rbp+8h] BYREF
+  _FILETIME v8; // [rsp+30h] [rbp+8h] BYREF
   IUnknown *v9; // [rsp+40h] [rbp+18h] BYREF
   __int64 v10; // [rsp+48h] [rbp+20h] BYREF
 
@@ -34,7 +34,7 @@ __int64 *__fastcall CreateMarshaledInterface<IShellItem>(__int64 *a1, IUnknown *
   v5 = *a1;
   if ( *a1 )
   {
-    v8 = 1;
+    v8.dwLowDateTime = 1;
     v9 = a2;
     v6 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
                        v5 + 8,

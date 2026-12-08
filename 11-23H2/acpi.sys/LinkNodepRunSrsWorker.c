@@ -17,7 +17,7 @@ __int64 __fastcall LinkNodepRunSrsWorker(__int64 a1, int a2, __int64 a3, char *a
   volatile signed __int32 *v4; // rax
   int v6; // edi
   char v7; // r14
-  volatile signed __int32 *v8; // rsi
+  char *v8; // rsi
   int v9; // ecx
   int v10; // ecx
   __int64 *v11; // rcx
@@ -46,7 +46,7 @@ __int64 __fastcall LinkNodepRunSrsWorker(__int64 a1, int a2, __int64 a3, char *a
   v7 = 0;
   if ( a2 >= 0 )
   {
-    v8 = (volatile signed __int32 *)(a4 + 36);
+    v8 = a4 + 36;
     _InterlockedAdd(v4, 1u);
     v9 = *((_DWORD *)a4 + 8);
     v6 = 0;
@@ -72,7 +72,7 @@ __int64 __fastcall LinkNodepRunSrsWorker(__int64 a1, int a2, __int64 a3, char *a
              738263048,
              0LL,
              0,
-             (__int64)&LinkNodepRunSrsWorker,
+             (__int64)LinkNodepRunSrsWorker,
              (__int64)a4,
              (__int64)(a4 + 16),
              0LL);
@@ -80,7 +80,7 @@ __int64 __fastcall LinkNodepRunSrsWorker(__int64 a1, int a2, __int64 a3, char *a
       {
         return 259LL;
       }
-      v4 = v8;
+      v4 = (volatile signed __int32 *)v8;
       if ( v6 < 0 )
       {
         goto LABEL_46;
@@ -92,7 +92,7 @@ __int64 __fastcall LinkNodepRunSrsWorker(__int64 a1, int a2, __int64 a3, char *a
     {
       v6 = -1073741772;
 LABEL_45:
-      v4 = v8;
+      v4 = (volatile signed __int32 *)v8;
       goto LABEL_46;
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -211,11 +211,11 @@ LABEL_44:
     *((_QWORD *)a4 + 9) = *((_QWORD *)a4 + 3);
     *((_WORD *)a4 + 21) = 3;
     *((_DWORD *)a4 + 16) = v22;
-    v6 = AMLIAsyncEvalObject(v27, 0LL, 1u, a4 + 40, &LinkNodepRunSrsWorker, a4);
+    v6 = AMLIAsyncEvalObject(v27, 0LL, 1u, a4 + 40, LinkNodepRunSrsWorker, a4);
     AMLIDereferenceHandleEx((volatile signed __int32 *)v27);
     if ( v6 != 259 )
     {
-      v4 = v8;
+      v4 = (volatile signed __int32 *)v8;
       if ( v6 >= 0 )
       {
         v6 = 0;

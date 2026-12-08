@@ -13,7 +13,7 @@
 BOOLEAN __fastcall PpmParkReportForceParkChange(struct _KPRCB *a1)
 {
   unsigned int Number; // ebp
-  char v3; // di
+  unsigned __int8 v3; // di
   char v4; // si
   int v5; // edx
   unsigned int v6; // edx
@@ -43,21 +43,21 @@ BOOLEAN __fastcall PpmParkReportForceParkChange(struct _KPRCB *a1)
   v6 = a1->Number;
   if ( v4 )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)&PpmParkForceParkingMask, v6);
+    KeInterlockedSetProcessorAffinityEx(&PpmParkForceParkingMask, v6);
   }
   else
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)&PpmParkForceParkingMask, v6);
+    KeInterlockedClearProcessorAffinityEx(&PpmParkForceParkingMask, v6);
   }
   v7 = a1->Number;
   if ( v3 )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)&PpmParkSoftParkingMask, v7);
+    KeInterlockedSetProcessorAffinityEx(&PpmParkSoftParkingMask, v7);
   }
   else
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)&PpmParkSoftParkingMask, v7);
+    KeInterlockedClearProcessorAffinityEx(&PpmParkSoftParkingMask, v7);
   }
   a1->PowerState.SoftParked = v3;
-  return PpmEventCoreParkingForceParkedStateChange((__int64)a1, v4);
+  return PpmEventCoreParkingForceParkedStateChange(a1, v4);
 }

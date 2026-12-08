@@ -59,7 +59,7 @@ __int64 __fastcall CConnectedSearchShellService::GetUILanguage(
         if ( Error >= 0 )
         {
           StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-          Error = _AllocString<CTCoAllocPolicy>(v8, v7, StringRawBuffer, a2);
+          Error = _AllocString<CTCoAllocPolicy>(v8, v7, StringRawBuffer, (HSTRING_HEADER *)a2);
         }
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v14);
         WindowsDeleteString(string);

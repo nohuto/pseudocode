@@ -60,7 +60,7 @@ __int64 __fastcall NtfsAddStreamLayoutEntryToBuffer(
   unsigned int v39; // eax
   __int64 v40; // rdx
   __int64 v41; // rcx
-  _DWORD **v42; // rdx
+  __int64 v42; // rdx
   unsigned int v43; // eax
   unsigned int v44; // ebx
   unsigned int v45; // ecx
@@ -400,7 +400,7 @@ LABEL_14:
     {
       if ( *(_DWORD *)(a5 + 256) == 256 )
       {
-        v42 = (_DWORD **)(a2 + 64);
+        v42 = a2 + 64;
         if ( (v10 & 0x100) != 0 )
         {
           if ( RtlEqualUnicodeString(&NtfsDSCString, (PCUNICODE_STRING)(a5 + 264), 1u) )
@@ -427,9 +427,10 @@ LABEL_14:
             *v23 = 0;
             goto LABEL_80;
           }
-          v42 = (_DWORD **)(a2 + 64);
+          v42 = a2 + 64;
         }
-        if ( (**v25 & 0x400) == 0 || (v25 = v42, !RtlEqualUnicodeString(&NtfsEfsName, (PCUNICODE_STRING)(a5 + 264), 1u)) )
+        if ( (**v25 & 0x400) == 0
+          || (v25 = (_DWORD **)v42, !RtlEqualUnicodeString(&NtfsEfsName, (PCUNICODE_STRING)(a5 + 264), 1u)) )
         {
           if ( (**v25 & 0x200) != 0 )
           {

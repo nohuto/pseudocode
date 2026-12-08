@@ -41,9 +41,9 @@ __int64 __fastcall ShellPositionerManager::SwapPositionersForViews(__int64 a1, u
   unsigned __int64 v25; // r9
   __int64 v26; // rdx
   int v27; // eax
-  int v29; // [rsp+28h] [rbp-38h]
-  int v30; // [rsp+30h] [rbp-30h]
-  __int64 *v31; // [rsp+40h] [rbp-20h] BYREF
+  unsigned int v29; // [rsp+28h] [rbp-38h]
+  unsigned int v30; // [rsp+30h] [rbp-30h]
+  struct IObjectArray *v31; // [rsp+40h] [rbp-20h] BYREF
   struct IShellPositionerPriority *v32; // [rsp+48h] [rbp-18h] BYREF
   struct IApplicationView *v33; // [rsp+50h] [rbp-10h] BYREF
   __int64 v34; // [rsp+58h] [rbp-8h] BYREF
@@ -97,7 +97,7 @@ LABEL_6:
 LABEL_25:
       v31 = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
-      v24 = (**(__int64 (__fastcall ***)(void *, GUID *, __int64 **))v37)(
+      v24 = (**(__int64 (__fastcall ***)(void *, GUID *, struct IObjectArray **))v37)(
               v37,
               &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9,
               &v31);
@@ -143,7 +143,7 @@ LABEL_25:
       v33 = 0LL;
       v16 = v37;
       v17 = *(__int64 (__fastcall **)(void *, _QWORD, GUID *, __int64 *))(*(_QWORD *)v37 + 32LL);
-      v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v33);
+      v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v33);
       v19 = v17(v16, v14, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v18);
       if ( v19 >= 0 )
       {

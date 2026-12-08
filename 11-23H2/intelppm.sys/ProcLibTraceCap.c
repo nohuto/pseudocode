@@ -38,7 +38,7 @@ char __fastcall ProcLibTraceCap(__int64 a1, int a2, int a3, int a4, char a5, __i
                                                               a6,
                                                               a7,
                                                               (__int64)v10,
-                                                              (__int64)&UserData);
+                                                              &UserData);
   v8 = EventDescriptorAndProcessorId;
   if ( EventDescriptorAndProcessorId )
   {

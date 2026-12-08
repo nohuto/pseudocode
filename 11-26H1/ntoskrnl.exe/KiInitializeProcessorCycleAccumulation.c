@@ -10,11 +10,11 @@
  *     RtlpComputeFraction
  */
 
-void __fastcall KiInitializeProcessorCycleAccumulation(__int64 a1)
+void __fastcall KiInitializeProcessorCycleAccumulation(struct _KPRCB *a1)
 {
-  __int64 v1; // rax
+  __int64 MHz; // rax
   unsigned __int64 v3; // rax
-  char v4; // cl
+  unsigned __int8 v4; // cl
   unsigned __int64 v5; // r9
   unsigned __int64 v6; // r9
   bool v7; // bl
@@ -24,9 +24,9 @@ void __fastcall KiInitializeProcessorCycleAccumulation(__int64 a1)
   signed __int32 v11; // ett
   char v12; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *(unsigned int *)(a1 + 68);
+  MHz = a1->MHz;
   v12 = 0;
-  v3 = RtlpComputeFraction(1000000 * v1, SharedUserData.QpcFrequency, &v12);
+  v3 = RtlpComputeFraction(1000000 * MHz, SharedUserData.QpcFrequency, &v12);
   v4 = v12;
   if ( v12 >= 0 )
   {
@@ -42,11 +42,11 @@ void __fastcall KiInitializeProcessorCycleAccumulation(__int64 a1)
     v6 = v5 >> -v12;
     v4 = 0;
   }
-  *(_QWORD *)(a1 + 176) = v6;
-  *(_BYTE *)(a1 + 172) = v4;
+  a1->QpcToTscIncrement = v6;
+  a1->QpcToTscIncrementShift = v4;
   v7 = KeDisableInterrupts();
   KiRebaselineProcessorStartCycles(a1);
-  *(_BYTE *)(a1 + 34652) = 1;
+  a1->CycleAccumulationInitialized = 1;
   if ( v7 )
   {
     CurrentPrcb = KeGetCurrentPrcb();

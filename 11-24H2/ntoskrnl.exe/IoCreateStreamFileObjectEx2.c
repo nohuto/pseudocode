@@ -85,7 +85,7 @@ LABEL_8:
         LOWORD(FileHandle) = 1;
         SetSpecificExtension = ObCreateObjectEx(
                                  0,
-                                 IoFileObjectType,
+                                 (POBJECT_TYPE)IoFileObjectType,
                                  (__int64)v19,
                                  0,
                                  v18,
@@ -96,7 +96,7 @@ LABEL_8:
                                  &FileHandle);
         if ( SetSpecificExtension < 0 )
         {
-          IopDecrementDeviceObjectRef((ULONG_PTR)v8);
+          IopDecrementDeviceObjectRef((ULONG_PTR)v8, 0, 0);
           if ( (CreateOptions->Flags & 1) != 0 )
           {
             RtlRaiseStatus(SetSpecificExtension);
@@ -176,7 +176,7 @@ LABEL_8:
         if ( CreateOptions->TargetDeviceObject )
         {
           FileHandle = 0LL;
-          SetSpecificExtension = IopGetSetSpecificExtension((__int64)Object, 1, 0x20u, 1, &FileHandle, 0LL);
+          SetSpecificExtension = IopGetSetSpecificExtension((PFILE_OBJECT)Object, 1, 0x20u, 1, &FileHandle, 0LL);
           if ( SetSpecificExtension < 0 )
           {
             if ( v5 )

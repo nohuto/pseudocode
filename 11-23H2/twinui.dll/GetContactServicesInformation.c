@@ -23,7 +23,7 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
 {
   int ContactsProviderAppDataLocalFileUri; // edi
   __int64 v5; // r8
-  __int64 *v6; // rdi
+  _EVENT_DATA_DESCRIPTOR *v6; // rdi
   __int64 v7; // rdx
   __int64 v8; // rcx
   const struct _GUID *v9; // rdx
@@ -70,9 +70,9 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
       if ( ContactsProviderAppDataLocalFileUri >= 0 )
       {
         v21.Ptr = 0LL;
-        v6 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
-                           (__int64)&v21,
-                           &v17);
+        v6 = (_EVENT_DATA_DESCRIPTOR *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
+                                          (__int64)&v21,
+                                          &v17);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileHashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,0>>::InternalRelease(v6);
         ContactsProviderAppDataLocalFileUri = Windows::Foundation::Collections::Internal::HashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::HashMapOptions<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0,1,0>>::Make(
                                                 v8,
@@ -98,7 +98,7 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
               View = RowPropertyStoreFromRowsetLocate;
               if ( RowPropertyStoreFromRowsetLocate >= 0 && v16 )
               {
-                View = AddContactServiceInformationToMap((__int64)v18, v21.Ptr);
+                View = AddContactServiceInformationToMap(v18, v21.Ptr);
               }
               Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v18);
               ++v13;
@@ -119,7 +119,7 @@ LABEL_16:
             ContactsProviderAppDataLocalFileUri = View;
           }
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileHashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,0>>::InternalRelease((__int64 *)&v21);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileHashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,0>>::InternalRelease(&v21);
       }
     }
   }

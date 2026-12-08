@@ -31,7 +31,7 @@ __int64 __fastcall SnapLayoutHelpers::DetermineFillWindow(
   __int64 v12; // rcx
   __int64 *v13; // r15
   unsigned __int8 (__fastcall *v14)(_QWORD, _QWORD, char *); // rsi
-  __int64 v15; // rbx
+  struct IInspectable *v15; // rbx
   int v16; // eax
   __int64 v17; // rdx
   __int64 v18; // r8
@@ -71,7 +71,7 @@ __int64 __fastcall SnapLayoutHelpers::DetermineFillWindow(
   _BYTE v54[16]; // [rsp+70h] [rbp-21h] BYREF
   __int64 v55[2]; // [rsp+80h] [rbp-11h] BYREF
   _BYTE v56[64]; // [rsp+90h] [rbp-1h] BYREF
-  __int64 v57; // [rsp+E8h] [rbp+57h] BYREF
+  struct IInspectable *v57; // [rsp+E8h] [rbp+57h] BYREF
   unsigned __int8 (__fastcall *v58)(_QWORD, _QWORD, char *); // [rsp+F8h] [rbp+67h]
 
   v58 = a4;
@@ -100,13 +100,13 @@ __int64 __fastcall SnapLayoutHelpers::DetermineFillWindow(
   v14 = v58;
   do
   {
-    v15 = *v13;
+    v15 = (struct IInspectable *)*v13;
     v57 = v15;
     if ( v15 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 8LL))(v15);
+      ((void (__fastcall *)(struct IInspectable *))v15->lpVtbl->AddRef)(v15);
     }
-    v16 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v15 + 72LL))(v15);
+    v16 = ((__int64 (__fastcall *)(struct IInspectable *))v15->lpVtbl[1].GetIids)(v15);
     AnchorLocationsFromRegion = SnapLayoutHelpers::GetAnchorLocationsFromRegion(v16, v17, v18, v19);
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v49,
@@ -237,7 +237,7 @@ LABEL_23:
     }
 LABEL_24:
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v49);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v57);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v57);
     ++v13;
   }
   while ( v13 != a5 );

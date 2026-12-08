@@ -74,7 +74,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   struct IUnknown **i; // rdi
   volatile signed __int32 *v25; // [rsp+30h] [rbp-48h] BYREF
   void *QueryInterface; // [rsp+38h] [rbp-40h]
-  volatile signed __int32 *v27; // [rsp+88h] [rbp+10h] BYREF
+  RTL_SRWLOCK v27; // [rsp+88h] [rbp+10h] BYREF
   volatile signed __int32 *v28; // [rsp+98h] [rbp+20h] BYREF
 
   v6 = 0LL;
@@ -94,7 +94,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
       v8 = 1LL;
     }
     v9 = 0LL;
-    v27 = 0LL;
+    v27.Ptr = 0LL;
     v10 = (volatile signed __int32 *)operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
     v11 = v10;
     if ( !v10 )
@@ -158,7 +158,7 @@ LABEL_16:
     {
       Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v11 + 3), (volatile int *)v18);
       v9 = (Microsoft::WRL::Details::EventTargetArray *)v11;
-      v27 = v11;
+      v27.Ptr = (PVOID)v11;
       v20 = 0;
     }
     Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v28);
@@ -177,15 +177,13 @@ LABEL_16:
       *a3 = a2;
       Microsoft::WRL::Details::EventTargetArray::AddTail(v9, a2, QueryInterface);
       AcquireSRWLockExclusive(a1 + 1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v25, (char *)a1);
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
-        (volatile signed __int32 **)a1,
-        (char *)&v27);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v25, a1);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((volatile signed __int32 **)a1, &v27);
       if ( a1 != (RTL_SRWLOCK *)-8LL )
       {
         ReleaseSRWLockExclusive(a1 + 1);
       }
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v27);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v27);
       if ( v7 )
       {
         ReleaseSRWLockExclusive(v7);
@@ -194,7 +192,7 @@ LABEL_16:
       goto LABEL_21;
     }
 LABEL_19:
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v27);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v27);
     if ( v7 )
     {
       ReleaseSRWLockExclusive(v7);

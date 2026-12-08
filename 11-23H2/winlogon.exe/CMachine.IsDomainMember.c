@@ -20,12 +20,12 @@ __int64 __fastcall CMachine::IsDomainMember(CMachine *this)
     JoinInformation = NetGetJoinInformation(0LL, &NameBuffer, &BufferType);
     if ( JoinInformation )
     {
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         WPP_SF_l(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xDu,
           (__int64)&WPP_db68c19c78123ea0a6fc533c58860fdd_Traceguids,
           JoinInformation);

@@ -28,7 +28,7 @@ __int64 __fastcall FireNotificationsForComputer(IUnknown *a1, wchar_t *a2, int a
   WCHAR v20[264]; // [rsp+80h] [rbp-80h] BYREF
 
   v4 = a4;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0 )
   {
     v8 = L"ONLINE";
     if ( !a4 )
@@ -36,7 +36,7 @@ __int64 __fastcall FireNotificationsForComputer(IUnknown *a1, wchar_t *a2, int a
       v8 = L"OFFLINE";
     }
     WPP_SF_DSS(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x65u,
       (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
       a3,

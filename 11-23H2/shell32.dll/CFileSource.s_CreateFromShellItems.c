@@ -20,8 +20,8 @@ __int64 __fastcall CFileSource::s_CreateFromShellItems(
         struct IShellItemArray *a2,
         struct CFileSource **a3)
 {
-  volatile signed __int32 *v6; // rax
-  volatile signed __int32 *v7; // rdi
+  _QWORD *v6; // rax
+  LPVOID v7; // rdi
   LPITEMIDLIST v8; // rax
   int Instance; // ebx
   volatile signed __int32 *v10; // rsi
@@ -34,16 +34,16 @@ __int64 __fastcall CFileSource::s_CreateFromShellItems(
   int cpGrow; // [rsp+80h] [rbp+40h] BYREF
 
   *a3 = 0LL;
-  v6 = (volatile signed __int32 *)operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v6 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
   v7 = v6;
   if ( !v6 )
   {
     return (unsigned int)-2147024882;
   }
-  *((_QWORD *)v6 + 1) = 0LL;
-  *((_QWORD *)v6 + 2) = 0LL;
-  *((_QWORD *)v6 + 3) = 0LL;
-  *v6 = 1;
+  v6[1] = 0LL;
+  v6[2] = 0LL;
+  v6[3] = 0LL;
+  *(_DWORD *)v6 = 1;
   v8 = ILClone(pidl);
   *((_QWORD *)v7 + 1) = v8;
   if ( v8 )
@@ -51,7 +51,7 @@ __int64 __fastcall CFileSource::s_CreateFromShellItems(
     if ( a2 )
     {
       Instance = ((__int64 (__fastcall *)(struct IShellItemArray *, int *))a2->lpVtbl->GetCount)(a2, &cpGrow);
-      v10 = v7;
+      v10 = (volatile signed __int32 *)v7;
       if ( Instance >= 0 )
       {
         if ( !cpGrow )
@@ -115,7 +115,7 @@ LABEL_22:
       }
       goto LABEL_26;
     }
-    _InterlockedIncrement(v7);
+    _InterlockedIncrement((volatile signed __int32 *)v7);
     *a3 = (struct CFileSource *)v7;
     Instance = 0;
   }
@@ -123,7 +123,7 @@ LABEL_22:
   {
     Instance = -2147024882;
   }
-  v10 = v7;
+  v10 = (volatile signed __int32 *)v7;
 LABEL_26:
   CFileSource::Release((CFileSource *)v10);
   return (unsigned int)Instance;

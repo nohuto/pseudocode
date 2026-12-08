@@ -33,7 +33,7 @@ __int64 __fastcall CShaderCache::CreateLinkedShader(
         _QWORD *a6)
 {
   unsigned int v6; // edi
-  int LinkedShader; // eax
+  int v11; // eax
   int v12; // esi
   int v13; // ebx
   CLinkedShader *v14; // rax
@@ -78,9 +78,9 @@ __int64 __fastcall CShaderCache::CreateLinkedShader(
   v32 = 0LL;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v32);
   v36 = *a5;
-  LinkedShader = LinkShader(a4, a3, (__int64 *)&v36, (__int64)&v33, (ULONGLONG)&v32);
-  v12 = LinkedShader;
-  if ( LinkedShader >= 0 )
+  v11 = LinkShader(a4, a3, (__int64 *)&v36, (__int64)&v33, (ULONGLONG)&v32);
+  v12 = v11;
+  if ( v11 >= 0 )
   {
     if ( HIDWORD(v33) == -1 )
     {
@@ -168,15 +168,9 @@ LABEL_17:
   if ( !v27 )
   {
     v35 = *(_OWORD *)v35;
-    LinkedShader = CShaderCache::CreateLinkedShader(
-                     (_DWORD)a1,
-                     a2,
-                     (unsigned int)v37,
-                     (_DWORD)a4,
-                     (__int64)&v35,
-                     (__int64)&v36);
-    v12 = LinkedShader;
-    if ( LinkedShader >= 0 )
+    v11 = CShaderCache::CreateLinkedShader(a1, a2, (__int64)v37, a4, &v35, &v36);
+    v12 = v11;
+    if ( v11 >= 0 )
     {
       Microsoft::WRL::ComPtr<CLinkedShader>::operator=(v34, (volatile signed __int32 *)v36);
       v16 = v34[0];
@@ -184,7 +178,7 @@ LABEL_17:
     }
     v31 = 84;
 LABEL_34:
-    v19 = LinkedShader;
+    v19 = v11;
     goto LABEL_24;
   }
   v28 = v32;

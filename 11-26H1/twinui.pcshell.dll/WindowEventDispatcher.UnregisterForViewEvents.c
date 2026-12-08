@@ -17,7 +17,7 @@
 __int64 __fastcall WindowEventDispatcher::UnregisterForViewEvents(RTL_SRWLOCK *this, struct EventRegistrationToken a2)
 {
   RTL_SRWLOCK *v4; // r15
-  __int64 v5; // rdi
+  signed __int64 v5; // rdi
   std::_Ref_count_base *v6; // r13
   _QWORD *v7; // rdx
   _QWORD *Ptr; // rsi

@@ -51,7 +51,7 @@ __int64 __fastcall GetVersionStringFromAppContainerProcess(HANDLE hProcess, unsi
       if ( v6 >= 0 )
       {
         v19 = 0LL;
-        v6 = _AllocStringWorker<CTCoAllocPolicy>(v10, v9, 0LL, 0x18uLL, v14, &v19);
+        v6 = _AllocStringWorker<CTCoAllocPolicy>(v10, v9, 0LL, (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)0x18, v14, &v19);
         if ( v6 >= 0 )
         {
           v11 = *((_QWORD *)v7 + 1);

@@ -11,14 +11,14 @@
  *     KiExitDispatcher
  */
 
-__int64 __fastcall KeRundownQueueEx(unsigned __int64 a1, char a2)
+__int64 __fastcall KeRundownQueueEx(PRKQUEUE a1, char a2)
 {
   unsigned __int8 CurrentIrql; // si
-  _QWORD *v5; // rax
-  __int64 v6; // rdi
+  LIST_ENTRY *p_EntryListHead; // rax
+  _KQUEUE *Flink; // rdi
   _DWORD *SchedulerAssist; // r9
   __int64 v9; // rax
-  _QWORD *v10; // rcx
+  struct _LIST_ENTRY *Blink; // rcx
   int v11; // [rsp+20h] [rbp-18h]
 
   CurrentIrql = KeGetCurrentIrql();
@@ -33,33 +33,33 @@ __int64 __fastcall KeRundownQueueEx(unsigned __int64 a1, char a2)
     }
     SchedulerAssist[5] |= v9;
   }
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
-  v5 = (_QWORD *)(a1 + 24);
-  v6 = *(_QWORD *)(a1 + 24);
-  if ( v6 == a1 + 24 )
+  KiAcquireKobjectLockSafe(&a1->Header.Lock);
+  p_EntryListHead = &a1->EntryListHead;
+  Flink = (_KQUEUE *)a1->EntryListHead.Flink;
+  if ( Flink == (_KQUEUE *)&a1->EntryListHead )
   {
-    v6 = 0LL;
+    Flink = 0LL;
   }
   else
   {
-    *(_DWORD *)(a1 + 4) = 0;
-    v10 = *(_QWORD **)(a1 + 32);
-    if ( *(_QWORD **)(v6 + 8) != v5 || (_QWORD *)*v10 != v5 )
+    a1->Header.SignalState = 0;
+    Blink = a1->EntryListHead.Blink;
+    if ( Flink->Header.WaitListHead.Flink != p_EntryListHead || Blink->Flink != p_EntryListHead )
     {
       __fastfail(3u);
     }
-    *v10 = v6;
-    *(_QWORD *)(v6 + 8) = v10;
-    *(_QWORD *)(a1 + 32) = a1 + 24;
-    *v5 = v5;
+    Blink->Flink = (struct _LIST_ENTRY *)Flink;
+    Flink->Header.WaitListHead.Flink = Blink;
+    a1->EntryListHead.Blink = &a1->EntryListHead;
+    p_EntryListHead->Flink = p_EntryListHead;
   }
   LOBYTE(v11) = a2;
-  KeRundownQueueCommon(a1, (volatile signed __int32 **)(a1 + 48), (_DWORD *)(a1 + 40), 1u, v11);
-  _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
+  KeRundownQueueCommon((__int64)a1, (volatile signed __int32 **)&a1->ThreadListHead, &a1->CurrentCount, 1u, v11);
+  _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
   if ( a2 )
   {
-    KiAcquireReleaseObjectRundownLockExclusive(a1);
+    KiAcquireReleaseObjectRundownLockExclusive((unsigned __int64)a1);
   }
-  KiExitDispatcher((__int64)KeGetCurrentPrcb(), 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
-  return v6;
+  KiExitDispatcher(KeGetCurrentPrcb(), 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
+  return (__int64)Flink;
 }

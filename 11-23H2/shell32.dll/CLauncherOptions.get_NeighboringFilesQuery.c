@@ -15,7 +15,7 @@ __int64 __fastcall CLauncherOptions::get_NeighboringFilesQuery(
 
   v4 = (RTL_SRWLOCK *)((char *)this + 112);
   AcquireSRWLockShared((PSRWLOCK)this + 14);
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 21);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)this + 21);
   *a2 = (struct Windows::Storage::Search::IStorageFileQueryResult *)*((_QWORD *)this + 21);
   if ( v4 )
   {

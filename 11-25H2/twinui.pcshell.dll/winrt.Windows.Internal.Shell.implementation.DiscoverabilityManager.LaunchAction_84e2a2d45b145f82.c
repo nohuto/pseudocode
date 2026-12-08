@@ -35,7 +35,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::Discoverabil
   v2 = 0;
   v10 = 0;
   v11 = 0LL;
-  if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)this + 49) )
+  if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((struct IUnknown *)this + 49) )
   {
     goto LABEL_9;
   }

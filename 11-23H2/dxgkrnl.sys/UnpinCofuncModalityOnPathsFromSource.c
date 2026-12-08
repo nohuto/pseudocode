@@ -35,7 +35,7 @@ __int64 __fastcall UnpinCofuncModalityOnPathsFromSource(
   __int64 v25; // r9
   int v26; // eax
   const wchar_t *v28; // r9
-  __int64 v29; // [rsp+28h] [rbp-71h]
+  struct D3DKMDT_HVIDPN__ *v29; // [rsp+28h] [rbp-71h]
   struct D3DKMDT_HVIDPNTOPOLOGY__ *v30; // [rsp+30h] [rbp-69h]
   __int64 v31; // [rsp+38h] [rbp-61h]
   _BYTE v32[8]; // [rsp+50h] [rbp-49h] BYREF
@@ -134,9 +134,9 @@ __int64 __fastcall UnpinCofuncModalityOnPathsFromSource(
     v28 = L"Failed to acquire VidPN source mode set on source 0x%I64x of VidPN 0x%I64x (status = 0x%I64x)";
     v31 = 0LL;
     v30 = (struct D3DKMDT_HVIDPNTOPOLOGY__ *)v15;
-    v29 = (__int64)a1;
+    v29 = a1;
 LABEL_47:
-    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v28, v11, v29, (__int64)v30, v31, 0LL);
+    DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v28, v11, (__int64)v29, (__int64)v30, v31, 0LL);
   }
   else
   {
@@ -239,7 +239,7 @@ LABEL_47:
           v28 = L"Failed to remove copy protection on present path (0x%I64x, 0x%I64x) in topology 0x%I64x (status = 0x%I64x)";
           v31 = v15;
           v30 = a3;
-          v29 = a5;
+          v29 = (struct D3DKMDT_HVIDPN__ *)a5;
           goto LABEL_47;
         }
         v44 = 0LL;

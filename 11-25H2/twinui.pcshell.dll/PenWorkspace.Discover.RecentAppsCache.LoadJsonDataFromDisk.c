@@ -767,7 +767,7 @@ LABEL_109:
       v115 = 0LL;
       v67 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(64LL);
       v115 = v67;
-      std::wstring::wstring((__int64)(v67 + 16), v24);
+      std::wstring::wstring((__int64)(v67 + 16), (_RTL_CRITICAL_SECTION *)v24);
       std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>((_QWORD *)v67 + 6, &v112);
       if ( std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<PenWorkspace::Discover::AppUsageData>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<PenWorkspace::Discover::AppUsageData>>>,0>>::_Check_rehash_required_1(v12) )
       {

@@ -15,7 +15,7 @@ __int64 __fastcall lambda_cbfcde231c2a8d1b9d404329183532d4_::operator()(__int64 
   struct _LUID *v5; // rdx
   int v6; // r9d
   unsigned int v7; // eax
-  void *v8; // rbx
+  _DEVICE_OBJECT *v8; // rbx
   int v10; // [rsp+20h] [rbp-38h]
   _BYTE v11[8]; // [rsp+30h] [rbp-28h] BYREF
   __int64 v12; // [rsp+38h] [rbp-20h]
@@ -37,10 +37,10 @@ __int64 __fastcall lambda_cbfcde231c2a8d1b9d404329183532d4_::operator()(__int64 
         LODWORD(v14) = v6 & v14;
         HIDWORD(v14) &= v6;
         DxgkLogCodePointPacketForSession(0x71u, v7, *(_DWORD *)(a2 + 408), *(_DWORD *)(a2 + 404), v6 & v10, v14);
-        v8 = *(void **)(a2 + 216);
+        v8 = *(_DEVICE_OBJECT **)(a2 + 216);
         ObfReferenceObject(v8);
         DXGADAPTERSTOPRESETLOCKSHARED::Release((DXGADAPTERSTOPRESETLOCKSHARED *)v11);
-        DxgkInvalidateDeviceState((__int64)v8);
+        DxgkInvalidateDeviceState(v8);
         ObfDereferenceObject(v8);
       }
     }

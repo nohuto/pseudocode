@@ -38,14 +38,10 @@ __int64 __fastcall MiCreateFileOnlyImageFixupList(__int64 a1, __int64 a2, _QWORD
   unsigned __int64 *v21; // rdi
   __int64 *v22; // rax
   __int64 *v23; // rbp
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  bool v28; // zf
+  bool v24; // zf
   __int64 ControlAreaPartition; // [rsp+20h] [rbp-48h]
-  __int64 v30; // [rsp+78h] [rbp+10h]
-  __int64 v32; // [rsp+88h] [rbp+20h]
+  __int64 v26; // [rsp+78h] [rbp+10h]
+  __int64 v28; // [rsp+88h] [rbp+20h]
 
   v3 = 0;
   *a3 = 0LL;
@@ -81,14 +77,14 @@ __int64 __fastcall MiCreateFileOnlyImageFixupList(__int64 a1, __int64 a2, _QWORD
         return 3221225626LL;
       }
       v14 = 0;
-      v32 = *(_QWORD *)a1;
+      v28 = *(_QWORD *)a1;
       v15 = 0;
-      v30 = *(_QWORD *)(*(_QWORD *)a1 + 64LL);
+      v26 = *(_QWORD *)(*(_QWORD *)a1 + 64LL);
       while ( v15 < v6 )
       {
         if ( (unsigned int)MiPageHasRelocations((__int64 *)a2, v15, 1) )
         {
-          v16 = (unsigned __int64 *)(v30 + 8LL * v15);
+          v16 = (unsigned __int64 *)(v26 + 8LL * v15);
           v17 = *v16;
           if ( (*v16 & 0x400) != 0 )
           {
@@ -127,11 +123,11 @@ LABEL_24:
         goto LABEL_24;
       }
       CurrentThread = KeGetCurrentThread();
-      v21 = (unsigned __int64 *)(v32 + 40);
+      v21 = (unsigned __int64 *)(v28 + 40);
       --CurrentThread->SpecialApcDisable;
-      v22 = KeAbPreAcquire(v32 + 40, 0LL);
+      v22 = KeAbPreAcquire(v28 + 40, 0LL);
       v23 = v22;
-      if ( _interlockedbittestandset64((volatile signed __int32 *)(v32 + 40), 0LL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)(v28 + 40), 0LL) )
       {
         ExfAcquirePushLockExclusiveEx(v21, (char *)v22, (__int64)v21);
       }
@@ -145,11 +141,11 @@ LABEL_24:
         ExfTryToWakePushLock((volatile signed __int64 *)v21);
       }
       KeAbPostRelease((ULONG_PTR)v21);
-      v28 = CurrentThread->SpecialApcDisable++ == -1;
-      if ( v28
+      v24 = CurrentThread->SpecialApcDisable++ == -1;
+      if ( v24
         && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
-        KiCheckForKernelApcDelivery(v25, v24, v26, v27);
+        KiCheckForKernelApcDelivery();
       }
       *a3 = Pool;
     }

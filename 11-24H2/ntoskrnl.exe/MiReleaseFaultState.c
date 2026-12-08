@@ -29,7 +29,7 @@
 __int64 __fastcall MiReleaseFaultState(__int64 a1, unsigned __int8 a2, _BYTE *a3)
 {
   __int64 v3; // r14
-  __int64 v5; // rsi
+  _MMSUPPORT_FULL *v5; // rsi
   char v8; // r9
   unsigned __int64 v9; // rdx
   unsigned __int64 v10; // rdx
@@ -48,16 +48,15 @@ __int64 __fastcall MiReleaseFaultState(__int64 a1, unsigned __int8 a2, _BYTE *a3
   __int64 v24; // r9
   __int64 v25; // rcx
   struct _KPRCB *v26; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   char v28; // cl
-  unsigned __int32 v29; // eax
-  __int64 v30; // rdx
-  unsigned __int32 v31; // ett
-  signed __int32 v32[8]; // [rsp+0h] [rbp-48h] BYREF
+  signed __int32 v29; // eax
+  signed __int32 v30; // ett
+  signed __int32 v31[8]; // [rsp+0h] [rbp-48h] BYREF
   __int64 retaddr; // [rsp+48h] [rbp+0h]
 
   v3 = *(_QWORD *)(a1 + 16);
-  v5 = *(_QWORD *)a1;
+  v5 = *(_MMSUPPORT_FULL **)a1;
   if ( !v3 )
   {
     goto LABEL_11;
@@ -70,22 +69,22 @@ __int64 __fastcall MiReleaseFaultState(__int64 a1, unsigned __int8 a2, _BYTE *a3
     {
       v8 |= 5u;
     }
-    else if ( (*(_DWORD *)(v5 + 184) & 0xF) == 0 )
+    else if ( (v5->Instance.Flags.EntireFlags & 0xF) == 0 )
     {
       v8 |= 4u;
     }
-    MiAddWorkingSetEntries(v5, v9, *(unsigned __int16 *)(a1 + 10), v8);
+    MiAddWorkingSetEntries((__int64)v5, v9, *(unsigned __int16 *)(a1 + 10), v8);
     *(_WORD *)(a1 + 10) = 0;
   }
   v10 = *(_QWORD *)(a1 + 16);
   if ( v10 != 0xFFFFF6FB7DBEDF68uLL )
   {
-    if ( (*(_DWORD *)(v5 + 184) & 0xF) != 0
+    if ( (v5->Instance.Flags.EntireFlags & 0xF) != 0
       || v10 < 0xFFFFF6FB7DBED000uLL
       || v10 > 0xFFFFF6FB7DBEDFFFuLL
       || (v12 = KeGetCurrentThread()->ApcState.Process[2].ActiveProcessors[5].StaticBitmap[7]) == 0 )
     {
-      if ( (*(_DWORD *)(v5 + 184) & 0xF) != 0 && v10 >= 0xFFFFF6FB7DBED000uLL && v10 <= 0xFFFFF6FB7DBEDFFFuLL )
+      if ( (v5->Instance.Flags.EntireFlags & 0xF) != 0 && v10 >= 0xFFFFF6FB7DBED000uLL && v10 <= 0xFFFFF6FB7DBEDFFFuLL )
       {
         v28 = (2 * ((__int64)(v10 + 0x90482413000LL) >> 3)) & 0x1F;
         _InterlockedAnd(
@@ -104,7 +103,7 @@ __int64 __fastcall MiReleaseFaultState(__int64 a1, unsigned __int8 a2, _BYTE *a3
       v15 = (volatile signed __int32 *)(v12 + 4 * v13);
       if ( (v14 & 0x3FFFFFFF) != 0 )
       {
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           _InterlockedAnd(v15, 0xBFFFFFFF);
           _InterlockedDecrement(v15);
@@ -120,7 +119,7 @@ __int64 __fastcall MiReleaseFaultState(__int64 a1, unsigned __int8 a2, _BYTE *a3
         {
           KeBugCheckEx(0x10u, (ULONG_PTR)v15, 0x100uLL, 0LL, 0LL);
         }
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           *v15 = 0;
         }
@@ -133,7 +132,7 @@ __int64 __fastcall MiReleaseFaultState(__int64 a1, unsigned __int8 a2, _BYTE *a3
     goto LABEL_10;
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v17 = *(_DWORD *)(v5 + 184) & 0xF;
+  v17 = v5->Instance.Flags.EntireFlags & 0xF;
   if ( v17 )
   {
     if ( v17 == 7 )
@@ -154,7 +153,7 @@ __int64 __fastcall MiReleaseFaultState(__int64 a1, unsigned __int8 a2, _BYTE *a3
     v18 = 2LL;
   }
   v19 = (volatile signed __int64 **)&CurrentPrcb->SelfmapLockHandle[v18];
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
   {
     KiReleaseQueuedSpinLockInstrumented(v19, retaddr);
     goto LABEL_10;
@@ -168,13 +167,13 @@ LABEL_32:
     v21 = (__int64)v19[1];
     if ( (((unsigned __int8)v21 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v20 + 8), v21)) & 4) != 0 )
     {
-      _InterlockedOr(v32, 0);
+      _InterlockedOr(v31, 0);
       v22 = KeDisableInterrupts();
       KiHaltOnAddressWakeEntireList(v25, _InterlockedExchange64((volatile __int64 *)(v24 + 8 * v23 + 15867616), 0LL));
       if ( v22 )
       {
         v26 = KeGetCurrentPrcb();
-        SchedulerAssist = (unsigned __int32 *)v26->SchedulerAssist;
+        SchedulerAssist = (signed __int32 *)v26->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
@@ -182,14 +181,12 @@ LABEL_32:
           do
           {
             v30 = v29;
-            LODWORD(v30) = v29 & 0xFFDFFFFF;
-            v31 = v29;
-            v29 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v29 & 0xFFDFFFFF, v29);
+            v29 = _InterlockedCompareExchange(SchedulerAssist, v29 & 0xFFDFFFFF, v29);
           }
-          while ( v31 != v29 );
+          while ( v30 != v29 );
           if ( (v29 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v26, v30, SchedulerAssist);
+            KiRemoveSystemWorkPriorityKick((__int64)v26);
           }
         }
         _enable();
@@ -220,7 +217,7 @@ LABEL_11:
   }
   else
   {
-    MiUnlockWorkingSetShared(v5, a2);
+    MiUnlockWorkingSetShared((__int64)v5, a2);
   }
   return v3;
 }

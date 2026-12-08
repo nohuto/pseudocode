@@ -50,7 +50,7 @@ void __fastcall AcpiDiagTraceThermalNotification(_DWORD *a1, __int64 a2, __int16
     && (a3 != 128 || EtwEventEnabled(AcpiDiagHandle, &ACPI_ETW_EVENT_TEMPERATURE_NOTIFICATION))
     && (a3 != 129 || EtwEventEnabled(AcpiDiagHandle, &ACPI_ETW_EVENT_TRIP_POINT_NOTIFICATION))
     && (unsigned __int16)(a3 - 128) <= 1u
-    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a2 + 760), (__int64)&DestinationString, 1) >= 0 )
+    && (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a2 + 760), &DestinationString, 1) >= 0 )
   {
     v6 = 4LL;
     v16 = DestinationString.Length >> 1;

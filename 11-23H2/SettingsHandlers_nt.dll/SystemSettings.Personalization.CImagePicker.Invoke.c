@@ -27,7 +27,7 @@ __int64 __fastcall SystemSettings::Personalization::CImagePicker::Invoke(
   __int64 v10; // rbx
   __int64 v12; // [rsp+20h] [rbp-50h] BYREF
   HSTRING string; // [rsp+28h] [rbp-48h] BYREF
-  SystemSettings::Personalization::CImagePicker *v14; // [rsp+30h] [rbp-40h] BYREF
+  RTL_SRWLOCK v14; // [rsp+30h] [rbp-40h] BYREF
   __int64 v15; // [rsp+38h] [rbp-38h] BYREF
   HSTRING v16[4]; // [rsp+40h] [rbp-30h] BYREF
 
@@ -71,10 +71,10 @@ __int64 __fastcall SystemSettings::Personalization::CImagePicker::Invoke(
           ResourceStringById = v8(v7, &string);
           if ( ResourceStringById >= 0 )
           {
-            v14 = this;
-            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v14);
+            v14.Ptr = this;
+            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v14);
             v16[0] = (HSTRING)this;
-            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)v16);
+            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)v16);
             v16[1] = a2;
             v9 = string;
             Microsoft::WRL::Details::Make__StartOperationAndThenAgileCallback_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile____Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____lambda_79bac01a00aa9e9a883ee7a04cb4f2c5____::_2_::FTMEventDelegate__lambda_79bac01a00aa9e9a883ee7a04cb4f2c5___(

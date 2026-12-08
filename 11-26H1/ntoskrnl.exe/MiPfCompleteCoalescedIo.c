@@ -26,7 +26,7 @@ __int64 __fastcall MiPfCompleteCoalescedIo(ULONG_PTR BugCheckParameter4, void *a
   KeWaitForSingleObject((PVOID)(BugCheckParameter4 + 32), WrPageIn, 0, 0, 0LL);
   if ( _bittest16((const signed __int16 *)(BugCheckParameter4 + 282), 9u) )
   {
-    MiRetardMdl(BugCheckParameter4 + 272);
+    MiRetardMdl((struct _MDL *)(BugCheckParameter4 + 272));
     *(_DWORD *)(BugCheckParameter4 + 80) = -1073741670;
     *(_QWORD *)(BugCheckParameter4 + 88) = 0LL;
   }

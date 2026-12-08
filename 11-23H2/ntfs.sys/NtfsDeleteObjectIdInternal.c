@@ -66,7 +66,7 @@ __int64 __fastcall NtfsDeleteObjectIdInternal(_LIST_ENTRY *a1, __int64 a2, __int
     if ( !v10 )
     {
 LABEL_3:
-      ObjectIdInternal = NtfsGetObjectIdInternal(a1, a2, 0, v30);
+      ObjectIdInternal = NtfsGetObjectIdInternal(a1, a2, 0, (_IRP *)v30);
       if ( !ObjectIdInternal )
       {
         *((_QWORD *)&v20 + 1) = v30;
@@ -124,7 +124,7 @@ LABEL_3:
             }
             else
             {
-              NtfsPostSpecial((__int64)a1, a3, NtfsRepairObjectId, 0LL, 14);
+              NtfsPostSpecial((__int64)a1, a3, (__int64 (__fastcall *)(int))NtfsRepairObjectId, 0LL, 14);
             }
             NtfsCleanupTransaction((__int64)a1, 0, 0);
           }

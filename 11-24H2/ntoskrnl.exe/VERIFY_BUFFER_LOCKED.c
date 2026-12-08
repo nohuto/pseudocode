@@ -15,10 +15,10 @@
 
 void __fastcall VERIFY_BUFFER_LOCKED(ULONG_PTR a1)
 {
-  __int16 v2; // di
+  __int64 v2; // rdi
 
   v2 = *(_WORD *)(a1 + 10) & 0x804;
-  if ( !(unsigned int)MmAreMdlPagesLocked((_DWORD *)a1) && !v2 )
+  if ( !(unsigned int)MmAreMdlPagesLocked((_DWORD *)a1) && !(_WORD)v2 )
   {
     ViHalPreprocessOptions(
       byte_140E0EA34,

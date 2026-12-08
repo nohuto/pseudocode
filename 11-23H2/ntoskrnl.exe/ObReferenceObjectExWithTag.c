@@ -17,7 +17,7 @@ unsigned __int64 __fastcall ObReferenceObjectExWithTag(ULONG_PTR BugCheckParamet
   v3 = a2;
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(BugCheckParameter2 - 48);
+    ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(BugCheckParameter2 - 48), 1, a2, 1953261124);
   }
   v4 = _InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter2 - 48), v3);
   if ( v4 <= 0 )

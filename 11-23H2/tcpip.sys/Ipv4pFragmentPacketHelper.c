@@ -380,7 +380,7 @@ LABEL_92:
   }
   if ( !(unsigned int)IPsecIsOutPktGoingToBeFragmented(v4, v11, v15) )
   {
-    v21 = IpSecOutboundPktTunnelProcessingCommon(0, v15, v4, 0);
+    v21 = IpSecOutboundPktTunnelProcessingCommon(0, v15, (NET_BUFFER_LIST *)v4, 0);
   }
 LABEL_16:
   if ( v4 )
@@ -747,7 +747,7 @@ LABEL_110:
       v151 = 8LL;
       v129 = 0x2000000LL;
       v153 = 8LL;
-      CurrentProcess = PsGetCurrentProcess();
+      CurrentProcess = PsGetCurrentProcess(&v127);
       ProcessImageFileName = (_BYTE *)PsGetProcessImageFileName(CurrentProcess);
       tlgCreate1Sz_char((__int64)v154, ProcessImageFileName);
       LOBYTE(v113) = 2;
@@ -773,7 +773,7 @@ LABEL_110:
       v136 = 230;
       v137 = 1;
       LODWORD(v117) = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
-      if ( (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))qword_1C021B7C0 == TlgAggregateInternalRegisteredProviderEtwCallback )
+      if ( (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_1C021B7C0 == TlgAggregateInternalRegisteredProviderEtwCallback )
       {
         AggregateFieldTypes = ExtractAggregateFieldTypes((__int64)&TraceLoggingMetadata, (__int64)&UserData);
         if ( AggregateFieldTypes )

@@ -18,13 +18,13 @@
 __int64 __fastcall IopFreeBandwidthContract(struct _FILE_OBJECT *Object, _QWORD *a2)
 {
   __int64 result; // rax
-  int v4; // esi
+  ULONG v4; // esi
   PDEVICE_OBJECT RelatedDeviceObject; // r15
   IRP *IrpMustSucceed; // rax
   IRP *v7; // rbx
   _KEVENT *p_Event; // rcx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
-  _KEVENT *v10; // rcx
+  KEVENT *v10; // rcx
   LARGE_INTEGER Interval; // [rsp+30h] [rbp-50h] BYREF
   _KEVENT Event; // [rsp+38h] [rbp-48h] BYREF
   __int128 v13; // [rsp+50h] [rbp-30h] BYREF
@@ -75,7 +75,7 @@ __int64 __fastcall IopFreeBandwidthContract(struct _FILE_OBJECT *Object, _QWORD 
       v7->MdlAddress = 0LL;
       v7->AssociatedIrp.MasterIrp = (struct _IRP *)&v14;
       ObfReferenceObject(Object);
-      IopQueueThreadIrp((__int64)v7);
+      IopQueueThreadIrp(v7);
       if ( IofCallDriver(RelatedDeviceObject, v7) == STATUS_PENDING )
       {
         v10 = &Object->Event;

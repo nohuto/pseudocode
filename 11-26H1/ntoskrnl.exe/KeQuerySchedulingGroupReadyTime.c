@@ -17,7 +17,7 @@ __int64 __fastcall KeQuerySchedulingGroupReadyTime(__int64 a1)
   __int64 i; // rbp
   __int64 v6; // rsi
   __int64 v7; // r15
-  unsigned int v9; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+58h] [rbp+10h] BYREF
 
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -34,7 +34,7 @@ __int64 __fastcall KeQuerySchedulingGroupReadyTime(__int64 a1)
   {
     v6 = KiProcessorBlock[i];
     v7 = 464LL * (unsigned int)i;
-    v9 = 0;
+    v9.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 48), 0LL) )
     {
       do

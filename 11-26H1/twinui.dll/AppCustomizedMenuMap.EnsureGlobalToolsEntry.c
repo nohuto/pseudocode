@@ -22,7 +22,7 @@
 // Hidden C++ exception states: #wind=4
 __int64 __fastcall AppCustomizedMenuMap::EnsureGlobalToolsEntry(RTL_SRWLOCK *this, unsigned __int64 a2)
 {
-  __int64 *v4; // r15
+  RTL_SRWLOCK *v4; // r15
   bool v5; // bl
   const WCHAR *v6; // rax
   int v7; // eax
@@ -40,7 +40,7 @@ __int64 __fastcall AppCustomizedMenuMap::EnsureGlobalToolsEntry(RTL_SRWLOCK *thi
   RTL_SRWLOCK *v20; // [rsp+B8h] [rbp+48h] BYREF
 
   v18 = a2;
-  v4 = (__int64 *)&this[1];
+  v4 = this + 1;
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_InputDialDeadlockFix>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_InputDialDeadlockFix>::GetImpl'::`2'::impl) )
   {
     wil::AcquireSRWLockExclusive(&v20, this);
@@ -54,7 +54,7 @@ __int64 __fastcall AppCustomizedMenuMap::EnsureGlobalToolsEntry(RTL_SRWLOCK *thi
       v4,
       (__int64)&v19,
       &v18);
-    if ( v19 == (RTL_SRWLOCK *)*v4 )
+    if ( v19 == v4->Ptr )
     {
       InputDial::InputDialTraceProvider::Info(
         "shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
@@ -104,7 +104,7 @@ LABEL_19:
     v4,
     (__int64)&v19,
     &v18);
-  v5 = v19 == (RTL_SRWLOCK *)*v4;
+  v5 = v19 == v4->Ptr;
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v20);
   if ( !v5 )
   {
@@ -124,10 +124,10 @@ LABEL_19:
   if ( v7 >= 0 )
   {
     SRWExclusiveLock::SRWExclusiveLock((SRWExclusiveLock *)&v19, this);
-    if ( *std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
-            v4,
-            (__int64)&v20,
-            &v18) == *v4 )
+    if ( (PVOID)*std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
+                   v4,
+                   (__int64)&v20,
+                   &v18) == v4->Ptr )
     {
       v9 = AppCustomizedMenuMap::_CreateAndSetGlobalToolSection((__int64)this, a2, (__int64)&v14);
       v8 = v9;

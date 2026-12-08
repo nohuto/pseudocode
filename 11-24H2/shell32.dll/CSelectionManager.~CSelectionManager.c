@@ -16,7 +16,7 @@ void __fastcall CSelectionManager::~CSelectionManager(CSelectionManager *this)
   v2 = (struct _DSA *)*((_QWORD *)this + 3);
   if ( v2 )
   {
-    DSA_DestroyCallback(v2, CSelectionManager::s_ClearCheckedItemEntry, 0LL);
+    DSA_DestroyCallback(v2, (PFNDAENUMCALLBACK)CSelectionManager::s_ClearCheckedItemEntry, 0LL);
     *((_QWORD *)this + 3) = 0LL;
   }
   v3 = (struct _DSA *)*((_QWORD *)this + 2);
@@ -25,6 +25,6 @@ void __fastcall CSelectionManager::~CSelectionManager(CSelectionManager *this)
     DSA_DestroyCallback(v3, (PFNDAENUMCALLBACK)CListViewHost::s_ClearViewItemEntry, 0LL);
     *((_QWORD *)this + 2) = 0LL;
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
-  SafeRelease<IViewSettings>((__int64 *)this + 6);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 6);
 }

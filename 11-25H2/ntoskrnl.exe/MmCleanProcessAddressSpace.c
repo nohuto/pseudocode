@@ -44,7 +44,7 @@ void __fastcall MmCleanProcessAddressSpace(ULONG_PTR a1)
   unsigned __int64 v8; // rbx
   ULONG_PTR v9; // r12
   unsigned __int64 NextVad; // rax
-  BOOL v11; // ebx
+  _BOOL8 v11; // rbx
   _QWORD *v12; // rcx
   ULONG_PTR v13; // rbx
   __int64 v14; // rdx

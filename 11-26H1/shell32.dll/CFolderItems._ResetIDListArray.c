@@ -20,5 +20,5 @@ void __fastcall CFolderItems::_ResetIDListArray(CFolderItems *this)
   }
   *((_DWORD *)this + 25) = 0;
   *((_DWORD *)this + 28) = 0;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
 }

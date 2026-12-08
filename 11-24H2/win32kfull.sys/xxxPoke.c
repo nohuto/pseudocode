@@ -76,7 +76,13 @@ __int64 __fastcall xxxPoke(unsigned int *a1, __int64 *a2, struct tagDDECONV *a3)
         }
       }
       *a1 |= 0x80000000;
-      v14 = AnticipatePost(*((struct tagDDECONV **)a3 + 4), xxxPokeAck, (__int64)v17, 0LL, v9, v13);
+      v14 = AnticipatePost(
+              *((struct tagDDECONV **)a3 + 4),
+              (unsigned int (*)(unsigned int *, __int64 *, struct tagDDECONV *))xxxPokeAck,
+              (__int64)v17,
+              0LL,
+              v9,
+              v13);
       v15 = 2;
       *a2 = (__int64)v14;
       if ( !v14 )

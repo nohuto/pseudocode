@@ -68,7 +68,7 @@ __int64 __fastcall CVisual::CalcInversedWorldInputBoundsFromVisibleWorldOutputBo
   struct D2D_RECT_F v48; // [rsp+A0h] [rbp-60h] BYREF
   int v49; // [rsp+B0h] [rbp-50h]
   int v50; // [rsp+B4h] [rbp-4Ch]
-  __m128i v51; // [rsp+B8h] [rbp-48h] BYREF
+  struct D2D_RECT_F v51; // [rsp+B8h] [rbp-48h] BYREF
   struct D2D_RECT_F v52; // [rsp+C8h] [rbp-38h] BYREF
   int v53; // [rsp+D8h] [rbp-28h]
   int v54; // [rsp+DCh] [rbp-24h]
@@ -105,7 +105,7 @@ __int64 __fastcall CVisual::CalcInversedWorldInputBoundsFromVisibleWorldOutputBo
   }
   v16 = *v15;
   v17 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v16 + 64LL);
-  if ( (char *)v17 != (char *)CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
+  if ( v17 != CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
   {
     if ( v17 == CMatrixTransform3D::IsOfType )
     {
@@ -186,8 +186,8 @@ LABEL_16:
       }
       v36 = *v33;
       v37 = *(_QWORD *)this;
-      v51 = v36;
-      (*(void (__fastcall **)(CLayerVisual *, __m128i *, __m128i *))(v37 + 320))(this, &v51, &v51);
+      v51 = (struct D2D_RECT_F)v36;
+      (*(void (__fastcall **)(CLayerVisual *, struct D2D_RECT_F *, struct D2D_RECT_F *))(v37 + 320))(this, &v51, &v51);
       if ( !*((_BYTE *)this + 705) )
       {
         v38 = *((_DWORD *)this + 48);
@@ -196,7 +196,7 @@ LABEL_16:
         v56 = 0LL;
         v58 = 0LL;
         v53 = v38;
-        v48 = (struct D2D_RECT_F)v51;
+        v48 = v51;
         v54 = v39;
         v55 = 0LL;
         v57 = 0LL;
@@ -209,7 +209,7 @@ LABEL_16:
         *a6 = v40;
         return v8;
       }
-      v25 = (struct D2D_RECT_F)v51;
+      v25 = v51;
       *(struct D2D_RECT_F *)a5 = v35;
       goto LABEL_24;
     }

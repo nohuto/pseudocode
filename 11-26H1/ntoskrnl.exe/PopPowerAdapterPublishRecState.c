@@ -32,12 +32,12 @@ __int64 __fastcall PopPowerAdapterPublishRecState(__int64 a1, LARGE_INTEGER *a2)
   const CHAR *v19; // rdx
   const CHAR *v20; // r9
   const CHAR *v21; // rdx
-  __int64 QuadPart; // rcx
+  LARGE_INTEGER v22; // rcx
   ULONG ExplicitScope; // [rsp+20h] [rbp-E0h]
   LARGE_INTEGER LocalTime; // [rsp+40h] [rbp-C0h] BYREF
   LARGE_INTEGER SystemTime; // [rsp+48h] [rbp-B8h] BYREF
   LARGE_INTEGER v27; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v28; // [rsp+58h] [rbp-A8h] BYREF
+  __int64 QuadPart; // [rsp+58h] [rbp-A8h] BYREF
   __int128 Buffer; // [rsp+60h] [rbp-A0h] BYREF
   LARGE_INTEGER v30; // [rsp+70h] [rbp-90h]
   struct _EVENT_DATA_DESCRIPTOR v31; // [rsp+80h] [rbp-80h] BYREF
@@ -128,13 +128,13 @@ __int64 __fastcall PopPowerAdapterPublishRecState(__int64 a1, LARGE_INTEGER *a2)
         v27 = a2[4];
         v38 = &v27;
         p_LocalTime = &LocalTime;
-        v42 = &v28;
+        v42 = &QuadPart;
         ExplicitScope = 10;
         SystemTime = v15;
         v37 = v17;
         v39 = v17;
         v41 = 4LL;
-        v28 = 0x1000000LL;
+        QuadPart = 0x1000000LL;
         v43 = v17;
 LABEL_33:
         LocalTime.LowPart = updated;
@@ -167,15 +167,15 @@ LABEL_33:
         v21 = v20;
       }
       tlgCreate1Sz_char((__int64)v34, v21);
-      QuadPart = a2[3].QuadPart;
-      v35[0] = &v28;
+      v22 = a2[3];
+      v35[0] = &QuadPart;
       v16 = byte_140050055;
       SystemTime = a2[4];
       p_SystemTime = &SystemTime;
       v38 = &LocalTime;
       p_LocalTime = &v27;
       ExplicitScope = 9;
-      v28 = QuadPart;
+      QuadPart = v22.QuadPart;
       v35[1] = 8LL;
       v37 = 8LL;
       v39 = 4LL;

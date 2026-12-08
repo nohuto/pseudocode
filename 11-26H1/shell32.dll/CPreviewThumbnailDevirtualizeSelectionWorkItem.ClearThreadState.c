@@ -9,6 +9,6 @@
 __int64 __fastcall CPreviewThumbnailDevirtualizeSelectionWorkItem::ClearThreadState(
         CPreviewThumbnailDevirtualizeSelectionWorkItem *this)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 7);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 7);
   return 0LL;
 }

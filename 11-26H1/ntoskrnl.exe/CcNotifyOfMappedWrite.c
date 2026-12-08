@@ -92,7 +92,7 @@ LABEL_14:
     || !CcCanIWriteStreamEx(
           v7,
           (__int64)PrivateVolumeCacheMap,
-          *(_QWORD *)(v5 + 96) & 0xFFFFFFFFFFFFFFF0uLL,
+          (PFILE_OBJECT)(*(_QWORD *)(v5 + 96) & 0xFFFFFFFFFFFFFFF0uLL),
           0x1000000u,
           0,
           8,

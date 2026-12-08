@@ -77,7 +77,7 @@ __int64 __fastcall RIMAddInjectionDeviceOfType(
   int v50; // [rsp+60h] [rbp-158h]
   PVOID Object; // [rsp+68h] [rbp-150h] BYREF
   int v52; // [rsp+70h] [rbp-148h]
-  char *v53; // [rsp+78h] [rbp-140h]
+  unsigned __int64 *v53; // [rsp+78h] [rbp-140h]
   __int128 v54; // [rsp+80h] [rbp-138h]
   UNICODE_STRING DestinationString; // [rsp+90h] [rbp-128h] BYREF
   unsigned int *v56; // [rsp+A0h] [rbp-118h]
@@ -85,18 +85,18 @@ __int64 __fastcall RIMAddInjectionDeviceOfType(
   UNICODE_STRING *v58; // [rsp+B0h] [rbp-108h]
   _QWORD *v59; // [rsp+B8h] [rbp-100h]
   __int64 v60; // [rsp+C0h] [rbp-F8h]
-  _QWORD *v61; // [rsp+C8h] [rbp-F0h]
+  WPP_TRACE_CONTROL_BLOCK *v61; // [rsp+C8h] [rbp-F0h]
   UNICODE_STRING SourceString; // [rsp+D0h] [rbp-E8h] BYREF
   __int64 v63[18]; // [rsp+E0h] [rbp-D8h] BYREF
 
   v57 = a4;
   v50 = a3;
   v56 = a2;
-  v53 = (char *)a1;
+  v53 = a1;
   v59 = a6;
   LODWORD(v49) = a3;
   v60 = a4;
-  v61 = a6;
+  v61 = (WPP_TRACE_CONTROL_BLOCK *)a6;
   Object = 0LL;
   memset(v63, 0, 0x88uLL);
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -148,12 +148,12 @@ __int64 __fastcall RIMAddInjectionDeviceOfType(
     v48 = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1145);
   }
-  v15 = RawInputManagerObjectResolveHandle(v53, 3u, 0, &Object);
+  v15 = RawInputManagerObjectResolveHandle((char *)v53, 3u, 0, &Object);
   if ( v15 >= 0 )
   {
     v16 = Object;
     v17 = (unsigned __int64 *)((char *)Object + 104);
-    v53 = (char *)Object + 104;
+    v53 = (unsigned __int64 *)((char *)Object + 104);
     RIMLockExclusive((PULONG_PTR)Object + 13);
     if ( *((_BYTE *)v16 + 81) )
     {
@@ -306,7 +306,7 @@ __int64 __fastcall RIMAddInjectionDeviceOfType(
         }
       }
 LABEL_86:
-      RIMUnlockExclusive((unsigned __int64 *)v53);
+      RIMUnlockExclusive(v53);
       ObfDereferenceObject(v16);
       goto LABEL_88;
     }

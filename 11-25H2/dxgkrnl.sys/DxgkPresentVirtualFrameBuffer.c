@@ -31,114 +31,110 @@ __int64 __fastcall DxgkPresentVirtualFrameBuffer(
         const struct _D3DKMT_DISPLAYMODE *a4)
 {
   struct _KTHREAD **Current; // rax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  unsigned int v10; // edi
-  struct _KTHREAD **v11; // rbx
+  unsigned int v8; // edi
+  struct _KTHREAD **v9; // rbx
   __int64 CurrentProcess; // rax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // rax
-  struct DXGDEVICE **v17; // rsi
+  __int64 v11; // rax
+  struct DXGDEVICE **v13; // rsi
   struct DXGGLOBAL *Global; // rax
-  __int64 v19; // rbx
-  int v20; // ecx
-  __int64 v21; // rbx
-  __int64 v22; // r15
-  __int64 v23; // r9
-  int v24; // eax
-  unsigned int v25; // r14d
-  struct DXGCONTEXT *v26; // [rsp+50h] [rbp-B0h] BYREF
-  struct DXGHWQUEUE *v27; // [rsp+58h] [rbp-A8h] BYREF
-  _BYTE v28[16]; // [rsp+60h] [rbp-A0h] BYREF
-  _BYTE v29[16]; // [rsp+70h] [rbp-90h] BYREF
-  _BYTE v30[16]; // [rsp+80h] [rbp-80h] BYREF
-  _BYTE v31[16]; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v32[8]; // [rsp+A0h] [rbp-60h] BYREF
-  _BYTE v33[64]; // [rsp+A8h] [rbp-58h] BYREF
-  _BYTE v34[88]; // [rsp+E8h] [rbp-18h] BYREF
+  __int64 v15; // rbx
+  int v16; // ecx
+  __int64 v17; // rbx
+  __int64 v18; // r15
+  __int64 v19; // r9
+  int v20; // eax
+  unsigned int v21; // r14d
+  struct DXGCONTEXT *v22; // [rsp+50h] [rbp-B0h] BYREF
+  struct DXGHWQUEUE *v23; // [rsp+58h] [rbp-A8h] BYREF
+  _BYTE v24[16]; // [rsp+60h] [rbp-A0h] BYREF
+  _BYTE v25[16]; // [rsp+70h] [rbp-90h] BYREF
+  _BYTE v26[16]; // [rsp+80h] [rbp-80h] BYREF
+  _BYTE v27[16]; // [rsp+90h] [rbp-70h] BYREF
+  _BYTE v28[8]; // [rsp+A0h] [rbp-60h] BYREF
+  _BYTE v29[64]; // [rsp+A8h] [rbp-58h] BYREF
+  _BYTE v30[88]; // [rsp+E8h] [rbp-18h] BYREF
 
   Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
-  v10 = 0;
-  v11 = Current;
+  v8 = 0;
+  v9 = Current;
   if ( !Current )
   {
-    CurrentProcess = PsGetCurrentProcess(v9, v8);
+    CurrentProcess = PsGetCurrentProcess();
     WdLogSingleEntry2(2LL, -1073741811LL, CurrentProcess);
     WdLogGlobalForLineNumber = 4051;
-    v15 = PsGetCurrentProcess(v14, v13);
+    v11 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"0x%I64x Unexpected process 0x%I64x",
       -1073741811LL,
-      v15,
+      v11,
       0LL,
       0LL,
       0LL);
     return 3221225485LL;
   }
-  v26 = 0LL;
-  v27 = 0LL;
-  DXGCONTEXTBYHANDLE::DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v31, a1, Current, &v26, 0, 1);
-  v17 = (struct DXGDEVICE **)v26;
-  if ( v26 )
+  v22 = 0LL;
+  v23 = 0LL;
+  DXGCONTEXTBYHANDLE::DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v27, a1, Current, &v22, 0, 1);
+  v13 = (struct DXGDEVICE **)v22;
+  if ( v22 )
   {
-    DXGHWQUEUEBYHANDLE::DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v29, a2, v11, &v27, 0, 1);
+    DXGHWQUEUEBYHANDLE::DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v25, a2, v9, &v23, 0, 1);
     Global = DXGGLOBAL::GetGlobal();
-    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v28, (struct DXGGLOBAL *)((char *)Global + 1600), 0);
-    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v28);
-    v19 = *((_QWORD *)DXGGLOBAL::GetGlobal() + 185);
-    v20 = *((_DWORD *)DXGGLOBAL::GetGlobal() + 368);
-    if ( v19 || v20 != 1 )
+    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v24, (struct DXGGLOBAL *)((char *)Global + 1600), 0);
+    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v24);
+    v15 = *((_QWORD *)DXGGLOBAL::GetGlobal() + 185);
+    v16 = *((_DWORD *)DXGGLOBAL::GetGlobal() + 368);
+    if ( v15 || v16 != 1 )
     {
       if ( *((_DWORD *)DXGGLOBAL::GetGlobal() + 397) != 4 )
       {
-        v21 = (__int64)v17[2];
-        v22 = *(_QWORD *)(v21 + 1896);
-        if ( v22 == *(_QWORD *)(*(_QWORD *)(v21 + 16) + 16LL) )
+        v17 = (__int64)v13[2];
+        v18 = *(_QWORD *)(v17 + 1896);
+        if ( v18 == *(_QWORD *)(*(_QWORD *)(v17 + 16) + 16LL) )
         {
-          DXGDEVICEACCESSLOCKEXCLUSIVE::DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v30, v17[2]);
-          COREDEVICEACCESS::COREDEVICEACCESS((__int64)v32, v21, 1, v23, 0);
-          v24 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v32, 0LL);
-          v25 = v24;
-          if ( v24 < 0 )
+          DXGDEVICEACCESSLOCKEXCLUSIVE::DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v26, v13[2]);
+          COREDEVICEACCESS::COREDEVICEACCESS((__int64)v28, v17, 1, v19, 0);
+          v20 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v28, 0LL);
+          v21 = v20;
+          if ( v20 < 0 )
           {
-            WdLogSingleEntry2(4LL, v24, v21);
+            WdLogSingleEntry2(4LL, v20, v17);
             WdLogGlobalForLineNumber = 4101;
-            COREACCESS::~COREACCESS((COREACCESS *)v34);
-            COREACCESS::~COREACCESS((COREACCESS *)v33);
-            DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v30);
-            DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v28);
-            DXGHWQUEUEBYHANDLE::~DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v29);
-            v10 = v25;
+            COREACCESS::~COREACCESS((COREACCESS *)v30);
+            COREACCESS::~COREACCESS((COREACCESS *)v29);
+            DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v26);
+            DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v24);
+            DXGHWQUEUEBYHANDLE::~DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v25);
+            v8 = v21;
             goto LABEL_15;
           }
-          if ( !*(_BYTE *)(v21 + 1952) )
+          if ( !*(_BYTE *)(v17 + 1952) )
           {
             VIDSCH_EXPORT::VidSchControlVSyncDevice(
-              *(_QWORD *)(*(_QWORD *)(v22 + 3176) + 736LL),
-              *(_QWORD *)(v21 + 800),
+              *(_QWORD *)(*(_QWORD *)(v18 + 3176) + 736LL),
+              *(_QWORD *)(v17 + 800),
               3LL,
               1,
               0xFFFFFFFD);
-            *(_BYTE *)(v21 + 1952) = 1;
+            *(_BYTE *)(v17 + 1952) = 1;
           }
-          COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v32);
-          DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v30);
+          COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v28);
+          DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v26);
         }
       }
-      v10 = PresentCddShadowBuffer((struct DXGCONTEXT *)v17, v27, a3);
-      DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v28);
-      DXGHWQUEUEBYHANDLE::~DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v29);
+      v8 = PresentCddShadowBuffer((struct DXGCONTEXT *)v13, v23, a3);
+      DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v24);
+      DXGHWQUEUEBYHANDLE::~DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v25);
       goto LABEL_15;
     }
-    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v28);
-    DXGHWQUEUEBYHANDLE::~DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v29);
-    v10 = -1073741823;
+    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v24);
+    DXGHWQUEUEBYHANDLE::~DXGHWQUEUEBYHANDLE((DXGHWQUEUEBYHANDLE *)v25);
+    v8 = -1073741823;
   }
 LABEL_15:
-  DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v31);
-  return v10;
+  DXGCONTEXTBYHANDLE::~DXGCONTEXTBYHANDLE((DXGCONTEXTBYHANDLE *)v27);
+  return v8;
 }

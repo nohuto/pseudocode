@@ -40,8 +40,8 @@ __int64 __fastcall MiObtainSectionForDriver(
   __int64 Flink; // rcx
   __int64 BaseLoaderPortion; // rax
   __int64 v23; // r8
-  int v24; // [rsp+20h] [rbp-58h]
-  int v25; // [rsp+24h] [rbp-54h]
+  signed __int32 v24; // [rsp+20h] [rbp-58h]
+  signed __int32 v25; // [rsp+24h] [rbp-54h]
   PVOID Object[10]; // [rsp+28h] [rbp-50h] BYREF
   PCUNICODE_STRING String1; // [rsp+80h] [rbp+8h]
   signed __int32 v30; // [rsp+98h] [rbp+20h] BYREF

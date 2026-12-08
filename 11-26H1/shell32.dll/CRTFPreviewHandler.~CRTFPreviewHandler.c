@@ -21,6 +21,6 @@ void __fastcall CRTFPreviewHandler::~CRTFPreviewHandler(CRTFPreviewHandler *this
   {
     FreeLibrary(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 11);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 11);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
 }

@@ -49,11 +49,11 @@ __int64 __fastcall IsSASRequired(struct _WLSM_GLOBAL_CONTEXT *a1)
   }
   else if ( *(_DWORD *)(*((_QWORD *)a1 + 2) + 320LL) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x39u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x39u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids);
     }
     Data = 0;
   }

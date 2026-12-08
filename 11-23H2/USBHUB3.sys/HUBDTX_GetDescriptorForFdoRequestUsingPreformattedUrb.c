@@ -14,7 +14,7 @@ __int64 __fastcall HUBDTX_GetDescriptorForFdoRequestUsingPreformattedUrb(__int64
   __int64 result; // rax
   __int64 v3; // rax
 
-  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(), __int64 *))(WdfFunctions_01015 + 2080))(
+  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(__int64, __int64, __int64, __int64 *), __int64 *))(WdfFunctions_01015 + 2080))(
     WdfDriverGlobals,
     a1[62],
     HUBDTX_GetDeviceDescriptorComplete,

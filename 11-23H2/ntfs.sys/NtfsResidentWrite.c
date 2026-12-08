@@ -72,11 +72,11 @@ __int64 __fastcall NtfsResidentWrite(
   FileOffset.QuadPart = a6 + 1;
   if ( (*(_BYTE *)(a6 + 1) & 1) != 0 )
   {
-    v13 = NtfsMapUserBufferNoRaise(a2, 32);
+    v13 = NtfsMapUserBufferNoRaise((_IRP *)a2, 32);
   }
   else
   {
-    v13 = NtfsMapUserBuffer(a2, 16);
+    v13 = NtfsMapUserBuffer((_IRP *)a2, 16);
   }
   v15 = v13;
   if ( v13 )
@@ -207,7 +207,7 @@ LABEL_17:
   *(_QWORD *)(a2 + 56) = a5;
   if ( v25 )
   {
-    NtfsReservedUnmapBuffer((__int64)&a1[6].Flink[345].Blink, (__int64)v36);
+    NtfsReservedUnmapBuffer((__int64)&a1[6].Flink[345].Blink, (_MDL *)v36);
   }
   if ( PoolWithTag )
   {

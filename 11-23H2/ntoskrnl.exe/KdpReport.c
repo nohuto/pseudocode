@@ -51,7 +51,7 @@ char __fastcall KdpReport(__int64 a1, __int64 a2, char *a3, __int64 a4, int a5, 
   CurrentPrcb = KeGetCurrentPrcb();
   v13 = v11;
   KdpCopyContext((char *)CurrentPrcb->Context, CurrentPrcb->ContextFlagsInit & *(_DWORD *)(a4 + 48), (_BYTE *)a4);
-  KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v14);
+  KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v14);
   v15 = KdpReportExceptionStateChange(a3, (char *)CurrentPrcb->Context, v9);
   v16 = *(_DWORD *)(a4 + 48);
   v17 = v15;
@@ -67,7 +67,7 @@ char __fastcall KdpReport(__int64 a1, __int64 a2, char *a3, __int64 a4, int a5, 
       *(_QWORD *)(v19 + 1240) = v18;
     }
   }
-  KiRestoreProcessorControlState((__int64)&CurrentPrcb->ProcessorState);
+  KiRestoreProcessorControlState(&CurrentPrcb->ProcessorState);
   KdExitDebugger(v13);
   result = v17;
   KdpControlCPressed = 0;

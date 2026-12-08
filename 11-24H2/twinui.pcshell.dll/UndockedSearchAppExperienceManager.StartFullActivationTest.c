@@ -109,7 +109,7 @@ void __fastcall UndockedSearchAppExperienceManager::StartFullActivationTest(__in
   RTL_SRWLOCK *v75; // [rsp+A0h] [rbp-9h] BYREF
   volatile signed __int32 *v76; // [rsp+A8h] [rbp-1h] BYREF
   __int128 v77; // [rsp+B0h] [rbp+7h] BYREF
-  _OWORD v78[4]; // [rsp+C0h] [rbp+17h] BYREF
+  GUID v78[4]; // [rsp+C0h] [rbp+17h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
 
   v4 = a4;
@@ -127,7 +127,7 @@ void __fastcall UndockedSearchAppExperienceManager::StartFullActivationTest(__in
                    (__int64 *)&v68)
               + 276) = a2;
     tip2::test_data_control<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>::~test_data_control<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>(&v68);
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 824));
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(a1 + 824));
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_53852258>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_53852258>::GetImpl'::`2'::impl) )
   {
@@ -367,7 +367,7 @@ LABEL_42:
   {
     pftDueTime = (_FILETIME)-50000000LL;
     ThreadpoolTimer = CreateThreadpoolTimer(
-                        lambda_bc4803cd5c9339c4e5d90d56dde13999_::_lambda_invoker_cdecl_,
+                        (PTP_TIMER_CALLBACK)lambda_bc4803cd5c9339c4e5d90d56dde13999_::_lambda_invoker_cdecl_,
                         (PVOID)a1,
                         0LL);
     wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(

@@ -278,7 +278,7 @@ InternalGetFileAttributesW	0x1C65C	.text	InternalGetFileAttributesW.c	2ee86fb64a
 CreateFile2	0x1C7A4	.text	CreateFile2.c	cf471c1e402bd003
 _guard_check_icall_nop	0x1C7E0	.text	_guard_check_icall_nop.c	b18472cd70672b4c
 CreateFileDowngrade_Win7	0x1C7F0	.text	CreateFileDowngrade_Win7.c	00f4e5dd13f39895
-CreateFileInternal	0x1C7FC	.text	CreateFileInternal.c	c6372b5079f6e959
+CreateFileInternal	0x1C7FC	.text	CreateFileInternal.c	fbccd1e119ebcd78
 CreateFileW	0x1D1A0	.text	CreateFileW.c	0cba8d9dec666187
 CloseHandle	0x1D200	.text	CloseHandle.c	d144c4ccde0cb8a3
 SwitchedCloseHandleNoRaiseUMException_WinBLUE	0x1D2E0	.text	SwitchedCloseHandleNoRaiseUMException_WinBLUE.c	8c05552cd0d81779

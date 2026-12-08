@@ -77,7 +77,7 @@ LABEL_8:
           v21[5] &= v22;
           if ( v23 )
           {
-            KiRemoveSystemWorkPriorityKick(v20);
+            KiRemoveSystemWorkPriorityKick((__int64)v20);
           }
         }
       }
@@ -103,6 +103,6 @@ LABEL_8:
     KiThawSingleThread((__int64)CurrentPrcb, (__int64)(j - 95), 0, a2);
   }
   ExReleaseSpinLockExclusiveFromDpcLevel(v8);
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
   return v10;
 }

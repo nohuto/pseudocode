@@ -25,10 +25,9 @@ __int64 __fastcall GrepGetUFI(
   void **v9; // rbp
   unsigned int *v13; // rax
   __int64 v14; // rcx
-  __int64 v15; // rdx
-  __int64 *v16; // r12
-  __int64 v17; // rdi
-  __int64 v18; // rax
+  __int64 *v15; // r12
+  __int64 v16; // rdi
+  __int64 v17; // rax
 
   v7 = a6;
   v8 = 0;
@@ -47,55 +46,54 @@ __int64 __fastcall GrepGetUFI(
   if ( a6 )
   {
     v14 = *((_QWORD *)a6 + 15);
-    v15 = *(_QWORD *)(v14 + 84);
-    *(_QWORD *)a2 = v15;
-    v16 = (__int64 *)*((_QWORD *)v13 + 15);
-    if ( v16 )
+    *(_QWORD *)a2 = *(_QWORD *)(v14 + 84);
+    v15 = (__int64 *)*((_QWORD *)v13 + 15);
+    if ( v15 )
     {
-      v17 = *v16;
-      if ( *v16 )
+      v16 = *v15;
+      if ( *v15 )
       {
-        if ( *(_QWORD *)(v17 + 136) == *(_QWORD *)(*(_QWORD *)(W32GetSessionState(v14, v15) + 96) + 20384LL) )
+        if ( *(_QWORD *)(v16 + 136) == *(_QWORD *)(*(_QWORD *)(W32GetSessionState(v14) + 96) + 20384LL) )
         {
           *v7 |= 1u;
           if ( v9 )
           {
-            *v9 = (void *)*(unsigned int *)(*v16 + 148);
+            *v9 = (void *)*(unsigned int *)(*v15 + 148);
           }
         }
-        if ( (*(_DWORD *)(v17 + 52) & 0x10) != 0 )
+        if ( (*(_DWORD *)(v16 + 52) & 0x10) != 0 )
         {
           *v7 |= 4u;
         }
-        if ( *(_QWORD *)(v17 + 40) )
+        if ( *(_QWORD *)(v16 + 40) )
         {
           *v7 |= 2u;
           if ( a3 )
           {
-            memmove(a3, *(const void **)(v17 + 40), *(unsigned int *)(v17 + 48));
+            memmove(a3, *(const void **)(v16 + 40), *(unsigned int *)(v16 + 48));
           }
           if ( a4 )
           {
-            *a4 = *(_DWORD *)(v17 + 48);
+            *a4 = *(_DWORD *)(v16 + 48);
           }
           if ( a5 )
           {
-            *a5 = *(_DWORD *)(v17 + 144);
-            *a5 -= ComputeFileviewCheckSum(*(_DWORD **)(v17 + 40), *(unsigned int *)(v17 + 48));
+            *a5 = *(_DWORD *)(v16 + 144);
+            *a5 -= ComputeFileviewCheckSum(*(_DWORD **)(v16 + 40), *(unsigned int *)(v16 + 48));
           }
         }
         else
         {
           if ( a3 )
           {
-            v18 = 72LL;
+            v17 = 72LL;
             do
             {
               LOBYTE(a3->dvReserved) = 0;
               a3 = (struct tagDESIGNVECTOR *)((char *)a3 + 1);
-              --v18;
+              --v17;
             }
-            while ( v18 );
+            while ( v17 );
           }
           if ( a4 )
           {

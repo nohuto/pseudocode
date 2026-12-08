@@ -10,14 +10,14 @@
 __int64 __fastcall CSnapshot::AddOcclusionInformation(
         CSnapshot *this,
         struct COcclusionContext *a2,
-        struct D2D_SIZE_F *a3)
+        const struct D2D_SIZE_F *a3)
 {
   float v5[6]; // [rsp+20h] [rbp-18h] BYREF
 
   if ( *((_BYTE *)this + 88) )
   {
     *(_OWORD *)v5 = 0LL;
-    CSnapshot::GetBounds((__int64)this, (float *)a3, (__int64)v5);
+    CSnapshot::GetBounds((__int64)this, (struct D2D_SIZE_F *)a3, (__int64)v5);
     COcclusionContext::CollectRectangleForOcclusion((__int64)a2, v5, 0, 0LL);
   }
   return 0LL;

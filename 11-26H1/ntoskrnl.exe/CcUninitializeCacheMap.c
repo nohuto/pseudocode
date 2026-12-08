@@ -38,13 +38,13 @@ BOOLEAN __stdcall CcUninitializeCacheMap(
   __int64 v7; // rdi
   _BYTE *PrivateVolumeCacheMap; // rsi
   unsigned __int8 CurrentIrql; // bl
-  _QWORD *v10; // rdx
+  struct _KLOCK_ENTRY *v10; // rdx
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
   _WORD *PrivateCacheMap; // r14
   __int64 SharedCacheMap; // rbx
   __int64 v14; // rdx
   unsigned __int8 v15; // r15
-  _QWORD *v16; // rdx
+  struct _KLOCK_ENTRY *v16; // rdx
   __int64 v17; // rdx
   _QWORD *v18; // rax
   char v19; // r15
@@ -90,7 +90,7 @@ BOOLEAN __stdcall CcUninitializeCacheMap(
   v33.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v10 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v33);
+    v10 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v33);
     if ( !v10 )
     {
       goto LABEL_7;
@@ -138,7 +138,7 @@ LABEL_35:
     BugCheckParameter4 = 0LL;
     goto LABEL_15;
   }
-  v16 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v7 + 768), (__int64)&LockHandle);
+  v16 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(v7 + 768), (__int64)&LockHandle);
   if ( v16 )
   {
     KxWaitForLockOwnerShip((__int64)&LockHandle, v16);

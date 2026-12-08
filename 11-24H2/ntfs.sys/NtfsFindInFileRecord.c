@@ -45,7 +45,7 @@ char __fastcall NtfsFindInFileRecord(
   unsigned __int16 v29; // r11
   __int64 v30; // r10
   unsigned int v31; // eax
-  int v32; // edi
+  __int64 *v32; // rdi
   _DWORD *v33; // rax
   UNICODE_STRING ConstantNameA; // [rsp+40h] [rbp-48h] BYREF
   unsigned int Blink_high; // [rsp+90h] [rbp+8h]
@@ -65,7 +65,7 @@ char __fastcall NtfsFindInFileRecord(
     }
     if ( !*(_DWORD *)(a3 + 4) )
     {
-      v32 = (int)a10;
+      v32 = (__int64 *)a10;
       v33 = a10;
       if ( a2 )
       {
@@ -79,10 +79,9 @@ char __fastcall NtfsFindInFileRecord(
       }
       if ( a2 )
       {
-        v32 = a2 + 8;
+        v32 = (__int64 *)(a2 + 8);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, v32, 0, 218816LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC0000102, v32, 0LL, 218816LL);
     }
     if ( a5 == *(_DWORD *)a3 )
     {
@@ -103,8 +102,7 @@ LABEL_5:
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x35767u);
         }
-        NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, a2 + 8, 0, 218983LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)(a2 + 8), 0LL, 218983LL);
       }
       v14 = v37;
     }
@@ -118,8 +116,7 @@ LABEL_5:
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x3577Au);
         }
-        NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, (_DWORD)a10, 0, 219002LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(a1, 0xC0000102, (__int64 *)a10, 0LL, 219002LL);
       }
       v14 = v37;
     }
@@ -169,7 +166,7 @@ LABEL_5:
     }
     Buffer = ConstantNameA.Buffer;
     Length = ConstantNameA.Length;
-LABEL_25:
+LABEL_24:
     v14 = v37;
   }
   else if ( Length == ConstantNameB->Length )
@@ -178,7 +175,7 @@ LABEL_25:
     {
       return 1;
     }
-    goto LABEL_25;
+    goto LABEL_24;
   }
   if ( ConstantNameB->Length < Length )
   {

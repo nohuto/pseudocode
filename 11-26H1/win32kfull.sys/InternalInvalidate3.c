@@ -79,20 +79,28 @@ void __fastcall InternalInvalidate3(struct tagWND *a1, __int64 a2, int a3)
   __int64 UserSessionState; // rax
   int v65; // ebp
   __int64 v66; // rbx
-  void *v67; // rax
-  __int64 v68; // rbx
+  __int64 v67; // rdx
+  __int64 v68; // rcx
   void *v69; // rax
-  int v70; // ebp
-  __int64 v71; // rbx
-  void *v72; // rax
-  __int64 v73; // rbx
-  void *v74; // rax
-  __int64 v75; // r8
+  __int64 v70; // rbx
+  __int64 v71; // rdx
+  __int64 v72; // rcx
+  void *v73; // rax
+  int v74; // ebp
+  __int64 v75; // rbx
   __int64 v76; // rdx
-  struct tagTHREADINFO *v77; // rbx
-  int v78; // [rsp+20h] [rbp-48h]
-  int v80; // [rsp+80h] [rbp+18h]
-  BOOL v81; // [rsp+88h] [rbp+20h]
+  __int64 v77; // rcx
+  void *v78; // rax
+  __int64 v79; // rbx
+  __int64 v80; // rdx
+  __int64 v81; // rcx
+  void *v82; // rax
+  __int64 v83; // r8
+  __int64 v84; // rdx
+  struct tagTHREADINFO *v85; // rbx
+  int v86; // [rsp+20h] [rbp-48h]
+  int v88; // [rsp+80h] [rbp+18h]
+  BOOL v89; // [rsp+88h] [rbp+20h]
 
   v4 = a2;
   v6 = a3 & 1;
@@ -116,11 +124,11 @@ LABEL_6:
     v10 = *((_QWORD *)a1 + 5);
     v11 = (_BYTE *)(v10 + 17);
     v12 = *(_QWORD *)(v10 + 136) || (*v11 & 0x10) != 0;
-    v81 = v12;
+    v89 = v12;
     if ( (a3 & 0x407) != 0 )
     {
       v13 = -16;
-      v80 = -16;
+      v88 = -16;
       if ( (a3 & 2) == 0 )
       {
         goto LABEL_16;
@@ -129,7 +137,7 @@ LABEL_6:
       v15 = *(_DWORD *)(v10 + 28);
       v16 = *(_DWORD *)(v10 + 232);
       *v11 |= 0x10u;
-      v78 = v14;
+      v86 = v14;
       if ( !(unsigned int)IsWindowDesktopComposed((__int64)a1) )
       {
 LABEL_15:
@@ -197,7 +205,7 @@ LABEL_29:
 LABEL_100:
                 if ( (v50 & 0x4E27A9) != 0 )
                 {
-                  v80 = -20;
+                  v88 = -20;
                   v53 = v49[6];
                 }
                 else
@@ -206,14 +214,14 @@ LABEL_100:
                   {
                     goto LABEL_98;
                   }
-                  v80 = -268435456;
+                  v88 = -268435456;
                   v53 = v49[58];
                 }
 LABEL_97:
                 DirtyVisRgnTrackers(a1, v51);
-                v73 = *(_QWORD *)a1;
-                v74 = (void *)ReferenceDwmApiPort();
-                DwmAsyncChildStyleChange(v74, v73, v80, v53);
+                v79 = *(_QWORD *)a1;
+                v82 = (void *)ReferenceDwmApiPort(v81, v80);
+                DwmAsyncChildStyleChange(v82, v79, v88, v53);
 LABEL_98:
                 if ( (v54 & 0x1C40000) != 0 || (v50 & 0x200A0381) != 0 )
                 {
@@ -247,12 +255,12 @@ LABEL_50:
                   }
                 }
 LABEL_38:
-                if ( !v81 )
+                if ( !v89 )
                 {
                   v57 = *((_QWORD *)a1 + 5);
                   if ( *(_QWORD *)(v57 + 136) || (*(_BYTE *)(v57 + 17) & 0x10) != 0 )
                   {
-                    if ( (a3 & 0x20000) == 0 || (v77 = (struct tagTHREADINFO *)*((_QWORD *)a1 + 2), v77 == PtiCurrent()) )
+                    if ( (a3 & 0x20000) == 0 || (v85 = (struct tagTHREADINFO *)*((_QWORD *)a1 + 2), v85 == PtiCurrent()) )
                     {
                       IncPaintCount((__int64)a1);
                     }
@@ -294,13 +302,13 @@ LABEL_38:
           }
           if ( (v44 & 0xB9CF0000) != 0 )
           {
-            v70 = -16;
+            v74 = -16;
             goto LABEL_90;
           }
 LABEL_93:
           if ( (v40 & 0x4E27A9) != 0 )
           {
-            v70 = -20;
+            v74 = -20;
             v43 = v39[6];
           }
           else
@@ -309,14 +317,14 @@ LABEL_93:
             {
               goto LABEL_91;
             }
-            v70 = -268435456;
+            v74 = -268435456;
             v43 = v39[58];
           }
 LABEL_90:
           DirtyVisRgnTrackers(a1, v41);
-          v71 = *(_QWORD *)a1;
-          v72 = (void *)ReferenceDwmApiPort();
-          DwmAsyncChildStyleChange(v72, v71, v70, v43);
+          v75 = *(_QWORD *)a1;
+          v78 = (void *)ReferenceDwmApiPort(v77, v76);
+          DwmAsyncChildStyleChange(v78, v75, v74, v43);
 LABEL_91:
           if ( (v44 & 0x1C40000) != 0 || (v40 & 0x200A0381) != 0 )
           {
@@ -352,9 +360,9 @@ LABEL_85:
             }
 LABEL_82:
             DirtyVisRgnTrackers(a1, v27);
-            v68 = *(_QWORD *)a1;
-            v69 = (void *)ReferenceDwmApiPort();
-            DwmAsyncChildStyleChange(v69, v68, v13, v32);
+            v70 = *(_QWORD *)a1;
+            v73 = (void *)ReferenceDwmApiPort(v72, v71);
+            DwmAsyncChildStyleChange(v73, v70, v13, v32);
 LABEL_83:
             if ( (v33 & 0x1C40000) != 0 || (v30 & 0x200A0381) != 0 )
             {
@@ -377,7 +385,7 @@ LABEL_83:
       v18 = v17[7];
       v19 = (unsigned int)v17[58];
       v20 = v19 ^ v16;
-      v21 = v78 ^ v17[6];
+      v21 = v86 ^ v17[6];
       v22 = v15 ^ v18;
       if ( v15 == v18 )
       {
@@ -415,8 +423,8 @@ LABEL_78:
 LABEL_75:
       DirtyVisRgnTrackers(a1, v19);
       v66 = *(_QWORD *)a1;
-      v67 = (void *)ReferenceDwmApiPort();
-      DwmAsyncChildStyleChange(v67, v66, v65, v18);
+      v69 = (void *)ReferenceDwmApiPort(v68, v67);
+      DwmAsyncChildStyleChange(v69, v66, v65, v18);
 LABEL_76:
       if ( (v22 & 0x1C40000) != 0 || (v21 & 0x200A0381) != 0 )
       {
@@ -484,14 +492,14 @@ LABEL_67:
     if ( *(_QWORD *)(*((_QWORD *)a1 + 5) + 136LL) == 1LL )
     {
       *(_QWORD *)(*((_QWORD *)a1 + 5) + 136LL) = CreateEmptyRgnPublic();
-      v75 = *((_QWORD *)a1 + 5);
-      v76 = *(_QWORD *)(v75 + 136);
-      if ( !v76 )
+      v83 = *((_QWORD *)a1 + 5);
+      v84 = *(_QWORD *)(v83 + 136);
+      if ( !v84 )
       {
         goto LABEL_50;
       }
-      LOBYTE(v75) = ~*(_BYTE *)(v75 + 17);
-      if ( !(unsigned int)CalcWindowRgn((__int64)a1, v76, ((unsigned int)v75 >> 3) & 1) )
+      LOBYTE(v83) = ~*(_BYTE *)(v83 + 17);
+      if ( !(unsigned int)CalcWindowRgn((__int64)a1, v84, ((unsigned int)v83 >> 3) & 1) )
       {
         goto LABEL_50;
       }

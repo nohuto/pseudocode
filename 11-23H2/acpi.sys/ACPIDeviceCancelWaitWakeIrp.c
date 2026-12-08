@@ -164,6 +164,6 @@ void __fastcall ACPIDeviceCancelWaitWakeIrp(ULONG_PTR a1, __int64 a2)
   ACPIWakeEnableDisableAsync(
     v6,
     0,
-    (__int64 (__fastcall *)(__int64 *, _QWORD, _QWORD, __int64))&ACPIDeviceCancelWaitWakeIrpCallBack,
+    (__int64 (__fastcall *)(__int64 *, _QWORD, _QWORD, __int64))ACPIDeviceCancelWaitWakeIrpCallBack,
     i);
 }

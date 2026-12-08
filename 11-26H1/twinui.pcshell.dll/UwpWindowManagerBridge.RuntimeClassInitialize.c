@@ -73,7 +73,7 @@ __int64 __fastcall UwpWindowManagerBridge::RuntimeClassInitialize(
   v38 = this;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 37,
-    (__int64)a2);
+    (struct IUnknown *)a2);
   try
   {
     *(_OWORD *)v37 = 0LL;
@@ -118,7 +118,7 @@ __int64 __fastcall UwpWindowManagerBridge::RuntimeClassInitialize(
              (__int64)this,
              (__int64)v34,
              (__int64)&v36);
-      std::thread::_Start__lambda_2a8f8fa06f2e0b1768a49123f6915af2___((__int64)&v35, v5);
+      std::thread::_Start__lambda_2a8f8fa06f2e0b1768a49123f6915af2___(&v35, v5);
       if ( !v35._Id )
       {
         std::_Throw_Cpp_error(1LL);
@@ -130,7 +130,7 @@ __int64 __fastcall UwpWindowManagerBridge::RuntimeClassInitialize(
       }
       v35 = 0LL;
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
-      __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((__int64)v39);
+      __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((tagRECT *)v39);
       if ( *(_QWORD *)v34 )
       {
         (*(void (__fastcall **)(_QWORD))(**(_QWORD **)v34 + 16LL))(*(_QWORD *)v34);

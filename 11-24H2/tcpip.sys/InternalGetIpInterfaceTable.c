@@ -10,7 +10,7 @@
  *     ValidateAddressFamily
  */
 
-__int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _QWORD *a3)
+__int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _KLOCK_QUEUE_HANDLE *a3)
 {
   __int64 v5; // rbx
   unsigned int v6; // r14d
@@ -28,9 +28,9 @@ __int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _QWORD *a
   _DWORD *v18; // rdx
   unsigned int v19; // ecx
   bool v20; // zf
-  _DWORD *v22; // r12
+  _KSPIN_LOCK_QUEUE *v22; // r12
   unsigned int *v23; // r14
-  int v24; // r13d
+  unsigned int v24; // r13d
   __int64 v25; // rdi
   unsigned int i; // esi
   __int64 v27; // r11
@@ -40,7 +40,7 @@ __int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _QWORD *a
   __int64 v31; // [rsp+58h] [rbp-59h]
   __int64 v32; // [rsp+68h] [rbp-49h]
   __int64 v33; // [rsp+78h] [rbp-39h] BYREF
-  _DWORD *v34; // [rsp+80h] [rbp-31h] BYREF
+  _KSPIN_LOCK_QUEUE *v34; // [rsp+80h] [rbp-31h] BYREF
   __int64 v35; // [rsp+88h] [rbp-29h]
   __int128 v36; // [rsp+90h] [rbp-21h]
   __int128 v37; // [rsp+A0h] [rbp-11h]
@@ -150,7 +150,7 @@ LABEL_17:
       {
         FillIpInterfaceRow(
           *v42,
-          (__int64)&v22[42 * v24++ + 2],
+          (__int64)(&v22->Lock + 21 * v24++),
           (_QWORD *)(*(_QWORD *)((char *)v39 + v25) + 8LL * i),
           *(_QWORD *)((char *)&v39[-1] + v25) + 240LL * i,
           v27,
@@ -168,7 +168,7 @@ LABEL_17:
     --v35;
   }
   while ( v35 );
-  *v22 = v24;
-  *a3 = v22;
+  LODWORD(v22->Next) = v24;
+  a3->LockQueue.Next = v22;
   return 0LL;
 }

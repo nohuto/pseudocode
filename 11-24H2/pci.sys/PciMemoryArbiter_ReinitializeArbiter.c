@@ -38,7 +38,7 @@ __int64 __fastcall PciMemoryArbiter_ReinitializeArbiter(
   *v10 = 2;
   PciArbiterTrace(a1, 4uLL, "PciMemoryArbiter_ReinitializeArbiter", "Programming arbiter with new resources:");
   PciArbiterTraceDumpCmResources(a1, "PciMemoryArbiter_ReinitializeArbiter", a2, a3);
-  started = PciBridgeProcessStartResources(v12, (__int128 *)a3, a2, v15);
+  started = PciBridgeProcessStartResources(v12, a3, a2, v15);
   v14 = started;
   if ( started >= 0 )
   {

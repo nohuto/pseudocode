@@ -172,7 +172,7 @@ __int64 __fastcall RaidAdapterDeviceControlIrp(__int64 a1, __int64 a2)
       v31 = v33[1];
       v70 = v33[1];
       v68 = *v33;
-      v32 = (const EVENT_DESCRIPTOR *)&EventPassThrough;
+      v32 = &EventPassThrough;
     }
     else
     {
@@ -187,7 +187,7 @@ LABEL_40:
       v31 = v30[1];
       v70 = v30[1];
       v68 = *v30;
-      v32 = (const EVENT_DESCRIPTOR *)&EventIOCTL;
+      v32 = &EventIOCTL;
     }
     McTemplateK0pddd_EtwWriteTransfer(v31, v32, &v82, a2, v68, v70, v72);
     goto LABEL_40;

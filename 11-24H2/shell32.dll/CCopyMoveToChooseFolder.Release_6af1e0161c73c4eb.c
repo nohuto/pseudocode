@@ -20,7 +20,7 @@ __int64 __fastcall CCopyMoveToChooseFolder::Release(CCopyMoveToChooseFolder *thi
   if ( !v2 && this )
   {
     *(_QWORD *)this = &CObjectWithSite::`vftable';
-    SafeRelease<IViewSettings>((__int64 *)this + 1);
+    SafeRelease<IViewSettings>((IUnknown *)this + 1);
     operator delete(this, (const struct std::nothrow_t *)0x20);
   }
   return v2;

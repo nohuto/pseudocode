@@ -88,7 +88,7 @@ __int64 __fastcall PublicShellFeedbackBroker::GetAumidFromAppListEntry(
             v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                    (LPVOID *)&v19,
                    (__int64)StringRawBuffer,
-                   0xFFFFFFFFFFFFFFFFuLL);
+                   (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
             v5 = v8;
             if ( v8 >= 0 )
             {

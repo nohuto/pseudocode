@@ -15,8 +15,8 @@ void __fastcall FxInterrupt::_InterruptDpcThunk(
 {
   FxSystemWorkItem *v4; // rcx
   void (__fastcall **v6)(unsigned __int64, unsigned __int64); // rdi
-  void (__fastcall *v7)(void (__fastcall **)(unsigned __int64, unsigned __int64), __int64, __int64, __int64, char); // rax
-  __int64 v8; // rdx
+  void (__fastcall *DpcNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
+  _FX_DRIVER_GLOBALS *v8; // rdx
   _QWORD *v9; // rsi
   __int64 v10; // rcx
   char *v11; // r14
@@ -34,15 +34,16 @@ void __fastcall FxInterrupt::_InterruptDpcThunk(
   else
   {
     v6 = (void (__fastcall **)(unsigned __int64, unsigned __int64))(DeferredContext + 336);
-    v7 = *(void (__fastcall **)(void (__fastcall **)(unsigned __int64, unsigned __int64), __int64, __int64, __int64, char))(unk_1400C8068 + 8LL);
-    if ( v7 )
+    DpcNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->DpcNotifyRoutine;
+    if ( DpcNotifyRoutine )
     {
-      v7(v6, 8LL, 2164260864LL, 3938LL, 2);
+      DpcNotifyRoutine(v6, 8u, 2164260864u, 3938u, 2u);
     }
-    v8 = *(_QWORD *)(DeferredContext + 16);
-    if ( *(_BYTE *)(v8 + 348) )
+    v8 = *(_FX_DRIVER_GLOBALS **)(DeferredContext + 16);
+    if ( v8->FxTrackDriverForMiniDumpLog )
     {
-      *(_QWORD *)((unsigned int)(unk_1400C8040 * HIDWORD(KeGetPcr()[1].LockArray)) + unk_1400C8030) = v8;
+      *(_FX_DRIVER_GLOBALS *volatile *)((char *)&FxLibraryGlobals.DriverTracker.m_DriverUsage->FxDriverGlobals
+                                      + FxLibraryGlobals.DriverTracker.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) = v8;
     }
     v9 = (_QWORD *)(DeferredContext + 248);
     v10 = *(_QWORD *)(DeferredContext + 248);

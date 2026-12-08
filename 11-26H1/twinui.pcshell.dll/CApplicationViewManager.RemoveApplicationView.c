@@ -33,7 +33,7 @@ __int64 __fastcall CApplicationViewManager::RemoveApplicationView(
   v15 = a3;
   v14 = a2;
   v4 = (__int128 *)_lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-                     v12,
+                     (HSTRING_HEADER *)v12,
                      (__int64)&v15,
                      (__int64)&v14,
                      (__int64)&a1[-17]);

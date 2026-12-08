@@ -25,7 +25,7 @@ _QWORD *__fastcall ___call_and_wait_for_completion_UIStorageFile_Storage_Windows
   __int64 (__fastcall ***v14)(_QWORD, GUID *, __int64 *); // [rsp+60h] [rbp+18h] BYREF
 
   v14 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
   v9 =  Windows::Storage::IStorageFile::`vcall'{96,{flat}}(a2, *a4, *a5, *a6, (__int64)&v14);
   if ( v9 < 0 )
   {
@@ -40,6 +40,6 @@ _QWORD *__fastcall ___call_and_wait_for_completion_UIStorageFile_Storage_Windows
     a1,
     v14,
     v10);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
   return a1;
 }

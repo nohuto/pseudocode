@@ -55,7 +55,7 @@ void __fastcall PnpCancelDeviceActionRequest(__int64 a1, __int64 a2, __int64 a3,
   if ( (v10 & 2) != 0
     || (v12 = *(_QWORD *)(a1 + 88), v12 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 88), v11, v10)) )
   {
-    ExfReleasePushLock((_QWORD *)(a1 + 88));
+    ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 88));
   }
   KeAbPostRelease(a1 + 88);
   KeLeaveCriticalRegion();

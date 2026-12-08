@@ -28,13 +28,13 @@ char __fastcall NtfsPostWriteProcessing(
   __int64 *v13; // rsi
   char v14; // al
   __int64 v15; // rcx
-  __int64 QuadPart; // rax
+  LARGE_INTEGER FileSize; // rax
   LARGE_INTEGER v17; // rsi
   LARGE_INTEGER v18; // rcx
   int v19; // ecx
   _FILE_OBJECT *v20; // rdx
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
-  signed __int64 v22; // rdx
+  signed __int64 QuadPart; // rdx
   int v23; // r8d
   __int64 v24; // rcx
   int v25; // edx
@@ -70,16 +70,16 @@ char __fastcall NtfsPostWriteProcessing(
             if ( (*(_DWORD *)(a4 + 192) & 0x2000) == 0 )
             {
 LABEL_15:
-              NtfsUpdateScbFromFileObject(*(_QWORD *)(v11 + 48), a4, 0);
+              NtfsUpdateScbFromFileObject(*(PFILE_OBJECT *)(v11 + 48), a4, 0);
               v32 = *(_CC_FILE_SIZES *)(a4 + 24);
               if ( (*a2 & 2) == 0 )
               {
-                QuadPart = v32.FileSize.QuadPart;
+                FileSize = v32.FileSize;
                 if ( a6 > *(_QWORD *)(a4 + 32) )
                 {
-                  QuadPart = a6;
+                  FileSize.QuadPart = a6;
                 }
-                v32.FileSize.QuadPart = QuadPart;
+                v32.FileSize = FileSize;
               }
               v17 = a5;
               v32.ValidDataLength = a5;
@@ -127,11 +127,11 @@ LABEL_26:
                   *(LARGE_INTEGER *)(a4 + 448) = v17;
                   goto LABEL_26;
                 }
-                v22 = *(_QWORD *)(a4 + 32);
+                QuadPart = *(_QWORD *)(a4 + 32);
                 if ( (*(_DWORD *)(a4 + 192) & 0x200) != 0 )
                 {
                   v18 = *(LARGE_INTEGER *)(a4 + 32);
-                  v22 = v18.QuadPart;
+                  QuadPart = v18.QuadPart;
                 }
                 v23 = *(_DWORD *)(a4 + 192);
                 if ( (v23 & 0x20000) == 0 )
@@ -149,16 +149,16 @@ LABEL_27:
                   return FsRtlReleaseHeaderMutex(a4 + 112, a4 + 152);
                 }
                 v28 = *(_QWORD *)(a4 + 448);
-                if ( v28 >= v22 )
+                if ( v28 >= QuadPart )
                 {
-                  v18.QuadPart = v22;
-                  if ( *(_QWORD *)(a4 + 40) <= v22 )
+                  v18.QuadPart = QuadPart;
+                  if ( *(_QWORD *)(a4 + 40) <= QuadPart )
                   {
                     goto LABEL_36;
                   }
-                  if ( *(_QWORD *)(*(_QWORD *)(a4 + 280) + 16LL) && v22 != 0x7FFFFFFFFFFFFFFFLL )
+                  if ( *(_QWORD *)(*(_QWORD *)(a4 + 280) + 16LL) && QuadPart != 0x7FFFFFFFFFFFFFFFLL )
                   {
-                    if ( (__int64)((v22 + 4095) & 0xFFFFFFFFFFFFF000uLL) < v28 )
+                    if ( (__int64)((QuadPart + 4095) & 0xFFFFFFFFFFFFF000uLL) < v28 )
                     {
                       v18 = *(LARGE_INTEGER *)(a4 + 32);
                       *(_QWORD *)(a4 + 448) = (v18.QuadPart + 4095) & 0xFFFFFFFFFFFFF000uLL;

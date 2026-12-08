@@ -21,14 +21,14 @@ NTSTATUS __fastcall HalpDispatchPnp(_QWORD *SiloContext, PIRP Irp)
   _DWORD *v2; // r8
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rdx
   int MinorFunction; // ecx
-  int Status; // ebx
+  NTSTATUS Status; // ebx
   int v8; // ecx
   int v9; // ecx
   int v10; // ecx
   int v11; // ecx
   int v12; // ecx
   IO_STATUS_BLOCK *p_IoStatus; // rax
-  int DeviceRelations; // eax
+  NTSTATUS DeviceRelations; // eax
   NTSTATUS Interface; // eax
   int v17; // ecx
   __int64 v18; // rcx
@@ -63,7 +63,7 @@ LABEL_13:
           p_IoStatus = &Irp->IoStatus;
           if ( v2[8] != 132 )
           {
-            Status = -1073741823;
+            Status = STATUS_UNSUCCESSFUL;
           }
           goto LABEL_11;
         }
@@ -160,11 +160,11 @@ LABEL_16:
     }
     else
     {
-      Status = -1073741637;
+      Status = STATUS_NOT_SUPPORTED;
     }
 LABEL_14:
     p_IoStatus = &Irp->IoStatus;
-    if ( Status != -1073741637 )
+    if ( Status != STATUS_NOT_SUPPORTED )
     {
       goto LABEL_11;
     }
@@ -174,7 +174,7 @@ LABEL_15:
   }
   if ( *v2 != 193 )
   {
-    Status = -1073741808;
+    Status = STATUS_INVALID_DEVICE_REQUEST;
     goto LABEL_10;
   }
   switch ( CurrentStackLocation->MinorFunction )

@@ -18,7 +18,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
         __int64 a2,
         _QWORD *a3)
 {
-  __int64 v5; // rbx
+  PVOID v5; // rbx
   volatile signed __int32 *Ptr; // rax
   volatile signed __int32 *v7; // rsi
   __int64 v8; // rdx
@@ -39,7 +39,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
     v14 = a1->Ptr;
     _InterlockedIncrement(Ptr);
     v7 = Ptr;
-    v5 = (__int64)v14;
+    v5 = v14;
   }
   ReleaseSRWLockExclusive_0(a1 + 1);
   if ( v7 )
@@ -57,7 +57,7 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
                   &v13,
                   i);
         winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::SnapLayoutEventArgs>>::remove(
-          (__int64)a1,
+          a1,
           *token);
       }
     }

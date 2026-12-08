@@ -49,12 +49,12 @@ __int64 __fastcall CDrawingContext::PushLocalSpaceClipAndAlphaInternal(
   _EVENT_DATA_DESCRIPTOR *v7; // r13
   CRoundedRectangleShape *v9; // r12
   BOOLEAN v10; // al
-  bool (__fastcall *v11)(CRoundedRectangleShape *__hidden, unsigned int *); // rdx
-  bool (__fastcall *v12)(CRectanglesShape *__hidden, unsigned int *); // r8
-  bool (__fastcall *v13)(CRegionShape *__hidden, unsigned int *); // r9
+  char (__fastcall *v11)(CRoundedRectangleShape *, unsigned int *); // rdx
+  char (__fastcall *v12)(CRectanglesShape *, unsigned int *); // r8
+  bool (__fastcall *v13)(CRegionShape *, unsigned int *); // r9
   int **v14; // rcx
   int *v15; // rax
-  bool (__fastcall *v16)(CRectanglesShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v16)(CRectanglesShape *, unsigned int *); // rax
   __int64 v17; // rax
   __int64 v18; // rax
   const struct CShape *v19; // rbx
@@ -73,7 +73,7 @@ __int64 __fastcall CDrawingContext::PushLocalSpaceClipAndAlphaInternal(
   __int64 v32; // rax
   int **v33; // r12
   int *v34; // rax
-  bool (__fastcall *v35)(CRectanglesShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v35)(CRectanglesShape *, unsigned int *); // rax
   signed __int32 v36; // eax
   __int64 v37; // rbx
   __int64 v38; // rax
@@ -131,7 +131,7 @@ __int64 __fastcall CDrawingContext::PushLocalSpaceClipAndAlphaInternal(
   unsigned int v91; // eax
   int **v92; // rcx
   int *v93; // rax
-  bool (__fastcall *v94)(CRoundedRectangleShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v94)(CRoundedRectangleShape *, unsigned int *); // rax
   __int64 v95; // rax
   char v96; // cl
   int *v97; // r8
@@ -225,7 +225,7 @@ __int64 __fastcall CDrawingContext::PushLocalSpaceClipAndAlphaInternal(
   bool v185; // [rsp+48h] [rbp-B8h] BYREF
   bool v186; // [rsp+49h] [rbp-B7h] BYREF
   CRoundedRectangleShape *v187; // [rsp+50h] [rbp-B0h] BYREF
-  _EVENT_DATA_DESCRIPTOR *v188; // [rsp+58h] [rbp-A8h]
+  __int64 v188; // [rsp+58h] [rbp-A8h]
   _BYTE *v189; // [rsp+60h] [rbp-A0h]
   struct tagRECT v190; // [rsp+68h] [rbp-98h] BYREF
   struct D2D_RECT_F v191; // [rsp+78h] [rbp-88h] BYREF
@@ -236,12 +236,12 @@ __int64 __fastcall CDrawingContext::PushLocalSpaceClipAndAlphaInternal(
   v5 = 0;
   v7 = (_EVENT_DATA_DESCRIPTOR *)a2;
   v189 = (_BYTE *)a4;
-  v188 = (_EVENT_DATA_DESCRIPTOR *)a2;
+  v188 = a2;
   v9 = 0LL;
   v187 = 0LL;
   if ( *(_QWORD *)(a3 + 8) )
   {
-    v10 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start);
+    v10 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start);
     v11 = CRoundedRectangleShape::IsRectangles;
     v12 = CRectanglesShape::IsRectangles;
     v13 = CRegionShape::IsRectangles;
@@ -254,7 +254,7 @@ __int64 __fastcall CDrawingContext::PushLocalSpaceClipAndAlphaInternal(
     {
       v93 = *v92;
       LODWORD(v184) = 0;
-      v94 = (bool (__fastcall *)(CRoundedRectangleShape *__hidden, unsigned int *))*((_QWORD *)v93 + 8);
+      v94 = (char (__fastcall *)(CRoundedRectangleShape *, unsigned int *))*((_QWORD *)v93 + 8);
       if ( v94 == CRoundedRectangleShape::IsRectangles )
       {
         if ( CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(v92[2] + 4)) )
@@ -269,7 +269,7 @@ LABEL_127:
       {
         v95 = ((char *)v92[3] - (char *)v92[2]) >> 4;
       }
-      else if ( v94 == CRegionShape::IsRectangles )
+      else if ( (char *)v94 == (char *)CRegionShape::IsRectangles )
       {
         LODWORD(v95) = FastRegion::CRegion::GetRectangleCount(v92 + 2);
       }
@@ -311,7 +311,7 @@ LABEL_6:
       }
       v15 = *v14;
       LODWORD(v184) = 0;
-      v16 = (bool (__fastcall *)(CRectanglesShape *__hidden, unsigned int *))*((_QWORD *)v15 + 8);
+      v16 = (char (__fastcall *)(CRectanglesShape *, unsigned int *))*((_QWORD *)v15 + 8);
       if ( v16 == CRoundedRectangleShape::IsRectangles )
       {
         if ( CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(v14[2] + 4)) )
@@ -325,7 +325,7 @@ LABEL_6:
         {
           v133 = ((char *)v14[3] - (char *)v14[2]) >> 4;
         }
-        else if ( v16 == CRegionShape::IsRectangles )
+        else if ( (char *)v16 == (char *)CRegionShape::IsRectangles )
         {
           LODWORD(v133) = FastRegion::CRegion::GetRectangleCount(v14 + 2);
         }
@@ -350,7 +350,7 @@ LABEL_6:
       {
         goto LABEL_7;
       }
-      v11 = (bool (__fastcall *)(CRoundedRectangleShape *__hidden, unsigned int *))*(unsigned __int8 *)(a3 + 173);
+      v11 = (char (__fastcall *)(CRoundedRectangleShape *, unsigned int *))*(unsigned __int8 *)(a3 + 173);
       if ( (char)(4 * (_BYTE)v11) >> 6 != 1 )
       {
         if ( (char)(4 * (_BYTE)v11) >> 6 < 0 )
@@ -408,7 +408,7 @@ LABEL_7:
           v19 = *(const struct CShape **)(a3 + 8);
           v83 = *(_QWORD *)a3;
           v84 = 0LL;
-          if ( (*(unsigned __int8 (__fastcall **)(__int64, bool (__fastcall *)(CRoundedRectangleShape *__hidden, unsigned int *), bool (__fastcall *)(CRectanglesShape *__hidden, unsigned int *), bool (__fastcall *)(CRegionShape *__hidden, unsigned int *)))(*(_QWORD *)v82 + 184LL))(
+          if ( (*(unsigned __int8 (__fastcall **)(__int64, char (__fastcall *)(CRoundedRectangleShape *, unsigned int *), char (__fastcall *)(CRectanglesShape *, unsigned int *), bool (__fastcall *)(CRegionShape *, unsigned int *)))(*(_QWORD *)v82 + 184LL))(
                  v82,
                  v11,
                  v12,
@@ -563,7 +563,7 @@ LABEL_23:
                       {
                         v34 = *v33;
                         LODWORD(v184) = 0;
-                        v35 = (bool (__fastcall *)(CRectanglesShape *__hidden, unsigned int *))*((_QWORD *)v34 + 8);
+                        v35 = (char (__fastcall *)(CRectanglesShape *, unsigned int *))*((_QWORD *)v34 + 8);
                         if ( v35 == CRoundedRectangleShape::IsRectangles )
                         {
                           if ( CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(v33[2] + 4)) )
@@ -595,7 +595,7 @@ LABEL_30:
                           {
                             v38 = ((char *)v33[3] - (char *)v33[2]) >> 4;
                           }
-                          else if ( v35 == CRegionShape::IsRectangles )
+                          else if ( (char *)v35 == (char *)CRegionShape::IsRectangles )
                           {
                             LODWORD(v38) = FastRegion::CRegion::GetRectangleCount(v33 + 2);
                           }
@@ -936,7 +936,7 @@ LABEL_312:
                       return v5;
                     }
                   }
-                  v7 = v188;
+                  v7 = (_EVENT_DATA_DESCRIPTOR *)v188;
                   goto LABEL_58;
                 }
                 v136 = CDrawingContext::GetD2DAntialiasMode(this);
@@ -1132,7 +1132,7 @@ LABEL_163:
         bottom = (float)v130;
         goto LABEL_159;
       }
-      if ( (char *)v60 == (char *)CRegionShape::GetTightBounds )
+      if ( v60 == CRegionShape::GetTightBounds )
       {
         v190 = 0LL;
         if ( !FastRegion::CRegion::GetBoundingRect((LONG **)v58 + 2, &v190) )
@@ -1148,7 +1148,7 @@ LABEL_163:
       v131 = (CMILMatrix *)(a3 + 108);
       v132 = (char *)v60 == (char *)CRoundedRectangleShape::GetTightBounds
            ? CRoundedRectangleShape::GetTightBounds(v58, &v191, v131)
-           : ((__int64 (__fastcall *)(CPolygonShape *, struct D2D_RECT_F *, CMILMatrix *, bool (__fastcall *)(CRegionShape *__hidden, unsigned int *)))v60)(
+           : ((__int64 (__fastcall *)(CPolygonShape *, struct D2D_RECT_F *, CMILMatrix *, bool (__fastcall *)(CRegionShape *, unsigned int *)))v60)(
                v58,
                &v191,
                v131,

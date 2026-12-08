@@ -20,11 +20,11 @@ __int64 __fastcall CWinRTApplicationView::GetScaleFactor(CWinRTApplicationView *
   __int64 v8; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   unsigned int v11; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+58h] [rbp+10h] BYREF
+  struct IUnknown v12; // [rsp+58h] [rbp+10h] BYREF
   __int64 v13; // [rsp+60h] [rbp+18h] BYREF
 
   *a2 = 100;
-  v12 = 0LL;
+  v12.lpVtbl = 0LL;
   v3 = *((_QWORD *)this + 26);
   v4 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v3 + 24LL);
   v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v12);
@@ -33,7 +33,9 @@ __int64 __fastcall CWinRTApplicationView::GetScaleFactor(CWinRTApplicationView *
   if ( ScaleFactorForWindow >= 0 )
   {
     v13 = 0LL;
-    ScaleFactorForWindow = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v12 + 32LL))(v12, &v13);
+    ScaleFactorForWindow = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64 *))v12.lpVtbl->QueryInterface + 4))(
+                             v12.lpVtbl,
+                             &v13);
     v7 = ScaleFactorForWindow;
     if ( ScaleFactorForWindow >= 0 )
     {
@@ -63,6 +65,6 @@ __int64 __fastcall CWinRTApplicationView::GetScaleFactor(CWinRTApplicationView *
     (__int64)"pcshell\\twinui\\appviewmanager\\lib\\winrtappview.cpp",
     (const char *)(unsigned int)ScaleFactorForWindow);
 LABEL_9:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
   return v7;
 }

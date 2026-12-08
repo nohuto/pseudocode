@@ -266,7 +266,7 @@ LABEL_24:
     {
       v33 = 2048;
     }
-    v36 = xxxCreateWindowStation((__int64)&v58, 0, a2, v53, a4, a5, (__int64)v14, (__int64)v63, a8, v33, v27, &v45);
+    v36 = xxxCreateWindowStation(&v58, 0, a2, v53, a4, a5, (__int64)v14, (__int64)v63, a8, v33, v27, &v45);
     v23 = 0LL;
     BugCheckParameter3 = 0LL;
     if ( v36 < 0 && (a9 & 2) != 0 )

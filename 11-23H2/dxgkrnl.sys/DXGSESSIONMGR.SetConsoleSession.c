@@ -23,7 +23,7 @@ void __fastcall DXGSESSIONMGR::SetConsoleSession(CTTMDEVICE **this, char a2)
 {
   unsigned int CurrentProcessSessionId; // eax
   struct DXGSESSIONDATA *SessionDataForSpecifiedSession; // r15
-  struct DXGSESSIONDATA **v6; // rdi
+  CTTMDEVICE **v6; // rdi
   CTTMDEVICE *v7; // rsi
   CTTMDEVICE *v8; // r13
   CTTMDEVICE *v9; // rcx

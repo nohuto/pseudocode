@@ -25,5 +25,5 @@ __int64 __fastcall PopCompleteDirectedPowerTransitionCallback(__int64 a1, __int6
   {
     PoFxIdleDevice(*(_QWORD *)(*(_QWORD *)(a1 + 48) + 32LL));
   }
-  return KeReleaseSemaphoreEx(*(_QWORD *)(a2 + 40), 0, 1);
+  return KeReleaseSemaphoreEx(*(_KSEMAPHORE **)(a2 + 40), 0, 1);
 }

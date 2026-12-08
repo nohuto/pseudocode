@@ -15,16 +15,16 @@
  */
 
 __int64 __fastcall Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         volatile int *a2)
 {
-  __int64 v2; // rcx
+  char *Ptr; // rcx
   __int64 result; // rax
 
-  v2 = *a1;
-  if ( v2 )
+  Ptr = (char *)a1->Ptr;
+  if ( Ptr )
   {
-    return Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v2 + 12), a2);
+    return Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(Ptr + 12), a2);
   }
   return result;
 }

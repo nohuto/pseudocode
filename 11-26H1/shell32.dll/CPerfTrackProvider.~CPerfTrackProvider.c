@@ -11,6 +11,6 @@ void __fastcall CPerfTrackProvider::~CPerfTrackProvider(CPerfTrackProvider *this
 {
   *(_QWORD *)this = &CPerfTrackProvider::`vftable'{for `CTrackEvents'};
   *((_QWORD *)this + 10) = &CPerfTrackProvider::`vftable'{for `IBrowserPerfTrackStats'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
   CTrackEvents::~CTrackEvents(this);
 }

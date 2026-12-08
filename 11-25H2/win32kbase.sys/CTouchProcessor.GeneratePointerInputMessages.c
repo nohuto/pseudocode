@@ -33,17 +33,16 @@ void __fastcall CTouchProcessor::GeneratePointerInputMessages(
   unsigned __int64 i; // r14
   CTouchProcessor *v18; // rcx
   __int64 v19; // rdx
-  __int64 v20; // r8
-  char v21; // bp
-  char v22; // r15
+  char v20; // bp
+  char v21; // r15
   __int64 UserSessionState; // rax
-  char v24; // dl
-  __int64 v25; // [rsp+28h] [rbp-F0h]
-  __int64 v26; // [rsp+38h] [rbp-E0h]
-  _BYTE v27[113]; // [rsp+58h] [rbp-C0h] BYREF
-  int v28; // [rsp+C9h] [rbp-4Fh]
-  __int16 v29; // [rsp+CDh] [rbp-4Bh]
-  char v30; // [rsp+CFh] [rbp-49h]
+  char v23; // dl
+  __int64 v24; // [rsp+28h] [rbp-F0h]
+  __int64 v25; // [rsp+38h] [rbp-E0h]
+  _BYTE v26[113]; // [rsp+58h] [rbp-C0h] BYREF
+  int v27; // [rsp+C9h] [rbp-4Fh]
+  __int16 v28; // [rsp+CDh] [rbp-4Bh]
+  char v29; // [rsp+CFh] [rbp-49h]
 
   v8 = a4;
   v9 = a3;
@@ -96,10 +95,10 @@ void __fastcall CTouchProcessor::GeneratePointerInputMessages(
       }
       if ( (*(_DWORD *)i & 0x80000) == 0 )
       {
+        v27 = 0;
         v28 = 0;
         v29 = 0;
-        v30 = 0;
-        memset(v27, 0, sizeof(v27));
+        memset(v26, 0, sizeof(v26));
         if ( !(unsigned int)CTouchProcessor::GenerateMessage(
                               (__int64)v11,
                               i,
@@ -109,27 +108,27 @@ void __fastcall CTouchProcessor::GeneratePointerInputMessages(
                               v9,
                               v8,
                               a5,
-                              (CInputDest *)v27) )
+                              (CInputDest *)v26) )
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-            || (v21 = 1, WPP_GLOBAL_Control->Level < 2u) )
+            || (v20 = 1, WPP_GLOBAL_Control->Level < 2u) )
           {
-            v21 = 0;
+            v20 = 0;
           }
-          v22 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-          if ( v21 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          v21 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+          if ( v20 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v19, v20);
+            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v19);
             WPP_RECORDER_AND_TRACE_SF_LL(
               WPP_GLOBAL_Control->Logger,
+              v20,
               v21,
-              v22,
               *(void **)(UserSessionState + 56728),
               2u,
-              v25,
+              v24,
               0xD1u,
-              v26);
+              v25);
             v11 = this;
             v8 = a4;
           }
@@ -142,19 +141,19 @@ void __fastcall CTouchProcessor::GeneratePointerInputMessages(
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-    || (v24 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v23 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v24 = 0;
+    v23 = 0;
   }
   if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
     v12 = 0;
   }
-  if ( v24 || v12 )
+  if ( v23 || v12 )
   {
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v24,
+      v23,
       v12,
       WPP_GLOBAL_Control->AutoLogContext,
       5u,

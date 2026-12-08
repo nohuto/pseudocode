@@ -23,11 +23,11 @@ char KiSetCacheInformationAmd()
   __int64 v18; // rcx
   unsigned __int64 v19; // rdx
   __int64 v20; // r13
-  __int64 v21; // rbx
+  struct _KPRCB *v21; // rbx
   __int64 ProcessorNode; // rax
   __int64 v23; // rdx
   __int64 v24; // rcx
-  __int64 v25; // rdx
+  unsigned __int64 v25; // rdx
   __int64 v26; // rcx
   unsigned __int64 v27; // rdx
   char L2L3AssociativityAmd; // al
@@ -120,19 +120,19 @@ LABEL_10:
             {
               while ( 1 )
               {
-                v21 = KiProcessorBlock[v20];
+                v21 = (struct _KPRCB *)KiProcessorBlock[v20];
                 if ( !(unsigned int)KeCheckProcessorAffinityEx(&CurrentPrcb->PackageProcessorSet.Count, v20) )
                 {
                   goto LABEL_23;
                 }
-                KeGetProcessorNode((__int64)CurrentPrcb);
+                KeGetProcessorNode(CurrentPrcb);
                 ProcessorNode = KeGetProcessorNode(v21);
                 if ( v23 != ProcessorNode )
                 {
                   goto LABEL_23;
                 }
-                v24 = *(unsigned __int8 *)(v21 + 208);
-                v25 = *(_QWORD *)(v21 + 200);
+                v24 = v21->Group;
+                v25 = v21->GroupSetMember;
                 if ( CurrentPrcb->CacheProcessorSet[3].Count <= (unsigned __int16)v24 )
                 {
                   if ( CurrentPrcb->CacheProcessorSet[3].Size <= (unsigned __int16)v24 )
@@ -145,15 +145,15 @@ LABEL_10:
 LABEL_19:
                 v26 = CurrentPrcb->Group;
                 v27 = CurrentPrcb->GroupSetMember;
-                if ( *(_WORD *)(v21 + 41424) > (unsigned __int16)v26 )
+                if ( v21->CacheProcessorSet[3].Count > (unsigned __int16)v26 )
                 {
                   goto LABEL_22;
                 }
-                if ( *(_WORD *)(v21 + 41426) > (unsigned __int16)v26 )
+                if ( v21->CacheProcessorSet[3].Size > (unsigned __int16)v26 )
                 {
-                  *(_WORD *)(v21 + 41424) = v26 + 1;
+                  v21->CacheProcessorSet[3].Count = v26 + 1;
 LABEL_22:
-                  *(_QWORD *)(v21 + 8 * v26 + 41432) |= v27;
+                  v21->CacheProcessorSet[3].Bitmap[v26] |= v27;
                 }
 LABEL_23:
                 v20 = (unsigned int)(v20 + 1);
@@ -208,5 +208,5 @@ LABEL_35:
       }
     }
   }
-  return KiSetStandardizedCacheInformation((__int64)CurrentPrcb, 0x8000001D);
+  return KiSetStandardizedCacheInformation(CurrentPrcb, 0x8000001D);
 }

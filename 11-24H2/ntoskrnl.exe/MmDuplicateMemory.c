@@ -41,25 +41,21 @@ NTSTATUS __fastcall MmDuplicateMemory(__int64 a1)
   int v6; // r13d
   struct _KTHREAD *CurrentThread; // rsi
   __int64 *v8; // rbx
-  __int64 v9; // rdx
-  int v10; // ebx
-  __int64 v11; // rcx
-  int v12; // edi
+  NTSTATUS v9; // ebx
+  __int64 v10; // rcx
+  int v11; // edi
+  int v12; // edx
   unsigned __int8 v13; // bl
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  bool v18; // zf
-  __int128 v19; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v20; // [rsp+40h] [rbp-10h]
-  __int64 v21; // [rsp+90h] [rbp+40h] BYREF
+  bool v14; // zf
+  __int128 v15; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v16; // [rsp+40h] [rbp-10h]
+  __int64 v17; // [rsp+90h] [rbp+40h] BYREF
 
-  v21 = 0LL;
-  v20 = 0LL;
-  v19 = 0LL;
+  v17 = 0LL;
+  v16 = 0LL;
+  v15 = 0LL;
   v2 = *(_DWORD *)(a1 + 32);
-  DWORD2(v19) = v2;
+  DWORD2(v15) = v2;
   CurrentIrql = 17;
   v4 = 17;
   if ( (v2 & 1) != 0 && (v2 & 0x404) != 0 )
@@ -69,7 +65,7 @@ NTSTATUS __fastcall MmDuplicateMemory(__int64 a1)
   if ( (v2 & 8) != 0 )
   {
     v2 &= 0xFFFFFBFA;
-    DWORD2(v19) = v2;
+    DWORD2(v15) = v2;
   }
   if ( (v2 & 0x400) != 0 && (v2 & 4) != 0
     || (v2 & 0xC0) != 0 && ((v2 & 0xFFFFFC2E) != 0 || (v2 & 0x11) != 0x11 || (v2 & 0x40) != 0 && (v2 & 0x80u) != 0) )
@@ -80,17 +76,17 @@ NTSTATUS __fastcall MmDuplicateMemory(__int64 a1)
   {
     CcNotifyWriteBehind();
   }
-  *(_QWORD *)&v19 = a1;
+  *(_QWORD *)&v15 = a1;
   v6 = 0;
-  HIDWORD(v19) = 8;
-  BYTE4(v20) = 0;
+  HIDWORD(v15) = 8;
+  BYTE4(v16) = 0;
   CurrentThread = KeGetCurrentThread();
   result = KeWaitForSingleObject(
              &stru_140E301D0,
              WrVirtualMemory,
              0,
              0,
-             (PLARGE_INTEGER)((unsigned __int64)&v21 & -(__int64)((WORD4(v19) & 0x200) != 0)));
+             (PLARGE_INTEGER)((unsigned __int64)&v17 & -(__int64)((WORD4(v15) & 0x200) != 0)));
   if ( result >= 0 )
   {
     if ( result == STATUS_TIMEOUT )
@@ -111,16 +107,16 @@ NTSTATUS __fastcall MmDuplicateMemory(__int64 a1)
     {
       *((_BYTE *)v8 + 10) = 1;
     }
-    MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
     _InterlockedIncrement(&dword_140E37690);
     qword_140E30208 = (__int64)CurrentThread;
     if ( !(unsigned int)MiUpdateMirrorBitmaps(0LL, 0LL) )
     {
-      v10 = -1073741670;
+      v9 = STATUS_INSUFFICIENT_RESOURCES;
 LABEL_55:
       dword_140E301CC = 0;
       qword_140E30208 = 0LL;
-      if ( BYTE4(v20) )
+      if ( BYTE4(v16) )
       {
         _InterlockedDecrement(&dword_140E37498);
       }
@@ -132,14 +128,13 @@ LABEL_55:
         }
         if ( KiIrqlFlags )
         {
-          LOBYTE(v9) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
       }
       if ( v6 )
       {
-        stru_140E301E8.Parameter = (void *)HIDWORD(v19);
+        stru_140E301E8.Parameter = (void *)HIDWORD(v15);
         ExQueueWorkItem(&stru_140E301E8, HyperCriticalWorkQueue);
       }
       else
@@ -147,61 +142,61 @@ LABEL_55:
         _InterlockedDecrement(&dword_140E37690);
         KeSetEvent(&stru_140E301D0, 0, 0);
       }
-      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+      MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E300C8, 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(&qword_140E300C8);
+        ExfReleasePushLockShared((signed __int64 *)&qword_140E300C8);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140E300C8);
-      v18 = CurrentThread->SpecialApcDisable++ == -1;
-      if ( v18
+      v14 = CurrentThread->SpecialApcDisable++ == -1;
+      if ( v14
         && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
-        KiCheckForKernelApcDelivery(v15, v14, v16, v17);
+        KiCheckForKernelApcDelivery();
       }
       if ( (MiFlags & 4) == 0 )
       {
         MmUnlockPagableImageSection(ExPageLockHandle);
       }
-      return v10;
+      return v9;
     }
     MiActOnMirrorBitmap((unsigned __int64 *)&xmmword_140E30220, 1);
-    v12 = 1;
-    LODWORD(v20) = 0;
-    if ( (BYTE8(v19) & 1) != 0 )
+    v11 = 1;
+    LODWORD(v16) = 0;
+    if ( (BYTE8(v15) & 1) != 0 )
     {
-      LODWORD(v20) = 3;
+      LODWORD(v16) = 3;
 LABEL_35:
-      v12 = 0;
+      v11 = 0;
       goto LABEL_36;
     }
-    if ( (WORD4(v19) & 0x400) == 0 )
+    if ( (WORD4(v15) & 0x400) == 0 )
     {
-      if ( (BYTE8(v19) & 4) != 0 )
+      if ( (BYTE8(v15) & 4) != 0 )
       {
-        HIDWORD(v19) = 7;
+        HIDWORD(v15) = 7;
 LABEL_34:
-        LODWORD(v20) = 2;
+        LODWORD(v16) = 2;
         goto LABEL_35;
       }
-      if ( (BYTE8(v19) & 8) == 0 )
+      if ( (BYTE8(v15) & 8) == 0 )
       {
 LABEL_36:
-        v10 = guard_dispatch_icall_no_overrides(v11);
-        if ( v10 >= 0 )
+        v9 = guard_dispatch_icall_no_overrides(v10);
+        if ( v9 >= 0 )
         {
           dword_140E301CC = 1;
-          v10 = MiMirrorBrownPhase((__int64)&v19);
-          if ( v10 >= 0 )
+          v9 = MiMirrorBrownPhase((__int64)&v15);
+          if ( v9 >= 0 )
           {
-            if ( (WORD4(v19) & 0x802) == 0 && BYTE4(v20) )
+            if ( (WORD4(v15) & 0x802) == 0 && BYTE4(v16) )
             {
               _InterlockedDecrement(&dword_140E37498);
-              BYTE4(v20) = 0;
+              BYTE4(v16) = 0;
             }
             CurrentIrql = KeGetCurrentIrql();
-            v10 = guard_dispatch_icall_no_overrides(0LL);
-            if ( v10 >= 0 )
+            v9 = guard_dispatch_icall_no_overrides(0LL);
+            if ( v9 >= 0 )
             {
               v4 = KeGetCurrentIrql();
               if ( *(_QWORD *)(a1 + 24) )
@@ -214,29 +209,29 @@ LABEL_36:
                 __writecr8(2uLL);
                 if ( KiIrqlFlags )
                 {
-                  LOBYTE(v9) = 2;
-                  KiRaiseIrqlProcessIrqlFlags(v13, v9);
+                  LOBYTE(v12) = 2;
+                  KiRaiseIrqlProcessIrqlFlags(v13, v12);
                 }
                 v4 = v13;
               }
               MiLockAllMemoryLists();
-              if ( BYTE4(v20) )
+              if ( BYTE4(v16) )
               {
                 _InterlockedDecrement(&dword_140E37498);
-                BYTE4(v20) = 0;
+                BYTE4(v16) = 0;
               }
               dword_140E301CC = 2;
-              v10 = MiMirrorBlackPhase((__int64)&v19);
-              if ( v10 >= 0 )
+              v9 = MiMirrorBlackPhase((__int64)&v15);
+              if ( v9 >= 0 )
               {
-                v10 = MiMirrorVerify(a1);
-                if ( v10 >= 0 )
+                v9 = MiMirrorVerify(a1);
+                if ( v9 >= 0 )
                 {
-                  v10 = guard_dispatch_icall_no_overrides(1LL);
-                  if ( v10 == 1073742484 && !v12 )
+                  v9 = guard_dispatch_icall_no_overrides(1LL);
+                  if ( v9 == STATUS_WAKE_SYSTEM && !v11 )
                   {
-                    v10 = 0;
-                    MiResumeFromHibernate(HIDWORD(v19));
+                    v9 = 0;
+                    MiResumeFromHibernate(HIDWORD(v15));
                     v6 = 1;
                   }
                 }
@@ -247,7 +242,7 @@ LABEL_36:
         goto LABEL_55;
       }
     }
-    HIDWORD(v19) = 0;
+    HIDWORD(v15) = 0;
     goto LABEL_34;
   }
   return result;

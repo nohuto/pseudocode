@@ -31,5 +31,5 @@ void __fastcall CBackPropSheetPage::~CBackPropSheetPage(CBackPropSheetPage *this
   ReleaseActiveDesktop(&g_pActiveDesk);
   *((_QWORD *)this + 2) = &CObjectCLSID::`vftable';
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

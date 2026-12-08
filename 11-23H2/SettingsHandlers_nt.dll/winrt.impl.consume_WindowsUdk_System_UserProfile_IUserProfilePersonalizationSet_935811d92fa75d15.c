@@ -11,15 +11,15 @@
  */
 
 __int64 __fastcall winrt::impl::consume_WindowsUdk_System_UserProfile_IUserProfilePersonalizationSettings<winrt::WindowsUdk::System::UserProfile::IUserProfilePersonalizationSettings>::DesktopSpotlightStatus(
-        __int64 *a1)
+        struct IUnknown *a1)
 {
-  __int64 v1; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v2; // eax
   unsigned int v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *a1;
+  lpVtbl = a1->lpVtbl;
   v4 = 0;
-  v2 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v1 + 48LL))(v1, &v4);
+  v2 = (*((__int64 (__fastcall **)(IUnknownVtbl *, unsigned int *))lpVtbl->QueryInterface + 6))(lpVtbl, &v4);
   if ( v2 < 0 )
   {
     winrt::throw_hresult(v2);

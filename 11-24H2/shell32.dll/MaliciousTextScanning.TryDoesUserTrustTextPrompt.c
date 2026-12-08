@@ -44,7 +44,7 @@ bool __fastcall MaliciousTextScanning::TryDoesUserTrustTextPrompt(
   volatile signed __int32 *v15; // [rsp+30h] [rbp-D0h] BYREF
   __int128 v16; // [rsp+38h] [rbp-C8h]
   __int64 v17; // [rsp+48h] [rbp-B8h]
-  __int128 v18; // [rsp+50h] [rbp-B0h] BYREF
+  IID v18; // [rsp+50h] [rbp-B0h] BYREF
   TASKDIALOGCONFIG pTaskConfig; // [rsp+60h] [rbp-A0h] BYREF
   volatile signed __int32 *v20; // [rsp+100h] [rbp+0h] BYREF
   int pnButton; // [rsp+108h] [rbp+8h] BYREF

@@ -28,7 +28,7 @@ __int64 __fastcall lambda_a4d545b91c9e09961ecfadb7c1e91fee_::operator()(RTL_SRWL
   try
   {
     CachedView = UwpWindowEventDispatcher::GetCachedView((__int64)*a1, &v8, (int)a1[2]->Ptr);
-    v4 = *wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)a1[1], CachedView);
+    v4 = *wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=(a1[1], CachedView);
     if ( v8 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);

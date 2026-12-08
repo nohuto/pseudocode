@@ -17,7 +17,7 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegProp(
         __int64 a1,
         __int64 a2,
         void *a3,
-        __int64 a4,
+        DEVPROPKEY *a4,
         _DWORD *a5,
         __int64 a6,
         unsigned int a7,
@@ -60,12 +60,12 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyFromRegProp(
   {
     v13 = &CmClassRegPropMap + 3 * i;
     v14 = *v13;
-    if ( *(_DWORD *)(a4 + 16) == (*v13)->pid )
+    if ( a4->pid == (*v13)->pid )
     {
-      v18 = *(_QWORD *)a4 - *(_QWORD *)&v14->fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&v14->fmtid.Data1 )
+      v18 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&v14->fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&v14->fmtid.Data1 )
       {
-        v18 = *(_QWORD *)(a4 + 8) - *(_QWORD *)v14->fmtid.Data4;
+        v18 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)v14->fmtid.Data4;
       }
       if ( !v18 )
       {

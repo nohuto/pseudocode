@@ -22,19 +22,18 @@ void __fastcall CSaveControlsModuleInner::UpdateCommonItemDialogSizerSize(CSaveC
   CDUISizerElement *Descendent; // rdi
   signed int v5; // ebx
   HWND v6; // [rsp+30h] [rbp-30h] BYREF
-  int v7; // [rsp+38h] [rbp-28h] BYREF
+  int Reserved; // [rsp+38h] [rbp-28h] BYREF
   int v8; // [rsp+40h] [rbp-20h] BYREF
-  void *ppvOut; // [rsp+48h] [rbp-18h] BYREF
-  int v10[2]; // [rsp+50h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR ppvOut; // [rsp+48h] [rbp-18h] BYREF
 
   if ( *((_QWORD *)this + 26) )
   {
-    ppvOut = 0LL;
+    ppvOut.Ptr = 0LL;
     if ( IUnknown_QueryService(
            *((IUnknown **)this + 25),
            &GUID_9ea5491c_89c8_4bef_93d3_7f665fb82a33,
            &GUID_9ea5491c_89c8_4bef_93d3_7f665fb82a33,
-           &ppvOut) < 0 )
+           (void **)&ppvOut) < 0 )
     {
       goto LABEL_10;
     }
@@ -49,25 +48,26 @@ void __fastcall CSaveControlsModuleInner::UpdateCommonItemDialogSizerSize(CSaveC
     DUI_GetElementRootHWND(this, &v6);
     CAppControlHost::GetContentSize(
       *((CAppControlHost **)this + 26),
-      (__int64)v10,
+      (__int64)&ppvOut.Size,
       0x7FFF,
       (struct DirectUI::Surface *)0x7FFF);
-    v7 = v10[1];
-    SHPhysicalToLogicalDPI(v6, &v7, 0LL);
+    Reserved = ppvOut.Reserved;
+    SHPhysicalToLogicalDPI(v6, &Reserved, 0LL);
     v8 = 0;
-    if ( (*(int (__fastcall **)(void *, int *))(*(_QWORD *)ppvOut + 40LL))(ppvOut, &v8) < 0 || (v8 & 0x800) != 0 )
+    if ( (*(int (__fastcall **)(ULONGLONG, int *))(*(_QWORD *)ppvOut.Ptr + 40LL))(ppvOut.Ptr, &v8) < 0
+      || (v8 & 0x800) != 0 )
     {
-      v5 = v7 + 2 * v7 + 25;
+      v5 = Reserved + 2 * Reserved + 25;
       if ( (int)CDUISizerElement::GetMinSize(Descendent) >= v5 )
       {
 LABEL_10:
-        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&ppvOut);
+        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&ppvOut);
         return;
       }
     }
     else
     {
-      v5 = 2 * v7 + 20;
+      v5 = 2 * Reserved + 20;
     }
     if ( v5 > 0 )
     {

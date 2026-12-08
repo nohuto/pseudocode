@@ -72,7 +72,7 @@ void __fastcall CDragVisual::Hide(__int64 a1, char a2, __int64 a3)
               v11,
               v12,
               v13,
-              (__int64 *)&v19);
+              &v19);
     }
     else
     {

@@ -19,7 +19,7 @@ __int64 __fastcall CAnimatedTransitionVisual::Translate3D(
   float v8; // xmm1_4
   int *v9; // rax
   __int64 v10; // r8
-  int v12; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v12; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = *((_DWORD *)this + 225) - 2;
   if ( v3 )

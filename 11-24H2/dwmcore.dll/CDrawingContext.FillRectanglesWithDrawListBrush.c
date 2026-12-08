@@ -200,21 +200,20 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBrush(
   __int64 v156; // [rsp+248h] [rbp+140h]
   __int64 v157; // [rsp+250h] [rbp+148h]
   BOOL v158; // [rsp+2A0h] [rbp+198h]
-  float v159; // [rsp+2A4h] [rbp+19Ch] BYREF
-  float v160; // [rsp+2A8h] [rbp+1A0h] BYREF
-  __int16 v161; // [rsp+2ACh] [rbp+1A4h]
-  CDrawingContext *v162; // [rsp+2C8h] [rbp+1C0h] BYREF
+  struct D2D_SIZE_F v159; // [rsp+2A4h] [rbp+19Ch] BYREF
+  __int16 v160; // [rsp+2ACh] [rbp+1A4h]
+  CDrawingContext *v161; // [rsp+2C8h] [rbp+1C0h] BYREF
   CSurfaceDrawListBrush *Src; // [rsp+2D0h] [rbp+1C8h] BYREF
-  CSurfaceDrawListBrush *v164; // [rsp+2D8h] [rbp+1D0h] BYREF
-  CSurfaceDrawListBrush *v165; // [rsp+2E0h] [rbp+1D8h] BYREF
-  __int128 v166; // [rsp+2E8h] [rbp+1E0h] BYREF
-  _BYTE v167[24]; // [rsp+2F8h] [rbp+1F0h]
+  CSurfaceDrawListBrush *v163; // [rsp+2D8h] [rbp+1D0h] BYREF
+  CSurfaceDrawListBrush *v164; // [rsp+2E0h] [rbp+1D8h] BYREF
+  __int128 v165; // [rsp+2E8h] [rbp+1E0h] BYREF
+  _BYTE v166[24]; // [rsp+2F8h] [rbp+1F0h]
   wil::details::in1diag3 *retaddr; // [rsp+400h] [rbp+2F8h]
 
-  v162 = a1;
+  v161 = a1;
   if ( (char *)wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy> == (char *)CDirtyRegionAnnotation::CDirtyRegionAnnotation )
   {
-    v166 = 0LL;
+    v165 = 0LL;
   }
   else
   {
@@ -222,39 +221,39 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBrush(
   }
   if ( (char *)wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy> == (char *)CDirtyRegionAnnotation::CDirtyRegionAnnotation )
   {
-    *((_QWORD *)&v166 + 1) = 0LL;
-    *(_QWORD *)v167 = 0LL;
+    *((_QWORD *)&v165 + 1) = 0LL;
+    *(_QWORD *)v166 = 0LL;
+  }
+  else
+  {
+    wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>(&v163);
+  }
+  if ( (char *)wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy> == (char *)CDirtyRegionAnnotation::CDirtyRegionAnnotation )
+  {
+    *(_OWORD *)v166 = 0LL;
   }
   else
   {
     wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>(&v164);
   }
-  if ( (char *)wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy> == (char *)CDirtyRegionAnnotation::CDirtyRegionAnnotation )
-  {
-    *(_OWORD *)v167 = 0LL;
-  }
-  else
+  if ( (char *)wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy> != (char *)CDirtyRegionAnnotation::CDirtyRegionAnnotation )
   {
     wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>(&v165);
   }
-  if ( (char *)wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy> != (char *)CDirtyRegionAnnotation::CDirtyRegionAnnotation )
-  {
-    wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>(&v166);
-  }
   v8 = *a2;
   v9 = 0LL;
-  *((_QWORD *)&v166 + 1) = 0LL;
-  *(_QWORD *)v167 = 0LL;
-  *(_QWORD *)&v167[8] = 0x3F8000003F800000LL;
-  *(_DWORD *)&v167[16] = 1065353216;
-  *(_DWORD *)&v167[20] = 1065353216;
+  *((_QWORD *)&v165 + 1) = 0LL;
+  *(_QWORD *)v166 = 0LL;
+  *(_QWORD *)&v166[8] = 0x3F8000003F800000LL;
+  *(_DWORD *)&v166[16] = 1065353216;
+  *(_DWORD *)&v166[20] = 1065353216;
   v10 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v8 + 24LL))(v8);
-  v11 = *(_DWORD *)&v167[4];
+  v11 = *(_DWORD *)&v166[4];
   if ( v10 )
   {
     v11 = 128;
   }
-  *(_DWORD *)&v167[4] = v11;
+  *(_DWORD *)&v166[4] = v11;
   v12 = CThreadLocalObjectCache<CMultiPrimitiveDrawListBrush,CMultiPrimitiveDrawListBrush>::Alloc();
   v13 = CSurfaceDrawListBrush::`vector deleting destructor';
   v14 = (unsigned __int64)v12;
@@ -279,7 +278,7 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBrush(
   *(_OWORD *)(v14 + 80) = *a3;
   v17 = Src;
   Src = (CSurfaceDrawListBrush *)v14;
-  *(_OWORD *)&v167[8] = *a4;
+  *(_OWORD *)&v166[8] = *a4;
   if ( v17 )
   {
     v18 = **(CDrawListPrimitive0 *(__fastcall ***)(CDrawListPrimitive0 *, char))v17;
@@ -304,21 +303,21 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBrush(
         CMultiPrimitiveDrawListBrush::`vector deleting destructor');
     }
   }
-  if ( DWORD2(v166) <= 1 )
+  if ( DWORD2(v165) <= 1 )
   {
-    DWORD2(v166) = 1;
+    DWORD2(v165) = 1;
   }
-  v19 = v162;
+  v19 = v161;
   LOBYTE(v14) = 0;
   v130[0] = (volatile signed __int32 *)&CCommonRenderingEffectFactory::`vftable';
   v20 = 0LL;
   *(struct _D3DCOLORVALUE *)&v151[8] = *(const struct _D3DCOLORVALUE *)&_xmm.r;
-  v145[0] = &v162;
+  v145[0] = &v161;
   *(_QWORD *)&v151[60] = 0x29AA3F800000LL;
   v146 = v130;
   v156 = 0LL;
   v157 = 0LL;
-  v161 = 0;
+  v160 = 0;
   v145[1] = (char *)a1 + 3440;
   v149 = 0LL;
   v150 = 0;
@@ -330,7 +329,7 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBrush(
   *(_OWORD *)&v151[24] = 0LL;
   *(_OWORD *)&v151[40] = _xmm;
   *(_DWORD *)&v151[56] = 0;
-  v21 = *((_QWORD *)v162 + 94);
+  v21 = *((_QWORD *)v161 + 94);
   if ( *(_BYTE *)(v21 - 8) )
   {
     v126 = 1;
@@ -338,7 +337,7 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBrush(
     v140 = 0;
     v135 = 0LL;
     LODWORD(v125) = 4;
-    if ( v21 == *((_QWORD *)v162 + 93) || !*(_QWORD *)(v21 - 176) )
+    if ( v21 == *((_QWORD *)v161 + 93) || !*(_QWORD *)(v21 - 176) )
     {
 LABEL_35:
       if ( (_BYTE)v14 && v20 )
@@ -366,7 +365,7 @@ LABEL_35:
             v13,
             v15);
         }
-        v19 = v162;
+        v19 = v161;
       }
       v152 = __PAIR64__((unsigned int)v125, v126);
       v148 = v135;
@@ -395,34 +394,34 @@ LABEL_35:
       }
       goto LABEL_42;
     }
-    v23 = *((_DWORD *)v162 + 86);
+    v23 = *((_DWORD *)v161 + 86);
     if ( v23 )
     {
       v14 = (unsigned int)(v23 - 1);
-      v24 = *(_DWORD *)(*((_QWORD *)v162 + 42) + 4 * v14);
+      v24 = *(_DWORD *)(*((_QWORD *)v161 + 42) + 4 * v14);
     }
     else
     {
       v24 = 0;
     }
-    if ( *((_DWORD *)v162 + 74) == v24 )
+    if ( *((_DWORD *)v161 + 74) == v24 )
     {
-      if ( *((_BYTE *)v162 + 7936) )
+      if ( *((_BYTE *)v161 + 7936) )
       {
-        if ( *((_BYTE *)v162 + 7937) )
+        if ( *((_BYTE *)v161 + 7937) )
         {
-          v25 = (CVisual *)*((_QWORD *)v162 + 402);
+          v25 = (CVisual *)*((_QWORD *)v161 + 402);
         }
         else
         {
-          v25 = (CVisual *)*((_QWORD *)v162 + 994);
+          v25 = (CVisual *)*((_QWORD *)v161 + 994);
         }
       }
       else
       {
         v25 = 0LL;
       }
-      v26 = (_LIST_ENTRY *)*((_QWORD *)v162 + 993);
+      v26 = (_LIST_ENTRY *)*((_QWORD *)v161 + 993);
       if ( ((unsigned __int8 (__fastcall *)(_LIST_ENTRY *, unsigned __int64, CSurfaceDrawListBrush *(__fastcall *)(CSurfaceDrawListBrush *, char), CMultiPrimitiveDrawListBrush *(__fastcall *)(CMultiPrimitiveDrawListBrush *, char)))v26->Flink[11].Blink)(
              v26,
              v14,
@@ -557,7 +556,7 @@ LABEL_31:
               v126 = *(_DWORD *)(v28 - 8);
             }
             v29 = *((_QWORD *)v19 + 94);
-            v19 = v162;
+            v19 = v161;
             v20 = v149;
             v135 = *(_QWORD *)(v29 - 16);
             LOBYTE(v14) = v150;
@@ -567,7 +566,7 @@ LABEL_31:
       }
     }
 LABEL_151:
-    v19 = v162;
+    v19 = v161;
   }
 LABEL_42:
   v31 = *((_DWORD *)v19 + 74);
@@ -618,19 +617,19 @@ LABEL_42:
     v132.m256i_i64[0] = __PAIR64__(v41, LODWORD(v42));
     v132.m256i_i64[1] = __PAIR64__(v40, v36.m128_u32[0]);
     v132.m256i_i32[4] = v39;
-    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v131, &v159, &v160, 0LL);
-    v19 = v162;
+    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v131, &v159, &v159.height, 0LL);
+    v19 = v161;
   }
   else
   {
     v46 = sqrtf_0((float)(v34.m128_f32[0] * v34.m128_f32[0]) + (float)(v44 * v44));
     v47 = sqrtf_0((float)(v35.m128_f32[0] * v35.m128_f32[0]) + (float)(v42 * v42));
-    v159 = v46;
-    v160 = v47;
+    v159.width = v46;
+    v159.height = v47;
   }
-  v48 = 8LL * DWORD2(v166);
-  LODWORD(v156) = DWORD2(v166);
-  HIDWORD(v156) = DWORD2(v166);
+  v48 = 8LL * DWORD2(v165);
+  LODWORD(v156) = DWORD2(v165);
+  HIDWORD(v156) = DWORD2(v165);
   if ( v48 )
   {
     if ( v48 > 0x28 )
@@ -639,7 +638,7 @@ LABEL_42:
       v155 = 0LL;
       *_errno() = 34;
       _invalid_parameter_noinfo();
-      v19 = v162;
+      v19 = v161;
     }
     else
     {
@@ -647,7 +646,7 @@ LABEL_42:
     }
   }
   HIDWORD(v157) = 0;
-  LOBYTE(v161) = CDrawingContext::IsWarpFastPathEnabled(v19)
+  LOBYTE(v160) = CDrawingContext::IsWarpFastPathEnabled(v19)
               && (*((unsigned int (__fastcall **)(volatile signed __int32 **))*v146 + 1))(v146) == 1
               && !HIDWORD(v157);
   DrawListWorker = CBrushDrawListGenerator::GenerateDrawListWorker((struct CBrushDrawListGenerator::GenerateDrawListParameters *)v145);
@@ -944,10 +943,10 @@ LABEL_99:
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v90 + 8LL))(v90);
   }
   v91 = 0;
-  *(_QWORD *)&v167[8] = 0x3F8000003F800000LL;
-  *(_DWORD *)&v167[16] = 1065353216;
-  *(_DWORD *)&v167[20] = 1065353216;
-  for ( *(_DWORD *)&v167[4] = 0; v91 < DWORD2(v166); ++v91 )
+  *(_QWORD *)&v166[8] = 0x3F8000003F800000LL;
+  *(_DWORD *)&v166[16] = 1065353216;
+  *(_DWORD *)&v166[20] = 1065353216;
+  for ( *(_DWORD *)&v166[4] = 0; v91 < DWORD2(v165); ++v91 )
   {
     v92 = *(&Src + v91);
     *(&Src + v91) = 0LL;
@@ -972,10 +971,10 @@ LABEL_99:
       }
     }
   }
-  DWORD2(v166) = 0;
-  std::unique_ptr<CDrawListBrush>::~unique_ptr<CDrawListBrush>((CSurfaceDrawListBrush **)&v166);
-  std::unique_ptr<CDrawListBrush>::~unique_ptr<CDrawListBrush>(&v165);
+  DWORD2(v165) = 0;
+  std::unique_ptr<CDrawListBrush>::~unique_ptr<CDrawListBrush>((CSurfaceDrawListBrush **)&v165);
   std::unique_ptr<CDrawListBrush>::~unique_ptr<CDrawListBrush>(&v164);
+  std::unique_ptr<CDrawListBrush>::~unique_ptr<CDrawListBrush>(&v163);
   std::unique_ptr<CDrawListBrush>::~unique_ptr<CDrawListBrush>(&Src);
   return (unsigned int)v72;
 }

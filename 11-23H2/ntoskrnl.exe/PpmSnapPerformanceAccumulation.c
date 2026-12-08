@@ -58,7 +58,7 @@ char __fastcall PpmSnapPerformanceAccumulation(
   if ( a3 )
   {
     PerformanceCounter = KeQueryPerformanceCounter(0LL);
-    IdleGenerationCounter = PpmGetIdleGenerationCounter(a1);
+    IdleGenerationCounter = PpmGetIdleGenerationCounter((struct _KPRCB *)a1);
     if ( !IdleGenerationCounter )
     {
       return 0;
@@ -124,7 +124,7 @@ char __fastcall PpmSnapPerformanceAccumulation(
       while ( v27 != v26 );
       if ( (v26 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -134,7 +134,7 @@ char __fastcall PpmSnapPerformanceAccumulation(
   {
     v20 = (__int64 *)&v32;
   }
-  result = PpmUpdatePerformanceFeedback(a1, a2, v8, 0, v20);
+  result = PpmUpdatePerformanceFeedback((struct _KPRCB *)a1, a2, v8, 0, v20);
   if ( result )
   {
     if ( a4 && PopSnapEnergyCounters )
@@ -194,7 +194,7 @@ LABEL_33:
       }
       return 1;
     }
-    if ( IdleGenerationCounter == PpmGetIdleGenerationCounter(a1) )
+    if ( IdleGenerationCounter == PpmGetIdleGenerationCounter((struct _KPRCB *)a1) )
     {
       if ( !v20 )
       {

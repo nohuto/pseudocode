@@ -60,12 +60,12 @@ BOOLEAN __stdcall CcZeroData(
   }
   v9 = EndOffset->QuadPart - QuadPart;
   KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
-  PartitionFromFileObject = CcGetPartitionFromFileObject((__int64)FileObject);
+  PartitionFromFileObject = CcGetPartitionFromFileObject(FileObject);
   if ( _InterlockedIncrement64((volatile signed __int64 *)(PartitionFromFileObject + 1296)) <= 1 )
   {
     __fastfail(0xEu);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

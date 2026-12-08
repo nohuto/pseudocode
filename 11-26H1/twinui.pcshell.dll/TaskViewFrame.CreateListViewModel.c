@@ -19,72 +19,75 @@
 __int64 __fastcall TaskViewFrame::CreateListViewModel(__int64 a1, __int64 a2, __int64 a3, void **a4)
 {
   BOOL v5; // esi
-  __int64 v6; // rbx
-  __int64 v7; // r14
-  __int64 v8; // rbx
+  struct IUnknown *v6; // rbx
+  struct IUnknown *v7; // r14
+  struct IUnknown *v8; // rbx
   int v9; // eax
   __int64 v10; // rdx
   int v11; // eax
   int v12; // eax
   Windows::Foundation::Size *v13; // rax
-  __int64 (__fastcall ***v14)(_QWORD, _QWORD, _QWORD); // rax
-  __int64 v15; // rdi
-  __int64 v16; // rbx
+  struct IUnknown *v14; // rax
+  struct IUnknown *v15; // rdi
+  struct IUnknown *v16; // rbx
   int v17; // eax
   __int64 v18; // rcx
   __int64 v19; // r8
   void **v20; // r9
-  __int64 v21; // rdi
+  struct IUnknown *v21; // rdi
   __int64 v22; // rbx
-  __int64 v24; // [rsp+60h] [rbp+30h] BYREF
-  __int64 v25; // [rsp+68h] [rbp+38h]
+  struct IUnknown *v24; // [rsp+60h] [rbp+30h] BYREF
+  struct IUnknown *v25; // [rsp+68h] [rbp+38h]
   char v26; // [rsp+70h] [rbp+40h] BYREF
-  __int64 (__fastcall ***v27)(_QWORD, _QWORD, _QWORD); // [rsp+78h] [rbp+48h]
+  struct IUnknown *v27; // [rsp+78h] [rbp+48h]
 
   v5 = (*(_DWORD *)(a1 + 64) & 1) == 0;
   v24 = 0LL;
-  v6 = WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
-         a1,
-         a2,
-         a3,
-         a4);
+  v6 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModelArgs::SwitchItemListViewModelArgs(
+                            a1,
+                            a2,
+                            a3,
+                            a4);
   v24 = v6;
-  v7 = __abi_winrt_ptr_ctor(v6);
+  v7 = (struct IUnknown *)__abi_winrt_ptr_ctor(v6);
   v25 = v7;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);
-  v8 = to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 88));
+  v8 = (struct IUnknown *)to_cx<Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 88));
   v24 = v8;
-  v9 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v7 + 56LL))(v7, v8);
+  v9 = ((__int64 (__fastcall *)(struct IUnknown *, struct IUnknown *))v7->lpVtbl[2].AddRef)(v7, v8);
   __abi_ThrowIfFailed(v9);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v8);
   LOBYTE(v10) = 1;
-  v11 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v7 + 72LL))(v7, v10);
+  v11 = ((__int64 (__fastcall *)(struct IUnknown *, __int64))v7->lpVtbl[3].QueryInterface)(v7, v10);
   __abi_ThrowIfFailed(v11);
-  v12 = (*(__int64 (__fastcall **)(__int64, BOOL))(*(_QWORD *)v7 + 88LL))(v7, v5);
+  v12 = ((__int64 (__fastcall *)(struct IUnknown *, BOOL))v7->lpVtbl[3].Release)(v7, v5);
   __abi_ThrowIfFailed(v12);
   v13 = Windows::Foundation::Size::Size((Windows::Foundation::Size *)&v26, 16.0, 16.0);
-  v14 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))__abi_create_box<Windows::Foundation::Size>(*(_QWORD **)v13);
-  v15 = (__int64)v14;
+  v14 = (struct IUnknown *)__abi_create_box<Windows::Foundation::Size>(*(_QWORD **)v13);
+  v15 = v14;
   v27 = v14;
   v16 = 0LL;
   v24 = 0LL;
   if ( v14 )
   {
-    v17 = (**v14)(v14, &_uuidof__AU__IBox_VSize_Foundation_Windows___Platform__, &v24);
+    v17 = ((__int64 (__fastcall *)(struct IUnknown *, const struct _GUID *, struct IUnknown **))v14->lpVtbl->QueryInterface)(
+            v14,
+            &_uuidof__AU__IBox_VSize_Foundation_Windows___Platform__,
+            &v24);
     __abi_ThrowIfFailed(v17);
     v16 = v24;
   }
   WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemListViewModelArgsPublicNonVirtuals::ItemIconSize::set(
-    v7,
-    v16);
+    (__int64)v7,
+    (__int64)v16);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v16);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v15);
   v24 = 0LL;
-  v21 = WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
-          v18,
-          v7,
-          v19,
-          v20);
+  v21 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::SwitchItemListViewModel::SwitchItemListViewModel(
+                             v18,
+                             (__int64)v7,
+                             v19,
+                             v20);
   v24 = v21;
   v22 = __abi_winrt_ptr_ctor(v21);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v21);

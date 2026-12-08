@@ -19,7 +19,7 @@ __int64 __fastcall GuidedSnapAssistViewController::DismissViewAnimated(__int64 a
   HWND v6; // rcx
   _QWORD *v7; // rax
   __int64 result; // rax
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v9; // [rsp+30h] [rbp+8h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::GetImpl'::`2'::impl,
@@ -29,8 +29,8 @@ __int64 __fastcall GuidedSnapAssistViewController::DismissViewAnimated(__int64 a
   if ( *(_QWORD *)(a1 + 376) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)(a1 + 376));
-    v9 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 376), &v9);
+    v9.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 376), &v9);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   }
   if ( (a2 & 1) != 0 )
@@ -46,9 +46,9 @@ __int64 __fastcall GuidedSnapAssistViewController::DismissViewAnimated(__int64 a
          (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))(a1 + 56),
          &v9);
   result = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v7 + 32LL))(*v7);
-  if ( v9 )
+  if ( v9.lpVtbl )
   {
-    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+    return (*((__int64 (__fastcall **)(IUnknownVtbl *))v9.lpVtbl->QueryInterface + 2))(v9.lpVtbl);
   }
   return result;
 }

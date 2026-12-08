@@ -20,7 +20,7 @@ __int64 __fastcall CDeviceEventHandler::HandleEvent(
         const unsigned __int16 *a3,
         const unsigned __int16 *a4)
 {
-  _UNKNOWN **v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   int Instance; // ebx
   int v10; // r8d
   int v11; // esi
@@ -31,20 +31,15 @@ __int64 __fastcall CDeviceEventHandler::HandleEvent(
   void *p; // [rsp+60h] [rbp+8h] BYREF
 
   PublishDeviceIDWnf(a4, a2);
-  v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v8 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_SS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x2Bu,
-      (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-      a4,
-      a2);
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_SS(WPP_GLOBAL_Control->Logger, 0x2Bu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, a4, a2);
+    v8 = WPP_GLOBAL_Control;
   }
-  if ( a3 && *a3 && v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 8) != 0 )
+  if ( a3 && *a3 && v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 8) != 0 )
   {
-    WPP_SF_S((__int64)v8[2], 0x2Cu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, a3);
+    WPP_SF_S(v8->Logger, 0x2Cu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, a3);
   }
   Instance = 0;
   if ( !*((_DWORD *)this + 10) && !*((_DWORD *)this + 11) )

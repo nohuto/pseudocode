@@ -19,7 +19,7 @@ __int64 __fastcall VmpMergeMemoryRanges(__int64 SpinLock, unsigned __int64 a2, _
   KIRQL v7; // r13
   int v8; // edi
   unsigned __int64 v9; // rbx
-  unsigned __int64 v10; // rbx
+  __int64 v10; // rbx
   unsigned __int64 v11; // rax
   __int64 Next; // rbp
   __int64 v13; // rax

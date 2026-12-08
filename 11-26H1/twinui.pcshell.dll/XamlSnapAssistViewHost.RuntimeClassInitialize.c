@@ -34,8 +34,8 @@ __int64 __fastcall XamlSnapAssistViewHost::RuntimeClassInitialize(
   void **v8; // r9
   __int64 v9; // rcx
   __int64 v10; // rbx
-  __int64 (__fastcall ***v11)(_QWORD, __int64, __int64 *); // rbx
-  __int64 v12; // r14
+  struct IUnknown *v11; // rbx
+  struct IUnknown *v12; // r14
   int v13; // ebx
   char v14; // r8
   __int64 **v15; // r14
@@ -43,15 +43,15 @@ __int64 __fastcall XamlSnapAssistViewHost::RuntimeClassInitialize(
   __int64 *v17; // rcx
   __int64 v18; // rax
   int v19; // eax
-  __int64 *v20; // rax
+  struct IUnknown *v20; // rax
   __int64 v21; // rdx
   const char *v22; // r9
   __int64 result; // rax
   int v24; // [rsp+20h] [rbp-48h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   struct IUnknown *v26; // [rsp+70h] [rbp+8h] BYREF
-  __int64 (__fastcall ***v27)(_QWORD, __int64, __int64 *); // [rsp+80h] [rbp+18h] BYREF
-  __int64 v28; // [rsp+88h] [rbp+20h] BYREF
+  struct IUnknown *v27; // [rsp+80h] [rbp+18h] BYREF
+  struct IUnknown *v28; // [rsp+88h] [rbp+20h] BYREF
 
   v4 = (XamlSnapAssistViewHost *)((char *)this + 32);
   try
@@ -82,21 +82,21 @@ __int64 __fastcall XamlSnapAssistViewHost::RuntimeClassInitialize(
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
     }
     v27 = 0LL;
-    v11 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))Windows::Internal::Shell::Multitasking::Desktop::DesktopThumbnailDevice::DesktopThumbnailDevice(
-                                                                  v9,
-                                                                  v6,
-                                                                  v7,
-                                                                  v8);
+    v11 = (struct IUnknown *)Windows::Internal::Shell::Multitasking::Desktop::DesktopThumbnailDevice::DesktopThumbnailDevice(
+                               v9,
+                               v6,
+                               v7,
+                               v8);
     v27 = v11;
-    v12 = __abi_winrt_cast_to(
-            0,
-            v11,
-            (__int64)&_uuidof__AUIDesktopThumbnailDevice_Desktop_Multitasking_Shell_Internal_Windows__);
+    v12 = (struct IUnknown *)__abi_winrt_cast_to(
+                               0,
+                               v11,
+                               (__int64)&_uuidof__AUIDesktopThumbnailDevice_Desktop_Multitasking_Shell_Internal_Windows__);
     v28 = v12;
-    __abi_winrt_ptr_assign((_QWORD *)this + 31, v12);
+    __abi_winrt_ptr_assign((_QWORD *)this + 31, (__int64)v12);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v12);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v11);
-    v27 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))*((_QWORD *)this + 31);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v11);
+    v27 = (struct IUnknown *)*((_QWORD *)this + 31);
     v13 = (int)v27;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v27);
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_WTMPublic>::ReportUsage(
@@ -132,9 +132,9 @@ __int64 __fastcall XamlSnapAssistViewHost::RuntimeClassInitialize(
         (const char *)(unsigned int)v19,
         v13);
     }
-    v20 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
-                       (winrt *)&v28,
-                       v26);
+    v20 = (struct IUnknown *)wil::convert_from_abi<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataSource>(
+                               (winrt *)&v28,
+                               v26);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 29, v20);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v28);
     v21 = *((_QWORD *)a2 + 13);

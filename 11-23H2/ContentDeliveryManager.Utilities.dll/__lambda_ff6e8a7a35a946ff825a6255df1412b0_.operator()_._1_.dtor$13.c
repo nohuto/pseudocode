@@ -14,7 +14,7 @@ __int64 __fastcall _lambda_ff6e8a7a35a946ff825a6255df1412b0_::operator()_::_1_::
   if ( (_DWORD)result )
   {
     *(_DWORD *)(a2 + 52) &= ~8u;
-    return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)(a2 + 96));
+    return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)(a2 + 96));
   }
   return result;
 }

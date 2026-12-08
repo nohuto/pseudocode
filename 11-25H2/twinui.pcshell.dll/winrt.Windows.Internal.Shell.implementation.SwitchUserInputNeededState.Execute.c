@@ -19,7 +19,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchUserInput
         winrt::impl::implements_delegate_base ***a2,
         unsigned int a3)
 {
-  __int64 *v5; // rax
+  winrt::impl::implements_delegate_base **v5; // rax
   volatile signed __int32 *v6; // rcx
   winrt::impl::implements_delegate_base *v7[3]; // [rsp+20h] [rbp-18h] BYREF
   unsigned int v8; // [rsp+50h] [rbp+18h] BYREF
@@ -37,12 +37,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchUserInput
   }
   else
   {
-    v5 = (__int64 *)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-                      *a2,
-                      v7);
+    v5 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(*a2, v7);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-      v5,
-      &v9);
+      (RTL_SRWLOCK *)v5,
+      (RECT *)&v9);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v7);
     winrt::Windows::Internal::Shell::implementation::SwitchConnectStateBase::SwitchToDesktopForSystem(
       (RTL_SRWLOCK **)(a1 + 8),

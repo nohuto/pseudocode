@@ -19,7 +19,7 @@ __int64 __fastcall CImpressionData::SetErrorTracingData(RTL_SRWLOCK *this, const
   LODWORD(v3) = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                   &v3[24].Ptr,
                   (__int64)a2,
-                  0xFFFFFFFFFFFFFFFFuLL);
+                  (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v5);
   return (unsigned int)v3;
 }

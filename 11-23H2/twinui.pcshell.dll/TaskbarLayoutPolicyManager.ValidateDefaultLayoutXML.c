@@ -75,7 +75,7 @@ __int64 __fastcall TaskbarLayoutPolicyManager::ValidateDefaultLayoutXML(
     v14 = wil::details::in1diag3::Return_CaughtException(
             retaddr,
             (void *)0x2C3,
-            (unsigned int)"pcshell\\twinui\\flexibletaskbarlayout\\lib\\taskbarlayoutpolicymanager.cpp",
+            (__int64)"pcshell\\twinui\\flexibletaskbarlayout\\lib\\taskbarlayoutpolicymanager.cpp",
             v3);
     std::vector<Geometry::CRect>::_Tidy((__int64)&v11);
     return v14;

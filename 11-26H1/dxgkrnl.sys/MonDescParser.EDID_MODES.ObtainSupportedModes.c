@@ -45,7 +45,7 @@ __int64 __fastcall MonDescParser::EDID_MODES::ObtainSupportedModes(
   __int64 v24; // r9
   int v25; // edx
   __int64 v26; // rcx
-  MonDescParser::EDID_MODES *v27; // r12
+  MonDescParser::EDID_PARSER **v27; // r12
   int v28; // r15d
   int v29; // ecx
   MonDescParser::EDID_PARSER *v30; // rax
@@ -258,7 +258,7 @@ LABEL_38:
       }
     }
   }
-  v27 = (MonDescParser::EDID_MODES *)this;
+  v27 = this;
   v28 = v13;
   v29 = LOBYTE(v44[0]);
   if ( (unsigned __int16)v12 < v46[0] )
@@ -274,9 +274,7 @@ LABEL_38:
   *(_DWORD *)v47 = v31;
   while ( (unsigned __int16)v28 < v31 )
   {
-    if ( (unsigned int)MonDescParser::EDID_PARSER::GetBlockType(
-                         *(MonDescParser::EDID_PARSER **)v27,
-                         (unsigned __int16)v28) == 2 )
+    if ( (unsigned int)MonDescParser::EDID_PARSER::GetBlockType(*v27, (unsigned __int16)v28) == 2 )
     {
       IterAtElement = MonDescParser::EDID_PARSER::GetIterAtElement(v33, v32);
       MonDescParser::EDID_PARSER_CEA_861_EXT::ChangeCEABlock(
@@ -293,7 +291,7 @@ LABEL_38:
             ++j )
       {
         result = MonDescParser::EDID_MODES::ModeFromDetailedTimingBlock(
-                   v27,
+                   (MonDescParser::EDID_MODES *)v27,
                    (struct MonDescParser::EDID_PARSER_DETAILED_TIMING *)v48,
                    v4);
         v35 = 0LL;
@@ -345,7 +343,7 @@ LABEL_38:
           }
         }
       }
-      v27 = (MonDescParser::EDID_MODES *)this;
+      v27 = this;
       v28 = *(_DWORD *)v45;
     }
     v31 = *(_DWORD *)v47;

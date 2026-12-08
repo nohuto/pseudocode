@@ -50,7 +50,7 @@ __int64 __fastcall DpiPdoAddPdo(
   PIO_WORKITEM WorkItem; // rax
   unsigned int **v31; // rax
   int v32; // eax
-  char v33; // al
+  char v33; // r9
   int PhysicalMonitor; // eax
   _QWORD *v35; // rax
   PVOID *v36; // rcx
@@ -187,11 +187,11 @@ LABEL_25:
         WdLogGlobalForLineNumber = 465;
         goto LABEL_54;
       }
-      *((_QWORD *)DeviceExtension + 14) = &DpiPdoDispatchInternalIoctl;
+      *((_QWORD *)DeviceExtension + 14) = DpiPdoDispatchInternalIoctl;
       *((_QWORD *)DeviceExtension + 117) = a2;
       *((_QWORD *)DeviceExtension + 16) = DpiPdoDispatchPnp;
       *((_QWORD *)DeviceExtension + 17) = DpiPdoDispatchPower;
-      *((_QWORD *)DeviceExtension + 15) = &DpiPdoDispatchIoctl;
+      *((_QWORD *)DeviceExtension + 15) = DpiPdoDispatchIoctl;
       *((_QWORD *)DeviceExtension + 36) = DpiPdoHandleStartDevice;
       *((_QWORD *)DeviceExtension + 40) = DpiPdoHandleStopDevice;
       *((_QWORD *)DeviceExtension + 45) = DpiPdoHandleQueryCapabilities;
@@ -271,7 +271,7 @@ LABEL_47:
         }
       }
 LABEL_48:
-      DeviceIdFromDescriptor = DpiPdoGetDeviceIdFromDescriptor((__int64)DeviceObject, (__int64)Source1);
+      DeviceIdFromDescriptor = DpiPdoGetDeviceIdFromDescriptor(DeviceObject, (__int64)Source1);
       if ( DeviceIdFromDescriptor < 0 )
       {
         if ( DeviceExtension[124] != 1 )

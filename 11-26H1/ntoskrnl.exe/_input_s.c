@@ -14,7 +14,7 @@ __int64 __fastcall input_s(FILE *a1, unsigned __int8 *a2, _BYTE **a3)
 {
   int v3; // ebx
   unsigned __int8 *v4; // r15
-  __int64 v5; // r11
+  FILE *v5; // r11
   unsigned __int8 v6; // cl
   unsigned int v7; // r10d
   int v8; // r13d
@@ -83,7 +83,7 @@ __int64 __fastcall input_s(FILE *a1, unsigned __int8 *a2, _BYTE **a3)
   v3 = 0;
   v4 = a2;
   v57 = 0;
-  v5 = (__int64)a1;
+  v5 = a1;
   if ( !a2 || !a1 )
   {
     xHalTimerWatchdogStop(0LL, 0LL, 0LL, 0LL, 0LL);
@@ -117,7 +117,7 @@ __int64 __fastcall input_s(FILE *a1, unsigned __int8 *a2, _BYTE **a3)
         {
           break;
         }
-        v5 = (__int64)a1;
+        v5 = a1;
         if ( (pctype[(unsigned __int8)v10] & 8) == 0 )
         {
           ungetc_nolock(v10, a1);
@@ -468,7 +468,7 @@ LABEL_117:
             goto LABEL_120;
           }
           v56 = ++v8;
-          v3 = inc((__int64)v22);
+          v3 = inc(v22);
           v57 = v3;
 LABEL_111:
           v34 = v59;
@@ -492,7 +492,7 @@ LABEL_111:
       else
       {
         v56 = ++v8;
-        v3 = inc((__int64)v22);
+        v3 = inc(v22);
         v57 = v3;
       }
 LABEL_101:
@@ -501,7 +501,7 @@ LABEL_101:
         goto LABEL_111;
       }
       v56 = ++v8;
-      v3 = inc((__int64)a1);
+      v3 = inc(a1);
       v57 = v3;
       if ( (((_BYTE)v3 - 88) & 0xDF) != 0 )
       {
@@ -530,7 +530,7 @@ LABEL_101:
       else
       {
         v56 = ++v8;
-        v35 = inc((__int64)a1);
+        v35 = inc(a1);
         v34 = v59;
         v3 = v35;
         v57 = v35;
@@ -592,7 +592,7 @@ LABEL_156:
             }
           }
           v56 = ++v8;
-          v42 = inc((__int64)a1);
+          v42 = inc(a1);
           v34 = v59;
           v3 = v42;
           v57 = v42;
@@ -672,7 +672,7 @@ LABEL_136:
           }
         }
         v56 = ++v8;
-        v39 = inc((__int64)a1);
+        v39 = inc(a1);
         v34 = v59;
         v3 = v39;
         v57 = v39;
@@ -726,7 +726,7 @@ LABEL_192:
       {
         goto LABEL_206;
       }
-      v5 = (__int64)a1;
+      v5 = a1;
       continue;
     }
     break;
@@ -734,7 +734,7 @@ LABEL_192:
   if ( v24 == 99 || v24 == 123 )
   {
     v56 = ++v8;
-    v3 = inc((__int64)a1);
+    v3 = inc(a1);
     v57 = v3;
   }
   else
@@ -742,7 +742,7 @@ LABEL_192:
     do
     {
       ++v8;
-      v3 = inc((__int64)v22);
+      v3 = inc(v22);
       if ( v3 == -1 )
       {
         break;

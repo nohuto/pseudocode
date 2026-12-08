@@ -13,7 +13,7 @@
 void __fastcall ndisWdmSetBusySync(struct _NDIS_MINIPORT_BLOCK *a1, unsigned int a2, int a3)
 {
   __int16 v3; // r14
-  __int64 SelectiveSuspend; // rdi
+  struct _NDIS_SELECTIVE_SUSPEND *SelectiveSuspend; // rdi
   KIRQL v8; // al
   int v9; // ecx
   KIRQL v10; // r15
@@ -22,7 +22,7 @@ void __fastcall ndisWdmSetBusySync(struct _NDIS_MINIPORT_BLOCK *a1, unsigned int
   __int64 v13; // [rsp+30h] [rbp-38h]
 
   v3 = 0;
-  SelectiveSuspend = (__int64)a1->SelectiveSuspend;
+  SelectiveSuspend = a1->SelectiveSuspend;
   if ( (a1->Flags & 0x80u) != 0 )
   {
     NT_ASSERT("(!(MINIPORT_TEST_FLAG(Miniport, 0x00000080)))");
@@ -30,7 +30,7 @@ void __fastcall ndisWdmSetBusySync(struct _NDIS_MINIPORT_BLOCK *a1, unsigned int
   while ( 1 )
   {
     v8 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SelectiveSuspend);
-    v9 = *(_DWORD *)(SelectiveSuspend + 504);
+    v9 = *((_DWORD *)SelectiveSuspend + 126);
     v10 = v8;
     if ( (v9 & 0x14) == 0 || (v9 & 0x200) != 0 )
     {
@@ -65,7 +65,7 @@ void __fastcall ndisWdmSetBusySync(struct _NDIS_MINIPORT_BLOCK *a1, unsigned int
     ndisCancelIdleRequestSync(a1, a2, a3, 1);
     ++v3;
   }
-  ndisIncrementSyncIdleCountersLocked(SelectiveSuspend, a2, a3);
-  ndisSelectiveSuspendSetResumeBusyReason((_DWORD *)SelectiveSuspend, 0, a2, a3);
+  ndisIncrementSyncIdleCountersLocked((__int64)SelectiveSuspend, a2, a3);
+  ndisSelectiveSuspendSetResumeBusyReason(SelectiveSuspend, 0, a2, a3);
   KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v10);
 }

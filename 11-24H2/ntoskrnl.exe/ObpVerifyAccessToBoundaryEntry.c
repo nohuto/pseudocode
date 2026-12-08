@@ -56,12 +56,12 @@ _BOOL8 __fastcall ObpVerifyAccessToBoundaryEntry(unsigned __int8 *a1, __int64 a2
     v8 = SeAccessCheckWithHint(
            (__int64)&SecurityDescriptor,
            1,
-           a2,
+           (struct _SECURITY_SUBJECT_CONTEXT *)a2,
            1,
            983055,
            0,
            0LL,
-           &ObpDirectoryObjectType->TypeInfo.GenericMapping.GenericRead,
+           &ObpDirectoryObjectType->TypeInfo.GenericMapping,
            KeGetCurrentThread()->PreviousMode,
            &v12,
            (int *)(a2 + 48));
@@ -95,12 +95,12 @@ _BOOL8 __fastcall ObpVerifyAccessToBoundaryEntry(unsigned __int8 *a1, __int64 a2
     v8 = SeAccessCheckWithHint(
            (__int64)&SecurityDescriptor,
            1,
-           a2,
+           (struct _SECURITY_SUBJECT_CONTEXT *)a2,
            1,
            983055,
            0,
            0LL,
-           &ObpDirectoryObjectType->TypeInfo.GenericMapping.GenericRead,
+           &ObpDirectoryObjectType->TypeInfo.GenericMapping,
            KeGetCurrentThread()->PreviousMode,
            &v12,
            (int *)(a2 + 48));

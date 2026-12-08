@@ -57,8 +57,8 @@ __int64 __fastcall CSearchPageText::LayoutInitialized(CSearchPageText *this)
               v4 = v8;
               CDPA<IShellItem,CTContainer_PolicyUnOwned<IShellItem>>::DestroyCallback((struct _DPA **)this + 1);
               CSearchPageText::_CheckSingleSubQuery((CSearchPageText *)((char *)this - 224), v4, v3, 1);
-              SafeRelease<IUpdatableItemSet>((__int64 *)&v8);
-              SafeRelease<IUpdatableItemSet>((__int64 *)&v9);
+              SafeRelease<IUpdatableItemSet>((IUnknown *)&v8);
+              SafeRelease<IUpdatableItemSet>((IUnknown *)&v9);
             }
           }
           else

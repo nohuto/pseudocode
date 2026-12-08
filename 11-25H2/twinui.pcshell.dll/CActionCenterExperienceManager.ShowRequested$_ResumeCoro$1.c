@@ -128,7 +128,7 @@ LABEL_10:
 LABEL_15:
       winrt::impl::apartment_awaiter::await_resume((winrt::impl::apartment_awaiter *)(a1 + 32));
       v7 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-             (__int64 *)(*((_QWORD *)a1 + 74) + 608LL),
+             (RTL_SRWLOCK *)(*((_QWORD *)a1 + 74) + 608LL),
              (_QWORD *)a1 + 6);
       v8 = winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction(v7);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 48));
@@ -137,7 +137,7 @@ LABEL_15:
       v9 = a1 + 9;
       *((_QWORD *)a1 + 74) = a1 + 9;
       v10 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-              (__int64 *)(a1 + 617),
+              (RTL_SRWLOCK *)(a1 + 617),
               (_QWORD *)a1 + 8);
       v11 = *winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions2<winrt::WindowsUdk::UI::Shell::ShowShellViewOptions>::AnimationProperties(
                (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v10,
@@ -147,7 +147,7 @@ LABEL_15:
       if ( v11 )
       {
         v12 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                (__int64 *)(*((_QWORD *)a1 + 72) + 608LL),
+                (RTL_SRWLOCK *)(*((_QWORD *)a1 + 72) + 608LL),
                 (_QWORD *)a1 + 10);
         v13 = winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions2<winrt::WindowsUdk::UI::Shell::ShowShellViewOptions>::AnimationProperties(
                 (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v12,
@@ -159,7 +159,7 @@ LABEL_15:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 80));
         *((_QWORD *)a1 + 74) = v9;
         v16 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                (__int64 *)(a1 + 617),
+                (RTL_SRWLOCK *)(a1 + 617),
                 (_QWORD *)a1 + 12);
         v17 = winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions2<winrt::WindowsUdk::UI::Shell::ShowShellViewOptions>::AnimationProperties(
                 (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v16,
@@ -171,7 +171,7 @@ LABEL_15:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 96));
         *((_QWORD *)a1 + 74) = v9;
         v18 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                (__int64 *)(a1 + 617),
+                (RTL_SRWLOCK *)(a1 + 617),
                 (_QWORD *)a1 + 16);
         v19 = winrt::impl::consume_WindowsUdk_UI_Shell_IShowShellViewOptions2<winrt::WindowsUdk::UI::Shell::ShowShellViewOptions>::AnimationProperties(
                 (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v18,
@@ -210,7 +210,7 @@ LABEL_15:
       {
         *((_QWORD *)a1 + 74) = v9;
         v22 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                (__int64 *)(a1 + 617),
+                (RTL_SRWLOCK *)(a1 + 617),
                 (_QWORD *)a1 + 64);
         v23 = (int *)winrt::impl::consume_Windows_UI_WindowManagement_IDisplayRegion<winrt::Windows::UI::WindowManagement::IDisplayRegion>::WorkAreaOffset(
                        v22,
@@ -262,7 +262,7 @@ LABEL_15:
       wil::ActivityBase<NotificationCenterLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)a1 + 22);
       LOBYTE(v32) = 1;
       winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-        (__int64 *)(*((_QWORD *)a1 + 72) + 608LL),
+        (struct IUnknown *)(*((_QWORD *)a1 + 72) + 608LL),
         v32);
       winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::Show((__int64 *)a1 + 2);
       NotificationCenterUITelemetry::NotificationCenterTelemetry::LaunchActionCenter::~LaunchActionCenter((volatile signed __int32 **)a1 + 22);

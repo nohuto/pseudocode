@@ -8,17 +8,17 @@
  *     DSA_GetItemPtr
  */
 
-__int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
+__int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, struct tagPROPVARIANT *a2)
 {
   int v3; // r14d
   HRESULT v5; // edi
-  struct _DSA *v6; // rcx
+  HDSA v6; // rcx
   int v7; // ebx
   __int16 v8; // r15
   int v9; // eax
   int v10; // r9d
   int v11; // eax
-  _QWORD *v12; // rsi
+  BYTE *v12; // rsi
   int v13; // ebx
   const PROPVARIANT *ItemPtr; // rax
   LONG lVal; // eax
@@ -30,8 +30,8 @@ __int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
 
   v3 = 0;
   v5 = -2147024809;
-  *(_OWORD *)a2 = 0LL;
-  *(_QWORD *)(a2 + 16) = 0LL;
+  *(_OWORD *)&a2->vt = 0LL;
+  a2->bstrblobVal.pData = 0LL;
   if ( a1 )
   {
     v6 = *a1;
@@ -58,7 +58,7 @@ __int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
         {
           v5 = -2147024882;
           v19 = 0LL;
-          v12 = CoTaskMemAlloc((unsigned int)(v7 * v11));
+          v12 = (BYTE *)CoTaskMemAlloc((unsigned int)(v7 * v11));
           if ( v12 )
           {
             v13 = 0;
@@ -69,8 +69,8 @@ __int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
               if ( v3 >= v20 )
               {
                 LOWORD(v19) = v8 | 0x1000;
-                *(_OWORD *)a2 = v19;
-                *(_QWORD *)(a2 + 16) = v12;
+                *(_OWORD *)&a2->vt = v19;
+                a2->bstrblobVal.pData = v12;
                 return (unsigned int)v5;
               }
               ItemPtr = (const PROPVARIANT *)DSA_GetItemPtr(*a1, v3);
@@ -102,7 +102,7 @@ LABEL_33:
 LABEL_45:
                       bstrVal = ItemPtr->bstrVal;
 LABEL_46:
-                      v12[v3] = bstrVal;
+                      *(_QWORD *)&v12[8 * v3] = bstrVal;
                       goto LABEL_29;
                     case 31:
                       ppszOut = 0LL;
@@ -126,7 +126,7 @@ LABEL_46:
                   {
                     goto LABEL_38;
                   }
-                  *(_OWORD *)&v12[2 * v3] = *QuadPart;
+                  *(_OWORD *)&v12[16 * v3] = *QuadPart;
                   goto LABEL_29;
                 }
                 if ( (ItemPtr->vt || v8 != 1) && (ItemPtr->vt != 1 || v8) )
@@ -144,7 +144,7 @@ LABEL_15:
                 {
                   lVal = ItemPtr->lVal;
 LABEL_31:
-                  *((_DWORD *)v12 + v3) = lVal;
+                  *(_DWORD *)&v12[4 * v3] = lVal;
                   goto LABEL_29;
                 }
                 if ( v8 == 5 )
@@ -158,7 +158,7 @@ LABEL_38:
                   goto LABEL_39;
                 }
               }
-              *((_WORD *)v12 + v3) = ItemPtr->iVal;
+              *(_WORD *)&v12[2 * v3] = ItemPtr->iVal;
 LABEL_29:
               DWORD2(v19) = ++v13;
 LABEL_39:

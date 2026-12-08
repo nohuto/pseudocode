@@ -64,7 +64,13 @@
  *     memset
  */
 
-void __fastcall EtwpLogKernelEvent(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4, __int16 a5, int a6)
+void __fastcall EtwpLogKernelEvent(
+        struct _EVENT_DATA_DESCRIPTOR *a1,
+        __int64 a2,
+        unsigned int a3,
+        unsigned int a4,
+        __int16 a5,
+        int a6)
 {
   __int64 v6; // r15
   unsigned int v7; // r13d
@@ -77,7 +83,7 @@ void __fastcall EtwpLogKernelEvent(__int64 a1, __int64 a2, unsigned int a3, unsi
   unsigned int v17; // r10d
   __m128i v18; // xmm5
   __m128i v19; // xmm4
-  unsigned int v20; // r15d
+  int v20; // r15d
   __int64 v21; // r9
   __m128i v22; // xmm3
   __int64 v23; // r9
@@ -86,14 +92,14 @@ void __fastcall EtwpLogKernelEvent(__int64 a1, __int64 a2, unsigned int a3, unsi
   __int64 v26; // rcx
   __m128i v27; // xmm4
   __m128i v28; // xmm4
-  _DWORD *v29; // rcx
+  ULONG *p_Size; // rcx
   __int64 v30; // rdx
   __int64 v31; // rax
   _DWORD *v32; // r8
   char *v33; // rax
   char *v34; // r12
   __int64 v35; // r14
-  unsigned int v36; // edi
+  int v36; // edi
   __int16 v37; // r15
   signed __int64 *v38; // roff
   signed __int64 v39; // rax
@@ -164,30 +170,24 @@ void __fastcall EtwpLogKernelEvent(__int64 a1, __int64 a2, unsigned int a3, unsi
       v20 = 2;
       do
       {
-        v21 = 2LL * v17;
+        v21 = v17;
         v17 += 8;
-        v22 = _mm_unpacklo_epi32(
-                _mm_cvtsi32_si128(*(_DWORD *)(a1 + 8 * v21 + 8)),
-                _mm_cvtsi32_si128(*(_DWORD *)(a1 + 16LL * (v20 - 1) + 8)));
-        v23 = 2LL * (v20 + 5);
-        v24 = 2LL * (v20 + 3);
-        v25 = _mm_cvtsi32_si128(*(_DWORD *)(a1 + 16LL * (v20 + 4) + 8));
+        v22 = _mm_unpacklo_epi32(_mm_cvtsi32_si128(a1[v21].Size), _mm_cvtsi32_si128(a1[v20 - 1].Size));
+        v23 = (unsigned int)(v20 + 5);
+        v24 = (unsigned int)(v20 + 3);
+        v25 = _mm_cvtsi32_si128(a1[v20 + 4].Size);
         v18 = _mm_add_epi32(
                 v18,
                 _mm_unpacklo_epi64(
                   v22,
-                  _mm_unpacklo_epi32(
-                    _mm_cvtsi32_si128(*(_DWORD *)(a1 + 16LL * v20 + 8)),
-                    _mm_cvtsi32_si128(*(_DWORD *)(a1 + 16LL * (v20 + 1) + 8)))));
-        v26 = 2LL * (v20 + 2);
+                  _mm_unpacklo_epi32(_mm_cvtsi32_si128(a1[v20].Size), _mm_cvtsi32_si128(a1[v20 + 1].Size))));
+        v26 = (unsigned int)(v20 + 2);
         v20 += 8;
         v19 = _mm_add_epi32(
                 v19,
                 _mm_unpacklo_epi64(
-                  _mm_unpacklo_epi32(
-                    _mm_cvtsi32_si128(*(_DWORD *)(a1 + 8 * v26 + 8)),
-                    _mm_cvtsi32_si128(*(_DWORD *)(a1 + 8 * v24 + 8))),
-                  _mm_unpacklo_epi32(v25, _mm_cvtsi32_si128(*(_DWORD *)(a1 + 8 * v23 + 8)))));
+                  _mm_unpacklo_epi32(_mm_cvtsi32_si128(a1[v26].Size), _mm_cvtsi32_si128(a1[v24].Size)),
+                  _mm_unpacklo_epi32(v25, _mm_cvtsi32_si128(a1[v23].Size))));
       }
       while ( v17 < (a4 & 0xFFFFFFF8) );
       v27 = _mm_add_epi32(v19, v18);
@@ -197,12 +197,12 @@ void __fastcall EtwpLogKernelEvent(__int64 a1, __int64 a2, unsigned int a3, unsi
       if ( v17 < a4 )
       {
 LABEL_12:
-        v29 = (_DWORD *)(16LL * v17 + a1 + 8);
+        p_Size = &a1[v17].Size;
         v30 = a4 - v17;
         do
         {
-          v16 += *v29;
-          v29 += 4;
+          v16 += *p_Size;
+          p_Size += 4;
           --v30;
         }
         while ( v30 );
@@ -298,16 +298,16 @@ LABEL_19:
       }
       while ( 1 )
       {
-        v35 = *(unsigned int *)(a1 + 8);
+        v35 = a1->Size;
         if ( (unsigned int)v35 > v16 )
         {
           break;
         }
-        memmove(v34, *(const void **)a1, (unsigned int)v35);
+        memmove(v34, (const void *)a1->Ptr, (unsigned int)v35);
         v34 += v35;
         v16 -= v35;
         ++v7;
-        a1 += 16LL;
+        ++a1;
         if ( v7 >= a4 )
         {
           v15 = v56;

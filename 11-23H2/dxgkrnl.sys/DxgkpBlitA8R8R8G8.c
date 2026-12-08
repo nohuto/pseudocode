@@ -99,7 +99,7 @@ __int64 __fastcall DxgkpBlitA8R8R8G8(
   int v82; // r11d
   int v83; // r9d
   int v84; // edx
-  LONG v85; // ecx
+  int v85; // ecx
   LONG v86; // r8d
   struct _UFIXPOINT_PIXEL *v87; // r8
   _DWORD *v88; // rdx
@@ -129,16 +129,16 @@ __int64 __fastcall DxgkpBlitA8R8R8G8(
   LONG v112; // [rsp+60h] [rbp-78h]
   int v113; // [rsp+60h] [rbp-78h]
   int v114; // [rsp+64h] [rbp-74h]
-  struct tagRECT v115; // [rsp+68h] [rbp-70h]
+  unsigned __int8 *v115[2]; // [rsp+68h] [rbp-70h]
   unsigned __int8 *v116; // [rsp+68h] [rbp-70h]
   int v117; // [rsp+78h] [rbp-60h]
   LONG v118; // [rsp+7Ch] [rbp-5Ch]
   int v119; // [rsp+7Ch] [rbp-5Ch]
   unsigned int v120; // [rsp+80h] [rbp-58h]
-  LONG v121; // [rsp+84h] [rbp-54h]
+  int v121; // [rsp+84h] [rbp-54h]
   unsigned __int8 *v122; // [rsp+88h] [rbp-50h]
   unsigned __int8 *v123; // [rsp+88h] [rbp-50h]
-  LONG v124; // [rsp+88h] [rbp-50h]
+  int v124; // [rsp+88h] [rbp-50h]
   unsigned __int8 *v125; // [rsp+90h] [rbp-48h]
   struct _UFIXPOINT_PIXEL *v126; // [rsp+98h] [rbp-40h]
   struct _UFIXPOINT_PIXEL *v127; // [rsp+98h] [rbp-40h]
@@ -164,8 +164,8 @@ __int64 __fastcall DxgkpBlitA8R8R8G8(
     case D3DKMDT_VPPR_IDENTITY:
       break;
     case D3DKMDT_VPPR_ROTATE90:
-      v115.left = a9->top;
-      v22 = v115.left;
+      LODWORD(v115[0]) = a9->top;
+      v22 = (LONG)v115[0];
       v21 = a2 - right;
       v20 = a4;
       a4 = -4;
@@ -177,7 +177,7 @@ __int64 __fastcall DxgkpBlitA8R8R8G8(
       goto LABEL_20;
     case D3DKMDT_VPPR_ROTATE180:
       v22 = a2 - right;
-      v115.left = a2 - right;
+      LODWORD(v115[0]) = a2 - right;
       v21 = v12 - bottom;
       right = v12 - top;
       bottom = a2 - left;
@@ -188,20 +188,20 @@ __int64 __fastcall DxgkpBlitA8R8R8G8(
 LABEL_20:
       v117 = a4;
       v19 = &v38[4 * v37];
-      v115.bottom = right;
-      *(_QWORD *)&v115.top = __PAIR64__(bottom, v21);
+      HIDWORD(v115[1]) = right;
+      *(unsigned __int8 **)((char *)v115 + 4) = (unsigned __int8 *)__PAIR64__(bottom, v21);
       goto LABEL_7;
     case D3DKMDT_VPPR_ROTATE270:
-      v115.top = a9->left;
+      HIDWORD(v115[0]) = a9->left;
       v10 = a3;
-      v115.bottom = a9->right;
+      HIDWORD(v115[1]) = a9->right;
       a4 = 4;
       v22 = a3 - bottom;
       v117 = 4;
-      v115.left = v12 - bottom;
+      LODWORD(v115[0]) = v12 - bottom;
       bottom = v12 - top;
       v12 = a2;
-      v115.right = bottom;
+      LODWORD(v115[1]) = bottom;
       v20 = -v11;
       v21 = a9->left;
       v19 = &a1[v11 * (v10 - 1)];
@@ -210,7 +210,7 @@ LABEL_20:
   v117 = a4;
   v19 = a1;
   v20 = 4;
-  v115 = *a9;
+  *(struct tagRECT *)v115 = *a9;
   right = HIDWORD(*(unsigned __int128 *)a9);
   bottom = *(_QWORD *)&a9->right;
   v21 = HIDWORD(*(_QWORD *)&a9->left);
@@ -228,13 +228,13 @@ LABEL_7:
   v114 = v26;
   v118 = v25 + v112;
   a10->left = v25 + v112;
-  v28 = HIDWORD(*(_QWORD *)&v115.left);
-  v110 = (v18 - v106) * v115.top / v12;
+  v28 = (unsigned __int64)v115[0] >> 32;
+  v110 = (v18 - v106) * HIDWORD(v115[0]) / v12;
   a10->top = v106 + v110;
   v29 = (v10 + v24 - 1) / v10 + v112;
-  *(_QWORD *)&v115.left = HIDWORD(*(_QWORD *)&v115.right);
+  v115[0] = (unsigned __int8 *)((unsigned __int64)v115[1] >> 32);
   a10->right = v29;
-  v129 = (v18 - v106) * v115.bottom;
+  v129 = (v18 - v106) * HIDWORD(v115[1]);
   a10->bottom = v106 + (v12 + v129 - 1) / v12;
   v30 = &a6[4 * v118 + a7 * (v106 + v110)];
   v31 = v23;
@@ -244,7 +244,7 @@ LABEL_7:
     if ( v121 == v12 )
     {
       v32 = &v19[a4 * (int)v28 + v109 * v20];
-      if ( (int)v28 < v115.left )
+      if ( (int)v28 < SLODWORD(v115[0]) )
       {
         v33 = (unsigned int)(4 * (v26 - v109));
         v34 = (unsigned int)(right - v28);

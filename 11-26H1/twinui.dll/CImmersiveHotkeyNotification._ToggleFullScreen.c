@@ -40,7 +40,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_ToggleFullScreen(CImmersiveHot
   {
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-    v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v18);
+    v6 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v18);
     v5 = IUnknown_QueryService(
            *v6,
            (const GUID *const)&SID_FullScreenManager,

@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CShellExperienceMa
   CShellExperienceManagerFactory *v2; // rax
   CShellExperienceManagerFactory *v3; // rbx
   int CanCastTo; // edi
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _DWORD *v7; // r9
   CShellExperienceManagerFactory *v8; // [rsp+40h] [rbp+8h] BYREF
   CShellExperienceManagerFactory *v9; // [rsp+48h] [rbp+10h] BYREF

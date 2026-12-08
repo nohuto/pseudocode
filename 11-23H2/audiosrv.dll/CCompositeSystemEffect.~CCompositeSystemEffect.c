@@ -58,6 +58,6 @@ void __fastcall CCompositeSystemEffect::~CCompositeSystemEffect(CCompositeSystem
   }
   *v7 = 0;
   *((_DWORD *)this + 29) = 0;
-  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((__int64)this + 88);
+  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((struct _GUID *)((char *)this + 88));
   *((_DWORD *)this + 15) = -1073741823;
 }

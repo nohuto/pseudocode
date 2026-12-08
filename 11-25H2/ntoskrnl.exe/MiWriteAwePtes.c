@@ -105,7 +105,7 @@ void *__fastcall MiWriteAwePtes(
   int v74; // [rsp+34h] [rbp-CCh]
   int v75; // [rsp+38h] [rbp-C8h]
   int v76; // [rsp+3Ch] [rbp-C4h]
-  __int64 v77; // [rsp+40h] [rbp-C0h]
+  unsigned __int64 v77; // [rsp+40h] [rbp-C0h]
   int v78; // [rsp+48h] [rbp-B8h]
   int v79; // [rsp+4Ch] [rbp-B4h]
   int v80; // [rsp+50h] [rbp-B0h]
@@ -124,9 +124,9 @@ void *__fastcall MiWriteAwePtes(
   unsigned int v93; // [rsp+B4h] [rbp-4Ch]
   unsigned __int64 v94; // [rsp+B8h] [rbp-48h]
   unsigned __int64 v95; // [rsp+C0h] [rbp-40h]
-  struct _LIST_ENTRY **p_Blink; // [rsp+C8h] [rbp-38h]
+  _KPROCESS *v96; // [rsp+C8h] [rbp-38h]
   __int64 v97; // [rsp+D0h] [rbp-30h]
-  _QWORD *v98; // [rsp+D8h] [rbp-28h]
+  __int64 v98; // [rsp+D8h] [rbp-28h]
   __int64 v99; // [rsp+E0h] [rbp-20h]
   int v100; // [rsp+E8h] [rbp-18h]
   char *v101; // [rsp+F0h] [rbp-10h]
@@ -148,8 +148,8 @@ void *__fastcall MiWriteAwePtes(
   v87 = a4;
   v85 = v9;
   memset_0(&v90, 0, 0xB8uLL);
-  v98 = (_QWORD *)a1;
-  p_Blink = &Process[2].ReadyListHead.Blink;
+  v98 = a1;
+  v96 = (_KPROCESS *)((char *)Process + 1024);
   v106 = v9;
   v11 = *(_DWORD *)(v9 + 8);
   v89 = *(_QWORD *)(v9 + 16);
@@ -273,7 +273,7 @@ void *__fastcall MiWriteAwePtes(
         {
           AweNode = MiGetAweNode(v17);
           *((_BYTE *)AweNode + 64) = 0;
-          v98 = AweNode;
+          v98 = (__int64)AweNode;
           v32 = AweNode[3];
           v97 = v32;
           if ( (v11 & 1) != 0 )
@@ -336,8 +336,7 @@ void *__fastcall MiWriteAwePtes(
       }
       if ( (v93 & 4) != 0 )
       {
-        LOBYTE(v42) = v107;
-        MiUnlockWorkingSetShared(p_Blink, v42);
+        MiUnlockWorkingSetShared((__int64)v96, v107);
         goto LABEL_51;
       }
 LABEL_52:
@@ -358,11 +357,11 @@ LABEL_52:
           }
         }
       }
-      v107 = MiLockWorkingSetShared((__int64)p_Blink);
+      v107 = MiLockWorkingSetShared(v96);
       if ( v104 >= 1 )
       {
         v49 = MiGetLeafVa(v36);
-        v50 = MiFastLockLeafPageTable((__int64)p_Blink, v49, 8u);
+        v50 = MiFastLockLeafPageTable((__int64)v96, v49, 8u);
         v19 = 0LL;
         if ( v50 )
         {
@@ -378,7 +377,7 @@ LABEL_52:
               v51 = ((v51 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
             }
           }
-          MiUnlockPageTable((__int64)p_Blink, v51);
+          MiUnlockPageTable((__int64)v96, v51);
         }
       }
       MiMakeSystemAddressValid(v36, v29, v107, 0);
@@ -498,7 +497,7 @@ LABEL_64:
         }
       }
 LABEL_95:
-      MiWriteAweClusterPte((__int64)p_Blink, (volatile signed __int64 *)v36, v41, v53, v105);
+      MiWriteAweClusterPte((__int64)v96, (volatile signed __int64 *)v36, v41, v53, v105);
       v19 = 0LL;
       v61 = -1LL;
       if ( !v55 )

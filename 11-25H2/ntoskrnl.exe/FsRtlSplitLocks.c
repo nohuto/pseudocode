@@ -8,34 +8,34 @@
  *     RtlRealSuccessor
  */
 
-void __fastcall FsRtlSplitLocks(__int64 a1, _RTL_SPLAY_LINKS *a2, unsigned __int64 *a3, _RTL_SPLAY_LINKS **a4)
+void __fastcall FsRtlSplitLocks(RTL_SPLAY_LINKS *a1, _RTL_SPLAY_LINKS *a2, unsigned __int64 *a3, _RTL_SPLAY_LINKS **a4)
 {
   RTL_SPLAY_LINKS *v5; // rbp
   _RTL_SPLAY_LINKS *v6; // rbx
   int v7; // r13d
-  unsigned __int64 v8; // rdi
-  unsigned __int64 v9; // rcx
+  unsigned __int64 RightChild; // rdi
+  _RTL_SPLAY_LINKS *v9; // rcx
   _RTL_SPLAY_LINKS *LeftChild; // rsi
   _RTL_SPLAY_LINKS *Parent; // r14
-  unsigned __int64 v12; // rax
+  _RTL_SPLAY_LINKS *v12; // rax
   _RTL_SPLAY_LINKS *v13; // rax
-  _RTL_SPLAY_LINKS *v14; // rax
+  RTL_SPLAY_LINKS *v14; // rax
   RTL_SPLAY_LINKS *v15; // r15
   _RTL_SPLAY_LINKS *v16; // r14
   PRTL_SPLAY_LINKS v17; // rax
-  _RTL_SPLAY_LINKS *RightChild; // rax
-  unsigned __int64 v19; // [rsp+50h] [rbp+8h]
+  _RTL_SPLAY_LINKS *v18; // rax
+  _RTL_SPLAY_LINKS *v19; // [rsp+50h] [rbp+8h]
 
-  v5 = (RTL_SPLAY_LINKS *)a1;
+  v5 = a1;
   v6 = 0LL;
   v7 = 0;
-  if ( *(_BYTE *)(a1 + 8) )
+  if ( LOBYTE(a1->LeftChild) )
   {
-    v8 = *(_QWORD *)(a1 + 16);
-    a2 = (_RTL_SPLAY_LINKS *)a1;
-    *(_BYTE *)(a1 + 8) = 0;
+    RightChild = (unsigned __int64)a1->RightChild;
+    a2 = a1;
+    LOBYTE(a1->LeftChild) = 0;
 LABEL_4:
-    v9 = *(_QWORD *)(a1 + 16);
+    v9 = a1->RightChild;
     LeftChild = 0LL;
     v19 = v9;
     while ( 1 )
@@ -50,17 +50,17 @@ LABEL_4:
       {
         v6 = Parent[2].Parent;
         LeftChild = Parent->LeftChild;
-        if ( v9 <= v8 )
+        if ( (unsigned __int64)v9 <= RightChild )
         {
           v5->RightChild = v6;
         }
       }
       else
       {
-        v12 = (unsigned __int64)Parent->LeftChild;
-        if ( v12 > (unsigned __int64)v6 && (Parent->RightChild || (_RTL_SPLAY_LINKS *)v12 != LeftChild) )
+        v12 = Parent->LeftChild;
+        if ( v12 > v6 && (Parent->RightChild || v12 != LeftChild) )
         {
-          v14 = (_RTL_SPLAY_LINKS *)ExAllocateFromNPagedLookasideList(&FsRtlLockTreeNodeLookasideList);
+          v14 = (RTL_SPLAY_LINKS *)ExAllocateFromNPagedLookasideList(&FsRtlLockTreeNodeLookasideList);
           v15 = v14;
           if ( v14 )
           {
@@ -84,9 +84,9 @@ LABEL_4:
             v15->Parent = a2->Parent;
             a2->Parent = 0LL;
             v15[2].Parent = v5[2].Parent;
-            RightChild = v5->RightChild;
+            v18 = v5->RightChild;
             v5[2].Parent = a2;
-            v15->RightChild = RightChild;
+            v15->RightChild = v18;
             v5->RightChild = v6;
             if ( v7 )
             {
@@ -107,7 +107,7 @@ LABEL_4:
           }
           LOBYTE(v5->LeftChild) = 1;
         }
-        if ( v9 > v8 && Parent->LeftChild > (_RTL_SPLAY_LINKS *)v8 )
+        if ( (unsigned __int64)v9 > RightChild && Parent->LeftChild > (_RTL_SPLAY_LINKS *)RightChild )
         {
           return;
         }
@@ -115,7 +115,7 @@ LABEL_4:
         if ( v6 < v13 )
         {
           v6 = Parent[2].Parent;
-          if ( v9 <= v8 )
+          if ( (unsigned __int64)v9 <= RightChild )
           {
             v5->RightChild = v13;
           }
@@ -125,9 +125,9 @@ LABEL_10:
       a2 = Parent;
     }
   }
-  v8 = *a3;
+  RightChild = *a3;
   v6 = *a4;
-  if ( *(_QWORD *)a1 && v8 > (unsigned __int64)v6 )
+  if ( a1->Parent && RightChild > (unsigned __int64)v6 )
   {
     goto LABEL_4;
   }

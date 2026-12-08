@@ -41,16 +41,16 @@ __int64 PfpPrefetchDirectoryStream(_QWORD *a1, __int64 a2, __int64 a3, ...)
   __int64 v29; // [rsp+88h] [rbp-40h]
   int v30; // [rsp+D0h] [rbp+8h]
   __int64 v31; // [rsp+E8h] [rbp+20h] BYREF
-  va_list va; // [rsp+E8h] [rbp+20h]
-  __int64 v33; // [rsp+F0h] [rbp+28h]
-  __int64 v34; // [rsp+F8h] [rbp+30h]
+  __int64 v32; // [rsp+F0h] [rbp+28h]
+  __int64 v33; // [rsp+F8h] [rbp+30h]
   va_list va1; // [rsp+100h] [rbp+38h] BYREF
+  va_list va; // [rsp+E8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v31 = va_arg(va1, _QWORD);
+  v32 = va_arg(va1, _QWORD);
   v33 = va_arg(va1, _QWORD);
-  v34 = va_arg(va1, _QWORD);
   v3 = a1[5];
   v5 = a1[3];
   *(_QWORD *)v27 = 0LL;
@@ -64,9 +64,9 @@ __int64 PfpPrefetchDirectoryStream(_QWORD *a1, __int64 a2, __int64 a3, ...)
   *(_DWORD *)v5 = 4;
   v30 = v9;
   LOBYTE(v7) = v9;
-  v10 = v33;
+  v10 = v32;
   v11 = (8 * (unsigned int)(v7 & 7)) | (unsigned __int64)(*(_DWORD *)(*a1 + 28LL) & 7);
-  LODWORD(v7) = v34;
+  LODWORD(v7) = v33;
   *(_QWORD *)(v5 + 8) = v11;
   v12 = PfpOpenHandleCreate((__int64)v27, v3, *(_QWORD *)(v10 + 16), *(_QWORD *)(v10 + 8), 1048577, v7, 0, a2);
   if ( v12 >= 0 )

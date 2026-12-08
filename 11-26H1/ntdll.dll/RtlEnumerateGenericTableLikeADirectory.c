@@ -53,7 +53,7 @@ PVOID RtlEnumerateGenericTableLikeADirectory(
   {
     RestartKey = 0LL;
   }
-  NodeOrParent = FindNodeOrParent((__int64)Table, (__int64)Buffer, &RestartKey);
+  NodeOrParent = FindNodeOrParent(Table, (__int64)Buffer, &RestartKey);
   if ( NodeOrParent == 1 )
   {
     v12 = (__int64)RestartKey;

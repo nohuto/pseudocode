@@ -201,7 +201,7 @@ LABEL_32:
         v34 = 2147549183LL;
         goto LABEL_32;
       }
-      v31 = BackStack::SwitchToCustomLayoutHelper(v32, (__int64)a3, v41, 0, v5);
+      v31 = BackStack::SwitchToCustomLayoutHelper(v32, (IUnknownVtbl *)a3, v41, 0, v5);
       v14 = v31;
       if ( v31 < 0 )
       {

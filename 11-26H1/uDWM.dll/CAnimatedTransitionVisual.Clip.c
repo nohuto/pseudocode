@@ -10,11 +10,11 @@
 __int64 __fastcall CAnimatedTransitionVisual::Clip(CAnimatedTransitionVisual *this, const struct TA_TRANSFORM_CLIP *a2)
 {
   _DWORD *v2; // r8
-  __int64 v3; // rdx
+  signed __int64 v3; // rdx
   __int64 v4; // rcx
   int *v5; // rax
   __int64 v6; // r9
-  int v8; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v8; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (_DWORD *)((char *)this + 760);
   v3 = a2 - this;

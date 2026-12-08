@@ -107,5 +107,5 @@ void __fastcall GraphStreamingResourceManager::InternalRemoveFromCpuManager(Grap
       *(_QWORD *)(v9 + 24) = 0LL;
     }
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((__int64 *)this + 35);
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((struct IUnknown *)this + 35);
 }

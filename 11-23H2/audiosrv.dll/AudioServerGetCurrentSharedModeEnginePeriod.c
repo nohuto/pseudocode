@@ -56,7 +56,7 @@ __int64 __fastcall AudioServerGetCurrentSharedModeEnginePeriod(
   int v17; // eax
   CEndpointStoreCache *v18; // rcx
   int EndpointStore; // eax
-  volatile signed __int32 *v20; // rbx
+  _RTL_CRITICAL_SECTION *v20; // rbx
   int v21; // eax
   struct _GUID v22; // xmm6
   const struct tWAVEFORMATEX *v23; // rax
@@ -204,7 +204,7 @@ LABEL_68:
   v57 = 0LL;
   v65 = 0LL;
   v66 = 0LL;
-  v20 = (volatile signed __int32 *)v58[0];
+  v20 = (_RTL_CRITICAL_SECTION *)v58[0];
   v21 = (*(__int64 (__fastcall **)(_QWORD, __int128 *))(**((_QWORD **)v58[0] + 13) + 88LL))(
           *((_QWORD *)v58[0] + 13),
           &v65);

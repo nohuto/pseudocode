@@ -36,7 +36,7 @@ __int64 __fastcall PiDmGetObject(int a1, unsigned __int16 *a2, _QWORD *a3)
   struct _KTHREAD *CurrentThread; // rax
   int Flink; // r8d
   __int64 v8; // rcx
-  _WORD *v9; // rax
+  unsigned __int16 *v9; // rax
   unsigned int v10; // ebx
   int v12; // ecx
   int v13; // ecx

@@ -14,8 +14,8 @@
 __int64 __fastcall CSimpleHashTable<unsigned short const *,NewMenuEntry *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::_AddUpdateItem(
         __int64 a1,
         int a2,
-        __int64 *a3,
-        _QWORD *a4)
+        HSTRING_HEADER *a3,
+        HSTRING_HEADER *a4)
 {
   void **v4; // rsi
   unsigned int *v6; // rdi
@@ -58,14 +58,14 @@ LABEL_7:
   v13 = CSimpleHashTable<unsigned short const *,NewMenuEntry *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::s_LookupEntry(
           (__int64)*v4,
           *v6,
-          a3);
+          (__int64 *)a3);
   if ( *(_DWORD *)v13 == 1 )
   {
     if ( a2 )
     {
       return (unsigned int)-2147024809;
     }
-    *(_QWORD *)(v13 + 16) = *a4;
+    *(_QWORD *)(v13 + 16) = a4->Reserved.Reserved1;
   }
   else
   {
@@ -73,8 +73,8 @@ LABEL_7:
     {
       --*(_DWORD *)(a1 + 8);
     }
-    *(_QWORD *)(v13 + 8) = *a3;
-    *(_QWORD *)(v13 + 16) = *a4;
+    *(_QWORD *)(v13 + 8) = a3->Reserved.Reserved1;
+    *(_QWORD *)(v13 + 16) = a4->Reserved.Reserved1;
     *(_DWORD *)v13 = 1;
     ++*(_DWORD *)a1;
   }

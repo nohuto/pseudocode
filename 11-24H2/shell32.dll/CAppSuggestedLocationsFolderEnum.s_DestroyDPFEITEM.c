@@ -9,6 +9,6 @@
 __int64 __fastcall CAppSuggestedLocationsFolderEnum::s_DestroyDPFEITEM(void *p, void *pData)
 {
   ILFree(*(LPITEMIDLIST *)p);
-  SafeRelease<IViewSettings>((__int64 *)p + 1);
+  SafeRelease<IViewSettings>((IUnknown *)p + 1);
   return 1LL;
 }

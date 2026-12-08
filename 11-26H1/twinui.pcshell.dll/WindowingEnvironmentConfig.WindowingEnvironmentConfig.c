@@ -25,7 +25,7 @@ __int64 __fastcall WindowingEnvironmentConfig::WindowingEnvironmentConfig(__int6
   *(_DWORD *)(a1 + 56) = 0;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 64),
-    a3);
+    (struct IInspectable *)a3);
   *(_QWORD *)(a1 + 80) = a2;
   if ( a2 )
   {

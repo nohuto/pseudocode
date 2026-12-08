@@ -51,7 +51,7 @@ int __fastcall CreativeFramework::TargetedContentLayoutHelpers::TargetedContentL
       std::_Xbad_function_call();
     }
     v9 = (*(__int64 (__fastcall **)(__int64, __int64 *, _QWORD *))(*(_QWORD *)v8 + 16LL))(v8, v7, v10);
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(v7);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)v7);
     result = WindowsDeleteString(string);
     string = 0LL;
     if ( !v9 )

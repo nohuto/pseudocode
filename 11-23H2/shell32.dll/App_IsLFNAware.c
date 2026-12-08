@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=1
 _BOOL8 __fastcall App_IsLFNAware(const WCHAR *a1)
 {
-  BOOL v2; // edi
+  _BOOL8 v2; // rdi
   unsigned int ExeType; // eax
   __int64 v4; // rcx
   bool v5; // r12
@@ -32,13 +32,13 @@ _BOOL8 __fastcall App_IsLFNAware(const WCHAR *a1)
   int v17; // [rsp+50h] [rbp-20h]
   char *v18; // [rsp+58h] [rbp-18h] BYREF
 
-  v2 = 0;
+  LODWORD(v2) = 0;
   ExeType = GetExeType(a1);
   v4 = 0LL;
   v13 = 0LL;
   if ( (_WORD)ExeType == 17744 || (_WORD)ExeType == 17742 && HIWORD(ExeType) >= 0x400u )
   {
-    v2 = 1;
+    LODWORD(v2) = 1;
     v14 = 0LL;
     v10 = -1LL;
     LODWORD(v15) = -1;
@@ -93,7 +93,7 @@ LABEL_18:
   {
     return v2;
   }
-  v2 = 1;
+  LODWORD(v2) = 1;
 LABEL_19:
   if ( v4 )
   {

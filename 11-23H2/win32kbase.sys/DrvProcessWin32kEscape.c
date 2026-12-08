@@ -427,7 +427,7 @@ LABEL_85:
         {
           goto LABEL_55;
         }
-        v19 = *(_QWORD *)(SGDGetSessionState(v18) + 24);
+        v19 = *(_QWORD *)(SGDGetSessionState() + 24);
         *(_WORD *)Pool2 = *(_WORD *)(v19 + 1248);
         v22 = PsGetCurrentProcessWin32Process(v19, v20, v21);
         if ( v22 )
@@ -455,7 +455,7 @@ LABEL_85:
     }
     if ( *(_DWORD *)Pool2 == 2 )
     {
-      v25 = *(_QWORD *)(SGDGetSessionState(v18) + 24);
+      v25 = *(_QWORD *)(SGDGetSessionState() + 24);
       if ( gbOSTestSigningEnabled )
       {
         *(_DWORD *)(v25 + 1420) = *(_DWORD *)(Pool2 + 4);

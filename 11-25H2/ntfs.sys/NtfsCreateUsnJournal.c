@@ -266,7 +266,7 @@ LABEL_62:
       NtfsAcquireExclusiveVcb(a1, v9, 1);
       v19 = 1;
     }
-    v4 = NtfsFlushVolume(a1);
+    v4 = NtfsFlushVolume((_LIST_ENTRY *)a1, v9, 0x20u);
     v31 = v4;
   }
   while ( v4 == -1073741432 || v4 == -1073741608 );
@@ -306,7 +306,7 @@ LABEL_62:
     {
       NtfsFillVcbVolumeGuid(a1);
     }
-    NtfsRepairGetVolumeId(a1, v9, 0, (__int64)&DestinationString, v30);
+    NtfsRepairGetVolumeId(a1, v9, 0, &DestinationString, v30);
     Length = DestinationString.Length;
     if ( !DestinationString.Length )
     {

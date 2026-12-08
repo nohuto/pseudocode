@@ -61,14 +61,14 @@ struct NDIS_BIND_FILTER_DRIVER **__fastcall ndisBindGetFilterDriver(
         v17 = 0LL;
         *a1 = (struct NDIS_BIND_FILTER_DRIVER *)v10;
 LABEL_11:
-        KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&v17);
+        KRef<NDIS_BIND_FILTER_DRIVER>::unref((KRef<NDIS_BIND_FILTER_DRIVER> *)&v17);
         ExReleasePushLockExclusiveEx(v3, 0);
         KeLeaveCriticalRegion();
         return a1;
       }
       goto LABEL_22;
     }
-    KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&v17);
+    KRef<NDIS_BIND_FILTER_DRIVER>::unref((KRef<NDIS_BIND_FILTER_DRIVER> *)&v17);
     ++v8;
   }
   v17 = 0LL;
@@ -98,7 +98,7 @@ LABEL_11:
 LABEL_22:
   *a1 = 0LL;
 LABEL_23:
-  KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&v17);
+  KRef<NDIS_BIND_FILTER_DRIVER>::unref((KRef<NDIS_BIND_FILTER_DRIVER> *)&v17);
   KLockHolder::~KLockHolder(&v16);
   return a1;
 }

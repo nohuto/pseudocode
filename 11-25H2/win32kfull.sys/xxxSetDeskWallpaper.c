@@ -46,7 +46,7 @@ __int64 __fastcall xxxSetDeskWallpaper(struct _UNICODE_STRING *a1, __int64 a2)
   __int64 v28; // rcx
   void *v29; // rax
   __int64 v30; // rdx
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-238h] BYREF
+  RECT BugCheckParameter3; // [rsp+30h] [rbp-238h] BYREF
   _BYTE v32[4]; // [rsp+40h] [rbp-228h] BYREF
   char v33[524]; // [rsp+44h] [rbp-224h] BYREF
 
@@ -92,9 +92,9 @@ __int64 __fastcall xxxSetDeskWallpaper(struct _UNICODE_STRING *a1, __int64 a2)
      || (CurrentProcess = PsGetCurrentProcess(v20, v19, v21, v22), (unsigned int)PsIsProtectedProcess(CurrentProcess)))
     && ShellWindow )
   {
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)ShellWindow);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)ShellWindow);
     v24 = xxxSendNotifyMessage(ShellWindow, 0x34uLL, (HDC)5, 0LL, 1);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v30);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v30);
   }
   else
   {

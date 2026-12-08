@@ -12,8 +12,8 @@
 
 __int64 __fastcall TcpCanonicalizeUrgentTcbDatagram(
         __int64 a1,
-        __int64 a2,
-        __int64 *a3,
+        GUID *a2,
+        POOL_EXTENDED_PARAMETER *a3,
         int a4,
         unsigned int a5,
         char *a6)
@@ -36,30 +36,30 @@ __int64 __fastcall TcpCanonicalizeUrgentTcbDatagram(
   v14 = UrgentBoundary;
   if ( v12 == UrgentBoundary )
   {
-    return a4 + (unsigned int)TcpTcbReassemblyRetrieveSegments(v11, (__int64 *)a2, (_QWORD **)a3, v12, a4 + v12, a6);
+    return a4 + (unsigned int)TcpTcbReassemblyRetrieveSegments(v11, (__int64 *)a2, a3, v12, a4 + v12, a6);
   }
   v16 = UrgentBoundary - v12;
   v17 = UrgentBoundary - v12;
   while ( 1 )
   {
-    a2 = *(_QWORD *)a2;
-    v18 = *(_DWORD *)(*(_QWORD *)(a2 + 8) + 24LL);
+    a2 = *(GUID **)&a2->Data1;
+    v18 = *(_DWORD *)(*(_QWORD *)a2->Data4 + 24LL);
     if ( v18 > v16 )
     {
       break;
     }
     v16 -= v18;
   }
-  NetioAdvanceNetBuffer(*(_NET_BUFFER **)(a2 + 8), v16);
-  TcpTcbReassemblyInsertSegment(a1, a2, v14, *a6 & 0xFE);
-  NetioRetreatNetBuffer(*(_NET_BUFFER **)(a2 + 8), v16, 0);
-  v19 = *(_QWORD *)(a2 + 8);
-  *a3 = a2;
+  NetioAdvanceNetBuffer(*(_NET_BUFFER **)a2->Data4, v16);
+  TcpTcbReassemblyInsertSegment(a1, (__int64)a2, v14, *a6 & 0xFE);
+  NetioRetreatNetBuffer(*(_NET_BUFFER **)a2->Data4, v16, 0);
+  v19 = *(_QWORD *)a2->Data4;
+  a3->0 = (_POOL_EXTENDED_PARAMETER::$1CCCF39A159DCC80F6C854C119909C8B)a2;
   v20 = *(_DWORD *)(v19 + 24) - v16;
   *(_DWORD *)(v19 + 24) = v16;
   *(_DWORD *)(v19 + 88) += v20;
-  v21 = *(_QWORD **)a2;
-  *(_QWORD *)a2 = 0LL;
+  v21 = *(_QWORD **)&a2->Data1;
+  *(_QWORD *)&a2->Data1 = 0LL;
   while ( v21 )
   {
     TcpTcbReassemblyInsertSegment(a1, (__int64)v21, v14, *a6 & 0xFE);

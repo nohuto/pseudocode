@@ -65,6 +65,6 @@ LABEL_14:
     FsRtlReleasePushLock((signed __int64 *)&PerStreamContext->PushLock);
     return 0;
   }
-  FsRtlReleaseAutoExpandPushLockExclusive((_DWORD *)*p_AePushLock);
+  FsRtlReleaseAutoExpandPushLockExclusive((struct _LIST_ENTRY *)*p_AePushLock);
   return 0;
 }

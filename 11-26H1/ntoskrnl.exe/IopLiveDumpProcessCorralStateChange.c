@@ -28,10 +28,10 @@ void __fastcall IopLiveDumpProcessCorralStateChange(__int64 a1, __int64 a2, __in
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v16; // eax
   signed __int32 v17; // ett
-  unsigned int v18; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v18; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = *(_DWORD *)(a1 + 12);
-  v18 = 0;
+  v18.Value = 0;
   if ( v4 == *(_DWORD *)(a2 + 4) )
   {
     do
@@ -92,7 +92,7 @@ void __fastcall IopLiveDumpProcessCorralStateChange(__int64 a1, __int64 a2, __in
               while ( v17 != v16 );
               if ( (v16 & 0x200000) != 0 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
             _enable();

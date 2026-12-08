@@ -93,7 +93,7 @@ __int64 __fastcall RtlpConvertAclToAutoInherit(
   _SID_IDENTIFIER_AUTHORITY IdentifierAuthority; // [rsp+94h] [rbp-7Ch] BYREF
   ACL *v78; // [rsp+A0h] [rbp-70h]
   HANDLE HeapHandle; // [rsp+A8h] [rbp-68h]
-  __int64 v80; // [rsp+B0h] [rbp-60h]
+  PVOID *v80; // [rsp+B0h] [rbp-60h]
   PVOID BaseAddress; // [rsp+B8h] [rbp-58h]
   PVOID v82; // [rsp+C0h] [rbp-50h] BYREF
   PVOID v83; // [rsp+C8h] [rbp-48h] BYREF
@@ -130,7 +130,7 @@ __int64 __fastcall RtlpConvertAclToAutoInherit(
   ProcessHeap = NtCurrentPeb()->ProcessHeap;
   HeapHandle = ProcessHeap;
   v94 = a7;
-  v80 = (__int64)a8;
+  v80 = a8;
   v93 = a9;
   *(_WORD *)&IdentifierAuthority.Value[4] = 768;
   v15 = RtlInitializeSid(Sid, &IdentifierAuthority, 1u);
@@ -389,7 +389,7 @@ LABEL_60:
             if ( !v54 )
             {
               *v13 |= 0x1000u;
-              v12 = (PVOID *)v80;
+              v12 = v80;
               goto LABEL_111;
             }
 LABEL_75:
@@ -431,8 +431,8 @@ LABEL_80:
                        HeapHandle,
                        NtdllBaseTag + 1310720,
                        v47 + (unsigned int)*((unsigned __int16 *)v82 + 1));
-        v12 = (PVOID *)v80;
-        *(_QWORD *)v80 = v56;
+        v12 = v80;
+        *v80 = v56;
         if ( !v56 )
         {
           v15 = -1073741801;
@@ -462,7 +462,7 @@ LABEL_80:
                 v66 = v61;
                 v67 = Srca;
                 v61 += *v64;
-                ++*(_WORD *)(*(_QWORD *)v80 + 4LL);
+                ++*((_WORD *)*v80 + 2);
                 v68 = 0x80000000;
                 *((_DWORD *)v66 + 1) = v67[1] & v65;
                 for ( i = ~v67[1] & v65; i; v68 = (unsigned int)v68 >> 1 )
@@ -512,9 +512,9 @@ LABEL_80:
           }
           v73 = v82;
           memmove(v61, (char *)v82 + 8, (unsigned int)v55[1] - 8);
-          v12 = (PVOID *)v80;
+          v12 = v80;
           v9 = v78;
-          *(_WORD *)(*(_QWORD *)v80 + 4LL) += v73[2];
+          *((_WORD *)*v80 + 2) += v73[2];
 LABEL_111:
           ProcessHeap = HeapHandle;
 LABEL_112:
@@ -551,7 +551,7 @@ LABEL_66:
       }
     }
     v9 = v78;
-    v12 = (PVOID *)v80;
+    v12 = v80;
     goto LABEL_66;
   }
 LABEL_81:

@@ -21,7 +21,7 @@
  */
 
 // Hidden C++ exception states: #wind=8
-__int64 __fastcall GetPacketSizeConstraints(__int64 a1, __int64 a2, void ***a3)
+__int64 __fastcall GetPacketSizeConstraints(struct IMMDeviceEnumerator *a1, __int64 a2, void ***a3)
 {
   __int128 *v6; // rdi
   char v7; // si
@@ -30,7 +30,7 @@ __int64 __fastcall GetPacketSizeConstraints(__int64 a1, __int64 a2, void ***a3)
   int v10; // ebx
   VARTYPE vt; // ax
   int v12; // eax
-  __int64 (__fastcall *v13)(__int64, LARGE_INTEGER, __int64 **); // rbx
+  HRESULT (__stdcall *GetDevice)(IMMDeviceEnumerator *, LPCWSTR, IMMDevice **); // rbx
   int v14; // eax
   __int64 v15; // rax
   int v16; // eax
@@ -112,9 +112,9 @@ LABEL_38:
       else if ( pvar.vt == 31 )
       {
         v25 = 0LL;
-        v13 = *(__int64 (__fastcall **)(__int64, LARGE_INTEGER, __int64 **))(*(_QWORD *)a1 + 40LL);
+        GetDevice = a1->lpVtbl->GetDevice;
         wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)&v25);
-        v14 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))v13)(a1, (LARGE_INTEGER)pvar.hVal.QuadPart, &v25);
+        v14 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))GetDevice)(a1, (LARGE_INTEGER)pvar.hVal.QuadPart, &v25);
         v10 = v14;
         if ( v14 < 0 )
         {

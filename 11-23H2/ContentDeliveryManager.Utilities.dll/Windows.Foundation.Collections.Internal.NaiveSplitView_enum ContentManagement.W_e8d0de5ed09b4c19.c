@@ -43,10 +43,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
   __int64 v19; // [rsp+80h] [rbp+48h] BYREF
   void *v20; // [rsp+88h] [rbp+50h] BYREF
   __int64 v21; // [rsp+90h] [rbp+58h] BYREF
-  RTL_SRWLOCK *v22; // [rsp+98h] [rbp+60h]
+  __int64 v22; // [rsp+98h] [rbp+60h]
 
   v2 = (RTL_SRWLOCK *)(a1 + 72);
-  v22 = (RTL_SRWLOCK *)(a1 + 72);
+  v22 = a1 + 72;
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 72));
   v4 = (__int64 *)(a1 + 96);
   if ( *(_QWORD *)(a1 + 96) )
@@ -91,7 +91,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<en
               }
               v18[0] = *(_QWORD *)(v7 + 96);
               *(_QWORD *)(v7 + 96) = v13;
-              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v18);
+              Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)v18);
             }
             *(_DWORD *)(v7 + 104) = v12;
             *(_BYTE *)(v7 + 109) = 1;
@@ -125,12 +125,12 @@ LABEL_22:
             {
               Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IVectorView<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::IIterable<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Microsoft::WRL::FtmBase>::Release(v16);
             }
-            v2 = v22;
+            v2 = (RTL_SRWLOCK *)v22;
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::HashMapOptions<enum ContentManagement::WindowPosition,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<enum ContentManagement::WindowPosition>,0,1,0>>>::operator=(
             (__int64 *)(a1 + 88),
             &v19);
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 96));
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 96));
           v6 = 0;
         }
         else

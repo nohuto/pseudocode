@@ -79,8 +79,7 @@ void __fastcall NtOfsLookupSecurityDescriptorInIndex(_LIST_ENTRY *a1, _DWORD *a2
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000032, 0x1F168Au);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741774, LODWORD(a1[6].Flink[6].Blink[11].Flink) + 8, 0, 2037386LL);
-      break;
+      NtfsRaiseStatusInternal(a1, 0xC0000032, (__int64 *)&a1[6].Flink[6].Blink[11].Flink->Blink, 0LL, 2037386LL);
     }
     v19 = v17;
     v7 = a2[6];

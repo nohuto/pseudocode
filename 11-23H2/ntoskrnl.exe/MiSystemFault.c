@@ -66,7 +66,7 @@ __int64 __fastcall MiSystemFault(__int64 a1)
   char v28; // r8
   __int64 v30; // rsi
   __int64 v31; // rax
-  __int64 v32; // rbx
+  _MMSUPPORT_FULL *v32; // rbx
   unsigned __int64 v33; // rdx
   char v34; // al
   KIRQL v35; // al
@@ -212,7 +212,7 @@ LABEL_5:
         SchedulerAssist[5] &= v48;
         if ( v49 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -599,7 +599,7 @@ LABEL_207:
 LABEL_66:
     MiNoFaultFound(a1, (volatile signed __int64 *)v24, *(_QWORD *)a1, *(_QWORD *)(a1 + 16), 1, v25);
 LABEL_67:
-    v32 = v69[3];
+    v32 = (_MMSUPPORT_FULL *)v69[3];
     if ( v69[3] )
     {
       v33 = v69[5];
@@ -610,7 +610,7 @@ LABEL_67:
           MiEmptyDeferredWorkingSetEntries((__int64)&v69[3]);
           v33 = v69[5];
         }
-        MiUnlockPageTableInternal(v32, v33);
+        MiUnlockPageTableInternal((__int64)v32, v33);
         v34 = BYTE5(v69[4]) | 2;
       }
       else
@@ -623,7 +623,7 @@ LABEL_67:
       }
       else
       {
-        MiUnlockWorkingSetShared(v32, BYTE4(v69[4]));
+        MiUnlockWorkingSetShared((__int64)v32, BYTE4(v69[4]));
       }
     }
     return (unsigned int)v2;

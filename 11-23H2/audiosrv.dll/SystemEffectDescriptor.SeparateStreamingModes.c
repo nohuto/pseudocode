@@ -73,8 +73,8 @@ __int64 __fastcall SystemEffectDescriptor::SeparateStreamingModes(
       }
     }
 LABEL_11:
-    v16 = (_OWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((__int64)a2, v5);
-    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)a4, v16) )
+    v16 = (_OWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((struct _GUID *)a2, v5);
+    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((struct _GUID *)a4, v16) )
     {
       v18 = 255LL;
       goto LABEL_18;
@@ -87,7 +87,7 @@ LABEL_15:
     }
   }
   if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
-                       (__int64)a3,
+                       (struct _GUID *)a3,
                        (_OWORD *)(*(_QWORD *)a2 + 16LL * v5)) )
   {
     goto LABEL_15;

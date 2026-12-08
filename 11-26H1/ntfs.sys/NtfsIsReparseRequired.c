@@ -7,7 +7,7 @@
  *     TxfGetTransFileInfo
  */
 
-bool __fastcall NtfsIsReparseRequired(__int64 a1, __int64 a2, __int64 a3)
+bool __fastcall NtfsIsReparseRequired(__int64 a1, __int64 a2, UNICODE_STRING *a3)
 {
   __int64 v3; // rdi
   __int64 v5; // rbp
@@ -179,7 +179,7 @@ LABEL_6:
   }
   v18 = (*(_DWORD *)(*(_QWORD *)(a2 + 96) + 176LL) & 0x10000000) != 0
      && FsRtlIsNonEmptyDirectoryReparsePointAllowed(*(_DWORD *)(a2 + 200));
-  v19 = !*(_WORD *)a3 || **(_WORD **)(a3 + 8) == 58;
+  v19 = !a3->Length || *a3->Buffer == 58;
   if ( v18 )
   {
     return 0;

@@ -24,7 +24,7 @@ __int64 __fastcall NtfsGlobalSdUpdate(__int64 a1, _IRP *a2)
   __int64 v10; // rbx
   ULONG_PTR v11; // rax
   unsigned int v12; // r8d
-  __int64 v13; // rbx
+  ULONG_PTR v13; // rbx
   __int64 v14; // r14
   __int64 v15; // rdx
   __int64 MdlAddress_low; // r9
@@ -32,7 +32,7 @@ __int64 __fastcall NtfsGlobalSdUpdate(__int64 a1, _IRP *a2)
   __int64 v18; // rbx
   __int64 v19; // rcx
   __int64 v20; // rax
-  __int64 v21; // rax
+  ULONG_PTR v21; // rax
   unsigned int v22; // ebx
   unsigned int v23; // r8d
   unsigned __int16 *v24; // r14
@@ -49,7 +49,7 @@ __int64 __fastcall NtfsGlobalSdUpdate(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v29,
                        v28,
                        (__int64)&v26,

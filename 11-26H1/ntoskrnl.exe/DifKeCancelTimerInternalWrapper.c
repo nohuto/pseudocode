@@ -61,7 +61,7 @@ char __fastcall DifKeCancelTimerInternalWrapper(unsigned __int64 a1, _QWORD *a2,
       }
     }
   }
-  BYTE8(v17) = KeCancelTimerInternal(a1, a2, a3, a4);
+  BYTE8(v17) = KeCancelTimerInternal((PKTIMER)a1, a2, a3, (_KTIMER *)a4);
   if ( v8 )
   {
     if ( !VfDifRunningWithoutReboot && (v12 = 0, (VfOptionFlags & 0x800) == 0)

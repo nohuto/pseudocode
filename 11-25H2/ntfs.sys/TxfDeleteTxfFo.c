@@ -15,25 +15,25 @@ void __fastcall TxfDeleteTxfFo(__int64 a1, __int64 a2)
   __int64 v5; // rsi
   char v6; // cl
   __int64 v7; // rbp
-  GUID *v8; // rcx
-  GUID *v9; // [rsp+58h] [rbp+10h] BYREF
+  _QWORD *Buffer; // rcx
+  CLFS_WRITE_ENTRY v9; // [rsp+58h] [rbp+10h] BYREF
 
-  v9 = 0LL;
+  v9.Buffer = 0LL;
   if ( (*(_DWORD *)(a2 + 4) & 0x20) != 0 )
   {
-    TxfTransMgrSearchAddTrans(a1, 0LL, *(void **)(a2 + 56), 0x54u, 0LL, &v9);
-    if ( v9 )
+    TxfTransMgrSearchAddTrans(a1, 0LL, *(void **)(a2 + 56), 0x54u, 0LL, (GUID **)&v9);
+    if ( v9.Buffer )
     {
-      ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)v9[1].Data4 + 80LL), 1u);
-      v8 = v9;
-      if ( *(_QWORD *)(a2 + 64) == *(_QWORD *)&v9[19].Data1 && *(_DWORD *)&v9->Data4[4] >= 2u )
+      ExAcquireResourceExclusiveLite((PERESOURCE)(*((_QWORD *)v9.Buffer + 3) + 80LL), 1u);
+      Buffer = v9.Buffer;
+      if ( *(_QWORD *)(a2 + 64) == *((_QWORD *)v9.Buffer + 38) && *((_DWORD *)v9.Buffer + 3) >= 2u )
       {
-        --*(_DWORD *)&v9->Data2;
-        *(_DWORD *)&v9->Data4[4] = *(_DWORD *)&v9->Data4[4] & 1 | (2 * (*(_DWORD *)&v9->Data4[4] >> 1) - 2);
-        v8 = v9;
+        --*((_DWORD *)v9.Buffer + 1);
+        *((_DWORD *)v9.Buffer + 3) = *((_DWORD *)v9.Buffer + 3) & 1 | (2 * (*((_DWORD *)v9.Buffer + 3) >> 1) - 2);
+        Buffer = v9.Buffer;
       }
-      ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)v8[1].Data4 + 80LL));
-      TxfDereferenceTransaction((__int64 *)&v9, 1);
+      ExReleaseResourceLite((PERESOURCE)(Buffer[3] + 80LL));
+      TxfDereferenceTransaction(&v9, 1);
     }
   }
   if ( (*(_DWORD *)(a2 + 4) & 2) == 0 )

@@ -21,7 +21,7 @@ __int64 IopConstructInMemoryDumpHeader()
       && (v1 = *(_DWORD **)&InMemData[2 * (dword_140E66270 & 1) + 2]) != 0LL
       && (v2 = *(_QWORD *)&InMemData[2 * (((_BYTE)dword_140E66270 - 1) & 1) + 2]) != 0 )
     {
-      IoFillDumpHeader((_DWORD *)(v2 + 24), 1, 332, 0LL, 0LL, 0LL, 0LL, (__int64)KeGetCurrentThread());
+      IoFillDumpHeader((_DWORD *)(v2 + 24), 1, 332, 0LL, 0LL, 0LL, 0LL, KeGetCurrentThread());
       *(_QWORD *)(v2 + 4040) = qword_140E66278;
       *(_QWORD *)(v2 + 40) = PsInitialSystemProcess->DirectoryTableBase & 0xFFFFFFFFFFFFF000uLL;
       *v1 = _InterlockedExchange((volatile __int32 *)v2, 1397967163);

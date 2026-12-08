@@ -19,8 +19,8 @@ void __fastcall wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShel
 {
   void (__fastcall *v2)(_QWORD); // rax
   _QWORD *v3; // rax
-  __int64 v4; // rbx
-  __int64 v5; // rsi
+  struct IUnknown *v4; // rbx
+  struct IUnknown *v5; // rsi
   __int128 v6; // [rsp+20h] [rbp-18h]
   __int64 v7; // [rsp+40h] [rbp+8h] BYREF
 
@@ -36,12 +36,12 @@ void __fastcall wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShel
       v3 = winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
              &v7,
              (__int64)a1);
-      v4 = _lambda_139eac67909bbabbaa79d51f46db97b6_::operator()(v3);
-      v5 = __abi_winrt_ptr_ctor(v4);
+      v4 = (struct IUnknown *)_lambda_139eac67909bbabbaa79d51f46db97b6_::operator()(v3);
+      v5 = (struct IUnknown *)__abi_winrt_ptr_ctor(v4);
       __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v4);
       if ( v5 )
       {
-        ((void (__fastcall *)(__int64, _QWORD))a1[2])(v5 + *((int *)a1 + 6), *a1);
+        ((void (__fastcall *)(char *, _QWORD))a1[2])((char *)v5 + *((int *)a1 + 6), *a1);
       }
       __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v5);
     }

@@ -15,7 +15,7 @@ __int64 __fastcall ExpWnfGenerateStateName(unsigned __int64 *a1, __int64 a2, __i
   unsigned __int8 v4; // di
   char v5; // si
   int v6; // ebx
-  __int64 v8; // rax
+  _EJOB *v8; // rax
   volatile signed __int64 *CurrentServerSiloGlobals; // rax
   _EJOB *v10; // r10
   unsigned __int64 v11; // r8
@@ -33,7 +33,7 @@ __int64 __fastcall ExpWnfGenerateStateName(unsigned __int64 *a1, __int64 a2, __i
   }
   else
   {
-    v8 = HalSystemVectorDispatchEntry(a1, a2, a3, a4);
+    v8 = (_EJOB *)HalSystemVectorDispatchEntry(a1, a2, a3, a4);
     CurrentServerSiloGlobals = (volatile signed __int64 *)PsGetServerSiloGlobals(v8);
   }
   if ( (unsigned int)(v6 - 2) > 1 )

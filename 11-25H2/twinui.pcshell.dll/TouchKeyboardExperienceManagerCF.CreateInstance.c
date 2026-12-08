@@ -110,7 +110,7 @@ LABEL_32:
       return (unsigned int)CanCastTo;
     }
 LABEL_28:
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
     goto LABEL_30;
   }
   Microsoft::WRL::ComPtr<TouchKeyboardExperienceManager2>::InternalRelease((__int64 *)&v22);
@@ -145,7 +145,7 @@ LABEL_13:
                   a3);
     if ( CanCastTo >= 0 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
     }
   }
   if ( CanCastTo < 0 )

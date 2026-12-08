@@ -35,7 +35,7 @@ __int64 __fastcall FxLibraryCommonCommission()
     }
     else
     {
-      unk_1C009FEF0 = 1;
+      FxLibraryGlobals.InternalTracingInitialized = 1;
     }
     gOsVersion.dwOSVersionInfoSize = 276;
     RtlGetVersion(&gOsVersion);

@@ -13,7 +13,7 @@ BOOLEAN __stdcall PfxInsertPrefix(PPREFIX_TABLE PrefixTable, PSTRING Prefix, PPR
   CSHORT v6; // ax
   RTL_SPLAY_LINKS *p_Links; // r14
   PREFIX_TABLE *i; // rdi
-  unsigned __int16 *NextPrefixTree; // rcx
+  _RTL_SPLAY_LINKS *NextPrefixTree; // rcx
   PREFIX_TABLE *p_RightChild; // rsi
   PPREFIX_TABLE_ENTRY v12; // rax
   RTL_SPLAY_LINKS *v13; // rcx
@@ -39,7 +39,7 @@ BOOLEAN __stdcall PfxInsertPrefix(PPREFIX_TABLE PrefixTable, PSTRING Prefix, PPR
     PrefixTableEntry->NextPrefixTree = (_PREFIX_TABLE_ENTRY *)i;
     return 1;
   }
-  NextPrefixTree = (unsigned __int16 *)i[2].NextPrefixTree;
+  NextPrefixTree = (_RTL_SPLAY_LINKS *)i[2].NextPrefixTree;
   p_RightChild = i;
   while ( 1 )
   {
@@ -63,7 +63,7 @@ BOOLEAN __stdcall PfxInsertPrefix(PPREFIX_TABLE PrefixTable, PSTRING Prefix, PPR
     }
 LABEL_12:
     p_RightChild = (PREFIX_TABLE *)&v12[-1].Links.RightChild;
-    NextPrefixTree = (unsigned __int16 *)v12->Links.LeftChild;
+    NextPrefixTree = v12->Links.LeftChild;
   }
   v12 = *(PPREFIX_TABLE_ENTRY *)&p_RightChild[2].NodeTypeCode;
   if ( v12 )

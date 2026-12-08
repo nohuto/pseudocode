@@ -63,7 +63,7 @@ ULONG __fastcall McTemplateU0xdddddddd_EventWriteTransfer(
   v28 = 4LL;
   v30 = 4LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_DISPLAYSURFACE_SWAPCHAINCANDIDATE,
            a3,
            0xAu,

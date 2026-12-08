@@ -44,14 +44,14 @@ __int64 __fastcall TxfRollforwardUndo(__int64 a1)
   int v13; // r8d
   char v14; // r8
   int KtmResourceManagerObject; // eax
-  __int64 v16; // rsi
-  __int64 v17; // rcx
-  __int64 v18; // rax
-  __int64 v19; // rdx
+  _QWORD *v16; // rsi
+  _QWORD *v17; // rcx
+  _QWORD *v18; // rax
+  _QWORD *v19; // rdx
   __int64 v20; // r15
-  __int64 v21; // rcx
-  __int64 v22; // rax
-  __int64 v23; // rdx
+  _QWORD *v21; // rcx
+  _QWORD *v22; // rax
+  _QWORD *v23; // rdx
   char v24; // r14
   __int64 v25; // rcx
   unsigned __int64 v26; // rax
@@ -67,20 +67,20 @@ __int64 __fastcall TxfRollforwardUndo(__int64 a1)
   __int64 v36; // rcx
   unsigned __int64 v37; // rax
   __int64 v38; // rcx
-  _QWORD *v39; // [rsp+50h] [rbp-328h] BYREF
-  __int64 v40[3]; // [rsp+58h] [rbp-320h] BYREF
-  _QWORD *v41; // [rsp+70h] [rbp-308h]
-  __int64 v42; // [rsp+78h] [rbp-300h] BYREF
-  _OWORD v43[2]; // [rsp+80h] [rbp-2F8h] BYREF
+  CLFS_WRITE_ENTRY v39; // [rsp+50h] [rbp-328h] BYREF
+  __int64 v40; // [rsp+60h] [rbp-318h]
+  _LIST_ENTRY *v41; // [rsp+68h] [rbp-310h]
+  _QWORD *v42; // [rsp+70h] [rbp-308h]
+  _BYTE v43[40]; // [rsp+78h] [rbp-300h] BYREF
   __int64 v44; // [rsp+A0h] [rbp-2D8h]
   _LIST_ENTRY v45[41]; // [rsp+B0h] [rbp-2C8h] BYREF
 
-  v40[1] = a1;
-  memset(v43, 0, sizeof(v43));
+  v40 = a1;
+  memset(&v43[8], 0, 32);
   v44 = 0LL;
   memset(v45, 0, 0x288uLL);
-  v40[2] = (__int64)v45;
-  v40[0] = CLFS_LSN_NULL_EXT;
+  v41 = v45;
+  *(_QWORD *)&v39.ByteLength = CLFS_LSN_NULL_EXT;
   v2 = *(_DWORD *)(a1 + 128);
   if ( (v2 & 4) != 0 )
   {
@@ -92,7 +92,7 @@ __int64 __fastcall TxfRollforwardUndo(__int64 a1)
   }
   if ( (v2 & 2) != 0 )
   {
-    result = TxfCreateIrpContextForRecovery(a1, (__int64)v45, (__int64)v43);
+    result = TxfCreateIrpContextForRecovery(a1, (__int64)v45, (__int64)&v43[8]);
     if ( (int)result < 0 )
     {
       return result;
@@ -231,7 +231,7 @@ LABEL_32:
         if ( MarshallingArea >= 0 )
         {
           v9 = *(_QWORD **)(a1 + 168);
-          v41 = v9;
+          v42 = v9;
           while ( 1 )
           {
             v10 = v9;
@@ -240,9 +240,9 @@ LABEL_32:
               break;
             }
             v11 = (__int64)(v9 - 15);
-            v39 = v9 - 15;
+            v39.Buffer = v9 - 15;
             v9 = (_QWORD *)*v9;
-            v41 = v9;
+            v42 = v9;
             if ( (*(_DWORD *)(v10 - 13) & 9) != 1 )
             {
               ExAcquireResourceExclusiveLite((PERESOURCE)(*(v10 - 12) + 80LL), 1u);
@@ -253,7 +253,7 @@ LABEL_32:
                 || MarshallingArea >= 0
                 || !TxfRmInForcedRecovery(a1) )
               {
-                TxfDereferenceTransaction((__int64 *)&v39, 0);
+                TxfDereferenceTransaction(&v39, 0);
               }
               if ( MarshallingArea < 0 && !TxfRmInForcedRecovery(a1) )
               {
@@ -280,17 +280,17 @@ LABEL_113:
           }
           ExAcquireResourceExclusiveLite(*(PERESOURCE *)(a1 + 160), 1u);
           v14 = 1;
-          v16 = *(_QWORD *)(a1 + 152);
-          v39 = (_QWORD *)v16;
+          v16 = *(_QWORD **)(a1 + 152);
+          v39.Buffer = v16;
           v17 = v16;
           v18 = v16;
           v19 = v16;
-          while ( v17 && (*(_DWORD *)(v18 + 16) & 0x2000) != 0 )
+          while ( v17 && (v18[2] & 0x2000) != 0 )
           {
-            v16 = *(_QWORD *)(v19 + 104);
+            v16 = (_QWORD *)v19[13];
             v18 = v16;
             v17 = v16;
-            v39 = (_QWORD *)v16;
+            v39.Buffer = v16;
             v19 = v16;
           }
           while ( v16 )
@@ -299,19 +299,19 @@ LABEL_113:
             {
               ExAcquireResourceExclusiveLite(*(PERESOURCE *)(a1 + 160), 1u);
             }
-            v20 = v16;
-            v42 = v16;
-            v16 = *(_QWORD *)(v16 + 104);
-            v39 = (_QWORD *)v16;
+            v20 = (__int64)v16;
+            *(_QWORD *)v43 = v16;
+            v16 = (_QWORD *)v16[13];
+            v39.Buffer = v16;
             v21 = v16;
             v22 = v16;
             v23 = v16;
-            while ( v21 && (*(_DWORD *)(v22 + 16) & 0x2000) != 0 )
+            while ( v21 && (v22[2] & 0x2000) != 0 )
             {
-              v16 = *(_QWORD *)(v23 + 104);
+              v16 = (_QWORD *)v23[13];
               v22 = v16;
               v21 = v16;
-              v39 = (_QWORD *)v16;
+              v39.Buffer = v16;
               v23 = v16;
             }
             ExReleaseResourceLite(*(PERESOURCE *)(a1 + 160));
@@ -429,7 +429,7 @@ LABEL_113:
               *(_DWORD *)(v20 + 436) |= 1u;
               ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(v20 + 24) + 80LL));
               MarshallingArea = TxfTransMgrAbort((__int64)v45, v20);
-              TxfDereferenceTransaction(&v42, 0);
+              TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)v43, 0);
               if ( MarshallingArea < 0 && !TxfRmInForcedRecovery(a1) )
               {
                 v12 = 3147477;
@@ -446,14 +446,14 @@ LABEL_182:
           if ( MarshallingArea >= 0 || TxfRmInForcedRecovery(a1) )
           {
             ExAcquireFastMutex(*(PFAST_MUTEX *)(a1 + 472));
-            v40[0] = _InterlockedCompareExchange64(
-                       (volatile signed __int64 *)(a1 + 464),
-                       NtfsLarge0.QuadPart,
-                       NtfsLarge0.QuadPart);
+            *(_QWORD *)&v39.ByteLength = _InterlockedCompareExchange64(
+                                           (volatile signed __int64 *)(a1 + 464),
+                                           NtfsLarge0.QuadPart,
+                                           NtfsLarge0.QuadPart);
             ExReleaseFastMutex(*(PFAST_MUTEX *)(a1 + 472));
-            TxfFlushToLsn(a1, v40[0]);
-            TxfUpdateHighestFlushedLsn(a1, (const CLFS_LSN *)v40);
-            MarshallingArea = TxfActOnAllDirtyFilesInRm((__int64)v45, a1, 6, 0LL, (ULONGLONG *)v40, 0LL);
+            TxfFlushToLsn(a1, *(__int64 *)&v39.ByteLength);
+            TxfUpdateHighestFlushedLsn(a1, (const CLFS_LSN *)&v39.ByteLength);
+            MarshallingArea = TxfActOnAllDirtyFilesInRm((__int64)v45, a1, 6, 0LL, (ULONGLONG *)&v39.ByteLength, 0LL);
             if ( MarshallingArea < 0 && TxfRmInForcedRecovery(a1) )
             {
               DbgPrintEx(

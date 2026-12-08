@@ -926,7 +926,7 @@ TransformRectBetweenCoordinateSpacesPerMonitor	0x54248	.text	TransformRectBetwee
 ?IsRectEmptyInl@@YAHPEBUtagRECT@@@Z	0x5429C	.text	IsRectEmptyInl.c	1ba5f39cfee9ac3b
 ?ExpandedMonitorRect@@YA?AUtagRECT@@PEAUtagMONITOR@@K@Z	0x542BC	.text	ExpandedMonitorRect.c	e7b5a22e28362689
 ExpandMonitorSpaceVertex	0x54350	.text	ExpandMonitorSpaceVertex.c	2b19161af7d31cf7
-LogicalToPhysicalDPIRect	0x54420	.text	LogicalToPhysicalDPIRect.c	5c30f35e8b287f22
+LogicalToPhysicalDPIRect	0x54420	.text	LogicalToPhysicalDPIRect.c	be123919c86fe2de
 TransformRectBetweenCoordinateSpaces	0x549A0	.text	TransformRectBetweenCoordinateSpaces.c	863027e32f0c5efb
 TransformPointBetweenCoordinateSpaces	0x54E70	.text	TransformPointBetweenCoordinateSpaces.c	ac2cb5232418528c
 LogicalToPhysicalDPIPoint	0x54F20	.text	LogicalToPhysicalDPIPoint.c	355410fb8d8f6159
@@ -938,7 +938,7 @@ GetMonitorRect	0x5552C	.text	GetMonitorRect.c	3479bf54803b5bda
 Is_MonitorFromRectSupported	0x555F4	.text	Is_MonitorFromRectSupported.c	c48d2b01749ca348
 GetScreenRectForDpi	0x5562C	.text	GetScreenRectForDpi.c	d8c380d66835b15e
 GetCurrentThreadCompositedDpi	0x5579C	.text	GetCurrentThreadCompositedDpi.c	050944e497dc21fe
-PhysicalToLogicalDPIRect	0x55830	.text	PhysicalToLogicalDPIRect.c	4e50be7de8da3a26
+PhysicalToLogicalDPIRect	0x55830	.text	PhysicalToLogicalDPIRect.c	10f79d37ef15b621
 GreGetStockObject	0x55B10	.text	GreGetStockObject.c	a32d22012a9c6c04
 ?LogicalCursorPosFromDpiAwarenessContext@CMouseProcessor@@QEAA?AUtagPOINT@@K@Z	0x55BF0	.text	CMouseProcessor.LogicalCursorPosFromDpiAwarenessContext.c	f3cffb1998ba5b6c
 PhysicalToLogicalDPIPoint	0x56140	.text	PhysicalToLogicalDPIPoint.c	614478223abd071a
@@ -1002,7 +1002,7 @@ GreIntersectClipRect	0x5B3B0	.text	GreIntersectClipRect.c	90047996d508c9da
 ?SetEmpty@CRegion@@UEAAXXZ	0x5C660	.text	CRegion.SetEmpty.c	0e41f963a8690d91
 ?vDeleteRGNCOREOBJ@RGNCOREOBJ@@QEAAXXZ	0x5C6CC	.text	RGNCOREOBJ.vDeleteRGNCOREOBJ.c	645d70630da06728
 UserReAllocPool	0x5C840	.text	UserReAllocPool.c	683631061eed7e1b
-?DrvGetRegistryHandleFromDeviceMap@@YAPEAXPEAUtagGRAPHICS_DEVICE@@W4_DISP_DRIVER_REGISTRY_TYPE@@PEBKPEAGKPEAJ@Z	0x5CBC0	.text	DrvGetRegistryHandleFromDeviceMap.c	f8ad707dd45585af
+?DrvGetRegistryHandleFromDeviceMap@@YAPEAXPEAUtagGRAPHICS_DEVICE@@W4_DISP_DRIVER_REGISTRY_TYPE@@PEBKPEAGKPEAJ@Z	0x5CBC0	.text	DrvGetRegistryHandleFromDeviceMap.c	a01b2e2aa017b368
 PostUpdateKeyStateEvent	0x5D980	.text	PostUpdateKeyStateEvent.c	3cbd981f06839595
 FreeThreadBufferWithTag	0x5DBF0	.text	FreeThreadBufferWithTag.c	5b2cff00b408f535
 ?Win32FreePoolImpl@@YAXPEAX@Z	0x5DD54	.text	Win32FreePoolImpl.c	e8f0d4b0a91fc6aa
@@ -2253,7 +2253,7 @@ NtDCompositionGetFrameStatistics	0xD3D30	.text	NtDCompositionGetFrameStatistics.
 ?GetFrameStatistics@CConnection@DirectComposition@@QEAAJPEAUDCOMPOSITION_FRAME_STATISTICS@@PEAUCOMPOSITION_CAPABILITY_INFO@@@Z	0xD3F24	.text	DirectComposition.CConnection.GetFrameStatistics.c	bb4ba8040afc5b4c
 ??_GCConnection@DirectComposition@@AEAAPEAXI@Z	0xD4020	.text	DirectComposition.CConnection.`scalar deleting destructor'.c	ee13c8a87038f2d7
 UpdateDirtyVisRgnTrackers	0xD4050	.text	UpdateDirtyVisRgnTrackers.c	ba04551cfd1ea786
-IsKeyStateCached	0xD4090	.text	IsKeyStateCached.c	91a0fbcff9e90ec6
+IsKeyStateCached	0xD4090	.text	IsKeyStateCached.c	0d9e6c1298f5c0cd
 WPP_RECORDER_AND_TRACE_SF_qqDdS	0xD40F0	.text	WPP_RECORDER_AND_TRACE_SF_qqDdS.c	8a26d9908633ce27
 NtDCompositionGetBatchId	0xD42E0	.text	NtDCompositionGetBatchId.c	3e1a5db141bc7846
 ?GetBatchId@CApplicationChannel@DirectComposition@@QEBAKW4DCOMPOSITIONBATCHSELECTOR@@@Z	0xD44A0	.text	DirectComposition.CApplicationChannel.GetBatchId.c	06f363c45996b893
@@ -7121,7 +7121,7 @@ GreSystemTimeToLocalTime	0x1F0020	.text	GreSystemTimeToLocalTime.c	1fca8e3423603
 GrepIsRemoteConnection	0x1F0040	.text	GrepIsRemoteConnection.c	ed9203b50317707e
 ??0LOGGED_NTSTATUS@@QEAA@JW4RUST_INFRA_FAILURE@@@Z	0x1F0058	.text	LOGGED_NTSTATUS.LOGGED_NTSTATUS.c	f0c709f94e349465
 ?AllocateAndGetBaseRustExports@@YAJPEBU_SYSTEM_GDI_DRIVER_INFORMATION@@PEAPECUBaseRustExportsStorage@@@Z	0x1F00C4	.text	AllocateAndGetBaseRustExports.c	48934ccfb045be5a
-?CleanupRustCode@@YAXXZ	0x1F0154	.text	CleanupRustCode.c	c9cdcfca4a3c3b3e
+?CleanupRustCode@@YAXXZ	0x1F0154	.text	CleanupRustCode.c	b9c91249f71bceaa
 ?GetBaseRustExports@@YA?AVLOGGED_NTSTATUS@@PEAUBaseRustExportsStorage@@@Z	0x1F01C4	.text	GetBaseRustExports.c	9b3f0c1fa40339e8
 ?HotswapBaseRustBinary@@YAJPEBG@Z	0x1F02F0	.text	HotswapBaseRustBinary.c	e9827b48d1e8cd71
 Win32kBaseRustPatchCalloutHandler	0x1F0430	.text	Win32kBaseRustPatchCalloutHandler.c	5c01a5c9781365ab

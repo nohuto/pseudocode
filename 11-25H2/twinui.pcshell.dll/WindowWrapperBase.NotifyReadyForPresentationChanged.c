@@ -27,27 +27,26 @@ void __fastcall WindowWrapperBase::NotifyReadyForPresentationChanged(WindowWrapp
   volatile signed __int32 *v12; // rcx
   int v13; // edi
   WindowWrapperBase *v14; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v15; // [rsp+38h] [rbp-18h] BYREF
-  char v16; // [rsp+40h] [rbp-10h]
+  HSTRING_HEADER v15; // [rsp+38h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
-  volatile signed __int32 *v18; // [rsp+70h] [rbp+20h] BYREF
-  __int64 v19; // [rsp+80h] [rbp+30h] BYREF
+  volatile signed __int32 *v17; // [rsp+70h] [rbp+20h] BYREF
+  __int64 v18; // [rsp+80h] [rbp+30h] BYREF
 
   (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 35) + 224LL))(*((_QWORD *)this + 35));
   if ( a2 && !*((_BYTE *)this + 176) )
   {
     *((_BYTE *)this + 176) = 1;
-    v19 = *((int *)this + 74);
+    v18 = *((int *)this + 74);
     v4 = *((_DWORD *)this + 136);
     v5 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_d52ccf2fb40d48112c11e0ea0a6fb7ef_____lambda_d52ccf2fb40d48112c11e0ea0a6fb7ef___(
-           &v18,
-           &v19);
+           &v17,
+           &v18);
     v6 = (__int64)*v5;
     *v5 = 0LL;
-    v7 = v18;
-    if ( v18 )
+    v7 = v17;
+    if ( v17 )
     {
-      v18 = 0LL;
+      v17 = 0LL;
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v7);
     }
     v8 = SHTaskPoolQueueTask(0LL, 0LL, v4, 0LL, v6, 0LL);
@@ -65,23 +64,23 @@ void __fastcall WindowWrapperBase::NotifyReadyForPresentationChanged(WindowWrapp
     }
   }
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
-    &v19,
-    ((unsigned __int64)this + 40) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64));
+    &v18,
+    (struct IInspectable *)(((unsigned __int64)this + 40) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64)));
   v14 = this;
   wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
     &v15,
-    &v19);
-  v16 = a2;
+    &v18);
+  v15.Reserved.Reserved2[8] = a2;
   v9 = *((_DWORD *)this + 136);
   v10 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_d6b6cd96afe151513f0173ad1156cee6_____lambda_d6b6cd96afe151513f0173ad1156cee6___(
-          &v18,
+          &v17,
           (__int64)&v14);
   v11 = (__int64)*v10;
   *v10 = 0LL;
-  v12 = v18;
-  if ( v18 )
+  v12 = v17;
+  if ( v17 )
   {
-    v18 = 0LL;
+    v17 = 0LL;
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v12);
   }
   v13 = SHTaskPoolQueueTask(3LL, 2LL, v9, 0LL, v11, 0LL);
@@ -89,7 +88,7 @@ void __fastcall WindowWrapperBase::NotifyReadyForPresentationChanged(WindowWrapp
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v15);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v15);
   if ( v13 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
@@ -98,5 +97,5 @@ void __fastcall WindowWrapperBase::NotifyReadyForPresentationChanged(WindowWrapp
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windowwrapperbase.cpp",
       (const char *)(unsigned int)v13);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v19);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v18);
 }

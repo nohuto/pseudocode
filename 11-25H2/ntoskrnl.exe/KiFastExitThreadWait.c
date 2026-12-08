@@ -82,7 +82,6 @@ __int64 __fastcall KiFastExitThreadWait(struct _KPRCB *a1, __int64 BugCheckParam
       while ( *(_QWORD *)(BugCheckParameter1 + 64) );
     }
     v11 = *(char *)(BugCheckParameter1 + 795);
-    a3 = v11;
     v12 = *(_BYTE *)(v11 + BugCheckParameter1 + 824);
     if ( !v12 )
     {
@@ -96,10 +95,10 @@ __int64 __fastcall KiFastExitThreadWait(struct _KPRCB *a1, __int64 BugCheckParam
       *(_DWORD *)(BugCheckParameter1 + 856) = v14;
       if ( v14 < 1 << v11 && *(char *)(BugCheckParameter1 + 195) <= 31 )
       {
-        v15 = KiComputeThreadPriority(BugCheckParameter1, 0, 0);
+        v15 = KiComputeThreadPriority((PKTHREAD)BugCheckParameter1, 0, 0);
         if ( v15 < *(char *)(BugCheckParameter1 + 195) )
         {
-          KiSetPriorityThread(BugCheckParameter1, &v17, v15);
+          KiSetPriorityThread((PKTHREAD)BugCheckParameter1, &v17, v15);
         }
       }
     }
@@ -116,12 +115,11 @@ __int64 __fastcall KiFastExitThreadWait(struct _KPRCB *a1, __int64 BugCheckParam
     }
     else
     {
-      LOBYTE(a3) = 1;
-      KiProcessDeferredReadyList(a1, &v17, a3);
-      result = KiDeliverApc(0LL, 0LL, 0LL);
+      KiProcessDeferredReadyList(a1, &v17, 1u);
+      KiDeliverApc(0, 0LL, 0LL);
       if ( KiIrqlFlags )
       {
-        result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0LL);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0);
       }
       __writecr8(0LL);
     }
@@ -131,13 +129,13 @@ __int64 __fastcall KiFastExitThreadWait(struct _KPRCB *a1, __int64 BugCheckParam
     v9 = *(unsigned __int8 *)(BugCheckParameter1 + 390);
     if ( v8 )
     {
-      return KiProcessDeferredReadyList(a1, &v17, (unsigned __int8)v9);
+      LOBYTE(result) = KiProcessDeferredReadyList(a1, &v17, v9);
     }
     else
     {
       if ( KiIrqlFlags )
       {
-        result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v9);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
       }
       __writecr8(v9);
     }

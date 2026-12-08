@@ -37,7 +37,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenChooseBackgroundTy
   __int64 v9; // r9
   bool v10; // r13
   HSTRING v11; // rax
-  __int64 v12; // rbx
+  void *v12; // rbx
   int v13; // ebx
   unsigned __int64 v14; // r9
   __int64 v15; // rdx
@@ -49,7 +49,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenChooseBackgroundTy
   __int64 v21; // rdx
   int v22; // eax
   struct IInspectable *v24; // [rsp+28h] [rbp-E0h] BYREF
-  __int64 v25; // [rsp+30h] [rbp-D8h] BYREF
+  RTL_SRWLOCK v25; // [rsp+30h] [rbp-D8h] BYREF
   HSTRING string[2]; // [rsp+38h] [rbp-D0h] BYREF
   volatile signed __int32 *v27[40]; // [rsp+48h] [rbp-C0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1C0h] [rbp+B8h]
@@ -63,21 +63,21 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenChooseBackgroundTy
   PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues::StartActivity((PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues *)v27);
   ShouldHideSlideshowUI = SystemSettings::Personalization::CSlideshowSingleton::ShouldHideSlideshowUI(v4);
   v10 = !SystemSettings::Personalization::IsRotatingLockScreenAllowed(v7, v6, v8, v9);
-  v25 = 0LL;
+  v25.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v25);
-  v25 = 0LL;
+  v25.Ptr = 0LL;
   v11 = (HSTRING)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   string[0] = v11;
   v12 = 0LL;
   if ( v11 )
   {
-    v12 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v11);
+    v12 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v11);
     string[0] = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)string);
   if ( v12 )
   {
-    v25 = v12;
+    v25.Ptr = v12;
     v13 = 0;
   }
   else
@@ -117,7 +117,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenChooseBackgroundTy
           goto LABEL_20;
         }
         v3 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-               v25,
+               (__int64)v25.Ptr,
                0,
                (__int64)v24,
                1);
@@ -145,9 +145,9 @@ LABEL_20:
       ++v17;
     }
     v22 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-            v25,
+            (__int64)v25.Ptr,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-            a2);
+            (struct IInspectable *)a2);
     v13 = v22;
     if ( v22 < 0 )
     {

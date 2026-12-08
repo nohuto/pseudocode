@@ -23,15 +23,15 @@ __int64 __fastcall PiPnpRtlInterfaceFilterCallback(_QWORD *a1, WCHAR *a2, int a3
   BOOLEAN (__fastcall *v12)(_QWORD *, WCHAR *, int, __int64); // rax
   BOOLEAN v13; // al
   _QWORD *v14; // r13
-  __int64 (__fastcall *v15)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD); // rax
+  __int64 (__fastcall *v15)(PVOID, unsigned __int16 *, __int64, int, int, __int64); // rax
   int v16; // eax
   int ObjectPropertyWorker; // r13d
   __int64 v18; // rax
   int v19; // eax
-  wchar_t *Pool2; // rax
+  GUID *Pool2; // rax
   int v21; // [rsp+64h] [rbp-9Ch] BYREF
   unsigned int v22; // [rsp+68h] [rbp-98h] BYREF
-  __int64 (__fastcall *v23)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD); // [rsp+70h] [rbp-90h]
+  __int64 (__fastcall *v23)(PVOID, unsigned __int16 *, __int64, int, int, __int64); // [rsp+70h] [rbp-90h]
   UNICODE_STRING DestinationString; // [rsp+78h] [rbp-88h] BYREF
   _QWORD v25[2]; // [rsp+90h] [rbp-70h] BYREF
   __int128 v26; // [rsp+A0h] [rbp-60h]
@@ -54,7 +54,8 @@ __int64 __fastcall PiPnpRtlInterfaceFilterCallback(_QWORD *a1, WCHAR *a2, int a3
     v27 = &DEVPKEY_DeviceInterface_ClassGuid;
     v28 = &v21;
     v29 = (char *)&v33;
-    v15 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD))(*(_QWORD *)&PiPnpRtlCtx + 488LL);
+    v15 = *(__int64 (__fastcall **)(PVOID, unsigned __int16 *, __int64, int, int, __int64))(*(_QWORD *)&PiPnpRtlCtx
+                                                                                          + 488LL);
     v31 = &v22;
     *(_QWORD *)&DestinationString.Length = *(_QWORD *)&PiPnpRtlCtx;
     v25[0] = 0LL;
@@ -67,7 +68,7 @@ __int64 __fastcall PiPnpRtlInterfaceFilterCallback(_QWORD *a1, WCHAR *a2, int a3
     {
       if ( v15 == PiPnpRtlObjectActionCallback )
       {
-        v16 = PiPnpRtlObjectActionCallback(*(_QWORD *)&PiPnpRtlCtx, a2, 3LL, 8LL, 1, v25);
+        v16 = PiPnpRtlObjectActionCallback(*(PVOID *)&PiPnpRtlCtx, a2, 3LL, 8, 1, (__int64)v25);
       }
       else
       {
@@ -96,7 +97,7 @@ __int64 __fastcall PiPnpRtlInterfaceFilterCallback(_QWORD *a1, WCHAR *a2, int a3
                              3,
                              (char *)v26,
                              *((const WCHAR **)&v26 + 1),
-                             (__int64)v27,
+                             v27,
                              v28,
                              v29,
                              v30,
@@ -106,7 +107,7 @@ __int64 __fastcall PiPnpRtlInterfaceFilterCallback(_QWORD *a1, WCHAR *a2, int a3
     {
       LODWORD(v25[0]) = ObjectPropertyWorker;
       v19 = v23 == PiPnpRtlObjectActionCallback
-          ? PiPnpRtlObjectActionCallback(*(_QWORD *)&DestinationString.Length, a2, 3LL, 8LL, 2, v25)
+          ? PiPnpRtlObjectActionCallback(*(PVOID *)&DestinationString.Length, a2, 3LL, 8, 2, (__int64)v25)
           : guard_dispatch_icall_no_overrides(*(_QWORD *)&DestinationString.Length);
       if ( v19 != -1073741822 )
       {
@@ -138,22 +139,22 @@ LABEL_19:
   v10 = *(_WORD **)(a4 + 8);
   if ( v10 && *v10 )
   {
-    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 0x190uLL, 'GpnP');
-    v9 = Pool2;
+    Pool2 = (GUID *)ExAllocatePool2(POOL_FLAG_PAGED, 0x190uLL, 'GpnP');
+    v9 = (wchar_t *)Pool2;
     if ( !Pool2 )
     {
       return v5;
     }
     if ( (int)PnpGetObjectProperty(
-                PiPnpRtlCtx,
-                (_DWORD)a2,
-                3,
-                0,
+                *(_QWORD **)&PiPnpRtlCtx,
+                a2,
+                3u,
+                0LL,
                 0LL,
                 (__int64)&DEVPKEY_Device_InstanceId,
-                (__int64)&v21,
-                (__int64)Pool2,
-                400,
+                &v21,
+                Pool2,
+                0x190u,
                 (__int64)&v22,
                 0) < 0
       || v21 != 18

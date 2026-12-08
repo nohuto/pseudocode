@@ -13,28 +13,28 @@ __int64 *__fastcall __4__event_revoker_UIGameBarWindowControl_GamingOverlay_Inte
         __int64 *a1,
         __int64 *a2)
 {
-  __int64 v3; // rcx
+  IUnknownVtbl *v3; // rcx
   __int64 v4; // rax
   __int64 v5; // rdx
-  __int64 v7; // [rsp+20h] [rbp-28h] BYREF
+  RTL_SRWLOCK v7; // [rsp+20h] [rbp-28h] BYREF
   __int64 v8; // [rsp+28h] [rbp-20h]
-  __int64 v9; // [rsp+30h] [rbp-18h] BYREF
+  struct IUnknown v9; // [rsp+30h] [rbp-18h] BYREF
 
-  v7 = 0LL;
-  v3 = *a2;
+  v7.Ptr = 0LL;
+  v3 = (IUnknownVtbl *)*a2;
   *a2 = 0LL;
   v4 = a2[1];
-  v9 = v3;
+  v9.lpVtbl = v3;
   v8 = v4;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v7, a1);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v9);
-  if ( v9 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v7, (struct IUnknown *)a1);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v9);
+  if ( v9.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);
   }
   v5 = a1[1];
   a1[1] = v8;
   v8 = v5;
-  __1__event_revoker_UIGameBarWindowControl_GamingOverlay_Internal_Windows_winrt___MP8type___abi_UIGameBarWindowControl_GamingOverlay_Internal_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BOA_AA_impl_winrt__QEAA_XZ(&v7);
+  __1__event_revoker_UIGameBarWindowControl_GamingOverlay_Internal_Windows_winrt___MP8type___abi_UIGameBarWindowControl_GamingOverlay_Internal_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BOA_AA_impl_winrt__QEAA_XZ((__int64 *)&v7);
   return a1;
 }

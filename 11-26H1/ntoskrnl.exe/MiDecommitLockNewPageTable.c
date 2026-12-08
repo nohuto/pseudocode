@@ -16,7 +16,7 @@
 __int64 __fastcall MiDecommitLockNewPageTable(__int64 a1)
 {
   int v1; // edi
-  __int64 v3; // rcx
+  _KPROCESS *v3; // rcx
   int v4; // edi
   char v5; // si
   unsigned __int64 NextPageTable; // rax
@@ -32,11 +32,11 @@ __int64 __fastcall MiDecommitLockNewPageTable(__int64 a1)
   unsigned __int64 v17; // [rsp+60h] [rbp+8h] BYREF
 
   v1 = *(_DWORD *)(a1 + 100);
-  v3 = *(_QWORD *)(a1 + 32);
+  v3 = *(_KPROCESS **)(a1 + 32);
   v4 = v1 & 0xF0;
   if ( v4 == 96 && (v5 = 2, KeGetCurrentIrql() == 2) )
   {
-    MiLockWorkingSetSharedAtDpc(v3);
+    MiLockWorkingSetSharedAtDpc((__int64)v3);
   }
   else
   {

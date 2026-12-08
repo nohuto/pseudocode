@@ -31,7 +31,7 @@ void __fastcall CopilotHotkeyManager::CancelHoldAsync__ResumeCoro_1(__int64 a1)
   __int64 v4; // rsi
   const char *v5; // r9
   const WCHAR *v6; // rcx
-  __int64 *v7; // r15
+  IUnknown *v7; // r15
   __int64 v8; // rcx
   _QWORD *v9; // rsi
   __int64 v10; // rcx
@@ -85,7 +85,7 @@ void __fastcall CopilotHotkeyManager::CancelHoldAsync__ResumeCoro_1(__int64 a1)
               *(_DWORD *)(v4 + 668) = 3;
             }
             CopilotHotkeyManager::TrySendingCopilotHardwareKeyLongPressSignal(v4, (_BYTE *)(a1 + 24), 0);
-            v7 = (__int64 *)(v4 + 568);
+            v7 = (IUnknown *)(v4 + 568);
             *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::operator->(
                           (volatile signed __int32 **)(v4 + 568),
                           (volatile signed __int32 **)(a1 + 32))
@@ -120,7 +120,7 @@ void __fastcall CopilotHotkeyManager::CancelHoldAsync__ResumeCoro_1(__int64 a1)
             {
               CopilotHotkeyManager::TryInvokeCopilotOrCustomAppFromHardwareKeyAsync(v4, (_BYTE *)(a1 + 49), 111);
             }
-            v7 = (__int64 *)(v4 + 568);
+            v7 = (IUnknown *)(v4 + 568);
             *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::operator->(
                           (volatile signed __int32 **)(v4 + 568),
                           (volatile signed __int32 **)(a1 + 56))

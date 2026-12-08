@@ -40,7 +40,7 @@ __int64 __fastcall UpdateToastTemplateWithData(
   HSTRING v15; // rcx
   int v16; // eax
   unsigned int v17; // ebx
-  __int64 v18; // rax
+  __int64 (__fastcall **v18)(struct Windows::Data::Xml::Dom::IXmlDocument *, GUID *, unsigned __int16 **); // rax
   __int64 (__fastcall *v19)(struct Windows::Data::Xml::Dom::IXmlDocument *, HSTRING, __int64 *); // rbx
   HSTRING *v20; // rax
   int v21; // eax
@@ -131,9 +131,9 @@ __int64 __fastcall UpdateToastTemplateWithData(
   v17 = v16;
   if ( v16 >= 0 )
   {
-    v18 = *(_QWORD *)a1;
+    v18 = *(__int64 (__fastcall ***)(struct Windows::Data::Xml::Dom::IXmlDocument *, GUID *, unsigned __int16 **))a1;
     v81 = 0LL;
-    v19 = *(__int64 (__fastcall **)(struct Windows::Data::Xml::Dom::IXmlDocument *, HSTRING, __int64 *))(v18 + 128);
+    v19 = (__int64 (__fastcall *)(struct Windows::Data::Xml::Dom::IXmlDocument *, HSTRING, __int64 *))v18[16];
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v81);
     v20 = Windows::Internal::StringReference::StringReference(v86, L"text");
     v21 = v19(a1, *v20, &v81);

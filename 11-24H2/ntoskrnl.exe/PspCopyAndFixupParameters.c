@@ -21,7 +21,7 @@ __int64 __fastcall PspCopyAndFixupParameters(__int64 a1, void **a2, __int64 a3)
   char PreviousMode; // r9
   int v10; // eax
   __int64 v11; // r12
-  unsigned int *v12; // r8
+  void **v12; // r8
   __int64 *v13; // r13
   unsigned int v14; // edx
   void *v15; // rax
@@ -95,7 +95,7 @@ __int64 __fastcall PspCopyAndFixupParameters(__int64 a1, void **a2, __int64 a3)
   v11 = 8LL;
   if ( v4 )
   {
-    v12 = v5 + 8;
+    v12 = (void **)(v5 + 8);
     v13 = (__int64 *)(v5 + 8);
     v14 = 0;
     v56 = 0;
@@ -115,11 +115,11 @@ __int64 __fastcall PspCopyAndFixupParameters(__int64 a1, void **a2, __int64 a3)
           result = ObDuplicateObject(a1, v15, Process, &v49, 0, 0, 6, PreviousMode);
           v17 = v49;
           v14 = v56;
-          v12 = v5 + 8;
+          v12 = (void **)(v5 + 8);
         }
         if ( (int)result < 0 )
         {
-          if ( a2 == (void **)v12 )
+          if ( a2 == v12 )
           {
             return result;
           }

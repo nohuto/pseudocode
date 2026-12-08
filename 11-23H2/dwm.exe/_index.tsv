@@ -134,7 +134,7 @@ capture_previous_context	0x56A8	.text	capture_previous_context.c	8cae11d0fd9fdae
 __scrt_acquire_startup_lock	0x5720	.text	__scrt_acquire_startup_lock.c	aded445845c5c3df
 __scrt_initialize_crt	0x5760	.text	__scrt_initialize_crt.c	c6d6c149b683baab
 __scrt_initialize_onexit_tables	0x57B0	.text	__scrt_initialize_onexit_tables.c	dc66284993231602
-__scrt_is_nonwritable_in_current_image	0x5844	.text	__scrt_is_nonwritable_in_current_image.c	e616139dd8cb3b41
+__scrt_is_nonwritable_in_current_image	0x5844	.text	__scrt_is_nonwritable_in_current_image.c	a9847d2ebb7978ed
 __scrt_release_startup_lock	0x58E4	.text	__scrt_release_startup_lock.c	90d914e77c33fe63
 __scrt_uninitialize_crt	0x5910	.text	__scrt_uninitialize_crt.c	587967f792775359
 _onexit	0x5940	.text	_onexit.c	38489ac20a451a2a

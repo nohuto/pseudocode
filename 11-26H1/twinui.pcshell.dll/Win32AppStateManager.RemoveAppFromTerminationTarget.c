@@ -30,7 +30,7 @@ void __fastcall Win32AppStateManager::RemoveAppFromTerminationTarget(__int64 a1,
   AppUsageTelemetry::DebugInfo<unsigned short const (&)[43]>((const WCHAR *)a1);
   wil::AcquireSRWLockExclusive(&v12, (RTL_SRWLOCK *)(a1 + 56));
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-    a1 + 80,
+    (RTL_SRWLOCK *)(a1 + 80),
     &v9,
     a2);
   v6 = v10;

@@ -20,12 +20,12 @@
  *     MiWriteValidPteNewProtection
  */
 
-char __fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2, __int64 a3)
+char __fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2, struct _KTHREAD *a3)
 {
   _UNKNOWN **v3; // rax
   unsigned __int64 *v4; // rdi
   unsigned __int64 v5; // rbp
-  __int64 v6; // r13
+  _KPROCESS *v6; // r13
   char v7; // r12
   unsigned __int64 NextPageTable; // rax
   unsigned __int64 v9; // r8
@@ -54,7 +54,7 @@ char __fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2, 
   {
     v4 = (unsigned __int64 *)(((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
     v5 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v6 = *(_QWORD *)(a3 + 184) + 1024LL;
+    v6 = (_KPROCESS *)((char *)a3->ApcState.Process + 1024);
     v28 = MiLockWorkingSetShared(v6);
     v7 = v28;
     while ( (unsigned __int64)v4 <= v5 )
@@ -157,7 +157,12 @@ char __fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2, 
             {
               ProcessorFlushList = MiGetProcessorFlushList();
               v11 = ProcessorFlushList;
-              MiInitializeTbFlushList((__int64)ProcessorFlushList, v6, *((_DWORD *)ProcessorFlushList + 3), 0, 10);
+              MiInitializeTbFlushList(
+                (__int64)ProcessorFlushList,
+                (__int64)v6,
+                *((_DWORD *)ProcessorFlushList + 3),
+                0,
+                10);
             }
             MiInsertTbFlushEntry((__int64)v11, v10, 1LL, 0);
           }
@@ -172,9 +177,9 @@ char __fastcall MiFlushDirtyBitsToPfn(unsigned __int64 a1, unsigned __int64 a2, 
           MiReleaseProcessorFlushList();
         }
       }
-      MiUnlockPageTable(v6, v26);
+      MiUnlockPageTable((__int64)v6, v26);
     }
-    LOBYTE(v3) = MiUnlockWorkingSetShared(v6, v7);
+    LOBYTE(v3) = MiUnlockWorkingSetShared((__int64)v6, v7);
   }
   return (char)v3;
 }

@@ -30,7 +30,7 @@ void __fastcall ForceLogoffOtherUsers(void *a1, int a2, int a3, _DWORD *a4)
   unsigned int v8; // r12d
   const char *v9; // r9
   DWORD v10; // eax
-  CMachine *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned __int16 v12; // dx
   int IsCandidateUser; // eax
   _DWORD *v14; // rcx
@@ -69,13 +69,13 @@ void __fastcall ForceLogoffOtherUsers(void *a1, int a2, int a3, _DWORD *a4)
     wil::details::out_param_t<wistd::unique_ptr<_WTS_SESSION_INFOW [0],wil::function_deleter<void (*)(void *),&void WTSFreeMemory(void *)>>>::~out_param_t<wistd::unique_ptr<_WTS_SESSION_INFOW [0],wil::function_deleter<void (*)(void *),&void WTSFreeMemory(void *)>>>((__int64)&p_pMemory);
     if ( !v6 )
     {
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         LastError = GetLastError();
         WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x79u,
           (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
           LastError);
@@ -96,20 +96,16 @@ void __fastcall ForceLogoffOtherUsers(void *a1, int a2, int a3, _DWORD *a4)
       {
         if ( v5 == *((_DWORD *)pMemory + 6 * v8) && (unsigned int)(v27 - 1) <= 1 )
         {
-          if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+            && WPP_GLOBAL_Control->Level >= 5u )
           {
             v9 = "NeverHostedWebContent";
             if ( v27 != 1 )
             {
               v9 = "HasHostedWebContent";
             }
-            WPP_SF_s(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x7Au,
-              (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
-              v9);
+            WPP_SF_s(WPP_GLOBAL_Control->Logger, 0x7Au, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids, v9);
           }
           goto LABEL_57;
         }
@@ -118,16 +114,12 @@ void __fastcall ForceLogoffOtherUsers(void *a1, int a2, int a3, _DWORD *a4)
           0LL);
         if ( !WTSQueryUserToken(*((_DWORD *)pMemory + 6 * v8), &phToken) )
         {
-          if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+            && WPP_GLOBAL_Control->Level >= 5u )
           {
             v10 = GetLastError();
-            WPP_SF_d(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x7Bu,
-              (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
-              v10);
+            WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x7Bu, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids, v10);
           }
           goto LABEL_57;
         }
@@ -136,9 +128,9 @@ void __fastcall ForceLogoffOtherUsers(void *a1, int a2, int a3, _DWORD *a4)
           if ( RtlEqualSid(TokenInformation[0], Sid2) )
           {
             v11 = WPP_GLOBAL_Control;
-            if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-              || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-              || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+            if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+              || WPP_GLOBAL_Control->Level < 5u )
             {
               goto LABEL_57;
             }
@@ -156,9 +148,9 @@ void __fastcall ForceLogoffOtherUsers(void *a1, int a2, int a3, _DWORD *a4)
             if ( !IsCandidateUser && (_DWORD)Binding )
             {
               v11 = WPP_GLOBAL_Control;
-              if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-                || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-                || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+              if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+                || WPP_GLOBAL_Control->Level < 5u )
               {
                 goto LABEL_57;
               }
@@ -170,12 +162,12 @@ void __fastcall ForceLogoffOtherUsers(void *a1, int a2, int a3, _DWORD *a4)
           v15 = *((_DWORD *)pMemory + 6 * v8);
           if ( v15 != v5 )
           {
-            if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+              && WPP_GLOBAL_Control->Level >= 5u )
             {
               WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0x7Fu,
                 (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
                 v15);
@@ -186,12 +178,12 @@ void __fastcall ForceLogoffOtherUsers(void *a1, int a2, int a3, _DWORD *a4)
             v19 = WmsgpConnect(v16, &Binding);
             if ( v19 || (v19 = WmsgpPostMessage(Binding), WmsgpDisconnect(&Binding), v19) )
             {
-              if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+                && WPP_GLOBAL_Control->Level >= 2u )
               {
                 LODWORD(pCount) = v19;
-                WPP_SF_dD(*((_QWORD *)WPP_GLOBAL_Control + 2), v17, v18, *((_DWORD *)pMemory + 6 * v8), pCount);
+                WPP_SF_dD(WPP_GLOBAL_Control->Logger, v17, v18, *((_DWORD *)pMemory + 6 * v8), pCount);
               }
             }
             v5 = v23;
@@ -202,13 +194,13 @@ void __fastcall ForceLogoffOtherUsers(void *a1, int a2, int a3, _DWORD *a4)
             *a4 = 1;
           }
           v11 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+            && WPP_GLOBAL_Control->Level >= 5u )
           {
             v12 = 126;
 LABEL_45:
-            WPP_SF_(*((_QWORD *)v11 + 2), v12, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
+            WPP_SF_(v11->Logger, v12, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
           }
         }
       }
@@ -220,11 +212,11 @@ LABEL_57:
       }
     }
   }
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x78u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x78u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
   }
 LABEL_63:
   v20 = pMemory;

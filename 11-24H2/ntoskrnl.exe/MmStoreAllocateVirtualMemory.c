@@ -17,7 +17,7 @@
 
 unsigned __int64 __fastcall MmStoreAllocateVirtualMemory(__int64 a1, int a2)
 {
-  __int64 v2; // r14
+  unsigned __int64 v2; // r14
   struct _KTHREAD *CurrentThread; // rbx
   ULONG_PTR v6; // rax
   ULONG_PTR v7; // rdi

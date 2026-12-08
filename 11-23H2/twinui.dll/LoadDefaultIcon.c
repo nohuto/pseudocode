@@ -17,14 +17,14 @@ HRESULT __fastcall LoadDefaultIcon(char a1, int a2, HICON *a3)
   if ( a2 == 56 )
   {
     v5 = (const WCHAR *)(a1 != 0 ? 11414LL : 11411LL);
-    return LoadIconWithScaleDown(&_ImageBase, v5, a2, a2, a3);
+    return LoadIconWithScaleDown((HINSTANCE)&_ImageBase, v5, a2, a2, a3);
   }
   if ( a2 != 72 )
   {
 LABEL_6:
     v5 = (const WCHAR *)(a1 != 0 ? 11413LL : 11410LL);
-    return LoadIconWithScaleDown(&_ImageBase, v5, a2, a2, a3);
+    return LoadIconWithScaleDown((HINSTANCE)&_ImageBase, v5, a2, a2, a3);
   }
   v5 = (const WCHAR *)(a1 != 0 ? 11415LL : 11412LL);
-  return LoadIconWithScaleDown(&_ImageBase, v5, a2, a2, a3);
+  return LoadIconWithScaleDown((HINSTANCE)&_ImageBase, v5, a2, a2, a3);
 }

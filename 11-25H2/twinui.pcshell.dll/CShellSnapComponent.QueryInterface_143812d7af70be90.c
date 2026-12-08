@@ -20,7 +20,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CShellSnapComponent::QueryInterface(CShellSnapComponent *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CShellSnapComponent::QueryInterface(CShellSnapComponent *this, const struct _GUID *a2, void **a3)
 {
   int CanCastTo; // ebx
 
@@ -92,12 +92,12 @@ LABEL_15:
         *a3 = this;
         CanCastTo = 0;
 LABEL_16:
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+        (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
         return (unsigned int)CanCastTo;
       }
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,ISnapComponent,Windows::Internal::Shell::WindowSnapping::ISnapComponent2,IPriviledgedPositioner,IWindowManagementArrangementEvents,IImmersiveWindowMessageNotification,IImmersiveSettingsCacheNotification,IImmersiveShellHookNotification,IWindowManagementShowMoveSizeEvents,IImmersiveRawInputKeyboardNotification,IImmersiveMonitorNotification>::CanCastTo(
                     (__int64)this + 8,
-                    a2,
+                    (struct _GUID *)a2,
                     a3);
     }
     if ( CanCastTo < 0 )

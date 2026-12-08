@@ -7,13 +7,13 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CStreamWithLayoutType::CStreamWithLayoutType(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall CStreamWithLayoutType::CStreamWithLayoutType(__int64 a1, int a2, IStream *a3)
 {
   *(_DWORD *)(a1 + 16) = 1;
   *(_QWORD *)a1 = &CStreamWithLayoutType::`vftable'{for `IStream'};
   *(_DWORD *)(a1 + 20) = a2;
   *(_QWORD *)(a1 + 8) = &CStreamWithLayoutType::`vftable'{for `ILayoutType'};
   *(_QWORD *)(a1 + 24) = a3;
-  (*(void (__fastcall **)(__int64))(*(_QWORD *)a3 + 8LL))(a3);
+  ((void (__fastcall *)(IStream *))a3->lpVtbl->AddRef)(a3);
   return a1;
 }

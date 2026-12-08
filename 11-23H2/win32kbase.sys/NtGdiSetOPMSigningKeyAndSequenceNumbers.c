@@ -14,7 +14,7 @@ __int64 __fastcall NtGdiSetOPMSigningKeyAndSequenceNumbers(unsigned __int64 a1, 
   struct _DXGKMDT_OPM_ENCRYPTED_PARAMETERS *v6; // rdi
   int v7; // ebx
 
-  v4 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v4 = *(_QWORD *)(SGDGetSessionState() + 24);
   Pool2 = (struct _DXGKMDT_OPM_ENCRYPTED_PARAMETERS *)ExAllocatePool2(
                                                         POOL_FLAG_UNINITIALIZED|POOL_FLAG_PAGED,
                                                         0x100uLL,

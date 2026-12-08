@@ -78,7 +78,7 @@ void __fastcall DpiWnfUsbTunnelChangeWorkItem(PVOID IoObject, PVOID Context, PIO
                     && *(_DWORD *)(v5 + 4120) != 1
                     && *(_DWORD *)(v5 + 284) == 1 )
                   {
-                    DpiFdoInvalidateChildRelations(*(_QWORD *)(v5 + 24), 6u, v3);
+                    DpiFdoInvalidateChildRelations(*(PDEVICE_OBJECT *)(v5 + 24), 6u, v3);
                   }
                 }
                 if ( *(_BYTE *)(v5 + 484) )

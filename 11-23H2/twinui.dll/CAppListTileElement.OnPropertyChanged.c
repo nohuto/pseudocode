@@ -52,7 +52,7 @@ void __fastcall CAppListTileElement::OnPropertyChanged(
     {
       memset(v19, 0, sizeof(v19));
       if ( Windows::Internal::ResourceString::FindAndSize(
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              0x11FAu,
              v14,
              (const unsigned __int16 **)&v18,

@@ -252,7 +252,7 @@ __int64 __fastcall DXGCONTEXT::Render(
           {
             goto LABEL_24;
           }
-          v26 = (const EVENT_DESCRIPTOR *)&EventRender;
+          v26 = &EventRender;
         }
         McTemplateK0p_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, v26, v23, v79);
       }

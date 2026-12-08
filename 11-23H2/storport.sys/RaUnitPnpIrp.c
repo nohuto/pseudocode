@@ -39,9 +39,9 @@ __int64 __fastcall RaUnitPnpIrp(__int64 a1, _IRP *a2)
   WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned int DeviceTextIrp; // eax
   unsigned int v12; // edi
-  __int64 v14; // rcx
-  __int64 v15; // rcx
-  __int64 CurrentStackLocation; // rcx
+  _IO_STACK_LOCATION *v14; // rcx
+  _IO_STACK_LOCATION *v15; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   __int64 v17; // [rsp+20h] [rbp-68h]
   __int64 v18; // [rsp+28h] [rbp-60h]
   __int64 v19; // [rsp+30h] [rbp-58h]
@@ -91,10 +91,10 @@ __int64 __fastcall RaUnitPnpIrp(__int64 a1, _IRP *a2)
       {
         if ( StorEtwLoggingEnabled && (byte_1C0093A02 & 0x20) != 0 )
         {
-          CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
-          LODWORD(v18) = *(_DWORD *)(CurrentStackLocation + 8);
+          CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+          LODWORD(v18) = CurrentStackLocation->Parameters.Read.Length;
           LODWORD(v17) = 19;
-          McTemplateK0pddp_EtwWriteTransfer(CurrentStackLocation, v5, &Guid, a2, v17, v18, *(_QWORD *)(a1 + 8));
+          McTemplateK0pddp_EtwWriteTransfer((__int64)CurrentStackLocation, v5, &Guid, a2, v17, v18, *(_QWORD *)(a1 + 8));
         }
         DeviceTextIrp = RaUnitQueryIdIrp(a1, a2);
         goto LABEL_16;
@@ -110,10 +110,10 @@ __int64 __fastcall RaUnitPnpIrp(__int64 a1, _IRP *a2)
         {
           if ( StorEtwLoggingEnabled && (byte_1C0093A02 & 0x20) != 0 )
           {
-            v15 = (__int64)a2->Tail.Overlay.CurrentStackLocation;
-            LODWORD(v18) = *(_DWORD *)(v15 + 16);
+            v15 = a2->Tail.Overlay.CurrentStackLocation;
+            LODWORD(v18) = v15->Parameters.Create.Options;
             LODWORD(v17) = MinorFunction;
-            McTemplateK0pddp_EtwWriteTransfer(v15, v5, &Guid, a2, v17, v18, *(_QWORD *)(a1 + 8));
+            McTemplateK0pddp_EtwWriteTransfer((__int64)v15, v5, &Guid, a2, v17, v18, *(_QWORD *)(a1 + 8));
           }
           DeviceTextIrp = RaUnitDeviceUsageNotificationIrp(a1, a2);
           goto LABEL_16;
@@ -143,10 +143,10 @@ LABEL_38:
         case 7u:
           if ( StorEtwLoggingEnabled && (byte_1C0093A02 & 0x20) != 0 )
           {
-            v14 = (__int64)a2->Tail.Overlay.CurrentStackLocation;
-            LODWORD(v18) = *(_DWORD *)(v14 + 8);
+            v14 = a2->Tail.Overlay.CurrentStackLocation;
+            LODWORD(v18) = v14->Parameters.Read.Length;
             LODWORD(v17) = MinorFunction;
-            McTemplateK0pddp_EtwWriteTransfer(v14, v5, &Guid, a2, v17, v18, *(_QWORD *)(a1 + 8));
+            McTemplateK0pddp_EtwWriteTransfer((__int64)v14, v5, &Guid, a2, v17, v18, *(_QWORD *)(a1 + 8));
           }
           DeviceTextIrp = RaUnitQueryDeviceRelationsIrp(a1, a2);
           goto LABEL_16;

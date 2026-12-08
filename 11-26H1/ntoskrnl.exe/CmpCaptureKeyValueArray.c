@@ -28,15 +28,15 @@ __int64 __fastcall CmpCaptureKeyValueArray(
   SIZE_T v11; // r12
   unsigned int v12; // edi
   volatile void *v13; // rdx
-  __int64 v14; // r13
+  UNICODE_STRING *v14; // r13
   int v15; // edi
   int v16; // eax
   char *v17; // r15
   __int64 v18; // r12
   unsigned int i; // edi
   unsigned __int16 *v20; // r13
-  int v22; // [rsp+20h] [rbp-A8h]
-  unsigned __int16 v23; // [rsp+24h] [rbp-A4h]
+  unsigned int v22; // [rsp+20h] [rbp-A8h]
+  unsigned __int16 Length; // [rsp+24h] [rbp-A4h]
   __int64 v24; // [rsp+58h] [rbp-70h]
   __int128 Destination; // [rsp+68h] [rbp-60h] BYREF
   __int64 v26; // [rsp+78h] [rbp-50h]
@@ -81,7 +81,7 @@ __int64 __fastcall CmpCaptureKeyValueArray(
     }
     if ( v6 )
     {
-      v14 = (__int64)v7 + 16 * v12;
+      v14 = (UNICODE_STRING *)((char *)v7 + 16 * v12);
       v15 = CmpCaptureUnicodeString(v14, (unsigned int *)Destination, a3);
       if ( v15 < 0 )
       {
@@ -91,15 +91,15 @@ __int64 __fastcall CmpCaptureKeyValueArray(
     }
     else
     {
-      v14 = Destination;
+      v14 = (UNICODE_STRING *)Destination;
     }
     *((_QWORD *)&TransientPoolWithQuota->PrivilegeCount + v24) = v14;
-    v23 = *(_WORD *)v14;
-    if ( *(_WORD *)v14 )
+    Length = v14->Length;
+    if ( v14->Length )
     {
-      if ( CmpDoesBufferRequireCapturing(a3, *(const void **)(v14 + 8)) )
+      if ( CmpDoesBufferRequireCapturing(a3, v14->Buffer) )
       {
-        v9 = v11 + v23;
+        v9 = v11 + Length;
         if ( v9 < v11 )
         {
           v11 = -1LL;
@@ -107,7 +107,7 @@ __int64 __fastcall CmpCaptureKeyValueArray(
         }
         else
         {
-          v11 += v23;
+          v11 += Length;
           v16 = 0;
         }
         if ( v16 < 0 )
@@ -119,8 +119,8 @@ __int64 __fastcall CmpCaptureKeyValueArray(
     }
     else
     {
-      *(_QWORD *)(v14 + 8) = 0LL;
-      *(_WORD *)(v14 + 2) = 0;
+      v14->Buffer = 0LL;
+      v14->MaximumLength = 0;
     }
     v22 = ++v12;
     v6 = a3;

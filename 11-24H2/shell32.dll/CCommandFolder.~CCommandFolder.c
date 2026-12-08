@@ -11,7 +11,7 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall CCommandFolder::~CCommandFolder(CCommandFolder *this)
 {
-  _QWORD *v2; // rdi
+  IUnknown *v2; // rdi
   unsigned __int64 *v3; // rsi
   unsigned __int64 v4; // rbp
   __int64 v5; // rdi
@@ -19,7 +19,7 @@ void __fastcall CCommandFolder::~CCommandFolder(CCommandFolder *this)
   *(_QWORD *)this = &CCommandFolder::`vftable'{for `IShellFolder2'};
   *((_QWORD *)this + 1) = &CCommandFolder::`vftable'{for `IPersistFolder2'};
   *((_QWORD *)this + 2) = &CCommandFolder::`vftable'{for `IContextMenuCB'};
-  v2 = (_QWORD *)((char *)this + 24);
+  v2 = (IUnknown *)((char *)this + 24);
   *((_QWORD *)this + 3) = &CCommandFolder::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 5) = &CCommandFolder::`vftable'{for `CItemIDFactory<COMMANDITEM,117842473>'};
   ILFree(*((LPITEMIDLIST *)this + 8));
@@ -37,7 +37,7 @@ void __fastcall CCommandFolder::~CCommandFolder(CCommandFolder *this)
         v5 += 16LL;
       }
       while ( v4 < *v3 );
-      v2 = (_QWORD *)((char *)this + 24);
+      v2 = (IUnknown *)((char *)this + 24);
     }
     CoTaskMemFree(*((LPVOID *)this + 9));
     *((_QWORD *)this + 9) = 0LL;
@@ -45,6 +45,6 @@ void __fastcall CCommandFolder::~CCommandFolder(CCommandFolder *this)
   *v3 = 0LL;
   *((_QWORD *)this + 12) = 0LL;
   CItemIDFactory<PCSETTINGIDL,2226236028>::~CItemIDFactory<PCSETTINGIDL,2226236028>((_QWORD *)this + 5);
-  *v2 = &CObjectWithSite::`vftable';
+  v2->lpVtbl = (struct IUnknownVtbl *)&CObjectWithSite::`vftable';
   SafeRelease<IViewSettings>(v2 + 1);
 }

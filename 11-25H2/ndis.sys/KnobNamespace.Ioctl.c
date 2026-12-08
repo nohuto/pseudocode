@@ -41,21 +41,20 @@ __int64 __fastcall KnobNamespace::Ioctl(
   int v22; // ecx
   int v23; // eax
   KPushLockBase *v24; // rcx
-  bool v25; // al
-  _DWORD *v26; // rbx
-  KnobNamespace *v27; // rax
+  _DWORD *v25; // rbx
+  KnobNamespace *v26; // rax
   unsigned int updated; // eax
-  KLockHolder *v29; // rcx
-  _DWORD *v30; // rbx
-  KnobNamespace *v31; // rax
-  KPushLockBase *v32; // rcx
-  _DWORD *v33; // rbx
-  void (*v34)(void *, const wchar_t *); // rdx
-  KnobNamespace *v35; // rcx
-  KPushLockBase *v36; // rbx
-  KLockThisShared v37; // [rsp+20h] [rbp-50h] BYREF
-  struct NDIS_KNOB_INFORMATION v38; // [rsp+38h] [rbp-38h] BYREF
-  __int16 v39; // [rsp+98h] [rbp+28h] BYREF
+  KLockHolder *v28; // rcx
+  _DWORD *v29; // rbx
+  KnobNamespace *v30; // rax
+  KPushLockBase *v31; // rcx
+  _DWORD *v32; // rbx
+  void (*v33)(void *, const wchar_t *); // rdx
+  KnobNamespace *v34; // rcx
+  KPushLockBase *v35; // rbx
+  KLockThisShared v36; // [rsp+20h] [rbp-50h] BYREF
+  struct NDIS_KNOB_INFORMATION v37; // [rsp+38h] [rbp-38h] BYREF
+  __int16 v38; // [rsp+98h] [rbp+28h] BYREF
 
   v7 = a7;
   v8 = 0;
@@ -80,7 +79,7 @@ __int64 __fastcall KnobNamespace::Ioctl(
             v15 = a5;
             if ( *a5 == 1 )
             {
-              KLockThisShared::KLockThisShared(&v37, (struct KPushLockBase *)&qword_140132D10);
+              KLockThisShared::KLockThisShared(&v36, (struct KPushLockBase *)&qword_140132D10);
               v16 = KnobNamespace::FindById((const struct _CONFIG_KNOB_NAMESPACE *)(v15 + 1));
               if ( v16 )
               {
@@ -143,9 +142,9 @@ LABEL_25:
                 *v7 = 8;
                 v24->m_Lock.Value = 0LL;
                 HIDWORD(v24->m_Lock.Ptr) = v23;
-                v25 = v23 == -1073741102;
+                LOBYTE(v23) = v23 == -1073741102;
 LABEL_36:
-                *(_BYTE *)&v24->m_Lock.0 = v25;
+                *(_BYTE *)&v24->m_Lock.0 = v23;
                 goto LABEL_37;
               }
               goto LABEL_32;
@@ -164,29 +163,29 @@ LABEL_36:
       {
         return 3221225507LL;
       }
-      v26 = a5;
+      v25 = a5;
       if ( *a5 != 1 )
       {
         return 3221225560LL;
       }
-      KLockThisShared::KLockThisShared(&v37, (struct KPushLockBase *)&qword_140132D10);
-      v27 = KnobNamespace::FindById((const struct _CONFIG_KNOB_NAMESPACE *)(v26 + 1));
-      if ( v27 )
+      KLockThisShared::KLockThisShared(&v36, (struct KPushLockBase *)&qword_140132D10);
+      v26 = KnobNamespace::FindById((const struct _CONFIG_KNOB_NAMESPACE *)(v25 + 1));
+      if ( v26 )
       {
-        LOBYTE(v39) = 0;
-        updated = KnobNamespace::UpdateKnobs(v27, (bool *)&v39);
+        LOBYTE(v38) = 0;
+        updated = KnobNamespace::UpdateKnobs(v26, (bool *)&v38);
         if ( !updated )
         {
           v24 = a6;
-          v25 = (_BYTE)v39 != 0;
+          v23 = (_BYTE)v38 != 0;
           *v7 = 1;
           goto LABEL_36;
         }
         v8 = updated;
 LABEL_37:
-        v29 = &v37;
+        v28 = &v36;
 LABEL_55:
-        KLockHolder::~KLockHolder(v29);
+        KLockHolder::~KLockHolder(v28);
         return v8;
       }
     }
@@ -196,25 +195,25 @@ LABEL_55:
       {
         return 3221225507LL;
       }
-      v30 = a5;
+      v29 = a5;
       if ( *a5 != 1 )
       {
         return 3221225560LL;
       }
-      KLockThisShared::KLockThisShared(&v37, (struct KPushLockBase *)&qword_140132D10);
-      v31 = KnobNamespace::FindById((const struct _CONFIG_KNOB_NAMESPACE *)(v30 + 1));
-      if ( v31 )
+      KLockThisShared::KLockThisShared(&v36, (struct KPushLockBase *)&qword_140132D10);
+      v30 = KnobNamespace::FindById((const struct _CONFIG_KNOB_NAMESPACE *)(v29 + 1));
+      if ( v30 )
       {
-        if ( !*((_WORD *)v30 + ((unsigned __int64)(a3 - 24) >> 1) + 11) )
+        if ( !*((_WORD *)v29 + ((unsigned __int64)(a3 - 24) >> 1) + 11) )
         {
-          memset(&v38, 0, sizeof(v38));
-          if ( KnobNamespace::QueryKnobInformation(v31, (const wchar_t *)v30 + 12, &v38) )
+          memset(&v37, 0, sizeof(v37));
+          if ( KnobNamespace::QueryKnobInformation(v30, (const wchar_t *)v29 + 12, &v37) )
           {
-            v32 = a6;
+            v31 = a6;
             *(_OWORD *)&a6->m_Lock.0 = 0LL;
-            *(_OWORD *)&v32[2].m_Lock.0 = 0LL;
-            *(_OWORD *)&v32[4].m_Lock.0 = 0LL;
-            CopyKnobInformationToIoctl((__int64)v32, (__int64)&v38);
+            *(_OWORD *)&v31[2].m_Lock.0 = 0LL;
+            *(_OWORD *)&v31[4].m_Lock.0 = 0LL;
+            CopyKnobInformationToIoctl((__int64)v31, (__int64)&v37);
             *v7 = 48;
           }
           else
@@ -232,30 +231,30 @@ LABEL_32:
   }
   if ( a3 >= 0x18 && a4 >= 0xC )
   {
-    v33 = a5;
+    v32 = a5;
     if ( *a5 == 1 )
     {
-      KLockThisShared::KLockThisShared((KLockThisShared *)&v38, (struct KPushLockBase *)&qword_140132D10);
-      v35 = KnobNamespace::FindById((const struct _CONFIG_KNOB_NAMESPACE *)(v33 + 1));
-      if ( v35 )
+      KLockThisShared::KLockThisShared((KLockThisShared *)&v37, (struct KPushLockBase *)&qword_140132D10);
+      v34 = KnobNamespace::FindById((const struct _CONFIG_KNOB_NAMESPACE *)(v32 + 1));
+      if ( v34 )
       {
-        v36 = a6;
-        *(_QWORD *)&v37.m_State = 0LL;
-        *((_DWORD *)&v37.m_Region + 1) = 0;
+        v35 = a6;
+        *(_QWORD *)&v36.m_State = 0LL;
+        *((_DWORD *)&v36.m_Region + 1) = 0;
         a6->m_Lock.Value = 0LL;
-        v37.m_Lock = v36 + 1;
-        *(_DWORD *)&v37.m_Region.m_Entered = (a4 - 8) >> 1;
-        KnobNamespace::EnumerateKnobs(v35, v34, &v37);
-        v39 = 0;
-        AddStringToBufferContext((__int64)&v37, &v39, 1u);
-        v36->m_Lock.0 = *($2F38BEDF952D5DA5F266621B11247D04 *)&v37.m_State;
-        *v7 = LODWORD(v37.m_Lock) - (_DWORD)v36;
+        v36.m_Lock = v35 + 1;
+        *(_DWORD *)&v36.m_Region.m_Entered = (a4 - 8) >> 1;
+        KnobNamespace::EnumerateKnobs(v34, v33, &v36);
+        v38 = 0;
+        AddStringToBufferContext(&v36, &v38, 1u);
+        v35->m_Lock.0 = *($2F38BEDF952D5DA5F266621B11247D04 *)&v36.m_State;
+        *v7 = LODWORD(v36.m_Lock) - (_DWORD)v35;
       }
       else
       {
         v8 = -1073741766;
       }
-      v29 = (KLockHolder *)&v38;
+      v28 = (KLockHolder *)&v37;
       goto LABEL_55;
     }
     return 3221225560LL;

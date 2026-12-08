@@ -49,7 +49,7 @@ __int64 __fastcall IppGetAllBestRouteParameters(
   volatile signed __int64 *RouteFromPath; // r13
   _QWORD **v13; // rcx
   _QWORD *i; // rax
-  volatile signed __int64 *v15; // rsi
+  unsigned int *v15; // rsi
   __int64 v16; // rbx
   int v17; // edi
   _QWORD **v18; // rcx
@@ -159,13 +159,13 @@ __int64 __fastcall IppGetAllBestRouteParameters(
       KeLowerIrql(v71);
       return 3221226021LL;
     }
-    v15 = i - 6;
+    v15 = (unsigned int *)(i - 6);
     if ( *((_DWORD *)i - 12) == ThreadObjectCompartmentId )
     {
       break;
     }
   }
-  if ( _InterlockedIncrement64(v15 + 4) <= 1 )
+  if ( _InterlockedIncrement64((volatile signed __int64 *)v15 + 4) <= 1 )
   {
     __fastfail(0xEu);
   }
@@ -214,12 +214,7 @@ __int64 __fastcall IppGetAllBestRouteParameters(
   }
 LABEL_18:
   LOBYTE(v21) = 1;
-  if ( !(unsigned __int8)NetioIsCompartmentAccessibleByThread(
-                           *(unsigned int *)v15,
-                           (__int64)v15 + 4,
-                           1LL,
-                           v21,
-                           (__int64)v88) )
+  if ( !(unsigned __int8)NetioIsCompartmentAccessibleByThread(*v15, (__int64)(v15 + 1), 1LL, v21, (__int64)v88) )
   {
     v37 = -1073741275;
     goto LABEL_65;
@@ -247,7 +242,7 @@ LABEL_21:
     {
       goto LABEL_126;
     }
-    v26 = *(_DWORD *)v15 ^ v22;
+    v26 = *v15 ^ v22;
     goto LABEL_24;
   }
   if ( *(_WORD *)(v23 + 28) == 23 )
@@ -264,7 +259,7 @@ LABEL_116:
     {
       goto LABEL_126;
     }
-    v26 = *((_DWORD *)v15 + 7) ^ v22;
+    v26 = v15[7] ^ v22;
 LABEL_24:
     v22 ^= v26 & 0xFFFFFFF;
   }
@@ -727,7 +722,7 @@ LABEL_150:
     v37 = v63;
   }
 LABEL_65:
-  v43 = _InterlockedExchangeAdd64(v15 + 4, 0xFFFFFFFFFFFFFFFFuLL);
+  v43 = _InterlockedExchangeAdd64((volatile signed __int64 *)v15 + 4, 0xFFFFFFFFFFFFFFFFuLL);
   v44 = v43 <= 1;
   v45 = v43 - 1;
   if ( v44 )
@@ -736,7 +731,11 @@ LABEL_65:
     {
       __fastfail(0xEu);
     }
-    IoQueueWorkItem(*((PIO_WORKITEM *)v15 + 16), IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, (PVOID)v15);
+    IoQueueWorkItem(
+      *((PIO_WORKITEM *)v15 + 16),
+      (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+      DelayedWorkQueue,
+      v15);
   }
   if ( v78 )
   {

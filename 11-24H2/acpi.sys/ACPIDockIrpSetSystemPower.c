@@ -67,7 +67,7 @@ __int64 __fastcall ACPIDockIrpSetSystemPower(PDEVICE_OBJECT DeviceObject, _IRP *
     }
     result = ACPIDeviceIrpWarmEjectRequest(
                (_QWORD *)v8,
-               (__int64)a2,
+               a2,
                (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpCompleteRequest,
                *(_DWORD *)(v7 + 192) == 4);
     if ( (_DWORD)result == -1073741802 )

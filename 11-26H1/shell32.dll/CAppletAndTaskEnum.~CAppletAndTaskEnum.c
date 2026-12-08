@@ -19,7 +19,7 @@ void __fastcall CAppletAndTaskEnum::~CAppletAndTaskEnum(CAppletAndTaskEnum *this
   SafeRelease<CControlPanelAppletList>((IBDATA **)this + 4);
   SafeRelease<CControlPanelTasks>((CControlPanelTasks **)this + 5);
   CoTaskMemFree(*((LPVOID *)this + 7));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 8);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 8);
   v2 = (struct _DSA *)*((_QWORD *)this + 10);
   if ( v2 )
   {
@@ -28,5 +28,5 @@ void __fastcall CAppletAndTaskEnum::~CAppletAndTaskEnum(CAppletAndTaskEnum *this
   }
   *((_QWORD *)this + 2) = &CEnumIDListBase::`vftable'{for `IEnumIDList'};
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
 }

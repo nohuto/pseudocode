@@ -131,7 +131,7 @@ LABEL_30:
     v28 = RIMIDE_InitializeDeviceInjection(v35, v36, v14, v7, v15, a6, &v33);
     if ( v28 >= 0 )
     {
-      RtlWriteULong64ToUser(a7, v33);
+      RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a7, v33);
       v24 = 1;
       goto LABEL_27;
     }

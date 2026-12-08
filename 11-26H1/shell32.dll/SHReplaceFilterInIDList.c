@@ -43,7 +43,7 @@ __int64 __fastcall SHReplaceFilterInIDList(
     }
     else
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)&v14[v7]);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&v14[v7]);
       v8 = (**(__int64 (__fastcall ***)(struct IFilterCondition *, GUID *, __int64))a2)(
              a2,
              &GUID_fca2857d_1760_4ad3_8c63_c9b602fcbaea,

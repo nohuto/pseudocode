@@ -11,18 +11,18 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v2; // rcx
+  struct _GUID *v2; // rcx
   _QWORD *v3; // r8
   __int64 v4; // r11
-  _DWORD *v6; // rcx
+  struct _GUID *v6; // rcx
   void **v7; // r8
   unsigned int CanCastTo; // r9d
   __int64 v9; // r11
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
-  struct _GUID *v12; // r10
+  struct _GUID *v10; // rcx
+  struct _GUID *v11; // rcx
+  const struct _GUID *v12; // r10
 
-  if ( InlineIsEqualGUID(a2, &GUID_40c037cc_d8bf_489e_8697_d66baa3221bf) )
+  if ( InlineIsEqualGUID((struct _GUID *)a2, &GUID_40c037cc_d8bf_489e_8697_d66baa3221bf) )
   {
     *v3 = v4;
     return 0LL;

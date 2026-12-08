@@ -44,7 +44,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implement
   v18 = v8;
   v19 = v9;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    &v20,
+    (HSTRING_HEADER *)&v20,
     a3);
   LODWORD(v22) = 1;
   v10 = _lambda_07addfc01b5a15b9e6a299ea3205aeb7_::operator()(v17, 1, 1, (__int64)&v22);

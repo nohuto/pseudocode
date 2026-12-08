@@ -25,17 +25,17 @@ unsigned __int64 __fastcall HalpDmaCommitContiguousMapBuffers(
   __int64 v6; // rax
   unsigned int v8; // r8d
   unsigned __int64 result; // rax
-  unsigned __int64 *v10; // r14
+  unsigned __int64 v10; // r14
   __int64 *v11; // rdx
-  unsigned __int64 *v12; // rsi
+  _QWORD *v12; // rsi
   char v13; // r13
-  unsigned __int64 *v14; // rdi
+  _QWORD *v14; // rdi
   ULONG v15; // r14d
   char v16; // r12
   __int64 v17; // r13
   unsigned int v18; // r12d
   __int64 v19; // rdx
-  unsigned __int64 *v20; // rcx
+  _QWORD *v20; // rcx
   bool v21; // zf
   unsigned __int64 OldIrql; // rbx
   __int64 *v23; // rax
@@ -72,13 +72,13 @@ unsigned __int64 __fastcall HalpDmaCommitContiguousMapBuffers(
   }
   result = HalpDmaGetTranslationEntries(a1, 0, v8);
   v33 = result;
-  v10 = (unsigned __int64 *)result;
+  v10 = result;
   if ( result )
   {
     StartingIndex = HalpDmaTranslationEntryToIndex(a1, result, &v31);
-    if ( (unsigned int)(((__int64)v10 - v31[2]) / 72) )
+    if ( (unsigned int)((__int64)(v10 - v31[2]) / 72) )
     {
-      v12 = v10 - 9;
+      v12 = (_QWORD *)(v10 - 72);
     }
     else
     {
@@ -102,12 +102,12 @@ unsigned __int64 __fastcall HalpDmaCommitContiguousMapBuffers(
           }
           while ( v23 );
         }
-        v12 = (unsigned __int64 *)(v11[2] + 72LL * (unsigned int)(*((_DWORD *)v11 + 2) - 1));
+        v12 = (_QWORD *)(v11[2] + 72LL * (unsigned int)(*((_DWORD *)v11 + 2) - 1));
       }
     }
     v13 = *(_BYTE *)(a1 + 152);
     v29 = v13;
-    v14 = v10;
+    v14 = (_QWORD *)v10;
     v28 = *(_BYTE *)(a1 + 153);
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 128), &LockHandle);
     if ( (_DWORD)v4 )
@@ -120,9 +120,9 @@ unsigned __int64 __fastcall HalpDmaCommitContiguousMapBuffers(
       v19 = 4LL * v18;
       do
       {
-        if ( v12 && (*v12 + 4096 != a3 || !v28 && ((a3 ^ *v12) & 0xFFFFFFFFFFFF0000uLL) != 0) )
+        if ( v12 && (*v12 + 4096LL != a3 || !v28 && ((a3 ^ *v12) & 0xFFFFFFFFFFFF0000uLL) != 0) )
         {
-          v14 = (unsigned __int64 *)v14[1];
+          v14 = (_QWORD *)v14[1];
           ++v15;
         }
         *v14 = a3;
@@ -139,11 +139,11 @@ unsigned __int64 __fastcall HalpDmaCommitContiguousMapBuffers(
         ++v15;
         v12 = v14;
         v21 = v32-- == 1;
-        v14 = (unsigned __int64 *)v14[1];
+        v14 = (_QWORD *)v14[1];
       }
       while ( !v21 );
       LODWORD(v4) = a4;
-      v10 = (unsigned __int64 *)v33;
+      v10 = v33;
       v13 = v29;
     }
     if ( v35 && v14 )
@@ -155,7 +155,7 @@ unsigned __int64 __fastcall HalpDmaCommitContiguousMapBuffers(
     {
       *(_DWORD *)(a1 + 208) += v4;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -177,7 +177,7 @@ unsigned __int64 __fastcall HalpDmaCommitContiguousMapBuffers(
       }
     }
     __writecr8(OldIrql);
-    return (unsigned __int64)v10;
+    return v10;
   }
   return result;
 }

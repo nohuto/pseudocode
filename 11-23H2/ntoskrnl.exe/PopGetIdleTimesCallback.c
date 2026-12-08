@@ -12,7 +12,7 @@ __int64 __fastcall PopGetIdleTimesCallback(__int64 a1, __int64 a2, __int64 a3)
 {
   struct _KPRCB *CurrentPrcb; // rax
   unsigned int v4; // ebx
-  BOOL v5; // r12d
+  _BOOL8 v5; // r12
   signed __int64 v9; // rax
   signed __int64 v10; // rtt
   __int64 v11; // rbp
@@ -28,7 +28,7 @@ __int64 __fastcall PopGetIdleTimesCallback(__int64 a1, __int64 a2, __int64 a3)
   unsigned int v22; // ecx
   __int64 v23; // rdx
   _DWORD *v24; // rdx
-  _QWORD *v25; // r11
+  __int64 v25; // r11
   unsigned __int64 v26; // rcx
   unsigned __int64 v27; // rax
   _QWORD *v28; // r11
@@ -116,7 +116,7 @@ __int64 __fastcall PopGetIdleTimesCallback(__int64 a1, __int64 a2, __int64 a3)
           {
 LABEL_33:
             v24 = (_DWORD *)(a2 + 36);
-            v25 = (_QWORD *)(a2 + 16);
+            v25 = a2 + 16;
             goto LABEL_34;
           }
           if ( -(*(_BYTE *)(v23 + v20 + 1452) != 0) == 1 )
@@ -128,7 +128,7 @@ LABEL_33:
 LABEL_34:
           if ( i == *(_DWORD *)(v20 + 28) )
           {
-            v33 = v25;
+            v33 = (_QWORD *)v25;
             v34 = v24;
           }
           if ( v24 && v25 )
@@ -153,12 +153,12 @@ LABEL_34:
           }
 LABEL_49:
           v24 = (_DWORD *)(a2 + 40);
-          v25 = (_QWORD *)(a2 + 24);
+          v25 = a2 + 24;
           goto LABEL_34;
         }
 LABEL_51:
         v24 = (_DWORD *)(a2 + 32);
-        v25 = (_QWORD *)(a2 + 8);
+        v25 = a2 + 8;
         goto LABEL_34;
       }
     }

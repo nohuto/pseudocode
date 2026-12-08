@@ -270,7 +270,7 @@ LABEL_21:
     if ( !a4 )
     {
       p_rcSrc2 = &rcSrc2;
-      GetRect(a1, (__int64)&rcSrc2, 17);
+      GetRect(a1, &rcSrc2, 17);
       if ( (v28 & 2) == 0 )
       {
         GreDPtoLP(v30, (__int64)&rcSrc2);

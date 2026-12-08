@@ -150,7 +150,7 @@ LABEL_49:
     LODWORD(v34) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x6E8,
-                     (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
+                     (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
                      v11);
     std::wstring::_Tidy_deallocate((__int64)lpString1);
     InputDial::InputDialTelemetry::InitializeGlobalToolsActivity::~InitializeGlobalToolsActivity((InputDial::InputDialTelemetry::InitializeGlobalToolsActivity *)v57);

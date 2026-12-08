@@ -201,7 +201,12 @@ __int64 __fastcall NtfsOpenAttributeCheck(_LIST_ENTRY *Context, _IRP *a2, __int6
           NtfsRaiseStatusInternal((__int64)Context, 0xC00000E2, 0LL, 0LL, 672233LL);
         }
       }
-      v8 = FsRtlCheckOplock((POPLOCK)(v10 + 88), a2, Context, NtfsOplockComplete, NtfsOplockPrePostIrp);
+      v8 = FsRtlCheckOplock(
+             (POPLOCK)(v10 + 88),
+             a2,
+             Context,
+             (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+             (POPLOCK_FS_PREPOST_IRP)NtfsOplockPrePostIrp);
       v32 = v8;
       if ( v8 == 259 )
       {

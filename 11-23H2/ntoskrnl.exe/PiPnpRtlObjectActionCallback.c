@@ -64,7 +64,7 @@ __int64 __fastcall PiPnpRtlObjectActionCallback(__int64 a1, WCHAR *a2, __int64 a
                                                a2,
                                                v12,
                                                *(_QWORD *)(v6 + 24),
-                                               *(_QWORD *)(v6 + 32),
+                                               *(const DEVPROPKEY **)(v6 + 32),
                                                *(_DWORD **)(v6 + 40),
                                                *(GUID **)(v6 + 48),
                                                *(_DWORD *)(v6 + 56),

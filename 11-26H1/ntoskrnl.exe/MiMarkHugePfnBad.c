@@ -30,10 +30,10 @@
 __int64 __fastcall MiMarkHugePfnBad(unsigned __int64 a1, int a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
 {
   struct _KTHREAD *CurrentThread; // r13
-  __int64 v5; // rsi
+  unsigned __int64 v5; // rsi
   unsigned __int64 v6; // rdi
   _BYTE *v7; // rbx
-  __int64 v8; // r14
+  unsigned __int64 v8; // r14
   _QWORD *v9; // rbx
   __int64 v10; // rax
   __int64 v11; // r12
@@ -107,12 +107,12 @@ __int64 __fastcall MiMarkHugePfnBad(unsigned __int64 a1, int a2, __int64 a3, str
       }
       return 3221226548LL;
     }
-    MiLockDynamicMemoryShared(v10, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared(v10, CurrentThread);
     if ( v11 == MiHugePfnPartition(v9) )
     {
       break;
     }
-    MiUnlockDynamicMemoryShared(v11, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared(v11, CurrentThread);
   }
   v13 = 0LL;
   if ( (*(_DWORD *)(v41 + 4) & 1) == 0 )
@@ -241,7 +241,7 @@ LABEL_56:
         {
           while ( 1 )
           {
-            if ( (v5 & 0x3FFFFFuLL) >= (v22[3] & 0x3FFFFFuLL) )
+            if ( (v5 & 0x3FFFFF) >= (v22[3] & 0x3FFFFFuLL) )
             {
               v24 = (_QWORD *)v22[1];
               if ( !v24 )
@@ -262,7 +262,7 @@ LABEL_56:
             v22 = v24;
           }
         }
-        RtlAvlInsertNodeEx(&qword_140E2EF20, (unsigned __int64)v22, v23, (_QWORD *)v14);
+        RtlAvlInsertNodeEx((LIST_ENTRY *)&qword_140E2EF20, (unsigned __int64)v22, v23, (_QWORD *)v14);
         v17 |= 8uLL;
         *v15 = v17;
         goto LABEL_49;
@@ -322,7 +322,7 @@ LABEL_56:
   }
   v20 = -1073740748;
 LABEL_74:
-  MiUnlockDynamicMemoryShared(v41, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryShared(v41, CurrentThread);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E2EF48, 0LL, 17LL) != 17 )
   {
     ExfReleasePushLockShared(&qword_140E2EF48);

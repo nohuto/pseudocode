@@ -37,19 +37,19 @@ __int64 __fastcall xxxDrawState(
         unsigned int a8)
 {
   unsigned int v9; // ecx
-  int v11; // edi
+  unsigned int v11; // edi
   int v12; // r15d
   int v13; // esi
   int v14; // ebx
   Gre::Base *v15; // r14
   unsigned int Layout; // eax
   __int64 v17; // r8
-  int v18; // ebx
+  signed int v18; // ebx
   __int64 v19; // rcx
   int v20; // eax
   __int64 v21; // rdx
   __int64 v22; // rax
-  int v23; // eax
+  signed int v23; // eax
   int v24; // ecx
   int TextCharacterExtra; // eax
   unsigned __int16 v26; // ax
@@ -62,7 +62,7 @@ __int64 __fastcall xxxDrawState(
   __int64 v33; // rcx
   __int64 v34; // rax
   __int64 v35; // rbx
-  LONG v36; // r9d
+  int v36; // r9d
   int v37; // eax
   unsigned int v38; // ebx
   int v40; // [rsp+20h] [rbp-E0h]
@@ -78,7 +78,7 @@ __int64 __fastcall xxxDrawState(
   __int64 v50; // [rsp+80h] [rbp-80h]
   __int128 v51; // [rsp+88h] [rbp-78h] BYREF
   __int64 v52; // [rsp+98h] [rbp-68h] BYREF
-  int v53; // [rsp+A0h] [rbp-60h]
+  unsigned int v53; // [rsp+A0h] [rbp-60h]
   int v54; // [rsp+A4h] [rbp-5Ch]
   __int64 v55; // [rsp+A8h] [rbp-58h]
   _OWORD v56[2]; // [rsp+B0h] [rbp-50h] BYREF

@@ -147,7 +147,7 @@ LABEL_60:
       {
         wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
           *(_QWORD **)(v11 + 6544),
-          (__int64)v5);
+          (struct ID3D11Texture2D *)v5);
         *(_QWORD *)(v11 + 6544) += 8LL;
       }
       *((_BYTE *)v5 + 96) |= 0x20u;

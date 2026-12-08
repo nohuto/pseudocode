@@ -15,17 +15,17 @@
  *     KiIsThreadEligibleForPreemptionSwap
  */
 
-_BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3)
+_BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, struct _KPRCB *a2, int a3)
 {
-  __int64 v7; // rbp
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rbp
   _WORD *v8; // rcx
-  __int64 v9; // rax
+  __int64 Group; // rax
   __int64 v10; // rdx
   __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // rdx
-  __int64 v14; // r14
-  __int64 v15; // r8
+  unsigned __int64 v12; // r8
+  unsigned __int64 v13; // rdx
+  unsigned __int64 v14; // r14
+  unsigned __int64 v15; // r8
   int v16; // edx
   unsigned __int8 v17; // r8
   unsigned __int64 v18; // r10
@@ -55,26 +55,26 @@ _BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3
     return 0LL;
   }
   KiHeteroComputeThreadWorkloadProperties(a1, (__int64)&v29);
-  v7 = *(_QWORD *)(a2 + 192);
+  SchedulerSubNode = a2->SchedulerSubNode;
   v8 = *(_WORD **)(a1 + 576);
-  v9 = *(unsigned __int16 *)(v7 + 136);
-  if ( (unsigned __int16)v9 >= *v8 )
+  Group = SchedulerSubNode->Affinity.Group;
+  if ( (unsigned __int16)Group >= *v8 )
   {
     return 0LL;
   }
-  v10 = *(_QWORD *)&v8[4 * v9 + 4];
+  v10 = *(_QWORD *)&v8[4 * Group + 4];
   if ( !v10 )
   {
     return 0LL;
   }
-  KiGenerateHeteroSets(*(_QWORD *)(a2 + 192), v10, SHIDWORD(v29), v30, SDWORD1(v29), SDWORD2(v29), &v32);
-  if ( (v33 & *(_QWORD *)(a2 + 200)) != 0
+  KiGenerateHeteroSets((__int64)a2->SchedulerSubNode, v10, SHIDWORD(v29), v30, SDWORD1(v29), SDWORD2(v29), &v32);
+  if ( (v33 & a2->GroupSetMember) != 0
     && (!KiIsQosGroupingActive()
      || (v11 & v12) == 0
      || ((DWORD1(v29) - 1) & 0xFFFFFFFA) != 0
-     || (v11 & *(_QWORD *)(a2 + 200)) != 0) )
+     || (v11 & a2->GroupSetMember) != 0) )
   {
-    if ( (*(_QWORD *)(a2 + 200) & (unsigned __int64)v32) != 0 )
+    if ( (a2->GroupSetMember & (unsigned __int64)v32) != 0 )
     {
       return 0LL;
     }
@@ -82,31 +82,31 @@ _BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3
     {
       return (KeGetCurrentPrcb()->GroupSetMember & (unsigned __int64)v32) != 0;
     }
-    v13 = *(_QWORD *)(v7 + 24) & v12;
-    v14 = *(_QWORD *)(a2 + 200) | *(_QWORD *)(v7 + 16);
-    if ( (v14 & *(_QWORD *)(a2 + 34912)) != *(_QWORD *)(a2 + 34912) )
+    v13 = SchedulerSubNode->IdleSmtSet & v12;
+    v14 = a2->GroupSetMember | SchedulerSubNode->IdleCpuSet;
+    if ( (v14 & a2->CoreProcessorSet) != a2->CoreProcessorSet )
     {
       if ( v13 )
       {
-        v12 &= *(_QWORD *)(v7 + 24);
+        v12 &= SchedulerSubNode->IdleSmtSet;
       }
       v13 = v12;
     }
-    v15 = v13 & *(_QWORD *)(v7 + 32);
-    if ( (v14 & *(_QWORD *)(a2 + 34936)) != *(_QWORD *)(a2 + 34936) )
+    v15 = v13 & SchedulerSubNode->IdleModuleSet;
+    if ( (v14 & a2->GroupModuleProcessorSet) != a2->GroupModuleProcessorSet )
     {
       if ( v15 )
       {
-        v13 &= *(_QWORD *)(v7 + 32);
+        v13 &= SchedulerSubNode->IdleModuleSet;
       }
       v15 = v13;
     }
     if ( ((unsigned __int64)v32 & v15) == 0 )
     {
-      ProcessorClassForPolicy = KiGetProcessorClassForPolicy(a2, SHIDWORD(v29), v30);
+      ProcessorClassForPolicy = KiGetProcessorClassForPolicy((__int64)a2, SHIDWORD(v29), v30);
       if ( v18 )
       {
-        v20 = *(unsigned __int16 *)(v7 + 136) << 6;
+        v20 = SchedulerSubNode->Affinity.Group << 6;
         do
         {
           _BitScanReverse64(&v21, v18);
@@ -119,16 +119,14 @@ _BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3
         }
         while ( v18 );
       }
-      if ( !KiIsThreadEligibleForPreemptionSwap(&v29)
-        || *(_DWORD *)(a2 + 32472)
-        || *(_DWORD *)(*(_QWORD *)(a2 + 34888) + 8LL) )
+      if ( !KiIsThreadEligibleForPreemptionSwap(&v29) || a2->ReadySummary || a2->SharedReadyQueue->ReadySummary )
       {
         return 0LL;
       }
-      v24 = *(_QWORD *)(v7 + 80) & *((_QWORD *)&v32 + 1) & ~v14;
-      if ( (v14 & *(_QWORD *)(a2 + 34912)) == *(_QWORD *)(a2 + 34912) )
+      v24 = SchedulerSubNode->NonParkedSet & *((_QWORD *)&v32 + 1) & ~v14;
+      if ( (v14 & a2->CoreProcessorSet) == a2->CoreProcessorSet )
       {
-        v24 &= *(_QWORD *)(v7 + 40);
+        v24 &= SchedulerSubNode->NonPairedSmtSet;
       }
       if ( !v24 )
       {
@@ -148,7 +146,7 @@ _BOOL8 __fastcall KiCheckPreferredHeteroProcessor(__int64 a1, __int64 a2, int a3
                                                                                     v24,
                                                                                     *(unsigned __int8 *)(v26 + 209))]];
       }
-      if ( !KiHeteroScanQueueForPreemptionSwapTarget(*(_QWORD *)(v27 + 34888), v26, a2, v24, (__int64)&v29) )
+      if ( !KiHeteroScanQueueForPreemptionSwapTarget(*(_QWORD *)(v27 + 34888), v26, (__int64)a2, v24, (__int64)&v29) )
       {
         return 0LL;
       }

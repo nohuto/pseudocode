@@ -21,7 +21,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::HashMap<HSTRING__
   volatile signed __int64 *v8; // rcx
   RTL_SRWLOCK *v9; // rcx
   volatile signed __int64 *v11; // [rsp+50h] [rbp+30h] BYREF
-  _QWORD *p_Ptr; // [rsp+58h] [rbp+38h] BYREF
+  RTL_SRWLOCK *v12; // [rsp+58h] [rbp+38h] BYREF
   RTL_SRWLOCK *v13; // [rsp+60h] [rbp+40h] BYREF
 
   *a2 = 0LL;
@@ -34,14 +34,14 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::HashMap<HSTRING__
     v5 = (unsigned int)v11;
     if ( (int)v11 >= 0 )
     {
-      p_Ptr = &v2->Ptr;
+      v12 = v2;
       v6 = Microsoft::WRL::Details::Make<Windows::Foundation::Collections::Internal::HashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::HashMapOptions<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0,1,0>>::Iterator,Windows::Foundation::Collections::Internal::HashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::HashMapOptions<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0,1,0>> *>(
              &v11,
-             &p_Ptr);
+             (_QWORD **)&v12);
       v7 = *v6;
       *v6 = 0LL;
       v8 = v11;
-      p_Ptr = v7;
+      v12 = (RTL_SRWLOCK *)v7;
       if ( v11 )
       {
         v11 = 0LL;
@@ -49,14 +49,14 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::HashMap<HSTRING__
       }
       if ( v7 )
       {
-        p_Ptr = 0LL;
+        v12 = 0LL;
         *a2 = v7;
       }
       else
       {
         v5 = -2147024882;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&p_Ptr);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
     }
     if ( v13 )
     {

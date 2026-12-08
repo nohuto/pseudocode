@@ -55,7 +55,7 @@ __int64 __fastcall ndisPktMonMiniportRegister(struct _NDIS_MINIPORT_BLOCK *a1)
     p_ImageName = &a1->DriverHandle->ImageName;
   }
   v7 = PktMonClientComponentRegister(
-         (__int64)&a1->PktMonComp,
+         &a1->PktMonComp,
          (__int64)p_ImageName,
          (__int64)pAdapterInstanceName,
          2u,
@@ -81,7 +81,7 @@ LABEL_7:
   }
   else
   {
-    v7 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 9, (__int64)v16, 1u);
+    v7 = PktMonClientSetCompProperty(&a1->PktMonComp, 9, (__int64)v16, 1u);
     v8 = v7;
     if ( v7 )
     {
@@ -92,7 +92,7 @@ LABEL_7:
       v9 = 16;
       goto LABEL_6;
     }
-    v7 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 1, (__int64)&a1->IfIndex, 4u);
+    v7 = PktMonClientSetCompProperty(&a1->PktMonComp, 1, (__int64)&a1->IfIndex, 4u);
     v8 = v7;
     if ( v7 )
     {
@@ -103,7 +103,7 @@ LABEL_7:
       v9 = 17;
       goto LABEL_6;
     }
-    v7 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 4, (__int64)&a1->InterfaceGuid, 0x10u);
+    v7 = PktMonClientSetCompProperty(&a1->PktMonComp, 4, (__int64)&a1->InterfaceGuid, 0x10u);
     v8 = v7;
     if ( v7 )
     {
@@ -114,7 +114,7 @@ LABEL_7:
       v9 = 18;
       goto LABEL_6;
     }
-    v7 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 5, (__int64)p_MiniportMediaType, 4u);
+    v7 = PktMonClientSetCompProperty(&a1->PktMonComp, 5, (__int64)p_MiniportMediaType, 4u);
     v8 = v7;
     if ( v7 )
     {
@@ -131,7 +131,7 @@ LABEL_7:
       Length = IfBlock->ifPhysAddress.Length;
       if ( Length )
       {
-        v8 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 6, (__int64)IfBlock->ifPhysAddress.Address, Length);
+        v8 = PktMonClientSetCompProperty(&a1->PktMonComp, 6, (__int64)IfBlock->ifPhysAddress.Address, Length);
       }
       ndisMDereferenceIfBlock(a1, 0x1Bu);
       if ( v8 )

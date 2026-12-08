@@ -19,12 +19,13 @@ __int64 __fastcall CGlyphButtonElement::RuntimeClassInitialize(
         int a5,
         __int64 a6,
         __int64 a7,
-        __int64 a8)
+        __int64 a8,
+        __int64 a9)
 {
-  __int64 v9; // rsi
-  __int64 (__fastcall *v10)(__int64, _QWORD, __int64, GUID *, __int64); // rdi
-  int v11; // eax
-  unsigned int v12; // ebx
+  __int64 v10; // rsi
+  __int64 (__fastcall *v11)(__int64, _QWORD, __int64, GUID *, __int64); // rdi
+  int v12; // eax
+  unsigned int v13; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   *(_WORD *)(a1 + 232) = a2;
@@ -37,22 +38,22 @@ __int64 __fastcall CGlyphButtonElement::RuntimeClassInitialize(
   *(_OWORD *)(a1 + 316) = a4[5];
   *(_OWORD *)(a1 + 332) = a4[6];
   *(_OWORD *)(a1 + 348) = a4[7];
-  Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)(a1 + 384), a6);
+  Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)(a1 + 384), (struct IWeakReference *)a6);
   Microsoft::WRL::ComPtr<ISwitchThumbnailFactory>::operator=((__int64 *)(a1 + 376), a8);
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(a1 + 368), a7);
-  v9 = *(_QWORD *)(a1 + 376);
+  v10 = *(_QWORD *)(a1 + 376);
   *(_DWORD *)(a1 + 408) = a5;
-  v10 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, GUID *, __int64))(*(_QWORD *)v9 + 120LL);
+  v11 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, GUID *, __int64))(*(_QWORD *)v10 + 120LL);
   Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease((__int64 *)(a1 + 88));
-  v11 = v10(v9, 0LL, 0x100000001LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, a1 + 88);
-  v12 = v11;
-  if ( v11 < 0 )
+  v12 = v11(v10, 0LL, 0x100000001LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, a1 + 88);
+  v13 = v12;
+  if ( v12 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
       73LL,
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\glyphbuttonelement.cpp",
-      (const char *)(unsigned int)v11);
+      (const char *)(unsigned int)v12);
   }
-  return v12;
+  return v13;
 }

@@ -27,7 +27,7 @@ NTSTATUS __stdcall ObGetObjectSecurity(
   void *v11; // rax
   PVOID Pool2; // rax
   __int64 (__fastcall *v14)(struct _FILE_OBJECT *, int, ULONG *, __int16 *, PULONG, int, int, _DWORD *, char); // rax
-  __int16 *v15; // r9
+  PSECURITY_DESCRIPTOR v15; // r9
   NTSTATUS SetSecurityObject; // eax
   NTSTATUS v17; // r15d
   int v18; // eax
@@ -36,13 +36,14 @@ NTSTATUS __stdcall ObGetObjectSecurity(
   char *v21; // [rsp+28h] [rbp-60h]
   int v22; // [rsp+30h] [rbp-58h]
   _DWORD *v23; // [rsp+38h] [rbp-50h]
+  __int64 v24; // [rsp+40h] [rbp-48h]
   SIZE_T NumberOfBytes; // [rsp+90h] [rbp+8h] BYREF
-  ULONG v25; // [rsp+A8h] [rbp+20h] BYREF
+  ULONG v26; // [rsp+A8h] [rbp+20h] BYREF
 
   v6 = ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ (unsigned __int8)*((char *)Object - 24) ^ (unsigned __int64)(unsigned __int8)((unsigned __int16)((_WORD)Object - 48) >> 8)];
   if ( *(__int64 (__fastcall **)(__int64, int, unsigned int *, __int64, ULONG *, __int64 *, int, _DWORD *, __int64))(v6 + 152) != SeDefaultObjectMethod )
   {
-    v25 = 447;
+    v26 = 447;
     LODWORD(NumberOfBytes) = ObpDefaultSecurityDescriptorLength;
     Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)ObpDefaultSecurityDescriptorLength, 'qSbO');
     *SecurityDescriptor = Pool2;
@@ -52,29 +53,31 @@ NTSTATUS __stdcall ObGetObjectSecurity(
     }
     *MemoryAllocated = 1;
     v14 = *(__int64 (__fastcall **)(struct _FILE_OBJECT *, int, ULONG *, __int16 *, PULONG, int, int, _DWORD *, char))(v6 + 152);
-    v15 = (__int16 *)*SecurityDescriptor;
+    v15 = *SecurityDescriptor;
+    LOBYTE(v24) = 0;
     v23 = (_DWORD *)(v6 + 76);
     v22 = *(_DWORD *)(v6 + 100);
     v21 = (char *)Object - 8;
     if ( (char *)v14 == (char *)CmpSecurityMethod )
     {
       SetSecurityObject = CmpSecurityMethod(
-                            (_DWORD)Object,
+                            (struct _FILE_OBJECT *)Object,
                             1,
-                            (unsigned int)&v25,
-                            (_DWORD)v15,
-                            (__int64)&NumberOfBytes,
-                            (__int64)v21,
+                            &v26,
+                            v15,
+                            (ULONG *)&NumberOfBytes,
+                            (ULONG_PTR)v21,
                             v22,
-                            (__int64)v23);
+                            v23,
+                            v24);
     }
     else if ( v14 == IopGetSetSecurityObject )
     {
       SetSecurityObject = IopGetSetSecurityObject(
                             (struct _FILE_OBJECT *)Object,
                             1,
-                            &v25,
-                            v15,
+                            &v26,
+                            (__int16 *)v15,
                             (PULONG)&NumberOfBytes,
                             (int)v21,
                             v22,

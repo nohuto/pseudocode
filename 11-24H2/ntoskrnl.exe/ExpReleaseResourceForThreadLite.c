@@ -329,7 +329,7 @@ LABEL_24:
             {
               KeBugCheckEx(0x18u, 0LL, v14, 4uLL, v20);
             }
-            ObpDeferObjectDeletion(v14 - 48);
+            ObpDeferObjectDeletion((LIST_ENTRY *)(v14 - 48));
           }
           *(_DWORD *)(BugCheckParameter1 + 56) &= ~2u;
         }
@@ -420,7 +420,7 @@ LABEL_49:
                     v134 = *(_BYTE *)(v80 + 16);
                     if ( v134 == 1 )
                     {
-                      v135 = KiTryUnwaitThread((__int64)CurrentPrcb, v80, *(unsigned __int16 *)(v80 + 18), 0LL);
+                      v135 = KiTryUnwaitThread(CurrentPrcb, v80, *(unsigned __int16 *)(v80 + 18), 0LL);
                       v77 = SystemArgument1;
                       v76 = v74 + 6;
                       v36 = v135 == 0;
@@ -458,7 +458,7 @@ LABEL_49:
                       }
                       else
                       {
-                        KiTryUnwaitThread((__int64)CurrentPrcb, v80, 256LL, 0LL);
+                        KiTryUnwaitThread(CurrentPrcb, v80, 256LL, 0LL);
                       }
                       v77 = SystemArgument1;
                       v76 = v74 + 6;
@@ -486,7 +486,7 @@ LABEL_49:
                 {
                   LOBYTE(v25) = 1;
                 }
-                KiExitDispatcher((unsigned __int64)v136, 0, v38, v25, (unsigned __int8)v193);
+                KiExitDispatcher(v136, 0, v38, v25, (unsigned __int8)v193);
               }
               v39 = 65570;
               LODWORD(SystemArgument1) = 65570;
@@ -1154,7 +1154,7 @@ LABEL_149:
       {
         KeBugCheckEx(0x18u, 0LL, v87, 4uLL, v91);
       }
-      ObpDeferObjectDeletion(v87 - 48);
+      ObpDeferObjectDeletion((LIST_ENTRY *)(v87 - 48));
     }
     *(_DWORD *)(v42 + 8) &= ~2u;
   }
@@ -1313,7 +1313,7 @@ LABEL_249:
       v150 = *(_BYTE *)(v148 + 16);
       if ( v150 == 1 )
       {
-        v151 = KiTryUnwaitThread((__int64)CurrentPrcb, v148, *(unsigned __int16 *)(v148 + 18), 0LL);
+        v151 = KiTryUnwaitThread(CurrentPrcb, v148, *(unsigned __int16 *)(v148 + 18), 0LL);
         v146 = SystemArgument1;
         if ( v151 )
         {
@@ -1332,7 +1332,7 @@ LABEL_249:
           }
           else
           {
-            KiTryUnwaitThread((__int64)CurrentPrcb, v148, 256LL, 0LL);
+            KiTryUnwaitThread(CurrentPrcb, v148, 256LL, 0LL);
           }
           goto LABEL_249;
         }
@@ -1370,7 +1370,7 @@ LABEL_255:
   {
     LOBYTE(v95) = 1;
   }
-  KiExitDispatcher((unsigned __int64)v152, 0, v108, v95, v196);
+  KiExitDispatcher(v152, 0, v108, v95, v196);
   v40 = (int)v190;
 LABEL_182:
   v109 = 65602;

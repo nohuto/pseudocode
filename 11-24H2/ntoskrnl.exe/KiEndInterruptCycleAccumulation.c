@@ -147,7 +147,7 @@ char __fastcall KiEndInterruptCycleAccumulation(__int64 a1, unsigned __int8 a2)
     *(_BYTE *)(a1 + 32) = 0;
     if ( (Size & 2) != 0 )
     {
-      KiBeginCounterAccumulation((__int64)CurrentThread, 0);
+      KiBeginCounterAccumulation(CurrentThread, 0);
     }
   }
   else

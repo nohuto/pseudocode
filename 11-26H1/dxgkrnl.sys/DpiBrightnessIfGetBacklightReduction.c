@@ -39,7 +39,7 @@ __int64 __fastcall DpiBrightnessIfGetBacklightReduction(_QWORD *a1, struct _DXGK
   }
   if ( *(_QWORD *)v9 )
   {
-    v8 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+    v8 = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
     if ( v8 >= 0 )
     {
       v10 = 80LL;
@@ -50,7 +50,7 @@ __int64 __fastcall DpiBrightnessIfGetBacklightReduction(_QWORD *a1, struct _DXGK
         v11 = v2 + 4824;
       }
       v8 = (*(__int64 (__fastcall **)(_QWORD, struct _DXGK_BACKLIGHT_INFO *))v10)(*(_QWORD *)v11, a2);
-      DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v12);
+      DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v12);
     }
   }
   KeReleaseMutex((PRKMUTEX)(v2 + 4544), 0);

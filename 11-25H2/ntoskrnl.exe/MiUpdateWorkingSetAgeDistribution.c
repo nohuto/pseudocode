@@ -184,7 +184,7 @@ LABEL_37:
       v28[1] = v21;
     }
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     SpinLock = 0;
   }

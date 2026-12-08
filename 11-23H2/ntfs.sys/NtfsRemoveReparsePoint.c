@@ -50,7 +50,7 @@ void __fastcall NtfsRemoveReparsePoint(_LIST_ENTRY *a1, __int64 a2)
   bool v25; // zf
   int v26; // [rsp+20h] [rbp-F8h]
   char v27; // [rsp+70h] [rbp-A8h]
-  ULONGLONG v28; // [rsp+78h] [rbp-A0h] BYREF
+  CLFS_LSN v28; // [rsp+78h] [rbp-A0h] BYREF
   __int64 v29[19]; // [rsp+80h] [rbp-98h] BYREF
   __int16 *v30; // [rsp+128h] [rbp+10h]
 
@@ -80,7 +80,16 @@ void __fastcall NtfsRemoveReparsePoint(_LIST_ENTRY *a1, __int64 a2)
     v7 = 0;
     if ( Blink )
     {
-      v28 = TxfWriteAttributeLogRecord((__int64)a1, (_QWORD *)a2, 192, &NtfsEmptyString.Length, 0LL, 0, 0, 0, 16);
+      v28.Internal = TxfWriteAttributeLogRecord(
+                       (__int64)a1,
+                       (_QWORD *)a2,
+                       192,
+                       &NtfsEmptyString.Length,
+                       0LL,
+                       0,
+                       0,
+                       0,
+                       16);
       TxfUpdateTxfDataAttributeMembers(
         a1,
         a2,

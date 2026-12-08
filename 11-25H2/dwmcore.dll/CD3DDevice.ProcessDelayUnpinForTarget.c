@@ -31,7 +31,7 @@ void __fastcall CD3DDevice::ProcessDelayUnpinForTarget(
   CGlobalDrawingContext **v8; // rsi
   __int64 *v10; // r14
   CD3DDevice *v11; // rax
-  __int64 v12; // rax
+  struct ID3D11Texture2D *v12; // rax
   char *v13; // rdx
   __int64 v14; // rcx
   __int64 v15; // rbx
@@ -39,7 +39,7 @@ void __fastcall CD3DDevice::ProcessDelayUnpinForTarget(
   __int64 v17; // rax
   unsigned int v18; // eax
   int v19; // ebx
-  __int64 v20; // [rsp+20h] [rbp-50h] BYREF
+  void *v20; // [rsp+20h] [rbp-50h] BYREF
   char v21; // [rsp+28h] [rbp-48h] BYREF
   char v22; // [rsp+30h] [rbp-40h] BYREF
   __int128 v23; // [rsp+38h] [rbp-38h] BYREF
@@ -67,7 +67,7 @@ void __fastcall CD3DDevice::ProcessDelayUnpinForTarget(
   {
     if ( CD3DDevice::CDelayUnpin::ReadyToUnpin((CD3DDevice::CDelayUnpin *)v6, a2, a3, a4) )
     {
-      v12 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)*v6 + 40LL))(*v6, 0LL);
+      v12 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)*v6 + 40LL))(*v6, 0LL);
       v20 = v12;
       if ( v12 )
       {
@@ -76,7 +76,7 @@ void __fastcall CD3DDevice::ProcessDelayUnpinForTarget(
           std::vector<wil::com_ptr_t<IDXGIResource,wil::err_returncode_policy>>::_Emplace_reallocate<IDXGIResource * &>(
             (CGlobalDrawingContext ***)&v25,
             v8,
-            &v20);
+            (__int64 *)&v20);
           v4 = v26;
           v8 = (CGlobalDrawingContext **)*((_QWORD *)&v25 + 1);
         }
@@ -112,7 +112,7 @@ void __fastcall CD3DDevice::ProcessDelayUnpinForTarget(
     {
       v13 = &v22;
 LABEL_10:
-      v20 = (__int64)v6;
+      v20 = v6;
       v6 = (__int64 *)*detail::vector_facade<CD3DDevice::CDelayUnpin,detail::buffer_impl<CD3DDevice::CDelayUnpin,7,1,detail::liberal_expansion_policy>>::erase(
                          v5,
                          v13,

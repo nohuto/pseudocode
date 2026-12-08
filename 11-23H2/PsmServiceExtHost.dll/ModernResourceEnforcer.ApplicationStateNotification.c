@@ -87,7 +87,7 @@ void __fastcall ModernResourceEnforcer::ApplicationStateNotification(
   {
     utl::basic_string<unsigned short,utl::char_traits<unsigned short>,utl::allocator<unsigned short>>::_GrowAlloc(
       (_QWORD *)v12 + 1,
-      v27,
+      (EVENT_DESCRIPTOR *)v27,
       v15);
     v19 = v27[0];
     if ( !v27[0] )
@@ -98,7 +98,7 @@ void __fastcall ModernResourceEnforcer::ApplicationStateNotification(
     v19[v15] = 0;
     utl::basic_string<unsigned short,utl::char_traits<unsigned short>,utl::allocator<unsigned short>>::_Reinit(
       (__int64)(v12 + 8),
-      (__int64 *)v27,
+      (EVENT_DESCRIPTOR *)v27,
       v15);
   }
   else

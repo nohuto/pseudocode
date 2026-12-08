@@ -56,20 +56,20 @@ __int64 CAppCrusher::_PreAppClosing(IUnknown **a1, struct IUnknown *a2, unsigned
   struct IUnknown *v39; // [rsp+130h] [rbp+67h] BYREF
   unsigned int v40; // [rsp+138h] [rbp+6Fh] BYREF
   _DWORD *v41; // [rsp+140h] [rbp+77h] BYREF
-  va_list va; // [rsp+140h] [rbp+77h]
-  _BYTE *v43; // [rsp+148h] [rbp+7Fh] BYREF
-  va_list va1; // [rsp+148h] [rbp+7Fh]
+  _BYTE *v42; // [rsp+148h] [rbp+7Fh] BYREF
   va_list va2; // [rsp+150h] [rbp+87h] BYREF
+  va_list va; // [rsp+140h] [rbp+77h]
+  va_list va1; // [rsp+148h] [rbp+7Fh]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v41 = va_arg(va1, _DWORD *);
   va_copy(va2, va1);
-  v43 = va_arg(va2, _BYTE *);
+  v42 = va_arg(va2, _BYTE *);
   v40 = a3;
   v39 = a2;
-  v3 = v43;
+  v3 = v42;
   *v41 = 1;
   ppvOut = 0LL;
   *v3 = 0;
@@ -138,7 +138,7 @@ LABEL_29:
       Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)&v38);
       goto LABEL_19;
     }
-    v43 = 0LL;
+    v42 = 0LL;
     v27[0] = 0LL;
     if ( (int)Microsoft::WRL::ComPtr<IImmersiveApplicationArrayService>::As<IImmersiveApplicationArrayService2>(
                 (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v38,
@@ -156,12 +156,12 @@ LABEL_29:
         goto LABEL_15;
       }
       v21 = 0LL;
-      if ( (*(int (__fastcall **)(_BYTE *, unsigned int *))(*(_QWORD *)v43 + 24LL))(v43, &v40) >= 0 )
+      if ( (*(int (__fastcall **)(_BYTE *, unsigned int *))(*(_QWORD *)v42 + 24LL))(v42, &v40) >= 0 )
       {
         if ( v40 > 1
           || v40 == 1
-          && (v17 = (__int64)v43,
-              v18 = *(int (__fastcall **)(__int64, _QWORD, GUID *, struct IUnknown **))(*(_QWORD *)v43 + 32LL),
+          && (v17 = (__int64)v42,
+              v18 = *(int (__fastcall **)(__int64, _QWORD, GUID *, struct IUnknown **))(*(_QWORD *)v42 + 32LL),
               Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v21),
               v18(v17, 0LL, &GUID_8b14e88b_5663_4caf_b196_c31479262831, &v21) >= 0)
           && !(unsigned int)SHIsSameObject(v39, v21) )
@@ -175,12 +175,12 @@ LABEL_29:
     else
     {
       v21 = 0LL;
-      if ( (*(int (__fastcall **)(_BYTE *, unsigned int *))(*(_QWORD *)v43 + 24LL))(v43, &v40) >= 0 )
+      if ( (*(int (__fastcall **)(_BYTE *, unsigned int *))(*(_QWORD *)v42 + 24LL))(v42, &v40) >= 0 )
       {
         if ( v40 > 1
           || v40 == 1
-          && (v11 = (__int64)v43,
-              v12 = *(int (__fastcall **)(__int64, _QWORD, GUID *, struct IUnknown **))(*(_QWORD *)v43 + 32LL),
+          && (v11 = (__int64)v42,
+              v12 = *(int (__fastcall **)(__int64, _QWORD, GUID *, struct IUnknown **))(*(_QWORD *)v42 + 32LL),
               Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v21),
               v12(v11, 0LL, &GUID_b00297dd_eb90_48c8_99c0_f0b2d68213d3, &v21) >= 0)
           && !(unsigned int)SHIsSameObject(v39, v21) )

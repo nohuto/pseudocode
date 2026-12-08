@@ -18,7 +18,7 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsChangeStorageReserveId(__int64 a1, __int64 a2, __int64 a3, __int64 a4, signed int a5, int a6)
+__int64 __fastcall NtfsChangeStorageReserveId(__int64 a1, PIRP a2, __int64 a3, __int64 a4, signed int a5, int a6)
 {
   int v9; // edi
   __int64 v10; // rbx
@@ -30,7 +30,7 @@ __int64 __fastcall NtfsChangeStorageReserveId(__int64 a1, __int64 a2, __int64 a3
   __int64 v17; // rax
   __int64 v18; // rax
   __int64 v19; // rax
-  __int64 v20; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   int v21; // edi
   __int64 v22; // r10
   unsigned int v23; // eax
@@ -88,9 +88,9 @@ __int64 __fastcall NtfsChangeStorageReserveId(__int64 a1, __int64 a2, __int64 a3
       && (v19 = *(_QWORD *)(v10 + 8 * v18 + 10904)) != 0
       && (*(_DWORD *)(v19 + 4) & 1) != 0 )
     {
-      v20 = *(_QWORD *)(a2 + 184);
-      if ( *(_BYTE *)v20 == 6
-        && *(_DWORD *)(v20 + 16) == 74
+      CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+      if ( CurrentStackLocation->MajorFunction == 6
+        && CurrentStackLocation->Parameters.Create.Options == 74
         && a1 == *(_QWORD *)(a1 + 144)
         && !HIBYTE(IoGetTopLevelIrp()->Type)
         && NtfsEffectiveMode(a2)

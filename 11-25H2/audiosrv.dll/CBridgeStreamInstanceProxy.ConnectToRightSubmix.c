@@ -42,7 +42,9 @@ __int64 __fastcall CBridgeStreamInstanceProxy::ConnectToRightSubmix(
   v7 = v6;
   if ( v6 >= 0 )
   {
-    wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)this - 2, (__int64)a2);
+    wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=(
+      (__int64 *)this - 2,
+      (struct IAudioMediaType *)a2);
     v8 = (_DWORD *)*((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
     if ( *v8 > 4u && tlgKeywordOn((__int64)v8, 512LL) )
     {

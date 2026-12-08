@@ -34,7 +34,7 @@ void __fastcall PopSleepstudyCaptureResiliencyStatistics(_QWORD *a1, __int64 a2,
   memset_0(v13, 0, 0x44uLL);
   PopAcquireRwLockShared((volatile signed __int64 *)&xmmword_140F0C738);
   *(_OWORD *)&v12[1] = xmmword_140F0C7B0;
-  PopReleaseRwLock((signed __int64 *)&xmmword_140F0C738);
+  PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F0C738);
   if ( a4 )
   {
     PopDiagTraceCsResiliencyEnter(a2, a3, (__int128 *)&v12[1]);

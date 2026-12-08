@@ -15,7 +15,7 @@
  *     sqrtf_0
  */
 
-char __fastcall Matrix3x3::Get2DScaleDimensionsWithPerspective(__int64 a1, float *a2, float *a3, float *a4)
+char __fastcall Matrix3x3::Get2DScaleDimensionsWithPerspective(__int64 a1, struct D2D_SIZE_F *a2, float *a3, float *a4)
 {
   __int32 v5; // xmm4_4
   float *v8; // rax
@@ -43,7 +43,7 @@ char __fastcall Matrix3x3::Get2DScaleDimensionsWithPerspective(__int64 a1, float
     if ( !a4 )
     {
       result = 0;
-      *a2 = 1.0;
+      a2->width = 1.0;
       *a3 = 1.0;
       return result;
     }
@@ -92,12 +92,12 @@ LABEL_9:
           + (float)((float)(*(float *)&si128.m128i_i32[2] - *(float *)si128.m128i_i32)
                   * (float)(*(float *)&si128.m128i_i32[2] - *(float *)si128.m128i_i32)));
     v12 = sqrtf_0((float)(v19 * v19) + (float)(v18 * v18));
-    *a2 = v20;
+    a2->width = v20;
     goto LABEL_7;
   }
   v11 = sqrtf_0((float)(*(float *)(a1 + 4) * *(float *)(a1 + 4)) + (float)(*(float *)a1 * *(float *)a1));
   v12 = sqrtf_0((float)(*(float *)(a1 + 16) * *(float *)(a1 + 16)) + (float)(*(float *)(a1 + 12) * *(float *)(a1 + 12)));
-  *a2 = v11;
+  a2->width = v11;
 LABEL_7:
   *a3 = v12;
   return 1;

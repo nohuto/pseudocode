@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CMainWindowHandler
   CMainWindowHandler *v4; // rax
   CMainWindowHandler *v5; // rbp
   __int64 v6; // rdi
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
   _DWORD *v8; // rcx
   int CanCastTo; // esi
   CMainWindowHandler *v10; // [rsp+30h] [rbp+8h] BYREF

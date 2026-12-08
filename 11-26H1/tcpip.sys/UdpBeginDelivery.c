@@ -44,7 +44,7 @@ __int64 __fastcall UdpBeginDelivery(__int64 a1, __int64 a2)
   __int64 v25; // rax
   __int64 v26; // r11
   unsigned int v27; // ecx
-  __int64 (__fastcall *v28)(); // rax
+  __int64 (__fastcall *v28)(__int64); // rax
   unsigned int v29; // ecx
   int v30; // edi
   __int64 v31; // r8
@@ -205,7 +205,7 @@ LABEL_25:
         v27 = *(_DWORD *)(v17 + 16);
         *(_QWORD *)&v48[2] = v27;
         DWORD2(v48[2]) = v13;
-        v28 = *(__int64 (__fastcall **)())(v25 + 8);
+        v28 = *(__int64 (__fastcall **)(__int64))(v25 + 8);
         if ( v28 == IpNlpChecksumDatagram )
         {
           if ( !v22 || v27 == 1 )
@@ -236,7 +236,7 @@ LABEL_25:
         }
         else
         {
-          DataBuffer = ((__int64 (__fastcall *)(_OWORD *))v28)(v48);
+          DataBuffer = v28((__int64)v48);
         }
         if ( (_DWORD)DataBuffer == 0xFFFF )
         {

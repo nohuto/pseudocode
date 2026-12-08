@@ -54,7 +54,7 @@ __int64 __fastcall TelemetryCorrelationVectorServiceProvider::QueryService(
   else
   {
     Service = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>>(
-                (__int64)this - 40,
+                (struct IUnknown *)this - 5,
                 a3,
                 (__int64 *)a4);
   }

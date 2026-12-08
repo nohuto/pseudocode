@@ -53,7 +53,7 @@ __int64 __fastcall MiUnloadHotPatchForUserSid(void *a1, int *a2)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&xmmword_140C69908, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&xmmword_140C69908);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&xmmword_140C69908);
   }
   KeAbPostRelease((ULONG_PTR)&xmmword_140C69908);
   v11 = CurrentThread->SpecialApcDisable++ == -1;

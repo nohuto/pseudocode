@@ -18,7 +18,7 @@ __int64 __fastcall CTTMDEVICE::Initialize(
 {
   wchar_t *v6; // rbx
   __int64 v8; // r14
-  const wchar_t *v10; // r8
+  wchar_t *v10; // r8
   int v11; // eax
   __int64 v12; // rsi
   unsigned __int64 v14; // [rsp+70h] [rbp+8h] BYREF

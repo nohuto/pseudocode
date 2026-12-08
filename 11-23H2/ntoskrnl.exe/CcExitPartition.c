@@ -76,7 +76,7 @@ void __fastcall CcExitPartition(_QWORD *a1, int a2)
         }
       }
       __writecr8(v15);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -149,7 +149,7 @@ void __fastcall CcExitPartition(_QWORD *a1, int a2)
         }
       }
       __writecr8(v4);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v10 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

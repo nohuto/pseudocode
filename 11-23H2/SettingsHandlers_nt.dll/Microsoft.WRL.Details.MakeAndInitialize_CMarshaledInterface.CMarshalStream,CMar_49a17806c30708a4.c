@@ -21,11 +21,11 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterfac
   _QWORD *v8; // rax
   __int64 v9; // rbx
   int v10; // edi
-  __int64 v11; // rbx
+  PVOID Ptr; // rbx
   int v12; // r9d
   IUnknown *v13; // r8
   void *v15; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v16; // [rsp+50h] [rbp+8h] BYREF
+  RTL_SRWLOCK v16; // [rsp+50h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v8 = operator new(48LL, (const struct std::nothrow_t *)&std::nothrow);
@@ -34,28 +34,28 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterfac
   if ( v8 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IUnknown>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IUnknown>(v8);
-    v16 = 0LL;
+    v16.Ptr = 0LL;
     *(_QWORD *)v9 = &CMarshaledInterface::CMarshalStream::`vftable';
     *(_QWORD *)(v9 + 16) = 0LL;
     *(_DWORD *)(v9 + 24) = 2;
     *(_QWORD *)(v9 + 32) = 0LL;
     *(_DWORD *)(v9 + 40) = 0;
-    Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::Attach(&v16, v9);
-    v11 = v16;
+    Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::Attach((__int64 *)&v16, v9);
+    Ptr = v16.Ptr;
     v12 = *a4;
     v13 = *a3;
     v15 = 0LL;
-    v10 = CMarshaledInterface::CMarshalStream::RuntimeClassInitialize(v16, a2, v13, v12);
+    v10 = CMarshaledInterface::CMarshalStream::RuntimeClassInitialize((__int64)v16.Ptr, a2, v13, v12);
     if ( v10 >= 0 )
     {
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v16);
-      *a1 = v11;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+      *a1 = (__int64)Ptr;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
       v10 = 0;
     }
     else
     {
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
     }
   }
   else

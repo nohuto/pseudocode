@@ -28,7 +28,7 @@ __int64 __fastcall AlpcpReceiveDirectMessagePort(__int64 *a1, int a2, int a3, UL
   volatile signed __int64 *v14; // rsi
   __int64 *v15; // rax
   __int64 *v16; // rbx
-  ULONG_PTR v17; // rdx
+  __int64 v17; // rdx
   unsigned int v18; // r9d
   int v19; // r8d
   ULONG_PTR v20; // rbx

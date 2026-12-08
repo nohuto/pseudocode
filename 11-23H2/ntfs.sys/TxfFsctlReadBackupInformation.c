@@ -14,19 +14,20 @@
 
 __int64 __fastcall TxfFsctlReadBackupInformation(
         _LIST_ENTRY *a1,
-        __int64 a2,
+        PFILE_OBJECT a2,
         unsigned int a3,
-        unsigned __int16 *a4,
+        _IRP *a4,
         _DWORD *a5)
 {
-  unsigned __int16 v7; // bx
-  __int64 v8; // r14
+  USHORT v7; // bx
+  _QWORD *FsContext; // r14
   __int64 v9; // rcx
   bool TxfDataAttribute; // r8
   __int64 v12; // rcx
   __int64 v13; // r9
+  _BOOL8 v14; // rdx
   int v15; // eax
-  int v16; // edx
+  unsigned int v16; // edx
   __int128 v17; // [rsp+48h] [rbp-60h] BYREF
   __int128 v18; // [rsp+58h] [rbp-50h]
   __int128 v19; // [rsp+68h] [rbp-40h]
@@ -39,8 +40,8 @@ __int64 __fastcall TxfFsctlReadBackupInformation(
   v20 = 0LL;
   v7 = 0;
   v21 = 0;
-  v8 = *(_QWORD *)(a2 + 24);
-  v9 = *(_QWORD *)(*(_QWORD *)(v8 + 176) + 320LL);
+  FsContext = a2->FsContext;
+  v9 = *(_QWORD *)(FsContext[22] + 320LL);
   if ( v9 == *(_QWORD *)(*(_QWORD *)(v9 + 16) + 6328LL)
     || _InterlockedCompareExchange((volatile signed __int32 *)(v9 + 132), 4, 4) )
   {
@@ -56,27 +57,35 @@ __int64 __fastcall TxfFsctlReadBackupInformation(
     {
       if ( a3 < 0x38 )
       {
-        *(_DWORD *)a4 = 56;
+        *(_DWORD *)&a4->Type = 56;
         *a5 = 4;
         return 2147483653LL;
       }
-      *(_OWORD *)a4 = 0LL;
-      *((_OWORD *)a4 + 1) = 0LL;
-      *((_OWORD *)a4 + 2) = 0LL;
-      *((_QWORD *)a4 + 6) = 0LL;
-      *(_DWORD *)a4 = 65592;
-      NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(v8 + 176), 0LL, 0);
-      *((_QWORD *)a4 + 3) = *(_QWORD *)(*(_QWORD *)(v8 + 176) + 240LL);
-      *((_QWORD *)a4 + 4) = *(_QWORD *)(*(_QWORD *)(v8 + 176) + 256LL);
-      *((_QWORD *)a4 + 5) = *(_QWORD *)(*(_QWORD *)(v8 + 176) + 248LL);
-      TxfDataAttribute = TxfReadTxfDataAttribute(a1, *(_QWORD *)(v8 + 176), (__int64)&v17);
+      *(_OWORD *)&a4->Type = 0LL;
+      *(_OWORD *)&a4->Flags = 0LL;
+      a4->ThreadListEntry = 0LL;
+      a4->IoStatus.Pointer = 0LL;
+      *(_DWORD *)&a4->Type = 65592;
+      NtfsAcquireSharedFcb((__int64)a1, FsContext[22], 0LL, 0);
+      a4->AssociatedIrp.MasterIrp = *(_IRP **)(FsContext[22] + 240LL);
+      a4->ThreadListEntry.Flink = *(_LIST_ENTRY **)(FsContext[22] + 256LL);
+      a4->ThreadListEntry.Blink = *(_LIST_ENTRY **)(FsContext[22] + 248LL);
+      TxfDataAttribute = TxfReadTxfDataAttribute(a1, FsContext[22], (__int64)&v17);
       if ( TxfDataAttribute )
       {
-        *((_DWORD *)a4 + 12) = HIDWORD(v17);
+        a4->IoStatus.Status = HIDWORD(v17);
       }
-      v12 = *(_QWORD *)(v8 + 176);
+      v12 = FsContext[22];
       v13 = *(unsigned int *)(v12 + 8);
-      if ( (_DWORD)v13 == 5 || *(_DWORD *)(*(_QWORD *)(v12 + 320) + 88LL) == v13 )
+      if ( (_DWORD)v13 == 5 )
+      {
+        LODWORD(v14) = 1;
+      }
+      else
+      {
+        v14 = *(_DWORD *)(*(_QWORD *)(v12 + 320) + 88LL) == (_DWORD)v13;
+      }
+      if ( v14 )
       {
         if ( !TxfDataAttribute )
         {
@@ -86,15 +95,10 @@ __int64 __fastcall TxfFsctlReadBackupInformation(
           {
             NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x291329u);
           }
-          NtfsRaiseStatusInternal(
-            (__int64)a1,
-            0xC0000102,
-            (__int64 *)(*(_QWORD *)(v8 + 176) + 8LL),
-            *(_QWORD *)(v8 + 176),
-            2691881LL);
+          NtfsRaiseStatusInternal((__int64)a1, 0xC0000102, (__int64 *)(FsContext[22] + 8LL), FsContext[22], 2691881LL);
         }
-        *((_QWORD *)a4 + 2) = 0LL;
-        v15 = *((_DWORD *)a4 + 2) | 1;
+        *(_QWORD *)&a4->Flags = 0LL;
+        v15 = LODWORD(a4->MdlAddress) | 1;
       }
       else if ( (*(_DWORD *)(v12 + 4) & 0x40000) != 0 )
       {
@@ -106,15 +110,10 @@ __int64 __fastcall TxfFsctlReadBackupInformation(
           {
             NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x291338u);
           }
-          NtfsRaiseStatusInternal(
-            (__int64)a1,
-            0xC0000102,
-            (__int64 *)(*(_QWORD *)(v8 + 176) + 8LL),
-            *(_QWORD *)(v8 + 176),
-            2691896LL);
+          NtfsRaiseStatusInternal((__int64)a1, 0xC0000102, (__int64 *)(FsContext[22] + 8LL), FsContext[22], 2691896LL);
         }
-        *((_QWORD *)a4 + 2) = *(_QWORD *)(v12 + 312);
-        v15 = *((_DWORD *)a4 + 2) | 2;
+        *(_QWORD *)&a4->Flags = *(_QWORD *)(v12 + 312);
+        v15 = LODWORD(a4->MdlAddress) | 2;
       }
       else
       {
@@ -135,33 +134,28 @@ __int64 __fastcall TxfFsctlReadBackupInformation(
           {
             NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x291347u);
           }
-          NtfsRaiseStatusInternal(
-            (__int64)a1,
-            0xC0000102,
-            (__int64 *)(*(_QWORD *)(v8 + 176) + 8LL),
-            *(_QWORD *)(v8 + 176),
-            2691911LL);
+          NtfsRaiseStatusInternal((__int64)a1, 0xC0000102, (__int64 *)(FsContext[22] + 8LL), FsContext[22], 2691911LL);
         }
-        *((_QWORD *)a4 + 2) = v18;
-        v15 = *((_DWORD *)a4 + 2) | 4;
+        *(_QWORD *)&a4->Flags = v18;
+        v15 = LODWORD(a4->MdlAddress) | 4;
       }
-      *((_DWORD *)a4 + 2) = v15;
+      LODWORD(a4->MdlAddress) = v15;
       if ( (v15 & 3) != 0 )
       {
-        *((_DWORD *)a4 + 3) = ~(unsigned __int8)(*(_DWORD *)(*(_QWORD *)(v8 + 176) + 4LL) >> 20) & 3;
+        HIDWORD(a4->MdlAddress) = ~(unsigned __int8)(*(_DWORD *)(FsContext[22] + 4LL) >> 20) & 3;
       }
 LABEL_35:
-      NtfsReleaseFcbEx((__int64)a1, *(_QWORD *)(v8 + 176), 0);
+      NtfsReleaseFcbEx((__int64)a1, FsContext[22], 0);
       if ( !v21 )
       {
         v16 = 0;
         do
         {
-          v7 ^= a4[v16++];
+          v7 ^= *(&a4->Type + v16++);
         }
-        while ( 2 * (unsigned __int64)(unsigned int)(v16 + 1) <= 0x38 );
-        a4[2] = v7;
-        *a5 = *a4;
+        while ( 2 * (unsigned __int64)(v16 + 1) <= 0x38 );
+        *(&a4->Size + 1) = v7;
+        *a5 = (unsigned __int16)a4->Type;
       }
       return v21;
     }

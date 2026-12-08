@@ -66,7 +66,7 @@ __int64 __fastcall SystemSettings::DataModel::CTextSizeSetting::GetNamedValue(
   if ( SystemSettings::DataModel::IsHstringEqual(a2, L"PossibleValues", (const unsigned __int16 *)a3) )
   {
     v29 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)&v29);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)&v29);
     v29 = 0LL;
     ResourceStringById = 0;
     v8 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
@@ -138,10 +138,10 @@ __int64 __fastcall SystemSettings::DataModel::CTextSizeSetting::GetNamedValue(
       ResourceStringById = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
                              (__int64)v29,
                              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                             a3);
+                             (struct IInspectable *)a3);
     }
 LABEL_22:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)&v29);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((RTL_SRWLOCK *)&v29);
     return (unsigned int)ResourceStringById;
   }
   if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802DB980, v7) )
@@ -208,7 +208,7 @@ LABEL_32:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
       goto LABEL_32;
     }
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v29);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)&v29);
     *a3 = v29;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v25);

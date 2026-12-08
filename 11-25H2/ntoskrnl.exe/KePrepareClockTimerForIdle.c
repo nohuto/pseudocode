@@ -93,7 +93,7 @@ NTSTATUS __fastcall KePrepareClockTimerForIdle(__int64 *a1)
     }
     else if ( v6 > CurrentPrcb->ClockTimerState.ClockTimerEntries[1].DueTime )
     {
-      KiSetClockTimer((__int64)CurrentPrcb, v5, v6, KeMinimumIncrement, 1, 0, 0);
+      KiSetClockTimer(CurrentPrcb, v5, v6, KeMinimumIncrement, 1, 0, 0);
     }
   }
   v9 = 0LL;
@@ -125,7 +125,7 @@ NTSTATUS __fastcall KePrepareClockTimerForIdle(__int64 *a1)
       goto LABEL_27;
     }
   }
-  if ( KiShouldRearmClockTimer((__int64)CurrentPrcb, v5, 0) )
+  if ( KiShouldRearmClockTimer(CurrentPrcb, v5, 0) )
   {
     CurrentPrcb->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
     KiSetNextClockTickDueTime(v5, 0);

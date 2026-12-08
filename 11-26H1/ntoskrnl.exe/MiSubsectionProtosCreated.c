@@ -20,10 +20,10 @@ void __fastcall MiSubsectionProtosCreated(ULONG_PTR BugCheckParameter2, __int64 
   KIRQL v9; // r14
   int v10; // r12d
   LONG *v11; // rcx
-  __int64 *v12; // rbx
+  _KGATE *v12; // rbx
   int v13; // edx
   unsigned int v14; // edx
-  int v15; // ecx
+  int Flink; // ecx
   LONG *v16; // rcx
 
   v4 = *(_QWORD *)BugCheckParameter2;
@@ -53,7 +53,7 @@ void __fastcall MiSubsectionProtosCreated(ULONG_PTR BugCheckParameter2, __int64 
   }
   if ( (*(_DWORD *)(v4 + 56) & 0x20) != 0 )
   {
-    v12 = *(__int64 **)(v4 + 80);
+    v12 = *(_KGATE **)(v4 + 80);
     goto LABEL_27;
   }
   v13 = *(_DWORD *)(BugCheckParameter2 + 32);
@@ -70,26 +70,26 @@ LABEL_14:
     goto LABEL_14;
   }
 LABEL_15:
-  v12 = *(__int64 **)(BugCheckParameter2 + 24);
+  v12 = *(_KGATE **)(BugCheckParameter2 + 24);
 LABEL_27:
   while ( v12 )
   {
-    if ( v12 == (__int64 *)a2 )
+    if ( v12 == (_KGATE *)a2 )
     {
       goto LABEL_26;
     }
-    v15 = *((_DWORD *)v12 + 2);
-    if ( (v15 & 0x3C0) == 0 )
+    Flink = (int)v12->Header.WaitListHead.Flink;
+    if ( (Flink & 0x3C0) == 0 )
     {
       goto LABEL_26;
     }
-    if ( *((_DWORD *)v12 + 3) == 2 )
+    if ( HIDWORD(v12->Header.WaitListHead.Flink) == 2 )
     {
       goto LABEL_23;
     }
     if ( !a2 || (*(_DWORD *)(a2 + 8) & 0x200) != 0 )
     {
-      *((_DWORD *)v12 + 3) = 2;
+      HIDWORD(v12->Header.WaitListHead.Flink) = 2;
 LABEL_23:
       if ( !a2 )
       {
@@ -97,14 +97,14 @@ LABEL_23:
       }
       goto LABEL_24;
     }
-    *((_DWORD *)v12 + 3) = 1;
+    HIDWORD(v12->Header.WaitListHead.Flink) = 1;
 LABEL_24:
-    if ( (v15 & 0x40) == 0 )
+    if ( (Flink & 0x40) == 0 )
     {
-      KeSignalGate((__int64)(v12 + 3), 1);
+      KeSignalGate(v12 + 1, 1);
     }
 LABEL_26:
-    v12 = (__int64 *)*v12;
+    v12 = *(_KGATE **)&v12->Header.Lock;
   }
   if ( !v10 )
   {

@@ -43,7 +43,7 @@ __int64 __fastcall DesktopDictionary::WriteDesktops(DesktopDictionary *this, str
       ++v3;
     }
   }
-  v11 = StreamHelper_Write<unsigned __int64>(v3, a3, (__int64 *)a2, L"  Serializable Desktop Count: %d");
+  v11 = StreamHelper_Write<unsigned __int64>(v3, a3, a2, L"  Serializable Desktop Count: %d");
   v12 = v11;
   if ( v11 < 0 )
   {

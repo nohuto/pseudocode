@@ -208,7 +208,7 @@ __int64 __fastcall CShape::TryOptimizedCombinePaths(
   v10 = 0;
   Value = 0LL;
   *a6 = 0LL;
-  v12 = !a1 || (*(unsigned __int8 (__fastcall **)(CShape *))(*(_QWORD *)a1 + 16LL))(a1);
+  v12 = !a1 || (*(unsigned __int8 (__fastcall **)(CShape *, __int64))(*(_QWORD *)a1 + 16LL))(a1, a2);
   if ( !a3 || (v13 = (*(__int64 (__fastcall **)(char *))(*(_QWORD *)a3 + 16LL))(a3)) != 0 )
   {
     v13 = 1;

@@ -20,7 +20,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,st
         unsigned __int8 *a3)
 {
   __int64 v6; // r8
-  const unsigned __int8 *v7; // rdx
+  unsigned __int8 *v7; // rdx
   __int64 appended; // rbp
   _QWORD *v9; // r14
   __int64 v10; // rdx
@@ -29,7 +29,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,st
   float v13; // xmm1_4
   __int64 v14; // rax
   unsigned __int64 v15; // rax
-  _QWORD *v17; // [rsp+20h] [rbp-38h] BYREF
+  float *v17; // [rsp+20h] [rbp-38h] BYREF
   _QWORD *v18; // [rsp+28h] [rbp-30h]
   __int64 v19[5]; // [rsp+30h] [rbp-28h] BYREF
 
@@ -37,7 +37,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,st
   v7 = a3;
   if ( *((_QWORD *)a3 + 3) >= 8uLL )
   {
-    v7 = *(const unsigned __int8 **)a3;
+    v7 = *(unsigned __int8 **)a3;
   }
   appended = std::_Fnv1a_append_bytes((__int64)a1, v7, 2 * v6);
   std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Find_last<std::wstring>(

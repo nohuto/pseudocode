@@ -18,26 +18,26 @@ __int64 __fastcall CSERIALIZEDWORKQUEUE::QueueSerializedWorkItem(
         void *a3)
 {
   unsigned int v6; // edi
-  CSERIALIZEDWORKQUEUE *v7; // rax
-  CSERIALIZEDWORKQUEUE *v8; // rbx
-  CSERIALIZEDWORKQUEUE **v9; // rcx
+  CSERIALIZEDWORKQUEUE ***v7; // rax
+  CSERIALIZEDWORKQUEUE ***v8; // rbx
+  CSERIALIZEDWORKQUEUE ****v9; // rcx
   _IO_WORKITEM *WorkItem; // rax
 
   v6 = 0;
-  v7 = (CSERIALIZEDWORKQUEUE *)operator new[](0x20uLL, 0x4B677844u, POOL_FLAG_PAGED);
+  v7 = (CSERIALIZEDWORKQUEUE ***)operator new[](0x20uLL, 0x4B677844u, POOL_FLAG_PAGED);
   v8 = v7;
   if ( v7 )
   {
-    *((_QWORD *)v7 + 2) = a2;
-    *((_QWORD *)v7 + 3) = a3;
+    v7[2] = (CSERIALIZEDWORKQUEUE **)a2;
+    v7[3] = (CSERIALIZEDWORKQUEUE **)a3;
     DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)this);
-    v9 = this[7];
-    if ( *v9 != (CSERIALIZEDWORKQUEUE *)(this + 6) )
+    v9 = (CSERIALIZEDWORKQUEUE ****)this[7];
+    if ( *v9 != this + 6 )
     {
       __fastfail(3u);
     }
-    *(_QWORD *)v8 = this + 6;
-    *((_QWORD *)v8 + 1) = v9;
+    *v8 = (CSERIALIZEDWORKQUEUE **)(this + 6);
+    v8[1] = (CSERIALIZEDWORKQUEUE **)v9;
     *v9 = v8;
     this[7] = (CSERIALIZEDWORKQUEUE **)v8;
     if ( !*((_BYTE *)this + 64) )
@@ -45,7 +45,11 @@ __int64 __fastcall CSERIALIZEDWORKQUEUE::QueueSerializedWorkItem(
       WorkItem = IoAllocateWorkItem((PDEVICE_OBJECT)g_pDriverObject);
       if ( WorkItem )
       {
-        IoQueueWorkItemEx(WorkItem, CSERIALIZEDWORKQUEUE::SerializedQueueWorker, DelayedWorkQueue, this);
+        IoQueueWorkItemEx(
+          WorkItem,
+          (PIO_WORKITEM_ROUTINE_EX)CSERIALIZEDWORKQUEUE::SerializedQueueWorker,
+          DelayedWorkQueue,
+          this);
       }
       else
       {

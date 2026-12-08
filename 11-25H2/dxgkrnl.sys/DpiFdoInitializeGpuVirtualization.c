@@ -16,9 +16,9 @@
  *     DxgkLogInternalTriageEvent
  */
 
-__int64 __fastcall DpiFdoInitializeGpuVirtualization(__int64 a1)
+__int64 __fastcall DpiFdoInitializeGpuVirtualization(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // rdi
+  char *DeviceExtension; // rdi
   int MiniportInterface; // ebx
   int v4; // eax
   __int64 v5; // r8
@@ -57,15 +57,15 @@ __int64 __fastcall DpiFdoInitializeGpuVirtualization(__int64 a1)
   char Data; // [rsp+E8h] [rbp+6Fh] BYREF
   char v40; // [rsp+F0h] [rbp+77h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   MiniportInterface = 0;
   LOBYTE(P) = 0;
-  if ( (**(_DWORD **)(*(_QWORD *)(v1 + 4032) + 3056LL) & 0x100) != 0 )
+  if ( (**(_DWORD **)(*((_QWORD *)DeviceExtension + 504) + 3056LL) & 0x100) != 0 )
   {
     v11 = 0;
     goto LABEL_71;
   }
-  if ( !*(_BYTE *)(v1 + 5152) )
+  if ( !DeviceExtension[5152] )
   {
     MiniportInterface = DpiQueryMiniportInterface(
                           a1,
@@ -73,31 +73,31 @@ __int64 __fastcall DpiFdoInitializeGpuVirtualization(__int64 a1)
                           128,
                           1,
                           Type,
-                          v1 + 5160);
+                          (__int64)(DeviceExtension + 5160));
     if ( MiniportInterface < 0 )
     {
       goto LABEL_56;
     }
-    if ( !*(_QWORD *)(v1 + 5224)
-      || !*(_QWORD *)(v1 + 5248)
-      || !*(_QWORD *)(v1 + 5200)
-      || !*(_QWORD *)(v1 + 5208)
-      || !*(_QWORD *)(v1 + 5216)
-      || !*(_QWORD *)(v1 + 5232)
-      || !*(_QWORD *)(v1 + 5240)
-      || !*(_QWORD *)(v1 + 5256)
-      || !*(_QWORD *)(v1 + 5264)
-      || !*(_QWORD *)(v1 + 5272)
-      || !*(_QWORD *)(v1 + 5280)
-      || !*(_QWORD *)(v1 + 5192) )
+    if ( !*((_QWORD *)DeviceExtension + 653)
+      || !*((_QWORD *)DeviceExtension + 656)
+      || !*((_QWORD *)DeviceExtension + 650)
+      || !*((_QWORD *)DeviceExtension + 651)
+      || !*((_QWORD *)DeviceExtension + 652)
+      || !*((_QWORD *)DeviceExtension + 654)
+      || !*((_QWORD *)DeviceExtension + 655)
+      || !*((_QWORD *)DeviceExtension + 657)
+      || !*((_QWORD *)DeviceExtension + 658)
+      || !*((_QWORD *)DeviceExtension + 659)
+      || !*((_QWORD *)DeviceExtension + 660)
+      || !*((_QWORD *)DeviceExtension + 649) )
     {
       MiniportInterface = -1073741823;
       WdLogSingleEntry1(2LL, -1073741823LL);
       WdLogGlobalForLineNumber = 14283;
       goto LABEL_127;
     }
-    v4 = *(_DWORD *)(v1 + 4048);
-    *(_BYTE *)(v1 + 5152) = 1;
+    v4 = *((_DWORD *)DeviceExtension + 1012);
+    DeviceExtension[5152] = 1;
     if ( v4 >= 9728 || (unsigned int)(v4 - 8454) <= 0xF9 )
     {
       MiniportInterface = DpiAcquireCoreSyncAccessSafe(a1, 1);
@@ -105,11 +105,11 @@ __int64 __fastcall DpiFdoInitializeGpuVirtualization(__int64 a1)
       {
         goto LABEL_40;
       }
-      v6 = *(DXGADAPTER **)(v1 + 4032);
-      v7 = (_DWORD *)(v1 + 5600);
+      v6 = (DXGADAPTER *)*((_QWORD *)DeviceExtension + 504);
+      v7 = DeviceExtension + 5600;
       memset(&v37, 0, 24);
       v37.Type = DXGKQAITYPE_DEVICE_TYPE_CAPS|DXGKQAITYPE_QUERYSEGMENT;
-      v37.pOutputData = (void *)(v1 + 5600);
+      v37.pOutputData = DeviceExtension + 5600;
       *(_OWORD *)&v37.OutputDataSize = 0LL;
       v37.OutputDataSize = 4;
       MiniportInterface = DXGADAPTER::DdiQueryAdapterInfo(v6, &v37, v5);
@@ -132,38 +132,44 @@ LABEL_40:
         }
         if ( (*v7 & 1) != 0 )
         {
-          v9 = *(_DEVICE_OBJECT **)(v1 + 152);
+          v9 = (_DEVICE_OBJECT *)*((_QWORD *)DeviceExtension + 19);
           Data = -1;
           IoSetDevicePropertyData(v9, &DEVPKEY_Gpup_Supports_Guest_Hibernation, 0, 0, 0x11u, 1u, &Data);
         }
         if ( (*v7 & 2) != 0 )
         {
-          v10 = *(_DEVICE_OBJECT **)(v1 + 152);
+          v10 = (_DEVICE_OBJECT *)*((_QWORD *)DeviceExtension + 19);
           v40 = -1;
           IoSetDevicePropertyData(v10, &DEVPKEY_Gpup_Supports_Hot_Driver_Update, 0, 0, 0x11u, 1u, &v40);
         }
       }
     }
   }
-  if ( *(_BYTE *)(v1 + 5024) )
+  if ( DeviceExtension[5024] )
   {
     goto LABEL_42;
   }
-  MiniportInterface = DpiQueryMiniportInterface(a1, (__int128 *)&GUID_DXGKDDI_SRIOV_INTERFACE, 120, 1, Type, v1 + 5032);
+  MiniportInterface = DpiQueryMiniportInterface(
+                        a1,
+                        (__int128 *)&GUID_DXGKDDI_SRIOV_INTERFACE,
+                        120,
+                        1,
+                        Type,
+                        (__int64)(DeviceExtension + 5032));
   if ( MiniportInterface >= 0 )
   {
-    *(_BYTE *)(v1 + 5024) = 1;
-    if ( !*(_QWORD *)(v1 + 5064)
-      || !*(_QWORD *)(v1 + 5072)
-      || !*(_QWORD *)(v1 + 5080)
-      || !*(_QWORD *)(v1 + 5088)
-      || !*(_QWORD *)(v1 + 5096)
-      || !*(_QWORD *)(v1 + 5104)
-      || !*(_QWORD *)(v1 + 5112)
-      || !*(_QWORD *)(v1 + 5120)
-      || !*(_QWORD *)(v1 + 5128)
-      || !*(_QWORD *)(v1 + 5144)
-      || !*(_QWORD *)(v1 + 5136) )
+    DeviceExtension[5024] = 1;
+    if ( !*((_QWORD *)DeviceExtension + 633)
+      || !*((_QWORD *)DeviceExtension + 634)
+      || !*((_QWORD *)DeviceExtension + 635)
+      || !*((_QWORD *)DeviceExtension + 636)
+      || !*((_QWORD *)DeviceExtension + 637)
+      || !*((_QWORD *)DeviceExtension + 638)
+      || !*((_QWORD *)DeviceExtension + 639)
+      || !*((_QWORD *)DeviceExtension + 640)
+      || !*((_QWORD *)DeviceExtension + 641)
+      || !*((_QWORD *)DeviceExtension + 643)
+      || !*((_QWORD *)DeviceExtension + 642) )
     {
       MiniportInterface = -1073741823;
       WdLogSingleEntry1(2LL, -1073741823LL);
@@ -171,7 +177,7 @@ LABEL_40:
       goto LABEL_127;
     }
 LABEL_42:
-    if ( !*(_BYTE *)(v1 + 5288) )
+    if ( !DeviceExtension[5288] )
     {
       MiniportInterface = DpiQueryMiniportInterface(
                             a1,
@@ -179,15 +185,15 @@ LABEL_42:
                             48,
                             1,
                             Type,
-                            v1 + 5296);
+                            (__int64)(DeviceExtension + 5296));
       if ( MiniportInterface < 0 )
       {
         MiniportInterface = 0;
       }
       else
       {
-        *(_BYTE *)(v1 + 5288) = 1;
-        if ( !*(_QWORD *)(v1 + 5328) || !*(_QWORD *)(v1 + 5336) )
+        DeviceExtension[5288] = 1;
+        if ( !*((_QWORD *)DeviceExtension + 666) || !*((_QWORD *)DeviceExtension + 667) )
         {
           MiniportInterface = -1073741823;
           WdLogSingleEntry1(2LL, -1073741823LL);
@@ -196,7 +202,7 @@ LABEL_42:
         }
       }
     }
-    if ( !*(_BYTE *)(v1 + 5344) )
+    if ( !DeviceExtension[5344] )
     {
       MiniportInterface = DpiQueryMiniportInterface(
                             a1,
@@ -204,15 +210,18 @@ LABEL_42:
                             56,
                             1,
                             Type,
-                            v1 + 5352);
+                            (__int64)(DeviceExtension + 5352));
       if ( MiniportInterface < 0 )
       {
         MiniportInterface = 0;
       }
       else
       {
-        *(_BYTE *)(v1 + 5344) = 1;
-        if ( !*(_QWORD *)(v1 + 5384) || !*(_QWORD *)(v1 + 5392) || !*(_QWORD *)(v1 + 5400) || *(_WORD *)(v1 + 5354) != 1 )
+        DeviceExtension[5344] = 1;
+        if ( !*((_QWORD *)DeviceExtension + 673)
+          || !*((_QWORD *)DeviceExtension + 674)
+          || !*((_QWORD *)DeviceExtension + 675)
+          || *((_WORD *)DeviceExtension + 2677) != 1 )
         {
           MiniportInterface = -1073741823;
           WdLogSingleEntry1(2LL, -1073741823LL);
@@ -223,7 +232,7 @@ LABEL_42:
     }
   }
 LABEL_56:
-  if ( *(_BYTE *)(v1 + 5152) )
+  if ( DeviceExtension[5152] )
   {
     if ( MiniportInterface < 0 )
     {
@@ -231,9 +240,9 @@ LABEL_56:
       WdLogGlobalForLineNumber = 14468;
       goto LABEL_127;
     }
-    if ( *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 64) + 40LL) + 28LL) >= 0x11007u
-      && !*(_BYTE *)(v1 + 5344)
-      && !*(_BYTE *)(v1 + 5288) )
+    if ( *(_DWORD *)(*((_QWORD *)a1->DeviceExtension + 5) + 28LL) >= 0x11007u
+      && !DeviceExtension[5344]
+      && !DeviceExtension[5288] )
     {
       MiniportInterface = -1073741811;
       WdLogSingleEntry1(2LL, -1073741811LL);
@@ -241,16 +250,16 @@ LABEL_56:
       goto LABEL_127;
     }
     v11 = 1;
-    *(_BYTE *)(v1 + 5024) = 1;
-    *(_BYTE *)(v1 + 5344) = 1;
+    DeviceExtension[5024] = 1;
+    DeviceExtension[5344] = 1;
   }
   else
   {
     v11 = (char)P;
   }
-  if ( (*(_DWORD *)(v1 + 5600) & 4) != 0 )
+  if ( (*((_DWORD *)DeviceExtension + 1400) & 4) != 0 )
   {
-    if ( !DxgkIsLiveMigrationInterfaceSupported(*(_QWORD **)(v1 + 4032)) )
+    if ( !DxgkIsLiveMigrationInterfaceSupported(*((_QWORD **)DeviceExtension + 504)) )
     {
       WdLogSingleEntry1(2LL, MiniportInterface);
       WdLogGlobalForLineNumber = 14497;
@@ -265,19 +274,19 @@ LABEL_56:
     }
   }
 LABEL_71:
-  if ( DxgkIsGpuParavirtualizationSupported(*(_QWORD *)(v1 + 4032)) )
+  if ( DxgkIsGpuParavirtualizationSupported(*((_QWORD *)DeviceExtension + 504)) )
   {
-    *(_BYTE *)(v1 + 5024) = v13;
-    *(_BYTE *)(v1 + 5344) = v13;
-    if ( !*(_QWORD *)(v1 + 2904) )
+    DeviceExtension[5024] = v13;
+    DeviceExtension[5344] = v13;
+    if ( !*((_QWORD *)DeviceExtension + 363) )
     {
       DestinationString = 0LL;
       RtlInitUnicodeString(&DestinationString, L"GPUPARAV");
       v14 = IoRegisterDeviceInterface(
-              *(PDEVICE_OBJECT *)(v1 + 152),
+              *((PDEVICE_OBJECT *)DeviceExtension + 19),
               &GUID_DEVINTERFACE_GPU_PARTITIONING_DEVICE,
               &DestinationString,
-              (PUNICODE_STRING)(v1 + 2896));
+              (PUNICODE_STRING)DeviceExtension + 181);
       if ( v14 < 0 )
       {
         WdLogSingleEntry1(2LL, v14);
@@ -286,14 +295,14 @@ LABEL_71:
       }
     }
   }
-  if ( v11 || *(_QWORD *)(v1 + 2904) )
+  if ( v11 || *((_QWORD *)DeviceExtension + 363) )
   {
     P = 0LL;
-    *(_QWORD *)(v1 + 120) = DpiFdoDispatchIoctl;
-    *(_QWORD *)(v1 + 104) = &DpiFdoDispatchCreate;
-    *(_BYTE *)(v1 + 58) = 1;
-    *(_QWORD *)(v1 + 96) = &DpiFdoDispatchCleanupAndClose;
-    *(_DWORD *)(v1 + 5800) = 0;
+    *((_QWORD *)DeviceExtension + 15) = DpiFdoDispatchIoctl;
+    *((_QWORD *)DeviceExtension + 13) = DpiFdoDispatchCreate;
+    DeviceExtension[58] = 1;
+    *((_QWORD *)DeviceExtension + 12) = DpiFdoDispatchCleanupAndClose;
+    *((_DWORD *)DeviceExtension + 1450) = 0;
     v15 = DpiCreateSecurityDescriptorForGpuVirtualization(&P);
     MiniportInterface = v15;
     if ( v15 < 0 )
@@ -303,7 +312,7 @@ LABEL_71:
       goto LABEL_127;
     }
     v16 = P;
-    v17 = ObSetSecurityObjectByPointer(a1, 4LL, (__int64)P);
+    v17 = ObSetSecurityObjectByPointer((__int64)a1, 4LL, (__int64)P);
     MiniportInterface = v17;
     if ( v17 < 0 )
     {
@@ -322,13 +331,13 @@ LABEL_71:
     {
       goto LABEL_132;
     }
-    if ( !*(_QWORD *)(v1 + 2888) )
+    if ( !*((_QWORD *)DeviceExtension + 361) )
     {
       v18 = IoRegisterDeviceInterface(
-              *(PDEVICE_OBJECT *)(v1 + 152),
+              *((PDEVICE_OBJECT *)DeviceExtension + 19),
               &GUID_DEVINTERFACE_GPU_PARTITIONING_DEVICE,
               0LL,
-              (PUNICODE_STRING)(v1 + 2880));
+              (PUNICODE_STRING)DeviceExtension + 180);
       MiniportInterface = v18;
       if ( v18 < 0 )
       {
@@ -337,109 +346,110 @@ LABEL_71:
         goto LABEL_127;
       }
     }
-    if ( *(_QWORD *)(v1 + 2920)
+    if ( *((_QWORD *)DeviceExtension + 365)
       || (v19 = IoRegisterDeviceInterface(
-                  *(PDEVICE_OBJECT *)(v1 + 152),
+                  *((PDEVICE_OBJECT *)DeviceExtension + 19),
                   &GUID_DEVINTERFACE_VIRTUALIZABLE_DEVICE,
                   0LL,
-                  (PUNICODE_STRING)(v1 + 2912)),
+                  (PUNICODE_STRING)DeviceExtension + 182),
           MiniportInterface = v19,
           v19 >= 0) )
     {
 LABEL_132:
-      if ( !DxgkIsGpuParavirtualizationSupported(*(_QWORD *)(v1 + 4032))
-        || *(_QWORD *)(v1 + 2936)
+      if ( !DxgkIsGpuParavirtualizationSupported(*((_QWORD *)DeviceExtension + 504))
+        || *((_QWORD *)DeviceExtension + 367)
         || (ReferenceString = 0LL,
             RtlInitUnicodeString(&ReferenceString, L"GPUPARAV"),
             v21 = IoRegisterDeviceInterface(
-                    *(PDEVICE_OBJECT *)(v1 + 152),
+                    *((PDEVICE_OBJECT *)DeviceExtension + 19),
                     &GUID_DEVINTERFACE_VIRTUALIZABLE_DEVICE,
                     &ReferenceString,
-                    (PUNICODE_STRING)(v1 + 2928)),
+                    (PUNICODE_STRING)DeviceExtension + 183),
             MiniportInterface = v21,
             v21 >= 0) )
       {
-        if ( *(_QWORD *)(v1 + 2952)
+        if ( *((_QWORD *)DeviceExtension + 369)
           || (v22 = IoRegisterDeviceInterface(
-                      *(PDEVICE_OBJECT *)(v1 + 152),
+                      *((PDEVICE_OBJECT *)DeviceExtension + 19),
                       &GUID_MITIGABLE_DEVICE_INTERFACE,
                       0LL,
-                      (PUNICODE_STRING)(v1 + 2944)),
+                      (PUNICODE_STRING)DeviceExtension + 184),
               MiniportInterface = v22,
               v22 >= 0) )
         {
-          if ( *(_QWORD *)(v1 + 2968)
+          if ( *((_QWORD *)DeviceExtension + 371)
             || (v23 = IoRegisterDeviceInterface(
-                        *(PDEVICE_OBJECT *)(v1 + 152),
+                        *((PDEVICE_OBJECT *)DeviceExtension + 19),
                         &GUID_SRIOV_DEVICE_INTERFACE_STANDARD,
                         0LL,
-                        (PUNICODE_STRING)(v1 + 2960)),
+                        (PUNICODE_STRING)DeviceExtension + 185),
                 MiniportInterface = v23,
                 v23 >= 0) )
           {
-            if ( *(_QWORD *)(v1 + 2984)
+            if ( *((_QWORD *)DeviceExtension + 373)
               || (v24 = IoRegisterDeviceInterface(
-                          *(PDEVICE_OBJECT *)(v1 + 152),
+                          *((PDEVICE_OBJECT *)DeviceExtension + 19),
                           &GUID_FLEXIBLE_IOV_INTERFACE,
                           0LL,
-                          (PUNICODE_STRING)(v1 + 2976)),
+                          (PUNICODE_STRING)DeviceExtension + 186),
                   MiniportInterface = v24,
                   v24 >= 0) )
             {
-              v25 = DxgkCheckGpuVirtualizationCaps(*(_QWORD *)(v1 + 4032), v20, (_BYTE *)(v1 + 5605));
+              v25 = DxgkCheckGpuVirtualizationCaps(*((_QWORD *)DeviceExtension + 504), v20, DeviceExtension + 5605);
               MiniportInterface = v25;
               if ( v25 >= 0 )
               {
-                if ( *(_BYTE *)(v1 + 5152)
-                  && (v26 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v1 + 2880), 1u), MiniportInterface = v26,
-                                                                                         v26 < 0) )
+                if ( DeviceExtension[5152]
+                  && (v26 = IoSetDeviceInterfaceState((PUNICODE_STRING)DeviceExtension + 180, 1u),
+                      MiniportInterface = v26,
+                      v26 < 0) )
                 {
                   WdLogSingleEntry1(2LL, v26);
                   WdLogGlobalForLineNumber = 14746;
                 }
-                else if ( *(_QWORD *)(v1 + 2904)
-                       && (v27 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v1 + 2896), 1u),
+                else if ( *((_QWORD *)DeviceExtension + 363)
+                       && (v27 = IoSetDeviceInterfaceState((PUNICODE_STRING)DeviceExtension + 181, 1u),
                            MiniportInterface = v27,
                            v27 < 0) )
                 {
                   WdLogSingleEntry1(2LL, v27);
                   WdLogGlobalForLineNumber = 14759;
                 }
-                else if ( *(_QWORD *)(v1 + 2920)
-                       && (v28 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v1 + 2912), 1u),
+                else if ( *((_QWORD *)DeviceExtension + 365)
+                       && (v28 = IoSetDeviceInterfaceState((PUNICODE_STRING)DeviceExtension + 182, 1u),
                            MiniportInterface = v28,
                            v28 < 0) )
                 {
                   WdLogSingleEntry1(2LL, v28);
                   WdLogGlobalForLineNumber = 14776;
                 }
-                else if ( *(_QWORD *)(v1 + 2936)
-                       && (v29 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v1 + 2928), 1u),
+                else if ( *((_QWORD *)DeviceExtension + 367)
+                       && (v29 = IoSetDeviceInterfaceState((PUNICODE_STRING)DeviceExtension + 183, 1u),
                            MiniportInterface = v29,
                            v29 < 0) )
                 {
                   WdLogSingleEntry1(2LL, v29);
                   WdLogGlobalForLineNumber = 14789;
                 }
-                else if ( *(_QWORD *)(v1 + 2952)
-                       && (v30 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v1 + 2944), 1u),
+                else if ( *((_QWORD *)DeviceExtension + 369)
+                       && (v30 = IoSetDeviceInterfaceState((PUNICODE_STRING)DeviceExtension + 184, 1u),
                            MiniportInterface = v30,
                            v30 < 0) )
                 {
                   WdLogSingleEntry1(2LL, v30);
                   WdLogGlobalForLineNumber = 14803;
                 }
-                else if ( *(_QWORD *)(v1 + 2968)
-                       && (v31 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v1 + 2960), 1u),
+                else if ( *((_QWORD *)DeviceExtension + 371)
+                       && (v31 = IoSetDeviceInterfaceState((PUNICODE_STRING)DeviceExtension + 185, 1u),
                            MiniportInterface = v31,
                            v31 < 0) )
                 {
                   WdLogSingleEntry1(2LL, v31);
                   WdLogGlobalForLineNumber = 14816;
                 }
-                else if ( *(_QWORD *)(v1 + 2984) )
+                else if ( *((_QWORD *)DeviceExtension + 373) )
                 {
-                  v32 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v1 + 2976), 1u);
+                  v32 = IoSetDeviceInterfaceState((PUNICODE_STRING)DeviceExtension + 186, 1u);
                   MiniportInterface = v32;
                   if ( v32 < 0 )
                   {
@@ -486,7 +496,7 @@ LABEL_132:
   }
 LABEL_127:
   DxgkLogInternalTriageEvent(
-    *(_QWORD *)(v1 + 4032),
+    *((_QWORD *)DeviceExtension + 504),
     131075LL,
     0xFFFFFFFFLL,
     L"GPU virtualization initialization has completed with status %1",
@@ -497,7 +507,7 @@ LABEL_127:
     0LL);
   if ( MiniportInterface < 0 )
   {
-    DpiFdoCleanupGpuVirtualization(v1);
+    DpiFdoCleanupGpuVirtualization((__int64)DeviceExtension);
   }
   return (unsigned int)MiniportInterface;
 }

@@ -15,10 +15,10 @@
 
 _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Controls::Primitives::FlyoutBase,winrt::Windows::UI::Xaml::Controls::Primitives::IFlyoutBaseStatics>::call<_lambda_31ba74b9cb16bf6a9b7d565f4d03ce46_ &>(
         void (__fastcall ***a1)(_QWORD, __int64 *, __int64 *),
-        _QWORD *a2,
+        struct IInspectable *a2,
         _QWORD **a3)
 {
-  void (__fastcall ***v5)(_QWORD, _QWORD, _QWORD); // rbx
+  void (__fastcall ***v5)(_QWORD, __int64 *, __int64 *); // rbx
   bool v6; // zf
   __int64 v8[2]; // [rsp+28h] [rbp-38h] BYREF
   __int64 v9[5]; // [rsp+38h] [rbp-28h] BYREF
@@ -31,7 +31,7 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Co
     L"Windows.UI.Xaml.Controls.Primitives.FlyoutBase",
     46);
   winrt::get_activation_factory<winrt::Windows::UI::Xaml::Controls::Primitives::IFlyoutBaseStatics>(&v10, v9);
-  v5 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v10;
+  v5 = v10;
   if ( v10 && (v11 = 0LL, (**v10)(v10, &winrt::impl::guid_v<winrt::impl::IAgileObject>, &v11), (v8[0] = v11) != 0) )
   {
     winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(v8);
@@ -64,5 +64,5 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Co
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v10);
   }
-  return a2;
+  return &a2->lpVtbl;
 }

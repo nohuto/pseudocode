@@ -41,7 +41,7 @@ __int64 __fastcall CmpCreateKeyBody(
   ULONG_PTR *v9; // rbx
   signed __int64 v12; // rax
   struct _KPRCB *CurrentPrcb; // rbp
-  POBJECT_TYPE *v14; // r13
+  struct _OBJECT_TYPE *v14; // r13
   _GENERAL_LOOKASIDE *P; // rsi
   __int64 v16; // rdi
   _GENERAL_LOOKASIDE *L; // rsi
@@ -49,7 +49,7 @@ __int64 __fastcall CmpCreateKeyBody(
   __int64 Tag; // r8
   __int64 Type; // rcx
   int v21; // esi
-  int v22; // ecx
+  unsigned int DefaultNonPagedPoolCharge; // ecx
   void *v23; // rcx
   struct _KPRCB *v24; // rdx
   _GENERAL_LOOKASIDE *v25; // rcx
@@ -74,7 +74,7 @@ __int64 __fastcall CmpCreateKeyBody(
   __int64 v45; // [rsp+48h] [rbp-70h]
   __int64 v46; // [rsp+50h] [rbp-68h] BYREF
   __int64 v47; // [rsp+58h] [rbp-60h]
-  __int128 v48; // [rsp+68h] [rbp-50h] BYREF
+  UNICODE_STRING v48; // [rsp+68h] [rbp-50h] BYREF
 
   v8 = (volatile signed __int64 *)BugCheckParameter2;
   v45 = 0LL;
@@ -111,7 +111,7 @@ LABEL_75:
     }
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v14 = CmKeyObjectType;
+  v14 = (struct _OBJECT_TYPE *)CmKeyObjectType;
   v44 = 0;
   v46 = 0LL;
   P = CurrentPrcb->PPLookasideList[4].P;
@@ -175,7 +175,7 @@ LABEL_54:
     }
     goto LABEL_54;
   }
-  if ( (*(_DWORD *)v16 & (_DWORD)v14[9]) != 0 )
+  if ( (*(_DWORD *)v16 & v14->TypeInfo.InvalidAttributes) != 0 )
   {
     v21 = -1073741811;
     goto LABEL_14;
@@ -185,14 +185,14 @@ LABEL_54:
     v21 = -1073741727;
     goto LABEL_14;
   }
-  v22 = *((_DWORD *)v14 + 27);
-  *(_DWORD *)(v16 + 20) = *((_DWORD *)v14 + 26);
-  *(_DWORD *)(v16 + 24) = v22;
-  v21 = ObpAllocateObject((_DWORD *)v16, a2, (__int64)v14, &v48, 112, &v46, &v44);
+  DefaultNonPagedPoolCharge = v14->TypeInfo.DefaultNonPagedPoolCharge;
+  *(_DWORD *)(v16 + 20) = v14->TypeInfo.DefaultPagedPoolCharge;
+  *(_DWORD *)(v16 + 24) = DefaultNonPagedPoolCharge;
+  v21 = ObpAllocateObject((_DWORD *)v16, a2, v14, &v48, 112, &v46, &v44);
   if ( v21 < 0 )
   {
 LABEL_14:
-    if ( *((_QWORD *)&v48 + 1) )
+    if ( v48.Buffer )
     {
       ObpFreeObjectNameBuffer((__int64)&v48);
     }
@@ -234,7 +234,7 @@ LABEL_14:
   if ( ObpTraceFlags )
   {
     ObpRegisterObject(v46);
-    ObpPushStackInfo(v39);
+    ObpPushStackInfo(v39, 1, 1u, 0x746C6644u);
   }
   v9 = (ULONG_PTR *)(v39 + 48);
   memset_0(v9, 0, 0x70uLL);

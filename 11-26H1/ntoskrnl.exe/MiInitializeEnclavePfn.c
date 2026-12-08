@@ -23,11 +23,10 @@ __int64 __fastcall MiInitializeEnclavePfn(__int64 a1, __int64 a2, char a3, int a
   unsigned __int8 CurrentIrql; // di
   int v10; // r8d
   int v11; // esi
-  __int64 v12; // rdx
   __int64 result; // rax
-  __int64 v14; // rax
+  __int64 v13; // rax
   _DWORD *SubsectionFromPte; // rax
-  unsigned int v16; // [rsp+88h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v15; // [rsp+88h] [rbp+20h] BYREF
 
   v5 = 48 * a1;
   v6 = a2;
@@ -36,12 +35,12 @@ __int64 __fastcall MiInitializeEnclavePfn(__int64 a1, __int64 a2, char a3, int a
   if ( a4 )
   {
     CurrentIrql = 17;
-    v16 = 0;
+    v15.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v16);
+        KeYieldProcessorEx(&v15);
       }
       while ( *(__int64 *)(v8 + 24) < 0 );
     }
@@ -58,12 +57,12 @@ __int64 __fastcall MiInitializeEnclavePfn(__int64 a1, __int64 a2, char a3, int a
       LOBYTE(a2) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
     }
-    v16 = 0;
+    v15.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v16);
+        KeYieldProcessorEx(&v15);
       }
       while ( *(__int64 *)(v8 + 24) < 0 );
     }
@@ -86,10 +85,10 @@ __int64 __fastcall MiInitializeEnclavePfn(__int64 a1, __int64 a2, char a3, int a
     && (*(_DWORD *)(v8 + 16) & v10) != 0
     && (*(_QWORD *)(v8 + 24) & 0x4000000000000000LL) == 0 )
   {
-    v14 = MiGetSubsectionFromPte(*(_QWORD *)(v8 + 16));
-    if ( (*(_DWORD *)(*(_QWORD *)v14 + 56LL) & 0x20) == 0 && (*(_DWORD *)(v14 + 152) & 1) == 0 )
+    v13 = MiGetSubsectionFromPte(*(_QWORD *)(v8 + 16));
+    if ( (*(_DWORD *)(*(_QWORD *)v13 + 56LL) & 0x20) == 0 && (*(_DWORD *)(v13 + 152) & 1) == 0 )
     {
-      MiSetSubsectionModified((__int64 *)v14, 0);
+      MiSetSubsectionModified((__int64 *)v13, 0);
     }
   }
   if ( (v11 & 0x80000) != 0
@@ -108,8 +107,7 @@ __int64 __fastcall MiInitializeEnclavePfn(__int64 a1, __int64 a2, char a3, int a
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v12) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v12);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);

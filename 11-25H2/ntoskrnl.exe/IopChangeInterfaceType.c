@@ -56,7 +56,7 @@ char __fastcall IopChangeInterfaceType(__int64 a1, unsigned int **a2)
       v8 = *a2;
       if ( *a2 )
       {
-        v9 = (unsigned int)PnpDetermineResourceListSize(*a2);
+        v9 = (unsigned int)PnpDetermineResourceListSize((PCM_RESOURCE_LIST)*a2);
         Pool2 = (unsigned int *)ExAllocatePool2(POOL_FLAG_PAGED, v9, '  pP');
         v11 = Pool2;
         if ( Pool2 )

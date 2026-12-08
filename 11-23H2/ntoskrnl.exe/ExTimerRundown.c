@@ -62,7 +62,7 @@ __int64 ExTimerRundown()
         SchedulerAssist[5] &= v10;
         if ( v11 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -86,7 +86,7 @@ __int64 ExTimerRundown()
         v16[5] &= v17;
         if ( v11 )
         {
-          KiRemoveSystemWorkPriorityKick(v15);
+          KiRemoveSystemWorkPriorityKick((__int64)v15);
         }
       }
     }
@@ -107,7 +107,7 @@ __int64 ExTimerRundown()
       v20[5] &= v21;
       if ( v11 )
       {
-        KiRemoveSystemWorkPriorityKick(v19);
+        KiRemoveSystemWorkPriorityKick((__int64)v19);
       }
     }
   }

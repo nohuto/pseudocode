@@ -26,7 +26,7 @@ void __fastcall CDragDropHelper::_StartExtractionThread(CDragDropHelper *this)
   __int16 v7; // ax
   __int64 v8; // [rsp+30h] [rbp-38h]
   LPSTREAM *ppStm; // [rsp+40h] [rbp-28h] BYREF
-  __int128 v10; // [rsp+48h] [rbp-20h] BYREF
+  IID v10; // [rsp+48h] [rbp-20h] BYREF
 
   ppStm = 0LL;
   if ( (int)CTLocalAllocPolicy::Alloc(this, 64, 0x10uLL, (void **)&ppStm) >= 0 )

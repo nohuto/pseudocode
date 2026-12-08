@@ -10,7 +10,7 @@
 
 void __fastcall ndisMCancelSendNetBufferListsOnMiniport(struct _NDIS_MINIPORT_BLOCK *a1, __int64 a2)
 {
-  if ( !a1->SelectiveSuspend || ndisSetBusyAsync((__int64)a1, 1, 0x35u, a2, 0) )
+  if ( !a1->SelectiveSuspend || ndisSetBusyAsync(a1, 1, 0x35u, a2, 0) )
   {
     a1->DriverHandle->MiniportDriverCharacteristics.CancelSendHandler(a1->MiniportAdapterContext, (void *)a2);
     if ( a1->SelectiveSuspend )

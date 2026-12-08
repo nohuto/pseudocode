@@ -89,7 +89,7 @@ __int64 __fastcall MiMapNewPfns(__int64 a1)
     if ( (v15 & 2) != 0 )
     {
       CurrentThread = KeGetCurrentThread();
-      MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+      MiLockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
     }
     else
     {
@@ -109,14 +109,14 @@ __int64 __fastcall MiMapNewPfns(__int64 a1)
         *(_QWORD *)(a1 + 56));
       if ( CurrentThread )
       {
-        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
       }
     }
     else
     {
       if ( CurrentThread )
       {
-        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+        MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
       }
       v3 = -1073741670;
     }

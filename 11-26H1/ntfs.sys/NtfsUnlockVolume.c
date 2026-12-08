@@ -10,9 +10,9 @@
  *     NtfsUnlockVolumeInternal
  */
 
-__int64 __fastcall NtfsUnlockVolume(unsigned int *a1, __int64 a2)
+__int64 __fastcall NtfsUnlockVolume(unsigned int *a1, PIRP a2)
 {
-  _FILE_OBJECT *v4; // r14
+  PFILE_OBJECT FileObject; // r14
   __int64 FsContext; // rbx
   unsigned __int16 *FsContext2; // r8
   int v7; // eax
@@ -21,15 +21,15 @@ __int64 __fastcall NtfsUnlockVolume(unsigned int *a1, __int64 a2)
   __int64 v10; // rcx
   unsigned __int16 v11; // ax
 
-  v4 = *(_FILE_OBJECT **)(*(_QWORD *)(a2 + 184) + 48LL);
-  FsContext = (__int64)v4->FsContext;
+  FileObject = a2->Tail.Overlay.CurrentStackLocation->FileObject;
+  FsContext = (__int64)FileObject->FsContext;
   if ( !FsContext )
   {
     FsContext2 = 0LL;
     goto LABEL_24;
   }
   FsContext = *(_QWORD *)(FsContext + 192);
-  FsContext2 = (unsigned __int16 *)v4->FsContext2;
+  FsContext2 = (unsigned __int16 *)FileObject->FsContext2;
   v7 = *(_DWORD *)(FsContext + 4);
   if ( (v7 & 1) != 0 )
   {
@@ -47,7 +47,7 @@ __int64 __fastcall NtfsUnlockVolume(unsigned int *a1, __int64 a2)
     v8 = NtfsUnlockVolumeInternal(a1, FsContext);
     if ( v8 >= 0 )
     {
-      FsRtlNotifyVolumeEvent(v4, 5u);
+      FsRtlNotifyVolumeEvent(FileObject, 5u);
     }
     if ( NtfsStatusDebugFlags
       && v8
@@ -62,7 +62,7 @@ __int64 __fastcall NtfsUnlockVolume(unsigned int *a1, __int64 a2)
     {
       NtfsStatusTraceAndDebugInternal((__int64)a1, v8, 0x120DF2u);
     }
-    NtfsExtendedCompleteRequestInternal((__int64)a1, a2, v8, a2 != 0, v8 >= 0);
+    NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, v8, a2 != 0LL, v8 >= 0);
     return (unsigned int)v8;
   }
 LABEL_24:
@@ -99,7 +99,7 @@ LABEL_24:
   {
     NtfsStatusTraceAndDebugInternal((__int64)a1, 0xC0000022, 0x120DE2u);
   }
-  NtfsExtendedCompleteRequestInternal((__int64)a1, a2, -1073741790, a2 != 0, 0);
+  NtfsExtendedCompleteRequestInternal((__int64)a1, (__int64)a2, -1073741790, a2 != 0LL, 0);
   if ( NtfsStatusDebugFlags )
   {
     NtfsStatusTraceAndDebugInternal(0LL, 0xC0000022, 0x120DE3u);

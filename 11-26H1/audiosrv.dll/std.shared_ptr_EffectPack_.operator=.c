@@ -8,7 +8,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-_QWORD *__fastcall std::shared_ptr<EffectPack>::operator=(_QWORD *a1, _QWORD *a2)
+_QWORD *__fastcall std::shared_ptr<EffectPack>::operator=(_RTL_CRITICAL_SECTION *a1, _QWORD *a2)
 {
   __int64 v2; // rax
   __int64 v5; // rdx
@@ -20,9 +20,9 @@ _QWORD *__fastcall std::shared_ptr<EffectPack>::operator=(_QWORD *a1, _QWORD *a2
     _InterlockedIncrement((volatile signed __int32 *)(v2 + 8));
   }
   v5 = a2[1];
-  *a1 = *a2;
-  v6 = (volatile signed __int32 *)a1[1];
-  a1[1] = v5;
+  a1->DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)*a2;
+  v6 = *(volatile signed __int32 **)&a1->LockCount;
+  *(_QWORD *)&a1->LockCount = v5;
   if ( v6 )
   {
     if ( _InterlockedExchangeAdd(v6 + 2, 0xFFFFFFFF) == 1 )
@@ -34,5 +34,5 @@ _QWORD *__fastcall std::shared_ptr<EffectPack>::operator=(_QWORD *a1, _QWORD *a2
       }
     }
   }
-  return a1;
+  return &a1->DebugInfo;
 }

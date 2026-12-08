@@ -7,7 +7,7 @@
  *     EdppCheckExclusionsList
  */
 
-__int64 __fastcall EdppBuildExclusionsList(__int64 a1, _QWORD *a2, unsigned int *a3)
+__int64 __fastcall EdppBuildExclusionsList(UNICODE_STRING *a1, _QWORD *a2, unsigned int *a3)
 {
   bool v3; // zf
   __int64 result; // rax
@@ -19,14 +19,14 @@ __int64 __fastcall EdppBuildExclusionsList(__int64 a1, _QWORD *a2, unsigned int 
   unsigned int v13; // [rsp+50h] [rbp+8h] BYREF
   __int64 v14; // [rsp+68h] [rbp+20h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 8) == 0LL;
+  v3 = a1->Buffer == 0LL;
   v13 = 0;
   LODWORD(v14) = 0;
   if ( v3 )
   {
     return 0LL;
   }
-  result = EdppCheckExclusionsList((unsigned __int16 *)a1, &v13, (__int64)&v14);
+  result = EdppCheckExclusionsList(&a1->Length, &v13, (__int64)&v14);
   if ( (int)result >= 0 )
   {
     v8 = v13;
@@ -48,7 +48,7 @@ __int64 __fastcall EdppBuildExclusionsList(__int64 a1, _QWORD *a2, unsigned int 
       {
         v13 = 0;
         v14 = (__int64)Pool2 + v9;
-        EdppAddExclusionsList((unsigned __int16 *)a1, (__int64)Pool2, &v13, &v14);
+        EdppAddExclusionsList(&a1->Length, (__int64)Pool2, &v13, &v14);
         *a2 = v12;
         *a3 = v8;
         return 0LL;

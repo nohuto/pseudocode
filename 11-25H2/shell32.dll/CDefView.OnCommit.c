@@ -17,16 +17,16 @@ __int64 __fastcall CDefView::OnCommit(__int64 a1, __int64 a2, const PROPERTYKEY 
   int v8; // ebx
   int v9; // eax
   __int64 v10; // rdx
-  IUnknown *v12; // [rsp+30h] [rbp-48h] BYREF
+  IUnknown v12; // [rsp+30h] [rbp-48h] BYREF
   __int128 v13; // [rsp+38h] [rbp-40h] BYREF
   int v14; // [rsp+48h] [rbp-30h]
 
-  v12 = 0LL;
+  v12.lpVtbl = 0LL;
   v5 = *(_QWORD *)(a1 + 784);
   v14 = 0;
   v13 = 0LL;
   v8 = 0;
-  if ( (*(int (__fastcall **)(__int64, __int128 *, IUnknown **))(*(_QWORD *)v5 + 56LL))(v5, &v13, &v12) < 0 )
+  if ( (*(int (__fastcall **)(__int64, __int128 *, IUnknown *))(*(_QWORD *)v5 + 56LL))(v5, &v13, &v12) < 0 )
   {
     if ( a4 )
     {
@@ -42,9 +42,9 @@ __int64 __fastcall CDefView::OnCommit(__int64 a1, __int64 a2, const PROPERTYKEY 
            0LL);
     if ( v8 >= 0 )
     {
-      v8 = CDefView::_NavigateToColumnFilter(a1 - 264, a3, v12, a4);
+      v8 = CDefView::_NavigateToColumnFilter(a1 - 264, a3, (IUnknown *)v12.lpVtbl, a4);
     }
-    SafeRelease<IViewSettings>((__int64 *)&v12);
+    SafeRelease<IViewSettings>(&v12);
   }
   return (unsigned int)v8;
 }

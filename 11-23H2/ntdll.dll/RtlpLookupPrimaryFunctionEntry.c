@@ -7,7 +7,7 @@
  *     RtlRaiseStatus
  */
 
-_BYTE *__fastcall RtlpLookupPrimaryFunctionEntry(_BYTE *a1, __int64 a2)
+_BYTE *__fastcall RtlpLookupPrimaryFunctionEntry(PRUNTIME_FUNCTION a1, __int64 a2)
 {
   unsigned int v2; // r9d
   _BYTE *v3; // r8
@@ -17,7 +17,7 @@ _BYTE *__fastcall RtlpLookupPrimaryFunctionEntry(_BYTE *a1, __int64 a2)
   v2 = 0;
   while ( 1 )
   {
-    v3 = (_BYTE *)(a2 + *((unsigned int *)a1 + 2));
+    v3 = (_BYTE *)(a2 + a1->UnwindInfoAddress);
     if ( (*v3 & 0x20) == 0 )
     {
       break;
@@ -29,7 +29,7 @@ _BYTE *__fastcall RtlpLookupPrimaryFunctionEntry(_BYTE *a1, __int64 a2)
       v6 = (unsigned __int8)v3[2];
     }
     ++v2;
-    a1 = &v3[2 * v6 + 4];
+    a1 = (PRUNTIME_FUNCTION)&v3[2 * v6 + 4];
     if ( v2 > 0x20 )
     {
       RtlRaiseStatus(STATUS_BAD_FUNCTION_TABLE);

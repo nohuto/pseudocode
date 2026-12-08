@@ -22,7 +22,7 @@ void __fastcall MiReplaceSystemProtoPtesNode(_QWORD *a1, _QWORD *a2)
 
   v4 = MiObtainProtoBaseFromNode(a1, &v9);
   v5 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)&stru_140E2D510.CurrentRunTime);
-  RtlAvlRemoveNode((__int64 *)&stru_140E2D510.CycleTime, (__int64)a1);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)&stru_140E2D510.CycleTime, (__int64)a1);
   a1[3] &= ~8uLL;
   v6 = 0;
   CycleTime = (_QWORD *)stru_140E2D510.CycleTime;
@@ -48,7 +48,7 @@ LABEL_6:
   }
   v6 = 0;
 LABEL_8:
-  RtlAvlInsertNodeEx((__int64 *)&stru_140E2D510.CycleTime, (unsigned __int64)CycleTime, v6, a2);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)&stru_140E2D510.CycleTime, (unsigned __int64)CycleTime, v6, a2);
   a2[3] |= 8uLL;
   if ( v5 == 17 )
   {

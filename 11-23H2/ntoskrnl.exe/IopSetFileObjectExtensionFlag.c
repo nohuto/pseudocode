@@ -12,10 +12,10 @@
  *     IopAllocateFileObjectExtension
  */
 
-__int64 __fastcall IopSetFileObjectExtensionFlag(__int64 a1, int a2, char a3)
+__int64 __fastcall IopSetFileObjectExtensionFlag(PFILE_OBJECT a1, int a2, char a3)
 {
   __int64 result; // rax
-  _DWORD *v5; // rax
+  _DWORD *FileObjectExtension; // rax
   _DWORD *v6; // [rsp+48h] [rbp+20h] BYREF
 
   v6 = 0LL;
@@ -26,16 +26,16 @@ __int64 __fastcall IopSetFileObjectExtensionFlag(__int64 a1, int a2, char a3)
     {
       return result;
     }
-    v5 = v6;
+    FileObjectExtension = v6;
   }
   else
   {
-    v5 = *(_DWORD **)(a1 + 208);
-    if ( !v5 )
+    FileObjectExtension = a1->FileObjectExtension;
+    if ( !FileObjectExtension )
     {
       return 3221226021LL;
     }
   }
-  *v5 |= a2;
+  *FileObjectExtension |= a2;
   return 0LL;
 }

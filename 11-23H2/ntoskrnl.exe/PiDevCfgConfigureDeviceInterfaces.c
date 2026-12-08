@@ -102,7 +102,7 @@ __int64 __fastcall PiDevCfgConfigureDeviceInterfaces(WCHAR *a1, void *a2, __int6
                                           0LL,
                                           a1,
                                           0,
-                                          (const WCHAR *)&PiDevCfgConfigureDeviceInterfaceCallback,
+                                          (const WCHAR *)PiDevCfgConfigureDeviceInterfaceCallback,
                                           (const WCHAR *)&v27,
                                           0LL,
                                           0,
@@ -198,7 +198,7 @@ LABEL_28:
               while ( 1 )
               {
                 RtlInitUnicodeString(&v21, v3);
-                if ( PiDevCfgParseInterfaceKeyName((__int64)&v21, &v30, (__int64 *)&v23) )
+                if ( PiDevCfgParseInterfaceKeyName(&v21, &v30, (__int64 *)&v23) )
                 {
                   MatchingFilteredDeviceInterfaceList = IopRegisterDeviceInterface(a1, (int *)&v30, v23, 1, &P, 0LL);
                   if ( MatchingFilteredDeviceInterfaceList < 0 )
@@ -239,7 +239,7 @@ LABEL_3:
           }
 LABEL_48:
           v3 = 0LL;
-          if ( PiDevCfgParseInterfaceKeyName((__int64)&v25, &v30, (__int64 *)&v23) )
+          if ( PiDevCfgParseInterfaceKeyName(&v25, &v30, (__int64 *)&v23) )
           {
             MatchingFilteredDeviceInterfaceList = IopRegisterDeviceInterface(a1, (int *)&v30, v23, 1, &P, 0LL);
             if ( MatchingFilteredDeviceInterfaceList < 0 )

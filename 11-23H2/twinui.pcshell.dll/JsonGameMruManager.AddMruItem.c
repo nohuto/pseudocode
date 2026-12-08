@@ -92,7 +92,7 @@ LABEL_16:
     {
       do
       {
-        std::shared_ptr<KBViewInfo>::operator=((__int64 *)((char *)v12 + (char *)v4 - (char *)v19), v12);
+        std::shared_ptr<KBViewInfo>::operator=((tagRECT *)((char *)v12 + (char *)v4 - (char *)v19), v12);
         v12 += 2;
       }
       while ( v12 != v6 );
@@ -134,7 +134,7 @@ LABEL_16:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x92,
-      (unsigned int)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
+      (__int64)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
       v16);
     v2 = a2;
   }

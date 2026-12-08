@@ -21,10 +21,10 @@ __int64 __fastcall CDeviceGraphObjectsStore::AddStreamGroup(__int64 **this, stru
   __int64 v10; // rax
   __int64 v11; // rcx
   __int64 v12[6]; // [rsp+28h] [rbp-30h] BYREF
-  _RTL_CRITICAL_SECTION *v13; // [rsp+70h] [rbp+18h]
+  __int64 **v13; // [rsp+70h] [rbp+18h]
 
   v4 = (_RTL_CRITICAL_SECTION *)(this + 4);
-  v13 = (_RTL_CRITICAL_SECTION *)(this + 4);
+  v13 = this + 4;
   EnterCriticalSection((LPCRITICAL_SECTION)(this + 4));
   v5 = 0;
   CDeviceGraphObjectsStore::RemoveStaleObjects((CDeviceGraphObjectsStore *)this);
@@ -78,7 +78,7 @@ __int64 __fastcall CDeviceGraphObjectsStore::AddStreamGroup(__int64 **this, stru
   catch ( std::bad_alloc )
   {
     v5 = -2147024882;
-    v4 = v13;
+    v4 = (_RTL_CRITICAL_SECTION *)v13;
   }
   if ( v4 )
   {

@@ -40,23 +40,20 @@ __int64 __fastcall RIMCompletePointerDeviceFrame(struct RawInputManagerObject *a
   char v18; // r8
   __int64 v20; // rax
   __int64 v21; // rdx
-  __int64 v22; // r8
-  char v23; // di
-  char v24; // si
+  char v22; // di
+  char v23; // si
+  __int64 v24; // rax
   __int64 v25; // rax
-  __int64 v26; // rax
-  __int64 v27; // rdx
-  __int64 v28; // r8
-  char v29; // di
-  char v30; // si
-  __int64 v31; // rdx
-  __int64 v32; // r8
-  char v33; // di
-  char v34; // si
+  __int64 v26; // rdx
+  char v27; // di
+  char v28; // si
+  __int64 v29; // rdx
+  char v30; // di
+  char v31; // si
   __int64 UserSessionState; // rax
-  unsigned int v36[18]; // [rsp+60h] [rbp-48h] BYREF
-  LARGE_INTEGER *v37; // [rsp+B8h] [rbp+10h] BYREF
-  int v38; // [rsp+C8h] [rbp+20h]
+  unsigned int v33[18]; // [rsp+60h] [rbp-48h] BYREF
+  LARGE_INTEGER *v34; // [rsp+B8h] [rbp+10h] BYREF
+  int v35; // [rsp+C8h] [rbp+20h]
 
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
@@ -83,17 +80,17 @@ __int64 __fastcall RIMCompletePointerDeviceFrame(struct RawInputManagerObject *a
   }
   v8 = *(_QWORD *)(a2 + 480);
   v9 = 0;
-  LODWORD(v37) = 0;
-  v36[0] = 0;
+  LODWORD(v34) = 0;
+  v33[0] = 0;
   v10 = *(_QWORD *)(v8 + 776);
   if ( v10 && *(_DWORD *)(v10 + 36) )
   {
-    v38 = 0x20000;
+    v35 = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 922);
   }
-  rimCountContactsToDeliverWithFrame(v8, v36, &v37);
-  v11 = v36[0];
-  if ( !v36[0] )
+  rimCountContactsToDeliverWithFrame(v8, v33, &v34);
+  v11 = v33[0];
+  if ( !v33[0] )
   {
     if ( rimIsWakeablePointerFrame(v8) )
     {
@@ -101,48 +98,48 @@ __int64 __fastcall RIMCompletePointerDeviceFrame(struct RawInputManagerObject *a
     }
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-      || (v33 = 1, WPP_GLOBAL_Control->Level < 4u) )
+      || (v30 = 1, WPP_GLOBAL_Control->Level < 4u) )
     {
-      v33 = 0;
+      v30 = 0;
     }
-    v34 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v33 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v31 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v30 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v31, v32);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v29);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v33,
-        v34,
+        v30,
+        v31,
         *(void **)(UserSessionState + 20520),
         4u,
         1u,
         0x37u,
         &WPP_3860bf17919d3cb2acb39c2fdc2a9255_Traceguids);
     }
-    v12 = (int)v37;
+    v12 = (int)v34;
     goto LABEL_67;
   }
   RIMUpdatePrimaryAndFinalizePointerFlags((__int64)a1, v8);
-  v12 = (int)v37;
-  if ( !(unsigned int)rimStorePointersInHoldingFrame((__int64)a1, a2, v11, (int)v37) )
+  v12 = (int)v34;
+  if ( !(unsigned int)rimStorePointersInHoldingFrame((__int64)a1, a2, v11, (int)v34) )
   {
-    LODWORD(v37) = 0x20000;
+    LODWORD(v34) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 956);
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-      || (v29 = 1, WPP_GLOBAL_Control->Level < 4u) )
+      || (v27 = 1, WPP_GLOBAL_Control->Level < 4u) )
     {
-      v29 = 0;
+      v27 = 0;
     }
-    v30 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v29 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v28 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v27 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v26 = W32GetUserSessionState(WPP_GLOBAL_Control, v27, v28);
+      v25 = W32GetUserSessionState(WPP_GLOBAL_Control, v26);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v29,
-        v30,
-        *(void **)(v26 + 20520),
+        v27,
+        v28,
+        *(void **)(v25 + 20520),
         4u,
         1u,
         0x36u,
@@ -150,26 +147,26 @@ __int64 __fastcall RIMCompletePointerDeviceFrame(struct RawInputManagerObject *a
     }
     goto LABEL_67;
   }
-  v37 = 0LL;
-  if ( !(unsigned int)rimGetCompleteFrameAndReleaseHoldingFrame((__int64)a1, a2, &v37) )
+  v34 = 0LL;
+  if ( !(unsigned int)rimGetCompleteFrameAndReleaseHoldingFrame((__int64)a1, a2, &v34) )
   {
-    LODWORD(v37) = 0x20000;
+    LODWORD(v34) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 949);
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-      || (v23 = 1, WPP_GLOBAL_Control->Level < 4u) )
+      || (v22 = 1, WPP_GLOBAL_Control->Level < 4u) )
     {
-      v23 = 0;
+      v22 = 0;
     }
-    v24 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v23 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v23 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v22 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v25 = W32GetUserSessionState(WPP_GLOBAL_Control, v21, v22);
+      v24 = W32GetUserSessionState(WPP_GLOBAL_Control, v21);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
+        v22,
         v23,
-        v24,
-        *(void **)(v25 + 20520),
+        *(void **)(v24 + 20520),
         4u,
         1u,
         0x35u,
@@ -179,8 +176,8 @@ LABEL_67:
     rimFindAndReclaimHoldingFrame((__int64)a1, a2);
     goto LABEL_14;
   }
-  v13 = v37;
-  v37[24].HighPart = v12;
+  v13 = v34;
+  v34[24].HighPart = v12;
   if ( (*(_DWORD *)(a2 + 168) & 0x2000) != 0 )
   {
     v13[4] = *(LARGE_INTEGER *)(a2 + 24);
@@ -200,7 +197,7 @@ LABEL_14:
   v16 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v15 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v20 = W32GetUserSessionState(WPP_GLOBAL_Control, v14, &WPP_RECORDER_INITIALIZED);
+    v20 = W32GetUserSessionState(WPP_GLOBAL_Control, v14);
     WPP_RECORDER_AND_TRACE_SF_ddd(
       WPP_GLOBAL_Control->Logger,
       v15,

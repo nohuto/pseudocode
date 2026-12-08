@@ -33,13 +33,13 @@
  *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
  */
 
-void __fastcall std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset(_QWORD *a1)
+void __fastcall std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset(tagRECT *a1)
 {
   std::_Ref_count_base *v1; // rax
 
-  v1 = (std::_Ref_count_base *)a1[1];
-  a1[1] = 0LL;
-  *a1 = 0LL;
+  v1 = *(std::_Ref_count_base **)&a1->right;
+  *(_QWORD *)&a1->right = 0LL;
+  *(_QWORD *)&a1->left = 0LL;
   if ( v1 )
   {
     std::_Ref_count_base::_Decref(v1);

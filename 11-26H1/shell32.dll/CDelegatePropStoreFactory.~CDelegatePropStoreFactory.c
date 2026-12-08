@@ -9,8 +9,8 @@
 void __fastcall CDelegatePropStoreFactory::~CDelegatePropStoreFactory(CDelegatePropStoreFactory *this)
 {
   *(_QWORD *)this = &CDelegatePropStoreFactory::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
 }

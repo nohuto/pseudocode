@@ -33,7 +33,7 @@ char __fastcall vStringBitmapTextOut(__int64 a1, unsigned int *a2, unsigned int 
     pgb = v7->pgdf->pgb;
     v7->ptl.x += pgb->ptlOrigin.x - v4;
     v7->ptl.y += pgb->ptlOrigin.y - v5;
-    return vDrawGlyph(a2, a3, (__int64)v7);
+    return vDrawGlyph(a2, a3, v7);
   }
   return result;
 }

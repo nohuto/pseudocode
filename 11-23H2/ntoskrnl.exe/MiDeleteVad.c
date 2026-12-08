@@ -55,7 +55,7 @@ void __fastcall MiDeleteVad(unsigned int *P, unsigned __int64 a2, int a3)
   void *v10; // rcx
   __int64 v11; // rcx
   unsigned int v12; // ecx
-  int v13; // eax
+  unsigned int v13; // eax
   __int64 v14; // rcx
   int v15; // esi
   unsigned __int64 v16; // r15
@@ -273,7 +273,7 @@ LABEL_21:
       MiRemoveVad((__int64)P, 1, a2);
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 40), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a2 + 40));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a2 + 40));
       }
       KeAbPostRelease(a2 + 40);
     }

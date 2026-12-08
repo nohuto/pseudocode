@@ -248,7 +248,7 @@ LABEL_2:
   else
   {
     v6 = TResourceStringAllocCopyEx<unsigned short *>(
-           &_ImageBase,
+           (HMODULE)&_ImageBase,
            0x10A0u,
            (__int64)a3,
            (__int64 (__fastcall *)(__int64, SIZE_T, char **))ResourceStringAllocCopyExCoAlloc,

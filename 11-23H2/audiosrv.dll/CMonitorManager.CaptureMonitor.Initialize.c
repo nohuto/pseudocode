@@ -42,7 +42,7 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::Initialize(_QWORD *pv)
   HRESULT (__stdcall *v19)(IMMDevice *, LPWSTR *); // rdi
   LPVOID v20; // rax
   __int64 v21; // rbx
-  CAudioSessionManager *v22; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v22; // rcx
   HANDLE *v23; // rbx
   _TP_WAIT *ThreadpoolWait; // rax
   __int64 v25; // rdx
@@ -165,12 +165,12 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::Initialize(_QWORD *pv)
     {
       if ( pvar.lVal >= 0x18u )
       {
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+          && WPP_GLOBAL_Control->Level >= 3u )
         {
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x56u,
             (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids,
             pvar.lVal);
@@ -200,7 +200,7 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::Initialize(_QWORD *pv)
     {
       v4 = -2147024882;
       v22 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CAudioSessionManager *)&WPP_GLOBAL_Control )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
       {
 LABEL_68:
         if ( v1[48] )
@@ -210,18 +210,18 @@ LABEL_68:
         }
         goto LABEL_70;
       }
-      if ( (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) == 0 || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 0x800000) == 0 || WPP_GLOBAL_Control->Level < 2u )
       {
 LABEL_64:
-        if ( v22 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)v22 + 7) & 0x800000) != 0
-          && *((_BYTE *)v22 + 25) >= 2u )
+        if ( v22 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (v22->Flags[0] & 0x800000) != 0
+          && v22->Level >= 2u )
         {
-          WPP_SF_d(*((_QWORD *)v22 + 2), 0x5Bu, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v4);
+          WPP_SF_d(v22->Logger, 0x5Bu, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v4);
         }
         goto LABEL_68;
       }
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x57u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x57u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
 LABEL_63:
       v22 = WPP_GLOBAL_Control;
       goto LABEL_64;
@@ -274,26 +274,21 @@ LABEL_63:
     }
     SetThreadpoolWait(ThreadpoolWait, *v23, 0LL);
     *((_QWORD *)*v2 + 21) = *v23;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_qq(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x58u,
-        (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids,
-        v1,
-        *v2);
+      WPP_SF_qq(WPP_GLOBAL_Control->Logger, 0x58u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v1, *v2);
     }
     v4 = CMonitor::Initialize(*v2, v30, v42, &v40);
     if ( v4 >= 0 )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_qqq(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x5Au,
           (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids,
           v1,
@@ -305,12 +300,12 @@ LABEL_63:
       goto LABEL_70;
     }
     v22 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(v29) = v40;
-      WPP_SF_dD(*((_QWORD *)WPP_GLOBAL_Control + 2), v25, v26, v4, v29);
+      WPP_SF_dD(WPP_GLOBAL_Control->Logger, v25, v26, v4, v29);
       v22 = WPP_GLOBAL_Control;
     }
     if ( v40 )

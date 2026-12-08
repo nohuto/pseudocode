@@ -17,10 +17,15 @@
  *     WPP_RECORDER_SF_qL
  */
 
-bool __fastcall ndisWdmSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64 a4, unsigned int a5)
+bool __fastcall ndisWdmSetBusyAsync(
+        struct _NDIS_MINIPORT_BLOCK *a1,
+        int a2,
+        unsigned int a3,
+        __int64 a4,
+        unsigned int a5)
 {
-  __int64 v5; // rbx
-  int v6; // edi
+  struct _NDIS_SELECTIVE_SUSPEND *SelectiveSuspend; // rbx
+  unsigned int v6; // edi
   char v9; // si
   struct _NET_BUFFER_LIST *v10; // rbp
   KIRQL v11; // r15
@@ -39,7 +44,7 @@ bool __fastcall ndisWdmSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64
 
   v24 = a4;
   v23 = a2;
-  v5 = *(_QWORD *)(a1 + 4448);
+  SelectiveSuspend = a1->SelectiveSuspend;
   v6 = 0;
   v21.Blink = &v21;
   v21.Flink = &v21;
@@ -47,32 +52,32 @@ bool __fastcall ndisWdmSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64
   v22 = 0;
   v9 = 1;
   v10 = 0LL;
-  v11 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v5);
-  v12 = *(_DWORD *)(v5 + 504);
+  v11 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SelectiveSuspend);
+  v12 = *((_DWORD *)SelectiveSuspend + 126);
   if ( (v12 & 0x14) == 0 || (v12 & 0x200) != 0 )
   {
     v13 = 1;
-    v9 = ndisIncrementAsyncIdleCountersLocked(v5, v23, a3);
+    v9 = ndisIncrementAsyncIdleCountersLocked((__int64)SelectiveSuspend, v23, a3);
     ndisSelectiveSuspendSetResumeBusyReason(v14, 0, a3, 0);
   }
   else
   {
     v13 = 0;
     ndisPendWorkOnSetBusyAsyncLocked(
-      v5,
+      (__int64)SelectiveSuspend,
       (unsigned __int64 (*)(void *, struct _NET_BUFFER_LIST *))a3,
       v24,
       a5,
       &v20,
       &v21,
       &v22);
-    if ( v22 && (*(_DWORD *)(v5 + 504) & 0xC0) == 0 )
+    if ( v22 && (*((_DWORD *)SelectiveSuspend + 126) & 0xC0) == 0 )
     {
       if ( a3 == 50 )
       {
-        v6 = *(_DWORD *)(v5 + 632);
+        v6 = *((_DWORD *)SelectiveSuspend + 158);
       }
-      ndisSelectiveSuspendSetResumeBusyReason((_DWORD *)v5, 1, a3, v6);
+      ndisSelectiveSuspendSetResumeBusyReason(SelectiveSuspend, 1, a3, v6);
       v6 = a3;
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
@@ -86,29 +91,29 @@ bool __fastcall ndisWdmSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64
           a1,
           *(_QWORD *)v19);
       }
-      *(_DWORD *)(v5 + 504) |= 0x40u;
-      ndisScheduleWorkItemInternal((struct _NDIS_WORK_ITEM *)(v5 + 376));
+      *((_DWORD *)SelectiveSuspend + 126) |= 0x40u;
+      ndisScheduleWorkItemInternal((struct _NDIS_WORK_ITEM *)((char *)SelectiveSuspend + 376));
     }
     v10 = v20;
   }
-  if ( (*(_DWORD *)(v5 + 504) & 0x200) != 0 )
+  if ( (*((_DWORD *)SelectiveSuspend + 126) & 0x200) != 0 )
   {
-    KeReleaseSpinLock((PKSPIN_LOCK)v5, v11);
+    KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v11);
     return 1;
   }
-  KeReleaseSpinLock((PKSPIN_LOCK)v5, v11);
+  KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v11);
   if ( v10 )
   {
-    if ( byte_140122870 && (*(_DWORD *)(a1 + 5872) & 2) != 0 )
+    if ( byte_140122870 && (*((_DWORD *)&a1->PktMonComp + 14) & 2) != 0 )
     {
-      PktMonClientNblDropNdis(a1 + 5816, (__int64)v10, v16, 2LL, -1071448017, -536866805);
+      PktMonClientNblDropNdis((__int64)&a1->PktMonComp, (__int64)v10, v16, 2LL, -1071448017, -536866805);
     }
     NdisSetStatusInNblChain(v10, -1071448052);
     ndisMSendNetBufferListsCompleteInternal((struct _NDIS_FILTER_BLOCK *)a1, v10, 0, 0);
   }
   if ( v21.Flink != &v21 )
   {
-    ndisCancelDequeuedDirectOidRequests((struct _NDIS_MINIPORT_BLOCK *)a1, &v21);
+    ndisCancelDequeuedDirectOidRequests(a1, &v21);
   }
   if ( v6 && (byte_140120101 & 8) != 0 )
   {
@@ -116,8 +121,8 @@ bool __fastcall ndisWdmSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64
     McTemplateK0qq_EtwWriteTransfer(
       v15,
       (const EVENT_DESCRIPTOR *)">(",
-      (const GUID *)(a1 + 4008),
-      (*(_QWORD *)(a1 + 4024) >> 24) & 0xFFFFFF,
+      &a1->InterfaceGuid,
+      (a1->NetLuid.Value >> 24) & 0xFFFFFF,
       (__int64)MessageGuid);
   }
   return v13 && v9;

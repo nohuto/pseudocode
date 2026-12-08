@@ -26,7 +26,7 @@ __int64 *__fastcall CreateMarshaledInterface<IShellItem>(__int64 *a1, struct IUn
     *v4 = &CRefCountedObject<CMarshalInterfaceOnce<IShellItem>>::`vftable';
   }
   *a1 = (__int64)v4;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a1);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)a1);
   v5 = *a1;
   if ( *a1 )
   {
@@ -34,7 +34,7 @@ __int64 *__fastcall CreateMarshaledInterface<IShellItem>(__int64 *a1, struct IUn
     v7 = a2;
     Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)(v5 + 8));
     if ( (int)Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-                (__int64 *)(v5 + 8),
+                (struct IUnknown *)(v5 + 8),
                 &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
                 &v7,
                 &v8) < 0 )

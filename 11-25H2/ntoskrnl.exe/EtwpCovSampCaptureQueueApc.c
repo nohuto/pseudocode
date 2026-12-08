@@ -58,7 +58,7 @@ __int64 __fastcall EtwpCovSampCaptureQueueApc(__int64 a1)
     v13 = (__int64)(&v11[3].Next + 1);
     KeInitializeApc(
       (__int64)(&v11[3].Next + 1),
-      (__int64)CurrentThread,
+      CurrentThread,
       0,
       (__int64)EtwpCovSampCaptureApc,
       (__int64)EtwpCovSampCaptureApcRundown,
@@ -86,7 +86,7 @@ __int64 __fastcall EtwpCovSampCaptureQueueApc(__int64 a1)
     {
       if ( (CurrentThread->MiscFlags & 0x4000) != 0 )
       {
-        KeIsThreadRunning((__int64)CurrentThread);
+        KeIsThreadRunning(CurrentThread);
       }
       v7 = -1073741823;
       goto LABEL_21;

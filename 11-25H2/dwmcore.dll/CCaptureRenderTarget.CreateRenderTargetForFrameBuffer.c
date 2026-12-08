@@ -57,7 +57,7 @@ __int64 __fastcall CCaptureRenderTarget::CreateRenderTargetForFrameBuffer(CCaptu
   CMILRefCountImpl *v31; // rax
   unsigned int v32; // [rsp+20h] [rbp-49h]
   struct IStereoRenderTargetBitmap *v33; // [rsp+40h] [rbp-29h] BYREF
-  __int64 *v34; // [rsp+48h] [rbp-21h] BYREF
+  struct ID3D11Texture2D *v34; // [rsp+48h] [rbp-21h] BYREF
   struct IDXGIResource *v35; // [rsp+50h] [rbp-19h] BYREF
   __int128 v36; // [rsp+58h] [rbp-11h] BYREF
   struct CMILPoolResource *v37; // [rsp+D0h] [rbp+67h] BYREF
@@ -94,7 +94,7 @@ LABEL_5:
   if ( !v6 )
   {
     CurrentFrameBuffer = CCaptureRenderTarget::GetCurrentFrameBuffer(this);
-    v14 = ((__int64 (__fastcall *)(struct IDXGIResource *, GUID *, __int64 **))CurrentFrameBuffer->lpVtbl->QueryInterface)(
+    v14 = ((__int64 (__fastcall *)(struct IDXGIResource *, GUID *, struct ID3D11Texture2D **))CurrentFrameBuffer->lpVtbl->QueryInterface)(
             CurrentFrameBuffer,
             &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c,
             &v34);
@@ -319,7 +319,7 @@ LABEL_11:
   }
   if ( v34 )
   {
-    (*(void (__fastcall **)(__int64 *))(*v34 + 16))(v34);
+    ((void (__fastcall *)(struct ID3D11Texture2D *))v34->lpVtbl->Release)(v34);
   }
   return (unsigned int)v10;
 }

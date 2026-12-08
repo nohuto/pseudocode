@@ -19,7 +19,7 @@ void __fastcall HampHostWaitForInSwapTurn(struct _RM_HAM_ACTIVITY_HOST *a1)
   __int64 v1; // rax
   unsigned __int64 v3; // rbx
   _QWORD *v4; // rdi
-  _QWORD *v5; // rcx
+  _LIST_ENTRY *v5; // rcx
   _QWORD *v6; // rcx
   int v7; // edx
   __int64 v8; // r8

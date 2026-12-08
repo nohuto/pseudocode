@@ -9,7 +9,7 @@
 
 struct IUnknown *__fastcall winrt::Microsoft::UI::Xaml::Controls::TextBlock::TextBlock(struct IUnknown *this)
 {
-  __int64 (__fastcall *v3)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown *(__fastcall *v3)(struct IUnknown *, __int64 *); // [rsp+38h] [rbp+10h] BYREF
 
   _InterlockedIncrement64(&qword_180748D18);
   if ( winrt::impl::factory_cache_entry_v<winrt::Microsoft::UI::Xaml::Controls::TextBlock,winrt::Windows::Foundation::IActivationFactory> )

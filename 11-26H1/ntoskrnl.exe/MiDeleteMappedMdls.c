@@ -16,7 +16,7 @@ _QWORD *__fastcall MiDeleteMappedMdls(__int64 a1)
   _QWORD *v5; // rax
 
   CurrentThread = KeGetCurrentThread();
-  MiLockPartitionMappedWriter(a1, (__int64)CurrentThread);
+  MiLockPartitionMappedWriter(a1, CurrentThread);
   v3 = (_QWORD **)(a1 + 776);
   while ( 1 )
   {
@@ -31,10 +31,10 @@ _QWORD *__fastcall MiDeleteMappedMdls(__int64 a1)
     }
     *v3 = v5;
     v5[1] = v3;
-    MiUnlockPartitionMappedWriter(a1, (__int64)CurrentThread);
+    MiUnlockPartitionMappedWriter(a1, CurrentThread);
     MiFreeModWriterEntry(v4, 1);
-    MiLockPartitionMappedWriter(a1, (__int64)CurrentThread);
+    MiLockPartitionMappedWriter(a1, CurrentThread);
   }
   *(_DWORD *)(a1 + 760) = 0;
-  return MiUnlockPartitionMappedWriter(a1, (__int64)CurrentThread);
+  return MiUnlockPartitionMappedWriter(a1, CurrentThread);
 }

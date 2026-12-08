@@ -35,7 +35,7 @@ __int64 __fastcall CBitmapSource::Create(void *a1, unsigned int a2, struct CBitm
   v21 = 0LL;
   v19 = 0LL;
   v18 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v21);
   v6 = CCompressedSourceBitmap::Create(
          *((struct IWICImagingFactory **)CDesktopManager::s_pDesktopManagerInstance + 31),
          a1,
@@ -114,7 +114,7 @@ LABEL_15:
   *a3 = v10;
   v7 = 0;
 LABEL_7:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v19);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v19);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v21);
   return v7;
 }

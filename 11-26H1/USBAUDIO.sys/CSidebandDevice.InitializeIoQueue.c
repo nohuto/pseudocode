@@ -50,10 +50,10 @@ __int64 __fastcall CSidebandDevice::InitializeIoQueue(CSidebandDevice *this)
                 (PIO_CSQ)(*((_QWORD *)this + 5) + 160LL),
                 (PIO_CSQ_INSERT_IRP_EX)CSidebandDevice::staticCsqInsertIrpEx,
                 (PIO_CSQ_REMOVE_IRP)CSidebandDevice::staticCsqRemoveIrp,
-                CSidebandDevice::staticCsqPeekNextIrp,
-                CSidebandDevice::staticCsqAcquireLock,
+                (PIO_CSQ_PEEK_NEXT_IRP)CSidebandDevice::staticCsqPeekNextIrp,
+                (PIO_CSQ_ACQUIRE_LOCK)CSidebandDevice::staticCsqAcquireLock,
                 (PIO_CSQ_RELEASE_LOCK)CSidebandDevice::staticCsqReleaseLock,
-                CSidebandDevice::staticCsqCompleteCanceledIrp);
+                (PIO_CSQ_COMPLETE_CANCELED_IRP)CSidebandDevice::staticCsqCompleteCanceledIrp);
     if ( started < 0 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

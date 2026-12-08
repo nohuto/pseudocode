@@ -31,7 +31,7 @@ void __fastcall LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired(
     }
     else
     {
-      UserSessionState = (_QWORD *)W32GetUserSessionState(this, a2, a3);
+      UserSessionState = (_QWORD *)W32GetUserSessionState(this, a2);
       v5 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
              UserSessionState,
              0,

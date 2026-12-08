@@ -118,16 +118,15 @@ __int64 __fastcall PpmRegisterPerfStates(__int64 a1, char a2)
   char *v86; // [rsp+40h] [rbp-C0h]
   unsigned int v87; // [rsp+48h] [rbp-B8h]
   char *v88; // [rsp+50h] [rbp-B0h]
-  __int128 v89; // [rsp+58h] [rbp-A8h] BYREF
+  _EXT_SET_PARAMETERS_V0 v89; // [rsp+58h] [rbp-A8h] BYREF
   __int128 v90; // [rsp+68h] [rbp-98h] BYREF
   $B38C3B1372D6E954799962D5DD404846 *v91; // [rsp+78h] [rbp-88h]
   __int64 v92; // [rsp+80h] [rbp-80h]
   __int64 Prcb; // [rsp+88h] [rbp-78h]
   struct _KAFFINITY_EX v94; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v95; // [rsp+1A0h] [rbp+A0h] BYREF
-  _BYTE v96[264]; // [rsp+1A8h] [rbp+A8h] BYREF
+  struct _KAFFINITY_EX v95; // [rsp+1A0h] [rbp+A0h] BYREF
 
-  memset_0(v96, 0, 0x100uLL);
+  memset_0(&v95.8, 0, sizeof(v95.8));
   v89 = 0LL;
   memset_0(&v94.8, 0, sizeof(v94.8));
   v4 = *(_DWORD *)(a1 + 20);
@@ -140,9 +139,9 @@ __int64 __fastcall PpmRegisterPerfStates(__int64 a1, char a2)
   v83 = v4;
   *(_QWORD *)&v94.Count = 2097153LL;
   memset_0(&v94.8, 0, sizeof(v94.8));
-  v95 = 2097153LL;
-  memset_0(v96, 0, 0x100uLL);
-  KeQueryActiveProcessorAffinity2((__int64)&v95);
+  *(_QWORD *)&v95.Count = 2097153LL;
+  memset_0(&v95.8, 0, sizeof(v95.8));
+  KeQueryActiveProcessorAffinity2(&v95);
   v8 = 0;
   v9 = 0LL;
   LODWORD(v81) = 0;
@@ -356,12 +355,12 @@ LABEL_54:
         v44 = v94.Bitmap[m];
         if ( v44 )
         {
-          *((_QWORD *)&v89 + 1) = m;
-          *(_QWORD *)&v89 = v44;
+          v89.NoWakeTolerance = m;
+          *(_QWORD *)&v89.Version = v44;
           break;
         }
       }
-      FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((unsigned __int64 *)&v89);
+      FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((unsigned __int64 *)&v89.Version);
       v46 = KeGetPrcb(FirstSetRightGroupAffinity);
       *((_QWORD *)v7 + 2) = v46 + 35392;
       v7[300] = *(_BYTE *)(v46 + 35488);
@@ -583,7 +582,10 @@ LABEL_73:
     v62 = *(_QWORD *)v62;
     v41 = v63 != 0 ? v41 : 0;
   }
-  RtlOrAffinityEx(&v94, (struct _KAFFINITY_EX *)PpmPerfStatesRegistered, (__int64)PpmPerfStatesRegistered);
+  RtlOrAffinityEx(
+    &v94,
+    (struct _KAFFINITY_EX *)PpmPerfStatesRegistered,
+    (struct _KAFFINITY_EX *)PpmPerfStatesRegistered);
   Count = PpmCheckRegistered.Count;
   if ( LOWORD(PpmPerfStatesRegistered[0]) >= PpmCheckRegistered.Count )
   {
@@ -719,8 +721,8 @@ LABEL_175:
     }
     ExFreePoolWithTag(v7, 'pMPP');
   }
-  *(_QWORD *)&v89 = 0LL;
-  *((_QWORD *)&v89 + 1) = -1LL;
-  KeSetTimer2((__int64)&PpmPerfTelemetryTimer, -36000000000LL, 36000000000LL, (__int64)&v89, v81);
+  *(_QWORD *)&v89.Version = 0LL;
+  v89.NoWakeTolerance = -1LL;
+  KeSetTimer2((__int64)&PpmPerfTelemetryTimer, -36000000000LL, 36000000000LL, &v89, v81);
   return (unsigned int)v12;
 }

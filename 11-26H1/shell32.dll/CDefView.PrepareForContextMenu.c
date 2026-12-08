@@ -20,7 +20,7 @@ char __fastcall CDefView::PrepareForContextMenu(__int64 a1, int a2, POINT *a3)
   int v10; // edi
   __int64 v11; // rcx
   LPVOID pv; // [rsp+30h] [rbp-29h] BYREF
-  __int128 v14; // [rsp+38h] [rbp-21h] BYREF
+  tagRECT v14; // [rsp+38h] [rbp-21h] BYREF
   _BYTE v15[56]; // [rsp+48h] [rbp-11h] BYREF
   __int64 v16; // [rsp+80h] [rbp+27h]
   tagRECT Rect; // [rsp+88h] [rbp+2Fh] BYREF

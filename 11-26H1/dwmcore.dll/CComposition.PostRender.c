@@ -203,7 +203,7 @@ LABEL_111:
   else if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_DXGI_STATUS_OCCLUDED,
       v5,
       1u,
@@ -261,7 +261,7 @@ LABEL_111:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
         {
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_DETECT_DESKTOP_ENDOFUPDATES,
             v79,
             1u,
@@ -356,7 +356,7 @@ LABEL_111:
     {
       std::vector<wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>>::emplace_back<CD3DDevice * &>(
         (__int64)&v83,
-        (__int64 *)&v85);
+        &v85);
     }
   }
   LeaveCriticalSection(&CriticalSection);
@@ -382,7 +382,7 @@ LABEL_111:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_PRESENT_Stop,
       v36,
       1u,
@@ -401,7 +401,7 @@ LABEL_111:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_PROCESS_FRAME_Stop,
       v38,
       1u,
@@ -420,7 +420,7 @@ LABEL_111:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_VBLANK_LOOP_Stop,
       v41,
       1u,

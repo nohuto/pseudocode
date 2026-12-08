@@ -40,7 +40,7 @@ __int64 __fastcall MiCaptureRetpolineImportInfo(__int64 a1, __int64 a2)
   }
   if ( (_DWORD)result == -1073741789 )
   {
-    Pool = (_DWORD *)MiAllocatePool(0x100uLL, v10);
+    Pool = MiAllocatePool(0x100uLL, v10, 1767009613);
     if ( !Pool )
     {
       return 3221225495LL;
@@ -55,9 +55,9 @@ __int64 __fastcall MiCaptureRetpolineImportInfo(__int64 a1, __int64 a2)
     if ( (int)result >= 0 )
     {
 LABEL_2:
-      MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v6);
+      MI_LOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v6);
       *(_QWORD *)(*(_QWORD *)(v6 + 88) + 16LL) = Pool;
-      MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v6);
+      MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v6);
       return 0LL;
     }
   }

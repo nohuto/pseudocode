@@ -42,7 +42,7 @@ void __fastcall FlpSendPacketsHelper(__int64 a1, unsigned __int8 a2, __int16 a3,
   ULONG CurrentProcessorNumber; // eax
   __int64 v30; // r8
   _NET_BUFFER_LIST *v31; // rdi
-  PNET_BUFFER_LIST Alignment; // rsi
+  _NET_BUFFER_LIST *Alignment; // rsi
   int v33; // r8d
   unsigned int v34; // eax
   int v35; // edx
@@ -103,7 +103,7 @@ LABEL_31:
       do
       {
         NetioEtwTraceNblOobInfo(Alignment, 0LL, v30);
-        Alignment = (PNET_BUFFER_LIST)Alignment->Link.Alignment;
+        Alignment = (_NET_BUFFER_LIST *)Alignment->Link.Alignment;
       }
       while ( Alignment );
     }

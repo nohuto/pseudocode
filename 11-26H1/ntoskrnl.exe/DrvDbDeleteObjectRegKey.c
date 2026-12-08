@@ -20,7 +20,7 @@ __int64 __fastcall DrvDbDeleteObjectRegKey(__int64 *a1, int a2, wchar_t *a3, uns
   int v10; // ebx
   int v11; // eax
   char v12; // r12
-  const UNICODE_STRING *v13; // r14
+  __int64 *v13; // r14
   int v14; // eax
   __int64 v15; // r8
   HANDLE v17; // [rsp+20h] [rbp-10h] BYREF
@@ -52,12 +52,12 @@ __int64 __fastcall DrvDbDeleteObjectRegKey(__int64 *a1, int a2, wchar_t *a3, uns
     else
     {
       v12 = 0;
-      v13 = (const UNICODE_STRING *)a1[2];
-      if ( v13 != (const UNICODE_STRING *)(a1 + 2) )
+      v13 = (__int64 *)a1[2];
+      if ( v13 != a1 + 2 )
       {
         do
         {
-          v9 = v13;
+          v9 = (const UNICODE_STRING *)v13;
           v14 = DrvDbAcquireDatabaseNodeBaseKey(a1, (__int64)v13, a2, &v17);
           v10 = v14;
           if ( v14 == -1073740697 )
@@ -85,9 +85,9 @@ __int64 __fastcall DrvDbDeleteObjectRegKey(__int64 *a1, int a2, wchar_t *a3, uns
               v12 = 1;
             }
           }
-          v13 = *(const UNICODE_STRING **)&v13->Length;
+          v13 = (__int64 *)*v13;
         }
-        while ( v13 != (const UNICODE_STRING *)(a1 + 2) );
+        while ( v13 != a1 + 2 );
         if ( v10 == -1073741772 )
         {
           goto LABEL_17;

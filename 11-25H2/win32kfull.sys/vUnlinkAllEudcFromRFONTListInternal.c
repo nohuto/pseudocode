@@ -14,12 +14,12 @@ void __fastcall vUnlinkAllEudcFromRFONTListInternal(HDEV a1)
   struct _LIST_ENTRY *v1; // rax
   _LIST_ENTRY *Flink; // rbx
   unsigned int i; // edi
-  __int64 *v4; // rcx
+  _LIST_ENTRY *v4; // rcx
   _LIST_ENTRY *v5; // rcx
   struct _LIST_ENTRY *v6; // rax
   _LIST_ENTRY *v7; // rbx
   unsigned int j; // edi
-  __int64 *v9; // rcx
+  _LIST_ENTRY *v9; // rcx
   _LIST_ENTRY *v10; // rcx
   HDEV v11; // [rsp+30h] [rbp+8h] BYREF
   __int64 v12; // [rsp+38h] [rbp+10h] BYREF
@@ -34,22 +34,22 @@ void __fastcall vUnlinkAllEudcFromRFONTListInternal(HDEV a1)
     {
       if ( Flink[3].Blink )
       {
-        vMakeInactiveHelper((__int64 *)&Flink[3].Blink);
+        vMakeInactiveHelper((_LIST_ENTRY *)((char *)Flink + 56));
       }
       if ( Flink[4].Flink )
       {
-        vMakeInactiveHelper((__int64 *)&Flink[4]);
+        vMakeInactiveHelper(Flink + 4);
       }
       if ( Flink[4].Blink )
       {
-        vMakeInactiveHelper((__int64 *)&Flink[4].Blink);
+        vMakeInactiveHelper((_LIST_ENTRY *)((char *)Flink + 72));
       }
       if ( Flink[5].Flink )
       {
         for ( i = 0; i < LODWORD(Flink[11].Flink); ++i )
         {
-          v4 = (__int64 *)Flink[5].Flink + i;
-          if ( *v4 )
+          v4 = (_LIST_ENTRY *)((char *)Flink[5].Flink + 8 * i);
+          if ( v4->Flink )
           {
             vMakeInactiveHelper(v4);
           }
@@ -78,22 +78,22 @@ void __fastcall vUnlinkAllEudcFromRFONTListInternal(HDEV a1)
     {
       if ( v7[3].Blink )
       {
-        vMakeInactiveHelper((__int64 *)&v7[3].Blink);
+        vMakeInactiveHelper((_LIST_ENTRY *)((char *)v7 + 56));
       }
       if ( v7[4].Flink )
       {
-        vMakeInactiveHelper((__int64 *)&v7[4]);
+        vMakeInactiveHelper(v7 + 4);
       }
       if ( v7[4].Blink )
       {
-        vMakeInactiveHelper((__int64 *)&v7[4].Blink);
+        vMakeInactiveHelper((_LIST_ENTRY *)((char *)v7 + 72));
       }
       if ( v7[5].Flink )
       {
         for ( j = 0; j < LODWORD(v7[11].Flink); ++j )
         {
-          v9 = (__int64 *)v7[5].Flink + j;
-          if ( *v9 )
+          v9 = (_LIST_ENTRY *)((char *)v7[5].Flink + 8 * j);
+          if ( v9->Flink )
           {
             vMakeInactiveHelper(v9);
           }

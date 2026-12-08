@@ -25,44 +25,45 @@
 __int64 __fastcall DxgkFreeGpuVirtualAddress(__int64 a1, __int64 a2, __int64 a3)
 {
   ULONG64 v3; // rbx
-  bool v4; // di
-  __int64 v5; // rdx
-  __int64 v6; // rcx
+  __int64 v4; // rcx
+  bool v5; // di
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   struct _KTHREAD **Current; // r12
-  unsigned int v8; // ebx
-  unsigned int *v9; // rdi
-  struct DXGADAPTER *v10; // rbx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  bool v13; // sf
-  struct DXGADAPTER **v14; // rax
+  unsigned int v9; // ebx
+  unsigned int *v10; // rdi
+  struct DXGADAPTER *v11; // rbx
+  __int64 v12; // rcx
+  __int64 v13; // r8
+  bool v14; // sf
+  struct DXGADAPTER **v15; // rax
   int PairingAdapters; // esi
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  unsigned int v19; // eax
-  DXG_GUEST_VIRTUALGPU_VMBUS *v20; // r14
-  unsigned __int64 v21; // rbx
-  __int64 v22; // rdi
-  int v23; // esi
+  __int64 v17; // rcx
+  __int64 v18; // r8
+  unsigned int v20; // eax
+  DXG_GUEST_VIRTUALGPU_VMBUS *v21; // r14
+  unsigned __int64 v22; // rbx
+  __int64 v23; // rdi
+  int v24; // esi
   int HostProcess; // eax
-  int v25; // [rsp+50h] [rbp-118h] BYREF
-  __int64 v26; // [rsp+58h] [rbp-110h]
-  char v27; // [rsp+60h] [rbp-108h]
-  struct DXGADAPTER *v28; // [rsp+68h] [rbp-100h] BYREF
-  unsigned __int64 v29; // [rsp+70h] [rbp-F8h] BYREF
-  struct DXGADAPTER *v30; // [rsp+78h] [rbp-F0h] BYREF
-  DXGADAPTER *v31; // [rsp+80h] [rbp-E8h] BYREF
-  __int128 v32; // [rsp+90h] [rbp-D8h] BYREF
-  __int64 v33; // [rsp+A0h] [rbp-C8h]
-  _BYTE v34[144]; // [rsp+B0h] [rbp-B8h] BYREF
+  int v26; // [rsp+50h] [rbp-118h] BYREF
+  __int64 v27; // [rsp+58h] [rbp-110h]
+  char v28; // [rsp+60h] [rbp-108h]
+  struct DXGADAPTER *v29; // [rsp+68h] [rbp-100h] BYREF
+  unsigned __int64 v30; // [rsp+70h] [rbp-F8h] BYREF
+  struct DXGADAPTER *v31; // [rsp+78h] [rbp-F0h] BYREF
+  DXGADAPTER *v32; // [rsp+80h] [rbp-E8h] BYREF
+  __int128 v33; // [rsp+90h] [rbp-D8h] BYREF
+  __int64 v34; // [rsp+A0h] [rbp-C8h]
+  _BYTE v35[144]; // [rsp+B0h] [rbp-B8h] BYREF
 
   v3 = a1;
-  v25 = -1;
-  v26 = 0LL;
+  v26 = -1;
+  v27 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
   {
-    v27 = 1;
-    v25 = 2099;
+    v28 = 1;
+    v26 = 2099;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, a3, 2099);
@@ -70,14 +71,14 @@ __int64 __fastcall DxgkFreeGpuVirtualAddress(__int64 a1, __int64 a2, __int64 a3)
   }
   else
   {
-    v27 = 0;
+    v28 = 0;
   }
-  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v25, 2099);
-  v4 = (unsigned __int8)PsGetCurrentThreadPreviousMode() == 1;
-  Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent(v6, v5);
+  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v26, 2099);
+  v5 = (unsigned __int8)PsGetCurrentThreadPreviousMode(v4) == 1;
+  Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent(v7, v6);
   if ( !Current )
   {
-    v8 = -1073741811;
+    v9 = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
     DxgkLogInternalTriageEvent(
       0LL,
@@ -90,108 +91,108 @@ __int64 __fastcall DxgkFreeGpuVirtualAddress(__int64 a1, __int64 a2, __int64 a3)
       0LL,
       0LL);
 LABEL_33:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v25);
-    if ( !v27 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v26);
+    if ( !v28 )
     {
-      return v8;
+      return v9;
     }
-    v13 = (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0;
+    v14 = (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0;
 LABEL_35:
-    if ( v13 )
+    if ( v14 )
     {
-      McTemplateK0q_EtwWriteTransfer(v11, &EventProfilerExit, v12, v25);
+      McTemplateK0q_EtwWriteTransfer(v12, &EventProfilerExit, v13, v26);
     }
-    return v8;
+    return v9;
   }
-  v32 = 0LL;
   v33 = 0LL;
-  if ( v4 )
+  v34 = 0LL;
+  if ( v5 )
   {
-    v9 = (unsigned int *)&v32;
+    v10 = (unsigned int *)&v33;
     if ( v3 >= MmUserProbeAddress )
     {
       v3 = MmUserProbeAddress;
     }
-    v32 = *(_OWORD *)v3;
-    v33 = *(_QWORD *)(v3 + 16);
+    v33 = *(_OWORD *)v3;
+    v34 = *(_QWORD *)(v3 + 16);
   }
   else
   {
-    v9 = (unsigned int *)v3;
+    v10 = (unsigned int *)v3;
   }
-  v30 = 0LL;
-  DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)&v31, *v9, Current, &v30, 1);
-  v10 = v30;
-  if ( !v30 )
+  v31 = 0LL;
+  DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)&v32, *v10, Current, &v31, 1);
+  v11 = v31;
+  if ( !v31 )
   {
-    v8 = -1073741811;
-    WdLogSingleEntry3(3LL, -1073741811LL, (__int64)Current, *v9);
-    if ( v31 )
+    v9 = -1073741811;
+    WdLogSingleEntry3(3LL, -1073741811LL, (__int64)Current, *v10);
+    if ( v32 )
     {
-      DXGADAPTER::ReleaseReference(v31);
+      DXGADAPTER::ReleaseReference(v32);
     }
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v25);
-    if ( !v27 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v26);
+    if ( !v28 )
     {
-      return v8;
+      return v9;
     }
-    LOBYTE(v11) = BYTE1(Microsoft_Windows_DxgKrnlEnableBits);
-    v13 = (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0;
+    LOBYTE(v12) = BYTE1(Microsoft_Windows_DxgKrnlEnableBits);
+    v14 = (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0;
     goto LABEL_35;
   }
-  v28 = 0LL;
-  if ( *((_QWORD *)v30 + 366) )
+  v29 = 0LL;
+  if ( *((_QWORD *)v31 + 366) )
   {
-    DXGADAPTER_REFERENCE::Assign(&v28, v30);
+    DXGADAPTER_REFERENCE::Assign(&v29, v31);
     goto LABEL_26;
   }
-  v14 = (struct DXGADAPTER **)DXGADAPTER_REFERENCE::operator&(&v28);
-  PairingAdapters = DxgkpGetPairingAdapters(v10, 0, v14, &v29, 0LL, 0LL, 0);
+  v15 = (struct DXGADAPTER **)DXGADAPTER_REFERENCE::operator&(&v29);
+  PairingAdapters = DxgkpGetPairingAdapters(v11, 0, v15, &v30, 0LL, 0LL, 0);
   if ( PairingAdapters >= 0 )
   {
 LABEL_26:
-    COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v34, v28, 0LL);
-    v8 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v34, 0LL);
-    if ( (v8 & 0x80000000) == 0 )
+    COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v35, v29, 0LL);
+    v9 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v35, 0LL);
+    if ( (v9 & 0x80000000) == 0 )
     {
-      if ( *((_BYTE *)v28 + 209) )
+      if ( *((_BYTE *)v29 + 209) )
       {
-        v20 = (struct DXGADAPTER *)((char *)v28 + 4472);
-        v21 = *((_QWORD *)v9 + 2);
-        v22 = *((_QWORD *)v9 + 1);
-        v23 = *((_DWORD *)v28 + 1140);
+        v21 = (struct DXGADAPTER *)((char *)v29 + 4472);
+        v22 = *((_QWORD *)v10 + 2);
+        v23 = *((_QWORD *)v10 + 1);
+        v24 = *((_DWORD *)v29 + 1140);
         HostProcess = DXGPROCESS::GetHostProcess((DXGPROCESS *)Current);
-        v19 = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendFreeGpuVirtualAddress(v20, HostProcess, v23, v22, v21);
+        v20 = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendFreeGpuVirtualAddress(v21, HostProcess, v24, v23, v22);
       }
       else
       {
-        v19 = (*(__int64 (__fastcall **)(_QWORD, struct _KTHREAD **, unsigned int *))(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v28 + 366) + 760LL)
+        v20 = (*(__int64 (__fastcall **)(_QWORD, struct _KTHREAD **, unsigned int *))(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v29 + 366) + 760LL)
                                                                                                 + 8LL)
                                                                                     + 800LL))(
-                *(_QWORD *)(*((_QWORD *)v28 + 366) + 768LL),
+                *(_QWORD *)(*((_QWORD *)v29 + 366) + 768LL),
                 Current,
-                v9);
+                v10);
       }
-      v8 = v19;
+      v9 = v20;
     }
-    COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v34);
-    DXGADAPTER_REFERENCE::Assign(&v28, 0LL);
-    if ( v31 )
+    COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v35);
+    DXGADAPTER_REFERENCE::Assign(&v29, 0LL);
+    if ( v32 )
     {
-      DXGADAPTER::ReleaseReference(v31);
+      DXGADAPTER::ReleaseReference(v32);
     }
     goto LABEL_33;
   }
-  WdLogSingleEntry1(3LL, (__int64)v10);
-  DXGADAPTER_REFERENCE::Assign(&v28, 0LL);
-  if ( v31 )
+  WdLogSingleEntry1(3LL, (__int64)v11);
+  DXGADAPTER_REFERENCE::Assign(&v29, 0LL);
+  if ( v32 )
   {
-    DXGADAPTER::ReleaseReference(v31);
+    DXGADAPTER::ReleaseReference(v32);
   }
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v25);
-  if ( v27 && (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v26);
+  if ( v28 && (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v16, &EventProfilerExit, v17, v25);
+    McTemplateK0q_EtwWriteTransfer(v17, &EventProfilerExit, v18, v26);
   }
   return (unsigned int)PairingAdapters;
 }

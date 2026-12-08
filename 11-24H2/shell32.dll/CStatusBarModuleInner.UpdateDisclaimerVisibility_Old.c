@@ -18,13 +18,13 @@ void __fastcall CStatusBarModuleInner::UpdateDisclaimerVisibility_Old(CStatusBar
   int v2; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+8h]
   bool v4; // [rsp+38h] [rbp+18h] BYREF
-  int v5; // [rsp+40h] [rbp+20h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+40h] [rbp+20h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_55007339>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55007339>::GetImpl'::`2'::impl);
   if ( !DeviceMayRequireDisclaimer() )
   {
     CStatusBarModuleInner::ToggleSearchDisclaimerAndLinkVisibility(this, 0);
-    v5 = 0;
+    LODWORD(v5.Ptr) = 0;
 LABEL_3:
     v4 = 0;
     StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
@@ -36,7 +36,7 @@ LABEL_3:
   if ( (int)CStatusBarModuleInner::IsSearchFolder((IUnknown **)this, &v4) >= 0 && !v4 )
   {
     CStatusBarModuleInner::ToggleSearchDisclaimerAndLinkVisibility(this, 0);
-    v5 = 1;
+    LODWORD(v5.Ptr) = 1;
     goto LABEL_3;
   }
   v4 = 0;

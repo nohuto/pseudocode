@@ -8,33 +8,32 @@
  *     ExpExpandResourceOwnerTable
  */
 
-_QWORD *__fastcall ExpFindEmptyEntry(__int64 a1, _KLOCK_QUEUE_HANDLE *a2)
+_QWORD *__fastcall ExpFindEmptyEntry(PERESOURCE a1, _KLOCK_QUEUE_HANDLE *a2)
 {
-  __int64 v2; // r8
-  _QWORD *v3; // r9
-  _QWORD *v4; // r8
+  POWNER_ENTRY OwnerTable; // r8
+  struct _OWNER_ENTRY *v3; // r9
+  struct _OWNER_ENTRY *v4; // r8
   _QWORD *result; // rax
 
-  v2 = *(_QWORD *)(a1 + 16);
-  if ( v2 )
+  OwnerTable = a1->OwnerTable;
+  if ( OwnerTable )
   {
-    v3 = (_QWORD *)(v2 + 16LL * *(unsigned int *)(v2 + 8));
-    v4 = (_QWORD *)(v2 + 16);
-    while ( *v4 )
+    v3 = &OwnerTable[OwnerTable->TableSize];
+    v4 = OwnerTable + 1;
+    while ( v4->OwnerThread )
     {
-      v4 += 2;
-      if ( v4 == v3 )
+      if ( ++v4 == v3 )
       {
         goto LABEL_6;
       }
     }
-    result = v4;
-    KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)((_DWORD)v4 - *(_DWORD *)(a1 + 16)) >> 4;
+    result = &v4->OwnerThread;
+    KeGetCurrentThread()->ResourceIndex = (__int64)(unsigned int)((_DWORD)v4 - LODWORD(a1->OwnerTable)) >> 4;
   }
   else
   {
 LABEL_6:
-    ExpExpandResourceOwnerTable(a1, a2);
+    ExpExpandResourceOwnerTable((__int64)a1, a2);
     return 0LL;
   }
   return result;

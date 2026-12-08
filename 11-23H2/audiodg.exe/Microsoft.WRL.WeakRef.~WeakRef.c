@@ -27,5 +27,5 @@
 // attributes: thunk
 void __fastcall Microsoft::WRL::WeakRef::~WeakRef(__int64 *this)
 {
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(this);
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((struct IUnknown *)this);
 }

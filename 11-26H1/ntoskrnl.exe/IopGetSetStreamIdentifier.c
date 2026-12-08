@@ -9,12 +9,12 @@
  *     KeReleaseSpinLock
  */
 
-__int64 __fastcall IopGetSetStreamIdentifier(__int64 a1, unsigned int a2, __int64 a3, _QWORD *a4, char a5)
+__int64 __fastcall IopGetSetStreamIdentifier(PFILE_OBJECT a1, unsigned int a2, __int64 a3, _QWORD *a4, char a5)
 {
   __int64 v6; // r15
   __int64 result; // rax
   _QWORD *v10; // rbx
-  KSPIN_LOCK *v11; // rbp
+  KSPIN_LOCK *p_IrpListLock; // rbp
   KIRQL v12; // dl
   _QWORD *v13; // rax
   KIRQL v14; // al
@@ -40,8 +40,8 @@ LABEL_8:
     *a4 = 0LL;
     return result;
   }
-  v11 = (KSPIN_LOCK *)(a1 + 184);
-  v12 = KeAcquireSpinLockRaiseToDpc(v11);
+  p_IrpListLock = &a1->IrpListLock;
+  v12 = KeAcquireSpinLockRaiseToDpc(p_IrpListLock);
   v13 = (_QWORD *)*v10;
   if ( !*v10 )
   {
@@ -63,12 +63,12 @@ LABEL_8:
         v17 = 0;
         *a4 = v13[2];
       }
-      KeReleaseSpinLock(v11, v12);
+      KeReleaseSpinLock(p_IrpListLock, v12);
       return v17;
     }
     v13 = (_QWORD *)*v13;
   }
-  KeReleaseSpinLock(v11, v12);
+  KeReleaseSpinLock(p_IrpListLock, v12);
   if ( !a5 )
   {
     goto LABEL_7;
@@ -79,7 +79,7 @@ LABEL_8:
     result = 3221225626LL;
     goto LABEL_8;
   }
-  v14 = KeAcquireSpinLockRaiseToDpc(v11);
+  v14 = KeAcquireSpinLockRaiseToDpc(p_IrpListLock);
   v15 = (_QWORD *)v10[1];
   if ( (_QWORD *)*v15 != v10 )
   {
@@ -92,6 +92,6 @@ LABEL_8:
   Pool2[2] = Pool2 + 4;
   Pool2[3] = a3;
   *a4 = Pool2 + 4;
-  KeReleaseSpinLock(v11, v14);
+  KeReleaseSpinLock(p_IrpListLock, v14);
   return 0LL;
 }

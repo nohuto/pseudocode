@@ -46,7 +46,7 @@ void __fastcall PopFxDestroyDirectedDripsCandidateDeviceList(_QWORD **a1)
                 v4,
                 PopFxBlockingDeviceListLock)) )
   {
-    ExfReleasePushLock(&PopFxBlockingDeviceListLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&PopFxBlockingDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopFxBlockingDeviceListLock);
   KeLeaveCriticalRegion();

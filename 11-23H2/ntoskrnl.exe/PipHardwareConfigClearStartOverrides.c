@@ -56,7 +56,7 @@ LABEL_3:
     v4 = PnpCtxRegEnumKeyWithCallback(
            *(__int64 *)&PiPnpRtlCtx,
            v5,
-           (__int64)&PipHardwareConfigClearStartOverrideCallback,
+           (__int64)PipHardwareConfigClearStartOverrideCallback,
            (__int64)pszDest);
   }
 LABEL_10:

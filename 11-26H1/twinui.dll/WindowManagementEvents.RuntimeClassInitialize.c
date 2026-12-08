@@ -17,8 +17,7 @@ __int64 __fastcall WindowManagementEvents::RuntimeClassInitialize(WindowManageme
   unsigned int v3; // ebx
   _QWORD *v5; // rax
   __int64 *v6; // rax
-  _QWORD v7[2]; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v8[3]; // [rsp+30h] [rbp-18h] BYREF
+  HSTRING_HEADER v7; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   v2 = CImmersiveShellComponent::RegisterServiceInformation(
@@ -27,13 +26,13 @@ __int64 __fastcall WindowManagementEvents::RuntimeClassInitialize(WindowManageme
   v3 = v2;
   if ( v2 >= 0 )
   {
-    v5 = std::make_shared<WindowManagementEventsTelemetryAggregator,>(v8);
+    v5 = std::make_shared<WindowManagementEventsTelemetryAggregator,>(&v7.Reserved.Reserved2[16]);
     v6 = std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>(
-           v7,
+           &v7,
            v5);
     std::shared_ptr<ViewInfoAuto>::swap(v6, (__int64 *)this + 62);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v7);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v8);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v7);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)&v7.Reserved.Reserved2[16]);
     return 0LL;
   }
   else

@@ -13,7 +13,7 @@
 
 void __fastcall CVisualTreePath::AppendAncestorListAboveInnermostVisualTree(__int64 *a1, __int64 a2)
 {
-  __int128 *v2; // rdi
+  __int64 v2; // rdi
   __int128 *v3; // rbx
   __int64 *v5; // r12
   _OWORD *v6; // rax
@@ -59,7 +59,7 @@ void __fastcall CVisualTreePath::AppendAncestorListAboveInnermostVisualTree(__in
   _BYTE v47[32]; // [rsp+88h] [rbp-1h] BYREF
   __int64 v48; // [rsp+A8h] [rbp+1Fh] BYREF
 
-  v2 = (__int128 *)a1[1];
+  v2 = a1[1];
   v3 = (__int128 *)*a1;
   v44 = v47;
   v5 = a1;
@@ -68,8 +68,8 @@ void __fastcall CVisualTreePath::AppendAncestorListAboveInnermostVisualTree(__in
   v6 = (_OWORD *)detail::vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>::reserve_region(
                    (__int64 *)&v44,
                    0LL,
-                   v2 - v3);
-  while ( v3 != v2 )
+                   (v2 - (__int64)v3) >> 4);
+  while ( v3 != (__int128 *)v2 )
   {
     v7 = *v3++;
     *v6++ = v7;

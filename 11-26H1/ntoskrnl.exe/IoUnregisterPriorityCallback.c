@@ -36,7 +36,7 @@ void __fastcall IoUnregisterPriorityCallback(__int64 a1)
           {
             _InterlockedAdd(&IopUpdatePriorityCallbackRoutineCount, 0xFFFFFFFF);
             ExDereferenceCallBackBlock(&IopUpdatePriorityCallbackRoutine[i], v5);
-            KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+            KiLeaveCriticalRegionUnsafe(CurrentThread);
             ExWaitForCallBacks(v5);
             PspUserApcKernelRoutine(v5);
             *(_DWORD *)(a1 + 16) &= ~0x200u;
@@ -49,6 +49,6 @@ void __fastcall IoUnregisterPriorityCallback(__int64 a1)
         }
       }
     }
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
 }

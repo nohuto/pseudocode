@@ -11,7 +11,7 @@
 bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
         CWallpaperRenderer *this,
         HBITMAP a2,
-        struct tagRECT *a3,
+        const struct tagRECT *a3,
         HBITMAP *a4)
 {
   bool v4; // r13
@@ -74,7 +74,7 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
     {
       if ( GetObjectW(h, 32, pv) == 32 )
       {
-        CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, a3, (__int64)pv, v9, 0, (int *)&h, &y);
+        CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, (RECT *)a3, (__int64)pv, v9, 0, (int *)&h, &y);
         v12 = CreateCompatibleDC(0LL);
         if ( v12 )
         {

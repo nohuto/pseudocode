@@ -45,7 +45,12 @@ LABEL_23:
   {
     v12 = v13;
     Irp->IoStatus.Information = v14;
-    v8 = FsRtlCheckOplock((POPLOCK)(v12 + 88), Irp, Context, NtfsOplockComplete, NtfsPrePostIrp);
+    v8 = FsRtlCheckOplock(
+           (POPLOCK)(v12 + 88),
+           Irp,
+           Context,
+           (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+           (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
     if ( !v8 )
     {
       NtfsRaiseStatusInternal((__int64)Context, 0xC00000D8, 0LL, 0LL, 1004176LL);

@@ -185,7 +185,7 @@ __int64 __fastcall DxgkDrtTestEscape(struct DXGADAPTER *a1, struct _D3DKMT_DRT_E
   __int64 v84; // rcx
   struct DXGPROCESS *v85; // rax
   struct CCD_BTL *v86; // rax
-  void *v87; // rdi
+  struct _DEVICE_OBJECT *v87; // rdi
   int v88; // edx
   _DEVICE_OBJECT *AttachedDeviceReference; // rdi
   _IRP *v90; // rax
@@ -216,7 +216,7 @@ __int64 __fastcall DxgkDrtTestEscape(struct DXGADAPTER *a1, struct _D3DKMT_DRT_E
   struct _D3DDDI_ALLOCATIONLIST *v115; // r13
   unsigned __int8 *v116; // rax
   struct DXGCONTEXT *v117; // r10
-  unsigned __int8 IsDxgmms2; // r14
+  bool IsDxgmms2; // r14
   struct DXGALLOCATION **v119; // rdi
   struct DXGALLOCATION **v120; // rax
   _QWORD *HeadIterator; // rax
@@ -1407,7 +1407,7 @@ LABEL_348:
         if ( v88 == -1 )
         {
 LABEL_205:
-          v87 = (void *)*((_QWORD *)a1 + 27);
+          v87 = (struct _DEVICE_OBJECT *)*((_QWORD *)a1 + 27);
           ObfReferenceObject(v87);
 LABEL_206:
           DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v146);
@@ -1417,7 +1417,7 @@ LABEL_206:
             CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)&Event, 0LL, 0x2Du, 0);
             v143[0] = *((_BYTE *)a2 + 16) != 0 ? 1 : 4;
             StandardAllocation = DxgkPowerOnOffMonitor(
-                                   (__int64)v87,
+                                   v87,
                                    1u,
                                    (unsigned int *)a2 + 3,
                                    (int *)v143,

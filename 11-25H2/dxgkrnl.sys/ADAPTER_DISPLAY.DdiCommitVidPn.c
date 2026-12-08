@@ -30,37 +30,41 @@ __int64 __fastcall ADAPTER_DISPLAY::DdiCommitVidPn(
   __int64 v11; // rdi
   KIRQL v12; // al
   ULONG TimeIncrement; // eax
-  ULONG64 v14; // rdx
-  __int64 v15; // rax
+  __int64 v14; // r8
+  __int64 v15; // r9
+  ULONG64 v16; // rdx
+  __int64 v17; // rax
   unsigned int CurrentProcessSessionId; // eax
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  int v20; // [rsp+50h] [rbp-89h] BYREF
-  __int64 v21; // [rsp+58h] [rbp-81h]
-  char v22; // [rsp+60h] [rbp-79h]
-  _DWORD v23[2]; // [rsp+70h] [rbp-69h] BYREF
-  __int64 v24; // [rsp+78h] [rbp-61h]
-  __int128 v25; // [rsp+80h] [rbp-59h]
-  __int64 v26; // [rsp+90h] [rbp-49h]
-  int v27; // [rsp+98h] [rbp-41h]
-  int v28; // [rsp+9Ch] [rbp-3Dh]
-  int v29; // [rsp+A0h] [rbp-39h]
+  __int64 v19; // rcx
+  __int64 v20; // r8
+  __int64 v22; // [rsp+20h] [rbp-B9h]
+  __int64 v23; // [rsp+28h] [rbp-B1h]
+  int v24; // [rsp+50h] [rbp-89h] BYREF
+  __int64 v25; // [rsp+58h] [rbp-81h]
+  char v26; // [rsp+60h] [rbp-79h]
+  _DWORD v27[2]; // [rsp+70h] [rbp-69h] BYREF
+  __int64 v28; // [rsp+78h] [rbp-61h]
+  __int128 v29; // [rsp+80h] [rbp-59h]
+  __int64 v30; // [rsp+90h] [rbp-49h]
+  int v31; // [rsp+98h] [rbp-41h]
+  int v32; // [rsp+9Ch] [rbp-3Dh]
+  int v33; // [rsp+A0h] [rbp-39h]
   DXGKARG_COMMITVIDPN_FLAGS Flags; // [rsp+A4h] [rbp-35h]
   D3DDDI_VIDEO_PRESENT_SOURCE_ID AffectedVidPnSourceId; // [rsp+A8h] [rbp-31h]
-  int v32; // [rsp+ACh] [rbp-2Dh]
-  __int64 v33; // [rsp+B0h] [rbp-29h]
-  _BYTE v34[8]; // [rsp+C0h] [rbp-19h] BYREF
+  int v36; // [rsp+ACh] [rbp-2Dh]
+  __int64 v37; // [rsp+B0h] [rbp-29h]
+  _BYTE v38[8]; // [rsp+C0h] [rbp-19h] BYREF
   _KAPC_STATE ApcState; // [rsp+C8h] [rbp-11h] BYREF
 
-  v20 = -1;
-  v24 = 0LL;
+  v24 = -1;
+  v28 = 0LL;
+  v29 = 0LL;
+  v32 = 0;
   v25 = 0LL;
-  v28 = 0;
-  v21 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
   {
-    v22 = 1;
-    v20 = 5009;
+    v26 = 1;
+    v24 = 5009;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer((__int64)this, &EventProfilerEnter, a3, 5009);
@@ -68,9 +72,9 @@ __int64 __fastcall ADAPTER_DISPLAY::DdiCommitVidPn(
   }
   else
   {
-    v22 = 0;
+    v26 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v20, 5009);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v24, 5009);
   DXGADAPTER::AcquireDdiSync(*((_QWORD *)this + 2), 1);
   v5 = SharedUserData.TickCountQuad * KeQueryTimeIncrement();
   _InterlockedIncrement((volatile signed __int32 *)(*((_QWORD *)this + 2) + 4852LL));
@@ -86,12 +90,12 @@ __int64 __fastcall ADAPTER_DISPLAY::DdiCommitVidPn(
     v10 = 0;
   }
   DXGVALIDATIONPROCESSATTACH::DXGVALIDATIONPROCESSATTACH(
-    (DXGVALIDATIONPROCESSATTACH *)v34,
+    (DXGVALIDATIONPROCESSATTACH *)v38,
     *((struct DXGADAPTER **)this + 2));
   v11 = (*(int (__fastcall **)(_QWORD, const struct _DXGKARG_COMMITVIDPN *))(*((_QWORD *)this + 2) + 656LL))(
           *(_QWORD *)(*((_QWORD *)this + 2) + 288LL),
           a2);
-  if ( v34[0] )
+  if ( v38[0] )
   {
     KeUnstackDetachProcess(&ApcState);
   }
@@ -110,26 +114,26 @@ __int64 __fastcall ADAPTER_DISPLAY::DdiCommitVidPn(
   TimeIncrement = KeQueryTimeIncrement();
   if ( (int)v11 < 0 )
   {
-    LODWORD(v14) = v11;
+    v16 = (unsigned int)v11;
   }
   else
   {
-    v14 = (SharedUserData.TickCountQuad * TimeIncrement - v5) / 0x2710;
+    v16 = (SharedUserData.TickCountQuad * TimeIncrement - v5) / 0x2710;
   }
-  v15 = *(_QWORD *)(*((_QWORD *)this + 2) + 412LL);
-  v24 = 0LL;
+  v17 = *(_QWORD *)(*((_QWORD *)this + 2) + 412LL);
+  v28 = 0LL;
   Flags = a2->Flags;
   AffectedVidPnSourceId = a2->AffectedVidPnSourceId;
-  v23[0] = 30;
-  v23[1] = 72;
-  v27 = 0;
-  v26 = 0LL;
-  v25 = 0LL;
-  v29 = 86;
-  v32 = v14;
-  v33 = v15;
-  CurrentProcessSessionId = PsGetCurrentProcessSessionId();
-  DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v23, CurrentProcessSessionId);
+  v27[0] = 30;
+  v27[1] = 72;
+  v31 = 0;
+  v30 = 0LL;
+  v29 = 0LL;
+  v33 = 86;
+  v36 = v16;
+  v37 = v17;
+  CurrentProcessSessionId = PsGetCurrentProcessSessionId(AffectedVidPnSourceId, v16, v14, v15, v22, v23);
+  DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v27, CurrentProcessSessionId);
   WdLogSingleEntry5(
     4LL,
     v11,
@@ -154,10 +158,10 @@ __int64 __fastcall ADAPTER_DISPLAY::DdiCommitVidPn(
       0LL);
   }
   DXGADAPTER::ReleaseDdiSync(*((DXGADAPTER **)this + 2));
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v20);
-  if ( v22 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v24);
+  if ( v26 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v17, &EventProfilerExit, v18, v20);
+    McTemplateK0q_EtwWriteTransfer(v19, &EventProfilerExit, v20, v24);
   }
   return (unsigned int)v11;
 }

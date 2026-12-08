@@ -12,7 +12,7 @@
  *     TransformVector
  */
 
-__int64 __fastcall TransformVectorWithInputTargetPrecedence(const struct tagWND *a1, int *a2, int *a3)
+__int64 __fastcall TransformVectorWithInputTargetPrecedence(const struct tagWND *a1, struct tagPOINT *a2, int *a3)
 {
   float *v6; // rbx
   unsigned int v7; // esi
@@ -73,7 +73,7 @@ LABEL_11:
     v7 = 1;
     if ( v6 )
     {
-      TransformVector(v6, a2, a2 + 1, a3, 1);
+      TransformVector(v6, a2, &a2->y, a3, 1);
     }
     return v7;
   }

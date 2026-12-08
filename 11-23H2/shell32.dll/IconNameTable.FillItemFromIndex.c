@@ -26,7 +26,7 @@ __int64 __fastcall IconNameTable::FillItemFromIndex(IconNameTable *this, __int16
   }
   v6 = a2;
   wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-    &v11,
+    (CLSID *)&v11,
     *(char **)(*((_QWORD *)this + 3) + 8LL * a2),
     0xFFFFFFFFFFFFFFFFuLL,
     a4);

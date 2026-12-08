@@ -735,7 +735,7 @@ LABEL_79:
         v29 = v106;
         if ( v106 >= 0 )
         {
-          v107 = CPenWorkspaceExperienceManager::InstallApp(v103, (__int64 *)&v131, (__int64)v99, (__int64)v102);
+          v107 = CPenWorkspaceExperienceManager::InstallApp(v103, &v131, (__int64)v99, (__int64)v102);
           v108 = Concurrency::create_task<void>(&string, v107);
           hstringHeader.Reserved.Reserved1 = v103;
           Microsoft::WRL::WeakRef::WeakRef(

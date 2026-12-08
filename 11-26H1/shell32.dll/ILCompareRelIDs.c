@@ -12,7 +12,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall ILCompareRelIDs(__int64 *a1, unsigned __int16 *a2, unsigned __int16 *a3, __int64 a4)
+__int64 __fastcall ILCompareRelIDs(struct IShellFolder2 *a1, unsigned __int16 *a2, unsigned __int16 *a3, __int64 a4)
 {
   const struct _ITEMIDLIST_RELATIVE *v5; // r14
   const struct _ITEMIDLIST_RELATIVE *v7; // rsi
@@ -20,7 +20,7 @@ __int64 __fastcall ILCompareRelIDs(__int64 *a1, unsigned __int16 *a2, unsigned _
   const ITEMIDLIST *v9; // rdx
   LPITEMIDLIST v10; // rax
   ITEMIDLIST *v11; // rdi
-  __int64 v12; // rcx
+  struct IShellFolder2Vtbl *lpVtbl; // rcx
   __int64 v14; // [rsp+58h] [rbp+10h] BYREF
   __int64 v15; // [rsp+60h] [rbp+18h] BYREF
 
@@ -40,9 +40,9 @@ __int64 __fastcall ILCompareRelIDs(__int64 *a1, unsigned __int16 *a2, unsigned _
     v11 = v10;
     if ( v10 )
     {
-      v12 = *a1;
+      lpVtbl = a1->lpVtbl;
       v14 = 0LL;
-      v8 = (*(__int64 (__fastcall **)(__int64 *, LPITEMIDLIST, _QWORD, GUID *, __int64 *))(v12 + 40))(
+      v8 = ((__int64 (__fastcall *)(struct IShellFolder2 *, LPITEMIDLIST, _QWORD, GUID *, __int64 *))lpVtbl->BindToObject)(
              a1,
              v10,
              0LL,

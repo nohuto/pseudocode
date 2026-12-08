@@ -25,7 +25,7 @@ void __fastcall MiZeroAndFlushAweLazyPtes(__int64 a1, __int64 a2)
   unsigned __int64 v11; // rbx
   int v12; // esi
   signed __int32 v13[8]; // [rsp+0h] [rbp-78h] BYREF
-  unsigned int v14; // [rsp+88h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v14; // [rsp+88h] [rbp+10h] BYREF
 
   v3 = (__int64 *)(a2 & 0xFFFFFFFFFFFFF000uLL);
   AweFlushList = 0LL;
@@ -76,7 +76,7 @@ LABEL_19:
               {
                 break;
               }
-              v14 = 0;
+              v14.Value = 0;
               _InterlockedOr(v13, 0);
               while ( _bittest(&KiTbFlushTimeStamp, 0) )
               {

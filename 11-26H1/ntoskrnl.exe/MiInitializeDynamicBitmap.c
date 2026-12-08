@@ -30,7 +30,7 @@ __int64 __fastcall MiInitializeDynamicBitmap(__int64 a1, unsigned __int64 a2, __
   PVOID v9; // rdx
   unsigned __int64 ValidPte; // rbx
   __int64 v11; // rcx
-  char *AnyMultiplexedVm; // r12
+  _KPROCESS *AnyMultiplexedVm; // r12
   int v13; // esi
   unsigned __int64 v14; // rdi
   unsigned __int64 i; // r13
@@ -82,7 +82,7 @@ __int64 __fastcall MiInitializeDynamicBitmap(__int64 a1, unsigned __int64 a2, __
     v28 = qword_140E36428;
   }
   ValidPte = MiMakeValidPte(v5, (__int64)v9, 536870913);
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(4);
   if ( !v6 )
   {
     goto LABEL_29;
@@ -112,7 +112,7 @@ __int64 __fastcall MiInitializeDynamicBitmap(__int64 a1, unsigned __int64 a2, __
     {
       v17 = ((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       v18 = ((v17 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-      v26 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+      v26 = MiLockWorkingSetShared(AnyMultiplexedVm);
       MiLockPageTableInternal((__int64)AnyMultiplexedVm, v18, 0);
       v19 = *(_QWORD *)v17;
       MiTransformValidPteInPlace((volatile __int64 *)v17, v17, v28, 96, 1);
@@ -129,7 +129,7 @@ __int64 __fastcall MiInitializeDynamicBitmap(__int64 a1, unsigned __int64 a2, __
       continue;
     }
     v14 = ((v5 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v26 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+    v26 = MiLockWorkingSetShared(AnyMultiplexedVm);
     MiLockPageTableInternal((__int64)AnyMultiplexedVm, v14, 0);
 LABEL_18:
     v11 = v6 - i;

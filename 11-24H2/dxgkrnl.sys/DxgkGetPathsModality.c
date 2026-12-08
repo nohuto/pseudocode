@@ -39,7 +39,7 @@ __int64 __fastcall DxgkGetPathsModality(__int64 a1, _DWORD *a2, unsigned __int16
   CCD_TOPOLOGY *v18; // rcx
   unsigned int i; // r14d
   __int64 v20; // r15
-  int *v21; // r13
+  _DWORD *v21; // r13
   __int64 v22; // rcx
   __int64 v23; // r8
   int v24; // [rsp+50h] [rbp-B0h] BYREF

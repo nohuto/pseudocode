@@ -18,7 +18,7 @@ _QWORD *__fastcall winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsU
 
   v6 = operator new(40LL);
   v6[2] = 1;
-  *((_QWORD *)v6 + 2) = __abi_winrt_ptr_ctor(*a2);
+  *((_QWORD *)v6 + 2) = __abi_winrt_ptr_ctor((struct IUnknown *)*a2);
   v4 = a2[1];
   a2[1] = 0LL;
   *((_QWORD *)v6 + 3) = v4;

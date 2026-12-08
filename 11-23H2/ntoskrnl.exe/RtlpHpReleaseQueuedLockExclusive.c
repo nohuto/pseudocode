@@ -23,7 +23,7 @@ int __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
   _DWORD *v3; // rcx
   unsigned __int64 v4; // rsi
   $BE8551F3C114A96E87D3A3CCB9AD3082 *v5; // rax
-  volatile signed __int64 *v6; // rdi
+  _EX_RUNDOWN_REF *v6; // rdi
   struct _KTHREAD *CurrentThread; // rcx
   bool v8; // zf
   unsigned __int8 CurrentIrql; // cl
@@ -36,7 +36,7 @@ int __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
   {
     v3 = *(_DWORD **)(a2 + 8);
     v4 = *(unsigned __int8 *)(a2 + 16);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
       ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(v3, retaddr);
     }
@@ -61,7 +61,7 @@ int __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
         SchedulerAssist[5] &= v12;
         if ( v8 )
         {
-          LODWORD(v5) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -70,8 +70,8 @@ int __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
   }
   else
   {
-    v6 = *(volatile signed __int64 **)(a2 + 8);
-    if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    v6 = *(_EX_RUNDOWN_REF **)(a2 + 8);
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v6);
     }
@@ -83,7 +83,7 @@ int __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
       v5 = &CurrentThread->152;
       if ( ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v5->ApcState.ApcListHead[0].Flink != v5 )
       {
-        LODWORD(v5) = KiCheckForKernelApcDelivery();
+        KiCheckForKernelApcDelivery();
       }
     }
     *(_QWORD *)(a2 + 8) = 0LL;

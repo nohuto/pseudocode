@@ -16,18 +16,20 @@ __int64 __fastcall Windows::Internal::Extensions::ApplicationModel::ContentDeliv
   unsigned int v4; // ebx
   __int64 v5; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v8; // [rsp+30h] [rbp+8h] BYREF
 
   *a2 = 0LL;
-  v8 = 0LL;
-  v3 = (***(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(a1 + 56))(
+  v8.Reserved.Reserved1 = 0LL;
+  v3 = (***(__int64 (__fastcall ****)(_QWORD, GUID *, HSTRING_HEADER *))(a1 + 56))(
          *(_QWORD *)(a1 + 56),
          &GUID_58b612f7_0fbb_480d_abea_5ce1a45a9ec7,
          &v8);
   v4 = v3;
   if ( v3 >= 0 )
   {
-    v3 = (*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v8 + 48LL))(v8, a2);
+    v3 = (*(__int64 (__fastcall **)(PVOID, _QWORD *))(*(_QWORD *)v8.Reserved.Reserved1 + 48LL))(
+           v8.Reserved.Reserved1,
+           a2);
     v4 = v3;
     if ( v3 >= 0 )
     {

@@ -29,7 +29,7 @@
  *     KiWobQosResponseRequired
  */
 
-_BYTE *__fastcall KiUpdateThreadPriority(__int64 a1, __int64 a2, __int64 a3, char a4, char a5)
+_BYTE *__fastcall KiUpdateThreadPriority(struct _KPRCB *a1, __int64 a2, __int64 a3, char a4, char a5)
 {
   struct _KPRCB *CurrentPrcb; // rsi
   bool v9; // zf
@@ -39,25 +39,25 @@ _BYTE *__fastcall KiUpdateThreadPriority(__int64 a1, __int64 a2, __int64 a3, cha
   _BYTE *result; // rax
   int v14; // ecx
   unsigned int v15; // r14d
-  __int64 *v16; // r13
+  struct _KPRCB **v16; // r13
   __int64 v17; // rsi
-  _QWORD *v18; // rbp
-  _BYTE *v19; // rdi
+  _KPRCB *v18; // rbp
+  unsigned __int8 *PriorityState; // rdi
   char EffectivePriorityThread; // al
-  char v21; // cl
-  __int64 v22; // r9
+  unsigned __int8 v21; // cl
+  _KPRIORITY_STATE *v22; // r9
   char v23; // dl
   char v24; // cl
   char v25; // r8
   unsigned int v26; // ecx
-  __int64 v27; // r15
-  unsigned __int64 v28; // r12
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r15
+  unsigned __int64 GroupSetMember; // r12
   char v29; // di
   char MayStealStandbyThread; // al
   volatile signed __int32 *v31; // rdx
   int v32; // ecx
   int v33; // edx
-  volatile signed __int32 *v34; // r8
+  volatile signed __int32 *SchedulerAssist; // r8
   int v35; // ecx
   int v36; // edx
   char v37; // al
@@ -65,7 +65,7 @@ _BYTE *__fastcall KiUpdateThreadPriority(__int64 a1, __int64 a2, __int64 a3, cha
   _SINGLE_LIST_ENTRY *p_AbPropagateBoostsList; // rcx
   struct _KPRCB *v40; // rdx
   _QWORD *p_Next; // rcx
-  __int64 v42; // [rsp+30h] [rbp-38h] BYREF
+  struct _KPRCB *v42; // [rsp+30h] [rbp-38h] BYREF
 
   CurrentPrcb = KeGetCurrentPrcb();
   if ( a4 > *(char *)(a3 + 195) )
@@ -206,9 +206,9 @@ LABEL_12:
     v42 = a1;
     if ( (v14 & 1) != 0 )
     {
-      result = *(_BYTE **)(a1 + 36632);
+      result = &a1->CoreControlBlock->ProcessorCount;
       v15 = (unsigned __int8)*result;
-      v16 = (__int64 *)(result + 8);
+      v16 = (struct _KPRCB **)(result + 8);
       if ( !*result )
       {
         goto LABEL_28;
@@ -222,42 +222,42 @@ LABEL_12:
     v17 = 0LL;
     do
     {
-      v18 = (_QWORD *)v16[v17];
-      v19 = (_BYTE *)v18[7];
+      v18 = v16[v17];
+      PriorityState = (unsigned __int8 *)v18->PriorityState;
       if ( (*(_BYTE *)(a3 + 2) & 4) != 0 )
       {
-        EffectivePriorityThread = KiQueryEffectivePriorityThread(a3, (struct _KPRCB *)v16[v17]);
+        EffectivePriorityThread = KiQueryEffectivePriorityThread((_KTHREAD *)a3, v16[v17]);
       }
       else
       {
         EffectivePriorityThread = *(_BYTE *)(a3 + 195);
       }
       v21 = EffectivePriorityThread & 0x7F | ((unsigned __int8)(*(_DWORD *)(a3 + 120) >> 1) << 7);
-      *v19 = v21;
-      if ( v18[4591] )
+      *PriorityState = v21;
+      if ( v18->SchedulerAssist )
       {
-        v34 = (volatile signed __int32 *)v18[4591];
+        SchedulerAssist = (volatile signed __int32 *)v18->SchedulerAssist;
         v35 = v21 & 0x7F;
-        if ( a3 == v18[3] )
+        if ( (_KTHREAD *)a3 == v18->IdleThread )
         {
           v35 = KiVpThreadSystemWorkPriority;
         }
-        v36 = (unsigned __int8)BYTE1(*v34);
+        v36 = (unsigned __int8)BYTE1(*SchedulerAssist);
         if ( v35 != v36 )
         {
           if ( v35 <= v36 )
           {
-            _InterlockedAdd(v34, -256 * (v36 - v35));
+            _InterlockedAdd(SchedulerAssist, -256 * (v36 - v35));
           }
           else
           {
-            _InterlockedAdd(v34, (v35 - v36) << 8);
+            _InterlockedAdd(SchedulerAssist, (v35 - v36) << 8);
           }
         }
       }
-      v22 = v18[7];
+      v22 = v18->PriorityState;
       v23 = 64;
-      v24 = *(_BYTE *)(v22 + 64) ^ (*(_BYTE *)(a3 + 516) ^ *(_BYTE *)(v22 + 64)) & 7;
+      v24 = v22[64].AllFields ^ (*(_BYTE *)(a3 + 516) ^ v22[64].AllFields) & 7;
       v25 = v24 ^ ((8 * *(_BYTE *)(a3 + 517)) ^ v24) & 0x38;
       v26 = *(_DWORD *)(a3 + 80);
       if ( v26 <= *(_DWORD *)(a3 + 84) )
@@ -268,11 +268,11 @@ LABEL_12:
       {
         v23 = 0;
       }
-      *(_BYTE *)(v22 + 64) = v25 & 0xBF | v23;
-      KiUpdateThreadQosGroupingSummaries((__int64)v18);
-      v27 = v18[24];
-      v28 = v18[25];
-      v29 = (*(_QWORD *)(v27 + 400) & v28) != 0;
+      v22[64].AllFields = v25 & 0xBF | v23;
+      KiUpdateThreadQosGroupingSummaries(v18);
+      SchedulerSubNode = v18->SchedulerSubNode;
+      GroupSetMember = v18->GroupSetMember;
+      v29 = (SchedulerSubNode->StealableStandbyThreads & GroupSetMember) != 0;
       MayStealStandbyThread = KiMayStealStandbyThread((__int64)v18, 0LL, 1);
       if ( v29 == MayStealStandbyThread )
       {
@@ -284,11 +284,11 @@ LABEL_12:
         result = (_BYTE *)v15;
         if ( v9 )
         {
-          _InterlockedAnd64((volatile signed __int64 *)(v27 + 400), ~v28);
+          _InterlockedAnd64((volatile signed __int64 *)&SchedulerSubNode->StealableStandbyThreads, ~GroupSetMember);
         }
         else
         {
-          _InterlockedOr64((volatile signed __int64 *)(v27 + 400), v28);
+          _InterlockedOr64((volatile signed __int64 *)&SchedulerSubNode->StealableStandbyThreads, GroupSetMember);
         }
       }
       v17 = (unsigned int)(v17 + 1);

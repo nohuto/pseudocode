@@ -241,7 +241,7 @@ __int64 __fastcall DxgkDrtTestEscape(struct DXGADAPTER *a1, struct _D3DKMT_DRT_E
   _EX_RUNDOWN_REF *v161; // [rsp+1B8h] [rbp-790h] BYREF
   _QWORD v162[2]; // [rsp+1C0h] [rbp-788h] BYREF
   _BYTE v163[16]; // [rsp+1D0h] [rbp-778h] BYREF
-  __int128 v164; // [rsp+1E0h] [rbp-768h] BYREF
+  struct tagRECT v164; // [rsp+1E0h] [rbp-768h] BYREF
   unsigned __int8 v165[16]; // [rsp+1F0h] [rbp-758h] BYREF
   __int128 v166; // [rsp+200h] [rbp-748h]
   __int128 v167; // [rsp+210h] [rbp-738h]

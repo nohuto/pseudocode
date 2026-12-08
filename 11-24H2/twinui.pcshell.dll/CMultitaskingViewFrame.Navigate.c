@@ -38,7 +38,11 @@ __int64 __fastcall CMultitaskingViewFrame::Navigate(__int64 a1, int a2, unsigned
 
   v22 = *(_QWORD *)(a1 + 2480);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v22);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v20, &v22, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v20,
+    &v22,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
   v18 = 0LL;
   Microsoft::WRL::ComPtr<IMultitaskingViewElement>::As<IMultitaskingViewElementRoot>(

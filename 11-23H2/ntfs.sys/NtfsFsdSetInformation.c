@@ -29,7 +29,7 @@ __int64 __fastcall NtfsFsdSetInformation(__int64 a1, _IRP *a2)
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int v11; // eax
   __int64 v12; // r8
-  __int64 v13; // rcx
+  _IO_STACK_LOCATION *v13; // rcx
   __int64 v15; // [rsp+20h] [rbp-98h]
   unsigned __int64 LowLimit[2]; // [rsp+40h] [rbp-78h] BYREF
   _KEVENT v17; // [rsp+50h] [rbp-68h] BYREF
@@ -48,7 +48,7 @@ __int64 __fastcall NtfsFsdSetInformation(__int64 a1, _IRP *a2)
   v6 = 0;
   KeInitializeEvent(&v17, NotificationEvent, 0);
   KeEnterCriticalRegion();
-  VcbFromIrp = NtfsGetVcbFromIrp((__int64)a2);
+  VcbFromIrp = NtfsGetVcbFromIrp(a2);
   v8 = NtfsInitializeTopLevelIrp((__int64)v18, 0, VcbFromIrp);
   LowLimit[1] = v8;
   do
@@ -103,9 +103,9 @@ __int64 __fastcall NtfsFsdSetInformation(__int64 a1, _IRP *a2)
     v3 = v11;
     if ( v11 == 871 )
     {
-      v13 = (__int64)a2->Tail.Overlay.CurrentStackLocation;
-      *(_BYTE *)(v13 + 3) &= ~1u;
-      NtfsWaitForOplockCompletionEvent(v13, a2, v12, &v17, v15, 0);
+      v13 = a2->Tail.Overlay.CurrentStackLocation;
+      v13->Control &= ~1u;
+      NtfsWaitForOplockCompletionEvent((__int64)v13, a2, v12, &v17, v15, 0);
     }
   }
   while ( v3 == -1073741608 || v3 == 871 || v3 == -1073741432 );

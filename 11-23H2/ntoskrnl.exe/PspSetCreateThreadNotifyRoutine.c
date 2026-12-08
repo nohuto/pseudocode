@@ -22,7 +22,7 @@ __int64 __fastcall PspSetCreateThreadNotifyRoutine(unsigned __int64 a1, unsigned
     return 3221225626LL;
   }
   v4 = 0LL;
-  while ( !ExCompareExchangeCallBack((signed __int64 *)&PspCreateThreadNotifyRoutine.Ptr + v4, v3, 0LL) )
+  while ( !ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspCreateThreadNotifyRoutine.Ptr + v4, v3, 0LL) )
   {
     v4 = (unsigned int)(v4 + 1);
     if ( (unsigned int)v4 >= 0x40 )

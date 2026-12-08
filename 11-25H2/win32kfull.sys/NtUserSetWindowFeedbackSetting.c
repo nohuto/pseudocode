@@ -37,7 +37,7 @@ __int64 __fastcall NtUserSetWindowFeedbackSetting(__int64 a1, int a2, int a3, in
     v18 = 87;
     goto LABEL_19;
   }
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v12);
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
   v15 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {

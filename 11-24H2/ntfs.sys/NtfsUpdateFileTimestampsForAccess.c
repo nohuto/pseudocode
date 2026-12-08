@@ -9,7 +9,7 @@
  *     <none>
  */
 
-void __fastcall NtfsUpdateFileTimestampsForAccess(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall NtfsUpdateFileTimestampsForAccess(_FILE_OBJECT *a1, __int64 a2, __int64 a3)
 {
   __int64 v4; // rdx
   __int16 v6; // r11
@@ -83,5 +83,5 @@ void __fastcall NtfsUpdateFileTimestampsForAccess(__int64 a1, __int64 a2, __int6
       }
     }
   }
-  *(_DWORD *)(a1 + 80) |= 0x80000u;
+  a1->Flags |= 0x80000u;
 }

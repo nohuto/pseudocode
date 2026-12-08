@@ -12,18 +12,18 @@
  *     KeReleaseInStackQueuedSpinLock
  */
 
-char __fastcall CcForceWriteThrough(__int64 a1, unsigned int a2, __int64 a3, char a4)
+char __fastcall CcForceWriteThrough(PFILE_OBJECT a1, unsigned int a2, __int64 a3, char a4)
 {
   __int64 v4; // rbp
   KSPIN_LOCK *v9; // r15
-  __int64 v10; // rax
-  __int64 v11; // rbp
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
+  _QWORD *SharedCacheMap; // rbp
   struct _KTHREAD *CurrentThread; // r8
   int v14; // ecx
   unsigned __int64 v15; // rdx
   int v16; // edx
-  __int64 v17; // rax
-  __int64 v18; // rcx
+  PVPB Vpb; // rax
+  PDEVICE_OBJECT DeviceObject; // rcx
   __int64 *i; // rax
   __int64 *v20; // rcx
   __int64 *j; // rax
@@ -44,25 +44,25 @@ char __fastcall CcForceWriteThrough(__int64 a1, unsigned int a2, __int64 a3, cha
       KeRcuReadLock();
       if ( CcEnablePerVolumeLazyWriter )
       {
-        v10 = *(_QWORD *)(a1 + 40);
-        if ( v10 && (v11 = *(_QWORD *)(v10 + 8)) != 0 )
+        SectionObjectPointer = a1->SectionObjectPointer;
+        if ( SectionObjectPointer && (SharedCacheMap = SectionObjectPointer->SharedCacheMap) != 0LL )
         {
-          v4 = *(_QWORD *)(v11 + 600);
+          v4 = SharedCacheMap[75];
         }
         else
         {
-          v17 = *(_QWORD *)(a1 + 16);
-          if ( v17 )
+          Vpb = a1->Vpb;
+          if ( Vpb )
           {
-            v18 = *(_QWORD *)(v17 + 8);
+            DeviceObject = Vpb->DeviceObject;
           }
           else
           {
-            v18 = *(_QWORD *)(a1 + 8);
+            DeviceObject = a1->DeviceObject;
           }
           for ( i = (__int64 *)CcVolumeCacheMapList; i != &CcVolumeCacheMapList; i = (__int64 *)*i )
           {
-            if ( *(i - 1) == v18 )
+            if ( (PDEVICE_OBJECT)*(i - 1) == DeviceObject )
             {
               v20 = i + 24;
               for ( j = (__int64 *)i[24]; j != v20; j = (__int64 *)*j )
@@ -83,7 +83,7 @@ LABEL_7:
       KeRcuReadUnlock();
     }
   }
-  if ( (*(_DWORD *)(a1 + 80) & 0x1000000) == 0 || CcCanIWriteStreamEx(v9, v4, a1, a2, 0, 0, 0LL) )
+  if ( (a1->Flags & 0x1000000) == 0 || CcCanIWriteStreamEx(v9, v4, (__int64)a1, a2, 0, 0, 0LL) )
   {
     if ( !a4 )
     {
@@ -102,7 +102,7 @@ LABEL_7:
     }
     if ( v14 < 2 && CurrentThread == KeGetCurrentThread() && LODWORD(CurrentThread[1].Timer.TimerListEntry.Flink)
       || v14 > 0
-      || (*(_DWORD *)(a1 + 80) & 0x8000) != 0 )
+      || (a1->Flags & 0x8000) != 0 )
     {
       return 0;
     }

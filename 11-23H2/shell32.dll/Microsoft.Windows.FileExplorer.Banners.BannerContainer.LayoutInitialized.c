@@ -204,6 +204,6 @@ LABEL_24:
     goto LABEL_15;
   }
   LODWORD(v30) = 1;
-  BannerTelemetry::BannerSuppressed<unsigned int>((int *)&v30);
+  BannerTelemetry::BannerSuppressed<unsigned int>((struct tagSIZE *)&v30);
   return 2147943660LL;
 }

@@ -874,7 +874,7 @@ __security_check_cookie	0x65B80	.text	__security_check_cookie.c	4917cd7ac77f520c
 __scrt_acquire_startup_lock	0x65BA4	.text	__scrt_acquire_startup_lock.c	aded445845c5c3df
 __scrt_initialize_crt	0x65BE4	.text	__scrt_initialize_crt.c	f832309e7cfb5615
 __scrt_initialize_onexit_tables	0x65C24	.text	__scrt_initialize_onexit_tables.c	dc66284993231602
-__scrt_is_nonwritable_in_current_image	0x65CB8	.text	__scrt_is_nonwritable_in_current_image.c	b80b83a0096ac1c0
+__scrt_is_nonwritable_in_current_image	0x65CB8	.text	__scrt_is_nonwritable_in_current_image.c	ec668b753b138049
 __scrt_release_startup_lock	0x65D58	.text	__scrt_release_startup_lock.c	90d914e77c33fe63
 __scrt_uninitialize_crt	0x65D84	.text	__scrt_uninitialize_crt.c	587967f792775359
 _onexit	0x65DB4	.text	_onexit.c	38489ac20a451a2a
@@ -1975,7 +1975,7 @@ WPP_SF_ddll	0x930D0	.text	WPP_SF_ddll.c	fd5df00c77e8b994
 ?HandleTraceCollectorHotKey@CTraceCollector@@QEAAXPEAX@Z	0x93B68	.text	CTraceCollector.HandleTraceCollectorHotKey.c	9f2396326d907337
 ?PublishWnfNotificationForTraceCollection@@YAJKPEBG@Z	0x93EB4	.text	PublishWnfNotificationForTraceCollection.c	654662ca564e89ef
 ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_SuppressHotkeyTraceCollectionErrorMsg@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x93FAC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_SuppressHotkeyTraceCollectio_32b76ce186ed997b.c	05c27f57f6b29d5a
-?StopTraceCollectionCallBack@@YAXPEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_WAIT@@J@Z	0x94040	.text	StopTraceCollectionCallBack.c	f3f9b03d0422f4cd
+?StopTraceCollectionCallBack@@YAXPEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_WAIT@@J@Z	0x94040	.text	StopTraceCollectionCallBack.c	dc0e93f329afc938
 ?ToStringImpl@TraceLoggingCorrelationVector@@AEAA_N_KPEAD@Z	0x94110	.text	TraceLoggingCorrelationVector.ToStringImpl.c	ca0673327ec2e401
 ?TraceCollectedWhenLocked_@WinlogonProvider@@QEAAXPEAVTraceLoggingCorrelationVector@@J_N@Z	0x941E8	.text	WinlogonProvider.TraceCollectedWhenLocked_.c	40c1acc4c4bd607e
 ?TraceCollectionOverLockStarted_@WinlogonProvider@@QEAAXPEAVTraceLoggingCorrelationVector@@@Z	0x942DC	.text	WinlogonProvider.TraceCollectionOverLockStarted_.c	756345751e586523

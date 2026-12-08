@@ -22,7 +22,7 @@ __int64 __fastcall CUploadQueueManager::_FlushDefaultXLSQueueToXml(
   unsigned int v5; // r14d
   int v7; // esi
   const WCHAR ***Ptr; // r15
-  unsigned __int64 v9; // r12
+  PVOID v9; // r12
   LoggerHelpers *v10; // rcx
   LoggerHelpers *UnixTimestamp; // rbx
   unsigned __int16 **v12; // r8
@@ -38,7 +38,7 @@ __int64 __fastcall CUploadQueueManager::_FlushDefaultXLSQueueToXml(
   v7 = 0;
   wil::AcquireSRWLockExclusive(&v20, this + 15);
   Ptr = (const WCHAR ***)this[16].Ptr;
-  v9 = (unsigned __int64)this[17].Ptr;
+  v9 = this[17].Ptr;
   v19[2] = this[18].Ptr;
   v19[3] = this[19].Ptr;
   v19[0] = Ptr;
@@ -48,8 +48,8 @@ __int64 __fastcall CUploadQueueManager::_FlushDefaultXLSQueueToXml(
   this[17].Ptr = 0LL;
   this[19].Ptr = 0LL;
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v20);
-  *a3 = v9;
-  while ( v5 < v9 )
+  *a3 = (unsigned int)v9;
+  while ( v5 < (unsigned __int64)v9 )
   {
     UnixTimestamp = (LoggerHelpers *)LoggerHelpers::GetUnixTimestamp(v10);
     v16 = 0LL;

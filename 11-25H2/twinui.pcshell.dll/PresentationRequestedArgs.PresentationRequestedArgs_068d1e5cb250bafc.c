@@ -25,10 +25,10 @@ PresentationRequestedArgs *__fastcall PresentationRequestedArgs::PresentationReq
   *((_BYTE *)this + 92) = 0;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 10,
-    (__int64)a3);
+    (IUnknown *)a3);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 9,
-    (__int64)a2);
+    (IUnknown *)a2);
   result = this;
   *((_BYTE *)this + 92) = 0;
   return result;

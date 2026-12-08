@@ -41,7 +41,7 @@ void __fastcall lambda_e25fdfa55c54e9e7746dab5bbe9effda_::operator()(
   int v19; // eax
   __int64 v20; // [rsp+20h] [rbp-68h] BYREF
   struct _GUID v21; // [rsp+28h] [rbp-60h] BYREF
-  __int64 *v22; // [rsp+38h] [rbp-50h] BYREF
+  struct IUnknown v22; // [rsp+38h] [rbp-50h] BYREF
   LPVOID pv; // [rsp+40h] [rbp-48h] BYREF
   int v24; // [rsp+48h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
@@ -56,7 +56,7 @@ void __fastcall lambda_e25fdfa55c54e9e7746dab5bbe9effda_::operator()(
     &v22);
   *(_QWORD *)&v21.Data1 = 0LL;
   v6 = (void (__fastcall ***)(_QWORD, void *, __int64 **))*winrt::impl::consume_Windows_Internal_Tiles_ITile<winrt::Windows::Internal::Tiles::ITile>::AppSpecifiedId(
-                                                             &v22,
+                                                             (__int64 **)&v22,
                                                              &v20);
   v26 = 0LL;
   if ( v6 )
@@ -101,7 +101,7 @@ void __fastcall lambda_e25fdfa55c54e9e7746dab5bbe9effda_::operator()(
   {
     wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v21);
     v12 = winrt::impl::consume_Windows_Internal_Tiles_ITile<winrt::Windows::Internal::Tiles::ITile>::AppSpecifiedId(
-            &v22,
+            (__int64 **)&v22,
             &pv);
     v13 = (AppViewDataSourceHelpers **)winrt::Windows::Foundation::IUnknown::as<IInspectable>(
                                          (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v12,

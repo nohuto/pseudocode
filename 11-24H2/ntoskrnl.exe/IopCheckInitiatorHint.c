@@ -47,7 +47,7 @@ __int64 __fastcall IopCheckInitiatorHint(__int64 a1, struct _FILE_OBJECT *a2)
     if ( SetSpecificExtension >= 0 )
     {
       v12 = 0LL;
-      SetSpecificExtension = IopGetSetSpecificExtension(a1, 1, 0x20u, 1, &v12, 0LL);
+      SetSpecificExtension = IopGetSetSpecificExtension((PFILE_OBJECT)a1, 1, 0x20u, 1, &v12, 0LL);
       if ( SetSpecificExtension < 0 )
       {
         ObfDereferenceObjectWithTag(Object, 'tlfD');
@@ -69,7 +69,7 @@ __int64 __fastcall IopCheckInitiatorHint(__int64 a1, struct _FILE_OBJECT *a2)
           if ( (v7 & 1) != 0 )
           {
             *(_DWORD *)(a1 + 80) |= 0x20000000u;
-            IopSetFileObjectExtensionFlag(a1, 8u);
+            IopSetFileObjectExtensionFlag((PFILE_OBJECT)a1, 8u);
           }
         }
       }

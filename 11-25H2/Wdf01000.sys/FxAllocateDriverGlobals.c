@@ -11,7 +11,7 @@ _WDF_DRIVER_GLOBALS *__fastcall FxAllocateDriverGlobals()
   _WDF_DRIVER_GLOBALS *result; // rax
   _WDF_DRIVER_GLOBALS *v1; // rdi
   KIRQL v2; // al
-  __int64 v3; // rcx
+  _LIST_ENTRY *Flink; // rcx
   bool v4; // zf
 
   result = (_WDF_DRIVER_GLOBALS *)ExAllocatePool2(0x40uLL, 0x200uLL, 'rDxF');
@@ -21,17 +21,17 @@ _WDF_DRIVER_GLOBALS *__fastcall FxAllocateDriverGlobals()
     *(_DWORD *)result->DriverName = 1;
     KeInitializeEvent((PRKEVENT)&result->DriverName[8], NotificationEvent, 0);
     v1->DisplaceDriverUnload = 1;
-    v2 = KeAcquireSpinLockRaiseToDpc(&qword_1400C7FD0);
-    v3 = qword_1400C7FD8;
-    if ( *(_QWORD **)(qword_1400C7FD8 + 8LL) != &qword_1400C7FD8 )
+    v2 = KeAcquireSpinLockRaiseToDpc(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock);
+    Flink = FxLibraryGlobals.FxDriverGlobalsList.Flink;
+    if ( FxLibraryGlobals.FxDriverGlobalsList.Flink->Blink != &FxLibraryGlobals.FxDriverGlobalsList )
     {
       __fastfail(3u);
     }
-    v1->Driver = (WDFDRIVER__ *)qword_1400C7FD8;
-    *(_QWORD *)&v1->DriverFlags = &qword_1400C7FD8;
-    *(_QWORD *)(v3 + 8) = v1;
-    qword_1400C7FD8 = v1;
-    KeReleaseSpinLock(&qword_1400C7FD0, v2);
+    v1->Driver = (WDFDRIVER__ *)FxLibraryGlobals.FxDriverGlobalsList.Flink;
+    *(_QWORD *)&v1->DriverFlags = &FxLibraryGlobals.FxDriverGlobalsList;
+    Flink->Blink = (_LIST_ENTRY *)v1;
+    FxLibraryGlobals.FxDriverGlobalsList.Flink = (_LIST_ENTRY *)v1;
+    KeReleaseSpinLock(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock, v2);
     v1[1].DriverFlags = -1;
     v4 = Tlgg_TelemetryProviderProv.LevelPlus1 == 0;
     *(_QWORD *)&v1[1].DriverName[24] = &FxLibraryGlobals;

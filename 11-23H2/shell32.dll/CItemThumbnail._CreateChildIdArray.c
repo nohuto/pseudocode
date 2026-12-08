@@ -20,8 +20,8 @@
 __int64 __fastcall CItemThumbnail::_CreateChildIdArray(__int64 a1, __int64 a2, unsigned int a3, HDSA *a4, __int64 *a5)
 {
   int ParentAndChildIDListFromItem; // ebx
-  int v9; // edx
-  HDSA v10; // rax
+  unsigned int v9; // edx
+  struct _DSA *v10; // rax
   unsigned int i; // edi
   const struct _GUID *v12; // rdx
   __int64 v13; // rdx
@@ -32,7 +32,7 @@ __int64 __fastcall CItemThumbnail::_CreateChildIdArray(__int64 a1, __int64 a2, u
   unsigned int v19; // [rsp+40h] [rbp-30h] BYREF
   struct IUnknown *v20; // [rsp+48h] [rbp-28h] BYREF
   void *v21; // [rsp+50h] [rbp-20h] BYREF
-  __int64 (__fastcall ***v22)(_QWORD, GUID *, __int64 *); // [rsp+58h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v22; // [rsp+58h] [rbp-18h] BYREF
 
   *a5 = 0LL;
   ParentAndChildIDListFromItem = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a2 + 56LL))(a2, &v19);
@@ -53,7 +53,7 @@ __int64 __fastcall CItemThumbnail::_CreateChildIdArray(__int64 a1, __int64 a2, u
         ParentAndChildIDListFromItem = 0;
         for ( i = 0; i < v19; ++i )
         {
-          v22 = 0LL;
+          v22.Ptr = 0LL;
           v21 = 0LL;
           v20 = 0LL;
           ParentAndChildIDListFromItem = (*(__int64 (__fastcall **)(__int64, _QWORD, struct IUnknown **))(*(_QWORD *)a2 + 64LL))(
@@ -94,7 +94,10 @@ __int64 __fastcall CItemThumbnail::_CreateChildIdArray(__int64 a1, __int64 a2, u
                 }
                 if ( !*a5 )
                 {
-                  ParentAndChildIDListFromItem = (**v22)(v22, &GUID_000214e6_0000_0000_c000_000000000046, a5);
+                  ParentAndChildIDListFromItem = (**(__int64 (__fastcall ***)(ULONGLONG, GUID *, __int64 *))v22.Ptr)(
+                                                   v22.Ptr,
+                                                   &GUID_000214e6_0000_0000_c000_000000000046,
+                                                   a5);
                 }
               }
               (*(void (__fastcall **)(struct IChildId *))(*(_QWORD *)v15 + 16LL))(v15);

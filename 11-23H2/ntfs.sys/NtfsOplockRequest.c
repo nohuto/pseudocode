@@ -44,7 +44,7 @@ __int64 __fastcall NtfsOplockRequest(__int64 a1, _IRP *a2)
   int v32; // [rsp+34h] [rbp-74h]
   __int64 v33; // [rsp+38h] [rbp-70h]
   _IRP *MasterIrp; // [rsp+40h] [rbp-68h]
-  _IRP *Irp; // [rsp+B8h] [rbp+10h]
+  PIRP Irp; // [rsp+B8h] [rbp+10h]
   unsigned __int32 Flags; // [rsp+C0h] [rbp+18h]
   ULONG OpenCount; // [rsp+C8h] [rbp+20h]
 

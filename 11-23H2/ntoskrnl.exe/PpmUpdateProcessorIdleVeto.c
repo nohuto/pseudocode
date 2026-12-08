@@ -81,16 +81,12 @@ LABEL_5:
     __writecr8(v7);
     return (unsigned int)updated;
   }
-  updated = PpmUpdateIdleVeto(
-              *(_BYTE *)(a1 + 16),
-              *(_DWORD *)(a1 + 12),
-              (__int64)&IdleStates->State[v14].VetoAccounting,
-              v19);
+  updated = PpmUpdateIdleVeto(*(_BYTE *)(a1 + 16), *(_DWORD *)(a1 + 12), &IdleStates->State[v14].VetoAccounting, v19);
   if ( updated < 0 )
   {
     goto LABEL_5;
   }
-  PpmEventProcessorVetoRequest((__int64)Prcb, *(_DWORD *)(a1 + 8), *(_DWORD *)(a1 + 12), *(_BYTE *)(a1 + 16));
+  PpmEventProcessorVetoRequest(Prcb, *(_DWORD *)(a1 + 8), *(_DWORD *)(a1 + 12), *(_BYTE *)(a1 + 16));
   if ( !v19[0] || Prcb == KeGetCurrentPrcb() )
   {
     goto LABEL_5;

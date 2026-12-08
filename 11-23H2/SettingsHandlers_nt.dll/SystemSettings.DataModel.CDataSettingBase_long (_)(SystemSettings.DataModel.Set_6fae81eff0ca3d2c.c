@@ -55,7 +55,7 @@ __int64 __fastcall SystemSettings::DataModel::CDataSettingBase<long (*)(SystemSe
       if ( LODWORD(a1[23].Ptr) )
       {
         Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v13, a1 + 25);
-        Microsoft::WRL::ComPtr<IInspectable>::operator=((__int64 *)&a1[24], (__int64)a3);
+        Microsoft::WRL::ComPtr<IInspectable>::operator=(a1 + 24, (__int64)a3);
         Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v13);
         (*((void (__fastcall **)(RTL_SRWLOCK *, RTL_SRWLOCK *))a1->Ptr + 24))(a1, a1);
         if ( LOBYTE(a1[19].Ptr) )

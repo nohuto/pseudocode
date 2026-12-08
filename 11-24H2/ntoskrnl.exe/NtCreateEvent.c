@@ -36,13 +36,13 @@ NTSTATUS NtCreateEvent(
 {
   char PreviousMode; // r14
   __int64 v9; // rcx
-  POBJECT_TYPE *v10; // r15
+  struct _OBJECT_TYPE *v10; // r15
   struct _KPRCB *CurrentPrcb; // rsi
   _GENERAL_LOOKASIDE *P; // rbx
   PSLIST_ENTRY v13; // rdi
   _GENERAL_LOOKASIDE *L; // rbx
   NTSTATUS Information; // ebx
-  int v16; // ecx
+  unsigned int DefaultNonPagedPoolCharge; // ecx
   struct _KPRCB *v17; // rdx
   _GENERAL_LOOKASIDE *v18; // rcx
   _SLIST_ENTRY *Next; // rcx
@@ -92,7 +92,7 @@ NTSTATUS NtCreateEvent(
   {
     return STATUS_INVALID_PARAMETER;
   }
-  v10 = ExEventObjectType;
+  v10 = (struct _OBJECT_TYPE *)ExEventObjectType;
   *(_OWORD *)ListEntry = 0LL;
   v41 = 0LL;
   CurrentPrcb = KeGetCurrentPrcb();
@@ -127,7 +127,7 @@ NTSTATUS NtCreateEvent(
                   0);
   if ( Information >= 0 )
   {
-    if ( ((__int64)v13->Next & (_DWORD)v10[9]) != 0 )
+    if ( ((__int64)v13->Next & v10->TypeInfo.InvalidAttributes) != 0 )
     {
       Information = STATUS_INVALID_PARAMETER;
       goto LABEL_14;
@@ -135,10 +135,10 @@ NTSTATUS NtCreateEvent(
     if ( ((__int64)v13->Next & 0x10) == 0 )
     {
 LABEL_13:
-      v16 = *((_DWORD *)v10 + 27);
-      HIDWORD(v13[1].Next) = *((_DWORD *)v10 + 26);
-      *((_DWORD *)&v13[1].Next + 2) = v16;
-      Information = ObpAllocateObject(v13, PreviousMode, (__int64)v10, ListEntry, 24, &v41, 0LL);
+      DefaultNonPagedPoolCharge = v10->TypeInfo.DefaultNonPagedPoolCharge;
+      HIDWORD(v13[1].Next) = v10->TypeInfo.DefaultPagedPoolCharge;
+      *((_DWORD *)&v13[1].Next + 2) = DefaultNonPagedPoolCharge;
+      Information = ObpAllocateObject(v13, PreviousMode, v10, (UNICODE_STRING *)ListEntry, 24, &v41, 0LL);
       if ( Information >= 0 )
       {
         v31 = v41;

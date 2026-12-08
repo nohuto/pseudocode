@@ -14,5 +14,5 @@ PVOID __stdcall RtlCreateHeap(
         PVOID Lock,
         PRTL_HEAP_PARAMETERS Parameters)
 {
-  return (PVOID)RtlpCreateHeap(Flags, (char *)HeapBase, ReserveSize, CommitSize, (__int64)Lock, (__int128 *)Parameters);
+  return (PVOID)RtlpCreateHeap(Flags, (char *)HeapBase, ReserveSize, CommitSize, (__int64)Lock, Parameters);
 }

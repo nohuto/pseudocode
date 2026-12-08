@@ -49,7 +49,7 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStUnmapVirtualRegion(
   signed __int32 v19; // eax
   PMDL *v20; // rdi
   __int64 v21; // rsi
-  PMDL v22; // r15
+  struct _MDL *v22; // r15
   struct _KTHREAD *v23; // rax
   unsigned __int64 v25; // r8
   __int64 v26; // r13
@@ -129,7 +129,7 @@ LABEL_22:
       }
       else
       {
-        SmKmFreeMdlForLock(*(_QWORD *)(v21 + 32), (unsigned int *)v22);
+        SmKmFreeMdlForLock(*(_QWORD *)(v21 + 32), v22);
       }
       *v20 = 0LL;
     }

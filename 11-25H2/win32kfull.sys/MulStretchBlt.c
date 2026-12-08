@@ -35,9 +35,9 @@ __int64 __fastcall MulStretchBlt(
 {
   RECTL *v11; // r14
   unsigned int v12; // edi
-  struct _SURFOBJ *v13; // r15
+  SURFOBJ *v13; // r15
   struct _SURFOBJ *v14; // rsi
-  struct _RECTL v15; // xmm0
+  RECTL v15; // xmm0
   HDEV hdev; // rbx
   LONG right; // eax
   struct _RECTL *v18; // rdx
@@ -168,7 +168,7 @@ LABEL_65:
       goto LABEL_12;
     }
     v11 = &v105;
-    v13 = (struct _SURFOBJ *)((v86 + 24) & -(__int64)(v86 != 0));
+    v13 = (SURFOBJ *)((v86 + 24) & -(__int64)(v86 != 0));
     p_pvScan0 = &v13[-1].pvScan0;
   }
   right = a8->right;
@@ -306,7 +306,7 @@ LABEL_76:
   v14 = v75;
   v11 = &v105;
   v74 = (struct _RECTL *)&v106;
-  v13 = (struct _SURFOBJ *)((v76 + 24) & -(__int64)(v76 != 0));
+  v13 = (SURFOBJ *)((v76 + 24) & -(__int64)(v76 != 0));
   p_pvScan0 = &v13[-1].pvScan0;
 LABEL_5:
   v19 = 1;

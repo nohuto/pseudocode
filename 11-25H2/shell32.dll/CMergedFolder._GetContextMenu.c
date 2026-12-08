@@ -177,8 +177,8 @@ LABEL_30:
           }
           while ( v27 );
         }
-        SafeRelease<IViewSettings>((__int64 *)&v39);
-        SafeRelease<IViewSettings>((__int64 *)&v40);
+        SafeRelease<IViewSettings>((IUnknown *)&v39);
+        SafeRelease<IViewSettings>((IUnknown *)&v40);
         CZeroInitNew::operator delete(v12);
         goto LABEL_37;
       }

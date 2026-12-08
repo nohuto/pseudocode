@@ -56,7 +56,7 @@ __int64 __fastcall WfpAlepAuthorizeConnect(
         _DWORD *a22)
 {
   unsigned __int16 v22; // r15
-  __int64 v25; // rcx
+  _DWORD *v25; // rcx
   char v26; // r12
   char *v27; // rbx
   ULONG_PTR *v28; // r13
@@ -197,7 +197,7 @@ __int64 __fastcall WfpAlepAuthorizeConnect(
   __int128 v165; // [rsp+1E8h] [rbp+E0h]
 
   v22 = a2;
-  v25 = (__int64)a20;
+  v25 = a20;
   v26 = 0;
   v134 = a9;
   v140 = a10;
@@ -226,7 +226,7 @@ __int64 __fastcall WfpAlepAuthorizeConnect(
   if ( a16 && v30 && (!*(_DWORD *)(v30 + 464) || !*(_QWORD *)(v30 + 472)) )
   {
     *a20 = 4097;
-    PeerInformationForPeerName = WfpReportSysErrorAsNtStatus(v25, "WfpAlepAuthorizeConnect", -1073741790);
+    PeerInformationForPeerName = WfpReportSysErrorAsNtStatus((__int64)v25, "WfpAlepAuthorizeConnect", -1073741790);
     v55 = PeerInformationForPeerName;
     goto LABEL_68;
   }

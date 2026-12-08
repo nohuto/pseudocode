@@ -9,8 +9,8 @@
  */
 
 __int64 __fastcall CSimpleTempAppVisual::CreateInstance(
-        struct tagRECT *a1,
-        struct tagRECT *a2,
+        const struct tagRECT *a1,
+        const struct tagRECT *a2,
         const enum TEMPORARY_APP_VISUAL_TYPE *a3,
         HWND *a4,
         HWND *a5,
@@ -27,8 +27,8 @@ __int64 __fastcall CSimpleTempAppVisual::CreateInstance(
   Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&a8);
   v13 = Microsoft::WRL::Details::MakeAndInitialize<CSimpleTempAppVisual,CSimpleTempAppVisual,tagRECT const &,tagRECT const &,enum TEMPORARY_APP_VISUAL_TYPE const &,HWND__ * const &,HWND__ * const &,IApplicationView * &>(
           (__int64 *)&a8,
-          a1,
-          a2,
+          (struct tagRECT *)a1,
+          (struct tagRECT *)a2,
           a3,
           a4,
           a5,

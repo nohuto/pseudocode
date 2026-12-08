@@ -28,7 +28,7 @@ __int64 __fastcall NtfsSetDaxAllocAlignmentHint(__int64 a1, _IRP *a2)
   int v12; // ecx
   __int64 v13; // r8
   ULONG v14; // edx
-  unsigned int v15; // ecx
+  ULONG v15; // ecx
   ULONG Flags; // ecx
   ULONG v17; // r8d
   int v18; // eax

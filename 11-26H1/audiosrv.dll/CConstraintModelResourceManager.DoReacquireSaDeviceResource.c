@@ -123,11 +123,11 @@ __int64 __fastcall CConstraintModelResourceManager::DoReacquireSaDeviceResource(
     (_RTL_CRITICAL_SECTION *)this + 2);
   if ( !*((_DWORD *)a3 + 118) )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_ddI(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)WPP_GLOBAL_Control, v12, v4, 0, **a3);
+      WPP_SF_ddI(WPP_GLOBAL_Control->Logger, (__int64)WPP_GLOBAL_Control, v12, v4, 0, **a3);
     }
     v13 = (struct CEndpointCharacteristics *)*((_QWORD *)this + 15);
     v39 = v13;
@@ -330,13 +330,13 @@ LABEL_37:
   }
 LABEL_60:
   if ( !*((_DWORD *)a3 + 118)
-    && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(v34) = EndpointCharacteristics;
     LODWORD(v33) = 0;
-    WPP_SF_ddID(*((_QWORD *)WPP_GLOBAL_Control + 2), v16, v17, v4, v33, **a3, v34);
+    WPP_SF_ddID(WPP_GLOBAL_Control->Logger, v16, v17, v4, v33, **a3, v34);
   }
   ResourceHandleInfo::~ResourceHandleInfo((ResourceHandleInfo *)&v45);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v44);

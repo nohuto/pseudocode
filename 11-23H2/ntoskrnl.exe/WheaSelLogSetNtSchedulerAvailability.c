@@ -33,7 +33,7 @@ _QWORD *__fastcall WheaSelLogSetNtSchedulerAvailability(__int64 a1)
   v3 = 0LL;
   _disable();
   AbEntrySummary = v2->AbEntrySummary;
-  if ( v2->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v2)) != 0 )
+  if ( v2->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v2)) != 0 )
   {
     _BitScanForward(&v5, AbEntrySummary);
     v13 = v5;
@@ -79,7 +79,7 @@ _QWORD *__fastcall WheaSelLogSetNtSchedulerAvailability(__int64 a1)
   WheapSelLogSetNtSchedulerAvailabilityNoLock();
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&WheaIpmiContextLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&WheaIpmiContextLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&WheaIpmiContextLock);
   }
   KeAbPostRelease((ULONG_PTR)&WheaIpmiContextLock);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

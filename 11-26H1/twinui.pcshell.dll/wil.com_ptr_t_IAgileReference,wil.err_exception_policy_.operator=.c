@@ -14,18 +14,18 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 *__fastcall wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=(__int64 *a1, __int64 *a2)
+__int64 *__fastcall wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=(RTL_SRWLOCK *a1, __int64 *a2)
 {
-  __int64 v3; // rax
-  __int64 v4; // rcx
+  void *v3; // rax
+  PVOID Ptr; // rcx
 
-  v3 = *a2;
+  v3 = (void *)*a2;
   *a2 = 0LL;
-  v4 = *a1;
-  *a1 = v3;
-  if ( v4 )
+  Ptr = a1->Ptr;
+  a1->Ptr = v3;
+  if ( Ptr )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+    (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
   }
-  return a1;
+  return (__int64 *)a1;
 }

@@ -26,7 +26,7 @@ __int64 __fastcall DragViewTracker::BeginOperation(
   struct _GUID v12; // [rsp+28h] [rbp-70h] BYREF
   __int64 v13; // [rsp+38h] [rbp-60h] BYREF
   int v14; // [rsp+40h] [rbp-58h]
-  __int128 v15; // [rsp+44h] [rbp-54h]
+  struct _GUID v15; // [rsp+44h] [rbp-54h]
   __int64 v16; // [rsp+54h] [rbp-44h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
 
@@ -40,7 +40,7 @@ __int64 __fastcall DragViewTracker::BeginOperation(
       v14 = 0;
       v16 = 0LL;
       v12 = *a2;
-      v15 = (__int128)*a3;
+      v15 = *a3;
       Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=(&v13, (__int64)a4);
       AcquireSRWLockExclusive(this + 9);
       try

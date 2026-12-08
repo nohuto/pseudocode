@@ -19,7 +19,7 @@ __int64 __fastcall xxxHandleDestroyGhostWindow(struct tagWND *a1)
   __int64 v5; // rax
   struct tagWND *v6; // rbx
   __int64 v7; // rdx
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = 0;
   v3 = RemoveGhostProp(a1);
@@ -37,7 +37,7 @@ __int64 __fastcall xxxHandleDestroyGhostWindow(struct tagWND *a1)
   v6 = (struct tagWND *)v5;
   if ( v5 )
   {
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v5);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v5);
     if ( v2 )
     {
       RemoveFrostProp(v6);
@@ -47,7 +47,7 @@ __int64 __fastcall xxxHandleDestroyGhostWindow(struct tagWND *a1)
       RemoveGhostProp(v6);
     }
     xxxHideGhostWindow(a1, v6);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v7);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v7);
   }
   return 0LL;
 }

@@ -8,7 +8,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CManageLibraryLocationBase::IsCurrentSaveLocation(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall CManageLibraryLocationBase::IsCurrentSaveLocation(__int64 a1, struct IShellItem *a2, int a3)
 {
   unsigned int v3; // ebx
   __int64 v5; // rdx
@@ -31,7 +31,11 @@ __int64 __fastcall CManageLibraryLocationBase::IsCurrentSaveLocation(__int64 a1,
       return v3;
     }
   }
-  if ( (*(int (__fastcall **)(__int64, __int64, __int64, int *))(*(_QWORD *)a2 + 56LL))(a2, v5, 0x10000000LL, &v7) >= 0
+  if ( ((int (__fastcall *)(struct IShellItem *, __int64, __int64, int *))a2->lpVtbl->Compare)(
+         a2,
+         v5,
+         0x10000000LL,
+         &v7) >= 0
     && !v7 )
   {
     return 1;

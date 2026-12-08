@@ -27,7 +27,7 @@ __int16 __fastcall KiPrepareUpdateCoresHeteroMask(
         unsigned __int16 *a13)
 {
   __int64 v13; // rsi
-  unsigned __int16 *v14; // rbx
+  _KSTATIC_AFFINITY_BLOCK *v14; // rbx
   int v15; // ecx
   unsigned __int8 v16; // di
   unsigned __int8 v17; // r12
@@ -49,17 +49,17 @@ __int16 __fastcall KiPrepareUpdateCoresHeteroMask(
   unsigned __int8 v33; // al
   unsigned __int8 v34; // cl
   unsigned __int8 v35; // al
-  __int64 v36; // rax
+  unsigned __int64 v36; // rax
   unsigned __int16 *v37; // r13
   int v38; // eax
   int v39; // ebx
   __int64 v40; // r15
-  unsigned __int16 *v41; // r12
+  _KSTATIC_AFFINITY_BLOCK *v41; // r12
   int v42; // esi
   unsigned __int8 v43; // cl
   unsigned __int8 v44; // al
   unsigned __int8 v45; // al
-  __int64 v46; // rax
+  unsigned __int64 v46; // rax
   unsigned __int16 *v47; // rsi
   unsigned __int16 *v48; // r12
   int v49; // edi
@@ -68,34 +68,34 @@ __int16 __fastcall KiPrepareUpdateCoresHeteroMask(
   __int64 v52; // rbx
   __int64 v53; // rdi
   unsigned __int16 *v54; // r8
-  __int64 v55; // rcx
-  __int64 v56; // rcx
+  _KSTATIC_AFFINITY_BLOCK *v55; // rcx
+  _KSTATIC_AFFINITY_BLOCK *v56; // rcx
   unsigned __int16 *v57; // r8
-  unsigned __int16 *v58; // r8
-  __int64 v59; // rcx
-  __int64 v60; // rcx
-  __int64 v61; // rcx
+  unsigned __int16 *p_Count; // r8
+  _KSTATIC_AFFINITY_BLOCK *v59; // rcx
+  _KSTATIC_AFFINITY_BLOCK *v60; // rcx
+  _KSTATIC_AFFINITY_BLOCK *v61; // rcx
   unsigned int v64; // [rsp+24h] [rbp-DCh] BYREF
   int v65; // [rsp+28h] [rbp-D8h]
   int v66; // [rsp+2Ch] [rbp-D4h]
   int v67; // [rsp+30h] [rbp-D0h]
   unsigned __int16 *v68; // [rsp+38h] [rbp-C8h]
-  unsigned __int16 *v69; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v70; // [rsp+48h] [rbp-B8h]
+  _KSTATIC_AFFINITY_BLOCK *v69; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned __int64 v70; // [rsp+48h] [rbp-B8h]
   __int16 v71; // [rsp+50h] [rbp-B0h]
   int v72; // [rsp+52h] [rbp-AEh]
   __int16 v73; // [rsp+56h] [rbp-AAh]
-  unsigned __int16 *v74; // [rsp+58h] [rbp-A8h]
+  _KSTATIC_AFFINITY_BLOCK *v74; // [rsp+58h] [rbp-A8h]
   unsigned __int16 *v75; // [rsp+60h] [rbp-A0h]
-  unsigned __int16 *v76; // [rsp+68h] [rbp-98h]
+  _KSTATIC_AFFINITY_BLOCK *v76; // [rsp+68h] [rbp-98h]
   unsigned __int16 *v77; // [rsp+70h] [rbp-90h]
   unsigned __int16 *v78; // [rsp+78h] [rbp-88h]
   __int64 v79; // [rsp+80h] [rbp-80h]
   _QWORD v80[34]; // [rsp+90h] [rbp-70h] BYREF
 
   v13 = a2;
-  v14 = a8;
-  v74 = a9;
+  v14 = (_KSTATIC_AFFINITY_BLOCK *)a8;
+  v74 = (_KSTATIC_AFFINITY_BLOCK *)a9;
   v75 = a10;
   v68 = a11;
   v77 = a12;
@@ -105,7 +105,7 @@ __int16 __fastcall KiPrepareUpdateCoresHeteroMask(
   v72 = 0;
   v73 = 0;
   v66 = a4;
-  v76 = a8;
+  v76 = (_KSTATIC_AFFINITY_BLOCK *)a8;
   LODWORD(v80[0]) = 2097153;
   memset((char *)v80 + 4, 0, 0x104uLL);
   v15 = *(_DWORD *)(a6 + 4);
@@ -140,7 +140,7 @@ __int16 __fastcall KiPrepareUpdateCoresHeteroMask(
         {
           if ( a1 )
           {
-            KeAddProcessorAffinityEx(v74, v20);
+            KeAddProcessorAffinityEx(&v74->KeFlushTbAffinity.Count, v20);
             v27 = *(_BYTE *)(a6 + 4 * v23 + 25);
             v28 = v19;
             if ( v19 >= v27 )
@@ -157,7 +157,7 @@ __int16 __fastcall KiPrepareUpdateCoresHeteroMask(
           }
           else
           {
-            KeAddProcessorAffinityEx(v76, v20);
+            KeAddProcessorAffinityEx(&v76->KeFlushTbAffinity.Count, v20);
             v34 = *(_BYTE *)(a6 + 4 * v23 + 24);
             v35 = v16;
             if ( v16 >= v34 )
@@ -184,12 +184,12 @@ __int16 __fastcall KiPrepareUpdateCoresHeteroMask(
   {
     if ( (unsigned int)KeIsEmptyAffinityEx(v14) )
     {
-      KiCopyAffinityEx((__int64)v14, v14[1], (unsigned __int16 *)v80);
+      KiCopyAffinityEx(v14, v14->KeFlushTbAffinity.Size, (unsigned __int16 *)v80);
       v30 = v65;
       v70 = v80[1];
-      v69 = (unsigned __int16 *)v80;
+      v69 = (_KSTATIC_AFFINITY_BLOCK *)v80;
       v71 = 0;
-      while ( !(unsigned int)KeEnumerateNextProcessor(&v64, &v69) )
+      while ( !(unsigned int)KeEnumerateNextProcessor(&v64, (unsigned __int16 **)&v69) )
       {
         v31 = *(_BYTE *)(a6 + 4LL * (a5 + v30 * v64) + 24);
         v32 = v16;
@@ -206,14 +206,14 @@ __int16 __fastcall KiPrepareUpdateCoresHeteroMask(
         v17 = v33;
       }
     }
-    v36 = *((_QWORD *)v14 + 1);
+    v36 = v14->KeFlushTbAffinity.Bitmap[0];
     v71 = 0;
     v37 = v75;
     v70 = v36;
     v69 = v14;
     while ( 1 )
     {
-      v38 = KeEnumerateNextProcessor(&v64, &v69);
+      v38 = KeEnumerateNextProcessor(&v64, (unsigned __int16 **)&v69);
       if ( v38 )
       {
         goto LABEL_59;
@@ -240,12 +240,12 @@ LABEL_39:
   v41 = v74;
   if ( (unsigned int)KeIsEmptyAffinityEx(v74) )
   {
-    KiCopyAffinityEx((__int64)v74, v74[1], (unsigned __int16 *)v80);
+    KiCopyAffinityEx(v74, v74->KeFlushTbAffinity.Size, (unsigned __int16 *)v80);
     v42 = v65;
     v70 = v80[1];
-    v69 = (unsigned __int16 *)v80;
+    v69 = (_KSTATIC_AFFINITY_BLOCK *)v80;
     v71 = 0;
-    while ( !(unsigned int)KeEnumerateNextProcessor(&v64, &v69) )
+    while ( !(unsigned int)KeEnumerateNextProcessor(&v64, (unsigned __int16 **)&v69) )
     {
       v43 = *(_BYTE *)(a6 + 4LL * (a5 + v42 * v64) + 25);
       v44 = v19;
@@ -262,7 +262,7 @@ LABEL_39:
       v18 = v45;
     }
   }
-  v46 = *((_QWORD *)v41 + 1);
+  v46 = v41->KeFlushTbAffinity.Bitmap[0];
   v47 = v75;
   v69 = v41;
   v48 = v68;
@@ -270,7 +270,7 @@ LABEL_39:
   v71 = 0;
   while ( 1 )
   {
-    v38 = KeEnumerateNextProcessor(&v64, &v69);
+    v38 = KeEnumerateNextProcessor(&v64, (unsigned __int16 **)&v69);
     if ( v38 )
     {
       break;
@@ -300,31 +300,31 @@ LABEL_59:
   switch ( KiDynamicHeteroCpuPolicy[2 * v66 + v67] )
   {
     case 1:
-      v58 = v77;
+      p_Count = v77;
       goto LABEL_68;
     case 2:
-      v58 = v74;
+      p_Count = &v74->KeFlushTbAffinity.Count;
 LABEL_68:
-      v59 = v13 + 264 * (v67 + 2 * (v66 + 3LL));
-      KiCopyAffinityEx(v59, *(_WORD *)(v59 + 2), v58);
-      v60 = v13 + 264 * (v53 + 2 * (v52 + 10));
-      KiCopyAffinityEx(v60, *(_WORD *)(v60 + 2), v77);
+      v59 = (_KSTATIC_AFFINITY_BLOCK *)(v13 + 264 * (v67 + 2 * (v66 + 3LL)));
+      KiCopyAffinityEx(v59, v59->KeFlushTbAffinity.Size, p_Count);
+      v60 = (_KSTATIC_AFFINITY_BLOCK *)(v13 + 264 * (v53 + 2 * (v52 + 10)));
+      KiCopyAffinityEx(v60, v60->KeFlushTbAffinity.Size, v77);
       v57 = v78;
       goto LABEL_69;
     case 3:
       v54 = v75;
       goto LABEL_64;
     case 4:
-      v54 = v76;
+      v54 = &v76->KeFlushTbAffinity.Count;
 LABEL_64:
-      v55 = v13 + 264 * (v67 + 2 * (v66 + 3LL));
-      KiCopyAffinityEx(v55, *(_WORD *)(v55 + 2), v54);
-      v56 = v13 + 264 * (v53 + 2 * (v52 + 10));
-      KiCopyAffinityEx(v56, *(_WORD *)(v56 + 2), v75);
+      v55 = (_KSTATIC_AFFINITY_BLOCK *)(v13 + 264 * (v67 + 2 * (v66 + 3LL)));
+      KiCopyAffinityEx(v55, v55->KeFlushTbAffinity.Size, v54);
+      v56 = (_KSTATIC_AFFINITY_BLOCK *)(v13 + 264 * (v53 + 2 * (v52 + 10)));
+      KiCopyAffinityEx(v56, v56->KeFlushTbAffinity.Size, v75);
       v57 = v68;
 LABEL_69:
-      v61 = v13 + 264 * (v53 + 2 * (v52 + 17));
-      LOWORD(v38) = KiCopyAffinityEx(v61, *(_WORD *)(v61 + 2), v57);
+      v61 = (_KSTATIC_AFFINITY_BLOCK *)(v13 + 264 * (v53 + 2 * (v52 + 17)));
+      LOWORD(v38) = KiCopyAffinityEx(v61, v61->KeFlushTbAffinity.Size, v57);
       break;
   }
   return v38;

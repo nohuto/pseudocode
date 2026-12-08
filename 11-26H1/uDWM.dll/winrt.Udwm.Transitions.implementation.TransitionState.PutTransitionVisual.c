@@ -13,13 +13,15 @@ void __fastcall winrt::Udwm::Transitions::implementation::TransitionState::PutTr
         struct CTopLevelWindow3D *a2)
 {
   __int64 *v3; // rax
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v4; // [rsp+30h] [rbp+8h] BYREF
   struct CTopLevelWindow3D *v5; // [rsp+38h] [rbp+10h] BYREF
 
   v5 = a2;
-  v3 = winrt::make<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,CTopLevelWindow3D * &>(&v4, &v5);
+  v3 = winrt::make<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,CTopLevelWindow3D * &>(
+         (__int64 *)&v4,
+         &v5);
   winrt::Udwm::Transitions::TopLevelWindow3DWrapper::operator=((__int64 *)this + 12, v3);
-  if ( v4 )
+  if ( v4.lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v4);
   }

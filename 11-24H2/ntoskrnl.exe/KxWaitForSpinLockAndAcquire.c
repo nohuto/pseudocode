@@ -38,7 +38,7 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-__int64 __fastcall KxWaitForSpinLockAndAcquire(volatile signed __int32 *a1)
+__int64 __fastcall KxWaitForSpinLockAndAcquire(struct _LIST_ENTRY *a1)
 {
   unsigned int v2; // ebx
 
@@ -56,6 +56,6 @@ __int64 __fastcall KxWaitForSpinLockAndAcquire(volatile signed __int32 *a1)
       _mm_pause();
     }
   }
-  while ( *(_QWORD *)a1 || _interlockedbittestandset64(a1, 0LL) );
+  while ( a1->Flink || _interlockedbittestandset64((volatile signed __int32 *)a1, 0LL) );
   return v2;
 }

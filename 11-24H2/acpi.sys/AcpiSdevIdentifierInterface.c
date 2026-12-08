@@ -9,24 +9,26 @@
  *     ACPIInternalGetDeviceExtension
  */
 
-__int64 __fastcall AcpiSdevIdentifierInterface(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall AcpiSdevIdentifierInterface(ULONG_PTR a1, _IO_STACK_LOCATION *a2)
 {
-  __int64 v2; // rbx
+  _LARGE_INTEGER ByteOffset; // rbx
   unsigned int v4; // r8d
   __int64 DeviceExtension; // rax
   __int64 v6; // rdx
 
-  v2 = *(_QWORD *)(a2 + 24);
-  if ( *(_WORD *)(a2 + 16) >= 0x28u )
+  ByteOffset = a2->Parameters.Read.ByteOffset;
+  if ( a2->Parameters.QueryInterface.Size >= 0x28u )
   {
-    if ( *(_WORD *)(a2 + 18)
+    if ( a2->Parameters.QueryInterface.Version
       && (DeviceExtension = ACPIInternalGetDeviceExtension(a1), AcpiCheckSecureDevice(DeviceExtension)) )
     {
-      *(_WORD *)v2 = 40;
-      *(_QWORD *)(v2 + 8) = *(_QWORD *)(a1 + 64);
-      AcpiGetDriverProxyEndpoint((_QWORD *)(v2 + 16), (__int64)AcpiInterfaceDereference);
-      AcpiGetDriverProxyEndpoint((_QWORD *)(v2 + 24), v6);
-      AcpiGetDriverProxyEndpoint((_QWORD *)(v2 + 32), (__int64)AcpiSdevIdentifierInterface_GetIdentifier);
+      *(_WORD *)ByteOffset.QuadPart = 40;
+      *(_QWORD *)(ByteOffset.QuadPart + 8) = *(_QWORD *)(a1 + 64);
+      AcpiGetDriverProxyEndpoint((_QWORD *)(ByteOffset.QuadPart + 16), (__int64)AcpiInterfaceDereference);
+      AcpiGetDriverProxyEndpoint((_QWORD *)(ByteOffset.QuadPart + 24), v6);
+      AcpiGetDriverProxyEndpoint(
+        (_QWORD *)(ByteOffset.QuadPart + 32),
+        (__int64)AcpiSdevIdentifierInterface_GetIdentifier);
     }
     else
     {

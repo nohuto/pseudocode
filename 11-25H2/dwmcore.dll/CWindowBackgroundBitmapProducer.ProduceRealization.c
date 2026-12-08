@@ -65,7 +65,7 @@ __int64 __fastcall CWindowBackgroundBitmapProducer::ProduceRealization(
   __m128 *v32; // rcx
   __int64 v33; // r8
   __int64 v35; // rdx
-  __m128 *v36; // rcx
+  struct CDrawingContext *v36; // rcx
   __int64 v37; // r8
   void (*v38)(void); // rax
   CDrawingContext *v39; // rcx
@@ -228,7 +228,7 @@ LABEL_15:
       484LL,
       (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\resources\\windowbackgroundtreatment.cpp",
       (const char *)(unsigned int)v25);
-    v36 = (__m128 *)a2;
+    v36 = a2;
     goto LABEL_26;
   }
   v26 = (*(__int64 (__fastcall **)(_QWORD, struct CDrawingContext *, unsigned int *, _QWORD))(**(_QWORD **)(*((_QWORD *)this + 9) + 72LL)
@@ -247,7 +247,7 @@ LABEL_15:
       (const char *)(unsigned int)v26);
     CDrawingContext::PopTransformInternal(a2, 1);
 LABEL_26:
-    CDrawingContext::PopLayer(v36, v35, v37);
+    CDrawingContext::PopLayer((__m128 *)v36, v35, v37);
     if ( !*(_QWORD *)&v50 )
     {
       return v13;

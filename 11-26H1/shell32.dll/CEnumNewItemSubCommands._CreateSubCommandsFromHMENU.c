@@ -25,7 +25,7 @@ __int64 __fastcall CEnumNewItemSubCommands::_CreateSubCommandsFromHMENU(
   UINT v9; // edi
   const struct _GUID *v11; // rcx
   tagMENUITEMINFOW mii; // [rsp+40h] [rbp-C0h] BYREF
-  void *v13[2]; // [rsp+90h] [rbp-70h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+90h] [rbp-70h] BYREF
   struct _GUID v14; // [rsp+A0h] [rbp-60h] BYREF
   unsigned __int16 v15[264]; // [rsp+E0h] [rbp-20h] BYREF
 
@@ -74,13 +74,13 @@ LABEL_7:
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_62059635>::__private_IsEnabled(`wil::Feature<__WilFeatureTraits_Feature_62059635>::GetImpl'::`2'::impl) )
       {
-        v13[0] = 0LL;
-        Error = CNewItemSubCommand::s_CreateSeparatorInstance(v11, v13);
+        v13.Ptr = 0LL;
+        Error = CNewItemSubCommand::s_CreateSeparatorInstance(v11, (void **)&v13);
         if ( Error >= 0 )
         {
-          Error = ((__int64 (__fastcall *)(struct IObjectCollection *, void *))a2->lpVtbl->AddObject)(a2, v13[0]);
+          Error = ((__int64 (__fastcall *)(struct IObjectCollection *, ULONGLONG))a2->lpVtbl->AddObject)(a2, v13.Ptr);
         }
-        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)v13);
+        wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&v13);
       }
     }
     else
@@ -92,15 +92,21 @@ LABEL_7:
                 0LL);
       if ( Error >= 0 )
       {
-        v13[0] = 0LL;
-        Error = CNewItemSubCommand::s_CreateInstance((const char *)&v14, v15, mii.hbmpItem, mii.wID - 1, &v14, v13);
+        v13.Ptr = 0LL;
+        Error = CNewItemSubCommand::s_CreateInstance(
+                  (const char *)&v14,
+                  v15,
+                  mii.hbmpItem,
+                  mii.wID - 1,
+                  &v14,
+                  (void **)&v13);
         if ( Error >= 0 )
         {
-          Error = ((__int64 (__fastcall *)(struct IObjectCollection *, void *))a2->lpVtbl->AddObject)(a2, v13[0]);
+          Error = ((__int64 (__fastcall *)(struct IObjectCollection *, ULONGLONG))a2->lpVtbl->AddObject)(a2, v13.Ptr);
         }
-        if ( v13[0] )
+        if ( v13.Ptr )
         {
-          (*(void (__fastcall **)(void *))(*(_QWORD *)v13[0] + 16LL))(v13[0]);
+          (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v13.Ptr + 16LL))(v13.Ptr);
         }
       }
     }

@@ -60,7 +60,7 @@ __int64 __fastcall CLockScreenApplicationFlyout::_s_ShowFlyout(
       *((_DWORD *)v16 + 153) = v17;
       if ( a6 )
       {
-        v13 = _AllocString<CTCoAllocPolicy>(v17, v15, a6, (_QWORD *)v16 + 10);
+        v13 = _AllocString<CTCoAllocPolicy>(v17, v15, a6, (HSTRING_HEADER *)((char *)v16 + 80));
       }
       if ( v13 >= 0 )
       {
@@ -83,7 +83,7 @@ __int64 __fastcall CLockScreenApplicationFlyout::_s_ShowFlyout(
           v21 = (const WCHAR *)*((_QWORD *)v16 + 8);
           if ( v21 )
           {
-            v13 = _AllocString<CTCoAllocPolicy>(v20, v18, v21, a9);
+            v13 = _AllocString<CTCoAllocPolicy>(v20, v18, v21, (HSTRING_HEADER *)a9);
           }
           if ( v13 >= 0 )
           {

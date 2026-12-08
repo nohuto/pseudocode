@@ -286,7 +286,7 @@ LABEL_54:
   {
     MxInstallMoreMemory(14);
   }
-  if ( !(unsigned int)MmInitializeProcessor((__int64)KeGetCurrentPrcb()) )
+  if ( !(unsigned int)MmInitializeProcessor(KeGetCurrentPrcb()) )
   {
     MxInstallMoreMemory(15);
   }

@@ -168,7 +168,7 @@ LABEL_58:
   if ( *(_BYTE *)(a1 + 46) && ((unsigned int)(v14 + 2147024894) <= 1 || v14 == -2147023728) )
   {
     memset(&ppszPathOut, 0, sizeof(ppszPathOut));
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&ppszPathOut);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&ppszPathOut);
     v16 = *(const WCHAR **)(a1 + 72);
     *(_QWORD *)&ppszPathOut.Reserved.Reserved2[8] = -1LL;
     *(_QWORD *)&ppszPathOut.Reserved.Reserved2[16] = -1LL;
@@ -202,7 +202,7 @@ LABEL_58:
       (__int64)"ShellCommonDesktopBase\\Internal\\ShellCommonDesktopBase\\Inc\\tiles\\ShellMRTHelper.h",
       (const char *)(unsigned int)v17);
 LABEL_12:
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&ppszPathOut);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&ppszPathOut);
     goto LABEL_72;
   }
   if ( v14 >= 0 )

@@ -68,7 +68,7 @@ __int64 __fastcall MiCombineInitialInstance(__int64 a1, __int64 a2, __int64 a3)
   unsigned __int64 v21; // rdx
   __int64 v22; // rcx
   int v23; // edi
-  BOOL v24; // edi
+  _BOOL8 v24; // rdi
   __int64 v25; // rax
   unsigned __int64 v26; // rsi
   __int64 v27; // rdi
@@ -199,7 +199,7 @@ __int64 __fastcall MiCombineInitialInstance(__int64 a1, __int64 a2, __int64 a3)
   *((_OWORD *)v51 + 2) = 0LL;
   *((_OWORD *)v12 + 1) = 0LL;
   v84 = (__int64 *)(v3 + 16);
-  MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(v3 + 16));
+  MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v3 + 16));
   v14 = v13 * (v10 >> 4);
   v59 = v14;
   v69 = (_BYTE *)(v5 + 34);
@@ -380,7 +380,7 @@ LABEL_31:
           *v29 &= 0xC000000000000000uLL;
           MiPfnReferenceCountIsZero(v5, v60);
           _InterlockedAnd64(v29, 0x7FFFFFFFFFFFFFFFuLL);
-          MiLockAndDecrementShareCount(48 * v44 - 0x220000000000LL, 0);
+          MiLockAndDecrementShareCount((struct _KTHREAD *)(48 * v44 - 0x220000000000LL), 0);
 LABEL_43:
           if ( v26 )
           {

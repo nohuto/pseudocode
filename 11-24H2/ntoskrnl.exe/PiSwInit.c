@@ -18,16 +18,16 @@ __int64 PiSwInit()
   PiSwDeviceInstanceTable.TableContext = 0LL;
   PiSwDeviceInstanceTable.BalancedRoot.Parent = (_RTL_BALANCED_LINKS *)&PiSwDeviceInstanceTable;
   PiSwDeviceInstanceTable.CompareRoutine = (_RTL_GENERIC_COMPARE_RESULTS (__fastcall *)(_RTL_AVL_TABLE *, void *, void *))PiSwDeviceCompareObjects;
-  PiSwDeviceInstanceTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))&PiSwAllocateGenericTableEntry;
-  PiSwDeviceInstanceTable.FreeRoutine = (void (__fastcall *)(_RTL_AVL_TABLE *, void *))&PiSwFreeGenericTableEntry;
+  PiSwDeviceInstanceTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))PiSwAllocateGenericTableEntry;
+  PiSwDeviceInstanceTable.FreeRoutine = (void (__fastcall *)(_RTL_AVL_TABLE *, void *))PiSwFreeGenericTableEntry;
   memset_0(&PiSwBusRelationsTable, 0, sizeof(PiSwBusRelationsTable));
   PiSwBusRelationsTable.TableContext = 0LL;
   PiSwBusRelationsTable.CompareRoutine = (_RTL_GENERIC_COMPARE_RESULTS (__fastcall *)(_RTL_AVL_TABLE *, void *, void *))PiSwBusRelationsCompareInstancePath;
   PiSwBusRelationsTable.BalancedRoot.Parent = (_RTL_BALANCED_LINKS *)&PiSwBusRelationsTable;
   qword_140F8AE58 = (__int64)&PiSwGlobalPdoAssociationList;
   PiSwGlobalPdoAssociationList = (__int64)&PiSwGlobalPdoAssociationList;
-  PiSwBusRelationsTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))&PiSwAllocateGenericTableEntry;
-  PiSwBusRelationsTable.FreeRoutine = (void (__fastcall *)(_RTL_AVL_TABLE *, void *))&PiSwFreeGenericTableEntry;
+  PiSwBusRelationsTable.AllocateRoutine = (void *(__fastcall *)(_RTL_AVL_TABLE *, unsigned int))PiSwAllocateGenericTableEntry;
+  PiSwBusRelationsTable.FreeRoutine = (void (__fastcall *)(_RTL_AVL_TABLE *, void *))PiSwFreeGenericTableEntry;
   result = ExInitializeResourceLite2(&PiSwLockObj, -1);
   if ( (int)result >= 0 )
   {

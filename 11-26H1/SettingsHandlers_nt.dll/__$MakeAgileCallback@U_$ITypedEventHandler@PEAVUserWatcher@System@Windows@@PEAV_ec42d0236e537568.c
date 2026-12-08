@@ -23,7 +23,10 @@ __int64 *__fastcall ___MakeAgileCallback_U__ITypedEventHandler_PEAVUserWatcher_S
 
   v9 = *a3;
   v10 = *a2;
-  v4 = _lambda_88f340da8e3d9318e274dc95da2b1a9f_::_lambda_88f340da8e3d9318e274dc95da2b1a9f_(v7, &v10, &v9);
+  v4 = _lambda_88f340da8e3d9318e274dc95da2b1a9f_::_lambda_88f340da8e3d9318e274dc95da2b1a9f_(
+         (HSTRING_HEADER *)v7,
+         &v10,
+         &v9);
   Microsoft::WRL::Callback<Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::ITypedEventHandler<Windows::System::UserWatcher *,Windows::System::UserChangedEventArgs *>,Microsoft::WRL::FtmBase>,_lambda_88f340da8e3d9318e274dc95da2b1a9f_>(
     a1,
     v4);

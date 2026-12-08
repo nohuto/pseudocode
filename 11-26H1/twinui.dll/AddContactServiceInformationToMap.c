@@ -18,7 +18,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall AddContactServiceInformationToMap(__int64 *a1, __int64 a2)
+__int64 __fastcall AddContactServiceInformationToMap(struct IPropertyStore *a1, __int64 a2)
 {
   int v3; // ebx
   const WCHAR *v4; // rsi
@@ -27,7 +27,7 @@ __int64 __fastcall AddContactServiceInformationToMap(__int64 *a1, __int64 a2)
   _BYTE v8[8]; // [rsp+20h] [rbp-E0h] BYREF
   LONG v9; // [rsp+28h] [rbp-D8h] BYREF
   ULONG v10; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 *v11; // [rsp+38h] [rbp-C8h] BYREF
+  struct IPropertyStore *v11; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v12; // [rsp+40h] [rbp-C0h] BYREF
   LPWSTR lpsz; // [rsp+48h] [rbp-B8h] BYREF
   DWORD cchLength[2]; // [rsp+50h] [rbp-B0h]
@@ -44,7 +44,7 @@ __int64 __fastcall AddContactServiceInformationToMap(__int64 *a1, __int64 a2)
   v11 = a1;
   if ( a1 )
   {
-    (*(void (__fastcall **)(__int64 *))(*a1 + 8))(a1);
+    ((void (__fastcall *)(struct IPropertyStore *))a1->lpVtbl->AddRef)(a1);
   }
   lpsz = 0LL;
   *(_QWORD *)cchLength = 0LL;
@@ -75,7 +75,10 @@ __int64 __fastcall AddContactServiceInformationToMap(__int64 *a1, __int64 a2)
         v9 = 0;
         *(GUID *)&v22.Reserved.Reserved1 = PKEY_Contact_ConnectedServiceSupportedActions.fmtid;
         *(_DWORD *)&v22.Reserved.Reserved2[16] = PKEY_Contact_ConnectedServiceSupportedActions.pid;
-        v3 = wil::PropertyStoreHelperBase<IPropertyStore>::GetUInt32<_tagpropertykey>(&v11, (__int128 *)&v22, &v9);
+        v3 = wil::PropertyStoreHelperBase<IPropertyStore>::GetUInt32<_tagpropertykey>(
+               (__int64 **)&v11,
+               (__int128 *)&v22,
+               &v9);
         if ( v3 >= 0 )
         {
           pszSource = 0LL;

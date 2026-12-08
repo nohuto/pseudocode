@@ -161,7 +161,7 @@ LABEL_18:
       SchedulerAssist[5] &= v37;
       if ( v38 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
@@ -246,7 +246,7 @@ LABEL_18:
   Irp->ThreadListEntry.Blink = p_SystemCallNumber;
   Flink->Blink = p_ThreadListEntry;
   p_SystemCallNumber->Flink = p_ThreadListEntry;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     KiReleaseSpinLockInstrumented((volatile signed __int64 *)&Thread[1].WaitBlock[0].Thread, retaddr);
   }
@@ -266,7 +266,7 @@ LABEL_18:
       v41[5] &= v42;
       if ( v38 )
       {
-        KiRemoveSystemWorkPriorityKick(v40);
+        KiRemoveSystemWorkPriorityKick((__int64)v40);
       }
     }
   }

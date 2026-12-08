@@ -10,5 +10,5 @@
 int SystemSettings::Accessibility::_dynamic_initializer_for__c_brailleTextFormattingResourceIdPrefix2__()
 {
   std::wstring::wstring(qword_18042DD00, L"SystemSettings_Accessibility_Braille_Text_Formatting2_");
-  return atexit((void (__cdecl *)())SystemSettings::Accessibility::_dynamic_atexit_destructor_for__c_brailleTextFormattingResourceIdPrefix2__);
+  return atexit(SystemSettings::Accessibility::_dynamic_atexit_destructor_for__c_brailleTextFormattingResourceIdPrefix2__);
 }

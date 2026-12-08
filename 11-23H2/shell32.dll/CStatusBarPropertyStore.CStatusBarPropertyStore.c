@@ -25,9 +25,9 @@ CStatusBarPropertyStore *__fastcall CStatusBarPropertyStore::CStatusBarPropertyS
     ((void (__fastcall *)(struct IShellItem2 *))a2->lpVtbl->AddRef)(a2);
   }
   *((_QWORD *)this + 3) = 0LL;
-  ATL::CComPtr<IShellItemArray>::CComPtr<IShellItemArray>((_QWORD *)this + 4, (__int64)a3);
+  ATL::CComPtr<IShellItemArray>::CComPtr<IShellItemArray>((_QWORD *)this + 4, a3);
   *((_DWORD *)this + 10) = a4;
-  ATL::CComPtr<IShellItemArray>::CComPtr<IShellItemArray>((_QWORD *)this + 6, (__int64)a5);
+  ATL::CComPtr<IShellItemArray>::CComPtr<IShellItemArray>((_QWORD *)this + 6, a5);
   *((_DWORD *)this + 14) = a6;
   *((struct _tagpropertykey *)this + 3) = *a7;
   return this;

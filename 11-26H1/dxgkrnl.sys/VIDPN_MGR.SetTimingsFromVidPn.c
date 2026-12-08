@@ -249,7 +249,7 @@ __int64 __fastcall VIDPN_MGR::SetTimingsFromVidPn(
   unsigned int v163; // [rsp+98h] [rbp-68h] BYREF
   unsigned __int64 v164; // [rsp+A0h] [rbp-60h] BYREF
   int v165; // [rsp+A8h] [rbp-58h] BYREF
-  unsigned int v166; // [rsp+ACh] [rbp-54h] BYREF
+  int v166; // [rsp+ACh] [rbp-54h] BYREF
   struct DXGDEVICE *v167; // [rsp+B0h] [rbp-50h]
   VIDPN_MGR *v168; // [rsp+B8h] [rbp-48h]
   __int64 v169; // [rsp+C0h] [rbp-40h]

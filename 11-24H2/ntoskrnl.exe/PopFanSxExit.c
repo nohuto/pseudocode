@@ -21,7 +21,7 @@ __int64 PopFanSxExit()
       *(_QWORD *)(i + 208) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
       *(_BYTE *)(i + 200) = 0;
     }
-    PopReleaseRwLock((signed __int64 *)(i + 400));
+    PopReleaseRwLock((UNICODE_STRING *)(i + 400));
   }
-  return PopReleaseRwLock(&PopPolicyDeviceLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
 }

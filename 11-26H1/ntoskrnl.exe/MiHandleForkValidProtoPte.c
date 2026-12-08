@@ -21,7 +21,7 @@ __int64 __fastcall MiHandleForkValidProtoPte(__int64 a1, unsigned __int64 a2)
 {
   __int64 v3; // r13
   __int64 v4; // rsi
-  __int64 v5; // rbp
+  unsigned __int64 v5; // rbp
   __int64 v6; // r12
   unsigned __int8 WsleContents; // al
   __int64 *v8; // r15
@@ -37,7 +37,7 @@ __int64 __fastcall MiHandleForkValidProtoPte(__int64 a1, unsigned __int64 a2)
   int v18; // eax
   __int64 PerSessionProtoPte; // rax
   __int64 v20; // rsi
-  unsigned __int64 v21; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v21; // [rsp+70h] [rbp+8h] BYREF
   __int64 v22; // [rsp+78h] [rbp+10h]
 
   v3 = *(_QWORD *)(a1 + 8);
@@ -59,7 +59,12 @@ __int64 __fastcall MiHandleForkValidProtoPte(__int64 a1, unsigned __int64 a2)
       goto LABEL_4;
     }
 LABEL_7:
-    if ( !(unsigned int)MiReferenceExistingCloneProto(v3 + 1024, v13, *(_DWORD *)(a1 + 248), (_QWORD *)(a1 + 256), &v21) )
+    if ( !(unsigned int)MiReferenceExistingCloneProto(
+                          v3 + 1024,
+                          v13,
+                          *(_DWORD *)(a1 + 248),
+                          (_QWORD *)(a1 + 256),
+                          (unsigned __int64 *)&v21) )
     {
       return MiWriteUselessChildPte(a1, v8);
     }
@@ -92,13 +97,13 @@ LABEL_4:
     return MiWriteUselessChildPte(a1, v8);
   }
 LABEL_14:
-  LODWORD(v21) = 0;
+  v21.Value = 0;
   v20 = *(_QWORD *)(a1 + 328);
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v20 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v21);
+      KeYieldProcessorEx(&v21);
     }
     while ( *(__int64 *)(v20 + 24) < 0 );
   }

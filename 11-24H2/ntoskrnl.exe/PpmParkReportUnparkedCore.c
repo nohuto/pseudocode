@@ -17,14 +17,14 @@ _PPM_IDLE_STATES *__fastcall PpmParkReportUnparkedCore(struct _KPRCB *a1)
   KeTransitionProcessorParkState(a1, 0);
   Number = a1->Number;
   a1->PowerState.Parked = 0;
-  KeInterlockedClearProcessorAffinityEx((__int64)&PpmPerfCoreParkingMask, Number);
-  KeInterlockedClearProcessorAffinityEx((__int64)&PpmParkForceParkingMask, a1->Number);
+  KeInterlockedClearProcessorAffinityEx(&PpmPerfCoreParkingMask, Number);
+  KeInterlockedClearProcessorAffinityEx(&PpmParkForceParkingMask, a1->Number);
   if ( a1->PowerState.SoftParked )
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)&PpmParkSoftParkingMask, a1->Number);
+    KeInterlockedClearProcessorAffinityEx(&PpmParkSoftParkingMask, a1->Number);
     a1->PowerState.SoftParked = 0;
   }
-  PpmEventCoreParkingStateChange((__int64)a1);
+  PpmEventCoreParkingStateChange(a1);
   PpmIdleUpdateProcessorLatencyLimit(a1, 0LL);
   result = a1->PowerState.IdleStates;
   if ( result )

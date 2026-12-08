@@ -21,7 +21,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::GamingExperien
     &v4,
     &winrt::Windows::Internal::GamingExperiences::Posture::implementation::GamingPostureConfiguration::s_lock);
   winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::remove(
-    (__int64)&winrt::Windows::Internal::GamingExperiences::Posture::implementation::GamingPostureConfiguration::s_configurationChangedEvent,
+    (RTL_SRWLOCK *)&winrt::Windows::Internal::GamingExperiences::Posture::implementation::GamingPostureConfiguration::s_configurationChangedEvent,
     a2);
   if ( !winrt::Windows::Internal::GamingExperiences::Posture::implementation::GamingPostureConfiguration::s_configurationChangedEvent )
   {

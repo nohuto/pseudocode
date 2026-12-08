@@ -252,7 +252,7 @@ LABEL_29:
       v50 = 0LL;
       IPSecGetIPsecIPAddrFromPointer(v39, v16, &v50);
       IPSecGetIPsecIPAddrFromPointer(a3, v40, &v52);
-      IpsecReportPacketDropToPktMon((__int64)a9, v11, a4, 0, 1, &v52, &v50, v42, v41, 1, -536838135);
+      IpsecReportPacketDropToPktMon(a9, v11, a4, 0, 1, &v52, &v50, v42, v41, 1, -536838135);
     }
     if ( v38 )
     {

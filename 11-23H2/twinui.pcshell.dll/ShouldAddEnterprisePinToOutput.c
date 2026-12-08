@@ -27,7 +27,7 @@
 
 // Hidden C++ exception states: #wind=4
 char __fastcall ShouldAddEnterprisePinToOutput(
-        __int64 a1,
+        IUnknown *a1,
         const struct _ITEMIDLIST **a2,
         struct IApplicationResolver *a3,
         __int64 a4,
@@ -66,7 +66,7 @@ char __fastcall ShouldAddEnterprisePinToOutput(
   v31[1] = a7;
   v11 = -1;
   v34 = -1;
-  v12 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)a1 + 64LL))(a1, &v34);
+  v12 = ((__int64 (__fastcall *)(IUnknown *, int *))a1->lpVtbl[2].Release)(a1, &v34);
   if ( v12 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(

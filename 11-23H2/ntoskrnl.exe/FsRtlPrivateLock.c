@@ -106,7 +106,7 @@ BOOLEAN __stdcall FsRtlPrivateLock(
   }
   if ( v20 )
   {
-    if ( FsRtlPrivateInsertLock(LockInformation, (__int64)FileObject, &v36) )
+    if ( FsRtlPrivateInsertLock(LockInformation, FileObject, &v36) )
     {
       v21 = Iosb;
       Iosb->Status = 0;
@@ -202,7 +202,7 @@ LABEL_29:
       Irp,
       v21->Status,
       (NTSTATUS *)&CurrentStackLocation,
-      (__int64)FileObject);
+      FileObject);
     v29 = (int)CurrentStackLocation;
     if ( (int)CurrentStackLocation < 0 && v21->Status >= 0 )
     {

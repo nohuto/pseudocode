@@ -52,7 +52,7 @@ void __fastcall CMouseProcessor::ProcessMouseEvent(CMouseProcessor *this)
   _BYTE *v16; // rbx
   __int64 v17; // rdx
   int v18; // eax
-  unsigned int v19; // r8d
+  _BOOL8 v19; // r8
   int v20; // edx
   unsigned int v21; // esi
   bool (__fastcall **v22)(const struct CMouseProcessor::CMouseEvent *); // rbx

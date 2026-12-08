@@ -36,7 +36,7 @@ BOOL __stdcall DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
       qword_18075FF08 = (__int64)&WPP_ThisDir_CTLGUID_ShellTraceCredUIProvider;
       qword_18075FF10 = (__int64)&WPP_ThisDir_CTLGUID_ShellTraceImageValidatorProvider;
       qword_18075FF18 = (__int64)&WPP_ThisDir_CTLGUID_ShellTraceImmersiveColorProvider;
-      WPP_GLOBAL_Control = &WPP_MAIN_CB;
+      WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
       WppInitUm();
       DisableThreadLibraryCalls(hinstDLL);
       v4 = _ProcessAttach(hinstDLL);

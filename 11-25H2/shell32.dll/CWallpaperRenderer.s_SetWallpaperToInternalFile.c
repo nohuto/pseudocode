@@ -43,7 +43,7 @@ __int64 CWallpaperRenderer::s_SetWallpaperToInternalFile(void)
   SystemTimeAsFileTime.dwLowDateTime = v1;
   DesktopWallpaperTelemetry::s_SetWallpaperToInternalFile::SetWallpaperHelperResult<long &>(
     (__int64)v7,
-    (int *)&SystemTimeAsFileTime);
+    &SystemTimeAsFileTime);
   if ( (v1 & 0x80000000) == 0 )
   {
     v2 = CTranscodedImage::s_GetTranscodedImagePath();

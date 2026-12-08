@@ -34,7 +34,7 @@ char __fastcall MiMarkPfnVerified(ULONG_PTR a1, char a2)
   __int16 v10; // cx
   __int16 v11; // r9
   __int128 v13[2]; // [rsp+30h] [rbp-28h] BYREF
-  unsigned int v14; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v14; // [rsp+68h] [rbp+10h] BYREF
 
   v13[0] = 0LL;
   CurrentIrql = 17;
@@ -44,7 +44,7 @@ char __fastcall MiMarkPfnVerified(ULONG_PTR a1, char a2)
   {
     if ( (a2 & 0x40) != 0 )
     {
-      v14 = 0;
+      v14.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
       {
         do
@@ -66,7 +66,7 @@ char __fastcall MiMarkPfnVerified(ULONG_PTR a1, char a2)
         LOBYTE(v5) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v5);
       }
-      v14 = 0;
+      v14.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 24), 0x3FuLL) )
       {
         do
@@ -141,8 +141,7 @@ char __fastcall MiMarkPfnVerified(ULONG_PTR a1, char a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v5) = CurrentIrql;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       LOBYTE(v7) = CurrentIrql;
       __writecr8(CurrentIrql);

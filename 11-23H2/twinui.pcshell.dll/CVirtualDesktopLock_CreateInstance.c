@@ -18,11 +18,11 @@ __int64 __fastcall CVirtualDesktopLock_CreateInstance(const struct _GUID *a1, RT
   RTL_SRWLOCK *v3; // rax
   RTL_SRWLOCK *v4; // rbx
   volatile int *v5; // rdx
-  _DWORD *v6; // rcx
-  volatile int *v7; // rcx
+  GUID *v6; // rcx
+  RTL_SRWLOCK *v7; // rcx
   int v8; // ebx
   __int64 v10; // rdx
-  volatile int *v11; // rcx
+  RTL_SRWLOCK *v11; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   RTL_SRWLOCK *v13; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v14; // [rsp+38h] [rbp+10h] BYREF
@@ -63,17 +63,17 @@ LABEL_13:
   *a2 = 0LL;
   if ( InlineIsEqualGUID(&GUID_6f0436fc_29bf_4c71_b476_87fbdcf1e75a, &GUID_00000000_0000_0000_c000_000000000046) )
   {
-    v11 = (volatile int *)v13;
+    v11 = v13;
     *a2 = v13;
-    (*(void (__fastcall **)(volatile int *))(*(_QWORD *)v11 + 8LL))(v11);
+    (*((void (__fastcall **)(RTL_SRWLOCK *))v11->Ptr + 1))(v11);
     v8 = 0;
   }
   else if ( InlineIsEqualGUID(v6, v6) )
   {
-    v7 = (volatile int *)v13;
+    v7 = v13;
     *a2 = v13;
     v8 = 0;
-    (*(void (__fastcall **)(volatile int *))(*(_QWORD *)v7 + 8LL))(v7);
+    (*((void (__fastcall **)(RTL_SRWLOCK *))v7->Ptr + 1))(v7);
   }
   else
   {

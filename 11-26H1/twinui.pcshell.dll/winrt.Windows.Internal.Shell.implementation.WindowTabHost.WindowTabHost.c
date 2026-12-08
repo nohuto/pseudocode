@@ -152,7 +152,7 @@ winrt::Windows::Internal::Shell::implementation::WindowTabHost *__fastcall winrt
   winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelTabsChangedEventArgs>::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelTabsChangedEventArgs>(
     &v9,
     &v10);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 107, (__int64 *)&v9);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 107, (struct IUnknown *)&v9);
   if ( (_QWORD)v9 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);
@@ -167,7 +167,7 @@ winrt::Windows::Internal::Shell::implementation::WindowTabHost *__fastcall winrt
   winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelActiveTabChangedEventArgs>::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelActiveTabChangedEventArgs>(
     &v9,
     &v10);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 108, (__int64 *)&v9);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 108, (struct IUnknown *)&v9);
   if ( (_QWORD)v9 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);

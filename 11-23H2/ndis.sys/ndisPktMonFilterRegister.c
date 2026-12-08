@@ -51,7 +51,7 @@ __int64 __fastcall ndisPktMonFilterRegister(__int64 a1)
   if ( ndisReferenceRef((struct _REFERENCE_EX *)(a1 + 312), 0x18u) )
   {
     v4 = PktMonClientComponentRegister(
-           a1 + 784,
+           (_PKTMON_COMPONENT_CONTEXT *)(a1 + 784),
            *(_QWORD *)(a1 + 16) + 344LL,
            *(_QWORD *)(a1 + 16) + 112LL,
            3u,
@@ -75,7 +75,7 @@ LABEL_5:
     }
     else
     {
-      v4 = PktMonClientSetCompProperty(a1 + 784, 9, (__int64)v14, 1u);
+      v4 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 9, (__int64)v14, 1u);
       v2 = v4;
       if ( v4 )
       {
@@ -86,7 +86,7 @@ LABEL_5:
         v5 = 23;
         goto LABEL_5;
       }
-      v4 = PktMonClientSetCompProperty(a1 + 784, 1, a1 + 680, 4u);
+      v4 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 1, a1 + 680, 4u);
       v2 = v4;
       if ( v4 )
       {
@@ -97,7 +97,7 @@ LABEL_5:
         v5 = 24;
         goto LABEL_5;
       }
-      v4 = PktMonClientSetCompProperty(a1 + 784, 2, *(_QWORD *)(a1 + 32) + 4056LL, 4u);
+      v4 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 2, *(_QWORD *)(a1 + 32) + 4056LL, 4u);
       v2 = v4;
       if ( v4 )
       {
@@ -111,7 +111,7 @@ LABEL_5:
       v7 = *(_QWORD *)(a1 + 112);
       if ( v7 )
       {
-        v4 = PktMonClientSetCompProperty(a1 + 784, 3, v7 + 680, 4u);
+        v4 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 3, v7 + 680, 4u);
         v2 = v4;
         if ( v4 )
         {
@@ -125,7 +125,7 @@ LABEL_5:
       }
       if ( FILTER_TEST_FLAG((const struct _NDIS_FILTER_BLOCK *)a1, 0x8000) )
       {
-        v4 = PktMonClientSetCompProperty(a1 + 784, 5, a1 + 336, 4u);
+        v4 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 5, a1 + 336, 4u);
         v2 = v4;
         if ( v4 )
         {
@@ -141,7 +141,7 @@ LABEL_5:
       if ( !*(_QWORD *)(v10 + 208) && !*(_QWORD *)(v10 + 232) && !*(_QWORD *)(a1 + 584) && !*(_QWORD *)(a1 + 608) )
       {
         v13 = 1;
-        v4 = PktMonClientSetCompProperty(a1 + 784, 8, (__int64)&v13, 1u);
+        v4 = PktMonClientSetCompProperty((_PKTMON_COMPONENT_CONTEXT *)(a1 + 784), 8, (__int64)&v13, 1u);
         v2 = v4;
         if ( v4 )
         {

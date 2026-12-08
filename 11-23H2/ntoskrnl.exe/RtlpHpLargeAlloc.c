@@ -27,7 +27,7 @@ _OWORD *__fastcall RtlpHpLargeAlloc(__int64 a1, __int16 a2, unsigned __int64 a3,
   __int64 v8; // rax
   _RTL_BALANCED_NODE *v9; // r13
   char v10; // bl
-  int v11; // r8d
+  unsigned __int64 v11; // r8
   unsigned __int64 v12; // rcx
   int v13; // ecx
   __int64 v14; // rdx
@@ -45,43 +45,42 @@ _OWORD *__fastcall RtlpHpLargeAlloc(__int64 a1, __int16 a2, unsigned __int64 a3,
   unsigned __int64 v26; // rdx
   BOOLEAN v27; // r8
   unsigned __int64 v28; // rax
-  __int64 v30; // rdx
   struct _KTHREAD *CurrentThread; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v35; // edx
-  _OWORD *v36; // [rsp+38h] [rbp-D0h] BYREF
-  signed __int64 v37; // [rsp+40h] [rbp-C8h] BYREF
-  _OWORD *v38; // [rsp+48h] [rbp-C0h]
-  __int64 v39; // [rsp+50h] [rbp-B8h] BYREF
-  _QWORD *v40; // [rsp+58h] [rbp-B0h] BYREF
-  __int64 v41; // [rsp+60h] [rbp-A8h] BYREF
-  __int128 v42; // [rsp+68h] [rbp-A0h] BYREF
-  unsigned __int64 v43; // [rsp+78h] [rbp-90h]
-  __int128 v44; // [rsp+88h] [rbp-80h] BYREF
-  __int128 v45; // [rsp+98h] [rbp-70h] BYREF
-  __int128 v46; // [rsp+A8h] [rbp-60h] BYREF
-  __int128 v47; // [rsp+B8h] [rbp-50h]
-  __int128 v48; // [rsp+C8h] [rbp-40h]
-  __int128 v49; // [rsp+D8h] [rbp-30h]
-  __int128 v50; // [rsp+E8h] [rbp-20h]
-  __int128 v51; // [rsp+F8h] [rbp-10h]
-  __int128 v52; // [rsp+108h] [rbp+0h]
-  int v53; // [rsp+158h] [rbp+50h]
+  int v34; // edx
+  _OWORD *v35; // [rsp+38h] [rbp-D0h] BYREF
+  signed __int64 v36; // [rsp+40h] [rbp-C8h] BYREF
+  _OWORD *v37; // [rsp+48h] [rbp-C0h]
+  __int64 v38; // [rsp+50h] [rbp-B8h] BYREF
+  __int64 *v39; // [rsp+58h] [rbp-B0h] BYREF
+  __int64 v40; // [rsp+60h] [rbp-A8h] BYREF
+  __int128 v41; // [rsp+68h] [rbp-A0h] BYREF
+  unsigned __int64 v42; // [rsp+78h] [rbp-90h]
+  __int128 v43; // [rsp+88h] [rbp-80h] BYREF
+  __int128 v44; // [rsp+98h] [rbp-70h] BYREF
+  __int128 v45; // [rsp+A8h] [rbp-60h] BYREF
+  __int128 v46; // [rsp+B8h] [rbp-50h]
+  __int128 v47; // [rsp+C8h] [rbp-40h]
+  __int128 v48; // [rsp+D8h] [rbp-30h]
+  __int128 v49; // [rsp+E8h] [rbp-20h]
+  __int128 v50; // [rsp+F8h] [rbp-10h]
+  __int128 v51; // [rsp+108h] [rbp+0h]
+  int v52; // [rsp+158h] [rbp+50h]
 
   v4 = *(_OWORD *)a1;
-  v40 = 0LL;
+  v39 = 0LL;
   v5 = 0LL;
-  LODWORD(v39) = 0;
-  v38 = 0LL;
-  v36 = 0LL;
-  v44 = v4;
-  v8 = RtlpHpMetadataAlloc(0x28uLL, 0x28uLL, 0, &v44);
+  LODWORD(v38) = 0;
+  v37 = 0LL;
+  v35 = 0LL;
+  v43 = v4;
+  v8 = RtlpHpMetadataAlloc(0x28uLL, 0x28uLL, 0, &v43);
   v9 = (_RTL_BALANCED_NODE *)v8;
   if ( !v8 )
   {
-    return v38;
+    return v37;
   }
   *(_OWORD *)v8 = 0LL;
   v10 = 0;
@@ -101,52 +100,52 @@ _OWORD *__fastcall RtlpHpLargeAlloc(__int64 a1, __int16 a2, unsigned __int64 a3,
   }
   while ( 1 )
   {
-    v53 = 0;
+    v52 = 0;
     if ( (v10 & 1) != 0 )
     {
-      v11 = 0x200000;
+      v11 = 0x200000LL;
       v12 = a3 - ((a3 - 1) & 0x1FFFFF) + 0x1FFFFF;
     }
     else
     {
-      v11 = 0;
-      v53 = BYTE1(*(_QWORD *)a1) < 2u;
-      v12 = a3 + (unsigned int)(v53 << 12);
+      v11 = 0LL;
+      v52 = BYTE1(*(_QWORD *)a1) < 2u;
+      v12 = a3 + (unsigned int)(v52 << 12);
     }
-    v37 = v12;
+    v36 = v12;
     if ( v12 < a3 )
     {
       goto LABEL_64;
     }
     v13 = *(_DWORD *)(a1 + 20) & 0x40000000;
-    v45 = *(_OWORD *)a1;
+    v44 = *(_OWORD *)a1;
+    v46 = 0LL;
     v47 = 0LL;
     v48 = 0LL;
-    v49 = 0LL;
     if ( v13 )
     {
-      *(_QWORD *)&v47 = a1;
-      DWORD2(v47) = 64;
+      *(_QWORD *)&v46 = a1;
+      DWORD2(v46) = 64;
     }
-    if ( (int)RtlpHpAllocVA((unsigned int)&v36, (unsigned int)&v37, v11, 0x2000, v13 != 0 ? 64 : 4, (__int64)&v45) < 0 )
+    if ( (int)RtlpHpAllocVA((__int64 *)&v35, (unsigned __int64 *)&v36, v11, 0x2000, v13 != 0 ? 64 : 4, &v44) < 0 )
     {
       v5 = 0LL;
-      v36 = 0LL;
+      v35 = 0LL;
       goto LABEL_64;
     }
-    v5 = v36;
-    RtlpHpQueryVA((__int64)v36, v14, &v40, &v39);
-    *v40 = a1;
-    v43 = (a3 + 4095) >> 12;
-    v15 = v43 << 12;
-    v41 = v43 << 12;
-    if ( !(unsigned int)RtlpHpSegHeapCheckCommitLimit(v43 << 12, (unsigned __int64 *)a1) )
+    v5 = v35;
+    RtlpHpQueryVA((__int64)v35, v14, &v39, &v38);
+    *v39 = a1;
+    v42 = (a3 + 4095) >> 12;
+    v15 = v42 << 12;
+    v40 = v42 << 12;
+    if ( !(unsigned int)RtlpHpSegHeapCheckCommitLimit(v42 << 12, (unsigned __int64 *)a1) )
     {
       goto LABEL_64;
     }
     if ( (v10 & 1) != 0 )
     {
-      v41 = v15 - ((v15 - 1) & 0x1FFFFF) + 0x1FFFFF;
+      v40 = v15 - ((v15 - 1) & 0x1FFFFF) + 0x1FFFFF;
       v16 = ((v10 & 4) << 20) | 0x20001000;
       v17 = a4;
     }
@@ -160,45 +159,45 @@ _OWORD *__fastcall RtlpHpLargeAlloc(__int64 a1, __int16 a2, unsigned __int64 a3,
       }
     }
     v18 = *(_DWORD *)(a1 + 20) & 0x40000000;
-    v46 = *(_OWORD *)a1;
+    v45 = *(_OWORD *)a1;
+    v49 = 0LL;
     v50 = 0LL;
     v51 = 0LL;
-    v52 = 0LL;
     if ( v18 )
     {
-      *(_QWORD *)&v50 = a1;
-      DWORD2(v50) = 64;
+      *(_QWORD *)&v49 = a1;
+      DWORD2(v49) = 64;
     }
-    if ( (int)RtlpHpAllocVA((unsigned int)&v36, (unsigned int)&v41, 0, v16, v18 != 0 ? 64 : 4, (__int64)&v46) >= 0 )
+    if ( (int)RtlpHpAllocVA((__int64 *)&v35, (unsigned __int64 *)&v40, 0LL, v16, v18 != 0 ? 64 : 4, &v45) >= 0 )
     {
       break;
     }
     if ( (v10 & 3) != 1 )
     {
-      v5 = v36;
+      v5 = v35;
 LABEL_64:
-      v42 = *(_OWORD *)a1;
-      RtlpHpMetadataFree((__int64)v9, &v42);
+      v41 = *(_OWORD *)a1;
+      RtlpHpMetadataFree((__int64)v9, &v41);
       goto LABEL_40;
     }
     v10 &= ~1u;
-    v42 = *(_OWORD *)a1;
-    RtlpHpFreeVA((unsigned __int64 *)&v36, (ULONG_PTR *)&v37, 0x8000, &v42);
+    v41 = *(_OWORD *)a1;
+    RtlpHpFreeVA((unsigned __int64 *)&v35, (ULONG_PTR *)&v36, 0x8000, &v41);
     v5 = 0LL;
-    v36 = 0LL;
+    v35 = 0LL;
   }
   v19 = (v10 & 1) == 0;
-  v20 = (_RTL_BALANCED_NODE *)v36;
+  v20 = (_RTL_BALANCED_NODE *)v35;
   if ( !v19 && (v17 & 2) != 0 )
   {
-    RtlHeapZero(v36, (a3 + 15) & 0xFFFFFFFFFFFFFFF0uLL);
+    RtlHeapZero(v35, (a3 + 15) & 0xFFFFFFFFFFFFFFF0uLL);
   }
-  _BitScanForward64(&v21, v37);
-  v22 = v43;
-  LODWORD(v38) = v21;
+  _BitScanForward64(&v21, v36);
+  v22 = v42;
+  LODWORD(v37) = v21;
   v9[1].Children[0] = v20;
   v9[1].Children[1] = (_RTL_BALANCED_NODE *)((__int64)v9[1].Right & 0xF01 | (2
-                                                                           * (v53 & 0xFFFFFF81 | (2
+                                                                           * (v52 & 0xFFFFFF81 | (2
                                                                                                 * ((v22 << 10) | v21 & 0x3F)))));
   LOWORD(v9[1].Children[0]) = ((_WORD)v22 << 12) - a2;
   v23 = RtlpHpLargeLockAcquire((_DWORD *)a1, v17);
@@ -267,12 +266,12 @@ LABEL_34:
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v35 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v25 + 1));
-          v19 = (v35 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v35;
+          v34 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v25 + 1));
+          v19 = (v34 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v34;
           if ( v19 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -282,7 +281,7 @@ LABEL_34:
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 64), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 64));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 64));
       }
       KeAbPostRelease(a1 + 64);
       CurrentThread = KeGetCurrentThread();
@@ -290,20 +289,20 @@ LABEL_34:
       if ( v19
         && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
-        KiCheckForKernelApcDelivery(CurrentThread, v30);
+        KiCheckForKernelApcDelivery();
       }
     }
   }
-  _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 88), v37 / 4096);
+  _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 88), v36 / 4096);
   _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 96), v22);
   v5 = 0LL;
-  v38 = v36;
-  v36 = 0LL;
+  v37 = v35;
+  v35 = 0LL;
 LABEL_40:
   if ( v5 )
   {
-    v42 = *(_OWORD *)a1;
-    RtlpHpFreeVA((unsigned __int64 *)&v36, (ULONG_PTR *)&v37, 0x8000, &v42);
+    v41 = *(_OWORD *)a1;
+    RtlpHpFreeVA((unsigned __int64 *)&v35, (ULONG_PTR *)&v36, 0x8000, &v41);
   }
-  return v38;
+  return v37;
 }

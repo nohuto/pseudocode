@@ -15,7 +15,7 @@
 __int64 __fastcall PfpRpCHashGrow(__int64 a1, __m128i *a2, unsigned __int64 *a3, _QWORD *a4)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v5; // r12
+  _EX_RUNDOWN_REF *v5; // r12
   unsigned int v8; // esi
   unsigned int v9; // esi
   unsigned int v10; // esi
@@ -40,17 +40,17 @@ __int64 __fastcall PfpRpCHashGrow(__int64 a1, __m128i *a2, unsigned __int64 *a3,
   struct _KTHREAD *v30; // rax
   char *Pool2; // [rsp+20h] [rbp-58h]
   unsigned __int64 v32; // [rsp+28h] [rbp-50h]
-  volatile signed __int64 *v33; // [rsp+30h] [rbp-48h]
+  __int64 v33; // [rsp+30h] [rbp-48h]
   __m128i v34; // [rsp+40h] [rbp-38h]
   __int64 v35; // [rsp+50h] [rbp-28h]
-  __m128i Src; // [rsp+58h] [rbp-20h]
+  void *Src[2]; // [rsp+58h] [rbp-20h]
   char v37; // [rsp+C0h] [rbp+48h]
   __int64 v38; // [rsp+C0h] [rbp+48h]
   char v39; // [rsp+C8h] [rbp+50h]
 
   CurrentThread = KeGetCurrentThread();
-  v5 = (volatile signed __int64 *)(a1 + 128);
-  v33 = (volatile signed __int64 *)(a1 + 128);
+  v5 = (_EX_RUNDOWN_REF *)(a1 + 128);
+  v33 = a1 + 128;
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 128), 0);
   v8 = a2->m128i_u32[3];
@@ -74,7 +74,7 @@ __int64 __fastcall PfpRpCHashGrow(__int64 a1, __m128i *a2, unsigned __int64 *a3,
     if ( Pool2 )
     {
       v12 = -1;
-      Src = *a2;
+      *(__m128i *)Src = *a2;
       v13 = _mm_srli_si128(*a2, 8);
       HIDWORD(v35) = 0;
       v14 = 1 << _mm_cvtsi128_si32(v13);
@@ -103,10 +103,10 @@ __int64 __fastcall PfpRpCHashGrow(__int64 a1, __m128i *a2, unsigned __int64 *a3,
       v34.m128i_i64[1] = __PAIR64__(v18, v17);
       v34.m128i_i64[0] = (__int64)Pool2;
       memset(Pool2, 0, (unsigned __int64)v18 << v17);
-      v19 = (__int64 *)Src.m128i_i64[0];
-      v20 = Src.m128i_i64[0] + ((unsigned __int64)Src.m128i_u32[3] << v37);
+      v19 = (__int64 *)Src[0];
+      v20 = (unsigned __int64)Src[0] + ((unsigned __int64)HIDWORD(Src[1]) << v37);
       v32 = v20;
-      if ( Src.m128i_i64[0] < v20 )
+      if ( Src[0] < (void *)v20 )
       {
         v21 = 0;
         do
@@ -157,17 +157,17 @@ __int64 __fastcall PfpRpCHashGrow(__int64 a1, __m128i *a2, unsigned __int64 *a3,
           v19 = (__int64 *)((char *)v19 + v14);
         }
         while ( (unsigned __int64)v19 < v20 );
-        v5 = v33;
+        v5 = (_EX_RUNDOWN_REF *)v33;
       }
       v24 = KeGetCurrentThread();
       --v24->KernelApcDisable;
       ExAcquirePushLockExclusiveEx(a3, 0);
       *a2 = v34;
       a2[1].m128i_i64[0] = v35;
-      if ( Src.m128i_i64[0] )
+      if ( Src[0] )
       {
-        *(_QWORD *)Src.m128i_i64[0] = *a4;
-        *a4 = Src.m128i_i64[0];
+        *(_QWORD *)Src[0] = *a4;
+        *a4 = Src[0];
       }
     }
     else
@@ -175,7 +175,7 @@ __int64 __fastcall PfpRpCHashGrow(__int64 a1, __m128i *a2, unsigned __int64 *a3,
       v11 = -1073741670;
     }
   }
-  if ( (_InterlockedExchangeAdd64(v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v5);
   }

@@ -41,7 +41,7 @@
 
 __int64 __fastcall CmSetLastWriteTimeKey(__int64 *a1, _QWORD *a2)
 {
-  ULONG_PTR v4; // rdi
+  __int64 v4; // rdi
   char v5; // r15
   int started; // ebx
   __int64 v7; // r8

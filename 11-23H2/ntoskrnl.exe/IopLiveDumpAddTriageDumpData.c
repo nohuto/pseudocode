@@ -49,7 +49,7 @@ __int64 __fastcall IopLiveDumpAddTriageDumpData(int *a1, __int64 a2)
         ((void (__fastcall *)(__int64, PVOID *, __int128 *))v2[2])(7LL, v2, &v12);
         if ( (_QWORD)v12 )
         {
-          if ( KiValidateTriageDumpDataArray(v12, v6, 0x2000000u) )
+          if ( KiValidateTriageDumpDataArray((PKTRIAGE_DUMP_DATA_ARRAY)v12, v6, 0x2000000u) )
           {
             if ( KiValidateComponentName((__int64)v2[3], &v16) )
             {

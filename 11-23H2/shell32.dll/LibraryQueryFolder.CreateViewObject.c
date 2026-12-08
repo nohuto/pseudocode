@@ -170,7 +170,7 @@ LABEL_14:
       *(_QWORD *)v35 = 0LL;
       v18 = *((_QWORD *)this + 9);
       v19 = *(__int64 (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, int *))(*(_QWORD *)v18 + 24LL);
-      wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)v35);
+      wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)v35);
       v20 = v19(v18, *(_QWORD *)&pcsfv.cbSize, &BHID_SFViewObject, &GUID_00000122_0000_0000_c000_000000000046, v35);
       v11 = v20;
       if ( v20 < 0 )

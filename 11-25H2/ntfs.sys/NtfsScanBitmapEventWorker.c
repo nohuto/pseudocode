@@ -14,7 +14,7 @@
 
 void __fastcall NtfsScanBitmapEventWorker(__int64 a1, _DWORD *P)
 {
-  PVOID v2; // rdi
+  _DWORD *v2; // rdi
   __int64 v4; // r13
   char v5; // bl
   char v6; // cl
@@ -29,7 +29,7 @@ void __fastcall NtfsScanBitmapEventWorker(__int64 a1, _DWORD *P)
   int v15; // r10d
   int v16; // r11d
   int v17; // edi
-  unsigned __int16 v18; // r14
+  __int64 v18; // r14
   char v19; // [rsp+E0h] [rbp-A8h]
   UNICODE_STRING UnicodeString; // [rsp+F0h] [rbp-98h] BYREF
   int v22; // [rsp+100h] [rbp-88h]

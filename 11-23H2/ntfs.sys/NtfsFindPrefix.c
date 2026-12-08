@@ -29,7 +29,7 @@ _QWORD *__fastcall NtfsFindPrefix(
         UNICODE_STRING *a5,
         UNICODE_STRING *a6)
 {
-  __int16 *Scb; // rdi
+  _WORD *Scb; // rdi
   __int64 v9; // r12
   __int64 v10; // rbx
   __int64 v11; // rcx
@@ -102,7 +102,7 @@ _QWORD *__fastcall NtfsFindPrefix(
   _BYTE v80[32]; // [rsp+100h] [rbp-68h] BYREF
 
   v73 = a4;
-  Scb = (__int16 *)a2;
+  Scb = (_WORD *)a2;
   v67 = a6;
   FirstName = 0LL;
   RemainingName = 0LL;
@@ -385,7 +385,7 @@ LABEL_90:
           return ExistingLcb;
         }
         v49 = ExistingLcb;
-        Scb = (__int16 *)ExistingLcb[17];
+        Scb = (_WORD *)ExistingLcb[17];
         v50 = v66;
         if ( !Scb )
         {

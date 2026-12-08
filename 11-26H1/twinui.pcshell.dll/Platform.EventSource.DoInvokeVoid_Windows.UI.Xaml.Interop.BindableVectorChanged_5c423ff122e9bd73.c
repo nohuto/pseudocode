@@ -16,52 +16,55 @@ void __fastcall Platform::EventSource::DoInvokeVoid<Windows::UI::Xaml::Interop::
         RTL_SRWLOCK *a2,
         _lambda_fa30a613036bcec23797998bf71b5136_ *a3)
 {
-  __int64 TargetArray; // rsi
+  struct IUnknown *TargetArray; // rsi
   unsigned int TargetArraySize; // r15d
   unsigned int i; // ebx
-  _QWORD **TargetArrayEvent; // rdi
+  struct IUnknown *TargetArrayEvent; // rdi
   __int64 v10; // r8
   __int64 v11; // rdx
   int v12; // eax
   __int64 v13; // [rsp+28h] [rbp-60h] BYREF
-  __int64 v14; // [rsp+30h] [rbp-58h]
-  _QWORD **v15; // [rsp+38h] [rbp-50h]
+  struct IUnknown *v14; // [rsp+30h] [rbp-58h]
+  struct IUnknown *v15; // [rsp+38h] [rbp-50h]
   _OWORD v16[3]; // [rsp+50h] [rbp-38h] BYREF
 
   v14 = 0LL;
   v16[0] = 0LL;
   _Platform_AcquireSRWLockShared(a2);
-  TargetArray = Platform::Details::EventSourceGetTargetArray(*a1, (__int64)v16);
+  TargetArray = (struct IUnknown *)Platform::Details::EventSourceGetTargetArray(*a1, (__int64)v16);
   _Platform_ReleaseSRWLockShared(a2);
   v14 = TargetArray;
   if ( TargetArray )
   {
-    TargetArraySize = Platform::Details::EventSourceGetTargetArraySize(TargetArray);
+    TargetArraySize = Platform::Details::EventSourceGetTargetArraySize((__int64)TargetArray);
     for ( i = 0; i < TargetArraySize; ++i )
     {
       v13 = 0LL;
       v15 = 0LL;
-      TargetArrayEvent = (_QWORD **)Platform::Details::EventSourceGetTargetArrayEvent(
-                                      TargetArray,
-                                      i,
-                                      (__int64)&_uuidof__AVBindableVectorChangedEventHandler_Interop_Xaml_UI_Windows__,
-                                      (__int64)&v13);
+      TargetArrayEvent = (struct IUnknown *)Platform::Details::EventSourceGetTargetArrayEvent(
+                                              (__int64)TargetArray,
+                                              i,
+                                              (__int64)&_uuidof__AVBindableVectorChangedEventHandler_Interop_Xaml_UI_Windows__,
+                                              (__int64)&v13);
       v15 = TargetArrayEvent;
       v10 = *((_QWORD *)a3 + 1);
       v11 = *(_QWORD *)a3;
-      if ( *TargetArrayEvent == &Windows::UI::Xaml::Interop::BindableVectorChangedEventHandler::`vftable'{for `__abi_IUnknown'} )
+      if ( (void **)TargetArrayEvent->lpVtbl == &Windows::UI::Xaml::Interop::BindableVectorChangedEventHandler::`vftable'{for `__abi_IUnknown'} )
       {
-        (*(void (__fastcall **)(_QWORD *, __int64, __int64))(*TargetArrayEvent[37] + 8LL))(
-          TargetArrayEvent[37],
+        (*((void (__fastcall **)(IUnknownVtbl *, __int64, __int64))TargetArrayEvent[37].lpVtbl->QueryInterface + 1))(
+          TargetArrayEvent[37].lpVtbl,
           v11,
           v10);
       }
       else
       {
-        v12 = ((__int64 (__fastcall *)(_QWORD **, __int64, __int64))(*TargetArrayEvent)[3])(TargetArrayEvent, v11, v10);
+        v12 = ((__int64 (__fastcall *)(struct IUnknown *, __int64, __int64))TargetArrayEvent->lpVtbl[1].QueryInterface)(
+                TargetArrayEvent,
+                v11,
+                v10);
         __abi_ThrowIfFailed(v12);
       }
-      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)TargetArrayEvent);
+      __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(TargetArrayEvent);
     }
   }
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(TargetArray);

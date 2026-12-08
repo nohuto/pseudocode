@@ -14,7 +14,7 @@ __int64 __fastcall CCallerInformation::s_CopyCoTaskMemString(const unsigned __in
   *a2 = 0LL;
   if ( a1 )
   {
-    return _AllocString<CTCoAllocPolicy>((__int64)a1, (__int64)a2, a1, a2);
+    return _AllocString<CTCoAllocPolicy>((__int64)a1, (__int64)a2, a1, (HSTRING_HEADER *)a2);
   }
   return result;
 }

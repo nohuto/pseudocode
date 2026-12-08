@@ -23,8 +23,8 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<TabletModeToast,IU
   _QWORD *v6; // r14
   TabletModeToast *v7; // rcx
   volatile int *v8; // rdx
-  _DWORD *v9; // rcx
-  _DWORD *v10; // rcx
+  struct _GUID *v9; // rcx
+  struct _GUID *v10; // rcx
   _DWORD *v11; // r9
   void *v13; // [rsp+40h] [rbp+8h] BYREF
   __int64 v14; // [rsp+48h] [rbp+10h]

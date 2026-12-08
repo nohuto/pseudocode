@@ -151,7 +151,7 @@ LABEL_111:
         v9 = PfTStart((__int64)&PfTGlobals, v14, v15);
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PfTGlobals, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)&PfTGlobals);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PfTGlobals);
         }
         KeAbPostRelease((ULONG_PTR)&PfTGlobals);
         KeLeaveCriticalRegion();

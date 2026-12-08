@@ -27,7 +27,7 @@ void __fastcall PpmPerfAction(
   }
   if ( (v5 & 2) != 0 )
   {
-    PpmParkReportUnparkedCore((__int64)DeferredContext);
+    PpmParkReportUnparkedCore(DeferredContext);
   }
   if ( (v5 & 4) != 0 )
   {
@@ -41,11 +41,11 @@ void __fastcall PpmPerfAction(
   }
   if ( (v5 & 8) != 0 )
   {
-    PpmParkReportParkedCore((__int64)DeferredContext);
+    PpmParkReportParkedCore(DeferredContext);
   }
   if ( (v5 & 0x10) != 0 )
   {
-    PpmParkReportSoftParkChange((__int64)DeferredContext);
+    PpmParkReportSoftParkChange(DeferredContext);
   }
   if ( _InterlockedExchangeAdd(&PpmCheckCount, 0xFFFFFFFF) == 1 )
   {

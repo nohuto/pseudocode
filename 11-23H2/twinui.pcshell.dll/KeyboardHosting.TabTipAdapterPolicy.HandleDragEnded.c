@@ -23,7 +23,7 @@ __int64 __fastcall KeyboardHosting::TabTipAdapterPolicy::HandleDragEnded(
         __int64 a6,
         _DWORD *a7)
 {
-  struct Windows::Foundation::Rect *v9; // rsi
+  __int64 v9; // rsi
   _DWORD *v10; // r12
   RTL_SRWLOCK *v11; // r14
   HMONITOR CurrentMonitor; // rax
@@ -42,7 +42,7 @@ __int64 __fastcall KeyboardHosting::TabTipAdapterPolicy::HandleDragEnded(
   unsigned int v26; // [rsp+D0h] [rbp+57h] BYREF
 
   v26 = a2;
-  v9 = (struct Windows::Foundation::Rect *)a6;
+  v9 = a6;
   *(_OWORD *)a6 = *a3;
   *a4 = 0;
   LODWORD(a5->Ptr) = 0;
@@ -109,7 +109,7 @@ __int64 __fastcall KeyboardHosting::TabTipAdapterPolicy::HandleDragEnded(
     if ( DWORD1(v21[0]) == 2 && WORD6(v22) )
     {
       *(_DWORD *)(a1 + 548) = *(_DWORD *)v9;
-      *(_DWORD *)(a1 + 552) = *((_DWORD *)v9 + 1);
+      *(_DWORD *)(a1 + 552) = *(_DWORD *)(v9 + 4);
       *(_BYTE *)(a1 + 556) = 1;
       *(_DWORD *)(a1 + 592) = a2;
     }
@@ -119,7 +119,7 @@ __int64 __fastcall KeyboardHosting::TabTipAdapterPolicy::HandleDragEnded(
   LODWORD(a5) = *(_DWORD *)(a1 + 272);
   TouchKeyboardExperienceTelemetryLogger::HandleDragEnded<unsigned int &,Windows::Foundation::Rect &,Windows::Foundation::Rect &,Windows::Foundation::Rect &,unsigned int,unsigned int>(
     (int *)&v26,
-    v9,
+    (struct Windows::Foundation::Rect *)v9,
     (struct Windows::Foundation::Rect *)(a1 + 176),
     (struct Windows::Foundation::Rect *)(a1 + 240),
     (unsigned int *)&a5,

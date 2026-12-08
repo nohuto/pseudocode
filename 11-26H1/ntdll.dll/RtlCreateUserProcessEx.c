@@ -60,11 +60,5 @@ NTSTATUS RtlCreateUserProcessEx(
   {
     v14 = v13;
   }
-  return RtlpCreateUserProcess(
-           &NtImagePathName->Length,
-           v9,
-           v14,
-           1u,
-           (__int64)ProcessExtendedParameters,
-           (__int64)ProcessInformation);
+  return RtlpCreateUserProcess(&NtImagePathName->Length, v9, v14, 1u, ProcessExtendedParameters, ProcessInformation);
 }

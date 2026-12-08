@@ -49,11 +49,11 @@ __int64 __fastcall CMonitorManager::InitializeRegistryWatcher(CMonitorManager *t
          phkResult);
   if ( v6 )
   {
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, 0);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, 0);
     }
     if ( v6 > 0 )
     {
@@ -107,11 +107,11 @@ __int64 __fastcall CMonitorManager::InitializeRegistryWatcher(CMonitorManager *t
     wistd::function<void (enum wil::RegistryChangeKind)>::~function<void (enum wil::RegistryChangeKind)>((__int64)v15);
     if ( !*((_QWORD *)this + 45) )
     {
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x12u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids);
       }
       return (unsigned int)-2147024882;
     }

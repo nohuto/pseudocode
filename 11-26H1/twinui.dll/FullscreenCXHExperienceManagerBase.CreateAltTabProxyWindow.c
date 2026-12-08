@@ -29,7 +29,7 @@ void __fastcall FullscreenCXHExperienceManagerBase::CreateAltTabProxyWindow(HWND
   memset_0(&v11.style, 0, 0x4CuLL);
   v11.style = 512;
   v11.lpfnWndProc = (WNDPROC)FullscreenCXHExperienceManagerBase::s_AltTabProxyWndProc;
-  v11.hInstance = &_ImageBase;
+  v11.hInstance = (HINSTANCE)&_ImageBase;
   v11.lpszClassName = L"Shell_OOBEProxy";
   v11.cbWndExtra = 8;
   RegisterClassExW(&v11);
@@ -64,7 +64,7 @@ void __fastcall FullscreenCXHExperienceManagerBase::CreateAltTabProxyWindow(HWND
              nHeight,
              0LL,
              0LL,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              a2);
   wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::reset(
     this + 36,

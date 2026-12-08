@@ -80,7 +80,7 @@ __int64 __fastcall CDeviceSettingsProvider::GetCapabilityNameFromModelID(
               v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                      (LPVOID *)&v14,
                      *(_QWORD *)(v7 + 40),
-                     0xFFFFFFFFFFFFFFFFuLL);
+                     (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
               v3 = v14;
               Objects = v9;
               if ( v9 < 0 )

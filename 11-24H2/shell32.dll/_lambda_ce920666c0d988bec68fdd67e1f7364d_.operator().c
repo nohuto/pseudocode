@@ -23,10 +23,10 @@ __int64 __fastcall lambda_ce920666c0d988bec68fdd67e1f7364d_::operator()(__int64 
   void *v9; // [rsp+38h] [rbp-18h] BYREF
   void *v10; // [rsp+40h] [rbp-10h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x42u,
       (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
       *(_DWORD *)(a1 + 4));

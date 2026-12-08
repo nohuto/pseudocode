@@ -7,7 +7,12 @@
  *     ApiSetResolveToHost_V7
  */
 
-__int64 __fastcall ApiSetResolveToHost(__int64 a1, unsigned __int16 *a2, __int64 a3, char *a4, __int64 a5)
+__int64 __fastcall ApiSetResolveToHost(
+        __int64 a1,
+        unsigned __int16 *a2,
+        __int64 a3,
+        char *a4,
+        struct _UNICODE_STRING *a5)
 {
   _DWORD *v6; // rbx
   char v8; // di
@@ -23,18 +28,18 @@ __int64 __fastcall ApiSetResolveToHost(__int64 a1, unsigned __int16 *a2, __int64
   v6 = (_DWORD *)a1;
   if ( *(_BYTE *)a1 == 7 )
   {
-    return ApiSetResolveToHost_V7(a1, a2, a3, a4, (_OWORD *)a5);
+    return ApiSetResolveToHost_V7(a1, a2, a3, a4, a5);
   }
   if ( *(_DWORD *)a1 == 6 && (*(_DWORD *)(a1 + 8) & 4) != 0 )
   {
     a1 += 28LL;
     if ( *(_BYTE *)a1 == 7 )
     {
-      return ApiSetResolveToHost_V7(a1, a2, a3, a4, (_OWORD *)a5);
+      return ApiSetResolveToHost_V7(a1, a2, a3, a4, a5);
     }
   }
   v8 = 0;
-  *(_OWORD *)a5 = 0LL;
+  *a5 = 0LL;
   v9 = *a2;
   if ( (unsigned int)v9 >= 8 )
   {
@@ -64,9 +69,9 @@ __int64 __fastcall ApiSetResolveToHost(__int64 a1, unsigned __int16 *a2, __int64
           {
             v16 = *(unsigned int *)(v15 + 16);
             v8 = 1;
-            *(_QWORD *)(a5 + 8) = (char *)v6 + *(unsigned int *)((char *)v6 + v16 + 12);
-            *(_WORD *)(a5 + 2) = *(_WORD *)((char *)v6 + v16 + 16);
-            *(_WORD *)a5 = *(_WORD *)((char *)v6 + v16 + 16);
+            a5->Buffer = (PWCH)((char *)v6 + *(unsigned int *)((char *)v6 + v16 + 12));
+            a5->MaximumLength = *(_WORD *)((char *)v6 + v16 + 16);
+            a5->Length = *(_WORD *)((char *)v6 + v16 + 16);
           }
         }
       }

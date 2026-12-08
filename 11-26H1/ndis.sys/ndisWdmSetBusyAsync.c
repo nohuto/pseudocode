@@ -21,7 +21,7 @@
 bool __fastcall ndisWdmSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64 a4, unsigned int a5)
 {
   __int64 v5; // rbx
-  int v6; // r14d
+  unsigned int v6; // r14d
   char v9; // di
   struct _NET_BUFFER_LIST *v10; // r15
   KIRQL v11; // r12

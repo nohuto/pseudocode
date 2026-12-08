@@ -63,7 +63,7 @@ __int64 __fastcall NtfsOpenAttributeInExistingFile(
   __int16 v22; // cx
   __int16 v23; // ax
   __int64 result; // rax
-  wchar_t *Buffer; // rcx
+  PWCH Buffer; // rcx
   char v26; // bl
   LARGE_INTEGER v27; // r10
   __int64 v28; // rdx
@@ -78,7 +78,7 @@ __int64 __fastcall NtfsOpenAttributeInExistingFile(
   __int64 v37; // rcx
   char v38; // r15
   UNICODE_STRING *v39; // r12
-  wchar_t *v40; // rcx
+  PWCH v40; // rcx
   __int64 v41; // rcx
   _DWORD *TxfScb; // rax
   __int64 v43; // rdx
@@ -649,7 +649,7 @@ LABEL_108:
       if ( v49 >= 0 )
       {
         NtfsUpdateFileTimestampsForModification(
-          *(_QWORD *)(*(_QWORD *)(a8 + 176) + 48LL),
+          *(PFILE_OBJECT *)(*(_QWORD *)(a8 + 176) + 48LL),
           (__int64)v12,
           *(_QWORD *)(a8 + 112));
       }

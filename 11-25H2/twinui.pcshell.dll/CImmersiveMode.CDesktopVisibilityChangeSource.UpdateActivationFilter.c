@@ -36,22 +36,14 @@ ULONG __fastcall CImmersiveMode::CDesktopVisibilityChangeSource::UpdateActivatio
     v6 = v2;
     (*(void (__fastcall **)(PVOID, __int64, _QWORD))(*(_QWORD *)v4[16].Ptr + 48LL))(v4[16].Ptr, v5, v2);
     result = (unsigned int)WPP_GLOBAL_Control;
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
     {
       v8 = *(HWND *)(a1 + 16);
       Rect = 0LL;
       result = GetWindowRect(v8, &Rect);
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        return WPP_SF_ldddd(
-                 *((_QWORD *)WPP_GLOBAL_Control + 2),
-                 v9,
-                 v10,
-                 v6,
-                 Rect.left,
-                 Rect.top,
-                 Rect.right,
-                 Rect.bottom);
+        return WPP_SF_ldddd(WPP_GLOBAL_Control->Logger, v9, v10, v6, Rect.left, Rect.top, Rect.right, Rect.bottom);
       }
     }
   }

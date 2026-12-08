@@ -40,7 +40,9 @@ __int64 __fastcall CAudioSession::AddStream(CAudioSession *this, struct CAudioSt
     (*(void (**)(void))(*(_QWORD *)g_PolicyManager + 184LL))();
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 64));
     *(_QWORD *)v12 = (char *)this + 64;
-    ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v17, (__int64)a2);
+    ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
+      &v17,
+      (struct IAudioEndpointVolumeCallback *)a2);
     v4 = (__int64 *)*((_QWORD *)this + 15);
     if ( v4 == *((__int64 **)this + 16) )
     {
@@ -108,7 +110,7 @@ __int64 __fastcall CAudioSession::AddStream(CAudioSession *this, struct CAudioSt
     LODWORD(v16) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0xBA4,
-                     (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
+                     (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
                      v10);
     return (unsigned int)v16;
   }

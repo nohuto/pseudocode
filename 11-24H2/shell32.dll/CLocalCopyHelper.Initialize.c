@@ -45,7 +45,7 @@ __int64 __fastcall CLocalCopyHelper::Initialize(CLocalCopyHelper *this, struct I
   int v27; // [rsp+78h] [rbp+Fh] BYREF
   unsigned __int16 *v28; // [rsp+80h] [rbp+17h] BYREF
   LPVOID pv; // [rsp+88h] [rbp+1Fh] BYREF
-  __int64 v30; // [rsp+90h] [rbp+27h] BYREF
+  struct IPropertyStore *v30; // [rsp+90h] [rbp+27h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
   if ( *((_QWORD *)this + 4) )
@@ -181,7 +181,7 @@ LABEL_38:
               (const char *)(unsigned int)v21);
             CoTaskMemFree(v28);
             CoTaskMemFree(pv);
-            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v30);
+            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v30);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v26);
             return v18;
           }
@@ -197,7 +197,7 @@ LABEL_38:
     }
     CoTaskMemFree(v28);
     CoTaskMemFree(pv);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v30);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v30);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v26);
     return 0LL;
   }

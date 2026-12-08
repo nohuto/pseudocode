@@ -24,7 +24,7 @@ __int64 __fastcall CmpCompareKeysByName(__int64 a1, __int64 a2)
   unsigned int v10; // edi
   int v11; // edx
   unsigned __int16 v12; // r8
-  __int128 v13; // [rsp+20h] [rbp-20h] BYREF
+  UNICODE_STRING v13; // [rsp+20h] [rbp-20h] BYREF
   __int128 v14; // [rsp+30h] [rbp-10h] BYREF
 
   v2 = (unsigned __int8 *)(a2 + 76);
@@ -35,22 +35,22 @@ __int64 __fastcall CmpCompareKeysByName(__int64 a1, __int64 a2)
   v14 = 0LL;
   if ( v5 )
   {
-    *((_QWORD *)&v13 + 1) = a1 + 76;
+    v13.Buffer = (wchar_t *)(a1 + 76);
     if ( v3 )
     {
       v12 = *(_WORD *)(a2 + 72);
-      LOWORD(v13) = *(_WORD *)(a1 + 72);
-      WORD1(v13) = v13;
+      v13.Length = *(_WORD *)(a1 + 72);
+      v13.MaximumLength = v13.Length;
       return CmpCompareCompressedName((__int64)&v13, (unsigned __int8 *)(a2 + 76), v12, 0);
     }
     else
     {
       LOWORD(v14) = *(_WORD *)(a2 + 72);
       WORD1(v14) = v14;
-      LOWORD(v13) = *(_WORD *)(a1 + 72);
-      WORD1(v13) = v13;
+      v13.Length = *(_WORD *)(a1 + 72);
+      v13.MaximumLength = v13.Length;
       *((_QWORD *)&v14 + 1) = a2 + 76;
-      return CmpCompareUnicodeString((__int64)&v13, (__int64)&v14, 0);
+      return CmpCompareUnicodeString(&v13, (__int64)&v14, 0);
     }
   }
   else

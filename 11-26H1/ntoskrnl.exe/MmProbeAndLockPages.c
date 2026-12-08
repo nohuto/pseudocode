@@ -19,7 +19,7 @@ void __stdcall MmProbeAndLockPages(PMDL MemoryDescriptorList, KPROCESSOR_MODE Ac
 
   v4 = 0LL;
   *(_QWORD *)&v4 = (2LL * (Operation != IoReadAccess)) | (AccessMode != 0);
-  v3 = MiProbeAndLockPages((__int64)MemoryDescriptorList, &v4);
+  v3 = MiProbeAndLockPages(MemoryDescriptorList, &v4);
   if ( v3 < 0 )
   {
     RtlRaiseStatus(v3);

@@ -17,7 +17,7 @@
  *     <none>
  */
 
-bool __fastcall KiIsThreadConstrainedBySchedulingGroup(__int64 a1)
+bool __fastcall KiIsThreadConstrainedBySchedulingGroup(_KTHREAD *a1)
 {
-  return *(char *)(a1 + 195) < 16 && (*(_DWORD *)(a1 + 120) & 0x200) == 0;
+  return a1->Priority < 16 && (*((_DWORD *)&a1->0 + 1) & 0x200) == 0;
 }

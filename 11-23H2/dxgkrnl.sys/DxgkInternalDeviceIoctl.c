@@ -32,7 +32,7 @@ __int64 __fastcall DxgkInternalDeviceIoctl(__int64 a1, __int64 a2, __int64 a3)
   int *v12; // rax
   int i; // edx
   __int64 v14; // rdx
-  __int64 (__fastcall *v15)(_DRIVER_OBJECT *, const UNICODE_STRING *, __int64); // rax
+  __int64 (__fastcall *v15)(PDRIVER_OBJECT); // rax
   __int64 v16; // rdx
   __int64 v17; // r8
   struct DXGGLOBAL *v18; // rax
@@ -248,7 +248,7 @@ LABEL_80:
     case 0x232063:
       if ( (unsigned int)v7 >= 8 && v9 )
       {
-        v15 = (__int64 (__fastcall *)(_DRIVER_OBJECT *, const UNICODE_STRING *, __int64))DpiReportSoftwareDevice;
+        v15 = DpiReportSoftwareDevice;
         goto LABEL_32;
       }
 LABEL_28:
@@ -278,28 +278,28 @@ LABEL_81:
     case 0x23003F:
       if ( (unsigned int)v7 >= 8 && v9 )
       {
-        v15 = DpiInitialize;
+        v15 = (__int64 (__fastcall *)(PDRIVER_OBJECT))DpiInitialize;
         goto LABEL_32;
       }
       goto LABEL_28;
     case 0x230043:
       if ( (unsigned int)v7 >= 8 && v9 )
       {
-        v15 = DpiKmdDodInitialize;
+        v15 = (__int64 (__fastcall *)(PDRIVER_OBJECT))DpiKmdDodInitialize;
         goto LABEL_32;
       }
       goto LABEL_28;
     case 0x230047:
       if ( (unsigned int)v7 >= 8 && v9 )
       {
-        v15 = DpiInitializeWin8;
+        v15 = (__int64 (__fastcall *)(PDRIVER_OBJECT))DpiInitializeWin8;
         goto LABEL_32;
       }
       goto LABEL_28;
     case 0x23004B:
       if ( (unsigned int)v7 >= 8 && v9 )
       {
-        v15 = (__int64 (__fastcall *)(_DRIVER_OBJECT *, const UNICODE_STRING *, __int64))DpiUnInitialize;
+        v15 = (__int64 (__fastcall *)(PDRIVER_OBJECT))DpiUnInitialize;
 LABEL_32:
         *(_QWORD *)v9 = v15;
         LODWORD(v8) = 0;

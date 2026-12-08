@@ -27,13 +27,13 @@ __int64 __fastcall UnsetLayeredWindow(struct tagWND *a1, char a2)
   int v6; // eax
   int v7; // r14d
   __int64 v8; // rcx
-  __int64 v9; // rdi
+  HWND v9; // rdi
   int v10; // ebx
   void *v11; // rax
   struct tagWND *StyleWindow; // rax
   __int64 v13; // rcx
   __int64 v15; // rcx
-  __int64 v16; // rdi
+  HWND v16; // rdi
   int v17; // ebx
   void *v18; // rax
   char v19; // [rsp+88h] [rbp+10h] BYREF
@@ -54,10 +54,10 @@ __int64 __fastcall UnsetLayeredWindow(struct tagWND *a1, char a2)
   {
     *(_DWORD *)(*((_QWORD *)a1 + 5) + 232LL) |= 2u;
     v15 = *((_QWORD *)a1 + 5);
-    v16 = *(_QWORD *)a1;
+    v16 = *(HWND *)a1;
     v17 = *(_DWORD *)(v15 + 232);
     v18 = (void *)ReferenceDwmApiPort(v15);
-    DwmAsyncChildStyleChange(v18, v16, -268435456, v17);
+    DwmAsyncChildStyleChange(v18, (__int64)v16, -268435456, v17);
   }
   else
   {
@@ -76,10 +76,10 @@ __int64 __fastcall UnsetLayeredWindow(struct tagWND *a1, char a2)
     SetOrClrWF(0, a1, 0xA08u, 1);
     RemoveVisRgnTracker((__int64)a1, 1);
     v8 = *((_QWORD *)a1 + 5);
-    v9 = *(_QWORD *)a1;
+    v9 = *(HWND *)a1;
     v10 = *(_DWORD *)(v8 + 232);
     v11 = (void *)ReferenceDwmApiPort(v8);
-    DwmAsyncChildStyleChange(v11, v9, -268435456, v10);
+    DwmAsyncChildStyleChange(v11, (__int64)v9, -268435456, v10);
     StyleWindow = (struct tagWND *)GetStyleWindow((__int64)a1, 2848);
     if ( StyleWindow && StyleWindow != a1 )
     {

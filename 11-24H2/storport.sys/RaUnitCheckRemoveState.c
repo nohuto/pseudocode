@@ -31,5 +31,5 @@ __int64 __fastcall RaUnitCheckRemoveState(__int64 a1, __int64 a2)
   {
     return 0LL;
   }
-  return RaUnitCheckRemoveStateForDisabled(a1, a2);
+  return RaUnitCheckRemoveStateForDisabled(a1, (PIRP)a2);
 }

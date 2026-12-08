@@ -16,8 +16,8 @@ __int64 __fastcall CrmRegistrationNotify(PRTL_SRWLOCK SRWLock, WNF_STATE_NAME *a
   NTSTATUS v4; // ebp
   unsigned int v5; // esi
   ULONG v7; // eax
-  unsigned __int64 UnbiasedInterruptTimeMs64; // rax
-  unsigned __int64 v10; // rax
+  ULONGLONG UnbiasedInterruptTimeMs64; // rax
+  ULONGLONG v10; // rax
   ULONG Buffer; // [rsp+60h] [rbp+18h] BYREF
 
   Buffer = a3;

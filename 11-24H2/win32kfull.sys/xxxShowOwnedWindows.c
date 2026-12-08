@@ -17,6 +17,7 @@
 
 void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
 {
+  ULONG_PTR *v4; // r15
   __int64 DesktopWindow; // rax
   struct tagBWL *v6; // rax
   __int64 v7; // rdx
@@ -35,9 +36,10 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
   __int64 v20; // rax
   __int64 v21; // rdx
   __int64 RectRgnIndirect; // rbx
-  ULONG_PTR BugCheckParameter3[9]; // [rsp+50h] [rbp-48h] BYREF
+  RECT BugCheckParameter3[4]; // [rsp+50h] [rbp-48h] BYREF
   struct tagBWL *v24; // [rsp+A0h] [rbp+8h]
 
+  v4 = (ULONG_PTR *)(int)a2;
   if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 31LL) & 0xC0) != 0x40 )
   {
     DesktopWindow = GetDesktopWindow(a1);
@@ -48,11 +50,11 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
       v9 = 4LL;
       v10 = (_QWORD *)((char *)v6 + 32);
       v11 = *((_QWORD *)v6 + 4);
-      if ( a2 != 2 )
+      if ( (_DWORD)v4 != 2 )
       {
         v9 = 0LL;
       }
-      if ( a2 == 4 )
+      if ( (_DWORD)v4 == 4 )
       {
         v9 = 3LL;
       }
@@ -124,7 +126,7 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
             {
               goto LABEL_19;
             }
-            if ( a2 == 4 )
+            if ( (_DWORD)v4 == 4 )
             {
               LOBYTE(v8) = *(_BYTE *)(v8[5] + 31LL);
               if ( ((unsigned __int8)v8 & 0x20) != 0 && ((unsigned __int8)v8 & 8) == 0 )
@@ -139,7 +141,7 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
           }
           v20 = *((_QWORD *)v12 + 5);
           v8 = (_QWORD *)v20;
-          if ( a2 >= 3 )
+          if ( (unsigned int)v4 >= 3 )
           {
             if ( (*(_BYTE *)(v20 + 17) & 0x40) != 0 )
             {
@@ -155,7 +157,16 @@ LABEL_41:
               else
               {
                 Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v12);
-                xxxSendTransformableMessageTimeout(v12, 0x18u, 0, 0, 0LL, 1, 1);
+                xxxSendTransformableMessageTimeout(
+                  (const struct tagTHREADINFO **)v12,
+                  24LL,
+                  (unsigned int)v4 >= 3,
+                  v4,
+                  0,
+                  0,
+                  0LL,
+                  1u,
+                  1);
                 Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v21);
               }
             }

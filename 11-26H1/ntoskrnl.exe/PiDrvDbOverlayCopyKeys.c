@@ -352,10 +352,10 @@ LABEL_52:
           v30 = v19 & -(__int64)(v18 != 0);
           v18 = 0;
           v31 = PiDrvDbOverlayCopyKeys(
-                  (_DWORD)KeyHandle,
-                  (_DWORD)Pool2,
-                  (_DWORD)v49,
-                  (_DWORD)Pool2,
+                  (__int64)KeyHandle,
+                  (const WCHAR *)Pool2,
+                  (__int64)v49,
+                  (const WCHAR *)Pool2,
                   0,
                   v30,
                   v36,

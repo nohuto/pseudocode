@@ -17,7 +17,7 @@
  *     RtlpValidateContextXStateDisabledFeatures
  */
 
-int __fastcall KyRaiseException(__int64 a1, CONTEXT_CHUNK *a2, __int64 a3, __int64 a4)
+int __fastcall KyRaiseException(EXCEPTION_RECORD *a1, CONTEXT_CHUNK *a2, __int64 a3, __int64 a4)
 {
   CONTEXT_CHUNK *p_XState; // rsi
   char PreviousMode; // r15
@@ -82,7 +82,7 @@ int __fastcall KyRaiseException(__int64 a1, CONTEXT_CHUNK *a2, __int64 a3, __int
       {
         v23 = (__int64)p_XState;
         v15 = ContextEx;
-        result = RtlpReadExtendedContext(v14, 1, (__int64)ContextEx, v9, v23, 0LL);
+        result = RtlpReadExtendedContext(v14, 1, ContextEx, v9, v23, 0LL);
         if ( result >= 0 )
         {
           p_XState = &v15[-39].XState;
@@ -114,7 +114,7 @@ LABEL_11:
                            (unsigned int *)&v29,
                            (unsigned __int64 *)&ContextEx) < 0) )
               {
-                *(_DWORD *)(a1 + 4) |= 1u;
+                a1->ExceptionFlags |= 1u;
                 v17 = 0;
               }
             }

@@ -21,8 +21,8 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
   Windows::Internal::UI::SoftLanding::CSoftLandingManager *v3; // rax
   __int64 v4; // rbx
   int CanCastTo; // esi
-  _DWORD *v6; // rcx
-  _DWORD *v8; // rcx
+  GUID *v6; // rcx
+  GUID *v8; // rcx
   _DWORD *v9; // r9
   Windows::Internal::UI::SoftLanding::CSoftLandingManager *v10; // [rsp+30h] [rbp+8h] BYREF
   Windows::Internal::UI::SoftLanding::CSoftLandingManager *v11; // [rsp+38h] [rbp+10h] BYREF

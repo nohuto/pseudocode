@@ -912,7 +912,7 @@ void __fastcall NtfsTelemetryPeriodicVolume(__int64 a1, __int64 a2)
       || *((_QWORD *)v5 + 60)
       || *((_QWORD *)v5 + 61) )
     {
-      NtfsRepairGetVolumeId(a1, a2, 1, (__int64)&UnicodeString, &v49);
+      NtfsRepairGetVolumeId(a1, a2, 1, &UnicodeString, &v49);
       if ( (Microsoft_Windows_NtfsEnableBits & 0x800) != 0 )
       {
         v19 = *((_QWORD *)v5 + 54);

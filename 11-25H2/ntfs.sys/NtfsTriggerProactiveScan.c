@@ -17,7 +17,7 @@ __int64 __fastcall NtfsTriggerProactiveScan(__int64 a1, __int64 a2, __int64 *a3)
   __int64 v8; // rdx
   __int64 v9; // r8
   unsigned __int64 v10; // rax
-  BOOL v11; // eax
+  _BOOL8 v11; // rax
   __int64 v12; // rax
   int v13; // ecx
   char v15; // [rsp+30h] [rbp-28h]
@@ -44,7 +44,7 @@ __int64 __fastcall NtfsTriggerProactiveScan(__int64 a1, __int64 a2, __int64 *a3)
   }
   if ( v10 <= 0x8000 )
   {
-    v11 = (unsigned __int16)v8 < (unsigned __int16)v9;
+    LODWORD(v11) = (unsigned __int16)v8 < (unsigned __int16)v9;
   }
   else
   {

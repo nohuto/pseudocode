@@ -27,7 +27,7 @@
 NTSTATUS __fastcall PspCreateProcess(
         _QWORD *a1,
         int a2,
-        __int64 a3,
+        PCOBJECT_ATTRIBUTES a3,
         ULONG_PTR a4,
         KPROCESSOR_MODE AccessMode,
         int a6,
@@ -36,11 +36,11 @@ NTSTATUS __fastcall PspCreateProcess(
         __int64 a9)
 {
   _BYTE *v11; // r12
-  __int64 v12; // rax
+  PUNICODE_STRING ObjectName; // rax
   int ULongFromUser; // edx
   NTSTATUS result; // eax
   PVOID v15; // r14
-  int ProcessProtectionRequirementsFromImage; // esi
+  NTSTATUS ProcessProtectionRequirementsFromImage; // esi
   __int64 v17; // rdx
   unsigned __int64 v18; // r12
   char v19; // bl
@@ -49,7 +49,7 @@ NTSTATUS __fastcall PspCreateProcess(
   char v22; // r9
   __int64 v23; // rbx
   int v24; // eax
-  int v25; // r13d
+  NTSTATUS v25; // r13d
   char v26; // al
   unsigned __int8 v27; // [rsp+80h] [rbp-248h] BYREF
   char v28; // [rsp+81h] [rbp-247h] BYREF
@@ -108,17 +108,17 @@ NTSTATUS __fastcall PspCreateProcess(
     }
     if ( a3 )
     {
-      if ( *(_QWORD *)(a3 + 8) )
+      if ( a3->RootDirectory )
       {
         return STATUS_INVALID_PARAMETER;
       }
-      v12 = *(_QWORD *)(a3 + 16);
-      if ( !v12
-        || !*(_QWORD *)(v12 + 8)
-        || !*(_WORD *)v12
-        || *(_DWORD *)(a3 + 24) != 512
-        || *(_QWORD *)(a3 + 32)
-        || *(_QWORD *)(a3 + 40) )
+      ObjectName = a3->ObjectName;
+      if ( !ObjectName
+        || !ObjectName->Buffer
+        || !ObjectName->Length
+        || a3->Attributes != 512
+        || a3->SecurityDescriptor
+        || a3->SecurityQualityOfService )
       {
         return STATUS_INVALID_PARAMETER;
       }
@@ -139,11 +139,11 @@ NTSTATUS __fastcall PspCreateProcess(
     {
       v40 = 1LL;
       ProbeForRead((volatile void *)a3, 1uLL, 4u);
-      ULongFromUser = RtlReadULongFromUser((unsigned int *)(a3 + 24));
+      ULongFromUser = RtlReadULongFromUser(&a3->Attributes);
     }
     else
     {
-      ULongFromUser = *(_DWORD *)(a3 + 24);
+      ULongFromUser = a3->Attributes;
     }
     v44 = (AccessMode != 0 ? 7666 : 73714) & ULongFromUser;
   }
@@ -199,7 +199,7 @@ LABEL_68:
         if ( v27 > 1u || (v19 = v29) != 0 )
         {
 LABEL_42:
-          ProcessProtectionRequirementsFromImage = -1073741637;
+          ProcessProtectionRequirementsFromImage = STATUS_NOT_SUPPORTED;
           goto LABEL_67;
         }
 LABEL_46:
@@ -225,7 +225,7 @@ LABEL_49:
             v37 = -v37;
             if ( a3 )
             {
-              v21 = *(const void ***)(a3 + 16);
+              v21 = (const void **)a3->ObjectName;
             }
             else
             {

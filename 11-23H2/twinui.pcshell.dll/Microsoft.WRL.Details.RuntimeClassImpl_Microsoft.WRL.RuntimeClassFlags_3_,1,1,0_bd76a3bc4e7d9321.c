@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
 {
   _DWORD *v4; // rcx
   __int64 v5; // r8
-  _DWORD *v6; // rdx
+  GUID *v6; // rdx
   _DWORD *v7; // rcx
   __int64 v8; // r8
   _DWORD *v9; // r11

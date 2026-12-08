@@ -20,17 +20,17 @@
 
 unsigned __int64 __fastcall RtlpHpLargeReAlloc(__int64 a1, unsigned int a2, unsigned __int64 a3, __int64 a4)
 {
-  __int64 v4; // rbx
+  unsigned __int64 v4; // rbx
   unsigned __int64 v6; // rax
   unsigned __int64 v7; // r14
   unsigned __int64 v10; // rsi
-  _RTL_SRWLOCK v11; // rcx
+  __int64 v11; // rcx
   unsigned __int64 Metadata; // rax
   unsigned __int64 v13; // r13
   __int64 v14; // r8
-  __int64 v15; // rdx
+  unsigned __int64 v15; // rdx
   unsigned __int8 *v16; // rdx
-  __int64 v17; // rcx
+  unsigned __int64 v17; // rcx
   unsigned __int64 v18; // rax
   _BYTE *v19; // rcx
   unsigned __int64 v20; // r12
@@ -57,7 +57,7 @@ unsigned __int64 __fastcall RtlpHpLargeReAlloc(__int64 a1, unsigned int a2, unsi
   if ( v10 << 12 >= v6 )
   {
     if ( v10 > v7
-      || (v11.0 = *($2F38BEDF952D5DA5F266621B11247D04 *)a1, BYTE1(*(_QWORD *)a1) >= 2u) && (*(_BYTE *)&v11.0 & 6) == 0
+      || (v11 = *(_QWORD *)a1, BYTE1(*(_QWORD *)a1) >= 2u) && (v11 & 6) == 0
       || (*(_DWORD *)(a1 + 20) & 0x4000000) != 0 )
     {
       if ( (a2 & 0x10000000) == 0 )
@@ -104,7 +104,7 @@ unsigned __int64 __fastcall RtlpHpLargeReAlloc(__int64 a1, unsigned int a2, unsi
           v29 = v18 + a3;
           if ( v18 + a3 )
           {
-            RtlpHpVaMgrCtxFree((__int64)&unk_1801D3998, &v30, (__int64 *)&v29);
+            RtlpHpVaMgrCtxFree((__int64)qword_1801D3998, &v30, (__int64 *)&v29);
             if ( (RtlpHpHeapFeatures & 8) != 0 )
             {
               RtlpHpTlLogVAChange(0x8000, v29, v30, 0LL);
@@ -133,7 +133,7 @@ unsigned __int64 __fastcall RtlpHpLargeReAlloc(__int64 a1, unsigned int a2, unsi
             v23 = _mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)a1, 1));
             if ( (unsigned __int8)(v23 - 2) <= 2u )
             {
-              RtlpHpVaMgrCtxDecommit((__int64)&unk_1801D3998, a3 + v31, v22);
+              RtlpHpVaMgrCtxDecommit((__int64)qword_1801D3998, a3 + v31, v22);
             }
             else
             {

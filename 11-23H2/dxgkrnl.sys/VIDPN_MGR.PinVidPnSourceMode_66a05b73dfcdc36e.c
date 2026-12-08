@@ -26,7 +26,7 @@ __int64 __fastcall VIDPN_MGR::PinVidPnSourceMode(
   {
     goto LABEL_5;
   }
-  while ( !DMMVIDPNSOURCEMODE::operator==((__int64)NextMode, (__int64)a3) )
+  while ( !DMMVIDPNSOURCEMODE::operator==((__int64)NextMode, a3) )
   {
     NextMode = (unsigned int *)DMMVIDPNSOURCEMODESET::GetNextMode(a2, (const struct DMMVIDPNSOURCEMODE *const)NextMode);
     if ( !NextMode )

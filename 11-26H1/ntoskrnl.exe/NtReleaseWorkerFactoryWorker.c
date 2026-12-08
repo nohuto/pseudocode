@@ -35,7 +35,7 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
   ULONG_PTR v3; // rdi
   unsigned __int64 *v4; // rbx
   unsigned __int8 CurrentIrql; // si
-  _QWORD *v6; // rdx
+  struct _KLOCK_ENTRY *v6; // rdx
   __int64 v7; // rcx
   int v8; // eax
   __int64 v9; // rax
@@ -44,7 +44,7 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
   __int64 v12; // r14
   __int64 *v13; // r13
   __int64 v14; // rax
-  __int64 CurrentThread; // rbx
+  _KTHREAD *CurrentThread; // rbx
   char v16; // r8
   NTSTATUS v17; // ebp
   __int64 v18; // rbx
@@ -101,7 +101,7 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
     LockHandle.OldIrql = CurrentIrql;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v6 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v4, (__int64)&LockHandle);
+      v6 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)v4, (__int64)&LockHandle);
       if ( v6 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v6);
@@ -164,17 +164,17 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
               KiRaiseIrqlProcessIrqlFlags(v14, 2);
             }
             CurrentPrcb = KeGetCurrentPrcb();
-            CurrentThread = (__int64)CurrentPrcb->CurrentThread;
+            CurrentThread = CurrentPrcb->CurrentThread;
             if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
             {
-              v16 = *(_BYTE *)(CurrentThread + 388) == 2 && *(_DWORD *)(CurrentThread + 536) == KeGetPcr()->Prcb.Number;
-              EtwTraceEnqueueWork(CurrentThread, (__int64)MiniCompletionPacket, v16);
+              v16 = CurrentThread->WaitBlockFill6[68] == 2 && CurrentThread->NextProcessor == KeGetPcr()->Prcb.Number;
+              EtwTraceEnqueueWork((__int64)CurrentThread, (__int64)MiniCompletionPacket, v16);
             }
             KiAcquireKobjectLockSafe((volatile signed __int32 *)v12);
             v17 = 0;
             if ( (__int64 *)*v13 == v13
               || *(_DWORD *)(v12 + 40) >= *(_DWORD *)(v12 + 44)
-              || *(_QWORD *)(CurrentThread + 232) == v12 && *(_BYTE *)(CurrentThread + 643) == 15 )
+              || CurrentThread->Queue == (_DISPATCHER_HEADER *volatile)v12 && CurrentThread->WaitReason == 15 )
             {
 LABEL_67:
               v32 = *(_DWORD *)(v12 + 4);
@@ -206,7 +206,7 @@ LABEL_68:
                     *v28 = v35;
                     *(_QWORD *)(v35 + 8) = v28;
                     *(_BYTE *)(v22 + 17) = 5;
-                    KiInsertQueueInternal(*(_QWORD *)(v22 + 24), (_QWORD *)v22);
+                    KiInsertQueueInternal(*(_QWORD *)(v22 + 24), (LIST_ENTRY *)v22);
                   }
                   else
                   {
@@ -228,7 +228,7 @@ LABEL_68:
                     {
                       do
                       {
-                        KeYieldProcessorEx((unsigned int *)&BugCheckParameter2);
+                        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&BugCheckParameter2);
                       }
                       while ( *(_QWORD *)(v31 + 64) );
                     }
@@ -306,7 +306,7 @@ LABEL_66:
               v17 = 0;
             }
             _InterlockedAnd((volatile signed __int32 *)v12, 0xFFFFFF7F);
-            KiExitDispatcher((__int64)CurrentPrcb, 0LL, 1, 0, v42);
+            KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, v42);
           }
           ExpWorkerFactoryCheckCreate(v3, 0LL, 0);
         }

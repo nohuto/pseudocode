@@ -57,7 +57,7 @@ __int64 __fastcall NtfsLookupStreamFromCluster(__int64 a1, _IRP *a2)
   v36 = 0LL;
   v5 = 0LL;
   v34 = 0;
-  if ( (unsigned int)NtfsDecodeFileObject(a1, (__int64)CurrentStackLocation->FileObject, &v35, v31, &v30, &v36, 1) != 4 )
+  if ( (unsigned int)NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, &v35, v31, &v30, &v36, 1) != 4 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -170,7 +170,7 @@ LABEL_29:
     *((_QWORD *)&v33 + 1) = MasterIrp;
     *(_QWORD *)&v33 = &P[1];
     P[1] = &P[1];
-    v14 = NtfsIterateMft(a1, v10, (__int64 *)P, 1, NtfsLookupLcnWorker, (__int64)P);
+    v14 = NtfsIterateMft(a1, v10, (_LIST_ENTRY *)P, 1, NtfsLookupLcnWorker, (__int64)P);
     if ( v14 == -1073741807 )
     {
       v14 = 0;

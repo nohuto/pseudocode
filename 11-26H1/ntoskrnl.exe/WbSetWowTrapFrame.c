@@ -15,7 +15,7 @@ __int64 __fastcall WbSetWowTrapFrame(unsigned int *a1, unsigned int *a2)
   __int16 ProcessMachine; // bp
   int v5; // r15d
   struct _KTHREAD *CurrentThread; // rax
-  int v7; // eax
+  unsigned int v7; // eax
   int ContextThread; // ebx
 
   ProcessMachine = PsWow64GetProcessMachine((__int64)KeGetCurrentThread()->ApcState.Process);
@@ -42,7 +42,7 @@ __int64 __fastcall WbSetWowTrapFrame(unsigned int *a1, unsigned int *a2)
     v7 = 2097153;
   }
   a1[12] = v7;
-  ContextThread = PspWow64GetContextThread((__int64)KeGetCurrentThread(), (__int64)(a1 + 12), v5, 0);
+  ContextThread = PspWow64GetContextThread(KeGetCurrentThread(), (__int64)(a1 + 12), v5, 0);
   if ( ContextThread >= 0 )
   {
     if ( ProcessMachine == 332 )

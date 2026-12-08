@@ -18,7 +18,7 @@
 
 __int64 __fastcall CCompositionSurfaceBitmap::HitTest(
         CCompositionSurfaceBitmap *this,
-        struct D2D_SIZE_F *a2,
+        const struct D2D_SIZE_F *a2,
         const struct D2D_POINT_2F *a3,
         bool *a4)
 {
@@ -41,7 +41,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::HitTest(
   v17 = 0;
   v19 = 0LL;
   v18 = 0LL;
-  v8 = CCompositionSurfaceBitmap::CalcImageTransform(this, a2, (CMILMatrix *)v16, &v19, &v18);
+  v8 = CCompositionSurfaceBitmap::CalcImageTransform(this, (struct D2D_SIZE_F *)a2, (CMILMatrix *)v16, &v19, &v18);
   CRectanglesShape::CRectanglesShape((CRectanglesShape *)v21, &v18);
   v13 = 0LL;
   if ( !CCompositionSurfaceBitmap::UseLayoutSizeForBounds(this, a2) )

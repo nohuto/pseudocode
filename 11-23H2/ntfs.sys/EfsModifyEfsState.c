@@ -29,6 +29,7 @@ __int64 __fastcall EfsModifyEfsState(int a1, __int64 a2, _LIST_ENTRY *a3, char a
   unsigned __int16 *v15; // rcx
   __int16 *v16; // rdi
   __int64 v17; // r8
+  _BOOL8 v18; // rcx
   unsigned int v19; // edi
   unsigned __int16 *v20; // r15
   unsigned int Size[3]; // [rsp+44h] [rbp-A4h] BYREF
@@ -130,7 +131,15 @@ LABEL_20:
         }
         v16 = v26;
         NtOfsPutData((__int64)a3, (__int64)v26, 0LL, Size[0], (unsigned __int64 *)Src);
-        if ( !v16 || (unsigned __int8)XboxCryptoSupported() || (unsigned __int16)(*v16 - 1795) > 2u )
+        if ( !v16 || (unsigned __int8)XboxCryptoSupported() )
+        {
+          LODWORD(v18) = 1;
+        }
+        else
+        {
+          v18 = (unsigned __int16)(*v16 - 1795) > 2u;
+        }
+        if ( v18 )
         {
           NtOfsFlushAttribute(a3, (__int64)v26, 0);
         }

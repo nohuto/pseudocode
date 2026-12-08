@@ -186,8 +186,8 @@ LABEL_11:
   }
   *(_DWORD *)(v9 + 152) |= 0x1000000u;
 LABEL_16:
-  KxReleaseQueuedSpinLock((signed __int64)&v40);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle.LockQueue.Lock);
+  KxReleaseQueuedSpinLock(&v40);
+  KxReleaseQueuedSpinLock((_KLOCK_QUEUE_HANDLE *)&LockHandle.LockQueue.Lock);
   v19 = (unsigned __int8)v39;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -13,7 +13,7 @@
 __int64 __fastcall SmcProcessStatsRequest(unsigned __int64 a1, int a2, _DWORD *a3, char a4)
 {
   int CacheStats; // ecx
-  __int64 v9; // rcx
+  unsigned __int64 v9; // rcx
   _OWORD *v10; // rax
   _OWORD *v11; // rcx
   __int64 v12; // rbx

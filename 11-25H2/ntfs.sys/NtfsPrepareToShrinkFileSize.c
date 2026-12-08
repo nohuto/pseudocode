@@ -11,7 +11,7 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 NtfsPrepareToShrinkFileSize(__int64 a1, __int64 a2, __int64 a3, ...)
+__int64 NtfsPrepareToShrinkFileSize(__int64 a1, _FILE_OBJECT *a2, __int64 a3, ...)
 {
   bool v3; // zf
   __int64 v6; // rcx
@@ -23,8 +23,8 @@ __int64 NtfsPrepareToShrinkFileSize(__int64 a1, __int64 a2, __int64 a3, ...)
   _IO_STATUS_BLOCK IoStatus; // [rsp+40h] [rbp-18h] BYREF
   int Buffer; // [rsp+70h] [rbp+18h] BYREF
   LARGE_INTEGER NewFileSize; // [rsp+78h] [rbp+20h] BYREF
-  va_list NewFileSizea; // [rsp+78h] [rbp+20h]
   va_list va1; // [rsp+80h] [rbp+28h] BYREF
+  va_list NewFileSizea; // [rsp+78h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(NewFileSizea, a3);
@@ -42,7 +42,7 @@ __int64 NtfsPrepareToShrinkFileSize(__int64 a1, __int64 a2, __int64 a3, ...)
     v11 = 998654;
     goto LABEL_13;
   }
-  if ( !MmCanFileBeTruncated(*(PSECTION_OBJECT_POINTERS *)(a2 + 40), (PLARGE_INTEGER)NewFileSizea)
+  if ( !MmCanFileBeTruncated(a2->SectionObjectPointer, (PLARGE_INTEGER)NewFileSizea)
     || (v6 = *(_QWORD *)(a3 + 528)) != 0
     && (*(_DWORD *)(a1 + 428) & 0x80008) == 0
     && (v12 = *(_QWORD *)(v6 + 112)) != 0

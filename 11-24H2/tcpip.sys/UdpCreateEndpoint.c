@@ -34,7 +34,7 @@ __int64 __fastcall UdpCreateEndpoint(
   __int64 v15; // r8
   __int64 v16; // r9
   __int64 v17; // rdi
-  PVOID ClientProcess; // rax
+  void *ClientProcess; // rax
   struct _KTHREAD *CurrentThread; // rcx
   int ProcessObjectCompartmentId; // eax
   int v21; // ebp
@@ -82,7 +82,7 @@ __int64 __fastcall UdpCreateEndpoint(
     }
     else
     {
-      ClientProcess = (PVOID)InetGetClientProcess();
+      ClientProcess = (void *)InetGetClientProcess();
     }
     *(_QWORD *)(v17 + 48) = ClientProcess;
     ObfReferenceObject(ClientProcess);

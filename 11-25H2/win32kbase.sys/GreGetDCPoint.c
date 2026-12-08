@@ -33,42 +33,41 @@ __int64 __fastcall GreGetDCPoint(HDC a1, __int64 a2, struct _POINTL *a3, __int64
   __int64 v20; // rdx
   __int64 v21; // rcx
   __int64 v22; // r8
-  __int64 v23; // r9
-  char v24; // si
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // r8
-  unsigned int (__fastcall *v28)(HDC, __int64 *); // rax
-  __int64 v29; // rcx
-  struct _POINTL v30; // rcx
-  DC *v31[5]; // [rsp+20h] [rbp-39h] BYREF
-  _QWORD v32[4]; // [rsp+48h] [rbp-11h] BYREF
-  _QWORD v33[4]; // [rsp+68h] [rbp+Fh] BYREF
-  char v34; // [rsp+88h] [rbp+2Fh]
-  __int64 v35; // [rsp+D8h] [rbp+7Fh] BYREF
+  char v23; // si
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int64 v26; // r8
+  unsigned int (__fastcall *v27)(HDC, __int64 *); // rax
+  __int64 v28; // rcx
+  struct _POINTL v29; // rcx
+  DC *v30[5]; // [rsp+20h] [rbp-39h] BYREF
+  _QWORD v31[4]; // [rsp+48h] [rbp-11h] BYREF
+  _QWORD v32[4]; // [rsp+68h] [rbp+Fh] BYREF
+  char v33; // [rsp+88h] [rbp+2Fh]
+  __int64 v34; // [rsp+D8h] [rbp+7Fh] BYREF
 
   v4 = a2 & 0x40;
   v5 = a2 & 0xFFFFFFBF;
   v6 = 0;
   v9 = 1;
   if ( (a2 & 0xFFFFFFBF) != 0x10
-    || (v16 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2, a3, a4) + 24) + 832LL)) == 0LL
+    || (v16 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2) + 24) + 832LL)) == 0LL
     || v16() < 0 )
   {
-    APIDCOBJ::APIDCOBJ((APIDCOBJ *)v31, a1, (__int64)a3, a4);
-    v10 = v31[0];
-    if ( !v31[0] )
+    APIDCOBJ::APIDCOBJ((APIDCOBJ *)v30, a1, (__int64)a3, a4);
+    v10 = v30[0];
+    if ( !v30[0] )
     {
       goto LABEL_13;
     }
     v11 = v5 - 1;
     if ( !v11 )
     {
-      v29 = *((_QWORD *)v31[0] + 122);
-      if ( (*(_DWORD *)(v29 + 340) & 0x4000) != 0 && *(_DWORD *)(v29 + 104) == 7 )
+      v28 = *((_QWORD *)v30[0] + 122);
+      if ( (*(_DWORD *)(v28 + 340) & 0x4000) != 0 && *(_DWORD *)(v28 + 104) == 7 )
       {
-        DC::vMakeIso(v31[0]);
-        v10 = v31[0];
+        DC::vMakeIso(v30[0]);
+        v10 = v30[0];
       }
       *a3 = *(struct _POINTL *)(*((_QWORD *)v10 + 122) + 332LL);
       goto LABEL_10;
@@ -82,35 +81,35 @@ __int64 __fastcall GreGetDCPoint(HDC a1, __int64 a2, struct _POINTL *a3, __int64
         v14 = v13 - 4;
         if ( !v14 )
         {
-          *a3 = *(struct _POINTL *)(*((_QWORD *)v31[0] + 122) + 308LL);
+          *a3 = *(struct _POINTL *)(*((_QWORD *)v30[0] + 122) + 308LL);
           a3->x = *(_DWORD *)(*((_QWORD *)v10 + 122) + 304LL);
           goto LABEL_10;
         }
         if ( v14 == 24 )
         {
-          *a3 = *(struct _POINTL *)((char *)v31[0] + 8 * (*((_DWORD *)v31[0] + 10) & 1LL) + 1016);
+          *a3 = *(struct _POINTL *)((char *)v30[0] + 8 * (*((_DWORD *)v30[0] + 10) & 1LL) + 1016);
           if ( v4 && (*((_DWORD *)v10 + 9) & 0x4000) != 0 )
           {
-            v35 = 0LL;
+            v34 = 0LL;
             if ( (unsigned int)GET_USERCRIT_DISPOSITION() )
             {
-              v24 = 0;
+              v23 = 0;
             }
             else
             {
-              v24 = 1;
+              v23 = 1;
               EnterSharedCrit(1LL, 1LL, v22);
             }
-            v26 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v21, v20, v22, v23) + 24);
-            v28 = *(unsigned int (__fastcall **)(HDC, __int64 *))(v26 + 456);
-            if ( v28 && v28(a1, &v35) )
+            v25 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v21, v20) + 24);
+            v27 = *(unsigned int (__fastcall **)(HDC, __int64 *))(v25 + 456);
+            if ( v27 && v27(a1, &v34) )
             {
-              a3->x += v35;
-              a3->y += HIDWORD(v35);
+              a3->x += v34;
+              a3->y += HIDWORD(v34);
             }
-            if ( v24 )
+            if ( v23 )
             {
-              UserSessionSwitchLeaveCritWithNonPaged(v26, v25, v27);
+              UserSessionSwitchLeaveCritWithNonPaged(v25, v24, v26);
             }
           }
           goto LABEL_10;
@@ -118,31 +117,30 @@ __int64 __fastcall GreGetDCPoint(HDC a1, __int64 a2, struct _POINTL *a3, __int64
 LABEL_13:
         v9 = 0;
 LABEL_10:
-        if ( v34 )
+        if ( v33 )
         {
-          XDCOBJ::vUnlockNoNullSet(v31);
+          XDCOBJ::vUnlockNoNullSet(v30);
         }
-        v31[0] = 0LL;
-        PopThreadGuardedObject(v33);
-        XDCOBJ::vUnlockNoNullSet(v31);
+        v30[0] = 0LL;
         PopThreadGuardedObject(v32);
+        XDCOBJ::vUnlockNoNullSet(v30);
+        PopThreadGuardedObject(v31);
         return v9;
       }
-      v30 = *(struct _POINTL *)(*((_QWORD *)v31[0] + 122) + 324LL);
+      v29 = *(struct _POINTL *)(*((_QWORD *)v30[0] + 122) + 324LL);
     }
     else
     {
-      v30 = *(struct _POINTL *)(*((_QWORD *)v31[0] + 122) + 316LL);
+      v29 = *(struct _POINTL *)(*((_QWORD *)v30[0] + 122) + 316LL);
     }
-    *a3 = v30;
+    *a3 = v29;
     if ( (*(_DWORD *)(*((_QWORD *)v10 + 122) + 108LL) & 1) != 0 )
     {
       a3->x = -a3->x;
     }
     goto LABEL_10;
   }
-  v19 = *(unsigned int (__fastcall **)(HDC, struct _POINTL *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v18, v17, a3, a4)
-                                                                         + 24)
+  v19 = *(unsigned int (__fastcall **)(HDC, struct _POINTL *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v18, v17) + 24)
                                                              + 840LL);
   if ( v19 )
   {

@@ -55,7 +55,7 @@ __int64 __fastcall MiReadPagefilePage(__int64 a1, __int64 a2)
   struct _MDL MemoryDescriptorList; // [rsp+150h] [rbp+50h] BYREF
   __int64 v32; // [rsp+180h] [rbp+80h]
   int v34; // [rsp+258h] [rbp+158h] BYREF
-  unsigned int v35; // [rsp+260h] [rbp+160h] BYREF
+  _KSCHEDULING_GROUP_POLICY v35; // [rsp+260h] [rbp+160h] BYREF
   void *v36; // [rsp+268h] [rbp+168h]
 
   v3 = a1;
@@ -167,7 +167,7 @@ __int64 __fastcall MiReadPagefilePage(__int64 a1, __int64 a2)
         LOBYTE(v19) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v19);
       }
-      v35 = 0;
+      v35.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 24), 0x3FuLL) )
       {
         do

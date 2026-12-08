@@ -8,25 +8,25 @@
  */
 
 void __fastcall wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter>::reset(
-        __int64 a1)
+        HSTRING_HEADER *a1)
 {
-  _QWORD *v2; // rbx
+  _QWORD *Reserved1; // rbx
   _QWORD *v3; // rsi
 
-  v2 = *(_QWORD **)a1;
-  if ( *(_QWORD *)a1 )
+  Reserved1 = a1->Reserved.Reserved1;
+  if ( a1->Reserved.Reserved1 )
   {
-    v3 = &v2[*(_QWORD *)(a1 + 8)];
-    while ( v2 != v3 )
+    v3 = &Reserved1[*(_QWORD *)&a1->Reserved.Reserved2[8]];
+    while ( Reserved1 != v3 )
     {
-      if ( *v2 )
+      if ( *Reserved1 )
       {
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v2 + 16LL))(*v2);
+        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*Reserved1 + 16LL))(*Reserved1);
       }
-      ++v2;
+      ++Reserved1;
     }
-    CoTaskMemFree(*(LPVOID *)a1);
-    *(_QWORD *)a1 = 0LL;
-    *(_QWORD *)(a1 + 8) = 0LL;
+    CoTaskMemFree(a1->Reserved.Reserved1);
+    a1->Reserved.Reserved1 = 0LL;
+    *(_QWORD *)&a1->Reserved.Reserved2[8] = 0LL;
   }
 }

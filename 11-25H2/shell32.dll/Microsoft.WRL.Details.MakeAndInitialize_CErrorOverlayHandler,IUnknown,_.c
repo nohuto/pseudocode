@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CErrorOverlayHandl
   void *v2; // rax
   unsigned int v3; // edi
   CErrorOverlayHandler *v4; // rbx
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   volatile int *v6; // rdx
   void *v8; // [rsp+30h] [rbp+8h] BYREF
   void *v9; // [rsp+38h] [rbp+10h]

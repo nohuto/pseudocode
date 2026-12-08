@@ -32,27 +32,25 @@ void __fastcall MiWalkImageReleasePage(__int64 a1)
   int v7; // ebx
   unsigned __int8 v8; // bp
   __int64 v9; // r11
-  __int64 v10; // rdx
-  int v11; // eax
-  __int64 v12; // rcx
+  int v10; // eax
+  __int64 v11; // rcx
   unsigned __int8 CurrentIrql; // bl
-  __int64 v14; // rdx
-  unsigned int v15; // eax
+  unsigned int v13; // eax
   __int64 SlabPage; // rax
-  char v17; // al
+  char v15; // al
   int PfnSlabType; // eax
-  __int64 v19; // r10
-  char v20; // al
-  __int64 v21; // rax
+  __int64 v17; // r10
+  char v18; // al
+  __int64 v19; // rax
   unsigned __int64 DemandZeroPte; // rax
-  unsigned __int8 v23; // cl
-  __int64 v24; // rdx
-  unsigned __int64 v25; // r10
-  _KPROCESS *v26; // rax
-  __int64 v27; // r8
+  unsigned __int8 v21; // cl
+  __int64 v22; // rdx
+  unsigned __int64 v23; // r10
+  _KPROCESS *v24; // rax
+  __int64 v25; // r8
   unsigned __int64 KernelWaitTime; // rcx
-  __int64 v29; // r9
-  unsigned int v30; // [rsp+80h] [rbp+8h] BYREF
+  __int64 v27; // r9
+  _KSCHEDULING_GROUP_POLICY v28; // [rsp+80h] [rbp+8h] BYREF
 
   if ( (*(_DWORD *)(a1 + 152) & 2) != 0 )
   {
@@ -76,15 +74,14 @@ void __fastcall MiWalkImageReleasePage(__int64 a1)
     *(_QWORD *)(a1 + 56) = MiCreateDecayPfn();
     if ( KiIrqlFlags )
     {
-      LOBYTE(v14) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v14);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }
   if ( (*(_DWORD *)(a1 + 20) & 4) != 0 && *(_QWORD *)(a1 + 88) == -1LL )
   {
-    v15 = MI_PAGE_TO_FULL_COLOR(v2);
-    SlabPage = MiGetSlabPage(*(_QWORD *)(a1 + 64), *(_DWORD *)(a1 + 96), v15, 0, (__int64 *)0xFFFFFFFFFFFFFFFFLL, 0);
+    v13 = MI_PAGE_TO_FULL_COLOR(v2);
+    SlabPage = MiGetSlabPage(*(_QWORD *)(a1 + 64), *(_DWORD *)(a1 + 96), v13, 0, (__int64 *)0xFFFFFFFFFFFFFFFFLL, 0);
     *(_QWORD *)(a1 + 88) = SlabPage;
     if ( SlabPage == -1 )
     {
@@ -102,53 +99,53 @@ void __fastcall MiWalkImageReleasePage(__int64 a1)
   {
     KiRaiseIrqlProcessIrqlFlags(v8, 2);
   }
-  v30 = 0;
+  v28.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v30);
+      KeYieldProcessorEx(&v28);
     }
     while ( *(__int64 *)(v3 + 24) < 0 );
   }
   v9 = 1024LL;
   if ( (*(_QWORD *)(v3 + 24) & 0x4000000000000000LL) != 0 )
   {
-    v11 = *(_DWORD *)(a1 + 20);
-    if ( (v11 & 4) != 0 )
+    v10 = *(_DWORD *)(a1 + 20);
+    if ( (v10 & 4) != 0 )
     {
-      *(_DWORD *)(a1 + 20) = v11 & 0xFFFFFFFB;
+      *(_DWORD *)(a1 + 20) = v10 & 0xFFFFFFFB;
     }
   }
   else if ( (*(_DWORD *)(a1 + 152) & 1) != 0 )
   {
-    v25 = v3 + 16;
-    v24 = *(_QWORD *)(v3 + 16);
+    v23 = v3 + 16;
+    v22 = *(_QWORD *)(v3 + 16);
     if ( (unsigned __int64)(v3 + 16) >= 0xFFFFF6FB7DBED000uLL
-      && v25 <= 0xFFFFF6FB7DBED7F8uLL
-      && (v24 & 1) != 0
-      && ((v24 & 0x20) == 0 || (v24 & 0x42) == 0) )
+      && v23 <= 0xFFFFF6FB7DBED7F8uLL
+      && (v22 & 1) != 0
+      && ((v22 & 0x20) == 0 || (v22 & 0x42) == 0) )
     {
-      v26 = MiPteHasShadow();
-      if ( v26 )
+      v24 = MiPteHasShadow();
+      if ( v24 )
       {
-        KernelWaitTime = v26[2].KernelWaitTime;
+        KernelWaitTime = v24[2].KernelWaitTime;
         if ( KernelWaitTime )
         {
-          v29 = *(_QWORD *)(KernelWaitTime + 8 * ((v25 >> 3) & 0x1FF));
-          if ( (v29 & 0x20) != 0 )
+          v27 = *(_QWORD *)(KernelWaitTime + 8 * ((v23 >> 3) & 0x1FF));
+          if ( (v27 & 0x20) != 0 )
           {
-            v27 |= 0x20uLL;
+            v25 |= 0x20uLL;
           }
-          v24 = v27 | 0x42;
-          if ( (v29 & 0x42) == 0 )
+          v22 = v25 | 0x42;
+          if ( (v27 & 0x42) == 0 )
           {
-            v24 = v27;
+            v22 = v25;
           }
         }
       }
     }
-    *(_QWORD *)v25 = v24 & ((v9 & v24) != 0 ? -5LL : -65537LL);
+    *(_QWORD *)v23 = v22 & ((v9 & v22) != 0 ? -5LL : -65537LL);
   }
   if ( *(int *)(v3 + 32) < 0 )
   {
@@ -162,21 +159,21 @@ void __fastcall MiWalkImageReleasePage(__int64 a1)
   if ( (*(_DWORD *)(a1 + 20) & 4) != 0 && (*(_BYTE *)(v3 + 34) & 7) == 6 )
   {
     MiTrimSharedPage(48 * v2 - 0x220000000000LL, v8, 0);
-    v23 = KeGetCurrentIrql();
-    if ( v23 != 2 )
+    v21 = KeGetCurrentIrql();
+    if ( v21 != 2 )
     {
       __writecr8(2uLL);
     }
     if ( KiIrqlFlags )
     {
-      KiRaiseIrqlProcessIrqlFlags(v23, 2);
+      KiRaiseIrqlProcessIrqlFlags(v21, 2);
     }
-    v30 = 0;
+    v28.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v30);
+        KeYieldProcessorEx(&v28);
       }
       while ( *(__int64 *)(v3 + 24) < 0 );
     }
@@ -197,10 +194,10 @@ void __fastcall MiWalkImageReleasePage(__int64 a1)
     }
     else
     {
-      v12 = *(_QWORD *)(a1 + 56);
-      if ( v12 )
+      v11 = *(_QWORD *)(a1 + 56);
+      if ( v11 )
       {
-        MiInsertProtectedStandbyPage(v12, 48 * v2 - 0x220000000000LL);
+        MiInsertProtectedStandbyPage(v11, 48 * v2 - 0x220000000000LL);
       }
       else
       {
@@ -211,8 +208,7 @@ void __fastcall MiWalkImageReleasePage(__int64 a1)
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v10) = v8;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
         }
         __writecr8(v8);
       }
@@ -221,25 +217,24 @@ void __fastcall MiWalkImageReleasePage(__int64 a1)
   }
   if ( (*(_DWORD *)(a1 + 20) & 4) != 0 )
   {
-    v17 = *(_BYTE *)(v3 + 34);
-    if ( (v17 & 6) != 0
-      && (v17 & 7u) <= 3
+    v15 = *(_BYTE *)(v3 + 34);
+    if ( (v15 & 6) != 0
+      && (v15 & 7u) <= 3
       && !(unsigned __int16)*(_DWORD *)(v3 + 32)
       && *(int *)(v3 + 32) >= 0
       && (unsigned int)MiGetPfnSlabType(48LL * *(_QWORD *)(a1 + 88) - 0x220000000000LL) != 9 )
     {
       PfnSlabType = MiGetPfnSlabType(48 * v2 - 0x220000000000LL);
-      v20 = MiReplaceTransitionPage(48 * v2 - 0x220000000000LL, v19, PfnSlabType, 0);
-      v10 = *(unsigned int *)(a1 + 20);
-      *(_DWORD *)(a1 + 20) = v10 ^ ((unsigned __int8)v10 ^ (unsigned __int8)(4 * v20)) & 4;
-      if ( (v20 & 1) != 0 )
+      v18 = MiReplaceTransitionPage(48 * v2 - 0x220000000000LL, v17, PfnSlabType, 0);
+      *(_DWORD *)(a1 + 20) ^= ((unsigned __int8)*(_DWORD *)(a1 + 20) ^ (unsigned __int8)(4 * v18)) & 4;
+      if ( (v18 & 1) != 0 )
       {
         *(_QWORD *)(a1 + 88) = -1LL;
         *(_QWORD *)(v3 + 16) = 0LL;
-        v21 = *(_QWORD *)(v3 + 16);
-        if ( v21 )
+        v19 = *(_QWORD *)(v3 + 16);
+        if ( v19 )
         {
-          DemandZeroPte = v21 & 0xFFFFFFFFFFFFFC1FuLL | 0x80;
+          DemandZeroPte = v19 & 0xFFFFFFFFFFFFFC1FuLL | 0x80;
         }
         else
         {
@@ -262,8 +257,7 @@ void __fastcall MiWalkImageReleasePage(__int64 a1)
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v10) = v8;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
     }
     __writecr8(v8);
   }

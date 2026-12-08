@@ -8,9 +8,9 @@
  *     KeQueryCurrentStackInformationEx
  */
 
-char __fastcall KasanWrapperRtlRestoreContext(__int64 a1)
+char __fastcall KasanWrapperRtlRestoreContext(PCONTEXT a1)
 {
-  int v1; // eax
+  unsigned int v1; // eax
   char *CurrentStackPointer; // rax
   unsigned __int64 v5[3]; // [rsp+20h] [rbp-18h] BYREF
   int v6; // [rsp+50h] [rbp+18h] BYREF
@@ -22,10 +22,10 @@ char __fastcall KasanWrapperRtlRestoreContext(__int64 a1)
   v5[0] = 0LL;
   if ( byte_140FC9B48 )
   {
-    v1 = *(_DWORD *)(a1 + 48) & 0x100001;
+    v1 = a1->ContextFlags & 0x100001;
     if ( v1 == 1048577 )
     {
-      if ( KeQueryCurrentStackInformationEx(*(_QWORD *)(a1 + 152), &v6, (char **)&BugCheckParameter3, v5) == 1
+      if ( KeQueryCurrentStackInformationEx(a1->Rsp, &v6, (char **)&BugCheckParameter3, v5) == 1
         && v6
         && v6 != 5
         && v6 != 7
@@ -33,7 +33,7 @@ char __fastcall KasanWrapperRtlRestoreContext(__int64 a1)
         && byte_140FC9B48
         && v6 != 9 )
       {
-        KasanMarkAddressValidNoInline(BugCheckParameter3, *(_QWORD *)(a1 + 152) - BugCheckParameter3);
+        KasanMarkAddressValidNoInline(BugCheckParameter3, a1->Rsp - BugCheckParameter3);
       }
       CurrentStackPointer = KeGetCurrentStackPointer();
       LOBYTE(v1) = KeQueryCurrentStackInformationEx(

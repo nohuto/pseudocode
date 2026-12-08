@@ -11,9 +11,9 @@
  *     ObQueryNameStringMode
  */
 
-void __fastcall EtwpTraceHandle(__int16 a1, __int64 a2, volatile signed __int64 *a3, __int64 a4)
+void __fastcall EtwpTraceHandle(__int16 a1, __int64 a2, volatile signed __int64 *a3, struct _OBJECT_TYPE *a4)
 {
-  int v4; // r10d
+  unsigned int Key; // r10d
   unsigned int v6; // esi
   unsigned int v8; // r9d
   bool v9; // zf
@@ -23,7 +23,7 @@ void __fastcall EtwpTraceHandle(__int16 a1, __int64 a2, volatile signed __int64 
   __int16 v13; // r13
   __int64 v14; // rdx
   unsigned int v15; // r14d
-  int *v16; // r8
+  unsigned int *v16; // r8
   char *v17; // r10
   unsigned int i; // ecx
   char v19; // al
@@ -34,8 +34,8 @@ void __fastcall EtwpTraceHandle(__int16 a1, __int64 a2, volatile signed __int64 
   int v24; // ecx
   unsigned int NumberOfBytes; // [rsp+30h] [rbp-D0h] BYREF
   __int16 NumberOfBytes_4; // [rsp+34h] [rbp-CCh]
-  int v27; // [rsp+38h] [rbp-C8h]
-  int v28; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned int v27; // [rsp+38h] [rbp-C8h]
+  unsigned int v28; // [rsp+40h] [rbp-C0h] BYREF
   int v29; // [rsp+48h] [rbp-B8h] BYREF
   __int128 v30; // [rsp+50h] [rbp-B0h] BYREF
   int v31; // [rsp+60h] [rbp-A0h]
@@ -46,7 +46,7 @@ void __fastcall EtwpTraceHandle(__int16 a1, __int64 a2, volatile signed __int64 
   int v36; // [rsp+8Ch] [rbp-74h]
   _BYTE P[272]; // [rsp+A0h] [rbp-60h] BYREF
 
-  v4 = *(_DWORD *)(a4 + 192);
+  Key = a4->Key;
   v6 = 0;
   v32 = a2;
   NumberOfBytes_4 = a1;
@@ -54,7 +54,7 @@ void __fastcall EtwpTraceHandle(__int16 a1, __int64 a2, volatile signed __int64 
   v8 = *(_DWORD *)(EtwpHostSiloState + 4520);
   v9 = !_BitScanForward((unsigned int *)&v10, v8);
   v30 = 0LL;
-  v27 = v4;
+  v27 = Key;
   v31 = 0;
   if ( !v9 )
   {
@@ -70,7 +70,7 @@ void __fastcall EtwpTraceHandle(__int16 a1, __int64 a2, volatile signed __int64 
 LABEL_9:
         if ( (unsigned int)v14 < v15 )
         {
-          v28 = v4;
+          v28 = Key;
           v16 = &v28;
           v17 = (char *)&v29;
           v29 = *(_DWORD *)&EtwpObjectTypeFilter[10 * v10 + 2 + 2 * v14];
@@ -85,15 +85,15 @@ LABEL_9:
               }
               if ( *(_BYTE *)v16 != v19 )
               {
-                v4 = v27;
+                Key = v27;
                 v14 = (unsigned int)(v14 + 1);
                 goto LABEL_9;
               }
             }
-            v16 = (int *)((char *)v16 + 1);
+            v16 = (unsigned int *)((char *)v16 + 1);
             ++v17;
           }
-          v4 = v27;
+          Key = v27;
           v6 |= 1 << v10;
         }
       }
@@ -105,7 +105,7 @@ LABEL_9:
     {
       Pool2 = P;
       DWORD2(v30) = v32;
-      WORD6(v30) = *(unsigned __int8 *)(a4 + 40);
+      WORD6(v30) = a4->Index;
       v33 = &v30;
       *(_QWORD *)&v30 = a3;
       v34[0] = 14LL;

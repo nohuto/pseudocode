@@ -29,21 +29,21 @@
 char __fastcall KiSetSystemAffinityThread(
         struct _KPRCB *a1,
         unsigned __int16 *a2,
-        __int64 *a3,
+        PGROUP_AFFINITY a3,
         unsigned int a4,
         _QWORD *a5)
 {
   __int64 v8; // r14
-  __int64 CurrentThread; // rbx
+  _KTHREAD *CurrentThread; // rbx
   char v10; // di
-  unsigned __int16 *v11; // r15
-  _WORD *v12; // rcx
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r13
-  __int64 v16; // r15
+  _KAFFINITY_EX *Affinity; // r15
+  _KAFFINITY_EX *v12; // rcx
+  __int64 Group; // rdx
+  unsigned __int64 Mask; // r8
+  __int64 IdealProcessor; // r13
+  struct _KPRCB *v16; // r15
   _WORD *v17; // r9
-  __int64 v18; // r8
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r8
   __int64 v19; // rdx
   __int64 v20; // rcx
   unsigned __int64 v21; // rcx
@@ -64,49 +64,49 @@ char __fastcall KiSetSystemAffinityThread(
   v34 = a5;
   v8 = a4;
   memset(v35, 0, sizeof(v35));
-  CurrentThread = (__int64)a1->CurrentThread;
+  CurrentThread = a1->CurrentThread;
   v10 = 1;
   v32 = 0LL;
-  v11 = *(unsigned __int16 **)(CurrentThread + 576);
+  Affinity = CurrentThread->Affinity;
   if ( a2 )
   {
-    KiCopyAffinityEx(*(_QWORD *)(CurrentThread + 576), v11[1], a2);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)CurrentThread->Affinity, Affinity->Size, a2);
   }
   else
   {
-    memset(v11 + 4, 0, 8LL * *v11);
-    *v11 = 1;
-    v12 = *(_WORD **)(CurrentThread + 576);
-    v13 = *((unsigned __int16 *)a3 + 4);
-    v14 = *a3;
-    if ( *v12 > (unsigned __int16)v13 )
+    memset(&Affinity->8, 0, 8LL * Affinity->Count);
+    Affinity->Count = 1;
+    v12 = CurrentThread->Affinity;
+    Group = a3->Group;
+    Mask = a3->Mask;
+    if ( v12->Count > (unsigned __int16)Group )
     {
 LABEL_3:
-      *(_QWORD *)&v12[4 * v13 + 4] |= v14;
+      v12->Bitmap[Group] |= Mask;
       goto LABEL_4;
     }
-    if ( v12[1] > (unsigned __int16)v13 )
+    if ( v12->Size > (unsigned __int16)Group )
     {
-      *v12 = v13 + 1;
+      v12->Count = Group + 1;
       goto LABEL_3;
     }
   }
 LABEL_4:
-  v15 = *(unsigned int *)(CurrentThread + 588);
+  IdealProcessor = CurrentThread->IdealProcessor;
   if ( (unsigned int)v8 < 0x800 )
   {
     _mm_lfence();
-    *(_DWORD *)(CurrentThread + 588) = v8;
-    v16 = KiProcessorBlock[v8];
+    CurrentThread->IdealProcessor = v8;
+    v16 = (struct _KPRCB *)KiProcessorBlock[v8];
   }
   else
   {
-    v16 = KiProcessorBlock[v15];
-    LODWORD(v8) = *(_DWORD *)(CurrentThread + 588);
-    if ( !KiCheckPrcbAffinityEx(*(_WORD **)(CurrentThread + 576), v16) )
+    v16 = (struct _KPRCB *)KiProcessorBlock[IdealProcessor];
+    LODWORD(v8) = CurrentThread->IdealProcessor;
+    if ( !KiCheckPrcbAffinityEx(&CurrentThread->Affinity->Count, v16) )
     {
-      v18 = *(_QWORD *)(v16 + 192);
-      v19 = *(unsigned __int16 *)(v18 + 136);
+      SchedulerSubNode = v16->SchedulerSubNode;
+      v19 = SchedulerSubNode->Affinity.Group;
       if ( (unsigned __int16)v19 >= *v17 )
       {
         v20 = 0LL;
@@ -115,7 +115,7 @@ LABEL_4:
       {
         v20 = *(_QWORD *)&v17[4 * v19 + 4];
       }
-      v21 = *(_QWORD *)(v18 + 128) & v20;
+      v21 = SchedulerSubNode->Affinity.Mask & v20;
       if ( v21 )
       {
         _BitScanReverse64(&v21, v21);
@@ -126,22 +126,22 @@ LABEL_4:
       {
         LODWORD(v8) = KeFindFirstSetLeftAffinityEx(v17);
       }
-      *(_DWORD *)(CurrentThread + 588) = v8;
-      v16 = KiProcessorBlock[(unsigned int)v8];
+      CurrentThread->IdealProcessor = v8;
+      v16 = (struct _KPRCB *)KiProcessorBlock[(unsigned int)v8];
     }
   }
-  *(_WORD *)(CurrentThread + 584) = *(unsigned __int8 *)(v16 + 208);
-  if ( (*(_DWORD *)(CurrentThread + 116) & 8) != 0 || !(unsigned int)KiComputeThreadAffinity(CurrentThread) )
+  CurrentThread->AffinityPrimaryGroup = v16->Group;
+  if ( (CurrentThread->MiscFlags & 8) != 0 || !(unsigned int)KiComputeThreadAffinity((__int64)CurrentThread) )
   {
-    KiUpdateSharedReadyQueueAffinityThread(v16, CurrentThread);
-    KiUpdateNodeAffinitizedFlag(CurrentThread);
+    KiUpdateSharedReadyQueueAffinityThread((__int64)v16, (__int64)CurrentThread);
+    KiUpdateNodeAffinitizedFlag((__int64)CurrentThread);
   }
-  LOBYTE(NextThread) = KiCheckPrcbAffinityEx(*(_WORD **)(CurrentThread + 576), (__int64)a1);
+  LOBYTE(NextThread) = KiCheckPrcbAffinityEx(&CurrentThread->Affinity->Count, a1);
   if ( (_BYTE)NextThread )
   {
     goto LABEL_14;
   }
-  _interlockedbittestandset((volatile signed __int32 *)(CurrentThread + 120), 0xCu);
+  _interlockedbittestandset((volatile signed __int32 *)&CurrentThread->116 + 1, 0xCu);
   NextThread = a1->NextThread;
   if ( NextThread )
   {
@@ -150,7 +150,7 @@ LABEL_4:
   LOBYTE(NextThread) = KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, &v32);
   if ( !a1->NextThread )
   {
-    KiStartRescheduleContext((__int64)v35, &v32, CurrentThread);
+    KiStartRescheduleContext((__int64)v35, &v32, (__int64)CurrentThread);
     RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(v35, (__int64)a1);
     KiAdjustRescheduleContextEntryForThreadRemoval(RescheduleContextEntryForPrcb, v24, 0, 1);
     if ( (v27 & 2) != 0 )
@@ -176,12 +176,12 @@ LABEL_4:
     KiSearchForNewThreadsForRescheduleContext((unsigned __int8 *)v35, (__int64)v34);
     KiCommitRescheduleContext((unsigned __int8 *)v35, a1, 0, v34);
     LOBYTE(NextThread) = KiReleasePrcbLocksForIsolationUnit(&v32);
-    *(_QWORD *)(CurrentThread + 64) = 0LL;
+    CurrentThread->ThreadLock = 0LL;
     v10 = 0;
     if ( v28 )
     {
       KiCompleteRescheduleContext(v35, (__int64)a1);
-      LOBYTE(NextThread) = KiFlushSoftwareInterruptBatch((__int64)&a1->DeferredDispatchInterrupts);
+      LOBYTE(NextThread) = KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
     }
   }
   if ( v32 )
@@ -191,11 +191,11 @@ LABEL_4:
   if ( v10 )
   {
 LABEL_14:
-    *(_QWORD *)(CurrentThread + 64) = 0LL;
+    CurrentThread->ThreadLock = 0LL;
   }
   if ( (xmmword_140D1EAD0 & 0x8000000) != 0 )
   {
-    LOBYTE(NextThread) = EtwTraceIdealProcessor(CurrentThread, 0x546u, v15, v8);
+    LOBYTE(NextThread) = EtwTraceIdealProcessor((__int64)CurrentThread, 0x546u, IdealProcessor, v8);
   }
   return (char)NextThread;
 }

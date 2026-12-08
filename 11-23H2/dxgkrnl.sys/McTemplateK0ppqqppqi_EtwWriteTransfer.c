@@ -28,19 +28,19 @@ NTSTATUS McTemplateK0ppqqppqi_EtwWriteTransfer(__int64 a1, const EVENT_DESCRIPTO
   va_list v20; // [rsp+C0h] [rbp-1h]
   __int64 v21; // [rsp+C8h] [rbp+7h]
   __int64 v22; // [rsp+108h] [rbp+47h] BYREF
-  va_list va; // [rsp+108h] [rbp+47h]
-  __int64 v24; // [rsp+110h] [rbp+4Fh] BYREF
-  va_list va1; // [rsp+110h] [rbp+4Fh]
-  __int64 v26; // [rsp+118h] [rbp+57h]
-  __int64 v27; // [rsp+120h] [rbp+5Fh] BYREF
-  va_list va2; // [rsp+120h] [rbp+5Fh]
-  __int64 v29; // [rsp+128h] [rbp+67h] BYREF
-  va_list va3; // [rsp+128h] [rbp+67h]
-  __int64 v31; // [rsp+130h] [rbp+6Fh] BYREF
-  va_list va4; // [rsp+130h] [rbp+6Fh]
-  __int64 v33; // [rsp+138h] [rbp+77h] BYREF
-  va_list va5; // [rsp+138h] [rbp+77h]
+  __int64 v23; // [rsp+110h] [rbp+4Fh] BYREF
+  __int64 v24; // [rsp+118h] [rbp+57h]
+  __int64 v25; // [rsp+120h] [rbp+5Fh] BYREF
+  __int64 v26; // [rsp+128h] [rbp+67h] BYREF
+  __int64 v27; // [rsp+130h] [rbp+6Fh] BYREF
+  __int64 v28; // [rsp+138h] [rbp+77h] BYREF
   va_list va6; // [rsp+140h] [rbp+7Fh] BYREF
+  va_list va; // [rsp+108h] [rbp+47h]
+  va_list va1; // [rsp+110h] [rbp+4Fh]
+  va_list va2; // [rsp+120h] [rbp+5Fh]
+  va_list va3; // [rsp+128h] [rbp+67h]
+  va_list va4; // [rsp+130h] [rbp+6Fh]
+  va_list va5; // [rsp+138h] [rbp+77h]
 
   va_start(va6, a3);
   va_start(va5, a3);
@@ -51,16 +51,16 @@ NTSTATUS McTemplateK0ppqqppqi_EtwWriteTransfer(__int64 a1, const EVENT_DESCRIPTO
   va_start(va, a3);
   v22 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
+  v23 = va_arg(va2, _QWORD);
   v24 = va_arg(va2, _QWORD);
-  v26 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v27 = va_arg(va3, _QWORD);
+  v25 = va_arg(va3, _QWORD);
   va_copy(va4, va3);
-  v29 = va_arg(va4, _QWORD);
+  v26 = va_arg(va4, _QWORD);
   va_copy(va5, va4);
-  v31 = va_arg(va5, _QWORD);
+  v27 = va_arg(va5, _QWORD);
   va_copy(va6, va5);
-  v33 = va_arg(va6, _QWORD);
+  v28 = va_arg(va6, _QWORD);
   v7 = 8LL;
   v4 = 4;
   va_copy(v6, va);

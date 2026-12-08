@@ -55,7 +55,7 @@ __int64 __fastcall MiUnlockVadTree(char a1, unsigned __int8 a2)
   {
     if ( (a1 & 1) != 0 )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 )
       {
         goto LABEL_13;
       }
@@ -64,7 +64,7 @@ __int64 __fastcall MiUnlockVadTree(char a1, unsigned __int8 a2)
     {
       if ( a2 != 17 )
       {
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
           || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
         {
           *v4 = 0;
@@ -75,7 +75,7 @@ __int64 __fastcall MiUnlockVadTree(char a1, unsigned __int8 a2)
         }
         goto LABEL_8;
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 )
       {
 LABEL_13:
         *v4 = 0;
@@ -91,31 +91,32 @@ LABEL_13:
   }
   if ( (a1 & 1) != 0 || a2 == 17 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
+      || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
-      result = (unsigned int)PopHibernateInProgress;
-      if ( !PopHibernateInProgress )
-      {
-        return ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v4, retaddr);
-      }
+      _InterlockedAnd(v4, 0xBFFFFFFF);
+      _InterlockedDecrement(v4);
     }
-    _InterlockedAnd(v4, 0xBFFFFFFF);
-    _InterlockedDecrement(v4);
+    else
+    {
+      ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v4, retaddr);
+    }
     return result;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
+    || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
   {
     _InterlockedAnd(v4, 0xBFFFFFFF);
     _InterlockedDecrement(v4);
   }
   else
   {
-    result = ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v4, retaddr);
+    ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v4, retaddr);
   }
 LABEL_8:
   if ( KiIrqlFlags )
   {
-    result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v3);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
   }
   __writecr8(v3);
   return result;

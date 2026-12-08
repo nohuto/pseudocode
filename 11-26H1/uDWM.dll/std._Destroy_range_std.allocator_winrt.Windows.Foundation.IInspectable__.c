@@ -24,7 +24,7 @@ __int64 __fastcall std::_Destroy_range<std::allocator<winrt::Windows::Foundation
     {
       if ( *v3 )
       {
-        result = winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(v3);
+        result = winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)v3);
       }
       ++v3;
     }

@@ -29,12 +29,12 @@ void __fastcall CSnapComponentTelemetry::ProcessView::Stop(
         char a7)
 {
   __int64 v11; // rdi
-  __int64 (__fastcall *v12)(CClassicWindowExternal *, unsigned __int16 **); // rax
+  int (__fastcall *v12)(ApplicationViewTraceLoggingHelpers *, GUID *, int *); // rax
   int v13; // eax
   int v14; // eax
-  __int64 (__fastcall *v15)(CWin32ApplicationView *, struct tagRECT *); // rax
+  int (__fastcall *v15)(ApplicationViewTraceLoggingHelpers *, GUID *, int *); // rax
   int ExtendedFramePosition; // eax
-  __int64 (__fastcall *v17)(CWin32ApplicationView *, const struct _GUID *, void **); // rax
+  int (__fastcall *v17)(ApplicationViewTraceLoggingHelpers *, GUID *, int *); // rax
   int Position; // eax
   __int64 v19; // rax
   int v20; // ecx
@@ -143,20 +143,22 @@ void __fastcall CSnapComponentTelemetry::ProcessView::Stop(
   v60[2] = (LPVOID)-1LL;
   ApplicationViewTraceLoggingHelpers::GetTelemetryIdForView(a2, (struct IApplicationView *)v60, a3);
   pv = 0LL;
-  v12 = (__int64 (__fastcall *)(CClassicWindowExternal *, unsigned __int16 **))(*a2)[17];
+  v12 = (*a2)[17];
   v57 = -1LL;
   v58 = -1LL;
-  if ( v12 == CWin32ApplicationView::GetAppUserModelId )
+  if ( (char *)v12 == (char *)CWin32ApplicationView::GetAppUserModelId )
   {
     CWin32ApplicationView::GetAppUserModelId((CWin32ApplicationView *)a2, (unsigned __int16 **)&pv);
   }
-  else if ( v12 == CClassicWindowExternal::GetAppUserModelId )
+  else if ( (char *)v12 == (char *)CClassicWindowExternal::GetAppUserModelId )
   {
     CClassicWindowExternal::GetAppUserModelId((CClassicWindowExternal *)a2, (unsigned __int16 **)&pv);
   }
   else
   {
-    v12((CClassicWindowExternal *)a2, (unsigned __int16 **)&pv);
+    ((void (__fastcall *)(int (__fastcall ***)(ApplicationViewTraceLoggingHelpers *, GUID *, int *), LPVOID *))v12)(
+      a2,
+      &pv);
   }
   v40 = 0;
   v13 = (*((__int64 (__fastcall **)(unsigned __int16 **, unsigned int *))*a3 + 3))(a3, &v40);
@@ -179,14 +181,16 @@ void __fastcall CSnapComponentTelemetry::ProcessView::Stop(
       (const char *)(unsigned int)v14);
   }
   v72 = 0LL;
-  v15 = (__int64 (__fastcall *)(CWin32ApplicationView *, struct tagRECT *))(*a2)[16];
-  if ( v15 == CWin32ApplicationView::GetExtendedFramePosition )
+  v15 = (*a2)[16];
+  if ( (char *)v15 == (char *)CWin32ApplicationView::GetExtendedFramePosition )
   {
     ExtendedFramePosition = CWin32ApplicationView::GetExtendedFramePosition((CWin32ApplicationView *)a2, &v72);
   }
   else
   {
-    ExtendedFramePosition = v15((CWin32ApplicationView *)a2, &v72);
+    ExtendedFramePosition = ((__int64 (__fastcall *)(int (__fastcall ***)(ApplicationViewTraceLoggingHelpers *, GUID *, int *), struct tagRECT *))v15)(
+                              a2,
+                              &v72);
   }
   if ( ExtendedFramePosition < 0 )
   {
@@ -198,8 +202,8 @@ void __fastcall CSnapComponentTelemetry::ProcessView::Stop(
   }
   v39 = 0;
   v49 = 0LL;
-  v17 = (__int64 (__fastcall *)(CWin32ApplicationView *, const struct _GUID *, void **))(*a2)[13];
-  if ( v17 == CWin32ApplicationView::GetPosition )
+  v17 = (*a2)[13];
+  if ( (char *)v17 == (char *)CWin32ApplicationView::GetPosition )
   {
     Position = CWin32ApplicationView::GetPosition(
                  (CWin32ApplicationView *)a2,
@@ -208,7 +212,7 @@ void __fastcall CSnapComponentTelemetry::ProcessView::Stop(
   }
   else
   {
-    Position = v17((CWin32ApplicationView *)a2, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2, &v49);
+    Position = v17((ApplicationViewTraceLoggingHelpers *)a2, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2, (int *)&v49);
   }
   if ( Position >= 0 )
   {

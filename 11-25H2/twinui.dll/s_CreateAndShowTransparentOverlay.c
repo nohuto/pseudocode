@@ -23,7 +23,7 @@ void s_CreateAndShowTransparentOverlay(void)
   WndClass.lpszMenuName = 0LL;
   WndClass.style = 512;
   WndClass.lpfnWndProc = (WNDPROC)s_OverlayProc;
-  WndClass.hInstance = &_ImageBase;
+  WndClass.hInstance = (HINSTANCE)&_ImageBase;
   WndClass.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   WndClass.hbrBackground = (HBRUSH)GetStockObject(5);
   WndClass.lpszClassName = L"Shell_ShareOverlay";

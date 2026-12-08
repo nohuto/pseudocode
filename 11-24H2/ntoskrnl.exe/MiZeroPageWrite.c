@@ -128,7 +128,7 @@ __int64 __fastcall MiZeroPageWrite(struct _FILE_OBJECT *a1, LARGE_INTEGER *a2, u
     }
     if ( _bittest16(&p_Mdl->MdlFlags, 9u) )
     {
-      MiRetardMdl((__int64)p_Mdl);
+      MiRetardMdl(p_Mdl);
     }
     if ( (p_Mdl->MdlFlags & 1) != 0 )
     {

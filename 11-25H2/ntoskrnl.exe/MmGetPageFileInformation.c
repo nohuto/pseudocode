@@ -30,7 +30,7 @@ __int64 __fastcall MmGetPageFileInformation(__int64 a1, _DWORD *a2, unsigned int
   int v23; // [rsp+30h] [rbp-68h]
   int v24; // [rsp+34h] [rbp-64h]
   ULONG v25; // [rsp+38h] [rbp-60h]
-  __int64 v27; // [rsp+40h] [rbp-58h]
+  char *v27; // [rsp+40h] [rbp-58h]
   __int128 v28; // [rsp+48h] [rbp-50h]
   __int64 v29; // [rsp+A0h] [rbp+8h] BYREF
   _DWORD *v30; // [rsp+A8h] [rbp+10h]
@@ -64,7 +64,7 @@ __int64 __fastcall MmGetPageFileInformation(__int64 a1, _DWORD *a2, unsigned int
     v15 = v12;
     if ( (*(_BYTE *)(*(_QWORD *)&v9[2 * v12 + 4632] + 172LL) & 0x50) == 0 )
     {
-      v27 = (__int64)v5 + v13;
+      v27 = (char *)v5 + v13;
       v16 = v6 + v13;
       if ( v6 + v13 <= v13 || (v17 = v31, v16 > v31) )
       {
@@ -82,20 +82,20 @@ __int64 __fastcall MmGetPageFileInformation(__int64 a1, _DWORD *a2, unsigned int
       }
       while ( (unsigned int)a5 >= v22 );
       v14 = (_DWORD *)((char *)v5 + v13);
-      *(_DWORD *)(v27 + 4) = v22;
-      *(_DWORD *)(v27 + 8) = v22 - (_DWORD)a5 - 2;
-      *(_DWORD *)(v27 + 12) = v23;
+      *((_DWORD *)v27 + 1) = v22;
+      *((_DWORD *)v27 + 2) = v22 - (_DWORD)a5 - 2;
+      *((_DWORD *)v27 + 3) = v23;
       if ( v32 )
       {
-        *(_DWORD *)(v27 + 32) = v24;
-        *(_DWORD *)(v27 + 36) = v18;
+        *((_DWORD *)v27 + 8) = v24;
+        *((_DWORD *)v27 + 9) = v18;
       }
       WORD3(v28) = 0;
       v19 = *(unsigned __int16 *)(*(_QWORD *)&v9[2 * v15 + 4632] + 64LL);
       LOWORD(v28) = v19;
       *(_DWORD *)((char *)&v28 + 2) = (unsigned __int16)(v19 + 2);
-      *((_QWORD *)&v28 + 1) = v27 + v6;
-      *(_OWORD *)(v27 + 16) = v28;
+      *((_QWORD *)&v28 + 1) = &v27[v6];
+      *((_OWORD *)v27 + 1) = v28;
       LODWORD(a5) = (*(_DWORD *)((char *)&v28 + 2) + 7) & 0xFFFFFFF8;
       v13 = (_DWORD)a5 + v16;
       if ( (unsigned int)a5 + v16 <= v16 || v13 > v17 )
@@ -104,7 +104,7 @@ __int64 __fastcall MmGetPageFileInformation(__int64 a1, _DWORD *a2, unsigned int
         v20 = -1073741820;
         goto LABEL_18;
       }
-      memmove((void *)(v27 + v6), *(const void **)(*(_QWORD *)&v9[2 * v15 + 4632] + 72LL), (unsigned int)v19);
+      memmove(&v27[v6], *(const void **)(*(_QWORD *)&v9[2 * v15 + 4632] + 72LL), (unsigned int)v19);
       *(_WORD *)(*((_QWORD *)&v28 + 1) + 2 * (v19 >> 1)) = 0;
       *(_DWORD *)v27 = v6 + (_DWORD)a5;
       v12 = v21;

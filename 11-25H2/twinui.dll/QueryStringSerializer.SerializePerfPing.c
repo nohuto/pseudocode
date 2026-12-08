@@ -15,43 +15,37 @@ __int64 __fastcall QueryStringSerializer::SerializePerfPing(
         unsigned __int16 *a4)
 {
   int v8; // ebx
-  __int64 v9; // rax
-  __int64 v11; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v12; // [rsp+38h] [rbp-28h]
-  __int64 v13; // [rsp+40h] [rbp-20h]
-  LPWSTR v14; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v15; // [rsp+50h] [rbp-10h]
-  __int64 v16; // [rsp+58h] [rbp-8h]
+  PVOID Reserved1; // rax
+  HSTRING_HEADER v11; // [rsp+30h] [rbp-30h] BYREF
+  LPWSTR v12; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v13; // [rsp+50h] [rbp-10h]
+  __int64 v14; // [rsp+58h] [rbp-8h]
 
   *(_QWORD *)a4 = 0LL;
+  v12 = 0LL;
+  v13 = 0LL;
   v14 = 0LL;
-  v15 = 0LL;
-  v16 = 0LL;
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
-  v15 = -1LL;
-  v16 = -1LL;
-  v8 = UrlEncode(a3, &v14);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v12);
+  v13 = -1LL;
+  v14 = -1LL;
+  v8 = UrlEncode(a3, &v12);
   if ( v8 >= 0 )
   {
-    v11 = 0LL;
-    v12 = 0LL;
-    v13 = 0LL;
+    memset(&v11, 0, sizeof(v11));
     v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
            &v11,
            L"IG=%s&Type=Event.CPT&DATA=%s&%s",
            this,
-           v14,
+           v12,
            a2);
     if ( v8 >= 0 )
     {
-      v9 = v11;
-      v11 = 0LL;
-      v13 = 0LL;
-      v12 = 0LL;
-      *(_QWORD *)a4 = v9;
+      Reserved1 = v11.Reserved.Reserved1;
+      memset(&v11, 0, sizeof(v11));
+      *(_QWORD *)a4 = Reserved1;
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v12);
   return (unsigned int)v8;
 }

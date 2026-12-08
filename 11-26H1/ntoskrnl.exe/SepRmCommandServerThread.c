@@ -159,7 +159,7 @@ LABEL_18:
             ZwClose(Handle);
             Handle = 0LL;
           }
-          ServerSiloGlobals = PsGetServerSiloGlobals((__int64)v8);
+          ServerSiloGlobals = PsGetServerSiloGlobals(v8);
           SepRmCleanupRmLsaState((__int64)ServerSiloGlobals + 784);
           if ( IsHostSilo )
           {

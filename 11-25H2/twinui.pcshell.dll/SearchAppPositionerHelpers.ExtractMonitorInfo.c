@@ -200,7 +200,7 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
     {
       v21 = (float *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
                        (__int64 *)&v36,
-                       &v33);
+                       (struct tagRECT *)&v33);
       v22 = *v21;
       v23 = v21[1];
       v24 = v21[2];
@@ -244,7 +244,7 @@ __int64 __fastcall SearchAppPositionerHelpers::ExtractMonitorInfo(__int64 a1, co
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x5E,
-      (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\SearchAppPositionerHelpers.h",
+      (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\SearchAppPositionerHelpers.h",
       v26);
     v5 = a1;
     v3 = v37;

@@ -12,49 +12,50 @@ int __fastcall ControlCenterUITelemetry::ControlCenterTelemetry::InputSwitch_Pos
         char *a1,
         int *a2,
         int *a3,
-        int *a4)
+        int *a4,
+        __int64 a5)
 {
-  __int64 *v8; // rax
-  _DWORD *v9; // rcx
-  char v11; // [rsp+38h] [rbp-29h] BYREF
-  int v12; // [rsp+3Ch] [rbp-25h] BYREF
-  int v13; // [rsp+40h] [rbp-21h] BYREF
-  int v14; // [rsp+44h] [rbp-1Dh] BYREF
-  _EVENT_DATA_DESCRIPTOR v15; // [rsp+48h] [rbp-19h] BYREF
-  char *v16; // [rsp+68h] [rbp+7h]
-  __int64 v17; // [rsp+70h] [rbp+Fh]
-  int *v18; // [rsp+78h] [rbp+17h]
-  __int64 v19; // [rsp+80h] [rbp+1Fh]
-  int *v20; // [rsp+88h] [rbp+27h]
-  __int64 v21; // [rsp+90h] [rbp+2Fh]
-  int *v22; // [rsp+98h] [rbp+37h]
-  __int64 v23; // [rsp+A0h] [rbp+3Fh]
+  __int64 *v9; // rax
+  _DWORD *v10; // rcx
+  char v12; // [rsp+38h] [rbp-29h] BYREF
+  int v13; // [rsp+3Ch] [rbp-25h] BYREF
+  int v14; // [rsp+40h] [rbp-21h] BYREF
+  int v15; // [rsp+44h] [rbp-1Dh] BYREF
+  _EVENT_DATA_DESCRIPTOR v16; // [rsp+48h] [rbp-19h] BYREF
+  char *v17; // [rsp+68h] [rbp+7h]
+  __int64 v18; // [rsp+70h] [rbp+Fh]
+  int *v19; // [rsp+78h] [rbp+17h]
+  __int64 v20; // [rsp+80h] [rbp+1Fh]
+  int *v21; // [rsp+88h] [rbp+27h]
+  __int64 v22; // [rsp+90h] [rbp+2Fh]
+  int *v23; // [rsp+98h] [rbp+37h]
+  __int64 v24; // [rsp+A0h] [rbp+3Fh]
 
-  v8 = wil::details::static_lazy<ControlCenterLogging>::get(
+  v9 = wil::details::static_lazy<ControlCenterLogging>::get(
          (__int64)a1,
          (void (__cdecl *)())_lambda_7497dc87b220aaed4d14ef0ec7d62e5e_::_lambda_invoker_cdecl_);
-  v9 = (_DWORD *)v8[1];
-  if ( *v9 > 5u )
+  v10 = (_DWORD *)v9[1];
+  if ( *v10 > 5u )
   {
-    v12 = *a4;
-    v13 = *a3;
-    v14 = *a2;
-    v11 = *a1;
-    v22 = &v12;
-    v20 = &v13;
-    v18 = &v14;
-    v16 = &v11;
-    v23 = 4LL;
-    v21 = 4LL;
-    v19 = 4LL;
-    v17 = 1LL;
-    LODWORD(v8) = tlgWriteTransfer_EventWriteTransfer(
-                    (__int64)v9,
+    v13 = *a4;
+    v14 = *a3;
+    v15 = *a2;
+    v12 = *a1;
+    v23 = &v13;
+    v21 = &v14;
+    v19 = &v15;
+    v17 = &v12;
+    v24 = 4LL;
+    v22 = 4LL;
+    v20 = 4LL;
+    v18 = 1LL;
+    LODWORD(v9) = tlgWriteTransfer_EventWriteTransfer(
+                    (__int64)v10,
                     (unsigned __int8 *)dword_18084AA7F,
                     0LL,
                     0LL,
                     6u,
-                    &v15);
+                    &v16);
   }
-  return (int)v8;
+  return (int)v9;
 }

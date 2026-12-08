@@ -62,42 +62,40 @@ __int64 __fastcall GreCreateDisplayDC(HDEV a1, __int64 a2, __int64 a3, __int64 a
   __int64 v32; // r9
   __int64 v33; // rdx
   __int64 v34; // rcx
-  __int64 v35; // r8
-  __int64 v36; // r9
-  unsigned int v37; // r14d
-  void (__fastcall *v38)(struct DC **, _QWORD); // rax
-  __int64 v39; // r8
-  __int64 v40; // r9
-  __int64 v41; // rdx
-  __int64 v42; // rcx
+  unsigned int v35; // r14d
+  void (__fastcall *v36)(struct DC **, _QWORD); // rax
+  __int64 v37; // r8
+  __int64 v38; // r9
+  __int64 v39; // rdx
+  __int64 v40; // rcx
   struct _DC_ATTR *DcAttr; // r14
-  HDEV v44; // rdx
-  __int64 v45; // r8
-  __int64 v46; // rax
+  HDEV v42; // rdx
+  __int64 v43; // r8
+  __int64 v44; // rax
+  unsigned int v45; // edx
+  unsigned int v46; // edx
   unsigned int v47; // edx
-  unsigned int v48; // edx
-  unsigned int v49; // edx
-  int v50; // edx
-  BOOL v51; // ecx
-  unsigned int v52; // eax
-  int v53; // edx
-  __int64 v54; // rdx
-  _QWORD v55[2]; // [rsp+38h] [rbp-80h] BYREF
-  __int64 v56; // [rsp+48h] [rbp-70h] BYREF
-  char v57; // [rsp+50h] [rbp-68h]
-  struct DC *v58[5]; // [rsp+58h] [rbp-60h] BYREF
-  int v59; // [rsp+80h] [rbp-38h]
-  HDEV v60; // [rsp+C0h] [rbp+8h] BYREF
-  int v61; // [rsp+D0h] [rbp+18h]
-  __int64 v62; // [rsp+D8h] [rbp+20h] BYREF
+  int v48; // edx
+  BOOL v49; // ecx
+  unsigned int v50; // eax
+  int v51; // edx
+  __int64 v52; // rdx
+  _QWORD v53[2]; // [rsp+38h] [rbp-80h] BYREF
+  __int64 v54; // [rsp+48h] [rbp-70h] BYREF
+  char v55; // [rsp+50h] [rbp-68h]
+  struct DC *v56[5]; // [rsp+58h] [rbp-60h] BYREF
+  int v57; // [rsp+80h] [rbp-38h]
+  HDEV v58; // [rsp+C0h] [rbp+8h] BYREF
+  int v59; // [rsp+D0h] [rbp+18h]
+  __int64 v60; // [rsp+D8h] [rbp+20h] BYREF
 
-  v61 = a3;
-  v60 = a1;
+  v59 = a3;
+  v58 = a1;
   v4 = a3;
   v5 = a2;
   v7 = 0LL;
-  SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v62, a2, a3, a4);
-  v55[0] = a1;
+  SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v60, a2, a3, a4);
+  v53[0] = a1;
   v13 = *(_QWORD *)(W32GetSessionState(v9, v8, v10, v11) + 88);
   v15 = *(_QWORD *)(*(_QWORD *)(v13 + 4272) + 48LL);
   if ( v15 )
@@ -114,123 +112,122 @@ __int64 __fastcall GreCreateDisplayDC(HDEV a1, __int64 a2, __int64 a3, __int64 a
 LABEL_6:
     GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(
       (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
-      v62,
+      v60,
       v17);
     return 0LL;
   }
-  if ( *(_DWORD *)(W32GetUserGdiSessionState() + 28) && ((_DWORD)a1[10] & 0x20400) == 0x20400 )
+  if ( *(_DWORD *)(W32GetUserGdiSessionState(v15) + 28) && ((_DWORD)a1[10] & 0x20400) == 0x20400 )
   {
     goto LABEL_6;
   }
-  DCMEMOBJ::DCMEMOBJ((DCMEMOBJ *)v58, (__int64)a1, v5, v4 & 1);
-  if ( v58[0] )
+  DCMEMOBJ::DCMEMOBJ((DCMEMOBJ *)v56, (__int64)a1, v5, v4 & 1);
+  if ( v56[0] )
   {
     SessionState = W32GetSessionState(v20, v19, v21, v22);
-    PDEVOBJ::vReferencePdevFast((PDEVOBJ *)v55, *(_ERESOURCE ***)(SessionState + 88));
-    *(_DWORD *)((struct HDEV__ *)v58[0] + 18) = a1[452];
-    *(_DWORD *)((struct HDEV__ *)v58[0] + 19) = a1[528];
-    *((_QWORD *)v58[0] + 3) = *((_QWORD *)a1 + 223);
+    PDEVOBJ::vReferencePdevFast((PDEVOBJ *)v53, *(_ERESOURCE ***)(SessionState + 88));
+    *(_DWORD *)((struct HDEV__ *)v56[0] + 18) = a1[452];
+    *(_DWORD *)((struct HDEV__ *)v56[0] + 19) = a1[528];
+    *((_QWORD *)v56[0] + 3) = *((_QWORD *)a1 + 223);
     v24 = *((_QWORD *)a1 + 6);
-    *((_QWORD *)v58[0] + 8) = v24;
+    *((_QWORD *)v56[0] + 8) = v24;
     v28 = *(_QWORD **)(W32GetSessionState(v24, v25, v26, v27) + 88);
     if ( v5 == 1 )
     {
-      *((_QWORD *)v58[0] + 64) = 0x100000001LL;
+      *((_QWORD *)v56[0] + 64) = 0x100000001LL;
     }
     else
     {
       if ( ((_DWORD)a1[10] & 0x20000) != 0 )
       {
-        v46 = *(_QWORD *)(a1 + 425);
+        v44 = *(_QWORD *)(a1 + 425);
       }
       else
       {
-        v46 = *((_QWORD *)a1 + 267);
+        v44 = *((_QWORD *)a1 + 267);
       }
-      *((_QWORD *)v58[0] + 64) = v46;
+      *((_QWORD *)v56[0] + 64) = v44;
       if ( v5 )
       {
         goto LABEL_11;
       }
-      v47 = *((_DWORD *)v58[0] + 9) | 0x200;
+      v45 = *((_DWORD *)v56[0] + 9) | 0x200;
       if ( ((_BYTE)a1[10] & 1) == 0 )
       {
-        v47 = *((_DWORD *)v58[0] + 9) & 0xFFFFFDFF;
+        v45 = *((_DWORD *)v56[0] + 9) & 0xFFFFFDFF;
       }
-      *((_DWORD *)v58[0] + 9) = v47;
-      v48 = *((_DWORD *)v58[0] + 9) | 1;
+      *((_DWORD *)v56[0] + 9) = v45;
+      v46 = *((_DWORD *)v56[0] + 9) | 1;
       if ( ((_BYTE)a1[10] & 1) == 0 )
       {
-        v48 = *((_DWORD *)v58[0] + 9) & 0xFFFFFFFE;
+        v46 = *((_DWORD *)v56[0] + 9) & 0xFFFFFFFE;
       }
-      *((_DWORD *)v58[0] + 9) = v48;
-      v49 = *((_DWORD *)v58[0] + 9) | 0x1000;
+      *((_DWORD *)v56[0] + 9) = v46;
+      v47 = *((_DWORD *)v56[0] + 9) | 0x1000;
       if ( ((_DWORD)a1[10] & 0x400) == 0 )
       {
-        v49 = *((_DWORD *)v58[0] + 9) & 0xFFFFEFFF;
+        v47 = *((_DWORD *)v56[0] + 9) & 0xFFFFEFFF;
       }
-      *((_DWORD *)v58[0] + 9) = v49;
+      *((_DWORD *)v56[0] + 9) = v47;
       if ( (*((_DWORD *)a1 + 10) & 0x80u) != 0 )
       {
         goto LABEL_11;
       }
-      DC::pSurface(v58[0], *((struct SURFACE **)a1 + 318));
-      v50 = *((_DWORD *)v58[0] + 9);
-      v51 = (v50 & 0x200) != 0 && (*(_DWORD *)(*((_QWORD *)a1 + 318) + 112LL) & 0x200) != 0;
-      v52 = v50 & 0xFFFF7FFF;
-      v53 = v50 | 0x8000;
-      if ( !v51 )
+      DC::pSurface(v56[0], *((struct SURFACE **)a1 + 318));
+      v48 = *((_DWORD *)v56[0] + 9);
+      v49 = (v48 & 0x200) != 0 && (*(_DWORD *)(*((_QWORD *)a1 + 318) + 112LL) & 0x200) != 0;
+      v50 = v48 & 0xFFFF7FFF;
+      v51 = v48 | 0x8000;
+      if ( !v49 )
       {
-        v53 = v52;
+        v51 = v50;
       }
-      *((_DWORD *)v58[0] + 9) = v53;
+      *((_DWORD *)v56[0] + 9) = v51;
     }
-    *((_QWORD *)v58[0] + 8) = *v28 + 1144LL;
+    *((_QWORD *)v56[0] + 8) = *v28 + 1144LL;
 LABEL_11:
-    if ( (unsigned int)DC::bSetDefaultRegion(v58[0]) )
+    if ( (unsigned int)DC::bSetDefaultRegion(v56[0]) )
     {
       if ( (int)IsXDCOBJ_vSetDefaultFontSupported(v30, v29, v31, v32) >= 0 )
       {
-        v37 = (_DWORD)a1[10] & 1;
-        v38 = *(void (__fastcall **)(struct DC **, _QWORD))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v34, v33, v35, v36)
-                                                                      + 24)
+        v35 = (_DWORD)a1[10] & 1;
+        v36 = *(void (__fastcall **)(struct DC **, _QWORD))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v34, v33) + 24)
                                                           + 1504LL);
-        if ( v38 )
+        if ( v36 )
         {
-          v38(v58, v37);
+          v36(v56, v35);
         }
       }
-      DC::AcquireDcVisRgnShared(v58[0], (__int64)&v56);
-      DC::vUpdate_VisRect(v58[0], *((struct REGION **)v58[0] + 142), v39, v40);
-      if ( v57 )
+      DC::AcquireDcVisRgnShared(v56[0], (__int64)&v54);
+      DC::vUpdate_VisRect(v56[0], *((struct REGION **)v56[0] + 142), v37, v38);
+      if ( v55 )
       {
-        CPushLock::ReleaseLock((PULONG_PTR)(v56 + 1112));
+        CPushLock::ReleaseLock((PULONG_PTR)(v54 + 1112));
       }
       DcAttr = (struct _DC_ATTR *)HmgAllocateDcAttr();
       if ( DcAttr )
       {
-        if ( a1 == *(HDEV *)(*(_QWORD *)(W32GetUserSessionState(v42, v41) + 44480) + 48LL) )
+        if ( a1 == *(HDEV *)(*(_QWORD *)(W32GetUserSessionState(v40, v39) + 44480) + 48LL) )
         {
-          **((_DWORD **)v58[0] + 122) |= 2u;
+          **((_DWORD **)v56[0] + 122) |= 2u;
         }
-        v59 = 1;
+        v57 = 1;
         if ( (v4 & 2) != 0 )
         {
-          *((_DWORD *)v58[0] + 9) |= 8u;
+          *((_DWORD *)v56[0] + 9) |= 8u;
         }
-        SetupDCAttributes(v58[0], DcAttr);
-        v60 = (HDEV)*((_QWORD *)a1 + 4);
-        v44 = v60;
-        *((_QWORD *)v58[0] + 7) = 0LL;
-        if ( v44
+        SetupDCAttributes(v56[0], DcAttr);
+        v58 = (HDEV)*((_QWORD *)a1 + 4);
+        v42 = v58;
+        *((_QWORD *)v56[0] + 7) = 0LL;
+        if ( v42
           && ((_DWORD)a1[10] & 0x20000) == 0
-          && (unsigned int)PDEVOBJ::bLddmDriver((PDEVOBJ *)v55)
-          && (unsigned int)PDEVOBJ::bLddmDriver((PDEVOBJ *)&v60) )
+          && (unsigned int)PDEVOBJ::bLddmDriver((PDEVOBJ *)v53)
+          && (unsigned int)PDEVOBJ::bLddmDriver((PDEVOBJ *)&v58) )
         {
-          *((_QWORD *)v58[0] + 7) = v54;
-          PDEVOBJ::vReferencePdev((PDEVOBJ *)&v60, v54, v31, v32);
+          *((_QWORD *)v56[0] + 7) = v52;
+          PDEVOBJ::vReferencePdev((PDEVOBJ *)&v58, v52, v31, v32);
         }
-        v7 = *(_QWORD *)v58[0];
+        v7 = *(_QWORD *)v56[0];
       }
     }
     if ( v7 )
@@ -238,10 +235,10 @@ LABEL_11:
       GreValidateVisrgn(v7, 1, v31, v32);
     }
   }
-  DCMEMOBJ::~DCMEMOBJ((DCMEMOBJ *)v58);
+  DCMEMOBJ::~DCMEMOBJ((DCMEMOBJ *)v56);
   GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(
     (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
-    v62,
-    v45);
+    v60,
+    v43);
   return v7;
 }

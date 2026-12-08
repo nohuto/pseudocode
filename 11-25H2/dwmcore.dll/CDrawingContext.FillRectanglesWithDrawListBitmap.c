@@ -68,7 +68,7 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBitmap(
   _QWORD *v37; // rax
   CSurfaceDrawListBrush *v38; // rcx
   CDrawListPrimitive0 *(__fastcall *v39)(CDrawListPrimitive0 *, char); // rax
-  char *v40; // r15
+  const void **v40; // r15
   signed __int32 DrawList; // eax
   __int64 v42; // rdx
   __int64 v43; // r8
@@ -80,10 +80,10 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBitmap(
   _QWORD *v49; // rsi
   _QWORD *v50; // r13
   __int64 v51; // rax
-  __int64 v52; // rcx
-  __int64 v53; // rcx
-  __int64 v54; // rcx
-  __int64 v55; // rcx
+  const void *v52; // rcx
+  const void *v53; // rcx
+  const void *v54; // rcx
+  const void *v55; // rcx
   unsigned int v56; // esi
   CSurfaceDrawListBrush *v57; // rcx
   CDrawListPrimitive0 *(__fastcall *v58)(CDrawListPrimitive0 *, char); // rax
@@ -330,7 +330,7 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBitmap(
     {
       DWORD2(v75) = 1;
     }
-    v40 = (char *)(this + 430);
+    v40 = this + 430;
     DrawList = CBrushDrawListGenerator::GenerateDrawList(
                  (CBrushDrawListGenerator *)&v71,
                  (const struct CBrushDrawListGenerator::GenerateDrawListProperties *)&v67,
@@ -382,11 +382,11 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBitmap(
     v45 = -2147024882;
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x8007000E, 0x1Fu, 0LL);
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x8007000E, 0x3BDu, 0LL);
-    v40 = (char *)(this + 430);
+    v40 = this + 430;
   }
 LABEL_48:
-  v49 = (_QWORD *)*((_QWORD *)v40 + 14);
-  v50 = (_QWORD *)*((_QWORD *)v40 + 15);
+  v49 = v40[14];
+  v50 = v40[15];
   while ( v49 != v50 )
   {
     if ( *v49 )
@@ -396,35 +396,35 @@ LABEL_48:
     }
     ++v49;
   }
-  v51 = (__int64)(*((_QWORD *)v40 + 15) - *((_QWORD *)v40 + 14)) >> 3;
+  v51 = ((_BYTE *)v40[15] - (_BYTE *)v40[14]) >> 3;
   if ( v51 )
   {
-    *((_QWORD *)v40 + 15) -= 8 * v51;
+    v40[15] = (char *)v40[15] - 8 * v51;
   }
-  v40[4488] = 0;
-  v52 = *((_QWORD *)v40 + 10);
-  *((_QWORD *)v40 + 10) = 0LL;
+  *((_BYTE *)v40 + 4488) = 0;
+  v52 = v40[10];
+  v40[10] = 0LL;
   if ( v52 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v52 + 8LL))(v52);
+    (*(void (__fastcall **)(const void *))(*(_QWORD *)v52 + 8LL))(v52);
   }
-  v53 = *((_QWORD *)v40 + 11);
-  *((_QWORD *)v40 + 11) = 0LL;
+  v53 = v40[11];
+  v40[11] = 0LL;
   if ( v53 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v53 + 8LL))(v53);
+    (*(void (__fastcall **)(const void *))(*(_QWORD *)v53 + 8LL))(v53);
   }
-  v54 = *((_QWORD *)v40 + 12);
-  *((_QWORD *)v40 + 12) = 0LL;
+  v54 = v40[12];
+  v40[12] = 0LL;
   if ( v54 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v54 + 8LL))(v54);
+    (*(void (__fastcall **)(const void *))(*(_QWORD *)v54 + 8LL))(v54);
   }
-  v55 = *((_QWORD *)v40 + 13);
-  *((_QWORD *)v40 + 13) = 0LL;
+  v55 = v40[13];
+  v40[13] = 0LL;
   if ( v55 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v55 + 8LL))(v55);
+    (*(void (__fastcall **)(const void *))(*(_QWORD *)v55 + 8LL))(v55);
   }
   *(_QWORD *)&v76[8] = 0x3F8000003F800000LL;
   *(_DWORD *)&v76[16] = 1065353216;

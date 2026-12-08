@@ -17,7 +17,10 @@
  *     ZwUpdateWnfStateData
  */
 
-NTSTATUS __fastcall PspAllocateAndQueryProcessNotificationChannel(__int64 a1, unsigned __int64 *a2, __int64 a3)
+NTSTATUS __fastcall PspAllocateAndQueryProcessNotificationChannel(
+        struct _KTHREAD *a1,
+        unsigned __int64 *a2,
+        __int64 a3)
 {
   char v3; // al
   unsigned __int64 *v4; // rdi
@@ -56,7 +59,7 @@ NTSTATUS __fastcall PspAllocateAndQueryProcessNotificationChannel(__int64 a1, un
     {
       return result;
     }
-    --*(_WORD *)(a1 + 484);
+    --a1->KernelApcDisable;
     ExAcquirePushLockExclusiveEx(a2 + 135, 0);
     if ( *v4 )
     {
@@ -70,10 +73,10 @@ NTSTATUS __fastcall PspAllocateAndQueryProcessNotificationChannel(__int64 a1, un
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)a2 + 135, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)a2 + 135);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a2 + 135);
     }
     KeAbPostRelease((ULONG_PTR)(a2 + 135));
-    KeLeaveCriticalRegionThread(a1);
+    KeLeaveCriticalRegionThread((__int64)a1);
     v5 = v17;
     v3 = v16;
   }

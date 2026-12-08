@@ -35,7 +35,7 @@ __int64 __fastcall SepDesktopAppxSubProcessToken(
   ULONG Flags; // eax
   struct _KTHREAD *CurrentThread; // rax
   _ERESOURCE *v13; // rcx
-  _DWORD *v14; // rcx
+  PERESOURCE v14; // rcx
   void *v15; // rsi
   NTSTATUS v16; // eax
   signed __int32 v18[8]; // [rsp+0h] [rbp-100h] BYREF
@@ -161,7 +161,7 @@ LABEL_36:
   }
   if ( (v24.Flags & 0x20) != 0 && (a5 & 1) != 0 )
   {
-    v10 = SepDesktopAppModifyTokenBreakaway((__int64)TokenHandle, (int *)&v24, 0);
+    v10 = SepDesktopAppModifyTokenBreakaway((__int64)TokenHandle, &v24, 0);
     if ( v10 < 0 )
     {
       return (unsigned int)v10;
@@ -172,7 +172,7 @@ LABEL_36:
   {
     if ( (Flags & 0x20) == 0 && (a5 & 2) != 0 )
     {
-      v10 = SepDesktopAppModifyTokenBreakaway((__int64)TokenHandle, (int *)&v24, 1);
+      v10 = SepDesktopAppModifyTokenBreakaway((__int64)TokenHandle, &v24, 1);
       if ( v10 < 0 )
       {
         return (unsigned int)v10;

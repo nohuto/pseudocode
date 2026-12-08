@@ -125,15 +125,15 @@ __int64 __fastcall SharingUI::_EnumApplications(SharingUI *this, struct DirectUI
       &SharingTargetAppList_QueryTargets_Stop,
       (unsigned int)Instance);
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v26 = v6;
     v25 = v8;
     LODWORD(v24) = v7;
     LODWORD(v23) = Instance;
-    WPP_SF_qdddd(*((_QWORD *)WPP_GLOBAL_Control + 12), v9, v11, this, v23, v24, v25, v26);
+    WPP_SF_qdddd(WPP_GLOBAL_Control[2].Logger, v9, v11, this, v23, v24, v25, v26);
   }
   return (unsigned int)Instance;
 }

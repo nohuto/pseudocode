@@ -89,13 +89,13 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
   unsigned __int64 v40; // rax
   __int64 v41; // rax
   __int64 v42; // rax
-  __int64 v43; // rdx
+  _SYSTEMTIME *v43; // rdx
   struct winrt::impl::hstring_header **v44; // rax
   volatile signed __int32 **v45; // rcx
   volatile signed __int32 *v46; // rdx
   unsigned __int16 *v47; // rax
   __int64 v48; // r13
-  __int64 v49; // rdx
+  _SYSTEMTIME *v49; // rdx
   struct winrt::impl::hstring_header **v50; // rdx
   int v51; // [rsp+20h] [rbp-158h]
   int v52; // [rsp+30h] [rbp-148h]
@@ -155,7 +155,7 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
       if ( !*v4 || *v4 > 0x10 )
       {
         *(_BYTE *)(a1 - 8) = 0;
-        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 16));
+        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 16));
         goto LABEL_92;
       }
       v57 = *v4;
@@ -170,7 +170,7 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
           + 272) = 1;
           tip2::test_data_control<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::~test_data_control<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>((volatile signed __int32 **)(a1 + 32));
           *(_BYTE *)(a1 - 8) = 0;
-          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 16));
+          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 16));
           goto LABEL_92;
         }
       }
@@ -200,12 +200,12 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
       v10 = 0LL;
       break;
     case 5:
-      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 64));
+      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 64));
       if ( *(_QWORD *)(a1 + 48) )
       {
         std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 48));
       }
-      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 16));
+      wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 16));
       goto LABEL_93;
     default:
       __debugbreak();
@@ -268,9 +268,9 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
             {
               winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)(a1 + 152));
             }
-            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 144));
+            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 144));
             tip2::test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::~test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>(a1 + 80);
-            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 64));
+            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 64));
             if ( *(_QWORD *)(a1 + 48) )
             {
               std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 48));
@@ -304,9 +304,9 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
             {
               winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)(a1 + 152));
             }
-            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 144));
+            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 144));
             tip2::test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::~test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>(a1 + 80);
-            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 64));
+            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 64));
             if ( *(_QWORD *)(a1 + 48) )
             {
               std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 48));
@@ -367,9 +367,9 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
           {
             winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)(a1 + 152));
           }
-          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 144));
+          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 144));
           tip2::test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::~test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>(a1 + 80);
-          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 64));
+          wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 64));
           if ( *(_QWORD *)(a1 + 48) )
           {
             std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 48));
@@ -395,9 +395,9 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
         {
           winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)(a1 + 152));
         }
-        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 144));
+        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 144));
         tip2::test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::~test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>(a1 + 80);
-        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 64));
+        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 64));
         if ( *(_QWORD *)(a1 + 48) )
         {
           std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 48));
@@ -416,9 +416,9 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
         {
           winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)(a1 + 152));
         }
-        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 144));
+        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 144));
         tip2::test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::~test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>(a1 + 80);
-        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 64));
+        wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 64));
         if ( *(_QWORD *)(a1 + 48) )
         {
           std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 48));
@@ -501,9 +501,9 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
             {
               winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)(a1 + 152));
             }
-            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 144));
+            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 144));
             tip2::test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::~test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>(a1 + 80);
-            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 64));
+            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 64));
             if ( *(_QWORD *)(a1 + 48) )
             {
               std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 48));
@@ -549,15 +549,15 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
   + 277) = 1;
   tip2::test_data_control<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::~test_data_control<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>((volatile signed __int32 **)(a1 + 440));
   *(_BYTE *)(a1 - 8) = 1;
-  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 144));
+  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 144));
   tip2::test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::~test_watcher<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>(a1 + 80);
-  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 64));
+  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 64));
   if ( *(_QWORD *)(a1 + 48) )
   {
     std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 48));
   }
 LABEL_91:
-  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)(a1 + 16));
+  wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a1 + 16));
 LABEL_92:
   *(_QWORD *)(a1 + 448) = a1 - 112;
   *(_WORD *)(a1 + 8) = 0;

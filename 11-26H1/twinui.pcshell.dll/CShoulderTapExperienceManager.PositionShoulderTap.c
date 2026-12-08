@@ -195,9 +195,9 @@ LABEL_32:
             ShoulderTapExperienceManagerTelemetry::PositionShoulderTapEnd<unsigned short const *,int,long &,long &,long &,long &,long &,long &,long &,long &,long &,long &,long &,long &>(
               &v36,
               &v35,
-              (int *)&anchorPoint,
+              &anchorPoint,
               &anchorPoint.y,
-              (int *)&windowSize,
+              &windowSize,
               &windowSize.cy,
               &rc.left,
               &rc.right,

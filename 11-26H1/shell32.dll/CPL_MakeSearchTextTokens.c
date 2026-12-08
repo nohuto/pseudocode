@@ -25,7 +25,7 @@ __int64 __fastcall CPL_MakeSearchTextTokens(const unsigned __int16 *a1, int a2, 
   __int64 v11; // rcx
   unsigned int v12; // ebx
   void *v13; // rcx
-  int v14; // ecx
+  __int64 v14; // rcx
   __int64 v15; // rdx
   __int64 v16; // rdx
   __int64 v17; // rcx

@@ -13,7 +13,7 @@ __int64 __fastcall Win81::AdjustScaleFactorForOverride(Win81 *this, __int64 a2, 
   int v6; // esi
   unsigned int i; // edi
 
-  v4 = &unk_14010ABA8;
+  v4 = dword_14010ABA8;
   v6 = a2;
   for ( i = 0; i < 5; ++i )
   {

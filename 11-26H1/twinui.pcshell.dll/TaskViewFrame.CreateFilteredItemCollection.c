@@ -21,7 +21,7 @@ void __fastcall TaskViewFrame::CreateFilteredItemCollection(
         TaskViewFrame *this,
         const struct winrt::Windows::Internal::ComposableShell::Multitasking::SwitchItemDataView *a2)
 {
-  __int64 *v3; // rax
+  struct IUnknown *v3; // rax
   __int64 *v4; // rax
   __int64 v5; // r8
   __int64 *v6; // rax
@@ -30,9 +30,9 @@ void __fastcall TaskViewFrame::CreateFilteredItemCollection(
   _QWORD v9[4]; // [rsp+60h] [rbp-20h] BYREF
   __int64 v10; // [rsp+90h] [rbp+10h] BYREF
 
-  v3 = winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItemDataSource<winrt::Windows::Internal::ComposableShell::Multitasking::SwitchItemDataView>::CreateView(
-         (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))a2,
-         &v10);
+  v3 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItemDataSource<winrt::Windows::Internal::ComposableShell::Multitasking::SwitchItemDataView>::CreateView(
+                            (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))a2,
+                            &v10);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   lambda_e25fdfa55c54e9e7746dab5bbe9effda_::_lambda_e25fdfa55c54e9e7746dab5bbe9effda__0(

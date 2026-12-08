@@ -14,7 +14,7 @@ void __fastcall EtwpTraceIo(int a1, unsigned int a2, __int64 a3)
 {
   struct _KTHREAD *v3; // r14
   char *v4; // rbx
-  PESILO ThreadServerSilo; // r13
+  _EJOB *ThreadServerSilo; // r13
   char v9; // cl
   unsigned int v10; // edx
   unsigned int v11; // eax
@@ -184,7 +184,7 @@ LABEL_12:
   }
   if ( ThreadServerSilo )
   {
-    v22 = *((_QWORD *)PsGetServerSiloGlobals((__int64)ThreadServerSilo) + 104);
+    v22 = *((_QWORD *)PsGetServerSiloGlobals(ThreadServerSilo) + 104);
     if ( v22 )
     {
       v23 = *(_DWORD *)(v22 + 4520);

@@ -19,7 +19,7 @@ __int64 __fastcall DpiFdoValidateKmdAndPnpVersionMatch(__int64 a1)
   __int64 v1; // r8
   char v3; // r13
   unsigned int v4; // eax
-  NTSTATUS DriverFullPath; // eax
+  int DriverFullPath; // eax
   _WORD *v6; // r8
   __int64 v7; // r9
   _WORD *v8; // rax

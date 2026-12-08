@@ -11,7 +11,7 @@ void __fastcall VIDPN_MGR::COMMITVIDPNREQUEST::~COMMITVIDPNREQUEST(VIDPN_MGR::CO
   *(_QWORD *)this = &VIDPN_MGR::COMMITVIDPNREQUEST::`vftable'{for `QueueElement'};
   *((_QWORD *)this + 3) = &VIDPN_MGR::COMMITVIDPNREQUEST::`vftable'{for `NonReferenceCounted'};
   *((_QWORD *)this + 4) = &VIDPN_MGR::COMMITVIDPNREQUEST::`vftable'{for `SignedWithClassSignature<VIDPN_MGR::COMMITVIDPNREQUEST>'};
-  auto_rc<DMMVIDPN>::reset((__int64 *)this + 6, 0LL);
+  auto_rc<DMMVIDPN>::reset((_LIST_ENTRY *)this + 3, 0LL);
   *((_DWORD *)this + 10) |= 0x6D640000u;
   *((_QWORD *)this + 4) = &SignedWithClassSignature<DMMVIDPNSOURCESET>::`vftable';
   *((_QWORD *)this + 3) = &SetElement::`vftable';

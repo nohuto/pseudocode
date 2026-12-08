@@ -19,7 +19,7 @@ __int64 __fastcall BindCtx_CreateWithObjectParam_0(__int64 a1, __int64 a2, LPBC 
   v5 = CreateBindCtx(0, &ppbc);
   if ( v5 >= 0 )
   {
-    v5 = BindCtx_AddObjectParam_3((__int64)ppbc, (__int64)L"ProgressAggregatorProvider", a2);
+    v5 = BindCtx_AddObjectParam_3(ppbc, (__int64)L"ProgressAggregatorProvider", a2);
     if ( v5 >= 0 )
     {
       v6 = ppbc;

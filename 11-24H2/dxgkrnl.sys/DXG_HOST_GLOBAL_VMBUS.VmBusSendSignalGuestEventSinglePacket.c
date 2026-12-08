@@ -42,7 +42,7 @@ void __fastcall DXG_HOST_GLOBAL_VMBUS::VmBusSendSignalGuestEventSinglePacket(
     HIDWORD(v10) = WORD6(v10) & 0x1FF;
     *(_QWORD *)&v13 = 0LL;
     ((void (__fastcall *)(struct VMBPACKET__ *, struct DXGKVMB_SINGLEPACKETCONTEXT *))qword_14016B620)(v4, this);
-    ((void (__fastcall *)(struct VMBPACKET__ *, void (__fastcall *)(struct VMBPACKET__ *, int, void *, unsigned int)))qword_14016B618)(
+    ((void (__fastcall *)(struct VMBPACKET__ *, void (__fastcall *)(struct VMBPACKET__ *, __int64, void *)))qword_14016B618)(
       v4,
       SinglePacketCompletionRoutine);
     _InterlockedIncrement((volatile signed __int32 *)this);

@@ -9,8 +9,8 @@
 
 _QWORD *__fastcall std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfigurationSettings,std::_Uhash_compare<_GUID,std::hash<_GUID>,std::equal_to<_GUID>>,std::allocator<std::pair<_GUID const,enum ValidEffectPackConfigurationSettings>>,0>>::_Find_last<_GUID>(
         __int64 a1,
-        _QWORD *a2,
-        _QWORD *a3,
+        PROPVARIANT *a2,
+        CLSID *a3,
         __int64 a4)
 {
   _QWORD *v4; // rcx
@@ -19,18 +19,18 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<_GUID,enum ValidEffectPackConfig
   v4 = *(_QWORD **)(qword_1801EB178 + 16 * (a4 & qword_1801EB190) + 8);
   if ( v4 == (_QWORD *)qword_1801EB168 )
   {
-    *a2 = qword_1801EB168;
+    *(_QWORD *)&a2->vt = qword_1801EB168;
 LABEL_3:
-    a2[1] = 0LL;
+    a2->hVal.QuadPart = 0LL;
   }
   else
   {
     while ( 1 )
     {
-      v5 = *a3 - v4[2];
-      if ( *a3 == v4[2] )
+      v5 = *(_QWORD *)&a3->Data1 - v4[2];
+      if ( *(_QWORD *)&a3->Data1 == v4[2] )
       {
-        v5 = a3[1] - v4[3];
+        v5 = *(_QWORD *)a3->Data4 - v4[3];
       }
       if ( !v5 )
       {
@@ -38,13 +38,13 @@ LABEL_3:
       }
       if ( v4 == *(_QWORD **)(qword_1801EB178 + 16 * (a4 & qword_1801EB190)) )
       {
-        *a2 = v4;
+        *(_QWORD *)&a2->vt = v4;
         goto LABEL_3;
       }
       v4 = (_QWORD *)v4[1];
     }
-    *a2 = *v4;
-    a2[1] = v4;
+    *(_QWORD *)&a2->vt = *v4;
+    a2->hVal.QuadPart = (LONGLONG)v4;
   }
-  return a2;
+  return &a2->vt;
 }

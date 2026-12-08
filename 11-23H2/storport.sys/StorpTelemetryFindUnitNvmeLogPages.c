@@ -23,33 +23,32 @@ int __fastcall StorpTelemetryFindUnitNvmeLogPages(__int64 a1, const WCHAR *a2, c
   void *v15; // r9
   const WCHAR *v16; // rax
   WCHAR *v17; // rsi
-  __int64 v18; // r9
-  void *v19; // r9
-  const WCHAR *v20; // rax
-  WCHAR *v21; // rsi
+  void *v18; // r9
+  const WCHAR *v19; // rax
+  WCHAR *v20; // rsi
   ULONG ResultLength; // [rsp+34h] [rbp-85h] BYREF
   UNICODE_STRING Destination; // [rsp+38h] [rbp-81h] BYREF
   HANDLE KeyHandle; // [rsp+48h] [rbp-71h] BYREF
   UNICODE_STRING DestinationString; // [rsp+50h] [rbp-69h] BYREF
   UNICODE_STRING Source; // [rsp+60h] [rbp-59h] BYREF
-  STRING v28; // [rsp+70h] [rbp-49h] BYREF
+  STRING v27; // [rsp+70h] [rbp-49h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+80h] [rbp-39h] BYREF
   WCHAR SourceString[8]; // [rsp+B0h] [rbp-9h] BYREF
-  __int128 v31; // [rsp+C0h] [rbp+7h]
-  __int16 v32; // [rsp+D0h] [rbp+17h]
+  __int128 v30; // [rsp+C0h] [rbp+7h]
+  __int16 v31; // [rsp+D0h] [rbp+17h]
 
   *(&ObjectAttributes.Attributes + 1) = 0;
   KeyHandle = 0LL;
   ResultLength = 0;
   *(&ObjectAttributes.Length + 1) = 0;
   v7 = 0;
-  v28 = 0LL;
-  v32 = 0;
+  v27 = 0LL;
+  v31 = 0;
   DestinationString = 0LL;
   Destination = 0LL;
   Source = 0LL;
   *(_OWORD *)SourceString = 0LL;
-  v31 = 0LL;
+  v30 = 0LL;
   RtlInitUnicodeString(&DestinationString, a2);
   ObjectAttributes.RootDirectory = 0LL;
   ObjectAttributes.ObjectName = &DestinationString;
@@ -73,8 +72,8 @@ int __fastcall StorpTelemetryFindUnitNvmeLogPages(__int64 a1, const WCHAR *a2, c
       }
       v9 = (const char *)(*(_QWORD *)(a1 + 152) + 90LL);
     }
-    RtlInitAnsiString(&v28, v9);
-    RtlAnsiStringToUnicodeString(&Destination, &v28, 0);
+    RtlInitAnsiString(&v27, v9);
+    RtlAnsiStringToUnicodeString(&Destination, &v27, 0);
     Length = 16;
     Pool = (char *)RaidAllocatePool(POOL_FLAG_PAGED, 0x10uLL, 0x65546152u, *(void **)(a1 + 8));
     if ( Pool )
@@ -129,8 +128,7 @@ int __fastcall StorpTelemetryFindUnitNvmeLogPages(__int64 a1, const WCHAR *a2, c
       RtlAppendUnicodeStringToString(&Destination, &Source);
       if ( a3 )
       {
-        LOBYTE(v18) = 1;
-        StorpTelemetryFindUnitNvmeLogPages(a1, Destination.Buffer, 0LL, v18);
+        StorpTelemetryFindUnitNvmeLogPages(a1, Destination.Buffer, 0, 1);
       }
       else
       {
@@ -141,19 +139,19 @@ int __fastcall StorpTelemetryFindUnitNvmeLogPages(__int64 a1, const WCHAR *a2, c
 LABEL_21:
       if ( a4 && !v7 )
       {
-        v19 = *(void **)(a1 + 8);
+        v18 = *(void **)(a1 + 8);
         ResultLength = DestinationString.Length + 22;
-        v20 = (const WCHAR *)RaidAllocatePool(POOL_FLAG_PAGED, ResultLength, 0x65546152u, v19);
-        v21 = (WCHAR *)v20;
-        if ( v20 )
+        v19 = (const WCHAR *)RaidAllocatePool(POOL_FLAG_PAGED, ResultLength, 0x65546152u, v18);
+        v20 = (WCHAR *)v19;
+        if ( v19 )
         {
-          RtlInitUnicodeString(&Destination, v20);
+          RtlInitUnicodeString(&Destination, v19);
           Destination.MaximumLength = ResultLength;
           RtlAppendUnicodeToString(&Destination, DestinationString.Buffer);
           RtlAppendUnicodeToString(&Destination, L"\\");
           RtlAppendUnicodeToString(&Destination, L"Default");
           StorpTelemetryEnumUnitNvmeLogPages(a1, Destination.Buffer);
-          ExFreePoolWithTag(v21, 'eTaR');
+          ExFreePoolWithTag(v20, 'eTaR');
         }
       }
 LABEL_25:

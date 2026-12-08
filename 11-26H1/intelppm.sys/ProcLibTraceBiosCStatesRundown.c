@@ -17,7 +17,7 @@ char __fastcall ProcLibTraceBiosCStatesRundown(_QWORD *a1)
   ULONG v6; // r9d
   unsigned int *v7; // r14
   __int64 v8; // rax
-  int v9; // ecx
+  __int64 v9; // rcx
   unsigned int v10; // eax
   __int64 i; // r8
   __int64 v12; // rdx
@@ -72,7 +72,7 @@ char __fastcall ProcLibTraceBiosCStatesRundown(_QWORD *a1)
       }
       if ( (v5 & 0x7F070) != 0 )
       {
-        v9 = 2;
+        LODWORD(v9) = 2;
       }
       else
       {

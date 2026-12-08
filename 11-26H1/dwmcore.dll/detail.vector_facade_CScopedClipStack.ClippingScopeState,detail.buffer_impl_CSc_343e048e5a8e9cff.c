@@ -22,8 +22,8 @@ __int64 __fastcall detail::vector_facade<CScopedClipStack::ClippingScopeState,de
   __int64 v8; // r8
   unsigned __int64 v9; // rbx
   __int64 v10; // rcx
-  __int64 v11; // rbx
-  __int64 v12; // rsi
+  unsigned __int64 v11; // rbx
+  unsigned __int64 v12; // rsi
   __int128 v13; // [rsp+20h] [rbp-48h] BYREF
   __int64 v14; // [rsp+30h] [rbp-38h]
   __int128 v15; // [rsp+40h] [rbp-28h] BYREF

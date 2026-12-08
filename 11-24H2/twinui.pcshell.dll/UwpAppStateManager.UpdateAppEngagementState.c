@@ -39,7 +39,7 @@ void __fastcall UwpAppStateManager::UpdateAppEngagementState(
   int v10; // eax
   char v11; // r15
   char IsAppActive; // di
-  __int64 *v13; // rsi
+  RTL_SRWLOCK *v13; // rsi
   __int64 v14; // rbx
   __int64 v15; // rcx
   __int64 *v16; // rax
@@ -77,9 +77,9 @@ void __fastcall UwpAppStateManager::UpdateAppEngagementState(
   v11 = 0;
   IsAppActive = 0;
   wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v22, a1 + 7);
-  v13 = (__int64 *)&a1[10];
+  v13 = a1 + 10;
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-    (__int64)v13,
+    v13,
     v25,
     (unsigned __int16 *)&v27);
   v14 = v26;
@@ -87,7 +87,7 @@ void __fastcall UwpAppStateManager::UpdateAppEngagementState(
           v15,
           v26,
           &v27)
-    || v14 == *v13 )
+    || (PVOID)v14 == v13->Ptr )
   {
     if ( a3 != 3 )
     {
@@ -95,7 +95,7 @@ void __fastcall UwpAppStateManager::UpdateAppEngagementState(
       UwpAppEngagementPackageInfo::UpdateView((__int64)v23, v21, a3);
       IsAppActive = UwpAppEngagementPackageInfo::IsAppActive(v23);
       std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppEngagementPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppEngagementPackageInfo>>>,0>>::_Emplace<std::wstring const &,std::shared_ptr<UwpAppEngagementPackageInfo> &>(
-        v13,
+        (__int64 *)v13,
         (__int64)v25,
         (unsigned __int16 *)&v27,
         &v23);

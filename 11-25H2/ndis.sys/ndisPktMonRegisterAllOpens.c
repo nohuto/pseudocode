@@ -29,7 +29,7 @@ void ndisPktMonRegisterAllOpens(void)
   v2 = v0;
   while ( NextGlobalOpen )
   {
-    if ( !ndisMTryReferenceOpen((__int64)NextGlobalOpen, 0x13u) )
+    if ( !ndisMTryReferenceOpen(NextGlobalOpen, 0x13u) )
     {
       goto LABEL_10;
     }

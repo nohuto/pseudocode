@@ -16,7 +16,7 @@ char __fastcall ExpTryAcquireFannedOutPushLockExclusive(unsigned __int64 a1)
   unsigned int v6; // esi
   unsigned int v7; // ecx
   unsigned int v9; // ecx
-  volatile signed __int64 *v10; // rcx
+  _EX_RUNDOWN_REF *v10; // rcx
   char v11; // al
 
   v2 = 0;
@@ -48,11 +48,11 @@ char __fastcall ExpTryAcquireFannedOutPushLockExclusive(unsigned __int64 a1)
   while ( v4 )
   {
     _BitScanReverse(&v9, v5);
-    v10 = (volatile signed __int64 *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(ExSaPageArrays + 8LL * --v4) + 8LL * (v9 - 2))
-                                                + 8LL * (v5 ^ (1 << v9))
-                                                + 8)
-                                    + 8LL * v6);
-    v11 = _InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL);
+    v10 = (_EX_RUNDOWN_REF *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(ExSaPageArrays + 8LL * --v4) + 8LL * (v9 - 2))
+                                        + 8LL * (v5 ^ (1 << v9))
+                                        + 8)
+                            + 8LL * v6);
+    v11 = _InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v11 & 2) != 0 && (v11 & 4) == 0 )
     {
       ExfTryToWakePushLock(v10);

@@ -16,49 +16,42 @@ char IsStartScreenFilterEnabled(void)
   BOOL v0; // ebx
   __int64 v1; // rcx
   __int64 v2; // rcx
-  LPWSTR StringSid; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v5; // [rsp+28h] [rbp-18h]
-  __int64 v6; // [rsp+30h] [rbp-10h]
-  bool v7; // [rsp+50h] [rbp+10h] BYREF
+  char result; // al
+  HSTRING_HEADER StringSid; // [rsp+20h] [rbp-20h] BYREF
+  bool v5; // [rsp+50h] [rbp+10h] BYREF
 
-  if ( IsUserOOBEOrCredentialReset() )
+  result = 1;
+  if ( !IsUserOOBEOrCredentialReset() )
   {
-    return 1;
+    memset(&StringSid, 0, sizeof(StringSid));
+    v0 = (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, (LPWSTR *)&StringSid) >= 0
+      && (unsigned int)GetAssignedAccessTypeForUser((unsigned __int16 *)StringSid.Reserved.Reserved1, 1) == 1;
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&StringSid);
+    if ( !v0 )
+    {
+      memset(&StringSid, 0, sizeof(StringSid));
+      if ( (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, (LPWSTR *)&StringSid) < 0 )
+      {
+        v0 = 0;
+      }
+      else
+      {
+        LOBYTE(v0) = (unsigned int)GetAssignedAccessTypeForUser((unsigned __int16 *)StringSid.Reserved.Reserved1, 1) == 3;
+      }
+      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&StringSid);
+      if ( !v0 )
+      {
+        if ( !IsShellLauncherEnabledForCurrentUser(v1) )
+        {
+          return 0;
+        }
+        v5 = 0;
+        if ( (int)_lambda_c3ba1681564c383c0b68f6e84a06906b_::operator()(v2, &v5) < 0 || !v5 )
+        {
+          return 0;
+        }
+      }
+    }
   }
-  StringSid = 0LL;
-  v5 = 0LL;
-  v6 = 0LL;
-  v0 = (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, &StringSid) >= 0
-    && (unsigned int)GetAssignedAccessTypeForUser(StringSid, 1) == 1;
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&StringSid);
-  if ( v0 )
-  {
-    return 1;
-  }
-  StringSid = 0LL;
-  v5 = 0LL;
-  v6 = 0LL;
-  if ( (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, &StringSid) < 0 )
-  {
-    v0 = 0;
-  }
-  else
-  {
-    LOBYTE(v0) = (unsigned int)GetAssignedAccessTypeForUser(StringSid, 1) == 3;
-  }
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&StringSid);
-  if ( v0 )
-  {
-    return 1;
-  }
-  if ( IsShellLauncherEnabledForCurrentUser(v1)
-    && (v7 = 0, (int)_lambda_c3ba1681564c383c0b68f6e84a06906b_::operator()(v2, &v7) >= 0)
-    && v7 )
-  {
-    return 1;
-  }
-  else
-  {
-    return 0;
-  }
+  return result;
 }

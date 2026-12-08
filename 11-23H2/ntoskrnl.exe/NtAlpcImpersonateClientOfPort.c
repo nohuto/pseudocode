@@ -50,7 +50,7 @@ NTSTATUS NtAlpcImpersonateClientOfPort(HANDLE PortHandle, PPORT_MESSAGE Message,
   LOBYTE(v24) = PreviousMode;
   if ( Message )
   {
-    AlpcpCaptureIdMessage((__int64)Message, &v25, &v20);
+    AlpcpCaptureIdMessage(Message, &v25, &v20);
     v10 = v25;
     if ( !v25 )
     {

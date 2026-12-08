@@ -17,10 +17,14 @@
  *     memset
  */
 
-__int64 __fastcall DxgkSignalSynchronizationObjectInternal(__int64 a1, int a2, void *a3, unsigned __int8 a4)
+__int64 __fastcall DxgkSignalSynchronizationObjectInternal(
+        const struct _D3DKMT_SIGNALSYNCHRONIZATIONOBJECT2 *a1,
+        int a2,
+        void *a3,
+        unsigned __int8 a4)
 {
   int v4; // r12d
-  _OWORD *v7; // rbx
+  _OWORD *p_hContext; // rbx
   __int64 v8; // rdx
   __int64 v9; // rcx
   __int64 v10; // rdx
@@ -59,7 +63,7 @@ __int64 __fastcall DxgkSignalSynchronizationObjectInternal(__int64 a1, int a2, v
   int v44; // [rsp+288h] [rbp-50h]
 
   v4 = a4;
-  v7 = (_OWORD *)a1;
+  p_hContext = &a1->hContext;
   v37 = -1;
   v38 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -68,7 +72,7 @@ __int64 __fastcall DxgkSignalSynchronizationObjectInternal(__int64 a1, int a2, v
     v37 = 2044;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x8000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, (__int64)a3, 2044);
+      McTemplateK0q_EtwWriteTransfer((__int64)a1, &EventProfilerEnter, (__int64)a3, 2044);
     }
   }
   else
@@ -87,24 +91,24 @@ __int64 __fastcall DxgkSignalSynchronizationObjectInternal(__int64 a1, int a2, v
       v14 = 3LL;
       do
       {
-        *(_OWORD *)v13 = *v7;
-        *((_OWORD *)v13 + 1) = v7[1];
-        *((_OWORD *)v13 + 2) = v7[2];
-        *((_OWORD *)v13 + 3) = v7[3];
-        *((_OWORD *)v13 + 4) = v7[4];
-        *((_OWORD *)v13 + 5) = v7[5];
-        *((_OWORD *)v13 + 6) = v7[6];
+        *(_OWORD *)v13 = *p_hContext;
+        *((_OWORD *)v13 + 1) = p_hContext[1];
+        *((_OWORD *)v13 + 2) = p_hContext[2];
+        *((_OWORD *)v13 + 3) = p_hContext[3];
+        *((_OWORD *)v13 + 4) = p_hContext[4];
+        *((_OWORD *)v13 + 5) = p_hContext[5];
+        *((_OWORD *)v13 + 6) = p_hContext[6];
         v13 += 16;
-        *((_OWORD *)v13 - 1) = v7[7];
-        v7 += 8;
+        *((_OWORD *)v13 - 1) = p_hContext[7];
+        p_hContext += 8;
         --v14;
       }
       while ( v14 );
-      *(_OWORD *)v13 = *v7;
-      *((_OWORD *)v13 + 1) = v7[1];
-      *((_OWORD *)v13 + 2) = v7[2];
-      *((_OWORD *)v13 + 3) = v7[3];
-      *((_OWORD *)v13 + 4) = v7[4];
+      *(_OWORD *)v13 = *p_hContext;
+      *((_OWORD *)v13 + 1) = p_hContext[1];
+      *((_OWORD *)v13 + 2) = p_hContext[2];
+      *((_OWORD *)v13 + 3) = p_hContext[3];
+      *((_OWORD *)v13 + 4) = p_hContext[4];
       v15 = HIDWORD(v41[17]);
 LABEL_8:
       P = 0LL;
@@ -188,32 +192,32 @@ LABEL_8:
         return 3221225495LL;
       }
     }
-    if ( (unsigned __int64)v7 >= MmUserProbeAddress )
+    if ( (unsigned __int64)p_hContext >= MmUserProbeAddress )
     {
-      v7 = (_OWORD *)MmUserProbeAddress;
+      p_hContext = (_OWORD *)MmUserProbeAddress;
     }
     v28 = v41;
     v29 = 3LL;
     do
     {
-      *(_OWORD *)v28 = *v7;
-      *((_OWORD *)v28 + 1) = v7[1];
-      *((_OWORD *)v28 + 2) = v7[2];
-      *((_OWORD *)v28 + 3) = v7[3];
-      *((_OWORD *)v28 + 4) = v7[4];
-      *((_OWORD *)v28 + 5) = v7[5];
-      *((_OWORD *)v28 + 6) = v7[6];
+      *(_OWORD *)v28 = *p_hContext;
+      *((_OWORD *)v28 + 1) = p_hContext[1];
+      *((_OWORD *)v28 + 2) = p_hContext[2];
+      *((_OWORD *)v28 + 3) = p_hContext[3];
+      *((_OWORD *)v28 + 4) = p_hContext[4];
+      *((_OWORD *)v28 + 5) = p_hContext[5];
+      *((_OWORD *)v28 + 6) = p_hContext[6];
       v28 += 16;
-      *((_OWORD *)v28 - 1) = v7[7];
-      v7 += 8;
+      *((_OWORD *)v28 - 1) = p_hContext[7];
+      p_hContext += 8;
       --v29;
     }
     while ( v29 );
-    *(_OWORD *)v28 = *v7;
-    *((_OWORD *)v28 + 1) = v7[1];
-    *((_OWORD *)v28 + 2) = v7[2];
-    *((_OWORD *)v28 + 3) = v7[3];
-    *((_OWORD *)v28 + 4) = v7[4];
+    *(_OWORD *)v28 = *p_hContext;
+    *((_OWORD *)v28 + 1) = p_hContext[1];
+    *((_OWORD *)v28 + 2) = p_hContext[2];
+    *((_OWORD *)v28 + 3) = p_hContext[3];
+    *((_OWORD *)v28 + 4) = p_hContext[4];
     v15 = HIDWORD(v41[17]);
     if ( HIDWORD(v41[17]) <= 0x40 )
     {

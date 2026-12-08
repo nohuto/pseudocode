@@ -214,7 +214,7 @@ LABEL_48:
   }
   if ( (*(_DWORD *)a2 & 0x40000) != 0 )
   {
-    DbgSetDebugPrintCallback(EtwpTraceDebugPrint, 0);
+    DbgSetDebugPrintCallback((PDEBUG_PRINT_CALLBACK)EtwpTraceDebugPrint, 0);
   }
   else if ( !a2 )
   {
@@ -230,7 +230,7 @@ LABEL_10:
     }
     goto LABEL_58;
   }
-  KeStopProfile((ULONG_PTR)&EtwpProfileObject);
+  KeStopProfile((ULONG_PTR)EtwpProfileObject);
 LABEL_58:
   if ( (*v13 & 0x400) != 0 )
   {
@@ -253,7 +253,7 @@ LABEL_58:
   }
   if ( (*(_DWORD *)(a2 + 4) & 0x880000) != 0 && (!a1 || (a1[1] & 0x880000) == 0) )
   {
-    KeCancelTimer2((__int64)&EtwpMemInfoTimer);
+    KeCancelTimer2((_KTIMER2 *)&EtwpMemInfoTimer);
   }
 LABEL_11:
   DestinationString = 0LL;

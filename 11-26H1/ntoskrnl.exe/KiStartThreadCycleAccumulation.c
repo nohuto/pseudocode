@@ -13,7 +13,7 @@
  *     HalRequestSoftwareInterrupt
  */
 
-void __fastcall KiStartThreadCycleAccumulation(__int64 a1, __int64 a2, __int64 i)
+void __fastcall KiStartThreadCycleAccumulation(struct _KPRCB *a1, _KTHREAD *a2, __int64 i)
 {
   unsigned int v3; // ebp
   char v4; // r15
@@ -28,23 +28,23 @@ void __fastcall KiStartThreadCycleAccumulation(__int64 a1, __int64 a2, __int64 i
   __int64 v15; // r12
   signed __int64 v16; // rdx
   unsigned __int64 v17; // rdi
-  char v18; // cl
+  unsigned __int8 QpcToTscIncrementShift; // cl
   unsigned __int64 v19; // rdx
-  unsigned __int64 v20; // r8
+  unsigned __int64 StartCyclesQpc; // r8
   unsigned __int64 v21; // rbx
-  __int64 v22; // r12
-  __int64 v23; // r11
+  unsigned __int64 v22; // r12
+  unsigned __int64 v23; // r11
   unsigned __int128 v24; // rax
   unsigned __int64 v25; // r8
   int v26; // edx
-  int v27; // ecx
-  __int64 v28; // rcx
-  __int64 v29; // rax
-  unsigned int v30; // r8d
+  unsigned int v27; // ecx
+  _PROC_PERF_DOMAIN *Domain; // rcx
+  _PROC_PERF_CONSTRAINT *Constraint; // rax
+  unsigned int CurrentFrequencyPercent; // r8d
   unsigned int j; // edx
   __int64 v32; // rcx
-  __int64 v33; // rax
-  __int64 v34; // r10
+  _BYTE *SchedulerAssist; // rax
+  _QWORD *SparePtr; // r10
   __int64 v35; // r9
   bool v36; // zf
   unsigned int v37; // r11d
@@ -62,7 +62,7 @@ void __fastcall KiStartThreadCycleAccumulation(__int64 a1, __int64 a2, __int64 i
   __int64 CounterSafe; // rax
   __int64 v50; // r10
   signed __int64 v51; // rdx
-  int v52; // ecx
+  unsigned int v52; // ecx
   __int64 v53; // rdi
   unsigned __int64 v54; // r11
   int v55; // r9d
@@ -79,7 +79,7 @@ void __fastcall KiStartThreadCycleAccumulation(__int64 a1, __int64 a2, __int64 i
   v3 = 0;
   v4 = i;
   v7 = 1LL;
-  if ( *(_BYTE *)(a1 + 34652) )
+  if ( a1->CycleAccumulationInitialized )
   {
     v8 = HalpPerformanceCounter;
     v9 = 10000000LL;
@@ -269,27 +269,27 @@ void __fastcall KiStartThreadCycleAccumulation(__int64 a1, __int64 a2, __int64 i
       }
       v17 = HalpTimerScaleCounter(v17, v10, v9);
     }
-    v18 = *(_BYTE *)(a1 + 172);
+    QpcToTscIncrementShift = a1->QpcToTscIncrementShift;
     v19 = v17;
-    if ( v18 )
+    if ( QpcToTscIncrementShift )
     {
-      v19 = v17 << v18;
+      v19 = v17 << QpcToTscIncrementShift;
     }
-    v20 = *(_QWORD *)(a1 + 34680);
-    v21 = v17 - v20;
-    v22 = (v19 * (unsigned __int128)*(unsigned __int64 *)(a1 + 176)) >> 64;
-    v23 = v22 - *(_QWORD *)(a1 + 34560);
+    StartCyclesQpc = a1->StartCyclesQpc;
+    v21 = v17 - StartCyclesQpc;
+    v22 = (v19 * (unsigned __int128)a1->QpcToTscIncrement) >> 64;
+    v23 = v22 - a1->StartCycles;
     if ( KiTickAccumulationFromAccountingPeriods && SharedUserData.QpcFrequency )
     {
       if ( SharedUserData.QpcInterruptTimeIncrementShift )
       {
-        v24 = (v20 << SharedUserData.QpcInterruptTimeIncrementShift)
+        v24 = (StartCyclesQpc << SharedUserData.QpcInterruptTimeIncrementShift)
             * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement;
         v25 = v17 << SharedUserData.QpcInterruptTimeIncrementShift;
       }
       else
       {
-        v24 = v20 * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement;
+        v24 = StartCyclesQpc * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement;
         v25 = v17;
       }
       v26 = ((unsigned __int64)((((v25 * (unsigned __int128)SharedUserData.QpcInterruptTimeIncrement) >> 64)
@@ -300,15 +300,15 @@ void __fastcall KiStartThreadCycleAccumulation(__int64 a1, __int64 a2, __int64 i
       {
         if ( v62 != 0 )
         {
-          v52 = v26 + *(_DWORD *)(a1 + 34500);
-          *(_DWORD *)(a1 + 34508) += v26;
-          *(_DWORD *)(a1 + 34500) = v52;
+          v52 = v26 + a1->KernelTime;
+          a1->DpcTime += v26;
+          a1->KernelTime = v52;
         }
         else if ( !v62 || -(v62 != 0) == 1 )
         {
-          v27 = v26 + *(_DWORD *)(a1 + 34500);
-          *(_DWORD *)(a1 + 34512) += v26;
-          *(_DWORD *)(a1 + 34500) = v27;
+          v27 = v26 + a1->KernelTime;
+          a1->InterruptTime += v26;
+          a1->KernelTime = v27;
         }
       }
     }
@@ -321,51 +321,51 @@ void __fastcall KiStartThreadCycleAccumulation(__int64 a1, __int64 a2, __int64 i
     v23 = 0LL;
     v21 = 0LL;
   }
-  *(_QWORD *)(a1 + 34688) += v21;
-  *(_QWORD *)(a1 + 34808) += v23;
-  if ( (*(_BYTE *)(a2 + 2) & 0x20) != 0 )
+  a1->CycleTimeQpc += v21;
+  a1->CycleTime += v23;
+  if ( (a2->Header.Size & 0x20) != 0 )
   {
-    v28 = *(_QWORD *)(a1 + 35392);
-    if ( v28 && (v29 = *(_QWORD *)(a1 + 35400)) != 0 )
+    Domain = a1->PowerState.CheckContext.Domain;
+    if ( Domain && (Constraint = a1->PowerState.CheckContext.Constraint) != 0LL )
     {
-      v30 = *(_DWORD *)(v29 + 148);
-      if ( v30 == -1 )
+      CurrentFrequencyPercent = Constraint->CurrentFrequencyPercent;
+      if ( CurrentFrequencyPercent == -1 )
       {
-        v30 = *(_DWORD *)(v29 + 160);
+        CurrentFrequencyPercent = Constraint->LatestFrequencyPercent;
       }
-      else if ( v30 >= *(_DWORD *)(v28 + 536) )
+      else if ( CurrentFrequencyPercent >= Domain->GuaranteedPercent )
       {
-        v30 = *(_DWORD *)(v28 + 536);
+        CurrentFrequencyPercent = Domain->GuaranteedPercent;
       }
     }
     else
     {
-      v30 = 100;
+      CurrentFrequencyPercent = 100;
     }
     for ( j = 0; j < 3; ++j )
     {
-      if ( v30 <= *(unsigned __int16 *)(a1 + 2LL * j + 35604) )
+      if ( CurrentFrequencyPercent <= a1->PowerState.FrequencyBucketThresholds[j] )
       {
         break;
       }
     }
-    v32 = 8 * ((*(_BYTE *)(a1 + 35488) != 0) + 2LL * j) + 34816;
-    *(_QWORD *)(v32 + a1) += v23;
+    v32 = 8 * ((a1->PowerState.ArchitecturalEfficiencyClass != 0) + 2LL * j) + 34816;
+    *(_QWORD *)((char *)&a1->MxCsr + v32) += v23;
   }
-  if ( (*(_BYTE *)(a2 + 2) & 0x40) != 0 )
+  if ( (a2->Header.Size & 0x40) != 0 )
   {
-    v33 = *(_QWORD *)(a2 + 968);
-    if ( v33 )
+    SchedulerAssist = a2->SchedulerAssist;
+    if ( SchedulerAssist )
     {
-      *(_BYTE *)(v33 + 64) = 1;
+      SchedulerAssist[64] = 1;
     }
   }
-  *(_QWORD *)(a1 + 34680) = v17;
-  *(_QWORD *)(a1 + 34560) = v22;
-  if ( (*(_BYTE *)(a2 + 2) & 2) != 0 )
+  a1->StartCyclesQpc = v17;
+  a1->StartCycles = v22;
+  if ( (a2->Header.Size & 2) != 0 )
   {
-    v34 = *(_QWORD *)(a2 + 360);
-    v35 = *(_QWORD *)(v34 + 32);
+    SparePtr = a2->WaitBlock[0].SparePtr;
+    v35 = SparePtr[4];
     if ( v35 )
     {
       v37 = KiHwCountersCount;
@@ -375,7 +375,7 @@ void __fastcall KiStartThreadCycleAccumulation(__int64 a1, __int64 a2, __int64 i
         {
           if ( (v35 & v7) != 0 )
           {
-            *(_QWORD *)(v34 + 24LL * v3 + 48) = __readpmc(KiHwCounters[v3]);
+            SparePtr[3 * v3 + 6] = __readpmc(KiHwCounters[v3]);
           }
           v7 *= 2LL;
           ++v3;
@@ -384,11 +384,11 @@ void __fastcall KiStartThreadCycleAccumulation(__int64 a1, __int64 a2, __int64 i
       }
     }
   }
-  v36 = *(_BYTE *)(a1 + 6) == 0;
-  *(_BYTE *)(a1 + 32) = 0;
+  v36 = a1->InterruptRequest == 0;
+  a1->NestingLevel = 0;
   if ( !v36 )
   {
-    *(_BYTE *)(a1 + 6) = 0;
+    a1->InterruptRequest = 0;
     if ( !v4 )
     {
       HalRequestSoftwareInterrupt(2);

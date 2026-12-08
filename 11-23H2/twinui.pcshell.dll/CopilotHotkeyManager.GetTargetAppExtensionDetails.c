@@ -92,7 +92,7 @@ __int64 __fastcall CopilotHotkeyManager::GetTargetAppExtensionDetails(
   __int64 v53; // [rsp+38h] [rbp-C8h] BYREF
   volatile signed __int32 *v54; // [rsp+40h] [rbp-C0h] BYREF
   const wchar_t *v55; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v56; // [rsp+50h] [rbp-B0h] BYREF
+  RTL_SRWLOCK v56; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v57; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v58; // [rsp+60h] [rbp-A0h] BYREF
   unsigned int v59; // [rsp+68h] [rbp-98h]
@@ -106,7 +106,7 @@ __int64 __fastcall CopilotHotkeyManager::GetTargetAppExtensionDetails(
   volatile signed __int32 *v67; // [rsp+A8h] [rbp-58h] BYREF
   CopilotHotkeyManager *v68; // [rsp+B0h] [rbp-50h]
   volatile signed __int32 *v69; // [rsp+B8h] [rbp-48h] BYREF
-  __int64 *v70; // [rsp+C0h] [rbp-40h]
+  char *v70; // [rsp+C0h] [rbp-40h]
   _QWORD v71[5]; // [rsp+C8h] [rbp-38h] BYREF
   _QWORD v72[6]; // [rsp+F0h] [rbp-10h] BYREF
   void *v73[2]; // [rsp+120h] [rbp+20h] BYREF
@@ -130,7 +130,7 @@ __int64 __fastcall CopilotHotkeyManager::GetTargetAppExtensionDetails(
   int v91; // [rsp+204h] [rbp+104h]
   _QWORD v92[4]; // [rsp+208h] [rbp+108h] BYREF
   _QWORD v93[5]; // [rsp+228h] [rbp+128h] BYREF
-  _QWORD v94[4]; // [rsp+250h] [rbp+150h] BYREF
+  __int64 v94[4]; // [rsp+250h] [rbp+150h] BYREF
   __int64 v95[4]; // [rsp+270h] [rbp+170h] BYREF
   __int64 v96[4]; // [rsp+290h] [rbp+190h] BYREF
   __int64 v97; // [rsp+2B0h] [rbp+1B0h] BYREF
@@ -174,7 +174,7 @@ __int64 __fastcall CopilotHotkeyManager::GetTargetAppExtensionDetails(
   v60 = 0LL;
   v71[0] = &v60;
   v71[1] = v72;
-  v70 = &qword_18098E318;
+  v70 = (char *)&qword_18098E318;
   _InterlockedIncrement64(&qword_18098E318);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::StateRepository::AppExtension,winrt::Windows::Internal::StateRepository::IAppExtensionStatics> )
   {
@@ -260,7 +260,7 @@ __int64 __fastcall CopilotHotkeyManager::GetTargetAppExtensionDetails(
         winrt::throw_hresult(v29);
       }
       *((_DWORD *)v63 + 2) = v64;
-      v56 = 0LL;
+      v56.Ptr = 0LL;
       v31 = winrt::put_abi((winrt *)&v56, v30);
       v32 = SRDictionaryToPropertySet(v59, v58, (__int64)v31);
       if ( v32 < 0 )
@@ -321,7 +321,7 @@ LABEL_29:
       do
       {
         std::wstring::wstring(v92, (__int64)v39);
-        v70 = (__int64 *)v61;
+        v70 = v61;
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
           (winrt::Windows::Foundation::IUnknown *)v61,
           &v56);

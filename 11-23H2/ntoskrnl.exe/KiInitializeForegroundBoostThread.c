@@ -52,7 +52,7 @@ char __fastcall KiInitializeForegroundBoostThread(__int64 a1)
             v6 = KiComputeHeteroThreadQos(a1, 0LL);
             if ( v6 != (unsigned __int8)*(_DWORD *)(a1 + 512) )
             {
-              KiSetThreadQosLevelUnsafe(a1, v6);
+              KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, v6);
             }
             v7 = *(_DWORD *)(a1 + 120);
             if ( (v7 & 0x400000) != 0 )

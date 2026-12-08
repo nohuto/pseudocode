@@ -30,7 +30,7 @@ _QWORD *__fastcall Microsoft::WRL::Details::Make_CMultitaskingViewTaskCallback__
     v5[4] = off_1807ACC28;
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       v5 + 6,
-      *(_QWORD *)a2);
+      *(struct IInspectable **)a2);
     *((_DWORD *)v5 + 14) = *(_DWORD *)(a2 + 8);
     if ( *a1 )
     {

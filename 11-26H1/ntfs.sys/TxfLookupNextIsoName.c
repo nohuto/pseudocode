@@ -44,7 +44,7 @@ unsigned __int8 *__fastcall TxfLookupNextIsoName(__int64 a1, __int16 *a2, int a3
   __int64 v33; // r10
   __int64 v34; // r8
   __int16 v35; // ax
-  RTL_AVL_TABLE *v36; // [rsp+20h] [rbp-38h]
+  __int64 v36; // [rsp+20h] [rbp-38h]
   UNICODE_STRING ConstantNameB; // [rsp+28h] [rbp-30h] BYREF
   UNICODE_STRING ConstantNameA; // [rsp+38h] [rbp-20h] BYREF
   __int16 v39; // [rsp+A0h] [rbp+48h]
@@ -52,7 +52,7 @@ unsigned __int8 *__fastcall TxfLookupNextIsoName(__int64 a1, __int16 *a2, int a3
   v5 = 0LL;
   v6 = (RTL_AVL_TABLE *)(a1 + 120);
   v7 = a4;
-  v36 = (RTL_AVL_TABLE *)(a1 + 120);
+  v36 = a1 + 120;
   v8 = a2;
   while ( 2 )
   {
@@ -184,7 +184,7 @@ LABEL_23:
 LABEL_28:
         v8 = a2;
         v7 = a4;
-        v6 = v36;
+        v6 = (RTL_AVL_TABLE *)v36;
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal(0LL, 0xC0000272, 0x410F12u);

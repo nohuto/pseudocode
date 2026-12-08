@@ -23,7 +23,7 @@ __int64 __fastcall CCaptureRenderTarget::RenderCursors_::_21_::_lambda_2_::opera
         struct CVisualTree *a3)
 {
   CCaptureRenderTarget *v6; // rbx
-  __int64 v7; // rdi
+  CCaptureRenderTarget *v7; // rdi
   __int64 v8; // rsi
   __int64 v9; // rax
   int v10; // ebx
@@ -33,7 +33,7 @@ __int64 __fastcall CCaptureRenderTarget::RenderCursors_::_21_::_lambda_2_::opera
   const struct CVisual **v15; // r8
   CCaptureRenderTarget *v16; // rcx
   float *v17; // rdx
-  __int128 *v18; // rcx
+  CCaptureRenderTarget *v18; // rcx
   __int64 Bounds; // rax
   CDrawingContext **v20; // rcx
   struct CVisualTree *v21; // rdx
@@ -61,13 +61,13 @@ __int64 __fastcall CCaptureRenderTarget::RenderCursors_::_21_::_lambda_2_::opera
          a1[4]) )
   {
     v6 = *a1;
-    v7 = (__int64)a1[4];
+    v7 = a1[4];
     v8 = *(_QWORD *)a1[5];
     v9 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)a1[6] + 144LL))(*(_QWORD *)a1[6]);
     v10 = CDrawingContext::BeginFrame(
             v8,
             (__int64 *)(-(__int64)(v9 != 0) & (v9 + 16)),
-            v7,
+            (__int64)v7,
             (CCaptureRenderTarget *)((char *)v6 + 140),
             4,
             0LL);
@@ -110,7 +110,7 @@ LABEL_7:
       v11 = 551LL;
       goto LABEL_7;
     }
-    v18 = (__int128 *)a1[4];
+    v18 = a1[4];
     v17 = (float *)&v26;
     goto LABEL_19;
   }
@@ -127,7 +127,7 @@ LABEL_7:
   if ( CCaptureRenderTarget::ComputeCursorTransform(v16, a2, *v15, *v14, 0, (struct CMILMatrix *)&v26) )
   {
     v17 = (float *)((char *)a2 + 172);
-    v18 = &v26;
+    v18 = (CCaptureRenderTarget *)&v26;
 LABEL_19:
     v25 = 0LL;
     v24 = 0LL;

@@ -12,7 +12,7 @@
 
 __int64 __fastcall details::ObjectArrayAdapterImpl<IEnterpriseIdChangeNotification,Microsoft::WRL::ComPtr<IEnterpriseIdChangeNotification>>::ObjectArrayAdapterImpl<IEnterpriseIdChangeNotification,Microsoft::WRL::ComPtr<IEnterpriseIdChangeNotification>>(
         __int64 a1,
-        __int64 a2)
+        struct IObjectArray *a2)
 {
   int v4; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
@@ -20,7 +20,7 @@ __int64 __fastcall details::ObjectArrayAdapterImpl<IEnterpriseIdChangeNotificati
   *(_QWORD *)a1 = a2;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)a1);
   *(_DWORD *)(a1 + 8) = 0;
-  v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a2 + 24LL))(a2);
+  v4 = ((__int64 (__fastcall *)(struct IObjectArray *))a2->lpVtbl->GetCount)(a2);
   if ( v4 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(

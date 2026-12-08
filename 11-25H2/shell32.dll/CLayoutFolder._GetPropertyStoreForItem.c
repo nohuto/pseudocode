@@ -44,9 +44,9 @@ __int64 __fastcall CLayoutFolder::_GetPropertyStoreForItem(
   {
     if ( (int)v5 < 0 )
     {
-      IPropertyStore_SetString((__int64 *)ppv, (__int64)&DEVPKEY_NAME, (__int64)this + 1250);
-      IPropertyStore_SetString((__int64 *)ppv, (__int64)&PKEY_InternalName, (__int64)this + 1770);
-      IPropertyStore_SetString((__int64 *)ppv, (__int64)&PKEY_IconPath, (__int64)this + 2290);
+      IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&DEVPKEY_NAME, (__int64)this + 1250);
+      IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&PKEY_InternalName, (__int64)this + 1770);
+      IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&PKEY_IconPath, (__int64)this + 2290);
     }
     else
     {
@@ -65,9 +65,9 @@ LABEL_16:
         v8 = CLayoutFolder::_EnsureOwnProperties(v10);
         if ( v8 >= 0 )
         {
-          IPropertyStore_SetString((__int64 *)ppv, (__int64)&DEVPKEY_NAME, (__int64)v10 + 1250);
-          IPropertyStore_SetString((__int64 *)ppv, (__int64)&PKEY_InternalName, (__int64)v10 + 1770);
-          IPropertyStore_SetString((__int64 *)ppv, (__int64)&PKEY_IconPath, (__int64)v10 + 2290);
+          IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&DEVPKEY_NAME, (__int64)v10 + 1250);
+          IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&PKEY_InternalName, (__int64)v10 + 1770);
+          IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&PKEY_IconPath, (__int64)v10 + 2290);
         }
       }
       CLayoutFolder::Release(v10);

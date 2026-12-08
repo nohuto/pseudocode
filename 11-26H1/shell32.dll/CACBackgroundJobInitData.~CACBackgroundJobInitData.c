@@ -29,7 +29,7 @@ void __fastcall CACBackgroundJobInitData::~CACBackgroundJobInitData(CACBackgroun
     CloseHandle(v4);
   }
   ILFree(*((LPITEMIDLIST *)this + 1));
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
-  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)this + 9);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 4);
+  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)((char *)this + 72));
 }

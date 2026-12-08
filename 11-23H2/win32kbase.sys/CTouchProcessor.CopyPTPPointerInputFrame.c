@@ -36,7 +36,7 @@ struct CPointerInputFrame *__fastcall CTouchProcessor::CopyPTPPointerInputFrame(
         void *a3)
 {
   NSInstrumentation::CLeakTrackingAllocator *v5; // rbx
-  __int64 v6; // rsi
+  struct CPointerInputFrame *v6; // rsi
   int v7; // eax
   __int64 Pool2; // rdi
   _QWORD *v9; // rax
@@ -145,7 +145,7 @@ struct CPointerInputFrame *__fastcall CTouchProcessor::CopyPTPPointerInputFrame(
 LABEL_49:
     Pool2 = 0LL;
 LABEL_50:
-    v6 = Pool2;
+    v6 = (struct CPointerInputFrame *)Pool2;
     goto LABEL_51;
   }
   if ( !NSInstrumentation::CLeakTrackingAllocator::EnsurePoolTagIncrement(gpLeakTrackingAllocator, 0x66707355u) )
@@ -306,5 +306,5 @@ LABEL_20:
   Win32FreePool((char *)Pool2);
 LABEL_51:
   CInpLockGuardExclusive::~CInpLockGuardExclusive((CInpLockGuardExclusive *)v44);
-  return (struct CPointerInputFrame *)v6;
+  return v6;
 }

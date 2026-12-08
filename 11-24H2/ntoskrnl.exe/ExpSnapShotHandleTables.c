@@ -179,7 +179,7 @@ LABEL_19:
             v37 += 6;
           }
         }
-        else if ( a1 == ObpCaptureHandleInformationEx )
+        else if ( (char *)a1 == (char *)ObpCaptureHandleInformationEx )
         {
           v25 = *a5 + 40;
           *a5 = v25;

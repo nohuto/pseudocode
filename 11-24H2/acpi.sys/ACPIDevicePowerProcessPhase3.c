@@ -33,7 +33,7 @@ __int64 ACPIDevicePowerProcessPhase3()
   __int64 v17; // rax
   __int64 *v18; // rsi
   const char *v19; // r15
-  void *v20; // r14
+  void (__fastcall *v20)(__int64, int, __int64, __int64); // r14
   __int64 v21; // rdx
   unsigned int v22; // edi
   __int64 v23; // rax
@@ -146,10 +146,10 @@ LABEL_47:
               {
                 v19 = "_ON";
               }
-              v20 = &ACPIDeviceCompletePhase3Reset;
+              v20 = ACPIDeviceCompletePhase3Reset;
               if ( !v17 )
               {
-                v20 = &ACPIDeviceCompletePhase3On;
+                v20 = ACPIDeviceCompletePhase3On;
               }
               if ( ACPIIsPowerNodeMissingDependencies(v5) )
               {
@@ -179,7 +179,7 @@ LABEL_47:
               }
               if ( v22 != 259 )
               {
-                ((void (__fastcall *)(__int64 *, _QWORD, _QWORD, __int64))v20)(v18, v22, 0LL, v5);
+                v20((__int64)v18, v22, 0LL, v5);
               }
               KeAcquireSpinLockAtDpcLevel(&AcpiPowerLock);
               v4 = v27;

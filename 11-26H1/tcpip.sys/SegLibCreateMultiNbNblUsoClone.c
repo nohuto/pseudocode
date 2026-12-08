@@ -267,14 +267,7 @@ __int64 __fastcall SegLibCreateMultiNbNblUsoClone(
   DataOffsetDelta = v14;
   v27 = 0;
   v28 = OriginalNetBufferList;
-  fixed = SegLibPvtUsoInitialize(
-            (__int64)MaximumLength,
-            (__int64)OriginalNetBufferList,
-            v126,
-            v24,
-            v13,
-            DataOffsetDelta,
-            v15);
+  fixed = SegLibPvtUsoInitialize((__int64)MaximumLength, OriginalNetBufferList, v126, v24, v13, DataOffsetDelta, v15);
   if ( fixed < 0 )
   {
 LABEL_130:

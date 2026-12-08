@@ -12,7 +12,7 @@
  *     <none>
  */
 
-bool __fastcall Geometry::operator==(_DWORD *a1, _DWORD *a2)
+bool __fastcall Geometry::operator==(tagRECT *a1, RECT *a2)
 {
-  return *a1 == *a2 && a1[1] == a2[1] && a1[2] == a2[2] && a1[3] == a2[3];
+  return a1->left == a2->left && a1->top == a2->top && a1->right == a2->right && a1->bottom == a2->bottom;
 }

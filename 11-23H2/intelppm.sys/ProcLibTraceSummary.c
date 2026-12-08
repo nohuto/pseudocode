@@ -56,7 +56,7 @@ char __fastcall ProcLibTraceSummary(_QWORD *a1)
                                                               (__int64)&PPM_ETW_SUMMARY_RUNDOWN,
                                                               (__int64)&PPM_ETW_SUMMARY_RUNDOWN_HV,
                                                               (__int64)&v28,
-                                                              (__int64)&UserData);
+                                                              &UserData);
   v5 = EventDescriptorAndProcessorId;
   if ( EventDescriptorAndProcessorId )
   {

@@ -23,16 +23,16 @@ __int64 __fastcall TransformOffscreenAdjacentRect(
   LONG bottom; // ecx
   int v14; // ebx
   int v15; // eax
-  int v16; // ecx
+  LONG v16; // ecx
   unsigned int v17; // r8d
-  int v18; // edx
-  int v19; // eax
-  int v20; // ecx
+  LONG v18; // edx
+  LONG v19; // eax
+  LONG v20; // ecx
   __int64 result; // rax
-  int v22; // ecx
-  int v23; // edx
+  LONG v22; // ecx
+  LONG v23; // edx
   __int64 AdjacentMonitor; // [rsp+20h] [rbp-20h] BYREF
-  __int128 v25; // [rsp+28h] [rbp-18h] BYREF
+  struct tagRECT v25; // [rsp+28h] [rbp-18h] BYREF
 
   v6 = *a1;
   left = a3->left;
@@ -61,19 +61,19 @@ __int64 __fastcall TransformOffscreenAdjacentRect(
   }
   a1[3] = bottom;
   AdjacentMonitor = FindAdjacentMonitor(a3, a5);
-  v14 = LogicalToPhysicalDPIRect((__int64)&v25, a3, a5, &AdjacentMonitor);
-  v15 = PhysicalToLogicalDPIRect((__int64)&v25, &v25, a4, &AdjacentMonitor);
-  v16 = v25;
+  v14 = LogicalToPhysicalDPIRect(&v25, a3, a5, &AdjacentMonitor);
+  v15 = PhysicalToLogicalDPIRect(&v25, &v25, a4, &AdjacentMonitor);
+  v16 = v25.left;
   v17 = v14 | v15;
-  v18 = DWORD2(v25);
-  if ( *a2 < (int)v25 )
+  v18 = v25.right;
+  if ( *a2 < v25.left )
   {
     v16 = *a2;
   }
   v19 = a2[1];
   *a2 = v16;
-  v20 = DWORD1(v25);
-  if ( v19 < SDWORD1(v25) )
+  v20 = v25.top;
+  if ( v19 < v25.top )
   {
     v20 = v19;
   }
@@ -85,8 +85,8 @@ __int64 __fastcall TransformOffscreenAdjacentRect(
   }
   v22 = a2[3];
   a2[2] = v18;
-  v23 = HIDWORD(v25);
-  if ( v22 > SHIDWORD(v25) )
+  v23 = v25.bottom;
+  if ( v22 > v25.bottom )
   {
     v23 = v22;
   }

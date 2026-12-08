@@ -211,9 +211,9 @@ LABEL_30:
             }
             while ( Value < *(_DWORD *)(v9 + 64) );
           }
-          SymCryptModMul(*(_DWORD **)(v9 + 624), (__int64)v47);
+          SymCryptModMul(*(PKTIMER *)(v9 + 624), (__int64)v47);
           SymCryptModAdd(*(_DWORD **)(v9 + 624), (__int64)v54);
-          SymCryptModMul(*(_DWORD **)(v9 + 624), (__int64)v40);
+          SymCryptModMul(*(PKTIMER *)(v9 + 624), (__int64)v40);
           IsZero = SymCryptModElementIsZero(*(_QWORD *)(v9 + 624), (__int64)v40);
           if ( !((unsigned int)SymCryptModElementIsZero(*(_QWORD *)(v9 + 624), (__int64)v47) | IsZero) )
           {

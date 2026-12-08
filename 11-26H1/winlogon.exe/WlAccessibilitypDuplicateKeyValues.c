@@ -14,7 +14,7 @@ __int64 __fastcall WlAccessibilitypDuplicateKeyValues(HKEY hKey, HKEY a2)
   void *v5; // rsi
   BYTE *v6; // rdi
   unsigned __int32 v7; // ebx
-  CMachine *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   unsigned __int16 v9; // dx
   LSTATUS v10; // eax
   DWORD cbData; // [rsp+64h] [rbp-54h] BYREF
@@ -39,13 +39,13 @@ __int64 __fastcall WlAccessibilitypDuplicateKeyValues(HKEY hKey, HKEY a2)
   if ( v7 )
   {
     v8 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v9 = 22;
 LABEL_6:
-      WPP_SF_d(*((_QWORD *)v8 + 2), v9, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, v7);
+      WPP_SF_d(v8->Logger, v9, (__int64)&WPP_68a24a18864b33aa5af3ab87679ca2d3_Traceguids, v7);
     }
   }
   else
@@ -73,9 +73,9 @@ LABEL_6:
         if ( v7 )
         {
           v8 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v9 = 24;
             goto LABEL_6;
@@ -85,9 +85,9 @@ LABEL_6:
         Type[1] = ++v4;
       }
       v8 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v9 = 23;
         goto LABEL_6;

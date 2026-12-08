@@ -57,12 +57,12 @@ void __fastcall CDefFolderMenu::~CDefFolderMenu(CDefFolderMenu *this)
   HDXA_Destroy(*((HDSA *)this + 25));
   DSA_Destroy(*((HDSA *)this + 26));
   DSA_Destroy(*((HDSA *)this + 27));
-  SafeRelease<IViewSettings>((__int64 *)this + 19);
-  SafeRelease<IViewSettings>((__int64 *)this + 14);
-  SafeRelease<IViewSettings>((__int64 *)this + 16);
-  SafeRelease<IViewSettings>((__int64 *)this + 17);
-  SafeRelease<IViewSettings>((__int64 *)this + 31);
-  SafeRelease<IViewSettings>((__int64 *)this + 170);
+  SafeRelease<IViewSettings>((IUnknown *)this + 19);
+  SafeRelease<IViewSettings>((IUnknown *)this + 14);
+  SafeRelease<IViewSettings>((IUnknown *)this + 16);
+  SafeRelease<IViewSettings>((IUnknown *)this + 17);
+  SafeRelease<IViewSettings>((IUnknown *)this + 31);
+  SafeRelease<IViewSettings>((IUnknown *)this + 170);
   for ( i = 0LL; (unsigned int)i < *((_DWORD *)this + 66); i = (unsigned int)(i + 1) )
   {
     RegCloseKey(*((HKEY *)this + i + 34));
@@ -88,5 +88,5 @@ void __fastcall CDefFolderMenu::~CDefFolderMenu(CDefFolderMenu *this)
     64LL,
     (void (__fastcall *)(char *))wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

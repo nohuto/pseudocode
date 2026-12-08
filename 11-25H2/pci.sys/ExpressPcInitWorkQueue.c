@@ -20,7 +20,9 @@ void (__fastcall *__fastcall ExpressPcInitWorkQueue(__int64 a1, __int64 a2))(voi
     ExpressPcWorkQueue.Blink = &ExpressPcWorkQueue;
     ExpressPcWorkQueue.Flink = &ExpressPcWorkQueue;
     KeInitializeSpinLock(&SpinLock);
-    PciGetDriverProxyEndpoint(&v4, (__int64)ExpressPcWorkQueueWorkerRoutine);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v4,
+      (__int64)ExpressPcWorkQueueWorkerRoutine);
     result = v4;
     WorkItem.List.Flink = 0LL;
     WorkItem.WorkerRoutine = v4;

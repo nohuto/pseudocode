@@ -9,30 +9,30 @@
  *     KeReleaseQueuedSpinLock
  */
 
-__int64 __fastcall IopCheckStackForTransactionSupport(__int64 a1)
+__int64 __fastcall IopCheckStackForTransactionSupport(PDEVICE_OBJECT a1)
 {
-  __int64 v1; // rbx
+  PDEVICE_OBJECT v1; // rbx
   KIRQL v3; // dl
 
   v1 = a1;
-  if ( (*(_DWORD *)(a1 + 48) & 0x40000) == 0 )
+  if ( (a1->Flags & 0x40000) == 0 )
   {
     v3 = KeAcquireQueuedSpinLock(0xAuLL);
     do
     {
-      if ( (*(_DWORD *)(v1 + 48) & 0x40000) != 0 )
+      if ( (v1->Flags & 0x40000) != 0 )
       {
         break;
       }
-      v1 = *(_QWORD *)(v1 + 312);
+      v1 = (PDEVICE_OBJECT)v1->DeviceObjectExtension;
       if ( !v1 )
       {
         break;
       }
-      v1 = *(_QWORD *)(v1 + 48);
+      v1 = *(PDEVICE_OBJECT *)&v1->Flags;
     }
     while ( v1 );
     KeReleaseQueuedSpinLock(0xAuLL, v3);
   }
-  return v1;
+  return (__int64)v1;
 }

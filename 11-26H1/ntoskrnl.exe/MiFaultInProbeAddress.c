@@ -20,10 +20,10 @@ __int64 __fastcall MiFaultInProbeAddress(__int64 a1)
   unsigned __int64 v2; // rbp
   unsigned __int64 v3; // rsi
   unsigned __int64 v4; // rax
-  int v5; // r14d
+  ULONG_PTR v5; // r14
   int v6; // esi
   int v7; // edi
-  __int64 v8; // rcx
+  _KPROCESS *v8; // rcx
   _QWORD v10[2]; // [rsp+20h] [rbp-C8h] BYREF
   __int16 v11; // [rsp+30h] [rbp-B8h] BYREF
   _QWORD *v12; // [rsp+38h] [rbp-B0h]
@@ -40,7 +40,7 @@ __int64 __fastcall MiFaultInProbeAddress(__int64 a1)
   v10[1] = v4;
   v11 = 2;
   v12 = v10;
-  v5 = 0;
+  v5 = 0LL;
   v13 = 1LL;
   v14 = 0LL;
   v15 = 0LL;
@@ -50,25 +50,25 @@ __int64 __fastcall MiFaultInProbeAddress(__int64 a1)
   {
     if ( v6 != 3 )
     {
-      v5 = 2;
+      v5 = 2LL;
       if ( (*(_BYTE *)(a1 + 104) & 0x1E) == 0xC && (unsigned int)MiGetSystemRegionType(v2) == 11 )
       {
-        v5 = 0;
+        v5 = 0LL;
       }
     }
   }
   MiUnlockProbePacketWorkingSet(a1);
-  v7 = MmAccessFault(v5, v2);
+  v7 = MmAccessFault(v5, v2, 0, (ULONG_PTR)&v11 + 1);
   if ( v7 < 0 && (*(_DWORD *)(a1 + 104) & 0x1E) == 2 && *(_QWORD *)(*(_QWORD *)(a1 + 88) + 1600LL) )
   {
     v7 = MiDeliverPicoExceptionForProbedPage(v2, v6);
   }
   *(_DWORD *)(a1 + 104) &= ~1u;
-  v8 = *(_QWORD *)(a1 + 112);
+  v8 = *(_KPROCESS **)(a1 + 112);
   if ( KeGetCurrentIrql() == 2 )
   {
     *(_BYTE *)(a1 + 72) = 17;
-    MiLockWorkingSetSharedAtDpc(v8);
+    MiLockWorkingSetSharedAtDpc((__int64)v8);
   }
   else
   {

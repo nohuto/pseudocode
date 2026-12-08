@@ -29,7 +29,7 @@ void SecureBootToastHelper::SendNonSecureBootToast(void)
   __int64 v2; // rcx
   signed int v3; // eax
   __int64 v4; // rcx
-  __int64 *v5; // [rsp+20h] [rbp-60h] BYREF
+  struct IUnknown *(__fastcall *v5)(struct IUnknown *, __int64 *); // [rsp+20h] [rbp-60h] BYREF
   __int64 *v6; // [rsp+28h] [rbp-58h] BYREF
   __int64 v7; // [rsp+30h] [rbp-50h] BYREF
   unsigned __int16 *v8; // [rsp+38h] [rbp-48h] BYREF
@@ -39,13 +39,13 @@ void SecureBootToastHelper::SendNonSecureBootToast(void)
   struct IUnknown v12; // [rsp+68h] [rbp-18h] BYREF
 
   winrt::param::hstring::hstring((winrt::param::hstring *)&v9, L"Windows.Defender.SecurityCenter");
-  v5 = &v9;
+  v5 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&v9;
   v6 = &qword_18072A198;
   _InterlockedIncrement64(&qword_18072A198);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Notifications::ToastNotificationManager,winrt::Windows::UI::Notifications::IToastNotificationManagerStatics> )
   {
     _lambda_9963adada1db90a1e471b6d32fa55098_::operator()(
-      &v5,
+      (__int64 **)&v5,
       &v7,
       (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Notifications::ToastNotificationManager,winrt::Windows::UI::Notifications::IToastNotificationManagerStatics>);
     _InterlockedDecrement64(&qword_18072A198);
@@ -56,9 +56,9 @@ void SecureBootToastHelper::SendNonSecureBootToast(void)
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Notifications::ToastNotificationManager,winrt::Windows::UI::Notifications::IToastNotificationManagerStatics>::call<_lambda_9963adada1db90a1e471b6d32fa55098_ &>(
       v0,
       &v7,
-      &v5);
+      (__int64 **)&v5);
   }
-  v5 = &qword_18072A158;
+  v5 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&qword_18072A158;
   _InterlockedIncrement64(&qword_18072A158);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Data::Xml::Dom::XmlDocument,winrt::Windows::Foundation::IActivationFactory> )
   {
@@ -70,7 +70,7 @@ void SecureBootToastHelper::SendNonSecureBootToast(void)
   else
   {
     _InterlockedDecrement64(&qword_18072A158);
-    v5 = (__int64 *)_lambda_e39067982572d3667926157dc9eb0f0a_::_lambda_invoker_cdecl_;
+    v5 = _lambda_e39067982572d3667926157dc9eb0f0a_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::Data::Xml::Dom::XmlDocument,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Data::Xml::Dom::XmlDocument (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       v1,
       (__int64)&v12,
@@ -103,7 +103,7 @@ void SecureBootToastHelper::SendNonSecureBootToast(void)
   winrt::impl::consume_Windows_UI_Notifications_IToastNotification6<winrt::Windows::UI::Notifications::ToastNotification>::ExpiresOnReboot((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v5);
   LODWORD(v9) = 0;
   v10 = 0LL;
-  v3 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v7 + 48LL))(v7, v5);
+  v3 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v7 + 48LL))(v7, v5);
   winrt::check_hresult((signed int *)&v6, v3, (unsigned int *)&v9);
   ShieldProviderServiceTelemetry::NonSecureBootToastSent(v4);
   winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v5);

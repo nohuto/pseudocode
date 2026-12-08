@@ -17,7 +17,7 @@ __int64 __fastcall std::_Move_unchecked<winrt::immersive_shell_component::servic
   for ( i = a1; i != a2; a3 += 32LL )
   {
     *(_OWORD *)a3 = *(_OWORD *)i;
-    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)(a3 + 16), (__int64 *)(i + 16));
+    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((IUnknownVtbl *)(a3 + 16), (__int64 *)(i + 16));
     v6 = *(_DWORD *)(i + 24);
     i += 32LL;
     *(_DWORD *)(a3 + 24) = v6;

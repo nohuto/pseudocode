@@ -17,7 +17,7 @@ __int64 __fastcall CMarshaledInterface::Marshal(__int64 *a1, const IID *a2, stru
   v7 = a3;
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(a1);
   return Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-           a1,
+           (struct IUnknown *)a1,
            a2,
            &v7,
            &v8);

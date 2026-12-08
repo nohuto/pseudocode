@@ -39,9 +39,9 @@ __int64 __fastcall CmQueryLayeredKey(__int64 a1, int a2, int *a3, unsigned int a
   __int64 KcbAtLayerHeight; // rax
   __int16 v18; // dx
   int v19; // ecx
-  int v20; // ecx
+  BOOL v20; // ecx
   int v21; // edx
-  BOOL v22; // ebx
+  _BOOL8 v22; // rbx
   bool v23; // al
   int v24; // r8d
   BOOL v25; // ecx

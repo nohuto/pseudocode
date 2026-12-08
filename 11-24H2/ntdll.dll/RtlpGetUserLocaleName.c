@@ -43,7 +43,7 @@ __int64 __fastcall RtlpGetUserLocaleName(PUNICODE_STRING DestinationString, __in
   v5 = *(_QWORD *)(((unsigned __int64)v7 & 0xFFFFFFFFFFFFFFE0uLL) + 0x28);
   if ( (v5 & 1) != 0
     || !(_DWORD)v5
-    || *(_WORD *)(((unsigned __int64)v7 & 0xFFFFFFFFFFFFFFE0uLL) + 0x2A + 2 * ((unsigned __int64)(unsigned int)v5 >> 1))
+    || *(_WORD *)(((unsigned __int64)v7 & 0xFFFFFFFFFFFFFFE0uLL) + 2 * ((unsigned __int64)(unsigned int)v5 >> 1) + 0x2A)
     || (unsigned int)v5 > DestinationString->MaximumLength )
   {
     return 3221225473LL;

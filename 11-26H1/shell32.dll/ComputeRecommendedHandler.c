@@ -28,23 +28,17 @@ __int64 __fastcall ComputeRecommendedHandler(
   signed int v13; // eax
   unsigned __int16 *v14; // rdi
   unsigned __int16 *v15; // rdi
-  LPWSTR v17; // [rsp+30h] [rbp-61h] BYREF
-  DWORD v18[2]; // [rsp+38h] [rbp-59h]
-  __int64 v19; // [rsp+40h] [rbp-51h]
-  unsigned int v20; // [rsp+48h] [rbp-49h] BYREF
-  LPWSTR lpsz; // [rsp+50h] [rbp-41h] BYREF
-  DWORD cchLength[2]; // [rsp+58h] [rbp-39h]
-  __int64 v23; // [rsp+60h] [rbp-31h]
-  unsigned __int16 *v24; // [rsp+68h] [rbp-29h] BYREF
+  PROPVARIANT v17; // [rsp+30h] [rbp-61h] BYREF
+  unsigned int v18; // [rsp+48h] [rbp-49h] BYREF
+  PROPVARIANT lpsz; // [rsp+50h] [rbp-41h] BYREF
+  unsigned __int16 *v20; // [rsp+68h] [rbp-29h] BYREF
   HCRYPTHASH phHash; // [rsp+70h] [rbp-21h] BYREF
   DWORD pdwDataLen; // [rsp+78h] [rbp-19h] BYREF
   HCRYPTPROV phProv; // [rsp+80h] [rbp-11h] BYREF
   BYTE pbData[32]; // [rsp+88h] [rbp-9h] BYREF
 
   *a5 = 0LL;
-  lpsz = 0LL;
-  *(_QWORD *)cchLength = 0LL;
-  v23 = 0LL;
+  memset(&lpsz, 0, sizeof(lpsz));
   v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          (__int64)&lpsz,
          a1,
@@ -55,7 +49,7 @@ __int64 __fastcall ComputeRecommendedHandler(
     if ( v8 >= 0 )
     {
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(&lpsz);
-      CharLowerBuffW(lpsz, cchLength[0]);
+      CharLowerBuffW(*(LPWSTR *)&lpsz.vt, lpsz.ulVal);
       phProv = 0LL;
       if ( CryptAcquireContextW(
              &phProv,
@@ -88,7 +82,7 @@ LABEL_7:
         if ( v8 >= 0 )
         {
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(&lpsz);
-          if ( !CryptHashData(phHash, (const BYTE *)lpsz, 2 * cchLength[0], 0) )
+          if ( !CryptHashData(phHash, *(const BYTE **)&lpsz.vt, 2 * lpsz.lVal, 0) )
           {
             v12 = GetLastError();
             v8 = v12;
@@ -108,16 +102,14 @@ LABEL_7:
             }
           }
           v14 = 0LL;
-          v24 = 0LL;
+          v20 = 0LL;
           if ( v8 >= 0 )
           {
-            v20 = 0;
-            v8 = Base32EncodeHandlerName(pbData, v11, &v24, &v20);
-            v14 = v24;
+            v18 = 0;
+            v8 = Base32EncodeHandlerName(pbData, v11, &v20, &v18);
+            v14 = v20;
           }
-          v17 = 0LL;
-          *(_QWORD *)v18 = 0LL;
-          v19 = 0LL;
+          memset(&v17, 0, sizeof(v17));
           if ( v8 >= 0 )
           {
             v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
@@ -148,13 +140,11 @@ LABEL_7:
                     if ( v8 >= 0 )
                     {
                       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(&v17);
-                      v15 = v17;
-                      CharLowerBuffW(v17, v18[0]);
+                      v15 = *(unsigned __int16 **)&v17.vt;
+                      CharLowerBuffW(*(LPWSTR *)&v17.vt, v17.ulVal);
                       if ( !Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(&v17) )
                       {
-                        v17 = 0LL;
-                        v19 = 0LL;
-                        *(_QWORD *)v18 = 0LL;
+                        memset(&v17, 0, sizeof(v17));
                         *a5 = v15;
                       }
                     }

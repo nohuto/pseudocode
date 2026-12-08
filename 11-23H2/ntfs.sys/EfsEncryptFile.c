@@ -26,6 +26,7 @@ __int64 __fastcall EfsEncryptFile(__int64 a1, char a2, __int64 a3, _LIST_ENTRY *
   int v13; // r8d
   __int16 *v15; // r14
   __int64 v16; // r8
+  _BOOL8 v17; // rcx
   _DWORD *v18; // r14
   _QWORD *v19; // rcx
   __int64 v20; // [rsp+68h] [rbp-58h] BYREF
@@ -88,7 +89,15 @@ LABEL_3:
       {
         NtOfsSetLength(a4, (__int64)v22, (unsigned int)Size);
         NtOfsPutData((__int64)a4, (__int64)v15, 0LL, Size, (unsigned __int64 *)Src);
-        if ( !v15 || (unsigned __int8)XboxCryptoSupported() || (unsigned __int16)(*v15 - 1795) > 2u )
+        if ( !v15 || (unsigned __int8)XboxCryptoSupported() )
+        {
+          LODWORD(v17) = 1;
+        }
+        else
+        {
+          v17 = (unsigned __int16)(*v15 - 1795) > 2u;
+        }
+        if ( v17 )
         {
           NtOfsFlushAttribute(a4, (__int64)v15, 0);
         }

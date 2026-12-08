@@ -68,7 +68,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
   if ( v6 == 13 )
   {
     KeResumeClockTimer(a1);
-    PpmResetPerfEngineForProcessor((__int64)CurrentPrcb, 0, *(_QWORD *)(a1 + 64));
+    PpmResetPerfEngineForProcessor(CurrentPrcb, 0, *(_QWORD *)(a1 + 64));
     if ( *(_BYTE *)(v4 + 4) )
     {
       v8 = KeGetCurrentPrcb();
@@ -104,7 +104,7 @@ LABEL_10:
     switch ( v6 )
     {
       case 2:
-        PopFxNotifySystemStateTransition((__int64)CurrentPrcb, 1, dword_140F1114C);
+        PopFxNotifySystemStateTransition(CurrentPrcb, 1, dword_140F1114C);
         _InterlockedIncrement((volatile signed __int32 *)(a1 + 52));
         break;
       case 3:
@@ -219,7 +219,7 @@ LABEL_10:
         _InterlockedIncrement((volatile signed __int32 *)(a1 + 52));
         break;
       case 14:
-        PopFxNotifySystemStateTransition((__int64)CurrentPrcb, 0, dword_140F1114C);
+        PopFxNotifySystemStateTransition(CurrentPrcb, 0, dword_140F1114C);
         _InterlockedIncrement((volatile signed __int32 *)(a1 + 52));
         break;
       case 15:
@@ -228,7 +228,7 @@ LABEL_10:
           KeRestoreExtendedAndSupervisorState(v4 + 8);
         }
         KeRestoreIptStateAfterProcessorComesOnline();
-        PpmResetPerfEngineForProcessor((__int64)CurrentPrcb, 1, *(_QWORD *)(a1 + 64));
+        PpmResetPerfEngineForProcessor(CurrentPrcb, 1, *(_QWORD *)(a1 + 64));
         _InterlockedIncrement((volatile signed __int32 *)(a1 + 52));
         break;
       default:

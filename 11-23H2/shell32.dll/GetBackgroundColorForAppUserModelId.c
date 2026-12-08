@@ -15,11 +15,11 @@ LONG __fastcall GetBackgroundColorForAppUserModelId(PCWSTR pszItem, unsigned int
 {
   LONG result; // eax
   __int64 *v5; // rbx
-  HRESULT v6; // ebx
+  LONG v6; // ebx
   UINT32 packageRelativeApplicationIdLength; // [rsp+30h] [rbp-158h] BYREF
   UINT32 packageFamilyNameLength; // [rsp+34h] [rbp-154h] BYREF
   struct IShellItem *v9; // [rsp+38h] [rbp-150h] BYREF
-  __int64 v10; // [rsp+40h] [rbp-148h] BYREF
+  struct _GUID v10; // [rsp+40h] [rbp-148h] BYREF
   WCHAR packageFamilyName[72]; // [rsp+50h] [rbp-138h] BYREF
   WCHAR packageRelativeApplicationId[72]; // [rsp+E0h] [rbp-A8h] BYREF
 

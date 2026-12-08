@@ -462,7 +462,7 @@ LABEL_69:
                       *(unsigned __int64 **)(a5 + 48),
                       *(_DWORD *)(a5 + 64),
                       0LL,
-                      v40 ^ (unsigned int)dword_1801F04E8,
+                      v40 ^ LdrSystemDllInitBlock.RngData,
                       &v69);
                     appended = LdrpCfgProcessLoadConfig(a5, v19, v69);
                     if ( appended < 0 )

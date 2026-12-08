@@ -402,7 +402,7 @@ signed __int64 __fastcall ExfAcquirePushLockSharedEx(signed __int64 *a1, char a2
 LABEL_12:
     if ( a3 )
     {
-      a3 = KeAbPreAcquire(a4, (__int64)a3);
+      a3 = KeAbPreAcquire(a4, (_KLOCK_ENTRY *)a3);
     }
   }
   v11 = (v10 | 1) + 16;

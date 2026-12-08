@@ -15,7 +15,7 @@ __int64 __fastcall MiComputeAweCharges(__int64 a1, __int64 a2)
   int v2; // r9d
   __int64 v3; // r10
   unsigned __int64 AweViewPageSize; // rcx
-  __int64 v5; // r8
+  _KPROCESS *v5; // r8
 
   v2 = 0;
   v3 = a1;

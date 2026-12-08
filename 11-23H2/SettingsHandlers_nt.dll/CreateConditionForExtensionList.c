@@ -150,7 +150,7 @@ LABEL_48:
     if ( Instance >= 0 )
     {
 LABEL_49:
-      if ( !(unsigned int)operator==((__int64)a4, (__int64)&PKEY_Null) )
+      if ( !(unsigned int)operator==((__int64)a4, &PKEY_Null) )
       {
         if ( a5 && a6 )
         {

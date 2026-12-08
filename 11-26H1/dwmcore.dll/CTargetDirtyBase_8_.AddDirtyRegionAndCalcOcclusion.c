@@ -27,12 +27,12 @@ void __fastcall CTargetDirtyBase<8>::AddDirtyRegionAndCalcOcclusion(__int64 a1, 
 {
   __int64 v4; // r8
   const char *v5; // r9
-  __int64 v6; // rdi
-  __int64 v7; // rsi
+  D2D_RECT_F *v6; // rdi
+  D2D_RECT_F *v7; // rsi
   __int64 v8; // r8
   const char *v9; // r9
-  __int64 v10; // rdi
-  __int64 v11; // rsi
+  D2D_RECT_F *v10; // rdi
+  D2D_RECT_F *v11; // rsi
   __int64 v12; // rsi
   struct D2D_RECT_F *v13; // rax
   __int64 *v14; // rcx
@@ -46,7 +46,7 @@ void __fastcall CTargetDirtyBase<8>::AddDirtyRegionAndCalcOcclusion(__int64 a1, 
   const char *v22; // r9
   const struct FastRegion::Internal::CRgnData **v23; // rcx
   __int64 v24; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v25; // [rsp+48h] [rbp-B8h]
+  D2D_RECT_F *v25; // [rsp+48h] [rbp-B8h]
   D2D_RECT_F v26; // [rsp+50h] [rbp-B0h] BYREF
   struct D2D_RECT_F v27; // [rsp+60h] [rbp-A0h] BYREF
   FastRegion::CRegion *v28; // [rsp+70h] [rbp-90h] BYREF
@@ -57,21 +57,19 @@ void __fastcall CTargetDirtyBase<8>::AddDirtyRegionAndCalcOcclusion(__int64 a1, 
   CMergedRectBase<8>::CMergedRectBase<8>((__int64)&v30, 0);
   CMergedRectBase<8>::GetRects((unsigned int *)(a1 + 16), &v24);
   v6 = v25;
-  v7 = v25 + 16 * v24;
+  v7 = &v25[v24];
   while ( v6 != v7 )
   {
-    CMergedRectBase<8>::Add(&v30, v6, v4, v5);
-    v6 += 16LL;
+    CMergedRectBase<8>::Add(&v30, v6++, v4, v5);
   }
   CTreeDirty::GetDirtyRects(a2, &v24);
   if ( !*(_BYTE *)(a1 + 1856) )
   {
     v10 = v25;
-    v11 = v25 + 16 * v24;
+    v11 = &v25[v24];
     while ( v10 != v11 )
     {
-      CMergedRectBase<8>::Add(&v30, v10, v8, v9);
-      v10 += 16LL;
+      CMergedRectBase<8>::Add(&v30, v10++, v8, v9);
     }
   }
   if ( !v31[436] )
@@ -114,7 +112,7 @@ void __fastcall CTargetDirtyBase<8>::AddDirtyRegionAndCalcOcclusion(__int64 a1, 
         v25 = 0LL;
         CTreeDirty::GetOptimizedRect(
           a2,
-          (__int64)&v26,
+          &v26,
           i,
           &v27,
           v12,
@@ -123,7 +121,7 @@ void __fastcall CTargetDirtyBase<8>::AddDirtyRegionAndCalcOcclusion(__int64 a1, 
           &v24);
         if ( !IsEmpty(&v26) )
         {
-          CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), (__int64)&v26, v21, v22);
+          CMergedRectBase<8>::Add((unsigned int *)(a1 + 16), &v26, v21, v22);
           v23 = *(const struct FastRegion::Internal::CRgnData ***)(a1 + 464);
           if ( v23 )
           {

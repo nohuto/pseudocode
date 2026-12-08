@@ -44,7 +44,7 @@ __int64 __fastcall NvmeAdapterConnectFabricNvmeController(
   _DWORD *v14; // r15
   unsigned int v15; // ecx
   _DWORD *v16; // rsi
-  char *v17; // r14
+  __int64 *v17; // r14
   int v18; // eax
   unsigned int v19; // ecx
   unsigned __int16 v20; // di
@@ -55,7 +55,7 @@ __int64 __fastcall NvmeAdapterConnectFabricNvmeController(
   int v25; // edx
   char v26; // al
   char v27; // cl
-  __int64 v28; // rcx
+  _QWORD *v28; // rcx
   const wchar_t *v29; // r9
   __int64 v30; // rax
   __int64 v31; // rax
@@ -183,7 +183,7 @@ LABEL_97:
     *((_DWORD *)DeferredContext + 298) = 8;
     goto LABEL_97;
   }
-  v17 = (char *)(DeferredContext + 74);
+  v17 = DeferredContext + 74;
   FabricControllerQueue = NvmeAdapterGetControllerIdentifyData(
                             (__int64)DeferredContext,
                             0,
@@ -207,7 +207,7 @@ LABEL_97:
   FabricControllerQueue = 0;
   if ( v18 == 1 )
   {
-    v19 = *(_DWORD *)(*(_QWORD *)v17 + 516LL);
+    v19 = *(_DWORD *)(*v17 + 516);
     if ( !v19 )
     {
       *v16 = 21;
@@ -239,9 +239,9 @@ LABEL_97:
         (void *)&word_140155058,
         0);
     }
-    if ( *(_DWORD *)(*(_QWORD *)v17 + 516LL) < 0xFFu )
+    if ( *(_DWORD *)(*v17 + 516) < 0xFFu )
     {
-      v20 = *(_DWORD *)(*(_QWORD *)v17 + 516LL);
+      v20 = *(_DWORD *)(*v17 + 516);
     }
     *((_WORD *)DeferredContext + 12) = v20;
     Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, 4LL * v20, 0x52436152u, *(void **)(v6 + 8));
@@ -266,7 +266,7 @@ LABEL_97:
         goto LABEL_97;
       }
     }
-    if ( (*(_BYTE *)(*(_QWORD *)v17 + 525LL) & 1) != 0 )
+    if ( (*(_BYTE *)(*v17 + 525) & 1) != 0 )
     {
       FabricControllerQueue = NvmeAdapterGetFabricControllerFeature(
                                 (__int64)DeferredContext,
@@ -309,9 +309,9 @@ LABEL_97:
     {
       NvmeAdapterInitializeControllerQueue((__int64)DeferredContext, i, 0);
     }
-    a3 = *(_QWORD *)v17;
+    a3 = *v17;
     v24 = 0x200000;
-    LOBYTE(a4) = *(_BYTE *)(*(_QWORD *)v17 + 77LL);
+    LOBYTE(a4) = *(_BYTE *)(*v17 + 77);
     if ( (_BYTE)a4 )
     {
       a2 = (unsigned int)(1 << ((*((_BYTE *)DeferredContext + 590) & 0xF) + 12) << a4);
@@ -351,12 +351,12 @@ LABEL_97:
   }
   else if ( v18 == 2 )
   {
-    if ( *((_DWORD *)DeferredContext + 269) && *(_WORD *)(*(_QWORD *)v17 + 320LL) )
+    if ( *((_DWORD *)DeferredContext + 269) && *(_WORD *)(*v17 + 320) )
     {
       v27 = 4;
-      if ( (unsigned int)*(unsigned __int8 *)(*(_QWORD *)v17 + 259LL) + 1 < 4 )
+      if ( (unsigned int)*(unsigned __int8 *)(*v17 + 259) + 1 < 4 )
       {
-        v27 = *(_BYTE *)(*(_QWORD *)v17 + 259LL) + 1;
+        v27 = *(_BYTE *)(*v17 + 259) + 1;
       }
       *((_BYTE *)DeferredContext + 742) = v27;
     }
@@ -367,7 +367,7 @@ LABEL_97:
     }
   }
   *(_WORD *)(DeferredContext[89] + 150LL) += *((unsigned __int8 *)DeferredContext + 742);
-  v28 = (__int64)DeferredContext;
+  v28 = DeferredContext;
   if ( *(_WORD *)(DeferredContext[74] + 320LL) )
   {
     FabricControllerQueue = NvmeAdapterSetFabricControllerKeepAliveTimeout(
@@ -405,7 +405,7 @@ LABEL_97:
     v29 = L"KATO set";
     v48 = ((unsigned __int64)*(unsigned int *)(v30 + 96) >> 6) & 1;
     v45 = L"TBKAS";
-    v28 = (__int64)DeferredContext;
+    v28 = DeferredContext;
     v42 = *(_WORD *)(v30 + 320);
     v39 = L"KAS";
     v36 = *((_DWORD *)DeferredContext + 269);
@@ -449,7 +449,7 @@ LABEL_97:
     v29 = L"Keep Alive not supported";
   }
   StorEtwNvmeControllerEvent(
-    v28,
+    (__int64)v28,
     1,
     4,
     (__int64)v29,

@@ -14,60 +14,57 @@ bool __fastcall CRoundedRectangleGeometryData::TryMerge(
         const struct CRoundedRectangleGeometryData *a2,
         struct CRoundedRectangleGeometryData *a3)
 {
-  __int64 BaseRect; // rax
+  FLOAT *BaseRect; // rax
   __int64 v6; // r8
-  float v7; // xmm3_4
-  float v8; // xmm2_4
-  float v9; // xmm2_4
+  float left; // xmm3_4
+  FLOAT v8; // xmm2_4
+  FLOAT top; // xmm2_4
   float v10; // xmm0_4
   float v11; // xmm1_4
-  float v12; // xmm6_4
-  float v13; // xmm0_4
+  float right; // xmm6_4
+  float bottom; // xmm0_4
   __int64 v14; // rcx
   int *v15; // r9
   int v16; // xmm4_4
   int v17; // xmm5_4
   __int64 v18; // rcx
   bool result; // al
-  float v20; // [rsp+20h] [rbp-48h] BYREF
-  float v21; // [rsp+24h] [rbp-44h]
-  float v22; // [rsp+28h] [rbp-40h]
-  float v23; // [rsp+2Ch] [rbp-3Ch]
-  _BYTE v24[16]; // [rsp+30h] [rbp-38h] BYREF
+  struct D2D_RECT_F v20; // [rsp+20h] [rbp-48h] BYREF
+  struct D2D_RECT_F v21; // [rsp+30h] [rbp-38h] BYREF
 
-  CRoundedRectangleGeometryData::GetBaseRect((__int64)a1, (__int64)&v20);
-  BaseRect = CRoundedRectangleGeometryData::GetBaseRect((__int64)a2, (__int64)v24);
-  v7 = v20;
-  v8 = *(float *)BaseRect;
-  if ( *(float *)BaseRect > v20 )
+  CRoundedRectangleGeometryData::GetBaseRect((__int64)a1, &v20);
+  BaseRect = (FLOAT *)CRoundedRectangleGeometryData::GetBaseRect((__int64)a2, &v21);
+  left = v20.left;
+  v8 = *BaseRect;
+  if ( *BaseRect > v20.left )
   {
-    v20 = *(float *)BaseRect;
-    v7 = v8;
+    v20.left = *BaseRect;
+    left = v8;
   }
-  v9 = v21;
-  v10 = *(float *)(BaseRect + 4);
-  v11 = v21;
-  if ( v10 > v21 )
+  top = v20.top;
+  v10 = BaseRect[1];
+  v11 = v20.top;
+  if ( v10 > v20.top )
   {
-    v21 = *(float *)(BaseRect + 4);
-    v9 = v10;
+    v20.top = BaseRect[1];
+    top = v10;
     v11 = v10;
   }
-  v12 = v22;
-  if ( v22 > *(float *)(BaseRect + 8) )
+  right = v20.right;
+  if ( v20.right > BaseRect[2] )
   {
-    v22 = *(float *)(BaseRect + 8);
-    v12 = v22;
+    v20.right = BaseRect[2];
+    right = v20.right;
   }
-  v13 = v23;
-  if ( v23 > *(float *)(BaseRect + 12) )
+  bottom = v20.bottom;
+  if ( v20.bottom > BaseRect[3] )
   {
-    v23 = *(float *)(BaseRect + 12);
-    v13 = v23;
+    v20.bottom = BaseRect[3];
+    bottom = v20.bottom;
   }
-  if ( v12 <= v7
-    || v13 <= v11
-    || TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::IsCloseToEmpty<void>(&v20, 0.0000011920929) )
+  if ( right <= left
+    || bottom <= v11
+    || TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::IsCloseToEmpty<void>(&v20.left, 0.0000011920929) )
   {
     *(_DWORD *)v6 = 0;
     result = 1;
@@ -81,8 +78,8 @@ bool __fastcall CRoundedRectangleGeometryData::TryMerge(
   }
   else
   {
-    *(float *)v6 = v7;
-    *(float *)(v6 + 4) = v9;
+    *(float *)v6 = left;
+    *(FLOAT *)(v6 + 4) = top;
     *(_DWORD *)(v6 + 8) = v16;
     *(_DWORD *)(v6 + 12) = v17;
     *(_BYTE *)(v6 + 52) = 0;

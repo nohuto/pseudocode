@@ -44,7 +44,7 @@ void __fastcall CRectanglesShape::SetSingleRect(CRectanglesShape *this, const st
   void *v20; // rdx
   char *v21; // rcx
   __int64 v22; // rsi
-  __int128 v23; // [rsp+20h] [rbp-60h]
+  struct D2D_RECT_F v23; // [rsp+20h] [rbp-60h]
   __int128 v24; // [rsp+30h] [rbp-50h] BYREF
   __int64 v25; // [rsp+40h] [rbp-40h]
   __int128 v26; // [rsp+50h] [rbp-30h] BYREF
@@ -67,7 +67,7 @@ void __fastcall CRectanglesShape::SetSingleRect(CRectanglesShape *this, const st
   }
   v8 = *((_QWORD *)v4 + 2);
   v9 = (*((_QWORD *)v4 + 3) - v8) >> 4;
-  v23 = (__int128)*a2;
+  v23 = *a2;
   if ( !((__int64)(*((_QWORD *)v4 + 4) - *((_QWORD *)v4 + 3)) >> 4) )
   {
     if ( v9 + 1 >= v9 )
@@ -145,5 +145,5 @@ void __fastcall CRectanglesShape::SetSingleRect(CRectanglesShape *this, const st
       16 * v12 - 16 * v9 - 16);
   }
   *((_QWORD *)v4 + 3) += 16LL;
-  *(_OWORD *)(v10 + 16 * v9) = v23;
+  *(struct D2D_RECT_F *)(v10 + 16 * v9) = v23;
 }

@@ -45,7 +45,7 @@ _KTHREAD *__fastcall KiSearchForNewThread(struct _KPRCB *a1, char a2, __int64 *a
   {
     StaticRescheduleContext = a1->StaticRescheduleContext;
     memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
-    KiStartRescheduleContext((__int64)StaticRescheduleContext, a3, 0LL);
+    KiStartRescheduleContext(StaticRescheduleContext, a3, 0LL);
     if ( !a2 && !NextThread )
     {
       RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(StaticRescheduleContext, a1);
@@ -95,13 +95,13 @@ _KTHREAD *__fastcall KiSearchForNewThread(struct _KPRCB *a1, char a2, __int64 *a
             0LL,
             0LL);
         }
-        KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
       }
       if ( Next )
       {
         KiReadyDeferredReadyList(a1, &v21);
       }
-      KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, (unsigned __int64 *)a3);
+      KiAcquirePrcbLocksForIsolationUnit(a1, 0, (unsigned __int64 *)a3);
     }
     else
     {
@@ -116,7 +116,7 @@ _KTHREAD *__fastcall KiSearchForNewThread(struct _KPRCB *a1, char a2, __int64 *a
       }
       if ( KeIsForceParkingEnabled() && (a1->IdleState & 8) != 0 )
       {
-        KiDisarmForceParkDutyCyclingIfNecessary((__int64)a1, 0);
+        KiDisarmForceParkDutyCyclingIfNecessary(a1, 0);
       }
       if ( (a1->IdleState & 0x10) != 0 )
       {
@@ -128,13 +128,13 @@ _KTHREAD *__fastcall KiSearchForNewThread(struct _KPRCB *a1, char a2, __int64 *a
       else
       {
         KiReleasePrcbLocksForIsolationUnit(a3);
-        NextThread = KiSearchForNewThreadsWithinRestOfSystem((__int64)a1, (unsigned __int64 *)a3);
+        NextThread = KiSearchForNewThreadsWithinRestOfSystem(a1, (unsigned __int64 *)a3);
         if ( !NextThread )
         {
           NextThread = KiReparkIdlingProcessorIfNecessary(a1, a3);
           if ( !NextThread && !a2 )
           {
-            KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, (unsigned __int64 *)a3);
+            KiAcquirePrcbLocksForIsolationUnit(a1, 0, (unsigned __int64 *)a3);
             return a1->NextThread;
           }
         }

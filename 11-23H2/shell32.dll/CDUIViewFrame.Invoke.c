@@ -27,7 +27,7 @@ __int64 __fastcall CDUIViewFrame::Invoke(
   int Window; // esi
   __int64 v10; // rcx
   __int64 v11; // r8
-  void (__fastcall *v12)(char *, __int64); // rdx
+  void (__fastcall *v12)(struct IUnknown *); // rdx
   struct DirectUI::Element *v13; // rcx
   int v14; // edx
   int v15; // edx
@@ -65,7 +65,7 @@ __int64 __fastcall CDUIViewFrame::Invoke(
         {
           McGenEventWrite_EtwEventWriteTransfer(v10, &Shell32_DUIFrame_SendContentsChanged_Info, v11, 1u, &phwnd);
         }
-        v12 = (void (__fastcall *)(char *, __int64))DUI_SendContentsChangedToUnknown;
+        v12 = DUI_SendContentsChangedToUnknown;
         goto LABEL_10;
       }
       *((_DWORD *)this + 64) = 1;
@@ -117,11 +117,11 @@ LABEL_17:
         Window = -2147352573;
         goto LABEL_18;
       }
-      v12 = (void (__fastcall *)(char *, __int64))DUI_SendSelectionChangedToUnknown;
+      v12 = DUI_SendSelectionChangedToUnknown;
     }
     else
     {
-      v12 = (void (__fastcall *)(char *, __int64))DUI_SendCloseBannerToUnknown;
+      v12 = DUI_SendCloseBannerToUnknown;
     }
 LABEL_39:
     v13 = (struct DirectUI::Element *)*((_QWORD *)this + 10);
@@ -178,7 +178,7 @@ LABEL_33:
     {
       goto LABEL_17;
     }
-    v12 = (void (__fastcall *)(char *, __int64))DUI_SendSelectedItemChangedToUnknown;
+    v12 = DUI_SendSelectedItemChangedToUnknown;
     goto LABEL_39;
   }
   if ( *((_DWORD *)this + 66) )
@@ -192,11 +192,11 @@ LABEL_33:
         1u,
         &phwnd);
     }
-    v12 = (void (__fastcall *)(char *, __int64))DUI_SendFolderChangedToUnknown;
+    v12 = DUI_SendFolderChangedToUnknown;
 LABEL_10:
     v13 = (struct DirectUI::Element *)*((_QWORD *)this + 10);
 LABEL_11:
-    DUI_WalkIUnknownElements(v13, v12, 0LL);
+    DUI_WalkIUnknownElements(v13, (void (__fastcall *)(char *, __int64))v12, 0LL);
     goto LABEL_18;
   }
   *((_DWORD *)this + 65) = 1;

@@ -16,6 +16,6 @@
 
 void __fastcall CDefView::_ClearCachedSelection(CDefView *this)
 {
-  SafeRelease<IViewSettings>((__int64 *)this + 144);
-  SafeRelease<IViewSettings>((__int64 *)this + 145);
+  SafeRelease<IViewSettings>((IUnknown *)this + 144);
+  SafeRelease<IViewSettings>((IUnknown *)this + 145);
 }

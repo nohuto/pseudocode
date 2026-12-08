@@ -119,7 +119,7 @@ __int64 __fastcall VrpHandleIoctlLoadDifferencingHiveForHost(__int64 a1, unsigne
         VrpHostLoadedHives = (__int64)Pool2;
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&VrpHostLoadedHivesLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)&VrpHostLoadedHivesLock);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&VrpHostLoadedHivesLock);
         }
         KeAbPostRelease((ULONG_PTR)&VrpHostLoadedHivesLock);
       }

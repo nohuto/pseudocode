@@ -26,8 +26,8 @@ __int64 __fastcall VrpComparePath(unsigned __int16 *a1, unsigned __int16 *a2, _Q
   v14 = 0LL;
   while ( 1 )
   {
-    VrpGetNextToken(a1, &v13, (__int64)Str1);
-    VrpGetNextToken(a2, &v14, (__int64)Str2);
+    VrpGetNextToken(a1, &v13, (UNICODE_STRING *)Str1);
+    VrpGetNextToken(a2, &v14, (UNICODE_STRING *)Str2);
     v8 = LOWORD(Str1[0]);
     if ( !LOWORD(Str1[0]) && !LOWORD(Str2[0]) )
     {

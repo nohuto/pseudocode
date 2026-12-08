@@ -71,7 +71,7 @@ _QWORD *__fastcall EtwpNotifyDisallowedGuidChange(_DWORD *a1, __int64 a2, int a3
 
   v4 = a3;
   v45 = 0LL;
-  result = EtwpFindGuidEntryByGuid(*(_QWORD *)(a2 + 1360), a1, 0);
+  result = EtwpFindGuidEntryByGuid(*(_QWORD *)(a2 + 1360), (GUID *)a1, 0);
   v49 = result;
   v7 = result;
   if ( result )
@@ -211,7 +211,7 @@ _QWORD *__fastcall EtwpNotifyDisallowedGuidChange(_DWORD *a1, __int64 a2, int a3
             }
             if ( (v42 & 2) != 0 || (v44 = v18[83], v44 != _InterlockedCompareExchange64(v18 + 83, v43, v42)) )
             {
-              ExfReleasePushLock(v18 + 83);
+              ExfReleasePushLock((struct _LIST_ENTRY *)(v18 + 83));
             }
             KeAbPostRelease((ULONG_PTR)(v18 + 83));
             KeLeaveCriticalRegion();
@@ -267,7 +267,7 @@ _QWORD *__fastcall EtwpNotifyDisallowedGuidChange(_DWORD *a1, __int64 a2, int a3
     }
     if ( (v33 & 2) != 0 || (v35 = v7[83], v35 != _InterlockedCompareExchange64(v7 + 83, v34, v33)) )
     {
-      ExfReleasePushLock(v7 + 83);
+      ExfReleasePushLock((struct _LIST_ENTRY *)(v7 + 83));
     }
     KeAbPostRelease((ULONG_PTR)(v7 + 83));
     KeLeaveCriticalRegion();

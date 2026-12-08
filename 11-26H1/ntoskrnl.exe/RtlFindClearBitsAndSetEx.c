@@ -14,11 +14,11 @@ unsigned __int64 __fastcall RtlFindClearBitsAndSetEx(unsigned __int64 *a1, unsig
   unsigned __int64 ClearBits; // rax
   unsigned __int64 v6; // rbx
 
-  ClearBits = RtlFindClearBitsEx(a1, a2, a3);
+  ClearBits = RtlFindClearBitsEx((_KTIMER *)a1, a2, a3);
   v6 = ClearBits;
   if ( ClearBits != -1LL )
   {
-    RtlSetBitsEx((__int64)a1, ClearBits, a2);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)a1, ClearBits, a2);
   }
   return v6;
 }

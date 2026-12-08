@@ -54,14 +54,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSystemPro
   RTL_SRWLOCK **FactoryImplObj; // rax
   _BYTE v28[8]; // [rsp+20h] [rbp-50h] BYREF
   volatile signed __int32 *v29; // [rsp+28h] [rbp-48h] BYREF
-  volatile signed __int32 *v30; // [rsp+30h] [rbp-40h] BYREF
+  struct IUnknown v30; // [rsp+30h] [rbp-40h] BYREF
   _BYTE v31[8]; // [rsp+38h] [rbp-38h] BYREF
-  volatile signed __int32 *v32; // [rsp+40h] [rbp-30h] BYREF
+  struct IUnknown v32; // [rsp+40h] [rbp-30h] BYREF
   RTL_SRWLOCK *v33; // [rsp+48h] [rbp-28h] BYREF
   unsigned int v34; // [rsp+50h] [rbp-20h] BYREF
   __int128 v35; // [rsp+58h] [rbp-18h]
   _QWORD *v36; // [rsp+B0h] [rbp+40h] BYREF
-  volatile signed __int32 *v37; // [rsp+B8h] [rbp+48h] BYREF
+  struct IUnknown v37; // [rsp+B8h] [rbp+48h] BYREF
 
   v4 = 0;
   LODWORD(v36) = 0;
@@ -133,7 +133,7 @@ LABEL_5:
     if ( (v4 & 0x20) != 0 )
     {
       v4 &= ~0x20u;
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v37);
     }
     if ( (v4 & 0x10) != 0 )
     {
@@ -148,7 +148,7 @@ LABEL_5:
     if ( (v4 & 4) != 0 )
     {
       v4 &= ~4u;
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v30);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v30);
     }
     if ( (v4 & 2) != 0 )
     {
@@ -158,7 +158,7 @@ LABEL_5:
     if ( (v4 & 1) != 0 )
     {
       v4 &= ~1u;
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v32);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v32);
     }
     if ( v18 )
     {
@@ -192,7 +192,7 @@ LABEL_5:
   LOBYTE(View) = winrt::operator==(v23, View);
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v36);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v37);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v32);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v32);
   if ( !(_BYTE)View )
   {
     v34 = 0;
@@ -218,8 +218,8 @@ LABEL_5:
     {
       winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v36);
     }
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v32);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v37);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v32);
   }
 LABEL_23:
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v33);

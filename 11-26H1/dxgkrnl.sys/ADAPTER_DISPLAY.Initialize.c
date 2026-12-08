@@ -60,7 +60,7 @@ int __fastcall ADAPTER_DISPLAY::Initialize(ADAPTER_DISPLAY *this)
   bool v34; // sf
   bool v35; // of
   __int64 v36; // rcx
-  int v37; // esi
+  __int64 v37; // rsi
   int v38; // ebx
   struct DXGGLOBAL *v39; // rax
   int v40; // eax
@@ -582,12 +582,12 @@ int __fastcall ADAPTER_DISPLAY::Initialize(ADAPTER_DISPLAY *this)
       v35 = __OFSUB__(*(_DWORD *)(v33 + 2848), 8704);
       v34 = *(_DWORD *)(v33 + 2848) - 8704 < 0;
       v36 = *(_QWORD *)(v33 + 216);
-      v37 = v34 ^ v35;
-      LODWORD(EventHandle) = v37;
+      v37 = v34 ^ (unsigned __int8)v35;
+      LODWORD(EventHandle) = v34 ^ v35;
       if ( (int)DpiReadPnpRegistryValue(v36, L"NeedToSuspendVidSchBeforeSetGammaRamp", (char *)&EventHandle, 4u, 2) >= 0 )
       {
         v38 = (int)EventHandle;
-        if ( (_DWORD)EventHandle != v37 )
+        if ( (_DWORD)EventHandle != (_DWORD)v37 )
         {
           WdLogSingleEntry2(3LL, (unsigned int)EventHandle, *((_QWORD *)this + 2));
           WdLogGlobalForLineNumber = 5284;

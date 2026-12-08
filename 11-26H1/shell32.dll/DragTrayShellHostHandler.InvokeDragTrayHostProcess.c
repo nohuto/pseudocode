@@ -26,12 +26,12 @@ void __fastcall DragTrayShellHostHandler::InvokeDragTrayHostProcess(
         const struct winrt::Windows::Foundation::Collections::ValueSet *a2)
 {
   struct IInspectableVtbl *lpVtbl; // rbx
-  _BYTE *v5; // rbx
+  struct IInspectableVtbl *v5; // rbx
   __int64 *v6; // rcx
   struct IInspectableVtbl *v7; // rbx
   struct IInspectableVtbl *v8; // rbx
   struct IInspectableVtbl *v9; // rbx
-  _QWORD *v10; // rbx
+  struct IInspectableVtbl *v10; // rbx
   __int64 v11; // rcx
   signed int v12; // eax
   __int64 *v13; // [rsp+20h] [rbp-39h] BYREF
@@ -56,7 +56,7 @@ void __fastcall DragTrayShellHostHandler::InvokeDragTrayHostProcess(
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_DTMFFABF_Test>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DTMFFABF_Test>::GetImpl'::`2'::impl) )
   {
     LOBYTE(v18) = 1;
-    v5 = winrt::box_value<bool,0>(&v19, (char *)&v18);
+    v5 = (struct IInspectableVtbl *)winrt::box_value<bool,0>(&v19, (char *)&v18);
     winrt::param::hstring::hstring((winrt::param::hstring *)v15, L"SkipSingletonOptimization");
     winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
       (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a2,
@@ -108,7 +108,9 @@ LABEL_11:
       winrt::com_ptr<CDesktopSpotlightNextContextMenuVerb>::unconditional_release_ref((__int64 *)&v18);
     }
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v19);
-    v10 = winrt::box_value<std::chrono::duration<__int64,std::ratio<1,10000000>>,0>(&v18, (_QWORD *)this + 17);
+    v10 = (struct IInspectableVtbl *)winrt::box_value<std::chrono::duration<__int64,std::ratio<1,10000000>>,0>(
+                                       &v18,
+                                       (_QWORD *)this + 17);
     winrt::param::hstring::hstring((winrt::param::hstring *)v15, L"CorrelationVectorGenerationTime");
     winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
       (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a2,

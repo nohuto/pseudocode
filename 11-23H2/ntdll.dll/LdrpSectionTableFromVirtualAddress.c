@@ -10,32 +10,32 @@
 __int64 __fastcall LdrpSectionTableFromVirtualAddress(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
+        PIMAGE_NT_HEADERS a3,
         __int64 a4,
         unsigned int a5,
         char a6)
 {
-  __int64 v8; // r10
+  char *v8; // r10
   int v9; // edx
   unsigned int v10; // ecx
 
-  v8 = a4;
+  v8 = (char *)a4;
   if ( a3 )
   {
-    if ( a4 || (v8 = *(unsigned __int16 *)(a3 + 20) + a3 + 24) != 0 )
+    if ( a4 || (v8 = (char *)&a3->OptionalHeader + a3->FileHeader.SizeOfOptionalHeader) != 0LL )
     {
       v9 = 0;
-      if ( *(_WORD *)(a3 + 6) )
+      if ( a3->FileHeader.NumberOfSections )
       {
-        while ( a4 || !a6 || v8 + 40 <= a2 + (a1 & 0xFFFFFFFFFFFFFFFCuLL) )
+        while ( a4 || !a6 || (unsigned __int64)(v8 + 40) <= a2 + (a1 & 0xFFFFFFFFFFFFFFFCuLL) )
         {
-          v10 = *(_DWORD *)(v8 + 12);
-          if ( a5 == v10 || a5 > v10 && a5 < *(_DWORD *)(v8 + 16) + v10 )
+          v10 = *((_DWORD *)v8 + 3);
+          if ( a5 == v10 || a5 > v10 && a5 < *((_DWORD *)v8 + 4) + v10 )
           {
-            return v8;
+            return (__int64)v8;
           }
-          v8 += 40LL;
-          if ( ++v9 >= *(unsigned __int16 *)(a3 + 6) )
+          v8 += 40;
+          if ( ++v9 >= a3->FileHeader.NumberOfSections )
           {
             return 0LL;
           }

@@ -34,7 +34,7 @@ void __fastcall NtfsProcessRepairVerbIndexEntry(_LIST_ENTRY *a1, __int64 a2, __i
   __int64 v7; // rbx
   void *v8; // r15
   char *v9; // rsi
-  __int64 Flink; // rcx
+  _LIST_ENTRY *Flink; // rcx
   __int64 v11; // rdx
   unsigned __int8 *v12; // r8
   int v13; // eax
@@ -59,7 +59,7 @@ void __fastcall NtfsProcessRepairVerbIndexEntry(_LIST_ENTRY *a1, __int64 a2, __i
   _WORD v32[7]; // [rsp+9Ah] [rbp-156h] BYREF
   __int64 v33; // [rsp+A8h] [rbp-148h] BYREF
   unsigned int v34; // [rsp+B0h] [rbp-140h]
-  __int64 v35; // [rsp+B8h] [rbp-138h]
+  _LIST_ENTRY *v35; // [rsp+B8h] [rbp-138h]
   void *v36; // [rsp+C0h] [rbp-130h] BYREF
   __int64 v38; // [rsp+D0h] [rbp-120h] BYREF
   char *v39; // [rsp+D8h] [rbp-118h]
@@ -72,7 +72,7 @@ void __fastcall NtfsProcessRepairVerbIndexEntry(_LIST_ENTRY *a1, __int64 a2, __i
   __int128 v46; // [rsp+110h] [rbp-E0h] BYREF
   __int128 v47; // [rsp+120h] [rbp-D0h] BYREF
   char *PoolWithTag; // [rsp+130h] [rbp-C0h]
-  __int64 v49; // [rsp+138h] [rbp-B8h]
+  _LIST_ENTRY *v49; // [rsp+138h] [rbp-B8h]
   __int64 v50; // [rsp+140h] [rbp-B0h]
   PVOID v51; // [rsp+148h] [rbp-A8h]
   _QWORD v52[19]; // [rsp+158h] [rbp-98h] BYREF
@@ -97,7 +97,7 @@ void __fastcall NtfsProcessRepairVerbIndexEntry(_LIST_ENTRY *a1, __int64 a2, __i
   v33 = 0LL;
   memset(v52, 0, 0x58uLL);
   v36 = 0LL;
-  Flink = (__int64)a1[6].Flink;
+  Flink = a1[6].Flink;
   v35 = Flink;
   v49 = Flink;
   *(_WORD *)(v6 + 2) |= 0x10u;
@@ -142,14 +142,14 @@ void __fastcall NtfsProcessRepairVerbIndexEntry(_LIST_ENTRY *a1, __int64 a2, __i
     }
     NtfsRaiseStatusInternal((__int64)a1, 0xC000000D, 0LL, 0LL, 3034882LL);
   }
-  v13 = NtfsTryOpenFcb((__int64)a1, Flink, 12, (__int64 *)&v32[3], v7);
+  v13 = NtfsTryOpenFcb((__int64)a1, (__int64)Flink, 12, (__int64 *)&v32[3], v7);
   v34 = v13;
   if ( v13 == -1073741275 || v13 == -1073741807 )
   {
     *(_QWORD *)(a3 + 96) |= 0x4000000uLL;
     *(_QWORD *)(a2 + 112) |= 0x4040uLL;
 LABEL_8:
-    v14 = v35;
+    v14 = (__int64)v35;
     goto LABEL_72;
   }
   if ( v13 < 0 )
@@ -228,7 +228,7 @@ LABEL_8:
   }
   if ( !v21 )
   {
-    v22 = NtfsTryOpenFcb((__int64)a1, v35, 15, &v33, v38);
+    v22 = NtfsTryOpenFcb((__int64)a1, (__int64)v35, 15, &v33, v38);
     v34 = v22;
     if ( v22 != -1073741807 && v22 != -1073741275 )
     {
@@ -274,8 +274,8 @@ LABEL_8:
         v24 = 0;
       }
       NtfsCleanupAttributeContext(v26, v52);
-      v14 = v35;
-      ExAcquirePushLockSharedEx((PULONG_PTR)(v35 + 656), 0);
+      v14 = (__int64)v35;
+      ExAcquirePushLockSharedEx((PULONG_PTR)&v35[41], 0);
       _InterlockedDecrement((volatile signed __int32 *)(v33 + 28));
       ExReleasePushLockEx(v14 + 656, 0LL);
       NtfsTeardownStructures((__int64)a1, v33, 0LL, 0, (char *)&v32[1]);
@@ -306,11 +306,11 @@ LABEL_8:
     memset(v8, 0, 0x220uLL);
   }
   v34 = NtfsInitializeIrpContextInternal(0LL, 0, 0, (__int64 *)&v36);
-  v14 = v35;
+  v14 = (__int64)v35;
   v8 = v36;
   if ( (v34 & 0x80000000) == 0 )
   {
-    NtfsSetIrpContextVcb((__int64)v36, v35);
+    NtfsSetIrpContextVcb((__int64)v36, (__int64)v35);
     *((_DWORD *)v8 + 5) = -1073741566;
     NtfsAttachCorruption_BadOrOrphanFRS(v28, 4098, 0x162002E5069LL, v29, &v38, 0LL, 0);
     NtfsAttachRepairInfoPriv((__int64)v8, 65792, 0LL, (_LIST_ENTRY *)0x162002E5069LL);

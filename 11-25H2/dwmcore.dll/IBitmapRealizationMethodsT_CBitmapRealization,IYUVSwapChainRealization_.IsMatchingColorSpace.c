@@ -15,22 +15,22 @@ bool __fastcall IBitmapRealizationMethodsT<CBitmapRealization,IYUVSwapChainReali
         __int64 a1,
         int a2)
 {
-  __int64 (__fastcall *v3)(__int64, _DWORD *); // rax
+  __int64 (__fastcall *v3)(__int64, tagRECT *); // rax
   __int64 PixelFormatInfo; // rax
-  _DWORD v6[4]; // [rsp+20h] [rbp-28h] BYREF
+  tagRECT v6; // [rsp+20h] [rbp-28h] BYREF
 
-  v3 = *(__int64 (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)a1 + 24LL);
+  v3 = *(__int64 (__fastcall **)(__int64, tagRECT *))(*(_QWORD *)a1 + 24LL);
   if ( (char *)v3 == (char *)CDxHandleBitmapRealization::GetPixelFormatInfo )
   {
-    PixelFormatInfo = (__int64)CDxHandleBitmapRealization::GetPixelFormatInfo(a1, v6);
+    PixelFormatInfo = (__int64)CDxHandleBitmapRealization::GetPixelFormatInfo(a1, &v6);
   }
   else if ( (char *)v3 == (char *)CAtlasBitmapResource::GetPixelFormatInfo )
   {
-    PixelFormatInfo = CAtlasBitmapResource::GetPixelFormatInfo(a1, (__int64)v6);
+    PixelFormatInfo = CAtlasBitmapResource::GetPixelFormatInfo(a1, (__int64)&v6);
   }
   else
   {
-    PixelFormatInfo = v3(a1, v6);
+    PixelFormatInfo = v3(a1, &v6);
   }
   return *(_DWORD *)(PixelFormatInfo + 8) == a2;
 }

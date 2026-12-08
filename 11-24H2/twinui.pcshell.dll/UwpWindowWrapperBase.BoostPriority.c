@@ -82,7 +82,7 @@ __int64 __fastcall UwpWindowWrapperBase::BoostPriority(UwpWindowWrapperBase *thi
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x8D9,
-                           (unsigned int)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
+                           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\uwpwindowwrapperbase.cpp",
                            v9);
   }
   return result;

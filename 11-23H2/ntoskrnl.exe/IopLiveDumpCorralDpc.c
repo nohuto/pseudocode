@@ -25,7 +25,7 @@ void __fastcall IopLiveDumpCorralDpc(
   v8 = 0;
   Number = CurrentPrcb->Number;
   RtlCaptureContext(CurrentPrcb->Context);
-  KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v6);
+  KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v6);
   do
   {
     IopLiveDumpProcessCorralStateChange(DeferredContext, (__int64)&Number);

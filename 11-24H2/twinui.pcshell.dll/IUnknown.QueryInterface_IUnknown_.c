@@ -22,7 +22,7 @@ __int64 __fastcall IUnknown::QueryInterface<IUnknown>(CWin32ApplicationView *a1,
   if ( (char *)v2 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface )
   {
     return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IImmersiveApplication,IImmersiveApplication2,IImmersiveApplicationHolographic,IImmersiveApplicationInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectWithWindow,Windows::Internal::Shell::Desktop::ViewManagerInterop::ObjectWithVisibility,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>,IServiceProvider>::QueryInterface(
-             (__int64)a1,
+             (struct IUnknown *)a1,
              &GUID_00000000_0000_0000_c000_000000000046,
              (__int64 *)a2);
   }
@@ -30,7 +30,7 @@ __int64 __fastcall IUnknown::QueryInterface<IUnknown>(CWin32ApplicationView *a1,
   {
     return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
              (__int64)a1,
-             (int *)&GUID_00000000_0000_0000_c000_000000000046,
+             &GUID_00000000_0000_0000_c000_000000000046,
              (__int64 *)a2);
   }
   return v2(a1, &GUID_00000000_0000_0000_c000_000000000046, a2);

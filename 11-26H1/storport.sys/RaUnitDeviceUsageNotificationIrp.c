@@ -220,7 +220,7 @@ LABEL_27:
               Status = -1073741801;
               goto LABEL_88;
             }
-            Status = RaUnitAcquireRemoveLock(a1, (__int64)v18, 1);
+            Status = RaUnitAcquireRemoveLock(a1, v18, 1);
             v19 = v8;
             if ( Status < 0 )
             {

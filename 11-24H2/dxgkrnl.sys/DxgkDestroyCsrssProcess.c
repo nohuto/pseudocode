@@ -12,8 +12,6 @@
 void DxgkDestroyCsrssProcess()
 {
   DXGGLOBAL *Global; // rax
-  __int64 v1; // rdx
-  __int64 v2; // rcx
   struct DXGSESSIONDATA *SessionData; // rbx
 
   Global = DXGGLOBAL::GetGlobal();
@@ -24,7 +22,7 @@ void DxgkDestroyCsrssProcess()
     WdLogGlobalForLineNumber = 732;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pSessionData != NULL", 732LL, 0LL, 0LL, 0LL, 0LL);
   }
-  if ( *((_QWORD *)SessionData + 2332) != PsGetCurrentProcess(v2, v1) )
+  if ( *((_QWORD *)SessionData + 2332) != PsGetCurrentProcess() )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 733;

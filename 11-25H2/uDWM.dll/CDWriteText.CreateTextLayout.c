@@ -86,7 +86,7 @@ __int64 __fastcall CDWriteText::CreateTextLayout(CDWriteText *this)
   v18 = v5;
   v6 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 31);
   v7 = *(__int64 (__fastcall **)(__int64, char *, __int64, _QWORD, float, float, char *))(*(_QWORD *)v6 + 144LL);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 23);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 23);
   v8 = (char *)this + 192;
   v9 = (char *)this + 192;
   if ( *((_QWORD *)this + 27) > 7uLL )

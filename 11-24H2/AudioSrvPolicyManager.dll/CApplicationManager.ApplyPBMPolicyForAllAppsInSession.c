@@ -78,9 +78,9 @@ __int64 __fastcall CApplicationManager::ApplyPBMPolicyForAllAppsInSession(CAppli
         v21 = SoundLevel;
       }
       PLMExemptionStatus = CApplicationManager::GetPLMExemptionStatus((__int64)v5, v8, SoundLevel);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         v22 = L"(override)";
         if ( !*(_DWORD *)(v8 + 640) )
@@ -134,9 +134,9 @@ __int64 __fastcall CApplicationManager::ApplyPBMPolicyForAllAppsInSession(CAppli
           }
           else
           {
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
               v29 = SoundLevelToString(v21);
               WPP_SF_SS(
@@ -173,11 +173,11 @@ __int64 __fastcall CApplicationManager::ApplyPBMPolicyForAllAppsInSession(CAppli
             EnterCriticalSection((LPCRITICAL_SECTION)(v8 + 224));
             *(_DWORD *)(v8 + 272) = 1;
             v33 = 0LL;
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
-              WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids);
+              WPP_SF_(WPP_GLOBAL_Control->Logger, 0x14u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids);
             }
             v33 = -4400000LL;
             (*(void (__fastcall **)(struct CAudioThreadPool *, _QWORD, __int64 *, _QWORD, _DWORD))(*(_QWORD *)ThreadPool

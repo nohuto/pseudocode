@@ -31,7 +31,7 @@ __int64 __fastcall MiScrubMemoryWorker(__int64 a1)
   result = (unsigned int)_InterlockedExchangeAdd((volatile signed __int32 *)v1, 0xFFFFFFFF);
   if ( (_DWORD)result == 1 )
   {
-    return KeSignalGate(v1 + 8, 1);
+    return KeSignalGate((_KGATE *)(v1 + 8), 1);
   }
   return result;
 }

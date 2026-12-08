@@ -85,8 +85,8 @@ __int64 __fastcall DxgMonitor::MonitorGammaState::_CombineDXGIGammaRamp(
               {
                 MostCapableColorSpaceTransform = ColorSpaceTransformCombine(
                                                    (const void **)v13,
-                                                   (int *)v16 + 4,
-                                                   ((unsigned __int64)v10 + 16) & -(__int64)(v10 != 0LL));
+                                                   (struct _D3DKMDT_GAMMA_RAMP *)((char *)v16 + 16),
+                                                   (struct _D3DKMDT_GAMMA_RAMP *)(((unsigned __int64)v10 + 16) & -(__int64)(v10 != 0LL)));
                 if ( MostCapableColorSpaceTransform >= 0 )
                 {
                   goto LABEL_13;

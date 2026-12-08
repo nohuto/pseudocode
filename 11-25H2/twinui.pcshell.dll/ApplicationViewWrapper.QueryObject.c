@@ -39,7 +39,7 @@ __int64 __fastcall ApplicationViewWrapper::QueryObject(
   {
     return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
              (__int64)v5,
-             (int *)a3,
+             a3,
              (__int64 *)a4);
   }
   return v6(v5, a3, a4);

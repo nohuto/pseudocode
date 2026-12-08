@@ -78,7 +78,7 @@ __int64 __fastcall KeFlushProcessWriteBuffers(char a1)
       0,
       sizeof(CurrentPrcb->StaticAffinity.KeSyncContextAffinity.8));
     KiCopyAffinityEx(
-      (__int64)&CurrentPrcb->StaticAffinity,
+      &CurrentPrcb->StaticAffinity,
       CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Size,
       &Process->ActiveProcessors.Count);
     KeRemoveProcessorAffinityEx(&CurrentPrcb->StaticAffinity.KeFlushTbAffinity.Count, CurrentPrcb->Number);
@@ -87,7 +87,7 @@ __int64 __fastcall KeFlushProcessWriteBuffers(char a1)
   if ( v6 )
   {
     KiIpiSendPacket(v3, p_Count, (__int64)xHalTimerWatchdogStop, 0LL, 0LL, 0LL);
-    KiIpiStallOnPacketTargetsPrcb(v7, (__int64)CurrentPrcb);
+    KiIpiStallOnPacketTargetsPrcb(v7, CurrentPrcb);
   }
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -101,7 +101,7 @@ __int64 __fastcall KeFlushProcessWriteBuffers(char a1)
       v13[5] &= v14;
       if ( v15 )
       {
-        KiRemoveSystemWorkPriorityKick(v12);
+        KiRemoveSystemWorkPriorityKick((__int64)v12);
       }
     }
   }

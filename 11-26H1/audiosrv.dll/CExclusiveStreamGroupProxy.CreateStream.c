@@ -47,7 +47,7 @@ __int64 __fastcall CExclusiveStreamGroupProxy::CreateStream(
   _BYTE v27[1264]; // [rsp+140h] [rbp-528h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+668h] [rbp+0h]
 
-  AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList(v25, a6);
+  AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList((struct _GUID *)v25, a6);
   v12 = AudioPumpDspResourceTokenFromTokenList[1];
   AudioPumpDspResourceTokenFromTokenList[1] = 0LL;
   v24 = v12;
@@ -115,7 +115,7 @@ __int64 __fastcall CExclusiveStreamGroupProxy::CreateStream(
       }
       wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=(
         (__int64 *)a7 + 5,
-        this & ((unsigned __int128)-(__int128)(this - 8) >> 64));
+        (struct IAudioMediaType *)(this & ((unsigned __int128)-(__int128)(this - 8) >> 64)));
       CAudioStream::SetAudioHandle((CAudioStream *)(((unsigned __int64)a2 - 8) & -(__int64)(a2 != 0LL)), a7, a5, 0LL);
       v16 = CBaseStreamGroupProxy::AddStream((CBaseStreamGroupProxy *)this, a2);
       v15 = v16;

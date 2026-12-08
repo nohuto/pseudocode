@@ -42,5 +42,10 @@ char __fastcall CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleCli
     (const struct CRoundedRectangleGeometryData *)(*(_QWORD *)(a3 + 16) + 16LL),
     (const struct CMILMatrix *)v14,
     (struct CRoundedRectangleGeometryData *)v12);
-  return CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(a1, a2, 0x3030303u, (__int64)v12, a5);
+  return CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(
+           a1,
+           (struct D2D_RECT_F *)a2,
+           0x3030303u,
+           (__int64)v12,
+           a5);
 }

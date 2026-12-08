@@ -62,7 +62,7 @@ __int64 __fastcall DwmSetPointerShape(
   struct _SURFOBJ *v39; // r15
   __int64 v40; // rsi
   struct _XLATEOBJ *v41; // r9
-  struct _RECTL *v42; // rdx
+  struct _POINTL *v42; // rdx
   __int64 v43; // rdx
   __int64 v44; // rcx
   __int64 v45; // r8
@@ -216,9 +216,9 @@ __int64 __fastcall DwmSetPointerShape(
 LABEL_41:
           v16 = 2;
         }
-        v42 = (struct _RECTL *)a9;
+        v42 = a9;
         *(_DWORD *)(*((_QWORD *)v15 + 17) + 152LL) = a5 - a9->x;
-        *(_DWORD *)(*((_QWORD *)v15 + 17) + 156LL) = a6 - v42->top;
+        *(_DWORD *)(*((_QWORD *)v15 + 17) + 156LL) = a6 - v42->y;
         if ( (unsigned int)Feature_CompositionMagnifier_Iter2__private_IsEnabledDeviceUsageNoInline()
           && !(unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
         {

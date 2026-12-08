@@ -17,6 +17,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<IAsyncInfo>::As<Windows::Foundation::I
 
   v3 = *a1;
   v4 = ***a1;
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((struct IUnknown *)a2);
   return v4(v3, &GUID_2e1f3d72_a58d_5b0a_b42d_3660c04cfeeb, a2);
 }

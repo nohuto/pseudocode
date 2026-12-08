@@ -43,7 +43,7 @@
  *     SyncEvalObject
  */
 
-__int64 __fastcall AMLIEvalNameSpaceObject(__int64 *a1, __int64 a2, int a3, __int64 a4)
+__int64 AMLIEvalNameSpaceObject(__int64 *a1, __int64 a2, int a3, __int64 a4, ...)
 {
   _DWORD *inited; // rbx
   __int64 v5; // r15
@@ -63,7 +63,7 @@ __int64 __fastcall AMLIEvalNameSpaceObject(__int64 *a1, __int64 a2, int a3, __in
   inited = 0LL;
   v5 = a3;
   dword_140089668 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( (gDebugger & 0x1000) != 0 )
   {
     ConPrintf("\nProcess AML Debugger Request.\n");

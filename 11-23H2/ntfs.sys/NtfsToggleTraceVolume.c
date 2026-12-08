@@ -11,9 +11,9 @@
  *     SetFlagInterlocked
  */
 
-__int64 __fastcall NtfsToggleTraceVolume(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsToggleTraceVolume(__int64 a1, _IRP *a2)
 {
-  __int64 v2; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int v5; // r14d
   unsigned int v6; // r8d
   unsigned int *v7; // rcx
@@ -27,13 +27,13 @@ __int64 __fastcall NtfsToggleTraceVolume(__int64 a1, __int64 a2)
   __int64 v16; // [rsp+90h] [rbp+30h] BYREF
   __int64 v17; // [rsp+98h] [rbp+38h] BYREF
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v16 = 0LL;
   v17 = 0LL;
   v15 = 0LL;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       *(_QWORD *)(v2 + 48),
+                       CurrentStackLocation->FileObject,
                        (__int64)&v15,
                        &v14,
                        (__int64)&v17,
@@ -45,7 +45,7 @@ __int64 __fastcall NtfsToggleTraceVolume(__int64 a1, __int64 a2)
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000000D, 0x12691Au);
     }
-    NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741811, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0LL, 0);
     if ( !NtfsStatusDebugFlags )
     {
       return v5;
@@ -92,7 +92,7 @@ LABEL_26:
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000022, 0x126930u);
     }
-    NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741790, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741790, a2 != 0LL, 0);
     if ( !NtfsStatusDebugFlags )
     {
       return v5;
@@ -101,7 +101,7 @@ LABEL_26:
     goto LABEL_26;
   }
   v7 = (unsigned int *)(v15 + 24);
-  if ( **(_BYTE **)(a2 + 24) )
+  if ( a2->AssociatedIrp.MasterIrp->Type )
   {
     SetFlagInterlocked(v7, 0x20000u);
   }
@@ -109,6 +109,6 @@ LABEL_26:
   {
     ClearFlagInterlocked(v7, 0x20000);
   }
-  NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, 0, a2 != 0, 1);
+  NtfsExtendedCompleteRequestInternal(a1, a2, 0, a2 != 0LL, 1);
   return 0LL;
 }

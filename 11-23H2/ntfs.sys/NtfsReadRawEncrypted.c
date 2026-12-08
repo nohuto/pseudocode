@@ -65,7 +65,7 @@ __int64 __fastcall NtfsReadRawEncrypted(__int64 a1, _IRP *a2)
   unsigned __int16 v43; // r10
   __int64 QuadPart; // rdx
   __int16 v45; // ax
-  PSECTION_OBJECT_POINTERS *v46; // r11
+  _FILE_OBJECT *v46; // r11
   char v47; // cl
   LONGLONG v48; // rdi
   __int64 v49; // r9
@@ -114,7 +114,7 @@ __int64 __fastcall NtfsReadRawEncrypted(__int64 a1, _IRP *a2)
   char v92; // [rsp+D8h] [rbp-110h]
   LARGE_INTEGER v93; // [rsp+E0h] [rbp-108h]
   __int64 v94; // [rsp+E8h] [rbp-100h] BYREF
-  PSECTION_OBJECT_POINTERS *FileObject; // [rsp+F0h] [rbp-F8h]
+  PFILE_OBJECT FileObject; // [rsp+F0h] [rbp-F8h]
   signed __int64 v96; // [rsp+F8h] [rbp-F0h]
   LONGLONG v97; // [rsp+100h] [rbp-E8h]
   int v98; // [rsp+108h] [rbp-E0h]
@@ -151,15 +151,8 @@ __int64 __fastcall NtfsReadRawEncrypted(__int64 a1, _IRP *a2)
   v74 = 0;
   *(_DWORD *)(a1 + 12) |= 1u;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  FileObject = (PSECTION_OBJECT_POINTERS *)CurrentStackLocation->FileObject;
-  if ( (unsigned int)NtfsDecodeFileObject(
-                       a1,
-                       (__int64)FileObject,
-                       (__int64)&v81,
-                       &v94,
-                       (__int64)&Length,
-                       (__int64)&v82,
-                       1) != 2 )
+  FileObject = CurrentStackLocation->FileObject;
+  if ( (unsigned int)NtfsDecodeFileObject(a1, FileObject, (__int64)&v81, &v94, (__int64)&Length, (__int64)&v82, 1) != 2 )
   {
     v5 = -1073741811;
     if ( NtfsStatusDebugFlags )
@@ -246,7 +239,7 @@ LABEL_6:
   p_NamedPipeType = &CurrentStackLocation->Parameters.CreatePipe.Parameters->NamedPipeType;
   LODWORD(Length) = CurrentStackLocation->Parameters.Create.Options;
   v10 = Length;
-  v11 = NtfsMapUserBuffer((__int64)a2, 16);
+  v11 = NtfsMapUserBuffer(a2, 16);
   v12 = CurrentStackLocation->Parameters.Read.Length;
   v88 = v12;
   if ( v10 >= 0x10 && v12 >= 0x30 )
@@ -438,7 +431,7 @@ LABEL_88:
           v75 = -1073741202;
           goto LABEL_177;
         }
-        CcFlushCache(FileObject[5], &FileOffset, v29, &a2->IoStatus);
+        CcFlushCache(FileObject->SectionObjectPointer, &FileOffset, v29, &a2->IoStatus);
         NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)&a2->IoStatus.0);
         *v11 = FileOffset.QuadPart;
         v42 = v81;
@@ -462,7 +455,7 @@ LABEL_88:
             goto LABEL_177;
           }
           LOBYTE(Length) = 0;
-          v46 = (PSECTION_OBJECT_POINTERS *)((char *)v11 + v41);
+          v46 = (_FILE_OBJECT *)((char *)v11 + v41);
           FileObject = v46;
           v47 = v107;
           if ( v107 )

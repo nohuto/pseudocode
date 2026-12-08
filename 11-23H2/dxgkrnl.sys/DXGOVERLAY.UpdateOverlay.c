@@ -20,7 +20,7 @@
 __int64 __fastcall DXGOVERLAY::UpdateOverlay(_EX_RUNDOWN_REF *this, struct _D3DKMT_UPDATEOVERLAY *a2)
 {
   __int64 (__fastcall **v4)(void *const, const struct _DXGKARG_RELEASESWIZZLINGRANGE *); // rcx
-  DXGOVERLAY *Count; // rdx
+  __int64 Count; // rdx
   ULONG_PTR v7; // r10
   __int64 v8; // rdi
   ULONG_PTR v9; // rdx
@@ -78,7 +78,7 @@ __int64 __fastcall DXGOVERLAY::UpdateOverlay(_EX_RUNDOWN_REF *this, struct _D3DK
     a2->OverlayInfo.hAllocation);
   if ( !v17[0] )
   {
-    Count = (DXGOVERLAY *)this[2].Count;
+    Count = this[2].Count;
     goto LABEL_30;
   }
   v7 = this[2].Count;
@@ -108,9 +108,9 @@ __int64 __fastcall DXGOVERLAY::UpdateOverlay(_EX_RUNDOWN_REF *this, struct _D3DK
         {
           hAllocation = v18.OverlayInfo.PrivateDriverDataSize;
           v8 = -1073741801LL;
-          Count = (DXGOVERLAY *)this;
+          Count = (__int64)this;
 LABEL_31:
-          WdLogSingleEntry3(3LL, (__int64)Count, hAllocation, v8);
+          WdLogSingleEntry3(3LL, Count, hAllocation, v8);
           goto LABEL_32;
         }
         v14 = v18.OverlayInfo.PrivateDriverDataSize;
@@ -138,7 +138,7 @@ LABEL_31:
       operator delete(v18.OverlayInfo.pPrivateDriverData);
       goto LABEL_32;
     }
-    Count = (DXGOVERLAY *)this[2].Count;
+    Count = this[2].Count;
 LABEL_30:
     hAllocation = a2->OverlayInfo.hAllocation;
     v8 = -1073741811LL;

@@ -31,7 +31,7 @@ __int64 __fastcall NtfsAddDelayedAllocation(
   __int64 v15; // rax
   _QWORD *v16; // rcx
   LONGLONG v17; // r10
-  __int64 v18; // r8
+  LONGLONG v18; // r8
   __int64 v19; // r9
   _QWORD *v20; // rdx
   _QWORD *v21; // rax

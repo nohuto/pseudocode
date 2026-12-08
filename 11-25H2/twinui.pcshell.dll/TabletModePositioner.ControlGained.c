@@ -83,7 +83,7 @@ void __fastcall TabletModePositioner::ControlGained(__int64 a1, __int64 a2, int 
   if ( v41 == v6 )
   {
     v15 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
-    v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v38);
+    v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&v38);
     v17 = v15(a2, 0LL, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v16);
     if ( v17 < 0 )
     {

@@ -43,7 +43,7 @@ __int64 __fastcall CComponentTransform3D::SetRotationAxis(
       CResource::InvalidateConsumingAnimationsInternal((__int64)this, 6u);
     }
     CResource::NotifyOnChanged((__int64)this, 0, 0LL);
-    v9 = CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)this, 6u, (__int64 *)this + 24);
+    v9 = CPropertyChangeResource::NotifyVector3PropertyChanged((__int64)this, 6u, (struct D2D_VECTOR_3F *)this + 16);
     v4 = v9;
     if ( v9 < 0 )
     {

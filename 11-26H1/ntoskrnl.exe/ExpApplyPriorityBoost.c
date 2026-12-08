@@ -18,197 +18,204 @@
  *     PsGetIoPriorityThread
  */
 
-void __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, __int64 a3)
+void __fastcall ExpApplyPriorityBoost(__int64 a1, __int16 a2, struct _KTHREAD *a3)
 {
-  char v4; // al
-  int v7; // r15d
-  int v8; // r12d
-  int v9; // r14d
-  int v10; // esi
-  __int64 v11; // r8
-  struct _SINGLE_LIST_ENTRY *v12; // r9
-  char v13; // al
-  int v14; // ebx
-  unsigned __int64 v15; // rdi
-  __int64 v16; // r14
-  unsigned int v17; // r12d
+  __int64 v4; // rax
+  int IoPriorityThread; // r13d
+  int v8; // r15d
+  int v9; // r12d
+  int v10; // r14d
+  int v11; // esi
+  __int64 v12; // r8
+  struct _SINGLE_LIST_ENTRY *v13; // r9
+  char v14; // al
+  int v15; // ebx
+  signed __int64 v16; // rdi
+  __int64 v17; // r14
+  unsigned int v18; // r12d
   unsigned int i; // r15d
-  __int64 v19; // r13
-  int v20; // ebx
-  unsigned __int64 v21; // rdi
-  __int64 v22; // rax
-  unsigned __int8 v23; // dl
-  char v24; // cl
-  int v25; // [rsp+20h] [rbp-58h]
+  __int64 v20; // r13
+  int v21; // ebx
+  signed __int64 v22; // rdi
+  __int64 v23; // rax
+  char Priority; // dl
+  char v25; // cl
+  int v26; // [rsp+20h] [rbp-58h]
+  int v27; // [rsp+24h] [rbp-54h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+28h] [rbp-50h] BYREF
-  int v27; // [rsp+80h] [rbp+8h]
-  int v28; // [rsp+80h] [rbp+8h]
-  int v29; // [rsp+88h] [rbp+10h]
-  int v30; // [rsp+98h] [rbp+20h]
+  int v29; // [rsp+80h] [rbp+8h]
+  int v30; // [rsp+80h] [rbp+8h]
+  int v31; // [rsp+88h] [rbp+10h]
+  int v32; // [rsp+98h] [rbp+20h]
 
-  v4 = *(_BYTE *)(a1 + 26);
+  v4 = *(unsigned __int8 *)(a1 + 26);
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( (v4 & 8) != 0 )
   {
     return;
   }
-  PsGetIoPriorityThread(a3);
-  v7 = a2 & 0xFF00;
-  v8 = a2 & 4;
-  v25 = v7;
-  v9 = a2 & 2;
-  v30 = v8;
-  v29 = v9;
-  v10 = 0;
-  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 96), &LockHandle);
-  v13 = *(_BYTE *)(a1 + 26);
-  if ( v8 )
+  IoPriorityThread = PsGetIoPriorityThread((__int64)a3);
+  if ( IoPriorityThread <= 2 )
   {
-    v13 |= 4u;
+    IoPriorityThread = 2;
   }
+  v8 = a2 & 0xFF00;
+  v27 = IoPriorityThread;
+  v9 = a2 & 4;
+  v26 = v8;
+  v10 = a2 & 2;
+  v32 = v9;
+  v31 = v10;
+  v11 = 0;
+  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 96), &LockHandle);
+  v14 = *(_BYTE *)(a1 + 26);
   if ( v9 )
   {
-    v13 |= 2u;
+    v14 |= 4u;
   }
-  *(_BYTE *)(a1 + 26) = v13;
-  if ( v7 )
+  if ( v10 )
   {
-    v23 = *(_BYTE *)(a3 + 195);
-    if ( (char)v23 > (int)*(unsigned __int8 *)(a1 + 27) )
+    v14 |= 2u;
+  }
+  *(_BYTE *)(a1 + 26) = v14;
+  if ( v8 )
+  {
+    Priority = a3->Priority;
+    if ( Priority > (int)*(unsigned __int8 *)(a1 + 27) )
     {
-      v24 = 15;
-      if ( v23 < 0xFu )
+      v25 = 15;
+      if ( (unsigned __int8)Priority < 0xFu )
       {
-        v24 = *(_BYTE *)(a3 + 195);
+        v25 = a3->Priority;
       }
-      *(_BYTE *)(a1 + 27) = v24;
+      *(_BYTE *)(a1 + 27) = v25;
     }
   }
-  v14 = *(_DWORD *)(a1 + 56);
-  v27 = v14;
-  v15 = *(_QWORD *)(a1 + 48);
-  if ( (v14 & 2) != 0 )
+  v15 = *(_DWORD *)(a1 + 56);
+  v29 = v15;
+  v16 = *(_QWORD *)(a1 + 48);
+  if ( (v15 & 2) != 0 )
   {
-    v15 &= 0xFFFFFFFFFFFFFFFCuLL;
-LABEL_38:
-    if ( v15 )
+    v16 &= 0xFFFFFFFFFFFFFFFCuLL;
+LABEL_40:
+    if ( v16 )
     {
-      if ( v8 && (v14 & 1) == 0 && (unsigned int)PsGetBaseIoPriorityThread(v15) < 2 )
+      if ( v9 && (v15 & 1) == 0 && (unsigned int)PsGetBaseIoPriorityThread(v16) < 2 )
       {
-        v10 = 4;
-        PsBoostThreadIo((LegacyAutoBoost *)v15);
-        v14 |= 1u;
-        v27 = v14;
+        v11 = 4;
+        PsBoostThreadIo((LegacyAutoBoost *)v16, 0, v12, v13);
+        v15 |= 1u;
+        v29 = v15;
       }
-      if ( v9 && (v14 & 4) == 0 )
+      if ( v10 && (v15 & 4) == 0 )
       {
-        v10 |= 2u;
-        PsBoostThreadIoQoS((AutoBoost *)v15, 0, v11, v12);
-        v27 = v14 | 4;
+        v11 |= 2u;
+        PsBoostThreadIoQoS((AutoBoost *)v16, 0, v12, v13);
+        v29 = v15 | 4;
       }
-      if ( v7 && *(unsigned __int8 *)(a1 + 27) > *(char *)(v15 + 195) )
+      if ( v8 && *(unsigned __int8 *)(a1 + 27) > *(char *)(v16 + 195) )
       {
-        v10 |= 0xFF00u;
+        v11 |= 0xFF00u;
       }
-      if ( v10 )
+      if ( v11 )
       {
-        *(_DWORD *)(a1 + 56) = v27;
-        ObfReferenceObjectWithTag((PVOID)v15, 'tlfD');
+        *(_DWORD *)(a1 + 56) = v29;
+        ObfReferenceObjectWithTag((PVOID)v16, 'tlfD');
         KeReleaseInStackQueuedSpinLock(&LockHandle);
-        if ( (v10 & 4) != 0 )
+        if ( (v11 & 4) != 0 )
         {
           ++ExpResourceIoBoosted;
-          IoBoostThreadIoPriority((PVOID)v15);
+          IoBoostThreadIoPriority((KSPIN_LOCK *)v16, IoPriorityThread, 0);
         }
-        if ( (v10 & 2) != 0 )
+        if ( (v11 & 2) != 0 )
         {
-          PsBoostThreadOutstandingIoQoS(v15);
+          PsBoostThreadOutstandingIoQoS(v16);
         }
-        if ( (v10 & 0xFF00) != 0 )
+        if ( (v11 & 0xFF00) != 0 )
         {
           __incgsdword(0x91A8u);
-          KeSetPriorityBoost(v15, *(unsigned __int8 *)(a1 + 27));
+          KeSetPriorityBoost((struct _KTHREAD *)v16, *(unsigned __int8 *)(a1 + 27));
         }
-        v10 = 0;
-        ObDereferenceObjectDeferDeleteWithTag((PVOID)v15, 'tlfD');
+        v11 = 0;
+        ObDereferenceObjectDeferDeleteWithTag((PVOID)v16, 'tlfD');
         KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 96), &LockHandle);
       }
     }
-    goto LABEL_9;
+    goto LABEL_11;
   }
-  if ( (v15 & 3) == 0 )
+  if ( (v16 & 3) == 0 )
   {
-    goto LABEL_38;
+    goto LABEL_40;
   }
-LABEL_9:
+LABEL_11:
   if ( *(char *)(a1 + 26) >= 0 )
   {
-    v16 = *(_QWORD *)(a1 + 16);
-    if ( v16 )
+    v17 = *(_QWORD *)(a1 + 16);
+    if ( v17 )
     {
-      v17 = *(_DWORD *)(v16 + 8);
-      for ( i = 1; i < v17; ++i )
+      v18 = *(_DWORD *)(v17 + 8);
+      for ( i = 1; i < v18; ++i )
       {
-        v19 = v16;
-        v16 += 16LL;
-        v20 = *(_DWORD *)(v19 + 24);
-        v28 = v20;
-        v21 = *(_QWORD *)v16;
-        if ( (v20 & 2) != 0 )
+        v20 = v17;
+        v17 += 16LL;
+        v21 = *(_DWORD *)(v20 + 24);
+        v30 = v21;
+        v22 = *(_QWORD *)v17;
+        if ( (v21 & 2) != 0 )
         {
-          v21 &= 0xFFFFFFFFFFFFFFFCuLL;
+          v22 &= 0xFFFFFFFFFFFFFFFCuLL;
         }
-        else if ( (v21 & 3) != 0 )
+        else if ( (v22 & 3) != 0 )
         {
           continue;
         }
-        if ( v21 )
+        if ( v22 )
         {
-          if ( v30 && (v20 & 1) == 0 && (unsigned int)PsGetBaseIoPriorityThread(v21) < 2 )
+          if ( v32 && (v21 & 1) == 0 && (unsigned int)PsGetBaseIoPriorityThread(v22) < 2 )
           {
-            v10 |= 4u;
-            PsBoostThreadIo((LegacyAutoBoost *)v21);
-            v20 |= 1u;
-            v28 = v20;
+            v11 |= 4u;
+            PsBoostThreadIo((LegacyAutoBoost *)v22, 0, v12, v13);
+            v21 |= 1u;
+            v30 = v21;
           }
-          if ( v29 && (v20 & 4) == 0 )
+          if ( v31 && (v21 & 4) == 0 )
           {
-            v10 |= 2u;
-            PsBoostThreadIoQoS((AutoBoost *)v21, 0, v11, v12);
-            v28 = v20 | 4;
+            v11 |= 2u;
+            PsBoostThreadIoQoS((AutoBoost *)v22, 0, v12, v13);
+            v30 = v21 | 4;
           }
-          if ( v25 && *(unsigned __int8 *)(a1 + 27) > *(char *)(v21 + 195) )
+          if ( v26 && *(unsigned __int8 *)(a1 + 27) > *(char *)(v22 + 195) )
           {
-            v10 |= 0xFF00u;
+            v11 |= 0xFF00u;
           }
-          if ( v10 )
+          if ( v11 )
           {
-            *(_DWORD *)(v19 + 24) = v28;
-            ObfReferenceObjectWithTag((PVOID)v21, 'tlfD');
+            *(_DWORD *)(v20 + 24) = v30;
+            ObfReferenceObjectWithTag((PVOID)v22, 'tlfD');
             KeReleaseInStackQueuedSpinLock(&LockHandle);
-            if ( (v10 & 4) != 0 )
+            if ( (v11 & 4) != 0 )
             {
               ++ExpResourceIoBoostedShared;
-              IoBoostThreadIoPriority((PVOID)v21);
+              IoBoostThreadIoPriority((KSPIN_LOCK *)v22, v27, 0);
             }
-            if ( (v10 & 2) != 0 )
+            if ( (v11 & 2) != 0 )
             {
-              PsBoostThreadOutstandingIoQoS(v21);
+              PsBoostThreadOutstandingIoQoS(v22);
             }
-            if ( (v10 & 0xFF00) != 0 )
+            if ( (v11 & 0xFF00) != 0 )
             {
               __incgsdword(0x91ACu);
-              KeSetPriorityBoost(v21, *(unsigned __int8 *)(a1 + 27));
+              KeSetPriorityBoost((struct _KTHREAD *)v22, *(unsigned __int8 *)(a1 + 27));
             }
-            ObDereferenceObjectDeferDeleteWithTag((PVOID)v21, 'tlfD');
+            ObDereferenceObjectDeferDeleteWithTag((PVOID)v22, 'tlfD');
             KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 96), &LockHandle);
-            v22 = *(_QWORD *)(a1 + 16);
-            if ( !v22 )
+            v23 = *(_QWORD *)(a1 + 16);
+            if ( !v23 )
             {
               break;
             }
-            v10 = 0;
-            if ( *(_DWORD *)(v22 + 8) != v17 )
+            v11 = 0;
+            if ( *(_DWORD *)(v23 + 8) != v18 )
             {
               break;
             }

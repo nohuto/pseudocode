@@ -20,23 +20,25 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CConnectedSearchSh
   __int64 v5; // rdi
   char v6; // r8
   __int64 v7; // r9
-  void *v9; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v8; // rcx
+  __int64 v9; // rcx
+  void *v11; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v2 = operator new(816LL, (const struct std::nothrow_t *)&std::nothrow);
-  v9 = v2;
+  v11 = v2;
   if ( v2 )
   {
     v4 = CConnectedSearchShellService::CConnectedSearchShellService((CConnectedSearchShellService *)v2);
-    v9 = 0LL;
+    v11 = 0LL;
     v5 = (__int64)v4;
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_KeepWin8SearchPane>::ReportUsage(
       `wil::Feature<__WilFeatureTraits_Feature_KeepWin8SearchPane>::GetImpl'::`2'::impl,
       1u,
       v6,
       v7);
-    *(_DWORD *)(v5 + 272) = SHTaskPoolGetUniqueContext();
-    *(_DWORD *)(v5 + 276) = SHTaskPoolGetUniqueContext();
+    *(_DWORD *)(v5 + 272) = SHTaskPoolGetUniqueContext(v8);
+    *(_DWORD *)(v5 + 276) = SHTaskPoolGetUniqueContext(v9);
     v3 = CImmersiveShellComponent::RegisterServiceInformation(
            (CImmersiveShellComponent *)(v5 + 40),
            &IID_IConnectedSearchSettingsManager);
@@ -44,7 +46,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CConnectedSearchSh
     {
       v3 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IConnectedSearchLogger,IConnectedSearchLogger2,IConnectedSearchContextManager,IConnectedSearchAuthManager,IConnectedSearchSettingsManager,IConnectedSearchTemplateDownloader,IConnectedSearchImageDownloader,IConnectedSearchZeroInputCache>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IIdentityAdvise,Windows::Networking::Connectivity::INetworkStatusChangedEventHandler,IImageDownloadedEventHandler>,Microsoft::WRL::FtmBase>>(
              (char *)v5,
-             (__int64)&GUID_00000000_0000_0000_c000_000000000046,
+             &GUID_00000000_0000_0000_c000_000000000046,
              a1);
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IConnectedSearchLogger,IConnectedSearchLogger2,IConnectedSearchContextManager,IConnectedSearchAuthManager,IConnectedSearchSettingsManager,IConnectedSearchTemplateDownloader,IConnectedSearchImageDownloader,IConnectedSearchZeroInputCache>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IIdentityAdvise,Windows::Networking::Connectivity::INetworkStatusChangedEventHandler,IImageDownloadedEventHandler>,Microsoft::WRL::FtmBase>::Release(v5);
       return (unsigned int)v3;
@@ -55,6 +57,6 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CConnectedSearchSh
   {
     v3 = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>::~MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>(&v9);
+  Microsoft::WRL::Details::MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>::~MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>(&v11);
   return (unsigned int)v3;
 }

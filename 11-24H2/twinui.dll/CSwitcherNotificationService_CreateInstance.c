@@ -11,11 +11,11 @@
 __int64 __fastcall CSwitcherNotificationService_CreateInstance(const struct _GUID *a1, void **a2)
 {
   unsigned int v3; // edi
-  volatile signed __int32 *v5; // [rsp+30h] [rbp+8h] BYREF
+  struct _GUID *v5; // [rsp+30h] [rbp+8h] BYREF
 
-  v5 = (volatile signed __int32 *)a1;
+  v5 = (struct _GUID *)a1;
   *a2 = 0LL;
-  Microsoft::WRL::Details::Make<CSwitcherNotificationService,>(&v5);
+  Microsoft::WRL::Details::Make<CSwitcherNotificationService,>((volatile signed __int32 **)&v5);
   if ( v5 )
   {
     v3 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IAppSwitcherNotificationService,IImmersiveApplicationNotification>>(
@@ -29,7 +29,7 @@ __int64 __fastcall CSwitcherNotificationService_CreateInstance(const struct _GUI
   }
   if ( v5 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IAppSwitcherNotificationService,IImmersiveApplicationNotification>::Release(v5);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IAppSwitcherNotificationService,IImmersiveApplicationNotification>::Release((volatile signed __int32 *)v5);
   }
   return v3;
 }

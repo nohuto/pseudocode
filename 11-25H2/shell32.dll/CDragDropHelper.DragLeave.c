@@ -11,6 +11,6 @@
 __int64 __fastcall CDragDropHelper::DragLeave(CDragDropHelper *this)
 {
   CDragDropHelper::_FreeDragData((CDragDropHelper *)((char *)this - 8));
-  SafeRelease<IViewSettings>((__int64 *)this + 19);
+  SafeRelease<IViewSettings>((IUnknown *)this + 19);
   return 0LL;
 }

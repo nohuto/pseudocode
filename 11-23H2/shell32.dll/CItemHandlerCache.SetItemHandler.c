@@ -40,7 +40,7 @@ __int64 __fastcall CItemHandlerCache::SetItemHandler(
   IUnknown *v19; // [rsp+48h] [rbp-49h] BYREF
   __int64 v20; // [rsp+50h] [rbp-41h] BYREF
   LPITEMIDLIST ppidl[2]; // [rsp+60h] [rbp-31h] BYREF
-  __int128 v22; // [rsp+70h] [rbp-21h]
+  struct _GUID v22; // [rsp+70h] [rbp-21h]
   IUnknown *ppunk[2]; // [rsp+80h] [rbp-11h] BYREF
   struct _DPA *v24; // [rsp+90h] [rbp-1h] BYREF
   __int64 v25; // [rsp+98h] [rbp+7h]
@@ -73,7 +73,7 @@ __int64 __fastcall CItemHandlerCache::SetItemHandler(
           *(_OWORD *)ppunk = 0LL;
           v24 = 0LL;
           v25 = 0LL;
-          v22 = (__int128)*a3;
+          v22 = *a3;
           IUnknown_Set(ppunk, punk);
           LODWORD(ppunk[1]) = GetTickCount();
           HIDWORD(v25) = SHGlobalCounterGetValue(GLOBALCOUNTER_SYSTEMPIDLCHANGE);

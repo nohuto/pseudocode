@@ -24,7 +24,7 @@ __int64 __fastcall SimpleToRealIDListWithContext(void *a1, __int64 a2, const ITE
   __int64 v11; // rdx
   IUnknown *v12; // rcx
   const ITEMIDLIST *v13; // rdi
-  LPITEMIDLIST v14; // rax
+  ITEMIDLIST *v14; // rax
   ITEMIDLIST *v15; // rcx
   struct IBindCtx *v17; // [rsp+30h] [rbp-20h] BYREF
   LPITEMIDLIST ppidl; // [rsp+38h] [rbp-18h] BYREF

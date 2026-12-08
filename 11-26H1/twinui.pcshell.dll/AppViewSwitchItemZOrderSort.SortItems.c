@@ -25,7 +25,7 @@
 // Hidden C++ exception states: #wind=17
 __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a2, _QWORD *a3)
 {
-  __int64 v3; // r13
+  _QWORD *v3; // r13
   __int64 *v4; // r12
   __int64 size_of; // rax
   _QWORD *v6; // rax
@@ -53,7 +53,7 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
   __int64 v28; // rax
   _QWORD *v29; // rax
   LPARAM v30; // rcx
-  __int64 v31; // rbx
+  _QWORD *v31; // rbx
   __int64 *j; // rsi
   __int64 *v33; // r14
   int v34; // eax
@@ -62,38 +62,37 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
   AppViewDataSourceHelpers *v37; // [rsp+20h] [rbp-C8h] BYREF
   wil::details::in1diag3 *v38; // [rsp+28h] [rbp-C0h] BYREF
   unsigned int v39; // [rsp+30h] [rbp-B8h]
-  __int64 v40; // [rsp+38h] [rbp-B0h] BYREF
-  __int128 v41; // [rsp+40h] [rbp-A8h] BYREF
-  __int128 v42; // [rsp+50h] [rbp-98h] BYREF
-  __int64 v43; // [rsp+60h] [rbp-88h]
-  struct _GUID v44; // [rsp+68h] [rbp-80h] BYREF
-  __int64 v45; // [rsp+78h] [rbp-70h] BYREF
+  HSTRING_HEADER v40; // [rsp+38h] [rbp-B0h] BYREF
+  __int128 v41; // [rsp+50h] [rbp-98h] BYREF
+  __int64 v42; // [rsp+60h] [rbp-88h]
+  struct _GUID v43; // [rsp+68h] [rbp-80h] BYREF
+  __int64 v44; // [rsp+78h] [rbp-70h] BYREF
   LPARAM lParam[2]; // [rsp+80h] [rbp-68h] BYREF
-  _QWORD *v47; // [rsp+90h] [rbp-58h] BYREF
-  void (__fastcall ***v48)(_QWORD, __int64 *, __int64 *); // [rsp+98h] [rbp-50h] BYREF
-  _BYTE v49[72]; // [rsp+A0h] [rbp-48h] BYREF
+  _QWORD *v46; // [rsp+90h] [rbp-58h] BYREF
+  void (__fastcall ***v47)(_QWORD, __int64 *, __int64 *); // [rsp+98h] [rbp-50h] BYREF
+  _BYTE v48[72]; // [rsp+A0h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+0h]
-  _QWORD *v52; // [rsp+100h] [rbp+18h] BYREF
-  unsigned int v53; // [rsp+108h] [rbp+20h] BYREF
+  _QWORD *v51; // [rsp+100h] [rbp+18h] BYREF
+  unsigned int v52; // [rsp+108h] [rbp+20h] BYREF
 
-  v52 = a3;
+  v51 = a3;
   try
   {
-    v3 = (__int64)a3;
+    v3 = a3;
     v4 = a2;
     *a3 = 0LL;
-    v41 = 0LL;
+    *(_OWORD *)&v40.Reserved.Reserved2[8] = 0LL;
     size_of = std::_Get_size_of_n<48>(1uLL);
     v6 = std::_Allocate<16,std::_Default_allocate_traits>(size_of);
     *v6 = v6;
     v6[1] = v6;
     v6[2] = v6;
     *((_WORD *)v6 + 12) = 257;
-    *(_QWORD *)&v41 = v6;
+    *(_QWORD *)&v40.Reserved.Reserved2[8] = v6;
+    v41 = 0LL;
     v42 = 0LL;
-    v43 = 0LL;
-    v53 = 0;
-    v7 = (*(__int64 (__fastcall **)(__int64 *, unsigned int *))(*v4 + 56))(v4, &v53);
+    v52 = 0;
+    v7 = (*(__int64 (__fastcall **)(__int64 *, unsigned int *))(*v4 + 56))(v4, &v52);
     v8 = retaddr;
     if ( v7 < 0 )
     {
@@ -107,7 +106,7 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
     for ( i = 0; ; ++i )
     {
       v39 = i;
-      if ( i >= v53 )
+      if ( i >= v52 )
       {
         break;
       }
@@ -126,18 +125,18 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
             (int)v37);
         }
         v12 = 0LL;
-        *(_QWORD *)v44.Data4 = 0LL;
+        *(_QWORD *)v43.Data4 = 0LL;
         v13 = (__int64)v38;
         if ( v38 )
         {
           (*(void (__fastcall **)(wil::details::in1diag3 *))(*(_QWORD *)v38 + 8LL))(v38);
           v12 = v13;
-          *(_QWORD *)v44.Data4 = v13;
+          *(_QWORD *)v43.Data4 = v13;
         }
-        v48 = 0LL;
+        v47 = 0LL;
         v14 = (void (__fastcall ***)(_QWORD, void *, AppViewDataSourceHelpers **))*winrt::impl::consume_Windows_Internal_Tiles_ITile<winrt::Windows::Internal::Tiles::ITile>::AppSpecifiedId(
-                                                                                     (__int64 **)v44.Data4,
-                                                                                     &v45);
+                                                                                     (__int64 **)v43.Data4,
+                                                                                     &v44);
         v37 = 0LL;
         if ( v14 )
         {
@@ -148,30 +147,30 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
         {
           v15 = 0LL;
         }
-        v16 = winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))&v37, &v48);
+        v16 = winrt::Windows::Foundation::operator!=((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))&v37, &v47);
         if ( v15 )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v37);
         }
-        if ( v45 )
+        if ( v44 )
         {
-          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v45);
+          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v44);
         }
         if ( v16 )
         {
-          if ( *((_QWORD *)&v42 + 1) == v43 )
+          if ( *((_QWORD *)&v41 + 1) == v42 )
           {
             std::vector<wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>>::_Emplace_reallocate<wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy> const &>(
-              (__int64 **)&v42,
-              *((__int64 **)&v42 + 1),
+              (__int64 **)&v41,
+              *((__int64 **)&v41 + 1),
               (__int64 *)&v38);
           }
           else
           {
             wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-              *((__int64 **)&v42 + 1),
+              *((HSTRING_HEADER **)&v41 + 1),
               (__int64 *)&v38);
-            *((_QWORD *)&v42 + 1) += 8LL;
+            *((_QWORD *)&v41 + 1) += 8LL;
           }
         }
         else
@@ -189,8 +188,8 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
               (const char *)(unsigned int)v19,
               (int)v37);
           }
-          *(_QWORD *)&v44.Data1 = 0LL;
-          ApplicationViewForItemData = AppViewDataSourceHelpers::GetApplicationViewForItemData(v37, v20, &v44, v21);
+          *(_QWORD *)&v43.Data1 = 0LL;
+          ApplicationViewForItemData = AppViewDataSourceHelpers::GetApplicationViewForItemData(v37, v20, &v43, v21);
           if ( ApplicationViewForItemData < 0 )
           {
             wil::details::in1diag3::Throw_Hr(
@@ -200,9 +199,9 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
               (const char *)(unsigned int)ApplicationViewForItemData,
               (int)v37);
           }
-          v40 = 0LL;
-          v23 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)&v44.Data1 + 72LL))(
-                  *(_QWORD *)&v44.Data1,
+          v40.Reserved.Reserved1 = 0LL;
+          v23 = (*(__int64 (__fastcall **)(_QWORD, HSTRING_HEADER *))(**(_QWORD **)&v43.Data1 + 72LL))(
+                  *(_QWORD *)&v43.Data1,
                   &v40);
           if ( v23 < 0 )
           {
@@ -214,8 +213,8 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
               (int)v37);
           }
           v24 = *(_QWORD *)std::map<HWND__ *,wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>>::_Try_emplace<HWND__ * const &,>(
-                             &v41,
-                             (__int64)v49,
+                             &v40.Reserved.Reserved2[8],
+                             (__int64)v48,
                              (unsigned __int64 *)&v40);
           v25 = (__int64)v38;
           v26 = *(_QWORD *)(v24 + 40);
@@ -228,9 +227,9 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
           {
             (*(void (__fastcall **)(__int64))(*(_QWORD *)v26 + 16LL))(v26);
           }
-          if ( *(_QWORD *)&v44.Data1 )
+          if ( *(_QWORD *)&v43.Data1 )
           {
-            (*(void (__fastcall **)(_QWORD))(**(_QWORD **)&v44.Data1 + 16LL))(*(_QWORD *)&v44.Data1);
+            (*(void (__fastcall **)(_QWORD))(**(_QWORD **)&v43.Data1 + 16LL))(*(_QWORD *)&v43.Data1);
           }
           if ( v37 )
           {
@@ -239,7 +238,7 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
         }
         if ( v12 )
         {
-          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)v44.Data4);
+          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)v43.Data4);
         }
         v8 = v38;
         if ( v38 )
@@ -252,18 +251,18 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
         wil::details::in1diag3::Log_CaughtException(
           retaddr,
           (void *)0x4D,
-          (unsigned int)"pcshell\\twinui\\appviewdatasource\\lib\\appviewswitchitemzordersort.cpp",
+          (__int64)"pcshell\\twinui\\appviewdatasource\\lib\\appviewswitchitemzordersort.cpp",
           v17);
-        v3 = (__int64)v52;
+        v3 = v51;
         v4 = a2;
         i = v39;
         continue;
       }
     }
-    v52 = 0LL;
+    v51 = 0LL;
     v27 = Windows::Foundation::Collections::Internal::detail::CreateExternalObjectVector<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,Windows::Foundation::Collections::Internal::Vector<Windows::Internal::ComposableShell::Multitasking::ISwitchItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Internal::ComposableShell::Multitasking::ISwitchItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Internal::ComposableShell::Multitasking::ISwitchItem *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Internal::ComposableShell::Multitasking::ISwitchItem *>>>(
             (__int64)v8,
-            (__int64 *)&v52);
+            (__int64 *)&v51);
     if ( v27 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -280,28 +279,28 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
     v29[1] = v29;
     v29[2] = v29;
     *((_WORD *)v29 + 12) = 257;
-    lParam[0] = v41;
-    *(_QWORD *)&v41 = v29;
+    lParam[0] = *(_QWORD *)&v40.Reserved.Reserved2[8];
+    *(_QWORD *)&v40.Reserved.Reserved2[8] = v29;
     v30 = lParam[1];
-    lParam[1] = *((_QWORD *)&v41 + 1);
-    *((_QWORD *)&v41 + 1) = v30;
-    v31 = (__int64)v52;
-    v47 = v52;
-    if ( v52 )
+    lParam[1] = *(_QWORD *)&v40.Reserved.Reserved2[16];
+    *(_QWORD *)&v40.Reserved.Reserved2[16] = v30;
+    v31 = v51;
+    v46 = v51;
+    if ( v51 )
     {
-      (*(void (__fastcall **)(_QWORD *))(*v52 + 8LL))(v52);
+      (*(void (__fastcall **)(_QWORD *))(*v51 + 8LL))(v51);
     }
-    EnumWindows(lambda_6bb0be43239fa1f3b88f409e9e19d731_::_lambda_invoker_cdecl_, (LPARAM)lParam);
-    v33 = (__int64 *)*((_QWORD *)&v42 + 1);
-    for ( j = (__int64 *)v42; j != v33; ++j )
+    EnumWindows((WNDENUMPROC)lambda_6bb0be43239fa1f3b88f409e9e19d731_::_lambda_invoker_cdecl_, (LPARAM)lParam);
+    v33 = (__int64 *)*((_QWORD *)&v41 + 1);
+    for ( j = (__int64 *)v41; j != v33; ++j )
     {
       wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
         &v40,
         j);
-      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v31 + 104LL))(v31, v40);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v40);
+      (*(void (__fastcall **)(_QWORD *, PVOID))(*v31 + 104LL))(v31, v40.Reserved.Reserved1);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v40);
     }
-    v34 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v31 + 64LL))(v31, v3);
+    v34 = (*(__int64 (__fastcall **)(_QWORD *, _QWORD *))(*v31 + 64LL))(v31, v3);
     if ( v34 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -311,36 +310,36 @@ __int64 __fastcall AppViewSwitchItemZOrderSort::SortItems(__int64 a1, __int64 *a
         (const char *)(unsigned int)v34,
         (int)v37);
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v47);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v46);
     std::_Tree<std::_Tmap_traits<HWND__ *,wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>>>,0>>::~_Tree<std::_Tmap_traits<HWND__ *,wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>>>,0>>((void **)lParam);
     if ( v31 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v31 + 16LL))(v31);
+      (*(void (__fastcall **)(_QWORD *))(*v31 + 16LL))(v31);
     }
-    if ( (_QWORD)v42 )
+    if ( (_QWORD)v41 )
     {
       std::_Destroy_range<std::allocator<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>>>(
-        (__int64 *)v42,
-        *((__int64 **)&v42 + 1));
-      std::_Deallocate<16>((void *)v42, (struct std::nothrow_t *)((v43 - v42) & 0xFFFFFFFFFFFFFFF8uLL));
+        (__int64 *)v41,
+        *((__int64 **)&v41 + 1));
+      std::_Deallocate<16>((void *)v41, (struct std::nothrow_t *)((v42 - v41) & 0xFFFFFFFFFFFFFFF8uLL));
+      v41 = 0LL;
       v42 = 0LL;
-      v43 = 0LL;
     }
     std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<HWND__ * const,wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,wil::err_exception_policy>>,void *>>>(
-      (__int64)&v41,
-      (__int64)&v41,
-      *(_QWORD *)(v41 + 8));
-    std::_Deallocate<16>((void *)v41, (struct std::nothrow_t *)0x30);
+      (__int64)&v40.Reserved.Reserved2[8],
+      (__int64)&v40.Reserved.Reserved2[8],
+      *(_QWORD *)(*(_QWORD *)&v40.Reserved.Reserved2[8] + 8LL));
+    std::_Deallocate<16>(*(void **)&v40.Reserved.Reserved2[8], (struct std::nothrow_t *)0x30);
     result = 0LL;
   }
   catch ( ... )
   {
-    LODWORD(v52) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v51) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x79,
                      (__int64)"pcshell\\twinui\\appviewdatasource\\lib\\appviewswitchitemzordersort.cpp",
                      v35);
-    return (unsigned int)v52;
+    return (unsigned int)v51;
   }
   return result;
 }

@@ -9,15 +9,15 @@
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall wil::com_ptr_t<IAudioProcessingObject,wil::err_returncode_policy>::try_copy<IApoAcousticEchoCancellation>(
         void (__fastcall ****a1)(_QWORD, GUID *, _QWORD *),
-        _QWORD *a2)
+        struct _GUID *a2)
 {
-  void (__fastcall ***v3)(_QWORD, GUID *, _QWORD *); // rcx
+  void (__fastcall ***v3)(_QWORD, GUID *, struct _GUID *); // rcx
 
-  v3 = *a1;
-  *a2 = 0LL;
+  v3 = (void (__fastcall ***)(_QWORD, GUID *, struct _GUID *))*a1;
+  *(_QWORD *)&a2->Data1 = 0LL;
   if ( v3 )
   {
     (**v3)(v3, &GUID_25385759_3236_4101_a943_25693dfb5d2d, a2);
   }
-  return a2;
+  return &a2->Data1;
 }

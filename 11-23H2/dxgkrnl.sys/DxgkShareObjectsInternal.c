@@ -92,7 +92,7 @@ __int64 __fastcall DxgkShareObjectsInternal(
   __int64 v60; // [rsp+88h] [rbp-100h]
   struct DXGPROCESS *v61; // [rsp+90h] [rbp-F8h]
   char *v62; // [rsp+98h] [rbp-F0h]
-  __int64 v63; // [rsp+A0h] [rbp-E8h]
+  _QWORD *v63; // [rsp+A0h] [rbp-E8h]
   int v64; // [rsp+A8h] [rbp-E0h] BYREF
   __int64 v65; // [rsp+B0h] [rbp-D8h]
   char v66; // [rsp+B8h] [rbp-D0h]
@@ -110,7 +110,7 @@ __int64 __fastcall DxgkShareObjectsInternal(
   v53 = a1;
   v60 = a6;
   v10 = a8;
-  v63 = (__int64)a8;
+  v63 = a8;
   v68 = a9;
   v64 = -1;
   v65 = 0LL;
@@ -227,7 +227,7 @@ LABEL_15:
           {
             DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v56);
           }
-          v10 = (_QWORD *)v63;
+          v10 = v63;
           goto LABEL_21;
         }
         if ( Object )

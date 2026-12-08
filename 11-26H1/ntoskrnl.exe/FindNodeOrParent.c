@@ -8,20 +8,20 @@
  *     _guard_dispatch_icall_no_overrides
  */
 
-__int64 __fastcall FindNodeOrParent(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall FindNodeOrParent(PRTL_AVL_TABLE a1, __int64 a2, _QWORD *a3)
 {
-  __int64 i; // rbx
+  _RTL_BALANCED_LINKS *i; // rbx
   int v7; // eax
 
-  if ( !*(_DWORD *)(a1 + 44) )
+  if ( !a1->NumberGenericTableElements )
   {
     return 0LL;
   }
-  for ( i = *(_QWORD *)(a1 + 16); ; i = *(_QWORD *)(i + 8) )
+  for ( i = a1->BalancedRoot.RightChild; ; i = i->LeftChild )
   {
     while ( 1 )
     {
-      v7 = guard_dispatch_icall_no_overrides(a1, a2, i + 32);
+      v7 = guard_dispatch_icall_no_overrides((__int64)a1, a2, &i[1]);
       if ( !v7 )
       {
         break;
@@ -31,14 +31,14 @@ __int64 __fastcall FindNodeOrParent(__int64 a1, __int64 a2, _QWORD *a3)
         *a3 = i;
         return 1LL;
       }
-      if ( !*(_QWORD *)(i + 16) )
+      if ( !i->RightChild )
       {
         *a3 = i;
         return 3LL;
       }
-      i = *(_QWORD *)(i + 16);
+      i = i->RightChild;
     }
-    if ( !*(_QWORD *)(i + 8) )
+    if ( !i->LeftChild )
     {
       break;
     }

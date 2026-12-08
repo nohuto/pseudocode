@@ -26,7 +26,7 @@ __int64 __fastcall CDefView::OnDestroyFilterControl(CDefView *this)
   if ( v2 )
   {
     IUnknown_SetSite(v2, 0LL);
-    SafeRelease<IViewSettings>((__int64 *)this + 105);
+    SafeRelease<IViewSettings>((IUnknown *)this + 105);
   }
   v3 = *((_QWORD *)this + 94);
   *((_QWORD *)this + 94) = 0LL;

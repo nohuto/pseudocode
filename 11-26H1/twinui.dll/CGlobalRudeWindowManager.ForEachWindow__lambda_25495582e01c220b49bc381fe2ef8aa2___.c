@@ -22,7 +22,7 @@ __int64 __fastcall CGlobalRudeWindowManager::ForEachWindow__lambda_25495582e01c2
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v6);
   v7 = v3;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v7);
-  v4 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall *)(), __int64))(*(_QWORD *)v3 + 56LL))(
+  v4 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall *)(HWND, __int64 *), __int64))(*(_QWORD *)v3 + 56LL))(
          v3,
          EnumWindowsHelpers::LambdaEnumWindowsProc__lambda_25495582e01c220b49bc381fe2ef8aa2___,
          a2);

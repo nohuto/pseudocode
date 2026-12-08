@@ -24,7 +24,7 @@ _QWORD *__fastcall EtwpGetNextGuidEntry(__int64 a1, _DWORD *a2, unsigned int a3,
   _QWORD *v6; // rbx
   __int64 v7; // r13
   __int64 v8; // rbp
-  _QWORD **v9; // r15
+  __int64 v9; // r15
   __int64 v10; // rcx
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int64 *v12; // rsi
@@ -46,7 +46,7 @@ _QWORD *__fastcall EtwpGetNextGuidEntry(__int64 a1, _DWORD *a2, unsigned int a3,
     a1 += 56LL * ((a2[10] ^ a2[11] ^ a2[12] ^ a2[13]) & 0x3F);
   }
   v8 = 16LL * a3;
-  v9 = (_QWORD **)(a1 + v8 + 720);
+  v9 = a1 + v8 + 720;
   v10 = a1 + 720;
   while ( 1 )
   {
@@ -72,14 +72,14 @@ _QWORD *__fastcall EtwpGetNextGuidEntry(__int64 a1, _DWORD *a2, unsigned int a3,
         *((_BYTE *)v14 + 10) = 1;
       }
     }
-    v16 = v9;
+    v16 = (_QWORD **)v9;
     if ( v6 )
     {
       v16 = (_QWORD **)v6;
     }
     v17 = *v16;
 LABEL_12:
-    if ( v17 != v9 )
+    if ( v17 != (_QWORD *)v9 )
     {
       v5 = v17;
       _m_prefetchw(v17 + 4);
@@ -122,6 +122,6 @@ LABEL_12:
     }
     v6 = 0LL;
     v10 = v21 + 56;
-    v9 = (_QWORD **)(v8 + v21 + 56);
+    v9 = v8 + v21 + 56;
   }
 }

@@ -8,13 +8,13 @@
  */
 
 __int64 *__fastcall Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,CPenWorkspaceExperienceManager,Windows::Internal::Shell::Experience::ICortanaExperienceManager *,IInspectable *>(
-        __int64 *a1,
+        HSTRING_HEADER *a1,
         __int64 a2,
         __int128 *a3)
 {
   __int128 v3; // xmm0
   void *v5; // rcx
-  __int64 v6; // rax
+  void *v6; // rax
   __int64 v8; // [rsp+20h] [rbp-28h] BYREF
   __int128 v9; // [rsp+28h] [rbp-20h]
 
@@ -25,10 +25,10 @@ __int64 *__fastcall Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHan
   v6 = 0LL;
   if ( v5 )
   {
-    v6 = Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Internal::Shell::Experience::CortanaExperienceManager *,Windows::Internal::Shell::Experience::ICortanaExperienceManager *>,IInspectable *>::*)(Windows::Internal::Shell::Experience::ICortanaExperienceManager *,IInspectable *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,_lambda_c2ba614df22a69e8c08ea204296c558e_,-1,Windows::Internal::Shell::Experience::ICortanaExperienceManager *,IInspectable *>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,_lambda_c2ba614df22a69e8c08ea204296c558e_,-1,Windows::Internal::Shell::Experience::ICortanaExperienceManager *,IInspectable *>(
-           (__int64)v5,
-           (__int64)&v8);
+    v6 = (void *)Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::ITypedEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Internal::Shell::Experience::CortanaExperienceManager *,Windows::Internal::Shell::Experience::ICortanaExperienceManager *>,IInspectable *>::*)(Windows::Internal::Shell::Experience::ICortanaExperienceManager *,IInspectable *)>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,_lambda_c2ba614df22a69e8c08ea204296c558e_,-1,Windows::Internal::Shell::Experience::ICortanaExperienceManager *,IInspectable *>::DelegateInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,_lambda_c2ba614df22a69e8c08ea204296c558e_,-1,Windows::Internal::Shell::Experience::ICortanaExperienceManager *,IInspectable *>(
+                   (__int64)v5,
+                   (__int64)&v8);
   }
-  *a1 = v6;
-  return a1;
+  a1->Reserved.Reserved1 = v6;
+  return (__int64 *)a1;
 }

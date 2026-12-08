@@ -91,7 +91,7 @@ __int64 __fastcall PresentCddShadowBuffer(struct DXGCONTEXT *a1, struct DXGHWQUE
   unsigned int v54; // [rsp+5Ch] [rbp-A4h] BYREF
   struct DXGCONTEXT *v55; // [rsp+60h] [rbp-A0h] BYREF
   unsigned __int32 Height; // [rsp+68h] [rbp-98h]
-  LONG left; // [rsp+6Ch] [rbp-94h]
+  int left; // [rsp+6Ch] [rbp-94h]
   unsigned __int8 *v58; // [rsp+70h] [rbp-90h]
   unsigned int v59; // [rsp+78h] [rbp-88h]
   struct DXGHWQUEUE *v60; // [rsp+80h] [rbp-80h]

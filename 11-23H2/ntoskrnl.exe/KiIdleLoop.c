@@ -96,7 +96,7 @@ void __noreturn KiIdleLoop()
     {
       CurrentPrcb->IdleHalt = 0;
       _enable();
-      if ( KiIdleSchedule((__int64)CurrentPrcb) )
+      if ( KiIdleSchedule(CurrentPrcb) )
       {
 LABEL_33:
         CurrentPrcb->InterruptRequest |= (CurrentPrcb->DpcRequestSummary & 0xAF) != 0;
@@ -127,7 +127,7 @@ LABEL_33:
         {
           __writecr8(0LL);
         }
-        PoIdle((__int64)CurrentPrcb);
+        PoIdle(CurrentPrcb);
         _enable();
         if ( (_DWORD)KiIrqlFlags )
         {

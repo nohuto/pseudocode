@@ -42,7 +42,7 @@ __int64 __fastcall NtUserUpdateLayeredWindow(
   char *v24; // rcx
   __int64 v25; // r8
   ULONG64 *v26; // rdx
-  __int64 *v27; // r13
+  _DWORD *v27; // r13
   __int64 v28; // rbx
   __int64 v29; // r15
   NTSTATUS updated; // eax
@@ -53,63 +53,62 @@ __int64 __fastcall NtUserUpdateLayeredWindow(
   unsigned __int16 v35; // r14
   __int64 v36; // rdx
   ULONG64 v38; // [rsp+50h] [rbp-118h] BYREF
-  _DWORD v39[4]; // [rsp+58h] [rbp-110h] BYREF
-  int v40; // [rsp+68h] [rbp-100h]
-  __int64 v41; // [rsp+70h] [rbp-F8h] BYREF
-  struct tagBWL *v42; // [rsp+78h] [rbp-F0h] BYREF
-  ULONG64 v43; // [rsp+80h] [rbp-E8h] BYREF
-  __int64 *v44; // [rsp+88h] [rbp-E0h]
-  __int64 v45; // [rsp+90h] [rbp-D8h]
-  struct tagSIZE *v46; // [rsp+98h] [rbp-D0h]
-  struct tagRECT v47; // [rsp+A0h] [rbp-C8h] BYREF
-  ULONG64 *v48; // [rsp+B8h] [rbp-B0h]
-  __int128 *v49; // [rsp+C0h] [rbp-A8h]
-  __int64 v50; // [rsp+C8h] [rbp-A0h]
-  __int128 v51; // [rsp+D0h] [rbp-98h] BYREF
-  __int64 v52; // [rsp+E0h] [rbp-88h]
-  __int128 v53; // [rsp+F0h] [rbp-78h] BYREF
-  __int64 v54; // [rsp+100h] [rbp-68h]
-  struct tagBWL *v55[2]; // [rsp+108h] [rbp-60h] BYREF
-  __int128 v56; // [rsp+118h] [rbp-50h] BYREF
+  _DWORD v39[6]; // [rsp+58h] [rbp-110h] BYREF
+  __int64 v40; // [rsp+70h] [rbp-F8h] BYREF
+  struct tagBWL *v41; // [rsp+78h] [rbp-F0h] BYREF
+  ULONG64 v42; // [rsp+80h] [rbp-E8h] BYREF
+  _DWORD *v43; // [rsp+88h] [rbp-E0h]
+  __int64 v44; // [rsp+90h] [rbp-D8h]
+  struct tagSIZE *v45; // [rsp+98h] [rbp-D0h]
+  struct tagRECT v46; // [rsp+A0h] [rbp-C8h] BYREF
+  ULONG64 *v47; // [rsp+B8h] [rbp-B0h]
+  __int128 *v48; // [rsp+C0h] [rbp-A8h]
+  __int64 v49; // [rsp+C8h] [rbp-A0h]
+  __int128 v50; // [rsp+D0h] [rbp-98h] BYREF
+  __int64 v51; // [rsp+E0h] [rbp-88h]
+  __int128 v52; // [rsp+F0h] [rbp-78h] BYREF
+  __int64 v53; // [rsp+100h] [rbp-68h]
+  struct tagBWL *v54[2]; // [rsp+108h] [rbp-60h] BYREF
+  __int128 v55; // [rsp+118h] [rbp-50h] BYREF
 
   v38 = a3;
-  *(_QWORD *)&v47.left = a2;
-  v50 = a5;
-  v55[0] = a6;
+  *(_QWORD *)&v46.left = a2;
+  v49 = a5;
+  v54[0] = a6;
   v12 = (_DWORD *)a8;
   v13 = (__int128 *)a10;
-  v42 = 0LL;
-  v45 = 0LL;
   v41 = 0LL;
-  v46 = 0LL;
-  v43 = 0LL;
-  v14 = 0LL;
-  v48 = 0LL;
-  v39[0] = 0;
   v44 = 0LL;
-  v56 = 0LL;
+  v40 = 0LL;
+  v45 = 0LL;
+  v42 = 0LL;
+  v14 = 0LL;
+  v47 = 0LL;
+  v39[0] = 0;
+  v43 = 0LL;
+  v55 = 0LL;
   v15 = 0LL;
-  v49 = 0LL;
+  v48 = 0LL;
+  v50 = 0LL;
   v51 = 0LL;
-  v52 = 0LL;
   EnterCrit(0LL, 0LL);
   v18 = (struct tagWND *)ValidateHwnd(a1);
   if ( v18 )
   {
-    *(_QWORD *)&v51 = *(_QWORD *)(gptiCurrent + 424LL);
-    *(_QWORD *)(gptiCurrent + 424LL) = &v51;
-    *((_QWORD *)&v51 + 1) = v18;
+    *(_QWORD *)&v50 = *(_QWORD *)(gptiCurrent + 424LL);
+    *(_QWORD *)(gptiCurrent + 424LL) = &v50;
+    *((_QWORD *)&v50 + 1) = v18;
     HMLockObject((__int64)v18);
-    v22 = (struct tagBWL **)v55[0];
-    if ( v55[0] )
+    v22 = (struct tagBWL **)v54[0];
+    if ( v54[0] )
     {
-      if ( v55[0] >= (struct tagBWL *)MmUserProbeAddress )
+      if ( v54[0] >= (struct tagBWL *)MmUserProbeAddress )
       {
         v22 = (struct tagBWL **)MmUserProbeAddress;
       }
-      v55[0] = *v22;
-      v42 = v55[0];
-      v45 = (__int64)&v42;
+      v54[0] = *v22;
+      v41 = v54[0];
+      v44 = (__int64)&v41;
     }
     if ( !a4 )
     {
@@ -119,12 +118,12 @@ __int64 __fastcall NtUserUpdateLayeredWindow(
     {
       a4 = (__int64 *)MmUserProbeAddress;
     }
-    v41 = *a4;
-    v46 = (struct tagSIZE *)&v41;
-    if ( (int)v41 < 0 || v41 < 0 )
+    v40 = *a4;
+    v45 = (struct tagSIZE *)&v40;
+    if ( (int)v40 < 0 || v40 < 0 )
     {
       v21 = 0;
-      v40 = 0;
+      v39[4] = 0;
       UserSetLastError(87);
     }
     else
@@ -138,9 +137,9 @@ LABEL_13:
           v26 = (ULONG64 *)MmUserProbeAddress;
         }
         v38 = *v26;
-        v43 = v38;
-        v14 = (struct tagPOINT *)&v43;
-        v48 = &v43;
+        v42 = v38;
+        v14 = (struct tagPOINT *)&v42;
+        v47 = &v42;
       }
       if ( a8 )
       {
@@ -149,12 +148,12 @@ LABEL_13:
           v12 = (_DWORD *)MmUserProbeAddress;
         }
         v39[0] = *v12;
-        v27 = (__int64 *)v39;
-        v44 = (__int64 *)v39;
+        v27 = v39;
+        v43 = v39;
       }
       else
       {
-        v27 = v44;
+        v27 = v43;
       }
       if ( a10 )
       {
@@ -162,9 +161,9 @@ LABEL_13:
         {
           v13 = (__int128 *)MmUserProbeAddress;
         }
-        v56 = *v13;
-        v15 = (int *)&v56;
-        v49 = &v56;
+        v55 = *v13;
+        v15 = (int *)&v55;
+        v48 = &v55;
       }
       if ( (a9 & 0xFFFFFFD0) != 0 )
       {
@@ -194,14 +193,14 @@ LABEL_13:
           }
         }
         v29 = ValidateHmonitorNoRip(*(_QWORD *)(*((_QWORD *)v18 + 5) + 256LL));
-        *(_OWORD *)v55 = *(_OWORD *)(*((_QWORD *)v18 + 5) + 88LL);
+        *(_OWORD *)v54 = *(_OWORD *)(*((_QWORD *)v18 + 5) + 88LL);
         updated = zzzUpdateLayeredWindow(
                     v18,
-                    *(HDC *)&v47.left,
+                    *(HDC *)&v46.left,
                     v14,
-                    v46,
-                    (HDC)v50,
-                    (struct tagPOINT *)v45,
+                    v45,
+                    (HDC)v49,
+                    (struct tagPOINT *)v44,
                     a7,
                     (__int64)v27,
                     a9,
@@ -215,24 +214,24 @@ LABEL_13:
         {
           v21 = 1;
           v23 = *((_QWORD *)v18 + 5);
-          v24 = (char *)v55[0] - *(_QWORD *)(v23 + 88);
-          if ( v55[0] == *(struct tagBWL **)(v23 + 88) )
+          v24 = (char *)v54[0] - *(_QWORD *)(v23 + 88);
+          if ( v54[0] == *(struct tagBWL **)(v23 + 88) )
           {
-            v24 = (char *)v55[1] - *(_QWORD *)(v23 + 96);
+            v24 = (char *)v54[1] - *(_QWORD *)(v23 + 96);
           }
           if ( v24 )
           {
-            v47 = 0LL;
-            NewMonitor = GetNewMonitor(v18, 0LL, &v47);
+            v46 = 0LL;
+            NewMonitor = GetNewMonitor(v18, 0LL, &v46);
             v32 = (__int64 *)NewMonitor;
             if ( NewMonitor )
             {
               if ( NewMonitor != v29 )
               {
+                v52 = 0LL;
                 v53 = 0LL;
-                v54 = 0LL;
-                ThreadLockAlways(NewMonitor, (__int64)&v53);
-                v55[0] = 0LL;
+                ThreadLockAlways(NewMonitor, (__int64)&v52);
+                v54[0] = 0LL;
                 if ( v29 )
                 {
                   v35 = *(_WORD *)(*(_QWORD *)(v29 + 40) + 60LL);
@@ -244,12 +243,12 @@ LABEL_13:
                 v36 = *(unsigned __int16 *)(v32[5] + 60);
                 if ( (_WORD)v36 != v35 )
                 {
-                  xxxAppAdjustDpiCandidateRect(v18, v36, (_DWORD *)(*((_QWORD *)v18 + 5) + 88LL), &v47);
+                  xxxAppAdjustDpiCandidateRect(v18, v36, (RECT *)(*((_QWORD *)v18 + 5) + 88LL), &v46);
                 }
                 if ( ThreadUnlock1(v33, v36, v34)
-                  && (unsigned int)UpdateMonitorForWindowAndChildren((struct tagWND **)v18, v32, v55, 0) )
+                  && (unsigned int)UpdateMonitorForWindowAndChildren((struct tagWND **)v18, v32, v54, 0) )
                 {
-                  xxxNotifyMonitorChanged(v18, &v47, v55[0], v35);
+                  xxxNotifyMonitorChanged(v18, &v46, v54[0], v35);
                 }
               }
             }

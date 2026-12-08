@@ -24,7 +24,7 @@ __int64 __fastcall SystemSettings::MultiTasking::AltTabFilter::GetPossibleValues
         struct IInspectable **a2)
 {
   void *v3; // rax
-  __int64 v4; // rbx
+  void *v4; // rbx
   int v5; // ebx
   unsigned __int64 v6; // r9
   __int64 v7; // rdx
@@ -37,7 +37,7 @@ __int64 __fastcall SystemSettings::MultiTasking::AltTabFilter::GetPossibleValues
   int appended; // eax
   int v15; // edi
   int v16; // eax
-  __int64 v18; // [rsp+28h] [rbp-19h] BYREF
+  RTL_SRWLOCK v18; // [rsp+28h] [rbp-19h] BYREF
   void *v19; // [rsp+30h] [rbp-11h] BYREF
   unsigned __int16 v20[4]; // [rsp+38h] [rbp-9h] BYREF
   __int64 v21; // [rsp+40h] [rbp-1h]
@@ -47,21 +47,21 @@ __int64 __fastcall SystemSettings::MultiTasking::AltTabFilter::GetPossibleValues
   wil::details::in1diag3 *retaddr; // [rsp+A0h] [rbp+5Fh]
 
   *a2 = 0LL;
-  v18 = 0LL;
+  v18.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
-  v18 = 0LL;
+  v18.Ptr = 0LL;
   v3 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v19 = v3;
   v4 = 0LL;
   if ( v3 )
   {
-    v4 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v3);
+    v4 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v3);
     v19 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v19);
   if ( v4 )
   {
-    v18 = v4;
+    v18.Ptr = v4;
     v5 = 0;
   }
   else
@@ -104,7 +104,7 @@ __int64 __fastcall SystemSettings::MultiTasking::AltTabFilter::GetPossibleValues
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
         return (unsigned int)ResourceStringById;
       }
-      appended = SystemSettings::DataModel::AppendStringToVector(*(const WCHAR **)v20, v18);
+      appended = SystemSettings::DataModel::AppendStringToVector(*(const WCHAR **)v20, (__int64)v18.Ptr);
       v15 = appended;
       if ( appended < 0 )
       {
@@ -122,9 +122,9 @@ __int64 __fastcall SystemSettings::MultiTasking::AltTabFilter::GetPossibleValues
     }
     while ( v8 != &off_1802B25C0 );
     v16 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-            v18,
+            (__int64)v18.Ptr,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-            a2);
+            (struct IInspectable *)a2);
     v5 = v16;
     if ( v16 < 0 )
     {

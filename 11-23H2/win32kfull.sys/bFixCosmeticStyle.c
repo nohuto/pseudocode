@@ -6,51 +6,51 @@
  *     <none>
  */
 
-_BOOL8 __fastcall bFixCosmeticStyle(__int64 a1)
+_BOOL8 __fastcall bFixCosmeticStyle(struct _LINEATTRS *a1)
 {
-  __int64 v1; // rdx
-  unsigned int v2; // r9d
+  PFLOAT_LONG pstyle; // rdx
+  ULONG cstyle; // r9d
   unsigned int v3; // eax
   __int64 v4; // r8
-  int v5; // r10d
+  int l; // r10d
 
-  v1 = *(_QWORD *)(a1 + 24);
-  if ( !v1 || (*(_DWORD *)a1 & 3) != 0 )
+  pstyle = a1->pstyle;
+  if ( !pstyle || (a1->fl & 3) != 0 )
   {
     return 1LL;
   }
-  v2 = *(_DWORD *)(a1 + 20);
+  cstyle = a1->cstyle;
   v3 = 0;
   v4 = 0LL;
-  if ( v2 <= 0x10 )
+  if ( cstyle <= 0x10 )
   {
-    if ( !v2 )
+    if ( !cstyle )
     {
       return 1LL;
     }
   }
   else
   {
-    *(_DWORD *)(a1 + 20) = 16;
+    a1->cstyle = 16;
   }
   do
   {
-    v5 = *(_DWORD *)(v1 + 4 * v4);
-    if ( v5 > 0 )
+    l = pstyle[v4].l;
+    if ( l > 0 )
     {
-      if ( v5 > 0x3FFF )
+      if ( l > 0x3FFF )
       {
-        *(_DWORD *)(v1 + 4 * v4) = 0x3FFF;
+        pstyle[v4].l = 0x3FFF;
       }
     }
     else
     {
-      *(_DWORD *)(v1 + 4 * v4) = 1;
+      pstyle[v4].l = 1;
     }
-    v1 = *(_QWORD *)(a1 + 24);
-    v3 += *(_DWORD *)(v1 + 4 * v4);
+    pstyle = a1->pstyle;
+    v3 += pstyle[v4].l;
     v4 = (unsigned int)(v4 + 1);
   }
-  while ( (unsigned int)v4 < *(_DWORD *)(a1 + 20) );
+  while ( (unsigned int)v4 < a1->cstyle );
   return v3 <= 0x3FFF;
 }

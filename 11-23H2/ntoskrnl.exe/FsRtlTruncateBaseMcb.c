@@ -25,7 +25,7 @@ void __stdcall FsRtlTruncateBaseMcb(PBASE_MCB Mcb, LONGLONG Vbn)
   v2 = Vbn;
   if ( (_DWORD)Vbn )
   {
-    if ( Mcb->PairCount && FsRtlFindLargeIndex((__int64)Mcb, Vbn - 1, (int *)&v10) )
+    if ( Mcb->PairCount && FsRtlFindLargeIndex(Mcb, Vbn - 1, (int *)&v10) )
     {
       v5 = v10;
       Mapping = Mcb->Mapping;

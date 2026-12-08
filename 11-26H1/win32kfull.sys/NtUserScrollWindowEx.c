@@ -36,7 +36,7 @@ __int64 __fastcall NtUserScrollWindowEx(
   __int64 v23; // [rsp+70h] [rbp-A8h]
   __int128 *v24; // [rsp+78h] [rbp-A0h]
   __int128 *v25; // [rsp+80h] [rbp-98h]
-  __int128 v26; // [rsp+88h] [rbp-90h] BYREF
+  struct tagRECT v26; // [rsp+88h] [rbp-90h] BYREF
   __int128 v27; // [rsp+A0h] [rbp-78h] BYREF
   __int128 v28; // [rsp+B0h] [rbp-68h] BYREF
   __int128 Source; // [rsp+C0h] [rbp-58h] BYREF

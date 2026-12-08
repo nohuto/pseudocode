@@ -65,10 +65,8 @@ __int64 __fastcall CWindowNode::RenderFlipExContent(
   struct D2D_RECT_F v31; // [rsp+88h] [rbp-78h] BYREF
   __int64 v32[2]; // [rsp+98h] [rbp-68h] BYREF
   _DWORD v33[10]; // [rsp+A8h] [rbp-58h] BYREF
-  float v34[5]; // [rsp+D0h] [rbp-30h] BYREF
-  float v35; // [rsp+E4h] [rbp-1Ch]
-  int v36; // [rsp+110h] [rbp+10h]
-  _BYTE v37[64]; // [rsp+120h] [rbp+20h] BYREF
+  float v34[20]; // [rsp+D0h] [rbp-30h] BYREF
+  _BYTE v35[64]; // [rsp+120h] [rbp+20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1A8h] [rbp+A8h]
 
   if ( (*((_BYTE *)this + 896) & 8) == 0 )
@@ -80,11 +78,11 @@ __int64 __fastcall CWindowNode::RenderFlipExContent(
   v29 = 0LL;
   v30 = 0;
   CWindowNode::GetFlipExSurfaceClipShape(this, (CShape **)&v29);
-  v36 = 0;
+  v34[16] = 0.0;
   *(_OWORD *)v28 = 0LL;
   v31 = 0LL;
   *(_OWORD *)v32 = 0LL;
-  EffectiveBounds = CWindowNode::GetEffectiveBounds((__int64)this, 1, &v29, (int *)v28, 0LL);
+  EffectiveBounds = CWindowNode::GetEffectiveBounds((__int64)this, 1, &v29, (struct D2D_RECT_F *)v28, 0LL);
   v9 = EffectiveBounds;
   if ( EffectiveBounds >= 0 )
   {
@@ -163,14 +161,14 @@ LABEL_31:
         v16 = v28[0];
         if ( !*((_QWORD *)v28[0] + 3) )
         {
-          CRectanglesShape::CRectanglesShape((CRectanglesShape *)v37, &v26);
+          CRectanglesShape::CRectanglesShape((CRectanglesShape *)v35, &v26);
           *(_QWORD *)&v25.left = 0LL;
           if ( v29 )
           {
             *(_QWORD *)&v26.right = 0LL;
             *(_QWORD *)&v26.left = &v25;
             v27 = 1;
-            v19 = CShape::Combine((CShape *)v37, v17, (char *)v29, 0LL, 1, (struct CShape **)&v26.right);
+            v19 = CShape::Combine((CShape *)v35, v17, (char *)v29, 0LL, 1, (struct CShape **)&v26.right);
             wil::details::out_param_t<std::unique_ptr<CShape>>::~out_param_t<std::unique_ptr<CShape>>((__int64)&v26);
             if ( v19 < 0 )
             {
@@ -182,7 +180,7 @@ LABEL_39:
                 (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\resources\\windownode.cpp",
                 (const char *)(unsigned int)v19);
               std::unique_ptr<CShape>::~unique_ptr<CShape>(&v25);
-              CRectanglesShape::~CRectanglesShape((CRectanglesShape *)v37);
+              CRectanglesShape::~CRectanglesShape((CRectanglesShape *)v35);
 LABEL_40:
               wil::com_ptr_t<CDrawListCache,wil::err_returncode_policy>::~com_ptr_t<CDrawListCache,wil::err_returncode_policy>((volatile signed __int32 **)v28);
               if ( v13 )
@@ -196,7 +194,7 @@ LABEL_40:
           }
           else
           {
-            v18 = (const struct CShape *)v37;
+            v18 = (const struct CShape *)v35;
           }
           v19 = CDrawingContext::FillShapeWithBitmap(
                   a2,
@@ -213,12 +211,12 @@ LABEL_40:
           CDrawListCache::Update(v16, a2, a3);
           CDrawListEntryBuilder::Reset(a3);
           std::unique_ptr<CShape>::~unique_ptr<CShape>(&v25);
-          CRectanglesShape::~CRectanglesShape((CRectanglesShape *)v37);
+          CRectanglesShape::~CRectanglesShape((CRectanglesShape *)v35);
         }
         COERCE_FLOAT(v21 = _mm_load_si128((const __m128i *)&_xmm).m128i_i32[0]);
         v33[0] = 0;
         if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(v34[0] - 1.0) & v21) >= 0.0000011920929
-          || COERCE_FLOAT(COERCE_UNSIGNED_INT(v35 - 1.0) & v21) >= 0.0000011920929 )
+          || COERCE_FLOAT(COERCE_UNSIGNED_INT(v34[5] - 1.0) & v21) >= 0.0000011920929 )
         {
           v33[0] = 2;
           v33[1] = 1;

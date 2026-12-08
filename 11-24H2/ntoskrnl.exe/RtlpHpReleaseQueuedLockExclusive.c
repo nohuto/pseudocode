@@ -22,27 +22,25 @@
 void __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
 {
   ULONG_PTR v2; // rsi
-  __int64 v3; // rbx
   struct _KTHREAD *CurrentThread; // r11
   _KLOCK_ENTRIES *KernelAbEntries; // r8
-  __int64 v6; // r9
   unsigned int i; // eax
-  char *v8; // r10
+  char *v7; // r10
+  __int64 v8; // rdx
   unsigned __int64 v9; // rbp
   struct _KPRCB *CurrentPrcb; // rcx
-  unsigned __int32 *SchedulerAssist; // r8
+  signed __int32 *SchedulerAssist; // r8
   struct _KTHREAD *v12; // rcx
   bool v13; // zf
-  unsigned __int32 v14; // eax
-  unsigned __int32 v15; // ett
+  signed __int32 v14; // eax
+  signed __int32 v15; // ett
   __int64 retaddr; // [rsp+38h] [rbp+0h]
 
   v2 = *(_QWORD *)(a2 + 8);
-  v3 = a2;
   if ( a1 )
   {
     v9 = *(unsigned __int8 *)(a2 + 16);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *(_DWORD *)v2 = 0;
     }
@@ -52,7 +50,7 @@ void __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
     }
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v9);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
     }
     __writecr8(v9);
   }
@@ -65,15 +63,14 @@ void __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
     CurrentThread = KeGetCurrentThread();
     _disable();
     KernelAbEntries = CurrentThread->KernelAbEntries;
-    v6 = v2 & 0x7FFFFFFFFFFFFFFCLL;
     for ( i = 0; i < KernelAbEntries->EntryCount; ++i )
     {
-      v8 = (char *)KernelAbEntries + 88 * i;
-      a2 = *((_QWORD *)v8 + 2);
-      if ( (a2 & 0x7FFFFFFFFFFFFFFCLL) == v6 && v8[26] && (a2 & 1) == 0 )
+      v7 = (char *)KernelAbEntries + 88 * i;
+      v8 = *((_QWORD *)v7 + 2);
+      if ( (v8 & 0x7FFFFFFFFFFFFFFCLL) == (v2 & 0x7FFFFFFFFFFFFFFCLL) && v7[26] && (v8 & 1) == 0 )
       {
-        v8[26] = 0;
-        KiAbEntryFreeAndEnableInterrupts(v8 + 16, CurrentThread, v2, 1LL, 0LL);
+        v7[26] = 0;
+        KiAbEntryFreeAndEnableInterrupts((__int64)(v7 + 16), (__int64)CurrentThread, v2, 1, 0LL);
         goto LABEL_17;
       }
     }
@@ -82,22 +79,20 @@ void __fastcall RtlpHpReleaseQueuedLockExclusive(int a1, __int64 a2)
       KeBugCheckEx(0x162u, (ULONG_PTR)CurrentThread, v2, 0LL, 0LL);
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    SchedulerAssist = (unsigned __int32 *)CurrentPrcb->SchedulerAssist;
+    SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
       v14 = *SchedulerAssist;
       do
       {
-        a2 = v14;
-        LODWORD(a2) = v14 & 0xFFDFFFFF;
         v15 = v14;
-        v14 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v14 & 0xFFDFFFFF, v14);
+        v14 = _InterlockedCompareExchange(SchedulerAssist, v14 & 0xFFDFFFFF, v14);
       }
       while ( v15 != v14 );
       if ( (v14 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb, a2, SchedulerAssist);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -106,8 +101,8 @@ LABEL_17:
     v13 = v12->SpecialApcDisable++ == -1;
     if ( v13 && ($782CF2A81CAEA01CE164638178FA3227 *)v12->ApcState.ApcListHead[0].Flink != &v12->152 )
     {
-      KiCheckForKernelApcDelivery(v12, a2, SchedulerAssist, v6);
+      KiCheckForKernelApcDelivery();
     }
   }
-  *(_QWORD *)(v3 + 8) = 0LL;
+  *(_QWORD *)(a2 + 8) = 0LL;
 }

@@ -55,7 +55,7 @@ void __fastcall RaidAdapterQueryDevicePowerCompletionRoutine(
   PEX_RUNDOWN_REF_CACHE_AWARE *v39; // [rsp+70h] [rbp-58h]
   GUID Guid; // [rsp+78h] [rbp-50h] BYREF
 
-  RaidAdapter = (PEX_RUNDOWN_REF_CACHE_AWARE *)GetRaidAdapter(DeviceObject);
+  RaidAdapter = (PEX_RUNDOWN_REF_CACHE_AWARE *)GetRaidAdapter((_DEVICE_OBJECT *)DeviceObject);
   v39 = RaidAdapter;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0

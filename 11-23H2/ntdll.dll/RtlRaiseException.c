@@ -64,7 +64,7 @@ void __stdcall RtlRaiseException(PEXCEPTION_RECORD ExceptionRecord)
   ExceptionRecord->ExceptionFlags |= 0x80u;
   v1 = 0LL;
   v3 = 1048587;
-  if ( !NtCurrentPeb()->BeingDebugged || (((unsigned __int64)qword_18019C3B8 >> 60) & 3) == 1 )
+  if ( !NtCurrentPeb()->BeingDebugged || ((unk_18019C3B8 >> 60) & 3) == 1 )
   {
     if ( SharedUserData.XState.EnabledFeatures )
     {
@@ -73,7 +73,7 @@ void __stdcall RtlRaiseException(PEXCEPTION_RECORD ExceptionRecord)
       {
         v4 = SharedUserData.XState.EnabledUserVisibleSupervisorFeatures | SharedUserData.XState.EnabledFeatures | 0x8000000000000000uLL;
         if ( ((SharedUserData.XState.EnabledUserVisibleSupervisorFeatures | SharedUserData.XState.EnabledFeatures) & 0x800) != 0
-          && (((unsigned __int64)qword_18019C3B8 >> 60) & 3) != 1 )
+          && ((unk_18019C3B8 >> 60) & 3) != 1 )
         {
           v4 = (SharedUserData.XState.EnabledUserVisibleSupervisorFeatures | SharedUserData.XState.EnabledFeatures) & 0x7FFFFFFFFFFFF7FFLL | 0x8000000000000000uLL;
         }

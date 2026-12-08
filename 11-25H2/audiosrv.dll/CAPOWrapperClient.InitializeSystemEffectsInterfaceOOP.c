@@ -24,7 +24,7 @@ __int64 __fastcall CAPOWrapperClient::InitializeSystemEffectsInterfaceOOP(
   struct IMMDeviceVtbl *lpVtbl; // rax
   int v12; // eax
   unsigned int v13; // edi
-  __int64 (__fastcall *v14)(__int64, LPVOID, struct _GUID *, __int128 *, int, enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001, bool, char *); // rax
+  __int64 (__fastcall *v14)(__int64, LPVOID, struct _GUID *, EVENT_DESCRIPTOR *, int, enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001, bool, char *); // rax
   __int64 v15; // rcx
   int v16; // eax
   void *v18; // rcx
@@ -34,7 +34,7 @@ __int64 __fastcall CAPOWrapperClient::InitializeSystemEffectsInterfaceOOP(
   LPVOID pv; // [rsp+50h] [rbp-B0h] BYREF
   BOOL fPending; // [rsp+58h] [rbp-A8h] BYREF
   LPVOID Context; // [rsp+60h] [rbp-A0h] BYREF
-  __int128 v25; // [rsp+70h] [rbp-90h] BYREF
+  EVENT_DESCRIPTOR v25; // [rsp+70h] [rbp-90h] BYREF
   LARGE_INTEGER PerformanceCount; // [rsp+80h] [rbp-80h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1C8h] [rbp+C8h]
 
@@ -42,7 +42,7 @@ __int64 __fastcall CAPOWrapperClient::InitializeSystemEffectsInterfaceOOP(
   fPending = 0;
   if ( InitOnceBeginInitialize(&`AudioSrvTelemetryProvider::Instance'::`2'::wrapper, 0, &fPending, &Context) && fPending )
   {
-    *(_QWORD *)&v25 = &`AudioSrvTelemetryProvider::Instance'::`2'::wrapper;
+    *(_QWORD *)&v25.Id = &`AudioSrvTelemetryProvider::Instance'::`2'::wrapper;
     Context = &qword_1801D5710;
     qword_1801D5710 = (__int64)&AudioSrvTelemetryProvider::`vftable';
     qword_1801D5718 = 0LL;
@@ -50,7 +50,7 @@ __int64 __fastcall CAPOWrapperClient::InitializeSystemEffectsInterfaceOOP(
     dword_1801D5724 = 0;
     qword_1801D5728 = (__int64)&`AudioSrvTelemetryProvider::StaticHandle::StaticHandle'::`2'::__hInner;
     atexit(_lambda_b4cb8953ddd9016186cd5ae31274160b_::_lambda_invoker_cdecl_);
-    DWORD2(v25) = 0;
+    LODWORD(v25.Keyword) = 0;
     wil::details::static_lazy<AudioSrvTelemetryProvider>::Completer::~Completer(&v25);
   }
   CPerfTracker::CPerfTracker(
@@ -93,9 +93,9 @@ LABEL_16:
     }
     goto LABEL_13;
   }
-  v14 = *(__int64 (__fastcall **)(__int64, LPVOID, struct _GUID *, __int128 *, int, enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001, bool, char *))(**((_QWORD **)this + 11) + 32LL);
+  v14 = *(__int64 (__fastcall **)(__int64, LPVOID, struct _GUID *, EVENT_DESCRIPTOR *, int, enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001, bool, char *))(**((_QWORD **)this + 11) + 32LL);
   v15 = *((_QWORD *)this + 11);
-  v25 = (__int128)*a4;
+  v25 = (EVENT_DESCRIPTOR)*a4;
   v16 = v14(v15, pv, a3, &v25, a5, a6, a7 != 0LL, (char *)this + 104);
   v13 = v16;
   if ( v16 < 0 )

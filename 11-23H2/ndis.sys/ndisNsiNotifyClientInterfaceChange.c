@@ -24,17 +24,17 @@
  *     WPP_RECORDER_SF_qL
  */
 
-char __fastcall ndisNsiNotifyClientInterfaceChange(__int64 a1, int a2, __int64 a3, __int16 a4)
+char ndisNsiNotifyClientInterfaceChange(struct _NDIS_IF_BLOCK *a1, int a2, __int64 a3, __int16 a4, ...)
 {
-  __int64 v4; // rbp
+  struct _NDIS_IF_COMPARTMENT_BLOCK *Compartment; // rbp
   char result; // al
   int v10; // edx
   __int64 v11; // xmm1_8
   __int64 v12; // [rsp+30h] [rbp-68h]
   _OWORD v13[4]; // [rsp+40h] [rbp-58h] BYREF
 
-  v4 = *(_QWORD *)(a1 + 1376);
-  result = ndisIsCompartmentEnumerable((const struct _NDIS_IF_COMPARTMENT_BLOCK *)v4);
+  Compartment = a1->Compartment;
+  result = ndisIsCompartmentEnumerable(Compartment);
   if ( result )
   {
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
@@ -47,11 +47,11 @@ char __fastcall ndisNsiNotifyClientInterfaceChange(__int64 a1, int a2, __int64 a
         (LPGUID)&WPP_b26d01b0bab2332eb15f1eb1befd6893_Traceguids,
         a1,
         v10);
-      v4 = *(_QWORD *)(a1 + 1376);
+      Compartment = a1->Compartment;
     }
     memset(v13, 0, sizeof(v13));
     *(_QWORD *)&v13[0] = ndisNsiSavedClientNpi;
-    *(_QWORD *)&v13[1] = a1 + 1312;
+    *(_QWORD *)&v13[1] = &a1->NetLuid;
     WORD4(v13[0]) = a4;
     HIDWORD(v13[0]) = a2;
     DWORD2(v13[1]) = 8;
@@ -65,7 +65,7 @@ char __fastcall ndisNsiNotifyClientInterfaceChange(__int64 a1, int a2, __int64 a
       v13[2] = *(_OWORD *)a3;
       *(_QWORD *)&v13[3] = v11;
     }
-    DWORD2(v13[3]) = *(_DWORD *)(v4 + 16);
+    DWORD2(v13[3]) = *((_DWORD *)Compartment + 4);
     result = (*(__int64 (__fastcall **)(_OWORD *))(qword_1C00F5B70 + 8))(v13);
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {

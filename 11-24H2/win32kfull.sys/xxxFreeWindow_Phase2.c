@@ -29,7 +29,7 @@
 
 void __fastcall xxxFreeWindow_Phase2(struct tagWND *a1, struct tagTHREADINFO *a2)
 {
-  unsigned __int16 v4; // si
+  __int64 v4; // rsi
   __int64 v5; // r8
   __int64 v6; // r9
   __int64 v7; // rdx
@@ -68,21 +68,21 @@ void __fastcall xxxFreeWindow_Phase2(struct tagWND *a1, struct tagTHREADINFO *a2
   __int64 v40; // [rsp+70h] [rbp-38h] BYREF
   __int64 v41; // [rsp+B0h] [rbp+8h] BYREF
 
-  xxxSendTransformableMessageTimeout(a1, 0x82u, 0, 0, 0LL, 1, 1);
+  xxxSendTransformableMessageTimeout((const struct tagTHREADINFO **)a1, 130LL, 0LL, 0LL, 0, 0, 0LL, 1u, 1);
   SetOrClrWF(0, a1, 0x440u, 0);
   v4 = *(_WORD *)(*((_QWORD *)a1 + 5) + 42LL) & 0x2FFF;
   AreUserModeMenusEnabled();
   v7 = 666LL;
-  if ( v4 >= 0x29Au && (*(_WORD *)(*((_QWORD *)a1 + 5) + 42LL) & 0x4000) == 0 )
+  if ( (unsigned __int16)v4 >= 0x29Au && (*(_WORD *)(*((_QWORD *)a1 + 5) + 42LL) & 0x4000) == 0 )
   {
-    if ( v4 > 0x2A0u )
+    if ( (unsigned __int16)v4 > 0x2A0u )
     {
-      if ( v4 > 0x2AAu )
+      if ( (unsigned __int16)v4 > 0x2AAu )
       {
         goto LABEL_15;
       }
     }
-    else if ( v4 != 666 && v4 != 672 )
+    else if ( (_WORD)v4 != 666 && (_WORD)v4 != 672 )
     {
       UserSessionState = W32GetUserSessionState(672LL);
       (*(void (__fastcall **)(struct tagWND *, __int64, _QWORD, _QWORD, _QWORD))(UserSessionState
@@ -99,17 +99,17 @@ LABEL_15:
     }
     if ( (_InterlockedCompareExchange((volatile signed __int32 *)a2 + 134, 0, 0) & 1) == 0 )
     {
-      if ( v4 == 666 )
+      if ( (_WORD)v4 == 666 )
       {
         v9 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(672LL) + 21056) + 7592LL);
       }
-      else if ( v4 == 672 )
+      else if ( (_WORD)v4 == 672 )
       {
         v9 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(672LL) + 21056) + 7600LL);
       }
       else
       {
-        v9 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(672LL) + 21056) + 8LL * v4 - 4608);
+        v9 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(672LL) + 21056) + 8LL * (unsigned __int16)v4 - 4608);
       }
       SfnDWORD((__int64 *)a1, 112LL, 0LL, 0LL, 0LL, v9);
     }

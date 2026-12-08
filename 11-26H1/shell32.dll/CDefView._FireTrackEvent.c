@@ -54,7 +54,7 @@ void __fastcall CDefView::_FireTrackEvent(CDefView *this, int a2, int a3)
       (*(void (__fastcall **)(void *, _QWORD))(*(_QWORD *)ppvOut + 32LL))(ppvOut, (unsigned int)v10);
     }
     v5 = *(void (__fastcall **)(void *, _QWORD))(*(_QWORD *)ppvOut + 24LL);
-    ItemCount = IListControl_GetItemCount(*((_QWORD *)this + 162), 0LL);
+    ItemCount = IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 162), 0LL);
     v5(ppvOut, ItemCount);
     (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
   }

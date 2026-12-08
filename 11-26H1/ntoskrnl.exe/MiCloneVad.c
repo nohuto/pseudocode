@@ -26,7 +26,7 @@ __int64 __fastcall MiCloneVad(const __m128i *a1)
   __int64 v9; // rdx
   unsigned __int64 NextPageTable; // r14
   unsigned __int64 v11; // rbp
-  __int64 v12; // rcx
+  _KPROCESS *v12; // rcx
   unsigned __int64 v13; // r15
   KIRQL v14; // al
   __int64 v15; // rdx
@@ -48,7 +48,7 @@ __int64 __fastcall MiCloneVad(const __m128i *a1)
   v20 = v7;
   do
   {
-    v8 = MiLockWorkingSetShared(a1[2].m128i_i64[0]);
+    v8 = MiLockWorkingSetShared((_KPROCESS *)a1[2].m128i_i64[0]);
     a1[2].m128i_i8[8] = v8;
     NextPageTable = MiGetNextPageTable(updated, v6, v8, 0, &v19);
     if ( NextPageTable )
@@ -88,7 +88,7 @@ __int64 __fastcall MiCloneVad(const __m128i *a1)
       {
         break;
       }
-      v12 = a1[2].m128i_i64[0];
+      v12 = (_KPROCESS *)a1[2].m128i_i64[0];
       v13 = updated & 0xFFFFFFFFFFFFF000uLL | 0xFF8;
       a1[19].m128i_i64[1] = a1[5].m128i_i64[1];
       a1[19].m128i_i64[0] = updated;

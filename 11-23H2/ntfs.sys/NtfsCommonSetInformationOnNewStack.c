@@ -20,7 +20,7 @@ __int64 __fastcall NtfsCommonSetInformationOnNewStack(_LIST_ENTRY *a1, _IRP *a2)
   v8[0] = a1;
   v8[1] = a2;
   v9 = 0LL;
-  v4 = KeExpandKernelStackAndCalloutEx(NtfsCommonSetInformationCallout, v8, 0x6000uLL, 0, 0LL);
+  v4 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)NtfsCommonSetInformationCallout, v8, 0x6000uLL, 0, 0LL);
   v5 = v4;
   if ( v4 >= 0 )
   {

@@ -13,23 +13,23 @@
 
 void __fastcall SmcStoreSlotAbort(__int64 a1, __int64 a2, int a3)
 {
-  unsigned __int64 *v3; // rdi
+  _EX_RUNDOWN_REF *v3; // rdi
   struct _KTHREAD *CurrentThread; // rax
   struct _PRIVILEGE_SET *v6; // rbp
 
-  v3 = (unsigned __int64 *)(a1 + 160);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 160);
   if ( !a3 )
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    ExAcquirePushLockExclusiveEx(v3, 0);
+    ExAcquirePushLockExclusiveEx(&v3->Count, 0);
   }
   *(_DWORD *)(a2 + 4) &= ~4u;
   v6 = *(struct _PRIVILEGE_SET **)(a2 + 8);
   *(_QWORD *)(a2 + 8) = 0LL;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v3);
+    ExfTryToWakePushLock(v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
   KeLeaveCriticalRegion();

@@ -21,7 +21,7 @@ __int64 __fastcall CreateRegistryLinksForMachine(__int16 a1)
   __int16 v9; // di
   __int16 v10; // bx
   USHORT v11; // di
-  USHORT v12; // bx
+  __int64 v12; // rbx
   WCHAR *Heap; // rax
   WCHAR *v14; // rax
   _UNICODE_STRING DestinationString; // [rsp+20h] [rbp-20h] BYREF
@@ -55,8 +55,8 @@ __int64 __fastcall CreateRegistryLinksForMachine(__int16 a1)
       }
       v10 = 2 * v9;
       v11 = v6->MaximumLength + 2 * v9;
-      v12 = p_DestinationString->MaximumLength + v10;
-      Heap = (WCHAR *)RtlAllocateHeap(*(PVOID *)(*(_QWORD *)&KeGetPcr()->MajorVersion + 48LL), 0, v12);
+      v12 = (unsigned __int16)(p_DestinationString->MaximumLength + v10);
+      Heap = (WCHAR *)RtlAllocateHeap(*(PVOID *)(*(_QWORD *)&KeGetPcr()->MajorVersion + 48LL), 0, (unsigned __int16)v12);
       *(_QWORD *)&DestinationString.Length = 0LL;
       DestinationString.MaximumLength = v12;
       DestinationString.Buffer = Heap;

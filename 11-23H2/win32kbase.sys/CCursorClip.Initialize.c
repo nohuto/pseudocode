@@ -126,7 +126,7 @@ LABEL_19:
   *(_DWORD *)(Pool2 + 272) = 0;
   *(_WORD *)(Pool2 + 276) = 0;
   *(_QWORD *)(Pool2 + 280) = 0LL;
-  gpCursorClip = Pool2;
+  gpCursorClip = (CCursorClip *)Pool2;
   RegisterCoreMsgProviderPreferences(
     0LL,
     0,

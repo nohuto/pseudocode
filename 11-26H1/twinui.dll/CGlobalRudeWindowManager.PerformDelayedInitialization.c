@@ -125,7 +125,7 @@ __int64 __fastcall CGlobalRudeWindowManager::PerformDelayedInitialization(CGloba
     LODWORD(v18) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x128,
-                     (unsigned int)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
+                     (__int64)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
                      v10);
     return (unsigned int)v18;
   }

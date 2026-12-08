@@ -110,7 +110,7 @@ LABEL_11:
   result = DynamicLock_Release(*(_QWORD *)(a1 + 112));
   if ( v4 )
   {
-    return Controller_RaiseAndTrackIrql(*(_QWORD *)(a1 + 8));
+    LOBYTE(result) = Controller_RaiseAndTrackIrql(*(_QWORD *)(a1 + 8));
   }
   return result;
 }

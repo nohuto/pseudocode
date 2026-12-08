@@ -19,6 +19,6 @@ struct wil::details::IFailureCallback *__fastcall tip::test_watcher<_tip_Context
     a1,
     0LL,
     *a2 != 0LL);
-  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)a1 + 6, a2);
+  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)a1 + 3, a2);
   return a1;
 }

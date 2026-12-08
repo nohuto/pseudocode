@@ -27,7 +27,7 @@ NTSTATUS IoDecrementKeepAliveCount(PFILE_OBJECT FileObject, PEPROCESS Process)
 
   v12 = 0;
   v13 = 0LL;
-  v2 = IopAdjustFileObjectKeepAliveCount((__int64)FileObject, (__int64)Process, 0, &v12, &v13);
+  v2 = IopAdjustFileObjectKeepAliveCount(FileObject, (__int64)Process, 0, &v12, &v13);
   if ( v2 >= 0 && !v12 )
   {
     v3 = KeAcquireSpinLockRaiseToDpc(qword_140C5DE90);
@@ -38,7 +38,7 @@ NTSTATUS IoDecrementKeepAliveCount(PFILE_OBJECT FileObject, PEPROCESS Process)
     {
       if ( qword_140C5DEC0 )
       {
-        KeAlertThread(qword_140C5DEC0, 0);
+        KeAlertThread((struct _KTHREAD *)qword_140C5DEC0, 0);
       }
     }
     else

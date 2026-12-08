@@ -32,7 +32,7 @@ void __fastcall XamlLauncher::SearchShowRequested__ResumeCoro_1(char *a1)
   __int64 *v3; // rcx
   __int64 v4; // r8
   volatile signed __int32 **v5; // rcx
-  __int64 *v6; // r13
+  RTL_SRWLOCK *v6; // r13
   __int64 *v7; // rax
   HWND v8; // rbx
   HMONITOR v9; // rax
@@ -79,7 +79,7 @@ void __fastcall XamlLauncher::SearchShowRequested__ResumeCoro_1(char *a1)
       case 4:
 LABEL_10:
         winrt::impl::apartment_awaiter::await_resume((winrt::impl::apartment_awaiter *)(a1 + 32));
-        v6 = (__int64 *)(*((_QWORD *)a1 + 26) + 224LL);
+        v6 = (RTL_SRWLOCK *)(*((_QWORD *)a1 + 26) + 224LL);
         v7 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
                v6,
                (_QWORD *)a1 + 6);
@@ -138,21 +138,21 @@ LABEL_10:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 152));
         LOBYTE(v17) = 1;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          v6,
+          (struct IUnknown *)v6,
           v17);
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::Show((__int64 *)a1 + 2);
         if ( *((_QWORD *)a1 + 3) )
         {
           winrt::com_ptr<XamlLauncher>::unconditional_release_ref((volatile signed __int32 **)a1 + 3);
         }
-        goto LABEL_9;
+        goto LABEL_19;
       case 5:
         v5 = (volatile signed __int32 **)(a1 + 24);
         if ( *((_QWORD *)a1 + 3) )
         {
           winrt::com_ptr<XamlLauncher>::unconditional_release_ref(v5);
         }
-LABEL_9:
+LABEL_19:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));
 LABEL_20:
         *((_QWORD *)a1 + 26) = a1 + 9;
@@ -170,6 +170,6 @@ LABEL_20:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

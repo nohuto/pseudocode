@@ -93,7 +93,7 @@ __int64 __fastcall CToastCenterExperienceManager::PositionView(CToastCenterExper
   float v47; // [rsp+44h] [rbp-BCh] BYREF
   std::_Ref_count_base *v48[2]; // [rsp+48h] [rbp-B8h] BYREF
   int v49; // [rsp+58h] [rbp-A8h] BYREF
-  __int128 v50; // [rsp+60h] [rbp-A0h] BYREF
+  RECT v50; // [rsp+60h] [rbp-A0h] BYREF
   __int128 v51; // [rsp+70h] [rbp-90h] BYREF
   struct tagRECT rcMonitor; // [rsp+80h] [rbp-80h] BYREF
   tagMONITORINFO mi; // [rsp+90h] [rbp-70h] BYREF
@@ -131,8 +131,8 @@ LABEL_60:
     *(float *)&pt[1].y = (float)(rcMonitor.bottom - rcMonitor.top);
     v6 = (__int64 *)*((_QWORD *)this + 97);
     v7 = *v6;
-    v50 = *(_OWORD *)&pt[0].x;
-    v8 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, __int128 *))(v7 + 64))(
+    v50 = *(RECT *)&pt[0].x;
+    v8 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, RECT *))(v7 + 64))(
            v6,
            *((_QWORD *)this + 15),
            *((_QWORD *)this + 16),
@@ -174,7 +174,7 @@ LABEL_60:
             &v50);
           rcMonitor.left = mi.rcMonitor.left;
           rcMonitor.right = mi.rcMonitor.right;
-          rcMonitor.bottom = (int)(float)(*((float *)&v50 + 3) + *((float *)&v50 + 1));
+          rcMonitor.bottom = (int)(float)(*(float *)&v50.bottom + *(float *)&v50.top);
         }
         else
         {
@@ -236,7 +236,7 @@ LABEL_60:
           if ( v23 )
           {
             tip::details::test_common_data<1>::end_update(*(_QWORD *)&v23 + 8LL);
-            std::shared_ptr<PeoplePaneViewInfo>::reset(pt);
+            std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)pt);
             v24 = (std::_Ref_count_base *)pt[1];
           }
           if ( v24 )

@@ -13,7 +13,7 @@ void __fastcall ExePathToAppIdMapping::SaveAppIdForExePath(PSRWLOCK SRWLock, cha
 
   AcquireSRWLockExclusive(SRWLock);
   std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Emplace<std::wstring const &,std::wstring const &>(
-    (__int64 *)&SRWLock[1],
+    SRWLock + 1,
     (__int64)v6,
     a2,
     a3);

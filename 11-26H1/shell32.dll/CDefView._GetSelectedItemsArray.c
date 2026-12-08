@@ -22,7 +22,7 @@ _BOOL8 __fastcall CDefView::_GetSelectedItemsArray(CDefView *this, int **a2, int
 
   *a3 = 0;
   *a2 = 0LL;
-  ItemCount = IListControl_GetItemCount(*((_QWORD *)this + 162), 1LL);
+  ItemCount = IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 162), 1LL);
   v7 = ItemCount;
   if ( ItemCount )
   {

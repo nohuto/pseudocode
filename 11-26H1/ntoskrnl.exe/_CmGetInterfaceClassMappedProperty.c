@@ -21,7 +21,7 @@ __int64 __fastcall CmGetInterfaceClassMappedProperty(
         ULONG a8,
         _DWORD *a9)
 {
-  HANDLE v9; // r10
+  void *v9; // r10
   _DWORD *v10; // r14
   const WCHAR *v11; // rdi
   __int64 v12; // r11
@@ -29,7 +29,7 @@ __int64 __fastcall CmGetInterfaceClassMappedProperty(
   int i; // edx
   __int64 v16; // rcx
   void *v17; // rdi
-  unsigned int v18; // r14d
+  ULONG v18; // r14d
   __int64 v19; // rax
   __int64 v20; // rax
   __int64 v21; // rax
@@ -39,7 +39,7 @@ __int64 __fastcall CmGetInterfaceClassMappedProperty(
   int j; // edx
   __int64 v27; // rcx
   NTSTATUS v28; // edi
-  unsigned int v29; // [rsp+40h] [rbp-40h] BYREF
+  ULONG v29; // [rsp+40h] [rbp-40h] BYREF
   HANDLE v30; // [rsp+48h] [rbp-38h] BYREF
   int v31; // [rsp+50h] [rbp-30h] BYREF
   HANDLE Handle; // [rsp+58h] [rbp-28h] BYREF
@@ -210,7 +210,7 @@ LABEL_26:
                                  a1,
                                  (__int64)v11,
                                  v9,
-                                 a5,
+                                 (const DEVPROPKEY *)a5,
                                  v10,
                                  v12,
                                  a8,

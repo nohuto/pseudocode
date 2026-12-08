@@ -38,6 +38,6 @@ void __fastcall CProjectedShadowScene::~CProjectedShadowScene(CProjectedShadowSc
     CBaseObject::Release(v5);
   }
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 6);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 5);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 5);
   *(_QWORD *)this = &CGlassColorizationResources::`vftable';
 }

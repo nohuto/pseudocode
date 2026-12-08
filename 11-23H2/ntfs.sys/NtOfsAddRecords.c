@@ -45,8 +45,7 @@ void __fastcall NtOfsAddRecords(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int64
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC00000BD, 0x2D046Cu);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741635, 0, 0, 2950252LL);
-      break;
+      NtfsRaiseStatusInternal(a1, 0xC00000BD, 0LL, 0LL, 2950252LL);
     }
     WORD5(v8) = *(_WORD *)a4;
     LOWORD(v8) = ((*(_WORD *)a4 + 3) & 0xFFFC) + 16;

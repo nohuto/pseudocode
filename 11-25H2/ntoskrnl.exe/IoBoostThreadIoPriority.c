@@ -38,7 +38,7 @@
 void __fastcall IoBoostThreadIoPriority(KSPIN_LOCK *a1, int a2, int a3)
 {
   char v5; // r15
-  unsigned __int64 v6; // r14
+  __int64 v6; // r14
   unsigned int v7; // r13d
   KIRQL v8; // al
   unsigned __int64 v9; // rdi
@@ -100,7 +100,7 @@ void __fastcall IoBoostThreadIoPriority(KSPIN_LOCK *a1, int a2, int a3)
         KxReleaseSpinLock((volatile signed __int64 *)a1 + 195);
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v9);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
         }
         __writecr8(v9);
         return;
@@ -113,7 +113,7 @@ void __fastcall IoBoostThreadIoPriority(KSPIN_LOCK *a1, int a2, int a3)
   v11 = 8LL;
   do
   {
-    v12 = ExReferenceCallBackBlock((signed __int64 *)((char *)&IopUpdatePriorityCallbackRoutine + v10 * 8));
+    v12 = ExReferenceCallBackBlock(&IopUpdatePriorityCallbackRoutine[v10]);
     RunRef[v10] = v12;
     if ( v12 )
     {
@@ -320,18 +320,15 @@ LABEL_18:
   }
   do
   {
-    v18 = RunRef[v6 / 8];
+    v18 = RunRef[v6];
     if ( v18 )
     {
-      _m_prefetchw((char *)&IopUpdatePriorityCallbackRoutine + v6);
-      v19 = *(_QWORD *)((char *)&IopUpdatePriorityCallbackRoutine + v6);
+      _m_prefetchw(&IopUpdatePriorityCallbackRoutine[v6]);
+      v19 = IopUpdatePriorityCallbackRoutine[v6];
       while ( ((unsigned __int64)v18 ^ v19) < 0xF )
       {
         v20 = v19;
-        v19 = _InterlockedCompareExchange64(
-                (volatile signed __int64 *)((char *)&IopUpdatePriorityCallbackRoutine + v6),
-                v19 + 1,
-                v19);
+        v19 = _InterlockedCompareExchange64(&IopUpdatePriorityCallbackRoutine[v6], v19 + 1, v19);
         if ( v20 == v19 )
         {
           goto LABEL_26;
@@ -340,7 +337,7 @@ LABEL_18:
       ExReleaseRundownProtection_0(v18);
     }
 LABEL_26:
-    v6 += 8LL;
+    ++v6;
     --v13;
   }
   while ( v13 );

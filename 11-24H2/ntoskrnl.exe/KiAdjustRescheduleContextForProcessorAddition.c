@@ -12,10 +12,10 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(unsigned __int8 *a
 {
   union _KISOLATION_UNIT_LOCK_HANDLE *v4; // r8
   unsigned __int8 *v5; // rbx
-  __int64 v6; // rcx
+  struct _KTHREAD *v6; // rcx
   unsigned __int64 v7; // rax
   __int64 v8; // r11
-  __int64 v9; // r10
+  struct _KTHREAD *v9; // r10
   __int64 v10; // rcx
   unsigned __int8 v11; // al
   char v12; // al
@@ -30,20 +30,20 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(unsigned __int8 *a
   int v21; // ecx
   __int64 v22; // r9
   __int64 v23; // r10
-  __int64 v25; // [rsp+40h] [rbp+18h] BYREF
+  struct _SINGLE_LIST_ENTRY v25; // [rsp+40h] [rbp+18h] BYREF
 
-  v25 = a3;
+  v25.Next = (struct _SINGLE_LIST_ENTRY *)a3;
   v4 = (union _KISOLATION_UNIT_LOCK_HANDLE *)(unsigned __int8)(*a1 + 1);
   v5 = &a1[40 * *a1];
   *a1 = (unsigned __int8)v4;
   KiStartRescheduleContextEntry((struct _KI_RESCHEDULE_CONTEXT_ENTRY *)(v5 + 16), a2, v4, 0LL);
-  v6 = *((_QWORD *)v5 + 5);
-  v25 = 0LL;
-  v7 = v6 - 1;
+  v6 = (struct _KTHREAD *)*((_QWORD *)v5 + 5);
+  v25.Next = 0LL;
+  v7 = (unsigned __int64)&v6[-1].Padding[4] + 7;
   if ( *((_DWORD *)a1 + 1) )
   {
     v8 = *((_QWORD *)a1 + 4);
-    v9 = *(_QWORD *)(*((_QWORD *)v5 + 2) + 36480LL);
+    v9 = *(struct _KTHREAD **)(*((_QWORD *)v5 + 2) + 36480LL);
     if ( v7 <= 0xFFFFFFFFFFFFFFFCuLL && !KiIsPrcbThread(v6) )
     {
       if ( (v5[49] & 1) != 0 )
@@ -59,7 +59,7 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(unsigned __int8 *a
     v12 = (v11 & 0xFD ^ (2 * ((*(_DWORD *)(v8 + 120) & 2) != 0))) & 0xE3 | 4;
     v13 = v12 | 0x20;
     v14 = v12 & 0xDF;
-    if ( v8 == v9 )
+    if ( (struct _KTHREAD *)v8 == v9 )
     {
       v13 = v14;
     }
@@ -92,7 +92,7 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(unsigned __int8 *a
     v5[49] &= ~1u;
     *((_QWORD *)v5 + 5) = v18;
     v5[48] = (v20 & 0xFD ^ (2 * ((v21 & 2) != 0))) & 0xC3 | 4;
-    LOBYTE(v15) = KiIsPrcbThread(v18);
+    LOBYTE(v15) = KiIsPrcbThread((struct _KTHREAD *)v18);
     if ( !(_BYTE)v15 )
     {
       v15 = *(_DWORD *)(v23 + 36);

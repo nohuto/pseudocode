@@ -17,7 +17,13 @@
  *     MiUnlockWorkingSetShared
  */
 
-__int64 __fastcall MiCheckCommitReleaseFromVad(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5, _QWORD *a6)
+__int64 __fastcall MiCheckCommitReleaseFromVad(
+        __int64 a1,
+        struct _EPROCESS *a2,
+        __int64 a3,
+        __int64 a4,
+        int a5,
+        _QWORD *a6)
 {
   __int64 v6; // r14
   unsigned __int64 v8; // r11
@@ -29,7 +35,7 @@ __int64 __fastcall MiCheckCommitReleaseFromVad(__int64 a1, __int64 a2, __int64 a
   __int64 NextPageTable; // rax
   unsigned __int64 v16; // rbx
   unsigned __int64 v17; // r8
-  __int64 v18; // r8
+  _RTL_BALANCED_NODE *v18; // r8
   unsigned __int64 v19; // r13
   unsigned __int64 v20; // r14
   __int64 v21; // r15
@@ -63,7 +69,7 @@ __int64 __fastcall MiCheckCommitReleaseFromVad(__int64 a1, __int64 a2, __int64 a
   v42 = 8 * ((*(unsigned int *)(a4 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a4 + 33) << 32)) & 0xFFFFFFFFFLL)
       - 0x98000000000LL;
   v12 = v42;
-  v45 = MiLockWorkingSetShared(a3);
+  v45 = MiLockWorkingSetShared((_KPROCESS *)a3);
   v14 = v45;
   if ( v11 <= v42 )
   {
@@ -167,9 +173,9 @@ LABEL_63:
         LOBYTE(v33) = MiIsPrototypePteVadLookup(v22);
         if ( v33 || (v22 & 0x800) == 0 )
         {
-          if ( *(_QWORD *)(a2 + 640) == v18
+          if ( a2->CloneRoot.Root == v18
             || (PrototypePteDirect = MiGetPrototypePteDirect(v22),
-                CloneAddress = MiLocateCloneAddress(a2, PrototypePteDirect),
+                CloneAddress = MiLocateCloneAddress((__int64)a2, PrototypePteDirect),
                 v18 = 0LL,
                 !CloneAddress) )
           {
@@ -253,11 +259,11 @@ LABEL_61:
     {
       goto LABEL_61;
     }
-    if ( *(_QWORD *)(a2 + 640) == v18 )
+    if ( a2->CloneRoot.Root == v18 )
     {
       goto LABEL_56;
     }
-    v29 = MiLocateCloneAddress(a2, *(_QWORD *)(48 * v28 - 0x220000000000LL + 8) | 0x8000000000000000uLL);
+    v29 = MiLocateCloneAddress((__int64)a2, *(_QWORD *)(48 * v28 - 0x220000000000LL + 8) | 0x8000000000000000uLL);
     v18 = 0LL;
     v30 = v29 == 0LL;
     goto LABEL_55;

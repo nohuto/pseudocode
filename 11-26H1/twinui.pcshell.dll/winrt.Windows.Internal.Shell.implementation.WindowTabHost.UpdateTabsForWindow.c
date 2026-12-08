@@ -63,7 +63,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   char v23; // r8
   __int64 v24; // rax
   PVOID v25; // rdx
-  RTL_SRWLOCK *v26; // [rsp+40h] [rbp-88h] BYREF
+  struct IUnknown v26; // [rsp+40h] [rbp-88h] BYREF
   __int128 v27; // [rsp+48h] [rbp-80h] BYREF
   __int64 v28; // [rsp+58h] [rbp-70h]
   __int64 *v29; // [rsp+60h] [rbp-68h] BYREF
@@ -141,7 +141,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
         }
         return;
       }
-      wil::AcquireSRWLockExclusive(&v26, v3);
+      wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v26, v3);
       winrt::impl::consume_Windows_Internal_UI_Shell_IWindowTabDataModel<winrt::Windows::Internal::UI::Shell::IWindowTabDataModel>::TabsChanged(
         (__int64 **)&v36,
         &v29,
@@ -176,7 +176,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
         v24,
         *((_DWORD *)this + 198),
         1uLL);
-      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v26);
+      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)&v26);
       winrt::Windows::Internal::Shell::implementation::WindowTabHost::SyncGlobalTabOrder(
         (RTL_SRWLOCK *)this,
         (__int64)v37,
@@ -265,7 +265,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xAE,
-      (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
       v13);
   }
 }

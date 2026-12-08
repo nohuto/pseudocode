@@ -26,7 +26,7 @@ void __fastcall xxxDW_SendDestroyMessages(const struct tagWND *a1)
   __int64 v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // rcx
-  __int64 v10; // rsi
+  const struct tagWND *v10; // rsi
   __int64 v11; // rbx
   struct tagTHREADINFO *v12; // rax
   __int64 v13; // rdx
@@ -60,20 +60,20 @@ void __fastcall xxxDW_SendDestroyMessages(const struct tagWND *a1)
   PtiCurrent();
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 232LL) & 0x20) != 0 )
   {
-    xxxSendMessage(a1, 626LL, 0LL, 0LL);
+    xxxSendMessage((_SLIST_HEADER **)a1, 626LL, 0LL, 0LL);
     *(_BYTE *)(*((_QWORD *)a1 + 5) + 232LL) &= ~0x20u;
   }
-  xxxSendMessage(a1, 2LL, 0LL, 0LL);
-  v10 = *((_QWORD *)a1 + 14);
+  xxxSendMessage((_SLIST_HEADER **)a1, 2LL, 0LL, 0LL);
+  v10 = (const struct tagWND *)*((_QWORD *)a1 + 14);
   while ( v10 )
   {
-    v11 = *(_QWORD *)(v10 + 88);
+    v11 = *((_QWORD *)v10 + 11);
     v12 = PtiCurrent();
     Win32HM_LockIntoThread<1>((__int64)v12, v11, (__int64 *)BugCheckParameter3);
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v18, v10);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v18, (__int64)v10);
     xxxDW_SendDestroyMessages(v10);
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v18, v13);
-    v10 = v11;
+    v10 = (const struct tagWND *)v11;
     if ( !Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v14) )
     {
       Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v15);

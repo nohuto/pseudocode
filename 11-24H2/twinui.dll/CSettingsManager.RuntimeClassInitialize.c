@@ -32,8 +32,8 @@ __int64 __fastcall CSettingsManager::RuntimeClassInitialize(
   unsigned int v20; // [rsp+88h] [rbp+58h] BYREF
 
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 2,
-    (__int64)a2);
+    (RTL_SRWLOCK *)this + 2,
+    (struct IWICBitmapSource *)a2);
   v19 = 0;
   if ( (int)SHRegGetBOOLWithREGSAM(
               HKEY_CURRENT_USER,

@@ -42,7 +42,7 @@ __int64 __fastcall MiMakeLargePageTable(__int64 a1, unsigned __int64 a2, int a3)
   __int64 result; // rax
   ULONG_PTR ContainingPageTable; // [rsp+30h] [rbp-48h]
   __int64 *v29; // [rsp+38h] [rbp-40h]
-  unsigned int v30; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v30; // [rsp+80h] [rbp+8h] BYREF
   __int64 *v31; // [rsp+98h] [rbp+20h]
 
   v3 = *(_QWORD *)(a1 + 184);
@@ -99,7 +99,7 @@ __int64 __fastcall MiMakeLargePageTable(__int64 a1, unsigned __int64 a2, int a3)
   MiSimpleUnlinkPageEx((__int64)v13, v14);
   v16 = 48 * v14 - 0x220000000000LL;
   ContainingPageTable = MiGetContainingPageTable(a2);
-  v30 = 0;
+  v30.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v16 + 24), 0x3FuLL) )
   {
     do
@@ -147,7 +147,7 @@ __int64 __fastcall MiMakeLargePageTable(__int64 a1, unsigned __int64 a2, int a3)
   if ( v19 | v18 )
   {
     v25 = 48 * ContainingPageTable - 0x220000000000LL;
-    v30 = 0;
+    v30.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v25 + 24), 0x3FuLL) )
     {
       do

@@ -13,7 +13,7 @@ _DWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_Tran
         _QWORD *a1,
         _DWORD *a2,
         _QWORD *a3,
-        unsigned int *a4,
+        POINT *a4,
         _QWORD *a5,
         _QWORD *a6,
         __int64 a7)
@@ -26,7 +26,7 @@ _DWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_Tran
   v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, __int64, char, _DWORD *))(*(_QWORD *)*a1 + 48LL))(
          *a1,
          *a3,
-         *a4,
+         (unsigned int)a4->x,
          *a5,
          *a6,
          a7,

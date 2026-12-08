@@ -12,9 +12,9 @@
 char *__fastcall std::vector<_tagpropertykey>::_Emplace_reallocate<_tagpropertykey const &>(
         const void **a1,
         _BYTE *a2,
-        __int64 a3)
+        const struct _tagpropertykey *a3)
 {
-  __int64 v6; // r14
+  signed __int64 v6; // r14
   unsigned __int64 v7; // rax
   unsigned __int64 v8; // r15
   unsigned __int64 v9; // rcx
@@ -64,8 +64,8 @@ char *__fastcall std::vector<_tagpropertykey>::_Emplace_reallocate<_tagpropertyk
   try
   {
     v14 = &v12[20 * v6];
-    *(_OWORD *)v14 = *(_OWORD *)a3;
-    *((_DWORD *)v14 + 4) = *(_DWORD *)(a3 + 16);
+    *(GUID *)v14 = a3->fmtid;
+    *((_DWORD *)v14 + 4) = a3->pid;
     v15 = a1[1];
     v16 = *a1;
     v17 = v12;

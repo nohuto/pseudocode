@@ -21,7 +21,7 @@ __int64 __fastcall LibraryAddLocations(struct IShellItem *a1, __int64 a2, __int6
 {
   __int64 v4; // r14
   _BOOL8 v7; // r12
-  HRESULT Instance; // ebx
+  int Instance; // ebx
   __int64 v9; // rax
   struct IShellItem *v10; // rdi
   int v11; // esi
@@ -99,8 +99,7 @@ LABEL_34:
       ;
     }
     AutoIndexLocation(v23);
-    if ( (unsigned int)CanIndexLocationCheckPolicy(v23, (enum AIETYPE *)&v19)
-      || (unsigned int)IsFastLocation((__int64)v23, 0) )
+    if ( (unsigned int)CanIndexLocationCheckPolicy(v23, (enum AIETYPE *)&v19) || (unsigned int)IsFastLocation(v23, 0) )
     {
       v15 = 1;
     }

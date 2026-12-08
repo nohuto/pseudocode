@@ -42,7 +42,13 @@ void __fastcall PciBus_SendWWPassive(__int64 a1)
   {
     v3.SystemState = *(_SYSTEM_POWER_STATE *)(a1 + 388);
   }
-  PoRequestPowerIrp(*(PDEVICE_OBJECT *)(a1 + 264), 0, v3, PciBus_WaitWakeCompletion, (PVOID)a1, (PIRP *)(a1 + 416));
+  PoRequestPowerIrp(
+    *(PDEVICE_OBJECT *)(a1 + 264),
+    0,
+    v3,
+    (PREQUEST_POWER_COMPLETE)PciBus_WaitWakeCompletion,
+    (PVOID)a1,
+    (PIRP *)(a1 + 416));
   PciBus_WakeStateM(a1, 3LL, v4);
   if ( *(_QWORD *)(a1 + 104) )
   {

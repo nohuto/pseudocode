@@ -116,9 +116,7 @@ LABEL_36:
           v10 = KnownFolderId >= 0;
           if ( v10 || v5 < 0x2D )
           {
-            CIncludeInLibraryCommand = s_CreateCIncludeInLibraryCommand(
-                                         (__int64)v17,
-                                         (CLibraryBaseRibbonCommand **)&lpString2);
+            CIncludeInLibraryCommand = s_CreateCIncludeInLibraryCommand(v17, (CLibraryBaseRibbonCommand **)&lpString2);
             if ( CIncludeInLibraryCommand >= 0 )
             {
               v11 = !v10;

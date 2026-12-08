@@ -14,17 +14,16 @@
 bool __fastcall anonymous_namespace_::IsChildOfDataSource(__int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 *))
 {
   bool v2; // di
-  __int64 v4; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v5[2]; // [rsp+28h] [rbp-20h] BYREF
+  _EVENT_DATA_DESCRIPTOR v4; // [rsp+20h] [rbp-28h] BYREF
 
   v2 = 0;
-  v4 = 0LL;
-  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v4);
+  v4.Ptr = 0LL;
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v4);
   if ( (int)GetParentAndChildIDListFromItem(a1, (__int64)&GUID_0000010c_0000_0000_c000_000000000046, &v4, 0LL) >= 0
-    && (*(int (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v4 + 24LL))(v4, v5) >= 0 )
+    && (*(int (__fastcall **)(ULONGLONG, ULONG *))(*(_QWORD *)v4.Ptr + 24LL))(v4.Ptr, &v4.Size) >= 0 )
   {
-    v2 = IsEqualGUID(v5, &CLSID_ShellDesktop);
+    v2 = IsEqualGUID(&v4.Size, &CLSID_ShellDesktop);
   }
-  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v4);
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v4);
   return v2;
 }

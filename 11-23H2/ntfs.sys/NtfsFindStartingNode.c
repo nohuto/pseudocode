@@ -54,7 +54,7 @@ __int64 __fastcall NtfsFindStartingNode(
   char *v30; // rdi
   __int64 v31; // rcx
   unsigned __int16 v32; // dx
-  _WORD *v33; // r8
+  unsigned __int16 *v33; // r8
   unsigned __int16 v34; // r9
   __int16 v35; // cx
   __int64 v36; // rdi
@@ -593,9 +593,7 @@ LABEL_184:
               }
 LABEL_185:
               v52 = *((_DWORD *)a8 + 39);
-              if ( (v52 & 0x400) != 0
-                && v83 != 1
-                && ((v52 & 0x200) == 0 || !NtfsIsReparseRequired(v9, (__int64)a8, (__int64)a3)) )
+              if ( (v52 & 0x400) != 0 && v83 != 1 && ((v52 & 0x200) == 0 || !NtfsIsReparseRequired(v9, (__int64)a8, a3)) )
               {
                 v53 = *((_QWORD *)a8 + 12);
                 if ( (*(_DWORD *)(v53 + 4) & 8) == 0

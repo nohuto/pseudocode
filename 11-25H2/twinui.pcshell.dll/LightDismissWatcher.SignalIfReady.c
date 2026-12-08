@@ -39,9 +39,7 @@ void __fastcall LightDismissWatcher::SignalIfReady(RTL_SRWLOCK *this)
     winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef((__int64)this);
     try
     {
-      winrt::impl::as<winrt::Windows::Foundation::IInspectable,LightDismissWatcher,0>(
-        &v4,
-        (volatile signed __int64 *)this);
+      winrt::impl::as<winrt::Windows::Foundation::IInspectable,LightDismissWatcher,0>(&v4, this);
       winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>>::operator()<winrt::Windows::Foundation::IInspectable,std::nullptr_t>(
         this + 13,
         (__int64 *)&v4);

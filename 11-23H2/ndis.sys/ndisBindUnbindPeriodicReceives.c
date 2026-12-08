@@ -42,7 +42,7 @@ void __fastcall ndisBindUnbindPeriodicReceives(__int64 a1, int a2)
       *(_QWORD *)(a1 + 3184) = CurrentThread;
       if ( v9 && *(_DWORD *)(a1 + 3168) )
       {
-        ndisReceiveQueueingOff(a1);
+        ndisReceiveQueueingOff((struct _NDIS_MINIPORT_BLOCK *)a1);
         ndisEmptyPeriodicReceivesQueue((struct _NDIS_MINIPORT_BLOCK *)a1, 1);
         NextMiniportBlock = qword_1C00F5218;
         if ( qword_1C00F5218 == (struct _NDIS_MINIPORT_BLOCK *)a1 )
@@ -73,7 +73,7 @@ void __fastcall ndisBindUnbindPeriodicReceives(__int64 a1, int a2)
       ++*(_DWORD *)(a1 + 3216);
       if ( !*(_DWORD *)(a1 + 464) && byte_1C00F5201 == 1 && dword_1C00F5204 != -1 && !*(_DWORD *)(a1 + 3168) )
       {
-        ndisReceiveQueueingOn(a1);
+        ndisReceiveQueueingOn((struct _NDIS_MINIPORT_BLOCK *)a1);
       }
     }
     *(_QWORD *)(a1 + 3184) = 0LL;

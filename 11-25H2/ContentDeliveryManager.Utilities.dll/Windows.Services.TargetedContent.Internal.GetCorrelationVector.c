@@ -21,7 +21,7 @@ char *__fastcall Windows::Services::TargetedContent::Internal::GetCorrelationVec
   char *v4; // r8
   char *v5; // rdx
   const char *v6; // rax
-  const char *v8; // [rsp+20h] [rbp-60h] BYREF
+  char *v8; // [rsp+20h] [rbp-60h] BYREF
   __int64 v9; // [rsp+30h] [rbp-50h] BYREF
   const void *v10[3]; // [rsp+38h] [rbp-48h] BYREF
   unsigned __int64 v11; // [rsp+50h] [rbp-30h]
@@ -45,8 +45,8 @@ char *__fastcall Windows::Services::TargetedContent::Internal::GetCorrelationVec
   {
     v6 = (const char *)v10[0];
   }
-  v8 = v6;
-  std::make_shared<ContentDeliveryManager::Background::CorrelationVectorWrapper,char const *>(a1, &v8);
+  v8 = (char *)v6;
+  std::make_shared<ContentDeliveryManager::Background::CorrelationVectorWrapper,char const *>(a1, (const char **)&v8);
   std::string::_Tidy(v10, 1, 0LL);
   std::wstring::_Tidy(v12, 1, 0LL);
   return a1;

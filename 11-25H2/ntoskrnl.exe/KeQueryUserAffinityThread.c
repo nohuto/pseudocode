@@ -10,7 +10,7 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall KeQueryUserAffinityThread(__int64 a1, struct _KAFFINITY_EX *a2)
+__int64 __fastcall KeQueryUserAffinityThread(PETHREAD a1, struct _KAFFINITY_EX *a2)
 {
   unsigned __int8 CurrentIrql; // si
   unsigned int v5; // ebx
@@ -23,7 +23,7 @@ __int64 __fastcall KeQueryUserAffinityThread(__int64 a1, struct _KAFFINITY_EX *a
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   v5 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
@@ -38,10 +38,10 @@ __int64 __fastcall KeQueryUserAffinityThread(__int64 a1, struct _KAFFINITY_EX *a
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)(a1 + 64) );
+    while ( a1->ThreadLock );
   }
-  KiCopyAffinityEx(a2, a2->Size, *(struct _KAFFINITY_EX **)(a1 + 552));
-  *(_QWORD *)(a1 + 64) = 0LL;
+  KiCopyAffinityEx(a2, a2->Size, a1->UserAffinity);
+  a1->ThreadLock = 0LL;
   if ( KiIrqlFlags )
   {
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

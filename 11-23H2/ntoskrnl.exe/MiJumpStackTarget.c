@@ -24,7 +24,7 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(ULONG_PTR *a1)
   signed __int32 v4; // eax
   unsigned int v5; // ebx
   __int64 v6; // rsi
-  __int64 v7; // r12
+  _KPROCESS *v7; // r12
   unsigned __int64 v8; // rbp
   unsigned __int16 v9; // bx
   unsigned __int8 v10; // al
@@ -58,7 +58,7 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(ULONG_PTR *a1)
   {
     v6 = 48LL * *(_QWORD *)v1 - 0x220000000000LL;
     v17 = *(_QWORD *)(v1 + 8);
-    v7 = *(_QWORD *)(v1 + 56);
+    v7 = *(_KPROCESS **)(v1 + 56);
     v8 = 0LL;
     v9 = (*(_QWORD *)(v1 + 48) != 0LL) + 1;
     v10 = MiLockWorkingSetShared(v7);
@@ -80,7 +80,7 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(ULONG_PTR *a1)
       if ( *(_QWORD *)(v1 + 40) == (__int64)(v11 << 25) >> 16 )
       {
         v8 = ((v11 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-        if ( (unsigned int)MiLockPageTableInternal(v7, v8, 1) )
+        if ( (unsigned int)MiLockPageTableInternal((__int64)v7, v8, 1) )
         {
           if ( v8 )
           {
@@ -117,9 +117,9 @@ LABEL_13:
     _InterlockedAnd64((volatile signed __int64 *)(v6 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     if ( v8 )
     {
-      MiUnlockPageTableInternal(v7, v8);
+      MiUnlockPageTableInternal((__int64)v7, v8);
     }
-    MiUnlockWorkingSetShared(v7, v18);
+    MiUnlockWorkingSetShared((__int64)v7, v18);
   }
 LABEL_25:
   v13 = a1[2];

@@ -7,17 +7,17 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsSetDesiredStorageClassInfo(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall NtfsSetDesiredStorageClassInfo(__int64 a1, PIRP a2, __int64 a3)
 {
-  __int64 v3; // r9
+  _IRP *MasterIrp; // r9
   unsigned int v4; // eax
   unsigned int v5; // ebx
   __int64 v7; // [rsp+38h] [rbp+10h] BYREF
 
-  v3 = *(_QWORD *)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v7 = 0LL;
-  LOBYTE(v7) = *(_BYTE *)v3;
-  HIDWORD(v7) = *(_DWORD *)(v3 + 4);
+  LOBYTE(v7) = MasterIrp->Type;
+  HIDWORD(v7) = *(_DWORD *)(&MasterIrp->Size + 1);
   v4 = NtfsSetDesiredStorageClass(a1, a3, (__int64)&v7);
   v5 = v4;
   if ( NtfsStatusDebugFlags

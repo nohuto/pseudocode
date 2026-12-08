@@ -15,7 +15,7 @@ void __fastcall Fl48pSendArpPacket(__int64 a1, __int64 a2, __int64 a3, __int64 a
   int v8; // ecx
   int ArpPacket; // edi
   __int64 v10; // r8
-  const DL_EUI48 *v11; // rax
+  __int64 v11; // rax
   __int64 v12; // [rsp+38h] [rbp-40h]
   _QWORD v13[4]; // [rsp+50h] [rbp-28h] BYREF
   __int64 v14; // [rsp+80h] [rbp+8h] BYREF
@@ -57,10 +57,10 @@ void __fastcall Fl48pSendArpPacket(__int64 a1, __int64 a2, __int64 a3, __int64 a
     else
     {
       v13[1] = v14;
-      v11 = &eui48_broadcast;
+      v11 = (__int64)&eui48_broadcast;
       if ( a4 )
       {
-        v11 = (const DL_EUI48 *)a4;
+        v11 = a4;
       }
       v13[2] = v11;
       FlpSendPacketsHelper(a1, 0, 2054, v13);

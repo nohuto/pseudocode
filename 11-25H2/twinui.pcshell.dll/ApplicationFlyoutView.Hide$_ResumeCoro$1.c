@@ -23,11 +23,11 @@ void __fastcall ApplicationFlyoutView::Hide__ResumeCoro_1(__int64 a1)
   const struct winrt::impl::slim_source_location *v4; // rax
   HWND v5; // rdx
   _BYTE pExceptionObject[48]; // [rsp+28h] [rbp-30h] BYREF
-  _WORD *v8; // [rsp+70h] [rbp+18h]
+  __int64 v8; // [rsp+70h] [rbp+18h]
 
   v1 = a1;
   v2 = (_WORD *)(a1 + 8);
-  v8 = (_WORD *)(a1 + 8);
+  v8 = a1 + 8;
   switch ( *(_WORD *)(a1 + 8) )
   {
     case 0xFFFF:
@@ -38,9 +38,7 @@ void __fastcall ApplicationFlyoutView::Hide__ResumeCoro_1(__int64 a1)
     case 2:
       try
       {
-        *(_QWORD *)(a1 + 16) = Utils::FindWindowByPropertyName(
-                                 (Utils *)L"MeetAndChatFlyout",
-                                 (const unsigned __int16 *)&_ImageBase);
+        *(_QWORD *)(a1 + 16) = Utils::FindWindowByPropertyName((Utils *)L"MeetAndChatFlyout", &_ImageBase.e_magic);
         *(_QWORD *)(v1 + 64) = v1 - 112;
         if ( *(_DWORD *)(v1 - 112 + 96) == 2 )
         {
@@ -58,7 +56,7 @@ void __fastcall ApplicationFlyoutView::Hide__ResumeCoro_1(__int64 a1)
         winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>,LockScreenWidgetPackageHelperBase *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>,void>::unhandled_exception(a1 - 112);
         v1 = a1;
         *(_QWORD *)(a1 + 64) = a1 - 112;
-        v2 = v8;
+        v2 = (_WORD *)v8;
         goto LABEL_9;
       }
       return;

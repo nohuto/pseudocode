@@ -22,7 +22,7 @@ KSPIN_LOCK **__fastcall PsInsertVirtualizedTimer(
   KSPIN_LOCK **result; // rax
   KIRQL CurrentIrql; // di
   volatile signed __int64 *v11; // rbp
-  PVOID *v12; // rcx
+  KSPIN_LOCK **v12; // rcx
   unsigned __int8 v13; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -39,7 +39,7 @@ KSPIN_LOCK **__fastcall PsInsertVirtualizedTimer(
       CurrentIrql = KeAcquireSpinLockRaiseToDpc(Object + 305);
       KxAcquireSpinLock(a3);
     }
-    v12 = (PVOID *)Object[307];
+    v12 = (KSPIN_LOCK **)Object[307];
     if ( *v12 != Object + 306 )
     {
       __fastfail(3u);

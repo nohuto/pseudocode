@@ -19,7 +19,7 @@
 int __fastcall MiClearPartitionPageBitMap(__int64 a1, _QWORD **a2)
 {
   __int64 v4; // rcx
-  volatile signed __int32 *v5; // rdi
+  __int64 v5; // rdi
   struct _KTHREAD *CurrentThread; // r12
   struct _KTHREAD *v7; // rsi
   __int64 v8; // rbx
@@ -47,7 +47,7 @@ int __fastcall MiClearPartitionPageBitMap(__int64 a1, _QWORD **a2)
 
   memset(v29, 0, 0x48uLL);
   v29[4] = 0LL;
-  v5 = (volatile signed __int32 *)(a1 + 216);
+  v5 = a1 + 216;
   v29[0] = (__int16 *)a1;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
@@ -55,7 +55,7 @@ int __fastcall MiClearPartitionPageBitMap(__int64 a1, _QWORD **a2)
   v8 = 0LL;
   _disable();
   AbEntrySummary = v7->AbEntrySummary;
-  if ( v7->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v4, (__int64)v7)) != 0 )
+  if ( v7->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v4, v7)) != 0 )
   {
     _BitScanForward(&v10, AbEntrySummary);
     v30 = v10;
@@ -74,12 +74,12 @@ int __fastcall MiClearPartitionPageBitMap(__int64 a1, _QWORD **a2)
       while ( v14 != v13 );
       if ( (v13 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
     v8 = (__int64)(&v7[1].Process + 12 * v30);
-    if ( (unsigned __int64)v5 - qword_140C65AA8 >= 0x8000000000LL )
+    if ( (unsigned __int64)(v5 - qword_140C65AA8) >= 0x8000000000LL )
     {
       SessionId = -1;
     }
@@ -88,11 +88,11 @@ int __fastcall MiClearPartitionPageBitMap(__int64 a1, _QWORD **a2)
       SessionId = MmGetSessionIdEx((__int64)v7->ApcState.Process);
     }
     *(_DWORD *)(v8 + 8) = SessionId;
-    *(_QWORD *)v8 = (unsigned __int64)v5 & 0x7FFFFFFFFFFFFFFCLL;
+    *(_QWORD *)v8 = v5 & 0x7FFFFFFFFFFFFFFCLL;
   }
-  if ( _interlockedbittestandset64(v5, 0LL) )
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v5, v8, v5);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v5, (__int64 *)v8, v5);
   }
   if ( v8 )
   {
@@ -151,7 +151,7 @@ int __fastcall MiClearPartitionPageBitMap(__int64 a1, _QWORD **a2)
       v26[5] &= v25;
       if ( v27 )
       {
-        KiRemoveSystemWorkPriorityKick(v24);
+        KiRemoveSystemWorkPriorityKick((__int64)v24);
       }
     }
   }
@@ -161,5 +161,5 @@ int __fastcall MiClearPartitionPageBitMap(__int64 a1, _QWORD **a2)
   {
     MiMakePartitionMemoryBlock(a1);
   }
-  return MiUnlockDynamicMemoryExclusive(a1, (__int64)CurrentThread);
+  return MiUnlockDynamicMemoryExclusive(a1, CurrentThread);
 }

@@ -21,7 +21,7 @@ __int64 __fastcall CEdgeUiManager::RegisterWithDeviceIfApplicable(CEdgeUiManager
   CEdgeUiManager *v10; // rcx
   void *v11; // r8
   __int64 v12; // rdx
-  _QWORD *v13; // rdx
+  void **v13; // rdx
 
   v2 = (CEdgeUiManager *)((char *)this - 152);
   if ( CEdgeUiManager::_IsDeviceRegisteredForEdgeInput((CEdgeUiManager *)((char *)this - 152), a2) )
@@ -45,7 +45,7 @@ __int64 __fastcall CEdgeUiManager::RegisterWithDeviceIfApplicable(CEdgeUiManager
                      v11),
               v7 >= 0) )
         {
-          v13 = (_QWORD *)(*((_QWORD *)this + 22) + 8 * (*((_QWORD *)this + 23))++);
+          v13 = (void **)(*((_QWORD *)this + 22) + 8 * (*((_QWORD *)this + 23))++);
           if ( v13 )
           {
             *v13 = a2;

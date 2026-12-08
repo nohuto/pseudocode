@@ -214,7 +214,11 @@ LABEL_25:
     }
   }
   *((_DWORD *)this + 206) = 0;
-  if ( SHCreateThread(SystemSettings::Personalization::ThemeHelper::s_ThemeChangeListenerThread, this, 0xCu, 0LL) )
+  if ( SHCreateThread(
+         (LPTHREAD_START_ROUTINE)SystemSettings::Personalization::ThemeHelper::s_ThemeChangeListenerThread,
+         this,
+         0xCu,
+         0LL) )
   {
     LODWORD(dwindex) = 0;
     v21 = CoWaitForMultipleHandles(8u, 0xFFFFFFFF, 1u, (LPHANDLE)this + 102, (LPDWORD)&dwindex);

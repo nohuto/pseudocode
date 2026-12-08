@@ -139,7 +139,7 @@ LABEL_59:
 LABEL_4:
     *v8 = 0;
 LABEL_62:
-    SafeRelease<IViewSettings>((__int64 *)this + 6);
+    SafeRelease<IViewSettings>((IUnknown *)this + 6);
     goto LABEL_63;
   }
   v15 = (struct IDataObject *)*((_QWORD *)this + 6);
@@ -288,7 +288,7 @@ LABEL_39:
       }
     }
     v39 = 0LL;
-    if ( DataObj_CanGoAsyncAndStartOpIfSo(v15) || DataObj_GoAsyncForCompat((__int64 *)v15) )
+    if ( DataObj_CanGoAsyncAndStartOpIfSo(v15) || DataObj_GoAsyncForCompat(v15) )
     {
       goto LABEL_50;
     }

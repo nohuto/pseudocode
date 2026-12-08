@@ -19,11 +19,11 @@ void __fastcall PDEVOBJ::vDisableSurface(PDEVOBJ *this, __int64 a2, __int64 a3, 
 {
   __int64 v4; // rbx
   char v5; // r14
-  int (*v7)(void); // rax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  __int64 v7; // r8
+  __int64 v8; // r9
+  int (*v9)(void); // rax
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   struct _BASEOBJECT *v12; // rsi
   __int64 v13; // r9
   void (__fastcall *v14)(_QWORD); // rax
@@ -40,15 +40,15 @@ void __fastcall PDEVOBJ::vDisableSurface(PDEVOBJ *this, __int64 a2, __int64 a3, 
   v21 = v4;
   if ( (*(_DWORD *)(v4 + 40) & 0x80000) == 0 && (int)IsvDisableSynchronizeSupported((__int64)this, a2, a3, a4) >= 0 )
   {
-    vDisableSynchronize(*(_QWORD *)this, a2, a3, a4);
+    vDisableSynchronize(*(_QWORD *)this, a2, v7, v8);
   }
-  v7 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(this, a2, a3, a4) + 24) + 1800LL);
-  if ( v7 )
+  v9 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(this, a2) + 24) + 1800LL);
+  if ( v9 )
   {
-    if ( v7() >= 0 )
+    if ( v9() >= 0 )
     {
       v17 = *(_QWORD *)this;
-      v18 = *(void (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v9, v8, v10, v11) + 24) + 1808LL);
+      v18 = *(void (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v11, v10) + 24) + 1808LL);
       if ( v18 )
       {
         v18(v17);

@@ -266,7 +266,7 @@ LABEL_23:
       *((_BYTE *)TargetById + 406) = v20;
       v58 = 0;
       LOBYTE(v62) = 0;
-      UsageClass = MonitorGetUsageClass((__int64)v8, &v58, &v62);
+      UsageClass = MonitorGetUsageClass((__int64)v8, (struct _LUID *)&v58, &v62);
       v22 = UsageClass;
       if ( UsageClass < 0 )
       {
@@ -412,7 +412,7 @@ LABEL_87:
     {
       v58 = 0;
       LOBYTE(v62) = 0;
-      if ( (int)MonitorGetUsageClass((__int64)v8, &v58, &v62) >= 0 )
+      if ( (int)MonitorGetUsageClass((__int64)v8, (struct _LUID *)&v58, &v62) >= 0 )
       {
         *((_DWORD *)TargetById + 23) = v58;
         *((_BYTE *)TargetById + 96) = (_BYTE)v62;

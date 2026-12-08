@@ -65,7 +65,7 @@ LABEL_9:
               goto LABEL_16;
             }
             v8 = 0;
-            if ( (int)ObQueryTypeName((__int64)Object, (__int64)&String1, 0x40u, &v11) >= 0
+            if ( (int)ObQueryTypeName((__int64)Object, &String1, 0x40u, &v11) >= 0
               && (RtlEqualUnicodeString(&String1, &ViDesktopTypeName, 0)
                || RtlEqualUnicodeString(&String1, &ViWindowStationTypeName, 0)) )
             {
@@ -79,12 +79,12 @@ LABEL_16:
               if ( ViHandleBreaksEnabled )
               {
                 LOBYTE(v3) = CarReportRuleViolationFromNt(
-                               0xC4u,
-                               0xF6uLL,
+                               196,
+                               246LL,
                                BugCheckParameter2,
                                (ULONG_PTR)Process,
-                               (ULONG_PTR)BackTrace[i],
-                               8,
+                               (__int64)BackTrace[i],
+                               8u,
                                0LL);
               }
             }

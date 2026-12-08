@@ -172,7 +172,7 @@ LABEL_52:
     && *(_QWORD *)&rcDst.left == *(_QWORD *)&a4->left
     && *(_QWORD *)&rcDst.right == *(_QWORD *)&a4->right )
   {
-    FrameBoundsOverlapInfo = GetFrameBoundsOverlapInfo((_DWORD *)(v23 + 44), a4, 1);
+    FrameBoundsOverlapInfo = GetFrameBoundsOverlapInfo((RECT *)(v23 + 44), a4, 1);
     if ( (unsigned int)ArrangementStyleFromOverlap(FrameBoundsOverlapInfo) )
     {
       IsEnabledDeviceUsageNoInline = Feature_ApplyWindowActionConvergence3__private_IsEnabledDeviceUsageNoInline();

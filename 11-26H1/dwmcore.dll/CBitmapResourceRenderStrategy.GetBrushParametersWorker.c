@@ -23,7 +23,7 @@ __int64 __fastcall CBitmapResourceRenderStrategy::GetBrushParametersWorker(
   __int64 v10; // rax
   void (__fastcall *v11)(struct IBitmapResource *, char *); // rbx
   int v12; // ebx
-  int v13; // esi
+  __int32 v13; // esi
   char v14; // di
   __int64 v15; // rax
   int v16; // rdx^4

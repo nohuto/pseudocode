@@ -9,14 +9,15 @@
 
 __int64 __fastcall CMtPtLocal::_InsertVolume(struct CVolume *a1)
 {
-  __int64 v2; // rax
+  __int64 v2; // rcx
+  __int64 v3; // rax
   int appended; // edx
 
-  if ( *(_QWORD *)(Global_WindowsStorage_Untyped_MountPoint() + 224) )
+  if ( *(_QWORD *)(Global_WindowsStorage_Untyped_MountPoint(a1) + 224) )
   {
-    v2 = Global_WindowsStorage_Untyped_MountPoint();
+    v3 = Global_WindowsStorage_Untyped_MountPoint(v2);
     appended = CDPA_Base<ICondition,CTContainer_PolicyRelease<ICondition>>::AppendPtr(
-                 (__int64 *)(v2 + 224),
+                 (__int64 *)(v3 + 224),
                  (__int64)a1);
     if ( appended >= 0 )
     {

@@ -21,17 +21,18 @@ __int64 __fastcall AccessibilityHelpers::CreateListViewProxy(
   int v5; // eax
   unsigned int v6; // ebx
   __int64 v7; // rdx
-  __int64 v9; // [rsp+30h] [rbp-18h] BYREF
+  IUnknown v9; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
-  v9 = 0LL;
+  v9.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(&v9);
   v5 = AccessibilityHelpers::LookupListViewProxyFactory((AccessibilityHelpers *)&v9, v4);
   v6 = v5;
   if ( v5 >= 0 )
   {
-    v5 = (*(__int64 (__fastcall **)(__int64, AccessibilityHelpers *, __int64))(*(_QWORD *)v9 + 24LL))(
-           v9,
+    v5 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, AccessibilityHelpers *, __int64))v9.lpVtbl->QueryInterface
+          + 3))(
+           v9.lpVtbl,
            this,
            4294967292LL);
     v6 = v5;

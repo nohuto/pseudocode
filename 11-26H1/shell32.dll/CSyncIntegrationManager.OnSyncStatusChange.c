@@ -87,7 +87,7 @@ __int64 __fastcall CSyncIntegrationManager::OnSyncStatusChange(
       v32 = 0LL;
       hMutex = 0LL;
       v34 = 0LL;
-      IPropertyStore_GetUInt32(a5, (__int64)&PKEY_Sync_ItemState, (ULONG *)&IdListForShellItem);
+      IPropertyStore_GetUInt32((struct IPropertyStore *)a5, (__int64)&PKEY_Sync_ItemState, (ULONG *)&IdListForShellItem);
       if ( pv )
       {
         CoTaskMemFree(pv);
@@ -95,7 +95,7 @@ __int64 __fastcall CSyncIntegrationManager::OnSyncStatusChange(
       }
       v37 = -1LL;
       v38 = -1LL;
-      IPropertyStore_GetString(a5, (__int64)&PKEY_Sync_ItemStatusText, (PWSTR *)&pv);
+      IPropertyStore_GetString((struct IPropertyStore *)a5, (__int64)&PKEY_Sync_ItemStatusText, (PWSTR *)&pv);
       if ( v41 )
       {
         CoTaskMemFree(v41);
@@ -103,7 +103,7 @@ __int64 __fastcall CSyncIntegrationManager::OnSyncStatusChange(
       }
       v42 = -1LL;
       v43 = -1LL;
-      IPropertyStore_GetString(a5, (__int64)&PKEY_Sync_ItemStatusDescription, (PWSTR *)&v41);
+      IPropertyStore_GetString((struct IPropertyStore *)a5, (__int64)&PKEY_Sync_ItemStatusDescription, (PWSTR *)&v41);
       if ( v32 )
       {
         CoTaskMemFree(v32);
@@ -111,7 +111,7 @@ __int64 __fastcall CSyncIntegrationManager::OnSyncStatusChange(
       }
       hMutex = (HANDLE)-1LL;
       v34 = -1LL;
-      IPropertyStore_GetString(a5, (__int64)&PKEY_Sync_ItemStatusAction, (PWSTR *)&v32);
+      IPropertyStore_GetString((struct IPropertyStore *)a5, (__int64)&PKEY_Sync_ItemStatusAction, (PWSTR *)&v32);
       if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
       {
         v25 = &pszStart;

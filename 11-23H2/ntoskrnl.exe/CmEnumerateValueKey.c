@@ -30,7 +30,7 @@ __int64 __fastcall CmEnumerateValueKey(
         unsigned int *a6)
 {
   __int64 v9; // rbp
-  ULONG_PTR v10; // rbx
+  __int64 v10; // rbx
   int KeyValueData; // esi
   __int64 v12; // rax
   ULONG_PTR v13; // rcx

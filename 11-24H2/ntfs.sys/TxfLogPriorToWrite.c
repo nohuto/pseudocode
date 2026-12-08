@@ -24,16 +24,16 @@
 
 __int64 __fastcall TxfLogPriorToWrite(
         __int64 a1,
-        __int64 a2,
+        _FILE_OBJECT *a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
-        __int64 a6,
+        _IRP *a6,
         int a7,
         int a8)
 {
   PVOID v11; // r15
-  __int64 v12; // r12
+  _QWORD *FsContext; // r12
   __int64 v13; // rbx
   __int64 v14; // rcx
   int v15; // edx
@@ -42,7 +42,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   unsigned int v19; // esi
   unsigned __int64 v20; // r10
   unsigned __int64 v21; // r12
-  __int64 v22; // r9
+  _QWORD *v22; // r9
   __int64 v23; // r8
   int v24; // ecx
   __int64 v25; // rdx
@@ -102,7 +102,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   int v79; // [rsp+E4h] [rbp-234h]
   __int64 v80; // [rsp+E8h] [rbp-230h]
   __int64 v81; // [rsp+F0h] [rbp-228h]
-  __int64 v82; // [rsp+F8h] [rbp-220h]
+  _QWORD *v82; // [rsp+F8h] [rbp-220h]
   PVOID RestartKey; // [rsp+100h] [rbp-218h] BYREF
   unsigned __int64 v84; // [rsp+108h] [rbp-210h]
   __int64 v85; // [rsp+110h] [rbp-208h]
@@ -110,7 +110,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   int v87[2]; // [rsp+120h] [rbp-1F8h]
   _QWORD *v88; // [rsp+128h] [rbp-1F0h]
   __int64 v89; // [rsp+130h] [rbp-1E8h]
-  __int64 v90; // [rsp+140h] [rbp-1D8h]
+  _QWORD *v90; // [rsp+140h] [rbp-1D8h]
   _BYTE *v91; // [rsp+148h] [rbp-1D0h]
   unsigned __int64 v92; // [rsp+150h] [rbp-1C8h]
   _BYTE v93[64]; // [rsp+160h] [rbp-1B8h] BYREF
@@ -129,9 +129,9 @@ __int64 __fastcall TxfLogPriorToWrite(
   DeleteCount = 0;
   RestartKey = 0LL;
   v88 = MatchData;
-  v12 = *(_QWORD *)(a2 + 24);
-  v82 = v12;
-  v73 = *(_QWORD **)(v12 + 184);
+  FsContext = a2->FsContext;
+  v82 = FsContext;
+  v73 = (_QWORD *)FsContext[23];
   v13 = v73[40];
   v81 = v13;
   v85 = v13;
@@ -139,7 +139,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   v65[0] = 0;
   *(_QWORD *)v69 = 0LL;
   v68 = 0;
-  v90 = v12;
+  v90 = FsContext;
   memset(v93, 0, sizeof(v93));
   v91 = v93;
   v61 = 0;
@@ -161,7 +161,7 @@ __int64 __fastcall TxfLogPriorToWrite(
   {
     goto LABEL_21;
   }
-  if ( (*(_DWORD *)(a6 + 16) & 2) == 0 )
+  if ( (a6->Flags & 2) == 0 )
   {
     v11 = NtfsMapUserBuffer(a6, 16);
     v16 = v62;
@@ -185,7 +185,7 @@ LABEL_21:
     *(_DWORD *)&v93[8] = 64;
     *(_QWORD *)&v93[32] = 0LL;
     *(_QWORD *)&v93[40] = 0x2000LL;
-    v11 = NtfsReservedMapBuffer(*(_QWORD *)(v12 + 192) + 5448LL, *(_MDL **)(a6 + 8), (_MDL *)v93, 0, a5);
+    v11 = NtfsReservedMapBuffer(FsContext[24] + 5448LL, a6->MdlAddress, (_MDL *)v93, 0, a5);
     v61 = 1;
   }
   v16 = v62;
@@ -201,7 +201,7 @@ LABEL_22:
     goto LABEL_23;
   }
   v22 = v82;
-  v23 = *(_QWORD *)(v82 + 32);
+  v23 = v82[4];
   if ( (__int64)(a4 + v17) > v23 )
   {
     if ( a4 >= v23 )
@@ -219,7 +219,7 @@ LABEL_23:
         *(__int64 *)v74,
         a3,
         v73,
-        (__int64)v11 + (unsigned int)(*(_DWORD *)(v82 + 32) - a4),
+        (__int64)v11 + (unsigned int)(*((_DWORD *)v82 + 8) - a4),
         v23,
         v17 + a4 - v23,
         0LL,
@@ -228,14 +228,14 @@ LABEL_23:
       v20 = v77;
       v22 = v82;
     }
-    v23 = *(_QWORD *)(v22 + 32);
+    v23 = v22[4];
     v17 = v23 - a4;
   }
   if ( a7 )
   {
-    if ( *(_BYTE *)(v22 + 460) )
+    if ( *((_BYTE *)v22 + 460) )
     {
-      v24 = *(_DWORD *)(v22 + 452);
+      v24 = *((_DWORD *)v22 + 113);
       v25 = -v24;
       a4 &= v25;
       v86 = a4;
@@ -314,7 +314,7 @@ LABEL_45:
         ExAcquireFastMutex(*(PFAST_MUTEX *)(a3 + 256));
         v34 = (unsigned int *)RtlEnumerateGenericTableLikeADirectory(
                                 (PRTL_AVL_TABLE)(a3 + 152),
-                                TxfMatchPageRange,
+                                (PRTL_AVL_MATCH_FUNCTION)TxfMatchPageRange,
                                 MatchData,
                                 0,
                                 &RestartKey,
@@ -601,7 +601,7 @@ LABEL_138:
   }
   if ( v61 )
   {
-    NtfsReservedUnmapBuffer(*(_QWORD *)(v82 + 192) + 5448LL, (__int64)v93);
+    NtfsReservedUnmapBuffer(v82[24] + 5448LL, (_MDL *)v93);
   }
   return v72;
 }

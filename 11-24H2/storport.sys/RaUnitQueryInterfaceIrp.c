@@ -612,7 +612,7 @@ LABEL_212:
   v6 = *(GUID **)(v2 + 8);
   if ( v6 != &GUID_THERMAL_COOLING_INTERFACE && RtlCompareMemory(v6, &GUID_THERMAL_COOLING_INTERFACE, 0x10uLL) != 16 )
   {
-    return RaUnitIgnorePnpIrp(v7, a2);
+    return RaUnitIgnorePnpIrp(v7, (PIRP)a2);
   }
   *(_BYTE *)(a2 + 141) = -84;
   v9 = 0;

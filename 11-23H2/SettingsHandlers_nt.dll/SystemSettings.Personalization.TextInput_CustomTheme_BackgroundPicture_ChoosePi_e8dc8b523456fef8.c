@@ -37,7 +37,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CustomTheme_Backgr
   RTL_SRWLOCK *v12; // rcx
   char *v14; // [rsp+28h] [rbp-19h] BYREF
   __int64 v15; // [rsp+30h] [rbp-11h] BYREF
-  __int64 (__fastcall ***v16)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-9h] BYREF
+  RTL_SRWLOCK v16; // [rsp+38h] [rbp-9h] BYREF
   HSTRING string; // [rsp+40h] [rbp-1h] BYREF
   _QWORD v18[4]; // [rsp+48h] [rbp+7h] BYREF
   char v19[16]; // [rsp+68h] [rbp+27h] BYREF
@@ -45,8 +45,8 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CustomTheme_Backgr
   wil::details::in1diag3 *retaddr; // [rsp+A0h] [rbp+5Fh]
 
   string = 0LL;
-  v16 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a3;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v16);
+  v16.Ptr = a3;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v16);
   v15 = 0LL;
   v3 = Microsoft::WRL::ComPtr<Windows::Storage::IStorageFolder>::As<Windows::Storage::IStorageItem>(&v16, &v15);
   v4 = v3;

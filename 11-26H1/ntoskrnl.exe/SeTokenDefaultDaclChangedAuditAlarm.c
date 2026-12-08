@@ -140,7 +140,7 @@ LABEL_28:
     {
       v6 = (void *)v26;
       SepAdtSecurityDescriptorChangedAuditAlarm(
-        (__int64 *)&SubjectContext,
+        &SubjectContext,
         (unsigned __int16 *)&SeSubsystemName,
         v12,
         0LL,

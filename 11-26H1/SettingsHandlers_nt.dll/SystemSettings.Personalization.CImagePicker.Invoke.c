@@ -29,7 +29,7 @@ __int64 __fastcall SystemSettings::Personalization::CImagePicker::Invoke(
   HSTRING string; // [rsp+20h] [rbp-50h] BYREF
   __int64 v11; // [rsp+28h] [rbp-48h] BYREF
   std::_Ref_count_base *v12[2]; // [rsp+30h] [rbp-40h] BYREF
-  SystemSettings::Personalization::CImagePicker *v13; // [rsp+40h] [rbp-30h] BYREF
+  RTL_SRWLOCK v13; // [rsp+40h] [rbp-30h] BYREF
   HSTRING v14[4]; // [rsp+48h] [rbp-28h] BYREF
 
   if ( *((_BYTE *)this + 216) )
@@ -79,10 +79,10 @@ __int64 __fastcall SystemSettings::Personalization::CImagePicker::Invoke(
           ResourceStringById = v9(v8, &string);
           if ( ResourceStringById >= 0 )
           {
-            v13 = this;
-            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v13);
+            v13.Ptr = this;
+            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v13);
             v14[0] = (HSTRING)this;
-            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)v14);
+            Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)v14);
             v14[1] = a2;
             v14[2] = (HSTRING)v12[0];
             v14[3] = (HSTRING)v12[1];

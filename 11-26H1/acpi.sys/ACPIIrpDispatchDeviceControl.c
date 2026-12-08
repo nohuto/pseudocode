@@ -99,12 +99,12 @@ LABEL_14:
       case 0x32C01Cu:
       case 0x32C040u:
       case 0x32C048u:
-        return (unsigned int)ACPIIoctlAsyncEvalControlMethod(BugCheckParameter3, Irp, (__int64)CurrentStackLocation, a4);
+        return (unsigned int)ACPIIoctlAsyncEvalControlMethod(BugCheckParameter3, Irp, CurrentStackLocation, a4);
       case 0x32C004u:
       case 0x32C018u:
       case 0x32C03Cu:
       case 0x32C044u:
-        return (unsigned int)ACPIIoctlEvalControlMethod(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+        return (unsigned int)ACPIIoctlEvalControlMethod(BugCheckParameter3, Irp, CurrentStackLocation);
       case 0x32C008u:
         Options = CurrentStackLocation->Parameters.Create.Options;
         Length = CurrentStackLocation->Parameters.Read.Length;
@@ -226,13 +226,13 @@ LABEL_23:
         }
         goto LABEL_32;
       case 0x32C020u:
-        return (unsigned int)ACPIIoctlEnumChildren(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+        return (unsigned int)ACPIIoctlEnumChildren(BugCheckParameter3, Irp, CurrentStackLocation);
       case 0x32C024u:
-        return (unsigned int)ACPIIoctlQueryDeviceBiosName(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+        return (unsigned int)ACPIIoctlQueryDeviceBiosName(BugCheckParameter3, Irp, CurrentStackLocation);
       case 0x32C028u:
-        return (unsigned int)ACPIIoctlGetDeviceInformation(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+        return (unsigned int)ACPIIoctlGetDeviceInformation(BugCheckParameter3, Irp, CurrentStackLocation);
       case 0x32C02Cu:
-        return (unsigned int)ACPIIoctlTranslateBiosResources(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+        return (unsigned int)ACPIIoctlTranslateBiosResources(BugCheckParameter3, Irp, CurrentStackLocation);
       case 0x32C030u:
         v37 = CurrentStackLocation->Parameters.Create.Options;
         Irp->IoStatus.Information = 32LL;
@@ -276,14 +276,11 @@ LABEL_69:
       case 0x32C038u:
         if ( (unsigned int)Feature_Servicing_FfaAcpiNonPagedResume__private_IsEnabledDeviceUsageNoInline() )
         {
-          return (unsigned int)ACPIIoctlGetDeviceSpecificDataNonPaged(
-                                 BugCheckParameter3,
-                                 Irp,
-                                 (__int64)CurrentStackLocation);
+          return (unsigned int)ACPIIoctlGetDeviceSpecificDataNonPaged(BugCheckParameter3, Irp, CurrentStackLocation);
         }
         else
         {
-          return (unsigned int)ACPIIoctlGetDeviceSpecificData(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+          return (unsigned int)ACPIIoctlGetDeviceSpecificData(BugCheckParameter3, Irp, CurrentStackLocation);
         }
       case 0x32C04Cu:
         v40 = CurrentStackLocation->Parameters.Create.Options;

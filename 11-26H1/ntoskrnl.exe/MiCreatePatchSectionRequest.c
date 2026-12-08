@@ -43,8 +43,7 @@ __int64 __fastcall MiCreatePatchSectionRequest(__int64 a1, char a2)
   UnicodeString = 0LL;
   Handle = 0LL;
   RtlInitUnicodeString(&UnicodeString, 0LL);
-  if ( *(_DWORD *)a1 == 1
-    && !*(_DWORD *)(a1 + 4)
+  if ( *(_QWORD *)a1 == 1LL
     && (v8 = *(_QWORD *)(a1 + 24)) != 0
     && (*(_DWORD *)(a1 + 16) & 0x1000000) != 0
     && (*(_DWORD *)(a1 + 12) & 0xF0) != 0 )

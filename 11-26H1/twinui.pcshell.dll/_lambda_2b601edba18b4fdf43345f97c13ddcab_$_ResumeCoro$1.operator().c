@@ -34,8 +34,8 @@ void __fastcall lambda_2b601edba18b4fdf43345f97c13ddcab___ResumeCoro_1::operator
           (__int64 *)(a1 + 24));
         v1 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryDismissAsync(
                (__int64 *)(a1 + 112),
-               (_QWORD *)(a1 + 56),
-               (_QWORD *)(a1 + 16));
+               (struct IUnknown *)(a1 + 56),
+               (struct IUnknown *)(a1 + 16));
         *(_QWORD *)(a1 + 64) = 0LL;
         *(_QWORD *)(a1 + 72) = v1;
         *(_QWORD *)(a1 + 80) = 0LL;
@@ -74,6 +74,6 @@ LABEL_7:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits_winrt::fire_and_forget__lambda_a2852360ede02a10665410a59ee211f7__const___::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits_winrt::fire_and_forget__lambda_a2852360ede02a10665410a59ee211f7__const___::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

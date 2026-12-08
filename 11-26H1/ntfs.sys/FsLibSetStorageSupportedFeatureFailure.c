@@ -24,7 +24,7 @@ NTSTATUS __fastcall FsLibSetStorageSupportedFeatureFailure(__int64 a1, UNICODE_S
       ++v7;
     }
     while ( a4[v7] );
-    return FsLibCopyUnicodeStringFromCountedString((__int64)a3, a4, 2 * v7, 0);
+    return FsLibCopyUnicodeStringFromCountedString((UNICODE_STRING *)a3, a4, 2 * v7, 0);
   }
   return result;
 }

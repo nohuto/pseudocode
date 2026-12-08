@@ -16,7 +16,7 @@ char __fastcall MiZeroPageMakeHot(__int64 a1)
   unsigned __int64 v1; // r14
   __int64 v2; // rdi
   __int64 v3; // rbp
-  int v5; // eax
+  __int64 v5; // rax
   struct _KTHREAD *CurrentThread; // r15
   int v7; // esi
   __int64 v8; // r14
@@ -31,11 +31,11 @@ char __fastcall MiZeroPageMakeHot(__int64 a1)
   v2 = *(_QWORD *)(a1 + 80);
   v3 = *(unsigned int *)(a1 + 64);
   v15 = 0LL;
-  LOBYTE(v5) = v1 & 0xC;
+  v5 = v1 & 0xC;
   v13 = 0;
   v12 = 0;
   v14 = 0LL;
-  if ( (v1 & 0xC) == 0xC )
+  if ( (_BYTE)v5 == 12 )
   {
     ++*(_DWORD *)(v2 + 4 * v3 + 476);
     CurrentThread = KeGetCurrentThread();
@@ -48,7 +48,7 @@ char __fastcall MiZeroPageMakeHot(__int64 a1)
     }
     else
     {
-      v5 = *(_DWORD *)(v2 + 492) + 1;
+      LODWORD(v5) = *(_DWORD *)(v2 + 492) + 1;
       *(_DWORD *)(v2 + 492) = v5;
     }
     if ( CurrentThread )

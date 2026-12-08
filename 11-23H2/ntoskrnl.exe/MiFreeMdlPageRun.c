@@ -25,7 +25,7 @@ __int64 __fastcall MiFreeMdlPageRun(ULONG_PTR a1, unsigned __int64 a2, char a3, 
   unsigned __int64 v6; // r15
   bool v7; // zf
   unsigned __int64 v9; // rbp
-  __int64 v10; // rbx
+  ULONG_PTR v10; // rbx
   __int16 v11; // r12
   unsigned __int8 CurrentIrql; // r14
   unsigned __int64 v13; // rdx
@@ -33,7 +33,7 @@ __int64 __fastcall MiFreeMdlPageRun(ULONG_PTR a1, unsigned __int64 a2, char a3, 
   _QWORD *v15; // rcx
   int v16; // eax
   __int64 v17; // rdx
-  __int64 *v18; // rcx
+  ULONG_PTR *v18; // rcx
   _DWORD *SchedulerAssist; // r8
   __int64 v20; // r9
   int v21; // ecx
@@ -58,14 +58,14 @@ __int64 __fastcall MiFreeMdlPageRun(ULONG_PTR a1, unsigned __int64 a2, char a3, 
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *v42; // r9
   int v43; // eax
-  volatile signed __int64 *v44; // r10
+  unsigned __int16 *v44; // r10
   unsigned __int64 v45; // r8
   struct _KPRCB *v46; // r9
   __int64 CachedResidentAvailable; // rdx
   signed __int32 v48; // eax
   int v49; // [rsp+30h] [rbp-58h] BYREF
-  volatile signed __int64 *v50; // [rsp+38h] [rbp-50h]
-  unsigned __int64 v51; // [rsp+40h] [rbp-48h]
+  unsigned __int16 *v50; // [rsp+38h] [rbp-50h]
+  ULONG_PTR v51; // [rsp+40h] [rbp-48h]
   int v52; // [rsp+A0h] [rbp+18h]
 
   v51 = -1LL;
@@ -119,7 +119,7 @@ LABEL_4:
       v13 = *(_QWORD *)(v10 + 40);
       v14 = *(_QWORD *)(qword_140C67488 + 8 * ((v13 >> 43) & 0x3FF));
       v15 = (_QWORD *)qword_140C69948;
-      v50 = (volatile signed __int64 *)v14;
+      v50 = (unsigned __int16 *)v14;
       if ( qword_140C69948 )
       {
         if ( ((v13 >> 60) & 7) == 1 )
@@ -164,7 +164,7 @@ LABEL_4:
       {
         v9 = 0LL;
         *(_BYTE *)(v10 + 34) = *(_BYTE *)(v10 + 34) & 0xF8 | 5;
-        v18 = *(__int64 **)(v17 + 80);
+        v18 = *(ULONG_PTR **)(v17 + 80);
         if ( *v18 != v17 + 72 )
         {
           goto LABEL_87;
@@ -208,7 +208,7 @@ LABEL_66:
             v42[5] &= v43;
             if ( v7 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
             v14 = (__int64)v50;
           }
@@ -220,7 +220,7 @@ LABEL_66:
         MiReturnCommit(v14, v9);
         v44 = v50;
         v45 = v9;
-        if ( v50 != (volatile signed __int64 *)&MiSystemPartition )
+        if ( v50 != MiSystemPartition )
         {
           goto LABEL_86;
         }
@@ -244,7 +244,7 @@ LABEL_82:
           if ( v45 )
           {
 LABEL_86:
-            _InterlockedExchangeAdd64(v44 + 2160, v45);
+            _InterlockedExchangeAdd64((volatile signed __int64 *)v44 + 2160, v45);
           }
         }
         else
@@ -325,7 +325,7 @@ LABEL_86:
             v34[5] &= v35;
             if ( v7 )
             {
-              KiRemoveSystemWorkPriorityKick(v33);
+              KiRemoveSystemWorkPriorityKick((__int64)v33);
             }
           }
         }

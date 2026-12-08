@@ -41,7 +41,7 @@ int __fastcall PspTerminateSiloSubsystemProcesses(PESILO Silo)
   ServerSiloServiceSessionId = PsGetServerSiloServiceSessionId(Silo);
   for ( i = 0LL; ; i = v8 )
   {
-    NextJobProcess = (_KPROCESS *)PspGetNextJobProcess((__int64)Silo, (__int64)CurrentThread, &v13, i);
+    NextJobProcess = (_KPROCESS *)PspGetNextJobProcess(Silo, (__int64)CurrentThread, &v13, i);
     v8 = NextJobProcess;
     if ( !NextJobProcess )
     {
@@ -57,7 +57,7 @@ int __fastcall PspTerminateSiloSubsystemProcesses(PESILO Silo)
       }
     }
   }
-  ServerSiloGlobals = PsGetServerSiloGlobals((__int64)Silo);
+  ServerSiloGlobals = PsGetServerSiloGlobals(Silo);
   v11 = (_KPROCESS *)*((_QWORD *)ServerSiloGlobals + 106);
   if ( v11 )
   {

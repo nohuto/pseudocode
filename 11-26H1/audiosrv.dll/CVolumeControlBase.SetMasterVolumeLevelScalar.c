@@ -77,24 +77,24 @@ __int64 __fastcall CVolumeControlBase::SetMasterVolumeLevelScalar(
   if ( a2 != Wiper )
   {
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_qg_guid_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, v12, this, a2, a3);
+      WPP_SF_qg_guid_(WPP_GLOBAL_Control->Logger, 0x17u, v12, this, a2, a3);
     }
     v13 = (float *)ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[](
                      (_QWORD *)this + 10,
                      *((unsigned int *)this + 28));
     v14 = fmaxf(fminf(v13[1], v13[3]), v13[2]);
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v36[0] = *((_DWORD *)this + 28);
       WPP_SF_qdg(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x18u,
         (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids,
         this,
@@ -138,14 +138,14 @@ LABEL_33:
                      *((unsigned int *)this + 28));
     v26 = fmaxf(fminf(v25[1], v25[3]), v25[2]) - v14;
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v27 = (float *)ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[](
                        (_QWORD *)this + 10,
                        *((unsigned int *)this + 28));
-      WPP_SF_qggg(*((_QWORD *)WPP_GLOBAL_Control + 2), v28, v29, this, v26, fmaxf(fminf(v27[1], v27[3]), v27[2]), v14);
+      WPP_SF_qggg(WPP_GLOBAL_Control->Logger, v28, v29, this, v26, fmaxf(fminf(v27[1], v27[3]), v27[2]), v14);
     }
     v30 = 0;
     if ( *((_DWORD *)this + 29) )
@@ -159,16 +159,16 @@ LABEL_33:
                            v30);
           v32 = fmaxf(fminf(v31[1], v31[3]), v31[2]) + v26;
           if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnhancedAudioTracing_2>::GetImpl'::`2'::impl)
-            && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             v33 = (float *)ATL::CAtlArray<CVolumeUnit,ATL::CElementTraits<CVolumeUnit>>::operator[](
                              (_QWORD *)this + 10,
                              v30);
             v36[0] = v30;
             WPP_SF_qdgg(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x1Au,
               (__int64)&WPP_3b72e15564de36f59b0569cc756e489b_Traceguids,
               this,

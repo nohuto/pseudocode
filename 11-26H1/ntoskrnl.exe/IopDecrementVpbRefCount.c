@@ -24,7 +24,7 @@ __int64 __fastcall IopDecrementVpbRefCount(__int64 a1, char a2)
   void *ArbitraryUserPointer; // rax
   __int64 v5; // rcx
   volatile __int64 *v6; // rdx
-  _QWORD *v7; // rax
+  struct _KLOCK_ENTRY *v7; // rax
   unsigned int v8; // esi
   volatile signed __int64 **v9; // rbx
   __int64 v10; // rcx
@@ -63,7 +63,7 @@ __int64 __fastcall IopDecrementVpbRefCount(__int64 a1, char a2)
   v6 = (volatile __int64 *)*((_QWORD *)ArbitraryUserPointer + 19);
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v7 = (_QWORD *)_InterlockedExchange64(v6, v5);
+    v7 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v6, v5);
     if ( v7 )
     {
       KxWaitForLockOwnerShip(v5, v7);
@@ -88,7 +88,7 @@ __int64 __fastcall IopDecrementVpbRefCount(__int64 a1, char a2)
     {
       goto LABEL_16;
     }
-    v10 = KxWaitForLockChainValid((__int64 *)v9);
+    v10 = KxWaitForLockChainValid((_KLOCK_QUEUE_HANDLE *)v9);
   }
   *v9 = 0LL;
   v11 = (__int64)v9[1];

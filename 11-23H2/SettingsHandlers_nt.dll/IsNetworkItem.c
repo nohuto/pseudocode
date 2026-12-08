@@ -16,7 +16,7 @@ __int64 __fastcall IsNetworkItem(struct IShellItem *a1, __int64 a2, __int64 a3)
 
   IsNetworkPathW = 0;
   pszPath = 0LL;
-  if ( (int)GetRelatedItem<IIdentityName>((__int64)a1, a2, a3) >= 0 )
+  if ( (int)GetRelatedItem<IIdentityName>(a1, a2, a3) >= 0 )
   {
     v4 = (*(__int64 (__fastcall **)(__int64, __int64, LPCWSTR *))(*(_QWORD *)v7 + 40LL))(v7, 2147647488LL, &pszPath);
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);

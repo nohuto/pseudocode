@@ -99,7 +99,7 @@ LABEL_10:
       if ( v8 >= 0 )
       {
         v17 = (volatile signed __int32 *)Object;
-        PspLockProcessExclusive((__int64)Object, (__int64)CurrentThread);
+        PspLockProcessExclusive((__int64)Object, CurrentThread);
         if ( (v17[125] & 8) != 0 )
         {
           v8 = -1073741558;

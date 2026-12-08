@@ -19,16 +19,12 @@ void __fastcall MiReturnImageBase(__int64 a1)
 {
   unsigned __int64 v1; // rdi
   int v3; // eax
-  __int64 *v4; // r15
-  __int64 *v5; // r14
+  _RTL_BITMAP_EX *v4; // r15
+  _RTL_BITMAP_EX *v5; // r14
   __int64 v6; // rdx
   struct _KTHREAD *CurrentThread; // rsi
   __int64 *v8; // rax
   __int64 *v9; // rbp
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
 
   v1 = *(_QWORD *)a1;
   if ( *(_QWORD *)a1 != -1LL )
@@ -47,20 +43,20 @@ void __fastcall MiReturnImageBase(__int64 a1)
       switch ( v3 )
       {
         case 1:
-          v5 = &qword_140E2D940;
+          v5 = (_RTL_BITMAP_EX *)&qword_140E2D940;
           v6 = 2013265920LL;
           break;
         case 2:
-          v5 = (__int64 *)&unk_140E2D8E8;
+          v5 = (_RTL_BITMAP_EX *)&unk_140E2D8E8;
           v6 = 2013265920LL;
-          v4 = &qword_140E2D940;
+          v4 = (_RTL_BITMAP_EX *)&qword_140E2D940;
           break;
         case 3:
           v6 = 2013265920LL;
-          v5 = (__int64 *)&unk_140E2D8E8;
+          v5 = (_RTL_BITMAP_EX *)&unk_140E2D8E8;
           break;
         default:
-          v5 = &qword_140E2D8B0;
+          v5 = (_RTL_BITMAP_EX *)&qword_140E2D8B0;
           v6 = 0x7FFFFFFF0000LL;
           break;
       }
@@ -79,9 +75,9 @@ void __fastcall MiReturnImageBase(__int64 a1)
       }
       if ( v4 )
       {
-        RtlClearBitsEx((__int64)v4, v1, *(unsigned int *)(a1 + 8));
+        RtlClearBitsEx(v4, v1, *(unsigned int *)(a1 + 8));
       }
-      RtlClearBitsEx((__int64)v5, v1, *(unsigned int *)(a1 + 8));
+      RtlClearBitsEx(v5, v1, *(unsigned int *)(a1 + 8));
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2D8A8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2D8A8);
@@ -90,7 +86,7 @@ void __fastcall MiReturnImageBase(__int64 a1)
       if ( CurrentThread->SpecialApcDisable++ == -1
         && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
-        KiCheckForKernelApcDelivery(v11, v10, v12, v13);
+        KiCheckForKernelApcDelivery();
       }
     }
   }

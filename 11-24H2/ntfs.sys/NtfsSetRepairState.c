@@ -77,7 +77,7 @@ LABEL_74:
     return v5;
   }
   Type = MasterIrp->Type;
-  NtfsDecodeFileObject(a1, (__int64)CurrentStackLocation->FileObject, &v24, v22, &v21, &v25, 0);
+  NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, &v24, v22, &v21, &v25, 0);
   if ( !v25 || !_bittest16((const signed __int16 *)(v25 + 104), 9u) )
   {
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)

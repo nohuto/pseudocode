@@ -64,7 +64,7 @@ _DWORD *__fastcall GrepExtTextOutWLocked(
   _DWORD *v16; // rdi
   int v17; // r15d
   unsigned int v18; // eax
-  __int64 v19; // rcx
+  DC *v19; // rcx
   int v20; // eax
   int v21; // edx
   unsigned int v22; // r13d
@@ -96,7 +96,7 @@ _DWORD *__fastcall GrepExtTextOutWLocked(
   int v48; // edi
   int v49; // ebx
   const struct EXFORMOBJR *v50; // rdx
-  __int64 v51; // rcx
+  DC *v51; // rcx
   char v52; // di
   int v53; // r13d
   int v54; // ebx
@@ -110,7 +110,7 @@ _DWORD *__fastcall GrepExtTextOutWLocked(
   struct _XLATEOBJ *p_rclBkGround; // rbx
   struct REGION *v63; // rdi
   int v64; // r8d
-  __int64 v65; // rdx
+  DC *v65; // rdx
   int v66; // ecx
   struct REGION *v67; // rax
   int v68; // r11d
@@ -119,17 +119,17 @@ _DWORD *__fastcall GrepExtTextOutWLocked(
   int v71; // eax
   int v72; // r9d
   int v73; // r8d
-  __int64 v74; // rdx
+  DC *v74; // rdx
   int v75; // r9d
   int v76; // r8d
   int v77; // ecx
-  __int64 v78; // r8
+  DC *v78; // r8
   int *v79; // rdx
   int v80; // ecx
   int v81; // r8d
   int v82; // eax
   int v83; // eax
-  __int64 v84; // rdx
+  DC *v84; // rdx
   int v85; // eax
   BOOL v86; // eax
   bool v87; // cc
@@ -137,7 +137,7 @@ _DWORD *__fastcall GrepExtTextOutWLocked(
   int v89; // r11d
   int v90; // eax
   int v91; // eax
-  __int64 v92; // rax
+  DC *v92; // rax
   int v93; // eax
   _DWORD *i; // rbx
   int v95; // edx
@@ -149,7 +149,7 @@ _DWORD *__fastcall GrepExtTextOutWLocked(
   RECTL rclBounds; // xmm0
   struct ECLIPOBJ *v102; // rdx
   __int64 v103; // r13
-  __int64 v104; // rax
+  DC *v104; // rax
   unsigned __int64 v105; // r9
   HDEV v106; // rbx
   __int64 v107; // rdi
@@ -185,7 +185,7 @@ _DWORD *__fastcall GrepExtTextOutWLocked(
   __int64 v137; // rax
   int v138; // eax
   __int64 v139; // rcx
-  BOOL (__stdcall *v140)(SURFOBJ *, STROBJ *, FONTOBJ *, CLIPOBJ *, RECTL *, RECTL *, BRUSHOBJ *, BRUSHOBJ *, POINTL *, MIX); // r10
+  struct RFONTOBJ::Tag *v140; // r10
   __int64 v141; // rdx
   _QWORD *CurrentThreadWin32Thread; // rax
   __int64 v143; // rdx
@@ -288,10 +288,10 @@ _DWORD *__fastcall GrepExtTextOutWLocked(
     v18 = 2;
   }
   v184 = a2;
-  v19 = *(_QWORD *)a2;
+  v19 = *(DC **)a2;
   v172 = v18;
   v170 = a4;
-  v20 = *(_DWORD *)(v19 + 248);
+  v20 = *((_DWORD *)v19 + 62);
   v180 = a3;
   v179 = (struct REGION *)a6;
   v187 = a9;
@@ -300,7 +300,7 @@ _DWORD *__fastcall GrepExtTextOutWLocked(
   {
     goto LABEL_9;
   }
-  if ( (*(_DWORD *)(v19 + 36) & 0x10000) == 0 )
+  if ( (*((_DWORD *)v19 + 9) & 0x10000) == 0 )
   {
     v164 = a5 & 0x2000;
     if ( (a5 & 0x2000) != 0 && !a9 )
@@ -453,10 +453,10 @@ LABEL_379:
           {
             if ( EPATHOBJ::bAddPolygon((EPATHOBJ *)v188, v50, &v218) )
             {
-              v51 = *(_QWORD *)a2;
+              v51 = *(DC **)a2;
               *(_OWORD *)v196 = 0LL;
-              HIDWORD(v196[0]) = 16 * (*(_DWORD *)(v51 + 1004) - v169);
-              HIDWORD(v196[1]) = 16 * (*(_DWORD *)(v51 + 1012) - v169);
+              HIDWORD(v196[0]) = 16 * (*((_DWORD *)v51 + 251) - v169);
+              HIDWORD(v196[1]) = 16 * (*((_DWORD *)v51 + 253) - v169);
               v179 = 0LL;
               RGNMEMOBJ::vCreate((__int64)&v179, (__int64)v188, 1LL, (__int64)v196);
               if ( v179 )
@@ -608,13 +608,13 @@ LABEL_72:
     }
     if ( (unsigned int)Feature_Servicing_DellWinPEDeadlock__private_IsEnabledDeviceUsageNoInline() )
     {
-      v65 = *(_QWORD *)a2;
+      v65 = *(DC **)a2;
       v66 = *(_DWORD *)(*(_QWORD *)a2 + 248LL) & 1;
       v146 = (*(_DWORD *)(*(_QWORD *)a2 + 36LL) & 0x4000) == 0;
       LODWORD(v196[0]) = v66;
       if ( !v146 )
       {
-        v67 = *(struct REGION **)(v65 + 496);
+        v67 = (struct REGION *)*((_QWORD *)v65 + 62);
         v179 = v67;
         if ( v67 )
         {
@@ -652,10 +652,10 @@ LABEL_92:
           v72 = v181;
           v73 = (int)v177;
           *(_DWORD *)(v70 + 152) = v71 | 0x100;
-          v74 = *(_QWORD *)a2;
+          v74 = *(DC **)a2;
           v75 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)a2 + 976LL) + 8LL) + v72;
           LODWORD(v196[0]) = v75;
-          v76 = *(_DWORD *)(*(_QWORD *)(v74 + 976) + 12LL) + v73;
+          v76 = *(_DWORD *)(*((_QWORD *)v74 + 122) + 12LL) + v73;
           goto LABEL_112;
         }
         *(_DWORD *)(v70 + 152) = v71 & 0xFFFFFDFF;
@@ -663,9 +663,9 @@ LABEL_92:
         v77 = v175[8];
         if ( (v77 & 2) != 0 )
         {
-          v78 = *(_QWORD *)a2;
+          v78 = *(DC **)a2;
           LODWORD(v196[0]) = v175[6] + 16 * *(_DWORD *)(*(_QWORD *)(*(_QWORD *)a2 + 976LL) + 216LL);
-          HIDWORD(v196[0]) = v175[7] + 16 * *(_DWORD *)(*(_QWORD *)(v78 + 976) + 220LL);
+          HIDWORD(v196[0]) = v175[7] + 16 * *(_DWORD *)(*((_QWORD *)v78 + 122) + 220LL);
         }
         else
         {
@@ -713,7 +713,7 @@ LABEL_110:
 LABEL_111:
       v76 = (_DWORD)v177 + v81;
 LABEL_112:
-      v84 = *(_QWORD *)a2;
+      v84 = *(DC **)a2;
       HIDWORD(v196[0]) = v76;
       ESTROBJ::vInit(
         (ESTROBJ *)&pstro,
@@ -724,10 +724,10 @@ LABEL_112:
         (struct EXFORMOBJ *)&v175,
         (__m128i *)v187,
         v164,
-        *(_DWORD *)(v84 + 1756),
-        *(_DWORD *)(*(_QWORD *)(v84 + 976) + 280LL),
-        *(_DWORD *)(*(_QWORD *)(v84 + 976) + 284LL),
-        *(_DWORD *)(*(_QWORD *)(v84 + 976) + 288LL),
+        *((_DWORD *)v84 + 439),
+        *(_DWORD *)(*((_QWORD *)v84 + 122) + 280LL),
+        *(_DWORD *)(*((_QWORD *)v84 + 122) + 284LL),
+        *(_DWORD *)(*((_QWORD *)v84 + 122) + 288LL),
         v75,
         v76,
         v172,
@@ -754,7 +754,7 @@ LABEL_112:
       {
         ESTROBJ::vEudcOpaqueArea((ESTROBJ *)&pstro, &v225, v85);
       }
-      ERECTL::operator+=((__int64)v194, (__int64)&pstro.rclBkGround);
+      ERECTL::operator+=((struct _RECTL *)v194, &pstro.rclBkGround);
       if ( a10 == 2 )
       {
         if ( v164 )
@@ -838,10 +838,10 @@ LABEL_171:
               v173 = p_rclBkGround;
               if ( (v172 & 1) != 0 )
               {
-                v92 = *(_QWORD *)a2;
+                v92 = *(DC **)a2;
                 v173 = p_rclBkGround;
                 v171 = v63;
-                *(_DWORD *)(*(_QWORD *)(v92 + 976) + 8LL) += v207;
+                *(_DWORD *)(*((_QWORD *)v92 + 122) + 8LL) += v207;
                 *(_DWORD *)(*(_QWORD *)(*(_QWORD *)a2 + 976LL) + 12LL) += v208;
                 goto LABEL_80;
               }
@@ -1047,23 +1047,23 @@ LABEL_199:
               {
                 goto LABEL_371;
               }
-              v104 = *(_QWORD *)a2;
+              v104 = *(DC **)a2;
               v105 = 0LL;
               v106 = *(HDEV *)(v103 + 48);
               v107 = *(_QWORD *)(v103 + 128);
               v186 = v106;
-              v108 = *(_DWORD *)(v104 + 72);
-              v109 = v104 + 1472;
-              v110 = *(_QWORD *)(v104 + 88);
-              v111 = (struct _BRUSHOBJ *)(v104 + 1608);
-              v176 = (BRUSHOBJ *)(v104 + 1472);
-              v196[0] = (struct _BRUSHOBJ *)(v104 + 1608);
+              v108 = *((_DWORD *)v104 + 18);
+              v109 = (__int64)v104 + 1472;
+              v110 = *((_QWORD *)v104 + 11);
+              v111 = (struct _BRUSHOBJ *)((char *)v104 + 1608);
+              v176 = (BRUSHOBJ *)((char *)v104 + 1472);
+              v196[0] = (struct _BRUSHOBJ *)((char *)v104 + 1608);
               v166 = v108;
               if ( (v108 & 0x10000000) != 0 )
               {
                 v105 = v169;
-                *(_DWORD *)(*(_QWORD *)(v104 + 976) + 152LL) |= 4u;
-                --*(_DWORD *)(v104 + 1596);
+                *(_DWORD *)(*((_QWORD *)v104 + 122) + 152LL) |= 4u;
+                --*((_DWORD *)v104 + 399);
               }
               v112 = v184;
               v113 = *(_QWORD *)v184;
@@ -1345,7 +1345,7 @@ LABEL_300:
                   if ( (v165[3] & 0x10010000) != 0 )
                   {
                     SURFACE::pdcoAA((SURFACE *)v103, (struct XDCOBJ *)v119);
-                    v140 = (BOOL (__stdcall *)(SURFOBJ *, STROBJ *, FONTOBJ *, CLIPOBJ *, RECTL *, RECTL *, BRUSHOBJ *, BRUSHOBJ *, POINTL *, MIX))v174;
+                    v140 = v174;
                   }
                 }
                 else
@@ -1353,7 +1353,7 @@ LABEL_300:
                   v141 = (unsigned int)v165[3];
                   if ( (v141 & 0x10000) != 0 && ((*(_DWORD *)(*v119 + 72) & 0x1000000) == 0 || (v141 & 0x10000000) != 0) )
                   {
-                    if ( v140 != EngTextOut )
+                    if ( v140 != (struct RFONTOBJ::Tag *)EngTextOut )
                     {
                       *(_QWORD *)(v103 + 104) = v119;
                       CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v139, v141);
@@ -1372,7 +1372,7 @@ LABEL_300:
                         }
                       }
                     }
-                    v140 = (BOOL (__stdcall *)(SURFOBJ *, STROBJ *, FONTOBJ *, CLIPOBJ *, RECTL *, RECTL *, BRUSHOBJ *, BRUSHOBJ *, POINTL *, MIX))SpTextOut;
+                    v140 = (struct RFONTOBJ::Tag *)SpTextOut;
                     v174 = (struct RFONTOBJ::Tag *)SpTextOut;
                   }
                 }

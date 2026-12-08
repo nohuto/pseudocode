@@ -32,9 +32,9 @@ _DWORD *__fastcall TxfCreateTxfVscb(__int64 a1, __int64 a2, int a3, char a4)
   }
   RtlInitializeGenericTableAvl(
     (PRTL_AVL_TABLE)(TableContext + 38),
-    TxfCompareChangeEntries,
-    TxfAllocateChangeEntry,
-    TxfFreeTableSpace,
+    (PRTL_AVL_COMPARE_ROUTINE)TxfCompareChangeEntries,
+    (PRTL_AVL_ALLOCATE_ROUTINE)TxfAllocateChangeEntry,
+    (PRTL_AVL_FREE_ROUTINE)TxfFreeTableSpace,
     TableContext);
   v9 = *((_QWORD *)TableContext + 32);
   *(_DWORD *)v9 = 1;

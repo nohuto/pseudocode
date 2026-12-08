@@ -45,7 +45,7 @@ __int64 __fastcall MiCountSharedPages(__int64 a1, unsigned __int64 a2, unsigned 
   unsigned __int64 KernelWaitTime; // rcx
   __int64 v27; // r8
   bool v28; // zf
-  __int64 v29; // [rsp+20h] [rbp-138h]
+  _KPROCESS *v29; // [rsp+20h] [rbp-138h]
   __int128 v30; // [rsp+28h] [rbp-130h] BYREF
   __int64 v31; // [rsp+38h] [rbp-120h]
   __int64 v32; // [rsp+40h] [rbp-118h] BYREF
@@ -56,7 +56,7 @@ __int64 __fastcall MiCountSharedPages(__int64 a1, unsigned __int64 a2, unsigned 
   char *v37; // [rsp+70h] [rbp-E8h]
   __int64 v38; // [rsp+78h] [rbp-E0h]
   __int64 v39; // [rsp+80h] [rbp-D8h]
-  __int64 (__fastcall *v40)(); // [rsp+100h] [rbp-58h]
+  __int64 (__fastcall *v40)(__int64); // [rsp+100h] [rbp-58h]
   __int128 *v41; // [rsp+108h] [rbp-50h]
   unsigned __int8 v43; // [rsp+168h] [rbp+10h]
 
@@ -64,8 +64,8 @@ __int64 __fastcall MiCountSharedPages(__int64 a1, unsigned __int64 a2, unsigned 
   v6 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
   p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
-  v29 = (__int64)&Process[2].ReadyListHead.Blink;
-  v8 = MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+  v29 = (_KPROCESS *)((char *)Process + 1024);
+  v8 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
   v43 = v8;
   v31 = (__int64)(a3 << 25) >> 16;
   while ( a2 <= a3 )
@@ -136,7 +136,7 @@ LABEL_9:
         a2 += 8LL;
       }
       while ( a2 < v13 );
-      p_Blink = v29;
+      p_Blink = (__int64)v29;
     }
     if ( a2 == v15 )
     {
@@ -228,8 +228,8 @@ LABEL_27:
       v16 += 4096LL;
     }
     while ( a2 <= a3 );
-    p_Blink = v29;
-    MiUnlockPageTableInternal(v29, v14);
+    p_Blink = (__int64)v29;
+    MiUnlockPageTableInternal((__int64)v29, v14);
     if ( (Process[2].ContextSwitches & 0xF) <= 5 )
     {
       p_SchedulingGroup = (__int64 *)&Process[2].SchedulingGroup;
@@ -251,7 +251,7 @@ LABEL_27:
     if ( KeShouldYieldProcessor() )
     {
 LABEL_36:
-      MiUnlockWorkingSetShared(v29, v43);
+      MiUnlockWorkingSetShared((__int64)v29, v43);
       v8 = MiLockWorkingSetShared(v29);
       v43 = v8;
     }

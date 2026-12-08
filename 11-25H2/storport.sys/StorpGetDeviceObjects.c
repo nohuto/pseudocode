@@ -6,7 +6,7 @@
  *     WPP_SF_
  */
 
-__int64 __fastcall StorpGetDeviceObjects(__int64 a1, _QWORD *a2, _QWORD *a3, _QWORD *a4)
+__int64 __fastcall StorpGetDeviceObjects(__int64 a1, _MDL *a2, _QWORD *a3, _QWORD *a4)
 {
   unsigned int v4; // r10d
   WPP_TRACE_CONTROL_BLOCK *v6; // rcx
@@ -75,7 +75,7 @@ LABEL_6:
       v11 = *v10;
       if ( ((_BYTE)v9[31] & 1) != 0 ? v11 == 1314275652 : v11 == 1094997074 )
       {
-        *a2 = *((_QWORD *)v10 + 1);
+        a2->Next = (_MDL *)*((_QWORD *)v10 + 1);
         *a3 = *((_QWORD *)v10 + 4);
         *a4 = *((_QWORD *)v10 + 3);
         return v4;

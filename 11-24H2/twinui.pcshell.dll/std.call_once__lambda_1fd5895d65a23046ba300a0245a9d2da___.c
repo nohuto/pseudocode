@@ -11,7 +11,7 @@
 
 void __fastcall std::call_once__lambda_1fd5895d65a23046ba300a0245a9d2da___(_RTL_RUN_ONCE *a1, __int64 a2)
 {
-  __int64 *v4; // rax
+  HSTRING_HEADER *v4; // rax
   _RTL_RUN_ONCE *v5; // [rsp+20h] [rbp-28h] BYREF
   __int64 v6; // [rsp+28h] [rbp-20h]
   __int64 v7; // [rsp+30h] [rbp-18h] BYREF
@@ -27,8 +27,8 @@ void __fastcall std::call_once__lambda_1fd5895d65a23046ba300a0245a9d2da___(_RTL_
   {
     v5 = a1;
     v6 = 4LL;
-    v4 = std::make_shared<KeyboardHosting::UIAutomationHelpers,>(&v7);
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(*(_QWORD *)a2 + 256LL), v4);
+    v4 = (HSTRING_HEADER *)std::make_shared<KeyboardHosting::UIAutomationHelpers,>(&v7);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(*(_QWORD *)a2 + 256LL), v4);
     if ( v8 )
     {
       std::_Ref_count_base::_Decref(v8);

@@ -14,7 +14,7 @@
  *     SepSetTokenSessionById
  */
 
-__int64 __fastcall SepGetAnonymousToken(__int64 a1, PVOID *a2)
+__int64 __fastcall SepGetAnonymousToken(_EJOB *a1, PVOID *a2)
 {
   int v4; // ebx
   PVOID v5; // rcx
@@ -37,19 +37,19 @@ __int64 __fastcall SepGetAnonymousToken(__int64 a1, PVOID *a2)
   {
     if ( a1 )
     {
-      v4 = SepSetTokenPackage((__int64)Object, *(unsigned __int8 **)(a1 + 784));
+      v4 = SepSetTokenPackage((__int64)Object, (unsigned __int8 *)a1->EffectiveAffinity.StaticBitmap[8]);
       if ( v4 < 0
         || (v4 = SepSetTokenCapabilities(
                    (__int64)Object,
-                   *(void **)(a1 + 784),
-                   *(char **)(a1 + 792),
-                   *(_DWORD *)(a1 + 800)),
+                   (void *)a1->EffectiveAffinity.StaticBitmap[8],
+                   (char *)a1->EffectiveAffinity.StaticBitmap[9],
+                   a1->EffectiveAffinity.StaticBitmap[10]),
             v4 < 0)
-        || (SepSetTokenSessionById((__int64)Object, *(_DWORD *)(a1 + 120), 0, 0LL, 0LL),
-            *((_DWORD *)Object + 30) = *(_DWORD *)(a1 + 120),
-            v4 = SepSetTokenLowboxNumber((__int64)Object, *(_QWORD *)(a1 + 784)),
+        || (SepSetTokenSessionById((__int64)Object, a1->JobLock.ActiveEntries, 0, 0LL, 0LL),
+            *((_DWORD *)Object + 30) = a1->JobLock.ActiveEntries,
+            v4 = SepSetTokenLowboxNumber((__int64)Object, a1->EffectiveAffinity.StaticBitmap[8]),
             v4 < 0)
-        || (v7 = *(_DWORD **)(a1 + 776)) != 0LL
+        || (v7 = (_DWORD *)a1->EffectiveAffinity.StaticBitmap[7]) != 0LL
         && *v7
         && (v4 = AuthzBasepDuplicateSecurityAttributes((__int64)v7, *((_QWORD *)Object + 97), 0), v4 < 0) )
       {
@@ -61,7 +61,7 @@ __int64 __fastcall SepGetAnonymousToken(__int64 a1, PVOID *a2)
       *((_QWORD *)Object + 8) &= 0x200800000uLL;
       *((_DWORD *)Object + 50) &= ~0x2000u;
       *((_DWORD *)Object + 50) |= 0x4000u;
-      *((_DWORD *)Object + 50) |= *(_DWORD *)(a1 + 200) & 0x380000;
+      *((_DWORD *)Object + 50) |= a1->TotalContextSwitches & 0x380000;
     }
     v5 = Object;
     *a2 = Object;

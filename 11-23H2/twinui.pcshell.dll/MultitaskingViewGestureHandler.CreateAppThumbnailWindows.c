@@ -45,19 +45,18 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(
   __int64 v20; // rdx
   int v22; // [rsp+38h] [rbp-59h] BYREF
   struct IVirtualDesktop *v23; // [rsp+40h] [rbp-51h] BYREF
-  __int64 v24; // [rsp+48h] [rbp-49h] BYREF
+  struct IObjectArray *v24; // [rsp+48h] [rbp-49h] BYREF
   __int64 v25; // [rsp+50h] [rbp-41h] BYREF
   __int64 v26; // [rsp+58h] [rbp-39h] BYREF
   std::_Ref_count_base *v27; // [rsp+60h] [rbp-31h]
-  __int64 v28; // [rsp+68h] [rbp-29h] BYREF
-  int v29; // [rsp+70h] [rbp-21h]
-  unsigned int v30; // [rsp+78h] [rbp-19h] BYREF
-  __int64 v31[2]; // [rsp+80h] [rbp-11h] BYREF
-  HMONITOR v32; // [rsp+90h] [rbp-1h] BYREF
-  int v33; // [rsp+98h] [rbp+7h] BYREF
-  __int64 v34[3]; // [rsp+A0h] [rbp+Fh] BYREF
-  char v35; // [rsp+B8h] [rbp+27h]
-  __int128 v36; // [rsp+C0h] [rbp+2Fh] BYREF
+  struct tagRECT v28; // [rsp+68h] [rbp-29h] BYREF
+  unsigned int v29; // [rsp+78h] [rbp-19h] BYREF
+  __int64 v30[2]; // [rsp+80h] [rbp-11h] BYREF
+  HMONITOR v31; // [rsp+90h] [rbp-1h] BYREF
+  int v32; // [rsp+98h] [rbp+7h] BYREF
+  __int64 v33[3]; // [rsp+A0h] [rbp+Fh] BYREF
+  char v34; // [rsp+B8h] [rbp+27h]
+  __int128 v35; // [rsp+C0h] [rbp+2Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F0h] [rbp+5Fh]
 
   if ( *((_QWORD *)this + 12) != *((_QWORD *)this + 13) )
@@ -68,7 +67,7 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(
   v5 = (__int64 *)*((_QWORD *)this + 5);
   v6 = *v5;
   v24 = 0LL;
-  v7 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v6 + 112))(v5, &v24);
+  v7 = (*(__int64 (__fastcall **)(__int64 *, struct IObjectArray **, __int64, int *))(v6 + 112))(v5, &v24, a3, a4);
   v8 = v7;
   if ( v7 < 0 )
   {
@@ -79,33 +78,33 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(
       (const char *)(unsigned int)v7);
     goto LABEL_35;
   }
-  v34[2] = (__int64)this;
+  v33[2] = (__int64)this;
   v9 = 1;
-  v35 = 1;
+  v34 = 1;
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
-    (__int64)&v28,
+    &v28,
     v24);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::Iterator(
-    (__int64)&v30,
+    (__int64)&v29,
     (__int64)&v28,
     0);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::Iterator(
-    (__int64)&v33,
+    (__int64)&v32,
     (__int64)&v28,
-    v29);
+    v28.right);
   while ( 1 )
   {
-    if ( v30 == v33 && v31[1] == v34[1] )
+    if ( v29 == v32 && v30[1] == v33[1] )
     {
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v34);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v31);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v28);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v33);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v30);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v28.left);
       v9 = 0;
       v8 = 0;
       goto LABEL_33;
     }
-    v10 = v31[0];
-    v25 = v31[0];
+    v10 = v30[0];
+    v25 = v30[0];
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v25);
     v11 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v10 + 48LL))(v10, &v22);
     if ( v11 < 0 )
@@ -123,15 +122,15 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(
     }
 LABEL_23:
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v25);
-    ++v30;
-    details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::GetCurrentObject(&v30);
+    ++v29;
+    details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::GetCurrentObject(&v29);
   }
-  v36 = 0LL;
-  v12 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v10 + 72LL))(v10, &v36);
+  v35 = 0LL;
+  v12 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v10 + 72LL))(v10, &v35);
   v8 = v12;
   if ( v12 >= 0 )
   {
-    v12 = (*(__int64 (__fastcall **)(__int64, HMONITOR *))(*(_QWORD *)v10 + 40LL))(v10, &v32);
+    v12 = (*(__int64 (__fastcall **)(__int64, HMONITOR *))(*(_QWORD *)v10 + 40LL))(v10, &v31);
     v8 = v12;
     if ( v12 < 0 )
     {
@@ -162,9 +161,9 @@ LABEL_28:
     }
     CAppThumbnailWindow::Create(
       &v26,
-      (const struct Geometry::CRect *)&v36,
+      (const struct Geometry::CRect *)&v35,
       *((struct IApplicationViewCollection **)this + 7),
-      &v32,
+      &v31,
       v13);
     if ( !v26 )
     {
@@ -211,15 +210,15 @@ LABEL_31:
     (const char *)(unsigned int)v12);
 LABEL_32:
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v25);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v34);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v31);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v28);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v33);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v30);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v28.left);
 LABEL_33:
   if ( v9 )
   {
     MultitaskingViewGestureHandler::AnimationComplete((__int64)this, 0, v18, v19);
   }
 LABEL_35:
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v24);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v24);
   return v8;
 }

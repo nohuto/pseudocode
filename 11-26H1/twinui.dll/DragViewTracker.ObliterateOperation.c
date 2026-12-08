@@ -14,7 +14,7 @@
 
 __int64 __fastcall DragViewTracker::ObliterateOperation(RTL_SRWLOCK *this, struct _GUID *a2)
 {
-  DragViewTracker *v3; // rbx
+  RTL_SRWLOCK *v3; // rbx
   _QWORD *v4; // rcx
   _QWORD *v5; // rax
   _QWORD *v6; // r8
@@ -27,9 +27,9 @@ __int64 __fastcall DragViewTracker::ObliterateOperation(RTL_SRWLOCK *this, struc
   RTL_SRWLOCK *v14; // [rsp+50h] [rbp+18h] BYREF
   __int64 v15; // [rsp+58h] [rbp+20h] BYREF
 
-  v3 = (DragViewTracker *)this;
+  v3 = this;
   wil::AcquireSRWLockExclusive(&v14, this + 9);
-  v3 = (DragViewTracker *)((char *)v3 + 48);
+  v3 += 6;
   std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
     (__int64)v3,
     &v15);

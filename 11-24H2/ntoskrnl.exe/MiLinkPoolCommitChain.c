@@ -22,12 +22,12 @@
 
 unsigned __int8 __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
 {
-  unsigned __int64 v2; // rdi
-  unsigned __int64 v3; // rbp
+  ULONG_PTR v2; // rdi
+  ULONG_PTR v3; // rbp
   unsigned int v5; // r12d
   int v6; // esi
   unsigned __int8 result; // al
-  unsigned __int64 v8; // rbx
+  ULONG_PTR v8; // rbx
   ULONG_PTR v9; // r9
   __int64 v10; // rdx
   __int64 v11; // rbx

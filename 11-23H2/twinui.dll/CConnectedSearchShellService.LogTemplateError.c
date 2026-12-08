@@ -127,7 +127,7 @@ __int64 __fastcall CConnectedSearchShellService::LogTemplateError(
                     (__int64)v32,
                     (volatile int *)&SystemTimeAsFileTime,
                     (__int64)&v18,
-                    (__int64 *)&v33,
+                    &v33,
                     v30,
                     (__int64)&v26,
                     (__int64)&v22,

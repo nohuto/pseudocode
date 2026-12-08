@@ -39,10 +39,10 @@ char __fastcall NtfsFixDataError(
   NTSTATUS Status; // eax
   char v12; // si
   PIRP TopLevelIrp; // rdi
-  NTSTATUS v14; // edx
+  int v14; // edx
   int v15; // ebx
   __int64 v16; // rax
-  ULONG Length; // edi
+  unsigned int Length; // edi
   unsigned int v18; // edx
   unsigned int v19; // esi
   unsigned int v20; // eax
@@ -68,11 +68,11 @@ char __fastcall NtfsFixDataError(
   PIRP v40; // rbx
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   __int64 v42; // rdx
-  NTSTATUS v43; // ecx
+  int v43; // ecx
   _KTHREAD *Thread; // rcx
   _KTHREAD *CurrentThread; // rcx
   int v46; // ebx
-  int v47; // eax
+  NTSTATUS v47; // eax
   bool v48; // zf
   unsigned int v49; // esi
   int v50; // ebx
@@ -88,7 +88,7 @@ char __fastcall NtfsFixDataError(
   __int64 v60; // rdx
   __int64 v61; // rdx
   __int64 v62; // rax
-  int v63; // ecx
+  NTSTATUS v63; // ecx
   __int64 v65; // [rsp+28h] [rbp-D8h]
   __int64 v66; // [rsp+30h] [rbp-D0h]
   __int64 v67; // [rsp+38h] [rbp-C8h]
@@ -198,7 +198,7 @@ LABEL_14:
     }
     else if ( *(_WORD *)a2 == 1797 )
     {
-      v56 = (unsigned __int16 *)NtfsMapUserBufferNoRaise((__int64)a3, 32);
+      v56 = (unsigned __int16 *)NtfsMapUserBufferNoRaise(a3, 32);
       if ( !v56 )
       {
         MdlAddress = a3->MdlAddress;
@@ -215,7 +215,7 @@ LABEL_14:
       }
       if ( v12 )
       {
-        NtfsReservedUnmapBuffer(v7 + 5384, (__int64)v95);
+        NtfsReservedUnmapBuffer(v7 + 5384, (_MDL *)v95);
       }
     }
     else
@@ -439,9 +439,7 @@ LABEL_48:
       }
       **(_DWORD **)(a1 + 208) &= ~0x4000u;
       v43 = a3->IoStatus.Status;
-      if ( v43 == STATUS_DEVICE_NOT_READY
-        || v43 == STATUS_MEDIA_WRITE_PROTECTED
-        || (unsigned int)(v43 + 1073741806) <= 2 )
+      if ( v43 == -1073741661 || v43 == -1073741662 || (unsigned int)(v43 + 1073741806) <= 2 )
       {
         goto LABEL_58;
       }
@@ -539,7 +537,7 @@ LABEL_62:
             {
               v58 = v30;
             }
-            NtfsFillIrpBuffer(a1, (__int64)a3, v58, v55 + v84, 0xFFu);
+            NtfsFillIrpBuffer(a1, a3, v58, v55 + v84, 0xFFu);
             if ( v69
               && (*(_DWORD *)(a2 + 512) & 0x20) != 0
               && *(_WORD *)a2 != 1795
@@ -642,7 +640,7 @@ LABEL_184:
             goto LABEL_78;
           }
           if ( *(_BYTE *)(a1 + 32) == 3
-            && !NtfsVerifyAndRevertUsaBlock(a1, a2, (__int64)a3, 0LL, v30 + v73 - Length, Length, v83 - (Length - v30)) )
+            && !NtfsVerifyAndRevertUsaBlock(a1, a2, a3, 0LL, v30 + v73 - Length, Length, v83 - (Length - v30)) )
           {
             v23 = v69;
             goto LABEL_78;

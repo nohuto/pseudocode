@@ -19,7 +19,7 @@ __int64 __fastcall CSplashScreenTimer::_Dismiss(CSplashScreenTimer *this)
 {
   unsigned int v2; // ebx
   __int64 v3; // rsi
-  _QWORD v5[3]; // [rsp+20h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+20h] [rbp-18h] BYREF
   __int64 v6; // [rsp+40h] [rbp+8h] BYREF
 
   CCrashDetector::StopMonitoring((CSplashScreenTimer *)((char *)this + 128));
@@ -28,11 +28,11 @@ __int64 __fastcall CSplashScreenTimer::_Dismiss(CSplashScreenTimer *this)
   {
     wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
       (__int64)this + 40,
-      v5);
-    v3 = *(_QWORD *)v5[0];
-    if ( *(_QWORD *)v5[0] )
+      &v5);
+    v3 = *(_QWORD *)v5.Ptr;
+    if ( *(_QWORD *)v5.Ptr )
     {
-      v6 = *(_QWORD *)v5[0];
+      v6 = *(_QWORD *)v5.Ptr;
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v6);
       v2 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 56LL))(v3);
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v6);
@@ -43,7 +43,7 @@ __int64 __fastcall CSplashScreenTimer::_Dismiss(CSplashScreenTimer *this)
     }
     *((_BYTE *)this + 115) = 1;
     CSplashScreenTimer::CancelTimers((CSplashScreenTimer *)((char *)this + 16));
-    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v5);
+    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v5);
   }
   return v2;
 }

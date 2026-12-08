@@ -18,33 +18,33 @@ void __fastcall DevicesCharmProjectionManager::HandleCurrentConnectionStateChang
         __int64 a3)
 {
   int v3; // edi
-  PVOID *v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   __int64 v6; // [rsp+20h] [rbp-8h]
   int v7; // [rsp+38h] [rbp+10h] BYREF
   char v8; // [rsp+40h] [rbp+18h] BYREF
 
   v3 = a2;
-  v5 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  v5 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 12), a2, a3, a2, v6);
-    v5 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_D(WPP_GLOBAL_Control[2].Logger, a2, a3, a2, v6);
+    v5 = WPP_GLOBAL_Control;
   }
   if ( v3 == 4 )
   {
-    if ( v5 != &WPP_GLOBAL_Control && (*((_BYTE *)v5 + 108) & 1) != 0 && *((_BYTE *)v5 + 105) >= 4u )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5[2].Flags[0] & 1) != 0 && v5[2].Level >= 4u )
     {
-      WPP_SF_((__int64)v5[12], 0x3Fu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(v5[2].Logger, 0x3Fu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
-    DevicesCharmProjectionManager::UpdateCurrentConnectionUnderLock((DevicesCharmProjectionManager *)a1, 0LL);
+    DevicesCharmProjectionManager::UpdateCurrentConnectionUnderLock((DevicesCharmProjectionManager *)a1, 0LL, a3);
   }
   else if ( v3 == 6 )
   {
-    if ( v5 != &WPP_GLOBAL_Control && (*((_BYTE *)v5 + 108) & 1) != 0 && *((_BYTE *)v5 + 105) >= 4u )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5[2].Flags[0] & 1) != 0 && v5[2].Level >= 4u )
     {
-      WPP_SF_((__int64)v5[12], 0x3Eu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(v5[2].Logger, 0x3Eu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     if ( !*(_BYTE *)(a1 + 112) && !*(_DWORD *)(a1 + 96) )
     {

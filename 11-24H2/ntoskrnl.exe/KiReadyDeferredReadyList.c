@@ -54,7 +54,7 @@ __int64 __fastcall KiReadyDeferredReadyList(struct _KPRCB *a1, struct _SINGLE_LI
       p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
       if ( (v5 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
       }
     }
     while ( Next );

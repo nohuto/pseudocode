@@ -19,7 +19,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker:
         __int64 a2,
         __int64 a3)
 {
-  HINSTANCE__ *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   _QWORD *v4; // rax
 
   try
@@ -37,7 +37,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker:
         return;
       case 4:
         v4 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-               (__int64 *)(*(_QWORD *)(a1 + 65) + 32LL),
+               (RTL_SRWLOCK *)(*(_QWORD *)(a1 + 65) + 32LL),
                (_QWORD *)(a1 + 16));
         *(_QWORD *)(a1 + 24) = 0LL;
         *(_QWORD *)(a1 + 32) = v4;
@@ -78,6 +78,6 @@ LABEL_8:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

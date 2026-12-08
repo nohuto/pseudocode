@@ -10,7 +10,7 @@
 
 __int64 __fastcall RtlpFindActivationContextSection_FillOutReturnedData(
         char a1,
-        __int64 a2,
+        PACTCTX_SECTION_KEYED_DATA a2,
         _ACTIVATION_CONTEXT *a3,
         __int64 a4,
         __int64 a5,
@@ -18,7 +18,7 @@ __int64 __fastcall RtlpFindActivationContextSection_FillOutReturnedData(
         int a7,
         int a8)
 {
-  __int64 v12; // rcx
+  void *v12; // rcx
   __int64 result; // rax
   __int64 v14; // rcx
   char *NotificationContext; // rcx
@@ -34,7 +34,7 @@ __int64 __fastcall RtlpFindActivationContextSection_FillOutReturnedData(
   {
     return 3221225485LL;
   }
-  v12 = a5;
+  v12 = (void *)a5;
   if ( !a5 )
   {
     return 3221225485LL;
@@ -45,19 +45,19 @@ __int64 __fastcall RtlpFindActivationContextSection_FillOutReturnedData(
   }
   if ( a6 )
   {
-    *(_QWORD *)(a2 + 24) = a5 + a6;
-    *(_DWORD *)(a2 + 32) = a7;
+    a2->lpSectionGlobalData = (PVOID)(a5 + a6);
+    a2->ulSectionGlobalDataLength = a7;
   }
-  *(_DWORD *)(a2 + 48) = a8;
-  *(_QWORD *)(a2 + 40) = v12;
+  a2->ulSectionTotalLength = a8;
+  a2->lpSectionBase = v12;
   if ( (a1 & 1) != 0 )
   {
     RtlAddRefActivationContext(a3);
-    *(_QWORD *)(a2 + 56) = a3;
+    a2->hActCtx = a3;
   }
   if ( (a1 & 2) != 0 )
   {
-    *(_DWORD *)(a2 + 68) = *(_DWORD *)(a4 + 24) & 1 | ((*(_DWORD *)(a4 + 24) & 2) != 0 ? 2 : 0);
+    a2->ulFlags = *(_DWORD *)(a4 + 24) & 1 | ((*(_DWORD *)(a4 + 24) & 2) != 0 ? 2 : 0);
   }
   if ( (a1 & 4) == 0 )
   {
@@ -102,16 +102,17 @@ LABEL_18:
     return 3221225701LL;
   }
 LABEL_22:
-  *(_QWORD *)(a2 + 72) = &NotificationContext[*(unsigned int *)&NotificationContext[24 * *(unsigned int *)(a2 + 64)
-                                                                                  + 16
-                                                                                  + *(unsigned int *)&NotificationContext[*((unsigned int *)NotificationContext + 6) + 12]]];
+  a2->AssemblyMetadata.lpInformation = &NotificationContext[*(unsigned int *)&NotificationContext[24
+                                                                                                * a2->ulAssemblyRosterIndex
+                                                                                                + 16
+                                                                                                + *(unsigned int *)&NotificationContext[*((unsigned int *)NotificationContext + 6) + 12]]];
   result = RtlpLocateActivationContextSection(NotificationContext, 0LL, 1u, v21, &v22);
   if ( (int)result >= 0 )
   {
     v16 = v21[0];
     v17 = v22;
-    *(_QWORD *)(a2 + 80) = v21[0];
-    *(_DWORD *)(a2 + 88) = v17;
+    a2->AssemblyMetadata.lpSectionBase = (PVOID)v21[0];
+    a2->AssemblyMetadata.ulSectionLength = v17;
     if ( v16 && (_DWORD)v17 )
     {
       v18 = (_DWORD *)(v17 + v16);
@@ -148,8 +149,8 @@ LABEL_22:
       {
         return 3221225701LL;
       }
-      *(_QWORD *)(a2 + 96) = (char *)v18 + (unsigned int)v18[9];
-      *(_DWORD *)(a2 + 104) = v18[10];
+      a2->AssemblyMetadata.lpSectionGlobalDataBase = (char *)v18 + (unsigned int)v18[9];
+      a2->AssemblyMetadata.ulSectionGlobalDataLength = v18[10];
     }
     return 0LL;
   }

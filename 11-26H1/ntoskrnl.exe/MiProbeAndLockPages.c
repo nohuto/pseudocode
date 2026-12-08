@@ -32,11 +32,11 @@
  *     MmUnlockPhysicalPagesByVa
  */
 
-__int64 __fastcall MiProbeAndLockPages(__int64 a1, _QWORD *a2)
+__int64 __fastcall MiProbeAndLockPages(struct _MDL *a1, _QWORD *a2)
 {
-  __int64 v4; // r8
-  unsigned __int64 v5; // r9
-  unsigned __int64 v6; // r8
+  __int64 ByteOffset; // r8
+  unsigned __int64 ByteCount; // r9
+  char *v6; // r8
   __int64 result; // rax
   int v8; // r14d
   unsigned __int64 v9; // rdx
@@ -61,12 +61,12 @@ __int64 __fastcall MiProbeAndLockPages(__int64 a1, _QWORD *a2)
   ULONG_PTR BugCheckParameter2; // [rsp+C8h] [rbp+Fh]
 
   memset_0(&v20, 0, 0xB8uLL);
-  v4 = *(unsigned int *)(a1 + 44);
-  v5 = *(unsigned int *)(a1 + 40);
+  ByteOffset = a1->ByteOffset;
+  ByteCount = a1->ByteCount;
   *a2 |= 0x100000000000000uLL;
-  v6 = *(_QWORD *)(a1 + 32) + v4;
+  v6 = (char *)a1->StartVa + ByteOffset;
   v19 = *(_OWORD *)a2;
-  result = MiProbeAndLockPrepare((__int64)&v20, a1, v6, v5, &v19);
+  result = MiProbeAndLockPrepare((__int64)&v20, a1, (unsigned __int64)v6, ByteCount, &v19);
   if ( (int)result >= 0 )
   {
     v8 = MiProbeAndLockPacket((__int64)&v20);

@@ -54,7 +54,7 @@ __int64 __fastcall COpenSearchContextMenu::_OnInvokeCommand(
     Error = _AllocStringWorker<CTCoAllocPolicy>((__int64)hwnd, v8, v12, v10, v14, v7 + 2);
     if ( Error >= 0 )
     {
-      if ( SHCreateThread(COpenLocationTask::s_OpenLocation, v9, 8u, 0LL) )
+      if ( SHCreateThread((LPTHREAD_START_ROUTINE)COpenLocationTask::s_OpenLocation, v9, 8u, 0LL) )
       {
         return 0;
       }

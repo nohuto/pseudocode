@@ -29,7 +29,7 @@ __int64 __fastcall CPropertyThumbnailHandler::_GetThumbnailInternal(
   int (__fastcall *v12)(__int64, void *, __int64); // rbx
   __int64 v13; // r8
   __int64 v14; // r8
-  void *v15; // rcx
+  CPropertyThumbnailHandler *v15; // rcx
   int v16; // eax
   struct IPropertyStore *v17; // rcx
   struct IPropertyStore *v18; // rcx
@@ -37,7 +37,7 @@ __int64 __fastcall CPropertyThumbnailHandler::_GetThumbnailInternal(
   __int64 (__fastcall *v20)(__int64, struct IShellItem **); // rbx
   struct IShellItem *v21; // rcx
   struct IPropertyStore *v22; // [rsp+40h] [rbp-29h] BYREF
-  __int64 v23; // [rsp+48h] [rbp-21h] BYREF
+  CPropertyThumbnailHandler *v23; // [rsp+48h] [rbp-21h] BYREF
   struct IShellItem *v24; // [rsp+50h] [rbp-19h] BYREF
   PROPVARIANT v25; // [rsp+58h] [rbp-11h] BYREF
   PROPVARIANT pvar; // [rsp+70h] [rbp+7h] BYREF
@@ -70,8 +70,8 @@ __int64 __fastcall CPropertyThumbnailHandler::_GetThumbnailInternal(
       else
       {
         v23 = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
-        if ( (int)IPropertyStore_GetUnknown((__int64 *)v22, (__int64)&PKEY_ThumbnailStream, v13, (void **)&v23) < 0 )
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
+        if ( (int)IPropertyStore_GetUnknown(v22, (__int64)&PKEY_ThumbnailStream, v13, (void **)&v23) < 0 )
         {
           memset(&pvar, 0, sizeof(pvar));
           HBITMAPFromStream = ((__int64 (__fastcall *)(struct IPropertyStore *, const PROPERTYKEY *, PROPVARIANT *))v22->lpVtbl->GetValue)(
@@ -100,13 +100,13 @@ __int64 __fastcall CPropertyThumbnailHandler::_GetThumbnailInternal(
         }
         else
         {
-          HBITMAPFromStream = CreateHBITMAPFromStream(v23, *((_QWORD *)this + 9), v14, a2);
+          HBITMAPFromStream = CreateHBITMAPFromStream((__int64)v23, *((_QWORD *)this + 9), v14, a2);
         }
-        v15 = (void *)v23;
+        v15 = v23;
         if ( v23 )
         {
           v23 = 0LL;
-          (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 16LL))(v15);
+          (*(void (__fastcall **)(CPropertyThumbnailHandler *))(*(_QWORD *)v15 + 16LL))(v15);
         }
       }
       goto LABEL_15;
@@ -120,12 +120,12 @@ LABEL_29:
     goto LABEL_29;
   }
   v23 = 0LL;
-  HBITMAPFromStream = IPropertyStore_GetUnknown((__int64 *)v22, (__int64)v7, v8, (void **)&v23);
+  HBITMAPFromStream = IPropertyStore_GetUnknown(v22, (__int64)v7, v8, (void **)&v23);
   if ( HBITMAPFromStream >= 0 )
   {
-    HBITMAPFromStream = CreateHBITMAPFromStream(v23, *((_QWORD *)this + 9), v10, a2);
+    HBITMAPFromStream = CreateHBITMAPFromStream((__int64)v23, *((_QWORD *)this + 9), v10, a2);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
 LABEL_15:
   if ( HBITMAPFromStream < 0 )
   {
@@ -142,9 +142,9 @@ LABEL_16:
   LODWORD(v24) = v16;
   if ( v16 )
   {
-    v23 = (__int64)this;
+    v23 = this;
     PropertyThumbnailHandlerTelemetry::GetThumbnailInternalPropStoreLeak<CPropertyThumbnailHandler *,unsigned long const &>(
-      &v23,
+      (__int64 *)&v23,
       (int *)&v24);
   }
   v18 = v22;

@@ -209,7 +209,7 @@ LABEL_130:
     v9 = 1;
     if ( *(_QWORD *)(v5 + 56) || *(_QWORD *)(v5 + 64) )
     {
-      if ( !CmpIsKeyDeletedForKeyBody(v5, 0LL) )
+      if ( !CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)v5, 0LL) )
       {
         started = CmpTransSearchAddTransFromKeyBody(v5, (char **)&v73[1]);
         if ( started >= 0 )
@@ -228,7 +228,7 @@ LABEL_141:
     }
 LABEL_7:
     v10 = *(_QWORD *)&v73[1];
-    if ( CmpIsKeyDeletedForKeyBody(v5, *(__int64 *)&v73[1]) )
+    if ( CmpIsKeyDeletedForKeyBody((struct _FILE_OBJECT *)v5, *(__int64 *)&v73[1]) )
     {
       v9 = 1;
       goto LABEL_141;

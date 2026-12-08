@@ -108,7 +108,7 @@ __int64 __fastcall KiInitializeProcessorState(unsigned __int64 *a1, _QWORD *a2, 
     *((_QWORD *)v21 + 6) = *((_QWORD *)v19 + 6);
     *((_QWORD *)&KeNodeBlock + v18) = v16;
   }
-  if ( !(unsigned int)KiEnableKvaShadowing(v13 + 384, v10 - 12208, a3) )
+  if ( !(unsigned int)KiEnableKvaShadowing((struct _KPRCB *)(v13 + 384), v10 - 12208, a3) )
   {
     return 0LL;
   }

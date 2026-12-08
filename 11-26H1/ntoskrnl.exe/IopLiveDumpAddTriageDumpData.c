@@ -47,7 +47,7 @@ __int64 __fastcall IopLiveDumpAddTriageDumpData(__int64 a1, __int64 a2)
         guard_dispatch_icall_no_overrides(7LL, v2, &v11);
         if ( (_QWORD)v11 )
         {
-          if ( KiValidateTriageDumpDataArray(v11, v5, 0x2000000u) )
+          if ( KiValidateTriageDumpDataArray((PKTRIAGE_DUMP_DATA_ARRAY)v11, v5, 0x2000000u) )
           {
             if ( KiValidateComponentName((__int64)v2[3], &v15) )
             {

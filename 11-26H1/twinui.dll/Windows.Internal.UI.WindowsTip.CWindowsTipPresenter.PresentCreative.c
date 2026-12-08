@@ -517,8 +517,8 @@ LABEL_24:
     return v32;
   }
   v49 = Windows::Internal::UI::WindowsTip::CalculateEdgeWeight(
-          (__int64)ppv,
-          (__int64)v57,
+          ppv,
+          v57,
           *((_QWORD *)this + 62),
           *((_DWORD *)v30 + 11),
           (tagRECT *)v69);

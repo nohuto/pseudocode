@@ -145,10 +145,10 @@ LONG __stdcall KeSetBasePriorityThread(PKTHREAD Thread, LONG Increment)
     v14 = 16;
     v30 = 16;
   }
-  KiSetBasePriorityAndClearDecrement((__int64)Thread, &v30);
+  KiSetBasePriorityAndClearDecrement(Thread, &v30);
   KiAdjustRealtimePriorityFloor((ULONG_PTR)Thread, v14);
   Thread->DecayBoost = v6;
-  v31 = KiComputeThreadPriority((__int64)Thread, 0, 0);
+  v31 = KiComputeThreadPriority(Thread, 0, 0);
   if ( v31 != Thread->Priority )
   {
     if ( Thread != CurrentThread || CurrentPrcb->NestingLevel )
@@ -179,19 +179,19 @@ LONG __stdcall KeSetBasePriorityThread(PKTHREAD Thread, LONG Increment)
       }
       _enable();
     }
-    v24 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)Thread);
+    v24 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset(Thread);
     if ( (*((_DWORD *)&Thread->0 + 1) & 0x20) != 0 )
     {
       _interlockedbittestandreset((volatile signed __int32 *)&Thread->116 + 1, 5u);
     }
     v25 = v31;
     Thread->QuantumTarget = v24;
-    KiSetPriorityThread((__int64)Thread, &v28, v25);
+    KiSetPriorityThread(Thread, &v28, v25);
   }
   Queue = Thread->Queue;
   if ( Queue && (Queue->Type & 0x7F) == 0x15 )
   {
-    KiPriQueueThreadPriorityChanged(&Queue->Lock, (__int64)Thread);
+    KiPriQueueThreadPriorityChanged(&Queue->Lock, Thread);
   }
   else
   {

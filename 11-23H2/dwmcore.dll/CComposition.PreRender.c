@@ -40,7 +40,7 @@
 __int64 __fastcall CComposition::PreRender(RTL_SRWLOCK *this)
 {
   RTL_SRWLOCK *v1; // r13
-  CComposition *v2; // rdi
+  char *v2; // rdi
   signed __int32 v3; // eax
   __int64 v4; // rcx
   signed __int32 v5; // r14d
@@ -162,20 +162,20 @@ __int64 __fastcall CComposition::PreRender(RTL_SRWLOCK *this)
 
   v1 = this + 84;
   v103 = (CComposition *)this;
-  v2 = (CComposition *)this;
+  v2 = (char *)this;
   v105 = this + 84;
   v106 = 0LL;
   AcquireSRWLockExclusive(this + 84);
   LODWORD(v1[1].Ptr) = GetCurrentThreadId();
-  v3 = CComposition::BeginCompositionFrame(v2);
+  v3 = CComposition::BeginCompositionFrame((CComposition *)v2);
   v5 = v3;
   if ( v3 < 0 )
   {
     v101 = 3208;
     goto LABEL_162;
   }
-  (*(void (__fastcall **)(CComposition *))(*(_QWORD *)v2 + 32LL))(v2);
-  v3 = CComposition::ProcessBatches(v2);
+  (*(void (__fastcall **)(char *))(*(_QWORD *)v2 + 32LL))(v2);
+  v3 = CComposition::ProcessBatches((CComposition *)v2);
   v5 = v3;
   if ( v3 < 0 )
   {
@@ -233,9 +233,9 @@ LABEL_162:
   }
   v19 = g_pDebugVisual;
   ::CycleTime = Ptr;
-  if ( g_pDebugVisual && (int)CDebugVisualImage::Create(v2, g_pDebugVisual, &v106) >= 0 )
+  if ( g_pDebugVisual && (int)CDebugVisualImage::Create((struct CComposition *)v2, g_pDebugVisual, &v106) >= 0 )
   {
-    *((_BYTE *)v2 + 1280) = 1;
+    v2[1280] = 1;
   }
   v20 = CRenderTargetManager::CheckOcclusionState(*((CRenderTargetManager **)v2 + 27), (__int64)v19, v15);
   v5 = v20;
@@ -246,7 +246,7 @@ LABEL_162:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 1) != 0 )
   {
     McTemplateU0q_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_CLEAR_D2D_CACHES_Start,
       2000LL);
   }
@@ -258,7 +258,7 @@ LABEL_162:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 1) != 0 )
   {
     McTemplateU0q_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_CLEAR_D2D_CACHES_Stop,
       v24 != 0);
   }
@@ -279,7 +279,7 @@ LABEL_162:
         v82 = *(_QWORD *)(v81 + 96);
         if ( !v82 || (v83 = *(_QWORD **)(v27 + 40), v83 == *(_QWORD **)(v27 + 48)) )
         {
-          v1 = (RTL_SRWLOCK *)((char *)v2 + 672);
+          v1 = (RTL_SRWLOCK *)(v2 + 672);
         }
         else
         {
@@ -290,7 +290,7 @@ LABEL_162:
             ++v83;
           }
           while ( v83 != v84 );
-          v2 = v103;
+          v2 = (char *)v103;
           v1 = v105;
         }
       }
@@ -370,7 +370,7 @@ LABEL_162:
     if ( (*(unsigned __int8 (__fastcall **)(_QWORD))(**((_QWORD **)v2 + 28) + 48LL))(*((_QWORD *)v2 + 28))
       || *((_DWORD *)v2 + 186) )
     {
-      *((_BYTE *)v2 + 1280) = 1;
+      v2[1280] = 1;
     }
     goto LABEL_55;
   }
@@ -443,7 +443,7 @@ LABEL_34:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_UCE_PROCESSANIMATERESOURCES_Start,
       v25,
       1u,
@@ -474,7 +474,7 @@ LABEL_34:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_UCE_PROCESSANIMATERESOURCES_Stop,
       v25,
       1u,
@@ -482,7 +482,7 @@ LABEL_34:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_PROCESS_EXPRESSIONS_Start,
         v96,
         1u,
@@ -493,7 +493,7 @@ LABEL_34:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_PROCESS_EXPRESSIONS_Stop,
       v40,
       1u,
@@ -534,7 +534,7 @@ LABEL_34:
     }
     v63[19] = v63[18];
   }
-  v2 = v103;
+  v2 = (char *)v103;
   v46 = (_QWORD *)*((_QWORD *)v103 + 36);
   v47 = v46[3];
   if ( v47 )
@@ -551,7 +551,7 @@ LABEL_34:
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v97 + 96LL))(v97);
     }
   }
-  v48 = CComposition::CleanTrees(v2, (__int64)v39, v40);
+  v48 = CComposition::CleanTrees((CComposition *)v2, (__int64)v39, v40);
   v52 = v48;
   if ( v48 < 0 )
   {
@@ -561,7 +561,7 @@ LABEL_34:
   {
     v5 = v52;
   }
-  v1 = (RTL_SRWLOCK *)((char *)v2 + 672);
+  v1 = (RTL_SRWLOCK *)(v2 + 672);
 LABEL_55:
   v53 = *((_QWORD *)v2 + 30);
   if ( v53 )
@@ -592,9 +592,9 @@ LABEL_55:
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v55 + 16LL))(v55);
     }
   }
-  if ( *((_BYTE *)v2 + 1280) )
+  if ( v2[1280] )
   {
-    v77 = CComposition::CleanTrees(v2, v49, v51);
+    v77 = CComposition::CleanTrees((CComposition *)v2, v49, v51);
     v78 = v77;
     if ( v77 < 0 )
     {
@@ -674,14 +674,14 @@ LABEL_168:
     }
 LABEL_92:
     v59 = v113;
-    v1 = (RTL_SRWLOCK *)((char *)v2 + 672);
+    v1 = (RTL_SRWLOCK *)(v2 + 672);
   }
   if ( v59 )
   {
     ProcessHeap = GetProcessHeap();
     HeapFree(ProcessHeap, 0, v59);
   }
-  (*(void (__fastcall **)(CComposition *))(*(_QWORD *)v2 + 40LL))(v2);
+  (*(void (__fastcall **)(char *))(*(_QWORD *)v2 + 40LL))(v2);
   v61 = v106;
   if ( v106 )
   {
@@ -689,14 +689,14 @@ LABEL_92:
   }
   LODWORD(v1[1].Ptr) = 0;
   ReleaseSRWLockExclusive(v1);
-  if ( *((_BYTE *)v2 + 1272) )
+  if ( v2[1272] )
   {
     v67 = *(_QWORD *)(*((_QWORD *)v2 + 29) + 24LL);
     if ( v67 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v67 + 16LL))(v67);
     }
-    *((_BYTE *)v2 + 1272) = 0;
+    v2[1272] = 0;
   }
   if ( dword_1803E61D0 )
   {

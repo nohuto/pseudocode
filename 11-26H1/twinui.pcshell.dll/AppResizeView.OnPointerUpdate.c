@@ -21,7 +21,7 @@ __int64 __fastcall AppResizeView::OnPointerUpdate(AppResizeView *this, __int64 a
     return 0LL;
   }
   v8 = *a3;
-  updated = AppResizeView::UpdateAppResizeData((__int64)v3, (int *)&v8, 0);
+  updated = AppResizeView::UpdateAppResizeData((__int64)v3, &v8, 0);
   v5 = updated;
   if ( updated < 0 )
   {

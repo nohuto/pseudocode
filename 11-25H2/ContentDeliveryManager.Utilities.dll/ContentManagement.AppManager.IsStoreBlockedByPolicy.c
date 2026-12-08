@@ -40,7 +40,7 @@ __int64 __fastcall ContentManagement::AppManager::IsStoreBlockedByPolicy(
   if ( (int)result >= 0 )
   {
     v15 = 0LL;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v15);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v15);
     AppInstallManager = ContentManagement::AppManager::GetAppInstallManager((RTL_SRWLOCK *)this - 6, &v15);
     v7 = AppInstallManager;
     if ( AppInstallManager >= 0 )
@@ -48,7 +48,7 @@ __int64 __fastcall ContentManagement::AppManager::IsStoreBlockedByPolicy(
       v14 = 0LL;
       v8 = v15;
       v9 = *(__int64 (__fastcall **)(struct Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallManager *, __int64, __int64, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)v15 + 184LL);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
       v17 = 0LL;
       Microsoft::WRL::Wrappers::HStringReference::CreateReference(
         &hstringHeader,
@@ -69,7 +69,7 @@ __int64 __fastcall ContentManagement::AppManager::IsStoreBlockedByPolicy(
         v7 = v11;
         if ( v11 >= 0 )
         {
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
           v7 = 0;
           goto LABEL_10;
         }
@@ -84,7 +84,7 @@ __int64 __fastcall ContentManagement::AppManager::IsStoreBlockedByPolicy(
         v13,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
         (const char *)(unsigned int)v11);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v14);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v14);
     }
     else
     {
@@ -95,7 +95,7 @@ __int64 __fastcall ContentManagement::AppManager::IsStoreBlockedByPolicy(
         (const char *)(unsigned int)AppInstallManager);
     }
 LABEL_10:
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v15);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v15);
     return v7;
   }
   return result;

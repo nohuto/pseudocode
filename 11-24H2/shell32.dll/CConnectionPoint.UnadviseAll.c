@@ -16,7 +16,7 @@ __int64 __fastcall CConnectionPoint::UnadviseAll(CConnectionPoint *this)
     for ( i = 0; i < *((_DWORD *)this + 5); *(_QWORD *)(v3 + *((_QWORD *)this + 1) + 8) = 0LL )
     {
       v3 = 16LL * i;
-      SafeRelease<IViewSettings>((__int64 *)(v3 + *((_QWORD *)this + 1)));
+      SafeRelease<IViewSettings>((IUnknown *)(v3 + *((_QWORD *)this + 1)));
       ++i;
     }
     *((_DWORD *)this + 4) = 0;

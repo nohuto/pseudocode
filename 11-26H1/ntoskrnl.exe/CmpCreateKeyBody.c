@@ -49,7 +49,7 @@ __int64 __fastcall CmpCreateKeyBody(
   signed __int64 v10; // rax
   __int64 v11; // rdi
   struct _KPRCB *CurrentPrcb; // r14
-  POBJECT_TYPE *v13; // r13
+  struct _OBJECT_TYPE *v13; // r13
   _GENERAL_LOOKASIDE *P; // rbx
   __int64 v15; // r15
   struct _KLOCK_ENTRIES *v16; // r9
@@ -63,7 +63,7 @@ __int64 __fastcall CmpCreateKeyBody(
   unsigned __int64 *v24; // r14
   PSE_EXPORTS v25; // rcx
   bool v26; // zf
-  int v27; // ecx
+  unsigned int DefaultNonPagedPoolCharge; // ecx
   char *v28; // rbx
   char *v29; // rbx
   struct _KPRCB *v30; // rcx
@@ -168,7 +168,7 @@ LABEL_87:
     }
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v13 = CmKeyObjectType;
+  v13 = (struct _OBJECT_TYPE *)CmKeyObjectType;
   v72 = 1;
   P = CurrentPrcb->PPLookasideList[4].P;
   v82 = CmKeyObjectType;
@@ -225,7 +225,7 @@ LABEL_32:
     }
     goto LABEL_32;
   }
-  if ( (*(_DWORD *)v15 & (_DWORD)v13[9]) != 0 )
+  if ( (*(_DWORD *)v15 & v13->TypeInfo.InvalidAttributes) != 0 )
   {
     Information = -1073741811;
     goto LABEL_57;
@@ -469,12 +469,12 @@ LABEL_53:
     goto LABEL_57;
   }
   v8 = a2;
-  v13 = v82;
+  v13 = (struct _OBJECT_TYPE *)v82;
 LABEL_26:
-  v27 = *((_DWORD *)v13 + 27);
-  *(_DWORD *)(v15 + 20) = *((_DWORD *)v13 + 26);
-  *(_DWORD *)(v15 + 24) = v27;
-  Information = ObpAllocateObject((_DWORD *)v15, v8, (__int64)v13, (__int128 *)ListEntry, 112, &v77, &v72);
+  DefaultNonPagedPoolCharge = v13->TypeInfo.DefaultNonPagedPoolCharge;
+  *(_DWORD *)(v15 + 20) = v13->TypeInfo.DefaultPagedPoolCharge;
+  *(_DWORD *)(v15 + 24) = DefaultNonPagedPoolCharge;
+  Information = ObpAllocateObject((_DWORD *)v15, v8, v13, (__int128 *)ListEntry, 112, &v77, &v72);
   if ( Information < 0 )
   {
 LABEL_57:

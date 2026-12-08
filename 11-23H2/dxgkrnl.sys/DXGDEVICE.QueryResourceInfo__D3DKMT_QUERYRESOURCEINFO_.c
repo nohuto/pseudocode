@@ -22,7 +22,10 @@
  *     DxgkLogInternalTriageEvent
  */
 
-__int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(__int64 a1, _DWORD *a2, unsigned int a3)
+__int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(
+        __int64 a1,
+        struct _D3DKMT_QUERYRESOURCEINFO *a2,
+        unsigned int a3)
 {
   unsigned int v3; // ebx
   __int64 v4; // r14
@@ -34,9 +37,9 @@ __int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(__int
   ADAPTER_RENDER *v12; // r8
   __int64 v13; // rax
   _QWORD *v14; // r8
-  int v15; // eax
-  unsigned int v16; // edx
-  unsigned int v17; // ecx
+  UINT v15; // eax
+  UINT v16; // edx
+  UINT v17; // ecx
   unsigned int v18; // r14d
   __int64 v20; // rdi
   __int64 v21; // r13
@@ -138,7 +141,7 @@ LABEL_4:
         {
           DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v37, (struct _KTHREAD **)(ObjectA + 32), 0);
           DXGPUSHLOCK::AcquireExclusive(PushLock);
-          a2[5] = 0;
+          a2->TotalPrivateDriverDataSize = 0;
           v14 = *(_QWORD **)(ObjectA + 136);
           LODWORD(v39) = 2;
           if ( v14 != (_QWORD *)(ObjectA + 136) )
@@ -154,7 +157,7 @@ LABEL_4:
                 v15 = v17;
               }
               v18 = v17 < v16 ? 0xC0000095 : 0;
-              a2[5] = v15;
+              a2->TotalPrivateDriverDataSize = v15;
               v3 = v18;
               if ( v17 < v16 )
               {
@@ -171,9 +174,9 @@ LABEL_4:
             goto LABEL_21;
           }
 LABEL_19:
-          a2[6] = *(_DWORD *)(ObjectA + 128);
-          a2[7] = *(_DWORD *)(ObjectA + 132);
-          a2[4] = *(_DWORD *)(ObjectA + 112);
+          a2->ResourcePrivateDriverDataSize = *(_DWORD *)(ObjectA + 128);
+          a2->NumAllocations = *(_DWORD *)(ObjectA + 132);
+          a2->PrivateRuntimeDataSize = *(_DWORD *)(ObjectA + 112);
           DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v37);
         }
         else
@@ -224,10 +227,10 @@ LABEL_21:
             `DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>'::`2'::ENSURE_SHARED_RESOURCE_DEREFERENCE::~ENSURE_SHARED_RESOURCE_DEREFERENCE(&v35);
             return v18;
           }
-          a2[7] = *(_DWORD *)(ObjectA + 132);
-          a2[6] = ResourcePrivateDriverDataSize;
-          a2[4] = *(_DWORD *)(ObjectA + 112);
-          a2[5] = AllocationPrivateDriverDataSize;
+          a2->NumAllocations = *(_DWORD *)(ObjectA + 132);
+          a2->ResourcePrivateDriverDataSize = ResourcePrivateDriverDataSize;
+          a2->PrivateRuntimeDataSize = *(_DWORD *)(ObjectA + 112);
+          a2->TotalPrivateDriverDataSize = AllocationPrivateDriverDataSize;
         }
         v18 = v3;
         goto LABEL_21;

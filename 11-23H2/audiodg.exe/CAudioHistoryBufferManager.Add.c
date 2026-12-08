@@ -17,7 +17,7 @@ __int64 __fastcall CAudioHistoryBufferManager::Add(
         __int64 a2,
         struct ICrossProcessMemory *a3)
 {
-  _RTL_CRITICAL_SECTION *v5; // rbx
+  LPCRITICAL_SECTION v5; // rbx
   int v6; // edi
   __int64 v7; // rdx
   unsigned int v9; // ebx
@@ -34,7 +34,7 @@ __int64 __fastcall CAudioHistoryBufferManager::Add(
   v12[1] = (__int64)v5;
   v12[0] = 0LL;
   if ( ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::GetNode(
-         (__int64)&v5[1],
+         v5 + 1,
          a2,
          &v11,
          &v17,

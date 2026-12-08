@@ -48,131 +48,128 @@ __int64 __fastcall DXGDEVICE::CheckMultiPlaneOverlaySupport3(
   __int64 v12; // r15
   ADAPTER_RENDER *v13; // rcx
   __int64 result; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
   __int64 CurrentProcess; // rax
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // rax
-  unsigned int v21; // esi
+  int v16; // edx
+  __int64 v17; // rax
+  unsigned int v18; // esi
   const struct _DXGK_DISPLAYMODE_INFO *DisplayModeInfo; // rax
-  int v23; // ecx
-  __int64 v24; // rbx
-  int v25; // eax
-  int v26; // edx
-  bool v27; // al
-  __int64 v28; // r8
-  char v29; // dl
-  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE *v30; // rbx
-  __int64 v31; // rax
+  int v20; // ecx
+  __int64 v21; // rbx
+  int v22; // eax
+  int v23; // edx
+  bool v24; // al
+  __int64 v25; // r8
+  char v26; // dl
+  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE *v27; // rbx
+  __int64 v28; // rax
   __int64 VidPnSourceId; // rdx
-  __int64 v33; // rdx
+  __int64 v30; // rdx
   unsigned int i; // r14d
-  __int64 v35; // r15
-  __int64 v36; // rax
-  __int64 v37; // r14
-  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 *v38; // r12
+  __int64 v32; // r15
+  __int64 v33; // rax
+  __int64 v34; // r14
+  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 *v35; // r12
   D3DKMT_HANDLE hResource; // ebx
-  __int64 v40; // rax
-  __int64 v41; // r8
-  int v42; // edx
-  char v43; // bl
-  _EX_RUNDOWN_REF *v44; // rdx
+  __int64 v37; // rax
+  __int64 v38; // r8
+  int v39; // edx
+  char v40; // bl
+  _EX_RUNDOWN_REF *v41; // rdx
   _EX_RUNDOWN_REF *j; // rcx
   DXGDEVICE *Count; // r8
-  unsigned int v47; // r14d
-  void **v48; // r9
-  __int64 v49; // rdx
-  unsigned __int64 v50; // r8
-  __int64 v51; // rdx
+  unsigned int v44; // r14d
+  void **v45; // r9
+  __int64 v46; // rdx
+  unsigned __int64 v47; // r8
+  __int64 v48; // rdx
   __int64 LayerIndex; // rdx
-  __int64 v53; // rcx
+  __int64 v50; // rcx
   D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *pPlaneAttributes; // rcx
-  int v55; // eax
-  int *v56; // rdx
-  D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *v57; // rcx
+  int v52; // eax
+  int *v53; // rdx
+  D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *v54; // rcx
   __int64 Rotation; // rdx
-  DXGADAPTER *v59; // rcx
+  DXGADAPTER *v56; // rcx
   int ColorSpace; // ecx
+  int v58; // ecx
+  int v59; // ecx
+  int v60; // ecx
   int v61; // ecx
   int v62; // ecx
-  int v63; // ecx
-  int v64; // ecx
-  int v65; // ecx
   UINT SDRWhiteLevel; // ecx
-  __int64 v67; // rcx
-  int v68; // eax
-  unsigned int v69; // esi
-  char v70; // r12
-  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE **v71; // r14
-  __int64 v72; // r13
-  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE *v73; // rbx
-  __int64 v74; // rdx
-  __int64 v75; // rcx
-  DISPLAY_SOURCE *v76; // rsi
-  unsigned int v77; // r15d
-  const struct DXGALLOCATION **v78; // r14
-  char *v79; // r13
-  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 *v80; // rbx
-  __int64 v81; // rdx
-  __int64 v82; // rax
-  DISPLAY_SOURCE *v83; // rsi
-  const wchar_t *v84; // r9
-  void **v85; // rsi
-  D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *v86; // r9
-  __int64 v87; // r14
-  __int64 v88; // rbx
-  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 **v89; // r8
-  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 *v90; // rdx
-  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE **v91; // rbx
-  __int64 v92; // rsi
-  const struct DXGALLOCATION **v93; // r14
-  __int64 v94; // r13
-  signed __int64 v95; // r15
-  __int64 v96; // rsi
-  __int64 v97; // rdx
-  DISPLAY_SOURCE *v98; // rbx
-  __int64 v99; // r9
-  int *v100; // r14
-  unsigned int v101; // r9d
-  __int128 *v102; // r10
-  unsigned int v103; // ecx
-  _EX_RUNDOWN_REF **v104; // rsi
-  __int64 v105; // rbx
-  int v106; // [rsp+60h] [rbp-A0h]
-  unsigned int v108[2]; // [rsp+68h] [rbp-98h] BYREF
-  unsigned int v109; // [rsp+70h] [rbp-90h]
-  unsigned int v110; // [rsp+74h] [rbp-8Ch]
-  __int64 v111; // [rsp+78h] [rbp-88h]
-  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 **v112; // [rsp+80h] [rbp-80h]
-  const struct DXGALLOCATION **v113; // [rsp+88h] [rbp-78h]
-  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE **v114; // [rsp+90h] [rbp-70h]
-  int *v115; // [rsp+98h] [rbp-68h]
-  void **v116; // [rsp+A0h] [rbp-60h]
+  __int64 v64; // rcx
+  int v65; // eax
+  unsigned int v66; // esi
+  char v67; // r12
+  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE **v68; // r14
+  __int64 v69; // r13
+  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE *v70; // rbx
+  __int64 v71; // rdx
+  __int64 v72; // rcx
+  DISPLAY_SOURCE *v73; // rsi
+  unsigned int v74; // r15d
+  const struct DXGALLOCATION **v75; // r14
+  char *v76; // r13
+  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 *v77; // rbx
+  __int64 v78; // rdx
+  __int64 v79; // rax
+  DISPLAY_SOURCE *v80; // rsi
+  const wchar_t *v81; // r9
+  void **v82; // rsi
+  D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *v83; // r9
+  __int64 v84; // r14
+  __int64 v85; // rbx
+  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 **v86; // r8
+  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 *v87; // rdx
+  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE **v88; // rbx
+  __int64 v89; // rsi
+  const struct DXGALLOCATION **v90; // r14
+  __int64 v91; // r13
+  signed __int64 v92; // r15
+  __int64 v93; // rsi
+  __int64 v94; // rdx
+  DISPLAY_SOURCE *v95; // rbx
+  __int64 v96; // r9
+  int *v97; // r14
+  unsigned int v98; // r9d
+  __int128 *v99; // r10
+  unsigned int v100; // ecx
+  _EX_RUNDOWN_REF **v101; // rsi
+  __int64 v102; // rbx
+  int v103; // [rsp+60h] [rbp-A0h]
+  unsigned int v105[2]; // [rsp+68h] [rbp-98h] BYREF
+  unsigned int v106; // [rsp+70h] [rbp-90h]
+  unsigned int v107; // [rsp+74h] [rbp-8Ch]
+  __int64 v108; // [rsp+78h] [rbp-88h]
+  struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 **v109; // [rsp+80h] [rbp-80h]
+  const struct DXGALLOCATION **v110; // [rsp+88h] [rbp-78h]
+  struct _D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION_WITH_SOURCE **v111; // [rsp+90h] [rbp-70h]
+  int *v112; // [rsp+98h] [rbp-68h]
+  void **v113; // [rsp+A0h] [rbp-60h]
   PVOID P; // [rsp+A8h] [rbp-58h] BYREF
-  _BYTE v118[24]; // [rsp+B0h] [rbp-50h] BYREF
-  int v119; // [rsp+C8h] [rbp-38h]
-  struct D3DKMT_CHECK_MULTIPLANE_OVERLAY_SUPPORT_RETURN_INFO *v120; // [rsp+D0h] [rbp-30h]
-  _BYTE v121[16]; // [rsp+D8h] [rbp-28h] BYREF
-  PVOID v122; // [rsp+E8h] [rbp-18h] BYREF
-  _BYTE v123[24]; // [rsp+F0h] [rbp-10h] BYREF
-  int v124; // [rsp+108h] [rbp+8h]
-  _BYTE v125[16]; // [rsp+110h] [rbp+10h] BYREF
-  struct _DXGKARG_DESCRIBEALLOCATION v126; // [rsp+120h] [rbp+20h] BYREF
-  _BYTE v127[512]; // [rsp+150h] [rbp+50h]
-  __int128 v128; // [rsp+350h] [rbp+250h] BYREF
+  _BYTE v115[24]; // [rsp+B0h] [rbp-50h] BYREF
+  int v116; // [rsp+C8h] [rbp-38h]
+  struct D3DKMT_CHECK_MULTIPLANE_OVERLAY_SUPPORT_RETURN_INFO *v117; // [rsp+D0h] [rbp-30h]
+  _BYTE v118[16]; // [rsp+D8h] [rbp-28h] BYREF
+  PVOID v119; // [rsp+E8h] [rbp-18h] BYREF
+  _BYTE v120[24]; // [rsp+F0h] [rbp-10h] BYREF
+  int v121; // [rsp+108h] [rbp+8h]
+  _BYTE v122[16]; // [rsp+110h] [rbp+10h] BYREF
+  struct _DXGKARG_DESCRIBEALLOCATION v123; // [rsp+120h] [rbp+20h] BYREF
+  _BYTE v124[512]; // [rsp+150h] [rbp+50h]
+  __int128 v125; // [rsp+350h] [rbp+250h] BYREF
 
   v9 = 0LL;
-  v114 = a5;
+  v111 = a5;
   LODWORD(v11) = 0;
   v12 = a2;
-  v120 = a8;
-  v110 = a4;
+  v117 = a8;
+  v107 = a4;
   *a7 = 0;
   a8->Value = 0;
   v13 = (ADAPTER_RENDER *)*((_QWORD *)this + 2);
-  v112 = a3;
-  v115 = a7;
+  v109 = a3;
+  v112 = a7;
   if ( !ADAPTER_RENDER::IsMultiPlaneOverlaySupported(v13) )
   {
     WdLogSingleEntry1(3LL, 0LL);
@@ -180,44 +177,44 @@ __int64 __fastcall DXGDEVICE::CheckMultiPlaneOverlaySupport3(
     WdLogGlobalForLineNumber = 11226;
     return result;
   }
-  v122 = 0LL;
-  v124 = 0;
-  v113 = (const struct DXGALLOCATION **)PagedPoolZeroedArray<_D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 *,3>::AllocateElements(
-                                          &v122,
+  v119 = 0LL;
+  v121 = 0;
+  v110 = (const struct DXGALLOCATION **)PagedPoolZeroedArray<_D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 *,3>::AllocateElements(
+                                          &v119,
                                           v12);
-  if ( !v113 )
+  if ( !v110 )
   {
-    CurrentProcess = PsGetCurrentProcess(v16, v15);
+    CurrentProcess = PsGetCurrentProcess();
     WdLogSingleEntry3(3LL, v12, -1073741801LL, CurrentProcess);
     WdLogGlobalForLineNumber = 11238;
 LABEL_10:
-    if ( v122 != v123 )
+    if ( v119 != v120 )
     {
-      if ( v122 )
+      if ( v119 )
       {
-        ExFreePoolWithTag(v122, 0);
+        ExFreePoolWithTag(v119, 0);
       }
     }
     return 3221225495LL;
   }
   P = 0LL;
-  v119 = 0;
-  v116 = (void **)PagedPoolZeroedArray<void *,3>::AllocateElements(&P, v12);
-  if ( !v116 )
+  v116 = 0;
+  v113 = (void **)PagedPoolZeroedArray<void *,3>::AllocateElements(&P, v12);
+  if ( !v113 )
   {
-    v20 = PsGetCurrentProcess(v19, v18);
-    WdLogSingleEntry3(3LL, v12, -1073741801LL, v20);
+    v17 = PsGetCurrentProcess();
+    WdLogSingleEntry3(3LL, v12, -1073741801LL, v17);
     WdLogGlobalForLineNumber = 11250;
-    if ( P != v118 && P )
+    if ( P != v115 && P )
     {
       ExFreePoolWithTag(P, 0);
     }
     P = 0LL;
-    v119 = 0;
+    v116 = 0;
     goto LABEL_10;
   }
-  LOBYTE(v18) = 1;
-  v106 = v18;
+  LOBYTE(v16) = 1;
+  v103 = v16;
   if ( *((_DWORD *)this + 476) > 0x10u )
   {
     WdLogSingleEntry0(1LL);
@@ -233,13 +230,13 @@ LABEL_10:
       0LL,
       0LL);
   }
-  v21 = 0;
-  while ( v21 < *((_DWORD *)this + 476) && v21 < 0x10 )
+  v18 = 0;
+  while ( v18 < *((_DWORD *)this + 476) && v18 < 0x10 )
   {
-    DisplayModeInfo = ADAPTER_DISPLAY::GetDisplayModeInfo(*(ADAPTER_DISPLAY **)(*((_QWORD *)this + 237) + 3168LL), v21);
+    DisplayModeInfo = ADAPTER_DISPLAY::GetDisplayModeInfo(*(ADAPTER_DISPLAY **)(*((_QWORD *)this + 237) + 3168LL), v18);
     if ( !DisplayModeInfo )
     {
-      WdLogSingleEntry2(2LL, (__int64)this, v21);
+      WdLogSingleEntry2(2LL, (__int64)this, v18);
       WdLogGlobalForLineNumber = 11268;
       DxgkLogInternalTriageEvent(
         0LL,
@@ -247,194 +244,194 @@ LABEL_10:
         0xFFFFFFFFLL,
         L"Context 0x%I64x: CheckMultiplaneOverlaySupport3 failed to obtain display mode, VidPnSourceId 0x%I64x",
         (__int64)this,
-        v21,
+        v18,
         0LL,
         0LL,
         0LL);
-      LOBYTE(v26) = 0;
-      v106 = v26;
+      LOBYTE(v23) = 0;
+      v103 = v23;
       break;
     }
-    v23 = *(_DWORD *)DisplayModeInfo;
-    v24 = 2LL * v21;
-    v25 = *((_DWORD *)DisplayModeInfo + 1);
-    ++v21;
-    *(_QWORD *)&v127[8 * v24] = 0LL;
-    *(_DWORD *)&v127[8 * v24 + 8] = v23;
-    *(_DWORD *)&v127[8 * v24 + 12] = v25;
-    *(_OWORD *)&v127[8 * v24 + 256] = *(_OWORD *)&v127[8 * v24];
+    v20 = *(_DWORD *)DisplayModeInfo;
+    v21 = 2LL * v18;
+    v22 = *((_DWORD *)DisplayModeInfo + 1);
+    ++v18;
+    *(_QWORD *)&v124[8 * v21] = 0LL;
+    *(_DWORD *)&v124[8 * v21 + 8] = v20;
+    *(_DWORD *)&v124[8 * v21 + 12] = v22;
+    *(_OWORD *)&v124[8 * v21 + 256] = *(_OWORD *)&v124[8 * v21];
   }
-  LODWORD(v111) = -1;
+  LODWORD(v108) = -1;
   if ( a4 )
   {
-    v27 = DXGADAPTER::SupportCheckMultiPlaneOverlaySupport3(*(DXGADAPTER **)(*((_QWORD *)this + 2) + 16LL));
-    LOBYTE(v106) = v27 ? v29 : 0;
+    v24 = DXGADAPTER::SupportCheckMultiPlaneOverlaySupport3(*(DXGADAPTER **)(*((_QWORD *)this + 2) + 16LL));
+    LOBYTE(v103) = v24 ? v26 : 0;
     while ( 1 )
     {
       if ( (unsigned int)v9 >= a4 || (int)v11 < 0 )
       {
         goto LABEL_48;
       }
-      v30 = v114[v9];
-      if ( v30->PostComposition.SrcRect.left >= v30->PostComposition.SrcRect.right
-        || v30->PostComposition.SrcRect.top >= v30->PostComposition.SrcRect.bottom
-        || v30->PostComposition.DstRect.left >= v30->PostComposition.DstRect.right
-        || v30->PostComposition.DstRect.top >= v30->PostComposition.DstRect.bottom )
+      v27 = v111[v9];
+      if ( v27->PostComposition.SrcRect.left >= v27->PostComposition.SrcRect.right
+        || v27->PostComposition.SrcRect.top >= v27->PostComposition.SrcRect.bottom
+        || v27->PostComposition.DstRect.left >= v27->PostComposition.DstRect.right
+        || v27->PostComposition.DstRect.top >= v27->PostComposition.DstRect.bottom )
       {
         break;
       }
-      LODWORD(v31) = v30->PostComposition.Rotation;
-      if ( (_DWORD)v31 )
+      LODWORD(v28) = v27->PostComposition.Rotation;
+      if ( (_DWORD)v28 )
       {
-        LODWORD(v31) = v31 - 1;
-        if ( (_DWORD)v31 )
+        LODWORD(v28) = v28 - 1;
+        if ( (_DWORD)v28 )
         {
-          LODWORD(v31) = v31 - 1;
-          if ( (_DWORD)v31 )
+          LODWORD(v28) = v28 - 1;
+          if ( (_DWORD)v28 )
           {
-            LODWORD(v31) = v31 - 1;
-            if ( (_DWORD)v31 && (LODWORD(v31) = v31 - 1, (_DWORD)v31) )
+            LODWORD(v28) = v28 - 1;
+            if ( (_DWORD)v28 && (LODWORD(v28) = v28 - 1, (_DWORD)v28) )
             {
-              v31 = WdLogSingleEntry2(3LL, v30->PostComposition.Rotation, v28);
-              v28 = -1073741811LL;
+              v28 = WdLogSingleEntry2(3LL, v27->PostComposition.Rotation, v25);
+              v25 = -1073741811LL;
               WdLogGlobalForLineNumber = 11312;
               LODWORD(v11) = -1073741811;
             }
             else
             {
-              LOBYTE(v31) = 0;
-              v106 = v31;
+              LOBYTE(v28) = 0;
+              v103 = v28;
             }
           }
         }
       }
-      if ( v30->PostComposition.Flags.Value )
+      if ( v27->PostComposition.Flags.Value )
       {
         goto LABEL_46;
       }
-      VidPnSourceId = v30->VidPnSourceId;
+      VidPnSourceId = v27->VidPnSourceId;
       if ( (unsigned int)VidPnSourceId >= *((_DWORD *)this + 476) )
       {
-        v31 = WdLogSingleEntry2(3LL, VidPnSourceId, 0LL);
+        v28 = WdLogSingleEntry2(3LL, VidPnSourceId, 0LL);
         WdLogGlobalForLineNumber = 11326;
         goto LABEL_46;
       }
-      v33 = 2 * VidPnSourceId;
-      if ( *(_DWORD *)&v127[8 * v33] > v30->PostComposition.DstRect.left
-        || *(_DWORD *)&v127[8 * v33 + 8] < v30->PostComposition.DstRect.right
-        || *(_DWORD *)&v127[8 * v33 + 4] > v30->PostComposition.DstRect.top
-        || *(_DWORD *)&v127[8 * v33 + 12] < v30->PostComposition.DstRect.bottom )
+      v30 = 2 * VidPnSourceId;
+      if ( *(_DWORD *)&v124[8 * v30] > v27->PostComposition.DstRect.left
+        || *(_DWORD *)&v124[8 * v30 + 8] < v27->PostComposition.DstRect.right
+        || *(_DWORD *)&v124[8 * v30 + 4] > v27->PostComposition.DstRect.top
+        || *(_DWORD *)&v124[8 * v30 + 12] < v27->PostComposition.DstRect.bottom )
       {
-        v31 = WdLogSingleEntry2(3LL, (__int64)this, v28);
+        v28 = WdLogSingleEntry2(3LL, (__int64)this, v25);
         WdLogGlobalForLineNumber = 11334;
 LABEL_46:
-        LOBYTE(v31) = 0;
-        v106 = v31;
+        LOBYTE(v28) = 0;
+        v103 = v28;
         goto LABEL_48;
       }
       v9 = (unsigned int)(v9 + 1);
-      *(RECT *)&v127[8 * v33 + 256] = v30->PostComposition.SrcRect;
+      *(RECT *)&v124[8 * v30 + 256] = v27->PostComposition.SrcRect;
     }
-    WdLogSingleEntry1(3LL, v28);
+    WdLogSingleEntry1(3LL, v25);
     WdLogGlobalForLineNumber = 11293;
     LODWORD(v11) = -1073741811;
   }
 LABEL_48:
-  for ( i = 0; ; i = v47 + 1 )
+  for ( i = 0; ; i = v44 + 1 )
   {
-    v109 = i;
+    v106 = i;
     if ( i >= (unsigned int)v12 || (int)v11 < 0 )
     {
       goto LABEL_142;
     }
-    v35 = 0LL;
-    v36 = i;
-    v37 = *((_QWORD *)this + 5);
-    v38 = v112[v36];
-    hResource = v38->hResource;
-    DXGPUSHLOCK::AcquireShared((PULONG_PTR)(v37 + 248));
-    v40 = (hResource >> 6) & 0xFFFFFF;
-    if ( (unsigned int)v40 >= *(_DWORD *)(v37 + 296)
-      || (v41 = *(_QWORD *)(v37 + 280),
-          v42 = *(_DWORD *)(v41 + 16 * v40 + 8),
-          ((hResource >> 25) & 0x60) != (*(_BYTE *)(v41 + 16 * v40 + 8) & 0x60))
-      || (v42 & 0x2000) != 0
-      || (v42 & 0x1F) == 0 )
+    v32 = 0LL;
+    v33 = i;
+    v34 = *((_QWORD *)this + 5);
+    v35 = v109[v33];
+    hResource = v35->hResource;
+    DXGPUSHLOCK::AcquireShared((PULONG_PTR)(v34 + 248));
+    v37 = (hResource >> 6) & 0xFFFFFF;
+    if ( (unsigned int)v37 >= *(_DWORD *)(v34 + 296)
+      || (v38 = *(_QWORD *)(v34 + 280),
+          v39 = *(_DWORD *)(v38 + 16 * v37 + 8),
+          ((hResource >> 25) & 0x60) != (*(_BYTE *)(v38 + 16 * v37 + 8) & 0x60))
+      || (v39 & 0x2000) != 0
+      || (v39 & 0x1F) == 0 )
     {
-      v43 = 0;
+      v40 = 0;
       goto LABEL_59;
     }
-    if ( (*(_BYTE *)(v41 + 16 * (((unsigned __int64)hResource >> 6) & 0xFFFFFF) + 8) & 0x1F) != 4 )
+    if ( (*(_BYTE *)(v38 + 16 * (((unsigned __int64)hResource >> 6) & 0xFFFFFF) + 8) & 0x1F) != 4 )
     {
       WdLogSingleEntry0(2LL);
-      v43 = 0;
+      v40 = 0;
       WdLogGlobalForLineNumber = 318;
       DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"Handle type mismatch", 318LL, 0LL, 0LL, 0LL, 0LL);
 LABEL_59:
-      v44 = 0LL;
+      v41 = 0LL;
       goto LABEL_60;
     }
-    v44 = *(_EX_RUNDOWN_REF **)(v41 + 16 * (((unsigned __int64)hResource >> 6) & 0xFFFFFF));
-    v43 = 0;
+    v41 = *(_EX_RUNDOWN_REF **)(v38 + 16 * (((unsigned __int64)hResource >> 6) & 0xFFFFFF));
+    v40 = 0;
 LABEL_60:
-    DXGRESOURCEREFERENCE::DXGRESOURCEREFERENCE((DXGRESOURCEREFERENCE *)v108, v44);
-    _InterlockedDecrement((volatile signed __int32 *)(v37 + 264));
-    ExReleasePushLockSharedEx((PULONG_PTR)(v37 + 248), 0);
+    DXGRESOURCEREFERENCE::DXGRESOURCEREFERENCE((DXGRESOURCEREFERENCE *)v105, v41);
+    _InterlockedDecrement((volatile signed __int32 *)(v34 + 264));
+    ExReleasePushLockSharedEx((PULONG_PTR)(v34 + 248), 0);
     KeLeaveCriticalRegion();
-    if ( !*(_QWORD *)v108 )
+    if ( !*(_QWORD *)v105 )
     {
       goto LABEL_172;
     }
-    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v125, (struct DXGFASTMUTEX *const)(*(_QWORD *)v108 + 80LL), 0);
-    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v125);
-    for ( j = *(_EX_RUNDOWN_REF **)(*(_QWORD *)v108 + 24LL); j; j = (_EX_RUNDOWN_REF *)j[8].Count )
+    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v122, (struct DXGFASTMUTEX *const)(*(_QWORD *)v105 + 80LL), 0);
+    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v122);
+    for ( j = *(_EX_RUNDOWN_REF **)(*(_QWORD *)v105 + 24LL); j; j = (_EX_RUNDOWN_REF *)j[8].Count )
     {
       Count = (DXGDEVICE *)j[1].Count;
       if ( Count != this )
       {
-        WdLogSingleEntry4(3LL, v38->hResource, (__int64)Count, (__int64)this, -1073741811LL);
+        WdLogSingleEntry4(3LL, v35->hResource, (__int64)Count, (__int64)this, -1073741811LL);
         WdLogGlobalForLineNumber = 11367;
         break;
       }
       if ( (*(_DWORD *)(j[6].Count + 4) & 0x200B) != 0 )
       {
-        v47 = v109;
-        v35 = j[6].Count;
-        v113[v109] = (const struct DXGALLOCATION *)j;
+        v44 = v106;
+        v32 = j[6].Count;
+        v110[v106] = (const struct DXGALLOCATION *)j;
         DxgkReferenceDxgAllocation(j);
         goto LABEL_69;
       }
     }
-    v47 = v109;
+    v44 = v106;
 LABEL_69:
-    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v125);
-    if ( !v35 )
+    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v122);
+    if ( !v32 )
     {
 LABEL_172:
-      WdLogSingleEntry2(3LL, v38->hResource, -1073741811LL);
+      WdLogSingleEntry2(3LL, v35->hResource, -1073741811LL);
       WdLogGlobalForLineNumber = 11388;
       goto LABEL_171;
     }
-    v48 = v116;
-    v116[v47] = *(void **)(v35 + 16);
-    v49 = v38->VidPnSourceId;
-    if ( (unsigned int)v49 >= *((_DWORD *)this + 476) )
+    v45 = v113;
+    v113[v44] = *(void **)(v32 + 16);
+    v46 = v35->VidPnSourceId;
+    if ( (unsigned int)v46 >= *((_DWORD *)this + 476) )
     {
-      WdLogSingleEntry2(3LL, v49, 0LL);
+      WdLogSingleEntry2(3LL, v46, 0LL);
       WdLogGlobalForLineNumber = 11398;
       goto LABEL_171;
     }
-    v50 = *(unsigned int *)(v35 + 4);
-    if ( (_DWORD)v49 != ((*(_DWORD *)(v35 + 4) >> 6) & 0xF)
+    v47 = *(unsigned int *)(v32 + 4);
+    if ( (_DWORD)v46 != ((*(_DWORD *)(v32 + 4) >> 6) & 0xF)
       && !DXGADAPTER::SupportCheckMultiPlaneOverlaySupport3(*(DXGADAPTER **)(*((_QWORD *)this + 2) + 16LL)) )
     {
       break;
     }
-    LayerIndex = v38->LayerIndex;
-    v53 = *(_QWORD *)(*((_QWORD *)this + 2) + 16LL);
-    if ( (unsigned int)LayerIndex >= *(_DWORD *)(v53 + 2992) )
+    LayerIndex = v35->LayerIndex;
+    v50 = *(_QWORD *)(*((_QWORD *)this + 2) + 16LL);
+    if ( (unsigned int)LayerIndex >= *(_DWORD *)(v50 + 2992) )
     {
-      WdLogSingleEntry3(3LL, LayerIndex, *(unsigned int *)(v53 + 2992), 0LL);
+      WdLogSingleEntry3(3LL, LayerIndex, *(unsigned int *)(v50 + 2992), 0LL);
       WdLogGlobalForLineNumber = 11420;
       goto LABEL_171;
     }
@@ -445,7 +442,7 @@ LABEL_172:
       WdLogGlobalForLineNumber = 11431;
       goto LABEL_141;
     }
-    pPlaneAttributes = v38->pPlaneAttributes;
+    pPlaneAttributes = v35->pPlaneAttributes;
     if ( pPlaneAttributes->SrcRect.left >= pPlaneAttributes->SrcRect.right
       || pPlaneAttributes->SrcRect.top >= pPlaneAttributes->SrcRect.bottom
       || pPlaneAttributes->DstRect.left >= pPlaneAttributes->DstRect.right
@@ -458,14 +455,14 @@ LABEL_172:
       LODWORD(v11) = -1073741811;
       goto LABEL_141;
     }
-    memset(&v126, 0, sizeof(v126));
-    v126.hAllocation = v48[v47];
-    v55 = ADAPTER_RENDER::DdiDescribeAllocation(*((ADAPTER_RENDER **)this + 2), &v126, v50);
-    v11 = v55;
-    if ( v55 < 0 )
+    memset(&v123, 0, sizeof(v123));
+    v123.hAllocation = v45[v44];
+    v52 = ADAPTER_RENDER::DdiDescribeAllocation(*((ADAPTER_RENDER **)this + 2), &v123, v47);
+    v11 = v52;
+    if ( v52 < 0 )
     {
-      v85 = v116;
-      WdLogSingleEntry4(2LL, v55, (__int64)this, (__int64)v116[v47], v35);
+      v82 = v113;
+      WdLogSingleEntry4(2LL, v52, (__int64)this, (__int64)v113[v44], v32);
       WdLogGlobalForLineNumber = 11456;
       DxgkLogInternalTriageEvent(
         0LL,
@@ -474,63 +471,63 @@ LABEL_172:
         L"ret = 0x%I64x Context 0x%I64x: DdiDescribeAllocation failed 0x%I64x 0x%I64x",
         v11,
         (__int64)this,
-        (__int64)v85[v47],
-        v35,
+        (__int64)v82[v44],
+        v32,
         0LL);
       goto LABEL_141;
     }
-    v56 = (int *)v38->pPlaneAttributes;
-    if ( v56[1] < 0 || (int)v126.Width < v56[3] || v56[2] < 0 || (int)v126.Height < v56[4] )
+    v53 = (int *)v35->pPlaneAttributes;
+    if ( v53[1] < 0 || (int)v123.Width < v53[3] || v53[2] < 0 || (int)v123.Height < v53[4] )
     {
-      WdLogSingleEntry3(2LL, -1073741811LL, (__int64)this, v47);
-      v84 = L"ret = 0x%I64x Context 0x%I64x Source rect is outside of allocation rect, index 0x%I64x";
+      WdLogSingleEntry3(2LL, -1073741811LL, (__int64)this, v44);
+      v81 = L"ret = 0x%I64x Context 0x%I64x Source rect is outside of allocation rect, index 0x%I64x";
       WdLogGlobalForLineNumber = 11468;
 LABEL_165:
-      DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v84, -1073741811LL, (__int64)this, v47, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v81, -1073741811LL, (__int64)this, v44, 0LL, 0LL);
       LODWORD(v11) = -1073741811;
 LABEL_141:
-      DXGRESOURCEREFERENCE::~DXGRESOURCEREFERENCE((_EX_RUNDOWN_REF **)v108);
+      DXGRESOURCEREFERENCE::~DXGRESOURCEREFERENCE((_EX_RUNDOWN_REF **)v105);
       LODWORD(v12) = a2;
 LABEL_142:
-      v43 = v106;
+      v40 = v103;
       goto LABEL_143;
     }
-    if ( *(_DWORD *)&v127[16 * v38->VidPnSourceId + 256] <= v56[9]
-      && *(_DWORD *)&v127[16 * v38->VidPnSourceId + 264] >= v56[11]
-      && *(_DWORD *)&v127[16 * v38->VidPnSourceId + 260] <= v56[10]
-      && *(_DWORD *)&v127[16 * v38->VidPnSourceId + 268] >= v56[12] )
+    if ( *(_DWORD *)&v124[16 * v35->VidPnSourceId + 256] <= v53[9]
+      && *(_DWORD *)&v124[16 * v35->VidPnSourceId + 264] >= v53[11]
+      && *(_DWORD *)&v124[16 * v35->VidPnSourceId + 260] <= v53[10]
+      && *(_DWORD *)&v124[16 * v35->VidPnSourceId + 268] >= v53[12] )
     {
-      LODWORD(v35) = v106;
+      LODWORD(v32) = v103;
     }
     else
     {
-      WdLogSingleEntry3(3LL, 0LL, (__int64)this, v47);
-      LOBYTE(v35) = 0;
+      WdLogSingleEntry3(3LL, 0LL, (__int64)this, v44);
+      LOBYTE(v32) = 0;
       WdLogGlobalForLineNumber = 11484;
-      v106 = v35;
+      v103 = v32;
     }
-    v57 = v38->pPlaneAttributes;
-    if ( v57->DstRect.left > v57->ClipRect.left
-      || v57->DstRect.right < v57->ClipRect.right
-      || v57->DstRect.top > v57->ClipRect.top
-      || v57->DstRect.bottom < v57->ClipRect.bottom )
+    v54 = v35->pPlaneAttributes;
+    if ( v54->DstRect.left > v54->ClipRect.left
+      || v54->DstRect.right < v54->ClipRect.right
+      || v54->DstRect.top > v54->ClipRect.top
+      || v54->DstRect.bottom < v54->ClipRect.bottom )
     {
-      WdLogSingleEntry3(2LL, -1073741811LL, (__int64)this, v47);
-      v84 = L"ret = 0x%I64x Context 0x%I64x Clip rect is outside of destination rect, index 0x%I64x";
+      WdLogSingleEntry3(2LL, -1073741811LL, (__int64)this, v44);
+      v81 = L"ret = 0x%I64x Context 0x%I64x Clip rect is outside of destination rect, index 0x%I64x";
       WdLogGlobalForLineNumber = 11491;
       goto LABEL_165;
     }
-    Rotation = v57->Rotation;
+    Rotation = v54->Rotation;
     if ( (unsigned int)Rotation >= 2 )
     {
       if ( (_DWORD)Rotation == 2 || (unsigned int)(Rotation - 3) < 2 )
       {
-        LODWORD(v35) = (unsigned __int8)v35;
+        LODWORD(v32) = (unsigned __int8)v32;
         if ( (**(_BYTE **)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 3056LL) & 0x20) != 0 )
         {
-          LODWORD(v35) = 0;
+          LODWORD(v32) = 0;
         }
-        v106 = v35;
+        v103 = v32;
       }
       else
       {
@@ -539,30 +536,30 @@ LABEL_142:
         LODWORD(v11) = -1073741811;
       }
     }
-    if ( v38->pPlaneAttributes->StretchQuality != DXGKMT_MULTIPLANE_OVERLAY_STRETCH_QUALITY_BILINEAR
-      && v38->pPlaneAttributes->StretchQuality != DXGKMT_MULTIPLANE_OVERLAY_STRETCH_QUALITY_HIGH )
+    if ( v35->pPlaneAttributes->StretchQuality != DXGKMT_MULTIPLANE_OVERLAY_STRETCH_QUALITY_BILINEAR
+      && v35->pPlaneAttributes->StretchQuality != DXGKMT_MULTIPLANE_OVERLAY_STRETCH_QUALITY_HIGH )
     {
       WdLogSingleEntry1(3LL, -1073741811LL);
       WdLogGlobalForLineNumber = 11524;
       LODWORD(v11) = -1073741811;
     }
-    v59 = *(DXGADAPTER **)(*((_QWORD *)this + 2) + 16LL);
-    if ( !*((_QWORD *)v59 + 124) && !DXGADAPTER::SupportCheckMultiPlaneOverlaySupport3(v59) )
+    v56 = *(DXGADAPTER **)(*((_QWORD *)this + 2) + 16LL);
+    if ( !*((_QWORD *)v56 + 124) && !DXGADAPTER::SupportCheckMultiPlaneOverlaySupport3(v56) )
     {
-      ColorSpace = v38->pPlaneAttributes->ColorSpace;
+      ColorSpace = v35->pPlaneAttributes->ColorSpace;
       if ( ColorSpace > 12 )
       {
-        v61 = ColorSpace - 13;
-        if ( !v61
+        v58 = ColorSpace - 13;
+        if ( !v58
+          || (v59 = v58 - 1) == 0
+          || (v60 = v59 - 1) == 0
+          || (v61 = v60 - 1) == 0
           || (v62 = v61 - 1) == 0
-          || (v63 = v62 - 1) == 0
-          || (v64 = v63 - 1) == 0
-          || (v65 = v64 - 1) == 0
-          || (unsigned int)(v65 - 1) <= 1 )
+          || (unsigned int)(v62 - 1) <= 1 )
         {
 LABEL_125:
-          LOBYTE(v35) = 0;
-          v106 = v35;
+          LOBYTE(v32) = 0;
+          v103 = v32;
         }
       }
       else if ( ColorSpace == 12
@@ -577,296 +574,296 @@ LABEL_125:
         goto LABEL_125;
       }
     }
-    SDRWhiteLevel = v38->pPlaneAttributes->SDRWhiteLevel;
+    SDRWhiteLevel = v35->pPlaneAttributes->SDRWhiteLevel;
     if ( SDRWhiteLevel )
     {
       if ( SDRWhiteLevel != 80 )
       {
-        v67 = *(_QWORD *)(*((_QWORD *)this + 2) + 16LL);
-        if ( (*(_DWORD *)(v67 + 444) & 0x200) == 0 )
+        v64 = *(_QWORD *)(*((_QWORD *)this + 2) + 16LL);
+        if ( (*(_DWORD *)(v64 + 444) & 0x200) == 0 )
         {
-          LODWORD(v35) = (unsigned __int8)v35;
-          if ( *(int *)(v67 + 2784) < 8960 )
+          LODWORD(v32) = (unsigned __int8)v32;
+          if ( *(int *)(v64 + 2784) < 8960 )
           {
-            LODWORD(v35) = 0;
+            LODWORD(v32) = 0;
           }
-          v106 = v35;
+          v103 = v32;
         }
       }
     }
     if ( !DXGADAPTER::SupportCheckMultiPlaneOverlaySupport3(*(DXGADAPTER **)(*((_QWORD *)this + 2) + 16LL)) )
     {
-      if ( (_DWORD)v111 == -1 )
+      if ( (_DWORD)v108 == -1 )
       {
-        LODWORD(v111) = v38->VidPnSourceId;
+        LODWORD(v108) = v35->VidPnSourceId;
       }
       else
       {
-        v68 = (unsigned __int8)v35;
-        if ( (_DWORD)v111 != v38->VidPnSourceId )
+        v65 = (unsigned __int8)v32;
+        if ( (_DWORD)v108 != v35->VidPnSourceId )
         {
-          v68 = 0;
+          v65 = 0;
         }
-        v106 = v68;
+        v103 = v65;
       }
     }
-    DXGRESOURCEREFERENCE::~DXGRESOURCEREFERENCE((_EX_RUNDOWN_REF **)v108);
+    DXGRESOURCEREFERENCE::~DXGRESOURCEREFERENCE((_EX_RUNDOWN_REF **)v105);
     LODWORD(v12) = a2;
   }
-  WdLogSingleEntry3(3LL, v51, (v50 >> 6) & 0xF, 0LL);
+  WdLogSingleEntry3(3LL, v48, (v47 >> 6) & 0xF, 0LL);
   WdLogGlobalForLineNumber = 11409;
 LABEL_171:
-  LOBYTE(v106) = 0;
-  DXGRESOURCEREFERENCE::~DXGRESOURCEREFERENCE((_EX_RUNDOWN_REF **)v108);
+  LOBYTE(v103) = 0;
+  DXGRESOURCEREFERENCE::~DXGRESOURCEREFERENCE((_EX_RUNDOWN_REF **)v105);
   LODWORD(v12) = a2;
 LABEL_143:
   DXGAUTOMUTEX::DXGAUTOMUTEX(
-    (DXGAUTOMUTEX *)v121,
+    (DXGAUTOMUTEX *)v118,
     (struct DXGFASTMUTEX *const)(*(_QWORD *)(*((_QWORD *)this + 237) + 3168LL) + 624LL),
     0);
-  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v121);
-  v69 = 0;
-  if ( (int)v11 >= 0 && v43 )
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v118);
+  v66 = 0;
+  if ( (int)v11 >= 0 && v40 )
   {
-    v108[0] = 0;
-    v128 = 0LL;
-    v70 = 0;
-    v109 = 0;
+    v105[0] = 0;
+    v125 = 0LL;
+    v67 = 0;
+    v106 = 0;
     if ( (unsigned int)Feature_SimplifyCheckMpo__private_IsEnabledDeviceUsageNoInline() )
     {
-      v87 = *(_QWORD *)(*((_QWORD *)this + 237) + 3168LL);
-      if ( *(_DWORD *)(v87 + 96) )
+      v84 = *(_QWORD *)(*((_QWORD *)this + 237) + 3168LL);
+      if ( *(_DWORD *)(v84 + 96) )
       {
         do
         {
-          v88 = v69;
-          DISPLAY_SOURCE::InitializeQueryStateUnsafe((DISPLAY_SOURCE *)(*(_QWORD *)(v87 + 128) + 4032LL * v69++));
-          *((_BYTE *)&v128 + v88) = 1;
+          v85 = v66;
+          DISPLAY_SOURCE::InitializeQueryStateUnsafe((DISPLAY_SOURCE *)(*(_QWORD *)(v84 + 128) + 4032LL * v66++));
+          *((_BYTE *)&v125 + v85) = 1;
         }
-        while ( v69 < *(_DWORD *)(v87 + 96) );
+        while ( v66 < *(_DWORD *)(v84 + 96) );
       }
-      v89 = v112;
-      v90 = *v112;
-      *(_QWORD *)v108 = (*v112)->VidPnSourceId;
-      if ( !a6 && (_DWORD)v12 && (v90->pPlaneAttributes->Flags & 4) != 0 )
+      v86 = v109;
+      v87 = *v109;
+      *(_QWORD *)v105 = (*v109)->VidPnSourceId;
+      if ( !a6 && (_DWORD)v12 && (v87->pPlaneAttributes->Flags & 4) != 0 )
       {
-        v70 = 1;
-        v109 = v90->LayerIndex;
+        v67 = 1;
+        v106 = v87->LayerIndex;
       }
-      if ( v110 )
+      if ( v107 )
       {
-        v91 = v114;
-        v92 = v110;
+        v88 = v111;
+        v89 = v107;
         do
         {
           DISPLAY_SOURCE::SetQueryPostCompositionStateUnsafe(
             (DISPLAY_SOURCE *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 237) + 3168LL) + 128LL)
-                             + 4032LL * (*v91)->VidPnSourceId),
-            &(*v91)->PostComposition.SrcRect,
-            &(*v91)->PostComposition.DstRect);
-          ++v91;
-          --v92;
+                             + 4032LL * (*v88)->VidPnSourceId),
+            &(*v88)->PostComposition.SrcRect,
+            &(*v88)->PostComposition.DstRect);
+          ++v88;
+          --v89;
         }
-        while ( v92 );
-        v89 = v112;
+        while ( v89 );
+        v86 = v109;
       }
       if ( (_DWORD)v12 )
       {
-        v93 = v113;
-        v94 = a2;
-        v95 = (char *)v89 - (char *)v113;
+        v90 = v110;
+        v91 = a2;
+        v92 = (char *)v86 - (char *)v110;
         do
         {
-          v96 = *(__int64 *)((char *)v93 + v95);
-          v97 = *(_QWORD *)(*((_QWORD *)this + 237) + 3168LL);
-          v98 = (DISPLAY_SOURCE *)(*(_QWORD *)(v97 + 128) + 4032LL * *(unsigned int *)(v96 + 16));
-          if ( v70
+          v93 = *(__int64 *)((char *)v90 + v92);
+          v94 = *(_QWORD *)(*((_QWORD *)this + 237) + 3168LL);
+          v95 = (DISPLAY_SOURCE *)(*(_QWORD *)(v94 + 128) + 4032LL * *(unsigned int *)(v93 + 16));
+          if ( v67
             || !DXGDEVICE::UseCachedIndependentFlipParameters(
                   this,
-                  (struct DISPLAY_SOURCE *)(*(_QWORD *)(v97 + 128) + 4032LL * *(unsigned int *)(v96 + 16)),
-                  *(struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 **)((char *)v93 + v95)) )
+                  (struct DISPLAY_SOURCE *)(*(_QWORD *)(v94 + 128) + 4032LL * *(unsigned int *)(v93 + 16)),
+                  *(struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 **)((char *)v90 + v92)) )
           {
-            v99 = *(_QWORD *)(v96 + 24);
+            v96 = *(_QWORD *)(v93 + 24);
             DISPLAY_SOURCE::SetQueryPlaneStateUnsafe(
-              v98,
+              v95,
+              *(_DWORD *)v93,
+              *v90,
               *(_DWORD *)v96,
-              *v93,
-              *(_DWORD *)v99,
-              (const struct tagRECT *)(v99 + 4),
-              (const struct tagRECT *)(v99 + 20),
-              (const struct tagRECT *)(v99 + 36),
-              *(enum _D3DDDI_ROTATION *)(v99 + 52),
-              *(enum D3DKMT_MULTIPLANE_OVERLAY_BLEND *)(v99 + 56),
-              *(enum D3DDDI_COLOR_SPACE_TYPE *)(v99 + 72),
-              *(_DWORD *)(v99 + 80));
+              (const struct tagRECT *)(v96 + 4),
+              (const struct tagRECT *)(v96 + 20),
+              (const struct tagRECT *)(v96 + 36),
+              *(enum _D3DDDI_ROTATION *)(v96 + 52),
+              *(enum D3DKMT_MULTIPLANE_OVERLAY_BLEND *)(v96 + 56),
+              *(enum D3DDDI_COLOR_SPACE_TYPE *)(v96 + 72),
+              *(_DWORD *)(v96 + 80));
           }
           else
           {
-            DISPLAY_SOURCE::ClearQueryStateForPlaneUnsafe(v98, *(_DWORD *)v96);
+            DISPLAY_SOURCE::ClearQueryStateForPlaneUnsafe(v95, *(_DWORD *)v93);
           }
-          ++v93;
-          --v94;
+          ++v90;
+          --v91;
         }
-        while ( v94 );
+        while ( v91 );
       }
-      v77 = v108[0];
+      v74 = v105[0];
     }
     else
     {
-      if ( v110 )
+      if ( v107 )
       {
-        v71 = v114;
-        v72 = v110;
+        v68 = v111;
+        v69 = v107;
         do
         {
-          v73 = *v71;
-          v74 = (*v71)->VidPnSourceId;
-          v75 = *(_QWORD *)(*((_QWORD *)this + 237) + 3168LL);
-          v76 = (DISPLAY_SOURCE *)(*(_QWORD *)(v75 + 128) + 4032 * v74);
-          if ( !*((_BYTE *)&v128 + v74) )
+          v70 = *v68;
+          v71 = (*v68)->VidPnSourceId;
+          v72 = *(_QWORD *)(*((_QWORD *)this + 237) + 3168LL);
+          v73 = (DISPLAY_SOURCE *)(*(_QWORD *)(v72 + 128) + 4032 * v71);
+          if ( !*((_BYTE *)&v125 + v71) )
           {
-            DISPLAY_SOURCE::InitializeQueryStateUnsafe((DISPLAY_SOURCE *)(*(_QWORD *)(v75 + 128) + 4032 * v74));
-            *(_QWORD *)v108 = v73->VidPnSourceId;
-            *((_BYTE *)&v128 + *(_QWORD *)v108) = 1;
+            DISPLAY_SOURCE::InitializeQueryStateUnsafe((DISPLAY_SOURCE *)(*(_QWORD *)(v72 + 128) + 4032 * v71));
+            *(_QWORD *)v105 = v70->VidPnSourceId;
+            *((_BYTE *)&v125 + *(_QWORD *)v105) = 1;
           }
           DISPLAY_SOURCE::SetQueryPostCompositionStateUnsafe(
-            v76,
-            &v73->PostComposition.SrcRect,
-            &v73->PostComposition.DstRect);
-          ++v71;
-          --v72;
+            v73,
+            &v70->PostComposition.SrcRect,
+            &v70->PostComposition.DstRect);
+          ++v68;
+          --v69;
         }
-        while ( v72 );
+        while ( v69 );
       }
-      v77 = v108[0];
+      v74 = v105[0];
       if ( a2 )
       {
-        v78 = v113;
-        v79 = (char *)((char *)v112 - (char *)v113);
-        v111 = a2;
+        v75 = v110;
+        v76 = (char *)((char *)v109 - (char *)v110);
+        v108 = a2;
         do
         {
-          v80 = *(struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 **)&v79[(_QWORD)v78];
-          if ( !v70 && !a6 && (v80->pPlaneAttributes->Flags & 4) != 0 )
+          v77 = *(struct _D3DKMT_CHECK_MULTIPLANE_OVERLAY_PLANE3 **)&v76[(_QWORD)v75];
+          if ( !v67 && !a6 && (v77->pPlaneAttributes->Flags & 4) != 0 )
           {
-            v70 = 1;
-            v109 = v80->LayerIndex;
+            v67 = 1;
+            v106 = v77->LayerIndex;
           }
-          v81 = v80->VidPnSourceId;
-          v82 = *((_QWORD *)this + 237);
-          v83 = (DISPLAY_SOURCE *)(*(_QWORD *)(*(_QWORD *)(v82 + 3168) + 128LL) + 4032 * v81);
-          if ( !*((_BYTE *)&v128 + v81) )
+          v78 = v77->VidPnSourceId;
+          v79 = *((_QWORD *)this + 237);
+          v80 = (DISPLAY_SOURCE *)(*(_QWORD *)(*(_QWORD *)(v79 + 3168) + 128LL) + 4032 * v78);
+          if ( !*((_BYTE *)&v125 + v78) )
           {
-            if ( !v70 )
+            if ( !v67 )
             {
-              DISPLAY_SOURCE::InitializeQueryStateUnsafe((DISPLAY_SOURCE *)(*(_QWORD *)(*(_QWORD *)(v82 + 3168) + 128LL)
-                                                                          + 4032 * v81));
+              DISPLAY_SOURCE::InitializeQueryStateUnsafe((DISPLAY_SOURCE *)(*(_QWORD *)(*(_QWORD *)(v79 + 3168) + 128LL)
+                                                                          + 4032 * v78));
             }
-            v77 = v80->VidPnSourceId;
-            *((_BYTE *)&v128 + v77) = 1;
+            v74 = v77->VidPnSourceId;
+            *((_BYTE *)&v125 + v74) = 1;
           }
-          if ( v70 || !DXGDEVICE::UseCachedIndependentFlipParameters(this, v83, v80) )
+          if ( v67 || !DXGDEVICE::UseCachedIndependentFlipParameters(this, v80, v77) )
           {
-            v86 = v80->pPlaneAttributes;
+            v83 = v77->pPlaneAttributes;
             DISPLAY_SOURCE::SetQueryPlaneStateUnsafe(
-              v83,
-              v80->LayerIndex,
-              *v78,
-              v86->Flags,
-              &v86->SrcRect,
-              &v86->DstRect,
-              &v86->ClipRect,
-              v86->Rotation,
-              v86->Blend,
-              v86->ColorSpace,
-              v86->SDRWhiteLevel);
+              v80,
+              v77->LayerIndex,
+              *v75,
+              v83->Flags,
+              &v83->SrcRect,
+              &v83->DstRect,
+              &v83->ClipRect,
+              v83->Rotation,
+              v83->Blend,
+              v83->ColorSpace,
+              v83->SDRWhiteLevel);
           }
           else
           {
-            DISPLAY_SOURCE::ClearQueryStateForPlaneUnsafe(v83, v80->LayerIndex);
+            DISPLAY_SOURCE::ClearQueryStateForPlaneUnsafe(v80, v77->LayerIndex);
           }
-          ++v78;
-          --v111;
+          ++v75;
+          --v108;
         }
-        while ( v111 );
+        while ( v108 );
       }
     }
-    v100 = v115;
+    v97 = v112;
     LODWORD(v11) = CheckMultiPlaneOverlayInternal3(
-                     v77,
+                     v74,
                      *((struct ADAPTER_RENDER **)this + 2),
                      *(struct ADAPTER_DISPLAY **)(*((_QWORD *)this + 237) + 3168LL),
-                     v115,
-                     v120);
-    if ( v70 )
+                     v112,
+                     v117);
+    if ( v67 )
     {
       DISPLAY_SOURCE::ClearQueryStateForPlaneUnsafe(
-        (DISPLAY_SOURCE *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 237) + 3168LL) + 128LL) + 4032LL * v77),
-        v109);
+        (DISPLAY_SOURCE *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 237) + 3168LL) + 128LL) + 4032LL * v74),
+        v106);
     }
-    else if ( !*v100 )
+    else if ( !*v97 )
     {
-      v101 = 0;
-      v102 = &v128;
+      v98 = 0;
+      v99 = &v125;
       do
       {
-        if ( *(_BYTE *)v102 )
+        if ( *(_BYTE *)v99 )
         {
           DISPLAY_SOURCE::ClearAllQueryStateUnsafe((DISPLAY_SOURCE *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 237)
                                                                                             + 3168LL)
                                                                                 + 128LL)
-                                                                    + 4032LL * v101));
+                                                                    + 4032LL * v98));
         }
-        ++v101;
-        v102 = (__int128 *)((char *)v102 + 1);
+        ++v98;
+        v99 = (__int128 *)((char *)v99 + 1);
       }
-      while ( v101 < 0x10 );
+      while ( v98 < 0x10 );
     }
   }
   else
   {
-    v100 = v115;
+    v97 = v112;
   }
-  v103 = a2;
+  v100 = a2;
   if ( a2 )
   {
-    v104 = (_EX_RUNDOWN_REF **)v113;
-    v105 = a2;
+    v101 = (_EX_RUNDOWN_REF **)v110;
+    v102 = a2;
     do
     {
-      if ( *v104 )
+      if ( *v101 )
       {
-        ExReleaseRundownProtection(*v104 + 11);
+        ExReleaseRundownProtection(*v101 + 11);
       }
-      ++v104;
-      --v105;
+      ++v101;
+      --v102;
     }
-    while ( v105 );
-    v103 = a2;
+    while ( v102 );
+    v100 = a2;
   }
-  if ( (int)v11 < 0 || !(_BYTE)v106 )
+  if ( (int)v11 < 0 || !(_BYTE)v103 )
   {
     LogCheckMutiplaneOverlaySupport(
       (D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3 *)(unsigned int)v11,
-      (unsigned int)*v100,
-      v103,
-      v112,
-      v116,
-      v110,
-      v114,
+      (unsigned int)*v97,
+      v100,
+      v109,
+      v113,
+      v107,
+      v111,
       *((struct ADAPTER_RENDER **)this + 2));
   }
-  DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v121);
-  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v121);
-  if ( P != v118 && P )
+  DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v118);
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v118);
+  if ( P != v115 && P )
   {
     ExFreePoolWithTag(P, 0);
   }
   P = 0LL;
-  v119 = 0;
-  if ( v122 != v123 && v122 )
+  v116 = 0;
+  if ( v119 != v120 && v119 )
   {
-    ExFreePoolWithTag(v122, 0);
+    ExFreePoolWithTag(v119, 0);
   }
   return (unsigned int)v11;
 }

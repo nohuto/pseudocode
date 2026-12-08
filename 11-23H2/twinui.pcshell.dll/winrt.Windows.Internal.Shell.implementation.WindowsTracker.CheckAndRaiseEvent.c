@@ -15,7 +15,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker:
 {
   unsigned int v2; // esi
   __int64 appended; // rax
-  HWINEVENTHOOK *Ptr; // rdx
+  _QWORD *Ptr; // rdx
   HWINEVENTHOOK v6; // rcx
   _QWORD v7[3]; // [rsp+20h] [rbp-18h] BYREF
   __int64 v8; // [rsp+40h] [rbp+8h] BYREF
@@ -24,18 +24,18 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker:
   v9 = a2;
   v2 = (unsigned int)a2;
   appended = std::_Fnv1a_append_bytes((__int64)this, (const unsigned __int8 *const)&v9, 8uLL);
-  Ptr = (HWINEVENTHOOK *)std::_Hash<std::_Umap_traits<HWND__ *,HWINEVENTHOOK__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<std::pair<HWND__ * const,HWINEVENTHOOK__ *>>,0>>::_Find_last<HWND__ *>(
-                           &this[5].Ptr,
-                           v7,
-                           &v9,
-                           appended)[1];
+  Ptr = (_QWORD *)std::_Hash<std::_Umap_traits<HWND__ *,HWINEVENTHOOK__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<std::pair<HWND__ * const,HWINEVENTHOOK__ *>>,0>>::_Find_last<HWND__ *>(
+                    &this[5].Ptr,
+                    v7,
+                    &v9,
+                    appended)[1];
   if ( !Ptr )
   {
-    Ptr = (HWINEVENTHOOK *)this[6].Ptr;
+    Ptr = this[6].Ptr;
   }
   if ( Ptr != this[6].Ptr )
   {
-    v6 = Ptr[3];
+    v6 = (HWINEVENTHOOK)Ptr[3];
     if ( v6 )
     {
       UnhookWinEvent(v6);

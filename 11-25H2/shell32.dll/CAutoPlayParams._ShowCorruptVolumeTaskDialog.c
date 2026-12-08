@@ -25,13 +25,9 @@ __int64 __fastcall CAutoPlayParams::_ShowCorruptVolumeTaskDialog(const wchar_t *
   TASKDIALOGCONFIG pTaskConfig; // [rsp+40h] [rbp-C0h] BYREF
   char v14[528]; // [rsp+E0h] [rbp-20h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0xCu,
-      (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-      this[3]);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, this[3]);
   }
   DisplayName = CMountPoint::GetDisplayName(a2, v14, 0x104u);
   if ( DisplayName >= 0 )
@@ -52,13 +48,10 @@ __int64 __fastcall CAutoPlayParams::_ShowCorruptVolumeTaskDialog(const wchar_t *
       pTaskConfig.pszMainInstruction = (PCWSTR)hMem;
       pTaskConfig.hMainIcon = (HICON)8;
       pTaskConfig.pszContent = (PCWSTR)17538;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0xDu,
-          (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-          this[3]);
+        WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, this[3]);
       }
       LibraryW = LoadLibraryW(L"comctl32.dll");
       v11 = LibraryW;

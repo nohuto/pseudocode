@@ -119,7 +119,7 @@ __int64 __fastcall NtfsRearrangeFile(__int64 a1, PIRP Irp)
   v6 = 2LL;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v60,
                        &v62,
                        (__int64)&v61,

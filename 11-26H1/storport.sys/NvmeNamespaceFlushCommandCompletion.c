@@ -911,6 +911,10 @@ LABEL_239:
   ExReleaseRundownProtectionCacheAware(*((PEX_RUNDOWN_REF_CACHE_AWARE *)v10 + 15));
   if ( v16 )
   {
-    IoQueueWorkItemEx(*((PIO_WORKITEM *)v10 + 67), NvmeNamespaceFlushWorker, DelayedWorkQueue, v10);
+    IoQueueWorkItemEx(
+      *((PIO_WORKITEM *)v10 + 67),
+      (PIO_WORKITEM_ROUTINE_EX)NvmeNamespaceFlushWorker,
+      DelayedWorkQueue,
+      v10);
   }
 }

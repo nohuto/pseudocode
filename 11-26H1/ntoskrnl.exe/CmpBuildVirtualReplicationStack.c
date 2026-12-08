@@ -8,15 +8,15 @@
  *     RtlULongLongToULong
  */
 
-NTSTATUS __fastcall CmpBuildVirtualReplicationStack(__int64 a1, __int16 *a2, _DWORD *a3, _QWORD *a4)
+NTSTATUS __fastcall CmpBuildVirtualReplicationStack(__int64 a1, UNICODE_STRING *a2, _DWORD *a3, _QWORD *a4)
 {
   __int64 v4; // rax
   __int64 v5; // rdi
   NTSTATUS result; // eax
   _DWORD *Pool2; // r9
-  __int16 v11; // dx
+  unsigned __int16 Length; // dx
   __int64 v12; // r8
-  _WORD *i; // rcx
+  wchar_t *i; // rcx
   _WORD *v14; // rcx
   __int16 v15; // dx
   __int64 v16; // r10
@@ -33,9 +33,9 @@ NTSTATUS __fastcall CmpBuildVirtualReplicationStack(__int64 a1, __int16 *a2, _DW
     Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, pulResult, '  MC');
     if ( Pool2 )
     {
-      v11 = *a2;
+      Length = a2->Length;
       LODWORD(v12) = 4;
-      for ( i = (_WORD *)*((_QWORD *)a2 + 1); ; ++i )
+      for ( i = a2->Buffer; ; ++i )
       {
         if ( *i == 92 )
         {
@@ -45,8 +45,8 @@ NTSTATUS __fastcall CmpBuildVirtualReplicationStack(__int64 a1, __int16 *a2, _DW
             break;
           }
         }
-        v11 -= 2;
-        if ( !v11 )
+        Length -= 2;
+        if ( !Length )
         {
 LABEL_20:
           ExFreePoolWithTag(Pool2, 0);
@@ -54,7 +54,7 @@ LABEL_20:
         }
       }
       v14 = i + 1;
-      v15 = v11 - 2;
+      v15 = Length - 2;
       if ( v15 )
       {
         while ( 1 )

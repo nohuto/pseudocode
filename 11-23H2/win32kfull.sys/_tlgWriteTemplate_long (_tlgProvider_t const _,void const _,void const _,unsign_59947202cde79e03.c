@@ -59,7 +59,7 @@ NTSTATUS __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,
   }
   else
   {
-    v9 = &word_1C031336C;
+    v9 = word_1C031336C;
     v11 = 2;
   }
   v27 = a6;
@@ -98,7 +98,7 @@ NTSTATUS __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,
   v21 = 1;
   v17 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
   result = STATUS_INVALID_PARAMETER;
-  if ( (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))qword_1C035A088 == TlgAggregateInternalRegisteredProviderEtwCallback )
+  if ( (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_1C035A088 == TlgAggregateInternalRegisteredProviderEtwCallback )
   {
     AggregateFieldTypes = ExtractAggregateFieldTypes(
                             (__int64)TlgAggregateInternalRegisteredProviderEtwCallback,

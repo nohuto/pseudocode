@@ -51,7 +51,7 @@ __int64 Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *
       v12 = a3;
       v14 = 0LL;
       Microsoft::WRL::Wrappers::SRWLock::LockExclusive((RTL_SRWLOCK **)v11, (RTL_SRWLOCK *)(a2 + 8));
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)&v14, (volatile int *)a2);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)&v14, (RTL_SRWLOCK *)a2);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock((RTL_SRWLOCK **)v11);
       v8 = v14;
       if ( v14 )

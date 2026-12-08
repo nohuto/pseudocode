@@ -31,14 +31,14 @@ __int64 __fastcall FsRtlFastUnlockSingleExclusive(
   KIRQL v13; // al
   RTL_SPLAY_LINKS *v14; // rcx
   unsigned __int64 v15; // rbp
-  unsigned __int64 v17; // rax
+  char *v17; // rax
   PRTL_SPLAY_LINKS v18; // rsi
-  _RTL_SPLAY_LINKS *RightChild; // r9
+  char *RightChild; // r9
   RTL_SPLAY_LINKS *v20; // r10
-  _RTL_SPLAY_LINKS *Parent; // rdx
+  unsigned __int64 Parent; // rdx
   bool v22; // zf
   _RTL_SPLAY_LINKS *v23; // rcx
-  RTL_SPLAY_LINKS *v24; // r12
+  _RTL_SPLAY_LINKS *v24; // r12
   PRTL_SPLAY_LINKS v25; // rax
   __int64 retaddr; // [rsp+48h] [rbp+0h]
   _RTL_SPLAY_LINKS *v27; // [rsp+50h] [rbp+8h]
@@ -49,17 +49,17 @@ __int64 __fastcall FsRtlFastUnlockSingleExclusive(
   v15 = v13;
   if ( v14 )
   {
-    v17 = (unsigned __int64)*a4 + (_QWORD)v9 - 1;
+    v17 = (char *)*a4 + (_QWORD)v9 - 1;
     v18 = 0LL;
     do
     {
-      RightChild = v14[2].RightChild;
+      RightChild = (char *)v14[2].RightChild;
       v20 = v14;
-      if ( RightChild >= v9 && ((Parent = v14[1].Parent) != 0LL || v14[1].LeftChild) )
+      if ( RightChild >= (char *)v9 && ((Parent = (unsigned __int64)v14[1].Parent) != 0 || v14[1].LeftChild) )
       {
-        if ( (unsigned __int64)Parent <= v17 && (v17 != -1LL || v9) )
+        if ( Parent <= (unsigned __int64)v17 && (v17 != (char *)-1LL || v9) )
         {
-          if ( Parent <= v9 )
+          if ( Parent <= (unsigned __int64)v9 )
           {
             break;
           }
@@ -67,7 +67,7 @@ __int64 __fastcall FsRtlFastUnlockSingleExclusive(
         }
         v14 = v14->LeftChild;
       }
-      else if ( RightChild == (_RTL_SPLAY_LINKS *)v17 && v14[1].Parent == v9 )
+      else if ( RightChild == v17 && v14[1].Parent == v9 )
       {
         v18 = v14;
         v14 = v14->LeftChild;

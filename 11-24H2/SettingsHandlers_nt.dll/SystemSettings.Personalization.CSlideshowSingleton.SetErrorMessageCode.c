@@ -11,5 +11,5 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowSingleton::SetErro
   return SystemSettings::Personalization::CSlideshowFolderHelper::SetErrorMessageCode(
            a1 + 8,
            a2,
-           a1 & -(__int64)(a1 != 232));
+           (struct IShellLibrary *)(a1 & -(__int64)(a1 != 232)));
 }

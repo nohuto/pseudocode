@@ -57,7 +57,7 @@ LABEL_20:
     }
     IUnknown_SetSite(punk, *((IUnknown **)this - 1));
     v15[0] = 0LL;
-    IsHandlerAvailable = CreateDataObjectFromShellItemArray((__int64)a2, v9, (void **)v15);
+    IsHandlerAvailable = CreateDataObjectFromShellItemArray(a2, v9, (void **)v15);
     if ( IsHandlerAvailable < 0
       || (IsHandlerAvailable = IShellExtInit_Initialize(punk, 0LL, v15[0], 0LL), IsHandlerAvailable < 0)
       || (PopupMenu = CreatePopupMenu()) == 0LL

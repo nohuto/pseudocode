@@ -8,7 +8,7 @@
  *     IsMiniportDriverCCDSupport
  */
 
-__int64 __fastcall DxgkConvertDisplayConfigCScalingToDdiScaling(int a1, struct _LUID *a2, int *a3)
+__int64 __fastcall DxgkConvertDisplayConfigCScalingToDdiScaling(int a1, struct _LUID *a2, struct _D3DDDI_RATIONAL *a3)
 {
   unsigned int v3; // edi
   __int64 v7; // rbx
@@ -19,29 +19,29 @@ __int64 __fastcall DxgkConvertDisplayConfigCScalingToDdiScaling(int a1, struct _
     case 1:
       goto LABEL_9;
     case 2:
-      *a3 = 2;
+      a3->Numerator = 2;
       return v3;
     case 3:
-      *a3 = 3;
+      a3->Numerator = 3;
       return v3;
     case 4:
       if ( IsMiniportDriverCCDSupport(a2) )
       {
-        *a3 = 4;
+        a3->Numerator = 4;
         return v3;
       }
 LABEL_9:
-      DxgkGetAdapterDefaultScaling(a2, a3);
+      DxgkGetAdapterDefaultScaling(a2, (int *)a3);
       return v3;
     case 5:
       if ( IsMiniportDriverCCDSupport(a2) )
       {
-        *a3 = 5;
+        a3->Numerator = 5;
         return v3;
       }
       goto LABEL_9;
     case 128:
-      *a3 = 253;
+      a3->Numerator = 253;
       break;
     default:
       v7 = a1;

@@ -24,7 +24,7 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayKnownDevices::GetValue(
         struct IInspectable **a2)
 {
   void *v3; // rax
-  __int64 v4; // rbx
+  void *v4; // rbx
   int v5; // ebx
   int v6; // eax
   __int64 v7; // rbx
@@ -40,7 +40,7 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayKnownDevices::GetValue(
   int v17; // eax
   int v18; // edi
   int v19; // eax
-  __int64 v21; // [rsp+30h] [rbp-40h] BYREF
+  RTL_SRWLOCK v21; // [rsp+30h] [rbp-40h] BYREF
   __int64 v22; // [rsp+38h] [rbp-38h] BYREF
   SystemSettings::DataModel::CAutoplayDeviceHandler *v23; // [rsp+40h] [rbp-30h] BYREF
   SystemSettings::DataModel::CAutoplayDeviceHandler *v24; // [rsp+48h] [rbp-28h] BYREF
@@ -53,21 +53,21 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayKnownDevices::GetValue(
   __int64 v31; // [rsp+B8h] [rbp+48h] BYREF
 
   *a2 = 0LL;
-  v21 = 0LL;
+  v21.Ptr = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v21);
-  v21 = 0LL;
+  v21.Ptr = 0LL;
   v3 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v29 = v3;
   v4 = 0LL;
   if ( v3 )
   {
-    v4 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v3);
+    v4 = (void *)Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v3);
     v29 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v29);
   if ( v4 )
   {
-    v21 = v4;
+    v21.Ptr = v4;
     v5 = 0;
   }
   else
@@ -184,7 +184,7 @@ LABEL_14:
         if ( SystemSettings::DataModel::CAutoplayDeviceHandler::IsValidItem(v13) )
         {
           v17 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
-                  v21,
+                  (__int64)v21.Ptr,
                   0,
                   (__int64)v13,
                   1);
@@ -207,7 +207,7 @@ LABEL_14:
         (*(void (__fastcall **)(SystemSettings::DataModel::CAutoplayDeviceHandler *))(*(_QWORD *)v13 + 16LL))(v13);
       }
       v19 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IIterable<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IObservableVector<SystemSettings::DataModel::ISettingItem *>>,Microsoft::WRL::FtmBase>>(
-              v21,
+              (__int64)v21.Ptr,
               &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
               a2);
       v5 = v19;

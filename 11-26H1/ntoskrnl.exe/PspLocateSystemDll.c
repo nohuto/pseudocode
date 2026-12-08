@@ -79,7 +79,7 @@ NTSTATUS __fastcall PspLocateSystemDll(__int64 a1, char a2)
     }
     ObjectAttributes.ObjectName = 0LL;
     SpecialImageSection = MmCreateSpecialImageSection(
-                            (__int64 *)&Handle,
+                            (_M128A *)&Handle,
                             (__int64)&ObjectAttributes,
                             0LL,
                             0xCu,

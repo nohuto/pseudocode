@@ -51,7 +51,7 @@ void __fastcall MiReleaseOutSwappedProcessCommit(struct _EPROCESS *a1)
 
   v24 = 0LL;
   KeForceAttachProcess(&a1->Pcb, 0LL, 0);
-  SharedVm = MiGetSharedVm((__int64)&a1->Vm);
+  SharedVm = MiGetSharedVm(&a1->Vm);
   CurrentThread = KeGetCurrentThread();
   v23 = SharedVm;
   v25 = *(_QWORD *)(qword_140C67488 + 8LL * a1->Vm.Instance.PartitionId);
@@ -60,11 +60,11 @@ void __fastcall MiReleaseOutSwappedProcessCommit(struct _EPROCESS *a1)
   {
     goto LABEL_32;
   }
-  v5 = (LONG *)MiGetSharedVm((__int64)&a1->Vm);
+  v5 = (LONG *)MiGetSharedVm(&a1->Vm);
   v6 = ExAcquireSpinLockExclusive(v5);
   v5[1] = 0;
   a1->Vm.Instance.Flags.u2 |= 0x60u;
-  MiUnlockWorkingSetExclusive((__int64)&a1->Vm, v6);
+  MiUnlockWorkingSetExclusive(&a1->Vm, v6);
   v7 = 1LL;
   if ( dword_140D1D220 != 1 )
   {
@@ -88,7 +88,7 @@ void __fastcall MiReleaseOutSwappedProcessCommit(struct _EPROCESS *a1)
       MiLockVad((__int64)CurrentThread, (__int64)Children);
       if ( MiIsVadEligibleForCommitRelease((__int64)Children) )
       {
-        v14 = MiCheckCommitReleaseFromVad(v9, (__int64)a1, (__int64)&a1->Vm, (__int64)Children, v10, Pool + 4);
+        v14 = MiCheckCommitReleaseFromVad(v9, a1, (__int64)&a1->Vm, (__int64)Children, v10, Pool + 4);
         MiUnlockVad((__int64)CurrentThread, (__int64)Children);
         v11 += v14;
         v9 = v25;
@@ -146,7 +146,7 @@ LABEL_26:
   }
   v8 = 0LL;
 LABEL_27:
-  v19 = (LONG *)MiGetSharedVm((__int64)&a1->Vm);
+  v19 = (LONG *)MiGetSharedVm(&a1->Vm);
   v20 = ExAcquireSpinLockExclusive(v19);
   v19[1] = 0;
   Flags = a1->Vm.Instance.Flags;
@@ -162,7 +162,7 @@ LABEL_27:
     v22 = Flags.u2 & 0x9F;
   }
   a1->Vm.Instance.Flags.u2 = v22;
-  MiUnlockWorkingSetExclusive((__int64)&a1->Vm, v20);
+  MiUnlockWorkingSetExclusive(&a1->Vm, v20);
   MiLogOutswappedProcessCommitRelease((__int64)a1, v7, v8);
 LABEL_32:
   KeForceDetachProcess(0LL, 0);

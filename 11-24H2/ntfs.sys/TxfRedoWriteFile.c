@@ -412,7 +412,7 @@ LABEL_112:
     ExAcquireFastMutex(*(PFAST_MUTEX *)(v54 + 256));
     v21 = RtlEnumerateGenericTableLikeADirectory(
             (PRTL_AVL_TABLE)(v20 + 152),
-            TxfMatchPageRange,
+            (PRTL_AVL_MATCH_FUNCTION)TxfMatchPageRange,
             &MatchData,
             0,
             &RestartKey,
@@ -542,7 +542,7 @@ LABEL_73:
     ExReleaseFastMutex(*(PFAST_MUTEX *)(v54 + 256));
     if ( (*(_DWORD *)(a3 + 120) & 1) != 0 )
     {
-      TxfFlushUndoPriorToDiskWrite(a1, (__int64)FileObject, v58.QuadPart, v23);
+      TxfFlushUndoPriorToDiskWrite(a1, FileObject, v58.QuadPart, v23);
     }
     goto LABEL_73;
   }

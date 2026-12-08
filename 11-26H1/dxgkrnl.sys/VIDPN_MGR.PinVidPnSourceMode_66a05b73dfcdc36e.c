@@ -25,7 +25,7 @@ __int64 __fastcall VIDPN_MGR::PinVidPnSourceMode(
   }
   while ( NextMode )
   {
-    if ( DMMVIDPNSOURCEMODE::operator==(NextMode, (__int64)a3) )
+    if ( DMMVIDPNSOURCEMODE::operator==(NextMode, (_D3DKMDT_VIDPN_SOURCE_MODE *)a3) )
     {
       DMMVIDPNSOURCEMODESET::PinMode(a2, *((_DWORD *)NextMode + 6));
       return 0LL;

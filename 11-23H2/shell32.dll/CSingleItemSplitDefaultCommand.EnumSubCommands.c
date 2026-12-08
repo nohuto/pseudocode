@@ -52,7 +52,7 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
   struct IUICommand *v25; // [rsp+58h] [rbp-11h] BYREF
   void *v26; // [rsp+60h] [rbp-9h] BYREF
   void *v27; // [rsp+68h] [rbp-1h] BYREF
-  __int64 v28; // [rsp+70h] [rbp+7h] BYREF
+  IEnumAssocHandlers *v28; // [rsp+70h] [rbp+7h] BYREF
   __int64 v29; // [rsp+78h] [rbp+Fh] BYREF
   unsigned __int16 *v30; // [rsp+80h] [rbp+17h] BYREF
   __int64 v31; // [rsp+88h] [rbp+1Fh]
@@ -65,7 +65,7 @@ __int64 __fastcall CSingleItemSplitDefaultCommand::EnumSubCommands(
   {
     goto LABEL_50;
   }
-  appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, const GUID *, GUID *, __int64 *))(**((_QWORD **)this + 5) + 24LL))(
+  appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, const GUID *, GUID *, IEnumAssocHandlers **))(**((_QWORD **)this + 5) + 24LL))(
                *((_QWORD *)this + 5),
                0LL,
                &BHID_EnumAssocHandlers,
@@ -199,7 +199,7 @@ LABEL_43:
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v30);
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v29);
 LABEL_47:
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 16LL))(v28);
+        ((void (__fastcall *)(IEnumAssocHandlers *))v28->lpVtbl->Release)(v28);
         if ( v10 )
         {
           DPA_DestroyCallback(

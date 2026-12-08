@@ -34,7 +34,7 @@ __int64 __fastcall KeSetIdealProcessorThreadByNumber(struct _KTHREAD *a1, _PROCE
   }
   else
   {
-    v6 = KeSetIdealProcessorThreadEx((__int64)a1, ProcessorIndexFromNumber, &ProcIndex);
+    v6 = KeSetIdealProcessorThreadEx(a1, ProcessorIndexFromNumber, &ProcIndex);
     IdealProcessor = ProcIndex;
     v8 = v6;
   }

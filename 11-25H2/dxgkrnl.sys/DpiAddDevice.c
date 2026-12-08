@@ -549,7 +549,7 @@ LABEL_61:
   }
   *(_QWORD *)(DeviceExtension + 500) = v146;
   *((_DWORD *)DeviceExtension + 127) = v147;
-  DeviceRegistryPaths = DpiGetDeviceRegistryPaths((__int64)SourceDevice, v30, v8);
+  DeviceRegistryPaths = DpiGetDeviceRegistryPaths(SourceDevice, v30, v8);
   LODWORD(started) = DeviceRegistryPaths;
   if ( DeviceRegistryPaths < 0 )
   {
@@ -566,7 +566,7 @@ LABEL_61:
   {
     if ( *(_QWORD *)(v8 + 232) )
     {
-      v35 = DpiAcpiRegisterAcpiCallbacks((__int64)SourceDevice);
+      v35 = DpiAcpiRegisterAcpiCallbacks(SourceDevice);
       v36 = (unsigned __int8)v109;
       if ( v35 >= 0 )
       {
@@ -954,14 +954,14 @@ LABEL_198:
     0xB8u,
     4u,
     (__int64)(DeviceExtension + 672));
-  AgpStatus = DpiGetAgpStatus((__int64)SourceDevice);
+  AgpStatus = DpiGetAgpStatus(SourceDevice);
   if ( AgpStatus >= 0 && !*((_QWORD *)DeviceExtension + 85) )
   {
     WdLogSingleEntry1(3LL, AgpStatus);
     WdLogGlobalForLineNumber = 1144;
   }
   v51 = *((_QWORD *)SourceDevice->DeviceExtension + 139);
-  v52 = DpiFdoDetectVgaDeviceInCapabilities((__int64)SourceDevice);
+  v52 = DpiFdoDetectVgaDeviceInCapabilities(SourceDevice);
   if ( v52 < 0 )
   {
     LODWORD(started) = v52;
@@ -1065,9 +1065,7 @@ LABEL_218:
   DeviceExtension[57] = v106;
   KeWaitForSingleObject((PVOID)(v8 + 72), Executive, 0, 0, 0LL);
   v107 = 1;
-  if ( !v5
-    || !*((_DWORD *)v5 + 126)
-    || (v72 = DpiLdaLinkDeviceToChain((__int64)SourceDevice), LODWORD(started) = v72, v72 >= 0) )
+  if ( !v5 || !*((_DWORD *)v5 + 126) || (v72 = DpiLdaLinkDeviceToChain(SourceDevice), LODWORD(started) = v72, v72 >= 0) )
   {
     v73 = *(char ***)(v8 + 64);
     if ( *v73 != (char *)(v8 + 56) )
@@ -1265,7 +1263,7 @@ LABEL_281:
   --*(_DWORD *)(v8 + 128);
   if ( v5 && *((_DWORD *)v5 + 126) )
   {
-    DpiLdaUnLinkDeviceFromChain((__int64)SourceDevice);
+    DpiLdaUnLinkDeviceFromChain(SourceDevice);
   }
   KeReleaseMutex((PRKMUTEX)(v8 + 72), 0);
   LOBYTE(v2) = v82;
@@ -1302,7 +1300,7 @@ LABEL_22:
       }
       if ( (_BYTE)v2 == 1 )
       {
-        DpiAcpiUnregisterAcpiCallbacks((__int64)SourceDevice);
+        DpiAcpiUnregisterAcpiCallbacks(SourceDevice);
       }
       v17 = (void (__fastcall *)(_QWORD, __int64))*((_QWORD *)v5 + 73);
       if ( v17 )

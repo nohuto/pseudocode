@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall StringToGuidNoBrackets(unsigned __int16 *a1, __int64 a2)
+__int64 __fastcall StringToGuidNoBrackets(unsigned __int16 *a1, GUID *a2)
 {
   unsigned int v2; // r8d
   __int64 v4; // r11
@@ -15,7 +15,7 @@ __int64 __fastcall StringToGuidNoBrackets(unsigned __int16 *a1, __int64 a2)
   int v7; // ecx
   int v8; // edx
   unsigned __int64 v9; // rcx
-  char v10; // al
+  unsigned __int8 v10; // al
   __int64 v12; // rax
 
   v2 = 0;
@@ -38,7 +38,7 @@ __int64 __fastcall StringToGuidNoBrackets(unsigned __int16 *a1, __int64 a2)
   {
     return 3221225485LL;
   }
-  *(_OWORD *)a2 = 0LL;
+  *a2 = 0LL;
   while ( v2 < 0x24 )
   {
     if ( v2 <= 0x17 && (v6 = 8659200, _bittest(&v6, v2)) )
@@ -72,15 +72,15 @@ __int64 __fastcall StringToGuidNoBrackets(unsigned __int16 *a1, __int64 a2)
       }
       if ( v2 < 8 )
       {
-        *(_DWORD *)a2 = v8 + 16 * *(_DWORD *)a2;
+        a2->Data1 = v8 + 16 * a2->Data1;
       }
       else if ( v2 < 0xD )
       {
-        *(_WORD *)(a2 + 4) = v8 + 16 * *(_WORD *)(a2 + 4);
+        a2->Data2 = v8 + 16 * a2->Data2;
       }
       else if ( v2 < 0x12 )
       {
-        *(_WORD *)(a2 + 6) = v8 + 16 * *(_WORD *)(a2 + 6);
+        a2->Data3 = v8 + 16 * a2->Data3;
       }
       else
       {
@@ -88,14 +88,14 @@ __int64 __fastcall StringToGuidNoBrackets(unsigned __int16 *a1, __int64 a2)
         {
           v12 = ((v2 - 24) >> 1) + 2;
           v9 = (unsigned int)v12;
-          v10 = *(_BYTE *)(v12 + a2 + 8);
+          v10 = a2->Data4[v12];
         }
         else
         {
           v9 = (unsigned __int64)(v2 - 19) >> 1;
-          v10 = *(_BYTE *)(v9 + a2 + 8);
+          v10 = a2->Data4[v9];
         }
-        *(_BYTE *)(v9 + a2 + 8) = v8 + 16 * v10;
+        a2->Data4[v9] = v8 + 16 * v10;
       }
     }
     ++v2;

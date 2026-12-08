@@ -6,12 +6,12 @@
  *     AcpiUnregisterDeviceFirmwareLockHandler
  */
 
-__int64 __fastcall ACPIIoctlUnregisterDeviceFirmwareLockHandler(__int64 a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlUnregisterDeviceFirmwareLockHandler(__int64 a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
   unsigned int v4; // ebx
   _IRP *MasterIrp; // rax
 
-  if ( *(_DWORD *)(a3 + 16) >= 0x18u )
+  if ( a3->Parameters.Create.Options >= 0x18 )
   {
     MasterIrp = a2->AssociatedIrp.MasterIrp;
     if ( *(_DWORD *)&MasterIrp->Type == 1432765505 && MasterIrp->AllocationProcessorNumber )

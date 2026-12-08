@@ -21,7 +21,7 @@ __int64 __fastcall AleInspectConnectRequestComplete(
         __int64 a6)
 {
   __int64 v6; // rbx
-  __int64 v7; // rsi
+  SOCKADDR *v7; // rsi
   int v11; // r15d
   SOCKADDR *v12; // rax
   SOCKADDR *v13; // rcx
@@ -29,7 +29,7 @@ __int64 __fastcall AleInspectConnectRequestComplete(
   SOCKADDR v15; // xmm1
   __int64 *v16; // r14
   ULONG_PTR *v17; // rsi
-  __int64 v18; // rax
+  SOCKADDR *v18; // rax
   __int64 v19; // r9
   bool v20; // zf
   __int64 *v22; // r9
@@ -38,15 +38,15 @@ __int64 __fastcall AleInspectConnectRequestComplete(
   SOCKADDR *v25; // rcx
   SOCKADDR v26; // xmm1
   __int64 v27; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v28; // [rsp+68h] [rbp-98h] BYREF
+  SOCKADDR *v28; // [rsp+68h] [rbp-98h] BYREF
   __int64 v29; // [rsp+70h] [rbp-90h] BYREF
   SOCKADDR BugCheckParameter1[21]; // [rsp+80h] [rbp-80h] BYREF
   _OWORD v31[2]; // [rsp+1D0h] [rbp+D0h] BYREF
   __int64 v32; // [rsp+1F0h] [rbp+F0h]
 
   v6 = *(_QWORD *)(a1 + 88);
-  v7 = (__int64)a5;
-  v28 = (__int64)a5;
+  v7 = a5;
+  v28 = a5;
   v29 = a4;
   v32 = 0LL;
   v11 = 0;
@@ -92,11 +92,11 @@ __int64 __fastcall AleInspectConnectRequestComplete(
     {
       v18 = v28;
       v19 = v29;
-      v20 = v28 == 0;
+      v20 = v28 == 0LL;
       *v17 = 0LL;
       if ( !v20 )
       {
-        v19 = v18;
+        v19 = (__int64)v18;
       }
       v11 = KfdClassify(*a2, (__int64)a2, a3, v19, a1, (__int64)v31);
       if ( v11 < 0 )
@@ -111,7 +111,7 @@ __int64 __fastcall AleInspectConnectRequestComplete(
       if ( *v17 )
       {
         v24 = 2LL;
-        v28 = *v17;
+        v28 = (SOCKADDR *)*v17;
         v25 = BugCheckParameter1;
         do
         {
@@ -144,7 +144,7 @@ LABEL_21:
       v7 = v28;
       goto LABEL_22;
     }
-    v22 = &v28;
+    v22 = (__int64 *)&v28;
     if ( !v28 )
     {
       v22 = &v29;
@@ -158,7 +158,7 @@ LABEL_21:
     {
       goto LABEL_11;
     }
-    v7 = *v17;
+    v7 = (SOCKADDR *)*v17;
     if ( !v7 )
     {
       goto LABEL_21;
@@ -193,7 +193,7 @@ LABEL_22:
 LABEL_15:
   *(_DWORD *)(v6 + 40) = v11;
   v20 = (_BYTE)v27 == 0;
-  *(_BYTE *)(v6 + 44) = v28 != 0;
+  *(_BYTE *)(v6 + 44) = v28 != 0LL;
   if ( !v20 )
   {
     *(SOCKADDR *)(v6 + 48) = BugCheckParameter1[0];

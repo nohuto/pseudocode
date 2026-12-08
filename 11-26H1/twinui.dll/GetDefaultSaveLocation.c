@@ -57,7 +57,7 @@ __int64 __fastcall GetDefaultSaveLocation(int a1, struct ILibraryDescription *a2
   {
     v7 = L"IsFallbackSaveLocation";
   }
-  v27 = operator==((__int64)v6, (__int64)&PKEY_IsDefaultNonOwnerSaveLocation);
+  v27 = operator==((__int64)v6, &PKEY_IsDefaultNonOwnerSaveLocation);
   v23 = 0LL;
   v22 = 0LL;
   v21 = 0LL;

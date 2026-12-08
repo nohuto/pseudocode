@@ -38,8 +38,7 @@ __int64 __fastcall NtfsAddOpenAttributeForScb(__int64 a1, __int64 a2, __int64 a3
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000188, 0x162297u);
     }
-    NtfsRaiseStatusInternal(a1, -1073741432, 0, 0, 1450647LL);
-    JUMPOUT(0x1C0139844LL);
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000188, 0LL, 0LL, 1450647LL);
   }
   PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), 0x30uLL, 'LFtN');
   v8 = a2 + 832;

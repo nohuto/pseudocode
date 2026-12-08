@@ -16,7 +16,7 @@ HRESULT __fastcall COpenWithMenu::Initialize(
   HRESULT result; // eax
 
   IUnknown_Set((IUnknown **)this + 10, a3);
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
   result = SHGetItemFromDataObject(
              (IDataObject *)a3,
              DOGIF_ONLY_IF_ONE,

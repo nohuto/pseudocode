@@ -67,7 +67,7 @@ __int64 __fastcall CMenuBand::InvalidateItem(CMenuBand *this, struct tagSMDATA *
     {
       *((_DWORD *)this + 56) &= ~0x10u;
       IUnknown_SetSite(v11, 0LL);
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 25);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 25);
     }
     v12 = *((_QWORD *)this + 20);
     if ( v12 )

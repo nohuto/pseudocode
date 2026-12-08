@@ -84,6 +84,6 @@ LABEL_12:
     goto LABEL_12;
   }
 LABEL_13:
-  WfpAleDereferenceEndpoint(v3, 9LL);
+  WfpAleDereferenceEndpoint(v3, 9);
   PplFreeToLookasideList((__int64)socketQueuePPLookasideList, (void *)a1);
 }

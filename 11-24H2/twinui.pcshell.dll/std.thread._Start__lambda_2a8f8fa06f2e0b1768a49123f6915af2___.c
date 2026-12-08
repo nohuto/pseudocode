@@ -7,7 +7,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall std::thread::_Start__lambda_2a8f8fa06f2e0b1768a49123f6915af2___(__int64 a1, _QWORD *a2)
+__int64 __fastcall std::thread::_Start__lambda_2a8f8fa06f2e0b1768a49123f6915af2___(_Thrd_t *a1, _QWORD *a2)
 {
   _QWORD *v4; // r9
   __int64 v5; // rax
@@ -33,11 +33,11 @@ __int64 __fastcall std::thread::_Start__lambda_2a8f8fa06f2e0b1768a49123f6915af2_
              (__int64)std::thread::_Invoke_std::tuple__lambda_2a8f8fa06f2e0b1768a49123f6915af2____0_,
              (__int64)v4,
              v7,
-             a1 + 8);
-  *(_QWORD *)a1 = result;
+             (__int64)&a1->_Id);
+  a1->_Hnd = (void *)result;
   if ( !result )
   {
-    *(_DWORD *)(a1 + 8) = 0;
+    a1->_Id = 0;
     std::_Throw_Cpp_error(6LL);
     __debugbreak();
     JUMPOUT(0x1802D16C5LL);

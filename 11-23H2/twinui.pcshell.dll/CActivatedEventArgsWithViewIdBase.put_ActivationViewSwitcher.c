@@ -17,7 +17,7 @@ __int64 __fastcall CActivatedEventArgsWithViewIdBase::put_ActivationViewSwitcher
   RTL_SRWLOCK *v4; // rsi
   unsigned int v5; // ebp
   PVOID Ptr; // rcx
-  struct IUnknown *v8; // [rsp+30h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = this + 5;
   AcquireSRWLockExclusive(this + 5);
@@ -34,8 +34,8 @@ __int64 __fastcall CActivatedEventArgsWithViewIdBase::put_ActivationViewSwitcher
     }
     if ( this[2].Ptr != a2 )
     {
-      v8 = a2;
-      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v8);
+      v8.Ptr = (ULONGLONG)a2;
+      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v8);
       Ptr = this[2].Ptr;
       this[2].Ptr = a2;
       if ( Ptr )

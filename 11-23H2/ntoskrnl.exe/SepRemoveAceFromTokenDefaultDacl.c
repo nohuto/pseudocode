@@ -16,7 +16,7 @@ void __fastcall SepRemoveAceFromTokenDefaultDacl(__int64 a1, _WORD *a2)
   v2 = *(ACL **)(a1 + 184);
   if ( v2 )
   {
-    if ( RtlFindAceBySid(*(_QWORD *)(a1 + 184), a2, &AceIndex) )
+    if ( RtlFindAceBySid(*(ACL **)(a1 + 184), a2, &AceIndex) )
     {
       RtlDeleteAce(v2, AceIndex);
     }

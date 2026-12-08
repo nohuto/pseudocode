@@ -56,7 +56,7 @@ __int64 __fastcall SetVidPnSourceOwnerInternal(
         struct _DXGK_DISPLAY_SCENARIO_CONTEXT *a4)
 {
   struct _D3DKMT_VIDPNSOURCEOWNER_FLAGS v5; // ebx
-  const struct _D3DKMT_SETVIDPNSOURCEOWNER *v6; // rdi
+  _OWORD *p_hDevice; // rdi
   struct DXGPROCESS *Current; // r14
   unsigned int v8; // r13d
   const void *v9; // r12
@@ -112,7 +112,7 @@ __int64 __fastcall SetVidPnSourceOwnerInternal(
 
   v46 = a4;
   v5.0 = (struct _D3DKMT_VIDPNSOURCEOWNER_FLAGS::$E3CFEB816EDED244F3F6DA55B10CA063::$8A2F5ADB3529A3A021294BA5D3A2A057)a2;
-  v6 = a1;
+  p_hDevice = &a1->hDevice;
   Current = DXGPROCESS::GetCurrent((__int64)a1, a2);
   v50[0] = Current;
   if ( !Current )
@@ -134,12 +134,12 @@ __int64 __fastcall SetVidPnSourceOwnerInternal(
   memset(v59, 0, sizeof(v59));
   DXGPROCESSCOPYPROTECTIONMUTEX::DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v51, Current);
   v57[0] = 0;
-  if ( (unsigned __int64)v6 >= MmUserProbeAddress )
+  if ( (unsigned __int64)p_hDevice >= MmUserProbeAddress )
   {
-    v6 = (const struct _D3DKMT_SETVIDPNSOURCEOWNER *)MmUserProbeAddress;
+    p_hDevice = (_OWORD *)MmUserProbeAddress;
   }
-  *(_OWORD *)Src = *(_OWORD *)&v6->hDevice;
-  *(_OWORD *)v54 = *(_OWORD *)&v6->pVidPnSourceId;
+  *(_OWORD *)Src = *p_hDevice;
+  *(_OWORD *)v54 = p_hDevice[1];
   v8 = _mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)v54, 8));
   if ( v8 )
   {

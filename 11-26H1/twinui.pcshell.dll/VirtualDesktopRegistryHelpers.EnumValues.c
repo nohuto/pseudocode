@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=2 #try_helpers=1
 __int64 __fastcall VirtualDesktopRegistryHelpers::EnumValues(__int64 a1, char a2, const WCHAR *a3, __int64 *a4)
 {
-  HKEY *v7; // rdi
+  __int64 v7; // rdi
   HKEY *v8; // rbx
   HKEY *v9; // rax
   LSTATUS v10; // eax
@@ -35,12 +35,12 @@ __int64 __fastcall VirtualDesktopRegistryHelpers::EnumValues(__int64 a1, char a2
     v8 = (HKEY *)(a1 + 24);
     if ( *(_QWORD *)(a1 + 24) )
     {
-      v7 = (HKEY *)(a1 + 16);
+      v7 = a1 + 16;
       goto LABEL_6;
     }
     return 0LL;
   }
-  v7 = (HKEY *)(a1 + 16);
+  v7 = a1 + 16;
   if ( !*(_QWORD *)(a1 + 16) )
   {
     return 0LL;
@@ -51,7 +51,7 @@ LABEL_6:
   v9 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
   if ( !a2 )
   {
-    v8 = v7;
+    v8 = (HKEY *)v7;
   }
   v10 = RegOpenKeyW(*v8, a3, v9);
   v11 = v10;

@@ -102,7 +102,7 @@ __int64 __fastcall SdbResolveDatabaseEx(__int64 a1, __int64 a2, int *a3, int *a4
     }
   }
   LODWORD(v16) = 0;
-  v19 = AslGuidToString_UStr((__int64)&Source, (unsigned int *)a2);
+  v19 = AslGuidToString_UStr(&Source, (unsigned int *)a2);
   if ( v19 < 0 )
   {
     v21 = 0LL;
@@ -208,7 +208,7 @@ LABEL_38:
   }
   if ( Source.Buffer )
   {
-    AslUnicodeStringFree((__int64)&Source);
+    AslUnicodeStringFree(&Source);
   }
   return (unsigned int)v16;
 }

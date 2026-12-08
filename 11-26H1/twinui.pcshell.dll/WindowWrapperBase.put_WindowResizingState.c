@@ -17,7 +17,7 @@ __int64 __fastcall WindowWrapperBase::put_WindowResizingState(__int64 a1, int a2
 
   v7 = a2;
   v2 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v6,
+                     (struct tagRECT *)v6,
                      a1 - 8,
                      (__int64)&v7);
   CurrentThreadId = GetCurrentThreadId();

@@ -20,11 +20,11 @@ __int64 __fastcall IoSetGenericIrpExtension(__int64 a1, const void *a2, unsigned
     return 3221225485LL;
   }
   v6 = 2;
-  if ( !a4 && IopIrpHasExtensionType(a1, 2u) )
+  if ( !a4 && IopIrpHasExtensionType((PIRP)a1, 2u) )
   {
     return 3221225505LL;
   }
-  IrpExtension = IopAllocateIrpExtension(a1, v6);
+  IrpExtension = IopAllocateIrpExtension((IRP *)a1, v6);
   if ( !IrpExtension )
   {
     return 3221225626LL;

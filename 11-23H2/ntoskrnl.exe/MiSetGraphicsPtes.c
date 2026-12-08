@@ -26,7 +26,7 @@ __int64 __fastcall MiSetGraphicsPtes(
   unsigned __int8 v9; // di
   unsigned __int64 v10; // r14
   unsigned __int64 *v11; // rax
-  unsigned __int64 *v12; // rsi
+  _KPROCESS *v12; // rsi
   int v13; // edi
   unsigned __int64 v14; // rbp
   unsigned __int64 v15; // r13
@@ -53,8 +53,8 @@ __int64 __fastcall MiSetGraphicsPtes(
     }
     v6 = v11;
   }
-  v12 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
-  a6 = MiLockWorkingSetShared((__int64)v12);
+  v12 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
+  a6 = MiLockWorkingSetShared(v12);
   v13 = (v9 & 2) == 0;
   while ( 1 )
   {
@@ -96,7 +96,7 @@ LABEL_19:
     if ( MiWorkingSetIsContended((__int64)v12) || KeShouldYieldProcessor() )
     {
       MiUnlockWorkingSetShared((__int64)v12, a6);
-      MiLockWorkingSetShared((__int64)v12);
+      MiLockWorkingSetShared(v12);
     }
     v10 = v20;
     v14 = v15 + 8;

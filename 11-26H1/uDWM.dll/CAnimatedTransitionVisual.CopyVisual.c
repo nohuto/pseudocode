@@ -33,7 +33,7 @@ __int64 __fastcall CAnimatedTransitionVisual::CopyVisual(
   float v17; // xmm1_4
   signed __int32 Progress; // eax
   int *v19; // rax
-  int v21; // [rsp+60h] [rbp+18h] BYREF
+  struct tagPOINT v21; // [rsp+60h] [rbp+18h] BYREF
 
   v4 = CAnimatedTransitionVisual::EnsureResources(this);
   v5 = v4;

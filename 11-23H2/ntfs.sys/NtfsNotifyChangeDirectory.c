@@ -20,7 +20,7 @@ __int64 __fastcall NtfsNotifyChangeDirectory(__int64 a1, _IRP *a2, __int64 a3, _
   unsigned int v10; // r12d
   PACCESS_TOKEN ClientToken; // rcx
   BOOLEAN IsAdmin; // al
-  __int64 (__fastcall *v13)(); // rcx
+  BOOLEAN (__cdecl *v13)(PVOID, PVOID, PSECURITY_SUBJECT_CONTEXT); // rcx
   UCHAR MinorFunction; // al
   __int64 WatchTree; // [rsp+20h] [rbp-98h]
   bool v17; // [rsp+61h] [rbp-57h]
@@ -59,8 +59,7 @@ __int64 __fastcall NtfsNotifyChangeDirectory(__int64 a1, _IRP *a2, __int64 a3, _
     {
       if ( !_bittest16((const signed __int16 *)FsContext + 52, 9u) )
       {
-        if ( (unsigned __int8)PsIsThreadImpersonating((__int64)KeGetCurrentThread())
-          || NtfsEffectiveMode((__int64)a2) == 1 )
+        if ( (unsigned __int8)PsIsThreadImpersonating((__int64)KeGetCurrentThread()) || NtfsEffectiveMode(a2) == 1 )
         {
           PoolWithTag = *(_SECURITY_SUBJECT_CONTEXT **)&CompletionFilter[4];
           if ( !*(_QWORD *)&CompletionFilter[4] )
@@ -78,12 +77,12 @@ __int64 __fastcall NtfsNotifyChangeDirectory(__int64 a1, _IRP *a2, __int64 a3, _
             ClientToken = PoolWithTag->PrimaryToken;
           }
           IsAdmin = SeTokenIsAdmin(ClientToken);
-          v13 = (__int64 (__fastcall *)())TraverseCallback;
+          v13 = TraverseCallback;
           if ( !IsAdmin )
           {
-            v13 = NtfsNotifyTraverseCheckEx;
+            v13 = (BOOLEAN (__cdecl *)(PVOID, PVOID, PSECURITY_SUBJECT_CONTEXT))NtfsNotifyTraverseCheckEx;
           }
-          TraverseCallback = (BOOLEAN (__cdecl *)(PVOID, PVOID, PSECURITY_SUBJECT_CONTEXT))v13;
+          TraverseCallback = v13;
         }
         else
         {

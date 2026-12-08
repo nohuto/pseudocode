@@ -19,11 +19,11 @@ __int64 __fastcall CSystemAudioDeviceSharedBase::OnLeftSubmixConnected(
   EnterCriticalSection(this - 3);
   v3 = LODWORD(this[1].DebugInfo) + 1;
   LODWORD(this[1].DebugInfo) = v3;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids, v3);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_14fbdab4759831348651410bb2c6c307_Traceguids, v3);
   }
   if ( this != (_RTL_CRITICAL_SECTION *)120 )
   {

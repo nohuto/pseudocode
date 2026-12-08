@@ -333,7 +333,11 @@ LABEL_64:
       v7 = 1;
       v57 = *(_OWORD *)(v54 + v58 + 24);
       CMatrixStack::Top((struct CDrawingContext *)((char *)a2 + 280), (struct CMILMatrix *)v66);
-      CMILMatrix::Get2DScaleDimensionsWithPerspective((__int64)v66, (float *)&v53 + 1, (float *)&v53, (float *)&v57);
+      CMILMatrix::Get2DScaleDimensionsWithPerspective(
+        (__int64)v66,
+        (struct D2D_VECTOR_2F *)((char *)&v53 + 4),
+        (float *)&v53,
+        (float *)&v57);
       *(_QWORD *)&v56 = 1LL;
       v39 = *(float *)(v54 + v38 + 36) - *(float *)(v54 + v38 + 28);
       v40 = *(float *)(v54 + v38 + 32) - *(float *)(v54 + v38 + 24);

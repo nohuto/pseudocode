@@ -14,17 +14,17 @@
  */
 
 void __fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<WindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>(
-        __int64 a1)
+        GUID *a1)
 {
   __int64 v2; // rcx
   void *v3; // rcx
 
-  v2 = *(_QWORD *)(a1 + 8);
+  v2 = *(_QWORD *)a1->Data4;
   if ( v2 )
   {
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)(v2 + 16));
   }
-  v3 = *(void **)(a1 + 8);
+  v3 = *(void **)a1->Data4;
   if ( v3 )
   {
     std::_Deallocate<16,0>(v3, 0x18uLL);

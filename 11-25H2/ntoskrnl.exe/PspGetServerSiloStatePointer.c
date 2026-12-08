@@ -10,7 +10,7 @@
  *     <none>
  */
 
-__int64 __fastcall PspGetServerSiloStatePointer(__int64 a1)
+__int64 __fastcall PspGetServerSiloStatePointer(_EJOB *a1)
 {
-  return *(_QWORD *)(a1 + 1504) + 1272LL;
+  return (__int64)&a1->ServerSiloGlobals->State;
 }

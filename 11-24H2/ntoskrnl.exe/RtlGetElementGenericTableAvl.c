@@ -14,14 +14,14 @@ PVOID __stdcall RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
   ULONG v3; // r10d
   PRTL_AVL_TABLE v4; // r11
   unsigned int NumberGenericTableElements; // edx
-  _QWORD *OrderedPointer; // rcx
-  _QWORD *i; // rax
+  _RTL_BALANCED_LINKS *OrderedPointer; // rcx
+  _RTL_BALANCED_LINKS *i; // rax
   int v9; // r9d
-  _QWORD *k; // rax
+  _RTL_BALANCED_LINKS *k; // rax
   int v11; // r8d
   unsigned int v12; // edx
   int v13; // r8d
-  _QWORD *j; // rax
+  _RTL_BALANCED_LINKS *j; // rax
   int v15; // r9d
 
   WhichOrderedElement = Table->WhichOrderedElement;
@@ -36,11 +36,11 @@ PVOID __stdcall RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
   {
     return 0LL;
   }
-  OrderedPointer = Table->OrderedPointer;
+  OrderedPointer = (_RTL_BALANCED_LINKS *)Table->OrderedPointer;
   if ( !OrderedPointer )
   {
-    OrderedPointer = &v4->BalancedRoot.RightChild->Parent;
-    for ( i = (_QWORD *)OrderedPointer[1]; i; i = (_QWORD *)i[1] )
+    OrderedPointer = v4->BalancedRoot.RightChild;
+    for ( i = OrderedPointer->LeftChild; i; i = i->LeftChild )
     {
       OrderedPointer = i;
     }
@@ -55,8 +55,8 @@ PVOID __stdcall RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
       v12 = NumberGenericTableElements - v3;
       if ( v3 - WhichOrderedElement > v12 )
       {
-        OrderedPointer = &v4->BalancedRoot.RightChild->Parent;
-        for ( j = (_QWORD *)OrderedPointer[2]; j; j = (_QWORD *)j[2] )
+        OrderedPointer = v4->BalancedRoot.RightChild;
+        for ( j = OrderedPointer->RightChild; j; j = j->RightChild )
         {
           OrderedPointer = j;
         }
@@ -64,7 +64,7 @@ PVOID __stdcall RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
         {
           do
           {
-            OrderedPointer = RealPredecessor(OrderedPointer);
+            OrderedPointer = (_RTL_BALANCED_LINKS *)RealPredecessor(OrderedPointer);
           }
           while ( v15 != 1 );
         }
@@ -73,15 +73,15 @@ PVOID __stdcall RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
       {
         do
         {
-          OrderedPointer = RealSuccessor(OrderedPointer);
+          OrderedPointer = (_RTL_BALANCED_LINKS *)RealSuccessor(OrderedPointer);
         }
         while ( v13 != 1 );
       }
     }
     else if ( v3 < WhichOrderedElement >> 1 )
     {
-      OrderedPointer = &v4->BalancedRoot.RightChild->Parent;
-      for ( k = (_QWORD *)OrderedPointer[1]; k; k = (_QWORD *)k[1] )
+      OrderedPointer = v4->BalancedRoot.RightChild;
+      for ( k = OrderedPointer->LeftChild; k; k = k->LeftChild )
       {
         OrderedPointer = k;
       }
@@ -89,7 +89,7 @@ PVOID __stdcall RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
       {
         do
         {
-          OrderedPointer = RealSuccessor(OrderedPointer);
+          OrderedPointer = (_RTL_BALANCED_LINKS *)RealSuccessor(OrderedPointer);
         }
         while ( v11 != 1 );
       }
@@ -98,12 +98,12 @@ PVOID __stdcall RtlGetElementGenericTableAvl(PRTL_AVL_TABLE Table, ULONG I)
     {
       do
       {
-        OrderedPointer = RealPredecessor(OrderedPointer);
+        OrderedPointer = (_RTL_BALANCED_LINKS *)RealPredecessor(OrderedPointer);
       }
       while ( v9 != 1 );
     }
     v4->OrderedPointer = OrderedPointer;
     v4->WhichOrderedElement = v3;
   }
-  return OrderedPointer + 4;
+  return &OrderedPointer[1];
 }

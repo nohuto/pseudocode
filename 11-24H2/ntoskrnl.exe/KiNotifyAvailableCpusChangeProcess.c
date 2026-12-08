@@ -9,13 +9,13 @@
  *     KiAvailableCpusSubscriptionQueueWorkItem
  */
 
-void __fastcall KiNotifyAvailableCpusChangeProcess(__int64 a1)
+void __fastcall KiNotifyAvailableCpusChangeProcess(struct _KPROCESS *a1)
 {
-  __int64 v1; // rcx
+  _KPROCESS_AVAILABLE_CPU_STATE *AvailableCpuState; // rcx
 
-  v1 = *(_QWORD *)(a1 + 448);
-  if ( *(_QWORD *)(v1 + 40) != v1 + 40 )
+  AvailableCpuState = a1->AvailableCpuState;
+  if ( AvailableCpuState->SubscriptionList.Flink != &AvailableCpuState->SubscriptionList )
   {
-    KiAvailableCpusSubscriptionQueueWorkItem((PWORK_QUEUE_ITEM)(v1 + 56));
+    KiAvailableCpusSubscriptionQueueWorkItem(&AvailableCpuState->WorkItem.ExWorkItem);
   }
 }

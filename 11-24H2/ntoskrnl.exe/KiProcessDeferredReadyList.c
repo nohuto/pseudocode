@@ -89,7 +89,7 @@ char __fastcall KiProcessDeferredReadyList(struct _KPRCB *a1, struct _SINGLE_LIS
       p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
       if ( (v7 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
       }
     }
     while ( Next );

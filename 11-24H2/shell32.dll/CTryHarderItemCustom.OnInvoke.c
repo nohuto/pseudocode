@@ -68,8 +68,8 @@ __int64 __fastcall CTryHarderItemCustom::OnInvoke(CTryHarderItemCustom *this, st
       }
       CoTaskMemFree(pv);
     }
-    SafeRelease<IViewSettings>((__int64 *)&v14);
-    SafeRelease<IViewSettings>((__int64 *)&v15);
+    SafeRelease<IViewSettings>((IUnknown *)&v14);
+    SafeRelease<IViewSettings>((IUnknown *)&v15);
   }
   result = (unsigned int)v4;
   *((_DWORD *)this + 6) = 5 - (v4 != 0);

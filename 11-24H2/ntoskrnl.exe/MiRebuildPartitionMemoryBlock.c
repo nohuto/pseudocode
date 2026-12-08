@@ -14,7 +14,7 @@ __int64 __fastcall MiRebuildPartitionMemoryBlock(__int64 a1)
   unsigned int v3; // edi
 
   CurrentThread = KeGetCurrentThread();
-  MiLockDynamicMemoryExclusive(a1, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive(a1, CurrentThread);
   v3 = 0;
   if ( !*(_QWORD *)(a1 + 18512) )
   {
@@ -29,6 +29,6 @@ __int64 __fastcall MiRebuildPartitionMemoryBlock(__int64 a1)
 LABEL_6:
     v3 = 1;
   }
-  MiUnlockDynamicMemoryExclusive(a1, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive(a1, CurrentThread);
   return v3;
 }

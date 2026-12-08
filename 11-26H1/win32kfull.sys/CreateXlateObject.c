@@ -57,91 +57,95 @@ _DWORD *CreateXlateObject(__int64 a1, int a2, ...)
   int v38; // eax
   struct _KTHREAD *CurrentThread; // rsi
   __int64 v40; // rdi
+  __int64 v41; // rdx
+  __int64 v42; // rcx
+  __int64 v43; // r8
+  __int64 v44; // r9
   __int64 *ThreadWin32Thread; // rax
-  unsigned int v43; // eax
-  _DWORD *v44; // rcx
-  _DWORD *v45; // rbx
-  int *v46; // rdx
-  int *v47; // rcx
-  unsigned int v48; // eax
-  _DWORD *v49; // rcx
-  __int64 v50; // r9
-  int v51; // eax
-  __int64 v52; // rax
+  unsigned int v47; // eax
+  _DWORD *v48; // rcx
+  _DWORD *v49; // rbx
+  int *v50; // rdx
+  int *v51; // rcx
+  unsigned int v52; // eax
+  _DWORD *v53; // rcx
+  __int64 v54; // r9
+  int v55; // eax
+  __int64 v56; // rax
   unsigned int n; // r8d
-  __int16 v54; // r13
-  int v55; // r13d
-  struct _TRANSLATE *v56; // rdx
-  int v57; // edx
+  __int16 v58; // r13
+  int v59; // r13d
+  struct _TRANSLATE *v60; // rdx
+  int v61; // edx
   unsigned __int64 i; // rcx
-  int v59; // eax
+  int v63; // eax
   __int64 CurrentProcess; // rax
   int ProcessSessionId; // ebx
   __int64 CurrentThreadProcess; // rax
-  int v63; // r12d
-  __int64 v64; // rcx
-  int v65; // edi
+  int v67; // r12d
+  __int64 v68; // rcx
+  int v69; // edi
   int NearestIndexFromColorref; // eax
-  unsigned int v67; // ebx
-  int v68; // eax
-  int v69; // ebx
-  size_t v70; // r8
-  int v71; // ebx
+  unsigned int v71; // ebx
   int v72; // eax
-  int v73; // eax
-  __int64 v74; // r8
-  __int64 v75; // rdx
+  int v73; // ebx
+  size_t v74; // r8
+  int v75; // ebx
   int v76; // eax
-  unsigned int v77; // eax
-  _DWORD *v78; // rcx
+  int v77; // eax
+  __int64 v78; // r8
+  __int64 v79; // rdx
+  int v80; // eax
+  unsigned int v81; // eax
+  _DWORD *v82; // rcx
   unsigned int k; // edx
-  __int64 v80; // rax
-  int v81; // eax
-  __int64 v82; // rdx
-  unsigned int v83; // edx
   __int64 v84; // rax
-  _DWORD *v85; // r12
-  char *v86; // rdi
-  _DWORD *v87; // r13
-  __int64 v88; // r15
-  __int64 v89; // rdi
-  unsigned int v90; // esi
-  __int64 v91; // rbx
-  int v92; // eax
+  int v85; // eax
+  __int64 v86; // rdx
+  unsigned int v87; // edx
+  __int64 v88; // rax
+  _DWORD *v89; // r12
+  signed __int64 v90; // rdi
+  _DWORD *v91; // r13
+  __int64 v92; // r15
+  __int64 v93; // rdi
+  unsigned int v94; // esi
+  __int64 v95; // rbx
+  int v96; // eax
   unsigned int j; // edi
-  int v94; // eax
-  __int64 v95; // rcx
-  char v96; // [rsp+20h] [rbp-58h]
-  struct _TRANSLATE *v97; // [rsp+28h] [rbp-50h]
-  struct _TRANSLATE *v98; // [rsp+30h] [rbp-48h]
-  struct Gre::Base::SESSION_GLOBALS *v99; // [rsp+38h] [rbp-40h]
-  __int64 v100; // [rsp+40h] [rbp-38h]
-  _BYTE v101[32]; // [rsp+48h] [rbp-30h] BYREF
-  __int64 v102; // [rsp+68h] [rbp-10h]
+  int v98; // eax
+  __int64 v99; // rcx
+  char v100; // [rsp+20h] [rbp-58h]
+  struct _TRANSLATE *v101; // [rsp+28h] [rbp-50h]
+  struct _TRANSLATE *v102; // [rsp+30h] [rbp-48h]
+  struct Gre::Base::SESSION_GLOBALS *v103; // [rsp+38h] [rbp-40h]
+  __int64 v104; // [rsp+40h] [rbp-38h]
+  _BYTE v105[32]; // [rsp+48h] [rbp-30h] BYREF
+  __int64 v106; // [rsp+68h] [rbp-10h]
   __int64 m; // [rsp+C0h] [rbp+48h] BYREF
-  va_list va; // [rsp+C0h] [rbp+48h]
-  __int64 v105; // [rsp+C8h] [rbp+50h] BYREF
-  va_list va1; // [rsp+C8h] [rbp+50h]
-  __int64 v107; // [rsp+D0h] [rbp+58h]
-  __int64 v108; // [rsp+D8h] [rbp+60h]
-  __int64 v109; // [rsp+E0h] [rbp+68h]
-  __int64 v110; // [rsp+E8h] [rbp+70h]
-  __int64 v111; // [rsp+F0h] [rbp+78h]
-  __int64 v112; // [rsp+F8h] [rbp+80h]
+  __int64 v108; // [rsp+C8h] [rbp+50h] BYREF
+  __int64 v109; // [rsp+D0h] [rbp+58h]
+  __int64 v110; // [rsp+D8h] [rbp+60h]
+  __int64 v111; // [rsp+E0h] [rbp+68h]
+  __int64 v112; // [rsp+E8h] [rbp+70h]
+  __int64 v113; // [rsp+F0h] [rbp+78h]
+  __int64 v114; // [rsp+F8h] [rbp+80h]
   va_list va2; // [rsp+100h] [rbp+88h] BYREF
+  va_list va; // [rsp+C0h] [rbp+48h]
+  va_list va1; // [rsp+C8h] [rbp+50h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
   m = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v105 = va_arg(va2, _QWORD);
-  v107 = va_arg(va2, _QWORD);
   v108 = va_arg(va2, _QWORD);
   v109 = va_arg(va2, _QWORD);
   v110 = va_arg(va2, _QWORD);
   v111 = va_arg(va2, _QWORD);
   v112 = va_arg(va2, _QWORD);
+  v113 = va_arg(va2, _QWORD);
+  v114 = va_arg(va2, _QWORD);
   v2 = m;
   if ( m )
   {
@@ -183,9 +187,9 @@ _DWORD *CreateXlateObject(__int64 a1, int a2, ...)
   *((_QWORD *)v8 + 5) = 0LL;
   *((_QWORD *)v8 + 6) = 0LL;
   *((_QWORD *)v8 + 7) = 0LL;
-  v99 = Gre::Base::Globals((Gre::Base *)0x200);
-  v100 = *(_QWORD *)v99 + 312LL;
-  GreAcquireSemaphoreInternal(v100);
+  v103 = Gre::Base::Globals((Gre::Base *)0x200);
+  v104 = *(_QWORD *)v103 + 312LL;
+  GreAcquireSemaphoreInternal(v104);
   v13 = GreGetCurrentThreadCrossSessionCheck();
   v14 = v13;
   if ( v13 )
@@ -193,19 +197,19 @@ _DWORD *CreateXlateObject(__int64 a1, int a2, ...)
     v15 = *(_QWORD *)v13;
     if ( (*(_QWORD *)v13 & 0xFFFFFFDFFFFFE000uLL) != 0 && (*(_QWORD *)v13 & 0x2000LL) == 0 )
     {
-      v57 = 38;
+      v61 = 38;
       for ( i = 0LL; i < 0x40; ++i )
       {
-        v59 = i;
+        v63 = i;
         if ( ((1LL << i) & 0xFFFFFFDFFFFFFFFFuLL & v15) == 0 )
         {
-          v59 = v57;
+          v63 = v61;
         }
-        v57 = v59;
+        v61 = v63;
       }
-      if ( v59 > 13 && v59 != 38 )
+      if ( v63 > 13 && v63 != 38 )
       {
-        MicrosoftTelemetryAssertTriggeredNoArgsKM(i, (unsigned int)v59);
+        MicrosoftTelemetryAssertTriggeredNoArgsKM(i, (unsigned int)v63);
       }
     }
     v16 = *((_BYTE *)v14 + 21);
@@ -225,22 +229,22 @@ _DWORD *CreateXlateObject(__int64 a1, int a2, ...)
       *((_QWORD *)v8 + 8) = a1;
       if ( (a2 & 2) != 0 )
       {
-        COLORTRANSFORMOBJ::COLORTRANSFORMOBJ((COLORTRANSFORMOBJ *)v101, a1);
-        if ( v102 )
+        COLORTRANSFORMOBJ::COLORTRANSFORMOBJ((COLORTRANSFORMOBJ *)v105, a1);
+        if ( v106 )
         {
           v8[1] |= 0x10u;
         }
-        SFMALTLOGICALSURFACEREF::~SFMALTLOGICALSURFACEREF((SFMALTLOGICALSURFACEREF *)v101);
+        SFMALTLOGICALSURFACEREF::~SFMALTLOGICALSURFACEREF((SFMALTLOGICALSURFACEREF *)v105);
       }
       else if ( (a2 & 1) != 0 )
       {
-        v72 = v8[1] | 0x20;
-        v8[1] = v72;
+        v76 = v8[1] | 0x20;
+        v8[1] = v76;
         if ( (a2 & 0x10000000) != 0 )
         {
           if ( a1 )
           {
-            v8[1] = v72 | 8;
+            v8[1] = v76 | 8;
           }
         }
       }
@@ -252,42 +256,42 @@ _DWORD *CreateXlateObject(__int64 a1, int a2, ...)
     }
   }
   v17 = v8[1] & 8;
-  if ( !v105 || (*(_DWORD *)(v105 + 24) & 0x800) != 0 )
+  if ( !v108 || (*(_DWORD *)(v108 + 24) & 0x800) != 0 )
   {
-    v18 = v108;
+    v18 = v110;
     v19 = 1;
-    v21 = v99;
-    v96 = 1;
-    if ( !*(_QWORD *)(v108 + 72) )
+    v21 = v103;
+    v100 = 1;
+    if ( !*(_QWORD *)(v110 + 72) )
     {
-      v18 = *((_QWORD *)v99 + 484);
+      v18 = *((_QWORD *)v103 + 484);
     }
-    v20 = v112;
-    if ( (v112 & 0x2000) == 0 )
+    v20 = v114;
+    if ( (v114 & 0x2000) == 0 )
     {
-      v73 = v8[19] | 0x800;
-      v8[19] = v73;
-      if ( v105 )
+      v77 = v8[19] | 0x800;
+      v8[19] = v77;
+      if ( v108 )
       {
-        v8[19] = v73 | 0x1000;
+        v8[19] = v77 | 0x1000;
       }
     }
   }
   else
   {
-    v18 = v108;
+    v18 = v110;
     v19 = 0;
-    v20 = v112;
-    v21 = v99;
-    v96 = 0;
+    v20 = v114;
+    v21 = v103;
+    v100 = 0;
   }
   *((_QWORD *)v8 + 5) = v2;
-  *((_QWORD *)v8 + 6) = v105;
+  *((_QWORD *)v8 + 6) = v108;
   *((_QWORD *)v8 + 7) = v18;
   v22 = *(struct _TRANSLATE **)(v18 + 72);
   v23 = *(struct _TRANSLATE **)(v18 + 80);
-  v98 = v22;
-  v97 = v23;
+  v102 = v22;
+  v101 = v23;
   if ( !v2 || (v24 = *(_DWORD *)(v2 + 24), (v24 & 0x800) != 0) && (v22 == v23 || (v20 & 0x4000) != 0) )
   {
     if ( !v22 )
@@ -296,63 +300,63 @@ _DWORD *CreateXlateObject(__int64 a1, int a2, ...)
       v22 = (struct _TRANSLATE *)&defaultTranslate;
       *((_QWORD *)v8 + 7) = v18;
       v23 = (struct _TRANSLATE *)&defaultTranslate;
-      v98 = (struct _TRANSLATE *)&defaultTranslate;
-      v97 = (struct _TRANSLATE *)&defaultTranslate;
+      v102 = (struct _TRANSLATE *)&defaultTranslate;
+      v101 = (struct _TRANSLATE *)&defaultTranslate;
     }
-    v43 = 0;
-    v44 = v8 + 21;
+    v47 = 0;
+    v48 = v8 + 21;
     do
     {
-      *v44++ = v43++;
+      *v48++ = v47++;
     }
-    while ( v43 < 0x100 );
-    v45 = (_DWORD *)v105;
-    if ( !v105 )
+    while ( v47 < 0x100 );
+    v49 = (_DWORD *)v108;
+    if ( !v108 )
     {
       v8[1] |= 1u;
       goto LABEL_30;
     }
-    v63 = *(_DWORD *)(v105 + 24);
-    if ( (v63 & 0x8000) != 0 )
+    v67 = *(_DWORD *)(v108 + 24);
+    if ( (v67 & 0x8000) != 0 )
     {
-      if ( (unsigned int)bEqualRGB_In_Palette(v105, v18) )
+      if ( (unsigned int)bEqualRGB_In_Palette(v108, v18) )
       {
         v8[1] |= 1u;
         goto LABEL_30;
       }
-      if ( v2 && (unsigned int)bEqualRGB_In_Palette(v64, v2) )
+      if ( v2 && (unsigned int)bEqualRGB_In_Palette(v68, v2) )
       {
         v8[1] |= 1u;
         goto LABEL_30;
       }
-      v23 = v97;
-      v22 = v98;
+      v23 = v101;
+      v22 = v102;
     }
-    if ( (v63 & 0x800) != 0 )
+    if ( (v67 & 0x800) != 0 )
     {
       if ( v23 == v22 )
       {
         v8[1] |= 1u;
         goto LABEL_30;
       }
-      v83 = 0;
+      v87 = 0;
       if ( *(_DWORD *)(v18 + 28) )
       {
         do
         {
-          v84 = v83++;
-          v8[*((unsigned __int8 *)v22 + v84 + 4) + 21] = *((unsigned __int8 *)v23 + v84 + 4);
+          v88 = v87++;
+          v8[*((unsigned __int8 *)v22 + v88 + 4) + 21] = *((unsigned __int8 *)v23 + v88 + 4);
         }
-        while ( v83 < *(_DWORD *)(v18 + 28) );
-        v45 = (_DWORD *)v105;
+        while ( v87 < *(_DWORD *)(v18 + 28) );
+        v49 = (_DWORD *)v108;
       }
-      v81 = v45[6];
-      if ( (v81 & 0x1000) != 0 )
+      v85 = v49[6];
+      if ( (v85 & 0x1000) != 0 )
       {
         goto LABEL_172;
       }
 LABEL_156:
-      if ( (v81 & 0x10000) == 0 )
+      if ( (v85 & 0x10000) == 0 )
       {
         v8[21] = 0;
         v8[267] = 246;
@@ -379,153 +383,153 @@ LABEL_156:
     }
     if ( (unsigned int)XEPALOBJ::bIsMonochrome((XEPALOBJ *)va1) )
     {
-      v70 = 1024LL;
+      v74 = 1024LL;
       goto LABEL_130;
     }
-    if ( v45[7] != 256 )
+    if ( v49[7] != 256 )
     {
       memset_0(v8 + 21, 0, 0x400uLL);
-      v45 = (_DWORD *)v105;
+      v49 = (_DWORD *)v108;
     }
-    v85 = v8 + 21;
-    v86 = (char *)(v99 - (struct Gre::Base::SESSION_GLOBALS *)v8);
-    v87 = v8 + 267;
-    v88 = 10LL;
+    v89 = v8 + 21;
+    v90 = v103 - (struct Gre::Base::SESSION_GLOBALS *)v8;
+    v91 = v8 + 267;
+    v92 = 10LL;
     while ( 1 )
     {
-      *v85 = XEPALOBJ::ulDispatchGFPEFunction(
+      *v89 = XEPALOBJ::ulDispatchGFPEFunction(
                (__int64)va1,
-               (unsigned int)v45[24],
-               *(unsigned int *)&v86[(_QWORD)v85 + 3700]);
-      *v87 = XEPALOBJ::ulDispatchGFPEFunction(
+               (unsigned int)v49[24],
+               *(unsigned int *)((char *)v89 + v90 + 3700));
+      *v91 = XEPALOBJ::ulDispatchGFPEFunction(
                (__int64)va1,
-               *(unsigned int *)(v105 + 96),
-               *(unsigned int *)((char *)v87 + (_QWORD)v86 + 2756));
-      ++v87;
-      ++v85;
-      if ( !--v88 )
+               *(unsigned int *)(v108 + 96),
+               *(unsigned int *)((char *)v91 + v90 + 2756));
+      ++v91;
+      ++v89;
+      if ( !--v92 )
       {
         break;
       }
-      v45 = (_DWORD *)v105;
+      v49 = (_DWORD *)v108;
     }
     v9 = 0LL;
-    v89 = m;
-    if ( (v112 & 0x2000) != 0 )
+    v93 = m;
+    if ( (v114 & 0x2000) != 0 )
     {
-      v90 = 0;
+      v94 = 0;
       if ( *(_DWORD *)(m + 28) )
       {
         do
         {
-          v91 = v90;
-          v92 = XEPALOBJ::ulDispatchGFPEFunction(
+          v95 = v94;
+          v96 = XEPALOBJ::ulDispatchGFPEFunction(
                   (__int64)va1,
-                  *(unsigned int *)(v105 + 96),
-                  *(unsigned int *)(*(_QWORD *)(v89 + 112) + 4LL * v90++));
-          v8[v91 + 21] = v92;
+                  *(unsigned int *)(v108 + 96),
+                  *(unsigned int *)(*(_QWORD *)(v93 + 112) + 4LL * v94++));
+          v8[v95 + 21] = v96;
         }
-        while ( v90 < *(_DWORD *)(v89 + 28) );
+        while ( v94 < *(_DWORD *)(v93 + 28) );
       }
       v8[19] |= 0x2000u;
     }
-    else if ( v98 )
+    else if ( v102 )
     {
-      for ( j = 0; j < *(_DWORD *)(v18 + 28); v8[v95 + 21] = v94 )
+      for ( j = 0; j < *(_DWORD *)(v18 + 28); v8[v99 + 21] = v98 )
       {
-        v94 = XEPALOBJ::ulDispatchGFPEFunction(
+        v98 = XEPALOBJ::ulDispatchGFPEFunction(
                 (__int64)va1,
-                *(unsigned int *)(v105 + 96),
+                *(unsigned int *)(v108 + 96),
                 *(unsigned int *)(*(_QWORD *)(v18 + 112) + 4LL * j));
-        v95 = *((unsigned __int8 *)v98 + j++ + 4);
+        v99 = *((unsigned __int8 *)v102 + j++ + 4);
       }
     }
     goto LABEL_30;
   }
-  v25 = v105;
+  v25 = v108;
   if ( (v24 & 0x8000) != 0 )
   {
-    if ( !v105 )
+    if ( !v108 )
     {
       goto LABEL_191;
     }
-    v26 = *(_DWORD *)(v105 + 24);
-    if ( (v26 & 0x8000) != 0 && *(_DWORD *)(v105 + 28) == 256 && *(_DWORD *)(v2 + 28) == 256 )
+    v26 = *(_DWORD *)(v108 + 24);
+    if ( (v26 & 0x8000) != 0 && *(_DWORD *)(v108 + 28) == 256 && *(_DWORD *)(v2 + 28) == 256 )
     {
       if ( (v26 & 0x100) == 0 )
       {
 LABEL_77:
-        LODWORD(v50) = *(_DWORD *)(v105 + 28);
+        LODWORD(v54) = *(_DWORD *)(v108 + 28);
         while ( 1 )
         {
-          v51 = v50;
-          v50 = (unsigned int)(v50 - 1);
-          if ( !v51 )
+          v55 = v54;
+          v54 = (unsigned int)(v54 - 1);
+          if ( !v55 )
           {
             goto LABEL_71;
           }
-          if ( ((*(_DWORD *)(*(_QWORD *)(v105 + 112) + 4 * v50) ^ *(_DWORD *)(*(_QWORD *)(v2 + 112) + 4 * v50)) & 0xFFFFFF) != 0 )
+          if ( ((*(_DWORD *)(*(_QWORD *)(v108 + 112) + 4 * v54) ^ *(_DWORD *)(*(_QWORD *)(v2 + 112) + 4 * v54)) & 0xFFFFFF) != 0 )
           {
             goto LABEL_80;
           }
         }
       }
-      v74 = *(_QWORD *)(v105 + 72);
-      if ( v74 )
+      v78 = *(_QWORD *)(v108 + 72);
+      if ( v78 )
       {
-        LODWORD(v75) = 256;
+        LODWORD(v79) = 256;
         do
         {
-          v76 = v75;
-          v75 = (unsigned int)(v75 - 1);
-          if ( !v76 )
+          v80 = v79;
+          v79 = (unsigned int)(v79 - 1);
+          if ( !v80 )
           {
             goto LABEL_77;
           }
         }
-        while ( *(unsigned __int8 *)(v75 + v74 + 4) == (_DWORD)v75 );
+        while ( *(unsigned __int8 *)(v79 + v78 + 4) == (_DWORD)v79 );
       }
 LABEL_80:
       v23 = *(struct _TRANSLATE **)(v18 + 80);
     }
-    if ( (*(_DWORD *)(v105 + 24) & 0x800) != 0 && v22 == v23 )
+    if ( (*(_DWORD *)(v108 + 24) & 0x800) != 0 && v22 == v23 )
     {
 LABEL_191:
       if ( (unsigned int)bEqualRGB_In_Palette(v2, v18) )
       {
 LABEL_71:
-        v48 = 0;
-        v49 = v8 + 21;
+        v52 = 0;
+        v53 = v8 + 21;
         do
         {
-          *v49++ = v48++;
+          *v53++ = v52++;
         }
-        while ( v48 < 0x100 );
+        while ( v52 < 0x100 );
         v8[1] |= 1u;
         goto LABEL_30;
       }
-      v19 = v96;
-      v22 = v98;
+      v19 = v100;
+      v22 = v102;
     }
   }
   v27 = *(_DWORD *)(v2 + 24);
   if ( (v27 & 0x800) != 0 && !v25 )
   {
-    v77 = 0;
-    v78 = v8 + 21;
+    v81 = 0;
+    v82 = v8 + 21;
     do
     {
-      *v78++ = v77++;
+      *v82++ = v81++;
     }
-    while ( v77 < 0x100 );
+    while ( v81 < 0x100 );
     for ( k = 0;
           k < *(_DWORD *)(v18 + 28);
-          v8[*((unsigned __int8 *)v97 + v80 + 4) + 21] = *((unsigned __int8 *)v22 + v80 + 4) )
+          v8[*((unsigned __int8 *)v101 + v84 + 4) + 21] = *((unsigned __int8 *)v22 + v84 + 4) )
     {
-      v80 = k++;
+      v84 = k++;
     }
-    v81 = *(_DWORD *)(v2 + 24);
-    if ( (v81 & 0x1000) != 0 )
+    v85 = *(_DWORD *)(v2 + 24);
+    if ( (v85 & 0x1000) != 0 )
     {
 LABEL_172:
       v8[21] = 0;
@@ -543,24 +547,24 @@ LABEL_172:
     }
     else
     {
-      v65 = v109;
+      v69 = v111;
       if ( v17 )
       {
-        v67 = v110;
-        v68 = v110;
-        v8[21] = v109;
+        v71 = v112;
+        v72 = v112;
+        v8[21] = v111;
       }
       else
       {
-        NearestIndexFromColorref = ulGetNearestIndexFromColorref(v25, v18, (unsigned int)v109, 1LL);
-        v67 = v110;
+        NearestIndexFromColorref = ulGetNearestIndexFromColorref(v25, v18, (unsigned int)v111, 1LL);
+        v71 = v112;
         v8[21] = NearestIndexFromColorref;
-        v68 = ulGetNearestIndexFromColorref(v105, v18, v67, 1LL);
+        v72 = ulGetNearestIndexFromColorref(v108, v18, v71, 1LL);
       }
-      v8[22] = v68;
+      v8[22] = v72;
       v8[19] |= 0x100u;
-      v8[7] = v65;
-      v8[8] = v67;
+      v8[7] = v69;
+      v8[8] = v71;
     }
     goto LABEL_30;
   }
@@ -568,33 +572,33 @@ LABEL_172:
   {
     if ( v25 && (*(_DWORD *)(v25 + 24) & 0x2000) != 0 )
     {
-      v70 = 4LL * v5;
+      v74 = 4LL * v5;
 LABEL_130:
-      memset_0(v8 + 21, 0, v70);
-      v71 = v111;
-      v8[(unsigned int)ulGetNearestIndexFromColorref(v2, v107, (unsigned int)v111, 1LL) + 21] = 1;
+      memset_0(v8 + 21, 0, v74);
+      v75 = v113;
+      v8[(unsigned int)ulGetNearestIndexFromColorref(v2, v109, (unsigned int)v113, 1LL) + 21] = 1;
       v8[1] |= 4u;
-      v8[6] = v71;
+      v8[6] = v75;
       goto LABEL_30;
     }
     if ( v17 )
     {
-      v82 = v5;
+      v86 = v5;
       do
       {
-        --v82;
-        v8[v82 + 21] = *(_DWORD *)(v82 * 4 + *(_QWORD *)(v2 + 112));
+        --v86;
+        v8[v86 + 21] = *(_DWORD *)(v86 * 4 + *(_QWORD *)(v2 + 112));
         --v5;
       }
       while ( v5 );
     }
     else
     {
-      v54 = v112;
-      if ( !v19 || (v112 & 0x2000) != 0 )
+      v58 = v114;
+      if ( !v19 || (v114 & 0x2000) != 0 )
       {
         v18 = v25;
-        if ( (v112 & 0x2000) != 0 )
+        if ( (v114 & 0x2000) != 0 )
         {
           v8[19] |= 0x2000u;
         }
@@ -611,24 +615,24 @@ LABEL_130:
           break;
         }
       }
-      v55 = v54 & 0x2000;
-      if ( v96 && !v55 )
+      v59 = v58 & 0x2000;
+      if ( v100 && !v59 )
       {
-        v56 = v98;
-        if ( v105 )
+        v60 = v102;
+        if ( v108 )
         {
-          v56 = v97;
+          v60 = v101;
         }
-        XLATE::vMapNewXlate((XLATE *)v8, v56);
+        XLATE::vMapNewXlate((XLATE *)v8, v60);
       }
     }
   }
   else if ( v25 && (*(_DWORD *)(v25 + 24) & 0x2000) != 0 )
   {
-    v69 = v111;
-    v8[21] = ulGetNearestIndexFromColorref(v2, v107, (unsigned int)v111, 1LL);
+    v73 = v113;
+    v8[21] = ulGetNearestIndexFromColorref(v2, v109, (unsigned int)v113, 1LL);
     v8[1] |= 4u;
-    v8[6] = v69;
+    v8[6] = v73;
     *((_QWORD *)v8 + 2) = v8 + 21;
   }
 LABEL_30:
@@ -640,10 +644,10 @@ LABEL_30:
     {
       if ( v29 )
       {
-        v52 = *((_QWORD *)v8 + 6);
-        if ( v52 )
+        v56 = *((_QWORD *)v8 + 6);
+        if ( v56 )
         {
-          if ( *(_DWORD *)(v29 + 28) != *(_DWORD *)(v52 + 28) )
+          if ( *(_DWORD *)(v29 + 28) != *(_DWORD *)(v56 + 28) )
           {
             goto LABEL_45;
           }
@@ -669,10 +673,10 @@ LABEL_30:
       v33 = 16711680;
       if ( (v31 & 2) != 0 )
       {
-        v46 = *(int **)(v29 + 112);
-        v35 = *v46;
-        v34 = v46[1];
-        v36 = v46[2];
+        v50 = *(int **)(v29 + 112);
+        v35 = *v50;
+        v34 = v50[1];
+        v36 = v50[2];
       }
       else
       {
@@ -691,10 +695,10 @@ LABEL_30:
       v37 = *(_DWORD *)(v30 + 24);
       if ( (v37 & 2) != 0 )
       {
-        v47 = *(int **)(v30 + 112);
-        v38 = *v47;
-        v32 = v47[1];
-        v33 = v47[2];
+        v51 = *(int **)(v30 + 112);
+        v38 = *v51;
+        v32 = v51[1];
+        v33 = v51[2];
       }
       else if ( (v37 & 4) != 0 )
       {
@@ -713,13 +717,13 @@ LABEL_30:
     v8[1] |= 1u;
   }
 LABEL_45:
-  if ( v100 )
+  if ( v104 )
   {
-    EtwTraceGreLockReleaseSemaphore((__int64)L"Palette", v100);
+    EtwTraceGreLockReleaseSemaphore((__int64)L"Palette", v104);
     CurrentThread = KeGetCurrentThread();
     v40 = 0LL;
     if ( !(unsigned __int8)KeIsAttachedProcess()
-      || (CurrentProcess = PsGetCurrentProcess(),
+      || (CurrentProcess = PsGetCurrentProcess(v42, v41, v43, v44),
           ProcessSessionId = PsGetProcessSessionIdEx(CurrentProcess),
           CurrentThreadProcess = PsGetCurrentThreadProcess(),
           ProcessSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)) )
@@ -745,7 +749,7 @@ LABEL_45:
         GrepOnAllLocksReleased();
       }
     }
-    GreReleaseSemaphoreExclusiveInternal(v100);
+    GreReleaseSemaphoreExclusiveInternal(v104);
   }
   return v8;
 }

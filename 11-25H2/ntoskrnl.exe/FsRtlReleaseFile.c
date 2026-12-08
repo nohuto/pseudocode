@@ -30,7 +30,7 @@ void __stdcall FsRtlReleaseFile(PFILE_OBJECT FileObject)
   unsigned int v2; // ebp
   char *v3; // rdi
   char v4; // r12
-  PDEVICE_OBJECT RelatedDeviceObject; // r15
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // r15
   __int64 v6; // r9
   PDEVICE_OBJECT BaseFileSystemDeviceObject; // r13
   struct _DRIVER_OBJECT *DriverObject; // rbx
@@ -86,7 +86,7 @@ LABEL_12:
     }
     goto LABEL_24;
   }
-  FsFilterCtrlInit((__int64)v17, 254, (__int64)RelatedDeviceObject, v6, (__int64)FileObject, 0);
+  FsFilterCtrlInit((__int64)v17, 254, RelatedDeviceObject, v6, (__int64)FileObject, 0);
   v12 = FsFilterPerformCallbacks((__int64)v17, 0, 0, v16);
   v2 = v12;
   if ( v12 < 0 )

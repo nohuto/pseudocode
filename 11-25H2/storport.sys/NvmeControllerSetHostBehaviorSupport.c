@@ -50,7 +50,7 @@ __int64 __fastcall NvmeControllerSetHostBehaviorSupport(_SLIST_HEADER *SystemArg
     *(_DWORD *)(v9 + 4100) = 0;
     DmaBuffer = NvmeControllerProcessCommandSync((volatile signed __int32 *)SystemArgument2, ExtendedCommand, a2);
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x200u, v10, v11, *((__int64 *)&v11 + 1));
   return (unsigned int)DmaBuffer;
 }

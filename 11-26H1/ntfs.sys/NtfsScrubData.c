@@ -35,7 +35,7 @@ __int64 __fastcall NtfsScrubData(__int64 a1, _IRP *a2)
   unsigned int v11; // r8d
   __int64 Options; // rcx
   __int64 Length; // rdx
-  __int64 MasterIrp; // r14
+  _IRP *MasterIrp; // r14
   __m128i v16; // xmm1
   unsigned int v17; // ebx
   LONGLONG v18; // r15
@@ -170,9 +170,9 @@ __int64 __fastcall NtfsScrubData(__int64 a1, _IRP *a2)
     }
     return v10;
   }
-  MasterIrp = (__int64)a2->AssociatedIrp.MasterIrp;
-  v56 = MasterIrp;
-  if ( *(_DWORD *)MasterIrp != 1232 )
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  v56 = (LONGLONG)MasterIrp;
+  if ( *(_DWORD *)&MasterIrp->Type != 1232 )
   {
     v10 = -1073741811;
     if ( NtfsStatusDebugFlags )
@@ -187,7 +187,7 @@ __int64 __fastcall NtfsScrubData(__int64 a1, _IRP *a2)
     }
     return v10;
   }
-  if ( (*(_DWORD *)(MasterIrp + 4) & 1) != 0 && (unsigned int)Options < 0xE0 )
+  if ( (*(_DWORD *)(&MasterIrp->Size + 1) & 1) != 0 && (unsigned int)Options < 0xE0 )
   {
     v10 = -1073741579;
     if ( NtfsStatusDebugFlags )
@@ -217,9 +217,9 @@ __int64 __fastcall NtfsScrubData(__int64 a1, _IRP *a2)
     }
     return v10;
   }
-  if ( (*(_DWORD *)(MasterIrp + 4) & 1) != 0 )
+  if ( (*(_DWORD *)(&MasterIrp->Size + 1) & 1) != 0 )
   {
-    if ( *(_DWORD *)(MasterIrp + 192) != 32 )
+    if ( *((_DWORD *)&MasterIrp->Tail.CompletionKey + 18) != 32 )
     {
       v10 = -1073741579;
       if ( NtfsStatusDebugFlags )
@@ -234,7 +234,7 @@ __int64 __fastcall NtfsScrubData(__int64 a1, _IRP *a2)
       }
       return v10;
     }
-    if ( (*(_DWORD *)(MasterIrp + 196) & 0xFFFFFFFE) != 0 )
+    if ( (*((_DWORD *)&MasterIrp->Tail.CompletionKey + 19) & 0xFFFFFFFE) != 0 )
     {
       v10 = -1073741579;
       if ( NtfsStatusDebugFlags )
@@ -249,8 +249,8 @@ __int64 __fastcall NtfsScrubData(__int64 a1, _IRP *a2)
       }
       return v10;
     }
-    v52 = *(__m128i *)(MasterIrp + 192);
-    v16 = *(__m128i *)(MasterIrp + 208);
+    v52 = *(__m128i *)(&MasterIrp->Tail.CompletionKey + 9);
+    v16 = *(__m128i *)&MasterIrp[1].Type;
     v63 = v16;
     v53 = v16;
     if ( (v52.m128i_i8[4] & 1) != 0 )
@@ -456,8 +456,8 @@ LABEL_70:
   }
   memset(Event, 0, sizeof(Event));
   KeInitializeEvent(Event, SynchronizationEvent, 0);
-  Event[1].Header.Lock = *(_DWORD *)(MasterIrp + 4);
-  LODWORD(v54) = *(_DWORD *)(MasterIrp + 8);
+  Event[1].Header.Lock = *(_DWORD *)(&MasterIrp->Size + 1);
+  LODWORD(v54) = MasterIrp->MdlAddress;
   v24 = a2->AssociatedIrp.MasterIrp;
   if ( (*(_DWORD *)(v56 + 4) & 4) != 0 )
   {

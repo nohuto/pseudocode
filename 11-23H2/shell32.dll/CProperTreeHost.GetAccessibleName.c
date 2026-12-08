@@ -33,7 +33,12 @@ __int64 __fastcall CProperTreeHost::GetAccessibleName(
   }
   memset(v10, 0, sizeof(v10));
   v5 = -2147467259;
-  if ( !Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0xC8B9u, v4, (const unsigned __int16 **)&v9, &v8)
+  if ( !Windows::Internal::ResourceString::FindAndSize(
+          (HINSTANCE)&_ImageBase,
+          0xC8B9u,
+          v4,
+          (const unsigned __int16 **)&v9,
+          &v8)
     || (v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                (__int64)v10,
                v9,

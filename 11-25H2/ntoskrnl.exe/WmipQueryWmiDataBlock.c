@@ -29,11 +29,11 @@ __int64 __fastcall WmipQueryWmiDataBlock(
 {
   _DWORD *v8; // rsi
   int DeviceInstanceName; // edi
-  int *v11; // r15
+  unsigned int *v11; // r15
   unsigned int v12; // r14d
   unsigned int *v13; // r12
   _BYTE *v14; // rcx
-  int v15; // ebx
+  unsigned int v15; // ebx
   int SMBiosEventlog; // eax
   int v18; // eax
   int v19; // r14d
@@ -52,7 +52,7 @@ __int64 __fastcall WmipQueryWmiDataBlock(
   _WORD *v32; // rsi
   ULONG v33; // [rsp+20h] [rbp-E0h]
   unsigned int v34; // [rsp+30h] [rbp-D0h] BYREF
-  int v35; // [rsp+34h] [rbp-CCh] BYREF
+  unsigned int v35; // [rsp+34h] [rbp-CCh] BYREF
   IRP *v36; // [rsp+38h] [rbp-C8h] BYREF
   UNICODE_STRING UnicodeString; // [rsp+40h] [rbp-C0h] BYREF
   void *Src; // [rsp+50h] [rbp-B0h] BYREF
@@ -65,7 +65,7 @@ __int64 __fastcall WmipQueryWmiDataBlock(
   __int64 v45; // [rsp+98h] [rbp-68h]
   int v46; // [rsp+A0h] [rbp-60h]
   const wchar_t *v47; // [rsp+A8h] [rbp-58h]
-  int *v48; // [rsp+B0h] [rbp-50h]
+  unsigned int *v48; // [rsp+B0h] [rbp-50h]
   int v49; // [rsp+B8h] [rbp-48h]
   __int64 v50; // [rsp+D0h] [rbp-30h]
   int v51; // [rsp+D8h] [rbp-28h]
@@ -77,7 +77,7 @@ __int64 __fastcall WmipQueryWmiDataBlock(
 
   v8 = (_DWORD *)a8;
   DeviceInstanceName = 0;
-  v11 = (int *)a6;
+  v11 = a6;
   v12 = 0;
   v39 = a2;
   v13 = 0LL;
@@ -220,7 +220,7 @@ LABEL_41:
       if ( a3 == 6 )
       {
         v35 = a7 != 0 ? a7 : 0;
-        SMBiosEventlog = WmipGetSMBiosEventlog(a8 & -(__int64)(a7 != 0), (unsigned int *)&v35);
+        SMBiosEventlog = WmipGetSMBiosEventlog(a8 & -(__int64)(a7 != 0), &v35);
         v12 = v35;
         DeviceInstanceName = SMBiosEventlog;
         if ( SMBiosEventlog < 0 )

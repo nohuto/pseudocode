@@ -26,7 +26,9 @@ void __fastcall UwpAppPackageInfo::UpdateView(__int64 a1, __int64 a2, int a3)
 
   v12 = a2;
   v4 = (__int64 *)(a1 + 32);
-  wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(&v11, a2);
+  wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
+    &v11,
+    (struct IInspectable *)a2);
   std::_Tree<std::_Tmap_traits<HWND__ *,ExeData,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,ExeData>>,0>>::_Find_lower_bound<HWND__ *>(
     v4,
     v9,

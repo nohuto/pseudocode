@@ -26,7 +26,7 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::_LoadHCThemes
 {
   int Instance; // r14d
   struct ITheme **v4; // r15
-  unsigned int i; // r12d
+  int i; // r12d
   struct ITheme *v6; // rdi
   int (__fastcall *v7)(struct ITheme *, _QWORD, struct ITheme **); // rbx
   void *v8; // rdx
@@ -47,7 +47,7 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::_LoadHCThemes
     if ( this[45].Ptr )
     {
       v13 = 0LL;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v13);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)&v13);
       v13 = *v4;
       *v4 = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
@@ -77,7 +77,7 @@ LABEL_6:
           Instance = (*(__int64 (__fastcall **)(struct ITheme *, int *))(*(_QWORD *)*v4 + 64LL))(*v4, v16);
           for ( i = 0; Instance >= 0; ++i )
           {
-            if ( (int)i >= v16[0] )
+            if ( i >= v16[0] )
             {
               break;
             }
@@ -86,7 +86,7 @@ LABEL_6:
             v6 = *v4;
             v7 = *(int (__fastcall **)(struct ITheme *, _QWORD, struct ITheme **))(*(_QWORD *)*v4 + 72LL);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
-            if ( v7(v6, i, &v13) >= 0
+            if ( v7(v6, (unsigned int)i, &v13) >= 0
               && (*(int (__fastcall **)(struct ITheme *, DWORD *))(*(_QWORD *)v13 + 464LL))(v13, &pcbData) >= 0
               && (int)pcbData > 0 )
             {

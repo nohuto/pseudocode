@@ -24,7 +24,7 @@ void __fastcall xxxMNEndMenuStateInternal(__int64 a1, __int64 a2)
   __int64 v8; // rbx
   __int64 v9; // rdx
   __int64 v10[3]; // [rsp+20h] [rbp-18h] BYREF
-  char v11; // [rsp+40h] [rbp+8h] BYREF
+  struct tagMENUSTATE *v11; // [rsp+40h] [rbp+8h] BYREF
 
   UnlockMFMWFPWindow((__int64 *)(a2 + 64));
   UnlockMFMWFPWindow((__int64 *)(a2 + 80));
@@ -91,6 +91,6 @@ void __fastcall xxxMNEndMenuStateInternal(__int64 a1, __int64 a2)
       xxxMNSetCapture((__int64)v10, v8);
       SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v10);
     }
-    MenuStateOwnerLockxxxUnlock::~MenuStateOwnerLockxxxUnlock((MenuStateOwnerLockxxxUnlock *)&v11);
+    MenuStateOwnerLockxxxUnlock::~MenuStateOwnerLockxxxUnlock(&v11);
   }
 }

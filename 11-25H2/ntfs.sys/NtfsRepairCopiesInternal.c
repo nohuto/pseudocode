@@ -59,7 +59,7 @@ __int64 __fastcall NtfsRepairCopiesInternal(
   char v33; // cl
   __int64 v34; // rdx
   const signed __int32 *v35; // rax
-  int v36; // eax
+  ULONG v36; // eax
   __int64 v37; // rax
   const signed __int32 *v38; // rcx
   __int64 v39; // rdx
@@ -69,7 +69,7 @@ __int64 __fastcall NtfsRepairCopiesInternal(
   char v44; // [rsp+50h] [rbp-F8h]
   char v45; // [rsp+51h] [rbp-F7h]
   char v46; // [rsp+52h] [rbp-F6h]
-  unsigned int v47; // [rsp+54h] [rbp-F4h] BYREF
+  unsigned __int32 v47; // [rsp+54h] [rbp-F4h] BYREF
   unsigned __int64 v48; // [rsp+58h] [rbp-F0h]
   __int64 v49; // [rsp+60h] [rbp-E8h]
   const signed __int32 *v50; // [rsp+68h] [rbp-E0h]
@@ -78,7 +78,7 @@ __int64 __fastcall NtfsRepairCopiesInternal(
   int v53[2]; // [rsp+80h] [rbp-C8h] BYREF
   __int64 v54; // [rsp+88h] [rbp-C0h]
   const signed __int32 *v55; // [rsp+90h] [rbp-B8h]
-  __int64 v56; // [rsp+98h] [rbp-B0h]
+  _MDL *v56; // [rsp+98h] [rbp-B0h]
   __int64 v57; // [rsp+A0h] [rbp-A8h]
   __int64 v58; // [rsp+A8h] [rbp-A0h]
   __int64 v59[19]; // [rsp+B0h] [rbp-98h] BYREF
@@ -157,7 +157,12 @@ __int64 __fastcall NtfsRepairCopiesInternal(
     goto LABEL_143;
   }
   v19 = (__int64)Context;
-  v62 = FsRtlCheckOplock((POPLOCK)(a4 + 88), a2, Context, NtfsOplockComplete, NtfsWriteOplockPrePostIrp);
+  v62 = FsRtlCheckOplock(
+          (POPLOCK)(a4 + 88),
+          a2,
+          Context,
+          (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
+          (POPLOCK_FS_PREPOST_IRP)NtfsWriteOplockPrePostIrp);
   if ( v62 )
   {
     a2 = 0LL;
@@ -417,7 +422,7 @@ LABEL_138:
     {
       v35 = (const signed __int32 *)v28;
     }
-    v56 = (__int64)v35;
+    v56 = (_MDL *)v35;
     v50 = v35;
     *(_DWORD *)&a7->Type = 28;
     *(_DWORD *)(&a7->Size + 1) = -2147483642;
@@ -432,7 +437,7 @@ LABEL_138:
     memmove(&a7->ThreadListEntry.Blink, (const void *)(a6 + 28), 4LL * *(unsigned int *)(a6 + 24));
     v37 = *(&a7->Flags + 1);
     *(_QWORD *)((char *)&a7->Type + v37) = v55;
-    *(PMDL *)((char *)&a7->MdlAddress + v37) = (PMDL)v56;
+    *(PMDL *)((char *)&a7->MdlAddress + v37) = v56;
     if ( v19 )
     {
       v38 = (const signed __int32 *)(v19 + 16);
@@ -457,7 +462,7 @@ LABEL_119:
     CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
     CurrentStackLocation[-1].MajorFunction = 14;
     v41 = a2->Tail.Overlay.CurrentStackLocation;
-    v41[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+    v41[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
     v41[-1].Context = Object;
     v41[-1].Control = 0;
     v41[-1].Control = 64;
@@ -506,7 +511,7 @@ LABEL_119:
       goto LABEL_138;
     }
     LOBYTE(Status) = *(_BYTE *)(v63 + 488);
-    v31 += v56 >> Status;
+    v31 += (__int64)v56 >> Status;
     v54 = v31;
     v28 -= (unsigned int)v56;
     v48 = v28;

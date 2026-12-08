@@ -19,7 +19,7 @@ void __fastcall SmHwAcceleratorPartitionMgrInsertAccelerator(__int64 a1, __int64
   __int64 *v8; // rax
   __int64 *v9; // r14
   __int64 v10; // rax
-  _QWORD *v11; // rcx
+  __int64 *v11; // rcx
 
   v2 = *(_QWORD *)(a2 + 32);
   v3 = (unsigned __int64 *)(a1 + 24);
@@ -38,7 +38,7 @@ void __fastcall SmHwAcceleratorPartitionMgrInsertAccelerator(__int64 a1, __int64
   }
   ++*(_DWORD *)(a1 + 4 * v4 + 48);
   v10 = *(_QWORD *)(a1 + 8 * v4 + 32) + 16LL * *(unsigned int *)(v2 + 44);
-  v11 = *(_QWORD **)(v10 + 8);
+  v11 = *(__int64 **)(v10 + 8);
   if ( *v11 != v10 )
   {
     __fastfail(3u);

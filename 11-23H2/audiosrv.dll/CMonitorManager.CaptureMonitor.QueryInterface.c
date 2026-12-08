@@ -22,15 +22,11 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::QueryInterface(
   {
     v7 = -2147467261;
 LABEL_13:
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x60u,
-        (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids,
-        v7);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x60u, (__int64)&WPP_b5388cf61bd131ee0088e27738ffac5a_Traceguids, v7);
     }
     return (unsigned int)v7;
   }

@@ -27,6 +27,6 @@ void __fastcall NvmeControllerReConfigAsyncEventCompletion(_SLIST_HEADER *System
       }
     }
     _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)a2 + 4256LL), 3u);
-    NvmeControllerReclaimExtendedCommand(SystemArgument2, a2);
+    NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)a2);
   }
 }

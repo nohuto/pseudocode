@@ -19,7 +19,7 @@ __int64 __fastcall BuildRpcBinding(_QWORD *lpWideCharStr)
   int v8; // ecx
   unsigned __int32 Pointer; // ebx
   CLIENT_CALL_RETURN v10; // rax
-  CUser *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned __int16 v12; // dx
   _DWORD v13[3]; // [rsp+70h] [rbp-F8h] BYREF
   __int64 v14; // [rsp+7Ch] [rbp-ECh]
@@ -85,9 +85,9 @@ __int64 __fastcall BuildRpcBinding(_QWORD *lpWideCharStr)
   if ( Pointer )
   {
     v11 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_27;
     }
@@ -99,9 +99,9 @@ __int64 __fastcall BuildRpcBinding(_QWORD *lpWideCharStr)
     if ( Pointer )
     {
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_27;
       }
@@ -115,16 +115,16 @@ __int64 __fastcall BuildRpcBinding(_QWORD *lpWideCharStr)
       v19.Pointer = v10.Pointer;
       v11 = WPP_GLOBAL_Control;
       if ( !LODWORD(v10.Pointer)
-        || WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        || WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         goto LABEL_27;
       }
       v12 = 96;
     }
   }
-  WPP_SF_l(*((_QWORD *)v11 + 2), v12, (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids, Pointer);
+  WPP_SF_l(v11->Logger, v12, (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids, Pointer);
 LABEL_27:
   if ( Pointer && *v2 )
   {

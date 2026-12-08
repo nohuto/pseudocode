@@ -52,7 +52,7 @@ __int64 __fastcall CComputeScribbleScheduler::ProcessScribbleFrame(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x100000) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_COMPUTESCRIBBLE_THREADWAKEUP_RAW,
       a3,
       1u,

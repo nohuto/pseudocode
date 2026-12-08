@@ -87,7 +87,7 @@ __int16 __fastcall PpmUpdateProcessorPolicy(_WORD *a1, __int64 a2)
       memset_0(&v18.8, 0, sizeof(v18.8));
       while ( (__int64 *)a2 != v10 )
       {
-        RtlOrAffinityEx((struct _KAFFINITY_EX *)(a2 + 24), &v18, (__int64)&v18);
+        RtlOrAffinityEx((struct _KAFFINITY_EX *)(a2 + 24), &v18, &v18);
         for ( i = 0; i < *(_DWORD *)(a2 + 296); ++i )
         {
           v13 = *(_QWORD *)(a2 + 312) + 1224LL * i;
@@ -99,7 +99,7 @@ __int16 __fastcall PpmUpdateProcessorPolicy(_WORD *a1, __int64 a2)
         a2 = *(_QWORD *)a2;
       }
       PopExecuteOnTargetProcessors(
-        (__int64)&PpmPerfStatesRegistered,
+        (struct _KAFFINITY_EX *)PpmPerfStatesRegistered,
         (__int64)PpmUpdateProcessorPolicyCallback,
         (__int64)v17,
         (__int64)(v9 + 5));

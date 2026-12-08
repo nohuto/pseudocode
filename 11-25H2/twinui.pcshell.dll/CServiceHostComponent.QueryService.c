@@ -13,7 +13,7 @@
 __int64 __fastcall CServiceHostComponent::QueryService(
         CServiceHostComponent *this,
         const struct _GUID *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   char *v4; // rdi
@@ -34,7 +34,7 @@ __int64 __fastcall CServiceHostComponent::QueryService(
     {
       if ( v10 >= *((_QWORD *)this + 3) )
       {
-        return (unsigned int)(*(__int64 (__fastcall **)(char *, const struct _GUID *, struct _GUID *, void **))(*(_QWORD *)v4 + 96LL))(
+        return (unsigned int)(*(__int64 (__fastcall **)(char *, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)v4 + 96LL))(
                                v4,
                                a2,
                                a3,

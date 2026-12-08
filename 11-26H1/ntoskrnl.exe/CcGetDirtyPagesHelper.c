@@ -31,7 +31,7 @@ char __fastcall CcGetDirtyPagesHelper(__int64 a1, __int64 a2, __int64 *a3)
   int v13; // edx
   volatile __int64 *v14; // rsi
   unsigned __int8 CurrentIrql; // bl
-  _QWORD *v16; // rdx
+  struct _KLOCK_ENTRY *v16; // rdx
   int v17; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-A0h] BYREF
   __int64 v20; // [rsp+60h] [rbp-88h] BYREF
@@ -115,7 +115,7 @@ char __fastcall CcGetDirtyPagesHelper(__int64 a1, __int64 a2, __int64 *a3)
         }
       }
       KeReleaseGuardedMutex((PKGUARDED_MUTEX)(i + 288));
-      ObFastDereferenceObjectDeferDelete((signed __int64 *)(i + 96), v7, 0x63536343u);
+      ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(i + 96), v7, 0x63536343u);
       if ( v4 )
       {
         CcUnpinFileDataEx(v4, 1, 1);
@@ -138,7 +138,7 @@ char __fastcall CcGetDirtyPagesHelper(__int64 a1, __int64 a2, __int64 *a3)
       LockHandle.OldIrql = CurrentIrql;
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
-        v16 = (_QWORD *)_InterlockedExchange64(v14, (__int64)&LockHandle);
+        v16 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v14, (__int64)&LockHandle);
         if ( v16 )
         {
           KxWaitForLockOwnerShip((__int64)&LockHandle, v16);

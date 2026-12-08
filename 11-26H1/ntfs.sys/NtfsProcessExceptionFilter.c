@@ -9,7 +9,7 @@
 __int64 __fastcall NtfsProcessExceptionFilter(NTSTATUS **a1)
 {
   unsigned int v1; // ebx
-  unsigned int v3; // edx
+  unsigned __int32 v3; // edx
 
   v1 = 0;
   v3 = **a1;

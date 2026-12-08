@@ -13,10 +13,9 @@
 __int64 __fastcall KiGetDeepIdleProcessors(struct _KAFFINITY_EX *a1, struct _KAFFINITY_EX *a2)
 {
   unsigned __int8 CurrentIrql; // bl
-  __int64 v5; // rdx
-  signed __int32 v7[10]; // [rsp+0h] [rbp-28h] BYREF
+  signed __int32 v6[10]; // [rsp+0h] [rbp-28h] BYREF
 
-  _InterlockedOr(v7, 0);
+  _InterlockedOr(v6, 0);
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
@@ -26,10 +25,9 @@ __int64 __fastcall KiGetDeepIdleProcessors(struct _KAFFINITY_EX *a1, struct _KAF
   PoCopyDeepIdleMask(&a1->Count);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v5) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   KiComplementAffinityEx(a2, a2->Size, a1);
-  return KeAndAffinityEx2(a2, &KeActiveProcessors, (__int64)a2);
+  return KeAndAffinityEx2(a2, &KeActiveProcessors, a2);
 }

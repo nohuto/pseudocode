@@ -21,7 +21,7 @@ volatile signed __int32 *__fastcall KiSwapDirectoryTableBaseTarget(
   _KPROCESS *v4; // r15
   signed __int32 v7; // eax
   unsigned int v8; // edi
-  volatile signed __int32 v9; // eax
+  signed __int32 v9; // eax
   unsigned int v10; // ebp
   char v11; // r14
   _DWORD *v12; // rsi
@@ -30,11 +30,11 @@ volatile signed __int32 *__fastcall KiSwapDirectoryTableBaseTarget(
   unsigned int v15; // ebp
   char v16; // r14
   signed __int32 v17; // edx
-  volatile signed __int32 v18; // ecx
+  signed __int32 v18; // ecx
   int v19; // esi
   volatile signed __int32 *result; // rax
   signed __int32 v21; // edx
-  volatile signed __int32 v22; // ecx
+  signed __int32 v22; // ecx
   int v23; // esi
   __int64 v24; // [rsp+58h] [rbp+10h] BYREF
   volatile signed __int32 *v25; // [rsp+60h] [rbp+18h]
@@ -160,7 +160,7 @@ volatile signed __int32 *__fastcall KiSwapDirectoryTableBaseTarget(
   }
   if ( *(_BYTE *)a2 && KeGetCurrentThread()->ApcState.Process == v4 )
   {
-    KiLoadDirectoryTableBase((__int64)v4, v4->DirectoryTableBase);
+    KiLoadDirectoryTableBase(v4, v4->DirectoryTableBase);
   }
   result = v25;
   _InterlockedDecrement(v25);

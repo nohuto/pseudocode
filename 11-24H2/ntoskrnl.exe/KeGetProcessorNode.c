@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall KeGetProcessorNode(__int64 a1)
+__int64 __fastcall KeGetProcessorNode(struct _KPRCB *a1)
 {
-  return KeNodeBlock[*(unsigned __int16 *)(*(_QWORD *)(a1 + 192) + 138LL)];
+  return KeNodeBlock[a1->SchedulerSubNode->Affinity.Reserved[0]];
 }

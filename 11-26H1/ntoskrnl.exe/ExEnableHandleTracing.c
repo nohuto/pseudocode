@@ -102,7 +102,7 @@ LABEL_18:
     *(_BYTE *)(a1 + 44) |= 1u;
   }
   CurrentThread = KeGetCurrentThread();
-  ExpLockHandleTableExclusive(a1, (__int64)CurrentThread, v13, v14);
+  ExpLockHandleTableExclusive(a1, CurrentThread, v13, v14);
   v16 = *(_DWORD **)(a1 + 96);
   *(_QWORD *)(a1 + 96) = v12;
   if ( v16 )

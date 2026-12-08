@@ -71,7 +71,7 @@ NTSTATUS NtMakePermanentObject(HANDLE Handle)
     if ( (v11 & 2) != 0
       || (v13 = *(v7 - 4), v13 != _InterlockedCompareExchange64((volatile signed __int64 *)v7 - 4, v12, v11)) )
     {
-      ExfReleasePushLock(v7 - 4);
+      ExfReleasePushLock((struct _LIST_ENTRY *)v7 - 2);
     }
     KeAbPostRelease((ULONG_PTR)(v7 - 4));
     KeLeaveCriticalRegion();

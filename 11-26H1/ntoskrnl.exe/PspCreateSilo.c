@@ -35,8 +35,8 @@ __int64 __fastcall PspCreateSilo(__int64 a1)
     }
     v2 = v6;
   }
-  PspLockJobExclusive(a1, (__int64)CurrentThread);
-  if ( PspJobHasChildren(a1) )
+  PspLockJobExclusive(a1, CurrentThread);
+  if ( PspJobHasChildren((PEJOB)a1) )
   {
     v4 = -1073740529;
   }
@@ -54,7 +54,7 @@ __int64 __fastcall PspCreateSilo(__int64 a1)
   {
     v4 = -1073741811;
   }
-  PspUnlockJobExclusive(a1, (__int64)CurrentThread);
+  PspUnlockJobExclusive(a1, CurrentThread);
   if ( v2 )
   {
     PspFreeStorage((_QWORD *)v2);

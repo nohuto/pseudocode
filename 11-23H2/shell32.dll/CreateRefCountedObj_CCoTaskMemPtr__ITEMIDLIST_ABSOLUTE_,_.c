@@ -19,6 +19,6 @@ __int64 *__fastcall CreateRefCountedObj<CCoTaskMemPtr<_ITEMIDLIST_ABSOLUTE>,>(__
     *v2 = &CRefCountedObject<CCoTaskMemPtr<_ITEMIDLIST_ABSOLUTE>>::`vftable';
   }
   *a1 = (__int64)v2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a1);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)a1);
   return a1;
 }

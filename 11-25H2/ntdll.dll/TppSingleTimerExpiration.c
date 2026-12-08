@@ -29,7 +29,7 @@ signed __int32 __fastcall TppSingleTimerExpiration(_RTL_SRWLOCK *BaseAddress, PR
   __int64 Ptr_high; // rax
   signed __int32 result; // eax
   __int64 (__fastcall *v14)(_RTL_SRWLOCK *); // rax
-  __int64 v15; // rdx
+  signed __int64 v15; // rdx
   __int64 **Value; // rdi
   __int64 v17; // rcx
 

@@ -12,10 +12,10 @@
 
 __int64 __fastcall MiReturnPagedPoolLockCharge(__int64 a1, unsigned __int64 a2)
 {
-  __int64 v3; // rdi
+  unsigned __int64 v3; // rdi
   __int64 v4; // rbx
   __int64 result; // rax
-  unsigned int v6; // [rsp+38h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v6; // [rsp+38h] [rbp+10h] BYREF
 
   v3 = a2 & 1;
   if ( (a2 & 1) == 0 && qword_140E2DB00 && (a2 & 0x10) == 0 )
@@ -28,7 +28,7 @@ __int64 __fastcall MiReturnPagedPoolLockCharge(__int64 a1, unsigned __int64 a2)
   {
     if ( v3 )
     {
-      v6 = 0;
+      v6.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 24), 0x3FuLL) )
       {
         do

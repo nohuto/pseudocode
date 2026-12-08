@@ -18,18 +18,18 @@
  *     TxfSetupTransactionContextFromCcb
  */
 
-__int64 __fastcall NtfsCommonQuerySecurityInfo(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsCommonQuerySecurityInfo(__int64 a1, PIRP a2)
 {
   int v3; // r14d
-  __int64 v4; // r13
-  __int64 v5; // rsi
-  __int64 v6; // rdi
+  _FILE_OBJECT *FileObject; // r13
+  _QWORD *FsContext; // rsi
+  __int64 FsContext2; // rdi
   _QWORD *v7; // r15
   int v8; // ecx
   int v9; // r12d
   int v10; // ecx
   __int64 v11; // rcx
-  unsigned int *v12; // r12
+  ULONG *p_Options; // r12
   _IRP *v13; // r13
   PVOID v14; // rax
   signed int Security; // eax
@@ -39,26 +39,26 @@ __int64 __fastcall NtfsCommonQuerySecurityInfo(__int64 a1, __int64 a2)
   bool v19; // sf
   int v21; // [rsp+34h] [rbp-54h]
   int v22; // [rsp+38h] [rbp-50h]
-  __int64 v23; // [rsp+40h] [rbp-48h]
+  _IO_STACK_LOCATION *CurrentStackLocation; // [rsp+40h] [rbp-48h]
 
   v3 = 0;
   v22 = 0;
-  v23 = *(_QWORD *)(a2 + 184);
-  v4 = *(_QWORD *)(v23 + 48);
-  v5 = *(_QWORD *)(v4 + 24);
-  if ( v5 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( FsContext )
   {
-    v6 = *(_QWORD *)(v4 + 32);
-    v7 = *(_QWORD **)(v5 + 176);
-    v8 = *(_DWORD *)(*(_QWORD *)(v5 + 184) + 4LL);
-    if ( (v8 & 1) == 0 && (!v6 || *(_BYTE *)(v6 + 88) != 4 || (v8 & 2) == 0) )
+    FsContext2 = (__int64)FileObject->FsContext2;
+    v7 = (_QWORD *)FsContext[22];
+    v8 = *(_DWORD *)(FsContext[23] + 4LL);
+    if ( (v8 & 1) == 0 && (!FsContext2 || *(_BYTE *)(FsContext2 + 88) != 4 || (v8 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, 0xC000026E, 0LL, 0LL, 0LL);
     }
     v9 = 1;
-    if ( v6 )
+    if ( FsContext2 )
     {
-      v10 = *(unsigned __int8 *)(v6 + 88);
+      v10 = *(unsigned __int8 *)(FsContext2 + 88);
     }
     else
     {
@@ -67,7 +67,7 @@ __int64 __fastcall NtfsCommonQuerySecurityInfo(__int64 a1, __int64 a2)
   }
   else
   {
-    v6 = 0LL;
+    FsContext2 = 0LL;
     v7 = 0LL;
     v9 = 1;
     v10 = 1;
@@ -75,14 +75,14 @@ __int64 __fastcall NtfsCommonQuerySecurityInfo(__int64 a1, __int64 a2)
   if ( ((v10 - 2) & 0xFFFFFFFA) == 0 && v10 != 7 )
   {
     NtfsAcquireSharedFcb(a1, (__int64)v7, 0LL, 0);
-    if ( v6 && *(int *)(v6 + 4) >= 0 )
+    if ( FsContext2 && *(int *)(FsContext2 + 4) >= 0 )
     {
-      v21 = TxfSetupTransactionContextFromCcb(a1, v4, 0, 0, 0LL);
+      v21 = TxfSetupTransactionContextFromCcb(a1, FileObject, 0, 0, 0LL);
       if ( v21 )
       {
         goto LABEL_35;
       }
-      v11 = *(_QWORD *)(v6 + 80);
+      v11 = *(_QWORD *)(FsContext2 + 80);
       if ( !v11 || (*(_DWORD *)(v11 + 4) & 2) == 0 || !*(_DWORD *)(v11 + 36) )
       {
         v9 = 0;
@@ -94,25 +94,31 @@ __int64 __fastcall NtfsCommonQuerySecurityInfo(__int64 a1, __int64 a2)
       NtfsReleaseFcbEx(a1, (__int64)v7, 0);
       NtfsAcquireExclusiveFcb(a1, (__int64)v7, 0LL, 0);
     }
-    if ( (*(_DWORD *)(v5 + 496) & 0x10000) == 0 )
+    if ( (FsContext[62] & 0x10000) == 0 )
     {
-      v12 = (unsigned int *)(v23 + 16);
-      v13 = (_IRP *)a2;
+      p_Options = &CurrentStackLocation->Parameters.Create.Options;
+      v13 = a2;
       v14 = NtfsMapUserBuffer(a2, 16);
-      Security = NtfsQuerySecurity((_LIST_ENTRY *)a1, v6, v7, (ULONG *)(v23 + 8), v14, (PULONG)(v23 + 16));
+      Security = NtfsQuerySecurity(
+                   (_LIST_ENTRY *)a1,
+                   FsContext2,
+                   v7,
+                   (ULONG *)&CurrentStackLocation->Parameters,
+                   v14,
+                   &CurrentStackLocation->Parameters.Create.Options);
       v21 = Security;
       if ( Security < 0 )
       {
         if ( Security == -1073741789 )
         {
-          *(_QWORD *)(a2 + 56) = *v12;
+          a2->IoStatus.Information = *p_Options;
           Security = -2147483643;
           v21 = -2147483643;
         }
       }
       else
       {
-        *(_QWORD *)(a2 + 56) = *v12;
+        a2->IoStatus.Information = *p_Options;
       }
       v16 = *(_QWORD *)(a1 + 136);
       if ( a1 != v16 && *(_BYTE *)(a1 + 28) == 3 )
@@ -146,12 +152,12 @@ __int64 __fastcall NtfsCommonQuerySecurityInfo(__int64 a1, __int64 a2)
     }
     v21 = -1073741202;
 LABEL_35:
-    v13 = (_IRP *)a2;
+    v13 = a2;
 LABEL_39:
     NtfsReleaseFcbEx(a1, (__int64)v7, 0);
     if ( v22 )
     {
-      TxfDereferenceForDefaultReader(v6);
+      TxfDereferenceForDefaultReader(FsContext2);
     }
     goto LABEL_41;
   }
@@ -160,7 +166,7 @@ LABEL_39:
     NtfsStatusTraceAndDebugInternal(0LL, 0xC000000D, 0x200074u);
   }
   v21 = -1073741811;
-  v13 = (_IRP *)a2;
+  v13 = a2;
 LABEL_41:
   if ( !NtfsStatusDebugFlags )
   {

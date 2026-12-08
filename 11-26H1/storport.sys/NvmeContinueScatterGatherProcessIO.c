@@ -40,7 +40,7 @@ void __fastcall NvmeContinueScatterGatherProcessIO(__int64 a1, __int64 a2, __int
   __int64 v24; // rax
   __int64 v25; // rbx
   __int64 v26; // rcx
-  unsigned __int8 v27; // bl
+  __int64 v27; // rbx
   KIRQL v28; // r13
   __int64 v29; // rax
   __int64 v30; // rbx
@@ -135,7 +135,7 @@ LABEL_14:
           QuadPart = v7->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
           v23 = *(_DWORD *)(QuadPart + 112);
           FreeAllSglAndContextInChainedSplitIoContext(v34, QuadPart);
-          FreeNVMeChainedIoSplitContext(v34, v8, QuadPart, (__int64)v7);
+          FreeNVMeChainedIoSplitContext(v34, v8, QuadPart, v7);
           v7->IoStatus.Information = 0LL;
           v7->IoStatus.Status = v23;
           IofCompleteRequest(v7, 0);
@@ -165,12 +165,12 @@ LABEL_34:
         (*(void (__fastcall **)(_QWORD, __int64, _QWORD))(*(_QWORD *)(*(_QWORD *)(v36 + 1160) + 8LL) + 96LL))(
           *(_QWORD *)(v36 + 1160),
           v38,
-          v27 ^ 1u);
+          (unsigned __int8)v27 ^ 1u);
         if ( v28 < 2u )
         {
           KeLowerIrql(v28);
         }
-        FreeNVMeSGLBufferContext(v34, a4, 1);
+        FreeNVMeSGLBufferContext(v34, (_IRP *)a4, 1);
         v7->IoStatus.Information = 0LL;
         v7->IoStatus.Status = v12;
         IofCompleteRequest(v7, 0);

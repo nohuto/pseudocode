@@ -56,7 +56,7 @@ NTSTATUS NtAllocateReserveObject(
     if ( (_DWORD)v3 == 1 )
     {
       v8[6] = 4;
-      *((_QWORD *)v8 + 8) = &PspIoMiniPacketCallbackRoutine;
+      *((_QWORD *)v8 + 8) = PspIoMiniPacketCallbackRoutine;
       *((_QWORD *)v8 + 9) = v8;
       *((_BYTE *)v8 + 80) = 0;
     }

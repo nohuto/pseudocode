@@ -38,7 +38,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSaDeviceOnMicrophoneEndpoi
   unsigned int v15; // ebx
   const char *v16; // r9
   __int64 result; // rax
-  volatile signed __int32 *v18; // rbx
+  _RTL_CRITICAL_SECTION *v18; // rbx
   int v19; // eax
   unsigned int v20; // esi
   int v21; // eax
@@ -83,11 +83,11 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateSaDeviceOnMicrophoneEndpoi
           (const char *)(unsigned int)EndpointStore);
         if ( v32[0] )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v32[0]);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v32[0]);
         }
         return v15;
       }
-      v18 = (volatile signed __int32 *)v32[0];
+      v18 = (_RTL_CRITICAL_SECTION *)v32[0];
       (*(void (__fastcall **)(_QWORD, LPCRITICAL_SECTION *))(**((_QWORD **)v32[0] + 13) + 120LL))(
         *((_QWORD *)v32[0] + 13),
         &lpCriticalSection);

@@ -18,14 +18,14 @@ __int64 __fastcall Platform::Agile<WindowsInternal::ComposableShell::Experiences
         __int64 a1,
         __int64 a2)
 {
-  __int64 v4; // rbx
+  struct IUnknown *v4; // rbx
   __int64 v5; // rcx
   __int64 result; // rax
   __int64 v7; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = __abi_winrt_ptr_ctor(*(_QWORD *)a1);
+  v4 = (struct IUnknown *)__abi_winrt_ptr_ctor(*(struct IUnknown **)a1);
   __abi_winrt_ptr_assign((_QWORD *)a1, *(_QWORD *)a2);
-  __abi_winrt_ptr_assign((_QWORD *)a2, v4);
+  __abi_winrt_ptr_assign((_QWORD *)a2, (__int64)v4);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v4);
   Microsoft::WRL::ComPtr<CFrameApplicationPresentation>::ComPtr<CFrameApplicationPresentation>(&v7, (_QWORD *)(a1 + 8));
   Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)(a1 + 8), (_QWORD *)(a2 + 8));

@@ -35,18 +35,18 @@ __int64 __fastcall BtlPreAcquireSharedAccess__CCD_BTL_ACTIVE_PATHS_COLLECTOR::_C
 {
   int v4; // eax
   __int64 v5; // rcx
-  DMMVIDPNTOPOLOGY *v6; // rdi
+  __int64 v6; // rdi
   __int64 v7; // rsi
   VIDPN_MGR *v8; // rsi
   int ClientVidPnFromLastClientCommitedVidPn; // eax
-  struct DMMVIDPN *v10; // rbx
-  int v11; // eax
+  _LIST_ENTRY *Flink; // rbx
+  int ClientVidPn; // eax
   __int64 v12; // rax
   unsigned int v13; // ecx
   __int64 v14; // rbx
   __int64 v15; // r13
   __int64 v16; // r13
-  struct DMMVIDPNTOPOLOGY *v17; // rdi
+  _LIST_ENTRY *Blink; // rdi
   int v18; // eax
   struct DMMVIDPNPRESENTPATH *Path; // rax
   __int64 v20; // r9
@@ -67,25 +67,23 @@ __int64 __fastcall BtlPreAcquireSharedAccess__CCD_BTL_ACTIVE_PATHS_COLLECTOR::_C
   __int64 v36; // r15
   __int64 v37; // [rsp+20h] [rbp-E0h]
   unsigned int v38; // [rsp+50h] [rbp-B0h]
-  struct DMMVIDPN *v39; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v40; // [rsp+60h] [rbp-A0h] BYREF
-  unsigned int v41; // [rsp+68h] [rbp-98h]
-  __int64 v42; // [rsp+70h] [rbp-90h] BYREF
-  DMMVIDPNTOPOLOGY *v43; // [rsp+78h] [rbp-88h]
-  __int64 v44; // [rsp+80h] [rbp-80h] BYREF
-  DMMVIDPNTOPOLOGY *v45; // [rsp+88h] [rbp-78h]
-  _BYTE v46[8]; // [rsp+90h] [rbp-70h] BYREF
-  struct DXGADAPTER *v47; // [rsp+98h] [rbp-68h]
-  char v48; // [rsp+A0h] [rbp-60h]
-  _BYTE v49[24]; // [rsp+A8h] [rbp-58h] BYREF
-  _BYTE v50[144]; // [rsp+C0h] [rbp-40h] BYREF
+  _LIST_ENTRY v39; // [rsp+58h] [rbp-A8h] BYREF
+  unsigned int v40; // [rsp+68h] [rbp-98h]
+  _LIST_ENTRY v41; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v42; // [rsp+80h] [rbp-80h] BYREF
+  DMMVIDPNTOPOLOGY *v43; // [rsp+88h] [rbp-78h]
+  _BYTE v44[8]; // [rsp+90h] [rbp-70h] BYREF
+  struct DXGADAPTER *v45; // [rsp+98h] [rbp-68h]
+  char v46; // [rsp+A0h] [rbp-60h]
+  _BYTE v47[24]; // [rsp+A8h] [rbp-58h] BYREF
+  _BYTE v48[144]; // [rsp+C0h] [rbp-40h] BYREF
 
-  v47 = a1;
-  v48 = 0;
-  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v46);
-  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v46);
-  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v50, a1, 0LL);
-  v4 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v50, 0LL);
+  v45 = a1;
+  v46 = 0;
+  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v44);
+  DXGADAPTERSTOPRESETLOCKSHARED::Acquire((DXGADAPTERSTOPRESETLOCKSHARED *)v44);
+  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v48, a1, 0LL);
+  v4 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v48, 0LL);
   LODWORD(v6) = v4;
   if ( v4 < 0 )
   {
@@ -109,10 +107,10 @@ LABEL_39:
     goto LABEL_32;
   }
   v8 = *(VIDPN_MGR **)(v7 + 104);
-  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v40, (__int64)v8);
-  v39 = 0LL;
+  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v39.Blink, (__int64)v8);
+  v39.Flink = 0LL;
   ClientVidPnFromLastClientCommitedVidPn = VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(v8, (__int64 *)&v39);
-  v6 = (DMMVIDPNTOPOLOGY *)ClientVidPnFromLastClientCommitedVidPn;
+  v6 = ClientVidPnFromLastClientCommitedVidPn;
   if ( ClientVidPnFromLastClientCommitedVidPn < 0 )
   {
     if ( !*((_QWORD *)v8 + 1) )
@@ -127,7 +125,7 @@ LABEL_39:
     }
     WdLogSingleEntry5(
       2LL,
-      (__int64)v6,
+      v6,
       (__int64)v8,
       *(_QWORD *)this,
       *(int *)(*(_QWORD *)(*((_QWORD *)v8 + 1) + 16LL) + 408LL),
@@ -148,16 +146,16 @@ LABEL_39:
       0xFFFFFFFFLL,
       L"Failed to create copy of the client VidPN from last-client committed vidpn. (Status = 0x%I64x, pVidPnMgr = 0x%I64x"
        ", m_pTopology = 0x%I64x, i_pAdapter->GetLuid() = 0x%I64x%08I64x)",
-      (__int64)v6,
+      v6,
       (__int64)v8,
       *(_QWORD *)this,
       *(int *)(*(_QWORD *)(*((_QWORD *)v8 + 1) + 16LL) + 408LL),
       v27);
     goto LABEL_53;
   }
-  v10 = v39;
-  v45 = (struct DMMVIDPN *)((char *)v39 + 96);
-  if ( v39 == (struct DMMVIDPN *)-96LL )
+  Flink = v39.Flink;
+  v43 = (DMMVIDPNTOPOLOGY *)&v39.Flink[6];
+  if ( v39.Flink == (_LIST_ENTRY *)-96LL )
   {
     if ( !*((_QWORD *)v8 + 1) )
     {
@@ -173,7 +171,7 @@ LABEL_39:
     v31 = 3LL;
     goto LABEL_60;
   }
-  LODWORD(v6) = CCD_BTL_ACTIVE_PATHS_COLLECTOR::_ProcessVidPn(this, v39, 1);
+  LODWORD(v6) = CCD_BTL_ACTIVE_PATHS_COLLECTOR::_ProcessVidPn(this, (struct DMMVIDPN *)v39.Flink, 1);
   if ( (int)v6 < 0 )
   {
     if ( !*((_QWORD *)v8 + 1) )
@@ -189,13 +187,13 @@ LABEL_39:
     v30 = *(int *)(*(_QWORD *)(*((_QWORD *)v8 + 1) + 16LL) + 408LL);
     v31 = 2LL;
 LABEL_60:
-    WdLogSingleEntry5(v31, (__int64)v10, (__int64)this, *(_QWORD *)this, v30, v29);
+    WdLogSingleEntry5(v31, (__int64)Flink, (__int64)this, *(_QWORD *)this, v30, v29);
     goto LABEL_53;
   }
-  v42 = 0LL;
-  v11 = VIDPN_MGR::CreateClientVidPn(v8, &v42);
-  v6 = (DMMVIDPNTOPOLOGY *)v11;
-  if ( v11 < 0 )
+  v41.Flink = 0LL;
+  ClientVidPn = VIDPN_MGR::CreateClientVidPn(v8, (__int64 *)&v41);
+  v6 = ClientVidPn;
+  if ( ClientVidPn < 0 )
   {
     if ( !*((_QWORD *)v8 + 1) )
     {
@@ -209,15 +207,15 @@ LABEL_60:
     }
     WdLogSingleEntry5(
       2LL,
-      (__int64)v6,
+      v6,
       (__int64)v8,
       *(_QWORD *)this,
       *(int *)(*(_QWORD *)(*((_QWORD *)v8 + 1) + 16LL) + 408LL),
       v34);
     goto LABEL_52;
   }
-  v43 = (DMMVIDPNTOPOLOGY *)(v42 + 96);
-  if ( v42 == -96 )
+  v41.Blink = v41.Flink + 6;
+  if ( v41.Flink == (_LIST_ENTRY *)-96LL )
   {
     if ( !*((_QWORD *)v8 + 1) )
     {
@@ -237,17 +235,17 @@ LABEL_60:
       *(int *)(*(_QWORD *)(*((_QWORD *)v8 + 1) + 16LL) + 408LL),
       v36);
 LABEL_52:
-    auto_rc<DMMVIDPN>::reset(&v42, 0LL);
+    auto_rc<DMMVIDPN>::reset(&v41, 0LL);
 LABEL_53:
-    auto_rc<DMMVIDPN>::reset((__int64 *)&v39, 0LL);
-    EXCLUSIVEACCESS<VIDPN_MGR>::~EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v40);
+    auto_rc<DMMVIDPN>::reset(&v39, 0LL);
+    EXCLUSIVEACCESS<VIDPN_MGR>::~EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v39.Blink);
     goto LABEL_32;
   }
   _InterlockedAdd((volatile signed __int32 *)(*((_QWORD *)v8 + 15) + 72LL), 1u);
   v12 = *((_QWORD *)a1 + 365);
   v13 = 0;
   v14 = *((_QWORD *)v8 + 15);
-  v44 = v14;
+  v42 = v14;
   v38 = 0;
   if ( *(_DWORD *)(v12 + 96) )
   {
@@ -259,11 +257,11 @@ LABEL_53:
         v16 = v15 - 8;
         while ( v16 )
         {
-          v41 = *(_DWORD *)(v16 + 24);
-          if ( !DMMVIDPNTOPOLOGY::FindPath(v45, v13, v41) && (*(_DWORD *)(v16 + 84) != 15 || *(_QWORD *)(v16 + 112)) )
+          v40 = *(_DWORD *)(v16 + 24);
+          if ( !DMMVIDPNTOPOLOGY::FindPath(v43, v13, v40) && (*(_DWORD *)(v16 + 84) != 15 || *(_QWORD *)(v16 + 112)) )
           {
-            v17 = v43;
-            if ( *((_QWORD *)v43 + 5) )
+            Blink = v41.Blink;
+            if ( v41.Blink[2].Blink )
             {
               WdLogSingleEntry1(1LL, 823LL);
               DxgkLogInternalTriageEvent(
@@ -279,14 +277,14 @@ LABEL_53:
             }
             v18 = VIDPN_MGR::AddPathToVidPnTopology(
                     v8,
-                    v17,
+                    (struct DMMVIDPNTOPOLOGY *const)Blink,
                     v38,
-                    v41,
+                    v40,
                     (enum _D3DKMDT_VIDPN_PRESENT_PATH_IMPORTANCE)255,
                     0xFFFFu,
                     0,
                     D3DKMDT_MCC_IGNORE);
-            v6 = (DMMVIDPNTOPOLOGY *)v18;
+            v6 = v18;
             if ( v18 == -1071774975 )
             {
               LODWORD(v6) = 0;
@@ -301,16 +299,16 @@ LABEL_53:
                   0x40000LL,
                   0xFFFFFFFFLL,
                   L"AddPathToVidPnTopology() failed. (Status = 0x%I64x)",
-                  (__int64)v6,
+                  v6,
                   0LL,
                   0LL,
                   0LL,
                   0LL);
-                auto_rc<DMMVIDEOPRESENTTARGETSET const>::~auto_rc<DMMVIDEOPRESENTTARGETSET const>(&v44);
+                auto_rc<DMMVIDEOPRESENTTARGETSET const>::~auto_rc<DMMVIDEOPRESENTTARGETSET const>(&v42);
                 goto LABEL_52;
               }
-              v6 = v43;
-              if ( *((_QWORD *)v43 + 5) != 1LL )
+              v6 = (__int64)v41.Blink;
+              if ( v41.Blink[2].Blink != (_LIST_ENTRY *)1 )
               {
                 WdLogSingleEntry1(1LL, 854LL);
                 DxgkLogInternalTriageEvent(
@@ -324,25 +322,25 @@ LABEL_53:
                   0LL,
                   0LL);
               }
-              Path = DMMVIDPNTOPOLOGY::FindPath(v6, v38, v41);
+              Path = DMMVIDPNTOPOLOGY::FindPath((DMMVIDPNTOPOLOGY *)v6, v38, v40);
               LODWORD(v6) = CCD_BTL_ACTIVE_PATHS_COLLECTOR::_ProcessVidPnPath(this, (ADAPTER_DISPLAY **)a1, Path, 0, 0);
               if ( (int)v6 < 0 )
               {
-                auto_rc<DMMVIDEOPRESENTTARGETSET const>::~auto_rc<DMMVIDEOPRESENTTARGETSET const>(&v44);
-                auto_rc<DMMVIDPN>::reset(&v42, 0LL);
-                auto_rc<DMMVIDPN>::reset((__int64 *)&v39, 0LL);
-                EXCLUSIVEACCESS<VIDPN_MGR>::~EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v40);
+                auto_rc<DMMVIDEOPRESENTTARGETSET const>::~auto_rc<DMMVIDEOPRESENTTARGETSET const>(&v42);
+                auto_rc<DMMVIDPN>::reset(&v41, 0LL);
+                auto_rc<DMMVIDPN>::reset(&v39, 0LL);
+                EXCLUSIVEACCESS<VIDPN_MGR>::~EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v39.Blink);
                 goto LABEL_32;
               }
               ApplyPermissionWithinThisScope::ApplyPermissionWithinThisScope(
-                (__int64)v49,
-                (__int64)v43 + 56,
+                (__int64)v47,
+                (__int64)&v41.Blink[3].Blink,
                 2u,
                 v20,
                 v37,
                 255LL);
-              DMMVIDPNTOPOLOGY::RemovePath(v43, v38, v41, 0LL);
-              if ( *((_QWORD *)v43 + 5) )
+              DMMVIDPNTOPOLOGY::RemovePath((DMMVIDPNTOPOLOGY *)v41.Blink, v38, v40, 0LL);
+              if ( v41.Blink[2].Blink )
               {
                 WdLogSingleEntry1(1LL, 878LL);
                 DxgkLogInternalTriageEvent(
@@ -356,7 +354,7 @@ LABEL_53:
                   0LL,
                   0LL);
               }
-              ApplyPermissionWithinThisScope::~ApplyPermissionWithinThisScope((ApplyPermissionWithinThisScope *)v49);
+              ApplyPermissionWithinThisScope::~ApplyPermissionWithinThisScope((ApplyPermissionWithinThisScope *)v47);
             }
           }
           v21 = *(_QWORD *)(v16 + 8);
@@ -376,14 +374,14 @@ LABEL_53:
   {
     ReferenceCounted::Release((ReferenceCounted *)(v14 + 64));
   }
-  auto_rc<DMMVIDPN>::reset(&v42, 0LL);
-  auto_rc<DMMVIDPN>::reset((__int64 *)&v39, 0LL);
-  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v40 + 40));
+  auto_rc<DMMVIDPN>::reset(&v41, 0LL);
+  auto_rc<DMMVIDPN>::reset(&v39, 0LL);
+  DXGFASTMUTEX::Release((DXGFASTMUTEX *)&v39.Blink[2].Blink);
 LABEL_32:
-  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v50);
-  if ( v48 )
+  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v48);
+  if ( v46 )
   {
-    DXGADAPTERSTOPRESETLOCKSHARED::Release((DXGADAPTERSTOPRESETLOCKSHARED *)v46);
+    DXGADAPTERSTOPRESETLOCKSHARED::Release((DXGADAPTERSTOPRESETLOCKSHARED *)v44);
   }
   return (unsigned int)v6;
 }

@@ -25,7 +25,7 @@ __int64 __fastcall SpTextOut(
         struct _POINTL *a9,
         unsigned int a10)
 {
-  RECTL *p_rclBkGround; // r9
+  struct _RECTL *p_rclBkGround; // r9
   unsigned int v13; // edi
   unsigned int v14; // esi
   BOOL v15; // r12d

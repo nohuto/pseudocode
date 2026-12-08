@@ -102,7 +102,7 @@ LABEL_6:
     }
   }
   v43 = 0LL;
-  CTransitionVisualController::GetMonitorRectFromRect((const struct tagRECT *)((char *)this + 792), (__int64)&v43);
+  CTransitionVisualController::GetMonitorRectFromRect((const struct tagRECT *)((char *)this + 792), &v43);
   v9 = TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::Width((float *)&v43.left);
   v10 = (float)(v9 * 0.5) + *(float *)&v43.left;
   v11 = TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::Height((__int64)&v43);

@@ -414,7 +414,10 @@ LABEL_46:
     {
       goto LABEL_52;
     }
-    LODWORD(v21) = PiDqQueryEvaluateFilter(a1, *(_QWORD *)(*(_QWORD *)(v9 + 8) + 16LL), (bool *)&v52);
+    LODWORD(v21) = PiDqQueryEvaluateFilter(
+                     (struct _SECURITY_SUBJECT_CONTEXT *)a1,
+                     *(_QWORD *)(*(_QWORD *)(v9 + 8) + 16LL),
+                     (bool *)&v52);
     AddObjectToResultSet = v21;
     if ( (_DWORD)v21 != -1073741772 )
     {

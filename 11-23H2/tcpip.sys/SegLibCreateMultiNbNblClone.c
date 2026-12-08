@@ -222,7 +222,7 @@ __int64 __fastcall SegLibCreateMultiNbNblClone(
   *(_QWORD *)&v134[20] = v14;
   v22 = 0LL;
   v23 = 0;
-  v24 = SegLibPvtLsoInitialize((__int64)MaximumLength, (__int64)a2, v19, v20, 0LL, 0, 0);
+  v24 = SegLibPvtLsoInitialize((__int64)MaximumLength, a2, v19, v20, 0LL, 0, 0);
   if ( v24 < 0 )
   {
     goto LABEL_154;

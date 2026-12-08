@@ -34,11 +34,11 @@ __int64 __fastcall CApplicationManager::ReadBackgroundAudioTaskCapability(
         *a4 = 1;
       }
       if ( v8 < 0
-        && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v8);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x14u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v8);
         CoUninitialize();
         return (unsigned int)v7;
       }
@@ -49,11 +49,11 @@ __int64 __fastcall CApplicationManager::ReadBackgroundAudioTaskCapability(
       return (unsigned int)v7;
     }
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v7);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x15u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v7);
   }
   AudPolicyLogError("CApplicationManager::ReadBackgroundAudioTaskCapability", 1158, v7);
   return (unsigned int)v7;

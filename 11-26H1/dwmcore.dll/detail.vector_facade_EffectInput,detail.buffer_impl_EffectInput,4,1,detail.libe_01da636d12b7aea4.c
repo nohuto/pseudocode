@@ -43,7 +43,7 @@ CDrawListBitmap *__fastcall detail::vector_facade<EffectInput,detail::buffer_imp
   LPVOID v21; // rbx
   struct EffectInput *v22; // r8
   struct EffectInput *v23; // rdx
-  void *v24; // rcx
+  CDrawListBitmap *v24; // rcx
   __int64 v25; // r8
   __int128 v26; // [rsp+20h] [rbp-60h] BYREF
   __int64 v27; // [rsp+30h] [rbp-50h]
@@ -90,10 +90,10 @@ LABEL_14:
       v22,
       &v26);
     detail::destruct_range<EffectInput>(*(CDrawListBitmap **)a1, *(CDrawListBitmap **)(a1 + 8));
-    v24 = *(void **)a1;
+    v24 = *(CDrawListBitmap **)a1;
     *(_QWORD *)a1 = v21;
     v32 = 0LL;
-    if ( v24 == (void *)(a1 + 24) )
+    if ( v24 == (CDrawListBitmap *)(a1 + 24) )
     {
       v24 = 0LL;
     }

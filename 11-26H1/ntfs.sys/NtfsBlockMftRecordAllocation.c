@@ -142,13 +142,13 @@ char __fastcall NtfsBlockMftRecordAllocation(__int64 a1, __int64 *a2, unsigned i
     NtfsPinStream(a1, v14, (LARGE_INTEGER)v15, v17, &Bcb, (PVOID *)&BitMapBuffer);
     RtlInitializeBitMap(&BitMapHeader, BitMapBuffer, 8 * v17);
     v18 = 1;
-    v6 = NtfsAddDeallocatedRecords(v8, v7, v15, 1, (__int64)&BitMapHeader);
+    v6 = NtfsAddDeallocatedRecords(v8, v7, v15, 1, &BitMapHeader);
     v37 = v6;
     if ( !RtlAreBitsSet(&BitMapHeader, v16, 1u) )
     {
       if ( v6 )
       {
-        NtfsFreeBitmapBuffer(a1, (__int64)&BitMapHeader);
+        NtfsFreeBitmapBuffer(a1, &BitMapHeader);
         v37 = 0;
       }
       for ( i = *(_QWORD **)(a1 + 168); ; i = (_QWORD *)*i )
@@ -282,7 +282,7 @@ LABEL_59:
   }
   if ( v6 )
   {
-    NtfsFreeBitmapBuffer(a1, (__int64)&BitMapHeader);
+    NtfsFreeBitmapBuffer(a1, &BitMapHeader);
   }
   return v18;
 }

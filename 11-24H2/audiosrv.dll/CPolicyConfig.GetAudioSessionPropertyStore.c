@@ -21,7 +21,7 @@ __int64 __fastcall CPolicyConfig::GetAudioSessionPropertyStore(
         struct IAudioSessionInfo *a2,
         struct IPropertyStore **a3)
 {
-  __int64 *v3; // r14
+  struct IPropertyStore **v3; // r14
   _RTL_CRITICAL_SECTION *v5; // rdi
   const char *v6; // r9
   __int64 *v7; // r15
@@ -35,7 +35,7 @@ __int64 __fastcall CPolicyConfig::GetAudioSessionPropertyStore(
   __int64 v15; // rcx
   int v16; // eax
   unsigned int v17; // ebx
-  __int64 *v18; // rcx
+  struct IPropertyStore **v18; // rcx
   __int64 result; // rax
   __int64 *v20; // rax
   int v21; // eax
@@ -43,7 +43,7 @@ __int64 __fastcall CPolicyConfig::GetAudioSessionPropertyStore(
   __int64 *v23; // rdx
   char *v24; // rcx
   __int64 v25; // rcx
-  __int64 *v26; // rcx
+  struct IPropertyStore **v26; // rcx
   __int64 v27; // rcx
   __int64 *v28; // rcx
   int v29[2]; // [rsp+20h] [rbp-48h] BYREF
@@ -51,12 +51,12 @@ __int64 __fastcall CPolicyConfig::GetAudioSessionPropertyStore(
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
   __int64 v32; // [rsp+70h] [rbp+8h] BYREF
   struct IAudioSessionInfo *v33; // [rsp+78h] [rbp+10h] BYREF
-  __int64 *v34; // [rsp+80h] [rbp+18h] BYREF
+  struct IPropertyStore **v34; // [rsp+80h] [rbp+18h] BYREF
   __int64 *v35; // [rsp+88h] [rbp+20h] BYREF
 
-  v34 = (__int64 *)a3;
+  v34 = a3;
   v33 = a2;
-  v3 = (__int64 *)a3;
+  v3 = a3;
   v5 = (_RTL_CRITICAL_SECTION *)((char *)this + 24);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 24));
   *(_QWORD *)v29 = v5;
@@ -102,7 +102,7 @@ __int64 __fastcall CPolicyConfig::GetAudioSessionPropertyStore(
           if ( v13(v12, v14) )
           {
             v3 = v34;
-            (**(void (__fastcall ***)(__int64, GUID *, __int64 *))v32)(
+            (**(void (__fastcall ***)(__int64, GUID *, struct IPropertyStore **))v32)(
               v32,
               &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
               v34);
@@ -162,7 +162,7 @@ __int64 __fastcall CPolicyConfig::GetAudioSessionPropertyStore(
           if ( v34 )
           {
             v34 = 0LL;
-            (*(void (__fastcall **)(__int64 *))(*v18 + 16))(v18);
+            ((void (__fastcall *)(struct IPropertyStore **))(*v18)[2].lpVtbl)(v18);
           }
           if ( v5 )
           {
@@ -214,7 +214,10 @@ __int64 __fastcall CPolicyConfig::GetAudioSessionPropertyStore(
           (__int64)v24,
           &v32);
       }
-      (*(void (__fastcall **)(__int64 *, GUID *, __int64 *))*v34)(v34, &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, v3);
+      ((void (__fastcall *)(struct IPropertyStore **, GUID *, struct IPropertyStore **))(*v34)->lpVtbl)(
+        v34,
+        &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
+        v3);
       v25 = v32;
       if ( v32 )
       {
@@ -225,7 +228,7 @@ __int64 __fastcall CPolicyConfig::GetAudioSessionPropertyStore(
       if ( v34 )
       {
         v34 = 0LL;
-        (*(void (__fastcall **)(__int64 *))(*v26 + 16))(v26);
+        ((void (__fastcall *)(struct IPropertyStore **))(*v26)[2].lpVtbl)(v26);
       }
     }
     if ( v5 )
@@ -239,7 +242,7 @@ __int64 __fastcall CPolicyConfig::GetAudioSessionPropertyStore(
     LODWORD(v34) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x877,
-                     (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\policyconfig.cpp",
+                     (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\policyconfig.cpp",
                      v6);
     return (unsigned int)v34;
   }

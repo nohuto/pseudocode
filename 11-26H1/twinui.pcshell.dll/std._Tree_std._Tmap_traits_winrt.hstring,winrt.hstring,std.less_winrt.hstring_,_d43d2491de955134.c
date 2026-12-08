@@ -18,18 +18,21 @@ _QWORD *__fastcall std::_Tree<std::_Tmap_traits<winrt::hstring,winrt::hstring,st
   const wchar_t **v8; // rax
   int v9; // eax
   _QWORD *result; // rax
-  __int64 v11; // [rsp+20h] [rbp-38h] BYREF
-  _QWORD v12[2]; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v13; // [rsp+40h] [rbp-18h]
+  HSTRING_HEADER v11; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v12; // [rsp+40h] [rbp-18h]
 
   std::_Tree<std::_Tmap_traits<winrt::hstring,winrt::hstring,std::less<winrt::hstring>,std::allocator<std::pair<winrt::hstring const,winrt::hstring>>,0>>::_Find_lower_bound<winrt::hstring>(
     (__int64)a1,
-    v12,
+    &v11.Reserved.Reserved2[16],
     a3);
-  v6 = v13;
-  if ( *(_BYTE *)(v13 + 25)
-    || (v7 = *(__m128i *)winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)(v13 + 32), &v11),
-        v8 = (const wchar_t **)winrt::hstring::operator std::basic_string_view<unsigned short>(a3, v12),
+  v6 = v12;
+  if ( *(_BYTE *)(v12 + 25)
+    || (v7 = *(__m128i *)winrt::hstring::operator std::basic_string_view<unsigned short>(
+                           (RTL_SRWLOCK *)(v12 + 32),
+                           &v11),
+        v8 = (const wchar_t **)winrt::hstring::operator std::basic_string_view<unsigned short>(
+                                 (RTL_SRWLOCK *)a3,
+                                 (HSTRING_HEADER *)&v11.Reserved.Reserved2[16]),
         LOBYTE(v9) = std::_Traits_compare<std::char_traits<unsigned short>>(
                        *v8,
                        (size_t)v8[1],

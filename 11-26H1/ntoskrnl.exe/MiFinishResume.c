@@ -66,10 +66,10 @@ LONG __fastcall MiFinishResume(unsigned int a1, __int64 a2, __int64 a3, struct _
   _InterlockedAdd(&dword_140E36998, 0xFFFFFFFF);
   if ( v4 == 3 )
   {
-    MiLockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
     dword_140E2F068 = 0;
     KeFlushQueuedDpcs();
-    MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared((__int64)&MiSystemPartition, CurrentThread);
   }
   stru_140E2F088.Parameter = (void *)-1LL;
   return KeSetEvent(&stru_140E2F070, 0, 0);

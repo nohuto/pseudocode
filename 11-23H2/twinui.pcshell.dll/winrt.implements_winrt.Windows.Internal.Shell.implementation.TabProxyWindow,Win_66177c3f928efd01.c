@@ -31,7 +31,7 @@ __int64 *__fastcall winrt::implements<winrt::Windows::Internal::Shell::implement
   if ( a1 )
   {
     *a2 = a1;
-    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(a2);
+    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)a2);
   }
   return a2;
 }

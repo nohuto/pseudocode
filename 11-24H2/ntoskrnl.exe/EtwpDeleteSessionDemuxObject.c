@@ -21,8 +21,8 @@ void __fastcall EtwpDeleteSessionDemuxObject(_QWORD *a1)
   signed __int64 *v5; // rbx
   __int64 *v6; // rax
   __int64 *v7; // rbp
-  __int64 v8; // rcx
-  _QWORD *v9; // rax
+  _QWORD *v8; // rcx
+  _QWORD **v9; // rax
   signed __int64 v10; // rax
   signed __int64 v11; // rdx
   signed __int64 v12; // rtt
@@ -44,13 +44,13 @@ void __fastcall EtwpDeleteSessionDemuxObject(_QWORD *a1)
     {
       *((_BYTE *)v7 + 10) = 1;
     }
-    v8 = *a1;
-    if ( *(_QWORD **)(*a1 + 8LL) != a1 || (v9 = (_QWORD *)a1[1], (_QWORD *)*v9 != a1) )
+    v8 = (_QWORD *)*a1;
+    if ( *(_QWORD **)(*a1 + 8LL) != a1 || (v9 = (_QWORD **)a1[1], *v9 != a1) )
     {
       __fastfail(3u);
     }
     *v9 = v8;
-    *(_QWORD *)(v8 + 8) = v9;
+    v8[1] = v9;
     a1[3] = 0LL;
     if ( v1[1].Children[1] == (_RTL_BALANCED_NODE *)&v1[1].Right )
     {

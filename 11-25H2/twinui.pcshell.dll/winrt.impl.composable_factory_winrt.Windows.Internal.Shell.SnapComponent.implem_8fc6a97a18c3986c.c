@@ -34,7 +34,7 @@ _QWORD *__fastcall winrt::impl::composable_factory<winrt::Windows::Internal::She
     (winrt *)&v14,
     (struct IUnknown *)(((unsigned __int64)v7 + 16) & ((unsigned __int128)-(__int128)(unsigned __int64)v7 >> 64)),
     (char *)v7 + 16);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a3, (__int64 *)&v14);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a3, (__int64 *)&v14);
   if ( v14 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v14);

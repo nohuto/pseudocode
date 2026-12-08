@@ -30,9 +30,9 @@ __int64 __fastcall CVisualCapture::EnsureRenderTargets(CVisualCapture *this)
   int v12; // ebx
   struct IBitmapRealization *v13; // rcx
   int v14; // esi
-  struct IBitmapRealization *v15; // rcx
+  __int64 (__fastcall ***v15)(_QWORD, char *); // rcx
   unsigned int v16; // edi
-  __int64 v17; // rax
+  struct ID3D11Texture2D *v17; // rax
   signed __int32 v18; // eax
   __int64 v19; // rcx
   struct IRenderTargetBitmap *v20; // rbx
@@ -94,9 +94,9 @@ LABEL_16:
     v12 = DisplayId::All;
     v13 = (struct IBitmapRealization *)((char *)v5 + *(int *)(*((_QWORD *)v5 + 1) + 8LL) + 8);
     v14 = *(_DWORD *)((**(__int64 (__fastcall ***)(struct IBitmapRealization *, _QWORD *))v13)(v13, v39) + 8);
-    v15 = (struct IBitmapRealization *)((char *)v5 + *(int *)(*((_QWORD *)v5 + 1) + 8LL) + 8);
-    v16 = *(_DWORD *)((**(__int64 (__fastcall ***)(struct IBitmapRealization *, char *))v15)(v15, v40) + 4);
-    v17 = (**(__int64 (__fastcall ***)(__int64))v32)(v32);
+    v15 = (__int64 (__fastcall ***)(_QWORD, char *))((char *)v5 + *(int *)(*((_QWORD *)v5 + 1) + 8LL) + 8);
+    v16 = *(_DWORD *)((**v15)(v15, v40) + 4);
+    v17 = (struct ID3D11Texture2D *)(**(__int64 (__fastcall ***)(__int64))v32)(v32);
     v18 = CD3DDevice::CreateRenderTargetBitmap(v11, v17, v16, v14, v12, v37, &v31);
     v2 = v18;
     if ( v18 < 0 )

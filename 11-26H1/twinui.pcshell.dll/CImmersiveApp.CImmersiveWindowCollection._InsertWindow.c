@@ -19,7 +19,7 @@ __int64 __fastcall CImmersiveApp::CImmersiveWindowCollection::_InsertWindow(
         struct ITaskWindow *a2,
         unsigned __int64 a3)
 {
-  _QWORD *v6; // r15
+  CSplashScreen **v6; // r15
   struct ITaskWindow *v7; // rbx
   int RoomAt; // esi
   __int64 (__fastcall *v9)(struct ITaskWindow *, GUID *, __int64 *); // rbx
@@ -45,7 +45,7 @@ __int64 __fastcall CImmersiveApp::CImmersiveWindowCollection::_InsertWindow(
              (void *)a3);
   if ( RoomAt >= 0 )
   {
-    v15 = (_QWORD *)(*v6 + 8 * a3);
+    v15 = (_QWORD *)((char *)*v6 + 8 * a3);
     if ( v15 )
     {
       Microsoft::WRL::ComPtr<CFrameApplicationPresentation>::ComPtr<CFrameApplicationPresentation>(v15, &v18);

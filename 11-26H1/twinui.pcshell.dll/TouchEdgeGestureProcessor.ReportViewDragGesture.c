@@ -36,7 +36,7 @@ void __fastcall TouchEdgeGestureProcessor::ReportViewDragGesture(
   signed int v20; // [rsp+B0h] [rbp+30h] BYREF
   __int64 v21; // [rsp+B8h] [rbp+38h] BYREF
   __int64 v22; // [rsp+C0h] [rbp+40h] BYREF
-  __int64 v23; // [rsp+C8h] [rbp+48h] BYREF
+  struct IUnknown v23; // [rsp+C8h] [rbp+48h] BYREF
 
   v21 = 0LL;
   v6 = *(_QWORD *)a3;

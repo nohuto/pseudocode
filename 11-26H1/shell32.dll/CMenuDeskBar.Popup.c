@@ -89,7 +89,7 @@ __int64 __fastcall CMenuDeskBar::Popup(unsigned __int64 this, struct _POINTL *a2
           0LL);
       }
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppvOut);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppvOut);
     return (unsigned int)v12;
   }
 }

@@ -55,7 +55,7 @@ __int64 __fastcall CManipulationContext::OnHoverContact(__int64 a1, CInteraction
   v8 = 0LL;
   v26 = 0LL;
   v10 = 0;
-  if ( (*(unsigned int (__fastcall **)(_QWORD *, _QWORD, _QWORD))(v5 + 80))((_QWORD *)a2 + 9, a4, 0LL) )
+  if ( (*(unsigned int (__fastcall **)(char *, _QWORD, _QWORD))(v5 + 80))((char *)a2 + 72, a4, 0LL) )
   {
     Microsoft::WRL::ComPtr<CBaseExpression>::operator=((__int64 *)&v26, (__int64)a2);
     v8 = v26;

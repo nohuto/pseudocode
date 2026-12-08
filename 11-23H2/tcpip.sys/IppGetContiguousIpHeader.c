@@ -42,7 +42,7 @@ __int64 __fastcall IppGetContiguousIpHeader(__int64 a1, _NET_BUFFER **a2, ULONG 
     v13 = unk_1C0222703 < 0;
     goto LABEL_3;
   }
-  DataBufferIfSafe = NetioGetDataBufferIfSafe((__int64)*a2, v7, 1);
+  DataBufferIfSafe = NetioGetDataBufferIfSafe(*a2, v7, 1);
   v15 = *a2;
   *a5 = DataBufferIfSafe;
   if ( DataBufferIfSafe )

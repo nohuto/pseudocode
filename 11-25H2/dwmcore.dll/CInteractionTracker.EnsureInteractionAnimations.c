@@ -21,7 +21,7 @@
 __int64 __fastcall CInteractionTracker::EnsureInteractionAnimations(struct CComposition **this)
 {
   CScrollAnimation *v2; // rax
-  CScrollAnimation *v3; // rsi
+  struct CComposition *v3; // rsi
   CInteractionTrackerScaleAnimation *v4; // rcx
   DWORD v5; // r9d
   unsigned int v6; // ebx
@@ -44,11 +44,11 @@ __int64 __fastcall CInteractionTracker::EnsureInteractionAnimations(struct CComp
     }
     CScrollAnimation::CScrollAnimation(v2, this[3]);
     *(_QWORD *)v3 = &CInteractionTrackerScaleAnimation::`vftable';
-    CMotion::CMotion((CScrollAnimation *)((char *)v3 + 440));
+    CMotion::CMotion((struct CComposition *)((char *)v3 + 440));
     *((_QWORD *)v3 + 55) = &CScaleMotion::`vftable';
     if ( this[41] != v3 )
     {
-      (*(void (__fastcall **)(CScrollAnimation *))(*(_QWORD *)v3 + 8LL))(v3);
+      (*(void (__fastcall **)(struct CComposition *))(*(_QWORD *)v3 + 8LL))(v3);
       v15 = this[41];
       this[41] = v3;
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v15);

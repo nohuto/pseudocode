@@ -32,7 +32,7 @@ __int64 __fastcall RtlpProbeAssemblyStorageRootForAssembly(
   WCHAR *v13; // rbx
   _WORD *v14; // r15
   _WORD *v15; // rcx
-  unsigned __int16 v16; // r15
+  __int64 v16; // r15
   HANDLE ContainingDirectory; // rax
   NTSTATUS v18; // edi
   HANDLE *v19; // rcx
@@ -139,7 +139,7 @@ __int64 __fastcall RtlpProbeAssemblyStorageRootForAssembly(
   memmove(v14, *((const void **)BaseAddress + 1), *(unsigned __int16 *)BaseAddress);
   v15 = BaseAddress;
   *(_WORD *)((char *)v14 + *(unsigned __int16 *)BaseAddress) = 0;
-  v16 = *(_WORD *)a2 + *v15 + 2 * v24;
+  v16 = (unsigned __int16)(*(_WORD *)a2 + *v15 + 2 * v24);
   if ( !RtlDosPathNameToRelativeNtPathName_U(v13, &NtFileName, 0LL, &RelativeName) )
   {
     DbgPrintEx(0x33u, 0, "SXS: Attempt to translate DOS path name \"%S\" to NT format failed\n", v13);
@@ -191,12 +191,12 @@ __int64 __fastcall RtlpProbeAssemblyStorageRootForAssembly(
   {
     if ( v12 <= *(unsigned __int16 *)(v7 + 2) )
     {
-      memmove(*(void **)(v7 + 8), v13, v16);
+      memmove(*(void **)(v7 + 8), v13, (unsigned __int16)v16);
 LABEL_24:
       v19 = v29;
       v18 = 0;
       *a6 = v7;
-      *(_DWORD *)(*(_QWORD *)(v7 + 8) + v16) = 92;
+      *(_DWORD *)(*(_QWORD *)(v7 + 8) + (unsigned __int16)v16) = 92;
       *(_WORD *)*a6 = v16 + 2;
       *v19 = FileHandle;
       FileHandle = 0LL;
@@ -216,7 +216,7 @@ LABEL_50:
     *(_QWORD *)(a5 + 8) = StringRoutine;
     if ( StringRoutine )
     {
-      memmove(StringRoutine, v13, v16);
+      memmove(StringRoutine, v13, (unsigned __int16)v16);
       goto LABEL_50;
     }
     v18 = STATUS_NO_MEMORY;

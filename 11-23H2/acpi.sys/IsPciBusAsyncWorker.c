@@ -18,17 +18,17 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
 {
   char v5; // r15
   int v6; // esi
-  __int64 *v7; // rcx
+  _QWORD *v7; // rcx
   _BYTE *v8; // rax
   __int64 v9; // rdi
   __int64 v10; // rax
   _BYTE *v11; // rax
   int v12; // eax
-  __int64 v13; // r14
+  _QWORD *v13; // r14
   __int64 *v14; // rbp
   const char *v15; // rcx
   int v16; // eax
-  __int64 *v17; // rcx
+  _QWORD *v17; // rcx
   __int64 *v18; // rbp
   unsigned int v19; // edi
   void *v20; // rcx
@@ -37,11 +37,11 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
   int v24; // eax
   int v25; // eax
   int v26; // eax
-  __int64 *v27; // rcx
-  __int64 v28; // rax
+  __int64 v27; // rcx
+  volatile signed __int32 *v28; // rax
   volatile signed __int32 *v29; // rbp
   int v30; // ecx
-  __int64 *v31; // rdx
+  __int64 v31; // rdx
   __int64 v32; // rcx
   int v33; // eax
   int v34; // eax
@@ -51,7 +51,7 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
   v5 = 0;
   v6 = a2;
   _InterlockedIncrement((volatile signed __int32 *)a4 + 10);
-  v7 = (__int64 *)*a4;
+  v7 = (_QWORD *)*a4;
   if ( !*a4 )
   {
     goto LABEL_2;
@@ -60,7 +60,7 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
   {
     goto LABEL_2;
   }
-  v9 = *(_QWORD *)(*v7 + 104);
+  v9 = *(_QWORD *)(*v7 + 104LL);
   if ( !v9 )
   {
     goto LABEL_2;
@@ -73,7 +73,7 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
       v12 = *((_DWORD *)a4 + 2);
       if ( (v12 & 1) == 0 )
       {
-        v13 = (__int64)(a4 + 2);
+        v13 = a4 + 2;
         *((_DWORD *)a4 + 2) = v12 | 1;
         a4[2] = 0LL;
         v14 = AMLIGetNamedChild(v7, 1145653343);
@@ -87,7 +87,7 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
                  0,
                  (__int64)IsPciBusAsyncWorker,
                  (__int64)a4,
-                 v13,
+                 (__int64)v13,
                  0LL);
           AMLIDereferenceHandleEx((volatile signed __int32 *)v14);
           if ( v6 == 259 )
@@ -122,7 +122,7 @@ LABEL_21:
       v16 = *((_DWORD *)a4 + 2);
       if ( (v16 & 0x80u) == 0 )
       {
-        v17 = (__int64 *)*a4;
+        v17 = (_QWORD *)*a4;
         a4[3] = 0LL;
         *((_DWORD *)a4 + 2) = v16 | 0x80;
         v18 = AMLIGetNamedChild(v17, 1145652063);
@@ -201,16 +201,16 @@ LABEL_42:
         {
           goto LABEL_56;
         }
-        v27 = (__int64 *)*a4;
+        v27 = *a4;
         *((_DWORD *)a4 + 2) = v26 | 0x20;
-        v28 = AMLIGetParent((__int64)v27);
-        v29 = (volatile signed __int32 *)v28;
+        v28 = (volatile signed __int32 *)AMLIGetParent(v27);
+        v29 = v28;
         if ( !v28 )
         {
           v6 = -1073741661;
           goto LABEL_21;
         }
-        v6 = IsPciBusAsync(v28, IsPciBusAsyncWorker, a4, (char *)a4 + 36);
+        v6 = IsPciBusAsync(v28, (__int64)IsPciBusAsyncWorker, (__int64)a4, (_BYTE *)a4 + 36);
         AMLIDereferenceHandleEx(v29);
         if ( v6 != 259 )
         {
@@ -226,12 +226,12 @@ LABEL_56:
           v30 = *((_DWORD *)a4 + 2);
           if ( (v30 & 0x40) == 0 )
           {
-            v31 = (__int64 *)*a4;
+            v31 = *a4;
             v32 = v30 | 0x40u;
             *((_DWORD *)a4 + 2) = v32;
             v33 = PciConfigInternal(
                     v32,
-                    (__int64)v31,
+                    v31,
                     a3,
                     (__int64)a4,
                     (__int64)IsPciBusAsyncWorker,

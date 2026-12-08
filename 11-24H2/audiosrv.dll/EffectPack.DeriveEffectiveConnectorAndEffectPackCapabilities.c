@@ -121,7 +121,9 @@ LABEL_4:
       }
     }
     v39 = *v22;
-    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)this + 2000, &v39) )
+    if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
+                          (struct _GUID *)this + 125,
+                          &v39) )
     {
       v5 = -2147024882;
       v8 = 2453LL;

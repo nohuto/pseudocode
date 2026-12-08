@@ -55,14 +55,14 @@ __int64 SetUserChoiceAndHashUCCOverlay__lambda_8ae475174ef77ae8879de97baf49958a_
   HKEY__ v32; // [rsp+D8h] [rbp+67h] BYREF
   unsigned __int16 *v33; // [rsp+E0h] [rbp+6Fh] BYREF
   void *v34; // [rsp+E8h] [rbp+77h] BYREF
-  va_list va; // [rsp+E8h] [rbp+77h]
-  __int64 v36; // [rsp+F0h] [rbp+7Fh]
+  __int64 v35; // [rsp+F0h] [rbp+7Fh]
   va_list va1; // [rsp+F8h] [rbp+87h] BYREF
+  va_list va; // [rsp+E8h] [rbp+77h]
 
   va_start(va1, a4);
   va_start(va, a4);
   v34 = va_arg(va1, void *);
-  v36 = va_arg(va1, _QWORD);
+  v35 = va_arg(va1, _QWORD);
   v33 = a4;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_61772660>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61772660>::GetImpl'::`2'::impl);
   if ( (a3 & 0x20) != 0 )
@@ -132,7 +132,7 @@ __int64 SetUserChoiceAndHashUCCOverlay__lambda_8ae475174ef77ae8879de97baf49958a_
       tip2::test_data_control<tip2::details::merged_data<UserChoiceConsumerTipTests::_tip_HashRotationSetTipTest,UserChoiceConsumerTipTests::_tip_HashRotationSetTipTest>>::~test_data_control<tip2::details::merged_data<UserChoiceConsumerTipTests::_tip_HashRotationSetTipTest,UserChoiceConsumerTipTests::_tip_HashRotationSetTipTest>>(&v28);
       if ( unused == 2 )
       {
-        v22 = SetUserChoiceAndHash__lambda_8ae475174ef77ae8879de97baf49958a_(0LL, 0LL, v33, a1, a2, v36);
+        v22 = SetUserChoiceAndHash__lambda_8ae475174ef77ae8879de97baf49958a_(0LL, 0LL, v33, a1, a2, v35);
         v10 = v22;
         if ( v22 < 0 )
         {
@@ -162,7 +162,7 @@ __int64 SetUserChoiceAndHashUCCOverlay__lambda_8ae475174ef77ae8879de97baf49958a_
           wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void * (*)(void *),&void * LocalFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void * (*)(void *),&void * LocalFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v33);
           return v10;
         }
-        v23 = SetProgIdAndHashUCC__lambda_8ae475174ef77ae8879de97baf49958a_(v21, v20, v33, a1, a2, v36);
+        v23 = SetProgIdAndHashUCC__lambda_8ae475174ef77ae8879de97baf49958a_(v21, v20, v33, a1, a2, v35);
         v10 = v23;
         if ( v23 < 0 )
         {

@@ -20,7 +20,7 @@ __int64 __fastcall MRTUtils::AlignDefaultContextWithTileAttributes(
         enum DEVICE_SCALE_FACTOR *a4,
         const enum TILE_DUI_TEMPLATE *a5)
 {
-  struct IMrtResourceManager *v9; // r14
+  void *Reserved1; // r14
   __int64 (__fastcall *v10)(MRTUtils *, GUID *, __int64 *); // rbx
   __int64 v11; // rcx
   int v12; // ebx
@@ -29,12 +29,12 @@ __int64 __fastcall MRTUtils::AlignDefaultContextWithTileAttributes(
   _WORD *v16; // [rsp+30h] [rbp-30h] BYREF
   __int64 v17; // [rsp+38h] [rbp-28h]
   __int64 v18; // [rsp+40h] [rbp-20h]
-  _QWORD v19[3]; // [rsp+48h] [rbp-18h] BYREF
+  HSTRING_HEADER v19; // [rsp+48h] [rbp-18h] BYREF
   __int64 v20; // [rsp+90h] [rbp+30h] BYREF
 
   v20 = 0LL;
-  memset(v19, 0, sizeof(v19));
-  v9 = (struct IMrtResourceManager *)a2;
+  memset(&v19, 0, sizeof(v19));
+  Reserved1 = (void *)a2;
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
     McTemplateU0z_EventWriteTransfer(&MICROSOFT_TWINUI_PUBLISHER_Context, &CreateMRTResourceContext_Start, a2);
@@ -58,21 +58,21 @@ __int64 __fastcall MRTUtils::AlignDefaultContextWithTileAttributes(
         && v16
         && *v16
         && (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                  v19,
+                  &v19,
                   L"%s;%s",
                   a2) >= 0 )
       {
-        v9 = (struct IMrtResourceManager *)v19[0];
+        Reserved1 = v19.Reserved.Reserved1;
       }
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
     }
-    v12 = s_SetResourceContext(v20, (__int64)v9, (int *)a3, a4, a5);
+    v12 = s_SetResourceContext(v20, (__int64)Reserved1, (int *)a3, a4, a5);
   }
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
     McTemplateU0zq_EventWriteTransfer(v11, &CreateMRTResourceContext_Stop, a2, v12);
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v19);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v20);
   return (unsigned int)v12;
 }

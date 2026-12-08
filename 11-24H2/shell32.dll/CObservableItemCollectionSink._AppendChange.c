@@ -31,7 +31,7 @@ void __fastcall CObservableItemCollectionSink::_AppendChange(RTL_SRWLOCK *this, 
   PVOID v12; // rdi
   __int64 v13; // rbx
   PSRWLOCK SRWLock; // [rsp+20h] [rbp-28h] BYREF
-  RTL_SRWLOCK *v15; // [rsp+28h] [rbp-20h] BYREF
+  struct IShellItem v15; // [rsp+28h] [rbp-20h] BYREF
   __int64 v16; // [rsp+30h] [rbp-18h] BYREF
 
   Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&SRWLock, this + 12);
@@ -79,9 +79,9 @@ LABEL_12:
   if ( v5 )
   {
     SRWLock = this;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&SRWLock);
-    v15 = this;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v15);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)&SRWLock);
+    v15.lpVtbl = (struct IShellItemVtbl *)this;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v15);
     v12 = this[7].Ptr;
     Microsoft::WRL::Details::Make_CDispatchNotification__lambda_fbc298754eb7256a143bd2fe6002cc58_____lambda_fbc298754eb7256a143bd2fe6002cc58__const___(
       &v16,

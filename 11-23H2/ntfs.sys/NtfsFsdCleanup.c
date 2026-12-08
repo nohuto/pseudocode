@@ -28,7 +28,7 @@ __int64 __fastcall NtfsFsdCleanup(__int64 a1, _IRP *a2)
   int v7; // ebx
   __int64 v8; // r8
   int v9; // eax
-  __int64 CurrentStackLocation; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   __int64 v12; // [rsp+20h] [rbp-348h]
   unsigned __int64 HighLimit; // [rsp+38h] [rbp-330h] BYREF
   unsigned __int64 LowLimit[2]; // [rsp+40h] [rbp-328h] BYREF
@@ -53,7 +53,7 @@ __int64 __fastcall NtfsFsdCleanup(__int64 a1, _IRP *a2)
   }
   else
   {
-    VcbFromIrp = NtfsGetVcbFromIrp((__int64)a2);
+    VcbFromIrp = NtfsGetVcbFromIrp(a2);
     v6 = NtfsInitializeTopLevelIrp((__int64)v16, 0, VcbFromIrp);
     HighLimit = (unsigned __int64)v18;
     v7 = NtfsInitializeIrpContextInternal(a2, 1, 0, (__int64 *)&HighLimit);
@@ -104,9 +104,9 @@ __int64 __fastcall NtfsFsdCleanup(__int64 a1, _IRP *a2)
         }
         else if ( v7 == 871 )
         {
-          CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
-          *(_BYTE *)(CurrentStackLocation + 3) &= ~1u;
-          NtfsWaitForOplockCompletionEvent(CurrentStackLocation, a2, v8, (_KEVENT *)v18[13].Flink, v12, 0);
+          CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+          CurrentStackLocation->Control &= ~1u;
+          NtfsWaitForOplockCompletionEvent((__int64)CurrentStackLocation, a2, v8, (_KEVENT *)v18[13].Flink, v12, 0);
           v7 = 0;
         }
         NtfsPreRequestProcessingExtend((__int64)v18, v7);

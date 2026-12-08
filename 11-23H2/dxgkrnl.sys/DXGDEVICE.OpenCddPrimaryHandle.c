@@ -24,26 +24,25 @@ __int64 __fastcall DXGDEVICE::OpenCddPrimaryHandle(DXGDEVICE *this, unsigned int
   DXGADAPTER **v8; // rsi
   __int64 v9; // rax
   __int64 v10; // rdi
-  unsigned int CddPrimaryShareResourceHandle; // eax
+  D3DKMT_HANDLE CddPrimaryShareResourceHandle; // eax
   unsigned int v12; // r14d
-  __int64 v13; // r15
-  int v14; // r13d
-  unsigned int v15; // eax
+  __int64 TotalPrivateDriverDataSize; // r15
+  UINT ResourcePrivateDriverDataSize; // r13d
+  UINT v15; // eax
   __int64 v16; // rsi
   char *v17; // r12
-  int v18; // esi
+  UINT NumAllocations; // esi
   _BYTE *Pool2; // rax
   __int64 v21; // rax
   _QWORD *v22; // rdx
   __int64 v23; // rax
   int v24; // eax
   int v25; // [rsp+20h] [rbp-E0h]
-  __int128 v28; // [rsp+58h] [rbp-A8h] BYREF
-  __int128 v29; // [rsp+68h] [rbp-98h]
-  _QWORD v30[14]; // [rsp+80h] [rbp-80h] BYREF
+  struct _D3DKMT_QUERYRESOURCEINFO v28; // [rsp+58h] [rbp-A8h] BYREF
+  _QWORD v29[14]; // [rsp+80h] [rbp-80h] BYREF
   PVOID P; // [rsp+F0h] [rbp-10h]
-  _BYTE v32[320]; // [rsp+F8h] [rbp-8h] BYREF
-  int v33; // [rsp+238h] [rbp+138h]
+  _BYTE v31[320]; // [rsp+F8h] [rbp-8h] BYREF
+  UINT v32; // [rsp+238h] [rbp+138h]
 
   v4 = a4;
   v5 = a3;
@@ -125,47 +124,46 @@ __int64 __fastcall DXGDEVICE::OpenCddPrimaryHandle(DXGDEVICE *this, unsigned int
     v12 = CddPrimaryShareResourceHandle;
     if ( CddPrimaryShareResourceHandle )
     {
-      v28 = 0LL;
-      DWORD1(v28) = CddPrimaryShareResourceHandle;
-      v29 = 0LL;
+      memset(&v28, 0, sizeof(v28));
+      v28.hGlobalShare = CddPrimaryShareResourceHandle;
       if ( (int)DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(
                   (__int64)this,
                   &v28,
                   CddPrimaryShareResourceHandle) >= 0 )
       {
-        v13 = DWORD1(v29);
-        v14 = DWORD2(v29);
-        v15 = DWORD1(v29) + DWORD2(v29);
-        if ( (unsigned int)(DWORD1(v29) + DWORD2(v29)) >= DWORD1(v29) )
+        TotalPrivateDriverDataSize = v28.TotalPrivateDriverDataSize;
+        ResourcePrivateDriverDataSize = v28.ResourcePrivateDriverDataSize;
+        v15 = v28.TotalPrivateDriverDataSize + v28.ResourcePrivateDriverDataSize;
+        if ( v28.TotalPrivateDriverDataSize + v28.ResourcePrivateDriverDataSize >= v28.TotalPrivateDriverDataSize )
         {
           v16 = v15;
           v17 = (char *)operator new[](v15, 0x4B677844u, POOL_FLAG_PAGED);
           if ( v17 )
           {
-            memset(v30, 0, 0x48uLL);
+            memset(v29, 0, 0x48uLL);
             P = 0LL;
-            v33 = 0;
-            v18 = HIDWORD(v29);
-            if ( HIDWORD(v29) <= 4 )
+            v32 = 0;
+            NumAllocations = v28.NumAllocations;
+            if ( v28.NumAllocations <= 4 )
             {
-              Pool2 = v32;
-              P = v32;
-              if ( HIDWORD(v29) )
+              Pool2 = v31;
+              P = v31;
+              if ( v28.NumAllocations )
               {
-                memset(v32, 0, 80LL * HIDWORD(v29));
+                memset(v31, 0, 80LL * v28.NumAllocations);
                 Pool2 = P;
               }
             }
             else
             {
-              if ( 0xFFFFFFFFFFFFFFFFuLL / HIDWORD(v29) < 0x50 )
+              if ( 0xFFFFFFFFFFFFFFFFuLL / v28.NumAllocations < 0x50 )
               {
                 goto LABEL_27;
               }
-              Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 80LL * HIDWORD(v29), 'KgxD');
+              Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 80LL * v28.NumAllocations, 'KgxD');
               P = Pool2;
             }
-            v33 = v18;
+            v32 = NumAllocations;
             if ( !Pool2 )
             {
 LABEL_27:
@@ -181,7 +179,7 @@ LABEL_27:
                 0LL,
                 0LL);
               operator delete(v17);
-              if ( P != v32 )
+              if ( P != v31 )
               {
                 if ( P )
                 {
@@ -190,21 +188,21 @@ LABEL_27:
               }
               return 0LL;
             }
-            HIDWORD(v30[0]) = v12;
-            LODWORD(v30[1]) = v18;
-            v30[2] = Pool2;
-            if ( v14 )
+            HIDWORD(v29[0]) = v12;
+            LODWORD(v29[1]) = NumAllocations;
+            v29[2] = Pool2;
+            if ( ResourcePrivateDriverDataSize )
             {
-              v30[5] = &v17[v13];
+              v29[5] = &v17[TotalPrivateDriverDataSize];
             }
             else
             {
-              v30[5] = 0LL;
+              v29[5] = 0LL;
             }
-            LODWORD(v30[6]) = v14;
-            v30[7] = v17;
-            LODWORD(v30[8]) = v13;
-            if ( (_DWORD)v29 )
+            LODWORD(v29[6]) = ResourcePrivateDriverDataSize;
+            v29[7] = v17;
+            LODWORD(v29[8]) = TotalPrivateDriverDataSize;
+            if ( v28.PrivateRuntimeDataSize )
             {
               WdLogSingleEntry1(1LL, 9807LL);
               DxgkLogInternalTriageEvent(
@@ -217,11 +215,11 @@ LABEL_27:
                 0LL,
                 0LL,
                 0LL);
-              v12 = HIDWORD(v30[0]);
+              v12 = HIDWORD(v29[0]);
             }
             if ( (int)DXGDEVICE::OpenResource<_D3DKMT_OPENRESOURCE>(
                         this,
-                        (__int64)v30,
+                        (__int64)v29,
                         v12,
                         0LL,
                         0,
@@ -252,7 +250,7 @@ LABEL_27:
               }
             }
             operator delete(v17);
-            if ( P != v32 && P )
+            if ( P != v31 && P )
             {
               ExFreePoolWithTag(P, 0);
             }
@@ -312,18 +310,18 @@ LABEL_27:
   }
   if ( v5 )
   {
-    memset(v30, 0, 0x68uLL);
+    memset(v29, 0, 0x68uLL);
     v22 = (_QWORD *)*((_QWORD *)this + 2);
-    v30[7] = 1LL;
+    v29[7] = 1LL;
     LOBYTE(v25) = 0;
-    v30[2] = *(_QWORD *)(v22[2] + 2768LL);
+    v29[2] = *(_QWORD *)(v22[2] + 2768LL);
     v23 = *((_QWORD *)this + v10 + 83);
-    v30[3] = *(_QWORD *)(v22[2] + 2776LL);
+    v29[3] = *(_QWORD *)(v22[2] + 2776LL);
     v24 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD *, int, int))(*(_QWORD *)(v22[95] + 8LL) + 792LL))(
             v22[96],
             0LL,
             *(_QWORD *)(*(_QWORD *)(v23 + 24) + 24LL),
-            v30,
+            v29,
             v25,
             v4);
     if ( v24 < 0 )

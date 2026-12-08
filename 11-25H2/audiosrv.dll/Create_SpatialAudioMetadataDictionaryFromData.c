@@ -16,7 +16,7 @@ __int64 __fastcall Create_SpatialAudioMetadataDictionaryFromData(
         __int64 a4,
         _QWORD *a5)
 {
-  __int64 v5; // rdi
+  _QWORD *v5; // rdi
   unsigned int v6; // ebx
   unsigned __int8 *v7; // rdx
   int v8; // eax
@@ -31,7 +31,7 @@ __int64 __fastcall Create_SpatialAudioMetadataDictionaryFromData(
   v14 = a3;
   v13 = a2;
   v11 = 0LL;
-  v5 = (__int64)a5;
+  v5 = a5;
   if ( a5 )
   {
     *a5 = 0LL;
@@ -46,7 +46,9 @@ __int64 __fastcall Create_SpatialAudioMetadataDictionaryFromData(
     v6 = v8;
     if ( v8 >= 0 )
     {
-      v6 = Microsoft::WRL::ComPtr<SpatialAudioMetadataDictionary>::CopyTo<ISpatialAudioMetadataDictionary>(&v11, v5);
+      v6 = Microsoft::WRL::ComPtr<SpatialAudioMetadataDictionary>::CopyTo<ISpatialAudioMetadataDictionary>(
+             &v11,
+             (__int64)v5);
       goto LABEL_9;
     }
     if ( (unsigned int)dword_1801D22E8 > 2 )

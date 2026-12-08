@@ -17,7 +17,7 @@
 
 __int64 __fastcall MiUnmapLegacyAwePage(__int64 a1, unsigned __int64 a2, __int64 a3)
 {
-  unsigned __int64 *v5; // r14
+  _KPROCESS *v5; // r14
   unsigned __int64 v6; // rdi
   unsigned __int64 v7; // rsi
   unsigned __int64 v8; // rbx
@@ -27,10 +27,10 @@ __int64 __fastcall MiUnmapLegacyAwePage(__int64 a1, unsigned __int64 a2, __int64
   __int64 v14; // [rsp+78h] [rbp+20h] BYREF
 
   v14 = 0LL;
-  v5 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+  v5 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
   v6 = *(_QWORD *)(48 * a2 - 0x21FFFFFFFFF8LL);
   v7 = ((v6 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v13 = MiLockWorkingSetShared((__int64)v5);
+  v13 = MiLockWorkingSetShared(v5);
   MiLockPageTableInternal((__int64)v5, v7, 0);
   v8 = ZeroPte;
   v9 = 0;

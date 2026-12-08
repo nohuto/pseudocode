@@ -264,7 +264,7 @@ LABEL_20:
             }
           }
 LABEL_54:
-          SafeRelease<IViewSettings>((__int64 *)&v59);
+          SafeRelease<IViewSettings>((IUnknown *)&v59);
           CoTaskMemFree(v56);
           CoTaskMemFree(v58);
           goto LABEL_55;

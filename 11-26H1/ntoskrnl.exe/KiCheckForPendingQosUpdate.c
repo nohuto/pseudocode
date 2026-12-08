@@ -132,7 +132,7 @@ LABEL_14:
 LABEL_20:
           if ( (v7 != 0) != (v2 != 0) )
           {
-            KeUpdatePendingQosRequest((__int64)CurrentPrcb);
+            KeUpdatePendingQosRequest(CurrentPrcb);
           }
 LABEL_22:
           if ( v34 )
@@ -176,13 +176,13 @@ LABEL_19:
     CurrentPrcb->PowerState.RequestedQosClass = v6;
     if ( v11 )
     {
-      PpmPerfArbitratorApplyProcessorState((__int64)CurrentPrcb, 1u, 0);
+      PpmPerfArbitratorApplyProcessorState(CurrentPrcb, 1u, 0);
     }
     else
     {
       CurrentPrcb->PowerState.ResolvedQosClass = v6;
-      PpmHvSetVirtualProcessorQos((__int64)CurrentPrcb, v6);
-      PpmEventVpQosChange((__int64)CurrentPrcb);
+      PpmHvSetVirtualProcessorQos(CurrentPrcb, v6);
+      PpmEventVpQosChange(CurrentPrcb);
     }
     LOBYTE(CurrentPrcb->PrcbFlags.PrcbFlags) = v6;
     goto LABEL_14;
@@ -191,14 +191,14 @@ LABEL_19:
   PrcbFlagsReserved = CurrentPrcb->PrcbFlagsReserved;
   v22 = v19;
   if ( v20 == (unsigned __int8)PrcbFlagsReserved
-    || (v28 = PoSetProcessorQos((__int64)CurrentPrcb, v20), PrcbFlagsReserved = CurrentPrcb->PrcbFlagsReserved, v28) )
+    || (v28 = PoSetProcessorQos(CurrentPrcb, v20), PrcbFlagsReserved = CurrentPrcb->PrcbFlagsReserved, v28) )
   {
     PrcbFlagsReserved &= ~0x100u;
     CurrentPrcb->PrcbFlagsReserved = PrcbFlagsReserved;
   }
   if ( (PrcbFlagsReserved & 0x100) == 0 )
   {
-    KeUpdatePendingQosRequest((__int64)CurrentPrcb);
+    KeUpdatePendingQosRequest(CurrentPrcb);
   }
   if ( v22 )
   {

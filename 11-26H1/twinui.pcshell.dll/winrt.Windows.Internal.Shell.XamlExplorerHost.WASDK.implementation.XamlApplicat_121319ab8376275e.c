@@ -22,10 +22,10 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
 {
   _QWORD *v2; // rax
   HMODULE *v3; // rax
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   HMODULE *v5; // rax
   struct IUnknown v6; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v7; // [rsp+28h] [rbp-18h] BYREF
+  struct IUnknown v7; // [rsp+28h] [rbp-18h] BYREF
   __int64 (__fastcall ***v8)(_QWORD, void *, __int64 *); // [rsp+30h] [rbp-10h] BYREF
 
   winrt::WindowsUdk::ApplicationModel::AppExtensions::XamlExtensions::Current(&v8);
@@ -51,7 +51,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   v3 = (HMODULE *)WinUICohabitationFunctions::Instance();
   WinUICohabitationFunctions::WinAppSDKCohabitation_RegisterWASDKThreadWrapper(v3);
   BYTE1(v8) = 1;
-  v4 = (__int64 *)winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsXamlMetaDataProvider::XamlControlsXamlMetaDataProvider(&v6);
+  v4 = winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsXamlMetaDataProvider::XamlControlsXamlMetaDataProvider(&v6);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 7, v4);
   if ( v6.lpVtbl )
   {

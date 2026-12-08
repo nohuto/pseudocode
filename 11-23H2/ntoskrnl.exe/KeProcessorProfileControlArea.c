@@ -59,7 +59,7 @@ __int64 __fastcall KeProcessorProfileControlArea(__int64 a1, __int64 a2, char a3
     }
     SchedulerAssist[5] |= v9;
   }
-  if ( !KiIsIntelPebsSupported((__int64)KeGetCurrentPrcb(), a2) )
+  if ( !KiIsIntelPebsSupported(KeGetCurrentPrcb(), a2) )
   {
     *(_QWORD *)a1 = 0LL;
     v13 = -1073741637;

@@ -24,8 +24,8 @@ void __fastcall SmHwAcceleratorMgrHotRemoveAccelerator(ULONG_PTR BugCheckParamet
   _EX_RUNDOWN_REF *Count; // rsi
   unsigned int v11; // eax
   _EX_RUNDOWN_REF *j; // rdx
-  __int64 *v13; // r15
-  __int64 *v14; // r12
+  ULONG_PTR v13; // r15
+  _QWORD *v14; // r12
   struct _KTHREAD *v15; // rax
   __int64 *v16; // rax
   __int64 *v17; // r14
@@ -40,8 +40,8 @@ void __fastcall SmHwAcceleratorMgrHotRemoveAccelerator(ULONG_PTR BugCheckParamet
   PVOID *v26; // rax
   _EX_RUNDOWN_REF **v27; // rcx
   _EX_RUNDOWN_REF **v28; // rax
-  __int64 *v29; // r14
-  __int64 *v30; // r12
+  ULONG_PTR v29; // r14
+  ULONG_PTR v30; // r12
   __int64 *v32; // r14
   PVOID v33; // rbx
   __int64 v34; // rax
@@ -101,9 +101,9 @@ LABEL_8:
     }
     ++v11;
   }
-  v13 = (__int64 *)(BugCheckParameter2 + 8);
-  v14 = *(__int64 **)(BugCheckParameter2 + 8);
-  if ( v14 != (__int64 *)(BugCheckParameter2 + 8) )
+  v13 = BugCheckParameter2 + 8;
+  v14 = *(_QWORD **)(BugCheckParameter2 + 8);
+  if ( v14 != (_QWORD *)(BugCheckParameter2 + 8) )
   {
     do
     {
@@ -113,7 +113,7 @@ LABEL_8:
       v17 = v16;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v14 + 6, 0LL) )
       {
-        ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v14 + 3, (char *)v16, (__int64)(v14 + 3));
+        ExfAcquirePushLockExclusiveEx(v14 + 3, (char *)v16, (__int64)(v14 + 3));
       }
       if ( v17 )
       {
@@ -178,10 +178,10 @@ LABEL_31:
         v39 = v19;
       }
       while ( v18 < 2 );
-      v14 = (__int64 *)*v14;
+      v14 = (_QWORD *)*v14;
     }
-    while ( v14 != v13 );
-    v13 = (__int64 *)(BugCheckParameter2 + 8);
+    while ( v14 != (_QWORD *)v13 );
+    v13 = BugCheckParameter2 + 8;
   }
   v27 = (_EX_RUNDOWN_REF **)Count->Count;
   if ( *(_EX_RUNDOWN_REF **)(Count->Count + 8) != Count || (v28 = (_EX_RUNDOWN_REF **)Count[1].Count, *v28 != Count) )
@@ -194,7 +194,7 @@ LABEL_52:
   v27[1] = (_EX_RUNDOWN_REF *)v28;
   if ( v28 != v27 )
   {
-    v29 = (__int64 *)(BugCheckParameter2 + 8);
+    v29 = BugCheckParameter2 + 8;
   }
   v30 = v13;
   --*(_DWORD *)(BugCheckParameter2 + 4LL * HIDWORD(Count[5].Ptr) + 1048);
@@ -205,7 +205,7 @@ LABEL_52:
     v30 = v29;
   }
   v32 = *(__int64 **)(BugCheckParameter2 + 8);
-  if ( v32 != v13 )
+  if ( v32 != (__int64 *)v13 )
   {
     do
     {
@@ -217,7 +217,7 @@ LABEL_52:
       KeLeaveCriticalRegion();
       v32 = (__int64 *)*v32;
     }
-    while ( v32 != v30 );
+    while ( v32 != (__int64 *)v30 );
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {

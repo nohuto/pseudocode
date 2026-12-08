@@ -157,7 +157,7 @@ char __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigned int a3)
     }
     _enable();
   }
-  KeAccumulateTicks((__int64)CurrentPrcb, LastTick, SharedUserData.TickCount.LowPart, a2, a1, a3);
+  KeAccumulateTicks(CurrentPrcb, LastTick, SharedUserData.TickCount.LowPart, a2, a1, a3);
   CurrentPrcb->ClockKeepAlive = 1;
   LODWORD(v12) = 0x8000;
   v77 = 0x8000LL;
@@ -263,7 +263,7 @@ char __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigned int a3)
     if ( ((unsigned int)v12 & KiVelocityFlags) != 0
       && (signed int)(CurrentPrcb->NormalPriorityReadyScanTick - SharedUserData.TickCount.LowPart) < 0 )
     {
-      LOBYTE(v32) = KiShouldScanSharedReadyQueue((__int64)CurrentPrcb);
+      LOBYTE(v32) = KiShouldScanSharedReadyQueue(CurrentPrcb);
       if ( v32 && (CurrentPrcb->SharedReadyQueue->ReadySummary & 0x300) != 0 || (CurrentPrcb->ReadySummary & 0x300) != 0 )
       {
         KiSetDpcRequestFlag((unsigned __int16 *)&CurrentPrcb->13244, 64);
@@ -280,7 +280,7 @@ char __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigned int a3)
     {
       goto LABEL_22;
     }
-    LODWORD(ScbOffset) = KiCheckPreferredHeteroProcessor(CurrentThread, (__int64)CurrentPrcb, 1);
+    LODWORD(ScbOffset) = KiCheckPreferredHeteroProcessor(CurrentThread, CurrentPrcb, 1);
     if ( (_DWORD)ScbOffset )
     {
       goto LABEL_22;
@@ -305,7 +305,7 @@ char __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigned int a3)
       }
       else
       {
-        if ( PoSetProcessorQoS((__int64)v17, v49, v15, v16) )
+        if ( PoSetProcessorQoS(v17, v49, v15, v16) )
         {
           v17->PrcbFlags.PrcbFlags &= 0xFFFFFCFF;
         }
@@ -313,7 +313,7 @@ char __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigned int a3)
       }
       if ( (PrcbFlags & 0x300) == 0 )
       {
-        KeUpdatePendingQosRequest((__int64)v17);
+        KeUpdatePendingQosRequest(v17);
       }
       if ( v48 )
       {
@@ -339,7 +339,7 @@ char __fastcall KiUpdateRunTime(char a1, unsigned __int8 a2, unsigned int a3)
     }
     else if ( *(_BYTE *)(CurrentThread + 512) != LOBYTE(v18.PrcbFlags) )
     {
-      KeCheckAndApplyBamQos((__int64)v17, CurrentThread, v15, v16);
+      KeCheckAndApplyBamQos(v17, CurrentThread, v15, v16);
     }
   }
   v19 = 0LL;
@@ -447,7 +447,7 @@ LABEL_22:
       }
       v61[5] |= v62;
     }
-    KiSetClockTimer((__int64)CurrentPrcb, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 4, v38, 0);
+    KiSetClockTimer(CurrentPrcb, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 4, v38, 0);
     if ( (_DWORD)KiIrqlFlags )
     {
       v63 = KeGetCurrentIrql();
@@ -504,7 +504,7 @@ LABEL_22:
   }
   if ( (int)(CurrentPrcb->ReadyScanTick - v21) < 0 )
   {
-    LOBYTE(ScbOffset) = KiShouldScanSharedReadyQueue((__int64)CurrentPrcb);
+    LOBYTE(ScbOffset) = KiShouldScanSharedReadyQueue(CurrentPrcb);
     if ( !(_DWORD)ScbOffset
       || (LODWORD(ScbOffset) = CurrentPrcb->SharedReadyQueue->ReadySummary, (ScbOffset & 0x7FFE) == 0) )
     {

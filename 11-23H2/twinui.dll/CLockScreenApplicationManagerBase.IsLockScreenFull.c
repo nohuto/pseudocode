@@ -42,13 +42,10 @@ __int64 __fastcall CLockScreenApplicationManagerBase::IsLockScreenFull(
            0LL);
     if ( v6 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x11u,
-          (__int64)&WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
-          v6);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, v6);
       }
     }
     else

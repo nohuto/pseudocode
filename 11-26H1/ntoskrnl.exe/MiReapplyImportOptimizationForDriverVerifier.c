@@ -57,28 +57,27 @@ __int64 __fastcall MiReapplyImportOptimizationForDriverVerifier(__int64 a1, stru
   unsigned __int64 v32; // rcx
   unsigned __int64 v33; // rcx
   unsigned __int8 CurrentIrql; // di
-  __int64 v35; // rdx
-  PVOID v36; // rcx
-  __int64 v37; // rax
+  PVOID v35; // rcx
+  __int64 v36; // rax
   _RTL_BARRIER Context; // [rsp+30h] [rbp-A9h] BYREF
   PVOID P; // [rsp+50h] [rbp-89h]
-  struct _MDL *v41; // [rsp+58h] [rbp-81h]
-  int v42; // [rsp+60h] [rbp-79h]
-  PVOID v43[2]; // [rsp+68h] [rbp-71h] BYREF
-  int v44; // [rsp+78h] [rbp-61h]
-  char *v45; // [rsp+80h] [rbp-59h]
-  _RTL_BITMAP_EX v46[10]; // [rsp+90h] [rbp-49h] BYREF
+  struct _MDL *v40; // [rsp+58h] [rbp-81h]
+  int v41; // [rsp+60h] [rbp-79h]
+  PVOID v42[2]; // [rsp+68h] [rbp-71h] BYREF
+  int v43; // [rsp+78h] [rbp-61h]
+  char *v44; // [rsp+80h] [rbp-59h]
+  _RTL_BITMAP_EX v45[10]; // [rsp+90h] [rbp-49h] BYREF
   ULONG Size; // [rsp+140h] [rbp+67h] BYREF
-  unsigned int v48; // [rsp+150h] [rbp+77h]
-  PVOID v49; // [rsp+158h] [rbp+7Fh]
+  unsigned int v47; // [rsp+150h] [rbp+77h]
+  PVOID v48; // [rsp+158h] [rbp+7Fh]
 
-  v48 = a3;
+  v47 = a3;
   v4 = a3;
-  memset_0(v46, 0, 0x68uLL);
+  memset_0(v45, 0, 0x68uLL);
   memset_0(&Context, 0, 0x50uLL);
-  v43[1] = v43;
-  v43[0] = v43;
-  MiInitializeDriverPatchState(a1, (__int64)v46);
+  v42[1] = v42;
+  v42[0] = v42;
+  MiInitializeDriverPatchState(a1, (__int64)v45);
   Context.Reserved3[1] = a1;
   if ( MmHasImageBeenImportOptimized() )
   {
@@ -89,8 +88,8 @@ __int64 __fastcall MiReapplyImportOptimizationForDriverVerifier(__int64 a1, stru
     if ( *(_QWORD *)(a1 + 256) != a1 + 256 )
     {
       MiEnumerateBasePatches(v6, (__int64)MiLockPatchIatForDV, (__int64)&Context);
-      v7 = v44;
-      if ( v44 < 0 )
+      v7 = v43;
+      if ( v43 < 0 )
       {
         goto LABEL_54;
       }
@@ -98,7 +97,7 @@ __int64 __fastcall MiReapplyImportOptimizationForDriverVerifier(__int64 a1, stru
     v8 = RtlImageDirectoryEntryToData(*(PVOID *)(a1 + 48), 1u, 0xCu, &Size);
     v9 = *(_QWORD *)(a1 + 112);
     v10 = v8;
-    v49 = v8;
+    v48 = v8;
     if ( v9 )
     {
       v11 = 0LL;
@@ -115,7 +114,7 @@ __int64 __fastcall MiReapplyImportOptimizationForDriverVerifier(__int64 a1, stru
     if ( v11 )
     {
       v13 = *(_DWORD *)(a1 + 64);
-      v7 = MiLockAndMapEntireDriver(a1, (__int64 *)v46, (struct _MDL **)&Context.Reserved4);
+      v7 = MiLockAndMapEntireDriver(a1, (__int64 *)v45, (struct _MDL **)&Context.Reserved4);
       if ( v7 >= 0 )
       {
         if ( (*(_BYTE *)(*(_QWORD *)&Context.Reserved4 + 10LL) & 5) != 0 )
@@ -127,7 +126,7 @@ __int64 __fastcall MiReapplyImportOptimizationForDriverVerifier(__int64 a1, stru
           v14 = (char *)MmMapLockedPagesSpecifyCache(*(PMDL *)&Context.Reserved4, 0, MmCached, 0LL, 1u, 0x20u);
         }
         v15 = &v14[(_QWORD)v10 - *(_QWORD *)(a1 + 48)];
-        v45 = v15;
+        v44 = v15;
         if ( (MiFlags & 0x20000) != 0 )
         {
           v7 = MiCheckVerifierFunctionsCfgState((__int64)a2, v4);
@@ -191,19 +190,19 @@ __int64 __fastcall MiReapplyImportOptimizationForDriverVerifier(__int64 a1, stru
                 v24 = (unsigned int)(v24 + 1);
               }
               while ( (unsigned int)v24 < v18 );
-              v4 = v48;
+              v4 = v47;
             }
-            *((_DWORD *)P + 1) = (_DWORD)v49 - *(_DWORD *)(a1 + 48);
-            *((_QWORD *)P + 3) = v45;
+            *((_DWORD *)P + 1) = (_DWORD)v48 - *(_DWORD *)(a1 + 48);
+            *((_QWORD *)P + 3) = v44;
             *((_QWORD *)P + 2) = 0LL;
             *((_QWORD *)P + 4) = *(_QWORD *)(a1 + 48);
             if ( (KiSpeculationFeatures & 0x20000000000LL) != 0 )
             {
               *((_QWORD *)P + 5) = MiIsTargetFullyRetpolined;
             }
-            v41 = a2;
+            v40 = a2;
             v29 = 0LL;
-            v42 = 24 * v4;
+            v41 = 24 * v4;
             for ( j = *(_QWORD *)(v11 + 16); (unsigned int)v29 < v4; v29 = (unsigned int)(v29 + 1) )
             {
               if ( j )
@@ -244,11 +243,10 @@ __int64 __fastcall MiReapplyImportOptimizationForDriverVerifier(__int64 a1, stru
             }
             Context.Reserved2 = KeQueryActiveProcessorCountEx(0xFFFFu);
             Context.Reserved1 = Context.Reserved2;
-            v7 = KeIpiGenericCall(MiReapplyImportOptimizationIsr, (ULONG_PTR)&Context);
+            v7 = KeIpiGenericCall((PKIPI_BROADCAST_WORKER)MiReapplyImportOptimizationIsr, (ULONG_PTR)&Context);
             if ( KiIrqlFlags )
             {
-              LOBYTE(v35) = CurrentIrql;
-              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v35);
+              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
             }
             __writecr8(CurrentIrql);
             RtlDeleteBarrier(&Context);
@@ -271,21 +269,21 @@ LABEL_4:
     v7 = -1073741436;
   }
 LABEL_54:
-  MiUnlockEntireDriver(v46, *(__int64 *)&Context.Reserved4);
+  MiUnlockEntireDriver(v45, *(__int64 *)&Context.Reserved4);
   while ( 1 )
   {
-    v36 = v43[0];
-    if ( v43[0] == v43 )
+    v35 = v42[0];
+    if ( v42[0] == v42 )
     {
       break;
     }
-    if ( *((PVOID **)v43[0] + 1) != v43 || (v37 = *(_QWORD *)v43[0], *(PVOID *)(*(_QWORD *)v43[0] + 8LL) != v43[0]) )
+    if ( *((PVOID **)v42[0] + 1) != v42 || (v36 = *(_QWORD *)v42[0], *(PVOID *)(*(_QWORD *)v42[0] + 8LL) != v42[0]) )
     {
       __fastfail(3u);
     }
-    v43[0] = *(PVOID *)v43[0];
-    *(_QWORD *)(v37 + 8) = v43;
-    MiUnlockAndFreeDvPatchImage(v36);
+    v42[0] = *(PVOID *)v42[0];
+    *(_QWORD *)(v36 + 8) = v42;
+    MiUnlockAndFreeDvPatchImage(v35);
   }
   if ( P )
   {

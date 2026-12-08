@@ -69,7 +69,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardMan
   _BYTE v34[24]; // [rsp+A8h] [rbp-160h] BYREF
   int v35; // [rsp+C0h] [rbp-148h]
   volatile signed __int32 *v36; // [rsp+D8h] [rbp-130h]
-  _OWORD v37[5]; // [rsp+E0h] [rbp-128h] BYREF
+  GUID v37[5]; // [rsp+E0h] [rbp-128h] BYREF
   _OWORD v38[2]; // [rsp+130h] [rbp-D8h] BYREF
   _BYTE v39[56]; // [rsp+150h] [rbp-B8h] BYREF
   _BYTE *v40; // [rsp+188h] [rbp-80h]

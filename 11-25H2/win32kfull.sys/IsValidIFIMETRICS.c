@@ -11,7 +11,7 @@
  *     IsValidMultiSz
  */
 
-bool __fastcall IsValidIFIMETRICS(struct _IFIMETRICS *a1, unsigned int a2)
+bool __fastcall IsValidIFIMETRICS(const struct _IFIMETRICS *a1, unsigned int a2)
 {
   unsigned __int64 v2; // rdi
   int IsEnabledDeviceUsageNoInline; // eax

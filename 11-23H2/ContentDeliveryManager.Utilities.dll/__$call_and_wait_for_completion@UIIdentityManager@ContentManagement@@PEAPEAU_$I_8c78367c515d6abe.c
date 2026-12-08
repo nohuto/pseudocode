@@ -21,7 +21,7 @@ _QWORD *__fastcall ___call_and_wait_for_completion_UIIdentityManager_ContentMana
   __int64 (__fastcall ***v9)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+18h] BYREF
 
   v9 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v9);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v9);
   v4 =  ContentManagement::IIdentityManager::`vcall'{56,{flat}}(a2, (__int64)&v9);
   if ( v4 < 0 )
   {
@@ -36,6 +36,6 @@ _QWORD *__fastcall ___call_and_wait_for_completion_UIIdentityManager_ContentMana
     a1,
     v9,
     v5);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v9);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v9);
   return a1;
 }

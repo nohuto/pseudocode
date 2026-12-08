@@ -11,7 +11,7 @@
  *     KiUpdateTotalCyclesCurrentThread
  */
 
-char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
+char __fastcall KeSetThreadChargeOnlySchedulingGroup(struct _KTHREAD *a1, __int64 a2)
 {
   bool v5; // zf
   unsigned __int8 CurrentIrql; // di
@@ -28,7 +28,7 @@ char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
   int v17; // edx
   int v18; // [rsp+40h] [rbp+8h] BYREF
 
-  if ( (*(_DWORD *)(a1 + 120) & 0x200) != 0 )
+  if ( (*((_DWORD *)&a1->0 + 1) & 0x200) != 0 )
   {
     v5 = a2 == 0;
   }
@@ -38,7 +38,7 @@ char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
     {
       return 0;
     }
-    v5 = *(_QWORD *)(a1 + 104) == 0LL;
+    v5 = a1->SchedulingGroup == 0LL;
   }
   if ( !v5 )
   {
@@ -58,7 +58,7 @@ char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
   }
   CurrentPrcb = KeGetCurrentPrcb();
   _disable();
-  KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, a1, 0LL);
+  KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, (__int64)a1, 0LL);
   v8 = KeGetCurrentPrcb();
   v9 = (signed __int32 *)v8->SchedulerAssist;
   if ( v9 )
@@ -73,7 +73,7 @@ char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
     while ( v13 != v12 );
     if ( (v12 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v8);
+      KiRemoveSystemWorkPriorityKick((__int64)v8);
     }
   }
   _enable();
@@ -88,15 +88,15 @@ char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
   }
   if ( a2 )
   {
-    _interlockedbittestandset((volatile signed __int32 *)(a1 + 120), 9u);
-    *(_QWORD *)(a1 + 104) = a2;
-    _interlockedbittestandset((volatile signed __int32 *)a1, 0x12u);
+    _interlockedbittestandset((volatile signed __int32 *)&a1->116 + 1, 9u);
+    a1->SchedulingGroup = (_KSCHEDULING_GROUP *volatile)a2;
+    _interlockedbittestandset(&a1->Header.Lock, 0x12u);
   }
   else
   {
-    _interlockedbittestandreset((volatile signed __int32 *)a1, 0x12u);
-    *(_QWORD *)(a1 + 104) = 0LL;
-    _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 9u);
+    _interlockedbittestandreset(&a1->Header.Lock, 0x12u);
+    a1->SchedulingGroup = 0LL;
+    _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, 9u);
   }
   _InterlockedAnd64((volatile signed __int64 *)&CurrentPrcb->PrcbLock, 0LL);
   if ( (_DWORD)KiIrqlFlags )
@@ -111,7 +111,7 @@ char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
       v16[5] &= v17;
       if ( v5 )
       {
-        KiRemoveSystemWorkPriorityKick(v15);
+        KiRemoveSystemWorkPriorityKick((__int64)v15);
       }
     }
   }

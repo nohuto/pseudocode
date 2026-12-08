@@ -43,7 +43,7 @@ __int64 __fastcall ShellExperienceHelpers::Internal::ProxyModalWindow::RuntimeCl
   memset_0(&v12.style, 0, 0x4CuLL);
   v12.style = 512;
   v12.lpfnWndProc = (WNDPROC)CWRLImpWndProc<ShellExperienceHelpers::Internal::ProxyModalWindow>::s_WndProcBase;
-  v12.hInstance = &_ImageBase;
+  v12.hInstance = (HINSTANCE)&_ImageBase;
   v12.lpszClassName = L"ProxyModalWindow";
   v12.cbWndExtra = 8;
   RegisterClassExW(&v12);
@@ -60,7 +60,7 @@ __int64 __fastcall ShellExperienceHelpers::Internal::ProxyModalWindow::RuntimeCl
     0,
     a3,
     0LL,
-    &_ImageBase,
+    (HINSTANCE)&_ImageBase,
     this);
   if ( *((_QWORD *)this + 3) )
   {

@@ -56,7 +56,7 @@ __int64 __fastcall LdrpFindLoadedDllInternal(
         LoadedDllByName = LdrpFindLoadedDllByMappingFile(&v14, a3, a4);
       }
     }
-    LdrpFreeUnicodeString((__int64)&v12);
+    LdrpFreeUnicodeString(&v12);
     if ( v15 != v14.Buffer )
     {
       NtdllpFreeStringRoutine(v14.Buffer);

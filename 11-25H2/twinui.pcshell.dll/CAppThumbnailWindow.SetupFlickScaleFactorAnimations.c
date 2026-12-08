@@ -168,7 +168,7 @@ void __fastcall CAppThumbnailWindow::SetupFlickScaleFactorAnimations(
           &v25,
           &v26,
           v19);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 60, v11);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 60, v11);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
   winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::~iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>((__int64)v19);
   std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>(v19, &v21);

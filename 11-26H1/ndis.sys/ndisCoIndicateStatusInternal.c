@@ -148,7 +148,7 @@ LABEL_12:
               StatusBuffer,
               StatusBufferSize);
           }
-          ndisMDereferenceOpenUnlocked((__int64)i, 0x11u);
+          ndisMDereferenceOpenUnlocked(i, 0x11u);
         }
       }
       NdisReleaseRWLock(a1->EthDB->BindListLock, &LockState);

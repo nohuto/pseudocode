@@ -51,7 +51,7 @@ __int64 __fastcall EtwpInitializeSiloState(PESILO Silo, __int64 a2)
   signed __int64 v27; // r8
   __int64 v28; // rtt
 
-  v4 = *((_QWORD *)PsGetServerSiloGlobals((__int64)Silo) + 104);
+  v4 = *((_QWORD *)PsGetServerSiloGlobals(Silo) + 104);
   IsHostSilo = PsIsHostSilo(v5);
   if ( IsHostSilo )
   {
@@ -101,12 +101,12 @@ __int64 __fastcall EtwpInitializeSiloState(PESILO Silo, __int64 a2)
   v17 = PsAttachSiloToCurrentThread(Silo);
   EtwpQuerySiloRegistrySettings(v4);
   EtwpQueryPartitionRegistryInformation(
-    (_OWORD *)(v4 + 4448),
+    (GUID *)(v4 + 4448),
     (PVOID *)(v4 + 4488),
     (_WORD *)(v4 + 4496),
     (_DWORD *)(v4 + 4500),
     (_QWORD *)(v4 + 4480),
-    (_OWORD *)(v4 + 4464));
+    (GUID *)(v4 + 4464));
   if ( IsHostSilo )
   {
     qword_140FFD918 = KeQueryPerformanceCounter(0LL).QuadPart;
@@ -167,7 +167,7 @@ __int64 __fastcall EtwpInitializeSiloState(PESILO Silo, __int64 a2)
     || (v28 = *(_QWORD *)(v4 + 688),
         v28 != _InterlockedCompareExchange64((volatile signed __int64 *)(v4 + 688), v27, v26)) )
   {
-    ExfReleasePushLock((_QWORD *)(v4 + 688));
+    ExfReleasePushLock((struct _LIST_ENTRY *)(v4 + 688));
   }
   KeAbPostRelease(v4 + 688);
   KeLeaveCriticalRegion();

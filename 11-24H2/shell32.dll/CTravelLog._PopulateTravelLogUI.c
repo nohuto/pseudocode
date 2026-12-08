@@ -31,7 +31,7 @@ __int64 __fastcall CTravelLog::_PopulateTravelLogUI(
 {
   unsigned int v8; // r12d
   unsigned int v9; // edi
-  int v10; // ebx
+  signed int v10; // ebx
   int v11; // r15d
   CTravelLog *v12; // r8
   struct IUnknown *v13; // r9
@@ -65,11 +65,11 @@ __int64 __fastcall CTravelLog::_PopulateTravelLogUI(
   int v42; // ebx
   int v43; // ebx
   struct IFilterCondition *v44; // rcx
-  __int64 *v45; // r15
+  IUnknown *v45; // r15
   int v46; // esi
   unsigned int v47; // r12d
   int v48; // [rsp+40h] [rbp-C0h]
-  int v49; // [rsp+44h] [rbp-BCh]
+  signed int v49; // [rsp+44h] [rbp-BCh]
   int v50; // [rsp+44h] [rbp-BCh]
   struct IFilterCondition **v55; // [rsp+68h] [rbp-98h] BYREF
   LPITEMIDLIST pidl; // [rsp+70h] [rbp-90h] BYREF
@@ -315,7 +315,7 @@ LABEL_41:
               {
                 if ( (_DWORD)v34 )
                 {
-                  v45 = (__int64 *)v35;
+                  v45 = (IUnknown *)v35;
                   do
                   {
                     SafeRelease<IViewSettings>(v45++);

@@ -107,7 +107,7 @@ LABEL_4:
     v7 = 211LL;
     goto LABEL_4;
   }
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 11, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 11, a2);
   QueryService = a2->lpVtbl->QueryService;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 84);
   v6 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, char *))QueryService)(

@@ -51,12 +51,12 @@ NDIS_STATUS __stdcall NdisRegisterProtocolDriver(
   UNICODE_STRING String2; // [rsp+40h] [rbp-30h] BYREF
   UNICODE_STRING v27; // [rsp+50h] [rbp-20h] BYREF
   UNICODE_STRING v28; // [rsp+60h] [rbp-10h] BYREF
-  struct NDIS_BIND_PROTOCOL_DRIVER *v29; // [rsp+B8h] [rbp+48h] BYREF
+  KRef<NDIS_BIND_PROTOCOL_DRIVER> v29; // [rsp+B8h] [rbp+48h] BYREF
 
   *(_QWORD *)&String2.Length = 786442LL;
   String2.Buffer = L"TCPIP";
   v3 = 0LL;
-  LODWORD(v29) = 0;
+  LODWORD(v29._p) = 0;
   v27.Buffer = L"TCPIP6";
   *(_QWORD *)&v27.Length = 917516LL;
   v28.Buffer = L"NDISTEST6";
@@ -163,9 +163,9 @@ LABEL_23:
   }
   ndisInitializeRef(&v3->Ref, 0x10u);
   v21 = v3->MajorNdisVersion <= 6u && (v3->MajorNdisVersion != 6 || v3->MinorNdisVersion < 0x52u);
-  ProtocolDriver = (__int64 *)ndisBindGetProtocolDriver(&v29, &v3->Name, 1, v21);
-  KRef<NDIS_BIND_PROTOCOL_DRIVER>::operator=((__int64 *)&v3->Bind, ProtocolDriver);
-  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref((__int64 *)&v29);
+  ProtocolDriver = (__int64 *)ndisBindGetProtocolDriver((struct NDIS_BIND_PROTOCOL_DRIVER **)&v29, &v3->Name, 1, v21);
+  KRef<NDIS_BIND_PROTOCOL_DRIVER>::operator=(&v3->Bind, ProtocolDriver);
+  KRef<NDIS_BIND_PROTOCOL_DRIVER>::unref(&v29);
   if ( !v3->Bind._p )
   {
     ndisDereferenceRef(&v3->Ref.SpinLock, 0xFFu);

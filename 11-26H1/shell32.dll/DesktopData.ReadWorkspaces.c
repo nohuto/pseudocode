@@ -93,7 +93,7 @@ LABEL_13:
         for ( j = 0LL; j < v19; ++j )
         {
           LODWORD(lpMem) = 0;
-          v18 = StreamHelper_Read<int>((__int64)&lpMem, (__int64 *)a2);
+          v18 = StreamHelper_Read<int>((__int64)&lpMem, a2);
           v9 = v18;
           if ( v18 < 0 )
           {

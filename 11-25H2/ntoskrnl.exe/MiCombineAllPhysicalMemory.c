@@ -130,7 +130,7 @@ __int64 __fastcall MiCombineAllPhysicalMemory(__int64 a1)
         goto LABEL_39;
       }
       v18 = AffinityToken;
-      v3 = KeSetSystemMultipleGroupAffinityThread((__int64)v16, GroupAffinitiesRequired, (__int64)AffinityToken);
+      v3 = KeSetSystemMultipleGroupAffinityThread(v16, GroupAffinitiesRequired, (__int64)AffinityToken);
       if ( v3 < 0 )
       {
         PsFreeAffinityToken(v18);

@@ -33,7 +33,7 @@ __int64 __fastcall ApplicationViewHelpers::CloseView(
         int a4,
         int a5)
 {
-  int (__fastcall *v9)(_QWORD, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v9)(_QWORD, GUID *, __int64 *); // rbx
   __int64 *v10; // rax
   int v11; // eax
   int v12; // ebx
@@ -42,8 +42,8 @@ __int64 __fastcall ApplicationViewHelpers::CloseView(
   __int64 (__fastcall *v15)(_QWORD, GUID *, __int64 *); // rbx
   __int64 *v16; // rax
   int v17; // eax
-  __int64 v18; // rbx
-  __int64 (__fastcall *v19)(__int64, __int64 *); // rdi
+  IUnknownVtbl *lpVtbl; // rbx
+  __int64 (__fastcall *v19)(IUnknownVtbl *, __int64 *); // rdi
   int v20; // eax
   int v21; // eax
   volatile signed __int32 **v22; // rax
@@ -52,8 +52,8 @@ __int64 __fastcall ApplicationViewHelpers::CloseView(
   DWORD CurrentThreadId; // eax
   __int64 v27; // [rsp+30h] [rbp-50h] BYREF
   HWND hwnd; // [rsp+38h] [rbp-48h] BYREF
-  __int64 v29; // [rsp+40h] [rbp-40h] BYREF
-  __int64 v30; // [rsp+48h] [rbp-38h] BYREF
+  struct IUnknown v29; // [rsp+40h] [rbp-40h] BYREF
+  struct IUnknown v30; // [rsp+48h] [rbp-38h] BYREF
   volatile signed __int32 *v31; // [rsp+50h] [rbp-30h] BYREF
   __int64 v32; // [rsp+58h] [rbp-28h] BYREF
   __int64 v33; // [rsp+60h] [rbp-20h] BYREF
@@ -63,14 +63,14 @@ __int64 __fastcall ApplicationViewHelpers::CloseView(
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
   __int64 pvAttribute; // [rsp+A0h] [rbp+20h] BYREF
 
-  v30 = 0LL;
-  v29 = 0LL;
-  v9 = (int (__fastcall *)(_QWORD, GUID *, __int64 *))**a1;
+  v30.lpVtbl = 0LL;
+  v29.lpVtbl = 0LL;
+  v9 = **a1;
   v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v30);
-  if ( v9(a1, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, v10) >= 0 )
+  if ( (int)v9(a1, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, v10) >= 0 )
   {
     hwnd = 0LL;
-    v11 = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v30 + 24LL))(v30, &hwnd);
+    v11 = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v30.lpVtbl->QueryInterface + 3))(v30.lpVtbl, &hwnd);
     v12 = v11;
     if ( v11 < 0 )
     {
@@ -114,10 +114,10 @@ LABEL_9:
     goto LABEL_12;
   }
   pvAttribute = 0LL;
-  v18 = v29;
-  v19 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v29 + 24LL);
+  lpVtbl = v29.lpVtbl;
+  v19 = (__int64 (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v29.lpVtbl->QueryInterface + 3);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&pvAttribute);
-  v20 = v19(v18, &pvAttribute);
+  v20 = v19(lpVtbl, &pvAttribute);
   v12 = v20;
   if ( v20 >= 0 )
   {
@@ -179,7 +179,7 @@ LABEL_9:
   }
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&pvAttribute);
 LABEL_23:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v29);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v29);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v30);
   return (unsigned int)v12;
 }

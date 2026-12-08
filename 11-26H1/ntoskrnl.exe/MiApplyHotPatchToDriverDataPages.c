@@ -75,7 +75,7 @@ __int64 __fastcall MiApplyHotPatchToDriverDataPages(__int64 a1)
       *(_QWORD *)(**(_QWORD **)(a1 + 8) + 48LL) + (v17 << 12),
       (_DWORD)NextForwardRunSet << 12,
       0x100u);
-    RtlClearBitsEx(*(_QWORD *)(a1 + 8) + 64LL, v4, v6);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)(*(_QWORD *)(a1 + 8) + 64LL), v4, v6);
   }
   return v2;
 }

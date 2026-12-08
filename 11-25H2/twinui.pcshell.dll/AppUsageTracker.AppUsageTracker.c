@@ -18,20 +18,21 @@
 // Hidden C++ exception states: #wind=11
 __int64 __fastcall AppUsageTracker::AppUsageTracker(__int64 a1, __int64 a2, __int64 a3, int a4)
 {
-  __int64 (__fastcall *v8)(__int64, GUID *, GUID *, __int64); // rbx
-  int v9; // eax
-  const char *v10; // r9
+  struct Microsoft::WRL::Details::ModuleBase *v8; // rcx
+  __int64 (__fastcall *v9)(__int64, GUID *, GUID *, __int64); // rbx
+  int v10; // eax
   const char *v11; // r9
-  int v13; // [rsp+20h] [rbp-20h]
-  struct IApplicationViewCollection *v14; // [rsp+30h] [rbp-10h] BYREF
-  __int64 v15; // [rsp+38h] [rbp-8h] BYREF
+  const char *v12; // r9
+  int v14; // [rsp+20h] [rbp-20h]
+  struct IApplicationViewCollection *v15; // [rsp+30h] [rbp-10h] BYREF
+  __int64 v16; // [rsp+38h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+38h]
-  __int64 v17; // [rsp+80h] [rbp+40h] BYREF
-  struct IApplicationViewCollection *v18; // [rsp+88h] [rbp+48h] BYREF
-  int v19; // [rsp+98h] [rbp+58h]
+  __int64 v18; // [rsp+80h] [rbp+40h] BYREF
+  struct IApplicationViewCollection *v19; // [rsp+88h] [rbp+48h] BYREF
+  int v20; // [rsp+98h] [rbp+58h]
 
-  v17 = a1;
-  v19 = 0;
+  v18 = a1;
+  v20 = 0;
   Microsoft::WRL::FtmBase::FtmBase((Microsoft::WRL::FtmBase *)(a1 + 32));
   *(_DWORD *)(a1 + 68) = 1;
   *(_QWORD *)a1 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::FamilySafety::AppLimits::IAppUsageTracker,Windows::Internal::FamilySafety::AppLimits::IAppUsageTrackerCorrelatedTermination,IApplicationViewChangeListener,Windows::Internal::FamilySafety::AppLimits::IAppStateChangeNotification,Microsoft::WRL::FtmBase>::`vftable';
@@ -39,6 +40,7 @@ __int64 __fastcall AppUsageTracker::AppUsageTracker(__int64 a1, __int64 a2, __in
   *(_QWORD *)(a1 + 16) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::FamilySafety::AppLimits::IAppUsageTracker,Windows::Internal::FamilySafety::AppLimits::IAppUsageTrackerCorrelatedTermination,IApplicationViewChangeListener,Windows::Internal::FamilySafety::AppLimits::IAppStateChangeNotification,Microsoft::WRL::FtmBase>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IApplicationViewChangeListener,Windows::Internal::FamilySafety::AppLimits::IAppStateChangeNotification,Microsoft::WRL::FtmBase>'};
   *(_QWORD *)(a1 + 24) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::FamilySafety::AppLimits::IAppUsageTracker,Windows::Internal::FamilySafety::AppLimits::IAppUsageTrackerCorrelatedTermination,IApplicationViewChangeListener,Windows::Internal::FamilySafety::AppLimits::IAppStateChangeNotification,Microsoft::WRL::FtmBase>::`vftable'{for `Windows::Internal::FamilySafety::AppLimits::IAppStateChangeNotification'};
   *(_QWORD *)(a1 + 32) = &AppUsageTracker::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
+  v8 = Microsoft::WRL::Details::ModuleBase::module_;
   if ( Microsoft::WRL::Details::ModuleBase::module_ )
   {
     (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
@@ -50,7 +52,7 @@ __int64 __fastcall AppUsageTracker::AppUsageTracker(__int64 a1, __int64 a2, __in
   *(_QWORD *)(a1 + 24) = &AppUsageTracker::`vftable'{for `Windows::Internal::FamilySafety::AppLimits::IAppStateChangeNotification'};
   *(_QWORD *)(a1 + 32) = &AppUsageTracker::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
   *(_QWORD *)(a1 + 72) = 0LL;
-  *(_DWORD *)(a1 + 80) = SHTaskPoolGetUniqueContext();
+  *(_DWORD *)(a1 + 80) = SHTaskPoolGetUniqueContext(v8);
   *(_DWORD *)(a1 + 84) = 0;
   *(_WORD *)(a1 + 88) = 1;
   *(_QWORD *)(a1 + 96) = 0LL;
@@ -63,37 +65,23 @@ __int64 __fastcall AppUsageTracker::AppUsageTracker(__int64 a1, __int64 a2, __in
   *(_QWORD *)(a1 + 152) = 0LL;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 160),
-    a3);
+    (struct IInspectable *)a3);
   *(_DWORD *)(a1 + 168) = a4;
-  v8 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, __int64))(*(_QWORD *)a2 + 24LL);
+  v9 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, __int64))(*(_QWORD *)a2 + 24LL);
   wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(a1 + 136));
-  v9 = v8(a2, &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5, &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5, a1 + 136);
-  if ( v9 < 0 )
+  v10 = v9(a2, &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5, &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5, a1 + 136);
+  if ( v10 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       132LL,
       (__int64)"pcshell\\twinui\\familyappusagemanager\\lib\\appusagetracker.cpp",
-      (const char *)(unsigned int)v9,
-      v13);
+      (const char *)(unsigned int)v10,
+      v14);
   }
-  v18 = *(struct IApplicationViewCollection **)(a1 + 136);
-  Microsoft::WRL::Details::Make<UwpAppStateManager,IApplicationViewCollection * &>((__int64 *)&v14, &v18);
-  v19 = 2;
-  if ( !v14 )
-  {
-    wil::details::in1diag3::_Throw_NullAlloc(
-      retaddr,
-      63LL,
-      (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource/wil/wrl.h",
-      v10);
-  }
-  v18 = v14;
-  v19 = 1;
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)(a1 + 144), (__int64 *)&v18);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v18);
-  Microsoft::WRL::Details::Make<Win32AppStateManager,>(&v15);
-  v19 = 9;
+  v19 = *(struct IApplicationViewCollection **)(a1 + 136);
+  Microsoft::WRL::Details::Make<UwpAppStateManager,IApplicationViewCollection * &>((__int64 *)&v15, &v19);
+  v20 = 2;
   if ( !v15 )
   {
     wil::details::in1diag3::_Throw_NullAlloc(
@@ -102,8 +90,22 @@ __int64 __fastcall AppUsageTracker::AppUsageTracker(__int64 a1, __int64 a2, __in
       (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource/wil/wrl.h",
       v11);
   }
-  v17 = v15;
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)(a1 + 152), &v17);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v17);
+  v19 = v15;
+  v20 = 1;
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)(a1 + 144), (__int64 *)&v19);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v19);
+  Microsoft::WRL::Details::Make<Win32AppStateManager,>(&v16);
+  v20 = 9;
+  if ( !v16 )
+  {
+    wil::details::in1diag3::_Throw_NullAlloc(
+      retaddr,
+      63LL,
+      (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource/wil/wrl.h",
+      v12);
+  }
+  v18 = v16;
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)(a1 + 152), &v18);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v18);
   return a1;
 }

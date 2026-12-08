@@ -31,7 +31,7 @@
 __int64 __fastcall CCompositionSurfaceBitmap::GenerateDrawList(
         CCompositionSurfaceBitmap *this,
         struct CDrawingContext *a2,
-        struct D2D_SIZE_F *a3,
+        const struct D2D_SIZE_F *a3,
         struct CDrawListCache *a4)
 {
   char v8; // r15

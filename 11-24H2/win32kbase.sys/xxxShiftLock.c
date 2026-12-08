@@ -19,12 +19,12 @@ __int64 __fastcall xxxShiftLock(struct tagKE *a1, __int64 a2, __int64 a3)
   LOWORD(v3) = (unsigned __int8)*((_WORD *)a1 + 1);
   if ( (_WORD)v3 == 20 )
   {
-    UserSessionState = W32GetUserSessionState(a1, v3, a3);
+    UserSessionState = W32GetUserSessionState(a1, v3);
     LOBYTE(UserSessionState) = ~*(_BYTE *)(UserSessionState + 15361);
     return ((unsigned int)UserSessionState >> 1) & 1;
   }
   if ( (unsigned __int16)(v3 - 160) > 1u && (_WORD)v3 != 16
-    || (*(_BYTE *)(W32GetUserSessionState(160LL, v3, a3) + 15361) & 2) == 0 )
+    || (*(_BYTE *)(W32GetUserSessionState(160LL, v3) + 15361) & 2) == 0 )
   {
     return 1LL;
   }

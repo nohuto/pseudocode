@@ -11,14 +11,14 @@
  */
 
 // Hidden C++ exception states: #wind=1
-HSTRING __fastcall Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop::Name::get(__int64 a1)
+HSTRING __fastcall Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop::Name::get(struct IUnknown *a1)
 {
   int v1; // eax
   HSTRING v2; // rbx
   HSTRING string; // [rsp+30h] [rbp+8h] BYREF
 
   string = 0LL;
-  v1 = (*(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)a1 + 64LL))(a1, &string);
+  v1 = ((__int64 (__fastcall *)(struct IUnknown *, HSTRING *))a1->lpVtbl[2].Release)(a1, &string);
   __abi_ThrowIfFailed(v1);
   v2 = __abi_winrt_ptrto_string_ctor(string);
   WindowsDeleteString_0(string);

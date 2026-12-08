@@ -77,8 +77,8 @@ LABEL_16:
     KeBugCheckEx(0xCAu, 2uLL, (ULONG_PTR)Pdo, 0LL, 0LL);
   }
   return PnpSetDevicePropertyData(
-           (__int64)Pdo,
-           (__int64)PropertyKey,
+           Pdo,
+           PropertyKey,
            Lcid,
            Lcid,
            Data != 0LL ? Type : 0,

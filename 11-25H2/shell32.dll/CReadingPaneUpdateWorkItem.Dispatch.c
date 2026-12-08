@@ -234,7 +234,7 @@ LABEL_51:
             wil::details::in1diag3::Log_CaughtException(
               retaddr,
               (void *)0x560,
-              (unsigned int)"shell\\shell32\\readingpanemodule.cpp",
+              (__int64)"shell\\shell32\\readingpanemodule.cpp",
               v18);
             v12 = v25;
             v11 = v26;

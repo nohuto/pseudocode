@@ -65,7 +65,7 @@ char __fastcall LdrpLoadShimEngine(PCWSTR SourceString)
     else
     {
       *((_DWORD *)BaseAddress + 26) |= 0x100u;
-      LdrpPinModule((__int64)BaseAddress);
+      LdrpPinModule((PLDR_DATA_TABLE_ENTRY)BaseAddress);
       v8 = BaseAddress;
       if ( *(_DWORD *)(*((_QWORD *)BaseAddress + 19) + 56LL) == 7 )
       {

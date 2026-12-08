@@ -18,7 +18,7 @@ __int64 __fastcall BindCtx_SetMode_0(IBindCtx *a1, __int64 a2, LPBC *a3)
   *a3 = a1;
   if ( a1 )
   {
-    ((void (__fastcall *)(IBindCtx *))a1->lpVtbl->AddRef)(a1);
+    ((void (__fastcall *)(IBindCtx *, __int64))a1->lpVtbl->AddRef)(a1, a2);
   }
   else
   {
@@ -37,7 +37,7 @@ __int64 __fastcall BindCtx_SetMode_0(IBindCtx *a1, __int64 a2, LPBC *a3)
         v6 < 0)
     || (BindCtx = ((__int64 (__fastcall *)(LPBC, __int64 *))(*a3)->lpVtbl->SetBindOptions)(*a3, &v8), BindCtx < 0) )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)a3);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)a3);
   }
   return (unsigned int)BindCtx;
 }

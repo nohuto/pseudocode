@@ -21,7 +21,7 @@ __int64 __fastcall CMultitaskingViewFrame::NavigateToItem(__int64 a1, int a2, __
   int v7; // eax
   __int64 v9; // [rsp+20h] [rbp-20h] BYREF
   __int64 v10; // [rsp+28h] [rbp-18h] BYREF
-  __int64 v11[2]; // [rsp+30h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
   __int64 v13; // [rsp+68h] [rbp+28h] BYREF
 
@@ -29,7 +29,7 @@ __int64 __fastcall CMultitaskingViewFrame::NavigateToItem(__int64 a1, int a2, __
   {
     v9 = *(_QWORD *)(a1 + 2480);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v9);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v11, &v9, (__int64)&GUID_NULL, 0LL);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v11, &v9, (__int64)&GUID_NULL, 0LL);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
     v10 = 0LL;
     Microsoft::WRL::ComPtr<IMultitaskingViewElement>::As<IMultitaskingViewElementRoot>(
@@ -62,7 +62,7 @@ __int64 __fastcall CMultitaskingViewFrame::NavigateToItem(__int64 a1, int a2, __
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v11);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v11);
   }
   else
   {

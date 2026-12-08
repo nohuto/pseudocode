@@ -9,7 +9,7 @@
 __int64 __fastcall CLockScreenCallBrokerFactory::CreateInstance(
         CLockScreenCallBrokerFactory *this,
         struct IUnknown *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   *a4 = 0LL;

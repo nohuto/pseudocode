@@ -27,7 +27,7 @@ __int64 __fastcall MiExtendDynamicBitMap(__int64 *a1, unsigned __int64 *a2, __in
   _DWORD *SchedulerAssist; // r9
   int v20; // edx
   bool v21; // zf
-  struct _KPRCB *v22; // rcx
+  __int64 v22; // rcx
   unsigned __int8 v23; // al
   struct _KPRCB *v24; // r9
   _DWORD *v25; // r8
@@ -50,7 +50,7 @@ __int64 __fastcall MiExtendDynamicBitMap(__int64 *a1, unsigned __int64 *a2, __in
   v8 = *a2;
   if ( a2 != (unsigned __int64 *)a1 && a1[5] != v8 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -82,7 +82,7 @@ __int64 __fastcall MiExtendDynamicBitMap(__int64 *a1, unsigned __int64 *a2, __in
     {
       goto LABEL_18;
     }
-    v22 = CurrentPrcb;
+    v22 = (__int64)CurrentPrcb;
     goto LABEL_34;
   }
   v9 = a1[2];
@@ -129,12 +129,12 @@ __int64 __fastcall MiExtendDynamicBitMap(__int64 *a1, unsigned __int64 *a2, __in
         }
         a1[5] = v16 + v13;
       }
-      RtlClearBitsEx((__int64)a2, v12, v13);
+      RtlClearBitsEx((_RTL_BITMAP_EX *)a2, v12, v13);
       if ( a5 )
       {
         return 1LL;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( !(_DWORD)KiIrqlFlags
         || (v23 = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & 1) == 0)
@@ -152,7 +152,7 @@ LABEL_18:
         __writecr8(OldIrql);
         return 1LL;
       }
-      v22 = v24;
+      v22 = (__int64)v24;
 LABEL_34:
       KiRemoveSystemWorkPriorityKick(v22);
       goto LABEL_18;
@@ -160,7 +160,7 @@ LABEL_34:
   }
   if ( !a5 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v27 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -174,7 +174,7 @@ LABEL_34:
         v30[5] &= v31;
         if ( v21 )
         {
-          KiRemoveSystemWorkPriorityKick(v29);
+          KiRemoveSystemWorkPriorityKick((__int64)v29);
         }
       }
     }

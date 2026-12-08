@@ -42,7 +42,7 @@ void CPolicyConfig::UpdateRenderingEndpointsSpatialSettings(void)
     v10 = 0LL;
     pv = 0LL;
     memset(&v11, 0, sizeof(v11));
-    GetSpatialSettingsMonitoringPKey((__int64)&v11, v0, v1, v2);
+    GetSpatialSettingsMonitoringPKey(&v11, v0, v1, v2);
     for ( i = 0; i < v5; ++i )
     {
       v9 = 0LL;

@@ -196,7 +196,7 @@ LABEL_18:
         LOBYTE(v35) = 1;
         v29 = KfRaiseIrql(2u);
         NewIrql = v29;
-        v26 = (*(__int64 (__fastcall **)(_QWORD, _DEVICE_OBJECT *, PNDIS_BUFFER, char *, _DWORD, void (*)(struct _DEVICE_OBJECT *, struct _IRP *, struct _SCATTER_GATHER_LIST *, void *), struct _NDIS_PACKET *, int))(*(_QWORD *)(*(_QWORD *)&v37->Header.Type + 8LL) + 88LL))(
+        v26 = (*(__int64 (__fastcall **)(_QWORD, _DEVICE_OBJECT *, PNDIS_BUFFER, char *, _DWORD, void (__fastcall *)(struct _DEVICE_OBJECT *, struct _IRP *, struct _SCATTER_GATHER_LIST *, struct _NDIS_PACKET *), struct _NDIS_PACKET *, int))(*(_QWORD *)(*(_QWORD *)&v37->Header.Type + 8LL) + 88LL))(
                 *(_QWORD *)&v37->Header.Type,
                 *v40,
                 v4,

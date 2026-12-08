@@ -38,7 +38,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuItem
         v2 = *(_QWORD *)(a1 + 104);
         *(_QWORD *)(a1 + 16) = v2;
         wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(
-          (_QWORD *)(a1 + 24),
+          (MenuItem *)(a1 + 24),
           (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(a1 + 16));
         *(_QWORD *)(a1 + 32) = *(_QWORD *)(v2 + 264);
         Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef((__int64 *)(a1 + 32));
@@ -95,6 +95,6 @@ LABEL_9:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,SystemSettings::Personalization::LockScreenWidgetsPlatformInstall *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

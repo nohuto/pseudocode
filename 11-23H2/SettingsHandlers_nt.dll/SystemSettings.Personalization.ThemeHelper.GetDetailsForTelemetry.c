@@ -35,7 +35,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::GetDetailsForTe
   OLECHAR *v11; // rdi
   SystemSettings::Personalization::ThemeHelper *v12; // rcx
   SystemSettings::Personalization::ThemeHelper *v13; // rcx
-  __int64 **v14; // rdi
+  PVOID **v14; // rdi
   __int64 v15; // r8
   __int64 v16; // r9
   __int64 v17; // rbx
@@ -51,7 +51,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::GetDetailsForTe
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
   struct ITheme *v29; // [rsp+A0h] [rbp+30h] BYREF
   struct SystemSettings::Personalization::TelemetryDetails *v30; // [rsp+B0h] [rbp+40h] BYREF
-  __int64 v31; // [rsp+B8h] [rbp+48h] BYREF
+  RTL_SRWLOCK v31; // [rsp+B8h] [rbp+48h] BYREF
 
   v30 = a3;
   v29 = 0LL;
@@ -68,8 +68,8 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::GetDetailsForTe
     v11 = *(OLECHAR **)v30;
     if ( *(_QWORD *)v30 )
     {
-      LOBYTE(v31) = 0;
-      HIDWORD(v31) = GetLastError();
+      LOBYTE(v31.Ptr) = 0;
+      HIDWORD(v31.Ptr) = GetLastError();
       SysFreeString(v11);
       wil::last_error_context::~last_error_context((wil::last_error_context *)&v31);
     }
@@ -78,10 +78,10 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::GetDetailsForTe
     SystemSettings::Personalization::ThemeHelper::GetThemeImageCount(v12, v29, (int *)v30 + 2);
     SystemSettings::Personalization::ThemeHelper::GetThemeColor(v13, v29, (unsigned int *)v30 + 3, (bool *)v30 + 16);
     *((_BYTE *)v30 + 17) = 0;
-    v14 = (__int64 **)lambda_2d0a41fcb9b7ae5ad724c6eb714eaba7_::_lambda_2d0a41fcb9b7ae5ad724c6eb714eaba7_(
-                        &v23,
-                        (__int64)&v29,
-                        (__int64)&v30);
+    v14 = (PVOID **)lambda_2d0a41fcb9b7ae5ad724c6eb714eaba7_::_lambda_2d0a41fcb9b7ae5ad724c6eb714eaba7_(
+                      &v23,
+                      (__int64)&v29,
+                      (__int64)&v30);
     *(_QWORD *)v24 = retaddr;
     v25 = "shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp";
     v26 = 0LL;
@@ -92,10 +92,10 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::GetDetailsForTe
       v15,
       v16);
     wil::ThreadErrorContext::ThreadErrorContext((wil::ThreadErrorContext *)v21);
-    v17 = *v14[1];
-    v31 = **v14;
+    v17 = (__int64)*v14[1];
+    v31.Ptr = **v14;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v31);
-    IsAppxTheme = ThemeAppModelWrapper::IsAppxTheme(&v31, (_BYTE *)(v17 + 17));
+    IsAppxTheme = ThemeAppModelWrapper::IsAppxTheme((__int64 *)&v31, (_BYTE *)(v17 + 17));
     v19 = IsAppxTheme;
     if ( IsAppxTheme >= 0 )
     {

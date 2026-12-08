@@ -22,7 +22,7 @@ __int64 __fastcall SepRmReferenceFindCap(PSID Sid1, PRTL_DYNAMIC_HASH_TABLE_ENTR
   _RTL_DYNAMIC_HASH_TABLE *v5; // rdi
   ULONG_PTR v6; // rax
   PRTL_DYNAMIC_HASH_TABLE_ENTRY i; // rax
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v8; // rbx
+  _RTL_DYNAMIC_HASH_TABLE_ENTRY *v8; // rbx
   _RTL_DYNAMIC_HASH_TABLE_CONTEXT Context; // [rsp+20h] [rbp-48h] BYREF
 
   memset(&Context, 0, sizeof(Context));

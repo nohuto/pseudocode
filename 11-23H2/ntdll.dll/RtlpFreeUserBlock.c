@@ -83,7 +83,7 @@ __int16 __fastcall RtlpFreeUserBlock(__int64 a1, __int64 a2, ULONG a3)
         }
         if ( (LockCount & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)v22, LockSemaphore);
+          RtlpUnWaitCriticalSectionEx(v22, LockSemaphore);
         }
       }
     }

@@ -32,7 +32,7 @@ __int64 __fastcall MultitaskingData_CreateInstance(
   int v16; // ebx
   unsigned __int64 v17; // r9
   __int64 v18; // rdx
-  _DWORD *v19; // rcx
+  GUID *v19; // rcx
   volatile int *v20; // rcx
   volatile int *v21; // rcx
   __int64 v23; // [rsp+50h] [rbp-30h]

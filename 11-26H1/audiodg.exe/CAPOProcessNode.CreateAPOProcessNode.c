@@ -51,12 +51,12 @@ __int64 __fastcall CAPOProcessNode::CreateAPOProcessNode(
   struct APO_REG_PROPERTIES v29; // [rsp+70h] [rbp-90h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+4E8h] [rbp+3E8h]
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF__guid_(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x12u,
       (__int64)&WPP_496326a9332835a20bc420e16054d0e2_Traceguids,
       (__int64)a1);

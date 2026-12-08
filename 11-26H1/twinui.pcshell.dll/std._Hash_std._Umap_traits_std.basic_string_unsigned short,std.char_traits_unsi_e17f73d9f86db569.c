@@ -17,7 +17,7 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Pen
   __int64 appended; // rax
   __int64 v9; // r11
   __int64 v10; // rcx
-  _QWORD v12[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v12; // [rsp+20h] [rbp-18h] BYREF
 
   v5 = *(_QWORD *)(a3 + 16);
   v7 = (const unsigned __int8 *)a3;
@@ -28,7 +28,7 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Pen
   appended = std::_Fnv1a_append_bytes((__int64)a1, v7, 2 * v5);
   v10 = std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<PenWorkspace::Discover::AppUsageData>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<PenWorkspace::Discover::AppUsageData>>>,0>>::_Find_last<std::wstring>(
           a1,
-          v12,
+          &v12,
           v9,
           appended)[1];
   if ( !v10 )

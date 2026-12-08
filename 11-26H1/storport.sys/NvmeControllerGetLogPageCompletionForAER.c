@@ -550,7 +550,7 @@ LABEL_134:
       v32,
       *(_QWORD *)(*(_QWORD *)a2 + 4168LL));
   }
-  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)SystemArgument2, a2);
+  NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)SystemArgument2, (_IRP *)a2);
   if ( v5 )
   {
     NvmeControllerReConfigAsyncEvent((_SLIST_HEADER *)SystemArgument2);

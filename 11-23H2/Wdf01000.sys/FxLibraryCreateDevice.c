@@ -24,14 +24,21 @@ __int64 __fastcall FxLibraryCreateDevice(_UNICODE_STRING *DeviceName)
     {
       break;
     }
-    Device = IoCreateDevice(FxLibraryGlobals.DriverObject, 0, DeviceName, FILE_DEVICE_UNKNOWN, 0, 0, &qword_1C009FD48);
+    Device = IoCreateDevice(
+               FxLibraryGlobals.DriverObject,
+               0,
+               DeviceName,
+               FILE_DEVICE_UNKNOWN,
+               0,
+               0,
+               &FxLibraryGlobals.LibraryDeviceObject);
     if ( Device != STATUS_OBJECT_NAME_COLLISION )
     {
       if ( Device >= 0 )
       {
-        qword_1C009FD48->Flags &= ~0x80u;
+        FxLibraryGlobals.LibraryDeviceObject->Flags &= ~0x80u;
       }
-      v6 = FxCompanionLibrary::_CreateAndInitialize(&qword_1C009FF58);
+      v6 = FxCompanionLibrary::_CreateAndInitialize(&FxLibraryGlobals.CompanionLibrary);
       if ( v6 < 0 )
       {
         if ( WdfLdrDbgPrintOn )

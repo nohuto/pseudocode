@@ -35,7 +35,7 @@ __int64 __fastcall CD3DPixelShader::Create(
   v20 = 0LL;
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
-    McTemplateU0q_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Start, 1LL);
+    McTemplateU0q_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Start, 1LL);
   }
   v8 = (CD3DPixelShader *)operator new(0x80uLL);
   if ( !v8 )
@@ -67,7 +67,7 @@ LABEL_16:
     *((_DWORD *)v11 + 16) = a3;
     *((_BYTE *)v11 + 70) = 1;
     CD3DResourceManager::RegisterResource((struct CD3DDevice *)((char *)this + 1104), v11);
-    SetInterface<ID3D11PixelShader,ID3D11PixelShader>((_QWORD *)v11 + 12, (__int64)v17);
+    SetInterface<ID3D11PixelShader,ID3D11PixelShader>((_QWORD *)v11 + 12, v17);
     v16 = 0;
     *a4 = v11;
     v11 = 0LL;
@@ -75,7 +75,7 @@ LABEL_16:
 LABEL_7:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
-    McTemplateU0q_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Stop, 1LL);
+    McTemplateU0q_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Stop, 1LL);
   }
   if ( v20 )
   {

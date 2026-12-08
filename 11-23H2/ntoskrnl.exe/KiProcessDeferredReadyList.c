@@ -46,15 +46,15 @@ void __fastcall KiProcessDeferredReadyList(__int64 a1, _QWORD *a2, unsigned __in
   _QWORD *v3; // rbx
   unsigned __int64 v4; // r13
   char v7; // r14
-  __int64 v8; // rbp
+  _KSOFTWARE_INTERRUPT_BATCH *v8; // rbp
   __int64 v9; // rax
-  ULONG_PTR v10; // rbp
+  struct _KTHREAD *v10; // rbp
   int v11; // ecx
   struct _KPRCB *CurrentPrcb; // rdi
   __int64 v13; // rbx
   unsigned __int64 v14; // r9
   unsigned __int64 v15; // r8
-  __int64 v16; // rax
+  __int64 CurrentRunTime; // rax
   unsigned __int64 v17; // rcx
   unsigned __int64 v18; // rax
   bool v19; // zf
@@ -77,7 +77,7 @@ void __fastcall KiProcessDeferredReadyList(__int64 a1, _QWORD *a2, unsigned __in
   unsigned int *v36; // r14
   unsigned __int8 v37; // di
   int v38; // esi
-  unsigned __int64 v39; // rbx
+  unsigned __int64 Mask; // rbx
   __int64 (__fastcall *v40)(_QWORD, _DWORD *, __int128 *, __int64, _DWORD *); // rax
   int v41; // eax
   __int64 (__fastcall *v42)(_QWORD, _DWORD *, __int128 *, __int64, _DWORD *); // rax
@@ -103,7 +103,7 @@ void __fastcall KiProcessDeferredReadyList(__int64 a1, _QWORD *a2, unsigned __in
   unsigned __int64 v62; // [rsp+C8h] [rbp-2B0h] BYREF
   int v63; // [rsp+D0h] [rbp-2A8h] BYREF
   __int128 v64; // [rsp+D4h] [rbp-2A4h]
-  __int128 v65; // [rsp+E8h] [rbp-290h] BYREF
+  _GROUP_AFFINITY v65; // [rsp+E8h] [rbp-290h] BYREF
   _QWORD v66[34]; // [rsp+100h] [rbp-278h] BYREF
   _QWORD v67[34]; // [rsp+210h] [rbp-168h] BYREF
   int v68; // [rsp+370h] [rbp-8h]
@@ -123,34 +123,41 @@ void __fastcall KiProcessDeferredReadyList(__int64 a1, _QWORD *a2, unsigned __in
       {
         *a2 = *v3;
       }
-      v8 = a1 + 12760;
+      v8 = (_KSOFTWARE_INTERRUPT_BATCH *)(a1 + 12760);
       if ( (v7 & 0xF) == 0 )
       {
-        KiFlushSoftwareInterruptBatch(a1 + 12760);
+        KiFlushSoftwareInterruptBatch((_KSOFTWARE_INTERRUPT_BATCH *)(a1 + 12760));
       }
     }
     while ( v3 );
   }
   else
   {
-    v8 = a1 + 12760;
+    v8 = (_KSOFTWARE_INTERRUPT_BATCH *)(a1 + 12760);
   }
   KiFlushSoftwareInterruptBatch(v8);
   v9 = *(_QWORD *)(a1 + 16);
   if ( (unsigned __int8)v4 < 2u )
   {
-    v10 = *(_QWORD *)(a1 + 8);
+    v10 = *(struct _KTHREAD **)(a1 + 8);
     if ( v9 )
     {
-      v11 = *(unsigned __int8 *)(v10 + 792) | *(unsigned __int8 *)(v10 + 870);
+      v11 = v10->AbEntrySummary | v10->AbOrphanedEntrySummary;
       v52 = 0LL;
       if ( v11 != 63 )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         v61 = 0LL;
-        KiAbProcessThreadLocks(v10, 1, 1, 1, (unsigned __int64)&v52, &v61, &CurrentPrcb->AbSelfIoBoostsList.Next);
+        KiAbProcessThreadLocks(
+          (__int64)v10,
+          1,
+          1,
+          1,
+          (unsigned __int64)&v52,
+          &v61,
+          &CurrentPrcb->AbSelfIoBoostsList.Next);
         KiAbPropagateBoosts(&v61, &CurrentPrcb->AbSelfIoBoostsList.Next, (unsigned __int64)&v52);
-        KiReadyDeferredReadyList((__int64)CurrentPrcb, &v52);
+        KiReadyDeferredReadyList(CurrentPrcb, &v52);
       }
       v51 = 0;
       v62 = a1 & 0xFFFFFFFFFFFFFFFEuLL;
@@ -168,20 +175,20 @@ void __fastcall KiProcessDeferredReadyList(__int64 a1, _QWORD *a2, unsigned __in
       *(_BYTE *)(a1 + 32) = 1;
       v14 = __rdtsc();
       v15 = v14 - *(_QWORD *)(a1 + 33152);
-      *(_QWORD *)(v10 + 72) += v15;
-      v16 = *(unsigned int *)(v10 + 80);
+      v10->CycleTime += v15;
+      CurrentRunTime = v10->CurrentRunTime;
       v17 = v15 * *(unsigned int *)(a1 + 33208);
       *(_QWORD *)(a1 + 33152) = v14;
-      v18 = (v17 >> 16) + v16;
+      v18 = (v17 >> 16) + CurrentRunTime;
       if ( v18 > 0xFFFFFFFF )
       {
         LODWORD(v18) = -1;
       }
-      v19 = (*(_BYTE *)(v10 + 2) & 0xBE) == 0;
-      *(_DWORD *)(v10 + 80) = v18;
+      v19 = (v10->Header.Size & 0xBE) == 0;
+      v10->CurrentRunTime = v18;
       if ( !v19 )
       {
-        KiEndThreadAccountingPeriodEx((struct _KPRCB *)a1, v10, v15, 1);
+        KiEndThreadAccountingPeriodEx((struct _KPRCB *)a1, (__int64)v10, v15, 1);
       }
       v20 = KeGetCurrentPrcb();
       SchedulerAssist = (signed __int32 *)v20->SchedulerAssist;
@@ -207,10 +214,10 @@ void __fastcall KiProcessDeferredReadyList(__int64 a1, _QWORD *a2, unsigned __in
         *(_DWORD *)(v13 + 132) = *(_DWORD *)(v13 + 132) - *(_DWORD *)(v13 + 436) + SharedUserData.TickCount.LowPart;
       }
       *(_BYTE *)(v13 + 388) = 2;
-      *(_BYTE *)(v10 + 643) = 32;
-      *(_BYTE *)(v10 + 390) = v4;
+      v10->WaitReason = 32;
+      v10->WaitIrql = v4;
       KiQueueReadyThread((struct _KPRCB *)a1, (__int64 *)&v62, v10);
-      if ( !(unsigned __int8)KiSwapContext(v10, v13, (unsigned __int8)v4) )
+      if ( !(unsigned __int8)KiSwapContext((__int64)v10, v13, (unsigned __int8)v4) )
       {
         goto LABEL_42;
       }
@@ -232,7 +239,7 @@ void __fastcall KiProcessDeferredReadyList(__int64 a1, _QWORD *a2, unsigned __in
     }
     else
     {
-      if ( (*(_DWORD *)(v10 + 116) & 0x40) == 0 )
+      if ( (v10->MiscFlags & 0x40) == 0 )
       {
         goto LABEL_42;
       }
@@ -253,7 +260,7 @@ void __fastcall KiProcessDeferredReadyList(__int64 a1, _QWORD *a2, unsigned __in
       }
     }
     __writecr8(1uLL);
-    *(_DWORD *)(v10 + 116) &= ~0x40u;
+    v10->MiscFlags &= ~0x40u;
     KiDeliverApc(0, 0LL, 0LL);
 LABEL_42:
     if ( (_DWORD)KiIrqlFlags )
@@ -390,24 +397,24 @@ LABEL_79:
   }
   while ( 1 )
   {
-    if ( (unsigned int)KeAndGroupAffinityEx(v66, (__int64)(v36 + 2), (char *)&v65) )
+    if ( (unsigned int)KeAndGroupAffinityEx(v66, (_GROUP_AFFINITY *)(v36 + 2), &v65) )
     {
       v37 = 0;
       LODWORD(v49) = 6;
       v38 = 0;
-      v39 = v65;
+      Mask = v65.Mask;
       *((_QWORD *)&v49 + 1) = *v36;
-      ProcNumber.Group = WORD4(v65);
-      for ( ProcNumber.Number = 0; v39; ProcNumber.Number = v37 )
+      ProcNumber.Group = v65.Group;
+      for ( ProcNumber.Number = 0; Mask; ProcNumber.Number = v37 )
       {
-        if ( (v39 & 1) != 0 )
+        if ( (Mask & 1) != 0 )
         {
           v46[0] = KeGetProcessorIndexFromNumber(&ProcNumber);
           v38 |= *(_DWORD *)(HalpInterruptTargets + 24LL * v46[0] + 12);
           HIDWORD(v49) = v38;
         }
         ++v37;
-        v39 >>= 1;
+        Mask >>= 1;
       }
       v53[0] = -1;
       v53[1] = 1;

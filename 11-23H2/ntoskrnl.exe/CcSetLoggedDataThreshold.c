@@ -30,11 +30,11 @@ void __fastcall CcSetLoggedDataThreshold(__int64 a1, int a2)
     {
       KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(*((_QWORD *)PspSystemPartition + 1) + 768LL), &LockHandle);
       *(_DWORD *)(i + 132) = a2;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       break;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v11);
+  KxReleaseQueuedSpinLock(&v11);
   OldIrql = v11.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

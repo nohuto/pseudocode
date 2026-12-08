@@ -24,9 +24,13 @@ __int64 CTSimpleFixedArray<Microsoft::WRL::ComPtr<ISyncStatusCacheEntry>,CISyncS
   __int64 v13; // [rsp+50h] [rbp+8h] BYREF
   __int64 v14; // [rsp+58h] [rbp+10h] BYREF
   __int64 v15; // [rsp+68h] [rbp+20h] BYREF
-  va_list va; // [rsp+70h] [rbp+28h] BYREF
+  __int64 v16; // [rsp+70h] [rbp+28h] BYREF
+  __int64 v17; // [rsp+78h] [rbp+30h]
+  va_list va; // [rsp+80h] [rbp+38h] BYREF
 
   va_start(va, a4);
+  v16 = va_arg(va, _QWORD);
+  v17 = va_arg(va, _QWORD);
   v14 = a2;
   *a4 = 0LL;
   v4 = 0LL;
@@ -38,13 +42,15 @@ __int64 CTSimpleFixedArray<Microsoft::WRL::ComPtr<ISyncStatusCacheEntry>,CISyncS
   {
     v13 = 0LL;
     v8 = -1;
-    v9 = (__int64 **)Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v13, &v15);
+    v9 = (__int64 **)Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                       (__int64)&v13,
+                       (struct _GUID *)&v15);
     if ( (int)Microsoft::WRL::ComPtr<ISyncStatusCacheEntry>::As<IUnknown>(v10, *v9) >= 0 )
     {
       v14 = 0LL;
       v11 = (__int64 **)Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
                           (__int64)&v14,
-                          (__int64 *)va);
+                          (struct _GUID *)&v16);
       if ( (int)Microsoft::WRL::ComPtr<ISyncStatusCacheEntry>::As<IUnknown>(a3, *v11) >= 0 )
       {
         v8 = -(v14 != v13);

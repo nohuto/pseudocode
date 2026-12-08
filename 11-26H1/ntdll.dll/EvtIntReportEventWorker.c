@@ -207,7 +207,7 @@ LABEL_19:
     }
     else
     {
-      v32 = EtwpEventWriteFull(v42, (__int64)&EventDescriptor, 0LL, 0, 4, 0LL, 0LL, v27, (__int64)p_UserData);
+      v32 = EtwpEventWriteFull(v42, &EventDescriptor, 0LL, 0, 4, 0LL, 0LL, v27, (__int64)p_UserData);
     }
     goto LABEL_34;
   }

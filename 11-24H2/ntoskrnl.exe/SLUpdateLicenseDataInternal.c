@@ -43,7 +43,7 @@ __int64 __fastcall SLUpdateLicenseDataInternal(__int64 a1, int a2, unsigned int 
 {
   void *v6; // r12
   void *v7; // r13
-  int v8; // ecx
+  unsigned int v8; // ecx
   __int64 v9; // rdx
   unsigned int v10; // r9d
   char *v11; // r12
@@ -94,7 +94,7 @@ __int64 __fastcall SLUpdateLicenseDataInternal(__int64 a1, int a2, unsigned int 
   struct _KTHREAD *v56; // rax
   volatile signed __int64 *v57; // rdi
   char *v58; // rsi
-  volatile signed __int64 *v59; // rax
+  __int64 v59; // rax
   struct _KTHREAD *v60; // rax
   __int64 *v61; // rax
   __int64 *v62; // rsi
@@ -638,16 +638,16 @@ LABEL_155:
     --v56->KernelApcDisable;
     v57 = (volatile signed __int64 *)(a1 + 46840);
     v58 = (char *)KeAbPreAcquire(a1 + 46840, 0LL);
-    v59 = (volatile signed __int64 *)(a1 + 46840);
+    v59 = a1 + 46840;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 46840), 0LL) )
     {
       ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(a1 + 46840), v58, a1 + 46840);
-      v59 = (volatile signed __int64 *)(a1 + 46840);
+      v59 = a1 + 46840;
     }
     if ( v58 )
     {
       v58[10] = 1;
-      v57 = v59;
+      v57 = (volatile signed __int64 *)v59;
     }
     memset(v98, 0, 48);
     ntoskrnl_20((_QWORD *)a1, (__int64)v98, 32, 0);

@@ -30,7 +30,7 @@ LABEL_7:
     if ( v7 >= ValueCount )
     {
       ++*(_DWORD *)(v6 + 180);
-      PopReleaseRwLock((signed __int64 *)(v6 + 32));
+      PopReleaseRwLock((UNICODE_STRING *)(v6 + 32));
       v10 = guard_dispatch_icall_no_overrides(*(_QWORD *)(v6 + 120));
       PopAcquireRwLockExclusive((unsigned __int64 *)(v6 + 32));
       --*(_DWORD *)(v6 + 180);
@@ -54,6 +54,6 @@ LABEL_7:
   {
     v10 = STATUS_TOO_LATE;
   }
-  PopReleaseRwLock((signed __int64 *)(v6 + 32));
+  PopReleaseRwLock((UNICODE_STRING *)(v6 + 32));
   return v10;
 }

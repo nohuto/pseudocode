@@ -20,7 +20,7 @@ void __fastcall MiFreeToSubAllocatedRegion(ULONG_PTR BugCheckParameter2, __int64
   int v9; // edx
   __int64 v10; // rcx
   __int64 v11; // r8
-  __int64 v12; // r14
+  unsigned __int64 v12; // r14
   unsigned int v13; // esi
   unsigned __int64 v14; // rdi
   unsigned __int64 v15; // rbx
@@ -50,7 +50,7 @@ void __fastcall MiFreeToSubAllocatedRegion(ULONG_PTR BugCheckParameter2, __int64
   v14 = (unsigned __int64)(a4 + 4095) >> 12;
   v15 = *(unsigned int *)(v10 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v10 + 32) << 32);
   LOCK_PAGE_TABLE_COMMITMENT((__int64)CurrentThread, v11);
-  RtlClearBitsEx(v12, (a3 - (v15 << 12)) >> 12, v14);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)v12, (a3 - (v15 << 12)) >> 12, v14);
   v16 = *(unsigned int *)(v12 + 44);
   v17 = *(_DWORD *)(v12 + 40) - v14;
   *(_DWORD *)(v12 + 40) = v17;

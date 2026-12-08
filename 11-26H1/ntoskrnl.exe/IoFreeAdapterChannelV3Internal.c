@@ -23,7 +23,7 @@ _QWORD *__fastcall IoFreeAdapterChannelV3Internal(__int64 a1)
   {
     if ( *(_DWORD *)(a1 + 392) )
     {
-      return (_QWORD *)HalpFreeDmaChannels(a1);
+      LOBYTE(result) = HalpFreeDmaChannels(a1);
     }
   }
   return result;

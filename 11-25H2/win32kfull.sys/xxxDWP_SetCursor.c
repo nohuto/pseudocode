@@ -21,7 +21,6 @@
 
 __int64 __fastcall xxxDWP_SetCursor(struct tagWND *a1, HWND a2, int a3, int a4)
 {
-  int v6; // r15d
   struct tagCURSOR *v8; // rbx
   __int64 v9; // rax
   struct tagWND *v10; // rsi
@@ -31,7 +30,7 @@ __int64 __fastcall xxxDWP_SetCursor(struct tagWND *a1, HWND a2, int a3, int a4)
   __int64 DesktopWindow; // rax
   __int64 v16; // rdx
   __int64 v17; // rcx
-  struct tagWND *v18; // r14
+  const struct tagTHREADINFO **v18; // r14
   __int64 v19; // rdx
   __int64 v20; // rax
   struct tagCURSOR *v21; // rcx
@@ -40,9 +39,8 @@ __int64 __fastcall xxxDWP_SetCursor(struct tagWND *a1, HWND a2, int a3, int a4)
   int v24; // ebx
   int v25; // ebx
   __int64 v26; // rbx
-  ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+50h] [rbp-18h] BYREF
 
-  v6 = (int)a2;
   if ( a4 )
   {
     if ( a3 == 10 || a3 == 11 )
@@ -63,7 +61,7 @@ LABEL_12:
 LABEL_11:
         v8 = *(struct tagCURSOR **)(W32GetUserSessionState(a1, a2) + 26376);
 LABEL_15:
-        v9 = HMValidateHandleNoSecure(v6, 1);
+        v9 = HMValidateHandleNoSecure((int)a2, 1);
         v10 = (struct tagWND *)v9;
         if ( !v9 )
         {
@@ -79,10 +77,10 @@ LABEL_15:
         }
         else
         {
-          Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v10);
+          Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)v10);
           SysMenu = (_QWORD *)xxxGetSysMenu(v10, 1LL);
           SysMenuItemState = GetMenuState(SysMenu, 61440LL);
-          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
+          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v13);
         }
         if ( SysMenuItemState == -1 || (SysMenuItemState & 3) == 0 )
         {
@@ -113,23 +111,32 @@ LABEL_10:
   v18 = 0LL;
   if ( v16 != DesktopWindow )
   {
-    v18 = (struct tagWND *)v16;
+    v18 = (const struct tagTHREADINFO **)v16;
   }
   if ( v18 )
   {
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v18);
-    if ( xxxSendTransformableMessageTimeout(v18, 0x20u, 0, 0, 0LL, 1, 1) )
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)v18);
+    if ( xxxSendTransformableMessageTimeout(
+           v18,
+           32LL,
+           (unsigned __int64)a2,
+           (ULONG_PTR *)((unsigned __int16)a3 | ((unsigned __int16)a4 << 16)),
+           0,
+           0,
+           0LL,
+           1,
+           1) )
     {
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v19);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v19);
       return 1LL;
     }
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v19);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v19);
   }
   if ( !a4 )
   {
     goto LABEL_46;
   }
-  v20 = HMValidateHandleNoSecure(v6, 1);
+  v20 = HMValidateHandleNoSecure((int)a2, 1);
   if ( !v20 )
   {
     return 0LL;

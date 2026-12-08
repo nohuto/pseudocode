@@ -34,7 +34,17 @@ __int64 __fastcall NtfsUpdateRecordAllocationContext(__int64 a1, __int64 a2, __i
   {
     v5 = a4;
   }
-  if ( !(unsigned __int8)NtfsLookupInFileRecord(a1, v7, (PCUNICODE_STRING)(a2 + 264), 0LL, 0, 0LL, 0, (__int64)a3) )
+  if ( !NtfsLookupInFileRecord(
+          a1,
+          (CLFS_LSN *)v7,
+          (_DWORD *)(v7 + 8),
+          176LL,
+          (PCUNICODE_STRING)(a2 + 264),
+          0LL,
+          0,
+          0LL,
+          0,
+          (__int64)a3) )
   {
     NtfsAttachCorruption_IndexAttribute(
       a1,
@@ -65,7 +75,7 @@ __int64 __fastcall NtfsUpdateRecordAllocationContext(__int64 a1, __int64 a2, __i
     {
       v17 = &unk_1400641C0;
     }
-    NtfsCreateInternalAttributeStream(a1, (__int64)v17, 0LL);
+    NtfsCreateInternalAttributeStream(a1, (_CC_FILE_SIZES *)a2, 1, 0, (__int64)v17, 0LL);
   }
   if ( (*(_DWORD *)(a1 + 12) & 0x40000000) != 0 )
   {

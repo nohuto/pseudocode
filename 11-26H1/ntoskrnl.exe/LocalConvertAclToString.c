@@ -16,7 +16,7 @@
  */
 
 __int64 __fastcall LocalConvertAclToString(
-        __int64 a1,
+        PACL a1,
         char a2,
         char a3,
         void **a4,
@@ -26,16 +26,16 @@ __int64 __fastcall LocalConvertAclToString(
         int a8,
         char a9)
 {
-  __int64 v10; // rbx
+  PACL v10; // rbx
   unsigned int v11; // r13d
-  _OWORD *v12; // rax
+  PVOID v12; // rax
   __int64 result; // rax
-  __int64 v14; // rax
+  __int64 AceCount; // rax
   int v15; // esi
-  unsigned __int8 *v16; // r15
+  ACL *v16; // r15
   ULONG v17; // edi
   unsigned int v18; // r12d
-  int v19; // edx
+  int AclRevision; // edx
   unsigned int v20; // ecx
   void **v21; // rsi
   wchar_t *v22; // r12
@@ -161,7 +161,7 @@ __int64 __fastcall LocalConvertAclToString(
   __int64 v142; // rsi
   int v143; // edx
   unsigned int v144; // r8d
-  unsigned __int8 *v145; // rax
+  unsigned __int8 *p_AceCount; // rax
   int v146; // edx
   unsigned int v147; // r8d
   int v148; // [rsp+28h] [rbp-99h]
@@ -170,7 +170,7 @@ __int64 __fastcall LocalConvertAclToString(
   int v151; // [rsp+60h] [rbp-61h] BYREF
   char *v152; // [rsp+68h] [rbp-59h]
   ULONG v153; // [rsp+70h] [rbp-51h] BYREF
-  unsigned __int8 *v154; // [rsp+78h] [rbp-49h]
+  ACL *v154; // [rsp+78h] [rbp-49h]
   wchar_t *Src; // [rsp+80h] [rbp-41h] BYREF
   PSID Sid; // [rsp+88h] [rbp-39h]
   wchar_t *v157; // [rsp+90h] [rbp-31h] BYREF
@@ -206,18 +206,16 @@ __int64 __fastcall LocalConvertAclToString(
     *a4 = v12;
     if ( !v12 )
     {
-      result = (unsigned int)(v10 + 8);
+      result = (unsigned int)((_DWORD)v10 + 8);
 LABEL_9:
       *a5 = 0;
       return result;
     }
-    *v12 = *(_OWORD *)L"NO_ACCESS_CONTROL";
-    v12[1] = *(_OWORD *)L"S_CONTROL";
-    *((_DWORD *)v12 + 8) = *(_DWORD *)L"L";
+    wcscpy((wchar_t *)v12, L"NO_ACCESS_CONTROL");
     return 0LL;
   }
-  v14 = *(unsigned __int16 *)(a1 + 4);
-  if ( !(_WORD)v14 )
+  AceCount = a1->AceCount;
+  if ( !(_WORD)AceCount )
   {
     *a4 = 0LL;
     result = 0LL;
@@ -225,18 +223,18 @@ LABEL_9:
   }
   v15 = 2 - (a3 != 0);
   v149 = v15;
-  v152 = (char *)SddlpAlloc(8 * v14);
+  v152 = (char *)SddlpAlloc(8 * AceCount);
   if ( !v152 )
   {
     return 8LL;
   }
-  v160 = SddlpAlloc(*(unsigned __int16 *)(v10 + 4));
+  v160 = SddlpAlloc(v10->AceCount);
   if ( !v160 )
   {
     v84 = v152;
     goto LABEL_119;
   }
-  v162 = SddlpAlloc(4LL * *(unsigned __int16 *)(v10 + 4));
+  v162 = SddlpAlloc(4LL * v10->AceCount);
   if ( !v162 )
   {
     SddlpFree(v152);
@@ -246,18 +244,18 @@ LABEL_119:
     return 8LL;
   }
   Val = 0;
-  v154 = (unsigned __int8 *)(v10 + 8);
-  v16 = (unsigned __int8 *)(v10 + 8);
+  v154 = v10 + 1;
+  v16 = v10 + 1;
   v17 = 0;
   Sid = 0LL;
   v18 = 0;
-  while ( v18 < *(unsigned __int16 *)(v10 + 4) )
+  while ( v18 < v10->AceCount )
   {
-    v19 = *v16;
+    AclRevision = v16->AclRevision;
     v11 += 2;
     v165 = v11;
     v20 = 0;
-    while ( (v15 & dword_140E08AD0[6 * v20]) != v15 || v19 != dword_140E08ACC[6 * v20] )
+    while ( (v15 & dword_140E08AD0[6 * v20]) != v15 || AclRevision != dword_140E08ACC[6 * v20] )
     {
       if ( ++v20 >= 0x11 )
       {
@@ -281,7 +279,7 @@ LABEL_19:
     v118 = v11 + 2 * v117 + 2;
     for ( i = 0; i < 8; ++i )
     {
-      if ( (v16[1] & (1 << i)) == 0 )
+      if ( (v16->Sbz1 & (1 << i)) == 0 )
       {
         continue;
       }
@@ -296,7 +294,7 @@ LABEL_19:
           {
             for ( j = 0LL; (unsigned int)j < v122; j = (unsigned int)(j + 1) )
             {
-              if ( *(_BYTE *)(j + qword_140E08C78[4 * v121]) == (_BYTE)v19 )
+              if ( *(_BYTE *)(j + qword_140E08C78[4 * v121]) == (_BYTE)AclRevision )
               {
                 v120 = v149;
                 goto LABEL_184;
@@ -334,13 +332,13 @@ LABEL_191:
     v11 = v118 + 2;
     v165 = v11;
     v151 = v11;
-    if ( (unsigned __int8)v19 <= 9u )
+    if ( (unsigned __int8)AclRevision <= 9u )
     {
-      if ( (_BYTE)v19 != 9 )
+      if ( (_BYTE)AclRevision != 9 )
       {
-        if ( v19 )
+        if ( AclRevision )
         {
-          v106 = v19 - 1;
+          v106 = AclRevision - 1;
           if ( v106 )
           {
             v107 = v106 - 1;
@@ -368,14 +366,14 @@ LABEL_191:
         }
       }
 LABEL_136:
-      v92 = *((_DWORD *)v16 + 1);
-      v93 = v16 + 8;
-      Sid = v16 + 8;
+      v92 = *(_DWORD *)&v16->AceCount;
+      v93 = (unsigned __int8 *)&v16[1];
+      Sid = &v16[1];
       Val = v92;
     }
     else
     {
-      v86 = v19 - 10;
+      v86 = AclRevision - 10;
       if ( !v86 )
       {
         goto LABEL_136;
@@ -406,24 +404,24 @@ LABEL_136:
         goto LABEL_19;
       }
 LABEL_222:
-      Val = *((_DWORD *)v16 + 1);
-      v143 = *((_DWORD *)v16 + 2) & 2;
-      v144 = *((_DWORD *)v16 + 2) & 1;
-      v93 = &v16[(16LL * v144 + (v143 != 0 ? 0x10 : 0)) | 0xC];
+      Val = *(_DWORD *)&v16->AceCount;
+      v143 = *(_DWORD *)&v16[1].AclRevision & 2;
+      v144 = *(_DWORD *)&v16[1].AclRevision & 1;
+      v93 = (unsigned __int8 *)v16 + ((16LL * v144 + (v143 != 0 ? 0x10 : 0)) | 0xC);
       Sid = v93;
-      if ( v144 && v16 != (unsigned __int8 *)-12LL )
+      if ( v144 && v16 != (ACL *)-12LL )
       {
         v11 += 72;
         v151 = v11;
       }
       if ( v143 )
       {
-        v145 = v16 + 28;
+        p_AceCount = (unsigned __int8 *)&v16[3].AceCount;
         if ( !v144 )
         {
-          v145 = v16 + 12;
+          p_AceCount = (unsigned __int8 *)&v16[1].AceCount;
         }
-        if ( v145 )
+        if ( p_AceCount )
         {
           v151 = v11 + 72;
         }
@@ -436,7 +434,7 @@ LABEL_222:
       Src = 0LL;
     }
     v153 = 0;
-    AceCondition = LocalGetAceCondition(v16, (char *)v93, &Src, &v153, &v151, a6, a7, 0LL, a9);
+    AceCondition = LocalGetAceCondition((unsigned __int8 *)v16, (char *)v93, &Src, &v153, &v151, a6, a7, 0LL, a9);
     v95 = 0;
     v17 = AceCondition;
     if ( AceCondition )
@@ -450,7 +448,7 @@ LABEL_222:
     v98 = v149;
     v99 = 0;
     v162[v18] = 0;
-    if ( *v16 == 17 )
+    if ( v16->AclRevision == 17 )
     {
       v98 = 4;
     }
@@ -481,7 +479,7 @@ LABEL_145:
       if ( (v92 & (1 << k)) != 0 )
       {
         v101 = 0;
-        if ( *v16 == 17 )
+        if ( v16->AclRevision == 17 )
         {
           v97 = 4LL;
         }
@@ -556,7 +554,7 @@ LABEL_156:
     v11 = v102 + 2 * (v105 + 5);
     ++v18;
     v15 = v149;
-    v16 += *((unsigned __int16 *)v16 + 1);
+    v16 = (ACL *)((char *)v16 + v16->AclSize);
     v165 = v11;
   }
   if ( !v11 )
@@ -580,12 +578,12 @@ LABEL_156:
     v17 = 8;
     goto LABEL_104;
   }
-  v23 = v154;
+  v23 = (unsigned __int8 *)v154;
   v24 = (unsigned __int64)v11 >> 1;
   v25 = 0;
 LABEL_26:
   v151 = v25;
-  if ( v25 >= *(unsigned __int16 *)(a1 + 4) )
+  if ( v25 >= a1->AceCount )
   {
     goto LABEL_102;
   }
@@ -610,7 +608,7 @@ LABEL_26:
     {
       wcscpy_s(v28, v29, *v130);
       v131 = (unsigned int)dword_140E08AC8[2 * v129];
-      v23 = v154;
+      v23 = (unsigned __int8 *)v154;
       v29 -= v131;
       v26 = v149;
       v28 = &v27[v131 + 1];
@@ -656,10 +654,10 @@ LABEL_38:
           v33 -= v133;
           v32 += v133;
 LABEL_41:
-          v23 = v154;
+          v23 = (unsigned __int8 *)v154;
           goto LABEL_42;
         }
-        v23 = v154;
+        v23 = (unsigned __int8 *)v154;
 LABEL_42:
         v26 = v149;
         if ( (unsigned int)++v31 >= 8 )
@@ -783,7 +781,7 @@ LABEL_53:
             Src = 0LL;
           }
           v153 = 0;
-          v153 = LocalGetAceCondition(v154, (char *)v45, &Src, &v153, &v161, a6, a7, 0LL, a9);
+          v153 = LocalGetAceCondition((unsigned __int8 *)v154, (char *)v45, &Src, &v153, &v161, a6, a7, 0LL, a9);
           v17 = v153;
           if ( v153 )
           {
@@ -812,7 +810,7 @@ LABEL_53:
           {
             v53 = v149;
             v54 = 0;
-            if ( *v154 == 17 )
+            if ( v154->AclRevision == 17 )
             {
               v53 = 4;
             }
@@ -835,7 +833,7 @@ LABEL_53:
           }
           else
           {
-            v79 = v154;
+            v79 = (unsigned __int8 *)v154;
             v80 = 0;
             v81 = Val;
             do
@@ -974,14 +972,14 @@ LABEL_91:
             v21 = a4;
             goto LABEL_92;
           }
-          v68 = v154;
+          v68 = (unsigned __int8 *)v154;
           v22 = (wchar_t *)((char *)v66 + v67 + 2);
           *(wchar_t *)((char *)v66 + v67) = 41;
           v24 = v65 - 1;
           v25 = v61 + 1;
           *v22 = 0;
           v23 = &v68[*((unsigned __int16 *)v68 + 1)];
-          v154 = v23;
+          v154 = (ACL *)v23;
           goto LABEL_26;
         }
       }
@@ -1007,7 +1005,7 @@ LABEL_104:
   v60 = v152;
 LABEL_92:
   v77 = 0;
-  if ( *(_WORD *)(a1 + 4) )
+  if ( a1->AceCount )
   {
     v78 = v160;
     do
@@ -1018,7 +1016,7 @@ LABEL_92:
       }
       ++v77;
     }
-    while ( v77 < *(unsigned __int16 *)(a1 + 4) );
+    while ( v77 < a1->AceCount );
     v21 = a4;
   }
   SddlpFree(v60);

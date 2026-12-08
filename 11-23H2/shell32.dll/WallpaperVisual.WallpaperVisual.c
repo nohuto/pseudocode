@@ -116,7 +116,9 @@ __int64 *__fastcall WallpaperVisual::WallpaperVisual(
   v21 = (float)(a2[3] - a2[1]);
   *(float *)&v25 = (float)(a2[2] - *a2);
   *((float *)&v25 + 1) = v21;
-  winrt::impl::consume_Windows_UI_Composition_IVisual<winrt::Windows::UI::Composition::SpriteVisual>::Size(v13, &v25);
+  winrt::impl::consume_Windows_UI_Composition_IVisual<winrt::Windows::UI::Composition::SpriteVisual>::Size(
+    (struct IInspectable *)v13,
+    &v25);
   *(float *)&v22 = (float)(*a2 - GetSystemMetrics(76));
   *(_QWORD *)&v25 = __PAIR64__((float)(a2[1] - GetSystemMetrics(77)), v22);
   DWORD2(v25) = 0;
@@ -127,7 +129,7 @@ __int64 *__fastcall WallpaperVisual::WallpaperVisual(
     (void (__fastcall ****)(_QWORD, void *, __int64 *))a1,
     &v25);
   winrt::impl::consume_Windows_UI_Composition_ISpriteVisual<winrt::Windows::UI::Composition::ISpriteVisual>::Brush(
-    v13,
+    (struct IInspectable *)v13,
     &v25);
   if ( (_QWORD)v25 )
   {

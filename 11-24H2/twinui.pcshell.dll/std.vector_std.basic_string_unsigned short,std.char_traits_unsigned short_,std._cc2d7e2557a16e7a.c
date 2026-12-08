@@ -42,7 +42,7 @@ __int64 __fastcall std::vector<std::wstring>::_Emplace_reallocate<std::wstring c
   size_of = std::_Get_size_of_n<32>(v8);
   v10 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
   v11 = (__int64)v10 + (v6 & 0xFFFFFFFFFFFFFFE0uLL);
-  std::wstring::wstring(v11, a3);
+  std::wstring::wstring(v11, (_RTL_CRITICAL_SECTION *)a3);
   v12 = (_QWORD *)a1[1];
   v13 = (__int64)v10;
   v14 = (_QWORD *)*a1;

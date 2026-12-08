@@ -115,7 +115,7 @@ char __fastcall KiComputeEffectivePriority(__int64 a1, __int64 a2, unsigned __in
               v22->Next = p_AbPropagateBoostsList->Next;
               p_AbPropagateBoostsList->Next = v22;
               _InterlockedIncrement16((volatile signed __int16 *)(a1 + 868));
-              KiAbQueueAutoBoostDpc((__int64)CurrentPrcb);
+              KiAbQueueAutoBoostDpc(CurrentPrcb);
             }
           }
         }
@@ -125,7 +125,7 @@ char __fastcall KiComputeEffectivePriority(__int64 a1, __int64 a2, unsigned __in
       a2 = (unsigned __int8)*(_DWORD *)(a1 + 512);
       if ( v12 != (_DWORD)a2 )
       {
-        KiSetThreadQosLevelUnsafe(a1, v12);
+        KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, v12);
       }
       if ( (*(_DWORD *)(a1 + 120) & 0x400000) != 0 )
       {

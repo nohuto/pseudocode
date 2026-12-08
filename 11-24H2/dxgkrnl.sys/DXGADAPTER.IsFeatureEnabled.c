@@ -12,6 +12,6 @@
 _DWORD *__fastcall DXGADAPTER::IsFeatureEnabled(__int64 a1, _DWORD *a2, unsigned int a3)
 {
   *a2 = 0;
-  DpiIsFeatureEnabled(*(_QWORD *)(a1 + 216), a3, 0, a2);
+  DpiIsFeatureEnabled(*(struct _DEVICE_OBJECT **)(a1 + 216), a3, 0, a2);
   return a2;
 }

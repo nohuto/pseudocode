@@ -34,7 +34,7 @@ BOOL __stdcall EngFillPath(
   BOOL v8; // edi
   __int64 p_hdev; // rax
   BOOL result; // eax
-  RECTL *p_rclBounds; // r14
+  XLATEOBJ *p_rclBounds; // r14
   RECTL *v14; // r8
   __int64 v15; // rcx
   int v16; // eax
@@ -82,7 +82,7 @@ BOOL __stdcall EngFillPath(
   v32 = *(_QWORD *)p_hdev;
   if ( (ppo->fl & 1) == 0 || (result = EPATHOBJ::bFlatten((__int64)ppo)) )
   {
-    p_rclBounds = &pco->rclBounds;
+    p_rclBounds = (XLATEOBJ *)&pco->rclBounds;
     PDEVOBJ::vSync((__int64)&v32, (__int64)pso, (__int64)&pco->rclBounds, 0LL);
     if ( (ppo->fl & 0x4000) != 0 )
     {
@@ -99,7 +99,7 @@ BOOL __stdcall EngFillPath(
     v15 = *(_QWORD *)(*(_QWORD *)&ppo[1] + 48LL);
     v16 = (int)*(_OWORD *)(*(_QWORD *)&ppo[1] + 48LL) >> 4;
     v33 = *(_OWORD *)(*(_QWORD *)&ppo[1] + 48LL);
-    if ( p_rclBounds->left > v16
+    if ( (signed int)p_rclBounds->iUniq > v16
       || pco->rclBounds.right < (int)((SDWORD2(v33) + 15LL) >> 4)
       || pco->rclBounds.top > SHIDWORD(v15) >> 4
       || pco->rclBounds.bottom < (int)((SHIDWORD(v33) + 15LL) >> 4) )
@@ -126,7 +126,7 @@ LABEL_14:
       {
         if ( (unsigned int)RGNOBJ::iComplexity((RGNOBJ *)v31) != 1 )
         {
-          v34[0] = p_rclBounds->left;
+          v34[0] = p_rclBounds->iUniq;
           v34[1] = pco->rclBounds.top;
           v34[2] = pco->rclBounds.right;
           v34[3] = pco->rclBounds.bottom;
@@ -168,7 +168,7 @@ LABEL_14:
             {
               v23 = v28;
               v36 = *(_OWORD *)(v28 + 56);
-              ERECTL::operator*=((int *)&v36, &p_rclBounds->left);
+              ERECTL::operator*=((int *)&v36, p_rclBounds);
               v44 = 0LL;
               v45 = 0LL;
               v46 = 0;

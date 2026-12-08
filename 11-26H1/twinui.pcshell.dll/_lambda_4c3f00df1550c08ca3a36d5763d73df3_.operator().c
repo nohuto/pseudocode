@@ -40,7 +40,7 @@ __int64 __fastcall lambda_4c3f00df1550c08ca3a36d5763d73df3_::operator()(__int64 
     &v5,
     v6);
   result = (__int64)winrt::impl::consume_Windows_UI_Xaml_Hosting_IDesktopWindowXamlSource<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource>::Content(
-                      a3,
+                      (struct IUnknown *)a3,
                       (__int64 *)&v5);
   if ( v5 )
   {

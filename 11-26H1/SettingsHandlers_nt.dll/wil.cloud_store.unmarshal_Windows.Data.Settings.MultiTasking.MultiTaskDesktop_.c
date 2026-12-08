@@ -31,7 +31,7 @@ __int64 __fastcall wil::cloud_store::unmarshal<Windows::Data::Settings::MultiTas
   const struct bond::blob *v10; // rax
   bond *v11; // rcx
   __int64 v13; // [rsp+28h] [rbp-90h] BYREF
-  __int64 *v14; // [rsp+30h] [rbp-88h] BYREF
+  RTL_SRWLOCK **v14; // [rsp+30h] [rbp-88h] BYREF
   __int64 v15; // [rsp+38h] [rbp-80h] BYREF
   int v16; // [rsp+40h] [rbp-78h]
   int v17; // [rsp+48h] [rbp-70h]
@@ -43,7 +43,7 @@ __int64 __fastcall wil::cloud_store::unmarshal<Windows::Data::Settings::MultiTas
   _QWORD v23[7]; // [rsp+80h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
   int v25; // [rsp+C8h] [rbp+10h] BYREF
-  __int64 v26; // [rsp+D8h] [rbp+20h] BYREF
+  RTL_SRWLOCK *v26; // [rsp+D8h] [rbp+20h] BYREF
 
   *(_WORD *)a1 = 257;
   *(_QWORD *)(a1 + 16) = 0LL;
@@ -96,7 +96,7 @@ __int64 __fastcall wil::cloud_store::unmarshal<Windows::Data::Settings::MultiTas
       (const char *)(unsigned int)v9,
       1);
   }
-  wil::details::out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>::~out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>(&v14);
+  wil::details::out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>::~out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>((__int64 **)&v14);
   if ( v26 )
   {
     wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
@@ -122,6 +122,6 @@ __int64 __fastcall wil::cloud_store::unmarshal<Windows::Data::Settings::MultiTas
     boost::shared_ptr<char const [0]>::~shared_ptr<char const [0]>((__int64)&v14);
     boost::shared_ptr<char const [0]>::~shared_ptr<char const [0]>((__int64)v23);
   }
-  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v26);
+  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v26);
   return a1;
 }

@@ -104,7 +104,7 @@ __int64 __fastcall PopProcessorInformation(__int64 a1, __int64 a2, USHORT a3, in
         *(_DWORD *)(a1 + 24LL * v11++ + 20) = v19;
       }
 LABEL_14:
-      PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+      PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
       v5 = a4;
     }
     *v5 = v10;

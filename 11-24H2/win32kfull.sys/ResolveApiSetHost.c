@@ -30,7 +30,7 @@ __int64 __fastcall ResolveApiSetHost(struct _Win32kApiSet *a1, __int64 a2)
     {
       DestinationString = 0LL;
       RtlInitUnicodeString(&DestinationString, *v4);
-      if ( (int)ApiSetResolveToHost(a2, &DestinationString.Length, v7, &v12, (__int64)&v10) < 0 )
+      if ( (int)ApiSetResolveToHost(a2, &DestinationString.Length, v7, &v12, &v10) < 0 )
       {
         v8 = v12;
       }

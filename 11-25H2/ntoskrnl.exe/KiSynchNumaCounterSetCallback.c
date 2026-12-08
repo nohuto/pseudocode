@@ -26,11 +26,11 @@ NTSTATUS __fastcall KiSynchNumaCounterSetCallback(int a1, __int64 a2)
   __int64 i; // rdi
   int v8; // r15d
   unsigned int v9; // ebx
-  int v10; // ebx
-  unsigned __int16 v11; // si
+  NTSTATUS v10; // ebx
+  unsigned __int16 Group; // si
   __int16 v12; // r8
   __int16 v13; // ax
-  unsigned __int64 v14; // r13
+  unsigned __int64 Mask; // r13
   int v15; // r14d
   unsigned int v16; // ecx
   unsigned __int64 v17; // rdx
@@ -38,7 +38,7 @@ NTSTATUS __fastcall KiSynchNumaCounterSetCallback(int a1, __int64 a2)
   PPCW_DATA Data; // [rsp+28h] [rbp-E0h]
   _QWORD DestinationString[3]; // [rsp+38h] [rbp-D0h] BYREF
   __int64 v21; // [rsp+50h] [rbp-B8h] BYREF
-  __int128 v22; // [rsp+58h] [rbp-B0h] BYREF
+  _GROUP_AFFINITY v22; // [rsp+58h] [rbp-B0h] BYREF
   _DWORD *v23; // [rsp+68h] [rbp-A0h] BYREF
   __int64 v24; // [rsp+70h] [rbp-98h]
   int *v25; // [rsp+78h] [rbp-90h] BYREF
@@ -163,27 +163,27 @@ NTSTATUS __fastcall KiSynchNumaCounterSetCallback(int a1, __int64 a2)
 LABEL_8:
     if ( !(unsigned int)KeEnumerateNextSchedulerSubNodeInNode(&v112, &v21) )
     {
-      KiQuerySubNodeActiveAffinity(v21, (__int64)&v22, 0LL);
-      v11 = WORD4(v22);
+      KiQuerySubNodeActiveAffinity(v21, &v22, 0LL);
+      Group = v22.Group;
       v13 = v12 + 1;
-      v14 = v22;
-      v15 = WORD4(v22);
+      Mask = v22.Mask;
+      v15 = v22.Group;
       while ( 1 )
       {
         v16 = v15 + 1;
-        while ( !v14 )
+        while ( !Mask )
         {
-          v11 += v13;
-          v15 = v11;
-          if ( v11 >= v16 )
+          Group += v13;
+          v15 = Group;
+          if ( Group >= v16 )
           {
             goto LABEL_8;
           }
-          v14 = *(_QWORD *)(8LL * v11 + 8);
+          Mask = *(_QWORD *)(8LL * Group + 8);
           v13 = 1;
         }
-        _BitScanForward64(&v17, v14);
-        v14 &= ~(1LL << v17);
+        _BitScanForward64(&v17, Mask);
+        Mask &= ~(1LL << v17);
         LODWORD(DestinationString[0]) = *((_DWORD *)qword_140F23608 + 64 * v15 + (unsigned int)(unsigned __int8)v17);
         v18 = (_DWORD *)(*((_QWORD *)&KiProcessorBlock + LODWORD(DestinationString[0])) + 36544LL);
         v28 += *v18;

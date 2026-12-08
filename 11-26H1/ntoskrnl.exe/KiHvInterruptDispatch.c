@@ -33,7 +33,7 @@ void __fastcall KiHvInterruptDispatch(__int64 a1, __int64 a2, __int64 a3, __int6
     HalPerformEndOfInterrupt(v6);
   }
   _disable();
-  if ( KiEndInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), *(_BYTE *)(v5 - 87)) )
+  if ( KiEndInterruptCycleAccumulation(KeGetCurrentPrcb(), *(_BYTE *)(v5 - 87)) )
   {
     KiDpcInterruptBypass();
   }
@@ -99,7 +99,7 @@ void __fastcall KiHvInterruptDispatch(__int64 a1, __int64 a2, __int64 a3, __int6
     v9 = KeGetCurrentThread();
     if ( (v9->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v9);
+      KiCopyCounters(v9);
     }
     if ( *(_WORD *)(v5 + 128) )
     {

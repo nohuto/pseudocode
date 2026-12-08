@@ -24,51 +24,53 @@
 
 __int64 __fastcall VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(VIDPN_MGR *this, __int64 *a2)
 {
-  const struct DMMVIDPN *ClientCommittedVidPnRef; // rax
+  _LIST_ENTRY *ClientCommittedVidPnRef; // rax
   struct VIDPN_MGR *v5; // rcx
   __int64 v6; // rbx
-  int v7; // eax
+  int VidPnCopyForClient; // eax
   unsigned int v8; // edi
-  __int64 v9; // rdx
-  int v11; // eax
-  __int64 v12; // [rsp+38h] [rbp+10h] BYREF
-  const struct DMMVIDPN *v13; // [rsp+40h] [rbp+18h] BYREF
+  _LIST_ENTRY *Flink; // rdx
+  int ClientVidPn; // eax
+  _LIST_ENTRY v12; // [rsp+38h] [rbp+10h] BYREF
 
   if ( !a2 )
   {
     WdLogSingleEntry0(1LL);
   }
-  auto_rc<DMMVIDPN>::reset(a2, 0LL);
-  ClientCommittedVidPnRef = VIDPN_MGR::AcquireLastClientCommittedVidPnRef(this);
-  v12 = 0LL;
+  auto_rc<DMMVIDPN>::reset((_LIST_ENTRY *)a2, 0LL);
+  ClientCommittedVidPnRef = (_LIST_ENTRY *)VIDPN_MGR::AcquireLastClientCommittedVidPnRef(this);
+  v12.Flink = 0LL;
   v6 = (__int64)ClientCommittedVidPnRef;
-  v13 = ClientCommittedVidPnRef;
+  v12.Blink = ClientCommittedVidPnRef;
   if ( ClientCommittedVidPnRef )
   {
-    v7 = VIDPN_MGR::CreateVidPnCopyForClient((__int64)v5, ClientCommittedVidPnRef, &v12);
-    v8 = v7;
-    if ( v7 < 0 )
+    VidPnCopyForClient = VIDPN_MGR::CreateVidPnCopyForClient(
+                           (__int64)v5,
+                           (const struct DMMVIDPN *)ClientCommittedVidPnRef,
+                           (__int64 *)&v12);
+    v8 = VidPnCopyForClient;
+    if ( VidPnCopyForClient < 0 )
     {
-      WdLogSingleEntry2(2LL, v6, v7);
+      WdLogSingleEntry2(2LL, v6, VidPnCopyForClient);
       goto LABEL_6;
     }
   }
   else
   {
-    v11 = VIDPN_MGR::CreateClientVidPn(v5, &v12);
-    v8 = v11;
-    if ( v11 < 0 )
+    ClientVidPn = VIDPN_MGR::CreateClientVidPn(v5, (__int64 *)&v12);
+    v8 = ClientVidPn;
+    if ( ClientVidPn < 0 )
     {
-      WdLogSingleEntry1(2LL, v11);
+      WdLogSingleEntry1(2LL, ClientVidPn);
       goto LABEL_6;
     }
   }
-  v9 = v12;
-  v12 = 0LL;
-  auto_rc<DMMVIDPN>::reset(a2, v9);
+  Flink = v12.Flink;
+  v12.Flink = 0LL;
+  auto_rc<DMMVIDPN>::reset((_LIST_ENTRY *)a2, (__int64)Flink);
   v8 = 0;
 LABEL_6:
   auto_rc<DMMVIDPN>::reset(&v12, 0LL);
-  auto_rc<DMMVIDPN const>::reset((__int64 *)&v13, 0LL);
+  auto_rc<DMMVIDPN const>::reset((__int64 *)&v12.Blink, 0LL);
   return v8;
 }

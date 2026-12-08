@@ -15,7 +15,7 @@ __int64 __fastcall ACPIBusIrpSetPower(_DEVICE_OBJECT *a1, _IRP *a2)
   CurrentStackLocation->Control |= 1u;
   if ( CurrentStackLocation->Parameters.Create.Options )
   {
-    ACPIBusIrpSetDevicePower((ULONG_PTR)a1, (__int64)a2);
+    ACPIBusIrpSetDevicePower((ULONG_PTR)a1, a2);
   }
   else
   {

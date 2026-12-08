@@ -19,7 +19,7 @@ void __fastcall SepDeReferenceSharedSidEntries(unsigned int **a1, unsigned int a
   PRTL_DYNAMIC_HASH_TABLE_ENTRY SharedSidEntry; // rax
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v7; // rsi
   __int64 v8; // rcx
-  volatile signed __int64 *v9; // rdi
+  _EX_RUNDOWN_REF *v9; // rdi
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
@@ -48,7 +48,7 @@ void __fastcall SepDeReferenceSharedSidEntries(unsigned int **a1, unsigned int a
     }
     while ( v5 );
   }
-  v9 = (volatile signed __int64 *)g_SepSidMapping;
+  v9 = (_EX_RUNDOWN_REF *)g_SepSidMapping;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)g_SepSidMapping, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v9);

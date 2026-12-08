@@ -25,7 +25,7 @@ __int64 __fastcall DpiDxgkDdiSaveMemoryForHotUpdate(__int64 a1, int *a2, __int64
     v11 = *a2;
     McTemplateK0pqq_EtwWriteTransfer(a1, &EventEnterDdiSaveMemoryForHotUpdate, a3, *(_QWORD *)(a1 + 48), v11, v13);
   }
-  v5 = (*(__int64 (__fastcall **)(_QWORD, int *))(*(_QWORD *)(a1 + 40) + 1328LL))(*(_QWORD *)(a1 + 48), a2);
+  v5 = (*(__int64 (__fastcall **)(_QWORD, int *, __int64))(*(_QWORD *)(a1 + 40) + 1328LL))(*(_QWORD *)(a1 + 48), a2, a3);
   v8 = v5;
   if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
   {

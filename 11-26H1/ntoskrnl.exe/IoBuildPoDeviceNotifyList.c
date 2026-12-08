@@ -39,7 +39,7 @@ __int64 *__fastcall IoBuildPoDeviceNotifyList(char *a1, int a2)
   _QWORD *v20; // rax
   _QWORD *v21; // r9
   __int64 v22; // r9
-  char *v23; // r10
+  char **v23; // r10
   PVOID v24; // rdx
   __int64 v25; // rbx
   __int64 m; // r11
@@ -48,7 +48,7 @@ __int64 *__fastcall IoBuildPoDeviceNotifyList(char *a1, int a2)
   __int64 v29; // rcx
   char **v30; // rax
   char *v31; // rdx
-  char **v32; // rax
+  char ***v32; // rax
   __int64 *v33; // r11
   __int64 *v34; // rcx
   __int64 *v35; // rax
@@ -67,8 +67,8 @@ __int64 *__fastcall IoBuildPoDeviceNotifyList(char *a1, int a2)
   __int64 v48; // r9
   char v49; // cl
   char v50; // al
-  _DWORD *v51; // r14
-  _DWORD *LowerDeviceObjectWithTag; // rbx
+  struct _DEVICE_OBJECT *v51; // r14
+  struct _DEVICE_OBJECT *LowerDeviceObjectWithTag; // rbx
   __int64 v53; // rax
   char v54; // r11
   _QWORD *v55; // rax
@@ -84,11 +84,11 @@ __int64 *__fastcall IoBuildPoDeviceNotifyList(char *a1, int a2)
   __int64 *v65; // [rsp+20h] [rbp-28h] BYREF
   __int64 **v66; // [rsp+28h] [rbp-20h]
   __int64 v67; // [rsp+30h] [rbp-18h] BYREF
-  char *v68; // [rsp+38h] [rbp-10h]
+  char **v68; // [rsp+38h] [rbp-10h]
 
   v66 = &v65;
   v65 = (__int64 *)&v65;
-  v68 = (char *)&v67;
+  v68 = (char **)&v67;
   v67 = (__int64)&v67;
   if ( (a2 & 1) == 0 )
   {
@@ -351,12 +351,12 @@ LABEL_32:
     v50 = *((_BYTE *)v45 + 216);
     if ( (v50 & 2) != 0 )
     {
-      v51 = (_DWORD *)v45[26];
+      v51 = (struct _DEVICE_OBJECT *)v45[26];
       *((_BYTE *)v45 + 216) = v50 + 1;
       ObfReferenceObjectWithTag(v51, 'pPoP');
       while ( v51 )
       {
-        if ( v51[18] == 7 )
+        if ( v51->DeviceType == 7 )
         {
           ObfDereferenceObjectWithTag(v51, 'pPoP');
           if ( IopCheckDeviceFlags((__int64)(v45 + 20), 256) )
@@ -365,7 +365,7 @@ LABEL_32:
           }
           break;
         }
-        LowerDeviceObjectWithTag = IoGetLowerDeviceObjectWithTag((__int64)v51, 0x70506F50u);
+        LowerDeviceObjectWithTag = (struct _DEVICE_OBJECT *)IoGetLowerDeviceObjectWithTag(v51, 0x70506F50u);
         ObfDereferenceObjectWithTag(v51, 'pPoP');
         v51 = LowerDeviceObjectWithTag;
       }
@@ -504,20 +504,20 @@ LABEL_32:
       {
         goto LABEL_32;
       }
-      *(_QWORD *)v23 = v31;
+      *v23 = v31;
       *(_QWORD *)(v22 + 168) = v30;
-      *v30 = v23;
+      *v30 = (char *)v23;
       *(_QWORD *)&a1[8 * v29 + 32] = v23;
     }
     else
     {
-      v32 = (char **)v68;
-      if ( *(__int64 **)v68 != &v67 )
+      v32 = (char ***)v68;
+      if ( *v68 != (char *)&v67 )
       {
         goto LABEL_32;
       }
       *(_QWORD *)(v22 + 168) = v68;
-      *(_QWORD *)v23 = &v67;
+      *v23 = (char *)&v67;
       *v32 = v23;
       v68 = v23;
     }

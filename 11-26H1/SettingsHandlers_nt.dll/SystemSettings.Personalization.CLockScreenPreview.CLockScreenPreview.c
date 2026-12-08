@@ -27,7 +27,7 @@ Concurrency::details::_RefCounter **__fastcall SystemSettings::Personalization::
   __int64 *v4; // rdx
   __int64 v5; // rcx
   Concurrency::details::_RefCounter **v6; // rax
-  Concurrency::details::_RefCounter **v8; // [rsp+20h] [rbp-69h] BYREF
+  RTL_SRWLOCK v8; // [rsp+20h] [rbp-69h] BYREF
   Concurrency::details::_RefCounter *v9[2]; // [rsp+28h] [rbp-61h] BYREF
   __int64 v10; // [rsp+38h] [rbp-51h] BYREF
   _BYTE v11[8]; // [rsp+48h] [rbp-41h] BYREF
@@ -54,8 +54,8 @@ Concurrency::details::_RefCounter **__fastcall SystemSettings::Personalization::
   SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::Personalization::SlideshowNotification>::Register(
     v2,
     (__int64)(this + 30));
-  v8 = this;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v8);
+  v8.Ptr = this;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v8);
   v3 = lambda_3fd59cce235b8e596183540d3f53613c_::_lambda_3fd59cce235b8e596183540d3f53613c_(
          &v10,
          (__int64 *)&v8,

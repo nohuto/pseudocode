@@ -142,7 +142,7 @@ char __fastcall KiCallInterruptServiceRoutine(struct _KINTERRUPT *a1, char a2)
       v28 = *((_DWORD *)KiGlobalState + KeGetPcr()->Prcb.Number);
       if ( ((v28 >> 6 == *((unsigned __int16 *)RedirectObject + 4)) & (unsigned int)(*(_QWORD *)RedirectObject >> (v28 & 0x3F))) == 0 )
       {
-        FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((__int64)a1->RedirectObject);
+        FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((_GROUP_AFFINITY *)a1->RedirectObject);
         KiIntRedirectQueueRequestOnProcessor(FirstSetRightGroupAffinity, a1->Vector);
         return 2;
       }
@@ -162,7 +162,7 @@ char __fastcall KiCallInterruptServiceRoutine(struct _KINTERRUPT *a1, char a2)
     {
       if ( _interlockedbittestandset64((volatile signed __int32 *)ActualLock, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)ActualLock);
+        KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)ActualLock);
       }
     }
     else
@@ -206,7 +206,7 @@ char __fastcall KiCallInterruptServiceRoutine(struct _KINTERRUPT *a1, char a2)
     }
     if ( (KeGetCurrentPrcb()->PendingTickFlags & 1) != 0 )
     {
-      KeClockInterruptNotify((__int64)TrapFrame, PreviousIrql, 0);
+      KeClockInterruptNotify(TrapFrame, PreviousIrql, 0);
       if ( KeGetCurrentPrcb()->ClockOwner )
       {
         if ( *(_DWORD *)(HalpClockTimer + 60) - SharedUserData.InterruptTime.LowPart > 0x47868C00 )
@@ -263,9 +263,9 @@ char __fastcall KiCallInterruptServiceRoutine(struct _KINTERRUPT *a1, char a2)
   }
   else
   {
-    if ( ServiceRoutine == HalpTimerClockIpiRoutine )
+    if ( (char *)ServiceRoutine == (char *)HalpTimerClockIpiRoutine )
     {
-      v20 = HalpTimerClockIpiRoutine((__int64)a1);
+      v20 = HalpTimerClockIpiRoutine(a1);
       goto LABEL_24;
     }
     v30 = guard_dispatch_icall_no_overrides(a1);
@@ -317,7 +317,7 @@ LABEL_24:
   {
     if ( v6->DpcRoutineActive )
     {
-      KiProcessDeferredDpcWatchdogViolation((__int64)a1->TrapFrame);
+      KiProcessDeferredDpcWatchdogViolation(a1->TrapFrame);
     }
   }
   return v20 != 0;

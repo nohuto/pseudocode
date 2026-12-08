@@ -28,7 +28,7 @@ _QWORD *BgkpUnlockBgfxCodeSection()
   v1 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C70D20, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v1 & 2) != 0 && (v1 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C70D20);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C70D20);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C70D20);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

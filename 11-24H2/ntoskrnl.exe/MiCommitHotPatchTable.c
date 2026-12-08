@@ -18,7 +18,7 @@ __int64 __fastcall MiCommitHotPatchTable(__int64 a1, unsigned __int64 a2, unsign
   _KPROCESS *Process; // r12
   __int64 result; // rax
   unsigned __int64 v8; // rbp
-  __int64 p_Blink; // r12
+  _KPROCESS *v9; // r12
   unsigned int v10; // r15d
   unsigned __int64 v11; // rdx
   int v12; // ebx
@@ -38,7 +38,7 @@ __int64 __fastcall MiCommitHotPatchTable(__int64 a1, unsigned __int64 a2, unsign
   if ( (int)result >= 0 )
   {
     v8 = 0LL;
-    p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
+    v9 = (_KPROCESS *)((char *)Process + 1024);
     v10 = 0;
     v20 = a2;
     v11 = a3 + (*(unsigned int *)(a1 + 52) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 34) << 32));
@@ -50,7 +50,7 @@ __int64 __fastcall MiCommitHotPatchTable(__int64 a1, unsigned __int64 a2, unsign
     v19 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     v15 = v19;
     v21 = v19 + 8 * (a3 - 1);
-    v23 = MiLockWorkingSetShared(p_Blink);
+    v23 = MiLockWorkingSetShared(v9);
     if ( v19 <= v21 )
     {
       v17 = v20;
@@ -66,7 +66,7 @@ __int64 __fastcall MiCommitHotPatchTable(__int64 a1, unsigned __int64 a2, unsign
           }
           if ( v8 )
           {
-            MiUnlockPageTable(p_Blink, v8);
+            MiUnlockPageTable((__int64)v9, v8);
           }
           v8 = ((v15 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
           MiMakeSystemAddressValid(v15, v12, v23, 0);
@@ -85,8 +85,8 @@ __int64 __fastcall MiCommitHotPatchTable(__int64 a1, unsigned __int64 a2, unsign
       while ( v15 <= v21 );
     }
     MiIncreaseUsedPtes(v16, v8, v10, 2);
-    MiUnlockPageTable(p_Blink, v8);
-    MiUnlockWorkingSetShared(p_Blink, v23);
+    MiUnlockPageTable((__int64)v9, v8);
+    MiUnlockWorkingSetShared((__int64)v9, v23);
     return 0LL;
   }
   return result;

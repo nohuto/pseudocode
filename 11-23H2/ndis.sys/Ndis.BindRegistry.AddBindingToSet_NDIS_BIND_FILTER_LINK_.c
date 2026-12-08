@@ -82,7 +82,7 @@ LABEL_5:
     if ( a3 < v12 )
     {
       Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>,1>::moveElements(
-        (__int64)a2,
+        (Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK> >,1> *)a2,
         a3,
         a3 + 1,
         v12 - a3);

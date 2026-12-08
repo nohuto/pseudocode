@@ -22,7 +22,7 @@ __int64 __fastcall lambda_344467b8d2742b929ca91d6f35e8528a_::operator()(__int64 
   const char *v9; // r9
   __int64 result; // rax
   __int128 v11; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v12; // [rsp+30h] [rbp-18h] BYREF
+  RTL_SRWLOCK v12; // [rsp+30h] [rbp-18h] BYREF
   _BYTE v13[16]; // [rsp+38h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
@@ -48,7 +48,7 @@ __int64 __fastcall lambda_344467b8d2742b929ca91d6f35e8528a_::operator()(__int64 
       v5,
       (winrt::Windows::Foundation::IUnknown *)&v12,
       &v11);
-    if ( v12 && (v6 = *(_QWORD *)(a1 + 16), *(_QWORD *)(v6 + 56)) )
+    if ( v12.Ptr && (v6 = *(_QWORD *)(a1 + 16), *(_QWORD *)(v6 + 56)) )
     {
       v7 = winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
              (winrt::Windows::Foundation::IUnknown *)v13,

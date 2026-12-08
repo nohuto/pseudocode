@@ -30,8 +30,8 @@ NTSTATUS __stdcall ExUuidCreate(UUID *Uuid)
   char v5; // cl
   int v6; // eax
   __int64 v7; // rdi
-  __int64 v9; // rax
-  __int64 v10; // r15
+  __int64 *v9; // rax
+  __int64 *v10; // r15
 
   CurrentThread = KeGetCurrentThread();
   Values = 0;
@@ -59,15 +59,15 @@ NTSTATUS __stdcall ExUuidCreate(UUID *Uuid)
       return Values;
     }
     --CurrentThread->KernelApcDisable;
-    v9 = KeAbPreAcquire(&ExpUuidLock, 0LL, 0LL);
+    v9 = (__int64 *)KeAbPreAcquire((__int64)&ExpUuidLock, 0LL);
     v10 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpUuidLock, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(&ExpUuidLock, v9, &ExpUuidLock);
+      ExfAcquirePushLockExclusiveEx(&ExpUuidLock, v9, (__int64)&ExpUuidLock);
     }
     if ( v10 )
     {
-      *(_BYTE *)(v10 + 18) = 1;
+      *((_BYTE *)v10 + 18) = 1;
     }
     if ( v4 != ExpUuidCachedValues )
     {
@@ -88,14 +88,14 @@ NTSTATUS __stdcall ExUuidCreate(UUID *Uuid)
       goto LABEL_14;
     }
 LABEL_16:
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpUuidLock);
 LABEL_14:
     KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpUuidLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpUuidLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
   KeLeaveCriticalRegionThread((__int64)CurrentThread);

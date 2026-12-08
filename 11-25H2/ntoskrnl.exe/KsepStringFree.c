@@ -17,18 +17,18 @@
  *     RtlAssert
  */
 
-void __fastcall KsepStringFree(__int64 a1)
+void __fastcall KsepStringFree(UNICODE_STRING *a1)
 {
-  void *v2; // rcx
+  wchar_t *Buffer; // rcx
   __int64 v3; // rax
 
   if ( a1 )
   {
-    v2 = *(void **)(a1 + 8);
-    if ( v2 )
+    Buffer = a1->Buffer;
+    if ( Buffer )
     {
-      KsepPoolFreePaged(v2);
-      *(_OWORD *)a1 = 0LL;
+      KsepPoolFreePaged(Buffer);
+      *a1 = 0LL;
     }
   }
   else

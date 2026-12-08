@@ -21,12 +21,12 @@ NTSTATUS __fastcall TlgAggregateAbsorbEvent(
   char v12; // al
   char v15; // al
   char v16; // r8
-  char v17; // dl
+  unsigned __int8 v17; // dl
   __int64 v18; // rax
 
   UserDataCount = a3;
   result = STATUS_INVALID_PARAMETER;
-  if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(a1 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+  if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, __int64, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(a1 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
   {
     Ptr = UserData[1].Ptr;
     v9 = 0;
@@ -65,7 +65,7 @@ NTSTATUS __fastcall TlgAggregateAbsorbEvent(
         {
           break;
         }
-        if ( v17 != (char)0x80 )
+        if ( v17 != 0x80 )
         {
           goto LABEL_15;
         }

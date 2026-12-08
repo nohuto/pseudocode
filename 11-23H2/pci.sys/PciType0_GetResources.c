@@ -26,7 +26,7 @@ __int64 __fastcall PciType0_GetResources(__int64 a1, char *a2)
   unsigned int v14; // edx
   int v15; // edx
   unsigned int v16; // ecx
-  __int64 v17; // r8
+  _IO_RESOURCE_DESCRIPTOR *v17; // r8
   int *i; // rbx
   __int64 v19; // r11
   int v20; // edx
@@ -108,7 +108,7 @@ LABEL_6:
   while ( v6 < 6 );
   if ( (v4 & 2) != 0 && (v22[7] & 1) != 0 )
   {
-    result = PciResourceFromRomBar(v22[7], a1 + 680, (__int64)(a2 + 120));
+    result = PciResourceFromRomBar(v22[7], a1 + 680, (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)a2 + 6);
     if ( (int)result < 0 )
     {
       return result;
@@ -140,21 +140,21 @@ LABEL_6:
     *(unsigned __int16 *)(*(_QWORD *)(a1 + 200) + 408LL) + 36,
     0x18u);
   v16 = 0;
-  v17 = a1 + 712;
+  v17 = (_IO_RESOURCE_DESCRIPTOR *)(a1 + 712);
   for ( i = (int *)&v22[15] + 1; ; ++i )
   {
     v19 = v16 + 1;
-    if ( *(_BYTE *)(v17 + 1) )
+    if ( v17->Type )
     {
       v20 = v16 >= 5 ? 0 : *((_DWORD *)&v22[15] + v19 + 1);
-      result = PciResourceFromBar(*i, v20, v17, (__int64)&a2[20 * v16 + 140]);
+      result = PciResourceFromBar(*i, v20, v17, (_CM_PARTIAL_RESOURCE_DESCRIPTOR *)&a2[20 * v16 + 140]);
       if ( (int)result < 0 )
       {
         break;
       }
     }
     v16 = v19;
-    v17 += 32LL;
+    ++v17;
     if ( (unsigned int)v19 >= 6 )
     {
       return 0LL;

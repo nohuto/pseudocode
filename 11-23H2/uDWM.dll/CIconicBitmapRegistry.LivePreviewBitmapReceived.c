@@ -26,16 +26,16 @@ __int64 __fastcall CIconicBitmapRegistry::LivePreviewBitmapReceived(
         char a9)
 {
   bool v10; // zf
-  CIconicBitmapRegistry *v13; // rsi
+  unsigned __int64 v13; // rsi
   CBaseObject *v14; // r14
   unsigned __int64 v15; // rax
   struct CWindowData *MDIOwner; // rbx
   int WindowRestoreRect; // eax
   __int64 v18; // rcx
   unsigned int v19; // edi
-  unsigned __int32 v20; // r8d
+  unsigned int v20; // r8d
   __int64 v21; // rdx
-  unsigned __int32 v22; // r9d
+  unsigned int v22; // r9d
   _DWORD *v23; // rdx
   unsigned int v24; // ecx
   int v25; // eax
@@ -56,7 +56,7 @@ __int64 __fastcall CIconicBitmapRegistry::LivePreviewBitmapReceived(
 
   v10 = (*((_BYTE *)a2 + 674) & 2) == 0;
   v38 = 0LL;
-  v13 = (CIconicBitmapRegistry *)this;
+  v13 = this;
   v14 = 0LL;
   if ( v10
     || (this = a5 * (unsigned __int64)a4, this > 0xFFFFFFFF)
@@ -130,16 +130,19 @@ LABEL_47:
     MilInstrumentationCheckHR_MaybeFailFast(20, &dword_180129058, 1LL, -2147024809, v37);
     return v19;
   }
-  v26 = *((_QWORD *)v13 + 12);
+  v26 = *(_QWORD *)(v13 + 96);
   if ( v26 && *(struct CWindowData **)(v26 + 72) == a2 )
   {
     v27 = CBitmapSource::Create(a4, a5, a4, a5, a7, &v38);
     v19 = v27;
     if ( v27 >= 0 )
     {
-      if ( *((_BYTE *)v13 + 89) )
+      if ( *(_BYTE *)(v13 + 89) )
       {
-        v28 = CIconicBitmapRegistry::RequestBitmap(v13, (struct CWindowData *)0xFFFFFFFFFFFFFFFFLL, 0);
+        v28 = CIconicBitmapRegistry::RequestBitmap(
+                (CIconicBitmapRegistry *)v13,
+                (struct CWindowData *)0xFFFFFFFFFFFFFFFFLL,
+                0);
         v19 = v28;
         if ( v28 < 0 )
         {
@@ -147,16 +150,16 @@ LABEL_47:
         }
       }
       v29 = a6;
-      v30 = *((_BYTE *)v13 + 88);
+      v30 = *(_BYTE *)(v13 + 88);
       v14 = v38;
       v31 = a9 & 1;
-      *(_WORD *)((char *)v13 + 89) = 0;
-      *((_BYTE *)v13 + 88) = 1;
-      *((struct tagPOINT *)v13 + 13) = *v29;
-      CWindowIconic::SetBitmap(*((CWindowIconic **)v13 + 12), v14, v31, 1);
+      *(_WORD *)(v13 + 89) = 0;
+      *(_BYTE *)(v13 + 88) = 1;
+      *(struct tagPOINT *)(v13 + 104) = *v29;
+      CWindowIconic::SetBitmap(*(CWindowIconic **)(v13 + 96), v14, v31, 1);
       if ( !v30 )
       {
-        CWindowIconic::OnRepresentationTypeUpdated(*((CWindowIconic **)v13 + 12), v32, v34, v35);
+        CWindowIconic::OnRepresentationTypeUpdated(*(CWindowIconic **)(v13 + 96), v32, v34, v35);
       }
       if ( (Microsoft_Windows_Dwm_UdwmEnableBits & 1) != 0 )
       {

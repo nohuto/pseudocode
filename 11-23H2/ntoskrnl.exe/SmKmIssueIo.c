@@ -30,6 +30,6 @@ __int64 __fastcall SmKmIssueIo(
   }
   else
   {
-    return SmKmIssueVolumeIo((__int64)a1, a2, &v8, (IO_COMPLETION_ROUTINE *)a3, a4);
+    return SmKmIssueVolumeIo(a1, a2, &v8, (IO_COMPLETION_ROUTINE *)a3, a4);
   }
 }

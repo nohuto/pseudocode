@@ -33,7 +33,7 @@ _QWORD *__fastcall Microsoft::WRL::Details::Make_DCompThumbnailHelpers::CAnimati
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IUIAnimationStoryboardEventHandler2>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IUIAnimationStoryboardEventHandler2>(v7);
     *v8 = &off_1807B9CE8;
     v8[3] = *a3;
-    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(v8 + 3);
+    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)(v8 + 3));
     v8[4] = a3[1];
     v8[5] = v9;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v8 + 5);

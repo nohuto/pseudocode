@@ -17,10 +17,10 @@ __int64 __fastcall FxLibraryCommonDecommission()
     DbgPrintEx(0x65u, 0, "%s: ", "Wdf01000");
     DbgPrintEx(0x65u, 0, "LibraryDecommission: enter\n");
   }
-  if ( unk_1C009FEF0 )
+  if ( FxLibraryGlobals.InternalTracingInitialized )
   {
-    IoWMIRegistrationControl(&WPP_GLOBAL_WDF_Control, 0x80000002);
-    unk_1C009FEF0 = 0;
+    IoWMIRegistrationControl((PDEVICE_OBJECT)WPP_GLOBAL_WDF_Control, 0x80000002);
+    FxLibraryGlobals.InternalTracingInitialized = 0;
   }
   UninitializeTelemetryAssertsKM();
   RegHandle = Tlgg_TelemetryProviderProv.RegHandle;
@@ -28,25 +28,25 @@ __int64 __fastcall FxLibraryCommonDecommission()
   Tlgg_TelemetryProviderProv.LevelPlus1 = 0;
   EtwUnregister(RegHandle);
   McGenEventUnregister_EtwUnregister(v1);
-  if ( stru_1C009FEF8.m_PoolToFree )
+  if ( FxLibraryGlobals.DriverTracker.m_PoolToFree )
   {
-    ExFreePoolWithTag(stru_1C009FEF8.m_PoolToFree, 0);
-    stru_1C009FEF8.m_PoolToFree = 0LL;
+    ExFreePoolWithTag(FxLibraryGlobals.DriverTracker.m_PoolToFree, 0);
+    FxLibraryGlobals.DriverTracker.m_PoolToFree = 0LL;
   }
-  stru_1C009FEF8.m_DriverUsage = 0LL;
-  stru_1C009FEF8.m_Number = 0;
-  if ( CallbackRecord.CallbackRoutine )
+  FxLibraryGlobals.DriverTracker.m_DriverUsage = 0LL;
+  FxLibraryGlobals.DriverTracker.m_Number = 0;
+  if ( FxLibraryGlobals.BugCheckCallbackRecord.CallbackRoutine )
   {
-    KeDeregisterBugCheckReasonCallback(&CallbackRecord);
-    CallbackRecord.CallbackRoutine = 0LL;
-    if ( Src )
+    KeDeregisterBugCheckReasonCallback(&FxLibraryGlobals.BugCheckCallbackRecord);
+    FxLibraryGlobals.BugCheckCallbackRecord.CallbackRoutine = 0LL;
+    if ( FxLibraryGlobals.BugCheckDriverInfo )
     {
-      unk_1C009FEB0 = 0LL;
-      ExFreePoolWithTag(Src, 0);
-      Src = 0LL;
+      *(_QWORD *)&FxLibraryGlobals.BugCheckDriverInfoIndex = 0LL;
+      ExFreePoolWithTag(FxLibraryGlobals.BugCheckDriverInfo, 0);
+      FxLibraryGlobals.BugCheckDriverInfo = 0LL;
     }
   }
-  unk_1C009FE90 = 0;
+  FxLibraryGlobals.FxDriverGlobalsListLock.m_DbgFlagIsInitialized = 0;
   if ( WdfLdrDbgPrintOn )
   {
     DbgPrintEx(0x65u, 0, "%s: ", "Wdf01000");

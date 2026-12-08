@@ -6,7 +6,7 @@
  *     wmain
  */
 
-NTSTATUS __fastcall NtProcessStartupW_AfterSecurityCookieInitialized(__int64 a1)
+NTSTATUS __fastcall NtProcessStartupW_AfterSecurityCookieInitialized(PDRIVER_OBJECT a1)
 {
   UNICODE_STRING *p_ImagePathName; // r8
   PRTL_USER_PROCESS_PARAMETERS v3; // r13
@@ -40,7 +40,7 @@ NTSTATUS __fastcall NtProcessStartupW_AfterSecurityCookieInitialized(__int64 a1)
   PCWSTR *v34; // [rsp+98h] [rbp+20h]
 
   v30 = 0LL;
-  v3 = RtlNormalizeProcessParams(*(PRTL_USER_PROCESS_PARAMETERS *)(a1 + 32));
+  v3 = RtlNormalizeProcessParams(*(PRTL_USER_PROCESS_PARAMETERS *)&a1->DriverSize);
   v31 = v3;
   v32 = 0;
   v34 = (PCWSTR *)&v30;
@@ -155,7 +155,7 @@ LABEL_17:
   }
   v12 = v5 + 8 * v11;
   v13 = (unsigned int)v11;
-  Heap = (char **)RtlAllocateHeap(*(PVOID *)(a1 + 48), 0, v12);
+  Heap = (char **)RtlAllocateHeap(a1->DriverExtension, 0, v12);
   v15 = Heap;
   if ( Heap )
   {

@@ -31,7 +31,7 @@ __int64 __fastcall CSettingsWidgetFactory::CreateSettingsButtonElement(
   v11 = 0;
   v5 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          0x15FBu,
          (__int64)a3,
          (const unsigned __int16 **)&v13,
@@ -40,7 +40,7 @@ __int64 __fastcall CSettingsWidgetFactory::CreateSettingsButtonElement(
     v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            v10,
            (__int64)v13,
-           v11);
+           (IRawElementProviderSimple *)v11);
     v3 = (const unsigned __int16 *)v10[0];
     v5 = v6;
   }

@@ -12,5 +12,5 @@ __int64 __fastcall CAPOWrapperClient::IsInputFormatSupported(
         struct IAudioMediaType *a3,
         struct IAudioMediaType **a4)
 {
-  return CAPOWrapperClient::IsAudioFormatSupported((__int64)this - 8, 0LL, (__int64)a2, (__int64)a3, a4);
+  return CAPOWrapperClient::IsAudioFormatSupported((__int64)this - 8, 0LL, a2, a3, a4);
 }

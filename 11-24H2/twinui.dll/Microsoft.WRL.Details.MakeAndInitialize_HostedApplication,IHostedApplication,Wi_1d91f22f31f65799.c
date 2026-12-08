@@ -30,7 +30,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<HostedApplication,
   const struct _GUID *v13; // r9
   const struct _GUID *v14; // rcx
   HostedApplication *v15; // r8
-  _DWORD *v16; // r9
+  struct _GUID *v16; // r9
   HostedApplication *v18; // [rsp+30h] [rbp+8h] BYREF
   void *v19; // [rsp+48h] [rbp+20h] BYREF
 

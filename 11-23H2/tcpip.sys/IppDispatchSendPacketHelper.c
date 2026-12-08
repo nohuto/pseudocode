@@ -38,7 +38,7 @@ void __fastcall IppDispatchSendPacketHelper(__int64 a1, __int64 a2)
   __int64 v7; // rsi
   int v8; // eax
   __int64 v9; // r15
-  unsigned int v10; // r12d
+  int v10; // r12d
   void **v11; // rax
   __int64 v12; // rbx
   __int64 v13; // rcx

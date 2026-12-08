@@ -171,7 +171,7 @@ LABEL_10:
         }
         LOBYTE(v17) = 1;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (__int64 *)v6,
+          (struct IUnknown *)v6,
           v17);
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run((__int64 *)(a1 + 16));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 104));
@@ -179,14 +179,14 @@ LABEL_10:
         {
           winrt::com_ptr<XamlLauncher>::unconditional_release_ref((volatile signed __int32 **)(a1 + 24));
         }
-        goto LABEL_9;
+        goto LABEL_25;
       case 5:
         v4 = (volatile signed __int32 **)(a1 + 24);
         if ( *(_QWORD *)(a1 + 24) )
         {
           winrt::com_ptr<XamlLauncher>::unconditional_release_ref(v4);
         }
-LABEL_9:
+LABEL_25:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));
 LABEL_26:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 176));
@@ -203,6 +203,6 @@ LABEL_26:
   catch ( ... )
   {
     *(_WORD *)(a1 + 8) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

@@ -32,11 +32,11 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
   __int64 *PackagesForUser; // rax
   __int64 *v7; // rax
   __int64 v8; // [rsp+20h] [rbp-58h] BYREF
-  _QWORD v9[4]; // [rsp+28h] [rbp-50h] BYREF
+  RTL_SRWLOCK v9[4]; // [rsp+28h] [rbp-50h] BYREF
   __int64 v10[6]; // [rsp+48h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+10h]
   unsigned __int16 *v12; // [rsp+90h] [rbp+18h] BYREF
-  __int64 v13; // [rsp+98h] [rbp+20h] BYREF
+  struct IUnknown v13; // [rsp+98h] [rbp+20h] BYREF
   struct IUnknown v14; // [rsp+A0h] [rbp+28h] BYREF
   volatile signed __int32 *v15; // [rsp+A8h] [rbp+30h] BYREF
 
@@ -96,9 +96,9 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
   winrt::param::hstring::hstring((winrt::param::hstring *)v9, v12);
   v10[0] = 0LL;
   PackagesForUser = winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
-                      (__int64 *)&v14,
+                      &v14,
                       &v15,
-                      v10,
+                      (RTL_SRWLOCK *)v10,
                       v9);
   winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::First(
     PackagesForUser,
@@ -106,13 +106,13 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
   winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v15);
   if ( !winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::HasCurrent(&v13) )
   {
-    winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v13);
+    winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v13);
     wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v12);
     winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v14);
     return 0LL;
   }
   v7 = (__int64 *)winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::Current(
-                    &v13,
+                    (__int64 *)&v13,
                     (winrt *)&v8);
   winrt::impl::consume_Windows_ApplicationModel_IPackage2<winrt::Windows::ApplicationModel::Package>::PublisherDisplayName(
     v7,
@@ -126,13 +126,13 @@ const wchar_t *__fastcall SystemSettings::Personalization::GetAumidForTelemetry(
       v1 = *(const unsigned __int16 **)v1;
     }
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
-    winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v13);
+    winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v13);
     wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v12);
     winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v14);
     return v1;
   }
   winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
-  winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v13);
+  winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v13);
   wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v12);
   winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v14);
   return L"pseudoAumid";

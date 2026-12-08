@@ -15,11 +15,11 @@ char __fastcall MiFillPageFileReadMdl(__int64 *a1)
   __int64 v1; // r13
   unsigned int v2; // r14d
   _QWORD *v3; // r10
-  unsigned __int64 *v4; // rsi
+  __int64 *v4; // rsi
   unsigned int v5; // r9d
   unsigned __int64 v6; // r15
   unsigned __int64 v7; // rdi
-  unsigned int v8; // r12d
+  unsigned int Value; // r12d
   _QWORD *v9; // r11
   __int64 v10; // rax
   __int64 *v11; // r8
@@ -27,8 +27,8 @@ char __fastcall MiFillPageFileReadMdl(__int64 *a1)
   unsigned __int64 v13; // rcx
   unsigned __int64 v14; // rcx
   int v15; // rax^4
-  volatile signed __int32 *v16; // r14
-  unsigned __int64 v17; // rax
+  __int64 v16; // r14
+  __int64 v17; // rax
   bool v18; // zf
   unsigned int v19; // r12d
   unsigned __int64 v20; // rax
@@ -51,26 +51,26 @@ char __fastcall MiFillPageFileReadMdl(__int64 *a1)
   __int64 v37; // rcx
   _QWORD *v38; // rbx
   int v39; // [rsp+20h] [rbp-68h]
-  unsigned int v40; // [rsp+24h] [rbp-64h] BYREF
+  int v40; // [rsp+24h] [rbp-64h] BYREF
   __int64 *v41; // [rsp+28h] [rbp-60h]
   _QWORD *v42; // [rsp+30h] [rbp-58h]
   __int64 v43; // [rsp+38h] [rbp-50h]
   __int64 v44; // [rsp+40h] [rbp-48h]
   int v46; // [rsp+98h] [rbp+10h]
   unsigned int v47; // [rsp+A0h] [rbp+18h]
-  unsigned int v48; // [rsp+A8h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v48; // [rsp+A8h] [rbp+20h] BYREF
 
   v1 = a1[16];
   v2 = 0;
   v3 = (_QWORD *)a1[3];
-  v4 = (unsigned __int64 *)a1;
+  v4 = a1;
   v42 = v3;
   v47 = 0;
   v5 = *((_DWORD *)a1 + 20);
   v6 = a1[17];
   v7 = a1[5];
   v39 = *(_DWORD *)(v1 + 188) >> 11;
-  v8 = 0;
+  Value = 0;
   v9 = (_QWORD *)(v1 + 320);
   v43 = a1[4];
   v10 = *a1;
@@ -130,7 +130,7 @@ char __fastcall MiFillPageFileReadMdl(__int64 *a1)
         && (((v12 >> 12) & 0xF) == *(_DWORD *)(v43 + 1316)) == (v4[6] & 1) )
       {
 LABEL_15:
-        v16 = (volatile signed __int32 *)v4[13];
+        v16 = v4[13];
         if ( v16 )
         {
           v17 = *(_QWORD *)v16;
@@ -141,43 +141,43 @@ LABEL_15:
             v4[14] = 0LL;
           }
         }
-        v48 = ++v8;
-        *v11 = (__int64)(v16 + 0x88000000000LL) / 48;
+        v48.Value = ++Value;
+        *v11 = (v16 + 0x220000000000LL) / 48;
         if ( v6 == *v4 )
         {
-          v48 = 0;
-          while ( _interlockedbittestandset64(v16 + 6, 0x3FuLL) )
+          v48.Value = 0;
+          while ( _interlockedbittestandset64((volatile signed __int32 *)(v16 + 24), 0x3FuLL) )
           {
             do
             {
               KeYieldProcessorEx(&v48);
             }
-            while ( *((__int64 *)v16 + 3) < 0 );
+            while ( *(__int64 *)(v16 + 24) < 0 );
           }
-          if ( (*((_QWORD *)v16 + 5) & 0x20000000000000LL) == 0 )
+          if ( (*(_QWORD *)(v16 + 40) & 0x20000000000000LL) == 0 )
           {
-            *((_DWORD *)v16 + 8) ^= (*((_DWORD *)v16 + 8) ^ ((char)v39 << 24)) & 0x7000000;
+            *(_DWORD *)(v16 + 32) ^= (*(_DWORD *)(v16 + 32) ^ ((char)v39 << 24)) & 0x7000000;
           }
         }
         else
         {
           v19 = *(_DWORD *)(v1 + 188);
           v40 = 0;
-          while ( _interlockedbittestandset64(v16 + 6, 0x3FuLL) )
+          while ( _interlockedbittestandset64((volatile signed __int32 *)(v16 + 24), 0x3FuLL) )
           {
             do
             {
-              KeYieldProcessorEx(&v40);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v40);
             }
-            while ( *((__int64 *)v16 + 3) < 0 );
+            while ( *(__int64 *)(v16 + 24) < 0 );
           }
-          if ( (*((_QWORD *)v16 + 5) & 0x20000000000000LL) == 0 )
+          if ( (*(_QWORD *)(v16 + 40) & 0x20000000000000LL) == 0 )
           {
-            *((_DWORD *)v16 + 8) ^= (*((_DWORD *)v16 + 8) ^ ((char)(v19 >> 14) << 24)) & 0x7000000;
+            *(_DWORD *)(v16 + 32) ^= (*(_DWORD *)(v16 + 32) ^ ((char)(v19 >> 14) << 24)) & 0x7000000;
           }
-          v8 = v48;
+          Value = v48.Value;
         }
-        _InterlockedAnd64((volatile signed __int64 *)v16 + 3, 0x7FFFFFFFFFFFFFFFuLL);
+        _InterlockedAnd64((volatile signed __int64 *)(v16 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         if ( (v4[6] & 0x10) != 0 )
         {
           if ( qword_140E2DB00 && (v12 & 0x10) == 0 )
@@ -261,13 +261,13 @@ LABEL_44:
         if ( *v38 != qword_140E363B8 )
         {
           MiReleaseFreshPageAtDpc(48LL * *v38 - 0x220000000000LL);
-          --v8;
+          --Value;
         }
         ++v38;
         --v2;
       }
       while ( v2 );
-      v4 = (unsigned __int64 *)a1;
+      v4 = a1;
       v9 = (_QWORD *)(v1 + 320);
       v3 = v42;
       v47 = 0;
@@ -370,7 +370,7 @@ LABEL_45:
   }
   *((_BYTE *)v4 + 68) = result;
   *((_DWORD *)v4 + 20) = v5;
-  *((_DWORD *)v4 + 36) = v8;
+  *((_DWORD *)v4 + 36) = Value;
   v4[17] = v23;
   return result;
 }

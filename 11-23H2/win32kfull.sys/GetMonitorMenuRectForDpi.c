@@ -18,21 +18,21 @@ struct tagRECT *__fastcall GetMonitorMenuRectForDpi(
   struct tagRECT v4; // xmm6
   __int64 v7; // rdx
   unsigned __int16 v8; // r8
-  __m128i v9; // xmm0
+  struct tagRECT v9; // xmm0
   __int64 v10; // rax
   unsigned __int16 v11; // dx
   __int64 v12; // rbx
   __int64 v13; // rax
-  __m128i v15; // [rsp+30h] [rbp-38h] BYREF
+  RECT v15; // [rsp+30h] [rbp-38h] BYREF
   __m128i v16; // [rsp+40h] [rbp-28h] BYREF
 
   v4 = (struct tagRECT)*((_OWORD *)a2 + 7);
-  v15 = (__m128i)v4;
-  if ( IsRectEmptyInl((const struct tagRECT *)&v15) )
+  v15 = v4;
+  if ( IsRectEmptyInl(&v15) )
   {
-    v9 = *GetMonitorRectForDpi(&v16, v7, v8);
+    v9 = (struct tagRECT)*GetMonitorRectForDpi(&v16, v7, v8);
 LABEL_6:
-    *retstr = (struct tagRECT)v9;
+    *retstr = v9;
     return retstr;
   }
   if ( a3 )
@@ -42,7 +42,7 @@ LABEL_6:
     v16 = *(__m128i *)(v10 + 28);
     v12 = v16.m128i_i64[0];
     v13 = ExpandMonitorSpaceVertex(a3, v11, v16.m128i_i64[0]);
-    ScaleDPIRect(&v15, &v15, a3, *(_WORD *)(*((_QWORD *)a2 + 5) + 60LL), v13, v12);
+    ScaleDPIRect(&v15, (__m128i *)&v15, a3, *(_WORD *)(*((_QWORD *)a2 + 5) + 60LL), v13, v12);
     v9 = v15;
     goto LABEL_6;
   }

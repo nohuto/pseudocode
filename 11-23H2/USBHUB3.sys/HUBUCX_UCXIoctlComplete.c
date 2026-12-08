@@ -19,14 +19,14 @@
 
 char __fastcall HUBUCX_UCXIoctlComplete(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  unsigned __int64 jj; // rax
+  __int64 jj; // rax
   int v5; // esi
   const GUID *v6; // r8
   int v8; // r14d
   unsigned int *v9; // rbx
   __int64 v10; // rdx
   __int64 v11; // rcx
-  unsigned __int64 *v12; // rdx
+  __int64 *v12; // rdx
   __int64 v13; // rcx
   __int64 v14; // rax
   __int64 v15; // r8
@@ -51,9 +51,9 @@ char __fastcall HUBUCX_UCXIoctlComplete(__int64 a1, __int64 a2, __int64 a3, __in
   int v34; // esi
   unsigned int v35; // eax
   __int64 v36; // rdx
-  unsigned __int64 v37; // r8
+  __int64 v37; // r8
   unsigned int kk; // edx
-  unsigned __int64 v39; // rcx
+  __int64 v39; // rcx
   __int64 v40; // rdx
   __int64 v41; // rbp
   __int64 v42; // rbx
@@ -63,10 +63,10 @@ char __fastcall HUBUCX_UCXIoctlComplete(__int64 a1, __int64 a2, __int64 a3, __in
   int v46; // ecx
   unsigned int v47; // ecx
   __int64 v48; // rcx
-  unsigned __int64 v49; // rbx
+  __int64 v49; // rbx
   unsigned __int8 v50; // cf
-  unsigned __int64 v51; // r8
-  unsigned __int64 i; // rcx
+  __int64 v51; // r8
+  __int64 i; // rcx
   unsigned int j; // edx
   __int64 v54; // rdx
   LPGUID MessageGuid; // [rsp+20h] [rbp-48h]
@@ -74,7 +74,7 @@ char __fastcall HUBUCX_UCXIoctlComplete(__int64 a1, __int64 a2, __int64 a3, __in
   __int64 v58; // [rsp+30h] [rbp-38h]
   _UNKNOWN *retaddr; // [rsp+68h] [rbp+0h] BYREF
 
-  jj = (unsigned __int64)&retaddr;
+  jj = (__int64)&retaddr;
   v5 = *(_DWORD *)(a3 + 8);
   v6 = &WPP_e357673766b030573709eddce5304229_Traceguids;
   v8 = 0;
@@ -110,7 +110,7 @@ char __fastcall HUBUCX_UCXIoctlComplete(__int64 a1, __int64 a2, __int64 a3, __in
           *(_QWORD *)v57,
           v58);
       }
-      v12 = *(unsigned __int64 **)(a4 + 8);
+      v12 = *(__int64 **)(a4 + 8);
       jj = *v12;
       v13 = *(unsigned int *)(*v12 + 2592);
       if ( (v13 & 0x80) != 0 )

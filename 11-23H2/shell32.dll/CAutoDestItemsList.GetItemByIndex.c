@@ -13,7 +13,7 @@ __int64 __fastcall CAutoDestItemsList::GetItemByIndex(
         struct IShellItem **a3)
 {
   __int64 v4; // r8
-  __int64 *v5; // rbx
+  struct IShellItem *v5; // rbx
   const char *v6; // r9
   __int64 result; // rax
   int v8; // [rsp+20h] [rbp-8h]
@@ -32,9 +32,9 @@ __int64 __fastcall CAutoDestItemsList::GetItemByIndex(
         (const char *)0x80070057LL,
         v8);
     }
-    v5 = (__int64 *)(v4 + 32LL * a2);
+    v5 = (struct IShellItem *)(v4 + 32LL * a2);
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v5);
-    *a3 = (struct IShellItem *)*v5;
+    *a3 = (struct IShellItem *)v5->lpVtbl;
     result = 0LL;
   }
   catch ( ... )

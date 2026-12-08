@@ -26,7 +26,7 @@
 __int64 __fastcall StateRepoHelpers::IterateThroughOneOrMultiplePropertySets<_lambda_9821f77c8078defda8eb326c50a5516d_>(
         __int64 (__fastcall ***this)(StateRepoHelpers *, GUID *, HSTRING *),
         __int64 a2,
-        __int64 a3)
+        HSTRING_HEADER *a3)
 {
   __int64 (__fastcall *v5)(StateRepoHelpers *, GUID *, HSTRING *); // rbx
   int v6; // eax
@@ -241,8 +241,8 @@ LABEL_9:
           goto LABEL_32;
         }
         v7 = (__int64 (__fastcall ***)(StateRepoHelpers *, GUID *, __int64 *))*((_QWORD *)pv + i);
-        v19 = **(struct Windows::Internal::StateRepository::IFileTypeAssociation ***)(a3 + 16);
-        v20 = *(_QWORD *)(a3 + 8);
+        v19 = **(struct Windows::Internal::StateRepository::IFileTypeAssociation ***)&a3->Reserved.Reserved2[16];
+        v20 = *(_QWORD *)&a3->Reserved.Reserved2[8];
         v73 = 0LL;
         v21 = (**v7)((StateRepoHelpers *)v7, &GUID_1b0d3570_0877_5ec2_8a2c_3b9539506aca, &v73);
         LODWORD(v17) = v21;
@@ -507,7 +507,7 @@ LABEL_101:
     return (unsigned int)v17;
   }
   v47 = _lambda_9821f77c8078defda8eb326c50a5516d_::operator()(
-          a3,
+          (__int64)a3,
           *(__int64 (__fastcall ****)(StateRepoHelpers *, GUID *, __int64 *))&v74.Data1);
   LODWORD(v17) = v47;
   if ( v47 < 0 )

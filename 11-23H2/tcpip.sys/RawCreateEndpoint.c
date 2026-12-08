@@ -28,7 +28,7 @@ __int64 __fastcall RawCreateEndpoint(
         PVOID Object,
         PVOID a7)
 {
-  PVOID ClientProcess; // rsi
+  void *ClientProcess; // rsi
   int v8; // edi
   __int64 v12; // rbx
   KSPIN_LOCK *Pool2; // rax
@@ -70,7 +70,7 @@ __int64 __fastcall RawCreateEndpoint(
   v8 = a4;
   if ( !Object )
   {
-    ClientProcess = (PVOID)InetGetClientProcess();
+    ClientProcess = (void *)InetGetClientProcess();
   }
   if ( TcpipIsVailGuest )
   {
@@ -102,7 +102,7 @@ __int64 __fastcall RawCreateEndpoint(
           v38 = 58;
           v39 = 1;
           v32 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
-          if ( (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))qword_1C021B7C0 == TlgAggregateInternalRegisteredProviderEtwCallback )
+          if ( (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_1C021B7C0 == TlgAggregateInternalRegisteredProviderEtwCallback )
           {
             AggregateFieldTypes = ExtractAggregateFieldTypes((__int64)&TraceLoggingMetadata, (__int64)&v36);
             if ( AggregateFieldTypes )
@@ -124,7 +124,7 @@ __int64 __fastcall RawCreateEndpoint(
       ExFreePoolWithTag(AppNameFromProcess, 'NAcT');
     }
   }
-  v12 = InetFindAndReferenceAf((__int64)&RawInetTransport, v8);
+  v12 = InetFindAndReferenceAf((__int64)RawInetTransport, v8);
   if ( v12 )
   {
     Pool2 = (KSPIN_LOCK *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x100uLL, 'EwaR');

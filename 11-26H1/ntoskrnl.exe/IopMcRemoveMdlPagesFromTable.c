@@ -21,7 +21,7 @@ void __fastcall IopMcRemoveMdlPagesFromTable(ULONG_PTR BugCheckParameter2, ULONG
   unsigned int j; // ecx
   ULONG_PTR BugCheckParameter4; // rcx
   __int64 v11; // rax
-  unsigned int v12; // [rsp+60h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+60h] [rbp+18h] BYREF
 
   if ( FeaturePfnArrayDebug )
   {
@@ -33,7 +33,7 @@ void __fastcall IopMcRemoveMdlPagesFromTable(ULONG_PTR BugCheckParameter2, ULONG
   }
   v4 = *(_DWORD *)(BugCheckParameter3 + 44) & 0xFFF;
   v5 = *(unsigned int *)(BugCheckParameter3 + 40) + 4095LL;
-  v12 = 0;
+  v12.Value = 0;
   v6 = (unsigned __int64)(v4 + v5) >> 12;
   v7 = 0;
   for ( i = ExAcquireSpinLockExclusive(&dword_140F86284); v7 < (unsigned int)v6; ++v7 )
@@ -44,7 +44,7 @@ void __fastcall IopMcRemoveMdlPagesFromTable(ULONG_PTR BugCheckParameter2, ULONG
       KeYieldProcessorEx(&v12);
       i = ExAcquireSpinLockExclusive(&dword_140F86284);
     }
-    RtlAvlRemoveNode(&qword_140F86288, BugCheckParameter2 + 32LL * v7 + 96);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140F86288, BugCheckParameter2 + 32LL * v7 + 96);
   }
   ExReleaseSpinLockExclusive(&dword_140F86284, i);
   for ( j = 0; j < (unsigned int)v6; *(_DWORD *)(BugCheckParameter2 + 32 * v11 + 120) = -2 )

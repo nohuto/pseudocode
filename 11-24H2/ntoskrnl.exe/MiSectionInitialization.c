@@ -34,8 +34,8 @@ __int64 MiSectionInitialization()
   int v16; // [rsp+DCh] [rbp-2Ch]
   int v17; // [rsp+E0h] [rbp-28h]
   __int64 (__fastcall *v18)(__int64, __int64, __int64, __int64); // [rsp+F0h] [rbp-18h]
-  __int64 (__fastcall *v19)(); // [rsp+F8h] [rbp-10h]
-  __int64 (__fastcall *v20)(); // [rsp+100h] [rbp-8h]
+  void (__fastcall *v19)(__int64, __int64); // [rsp+F8h] [rbp-10h]
+  void (__fastcall *v20)(__int64); // [rsp+100h] [rbp-8h]
 
   *(_QWORD *)&v5.Length = 1048590LL;
   v7[1] = 0;

@@ -19,8 +19,8 @@ __int64 __fastcall PopFxRegisterPluginEx(unsigned __int16 *a1, __int64 a2, unsig
 {
   unsigned __int16 v4; // cx
   int v7; // ebx
-  _WORD *v8; // rax
-  __int16 v10; // ax
+  unsigned __int16 *v8; // rax
+  unsigned __int16 v10; // ax
   char *Pool2; // rax
   _DWORD *v12; // rsi
   struct _KTHREAD *CurrentThread; // rax

@@ -361,7 +361,7 @@ void __fastcall SystemSettings::DataModel::CSettingBase::OnValueChanged(
   v8 = this;
   v6[0] = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockExclusive((RTL_SRWLOCK **)v7, v3 + 1);
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)v6, (volatile int *)v3);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)v6, v3);
   Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock((RTL_SRWLOCK **)v7);
   v4 = v6[0];
   if ( v6[0] )

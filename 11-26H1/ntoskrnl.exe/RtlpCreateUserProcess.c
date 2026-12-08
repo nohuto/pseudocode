@@ -14,11 +14,11 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
         ULONG a3,
         __int64 a4,
         __int64 a5,
-        __int64 a6)
+        PRTL_USER_PROCESS_INFORMATION a6)
 {
   unsigned int v9; // ecx
   __int64 v10; // rax
-  int Flags; // eax
+  signed int Flags; // eax
   __int64 v12; // rax
   __int64 v14; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v15; // [rsp+68h] [rbp-98h] BYREF
@@ -28,7 +28,7 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   _PS_ATTRIBUTE_LIST AttributeList; // [rsp+130h] [rbp+30h] BYREF
   __int64 v20; // [rsp+158h] [rbp+58h]
   __int64 v21; // [rsp+160h] [rbp+60h]
-  __int64 v22; // [rsp+168h] [rbp+68h]
+  SECTION_IMAGE_INFORMATION *p_ImageInformation; // [rsp+168h] [rbp+68h]
   __int64 v23; // [rsp+170h] [rbp+70h]
   _QWORD v24[37]; // [rsp+178h] [rbp+78h] BYREF
 
@@ -38,8 +38,8 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   v14 = 0LL;
   *(_QWORD *)&ThreadObjectAttributes.Length = 48LL;
   *(_QWORD *)&ThreadObjectAttributes.Attributes = 512LL;
-  memset_0((void *)(a6 + 4), 0, 0x64uLL);
-  *(_DWORD *)a6 = 104;
+  memset_0(&a6->Length + 1, 0, 0x64uLL);
+  a6->Length = 104;
   ProcessObjectAttributes.RootDirectory = 0LL;
   ProcessObjectAttributes.ObjectName = 0LL;
   ThreadObjectAttributes.RootDirectory = 0LL;
@@ -49,8 +49,8 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   v15 = 0LL;
   memset_0(&CreateInfo, 0, sizeof(CreateInfo));
   CreateInfo.Size = 88LL;
-  AttributeList.Attributes[0].Value = a6 + 24;
-  v22 = a6 + 40;
+  AttributeList.Attributes[0].Value = (ULONG_PTR)&a6->ClientId;
+  p_ImageInformation = &a6->ImageInformation;
   v9 = 2;
   *(_BYTE *)&CreateInfo.InitState.1 = 4;
   AttributeList.Attributes[0].Attribute = 65539LL;
@@ -96,8 +96,8 @@ NTSTATUS __fastcall RtlpCreateUserProcess(
   }
   AttributeList.TotalLength = (32LL * v9) | 8;
   return ZwCreateUserProcess(
-           (PHANDLE)(a6 + 8),
-           (PHANDLE)(a6 + 16),
+           &a6->ProcessHandle,
+           &a6->ThreadHandle,
            0x2000000u,
            0x2000000u,
            &ProcessObjectAttributes,

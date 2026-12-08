@@ -32,49 +32,47 @@
  *     KiLowerIrqlProcessIrqlFlags
  */
 
-char __fastcall ExpAddResourceToSystemResourceList(_QWORD *a1)
+char __fastcall ExpAddResourceToSystemResourceList(_ERESOURCE *a1)
 {
   KIRQL v2; // al
-  __int64 v3; // rdx
-  _QWORD *v4; // rcx
-  unsigned __int64 v5; // rdi
-  __int64 *v6; // rax
-  unsigned int v7; // r10d
+  struct _LIST_ENTRY *v3; // rcx
+  unsigned __int64 v4; // rdi
+  __int64 *v5; // rax
+  unsigned int v6; // r10d
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
   v2 = ExAcquireSpinLockExclusive(&ExpResourceSpinLock);
-  v4 = (_QWORD *)qword_140EFF7D8;
-  v5 = v2;
-  v6 = &ExpSystemResourcesList;
+  v3 = (struct _LIST_ENTRY *)qword_140EFF7D8;
+  v4 = v2;
+  v5 = &ExpSystemResourcesList;
   if ( *(__int64 **)qword_140EFF7D8 != &ExpSystemResourcesList )
   {
     __fastfail(3u);
   }
-  *a1 = &ExpSystemResourcesList;
-  a1[1] = v4;
-  *v4 = a1;
+  a1->SystemResourcesList.Flink = (struct _LIST_ENTRY *)&ExpSystemResourcesList;
+  a1->SystemResourcesList.Blink = v3;
+  v3->Flink = &a1->SystemResourcesList;
   qword_140EFF7D8 = (__int64)a1;
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || (LOBYTE(v6) = PopHibernateInProgress, PopHibernateInProgress) )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || (LOBYTE(v5) = PopHibernateInProgress, PopHibernateInProgress) )
   {
     ExpResourceSpinLock = 0;
   }
   else
   {
-    LOBYTE(v6) = ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(&ExpResourceSpinLock, retaddr);
+    LOBYTE(v5) = ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(&ExpResourceSpinLock, retaddr);
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v3) = v5;
-    LOBYTE(v6) = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v4);
   }
-  __writecr8(v5);
+  __writecr8(v4);
   if ( KernelVerifier == 1 )
   {
-    LOBYTE(v6) = DifIsPluginEnabled(0x30u);
-    if ( (_BYTE)v6 )
+    LOBYTE(v5) = DifIsPluginEnabled(0x30u);
+    if ( (_BYTE)v5 )
     {
-      LOBYTE(v6) = DifObjTrkInsertItem(v7, (unsigned __int64)a1, v7 + 56);
+      LOBYTE(v5) = DifObjTrkInsertItem(v6, (unsigned __int64)a1, v6 + 56);
     }
   }
-  return (char)v6;
+  return (char)v5;
 }

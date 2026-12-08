@@ -10,7 +10,7 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsSetStorageReserveIdInfo(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall NtfsSetStorageReserveIdInfo(__int64 a1, PIRP a2, __int64 a3, __int64 a4)
 {
   __int64 v8; // rdi
   unsigned __int16 *v9; // r9
@@ -25,10 +25,10 @@ __int64 __fastcall NtfsSetStorageReserveIdInfo(__int64 a1, __int64 a2, __int64 a
   unsigned __int16 *v18; // r9
   __int64 v19; // r11
   unsigned __int16 v20; // ax
-  unsigned int v22; // ecx
+  ULONG Length; // ecx
   unsigned int v23; // edi
   unsigned int v24; // r8d
-  signed int *v25; // rbx
+  signed int *p_Type; // rbx
   signed int v26; // eax
   int v27; // ebx
   unsigned int v28; // [rsp+30h] [rbp-58h]
@@ -117,8 +117,8 @@ LABEL_22:
       goto LABEL_22;
     }
   }
-  v22 = *(_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL);
-  if ( v22 < 4 )
+  Length = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length;
+  if ( Length < 4 )
   {
     v23 = -1073741789;
     if ( NtfsStatusDebugFlags )
@@ -130,9 +130,9 @@ LABEL_36:
     }
     return v23;
   }
-  v25 = *(signed int **)(a2 + 24);
-  v26 = *v25;
-  if ( (unsigned int)*v25 > 0xF )
+  p_Type = (signed int *)&a2->AssociatedIrp.MasterIrp->Type;
+  v26 = *p_Type;
+  if ( (unsigned int)*p_Type > 0xF )
   {
     v23 = -1073740627;
     if ( NtfsStatusDebugFlags )
@@ -142,15 +142,15 @@ LABEL_36:
     }
     return v23;
   }
-  if ( v22 < 8 )
+  if ( Length < 8 )
   {
     v27 = 0;
-    return NtfsChangeStorageReserveId(a1, a2, a3, a4, v26, v27);
+    return NtfsChangeStorageReserveId(a1, (__int64)a2, a3, a4, v26, v27);
   }
-  v27 = v25[1];
+  v27 = p_Type[1];
   if ( (v27 & 0xFFFFFFF0) == 0 )
   {
-    return NtfsChangeStorageReserveId(a1, a2, a3, a4, v26, v27);
+    return NtfsChangeStorageReserveId(a1, (__int64)a2, a3, a4, v26, v27);
   }
   v23 = -1073741637;
   if ( NtfsStatusDebugFlags )

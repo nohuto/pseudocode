@@ -53,7 +53,15 @@ __int64 __fastcall PspRecheckThreadOptionalXStateFeatures(__int64 a1, __int64 a2
     Pool2[15] = a2;
     Pool2[16] = Pool2;
     *(_DWORD *)Pool2 = 1;
-    KeInitializeApc((__int64)(Pool2 + 1), a2, 0, (__int64)KeEnableOptionalXStateFeaturesApc, 0LL, 0LL, 0, 0LL);
+    KeInitializeApc(
+      (__int64)(Pool2 + 1),
+      (struct _KTHREAD *)a2,
+      0,
+      (__int64)KeEnableOptionalXStateFeaturesApc,
+      0LL,
+      0LL,
+      0,
+      0LL);
     KeInsertQueueApc((__int64)(Pool2 + 1), 0LL, 0LL);
     return 0;
   }

@@ -16,13 +16,13 @@ __int64 __fastcall CPackageInformation::GetLastError(
         unsigned __int16 **a3,
         unsigned __int16 **a4)
 {
-  void **v4; // r12
+  unsigned __int16 **v4; // r12
   int v7; // esi
   unsigned int i; // r15d
   __int64 v9; // rdi
   int (__fastcall *v10)(__int64, int *, unsigned __int16 **); // rbx
   __int64 v11; // rbx
-  __int64 (__fastcall *v12)(__int64, void **); // rdi
+  __int64 (__fastcall *v12)(__int64, unsigned __int16 **); // rdi
   unsigned __int16 *v13; // rcx
   const WCHAR *v14; // r8
   __int64 v15; // rdx
@@ -33,7 +33,7 @@ __int64 __fastcall CPackageInformation::GetLastError(
   __int64 v22; // [rsp+40h] [rbp-28h]
   __int64 v23; // [rsp+48h] [rbp-20h]
 
-  v4 = (void **)a4;
+  v4 = a4;
   *(_DWORD *)a2 = *((_DWORD *)this + 58);
   *a3 = 0LL;
   *a4 = 0LL;
@@ -55,13 +55,13 @@ __int64 __fastcall CPackageInformation::GetLastError(
       {
         _mm_lfence();
         v11 = *(_QWORD *)(*((_QWORD *)this + 3) + 8LL * i);
-        v12 = *(__int64 (__fastcall **)(__int64, void **))(*(_QWORD *)v11 + 80LL);
+        v12 = *(__int64 (__fastcall **)(__int64, unsigned __int16 **))(*(_QWORD *)v11 + 80LL);
         if ( !v21 )
         {
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v21);
           v22 = -1LL;
           v23 = -1LL;
-          v4 = (void **)&v21;
+          v4 = &v21;
         }
         v7 = v12(v11, v4);
         if ( v7 >= 0 )

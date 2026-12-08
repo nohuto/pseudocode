@@ -192,6 +192,6 @@ LABEL_12:
 LABEL_35:
   if ( (v5 & 4) != 0 )
   {
-    BlackScreenDiagnostics::CBlackScreenDiagnosticReport::DoDisplayModeReset(a1, (struct _GUID *)a4);
+    BlackScreenDiagnostics::CBlackScreenDiagnosticReport::DoDisplayModeReset(a1, (const struct _GUID *)a4);
   }
 }

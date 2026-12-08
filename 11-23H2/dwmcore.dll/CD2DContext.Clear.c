@@ -33,7 +33,7 @@ void __fastcall CD2DContext::Clear(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McTemplateU0ffff_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_CLEAREVENT_Start,
       v7,
       *(float *)(v6 + 56),
@@ -46,7 +46,7 @@ void __fastcall CD2DContext::Clear(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_CLEAREVENT_Stop,
       v8,
       1u,

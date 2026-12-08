@@ -73,7 +73,7 @@ char __fastcall PopDiagTraceBatteryAlarmStatus(__int64 a1, __int64 a2, unsigned 
         v27 = (int *)&v13;
         v20 = v6;
         v29 = &v20;
-        v21 = dword_140F11460;
+        v21 = qword_140F11460;
         v28 = 1LL;
         v31 = &v21;
         v14 = *v7;

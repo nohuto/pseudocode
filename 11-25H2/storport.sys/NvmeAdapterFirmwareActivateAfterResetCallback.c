@@ -79,7 +79,7 @@ void __fastcall NvmeAdapterFirmwareActivateAfterResetCallback(_SLIST_HEADER *a1,
     (void *)&word_140155038,
     0);
   _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)a3 + 4256LL), 3u);
-  NvmeControllerReclaimExtendedCommand(a1, a3);
+  NvmeControllerReclaimExtendedCommand(a1, (_IRP *)a3);
   ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v6 + 152));
   v8 = StorEtwLoggingEnabled == 0;
   *(_BYTE *)(v5 + 141) = -84;

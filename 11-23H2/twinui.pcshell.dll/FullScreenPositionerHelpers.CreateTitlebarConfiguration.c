@@ -31,7 +31,7 @@ __int64 __fastcall FullScreenPositionerHelpers::CreateTitlebarConfiguration(
   char IsFullScreenCompatQuirkedApp; // al
   BOOL v14; // ecx
   _DWORD *v15; // rcx
-  _DWORD *v16; // r9
+  GUID *v16; // r9
   const struct _GUID *v17; // rdx
   int CanCastTo; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]

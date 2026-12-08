@@ -8,7 +8,7 @@
  *     <none>
  */
 
-bool __fastcall Win81::operator>=(_DWORD *a1, _DWORD *a2)
+bool __fastcall Win81::operator>=(struct tagSIZE *a1, _DWORD *a2)
 {
-  return *a1 >= *a2 && a1[1] >= a2[1];
+  return a1->cx >= *a2 && a1->cy >= a2[1];
 }

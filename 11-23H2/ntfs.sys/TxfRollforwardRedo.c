@@ -81,53 +81,52 @@ __int64 __fastcall TxfRollforwardRedo(__int64 a1, CLFS_LSN *plsn1, _QWORD *a3)
   char v52; // [rsp+95h] [rbp-3B3h]
   char v53; // [rsp+96h] [rbp-3B2h]
   PVOID ppvReadBuffer; // [rsp+98h] [rbp-3B0h] BYREF
-  CLFS_LSN *v55; // [rsp+A0h] [rbp-3A8h] BYREF
-  ULONG pcbBuffer; // [rsp+A8h] [rbp-3A0h] BYREF
+  CLFS_WRITE_ENTRY pcbReadBuffer; // [rsp+A0h] [rbp-3A8h] BYREF
   CLFS_LSN plsn1a; // [rsp+B0h] [rbp-398h] BYREF
   PVOID pvReadContext; // [rsp+C0h] [rbp-388h] BYREF
-  CLFS_LSN v59; // [rsp+C8h] [rbp-380h] BYREF
-  __int64 v60; // [rsp+D0h] [rbp-378h]
+  CLFS_LSN v58; // [rsp+C8h] [rbp-380h] BYREF
+  __int64 v59; // [rsp+D0h] [rbp-378h]
   CLFS_LSN plsnFirst; // [rsp+D8h] [rbp-370h] BYREF
-  _LIST_ENTRY *v62; // [rsp+E0h] [rbp-368h]
-  __int64 v63; // [rsp+E8h] [rbp-360h]
-  unsigned int *v64; // [rsp+F0h] [rbp-358h]
+  _LIST_ENTRY *v61; // [rsp+E0h] [rbp-368h]
+  __int64 v62; // [rsp+E8h] [rbp-360h]
+  unsigned int *v63; // [rsp+F0h] [rbp-358h]
   CLFS_LSN plsnUndoNext; // [rsp+F8h] [rbp-350h] BYREF
   CLFS_LSN *plsn2; // [rsp+100h] [rbp-348h]
-  _QWORD *v67; // [rsp+108h] [rbp-340h]
+  _QWORD *v66; // [rsp+108h] [rbp-340h]
   CLFS_LSN plsnPrevious; // [rsp+110h] [rbp-338h] BYREF
-  __int64 v69; // [rsp+118h] [rbp-330h]
-  CLFS_LSN v70[3]; // [rsp+120h] [rbp-328h] BYREF
-  CLFS_LSN v71; // [rsp+138h] [rbp-310h] BYREF
-  _OWORD v72[2]; // [rsp+148h] [rbp-300h] BYREF
-  __int64 v73; // [rsp+168h] [rbp-2E0h]
-  _LIST_ENTRY v74[41]; // [rsp+170h] [rbp-2D8h] BYREF
+  __int64 v68; // [rsp+118h] [rbp-330h]
+  CLFS_LSN v69[3]; // [rsp+120h] [rbp-328h] BYREF
+  CLFS_LSN v70; // [rsp+138h] [rbp-310h] BYREF
+  _OWORD v71[2]; // [rsp+148h] [rbp-300h] BYREF
+  __int64 v72; // [rsp+168h] [rbp-2E0h]
+  _LIST_ENTRY v73[41]; // [rsp+170h] [rbp-2D8h] BYREF
 
-  v67 = a3;
+  v66 = a3;
   plsn2 = plsn1;
-  v63 = a1;
-  v70[1].Internal = (ULONGLONG)plsn1;
-  v70[2].Internal = (ULONGLONG)a3;
-  memset(v72, 0, sizeof(v72));
-  v73 = 0LL;
-  memset(v74, 0, 0x288uLL);
-  v62 = v74;
+  v62 = a1;
+  v69[1].Internal = (ULONGLONG)plsn1;
+  v69[2].Internal = (ULONGLONG)a3;
+  memset(v71, 0, sizeof(v71));
+  v72 = 0LL;
+  memset(v73, 0, 0x288uLL);
+  v61 = v73;
   pvReadContext = 0LL;
   ppvReadBuffer = 0LL;
-  pcbBuffer = 0;
+  pcbReadBuffer.ByteLength = 0;
   plsnFirst.Internal = CLFS_LSN_NULL_EXT;
   plsnUndoNext.Internal = CLFS_LSN_NULL_EXT;
   plsnPrevious.Internal = CLFS_LSN_NULL_EXT;
   plsn1a.Internal = CLFS_LSN_NULL_EXT;
-  v70[0].Internal = CLFS_LSN_NULL_EXT;
-  v71.Internal = CLFS_LSN_NULL_EXT;
-  v59.Internal = CLFS_LSN_NULL_EXT;
+  v69[0].Internal = CLFS_LSN_NULL_EXT;
+  v70.Internal = CLFS_LSN_NULL_EXT;
+  v58.Internal = CLFS_LSN_NULL_EXT;
   peRecordType = 0;
-  v55 = 0LL;
+  pcbReadBuffer.Buffer = 0LL;
   v53 = 0;
   v52 = 0;
-  v60 = 0LL;
-  v64 = (unsigned int *)(a1 + 128);
-  v69 = a1 + 128;
+  v59 = 0LL;
+  v63 = (unsigned int *)(a1 + 128);
+  v68 = a1 + 128;
   v6 = *(_DWORD *)(a1 + 128);
   if ( (v6 & 4) != 0 )
   {
@@ -145,16 +144,16 @@ __int64 __fastcall TxfRollforwardRedo(__int64 a1, CLFS_LSN *plsn1, _QWORD *a3)
     }
     return 1075380276LL;
   }
-  IrpContextForRecovery = TxfCreateIrpContextForRecovery(a1, (__int64)v74, (__int64)v72);
+  IrpContextForRecovery = TxfCreateIrpContextForRecovery(a1, (__int64)v73, (__int64)v71);
   if ( plsn1 || a3 )
   {
     if ( IrpContextForRecovery == -1073741432 )
     {
-      NtfsCheckpointForLogFileFull(v74);
+      NtfsCheckpointForLogFileFull(v73);
     }
-    NtfsAcquireExclusiveScbEx(v74, *(_QWORD *)(a1 + 288), 0);
+    NtfsAcquireExclusiveScbEx(v73, *(_QWORD *)(a1 + 288), 0);
     TxfUpdateTopsMetadataStream(
-      v74,
+      v73,
       *(_QWORD *)(a1 + 288),
       0LL,
       0LL,
@@ -171,10 +170,10 @@ __int64 __fastcall TxfRollforwardRedo(__int64 a1, CLFS_LSN *plsn1, _QWORD *a3)
       0LL,
       0LL,
       0LL);
-    NtfsCheckpointCurrentTransaction((__int64)v74);
-    NtfsCleanupIrpContext((__int64)v74, 0);
+    NtfsCheckpointCurrentTransaction((__int64)v73);
+    NtfsCleanupIrpContext((__int64)v73, 0);
     IrpContextForRecovery = 0;
-    HIDWORD(v74[8].Blink[1].Flink) = 0;
+    HIDWORD(v73[8].Blink[1].Flink) = 0;
     if ( plsn1 )
     {
       *(CLFS_LSN *)(a1 + 432) = (CLFS_LSN)plsn1->Internal;
@@ -198,23 +197,23 @@ __int64 __fastcall TxfRollforwardRedo(__int64 a1, CLFS_LSN *plsn1, _QWORD *a3)
     plsnFirst.Internal = *(_QWORD *)(a1 + 448);
     v52 = 1;
   }
-  HIDWORD(v74[26].Blink) |= 0x10u;
-  NtfsPurgeFileRecordCache((__int64)v74);
-  HIDWORD(v74[0].Flink) |= 0x200u;
+  HIDWORD(v73[26].Blink) |= 0x10u;
+  NtfsPurgeFileRecordCache((__int64)v73);
+  HIDWORD(v73[0].Flink) |= 0x200u;
   peRecordType = 3;
   Redo = ClfsReadLogRecord(
            *(PVOID *)(a1 + 512),
            &plsnFirst,
            ClfsContextForward,
            &ppvReadBuffer,
-           &pcbBuffer,
+           &pcbReadBuffer.ByteLength,
            &peRecordType,
            &plsnUndoNext,
            &plsnPrevious,
            &pvReadContext);
   v50 = Redo;
-  HIDWORD(v74[0].Flink) &= ~0x200u;
-  HIDWORD(v74[26].Blink) &= ~0x10u;
+  HIDWORD(v73[0].Flink) &= ~0x200u;
+  HIDWORD(v73[26].Blink) &= ~0x10u;
   if ( Redo < 0 && TxfRmInForcedRecovery(a1) )
   {
     if ( Redo == -1073741801
@@ -242,7 +241,7 @@ __int64 __fastcall TxfRollforwardRedo(__int64 a1, CLFS_LSN *plsn1, _QWORD *a3)
         {
           DbgPrintEx(0x82u, 0, "%s:%d -- TxF corruption detected, %s == 0x%x", "TxfRecovery.c", 399, "Status", Redo);
 LABEL_64:
-          Redo = TxfHandleRecoveryError((__int64)v74, a1, 2u, Redo, 0LL);
+          Redo = TxfHandleRecoveryError((__int64)v73, a1, 2u, Redo, 0LL);
           v50 = Redo;
           goto LABEL_193;
         }
@@ -270,7 +269,7 @@ LABEL_62:
   }
   _InterlockedAdd((volatile signed __int32 *)(a1 + 528), 1u);
   plsn1a.Internal = plsnFirst.Internal;
-  if ( !TxfValidateLogRecord((unsigned __int16 *)ppvReadBuffer, pcbBuffer) )
+  if ( !TxfValidateLogRecord((unsigned __int16 *)ppvReadBuffer, pcbReadBuffer.ByteLength) )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -280,7 +279,7 @@ LABEL_62:
     v50 = -1072103376;
     v20 = 3146152;
 LABEL_74:
-    TxfHardErrorFcn((__int64)v74, a1, Redo, v20);
+    TxfHardErrorFcn((__int64)v73, a1, Redo, v20);
     v9 = 2097219;
     goto LABEL_31;
   }
@@ -304,10 +303,10 @@ LABEL_74:
     if ( plsn2 && ClfsLsnGreater(&plsn1a, plsn2)
       || (v10 = *(_WORD *)ppvReadBuffer, ((*(_WORD *)ppvReadBuffer - 4) & 0xFFF3) == 0)
       && v10 != 12
-      && v67
-      && *((_QWORD *)ppvReadBuffer + 10) > *v67 )
+      && v66
+      && *((_QWORD *)ppvReadBuffer + 10) > *v66 )
     {
-      if ( ClfsLsnLess(&v59, (const CLFS_LSN *)(a1 + 432)) )
+      if ( ClfsLsnLess(&v58, (const CLFS_LSN *)(a1 + 432)) )
       {
         if ( NtfsStatusDebugFlags )
         {
@@ -329,7 +328,7 @@ LABEL_74:
           -1073741811);
         goto LABEL_84;
       }
-      if ( v60 < *(_QWORD *)(a1 + 440) )
+      if ( v59 < *(_QWORD *)(a1 + 440) )
       {
         if ( NtfsStatusDebugFlags )
         {
@@ -352,7 +351,7 @@ LABEL_74:
         v21 = 0x2000;
         goto LABEL_85;
       }
-      if ( ClfsLsnLess(&v59, (const CLFS_LSN *)(a1 + 408)) && TxfRmInForcedRecovery(a1) )
+      if ( ClfsLsnLess(&v58, (const CLFS_LSN *)(a1 + 408)) && TxfRmInForcedRecovery(a1) )
       {
         if ( NtfsStatusDebugFlags )
         {
@@ -372,11 +371,11 @@ LABEL_85:
         ++*((_DWORD *)TxfData + 4);
         v22 = -1073741811;
 LABEL_88:
-        TxfHandleRecoveryError((__int64)v74, a1, v21, v22, (__int64)ppvReadBuffer);
+        TxfHandleRecoveryError((__int64)v73, a1, v21, v22, (__int64)ppvReadBuffer);
         goto LABEL_23;
       }
       v53 = 1;
-      *(CLFS_LSN *)(a1 + 456) = v59;
+      *(CLFS_LSN *)(a1 + 456) = v58;
 LABEL_29:
       Redo = 0;
 LABEL_30:
@@ -400,7 +399,7 @@ LABEL_30:
       v13 = ppvReadBuffer;
       if ( *(_WORD *)ppvReadBuffer == 32 )
       {
-        v14 = TxfActOnAllDirtyFilesInRm((__int64)v74, a1, 6, (CLFS_LSN *)ppvReadBuffer + 10, 0LL, 0LL);
+        v14 = TxfActOnAllDirtyFilesInRm((__int64)v73, a1, 6, (CLFS_LSN *)ppvReadBuffer + 10, 0LL, 0LL);
         if ( v14 < 0 )
         {
           if ( TxfRmInForcedRecovery(a1) )
@@ -424,14 +423,14 @@ LABEL_30:
             {
               ++*((_DWORD *)TxfData + 4);
             }
-            TxfHandleRecoveryError((__int64)v74, a1, 0x40u, v14, (__int64)v13);
+            TxfHandleRecoveryError((__int64)v73, a1, 0x40u, v14, (__int64)v13);
           }
         }
       }
     }
     else if ( v10 == 1 && v23 == 22 )
     {
-      Redo = TxfProcessTransactionSummaryRecord((__int64)v74, a1, (unsigned __int16 *)ppvReadBuffer, &plsn1a);
+      Redo = TxfProcessTransactionSummaryRecord((__int64)v73, a1, (unsigned __int16 *)ppvReadBuffer, &plsn1a);
       v50 = Redo;
       if ( Redo )
       {
@@ -440,9 +439,9 @@ LABEL_30:
     }
     else
     {
-      Redo = TxfTransMgrSearchAddTrans(a1, (GUID *)ppvReadBuffer + 2, 0LL, 19, 0LL, (GUID **)&v55);
+      Redo = TxfTransMgrSearchAddTrans(a1, (GUID *)ppvReadBuffer + 2, 0LL, 19, 0LL, (GUID **)&pcbReadBuffer);
       v50 = Redo;
-      if ( (Redo < 0 || !v55) && TxfRmInForcedRecovery(a1) )
+      if ( (Redo < 0 || !pcbReadBuffer.Buffer) && TxfRmInForcedRecovery(a1) )
       {
         DbgPrintEx(0x82u, 0, "%s:%d -- TxF corruption detected, %s == 0x%x", "TxfRecovery.c", 613, "Status", Redo);
         if ( Redo == -1073741801
@@ -475,12 +474,17 @@ LABEL_30:
       v29 = ((*((_WORD *)ppvReadBuffer + 36) & 2) << 24) | ((*((_WORD *)ppvReadBuffer + 36) & 1) << 24);
       if ( (*((_WORD *)ppvReadBuffer + 36) & 0x10) != 0 )
       {
-        _InterlockedOr((volatile signed __int32 *)&v55[2], 0x40000u);
+        _InterlockedOr((volatile signed __int32 *)pcbReadBuffer.Buffer + 4, 0x40000u);
       }
-      ClfsLsnNull(v55 + 5);
-      _InterlockedAnd((volatile signed __int32 *)&v55[2], 0xFCFFFFFF);
-      _InterlockedOr((volatile signed __int32 *)&v55[2], v29);
-      Redo = TxfTransDoNextRedo((__int64)v74, v55, plsn1a.Internal, plsnUndoNext.Internal, ppvReadBuffer);
+      ClfsLsnNull((const CLFS_LSN *)pcbReadBuffer.Buffer + 5);
+      _InterlockedAnd((volatile signed __int32 *)pcbReadBuffer.Buffer + 4, 0xFCFFFFFF);
+      _InterlockedOr((volatile signed __int32 *)pcbReadBuffer.Buffer + 4, v29);
+      Redo = TxfTransDoNextRedo(
+               (__int64)v73,
+               (CLFS_LSN *)pcbReadBuffer.Buffer,
+               plsn1a.Internal,
+               plsnUndoNext.Internal,
+               ppvReadBuffer);
       v50 = Redo;
       if ( Redo < 0 && TxfRmInForcedRecovery(a1) )
       {
@@ -506,7 +510,7 @@ LABEL_30:
         {
           DbgPrintEx(0x82u, 0, "%s:%d -- TxF corruption detected, %s == 0x%x", "TxfRecovery.c", 735, "Status", Redo);
         }
-        Redo = TxfHandleRecoveryError((__int64)v74, a1, 0x1000u, Redo, (__int64)ppvReadBuffer);
+        Redo = TxfHandleRecoveryError((__int64)v73, a1, 0x1000u, Redo, (__int64)ppvReadBuffer);
         v50 = Redo;
       }
       if ( Redo < 0 )
@@ -514,36 +518,36 @@ LABEL_30:
         v28 = 3146478;
         goto LABEL_192;
       }
-      TxfDereferenceTransaction((__int64 *)&v55, 1);
+      TxfDereferenceTransaction(&pcbReadBuffer, 1);
     }
-    v59.Internal = plsn1a.Internal;
+    v58.Internal = plsn1a.Internal;
     if ( ((*(_WORD *)ppvReadBuffer - 4) & 0xFFF3) == 0 && *(_WORD *)ppvReadBuffer != 12 )
     {
-      v17 = v60;
-      if ( *((_QWORD *)ppvReadBuffer + 10) > v60 )
+      v17 = v59;
+      if ( *((_QWORD *)ppvReadBuffer + 10) > v59 )
       {
         v17 = *((_QWORD *)ppvReadBuffer + 10);
       }
-      v60 = v17;
+      v59 = v17;
     }
     v9 = 2097219;
 LABEL_23:
-    HIDWORD(v74[26].Blink) |= 0x10u;
-    NtfsPurgeFileRecordCache((__int64)v74);
-    HIDWORD(v74[0].Flink) |= 0x200u;
+    HIDWORD(v73[26].Blink) |= 0x10u;
+    NtfsPurgeFileRecordCache((__int64)v73);
+    HIDWORD(v73[0].Flink) |= 0x200u;
     peRecordType = 3;
     v15 = ClfsReadNextLogRecord(
             pvReadContext,
             &ppvReadBuffer,
-            &pcbBuffer,
+            &pcbReadBuffer.ByteLength,
             &peRecordType,
             0LL,
             &plsnUndoNext,
             &plsnPrevious,
             &plsn1a);
     v50 = v15;
-    HIDWORD(v74[0].Flink) &= ~0x200u;
-    HIDWORD(v74[26].Blink) &= ~0x10u;
+    HIDWORD(v73[0].Flink) &= ~0x200u;
+    HIDWORD(v73[26].Blink) &= ~0x10u;
     if ( (int)(v15 + 0x80000000) >= 0 )
     {
       if ( v15 == -1073741807 )
@@ -574,7 +578,7 @@ LABEL_23:
         {
           DbgPrintEx(0x82u, 0, "%s:%d -- TxF corruption detected, %s == 0x%x", "TxfRecovery.c", 813, "Status", v15);
         }
-        v15 = TxfHandleRecoveryError((__int64)v74, a1, 0x200u, v15, 0LL);
+        v15 = TxfHandleRecoveryError((__int64)v73, a1, 0x200u, v15, 0LL);
         v50 = v15;
       }
     }
@@ -586,7 +590,7 @@ LABEL_23:
     {
       break;
     }
-    if ( !TxfValidateLogRecord((unsigned __int16 *)ppvReadBuffer, pcbBuffer) )
+    if ( !TxfValidateLogRecord((unsigned __int16 *)ppvReadBuffer, pcbReadBuffer.ByteLength) )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -605,21 +609,21 @@ LABEL_23:
   }
   v28 = 3146560;
 LABEL_192:
-  TxfHardErrorFcn((__int64)v74, a1, Redo, v28);
+  TxfHardErrorFcn((__int64)v73, a1, Redo, v28);
 LABEL_31:
   v16 = 0x800000041LL;
 LABEL_193:
-  HIDWORD(v74[26].Blink) &= ~0x10u;
-  if ( v55 )
+  HIDWORD(v73[26].Blink) &= ~0x10u;
+  if ( pcbReadBuffer.Buffer )
   {
-    TxfDereferenceTransaction((__int64 *)&v55, 1);
+    TxfDereferenceTransaction(&pcbReadBuffer, 1);
   }
   if ( pvReadContext )
   {
-    NtfsPurgeFileRecordCache((__int64)v74);
-    HIDWORD(v74[0].Flink) |= 0x200u;
+    NtfsPurgeFileRecordCache((__int64)v73);
+    HIDWORD(v73[0].Flink) |= 0x200u;
     ClfsTerminateReadLog(pvReadContext);
-    HIDWORD(v74[0].Flink) &= ~0x200u;
+    HIDWORD(v73[0].Flink) &= ~0x200u;
     _InterlockedDecrement((volatile signed __int32 *)(a1 + 528));
     Redo = v50;
   }
@@ -627,13 +631,13 @@ LABEL_193:
   {
     if ( Redo != -1072103419 )
     {
-      TxfHardErrorFcn((__int64)v74, a1, Redo, 0x300415u);
+      TxfHardErrorFcn((__int64)v73, a1, Redo, 0x300415u);
     }
   }
   else
   {
-    TxfUpdateHighestFlushedLsn(a1, &v59);
-    v43 = TxfActOnAllDirtyFilesInRm((__int64)v74, a1, 6, 0LL, &v59.Internal, 0LL);
+    TxfUpdateHighestFlushedLsn(a1, &v58);
+    v43 = TxfActOnAllDirtyFilesInRm((__int64)v73, a1, 6, 0LL, &v58.Internal, 0LL);
     if ( v43 < 0 && TxfRmInForcedRecovery(a1) )
     {
       DbgPrintEx(0x82u, 0, "%s:%d -- TxF corruption detected, %s == 0x%x", "TxfRecovery.c", 937, "Status", v43);
@@ -654,17 +658,17 @@ LABEL_193:
       {
         ++*((_DWORD *)TxfData + 4);
       }
-      v43 = TxfHandleRecoveryError((__int64)v74, a1, 0x400u, v43, 0LL);
+      v43 = TxfHandleRecoveryError((__int64)v73, a1, 0x400u, v43, 0LL);
     }
     if ( v43 < 0 )
     {
-      TxfHardErrorFcn((__int64)v74, a1, v43, 0x3003B7u);
-      v44 = v64;
+      TxfHardErrorFcn((__int64)v73, a1, v43, 0x3003B7u);
+      v44 = v63;
     }
     else
     {
-      v44 = v64;
-      *v64 &= ~4u;
+      v44 = v63;
+      *v63 &= ~4u;
     }
     v45 = *v44;
     if ( v53 )
@@ -676,25 +680,25 @@ LABEL_193:
       v46 = v45 & 0xFFFFFDFF;
     }
     *v44 = v46;
-    TxfComputeTargetLsnsForCheckpoint(a1, 1, v70, &v71);
+    TxfComputeTargetLsnsForCheckpoint(a1, 1, v69, &v70);
     KeWaitForSingleObject(*(PVOID *)(a1 + 544), Executive, 0, 0, 0LL);
-    if ( v60 > *(_QWORD *)(a1 + 536) )
+    if ( v59 > *(_QWORD *)(a1 + 536) )
     {
-      *(_QWORD *)(a1 + 536) = v60;
+      *(_QWORD *)(a1 + 536) = v59;
     }
     KeReleaseMutex(*(PRKMUTEX *)(a1 + 544), 0);
-    Redo = TxfTransMgrCheckpoint((__int64)v74, a1, v70, 0LL, (CLFS_LSN *)(a1 + 448), 0, 0LL, 0, 0, 0);
+    Redo = TxfTransMgrCheckpoint((__int64)v73, a1, v69, 0LL, (CLFS_LSN *)(a1 + 448), 0, 0LL, 0, 0, 0);
     if ( Redo < 0 )
     {
       if ( TxfRmInForcedRecovery(a1) )
       {
-        Redo = TxfHandleRecoveryError((__int64)v74, a1, 0x800u, Redo, 0LL);
+        Redo = TxfHandleRecoveryError((__int64)v73, a1, 0x800u, Redo, 0LL);
       }
     }
-    *(_QWORD *)(a1 + 440) = v60;
+    *(_QWORD *)(a1 + 440) = v59;
     TxfDeleteLinks(a1, 0, 0, 0);
   }
-  HIDWORD(v74[0].Blink) &= ~0x10000u;
-  NtfsCleanupIrpContext((__int64)v74, 0);
+  HIDWORD(v73[0].Blink) &= ~0x10000u;
+  NtfsCleanupIrpContext((__int64)v73, 0);
   return (unsigned int)Redo;
 }

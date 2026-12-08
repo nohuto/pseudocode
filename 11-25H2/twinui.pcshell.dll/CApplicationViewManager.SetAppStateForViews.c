@@ -15,27 +15,27 @@
  */
 
 // Hidden C++ exception states: #wind=3
-__int64 __fastcall CApplicationViewManager::SetAppStateForViews(RTL_SRWLOCK *a1, __int64 a2, int a3)
+__int64 __fastcall CApplicationViewManager::SetAppStateForViews(RTL_SRWLOCK *a1, struct IObjectArray *a2, int a3)
 {
   int v6; // ebx
   __int64 v7; // rdx
   unsigned int v9; // eax
   int v10; // edi
   unsigned int i; // esi
-  __int64 (__fastcall *v12)(__int64, _QWORD, GUID *, __int64 *); // rbx
+  HRESULT (__stdcall *GetAt)(IObjectArray *, UINT, const IID *const, void **); // rbx
   __int64 *v13; // rax
   int v14; // eax
-  __int64 v15; // rbx
+  IUnknownVtbl *v15; // rbx
   void **v16; // rax
   void *v17; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v18; // [rsp+38h] [rbp-18h] BYREF
+  IUnknownVtbl *lpVtbl; // [rsp+38h] [rbp-18h] BYREF
   int v19; // [rsp+40h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
   unsigned int v21; // [rsp+88h] [rbp+38h] BYREF
-  __int64 v22; // [rsp+98h] [rbp+48h] BYREF
+  struct IUnknown v22; // [rsp+98h] [rbp+48h] BYREF
 
   v21 = 0;
-  v6 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a2 + 24LL))(a2, &v21);
+  v6 = ((__int64 (__fastcall *)(struct IObjectArray *, unsigned int *))a2->lpVtbl->GetCount)(a2, &v21);
   if ( v6 < 0 )
   {
     v7 = 903LL;
@@ -57,26 +57,30 @@ LABEL_3:
   v10 = 0;
   for ( i = 0; i < v9; ++i )
   {
-    v22 = 0LL;
-    v12 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)a2 + 32LL);
+    v22.lpVtbl = 0LL;
+    GetAt = a2->lpVtbl->GetAt;
     v13 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v22);
-    v14 = v12(a2, i, &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513, v13);
+    v14 = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 *))GetAt)(
+            a2,
+            i,
+            &GUID_372e1d3b_38d3_42e4_a15b_8ab2b178f513,
+            v13);
     if ( v14 >= 0 )
     {
-      v18 = v22;
-      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v18);
+      lpVtbl = v22.lpVtbl;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&lpVtbl);
       v19 = a3;
-      v15 = v22;
+      v15 = v22.lpVtbl;
       v16 = CWRLObjectWithGITSite::SiteUnk(a1 + 4, &v17);
       v6 = ShellPositionerHelpers::PerformCallbackOnView__lambda_1b91a7a6515db6d6d798acc687776bab___(
              (IUnknown *)*v16,
-             v15,
-             &v18);
+             (__int64)v15,
+             &lpVtbl);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&lpVtbl);
       if ( a3 == 1 && v6 >= 0 )
       {
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v22);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v22);
         return (unsigned int)v6;
       }
       if ( v10 >= 0 )
@@ -92,7 +96,7 @@ LABEL_3:
         (__int64)"pcshell\\twinui\\appviewmanager\\lib\\appviewmanager.cpp",
         (const char *)(unsigned int)v14);
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v22);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v22);
     v9 = v21;
   }
   return (unsigned int)v10;

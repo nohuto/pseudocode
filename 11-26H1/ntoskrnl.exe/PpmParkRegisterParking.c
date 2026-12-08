@@ -118,7 +118,7 @@ unsigned __int8 PpmParkRegisterParking()
       v6 = 1264LL * v5;
       if ( *(_QWORD *)&v2[v6 + 1072] && (v2[v6 + 1152] & 8) != 0 )
       {
-        PopExecuteOnTargetProcessors((__int64)&v2[v6 + 16], (__int64)PpmIdleRemoveConcurrency, 0LL, 0LL);
+        PopExecuteOnTargetProcessors((struct _KAFFINITY_EX *)&v2[v6 + 16], (__int64)PpmIdleRemoveConcurrency, 0LL, 0LL);
       }
     }
   }

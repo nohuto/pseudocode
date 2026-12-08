@@ -30,7 +30,7 @@ __int64 __fastcall MiWsleFlush(__int64 a1, unsigned __int64 a2, char a3, __int64
   unsigned __int64 v11; // rbx
   ULONG_PTR v12; // rax
   int v13; // edx
-  unsigned int v14; // edi
+  __int64 v14; // rdi
   __int64 v15; // rax
   __int64 result; // rax
   unsigned int v17; // ebx
@@ -101,12 +101,12 @@ __int64 __fastcall MiWsleFlush(__int64 a1, unsigned __int64 a2, char a3, __int64
         {
           v18 = MiPteForProtoPoolMadeDemandFill(v9);
           v11 |= 4uLL;
-          v14 = MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(v7, v18, v10 != 0 ? 66 : 2);
-          if ( v14 )
+          LODWORD(v14) = MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(v7, v18, v10 != 0 ? 66 : 2);
+          if ( (_DWORD)v14 )
           {
             v5 &= 0xFFFFFFFFFFFFF000uLL;
             MiFlushSingleTbEntry(v5, 1, 1);
-            v14 = 0;
+            LODWORD(v14) = 0;
           }
           _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           goto LABEL_19;
@@ -130,11 +130,11 @@ __int64 __fastcall MiWsleFlush(__int64 a1, unsigned __int64 a2, char a3, __int64
       if ( v13 )
       {
         MiUnlockNestedPageTableWritePte(a1, (unsigned __int64)v7, v12, 0);
-        v14 = 1;
+        LODWORD(v14) = 1;
         goto LABEL_15;
       }
     }
-    v14 = MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(v7, v12, v10 != 0 ? 0x40 : 0) != 0;
+    v14 = (unsigned int)MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(v7, v12, v10 != 0 ? 0x40 : 0) != 0;
 LABEL_15:
     if ( v10 )
     {
@@ -149,7 +149,7 @@ LABEL_19:
     v15 = *(unsigned int *)(v4 + 16488);
     ++*(_DWORD *)(v4 + 12376);
     *(_QWORD *)(v4 + 8 * v15 + 16496) = v5;
-    result = v14;
+    result = (unsigned int)v14;
     ++*(_DWORD *)(v4 + 16488);
     return result;
   }

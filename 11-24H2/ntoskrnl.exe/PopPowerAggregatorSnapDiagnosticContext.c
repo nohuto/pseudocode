@@ -23,5 +23,5 @@ __int64 __fastcall PopPowerAggregatorSnapDiagnosticContext(_QWORD *a1)
     memmove(Pool2, &PopPowerAggregatorContext, 0x15F8uLL);
     *a1 = v3;
   }
-  return PopReleaseRwLock(&PopPowerAggregatorLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
 }

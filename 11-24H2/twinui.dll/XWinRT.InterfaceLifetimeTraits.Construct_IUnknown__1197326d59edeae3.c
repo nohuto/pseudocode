@@ -36,7 +36,7 @@ __int64 __fastcall XWinRT::InterfaceLifetimeTraits::Construct<IUnknown>(
     if ( (char *)v5 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface )
     {
       v6 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface(
-             (__int64)a2,
+             (struct IUnknown *)a2,
              &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
              &v14);
     }

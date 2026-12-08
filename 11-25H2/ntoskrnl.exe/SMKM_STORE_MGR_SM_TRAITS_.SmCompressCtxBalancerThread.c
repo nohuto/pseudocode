@@ -17,32 +17,32 @@
 
 void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxBalancerThread(PRKEVENT *P)
 {
-  __int64 v1; // rbx
+  PRKEVENT v1; // rbx
   KIRQL v3; // si
   PVOID Object[3]; // [rsp+40h] [rbp-18h] BYREF
   int IdealProcessor; // [rsp+60h] [rbp+8h] BYREF
 
-  v1 = (__int64)*P;
+  v1 = *P;
   Object[0] = &(*P)[3].Header.WaitListHead;
-  Object[1] = (PVOID)(v1 + 56);
+  Object[1] = &v1[2].Header.WaitListHead;
   KeSetActualBasePriorityThread((ULONG_PTR)KeGetCurrentThread(), 25);
   KeSetEvent(P[2], 0, 0);
   while ( KeWaitForMultipleObjects(2u, Object, WaitAny, WrKernel, 0, 0, 0LL, 0LL) )
   {
-    v3 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)v1);
-    KeResetEvent((PRKEVENT)(v1 + 56));
-    if ( SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxNewThreadNeeded(v1) )
+    v3 = ExAcquireSpinLockExclusive(&v1->Header.LockNV);
+    KeResetEvent((PRKEVENT)((char *)v1 + 56));
+    if ( SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxNewThreadNeeded((__int64)v1) )
     {
       IdealProcessor = SMKM_STORE_MGR<SM_TRAITS>::SmCompressManagerGetIdealProcessor(
-                         *(_QWORD *)(v1 + 8),
-                         *(_DWORD *)(v1 + 168),
+                         (__int64)v1->Header.WaitListHead.Flink,
+                         v1[7].Header.Lock,
                          1);
-      ExReleaseSpinLockExclusive((PEX_SPIN_LOCK)v1, v3);
-      SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxCreateThread(v1, (__int64)P[1], &IdealProcessor, 0LL);
+      ExReleaseSpinLockExclusive(&v1->Header.LockNV, v3);
+      SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxCreateThread((__int64)v1, (__int64)P[1], &IdealProcessor, 0LL);
     }
     else
     {
-      ExReleaseSpinLockExclusive((PEX_SPIN_LOCK)v1, v3);
+      ExReleaseSpinLockExclusive(&v1->Header.LockNV, v3);
     }
   }
   SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxDeleteThreadParams((__int64 *)P);

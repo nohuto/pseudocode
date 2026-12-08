@@ -15,7 +15,7 @@ __int64 __fastcall Edgy::_IsLegacyDevice(Edgy *this, void *a2)
   Edgy *v4; // rcx
   unsigned int *v5; // r9
   unsigned int v6; // edi
-  BOOL v7; // ebx
+  _BOOL8 v7; // rbx
   __int64 v8; // rcx
   __int64 v9; // rdx
   __int64 result; // rax
@@ -25,7 +25,7 @@ __int64 __fastcall Edgy::_IsLegacyDevice(Edgy *this, void *a2)
   if ( !*(_DWORD *)(W32GetUserSessionState(this) + 18440) )
   {
     v11 = 0;
-    v7 = 1;
+    LODWORD(v7) = 1;
     if ( (unsigned int)Edgy::_GetDWordFromRegistry(v4, v3, (unsigned __int16 *)&v11, v5) )
     {
       v7 = v11 != 1;

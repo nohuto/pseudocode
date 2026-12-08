@@ -46,7 +46,7 @@ __int64 __fastcall DpiSetPartitionFlexIovVmbus(
         }
         else
         {
-          VirtualGpuType = DpiFdoGetVirtualGpuType((__int64)a2);
+          VirtualGpuType = DpiFdoGetVirtualGpuType(a2);
           v10 = a3[1];
           v12[0] = 0LL;
           v11 = (_QWORD *)DeviceExtension[504];

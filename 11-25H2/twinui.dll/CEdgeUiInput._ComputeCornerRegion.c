@@ -12,8 +12,8 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall CEdgeUiInput::_ComputeCornerRegion(CEdgeUiInput *this, int a2, int a3, char a4, HRGN *a5)
 {
-  _QWORD **v9; // rsi
-  __int64 (__fastcall *v10)(__int64, _DWORD *, __int64 *, __int64); // r12
+  __int64 (__fastcall ***v9)(__int64, GUID *, __int64 *, __int64); // rsi
+  __int64 (__fastcall *v10)(__int64, GUID *, __int64 *, __int64); // r12
   __int64 v11; // r9
   int v12; // eax
   signed int v13; // esi
@@ -44,8 +44,8 @@ __int64 __fastcall CEdgeUiInput::_ComputeCornerRegion(CEdgeUiInput *this, int a2
   v34 = 0LL;
   v33 = 0LL;
   v32 = 0LL;
-  v9 = (_QWORD **)*((_QWORD *)this + 2);
-  v10 = (__int64 (__fastcall *)(__int64, _DWORD *, __int64 *, __int64))**v9;
+  v9 = (__int64 (__fastcall ***)(__int64, GUID *, __int64 *, __int64))*((_QWORD *)this + 2);
+  v10 = **v9;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
   if ( v10 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IImmersiveShellHookNotification,Microsoft::WRL::ChainInterfaces<IImmersiveMonitorNotificationSync,IImmersiveMonitorNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IImmersiveSystemModeNotification,IImmersiveLayoutChanges,IFullScreenPositionerNotification,IRudeWindowManagerEvents,IInputHostLayoutChanges,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IEdgeUiManager,IEdgeUiManagerInternal,IEdgeUiInputCallback,IEdgeUiPolicy,ITabletModeChangeListener>>::QueryInterface )
   {
@@ -57,7 +57,7 @@ __int64 __fastcall CEdgeUiInput::_ComputeCornerRegion(CEdgeUiInput *this, int a2
   }
   else
   {
-    v12 = ((__int64 (__fastcall *)(_QWORD **, GUID *, __int64 *))v10)(
+    v12 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *, __int64), GUID *, __int64 *))v10)(
             v9,
             &GUID_bd9269d0_df79_47e0_8cd2_78762eb6d1bb,
             &v32);

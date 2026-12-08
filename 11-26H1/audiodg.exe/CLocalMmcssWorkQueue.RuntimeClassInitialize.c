@@ -24,7 +24,7 @@ __int64 __fastcall CLocalMmcssWorkQueue::RuntimeClassInitialize(DWORD *this, con
   _BYTE v13[40]; // [rsp+30h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
   DWORD taskId; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v16; // [rsp+70h] [rbp+18h] BYREF
+  EVENT_DESCRIPTOR v16; // [rsp+70h] [rbp+18h] BYREF
 
   v2 = (int *)(this + 4);
   WorkQueue = RtwqAllocateWorkQueue(RTWQ_MULTITHREADED_WORKQUEUE, this + 4);

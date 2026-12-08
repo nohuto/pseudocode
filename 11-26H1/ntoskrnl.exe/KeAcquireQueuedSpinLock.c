@@ -105,7 +105,7 @@ KIRQL __stdcall KeAcquireQueuedSpinLock(KSPIN_LOCK_QUEUE_NUMBER Number)
   KSPIN_LOCK_QUEUE_NUMBER v4; // rdi
   volatile __int64 *v5; // rdx
   __int64 v6; // rcx
-  _QWORD *v7; // rax
+  struct _KLOCK_ENTRY *v7; // rax
 
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -120,9 +120,9 @@ KIRQL __stdcall KeAcquireQueuedSpinLock(KSPIN_LOCK_QUEUE_NUMBER Number)
   v4 = 2 * Number;
   v5 = (volatile __int64 *)ArbitraryUserPointer[v4 + 1];
   v6 = (__int64)&ArbitraryUserPointer[v4];
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v7 = (_QWORD *)_InterlockedExchange64(v5, v6);
+    v7 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v5, v6);
     if ( v7 )
     {
       KxWaitForLockOwnerShip(v6, v7);

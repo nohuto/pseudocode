@@ -15,11 +15,11 @@ __int64 *__fastcall Microsoft::WRL::ComPtr<Windows::Graphics::Effects::IGraphics
         __int64 a2)
 {
   __int64 v4; // rcx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IShellItem v6; // [rsp+30h] [rbp+8h] BYREF
 
   if ( *a1 != a2 )
   {
-    v6 = a2;
+    v6.lpVtbl = (struct IShellItemVtbl *)a2;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v6);
     v4 = *a1;
     *a1 = a2;

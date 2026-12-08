@@ -55,7 +55,7 @@ void __fastcall rimStoreRawDataBlock(__int64 a1, __int64 a2, void *a3, unsigned 
   __int64 v41; // [rsp+208h] [rbp+100h] BYREF
   __int64 Tag; // [rsp+210h] [rbp+108h] BYREF
   void *Src; // [rsp+218h] [rbp+110h]
-  int v44; // [rsp+220h] [rbp+118h]
+  unsigned int v44; // [rsp+220h] [rbp+118h]
 
   v44 = a4;
   Src = a3;

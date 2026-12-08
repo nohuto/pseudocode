@@ -8,12 +8,12 @@
  *     <none>
  */
 
-__int64 __fastcall RtlpGetActivationContextData(int a1, __int64 a2, __int64 a3, _QWORD *a4)
+__int64 __fastcall RtlpGetActivationContextData(int a1, PACTIVATION_CONTEXT a2, __int64 a3, _QWORD *a4)
 {
   unsigned int v4; // r10d
   char v5; // r11
   __int64 v6; // rcx
-  __int64 v7; // rax
+  PVOID NotificationContext; // rax
 
   v4 = 0;
   v5 = a1;
@@ -28,16 +28,16 @@ __int64 __fastcall RtlpGetActivationContextData(int a1, __int64 a2, __int64 a3, 
   *a4 = 0LL;
   if ( a2 )
   {
-    if ( a2 != -4 )
+    if ( a2 != (PACTIVATION_CONTEXT)-4LL )
     {
-      if ( a2 == -3 )
+      if ( a2 == (PACTIVATION_CONTEXT)-3LL )
       {
         goto LABEL_13;
       }
-      v7 = *(_QWORD *)(a2 + 24);
+      NotificationContext = a2->NotificationContext;
 LABEL_7:
-      *a4 = v7;
-      if ( v7 )
+      *a4 = NotificationContext;
+      if ( NotificationContext )
       {
         return v4;
       }
@@ -49,7 +49,7 @@ LABEL_7:
   {
     v6 = 760LL;
 LABEL_6:
-    v7 = *(_QWORD *)(&NtCurrentPeb()->InheritedAddressSpace + v6);
+    NotificationContext = *(PVOID *)(&NtCurrentPeb()->InheritedAddressSpace + v6);
     goto LABEL_7;
   }
   if ( (*(_DWORD *)(a3 + 24) & 7) == 2 )

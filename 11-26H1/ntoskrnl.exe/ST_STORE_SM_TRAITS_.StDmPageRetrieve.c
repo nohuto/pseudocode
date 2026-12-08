@@ -14,7 +14,7 @@
 
 __int64 __fastcall ST_STORE<SM_TRAITS>::StDmPageRetrieve(__int64 a1, _QWORD *a2, __int64 a3)
 {
-  ULONG_PTR v3; // r14
+  _QWORD *v3; // r14
   __int64 v7; // xmm1_8
   struct _KTHREAD *CurrentThread; // rdi
   int v9; // r15d
@@ -39,7 +39,7 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmPageRetrieve(__int64 a1, _QWORD *a2,
   int v31; // [rsp+B0h] [rbp+58h]
   unsigned int v32; // [rsp+B8h] [rbp+60h] BYREF
 
-  v3 = (ULONG_PTR)(a2 + 3);
+  v3 = a2 + 3;
   v31 = (unsigned __int8)*(_DWORD *)(a3 + 8);
   *(_BYTE *)(a3 + 8) = 0;
   v7 = *(_QWORD *)(a3 + 24);
@@ -84,12 +84,12 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmPageRetrieve(__int64 a1, _QWORD *a2,
     while ( 1 )
     {
       *(_OWORD *)v3 = 0LL;
-      *(_QWORD *)(v3 + 16) = 0LL;
+      v3[2] = 0LL;
       if ( (v10 & 2) != 0 )
       {
-        *(_QWORD *)(v3 + 8) = 1LL;
+        v3[1] = 1LL;
       }
-      v17 = ST_STORE<SM_TRAITS>::StDmpSinglePageRetrieve(a1, a2, a3, v3);
+      v17 = ST_STORE<SM_TRAITS>::StDmpSinglePageRetrieve(a1, a2, a3, (ULONG_PTR)v3);
       if ( v17 == -1073741552 || v17 == -2147483634 && (v10 & 2) != 0 )
       {
         v20 = a1;
@@ -111,8 +111,8 @@ LABEL_31:
       LODWORD(v28) = v28 & 0xFFFFFF00 | (unsigned __int8)(v28 + 1);
       if ( v17 == 259 )
       {
-        v22 = (_QWORD *)v3;
-        v3 += 24LL;
+        v22 = v3;
+        v3 += 3;
         v10 |= 2u;
         if ( v22 == a2 + 48 )
         {
@@ -128,13 +128,13 @@ LABEL_31:
     }
     v20 = a1;
 LABEL_19:
-    if ( (_QWORD *)v3 != a2 + 3 && a2 != (_QWORD *)-408LL )
+    if ( v3 != a2 + 3 && a2 != (_QWORD *)-408LL )
     {
       if ( v18 == v19 || v16 < 0 )
       {
         v10 |= 1u;
       }
-      v23 = ST_STORE<SM_TRAITS>::StDmCompletePendingReads(v20, v3 - 24, (__int64)a2, a3, v10 & 1, &v32);
+      v23 = ST_STORE<SM_TRAITS>::StDmCompletePendingReads(v20, (ULONG_PTR)(v3 - 3), (__int64)a2, a3, v10 & 1, &v32);
       v24 = a2 + 3;
       if ( v23 < 0 )
       {
@@ -142,7 +142,7 @@ LABEL_19:
       }
       v25 = ((int)v3 - (int)v24) / 24;
       v26 = 3LL * v32;
-      v3 -= v26 * 8;
+      v3 = (_QWORD *)((char *)v3 - v26 * 8);
       v27 = v25 - v32;
       if ( v27 )
       {

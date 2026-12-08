@@ -241,7 +241,7 @@ LABEL_48:
       }
       if ( (PteShadow & 8) != 0 )
       {
-        valid = MiResolvePageFileFault((unsigned __int64 *)&v49, (__int64 *)v15, 0LL, &v41);
+        valid = MiResolvePageFileFault((unsigned __int64 *)&v49, (_SLIST_ENTRY *)v15, 0LL, &v41);
         goto LABEL_48;
       }
       v22 = v50[0];

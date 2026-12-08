@@ -169,7 +169,7 @@ _DWORD *__fastcall CCursorClip::BoundPoint(
       *a2 = 2;
     }
   }
-  InputTraceLogging::Mouse::UpdateCursorPos((int *)&v44, (int *)a6, a5, a4, *(_DWORD *)(a1 + 248));
+  InputTraceLogging::Mouse::UpdateCursorPos(&v44, a6, a5, a4, *(_DWORD *)(a1 + 248));
   CPushLock::ReleaseLock((PULONG_PTR)(a1 + 32));
   return a2;
 }

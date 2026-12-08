@@ -44,10 +44,11 @@ __int64 __fastcall SetEfsData(
   int **v17; // r14
   int v18; // eax
   _LIST_ENTRY *v19; // r12
-  unsigned int *v20; // rdi
-  unsigned int v21; // r14d
+  UUID *v20; // rdi
+  unsigned int Data1; // r14d
   __int64 v22; // rcx
   __int64 v23; // r8
+  _BOOL8 v24; // rcx
   unsigned __int64 v25; // rcx
   int v26; // ecx
   _QWORD *v27; // rdi
@@ -281,11 +282,11 @@ LABEL_12:
 LABEL_14:
     if ( (*(_DWORD *)(a1 + 8) & 1) != 0 )
     {
-      v20 = *(unsigned int **)(a1 + 16);
-      v21 = *v20;
+      v20 = *(UUID **)(a1 + 16);
+      Data1 = v20->Data1;
       LOBYTE(v58) = 0;
       P = v20;
-      EfsStreamInfo = EfspGetHeaderType(v20, v21, (int *)&Size, &v58);
+      EfsStreamInfo = EfspGetHeaderType(v20, Data1, (int *)&Size, &v58);
       if ( EfsStreamInfo >= 0 )
       {
         if ( (_BYTE)v58 )
@@ -293,7 +294,7 @@ LABEL_14:
           EfsStreamInfo = EfspAquirePFileStream(v20, &P);
           if ( EfsStreamInfo >= 0 )
           {
-            v21 -= 32;
+            Data1 -= 32;
           }
         }
       }
@@ -317,7 +318,7 @@ LABEL_14:
         {
           v25 = *(unsigned int *)v14 - 87LL;
           memset(v14 + 10, 0, v25);
-          v20 = (unsigned int *)((char *)v14 + v25 + 80);
+          v20 = (UUID *)((char *)v14 + v25 + 80);
           ExFreeToNPagedLookasideList(v14[9], v14);
           v53 = 0LL;
         }
@@ -325,10 +326,18 @@ LABEL_14:
       }
       else
       {
-        v20 = (unsigned int *)v56;
-        NtOfsSetLength(v19, v56, v21);
-        NtOfsPutData((__int64)v19, (__int64)v20, 0LL, v21, (char *)P);
-        if ( !v20 || (unsigned __int8)XboxCryptoSupported() || (unsigned __int16)(*(_WORD *)v20 - 1795) > 2u )
+        v20 = (UUID *)v56;
+        NtOfsSetLength(v19, v56, Data1);
+        NtOfsPutData((__int64)v19, (__int64)v20, 0LL, Data1, (char *)P);
+        if ( !v20 || (unsigned __int8)XboxCryptoSupported() )
+        {
+          LODWORD(v24) = 1;
+        }
+        else
+        {
+          v24 = (unsigned __int16)(LOWORD(v20->Data1) - 1795) > 2u;
+        }
+        if ( v24 )
         {
           NtOfsFlushAttribute(v19, (__int64)v20, 0);
         }

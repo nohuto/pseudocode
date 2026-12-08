@@ -52,7 +52,7 @@ __int64 __fastcall RaidGetStorageAdapterPhysicalTopologyProperty(__int64 a1, _IR
   }
   else
   {
-    v10 = RaBuildQueryPhysicalTopologyBufferForMiniport(*(void **)(a1 + 8), (__int64)a2, &P, (int *)&v17);
+    v10 = RaBuildQueryPhysicalTopologyBufferForMiniport(*(void **)(a1 + 8), a2, &P, (int *)&v17);
     v11 = P;
     v12 = v10;
     if ( v10 >= 0 )

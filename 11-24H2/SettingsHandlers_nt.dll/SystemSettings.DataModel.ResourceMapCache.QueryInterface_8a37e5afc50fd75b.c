@@ -16,9 +16,9 @@ __int64 __fastcall SystemSettings::DataModel::ResourceMapCache::QueryInterface(
         struct _GUID *a2,
         SystemSettings::DataModel::ResourceMapCache **a3)
 {
-  const struct _GUID *v3; // r9
+  struct _GUID *v3; // r9
   SystemSettings::DataModel::ResourceMapCache *v4; // r10
-  _DWORD *v5; // rcx
+  struct _GUID *v5; // rcx
   void **v6; // r8
   __int64 v7; // r9
   void *v8; // r10
@@ -33,7 +33,7 @@ __int64 __fastcall SystemSettings::DataModel::ResourceMapCache::QueryInterface(
     || InlineIsEqualGUID(a2, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *a3 = v4;
-    (*(void (__fastcall **)(SystemSettings::DataModel::ResourceMapCache *, struct _GUID *, SystemSettings::DataModel::ResourceMapCache **, const struct _GUID *))(*(_QWORD *)v4 + 8LL))(
+    (*(void (__fastcall **)(SystemSettings::DataModel::ResourceMapCache *, struct _GUID *, SystemSettings::DataModel::ResourceMapCache **, struct _GUID *))(*(_QWORD *)v4 + 8LL))(
       v4,
       a2,
       a3,

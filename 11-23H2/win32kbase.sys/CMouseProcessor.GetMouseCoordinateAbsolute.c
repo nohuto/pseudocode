@@ -15,7 +15,7 @@ __int64 (*__fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
         int a2,
         int a3,
         char a4,
-        _DWORD *a5,
+        struct tagPOINT *a5,
         _DWORD *a6,
         unsigned int a7,
         __int64 a8,
@@ -26,11 +26,11 @@ __int64 (*__fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
   __int32 v15; // r9d
   unsigned __int64 v16; // xmm0_8
   unsigned __int64 v17; // r8
-  int v18; // eax
+  LONG v18; // eax
   __int32 v19; // ecx
-  unsigned int v20; // edx
-  int v21; // ecx
-  __int64 v22; // rcx
+  LONG x_high; // edx
+  LONG v21; // ecx
+  __int64 y_high; // rcx
   __int64 (*result)(void); // rax
   __int64 v24; // rdi
   __int64 v25; // rcx
@@ -63,35 +63,35 @@ __int64 (*__fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
   v17 = HIDWORD(v37.m128i_i64[0]);
   v18 = a2 * (v16 - v37.m128i_i32[0]);
   v19 = HIDWORD(v16) - v37.m128i_i32[1];
-  *a5 = v18;
+  a5->x = v18;
   if ( v18 < 0 )
   {
     *a6 = -(unsigned __int16)-(__int16)v18;
-    v20 = -((unsigned int)-*a5 >> 16);
+    x_high = -((unsigned int)-a5->x >> 16);
   }
   else
   {
     *a6 = (unsigned __int16)v18;
-    v20 = (unsigned __int16)HIWORD(*a5);
+    x_high = HIWORD(a5->x);
   }
   v21 = a3 * v19;
-  *a5 = v20;
-  a5[1] = v21;
+  a5->x = x_high;
+  a5->y = v21;
   if ( v21 < 0 )
   {
     a6[1] = -(unsigned __int16)-(__int16)v21;
-    v22 = -((unsigned int)-a5[1] >> 16);
+    y_high = -((unsigned int)-a5->y >> 16);
   }
   else
   {
     a6[1] = (unsigned __int16)v21;
-    v22 = (unsigned __int16)HIWORD(a5[1]);
+    y_high = HIWORD(a5->y);
   }
-  a5[1] = v22;
+  a5->y = y_high;
   if ( v13 )
   {
-    *a5 += v15;
-    a5[1] = v22 + v17;
+    a5->x += v15;
+    a5->y = y_high + v17;
   }
   v37.m128i_i64[0] = 0LL;
   result = 0LL;
@@ -114,7 +114,7 @@ __int64 (*__fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
   }
   if ( (a9 & 4) == 0 )
   {
-    v24 = SGDGetUserSessionState(v22) + 14368;
+    v24 = SGDGetUserSessionState(y_high) + 14368;
     v26 = *(unsigned int *)(SGDGetUserSessionState(v25) + 14364);
     *(_DWORD *)(v24 + 24 * v26) = a2 | 0xFFFF0000;
     v27 = SGDGetUserSessionState(v26) + 14368;

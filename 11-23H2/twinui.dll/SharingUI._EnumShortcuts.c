@@ -91,14 +91,14 @@ __int64 __fastcall SharingUI::_EnumShortcuts(SharingUI *this, struct DirectUI::E
       DirectUI::Element::SetLayoutPos(Descendent, 1LL);
     }
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v22 = v7;
     v21 = v24;
     LODWORD(v20) = v8;
-    WPP_SF_qddd(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x12u, v9, this, v20, v21, v22);
+    WPP_SF_qddd(WPP_GLOBAL_Control[2].Logger, 0x12u, v9, this, v20, v21, v22);
   }
   return (unsigned int)v8;
 }

@@ -16,29 +16,29 @@
 // Hidden C++ exception states: #wind=12
 __int64 __fastcall TaskViewFrame::DismissAnimated(_QWORD *a1, __int64 a2)
 {
-  __int64 v3; // r14
-  __int64 (__fastcall ***v4)(_QWORD, void *, __int64 *); // rdi
-  _QWORD *v5; // rsi
-  _QWORD *v6; // rsi
-  __int64 v7; // r15
-  __int64 v8; // rsi
-  __int64 v9; // r12
-  __int64 (__fastcall ***v10)(_QWORD, void *, _QWORD *); // rcx
-  __int64 (__fastcall ***v11)(_QWORD, void *, __int64 *); // rsi
+  struct IUnknown *v3; // r14
+  struct IUnknown *v4; // rdi
+  struct IUnknown *v5; // rsi
+  struct IUnknown *v6; // rsi
+  struct IUnknown *v7; // r15
+  struct IUnknown *v8; // rsi
+  struct IUnknown *v9; // r12
+  __int64 (__fastcall ***v10)(_QWORD, void *, struct IUnknown **); // rcx
+  struct IUnknown *v11; // rsi
   int v12; // eax
-  __int64 (__fastcall ***v13)(_QWORD, void *, _QWORD *); // rcx
+  __int64 (__fastcall ***v13)(_QWORD, void *, struct IUnknown **); // rcx
   int v14; // eax
   const char *v15; // r9
   __int64 v17[3]; // [rsp+30h] [rbp-48h] BYREF
   char v18; // [rsp+48h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
-  __int64 v20; // [rsp+88h] [rbp+10h]
-  __int64 (__fastcall ***v22)(_QWORD, void *, __int64 *); // [rsp+90h] [rbp+18h] BYREF
+  struct IUnknown *v20; // [rsp+88h] [rbp+10h]
+  struct IUnknown *v22; // [rsp+90h] [rbp+18h] BYREF
   _QWORD *v23; // [rsp+98h] [rbp+20h]
 
   try
   {
-    v3 = __abi_winrt_ptr_ctor(a2);
+    v3 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)a2);
     v20 = v3;
     v23 = a1;
     v4 = 0LL;
@@ -46,24 +46,24 @@ __int64 __fastcall TaskViewFrame::DismissAnimated(_QWORD *a1, __int64 a2)
     {
       (*(void (__fastcall **)(_QWORD *))(*a1 + 8LL))(a1);
     }
-    v5 = (_QWORD *)Platform::Details::Heap::Allocate(24LL, 304LL);
-    v22 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v5;
+    v5 = (struct IUnknown *)Platform::Details::Heap::Allocate(24LL, 304LL);
+    v22 = v5;
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       v17,
-      (__int64)a1);
+      (struct IInspectable *)a1);
     v17[1] = __abi_winrt_ptr_ctor(v3);
-    v6 = WindowsInternal::ComposableShell::Experiences::Switcher::AnimationCompletedEventHandler::AnimationCompletedEventHandler__lambda_c4c5c4b54f46ee55e98247dc2d6953d1___(
-           v5,
-           v17);
-    v22 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v6;
-    v7 = __abi_winrt_ptr_ctor((__int64)v6);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v6);
-    v8 = __abi_winrt_ptr_ctor(v7);
-    v9 = __abi_winrt_ptr_ctor(v8);
-    v17[2] = v9;
+    v6 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::AnimationCompletedEventHandler::AnimationCompletedEventHandler__lambda_c4c5c4b54f46ee55e98247dc2d6953d1___(
+                              v5,
+                              v17);
+    v22 = v6;
+    v7 = (struct IUnknown *)__abi_winrt_ptr_ctor(v6);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);
+    v8 = (struct IUnknown *)__abi_winrt_ptr_ctor(v7);
+    v9 = (struct IUnknown *)__abi_winrt_ptr_ctor(v8);
+    v17[2] = (__int64)v9;
     v18 = 1;
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v8);
-    v10 = (__int64 (__fastcall ***)(_QWORD, void *, _QWORD *))a1[18];
+    v10 = (__int64 (__fastcall ***)(_QWORD, void *, struct IUnknown **))a1[18];
     v11 = 0LL;
     v22 = 0LL;
     if ( v10 )
@@ -76,8 +76,8 @@ __int64 __fastcall TaskViewFrame::DismissAnimated(_QWORD *a1, __int64 a2)
       v11 = v22;
     }
     _PrepareDismissAnimation__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__SwitcherControlBase_2345_UE_AAAXXZ(v11);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v11);
-    v13 = (__int64 (__fastcall ***)(_QWORD, void *, _QWORD *))a1[18];
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v11);
+    v13 = (__int64 (__fastcall ***)(_QWORD, void *, struct IUnknown **))a1[18];
     v22 = 0LL;
     if ( v13 )
     {
@@ -90,8 +90,8 @@ __int64 __fastcall TaskViewFrame::DismissAnimated(_QWORD *a1, __int64 a2)
     }
     _DismissAnimated__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__SwitcherControlBase_2345_UE_AAAXPE_AAVAnimationCompletedEventHandler_2345__Z(
       v4,
-      v7);
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v4);
+      (__int64)v7);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v4);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v9);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v7);
     (*(void (__fastcall **)(_QWORD *))(*a1 + 16LL))(a1);
@@ -101,7 +101,7 @@ __int64 __fastcall TaskViewFrame::DismissAnimated(_QWORD *a1, __int64 a2)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xE5,
-      (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewframe.cpp",
+      (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewframe.cpp",
       v15);
     v3 = v20;
   }

@@ -15,37 +15,37 @@ void __fastcall CAccentAcrylicBlurBehind::ReleaseResources(CAccentAcrylicBlurBeh
 {
   __int64 (__fastcall ****v2)(_QWORD, GUID *, __int64 *); // rcx
   __int64 v3; // rbx
-  void (__fastcall *v4)(__int64, __int64 *); // rdi
-  __int64 v5; // rcx
+  void (__fastcall *v4)(__int64, RTL_SRWLOCK *); // rdi
+  PVOID Ptr; // rcx
   CBaseObject *v6; // rcx
   __int64 v7; // rcx
-  __int64 v8; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK v8; // [rsp+40h] [rbp+8h] BYREF
   __int64 v9; // [rsp+48h] [rbp+10h] BYREF
 
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 36);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 35);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 37);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 31);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 32);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 36);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 35);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 37);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 31);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 32);
   *((_DWORD *)this + 82) = 0;
   v9 = 0LL;
   if ( Microsoft::WRL::operator!=<Windows::UI::Composition::ICompositionProjectedShadowReceiver>((_QWORD *)this + 34)
     && (int)Microsoft::WRL::ComPtr<IDCompositionVisual2>::As<IDCompositionVisualPartnerWinRTInterop>(v2, &v9) >= 0 )
   {
-    v8 = 0LL;
+    v8.Ptr = 0LL;
     v3 = v9;
-    v4 = *(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v9 + 360LL);
+    v4 = *(void (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v9 + 360LL);
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v8);
     v4(v3, &v8);
-    v5 = v8;
-    if ( v8 )
+    Ptr = v8.Ptr;
+    if ( v8.Ptr )
     {
-      v8 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+      v8.Ptr = 0LL;
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 16LL))(Ptr);
     }
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 34);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 33);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 34);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 33);
   v6 = (CBaseObject *)*((_QWORD *)this + 30);
   if ( v6 )
   {

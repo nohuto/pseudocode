@@ -13,7 +13,10 @@
  *     memset_0
  */
 
-struct HLFONT__ *__fastcall CreateFontFromUserProfile(struct _UNICODE_STRING *a1, _DWORD *a2, unsigned int a3)
+struct HLFONT__ *__fastcall CreateFontFromUserProfile(
+        struct _UNICODE_STRING *a1,
+        struct tagLOGFONTW *a2,
+        unsigned int a3)
 {
   struct tagLOGFONTW *LogFontFromUserProfile; // rax
   __int128 v7; // xmm1
@@ -31,7 +34,7 @@ struct HLFONT__ *__fastcall CreateFontFromUserProfile(struct _UNICODE_STRING *a1
   if ( !a2 )
   {
     LogFontFromUserProfile = GetLogFontFromUserProfile(&v17, a1, a3);
-    a2 = v14;
+    a2 = (struct tagLOGFONTW *)v14;
     v7 = *(_OWORD *)&LogFontFromUserProfile->lfWeight;
     v14[0] = *(_OWORD *)&LogFontFromUserProfile->lfHeight;
     v8 = *(_OWORD *)&LogFontFromUserProfile->lfFaceName[2];
@@ -50,7 +53,7 @@ struct HLFONT__ *__fastcall CreateFontFromUserProfile(struct _UNICODE_STRING *a1
   if ( FontIndirectW )
   {
     memset_0(&v17, 0, sizeof(v17));
-    if ( (unsigned int)GreExtGetObjectW((HBRUSH)FontIndirectW, 92LL, (__int64)&v17) && v17.lfHeight == *a2 )
+    if ( (unsigned int)GreExtGetObjectW((HBRUSH)FontIndirectW, 92LL, (__int64)&v17) && v17.lfHeight == a2->lfHeight )
     {
       GreSetLFONTOwner((__int64)FontIndirectW, 0, v12);
     }

@@ -29,8 +29,7 @@ NTSTATUS __stdcall FsRtlInsertPerFileObjectContext(PFILE_OBJECT FileObject, PFSR
   {
     return STATUS_INVALID_PARAMETER;
   }
-  if ( FileObject->FileObjectExtension
-    || (result = IopAllocateFileObjectExtension((__int64)FileObject, &v14, 0), result >= 0) )
+  if ( FileObject->FileObjectExtension || (result = IopAllocateFileObjectExtension(FileObject, &v14, 0), result >= 0) )
   {
     FileObjectExtension = FileObject->FileObjectExtension;
     if ( FileObjectExtension )
@@ -81,7 +80,7 @@ LABEL_11:
       v7 = P;
     }
     ExFreePoolWithTag(v7, 0);
-    IoGetFileObjectFilterContext((__int64)FileObject, &P, 0);
+    IoGetFileObjectFilterContext(FileObject, &P, 0);
     v5 = (struct _LIST_ENTRY *)P;
     if ( !P )
     {

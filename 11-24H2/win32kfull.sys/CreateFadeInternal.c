@@ -31,19 +31,19 @@ HDC __fastcall CreateFadeInternal(struct tagWND *a1, struct _POINTL *a2, int a3,
   __int64 CompatibleDC; // rax
   __int64 v13; // rdx
   __int64 v14; // rcx
-  __m128i v15; // xmm0
+  struct tagRECT v15; // xmm0
   __int64 v16; // rdx
   __int64 v17; // rcx
   __int64 v18; // rdx
   __int64 v19; // rcx
   __int64 v20; // rdx
   __int64 v21; // rcx
-  __int32 v22; // r10d
-  __int32 v23; // r8d
+  LONG top; // r10d
+  LONG left; // r8d
   LONG y; // r9d
-  __int32 v25; // edx
+  int v25; // edx
   LONG x; // eax
-  __int32 v27; // ecx
+  int v27; // ecx
   __int64 v28; // rcx
   __int64 v29; // rcx
   __int64 *v30; // rcx
@@ -73,7 +73,7 @@ HDC __fastcall CreateFadeInternal(struct tagWND *a1, struct _POINTL *a2, int a3,
   _DWORD v55[2]; // [rsp+78h] [rbp-88h] BYREF
   __int64 v56; // [rsp+80h] [rbp-80h]
   __int128 v57[5]; // [rsp+90h] [rbp-70h] BYREF
-  __m128i v58; // [rsp+E0h] [rbp-20h] BYREF
+  struct tagRECT v58; // [rsp+E0h] [rbp-20h] BYREF
   _OWORD v59[3]; // [rsp+F0h] [rbp-10h] BYREF
   __int64 v60; // [rsp+120h] [rbp+20h]
 
@@ -138,7 +138,7 @@ HDC __fastcall CreateFadeInternal(struct tagWND *a1, struct _POINTL *a2, int a3,
   }
   else
   {
-    v15 = *(__m128i *)&a2->x;
+    v15 = *(struct tagRECT *)&a2->x;
     v53 = 0LL;
     v58 = v15;
     if ( (a5 & 0xF) == 2 )
@@ -160,21 +160,21 @@ HDC __fastcall CreateFadeInternal(struct tagWND *a1, struct _POINTL *a2, int a3,
       {
         v56 = 0LL;
         ScaledLogPixels = GreGetScaledLogPixels(*(unsigned __int16 *)(v53[5] + 60LL));
-        ScaleDPIRect(&v58, &v58, ScaledLogPixels, 0x60u, v56, v56);
-        v22 = v58.m128i_i32[1];
-        v23 = v58.m128i_i32[0];
+        ScaleDPIRect(&v58, (__m128i *)&v58, ScaledLogPixels, 0x60u, v56, v56);
+        top = v58.top;
+        left = v58.left;
         y = a2->y;
-        v25 = v58.m128i_i32[1] - y;
+        v25 = v58.top - y;
         x = a2->x;
-        v27 = v58.m128i_i32[0] - a2->x;
+        v27 = v58.left - a2->x;
         a2[1].x += v27;
         a2[1].y += v25;
-        v58.m128i_i32[2] += v23;
-        v58.m128i_i32[3] += v22;
+        v58.right += left;
+        v58.bottom += top;
         a2->x = v27 + x;
         a2->y = y + v25;
-        v58.m128i_i32[0] = 2 * v23;
-        v58.m128i_i32[1] = 2 * v22;
+        v58.left = 2 * left;
+        v58.top = 2 * top;
       }
     }
     memset_0(v57, 0, 0x48uLL);

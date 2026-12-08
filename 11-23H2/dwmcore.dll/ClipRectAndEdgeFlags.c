@@ -9,58 +9,64 @@
  *     <none>
  */
 
-__int64 __fastcall ClipRectAndEdgeFlags(__int64 a1, int a2, __int64 a3, int a4, _OWORD *a5, _DWORD *a6)
+__int64 __fastcall ClipRectAndEdgeFlags(
+        __int64 a1,
+        int a2,
+        struct D2D_MATRIX_3X2_F *a3,
+        int a4,
+        _OWORD *a5,
+        _DWORD *a6)
 {
   char v7; // al
   float v8; // xmm1_4
   unsigned int v9; // ecx
   float v10; // xmm0_4
   __int64 result; // rax
-  __int128 v12; // [rsp+0h] [rbp-18h]
+  struct D2D_RECT_F v12; // [rsp+0h] [rbp-18h]
 
-  if ( (float)(*(float *)a3 - *(float *)a1) > 0.0000011920929 )
+  if ( (float)(a3->m11 - *(float *)a1) > 0.0000011920929 )
   {
-    LODWORD(v12) = *(_DWORD *)a3;
+    v12.left = a3->m11;
     v7 = 1;
   }
   else
   {
-    LODWORD(v12) = *(_DWORD *)a1;
+    v12.left = *(FLOAT *)a1;
     v7 = 0;
   }
   v8 = *(float *)(a1 + 4);
   v9 = v7 != 0 ? 0x3000000 : 0;
-  if ( (float)(*(float *)(a3 + 4) - v8) <= 0.0000011920929 )
+  if ( (float)(a3->m12 - v8) <= 0.0000011920929 )
   {
-    *((float *)&v12 + 1) = v8;
+    v12.top = v8;
   }
   else
   {
-    DWORD1(v12) = *(_DWORD *)(a3 + 4);
+    v12.top = a3->m12;
     v9 |= 3u;
   }
-  v10 = *(float *)(a1 + 8) - *(float *)(a3 + 8);
+  v10 = *(float *)(a1 + 8) - a3->m21;
   if ( v10 > 0.0000011920929 )
   {
-    DWORD2(v12) = *(_DWORD *)(a3 + 8);
+    v12.right = a3->m21;
   }
   else
   {
-    DWORD2(v12) = *(_DWORD *)(a1 + 8);
+    v12.right = *(FLOAT *)(a1 + 8);
   }
   result = v9 | 0x300;
   if ( v10 <= 0.0000011920929 )
   {
     result = v9;
   }
-  if ( (float)(*(float *)(a1 + 12) - *(float *)(a3 + 12)) > 0.0000011920929 )
+  if ( (float)(*(float *)(a1 + 12) - a3->m22) > 0.0000011920929 )
   {
-    HIDWORD(v12) = *(_DWORD *)(a3 + 12);
+    v12.bottom = a3->m22;
     result = (unsigned int)result | 0x30000;
   }
   else
   {
-    HIDWORD(v12) = *(_DWORD *)(a1 + 12);
+    v12.bottom = *(FLOAT *)(a1 + 12);
   }
   *a5 = v12;
   *a6 = a4 & result | a2 & ~(_DWORD)result;

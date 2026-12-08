@@ -53,7 +53,8 @@ _QWORD *__fastcall Composition::TryMakeSharedComposition(_QWORD *a1)
     winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(v12);
   }
   if ( v4
-    && (*(_QWORD *)&options.dwSize = 0x20000000CLL,
+    && (options.dwSize = 12,
+        options.threadType = DQTYPE_THREAD_CURRENT,
         v5 = winrt::put_abi((winrt *)&v14, v3),
         options.apartmentType = DQTAT_COM_NONE,
         v6 = CreateDispatcherQueueController(&options, v5),

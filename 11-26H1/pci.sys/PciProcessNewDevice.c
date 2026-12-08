@@ -116,7 +116,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
   _OWORD *v52; // rax
   _OWORD *v53; // rcx
   __int128 v54; // xmm1
-  char v55; // al
+  __int64 v55; // rax
   int v56; // eax
   char *v57; // rcx
   _QWORD *v58; // rcx
@@ -790,8 +790,8 @@ LABEL_94:
       *(_DWORD *)v53 = *(_DWORD *)v52;
     }
     HIDWORD(v92[35]) = 0;
-    v55 = DeviceExtension[52];
-    if ( v55 == 1 || v55 == 2 )
+    v55 = (unsigned __int8)DeviceExtension[52];
+    if ( (_BYTE)v55 == 1 || (_BYTE)v55 == 2 )
     {
       IsProxyDevice = PciDeviceRequirementsToBridgeRequirements(
                         (__int64)DeviceExtension,

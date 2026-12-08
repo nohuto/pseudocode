@@ -25,7 +25,7 @@ void __fastcall GrepAcquirePushLockCommon<16,0,void (*)(W32_PUSH_LOCK *,unsigned
 
   CurrentThread = KeGetCurrentThread();
   v4 = 0LL;
-  if ( !(unsigned __int8)KeIsAttachedProcess()
+  if ( !(unsigned __int8)KeIsAttachedProcess(a1)
     || (CurrentWin32kSessionId = W32GetCurrentWin32kSessionId(),
         CurrentThreadProcess = PsGetCurrentThreadProcess(),
         CurrentWin32kSessionId == (unsigned int)PsGetProcessSessionIdEx(CurrentThreadProcess)) )

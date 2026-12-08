@@ -14,24 +14,24 @@ __int64 __fastcall ServiceProviderImpl::Make__lambda_c0828ba839c9b98e640d08a0c85
         __int64 a2,
         _QWORD *a3)
 {
-  __int64 *v5; // rax
-  __int64 *v6; // rbx
+  struct IShellItem *v5; // rax
+  struct IShellItem *v6; // rbx
   unsigned int v7; // edi
 
   *a3 = 0LL;
-  v5 = (__int64 *)operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = (struct IShellItem *)operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
   v6 = v5;
   if ( v5 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IServiceProvider>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IServiceProvider>((__int64)v5);
-    *v6 = (__int64)off_1806C2A70;
-    v6[3] = a1;
+    v6->lpVtbl = (struct IShellItemVtbl *)off_1806C2A70;
+    v6[3].lpVtbl = (struct IShellItemVtbl *)a1;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v6 + 3);
-    v7 = (*(__int64 (__fastcall **)(__int64 *, GUID *, _QWORD *))*v6)(
+    v7 = ((__int64 (__fastcall *)(struct IShellItem *, GUID *, _QWORD *))v6->lpVtbl->QueryInterface)(
            v6,
            &GUID_00000000_0000_0000_c000_000000000046,
            a3);
-    (*(void (__fastcall **)(__int64 *))(*v6 + 16))(v6);
+    ((void (__fastcall *)(struct IShellItem *))v6->lpVtbl->Release)(v6);
   }
   else
   {

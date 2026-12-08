@@ -30,7 +30,7 @@ __int64 __fastcall TaskViewHost::CreateFrames(TaskViewHost *this)
   __int64 v7; // rdx
   __int64 v8; // r8
   int *v9; // r9
-  __int64 v10; // rcx
+  struct IImmersiveMonitor *v10; // rcx
   signed int v11; // eax
   int v12; // eax
   int v13; // esi
@@ -39,22 +39,21 @@ __int64 __fastcall TaskViewHost::CreateFrames(TaskViewHost *this)
   __int64 v16; // r8
   int *v17; // r9
   int FrameForMonitor; // eax
-  __int64 v20; // [rsp+20h] [rbp-40h] BYREF
-  int v21; // [rsp+28h] [rbp-38h]
-  unsigned int v22; // [rsp+30h] [rbp-30h] BYREF
-  struct IImmersiveMonitor *v23[2]; // [rsp+38h] [rbp-28h] BYREF
-  int v24; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v25[2]; // [rsp+50h] [rbp-10h] BYREF
+  struct tagRECT v20; // [rsp+20h] [rbp-40h] BYREF
+  unsigned int v21; // [rsp+30h] [rbp-30h] BYREF
+  struct IImmersiveMonitor *v22[2]; // [rsp+38h] [rbp-28h] BYREF
+  int v23; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v24[2]; // [rsp+50h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+28h]
-  struct IImmersiveMonitor *v27; // [rsp+90h] [rbp+30h] BYREF
-  __int64 v28; // [rsp+98h] [rbp+38h] BYREF
-  struct IImmersiveMonitor *v29; // [rsp+A0h] [rbp+40h] BYREF
+  RTL_SRWLOCK v26; // [rsp+90h] [rbp+30h] BYREF
+  struct IObjectArray *v27; // [rsp+98h] [rbp+38h] BYREF
+  struct IImmersiveMonitor *v28; // [rsp+A0h] [rbp+40h] BYREF
 
-  v28 = 0LL;
+  v27 = 0LL;
   v2 = (__int64 *)*((_QWORD *)this + 29);
   v3 = *v2;
-  v28 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v3 + 112))(v2, &v28);
+  v27 = 0LL;
+  v4 = (*(__int64 (__fastcall **)(__int64 *, struct IObjectArray **))(v3 + 112))(v2, &v27);
   v5 = v4;
   if ( v4 < 0 )
   {
@@ -69,26 +68,26 @@ LABEL_16:
   }
   if ( AreVirtualDesktopsEnabled() )
   {
-    v10 = *((_QWORD *)this + 22);
+    v10 = (struct IImmersiveMonitor *)*((_QWORD *)this + 22);
     if ( v10 )
     {
-      v29 = 0LL;
-      v11 = (**(__int64 (__fastcall ***)(__int64, void *, struct IImmersiveMonitor **))v10)(
+      v28 = 0LL;
+      v11 = (**(__int64 (__fastcall ***)(struct IImmersiveMonitor *, void *, struct IImmersiveMonitor **))v10)(
               v10,
               &winrt::impl::guid_v<IDesktopVirtualDesktopDataSource>,
-              &v29);
+              &v28);
       if ( v11 < 0 )
       {
         winrt::throw_hresult(v11);
       }
-      v10 = (__int64)v29;
-      v27 = v29;
+      v10 = v28;
+      v26.Ptr = v28;
     }
     else
     {
-      v27 = 0LL;
+      v26.Ptr = 0LL;
     }
-    v12 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v10 + 24LL))(v10);
+    v12 = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *))(*(_QWORD *)v10 + 24LL))(v10);
     v5 = v12;
     if ( v12 < 0 )
     {
@@ -97,10 +96,10 @@ LABEL_16:
         600LL,
         (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewhost.cpp",
         (const char *)(unsigned int)v12);
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v27);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v26);
       goto LABEL_29;
     }
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v27);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v26);
   }
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_XamlMultiTaskingView_TelemetryAssert>::__private_IsEnabled(
          `wil::Feature<__WilFeatureTraits_Feature_Servicing_XamlMultiTaskingView_TelemetryAssert>::GetImpl'::`2'::impl,
@@ -112,7 +111,7 @@ LABEL_16:
     MicrosoftTelemetryAssertTriggeredNoArgs();
   }
   v13 = 0;
-  v4 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v28 + 24LL))(v28, (char *)this + 728);
+  v4 = ((__int64 (__fastcall *)(struct IObjectArray *, char *))v27->lpVtbl->GetCount)(v27, (char *)this + 728);
   v5 = v4;
   if ( v4 < 0 )
   {
@@ -120,34 +119,32 @@ LABEL_16:
     goto LABEL_16;
   }
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
-    (__int64)&v20,
-    v28);
+    &v20,
+    v27);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::Iterator(
-    (__int64)&v22,
+    (__int64)&v21,
     (__int64)&v20,
     0);
   details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::Iterator(
-    (__int64)&v24,
+    (__int64)&v23,
     (__int64)&v20,
-    v21);
+    v20.right);
   while ( 1 )
   {
-    if ( v22 == v24 && v23[1] == (struct IImmersiveMonitor *)v25[1] )
+    if ( v21 == v23 && v22[1] == (struct IImmersiveMonitor *)v24[1] )
     {
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v25);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v23);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v20);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v24);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v22);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v20.left);
       v5 = 0;
       goto LABEL_29;
     }
-    v14 = v23[0];
-    v29 = v23[0];
-    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v29);
-    if ( (*(int (__fastcall **)(struct IImmersiveMonitor *, struct IImmersiveMonitor **))(*(_QWORD *)v14 + 48LL))(
-           v14,
-           &v27) >= 0 )
+    v14 = v22[0];
+    v28 = v22[0];
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v28);
+    if ( (*(int (__fastcall **)(struct IImmersiveMonitor *, RTL_SRWLOCK *))(*(_QWORD *)v14 + 48LL))(v14, &v26) >= 0 )
     {
-      if ( (_DWORD)v27 )
+      if ( LODWORD(v26.Ptr) )
       {
         FrameForMonitor = TaskViewHost::CreateFrameForMonitor(this, v14);
         v5 = FrameForMonitor;
@@ -168,20 +165,20 @@ LABEL_16:
         MicrosoftTelemetryAssertTriggeredNoArgs();
       }
     }
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v29);
-    ++v22;
-    details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::GetCurrentObject(&v22);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v28);
+    ++v21;
+    details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::Iterator::GetCurrentObject(&v21);
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
     618LL,
     (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewhost.cpp",
     (const char *)(unsigned int)FrameForMonitor);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v29);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v25);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v23);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v20);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v28);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v24);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)v22);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v20.left);
 LABEL_29:
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v28);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v27);
   return v5;
 }

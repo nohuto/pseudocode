@@ -39,15 +39,11 @@ void __fastcall CMonitor::Terminate(CMonitor *this, char a2, struct _TP_CALLBACK
       *((_DWORD *)this + 14) = 5;
       if ( a2 && *((_QWORD *)this + 22) )
       {
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_q(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x13u,
-            (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
-            this);
+          WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x13u, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, this);
         }
         (*(void (__fastcall **)(CMonitor *))(*(_QWORD *)this + 8LL))(this);
         SubmitThreadpoolWork(*((PTP_WORK *)this + 22));
@@ -62,15 +58,11 @@ void __fastcall CMonitor::Terminate(CMonitor *this, char a2, struct _TP_CALLBACK
         {
           LeaveCriticalSection(lpCriticalSection);
         }
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_q(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x14u,
-            (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
-            this);
+          WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x14u, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, this);
         }
         v6 = *((_QWORD *)this + 13);
         if ( v6 )
@@ -99,12 +91,12 @@ void __fastcall CMonitor::Terminate(CMonitor *this, char a2, struct _TP_CALLBACK
         {
           if ( a3 )
           {
-            if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
               WPP_SF_q(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0x15u,
                 (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
                 this);
@@ -113,12 +105,12 @@ void __fastcall CMonitor::Terminate(CMonitor *this, char a2, struct _TP_CALLBACK
           }
           else
           {
-            if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
               WPP_SF_q(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0x16u,
                 (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
                 this);

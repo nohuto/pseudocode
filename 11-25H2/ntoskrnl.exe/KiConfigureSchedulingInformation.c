@@ -8,9 +8,9 @@
  *     KiQuerySubNodeActiveAffinity
  */
 
-__int64 __fastcall KiConfigureSchedulingInformation(__int64 a1)
+__int64 __fastcall KiConfigureSchedulingInformation(struct _KPRCB *a1)
 {
-  __int64 v1; // rcx
+  _KSCHEDULER_SUBNODE *SchedulerSubNode; // rcx
   __int64 v2; // r9
   unsigned int v3; // ebx
   unsigned __int8 *v4; // r10
@@ -23,12 +23,12 @@ __int64 __fastcall KiConfigureSchedulingInformation(__int64 a1)
   __int64 v11; // rcx
   __int64 v12; // rcx
   unsigned __int64 v13; // rcx
-  __int128 v15; // [rsp+20h] [rbp-18h] BYREF
+  _GROUP_AFFINITY v15; // [rsp+20h] [rbp-18h] BYREF
   __int16 v16; // [rsp+48h] [rbp+10h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 192);
+  SchedulerSubNode = a1->SchedulerSubNode;
   v15 = 0LL;
-  KiQuerySubNodeActiveAffinity(v1, (__int64)&v15, &v16);
+  KiQuerySubNodeActiveAffinity((__int64)SchedulerSubNode, &v15, &v16);
   v3 = *(_DWORD *)(v2 + 35732);
   v4 = (unsigned __int8 *)(v2 + 208);
   if ( v3 )
@@ -43,7 +43,7 @@ __int64 __fastcall KiConfigureSchedulingInformation(__int64 a1)
     {
       v7 = *(_QWORD *)(v6 + 8 * v5 + 44808);
     }
-    *(_QWORD *)(v2 + 36464) = v15 & v7;
+    *(_QWORD *)(v2 + 36464) = v15.Mask & v7;
   }
   if ( !*(_QWORD *)(v2 + 36464) )
   {
@@ -62,7 +62,7 @@ __int64 __fastcall KiConfigureSchedulingInformation(__int64 a1)
     {
       v12 = *(_QWORD *)(v11 + 8 * v10 + 44808);
     }
-    v13 = v15 & v12;
+    v13 = v15.Mask & v12;
     if ( (~*(_QWORD *)(v2 + 36448) & v13) != 0 )
     {
       _BitScanForward64((unsigned __int64 *)&v8, v13);

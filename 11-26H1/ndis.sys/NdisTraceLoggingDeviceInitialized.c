@@ -9,7 +9,7 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall NdisTraceLoggingDeviceInitialized(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall NdisTraceLoggingDeviceInitialized(struct _NDIS_MINIPORT_BLOCK *a1, __int64 a2, __int64 a3, __int64 a4)
 {
   KStopwatch *v4; // r10
   __int64 v5; // r11
@@ -18,11 +18,11 @@ void __fastcall NdisTraceLoggingDeviceInitialized(__int64 a1, __int64 a2, __int6
   __int64 v8; // r9
   _BYTE v9[4]; // [rsp+60h] [rbp-20h] BYREF
   int v10; // [rsp+64h] [rbp-1Ch] BYREF
-  int v11; // [rsp+68h] [rbp-18h] BYREF
-  int ElapsedTimeInMilliseconds; // [rsp+6Ch] [rbp-14h] BYREF
+  _NDIS_MEDIUM MediaType; // [rsp+68h] [rbp-18h] BYREF
+  int PhysicalMediumType; // [rsp+6Ch] [rbp-14h] BYREF
   __int64 v13; // [rsp+70h] [rbp-10h] BYREF
-  __int64 v14; // [rsp+78h] [rbp-8h] BYREF
-  char v15; // [rsp+A8h] [rbp+28h] BYREF
+  _GUID *p_InterfaceGuid; // [rsp+78h] [rbp-8h] BYREF
+  unsigned __int8 MinorNdisVersion; // [rsp+A8h] [rbp+28h] BYREF
 
   if ( (_DWORD)a4 )
   {
@@ -30,45 +30,45 @@ void __fastcall NdisTraceLoggingDeviceInitialized(__int64 a1, __int64 a2, __int6
       && (qword_140122708 & 0x400000000000LL) != 0
       && (qword_140122710 & 0x400000000000LL) == qword_140122710 )
     {
-      v15 = *(_BYTE *)(a1 + 33);
-      v9[0] = *(_BYTE *)(a1 + 32);
-      ElapsedTimeInMilliseconds = *(_DWORD *)(a1 + 1832);
-      v11 = *(_DWORD *)(a1 + 464);
-      v14 = a1 + 4008;
+      MinorNdisVersion = a1->MinorNdisVersion;
+      v9[0] = a1->MajorNdisVersion;
+      PhysicalMediumType = a1->PhysicalMediumType;
+      MediaType = a1->MediaType;
+      p_InterfaceGuid = &a1->InterfaceGuid;
       v10 = a3;
       LODWORD(v13) = a4;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>>(
-        a1,
+        (__int64)a1,
         byte_14010975B,
         a3,
         a4,
         (__int64)&v13,
         (__int64)&v10,
-        &v14,
-        (__int64)&v11,
-        (__int64)&ElapsedTimeInMilliseconds,
+        (__int64 *)&p_InterfaceGuid,
+        (__int64)&MediaType,
+        (__int64)&PhysicalMediumType,
         (__int64)v9,
-        (__int64)&v15);
+        (__int64)&MinorNdisVersion);
     }
   }
   else if ( (unsigned int)dword_1401226F8 > 5 && tlgKeywordOn((__int64)&dword_1401226F8, 0x400000000000LL) )
   {
-    v15 = *(_BYTE *)(v5 + 33);
+    MinorNdisVersion = *(_BYTE *)(v5 + 33);
     v9[0] = *(_BYTE *)(v5 + 32);
     v10 = *(_DWORD *)(v5 + 1832);
-    v11 = *(_DWORD *)(v5 + 464);
+    MediaType = *(_DWORD *)(v5 + 464);
     v13 = v5 + 4008;
-    ElapsedTimeInMilliseconds = KStopwatch::GetElapsedTimeInMilliseconds(v4);
+    PhysicalMediumType = KStopwatch::GetElapsedTimeInMilliseconds(v4);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>>(
       v6,
       byte_1401097ED,
       v7,
       v8,
-      (__int64)&ElapsedTimeInMilliseconds,
+      (__int64)&PhysicalMediumType,
       &v13,
-      (__int64)&v11,
+      (__int64)&MediaType,
       (__int64)&v10,
       (__int64)v9,
-      (__int64)&v15);
+      (__int64)&MinorNdisVersion);
   }
 }

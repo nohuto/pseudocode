@@ -76,7 +76,7 @@ _QWORD *__fastcall PspNotifyProcessEffectiveIoLimitChanged(__int64 a1, __int64 a
       v22[5] &= v23;
       if ( v24 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

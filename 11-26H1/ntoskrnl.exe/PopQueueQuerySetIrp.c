@@ -159,8 +159,8 @@ LABEL_21:
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( v4 )
   {
-    PopDiagTraceIrpStart(v15, (__int64)v4);
-    PopEnableIrpWatchdog((__int64)v4);
+    PopDiagTraceIrpStart(v15, v4);
+    PopEnableIrpWatchdog(v4);
     IofCallDriver(v9, v4);
   }
 }

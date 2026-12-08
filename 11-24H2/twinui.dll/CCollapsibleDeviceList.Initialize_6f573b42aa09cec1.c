@@ -41,7 +41,7 @@ __int64 __fastcall CCollapsibleDeviceList::Initialize(
   v17 = 0;
   v7 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          v3,
          (__int64)a3,
          (const unsigned __int16 **)&v18,

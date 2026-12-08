@@ -85,7 +85,7 @@ __int64 __fastcall lambda_67d44a18aa71790abd3976d622df6952_::operator()(__int64 
     (struct wil::details::IFailureCallback *)v5,
     "TaskFlowDataEngineTelemetry.GetCurrentActivityForAllViewsAsync.AsyncOperation");
   v33 = 0LL;
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v33);
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)&v33);
   v6 = CoCreateInstance(
          &GUID_c2f03a33_21f5_47fa_b4bb_156362a2f239,
          0LL,

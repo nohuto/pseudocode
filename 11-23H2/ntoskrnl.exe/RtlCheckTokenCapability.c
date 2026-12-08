@@ -128,7 +128,7 @@ LABEL_24:
            0x10001u,
            0,
            &v18,
-           RtlpCheckTokenCapabilityGenericMapping,
+           (const GENERIC_MAPPING *)RtlpCheckTokenCapabilityGenericMapping,
            KeGetCurrentThread()->PreviousMode,
            &v14,
            &v12);

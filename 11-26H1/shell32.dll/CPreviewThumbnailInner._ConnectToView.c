@@ -12,7 +12,7 @@
 __int64 __fastcall CPreviewThumbnailInner::_ConnectToView(CPreviewThumbnailInner *this, int a2)
 {
   HRESULT v3; // esi
-  __int64 *v5; // rbx
+  IUnknown *v5; // rbx
   IUnknown *punkTarget; // [rsp+30h] [rbp-28h] BYREF
   void *v7; // [rsp+38h] [rbp-20h] BYREF
 
@@ -58,7 +58,7 @@ __int64 __fastcall CPreviewThumbnailInner::_ConnectToView(CPreviewThumbnailInner
   }
   else
   {
-    v5 = (__int64 *)((char *)this + 320);
+    v5 = (IUnknown *)((char *)this + 320);
     v3 = ConnectToConnectionPoint(
            (IUnknown *)(((unsigned __int64)this + 224) & -(__int64)(this != 0LL)),
            &DIID_DShellFolderViewEvents,
@@ -67,7 +67,7 @@ __int64 __fastcall CPreviewThumbnailInner::_ConnectToView(CPreviewThumbnailInner
            (DWORD *)this + 79,
            0LL);
     SafeRelease<IUpdatableItemSet>(v5);
-    *v5 = 0LL;
+    v5->lpVtbl = 0LL;
   }
   return (unsigned int)v3;
 }

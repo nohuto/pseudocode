@@ -41,7 +41,7 @@ __int64 __fastcall CmpDoFileWrite(void *a1, __int64 a2, __int64 a3, unsigned int
   LARGE_INTEGER ByteOffset; // [rsp+58h] [rbp-60h] BYREF
   PVOID Buffer; // [rsp+60h] [rbp-58h]
   char v28; // [rsp+C8h] [rbp+10h]
-  char v32; // [rsp+E8h] [rbp+30h]
+  char v31; // [rsp+E8h] [rbp+30h]
 
   v5 = a3;
   ByteOffset.QuadPart = 0LL;
@@ -59,7 +59,7 @@ __int64 __fastcall CmpDoFileWrite(void *a1, __int64 a2, __int64 a3, unsigned int
       v24 = CmpSetPriorityThread((ULONG_PTR)KeGetCurrentThread(), 4);
       v28 = 1;
     }
-    v32 = CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), 1);
+    v31 = CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), 1);
     for ( i = 0; i < v6; ++i )
     {
       v11 = *(void **)(v5 + 24LL * i + 8);
@@ -157,7 +157,7 @@ LABEL_32:
       CmpSetIoPriorityThread((__int64)KeGetCurrentThread(), v23);
       CmpSetPriorityThread((ULONG_PTR)KeGetCurrentThread(), v24);
     }
-    CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), v32);
+    CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), v31);
     v20 = 0;
     v21 = (HANDLE *)Pool;
     do

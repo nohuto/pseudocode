@@ -42,7 +42,7 @@ __int64 KiCompleteBootProcessorContextInitialization()
   {
     KiResetBootProcessorApicMask();
   }
-  result = KiInitializePrcbContext((__int64)CurrentPrcb, 0);
+  result = KiInitializePrcbContext(CurrentPrcb, 0);
   if ( (int)result >= 0 )
   {
     if ( MmAllocateIsrStack(&CurrentPrcb->IsrStack, 0)
@@ -68,10 +68,10 @@ __int64 KiCompleteBootProcessorContextInitialization()
         result = KiAllocateSmtIsolationThread(&v15, v7, v8, v9);
         if ( (int)result >= 0 )
         {
-          result = KiAllocateIdleSearchStructures((__int64)CurrentPrcb);
+          result = KiAllocateIdleSearchStructures(CurrentPrcb);
           if ( (int)result >= 0 )
           {
-            result = KiAllocateForceParkingData((__int64)CurrentPrcb);
+            result = KiAllocateForceParkingData(CurrentPrcb);
             if ( (int)result >= 0 )
             {
               CurrentIrql = KeGetCurrentIrql();
@@ -81,12 +81,12 @@ __int64 KiCompleteBootProcessorContextInitialization()
                 KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
               }
               v11 = v14;
-              KiStartPrcbThread(v14, (__int64)CurrentPrcb);
+              KiStartPrcbThread(v14, CurrentPrcb);
               CurrentPrcb->DpcDelegateThread = (_KTHREAD *)v11;
               v12 = v15;
               if ( v15 )
               {
-                KiStartPrcbThread(v15, (__int64)CurrentPrcb);
+                KiStartPrcbThread(v15, CurrentPrcb);
                 CurrentPrcb->SmtIsolationThread = (_KTHREAD *)v12;
               }
               if ( KiIrqlFlags )

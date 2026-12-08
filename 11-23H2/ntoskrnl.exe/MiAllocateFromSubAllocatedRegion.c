@@ -32,35 +32,29 @@ __int64 __fastcall MiAllocateFromSubAllocatedRegion(int a1, __int64 a2, unsigned
   unsigned __int64 v13; // rdx
   int v14; // ecx
   unsigned int v15; // eax
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  bool v18; // zf
-  void *v19; // rcx
-  __int64 v20; // rsi
-  __int64 v21; // rdx
-  int v22; // eax
-  unsigned int v23; // ebx
+  bool v16; // zf
+  void *v17; // rcx
+  __int64 v18; // rsi
+  __int64 v19; // rdx
+  int v20; // eax
+  unsigned int v21; // ebx
   int NewSubAllocatedRegion; // esi
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  __int64 v28; // rcx
-  _QWORD *v29; // rax
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int16 v32; // [rsp+B0h] [rbp+8h] BYREF
-  __int16 v33; // [rsp+B2h] [rbp+Ah]
-  __int64 v34; // [rsp+B8h] [rbp+10h]
-  unsigned __int64 *v35; // [rsp+C0h] [rbp+18h]
-  int v36; // [rsp+C8h] [rbp+20h] BYREF
-  int v37; // [rsp+CCh] [rbp+24h]
+  __int64 v24; // rcx
+  _QWORD *v25; // rax
+  __int16 v26; // [rsp+B0h] [rbp+8h] BYREF
+  __int16 v27; // [rsp+B2h] [rbp+Ah]
+  __int64 v28; // [rsp+B8h] [rbp+10h]
+  unsigned __int64 *v29; // [rsp+C0h] [rbp+18h]
+  int v30; // [rsp+C8h] [rbp+20h] BYREF
+  int v31; // [rsp+CCh] [rbp+24h]
 
-  v37 = HIDWORD(a4);
-  v35 = a3;
-  v34 = a2;
-  v33 = HIWORD(a1);
-  v36 = 0;
+  v31 = HIDWORD(a4);
+  v29 = a3;
+  v28 = a2;
+  v27 = HIWORD(a1);
+  v30 = 0;
   v4 = 0LL;
-  v32 = 0;
+  v26 = 0;
   v5 = 0LL;
   *a3 = 0LL;
   CurrentThread = KeGetCurrentThread();
@@ -72,10 +66,10 @@ __int64 __fastcall MiAllocateFromSubAllocatedRegion(int a1, __int64 a2, unsigned
   if ( (*(_DWORD *)(Process + 1124) & 0x20) != 0 )
   {
     UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, Process);
-    v18 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v18 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v16 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v16 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v27, v26);
+      KiCheckForKernelApcDelivery();
     }
     return 3221225738LL;
   }
@@ -108,13 +102,13 @@ __int64 __fastcall MiAllocateFromSubAllocatedRegion(int a1, __int64 a2, unsigned
         *((_DWORD *)v11 + 8) = v14;
         if ( v15 >= *((_DWORD *)v11 + 7) )
         {
-          v28 = *v11;
-          if ( *(_QWORD **)(*v11 + 8LL) != v11 || (v29 = (_QWORD *)v11[1], (_QWORD *)*v29 != v11) )
+          v24 = *v11;
+          if ( *(_QWORD **)(*v11 + 8LL) != v11 || (v25 = (_QWORD *)v11[1], (_QWORD *)*v25 != v11) )
           {
             __fastfail(3u);
           }
-          *v29 = v28;
-          *(_QWORD *)(v28 + 8) = v29;
+          *v25 = v24;
+          *(_QWORD *)(v24 + 8) = v25;
           *v11 = 0LL;
         }
         v4 = v11[2];
@@ -131,11 +125,11 @@ LABEL_7:
       if ( NewSubAllocatedRegion < 0 )
       {
         UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, Process);
-        v18 = CurrentThread->SpecialApcDisable++ == -1;
-        if ( v18
+        v16 = CurrentThread->SpecialApcDisable++ == -1;
+        if ( v16
           && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
         {
-          KiCheckForKernelApcDelivery(v31, v30);
+          KiCheckForKernelApcDelivery();
         }
         return (unsigned int)NewSubAllocatedRegion;
       }
@@ -143,28 +137,28 @@ LABEL_7:
     MiReferenceVad(v4);
     UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, Process);
     MiLockVad((__int64)CurrentThread, v4);
-    v18 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v18 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v16 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v16 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v17, v16);
+      KiCheckForKernelApcDelivery();
     }
     if ( (unsigned int)MiVadDeleted(v4) )
     {
-      MiUnlockAndDereferenceVad(v19);
+      MiUnlockAndDereferenceVad(v17);
       return 3221225738LL;
     }
-    v20 = v34;
-    MiCommitExistingVad((ULONG_PTR)v19, v5, v34, (*(_DWORD *)(v4 + 48) >> 7) & 0x1F, 0, 0LL, 0, 0, 0LL, &v36, &v32);
-    v23 = v22;
-    if ( v22 < 0 )
+    v18 = v28;
+    MiCommitExistingVad((ULONG_PTR)v17, v5, v28, (*(_DWORD *)(v4 + 48) >> 7) & 0x1F, 0, 0LL, 0, 0, 0LL, &v30, &v26);
+    v21 = v20;
+    if ( v20 < 0 )
     {
-      MiFreeToSubAllocatedRegion((_QWORD *)v4, v21, v5, v20);
+      MiFreeToSubAllocatedRegion((_QWORD *)v4, v19, v5, v18);
     }
     else
     {
       MiUnlockAndDereferenceVad((PVOID)v4);
-      *v35 = v5;
+      *v29 = v5;
     }
-    return v23;
+    return v21;
   }
 }

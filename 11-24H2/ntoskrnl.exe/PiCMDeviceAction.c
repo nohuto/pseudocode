@@ -45,7 +45,7 @@ __int64 __fastcall PiCMDeviceAction(
   int v19; // esi
   int v20; // esi
   int v21; // edx
-  BOOL v22; // r8d
+  _BOOL8 v22; // r8
   int v23; // edx
   unsigned int v24; // [rsp+38h] [rbp-59h]
   __int64 v25; // [rsp+48h] [rbp-49h] BYREF
@@ -256,7 +256,7 @@ LABEL_7:
       {
         v21 = 12;
       }
-      v22 = 1;
+      LODWORD(v22) = 1;
     }
     inited = PiQueueDeviceRequest((__int64)&DestinationString, v21, v22, 0LL);
     goto LABEL_7;

@@ -56,7 +56,7 @@ __int64 __fastcall CMonitorManager::QueueDeviceStateChanged(_RTL_CRITICAL_SECTIO
     goto LABEL_9;
   }
   ATL::CSimpleStringT<unsigned short,0>::SetString(v7, a3);
-  ThreadpoolWork = CreateThreadpoolWork(CMonitorManager::OnHandleDeviceStateChanged, v5, 0LL);
+  ThreadpoolWork = CreateThreadpoolWork((PTP_WORK_CALLBACK)CMonitorManager::OnHandleDeviceStateChanged, v5, 0LL);
   v7[2] = ThreadpoolWork;
   if ( ThreadpoolWork )
   {
@@ -120,11 +120,11 @@ LABEL_15:
   {
     v14 = (unsigned __int16)LastError | 0x80070000;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v14);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, v14);
   }
 LABEL_9:
   if ( v18 )

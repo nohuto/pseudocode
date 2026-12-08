@@ -37,57 +37,49 @@ __int64 __fastcall ObpPreInterceptHandleCreate(char *a1, char a2, int *a3, _QWOR
   signed __int64 v20; // rax
   signed __int64 v21; // rdx
   signed __int64 v22; // rtt
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  struct _KTHREAD *v27; // rax
-  bool v28; // zf
-  unsigned __int64 v29; // rtt
-  struct _KTHREAD *v30; // rax
-  __int64 *v31; // r14
-  signed __int64 v32; // rax
-  signed __int64 v33; // rdx
-  signed __int64 v34; // rtt
-  __int64 v35; // rdx
-  __int64 v36; // rcx
-  __int64 v37; // r8
-  __int64 v38; // r9
-  struct _KTHREAD *v39; // rax
-  unsigned __int64 v40; // rtt
-  unsigned int v41; // ebx
+  struct _KTHREAD *v23; // rax
+  bool v24; // zf
+  unsigned __int64 v25; // rtt
+  struct _KTHREAD *v26; // rax
+  __int64 *v27; // r14
+  signed __int64 v28; // rax
+  signed __int64 v29; // rdx
+  signed __int64 v30; // rtt
+  struct _KTHREAD *v31; // rax
+  unsigned __int64 v32; // rtt
+  unsigned int v33; // ebx
   _QWORD *Pool2; // rax
-  _QWORD *v44; // rcx
-  __int128 v45; // [rsp+28h] [rbp-51h]
-  __int64 v46; // [rsp+38h] [rbp-41h]
-  __int128 v47; // [rsp+50h] [rbp-29h] BYREF
-  __int128 v48; // [rsp+60h] [rbp-19h]
-  __int128 v49; // [rsp+70h] [rbp-9h]
-  int v50; // [rsp+80h] [rbp+7h]
-  int v51; // [rsp+84h] [rbp+Bh]
-  __int128 v52; // [rsp+88h] [rbp+Fh]
-  int v53; // [rsp+E0h] [rbp+67h]
-  _QWORD *v55; // [rsp+F0h] [rbp+77h]
+  _QWORD **v36; // rcx
+  __int128 v37; // [rsp+28h] [rbp-51h]
+  __int64 v38; // [rsp+38h] [rbp-41h]
+  __int128 v39; // [rsp+50h] [rbp-29h] BYREF
+  __int128 v40; // [rsp+60h] [rbp-19h]
+  __int128 v41; // [rsp+70h] [rbp-9h]
+  int v42; // [rsp+80h] [rbp+7h]
+  int v43; // [rsp+84h] [rbp+Bh]
+  __int128 v44; // [rsp+88h] [rbp+Fh]
+  int v45; // [rsp+E0h] [rbp+67h]
+  _QWORD *v47; // [rsp+F0h] [rbp+77h]
 
   v6 = (unsigned __int8)ObHeaderCookie ^ (unsigned __int8)*(a1 - 24) ^ (unsigned __int64)(unsigned __int8)((unsigned __int16)((_WORD)a1 - 48) >> 8);
   v7 = a2 & 1;
   v8 = *a3;
-  v47 = 0LL;
+  v39 = 0LL;
   v10 = ObTypeIndexTable[v6];
-  v48 = 0LL;
-  v49 = 0LL;
+  v40 = 0LL;
+  v41 = 0LL;
   v11 = *(_DWORD *)(v10 + 96);
   v12 = (_EX_RUNDOWN_REF **)(v10 + 200);
-  *((_QWORD *)&v45 + 1) = a1;
-  v51 = v8;
-  v50 = v8;
-  v52 = 0LL;
-  LODWORD(v45) = 1;
-  v46 = v10;
-  v53 = v8 & v11;
-  v55 = 0LL;
+  *((_QWORD *)&v37 + 1) = a1;
+  v43 = v8;
+  v42 = v8;
+  v44 = 0LL;
+  LODWORD(v37) = 1;
+  v38 = v10;
+  v45 = v8 & v11;
+  v47 = 0LL;
   v13 = 0LL;
-  DWORD1(v45) = v7;
+  DWORD1(v37) = v7;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   ObfReferenceObjectWithTag(a1, 'bCbO');
@@ -124,17 +116,17 @@ __int64 __fastcall ObpPreInterceptHandleCreate(char *a1, char a2, int *a3, _QWOR
           ExfReleasePushLock(v16);
         }
         KeAbPostRelease((ULONG_PTR)v16);
-        v27 = KeGetCurrentThread();
-        v28 = v27->SpecialApcDisable++ == -1;
-        if ( v28 && ($782CF2A81CAEA01CE164638178FA3227 *)v27->ApcState.ApcListHead[0].Flink != &v27->152 )
+        v23 = KeGetCurrentThread();
+        v24 = v23->SpecialApcDisable++ == -1;
+        if ( v24 && ($782CF2A81CAEA01CE164638178FA3227 *)v23->ApcState.ApcListHead[0].Flink != &v23->152 )
         {
-          KiCheckForKernelApcDelivery(v24, v23, v25, v26);
+          KiCheckForKernelApcDelivery();
         }
         if ( v13 )
         {
           _m_prefetchw(v13);
-          v29 = v13->Count & 0xFFFFFFFFFFFFFFFEuLL;
-          if ( v29 != _InterlockedCompareExchange64((volatile signed __int64 *)v13, v29 - 2, v29) )
+          v25 = v13->Count & 0xFFFFFFFFFFFFFFFEuLL;
+          if ( v25 != _InterlockedCompareExchange64((volatile signed __int64 *)v13, v25 - 2, v25) )
           {
             ExfReleaseRundownProtection(v13);
           }
@@ -143,35 +135,35 @@ __int64 __fastcall ObpPreInterceptHandleCreate(char *a1, char a2, int *a3, _QWOR
         if ( i[6].Count )
         {
           Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x20uLL, 'lFbO');
-          v55 = Pool2;
+          v47 = Pool2;
           if ( !Pool2 )
           {
             ExReleaseRundownProtection_0(i + 7);
-            v41 = -1073741670;
+            v33 = -1073741670;
             if ( (_QWORD *)*a4 == a4 )
             {
               KeLeaveCriticalRegionThread();
-              ObfDereferenceObjectWithTag(*((PVOID *)&v45 + 1), 'bCbO');
+              ObfDereferenceObjectWithTag(*((PVOID *)&v37 + 1), 'bCbO');
             }
             else
             {
-              v49 = 0xC000009AuLL;
-              v47 = v45;
-              v48 = (unsigned __int64)v46;
-              ObpCallPostOperationCallbacks((__int64)&v47, a4);
+              v41 = 0xC000009AuLL;
+              v39 = v37;
+              v40 = (unsigned __int64)v38;
+              ObpCallPostOperationCallbacks((__int64)&v39, a4);
             }
-            return v41;
+            return v33;
           }
           Pool2[2] = i;
           Pool2[3] = 0LL;
-          v44 = (_QWORD *)a4[1];
-          if ( (_QWORD *)*v44 != a4 )
+          v36 = (_QWORD **)a4[1];
+          if ( *v36 != a4 )
           {
             __fastfail(3u);
           }
           *Pool2 = a4;
-          Pool2[1] = v44;
-          *v44 = Pool2;
+          Pool2[1] = v36;
+          *v36 = Pool2;
           a4[1] = Pool2;
         }
         if ( i[5].Count )
@@ -179,63 +171,63 @@ __int64 __fastcall ObpPreInterceptHandleCreate(char *a1, char a2, int *a3, _QWOR
           guard_dispatch_icall_no_overrides(*(_QWORD *)(i[3].Count + 8));
           if ( i[6].Count )
           {
-            v55[3] = 0LL;
+            v47[3] = 0LL;
           }
           else
           {
             v13 = i + 7;
           }
         }
-        v30 = KeGetCurrentThread();
-        --v30->SpecialApcDisable;
-        v31 = KeAbPreAcquire((__int64)v16, 0LL);
+        v26 = KeGetCurrentThread();
+        --v26->SpecialApcDisable;
+        v27 = KeAbPreAcquire((__int64)v16, 0LL);
         if ( _InterlockedCompareExchange64(v16, 17LL, 0LL) )
         {
-          ExfAcquirePushLockSharedEx(v16, 0, v31, (__int64)v16);
+          ExfAcquirePushLockSharedEx(v16, 0, v27, (__int64)v16);
         }
-        if ( v31 )
+        if ( v27 )
         {
-          *((_BYTE *)v31 + 10) = 1;
+          *((_BYTE *)v27 + 10) = 1;
         }
       }
     }
   }
   _m_prefetchw(v16);
-  v32 = *v16;
-  v33 = *v16 - 16;
+  v28 = *v16;
+  v29 = *v16 - 16;
   if ( (*v16 & 0xFFFFFFFFFFFFFFF0uLL) <= 0x10 )
   {
-    v33 = 0LL;
+    v29 = 0LL;
   }
-  if ( (v32 & 2) != 0 || (v34 = *v16, v34 != _InterlockedCompareExchange64(v16, v33, v32)) )
+  if ( (v28 & 2) != 0 || (v30 = *v16, v30 != _InterlockedCompareExchange64(v16, v29, v28)) )
   {
     ExfReleasePushLock(v16);
   }
   KeAbPostRelease((ULONG_PTR)v16);
-  v39 = KeGetCurrentThread();
-  v28 = v39->SpecialApcDisable++ == -1;
-  if ( v28 && ($782CF2A81CAEA01CE164638178FA3227 *)v39->ApcState.ApcListHead[0].Flink != &v39->152 )
+  v31 = KeGetCurrentThread();
+  v24 = v31->SpecialApcDisable++ == -1;
+  if ( v24 && ($782CF2A81CAEA01CE164638178FA3227 *)v31->ApcState.ApcListHead[0].Flink != &v31->152 )
   {
-    KiCheckForKernelApcDelivery(v36, v35, v37, v38);
+    KiCheckForKernelApcDelivery();
   }
   if ( v13 )
   {
     _m_prefetchw(v13);
-    v40 = v13->Count & 0xFFFFFFFFFFFFFFFEuLL;
-    if ( v40 != _InterlockedCompareExchange64((volatile signed __int64 *)v13, v40 - 2, v40) )
+    v32 = v13->Count & 0xFFFFFFFFFFFFFFFEuLL;
+    if ( v32 != _InterlockedCompareExchange64((volatile signed __int64 *)v13, v32 - 2, v32) )
     {
       ExfReleaseRundownProtection(v13);
     }
   }
   if ( (_QWORD *)*a4 == a4 )
   {
-    ObfDereferenceObjectWithTag(*((PVOID *)&v45 + 1), 'bCbO');
+    ObfDereferenceObjectWithTag(*((PVOID *)&v37 + 1), 'bCbO');
     KeLeaveCriticalRegionThread();
   }
-  v41 = 0;
+  v33 = 0;
   if ( !a2 )
   {
-    *a3 &= v53 | v50;
+    *a3 &= v45 | v42;
   }
-  return v41;
+  return v33;
 }

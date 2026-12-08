@@ -50,19 +50,19 @@ __int64 __fastcall MiAllocateMdlPagesByLists(
   int v34; // edx
   int v35; // eax
   int v36; // r12d
-  __int64 v37; // rdi
+  _QWORD *v37; // rdi
   volatile signed __int64 *v38; // rcx
   char v40; // r8
   __int64 v41; // r14
   unsigned int v42; // edi
-  __int64 v43; // [rsp+30h] [rbp-88h] BYREF
+  _QWORD *v43; // [rsp+30h] [rbp-88h] BYREF
   unsigned __int64 v44; // [rsp+38h] [rbp-80h]
   __int64 v45; // [rsp+40h] [rbp-78h]
   unsigned __int64 v46; // [rsp+48h] [rbp-70h]
   unsigned __int64 *v47; // [rsp+50h] [rbp-68h]
   unsigned __int64 v48; // [rsp+58h] [rbp-60h]
   __int64 v49; // [rsp+60h] [rbp-58h]
-  __int128 v50; // [rsp+68h] [rbp-50h] BYREF
+  LIST_ENTRY v50; // [rsp+68h] [rbp-50h] BYREF
   int v54; // [rsp+D8h] [rbp+20h]
   int v55; // [rsp+F0h] [rbp+38h]
 
@@ -71,12 +71,12 @@ __int64 __fastcall MiAllocateMdlPagesByLists(
   v9 = a1;
   v48 = 0LL;
   v50 = 0LL;
-  MiInitializePageColorBase(0LL, a7 + 1, (__int64)&v50);
-  v11 = _InterlockedExchangeAdd((volatile signed __int32 *)v50, 1u);
-  v12 = v11 & DWORD2(v50);
+  MiInitializePageColorBase(0LL, a7 + 1, &v50);
+  v11 = _InterlockedExchangeAdd((volatile signed __int32 *)v50.Flink, 1u);
+  v12 = v11 & (__int64)v50.Blink;
   v14 = *(unsigned int *)(v13 + 588);
   v15 = ((unsigned __int64)*(unsigned int *)(a2 + 40) >> 12) + 6;
-  v16 = HIDWORD(v50) | v12;
+  v16 = HIDWORD(v50.Blink) | v12;
   v17 = 0LL;
   v45 = 0LL;
   v46 = 0LL;
@@ -105,7 +105,7 @@ __int64 __fastcall MiAllocateMdlPagesByLists(
     if ( (v20 & 8) != 0 )
     {
       v43 = 0LL;
-      SlabPage = MiGetSlabPage(v9, 6, v16, 5, (__int64)&v43, 0);
+      SlabPage = MiGetSlabPage(v9, 6u, v16, 5, (__int64 *)&v43, 0);
       if ( SlabPage == -1LL )
       {
         v36 = v54;
@@ -116,20 +116,20 @@ __int64 __fastcall MiAllocateMdlPagesByLists(
           {
             break;
           }
-          if ( !(unsigned int)MiReplenishSlabAllocator(v43, 1LL, 64LL) )
+          if ( !(unsigned int)MiReplenishSlabAllocator(v43, 1uLL, 64) )
           {
             v40 = 0;
             if ( (a3 & 8) != 0 || KeGetCurrentIrql() >= 2u )
             {
               v40 = 1;
             }
-            v36 = MiAsyncSlabReplenish(v37, (LARGE_INTEGER *)&MiShortTime, v40);
+            v36 = MiAsyncSlabReplenish((__int64)v37, (LARGE_INTEGER *)&MiShortTime, v40);
             if ( v36 )
             {
               break;
             }
           }
-          SlabPage = MiGetSlabPage(a1, 6, v16, 5, (__int64)&v43, 0);
+          SlabPage = MiGetSlabPage(a1, 6u, v16, 5, (__int64 *)&v43, 0);
         }
         while ( SlabPage == -1LL );
         v8 = v48;

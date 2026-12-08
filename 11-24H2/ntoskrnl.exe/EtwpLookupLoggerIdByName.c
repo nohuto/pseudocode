@@ -19,7 +19,7 @@ __int64 __fastcall EtwpLookupLoggerIdByName(__int64 a1, const UNICODE_STRING *a2
   v6 = -1073741162;
   for ( i = 0; i < *(_DWORD *)(a1 + 16); ++i )
   {
-    v8 = EtwpAcquireLoggerContextByLoggerId(a1, i, 0);
+    v8 = EtwpAcquireLoggerContextByLoggerId((struct _ETW_SILODRIVERSTATE *)a1, i, 0);
     v9 = v8;
     if ( v8 )
     {

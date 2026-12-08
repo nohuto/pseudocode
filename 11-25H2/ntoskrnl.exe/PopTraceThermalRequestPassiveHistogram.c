@@ -42,7 +42,7 @@ void __fastcall PopTraceThermalRequestPassiveHistogram(__int64 a1)
   _DWORD *v20; // [rsp+98h] [rbp-70h]
   int v21; // [rsp+A0h] [rbp-68h]
   int v22; // [rsp+A4h] [rbp-64h]
-  void *v23; // [rsp+A8h] [rbp-60h]
+  _BYTE *v23; // [rsp+A8h] [rbp-60h]
   int v24; // [rsp+B0h] [rbp-58h]
   int v25; // [rsp+B4h] [rbp-54h]
   _DWORD v26[24]; // [rsp+B8h] [rbp-50h] BYREF
@@ -85,7 +85,7 @@ void __fastcall PopTraceThermalRequestPassiveHistogram(__int64 a1)
 LABEL_15:
               v22 = 0;
               v25 = 0;
-              v23 = &PopThermalTrackingThresholds;
+              v23 = PopThermalTrackingThresholds;
               v20 = v26;
               v21 = 84;
               v24 = 21;

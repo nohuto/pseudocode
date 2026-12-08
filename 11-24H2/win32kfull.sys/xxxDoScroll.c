@@ -18,37 +18,54 @@
 
 void __fastcall xxxDoScroll(struct tagWND *a1, struct tagWND *a2, int a3, __int64 a4, int a5)
 {
-  char v6; // di
-  char v7; // bp
-  __int64 v8; // rcx
-  __int64 UserSessionState; // rax
-  __int64 v10; // rdx
-  __int64 v11; // [rsp+20h] [rbp-98h]
-  __int64 v12; // [rsp+28h] [rbp-90h]
-  __int64 v13; // [rsp+30h] [rbp-88h]
-  __int64 v14; // [rsp+38h] [rbp-80h]
+  unsigned __int16 v5; // r15
+  unsigned __int16 v6; // r12
+  char v9; // di
+  char v10; // bp
+  __int64 v11; // rcx
+  void *v12; // r9
+  ULONG_PTR *v13; // r9
+  __int64 v14; // rdx
+  __int64 v15; // [rsp+20h] [rbp-98h]
+  __int64 v16; // [rsp+28h] [rbp-90h]
+  __int64 v17; // [rsp+30h] [rbp-88h]
+  __int64 v18; // [rsp+38h] [rbp-80h]
   ULONG_PTR BugCheckParameter3[9]; // [rsp+70h] [rbp-48h] BYREF
+  unsigned __int16 v20; // [rsp+D8h] [rbp+20h]
 
-  v6 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v20 = a4;
+  v5 = a4;
+  v6 = a3;
+  v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
     && WPP_GLOBAL_Control->Level >= 4u;
-  v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    GetScrollRequestCodeString(a3, a5);
-    UserSessionState = W32GetUserSessionState(v8);
-    WPP_RECORDER_AND_TRACE_SF_qqsdl(
-      WPP_GLOBAL_Control->Logger,
-      v6,
-      v7,
-      *(void **)(UserSessionState + 56744),
-      v11,
-      v12,
-      v13,
-      v14);
+    GetScrollRequestCodeString((unsigned __int16)a3, a5);
+    v12 = *(void **)(W32GetUserSessionState(v11) + 56744);
+    WPP_RECORDER_AND_TRACE_SF_qqsdl(WPP_GLOBAL_Control->Logger, v9, v10, v12, v15, v16, v17, v18);
+    v5 = v20;
   }
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)a2);
-  xxxSendTransformableMessageTimeout(a2, (a5 != 0) + 276, 0, 0, 0LL, 1, 1);
+  if ( a1 )
+  {
+    v13 = *(ULONG_PTR **)a1;
+  }
+  else
+  {
+    v13 = 0LL;
+  }
+  xxxSendTransformableMessageTimeout(
+    (const struct tagTHREADINFO **)a2,
+    (unsigned int)(a5 != 0) + 276,
+    v6 | (v5 << 16),
+    v13,
+    0,
+    0,
+    0LL,
+    1u,
+    1);
   xxxWindowEvent(0x800Eu, a2, (a5 != 0) - 6, 0, 1);
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v10);
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v14);
 }

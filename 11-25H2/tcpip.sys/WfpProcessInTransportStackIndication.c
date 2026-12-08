@@ -72,7 +72,7 @@ __int64 __fastcall WfpProcessInTransportStackIndication(
   __int16 v21; // dx
   int v22; // edi
   __int64 v23; // rcx
-  int v24; // r15d
+  __int64 v24; // r15
   int v25; // eax
   __int64 v26; // r15
   unsigned int v27; // edi
@@ -116,7 +116,7 @@ __int64 __fastcall WfpProcessInTransportStackIndication(
   BOOL v66; // eax
   _DWORD *v67; // rdi
   __int64 v68; // rdx
-  int v69; // r14d
+  __int64 v69; // r14
   __int64 v70; // rcx
   signed __int64 v71; // rax
   int v72; // ecx
@@ -206,10 +206,10 @@ LABEL_125:
   {
     goto LABEL_130;
   }
-  ProfileIdFromInterface = WfpGetProfileIdFromInterface(v97, v21, 0LL, 0LL, (__int64)a15);
+  ProfileIdFromInterface = WfpGetProfileIdFromInterface(v97, v21, 0LL, 0LL, a15);
   if ( a17 && (a17[6] & 0x10) != 0 )
   {
-    v60 = WfpPreprocessInboundTransportIndication((__int64)a15, v82, a11, v108, (unsigned int *)&v87, &v79, &v80);
+    v60 = WfpPreprocessInboundTransportIndication(a15, v82, a11, v108, (unsigned int *)&v87, &v79, &v80);
     v98 = v60;
     v23 = v60;
     if ( !v60 )
@@ -235,7 +235,7 @@ LABEL_9:
     v26 = v89;
     if ( (*(_BYTE *)(v89 + 16) & 0x10) != 0 && a17 && (a17[6] & 0x10) != 0 )
     {
-      ProcessIcmpErrorClassify(v17, (__int64)a17, v89, (__int64)v18, v108, v87, (unsigned int *)&v81);
+      ProcessIcmpErrorClassify(v17, (__int64)a17, v89, v18, v108, v87, (unsigned int *)&v81);
       goto LABEL_130;
     }
     if ( v22 )
@@ -264,7 +264,7 @@ LABEL_130:
 LABEL_19:
       if ( v82 == 1 && v17 == 2 || v17 == 23 && v82 == 58 )
       {
-        if ( (unsigned int)IsICMPError(v17, a16, (__int64)v18, a16 == 0LL, (__int64)&v92) )
+        if ( (unsigned int)IsICMPError(v17, a16, v18, a16 == 0LL, (__int64)&v92) )
         {
           v31 = 1;
           v86 = 1;
@@ -414,7 +414,7 @@ LABEL_141:
               }
             }
           }
-          v39 = IsInboundTransportClassifyNeeded(v34, (__int64)v18, v91);
+          v39 = IsInboundTransportClassifyNeeded(v34, v18, v91);
           if ( v39 )
           {
             inserted = WfpAleQueryOrInsertEndpointHandle((__int64)a17);
@@ -464,7 +464,7 @@ LABEL_49:
           *((_QWORD *)v67 + 50) = *(_QWORD *)(*(_QWORD *)(v70 + 56) + 16LL);
           if ( v37 == 1 )
           {
-            v69 |= 0x100u;
+            LODWORD(v69) = v69 | 0x100;
             *v67 |= 0x400000u;
           }
           if ( a17 )
@@ -472,7 +472,7 @@ LABEL_49:
             v67 = v94;
             if ( (a17[6] & 0x10) != 0 )
             {
-              v69 |= 0x10u;
+              LODWORD(v69) = v69 | 0x10;
             }
           }
           v71 = inserted;
@@ -543,7 +543,7 @@ LABEL_184:
                   v97[6][4],
                   v101,
                   (__int64)v67,
-                  (__int64)v18,
+                  v18,
                   v91,
                   v78);
           v41 = v81;
@@ -602,11 +602,11 @@ LABEL_50:
               v106[0] = (unsigned __int64)v42;
               memset(&v106[1], 0, 32);
               v56 = ProcessAleForTcpFastPath(
-                      (_DWORD)a17,
+                      (__int64)a17,
                       v53 != 0 ? 0x29 : 0,
-                      (unsigned __int16)v83,
+                      v83,
                       v85,
-                      v93,
+                      (unsigned int *)v93,
                       v79,
                       v80,
                       0,
@@ -616,11 +616,11 @@ LABEL_50:
                       (__int64)v97,
                       v77,
                       0LL,
-                      (__int64)v18,
-                      (__int64)v106,
+                      v18,
+                      (SCOPE_ID *)v106,
                       v88,
                       a9,
-                      (__int64)&v91);
+                      &v91);
               v81 = v56;
               v41 = v56;
               v57 = v56;
@@ -691,7 +691,7 @@ LABEL_23:
     }
     goto LABEL_19;
   }
-  v50 = WfpPreprocessInboundMcastBcastIndication((__int64)v18, v108, v87);
+  v50 = WfpPreprocessInboundMcastBcastIndication(v18, v108, v87);
   v98 = v50;
   if ( v50 )
   {
@@ -709,7 +709,16 @@ LABEL_61:
   }
   if ( v96 && v41 == 1 )
   {
-    v41 = IpSecTlPacketsInProcessing(v17 != 2 ? 0x29 : 0, v24, v93, v82, v79, v80, (__int64)SpinLock, a9, (__int64)v18);
+    v41 = IpSecTlPacketsInProcessing(
+            v17 != 2 ? 0x29 : 0,
+            v24,
+            (unsigned int *)v93,
+            v82,
+            v79,
+            v80,
+            (__int64)SpinLock,
+            a9,
+            v18);
     v81 = v41;
   }
   if ( v90 && *(_BYTE *)(v90 + 618) == 1 && v104 )

@@ -82,7 +82,7 @@ LABEL_8:
 LABEL_24:
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v10 + 86, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v10 + 86);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v10 + 86);
       }
       KeAbPostRelease((ULONG_PTR)(v10 + 172));
       goto LABEL_27;
@@ -117,7 +117,7 @@ LABEL_31:
         memmove(v15, a4, 16 * v4);
         if ( !*((_QWORD *)v12 + 1) )
         {
-          Timer = ExAllocateTimer(PeriodicCaptureStateTimerCallback, v10, 8u);
+          Timer = ExAllocateTimer((PEXT_CALLBACK)PeriodicCaptureStateTimerCallback, v10, 8u);
           *((_QWORD *)v12 + 1) = Timer;
           if ( !Timer )
           {

@@ -71,7 +71,7 @@ LABEL_8:
   *v6 = result ^ ((unsigned __int16)result ^ (unsigned __int16)(v11 << 12)) & 0x7000;
   if ( (a2 & 2) != 0 )
   {
-    result = KeAbPreAcquire(a1, 0LL, 0LL);
+    result = KeAbPreAcquire(a1, 0LL);
     if ( result )
     {
       *(_BYTE *)(result + 18) = 1;

@@ -32,7 +32,7 @@
 
 __int64 __fastcall MmCopyToCachedPage(ULONG_PTR BugCheckParameter1, void *a2, unsigned int a3, ULONG_PTR a4, char a5)
 {
-  int v6; // r11d
+  unsigned int v6; // r11d
   void *v7; // r10
   __int64 v9; // rsi
   __int64 v10; // rdx
@@ -55,7 +55,7 @@ __int64 __fastcall MmCopyToCachedPage(ULONG_PTR BugCheckParameter1, void *a2, un
   unsigned __int64 v28; // rax
   int v29; // r13d
   int v30; // ebx
-  __int64 v31; // rax
+  ULONG_PTR v31; // rax
   void *v32; // rcx
   __int64 *v33; // rdx
   int v34; // eax
@@ -82,7 +82,7 @@ __int64 __fastcall MmCopyToCachedPage(ULONG_PTR BugCheckParameter1, void *a2, un
   __int64 v55; // [rsp+80h] [rbp-48h]
   unsigned __int8 v56; // [rsp+D0h] [rbp+8h] BYREF
   void *Src; // [rsp+D8h] [rbp+10h]
-  int v58; // [rsp+E0h] [rbp+18h]
+  unsigned int v58; // [rsp+E0h] [rbp+18h]
   int v59; // [rsp+E8h] [rbp+20h]
 
   v58 = a3;

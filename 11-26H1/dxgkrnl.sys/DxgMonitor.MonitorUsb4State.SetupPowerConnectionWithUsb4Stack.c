@@ -196,7 +196,7 @@ LABEL_32:
                                  0,
                                  (PVOID)Context[4],
                                  (PDRIVER_OBJECT)g_pDriverObject,
-                                 DxgMonitor::MonitorUsb4State::_Usb4TargetDeviceChangeNotification,
+                                 (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)DxgMonitor::MonitorUsb4State::_Usb4TargetDeviceChangeNotification,
                                  Context,
                                  (PVOID *)Context + 11),
                 v13 = HIDWORD(v22),

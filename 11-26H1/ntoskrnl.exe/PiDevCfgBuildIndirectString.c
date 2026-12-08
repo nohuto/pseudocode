@@ -17,7 +17,11 @@
  *     ZwOpenKey
  */
 
-__int64 __fastcall PiDevCfgBuildIndirectString(__int64 a1, unsigned __int16 *a2, __int64 a3, UNICODE_STRING *a4)
+__int64 __fastcall PiDevCfgBuildIndirectString(
+        __int64 a1,
+        unsigned __int16 *a2,
+        UNICODE_STRING *a3,
+        UNICODE_STRING *a4)
 {
   unsigned __int64 v4; // rax
   NTSTATUS v5; // ebx
@@ -55,13 +59,13 @@ __int64 __fastcall PiDevCfgBuildIndirectString(__int64 a1, unsigned __int16 *a2,
   v29 = 0LL;
   if ( (unsigned int)v4 <= 4 || (v12 = (_WORD *)*((_QWORD *)a2 + 1), *v12 != 37) || v12[(v4 >> 1) - 1] != 37 )
   {
-    if ( PnpDuplicateUnicodeString(a3, (__int64)a2) )
+    if ( PnpDuplicateUnicodeString(a3, (UNICODE_STRING *)a2) )
     {
       if ( !a4 )
       {
         goto LABEL_25;
       }
-      *a4 = *(UNICODE_STRING *)a3;
+      *a4 = *a3;
       goto LABEL_21;
     }
     goto LABEL_38;
@@ -158,10 +162,10 @@ LABEL_21:
 LABEL_18:
         v22 = DestinationString;
         DestinationString = 0LL;
-        *(UNICODE_STRING *)a3 = v22;
+        *a3 = v22;
         if ( a4 )
         {
-          RtlInitUnicodeString(a4, (PCWSTR)(*(_QWORD *)(a3 + 8) + 2 * v21));
+          RtlInitUnicodeString(a4, &a3->Buffer[v21]);
         }
         goto LABEL_20;
       }

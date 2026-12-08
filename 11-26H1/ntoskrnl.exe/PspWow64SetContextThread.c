@@ -69,12 +69,12 @@ __int64 __fastcall PspWow64SetContextThread(PETHREAD Thread, unsigned int *Sourc
   ULONG64 EnabledExtendedFeatures; // [rsp+68h] [rbp+18h] BYREF
   ULONG_PTR BugCheckParameter1; // [rsp+70h] [rbp+20h]
   PETHREAD Threada; // [rsp+78h] [rbp+28h] BYREF
-  PCONTEXT v45; // [rsp+80h] [rbp+30h]
+  unsigned int *v45; // [rsp+80h] [rbp+30h]
   __int64 v46; // [rsp+88h] [rbp+38h]
 
   v40 = a4;
   v5 = Source;
-  v45 = (PCONTEXT)Source;
+  v45 = Source;
   LOWORD(v37) = 0;
   if ( a3 != 716 )
   {
@@ -119,7 +119,7 @@ LABEL_38:
     if ( v29 <= v39 )
     {
       v29 = 0xFFFFFFFFFFFFFF0LL;
-      v5 = (unsigned int *)v45;
+      v5 = v45;
     }
     v30 = v29 & 0xFFFFFFFFFFFFFFF0uLL;
     v31 = alloca(v30);
@@ -153,7 +153,7 @@ LABEL_38:
   v11 = IoThreadToProcess(Threada);
   if ( IoThreadToProcess(Thread) == v11 && (*(_BYTE *)(BugCheckParameter1 + 136) & 0x20) != 0 && (v9 & 0x10001) == 65537 )
   {
-    ThreadTeb = (void *)PsGetThreadTeb((__int64)Thread);
+    ThreadTeb = (void *)PsGetThreadTeb(Thread);
     if ( !RtlGuardIsValidWow64StackPointer(v10[49], ThreadTeb) )
     {
       goto LABEL_38;
@@ -192,7 +192,7 @@ LABEL_38:
           LOBYTE(v37) = 1;
         }
       }
-      ExtendedContextLength2 = PspGetContextThreadInternal((__int64)Thread, (__int64)&v37, 0, 1, 1);
+      ExtendedContextLength2 = PspGetContextThreadInternal(Thread, (__int64)&v37, 0, 1, 1);
       if ( ExtendedContextLength2 >= 0 )
       {
         v17 = 65599;
@@ -302,7 +302,7 @@ LABEL_30:
               {
                 if ( v40 )
                 {
-                  EtwTiLogSetContextThread(KeGetCurrentThread()->PreviousMode, (__int64)Thread, (__int64)v10, v9);
+                  EtwTiLogSetContextThread(KeGetCurrentThread()->PreviousMode, Thread, (__int64)v10, v9);
                 }
               }
             }

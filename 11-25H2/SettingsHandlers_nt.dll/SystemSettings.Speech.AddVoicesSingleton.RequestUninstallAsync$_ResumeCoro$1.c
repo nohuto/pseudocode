@@ -29,11 +29,11 @@ void __fastcall SystemSettings::Speech::AddVoicesSingleton::RequestUninstallAsyn
   __int64 v8; // rdx
   _BYTE pExceptionObject[32]; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  _WORD *v13; // [rsp+60h] [rbp+18h]
+  __int64 v13; // [rsp+60h] [rbp+18h]
 
   v3 = a1;
   v4 = (_WORD *)(a1 + 8);
-  v13 = (_WORD *)(a1 + 8);
+  v13 = a1 + 8;
   switch ( *(_WORD *)(a1 + 8) )
   {
     case 0xFFFF:
@@ -69,7 +69,7 @@ void __fastcall SystemSettings::Speech::AddVoicesSingleton::RequestUninstallAsyn
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\speech\\lib\\addvoicessingleton.cpp",
           v7);
         v3 = a1;
-        v4 = v13;
+        v4 = (_WORD *)v13;
       }
       *(_QWORD *)(v3 + 40) = *(_QWORD *)(v3 + 80);
       *v4 = 0;

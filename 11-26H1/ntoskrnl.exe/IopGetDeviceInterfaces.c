@@ -28,7 +28,13 @@
  *     ZwClose
  */
 
-__int64 __fastcall IopGetDeviceInterfaces(int *a1, const UNICODE_STRING *a2, int a3, char a4, _QWORD *a5, __int64 a6)
+__int64 __fastcall IopGetDeviceInterfaces(
+        const GUID *a1,
+        const UNICODE_STRING *a2,
+        int a3,
+        char a4,
+        _QWORD *a5,
+        __int64 a6)
 {
   wchar_t *v6; // r12
   char v7; // r15
@@ -36,9 +42,9 @@ __int64 __fastcall IopGetDeviceInterfaces(int *a1, const UNICODE_STRING *a2, int
   int v9; // r10d
   int v10; // r11d
   int v11; // ebx
-  int v12; // edi
-  int v13; // esi
-  int v14; // eax
+  int Data3; // edi
+  int Data2; // esi
+  unsigned int Data1; // eax
   int v15; // edi
   struct _KTHREAD *CurrentThread; // rax
   __int64 v17; // rsi
@@ -117,7 +123,7 @@ __int64 __fastcall IopGetDeviceInterfaces(int *a1, const UNICODE_STRING *a2, int
   wchar_t *v92; // [rsp+160h] [rbp+50h]
   const wchar_t *v93; // [rsp+168h] [rbp+58h]
   HANDLE *p_Handle; // [rsp+170h] [rbp+60h]
-  void *v95; // [rsp+178h] [rbp+68h] BYREF
+  BOOLEAN (__fastcall *v95)(__int64, const WCHAR *, int, __int64); // [rsp+178h] [rbp+68h] BYREF
   struct _SECURITY_SUBJECT_CONTEXT *p_SubjectContext; // [rsp+180h] [rbp+70h]
   wchar_t *v97; // [rsp+188h] [rbp+78h]
   unsigned int v98; // [rsp+190h] [rbp+80h]
@@ -132,20 +138,20 @@ __int64 __fastcall IopGetDeviceInterfaces(int *a1, const UNICODE_STRING *a2, int
   v7 = a3;
   *a5 = 0LL;
   ClientToken = 0LL;
-  v9 = *((unsigned __int8 *)a1 + 10);
-  v10 = *((unsigned __int8 *)a1 + 9);
-  v11 = *((unsigned __int8 *)a1 + 8);
-  v12 = *((unsigned __int16 *)a1 + 3);
-  v13 = *((unsigned __int16 *)a1 + 2);
-  v69 = *((unsigned __int8 *)a1 + 15);
-  v14 = *a1;
-  v68 = *((unsigned __int8 *)a1 + 14);
+  v9 = a1->Data4[2];
+  v10 = a1->Data4[1];
+  v11 = a1->Data4[0];
+  Data3 = a1->Data3;
+  Data2 = a1->Data2;
+  v69 = a1->Data4[7];
+  Data1 = a1->Data1;
+  v68 = a1->Data4[6];
   String1 = a2;
-  v67 = *((unsigned __int8 *)a1 + 13);
+  v67 = a1->Data4[5];
   v80 = a3;
-  v66 = *((unsigned __int8 *)a1 + 12);
+  v66 = a1->Data4[4];
   cchDest_6 = a4;
-  v65 = *((unsigned __int8 *)a1 + 11);
+  v65 = a1->Data4[3];
   pszSrc = 0LL;
   P = 0LL;
   cchDest_4 = 0;
@@ -166,9 +172,9 @@ __int64 __fastcall IopGetDeviceInterfaces(int *a1, const UNICODE_STRING *a2, int
           0LL,
           0x800u,
           L"{%08lx-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x}",
-          v14,
-          v13,
-          v12,
+          Data1,
+          Data2,
+          Data3,
           v11,
           v10,
           v9,
@@ -589,7 +595,7 @@ LABEL_154:
     v93 = (const wchar_t *)P;
     v97 = v52;
     LODWORD(p_Handle) = v80 ^ 1;
-    v95 = &IopDeviceInterfaceFilterCallback;
+    v95 = IopDeviceInterfaceFilterCallback;
     p_SubjectContext = &SubjectContext;
     p_cchDest = &cchDest;
     v98 = v51;

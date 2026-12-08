@@ -9,11 +9,11 @@
  *     memset
  */
 
-__int64 __fastcall DbgkpLkmdSnapKernelStack(__int64 a1, __int64 a2, __int64 a3, char a4, _QWORD *a5, __int64 a6)
+__int64 __fastcall DbgkpLkmdSnapKernelStack(__int64 a1, __int64 a2, __int64 a3, char a4, _CONTEXT *a5, __int64 a6)
 {
-  __int64 *v6; // rsi
-  __int64 v10; // rdi
-  _QWORD *v11; // rbx
+  unsigned __int64 *v6; // rsi
+  unsigned __int64 Rsp; // rdi
+  _CONTEXT *v11; // rbx
   _QWORD v14[2]; // [rsp+48h] [rbp-B8h] BYREF
   char v15; // [rsp+58h] [rbp-A8h]
   int v16; // [rsp+59h] [rbp-A7h]
@@ -23,26 +23,26 @@ __int64 __fastcall DbgkpLkmdSnapKernelStack(__int64 a1, __int64 a2, __int64 a3, 
   _QWORD v20[8]; // [rsp+70h] [rbp-90h] BYREF
   _QWORD v21[154]; // [rsp+B0h] [rbp-50h] BYREF
 
-  v6 = (__int64 *)(a3 + 88);
+  v6 = (unsigned __int64 *)(a3 + 88);
   v16 = 0;
   v17 = 0;
   v18 = 0;
   if ( a5 )
   {
-    v10 = a5[19];
+    Rsp = a5->Rsp;
   }
   else
   {
-    v10 = *v6;
+    Rsp = *v6;
     if ( a4 )
     {
       memset(v21, 0, sizeof(v21));
-      v21[19] = v10;
-      v21[20] = v10;
+      v21[19] = Rsp;
+      v21[20] = Rsp;
     }
   }
   v14[0] = a1;
-  v14[1] = v10;
+  v14[1] = Rsp;
   v15 = a4;
   v19 = a6;
   KeEnumerateKernelStackSegments(
@@ -51,22 +51,22 @@ __int64 __fastcall DbgkpLkmdSnapKernelStack(__int64 a1, __int64 a2, __int64 a3, 
     (__int64)v14);
   if ( a4 )
   {
-    v11 = v21;
+    v11 = (_CONTEXT *)v21;
     if ( a5 )
     {
       v11 = a5;
     }
     memset(v20, 0, sizeof(v20));
-    v20[7] = v11[31];
-    v20[6] = v11[20];
-    (*(void (__fastcall **)(__int64, _QWORD *, __int64, __int64, __int64, _QWORD))(a1 + 16448))(
+    v20[7] = v11->Rip;
+    v20[6] = v11->Rbp;
+    (*(void (__fastcall **)(__int64, _QWORD *, __int64, __int64, unsigned __int64, _QWORD))(a1 + 16448))(
       a1 + 0x4000,
       v20,
       64LL,
       5LL,
-      v10 - 64,
+      Rsp - 64,
       0LL);
-    *v6 = v10 - 64;
+    *v6 = Rsp - 64;
     *(_BYTE *)(a3 + 388) = -1;
   }
   return 0LL;

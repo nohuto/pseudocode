@@ -18,7 +18,7 @@ NTSTATUS PsQueryProcessAvailableCpus(
   }
   if ( Affinity->Size >= (unsigned __int16)KiActiveGroups )
   {
-    return KeQueryProcessAvailableCpus((__int64)Process, Affinity, ObservedSequenceNumber, SequenceNumber, 0LL);
+    return KeQueryProcessAvailableCpus(Process, Affinity, ObservedSequenceNumber, SequenceNumber, 0LL);
   }
   return STATUS_BUFFER_TOO_SMALL;
 }

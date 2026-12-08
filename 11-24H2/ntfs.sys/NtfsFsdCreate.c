@@ -104,7 +104,7 @@ __int64 __fastcall NtfsFsdCreate(__int64 a1, _IRP *a2)
     IofCompleteRequest(a2, 1);
     return 0LL;
   }
-  VcbFromIrp = NtfsGetVcbFromIrp((__int64)a2);
+  VcbFromIrp = NtfsGetVcbFromIrp(a2);
   v7 = NtfsInitializeTopLevelIrp((__int64)v58, 0, VcbFromIrp);
   v41 = v7;
   IoIsOperationSynchronous(a2);
@@ -160,7 +160,7 @@ __int64 __fastcall NtfsFsdCreate(__int64 a1, _IRP *a2)
     *(_DWORD *)(v12 + 12) = v14;
     if ( (v14 & 0x200) != 0 )
     {
-      Status = NtfsCommonVolumeOpen(v12, (__int64)a2);
+      Status = NtfsCommonVolumeOpen(v12, a2);
       v36 = Status;
       goto LABEL_86;
     }
@@ -183,7 +183,12 @@ __int64 __fastcall NtfsFsdCreate(__int64 a1, _IRP *a2)
     Parameter[1] = a2;
     v47 = (unsigned __int64)v57;
     *(_DWORD *)(v12 + 16) |= 1u;
-    Status = KeExpandKernelStackAndCalloutEx(NtfsCommonCreateCallout, Parameter, 0x6000uLL, 0, 0LL);
+    Status = KeExpandKernelStackAndCalloutEx(
+               (PEXPAND_STACK_CALLOUT)NtfsCommonCreateCallout,
+               Parameter,
+               0x6000uLL,
+               0,
+               0LL);
     v17 = v48;
     v39 = v48;
     if ( Status >= 0 && (_DWORD)v48 == 259 )

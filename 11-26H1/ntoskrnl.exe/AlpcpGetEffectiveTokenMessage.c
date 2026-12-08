@@ -21,7 +21,12 @@
  *     SepUpdateSiloInClientSecurity
  */
 
-__int64 __fastcall AlpcpGetEffectiveTokenMessage(__int64 a1, __int64 a2, _QWORD *a3, __int64 a4, _BYTE *a5)
+__int64 __fastcall AlpcpGetEffectiveTokenMessage(
+        __int64 a1,
+        __int64 a2,
+        _QWORD *a3,
+        _SECURITY_CLIENT_CONTEXT *a4,
+        _BYTE *a5)
 {
   __int64 v7; // rax
   __int64 v8; // rdi
@@ -99,10 +104,14 @@ __int64 __fastcall AlpcpGetEffectiveTokenMessage(__int64 a1, __int64 a2, _QWORD 
             v15 = KeGetCurrentThread();
             v29 = *(_QWORD *)(v10 + 544);
             --v15->SpecialApcDisable;
-            v17 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v10 + 1424), 0LL);
+            v17 = (AutoBoost *)KeAbPreAcquire(v10 + 1424, 0LL, 0LL, (struct _KLOCK_ENTRIES *)a4);
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v10 + 1424), 17LL, 0LL) )
             {
-              ExfAcquirePushLockSharedEx(v10 + 1424, 0LL, v17, v10 + 1424);
+              ExfAcquirePushLockSharedEx(
+                (unsigned __int64 *)(v10 + 1424),
+                0,
+                v17,
+                (struct _KLOCK_ENTRIES *)(v10 + 1424));
             }
             if ( v17 )
             {
@@ -131,7 +140,7 @@ __int64 __fastcall AlpcpGetEffectiveTokenMessage(__int64 a1, __int64 a2, _QWORD 
             }
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v10 + 1424), 0LL, 17LL) != 17 )
             {
-              ExfReleasePushLockShared(v10 + 1424);
+              ExfReleasePushLockShared((unsigned __int64 *)(v10 + 1424));
             }
             KeAbPostRelease(v10 + 1424);
             v19 = v15->SpecialApcDisable++ == -1;
@@ -163,15 +172,15 @@ LABEL_26:
                              v10,
                              v26[0],
                              (unsigned __int8 *)SourceSid,
-                             a4);
-          if ( ClientSecurity >= 0 && *(_BYTE *)(a4 + 8) )
+                             (__int64)a4);
+          if ( ClientSecurity >= 0 && a4->SecurityQos.ContextTrackingMode )
           {
             if ( *(PEPROCESS *)(v10 + 544) == PsInitialSystemProcess )
             {
               CurrentServerSilo = PsGetCurrentServerSilo();
               if ( !PsIsHostSilo(CurrentServerSilo) )
               {
-                ClientSecurity = SepUpdateSiloInClientSecurity(a4, CurrentServerSilo);
+                ClientSecurity = SepUpdateSiloInClientSecurity((__int64)a4, CurrentServerSilo);
                 if ( ClientSecurity < 0 )
                 {
                   ObfDereferenceObjectWithTag(v18, 'cCeS');
@@ -188,7 +197,7 @@ LABEL_26:
               return (unsigned int)ClientSecurity;
             }
           }
-          *a3 = *(_QWORD *)(a4 + 16);
+          *a3 = a4->ClientToken;
           *a5 = 1;
           return 0LL;
         }

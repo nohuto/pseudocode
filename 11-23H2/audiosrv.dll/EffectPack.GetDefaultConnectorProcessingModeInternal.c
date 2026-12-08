@@ -18,7 +18,7 @@ GUID *__fastcall EffectPack::GetDefaultConnectorProcessingModeInternal(EffectPac
   __int64 v8; // rax
   __int64 v9; // rcx
   BOOL v10; // ebp
-  __int64 v11; // rcx
+  char *v11; // rcx
   int v12; // edx
   int v13; // eax
   _QWORD *v14; // r9
@@ -73,13 +73,13 @@ LABEL_10:
       __debugbreak();
       JUMPOUT(0x180099834LL);
     }
-    v11 = *((_QWORD *)a1 + 175) + 16LL * v4;
+    v11 = (char *)(*((_QWORD *)a1 + 175) + 16LL * v4);
   }
   else
   {
-    v11 = (__int64)a1 + 1632;
+    v11 = (char *)a1 + 1632;
   }
-  v12 = *(_DWORD *)(v11 + 8);
+  v12 = *((_DWORD *)v11 + 2);
   if ( v12 )
   {
     v13 = 0;
@@ -132,7 +132,7 @@ LABEL_20:
       if ( v16 == -1 )
       {
 LABEL_28:
-        v19 = *(GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](v11, 0);
+        v19 = *(GUID *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[]((struct _GUID *)v11, 0);
       }
       else
       {

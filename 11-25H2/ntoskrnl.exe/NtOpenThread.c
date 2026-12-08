@@ -18,7 +18,7 @@ NTSTATUS NtOpenThread(
   return PsOpenThread(
            (unsigned __int64)ThreadHandle,
            DesiredAccess,
-           (__int64)ObjectAttributes,
+           ObjectAttributes,
            ClientId,
            PreviousMode,
            PreviousMode);

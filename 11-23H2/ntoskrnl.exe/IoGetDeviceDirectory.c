@@ -28,7 +28,7 @@ NTSTATUS IoGetDeviceDirectory(
   void *v7; // rdi
   WCHAR *v8; // r14
   char *DeviceNode; // rsi
-  int StateRootPath; // ebx
+  NTSTATUS StateRootPath; // ebx
   int ObjectProperty; // eax
   __int64 v14; // r15
   unsigned __int64 v15; // rdx
@@ -226,7 +226,7 @@ LABEL_38:
     }
   }
 LABEL_39:
-  StateRootPath = -1073741811;
+  StateRootPath = STATUS_INVALID_PARAMETER;
 LABEL_40:
   RtlFreeUnicodeString(&DestinationString);
   RtlFreeUnicodeString(&GuidString);

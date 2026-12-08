@@ -31,12 +31,12 @@ bool __fastcall NtfsFindFreeBitmapRun(
   __int64 v16; // rax
   signed __int64 v17; // rax
   signed __int64 v18; // rsi
-  signed __int64 v19; // r14
+  __int64 v19; // r14
   __int16 v20; // r10
   _QWORD *v21; // rcx
   _QWORD *v22; // r12
   signed __int64 v23; // r9
-  __int64 v24; // r15
+  signed __int64 v24; // r15
   signed __int64 v25; // r15
   ULONG v26; // r13d
   unsigned int v27; // edx
@@ -53,7 +53,7 @@ bool __fastcall NtfsFindFreeBitmapRun(
   unsigned int v38; // eax
   RTL_BITMAP_RUN *p_RunArray; // r9
   unsigned int v40; // ecx
-  __int64 v41; // rcx
+  signed __int64 v41; // rcx
   signed __int64 v42; // r12
   ULONG NextForwardRunClear; // eax
   ULONG v44; // ecx
@@ -76,7 +76,7 @@ bool __fastcall NtfsFindFreeBitmapRun(
   __int64 *v63; // [rsp+A0h] [rbp-278h]
   __int64 v64; // [rsp+A8h] [rbp-270h]
   signed __int64 v65; // [rsp+B0h] [rbp-268h]
-  _QWORD *v66; // [rsp+B8h] [rbp-260h]
+  __int64 v66; // [rsp+B8h] [rbp-260h]
   __int64 v67; // [rsp+C0h] [rbp-258h]
   RTL_BITMAP_RUN RunArray; // [rsp+D0h] [rbp-248h] BYREF
   char v69; // [rsp+D8h] [rbp-240h] BYREF
@@ -119,7 +119,7 @@ LABEL_6:
   if ( (unsigned __int16)v20 <= 2u )
   {
     v21 = (_QWORD *)(v9 + 72);
-    v66 = (_QWORD *)(v9 + 72);
+    v66 = v9 + 72;
     v22 = *(_QWORD **)(v9 + 72);
     while ( 1 )
     {
@@ -461,7 +461,7 @@ LABEL_95:
       v20 = v53;
       v8 = v64;
       v17 = v65;
-      v21 = v66;
+      v21 = (_QWORD *)v66;
 LABEL_108:
       v22 = (_QWORD *)*v22;
       v18 = a5;

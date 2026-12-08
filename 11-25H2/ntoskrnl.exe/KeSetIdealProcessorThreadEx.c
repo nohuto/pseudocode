@@ -27,7 +27,7 @@ __int64 __fastcall KeSetIdealProcessorThreadEx(struct _KTHREAD *a1, unsigned int
 
   v15 = 0;
   v14 = 0;
-  KiAcquireThreadLockRaiseToDpc((__int64)a1, (unsigned __int8 *)&v14);
+  KiAcquireThreadLockRaiseToDpc(a1, (unsigned __int8 *)&v14);
   IdealProcessor = a1->IdealProcessor;
   UserIdealProcessor = a1->UserIdealProcessor;
   v8 = (a1->MiscFlags & 8) != 0 && a1 == KeGetCurrentThread();

@@ -32,5 +32,5 @@ void __fastcall SystemEffectDescriptor::~SystemEffectDescriptor(SystemEffectDesc
   {
     std::_Ref_count_base::_Decref(v4);
   }
-  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((__int64)this);
+  ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll((struct _GUID *)this);
 }

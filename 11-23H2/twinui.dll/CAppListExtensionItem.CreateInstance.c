@@ -22,7 +22,7 @@ __int64 __fastcall CAppListExtensionItem::CreateInstance(
   HRESULT (__stdcall *QueryInterface)(IShellItem *, const IID *const, void **); // rdi
   volatile int *v9; // rdx
   int v10; // ebx
-  _DWORD *v11; // rcx
+  GUID *v11; // rcx
 
   *a3 = 0LL;
   v6 = (CAppListExtensionItem *)operator new(0x38uLL, (const struct std::nothrow_t *)&std::nothrow);

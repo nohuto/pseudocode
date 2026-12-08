@@ -317,7 +317,17 @@ LABEL_46:
       if ( Src[10] < 0 )
       {
         v42 = v36;
-        if ( !(unsigned __int8)NtfsLookupInFileRecord((_DWORD)a1, a2, 0LL, 0LL, 0, 0LL, 0, (__int64)v41) )
+        if ( !NtfsLookupInFileRecord(
+                (__int64)a1,
+                (CLFS_LSN *)a2,
+                (_DWORD *)(a2 + 8),
+                16LL,
+                0LL,
+                0LL,
+                0,
+                0LL,
+                0,
+                (__int64)v41) )
         {
           NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0xA3002B1A77LL, v30, (_DWORD *)(a2 + 8), a2, 0);
           NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, 0xA3002B1A77LL);
@@ -328,7 +338,7 @@ LABEL_46:
           NtfsRaiseStatusInternal((__int64)a1, -1073741566, a2 + 8, a2, 2824823LL);
         }
         LODWORD(Srcc) = 8;
-        NtfsChangeAttributeValue((int)a1, a2, 64, (int)&v42, (SIZE_T)Srcc, 0, 0, 0, 0, v41);
+        NtfsChangeAttributeValue(a1, (LARGE_INTEGER *)a2, 0x40u, &v42, (SIZE_T)Srcc, 0, 0, 0, 0, v41);
       }
     }
   }

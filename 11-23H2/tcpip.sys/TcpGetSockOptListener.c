@@ -67,7 +67,7 @@ LABEL_19:
     TcpLevelOption = InetGetSockOptSs(
                        (__int64 *)(a1 + 272),
                        *(_QWORD *)(a1 + 40),
-                       (__int64)&TcpInetTransport,
+                       (__int64)TcpInetTransport,
                        *(_WORD *)(a1 + 112),
                        (*(_DWORD *)(a1 + 28) & 8) != 0,
                        a2,

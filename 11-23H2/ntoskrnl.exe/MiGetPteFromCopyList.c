@@ -44,7 +44,7 @@ unsigned __int64 *__fastcall MiGetPteFromCopyList(unsigned int *a1, __int64 a2, 
     v17 = *((_QWORD *)a1 + 2) << 25;
     v18[3] = 0LL;
     MiInsertTbFlushEntry((__int64)v18, v17 >> 16, v16, 0);
-    MiFlushTbList(v18);
+    MiFlushTbList((__int64)v18);
     v8 = 0LL;
   }
   v9 = 4;

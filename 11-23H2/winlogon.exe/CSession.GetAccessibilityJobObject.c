@@ -35,9 +35,9 @@ void *__fastcall CSession::GetAccessibilityJobObject(CSession *this)
       v8 = (void *)*((_QWORD *)this + 20);
       v10 |= 0x800u;
       if ( SetInformationJobObject(v8, JobObjectExtendedLimitInformation, JobObjectInformation, 0x90u)
-        || WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        || WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         return (void *)*((_QWORD *)this + 20);
       }
@@ -46,28 +46,24 @@ void *__fastcall CSession::GetAccessibilityJobObject(CSession *this)
     }
     else
     {
-      if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-        || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
+        || WPP_GLOBAL_Control->Level < 2u )
       {
         return (void *)*((_QWORD *)this + 20);
       }
       LastError = GetLastError();
       v7 = 49;
     }
-    WPP_SF_l(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      v7,
-      (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids,
-      LastError);
+    WPP_SF_l(WPP_GLOBAL_Control->Logger, v7, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, LastError);
     return (void *)*((_QWORD *)this + 20);
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     v4 = GetLastError();
-    WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x30u, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, v4);
+    WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x30u, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, v4);
   }
   return 0LL;
 }

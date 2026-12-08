@@ -11,7 +11,7 @@
 
 __int64 __fastcall MiValidateSectionSigningPolicy(
         unsigned int a1,
-        ULONG_PTR a2,
+        struct _FILE_OBJECT *a2,
         ULONG_PTR a3,
         unsigned int a4,
         __int64 a5,
@@ -50,7 +50,7 @@ __int64 __fastcall MiValidateSectionSigningPolicy(
   {
     v15 = v13;
   }
-  v18 = MiValidateSectionCreate(a2, a3, a4, a5, v15, v19, v20);
+  v18 = MiValidateSectionCreate((ULONG_PTR)a2, a3, a4, a5, v15, v19, v20);
   if ( v18 < 0 )
   {
     v17 = (unsigned int)(a1 != 1) + 1;
@@ -65,7 +65,7 @@ __int64 __fastcall MiValidateSectionSigningPolicy(
         (__int64)Process,
         a8,
         *(_BYTE *)(*(_QWORD *)a3 + 15LL) >> 4,
-        (unsigned __int16 *)(a2 + 88));
+        &a2->FileName.Length);
     }
   }
   else if ( (a7 & 4) != 0 )
@@ -84,7 +84,7 @@ __int64 __fastcall MiValidateSectionSigningPolicy(
         (__int64)Process,
         a9,
         *(_BYTE *)(*(_QWORD *)a3 + 15LL) >> 4,
-        (unsigned __int16 *)(a2 + 88));
+        &a2->FileName.Length);
     }
   }
   return (unsigned int)v18;

@@ -22,12 +22,12 @@ __int64 __fastcall CFileSavePickerUIBase::OnFileNameChanged(CFileSavePickerUIBas
   __int64 v10[3]; // [rsp+38h] [rbp-28h] BYREF
   __int64 v11; // [rsp+50h] [rbp-10h] BYREF
   HSTRING string; // [rsp+70h] [rbp+10h] BYREF
-  __int64 v13; // [rsp+78h] [rbp+18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+78h] [rbp+18h] BYREF
 
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
     string = 0LL;
-    (*(void (__fastcall **)(char *, HSTRING *))(*((_QWORD *)this - 1) + 80LL))((char *)this - 8, &string);
+    (*(void (__fastcall **)(char *, HSTRING *, int))(*((_QWORD *)this - 1) + 80LL))((char *)this - 8, &string, a3);
     if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
     {
       StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
@@ -45,7 +45,7 @@ __int64 __fastcall CFileSavePickerUIBase::OnFileNameChanged(CFileSavePickerUIBas
     (__int64)v9,
     (int (__fastcall ***)(_QWORD, GUID *, IUnknown **))this - 1,
     a3);
-  v13 = 0LL;
+  v13.Ptr = 0LL;
   string = 0LL;
   v5 = _lambda_319e580b8c8fe99d3abe75e08ddebadc_::_lambda_319e580b8c8fe99d3abe75e08ddebadc_(
          (__int64)v10,

@@ -18,15 +18,15 @@
  *     KiSetDpcRequestFlag
  */
 
-void __fastcall KiCheckForTimerExpiration(_BYTE *a1, unsigned int a2)
+void __fastcall KiCheckForTimerExpiration(struct _KPRCB *a1, unsigned int a2)
 {
-  unsigned __int16 *v2; // r14
-  _BYTE *v3; // rbx
+  $FFE6857D5D4C099F030962E81D331CBD *v2; // r14
+  unsigned __int8 *p_ClockOwner; // rbx
   bool v4; // si
-  __int64 v6; // rax
-  __int64 v7; // r8
+  struct _KPRCB *v6; // rax
+  _KTIMER_TABLE *p_TimerTable; // r8
   __int64 v8; // r13
-  __int64 v9; // r9
+  unsigned __int64 v9; // r9
   bool v10; // r10
   unsigned __int64 v11; // rcx
   unsigned __int64 v12; // r15
@@ -36,13 +36,13 @@ void __fastcall KiCheckForTimerExpiration(_BYTE *a1, unsigned int a2)
   int IsEnabledNoReportingNoInline; // eax
   unsigned int v17; // ecx
   __int64 v18; // rcx
-  _DWORD *v19; // r15
+  unsigned int *LastTimerHand; // r15
   __int64 v20; // r9
   unsigned int v21; // edx
   __int64 v22; // rbx
   int v23; // r11d
   unsigned int v24; // r9d
-  unsigned __int64 v25; // rcx
+  _ULARGE_INTEGER Time; // rcx
   unsigned int v26; // eax
   unsigned __int8 v27; // al
   bool v28; // al
@@ -52,7 +52,7 @@ void __fastcall KiCheckForTimerExpiration(_BYTE *a1, unsigned int a2)
   bool v32; // zf
   __int16 v33; // cx
   unsigned int v34; // [rsp+48h] [rbp-39h]
-  __int64 v35; // [rsp+50h] [rbp-31h]
+  unsigned __int64 v35; // [rsp+50h] [rbp-31h]
   unsigned __int8 v36; // [rsp+50h] [rbp-31h]
   unsigned int v37; // [rsp+58h] [rbp-29h] BYREF
   int v38; // [rsp+60h] [rbp-21h] BYREF
@@ -62,63 +62,63 @@ void __fastcall KiCheckForTimerExpiration(_BYTE *a1, unsigned int a2)
   _BYTE UserData[24]; // [rsp+90h] [rbp+Fh] BYREF
   __int64 v43; // [rsp+A8h] [rbp+27h]
 
-  v2 = (unsigned __int16 *)(a1 + 14524);
-  v3 = a1 + 33;
+  v2 = &a1->14524;
+  p_ClockOwner = &a1->ClockOwner;
   v39 = a2;
   v40 = 0LL;
   v4 = 0;
-  if ( (a1[14524] & 8) != 0 )
+  if ( (a1->DpcRequestSummary & 8) != 0 )
   {
     goto LABEL_23;
   }
   if ( KiSerializeTimerExpiration )
   {
-    if ( !*v3 )
+    if ( !*p_ClockOwner )
     {
       goto LABEL_23;
     }
-    v6 = KiProcessorBlock[0];
+    v6 = (struct _KPRCB *)KiProcessorBlock[0];
   }
   else
   {
-    v6 = (__int64)a1;
+    v6 = a1;
   }
-  v7 = v6 + 16640;
-  if ( v6 == -16640 )
+  p_TimerTable = &v6->TimerTable;
+  if ( v6 == (struct _KPRCB *)-16640LL )
   {
     goto LABEL_23;
   }
   v8 = KiLastPseudoHrTimerExpiration;
-  v35 = *(_QWORD *)(v6 + 33536);
+  v35 = v6->TimerTable.TableState.LastTimerExpiration[0];
   v9 = v35;
-  v10 = *(_QWORD *)(v6 + 33544) != KiLastNonHrTimerExpiration;
+  v10 = v6->TimerTable.TableState.LastTimerExpiration[1] != KiLastNonHrTimerExpiration;
   if ( KiGlobalTimerResolutionRequests )
   {
     v10 = v35 != KiLastPseudoHrTimerExpiration;
   }
   if ( v10 || v35 != KiLastPseudoHrTimerExpiration )
   {
-    v19 = (_DWORD *)(v6 + 33552);
+    LastTimerHand = v6->TimerTable.TableState.LastTimerHand;
     v20 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart >> 18;
     v34 = -1;
     v21 = 0;
     v22 = 0LL;
     while ( 1 )
     {
-      v23 = *v19 + 255;
-      if ( (unsigned int)(v20 - *v19) < 0x100 )
+      v23 = *LastTimerHand + 255;
+      if ( (unsigned int)v20 - *LastTimerHand < 0x100 )
       {
         v23 = v20;
       }
-      v24 = *v19 - 1;
+      v24 = *LastTimerHand - 1;
       while ( 1 )
       {
-        v25 = *(_QWORD *)(32 * (v22 + (unsigned __int8)++v24) + v7 + 536);
+        Time = p_TimerTable->TimerEntries[v22][(unsigned __int8)++v24].Time;
         if ( v21 != 1 || v10 )
         {
           break;
         }
-        if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart >= v25 )
+        if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart >= Time.QuadPart )
         {
           v26 = v34;
           if ( v34 >= v24 )
@@ -127,7 +127,8 @@ void __fastcall KiCheckForTimerExpiration(_BYTE *a1, unsigned int a2)
           }
           v34 = v26;
           if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart
-             + (unsigned __int64)(unsigned int)KePseudoHrTimeIncrement > (unsigned int)KeNonHrTimeIncrement + v25 )
+             + (unsigned __int64)(unsigned int)KePseudoHrTimeIncrement > (unsigned int)KeNonHrTimeIncrement
+                                                                       + Time.QuadPart )
           {
             v24 = v26;
             v4 = 1;
@@ -142,7 +143,7 @@ LABEL_53:
           goto LABEL_54;
         }
       }
-      if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart < v25 )
+      if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart < Time.QuadPart )
       {
         goto LABEL_53;
       }
@@ -151,11 +152,11 @@ LABEL_54:
       if ( !v21 || v10 )
       {
 LABEL_55:
-        *(_DWORD *)(v7 + 4LL * v21 + 16912) = v24;
+        p_TimerTable->TableState.LastTimerHand[v21] = v24;
       }
       ++v21;
-      ++v19;
-      v22 += 256LL;
+      ++LastTimerHand;
+      ++v22;
       LODWORD(v20) = v23;
       if ( v21 >= 2 )
       {
@@ -164,8 +165,8 @@ LABEL_55:
       }
     }
   }
-  v3 = a1 + 33;
-  if ( !a1[33] )
+  p_ClockOwner = &a1->ClockOwner;
+  if ( !a1->ClockOwner )
   {
     goto LABEL_23;
   }
@@ -177,7 +178,7 @@ LABEL_55:
     KiLastNonHrTimerExpiration = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
     goto LABEL_21;
   }
-  v3 = a1 + 33;
+  p_ClockOwner = &a1->ClockOwner;
   if ( v4 )
   {
     goto LABEL_23;
@@ -191,7 +192,7 @@ LABEL_55:
   {
     goto LABEL_21;
   }
-  v3 = a1 + 33;
+  p_ClockOwner = &a1->ClockOwner;
   v11 = qword_140F23768;
   if ( qword_140F23780 < (unsigned __int64)qword_140F23768 )
   {
@@ -202,10 +203,10 @@ LABEL_55:
 LABEL_21:
     v4 = 1;
 LABEL_22:
-    v3 = a1 + 33;
+    p_ClockOwner = &a1->ClockOwner;
   }
 LABEL_23:
-  if ( !*v3 )
+  if ( !*p_ClockOwner )
   {
     goto LABEL_24;
   }
@@ -242,7 +243,7 @@ LABEL_23:
         {
           IsEnabledNoReportingNoInline = Feature_Servicing_Kernel_ClockTickIdleEstimateFix__private_IsEnabledNoReportingNoInline();
           KiSetClockTimer(
-            (__int64)KeGetCurrentPrcb(),
+            KeGetCurrentPrcb(),
             *(ULONGLONG *)&SharedUserData.InterruptTime.LowPart,
             v12,
             0,
@@ -300,11 +301,11 @@ LABEL_24:
       goto LABEL_25;
     }
   }
-  if ( (KiSetDpcRequestFlag(v2, 8) & 0xA9) == 0 )
+  if ( (KiSetDpcRequestFlag((unsigned __int16 *)v2, 8) & 0xA9) == 0 )
   {
-    if ( a1[32] )
+    if ( a1->NestingLevel )
     {
-      a1[6] = 1;
+      a1->InterruptRequest = 1;
     }
     else
     {
@@ -331,7 +332,7 @@ LABEL_24:
 LABEL_25:
   if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x40000) != 0 && KeGetCurrentIrql() == 13 )
   {
-    v32 = *v3 == 0;
+    v32 = *p_ClockOwner == 0;
     v33 = 0;
     WORD4(v40) = 0;
     *(_QWORD *)&v40 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
@@ -340,7 +341,7 @@ LABEL_25:
       v33 = 1;
       WORD4(v40) = 1;
     }
-    if ( (*(_BYTE *)v2 & 8) != 0 )
+    if ( (v2->DpcRequestSummary & 8) != 0 )
     {
       v33 |= 8u;
       WORD4(v40) = v33;

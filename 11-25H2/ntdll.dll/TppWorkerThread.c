@@ -237,7 +237,7 @@ LABEL_8:
   if ( *(_DWORD *)(a1 + 424) != ActiveProcessorCount )
   {
     RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
-    TppAdjustRunningThreadGoalWithLock(a1);
+    TppAdjustRunningThreadGoalWithLock((_TP_POOL *)a1);
     RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
   }
   for ( i = 0; ; ++i )
@@ -344,10 +344,10 @@ LABEL_24:
       if ( *v66 != v15 )
       {
         RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
-        TppAdjustRunningThreadGoalWithLock(a1);
+        TppAdjustRunningThreadGoalWithLock((_TP_POOL *)a1);
         RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
       }
-      if ( (unsigned __int8)TppPrepareDirectParams((__int64)&v85, (__int64)MiniPacket, v57, ApcContext_high, a1, &v47) )
+      if ( (unsigned __int8)TppPrepareDirectParams((__int64)&v85, MiniPacket, v57, ApcContext_high, a1, &v47) )
       {
         goto LABEL_144;
       }
@@ -604,7 +604,7 @@ LABEL_47:
           if ( *v66 != v24 )
           {
             RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
-            TppAdjustRunningThreadGoalWithLock(a1);
+            TppAdjustRunningThreadGoalWithLock((_TP_POOL *)a1);
             RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
           }
           v64 = 0LL;
@@ -655,7 +655,7 @@ LABEL_47:
 LABEL_144:
         if ( (Instance.DeferredWork.Flags & 1) != 0 )
         {
-          TppCallbackSendAndDestroyAlpcMessage((__int64)&Instance);
+          TppCallbackSendAndDestroyAlpcMessage(&Instance);
           Instance.DeferredWork.Flags &= ~1u;
         }
         Instance.WorkOnBehalf = 0LL;

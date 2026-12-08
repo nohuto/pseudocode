@@ -8,7 +8,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall Stream_WriteStringW(__int64 a1, __int64 a2)
+__int64 __fastcall Stream_WriteStringW(IStream *a1, __int64 a2)
 {
   __int64 v4; // rax
   __int64 result; // rax
@@ -28,10 +28,10 @@ __int64 __fastcall Stream_WriteStringW(__int64 a1, __int64 a2)
     LOWORD(v4) = 0;
   }
   v6 = v4;
-  result = (*(__int64 (__fastcall **)(__int64, __int16 *, __int64))(*(_QWORD *)a1 + 32LL))(a1, &v6, 2LL);
+  result = ((__int64 (__fastcall *)(IStream *, __int16 *, __int64))a1->lpVtbl->Write)(a1, &v6, 2LL);
   if ( (int)result >= 0 )
   {
-    return (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _QWORD))(*(_QWORD *)a1 + 32LL))(
+    return ((__int64 (__fastcall *)(IStream *, __int64, _QWORD, _QWORD))a1->lpVtbl->Write)(
              a1,
              a2,
              (unsigned int)(2 * v6),

@@ -99,263 +99,263 @@ __int64 __fastcall PiPnpRtlCacheObjectBaseKey(__int64 a1, unsigned __int16 *a2, 
   }
   ExReleaseResourceLite(&PiPnpRtlActiveOperationsLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-  if ( v10 )
+  if ( !v10 )
   {
-    v12 = KeGetCurrentThread();
-    --v12->KernelApcDisable;
-    ExAcquireResourceSharedLite(&PiPnpRtlRemoveOperationDispatchLock, 1u);
-    memset_0(v55, 0, 0x70uLL);
-    memset_0(v53, 0, 0x50uLL);
-    NodeOrParent = 0LL;
-    Buffer = v53;
-    SearchResult = TableEmptyTree;
-    v13 = 0LL;
-    v37 = 0LL;
-    v56 = a2;
-    v58 = v4;
-    v41 = 0LL;
-    if ( a2 )
+    return 3221226021LL;
+  }
+  v12 = KeGetCurrentThread();
+  --v12->KernelApcDisable;
+  ExAcquireResourceSharedLite(&PiPnpRtlRemoveOperationDispatchLock, 1u);
+  memset_0(v55, 0, 0x70uLL);
+  memset_0(v53, 0, 0x50uLL);
+  NodeOrParent = 0LL;
+  Buffer = v53;
+  SearchResult = TableEmptyTree;
+  v13 = 0LL;
+  v37 = 0LL;
+  v56 = a2;
+  v58 = v4;
+  v41 = 0LL;
+  if ( a2 )
+  {
+    v14 = a2;
+    v15 = 0x7FFFLL;
+    do
     {
-      v14 = a2;
-      v15 = 0x7FFFLL;
-      do
+      if ( !*v14 )
       {
-        if ( !*v14 )
+        break;
+      }
+      ++v14;
+      --v15;
+    }
+    while ( v15 );
+    v16 = -1073741811;
+    if ( !v15 )
+    {
+      goto LABEL_40;
+    }
+    v17 = a2;
+    v18 = 2 * (0x7FFF - v15);
+  }
+  else
+  {
+    v17 = (unsigned __int16 *)*((_QWORD *)&v41 + 1);
+    v18 = v41;
+  }
+  if ( (_DWORD)v4 == 3 )
+  {
+    if ( v18 <= 8u )
+    {
+      v16 = -1073741772;
+      goto LABEL_40;
+    }
+    v17 += 4;
+  }
+  v19 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 150);
+  v57 = 0;
+  v22 = v21 >> 1;
+  if ( v21 >= 2u )
+  {
+    do
+    {
+      v23 = *v17++;
+      --v22;
+      if ( (unsigned int)v23 >= 0x61 )
+      {
+        if ( (unsigned int)v23 > 0x7A )
         {
-          break;
-        }
-        ++v14;
-        --v15;
-      }
-      while ( v15 );
-      v16 = -1073741811;
-      if ( !v15 )
-      {
-        goto LABEL_41;
-      }
-      v17 = a2;
-      v18 = 2 * (0x7FFF - v15);
-    }
-    else
-    {
-      v17 = (unsigned __int16 *)*((_QWORD *)&v41 + 1);
-      v18 = v41;
-    }
-    if ( (_DWORD)v4 == 3 )
-    {
-      if ( v18 <= 8u )
-      {
-        v16 = -1073741772;
-        goto LABEL_41;
-      }
-      v17 += 4;
-    }
-    v19 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 150);
-    v57 = 0;
-    v22 = v21 >> 1;
-    if ( v21 >= 2u )
-    {
-      do
-      {
-        v23 = *v17++;
-        --v22;
-        if ( (unsigned int)v23 >= 0x61 )
-        {
-          if ( (unsigned int)v23 > 0x7A )
+          if ( v19 && (unsigned __int16)v23 >= 0xC0u )
           {
-            if ( v19 && (unsigned __int16)v23 >= 0xC0u )
-            {
-              LOWORD(v23) = *(_WORD *)(v19
-                                     + 2
-                                     * ((v23 & 0xF)
-                                      + *(unsigned __int16 *)(v19
-                                                            + 2LL
-                                                            * (((unsigned __int8)v23 >> 4)
-                                                             + (unsigned int)*(unsigned __int16 *)(v19 + 2 * (v23 >> 8))))))
-                          + v23;
-            }
-          }
-          else
-          {
-            LOWORD(v23) = v23 - 32;
+            LOWORD(v23) = *(_WORD *)(v19
+                                   + 2
+                                   * ((v23 & 0xF)
+                                    + *(unsigned __int16 *)(v19
+                                                          + 2LL
+                                                          * (((unsigned __int8)v23 >> 4)
+                                                           + (unsigned int)*(unsigned __int16 *)(v19 + 2 * (v23 >> 8))))))
+                        + v23;
           }
         }
-        v20 = (unsigned __int16)v23 + 65599 * v20;
-      }
-      while ( v22 );
-      v10 = v35;
-    }
-    v57 = v20;
-    v54 = v55;
-    v24 = (char **)RtlLookupElementGenericTableFullAvl((PRTL_AVL_TABLE)(v10 + 3), &Buffer, &NodeOrParent, &SearchResult);
-    if ( v24 )
-    {
-      v9 = *v24;
-      v16 = 0;
-      if ( *v24 )
-      {
-        goto LABEL_35;
-      }
-    }
-    else
-    {
-      v9 = 0LL;
-    }
-    Object = PiDmGetObject(v4, a2, &v37);
-    v16 = Object;
-    if ( Object == -1073741772 )
-    {
-      v13 = v37;
-      v9 = 0LL;
-      v16 = 0;
-      goto LABEL_41;
-    }
-    if ( Object >= 0 )
-    {
-      Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 0xF0uLL, 'ApnP');
-      v35 = (__int64 *)Pool2;
-      v9 = Pool2;
-      if ( Pool2 )
-      {
-        *(_QWORD *)Pool2 = 1LL;
-        *((_QWORD *)Pool2 + 2) = 0LL;
-        *((_QWORD *)Pool2 + 3) = 0LL;
-        *((_QWORD *)Pool2 + 4) = 0LL;
-        *((_QWORD *)Pool2 + 5) = 0LL;
-        *((_QWORD *)Pool2 + 6) = 0LL;
-        *((_QWORD *)Pool2 + 7) = 0LL;
-        *((_QWORD *)Pool2 + 8) = 0LL;
-        *((_QWORD *)Pool2 + 9) = 5LL;
-        *((_QWORD *)Pool2 + 1) = v37;
-        inserted = RtlInsertElementGenericTableFullAvl(
-                     (PRTL_AVL_TABLE)(v10 + 3),
-                     &v35,
-                     8u,
-                     0LL,
-                     NodeOrParent,
-                     SearchResult);
-        v9 = (char *)v35;
-        if ( inserted )
+        else
         {
-          goto LABEL_34;
+          LOWORD(v23) = v23 - 32;
         }
-        v16 = -1073741670;
-        goto LABEL_38;
       }
-      v16 = -1073741670;
+      v20 = (unsigned __int16)v23 + 65599 * v20;
     }
-    v13 = v37;
-LABEL_38:
-    if ( v9 )
+    while ( v22 );
+    v10 = v35;
+  }
+  v57 = v20;
+  v54 = v55;
+  v24 = (char **)RtlLookupElementGenericTableFullAvl((PRTL_AVL_TABLE)(v10 + 3), &Buffer, &NodeOrParent, &SearchResult);
+  if ( v24 )
+  {
+    v9 = *v24;
+    v16 = 0;
+    if ( *v24 )
     {
-      PiPnpRtlObjectEventRelease(v9);
-    }
-    v9 = 0LL;
-LABEL_41:
-    if ( v13 )
-    {
-      PiDmObjectRelease(v13);
-    }
-    if ( v16 < 0 )
-    {
-      goto LABEL_44;
-    }
 LABEL_34:
-    if ( !v9 )
-    {
-LABEL_44:
-      ExReleaseResourceLite(&PiPnpRtlRemoveOperationDispatchLock);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-      return (unsigned int)v16;
-    }
-LABEL_35:
-    v28 = v9 + 16;
-    if ( *v28 )
-    {
-LABEL_36:
-      *a4 = *v28;
-      goto LABEL_44;
-    }
-    memset_0(v42, 0, 0x50uLL);
-    v29 = v40;
-    v43 = 0x2000000;
-    v44 = 0;
-    v45 = v28;
-    v30 = *(_QWORD *)(v40 + 488);
-    v47 = 0;
-    if ( v30 )
-    {
-      LODWORD(v34) = 1;
-      v31 = guard_dispatch_icall_no_overrides(v40, a2, (unsigned int)v4, 2LL, v34, v42);
-      if ( v31 == -1073741822 )
+      v28 = v9 + 16;
+      if ( *v28 )
       {
-        v30 = 0LL;
+LABEL_35:
+        *a4 = *v28;
+        goto LABEL_43;
+      }
+      memset_0(v42, 0, 0x50uLL);
+      v29 = v40;
+      v43 = 0x2000000;
+      v44 = 0;
+      v45 = v28;
+      v30 = *(_QWORD *)(v40 + 488);
+      v47 = 0;
+      if ( v30 )
+      {
+        LODWORD(v34) = 1;
+        v31 = guard_dispatch_icall_no_overrides(v40, a2, (unsigned int)v4, 2LL, v34, v42);
+        if ( v31 == -1073741822 )
+        {
+          v30 = 0LL;
+        }
+        else
+        {
+          if ( v31 == -1073741536 )
+          {
+            goto LABEL_59;
+          }
+          if ( v31 )
+          {
+            goto LABEL_67;
+          }
+        }
+      }
+      v32 = v47;
+      memset_0(&v48, 0, 0x40uLL);
+      if ( (_WORD)v32 || (int)v4 <= 0 )
+      {
+        v16 = -1073741811;
+      }
+      else if ( *(_QWORD *)(v29 + 8 * v4 + 296) )
+      {
+        v48 = v43;
+        v49 = v44;
+        v50 = v45;
+        v52 = v32;
+        v16 = guard_dispatch_icall_no_overrides(v29, a2, (unsigned int)v4, 2LL, &v48);
+        if ( v16 >= 0 )
+        {
+          v46 = v51;
+        }
       }
       else
       {
-        if ( v31 == -1073741536 )
+        v16 = -1073741822;
+      }
+      if ( !v30 )
+      {
+        goto LABEL_53;
+      }
+      v42[0] = v16;
+      LODWORD(v34) = 2;
+      v33 = guard_dispatch_icall_no_overrides(v29, a2, (unsigned int)v4, 2LL, v34, v42);
+      if ( v33 == -1073741822 )
+      {
+        goto LABEL_53;
+      }
+      if ( v33 != -1073741536 )
+      {
+        if ( v33 )
         {
-          goto LABEL_60;
-        }
-        if ( v31 )
-        {
+LABEL_67:
+          v16 = -1073741595;
           goto LABEL_68;
         }
-      }
-    }
-    v32 = v47;
-    memset_0(&v48, 0, 0x40uLL);
-    if ( (_WORD)v32 || (int)v4 <= 0 )
-    {
-      v16 = -1073741811;
-    }
-    else if ( *(_QWORD *)(v29 + 8 * v4 + 296) )
-    {
-      v48 = v43;
-      v49 = v44;
-      v50 = v45;
-      v52 = v32;
-      v16 = guard_dispatch_icall_no_overrides(v29, a2, (unsigned int)v4, 2LL, &v48);
-      if ( v16 >= 0 )
-      {
-        v46 = v51;
-      }
-    }
-    else
-    {
-      v16 = -1073741822;
-    }
-    if ( !v30 )
-    {
-      goto LABEL_54;
-    }
-    v42[0] = v16;
-    LODWORD(v34) = 2;
-    v33 = guard_dispatch_icall_no_overrides(v29, a2, (unsigned int)v4, 2LL, v34, v42);
-    if ( v33 == -1073741822 )
-    {
-      goto LABEL_54;
-    }
-    if ( v33 != -1073741536 )
-    {
-      if ( v33 )
-      {
+LABEL_53:
+        if ( v16 >= 0 )
+        {
+          goto LABEL_35;
+        }
 LABEL_68:
-        v16 = -1073741595;
-        goto LABEL_69;
+        *v28 = 0LL;
+        goto LABEL_43;
       }
-LABEL_54:
-      if ( v16 >= 0 )
-      {
-        goto LABEL_36;
-      }
-LABEL_69:
-      *v28 = 0LL;
-      goto LABEL_44;
+LABEL_59:
+      v16 = v42[0];
+      goto LABEL_53;
     }
-LABEL_60:
-    v16 = v42[0];
-    goto LABEL_54;
   }
-  return 3221226021LL;
+  else
+  {
+    v9 = 0LL;
+  }
+  Object = PiDmGetObject(v4, a2, &v37);
+  v16 = Object;
+  if ( Object == -1073741772 )
+  {
+    v13 = v37;
+    v9 = 0LL;
+    v16 = 0;
+    goto LABEL_40;
+  }
+  if ( Object >= 0 )
+  {
+    Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 0xF0uLL, 'ApnP');
+    v35 = (__int64 *)Pool2;
+    v9 = Pool2;
+    if ( Pool2 )
+    {
+      *(_QWORD *)Pool2 = 1LL;
+      *((_QWORD *)Pool2 + 2) = 0LL;
+      *((_QWORD *)Pool2 + 3) = 0LL;
+      *((_QWORD *)Pool2 + 4) = 0LL;
+      *((_QWORD *)Pool2 + 5) = 0LL;
+      *((_QWORD *)Pool2 + 6) = 0LL;
+      *((_QWORD *)Pool2 + 7) = 0LL;
+      *((_QWORD *)Pool2 + 8) = 0LL;
+      *((_QWORD *)Pool2 + 9) = 5LL;
+      *((_QWORD *)Pool2 + 1) = v37;
+      inserted = RtlInsertElementGenericTableFullAvl(
+                   (PRTL_AVL_TABLE)(v10 + 3),
+                   &v35,
+                   8u,
+                   0LL,
+                   NodeOrParent,
+                   SearchResult);
+      v9 = (char *)v35;
+      if ( inserted )
+      {
+        goto LABEL_33;
+      }
+      v16 = -1073741670;
+      goto LABEL_37;
+    }
+    v16 = -1073741670;
+  }
+  v13 = v37;
+LABEL_37:
+  if ( v9 )
+  {
+    PiPnpRtlObjectEventRelease(v9);
+  }
+  v9 = 0LL;
+LABEL_40:
+  if ( v13 )
+  {
+    PiDmObjectRelease(v13);
+  }
+  if ( v16 < 0 )
+  {
+    goto LABEL_43;
+  }
+LABEL_33:
+  if ( v9 )
+  {
+    goto LABEL_34;
+  }
+LABEL_43:
+  ExReleaseResourceLite(&PiPnpRtlRemoveOperationDispatchLock);
+  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return (unsigned int)v16;
 }

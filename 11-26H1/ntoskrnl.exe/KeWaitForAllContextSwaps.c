@@ -6,20 +6,20 @@
  *     KeYieldProcessorEx
  */
 
-__int64 __fastcall KeWaitForAllContextSwaps(__int64 a1)
+__int64 __fastcall KeWaitForAllContextSwaps(struct _EPROCESS *a1)
 {
-  unsigned __int16 *v2; // r8
+  volatile _KAFFINITY_EX *ActiveProcessors; // r8
   unsigned __int16 i; // dx
   __int64 result; // rax
-  unsigned int v5; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v5; // [rsp+30h] [rbp+8h] BYREF
 
-  v5 = 0;
+  v5.Value = 0;
 LABEL_2:
-  v2 = *(unsigned __int16 **)(a1 + 128);
-  for ( i = 0; i < *v2; ++i )
+  ActiveProcessors = a1->Pcb.ActiveProcessors;
+  for ( i = 0; i < ActiveProcessors->Count; ++i )
   {
     result = i;
-    if ( *(_QWORD *)&v2[4 * i + 4] )
+    if ( ActiveProcessors->Bitmap[i] )
     {
       result = KeYieldProcessorEx(&v5);
       goto LABEL_2;

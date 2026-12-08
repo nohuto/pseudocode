@@ -13,16 +13,16 @@
  */
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IAudioEffectsWatcher>(
-        __int64 a1)
+        _RTL_CRITICAL_SECTION *a1)
 {
-  __int64 v1; // rcx
+  signed __int64 SpinCount; // rcx
   __int64 result; // rax
 
-  v1 = *(_QWORD *)(a1 + 32);
-  result = (unsigned __int64)v1 >> 63;
-  if ( v1 < 0 )
+  SpinCount = a1->SpinCount;
+  result = (unsigned __int64)SpinCount >> 63;
+  if ( SpinCount < 0 )
   {
-    return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IWeakReference>::Release((volatile signed __int32 *)(2 * v1));
+    return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IWeakReference>::Release((volatile signed __int32 *)(2 * SpinCount));
   }
   return result;
 }

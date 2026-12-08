@@ -32,9 +32,9 @@ void __fastcall MmFreeIndependentPages(unsigned __int64 a1, unsigned __int64 a2)
   unsigned __int64 v2; // rsi
   _QWORD *PteAddress; // rdi
   _QWORD *v4; // r13
-  unsigned __int64 v5; // r14
+  struct _KTHREAD *v5; // r14
   unsigned __int64 v6; // rbx
-  ULONG_PTR v7; // r12
+  struct _KTHREAD *v7; // r12
   int v8; // r15d
   bool v9; // zf
   _OWORD v10[2]; // [rsp+20h] [rbp-40h] BYREF
@@ -56,10 +56,11 @@ void __fastcall MmFreeIndependentPages(unsigned __int64 a1, unsigned __int64 a2)
   do
   {
     v13 = MI_READ_PTE_LOCK_FREE((unsigned __int64)PteAddress);
-    v5 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v13) >> 12) & 0xFFFFFFFFFFLL)
-       - 0x220000000000LL;
+    v5 = (struct _KTHREAD *)(48
+                           * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v13) >> 12) & 0xFFFFFFFFFFLL)
+                           - 0x220000000000LL);
     v6 = ZeroPte;
-    v7 = 48 * (*(_QWORD *)(v5 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
+    v7 = (struct _KTHREAD *)(48 * ((__int64)v5->InitialStack & 0xFFFFFFFFFFLL) - 0x220000000000LL);
     v8 = 0;
     if ( !MiPteInShadowRange((unsigned __int64)PteAddress) )
     {
@@ -92,7 +93,7 @@ LABEL_3:
     {
       MiWritePteShadow((__int64)PteAddress);
     }
-    if ( (unsigned int)MiCheckSlabPfnBitmap(v5, 1LL, 1) )
+    if ( (unsigned int)MiCheckSlabPfnBitmap((__int64)v5, 1LL, 1) )
     {
       --*(_QWORD *)&v10[0];
       *(_QWORD *)&v11 = v11 - 1;
@@ -106,6 +107,6 @@ LABEL_3:
     ++PteAddress;
   }
   while ( PteAddress < v4 );
-  MiReleasePtes(&qword_140C69A00, v15, v14);
+  MiReleasePtes((__int64)&qword_140C69A00, (__int64)v15, v14);
   MiReturnPoolCharges((unsigned __int64 *)v10, 1, 0);
 }

@@ -20,11 +20,11 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromInput(
         struct CBrushRenderingGraph::IntermediateConfigurationOutputs *a3)
 {
   FLOAT v3; // xmm0_4
-  float *v4; // rbx
+  struct D2D_SIZE_F *v4; // rbx
   __int64 v5; // rdi
   __int64 v8; // r15
   bool v9; // zf
-  float *v10; // rdi
+  float *p_height; // rdi
   struct D2D_RECT_F *v11; // r9
   float v12; // xmm0_4
   float v13; // xmm3_4
@@ -45,7 +45,7 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromInput(
   float v28; // [rsp+7Ch] [rbp+1Bh]
 
   v3 = *a2;
-  v4 = (float *)((char *)a3 + 24);
+  v4 = (struct D2D_SIZE_F *)((char *)a3 + 24);
   v5 = *((_QWORD *)a2 + 2);
   v23.left = 0.0;
   v23.top = 0.0;
@@ -57,8 +57,8 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromInput(
   {
     if ( !(*(unsigned __int8 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(v5 + 56) + 8LL))(*(_QWORD *)(v5 + 56), 2LL) )
     {
-      v10 = v4 + 1;
-      *(_QWORD *)v4 = *((_QWORD *)a2 + 1);
+      p_height = &v4->height;
+      *v4 = *(struct D2D_SIZE_F *)(a2 + 2);
       goto LABEL_4;
     }
     CSurfaceDrawListBrush::ComputeLocalToSourceTransform(*(CSurfaceDrawListBrush **)(v5 + 56), (struct Matrix3x3 *)v25);
@@ -74,17 +74,17 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromInput(
     v28 = 0.0 - (float)((float)SHIDWORD(v24) * 0.0);
     Matrix3x3::operator*((float *)(v5 + 48), v25, &v26.left);
   }
-  v10 = v4 + 1;
-  Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v25, v4, v4 + 1, &v23.left);
+  p_height = &v4->height;
+  Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v25, v4, &v4->height, &v23.left);
 LABEL_4:
-  v12 = fminf(a2[2], *v4);
+  v12 = fminf(a2[2], v4->width);
   v13 = *((float *)a3 + 4);
   v14 = *((float *)a3 + 5);
   v23.left = 0.0;
   v23.top = 0.0;
   v26.top = 0.0;
   v15 = fmaxf(v13, v12);
-  v16 = fminf(a2[3], *v10);
+  v16 = fminf(a2[3], *p_height);
   v26.right = 0.0;
   *((FLOAT *)a3 + 4) = v15;
   v26.left = v15;

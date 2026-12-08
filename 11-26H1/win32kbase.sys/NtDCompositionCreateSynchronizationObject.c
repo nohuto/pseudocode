@@ -46,7 +46,7 @@ __int64 __fastcall NtDCompositionCreateSynchronizationObject(_QWORD *a1)
   }
   if ( v2 >= 0 )
   {
-    RtlWriteULong64ToUser(a1, (__int64)Handle);
+    RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a1, (__int64)Handle);
   }
   if ( Object )
   {

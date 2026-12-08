@@ -22,7 +22,7 @@
 
 __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4, __int64 a5, ULONG64 BytesRead)
 {
-  unsigned __int64 v6; // rdi
+  __int64 v6; // rdi
   _IRP *v7; // rsi
   __int64 v9; // r13
   bool v10; // bl
@@ -38,7 +38,7 @@ __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4
   _ERESOURCE *v20; // rcx
   _KTHREAD *CurrentThread; // rcx
   char v22; // dl
-  ULONG v23; // esi
+  _BOOL8 v23; // rsi
   unsigned int v24; // edi
   unsigned int v25; // eax
   unsigned int v26; // ebx
@@ -50,10 +50,8 @@ __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4
   ULONG64 v33; // [rsp+30h] [rbp-A8h]
   char v34; // [rsp+60h] [rbp-78h]
   _IO_STACK_LOCATION *CurrentStackLocation; // [rsp+70h] [rbp-68h]
-  unsigned __int64 v37; // [rsp+F0h] [rbp+18h]
   char v38; // [rsp+F8h] [rbp+20h]
 
-  v37 = a3;
   v6 = a3;
   v7 = a2;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
@@ -65,15 +63,14 @@ __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4
   v11 = (unsigned int *)(a4 + 4);
   if ( (*(_DWORD *)(a4 + 4) & 0x200) == 0 || v10 )
   {
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(a3 + 184), a3, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a3 + 184), a3, 0);
     v12 = *(_DWORD *)(v6 + 512) & 0x10000;
     v34 = 1;
   }
   else
   {
-    LOBYTE(a3) = 1;
-    NtfsFspCloseInternal(0, v9, a3, 0, 0);
-    NtfsAcquireExclusiveVcb(a1, v9, 1);
+    NtfsFspCloseInternal(0LL, v9, 1, 0, 0);
+    NtfsAcquireExclusiveVcb((GUID *)a1, v9, 1);
     v38 = 1;
     v12 = (*(_DWORD *)(v9 + 4) & 1) == 0;
   }
@@ -91,7 +88,7 @@ __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4
   }
   if ( (*v11 & 0x200) != 0 && !v10 && (*(_DWORD *)(v9 + 4) & 1) != 0 )
   {
-    v13 = NtfsFlushVolume(a1);
+    v13 = NtfsFlushVolume((unsigned int *)a1, v9, 5u);
     v14 = v13;
     if ( v13 < 0 && v13 != -1073741566 && v13 != -1073741774 && v13 != -1073741741 )
     {
@@ -176,7 +173,7 @@ __int64 __fastcall NtfsVolumeDasdIo(__int64 a1, _IRP *a2, __int64 a3, __int64 a4
     v26 = v25;
     ThreadProcess = PsGetThreadProcess(CurrentThread);
     PsUpdateDiskCounters(ThreadProcess, v26, v24, v23, v15, 0);
-    v6 = v37;
+    v6 = a3;
     v7 = a2;
   }
   if ( (*(_DWORD *)(a1 + 12) & 1) != 0 )

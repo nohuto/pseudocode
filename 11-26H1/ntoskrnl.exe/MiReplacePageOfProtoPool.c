@@ -24,7 +24,7 @@ __int64 __fastcall MiReplacePageOfProtoPool(unsigned __int64 a1, __int64 a2, __i
   unsigned __int64 ValidPte; // rax
   __int64 v14; // rbx
   int v15; // eax
-  unsigned int v17; // [rsp+20h] [rbp-99h] BYREF
+  _KSCHEDULING_GROUP_POLICY v17; // [rsp+20h] [rbp-99h] BYREF
   unsigned __int64 *v18; // [rsp+28h] [rbp-91h]
   _QWORD v19[4]; // [rsp+30h] [rbp-89h] BYREF
   unsigned __int64 v20[2]; // [rsp+50h] [rbp-69h] BYREF
@@ -44,7 +44,7 @@ __int64 __fastcall MiReplacePageOfProtoPool(unsigned __int64 a1, __int64 a2, __i
     v19[3] = a3;
     v23 = 2;
     v9 = 48 * a3 - 0x220000000000LL;
-    UltraMapping = MiGetUltraMapping(a4 + 96, 3LL, 1LL, 4LL);
+    UltraMapping = MiGetUltraMapping(a4 + 96, 3LL, 1LL, 4);
     v18 = (unsigned __int64 *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
     ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(4, v9);
     ValidPte = MiMakeValidPte(v12, a3, ProtectionPfnCompatible | 0xA0000000);
@@ -62,7 +62,7 @@ __int64 __fastcall MiReplacePageOfProtoPool(unsigned __int64 a1, __int64 a2, __i
           (const volatile void *)(a1 + 8 * v22),
           8 * (512 - v22));
       }
-      v17 = 0;
+      v17.Value = 0;
       if ( v24 )
       {
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v14 - 0x220000000000LL + 24), 0x3FuLL) )
@@ -119,7 +119,7 @@ LABEL_19:
       return (unsigned int)v25;
     }
 LABEL_14:
-    v17 = 0;
+    v17.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
     {
       do

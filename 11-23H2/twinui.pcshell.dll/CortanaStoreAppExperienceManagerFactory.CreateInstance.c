@@ -24,7 +24,7 @@ __int64 __fastcall CortanaStoreAppExperienceManagerFactory::CreateInstance(
   CortanaStoreAppExperienceManager *v8; // rcx
   unsigned __int64 v10; // r9
   __int64 v11; // rdx
-  _DWORD *v12; // rdx
+  GUID *v12; // rdx
   _DWORD *v13; // rcx
   _DWORD *v14; // rdx
   _QWORD *v15; // r8
@@ -79,7 +79,7 @@ __int64 __fastcall CortanaStoreAppExperienceManagerFactory::CreateInstance(
           goto LABEL_5;
         }
       }
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a4 + 8LL))(*a4);
     }
 LABEL_5:
     if ( CanCastTo >= 0 )

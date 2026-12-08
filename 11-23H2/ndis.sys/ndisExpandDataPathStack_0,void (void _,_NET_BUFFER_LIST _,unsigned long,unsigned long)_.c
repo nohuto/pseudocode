@@ -66,7 +66,7 @@ NTSTATUS __fastcall ndisExpandDataPathStack<0,void (void *,_NET_BUFFER_LIST *,un
         {
           if ( (*((_DWORD *)CompContext + 14) & 1) != 0 )
           {
-            PktMonClientNblLogNdis((__int64)&a5->PktMonEdgeUpper, a1, v10, 2LL);
+            PktMonClientNblLogNdis(&a5->PktMonEdgeUpper, a1, v10, 2LL);
           }
         }
       }

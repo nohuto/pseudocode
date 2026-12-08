@@ -18,7 +18,7 @@ void __fastcall CThumbnailVisual::OnRepresentationTypeUpdated(CSecondaryWindowRe
   int *v3; // rax
   int *v4; // rax
   CSecondaryWindowRepresentation *v5; // rcx
-  int v6; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v6; // [rsp+30h] [rbp+8h] BYREF
 
   if ( CThumbnailVisual::_IsImmersiveIconic((CThumbnailVisual *)this) )
   {

@@ -21,7 +21,7 @@ __int64 __fastcall CDataTransferBrokerCallbacks::ActivateSharingTarget(
         struct SHARING_ACTIVATION_INFO *a3,
         struct IInspectable *a4)
 {
-  __int128 v4; // xmm0
+  struct _GUID v4; // xmm0
   int SharingActivationInfo; // ebx
   IUnknown *v9; // rbx
   ULONG (__cdecl *Release)(IUnknown *); // rdi
@@ -42,9 +42,9 @@ __int64 __fastcall CDataTransferBrokerCallbacks::ActivateSharingTarget(
   struct IInspectable *v26; // [rsp+78h] [rbp+Fh] BYREF
   tagRECT Rect; // [rsp+80h] [rbp+17h] BYREF
 
-  v4 = (__int128)*a2;
+  v4 = *a2;
   v26 = a4;
-  *((_OWORD *)this + 11) = v4;
+  *((struct _GUID *)this + 11) = v4;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v26);
   FreeSharingActivationInfo((LPVOID *)this + 12);
   SharingActivationInfo = CreateSharingActivationInfo(

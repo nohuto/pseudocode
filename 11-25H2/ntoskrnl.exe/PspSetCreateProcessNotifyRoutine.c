@@ -18,7 +18,7 @@
 __int64 __fastcall PspSetCreateProcessNotifyRoutine(unsigned __int64 a1, unsigned int a2)
 {
   __int64 v2; // rbx
-  int v3; // esi
+  unsigned int v3; // esi
   struct _KTHREAD *CurrentThread; // rbp
   __int64 i; // r14
   _EX_RUNDOWN_REF *v7; // rax
@@ -48,7 +48,7 @@ __int64 __fastcall PspSetCreateProcessNotifyRoutine(unsigned __int64 a1, unsigne
         LODWORD(v2) = v2 & 0xFFFFFFFE;
         if ( v7[1].Count == a1
           && LODWORD(v7[2].Count) == (_DWORD)v2
-          && ExCompareExchangeCallBack((signed __int64 *)&PspCreateProcessNotifyRoutine.Ptr + i, 0LL, (__int64)v7) )
+          && ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspCreateProcessNotifyRoutine.Ptr + i, 0LL, (__int64)v7) )
         {
           v12 = &PspCreateProcessNotifyRoutineCount;
           if ( v3 )
@@ -90,7 +90,7 @@ __int64 __fastcall PspSetCreateProcessNotifyRoutine(unsigned __int64 a1, unsigne
       ExFreePoolWithTag(v11, 0);
       return 3221225485LL;
     }
-    if ( ExCompareExchangeCallBack((signed __int64 *)&PspCreateProcessNotifyRoutine.Ptr + j, v11, 0LL) )
+    if ( ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspCreateProcessNotifyRoutine.Ptr + j, v11, 0LL) )
     {
       break;
     }

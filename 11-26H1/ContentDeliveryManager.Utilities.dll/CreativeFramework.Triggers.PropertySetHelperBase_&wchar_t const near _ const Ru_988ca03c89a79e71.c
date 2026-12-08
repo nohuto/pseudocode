@@ -31,7 +31,7 @@ __int64 __fastcall CreativeFramework::Triggers::PropertySetHelperBase<&wchar_t c
     }
     *(_QWORD *)v7 = *a1;
     *a1 = a2;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)v7);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)v7);
   }
   v9 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(

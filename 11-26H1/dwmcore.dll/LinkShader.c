@@ -112,7 +112,7 @@ __int64 __fastcall LinkShader(__int64 *a1, __int64 a2, _EVENT_DATA_DESCRIPTOR *a
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SHADER_LINK_Start,
       v8,
       1u,
@@ -522,7 +522,7 @@ LABEL_84:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SHADER_LINK_Stop,
       v47,
       1u,

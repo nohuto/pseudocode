@@ -35,7 +35,7 @@ __int64 __fastcall CmpFindNameInListWithStatus(
   _DWORD *v9; // rdx
   unsigned int v10; // edx
   unsigned __int64 CellFlat; // rax
-  unsigned int v12; // edx
+  int v12; // edx
   unsigned __int64 v13; // r15
   unsigned int v14; // edx
   int v15; // r9d
@@ -63,7 +63,7 @@ __int64 __fastcall CmpFindNameInListWithStatus(
   __int64 v38; // [rsp+40h] [rbp-68h] BYREF
   unsigned __int64 v39; // [rsp+48h] [rbp-60h]
   _DWORD *v40; // [rsp+50h] [rbp-58h]
-  __int128 v41; // [rsp+58h] [rbp-50h] BYREF
+  UNICODE_STRING v41; // [rsp+58h] [rbp-50h] BYREF
   WCHAR v42; // [rsp+B8h] [rbp+10h]
   int v44; // [rsp+C8h] [rbp+20h]
 
@@ -117,14 +117,14 @@ __int64 __fastcall CmpFindNameInListWithStatus(
       v20 = (*(_BYTE *)(CellPaged + 16) & 1) == 0;
       v24 = (const WCHAR *)(CellPaged + 20);
       v25 = *(unsigned __int16 *)(CellPaged + 2);
-      *((_QWORD *)&v41 + 1) = CellPaged + 20;
-      LOWORD(v41) = v25;
-      WORD1(v41) = v25;
+      v41.Buffer = (wchar_t *)(CellPaged + 20);
+      v41.Length = v25;
+      v41.MaximumLength = v25;
       if ( v20 )
       {
         if ( v18 )
         {
-          v28 = -(int)CmpCompareCompressedName((__int64)&v41, v7[1], *(_WORD *)v7, 0);
+          v28 = -(int)CmpCompareCompressedName(&v41, v7[1], *(_WORD *)v7, 0);
         }
         else
         {

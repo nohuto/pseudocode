@@ -29,14 +29,14 @@ void __fastcall CDrawListEntryBuilder::~CDrawListEntryBuilder(volatile signed __
   __int64 v2; // rdx
   volatile signed __int32 *v3; // rcx
   void **v4; // rdi
-  __int64 v5; // r8
+  signed __int64 v5; // r8
   void *v6; // rsi
   bool v7; // zf
   void **v8; // rdi
-  __int64 v9; // r8
+  signed __int64 v9; // r8
   void *v10; // rsi
   void **v11; // rdi
-  __int64 v12; // r8
+  signed __int64 v12; // r8
   void *v13; // rsi
   volatile signed __int32 *v14; // rcx
   void **v15; // rdi

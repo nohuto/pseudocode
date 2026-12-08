@@ -19,7 +19,7 @@ __int64 __fastcall HUBHTX_SendInterruptTransferComplete(__int64 a1, __int64 a2, 
   __int64 v11; // [rsp+28h] [rbp-30h]
   char v12[4]; // [rsp+28h] [rbp-30h]
   __int64 v13; // [rsp+30h] [rbp-28h]
-  char v14[4]; // [rsp+30h] [rbp-28h]
+  int v14; // [rsp+30h] [rbp-28h]
 
   v4 = *(unsigned __int16 *)(a4 + 1012);
   v6 = *(_DWORD *)(a3 + 8);
@@ -32,16 +32,9 @@ __int64 __fastcall HUBHTX_SendInterruptTransferComplete(__int64 a1, __int64 a2, 
     v8 = (PVOID *)(a4 + 2520);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      *(_DWORD *)v14 = v7;
+      v14 = v7;
       *(_DWORD *)v12 = v6;
-      WPP_RECORDER_SF_DD(
-        *v8,
-        2u,
-        3u,
-        0x1Du,
-        &WPP_65667e477e4f3bda131abce8e5de791a_Traceguids,
-        *(_DWORD *)v12,
-        *(_DWORD *)v14);
+      WPP_RECORDER_SF_DD(*v8, 2u, 3u, 0x1Du, &WPP_65667e477e4f3bda131abce8e5de791a_Traceguids, *(_DWORD *)v12, v14);
     }
     if ( v6 != -1073741536 )
     {

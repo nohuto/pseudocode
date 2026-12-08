@@ -20,7 +20,7 @@ __int64 __fastcall MiCaptureSecureImageBaseAddress(_QWORD *a1)
   CurrentThread = KeGetCurrentThread();
   v4 = *(_QWORD *)(v1 + 32);
   v5 = *(_QWORD *)(v1 + 40) & 0xFFFFFFFFFFFFFFF8uLL;
-  MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v4);
+  MI_LOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v4);
   if ( qword_140C37A80 )
   {
     v6 = qword_140C37A80(v5, *(_QWORD *)(*a1 + 32LL));
@@ -29,6 +29,6 @@ __int64 __fastcall MiCaptureSecureImageBaseAddress(_QWORD *a1)
   {
     v6 = -1073741637;
   }
-  MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v4);
+  MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v4);
   return v6;
 }

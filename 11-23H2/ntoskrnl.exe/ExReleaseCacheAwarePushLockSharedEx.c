@@ -14,7 +14,7 @@
 void __fastcall ExReleaseCacheAwarePushLockSharedEx(signed __int64 *BugCheckParameter2, ULONG_PTR BugCheckParameter1)
 {
   char v2; // di
-  ULONG_PTR v4; // rbx
+  signed __int64 v4; // rbx
   struct _KTHREAD *CurrentThread; // rdi
   int SessionId; // r8d
   __int64 v7; // rax
@@ -37,7 +37,7 @@ void __fastcall ExReleaseCacheAwarePushLockSharedEx(signed __int64 *BugCheckPara
   {
     v4 = BugCheckParameter2[2];
     CurrentThread = KeGetCurrentThread();
-    if ( v4 - qword_140C65AA8 < 0x8000000000LL )
+    if ( (unsigned __int64)(v4 - qword_140C65AA8) < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)CurrentThread->ApcState.Process);
     }
@@ -49,7 +49,7 @@ void __fastcall ExReleaseCacheAwarePushLockSharedEx(signed __int64 *BugCheckPara
     v7 = KiAbThreadClearAcquiredLockEntry((__int64)CurrentThread, v4, SessionId);
     if ( v7 )
     {
-      KiAbEntryFreeAndEnableInterrupts(v7, (ULONG_PTR)CurrentThread, v4, 1, 0LL);
+      KiAbEntryFreeAndEnableInterrupts(v7, CurrentThread, v4, 1, 0LL);
     }
     else
     {

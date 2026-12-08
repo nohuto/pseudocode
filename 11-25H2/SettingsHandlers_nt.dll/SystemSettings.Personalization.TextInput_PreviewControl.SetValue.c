@@ -21,13 +21,15 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_PreviewControl::Se
   int v6; // eax
   unsigned int v7; // edi
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  void (__fastcall ***v10)(_QWORD, GUID *, _QWORD *); // [rsp+60h] [rbp+18h] BYREF
+  struct IInspectable *v10; // [rsp+60h] [rbp+18h] BYREF
   __int64 v11; // [rsp+68h] [rbp+20h] BYREF
 
-  v10 = (void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a3;
+  v10 = a3;
   if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180395ED0, (const unsigned __int16 *)a3) )
   {
-    wil::try_com_copy_nothrow<Windows::Foundation::IPropertyValue,IInspectable * &>(&v11, &v10);
+    wil::try_com_copy_nothrow<Windows::Foundation::IPropertyValue,IInspectable * &>(
+      &v11,
+      (void (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v10);
     if ( v11 )
     {
       v4 = *((float *)this + 114);

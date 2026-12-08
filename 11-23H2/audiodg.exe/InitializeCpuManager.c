@@ -35,6 +35,6 @@ __int64 InitializeCpuManager(void)
     0LL,
     &qword_1400D0B38,
     &pcbData);
-  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease(&qword_1400D07B8);
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperation<Windows::Media::Devices::ModuleCommandResult *>>::InternalRelease((struct IUnknown *)&qword_1400D07B8);
   return Microsoft::WRL::Details::MakeAndInitialize<CpuManager,CpuManager,>((CpuManager **)&qword_1400D07B8);
 }

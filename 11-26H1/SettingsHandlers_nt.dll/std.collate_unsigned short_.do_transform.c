@@ -15,7 +15,7 @@ _QWORD *__fastcall std::collate<unsigned short>::do_transform(
         const wchar_t *a3,
         const wchar_t *a4)
 {
-  unsigned __int64 v7; // rax
+  size_t v7; // rax
   __int64 v8; // rax
   const _Collvec *v9; // r8
   wchar_t *v10; // r10

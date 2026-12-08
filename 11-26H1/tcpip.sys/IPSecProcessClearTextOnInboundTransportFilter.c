@@ -31,7 +31,7 @@ __int64 __fastcall IPSecProcessClearTextOnInboundTransportFilter(
   char v9; // r13
   __int16 v10; // r12
   __int64 v11; // rdi
-  _QWORD *v12; // r14
+  __int64 *v12; // r14
   char v13; // r15
   __int64 matched; // rax
   __int64 v15; // rcx

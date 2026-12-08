@@ -16,7 +16,7 @@
  *     PopEnableIrpWatchdog
  */
 
-__int64 __fastcall PopDequeueQuerySetIrp(__int64 a1)
+__int64 __fastcall PopDequeueQuerySetIrp(IRP *a1)
 {
   __int64 v2; // rsi
   __int64 v3; // rax
@@ -52,11 +52,11 @@ __int64 __fastcall PopDequeueQuerySetIrp(__int64 a1)
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
-  PopDiagTraceIrpFinish(a1);
-  PopCompleteIrpWatchdog(a1);
+  PopDiagTraceIrpFinish((__int64)a1);
+  PopCompleteIrpWatchdog((__int64)a1);
   v32 = &v31;
   v31 = (__int64 *)&v31;
-  v2 = *(_QWORD *)(a1 + 72LL * *(char *)(a1 + 66) + 200);
+  v2 = *((_QWORD *)&a1->Tail.CompletionKey + 9 * a1->StackCount + 10);
   v3 = *(_QWORD *)(v2 + 24);
   if ( v3 )
   {
@@ -83,7 +83,7 @@ __int64 __fastcall PopDequeueQuerySetIrp(__int64 a1)
     v5 = (__int64 *)(v4 + 280);
   }
   *v5 = 0LL;
-  if ( a1 == PopInrushIrp )
+  if ( a1 == (IRP *)PopInrushIrp )
   {
     PopInrushIrp = 0LL;
     for ( i = (__int64 *)PopInrushIrpList; ; i = (__int64 *)*i )
@@ -170,7 +170,7 @@ LABEL_40:
   v32 = (__int64 **)v22;
 LABEL_8:
   PopIrpLockThread = 0LL;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -209,8 +209,8 @@ LABEL_8:
     v28[1] = (__int64)&v31;
     v29 = (IRP *)(v9 - 15);
     DeviceObject = v29->Tail.Overlay.CurrentStackLocation[-1].DeviceObject;
-    PopDiagTraceIrpStart((__int64)&v31, (__int64)v29);
-    PopEnableIrpWatchdog((__int64)v29);
+    PopDiagTraceIrpStart((__int64)&v31, v29);
+    PopEnableIrpWatchdog(v29);
     IofCallDriver(DeviceObject, v29);
   }
   if ( *(_BYTE *)(v2 + 184) == 2 && *(_DWORD *)(v2 + 188) == 1 )

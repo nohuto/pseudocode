@@ -23,7 +23,10 @@
  *     DxgkLogInternalTriageEvent
  */
 
-__int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(__int64 a1, _DWORD *a2, unsigned int a3)
+__int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(
+        __int64 a1,
+        struct _D3DKMT_QUERYRESOURCEINFO *a2,
+        unsigned int a3)
 {
   __int64 v3; // r12
   struct DXGPROCESS *Current; // rdi
@@ -35,8 +38,8 @@ __int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(__int
   volatile signed __int32 *v12; // rbx
   __int64 v13; // rax
   _QWORD *v14; // rcx
-  unsigned int v15; // edx
-  unsigned int v16; // r8d
+  UINT v15; // edx
+  UINT v16; // r8d
   unsigned int v17; // edi
   __int64 v19; // rcx
   __int64 v20; // rbx
@@ -168,16 +171,16 @@ LABEL_20:
         v12 = (volatile signed __int32 *)v29;
       }
       DXGAUTOPUSHLOCK::AcquireExclusive((DXGAUTOPUSHLOCK *)v31);
-      a2[5] = 0;
+      a2->TotalPrivateDriverDataSize = 0;
       v14 = *(_QWORD **)(ObjectA + 136);
       v15 = 0;
       while ( 1 )
       {
         if ( v14 == (_QWORD *)(ObjectA + 136) )
         {
-          a2[6] = *(_DWORD *)(ObjectA + 128);
-          a2[7] = *(_DWORD *)(ObjectA + 132);
-          a2[4] = *(_DWORD *)(ObjectA + 112);
+          a2->ResourcePrivateDriverDataSize = *(_DWORD *)(ObjectA + 128);
+          a2->NumAllocations = *(_DWORD *)(ObjectA + 132);
+          a2->PrivateRuntimeDataSize = *(_DWORD *)(ObjectA + 112);
           DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v31);
           goto LABEL_28;
         }
@@ -187,11 +190,11 @@ LABEL_20:
           break;
         }
         v15 += *((_DWORD *)v14 - 2);
-        a2[5] = v16;
+        a2->TotalPrivateDriverDataSize = v16;
         v14 = (_QWORD *)*v14;
       }
       v17 = -1073741675;
-      a2[5] = -1;
+      a2->TotalPrivateDriverDataSize = -1;
       WdLogSingleEntry2(3LL, a1, -1073741675LL);
       WdLogGlobalForLineNumber = 8431;
       DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v31);
@@ -270,10 +273,10 @@ LABEL_47:
     LODWORD(v26) = -1073741811;
     goto LABEL_47;
   }
-  a2[7] = *(_DWORD *)(ObjectA + 132);
-  a2[6] = ResourcePrivateDriverDataSize;
-  a2[4] = *(_DWORD *)(ObjectA + 112);
-  a2[5] = AllocationPrivateDriverDataSize;
+  a2->NumAllocations = *(_DWORD *)(ObjectA + 132);
+  a2->ResourcePrivateDriverDataSize = ResourcePrivateDriverDataSize;
+  a2->PrivateRuntimeDataSize = *(_DWORD *)(ObjectA + 112);
+  a2->TotalPrivateDriverDataSize = AllocationPrivateDriverDataSize;
 LABEL_28:
   if ( _InterlockedExchangeAdd(v12 + 17, 0xFFFFFFFF) == 1 )
   {

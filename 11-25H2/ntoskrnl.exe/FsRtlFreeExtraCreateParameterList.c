@@ -18,11 +18,11 @@ void __stdcall FsRtlFreeExtraCreateParameterList(PECP_LIST EcpList)
   _LIST_ENTRY *p_EcpList; // rbx
   struct _LIST_ENTRY *Flink; // rax
   struct _LIST_ENTRY *v4; // rcx
-  __int64 v5; // r14
-  __int64 v6; // rbp
-  void (__cdecl *v7)(PVOID, LPCGUID); // rax
+  UNICODE_STRING *v5; // r14
+  __int64 Buffer; // rbp
+  void (__fastcall *v7)(__int64, LPCGUID); // rax
   _NPAGED_LOOKASIDE_LIST *v8; // rcx
-  void *v9; // rdx
+  wchar_t **p_Buffer; // rdx
 
   p_EcpList = &EcpList->EcpList;
   while ( 1 )
@@ -37,12 +37,12 @@ void __stdcall FsRtlFreeExtraCreateParameterList(PECP_LIST EcpList)
       __fastfail(3u);
     }
     p_EcpList->Flink = v4;
-    v5 = (__int64)&Flink[4];
+    v5 = (UNICODE_STRING *)&Flink[4];
     v4->Blink = p_EcpList;
-    v6 = 0LL;
+    Buffer = 0LL;
     Flink->Blink = 0LL;
     Flink->Flink = 0LL;
-    v7 = (void (__cdecl *)(PVOID, LPCGUID))Flink[2].Flink;
+    v7 = (void (__fastcall *)(__int64, LPCGUID))Flink[2].Flink;
     if ( v7 )
     {
       if ( v7 == IopSymlinkCleanupECP )
@@ -51,34 +51,34 @@ void __stdcall FsRtlFreeExtraCreateParameterList(PECP_LIST EcpList)
       }
       else
       {
-        guard_dispatch_icall_no_overrides(v5, v5 - 48);
+        guard_dispatch_icall_no_overrides((__int64)v5, &v5[-3]);
       }
     }
-    if ( (*(_DWORD *)(v5 - 24) & 0x20) != 0 && FltMgrCallbacks )
+    if ( ((__int64)v5[-2].Buffer & 0x20) != 0 && FltMgrCallbacks )
     {
-      v6 = *(_QWORD *)(v5 - 8);
-      guard_dispatch_icall_no_overrides(v6, v5);
+      Buffer = (__int64)v5[-1].Buffer;
+      guard_dispatch_icall_no_overrides(Buffer, v5);
     }
-    v8 = *(_NPAGED_LOOKASIDE_LIST **)(v5 - 16);
+    v8 = *(_NPAGED_LOOKASIDE_LIST **)&v5[-1].Length;
     if ( v8 )
     {
-      v9 = (void *)(v5 - 72);
-      if ( (*(_DWORD *)(v5 - 24) & 0x40) != 0 )
+      p_Buffer = &v5[-5].Buffer;
+      if ( ((__int64)v5[-2].Buffer & 0x40) != 0 )
       {
-        ExFreeToNPagedLookasideList(v8, v9);
+        ExFreeToNPagedLookasideList(v8, p_Buffer);
       }
       else
       {
-        ExFreeToPagedLookasideList((PPAGED_LOOKASIDE_LIST)v8, v9);
+        ExFreeToPagedLookasideList((PPAGED_LOOKASIDE_LIST)v8, p_Buffer);
       }
     }
     else
     {
-      ExFreePoolWithTag((PVOID)(v5 - 72), 0);
+      ExFreePoolWithTag(&v5[-5].Buffer, 0);
     }
-    if ( v6 )
+    if ( Buffer )
     {
-      guard_dispatch_icall_no_overrides(v6);
+      guard_dispatch_icall_no_overrides(Buffer);
     }
   }
   if ( (EcpList->Flags & 4) != 0 )

@@ -8,22 +8,22 @@
  */
 
 char *__fastcall std::vector<CLockedList_UniqueValuesOnly<CDuckingNotification,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<CDuckingNotification,0>::LockedListEntry>>::emplace_back<CDuckingNotification &,int>(
-        __int64 a1,
+        _RTL_CRITICAL_SECTION *a1,
         const struct CDuckingNotification *a2,
         int *a3)
 {
-  if ( *(_QWORD *)(a1 + 8) == *(_QWORD *)(a1 + 16) )
+  if ( *(HANDLE *)&a1->LockCount == a1->OwningThread )
   {
     return std::vector<CLockedList_UniqueValuesOnly<CDuckingNotification,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<CDuckingNotification,0>::LockedListEntry>>::_Emplace_reallocate<CDuckingNotification &,int>(
-             a1,
-             *(struct CDuckingNotification **)(a1 + 8),
+             (__int64)a1,
+             *(struct CDuckingNotification **)&a1->LockCount,
              a2,
              a3);
   }
   else
   {
     return (char *)std::vector<CLockedList_UniqueValuesOnly<CDuckingNotification,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<CDuckingNotification,0>::LockedListEntry>>::_Emplace_back_with_unused_capacity<CDuckingNotification &,int>(
-                     a1,
+                     (__int64)a1,
                      a2,
                      a3);
   }

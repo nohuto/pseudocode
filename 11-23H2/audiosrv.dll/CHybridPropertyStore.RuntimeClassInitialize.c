@@ -55,7 +55,7 @@ LABEL_3:
         std::vector<_tagpropertykey>::_Emplace_reallocate<_tagpropertykey const &>(
           (const void **)this + 4,
           (_BYTE *)v14,
-          (__int64)v13);
+          v13);
       }
       catch ( std::bad_alloc )
       {

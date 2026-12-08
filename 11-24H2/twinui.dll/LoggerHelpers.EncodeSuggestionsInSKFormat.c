@@ -86,7 +86,7 @@ __int64 __fastcall LoggerHelpers::EncodeSuggestionsInSKFormat(
               v16 = -1LL;
               v17 = -1LL;
               v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                      (__int64 *)v18,
+                      (RTL_SRWLOCK *)v18,
                       v15);
               v10 = *(_QWORD *)v15;
               QSFromSuggestionAtIndex = v13;

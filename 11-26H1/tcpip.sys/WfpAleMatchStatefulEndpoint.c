@@ -395,7 +395,7 @@ LABEL_16:
       v62 = a7;
       goto LABEL_90;
     }
-    if ( !a11 && (*(_BYTE *)(*(_QWORD *)a14 + 492LL) & 8) == 0 && !HasPrefix(v75, **(_BYTE ***)(v69 + 16), a12) )
+    if ( !a11 && (*(_BYTE *)(*(_QWORD *)a14 + 492LL) & 8) == 0 && !HasPrefix(v75, **(IN6_ADDR ***)(v69 + 16), a12) )
     {
       v62 = a7;
       if ( a7 == 17152 )

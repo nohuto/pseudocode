@@ -10,77 +10,79 @@
  *     RtlGetInterruptTimePrecise
  */
 
-__int64 __fastcall PpmUpdateIdleVeto(char a1, unsigned int a2, __int64 a3, _BYTE *a4)
+__int64 __fastcall PpmUpdateIdleVeto(char a1, unsigned int a2, _PPM_VETO_ACCOUNTING *a3, _BYTE *a4)
 {
-  __int64 v7; // rdx
-  _QWORD *v8; // rsi
-  _DWORD *v9; // rbx
-  _DWORD *Pool2; // rbx
+  _PPM_VETO_ENTRY *PreallocatedVetoList; // rdx
+  _LIST_ENTRY *p_VetoListHead; // rsi
+  struct _LIST_ENTRY *Flink; // rbx
+  _PPM_VETO_ENTRY *Pool2; // rbx
   ULONGLONG v11; // rax
-  _QWORD *v12; // rax
-  __int64 v14; // rax
-  _QWORD *v15; // rcx
+  struct _LIST_ENTRY *v12; // rax
+  struct _LIST_ENTRY *v14; // rax
+  struct _LIST_ENTRY *Blink; // rcx
   ULONGLONG InterruptTimePrecise; // rcx
-  __int64 v17; // rax
-  int v19; // eax
+  struct _LIST_ENTRY *v17; // rax
+  int Flink_high; // eax
   LARGE_INTEGER PerformanceCounter; // [rsp+58h] [rbp+20h] BYREF
 
   *a4 = 0;
   if ( a2 )
   {
-    v7 = *(_QWORD *)(a3 + 32);
-    v8 = (_QWORD *)(a3 + 8);
-    v9 = *(_DWORD **)(a3 + 8);
+    PreallocatedVetoList = a3->PreallocatedVetoList;
+    p_VetoListHead = &a3->VetoListHead;
+    Flink = a3->VetoListHead.Flink;
     if ( !a1 )
     {
       while ( 1 )
       {
-        if ( v9 == (_DWORD *)v8 )
+        if ( Flink == p_VetoListHead )
         {
           return 3221225485LL;
         }
-        if ( v9[4] == a2 )
+        if ( LODWORD(Flink[1].Flink) == a2 )
         {
           break;
         }
-        v9 = *(_DWORD **)v9;
+        Flink = Flink->Flink;
       }
-      if ( v9[5]-- != 1 )
+      if ( HIDWORD(Flink[1].Flink)-- != 1 )
       {
         return 0LL;
       }
-      v14 = *(_QWORD *)v9;
-      if ( *(_DWORD **)(*(_QWORD *)v9 + 8LL) == v9 )
+      v14 = Flink->Flink;
+      if ( Flink->Flink->Blink == Flink )
       {
-        v15 = (_QWORD *)*((_QWORD *)v9 + 1);
-        if ( (_DWORD *)*v15 == v9 )
+        Blink = Flink->Blink;
+        if ( Blink->Flink == Flink )
         {
-          *v15 = v14;
-          *(_QWORD *)(v14 + 8) = v15;
-          if ( v7 )
+          Blink->Flink = v14;
+          v14->Blink = Blink;
+          if ( PreallocatedVetoList )
           {
-            *(_OWORD *)v9 = 0LL;
+            *Flink = 0LL;
             InterruptTimePrecise = RtlGetInterruptTimePrecise(&PerformanceCounter);
-            *((_QWORD *)v9 + 5) += InterruptTimePrecise - *((_QWORD *)v9 + 4);
-            v17 = *((_QWORD *)v9 + 6);
-            *((_QWORD *)v9 + 4) = 0LL;
+            Flink[2].Blink = (struct _LIST_ENTRY *)((char *)Flink[2].Blink
+                                                  + InterruptTimePrecise
+                                                  - (unsigned __int64)Flink[2].Flink);
+            v17 = Flink[3].Flink;
+            Flink[2].Flink = 0LL;
             if ( v17 )
             {
-              *((_QWORD *)v9 + 6) = 0LL;
-              *((_QWORD *)v9 + 7) += InterruptTimePrecise - v17;
+              Flink[3].Flink = 0LL;
+              Flink[3].Blink = (struct _LIST_ENTRY *)((char *)Flink[3].Blink + InterruptTimePrecise - (_QWORD)v17);
             }
-            if ( *(_BYTE *)(a3 + 25) )
+            if ( a3->BlocksDrips )
             {
               PopUpdateNonAttributedCpuTimeReference(0);
             }
           }
           else
           {
-            ExFreePoolWithTag(v9, 'iMPP');
+            ExFreePoolWithTag(Flink, 'iMPP');
           }
-          if ( (_QWORD *)*v8 == v8 )
+          if ( p_VetoListHead->Flink == p_VetoListHead )
           {
-            _InterlockedAnd((volatile signed __int32 *)a3, 0xFFFFFFFE);
+            _InterlockedAnd(&a3->VetoPresent, 0xFFFFFFFE);
             *a4 = 1;
           }
           return 0LL;
@@ -89,56 +91,56 @@ __int64 __fastcall PpmUpdateIdleVeto(char a1, unsigned int a2, __int64 a3, _BYTE
 LABEL_13:
       __fastfail(3u);
     }
-    while ( v9 != (_DWORD *)v8 )
+    while ( Flink != p_VetoListHead )
     {
-      if ( v9[4] == a2 )
+      if ( LODWORD(Flink[1].Flink) == a2 )
       {
-        v19 = v9[5];
-        if ( v19 == -1 )
+        Flink_high = HIDWORD(Flink[1].Flink);
+        if ( Flink_high == -1 )
         {
           return 3221225621LL;
         }
-        v9[5] = v19 + 1;
+        HIDWORD(Flink[1].Flink) = Flink_high + 1;
         return 0LL;
       }
-      v9 = *(_DWORD **)v9;
+      Flink = Flink->Flink;
     }
-    if ( !v7 )
+    if ( !PreallocatedVetoList )
     {
-      Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x40uLL, 'iMPP');
+      Pool2 = (_PPM_VETO_ENTRY *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x40uLL, 'iMPP');
       if ( !Pool2 )
       {
         return 3221225626LL;
       }
 LABEL_10:
-      Pool2[4] = a2;
-      Pool2[5] = 1;
-      if ( (_QWORD *)*v8 == v8 )
+      Pool2->VetoReason = a2;
+      Pool2->ReferenceCount = 1;
+      if ( p_VetoListHead->Flink == p_VetoListHead )
       {
-        _InterlockedOr((volatile signed __int32 *)a3, 1u);
+        _InterlockedOr(&a3->VetoPresent, 1u);
         *a4 = 1;
       }
-      v12 = *(_QWORD **)(a3 + 16);
-      if ( (_QWORD *)*v12 == v8 )
+      v12 = a3->VetoListHead.Blink;
+      if ( v12->Flink == p_VetoListHead )
       {
-        *(_QWORD *)Pool2 = v8;
-        *((_QWORD *)Pool2 + 1) = v12;
-        *v12 = Pool2;
-        *(_QWORD *)(a3 + 16) = Pool2;
+        Pool2->Link.Flink = p_VetoListHead;
+        Pool2->Link.Blink = v12;
+        v12->Flink = &Pool2->Link;
+        a3->VetoListHead.Blink = &Pool2->Link;
         return 0LL;
       }
       goto LABEL_13;
     }
-    if ( a2 <= *(_DWORD *)(a3 + 28) )
+    if ( a2 <= a3->PreallocatedVetoCount )
     {
-      Pool2 = (_DWORD *)(v7 + ((unsigned __int64)(a2 - 1) << 6));
+      Pool2 = &PreallocatedVetoList[(unsigned __int64)(a2 - 1)];
       v11 = RtlGetInterruptTimePrecise(&PerformanceCounter);
-      *((_QWORD *)Pool2 + 4) = v11;
-      if ( !*(_BYTE *)(a3 + 24) )
+      Pool2->LastActivationTime = v11;
+      if ( !a3->CsAccountingBlocks )
       {
-        *((_QWORD *)Pool2 + 6) = v11;
+        Pool2->CsActivationTime = v11;
       }
-      if ( *(_BYTE *)(a3 + 25) )
+      if ( a3->BlocksDrips )
       {
         PopUpdateNonAttributedCpuTimeReference(1);
       }

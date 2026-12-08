@@ -1845,7 +1845,7 @@ LABEL_469:
               }
               v240 = DXGCONTEXT::SubmitPresent(
                        this,
-                       (struct _D3DKMT_PRESENT *)a2,
+                       (const struct _D3DKMT_PRESENT *)a2,
                        *((struct DXGHWQUEUE ***)a2 + 188),
                        *((_DWORD *)a2 + 23),
                        v398,
@@ -2253,7 +2253,7 @@ LABEL_582:
                   *((_DWORD *)v8 + 29) = v308;
                   v331 = DXGCONTEXT::SubmitPresent(
                            this,
-                           (struct _D3DKMT_PRESENT *)a2,
+                           (const struct _D3DKMT_PRESENT *)a2,
                            *((struct DXGHWQUEUE ***)a2 + 188),
                            *((_DWORD *)a2 + 23),
                            v398,
@@ -3400,7 +3400,7 @@ LABEL_243:
 LABEL_279:
       LODWORD(v10) = DXGCONTEXT::SubmitPresent(
                        this,
-                       (struct _D3DKMT_PRESENT *)a2,
+                       (const struct _D3DKMT_PRESENT *)a2,
                        *((struct DXGHWQUEUE ***)a2 + 188),
                        *((_DWORD *)a2 + 23),
                        v398,

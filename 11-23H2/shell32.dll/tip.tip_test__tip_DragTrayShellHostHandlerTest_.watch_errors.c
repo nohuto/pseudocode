@@ -21,6 +21,6 @@ __int64 __fastcall tip::tip_test<_tip_DragTrayShellHostHandlerTest>::watch_error
     (struct wil::details::IFailureCallback *)a2,
     0LL,
     *v3 != 0LL);
-  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)(a2 + 48), v3);
+  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)(a2 + 48), v3);
   return a2;
 }

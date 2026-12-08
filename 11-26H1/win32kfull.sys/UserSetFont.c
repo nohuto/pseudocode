@@ -21,7 +21,7 @@ struct HLFONT__ *__fastcall UserSetFont(struct _UNICODE_STRING *a1, _OWORD *a2, 
   __int64 v11; // rcx
   struct HLFONT__ *v12; // rdi
 
-  result = CreateFontFromUserProfile(a1, a2, a3);
+  result = CreateFontFromUserProfile(a1, (struct tagLOGFONTW *)a2, a3);
   v8 = result;
   if ( result )
   {

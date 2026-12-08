@@ -10,10 +10,10 @@
  *     <none>
  */
 
-unsigned __int8 __fastcall KiSetDebuggerOwner(__int64 a1)
+unsigned __int8 __fastcall KiSetDebuggerOwner(struct _KPRCB *a1)
 {
-  volatile unsigned __int8 result; // al
-  __int64 v2; // rdx
+  unsigned __int8 result; // al
+  struct _KPRCB *v2; // rdx
 
   result = KiDebuggerIsStallOwner;
   if ( KiDebuggerIsStallOwner
@@ -25,13 +25,13 @@ unsigned __int8 __fastcall KiSetDebuggerOwner(__int64 a1)
   }
   else
   {
-    v2 = qword_140FC3D48;
-    if ( *(_DWORD *)(a1 + 36) )
+    v2 = (struct _KPRCB *)qword_140FC3D48;
+    if ( a1->Number )
     {
-      v2 = KiProcessorBlock[0];
+      v2 = (struct _KPRCB *)KiProcessorBlock[0];
     }
   }
-  KiFreezeStallOwner = v2;
-  _InterlockedExchange64(&KiDebuggerOwner, a1);
+  KiFreezeStallOwner = (__int64)v2;
+  _InterlockedExchange64(&KiDebuggerOwner, (__int64)a1);
   return result;
 }

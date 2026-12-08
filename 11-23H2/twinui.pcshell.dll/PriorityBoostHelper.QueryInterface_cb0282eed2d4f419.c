@@ -12,7 +12,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall PriorityBoostHelper::QueryInterface(PriorityBoostHelper *this, struct _GUID *a2, void **a3)
+__int64 __fastcall PriorityBoostHelper::QueryInterface(PriorityBoostHelper *this, const struct _GUID *a2, void **a3)
 {
   _DWORD *v3; // rcx
   _QWORD *v4; // r8

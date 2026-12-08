@@ -16,10 +16,9 @@ __int64 __fastcall InitDisplayBrokerMessage_DispBroker::AlpcDatagram_1___lambda_
   __int64 result; // rax
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
+  __int64 v7; // rcx
   __int64 v8; // rcx
-  __int64 v9; // rcx
-  int v10; // ecx
+  int v9; // ecx
 
   memset(a1, 0, 0x60uLL);
   a1[10] = 1;
@@ -33,12 +32,12 @@ __int64 __fastcall InitDisplayBrokerMessage_DispBroker::AlpcDatagram_1___lambda_
     }
     *a1 = 6291512;
     *((_WORD *)a1 + 2) = 0x8000;
-    v8 = *(unsigned int *)(W32GetUserSessionState(v6, v5, v7) + 70124);
-    a1[20] = v8;
-    a1[21] = (unsigned int)IsRemoteConnection(v8);
-    v10 = *(_DWORD *)(W32GetUserGdiSessionState(v9) + 28);
+    v7 = *(unsigned int *)(W32GetUserSessionState(v6, v5) + 70124);
+    a1[20] = v7;
+    a1[21] = (unsigned int)IsRemoteConnection(v7);
+    v9 = *(_DWORD *)(W32GetUserGdiSessionState(v8) + 28);
     result = 0LL;
-    a1[22] = v10;
+    a1[22] = v9;
   }
   return result;
 }

@@ -45,7 +45,7 @@ __int64 __fastcall RaDriverSystemControlIrp(_QWORD *a1, __int64 a2)
   }
   else
   {
-    result = RaInsertDFxQueue(a1, a2);
+    result = RaInsertDFxQueue(a1, (PIRP)a2);
     if ( !(_DWORD)result )
     {
       return 259LL;

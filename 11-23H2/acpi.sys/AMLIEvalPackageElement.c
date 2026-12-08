@@ -19,7 +19,7 @@
 
 __int64 __fastcall AMLIEvalPackageElement(__int64 *a1, unsigned int a2, __int64 a3)
 {
-  unsigned __int64 v5; // rbp
+  const void *v5; // rbp
   __int64 v6; // rcx
   unsigned int v7; // ebx
   __int64 BaseObject; // rdi
@@ -36,8 +36,8 @@ __int64 __fastcall AMLIEvalPackageElement(__int64 *a1, unsigned int a2, __int64 
   __int64 v20; // [rsp+50h] [rbp-18h] BYREF
 
   dword_1C006F938 = 0;
-  v5 = a2;
-  pszDest = 0;
+  v5 = (const void *)a2;
+  pszDest[0] = 0;
   if ( (gDebugger & 0x1000) != 0 )
   {
     ConPrintf("\nProcess AML Debugger Request.\n");
@@ -65,7 +65,7 @@ __int64 __fastcall AMLIEvalPackageElement(__int64 *a1, unsigned int a2, __int64 
     {
       v11 = (const __int64 *)ObjectPath;
     }
-    PrintDebugMessage(46, CurrentThread, v11, (const void *)v5, 0LL);
+    PrintDebugMessage(46, CurrentThread, v11, v5, 0LL);
     if ( v12 )
     {
       ExFreePoolWithTag(v12, 0);
@@ -95,7 +95,7 @@ LABEL_19:
     {
       v15 = (unsigned int **)&v20;
 LABEL_17:
-      v7 = EvalPackageElement(*v15, v5, a3);
+      v7 = EvalPackageElement(*v15, (unsigned int)v5, a3);
       goto LABEL_20;
     }
     v7 = -1072431095;

@@ -15,10 +15,10 @@ __int64 __fastcall CGeometry2DGroup::GetTextureBounds(__int64 a1, __int64 a2)
   __int64 **i; // rsi
   __int64 *v7; // rcx
   __int64 v8; // rax
-  __int128 v9; // xmm0
+  _EVENT_DATA_DESCRIPTOR v9; // xmm0
   __int64 result; // rax
-  __int128 v11; // [rsp+20h] [rbp-48h] BYREF
-  __int128 v12; // [rsp+30h] [rbp-38h] BYREF
+  unsigned __int128 v11; // [rsp+20h] [rbp-48h] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+30h] [rbp-38h] BYREF
 
   v2 = *(_DWORD *)(a1 + 32);
   *(_DWORD *)(a1 + 32) = v2 ^ ((unsigned __int8)v2 ^ (unsigned __int8)(v2 + 2)) & 6;
@@ -35,13 +35,15 @@ __int64 __fastcall CGeometry2DGroup::GetTextureBounds(__int64 a1, __int64 a2)
         {
           v8 = *v7;
           v12 = 0LL;
-          (*(void (__fastcall **)(__int64 *, __int128 *))(v8 + 208))(v7, &v12);
-          TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)&v11, (float *)&v12);
+          (*(void (__fastcall **)(__int64 *, _EVENT_DATA_DESCRIPTOR *))(v8 + 208))(v7, &v12);
+          TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+            (_EVENT_DATA_DESCRIPTOR *)&v11,
+            &v12);
         }
       }
-      v9 = v11;
+      v9 = (_EVENT_DATA_DESCRIPTOR)v11;
       *(_DWORD *)(a1 + 168) &= ~1u;
-      *(_OWORD *)(a1 + 152) = v9;
+      *(_EVENT_DATA_DESCRIPTOR *)(a1 + 152) = v9;
     }
     *(_OWORD *)a2 = *(_OWORD *)(a1 + 152);
   }

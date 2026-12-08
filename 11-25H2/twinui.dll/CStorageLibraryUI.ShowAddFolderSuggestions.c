@@ -109,10 +109,10 @@ __int64 __fastcall CStorageLibraryUI::ShowAddFolderSuggestions(
   wil::details *v74; // [rsp+E0h] [rbp-28h] BYREF
   int v75[2]; // [rsp+E8h] [rbp-20h] BYREF
   IUnknown *v76; // [rsp+F0h] [rbp-18h] BYREF
-  __int64 v77; // [rsp+F8h] [rbp-10h]
+  _DWORD *v77; // [rsp+F8h] [rbp-10h]
   __int64 v78; // [rsp+100h] [rbp-8h]
   HANDLE pHandles; // [rsp+108h] [rbp+0h] BYREF
-  __int64 v80; // [rsp+110h] [rbp+8h]
+  _QWORD *v80; // [rsp+110h] [rbp+8h]
   HSTRING_HEADER v81; // [rsp+118h] [rbp+10h] BYREF
   HSTRING v82; // [rsp+130h] [rbp+28h]
   HSTRING_HEADER v83; // [rsp+138h] [rbp+30h] BYREF
@@ -128,9 +128,9 @@ __int64 __fastcall CStorageLibraryUI::ShowAddFolderSuggestions(
   v76 = a2;
   *(_QWORD *)v75 = a5;
   v8 = a6;
-  v77 = (__int64)a6;
+  v77 = a6;
   v9 = a7;
-  v80 = (__int64)a7;
+  v80 = a7;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_StorageLibraryFolderSuggestionsUX>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_StorageLibraryFolderSuggestionsUX>::GetImpl'::`2'::impl,
     1u,
@@ -265,7 +265,7 @@ LABEL_54:
               v81.Reserved.Reserved1 = 0LL;
               v66 = 0;
               if ( !Windows::Internal::ResourceString::FindAndSize(
-                      &_ImageBase,
+                      (HINSTANCE)&_ImageBase,
                       0x3E3u,
                       v31,
                       (const unsigned __int16 **)&v81,
@@ -393,7 +393,7 @@ LABEL_54:
                         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v61);
                         goto LABEL_53;
                       }
-                      v8 = (_DWORD *)v77;
+                      v8 = v77;
                     }
                     dwindex = 0;
                     v51 = v78;
@@ -444,7 +444,7 @@ LABEL_54:
                           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v61);
                           goto LABEL_53;
                         }
-                        v56 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v67 + 64LL))(v67, v80);
+                        v56 = (*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v67 + 64LL))(v67, v80);
                         v16 = v56;
                         if ( v56 < 0 )
                         {

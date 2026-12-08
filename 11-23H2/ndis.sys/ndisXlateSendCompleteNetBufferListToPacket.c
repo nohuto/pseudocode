@@ -25,7 +25,7 @@ void __fastcall ndisXlateSendCompleteNetBufferListToPacket(
   NDIS_STACK_RESERVED_FROM_PACKET(v4, &v6);
   *(_QWORD *)v6 = 1297040182LL;
   (*a2)->Private.NdisPacketFlags &= 0xC0u;
-  ndisCopyNBLInfoToPacket((__int64)a1, (__int64)*a2, 1);
+  ndisCopyNBLInfoToPacket(a1, (__int64)*a2, 1);
   if ( *(int *)ndisNblTrackerMode >= 3 )
   {
     ndisNblTrackerRecordEventInternal(a1, 0LL, 0x16u, (unsigned __int64)a2, 0);

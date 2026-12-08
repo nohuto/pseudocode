@@ -15,10 +15,10 @@
 
 __int64 __fastcall CBrowserProgressAggregator::Register(
         CBrowserProgressAggregator *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         unsigned int *a3)
 {
-  int v6; // ebx
+  unsigned int v6; // ebx
   HWND v7; // rcx
   HDSA v8; // rax
   unsigned int v9; // esi
@@ -33,7 +33,7 @@ __int64 __fastcall CBrowserProgressAggregator::Register(
   __int64 v18; // r8
   __int64 v19; // r9
   struct _GUID v20; // xmm0
-  int v22; // [rsp+40h] [rbp-49h] BYREF
+  unsigned int v22; // [rsp+40h] [rbp-49h] BYREF
   CBrowserProgressAggregator *v23; // [rsp+48h] [rbp-41h] BYREF
   struct _GUID *v24; // [rsp+50h] [rbp-39h] BYREF
   struct _GUID v25; // [rsp+58h] [rbp-31h] BYREF

@@ -47,7 +47,7 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorCapitalizationReadingSett
       v5 = pvData;
     }
     *((_QWORD *)this + 41) = v5;
-    v12 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&unk_1803A4BD0 + 40 * v5);
+    v12 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&byte_1803A4BD0[40 * v5]);
     result = SystemSettings::DataModel::PropValueHelper::CreateString(v12, a2);
   }
   catch ( ... )

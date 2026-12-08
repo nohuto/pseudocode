@@ -38,7 +38,7 @@ unsigned __int64 __fastcall RtlpLocalInfoAllocFromCache(__int64 a1, char a2)
   int ClearBitAndSet; // eax
   unsigned __int64 v19; // r8
   signed __int64 v20; // rdi
-  __int64 *v21; // rax
+  __int64 v21; // rax
   __int64 *v22; // r15
   unsigned int v23; // ebp
   volatile signed __int64 *v24; // rsi
@@ -55,7 +55,7 @@ unsigned __int64 __fastcall RtlpLocalInfoAllocFromCache(__int64 a1, char a2)
   __int64 v35; // rcx
   int v36; // ebp
   signed __int64 v37; // rbx
-  _QWORD *v38; // r15
+  _SLIST_ENTRY *v38; // r15
   _SLIST_HEADER *v39; // r12
   PSLIST_ENTRY v40; // rsi
   __int128 *v41; // rcx
@@ -184,10 +184,10 @@ LABEL_33:
     {
       v20 = 0LL;
 LABEL_35:
-      v21 = (__int64 *)(a1 + 16);
+      v21 = a1 + 16;
       while ( 1 )
       {
-        v22 = v21;
+        v22 = (__int64 *)v21;
         v23 = 0;
         v24 = 0LL;
         do
@@ -248,7 +248,7 @@ LABEL_35:
           break;
         }
         v2 = 0;
-        v21 = (__int64 *)(a1 + 16);
+        v21 = a1 + 16;
         if ( v31 )
         {
           RtlpInterlockedPushEntrySList((__int128 *)v29, (_QWORD *)(v31 + 48));
@@ -319,7 +319,7 @@ LABEL_70:
         v37 = (signed __int64)v40;
         if ( !v36 )
         {
-          v38 = &v40->Next;
+          v38 = v40;
         }
         ++v36;
       }

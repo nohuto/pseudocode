@@ -17,7 +17,7 @@ void _UpdateSIDsOnLibraries(void)
   __int64 v0; // rdx
   __int64 v1; // rcx
   __int64 v2; // rcx
-  void *v3; // [rsp+30h] [rbp-40h] BYREF
+  struct IUnknown *v3; // [rsp+30h] [rbp-40h] BYREF
   __int64 v4; // [rsp+38h] [rbp-38h] BYREF
   LPBC v5; // [rsp+40h] [rbp-30h] BYREF
   LPITEMIDLIST pidl; // [rsp+48h] [rbp-28h] BYREF
@@ -70,7 +70,7 @@ void _UpdateSIDsOnLibraries(void)
                   ILFree(pidl) )
             {
               v3 = 0LL;
-              if ( (*(int (__fastcall **)(__int64, LPITEMIDLIST, LPBC, GUID *, void **))(*(_QWORD *)v4 + 40LL))(
+              if ( (*(int (__fastcall **)(__int64, LPITEMIDLIST, LPBC, GUID *, struct IUnknown **))(*(_QWORD *)v4 + 40LL))(
                      v4,
                      pidl,
                      v5,
@@ -79,7 +79,7 @@ void _UpdateSIDsOnLibraries(void)
               {
                 ResetLibraryLocationTarget(v2, (__int64)v3);
                 TagLibraryWithUserSID(v3, 0);
-                (*(void (__fastcall **)(void *))(*(_QWORD *)v3 + 16LL))(v3);
+                ((void (__fastcall *)(struct IUnknown *))v3->lpVtbl->Release)(v3);
               }
             }
             SHRegSetBOOL(

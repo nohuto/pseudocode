@@ -22,7 +22,7 @@
 __int64 __fastcall xxxFlashWindow(struct tagWND *a1, __int64 a2, unsigned int a3)
 {
   unsigned int v4; // r15d
-  unsigned int v5; // edi
+  int v5; // edi
   __int64 UserSessionState; // rax
   unsigned int Prop; // eax
   __int64 v9; // rdx
@@ -31,11 +31,11 @@ __int64 __fastcall xxxFlashWindow(struct tagWND *a1, __int64 a2, unsigned int a3
   unsigned int v12; // edi
   __int64 v13; // rdx
   __int64 v14; // rcx
-  BOOL v15; // r14d
+  _BOOL8 v15; // r14
   __int64 v16; // rdx
   __int64 v17; // rcx
   __int64 v18; // r12
-  unsigned int v19; // ebp
+  BOOL v19; // ebp
   __int64 v20; // rax
   __int64 v22; // rdx
   __int64 v23; // rcx
@@ -56,8 +56,8 @@ __int64 __fastcall xxxFlashWindow(struct tagWND *a1, __int64 a2, unsigned int a3
 LABEL_7:
     v12 = 0;
 LABEL_8:
-    v15 = *(_QWORD *)(W32GetUserSessionState(v10, v9) + 20056)
-       && *(struct tagWND **)(*(_QWORD *)(W32GetUserSessionState(v14, v13) + 20056) + 144LL) == a1;
+    LODWORD(v15) = *(_QWORD *)(W32GetUserSessionState(v10, v9) + 20056)
+                && *(struct tagWND **)(*(_QWORD *)(W32GetUserSessionState(v14, v13) + 20056) + 144LL) == a1;
     goto LABEL_11;
   }
   if ( Prop )
@@ -100,7 +100,7 @@ LABEL_15:
     goto LABEL_16;
   }
 LABEL_11:
-  xxxSendTransformableMessageTimeout(a1, 0x86u, 0, 100, (__int64)&v27, 1, 0);
+  xxxSendTransformableMessageTimeout((_SLIST_HEADER **)a1, 134LL, v15, 0LL, 0, 0x64u, (unsigned __int64 *)&v27, 1, 0);
   if ( v12 )
   {
     goto LABEL_15;
@@ -118,7 +118,7 @@ LABEL_16:
       v19 = v12 != 0 && v15;
     }
     xxxCallHook(6LL, *(_QWORD *)a1, v19, 10);
-    PostShellHookMessagesEx((LastWokenThread *)(v19 != 0 ? 32774 : 6), v18);
+    PostShellHookMessagesEx((LastWokenThread *)(v19 ? 32774 : 6), v18);
   }
   if ( !v12 )
   {

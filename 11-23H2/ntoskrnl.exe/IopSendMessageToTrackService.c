@@ -21,16 +21,16 @@ NTSTATUS __fastcall IopSendMessageToTrackService(__int64 a1, _OWORD *a2, __int64
   KPROCESSOR_MODE PreviousMode; // si
   NTSTATUS result; // eax
   NTSTATUS v9; // eax
-  NTSTATUS v10; // ebx
+  int v10; // ebx
   char *Pool2; // rax
   __m256i *v12; // rbx
   unsigned int v13; // eax
   unsigned int v14; // eax
   size_t v15; // r8
-  NTSTATUS v16; // eax
+  int v16; // eax
   unsigned __int64 v17; // [rsp+30h] [rbp-148h] BYREF
   _BYTE v18[40]; // [rsp+40h] [rbp-138h] BYREF
-  int v19; // [rsp+68h] [rbp-110h]
+  NTSTATUS v19; // [rsp+68h] [rbp-110h]
 
   v6 = 0;
   PreviousMode = KeGetCurrentThread()->PreviousMode;
@@ -113,7 +113,7 @@ NTSTATUS __fastcall IopSendMessageToTrackService(__int64 a1, _OWORD *a2, __int64
             0LL,
             256LL);
     v10 = v16;
-    if ( v16 != STATUS_PORT_DISCONNECTED && v16 != STATUS_REQUEST_CANCELED
+    if ( v16 != -1073741769 && v16 != -1073740029
       || (v10 = KeWaitForSingleObject(&IopLinkTrackingPortObject, Executive, PreviousMode, 0, 0LL),
           ObfDereferenceObject(IopLinkTrackingServiceObject),
           IopLinkTrackingServiceObject = 0LL,

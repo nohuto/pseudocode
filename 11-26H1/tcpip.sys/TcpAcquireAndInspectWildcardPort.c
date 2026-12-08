@@ -22,7 +22,7 @@ __int64 __fastcall TcpAcquireAndInspectWildcardPort(__int64 a1)
   ADDRESS_FAMILY v3; // r15
   __int64 v4; // rax
   __int64 v5; // rdi
-  __int64 v6; // rcx
+  SOCKADDR_IN6 *v6; // rcx
   __int16 v7; // si
   __int64 v8; // r9
   __int64 v9; // rax
@@ -48,7 +48,7 @@ __int64 __fastcall TcpAcquireAndInspectWildcardPort(__int64 a1)
   v3 = 23;
   v4 = 192LL;
   v5 = *(_QWORD *)(v1 + 64);
-  v6 = v1 + 184;
+  v6 = (SOCKADDR_IN6 *)(v1 + 184);
   v7 = *(_WORD *)(v1 + 186);
   v8 = *(_QWORD *)(a1 + 24);
   if ( *(_WORD *)(v1 + 184) != 23 )

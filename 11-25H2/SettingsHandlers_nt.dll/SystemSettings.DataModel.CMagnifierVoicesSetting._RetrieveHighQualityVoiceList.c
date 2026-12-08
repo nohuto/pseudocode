@@ -273,7 +273,7 @@ __int64 __fastcall SystemSettings::DataModel::CMagnifierVoicesSetting::_Retrieve
       std::wstring::wstring(v46, v30);
       std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::insert(
         (float *)v43,
-        (__int64)&hstringHeader,
+        &hstringHeader,
         v46);
       std::wstring::_Tidy_deallocate(v46);
     }

@@ -161,7 +161,7 @@ LABEL_14:
   v17 = _InterlockedExchangeAdd64((volatile signed __int64 *)&PspSiloMonitorLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v17 & 2) != 0 && (v17 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PspSiloMonitorLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PspSiloMonitorLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspSiloMonitorLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

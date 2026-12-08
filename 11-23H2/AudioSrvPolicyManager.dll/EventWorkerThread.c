@@ -12,7 +12,7 @@
 __int64 __fastcall EventWorkerThread(LPVOID lpThreadParameter)
 {
   unsigned __int32 v1; // ebx
-  PVOID *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   unsigned __int64 v4; // rbx
   DWORD NumberOfBytesTransferred; // [rsp+48h] [rbp+10h] BYREF
   unsigned __int64 CompletionKey; // [rsp+50h] [rbp+18h] BYREF
@@ -21,17 +21,17 @@ __int64 __fastcall EventWorkerThread(LPVOID lpThreadParameter)
   v1 = CoInitializeEx(0LL, 0);
   if ( v1 )
   {
-    v2 = (PVOID *)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control )
+    v2 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
-      if ( (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, &WPP_8977315b00a139d0330214b964f44515_Traceguids);
-        v2 = (PVOID *)WPP_GLOBAL_Control;
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_8977315b00a139d0330214b964f44515_Traceguids);
+        v2 = WPP_GLOBAL_Control;
       }
-      if ( v2 != &WPP_GLOBAL_Control && (*((_DWORD *)v2 + 7) & 0x40000000) != 0 && *((_BYTE *)v2 + 25) >= 2u )
+      if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x40000000) != 0 && v2->Level >= 2u )
       {
-        WPP_SF_d((TRACEHANDLE)v2[2], 0xBu, &WPP_8977315b00a139d0330214b964f44515_Traceguids, v1);
+        WPP_SF_d(v2->Logger, 0xBu, &WPP_8977315b00a139d0330214b964f44515_Traceguids, v1);
       }
     }
     AudPolicyLogError("EventWorkerThread", 136, v1);

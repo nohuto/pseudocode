@@ -74,7 +74,7 @@ __int64 __fastcall CTaskbandPin::_GetApplication(
           ppv = 0LL;
           *a4 = v14;
         }
-        SafeRelease<IViewSettings>((__int64 *)&ppv);
+        SafeRelease<IViewSettings>((IUnknown *)&ppv);
         goto LABEL_15;
       }
       ppv = 0LL;
@@ -95,7 +95,7 @@ __int64 __fastcall CTaskbandPin::_GetApplication(
           ppv = 0LL;
           *a4 = v19;
         }
-        SafeRelease<IViewSettings>((__int64 *)&ppv);
+        SafeRelease<IViewSettings>((IUnknown *)&ppv);
         if ( AppID >= 0 )
         {
           if ( !a5 || (AppID = GenerateAppID(pszPath, 0LL, 0LL, a5), AppID >= 0) )
@@ -109,7 +109,7 @@ LABEL_15:
           }
           if ( a4 )
           {
-            SafeRelease<IViewSettings>((__int64 *)a4);
+            SafeRelease<IViewSettings>((IUnknown *)a4);
           }
         }
       }

@@ -49,7 +49,7 @@ __int64 __fastcall AppViewDataSourceAdapter::RuntimeClassInitialize(
   int v24; // [rsp+20h] [rbp-68h]
   const wchar_t *v25; // [rsp+30h] [rbp-58h] BYREF
   __int64 v26; // [rsp+38h] [rbp-50h] BYREF
-  __int64 v27; // [rsp+40h] [rbp-48h] BYREF
+  RTL_SRWLOCK v27; // [rsp+40h] [rbp-48h] BYREF
   __int64 v28; // [rsp+48h] [rbp-40h]
   __int64 v29; // [rsp+50h] [rbp-38h] BYREF
   __int64 v30[6]; // [rsp+58h] [rbp-30h] BYREF
@@ -106,8 +106,8 @@ __int64 __fastcall AppViewDataSourceAdapter::RuntimeClassInitialize(
     }
     if ( (*(_BYTE *)(a1 + 208) & 2) != 0 && *v15 )
     {
-      v27 = a1;
-      v17 = wil::com_weak_query_failfast<AppViewDataSourceAdapter *>(&v29, &v27);
+      v27.Ptr = (PVOID)a1;
+      v17 = wil::com_weak_query_failfast<AppViewDataSourceAdapter *>(&v29, (__int64 *)&v27);
       v18 = *v17;
       *v17 = 0LL;
       v26 = v18;
@@ -122,10 +122,10 @@ __int64 __fastcall AppViewDataSourceAdapter::RuntimeClassInitialize(
       v21 = (void *)*v20;
       *v20 = 0LL;
       v28 = v20[1];
-      v27 = 0LL;
+      v27.Ptr = 0LL;
       v32 = v21;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v27, (__int64 *)(a1 + 248));
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 248), (__int64 *)&v32);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v27, (struct IUnknown *)(a1 + 248));
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 248), (struct IUnknown *)&v32);
       if ( v32 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v32);
@@ -133,7 +133,7 @@ __int64 __fastcall AppViewDataSourceAdapter::RuntimeClassInitialize(
       v22 = v28;
       v28 = *(_QWORD *)(a1 + 256);
       *(_QWORD *)(a1 + 256) = v22;
-      __1__event_revoker_UIWindowTabExtension_Shell_UI_Internal_Windows_winrt___MP8type___abi_UIWindowTabExtension_Shell_UI_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAA_XZ(&v27);
+      __1__event_revoker_UIWindowTabExtension_Shell_UI_Internal_Windows_winrt___MP8type___abi_UIWindowTabExtension_Shell_UI_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAA_XZ((__int64 *)&v27);
       __1__event_revoker_UIWindowTabExtension_Shell_UI_Internal_Windows_winrt___MP8type___abi_UIWindowTabExtension_Shell_UI_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAA_XZ(v30);
       if ( v25 )
       {
@@ -152,7 +152,7 @@ __int64 __fastcall AppViewDataSourceAdapter::RuntimeClassInitialize(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xBA,
-                           (unsigned int)"pcshell\\twinui\\appviewdatasource\\lib\\appviewdatasourceadapter.cpp",
+                           (__int64)"pcshell\\twinui\\appviewdatasource\\lib\\appviewdatasourceadapter.cpp",
                            v16);
   }
   return result;

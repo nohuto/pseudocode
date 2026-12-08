@@ -491,7 +491,7 @@ LABEL_27:
       }
       if ( !v31 )
       {
-        wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v63, (__int64)v66);
+        wil::com_ptr_t<IAudioMediaType,wil::err_returncode_policy>::operator=((__int64 *)&v63, v66);
       }
       if ( v70 )
       {

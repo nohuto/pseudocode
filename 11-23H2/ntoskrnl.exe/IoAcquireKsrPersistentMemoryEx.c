@@ -86,7 +86,7 @@ NTSTATUS IoAcquireKsrPersistentMemoryEx(
   {
     return PipGetPersistentMemory(
              (__int64)DriverObject,
-             (__int64)PhysicalDeviceObject,
+             PhysicalDeviceObject,
              (const void **)PhysicalDeviceId,
              DataTag,
              DataVersion,

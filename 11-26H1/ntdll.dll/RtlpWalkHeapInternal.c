@@ -13,8 +13,8 @@ __int64 __fastcall RtlpWalkHeapInternal(__int64 a1, __int64 a2, char a3)
 {
   if ( *(_DWORD *)(a1 + 16) != -571548178 )
   {
-    return RtlpWalkHeap(a1, a2, a3);
+    return RtlpWalkHeap(a1, (PRTL_HEAP_WALK_ENTRY)a2, a3);
   }
   RtlpEnsureSegHeapLockedForWalk(a1);
-  return RtlpHpHeapWalk(a1, a2, a3);
+  return RtlpHpHeapWalk(a1, (PRTL_HEAP_WALK_ENTRY)a2, a3);
 }

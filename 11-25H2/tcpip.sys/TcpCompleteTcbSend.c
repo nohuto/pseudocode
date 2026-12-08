@@ -16,13 +16,13 @@ void __fastcall TcpCompleteTcbSend(__int64 *Entry)
 {
   _QWORD *v1; // r12
   _QWORD *v2; // r14
-  __int64 (__fastcall *v3)(PVOID); // r15
+  void (__fastcall *v3)(unsigned int *, __int64, __int64); // r15
   __int64 *v5; // rbx
   __int64 v6; // r9
   __int64 *v7; // rsi
   const wchar_t *v8; // rdx
   __int64 *v9; // rbp
-  __int64 (__fastcall *v10)(PVOID); // r9
+  void (__fastcall *v10)(unsigned int *, __int64, __int64); // r9
   __int64 v11; // r8
   volatile signed __int32 *v12; // r14
   unsigned __int64 v13; // rbx
@@ -54,7 +54,7 @@ void __fastcall TcpCompleteTcbSend(__int64 *Entry)
         McTemplateK0pzqqp_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, (__int64)L"normal", (const GUID *)&v19);
       }
     }
-    v10 = (__int64 (__fastcall *)(PVOID))v9[4];
+    v10 = (void (__fastcall *)(unsigned int *, __int64, __int64))v9[4];
     if ( (v7[9] & 8) != 0 )
     {
       if ( v3 != v10 )
@@ -67,7 +67,7 @@ void __fastcall TcpCompleteTcbSend(__int64 *Entry)
           v18 = 0LL;
           v1 = &v18;
         }
-        v3 = (__int64 (__fastcall *)(PVOID))v9[4];
+        v3 = (void (__fastcall *)(unsigned int *, __int64, __int64))v9[4];
       }
       v7[8] -= v7[3];
       *v1 = v7 + 5;
@@ -111,7 +111,7 @@ void __fastcall TcpCompleteTcbSend(__int64 *Entry)
   {
     *v1 = 0LL;
     v14 = v18;
-    v3(v18);
+    ((void (__fastcall *)(_QWORD *))v3)(v18);
     do
     {
       v15 = v14[5];

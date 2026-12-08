@@ -89,11 +89,11 @@ __int64 __fastcall CAutoplayDialog::OnInitDialog(CAutoplayDialog *this)
   v4 = (void *)*((_QWORD *)this + 45);
   *((_DWORD *)this + 74) = 0;
   SetEvent(v4);
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 7), 0xBu, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[1].Logger, 0xBu, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
   }
   if ( *((_QWORD *)this + 55) )
   {
@@ -246,11 +246,11 @@ LABEL_30:
     *((_QWORD *)this + 51),
     1LL,
     (char *)this + 344);
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 7), 0xCu, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids, *v23);
+    WPP_SF_S(WPP_GLOBAL_Control[1].Logger, 0xCu, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids, *v23);
   }
   CAutoplayDialog::_CheckDefaultHandler(this);
   if ( *v23 )
@@ -307,11 +307,11 @@ LABEL_54:
   {
     if ( !*((_DWORD *)this + 100) )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[1].Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 7), 0xDu, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control[1].Logger, 0xDu, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
       }
       *((_DWORD *)this + 74) = (*((_DWORD *)this + 82) & 8) == 0;
       CAutoPlayHandlerChooser::ShowBanner(this, 1);
@@ -329,11 +329,11 @@ LABEL_54:
   {
     McGenEventWrite_EventWriteTransfer(&MICROSOFT_TWINUI_PUBLISHER_Context, &AutoPlay_Prompt_Show_Stop, v6, 1u, &v32);
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 7), 0xEu, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[1].Logger, 0xEu, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
   }
   return 1LL;
 }

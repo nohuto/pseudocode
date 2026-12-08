@@ -42,7 +42,7 @@ _QWORD *__fastcall std::vector<winrt::Windows::Foundation::Uri>::emplace<winrt::
     {
       winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
         (winrt::Windows::Foundation::IUnknown *)v12,
-        a4);
+        (RTL_SRWLOCK *)a4);
       v8 = (winrt::Windows::Foundation::IUnknown *)(v4 - 1);
       v9 = *(v4 - 1);
       *(v4 - 1) = 0LL;

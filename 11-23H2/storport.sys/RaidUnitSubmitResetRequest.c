@@ -97,7 +97,7 @@ LABEL_8:
   {
     v11 = 1;
 LABEL_21:
-    RaidUnitStartDeviceBusy(v10, (__int64)a2, v11);
+    RaidUnitStartDeviceBusy(v10, a2, v11);
     goto LABEL_22;
   }
   if ( !RaidUnitCheckAndAcquirePoFx(a1) )
@@ -132,7 +132,7 @@ LABEL_22:
   *(_QWORD *)(v15 + 8) = Pool;
   *(_QWORD *)v14 = Pool;
   KeReleaseInStackQueuedSpinLock(&LockHandle);
-  RaidUnitStartDeviceBusy(a1, (__int64)a2, 0);
+  RaidUnitStartDeviceBusy(a1, a2, 0);
   ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(a1 + 1784));
   return 259LL;
 }

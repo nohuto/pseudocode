@@ -28,7 +28,7 @@ __int64 __fastcall PiCreateServiceKeyUnderPath(
   int v10; // eax
   unsigned int v11; // ecx
   unsigned int v12; // edx
-  int UnicodeString; // ebx
+  int v13; // ebx
   NTSTATUS v14; // eax
   int ServiceStateSecurityObject; // eax
   __int64 v16; // rdx
@@ -56,26 +56,26 @@ __int64 __fastcall PiCreateServiceKeyUnderPath(
     || (v10 = SourceString->Length, (unsigned __int16)v10 < 2u)
     || !a4 )
   {
-    UnicodeString = -1073741811;
+    v13 = -1073741811;
     goto LABEL_23;
   }
   v11 = Length + 2;
   v12 = v11 + v10;
   if ( v11 + v10 < v11 )
   {
-    UnicodeString = -1073741675;
+    v13 = -1073741675;
     goto LABEL_23;
   }
   if ( v12 > 0xFFFE )
   {
-    UnicodeString = -2147483643;
+    v13 = -2147483643;
     goto LABEL_23;
   }
-  UnicodeString = IopAllocateUnicodeString((__int64)&DestinationString, v12);
-  if ( UnicodeString >= 0 )
+  v13 = IopAllocateUnicodeString(&DestinationString, v12);
+  if ( v13 >= 0 )
   {
-    UnicodeString = RtlUnicodeStringPrintfEx(&DestinationString, 0LL, 0x800u, L"%wZ\\%wZ", SourceString, CreateOptions);
-    if ( UnicodeString >= 0 )
+    v13 = RtlUnicodeStringPrintfEx(&DestinationString, 0LL, 0x800u, L"%wZ\\%wZ", SourceString, CreateOptions);
+    if ( v13 >= 0 )
     {
       ObjectAttributes.RootDirectory = 0LL;
       ObjectAttributes.ObjectName = &DestinationString;
@@ -83,7 +83,7 @@ __int64 __fastcall PiCreateServiceKeyUnderPath(
       ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
       *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
       v14 = ZwOpenKey(&KeyHandle, KEY_CREATE_SUB_KEY, &ObjectAttributes);
-      UnicodeString = v14;
+      v13 = v14;
       if ( v14 != STATUS_OBJECT_NAME_NOT_FOUND )
       {
 LABEL_19:
@@ -97,14 +97,14 @@ LABEL_19:
       }
       ServiceStateSecurityObject = PiAuGetServiceStateSecurityObject(0, &v21);
       v6 = v21;
-      UnicodeString = ServiceStateSecurityObject;
+      v13 = ServiceStateSecurityObject;
       if ( ServiceStateSecurityObject < 0 )
       {
         goto LABEL_23;
       }
       v17 = PiCreateRegistryPath(SourceString, v16, v21, &v20);
       v7 = v20;
-      UnicodeString = v17;
+      v13 = v17;
       if ( v17 == -1073741772 )
       {
         goto LABEL_16;
@@ -118,11 +118,11 @@ LABEL_19:
         ObjectAttributes.ObjectName = CreateOptions;
         ObjectAttributes.SecurityDescriptor = v6;
         v14 = ZwCreateKey(&KeyHandle, KEY_CREATE_SUB_KEY, &ObjectAttributes, 0, 0LL, 0, 0LL);
-        UnicodeString = v14;
+        v13 = v14;
         if ( v14 == STATUS_OBJECT_NAME_NOT_FOUND )
         {
 LABEL_16:
-          UnicodeString = -1073741595;
+          v13 = -1073741595;
           goto LABEL_23;
         }
         goto LABEL_19;
@@ -143,5 +143,5 @@ LABEL_23:
   {
     ExFreePoolWithTag(v6, 0);
   }
-  return (unsigned int)UnicodeString;
+  return (unsigned int)v13;
 }

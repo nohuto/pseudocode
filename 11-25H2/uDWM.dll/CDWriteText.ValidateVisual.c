@@ -56,7 +56,7 @@ __int64 __fastcall CDWriteText::ValidateVisual(CDWriteText *this, __int64 a2, __
       v8 = (unsigned int *)((char *)this + 32);
     }
     v17 = 0LL;
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v17);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v17);
     v9 = CDWriteText::CreateTextBrush(this, &v17);
     v10 = v4;
     if ( v9 < 0 )

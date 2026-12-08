@@ -52,7 +52,7 @@ ULONG_PTR __fastcall PspReferenceSystemDll(__int64 a1)
       ExfReleasePushLockShared((unsigned __int64 *)(a1 + 8));
     }
     KeAbPostRelease(a1 + 8);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
   return v2;
 }

@@ -53,7 +53,7 @@ __int64 __fastcall KiSetPriorityFloor(ULONG_PTR BugCheckParameter1, struct _SING
   *(_DWORD *)(BugCheckParameter1 + 856) |= 1 << v4;
   if ( *(char *)(BugCheckParameter1 + 195) < (int)v4 )
   {
-    KiSetPriorityThread(BugCheckParameter1, a2, v4);
+    KiSetPriorityThread((struct _KTHREAD *)BugCheckParameter1, a2, v4);
     v10 = 1;
   }
   if ( !v7 )

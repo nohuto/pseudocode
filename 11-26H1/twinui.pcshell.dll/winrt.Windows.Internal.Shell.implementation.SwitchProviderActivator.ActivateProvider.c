@@ -69,8 +69,8 @@ _DWORD *__fastcall winrt::Windows::Internal::Shell::implementation::SwitchProvid
   void *Src; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v28; // [rsp+58h] [rbp-A8h] BYREF
   volatile signed __int32 *v29[2]; // [rsp+60h] [rbp-A0h] BYREF
-  volatile signed __int32 *v30; // [rsp+70h] [rbp-90h] BYREF
-  volatile signed __int32 *v31; // [rsp+78h] [rbp-88h] BYREF
+  POINT v30; // [rsp+70h] [rbp-90h] BYREF
+  struct IUnknown v31; // [rsp+78h] [rbp-88h] BYREF
   __int64 v32; // [rsp+80h] [rbp-80h] BYREF
   std::_Ref_count_base *v33[2]; // [rsp+88h] [rbp-78h] BYREF
   __int64 v34; // [rsp+98h] [rbp-68h]
@@ -144,7 +144,7 @@ _DWORD *__fastcall winrt::Windows::Internal::Shell::implementation::SwitchProvid
             (__int64 *)v33,
             (__int64 *)v29);
     wil::com_ptr_t<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>,wil::err_returncode_policy>::operator=(
-      &v30,
+      (volatile signed __int32 **)&v30,
       (volatile signed __int32 **)v14);
     wil::com_ptr_t<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>,wil::err_returncode_policy>((volatile signed __int32 **)v33);
     rclsid = 0LL;
@@ -153,14 +153,14 @@ _DWORD *__fastcall winrt::Windows::Internal::Shell::implementation::SwitchProvid
     v15 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put(&Src);
     StringFromCLSID(&rclsid, (LPOLESTR *)v15);
     v16 = Src;
-    v17 = (__int64 *)tip2::tip_test<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>::ensure_data(&v30);
+    v17 = (__int64 *)tip2::tip_test<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>::ensure_data((volatile signed __int32 **)&v30);
     tip2::test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>::test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>(
       (__int64 *)v29,
       v17);
     std::wstring::operator=((void **)v29[0] + 43, v16);
     tip2::test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>(v29);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&Src);
-    wil::com_ptr_t<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>,wil::err_returncode_policy>(&v30);
+    wil::com_ptr_t<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v30);
   }
   winrt::Windows::Internal::Shell::implementation::ProviderActivator::Activate(
     (winrt::Windows::Internal::Shell::implementation::ProviderActivator *)a1,
@@ -214,7 +214,7 @@ _DWORD *__fastcall winrt::Windows::Internal::Shell::implementation::SwitchProvid
   (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a1 + 56LL))(a1, &v40);
   v29[0] = 0LL;
   v23 = MonitorFromPoint(0LL, 1u);
-  LODWORD(v30) = 2;
+  v30.x = 2;
   *(_QWORD *)&pExceptionObject.Data1 = v37;
   LODWORD(Src) = 0;
   winrt::hstring::hstring((winrt::hstring *)v29, (const struct winrt::hstring *)&v31);
@@ -227,14 +227,14 @@ _DWORD *__fastcall winrt::Windows::Internal::Shell::implementation::SwitchProvid
     &pExceptionObject,
     (__int64)v23,
     1,
-    (int *)&v30);
+    &v30);
   winrt::handle_type<winrt::impl::hstring_traits>::close(v29);
   winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);
   if ( v18 )
   {
     std::_Ref_count_base::_Decwref(v18);
   }
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v31);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v31);
   if ( v28 )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v28);

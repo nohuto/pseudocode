@@ -28,7 +28,7 @@ __int64 __fastcall CProperTreeHost::GetAccessibleName(
     memset(v9, 0, sizeof(v9));
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
            (__int64)v9,
-           &_ImageBase,
+           (HMODULE)&_ImageBase,
            0xC8B9u);
     v5 = v4;
     if ( v4 < 0 )

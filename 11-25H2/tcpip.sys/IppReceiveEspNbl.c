@@ -17,7 +17,7 @@
  */
 
 int __fastcall IppReceiveEspNbl(
-        __int64 a1,
+        PNET_BUFFER_LIST a1,
         __int16 a2,
         int a3,
         unsigned int *a4,
@@ -27,16 +27,16 @@ int __fastcall IppReceiveEspNbl(
         _WORD *a8,
         __int64 a9)
 {
-  __int64 v9; // rbx
-  ULONG v13; // edi
+  NET_BUFFER *FirstNetBuffer; // rbx
+  ULONG DataLength; // edi
   unsigned int *DataBuffer; // rax
   ULONG v15; // esi
-  int v16; // ecx
+  ULONG v16; // ecx
   ULONG v17; // edi
   ULONG v18; // edx
-  unsigned int v19; // ecx
+  ULONG CurrentMdlOffset; // ecx
   unsigned int *v20; // r15
-  _MDL *v21; // r14
+  MDL *CurrentMdl; // r14
   ULONG v22; // esi
   __int64 v23; // r12
   UCHAR *v24; // rdx
@@ -45,17 +45,17 @@ int __fastcall IppReceiveEspNbl(
   ULONG v27; // edi
   ULONG v28; // ecx
   char v29; // r15
-  int v30; // esi
+  ULONG DataOffset; // esi
   ULONG v31; // edx
   unsigned int v32; // eax
   ULONG v33; // r12d
   unsigned __int8 *v34; // rdi
   ULONG v35; // edx
-  unsigned int v36; // eax
+  ULONG v36; // eax
   ULONG v37; // edx
   ULONG v38; // r12d
   PVOID v39; // rax
-  unsigned int v40; // eax
+  ULONG v40; // eax
   ULONG v41; // edx
   unsigned int *v42; // rdx
   int v43; // ecx
@@ -74,7 +74,7 @@ int __fastcall IppReceiveEspNbl(
   __int64 v57; // [rsp+4B0h] [rbp+3B0h]
   _BYTE v58[32]; // [rsp+4B8h] [rbp+3B8h] BYREF
 
-  v9 = *(_QWORD *)(a1 + 8);
+  FirstNetBuffer = a1->FirstNetBuffer;
   v52 = a7;
   v53 = a8;
   v54 = a9;
@@ -87,22 +87,22 @@ int __fastcall IppReceiveEspNbl(
   v46[0] = 0;
   memset(Storage, 0, sizeof(Storage));
   memset(v55, 0, sizeof(v55));
-  v13 = *(_DWORD *)(v9 + 24);
-  if ( v13 > 0x28 )
+  DataLength = FirstNetBuffer->DataLength;
+  if ( DataLength > 0x28 )
   {
-    v13 = 40;
+    DataLength = 40;
   }
-  DataBuffer = (unsigned int *)NdisGetDataBuffer((PNET_BUFFER)v9, v13, Storage, 1u, 0);
+  DataBuffer = (unsigned int *)NdisGetDataBuffer(FirstNetBuffer, DataLength, Storage, 1u, 0);
   if ( !DataBuffer )
   {
     goto LABEL_56;
   }
   LODWORD(DataBuffer) = IpSecEspInitInbound(
-                          a1,
+                          (__int64)a1,
                           a3,
                           DataBuffer,
-                          v13,
-                          *(_DWORD *)(v9 + 24),
+                          DataLength,
+                          FirstNetBuffer->DataLength,
                           a4,
                           a5,
                           a6,
@@ -117,37 +117,37 @@ int __fastcall IppReceiveEspNbl(
   v15 = BytesNeeded;
   if ( BytesNeeded )
   {
-    v16 = *(_DWORD *)(v9 + 24);
+    v16 = FirstNetBuffer->DataLength;
     v17 = v16 - BytesNeeded;
     if ( v16 != BytesNeeded )
     {
-      v18 = v17 + *(_DWORD *)(v9 + 16);
-      if ( v18 >= *(_DWORD *)(*(_QWORD *)(v9 + 8) + 40LL) )
+      v18 = v17 + FirstNetBuffer->CurrentMdlOffset;
+      if ( v18 >= *(_DWORD *)(FirstNetBuffer->Link.Region + 40) )
       {
-        NdisAdvanceNetBufferDataStart((PNET_BUFFER)v9, v17, 0, 0LL);
+        NdisAdvanceNetBufferDataStart(FirstNetBuffer, v17, 0, 0LL);
       }
       else
       {
-        *(_DWORD *)(v9 + 40) += v17;
-        *(_DWORD *)(v9 + 16) = v18;
-        *(_DWORD *)(v9 + 24) = v16 - v17;
+        FirstNetBuffer->DataOffset += v17;
+        FirstNetBuffer->CurrentMdlOffset = v18;
+        FirstNetBuffer->DataLength = v16 - v17;
       }
     }
-    DataBuffer = (unsigned int *)NdisGetDataBuffer((PNET_BUFFER)v9, v15, v58, 1u, 0);
-    v19 = *(_DWORD *)(v9 + 16);
+    DataBuffer = (unsigned int *)NdisGetDataBuffer(FirstNetBuffer, v15, v58, 1u, 0);
+    CurrentMdlOffset = FirstNetBuffer->CurrentMdlOffset;
     v20 = DataBuffer;
-    if ( v19 < v17 )
+    if ( CurrentMdlOffset < v17 )
     {
-      LODWORD(DataBuffer) = NdisRetreatNetBufferDataStart((PNET_BUFFER)v9, v17, 0, NetioAllocateMdl);
+      LODWORD(DataBuffer) = NdisRetreatNetBufferDataStart(FirstNetBuffer, v17, 0, NetioAllocateMdl);
     }
     else
     {
-      *(_DWORD *)(v9 + 40) -= v17;
-      *(_DWORD *)(v9 + 24) += v17;
-      *(_DWORD *)(v9 + 16) = v19 - v17;
+      FirstNetBuffer->DataOffset -= v17;
+      FirstNetBuffer->DataLength += v17;
+      FirstNetBuffer->CurrentMdlOffset = CurrentMdlOffset - v17;
     }
-    *(_DWORD *)(v9 + 24) -= v15;
-    *(_DWORD *)(v9 + 88) += v15;
+    FirstNetBuffer->DataLength -= v15;
+    LODWORD(FirstNetBuffer->ProtocolReserved[1]) += v15;
   }
   else
   {
@@ -155,56 +155,56 @@ int __fastcall IppReceiveEspNbl(
   }
   if ( (_BYTE)v47 )
   {
-    v21 = *(_MDL **)(v9 + 8);
-    if ( !v21 )
+    CurrentMdl = FirstNetBuffer->CurrentMdl;
+    if ( !CurrentMdl )
     {
 LABEL_56:
-      *(_DWORD *)(a1 + 140) = -1073741285;
+      a1->Status = -1073741285;
       return (int)DataBuffer;
     }
-    v22 = *(_DWORD *)(v9 + 24);
-    v23 = *(unsigned int *)(v9 + 16);
-    if ( (v21->MdlFlags & 5) != 0 )
+    v22 = FirstNetBuffer->DataLength;
+    v23 = FirstNetBuffer->CurrentMdlOffset;
+    if ( (CurrentMdl->MdlFlags & 5) != 0 )
     {
-      DataBuffer = (unsigned int *)v21->MappedSystemVa;
+      DataBuffer = (unsigned int *)CurrentMdl->MappedSystemVa;
     }
     else
     {
-      DataBuffer = (unsigned int *)MmMapLockedPagesSpecifyCache(v21, 0, MmCached, 0LL, 0, 0x40000000u);
+      DataBuffer = (unsigned int *)MmMapLockedPagesSpecifyCache(CurrentMdl, 0, MmCached, 0LL, 0, 0x40000000u);
     }
     if ( !DataBuffer )
     {
 LABEL_57:
-      *(_DWORD *)(a1 + 140) = -1073741670;
+      a1->Status = -1073741670;
       return (int)DataBuffer;
     }
     v24 = (UCHAR *)DataBuffer + v23;
-    ByteCount = v21->ByteCount - v23;
+    ByteCount = CurrentMdl->ByteCount - v23;
     if ( v22 < ByteCount )
     {
       ByteCount = v22;
     }
     while ( 1 )
     {
-      IpSecEspAuthInbound(a1, v24, ByteCount);
+      IpSecEspAuthInbound((__int64)a1, v24, ByteCount);
       v22 -= ByteCount;
       if ( !v22 )
       {
         break;
       }
-      v21 = v21->Next;
+      CurrentMdl = CurrentMdl->Next;
       ByteCount = v22;
-      if ( v22 >= v21->ByteCount )
+      if ( v22 >= CurrentMdl->ByteCount )
       {
-        ByteCount = v21->ByteCount;
+        ByteCount = CurrentMdl->ByteCount;
       }
-      if ( (v21->MdlFlags & 5) != 0 )
+      if ( (CurrentMdl->MdlFlags & 5) != 0 )
       {
-        DataBuffer = (unsigned int *)v21->MappedSystemVa;
+        DataBuffer = (unsigned int *)CurrentMdl->MappedSystemVa;
       }
       else
       {
-        DataBuffer = (unsigned int *)MmMapLockedPagesSpecifyCache(v21, 0, MmCached, 0LL, 0, 0x40000000u);
+        DataBuffer = (unsigned int *)MmMapLockedPagesSpecifyCache(CurrentMdl, 0, MmCached, 0LL, 0, 0x40000000u);
       }
       if ( !DataBuffer )
       {
@@ -212,7 +212,7 @@ LABEL_57:
       }
       v24 = (UCHAR *)DataBuffer;
     }
-    LODWORD(DataBuffer) = IpSecEspAuthCompleteInbound(a1, v20);
+    LODWORD(DataBuffer) = IpSecEspAuthCompleteInbound((__int64)a1, v20);
     if ( (int)DataBuffer < 0 )
     {
       goto LABEL_50;
@@ -222,111 +222,111 @@ LABEL_57:
   v27 = v48 + 8;
   if ( v48 != -8 )
   {
-    v28 = v27 + *(_DWORD *)(v9 + 16);
-    if ( v28 >= *(_DWORD *)(*(_QWORD *)(v9 + 8) + 40LL) )
+    v28 = v27 + FirstNetBuffer->CurrentMdlOffset;
+    if ( v28 >= *(_DWORD *)(FirstNetBuffer->Link.Region + 40) )
     {
-      NdisAdvanceNetBufferDataStart((PNET_BUFFER)v9, v27, 0, 0LL);
+      NdisAdvanceNetBufferDataStart(FirstNetBuffer, v27, 0, 0LL);
     }
     else
     {
-      *(_DWORD *)(v9 + 40) += v27;
-      *(_DWORD *)(v9 + 24) -= v27;
-      *(_DWORD *)(v9 + 16) = v28;
+      FirstNetBuffer->DataOffset += v27;
+      FirstNetBuffer->DataLength -= v27;
+      FirstNetBuffer->CurrentMdlOffset = v28;
     }
   }
   v29 = HIBYTE(v47);
-  v30 = *(_DWORD *)(v9 + 40);
-  v31 = *(_DWORD *)(v9 + 24);
+  DataOffset = FirstNetBuffer->DataOffset;
+  v31 = FirstNetBuffer->DataLength;
   v48 = v27;
   if ( !HIBYTE(v47) )
   {
-    NetioAdvanceNetBuffer((_NET_BUFFER *)v9, v31 - 2);
-    v33 = v27 + *(_DWORD *)(v9 + 24) - 2;
+    NetioAdvanceNetBuffer(FirstNetBuffer, v31 - 2);
+    v33 = v27 + FirstNetBuffer->DataLength - 2;
     goto LABEL_29;
   }
-  LODWORD(DataBuffer) = IppEspProcessPacket(IpSecEspDecryptInbound, a1, (_NET_BUFFER *)v9, v51, v31, &v48);
+  LODWORD(DataBuffer) = IppEspProcessPacket(IpSecEspDecryptInbound, (__int64)a1, FirstNetBuffer, v51, v31, &v48);
   if ( (int)DataBuffer < 0 )
   {
 LABEL_50:
-    *(_DWORD *)(a1 + 140) = (_DWORD)DataBuffer;
+    a1->Status = (int)DataBuffer;
     return (int)DataBuffer;
   }
-  v32 = *(_DWORD *)(v9 + 16);
+  v32 = FirstNetBuffer->CurrentMdlOffset;
   if ( v32 < 2 )
   {
-    NdisRetreatNetBufferDataStart((PNET_BUFFER)v9, 2u, 0, NetioAllocateMdl);
+    NdisRetreatNetBufferDataStart(FirstNetBuffer, 2u, 0, NetioAllocateMdl);
   }
   else
   {
-    *(_DWORD *)(v9 + 40) -= 2;
-    *(_DWORD *)(v9 + 24) += 2;
-    *(_DWORD *)(v9 + 16) = v32 - 2;
+    FirstNetBuffer->DataOffset -= 2;
+    FirstNetBuffer->DataLength += 2;
+    FirstNetBuffer->CurrentMdlOffset = v32 - 2;
   }
   v33 = v48 - 2;
 LABEL_29:
-  if ( IPsecGetEspTrailerFromNblInfo(a1, v46) )
+  if ( IPsecGetEspTrailerFromNblInfo((__int64)a1, v46) )
   {
     v34 = (unsigned __int8 *)v46;
   }
   else
   {
-    v34 = (unsigned __int8 *)NdisGetDataBuffer((PNET_BUFFER)v9, 2u, v46, 1u, 0);
+    v34 = (unsigned __int8 *)NdisGetDataBuffer(FirstNetBuffer, 2u, v46, 1u, 0);
   }
-  LODWORD(DataBuffer) = *(_DWORD *)(v9 + 40);
-  if ( *v34 > (unsigned int)((_DWORD)DataBuffer - v30) )
+  LODWORD(DataBuffer) = FirstNetBuffer->DataOffset;
+  if ( *v34 > (unsigned int)DataBuffer - DataOffset )
   {
     goto LABEL_56;
   }
-  *v53 = (_WORD)DataBuffer + 9 + *v52 - v30;
+  *v53 = (_WORD)DataBuffer + 9 + *v52 - DataOffset;
   v35 = *v34;
-  v36 = *(_DWORD *)(v9 + 16);
+  v36 = FirstNetBuffer->CurrentMdlOffset;
   if ( v36 < v35 )
   {
-    NdisRetreatNetBufferDataStart((PNET_BUFFER)v9, v35, 0, NetioAllocateMdl);
+    NdisRetreatNetBufferDataStart(FirstNetBuffer, v35, 0, NetioAllocateMdl);
   }
   else
   {
-    *(_DWORD *)(v9 + 40) -= v35;
-    *(_DWORD *)(v9 + 24) += v35;
-    *(_DWORD *)(v9 + 16) = v36 - v35;
+    FirstNetBuffer->DataOffset -= v35;
+    FirstNetBuffer->DataLength += v35;
+    FirstNetBuffer->CurrentMdlOffset = v36 - v35;
   }
   v37 = *v34;
   v38 = v33 - v37;
   if ( v29 )
   {
-    v39 = NdisGetDataBuffer((PNET_BUFFER)v9, v37, v55, 1u, 0);
-    LODWORD(DataBuffer) = IpSecEspDecryptCompleteInbound(a1, (__int64)v39, *v34, v38);
+    v39 = NdisGetDataBuffer(FirstNetBuffer, v37, v55, 1u, 0);
+    LODWORD(DataBuffer) = IpSecEspDecryptCompleteInbound((__int64)a1, (__int64)v39, *v34, v38);
     if ( (int)DataBuffer < 0 )
     {
       goto LABEL_50;
     }
   }
-  v40 = *(_DWORD *)(v9 + 16);
-  v41 = *(_DWORD *)(v9 + 40) - v30;
+  v40 = FirstNetBuffer->CurrentMdlOffset;
+  v41 = FirstNetBuffer->DataOffset - DataOffset;
   if ( v40 < v41 )
   {
-    NdisRetreatNetBufferDataStart((PNET_BUFFER)v9, v41, 0, NetioAllocateMdl);
+    NdisRetreatNetBufferDataStart(FirstNetBuffer, v41, 0, NetioAllocateMdl);
   }
   else
   {
-    *(_DWORD *)(v9 + 40) = v30;
-    *(_DWORD *)(v9 + 24) += v41;
-    *(_DWORD *)(v9 + 16) = v40 - v41;
+    FirstNetBuffer->DataOffset = DataOffset;
+    FirstNetBuffer->DataLength += v41;
+    FirstNetBuffer->CurrentMdlOffset = v40 - v41;
   }
   v42 = (unsigned int *)v54;
   v43 = *v34 + 2;
-  *(_DWORD *)(v9 + 24) -= v43;
-  *(_DWORD *)(v9 + 88) += v43;
+  FirstNetBuffer->DataLength -= v43;
+  LODWORD(FirstNetBuffer->ProtocolReserved[1]) += v43;
   v44 = v52;
   *v42 = v34[1];
   *v44 += v26 + 8;
   LODWORD(DataBuffer) = 2;
   if ( v49 == 2 )
   {
-    DataBuffer = (unsigned int *)IPSecNsProcessInboundSecurePacket(*v42, a1);
+    DataBuffer = (unsigned int *)IPSecNsProcessInboundSecurePacket(*v42, (__int64)a1);
     if ( DataBuffer )
     {
-      *(_DWORD *)(a1 + 140) = -1073741823;
+      a1->Status = -1073741823;
     }
   }
   return (int)DataBuffer;

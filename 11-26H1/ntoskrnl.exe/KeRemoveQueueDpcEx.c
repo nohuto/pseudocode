@@ -151,7 +151,7 @@ BOOLEAN KeRemoveQueueDpcEx(PRKDPC Dpc, BOOLEAN WaitIfActive)
       while ( v11 != v10 );
       if ( (v10 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -209,7 +209,7 @@ BOOLEAN KeRemoveQueueDpcEx(PRKDPC Dpc, BOOLEAN WaitIfActive)
     {
       if ( v41.Bitmap[i] )
       {
-        KeGenericProcessorCallback((__int64 *)&v41, (__int64)xHalTimerWatchdogStop, 0LL, 2);
+        KeGenericProcessorCallback(&v41, (__int64)xHalTimerWatchdogStop, 0LL, 2);
         return v4;
       }
     }

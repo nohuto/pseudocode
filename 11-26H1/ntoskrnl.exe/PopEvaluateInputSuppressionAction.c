@@ -24,7 +24,7 @@ _QWORD *PopEvaluateInputSuppressionAction()
   char v3; // di
   char v4; // bp
   bool v5; // bl
-  int v6; // ebx
+  __int64 v6; // rbx
   __int64 v7; // rdx
   __int64 v8; // rcx
   __int64 v9; // r8
@@ -68,16 +68,16 @@ _QWORD *PopEvaluateInputSuppressionAction()
          || !PopIgnoreLidStateForInputSuppression && !v0
          || !v5
          || v2
-         || (v6 = 1, !v4) )
+         || (LODWORD(v6) = 1, !v4) )
   {
-    v6 = 0;
+    LODWORD(v6) = 0;
   }
-  if ( !PopEnableInputSuppression && v6 == 1 )
+  if ( !PopEnableInputSuppression && (_DWORD)v6 == 1 )
   {
-    v6 = 2;
+    LODWORD(v6) = 2;
   }
   PopReleasePolicyLock();
-  if ( PopInputSuppressionRequired != v6 )
+  if ( PopInputSuppressionRequired != (_DWORD)v6 )
   {
     LOBYTE(v10) = v2;
     LOBYTE(v9) = v1;

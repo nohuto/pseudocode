@@ -24,7 +24,7 @@ _BOOL8 __fastcall NtUserPaintMonitor(__int64 a1, Gre::Base *a2, volatile void *a
   __int128 v14; // [rsp+28h] [rbp-50h] BYREF
   RECT v15; // [rsp+40h] [rbp-38h] BYREF
   _QWORD v16[2]; // [rsp+50h] [rbp-28h] BYREF
-  __int128 BugCheckParameter3; // [rsp+60h] [rbp-18h] BYREF
+  struct tagRECT BugCheckParameter3; // [rsp+60h] [rbp-18h] BYREF
 
   v14 = 0LL;
   EnterCrit(0LL, 0LL);
@@ -40,7 +40,7 @@ _BOOL8 __fastcall NtUserPaintMonitor(__int64 a1, Gre::Base *a2, volatile void *a
     v14 = (unsigned __int64)v11;
     v9 = xxxDesktopPaintCallback(v8, a2, &v15, (__int64)&v14);
     Win32HMThreadLockAlways<tagACCELTABLE>::~Win32HMThreadLockAlways<tagACCELTABLE>(v16);
-    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&BugCheckParameter3, v12);
+    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&BugCheckParameter3.left, v12);
   }
   UserSessionSwitchLeaveCrit(v7, v6);
   return v9;

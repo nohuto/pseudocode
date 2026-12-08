@@ -26,6 +26,6 @@ __int64 __fastcall CConnectionInstance::CConnectionInstance(
   *(_QWORD *)(a1 + 32) = a6;
   *(_QWORD *)a1 = 1LL;
   *(_DWORD *)(a1 + 16) = a4;
-  ATL::CComPtr<IDeviceGraphObjectCache>::operator=(v7, a3);
+  ATL::CComPtr<IDeviceGraphObjectCache>::operator=(v7, (struct IAudioMediaType *)a3);
   return a1;
 }

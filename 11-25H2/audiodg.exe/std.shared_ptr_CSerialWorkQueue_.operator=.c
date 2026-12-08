@@ -9,22 +9,22 @@
  *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
  */
 
-_QWORD *__fastcall std::shared_ptr<CSerialWorkQueue>::operator=(_QWORD *a1, __int64 *a2)
+_QWORD *__fastcall std::shared_ptr<CSerialWorkQueue>::operator=(PROPVARIANT *a1, PROPVARIANT *a2)
 {
   __int64 v2; // rax
-  __int64 v4; // r8
-  std::_Ref_count_base *v5; // rcx
+  LARGE_INTEGER hVal; // r8
+  std::_Ref_count_base *QuadPart; // rcx
 
-  v2 = *a2;
-  *a2 = 0LL;
-  v4 = a2[1];
-  a2[1] = 0LL;
-  *a1 = v2;
-  v5 = (std::_Ref_count_base *)a1[1];
-  a1[1] = v4;
-  if ( v5 )
+  v2 = *(_QWORD *)&a2->vt;
+  *(_QWORD *)&a2->vt = 0LL;
+  hVal = a2->hVal;
+  a2->hVal.QuadPart = 0LL;
+  *(_QWORD *)&a1->vt = v2;
+  QuadPart = (std::_Ref_count_base *)a1->hVal.QuadPart;
+  a1->hVal = hVal;
+  if ( QuadPart )
   {
-    std::_Ref_count_base::_Decref(v5);
+    std::_Ref_count_base::_Decref(QuadPart);
   }
-  return a1;
+  return &a1->vt;
 }

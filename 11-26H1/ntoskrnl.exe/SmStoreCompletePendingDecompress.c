@@ -63,6 +63,6 @@ __int64 __fastcall SmStoreCompletePendingDecompress(__int64 a1, __int64 a2, _QWO
   {
     v10 = -1073741761;
   }
-  SmHwAcceleratorPartitionMgrFreeDescriptor(v8, a2, (__int64)a3, a4);
+  SmHwAcceleratorPartitionMgrFreeDescriptor(v8, (PSLIST_ENTRY)a2, (__int64)a3, a4);
   return (unsigned int)v10;
 }

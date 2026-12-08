@@ -86,7 +86,7 @@ LABEL_7:
   *(_DWORD *)(a2 + 88) -= v8;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 64), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a2 + 64));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a2 + 64));
   }
   KeAbPostRelease(a2 + 64);
   *(_BYTE *)(a2 + 44) |= 4u;

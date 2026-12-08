@@ -79,7 +79,7 @@ __int64 __fastcall anonymous_namespace_::QueryUserAssocAndVerifyHashUC(
   HKEY v40; // rcx
   LPCWCH v41; // rax
   unsigned __int16 *v42; // rax
-  __int128 v44; // [rsp+70h] [rbp-90h] BYREF
+  _SYSTEMTIME v44; // [rsp+70h] [rbp-90h] BYREF
   struct winrt::impl::hstring_header *v45; // [rsp+80h] [rbp-80h] BYREF
   LPCWCH v46; // [rsp+88h] [rbp-78h] BYREF
   char v47[8]; // [rsp+90h] [rbp-70h] BYREF
@@ -213,7 +213,7 @@ LABEL_23:
     }
     v53 = (__int64)lpString2;
     v45 = (struct winrt::impl::hstring_header *)lpString1;
-    *(_QWORD *)&v44 = v50;
+    *(_QWORD *)&v44.wYear = v50;
     DefaultAssocTelemetry::UserAssocVerifyHash::Start<unsigned short *,unsigned short const * &,unsigned short *,unsigned short *>(
       (DefaultAssocTelemetry::UserAssocVerifyHash *)v55,
       (const unsigned __int16 **)&v44,
@@ -261,19 +261,19 @@ LABEL_32:
       }
       else
       {
-        *(_QWORD *)&v44 = L"Windows.Internal.System.Profile.RegionPolicyEvaluator";
-        *((_QWORD *)&v44 + 1) = 53LL;
-        *(_QWORD *)&v44 = *winrt::hstring::hstring(&v45, (__int64)&v44);
+        *(_QWORD *)&v44.wYear = L"Windows.Internal.System.Profile.RegionPolicyEvaluator";
+        *(_QWORD *)&v44.wHour = 53LL;
+        *(_QWORD *)&v44.wYear = *winrt::hstring::hstring(&v45, &v44);
         winrt::capture<winrt::Windows::Internal::System::Profile::IRegionPolicyEvaluatorStatics,long (&)(HSTRING__ *,_GUID const &,void * *),HSTRING__ *>(
           &v46,
           (__int64 (__fastcall *)(__int64, void *, __int64 *))RoGetActivationFactory,
           (__int64 *)&v44);
         winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v45);
-        *(_QWORD *)&v44 = 0x4E327B4AF2C18E9DLL;
-        *((_QWORD *)&v44 + 1) = 0xC7920B5F8D3A619CuLL;
+        *(_QWORD *)&v44.wYear = 0x4E327B4AF2C18E9DLL;
+        *(_QWORD *)&v44.wHour = 0xC7920B5F8D3A619CuLL;
         v47[0] = (unsigned int)winrt::impl::consume_Windows_Internal_System_Profile_IRegionPolicyEvaluatorStatics<winrt::Windows::Internal::System::Profile::IRegionPolicyEvaluatorStatics>::ForceEvaluatePolicyState(
                                  (__int64 *)&v46,
-                                 &v44) == 1;
+                                 (__int128 *)&v44) == 1;
         winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v46);
       }
       if ( v47[0] )

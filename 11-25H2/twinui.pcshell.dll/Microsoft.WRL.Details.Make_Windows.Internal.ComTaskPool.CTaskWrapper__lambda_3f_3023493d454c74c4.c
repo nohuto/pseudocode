@@ -14,22 +14,22 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make_Windows::Inte
         volatile signed __int32 **a1,
         _QWORD *a2)
 {
-  _QWORD *v4; // rax
-  _QWORD *v5; // rbx
-  void *v7; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER *v4; // rax
+  HSTRING_HEADER *v5; // rbx
+  HSTRING_HEADER *v7; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;
-  v4 = operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
+  v4 = (HSTRING_HEADER *)operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
   v7 = v4;
   v5 = v4;
   if ( v4 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v4);
-    v5[2] = *a2;
+    *(_QWORD *)&v5->Reserved.Reserved2[16] = *a2;
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      v5 + 3,
+      v5 + 1,
       a2 + 1);
-    *v5 = &off_1807CDC50;
+    v5->Reserved.Reserved1 = &off_1807CDC50;
     if ( *a1 )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(*a1);
@@ -37,6 +37,6 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make_Windows::Inte
     v7 = 0LL;
     *a1 = (volatile signed __int32 *)v5;
   }
-  Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____(&v7);
+  Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____((void **)&v7);
   return a1;
 }

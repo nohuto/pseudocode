@@ -19,13 +19,13 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
         winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow *this)
 {
   signed int v2; // eax
-  const struct winrt::Windows::UI::Core::ICoreWindowStatic *(__fastcall *v3)(const struct winrt::Windows::UI::Core::ICoreWindowStatic *, __int64 *); // rdi
+  PVOID Ptr; // rdi
   HWND v4; // rcx
   signed int v5; // eax
-  const struct winrt::Windows::UI::Core::ICoreWindowStatic *(__fastcall *v6)(const struct winrt::Windows::UI::Core::ICoreWindowStatic *, __int64 *); // [rsp+20h] [rbp-30h] BYREF
-  __int64 (__fastcall ***v7)(_QWORD, void *, const struct winrt::Windows::UI::Core::ICoreWindowStatic *(__fastcall **)(const struct winrt::Windows::UI::Core::ICoreWindowStatic *, __int64 *)); // [rsp+28h] [rbp-28h] BYREF
+  RTL_SRWLOCK v6; // [rsp+20h] [rbp-30h] BYREF
+  __int64 (__fastcall ***v7)(_QWORD, void *, RTL_SRWLOCK *); // [rsp+28h] [rbp-28h] BYREF
   HWND hWnd; // [rsp+30h] [rbp-20h] BYREF
-  __int64 (__fastcall ***v9)(_QWORD, void *, const struct winrt::Windows::UI::Core::ICoreWindowStatic *(__fastcall **)(const struct winrt::Windows::UI::Core::ICoreWindowStatic *, __int64 *)); // [rsp+38h] [rbp-18h] BYREF
+  __int64 (__fastcall ***v9)(_QWORD, void *, RTL_SRWLOCK *); // [rsp+38h] [rbp-18h] BYREF
 
   *(_QWORD *)this = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow>::`vftable'{for `winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>>'};
   *((_QWORD *)this + 3) = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow>::`vftable'{for `winrt::impl::root_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>'};
@@ -34,7 +34,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Core::CoreWindow,winrt::Windows::UI::Core::ICoreWindowStatic> )
   {
     v7 = 0LL;
-    v5 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall ****)(_QWORD, void *, const struct winrt::Windows::UI::Core::ICoreWindowStatic *(__fastcall **)(const struct winrt::Windows::UI::Core::ICoreWindowStatic *, __int64 *))))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Core::CoreWindow,winrt::Windows::UI::Core::ICoreWindowStatic> + 48LL))(
+    v5 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall ****)(_QWORD, void *, RTL_SRWLOCK *)))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Core::CoreWindow,winrt::Windows::UI::Core::ICoreWindowStatic> + 48LL))(
            winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Core::CoreWindow,winrt::Windows::UI::Core::ICoreWindowStatic>,
            &v7);
     if ( v5 < 0 )
@@ -47,7 +47,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   else
   {
     _InterlockedDecrement64(&qword_18098E0A8);
-    v6 = _lambda_823b1f37c09264e3158475c63237eca7_::_lambda_invoker_cdecl_;
+    v6.Ptr = _lambda_823b1f37c09264e3158475c63237eca7_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Core::CoreWindow,winrt::Windows::UI::Core::ICoreWindowStatic>::call<winrt::Windows::UI::Core::CoreWindow (*)(winrt::Windows::UI::Core::ICoreWindowStatic const &)>(
       0LL,
       (__int64)&v9,
@@ -55,21 +55,21 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   }
   if ( v9 )
   {
-    v6 = 0LL;
+    v6.Ptr = 0LL;
     v2 = (**v9)(v9, &winrt::impl::guid_v<ICoreWindowInterop>, &v6);
     if ( v2 < 0 )
     {
       winrt::throw_hresult(v2);
     }
-    v3 = v6;
-    if ( (*(int (__fastcall **)(_QWORD, HWND *))(*(_QWORD *)v6 + 24LL))(v6, &hWnd) >= 0
+    Ptr = v6.Ptr;
+    if ( (*(int (__fastcall **)(PVOID, HWND *))(*(_QWORD *)v6.Ptr + 24LL))(v6.Ptr, &hWnd) >= 0
       && *((HWND *)this + 5) == GetParent(hWnd) )
     {
       SetParent(hWnd, 0LL);
     }
-    if ( v3 )
+    if ( Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v6);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v6);
     }
     if ( v9 )
     {
@@ -78,7 +78,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   }
   if ( *((_QWORD *)this + 12) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 12);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 12);
   }
   if ( *((_QWORD *)this + 9) )
   {

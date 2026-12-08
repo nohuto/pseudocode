@@ -31,7 +31,7 @@ void *__fastcall PsGetSessionObjectById(unsigned int a1)
     v4 = SessionById[93];
     CurrentThread = KeGetCurrentThread();
     v1 = *(void **)(v4 + 32);
-    PspLockProcessListExclusive((__int64)CurrentThread);
+    PspLockProcessListExclusive(CurrentThread);
     if ( (*(_DWORD *)(v4 + 4) & 2) != 0 )
     {
       v1 = 0LL;
@@ -40,7 +40,7 @@ void *__fastcall PsGetSessionObjectById(unsigned int a1)
     {
       ObfReferenceObjectWithTag(v1, 'yQsP');
     }
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     ObfDereferenceObjectWithTag(v3, 'yQsP');
   }
   return v1;

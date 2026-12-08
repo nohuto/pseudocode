@@ -16,7 +16,7 @@
 
 __int64 __fastcall DbgkCopyProcessDebugPort(PRKPROCESS PROCESS, __int64 a2, void *a3, char *a4)
 {
-  unsigned __int64 v5; // rbx
+  char *v5; // rbx
   char v8; // di
   int v10; // ebp
   __int16 v11; // ax
@@ -27,7 +27,7 @@ __int64 __fastcall DbgkCopyProcessDebugPort(PRKPROCESS PROCESS, __int64 a2, void
   __int64 v16; // [rsp+30h] [rbp-A8h]
 
   PROCESS[1].UserTime = 0LL;
-  v5 = (unsigned __int64)a3;
+  v5 = (char *)a3;
   if ( a3 )
   {
     PsReferenceSiloContext(a3);
@@ -39,7 +39,7 @@ __int64 __fastcall DbgkCopyProcessDebugPort(PRKPROCESS PROCESS, __int64 a2, void
       goto LABEL_3;
     }
     ExAcquireFastMutex(&DbgkpProcessDebugPortMutex);
-    v5 = *(_QWORD *)(a2 + 776);
+    v5 = *(char **)(a2 + 776);
     if ( v5 )
     {
       if ( (*(_DWORD *)(a2 + 500) & 2) != 0 )
@@ -59,7 +59,7 @@ __int64 __fastcall DbgkCopyProcessDebugPort(PRKPROCESS PROCESS, __int64 a2, void
   }
   if ( !PsTestProtectedProcessIncompatibility(KeGetCurrentThread()->PreviousMode, a2, (__int64)PROCESS) )
   {
-    if ( (*(_DWORD *)(v5 + 96) & 4) != 0 )
+    if ( (*((_DWORD *)v5 + 24) & 4) != 0 )
     {
       if ( !PROCESS[1].ReadyTime || (v11 = WORD2(PROCESS[3].PerProcessorCycleTimes), v11 != 332) && v11 != 452 )
       {
@@ -81,14 +81,14 @@ __int64 __fastcall DbgkCopyProcessDebugPort(PRKPROCESS PROCESS, __int64 a2, void
       }
     }
     ExAcquireFastMutex((PKGUARDED_MUTEX)(v5 + 24));
-    if ( (*(_DWORD *)(v5 + 96) & 1) != 0 )
+    if ( (*((_DWORD *)v5 + 24) & 1) != 0 )
     {
       v13 = 1;
     }
     else
     {
       v13 = 0;
-      PROCESS[1].UserTime = v5;
+      PROCESS[1].UserTime = (unsigned __int64)v5;
     }
     KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v5 + 24));
     if ( !v13 )
@@ -96,7 +96,7 @@ __int64 __fastcall DbgkCopyProcessDebugPort(PRKPROCESS PROCESS, __int64 a2, void
       DbgkpMarkProcessPeb(PROCESS);
       goto LABEL_4;
     }
-    ObfDereferenceObject((PVOID)v5);
+    ObfDereferenceObject(v5);
 LABEL_3:
     v8 = 0;
 LABEL_4:
@@ -105,6 +105,6 @@ LABEL_4:
   }
   v10 = -1073740014;
 LABEL_8:
-  ObfDereferenceObject((PVOID)v5);
+  ObfDereferenceObject(v5);
   return (unsigned int)v10;
 }

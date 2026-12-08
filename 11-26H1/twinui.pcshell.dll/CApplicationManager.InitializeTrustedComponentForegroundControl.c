@@ -61,7 +61,7 @@ __int64 __fastcall CApplicationManager::InitializeTrustedComponentForegroundCont
     {
       Instance = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,ITrustedComponentForegroundControl>>(
                    v9,
-                   (__int64)&GUID_f76880f4_de44_4d29_802e_784369919a93,
+                   &GUID_f76880f4_de44_4d29_802e_784369919a93,
                    &v12);
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IImmersiveShellCreationBehavior>::Release(
         (__int64)v9,

@@ -27,7 +27,7 @@ __int64 __fastcall RtlpCreateWnfNameSubscription(__int64 *a1, __int64 a2, __int6
   __int64 v11; // rax
   __int64 v12; // rcx
   char *Heap; // rax
-  char *v14; // r14
+  __int64 v14; // r14
   __int64 v15; // rdi
   int v16; // ebp
   int v17; // eax
@@ -88,20 +88,20 @@ __int64 __fastcall RtlpCreateWnfNameSubscription(__int64 *a1, __int64 a2, __int6
   }
   RtlReleaseSRWLockShared(v6);
   Heap = (char *)RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, 0xA0uLL);
-  v14 = Heap;
+  v14 = (__int64)Heap;
   if ( Heap )
   {
     memset_thunk_772440563353939046(Heap + 4, 0, 0x9CuLL);
     *(_DWORD *)v14 = 10488082;
-    *((_QWORD *)v14 + 2) = v24;
-    *((_QWORD *)v14 + 7) = 0LL;
-    *((_QWORD *)v14 + 8) = 0LL;
-    *((_QWORD *)v14 + 10) = v14 + 72;
-    *((_QWORD *)v14 + 9) = v14 + 72;
-    *((_DWORD *)v14 + 29) = 1;
-    *((_DWORD *)v14 + 34) = 0;
-    *((_QWORD *)v14 + 16) = 0LL;
-    *((_QWORD *)v14 + 1) = 0LL;
+    *(_QWORD *)(v14 + 16) = v24;
+    *(_QWORD *)(v14 + 56) = 0LL;
+    *(_QWORD *)(v14 + 64) = 0LL;
+    *(_QWORD *)(v14 + 80) = v14 + 72;
+    *(_QWORD *)(v14 + 72) = v14 + 72;
+    *(_DWORD *)(v14 + 116) = 1;
+    *(_DWORD *)(v14 + 136) = 0;
+    *(_QWORD *)(v14 + 128) = 0LL;
+    *(_QWORD *)(v14 + 8) = 0LL;
     RtlAcquireSRWLockExclusive(v6);
     v15 = *(_QWORD *)v7;
     if ( (*(_BYTE *)(v7 + 8) & 1) != 0 && v15 )
@@ -139,7 +139,7 @@ __int64 __fastcall RtlpCreateWnfNameSubscription(__int64 *a1, __int64 a2, __int6
       _InterlockedIncrement((volatile signed __int32 *)(v19 + 116));
       *a1 = v19;
       RtlReleaseSRWLockExclusive(v6);
-      RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v14);
+      RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, (PVOID)v14);
     }
     else
     {
@@ -153,7 +153,7 @@ __int64 __fastcall RtlpCreateWnfNameSubscription(__int64 *a1, __int64 a2, __int6
       {
         while ( 1 )
         {
-          if ( RtlpWnfNameSubscriptionCompareByStateName(v14 + 16, v20) < 0 )
+          if ( RtlpWnfNameSubscriptionCompareByStateName((const void *)(v14 + 16), v20) < 0 )
           {
             v22 = *(_QWORD *)v20;
             if ( v21 )
@@ -191,7 +191,7 @@ LABEL_40:
         }
       }
       RtlRbInsertNodeEx((PRTL_RB_TREE)v7, (PRTL_BALANCED_NODE)v20, v4, (PRTL_BALANCED_NODE)(v14 + 32));
-      *a1 = (__int64)v14;
+      *a1 = v14;
       RtlReleaseSRWLockExclusive(v6);
     }
     return 0LL;

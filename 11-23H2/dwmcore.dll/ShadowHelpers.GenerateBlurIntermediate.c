@@ -51,7 +51,7 @@ __int64 __fastcall ShadowHelpers::GenerateBlurIntermediate(
 
   v34[0] = 0LL;
   wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset(v34);
-  v11 = CDrawingContext::PushOffScreenRenderingLayer(a2, this, (float *)a3, DisplayId::None, 4, v34);
+  v11 = CDrawingContext::PushOffScreenRenderingLayer(a2, this, (struct D2D_SIZE_F *)a3, DisplayId::None, 4, v34);
   v13 = v11;
   if ( v11 < 0 )
   {

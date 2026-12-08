@@ -18,11 +18,11 @@
  *     KiSetProcessorSignature
  */
 
-__int128 *__fastcall KiSetFeatureBits(__int64 a1)
+__int128 *__fastcall KiSetFeatureBits(struct _KPRCB *a1)
 {
-  char v1; // bl
-  unsigned int v3; // ecx
-  char v4; // dl
+  char CpuType; // bl
+  unsigned int CpuModel; // ecx
+  unsigned __int8 CpuVendor; // dl
   unsigned int v5; // ecx
   unsigned int v6; // ecx
   unsigned int v7; // ecx
@@ -41,7 +41,7 @@ __int128 *__fastcall KiSetFeatureBits(__int64 a1)
   unsigned int v20; // ecx
   unsigned int v21; // ecx
   int ProcessorSignature; // eax
-  char v23; // r8
+  unsigned __int8 v23; // r8
   __int16 v39; // r13
   unsigned int v40; // esi
   ULONG_PTR v41; // r12
@@ -49,30 +49,30 @@ __int128 *__fastcall KiSetFeatureBits(__int64 a1)
   ULONG_PTR v53; // r15
   char v54; // dl
   unsigned __int8 v55; // al
-  unsigned __int8 v56; // cl
-  char v57; // al
+  unsigned __int8 CpuStepping; // cl
+  unsigned __int8 v57; // al
   unsigned __int64 v58; // rcx
   __int64 v59; // rdx
   int v60; // eax
-  __int64 v61; // rsi
+  unsigned __int64 v61; // rsi
   int v62; // ecx
   char v63; // bl
   char v64; // r14
   int v65; // edx
   int v66; // ecx
   unsigned int v67; // ebx
-  char v68; // r14
-  int v69; // ebx
+  unsigned __int8 v68; // r14
+  unsigned int LogicalProcessorsPerCore; // ebx
   unsigned __int64 v75; // rcx
   __int64 v76; // rbx
   __int64 v77; // rcx
   __int64 v78; // rbx
   unsigned __int64 v79; // rax
   unsigned __int64 v80; // rax
-  char v81; // r9
+  unsigned __int8 v81; // r9
   __int64 v92; // r8
   __int64 v93; // r10
-  __int64 v94; // rsi
+  unsigned __int64 v94; // rsi
   __int64 v100; // rbx
   unsigned __int64 v101; // rdx
   unsigned __int64 v102; // rax
@@ -90,37 +90,37 @@ __int128 *__fastcall KiSetFeatureBits(__int64 a1)
   __int128 v134; // [rsp+98h] [rbp+7h]
   __int128 v135; // [rsp+A8h] [rbp+17h]
 
-  v1 = *(_BYTE *)(a1 + 64);
-  v3 = *(unsigned __int8 *)(a1 + 67);
-  v4 = *(_BYTE *)(a1 + 141);
+  CpuType = a1->CpuType;
+  CpuModel = a1->CpuModel;
+  CpuVendor = a1->CpuVendor;
   v133 = 0LL;
-  v128 = (unsigned __int8)(v4 - 1) <= 1u;
+  v128 = (unsigned __int8)(CpuVendor - 1) <= 1u;
   v134 = 0LL;
   v135 = 0LL;
   v129 = 0LL;
   v130 = 0LL;
-  if ( *(_DWORD *)(a1 + 36) )
+  if ( a1->Number )
   {
     ProcessorSignature = KiGetProcessorSignature(0LL, 0LL, 0LL, 0LL);
     KiSetProcessorSignature(a1, ProcessorSignature);
   }
   else
   {
-    if ( v4 == 2 )
+    if ( CpuVendor == 2 )
     {
-      if ( v1 != 6 )
+      if ( CpuType != 6 )
       {
         goto LABEL_39;
       }
       KiLastExceptionFromBaseMSR = 477;
       KiLastExceptionToBaseMSR = 478;
-      if ( v3 <= 0x2D )
+      if ( CpuModel <= 0x2D )
       {
-        if ( v3 != 45 )
+        if ( CpuModel != 45 )
         {
-          if ( v3 > 0x1F )
+          if ( CpuModel > 0x1F )
           {
-            v11 = v3 - 37;
+            v11 = CpuModel - 37;
             if ( v11 )
             {
               v12 = v11 - 1;
@@ -145,9 +145,9 @@ LABEL_19:
               }
             }
           }
-          else if ( v3 != 31 )
+          else if ( CpuModel != 31 )
           {
-            v5 = v3 - 15;
+            v5 = CpuModel - 15;
             if ( !v5 )
             {
               goto LABEL_35;
@@ -184,9 +184,9 @@ LABEL_20:
         KiLastBranchToBaseMSR = 1728;
         goto LABEL_21;
       }
-      if ( v3 > 0x3A )
+      if ( CpuModel > 0x3A )
       {
-        v18 = v3 - 60;
+        v18 = CpuModel - 60;
         if ( !v18 )
         {
           goto LABEL_20;
@@ -213,11 +213,11 @@ LABEL_20:
       }
       else
       {
-        if ( v3 == 58 )
+        if ( CpuModel == 58 )
         {
           goto LABEL_20;
         }
-        v15 = v3 - 46;
+        v15 = CpuModel - 46;
         if ( !v15 )
         {
           goto LABEL_20;
@@ -240,7 +240,7 @@ LABEL_21:
       }
       goto LABEL_22;
     }
-    if ( v4 == 1 )
+    if ( CpuVendor == 1 )
     {
       KiLastBranchFromBaseMSR = 475;
       KiLastBranchToBaseMSR = 476;
@@ -249,7 +249,7 @@ LABEL_21:
     }
   }
 LABEL_39:
-  v23 = *(_BYTE *)(a1 + 141);
+  v23 = a1->CpuVendor;
   _RAX = 0LL;
   __asm { cpuid }
   v127 = _RAX;
@@ -267,7 +267,7 @@ LABEL_39:
   {
     goto LABEL_43;
   }
-  *(_QWORD *)(a1 + 36776) = __readmsr(0x8Bu);
+  a1->UpdateSignature.QuadPart = __readmsr(0x8Bu);
 LABEL_43:
   _RAX = 1LL;
   __asm { cpuid }
@@ -287,57 +287,59 @@ LABEL_43:
   LODWORD(v134) = _RAX;
   *(_QWORD *)((char *)&v134 + 4) = __PAIR64__(_RCX, _RBX);
   HIDWORD(v134) = _RDX;
-  if ( !*(_DWORD *)(a1 + 36) )
+  if ( !a1->Number )
   {
     if ( v23 == 1 )
     {
-      v54 = *(_BYTE *)(a1 + 64);
-      v55 = *(_BYTE *)(a1 + 67);
-      v56 = *(_BYTE *)(a1 + 66);
+      v54 = a1->CpuType;
+      v55 = a1->CpuModel;
+      CpuStepping = a1->CpuStepping;
       if ( v54 == 15 )
       {
-        if ( (v55 == 107 || v55 == 104) && v56 == 1 )
+        if ( (v55 == 107 || v55 == 104) && CpuStepping == 1 )
         {
           KiCacheErrataMonitor |= 1uLL;
         }
       }
-      else if ( v54 == 16 && (__PAIR16__(v55, v56) <= 2u || v55 == 2 && (v56 <= 2u || v56 == 10) || v55 == 4 && !v56) )
+      else if ( v54 == 16
+             && (__PAIR16__(v55, CpuStepping) <= 2u
+              || v55 == 2 && (CpuStepping <= 2u || CpuStepping == 10)
+              || v55 == 4 && !CpuStepping) )
       {
         KiCacheErrataMonitor |= 2uLL;
       }
     }
-    if ( !*(_DWORD *)(a1 + 36) )
+    if ( !a1->Number )
     {
-      v57 = *(_BYTE *)(a1 + 141);
+      v57 = a1->CpuVendor;
       if ( v57 == 1 )
       {
-        if ( *(_BYTE *)(a1 + 64) == 23 )
+        if ( a1->CpuType == 23 )
         {
           KiAccessBitErrata = 1;
         }
       }
-      else if ( v57 == 2 && *(_BYTE *)(a1 + 64) == 6 )
+      else if ( v57 == 2 && a1->CpuType == 6 )
       {
-        if ( (v58 = *(unsigned __int8 *)(a1 + 67), (unsigned __int8)v58 <= 0x36u)
-          && (v59 = 0x6000C010000000LL, _bittest64(&v59, v58))
+        if ( (v58 = a1->CpuModel, (unsigned __int8)v58 <= 0x36u) && (v59 = 0x6000C010000000LL, _bittest64(&v59, v58))
           || (LOBYTE(v58) = v58 - 55, (unsigned __int8)v58 <= 0x16u)
           && (v60 = 4718593, _bittest(&v60, v58))
-          && *(_BYTE *)(a1 + 66) <= 7u )
+          && a1->CpuStepping <= 7u )
         {
           KiAccessBitErrata = 2;
         }
       }
     }
   }
-  KiDetectKvaLeakage(a1);
-  _m_prefetchw((const void *)a1);
-  if ( *(_BYTE *)(a1 + 141) == 1 )
+  KiDetectKvaLeakage((__int64)a1);
+  _m_prefetchw(a1);
+  if ( a1->CpuVendor == 1 )
   {
     v52 |= 0x100000u;
     HIDWORD(v134) = v52;
   }
-  *(_DWORD *)(a1 + 212) = HIBYTE(v40);
-  *(_DWORD *)(a1 + 232) = (v40 >> 5) & 0x7F8;
+  a1->InitialApicId = HIBYTE(v40);
+  a1->CFlushSize = (v40 >> 5) & 0x7F8;
   if ( (v41 & 0x789F3FD) != 0x789F3FD
     || (v52 & 0x800) == 0
     || (v52 & 0x100000) == 0
@@ -345,16 +347,16 @@ LABEL_43:
     || (v53 & 1) == 0
     || (_DWORD)KiOpPrefetchPatchSkip )
   {
-    if ( !*(_DWORD *)(a1 + 36) )
+    if ( !a1->Number )
     {
       KdInitSystem(0, KeLoaderBlock_0);
     }
     KeBugCheckEx(0x5Du, v41, v52, v53, (unsigned int)KiOpPrefetchPatchSkip);
   }
-  v61 = *(_QWORD *)(a1 + 36768) | 0x20113DFELL;
-  if ( (*(_QWORD *)(a1 + 36768) & 0x400000000LL) != 0 )
+  v61 = a1->FeatureBits | 0x20113DFE;
+  if ( (a1->FeatureBits & 0x400000000LL) != 0 )
   {
-    __writemsr(0xC0000103, *(unsigned __int8 *)(a1 + 209) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 208) << 8));
+    __writemsr(0xC0000103, a1->GroupIndex | ((unsigned __int64)a1->Group << 8));
   }
   __writemsr(0x174u, 0LL);
   __writemsr(0x176u, 0LL);
@@ -363,46 +365,46 @@ LABEL_43:
   {
     __writemsr(0xC0000080, __readmsr(0xC0000080) | 0x4000);
   }
-  *(_DWORD *)(a1 + 160) = 1;
-  *(_DWORD *)(a1 + 164) = 1;
-  *(_DWORD *)(a1 + 40648) = 1;
-  *(_DWORD *)(a1 + 40652) = 1;
+  a1->CoresPerPhysicalProcessor = 1;
+  a1->LogicalProcessorsPerCore = 1;
+  a1->CoresPerPhysicalDie = 1;
+  a1->LogicalProcessorsPerModule = 1;
   if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledNoReportingNoInline() )
   {
-    *(_DWORD *)(a1 + 47944) = 1;
+    a1->LogicalProcessorsPerComplex = 1;
   }
-  v62 = *(unsigned __int8 *)(a1 + 141);
+  v62 = a1->CpuVendor;
   v131 = v135;
   v132 = v134;
   KiComputeTopologyConstants(v62, v127, v126, &v132, &v131, (__int64)&v129);
   v63 = v129;
   if ( (v129 & 0x10) != 0 )
   {
-    *(_DWORD *)(a1 + 212) = DWORD2(v130);
+    a1->InitialApicId = DWORD2(v130);
   }
   if ( (v63 & 1) != 0 )
   {
-    *(_DWORD *)(a1 + 164) = DWORD2(v129);
+    a1->LogicalProcessorsPerCore = DWORD2(v129);
   }
   if ( (v63 & 8) != 0 )
   {
-    *(_DWORD *)(a1 + 40652) = DWORD1(v130);
+    a1->LogicalProcessorsPerModule = DWORD1(v130);
   }
   if ( (v63 & 2) != 0 )
   {
-    *(_DWORD *)(a1 + 160) = HIDWORD(v129);
+    a1->CoresPerPhysicalProcessor = HIDWORD(v129);
   }
   if ( (v63 & 4) != 0 )
   {
-    *(_DWORD *)(a1 + 40648) = v130;
+    a1->CoresPerPhysicalDie = v130;
   }
   if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledNoReportingNoInline() && (v63 & 0x20) != 0 )
   {
-    *(_DWORD *)(a1 + 47944) = HIDWORD(v130);
+    a1->LogicalProcessorsPerComplex = HIDWORD(v130);
   }
   v64 = BYTE4(v129);
-  *(_BYTE *)(a1 + 143) = *(_BYTE *)(a1 + 164);
-  *(_BYTE *)(a1 + 142) = *(_BYTE *)(a1 + 160);
+  a1->LegacyLogicalProcessorsPerCore = a1->LogicalProcessorsPerCore;
+  a1->LegacyCoresPerPhysicalProcessor = a1->CoresPerPhysicalProcessor;
   v65 = (2 * (v64 & 1) + 1) | 4;
   if ( (v64 & 8) == 0 )
   {
@@ -423,7 +425,7 @@ LABEL_43:
     v67 |= 0x20u;
   }
   _InterlockedOr(&KiExplicitTopologyLevels, v67);
-  v68 = *(_BYTE *)(a1 + 141);
+  v68 = a1->CpuVendor;
   if ( v68 == 1 )
   {
     v61 |= 0x200000uLL;
@@ -432,12 +434,12 @@ LABEL_43:
   {
     v61 |= 0x1000000uLL;
   }
-  v69 = *(_DWORD *)(a1 + 164);
-  if ( *(_DWORD *)(a1 + 36) && !HalIsHyperThreadingEnabled() )
+  LogicalProcessorsPerCore = a1->LogicalProcessorsPerCore;
+  if ( a1->Number && !HalIsHyperThreadingEnabled() )
   {
-    v69 *= *(_DWORD *)(a1 + 160);
+    LogicalProcessorsPerCore *= a1->CoresPerPhysicalProcessor;
   }
-  *(_DWORD *)(a1 + 220) = -v69;
+  a1->ApicMask = -LogicalProcessorsPerCore;
   if ( (unsigned __int8)(v68 - 1) <= 2u )
   {
     if ( v126 < 0x80000008 )
@@ -481,7 +483,7 @@ LABEL_43:
     v78 = v77;
   }
   v79 = v78;
-  if ( *(_DWORD *)(a1 + 36) && (v61 & 0x40000000000LL) != 0 && KiFlushPcid )
+  if ( a1->Number && (v61 & 0x40000000000LL) != 0 && KiFlushPcid )
   {
     v79 = v78 | 0x20000;
   }
@@ -495,7 +497,7 @@ LABEL_43:
     v80 = __readcr3();
     __writecr3(v80 | 2);
   }
-  v81 = *(_BYTE *)(a1 + 141);
+  v81 = a1->CpuVendor;
   if ( v81 == 2 && v127 >= 7 )
   {
     _RAX = 7LL;
@@ -584,7 +586,7 @@ LABEL_43:
       KiVirtFlags |= 1u;
     }
   }
-  if ( *(_BYTE *)(a1 + 141) == 2 )
+  if ( a1->CpuVendor == 2 )
   {
     _RAX = 7LL;
     __asm { cpuid }
@@ -608,9 +610,9 @@ LABEL_43:
       }
     }
   }
-  KiApplyProcessorErrata((_BYTE *)a1);
-  KiInitializeHresetSupport(a1);
-  *(_QWORD *)(a1 + 36768) = v94;
+  KiApplyProcessorErrata(a1);
+  KiInitializeHresetSupport((__int64)a1);
+  a1->FeatureBits = v94;
   result = &KeProcessorFeaturesBuffer;
   qword_140FC8560 = (__int64)&KeProcessorFeaturesBuffer;
   KeProcessorFeaturesBuffer = 0LL;

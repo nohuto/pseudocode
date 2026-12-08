@@ -51,7 +51,7 @@ __int64 __fastcall PiProcessDriverInstance(const UNICODE_STRING *a1, __int64 a2,
   if ( v8 >= 0 )
   {
     v11 = ppszDestEnd;
-    DevInstMatch = PiFindDevInstMatch(ppszDestEnd, a1, &Data, (__int64)&UnicodeString, &v25);
+    DevInstMatch = PiFindDevInstMatch(ppszDestEnd, a1, &Data, &UnicodeString, &v25);
     if ( DevInstMatch < 0 )
     {
 LABEL_17:

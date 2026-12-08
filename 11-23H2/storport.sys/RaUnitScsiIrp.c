@@ -123,7 +123,7 @@ LABEL_80:
     {
       goto LABEL_8;
     }
-    v38 = RaUnitCheckRemoveStateForDisabled(v37, (__int64)a2);
+    v38 = RaUnitCheckRemoveStateForDisabled(v37, a2);
   }
   else
   {
@@ -336,7 +336,7 @@ LABEL_30:
           {
             v30 = v29;
           }
-          RaidStartIoPacket(a1, (__int64)a2, v30);
+          RaidStartIoPacket(a1, a2, v30);
           if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
             && WPP_GLOBAL_Control->Level >= 4u )
@@ -362,11 +362,11 @@ LABEL_30:
       RaUnitReleaseRemoveLock(a1);
       return RaidCompleteRequestEx(a2, 0, 0xC00000BB);
     case 0xAu:
-      return StorUnitExecuteNvmeSrb(a1, (__int64)a2);
+      return StorUnitExecuteNvmeSrb(a1, a2);
     case 8u:
       if ( *(_BYTE *)(*(_QWORD *)(a1 + 24) + 427LL) )
       {
-        v32 = RaidUnitSubmitRequest(a1, (__int64)a2);
+        v32 = RaidUnitSubmitRequest(a1, a2);
       }
       else
       {
@@ -379,7 +379,7 @@ LABEL_30:
       break;
     case 2u:
 LABEL_59:
-      v33 = RaidUnitSubmitRequest(a1, (__int64)a2);
+      v33 = RaidUnitSubmitRequest(a1, a2);
       v6 = 0;
       break;
     default:
@@ -434,7 +434,7 @@ LABEL_59:
             a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
             IoQueueWorkItem(
               *(PIO_WORKITEM *)(a1 + 1896),
-              RaidUnitQuiesceDeviceWorkRoutine,
+              (PIO_WORKITEM_ROUTINE)RaidUnitQuiesceDeviceWorkRoutine,
               CriticalWorkQueue,
               (PVOID)(a1 + 1896));
             v33 = 259;

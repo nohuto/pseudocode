@@ -66,7 +66,7 @@ __int64 __fastcall ObpInsertOrLocateNamedObject(
   PVOID Object; // [rsp+80h] [rbp-80h] BYREF
   ULONG Revision[2]; // [rsp+88h] [rbp-78h] BYREF
   PVOID v44; // [rsp+90h] [rbp-70h]
-  ULONG_PTR v45; // [rsp+98h] [rbp-68h]
+  _KPROCESS *v45; // [rsp+98h] [rbp-68h]
   __int64 v46[2]; // [rsp+A0h] [rbp-60h] BYREF
   __int64 v47; // [rsp+B0h] [rbp-50h]
   PACL Dacl; // [rsp+B8h] [rbp-48h] BYREF
@@ -77,7 +77,7 @@ __int64 __fastcall ObpInsertOrLocateNamedObject(
   *(_QWORD *)Revision = a3;
   v44 = a2;
   v9 = BugCheckParameter1;
-  v45 = (ULONG_PTR)BugCheckParameter1;
+  v45 = BugCheckParameter1;
   v50 = a7;
   Control = 0;
   DaclPresent[0] = 0;
@@ -270,7 +270,7 @@ LABEL_16:
   if ( v21 < 0 )
   {
 LABEL_49:
-    v9 = (_KPROCESS *)v45;
+    v9 = v45;
 LABEL_53:
     v35 = (_QWORD *)v46[1];
     v36 = *(_QWORD **)v46[1];

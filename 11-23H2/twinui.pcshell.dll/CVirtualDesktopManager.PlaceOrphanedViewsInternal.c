@@ -96,7 +96,7 @@ __int64 __fastcall CVirtualDesktopManager::PlaceOrphanedViewsInternal(
       }
       wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
         &v26,
-        (__int64)a2);
+        (struct IUnknown *)a2);
       v22[0] = &v26;
       v22[1] = &v27;
       v10 = std::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>::vector<wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>>(

@@ -148,7 +148,7 @@ __int64 __fastcall PspSetNetRateControl(volatile void *Source, __int64 a2, __int
       }
       if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
       {
-        EtwTraceJobSetQuery(a3, 32, (__int64)&v21, 0LL, v14, 0x725u);
+        EtwTraceJobSetQuery((PEJOB)a3, 32, (__int64)&v21, 0LL, v14, 0x725u);
       }
 LABEL_41:
       if ( v6 >= 0 )

@@ -80,7 +80,7 @@ char __fastcall HdlspGetLine(void *a1, size_t Size)
           SchedulerAssist[5] &= v10;
           if ( v11 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -106,7 +106,7 @@ char __fastcall HdlspGetLine(void *a1, size_t Size)
           v15[5] &= v16;
           if ( v11 )
           {
-            KiRemoveSystemWorkPriorityKick(v14);
+            KiRemoveSystemWorkPriorityKick((__int64)v14);
           }
         }
       }

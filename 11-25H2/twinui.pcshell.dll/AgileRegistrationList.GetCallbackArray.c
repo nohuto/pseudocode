@@ -101,7 +101,7 @@ __int64 __fastcall AgileRegistrationList::GetCallbackArray(RTL_SRWLOCK *this, st
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x3C,
-                           (unsigned int)"desktop\\internal\\shell\\inc\\private\\agileregistrationlist.h",
+                           (__int64)"desktop\\internal\\shell\\inc\\private\\agileregistrationlist.h",
                            (const char *)v6);
   }
   return result;

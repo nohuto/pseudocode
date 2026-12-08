@@ -28,7 +28,7 @@ void __fastcall WPP_IFR_SF_sqq(
 
   v8 = level;
   v9 = -1LL;
-  if ( (*(_DWORD *)&word_1400C7D84 & 0x80000) != 0 && unk_1400C7D81 )
+  if ( (WPP_GLOBAL_WDF_Control[0].Control.Flags[0] & 0x80000) != 0 && WPP_GLOBAL_WDF_Control[0].Control.Level )
   {
     if ( level )
     {
@@ -50,7 +50,7 @@ void __fastcall WPP_IFR_SF_sqq(
       v13 = "NULL";
     }
     FxWmiTraceMessage(
-      unk_1400C7D70,
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
       43LL,
       (_GUID *)WPP_FxObject_cpp_Traceguids,
       0xAu,

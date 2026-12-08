@@ -27,7 +27,7 @@ NTSTATUS __fastcall ndisSetSystemPower(
         struct _NDIS_MINIPORT_BLOCK *a3)
 {
   enum _SYSTEM_POWER_STATE SystemState; // r15d
-  int v7; // r14d
+  NTSTATUS v7; // r14d
   __int64 v9; // rcx
   __int64 v10; // rcx
   POWER_STATE v11; // ebx

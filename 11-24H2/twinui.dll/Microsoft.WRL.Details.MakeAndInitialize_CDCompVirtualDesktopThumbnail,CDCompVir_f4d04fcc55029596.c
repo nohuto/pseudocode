@@ -18,7 +18,7 @@
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDCompVirtualDesktopThumbnail,CDCompVirtualDesktopThumbnail,tagSIZE const * &,tagRECT const &,HWND__ * &,IDCompThumbnailParent * &,ISwitchThumbnailDeviceManager * &,ISwitchThumbnailFactory * &>(
         _QWORD *a1,
         struct tagSIZE **a2,
-        __int64 a3,
+        const struct tagRECT *a3,
         __int64 *a4,
         struct IDCompThumbnailParent **a5,
         struct ISwitchThumbnailDeviceManager **a6,
@@ -67,7 +67,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDCompVirtualDeskt
   v17 = *a2;
   *((_DWORD *)v12 + 156) = 0;
   v12[74] = v16;
-  *(_OWORD *)(v12 + 75) = *(_OWORD *)a3;
+  *(struct tagRECT *)(v12 + 75) = *a3;
   v18 = (*(__int64 (__fastcall **)(struct ISwitchThumbnailDeviceManager *))(*(_QWORD *)v14 + 80LL))(v14);
   v19 = v18;
   if ( v18 )
@@ -86,7 +86,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDCompVirtualDeskt
   }
   else
   {
-    v21 = (struct tagSIZE)__PAIR64__(*(_DWORD *)(a3 + 12) - *(_DWORD *)(a3 + 4), *(_DWORD *)(a3 + 8) - *(_DWORD *)a3);
+    v21 = (struct tagSIZE)__PAIR64__(a3->bottom - a3->top, a3->right - a3->left);
   }
   v29 = v21;
   v22 = CDCompMultiWindowThumbnail::_CreateVisual((CDCompMultiWindowThumbnail *)v12, &v29);

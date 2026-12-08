@@ -25,7 +25,7 @@ _QWORD *__fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<st
   v6 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(112LL);
   a1[1] = v6;
   v7 = v6 + 16;
-  std::wstring::wstring((__int64)(v6 + 16), *a4);
+  std::wstring::wstring((__int64)(v6 + 16), (_RTL_CRITICAL_SECTION *)*a4);
   *((_DWORD *)v7 + 8) = 0;
   *((_QWORD *)v7 + 5) = 0LL;
   *((_QWORD *)v7 + 6) = 0LL;

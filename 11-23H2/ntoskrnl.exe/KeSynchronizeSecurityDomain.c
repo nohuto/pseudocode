@@ -50,7 +50,7 @@ __int64 __fastcall KeSynchronizeSecurityDomain(_KPROCESS *a1)
   CurrentPrcb = KeGetCurrentPrcb();
   v14[0] = 2097153;
   memset(&v14[1], 0, 0x104uLL);
-  KiCopyAffinityEx((__int64)v14, 0x20u, &a1->ActiveProcessors.Count);
+  KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v14, 0x20u, &a1->ActiveProcessors.Count);
   KeRemoveProcessorAffinityEx((unsigned __int16 *)v14, CurrentPrcb->Number);
   v4 = KeCountSetBitsAffinityEx((unsigned __int16 *)v14);
   if ( a1 == KeGetCurrentThread()->ApcState.Process )
@@ -60,7 +60,7 @@ __int64 __fastcall KeSynchronizeSecurityDomain(_KPROCESS *a1)
   if ( v4 )
   {
     KiIpiSendPacket(0, (unsigned __int16 *)v14, (__int64)KiSynchronizeSecurityDomainTarget, 1LL, 0LL, 0LL);
-    KiIpiStallOnPacketTargetsPrcb(v6, (__int64)CurrentPrcb);
+    KiIpiStallOnPacketTargetsPrcb(v6, CurrentPrcb);
   }
   if ( (_DWORD)KiIrqlFlags )
   {

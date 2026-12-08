@@ -28,7 +28,7 @@ _SLIST_ENTRY **__fastcall MiAllocateAccessLog(__int64 a1)
   {
     v3 = 512LL;
   }
-  SharedVm = MiGetSharedVm(a1);
+  SharedVm = MiGetSharedVm((_MMSUPPORT_FULL *)a1);
   v5 = (_SLIST_ENTRY *)*((_QWORD *)SharedVm + 5);
   if ( v5 && (v3 == 512 || v5->Next && v5->Next->Next) )
   {

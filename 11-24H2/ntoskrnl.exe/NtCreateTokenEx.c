@@ -170,7 +170,7 @@ NTSTATUS NtCreateTokenEx(
   {
     return STATUS_BAD_TOKEN_TYPE;
   }
-  result = SeCaptureSecurityQos(*(__int64 *)v63, PreviousMode, &v31, (__int64)&v66);
+  result = SeCaptureSecurityQos(*(POBJECT_ATTRIBUTES *)v63, PreviousMode, &v31, (__int64)&v66);
   if ( result >= 0 )
   {
     if ( v20 != 2 || v31 )

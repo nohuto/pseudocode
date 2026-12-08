@@ -9,7 +9,7 @@
  *     RtlLocateExtendedFeature2
  */
 
-__int64 __fastcall KeVerifyContextXStateCetU(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall KeVerifyContextXStateCetU(struct _KTHREAD *a1, __int64 a2, _QWORD *a3)
 {
   _QWORD *ExtendedFeature2; // r8
   __int64 v8; // r10
@@ -40,7 +40,7 @@ __int64 __fastcall KeVerifyContextXStateCetU(__int64 a1, __int64 a2, _QWORD *a3)
   }
   *a3 = v10;
   v11 = *(_QWORD *)(v8 + a2 + 1232) & 0x800LL;
-  if ( (*(_DWORD *)(a1 + 116) & 0x100000) == 0 )
+  if ( (a1->MiscFlags & 0x100000) == 0 )
   {
     if ( v11 )
     {

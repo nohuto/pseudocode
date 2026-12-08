@@ -24,15 +24,15 @@
  *     PsGetCurrentSilo
  */
 
-__int64 __fastcall CmOpenKey(HANDLE *a1, int a2, __int64 a3, int a4, __int64 a5, char a6)
+__int64 __fastcall CmOpenKey(HANDLE *a1, int a2, POBJECT_ATTRIBUTES a3, int a4, __int64 a5, char a6)
 {
   unsigned int v10; // r14d
   __int64 v11; // rcx
   __int64 v12; // rax
-  unsigned __int64 v13; // rcx
+  unsigned __int64 ObjectName; // rcx
   unsigned __int64 v14; // rdx
   unsigned __int16 v15; // ax
-  void *v16; // rax
+  HANDLE RootDirectory; // rax
   POBJECT_TYPE *v17; // rbx
   _EJOB *CurrentSilo; // rax
   int v19; // ebx
@@ -45,9 +45,9 @@ __int64 __fastcall CmOpenKey(HANDLE *a1, int a2, __int64 a3, int a4, __int64 a5,
   HANDLE v27; // [rsp+60h] [rbp-1E8h]
   HANDLE Handle; // [rsp+68h] [rbp-1E0h] BYREF
   __int64 v29; // [rsp+70h] [rbp-1D8h]
-  __m128i v30; // [rsp+80h] [rbp-1C8h] BYREF
+  UNICODE_STRING v30; // [rsp+80h] [rbp-1C8h] BYREF
   HANDLE *v31; // [rsp+90h] [rbp-1B8h]
-  __int64 v32; // [rsp+98h] [rbp-1B0h]
+  POBJECT_ATTRIBUTES v32; // [rsp+98h] [rbp-1B0h]
   __m128i v33; // [rsp+A0h] [rbp-1A8h]
   _OWORD v34[2]; // [rsp+B0h] [rbp-198h] BYREF
   _OWORD v35[19]; // [rsp+D0h] [rbp-178h] BYREF
@@ -87,20 +87,20 @@ __int64 __fastcall CmOpenKey(HANDLE *a1, int a2, __int64 a3, int a4, __int64 a5,
           v12 = 0x7FFFFFFF0000LL;
         }
         *(_QWORD *)v12 = 0LL;
-        if ( (a3 & 3) != 0 )
+        if ( ((unsigned __int8)a3 & 3) != 0 )
         {
           ExRaiseDatatypeMisalignment();
         }
-        v13 = *(_QWORD *)(a3 + 16);
+        ObjectName = (unsigned __int64)a3->ObjectName;
         v33 = 0LL;
-        if ( v13 >= 0x7FFFFFFF0000LL )
+        if ( ObjectName >= 0x7FFFFFFF0000LL )
         {
-          v13 = 0x7FFFFFFF0000LL;
+          ObjectName = 0x7FFFFFFF0000LL;
         }
-        v33.m128i_i32[0] = *(_DWORD *)v13;
-        v14 = *(_QWORD *)(v13 + 8);
+        v33.m128i_i32[0] = *(_DWORD *)ObjectName;
+        v14 = *(_QWORD *)(ObjectName + 8);
         v33.m128i_i64[1] = v14;
-        v30 = v33;
+        v30 = (UNICODE_STRING)v33;
         v15 = _mm_cvtsi128_si32(v33);
         if ( v15 )
         {
@@ -116,13 +116,13 @@ __int64 __fastcall CmOpenKey(HANDLE *a1, int a2, __int64 a3, int a4, __int64 a5,
       }
       else
       {
-        v30 = *(__m128i *)*(_QWORD *)(a3 + 16);
+        v30 = *a3->ObjectName;
       }
-      v16 = *(void **)(a3 + 8);
-      v27 = v16;
+      RootDirectory = a3->RootDirectory;
+      v27 = RootDirectory;
       if ( CmpTraceRoutine )
       {
-        if ( v16 )
+        if ( RootDirectory )
         {
           PreviousMode = KeGetCurrentThread()->PreviousMode;
           Object = 0LL;
@@ -137,7 +137,7 @@ __int64 __fastcall CmOpenKey(HANDLE *a1, int a2, __int64 a3, int a4, __int64 a5,
       DWORD2(v35[1]) = a4;
       v17 = CmKeyObjectType;
       CurrentSilo = PsGetCurrentSilo();
-      v19 = ObOpenObjectByNameEx(a3, (__int64)v17, a6, 0LL, v10, (__int64)v35, CurrentSilo, &Handle);
+      v19 = ObOpenObjectByNameEx((__int64)a3, (POBJECT_TYPE)v17, a6, 0LL, v10, (__int64)v35, CurrentSilo, &Handle);
       if ( v19 >= 0 )
       {
         *a1 = Handle;

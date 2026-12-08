@@ -20,7 +20,9 @@ bool __fastcall IsFilePickerComponentAvailable(IUnknown *punk, const struct _GUI
 
   v8 = 1;
   v9 = 0LL;
-  v3 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v9, v10);
+  v3 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                     (__int64)&v9,
+                     (struct _GUID *)v10);
   Microsoft::WRL::ComPtr<IResultShape>::InternalRelease(v3);
   if ( IUnknown_QueryService(punk, &IID_IFilePickerInternal, &GUID_2bd6990f_2d1a_4b5a_9d61_ab6229a36caa, (void **)v3) >= 0
     && v9 )

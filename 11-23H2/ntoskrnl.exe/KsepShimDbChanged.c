@@ -55,7 +55,7 @@ LABEL_6:
   v2 = _InterlockedExchangeAdd64((volatile signed __int64 *)&KsepShimDbLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v2 & 2) != 0 && (v2 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&KsepShimDbLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&KsepShimDbLock);
   }
   KeAbPostRelease((ULONG_PTR)&KsepShimDbLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

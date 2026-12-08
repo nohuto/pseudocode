@@ -15,15 +15,15 @@ void __fastcall CObservableItemCollectionSink::AsyncResetOperationCompleted(CObs
 {
   __int64 v2; // rdi
   __int64 v3; // rbx
-  CObservableItemCollectionSink *v4; // [rsp+20h] [rbp-28h] BYREF
-  CObservableItemCollectionSink *v5; // [rsp+28h] [rbp-20h] BYREF
+  struct IShellItem v4; // [rsp+20h] [rbp-28h] BYREF
+  struct IShellItem v5; // [rsp+28h] [rbp-20h] BYREF
   __int64 v6; // [rsp+30h] [rbp-18h] BYREF
 
   *((_DWORD *)this + 26) = 0;
-  v5 = this;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v5);
-  v4 = this;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v4);
+  v5.lpVtbl = (struct IShellItemVtbl *)this;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v5);
+  v4.lpVtbl = (struct IShellItemVtbl *)this;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v4);
   v2 = *((_QWORD *)this + 7);
   Microsoft::WRL::Details::Make_CDispatchNotification__lambda_fbc298754eb7256a143bd2fe6002cc58_____lambda_fbc298754eb7256a143bd2fe6002cc58__const___(
     &v6,

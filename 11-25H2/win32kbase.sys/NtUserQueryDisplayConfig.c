@@ -32,7 +32,7 @@ __int64 __fastcall NtUserQueryDisplayConfig(
   _DWORD *v12; // rdx
   __int64 v13; // rcx
   __int64 v14; // r8
-  int v15; // r13d
+  unsigned int v15; // r13d
   __int64 CurrentProcessWow64Process; // rax
   __int64 v17; // rcx
   _DWORD *v18; // r15
@@ -50,7 +50,7 @@ __int64 __fastcall NtUserQueryDisplayConfig(
   unsigned int v31; // [rsp+34h] [rbp-B4h] BYREF
   int v32; // [rsp+38h] [rbp-B0h]
   int v33; // [rsp+3Ch] [rbp-ACh] BYREF
-  int v34; // [rsp+40h] [rbp-A8h]
+  unsigned int v34; // [rsp+40h] [rbp-A8h]
   ULONG_PTR BugCheckParameter2[2]; // [rsp+58h] [rbp-90h] BYREF
   void (__fastcall *v36)(char *); // [rsp+68h] [rbp-80h]
   _DWORD *v37; // [rsp+78h] [rbp-70h]
@@ -90,7 +90,7 @@ __int64 __fastcall NtUserQueryDisplayConfig(
         v31 = *a2;
         if ( v31 )
         {
-          CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
+          CurrentProcessWow64Process = PsGetCurrentProcessWow64Process(MmUserProbeAddress);
           ProbeForWrite(a3, 216LL * v31, CurrentProcessWow64Process != 0 ? 1 : 4);
           v18 = (_DWORD *)Win32AllocPoolWithQuotaZInitImpl(v17, 216LL * v31, 1665430357LL);
           v37 = v18;
@@ -122,7 +122,7 @@ __int64 __fastcall NtUserQueryDisplayConfig(
           }
           if ( Address )
           {
-            v23 = PsGetCurrentProcessWow64Process();
+            v23 = PsGetCurrentProcessWow64Process(v13);
             ProbeForWrite(Address, 0x1CuLL, v23 != 0 ? 1 : 4);
           }
           v25 = 0;

@@ -109,7 +109,7 @@ LABEL_16:
         {
           goto LABEL_31;
         }
-        v9 = KeReleaseSemaphoreEx((__int64)Object, 1, 1);
+        v9 = KeReleaseSemaphoreEx((_KSEMAPHORE *)Object, 1, 1);
         if ( v9 == STATUS_SEMAPHORE_LIMIT_EXCEEDED )
         {
           goto LABEL_31;

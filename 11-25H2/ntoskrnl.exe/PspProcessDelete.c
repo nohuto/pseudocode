@@ -110,7 +110,7 @@ void __fastcall PspProcessDelete(PEPROCESS Process)
   CurrentThread = KeGetCurrentThread();
   if ( Process[1].Header.WaitListHead.Blink )
   {
-    PspLockProcessListExclusive((__int64)CurrentThread);
+    PspLockProcessListExclusive(CurrentThread);
     v5 = *p_Blink;
     if ( (struct _LIST_ENTRY **)(*p_Blink)->Blink != p_Blink
       || (v6 = p_Blink[1], (struct _LIST_ENTRY **)v6->Flink != p_Blink) )
@@ -119,7 +119,7 @@ void __fastcall PspProcessDelete(PEPROCESS Process)
     }
     v6->Flink = v5;
     v5->Blink = v6;
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
   }
   LastRebalanceQpc = (void *)Process[1].LastRebalanceQpc;
   if ( LastRebalanceQpc )
@@ -190,7 +190,7 @@ LABEL_24:
   }
   if ( Process->SecureState.SecureHandle )
   {
-    KeUnsecureProcess((__int64)Process);
+    KeUnsecureProcess(Process);
   }
   if ( Process[1].Header.WaitListHead.Flink )
   {

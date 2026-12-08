@@ -102,7 +102,7 @@ void __fastcall ExReleaseAutoExpandPushLockExclusive(ULONG_PTR BugCheckParameter
             while ( v20 != v19 );
             if ( (v19 & 0x200000) != 0 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
           _enable();
@@ -128,13 +128,13 @@ void __fastcall ExReleaseAutoExpandPushLockExclusive(ULONG_PTR BugCheckParameter
           while ( v14 != v13 );
           if ( (v13 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(v11);
+            KiRemoveSystemWorkPriorityKick((__int64)v11);
           }
         }
         _enable();
         if ( v10 )
         {
-          KiAbThreadRemoveBoostsSlow((ULONG_PTR)CurrentThread);
+          KiAbThreadRemoveBoostsSlow(CurrentThread, BugCheckParameter2, v10);
         }
         return;
       }
@@ -158,7 +158,7 @@ void __fastcall ExReleaseAutoExpandPushLockExclusive(ULONG_PTR BugCheckParameter
       while ( v22 != v21 );
       if ( (v21 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v15);
+        KiRemoveSystemWorkPriorityKick((__int64)v15);
       }
     }
     _enable();

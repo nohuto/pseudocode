@@ -18,7 +18,7 @@ __int64 __fastcall CPickerController::_AppendExtension(
   __int64 v6; // rcx
   __int64 v7; // rax
   unsigned __int64 v8; // rax
-  unsigned __int64 v9; // rdi
+  struct _TOKEN_SECURITY_ATTRIBUTE_V1 *v9; // rdi
   int v10; // ebx
   __int64 v11; // rdx
   unsigned __int16 *v12; // rdi
@@ -44,14 +44,14 @@ __int64 __fastcall CPickerController::_AppendExtension(
     ++v6;
   }
   while ( a3[v6] );
-  v9 = v6 + v8;
+  v9 = (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(v6 + v8);
   if ( v6 + v8 >= v8 )
   {
     v15 = 0LL;
     v10 = _AllocStringWorker<CTCoAllocPolicy>(v6, (__int64)a2, a2, v9, v14, &v15);
     if ( v10 >= 0 )
     {
-      v11 = v9;
+      v11 = (__int64)v9;
       v12 = v15;
       v10 = StringCchCatW(v15, v11, a3);
       if ( v10 >= 0 )

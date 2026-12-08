@@ -53,7 +53,7 @@ __int64 __fastcall NtOfsReadRecords(
   char v28; // [rsp+30h] [rbp-58h] BYREF
   int v29; // [rsp+34h] [rbp-54h]
   unsigned int v30; // [rsp+38h] [rbp-50h]
-  int v31; // [rsp+3Ch] [rbp-4Ch]
+  unsigned int v31; // [rsp+3Ch] [rbp-4Ch]
   _QWORD *v32; // [rsp+40h] [rbp-48h]
   char v34; // [rsp+A0h] [rbp+18h]
   unsigned int v36; // [rsp+B0h] [rbp+28h]
@@ -85,7 +85,7 @@ __int64 __fastcall NtOfsReadRecords(
   v32 = v17;
   v17[42] = a5;
   v17[43] = a6;
-  NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(v11 + 184), v11, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v11 + 184), v11, 0);
   if ( a4 )
   {
     FindFirstIndexEntry((__int64)a1, v11, a4, (__int64)v17);

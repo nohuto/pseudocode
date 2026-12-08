@@ -21,7 +21,7 @@ unsigned __int64 __fastcall MiLockOwnedProtoPage(__int64 a1, unsigned __int8 a2)
   char v4; // al
   unsigned __int64 i; // rbp
   unsigned __int64 result; // rax
-  unsigned int v8; // ebx
+  int v8; // ebx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -51,7 +51,7 @@ unsigned __int64 __fastcall MiLockOwnedProtoPage(__int64 a1, unsigned __int8 a2)
           SchedulerAssist[5] &= v12;
           if ( v13 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -64,7 +64,7 @@ unsigned __int64 __fastcall MiLockOwnedProtoPage(__int64 a1, unsigned __int8 a2)
         && (HvlEnlightenments & 0x40) != 0
         && KiCheckVpBackingLongSpinWaitHypercall() )
       {
-        HvlNotifyLongSpinWait(v8);
+        HvlNotifyLongSpinWait();
       }
       else
       {

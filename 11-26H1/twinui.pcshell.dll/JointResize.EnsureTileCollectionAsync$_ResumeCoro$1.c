@@ -33,7 +33,7 @@ void __fastcall JointResize::EnsureTileCollectionAsync__ResumeCoro_1(__int64 a1)
   const struct winrt::WindowsUdk::UI::StartScreen::TileCollectionCreateOptions *Async; // rax
   const struct winrt::impl::slim_source_location *v6; // rax
   __int64 v7; // r13
-  __int64 *v8; // rax
+  struct IUnknown *v8; // rax
   __int64 v9; // rdx
   _BYTE pExceptionObject[112]; // [rsp+28h] [rbp-70h] BYREF
 
@@ -62,11 +62,11 @@ void __fastcall JointResize::EnsureTileCollectionAsync__ResumeCoro_1(__int64 a1)
         winrt::WindowsUdk::UI::StartScreen::TileCollectionCreateOptions::TileCollectionCreateOptions((struct IUnknown *)(a1 + 24));
         *(_DWORD *)(a1 + 32) = 0;
         winrt::impl::consume_WindowsUdk_UI_StartScreen_ITileCollectionCreateOptions<winrt::WindowsUdk::UI::StartScreen::ITileCollectionCreateOptions>::TileKindsSelector(
-          (__int64 *)(a1 + 24),
+          (struct IUnknown *)(a1 + 24),
           (unsigned int *)(a1 + 32));
         winrt::param::hstring::hstring((winrt::param::hstring *)(a1 + 40), L"JointResizeUTMCache.dat");
         winrt::impl::consume_Windows_UI_Xaml_Hosting_IDesktopWindowXamlSource<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource>::Content(
-          (__int64 *)(a1 + 24),
+          (struct IUnknown *)(a1 + 24),
           (__int64 *)(a1 + 40));
         *(_QWORD *)(a1 + 160) = a1 - 112;
         Async = winrt::WindowsUdk::UI::StartScreen::TileCollection::CreateAsync(
@@ -90,9 +90,9 @@ void __fastcall JointResize::EnsureTileCollectionAsync__ResumeCoro_1(__int64 a1)
           return;
         }
 LABEL_13:
-        v8 = (__int64 *)winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::TileCollection>,1>::await_resume(
-                          a1 + 80,
-                          (winrt *)(a1 + 112));
+        v8 = (struct IUnknown *)winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::TileCollection>,1>::await_resume(
+                                  a1 + 80,
+                                  (winrt *)(a1 + 112));
         v3 = *(__int64 **)(v2 + 176);
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v3 + 32, v8);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 112));

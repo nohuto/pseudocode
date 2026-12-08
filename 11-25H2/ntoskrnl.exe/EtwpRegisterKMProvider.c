@@ -65,10 +65,10 @@ __int64 __fastcall EtwpRegisterKMProvider(
   unsigned __int8 v36; // cl
   __int64 v37; // rdx
   int v38; // r8d
-  __int64 *v39; // rbx
+  signed __int64 *v39; // rbx
   signed __int64 v40; // rax
   signed __int64 v41; // rdx
-  __int64 v42; // rtt
+  signed __int64 v42; // rtt
   __int128 *v43; // r13
   unsigned int SchematizedFilterSize; // eax
   __int64 v45; // r8
@@ -91,15 +91,15 @@ __int64 __fastcall EtwpRegisterKMProvider(
   v55 = a2;
   v50 = a5;
   *a7 = 0LL;
-  v11 = *(_QWORD *)a2 - SecurityProviderGuid;
-  v10 = *(_QWORD *)a2 == (_QWORD)SecurityProviderGuid;
+  v11 = *(_QWORD *)a2 - *(_QWORD *)&SecurityProviderGuid.Data1;
+  v10 = *(_QWORD *)a2 == *(_QWORD *)&SecurityProviderGuid.Data1;
   BugCheckParameter2 = 0LL;
   v51 = 0LL;
   v53 = 0LL;
   v54 = 0LL;
   if ( v10 )
   {
-    v11 = *(_QWORD *)(a2 + 8) - *((_QWORD *)&SecurityProviderGuid + 1);
+    v11 = *(_QWORD *)(a2 + 8) - *(_QWORD *)SecurityProviderGuid.Data4;
   }
   if ( !v11 )
   {
@@ -247,7 +247,7 @@ __int64 __fastcall EtwpRegisterKMProvider(
       goto LABEL_20;
     }
     *(_QWORD *)(v18 + 672) = 0LL;
-    v39 = (__int64 *)(v13[82] + 664LL);
+    v39 = (signed __int64 *)(v13[82] + 664LL);
     _m_prefetchw(v39);
     v40 = *v39;
     v41 = *v39 - 16;

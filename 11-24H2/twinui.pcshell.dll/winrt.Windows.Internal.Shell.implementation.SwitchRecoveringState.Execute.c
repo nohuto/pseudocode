@@ -18,8 +18,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchRecoverin
         unsigned int a3)
 {
   RTL_SRWLOCK **v3; // rbx
-  __int64 *v4; // rax
-  const struct winrt::hstring *v5; // rax
+  winrt::impl::implements_delegate_base **v4; // rax
+  const struct winrt::hstring *InstanceAsync; // rax
   winrt::impl::implements_delegate_base *v6[3]; // [rsp+20h] [rbp-18h] BYREF
   volatile signed __int32 *v7; // [rsp+58h] [rbp+20h] BYREF
 
@@ -28,13 +28,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchRecoverin
     winrt::Windows::Internal::Shell::implementation::ConnectionStateBase::ThrowIllegalStateTransition(a1, a3, 0x63u);
   }
   v3 = (RTL_SRWLOCK **)((char *)a1 + 8);
-  v4 = (__int64 *)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-                    *a2,
-                    v6);
-  v5 = (const struct winrt::hstring *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                                        v4,
-                                        &v7);
-  winrt::Windows::Internal::Shell::implementation::SwitchConnectStateBase::RecreateDesktopWithViewsAssociation(v3, v5);
+  v4 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(*a2, v6);
+  InstanceAsync = (const struct winrt::hstring *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                                                   (RTL_SRWLOCK *)v4,
+                                                   (RECT *)&v7);
+  winrt::Windows::Internal::Shell::implementation::SwitchConnectStateBase::RecreateDesktopWithViewsAssociation(
+    v3,
+    InstanceAsync);
   winrt::handle_type<winrt::impl::hstring_traits>::close(&v7);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v6);
 }

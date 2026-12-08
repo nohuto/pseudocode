@@ -27,7 +27,7 @@ __int64 __fastcall MiAddMappedPtes(
   __int64 v9; // r10
   __int64 v10; // rcx
   unsigned __int64 v11; // r11
-  __int64 v12; // r9
+  _DWORD *v12; // r9
   __int64 DemandZeroPte; // rbx
   unsigned int v14; // ebp
   __int64 v15; // rax
@@ -45,7 +45,7 @@ __int64 __fastcall MiAddMappedPtes(
   __int64 v27; // r8
   unsigned int v28; // r9d
   __int64 SharedProtos; // rax
-  BOOL v31; // edx
+  _BOOL8 v31; // rdx
   int v32; // ecx
   unsigned __int64 v33; // [rsp+40h] [rbp-68h]
   unsigned int *v34; // [rsp+48h] [rbp-60h]
@@ -70,7 +70,7 @@ __int64 __fastcall MiAddMappedPtes(
   }
   v10 = *((_QWORD *)v8 + 1);
   v11 = 0LL;
-  v12 = (__int64)a4;
+  v12 = a4;
   DemandZeroPte = 0LL;
   v14 = 0;
   v15 = *(_QWORD *)a4;
@@ -104,9 +104,9 @@ __int64 __fastcall MiAddMappedPtes(
       MiUnlockWorkingSetShared(a1, v41);
     }
     v17 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v41 = MiLockWorkingSetShared(a1);
+    v41 = MiLockWorkingSetShared((_KPROCESS *)a1);
     MiLockPageTableInternal(a1, v17, 0);
-    v12 = (__int64)a4;
+    v12 = a4;
     v9 = (__int64)v34;
     v11 = v33;
 LABEL_8:
@@ -126,9 +126,9 @@ LABEL_8:
       goto LABEL_10;
     }
     if ( (*(_DWORD *)(v9 + 32) & 0x20000) == 0
-      || (*(_DWORD *)(v12 + 56) & 8) == 0
-      || (*(_DWORD *)(v12 + 56) & 0x20) == 0
-      || (SharedProtos = MiGetSharedProtos(v12, 0xFFFFFFFF, v9),
+      || (v12[14] & 8) == 0
+      || (v12[14] & 0x20) == 0
+      || (SharedProtos = MiGetSharedProtos((__int64)v12, 0xFFFFFFFF, v9),
           v9 = (__int64)v34,
           (v18 = *(_QWORD *)(SharedProtos + 72)) == 0) )
     {
@@ -147,9 +147,13 @@ LABEL_8:
       goto LABEL_11;
     }
     v31 = (((*(_DWORD *)(v9 + 32) >> 20) + ((unsigned __int16)*(_DWORD *)(v9 + 40) << 9)) & 0xFFF) != 0;
-    v20 = ((8 * (v27 - (v31 + ((unsigned int)((*(_DWORD *)(v9 + 32) >> 20) + (*(_DWORD *)(v9 + 40) << 9)) >> 12)))) >> 3)
+    v20 = ((8
+          * (v27
+           - ((unsigned int)v31
+            + ((unsigned int)((*(_DWORD *)(v9 + 32) >> 20) + (*(_DWORD *)(v9 + 40) << 9)) >> 12)))) >> 3)
         - *(_DWORD *)(v9 + 52);
-    v33 = v18 + 8LL * (v31 + ((unsigned int)((*(_DWORD *)(v9 + 32) >> 20) + (*(_DWORD *)(v9 + 40) << 9)) >> 12));
+    v33 = v18
+        + 8LL * ((unsigned int)v31 + ((unsigned int)((*(_DWORD *)(v9 + 32) >> 20) + (*(_DWORD *)(v9 + 40) << 9)) >> 12));
     v32 = (v28 >> 1) & 0x1D;
     if ( (v28 & 0x3A) == 0 )
     {
@@ -200,7 +204,7 @@ LABEL_11:
       v10 |= 8uLL;
     }
 LABEL_20:
-    v12 = (__int64)a4;
+    v12 = a4;
     ++v14;
     *(_QWORD *)a2 = v10;
     a2 += 8LL;

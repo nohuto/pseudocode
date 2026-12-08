@@ -11,9 +11,9 @@
 void __fastcall ACPIIoctlAsyncEvalControlMethodCompletion(__int64 a1, int a2, void *a3, _IRP *a4)
 {
   int v6; // esi
-  int v7; // r9d
-  int v8; // r9d
-  int v9; // r9d
+  unsigned int v7; // r9d
+  unsigned int v8; // r9d
+  unsigned int v9; // r9d
   char v10; // r8
   int v11; // eax
   char v12; // r8
@@ -34,7 +34,7 @@ void __fastcall ACPIIoctlAsyncEvalControlMethodCompletion(__int64 a1, int a2, vo
           {
 LABEL_13:
             dword_1C006F938 = 0;
-            pszDest = 0;
+            pszDest[0] = 0;
             FreeDataBuffs((__int64)a3, 1LL, a3);
             goto LABEL_14;
           }

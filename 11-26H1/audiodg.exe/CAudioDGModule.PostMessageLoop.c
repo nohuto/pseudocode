@@ -16,14 +16,14 @@ __int64 __fastcall CAudioDGModule::PostMessageLoop(CAudioDGModule *this)
   unsigned __int64 v4; // rax
   DWORD v5; // ecx
   RPC_STATUS v6; // eax
-  _UNKNOWN **v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   int Buffer; // [rsp+60h] [rbp+8h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids);
   }
   v2 = off_1400E54C0;
   v3 = 0;
@@ -55,15 +55,11 @@ __int64 __fastcall CAudioDGModule::PostMessageLoop(CAudioDGModule *this)
   {
     v6 = RpcServerUnregisterIfEx(&unk_1400C0840, 0LL, 1);
     if ( v6
-      && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x11u,
-        (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids,
-        v6);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids, v6);
     }
     fRpcStarted = 0;
   }
@@ -74,19 +70,19 @@ __int64 __fastcall CAudioDGModule::PostMessageLoop(CAudioDGModule *this)
   Buffer = -1;
   RtlPublishWnfStateData(WNF_AUDC_CPUSET_ID_SYSTEM, 0LL, &Buffer, 4u, 0LL);
   CoUninitialize();
-  v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v7 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x12u, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids);
-    v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids);
+    v7 = WPP_GLOBAL_Control;
   }
   if ( v3 < 0 )
   {
-    if ( v7 != &WPP_GLOBAL_Control && (*((_DWORD *)v7 + 7) & 0x40000) != 0 && *((_BYTE *)v7 + 25) >= 2u )
+    if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x40000) != 0 && v7->Level >= 2u )
     {
-      WPP_SF_d((__int64)v7[2], 0x13u, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids, v3);
+      WPP_SF_d(v7->Logger, 0x13u, (__int64)&WPP_545dd1bf131637e2bfef642b9620b691_Traceguids, v3);
     }
     AudDGTraceLoggingErrorHelper("CAudioDGModule::PostMessageLoop", 510, v3);
   }

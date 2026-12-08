@@ -23,7 +23,7 @@ __int64 __fastcall PiDcHandleDeviceEvent(__int64 a1)
   int v11; // [rsp+68h] [rbp-98h] BYREF
   __int128 Buffer; // [rsp+70h] [rbp-90h] BYREF
   __int64 v13; // [rsp+80h] [rbp-80h]
-  __int128 v14; // [rsp+88h] [rbp-78h] BYREF
+  GUID v14; // [rsp+88h] [rbp-78h] BYREF
   wchar_t v15[40]; // [rsp+A0h] [rbp-60h] BYREF
 
   ObjectProperty = 0;
@@ -58,7 +58,7 @@ __int64 __fastcall PiDcHandleDeviceEvent(__int64 a1)
                          0);
       if ( ObjectProperty >= 0 && v10 == 13 && v11 == 16 )
       {
-        ObjectProperty = PnpStringFromGuid((int *)&v14, v15);
+        ObjectProperty = PnpStringFromGuid(&v14, v15);
         if ( ObjectProperty >= 0 )
         {
           ObjectProperty = PnpGetObjectProperty(

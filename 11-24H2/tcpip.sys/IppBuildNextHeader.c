@@ -25,7 +25,7 @@ NDIS_STATUS __fastcall IppBuildNextHeader(
   result = NdisRetreatNetBufferDataStart(NetBuffer, DataOffsetDelta, DataBackFill, 0LL);
   if ( result >= 0 )
   {
-    DataBufferIfSafe = NetioGetDataBufferIfSafe((__int64)NetBuffer, DataOffsetDelta, *(unsigned __int16 *)(a3 + 42));
+    DataBufferIfSafe = NetioGetDataBufferIfSafe(NetBuffer, DataOffsetDelta, *(unsigned __int16 *)(a3 + 42));
     v11 = DataBufferIfSafe;
     if ( DataBufferIfSafe )
     {

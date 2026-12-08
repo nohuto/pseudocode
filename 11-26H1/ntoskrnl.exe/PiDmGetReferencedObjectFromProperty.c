@@ -57,7 +57,7 @@ __int64 __fastcall PiDmGetReferencedObjectFromProperty(
   {
     if ( (_DWORD)v15 == 13 )
     {
-      Object = PnpStringFromGuid((int *)P, v18);
+      Object = PnpStringFromGuid((const GUID *)P, v18);
       if ( (Object & 0x80000000) != 0 )
       {
         goto LABEL_14;

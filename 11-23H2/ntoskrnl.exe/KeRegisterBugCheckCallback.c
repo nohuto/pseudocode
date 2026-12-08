@@ -47,7 +47,8 @@ BOOLEAN __stdcall KeRegisterBugCheckCallback(
   }
   KxAcquireSpinLock(&KeBugCheckCallbackLock);
   v10 = 0;
-  if ( !CallbackRecord->State && !KiCheckForDuplicateBugCheckCallback(&KeBugCheckCallbackListHead, CallbackRecord) )
+  if ( !CallbackRecord->State
+    && !KiCheckForDuplicateBugCheckCallback((struct _LIST_ENTRY *)&KeBugCheckCallbackListHead, CallbackRecord) )
   {
     CallbackRecord->CallbackRoutine = CallbackRoutine;
     CallbackRecord->Buffer = Buffer;

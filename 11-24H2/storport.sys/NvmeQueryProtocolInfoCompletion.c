@@ -128,7 +128,7 @@ void __fastcall NvmeQueryProtocolInfoCompletion(void *a1, __int64 *a2, __int64 a
   Length = CurrentStackLocation->Parameters.Read.Length;
   if ( a3 )
   {
-    Data = NvmeProtocolSpecificRequestGetData((__int64)v7, (*(_DWORD *)(v5 + 4256) & 0x400) != 0, &v88, v86);
+    Data = NvmeProtocolSpecificRequestGetData(v7, (*(_DWORD *)(v5 + 4256) & 0x400) != 0, &v88, v86);
     v18 = v88;
     v10 = Data;
     if ( Data < 0 )
@@ -649,7 +649,7 @@ LABEL_5:
     *(_QWORD *)(*a2 + 4208) = 0LL;
   }
   _interlockedbittestandreset((volatile signed __int32 *)(*a2 + 4256), 3u);
-  NvmeControllerReclaimExtendedCommand(v12, (__int64)a2);
+  NvmeControllerReclaimExtendedCommand(v12, (_IRP *)a2);
   if ( v93 )
   {
     ExReleaseRundownProtectionCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v93 + 152));

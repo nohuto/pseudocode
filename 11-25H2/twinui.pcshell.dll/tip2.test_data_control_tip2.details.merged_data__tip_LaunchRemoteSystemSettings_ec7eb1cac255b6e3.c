@@ -14,17 +14,17 @@
  */
 
 __int64 *__fastcall tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         __int64 *a2)
 {
   __int64 v2; // rax
 
   v2 = *a2;
-  *a1 = *a2;
+  a1->Ptr = (PVOID)*a2;
   if ( v2 )
   {
     _InterlockedIncrement((volatile signed __int32 *)(v2 + 344));
   }
-  tip2::details::shared_data<1,0,0>::begin_update(*a1 + 8);
-  return a1;
+  tip2::details::shared_data<1,0,0>::begin_update((__int64)a1->Ptr + 8);
+  return (__int64 *)a1;
 }

@@ -10,7 +10,7 @@
 
 void __fastcall NtfsOplockComplete(_QWORD *a1, __int64 a2)
 {
-  NTSTATUS v2; // ebx
+  unsigned int v2; // ebx
   char v5; // al
   __int64 v6; // rax
   __int64 v7; // rsi
@@ -60,18 +60,18 @@ void __fastcall NtfsOplockComplete(_QWORD *a1, __int64 a2)
   {
     if ( NtfsStatusDebugFlags
       && v2
-      && v2 != STATUS_FSFILTER_OP_COMPLETED_SUCCESSFULLY
-      && (unsigned int)(v2 - 298) > 1
-      && (unsigned int)v2 < 0xFFFFFFED
-      && v2 != STATUS_CANT_WAIT
-      && v2 != STATUS_MORE_PROCESSING_REQUIRED
-      && v2 != STATUS_END_OF_FILE
-      && (unsigned int)(v2 + 2147483643) > 1
-      && v2 != STATUS_PENDING )
+      && v2 != 294
+      && v2 - 298 > 1
+      && v2 < 0xFFFFFFED
+      && v2 != -1073741608
+      && v2 != -1073741802
+      && v2 != -1073741807
+      && v2 + 2147483643 > 1
+      && v2 != 259 )
     {
       NtfsStatusTraceAndDebugInternal((__int64)a1, v2, 0x25008Au);
     }
-    NtfsExtendedCompleteRequestInternal((__int64)a1, 0LL, v2, 0, v2 >= 0);
+    NtfsExtendedCompleteRequestInternal((__int64)a1, 0LL, v2, 0, (v2 & 0x80000000) == 0);
     KeSetEvent(v8, 0, 0);
     return;
   }
@@ -79,17 +79,17 @@ LABEL_22:
   if ( v2 )
   {
     if ( NtfsStatusDebugFlags
-      && (((v2 - 294) & 0xFFFFFFFA) != 0 || v2 == STATUS_INTERRUPT_VECTOR_ALREADY_CONNECTED)
-      && (unsigned int)v2 < 0xFFFFFFED
-      && v2 != STATUS_CANT_WAIT
-      && v2 != STATUS_MORE_PROCESSING_REQUIRED
-      && v2 != STATUS_END_OF_FILE
-      && (unsigned int)(v2 + 2147483643) > 1
-      && v2 != STATUS_PENDING )
+      && (((v2 - 294) & 0xFFFFFFFA) != 0 || v2 == 295)
+      && v2 < 0xFFFFFFED
+      && v2 != -1073741608
+      && v2 != -1073741802
+      && v2 != -1073741807
+      && v2 + 2147483643 > 1
+      && v2 != 259 )
     {
       NtfsStatusTraceAndDebugInternal((__int64)a1, v2, 0x2500A1u);
     }
-    NtfsExtendedCompleteRequestInternal((__int64)a1, a2, v2, a2 != 0, v2 >= 0);
+    NtfsExtendedCompleteRequestInternal((__int64)a1, a2, v2, a2 != 0, (v2 & 0x80000000) == 0);
   }
   else
   {

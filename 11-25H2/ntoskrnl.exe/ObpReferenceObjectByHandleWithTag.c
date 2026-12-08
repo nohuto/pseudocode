@@ -145,7 +145,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
   __int64 KernelTime; // r13
   __int64 *v13; // rax
   __int64 *v14; // rdi
-  __int64 v15; // rax
+  unsigned __int64 v15; // rax
   signed __int64 v16; // r14
   __int64 v17; // rsi
   __int128 v18; // rt0
@@ -205,7 +205,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
             a7[1] = 0x1FFFFF;
             *a7 = 0;
           }
-          ObpTraceObjectReferenceIfActive(v25 - 48, 1LL, Tag);
+          ObpTraceObjectReferenceIfActive(v25 - 48, 1u, Tag);
           BugCheckParameter4 = _InterlockedIncrement64((volatile signed __int64 *)(v25 - 48));
           if ( BugCheckParameter4 <= 1 )
           {
@@ -240,7 +240,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
             a7[1] = 0x1FFFFF;
             *a7 = 0;
           }
-          ObpTraceObjectReferenceIfActive(&CurrentThread[-1].SchedulerAssistLastYieldBoostTime, 1LL, Tag);
+          ObpTraceObjectReferenceIfActive((__int64)&CurrentThread[-1].SchedulerAssistLastYieldBoostTime, 1u, Tag);
           v37 = _InterlockedIncrement64(&CurrentThread[-1].SchedulerAssistLastYieldBoostTime);
           if ( v37 <= 1 )
           {
@@ -416,7 +416,7 @@ LABEL_47:
   LODWORD(v16) = v48[1];
   v17 = v48[0];
 LABEL_20:
-  ObpTraceObjectReferenceIfActive(HandlePointer, 1LL, Tag);
+  ObpTraceObjectReferenceIfActive(HandlePointer, 1u, Tag);
   v21 = ObHeaderCookie ^ *(_BYTE *)(HandlePointer + 24) ^ BYTE1(HandlePointer);
   if ( !a3 || *(_BYTE *)(a3 + 40) != v21 )
   {

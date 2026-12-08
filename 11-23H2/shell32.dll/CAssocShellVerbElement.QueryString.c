@@ -29,13 +29,13 @@ __int64 __fastcall CAssocShellVerbElement::QueryString(__int64 a1, int a2, const
   int Source; // ebx
   const WCHAR *v11; // r8
   unsigned __int64 v12; // r9
-  _WORD *v14; // rax
-  _WORD *v15; // rcx
+  WCHAR *v14; // rax
+  WCHAR *v15; // rcx
   __int64 v16; // r8
-  _WORD *v17; // rdx
+  WCHAR *v17; // rdx
   __int64 i; // r9
-  __int16 v19; // r10
-  _WORD *v20; // rax
+  WCHAR v19; // r10
+  WCHAR *v20; // rax
   __int64 v21; // rax
   unsigned __int64 v22; // rdi
   void *v23; // rcx
@@ -116,13 +116,13 @@ LABEL_49:
       {
         return (unsigned int)Source;
       }
-      return (unsigned int)CAssocShellVerbElement::QueryString(a1, 34013184LL, a3, a4);
+      return (unsigned int)CAssocShellVerbElement::QueryString(a1, 34013184, a3, a4);
     case 33619975:
       goto LABEL_49;
     case 33619996:
       return (unsigned int)CAssocShellVerbElement::_GetSupportedProtocols(v8, (char **)a4);
     case 34013187:
-      Source = CAssocShellVerbElement::QueryString(a1, 33619975LL, 0LL, a4);
+      Source = CAssocShellVerbElement::QueryString(a1, 33619975, 0LL, a4);
       if ( Source >= 0 )
       {
         PathRemoveExtensionW(*a4);
@@ -133,7 +133,7 @@ LABEL_49:
       *a4 = 0LL;
       if ( is_mul_ok(7uLL, 2uLL) )
       {
-        v14 = CoTaskMemAlloc(0xEuLL);
+        v14 = (WCHAR *)CoTaskMemAlloc(0xEuLL);
         v15 = v14;
         *a4 = v14;
         if ( v14 )
@@ -143,7 +143,7 @@ LABEL_49:
           v17 = v14;
           for ( i = 0LL; v16 != 1; ++i )
           {
-            v19 = *(_WORD *)((char *)v17 + (char *)L"System" - (char *)v14);
+            v19 = *(WCHAR *)((char *)v17 + (char *)L"System" - (char *)v14);
             if ( !v19 )
             {
               break;

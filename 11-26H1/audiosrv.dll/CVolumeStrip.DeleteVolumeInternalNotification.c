@@ -27,7 +27,7 @@ __int64 __fastcall CVolumeStrip::DeleteVolumeInternalNotification(
   _RTL_CRITICAL_SECTION *v13; // [rsp+78h] [rbp+38h] BYREF
 
   v2 = (char *)this + 80;
-  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v12, (__int64)a2);
+  ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v12, a2);
   EnterCriticalSection((LPCRITICAL_SECTION)v2);
   v13 = (_RTL_CRITICAL_SECTION *)v2;
   v3 = (__int64 *)(v2 + 40);

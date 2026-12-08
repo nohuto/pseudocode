@@ -38,7 +38,7 @@ __int64 __fastcall MiQueryPteAddResidentAttributes(__int64 BugCheckParameter3, u
   __int64 v24; // rsi
   unsigned __int64 v25; // rcx
   int PfnProtection; // eax
-  __int64 v27; // rcx
+  unsigned __int64 v27; // rcx
   __int64 v28; // rax
   unsigned __int64 v29; // rdx
   unsigned __int64 v30; // rcx

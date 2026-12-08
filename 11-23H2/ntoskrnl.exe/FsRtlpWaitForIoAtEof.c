@@ -70,7 +70,7 @@ char __fastcall FsRtlpWaitForIoAtEof(__int64 a1, volatile signed __int32 *a2, __
     *(_DWORD *)(a1 + 32) = PriorityThread;
     if ( PriorityThread > KeQueryPriorityThread((PKTHREAD)v6) )
     {
-      KeSetPriorityBoost((__int64)v6, PriorityThread, v11);
+      KeSetPriorityBoost((_KTHREAD *)v6, PriorityThread, v11);
     }
   }
   v12 = *(_QWORD *)(a1 + 16);

@@ -10,11 +10,11 @@
 
 void __fastcall KeReadyThread(__int64 a1)
 {
-  __int64 v1; // rdi
+  _KPROCESS *v1; // rdi
   unsigned __int8 CurrentIrql; // r11
 
-  v1 = *(_QWORD *)(a1 + 184);
-  if ( (*(_DWORD *)(v1 + 264) & 7) == 0 )
+  v1 = *(_KPROCESS **)(a1 + 184);
+  if ( (v1->StackCount.Value & 7) == 0 )
   {
     goto LABEL_2;
   }
@@ -27,7 +27,7 @@ void __fastcall KeReadyThread(__int64 a1)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  if ( !KiInSwapSingleProcess(a1, v1, CurrentIrql) )
+  if ( !KiInSwapSingleProcess((struct _KTHREAD *)a1, v1, CurrentIrql) )
   {
 LABEL_2:
     KiFastReadyThread(a1);

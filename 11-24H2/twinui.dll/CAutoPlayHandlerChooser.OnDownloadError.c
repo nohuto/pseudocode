@@ -23,7 +23,7 @@ void __fastcall CAutoPlayHandlerChooser::OnDownloadError(CAutoPlayHandlerChooser
   if ( Descendent )
   {
     pv = 0LL;
-    if ( (int)SHFormatResMessageArgAlloc(&_ImageBase, a2, (WCHAR *)&pv) >= 0 )
+    if ( (int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, a2, (WCHAR *)&pv) >= 0 )
     {
       DirectUI::Element::SetContentString(Descendent, (__int64)pv);
       DirectUI::Element::SetLayoutPos(Descendent, 1LL);

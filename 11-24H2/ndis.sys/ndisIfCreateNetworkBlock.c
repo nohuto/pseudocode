@@ -30,11 +30,11 @@ __int64 __fastcall ndisIfCreateNetworkBlock(__int64 a1, __int64 a2, __int64 a3, 
   __int128 v21; // xmm1
   __int128 v22; // xmm0
   __int128 v23; // xmm1
-  __int64 *v24; // r14
+  __int64 v24; // r14
   int v25; // eax
   unsigned int v26; // eax
   int UniqueSiteId; // eax
-  __int64 v28; // rax
+  __int64 *v28; // rax
   __int64 v29; // rcx
   __int64 **v30; // rcx
   __int64 *v31; // rax
@@ -91,11 +91,11 @@ __int64 __fastcall ndisIfCreateNetworkBlock(__int64 a1, __int64 a2, __int64 a3, 
         --v11;
       }
       while ( v11 );
-      v24 = (__int64 *)qword_140121B28;
+      v24 = qword_140121B28;
       *v16 = *(_OWORD *)a3;
-      while ( v24 != &qword_140121B28 )
+      while ( (__int64 *)v24 != &qword_140121B28 )
       {
-        v25 = ndisCompareGuid((__int64)v8, (__int64)(v24 + 4));
+        v25 = ndisCompareGuid((__int64)v8, (const struct _GUID *)(v24 + 32));
         if ( !v25 )
         {
           v6 = -1073741270;
@@ -107,7 +107,7 @@ LABEL_22:
         {
           break;
         }
-        v24 = (__int64 *)*v24;
+        v24 = *(_QWORD *)v24;
       }
       v26 = *((_DWORD *)v13 + 22);
       if ( v26 )
@@ -128,15 +128,15 @@ LABEL_22:
           goto LABEL_22;
         }
       }
-      v28 = v24[1];
+      v28 = *(__int64 **)(v24 + 8);
       ++dword_140122594;
-      v29 = *(_QWORD *)v28;
-      if ( *(_QWORD *)(*(_QWORD *)v28 + 8LL) != v28
+      v29 = *v28;
+      if ( *(__int64 **)(*v28 + 8) != v28
         || (*v13 = v29,
             v13[1] = v28,
             *(_QWORD *)(v29 + 8) = v13,
             v30 = (__int64 **)(a1 + 24),
-            *(_QWORD *)v28 = v13,
+            *v28 = (__int64)v13,
             v31 = v13 + 2,
             a2 = *(_QWORD *)(a1 + 24),
             *(_QWORD *)(a2 + 8) != a1 + 24) )

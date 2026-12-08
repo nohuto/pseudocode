@@ -23,7 +23,7 @@ void __fastcall CConnectionPoint::~CConnectionPoint(CConnectionPoint *this)
       do
       {
         v4 = 16LL * v3;
-        SafeRelease<IUpdatableItemSet>((__int64 *)(v4 + *((_QWORD *)this + 1)));
+        SafeRelease<IUpdatableItemSet>((IUnknown *)(v4 + *((_QWORD *)this + 1)));
         ++v3;
         *(_QWORD *)(*((_QWORD *)this + 1) + v4 + 8) = 0LL;
       }

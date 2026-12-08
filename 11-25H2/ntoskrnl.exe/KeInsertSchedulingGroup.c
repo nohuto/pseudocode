@@ -28,7 +28,7 @@ void __fastcall KeInsertSchedulingGroup(
   LARGE_INTEGER v7; // rdx
   $2DF7BF09DA0C6BE0FBBDCAEE2A77E715 *v8; // rsi
   unsigned int v9; // ebp
-  struct _LIST_ENTRY *p_ChildList; // r15
+  _LIST_ENTRY *p_ChildList; // r15
   struct _LIST_ENTRY *v11; // rax
   unsigned int v12; // r12d
   __int64 v13; // rbp
@@ -175,7 +175,7 @@ LABEL_23:
       if ( !ChildMinRate || (Weight = a2.Weight, a2.Weight < ChildMinRate) )
       {
         a3->ChildMinRate = a2.Weight;
-        KiAssignSchedulingGroupWeights(1, 0, (__int64)a3);
+        KiAssignSchedulingGroupWeights(1, 0, a3);
         goto LABEL_37;
       }
     }

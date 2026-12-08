@@ -41,7 +41,7 @@ __int64 __fastcall LdrInitShimEngineDynamic(PVOID DllHandle, __int64 a2)
   EntryForAddress = LdrFindEntryForAddress(DllHandle, &Entry);
   if ( EntryForAddress >= 0 )
   {
-    LdrpPinModule((__int64)Entry);
+    LdrpPinModule(Entry);
     ShimEngine = LdrpLoadShimEngine(*(PCWSTR *)(a2 + 8));
   }
   else

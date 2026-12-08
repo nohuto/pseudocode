@@ -28,10 +28,10 @@
 
 NTSTATUS __fastcall PnpDriverLoadingFailed(wchar_t *a1, UNICODE_STRING *a2)
 {
-  NTSTRSAFE_PWSTR v3; // rsi
+  wchar_t *v3; // rsi
   NTSTATUS result; // eax
   int v5; // r13d
-  NTSTATUS RegistryValue; // edi
+  int RegistryValue; // edi
   unsigned int v7; // ebx
   unsigned int i; // r15d
   _QWORD *v9; // rax

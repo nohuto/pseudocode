@@ -22,7 +22,7 @@ __int64 __fastcall NtfsGetVolumeBitmap(__int64 a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rsi
   PFILE_OBJECT FileObject; // r14
-  __int64 FsContext; // rbx
+  _QWORD *FsContext; // rbx
   const signed __int16 *FsContext2; // r14
   __int64 v8; // rbx
   SIZE_T Options; // r12
@@ -70,12 +70,12 @@ __int64 __fastcall NtfsGetVolumeBitmap(__int64 a1, _IRP *a2)
   *(_DWORD *)(a1 + 12) |= 1u;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   FileObject = CurrentStackLocation->FileObject;
-  FsContext = (__int64)FileObject->FsContext;
-  v41 = FsContext;
+  FsContext = FileObject->FsContext;
+  v41 = (__int64)FsContext;
   if ( FsContext )
   {
     FsContext2 = (const signed __int16 *)FileObject->FsContext2;
-    v8 = *(_QWORD *)(FsContext + 192);
+    v8 = FsContext[24];
   }
   else
   {
@@ -87,7 +87,7 @@ __int64 __fastcall NtfsGetVolumeBitmap(__int64 a1, _IRP *a2)
   Options = CurrentStackLocation->Parameters.Create.Options;
   Address = CurrentStackLocation->Parameters.CreatePipe.Parameters;
   Length = CurrentStackLocation->Parameters.Read.Length;
-  v40 = NtfsMapUserBuffer((__int64)a2, 16);
+  v40 = NtfsMapUserBuffer(a2, 16);
   if ( FsContext2 && _bittest16(FsContext2 + 52, 9u) )
   {
     if ( (unsigned int)Length < 0x18 )

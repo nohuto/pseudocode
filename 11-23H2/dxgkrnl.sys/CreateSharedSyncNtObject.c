@@ -39,7 +39,7 @@ __int64 __fastcall CreateSharedSyncNtObject(
   unsigned int v16; // eax
   __int64 v17; // r8
   __int64 v18; // rsi
-  struct DXGDEVICESYNCOBJECT *v19; // rsi
+  DXGSYNCOBJECT **v19; // rsi
   _DWORD *v20; // rsi
   PVOID v21; // rdx
   __int64 result; // rax
@@ -131,8 +131,8 @@ LABEL_47:
       DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"Handle type mismatch", 316LL, 0LL, 0LL, 0LL, 0LL);
       goto LABEL_5;
     }
-    v19 = *(struct DXGDEVICESYNCOBJECT **)(v18 + 16LL * v16);
-    v32 = v19;
+    v19 = *(DXGSYNCOBJECT ***)(v18 + 16LL * v16);
+    v32 = (struct DXGDEVICESYNCOBJECT *)v19;
     if ( !v19 )
     {
 LABEL_5:
@@ -142,7 +142,7 @@ LABEL_6:
       DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v35);
       goto LABEL_45;
     }
-    a4 = (DXGSYNCOBJECT *)*((_QWORD *)v19 + 4);
+    a4 = v19[4];
   }
   else if ( v16 < v15
          && (v24 = *((_QWORD *)Current + 35),

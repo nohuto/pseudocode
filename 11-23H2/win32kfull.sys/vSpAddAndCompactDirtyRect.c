@@ -10,7 +10,7 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall vSpAddAndCompactDirtyRect(volatile __int64 *a1, _DWORD *a2)
+__int64 __fastcall vSpAddAndCompactDirtyRect(volatile __int64 *a1, struct _RECTL *a2)
 {
   int v4; // esi
   _DWORD *v5; // rdx
@@ -32,7 +32,7 @@ __int64 __fastcall vSpAddAndCompactDirtyRect(volatile __int64 *a1, _DWORD *a2)
   v12 = v5;
   if ( v5 )
   {
-    if ( v5[12] == 56 && v5[14] <= *a2 && v5[16] >= a2[2] && v5[15] <= a2[1] && v5[17] >= a2[3] )
+    if ( v5[12] == 56 && v5[14] <= a2->left && v5[16] >= a2->right && v5[15] <= a2->top && v5[17] >= a2->bottom )
     {
       v6 = (struct REGION *)_InterlockedExchange64(a1 + 24, (__int64)v5);
       v12 = 0LL;

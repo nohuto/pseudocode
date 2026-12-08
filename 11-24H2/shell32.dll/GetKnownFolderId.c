@@ -21,9 +21,9 @@ __int64 __fastcall GetKnownFolderId(struct IShellItem *a1, struct _GUID *a2, __i
 {
   int Related; // ebx
   LPVOID pv; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v7; // [rsp+38h] [rbp-20h] BYREF
+  _EVENT_DATA_DESCRIPTOR v7; // [rsp+38h] [rbp-20h] BYREF
 
-  v7 = 0LL;
+  v7.Ptr = 0LL;
   *a2 = GUID_NULL;
   Related = GetRelatedItem<IIdentityName>(
               (__int64)a1,
@@ -34,13 +34,16 @@ __int64 __fastcall GetKnownFolderId(struct IShellItem *a1, struct _GUID *a2, __i
   if ( Related >= 0 )
   {
     pv = 0LL;
-    Related = (*(__int64 (__fastcall **)(__int64, __int64, LPVOID *))(*(_QWORD *)v7 + 40LL))(v7, 2147647488LL, &pv);
+    Related = (*(__int64 (__fastcall **)(ULONGLONG, __int64, LPVOID *))(*(_QWORD *)v7.Ptr + 40LL))(
+                v7.Ptr,
+                2147647488LL,
+                &pv);
     if ( Related >= 0 )
     {
       Related = GetKnownFolderIdFromPath((const unsigned __int16 *)pv, a2);
       CoTaskMemFree(pv);
     }
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v7.Ptr + 16LL))(v7.Ptr);
   }
   return (unsigned int)Related;
 }

@@ -23,7 +23,7 @@ __int64 __fastcall DxgkGetAdapter(_QWORD *a1, struct _LUID *a2, PDEVICE_OBJECT *
   unsigned int *v12; // rcx
   int DefaultRenderAdapterForSession; // ebx
   __int64 v14; // rcx
-  PDEVICE_OBJECT DeviceAttachmentBaseRef; // rax
+  _DEVICE_OBJECT *DeviceAttachmentBaseRef; // rax
   DXGGLOBAL *Global; // rax
   DXGSESSIONDATA *SessionData; // rax
   __int64 v18; // rdx

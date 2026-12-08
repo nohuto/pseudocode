@@ -11,7 +11,7 @@
 
 __int64 __fastcall CCIDGroupControl::SetLabelText(LPVOID *this, const unsigned __int16 *a2)
 {
-  _QWORD *v4; // rbx
+  LPVOID *v4; // rbx
   CCIDGroupControl *v5; // rdi
   __int64 v6; // rdx
   __int64 v7; // rcx
@@ -20,12 +20,12 @@ __int64 __fastcall CCIDGroupControl::SetLabelText(LPVOID *this, const unsigned _
   const unsigned __int16 *v10; // rdx
   __int64 v11; // rbx
   WCHAR *v12; // rcx
-  __int64 v13; // rcx
+  LPVOID v13; // rcx
   unsigned __int16 v14; // ax
   struct DirectUI::Element *Descendent; // rax
   HINSTANCE v16; // r9
   __int64 v17; // rdi
-  __int64 v18; // rcx
+  LPVOID v18; // rcx
   unsigned __int16 v19; // ax
   __int64 v20; // rax
   WCHAR pszMenu[264]; // [rsp+20h] [rbp-248h] BYREF
@@ -66,10 +66,10 @@ __int64 __fastcall CCIDGroupControl::SetLabelText(LPVOID *this, const unsigned _
   }
   *v12 = 0;
   SHStripMneumonicW(pszMenu);
-  v13 = (__int64)this[2];
+  v13 = this[2];
   if ( v13 )
   {
-    v14 = StrToID(v13);
+    v14 = StrToID((__int64)v13);
     Descendent = (struct DirectUI::Element *)DirectUI::Element::FindDescendent((__int64)(this - 25), v14);
     v17 = (__int64)Descendent;
     if ( Descendent )
@@ -81,12 +81,12 @@ __int64 __fastcall CCIDGroupControl::SetLabelText(LPVOID *this, const unsigned _
       }
     }
   }
-  v18 = (__int64)this[3];
+  v18 = this[3];
   if ( v18 )
   {
     if ( v11 )
     {
-      v19 = StrToID(v18);
+      v19 = StrToID((__int64)v18);
       v20 = DirectUI::Element::FindDescendent((__int64)(this - 25), v19);
       if ( v20 )
       {

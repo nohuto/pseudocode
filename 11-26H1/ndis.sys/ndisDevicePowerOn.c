@@ -56,14 +56,14 @@
 void __fastcall ndisDevicePowerOn(_QWORD *a1)
 {
   _IRP *v1; // r13
-  char *v2; // rbx
+  _QWORD *v2; // rbx
   unsigned int v4; // esi
   KIRQL v5; // r15
   char v6; // r12
   unsigned int *v7; // r14
   int Status; // eax
   unsigned __int64 v9; // rcx
-  char *v10; // rdi
+  _QWORD *v10; // rdi
   __int64 v11; // r14
   __int64 v12; // rcx
   _DEVICE_OBJECT *v13; // rcx
@@ -120,7 +120,7 @@ void __fastcall ndisDevicePowerOn(_QWORD *a1)
   __int64 v64; // [rsp+1F8h] [rbp+F0h]
 
   v1 = 0LL;
-  v2 = (char *)(a1 - 673);
+  v2 = a1 - 673;
   LODWORD(v52) = 0;
   NewIrql[1] = 0;
   NewIrql[0] = 0;
@@ -148,7 +148,7 @@ void __fastcall ndisDevicePowerOn(_QWORD *a1)
       v2);
   }
   ndisReferencePackage((struct _PKG_REF *)&ndisPkgs);
-  v7 = (unsigned int *)(v2 + 120);
+  v7 = (unsigned int *)(v2 + 15);
   if ( (mem::ReadNoFence<unsigned long,void>((unsigned int *)v2 + 30) & 0x80u) != 0LL )
   {
     Status = 0;
@@ -162,16 +162,16 @@ void __fastcall ndisDevicePowerOn(_QWORD *a1)
   }
   *(_DWORD *)v50 = Status;
   a1[4] = 0LL;
-  v10 = v2 + 4456;
+  v10 = v2 + 557;
   if ( (unsigned int)Feature_NdisTelemetrySummer26__private_IsEnabledDeviceUsageNoInline() )
   {
-    if ( *(_QWORD *)v10 )
+    if ( *v10 )
     {
-      v11 = *(_QWORD *)(*(_QWORD *)v10 + 1096LL);
+      v11 = *(_QWORD *)(*v10 + 1096LL);
       if ( v11 )
       {
         v9 = KeQueryUnbiasedInterruptTime() - v11;
-        v7 = (unsigned int *)(v2 + 120);
+        v7 = (unsigned int *)(v2 + 15);
         if ( v9 < 0x271000000000LL )
         {
           v51 = v9 / 0x2710;
@@ -183,7 +183,7 @@ void __fastcall ndisDevicePowerOn(_QWORD *a1)
       }
       else
       {
-        v7 = (unsigned int *)(v2 + 120);
+        v7 = (unsigned int *)(v2 + 15);
       }
     }
     v4 = v51;
@@ -208,17 +208,17 @@ void __fastcall ndisDevicePowerOn(_QWORD *a1)
       McTemplateK0jqxd_EtwWriteTransfer(
         v12,
         &PowerOnMiniportNotStarted,
-        (const GUID *)(v2 + 4008),
-        (__int64)(v2 + 4008),
+        (const GUID *)(v2 + 501),
+        (__int64)(v2 + 501),
         (__int64)MessageGuid,
-        *((_QWORD *)v2 + 503),
+        v2[503],
         v46);
     }
-    v13 = (_DEVICE_OBJECT *)*((_QWORD *)v2 + 478);
+    v13 = (_DEVICE_OBJECT *)v2[478];
     v14.SystemState = (_SYSTEM_POWER_STATE)v1->Tail.Overlay.CurrentStackLocation->Parameters.Power.State;
     *((POWER_STATE *)v2 + 967) = v14;
     PoSetPowerState(v13, DevicePowerState, v14);
-    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)(v2 + 5240));
+    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER> *)v2 + 131);
     ndisScheduleD0CompleteSignalWorkItem((struct _NDIS_MINIPORT_BLOCK *)v2, 0);
     if ( (unsigned int)Feature_NdisTelemetrySummer26__private_IsEnabledDeviceUsageNoInline() )
     {
@@ -229,8 +229,8 @@ void __fastcall ndisDevicePowerOn(_QWORD *a1)
         v4,
         v16,
         v16,
-        *(_QWORD *)v10 != v16,
-        *((_QWORD *)v2 + 556) != v16,
+        *v10 != v16,
+        v2[556] != v16,
         No < 0);
     }
     IofCompleteRequest(v1, 0);
@@ -257,7 +257,7 @@ LABEL_131:
       }
 LABEL_89:
       v23.SystemState = State.SystemState;
-      v28 = (unsigned int *)(v2 + 120);
+      v28 = (unsigned int *)(v2 + 15);
       goto LABEL_90;
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -275,12 +275,12 @@ LABEL_89:
       mem::ReadNoFence<unsigned long,void>(v7);
       if ( ndisIsMiniportStarted((struct _NDIS_MINIPORT_BLOCK *)v2) && *((_DWORD *)v2 + 380) == 1 )
       {
-        NdisSetEvent((PNDIS_EVENT)(v2 + 3728));
+        NdisSetEvent((PNDIS_EVENT)(v2 + 466));
         NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)v2, NewIrql);
         ndisMRestoreOpenHandlers((struct _NDIS_MINIPORT_BLOCK *)v2, 4u);
         v34 = NewIrql[0];
-        *((_QWORD *)v2 + 65) = 0LL;
-        KeReleaseSpinLock((PKSPIN_LOCK)v2 + 12, v34);
+        v2[65] = 0LL;
+        KeReleaseSpinLock(v2 + 12, v34);
         v5 = 1;
         NewIrql[1] = 0;
       }
@@ -303,23 +303,23 @@ LABEL_89:
       McTemplateK0jqxd_EtwWriteTransfer(
         v9,
         &MiniportPoweringUp,
-        (const GUID *)(v2 + 4008),
-        (__int64)(v2 + 4008),
+        (const GUID *)(v2 + 501),
+        (__int64)(v2 + 501),
         (__int64)MessageGuid,
-        *((_QWORD *)v2 + 503),
+        v2[503],
         v46);
     }
     v21 = *((_DWORD *)v2 + 31);
     if ( (v21 & 0x20) != 0 )
     {
       if ( (ndisAoAcCapable || ndisAoAcTest)
-        && ((unsigned __int8)v2[32] > 6u || v2[32] == 6 && (unsigned __int8)v2[33] >= 0x1Eu) )
+        && (*((_BYTE *)v2 + 32) > 6u || *((_BYTE *)v2 + 32) == 6 && *((_BYTE *)v2 + 33) >= 0x1Eu) )
       {
         NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)v2, NewIrql);
         ndisMRestoreOpenHandlers((struct _NDIS_MINIPORT_BLOCK *)v2, 4u);
         v22 = NewIrql[0];
-        *((_QWORD *)v2 + 65) = 0LL;
-        KeReleaseSpinLock((PKSPIN_LOCK)v2 + 12, v22);
+        v2[65] = 0LL;
+        KeReleaseSpinLock(v2 + 12, v22);
         v6 = 1;
       }
       v55 = 0LL;
@@ -358,8 +358,8 @@ LABEL_89:
           NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)v2, NewIrql);
           ndisMSwapOpenHandlers((struct _NDIS_MINIPORT_BLOCK *)v2, 4u);
           v26 = NewIrql[0];
-          *((_QWORD *)v2 + 65) = 0LL;
-          KeReleaseSpinLock((PKSPIN_LOCK)v2 + 12, v26);
+          v2[65] = 0LL;
+          KeReleaseSpinLock(v2 + 12, v26);
           v6 = 0;
         }
       }
@@ -370,12 +370,12 @@ LABEL_89:
       NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)v2, NewIrql);
       ndisSetWakeUpTimer((struct _NDIS_MINIPORT_BLOCK *)v2);
       v27 = NewIrql[0];
-      *((_QWORD *)v2 + 65) = 0LL;
-      KeReleaseSpinLock((PKSPIN_LOCK)v2 + 12, v27);
+      v2[65] = 0LL;
+      KeReleaseSpinLock(v2 + 12, v27);
     }
     else
     {
-      if ( (*(_BYTE *)(*((_QWORD *)v2 + 470) + 26LL) & 1) != 0 || (v21 & 0x4000) == 0 )
+      if ( (*(_BYTE *)(v2[470] + 26LL) & 1) != 0 || (v21 & 0x4000) == 0 )
       {
         goto LABEL_72;
       }
@@ -396,7 +396,7 @@ LABEL_89:
           v2,
           v46);
       }
-      v28 = (unsigned int *)(v2 + 120);
+      v28 = (unsigned int *)(v2 + 15);
       if ( (mem::ReadNoFence<unsigned long,void>((unsigned int *)v2 + 30) & 0x80u) != 0LL )
       {
         *(_DWORD *)v50 = -1073741823;
@@ -405,14 +405,14 @@ LABEL_89:
       {
         v1->IoStatus.Status = -1073741823;
       }
-      *((_QWORD *)v2 + 508) = 2LL;
+      v2[508] = 2LL;
       if ( ndisMReferenceIfBlock((struct _NDIS_MINIPORT_BLOCK *)v2, 0xCu) )
       {
-        v29 = *((_QWORD *)v2 + 505);
+        v29 = v2[505];
         if ( *(_DWORD *)(v29 + 1112) != 2 )
         {
           *(_DWORD *)(v29 + 1112) = 2;
-          *(_DWORD *)(*((_QWORD *)v2 + 505) + 1116LL) = 0;
+          *(_DWORD *)(v2[505] + 1116LL) = 0;
           ndisNsiSyncMiniportOperStatusNotification((struct _NDIS_MINIPORT_BLOCK *)v2);
           *(_DWORD *)&v50[4] = 1;
         }
@@ -447,10 +447,10 @@ LABEL_90:
           McTemplateK0jqxddq_EtwWriteTransfer(
             v35,
             &DevicePowerOnFailed,
-            (const GUID *)(v2 + 4008),
-            (__int64)(v2 + 4008),
+            (const GUID *)(v2 + 501),
+            (__int64)(v2 + 501),
             *((_DWORD *)v2 + 1014),
-            *((_QWORD *)v2 + 503),
+            v2[503],
             v20,
             1,
             0);
@@ -461,7 +461,7 @@ LABEL_90:
       {
         ndisReturnQueuedLowPowerNbls((struct _NDIS_MINIPORT_BLOCK *)v2, 0);
       }
-      Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)(v2 + 5240));
+      Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER> *)v2 + 131);
       v57 = 0LL;
       *(_OWORD *)&v56[0].LowPart = 0LL;
       if ( (unsigned int)Feature_NdisTelemetrySummer26__private_IsEnabledDeviceUsageNoInline() )
@@ -478,29 +478,29 @@ LABEL_90:
         if ( (*((_DWORD *)v2 + 31) & 0x10000000) != 0 && (mem::ReadNoFence<unsigned long,void>(v28) & 0x20000000) != 0 )
         {
           NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)v2, NewIrql);
-          if ( v2[89] )
+          if ( *((_BYTE *)v2 + 89) )
           {
             do
             {
               v37 = NewIrql[0];
-              *((_QWORD *)v2 + 65) = 0LL;
-              KeReleaseSpinLock((PKSPIN_LOCK)v2 + 12, v37);
+              v2[65] = 0LL;
+              KeReleaseSpinLock(v2 + 12, v37);
               KeStallExecutionProcessor(1u);
               NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)v2, NewIrql);
             }
-            while ( v2[89] );
+            while ( *((_BYTE *)v2 + 89) );
             v20 = *(_DWORD *)v50;
           }
-          v2[89] = 1;
-          *((_QWORD *)v2 + 233) = KeGetCurrentThread();
-          *((_QWORD *)v2 + 65) = 0LL;
-          KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v2 + 12);
+          *((_BYTE *)v2 + 89) = 1;
+          v2[233] = KeGetCurrentThread();
+          v2[65] = 0LL;
+          KeReleaseSpinLockFromDpcLevel(v2 + 12);
           _InterlockedAnd((volatile signed __int32 *)v28, 0xDFFFFFFF);
           v38 = *((_DWORD *)v2 + 87);
           StatusIndication.Flags |= 8u;
           DWORD2(v62) = v38;
-          v63 = *(_OWORD *)(v2 + 2760);
-          v64 = *(_QWORD *)(v2 + 812);
+          v63 = *(_OWORD *)(v2 + 345);
+          v64 = *(_QWORD *)((char *)v2 + 812);
           StatusIndication.StatusBufferSize = 40;
           StatusIndication.StatusBuffer = &v62;
           *(_QWORD *)&v62 = 0x100280180LL;
@@ -509,8 +509,8 @@ LABEL_90:
           StatusIndication.StatusCode = 1073807383;
           NdisMIndicateStatusEx(v2, &StatusIndication);
           v39 = NewIrql[0];
-          v2[89] = 0;
-          *((_QWORD *)v2 + 233) = 0LL;
+          *((_BYTE *)v2 + 89) = 0;
+          v2[233] = 0LL;
           if ( v39 != 2 )
           {
             KeLowerIrql(v39);
@@ -529,8 +529,8 @@ LABEL_90:
         if ( (v40 & 0x100) != 0 )
         {
           *((_DWORD *)v2 + 671) = v40 & 0xFFFFFEFF;
-          Ndis::BindEngine::BeginPolicyUpdates((Ndis::BindEngine *)(v2 + 5120));
-          if ( Ndis::BindState::SetPause((Ndis::BindState *)(v2 + 5048), DatapathRunning, PauseReason_LowPower) )
+          Ndis::BindEngine::BeginPolicyUpdates((Ndis::BindEngine *)(v2 + 640));
+          if ( Ndis::BindState::SetPause((Ndis::BindState *)(v2 + 631), DatapathRunning, PauseReason_LowPower) )
           {
             memset(v58, 0, sizeof(v58));
             if ( (unsigned __int8)byte_140124B5B >= 4u )
@@ -549,8 +549,8 @@ LABEL_90:
               }
             }
           }
-          Ndis::BindEngine::EndPolicyUpdates((Ndis::BindEngine *)(v2 + 5120), v41);
-          Ndis::BindEngine::ApplyBindChanges((Ndis::BindEngine *)(v2 + 5120), RunSynchronous, 1);
+          Ndis::BindEngine::EndPolicyUpdates((Ndis::BindEngine *)(v2 + 640), v41);
+          Ndis::BindEngine::ApplyBindChanges((Ndis::BindEngine *)(v2 + 640), RunSynchronous, 1);
           v20 = *(_DWORD *)v50;
         }
       }
@@ -564,8 +564,8 @@ LABEL_90:
           v51,
           (unsigned int)v53,
           v43,
-          *((_QWORD *)v2 + 557) != 0LL,
-          *((_QWORD *)v2 + 556) != 0LL,
+          v2[557] != 0LL,
+          v2[556] != 0LL,
           v42 < 0);
       }
       if ( (!ndisAoAcCapable && !ndisAoAcTest || *(_DWORD *)&v50[4])
@@ -573,7 +573,7 @@ LABEL_90:
         && *((_DWORD *)v2 + 380) == 1
         && ndisMReferenceIfBlock((struct _NDIS_MINIPORT_BLOCK *)v2, 0xDu) )
       {
-        v44 = *((_QWORD *)v2 + 505);
+        v44 = v2[505];
         LODWORD(v60) = 786816;
         HIDWORD(v60) = *(_DWORD *)(v44 + 1112);
         v61 = *(_DWORD *)(v44 + 1116);
@@ -602,7 +602,7 @@ LABEL_72:
     NewIrql[2] = 1;
     if ( ndisIsMiniportStarted((struct _NDIS_MINIPORT_BLOCK *)v2) )
     {
-      NdisSetEvent((PNDIS_EVENT)(v2 + 3728));
+      NdisSetEvent((PNDIS_EVENT)(v2 + 466));
       NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)v2, NewIrql);
       if ( !v6 )
       {
@@ -611,9 +611,9 @@ LABEL_72:
       v30 = ndisIfSetInterfaceState((struct _NDIS_MINIPORT_BLOCK *)v2, 1, NewIrql[0]);
       v31 = NewIrql[0];
       *(_DWORD *)&v50[4] = v30;
-      *((_QWORD *)v2 + 65) = 0LL;
-      KeReleaseSpinLock((PKSPIN_LOCK)v2 + 12, v31);
-      _m_prefetchw(v2 + 4424);
+      v2[65] = 0LL;
+      KeReleaseSpinLock(v2 + 12, v31);
+      _m_prefetchw(v2 + 553);
       if ( (_InterlockedOr((volatile signed __int32 *)v2 + 1106, 0) & 0x10) != 0 )
       {
         ndisSetDeviceInterfaceState((struct _NDIS_MINIPORT_BLOCK *)v2, 1u);
@@ -622,7 +622,7 @@ LABEL_72:
       NewIrql[1] = 1;
       LODWORD(v52) = (_BYTE)ndisAcOnLine == 1;
       ndisNotifyMiniports((struct _NDIS_MINIPORT_BLOCK *)v2, v32, &v52);
-      if ( (unsigned __int8)v2[32] < 6u )
+      if ( *((_BYTE *)v2 + 32) < 6u )
       {
         ndisQueryMediaStatus((struct _NDIS_MINIPORT_BLOCK *)v2);
       }
@@ -650,17 +650,17 @@ LABEL_72:
       McTemplateK0jqxqq_EtwWriteTransfer(
         v33,
         &DevicePowerStateChange,
-        (const GUID *)(v2 + 4008),
-        (__int64)(v2 + 4008),
+        (const GUID *)(v2 + 501),
+        (__int64)(v2 + 501),
         (__int64)MessageGuid,
-        *((_QWORD *)v2 + 503),
+        v2[503],
         v46,
         v47);
     }
-    v28 = (unsigned int *)(v2 + 120);
+    v28 = (unsigned int *)(v2 + 15);
     if ( (mem::ReadNoFence<unsigned long,void>((unsigned int *)v2 + 30) & 0x80u) == 0LL )
     {
-      PoSetPowerState(*((PDEVICE_OBJECT *)v2 + 478), DevicePowerState, v23);
+      PoSetPowerState((PDEVICE_OBJECT)v2[478], DevicePowerState, v23);
     }
     goto LABEL_85;
   }
@@ -681,15 +681,15 @@ LABEL_72:
     McTemplateK0jqxd_EtwWriteTransfer(
       v9,
       &PowerOnMiniportRemoved,
-      (const GUID *)(v2 + 4008),
-      (__int64)(v2 + 4008),
+      (const GUID *)(v2 + 501),
+      (__int64)(v2 + 501),
       (__int64)MessageGuid,
-      *((_QWORD *)v2 + 503),
+      v2[503],
       v46);
   }
   v17 = v1->IoStatus.Status;
   IofCompleteRequest(v1, 0);
-  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)(v2 + 5240));
+  Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER> *)v2 + 131);
   ndisSignalD0RequestComplete((struct _NDIS_MINIPORT_BLOCK *)v2, 0);
   if ( (unsigned int)Feature_NdisTelemetrySummer26__private_IsEnabledDeviceUsageNoInline() )
   {
@@ -700,8 +700,8 @@ LABEL_72:
       v51,
       0LL,
       v19,
-      *(_QWORD *)v10 != v19,
-      *((_QWORD *)v2 + 556) != v19,
+      *v10 != v19,
+      v2[556] != v19,
       v18 < 0);
   }
   ndisDereferenceMiniport((struct _NDIS_MINIPORT_BLOCK *)v2, 0xCu);

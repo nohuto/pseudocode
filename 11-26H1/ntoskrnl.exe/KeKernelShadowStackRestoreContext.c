@@ -7,7 +7,7 @@
  *     VslKernelShadowStackAssist
  */
 
-__int64 __fastcall KeKernelShadowStackRestoreContext(__int64 a1, __int64 a2, _DWORD *a3)
+__int64 __fastcall KeKernelShadowStackRestoreContext(__int64 a1, __int64 a2, struct _EXCEPTION_RECORD *a3)
 {
   __int64 v3; // r9
   int v4; // eax
@@ -20,7 +20,7 @@ __int64 __fastcall KeKernelShadowStackRestoreContext(__int64 a1, __int64 a2, _DW
   {
     v3 = a2;
   }
-  if ( a3 && *a3 == -2147483610 )
+  if ( a3 && a3->ExceptionCode == -2147483610 )
   {
     v4 = 2;
   }

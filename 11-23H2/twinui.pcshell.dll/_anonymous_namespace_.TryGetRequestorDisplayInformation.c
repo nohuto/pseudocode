@@ -149,7 +149,7 @@ __int64 __fastcall anonymous_namespace_::TryGetRequestorDisplayInformation(__int
 LABEL_28:
       if ( v10 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v31);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v31);
       }
       goto LABEL_30;
     }

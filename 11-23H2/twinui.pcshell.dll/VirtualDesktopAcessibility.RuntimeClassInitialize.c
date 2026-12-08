@@ -19,61 +19,62 @@ __int64 __fastcall VirtualDesktopAcessibility::RuntimeClassInitialize(
         __int64 a3,
         __int64 a4,
         __int64 a5,
-        __int64 a6)
+        __int64 a6,
+        __int64 a7)
 {
-  __int64 v9; // r8
-  int v10; // ebx
-  __int64 v11; // r8
-  __int64 v13; // rdx
-  unsigned __int16 *v14; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v10; // r8
+  int v11; // ebx
+  __int64 v12; // r8
+  __int64 v14; // rdx
+  unsigned __int16 *v15; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  unsigned __int16 v16; // [rsp+50h] [rbp+8h] BYREF
+  unsigned __int16 v17; // [rsp+50h] [rbp+8h] BYREF
 
   Microsoft::WRL::ComPtr<IVirtualDesktopCollection>::operator=(a1 + 24, a4);
   Microsoft::WRL::ComPtr<IVirtualDesktopManagerPrivate>::operator=(a1 + 25, a5);
   Microsoft::WRL::ComPtr<IVirtualDesktopLock>::operator=(a1 + 27, a6);
-  v10 = ___Register_UIVirtualDesktopNotificationServicePrivate__P81_EAAJPEAUIVirtualDesktopNotification__PEAK__EP81_EAAJK__EPEAVVirtualDesktopAcessibility___SmartCookie__QEAAJPEAUIVirtualDesktopNotificationServicePrivate__P81_EAAJPEAUIVirtualDesktopNotification__PEAK__EP81_EAAJK__EPEAVVirtualDesktopAcessibility___Z(
+  v11 = ___Register_UIVirtualDesktopNotificationServicePrivate__P81_EAAJPEAUIVirtualDesktopNotification__PEAK__EP81_EAAJK__EPEAVVirtualDesktopAcessibility___SmartCookie__QEAAJPEAUIVirtualDesktopNotificationServicePrivate__P81_EAAJPEAUIVirtualDesktopNotification__PEAK__EP81_EAAJK__EPEAVVirtualDesktopAcessibility___Z(
           (__int64)(a1 + 8),
           a3,
-          v9);
-  if ( v10 < 0 )
+          v10);
+  if ( v11 < 0 )
   {
-    v13 = 144LL;
+    v14 = 144LL;
   }
   else if ( a2 )
   {
-    v10 = -2147467259;
+    v11 = -2147467259;
     if ( Windows::Internal::ResourceString::FindAndSize(
-           &_ImageBase,
+           (HINSTANCE)&_ImageBase,
            0x34BEu,
-           v11,
-           (const unsigned __int16 **)&v14,
-           &v16) )
+           v12,
+           (const unsigned __int16 **)&v15,
+           &v17) )
     {
-      v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+      v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               (__int64)(a1 + 28),
-              (char *)v14,
-              v16);
-      if ( v10 >= 0 )
+              (char *)v15,
+              v17);
+      if ( v11 >= 0 )
       {
         return 0LL;
       }
     }
-    v13 = 153LL;
+    v14 = 153LL;
   }
   else
   {
-    v10 = VirtualDesktopAcessibility::RecalculateDesktopName((VirtualDesktopAcessibility *)a1, 1);
-    if ( v10 >= 0 )
+    v11 = VirtualDesktopAcessibility::RecalculateDesktopName((VirtualDesktopAcessibility *)a1, 1);
+    if ( v11 >= 0 )
     {
       return 0LL;
     }
-    v13 = 148LL;
+    v14 = 148LL;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v13,
+    v14,
     (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopaccessibility.cpp",
-    (const char *)(unsigned int)v10);
-  return (unsigned int)v10;
+    (const char *)(unsigned int)v11);
+  return (unsigned int)v11;
 }

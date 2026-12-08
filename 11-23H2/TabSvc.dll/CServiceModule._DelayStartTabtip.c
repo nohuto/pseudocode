@@ -910,10 +910,11 @@ LABEL_137:
       {
 LABEL_139:
         v84 = SecurityDescriptor;
-        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
         {
           WPP_SF_s(
-            *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+            WPP_GLOBAL_Control->Logger,
             0x10u,
             (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
             "PENSERVICE_CreateEventInSession");
@@ -932,10 +933,11 @@ LABEL_139:
           v86 = NtCreateEvent(&TokenInformationLength, 0x1F0003u, &ObjectAttributes, NotificationEvent, 0);
           if ( v86 < 0 )
           {
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
             {
               WPP_SF_sSd(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x11u,
                 v87,
                 "PENSERVICE_CreateEventInSession",
@@ -949,10 +951,11 @@ LABEL_139:
         hObject = TokenInformationLength;
         if ( !TokenInformationLength )
         {
-          if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
           {
             WPP_SF_s(
-              *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+              WPP_GLOBAL_Control->Logger,
               0x12u,
               (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
               "PENSERVICE_CreateEventInSession");
@@ -960,10 +963,11 @@ LABEL_139:
           hObject = OpenEventInSession(a2, L"ShellDesktopSwitchEvent");
           TokenInformationLength = hObject;
         }
-        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
         {
           WPP_SF_s(
-            *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+            WPP_GLOBAL_Control->Logger,
             0x13u,
             (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
             "PENSERVICE_CreateEventInSession");

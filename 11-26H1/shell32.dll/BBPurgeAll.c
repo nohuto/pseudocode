@@ -98,7 +98,7 @@ __int64 __fastcall BBPurgeAll(struct IShellItem *a1, char a2, __int64 a3)
         {
           v7 = 1;
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)v23);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)v23);
       }
       if ( v7 )
       {

@@ -31,7 +31,7 @@ void __fastcall KeRevertToUserMultipleGroupAffinityThread(__int64 a1, __int16 a2
   unsigned int UserIdealProcessor; // edx
   unsigned __int16 i; // cx
   struct _KAFFINITY_EX *v19; // r8
-  unsigned int v20; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v20; // [rsp+68h] [rbp+10h] BYREF
   _QWORD *v21; // [rsp+70h] [rbp+18h] BYREF
 
   v21 = 0LL;
@@ -51,7 +51,7 @@ void __fastcall KeRevertToUserMultipleGroupAffinityThread(__int64 a1, __int16 a2
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v20 = 0;
+  v20.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
   {
     do
@@ -136,6 +136,6 @@ LABEL_31:
 LABEL_36:
   v19 = *(struct _KAFFINITY_EX **)(a1 + 24);
   v21 = 0LL;
-  KiSetSystemAffinityThread((__int64)CurrentThread, CurrentPrcb, v19, 0LL, UserIdealProcessor, (__int64 *)&v21);
+  KiSetSystemAffinityThread(CurrentThread, CurrentPrcb, v19, 0LL, UserIdealProcessor, (__int64 *)&v21);
   KiProcessDeferredReadyList(CurrentPrcb, &v21, CurrentIrql);
 }

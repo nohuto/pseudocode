@@ -47,7 +47,7 @@ __int64 __fastcall CMultitaskingViewManager::_CreateXamlMTVHost(_QWORD *a1, int 
   __int64 v29; // rdx
   __int64 v30; // rbx
   __int64 *v31; // rbx
-  __int64 (__fastcall *v32)(__int64, char *, _QWORD *); // rax
+  __int64 (__fastcall *v32)(__int64, GUID *, _QWORD *); // rax
   int v33; // eax
   void *v34[2]; // [rsp+28h] [rbp-61h] BYREF
   _QWORD v35[2]; // [rsp+38h] [rbp-51h] BYREF
@@ -230,17 +230,17 @@ LABEL_34:
       Microsoft::WRL::ComPtr<IMultitaskingData>::InternalAddRef(v31 + 1);
     }
   }
-  v32 = **(__int64 (__fastcall ***)(__int64, char *, _QWORD *))v34[0];
-  if ( (char *)v32 == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CMultitaskingViewHostBase<ISnapAssistViewHost>,IXamlSnapAssistViewHostInternal,ABI::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistHost,IXamlSnapAssistViewHostInternal,IImmersiveMonitorNotification,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>> )
+  v32 = **(__int64 (__fastcall ***)(__int64, GUID *, _QWORD *))v34[0];
+  if ( v32 == Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CMultitaskingViewHostBase<ISnapAssistViewHost>,IXamlSnapAssistViewHostInternal,ABI::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistHost,IXamlSnapAssistViewHostInternal,IImmersiveMonitorNotification,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>> )
   {
     v33 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CMultitaskingViewHostBase<ISnapAssistViewHost>,IXamlSnapAssistViewHostInternal,ABI::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistHost,IXamlSnapAssistViewHostInternal,IImmersiveMonitorNotification,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>>(
             (__int64)v34[0],
-            a4,
+            (GUID *)a4,
             a5);
   }
   else
   {
-    v33 = v32((__int64)v34[0], a4, a5);
+    v33 = v32((__int64)v34[0], (GUID *)a4, a5);
   }
   v13 = v33;
   if ( v33 < 0 )

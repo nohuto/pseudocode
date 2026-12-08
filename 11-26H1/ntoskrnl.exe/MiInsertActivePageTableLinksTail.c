@@ -69,7 +69,7 @@ __int64 __fastcall MiInsertActivePageTableLinksTail(__int64 a1, __int64 a2, unsi
     *(_DWORD *)(v8 + 84) = result;
     if ( !a4 )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
         || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
       {
         *v9 = 0;

@@ -38,7 +38,7 @@ void __fastcall FxPkgPnp::SleepStudyEvaluateParticipation(FxPkgPnp *this)
   {
     goto $Done_64;
   }
-  if ( unk_1C009FF61 == 1 )
+  if ( FxLibraryGlobals.SleepStudyDisabled == 1 )
   {
     goto $Done_64;
   }

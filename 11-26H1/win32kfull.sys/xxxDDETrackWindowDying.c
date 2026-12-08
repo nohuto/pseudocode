@@ -91,7 +91,7 @@ void __fastcall xxxDDETrackWindowDying(__int64 a1, __int64 a2)
           {
             v12 = 0LL;
           }
-          PostMessage(*(_QWORD *)(v2 + 48), 993LL, v12, 0LL);
+          PostMessage(*(struct tagWND **)(v2 + 48), 0x3E1u, v12, 0LL);
         }
       }
       v13 = *(_QWORD *)(v2 + 32);

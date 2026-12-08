@@ -170,7 +170,7 @@ LABEL_14:
       if ( ndisMDoesMiniportNeedCoNdisNdProxy(m_miniport) )
       {
         ndisBindEnumerateProtocolDrivers(
-          (void (__fastcall *)(__int64, __int64 *))lambda_1b37a015b038c0fb9460a3d4ca11395f_::_lambda_invoker_cdecl_,
+          lambda_1b37a015b038c0fb9460a3d4ca11395f_::_lambda_invoker_cdecl_,
           (__int64)m_miniport);
       }
       Ndis::BindRules::ReEnableTemporaryUnbind((Ndis::BindRules *)&m_miniport->Bindings, v13);
@@ -440,9 +440,7 @@ LABEL_72:
     a1->BindEngine.m_isDirty = 0;
     if ( ndisMDoesMiniportNeedCoNdisNdProxy(v42) )
     {
-      ndisBindEnumerateProtocolDrivers(
-        (void (__fastcall *)(__int64, __int64 *))lambda_1b37a015b038c0fb9460a3d4ca11395f_::_lambda_invoker_cdecl_,
-        (__int64)v42);
+      ndisBindEnumerateProtocolDrivers(lambda_1b37a015b038c0fb9460a3d4ca11395f_::_lambda_invoker_cdecl_, (__int64)v42);
     }
     Ndis::BindRules::ReEnableTemporaryUnbind((Ndis::BindRules *)&v42->Bindings, v43);
     Ndis::BindRules::ReStartTemporaryPause(v42, v44);

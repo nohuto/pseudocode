@@ -48,7 +48,7 @@ LABEL_6:
     }
     v8 = v13;
     v9 = *(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v13 + 24LL);
-    v10 = CWRLObjectWithGITSite::SiteUnk((__int64)this - 40, &v14);
+    v10 = CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 5, &v14);
     v5 = v9(v8, *v10);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
     if ( v5 < 0 )

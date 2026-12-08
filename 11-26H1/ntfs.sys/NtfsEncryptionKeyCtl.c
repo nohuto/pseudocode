@@ -10,18 +10,18 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsEncryptionKeyCtl(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsEncryptionKeyCtl(__int64 a1, PIRP a2)
 {
   _BYTE *InputBuffer; // rdi
   unsigned int v3; // r12d
   _KPROCESS *CurrentProcess; // rax
   unsigned int v7; // edi
   unsigned int v8; // r8d
-  __int64 v9; // r14
-  unsigned int v10; // edx
+  _IRP *MasterIrp; // r14
+  ULONG Options; // edx
   unsigned int v11; // eax
   unsigned int v12; // ecx
-  __int64 v13; // r9
+  __int64 MdlAddress_low; // r9
   int v14; // r8d
   unsigned int v15; // r8d
   __int64 InputBufferLength; // r15
@@ -52,7 +52,7 @@ __int64 __fastcall NtfsEncryptionKeyCtl(__int64 a1, __int64 a2)
   memset(&ObjectAttributes, 0, sizeof(ObjectAttributes));
   CurrentProcess = IoGetCurrentProcess();
   SeCaptureSubjectContextEx(0LL, CurrentProcess, &SubjectContext);
-  if ( !NtfsPrivilegeCheck(7, &SubjectContext, *(_BYTE *)(a2 + 64)) )
+  if ( !NtfsPrivilegeCheck(7, &SubjectContext, a2->RequestorMode) )
   {
     if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
@@ -68,7 +68,7 @@ __int64 __fastcall NtfsEncryptionKeyCtl(__int64 a1, __int64 a2)
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000022, 0x12B30Bu);
     }
-    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741790, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741790, a2 != 0LL, 0);
     if ( !NtfsStatusDebugFlags )
     {
       return v7;
@@ -79,15 +79,15 @@ LABEL_105:
     return v7;
   }
   SeReleaseSubjectContext(&SubjectContext);
-  v9 = *(_QWORD *)(a2 + 24);
-  if ( !v9 )
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  if ( !MasterIrp )
   {
     v7 = -1073741592;
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC00000E8, 0x12B319u);
     }
-    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741592, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741592, a2 != 0LL, 0);
     if ( !NtfsStatusDebugFlags )
     {
       return v7;
@@ -95,15 +95,15 @@ LABEL_105:
     v8 = 1225498;
     goto LABEL_105;
   }
-  v10 = *(_DWORD *)(*(_QWORD *)(a2 + 184) + 16LL);
-  if ( v10 < 0x20 )
+  Options = a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options;
+  if ( Options < 0x20 )
   {
     v7 = -1073741789;
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC0000023, 0x12B321u);
     }
-    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741789, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741789, a2 != 0LL, 0);
     if ( !NtfsStatusDebugFlags )
     {
       return v7;
@@ -111,14 +111,16 @@ LABEL_105:
     v8 = 1225506;
     goto LABEL_105;
   }
-  v11 = *(_DWORD *)v9;
-  if ( *(_DWORD *)v9 < 0x20u
-    || (v12 = *(_DWORD *)(v9 + 4), v12 < v11)
-    || v12 > v10
-    || (v13 = *(unsigned __int16 *)(v9 + 8), (_WORD)v13)
-    && (v14 = *(unsigned __int16 *)(v9 + 10), (_WORD)v14)
-    && ((unsigned int)v13 < v11 || (v15 = v13 + v14, v15 < (unsigned int)v13) || v15 > v12)
-    || (InputBufferLength = *(unsigned __int16 *)(v9 + 10),
+  v11 = *(_DWORD *)&MasterIrp->Type;
+  if ( *(_DWORD *)&MasterIrp->Type < 0x20u
+    || (v12 = *(_DWORD *)(&MasterIrp->Size + 1), v12 < v11)
+    || v12 > Options
+    || (MdlAddress_low = LOWORD(MasterIrp->MdlAddress), (_WORD)MdlAddress_low)
+    && (v14 = WORD1(MasterIrp->MdlAddress), (_WORD)v14)
+    && ((unsigned int)MdlAddress_low < v11
+     || (v15 = MdlAddress_low + v14, v15 < (unsigned int)MdlAddress_low)
+     || v15 > v12)
+    || (InputBufferLength = WORD1(MasterIrp->MdlAddress),
         (_DWORD)InputBufferLength != (_DWORD)InputBufferLength - (((_BYTE)InputBufferLength - 1) & 0xF) + 15) )
   {
     v7 = -1073741811;
@@ -126,7 +128,7 @@ LABEL_105:
     {
       NtfsStatusTraceAndDebugInternal(a1, 0xC000000D, 0x12B330u);
     }
-    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741811, a2 != 0LL, 0);
     if ( !NtfsStatusDebugFlags )
     {
       return v7;
@@ -136,8 +138,8 @@ LABEL_105:
   }
   if ( (_WORD)InputBufferLength )
   {
-    v3 = *(unsigned __int16 *)(v9 + 10);
-    InputBuffer = (_BYTE *)(v9 + v13);
+    v3 = WORD1(MasterIrp->MdlAddress);
+    InputBuffer = (char *)MasterIrp + MdlAddress_low;
     RtlInitUnicodeString(&DestinationString, L"\\Device\\KsecDD");
     ObjectAttributes.ObjectName = &DestinationString;
     ObjectAttributes.Length = 48;
@@ -175,7 +177,7 @@ LABEL_105:
         NtfsStatusTraceAndDebugInternal(a1, HIDWORD(v31), 0x12B353u);
         v18 = HIDWORD(v31);
       }
-      NtfsExtendedCompleteRequestInternal(a1, a2, v18, a2 != 0, v18 >= 0);
+      NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, v18, a2 != 0LL, v18 >= 0);
       if ( !NtfsStatusDebugFlags )
       {
         return HIDWORD(v31);
@@ -235,7 +237,7 @@ LABEL_79:
         NtfsStatusTraceAndDebugInternal(a1, HIDWORD(v31), 0x12B368u);
         v22 = HIDWORD(v31);
       }
-      NtfsExtendedCompleteRequestInternal(a1, a2, v22, a2 != 0, v22 >= 0);
+      NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, v22, a2 != 0LL, v22 >= 0);
       if ( !NtfsStatusDebugFlags )
       {
         return HIDWORD(v31);
@@ -268,7 +270,7 @@ LABEL_79:
       0LL,
       (void (__fastcall *)(__int64, __int64, __int64))NtfsEncryptionKeyCtlWalker,
       (__int64)&v31,
-      *(_DWORD *)(v9 + 12) != 0 ? 4 : 0);
+      HIDWORD(MasterIrp->MdlAddress) != 0 ? 4 : 0);
     if ( !i )
     {
       break;
@@ -299,6 +301,6 @@ LABEL_79:
     NtfsStatusTraceAndDebugInternal(a1, HIDWORD(v31), 0x12B38Du);
     v26 = HIDWORD(v31);
   }
-  NtfsExtendedCompleteRequestInternal(a1, a2, v26, a2 != 0, v26 >= 0);
+  NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, v26, a2 != 0LL, v26 >= 0);
   return HIDWORD(v31);
 }

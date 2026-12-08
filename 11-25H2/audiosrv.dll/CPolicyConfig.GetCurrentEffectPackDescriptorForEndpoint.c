@@ -40,7 +40,9 @@ __int64 __fastcall CPolicyConfig::GetCurrentEffectPackDescriptorForEndpoint(
       *(_OWORD *)v9 = 0LL;
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_1577475386>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_1577475386>::GetImpl'::`2'::impl) )
       {
-        CurrentEffectPack = CEndpointCharacteristics::GetCurrentEffectPack((_RTL_CRITICAL_SECTION *)v12, &v10);
+        CurrentEffectPack = CEndpointCharacteristics::GetCurrentEffectPack(
+                              (_RTL_CRITICAL_SECTION *)v12,
+                              (struct _tagpropertykey *)&v10);
         std::shared_ptr<std::function<void (void)>>::operator=(v9, CurrentEffectPack);
         if ( v11 )
         {

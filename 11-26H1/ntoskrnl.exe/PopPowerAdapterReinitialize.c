@@ -98,7 +98,13 @@ void __fastcall PopPowerAdapterReinitialize(__int64 a1)
       v45 = 1LL;
       v47 = 1LL;
       v49 = 4LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E075F8, byte_140050890, 0LL, 0LL, 6, v41);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140E075F8,
+        (unsigned __int8 *)byte_140050890,
+        0LL,
+        0LL,
+        6u,
+        (PEVENT_DATA_DESCRIPTOR)v41);
     }
     PopPowerAdapterQueryStatus(a1, 0);
     if ( (unsigned int)dword_140E075F8 > 5 && tlgKeywordOn((__int64)&dword_140E075F8, 0x400000000000LL) )
@@ -140,7 +146,13 @@ void __fastcall PopPowerAdapterReinitialize(__int64 a1)
       v38 = 4LL;
       v18 = 0x1000000LL;
       v40 = 8LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E075F8, &word_14005076E, 0LL, 0LL, 13, v19);
+      tlgWriteTransfer_EtwWriteTransfer(
+        (__int64)&dword_140E075F8,
+        (unsigned __int8 *)&word_14005076E,
+        0LL,
+        0LL,
+        0xDu,
+        (PEVENT_DATA_DESCRIPTOR)v19);
     }
     if ( (unsigned int)Feature_CleanEnergyChargingBatteryStackFixes__private_IsEnabledDeviceUsageNoInline() )
     {

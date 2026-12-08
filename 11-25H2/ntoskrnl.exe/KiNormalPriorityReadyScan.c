@@ -23,8 +23,8 @@ __int64 __fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
   struct _KPRCB *v2; // rcx
   __int64 SharedReadyQueue; // rdx
   __int64 result; // rax
-  __int64 v5; // rcx
-  int v6; // edi
+  struct _KPRCB *v5; // rcx
+  unsigned int v6; // edi
   _LIST_ENTRY *DispatcherReadyListHead; // rdx
   unsigned int NormalPriorityQueueIndex; // ecx
   unsigned int v9; // ebp
@@ -41,12 +41,12 @@ __int64 __fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
   int v20; // ebp
   int v21; // r13d
   int v22; // r12d
-  _QWORD *v23; // rsi
-  int v24; // eax
+  struct _SINGLE_LIST_ENTRY *Next; // rsi
+  unsigned int v24; // eax
   unsigned int v25; // r12d
   __int64 v26; // rdi
   char v27; // r14
-  unsigned __int64 v28; // rcx
+  struct _SINGLE_LIST_ENTRY *v28; // rcx
   unsigned int v29; // ebp
   int v30; // ebp
   unsigned int v31; // r15d
@@ -54,7 +54,7 @@ __int64 __fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
   char v33; // [rsp+38h] [rbp-60h]
   unsigned int v34; // [rsp+3Ch] [rbp-5Ch]
   __int64 v35; // [rsp+40h] [rbp-58h] BYREF
-  _QWORD *v36; // [rsp+48h] [rbp-50h] BYREF
+  struct _SINGLE_LIST_ENTRY v36; // [rsp+48h] [rbp-50h] BYREF
   __int128 v37; // [rsp+50h] [rbp-48h]
   int v38; // [rsp+A8h] [rbp+10h]
   unsigned int v39; // [rsp+B0h] [rbp+18h]
@@ -62,7 +62,7 @@ __int64 __fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
   int v41; // [rsp+B8h] [rbp+20h]
 
   v35 = 0LL;
-  if ( (unsigned int)KiShouldScanSharedReadyQueue((__int64)a1) )
+  if ( (unsigned int)KiShouldScanSharedReadyQueue(a1) )
   {
     SharedReadyQueue = (__int64)v2->SharedReadyQueue;
     if ( (*(_DWORD *)(SharedReadyQueue + 8) & 0x300) != 0 )
@@ -70,7 +70,7 @@ __int64 __fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
       KiScanSharedReadyThreads(v2, SharedReadyQueue, 1);
     }
   }
-  result = KiShouldScanLocalReadyQueue((__int64)a1);
+  result = KiShouldScanLocalReadyQueue(a1);
   if ( (_DWORD)result )
   {
     KiAcquirePrcbLocksForIsolationUnit(v5, 0, (unsigned __int64 *)&v35);
@@ -79,7 +79,7 @@ __int64 __fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
     {
       DispatcherReadyListHead = a1->DispatcherReadyListHead;
       NormalPriorityQueueIndex = a1->NormalPriorityQueueIndex;
-      v36 = 0LL;
+      v36.Next = 0LL;
       v41 = KiPriorityBoostMaximumThreadScanCount;
       v37 = 0LL;
       v9 = SharedUserData.TickCount.LowPart - KiNormalPriorityBoostReadyTimeTicks;
@@ -110,8 +110,8 @@ __int64 __fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
           v20 = v9 - *(_DWORD *)(p_Blink + 436);
           if ( v20 > 0 || v17 )
           {
-            KiRemoveThreadFromReadyQueue((__int64)a1, v19, v13);
-            KiInsertDeferredReadyList((__int64 *)&v36, p_Blink);
+            KiRemoveThreadFromReadyQueue(a1, v19, v13);
+            KiInsertDeferredReadyList(&v36, p_Blink);
             if ( v20 > 0 )
             {
               --v12;
@@ -145,19 +145,19 @@ __int64 __fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
         v9 = v39;
       }
       while ( v21 );
-      v23 = v36;
-      if ( v36 )
+      Next = v36.Next;
+      if ( v36.Next )
       {
         KiReleasePrcbLocksForIsolationUnit(&v35);
         v25 = v39;
         do
         {
-          v26 = (__int64)(v23 - 27);
+          v26 = (__int64)&Next[-27];
           v27 = 0;
-          v28 = *(v23 - 18);
+          v28 = Next[-18].Next;
           v29 = 0;
-          v23 = (_QWORD *)*v23;
-          v40 = v28;
+          Next = Next->Next;
+          v40 = (unsigned __int64)v28;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v26 + 64), 0LL) )
           {
             do
@@ -188,8 +188,8 @@ __int64 __fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
           }
           KiDeferredReadyThread(a1, v26, 0LL);
         }
-        while ( v23 );
-        KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 1, (unsigned __int64 *)&v35);
+        while ( Next );
+        KiAcquirePrcbLocksForIsolationUnit(a1, 1, (unsigned __int64 *)&v35);
         v22 = v38;
         v21 = v41;
       }

@@ -35,8 +35,8 @@ __int64 __fastcall CmDeleteDeviceRegKeyWorker(__int64 a1, const wchar_t *a2, int
   const WCHAR *v16; // r15
   HANDLE v17; // rax
   _QWORD *v18; // rcx
-  const WCHAR *v19; // rsi
-  UNICODE_STRING *p_DestinationString; // rax
+  const wchar_t *v19; // rsi
+  int *p_DestinationString; // rax
   unsigned int v21; // r12d
   int v22; // eax
   int v23; // eax
@@ -51,20 +51,19 @@ __int64 __fastcall CmDeleteDeviceRegKeyWorker(__int64 a1, const wchar_t *a2, int
   __int64 v32; // r8
   __int64 v33; // rax
   __int64 v34; // r8
-  int v36; // [rsp+20h] [rbp-51h]
-  size_t v37; // [rsp+30h] [rbp-41h]
-  UNICODE_STRING *v39; // [rsp+48h] [rbp-29h] BYREF
-  void *v40; // [rsp+50h] [rbp-21h] BYREF
-  const wchar_t *v41; // [rsp+58h] [rbp-19h]
-  HANDLE v42; // [rsp+60h] [rbp-11h] BYREF
+  size_t v36; // [rsp+30h] [rbp-41h]
+  UNICODE_STRING *v38; // [rsp+48h] [rbp-29h] BYREF
+  void *v39; // [rsp+50h] [rbp-21h] BYREF
+  const wchar_t *v40; // [rsp+58h] [rbp-19h]
+  HANDLE v41; // [rsp+60h] [rbp-11h] BYREF
   HANDLE Handle; // [rsp+68h] [rbp-9h] BYREF
   UNICODE_STRING DestinationString; // [rsp+70h] [rbp-1h] BYREF
 
-  v41 = a2;
+  v40 = a2;
   v5 = a4;
-  LODWORD(v39) = 0;
-  v40 = 0LL;
-  v42 = 0LL;
+  LODWORD(v38) = 0;
+  v39 = 0LL;
+  v41 = 0LL;
   Handle = 0LL;
   v8 = 4;
   v9 = 0LL;
@@ -83,22 +82,22 @@ __int64 __fastcall CmDeleteDeviceRegKeyWorker(__int64 a1, const wchar_t *a2, int
       inited = -1073741801;
       goto LABEL_74;
     }
-    LODWORD(v37) = v10 >> 1;
-    DeviceRegKeyPath = CmGetDeviceRegKeyPath(a1, v41, a3, v5, 0, Pool2, v37, &v39);
+    LODWORD(v36) = v10 >> 1;
+    DeviceRegKeyPath = CmGetDeviceRegKeyPath(a1, v40, a3, v5, 0, Pool2, v36, &v38);
     inited = DeviceRegKeyPath;
     if ( DeviceRegKeyPath != -1073741789 )
     {
       break;
     }
     ExFreePoolWithTag(v9, 0);
-    v14 = 2LL * (unsigned int)v39;
+    v14 = 2LL * (unsigned int)v38;
     v9 = 0LL;
     if ( v14 > 0xFFFFFFFF )
     {
       inited = -1073741675;
       goto LABEL_74;
     }
-    v10 = 2 * (_DWORD)v39;
+    v10 = 2 * (_DWORD)v38;
     Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)v14, 'RPNP');
     v5 = a4;
   }
@@ -114,12 +113,12 @@ __int64 __fastcall CmDeleteDeviceRegKeyWorker(__int64 a1, const wchar_t *a2, int
     {
       v18 = *(_QWORD **)(a1 + 224);
     }
-    inited = SysCtxRegOpenCurrentUserKey(v18, 0, 0x2000000u, &v42);
+    inited = SysCtxRegOpenCurrentUserKey(v18, 0, 0x2000000u, &v41);
     if ( inited < 0 )
     {
       goto LABEL_74;
     }
-    v17 = v42;
+    v17 = v41;
     goto LABEL_26;
   }
   inited = RtlInitUnicodeStringEx(&DestinationString, v9);
@@ -156,32 +155,31 @@ LABEL_73:
     v8 = 14;
     v16 = v9 + 43;
   }
-  inited = PnpCtxGetCachedContextBaseKey(a1, v8, &v40);
+  inited = PnpCtxGetCachedContextBaseKey(a1, v8, &v39);
   if ( inited < 0 )
   {
     goto LABEL_74;
   }
-  v17 = v40;
+  v17 = v39;
 LABEL_26:
-  v40 = v17;
-  inited = CmOpenDeviceRegKey(a1, v41, 16, 0, 1, 0, (__int64)&Handle, 0LL);
+  v39 = v17;
+  inited = CmOpenDeviceRegKey(a1, v40, 16, 0, 1, 0, (__int64)&Handle, 0LL);
   if ( inited < 0 )
   {
     goto LABEL_74;
   }
   if ( (unsigned __int8)a3 == 18 && (a3 & 0xF00) == 0 )
   {
-    v19 = v41;
-    p_DestinationString = &DestinationString;
-    v39 = &DestinationString;
+    v19 = v40;
+    p_DestinationString = (int *)&DestinationString;
+    v38 = &DestinationString;
     v21 = 0;
     *(_DWORD *)&DestinationString.Length = 786;
     *(_DWORD *)(&DestinationString.MaximumLength + 1) = 530;
     LODWORD(DestinationString.Buffer) = 274;
     while ( 1 )
     {
-      LOBYTE(v36) = 1;
-      v22 = CmDeleteDeviceRegKey(a1, v19, *(unsigned int *)&p_DestinationString->Length, 0LL, v36);
+      v22 = CmDeleteDeviceRegKey(a1, v19, *p_DestinationString, 0);
       if ( v22 )
       {
         if ( v22 != -1073741772 && v22 != -1073741811 && v22 != -1073741637 )
@@ -190,8 +188,8 @@ LABEL_26:
         }
       }
       ++v21;
-      p_DestinationString = (UNICODE_STRING *)(&v39->MaximumLength + 1);
-      v39 = (UNICODE_STRING *)((char *)v39 + 4);
+      p_DestinationString = (int *)(&v38->MaximumLength + 1);
+      v38 = (UNICODE_STRING *)((char *)v38 + 4);
       if ( v21 >= 3 )
       {
         goto LABEL_37;
@@ -223,8 +221,8 @@ LABEL_37:
     {
       v25 = 0LL;
     }
-    v26 = v40;
-    v23 = RegRtlDeleteTreeInternal(v40, v16, v25, 0);
+    v26 = v39;
+    v23 = RegRtlDeleteTreeInternal(v39, v16, v25, 0);
   }
   else
   {
@@ -236,8 +234,8 @@ LABEL_37:
     {
       v28 = 0LL;
     }
-    v26 = v40;
-    v23 = RegRtlDeleteKeyTransacted(v40, v16, v28);
+    v26 = v39;
+    v23 = RegRtlDeleteKeyTransacted(v39, v16, v28);
   }
   if ( v23 != -1073741444 )
   {
@@ -294,9 +292,9 @@ LABEL_74:
   {
     ZwClose(Handle);
   }
-  if ( v42 )
+  if ( v41 )
   {
-    ZwClose(v42);
+    ZwClose(v41);
   }
   if ( v9 )
   {

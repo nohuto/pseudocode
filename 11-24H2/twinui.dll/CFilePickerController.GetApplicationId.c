@@ -14,7 +14,7 @@ __int64 __fastcall CFilePickerController::GetApplicationId(CFilePickerController
   v2 = (const WCHAR *)*((_QWORD *)this + 28);
   if ( v2 )
   {
-    return _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, v2, a2);
+    return _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, v2, (HSTRING_HEADER *)a2);
   }
   else
   {

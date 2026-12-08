@@ -20,7 +20,7 @@ __int64 __fastcall NvmeControllerSetIoQueueCount(_SLIST_HEADER *SystemArgument2,
   unsigned __int16 v11; // dx
   __int16 v12; // ax
   PHYSICAL_ADDRESS *ExtendedCommand; // rax
-  __int64 v14; // r14
+  _IRP *v14; // r14
   int v15; // ebx
   _IRP *v16; // rdx
   __int64 QuadPart; // rax
@@ -72,7 +72,7 @@ __int64 __fastcall NvmeControllerSetIoQueueCount(_SLIST_HEADER *SystemArgument2,
     }
   }
   ExtendedCommand = NvmeControllerGetExtendedCommand(SystemArgument2);
-  v14 = (__int64)ExtendedCommand;
+  v14 = (_IRP *)ExtendedCommand;
   if ( !ExtendedCommand )
   {
     v15 = -1073741670;

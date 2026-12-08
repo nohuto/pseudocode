@@ -729,18 +729,18 @@
  *     ExpWakePushLock
  */
 
-void __fastcall ExfTryToWakePushLock(volatile signed __int64 *a1)
+void __fastcall ExfTryToWakePushLock(_EX_RUNDOWN_REF *a1)
 {
-  signed __int64 v1; // rax
-  volatile signed __int64 v2; // rtt
+  unsigned __int64 Count; // rax
+  unsigned __int64 v2; // rtt
 
-  v1 = *a1;
-  if ( (*a1 & 4) == 0 && (v1 & 1) == 0 && (v1 & 2) != 0 )
+  Count = a1->Count;
+  if ( (a1->Count & 4) == 0 && (Count & 1) == 0 && (Count & 2) != 0 )
   {
-    v2 = *a1;
-    if ( v2 == _InterlockedCompareExchange64(a1, v1 + 4, v1) )
+    v2 = a1->Count;
+    if ( v2 == _InterlockedCompareExchange64((volatile signed __int64 *)a1, Count + 4, Count) )
     {
-      ExpWakePushLock(a1, v1 + 4);
+      ExpWakePushLock((volatile signed __int64 *)a1, Count + 4);
     }
   }
 }

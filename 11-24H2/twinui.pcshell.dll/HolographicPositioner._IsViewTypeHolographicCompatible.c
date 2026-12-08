@@ -17,24 +17,24 @@ char __fastcall HolographicPositioner::_IsViewTypeHolographicCompatible(
   __int64 (__fastcall *v3)(__int64, int *, __int64 *); // rdi
   __int64 *v4; // r8
   int Interface; // eax
-  __int64 v6; // rbx
-  int (__fastcall *v7)(__int64, __int64 *); // rdi
-  __int64 v8; // rcx
+  IUnknownVtbl *v6; // rbx
+  int (__fastcall *v7)(IUnknownVtbl *, __int64 *); // rdi
+  IUnknownVtbl *v8; // rcx
   __int64 v9; // rcx
-  __int64 v11; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   __int64 v12; // rcx
   __int64 v13; // [rsp+30h] [rbp+10h] BYREF
-  __int64 v14; // [rsp+38h] [rbp+18h] BYREF
+  struct IUnknown v14; // [rsp+38h] [rbp+18h] BYREF
 
   v13 = 0LL;
-  v14 = 0LL;
+  v14.lpVtbl = 0LL;
   v3 = **a2;
   v4 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v14);
-  if ( v3 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface )
+  if ( (char *)v3 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface(
                   (__int64)a2,
-                  (int *)&GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b,
+                  &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b,
                   v4);
   }
   else
@@ -42,18 +42,18 @@ char __fastcall HolographicPositioner::_IsViewTypeHolographicCompatible(
     Interface = v3((__int64)a2, (int *)&GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, v4);
   }
   if ( Interface >= 0
-    && (v6 = v14,
-        v7 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v14 + 24LL),
+    && (v6 = v14.lpVtbl,
+        v7 = (int (__fastcall *)(IUnknownVtbl *, __int64 *))*((_QWORD *)v14.lpVtbl->QueryInterface + 3),
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v13),
         v7(v6, &v13) >= 0)
     && ((*(unsigned int (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v13 + 328LL))(v13, 0LL)
      || (*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)v13 + 328LL))(v13, 5LL)) )
   {
-    v11 = v14;
-    if ( v14 )
+    lpVtbl = v14.lpVtbl;
+    if ( v14.lpVtbl )
     {
-      v14 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+      v14.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
     }
     v12 = v13;
     if ( v13 )
@@ -65,11 +65,11 @@ char __fastcall HolographicPositioner::_IsViewTypeHolographicCompatible(
   }
   else
   {
-    v8 = v14;
-    if ( v14 )
+    v8 = v14.lpVtbl;
+    if ( v14.lpVtbl )
     {
-      v14 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+      v14.lpVtbl = 0LL;
+      (*((void (__fastcall **)(IUnknownVtbl *))v8->QueryInterface + 2))(v8);
     }
     v9 = v13;
     if ( v13 )

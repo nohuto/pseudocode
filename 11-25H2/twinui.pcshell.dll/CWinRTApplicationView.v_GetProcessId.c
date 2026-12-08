@@ -19,10 +19,10 @@ __int64 __fastcall CWinRTApplicationView::v_GetProcessId(CWinRTApplicationView *
   unsigned int v7; // ebx
   __int64 v8; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v11; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v11; // [rsp+40h] [rbp+8h] BYREF
 
   *a2 = 0;
-  v11 = 0LL;
+  v11.lpVtbl = 0LL;
   v3 = *((_QWORD *)this + 26);
   v4 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v3 + 24LL);
   v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v11);
@@ -39,7 +39,7 @@ LABEL_5:
       (const char *)(unsigned int)v6);
     goto LABEL_6;
   }
-  v6 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v11 + 48LL))(v11, a2);
+  v6 = (*((__int64 (__fastcall **)(IUnknownVtbl *, unsigned int *))v11.lpVtbl->QueryInterface + 6))(v11.lpVtbl, a2);
   v7 = v6;
   if ( v6 < 0 )
   {
@@ -47,6 +47,6 @@ LABEL_5:
     goto LABEL_5;
   }
 LABEL_6:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
   return v7;
 }

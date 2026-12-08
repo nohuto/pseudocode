@@ -9,7 +9,7 @@
  *     EtwWriteEx
  */
 
-char __fastcall PpmEventHgsContainmentHwUpdate(__int64 a1, __int64 a2, char a3)
+char __fastcall PpmEventHgsContainmentHwUpdate(struct _KAFFINITY_EX *a1, __int64 a2, char a3)
 {
   const EVENT_DESCRIPTOR *v3; // rax
   const EVENT_DESCRIPTOR *v6; // rbx
@@ -34,7 +34,7 @@ char __fastcall PpmEventHgsContainmentHwUpdate(__int64 a1, __int64 a2, char a3)
       {
         UserData.Reserved = 0;
         v11 = 0;
-        UserData.Ptr = a1 + 8;
+        UserData.Ptr = (ULONGLONG)a1->Bitmap;
         UserData.Size = 8;
         v9 = a2;
         v10 = 4;

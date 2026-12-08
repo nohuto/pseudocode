@@ -30,7 +30,7 @@ __int64 __fastcall UwpWindowWrapperBase::put_IsOccluded(UwpWindowWrapperBase *th
     if ( (v11 != 0) != *((_BYTE *)this + 169) )
     {
       v6 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                         v8,
+                         (struct tagRECT *)v8,
                          (__int64)this - 8,
                          (__int64)&v11);
       v7 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_a94f4961974d6ea97e24546e1116034a___(v6);

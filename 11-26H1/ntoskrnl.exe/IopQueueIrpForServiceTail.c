@@ -9,22 +9,22 @@
  *     IopQueueThreadIrp
  */
 
-char __fastcall IopQueueIrpForServiceTail(__int64 a1, __int64 a2, char a3)
+char __fastcall IopQueueIrpForServiceTail(PIRP a1, struct _FILE_OBJECT *a2, char a3)
 {
-  int v5; // edx
+  ULONG Flags; // edx
   int v6; // ecx
   char v7; // r8
   char result; // al
 
-  v5 = *(_DWORD *)(a1 + 16);
-  v6 = v5 & 0x200000;
-  if ( (a3 || *(_QWORD *)(a1 + 88)) && !v6 )
+  Flags = a1->Flags;
+  v6 = Flags & 0x200000;
+  if ( (a3 || a1->Overlay.AllocationSize.QuadPart) && !v6 )
   {
-    if ( (*(_DWORD *)(a2 + 80) & 2) != 0 )
+    if ( (a2->Flags & 2) != 0 )
     {
-      *(_BYTE *)(a1 + 71) |= 2u;
+      a1->AllocationFlags |= 2u;
     }
-    return IopQueueThreadIrp((_QWORD *)a1);
+    return IopQueueThreadIrp(a1);
   }
   if ( v6 )
   {
@@ -33,20 +33,20 @@ LABEL_6:
     result = IopQueueIrpToFileObject(a1, a2, v7);
     goto LABEL_15;
   }
-  if ( *(_QWORD *)(a1 + 96) && !*(_QWORD *)(a1 + 80) && *(_QWORD *)(a2 + 176) )
+  if ( a1->Overlay.AsynchronousParameters.UserApcContext && !a1->UserEvent && a2->CompletionContext )
   {
     v7 = 1;
     goto LABEL_6;
   }
-  if ( (v5 & 0x10) != 0 || *(_QWORD *)(a2 + 176) || !*(_QWORD *)(a2 + 208) )
+  if ( (Flags & 0x10) != 0 || a2->CompletionContext || !a2->FileObjectExtension )
   {
-    return IopQueueThreadIrp((_QWORD *)a1);
+    return IopQueueThreadIrp(a1);
   }
   result = IopIsIosbInLockedRange(a2, a1);
 LABEL_15:
   if ( !result )
   {
-    return IopQueueThreadIrp((_QWORD *)a1);
+    return IopQueueThreadIrp(a1);
   }
   return result;
 }

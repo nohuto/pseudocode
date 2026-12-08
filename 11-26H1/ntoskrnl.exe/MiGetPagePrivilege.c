@@ -65,13 +65,12 @@ __int64 __fastcall MiGetPagePrivilege(ULONG_PTR BugCheckParameter2, char a2, uns
   unsigned int v16; // esi
   unsigned __int8 CurrentIrql; // r15
   __int64 TopLevelPfn; // rax
-  __int64 v19; // rdx
   PEPROCESS PageTablePfnBuddyRaw; // r13
-  __int64 v21; // r8
-  int v22; // eax
-  unsigned int v23; // r8d
-  __int64 v24; // rdx
-  unsigned int v25; // [rsp+78h] [rbp+10h] BYREF
+  __int64 v20; // r8
+  int v21; // eax
+  unsigned int v22; // r8d
+  __int64 v23; // rdx
+  _KSCHEDULING_GROUP_POLICY v24; // [rsp+78h] [rbp+10h] BYREF
 
   v3 = (_QWORD *)a3;
   if ( a3 )
@@ -107,12 +106,12 @@ __int64 __fastcall MiGetPagePrivilege(ULONG_PTR BugCheckParameter2, char a2, uns
           {
             if ( (a2 & 2) != 0 )
             {
-              v25 = 0;
+              v24.Value = 0;
               while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 + 24), 0x3FuLL) )
               {
                 do
                 {
-                  KeYieldProcessorEx(&v25);
+                  KeYieldProcessorEx(&v24);
                 }
                 while ( *(__int64 *)(BugCheckParameter2 + 24) < 0 );
               }
@@ -128,12 +127,12 @@ __int64 __fastcall MiGetPagePrivilege(ULONG_PTR BugCheckParameter2, char a2, uns
               {
                 KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
               }
-              v25 = 0;
+              v24.Value = 0;
               while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 + 24), 0x3FuLL) )
               {
                 do
                 {
-                  KeYieldProcessorEx(&v25);
+                  KeYieldProcessorEx(&v24);
                 }
                 while ( *(__int64 *)(BugCheckParameter2 + 24) < 0 );
               }
@@ -141,7 +140,7 @@ __int64 __fastcall MiGetPagePrivilege(ULONG_PTR BugCheckParameter2, char a2, uns
           }
           TopLevelPfn = MiGetTopLevelPfn(BugCheckParameter2);
           PageTablePfnBuddyRaw = MiGetPageTablePfnBuddyRaw(TopLevelPfn);
-          _InterlockedAnd64((volatile signed __int64 *)(v21 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+          _InterlockedAnd64((volatile signed __int64 *)(v20 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           if ( (a2 & 5) == 0 )
           {
             _InterlockedAnd64((volatile signed __int64 *)(BugCheckParameter2 + 24), 0x7FFFFFFFFFFFFFFFuLL);
@@ -149,8 +148,7 @@ __int64 __fastcall MiGetPagePrivilege(ULONG_PTR BugCheckParameter2, char a2, uns
             {
               if ( KiIrqlFlags )
               {
-                LOBYTE(v19) = CurrentIrql;
-                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v19);
+                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
               }
               __writecr8(CurrentIrql);
             }
@@ -212,13 +210,13 @@ __int64 __fastcall MiGetPagePrivilege(ULONG_PTR BugCheckParameter2, char a2, uns
     v13 = *(_QWORD *)(BugCheckParameter2 + 16) >> 5;
     if ( ((unsigned __int8)((unsigned __int64)MiFlags >> 19) & v8) != 0 )
     {
-      v23 = 2;
+      v22 = 2;
       if ( v12 )
       {
-        v23 = 10;
+        v22 = 10;
         if ( (v13 & 2) != 0 )
         {
-          v23 = 11;
+          v22 = 11;
         }
       }
     }
@@ -228,20 +226,20 @@ __int64 __fastcall MiGetPagePrivilege(ULONG_PTR BugCheckParameter2, char a2, uns
       {
         return 0LL;
       }
-      v22 = 8;
+      v21 = 8;
       if ( (v13 & 2) != 0 )
       {
-        v22 = 11;
+        v21 = 11;
       }
-      v23 = v22;
+      v22 = v21;
     }
     if ( v3 )
     {
-      v24 = *v9;
-      v3[1] = *(_QWORD *)((*(_QWORD *)(v24 + 96) & 0xFFFFFFFFFFFFFFF8uLL) + 64);
-      *v3 = (__int64)(v6 - *(_QWORD *)(v24 + 136)) >> 3 << 12;
+      v23 = *v9;
+      v3[1] = *(_QWORD *)((*(_QWORD *)(v23 + 96) & 0xFFFFFFFFFFFFFFF8uLL) + 64);
+      *v3 = (__int64)(v6 - *(_QWORD *)(v23 + 136)) >> 3 << 12;
     }
-    return v23;
+    return v22;
   }
   else
   {

@@ -55,24 +55,24 @@ __int64 __fastcall PciControl_DeviceControl(__int64 a1, _IRP *a2)
     v17 = v16 - 44;
     if ( !v17 )
     {
-      CxlOsc = PciCtrlQueryGetCxlOsc((__int64)a2);
+      CxlOsc = PciCtrlQueryGetCxlOsc(a2);
       goto LABEL_34;
     }
     v18 = v17 - 4;
     if ( !v18 )
     {
-      CxlOsc = PciCtrlQueryGetCxlDvsec0((__int64)a2);
+      CxlOsc = PciCtrlQueryGetCxlDvsec0(a2);
       goto LABEL_34;
     }
     v19 = v18 - 4;
     if ( !v19 )
     {
-      CxlOsc = PciCtrlQueryGetCxlRegisterLocatorDvsec((__int64)a2);
+      CxlOsc = PciCtrlQueryGetCxlRegisterLocatorDvsec(a2);
       goto LABEL_34;
     }
     if ( v19 == 8 )
     {
-      CxlOsc = PciCtrlQueryCxlHostBridgePath((__int64)a2);
+      CxlOsc = PciCtrlQueryCxlHostBridgePath(a2);
       goto LABEL_34;
     }
     goto LABEL_27;
@@ -121,14 +121,14 @@ LABEL_18:
     v13 = 0;
     v14 = 1;
 LABEL_13:
-    CxlOsc = VmProxyAddRemovePath(v3, (__int64)a2, v14, v13);
+    CxlOsc = VmProxyAddRemovePath(v3, a2, v14, v13);
     goto LABEL_34;
   }
   if ( v10 == 4 )
   {
     v11 = 1;
 LABEL_11:
-    CxlOsc = VmProxyClearPath(v3, (__int64)a2, v11);
+    CxlOsc = VmProxyClearPath(v3, a2, v11);
 LABEL_34:
     v20 = CxlOsc;
     goto LABEL_35;

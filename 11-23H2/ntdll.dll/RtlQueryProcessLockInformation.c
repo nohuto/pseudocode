@@ -10,10 +10,10 @@
  *     RtlReleaseSRWLockShared
  */
 
-__int64 __fastcall RtlQueryProcessLockInformation(_QWORD *a1)
+__int64 __fastcall RtlQueryProcessLockInformation(PRTL_DEBUG_INFORMATION a1)
 {
   char *DebugInfo; // rax
-  char *v3; // r14
+  _RTL_PROCESS_LOCKS *v3; // r14
   _QWORD *v5; // rsi
   _UNKNOWN **v6; // rdi
   _UNKNOWN **v7; // r15
@@ -27,7 +27,7 @@ __int64 __fastcall RtlQueryProcessLockInformation(_QWORD *a1)
 
   v14 = 0;
   DebugInfo = RtlpCommitQueryDebugInfo(a1, 8u);
-  v3 = DebugInfo;
+  v3 = (_RTL_PROCESS_LOCKS *)DebugInfo;
   if ( !DebugInfo )
   {
     return 3221225495LL;
@@ -81,7 +81,7 @@ __int64 __fastcall RtlQueryProcessLockInformation(_QWORD *a1)
       *((_DWORD *)v8 + 7) = *((_DWORD *)v7 + 9);
       *((_DWORD *)v8 + 8) = *((_DWORD *)v7 + 8);
     }
-    ++*(_DWORD *)v3;
+    ++v3->NumberOfLocks;
     v6 = (_UNKNOWN **)*v6;
     v11 = v6;
     if ( v6 == v5 )
@@ -99,11 +99,11 @@ __int64 __fastcall RtlQueryProcessLockInformation(_QWORD *a1)
   RtlReleaseSRWLockShared(&RtlCriticalSectionLock);
   if ( v14 < 0 )
   {
-    RtlpDeCommitQueryDebugInfo((__int64)a1, (__int64)v3, 8u);
+    RtlpDeCommitQueryDebugInfo(a1, (__int64)v3, 8u);
   }
   else
   {
-    a1[15] = v3;
+    a1->Locks = v3;
   }
   return (unsigned int)v14;
 }

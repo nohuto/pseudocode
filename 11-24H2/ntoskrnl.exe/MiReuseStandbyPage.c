@@ -25,7 +25,7 @@ _BOOL8 __fastcall MiReuseStandbyPage(ULONG_PTR a1)
   *(_DWORD *)(a1 + 32) = v4;
   MiClearPfnReuseFields(a1);
   *(_QWORD *)(a1 + 16) = CLFS_LSN_NULL_EXT;
-  MiSetOriginalPtePfnFromFreeList((__int64 *)(a1 + 16));
+  MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(a1 + 16));
   *(_QWORD *)a1 = 0LL;
   return (v2 & 3) == 0;
 }

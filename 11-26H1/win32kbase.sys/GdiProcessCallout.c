@@ -30,19 +30,17 @@ __int64 __fastcall GdiProcessCallout(__int64 a1, char a2)
   HANDLE ProcessId; // rbx
   __int64 v15; // rcx
   __int64 v16; // rax
-  __int64 v17; // rcx
-  __int64 (*v18)(void); // rax
-  int v19; // eax
-  HANDLE v20; // rbx
-  __int64 v21; // rcx
-  void (__fastcall *v22)(HANDLE); // rax
+  __int64 (*v17)(void); // rax
+  int v18; // eax
+  HANDLE v19; // rbx
+  void (__fastcall *v20)(HANDLE); // rax
   BOOLEAN i; // dl
-  PVOID v24; // rax
+  PVOID v22; // rax
+  char *v23; // rbx
+  char *v24; // rcx
   char *v25; // rbx
   char *v26; // rcx
-  char *v27; // rbx
-  char *v28; // rcx
-  void *v29; // rcx
+  void *v27; // rcx
   PVOID BaseAddress; // [rsp+80h] [rbp+8h] BYREF
   HANDLE SectionHandle; // [rsp+90h] [rbp+18h] BYREF
   ULONG_PTR ViewSize; // [rsp+98h] [rbp+20h] BYREF
@@ -102,7 +100,7 @@ __int64 __fastcall GdiProcessCallout(__int64 a1, char a2)
         if ( v10 >= 0
           && (v11 = GrepSecureVirtualMemory(BaseAddress, 0x1000uLL, 2u), (*(_QWORD *)(a1 + 240) = v11) != 0LL) )
         {
-          RtlWriteULong64ToUser((_QWORD *)(v6 + 248), (__int64)BaseAddress);
+          RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)(v6 + 248), (__int64)BaseAddress);
         }
         else
         {
@@ -136,58 +134,58 @@ __int64 __fastcall GdiProcessCallout(__int64 a1, char a2)
     ProcessId = PsGetProcessId(*(PEPROCESS *)a1);
     v16 = W32GetSessionState(v15);
     COPM::DestroyProtectedOutputsOwnedByProcess(*(void ***)(*(_QWORD *)(v16 + 88) + 3728LL), (__int64)ProcessId);
-    v18 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v17) + 24) + 2432LL);
-    if ( v18 )
+    v17 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2432LL);
+    if ( v17 )
     {
-      v19 = v18();
+      v18 = v17();
     }
     else
     {
-      v19 = -1073741637;
+      v18 = -1073741637;
     }
-    if ( v19 >= 0 )
+    if ( v18 >= 0 )
     {
-      v20 = PsGetProcessId(*(PEPROCESS *)a1);
-      v22 = *(void (__fastcall **)(HANDLE))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v21) + 24) + 2440LL);
-      if ( v22 )
+      v19 = PsGetProcessId(*(PEPROCESS *)a1);
+      v20 = *(void (__fastcall **)(HANDLE))(*(_QWORD *)(W32GetWin32kBaseApiSetTable() + 24) + 2440LL);
+      if ( v20 )
       {
-        v22(v20);
+        v20(v19);
       }
     }
     DxDdProcessCallout(a1 + 248, 0LL);
     for ( i = 1; ; i = 0 )
     {
-      v24 = RtlEnumerateGenericTableAvl((PRTL_AVL_TABLE)(a1 + 88), i);
-      if ( !v24 )
+      v22 = RtlEnumerateGenericTableAvl((PRTL_AVL_TABLE)(a1 + 88), i);
+      if ( !v22 )
       {
         break;
       }
-      RtlDeleteElementGenericTableAvl((PRTL_AVL_TABLE)(a1 + 88), v24);
+      RtlDeleteElementGenericTableAvl((PRTL_AVL_TABLE)(a1 + 88), v22);
     }
-    v25 = *(char **)(a1 + 192);
+    v23 = *(char **)(a1 + 192);
+    if ( v23 )
+    {
+      while ( v23 != (char *)(a1 + 192) )
+      {
+        v24 = v23;
+        v23 = *(char **)v23;
+        GreDeleteFastMutex(v24);
+      }
+    }
+    v25 = *(char **)(a1 + 208);
     if ( v25 )
     {
-      while ( v25 != (char *)(a1 + 192) )
+      while ( v25 != (char *)(a1 + 208) )
       {
         v26 = v25;
         v25 = *(char **)v25;
         GreDeleteFastMutex(v26);
       }
     }
-    v27 = *(char **)(a1 + 208);
+    v27 = *(void **)(a1 + 240);
     if ( v27 )
     {
-      while ( v27 != (char *)(a1 + 208) )
-      {
-        v28 = v27;
-        v27 = *(char **)v27;
-        GreDeleteFastMutex(v28);
-      }
-    }
-    v29 = *(void **)(a1 + 240);
-    if ( v29 )
-    {
-      MmUnsecureVirtualMemory(v29);
+      MmUnsecureVirtualMemory(v27);
       *(_QWORD *)(a1 + 240) = 0LL;
     }
     return v13 == 0 ? 0xC0000121 : 0;

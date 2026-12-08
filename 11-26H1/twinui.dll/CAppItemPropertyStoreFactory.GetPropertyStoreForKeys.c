@@ -40,7 +40,7 @@ __int64 __fastcall CAppItemPropertyStoreFactory::GetPropertyStoreForKeys(
         LOBYTE(v10) = 0;
         for ( i = 0LL; i < 0xA8; i = v13 + 8 )
         {
-          v10 = operator==(*(__int64 *)((char *)&off_18040B1B0 + i), (__int64)&v8[v11]);
+          v10 = operator==(*(__int64 *)((char *)&off_18040B1B0 + i), &v8[v11]);
           if ( v10 )
           {
             LOBYTE(v10) = 1;

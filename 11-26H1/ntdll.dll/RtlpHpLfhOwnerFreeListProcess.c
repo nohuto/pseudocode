@@ -15,7 +15,7 @@ void __fastcall RtlpHpLfhOwnerFreeListProcess(__int64 a1, __int64 a2, __int64 *a
   _WORD *v10; // r15
   _WORD *v11; // r12
   __int64 *v12; // r8
-  __int64 *v13; // r8
+  __int64 **v13; // r8
   __int64 v14; // r8
 
   v4 = _InterlockedExchange64((volatile __int64 *)(a2 + 8), 0LL);
@@ -54,14 +54,14 @@ LABEL_8:
       else if ( !(unsigned int)RtlpHpLfhOwnerMoveSubsegment(a1, (char *)a2, (__int64 *)v4, 0, 0) )
       {
         RtlpHpLfhOwnerMoveSubsegment(a1, (char *)a2, v12, 3, 0);
-        v13 = (__int64 *)a3[1];
-        if ( (__int64 *)*v13 != a3 )
+        v13 = (__int64 **)a3[1];
+        if ( *v13 != a3 )
         {
           goto LABEL_8;
         }
         *(_QWORD *)v4 = a3;
         *(_QWORD *)(v4 + 8) = v13;
-        *v13 = v4;
+        *v13 = (__int64 *)v4;
         a3[1] = v4;
       }
       v4 = v9 & 0xFFFFFFFFFFFFF000uLL;

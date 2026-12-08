@@ -68,10 +68,10 @@ __int64 __fastcall CreateNotification(
   struct Windows::UI::Notifications::IToastNotification *v47; // [rsp+80h] [rbp-80h] BYREF
   __int64 v48; // [rsp+88h] [rbp-78h] BYREF
   struct Windows::Data::Xml::Dom::IXmlDocument *v49; // [rsp+90h] [rbp-70h] BYREF
-  PCWSTR StringRawBuffer; // [rsp+98h] [rbp-68h] BYREF
+  HSTRING *StringRawBuffer; // [rsp+98h] [rbp-68h] BYREF
   int v51; // [rsp+A0h] [rbp-60h]
   HSTRING string; // [rsp+A8h] [rbp-58h]
-  PCWSTR v53; // [rsp+B0h] [rbp-50h]
+  const WCHAR *v53; // [rsp+B0h] [rbp-50h]
   struct Windows::Internal::UI::SoftLanding::SOFTLANDING_NOTIFICATION *v54; // [rsp+B8h] [rbp-48h]
   struct tagRECT *v55; // [rsp+C0h] [rbp-40h]
   HSTRING v56; // [rsp+C8h] [rbp-38h] BYREF
@@ -91,8 +91,8 @@ __int64 __fastcall CreateNotification(
   v55 = a5;
   v60 = a6;
   v63 = a8;
-  StringRawBuffer = (PCWSTR)a9;
-  v53 = (PCWSTR)a10;
+  StringRawBuffer = (HSTRING *)a9;
+  v53 = (const WCHAR *)a10;
   v54 = a1;
   v16 = (HSTRING)*((_QWORD *)a1 + 1);
   v62 = a11;
@@ -146,9 +146,9 @@ LABEL_16:
   }
   if ( (_BYTE)v14 )
   {
-    v25 = (HSTRING *)StringRawBuffer;
+    v25 = StringRawBuffer;
     v57 = 0LL;
-    v26 = (HSTRING)*((_QWORD *)StringRawBuffer + 1);
+    v26 = StringRawBuffer[1];
     if ( v26 )
     {
       v27 = UriEscapeString(v26, &v57);
@@ -185,9 +185,9 @@ LABEL_16:
         (__int64)"shell\\twinui\\softlanding\\lib\\softlandingpresenter.cpp",
         (const char *)(unsigned int)v31);
     }
-    StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
+    StringRawBuffer = (HSTRING *)WindowsGetStringRawBuffer(string, 0LL);
     SoftLandingTelemetry::SetBubblePosition<unsigned short const *,long &,long &,long &,long &>(
-      &StringRawBuffer,
+      (const WCHAR **)&StringRawBuffer,
       &v55->left,
       &v55->top,
       &v55->right,
@@ -220,11 +220,11 @@ LABEL_16:
     }
     if ( *v28 )
     {
-      StringRawBuffer = WindowsGetStringRawBuffer(*v28, 0LL);
+      StringRawBuffer = (HSTRING *)WindowsGetStringRawBuffer(*v28, 0LL);
     }
     else
     {
-      StringRawBuffer = &pszDefault;
+      StringRawBuffer = (HSTRING *)&pszDefault;
     }
     if ( *v25 )
     {

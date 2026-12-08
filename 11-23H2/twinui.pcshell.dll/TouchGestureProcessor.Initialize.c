@@ -45,7 +45,7 @@ void __fastcall TouchGestureProcessor::Initialize(TouchGestureProcessor *this)
   __int64 v17; // [rsp+38h] [rbp-C8h] BYREF
   _QWORD *v18; // [rsp+40h] [rbp-C0h] BYREF
   _QWORD v19[2]; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 (__fastcall *v20)(const struct winrt::Windows::UI::Internal::Input::IInputSiteStatics *); // [rsp+58h] [rbp-A8h] BYREF
+  const struct winrt::Windows::UI::Internal::Input::IInputSiteStatics *(__fastcall *v20)(const struct winrt::Windows::UI::Internal::Input::IInputSiteStatics *, __int64 *); // [rsp+58h] [rbp-A8h] BYREF
   __int64 *v21; // [rsp+60h] [rbp-A0h] BYREF
   _QWORD *v22; // [rsp+68h] [rbp-98h] BYREF
   _QWORD v23[2]; // [rsp+70h] [rbp-90h] BYREF

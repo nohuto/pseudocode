@@ -42,14 +42,14 @@ __int64 __fastcall EtwpLogSystemEventUnsafe(
 {
   __int64 v9; // rdi
   __int64 v10; // rbx
-  unsigned int v11; // r11d
+  __int16 v11; // r11
   struct _KTHREAD *CurrentThread; // rax
   __int64 v13; // r9
   signed __int64 *v14; // r8
   signed __int64 v15; // rax
   signed __int64 v16; // rtt
   __int64 result; // rax
-  ULONGLONG v18; // r12
+  ULONG_PTR v18; // r12
   unsigned int v19; // esi
   unsigned int v20; // r10d
   __m128i v21; // xmm5
@@ -107,7 +107,7 @@ __int64 __fastcall EtwpLogSystemEventUnsafe(
   int v73; // [rsp+50h] [rbp+10h] BYREF
   unsigned int v74; // [rsp+58h] [rbp+18h] BYREF
   size_t Size; // [rsp+60h] [rbp+20h]
-  ULONGLONG v76; // [rsp+68h] [rbp+28h] BYREF
+  LARGE_INTEGER v76; // [rsp+68h] [rbp+28h] BYREF
   unsigned int v77; // [rsp+70h] [rbp+30h]
   int v78; // [rsp+74h] [rbp+34h]
   unsigned int v79; // [rsp+78h] [rbp+38h]
@@ -123,7 +123,7 @@ __int64 __fastcall EtwpLogSystemEventUnsafe(
   _KTHREAD *v89; // [rsp+D0h] [rbp+90h]
   __int64 v90; // [rsp+D8h] [rbp+98h]
   __int64 v91; // [rsp+E0h] [rbp+A0h]
-  LONG *p_LockNV; // [rsp+E8h] [rbp+A8h]
+  _KTHREAD *v92; // [rsp+E8h] [rbp+A8h]
   void *v93; // [rsp+F0h] [rbp+B0h]
   unsigned __int64 v94; // [rsp+F8h] [rbp+B8h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+100h] [rbp+C0h] BYREF
@@ -131,9 +131,10 @@ __int64 __fastcall EtwpLogSystemEventUnsafe(
   __int128 v97; // [rsp+120h] [rbp+E0h]
   __int64 *v98; // [rsp+130h] [rbp+F0h]
   __int64 v99; // [rsp+138h] [rbp+F8h]
-  _QWORD v100[3]; // [rsp+140h] [rbp+100h] BYREF
-  int v101; // [rsp+158h] [rbp+118h]
-  int v102; // [rsp+15Ch] [rbp+11Ch]
+  struct _EVENT_DATA_DESCRIPTOR v100; // [rsp+140h] [rbp+100h] BYREF
+  __int16 *v101; // [rsp+150h] [rbp+110h]
+  int v102; // [rsp+158h] [rbp+118h]
+  int v103; // [rsp+15Ch] [rbp+11Ch]
 
   v79 = a4;
   v89 = a3;
@@ -142,7 +143,7 @@ __int64 __fastcall EtwpLogSystemEventUnsafe(
   v10 = a1;
   v88 = a1;
   v91 = a1;
-  p_LockNV = &a3->Header.LockNV;
+  v92 = a3;
   v82 = a4;
   v71 = a6;
   v11 = a7;
@@ -150,7 +151,7 @@ __int64 __fastcall EtwpLogSystemEventUnsafe(
   v80 = a7;
   v84 = 0LL;
   v85 = 0LL;
-  v76 = 0LL;
+  v76.QuadPart = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v13 = 8LL * a4;
@@ -225,7 +226,7 @@ __int64 __fastcall EtwpLogSystemEventUnsafe(
           while ( v27 );
           LODWORD(Size) = v19;
         }
-        v28 = EtwpReserveTraceBuffer(v18, v19 + 32, (unsigned int)&v84, (unsigned int)&v76, v11);
+        v28 = EtwpReserveTraceBuffer(v18, v19 + 32, (__int64)&v84, &v76, v11);
         v29 = v28;
         v30 = v72;
         if ( v28 )
@@ -237,7 +238,7 @@ __int64 __fastcall EtwpLogSystemEventUnsafe(
             v32 = -1073610752;
           }
           *v31 = (unsigned __int8)v72 | v32;
-          *(_QWORD *)(v29 + 16) = v76;
+          *(LARGE_INTEGER *)(v29 + 16) = v76;
           *(_WORD *)(v29 + 4) = v19 + 32;
           v33 = v71;
           *(_WORD *)(v29 + 6) = v71;
@@ -471,18 +472,18 @@ LABEL_36:
                       {
                         UserData.Size = v56[1].CycleTime;
                         UserData.Reserved = v56[1].CurrentRunTime;
-                        UserData.Ptr = v76;
+                        UserData.Ptr = v76.QuadPart;
                         LODWORD(v96) = *(_DWORD *)(*(_QWORD *)(v18 + 1072) + 4LL);
-                        v100[0] = &UserData;
-                        v100[1] = 24LL;
-                        v100[2] = v62;
-                        v101 = v73;
-                        v102 = 0;
+                        v100.Ptr = (ULONGLONG)&UserData;
+                        *(_QWORD *)&v100.Size = 24LL;
+                        v101 = v62;
+                        v102 = v73;
+                        v103 = 0;
                         EtwpLogKernelEvent(
-                          (unsigned int)v100,
-                          *(_QWORD *)(v18 + 1360),
+                          &v100,
+                          *(_SLIST_ENTRY **)(v18 + 1360),
                           *(_DWORD *)v18,
-                          2,
+                          2u,
                           3104,
                           v72 & 0xFFFFE600 | 2);
                       }
@@ -518,7 +519,7 @@ LABEL_40:
                     LODWORD(v98) = v46;
                     LODWORD(v96) = v39[1].CycleTime;
                     DWORD1(v96) = v39[1].CurrentRunTime;
-                    *(_QWORD *)&UserData.Size = v76;
+                    *(LARGE_INTEGER *)&UserData.Size = v76;
                     *((_QWORD *)&v96 + 1) = v53[1];
                     guard_dispatch_icall_no_overrides(*v53);
                   }

@@ -22,7 +22,7 @@
 __int64 __fastcall SmProcessConfigRequest(unsigned __int64 a1, unsigned int a2, KPROCESSOR_MODE a3)
 {
   int Partition; // ebx
-  __int64 v6; // rcx
+  unsigned __int64 v6; // rcx
   __int64 v7; // r8
   unsigned int v8; // edx
   __int64 v9; // rbx

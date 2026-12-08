@@ -26,7 +26,7 @@ __int64 __fastcall MiAllocateEnclaveVad(int a1, unsigned __int64 a2, unsigned __
   struct _KTHREAD *CurrentThread; // r12
   __int64 v6; // r14
   unsigned __int64 v7; // rsi
-  BOOL v8; // ebx
+  _BOOL8 v8; // rbx
   unsigned __int64 v10; // r13
   unsigned __int64 v11; // rax
   ULONG_PTR Process; // r15

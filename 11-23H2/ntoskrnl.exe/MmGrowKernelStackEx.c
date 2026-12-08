@@ -69,7 +69,7 @@ __int64 __fastcall MmGrowKernelStackEx(__int64 a1, __int64 a2)
         CurrentThread->StackLimit = (void *volatile)((__int64)(v6 << 25) >> 16);
         goto LABEL_8;
       }
-      if ( (_UNKNOWN *)v4 == &MiSystemPartition )
+      if ( (unsigned __int16 *)v4 == MiSystemPartition )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         CachedResidentAvailable = (int)CurrentPrcb->CachedResidentAvailable;
@@ -125,7 +125,7 @@ LABEL_8:
       v18[5] &= v19;
       if ( v14 )
       {
-        KiRemoveSystemWorkPriorityKick(v17);
+        KiRemoveSystemWorkPriorityKick((__int64)v17);
       }
     }
   }

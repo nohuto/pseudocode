@@ -51,7 +51,7 @@ NTSTATUS TpAllocWait(
                                    (__int64)Heap,
                                    1,
                                    (__int64)Context,
-                                   (__int64)CallbackEnviron,
+                                   CallbackEnviron,
                                    (__int64)TppWaitpCleanupGroupMemberVFuncs,
                                    (__int64)&TppWaitpTaskVFuncs),
           WaitCompletionPacket < 0) )

@@ -114,7 +114,10 @@ __int64 __fastcall InitializeNvmeAdapter(
     {
       *(_DWORD *)(a1 + 1108) = (*v18 & 1) != 0 ? 300 : 10;
     }
-    KeInitializeDpc((PRKDPC)(*(_QWORD *)(a1 + 8) + 200LL), NvmeAdapterDpcRoutine, *(PVOID *)(a1 + 8));
+    KeInitializeDpc(
+      (PRKDPC)(*(_QWORD *)(a1 + 8) + 200LL),
+      (PKDEFERRED_ROUTINE)NvmeAdapterDpcRoutine,
+      *(PVOID *)(a1 + 8));
     NvmeAdapterInitializeD3Configuration((_QWORD *)a1);
     return 0LL;
   }

@@ -12,7 +12,7 @@
 
 _EX_RUNDOWN_REF *__fastcall PfSnLogHelper(__int64 a1, unsigned int a2, _QWORD *a3)
 {
-  __int64 v5; // rbx
+  _EX_RUNDOWN_REF *v5; // rbx
   __int64 v6; // rax
   _EX_RUNDOWN_REF *v7; // rdi
 
@@ -31,5 +31,5 @@ _EX_RUNDOWN_REF *__fastcall PfSnLogHelper(__int64 a1, unsigned int a2, _QWORD *a
       return v7;
     }
   }
-  return (_EX_RUNDOWN_REF *)v5;
+  return v5;
 }

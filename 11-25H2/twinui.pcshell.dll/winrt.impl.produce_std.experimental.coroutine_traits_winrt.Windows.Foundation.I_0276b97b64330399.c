@@ -35,7 +35,7 @@ __int64 __fastcall winrt::impl::produce<std::experimental::coroutine_traits<winr
   {
     v5 = 112LL;
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v5, v4);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v5, v4);
   if ( v7 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v7);

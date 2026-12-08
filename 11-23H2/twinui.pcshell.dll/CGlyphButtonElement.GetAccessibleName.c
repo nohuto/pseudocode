@@ -30,7 +30,12 @@ __int64 __fastcall CGlyphButtonElement::GetAccessibleName(CGlyphButtonElement *t
     v9 = 0LL;
     v10 = 0LL;
     v6 = -2147467259;
-    if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, v5, a3, (const unsigned __int16 **)&v13, &v12)
+    if ( Windows::Internal::ResourceString::FindAndSize(
+           (HINSTANCE)&_ImageBase,
+           v5,
+           a3,
+           (const unsigned __int16 **)&v13,
+           &v12)
       && (v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                  (__int64)&v8,
                  (char *)v13,

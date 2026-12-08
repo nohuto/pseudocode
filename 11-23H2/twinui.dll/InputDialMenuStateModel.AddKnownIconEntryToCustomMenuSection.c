@@ -48,16 +48,16 @@ __int64 __fastcall InputDialMenuStateModel::AddKnownIconEntryToCustomMenuSection
     switch ( a6 )
     {
       case 1u:
-        v13 = (char *)&unk_1804D4D64;
+        v13 = asc_1804D4D64;
         break;
       case 2u:
-        v13 = (char *)&unk_1804D4D60;
+        v13 = aE_0;
         break;
       case 3u:
-        v13 = (char *)&unk_1804D4D58;
+        v13 = aG;
         break;
       case 4u:
-        v13 = (char *)&unk_1804D4D68;
+        v13 = byte_1804D4D68;
         break;
       case 5u:
         v13 = (char *)&unk_1804D4D2C;
@@ -90,7 +90,7 @@ LABEL_24:
   }
   else
   {
-    v13 = (char *)&unk_1804D4D5C;
+    v13 = byte_1804D4D5C;
   }
   v17 = a7;
   std::wstring::wstring((__int64 *)v18, v13);

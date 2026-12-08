@@ -232,7 +232,7 @@ LABEL_36:
 LABEL_13:
   ActivationContextData = RtlpGetActivationContextData(
                             1,
-                            (__int64)v8,
+                            v8,
                             (unsigned __int64)&v25 & -(__int64)((Flags & 0x40000000) != 0),
                             &v22);
   if ( ActivationContextData < 0 )
@@ -320,7 +320,7 @@ LABEL_92:
       {
         InformationActivationContextDetailedInformation = RtlpQueryFilesInAssemblyInformationActivationContextDetailedInformation(
                                                             v22,
-                                                            (unsigned int *)SubInstanceIndex,
+                                                            SubInstanceIndex,
                                                             ActivationContextInformation,
                                                             ActivationContextInformationLength,
                                                             ReturnLength);

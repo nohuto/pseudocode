@@ -22,7 +22,7 @@ __int64 __fastcall CExtensionStateManager::CreateInstance(
   CExtensionStateManager *v8; // rax
   CExtensionStateManager *v9; // rbx
   int v10; // edi
-  _DWORD *v11; // rcx
+  GUID *v11; // rcx
 
   *a4 = 0LL;
   v6 = (CExtensionStateManager *)operator new(0x18uLL, (const struct std::nothrow_t *)&std::nothrow);

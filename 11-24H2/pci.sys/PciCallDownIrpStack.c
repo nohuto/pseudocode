@@ -52,7 +52,9 @@ NTSTATUS __fastcall PciCallDownIrpStack(__int64 a1, _IRP *a2, char a3, __int64 a
   if ( !a3 )
   {
     KeInitializeEvent(&Event, SynchronizationEvent, 0);
-    PciGetDriverProxyEndpoint(&v13, (__int64)&PciSetEventCompletion);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v13,
+      (__int64)PciSetEventCompletion);
     v8 = a2->Tail.Overlay.CurrentStackLocation;
     v8[-1].CompletionRoutine = v13;
     v8[-1].Context = &Event;
@@ -75,7 +77,9 @@ NTSTATUS __fastcall PciCallDownIrpStack(__int64 a1, _IRP *a2, char a3, __int64 a
     *(_QWORD *)(a1 + 72) = a2;
     *(_QWORD *)(a1 + 80) = a2->Tail.Overlay.CurrentStackLocation;
     *(_QWORD *)(a1 + 88) = a4;
-    PciGetDriverProxyEndpoint(&v13, (__int64)PciProcessCompletionInPassive);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v13,
+      (__int64)PciProcessCompletionInPassive);
     v10 = a2->Tail.Overlay.CurrentStackLocation;
     v10[-1].CompletionRoutine = v13;
     v10[-1].Context = v11;

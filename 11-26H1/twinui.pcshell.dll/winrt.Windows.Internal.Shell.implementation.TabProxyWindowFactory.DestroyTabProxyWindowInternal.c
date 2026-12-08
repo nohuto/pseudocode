@@ -29,7 +29,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWind
     0xFFFFFFFF);
   v11 = &v12;
   v3 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v9,
+                     (struct tagRECT *)v9,
                      *((_QWORD *)this + 6),
                      (__int64)&v11);
   CurrentThreadId = GetCurrentThreadId();

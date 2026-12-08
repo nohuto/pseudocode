@@ -7,9 +7,9 @@
  *     RtlUpdateSwapReference
  */
 
-void *__fastcall RtlpFcBufferManagerUpdateBuffers(volatile __int64 *a1, volatile __int64 a2, __int64 a3)
+void *__fastcall RtlpFcBufferManagerUpdateBuffers(_RTL_SRWLOCK *a1, volatile __int64 a2, __int64 a3)
 {
-  __int64 v4; // rax
+  unsigned __int64 v4; // rax
   __int64 v5; // rdi
   __int64 v7; // rdx
   __int64 v8; // r9
@@ -17,7 +17,7 @@ void *__fastcall RtlpFcBufferManagerUpdateBuffers(volatile __int64 *a1, volatile
   char *v10; // rax
   char *v11; // rcx
 
-  v4 = *a1 & 1;
+  v4 = a1->Value & 1;
   v5 = (unsigned int)v4;
   v7 = 4LL;
   v8 = ((_BYTE)v4 - 1) & 1;
@@ -42,8 +42,8 @@ void *__fastcall RtlpFcBufferManagerUpdateBuffers(volatile __int64 *a1, volatile
     --v7;
   }
   while ( v7 );
-  a1[v8 + 27] = a2;
-  RtlUpdateSwapReference(a1, v8);
-  a1[v5 + 27] = 0LL;
-  return memset_thunk_772440563353939046((void *)&a1[v9 + 3], 0, 0x60uLL);
+  a1[v8 + 27].Value = a2;
+  RtlUpdateSwapReference((volatile __int64 *)a1, v8);
+  a1[v5 + 27].Value = 0LL;
+  return memset_thunk_772440563353939046(&a1[v9 + 3], 0, 0x60uLL);
 }

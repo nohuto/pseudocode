@@ -49,7 +49,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchProviderA
   v13 = 0LL;
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
          (wchar_t **)&sourceString,
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          0x36B2u);
   if ( v4 < 0 )
   {

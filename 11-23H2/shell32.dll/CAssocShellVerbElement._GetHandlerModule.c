@@ -24,7 +24,7 @@ __int64 __fastcall CAssocShellVerbElement::_GetHandlerModule(HKEY *this, char **
   unsigned __int16 v12[128]; // [rsp+40h] [rbp-C0h] BYREF
   WCHAR v13[264]; // [rsp+140h] [rbp+40h] BYREF
 
-  String = CAssocShellVerbElement::QueryString(this + 1, 33619975LL, 0LL, a2);
+  String = CAssocShellVerbElement::QueryString((__int64)(this + 1), 33619975, 0LL, (LPWSTR *)a2);
   if ( String < 0 )
   {
     pv = 0LL;

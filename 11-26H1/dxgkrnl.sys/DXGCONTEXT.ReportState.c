@@ -15,59 +15,71 @@
 void __fastcall DXGCONTEXT::ReportState(DXGCONTEXT *this, __int64 a2, __int64 a3)
 {
   __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // rcx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // r8
+  __int64 v9; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rcx
+  __int64 v13; // rdx
   DXGHWQUEUE *i; // rbx
-  DXGDEVICESYNCOBJECT *v8; // rcx
-  int v9; // [rsp+20h] [rbp-68h]
-  int v10; // [rsp+28h] [rbp-60h]
-  int v11; // [rsp+30h] [rbp-58h]
-  int v12; // [rsp+38h] [rbp-50h]
-  int v13; // [rsp+40h] [rbp-48h]
-  int v14; // [rsp+48h] [rbp-40h]
-  int v15; // [rsp+50h] [rbp-38h]
-  int v16; // [rsp+58h] [rbp-30h]
+  DXGDEVICESYNCOBJECT *v15; // rcx
+  __int64 v16; // rdx
+  int v17; // [rsp+20h] [rbp-68h]
+  int v18; // [rsp+28h] [rbp-60h]
+  int v19; // [rsp+30h] [rbp-58h]
+  int v20; // [rsp+38h] [rbp-50h]
+  int v21; // [rsp+40h] [rbp-48h]
+  int v22; // [rsp+48h] [rbp-40h]
+  int v23; // [rsp+50h] [rbp-38h]
+  int v24; // [rsp+58h] [rbp-30h]
 
   if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x800) != 0 )
   {
-    v16 = 0;
-    v15 = *((_DWORD *)this + 54);
-    v14 = *((_DWORD *)this + 53);
-    v13 = *((_DWORD *)this + 52);
-    v12 = *((_DWORD *)this + 51);
-    v11 = *((_DWORD *)this + 50);
-    v10 = *((_DWORD *)this + 96);
-    v9 = *((_DWORD *)this + 95);
+    v24 = 0;
+    v23 = *((_DWORD *)this + 54);
+    v22 = *((_DWORD *)this + 53);
+    v21 = *((_DWORD *)this + 52);
+    v20 = *((_DWORD *)this + 51);
+    v19 = *((_DWORD *)this + 50);
+    v18 = *((_DWORD *)this + 96);
+    v17 = *((_DWORD *)this + 95);
     McTemplateK0pqqqqqqqqppp_EtwWriteTransfer(
       (__int64)this,
       &EventReportContext,
       a3,
       *((_QWORD *)this + 2),
-      v9,
-      v10,
-      v11,
-      v12,
-      v13,
-      v14,
-      v15,
-      v16,
+      v17,
+      v18,
+      v19,
+      v20,
+      v21,
+      v22,
+      v23,
+      v24,
       this,
       *((unsigned int *)this + 6),
       0LL);
   }
-  if ( *((_QWORD *)this + 29) )
+  v4 = *((_QWORD *)this + 29);
+  if ( v4 )
   {
-    (*(void (**)(void))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 760LL) + 8LL) + 440LL))();
+    v16 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 760LL) + 8LL);
+    (*(void (__fastcall **)(__int64, __int64, __int64))(v16 + 440))(v4, v16, a3);
   }
   if ( (*((_DWORD *)this + 98) & 0x10) != 0 )
   {
-    if ( *((_QWORD *)this + 35) )
+    v9 = *((_QWORD *)this + 35);
+    if ( v9 )
     {
-      (*(void (**)(void))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 736LL) + 8LL) + 304LL))();
+      v10 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 736LL) + 8LL);
+      (*(void (__fastcall **)(__int64, __int64, __int64))(v10 + 304))(v9, v10, a3);
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x800) != 0 )
       {
         McTemplateK0pppp_EtwWriteTransfer(
-          v6,
+          v11,
           &EventAssociateContext,
           a3,
           this,
@@ -76,33 +88,40 @@ void __fastcall DXGCONTEXT::ReportState(DXGCONTEXT *this, __int64 a2, __int64 a3
           *((_QWORD *)this + 24));
       }
     }
-    if ( *((_QWORD *)this + 36) )
+    v12 = *((_QWORD *)this + 36);
+    if ( v12 )
     {
-      (*(void (**)(void))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 736LL) + 8LL) + 312LL))();
+      v13 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 736LL) + 8LL);
+      (*(void (__fastcall **)(__int64, __int64, __int64))(v13 + 312))(v12, v13, a3);
     }
     for ( i = (DXGHWQUEUE *)*((_QWORD *)this + 50); i != (DXGCONTEXT *)((char *)this + 400) && i; i = *(DXGHWQUEUE **)i )
     {
       DXGHWQUEUE::ReportState(i, a2, a3);
     }
-    v8 = (DXGDEVICESYNCOBJECT *)*((_QWORD *)this + 30);
-    if ( v8 )
+    v15 = (DXGDEVICESYNCOBJECT *)*((_QWORD *)this + 30);
+    if ( v15 )
     {
-      DXGDEVICESYNCOBJECT::ReportState(v8);
+      DXGDEVICESYNCOBJECT::ReportState(v15);
     }
   }
-  else if ( *((_QWORD *)this + 32) )
+  else
   {
-    (*(void (**)(void))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 736LL) + 8LL) + 296LL))();
-    if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x800) != 0 )
+    v5 = *((_QWORD *)this + 32);
+    if ( v5 )
     {
-      McTemplateK0pppp_EtwWriteTransfer(
-        v4,
-        &EventAssociateContext,
-        v5,
-        this,
-        *((_QWORD *)this + 32),
-        *((_QWORD *)this + 23),
-        *((_QWORD *)this + 24));
+      v6 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 736LL) + 8LL);
+      (*(void (__fastcall **)(__int64, __int64, __int64))(v6 + 296))(v5, v6, a3);
+      if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x800) != 0 )
+      {
+        McTemplateK0pppp_EtwWriteTransfer(
+          v7,
+          &EventAssociateContext,
+          v8,
+          this,
+          *((_QWORD *)this + 32),
+          *((_QWORD *)this + 23),
+          *((_QWORD *)this + 24));
+      }
     }
   }
   if ( !*((_BYTE *)this + 438) )

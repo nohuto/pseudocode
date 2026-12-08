@@ -58,8 +58,7 @@ char __fastcall NtfsCheckFileRecord(__int64 a1, __int64 a2, __int64 a3, __int64 
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x600BBu);
         }
-        NtfsRaiseStatusInternal(a1, -1073741566, (_DWORD)v7, 0, 393403LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, v7, 0LL, 393403LL);
       }
       if ( !v7 )
       {
@@ -71,8 +70,7 @@ char __fastcall NtfsCheckFileRecord(__int64 a1, __int64 a2, __int64 a3, __int64 
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x600C4u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, (_DWORD)v7, 0, 393412LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, v7, 0LL, 393412LL);
     }
     return 0;
   }
@@ -99,8 +97,7 @@ char __fastcall NtfsCheckFileRecord(__int64 a1, __int64 a2, __int64 a3, __int64 
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x600E8u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, (_DWORD)v7, 0, 393448LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, v7, 0LL, 393448LL);
     }
     return 0;
   }
@@ -123,8 +120,7 @@ char __fastcall NtfsCheckFileRecord(__int64 a1, __int64 a2, __int64 a3, __int64 
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x60102u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, (_DWORD)v7, 0, 393474LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, v7, 0LL, 393474LL);
     }
     return 0;
   }
@@ -141,8 +137,7 @@ char __fastcall NtfsCheckFileRecord(__int64 a1, __int64 a2, __int64 a3, __int64 
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x6011Cu);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, (_DWORD)v7, 0, 393500LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, v7, 0LL, 393500LL);
     }
   }
   else
@@ -187,8 +182,7 @@ LABEL_18:
           {
             NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x60169u);
           }
-          NtfsRaiseStatusInternal(a1, -1073741566, (unsigned int)&LogFileReference, 0, 393577LL);
-          __debugbreak();
+          NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, (__int64 *)&LogFileReference, 0LL, 393577LL);
         }
       }
       else if ( *v6 == 144 )
@@ -218,8 +212,7 @@ LABEL_18:
           {
             NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x60196u);
           }
-          NtfsRaiseStatusInternal(a1, -1073741566, (_DWORD)v7, 0, 393622LL);
-          __debugbreak();
+          NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, v7, 0LL, 393622LL);
         }
         if ( !v7 )
         {
@@ -240,8 +233,7 @@ LABEL_18:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x60186u);
         }
-        NtfsRaiseStatusInternal(a1, -1073741566, (_DWORD)v7, 0, 393606LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, v7, 0LL, 393606LL);
       }
       if ( !v7 )
       {
@@ -253,8 +245,7 @@ LABEL_18:
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x601A0u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, (_DWORD)v7, 0, 393632LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000102, v7, 0LL, 393632LL);
     }
   }
   return 0;

@@ -57,8 +57,8 @@ __int64 __fastcall KiSetDisableBoostThread(__int64 a1, int a2, __int64 *a3)
     {
       KiSetForegroundBoost(a1);
     }
-    v10 = KiComputeThreadPriority(a1, 0, 0);
-    KiSetPriorityThread(a1, a3, v10);
+    v10 = KiComputeThreadPriority((PKTHREAD)a1, 0, 0);
+    KiSetPriorityThread((PKTHREAD)a1, a3, v10);
   }
   result = v8;
   *(_QWORD *)(a1 + 64) = 0LL;

@@ -42,7 +42,7 @@ __int64 __fastcall ValidateAndAttachQueueToInputWindow(HWND a1, struct IInputQue
   v9 = (struct tagWND *)v5;
   if ( v5 && (v7 = *(_QWORD *)(v5 + 40), v6 = (*(_WORD *)(v7 + 42) & 0x2FFFu) - 669, (v6 & 0xFFFFFFFD) != 0) )
   {
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v7);
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
     v11 = (__int64 *)CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {

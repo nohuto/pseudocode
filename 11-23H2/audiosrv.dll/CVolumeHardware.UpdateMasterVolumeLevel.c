@@ -38,11 +38,11 @@ __int64 __fastcall CVolumeHardware::UpdateMasterVolumeLevel(CVolumeHardware *thi
                               v2);
         DB = CVolumeUnit::GetDB(v6);
         v3[v2] = DB;
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_Pg(*((_QWORD *)WPP_GLOBAL_Control + 2), v7, v8, v2, DB);
+          WPP_SF_Pg(WPP_GLOBAL_Control->Logger, v7, v8, v2, DB);
         }
         ++v2;
       }

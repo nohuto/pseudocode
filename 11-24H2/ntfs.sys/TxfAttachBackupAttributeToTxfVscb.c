@@ -7,19 +7,19 @@
  *     TxfIncrementBackupAttributeDependencies
  */
 
-void __fastcall TxfAttachBackupAttributeToTxfVscb(__int64 a1, __int64 a2)
+void __fastcall TxfAttachBackupAttributeToTxfVscb(__int64 a1, PFILE_OBJECT a2)
 {
-  __int64 v2; // rdi
+  _DWORD *FsContext; // rdi
 
-  v2 = *(_QWORD *)(a2 + 24);
-  if ( v2 && (*(_DWORD *)(v2 + 200) & 0x4000) == 0 )
+  FsContext = a2->FsContext;
+  if ( FsContext && (FsContext[50] & 0x4000) == 0 )
   {
-    *(_DWORD *)(a2 + 88) = 0;
-    *(_QWORD *)(a2 + 96) = 0LL;
+    *(_DWORD *)&a2->FileName.Length = 0;
+    a2->FileName.Buffer = 0LL;
   }
-  ExAcquireResourceExclusiveLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(v2 + 528) + 64LL) + 136LL), 1u);
-  *(_QWORD *)(a1 + 112) = v2;
+  ExAcquireResourceExclusiveLite(*(PERESOURCE *)(*(_QWORD *)(*((_QWORD *)FsContext + 66) + 64LL) + 136LL), 1u);
+  *(_QWORD *)(a1 + 112) = FsContext;
   *(_QWORD *)(a1 + 120) = a2;
-  TxfIncrementBackupAttributeDependencies(v2);
-  ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(v2 + 528) + 64LL) + 136LL));
+  TxfIncrementBackupAttributeDependencies((__int64)FsContext);
+  ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(*((_QWORD *)FsContext + 66) + 64LL) + 136LL));
 }

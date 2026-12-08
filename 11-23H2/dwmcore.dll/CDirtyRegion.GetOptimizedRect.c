@@ -47,9 +47,9 @@ _QWORD *__fastcall CDirtyRegion::GetOptimizedRect(
         COcclusionContext *a9)
 {
   CMILMatrix *v9; // r14
-  const struct FastRegion::Internal::CRgnData **v10; // rsi
+  void **v10; // rsi
   float *v11; // r15
-  __int64 v12; // r13
+  COcclusionContext *v12; // r13
   _QWORD *v13; // r12
   __int64 v14; // rdi
   __int64 v15; // rbx
@@ -96,11 +96,11 @@ _QWORD *__fastcall CDirtyRegion::GetOptimizedRect(
   float v57; // xmm4_4
   float v58; // xmm3_4
   __int64 v59; // r8
-  float *v60; // rdx
+  _EVENT_DATA_DESCRIPTOR *v60; // rdx
   __int64 v61; // r10
   struct MilRectF *v62; // rbx
   __int64 v63; // rdi
-  float *v64; // rdx
+  struct tagRECT *v64; // rdx
   float *v65; // rcx
   int v66; // r8d
   unsigned int v67; // r9d
@@ -130,18 +130,18 @@ _QWORD *__fastcall CDirtyRegion::GetOptimizedRect(
   __int128 v91; // xmm1
   CMILMatrix *v93; // [rsp+38h] [rbp-C8h]
   _QWORD *v95; // [rsp+50h] [rbp-B0h]
-  __int128 v97; // [rsp+60h] [rbp-A0h] BYREF
-  __int128 v98; // [rsp+70h] [rbp-90h] BYREF
-  __int128 v99; // [rsp+80h] [rbp-80h] BYREF
+  _EVENT_DATA_DESCRIPTOR v97; // [rsp+60h] [rbp-A0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v98; // [rsp+70h] [rbp-90h] BYREF
+  _EVENT_DATA_DESCRIPTOR v99; // [rsp+80h] [rbp-80h] BYREF
   struct tagRECT v100; // [rsp+90h] [rbp-70h] BYREF
   _OWORD v101[4]; // [rsp+A0h] [rbp-60h] BYREF
   int v102; // [rsp+E0h] [rbp-20h]
   void *retaddr; // [rsp+1E8h] [rbp+E8h]
 
   v9 = a6;
-  v10 = (const struct FastRegion::Internal::CRgnData **)a5;
+  v10 = a5;
   v11 = a4;
-  v12 = (__int64)a9;
+  v12 = a9;
   v13 = a2;
   v14 = a1;
   v15 = a3;
@@ -156,14 +156,14 @@ _QWORD *__fastcall CDirtyRegion::GetOptimizedRect(
   }
   if ( a5 )
   {
-    v64 = v11;
+    v64 = (struct tagRECT *)v11;
     if ( v9 )
     {
       v100 = 0LL;
       CMILMatrix::Transform2DBoundsHelper<0>(v9, (struct MilRectF *)v11, (float *)&v100.left);
-      v64 = (float *)&v100;
+      v64 = &v100;
     }
-    v100 = *(struct tagRECT *)PixelAlign((int *)&v98, v64);
+    v100 = *(struct tagRECT *)PixelAlign((int *)&v98, (_EVENT_DATA_DESCRIPTOR *)v64);
   }
   if ( *(_BYTE *)(v14 + 4420) )
   {
@@ -196,14 +196,14 @@ _QWORD *__fastcall CDirtyRegion::GetOptimizedRect(
   {
     if ( !a9 )
     {
-      v12 = v14 + 16;
+      v12 = (COcclusionContext *)(v14 + 16);
     }
     v16 = 0LL;
     if ( g_pComposition )
     {
       v16 = *((_QWORD *)g_pComposition + 62);
     }
-    v17 = *(_QWORD *)(v12 + 24) == v16;
+    v17 = *((_QWORD *)v12 + 3) == v16;
     v18 = v15;
     v19 = a7;
     if ( v17 )
@@ -238,8 +238,8 @@ _QWORD *__fastcall CDirtyRegion::GetOptimizedRect(
             goto LABEL_37;
           }
 LABEL_15:
-          v99 = *(_OWORD *)(v22 + 3);
-          BVIKeyForCurrentWalk = COcclusionContext::GetBVIKeyForCurrentWalk((COcclusionContext *)v12);
+          v99 = *(_EVENT_DATA_DESCRIPTOR *)(v22 + 3);
+          BVIKeyForCurrentWalk = COcclusionContext::GetBVIKeyForCurrentWalk(v12);
           v26 = *(_LIST_ENTRY **)v14;
           v27 = BVIKeyForCurrentWalk;
           v28 = (CVisual *)v22[2];
@@ -332,15 +332,15 @@ LABEL_115:
             v35 = (*(__int64 (__fastcall **)(_DWORD *))(*(_QWORD *)v31 + 16LL))(v31);
           }
 LABEL_28:
-          v36 = *((float *)&v99 + 2);
-          v37 = *(float *)&v99;
-          if ( *((float *)&v99 + 2) > *(float *)&v99 )
+          v36 = *(float *)&v99.Size;
+          v37 = *(float *)&v99.Ptr;
+          if ( *(float *)&v99.Size > *(float *)&v99.Ptr )
           {
-            v38 = *((float *)&v99 + 3);
-            v39 = *((float *)&v99 + 1);
-            if ( *((float *)&v99 + 3) > *((float *)&v99 + 1) )
+            v38 = *(float *)&v99.Reserved;
+            v39 = *((float *)&v99.Ptr + 1);
+            if ( *(float *)&v99.Reserved > *((float *)&v99.Ptr + 1) )
             {
-              v17 = *(_BYTE *)(v12 + 1204) == 0;
+              v17 = *((_BYTE *)v12 + 1204) == 0;
               v97 = 0LL;
               if ( v17 )
               {
@@ -348,20 +348,20 @@ LABEL_28:
               }
               else
               {
-                COcclusionContext::PageInPixelsRectToDeviceRect(v12, (struct MilRectF *)&v99, (float *)&v97);
-                v38 = *((float *)&v99 + 3);
-                v36 = *((float *)&v99 + 2);
-                v39 = *((float *)&v99 + 1);
-                v37 = *(float *)&v99;
+                COcclusionContext::PageInPixelsRectToDeviceRect((__int64)v12, (struct MilRectF *)&v99, (float *)&v97);
+                v38 = *(float *)&v99.Reserved;
+                v36 = *(float *)&v99.Size;
+                v39 = *((float *)&v99.Ptr + 1);
+                v37 = *(float *)&v99.Ptr;
               }
-              if ( !CArrayBasedCoverageSet::IsCovered((__int64 *)(v12 + 448), (float *)&v97, v35) )
+              if ( !CArrayBasedCoverageSet::IsCovered((__int64 *)v12 + 56, (float *)&v97, v35) )
               {
                 v97 = 0LL;
                 if ( (float)((float)(v36 - v37) * (float)(v38 - v39)) <= v21 )
                 {
                   goto LABEL_34;
                 }
-                v17 = *(_BYTE *)(v12 + 1204) == 0;
+                v17 = *((_BYTE *)v12 + 1204) == 0;
                 v98 = 0LL;
                 if ( v17 )
                 {
@@ -370,15 +370,15 @@ LABEL_28:
                 }
                 else
                 {
-                  COcclusionContext::PageInPixelsRectToDeviceRect(v12, (struct MilRectF *)&v99, (float *)&v98);
-                  v49 = *((float *)&v98 + 2);
-                  v38 = *((float *)&v99 + 3);
-                  v36 = *((float *)&v99 + 2);
-                  v39 = *((float *)&v99 + 1);
-                  v37 = *(float *)&v99;
-                  v50 = *((float *)&v98 + 3);
+                  COcclusionContext::PageInPixelsRectToDeviceRect((__int64)v12, (struct MilRectF *)&v99, (float *)&v98);
+                  v49 = *(float *)&v98.Size;
+                  v38 = *(float *)&v99.Reserved;
+                  v36 = *(float *)&v99.Size;
+                  v39 = *((float *)&v99.Ptr + 1);
+                  v37 = *(float *)&v99.Ptr;
+                  v50 = *(float *)&v98.Reserved;
                 }
-                v51 = *(_DWORD *)(v12 + 472);
+                v51 = *((_DWORD *)v12 + 118);
                 v52 = 0LL;
                 v53 = 0.0;
                 v98 = 0LL;
@@ -386,7 +386,7 @@ LABEL_28:
                 {
                   goto LABEL_34;
                 }
-                v54 = *(_QWORD *)(v12 + 448);
+                v54 = *((_QWORD *)v12 + 56);
                 do
                 {
                   if ( *(_DWORD *)(v54 + 36 * v52 + 16) >= v35 )
@@ -421,7 +421,7 @@ LABEL_28:
                       if ( v74 > v53 )
                       {
                         v53 = v74;
-                        v98 = *(_OWORD *)v65;
+                        v98 = *(_EVENT_DATA_DESCRIPTOR *)v65;
                       }
                     }
                   }
@@ -432,47 +432,47 @@ LABEL_28:
                 {
                   goto LABEL_34;
                 }
-                if ( *(_BYTE *)(v12 + 1204) )
+                if ( *((_BYTE *)v12 + 1204) )
                 {
-                  COcclusionContext::DeviceRectToPageInPixelsRect(v12, (struct MilRectF *)&v98, (float *)&v97);
-                  v58 = *((float *)&v97 + 3);
-                  v57 = *((float *)&v97 + 2);
-                  v56 = *((float *)&v97 + 1);
-                  v55 = *(float *)&v97;
+                  COcclusionContext::DeviceRectToPageInPixelsRect((__int64)v12, (struct MilRectF *)&v98, (float *)&v97);
+                  v58 = *(float *)&v97.Reserved;
+                  v57 = *(float *)&v97.Size;
+                  v56 = *((float *)&v97.Ptr + 1);
+                  v55 = *(float *)&v97.Ptr;
                 }
                 else
                 {
-                  v55 = *(float *)&v98;
-                  v56 = *((float *)&v98 + 1);
-                  v57 = *((float *)&v98 + 2);
-                  v58 = *((float *)&v98 + 3);
+                  v55 = *(float *)&v98.Ptr;
+                  v56 = *((float *)&v98.Ptr + 1);
+                  v57 = *(float *)&v98.Size;
+                  v58 = *(float *)&v98.Reserved;
                   v97 = v98;
                 }
                 if ( a5 || SubtractionIsSingleRect((float *)&v97, (float *)&v99) )
                 {
                   if ( v37 > v55 )
                   {
-                    *(float *)&v97 = v37;
+                    *(float *)&v97.Ptr = v37;
                     v55 = v37;
                   }
                   if ( v39 > v56 )
                   {
-                    *((float *)&v97 + 1) = v39;
+                    *((float *)&v97.Ptr + 1) = v39;
                     v56 = v39;
                   }
                   if ( v57 > v36 )
                   {
-                    *((float *)&v97 + 2) = v36;
+                    *(float *)&v97.Size = v36;
                     v57 = v36;
                   }
                   if ( v58 > v38 )
                   {
-                    *((float *)&v97 + 3) = v38;
+                    *(float *)&v97.Reserved = v38;
                     v58 = v38;
                   }
                   if ( v57 <= v55 || v58 <= v56 )
                   {
-                    v97 = 0uLL;
+                    v97 = (_EVENT_DATA_DESCRIPTOR)0LL;
                   }
                   `vector constructor iterator'(
                     (char *)v101,
@@ -485,13 +485,15 @@ LABEL_28:
                                        v59,
                                        (__int64)v101) == 1 )
                   {
-                    v60 = (float *)v101;
+                    v60 = (_EVENT_DATA_DESCRIPTOR *)v101;
                   }
                   else
                   {
-                    v60 = (float *)&v99;
+                    v60 = &v99;
                   }
-                  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)v13, v60);
+                  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+                    (_EVENT_DATA_DESCRIPTOR *)v13,
+                    v60);
                   if ( a5 && (_DWORD)v61 )
                   {
                     v62 = (struct MilRectF *)v101;
@@ -510,8 +512,8 @@ LABEL_28:
                 {
 LABEL_34:
                   TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
-                    (float *)v13,
-                    (float *)&v99);
+                    (_EVENT_DATA_DESCRIPTOR *)v13,
+                    &v99);
                   if ( a5 )
                   {
                     AddToTightDirtyRegion((struct MilRectF *)&v99, a7, v93, a5);
@@ -531,7 +533,7 @@ LABEL_37:
           }
         }
       }
-      v10 = (const struct FastRegion::Internal::CRgnData **)a5;
+      v10 = a5;
     }
     else
     {
@@ -551,7 +553,7 @@ LABEL_37:
       }
       else
       {
-        v98 = *(_OWORD *)v13;
+        v98 = *(_EVENT_DATA_DESCRIPTOR *)v13;
       }
       if ( TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::IsEmpty((float *)&v98) )
       {
@@ -577,7 +579,7 @@ LABEL_37:
         }
         else
         {
-          *(_OWORD *)v13 = v98;
+          *(_EVENT_DATA_DESCRIPTOR *)v13 = v98;
         }
       }
     }
@@ -617,7 +619,9 @@ LABEL_37:
     if ( v10 )
     {
       FastRegion::CRegion::CRegion((FastRegion::CRegion *)v101, &v100);
-      v75 = FastRegion::CRegion::Intersect(v10, (const struct FastRegion::Internal::CRgnData **)v101);
+      v75 = FastRegion::CRegion::Intersect(
+              (const struct FastRegion::Internal::CRgnData **)v10,
+              (const struct FastRegion::Internal::CRgnData **)v101);
       if ( v75 < 0 )
       {
         ModuleFailFastForHRESULT(v75, retaddr);

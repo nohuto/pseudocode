@@ -17,7 +17,7 @@ void __fastcall Shell32LoggingTelemetry::ShellExtensionList_(
         int a6)
 {
   __int64 v9; // r10
-  const WCHAR *v10; // rcx
+  const unsigned __int16 *v10; // rcx
   __int64 v11; // rax
   __int64 v12; // rdx
   int v13; // r8d
@@ -40,7 +40,7 @@ void __fastcall Shell32LoggingTelemetry::ShellExtensionList_(
   int v30; // [rsp+94h] [rbp+3h]
   _DWORD *v31; // [rsp+98h] [rbp+7h]
   __int64 v32; // [rsp+A0h] [rbp+Fh]
-  const WCHAR *v33; // [rsp+A8h] [rbp+17h]
+  const unsigned __int16 *v33; // [rsp+A8h] [rbp+17h]
   int v34; // [rsp+B0h] [rbp+1Fh]
   int v35; // [rsp+B4h] [rbp+23h]
   int *v36; // [rsp+B8h] [rbp+27h]

@@ -10,15 +10,15 @@
  *     KiSelectActiveTimerTable
  */
 
-__int64 __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, char a4, _DWORD *a5)
+__int64 __fastcall KiTimerExpiration(struct _KPRCB *a1, int a2, unsigned __int64 a3, char a4, _DWORD *a5)
 {
   __int64 result; // rax
   __int64 v9; // rcx
-  __int64 v10; // r8
+  unsigned __int64 v10; // r8
   __int64 v11; // r13
-  unsigned int v12; // ecx
+  int v12; // ecx
   unsigned __int64 v13; // rbp
-  unsigned __int64 v14; // rsi
+  __int64 v14; // rsi
   unsigned int v15; // ebx
   int v16; // r14d
   int v17; // ebp
@@ -33,9 +33,9 @@ __int64 __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, ch
   if ( result )
   {
     v12 = *(_DWORD *)(v9 + 36032);
-    *(_DWORD *)(a1 + 36032) = ((_BYTE)v12 + 1) & 0xF;
-    *(_QWORD *)(a1 + 16LL * v12 + 36040) = v10;
-    *(LARGE_INTEGER *)(a1 + 16LL * v12 + 36048) = KeQueryPerformanceCounter(0LL);
+    a1->TimerExpirationTraceCount = ((_BYTE)v12 + 1) & 0xF;
+    a1->TimerExpirationTrace[v12].InterruptTime = v10;
+    a1->TimerExpirationTrace[v12].PerformanceCounter = KeQueryPerformanceCounter(0LL);
     v13 = a3 >> 18;
     if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
     {
@@ -70,28 +70,28 @@ __int64 __fastcall KiTimerExpiration(__int64 a1, int a2, unsigned __int64 a3, ch
         v16 = 256;
         v17 = 0;
       }
-      KiExpireTimerTable((struct _KPRCB *)a1, v11, a2, v16, v17, v14, 0, a5);
+      KiExpireTimerTable(a1, v11, a2, v16, v17, v14, 0, a5);
       if ( a4 )
       {
-        KiExpireTimerTable((struct _KPRCB *)a1, v11, a2, v16, v17, v14, 1u, a5);
+        KiExpireTimerTable(a1, v11, a2, v16, v17, v14, 1u, a5);
       }
       a2 += v16;
       result = 24LL;
       v15 -= v16;
     }
     while ( v15 );
-    if ( (*(_BYTE *)(a1 + 13244) & 8) == 0 )
+    if ( (a1->DpcRequestSummary & 8) == 0 )
     {
-      *(_DWORD *)(a1 + 33124) = 0;
-      result = *(unsigned int *)(a1 + 33128);
+      a1->PeriodicCount = 0;
+      result = a1->PeriodicBias;
       if ( (unsigned int)result < KeTimeIncrement )
       {
-        *(_DWORD *)(a1 + 33128) = 0;
+        a1->PeriodicBias = 0;
       }
       else
       {
         result = (unsigned int)(result - KeTimeIncrement);
-        *(_DWORD *)(a1 + 33128) = result;
+        a1->PeriodicBias = result;
       }
     }
   }

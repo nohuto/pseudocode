@@ -28,7 +28,9 @@ char __fastcall CAtlasedRectsMesh::GetBounds(__int64 a1, _OWORD *a2)
     for ( i = *(_OWORD **)(v2 + 96); i != v5; i = (_OWORD *)(v8 + 16) )
     {
       *(_OWORD *)v9 = *i;
-      result = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)v4, v9);
+      result = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+                 (_EVENT_DATA_DESCRIPTOR *)v4,
+                 (_EVENT_DATA_DESCRIPTOR *)v9);
     }
     *(_BYTE *)(v2 + 136) = 0;
   }

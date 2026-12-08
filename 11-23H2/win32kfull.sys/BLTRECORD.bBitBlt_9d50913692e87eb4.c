@@ -142,9 +142,9 @@ __int64 __fastcall BLTRECORD::bBitBlt(BLTRECORD *this, DC **a2, struct DCOBJ *a3
   __int64 v114; // r9
   int v115; // r10d
   int v116; // r11d
-  int v117; // r13d
+  __int32 v117; // r13d
   int v118; // edi
-  int v119; // eax
+  __int32 v119; // eax
   int v120; // eax
   struct ECLIPOBJ *v121; // rdx
   __int64 v122; // rax
@@ -367,7 +367,7 @@ LABEL_121:
       v145.m128i_i32[1] = v47 + v51;
       v145.m128i_i32[2] = v49 + v48 + *(_DWORD *)(v50 + 56);
       v145.m128i_i32[3] = v51 + v47 + *(_DWORD *)(v50 + 60);
-      ERECTL::operator*=(v145.m128i_i32, (int *)v4);
+      ERECTL::operator*=(v145.m128i_i32, (XLATEOBJ *)v4);
       v52 = XDCOBJ::prgnEffRao(a2);
       v148 = 0LL;
       v149 = 0LL;

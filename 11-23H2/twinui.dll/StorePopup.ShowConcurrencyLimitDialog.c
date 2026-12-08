@@ -22,7 +22,7 @@ __int64 __fastcall StorePopup::ShowConcurrencyLimitDialog(StorePopup *this, unsi
   wil::details::in1diag3 *retaddr; // [rsp+458h] [rbp+0h]
 
   *(_BYTE *)a2 = 0;
-  if ( (unsigned int)(LoadStringW(&_ImageBase, 0x34B5u, Buffer, 256) - 1) > 0xFF )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x34B5u, Buffer, 256) - 1) > 0xFF )
   {
     v5 = -2147024774;
     v6 = 76LL;

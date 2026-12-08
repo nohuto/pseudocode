@@ -10,7 +10,7 @@
  *     PsLookupThreadByThreadId
  */
 
-NTSTATUS __fastcall PsLookupProcessThreadByCid(__int64 a1, _QWORD *a2, _QWORD *a3)
+NTSTATUS __fastcall PsLookupProcessThreadByCid(UNICODE_STRING *a1, _QWORD *a2, _QWORD *a3)
 {
   NTSTATUS result; // eax
   PVOID v7; // rdi
@@ -18,11 +18,11 @@ NTSTATUS __fastcall PsLookupProcessThreadByCid(__int64 a1, _QWORD *a2, _QWORD *a
   PVOID Object; // [rsp+30h] [rbp+8h] BYREF
 
   Object = 0LL;
-  result = PsLookupThreadByThreadId(*(HANDLE *)(a1 + 8), (PETHREAD *)&Object);
+  result = PsLookupThreadByThreadId(a1->Buffer, (PETHREAD *)&Object);
   if ( result >= 0 )
   {
     v7 = Object;
-    if ( *((_QWORD *)Object + 153) == *(_QWORD *)a1 )
+    if ( *((_QWORD *)Object + 153) == *(_QWORD *)&a1->Length )
     {
       if ( a2 )
       {

@@ -348,7 +348,7 @@ LABEL_19:
   v27 = _InterlockedExchangeAdd64((volatile signed __int64 *)&HalpIommuDeviceCreatedListPushLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v27 & 2) != 0 && (v27 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&HalpIommuDeviceCreatedListPushLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&HalpIommuDeviceCreatedListPushLock);
   }
   KeAbPostRelease((ULONG_PTR)&HalpIommuDeviceCreatedListPushLock);
   return (unsigned int)AcpiDeviceMapping;

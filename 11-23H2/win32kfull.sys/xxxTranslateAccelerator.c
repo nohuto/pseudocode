@@ -31,14 +31,14 @@ __int64 __fastcall xxxTranslateAccelerator(unsigned __int64 *BugCheckParameter2,
   int v19; // eax
   int v20; // eax
   __int64 v21; // r15
-  BOOL v22; // edi
+  _BOOL8 v22; // rdi
   int v23; // ebx
   __int64 v24; // r13
   __int64 v25; // rdx
   __int64 v26; // rcx
   __int64 v27; // r8
   unsigned __int64 v28; // rcx
-  __int64 SysDesktopMenu; // rbx
+  unsigned __int64 SysDesktopMenu; // rbx
   __int64 *v30; // rcx
   __int64 v31; // rdx
   __int64 v32; // rcx
@@ -122,7 +122,7 @@ LABEL_4:
     {
       v21 = *(unsigned __int16 *)(v4 + 4);
       v5 = 1;
-      v22 = 0;
+      LODWORD(v22) = 0;
       v23 = 0;
       if ( *(_WORD *)(v4 + 4) )
       {

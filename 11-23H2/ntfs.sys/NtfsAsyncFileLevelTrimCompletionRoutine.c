@@ -15,7 +15,7 @@ __int64 __fastcall NtfsAsyncFileLevelTrimCompletionRoutine(__int64 a1, _IRP *a2,
   __int64 v4; // rdi
   __int64 v5; // rbx
   _IRP *MasterIrp; // rax
-  int Status; // eax
+  NTSTATUS Status; // eax
   __int64 v8; // rax
   int v9; // ebx
   _DWORD *v10; // rcx

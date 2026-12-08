@@ -127,7 +127,7 @@ LABEL_9:
                     &v15)
       + 289) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::~test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>(&v15);
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)v3 + 125);
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)v3 + 125);
     }
     XamlLauncherState::CancelCortanaReadinessCutoff(v3);
     XamlLauncherState::CompleteStartShowTelemetry(v3, 0, (struct CommonStartTelemetry::LauncherInvokeActivity *)v26);

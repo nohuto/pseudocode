@@ -41,7 +41,7 @@ __int64 __fastcall VIDMM_PROCESS_HEAP::Rotate(
   __int64 v24; // rdx
   bool v25; // zf
   char *v26; // rbx
-  ULONG_PTR v27; // r15
+  SIZE_T v27; // r15
   HANDLE v28; // rax
   __int64 v29; // rcx
   __int64 v30; // r8

@@ -31,7 +31,7 @@ void __fastcall CmpRemoveFromDelayedClose(__int64 a1)
   }
   if ( !_interlockedbittestandreset((volatile signed __int32 *)&CmpDelayedCloseTableLock, 0) )
   {
-    ExpAcquireFastMutexContended((__int64)&CmpDelayedCloseTableLock, (__int64)v2);
+    ExpAcquireFastMutexContended(&CmpDelayedCloseTableLock, (__int64)v2);
   }
   if ( v2 )
   {

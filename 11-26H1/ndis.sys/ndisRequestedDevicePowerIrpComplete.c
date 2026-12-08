@@ -49,7 +49,7 @@ void __fastcall ndisRequestedDevicePowerIrpComplete(
         (LPGUID)&WPP_6c03ac2174b73c9790cf06dcd8819b79_Traceguids,
         DeviceObject);
     }
-    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(v8 + 5240);
+    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER> *)(v8 + 5240));
     if ( (byte_140123042 & 0x40) != 0 )
     {
       McTemplateK0qqq_EtwWriteTransfer(

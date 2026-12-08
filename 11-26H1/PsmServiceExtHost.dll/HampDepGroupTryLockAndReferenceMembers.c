@@ -21,7 +21,7 @@ __int64 __fastcall HampDepGroupTryLockAndReferenceMembers(_RTL_SRWLOCK *a1, stru
   unsigned int v5; // ebx
   __int64 v6; // rcx
   struct _HAM_DEPENDENCY_WORKER_CONTEXT **v7; // rdx
-  struct _HAM_DEPENDENCY_WORKER_CONTEXT *v8; // rax
+  struct _HAM_DEPENDENCY_WORKER_CONTEXT **v8; // rax
   struct _HAM_DEPENDENCY_WORKER_CONTEXT *i; // r14
   DWORD v10; // r12d
   _QWORD *Value; // rbp
@@ -37,14 +37,14 @@ __int64 __fastcall HampDepGroupTryLockAndReferenceMembers(_RTL_SRWLOCK *a1, stru
     if ( (unsigned int)RmHamHostReferenceUnsafe(FirstHost) )
     {
       v7 = (struct _HAM_DEPENDENCY_WORKER_CONTEXT **)*((_QWORD *)a2 + 1);
-      v8 = (struct _HAM_DEPENDENCY_WORKER_CONTEXT *)(v6 + 744);
+      v8 = (struct _HAM_DEPENDENCY_WORKER_CONTEXT **)(v6 + 744);
       if ( *v7 != a2 )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)v8 = a2;
+      *v8 = a2;
       *(_QWORD *)(v6 + 752) = v7;
-      *v7 = v8;
+      *v7 = (struct _HAM_DEPENDENCY_WORKER_CONTEXT *)v8;
       *((_QWORD *)a2 + 1) = v8;
     }
     FirstHost = HampDepGroupGetNextHost((struct _RM_HAM_ACTIVITY_HOST *)v6);

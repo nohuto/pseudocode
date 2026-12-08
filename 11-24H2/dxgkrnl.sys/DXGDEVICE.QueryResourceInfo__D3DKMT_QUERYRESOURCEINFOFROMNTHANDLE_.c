@@ -16,7 +16,7 @@
 
 __int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFOFROMNTHANDLE>(
         __int64 a1,
-        _DWORD *a2,
+        struct _D3DKMT_QUERYRESOURCEINFOFROMNTHANDLE *a2,
         __int64 a3,
         __int64 a4)
 {
@@ -24,8 +24,8 @@ __int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFOFROMNTH
   ADAPTER_RENDER *v7; // r8
   __int64 v8; // rax
   _QWORD *v9; // rcx
-  unsigned int v10; // edx
-  unsigned int v11; // r8d
+  UINT v10; // edx
+  UINT v11; // r8d
   __int64 v13; // rcx
   int v14; // eax
   int StandardAllocationDriverData; // eax
@@ -86,16 +86,16 @@ __int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFOFROMNTH
         0LL);
     }
     DXGAUTOPUSHLOCK::AcquireExclusive((DXGAUTOPUSHLOCK *)v20);
-    a2[7] = 0;
+    a2->TotalPrivateDriverDataSize = 0;
     v9 = *(_QWORD **)(v6 + 136);
     v10 = 0;
     while ( 1 )
     {
       if ( v9 == (_QWORD *)(v6 + 136) )
       {
-        a2[8] = *(_DWORD *)(v6 + 128);
-        a2[9] = *(_DWORD *)(v6 + 132);
-        a2[6] = *(_DWORD *)(v6 + 112);
+        a2->ResourcePrivateDriverDataSize = *(_DWORD *)(v6 + 128);
+        a2->NumAllocations = *(_DWORD *)(v6 + 132);
+        a2->PrivateRuntimeDataSize = *(_DWORD *)(v6 + 112);
         DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v20);
         return 0LL;
       }
@@ -105,10 +105,10 @@ __int64 __fastcall DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFOFROMNTH
         break;
       }
       v10 += *((_DWORD *)v9 - 2);
-      a2[7] = v11;
+      a2->TotalPrivateDriverDataSize = v11;
       v9 = (_QWORD *)*v9;
     }
-    a2[7] = -1;
+    a2->TotalPrivateDriverDataSize = -1;
     WdLogSingleEntry2(3LL, a1, -1073741675LL);
     WdLogGlobalForLineNumber = 8409;
     DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v20);
@@ -182,10 +182,10 @@ LABEL_29:
       LODWORD(v16) = -1073741811;
       goto LABEL_29;
     }
-    a2[9] = *(_DWORD *)(v6 + 132);
-    a2[8] = ResourcePrivateDriverDataSize;
-    a2[6] = *(_DWORD *)(v6 + 112);
-    a2[7] = AllocationPrivateDriverDataSize;
+    a2->NumAllocations = *(_DWORD *)(v6 + 132);
+    a2->ResourcePrivateDriverDataSize = ResourcePrivateDriverDataSize;
+    a2->PrivateRuntimeDataSize = *(_DWORD *)(v6 + 112);
+    a2->TotalPrivateDriverDataSize = AllocationPrivateDriverDataSize;
     return 0LL;
   }
 }

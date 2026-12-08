@@ -13,9 +13,9 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsHandlePagingFile(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall NtfsHandlePagingFile(__int64 a1, _IRP *a2, __int64 a3)
 {
-  int v5; // r10d
+  int Flags; // r10d
   int v6; // r9d
   __int64 v7; // r11
   __int64 v8; // rax
@@ -30,9 +30,9 @@ __int64 __fastcall NtfsHandlePagingFile(__int64 a1, __int64 a2, __int64 a3)
   __int64 v18; // rcx
   __int64 v19; // rax
 
-  v5 = *(unsigned __int8 *)(*(_QWORD *)(a2 + 184) + 2LL);
-  if ( (v5 & 2) != 0 && (v6 = *(_DWORD *)(a3 + 4), (v6 & 4) == 0)
-    || (v6 = *(_DWORD *)(a3 + 4), (v6 & 4) != 0) && (v5 & 2) == 0 )
+  Flags = a2->Tail.Overlay.CurrentStackLocation->Flags;
+  if ( (Flags & 2) != 0 && (v6 = *(_DWORD *)(a3 + 4), (v6 & 4) == 0)
+    || (v6 = *(_DWORD *)(a3 + 4), (v6 & 4) != 0) && (Flags & 2) == 0 )
   {
     if ( *(_DWORD *)(a3 + 20) )
     {
@@ -59,7 +59,7 @@ __int64 __fastcall NtfsHandlePagingFile(__int64 a1, __int64 a2, __int64 a3)
           *(_QWORD *)(a3 + 8),
           *(_DWORD *)(a3 + 20),
           v6,
-          v5);
+          Flags);
       }
       if ( !NtfsStatusDebugFlags )
       {
@@ -91,7 +91,7 @@ __int64 __fastcall NtfsHandlePagingFile(__int64 a1, __int64 a2, __int64 a3)
           a3,
           *(_QWORD *)(a3 + 8),
           v6,
-          v5);
+          Flags);
       }
       if ( !NtfsStatusDebugFlags )
       {

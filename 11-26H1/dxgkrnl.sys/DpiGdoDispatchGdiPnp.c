@@ -6,28 +6,28 @@
  *     <none>
  */
 
-__int64 __fastcall DpiGdoDispatchGdiPnp(__int64 a1, __int64 a2)
+__int64 __fastcall DpiGdoDispatchGdiPnp(__int64 a1, _IRP *a2)
 {
-  __int64 v2; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int v4; // ebx
   __int64 v5; // rbx
   _QWORD *Pool2; // rax
-  _QWORD *v7; // rdi
+  ULONG_PTR v7; // rdi
 
-  v2 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v4 = -1073741637;
-  if ( *(_BYTE *)(v2 + 1) == 7 )
+  if ( CurrentStackLocation->MinorFunction == 7 )
   {
     v5 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 64) + 32LL) + 64LL);
     Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x10uLL, 'trpD');
-    v7 = Pool2;
+    v7 = (ULONG_PTR)Pool2;
     if ( Pool2 )
     {
       *(_DWORD *)Pool2 = 1;
       Pool2[1] = *(_QWORD *)(v5 + 152);
       ObfReferenceObject(*(PVOID *)(v5 + 152));
       v4 = 0;
-      *(_QWORD *)(a2 + 56) = v7;
+      a2->IoStatus.Information = v7;
     }
     else
     {
@@ -36,9 +36,9 @@ __int64 __fastcall DpiGdoDispatchGdiPnp(__int64 a1, __int64 a2)
       WdLogGlobalForLineNumber = 1596;
     }
   }
-  else if ( *(_BYTE *)(v2 + 1) != 8 )
+  else if ( CurrentStackLocation->MinorFunction != 8 )
   {
-    WdLogSingleEntry1(2LL, *(unsigned __int8 *)(v2 + 1));
+    WdLogSingleEntry1(2LL, CurrentStackLocation->MinorFunction);
     WdLogGlobalForLineNumber = 1627;
   }
   return v4;

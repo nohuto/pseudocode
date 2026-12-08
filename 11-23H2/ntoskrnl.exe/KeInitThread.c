@@ -29,7 +29,7 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   __int64 v10; // rcx
   __int64 AffinityPrimaryGroup; // rcx
   unsigned __int16 v12; // bx
-  unsigned __int64 v13; // r10
+  struct _KTHREAD *v13; // r10
   __int64 v14; // rdx
   _QWORD *v15; // r13
   ULONG_PTR *v16; // r12
@@ -47,7 +47,7 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   ULONG_PTR v29; // [rsp+48h] [rbp-70h]
   __int64 v30; // [rsp+50h] [rbp-68h] BYREF
   __int64 v31; // [rsp+58h] [rbp-60h] BYREF
-  unsigned __int64 v32; // [rsp+60h] [rbp-58h]
+  struct _KTHREAD *v32; // [rsp+60h] [rbp-58h]
   __int64 v33; // [rsp+68h] [rbp-50h]
   __int64 v34; // [rsp+70h] [rbp-48h]
   char v35; // [rsp+C8h] [rbp+10h]
@@ -103,7 +103,7 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   }
   KeInitializeApc(
     a1 + 648,
-    a1,
+    (struct _KTHREAD *)a1,
     0,
     (__int64)xHalTimerWatchdogStop,
     (__int64)xHalTimerWatchdogStop,
@@ -140,7 +140,7 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   v13 = 0LL;
   if ( (*(_DWORD *)(a2 + 60) & 2) == 0 )
   {
-    v13 = a1;
+    v13 = (struct _KTHREAD *)a1;
   }
   v32 = v13;
   v37 = 0;
@@ -174,7 +174,7 @@ LABEL_14:
         {
           v4 = (v21 >> 8) & 1;
         }
-        v17 = KiCreateKernelShadowStack(v13, v4, 0, v12, &v31, &v30);
+        v17 = KiCreateKernelShadowStack((unsigned __int64)v13, v4, 0, v12, &v31, &v30);
         if ( v17 < 0 )
         {
           v18 = 0LL;
@@ -249,12 +249,12 @@ LABEL_21:
 LABEL_30:
   if ( v37 )
   {
-    MmDeleteKernelStackEx(*v16, 2, a1);
+    MmDeleteKernelStackEx(*v16, 2, (struct _KTHREAD *)a1);
     *v15 = 0LL;
   }
   if ( v35 )
   {
-    MmDeleteKernelStackEx(v18, 8, a1);
+    MmDeleteKernelStackEx(v18, 8, (struct _KTHREAD *)a1);
     *(_QWORD *)(a1 + 96) = 0LL;
   }
   if ( v36 )

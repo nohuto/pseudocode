@@ -33,9 +33,9 @@ __int64 __fastcall CompactOverlayPositioner::MoveViewsToMonitor(
   int v16; // eax
   struct IApplicationView *v17; // rdx
   int v18; // r13d
-  int v19; // r14d
+  LONG v19; // r14d
   _QWORD *v20; // rax
-  int v21; // r15d
+  LONG v21; // r15d
   __int64 i; // rbx
   int v23; // edi
   struct tagSIZE *WindowForView; // rax
@@ -46,7 +46,7 @@ __int64 __fastcall CompactOverlayPositioner::MoveViewsToMonitor(
   int v29; // edx
   int v30; // esi
   __int64 j; // rax
-  int v32; // eax
+  LONG v32; // eax
   int (__fastcall ***v33)(ApplicationViewHelpers *, GUID *, __int64 *); // r8
   char v34; // r9
   int v35; // eax
@@ -56,15 +56,14 @@ __int64 __fastcall CompactOverlayPositioner::MoveViewsToMonitor(
   int v39; // [rsp+38h] [rbp-41h] BYREF
   int v40; // [rsp+3Ch] [rbp-3Dh]
   int v41; // [rsp+40h] [rbp-39h]
-  int v42; // [rsp+44h] [rbp-35h]
+  LONG v42; // [rsp+44h] [rbp-35h]
   HWND__ v43; // [rsp+48h] [rbp-31h] BYREF
   int v44; // [rsp+4Ch] [rbp-2Dh]
   _QWORD *v45; // [rsp+50h] [rbp-29h]
   __int64 *v46; // [rsp+58h] [rbp-21h]
   __int64 v47; // [rsp+60h] [rbp-19h]
-  int v48[3]; // [rsp+68h] [rbp-11h] BYREF
-  int v49; // [rsp+74h] [rbp-5h]
-  __int128 v50; // [rsp+78h] [rbp-1h] BYREF
+  struct tagRECT v48; // [rsp+68h] [rbp-11h] BYREF
+  __int128 v49; // [rsp+78h] [rbp-1h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+4Fh]
 
   v6 = *(_QWORD *)a2;
@@ -73,8 +72,8 @@ __int64 __fastcall CompactOverlayPositioner::MoveViewsToMonitor(
   v45 = a3;
   v9 = *(__int64 (__fastcall **)(struct IImmersiveMonitor *, __int128 *))(v6 + 88);
   v37 = 0;
-  v50 = 0LL;
-  v10 = v9(a2, &v50);
+  v49 = 0LL;
+  v10 = v9(a2, &v49);
   if ( v10 < 0 )
   {
     v11 = 1231LL;
@@ -108,9 +107,9 @@ LABEL_3:
   v15 = SystemMetrics - GetSystemMetrics(5);
   v16 = GetSystemMetrics(92);
   v18 = v37;
-  v41 = v15 + v16 + DWORD2(v50) - v37;
-  v42 = v37 + DWORD1(v50);
-  v19 = v37 + DWORD1(v50);
+  v41 = v15 + v16 + DWORD2(v49) - v37;
+  v42 = v37 + DWORD1(v49);
+  v19 = v37 + DWORD1(v49);
   v20 = v45;
   v21 = v41;
   v40 = -v37;
@@ -127,7 +126,7 @@ LABEL_3:
     v29 = v28 + v44;
     v30 = v40;
 LABEL_11:
-    if ( v19 + v29 > SHIDWORD(v50) || v21 - v27 < (int)v50 )
+    if ( v19 + v29 > SHIDWORD(v49) || v21 - v27 < (int)v49 )
     {
       v21 = v41;
       v19 = v42;
@@ -144,26 +143,26 @@ LABEL_11:
         }
       }
     }
-    v48[1] = v19;
-    v48[2] = v21;
+    v48.top = v19;
+    v48.right = v21;
     if ( a5 )
     {
-      v49 = v19 + v29;
+      v48.bottom = v19 + v29;
       v32 = v21 - v27;
     }
     else
     {
-      v49 = v28 + v19;
+      v48.bottom = v28 + v19;
       v32 = v21 - v26;
     }
     v33 = *(int (__fastcall ****)(ApplicationViewHelpers *, GUID *, __int64 *))i;
-    v48[0] = v32;
+    v48.left = v32;
     v34 = (a5 + 4) | 8;
     if ( !a6 )
     {
       v34 = a5 + 4;
     }
-    v35 = CompactOverlayPositioner::ApplyStyleToView(v47, a2, (struct IUnknown *)v33, v34, (__int64)v48);
+    v35 = CompactOverlayPositioner::ApplyStyleToView(v47, a2, (struct IUnknown *)v33, v34, &v48);
     v36 = v35;
     if ( v35 < 0 )
     {

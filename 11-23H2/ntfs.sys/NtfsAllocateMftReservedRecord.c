@@ -59,10 +59,10 @@ __int64 __fastcall NtfsAllocateMftReservedRecord(__int64 a1, __int64 a2, char a3
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000032, 0x43432u);
       }
       NtfsRaiseStatusInternal(
-        a1,
-        -1073741774,
-        *(_QWORD *)(*(_QWORD *)(a2 + 48) + 176LL) + 8,
-        *(_QWORD *)(*(_QWORD *)(a2 + 48) + 176LL),
+        (_LIST_ENTRY *)a1,
+        0xC0000032,
+        (__int64 *)(*(_QWORD *)(*(_QWORD *)(a2 + 48) + 176LL) + 8LL),
+        *(_LIST_ENTRY **)(*(_QWORD *)(a2 + 48) + 176LL),
         275506LL);
     }
     if ( !*(_BYTE *)(v11 + 696) )

@@ -104,7 +104,7 @@ __int64 __fastcall PiSwPdoPnPDispatch(PDEVICE_OBJECT DeviceObject, PIRP Irp)
           v52 = DeviceExtension[2] | 2;
           DeviceExtension[2] = v52;
           v53 = v52 & 0x48;
-          PiSwProcessRemove((__int64)DeviceObject, v53 == 8);
+          PiSwProcessRemove(DeviceObject, v53 == 8);
           if ( v53 != 8 )
           {
             PiSwDestroyDeviceObject(DeviceObject);
@@ -275,7 +275,7 @@ LABEL_76:
           Status = STATUS_INSUFFICIENT_RESOURCES;
           goto LABEL_26;
         }
-        MultiSZ = PnpStringFromGuid(*(int **)(*(_QWORD *)DeviceExtension + 40LL), v31);
+        MultiSZ = PnpStringFromGuid(*(GUID **)(*(_QWORD *)DeviceExtension + 40LL), v31);
         goto LABEL_25;
       }
       v20 = (const wchar_t *)v26[2];
@@ -356,7 +356,7 @@ LABEL_26:
         }
       }
     }
-    PiSwProcessRemove((__int64)DeviceObject, (v56 & 0x48) == 8);
+    PiSwProcessRemove(DeviceObject, (v56 & 0x48) == 8);
 LABEL_66:
     ExReleaseResourceLite(&PiSwLockObj);
     KeLeaveCriticalRegion();

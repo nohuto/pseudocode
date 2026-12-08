@@ -88,7 +88,7 @@ int *__fastcall KeEstimateClockTickDuration(
   v26 = 7;
   if ( KiClockTimerPerCpuTickScheduling )
   {
-    ClockTimerEarliestDeadline = KiGetClockTimerEarliestDeadline(a1, 0);
+    ClockTimerEarliestDeadline = KiGetClockTimerEarliestDeadline((struct _KPRCB *)a1, 0);
     v26 = ClockTimerEarliestDeadline;
     if ( ClockTimerEarliestDeadline >= 7 )
     {
@@ -116,7 +116,7 @@ int *__fastcall KeEstimateClockTickDuration(
   {
     v19 = a4;
     LOBYTE(a4) = a3;
-    KiGetNextTimerExpirationDueTime(a1, 0, a6, a4, v19, a5, &v27, &v22, 0LL);
+    KiGetNextTimerExpirationDueTime((struct _KPRCB *)a1, 0, a6, a4, v19, a5, &v27, &v22, 0LL);
     v11 = v27;
     if ( v15 != -1LL && v15 >= v27 )
     {
@@ -137,7 +137,7 @@ int *__fastcall KeEstimateClockTickDuration(
     }
     v18 = a4;
     LOBYTE(a4) = a3;
-    KiGetNextTimerExpirationDueTime(a1, 1, a6, a4, v18, a5, &v27, &v22, 0LL);
+    KiGetNextTimerExpirationDueTime((struct _KPRCB *)a1, 1, a6, a4, v18, a5, &v27, &v22, 0LL);
     v11 = v27;
     if ( a6 + (unsigned int)KiLastRequestedTimeIncrement >= v27 )
     {

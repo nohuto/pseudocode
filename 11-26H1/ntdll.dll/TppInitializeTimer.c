@@ -8,15 +8,15 @@
  *     TppWorkInitialize
  */
 
-__int64 __fastcall TppInitializeTimer(__int64 a1, char a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
+__int64 __fastcall TppInitializeTimer(_TP_TIMER *a1, char a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
 {
   __int64 v6; // rdi
   __int64 result; // rax
-  __int64 v10; // rcx
+  _TP_POOL *Pool; // rcx
   int v11; // r8d
   int v12; // eax
   int v13; // edx
-  void *v14; // rcx
+  void *WorkerFactory; // rcx
   int WorkerFactoryInformation; // [rsp+40h] [rbp+8h] BYREF
 
   v6 = a4;
@@ -24,13 +24,13 @@ __int64 __fastcall TppInitializeTimer(__int64 a1, char a2, __int64 a3, __int64 a
   {
     LODWORD(a4) = *(_DWORD *)(a4 + 56);
   }
-  result = TppWorkInitialize(a1, a3, v6, a4, a5, a6);
+  result = TppWorkInitialize((__int64)a1, a3, v6, a4, a5, a6);
   if ( (int)result >= 0 )
   {
-    v10 = *(_QWORD *)(a1 + 144);
+    Pool = a1->Work.CleanupGroupMember.Pool;
     v11 = 1;
     WorkerFactoryInformation = 0;
-    v12 = _InterlockedExchangeAdd((volatile signed __int32 *)(v10 + 432), 1u);
+    v12 = _InterlockedExchangeAdd(&Pool->BindingCount, 1u);
     v13 = v12 + 1;
     if ( v12 <= 0 )
     {
@@ -44,13 +44,13 @@ __int64 __fastcall TppInitializeTimer(__int64 a1, char a2, __int64 a3, __int64 a
       if ( v13 > 0 )
       {
 LABEL_6:
-        *(_QWORD *)(a1 + 240) = 0LL;
-        *(_BYTE *)(a1 + 353) = a2;
+        a1->Lock.Value = 0LL;
+        a1->WaitTimer = a2;
         if ( v6 )
         {
-          *(_QWORD *)(a1 + 32) = *(_QWORD *)(v6 + 48);
+          a1->Work.CleanupGroupMember.FinalizationCallback = *(void (__fastcall **)(_TP_CALLBACK_INSTANCE *, void *))(v6 + 48);
         }
-        if ( *(_QWORD *)(a1 + 16) )
+        if ( a1->Work.CleanupGroupMember.CleanupGroup )
         {
           TppCleanupGroupAddMember((_RTL_SRWLOCK *)a1);
         }
@@ -58,9 +58,9 @@ LABEL_6:
       }
       v11 = -1;
     }
-    v14 = *(void **)(v10 + 56);
+    WorkerFactory = Pool->WorkerFactory;
     WorkerFactoryInformation = v11;
-    NtSetInformationWorkerFactory(v14, WorkerFactoryBindingCount, &WorkerFactoryInformation, 4u);
+    NtSetInformationWorkerFactory(WorkerFactory, WorkerFactoryBindingCount, &WorkerFactoryInformation, 4u);
     goto LABEL_6;
   }
   return result;

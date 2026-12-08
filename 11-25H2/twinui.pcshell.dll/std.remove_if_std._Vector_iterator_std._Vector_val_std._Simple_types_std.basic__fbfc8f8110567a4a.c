@@ -15,7 +15,7 @@ char **__fastcall std::remove_if_std::_Vector_iterator_std::_Vector_val_std::_Si
 {
   char *i; // rsi
   char *v8; // rdx
-  char *j; // r14
+  __int64 j; // r14
   char *v10; // rdx
   char **result; // rax
 
@@ -33,16 +33,16 @@ char **__fastcall std::remove_if_std::_Vector_iterator_std::_Vector_val_std::_Si
   }
   if ( i != a3 )
   {
-    for ( j = i + 32; j != a3; j += 32 )
+    for ( j = (__int64)(i + 32); (char *)j != a3; j += 32LL )
     {
-      v10 = j;
-      if ( *((_QWORD *)j + 3) > 7uLL )
+      v10 = (char *)j;
+      if ( *(_QWORD *)(j + 24) > 7uLL )
       {
         v10 = *(char **)j;
       }
       if ( UwpAppStateManager::HasRegisteredView(a4, v10, 1) )
       {
-        std::wstring::operator=((__int64)i, (__int64)j);
+        std::wstring::operator=((__int64)i, j);
         i += 32;
       }
     }

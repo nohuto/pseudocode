@@ -25,7 +25,7 @@ void __fastcall ObpLockUnrelatedDirectoryShared(PVOID *a1, unsigned __int64 *a2)
   v2 = *((_BYTE *)a1 + 22);
   v3 = a2 + 37;
   v6 = 1;
-  v7 = KeAbPreAcquire(a2 + 37, 0LL, 1LL);
+  v7 = KeAbPreAcquire((__int64)(a2 + 37), 0LL);
   if ( !_InterlockedCompareExchange64((volatile signed __int64 *)v3, 17LL, 0LL)
     || ExfTryAcquirePushLockSharedEx((signed __int64 *)v3, 0) )
   {

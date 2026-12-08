@@ -14,7 +14,7 @@
 // Hidden C++ exception states: #wind=4
 __int64 __fastcall CColumnListCommand<CSelectGroupByColumnCommand>::_AppendCommandForColumn(
         __int64 a1,
-        __int64 a2,
+        const PROPERTYKEY *a2,
         HDPA *a3)
 {
   CObjectWithSite *v5; // rax
@@ -44,8 +44,8 @@ __int64 __fastcall CColumnListCommand<CSelectGroupByColumnCommand>::_AppendComma
     *((_DWORD *)v6 + 19) = 0;
     *(_QWORD *)v6 = &CAddColumnCommand::`vftable'{for `CObjectWithSite'};
     *((_QWORD *)v6 + 2) = &CSelectColumnCommandBase::`vftable'{for `IExplorerCommand2'};
-    *((_OWORD *)v6 + 5) = *(_OWORD *)a2;
-    *((_DWORD *)v6 + 24) = *(_DWORD *)(a2 + 16);
+    *((_OWORD *)v6 + 5) = a2->fmtid;
+    *((_DWORD *)v6 + 24) = a2->pid;
     *((_DWORD *)v6 + 26) = 1;
     *(_QWORD *)v6 = &CSelectGroupByColumnCommand::`vftable'{for `CObjectWithSite'};
     *((_QWORD *)v6 + 2) = &CSelectGroupByColumnCommand::`vftable'{for `IExplorerCommand2'};

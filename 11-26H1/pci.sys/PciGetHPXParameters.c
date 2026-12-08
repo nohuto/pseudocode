@@ -161,18 +161,18 @@ LABEL_35:
     {
       v20 = "No";
     }
-    tlgCreate1Sz_char((__int64)&v32[2], v20);
+    tlgCreate1Sz_char(&v32[2], v20);
     v23 = v22;
     if ( (*(_BYTE *)(a1 + 1136) & 2) == 0 )
     {
       v23 = v21;
     }
-    tlgCreate1Sz_char((__int64)&v32[3], v23);
+    tlgCreate1Sz_char(&v32[3], v23);
     if ( (*(_BYTE *)(a1 + 1136) & 4) == 0 )
     {
       v24 = v25;
     }
-    tlgCreate1Sz_char((__int64)&v32[4], v24);
+    tlgCreate1Sz_char(&v32[4], v24);
     tlgWriteTransfer_EtwWriteTransfer((__int64)v32, (unsigned __int8 *)dword_14004F144, v26, v27, 5u, v32);
   }
   if ( v3 )

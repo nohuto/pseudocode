@@ -51,7 +51,7 @@ __int64 __fastcall NvmeQueryProtocolInfoIdentifyData(_SLIST_HEADER *SystemArgume
   LOBYTE(v8) = 0;
   v28 = 0;
   *(_OWORD *)v27 = 0LL;
-  result = NvmeProtocolSpecificRequestGetData(a3, 0, &v26, &v28);
+  result = NvmeProtocolSpecificRequestGetData((PIRP)a3, 0, &v26, &v28);
   if ( (int)result < 0 )
   {
     return result;
@@ -217,7 +217,7 @@ LABEL_45:
     }
 LABEL_47:
     _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)&ExtendedCommand->Type + 4256LL), 3u);
-    NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+    NvmeControllerReclaimExtendedCommand(SystemArgument2, ExtendedCommand);
     goto LABEL_48;
   }
   DmaBuffer = -1073741670;

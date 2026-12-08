@@ -59,7 +59,7 @@ __int64 __fastcall SymCryptEckeySetValue(
   _QWORD *v22; // rax
   unsigned int v23; // r13d
   unsigned int v24; // ecx
-  _DWORD *v25; // rax
+  _DWORD *v25; // rdx
   _BYTE *v26; // rax
   __int64 v27; // rdi
   unsigned int v28; // ecx
@@ -70,7 +70,7 @@ __int64 __fastcall SymCryptEckeySetValue(
   _QWORD *v33; // [rsp+58h] [rbp-50h]
   _DWORD *v34; // [rsp+60h] [rbp-48h]
   __int64 v35; // [rsp+60h] [rbp-48h]
-  char v39[8]; // [rsp+E0h] [rbp+38h]
+  char v39; // [rsp+E0h] [rbp+38h]
   unsigned int v40; // [rsp+E8h] [rbp+40h]
 
   v9 = a4;
@@ -90,7 +90,7 @@ __int64 __fastcall SymCryptEckeySetValue(
   {
     return 32782;
   }
-  v39[0] = (a7 & 0x100) == 0;
+  v39 = (a7 & 0x100) == 0;
   if ( a2 )
   {
     if ( a2 != (unsigned int)SymCryptFdefIntGetValueLsbits32(*(_QWORD *)(a8 + 8)) )
@@ -162,7 +162,7 @@ LABEL_54:
           {
             SymCryptIntToModElement((__int64)v18, *(_DWORD **)(v11 + 624), v34, v22, v23);
             SymCryptModDivPow2(*(_QWORD *)(v11 + 624), v34, *(_DWORD *)(v11 + 64), v34, (__int64)v33, v23);
-            SymCryptModElementToInt(*(_DWORD **)(v11 + 624), (__int64)v34, (__int64)v18, (__int64)v33, v23);
+            SymCryptModElementToInt(*(PKTIMER *)(v11 + 624), (__int64)v34, (__int64)v18, (__int64)v33, v23);
           }
         }
         v25 = (_DWORD *)SymCryptDivisorFromModulus(*(_QWORD *)(v11 + 624));
@@ -188,7 +188,7 @@ LABEL_19:
         }
         if ( (a7 & 0x200) == 0 )
         {
-          v14 = SymCryptEckeyPerformPublicKeyValidation(a8, v39[0], v17, v16);
+          v14 = SymCryptEckeyPerformPublicKeyValidation(a8, v39, v17, v16);
           if ( v14 )
           {
             goto LABEL_54;
@@ -223,7 +223,7 @@ LABEL_19:
       }
       else if ( (a7 & 0x200) == 0 )
       {
-        v14 = SymCryptEckeyPerformPublicKeyValidation(a8, v39[0], v17, v16);
+        v14 = SymCryptEckeyPerformPublicKeyValidation(a8, v39, v17, v16);
         if ( v14 )
         {
           goto LABEL_54;

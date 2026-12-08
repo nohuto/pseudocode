@@ -101,6 +101,6 @@ LABEL_7:
   }
   if ( *(_QWORD *)(a1 + 392) )
   {
-    TxfDereferenceTransaction((__int64 *)(a1 + 392), 1);
+    TxfDereferenceTransaction((CLFS_WRITE_ENTRY *)(a1 + 392), 1);
   }
 }

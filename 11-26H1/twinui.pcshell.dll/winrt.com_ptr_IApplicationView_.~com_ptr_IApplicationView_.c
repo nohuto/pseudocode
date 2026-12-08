@@ -17,5 +17,5 @@
 // attributes: thunk
 __int64 __fastcall winrt::com_ptr<IApplicationView>::~com_ptr<IApplicationView>(__int64 *a1)
 {
-  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(a1);
+  return winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((RTL_SRWLOCK *)a1);
 }

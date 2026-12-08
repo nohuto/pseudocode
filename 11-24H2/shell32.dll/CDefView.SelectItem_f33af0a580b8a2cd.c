@@ -36,7 +36,7 @@ __int64 __fastcall CDefView::SelectItem(CDefView *this, __int64 a2, int a3)
     {
       v10 = v6;
       Item = CDefView::_SelectAndPosition(v3, (const struct tagLCITEM *)&v9, a3, 0LL);
-      SafeRelease<IViewSettings>((__int64 *)&v9);
+      SafeRelease<IViewSettings>((IUnknown *)&v9);
     }
   }
   return (unsigned int)Item;

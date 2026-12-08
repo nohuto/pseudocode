@@ -15,7 +15,7 @@ int *__fastcall CPenWorkspaceExperienceManager::ComputeHomeWindowRect(
         __int64 a3,
         int *a4,
         int a5,
-        _DWORD *a6,
+        struct tagRECT *a6,
         int a7,
         HMONITOR a8,
         struct tagRECT *a9)
@@ -24,11 +24,11 @@ int *__fastcall CPenWorkspaceExperienceManager::ComputeHomeWindowRect(
   int v11; // ebx
   int *v13; // r9
   int v14; // r8d
-  int v15; // eax
+  LONG v15; // eax
   __int64 v16; // r8
   int v17; // ebx
   int IsThreadRTL; // eax
-  _DWORD *v19; // rcx
+  struct tagRECT *v19; // rcx
   int v20; // eax
   int v21; // ecx
   int v22; // r8d
@@ -45,7 +45,7 @@ int *__fastcall CPenWorkspaceExperienceManager::ComputeHomeWindowRect(
   if ( *((_BYTE *)a1 + 652) )
   {
     v14 = a7;
-    v15 = (a6[2] - *a6 - v10) / 2;
+    v15 = (a6->right - a6->left - v10) / 2;
 LABEL_3:
     *a2 = v15;
     v25 = *a9;
@@ -55,7 +55,7 @@ LABEL_3:
   if ( !v11 )
   {
     v19 = a6;
-    v20 = a7 + *a6;
+    v20 = a7 + a6->left;
     goto LABEL_16;
   }
   v17 = v11 - 1;
@@ -67,31 +67,31 @@ LABEL_3:
       v14 = a7;
       if ( IsThreadRTL )
       {
-        v15 = a7 + *a6;
+        v15 = a7 + a6->left;
       }
       else
       {
-        v15 = a6[2] - v10 - a7;
+        v15 = a6->right - v10 - a7;
       }
       goto LABEL_3;
     }
     v19 = a6;
-    v20 = a6[2] - v10 - a7;
+    v20 = a6->right - v10 - a7;
 LABEL_16:
-    v22 = v19[3] - a5;
+    v22 = v19->bottom - a5;
     *a2 = v20;
     v16 = (unsigned int)(v22 - a7);
     goto LABEL_17;
   }
   if ( (unsigned int)Mirror_IsThreadRTL() )
   {
-    v21 = a7 + *a6;
+    v21 = a7 + a6->left;
   }
   else
   {
-    v21 = a6[2] - v10 - a7;
+    v21 = a6->right - v10 - a7;
   }
-  v16 = (unsigned int)(a6[1] + a7);
+  v16 = (unsigned int)(a6->top + a7);
   *a2 = v21;
 LABEL_17:
   a2[1] = v16;

@@ -10,15 +10,15 @@
 __int64 __fastcall wil::ResultFromException__lambda_c2b84dc65f1ba037143a467dc4ccf5a8___(__int64 *a1)
 {
   __int64 v1; // rdi
-  __int64 *v2; // rsi
-  __int64 *i; // rbx
+  HSTRING_HEADER *v2; // rsi
+  HSTRING_HEADER *i; // rbx
   std::_Ref_count_base *v4; // rcx
 
   v1 = *a1;
-  v2 = *(__int64 **)(*a1 + 432);
-  for ( i = *(__int64 **)a1[1]; ; std::shared_ptr<KBViewInfo>::operator=(i - 2, i) )
+  v2 = *(HSTRING_HEADER **)(*a1 + 432);
+  for ( i = *(HSTRING_HEADER **)a1[1]; ; std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)((char *)i - 16), i) )
   {
-    i += 2;
+    i = (HSTRING_HEADER *)((char *)i + 16);
     if ( i == v2 )
     {
       break;

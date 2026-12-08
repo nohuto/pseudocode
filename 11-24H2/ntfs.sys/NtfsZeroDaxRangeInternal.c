@@ -19,7 +19,7 @@
 
 void __fastcall NtfsZeroDaxRangeInternal(__int64 a1, __int64 a2, __int64 a3, signed __int64 a4)
 {
-  __int64 v4; // r13
+  signed __int64 v4; // r13
   __int64 v5; // rbx
   __int64 v8; // rsi
   __int64 v9; // r9
@@ -147,27 +147,29 @@ void __fastcall NtfsZeroDaxRangeInternal(__int64 a1, __int64 a2, __int64 a3, sig
       v44 = v14;
       v37 = ++v11;
     }
-    if ( v46 )
+    if ( !v46 )
     {
-      goto LABEL_27;
-    }
 LABEL_24:
-    v14 = 0x22800050A28LL;
-    NtfsAttachCorruption_BadOrOrphanFRS(
-      a1,
-      2,
-      0x22800050A28LL,
-      v9,
-      (_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL),
-      *(_QWORD *)(a2 + 184),
-      0);
-    NtfsAttachRepairInfoPriv(a1, 256, 0LL, (_LIST_ENTRY *)0x22800050A28LL);
-    if ( NtfsStatusDebugFlags )
-    {
-      NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x50A28u);
+      NtfsAttachCorruption_BadOrOrphanFRS(
+        a1,
+        2,
+        0x22800050A28LL,
+        v9,
+        (_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL),
+        *(_QWORD *)(a2 + 184),
+        0);
+      NtfsAttachRepairInfoPriv(a1, 256, 0LL, (_LIST_ENTRY *)0x22800050A28LL);
+      if ( NtfsStatusDebugFlags )
+      {
+        NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x50A28u);
+      }
+      NtfsRaiseStatusInternal(
+        (_LIST_ENTRY *)a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a2 + 184) + 8LL),
+        *(_LIST_ENTRY **)(a2 + 184),
+        330280LL);
     }
-    NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 330280LL);
-LABEL_27:
     v10[6] = 16 * v11;
     v21 = (_DWORD *)(a1 + 16);
     if ( (!a1 || (*v21 & 0x100000) == 0)
@@ -198,7 +200,7 @@ LABEL_27:
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v22, 0x50A45u);
       }
-      NtfsRaiseStatusInternal(a1, v34, 0, *(_QWORD *)(a2 + 184), 330309LL);
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, v34, 0LL, *(_LIST_ENTRY **)(a2 + 184), 330309LL);
     }
     v24 = v10[3];
     if ( v24 < 0 )
@@ -212,7 +214,7 @@ LABEL_27:
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v24, 0x50A56u);
       }
-      NtfsRaiseStatusInternal(a1, v40[3], 0, *(_QWORD *)(a2 + 184), 330326LL);
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, v40[3], 0LL, *(_LIST_ENTRY **)(a2 + 184), 330326LL);
     }
     v25 = (char *)v10 + (unsigned int)v10[7];
     if ( (!a1 || (*v21 & 0x100000) == 0)
@@ -260,7 +262,7 @@ LABEL_27:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000009A, 0x50AA5u);
         }
-        NtfsRaiseStatusInternal(a1, -1073741670, 0, *(_QWORD *)(a2 + 184), 330405LL);
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000009A, 0LL, *(_LIST_ENTRY **)(a2 + 184), 330405LL);
       }
       if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
         && (Microsoft_Windows_NtfsLog_d96b2cd0aac43352b4764fab0b846be5EnableBits & 0x1000) != 0 )

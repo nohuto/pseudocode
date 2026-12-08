@@ -8,14 +8,16 @@
  *     ZwClose
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall CmDeleteDeviceMappedPropertyFromInstanceKeyRegValue(__int64 a1, int a2, void *a3, __int64 a4)
 {
   int v4; // ebp
   DEVPROPKEY **v5; // r10
+  WCHAR *v6; // r14
   int v7; // ebx
   HANDLE v8; // rdx
   unsigned int v10; // r11d
-  int v11; // r15d
+  _QWORD *v11; // r15
   DEVPROPKEY *v12; // r8
   DEVPROPKEY **v13; // rdi
   int v14; // eax
@@ -23,11 +25,12 @@ __int64 __fastcall CmDeleteDeviceMappedPropertyFromInstanceKeyRegValue(__int64 a
 
   v4 = *(_DWORD *)(a4 + 16);
   v5 = &off_140B51010;
+  v6 = *(WCHAR **)&a2;
   v7 = 0;
   v8 = 0LL;
   Handle[0] = 0LL;
   v10 = 0;
-  v11 = a1;
+  v11 = (_QWORD *)a1;
   do
   {
     v12 = *v5;
@@ -57,7 +60,7 @@ __int64 __fastcall CmDeleteDeviceMappedPropertyFromInstanceKeyRegValue(__int64 a
   {
     goto LABEL_12;
   }
-  v7 = CmOpenDeviceRegKey(v11, a2, 16, 0, 2, 0, (__int64)Handle, 0LL);
+  v7 = CmOpenDeviceRegKey(v11, v6, 16, 0, 2, 0, (__int64)Handle, 0LL);
   if ( v7 >= 0 )
   {
     v8 = Handle[0];

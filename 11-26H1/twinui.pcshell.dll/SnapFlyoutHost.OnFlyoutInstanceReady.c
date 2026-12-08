@@ -73,7 +73,7 @@ void __fastcall SnapFlyoutHost::OnFlyoutInstanceReady(
     v11 = 0LL;
     v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v6 + 64LL))(v6);
     winrt::check_hresult((signed int *)&v13, v7, &v10);
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)v8);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)v8);
   }
   v13 = 0LL;
   this[17].Ptr = 0LL;

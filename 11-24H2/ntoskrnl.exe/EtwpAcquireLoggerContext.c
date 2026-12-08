@@ -32,11 +32,11 @@ __int64 __fastcall EtwpAcquireLoggerContext(__int64 a1, __int64 a2, unsigned int
 
   v4 = (unsigned __int8 *)(a1 + 4504);
   v7 = -1;
-  v8 = *(_QWORD *)(a2 + 24) - SystemTraceControlGuid;
+  v8 = *(_QWORD *)(a2 + 24) - *(_QWORD *)&SystemTraceControlGuid.Data1;
   *a3 = 0LL;
   if ( !v8 )
   {
-    v8 = *(_QWORD *)(a2 + 32) - 0x3969A8086000829ALL;
+    v8 = *(_QWORD *)(a2 + 32) - *(_QWORD *)SystemTraceControlGuid.Data4;
   }
   if ( !v8 )
   {
@@ -56,7 +56,7 @@ __int64 __fastcall EtwpAcquireLoggerContext(__int64 a1, __int64 a2, unsigned int
         return 3221225480LL;
       }
     }
-    v9 = EtwpAcquireLoggerContextByLoggerId(a1, v7, 1);
+    v9 = EtwpAcquireLoggerContextByLoggerId((struct _ETW_SILODRIVERSTATE *)a1, v7, 1);
     *a3 = v9;
     return v9 == 0LL ? 0xC0000296 : 0;
   }
@@ -66,7 +66,7 @@ __int64 __fastcall EtwpAcquireLoggerContext(__int64 a1, __int64 a2, unsigned int
   {
     for ( i = 0; i < *(_DWORD *)(a1 + 16); ++i )
     {
-      v12 = EtwpAcquireLoggerContextByLoggerId(a1, i, 0);
+      v12 = EtwpAcquireLoggerContextByLoggerId((struct _ETW_SILODRIVERSTATE *)a1, i, 0);
       v13 = v12;
       if ( v12 )
       {

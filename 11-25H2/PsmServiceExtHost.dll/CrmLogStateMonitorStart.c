@@ -9,9 +9,9 @@
  *     CrmStateMonitorStateSizeGet
  */
 
-char __fastcall CrmLogStateMonitorStart(int *a1, __int64 a2, unsigned int a3)
+char __fastcall CrmLogStateMonitorStart(_RTL_SRWLOCK *a1, __int64 a2, unsigned int a3)
 {
-  int v3; // ebx
+  unsigned int Ptr; // ebx
   char result; // al
   __int64 v7; // rcx
   unsigned __int16 v8; // r8
@@ -28,8 +28,8 @@ char __fastcall CrmLogStateMonitorStart(int *a1, __int64 a2, unsigned int a3)
   char *v19; // [rsp+A8h] [rbp+37h]
   __int64 v20; // [rsp+B0h] [rbp+3Fh]
 
-  v3 = *a1;
-  result = CrmStateMonitorStateSizeGet(*a1);
+  Ptr = (unsigned int)a1->Ptr;
+  result = CrmStateMonitorStateSizeGet((int)a1->Ptr);
   if ( (unsigned int)dword_1800E82E8 > 5 )
   {
     result = tlgKeywordOn((__int64)&dword_1800E82E8, 8LL);
@@ -46,7 +46,7 @@ char __fastcall CrmLogStateMonitorStart(int *a1, __int64 a2, unsigned int a3)
       v17 = a2;
       v18[1] = 0;
       v20 = 4LL;
-      return tlgWriteTransfer_EventWriteTransfer(v7, byte_1800D2519, 0LL, 0LL, 7u, &v10, __PAIR64__(a3, v3));
+      return tlgWriteTransfer_EventWriteTransfer(v7, byte_1800D2519, 0LL, 0LL, 7u, &v10, __PAIR64__(a3, Ptr));
     }
   }
   return result;

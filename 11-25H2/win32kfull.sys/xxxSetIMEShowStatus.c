@@ -58,7 +58,7 @@ LABEL_11:
             if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v18 + 536), 0, 0) & 1) == 0 )
             {
               Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(
-                BugCheckParameter3,
+                (RECT *)BugCheckParameter3,
                 *(_QWORD *)(v18 + 832));
               xxxNotifyImeShowStatus(*(struct tagWND **)(v18 + 832), v19);
               Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v20);

@@ -38,7 +38,7 @@
 
 __int64 __fastcall EPATHOBJ_bStrokeAndOrFill(int **a1, POINTL **this, LINEATTRS *a3, XFORMOBJ *a4, unsigned int a5)
 {
-  __int64 v6; // r9
+  POINTL *v6; // r9
   MIX v10; // r13d
   POINTL *v11; // rdx
   unsigned int v12; // r8d
@@ -102,8 +102,8 @@ __int64 __fastcall EPATHOBJ_bStrokeAndOrFill(int **a1, POINTL **this, LINEATTRS 
   CLIPOBJ pco; // [rsp+190h] [rbp+90h] BYREF
 
   pxo = a4;
-  v6 = (__int64)this[2];
-  rclBounds.m128i_i64[0] = v6;
+  v6 = this[2];
+  rclBounds.m128i_i64[0] = (__int64)v6;
   v10 = 0;
   v65 = (struct EPATHOBJ *)a1;
   v56 = 0;
@@ -114,12 +114,12 @@ __int64 __fastcall EPATHOBJ_bStrokeAndOrFill(int **a1, POINTL **this, LINEATTRS 
   }
   v11 = *this;
   v12 = a5 & 0xFFFFFFFE;
-  if ( *(_QWORD *)&v11[18] != *(_QWORD *)(v6 + 88) )
+  if ( *(_QWORD *)&v11[18] != *(_QWORD *)&v6[11] )
   {
     v12 = a5;
   }
   v13 = v12 & 0xFFFFFFFD;
-  if ( *(_QWORD *)&v11[17] != *(_QWORD *)(v6 + 72) )
+  if ( *(_QWORD *)&v11[17] != *(_QWORD *)&v6[9] )
   {
     v13 = v12;
   }

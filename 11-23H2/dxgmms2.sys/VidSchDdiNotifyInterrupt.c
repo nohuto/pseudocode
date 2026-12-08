@@ -38,7 +38,7 @@ NTSTATUS __fastcall VidSchDdiNotifyInterrupt(__int64 a1, int *a2, __int64 a3)
   {
     v14 = 0;
   }
-  DxgCoreInterface[79]((ADAPTER_DISPLAY *)&v12, (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)4015);
+  ((void (__fastcall *)(int *, __int64, __int64))DxgCoreInterface[79])(&v12, 4015LL, a3);
   if ( (DpiGetSchedulerCallbackState(a1) & 2) == 0
     || (DxgAdapter = DpiGetDxgAdapter(a1), (v6 = DxgAdapter) == 0)
     || (v7 = *(_QWORD *)(*(_QWORD *)(DxgAdapter + 2928) + 744LL)) == 0 )

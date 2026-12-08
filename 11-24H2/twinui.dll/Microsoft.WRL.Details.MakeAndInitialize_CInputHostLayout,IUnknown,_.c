@@ -43,7 +43,7 @@ LABEL_11:
             (const struct _GUID *)&SID_InputHostLayout);
   if ( Error >= 0 )
   {
-    ThreadpoolWork = CreateThreadpoolWork(CInputHostLayout::_s_ProcessNotificationQueue, v5, 0LL);
+    ThreadpoolWork = CreateThreadpoolWork((PTP_WORK_CALLBACK)CInputHostLayout::_s_ProcessNotificationQueue, v5, 0LL);
     *((_QWORD *)v5 + 42) = ThreadpoolWork;
     if ( ThreadpoolWork )
     {

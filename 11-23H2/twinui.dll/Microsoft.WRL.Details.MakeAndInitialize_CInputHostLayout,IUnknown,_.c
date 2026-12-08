@@ -70,7 +70,7 @@ LABEL_9:
     }
     if ( CanCastTo >= 0 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a1 + 8LL))(*a1);
     }
   }
   Microsoft::WRL::ComPtr<CInputHostLayout>::InternalRelease((volatile int **)&pv);

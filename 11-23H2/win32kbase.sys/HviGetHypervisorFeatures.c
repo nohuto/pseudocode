@@ -6,7 +6,7 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall HviGetHypervisorFeatures(_DWORD *a1)
+__int64 __fastcall HviGetHypervisorFeatures(UNICODE_STRING *a1)
 {
   __int64 result; // rax
 
@@ -32,16 +32,16 @@ LABEL_4:
   {
     _RAX = 1073741827LL;
     __asm { cpuid }
-    *a1 = result;
-    a1[1] = _RBX;
-    a1[2] = _RCX;
-    a1[3] = _RDX;
+    *(_DWORD *)&a1->Length = result;
+    *(_DWORD *)(&a1->MaximumLength + 1) = _RBX;
+    LODWORD(a1->Buffer) = _RCX;
+    HIDWORD(a1->Buffer) = _RDX;
   }
   else
   {
     result = 0LL;
-    *(_QWORD *)a1 = 0LL;
-    *((_QWORD *)a1 + 1) = 0LL;
+    *(_QWORD *)&a1->Length = 0LL;
+    a1->Buffer = 0LL;
   }
   return result;
 }

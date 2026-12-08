@@ -19,15 +19,15 @@
  *     NtfsWriteUsnJournalChanges
  */
 
-__int64 __fastcall NtfsCommonQueryVolumeInfo(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsCommonQueryVolumeInfo(__int64 a1, PIRP a2)
 {
   char v4; // r15
-  unsigned int v5; // r12d
-  int v6; // ecx
-  __int64 v7; // rdi
-  __int64 v8; // rax
-  __int64 v9; // r8
-  __int64 v10; // rax
+  ULONG Length; // r12d
+  ULONG Options; // ecx
+  _IRP *MasterIrp; // rdi
+  PFILE_OBJECT FileObject; // rax
+  __int64 FsContext; // r8
+  _BYTE *FsContext2; // rax
   __int64 v11; // r13
   int v12; // ecx
   int v13; // esi
@@ -44,53 +44,53 @@ __int64 __fastcall NtfsCommonQueryVolumeInfo(__int64 a1, _QWORD *a2)
   size_t v24; // r8
   const WCHAR *v25; // rdx
   void *v26; // rcx
-  __int64 v27; // rax
-  __int64 v28; // r12
+  ULONG_PTR v27; // rax
+  PIRP v28; // r12
   __int64 v29; // rdi
   int v30; // edx
   int v31; // edx
   int v32; // edx
-  int *v33; // r9
+  int *p_Type; // r9
   int v34; // ecx
   int v35; // edx
   int v36; // ecx
   bool v37; // sf
   __int64 v39; // rdx
-  int v40; // [rsp+34h] [rbp-64h]
-  int *v41; // [rsp+38h] [rbp-60h] BYREF
+  ULONG v40; // [rsp+34h] [rbp-64h]
+  _IRP *v41; // [rsp+38h] [rbp-60h] BYREF
   __int64 v42; // [rsp+40h] [rbp-58h]
   __int64 v43; // [rsp+48h] [rbp-50h]
-  __int64 v44; // [rsp+50h] [rbp-48h]
+  _IO_STACK_LOCATION *CurrentStackLocation; // [rsp+50h] [rbp-48h]
   __int64 v45; // [rsp+58h] [rbp-40h]
   unsigned int v47; // [rsp+B8h] [rbp+20h] BYREF
 
   v4 = 0;
-  v44 = a2[23];
-  v5 = *(_DWORD *)(v44 + 8);
-  v47 = v5;
-  v6 = *(_DWORD *)(v44 + 16);
-  v40 = v6;
-  v7 = a2[3];
-  v41 = (int *)v7;
-  v8 = *(_QWORD *)(v44 + 48);
-  v9 = *(_QWORD *)(v8 + 24);
-  v42 = v9;
-  v45 = v9;
-  if ( v9 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  v47 = Length;
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  v40 = Options;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  v41 = MasterIrp;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = (__int64)FileObject->FsContext;
+  v42 = FsContext;
+  v45 = FsContext;
+  if ( FsContext )
   {
-    v10 = *(_QWORD *)(v8 + 32);
-    v11 = *(_QWORD *)(v9 + 192);
+    FsContext2 = FileObject->FsContext2;
+    v11 = *(_QWORD *)(FsContext + 192);
     v43 = v11;
     v12 = *(_DWORD *)(v11 + 4);
-    if ( (v12 & 1) == 0 && (!v10 || *(_BYTE *)(v10 + 88) != 4 || (v12 & 2) == 0) )
+    if ( (v12 & 1) == 0 && (!FsContext2 || FsContext2[88] != 4 || (v12 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
     }
     v13 = 0;
-    v6 = v40;
-    if ( v10 )
+    Options = v40;
+    if ( FsContext2 )
     {
-      v14 = *(unsigned __int8 *)(v10 + 88);
+      v14 = (unsigned __int8)FsContext2[88];
     }
     else
     {
@@ -106,7 +106,7 @@ __int64 __fastcall NtfsCommonQueryVolumeInfo(__int64 a1, _QWORD *a2)
   }
   if ( v14 != 1 )
   {
-    if ( ((v6 - 3) & 0xFFFFFFFB) != 0 || (v39 = *(_QWORD *)(v9 + 184), (*(_DWORD *)(v39 + 4) & 0x100) != 0) )
+    if ( ((Options - 3) & 0xFFFFFFFB) != 0 || (v39 = *(_QWORD *)(FsContext + 184), (*(_DWORD *)(v39 + 4) & 0x100) != 0) )
     {
       v15 = ((*(_DWORD *)(a1 + 12) & 1) != 0 ? 4 : 0) != 0 || (*(_DWORD *)(a1 + 12) & 1) != 0;
       for ( i = *(_DWORD *)(a1 + 296); i; i = *(_DWORD *)(a1 + 296) )
@@ -128,7 +128,7 @@ __int64 __fastcall NtfsCommonQueryVolumeInfo(__int64 a1, _QWORD *a2)
     }
     else
     {
-      NtfsAcquireSharedFcb(a1, v39, v9, 0);
+      NtfsAcquireSharedFcb((GUID *)a1, v39, FsContext, 0);
     }
     if ( v4 )
     {
@@ -137,16 +137,16 @@ __int64 __fastcall NtfsCommonQueryVolumeInfo(__int64 a1, _QWORD *a2)
 LABEL_17:
         if ( v40 == 1 )
         {
-          *(_QWORD *)v7 = *(_QWORD *)(v11 + 448);
-          *(_DWORD *)(v7 + 8) = *(_DWORD *)(*(_QWORD *)(v11 + 248) + 24LL);
-          *(_BYTE *)(v7 + 16) = 1;
+          *(_QWORD *)&MasterIrp->Type = *(_QWORD *)(v11 + 448);
+          LODWORD(MasterIrp->MdlAddress) = *(_DWORD *)(*(_QWORD *)(v11 + 248) + 24LL);
+          LOBYTE(MasterIrp->Flags) = 1;
           v19 = *(unsigned __int16 *)(*(_QWORD *)(v11 + 248) + 6LL);
           if ( v19 > 0x40 || (v19 & 1) != 0 )
           {
             v19 = 0;
           }
-          *(_DWORD *)(v7 + 12) = v19;
-          v20 = v5 - 18;
+          HIDWORD(MasterIrp->MdlAddress) = v19;
+          v20 = Length - 18;
           v47 = v20;
           v21 = v19;
           if ( v20 < v19 )
@@ -157,42 +157,42 @@ LABEL_17:
           v23 = v20 < v19 ? 0x80000005 : 0;
           v24 = v21;
           v25 = (const WCHAR *)(*(_QWORD *)(v11 + 248) + 32LL);
-          v26 = (char *)v41 + 18;
+          v26 = (char *)&v41->Flags + 2;
 LABEL_23:
           memmove(v26, v25, v24);
-          v5 = v20 - v22;
-          v47 = v5;
+          Length = v20 - v22;
+          v47 = Length;
         }
         else
         {
           switch ( v40 )
           {
-            case 3:
+            case 3u:
               v41 = 0LL;
-              *(_OWORD *)v7 = 0LL;
-              *(_QWORD *)(v7 + 16) = 0LL;
+              *(_OWORD *)&MasterIrp->Type = 0LL;
+              *(_QWORD *)&MasterIrp->Flags = 0LL;
               NtfsGatherAllocationInformation(
                 (__int64 **)a1,
                 v11,
-                (unsigned __int64 *)v7,
-                (__int64 *)(v7 + 8),
+                (unsigned __int64 *)MasterIrp,
+                (__int64 *)&MasterIrp->MdlAddress,
                 (__int64 *)&v41);
-              *(_DWORD *)(v7 + 16) = *(_DWORD *)(v11 + 356) / *(_DWORD *)(v11 + 364);
-              *(_DWORD *)(v7 + 20) = *(_DWORD *)(v11 + 364);
-              v5 -= 24;
-              v47 = v5;
+              MasterIrp->Flags = *(_DWORD *)(v11 + 356) / *(_DWORD *)(v11 + 364);
+              *(&MasterIrp->Flags + 1) = *(_DWORD *)(v11 + 364);
+              Length -= 24;
+              v47 = Length;
               v23 = 0;
               break;
-            case 4:
-              *(_QWORD *)v7 = 0LL;
-              *(_DWORD *)v7 = 7;
-              *(_DWORD *)(v7 + 4) = *(_DWORD *)(*(_QWORD *)(v11 + 224) + 52LL);
-              v5 -= 8;
-              v47 = v5;
+            case 4u:
+              *(_QWORD *)&MasterIrp->Type = 0LL;
+              *(_DWORD *)&MasterIrp->Type = 7;
+              *(_DWORD *)(&MasterIrp->Size + 1) = *(_DWORD *)(*(_QWORD *)(v11 + 224) + 52LL);
+              Length -= 8;
+              v47 = Length;
               v23 = 0;
               break;
-            case 5:
-              v20 = v5 - 12;
+            case 5u:
+              v20 = Length - 12;
               v47 = v20;
               if ( v20 < 8 )
               {
@@ -204,13 +204,13 @@ LABEL_23:
               }
               v23 = v20 < 8 ? 0x80000005 : 0;
               v32 = 29633039;
-              v33 = v41;
-              *v41 = 29633039;
+              p_Type = (int *)&v41->Type;
+              *(_DWORD *)&v41->Type = 29633039;
               if ( (*(_DWORD *)(v11 + 24) & 0x40000) != 0
-                || (v32 = 29633055, *v33 = 29633055, (*(_DWORD *)(v11 + 24) & 0x40000) != 0) )
+                || (v32 = 29633055, *p_Type = 29633055, (*(_DWORD *)(v11 + 24) & 0x40000) != 0) )
               {
                 v32 |= 0x20000000u;
-                *v33 = v32;
+                *p_Type = v32;
               }
               v34 = v32;
               if ( *(_BYTE *)(v11 + 778) >= 3u
@@ -218,17 +218,17 @@ LABEL_23:
                 && (*(_DWORD *)(v11 + 24) & 0x100000) == 0 )
               {
                 v34 = v32 | 0x200000;
-                *v33 = v32 | 0x200000;
+                *p_Type = v32 | 0x200000;
               }
               if ( *(_QWORD *)(v11 + 136) )
               {
                 v34 |= 0x20u;
-                *v33 = v34;
+                *p_Type = v34;
               }
               if ( *(_QWORD *)(v11 + 160) )
               {
                 v34 |= 0x10000u;
-                *v33 = v34;
+                *p_Type = v34;
               }
               v35 = v34;
               if ( *(_BYTE *)(v11 + 778) >= 2u
@@ -236,12 +236,12 @@ LABEL_23:
                 && (*(_DWORD *)(v11 + 24) & 0x40000) == 0 )
               {
                 v35 = v34 | 0x20000;
-                *v33 = v34 | 0x20000;
+                *p_Type = v34 | 0x20000;
               }
               if ( *(_QWORD *)(v11 + 152) )
               {
                 v35 |= 0x80u;
-                *v33 = v35;
+                *p_Type = v35;
               }
               v36 = v35;
               if ( *(_BYTE *)(v11 + 778) >= 2u )
@@ -249,78 +249,78 @@ LABEL_23:
                 if ( (*(_DWORD *)(v11 + 24) & 0x40000) == 0 )
                 {
                   v36 = v35 | 0x40;
-                  *v33 = v35 | 0x40;
+                  *p_Type = v35 | 0x40;
                 }
                 if ( *(_BYTE *)(v11 + 778) >= 2u )
                 {
                   v36 |= 0x2000000u;
-                  *v33 = v36;
+                  *p_Type = v36;
                 }
               }
               if ( !*(_BYTE *)(v11 + 776) )
               {
                 v36 &= ~0x10u;
-                *v33 = v36;
+                *p_Type = v36;
               }
               if ( (*(_DWORD *)(v11 + 4) & 0x2000000) != 0 )
               {
                 v36 |= 0x80000u;
-                *v33 = v36;
+                *p_Type = v36;
               }
               if ( *(_QWORD *)(v11 + 200) )
               {
-                *v33 = v36 | 0x400;
+                *p_Type = v36 | 0x400;
               }
-              v33[1] = 255;
-              v33[2] = v22;
+              p_Type[1] = 255;
+              p_Type[2] = v22;
               v24 = v22;
-              v26 = v33 + 3;
+              v26 = p_Type + 3;
               v25 = L"NTFS";
               goto LABEL_23;
-            case 6:
-              v23 = NtfsQueryFsControlInfo((_QWORD *)a1, v11, v7, &v47);
-              v5 = v47;
+            case 6u:
+              v23 = NtfsQueryFsControlInfo((_QWORD *)a1, v11, (__int64)MasterIrp, &v47);
+              Length = v47;
               break;
-            case 7:
-              *(_OWORD *)v7 = 0LL;
-              *(_OWORD *)(v7 + 16) = 0LL;
+            case 7u:
+              *(_OWORD *)&MasterIrp->Type = 0LL;
+              *(_OWORD *)&MasterIrp->Flags = 0LL;
               NtfsGatherAllocationInformation(
                 (__int64 **)a1,
                 v11,
-                (unsigned __int64 *)v7,
-                (__int64 *)(v7 + 8),
-                (__int64 *)(v7 + 16));
-              *(_DWORD *)(v7 + 24) = *(_DWORD *)(v11 + 356) / *(_DWORD *)(v11 + 364);
-              *(_DWORD *)(v7 + 28) = *(_DWORD *)(v11 + 364);
-              v5 -= 32;
-              v47 = v5;
+                (unsigned __int64 *)MasterIrp,
+                (__int64 *)&MasterIrp->MdlAddress,
+                (__int64 *)&MasterIrp->Flags);
+              MasterIrp->AssociatedIrp.IrpCount = *(_DWORD *)(v11 + 356) / *(_DWORD *)(v11 + 364);
+              HIDWORD(MasterIrp->AssociatedIrp.SystemBuffer) = *(_DWORD *)(v11 + 364);
+              Length -= 32;
+              v47 = Length;
               v23 = 0;
               break;
-            case 8:
-              v23 = NtfsQueryFsVolumeObjectIdInfo((_QWORD *)a1, v11, (_OWORD *)v7, &v47);
-              v5 = v47;
+            case 8u:
+              v23 = NtfsQueryFsVolumeObjectIdInfo((_QWORD *)a1, v11, MasterIrp, &v47);
+              Length = v47;
               break;
-            case 11:
-              *(_OWORD *)v7 = *(_OWORD *)(v11 + 364);
-              *(_QWORD *)(v7 + 16) = *(_QWORD *)(v11 + 380);
-              *(_DWORD *)(v7 + 24) = *(_DWORD *)(v11 + 388);
+            case 0xBu:
+              *(_OWORD *)&MasterIrp->Type = *(_OWORD *)(v11 + 364);
+              *(_QWORD *)&MasterIrp->Flags = *(_QWORD *)(v11 + 380);
+              MasterIrp->AssociatedIrp.IrpCount = *(_DWORD *)(v11 + 388);
               if ( byte_140099E56 )
               {
-                *(_DWORD *)(v7 + 4) = *(_DWORD *)(v7 + 12);
+                *(_DWORD *)(&MasterIrp->Size + 1) = HIDWORD(MasterIrp->MdlAddress);
               }
-              v5 -= 28;
-              v47 = v5;
+              Length -= 28;
+              v47 = Length;
               v23 = 0;
               break;
-            case 12:
-              *(_DWORD *)v7 = *(_DWORD *)(v11 + 6796);
-              v5 -= 4;
-              v47 = v5;
+            case 0xCu:
+              *(_DWORD *)&MasterIrp->Type = *(_DWORD *)(v11 + 6796);
+              Length -= 4;
+              v47 = Length;
               v23 = 0;
               break;
-            case 14:
-              v23 = NtfsQueryFsFullSizeInfoEx((__int64 **)a1, v11, (_DWORD *)v7, &v47);
-              v5 = v47;
+            case 0xEu:
+              v23 = NtfsQueryFsFullSizeInfoEx((__int64 **)a1, v11, MasterIrp, &v47);
+              Length = v47;
               break;
             default:
               v23 = -1073741811;
@@ -331,9 +331,9 @@ LABEL_23:
               break;
           }
         }
-        v27 = *(_DWORD *)(v44 + 8) - v5;
-        v28 = (__int64)a2;
-        a2[7] = v27;
+        v27 = CurrentStackLocation->Parameters.Read.Length - Length;
+        v28 = a2;
+        a2->IoStatus.Information = v27;
         v29 = *(_QWORD *)(a1 + 144);
         if ( a1 != v29 && *(_BYTE *)(a1 + 32) == 3 )
         {
@@ -365,13 +365,13 @@ LABEL_23:
     {
       goto LABEL_17;
     }
-    a2[7] = 0LL;
+    a2->IoStatus.Information = 0LL;
     v23 = -1073741202;
     if ( NtfsStatusDebugFlags )
     {
       NtfsStatusTraceAndDebugInternal(0LL, 0xC000026E, 0x24011Bu);
     }
-    v28 = (__int64)a2;
+    v28 = a2;
 LABEL_87:
     if ( v4 )
     {
@@ -403,7 +403,7 @@ LABEL_87:
     v37 = v23 < 0;
 LABEL_91:
     LOBYTE(v13) = !v37;
-    NtfsExtendedCompleteRequestInternal(a1, v28, v23, v28 != 0, v13);
+    NtfsExtendedCompleteRequestInternal(a1, (__int64)v28, v23, v28 != 0LL, v13);
     return (unsigned int)v23;
   }
   if ( NtfsStatusDebugFlags )

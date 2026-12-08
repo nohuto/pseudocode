@@ -54,7 +54,7 @@ __int64 __fastcall IpSecEspInitOutbound(__int64 a1, __int64 a2, __int64 a3, ULON
   NTSTATUS v31; // eax
   __int64 v32; // rcx
   unsigned __int8 v33; // al
-  __int64 v35; // rsi
+  NET_BUFFER_LIST *v35; // rsi
   unsigned int v36; // ebx
   __int64 IV; // rax
   unsigned int *v38; // rcx
@@ -66,7 +66,7 @@ __int64 __fastcall IpSecEspInitOutbound(__int64 a1, __int64 a2, __int64 a3, ULON
   int v44; // [rsp+70h] [rbp-A8h]
   __int64 v45; // [rsp+78h] [rbp-A0h]
   ULONG v46; // [rsp+80h] [rbp-98h]
-  __int64 v47; // [rsp+88h] [rbp-90h]
+  NET_BUFFER_LIST *v47; // [rsp+88h] [rbp-90h]
   __int128 v48; // [rsp+90h] [rbp-88h] BYREF
   int v49; // [rsp+A0h] [rbp-78h]
   __int128 v50; // [rsp+A8h] [rbp-70h] BYREF
@@ -79,7 +79,7 @@ __int64 __fastcall IpSecEspInitOutbound(__int64 a1, __int64 a2, __int64 a3, ULON
   v44 = 0;
   v6 = 0LL;
   v41 = 1;
-  v47 = a1;
+  v47 = (NET_BUFFER_LIST *)a1;
   SecurityContext = IpSecGetSecurityContext(a1);
   *(_QWORD *)(SecurityContext + 352) = 0LL;
   *(_QWORD *)(SecurityContext + 320) = 0LL;
@@ -92,7 +92,7 @@ __int64 __fastcall IpSecEspInitOutbound(__int64 a1, __int64 a2, __int64 a3, ULON
   v12 = (_DWORD *)Src;
   if ( !v13 )
   {
-    inited = IPSecDoCommonPerPacketInitOutboundProcessing(v47, SecurityContext, v11);
+    inited = IPSecDoCommonPerPacketInitOutboundProcessing((__int64)v47, SecurityContext, v11);
     if ( inited )
     {
       LODWORD(v24) = inited;
@@ -116,7 +116,7 @@ __int64 __fastcall IpSecEspInitOutbound(__int64 a1, __int64 a2, __int64 a3, ULON
   else if ( *v12 == 2 )
   {
     v5 = *(_QWORD *)(Src + 8);
-    cbInput = *((unsigned __int8 *)&unk_140229809 + 192 * *(unsigned __int8 *)(v5 + 1)) + 8;
+    cbInput = byte_140229809[192 * *(unsigned __int8 *)(v5 + 1)] + 8;
   }
   else
   {
@@ -131,7 +131,7 @@ __int64 __fastcall IpSecEspInitOutbound(__int64 a1, __int64 a2, __int64 a3, ULON
   }
   else
   {
-    SegmentationOffloadPacketCount = IppGetSegmentationOffloadPacketCount(v47);
+    SegmentationOffloadPacketCount = IppGetSegmentationOffloadPacketCount((__int64)v47);
     v11 = v45;
     v41 = SegmentationOffloadPacketCount;
   }
@@ -200,10 +200,7 @@ LABEL_25:
     {
       goto LABEL_34;
     }
-    memmove(
-      (void *)(a2 + 8),
-      (const void *)(SecurityContext + 388),
-      *((unsigned __int8 *)&unk_140229809 + 192 * *(unsigned __int8 *)(v5 + 1)));
+    memmove((void *)(a2 + 8), (const void *)(SecurityContext + 388), byte_140229809[192 * *(unsigned __int8 *)(v5 + 1)]);
   }
   v42 = *(_DWORD *)SecurityContext & 0x200;
   v28 = IPSecInitAuth(v5, v6, SecurityContext + 328, (const void *)(SecurityContext + 388), v42);
@@ -240,7 +237,7 @@ LABEL_22:
   }
 LABEL_34:
   v35 = v47;
-  IPSecTracePacketProcessingFailure("IpSecEspInitOutbound", v47, v45, v15);
+  IPSecTracePacketProcessingFailure("IpSecEspInitOutbound", (__int64)v47, v45, v15);
   if ( byte_14022E340 && (dword_14022F7D8 & 2) != 0 )
   {
     v51 = 0;
@@ -253,7 +250,7 @@ LABEL_34:
     IpsecReportPacketDropToPktMon(v35, v39, 50, v46, 0, &v50, &v48, 0, 0, 0, -536838138);
   }
   v36 = WfpErrorToNtStatus(v24);
-  IPSecFireDiagEvent((int *)(SecurityContext + 8), 0LL, 0LL, 0, *(_DWORD *)(v15 + 4), v36, v35);
+  IPSecFireDiagEvent((int *)(SecurityContext + 8), 0LL, 0LL, 0, *(_DWORD *)(v15 + 4), v36, (__int64)v35);
   if ( dword_14022E300 )
   {
     __debugbreak();

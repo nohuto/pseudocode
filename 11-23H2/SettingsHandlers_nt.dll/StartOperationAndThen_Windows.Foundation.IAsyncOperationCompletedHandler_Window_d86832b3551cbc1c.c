@@ -20,11 +20,11 @@ __int64 __fastcall StartOperationAndThen<Windows::Foundation::IAsyncOperationCom
   __int64 v5; // rbx
   __int64 v6; // rcx
   unsigned int v7; // edi
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK v9; // [rsp+38h] [rbp+10h] BYREF
   __int64 v10; // [rsp+40h] [rbp+18h] BYREF
   __int64 v11; // [rsp+48h] [rbp+20h]
 
-  v9 = *a2;
+  v9.Ptr = (PVOID)*a2;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v9);
   v3 = Microsoft::WRL::Details::Make<Microsoft::WRL::Details::DelegateArgTraits<long (Windows::Foundation::IAsyncOperationCompletedHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Media::SpeechSynthesis::SpeechSynthesisStream *,Windows::Media::SpeechSynthesis::ISpeechSynthesisStream *>>::*)(Windows::Foundation::IAsyncOperation<Windows::Media::SpeechSynthesis::SpeechSynthesisStream *> *,enum ABI::Windows::Foundation::AsyncStatus)>::DelegateInvokeHelper<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::SpeechSynthesis::SpeechSynthesisStream *>,_lambda_78a43f1a06b9aeb60723b8958b60a3b8_,-1,Windows::Foundation::IAsyncOperation<Windows::Media::SpeechSynthesis::SpeechSynthesisStream *> *,enum ABI::Windows::Foundation::AsyncStatus>,_lambda_78a43f1a06b9aeb60723b8958b60a3b8_>(
          &v10,
@@ -40,7 +40,7 @@ __int64 __fastcall StartOperationAndThen<Windows::Foundation::IAsyncOperationCom
       v6,
       v4);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v9);
   if ( v5 )
   {
     v7 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)a1 + 48LL))(a1, v5);

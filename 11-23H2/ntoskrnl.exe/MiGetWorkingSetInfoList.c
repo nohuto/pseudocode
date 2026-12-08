@@ -130,7 +130,7 @@ __int64 __fastcall MiGetWorkingSetInfoList(
   __int64 v86; // rcx
   char v87; // si
   unsigned __int8 v88; // [rsp+30h] [rbp-1C8h]
-  __int64 v89; // [rsp+38h] [rbp-1C0h]
+  _KPROCESS *v89; // [rsp+38h] [rbp-1C0h]
   unsigned __int64 valid; // [rsp+40h] [rbp-1B8h]
   ULONG_PTR v91; // [rsp+48h] [rbp-1B0h]
   unsigned __int64 v92; // [rsp+50h] [rbp-1A8h]
@@ -143,14 +143,14 @@ __int64 __fastcall MiGetWorkingSetInfoList(
   __int64 v99; // [rsp+90h] [rbp-168h] BYREF
   __int64 v100; // [rsp+98h] [rbp-160h]
   unsigned __int64 *v101; // [rsp+A0h] [rbp-158h]
-  ULONG_PTR v102; // [rsp+A8h] [rbp-150h]
+  _KPROCESS *v102; // [rsp+A8h] [rbp-150h]
   unsigned __int64 v103; // [rsp+B0h] [rbp-148h] BYREF
   __int64 v104; // [rsp+B8h] [rbp-140h] BYREF
   unsigned __int64 v105; // [rsp+C0h] [rbp-138h]
   PVOID P; // [rsp+C8h] [rbp-130h]
   unsigned __int64 v107; // [rsp+D0h] [rbp-128h]
   void *v108; // [rsp+D8h] [rbp-120h]
-  ULONG_PTR v109; // [rsp+E0h] [rbp-118h]
+  _KPROCESS *v109; // [rsp+E0h] [rbp-118h]
   unsigned __int64 v110; // [rsp+E8h] [rbp-110h]
   unsigned __int64 v111; // [rsp+F0h] [rbp-108h]
   __int64 v112; // [rsp+F8h] [rbp-100h] BYREF
@@ -159,8 +159,8 @@ __int64 __fastcall MiGetWorkingSetInfoList(
 
   v108 = (void *)a3;
   v6 = BugCheckParameter1;
-  v102 = (ULONG_PTR)BugCheckParameter1;
-  v109 = (ULONG_PTR)BugCheckParameter1;
+  v102 = BugCheckParameter1;
+  v109 = BugCheckParameter1;
   v110 = a3;
   v99 = 0LL;
   v103 = 0LL;
@@ -212,7 +212,7 @@ __int64 __fastcall MiGetWorkingSetInfoList(
       if ( MappedSystemVa )
       {
         v11 = 1LL;
-        v6 = (_KPROCESS *)v102;
+        v6 = v102;
         goto LABEL_7;
       }
       MmUnlockPages(v64);
@@ -236,7 +236,7 @@ LABEL_7:
   v12 = 0LL;
   BugCheckParameter2 = 0LL;
   v13 = (__int64)&v6[1].ActiveProcessors.StaticBitmap[26];
-  v89 = (__int64)&v6[1].ActiveProcessors.StaticBitmap[26];
+  v89 = (_KPROCESS *)((char *)v6 + 1664);
   v14 = 17;
   v88 = 17;
   v15 = 0LL;
@@ -269,7 +269,7 @@ LABEL_7:
       {
         MiLockProtoPage(0LL, v16, v14);
         v91 = 0LL;
-        v13 = v89;
+        v13 = (__int64)v89;
       }
       if ( v14 != 17 )
       {
@@ -279,7 +279,7 @@ LABEL_7:
           v15 = 0LL;
           valid = 0LL;
         }
-        MiUnlockWorkingSetShared(v89, v14);
+        MiUnlockWorkingSetShared((__int64)v89, v14);
         v88 = 17;
       }
       MiUnlockAndDereferenceVadShared((PVOID)v12);
@@ -301,7 +301,7 @@ LABEL_238:
     v107 = v97 & 0xFFFFFFFFFFFFF000uLL;
     if ( ((v97 & 0xFFFFFFFFFFFFF000uLL) == 0x7FFE0000
        || (v97 & 0xFFFFFFFFFFFFF000uLL) == qword_140C65AF8 && qword_140C65AF8)
-      && (*(_DWORD *)(v102 + 2172) & 1) == 0 )
+      && (HIDWORD(v102[2].Header.WaitListHead.Flink) & 1) == 0 )
     {
       v7 |= 4u;
     }
@@ -329,11 +329,11 @@ LABEL_238:
       {
         if ( v15 )
         {
-          MiUnlockPageTableInternal(v89, v15);
+          MiUnlockPageTableInternal((__int64)v89, v15);
           v15 = 0LL;
           valid = 0LL;
         }
-        MiUnlockWorkingSetShared(v89, v88);
+        MiUnlockWorkingSetShared((__int64)v89, v88);
         v88 = 17;
         v21 = v97;
       }
@@ -342,15 +342,15 @@ LABEL_238:
       v25 = v88;
       if ( v88 != 17 )
       {
-        if ( (((_BYTE)v24 + 8) & 0x78) == 0 && MiWorkingSetIsContended(v89) || KeShouldYieldProcessor() )
+        if ( (((_BYTE)v24 + 8) & 0x78) == 0 && MiWorkingSetIsContended((__int64)v89) || KeShouldYieldProcessor() )
         {
           if ( v15 )
           {
-            MiUnlockPageTableInternal(v89, v15);
+            MiUnlockPageTableInternal((__int64)v89, v15);
             v15 = 0LL;
             valid = 0LL;
           }
-          MiUnlockWorkingSetShared(v89, v88);
+          MiUnlockWorkingSetShared((__int64)v89, v88);
           v25 = 17;
           v88 = 17;
         }
@@ -380,9 +380,9 @@ LABEL_238:
         {
           if ( v15 )
           {
-            MiUnlockPageTableInternal(v89, v15);
+            MiUnlockPageTableInternal((__int64)v89, v15);
           }
-          valid = MiLockLowestValidPageTable(v89, v24, &v103);
+          valid = MiLockLowestValidPageTable((__int64)v89, v24, &v103);
           v28 = v103;
         }
         v29 = MI_READ_PTE_LOCK_FREE(v28);
@@ -410,7 +410,7 @@ LABEL_238:
         {
           goto LABEL_40;
         }
-        if ( !(unsigned int)MiWorkingSetInfoCheckPageTable(v89, v28, (__int64)&v99, a2, v88) )
+        if ( !(unsigned int)MiWorkingSetInfoCheckPageTable((__int64)v89, v28, (__int64)&v99, a2, v88) )
         {
           v18 = v100;
           v11 = 1LL;
@@ -465,7 +465,7 @@ LABEL_41:
       v12 = (__int64)BugCheckParameter2;
 LABEL_99:
       v16 = v91;
-      v13 = v89;
+      v13 = (__int64)v89;
       goto LABEL_100;
     }
     v33 = MI_READ_PTE_LOCK_FREE(v24);
@@ -603,7 +603,7 @@ LABEL_49:
               MappedSystemVa = v94;
               v15 = valid;
               v11 = 1LL;
-              v13 = v89;
+              v13 = (__int64)v89;
               v16 = v91;
               v52 = ProtoPteAddress == (*(_QWORD *)(v38 + 8) | 0x8000000000000000uLL);
               v53 = v92;
@@ -620,7 +620,7 @@ LABEL_49:
           v12 = (__int64)BugCheckParameter2;
           MappedSystemVa = v94;
           v15 = valid;
-          v13 = v89;
+          v13 = (__int64)v89;
           v16 = v91;
           v17 = a2;
           if ( (BugCheckParameter2[12] & 0x2200000) == 0x2200000 )
@@ -665,7 +665,7 @@ LABEL_101:
       MappedSystemVa = v94;
       v15 = valid;
       v11 = 1LL;
-      v13 = v89;
+      v13 = (__int64)v89;
       v16 = v91;
       if ( *(__int64 *)(v98 + 40) < 0 )
       {
@@ -716,7 +716,7 @@ LABEL_85:
       v57 = qword_140C65AF0;
       if ( v107 == 2147352576 )
       {
-        v57 = qword_140C65AE8;
+        v57 = qword_140C65AE8[0];
       }
 LABEL_89:
       v58 = v57;
@@ -769,7 +769,7 @@ LABEL_90:
     {
       if ( valid )
       {
-        MiUnlockPageTableInternal(v89, valid);
+        MiUnlockPageTableInternal((__int64)v89, valid);
         valid = 0LL;
       }
       v91 = MiLockProtoPage(v58, v91, v88);
@@ -803,7 +803,7 @@ LABEL_182:
     v15 = valid;
     v11 = 1LL;
     v53 = v92;
-    v13 = v89;
+    v13 = (__int64)v89;
     v16 = v91;
     v17 = a2;
     v52 = v60 == 0;
@@ -852,9 +852,9 @@ LABEL_64:
   {
     if ( v15 )
     {
-      MiUnlockPageTableInternal(v89, v15);
+      MiUnlockPageTableInternal((__int64)v89, v15);
     }
-    MiUnlockWorkingSetShared(v89, v88);
+    MiUnlockWorkingSetShared((__int64)v89, v88);
   }
   if ( v91 )
   {

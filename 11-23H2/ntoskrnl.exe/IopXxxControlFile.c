@@ -70,7 +70,7 @@ __int64 __fastcall IopXxxControlFile(
         int a10,
         char a11)
 {
-  PVOID v12; // r9
+  volatile void *v12; // r9
   LOCK_OPERATION v13; // r12d
   unsigned int v14; // r13d
   KPROCESSOR_MODE PreviousMode; // r10
@@ -181,7 +181,7 @@ __int64 __fastcall IopXxxControlFile(
   v93 = a5;
   Src = a7;
   LODWORD(NumberOfBytes) = a8;
-  v12 = (PVOID)Address;
+  v12 = Address;
   VirtualAddress = (PVOID)Address;
   LODWORD(Length) = a10;
   v13 = IoReadAccess;
@@ -334,7 +334,7 @@ LABEL_30:
     {
       goto LABEL_54;
     }
-    v25 = IopSetFileObjectExtensionFlag((__int64)v26, 16, 1);
+    v25 = IopSetFileObjectExtensionFlag(v26, 16, 1);
     if ( v25 < 0 )
     {
       ObfDereferenceObject(v26);

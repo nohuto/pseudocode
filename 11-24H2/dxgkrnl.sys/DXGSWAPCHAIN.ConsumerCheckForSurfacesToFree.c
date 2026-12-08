@@ -19,7 +19,7 @@ __int64 __fastcall DXGSWAPCHAIN::ConsumerCheckForSurfacesToFree(
   __int64 v7; // r8
   unsigned int v8; // ecx
   __int64 v9; // r14
-  __int64 v10; // r8
+  char *v10; // r8
   DXGSWAPCHAIN *v11; // rcx
   unsigned int v12; // eax
 
@@ -52,10 +52,10 @@ __int64 __fastcall DXGSWAPCHAIN::ConsumerCheckForSurfacesToFree(
       }
     }
     v9 = 160LL * v5;
-    v10 = (__int64)this[8] + v9;
-    if ( *(_DWORD *)(v10 + 8) == 2 )
+    v10 = (char *)this[8] + v9;
+    if ( *((_DWORD *)v10 + 2) == 2 )
     {
-      DXGSWAPCHAIN::DestroySurfacesResourcesLocal(this, 1, v10);
+      DXGSWAPCHAIN::DestroySurfacesResourcesLocal(this, 1, (__int64)v10);
       DXGSWAPCHAIN::DestroySurfacesResourcesGlobal(v11, (struct _KTHREAD *)((char *)this[8] + v9));
       memset((char *)this[8] + v9, 0, 0xA0uLL);
       v12 = a2[1].bProducer;

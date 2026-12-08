@@ -45,9 +45,9 @@ int __fastcall LdrpResSearchResourceMappedFile(
   char v23; // r15
   const wchar_t **v24; // rdi
   LANGID *v25; // r11
-  int v26; // r10d
+  ULONG v26; // r10d
   ULONGLONG *v27; // rax
-  PIMAGE_NT_HEADERS v28; // rdx
+  _IMAGE_NT_HEADERS64 *v28; // rdx
   PIMAGE_RESOURCE_DIRECTORY v29; // r9
   SIZE_T v30; // r8
   PVOID v31; // rcx
@@ -73,7 +73,7 @@ int __fastcall LdrpResSearchResourceMappedFile(
   SIZE_T v51; // [rsp+88h] [rbp-380h] BYREF
   PVOID BaseAddress; // [rsp+90h] [rbp-378h] BYREF
   __int64 v53; // [rsp+98h] [rbp-370h]
-  int v54; // [rsp+A0h] [rbp-368h]
+  ULONG v54; // [rsp+A0h] [rbp-368h]
   int v55; // [rsp+A4h] [rbp-364h]
   SIZE_T Size; // [rsp+A8h] [rbp-360h]
   ULONGLONG v57; // [rsp+B0h] [rbp-358h] BYREF
@@ -306,7 +306,7 @@ LABEL_21:
           0LL,
           v30,
           (ULONGLONG)v29,
-          (__int64)v28,
+          v28,
           0LL,
           v24,
           a5,
@@ -348,7 +348,12 @@ LABEL_46:
   if ( v48 )
   {
     LOWORD(Key) = v48;
-    v41 = (unsigned __int16 **)bsearch(&Key, &off_140002890, 0x1B4uLL, 0x10uLL, CompareLangIDs);
+    v41 = (unsigned __int16 **)bsearch(
+                                 &Key,
+                                 &off_140002890,
+                                 0x1B4uLL,
+                                 0x10uLL,
+                                 (int (__cdecl *)(const void *, const void *))CompareLangIDs);
     if ( v41 )
     {
       v45 = *v41;

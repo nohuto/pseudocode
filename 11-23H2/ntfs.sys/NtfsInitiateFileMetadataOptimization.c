@@ -16,7 +16,7 @@ __int64 __fastcall NtfsInitiateFileMetadataOptimization(__int64 a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rdx
   int v4; // r15d
-  __int64 FileObject; // rdx
+  _FILE_OBJECT *FileObject; // rdx
   int v7; // ebx
   __int64 v8; // rcx
   __int64 v9; // r14
@@ -38,7 +38,7 @@ __int64 __fastcall NtfsInitiateFileMetadataOptimization(__int64 a1, _IRP *a2)
   v21 = 0LL;
   v4 = 1;
   v19[0] = 0LL;
-  FileObject = (__int64)CurrentStackLocation->FileObject;
+  FileObject = CurrentStackLocation->FileObject;
   v20 = 0LL;
   v7 = NtfsDecodeFileObject(a1, FileObject, (__int64)&v22, v19, (__int64)&v21, (__int64)&v20, 1);
   v8 = v20;

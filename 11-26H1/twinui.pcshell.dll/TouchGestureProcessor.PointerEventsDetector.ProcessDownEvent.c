@@ -18,7 +18,7 @@ void __fastcall TouchGestureProcessor::PointerEventsDetector::ProcessDownEvent(
   volatile signed __int32 **v4; // rax
   __int128 v5; // [rsp+20h] [rbp-18h] BYREF
   volatile signed __int32 *v6; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+50h] [rbp+18h] BYREF
+  RTL_SRWLOCK v7; // [rsp+50h] [rbp+18h] BYREF
 
   if ( !*((_QWORD *)this + 2) )
   {

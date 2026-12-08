@@ -44,7 +44,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::OnCommand(
   __int64 v17; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v18; // [rsp+40h] [rbp-C0h] BYREF
   int v19[2]; // [rsp+48h] [rbp-B8h] BYREF
-  GUID v20; // [rsp+50h] [rbp-B0h] BYREF
+  struct _GUID v20; // [rsp+50h] [rbp-B0h] BYREF
   volatile signed __int32 *v21[42]; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v22[48]; // [rsp+1B0h] [rbp+B0h] BYREF
   OLECHAR sz[40]; // [rsp+330h] [rbp+230h] BYREF

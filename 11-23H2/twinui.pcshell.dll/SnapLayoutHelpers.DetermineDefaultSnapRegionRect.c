@@ -9,20 +9,20 @@
  *     <none>
  */
 
-__int64 __fastcall SnapLayoutHelpers::DetermineDefaultSnapRegionRect(__int64 a1, int a2, int *a3)
+__int64 __fastcall SnapLayoutHelpers::DetermineDefaultSnapRegionRect(RECT *a1, int a2, int *a3)
 {
   float v3; // xmm2_4
   float *v4; // rax
   float v5; // xmm3_4
-  int v6; // eax
-  int v7; // edx
+  LONG v7; // eax
   int v8; // edx
   int v9; // edx
   int v10; // edx
-  float v11; // xmm0_4
-  int v12; // edx
-  float v13; // xmm0_4
-  int v14; // eax
+  int v11; // edx
+  int v12; // ecx
+  int v13; // edx
+  int v14; // ecx
+  LONG v15; // eax
 
   v3 = FLOAT_N1_0;
   v4 = (float *)&unk_1808A3ED0;
@@ -38,70 +38,70 @@ __int64 __fastcall SnapLayoutHelpers::DetermineDefaultSnapRegionRect(__int64 a1,
   v3 = v4[1];
   v5 = v4[2];
 LABEL_6:
-  *(_OWORD *)a1 = *(_OWORD *)a3;
+  *a1 = *(RECT *)a3;
   if ( a2 > 6 )
   {
-    v7 = a2 - 7;
-    if ( !v7 )
+    v8 = a2 - 7;
+    if ( !v8 )
     {
-      *(_DWORD *)(a1 + 8) = (int)(float)((float)((float)(a3[2] - *a3) * v3) + (float)*a3);
+      a1->right = (int)(float)((float)((float)(a3[2] - *a3) * v3) + (float)*a3);
       goto LABEL_30;
     }
-    v8 = v7 - 1;
-    if ( v8 )
+    v9 = v8 - 1;
+    if ( v9 )
     {
-      v9 = v8 - 1;
-      if ( v9 )
+      v10 = v9 - 1;
+      if ( v10 )
       {
-        if ( v9 != 1 )
+        if ( v10 != 1 )
         {
-          return a1;
+          return (__int64)a1;
         }
-        v10 = a3[1];
-        v11 = (float)(a3[3] - v10) * v5;
-        *(_DWORD *)(a1 + 4) = v10 + (int)v11;
-        v6 = (int)v11 + v10 + (int)v11;
+        v11 = a3[1];
+        v12 = (int)(float)((float)(a3[3] - v11) * v5);
+        a1->top = v11 + v12;
+        v7 = v12 + v11 + v12;
         goto LABEL_20;
       }
-      v12 = *a3;
-      v13 = (float)(a3[2] - *a3) * v3;
-      *(_DWORD *)a1 = *a3 + (int)v13;
-      v14 = (int)v13 + v12 + (int)v13;
+      v13 = *a3;
+      v14 = (int)(float)((float)(a3[2] - *a3) * v3);
+      a1->left = *a3 + v14;
+      v15 = v14 + v13 + v14;
     }
     else
     {
-      v14 = (int)(float)((float)((float)(a3[2] - *a3) * v3) + (float)*a3);
+      v15 = (int)(float)((float)((float)(a3[2] - *a3) * v3) + (float)*a3);
     }
-    *(_DWORD *)(a1 + 8) = v14;
-    return a1;
+    a1->right = v15;
+    return (__int64)a1;
   }
   switch ( a2 )
   {
     case 6:
 LABEL_30:
-      *(_DWORD *)(a1 + 4) = (int)(float)((float)a3[3] - (float)((float)(a3[3] - a3[1]) * v5));
-      return a1;
+      a1->top = (int)(float)((float)a3[3] - (float)((float)(a3[3] - a3[1]) * v5));
+      return (__int64)a1;
     case 1:
     case 2:
     case 3:
       if ( a2 == 1 )
       {
-        *(_DWORD *)(a1 + 8) = (int)(float)((float)((float)(a3[2] - *a3) * v3) + (float)*a3);
+        a1->right = (int)(float)((float)((float)(a3[2] - *a3) * v3) + (float)*a3);
       }
       else if ( a2 == 3 )
       {
-        *(_DWORD *)a1 = (int)(float)((float)a3[2] - (float)((float)(a3[2] - *a3) * v3));
+        a1->left = (int)(float)((float)a3[2] - (float)((float)(a3[2] - *a3) * v3));
       }
-      v6 = (int)(float)((float)((float)(a3[3] - a3[1]) * v5) + (float)a3[1]);
+      v7 = (int)(float)((float)((float)(a3[3] - a3[1]) * v5) + (float)a3[1]);
 LABEL_20:
-      *(_DWORD *)(a1 + 12) = v6;
-      return a1;
+      a1->bottom = v7;
+      return (__int64)a1;
     case 4:
-      *(_DWORD *)a1 = (int)(float)((float)a3[2] - (float)((float)(a3[2] - *a3) * v3));
+      a1->left = (int)(float)((float)a3[2] - (float)((float)(a3[2] - *a3) * v3));
       break;
     case 5:
-      *(_DWORD *)a1 = (int)(float)((float)a3[2] - (float)((float)(a3[2] - *a3) * v3));
+      a1->left = (int)(float)((float)a3[2] - (float)((float)(a3[2] - *a3) * v3));
       goto LABEL_30;
   }
-  return a1;
+  return (__int64)a1;
 }

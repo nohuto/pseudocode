@@ -53,6 +53,6 @@ __int64 __fastcall CDesktopWallpaper::_ReadSlideshow(CDesktopWallpaper *this, st
       }
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)&v11);
+  SafeRelease<IViewSettings>((IUnknown *)&v11);
   return (unsigned int)v6;
 }

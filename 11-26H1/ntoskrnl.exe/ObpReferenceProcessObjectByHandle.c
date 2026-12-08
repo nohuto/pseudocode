@@ -28,7 +28,7 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
   struct _KTHREAD *CurrentThread; // r14
   __int64 *v12; // rbx
   __int64 v13; // r8
-  volatile signed __int64 *HandlePointer; // rbp
+  unsigned __int64 HandlePointer; // rbp
   int v15; // r8d
   __int64 *HandleExtraInfo; // rax
   int v17; // r9d
@@ -98,7 +98,7 @@ LABEL_19:
     }
   }
   while ( v13 != _InterlockedCompareExchange64(v12, v13 - 1, v13) );
-  HandlePointer = (volatile signed __int64 *)ExGetHandlePointer(v12);
+  HandlePointer = ExGetHandlePointer(v12);
   v15 = v12[1] & 0x1FFFFFF;
   if ( *(_DWORD *)(a3 + 4) )
   {
@@ -125,10 +125,10 @@ LABEL_9:
     v20 = v19;
   }
   *a7 = v20;
-  BugCheckParameter4 = _InterlockedIncrement64(HandlePointer);
+  BugCheckParameter4 = _InterlockedIncrement64((volatile signed __int64 *)HandlePointer);
   if ( BugCheckParameter4 <= 1 )
   {
-    KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)(HandlePointer + 6), 0x10uLL, BugCheckParameter4);
+    KeBugCheckEx(0x18u, 0LL, HandlePointer + 48, 0x10uLL, BugCheckParameter4);
   }
   _InterlockedIncrement64(v12);
   _InterlockedOr(v23, 0);
@@ -137,7 +137,7 @@ LABEL_9:
     ExfUnblockPushLock(a3 + 48, 0LL);
   }
   KeLeaveCriticalRegionThread((__int64)CurrentThread);
-  ObpTraceObjectReferenceIfActive((__int64)HandlePointer, 1LL, a5);
-  *a6 = (struct _KTHREAD *)(HandlePointer + 6);
+  ObpTraceObjectReferenceIfActive(HandlePointer, 1LL, a5);
+  *a6 = (struct _KTHREAD *)(HandlePointer + 48);
   return 0LL;
 }

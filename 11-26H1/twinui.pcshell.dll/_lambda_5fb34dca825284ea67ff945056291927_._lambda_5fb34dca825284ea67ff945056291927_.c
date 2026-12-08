@@ -16,7 +16,7 @@ __int64 __fastcall lambda_5fb34dca825284ea67ff945056291927_::_lambda_5fb34dca825
 {
   *(_QWORD *)a1 = a2;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    (__int64 *)(a1 + 8),
+    (HSTRING_HEADER *)(a1 + 8),
     a3);
   *(_BYTE *)(a1 + 16) = *a4;
   return a1;

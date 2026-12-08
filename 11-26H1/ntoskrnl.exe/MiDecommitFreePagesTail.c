@@ -158,7 +158,7 @@ void __fastcall MiDecommitFreePagesTail(__int64 a1)
         {
           do
           {
-            KeYieldProcessorEx((unsigned int *)&v28);
+            KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v28);
           }
           while ( *(__int64 *)(v21 + 24) < 0 );
         }

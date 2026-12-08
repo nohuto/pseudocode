@@ -22,7 +22,7 @@ void __fastcall VidMmUnmapViewOfAllocation(struct _VIDMM_LOCAL_ALLOC *a1, void *
   struct _VIDMM_LOCAL_ALLOC *v4; // r14
   __int64 v5; // r8
   _BYTE *v6; // rsi
-  int v7; // edx
+  __int64 v7; // rdx
   char v8; // al
   struct _EPROCESS *CurrentProcess; // rbx
   __int64 v10; // rcx
@@ -38,7 +38,7 @@ void __fastcall VidMmUnmapViewOfAllocation(struct _VIDMM_LOCAL_ALLOC *a1, void *
   v6 = (_BYTE *)(*(_QWORD *)a1 + 72LL);
   if ( (v5 & 0x100) == 0 || (*(_DWORD *)v6 & 0x80u) == 0 )
   {
-    v7 = **(_DWORD **)(v2 + 552);
+    v7 = **(unsigned int **)(v2 + 552);
     if ( (v7 & 8) == 0 && (v7 & 0x20000) == 0 )
     {
       if ( (*(_BYTE *)(v2 + 76) & 4) == 0 && (*(_DWORD *)(*(_QWORD *)a1 + 68LL) & 0x100) == 0 )
@@ -56,7 +56,7 @@ void __fastcall VidMmUnmapViewOfAllocation(struct _VIDMM_LOCAL_ALLOC *a1, void *
             }
             else
             {
-              CurrentProcess = (struct _EPROCESS *)PsGetCurrentProcess();
+              CurrentProcess = (struct _EPROCESS *)PsGetCurrentProcess(a1, v7, v5);
             }
             VidMmUnmapViewAsync(CurrentProcess, *(void **)(v2 + 400), a2);
           }

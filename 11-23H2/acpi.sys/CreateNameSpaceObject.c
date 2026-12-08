@@ -63,7 +63,7 @@ __int64 __fastcall CreateNameSpaceObject(
   _EX_RUNDOWN_REF *v25; // rcx
   char *v26; // rax
   unsigned __int8 *v27; // r15
-  unsigned __int8 v28; // al
+  __int64 v28; // rax
   __int64 v29; // rax
   __int64 v30; // rcx
   size_t v31; // rax
@@ -257,7 +257,7 @@ LABEL_72:
       {
         v39 = a3;
         v27 = v9;
-        if ( v28 == 94 )
+        if ( (_BYTE)v28 == 94 )
         {
           v29 = a3;
           v30 = a3;

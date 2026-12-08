@@ -25,7 +25,7 @@ __int64 __fastcall DesktopDictionary::ReadDesktops(DesktopDictionary *this, stru
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   v12 = 0LL;
-  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v12, (__int64 *)a2);
+  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v12, a2);
   if ( v4 < 0 )
   {
     v5 = 189LL;

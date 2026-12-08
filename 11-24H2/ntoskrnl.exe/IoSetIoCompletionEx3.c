@@ -83,7 +83,7 @@ __int64 __fastcall IoSetIoCompletionEx3(
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)MiniCompletionPacket, IsThreadRunning);
   }
   if ( a9 )
@@ -246,6 +246,6 @@ LABEL_20:
   }
 LABEL_52:
   _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-  KiExitDispatcher((unsigned __int64)CurrentPrcb, a8 != 0 ? 3 : 0, 1, v40, v39);
+  KiExitDispatcher(CurrentPrcb, a8 != 0 ? 3 : 0, 1, v40, v39);
   return v19;
 }

@@ -40,7 +40,7 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
 {
   RTL_SRWLOCK *v4; // r15
   int v5; // eax
-  __int64 *v6; // rax
+  struct IUnknown *v6; // rax
   _DWORD *v7; // rax
   __int64 v8; // r8
   __int64 *v9; // rax
@@ -53,7 +53,7 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   __int64 v16; // r8
   __int64 *v17; // rax
   __int64 *v18; // rax
-  _DWORD *v19; // rax
+  IUnknownVtbl *v19; // rax
   __int64 v20; // r8
   __int64 *v21; // rax
   __int64 *v22; // rax
@@ -98,7 +98,7 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   __int64 v61; // [rsp+40h] [rbp-C0h]
   __int64 v62; // [rsp+40h] [rbp-C0h]
   __int64 v63; // [rsp+40h] [rbp-C0h]
-  __int64 v64; // [rsp+40h] [rbp-C0h]
+  ULONG (__cdecl *v64)(IUnknown *); // [rsp+40h] [rbp-C0h]
   __int64 v65; // [rsp+40h] [rbp-C0h]
   const wchar_t *v66; // [rsp+48h] [rbp-B8h] BYREF
   struct IUnknown *v67; // [rsp+50h] [rbp-B0h] BYREF
@@ -107,8 +107,8 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   const wchar_t *v70; // [rsp+68h] [rbp-98h] BYREF
   __int64 v71; // [rsp+70h] [rbp-90h] BYREF
   __int128 v72; // [rsp+78h] [rbp-88h]
-  const wchar_t *v73; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v74; // [rsp+90h] [rbp-70h] BYREF
+  IUnknownVtbl *v73; // [rsp+88h] [rbp-78h] BYREF
+  IUnknownVtbl *v74; // [rsp+90h] [rbp-70h] BYREF
   __int64 v75[2]; // [rsp+98h] [rbp-68h] BYREF
   __int64 v76[2]; // [rsp+A8h] [rbp-58h] BYREF
   __int64 v77[2]; // [rsp+B8h] [rbp-48h] BYREF
@@ -121,8 +121,8 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   __int128 v84; // [rsp+108h] [rbp+8h]
   wil::details::in1diag3 *retaddr; // [rsp+168h] [rbp+68h]
   _DWORD *v86; // [rsp+170h] [rbp+70h] BYREF
-  _DWORD *v87; // [rsp+178h] [rbp+78h] BYREF
-  __int64 (__fastcall ***v88)(_QWORD, void *, __int64 *); // [rsp+180h] [rbp+80h] BYREF
+  struct IUnknown v87; // [rsp+178h] [rbp+78h] BYREF
+  __int64 (__fastcall ***v88)(_QWORD, void *, IUnknownVtbl **); // [rsp+180h] [rbp+80h] BYREF
   __int64 v89; // [rsp+188h] [rbp+88h] BYREF
 
   v4 = (RTL_SRWLOCK *)((char *)this + 88);
@@ -143,10 +143,10 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
       (const char *)(unsigned int)v5,
       v54);
   }
-  v6 = (__int64 *)wil::convert_from_abi<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>(
-                    (winrt *)&v66,
-                    v67);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 18, v6);
+  v6 = (struct IUnknown *)wil::convert_from_abi<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>(
+                            (winrt *)&v66,
+                            v67);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 18, v6);
   if ( v66 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v66);
@@ -218,7 +218,7 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   }
   winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v69);
   *(_QWORD *)&v58 = (char *)this - 40;
-  *((_QWORD *)&v58 + 1) = &winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnArrangedWindowResizeStarted;
+  *((_QWORD *)&v58 + 1) = winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnArrangedWindowResizeStarted;
   LODWORD(v63) = 0;
   HIDWORD(v63) = DWORD1(v72);
   v15 = operator new(40LL);
@@ -254,19 +254,19 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   *((_QWORD *)&v59 + 1) = winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnWindowMigrationEvent;
   LODWORD(v64) = 0;
   HIDWORD(v64) = DWORD1(v72);
-  v19 = operator new(40LL);
-  v87 = v19;
-  v19[2] = 1;
-  *((_OWORD *)v19 + 1) = v59;
-  *((_QWORD *)v19 + 4) = v64;
+  v19 = (IUnknownVtbl *)operator new(40LL);
+  v87.lpVtbl = v19;
+  LODWORD(v19->AddRef) = 1;
+  *(_OWORD *)&v19->Release = v59;
+  v19[1].AddRef = v64;
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  *(_QWORD *)v19 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2,winrt::Windows::Internal::Shell::WindowManagementEvents::WindowMigrationEventArgs>,_lambda_c7a9510fbc921a07afc077ee6cc41707_>::`vftable';
-  v73 = (const wchar_t *)v19;
+  v19->QueryInterface = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))&winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2,winrt::Windows::Internal::Shell::WindowManagementEvents::WindowMigrationEventArgs>,_lambda_c7a9510fbc921a07afc077ee6cc41707_>::`vftable';
+  v73 = v19;
   v21 = winrt::impl::consume_Windows_Internal_Shell_WindowManagementEvents_IWindowManagementEvents2<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>::WindowMigrationEvent(
           (__int64 (__fastcall ****)(__int64, const wchar_t *, __int64 *))this + 18,
           v78,
           v20,
-          &v73);
+          (const wchar_t **)&v73);
   __4__event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BHI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)this + 69,
     v21);
@@ -440,7 +440,7 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
       v55);
   }
   v88 = 0LL;
-  v39 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 (__fastcall ****)(_QWORD, void *, __int64 *)))a2->lpVtbl->QueryService)(
+  v39 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 (__fastcall ****)(_QWORD, void *, IUnknownVtbl **)))a2->lpVtbl->QueryService)(
           a2,
           &GUID_91adc416_4c36_457e_9bab_7e545e723826,
           &GUID_91adc416_4c36_457e_9bab_7e545e723826,
@@ -464,14 +464,14 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
             &winrt::impl::guid_v<winrt::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistController>,
             &v74);
     winrt::check_hresult((signed int *)&v86, v53, &v83);
-    v87 = (_DWORD *)v74;
+    v87.lpVtbl = v74;
   }
   else
   {
-    v87 = 0LL;
+    v87.lpVtbl = 0LL;
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, (__int64 *)&v87);
-  if ( v87 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 19, &v87);
+  if ( v87.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v87);
   }

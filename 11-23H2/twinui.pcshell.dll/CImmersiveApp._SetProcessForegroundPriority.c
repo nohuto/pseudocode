@@ -31,10 +31,10 @@ int __fastcall CImmersiveApp::_SetProcessForegroundPriority(__int64 a1, int a2, 
   result = NtSetInformationProcess(a3, ProcessForegroundInformation, &ProcessInformation, 1u) | 0x10000000;
   if ( result < 0 )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 2u )
     {
       LOBYTE(v5) = a2 == 0;
-      return WPP_SF_lDqd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, v12, v5, ProcessId, a5, result);
+      return WPP_SF_lDqd(WPP_GLOBAL_Control->Logger, 0x11u, v12, v5, ProcessId, a5, result);
     }
   }
   else

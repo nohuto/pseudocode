@@ -33,14 +33,14 @@ __int64 __fastcall ContentManagement::SendMessageToAppServiceConnection(
 
   v19 = 0LL;
   v5 = *(__int64 (__fastcall **)(ContentManagement *, struct Windows::ApplicationModel::AppService::IAppServiceConnection *, _QWORD))(*(_QWORD *)this + 88LL);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v19);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v19);
   v6 = v5(this, a2, &v19);
   v7 = v6;
   if ( v6 >= 0 )
   {
     v18 = 0LL;
     v8 = v19;
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v18);
     v7 = WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::ApplicationModel::AppService::AppServiceResponse *>,Windows::Foundation::IAsyncOperation<Windows::ApplicationModel::AppService::AppServiceResponse *>>(
            v8,
            v9,
@@ -61,7 +61,7 @@ __int64 __fastcall ContentManagement::SendMessageToAppServiceConnection(
       {
         if ( !(_DWORD)v17 )
         {
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v18);
           v7 = 0;
           goto LABEL_13;
         }
@@ -75,7 +75,7 @@ __int64 __fastcall ContentManagement::SendMessageToAppServiceConnection(
           (unsigned __int64)"AppServiceResponseStatus: %d",
           v15);
 LABEL_12:
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v18);
         goto LABEL_13;
       }
       v12 = (unsigned int)v11;
@@ -94,6 +94,6 @@ LABEL_12:
     (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementservice.cpp",
     (const char *)(unsigned int)v6);
 LABEL_13:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v19);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v19);
   return (unsigned int)v7;
 }

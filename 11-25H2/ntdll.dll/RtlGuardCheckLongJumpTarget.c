@@ -27,7 +27,7 @@ NTSTATUS RtlGuardCheckLongJumpTarget(PVOID PcValue, BOOL IsFastFail, PBOOL IsLon
 
   v4 = IsFastFail;
   Key = 0;
-  if ( qword_1801F0508 && (dword_1801F04EC & 1) == 0 )
+  if ( LdrSystemDllInitBlock.CfgBitMap && (LdrSystemDllInitBlock.Flags & 1) == 0 )
   {
     v6 = 0;
     *(_OWORD *)BaseOfImage = 0LL;

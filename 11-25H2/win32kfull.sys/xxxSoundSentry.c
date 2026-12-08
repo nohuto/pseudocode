@@ -44,19 +44,23 @@ __int64 __fastcall xxxSoundSentry(__int64 a1, __int64 a2)
   __int64 v21; // rax
   HWND v22; // rax
   Gre::Base *DCEx; // rbx
-  __int128 v24; // xmm6
-  __int64 v25; // rdx
-  __int64 v26; // rcx
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int128 v26; // xmm6
+  __int64 v27; // rdx
+  __int64 v28; // rcx
   HWND DesktopWindow; // rax
-  HDC v28; // rdx
-  HDC v29; // rax
   __int64 v30; // rdx
-  __m128i v31; // xmm0
-  __int64 v32; // rdx
+  __int64 v31; // rcx
+  HDC v32; // rdx
+  HDC v33; // rax
+  __int64 v34; // rdx
+  __m128i v35; // xmm0
+  __int64 v36; // rdx
   __m128i BugCheckParameter3; // [rsp+30h] [rbp-40h] BYREF
-  int v34[4]; // [rsp+40h] [rbp-30h] BYREF
+  int v38[4]; // [rsp+40h] [rbp-30h] BYREF
 
-  *(_OWORD *)v34 = 0LL;
+  *(_OWORD *)v38 = 0LL;
   UserSessionState = W32GetUserSessionState(a1, a2);
   v6 = *(unsigned int *)(W32GetUserSessionState(v4, v3) + 22132);
   if ( (v6 & 1) == 0 )
@@ -104,56 +108,56 @@ LABEL_3:
           case 1:
             Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(&BugCheckParameter3, (__int64)v12);
             xxxFlashWindow((struct tagWND *)v12, 3LL, 0);
-            Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>(BugCheckParameter3.m128i_i64, v32);
+            Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>(BugCheckParameter3.m128i_i64, v36);
             return 1LL;
           case 2:
             if ( (unsigned int)IsWindowDesktopComposed((__int64)v12) )
             {
-              *(_OWORD *)v34 = *(_OWORD *)(*((_QWORD *)v12 + 5) + 88LL);
-              LogicalToPhysicalDPIRect((__int64)v34, (__int64)v34, *(unsigned int *)(*((_QWORD *)v12 + 5) + 288LL), 0LL);
-              v24 = *(_OWORD *)v34;
-              *(_OWORD *)(W32GetUserSessionState(v26, v25) + 22204) = v24;
+              *(_OWORD *)v38 = *(_OWORD *)(*((_QWORD *)v12 + 5) + 88LL);
+              LogicalToPhysicalDPIRect((__int64)v38, (__int64)v38, *(unsigned int *)(*((_QWORD *)v12 + 5) + 288LL), 0LL);
+              v26 = *(_OWORD *)v38;
+              *(_OWORD *)(W32GetUserSessionState(v28, v27) + 22204) = v26;
               DesktopWindow = (HWND)GetDesktopWindow((__int64)v12);
               DCEx = (Gre::Base *)_GetDCEx(DesktopWindow, 0LL, 3u);
               GreEnableAppContainerRestriction(0);
-              UserSessionSwitchLeaveCrit();
-              GrePatBlt(DCEx, v34[0], v34[1], v34[2] - v34[0], v34[3] - v34[1], 5570569);
+              UserSessionSwitchLeaveCrit(v31, v30);
+              GrePatBlt(DCEx, v38[0], v38[1], v38[2] - v38[0], v38[3] - v38[1], 5570569);
               goto LABEL_21;
             }
-            v29 = _GetDCEx(v12, 0LL, 0x10001u);
-            v30 = *((_QWORD *)v12 + 5);
-            DCEx = (Gre::Base *)v29;
-            if ( (*(_WORD *)(v30 + 42) & 0x2FFF) == 0x29D )
+            v33 = _GetDCEx(v12, 0LL, 0x10001u);
+            v34 = *((_QWORD *)v12 + 5);
+            DCEx = (Gre::Base *)v33;
+            if ( (*(_WORD *)(v34 + 42) & 0x2FFF) == 0x29D )
             {
-              v31 = *GetPrimaryMonitorRect(&BugCheckParameter3, v30);
+              v35 = *GetPrimaryMonitorRect(&BugCheckParameter3, v34);
             }
             else
             {
-              v31 = *(__m128i *)(v30 + 88);
+              v35 = *(__m128i *)(v34 + 88);
             }
-            v34[2] = v31.m128i_i32[2] - v31.m128i_i32[0];
-            v34[3] = v31.m128i_i32[3] - v31.m128i_i32[1];
-            v34[1] = 0;
-            v34[0] = 0;
-            GreDPtoLP(DCEx, (__int64)v34);
+            v38[2] = v35.m128i_i32[2] - v35.m128i_i32[0];
+            v38[3] = v35.m128i_i32[3] - v35.m128i_i32[1];
+            v38[1] = 0;
+            v38[0] = 0;
+            GreDPtoLP(DCEx, (__int64)v38);
             GreEnableAppContainerRestriction(0);
 LABEL_27:
-            GrePatBlt(DCEx, v34[0], v34[1], v34[2] - v34[0], v34[3] - v34[1], 5570569);
+            GrePatBlt(DCEx, v38[0], v38[1], v38[2] - v38[0], v38[3] - v38[1], 5570569);
             goto LABEL_22;
           case 3:
             v22 = (HWND)GetDesktopWindow((__int64)v12);
             DCEx = (Gre::Base *)_GetDCEx(v22, 0LL, 3u);
-            *(__m128i *)v34 = *GetScreenRectForDpi(&BugCheckParameter3, 0LL);
+            *(__m128i *)v38 = *GetScreenRectForDpi(&BugCheckParameter3, 0LL);
             GreEnableAppContainerRestriction(0);
             if ( (unsigned int)IsWindowDesktopComposed((__int64)v12) )
             {
-              UserSessionSwitchLeaveCrit();
-              GrePatBlt(DCEx, v34[0], v34[1], v34[2] - v34[0], v34[3] - v34[1], 5570569);
+              UserSessionSwitchLeaveCrit(v25, v24);
+              GrePatBlt(DCEx, v38[0], v38[1], v38[2] - v38[0], v38[3] - v38[1], 5570569);
 LABEL_21:
               EnterCrit(1LL, 0LL);
 LABEL_22:
               GreEnableAppContainerRestriction(1);
-              _ReleaseDC((HWND)DCEx, v28);
+              _ReleaseDC((HWND)DCEx, v32);
               return 1LL;
             }
             goto LABEL_27;

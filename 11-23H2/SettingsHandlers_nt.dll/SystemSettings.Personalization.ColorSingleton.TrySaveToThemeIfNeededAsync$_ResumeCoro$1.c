@@ -17,7 +17,7 @@
 // Hidden C++ exception states: #wind=3 #try_helpers=2
 void __fastcall SystemSettings::Personalization::ColorSingleton::TrySaveToThemeIfNeededAsync__ResumeCoro_1(__int64 a1)
 {
-  WCHAR *v2; // rdx
+  IMAGE_DOS_HEADER *v2; // rdx
   winrt::Windows::Foundation::IUnknown *v3; // rax
   char v4; // r14
 

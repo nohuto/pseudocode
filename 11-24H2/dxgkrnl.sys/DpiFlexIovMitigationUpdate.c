@@ -33,7 +33,7 @@ __int64 __fastcall DpiFlexIovMitigationUpdate(
   {
     if ( a4 >= 8 && a3 && a6 >= 0x2C && a5 )
     {
-      if ( (unsigned int)DpiFdoGetVirtualGpuType((__int64)a2) )
+      if ( (unsigned int)DpiFdoGetVirtualGpuType(a2) )
       {
         WdLogSingleEntry0(3LL);
         result = 3221225659LL;

@@ -41,7 +41,7 @@ __int64 __fastcall VfBuildScatterGatherListEx(
     _InterlockedIncrement((volatile signed __int32 *)&AdapterInformationInternal[12].Flink + 1);
     _InterlockedIncrement((volatile signed __int32 *)&AdapterInformationInternal[12].Blink);
     VERIFY_BUFFER_LOCKED((ULONG_PTR)a4);
-    v11 = ViCheckMdlLength(a4, a5, a6);
+    v11 = ViCheckMdlLength((PMDL)a4, a5, a6);
     if ( v11 )
     {
       v12 = v11;

@@ -19,7 +19,7 @@ __int64 __fastcall CGlobalStore::GetMsv10Package(CGlobalStore *this, unsigned in
   int v7; // edi
   __int64 v8; // rax
   int v9; // esi
-  CUser *v10; // r10
+  WPP_TRACE_CONTROL_BLOCK *v10; // r10
   unsigned __int16 v11; // dx
   _BYTE v13[4]; // [rsp+40h] [rbp-98h] BYREF
   unsigned int v14; // [rsp+44h] [rbp-94h]
@@ -51,15 +51,15 @@ __int64 __fastcall CGlobalStore::GetMsv10Package(CGlobalStore *this, unsigned in
   if ( v5 )
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 4) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_36;
     }
     v11 = 15;
 LABEL_35:
-    WPP_SF_l(*((_QWORD *)v10 + 2), v11, (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids, v5);
+    WPP_SF_l(v10->Logger, v11, (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids, v5);
     goto LABEL_36;
   }
   RtlInitString(&DestinationString, "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0");
@@ -69,9 +69,9 @@ LABEL_35:
     v5 = RtlNtStatusToDosError(v6);
     v14 = v5;
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 4) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_36;
     }
@@ -130,9 +130,9 @@ LABEL_35:
   v5 = RtlNtStatusToDosError(v9);
   v14 = v5;
   v10 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     v11 = 17;
     goto LABEL_35;

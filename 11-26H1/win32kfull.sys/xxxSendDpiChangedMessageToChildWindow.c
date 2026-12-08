@@ -13,14 +13,14 @@
 __int64 __fastcall xxxSendDpiChangedMessageToChildWindow(HWND a1, int a2)
 {
   __int64 v3; // rax
-  struct tagWND *v4; // rbx
+  _SLIST_HEADER **v4; // rbx
   __int64 v5; // rcx
   int v6; // eax
   __int64 v7; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+40h] [rbp-18h] BYREF
 
   v3 = HMValidateHandleNoSecure((int)a1, 1);
-  v4 = (struct tagWND *)v3;
+  v4 = (_SLIST_HEADER **)v3;
   if ( !v3 )
   {
     return 0LL;
@@ -39,7 +39,7 @@ __int64 __fastcall xxxSendDpiChangedMessageToChildWindow(HWND a1, int a2)
   xxxSendMessage(v4, 739 - (unsigned int)(a2 != 0), 0LL, 0LL);
   if ( a2 )
   {
-    xxxSetWindowPos(v4, 0, 0, 55);
+    xxxSetWindowPos((struct tagWND *)v4, 0LL, 0, 0, 0, 0, 55);
   }
   Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v7);
   return 1LL;

@@ -6,7 +6,7 @@
  *     <none>
  */
 
-bool __fastcall ObpParseComponentName(__int16 *a1, _OWORD *a2)
+bool __fastcall ObpParseComponentName(__int16 *a1, UNICODE_STRING *a2)
 {
   __int16 v3; // dx
   _WORD *v4; // rax
@@ -24,7 +24,7 @@ bool __fastcall ObpParseComponentName(__int16 *a1, _OWORD *a2)
       *a1 = v3 - 2;
     }
   }
-  *a2 = *(_OWORD *)a1;
+  *a2 = *(UNICODE_STRING *)a1;
   for ( i = *a1; i; *a1 = i )
   {
     v6 = (_WORD *)*((_QWORD *)a1 + 1);
@@ -35,7 +35,7 @@ bool __fastcall ObpParseComponentName(__int16 *a1, _OWORD *a2)
     i -= 2;
     *((_QWORD *)a1 + 1) = v6 + 1;
   }
-  *(_WORD *)a2 -= i;
-  a1[1] -= *(_WORD *)a2;
-  return *(_WORD *)a2 != 0;
+  a2->Length -= i;
+  a1[1] -= a2->Length;
+  return a2->Length != 0;
 }

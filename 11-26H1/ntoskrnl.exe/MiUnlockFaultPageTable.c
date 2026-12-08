@@ -76,7 +76,7 @@ LABEL_8:
             v13 = (volatile signed __int32 *)(v12 + 4LL * (((unsigned int)v8 >> 3) & 0x1FF));
             if ( (*v13 & 0x3FFFFFFF) != 0 )
             {
-              if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+              if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
               {
                 _InterlockedAnd(v13, 0xBFFFFFFF);
                 _InterlockedDecrement(v13);
@@ -92,7 +92,7 @@ LABEL_8:
               {
                 KeBugCheckEx(0x10u, (ULONG_PTR)v13, 0x100uLL, 0LL, 0LL);
               }
-              if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+              if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
               {
                 *v13 = 0;
               }

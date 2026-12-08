@@ -27,7 +27,7 @@ void __fastcall Win32AppStateManager::TerminateApp(__int64 a1, _WORD *a2, int a3
   __int64 v7; // r8
   char v8; // bl
   __int64 v9; // rcx
-  __int64 *v10; // r15
+  RTL_SRWLOCK *v10; // r15
   __int64 *v11; // rax
   __int64 v12; // rcx
   __int64 v13; // rbx
@@ -35,7 +35,7 @@ void __fastcall Win32AppStateManager::TerminateApp(__int64 a1, _WORD *a2, int a3
   __int64 v15; // rdx
   __int64 v16; // rcx
   __int64 v17; // rsi
-  __int64 (__fastcall *v18)(__int64, __int64, __int64, __int64 *); // rdi
+  __int64 (__fastcall *v18)(__int64, __int64, __int64, RTL_SRWLOCK *); // rdi
   int v19; // eax
   _DWORD *v20; // rcx
   __int64 v21; // r9
@@ -65,7 +65,7 @@ void __fastcall Win32AppStateManager::TerminateApp(__int64 a1, _WORD *a2, int a3
       (__int64)&v28,
       v27,
       &v26);
-    v10 = (__int64 *)(a1 + 152);
+    v10 = (RTL_SRWLOCK *)(a1 + 152);
     if ( !*(_QWORD *)(a1 + 152) )
     {
       v11 = wil::com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>::com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>(
@@ -95,7 +95,7 @@ void __fastcall Win32AppStateManager::TerminateApp(__int64 a1, _WORD *a2, int a3
         wil::com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>::~com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>(&v28);
       }
       v17 = *(_QWORD *)(a1 + 144);
-      v18 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64 *))(*(_QWORD *)v17 + 48LL);
+      v18 = *(__int64 (__fastcall **)(__int64, __int64, __int64, RTL_SRWLOCK *))(*(_QWORD *)v17 + 48LL);
       wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(v10);
       v19 = v18(v17, v26, v13, v10);
       if ( v19 < 0 )

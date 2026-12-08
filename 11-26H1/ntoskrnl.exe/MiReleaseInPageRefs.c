@@ -13,7 +13,7 @@ void __fastcall MiReleaseInPageRefs(ULONG_PTR BugCheckParameter2)
 {
   ULONG_PTR v2; // rcx
   __int64 *SubsectionFromPte; // rax
-  unsigned int v4; // [rsp+40h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v4; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = 48 * (*(_QWORD *)(BugCheckParameter2 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
   if ( (*(_QWORD *)(v2 + 24) & 0x4000000000000000LL) != 0 )
@@ -21,7 +21,7 @@ void __fastcall MiReleaseInPageRefs(ULONG_PTR BugCheckParameter2)
     KeBugCheckEx(0x1Au, 0x61950uLL, BugCheckParameter2, v2, *(_QWORD *)(v2 + 24) & 0x3FFFFFFFFFFFFFFFLL);
   }
   MiLockAndDecrementShareCount(v2, 2);
-  v4 = 0;
+  v4.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 + 24), 0x3FuLL) )
   {
     do

@@ -59,7 +59,7 @@ void __fastcall CDefView::_ReleaseCurrentCollection(CDefViewSink **this)
     }
     ((void (__fastcall *)(IUnknown *, _QWORD))(*v4)->lpVtbl[5].QueryInterface)(*v4, *((unsigned int *)this + 332));
     IUnknown_SetSite(*v4, 0LL);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 164);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 164);
     CDefView::_FireCountDoneEnd((CDefView *)this);
     if ( v10 )
     {

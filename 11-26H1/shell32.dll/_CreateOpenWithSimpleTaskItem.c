@@ -26,12 +26,12 @@ __int64 __fastcall _CreateOpenWithSimpleTaskItem(
         struct CSimpleTaskItem **a6,
         unsigned int *a7)
 {
-  const unsigned __int16 *v9; // r15
+  unsigned __int16 *v9; // r15
   int v10; // eax
   int Error; // ebx
   HMENU PopupMenu; // rdi
-  unsigned int MenuDefaultItem; // eax
-  unsigned int v14; // r14d
+  UINT MenuDefaultItem; // eax
+  UINT v14; // r14d
   int v15; // eax
   WCHAR *p_pszIconFile; // rcx
   struct CSimpleTaskItem *v17; // rax
@@ -91,7 +91,7 @@ __int64 __fastcall _CreateOpenWithSimpleTaskItem(
           Error = _GetMenuItemString(PopupMenu, MenuDefaultItem, (unsigned __int16 **)&pv);
           if ( Error >= 0 )
           {
-            ContextMenu_GetCommandStringHelp((__int64 *)punk[0], v14 - 1, v23, 100);
+            ContextMenu_GetCommandStringHelp(punk[0], v14 - 1, v23, 100);
             pszIconFile = 0;
             memset_0(v25, 0, 0x21AuLL);
             if ( ((int (__fastcall *)(IUnknown *, _QWORD, __int64))punk[0]->lpVtbl[1].Release)(punk[0], v14 - 1, 20LL) >= 0 )

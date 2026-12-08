@@ -8,10 +8,10 @@
  *     RawEndOperation
  */
 
-__int64 __fastcall RawQueryInformation(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall RawQueryInformation(__int64 a1, IRP *a2, __int64 a3)
 {
   unsigned int v6; // ebx
-  __int64 v8; // rdx
+  ULONG_PTR v8; // rdx
 
   if ( RawBeginOperation(a1, *(_QWORD *)(a3 + 48)) )
   {
@@ -20,7 +20,7 @@ __int64 __fastcall RawQueryInformation(__int64 a1, __int64 a2, __int64 a3)
       v8 = 8LL;
       if ( *(_DWORD *)(a3 + 8) >= 8u )
       {
-        **(_QWORD **)(a2 + 24) = *(_QWORD *)(*(_QWORD *)(a3 + 48) + 104LL);
+        *(_QWORD *)a2->AssociatedIrp.MasterIrp = *(_QWORD *)(*(_QWORD *)(a3 + 48) + 104LL);
         *(_DWORD *)(a3 + 8) -= 8;
         v6 = 0;
       }
@@ -29,7 +29,7 @@ __int64 __fastcall RawQueryInformation(__int64 a1, __int64 a2, __int64 a3)
         v6 = -2147483643;
         v8 = 0LL;
       }
-      *(_QWORD *)(a2 + 56) = v8;
+      a2->IoStatus.Information = v8;
     }
     else
     {
@@ -41,7 +41,7 @@ __int64 __fastcall RawQueryInformation(__int64 a1, __int64 a2, __int64 a3)
   {
     v6 = -1073741202;
   }
-  *(_DWORD *)(a2 + 48) = v6;
-  IofCompleteRequest((PIRP)a2, 1);
+  a2->IoStatus.Status = v6;
+  IofCompleteRequest(a2, 1);
   return v6;
 }

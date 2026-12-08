@@ -20,7 +20,7 @@ void __fastcall MiReplicatePteChangeToProcess(__int64 a1, unsigned __int64 a2)
   ULONG_PTR v7; // rax
   volatile __int64 v8; // rbx
 
-  v4 = MI_GET_DIRECTORY_FRAME_FROM_PROCESS_PDE(a1, a2);
+  v4 = MI_GET_DIRECTORY_FRAME_FROM_PROCESS_PDE((PEPROCESS)a1, a2);
   v5 = MiMapPageInHyperSpaceWorker(v4, 0LL, 0x80000000);
   v6 = (volatile __int64 *)(v5 + 8 * ((a2 >> 3) & 0x1FF));
   v7 = MI_READ_PTE_LOCK_FREE(a2);

@@ -26,7 +26,7 @@ LABEL_7:
   {
     return 3221225473LL;
   }
-  v7 = RtlLookupImageSectionByName((__int64)OutHeaders, ".drt");
+  v7 = RtlLookupImageSectionByName(OutHeaders, ".drt");
   if ( !v7 )
   {
     *a2 = 0LL;

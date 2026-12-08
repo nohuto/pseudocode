@@ -88,7 +88,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardMan
     v23[0] = off_18079CC00;
     v23[13] = v23;
     v8 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-           v19,
+           (HSTRING_HEADER *)v19,
            (__int64)this - 8,
            (__int64)&v14,
            (__int64)v15);

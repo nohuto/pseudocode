@@ -99,34 +99,33 @@ __int64 __fastcall xxxEndDeferWindowPosEx(struct tagSMWP *a1, int a2)
   struct tagWND *v55; // rdx
   __int64 v56; // rdx
   __int64 v57; // rcx
-  __int64 v58; // r8
-  Gre::Base *v60; // rcx
-  __int64 v61; // rcx
+  Gre::Base *v59; // rcx
+  __int64 v60; // rcx
   ULONG_PTR BugCheckParameter2[2]; // [rsp+30h] [rbp-69h] BYREF
-  __int64 v63; // [rsp+40h] [rbp-59h]
-  __int64 v64; // [rsp+48h] [rbp-51h]
-  ULONG_PTR v65[2]; // [rsp+50h] [rbp-49h] BYREF
-  struct tagTHREADINFO *v66; // [rsp+60h] [rbp-39h]
+  __int64 v62; // [rsp+40h] [rbp-59h]
+  __int64 v63; // [rsp+48h] [rbp-51h]
+  ULONG_PTR v64[2]; // [rsp+50h] [rbp-49h] BYREF
+  struct tagTHREADINFO *v65; // [rsp+60h] [rbp-39h]
   ULONG_PTR BugCheckParameter3[3]; // [rsp+68h] [rbp-31h] BYREF
-  ULONG_PTR v68[2]; // [rsp+80h] [rbp-19h] BYREF
-  _BYTE v69[96]; // [rsp+90h] [rbp-9h] BYREF
-  int v70; // [rsp+100h] [rbp+67h]
-  int v71; // [rsp+110h] [rbp+77h] BYREF
-  int v72; // [rsp+118h] [rbp+7Fh]
+  ULONG_PTR v67[2]; // [rsp+80h] [rbp-19h] BYREF
+  _BYTE v68[96]; // [rsp+90h] [rbp-9h] BYREF
+  int v69; // [rsp+100h] [rbp+67h]
+  int v70; // [rsp+110h] [rbp+77h] BYREF
+  int v71; // [rsp+118h] [rbp+7Fh]
 
-  v71 = 0;
+  v70 = 0;
   v4 = 0;
   v6 = PtiCurrent();
-  v70 = 0;
+  v69 = 0;
   if ( !*((_DWORD *)a1 + 7) )
   {
     goto LABEL_94;
   }
-  if ( !(unsigned int)ValidateSmwp(a1, &v71) )
+  if ( !(unsigned int)ValidateSmwp(a1, &v70) )
   {
     goto LABEL_94;
   }
-  v63 = -1LL;
+  v62 = -1LL;
   BugCheckParameter3[2] = 0LL;
   *(_OWORD *)BugCheckParameter2 = 0LL;
   ValidWindowPos = (__int64 *)FindValidWindowPos(a1);
@@ -139,9 +138,9 @@ __int64 __fastcall xxxEndDeferWindowPosEx(struct tagSMWP *a1, int a2)
   {
     goto LABEL_94;
   }
-  v65[1] = 0LL;
-  v65[0] = -1LL;
-  Win32HMThreadLockBase<tagWND,0,1>::ManualLock<void>(v65, (__int64)v8);
+  v64[1] = 0LL;
+  v64[0] = -1LL;
+  Win32HMThreadLockBase<tagWND,0,1>::ManualLock<void>(v64, (__int64)v8);
   v10 = 0;
   if ( *((int *)a1 + 7) > 0 )
   {
@@ -179,21 +178,21 @@ LABEL_30:
     if ( (*((_DWORD *)a1 + 6) & 2) != 0 )
     {
       HMLockObject((__int64)a1);
-      if ( v63 != -1 )
+      if ( v62 != -1 )
       {
         BugCheckParameter4 = PtiCurrent();
         KeBugCheckEx(0x164u, 0x12uLL, (ULONG_PTR)BugCheckParameter2, (ULONG_PTR)a1, (ULONG_PTR)BugCheckParameter4);
       }
       v24 = PtiCurrent();
       v4 = 1;
-      v70 = 1;
+      v69 = 1;
       BugCheckParameter2[0] = *((_QWORD *)v24 + 47);
       *((_QWORD *)v24 + 47) = BugCheckParameter2;
       v25 = (void (__fastcall *)(__int64, __int64))UnrefAndDestroySMWP;
     }
     else
     {
-      if ( v63 != -1 )
+      if ( v62 != -1 )
       {
         v26 = PtiCurrent();
         KeBugCheckEx(0x164u, 0x12uLL, (ULONG_PTR)BugCheckParameter2, (ULONG_PTR)a1, (ULONG_PTR)v26);
@@ -204,13 +203,13 @@ LABEL_30:
       v25 = DestroySMWP;
     }
     ++*((_DWORD *)v6 + 334);
-    v63 = (__int64)v25;
+    v62 = (__int64)v25;
     BugCheckParameter2[1] = (ULONG_PTR)a1;
     *((_DWORD *)a1 + 6) |= 4u;
-    CDwmSwpNotifyBatch::CDwmSwpNotifyBatch((CDwmSwpNotifyBatch *)v69, a1);
+    CDwmSwpNotifyBatch::CDwmSwpNotifyBatch((CDwmSwpNotifyBatch *)v68, a1);
     v28 = 0LL;
     v29 = 0;
-    v64 = 0LL;
+    v63 = 0LL;
     if ( *((int *)a1 + 7) > 0 )
     {
       while ( 1 )
@@ -227,12 +226,12 @@ LABEL_30:
         v28 += 168LL;
         if ( v29 >= *((_DWORD *)a1 + 7) )
         {
-          v28 = v64;
+          v28 = v63;
           goto LABEL_42;
         }
       }
       v28 = v30;
-      v64 = v30;
+      v63 = v30;
     }
 LABEL_42:
     if ( (unsigned int)xxxCalcValidRects(a1) )
@@ -244,11 +243,11 @@ LABEL_42:
       }
       Win32HM_LockIntoThread<1>((__int64)v6, (__int64)v32, (__int64 *)BugCheckParameter3);
       v33 = *((_DWORD *)v6 + 234);
-      v72 = v33;
-      v66 = *(struct tagTHREADINFO **)(W32GetUserSessionState(v35, v34) + 20072);
+      v71 = v33;
+      v65 = *(struct tagTHREADINFO **)(W32GetUserSessionState(v35, v34) + 20072);
       valid = zzzBltValidBits((__int64)a1, v36);
-      v39 = (valid & 1) != 0 ? v71 : 0;
-      v71 = v39;
+      v39 = (valid & 1) != 0 ? v70 : 0;
+      v70 = v39;
       if ( (valid & 2) != 0 )
       {
         GenerateMouseMove(0LL);
@@ -273,7 +272,7 @@ LABEL_42:
                 v45 = (struct tagDESKTOP **)v44;
                 if ( v44 )
                 {
-                  Win32HM_LockIntoThread<0>((__int64)v6, v44, v68);
+                  Win32HM_LockIntoThread<0>((__int64)v6, v44, v67);
                   v46 = *((_QWORD *)a1 + 5);
                   if ( (*(_DWORD *)(v41 + v46 + 32) & 0x10000000) != 0 )
                   {
@@ -313,18 +312,18 @@ LABEL_42:
                     }
                     PostIAMShellHookMessage(v51, *(_QWORD *)(v41 + v49));
                   }
-                  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v68, v49);
+                  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v67, v49);
                 }
               }
             }
           }
           while ( v40 );
-          v39 = v71;
-          v33 = v72;
+          v39 = v70;
+          v33 = v71;
         }
-        v28 = v64;
+        v28 = v63;
       }
-      if ( v6 == v66 && v33 && !*((_DWORD *)v6 + 234) && !(unsigned int)IsImmersiveAppRestricted(*((_QWORD *)v6 + 57)) )
+      if ( v6 == v65 && v33 && !*((_DWORD *)v6 + 234) && !(unsigned int)IsImmersiveAppRestricted(*((_QWORD *)v6 + 57)) )
       {
         tagTHREADINFO::SetForegroundActivate((__int64)v6, 16LL);
       }
@@ -357,20 +356,20 @@ LABEL_42:
         }
       }
       xxxSendChangedMsgs(a1, (__int64)v54);
-      v4 = v70;
+      v4 = v69;
     }
-    CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v69, v31);
+    CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v68, v31);
     if ( (*((_DWORD *)v6 + 334))-- == 1 )
     {
-      GreLockVisRgn(v57, v56, v58);
-      GreClientRgnUpdatedStable(v60);
-      GreUnlockVisRgn(v61);
+      GreLockVisRgn(v57, v56);
+      GreClientRgnUpdatedStable(v59);
+      GreUnlockVisRgn(v60);
     }
-    Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(v65, v56);
-    if ( v63 != -1 )
+    Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(v64, v56);
+    if ( v62 != -1 )
     {
       *((_QWORD *)PtiCurrent() + 47) = BugCheckParameter2[0];
-      v63 = -1LL;
+      v62 = -1LL;
     }
     if ( v4 )
     {
@@ -401,8 +400,8 @@ LABEL_94:
     }
     goto LABEL_30;
   }
-  Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(v65, v19);
-  if ( v63 != -1 )
+  Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(v64, v19);
+  if ( v62 != -1 )
   {
     *((_QWORD *)PtiCurrent() + 47) = BugCheckParameter2[0];
   }

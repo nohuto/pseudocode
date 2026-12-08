@@ -53,7 +53,7 @@ __int64 __fastcall SHIsAccountGuest(WCHAR *lpString2, __int64 a2, __int64 a3)
   else
   {
     LODWORD(Sid) = 0;
-    if ( (int)IPropertyStore_GetUInt32((__int64 *)v11, (__int64)&PKEY_SAM_ResidualID, (ULONG *)&Sid) >= 0 )
+    if ( (int)IPropertyStore_GetUInt32(v11, (__int64)&PKEY_SAM_ResidualID, (ULONG *)&Sid) >= 0 )
     {
       LOBYTE(v3) = (_DWORD)Sid == 501;
     }

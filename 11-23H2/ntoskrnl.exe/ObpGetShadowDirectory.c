@@ -25,12 +25,10 @@ __int64 __fastcall ObpGetShadowDirectory(
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int64 *v12; // rbx
   __int64 v13; // rax
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  struct _KTHREAD *v16; // rax
+  struct _KTHREAD *v14; // rax
   BOOLEAN IsSandboxedToken; // al
-  int v19; // ecx
-  int v20; // ecx
+  int v17; // ecx
+  int v18; // ecx
 
   v5 = *(_DWORD *)(a1 + 336);
   v8 = 0LL;
@@ -39,16 +37,16 @@ __int64 __fastcall ObpGetShadowDirectory(
     if ( (v5 & 0x10) != 0 && (*a3 & 6) == 0 )
     {
       IsSandboxedToken = RtlIsSandboxedToken(a4 + 1, PreviousMode);
-      v19 = *a3;
+      v17 = *a3;
       if ( IsSandboxedToken )
       {
-        v20 = v19 | 2;
+        v18 = v17 | 2;
       }
       else
       {
-        v20 = v19 | 4;
+        v18 = v17 | 4;
       }
-      *a3 = v20;
+      *a3 = v18;
     }
     if ( (*(_DWORD *)(a1 + 336) & 0x10) == 0 || (*a3 & 2) != 0 )
     {
@@ -78,11 +76,11 @@ __int64 __fastcall ObpGetShadowDirectory(
       ExfReleasePushLockShared((signed __int64 *)v12);
     }
     KeAbPostRelease((ULONG_PTR)v12);
-    v16 = KeGetCurrentThread();
-    if ( v16->SpecialApcDisable++ == -1
-      && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v16->ApcState.ApcListHead[0].Flink != &v16->152 )
+    v14 = KeGetCurrentThread();
+    if ( v14->SpecialApcDisable++ == -1
+      && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v14->ApcState.ApcListHead[0].Flink != &v14->152 )
     {
-      KiCheckForKernelApcDelivery(v15, v14);
+      KiCheckForKernelApcDelivery();
     }
     return v8;
   }

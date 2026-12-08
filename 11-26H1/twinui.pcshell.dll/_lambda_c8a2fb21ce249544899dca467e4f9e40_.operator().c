@@ -29,7 +29,7 @@ __int64 __fastcall lambda_c8a2fb21ce249544899dca467e4f9e40_::operator()(__int64 
   int v12; // eax
   __int64 v13; // rdi
   struct IApplicationFrame *v14; // rbx
-  __int64 v15; // [rsp+20h] [rbp-40h] BYREF
+  struct tagRECT v15; // [rsp+20h] [rbp-40h] BYREF
   char v16[16]; // [rsp+30h] [rbp-30h] BYREF
   __int128 v17; // [rsp+40h] [rbp-20h]
   char v18; // [rsp+50h] [rbp-10h]
@@ -47,7 +47,7 @@ __int64 __fastcall lambda_c8a2fb21ce249544899dca467e4f9e40_::operator()(__int64 
       500LL,
       (__int64)"pcshell\\twinui\\shellpositioners\\lib\\windowsizeconverter.cpp",
       (const char *)(unsigned int)v2,
-      v15);
+      v15.left);
   }
   v3 = *(_QWORD *)(a1[1] + 136);
   v4 = *(_QWORD *)(v3 + 8);
@@ -94,7 +94,7 @@ __int64 __fastcall lambda_c8a2fb21ce249544899dca467e4f9e40_::operator()(__int64 
         512LL,
         (__int64)"pcshell\\twinui\\shellpositioners\\lib\\windowsizeconverter.cpp",
         (const char *)(unsigned int)v10,
-        v15);
+        v15.left);
     }
     v17 = *(_OWORD *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
                        &v15,
@@ -109,7 +109,7 @@ __int64 __fastcall lambda_c8a2fb21ce249544899dca467e4f9e40_::operator()(__int64 
         525LL,
         (__int64)"pcshell\\twinui\\shellpositioners\\lib\\windowsizeconverter.cpp",
         (const char *)(unsigned int)v12,
-        v15);
+        v15.left);
     }
     result = std::map<unsigned long,Microsoft::WRL::ComPtr<IApplicationFrame>>::_Try_emplace<unsigned long const &,>(
                (_QWORD *)(a1[1] + 136),

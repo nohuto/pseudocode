@@ -389,7 +389,7 @@ LABEL_37:
                           0,
                           *(PVOID *)(v11 + 176),
                           (PDRIVER_OBJECT)g_pDriverObject,
-                          DpiMiracastTargetDeviceChange,
+                          (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)DpiMiracastTargetDeviceChange,
                           (PVOID)v11,
                           (PVOID *)(v11 + 400));
                   if ( v54 >= 0 )
@@ -429,7 +429,7 @@ LABEL_37:
         }
         v9 = 0;
 LABEL_36:
-        DxgkFreeUnicodeString(v11 + 160);
+        DxgkFreeUnicodeString((struct _UNICODE_STRING *)(v11 + 160));
         goto LABEL_37;
       }
     }

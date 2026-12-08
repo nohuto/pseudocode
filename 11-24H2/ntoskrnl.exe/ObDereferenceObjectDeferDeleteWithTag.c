@@ -76,6 +76,6 @@ void __stdcall ObDereferenceObjectDeferDeleteWithTag(PVOID Object, ULONG Tag)
     {
       KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)Object, 4uLL, BugCheckParameter4);
     }
-    ObpDeferObjectDeletion((signed __int64)Object - 48);
+    ObpDeferObjectDeletion((LIST_ENTRY *)Object - 3);
   }
 }

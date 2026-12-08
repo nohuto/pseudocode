@@ -18,11 +18,11 @@
  *     SeIsTokenAssignableToProcess
  */
 
-NTSTATUS __fastcall PspAssignPrimaryToken(__int64 a1, KPROCESSOR_MODE a2, ULONG_PTR a3, void *a4)
+NTSTATUS __fastcall PspAssignPrimaryToken(struct _KTHREAD *a1, KPROCESSOR_MODE a2, ULONG_PTR a3, void *a4)
 {
   NTSTATUS result; // eax
   PVOID v8; // rsi
-  int IsTokenAssignableToProcess; // ebx
+  NTSTATUS IsTokenAssignableToProcess; // ebx
   PVOID v10; // rdi
   signed __int64 v11; // rax
   char v12[8]; // [rsp+40h] [rbp-30h] BYREF
@@ -57,15 +57,15 @@ NTSTATUS __fastcall PspAssignPrimaryToken(__int64 a1, KPROCESSOR_MODE a2, ULONG_
           Object[0] = 0LL;
           if ( _bittest((const signed __int32 *)v13 + 280, 0xFu) )
           {
-            IsTokenAssignableToProcess = -1073741637;
+            IsTokenAssignableToProcess = STATUS_NOT_SUPPORTED;
           }
           else
           {
-            --*(_WORD *)(a1 + 484);
+            --a1->KernelApcDisable;
             ExAcquirePushLockSharedEx((PULONG_PTR)v10 + 135, 0);
             if ( _bittest((const signed __int32 *)v10 + 280, 0xFu) )
             {
-              IsTokenAssignableToProcess = -1073741637;
+              IsTokenAssignableToProcess = STATUS_NOT_SUPPORTED;
             }
             else
             {
@@ -83,11 +83,11 @@ NTSTATUS __fastcall PspAssignPrimaryToken(__int64 a1, KPROCESSOR_MODE a2, ULONG_
               ExfReleasePushLockShared((signed __int64 *)v10 + 135);
             }
             KeAbPostRelease((ULONG_PTR)v10 + 1080);
-            KeLeaveCriticalRegionThread(a1);
+            KeLeaveCriticalRegionThread((__int64)a1);
             v10 = v13;
             if ( IsTokenAssignableToProcess >= 0 )
             {
-              PspLockUnlockProcessExclusive((__int64)v13, a1);
+              PspLockUnlockProcessExclusive((__int64)v13, (__int64)a1);
               ObfDereferenceObject(Object[0]);
               ObClearProcessDeviceMap((__int64)v10);
             }
@@ -98,7 +98,7 @@ NTSTATUS __fastcall PspAssignPrimaryToken(__int64 a1, KPROCESSOR_MODE a2, ULONG_
       }
       else
       {
-        IsTokenAssignableToProcess = -1073741727;
+        IsTokenAssignableToProcess = STATUS_PRIVILEGE_NOT_HELD;
       }
     }
     ObfDereferenceObject(v8);

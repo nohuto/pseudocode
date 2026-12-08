@@ -52,9 +52,9 @@ void __fastcall CCursorState::ProcessStateChanges(CCursorState *this, __int64 a2
   bool v30; // zf
   __int64 v31; // rdx
   __int64 v32; // rcx
-  float *v33; // rcx
+  _EVENT_DATA_DESCRIPTOR *v33; // rcx
   void **v34; // r11
-  float *j; // r10
+  void **j; // r10
   void **v36; // r10
   char v37; // [rsp+48h] [rbp-39h]
   __int64 v38; // [rsp+50h] [rbp-31h] BYREF
@@ -263,12 +263,14 @@ void __fastcall CCursorState::ProcessStateChanges(CCursorState *this, __int64 a2
     ++*((_DWORD *)this + 60);
 LABEL_59:
     CCursorState::EnsureDestRectAndTransform(this, v37);
-    v33 = (float *)((char *)this + 120);
+    v33 = (_EVENT_DATA_DESCRIPTOR *)((char *)this + 120);
     *(_OWORD *)((char *)this + 120) = *(_OWORD *)((char *)this + 136);
     v34 = *v20;
-    for ( j = (float *)**v20; j != (float *)v34; j = (float *)*v36 )
+    for ( j = (void **)**v20; j != v34; j = (void **)*v36 )
     {
-      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(v33, j + 9);
+      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+        v33,
+        (_EVENT_DATA_DESCRIPTOR *)((char *)j + 36));
     }
     CResource::NotifyOnChanged(*((_QWORD *)this + 8), 0, 0LL);
   }

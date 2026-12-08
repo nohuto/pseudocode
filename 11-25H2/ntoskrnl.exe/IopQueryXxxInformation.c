@@ -144,7 +144,7 @@ __int64 __fastcall IopQueryXxxInformation(
     {
       if ( v22 == STATUS_PENDING )
       {
-        IopWaitForSynchronousIo(v16, (unsigned int *)BugCheckParameter2, a4);
+        IopWaitForSynchronousIo(v16, BugCheckParameter2, a4);
         FinalStatus = BugCheckParameter2->FinalStatus;
       }
       IopReleaseFileObjectLock((ULONG_PTR)BugCheckParameter2);

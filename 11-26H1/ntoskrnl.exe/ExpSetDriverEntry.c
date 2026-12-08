@@ -115,7 +115,7 @@ __int64 __fastcall ExpSetDriverEntry(int a1, unsigned int *a2, unsigned int *a3)
         goto LABEL_22;
       }
       v6 = (_FILE_PATH *)((char *)v13 + v18);
-      EnvironmentVariable = ExpVerifyFilePath((_DWORD *)((char *)v13 + v18), v17);
+      EnvironmentVariable = ExpVerifyFilePath((PFILE_PATH)((char *)v13 + v18), v17);
       if ( EnvironmentVariable < 0 )
       {
         goto LABEL_52;

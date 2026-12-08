@@ -21,13 +21,13 @@ void __fastcall NtfsGetRemainingQuota(__int64 a1, int a2, _QWORD *a3, _QWORD *a4
   PVOID *v10; // r12
   __int64 v11; // rbx
   PVOID *v12[2]; // [rsp+30h] [rbp-98h] BYREF
-  __int128 v13; // [rsp+40h] [rbp-88h]
+  __int128 v13; // [rsp+40h] [rbp-88h] BYREF
   __int64 v14; // [rsp+50h] [rbp-78h]
   int v15; // [rsp+58h] [rbp-70h]
   __int64 v16; // [rsp+60h] [rbp-68h] BYREF
   __int128 v17; // [rsp+68h] [rbp-60h]
   PVOID Bcb; // [rsp+78h] [rbp-50h]
-  __int128 v19; // [rsp+80h] [rbp-48h]
+  __int128 v19; // [rsp+80h] [rbp-48h] BYREF
   __int64 v20; // [rsp+90h] [rbp-38h]
   __int64 v21; // [rsp+98h] [rbp-30h]
   int v22; // [rsp+D8h] [rbp+10h] BYREF
@@ -51,11 +51,11 @@ void __fastcall NtfsGetRemainingQuota(__int64 a1, int a2, _QWORD *a3, _QWORD *a4
   else
   {
     Bcb = 0LL;
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(v8 + 136) + 184LL), *(_QWORD *)(v8 + 136), 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(v8 + 136) + 184LL), *(_QWORD *)(v8 + 136), 0);
     LODWORD(v13) = 4;
     *((_QWORD *)&v13 + 1) = &v22;
     v14 = 0LL;
-    if ( (int)NtOfsFindRecord(a1, *(_QWORD *)(v8 + 136), (__int64)&v16, a5) < 0 )
+    if ( (int)NtOfsFindRecord((_QWORD *)a1, *(_QWORD *)(v8 + 136), (__int64)&v13, (__int64)&v19, (__int64)&v16, a5) < 0 )
     {
       *a3 = 0LL;
       *a4 = 0LL;

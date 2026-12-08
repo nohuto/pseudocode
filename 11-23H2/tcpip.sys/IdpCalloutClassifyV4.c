@@ -39,7 +39,7 @@ __int64 __fastcall IdpCalloutClassifyV4(
     {
       goto LABEL_7;
     }
-    result = IdpGetArrivalIfLuid((__int64)a3, (__int64)a1, v16);
+    result = IdpGetArrivalIfLuid((NET_BUFFER_LIST *)a3, (__int64)a1, v16);
     if ( result )
     {
       goto LABEL_13;

@@ -15,7 +15,7 @@ _QWORD *__fastcall TryGetNameFromPath(_QWORD *a1, const WCHAR *a2)
   const WCHAR *v7; // rcx
   LPWSTR FileNameW; // rax
   __int64 v9; // r8
-  WCHAR *v10; // rcx
+  const WCHAR *v10; // rcx
 
   v4 = *((_QWORD *)a2 + 2);
   if ( !v4 )
@@ -50,10 +50,10 @@ LABEL_14:
     v7 = *(const WCHAR **)a2;
   }
   FileNameW = PathFindFileNameW(v7);
-  v10 = (WCHAR *)a2;
+  v10 = a2;
   if ( *((_QWORD *)a2 + 3) >= 8uLL )
   {
-    v10 = *(WCHAR **)a2;
+    v10 = *(const WCHAR **)a2;
   }
   if ( FileNameW == v10 )
   {

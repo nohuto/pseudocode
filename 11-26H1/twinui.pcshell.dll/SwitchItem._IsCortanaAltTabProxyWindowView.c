@@ -19,19 +19,19 @@ bool __fastcall SwitchItem::_IsCortanaAltTabProxyWindowView(
   int (__fastcall *v4)(struct IApplicationView *, GUID *, __int64 *); // rbx
   __int64 *v5; // rax
   int v6; // eax
-  __int64 v8; // [rsp+30h] [rbp-238h] BYREF
+  struct IUnknown v8; // [rsp+30h] [rbp-238h] BYREF
   HWND hWnd; // [rsp+38h] [rbp-230h] BYREF
   WCHAR ClassName[264]; // [rsp+40h] [rbp-228h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+268h] [rbp+0h]
 
   v3 = 0;
-  v8 = 0LL;
+  v8.lpVtbl = 0LL;
   v4 = **a2;
   v5 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v8);
   if ( v4((struct IApplicationView *)a2, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, v5) >= 0 )
   {
     hWnd = 0LL;
-    v6 = (*(__int64 (__fastcall **)(__int64, HWND *))(*(_QWORD *)v8 + 24LL))(v8, &hWnd);
+    v6 = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v8.lpVtbl->QueryInterface + 3))(v8.lpVtbl, &hWnd);
     if ( v6 >= 0 )
     {
       if ( GetClassNameW(hWnd, ClassName, 260) )
@@ -48,6 +48,6 @@ bool __fastcall SwitchItem::_IsCortanaAltTabProxyWindowView(
         (const char *)(unsigned int)v6);
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v8);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v8);
   return v3;
 }

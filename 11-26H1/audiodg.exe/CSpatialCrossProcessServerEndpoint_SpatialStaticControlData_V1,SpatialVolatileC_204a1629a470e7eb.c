@@ -66,7 +66,7 @@ __int64 __fastcall CSpatialCrossProcessServerEndpoint<SpatialStaticControlData_V
   __int64 v35; // rdx
   __int64 v36; // r8
   void *v37; // rcx
-  __int64 v38; // rdx
+  struct IAudioProcessingObject *v38; // rdx
   __int64 v40; // [rsp+50h] [rbp-29h] BYREF
   void *v41; // [rsp+58h] [rbp-21h] BYREF
   _RTL_CRITICAL_SECTION *v42; // [rsp+60h] [rbp-19h] BYREF
@@ -261,7 +261,7 @@ LABEL_31:
       started = v34;
       if ( v34 >= 0 )
       {
-        v38 = *(_QWORD *)(a2 + 96);
+        v38 = *(struct IAudioProcessingObject **)(a2 + 96);
         if ( v38 )
         {
           wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)(a1 + 24), v38);

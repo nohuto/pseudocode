@@ -31,7 +31,9 @@ void __fastcall CDirtyRegion::Merge(__m128 *this, unsigned int a2, unsigned int 
   v5 = a3;
   v6 = a3;
   v16 = this[a2 + 98];
-  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(v16.m128_f32, this[v5 + 98].m128_f32);
+  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+    (_EVENT_DATA_DESCRIPTOR *)&v16,
+    (_EVENT_DATA_DESCRIPTOR *)&this[v5 + 98]);
   v7 = v16;
   *(__m128 *)((char *)this + 8 * v8) = v16;
   IsEmpty = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::IsEmpty(v16.m128_f32);
@@ -53,8 +55,8 @@ void __fastcall CDirtyRegion::Merge(__m128 *this, unsigned int a2, unsigned int 
   v14->m128_i32[0] = 0;
   CDirtyRegion::UpdateAcceleration((CDirtyRegion *)this, v3);
   TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
-    this[v3 + 106].m128_f32,
-    this[v5 + 106].m128_f32);
+    (_EVENT_DATA_DESCRIPTOR *)&this[v3 + 106],
+    (_EVENT_DATA_DESCRIPTOR *)&this[v5 + 106]);
   v15 = &this[v6 + 106];
   v15->m128_i32[3] = 0;
   v15->m128_i32[2] = 0;

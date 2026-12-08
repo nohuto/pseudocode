@@ -19,7 +19,7 @@ __int64 __fastcall MiQueryAddressSpan(__int64 a1)
   _QWORD *v3; // rdi
   unsigned __int64 v4; // rbx
   unsigned __int64 v5; // rsi
-  struct _LIST_ENTRY **p_Blink; // r14
+  _KPROCESS *v6; // r14
   unsigned __int8 v7; // r15
   unsigned __int64 v8; // rbx
   __int64 v9; // rbx
@@ -50,8 +50,8 @@ __int64 __fastcall MiQueryAddressSpan(__int64 a1)
   {
     v5 = (((*(unsigned int *)(v2 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v2 + 33) << 32)) << 12) | 0xFFF) + 1;
   }
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-  v7 = MiLockWorkingSetShared((__int64)p_Blink);
+  v6 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+  v7 = MiLockWorkingSetShared(v6);
   MiQueryAddressState(v4, v5 - 1, v7, v2, 0LL, (__int64)&v12);
   LODWORD(v18) = v12;
   if ( DWORD2(v12) )
@@ -75,16 +75,16 @@ __int64 __fastcall MiQueryAddressSpan(__int64 a1)
         break;
       }
       v8 = v15;
-      if ( (++v11 & 0x3F) == 0 && (MiWorkingSetIsContended((__int64)p_Blink, 0) || KeShouldYieldProcessor()) )
+      if ( (++v11 & 0x3F) == 0 && (MiWorkingSetIsContended((__int64)v6, 0) || KeShouldYieldProcessor()) )
       {
-        MiUnlockWorkingSetShared((__int64)p_Blink, v7);
-        MiLockWorkingSetShared((__int64)p_Blink);
+        MiUnlockWorkingSetShared((__int64)v6, v7);
+        MiLockWorkingSetShared(v6);
       }
     }
     while ( v8 < v5 );
     v3 = (_QWORD *)a1;
   }
-  MiUnlockWorkingSetShared((__int64)p_Blink, v7);
+  MiUnlockWorkingSetShared((__int64)v6, v7);
   v9 = v8 - v16;
   v3[8] = &v16;
   *((_QWORD *)&v17 + 1) = v9;

@@ -47,7 +47,7 @@ void __fastcall MiSendParkedCoreUpdateToAllChildPartitions(__int64 a1)
     v3 = 0LL;
     _disable();
     AbEntrySummary = v2->AbEntrySummary;
-    if ( v2->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v2)) != 0 )
+    if ( v2->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v2)) != 0 )
     {
       _BitScanForward(&v5, AbEntrySummary);
       v22 = v5;
@@ -93,7 +93,7 @@ void __fastcall MiSendParkedCoreUpdateToAllChildPartitions(__int64 a1)
     MiIterateOverPartitions((void (__fastcall *)(__int64, __int64))MiMoveBackgroundZeroThreads, 0LL);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C67448);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C67448);
     v12 = CurrentThread->SpecialApcDisable++ == -1;

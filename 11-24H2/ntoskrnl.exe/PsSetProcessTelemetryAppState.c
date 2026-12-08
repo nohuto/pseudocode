@@ -42,7 +42,7 @@ __int64 __fastcall PsSetProcessTelemetryAppState(PEPROCESS Process, int a2)
     v5 = *((_QWORD *)&v11 + 1);
     v6 = 0;
     v7 = *((_QWORD *)&v11 + 1) - v12 - (unsigned __int64)Process[3].SchedulingGroup;
-    PspLockProcessExclusive((__int64)Process, (__int64)CurrentThread);
+    PspLockProcessExclusive((__int64)Process, CurrentThread);
     ReadyTime = Process[3].ReadyTime;
     v9 = v11;
     if ( ReadyTime >> 61 != 3 && Process[3].UserTime <= (unsigned __int64)v11 )

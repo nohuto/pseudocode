@@ -41,7 +41,7 @@ __int64 __fastcall CAppTransitionManager::_TagBuffer(CAppTransitionManager *this
   __int64 *v28; // [rsp+50h] [rbp-21h] BYREF
   int v29; // [rsp+58h] [rbp-19h] BYREF
   __int64 *v30; // [rsp+60h] [rbp-11h] BYREF
-  __int64 v31; // [rsp+68h] [rbp-9h] BYREF
+  struct tagRECT v31; // [rsp+68h] [rbp-9h] BYREF
   __int128 v32; // [rsp+78h] [rbp+7h] BYREF
   __int128 v33; // [rsp+88h] [rbp+17h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D0h] [rbp+5Fh]

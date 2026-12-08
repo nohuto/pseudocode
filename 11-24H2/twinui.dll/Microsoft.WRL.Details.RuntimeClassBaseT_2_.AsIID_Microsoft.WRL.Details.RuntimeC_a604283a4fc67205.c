@@ -8,7 +8,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::ChainInterfaces<IRudeWindowManagerPriv,IRudeWindowManager,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>>(
         __int64 a1,
-        _DWORD *a2,
+        struct _GUID *a2,
         _QWORD *a3)
 {
   int v4; // ebx
@@ -18,34 +18,33 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   int v9; // eax
 
   *a3 = 0LL;
-  if ( *a2
-    || a2[1] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-    || a2[2] != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
-    || a2[3] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  if ( *(_QWORD *)&a2->Data1 != __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
+    || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    || *(_DWORD *)&a2->Data4[4] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
-    if ( *a2 == -62389853
-      && a2[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
-      && a2[2] == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
-      && a2[3] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
+    if ( a2->Data1 == -62389853
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
     {
       *a3 = a1;
       v4 = 0;
       goto LABEL_23;
     }
-    if ( *a2 == -428157847
-      && a2[1] == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data2
-      && a2[2] == *(_DWORD *)GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4
-      && a2[3] == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4[4] )
+    if ( a2->Data1 == -428157847
+      && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data2
+      && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4
+      && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4[4] )
     {
       *a3 = a1 + 40;
       v4 = 0;
     }
     else
     {
-      if ( *a2 == 1834041537
-        && a2[1] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data2
-        && a2[2] == *(_DWORD *)GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4
-        && a2[3] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4[4] )
+      if ( a2->Data1 == 1834041537
+        && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data2
+        && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4
+        && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4[4] )
       {
         *a3 = a1 + 48;
         v4 = 0;
@@ -71,10 +70,10 @@ LABEL_23:
       return (unsigned int)v4;
     }
     v5 = a1 + 104;
-    if ( *a2 == 1228516960 )
+    if ( a2->Data1 == 1228516960 )
     {
-      if ( a2[1] != *(_DWORD *)&GUID_4939ae60_cdee_45c3_8a2c_08e89a41e763.Data2
-        || a2[2] != *(_DWORD *)GUID_4939ae60_cdee_45c3_8a2c_08e89a41e763.Data4 )
+      if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_4939ae60_cdee_45c3_8a2c_08e89a41e763.Data2
+        || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_4939ae60_cdee_45c3_8a2c_08e89a41e763.Data4 )
       {
         goto LABEL_13;
       }
@@ -82,25 +81,25 @@ LABEL_23:
     }
     else
     {
-      if ( *a2 != -761490325
-        || a2[1] != *(_DWORD *)&GUID_d29c946b_4f1c_425a_bb5b_d4e2e6e2993c.Data2
-        || a2[2] != *(_DWORD *)GUID_d29c946b_4f1c_425a_bb5b_d4e2e6e2993c.Data4 )
+      if ( a2->Data1 != -761490325
+        || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_d29c946b_4f1c_425a_bb5b_d4e2e6e2993c.Data2
+        || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_d29c946b_4f1c_425a_bb5b_d4e2e6e2993c.Data4 )
       {
         goto LABEL_13;
       }
       v9 = *(_DWORD *)&GUID_d29c946b_4f1c_425a_bb5b_d4e2e6e2993c.Data4[4];
     }
-    if ( a2[3] == v9 )
+    if ( *(_DWORD *)&a2->Data4[4] == v9 )
     {
       *a3 = v5;
       goto LABEL_21;
     }
 LABEL_13:
     v6 = v5 + 8;
-    if ( *a2 == -1796592748 )
+    if ( a2->Data1 == -1796592748 )
     {
-      if ( a2[1] != *(_DWORD *)&GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data2
-        || a2[2] != *(_DWORD *)GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data4 )
+      if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data2
+        || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90.Data4 )
       {
         goto LABEL_15;
       }
@@ -108,15 +107,15 @@ LABEL_13:
     }
     else
     {
-      if ( *a2 != 3
-        || a2[1] != *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
-        || a2[2] != *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4 )
+      if ( a2->Data1 != 3
+        || *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
+        || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4 )
       {
         goto LABEL_15;
       }
       v7 = *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4];
     }
-    if ( a2[3] == v7 )
+    if ( *(_DWORD *)&a2->Data4[4] == v7 )
     {
       *a3 = v6;
 LABEL_21:

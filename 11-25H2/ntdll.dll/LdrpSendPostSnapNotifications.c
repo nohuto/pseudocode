@@ -52,7 +52,7 @@ __int64 __fastcall LdrpSendPostSnapNotifications(__int64 a1)
           break;
         }
       }
-      SbUpdateSwitchContextBasedOnDll(v7 - 160, Cookie, 0LL);
+      SbUpdateSwitchContextBasedOnDll(v7 - 160, Cookie);
       if ( v3 && !g_ShimsLoading )
       {
         v3(v7 - 160);

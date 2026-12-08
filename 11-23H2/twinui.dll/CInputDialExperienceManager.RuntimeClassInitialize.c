@@ -59,7 +59,7 @@ __int64 __fastcall CInputDialExperienceManager::RuntimeClassInitialize(
     296,
     "RuntimeClassInitialize");
   v4 = (char *)this + 368;
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 46, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 46, a2);
   v27 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,

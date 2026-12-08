@@ -75,7 +75,7 @@ char __fastcall TxfDeleteLinks(__int64 a1, unsigned int a2, char a3, char a4)
   PVOID Entry[2]; // [rsp+48h] [rbp-390h] BYREF
   char v56; // [rsp+58h] [rbp-380h]
   char FileInformation[3]; // [rsp+59h] [rbp-37Fh] BYREF
-  int v58; // [rsp+5Ch] [rbp-37Ch]
+  unsigned int v58; // [rsp+5Ch] [rbp-37Ch]
   int v59; // [rsp+60h] [rbp-378h]
   HANDLE Handle; // [rsp+68h] [rbp-370h] BYREF
   __int64 v61[2]; // [rsp+70h] [rbp-368h] BYREF

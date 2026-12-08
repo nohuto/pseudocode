@@ -42,7 +42,7 @@ LABEL_3:
     ndisSelectiveSuspendStopWdf((struct _NDIS_FILTER_BLOCK *)a1, 8);
   }
 LABEL_4:
-  if ( !Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::TryAcquire((__int64)&a1->MiniportOwner, 2) )
+  if ( !Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::TryAcquire(&a1->MiniportOwner, 2) )
   {
     v6 = a1->AoAc == 0LL;
     a1->PmInterruptedByPnp = 1;
@@ -53,7 +53,7 @@ LABEL_4:
     }
     if ( !a1->DoNotBlockOnMiniportLock )
     {
-      Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire((__int64)&a1->MiniportOwner, 2);
+      Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Acquire(&a1->MiniportOwner, 2);
     }
   }
 }

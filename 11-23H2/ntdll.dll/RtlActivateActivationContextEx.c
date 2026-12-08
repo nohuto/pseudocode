@@ -42,7 +42,7 @@ NTSTATUS RtlActivateActivationContextEx(
     return STATUS_INVALID_PARAMETER;
   }
   ActivationContextStackPointer = Teb->ActivationContextStackPointer;
-  result = RtlpAllocateActivationContextStackFrame(*(__int64 *)&Flags, (__int64)ActivationContextStackPointer, &v14);
+  result = RtlpAllocateActivationContextStackFrame(*(__int64 *)&Flags, ActivationContextStackPointer, &v14);
   if ( result >= 0 )
   {
     v9 = v14;

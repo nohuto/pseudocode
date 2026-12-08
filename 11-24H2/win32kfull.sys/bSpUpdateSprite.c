@@ -49,7 +49,7 @@ __int64 __fastcall bSpUpdateSprite(
   LONG cy; // ecx
   LONG v22; // eax
   unsigned int v23; // r15d
-  __int64 v24; // rdx
+  OPTAPIDCOBJ *v24; // rdx
   unsigned int v25; // esi
   struct _POINTL *v27; // rax
   unsigned int v28; // r8d
@@ -170,12 +170,12 @@ __int64 __fastcall bSpUpdateSprite(
         vSpCreateExMirror(**((HDEV **)a1 + 2));
         *(_DWORD *)a1 |= 0x100u;
       }
-      v24 = (__int64)v47;
+      v24 = v47;
       if ( !*((_QWORD *)v47 + 13) )
       {
         v38 = *((_DWORD *)a1 + 56);
         v25 = 1;
-        v24 = *((unsigned int *)a1 + 51);
+        v24 = (OPTAPIDCOBJ *)*((unsigned int *)a1 + 51);
         v42 = (struct _BLENDFUNCTION)*((_DWORD *)a1 + 50);
         if ( v38 == 3 && !a8->AlphaFormat )
         {
@@ -183,10 +183,10 @@ __int64 __fastcall bSpUpdateSprite(
           v42 = *a8;
           v11 = &v42;
           v42.AlphaFormat = 1;
-          v24 = a7;
+          v24 = (OPTAPIDCOBJ *)a7;
         }
         *((_DWORD *)a1 + 1) = v38;
-        *((_DWORD *)a1 + 51) = v24;
+        *((_DWORD *)a1 + 51) = (_DWORD)v24;
         *((struct _BLENDFUNCTION *)a1 + 50) = *v11;
         goto LABEL_22;
       }
@@ -212,27 +212,18 @@ __int64 __fastcall bSpUpdateSprite(
       {
         v23 = a7;
       }
-      v24 = (__int64)v47;
+      v24 = v47;
     }
     v25 = 1;
     if ( (*(_DWORD *)(v51 + 40) & 0x400) != 0 )
     {
 LABEL_22:
-      SPRITEDDIACCESS::~SPRITEDDIACCESS(v54, v24);
+      SPRITEDDIACCESS::~SPRITEDDIACCESS(v54, (__int64)v24);
       return v25;
     }
-    if ( *(_QWORD *)(*(_QWORD *)&v43.left + 104LL) || v48 || *(_QWORD *)(v24 + 104) || v49 || v23 )
+    if ( *(_QWORD *)(*(_QWORD *)&v43.left + 104LL) || v48 || *((_QWORD *)v24 + 13) || v49 || v23 )
     {
-      updated = bSpUpdateShape(
-                  a1,
-                  v15,
-                  *(struct Gre::Base::SESSION_GLOBALS ***)&v43.left,
-                  (struct OPTAPIDCOBJ *)v24,
-                  v23,
-                  v11,
-                  v49,
-                  v48,
-                  v12);
+      updated = bSpUpdateShape(a1, v15, *(struct Gre::Base::SESSION_GLOBALS ***)&v43.left, v24, v23, v11, v49, v48, v12);
       if ( !updated || v16 )
       {
         goto LABEL_35;

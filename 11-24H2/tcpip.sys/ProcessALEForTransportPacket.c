@@ -55,7 +55,7 @@ __int64 __fastcall ProcessALEForTransportPacket(
   int v31; // r10d
   unsigned int v32; // esi
   int v33; // r15d
-  KSPIN_LOCK **v34; // r12
+  __int64 *v34; // r12
   __int64 v35; // rdx
   __int64 v36; // rcx
   __int64 v37; // r8
@@ -98,7 +98,7 @@ __int64 __fastcall ProcessALEForTransportPacket(
   {
     v29 = v31;
   }
-  v34 = (KSPIN_LOCK **)a25;
+  v34 = a25;
   if ( !a15 )
   {
     LOBYTE(v58) = v31;
@@ -111,7 +111,7 @@ __int64 __fastcall ProcessALEForTransportPacket(
       a5,
       a9,
       a16,
-      (__int64)netBufferList,
+      netBufferList,
       a14,
       a17,
       v31,
@@ -126,9 +126,9 @@ __int64 __fastcall ProcessALEForTransportPacket(
       goto LABEL_32;
     }
     if ( (_BYTE)v58
-      || *v34 && WfpAleCompareFlagVolatile((_DWORD *)*v34 + 12, 0x8000)
+      || *v34 && WfpAleCompareFlagVolatile((_DWORD *)(*v34 + 48), 0x8000)
       || (v38 = 0x40000000, *a1) && WfpAleCompareFlagVolatile((_DWORD *)(*a1 + 48), 0x40000000)
-      || *v34 && WfpAleCompareFlagVolatile((_DWORD *)*v34 + 12, v38) )
+      || *v34 && WfpAleCompareFlagVolatile((_DWORD *)(*v34 + 48), v38) )
     {
       inited = -1073741790;
 LABEL_56:
@@ -234,7 +234,7 @@ LABEL_21:
             a20,
             (__int64)a23,
             &v56,
-            v34);
+            (KSPIN_LOCK **)v34);
     inited = v48;
     if ( v48 )
     {
@@ -243,7 +243,7 @@ LABEL_50:
       WfpReportSysErrorAsNtStatus(v49, v51, v48);
       goto LABEL_32;
     }
-    if ( *v34 && WfpAleCompareFlagVolatile((_DWORD *)*v34 + 12, 0x8000) )
+    if ( *v34 && WfpAleCompareFlagVolatile((_DWORD *)(*v34 + 48), 0x8000) )
     {
       goto LABEL_56;
     }

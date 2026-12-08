@@ -53,7 +53,7 @@ void __fastcall NtfsScanBitmapEventWorker(__int64 a1, PVOID P)
       v17[0] = 0LL;
     }
     NtfsFillVcbVolumeGuid(a1);
-    NtfsRepairGetVolumeId(a1, v14, 1, (__int64)&UnicodeString, v10);
+    NtfsRepairGetVolumeId(a1, v14, 1, &UnicodeString, v10);
     NtfsAcquireSharedVcb(a1, v4, 1);
     v5 = 1;
     if ( (*(_DWORD *)(v4 + 4) & 1) != 0 )

@@ -8,13 +8,13 @@
  *     PspHardDereferenceSiloWorker
  */
 
-__int64 *__fastcall IopCloseFileObjectExtension(__int64 a1)
+__int64 *__fastcall IopCloseFileObjectExtension(PFILE_OBJECT a1)
 {
   __int64 *result; // rax
   __int64 v2; // rcx
   void *v3; // rbx
 
-  result = *(__int64 **)(a1 + 208);
+  result = (__int64 *)a1->FileObjectExtension;
   if ( result )
   {
     if ( result != qword_140019F20 )

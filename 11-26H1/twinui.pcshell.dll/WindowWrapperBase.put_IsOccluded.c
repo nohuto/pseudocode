@@ -33,7 +33,7 @@ __int64 __fastcall WindowWrapperBase::put_IsOccluded(WindowWrapperBase *this, ch
     if ( (v13 != 0) != *((_BYTE *)this + 169) )
     {
       v4 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                         v10,
+                         (struct tagRECT *)v10,
                          (__int64)this - 8,
                          (__int64)&v13);
       CurrentThreadId = GetCurrentThreadId();

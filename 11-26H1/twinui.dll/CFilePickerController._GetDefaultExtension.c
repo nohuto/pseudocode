@@ -75,7 +75,7 @@ __int64 __fastcall CFilePickerController::_GetDefaultExtension(CFilePickerContro
                   if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                               (LPVOID *)&v15,
                               (__int64)StringRawBuffer,
-                              0xFFFFFFFFFFFFFFFFuLL) >= 0 )
+                              (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL) >= 0 )
                   {
                     v11 = v15;
                     v15 = 0LL;

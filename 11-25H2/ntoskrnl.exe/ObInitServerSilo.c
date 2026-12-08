@@ -22,7 +22,7 @@ NTSTATUS __fastcall ObInitServerSilo(_EJOB *Object)
   _QWORD *v5; // rcx
   NTSTATUS result; // eax
   HANDLE v7; // rbx
-  int v8; // r15d
+  NTSTATUS v8; // r15d
   __int64 v9; // rbx
   PVOID v10; // rcx
   _DWORD v11[2]; // [rsp+40h] [rbp-30h] BYREF
@@ -40,7 +40,7 @@ NTSTATUS __fastcall ObInitServerSilo(_EJOB *Object)
   Handle = 0LL;
   ReturnedSiloContext = 0LL;
   v11[1] = 0;
-  ServerSiloGlobals = (__int64 *)PsGetServerSiloGlobals((__int64)Object);
+  ServerSiloGlobals = (__int64 *)PsGetServerSiloGlobals(Object);
   v3 = 37LL;
   v4 = ServerSiloGlobals;
   ServerSiloGlobals[15] = 0LL;
@@ -70,14 +70,7 @@ NTSTATUS __fastcall ObInitServerSilo(_EJOB *Object)
       v12 = Handle;
       v14 = 576;
       v16 = 0LL;
-      v8 = ObReferenceObjectByNameEx(
-             (__int64)v11,
-             0LL,
-             2,
-             (__int64)ObpDirectoryObjectType,
-             0,
-             0LL,
-             (PADAPTER_OBJECT *)&Objecta);
+      v8 = ObReferenceObjectByNameEx((__int64)v11, 0LL, 2, ObpDirectoryObjectType, 0, 0LL, (PADAPTER_OBJECT *)&Objecta);
       ZwClose(v7);
       if ( v8 < 0 )
       {

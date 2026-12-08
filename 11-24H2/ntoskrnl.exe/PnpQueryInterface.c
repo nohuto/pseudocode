@@ -52,7 +52,7 @@ __int64 __fastcall PnpQueryInterface(
   AttachedDeviceReferenceWithTag = (struct _DEVICE_OBJECT *)IoGetAttachedDeviceReferenceWithTag(Object, 'IpnP');
   v11 = (IRP *)IopBuildAsynchronousFsdRequest(
                  0x1Bu,
-                 (__int64)AttachedDeviceReferenceWithTag,
+                 AttachedDeviceReferenceWithTag,
                  0LL,
                  0,
                  0LL,

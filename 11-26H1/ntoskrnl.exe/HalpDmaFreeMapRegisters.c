@@ -181,7 +181,7 @@ LABEL_25:
         a2 = _InterlockedExchange64(v7, (__int64)&LockHandle);
         if ( a2 )
         {
-          KxWaitForLockOwnerShip((__int64)&LockHandle, (_QWORD *)a2);
+          KxWaitForLockOwnerShip((__int64)&LockHandle, (struct _KLOCK_ENTRY *)a2);
         }
       }
       else

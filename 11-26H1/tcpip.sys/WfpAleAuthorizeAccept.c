@@ -736,7 +736,7 @@ LABEL_20:
   }
   v35 = netBufferList;
   v39 = v98[2];
-  ProfileIdFromInterface = WfpGetProfileIdFromInterface(v98, v38, 0LL, 0LL, (__int64)netBufferList);
+  ProfileIdFromInterface = WfpGetProfileIdFromInterface(v98, v38, 0LL, 0LL, netBufferList);
   AleEdgeIFsInit((__int64)(SpinLock + 38), (__int64)(SpinLock + 45), (__int64)v39, 1, ProfileIdFromInterface);
   if ( (_BYTE)auditInformation )
   {

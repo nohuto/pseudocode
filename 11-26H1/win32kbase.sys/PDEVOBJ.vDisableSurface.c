@@ -22,14 +22,15 @@ void __fastcall PDEVOBJ::vDisableSurface(PDEVOBJ *this, char a2)
   __int64 v6; // rsi
   void (__fastcall *v7)(__int64); // rax
   struct SURFACE *v8; // rdx
-  struct Gre::Base::SESSION_GLOBALS *v9; // rsi
-  void (__fastcall *v10)(_QWORD); // rax
-  int *v11[7]; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v12; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v9; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v10; // rsi
+  void (__fastcall *v11)(_QWORD); // rax
+  int *v12[7]; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v13; // [rsp+60h] [rbp+8h] BYREF
 
-  v12 = *(_QWORD *)this;
-  v2 = v12;
-  if ( (*(_DWORD *)(v12 + 40) & 0x80000) == 0 && (int)IsvDisableSynchronizeSupported() >= 0 )
+  v13 = *(_QWORD *)this;
+  v2 = v13;
+  if ( (*(_DWORD *)(v13 + 40) & 0x80000) == 0 && (int)IsvDisableSynchronizeSupported() >= 0 )
   {
     vDisableSynchronize(*(_QWORD *)this);
   }
@@ -49,24 +50,24 @@ void __fastcall PDEVOBJ::vDisableSurface(PDEVOBJ *this, char a2)
   v8 = *(struct SURFACE **)(*(_QWORD *)this + 2544LL);
   if ( v8 && a2 )
   {
-    SURFREF::SURFREF((SURFREF *)v11, v8);
-    v9 = *(struct Gre::Base::SESSION_GLOBALS **)(W32GetSessionState() + 88);
-    HmgDecrementShareReferenceCount((__int64)v9, *(int **)(*(_QWORD *)this + 2544LL));
+    SURFREF::SURFREF((SURFREF *)v12, v8);
+    v10 = *(struct Gre::Base::SESSION_GLOBALS **)(W32GetSessionState(v9) + 88);
+    HmgDecrementShareReferenceCount((__int64)v10, *(int **)(*(_QWORD *)this + 2544LL));
     *(_QWORD *)(*(_QWORD *)this + 2544LL) = 0LL;
-    if ( (unsigned int)PDEVOBJ::bAllowDDICall((PDEVOBJ *)&v12) )
+    if ( (unsigned int)PDEVOBJ::bAllowDDICall((PDEVOBJ *)&v13) )
     {
-      SURFREF::vUnreference(v11);
-      v10 = *(void (__fastcall **)(_QWORD))(v2 + 2712);
-      if ( v10 )
+      SURFREF::vUnreference(v12);
+      v11 = *(void (__fastcall **)(_QWORD))(v2 + 2712);
+      if ( v11 )
       {
-        v10(*(_QWORD *)(*(_QWORD *)this + 1784LL));
+        v11(*(_QWORD *)(*(_QWORD *)this + 1784LL));
       }
     }
     else
     {
-      SURFREF::bDeleteSurface((SURFREF *)v11, v9, 0);
+      SURFREF::bDeleteSurface((SURFREF *)v12, v10, 0);
     }
-    SURFREF::~SURFREF(v11);
+    SURFREF::~SURFREF(v12);
   }
   else
   {

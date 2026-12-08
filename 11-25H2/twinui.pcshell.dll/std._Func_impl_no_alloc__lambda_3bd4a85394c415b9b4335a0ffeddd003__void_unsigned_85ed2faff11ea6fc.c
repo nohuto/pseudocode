@@ -13,6 +13,6 @@ _QWORD *__fastcall std::_Func_impl_no_alloc__lambda_3bd4a85394c415b9b4335a0ffedd
   *a2 = off_1807CF718;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     a2 + 1,
-    *(_QWORD *)(a1 + 8));
+    *(struct IInspectable **)(a1 + 8));
   return a2;
 }

@@ -21,7 +21,7 @@
 
 __int64 __fastcall NtfsCheckFileForDelete(
         __int64 a1,
-        __int64 a2,
+        PIRP a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
@@ -78,7 +78,7 @@ __int64 __fastcall NtfsCheckFileForDelete(
   unsigned int v57; // [rsp+84h] [rbp-D4h] BYREF
   _BYTE v58[4]; // [rsp+88h] [rbp-D0h] BYREF
   int v59; // [rsp+8Ch] [rbp-CCh] BYREF
-  __int64 v60; // [rsp+90h] [rbp-C8h] BYREF
+  _IO_STACK_LOCATION *CurrentStackLocation; // [rsp+90h] [rbp-C8h] BYREF
   __int128 v61; // [rsp+A0h] [rbp-B8h]
   __int128 v62; // [rsp+B0h] [rbp-A8h]
   __int128 v63; // [rsp+C0h] [rbp-98h] BYREF
@@ -91,7 +91,7 @@ __int64 __fastcall NtfsCheckFileForDelete(
 
   v63 = 0LL;
   *(_QWORD *)&v62 = *(_QWORD *)(a3 + 184);
-  v60 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v56[0] = 1;
   v59 = 0;
   v57 = 0;
@@ -234,7 +234,7 @@ LABEL_72:
   {
 LABEL_74:
     LOBYTE(v25) = 1;
-    if ( (*(_DWORD *)(a5 + 176) & 1) != 0 && (*(_BYTE *)(v60 + 2) & 0x40) == 0 )
+    if ( (*(_DWORD *)(a5 + 176) & 1) != 0 && (CurrentStackLocation->Flags & 0x40) == 0 )
     {
       if ( !a10 )
       {
@@ -450,7 +450,7 @@ LABEL_149:
         }
         return v57;
       }
-      LODWORD(v60) = 0;
+      LODWORD(CurrentStackLocation) = 0;
       SeLockSubjectContext(*(PSECURITY_SUBJECT_CONTEXT *)(a1 + 208));
       v55 = 1;
       v32 = *(_QWORD *)(a1 + 400);
@@ -478,7 +478,7 @@ LABEL_149:
               1,
               (__int64)&v59,
               0LL,
-              (__int64)&v60,
+              (__int64)&CurrentStackLocation,
               0LL);
       v12 = 0LL;
       if ( !v36 )

@@ -8,7 +8,7 @@
  *     TppRaiseInvalidParameter
  */
 
-void __fastcall TpSetPoolMaxThreadsSoftLimit(__int64 a1, int a2)
+void __fastcall TpSetPoolMaxThreadsSoftLimit(_TP_POOL *a1, int a2)
 {
   int WorkerFactoryInformation; // [rsp+38h] [rbp+10h] BYREF
 
@@ -19,6 +19,6 @@ void __fastcall TpSetPoolMaxThreadsSoftLimit(__int64 a1, int a2)
   }
   else
   {
-    NtSetInformationWorkerFactory(*(HANDLE *)(a1 + 56), WorkerFactoryThreadSoftMaximum, &WorkerFactoryInformation, 4u);
+    NtSetInformationWorkerFactory(a1->WorkerFactory, WorkerFactoryThreadSoftMaximum, &WorkerFactoryInformation, 4u);
   }
 }

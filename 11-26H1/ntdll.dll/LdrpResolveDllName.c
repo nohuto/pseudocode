@@ -15,7 +15,7 @@
  *     RtlpSysVolFree
  */
 
-__int64 __fastcall LdrpResolveDllName(__m128i *a1, UNICODE_STRING *a2, __int64 a3, _OWORD *a4, __int16 a5)
+__int64 __fastcall LdrpResolveDllName(__m128i *a1, UNICODE_STRING *a2, UNICODE_STRING *a3, _OWORD *a4, __int16 a5)
 {
   unsigned int v9; // r12d
   bool v10; // bp
@@ -34,7 +34,7 @@ __int64 __fastcall LdrpResolveDllName(__m128i *a1, UNICODE_STRING *a2, __int64 a
   __int16 v23; // cx
   __int64 v24; // rax
   __int16 v25; // dx
-  unsigned __int64 v26; // rcx
+  wchar_t *v26; // rcx
   unsigned __int64 v28; // rax
   __int64 v29; // rcx
   int FullPath; // eax
@@ -51,7 +51,7 @@ __int64 __fastcall LdrpResolveDllName(__m128i *a1, UNICODE_STRING *a2, __int64 a
   }
   else
   {
-    FullPath = LdrpGetFullPath(a1, (__int64)a2);
+    FullPath = LdrpGetFullPath(a1, a2);
     v18 = FullPath;
     if ( FullPath < 0 )
     {
@@ -130,11 +130,11 @@ LABEL_9:
         }
         v24 = v22;
         v25 = 2 * v22;
-        *(_WORD *)a3 = v20 - v25;
-        v26 = v21 + 2 * v24;
+        a3->Length = v20 - v25;
+        v26 = (wchar_t *)(v21 + 2 * v24);
         LOWORD(v24) = Src.m128i_i16[1] - v25;
-        *(_QWORD *)(a3 + 8) = v26;
-        *(_WORD *)(a3 + 2) = v24;
+        a3->Buffer = v26;
+        a3->MaximumLength = v24;
         LdrpLogInternal((__int64)"minkernel\\ldr\\ldrfind.c", 1853LL, "LdrpResolveDllName", 4, "Status: 0x%08lx\n", v18);
         goto LABEL_15;
       }

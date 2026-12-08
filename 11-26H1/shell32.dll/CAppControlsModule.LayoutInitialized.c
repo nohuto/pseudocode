@@ -13,10 +13,10 @@ __int64 __fastcall CAppControlsModule::LayoutInitialized(CAppControlsModule *thi
 {
   char *v2; // r14
   unsigned __int16 v3; // ax
-  __int64 Descendent; // rax
+  IUnknown *Descendent; // rax
   IUnknown **v5; // rbp
-  __int64 v6; // rbx
-  _QWORD *v7; // rdi
+  struct IUnknownVtbl *v6; // rbx
+  IUnknown *v7; // rdi
   __int64 v8; // rdx
   __int64 v9; // r8
   IUnknown *v10; // rcx
@@ -24,19 +24,19 @@ __int64 __fastcall CAppControlsModule::LayoutInitialized(CAppControlsModule *thi
 
   v2 = (char *)this - 232;
   v3 = StrToID((__int64)L"AppControlsModuleInner");
-  Descendent = DirectUI::Element::FindDescendent((__int64)v2, v3);
+  Descendent = (IUnknown *)DirectUI::Element::FindDescendent((__int64)v2, v3);
   v5 = (IUnknown **)Descendent;
   if ( Descendent )
   {
-    v6 = *((_QWORD *)this - 2);
-    v7 = (_QWORD *)(Descendent + 208);
-    if ( v6 != *(_QWORD *)(Descendent + 208) )
+    v6 = (struct IUnknownVtbl *)*((_QWORD *)this - 2);
+    v7 = Descendent + 26;
+    if ( v6 != Descendent[26].lpVtbl )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)(Descendent + 208));
+      SafeRelease<IUpdatableItemSet>(Descendent + 26);
       if ( v6 )
       {
-        *v7 = v6;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 8LL))(v6);
+        v7->lpVtbl = v6;
+        (*((void (__fastcall **)(struct IUnknownVtbl *))v6->QueryInterface + 1))(v6);
         CAppControlsModuleInner::_CreateControls(v5, v8, v9);
       }
     }

@@ -45,7 +45,7 @@ void ViIovInitialization()
   if ( !ViSessionDataInitialized )
   {
     ExInitializeNPagedLookasideListInternal(
-      (__int64)&ViSessionDataLookaside,
+      &ViSessionDataLookaside,
       0LL,
       (void (__stdcall *)(PVOID))VfUtilFreePoolDispatchLevel,
       512,
@@ -58,7 +58,7 @@ void ViIovInitialization()
   if ( !ViPacketLookasideInitialized )
   {
     ExInitializeNPagedLookasideListInternal(
-      (__int64)&ViPacketLookaside,
+      &ViPacketLookaside,
       0LL,
       (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
       512,
@@ -71,7 +71,7 @@ void ViIovInitialization()
   if ( !ViIsIrpCallDriverDataInitialized )
   {
     ExInitializeNPagedLookasideListInternal(
-      (__int64)&ViIrpCallDriverDataList,
+      &ViIrpCallDriverDataList,
       0LL,
       (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
       512,
@@ -128,7 +128,7 @@ void ViIovInitialization()
   qword_141001698 = (__int64)ViSpIoAllocateIrp_Exit;
   qword_1410016A8 = (__int64)ViGenericVerifyIrpStackUpward;
   qword_141001690 = (__int64)ViGenericDumpIrpStack;
-  qword_1410016C0 = (__int64)&ViGenericIsValidIrpStatus;
+  qword_1410016C0 = (__int64)ViGenericIsValidIrpStatus;
   qword_1410016C8 = (__int64)ViGenericIsNewRequest;
   qword_1410016D0 = (__int64)ViGenericVerifyNewIrp;
   qword_1410016D8 = (__int64)ViSpIoAllocateIrp_Exit;
@@ -168,7 +168,7 @@ void ViIovInitialization()
   if ( !ViIoCallbacksInitialized )
   {
     ExInitializeNPagedLookasideListInternal(
-      (__int64)&ViIoCallbackStateLookaside,
+      &ViIoCallbackStateLookaside,
       0LL,
       (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
       512,

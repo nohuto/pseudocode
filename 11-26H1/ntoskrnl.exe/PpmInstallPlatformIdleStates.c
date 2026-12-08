@@ -174,7 +174,7 @@ LABEL_16:
             *(_WORD *)(v36 + v9 + 130) = 32;
             *(_DWORD *)(v36 + v9 + 132) = 0;
             memset_0((void *)(v36 + v9 + 136), 0, 0x100uLL);
-            KeQueryActiveProcessorAffinity2(v36 + v9 + 128);
+            KeQueryActiveProcessorAffinity2((struct _KAFFINITY_EX *)(v36 + v9 + 128));
             v37 = (_QWORD *)(v36 + v9 + 88);
             *(_QWORD *)(v36 + v9 + 96) = v37;
             *v37 = v37;

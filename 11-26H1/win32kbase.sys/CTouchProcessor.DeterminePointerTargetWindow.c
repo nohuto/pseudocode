@@ -39,7 +39,7 @@ void __fastcall CTouchProcessor::DeterminePointerTargetWindow(
         struct tagPOINT *a7,
         struct CInputDest *a8)
 {
-  const struct tagQ *v10; // r14
+  struct tagQ *v10; // r14
   __int64 v11; // r12
   int IsTargetSetForRetrieval; // eax
   __int64 v14; // rdx

@@ -53,7 +53,7 @@ void __fastcall SettingsUI::AddHeaderInfo(
         v18 = 0LL;
         v17 = 0;
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                0x15FAu,
                v15,
                (const unsigned __int16 **)&v18,
@@ -83,7 +83,7 @@ void __fastcall SettingsUI::AddHeaderInfo(
       v21 = 0LL;
       v16 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
               (__int64)&v19,
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               5552LL,
               a3);
       if ( v16 >= 0 )

@@ -9,33 +9,36 @@
  */
 
 _QWORD *__fastcall winrt::impl::consume_Windows_Data_Json_IJsonValue<winrt::Windows::Data::Json::IJsonObject>::Stringify(
-        __int64 *a1,
-        _QWORD *a2)
+        struct IUnknown *a1,
+        IUnknownVtbl *a2)
 {
-  __int64 v3; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v4; // eax
-  __int64 v6; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+50h] [rbp+18h] BYREF
-  __int64 v8; // [rsp+58h] [rbp+20h] BYREF
+  IUnknownVtbl *v6; // [rsp+40h] [rbp+8h] BYREF
+  IUnknownVtbl *v7; // [rsp+50h] [rbp+18h] BYREF
+  HRESULT (__cdecl *v8)(IUnknown *, const IID *const, void **); // [rsp+58h] [rbp+20h] BYREF
 
   v8 = 0LL;
-  v3 = *a1;
-  if ( v3 )
+  lpVtbl = a1->lpVtbl;
+  if ( lpVtbl )
   {
     v6 = 0LL;
-    (**(void (__fastcall ***)(__int64, void *, __int64 *))v3)(
-      v3,
+    (*(void (__fastcall **)(IUnknownVtbl *, void *, IUnknownVtbl **))lpVtbl->QueryInterface)(
+      lpVtbl,
       &winrt::impl::guid_v<winrt::Windows::Data::Json::IJsonValue>,
       &v6);
-    v3 = v6;
+    lpVtbl = v6;
   }
-  v7 = v3;
-  v4 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v3 + 56LL))(v3, &v8);
+  v7 = lpVtbl;
+  v4 = (*((__int64 (__fastcall **)(IUnknownVtbl *, HRESULT (__cdecl **)(IUnknown *, const IID *const, void **)))lpVtbl->QueryInterface
+        + 7))(
+         lpVtbl,
+         &v8);
   if ( v4 < 0 )
   {
     winrt::throw_hresult(v4);
   }
-  winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v7);
-  *a2 = v8;
-  return a2;
+  winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v7);
+  a2->QueryInterface = v8;
+  return &a2->QueryInterface;
 }

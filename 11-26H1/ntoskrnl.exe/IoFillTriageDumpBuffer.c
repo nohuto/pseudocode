@@ -30,7 +30,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
         int a4,
         int *a5,
         __int64 a6,
-        void *Src,
+        _KTHREAD *Src,
         int a8,
         int a9,
         unsigned int a10,
@@ -50,11 +50,11 @@ __int64 __fastcall IoFillTriageDumpBuffer(
   unsigned __int64 v24; // r8
   unsigned int v25; // edi
   int v26; // esi
-  unsigned __int64 v27; // rbp
-  unsigned __int64 v28; // r12
-  unsigned __int64 v29; // r14
+  _BYTE *v27; // rbp
+  _BYTE *StackLimit; // r12
+  _BYTE *StackBase; // r14
   _QWORD *DpcStack; // r15
-  unsigned __int64 v31; // rax
+  _BYTE *v31; // rax
   unsigned int v32; // r14d
   int MaxValidMemorySize; // eax
   unsigned __int64 *v34; // r14
@@ -192,22 +192,22 @@ __int64 __fastcall IoFillTriageDumpBuffer(
       v25 += 1944;
     }
   }
-  if ( (v14 & 0x20) != 0 && (*((_DWORD *)Src + 30) & 0x20000) != 0 )
+  if ( (v14 & 0x20) != 0 && (*((_DWORD *)&Src->0 + 1) & 0x20000) != 0 )
   {
-    v27 = *(_QWORD *)(v20 + 152);
-    v28 = *((_QWORD *)Src + 6);
-    v29 = *((_QWORD *)Src + 7);
-    if ( v28 > v27 || v27 >= v29 )
+    v27 = *(_BYTE **)(v20 + 152);
+    StackLimit = Src->StackLimit;
+    StackBase = Src->StackBase;
+    if ( StackLimit > v27 || v27 >= StackBase )
     {
-      v27 = *((_QWORD *)Src + 6);
+      v27 = Src->StackLimit;
       if ( (KeGetPcr()->Prcb.DpcRequestSummary & 1) != 0 && Src != KeGetCurrentPrcb()->IdleThread )
       {
         DpcStack = KeGetPcr()->Prcb.DpcStack;
         if ( IopIsAddressRangeValid((__int64)DpcStack, 80LL) )
         {
-          v31 = DpcStack[8];
+          v31 = (_BYTE *)DpcStack[8];
           v14 = v73;
-          if ( v28 <= v31 && v31 < v29 )
+          if ( StackLimit <= v31 && v31 < StackBase )
           {
             v27 = v31;
           }
@@ -218,15 +218,15 @@ __int64 __fastcall IoFillTriageDumpBuffer(
         }
       }
     }
-    if ( v29 - v27 >= 0x7FFF )
+    if ( (unsigned __int64)(StackBase - v27) >= 0x7FFF )
     {
       v32 = 0x7FFF;
     }
     else
     {
-      v32 = v29 - v27;
+      v32 = (_DWORD)StackBase - (_DWORD)v27;
     }
-    MaxValidMemorySize = IopGetMaxValidMemorySize(v27, v32);
+    MaxValidMemorySize = IopGetMaxValidMemorySize((__int64)v27, v32);
     v15 = v72;
     v24 = (unsigned int)v23;
     if ( MaxValidMemorySize )
@@ -240,7 +240,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
         *((_DWORD *)a2 + 10) = v25;
         *((_DWORD *)a2 + 11) = MaxValidMemorySize;
         v25 = (MaxValidMemorySize + (v25 | 7)) & 0xFFFFFFF8;
-        a2[9] = v27;
+        a2[9] = (unsigned __int64)v27;
         v26 |= 0x20u;
       }
     }
@@ -400,7 +400,7 @@ LABEL_72:
   v58 = *((unsigned int *)a2 + 8);
   if ( (_DWORD)v58 && v58 + 2112 <= v57 )
   {
-    memmove((char *)v34 + (unsigned int)v58, *((const void **)Src + 23), 0x840uLL);
+    memmove((char *)v34 + (unsigned int)v58, Src->ApcState.Process, 0x840uLL);
   }
   v59 = *((unsigned int *)a2 + 9);
   if ( (_DWORD)v59 && v59 + 1944 <= (unsigned __int64)(unsigned int)v23 )

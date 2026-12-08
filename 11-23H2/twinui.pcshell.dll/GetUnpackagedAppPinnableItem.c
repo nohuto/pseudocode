@@ -49,7 +49,7 @@ void **__fastcall GetUnpackagedAppPinnableItem(void **a1, _QWORD *a2, _QWORD *a3
     {
       if ( *a1 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)a1);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
       }
       ObjectW = wil::PropVariant::GetObjectW((wil::PropVariant *)&pvar, v6, a1);
       if ( ObjectW < 0 )
@@ -89,7 +89,7 @@ void **__fastcall GetUnpackagedAppPinnableItem(void **a1, _QWORD *a2, _QWORD *a3
       }
       if ( *a1 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)a1);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
       }
       v14 = SHCreateItemFromIDList(pidl, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, a1);
       if ( v14 < 0 )
@@ -136,7 +136,7 @@ void **__fastcall GetUnpackagedAppPinnableItem(void **a1, _QWORD *a2, _QWORD *a3
     v9 = *(__int64 (__fastcall **)(LPCITEMIDLIST, _QWORD, void **))(*(_QWORD *)&pidl->mkid.cb + 64LL);
     if ( *a1 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)a1);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
     }
     v10 = v9(v8, *a3, a1);
     if ( v10 < 0 )

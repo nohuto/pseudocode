@@ -82,7 +82,7 @@ __int64 __fastcall ExpCommitWakeFastResource(_QWORD *a1, __int64 a2, __int64 a3,
         v18 = *(_BYTE *)(v16 + 16);
         if ( v18 == 1 )
         {
-          v19 = (unsigned __int8)KiTryUnwaitThread((__int64)CurrentPrcb, v16, *(unsigned __int16 *)(v16 + 18), 0LL) == 0;
+          v19 = (unsigned __int8)KiTryUnwaitThread(CurrentPrcb, v16, *(unsigned __int16 *)(v16 + 18), 0LL) == 0;
           v13 = v11 + 4;
           if ( !v19 )
           {
@@ -114,7 +114,7 @@ __int64 __fastcall ExpCommitWakeFastResource(_QWORD *a1, __int64 a2, __int64 a3,
           }
           else
           {
-            KiTryUnwaitThread((__int64)CurrentPrcb, v16, 256LL, 0LL);
+            KiTryUnwaitThread(CurrentPrcb, v16, 256LL, 0LL);
           }
           v13 = v11 + 4;
         }
@@ -123,7 +123,7 @@ __int64 __fastcall ExpCommitWakeFastResource(_QWORD *a1, __int64 a2, __int64 a3,
     }
     while ( v10 != v4 );
     KiRemoveBoostThread(CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
-    KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, (v7 & 2) != 0, v20);
+    KiExitDispatcher(CurrentPrcb, 0, 1, (v7 & 2) != 0, v20);
     result = 0LL;
     *a1 = 0LL;
   }

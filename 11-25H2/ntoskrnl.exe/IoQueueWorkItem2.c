@@ -94,7 +94,7 @@ LABEL_14:
     v14 = ExTryQueueWorkItemFromIo(v17, a3, v18);
     if ( v14 < 0 )
     {
-      IopQueueWorkItemNotInsertedEpilog(a1);
+      IopQueueWorkItemNotInsertedEpilog((PIO_WORKITEM)a1);
     }
   }
   else

@@ -29,7 +29,7 @@ __int64 __fastcall SeSetSecurityAttributesTokenEx(
   _QWORD **v10; // rdi
   int ProcUniqueLuidAndIndexFromToken; // eax
   __int64 v12; // r8
-  int *v13; // rdx
+  _PS_PKG_CLAIM *v13; // rdx
   int *v15; // r9
   signed __int32 v16[8]; // [rsp+0h] [rbp-48h] BYREF
   PVOID Object; // [rsp+30h] [rbp-18h] BYREF
@@ -64,7 +64,7 @@ __int64 __fastcall SeSetSecurityAttributesTokenEx(
     v10 = (_QWORD **)Object;
     ProcUniqueLuidAndIndexFromToken = SepGetProcUniqueLuidAndIndexFromTokenEx(1, (__int64)Object, &v19, &v18);
     v12 = a6;
-    v13 = a5;
+    v13 = (_PS_PKG_CLAIM *)a5;
     if ( ProcUniqueLuidAndIndexFromToken < 0 )
     {
       *a7 = 0;

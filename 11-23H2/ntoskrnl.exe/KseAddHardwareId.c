@@ -20,7 +20,7 @@
 
 __int64 __fastcall KseAddHardwareId(WCHAR *SourceString)
 {
-  unsigned __int64 *v1; // rbp
+  _EX_RUNDOWN_REF *v1; // rbp
   struct _KTHREAD *CurrentThread; // rax
   _QWORD *v4; // rsi
   _QWORD *Paged; // rax
@@ -30,7 +30,7 @@ __int64 __fastcall KseAddHardwareId(WCHAR *SourceString)
   __int128 v10; // [rsp+40h] [rbp-28h] BYREF
   int v11; // [rsp+50h] [rbp-18h]
 
-  v1 = qword_140C64E40;
+  v1 = (_EX_RUNDOWN_REF *)qword_140C64E40;
   v11 = 0;
   memset(v9, 0, sizeof(v9));
   v10 = 0LL;
@@ -53,7 +53,7 @@ __int64 __fastcall KseAddHardwareId(WCHAR *SourceString)
   RtlInitUnicodeString((PUNICODE_STRING)((char *)&v10 + 8), SourceString);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  ExAcquirePushLockExclusiveEx(v1, 0);
+  ExAcquirePushLockExclusiveEx(&v1->Count, 0);
   v4 = KsepCacheLookup((__int64)v1, (__int64)v9);
   if ( !v4 )
   {
@@ -70,7 +70,7 @@ __int64 __fastcall KseAddHardwareId(WCHAR *SourceString)
 LABEL_8:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v1);
+    ExfTryToWakePushLock(v1);
   }
   KeAbPostRelease((ULONG_PTR)v1);
   KeLeaveCriticalRegion();
@@ -78,7 +78,7 @@ LABEL_8:
   {
     if ( v4 )
     {
-      KsepStringFree((__int64)(v4 + 5));
+      KsepStringFree((UNICODE_STRING *)(v4 + 5));
       KsepPoolFreePaged(v4);
     }
   }

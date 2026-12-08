@@ -28,9 +28,9 @@ __int64 __fastcall CObservableItemCollectionSink::MapIndex(
   int v17; // [rsp+34h] [rbp-54h]
 
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&SRWLock, a1 + 12);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_fea04c2d41103fcae52dd3504ca0936b_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_fea04c2d41103fcae52dd3504ca0936b_Traceguids, a2);
   }
   Ptr = a1[9].Ptr;
   v8 = 1;
@@ -79,9 +79,9 @@ LABEL_16:
     }
   }
   v10 = -(v8 != 0);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_fea04c2d41103fcae52dd3504ca0936b_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_fea04c2d41103fcae52dd3504ca0936b_Traceguids, a2);
   }
   v11 = SRWLock;
   *a4 = a2;

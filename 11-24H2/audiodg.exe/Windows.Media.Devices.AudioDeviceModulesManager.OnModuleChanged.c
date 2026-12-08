@@ -66,7 +66,7 @@ __int64 __fastcall Windows::Media::Devices::AudioDeviceModulesManager::OnModuleC
   struct Windows::Storage::Streams::IBuffer *v43; // [rsp+70h] [rbp-29h] BYREF
   void *v44; // [rsp+78h] [rbp-21h] BYREF
   struct Windows::Storage::Streams::IBuffer *v45; // [rsp+80h] [rbp-19h] BYREF
-  struct Windows::Media::Devices::IAudioDeviceModule *v46; // [rsp+88h] [rbp-11h] BYREF
+  RTL_SRWLOCK *v46; // [rsp+88h] [rbp-11h] BYREF
   RTL_SRWLOCK *v47[2]; // [rsp+90h] [rbp-9h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+A0h] [rbp+7h] BYREF
   __int64 v49; // [rsp+B8h] [rbp+1Fh]
@@ -298,10 +298,10 @@ LABEL_15:
       }
     }
     v43 = v38;
-    v46 = v35;
+    v46 = (RTL_SRWLOCK *)v35;
     v29 = Microsoft::WRL::Details::Make<Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs,Windows::Media::Devices::IAudioDeviceModule *,Windows::Storage::Streams::IBuffer *>(
             (__int64 *)&v45,
-            &v46,
+            (struct Windows::Media::Devices::IAudioDeviceModule **)&v46,
             &v43);
     v30 = (struct Windows::Storage::Streams::IBuffer *)*v29;
     *v29 = 0LL;
@@ -313,7 +313,7 @@ LABEL_15:
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Media::Devices::IAudioDeviceModuleNotificationEventArgs,Microsoft::WRL::FtmBase>::Release(v31);
     }
     v45 = v30;
-    v46 = (struct Windows::Media::Devices::IAudioDeviceModule *)this;
+    v46 = this;
     hstringHeader.Reserved.Reserved1 = &v46;
     *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] = &v45;
     v7 = Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>,Microsoft::WRL::InvokeModeOptions<-2>>::DoInvoke<_lambda_9d7fead59395791ab94fec2ef4162c73_>(

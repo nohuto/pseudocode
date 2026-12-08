@@ -36,7 +36,7 @@ __int64 __fastcall ShellPositionerManager::PerformPositionerHandoff(
   v13 = ViewArrayForView;
   if ( ViewArrayForView >= 0 )
   {
-    v15 = ShellPositionerManager::PerformPositionerHandoff(a1, (__int64)v17[0], a3, a4, a5, a6, a7);
+    v15 = ShellPositionerManager::PerformPositionerHandoff(a1, v17[0], a3, a4, a5, a6, a7);
     v13 = v15;
     if ( v15 < 0 )
     {

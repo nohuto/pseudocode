@@ -29,7 +29,7 @@ void __fastcall PpmIdleInstallNewVetoList(__int64 a1, int a2, char *a3)
 
   Affinity = 0LL;
   PreviousAffinity = 0LL;
-  KeFirstGroupAffinityEx((__int64)&Affinity, (unsigned __int16 *)(a1 + 64));
+  KeFirstGroupAffinityEx(&Affinity, (unsigned __int16 *)(a1 + 64));
   KeSetSystemGroupAffinityThread(&Affinity, &PreviousAffinity);
   v6 = KeAcquireSpinLockRaiseToDpc(&PpmIdleVetoLock);
   v7 = *(const void **)(a1 + 48);

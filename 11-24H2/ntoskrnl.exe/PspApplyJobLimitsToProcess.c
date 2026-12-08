@@ -38,7 +38,7 @@ void __fastcall PspApplyJobLimitsToProcess(struct _KPROCESS *a1, __int16 a2)
   }
   if ( (a2 & 0x100) == 0 )
   {
-    PspLockJobMemoryLimitsShared(v5, (__int64)CurrentThread);
+    PspLockJobMemoryLimitsShared(v5, CurrentThread);
     if ( (*(_DWORD *)(v5 + 1056) & 0x100) != 0 )
     {
       v6 = *(_QWORD *)(v5 + 1016);
@@ -48,7 +48,7 @@ void __fastcall PspApplyJobLimitsToProcess(struct _KPROCESS *a1, __int16 a2)
       v6 = 0LL;
     }
     *(_QWORD *)&a1[2].ProcessLock = v6;
-    PspUnlockJobMemoryLimitsShared(v5, (__int64)CurrentThread);
+    PspUnlockJobMemoryLimitsShared(v5, CurrentThread);
   }
   if ( (a2 & 0x80u) == 0 && HIBYTE(a1[1].KernelWaitTime) != 1 )
   {
@@ -59,8 +59,8 @@ void __fastcall PspApplyJobLimitsToProcess(struct _KPROCESS *a1, __int16 a2)
     }
     if ( PspUseJobSchedulingClasses )
     {
-      KeSetQuantumProcess((__int64)a1, *((_BYTE *)PspJobSchedulingClasses + v7));
+      KeSetQuantumProcess(a1, *((_BYTE *)PspJobSchedulingClasses + v7));
     }
-    KeSetDisableQuantumProcess((__int64)a1, v7 == 9);
+    KeSetDisableQuantumProcess(a1, v7 == 9);
   }
 }

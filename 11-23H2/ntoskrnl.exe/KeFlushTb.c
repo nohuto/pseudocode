@@ -37,7 +37,7 @@
 
 char __fastcall KeFlushTb(int a1, int a2)
 {
-  unsigned int v3; // esi
+  int v3; // esi
   int v5; // r14d
   bool v6; // r8
   __int64 v7; // r13
@@ -141,7 +141,7 @@ LABEL_32:
             v36[5] &= v37;
             if ( v32 )
             {
-              KiRemoveSystemWorkPriorityKick(v35);
+              KiRemoveSystemWorkPriorityKick((__int64)v35);
             }
           }
         }
@@ -177,7 +177,7 @@ LABEL_32:
           v30[5] &= v31;
           if ( v32 )
           {
-            KiRemoveSystemWorkPriorityKick(v29);
+            KiRemoveSystemWorkPriorityKick((__int64)v29);
           }
         }
       }
@@ -231,14 +231,7 @@ LABEL_57:
   {
     if ( KxSetTimeStampBusy(&KiTbFlushTimeStamp) )
     {
-      KiIpiSendRequestEx(
-        (__int64)KeGetCurrentPrcb(),
-        1,
-        0LL,
-        0LL,
-        v7,
-        (void (__fastcall *)(__int64))KiFlushCurrentTbWorker,
-        0LL);
+      KiIpiSendRequestEx(KeGetCurrentPrcb(), 1, 0LL, 0LL, v7, (void (__fastcall *)(__int64))KiFlushCurrentTbWorker, 0LL);
       _InterlockedIncrement(&KiTbFlushTimeStamp);
     }
   }
@@ -250,10 +243,7 @@ LABEL_57:
     v11 = v9->CurrentThread->ApcState.Process;
     *(_QWORD *)&v9->StaticAffinity.KeFlushTbAffinity.Count = 2097153LL;
     memset(&v9->StaticAffinity.KeSyncContextAffinity.8, 0, sizeof(v9->StaticAffinity.KeSyncContextAffinity.8));
-    KiCopyAffinityEx(
-      (__int64)&v9->StaticAffinity,
-      v9->StaticAffinity.KeFlushTbAffinity.Size,
-      &v11->ActiveProcessors.Count);
+    KiCopyAffinityEx(&v9->StaticAffinity, v9->StaticAffinity.KeFlushTbAffinity.Size, &v11->ActiveProcessors.Count);
     v12 = (unsigned int)KiProcessorIndexToNumberMappingTable[v9->Number] >> 6;
     if ( v9->StaticAffinity.KeFlushTbAffinity.Count > (unsigned int)v12 )
     {
@@ -288,7 +278,7 @@ LABEL_57:
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v3);
+          HvlNotifyLongSpinWait();
         }
         else
         {
@@ -314,7 +304,7 @@ LABEL_13:
       v40[5] &= v41;
       if ( v32 )
       {
-        KiRemoveSystemWorkPriorityKick(v39);
+        KiRemoveSystemWorkPriorityKick((__int64)v39);
       }
     }
   }
@@ -367,7 +357,7 @@ LABEL_16:
         v47[5] &= v48;
         if ( v32 )
         {
-          KiRemoveSystemWorkPriorityKick(v46);
+          KiRemoveSystemWorkPriorityKick((__int64)v46);
         }
       }
     }

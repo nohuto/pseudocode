@@ -20,7 +20,7 @@
  */
 
 __int64 __fastcall KeCapturePersistentThreadState(
-        __int64 a1,
+        _CONTEXT *a1,
         struct _KTHREAD *a2,
         int a3,
         __int64 a4,
@@ -38,7 +38,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
   __int64 v17; // r8
   ULONG ActiveProcessorCount; // eax
   __int64 v19; // rdx
-  _OWORD *v20; // rcx
+  _CONTEXT *v20; // rcx
   int v21; // eax
   _OWORD *v22; // rax
   __int128 v23; // xmm1
@@ -46,7 +46,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
   unsigned int v25; // r15d
   const void *StackLimit; // rax
   void *StackBase; // rdi
-  const void *v28; // rsi
+  const void *Rsp; // rsi
   unsigned int v29; // edi
   unsigned int i; // r14d
   __int64 result; // rax
@@ -117,7 +117,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
   *(_QWORD *)(v8 + 64) = a4;
   *(_DWORD *)(v8 + 3840) = -2147483645;
   *(_DWORD *)(v8 + 3844) = 1;
-  *(_QWORD *)(v8 + 3856) = *(_QWORD *)(a1 + 248);
+  *(_QWORD *)(v8 + 3856) = a1->Rip;
   *(_QWORD *)(v8 + 4000) = 0x40000LL;
   *(_DWORD *)(v8 + 4008) = SharedUserData.SystemTime.LowPart;
   *(_DWORD *)(v8 + 4012) = SharedUserData.SystemTime.High1Time;
@@ -129,7 +129,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
   RtlGetNtProductType((PNT_PRODUCT_TYPE)(v8 + 4160));
   v19 = 9LL;
   *(_DWORD *)(v8 + 4164) = SharedUserData.SuiteMask;
-  v20 = (_OWORD *)a1;
+  v20 = a1;
   *(_DWORD *)(v8 + 4180) = SharedUserData.BootId;
   *(_DWORD *)(v8 + 8260) = 0;
   v21 = CmNtCSDVersion;
@@ -142,25 +142,25 @@ __int64 __fastcall KeCapturePersistentThreadState(
   *(_DWORD *)(v8 + 8204) = 840;
   do
   {
-    *v22 = *v20;
-    v22[1] = v20[1];
-    v22[2] = v20[2];
-    v22[3] = v20[3];
-    v22[4] = v20[4];
-    v22[5] = v20[5];
-    v22[6] = v20[6];
+    *v22 = *(_OWORD *)&v20->P1Home;
+    v22[1] = *(_OWORD *)&v20->P3Home;
+    v22[2] = *(_OWORD *)&v20->P5Home;
+    v22[3] = *(_OWORD *)&v20->ContextFlags;
+    v22[4] = *(_OWORD *)&v20->SegGs;
+    v22[5] = *(_OWORD *)&v20->Dr1;
+    v22[6] = *(_OWORD *)&v20->Dr3;
     v22 += 8;
-    v23 = v20[7];
-    v20 += 8;
+    v23 = *(_OWORD *)&v20->Dr7;
+    v20 = (_CONTEXT *)((char *)v20 + 128);
     *(v22 - 1) = v23;
     --v19;
   }
   while ( v19 );
-  *v22 = *v20;
-  v22[1] = v20[1];
-  v22[2] = v20[2];
-  v22[3] = v20[3];
-  v24 = v20[4];
+  *v22 = *(_OWORD *)&v20->P1Home;
+  v22[1] = *(_OWORD *)&v20->P3Home;
+  v22[2] = *(_OWORD *)&v20->P5Home;
+  v22[3] = *(_OWORD *)&v20->ContextFlags;
+  v24 = *(_OWORD *)&v20->SegGs;
   *(_DWORD *)(v8 + 4152) |= 0x400u;
   v22[4] = v24;
   *(_QWORD *)(v8 + 128) = &KdDebuggerDataBlock;
@@ -181,10 +181,10 @@ __int64 __fastcall KeCapturePersistentThreadState(
   {
     StackLimit = CurrentThread->StackLimit;
     StackBase = CurrentThread->StackBase;
-    v28 = *(const void **)(a1 + 152);
-    if ( StackLimit <= v28 && StackBase > v28 || (v28 = StackLimit, StackBase > StackLimit) )
+    Rsp = (const void *)a1->Rsp;
+    if ( StackLimit <= Rsp && StackBase > Rsp || (Rsp = StackLimit, StackBase > StackLimit) )
     {
-      v29 = (_DWORD)StackBase - (_DWORD)v28;
+      v29 = (_DWORD)StackBase - (_DWORD)Rsp;
     }
     else
     {
@@ -196,7 +196,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
     }
     for ( i = 0; i < v29; ++i )
     {
-      if ( !MmIsAddressValidEx((__int64)v28 + i) )
+      if ( !MmIsAddressValidEx((__int64)Rsp + i) )
       {
         break;
       }
@@ -213,8 +213,8 @@ __int64 __fastcall KeCapturePersistentThreadState(
       v33 = (unsigned int)Size;
       *(_DWORD *)(v8 + 8232) = 66296;
       *(_DWORD *)(v8 + 8236) = v32;
-      *(_QWORD *)(v8 + 8264) = v28;
-      memmove((void *)(v8 + 66296), v28, v33);
+      *(_QWORD *)(v8 + 8264) = Rsp;
+      memmove((void *)(v8 + 66296), Rsp, v33);
       v25 = v32 + 66296;
     }
   }
@@ -250,7 +250,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
       {
         *(_DWORD *)(v8 + 8260) |= 0x100u;
       }
-      IopAddCodeRegion(a1, v25, (_DWORD *)v8);
+      IopAddCodeRegion((__int64)a1, v25, (_DWORD *)v8);
     }
     ExReleaseResourceLite(&PsLoadedModuleResource);
     KeLeaveCriticalRegion();

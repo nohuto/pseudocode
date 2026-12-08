@@ -46,16 +46,16 @@
 
 void __fastcall NtfsConvertToNonresident(__int64 a1, __int64 a2, _DWORD *a3, char a4, PVOID *a5)
 {
-  _DWORD *v5; // r12
+  int *v5; // r12
   PVOID *v8; // r14
-  int v9; // esi
+  unsigned int v9; // esi
   bool v10; // bl
   unsigned __int16 v11; // cx
   __int64 v12; // r9
   unsigned int v13; // r13d
   __int16 *v14; // rax
   __int64 v15; // rsi
-  int v16; // r8d
+  unsigned int v16; // r8d
   __int64 v17; // rax
   __int64 v18; // rax
   size_t v19; // rbx
@@ -66,9 +66,9 @@ void __fastcall NtfsConvertToNonresident(__int64 a1, __int64 a2, _DWORD *a3, cha
   PVOID MappedSystemVa; // rax
   char *v25; // r13
   ULONG v26; // r12d
-  __int64 v27; // rcx
-  char v28; // r13
-  _DWORD *v29; // rbx
+  unsigned int v27; // r12d
+  __int64 v28; // rcx
+  char v29; // r13
   __int64 v30; // r9
   PVOID v31; // rcx
   unsigned int v32; // ecx
@@ -131,7 +131,17 @@ void __fastcall NtfsConvertToNonresident(__int64 a1, __int64 a2, _DWORD *a3, cha
     v8 = (PVOID *)v55;
     v51 = (PVOID *)v55;
     v36 = 1;
-    if ( !(unsigned __int8)NtfsLookupInFileRecord(a1, a2, (PCUNICODE_STRING)v43, 0LL, 0, 0LL, 0, (__int64)v55) )
+    if ( !NtfsLookupInFileRecord(
+            a1,
+            (CLFS_LSN *)a2,
+            (_DWORD *)(a2 + 8),
+            v9,
+            (PCUNICODE_STRING)v43,
+            0LL,
+            0,
+            0LL,
+            0,
+            (__int64)v55) )
     {
       NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x37000317F7LL, v12, (_DWORD *)(a2 + 8), a2, 0);
       NtfsAttachRepairInfoPriv(a1, 256, 0LL, 0x37000317F7LL);
@@ -154,11 +164,11 @@ void __fastcall NtfsConvertToNonresident(__int64 a1, __int64 a2, _DWORD *a3, cha
     && (*((_DWORD *)v14 + 50) & 0x200) != 0
     && (v16 = *((_DWORD *)v14 + 8), v16 != v5[4])
     && (LODWORD(IoStatus) = 0,
-        NtfsChangeAttributeValue(a1, a2, v16, 0, (SIZE_T)IoStatus, 1, 1, 1, 1, v8),
+        NtfsChangeAttributeValue((_DWORD *)a1, (LARGE_INTEGER *)a2, v16, 0LL, (SIZE_T)IoStatus, 1, 1, 1, 1, v8),
         (unsigned int)Feature_3445071161__private_IsEnabledDeviceUsageNoInline())
-    && (v5 = *v8, *((_BYTE *)*v8 + 8)) )
+    && (v5 = (int *)*v8, *((_BYTE *)*v8 + 8)) )
   {
-    v28 = v36;
+    v29 = v36;
   }
   else
   {
@@ -206,7 +216,7 @@ void __fastcall NtfsConvertToNonresident(__int64 a1, __int64 a2, _DWORD *a3, cha
     {
       v42 = 0;
       v47 = 0;
-      NtfsCreateInternalAttributeStream(a1, (__int64)L",.", 0LL);
+      NtfsCreateInternalAttributeStream(a1, (_CC_FILE_SIZES *)v15, 1, 0, (__int64)L",.", 0LL);
       NtfsSetBothCacheSizes(a1, *(_FILE_OBJECT **)(v15 + 280), (_CC_FILE_SIZES *)(v15 + 24), v15);
       v19 = *(unsigned int *)(v15 + 40);
       NumberOfBytes_4 = v19;
@@ -274,8 +284,9 @@ void __fastcall NtfsConvertToNonresident(__int64 a1, __int64 a2, _DWORD *a3, cha
     {
       v26 = NumberOfBytes_4;
     }
-    NtfsDeleteAttributeRecord(a1, a2);
+    NtfsDeleteAttributeRecord(a1, (CLFS_LSN *)a2, 15, (int **)v8);
     Priority[0] = v26;
+    v27 = v49;
     NtfsCreateNonresidentWithValue(
       a1,
       a2,
@@ -288,26 +299,35 @@ void __fastcall NtfsConvertToNonresident(__int64 a1, __int64 a2, _DWORD *a3, cha
       1,
       1,
       v8);
-    v28 = v36;
+    v29 = v36;
     if ( !v36 )
     {
-      NtfsCleanupAttributeContext(v27, v8);
+      NtfsCleanupAttributeContext(v28, v8);
       *(_OWORD *)v8 = 0LL;
       *((_OWORD *)v8 + 1) = 0LL;
       *((_OWORD *)v8 + 2) = 0LL;
       *((_OWORD *)v8 + 3) = 0LL;
       *((_OWORD *)v8 + 4) = 0LL;
       v8[10] = 0LL;
-      v29 = (_DWORD *)(a2 + 8);
-      if ( !(unsigned __int8)NtfsLookupInFileRecord(a1, a2, (PCUNICODE_STRING)v43, 0LL, 0, 0LL, 0, (__int64)v8) )
+      if ( !NtfsLookupInFileRecord(
+              a1,
+              (CLFS_LSN *)a2,
+              (_DWORD *)(a2 + 8),
+              v27,
+              (PCUNICODE_STRING)v43,
+              0LL,
+              0,
+              0LL,
+              0,
+              (__int64)v8) )
       {
-        NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x3800031927LL, v30, v29, a2, 0);
+        NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x3800031927LL, v30, (_DWORD *)(a2 + 8), a2, 0);
         NtfsAttachRepairInfoPriv(a1, 256, 0LL, 0x3800031927LL);
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x31927u);
         }
-        NtfsRaiseStatusInternal(a1, -1073741566, (int)v29, a2, 203047LL);
+        NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 203047LL);
       }
     }
   }
@@ -316,7 +336,7 @@ void __fastcall NtfsConvertToNonresident(__int64 a1, __int64 a2, _DWORD *a3, cha
   {
     ExFreePoolWithTag(P, 0);
   }
-  if ( v28 )
+  if ( v29 )
   {
     NtfsCleanupAttributeContext((__int64)v31, v8);
   }

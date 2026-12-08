@@ -64,7 +64,7 @@ __int64 __fastcall VmInitSystem(int a1)
     if ( VmpFeaturesBitmapEmpty && (VmpFeaturesBitmapRegistered = (PRTL_BITMAP)VmpAllocateFeaturesBitmap()) != 0LL )
     {
       VmpFeaturesBitmap = VmpFeaturesBitmapEmpty;
-      v1 = VmInitializeProcessor((__int64)KeGetCurrentPrcb());
+      v1 = VmInitializeProcessor(KeGetCurrentPrcb());
       v2 = 0;
       if ( v1 < 0 )
       {

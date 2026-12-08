@@ -37,13 +37,13 @@
 
 LONG __fastcall VideoPortCalloutThread(PRKEVENT *a1)
 {
-  unsigned int *v1; // rdi
+  PRKEVENT v1; // rdi
   _LIST_ENTRY *Blink; // rax
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v4; // rsi
-  unsigned int inited; // eax
+  LONG inited; // eax
   __int64 v6; // rcx
   __int64 v7; // r8
-  int v8; // r9d
+  int Lock; // r9d
   struct tagTHREADINFO *v9; // rax
   __int64 v10; // rdx
   struct tagTHREADINFO *v11; // rcx
@@ -57,7 +57,7 @@ LONG __fastcall VideoPortCalloutThread(PRKEVENT *a1)
   __int64 v19; // rcx
   int v20; // ecx
   int v21; // ecx
-  __int64 v22; // r8
+  __int64 Blink_low; // r8
   int v23; // r9d
   __int64 v24; // rdx
   bool v26; // zf
@@ -79,19 +79,19 @@ LONG __fastcall VideoPortCalloutThread(PRKEVENT *a1)
   bool v42; // [rsp+B0h] [rbp+58h] BYREF
   __int64 v43; // [rsp+B8h] [rbp+60h] BYREF
 
-  v1 = (unsigned int *)*a1;
+  v1 = *a1;
   Blink = (*a1)->Header.WaitListHead.Blink;
   v4 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)Blink->Blink;
   (*a1)->Header.WaitListHead.Blink = Blink->Flink;
   inited = InitSystemThread(0LL);
-  v8 = *v1;
-  v1[6] = inited;
+  Lock = v1->Header.Lock;
+  v1[1].Header.Lock = inited;
   if ( (Microsoft_Windows_Win32kEnableBits & 8) != 0 )
   {
     LODWORD(ExplicitScope) = inited;
-    McTemplateK0dq_EtwWriteTransfer(v6, &StartVideoPortCalloutThread, v7, v8, (__int64)ExplicitScope);
+    McTemplateK0dq_EtwWriteTransfer(v6, &StartVideoPortCalloutThread, v7, Lock, (__int64)ExplicitScope);
   }
-  if ( (v1[6] & 0x80000000) == 0 )
+  if ( v1[1].Header.Lock >= 0 )
   {
     v9 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterCritInternal(0);
     gptiCurrent = v9;
@@ -131,11 +131,11 @@ LONG __fastcall VideoPortCalloutThread(PRKEVENT *a1)
         }
       }
     }
-    if ( *v1 == 7 )
+    if ( v1->Header.Lock == 7 )
     {
       *(_BYTE *)(SGDGetUserGdiSessionState(v11) + 20) = 1;
     }
-    v15 = *v1;
+    v15 = (unsigned int)v1->Header.Lock;
     LOBYTE(v10) = (_DWORD)v15 == 7;
     if ( (((_DWORD)v15 - 7) & 0xFFFFFFFC) != 0 || (v26 = (_DWORD)v15 == 9, LOBYTE(v15) = 1, v26) )
     {
@@ -148,12 +148,12 @@ LONG __fastcall VideoPortCalloutThread(PRKEVENT *a1)
       {
         if ( !(unsigned int)UserRemoteConnectedSessionUsingWddm() )
         {
-          if ( *v1 > 0xF )
+          if ( v1->Header.Lock > 0xFu )
           {
             goto LABEL_34;
           }
           v19 = 33920LL;
-          if ( !_bittest((const int *)&v19, *v1) )
+          if ( !_bittest((const int *)&v19, v1->Header.Lock) )
           {
             goto LABEL_34;
           }
@@ -164,9 +164,9 @@ LONG __fastcall VideoPortCalloutThread(PRKEVENT *a1)
     {
       v27 = (unsigned __int16)gProtocolType;
       CurrentProcessSessionId = PsGetCurrentProcessSessionId();
-      DrvDxgkLogCodePointPacket(107LL, *v1, CurrentProcessSessionId, v27);
+      DrvDxgkLogCodePointPacket(107LL, v1->Header.Lock, CurrentProcessSessionId, v27);
     }
-    v19 = *v1;
+    v19 = (unsigned int)v1->Header.Lock;
     if ( (int)v19 <= 12 )
     {
       if ( (_DWORD)v19 != 12 )
@@ -175,7 +175,7 @@ LONG __fastcall VideoPortCalloutThread(PRKEVENT *a1)
         {
           if ( (_DWORD)v19 == 7 )
           {
-            v1[6] = Win32kPnpNotify((struct _VIDEO_WIN32K_CALLBACKS_PARAMS *)v1, v4);
+            v1[1].Header.Lock = Win32kPnpNotify((struct _VIDEO_WIN32K_CALLBACKS_PARAMS *)v1, v4);
             goto LABEL_24;
           }
           if ( (_DWORD)v19 == 8 )
@@ -217,7 +217,7 @@ LONG __fastcall VideoPortCalloutThread(PRKEVENT *a1)
                 }
               }
               while ( !(_BYTE)v40 );
-              v1[6] = 0;
+              v1[1].Header.Lock = 0;
               if ( (unsigned int)UserIsWddmConnectedSession() )
               {
                 UpdateExternalMonitorConnectedStatus(0);
@@ -236,16 +236,16 @@ LONG __fastcall VideoPortCalloutThread(PRKEVENT *a1)
             if ( (_DWORD)v19 != 11 )
             {
 LABEL_34:
-              v1[6] = -1073741823;
+              v1[1].Header.Lock = -1073741823;
               goto LABEL_24;
             }
-            v22 = v1[4];
+            Blink_low = LODWORD(v1->Header.WaitListHead.Blink);
             v23 = 0;
             v24 = 1LL;
 LABEL_23:
-            DCompositionForceRender(0LL, v24, v22, v23);
+            DCompositionForceRender(0LL, v24, Blink_low, v23);
 LABEL_24:
-            if ( *v1 == 7 )
+            if ( v1->Header.Lock == 7 )
             {
               *(_BYTE *)(SGDGetUserGdiSessionState(v19) + 20) = 0;
             }
@@ -253,7 +253,7 @@ LABEL_24:
             goto LABEL_27;
           }
         }
-        if ( (_DWORD)v19 == 10 || !*((_QWORD *)v1 + 2) )
+        if ( (_DWORD)v19 == 10 || !v1->Header.WaitListHead.Blink )
         {
           if ( (int)IsxxxDwmStopRedirectionSupported() >= 0 )
           {
@@ -264,7 +264,7 @@ LABEL_24:
             SafeDisableMDEV(1u);
           }
         }
-        if ( *v1 == 10 || *((_QWORD *)v1 + 2) )
+        if ( v1->Header.Lock == 10 || v1->Header.WaitListHead.Blink )
         {
           if ( (unsigned int)UserIsWddmConnectedSession() )
           {
@@ -285,7 +285,7 @@ LABEL_24:
           ZwUpdateWnfStateData(&WNF_DXGK_ADAPTER_TDR_NOTIFICATION, 0LL, 0, 0LL, 0LL, 0, 0);
         }
 LABEL_102:
-        v1[6] = 0;
+        v1[1].Header.Lock = 0;
         goto LABEL_24;
       }
       if ( (int)IsxxxUserResetDisplayDeviceSupported() < 0 )
@@ -302,7 +302,7 @@ LABEL_102:
         v21 = v20 - 1;
         if ( !v21 )
         {
-          v22 = 0LL;
+          Blink_low = 0LL;
           v23 = 1;
           v24 = 0LL;
           goto LABEL_23;
@@ -317,7 +317,12 @@ LABEL_102:
         {
           goto LABEL_34;
         }
-        xxxDisplayDiagBlackScreenDetected(8, *((_QWORD *)v1 + 2) & 1, (*((_QWORD *)v1 + 2) & 2) != 0, 0LL, 0LL);
+        xxxDisplayDiagBlackScreenDetected(
+          8,
+          (__int64)v1->Header.WaitListHead.Blink & 1,
+          ((__int64)v1->Header.WaitListHead.Blink & 2) != 0,
+          0LL,
+          0LL);
         goto LABEL_102;
       }
       if ( (int)IsSetPointerSupported() < 0 || (int)IszzzUpdateCursorImageSupported() < 0 )
@@ -339,12 +344,12 @@ LABEL_102:
 LABEL_27:
   if ( (Microsoft_Windows_Win32kEnableBits & 8) != 0 )
   {
-    LODWORD(ExplicitScope) = v1[6];
+    LODWORD(ExplicitScope) = v1[1].Header.Lock;
     McTemplateK0dq_EtwWriteTransfer(
       (unsigned int)ExplicitScope,
       &StopVideoPortCalloutThread,
       v7,
-      *v1,
+      v1->Header.Lock,
       (__int64)ExplicitScope);
   }
   return KeSetEvent(a1[1], 1, 0);

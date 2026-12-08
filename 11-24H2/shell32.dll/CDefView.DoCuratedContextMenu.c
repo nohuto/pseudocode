@@ -34,7 +34,7 @@ void __fastcall CDefView::DoCuratedContextMenu(
   struct IShellItemArray *v9; // rdx
   unsigned int LocationContext; // edi
   __int64 v11; // r10
-  __int64 (__fastcall *v12)(__int64, _QWORD, CDefView *, _QWORD); // r11
+  __int64 (__fastcall *v12)(__int64, _QWORD, CDefView *, struct tagPOINT); // r11
   int v13; // eax
   __int128 v14; // xmm2
   __int128 v15; // xmm1
@@ -63,7 +63,7 @@ void __fastcall CDefView::DoCuratedContextMenu(
   __int64 v38; // r10
   void (__fastcall *v39)(__int64, HMENU, _QWORD, __int128 *); // r11
   const char *v40; // r9
-  __int64 *v41; // rbx
+  volatile signed __int32 *v41; // rbx
   const char *v42; // rdx
   const char *v43; // rax
   int v44; // [rsp+20h] [rbp-118h]
@@ -115,7 +115,7 @@ void __fastcall CDefView::DoCuratedContextMenu(
     v48 = *tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::test_id(
              (__int64)this + 1576,
              &v46);
-    v13 = v12(v11, LocationContext, this, *a5);
+    v13 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))v12)(v11, LocationContext, this, *a5);
     if ( v13 < 0 )
     {
       wil::details::in1diag3::_Throw_Hr(
@@ -261,26 +261,26 @@ LABEL_30:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xA08,
-      (unsigned int)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DefView.cpp",
+      (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DefView.cpp",
       v40);
-    v41 = (__int64 *)v47[0];
+    v41 = v47[0];
     *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::operator->(
                   (volatile signed __int32 **)v47[0] + 197,
                   v47)
     + 285) = 1;
     tip2::test_data_control<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::~test_data_control<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>(v47);
-    tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::complete(v41 + 197);
+    tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::complete((__int64 *)v41 + 197);
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61011963>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61011963>::GetImpl'::`2'::impl) )
     {
       v43 = tip2::details::reason_string((tip2::details *)"Reason", v42);
       tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuInitTest,_tip_ContextMenuInitTest>>::set_flag(
-        v41 + 198,
-        7LL,
-        v43);
-      tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::complete(v41 + 198);
+        (volatile signed __int32 **)v41 + 198,
+        7,
+        (__int64)v43);
+      tip2::tip_test<tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>>::complete((__int64 *)v41 + 198);
       ___CompleteE2ETest__MW4reason__tip_ContextMenuE2ELoadTest__02_CDefView__AEAAXXZ((__int64)v41);
     }
-    CDefView::DoExpandedContextMenu((CDefView *)(v41 + 55), *v51, a4 >> 7, 0LL, 0LL, 0);
+    CDefView::DoExpandedContextMenu((CDefView *)(v41 + 110), *v51, a4 >> 7, 0LL, 0LL, 0);
   }
 LABEL_37:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v55);

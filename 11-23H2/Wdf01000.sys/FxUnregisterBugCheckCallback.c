@@ -19,12 +19,12 @@ void __fastcall FxUnregisterBugCheckCallback(_FX_DRIVER_GLOBALS *FxDriverGlobals
     p_BugCheckCallbackRecord->CallbackRoutine = 0LL;
     if ( FxDriverGlobals->FxTrackDriverForMiniDumpLog )
     {
-      if ( stru_1C009FEF8.m_PoolToFree )
+      if ( FxLibraryGlobals.DriverTracker.m_PoolToFree )
       {
-        for ( i = 0; i < stru_1C009FEF8.m_Number; ++i )
+        for ( i = 0; i < FxLibraryGlobals.DriverTracker.m_Number; ++i )
         {
-          v4 = (_FX_DRIVER_GLOBALS **)((char *)&stru_1C009FEF8.m_DriverUsage->FxDriverGlobals
-                                     + stru_1C009FEF8.m_EntrySize * i);
+          v4 = (_FX_DRIVER_GLOBALS **)((char *)&FxLibraryGlobals.DriverTracker.m_DriverUsage->FxDriverGlobals
+                                     + FxLibraryGlobals.DriverTracker.m_EntrySize * i);
           if ( *v4 == FxDriverGlobals )
           {
             *v4 = 0LL;

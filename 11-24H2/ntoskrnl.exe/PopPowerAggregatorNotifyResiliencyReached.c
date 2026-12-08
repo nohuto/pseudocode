@@ -14,5 +14,5 @@ __int64 PopPowerAggregatorNotifyResiliencyReached()
   {
     BYTE9(xmmword_140F09BC0) = 0;
   }
-  return PopReleaseRwLock(&PopPowerAggregatorLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
 }

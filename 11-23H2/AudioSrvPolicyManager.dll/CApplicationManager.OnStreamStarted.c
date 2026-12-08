@@ -45,7 +45,7 @@ __int64 __fastcall CApplicationManager::OnStreamStarted(
   unsigned int v11; // eax
   CProcess *v12; // rbx
   int v14; // eax
-  __int16 *v15; // rdx
+  IMAGE_DOS_HEADER *v15; // rdx
   int v16; // ecx
   int v17; // eax
   __int64 v18; // rcx
@@ -109,14 +109,14 @@ __int64 __fastcall CApplicationManager::OnStreamStarted(
   v6 = g_ApplicationManager;
   v62 = g_ApplicationManager;
   v57 = a2[28];
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v7 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a4 + 48LL))(a4);
     v8 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a4 + 56LL))(a4);
     v9 = StreamTypeToString(v8);
-    WPP_SF_dSd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, v10, *((_DWORD *)v71 + 40), v9, v7);
+    WPP_SF_dSd(WPP_GLOBAL_Control->Logger, 0xAu, v10, *((_DWORD *)v71 + 40), v9, v7);
   }
   v11 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a4 + 48LL))(a4);
   v12 = v71;
@@ -141,7 +141,7 @@ __int64 __fastcall CApplicationManager::OnStreamStarted(
   {
     goto LABEL_14;
   }
-  if ( (*(unsigned int (__fastcall **)(CProcess *, __int16 *))(*(_QWORD *)v12 + 136LL))(v12, &_ImageBase) )
+  if ( (*(unsigned int (__fastcall **)(CProcess *, IMAGE_DOS_HEADER *))(*(_QWORD *)v12 + 136LL))(v12, &_ImageBase) )
   {
 LABEL_13:
     v16 = (int)v70;
@@ -156,7 +156,7 @@ LABEL_13:
   LODWORD(v70) = v16;
 LABEL_14:
   if ( v16 == 3
-    && !(*(unsigned int (__fastcall **)(struct IAudioStreamInfo *, __int16 *))(*(_QWORD *)a4 + 56LL))(a4, v15) )
+    && !(*(unsigned int (__fastcall **)(struct IAudioStreamInfo *, IMAGE_DOS_HEADER *))(*(_QWORD *)a4 + 56LL))(a4, v15) )
   {
     CDuckingManager::OnRenderCommunicationsStreamStateChanged(v18, (__int64)a3, v19, 1, (__int64)a4);
   }
@@ -164,7 +164,7 @@ LABEL_14:
   v66 = &v57;
   v67 = &v70;
   v68 = 1;
-  v61 = (unsigned __int16 *)(*(__int64 (__fastcall **)(struct IAudioSessionInfo *, __int16 *))(*(_QWORD *)a3 + 72LL))(
+  v61 = (unsigned __int16 *)(*(__int64 (__fastcall **)(struct IAudioSessionInfo *, IMAGE_DOS_HEADER *))(*(_QWORD *)a3 + 72LL))(
                               a3,
                               v15);
   v22 = 0;
@@ -288,12 +288,12 @@ LABEL_14:
   }
   v36 = v34[78];
   if ( (_DWORD)v35 != (_DWORD)v36
-    && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_dSS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       (__int64)off_18004F628[v36],
       (__int64)WPP_GLOBAL_Control,
       v34[40],

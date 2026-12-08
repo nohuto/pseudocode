@@ -25,15 +25,15 @@ __int64 __fastcall UserPresenceWNFCallback(
 {
   char v7; // r15
   char v9; // bl
-  CMachine *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned __int16 v11; // dx
   char v12; // r12
   bool v13; // zf
   char v14; // di
-  CMachine **v15; // rdx
+  WPP_TRACE_CONTROL_BLOCK **v15; // rdx
   __int64 v16; // r8
   char v17; // r13
-  CMachine *v18; // r10
+  WPP_TRACE_CONTROL_BLOCK *v18; // r10
   unsigned int i; // esi
   __int64 v20; // rcx
   int ShouldIgnoreDisplayRequestActivity; // eax
@@ -43,7 +43,7 @@ __int64 __fastcall UserPresenceWNFCallback(
   char v25; // di
   unsigned int v26; // ecx
   __int64 v27; // rcx
-  int v29; // [rsp+20h] [rbp-89h]
+  unsigned int v29; // [rsp+20h] [rbp-89h]
   __int64 v30; // [rsp+28h] [rbp-81h]
   char v31; // [rsp+60h] [rbp-49h] BYREF
   char v32; // [rsp+61h] [rbp-48h] BYREF
@@ -69,12 +69,12 @@ __int64 __fastcall UserPresenceWNFCallback(
   else
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xD5u,
         (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
         ChangeStamp);
@@ -85,15 +85,15 @@ __int64 __fastcall UserPresenceWNFCallback(
   }
   if ( !Buffer )
   {
-    if ( v10 != (CMachine *)&WPP_GLOBAL_Control && (*((_BYTE *)v10 + 28) & 0x20) != 0 && *((_BYTE *)v10 + 25) >= 2u )
+    if ( v10 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10->Flags[0] & 0x20) != 0 && v10->Level >= 2u )
     {
-      WPP_SF_(*((_QWORD *)v10 + 2), 0xD6u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(v10->Logger, 0xD6u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
     return 0LL;
   }
   if ( Length < 0x18 )
   {
-    if ( v10 == (CMachine *)&WPP_GLOBAL_Control || (*((_BYTE *)v10 + 28) & 0x20) == 0 || *((_BYTE *)v10 + 25) < 2u )
+    if ( v10 == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || (v10->Flags[0] & 0x20) == 0 || v10->Level < 2u )
     {
       return 0LL;
     }
@@ -103,14 +103,14 @@ __int64 __fastcall UserPresenceWNFCallback(
   }
   if ( *Buffer && ((16 * *Buffer) | 8) > Length )
   {
-    if ( v10 == (CMachine *)&WPP_GLOBAL_Control || (*((_BYTE *)v10 + 28) & 0x20) == 0 || *((_BYTE *)v10 + 25) < 2u )
+    if ( v10 == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || (v10->Flags[0] & 0x20) == 0 || v10->Level < 2u )
     {
       return 0LL;
     }
     v11 = 216;
     v29 = (16 * *Buffer) | 8;
 LABEL_24:
-    WPP_SF_DD(*((_QWORD *)v10 + 2), v11, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, Length, v29);
+    WPP_SF_DD(v10->Logger, v11, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, Length, v29);
     return 0LL;
   }
   v12 = 0;
@@ -125,22 +125,22 @@ LABEL_24:
   else
   {
     v31 = 1;
-    if ( v10 != (CMachine *)&WPP_GLOBAL_Control && (*((_BYTE *)v10 + 28) & 0x20) != 0 && *((_BYTE *)v10 + 25) >= 2u )
+    if ( v10 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v10->Flags[0] & 0x20) != 0 && v10->Level >= 2u )
     {
-      WPP_SF_(*((_QWORD *)v10 + 2), 0xD9u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      WPP_SF_(v10->Logger, 0xD9u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
     }
   }
   if ( (unsigned int)IsUserStillActive(*((_QWORD *)CallbackContext + 69)) )
   {
     v17 = 1;
     v18 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x20) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_38;
     }
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDAu, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xDAu, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
   }
   else
   {
@@ -150,13 +150,10 @@ LABEL_24:
 LABEL_38:
   for ( i = 0; i < *Buffer; ++i )
   {
-    if ( v14
-      && v18 != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)v18 + 28) & 0x20) != 0
-      && *((_BYTE *)v18 + 25) >= 5u )
+    if ( v14 && v18 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v18->Flags[0] & 0x20) != 0 && v18->Level >= 5u )
     {
       LODWORD(v30) = Buffer[4 * i + 4];
-      WPP_SF_lil(*((_QWORD *)v18 + 2), (__int64)v15, v16, i, *(_QWORD *)&Buffer[4 * i + 2], v30);
+      WPP_SF_lil(v18->Logger, (__int64)v15, v16, i, *(_QWORD *)&Buffer[4 * i + 2], v30);
       v18 = WPP_GLOBAL_Control;
     }
     memset(v41, 0, sizeof(v41));
@@ -193,14 +190,11 @@ LABEL_38:
             if ( v35 )
             {
               v25 = 1;
-              if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-                && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+                && WPP_GLOBAL_Control->Level >= 5u )
               {
-                WPP_SF_(
-                  *((_QWORD *)WPP_GLOBAL_Control + 2),
-                  0xDFu,
-                  (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+                WPP_SF_(WPP_GLOBAL_Control->Logger, 0xDFu, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
               }
               HIDWORD(v39) = 1;
               v26 = 12;
@@ -211,9 +205,9 @@ LABEL_38:
           }
           v18 = WPP_GLOBAL_Control;
           v15 = &WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v22 = 222;
             goto LABEL_51;
@@ -223,9 +217,9 @@ LABEL_38:
         {
           v18 = WPP_GLOBAL_Control;
           v15 = &WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v22 = 221;
             goto LABEL_51;
@@ -236,14 +230,14 @@ LABEL_38:
       {
         v18 = WPP_GLOBAL_Control;
         v15 = &WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v22 = 220;
 LABEL_51:
           WPP_SF_d(
-            *((_QWORD *)v18 + 2),
+            v18->Logger,
             v22,
             (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
             ShouldIgnoreDisplayRequestActivity);
@@ -259,9 +253,9 @@ LABEL_68:
   {
     goto LABEL_82;
   }
-  if ( v18 != (CMachine *)&WPP_GLOBAL_Control && (*((_BYTE *)v18 + 28) & 0x20) != 0 && *((_BYTE *)v18 + 25) >= 5u )
+  if ( v18 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v18->Flags[0] & 0x20) != 0 && v18->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)v18 + 2), 0xE0u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+    WPP_SF_(v18->Logger, 0xE0u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
   }
   v26 = 36;
 LABEL_81:

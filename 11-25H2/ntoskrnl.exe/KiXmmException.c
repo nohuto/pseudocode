@@ -21,13 +21,13 @@ void __noreturn KiXmmException()
   unsigned __int64 v7; // rax
   __int16 v8; // ax
   __int64 v9; // rdx
-  void *v10; // r8
+  __int64 v10; // r8
   __int64 v11; // r9
   __int64 v12; // rcx
   ULONG_PTR v13; // r9
   ULONG_PTR v14; // r8
   unsigned __int16 v15; // [rsp+2Ch] [rbp-54h]
-  void *retaddr; // [rsp+168h] [rbp+E8h]
+  __int64 retaddr; // [rsp+168h] [rbp+E8h]
   __int16 v17; // [rsp+170h] [rbp+F0h]
   __int16 v18; // [rsp+178h] [rbp+F8h]
 

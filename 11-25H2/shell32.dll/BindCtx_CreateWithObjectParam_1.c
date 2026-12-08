@@ -19,7 +19,7 @@ __int64 __fastcall BindCtx_CreateWithObjectParam_1(__int64 a1, __int64 a2, LPBC 
   v4 = CreateBindCtx(0, &ppbc);
   if ( v4 >= 0 )
   {
-    v4 = BindCtx_AddObjectParam_2((__int64)ppbc, (__int64)L"Avoid Drive Restriction Policy");
+    v4 = BindCtx_AddObjectParam_2(ppbc, (__int64)L"Avoid Drive Restriction Policy");
     if ( v4 >= 0 )
     {
       v5 = ppbc;

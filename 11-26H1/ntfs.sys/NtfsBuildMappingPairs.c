@@ -18,7 +18,7 @@
 
 __int64 __fastcall NtfsBuildMappingPairs(__int64 a1, LONGLONG a2, __int64 a3, LONGLONG *a4, _BYTE *a5)
 {
-  LONGLONG v6; // rdi
+  __int64 v6; // rdi
   __int64 v9; // r15
   unsigned __int8 v10; // r12
   char NextNtfsMcbEntry; // al

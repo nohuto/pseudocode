@@ -59,7 +59,7 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
 {
   int v6; // r12d
   __int64 v8; // r15
-  const void **v9; // r14
+  UNICODE_STRING *v9; // r14
   __int64 **v10; // rbx
   _QWORD *v11; // r13
   int v12; // edi
@@ -92,8 +92,8 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   _RTL_USER_PROCESS_PARAMETERS *ProcessParameters; // rax
   int v41; // eax
   UNICODE_STRING *v42; // r12
-  char *v43; // rdx
-  char *v44; // rax
+  wchar_t *v43; // rdx
+  wchar_t *v44; // rax
   int v45; // eax
   unsigned int v46; // edx
   wchar_t *v47; // rdx
@@ -146,12 +146,12 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   _QWORD *v95; // rdx
   _QWORD *v96; // r8
   int v97; // edx
-  unsigned __int16 *v98; // r10
+  wchar_t *v98; // r10
   unsigned __int16 *v99; // r11
   unsigned __int64 v100; // r8
   unsigned __int64 v101; // r9
-  _QWORD *v102; // rax
-  _QWORD *v103; // rbx
+  UNICODE_STRING *v102; // rax
+  UNICODE_STRING *v103; // rbx
   char *ModuleEntry; // rax
   int v105; // r14d
   int *v106; // rax
@@ -200,7 +200,7 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   int *v149; // rax
   _BYTE *v150; // rcx
   char *v151; // rcx
-  int v152; // ecx
+  __int16 v152; // cx
   unsigned int v153; // eax
   _WORD *v154; // rcx
   int i; // r9d
@@ -247,7 +247,7 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   int v197; // [rsp+CCh] [rbp-3ECh]
   int v198; // [rsp+D0h] [rbp-3E8h]
   int v199; // [rsp+D8h] [rbp-3E0h]
-  __int64 v200; // [rsp+E0h] [rbp-3D8h]
+  _QWORD *v200; // [rsp+E0h] [rbp-3D8h]
   int v201; // [rsp+E8h] [rbp-3D0h]
   __int64 v202; // [rsp+F0h] [rbp-3C8h]
   __int64 v203; // [rsp+F8h] [rbp-3C0h]
@@ -264,7 +264,7 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   PVOID v214; // [rsp+158h] [rbp-360h]
   UNICODE_STRING *v215; // [rsp+160h] [rbp-358h]
   UNICODE_STRING *v216; // [rsp+168h] [rbp-350h]
-  char *v217; // [rsp+170h] [rbp-348h]
+  wchar_t *v217; // [rsp+170h] [rbp-348h]
   PVOID v218; // [rsp+178h] [rbp-340h]
   wchar_t *v219; // [rsp+180h] [rbp-338h]
   wchar_t *v220; // [rsp+188h] [rbp-330h]
@@ -273,12 +273,12 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   PVOID v223; // [rsp+1A0h] [rbp-318h]
   PVOID v224; // [rsp+1A8h] [rbp-310h]
   unsigned __int16 *v225; // [rsp+1B0h] [rbp-308h]
-  unsigned __int16 *v226; // [rsp+1B8h] [rbp-300h]
+  wchar_t *v226; // [rsp+1B8h] [rbp-300h]
   unsigned __int16 *v227; // [rsp+1C0h] [rbp-2F8h]
   _QWORD *v228; // [rsp+1C8h] [rbp-2F0h]
   char *v229; // [rsp+1D0h] [rbp-2E8h]
   _DWORD *v230; // [rsp+1D8h] [rbp-2E0h]
-  __int128 v231; // [rsp+1E0h] [rbp-2D8h] BYREF
+  UNICODE_STRING v231; // [rsp+1E0h] [rbp-2D8h] BYREF
   __int64 v232; // [rsp+1F0h] [rbp-2C8h]
   const wchar_t *v233; // [rsp+1F8h] [rbp-2C0h]
   __int128 v234; // [rsp+200h] [rbp-2B8h] BYREF
@@ -313,12 +313,12 @@ __int64 __fastcall LdrpLoadDependentModuleInternal(
   v209 = a3;
   v8 = a2;
   v203 = a2;
-  v9 = OriginalName;
+  v9 = (UNICODE_STRING *)OriginalName;
   v190 = (__int64)OriginalName;
   v10 = a5;
   v191 = (__int64 *)a5;
   v11 = a6;
-  v200 = (__int64)a6;
+  v200 = a6;
   *(_DWORD *)(&v256.MaximumLength + 1) = 0;
   memset_thunk_772440563353939046(v258, 0, 0xFEuLL);
   v256.Buffer = (wchar_t *)&v257;
@@ -388,8 +388,8 @@ LABEL_7:
   v164 = 0;
   if ( (v16 & 0x800008) == 0 )
   {
-    v19 = (UNICODE_STRING *)v9;
-    v215 = (UNICODE_STRING *)v9;
+    v19 = v9;
+    v215 = v9;
     *(_OWORD *)Src = 0LL;
     DynamicString = 0LL;
     v163 = 0;
@@ -415,13 +415,13 @@ LABEL_7:
            : (_BYTE *)(&SharedUserData + 901);
       if ( (*v156 & 0x20) != 0 )
       {
-        LdrpLogEtwEvent(5328, 0, 0, 0, (__int64)v9, 0LL);
+        LdrpLogEtwEvent(5328, 0LL, 0, 0, v9, 0LL);
       }
     }
     v166 = 0;
     if ( *(_BYTE *)ApiSetMap == 7 )
     {
-      v24 = *(_WORD *)v9 >> 1;
+      v24 = v9->Length >> 1;
       goto LABEL_15;
     }
     if ( *(_DWORD *)ApiSetMap == 6
@@ -429,10 +429,10 @@ LABEL_7:
       && *(_BYTE *)(ApiSetMap + 28) == 7
       && (*(_BYTE *)(ApiSetMap + 30) & 4) == 0 )
     {
-      v24 = *(_WORD *)v9 >> 1;
+      v24 = v9->Length >> 1;
       ApiSetMap += 28LL;
 LABEL_15:
-      appended = ApiSetpResolveHost(ApiSetMap, v9[1], v24, 1, v209 + 88, &v163, (__int64)Src);
+      appended = ApiSetpResolveHost(ApiSetMap, (_QWORD *)v9->Buffer, v24, 1, v209 + 88, &v163, (__int64)Src);
       if ( appended < 0 )
       {
         goto LABEL_16;
@@ -524,7 +524,7 @@ LABEL_381:
         {
           v152 = 5329;
 LABEL_420:
-          LdrpLogEtwEvent(v152, 0, 0, 0, (__int64)v19, 0LL);
+          LdrpLogEtwEvent(v152, 0LL, 0, 0, v19, 0LL);
         }
       }
 LABEL_20:
@@ -846,7 +846,7 @@ LABEL_47:
       }
       v179 = appended;
       v16 = v171;
-      v9 = (const void **)v190;
+      v9 = (UNICODE_STRING *)v190;
       goto LABEL_50;
     }
 LABEL_16:
@@ -875,8 +875,8 @@ LABEL_16:
 LABEL_50:
   if ( appended >= 0 )
   {
-    v42 = (UNICODE_STRING *)v9;
-    v216 = (UNICODE_STRING *)v9;
+    v42 = v9;
+    v216 = v9;
     if ( v256.Length )
     {
       v119 = "SxS";
@@ -906,27 +906,26 @@ LABEL_50:
     else
     {
       v217 = 0LL;
-      v43 = (char *)v9[1];
-      v44 = &v43[*(unsigned __int16 *)v9];
+      v43 = v9->Buffer;
+      v44 = (wchar_t *)((char *)v43 + v9->Length);
       v217 = v44;
       while ( 1 )
       {
-        v44 -= 2;
-        v217 = v44;
+        v217 = --v44;
         if ( v44 < v43 )
         {
           break;
         }
-        if ( *(_WORD *)v44 == 92 || *(_WORD *)v44 == 47 )
+        if ( *v44 == 92 || *v44 == 47 )
         {
-          if ( (unsigned int)RtlDetermineDosPathNameType_Ustr((unsigned __int16 *)v9) == 5 )
+          if ( (unsigned int)RtlDetermineDosPathNameType_Ustr(&v9->Length) == 5 )
           {
-            appended = LdrpAppendUnicodeStringToFilenameBuffer(&v256.Length, v9);
+            appended = LdrpAppendUnicodeStringToFilenameBuffer(&v256.Length, (const void **)v9);
             v179 = appended;
           }
           else
           {
-            appended = LdrpGetFullPath((unsigned __int16 *)v9, (__int64)&v256);
+            appended = LdrpGetFullPath(&v9->Length, (__int64)&v256);
             v179 = appended;
             if ( appended >= 0 )
             {
@@ -941,7 +940,7 @@ LABEL_50:
       v171 = v16;
       appended = 0;
       v195 = 0;
-      v45 = *(unsigned __int16 *)v9;
+      v45 = v9->Length;
       if ( (_WORD)v45 )
       {
         v46 = v45 + v256.Length + 2;
@@ -990,14 +989,14 @@ LABEL_50:
               appended = -1073741801;
               v187 = -1073741801;
             }
-            v9 = (const void **)v190;
+            v9 = (UNICODE_STRING *)v190;
           }
         }
         v195 = appended;
         if ( appended >= 0 )
         {
-          memmove((char *)v256.Buffer + v256.Length, v9[1], *(unsigned __int16 *)v9);
-          v256.Length += *(_WORD *)v9;
+          memmove((char *)v256.Buffer + v256.Length, v9->Buffer, v9->Length);
+          v256.Length += v9->Length;
           v256.Buffer[(unsigned __int64)v256.Length >> 1] = 0;
         }
       }
@@ -1068,7 +1067,7 @@ LABEL_73:
   v10 = (__int64 **)v191;
   v6 = v184;
   v8 = v203;
-  v11 = (_QWORD *)v200;
+  v11 = v200;
 LABEL_77:
   if ( (v16 & 0x800000) != 0 )
   {
@@ -1147,10 +1146,10 @@ LABEL_309:
     }
   }
   v57 = j;
-  *((_QWORD *)&v231 + 1) = &v256.Buffer[v57];
+  v231.Buffer = &v256.Buffer[v57];
   v180 = (unsigned __int16)(v256.Length - v57 * 2);
-  LOWORD(v231) = v256.Length - v57 * 2;
-  WORD1(v231) = v256.MaximumLength - v57 * 2;
+  v231.Length = v256.Length - v57 * 2;
+  v231.MaximumLength = v256.MaximumLength - v57 * 2;
   v58 = 0;
   v210 = 0;
   v59 = &v256.Buffer[v57];
@@ -1236,11 +1235,11 @@ LABEL_250:
     }
     else
     {
-      v98 = (unsigned __int16 *)*((_QWORD *)&v231 + 1);
-      v226 = (unsigned __int16 *)*((_QWORD *)&v231 + 1);
+      v98 = v231.Buffer;
+      v226 = v231.Buffer;
       v99 = (unsigned __int16 *)v67[12];
       v227 = v99;
-      while ( (unsigned __int64)v98 < *((_QWORD *)&v231 + 1) + (unsigned __int64)(unsigned __int16)v180 )
+      while ( v98 < (wchar_t *)((char *)v231.Buffer + (unsigned __int16)v180) )
       {
         v100 = *v98;
         v101 = *v99;
@@ -1432,7 +1431,7 @@ LABEL_127:
            : (_BYTE *)(&SharedUserData + 901);
       if ( (*v120 & 0x20) != 0 )
       {
-        LdrpLogEtwEvent(5280, 0, 0, (unsigned __int8)v211, (__int64)v54, 0LL);
+        LdrpLogEtwEvent(5280, 0LL, 0, v211, v54, 0LL);
       }
     }
   }
@@ -1459,7 +1458,7 @@ LABEL_127:
            : (_BYTE *)(&SharedUserData + 901);
       if ( (*v111 & 0x20) != 0 )
       {
-        LdrpLogEtwEvent(5280, 0, 0, (unsigned __int8)v206, (__int64)&v231, 0LL);
+        LdrpLogEtwEvent(5280, 0LL, 0, v206, &v231, 0LL);
       }
     }
   }
@@ -1497,20 +1496,20 @@ LABEL_139:
 LABEL_190:
   *v10 = 0LL;
   v246 = NtdllBaseTag + 0x40000;
-  v102 = RtlAllocateHeap(LdrpHeap, (NtdllBaseTag + 0x40000) | 8, v54->Length + 210LL);
+  v102 = (UNICODE_STRING *)RtlAllocateHeap(LdrpHeap, (NtdllBaseTag + 0x40000) | 8, v54->Length + 210LL);
   v103 = v102;
   if ( v102 )
   {
-    *((_DWORD *)v102 + 8) = v53 | 0x8000;
-    v102[2] = v202;
-    v102[5] = v52;
-    v102[6] = v209;
-    v102[23] = -1LL;
-    v102[1] = v102 + 26;
-    *(_WORD *)v102 = v54->Length;
-    *((_WORD *)v102 + 1) = v54->Length + 2;
-    memmove(v102 + 26, v54->Buffer, v54->Length);
-    *(_WORD *)(v103[1] + 2 * ((unsigned __int64)v54->Length >> 1)) = 0;
+    *(_DWORD *)&v102[2].Length = v53 | 0x8000;
+    *(_QWORD *)&v102[1].Length = v202;
+    v102[2].Buffer = (wchar_t *)v52;
+    *(_QWORD *)&v102[3].Length = v209;
+    v102[11].Buffer = (wchar_t *)-1LL;
+    v102->Buffer = &v102[13].Length;
+    v102->Length = v54->Length;
+    v102->MaximumLength = v54->Length + 2;
+    memmove(&v102[13], v54->Buffer, v54->Length);
+    v103->Buffer[(unsigned __int64)v54->Length >> 1] = 0;
     ModuleEntry = LdrpAllocateModuleEntry((__int64)v103);
     v80 = (char **)v191;
     *v191 = (__int64)ModuleEntry;
@@ -1538,7 +1537,7 @@ LABEL_190:
              : (_BYTE *)(&SharedUserData + 901);
         if ( (*v140 & 0x20) != 0 )
         {
-          LdrpLogEtwEvent(5292, 0, 0, 0, (__int64)v103, 0LL);
+          LdrpLogEtwEvent(5292, 0LL, 0, 0, v103, 0LL);
         }
       }
       LOWORD(v16) = v171;
@@ -1578,8 +1577,7 @@ LABEL_142:
       v139 = *((_QWORD *)*v80 + 22);
       v254 = v139;
       *(_DWORD *)(v139 + 32) |= 0x4000000u;
-      LOBYTE(m) = 1;
-      LdrpProcessWork(v139, m);
+      LdrpProcessWork(v139, 1);
       v170 = **(_DWORD **)(v139 + 40);
     }
     v242 = 0LL;
@@ -1629,8 +1627,8 @@ LABEL_142:
         }
       }
     }
-    v88 = (_QWORD *)v200;
-    *(_DWORD *)(*(_QWORD *)v200 + 24LL) &= ~1u;
+    v88 = v200;
+    *(_DWORD *)(*v200 + 24LL) &= ~1u;
     v89 = (_DWORD *)*v88;
     v230 = (_DWORD *)*v88;
     v90 = *(_QWORD *)(v86 + 152);
@@ -1696,7 +1694,7 @@ LABEL_164:
         }
         v89 = 0LL;
         v230 = 0LL;
-        v88 = (_QWORD *)v200;
+        v88 = v200;
       }
       else
       {
@@ -1711,7 +1709,7 @@ LABEL_164:
         }
         MEMORY[0] = -1073741801;
         v89 = 0LL;
-        v88 = (_QWORD *)v200;
+        v88 = v200;
       }
     }
     v243 = v89;
@@ -1724,7 +1722,7 @@ LABEL_164:
         LdrpQueueWork(*(_QWORD *)(v86 + 176));
         appended = 0;
         v170 = 0;
-        v88 = (_QWORD *)v200;
+        v88 = v200;
         goto LABEL_218;
       }
 LABEL_217:

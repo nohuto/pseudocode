@@ -59,7 +59,7 @@ void __fastcall FlpCompleteNdisNetBufferListChain(PNET_BUFFER_LIST NetBufferList
   while ( Alignment );
   if ( *((_BYTE *)v3 + 92) )
   {
-    a2 = RSCLIBUncoalesceNBLChainAndReturnUncoalescedCount((__int64 *)NetBufferLists);
+    a2 = RSCLIBUncoalesceNBLChainAndReturnUncoalescedCount(NetBufferLists);
   }
   _InterlockedAdd64(
     (volatile signed __int64 *)TcpipGlobalInterlockedPerProcCountersEx

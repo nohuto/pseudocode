@@ -21,7 +21,7 @@ __int64 __fastcall GetRegisteredLockscreenApps(
         HKEY *a5,
         unsigned int *a6)
 {
-  unsigned int v8; // r14d
+  __int64 v8; // r14
   HKEY v9; // r15
   int v10; // eax
   int v11; // ebx
@@ -30,7 +30,7 @@ __int64 __fastcall GetRegisteredLockscreenApps(
   LSTATUS v14; // eax
   void *v15; // rsi
   LSTATUS v16; // eax
-  DWORD i; // edi
+  unsigned int i; // edi
   LSTATUS v18; // eax
   __int64 v19; // rax
   unsigned __int64 v20; // r9
@@ -54,23 +54,23 @@ __int64 __fastcall GetRegisteredLockscreenApps(
   v32 = a6;
   if ( a1 == 1 )
   {
-    v8 = 1;
+    LODWORD(v8) = 1;
   }
   else if ( a1 == 2 )
   {
-    v8 = 7;
+    LODWORD(v8) = 7;
   }
   else
   {
     v8 = a1 == 16;
   }
   v9 = 0LL;
-  v33 = v8;
+  v33 = (unsigned int)v8;
   hKey = 0LL;
   if ( !a5
-    || ((*a5 = 0LL, !is_mul_ok(v8, 8uLL))
+    || ((*a5 = 0LL, !is_mul_ok((unsigned int)v8, 8uLL))
       ? (v11 = -2147024362)
-      : (v10 = CTCoAllocPolicy::Alloc(a6, 1, 8LL * v8, (void **)&hKey), v9 = hKey, v11 = v10),
+      : (v10 = CTCoAllocPolicy::Alloc(a6, 1, 8LL * (unsigned int)v8, (void **)&hKey), v9 = hKey, v11 = v10),
         v11 >= 0) )
   {
     v11 = ValidateParams((void *)a1, a2, &hMem);
@@ -81,12 +81,12 @@ LABEL_67:
       return (unsigned int)v11;
     }
     *(_QWORD *)pcchName = 0LL;
-    if ( !is_mul_ok(v8, 8uLL) )
+    if ( !is_mul_ok((unsigned int)v8, 8uLL) )
     {
       v11 = -2147024362;
       goto LABEL_66;
     }
-    v11 = CTCoAllocPolicy::Alloc(v12, 1, 8LL * v8, (void **)pcchName);
+    v11 = CTCoAllocPolicy::Alloc(v12, 1, 8LL * (unsigned int)v8, (void **)pcchName);
     if ( v11 < 0 )
     {
 LABEL_66:
@@ -129,7 +129,7 @@ LABEL_64:
       if ( v11 != -2147024894 )
       {
 LABEL_52:
-        if ( v8 )
+        if ( (_DWORD)v8 )
         {
           v21 = v33;
           v22 = (LPVOID *)v9;
@@ -163,7 +163,7 @@ LABEL_52:
         {
           while ( 1 )
           {
-            if ( i >= cSubKeys || i >= v8 )
+            if ( i >= cSubKeys || i >= (unsigned int)v8 )
             {
               goto LABEL_51;
             }
@@ -177,7 +177,7 @@ LABEL_52:
             if ( v11 >= 0 && SHRegGetDWORD(hKey, pszName, L"UiOrder", &v26) >= 0 )
             {
               v19 = v26;
-              if ( v26 < v8 && !*((_QWORD *)v15 + v26) )
+              if ( v26 < (unsigned int)v8 && !*((_QWORD *)v15 + v26) )
               {
                 break;
               }

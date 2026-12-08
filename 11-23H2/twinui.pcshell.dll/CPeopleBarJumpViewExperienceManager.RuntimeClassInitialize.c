@@ -29,8 +29,8 @@ __int64 __fastcall CPeopleBarJumpViewExperienceManager::RuntimeClassInitialize(
   HSTRING v12; // [rsp+68h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
 
-  Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 33, (__int64)this);
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 35, (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 33, (IUnknown *)this);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 35, (__int64)a2);
   *((_DWORD *)this + 29) = 13;
   v12 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(

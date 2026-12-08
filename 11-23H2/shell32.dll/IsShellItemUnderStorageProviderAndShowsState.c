@@ -13,18 +13,18 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall IsShellItemUnderStorageProviderAndShowsState(__int64 *a1, const unsigned __int16 **a2)
+__int64 __fastcall IsShellItemUnderStorageProviderAndShowsState(struct IShellItem *a1, const unsigned __int16 **a2)
 {
-  __int64 v3; // rax
+  struct IShellItemVtbl *lpVtbl; // rax
   int v4; // eax
   unsigned int v5; // ebx
   Windows::Internal::SyncRootHelpers *v7; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   *(_BYTE *)a2 = 0;
-  v3 = *a1;
+  lpVtbl = a1->lpVtbl;
   v7 = 0LL;
-  if ( (*(int (__fastcall **)(__int64 *, __int64, Windows::Internal::SyncRootHelpers **))(v3 + 40))(
+  if ( ((int (__fastcall *)(struct IShellItem *, __int64, Windows::Internal::SyncRootHelpers **))lpVtbl->GetDisplayName)(
          a1,
          2147844096LL,
          &v7) < 0

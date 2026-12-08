@@ -63,7 +63,7 @@ __int64 __fastcall XamlAltTabViewHost::SwitchToSelectedItemAndDismiss(XamlAltTab
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x1D0,
-                           (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlalttabviewhost.cpp",
+                           (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlalttabviewhost.cpp",
                            v6);
   }
   return result;

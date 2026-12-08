@@ -38,7 +38,7 @@ void __fastcall CImmersiveMode::_OnLauncherVisibilityChanged(CImmersiveMode *thi
   punk = 0LL;
   v15 = 2;
   v2 = *(void (__fastcall **)(char *, GUID *, __int64 *))(*((_QWORD *)this + 4) + 32LL);
-  v3 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+  v3 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
   v2((char *)this + 32, &GUID_00000000_0000_0000_c000_000000000046, v3);
   v4 = IUnknown_QueryService(
          punk,

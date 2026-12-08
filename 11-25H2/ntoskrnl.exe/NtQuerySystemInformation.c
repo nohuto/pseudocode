@@ -105,7 +105,7 @@ LABEL_24:
       return ExpQuerySystemInformation(v7, v5, v8, (unsigned __int64)SystemInformation, v6, ReturnLength);
     }
 LABEL_23:
-    PrimaryGroupThread = KeQueryPrimaryGroupThread((__int64)KeGetCurrentThread());
+    PrimaryGroupThread = KeQueryPrimaryGroupThread(KeGetCurrentThread());
     goto LABEL_24;
   }
   v19 = SystemInformationClass - 100;

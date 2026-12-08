@@ -263,7 +263,7 @@ LABEL_24:
   else if ( WORD1(Context[4]) == 2 && a4 )
   {
     v20 = 22;
-    v10 = (NTSTATUS (__cdecl *)(PWSTR, ULONG, PVOID, ULONG, PVOID, PVOID))&EQoSpRegistryQueryRoutineV2;
+    v10 = (NTSTATUS (__cdecl *)(PWSTR, ULONG, PVOID, ULONG, PVOID, PVOID))EQoSpRegistryQueryRoutineV2;
     v19 = &EQoSpV200SchemaTable;
     v11 = 16;
     goto LABEL_24;

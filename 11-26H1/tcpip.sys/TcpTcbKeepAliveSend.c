@@ -28,24 +28,27 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
   unsigned int LockArray_high; // ebx
   unsigned __int64 MicrosecondCount; // rax
   __int64 v7; // rax
-  __int64 v8; // rbx
-  __int64 v9; // r15
-  char v10; // bl
-  int v11; // r12d
-  unsigned int v12; // ebp
-  __int64 v13; // rax
-  _BYTE *v14; // r14
-  __int64 v15; // rbx
-  char v16; // al
-  volatile signed __int64 *v17; // rbx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // rbx
+  __int64 v12; // r15
+  char v13; // bl
+  int v14; // r12d
+  unsigned int v15; // ebp
+  __int64 v16; // rax
+  _BYTE *v17; // r14
+  __int64 v18; // rbx
+  char v19; // al
+  volatile signed __int64 *v20; // rbx
   int BugCheckOnFailure; // [rsp+20h] [rbp-D8h]
   int Priority; // [rsp+28h] [rbp-D0h]
-  __int64 v20; // [rsp+A0h] [rbp-58h] BYREF
-  GUID v21; // [rsp+A8h] [rbp-50h] BYREF
+  __int64 v23; // [rsp+A0h] [rbp-58h] BYREF
+  GUID v24; // [rsp+A8h] [rbp-50h] BYREF
 
   *((_DWORD *)SpinLock + 30) &= ~0x4000u;
-  v2 = &v20;
-  v20 = 0LL;
+  v2 = &v23;
+  v23 = 0LL;
   if ( a2 )
   {
     v2 = a2;
@@ -65,12 +68,12 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
   {
     Priority = 0;
     BugCheckOnFailure = *((_DWORD *)SpinLock + 34);
-    *(_QWORD *)v21.Data4 = 0LL;
-    *(_QWORD *)&v21.Data1 = SpinLock;
+    *(_QWORD *)v24.Data4 = 0LL;
+    *(_QWORD *)&v24.Data1 = SpinLock;
     McTemplateK0pqq_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &TCP_CONNECTION_KEEPALIVE,
-      &v21,
+      &v24,
       SpinLock,
       BugCheckOnFailure,
       Priority);
@@ -94,54 +97,54 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
   *v2 = v7;
   if ( v7 )
   {
-    if ( (unsigned __int8)NetioNcmFastCheckIsAoAcCapable() )
+    if ( (unsigned __int8)NetioNcmFastCheckIsAoAcCapable(v9, v8, v10) )
     {
       *(_QWORD *)(*(unsigned __int16 *)(*(_QWORD *)(*v2 + 16) + 10LL) + *(_QWORD *)(*v2 + 16) + 16LL) = 0LL;
     }
-    v8 = *v2;
-    v9 = *(_QWORD *)(*v2 + 8);
+    v11 = *v2;
+    v12 = *(_QWORD *)(*v2 + 8);
     *(_QWORD *)(*v2 + 208) = *((unsigned int *)SpinLock + 16);
-    *(_QWORD *)(v8 + 168) = InetInspectQueryQoSFlowHandle(SpinLock[113]);
+    *(_QWORD *)(v11 + 168) = InetInspectQueryQoSFlowHandle(SpinLock[113]);
     if ( SpinLock[139] && (unsigned __int8)NetioNrtIsPktTaggingEnabled() )
     {
-      *(_QWORD *)(v8 + 280) = *(_QWORD *)(SpinLock[139] + 88);
+      *(_QWORD *)(v11 + 280) = *(_QWORD *)(SpinLock[139] + 88);
     }
     if ( Microsoft_Windows_Networking_CorrelationEnabled )
     {
       TcpipTransferActivityIDToNBL(*v2, (__int64)SpinLock, 24);
     }
-    v10 = *((_BYTE *)SpinLock + 801);
-    v11 = *((_DWORD *)SpinLock + 34) - 1;
-    v12 = (unsigned int)TcpComputeTcbRcvWnd((__int64)SpinLock) >> v10;
-    if ( v12 > 0xFFFF )
+    v13 = *((_BYTE *)SpinLock + 801);
+    v14 = *((_DWORD *)SpinLock + 34) - 1;
+    v15 = (unsigned int)TcpComputeTcbRcvWnd((__int64)SpinLock) >> v13;
+    if ( v15 > 0xFFFF )
     {
-      LOWORD(v12) = -1;
+      LOWORD(v15) = -1;
     }
-    v13 = *(_QWORD *)(v9 + 8);
-    if ( (*(_BYTE *)(v13 + 10) & 5) != 0 )
+    v16 = *(_QWORD *)(v12 + 8);
+    if ( (*(_BYTE *)(v16 + 10) & 5) != 0 )
     {
-      v14 = *(_BYTE **)(v13 + 24);
+      v17 = *(_BYTE **)(v16 + 24);
     }
     else
     {
-      v14 = MmMapLockedPagesSpecifyCache((PMDL)v13, 0, MmCached, 0LL, 0, 0x40000000u);
+      v17 = MmMapLockedPagesSpecifyCache((PMDL)v16, 0, MmCached, 0LL, 0, 0x40000000u);
     }
-    v15 = *(unsigned int *)(v9 + 16);
-    *(_WORD *)&v14[v15] = *((_WORD *)SpinLock + 58);
-    *(_WORD *)&v14[v15 + 2] = *((_WORD *)SpinLock + 59);
-    *(_DWORD *)&v14[v15 + 4] = _byteswap_ulong(v11);
-    *(_DWORD *)&v14[v15 + 8] = _byteswap_ulong(*((_DWORD *)SpinLock + 132));
-    v14[v15 + 13] = TcpTcbEcnFlags((__int64)SpinLock, v11, 1) | 0x10;
-    v16 = v14[v15 + 12] & 0xF;
-    *(_WORD *)&v14[v15 + 14] = __ROR2__(v12, 8);
-    *(_DWORD *)&v14[v15 + 16] = 0;
-    v14[v15 + 12] = v16 & 0xA0 | 0x50;
-    v14[v15 + 20] = 0;
-    TcpTcbEcnCodepoint(SpinLock, v11, 1, v9 + 80);
-    if ( v2 == &v20 )
+    v18 = *(unsigned int *)(v12 + 16);
+    *(_WORD *)&v17[v18] = *((_WORD *)SpinLock + 58);
+    *(_WORD *)&v17[v18 + 2] = *((_WORD *)SpinLock + 59);
+    *(_DWORD *)&v17[v18 + 4] = _byteswap_ulong(v14);
+    *(_DWORD *)&v17[v18 + 8] = _byteswap_ulong(*((_DWORD *)SpinLock + 132));
+    v17[v18 + 13] = TcpTcbEcnFlags((__int64)SpinLock, v14, 1) | 0x10;
+    v19 = v17[v18 + 12] & 0xF;
+    *(_WORD *)&v17[v18 + 14] = __ROR2__(v15, 8);
+    *(_DWORD *)&v17[v18 + 16] = 0;
+    v17[v18 + 12] = v19 & 0xA0 | 0x50;
+    v17[v18 + 20] = 0;
+    TcpTcbEcnCodepoint(SpinLock, v14, 1, v12 + 80);
+    if ( v2 == &v23 )
     {
-      v17 = (volatile signed __int64 *)SpinLock[115];
-      if ( v17 )
+      v20 = (volatile signed __int64 *)SpinLock[115];
+      if ( v20 )
       {
         InetReferenceNextHopAf(SpinLock[3], (unsigned int *)SpinLock[115]);
       }
@@ -157,7 +160,7 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
         0,
         SpinLock[114],
         SpinLock[4],
-        (__int64)v17,
+        (__int64)v20,
         6,
         (PKSPIN_LOCK)SpinLock[113],
         (unsigned __int16 *)SpinLock + 58,
@@ -171,9 +174,9 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
         0,
         0LL,
         0LL);
-      if ( v17 )
+      if ( v20 )
       {
-        InetDereferenceNextHopAf(SpinLock[3], v17);
+        InetDereferenceNextHopAf(SpinLock[3], v20);
       }
       TcpDereferenceTcb((__int64)SpinLock);
     }
@@ -181,7 +184,7 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
   else
   {
 LABEL_31:
-    if ( v2 == &v20 )
+    if ( v2 == &v23 )
     {
       KeReleaseSpinLockFromDpcLevel(SpinLock);
     }

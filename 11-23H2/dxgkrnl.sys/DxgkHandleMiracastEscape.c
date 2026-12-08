@@ -19,7 +19,7 @@
  *     memmove
  */
 
-__int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, __int64 a2)
+__int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, struct _D3DKMT_DISPLAYMODELIST *a2)
 {
   __int64 v3; // rsi
   __int64 v4; // r13
@@ -33,14 +33,14 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, __int64 a2)
   __int64 v13; // rdx
   __int64 v14; // rcx
   __int64 v15; // r8
-  unsigned int v16; // eax
-  unsigned int v17; // eax
+  D3DDDIFORMAT Format; // eax
+  D3DDDI_VIDEO_SIGNAL_SCANLINE_ORDERING ScanLineOrdering; // eax
   __int64 v18; // rax
-  unsigned __int64 v19; // rcx
-  unsigned int v20; // eax
+  D3DDDI_RATIONAL RefreshRate; // rcx
+  D3DDDI_VIDEO_SIGNAL_SCANLINE_ORDERING v20; // eax
   __int64 v21; // rax
   int v22; // eax
-  int v23; // eax
+  UINT Width; // eax
   __int64 v24; // rdx
   __int64 v25; // rdx
   int v26; // eax
@@ -53,9 +53,9 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, __int64 a2)
   int v33; // [rsp+44h] [rbp-B4h]
   PVOID Src; // [rsp+48h] [rbp-B0h]
   PVOID Object; // [rsp+60h] [rbp-98h] BYREF
-  _DWORD *v36; // [rsp+68h] [rbp-90h]
+  D3DDDI_VIDEO_SIGNAL_SCANLINE_ORDERING *v36; // [rsp+68h] [rbp-90h]
   __int64 *v37; // [rsp+70h] [rbp-88h]
-  __int64 v38; // [rsp+78h] [rbp-80h]
+  struct _D3DKMT_DISPLAYMODELIST *v38; // [rsp+78h] [rbp-80h]
   _DWORD v39[2]; // [rsp+80h] [rbp-78h] BYREF
   _BYTE v40[24]; // [rsp+88h] [rbp-70h] BYREF
   __int64 v41; // [rsp+A0h] [rbp-58h]
@@ -80,9 +80,9 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, __int64 a2)
     WdLogSingleEntry1(2LL, -1073741789LL);
     return 3221225507LL;
   }
-  v36 = (_DWORD *)(a2 + 48);
-  *(_DWORD *)(a2 + 48) = 0;
-  DeviceContextFromLuid = DpiMiracastGetDeviceContextFromLuid(*(_QWORD *)a2, 0);
+  v36 = (D3DDDI_VIDEO_SIGNAL_SCANLINE_ORDERING *)&a2->pModeList[0].Flags + 1;
+  *((_DWORD *)&a2->pModeList[0].Flags + 1) = 0;
+  DeviceContextFromLuid = DpiMiracastGetDeviceContextFromLuid((__int64)*a2, 0);
   v37 = DeviceContextFromLuid;
   if ( !DeviceContextFromLuid )
   {
@@ -91,32 +91,33 @@ __int64 __fastcall DxgkHandleMiracastEscape(unsigned int a1, __int64 a2)
   }
   if ( PsGetCurrentProcess(v9, v8) == DeviceContextFromLuid[13] )
   {
-    v16 = *(_DWORD *)(a2 + 16);
-    if ( v16 && (Pool2 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v16, 'trpD')) == 0LL
-      || (v17 = *(_DWORD *)(a2 + 32)) != 0
-      && (Src = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v17, 'trpD')) == 0LL )
+    Format = a2->pModeList[0].Format;
+    if ( Format && (Pool2 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, (unsigned int)Format, 'trpD')) == 0LL
+      || (ScanLineOrdering = a2->pModeList[0].ScanLineOrdering) != D3DDDI_VSSLO_UNINITIALIZED
+      && (Src = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, (unsigned int)ScanLineOrdering, 'trpD')) == 0LL )
     {
       v13 = -1073741801LL;
       LODWORD(v3) = -1073741801;
       v14 = 6LL;
       goto LABEL_9;
     }
-    v18 = *(unsigned int *)(a2 + 16);
+    v18 = (unsigned int)a2->pModeList[0].Format;
     if ( (_DWORD)v18 )
     {
-      v19 = *(_QWORD *)(a2 + 24);
-      if ( v19 + v18 > MmUserProbeAddress || v19 + v18 < v19 )
+      RefreshRate = a2->pModeList[0].RefreshRate;
+      if ( *(_QWORD *)&RefreshRate + v18 > MmUserProbeAddress
+        || *(_QWORD *)&RefreshRate + v18 < *(unsigned __int64 *)&RefreshRate )
       {
         *(_BYTE *)MmUserProbeAddress = 0;
       }
-      memmove(Pool2, *(const void **)(a2 + 24), *(unsigned int *)(a2 + 16));
+      memmove(Pool2, *(const void **)&a2->pModeList[0].RefreshRate, (unsigned int)a2->pModeList[0].Format);
     }
-    v20 = *(_DWORD *)(a2 + 32);
+    v20 = a2->pModeList[0].ScanLineOrdering;
     if ( v20 )
     {
-      ProbeForWrite(*(volatile void **)(a2 + 40), v20, 1u);
+      ProbeForWrite(*(volatile void **)&a2->pModeList[0].DisplayFixedOutput, (unsigned int)v20, 1u);
     }
-    if ( (*(_DWORD *)(a2 + 8) & 6) != 0 )
+    if ( (a2->pModeList[0].Width & 6) != 0 )
     {
       AcquireMiniportListMutex();
       v6 = 1;
@@ -142,9 +143,9 @@ LABEL_25:
         v13 = -1073741130LL;
         goto LABEL_25;
       }
-      if ( (*(_DWORD *)(a2 + 8) & 4) != 0 )
+      if ( (a2->pModeList[0].Width & 4) != 0 )
       {
-        v22 = DpiAcquireCoreSyncAccessSafe(DeviceContextFromLuid[54], *(_BYTE *)(a2 + 12));
+        v22 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)DeviceContextFromLuid[54], a2->pModeList[0].Height);
         v3 = v22;
         if ( v22 < 0 )
         {
@@ -153,29 +154,29 @@ LABEL_25:
         v32 = 1;
       }
     }
-    if ( (*(_DWORD *)(a2 + 8) & 1) != 0 )
+    if ( (a2->pModeList[0].Width & 1) != 0 )
     {
       ExEnterCriticalRegionAndAcquireFastMutexUnsafe((__int64)(DeviceContextFromLuid + 4));
       DeviceContextFromLuid[11] = (__int64)KeGetCurrentThread();
       v31 = 1;
     }
-    v23 = *(_DWORD *)(a2 + 8);
-    if ( v23 == 4 )
+    Width = a2->pModeList[0].Width;
+    if ( Width == 4 )
     {
       LODWORD(v3) = DpiMiracastDdiMiracastIoControl(
                       v4,
                       DeviceContextFromLuid[56],
-                      *(unsigned int *)(a2 + 16),
+                      (unsigned int)a2->pModeList[0].Format,
                       (__int64)Pool2,
-                      *(_DWORD *)(a2 + 32),
+                      a2->pModeList[0].ScanLineOrdering,
                       (__int64)Src,
                       v36);
       goto LABEL_61;
     }
     v24 = 8LL;
-    if ( v23 == 8 )
+    if ( Width == 8 )
     {
-      if ( *(_DWORD *)(a2 + 16) >= 0x350u )
+      if ( a2->pModeList[0].Format >= 0x350u )
       {
         DpiMiracastHandleStartSessionDone((char *)DeviceContextFromLuid, Pool2, v12);
         goto LABEL_61;
@@ -184,12 +185,12 @@ LABEL_25:
     else
     {
       v24 = 16LL;
-      if ( v23 != 16 )
+      if ( Width != 16 )
       {
-        if ( v23 == 24 )
+        if ( Width == 24 )
         {
           v27 = 0LL;
-          if ( *(_DWORD *)(a2 + 16) >= 0x18u )
+          if ( a2->pModeList[0].Format >= (unsigned int)D3DDDIFMT_X1R5G5B5 )
           {
             v28 = (void *)*((_QWORD *)Pool2 + 1);
             if ( v28 )
@@ -210,7 +211,7 @@ LABEL_25:
         }
         else
         {
-          if ( v23 != 32 )
+          if ( Width != 32 )
           {
             v25 = -1073741637LL;
             LODWORD(v3) = -1073741637;
@@ -223,7 +224,7 @@ LABEL_61:
           memset(v40, 0, sizeof(v40));
           v43 = 0;
           *((_BYTE *)DeviceContextFromLuid + 591) = 1;
-          if ( *(_DWORD *)(a2 + 16) >= 0x404u )
+          if ( a2->pModeList[0].Format >= 0x404u )
           {
             *((_BYTE *)Pool2 + 1023) = 0;
             v33 = 0;
@@ -252,7 +253,7 @@ LABEL_61:
         v25 = -1073741811LL;
         goto LABEL_50;
       }
-      if ( *(_DWORD *)(a2 + 16) >= 0x350u )
+      if ( a2->pModeList[0].Format >= 0x350u )
       {
         DpiMiracastHandleStopSessionDone((char *)DeviceContextFromLuid, Pool2, v12);
         goto LABEL_61;
@@ -272,11 +273,11 @@ LABEL_9:
 LABEL_62:
   if ( (int)v3 >= 0 )
   {
-    if ( *(_DWORD *)(a2 + 32) >= *v36 )
+    if ( a2->pModeList[0].ScanLineOrdering >= (unsigned int)*v36 )
     {
       if ( *v36 )
       {
-        memmove(*(void **)(a2 + 40), Src, (unsigned int)*v36);
+        memmove(*(void **)&a2->pModeList[0].DisplayFixedOutput, Src, *(unsigned int *)v36);
       }
     }
     else
@@ -300,7 +301,7 @@ LABEL_62:
   }
   if ( v32 )
   {
-    DpiReleaseCoreSyncAccessSafe(DeviceContextFromLuid[54], *(_BYTE *)(a2 + 12), v15);
+    DpiReleaseCoreSyncAccessSafe((struct _DEVICE_OBJECT *)DeviceContextFromLuid[54], a2->pModeList[0].Height, v15);
   }
   if ( v30 )
   {

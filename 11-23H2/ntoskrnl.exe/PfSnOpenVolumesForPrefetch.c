@@ -54,11 +54,11 @@ __int64 __fastcall PfSnOpenVolumesForPrefetch(__int64 *a1, _DWORD *a2)
   __int64 v32; // rsi
   __int128 v33; // xmm1
   __int128 v34; // xmm0
-  __int64 *v35; // rdx
+  __int64 **v35; // rdx
   HANDLE v36; // rdx
   _QWORD *v37; // rbx
   __int64 v38; // rax
-  __int64 *v40; // rcx
+  __int64 **v40; // rcx
   PVOID P; // [rsp+40h] [rbp-99h] BYREF
   PVOID *p_P; // [rsp+48h] [rbp-91h]
   int v43; // [rsp+50h] [rbp-89h] BYREF
@@ -243,14 +243,14 @@ LABEL_34:
 LABEL_58:
           v48.m256i_i64[3] = 0x200000000LL;
           memset(&v48, 0, 24);
-          v40 = (__int64 *)a1[4];
-          if ( (__int64 *)*v40 != a1 + 3 )
+          v40 = (__int64 **)a1[4];
+          if ( *v40 != a1 + 3 )
           {
             goto LABEL_60;
           }
           *(_QWORD *)v26 = a1 + 3;
           *(_QWORD *)(v26 + 8) = v40;
-          *v40 = v26;
+          *v40 = (__int64 *)v26;
           a1[4] = v26;
         }
         else
@@ -266,15 +266,15 @@ LABEL_58:
           v48.m256i_i64[0] = 0LL;
           *(_OWORD *)(v26 + 64) = v34;
           *(_OWORD *)(v26 + 80) = v33;
-          v35 = (__int64 *)a1[6];
+          v35 = (__int64 **)a1[6];
           *(_OWORD *)&v48.m256i_u64[1] = 0LL;
-          if ( (__int64 *)*v35 != a1 + 5 )
+          if ( *v35 != a1 + 5 )
           {
             goto LABEL_60;
           }
           *(_QWORD *)v26 = a1 + 5;
           *(_QWORD *)(v26 + 8) = v35;
-          *v35 = v26;
+          *v35 = (__int64 *)v26;
           v36 = EventHandle;
           a1[6] = v26;
           *(_DWORD *)(v26 + 108) ^= (*(_DWORD *)(v26 + 108) ^ PfSnVolumeCheckSeekPenalty((HANDLE *)(v26 + 32), v36)) & 1;

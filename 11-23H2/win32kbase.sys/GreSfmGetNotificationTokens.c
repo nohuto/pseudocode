@@ -20,20 +20,18 @@ __int64 __fastcall GreSfmGetNotificationTokens(__int64 a1, unsigned int *a2, str
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 v11; // r8
-  unsigned int NotificationTokens; // eax
-  __int64 v13; // rcx
-  unsigned int v14; // esi
-  __int64 v15; // rax
-  _ERESOURCE *v16; // rcx
-  __int64 v17; // rcx
-  unsigned int v19; // [rsp+58h] [rbp+10h] BYREF
+  unsigned int NotificationTokens; // esi
+  __int64 v13; // rax
+  _ERESOURCE *v14; // rcx
+  __int64 v15; // rcx
+  unsigned int v17; // [rsp+58h] [rbp+10h] BYREF
   LONG NumberOfWaitingThreads; // [rsp+60h] [rbp+18h] BYREF
-  unsigned __int64 *v21; // [rsp+68h] [rbp+20h] BYREF
+  unsigned __int64 *v19; // [rsp+68h] [rbp+20h] BYREF
 
   v3 = 0;
-  v19 = 0;
+  v17 = 0;
   v6 = a1;
-  v7 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v7 = *(_QWORD *)(SGDGetSessionState() + 24);
   v8 = *(_QWORD *)(v7 + 72);
   if ( v8 )
   {
@@ -42,30 +40,28 @@ __int64 __fastcall GreSfmGetNotificationTokens(__int64 a1, unsigned int *a2, str
   EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDwmState", *(_QWORD *)(v7 + 72));
   if ( UserIsCurrentProcessDwm(v10, v9, v11) )
   {
-    PUSHLOCKEX::PUSHLOCKEX((PUSHLOCKEX *)&v21, (struct _EX_PUSH_LOCK *)(*(_QWORD *)(v7 + 6472) + 32LL));
-    NotificationTokens = SfmTokenArray::GetNotificationTokens(*(SfmTokenArray **)(v7 + 6472), v6, &v19, a3);
-    v13 = *(_QWORD *)(v7 + 6472);
-    v14 = NotificationTokens;
-    if ( !*(_DWORD *)(v13 + 12) )
+    PUSHLOCKEX::PUSHLOCKEX((PUSHLOCKEX *)&v19, (struct _EX_PUSH_LOCK *)(*(_QWORD *)(v7 + 6472) + 32LL));
+    NotificationTokens = SfmTokenArray::GetNotificationTokens(*(SfmTokenArray **)(v7 + 6472), v6, &v17, a3);
+    if ( !*(_DWORD *)(*(_QWORD *)(v7 + 6472) + 12LL) )
     {
       NumberOfWaitingThreads = 0;
-      v15 = SGDGetSessionState(v13);
-      ZwResetEvent(*(HANDLE *)(*(_QWORD *)(*(_QWORD *)(v15 + 24) + 6472LL) + 24LL), &NumberOfWaitingThreads);
+      v13 = SGDGetSessionState();
+      ZwResetEvent(*(HANDLE *)(*(_QWORD *)(*(_QWORD *)(v13 + 24) + 6472LL) + 24LL), &NumberOfWaitingThreads);
     }
-    PUSHLOCKEX::~PUSHLOCKEX(&v21);
-    v3 = v19;
+    PUSHLOCKEX::~PUSHLOCKEX(&v19);
+    v3 = v17;
   }
   else
   {
-    v14 = -1073741790;
+    NotificationTokens = -1073741790;
   }
   *a2 = v3;
   EtwTraceGreLockReleaseSemaphore((__int64)L"GreBaseGlobals.hsemDwmState", *(_QWORD *)(v7 + 72));
-  v16 = *(_ERESOURCE **)(v7 + 72);
-  if ( v16 )
+  v14 = *(_ERESOURCE **)(v7 + 72);
+  if ( v14 )
   {
-    ExReleaseResourceAndLeaveCriticalRegion(v16);
-    PsLeavePriorityRegion(v17);
+    ExReleaseResourceAndLeaveCriticalRegion(v14);
+    PsLeavePriorityRegion(v15);
   }
-  return v14;
+  return NotificationTokens;
 }

@@ -11,14 +11,14 @@
  *     KiTryUnwaitThread
  */
 
-__int64 __fastcall KeSetProcess(__int64 a1)
+__int64 __fastcall KeSetProcess(PRKPROCESS a1)
 {
   unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // rbp
-  unsigned int v4; // r15d
-  _QWORD *v5; // rdi
-  _QWORD *v6; // r14
-  _QWORD *v7; // rcx
+  unsigned int SignalState; // r15d
+  LIST_ENTRY *p_WaitListHead; // rdi
+  struct _LIST_ENTRY *Flink; // r14
+  struct _LIST_ENTRY *v7; // rcx
   __int64 v8; // rdx
   char v9; // al
   __int64 v10; // r8
@@ -33,30 +33,30 @@ __int64 __fastcall KeSetProcess(__int64 a1)
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
-  v4 = *(_DWORD *)(a1 + 4);
-  v5 = (_QWORD *)(a1 + 8);
-  *(_DWORD *)(a1 + 4) = 1;
-  v6 = *(_QWORD **)(a1 + 8);
-  while ( v6 != v5 )
+  KiAcquireKobjectLockSafe(&a1->Header.Lock);
+  SignalState = a1->Header.SignalState;
+  p_WaitListHead = &a1->Header.WaitListHead;
+  a1->Header.SignalState = 1;
+  Flink = a1->Header.WaitListHead.Flink;
+  while ( Flink != p_WaitListHead )
   {
-    v7 = v6;
-    v8 = (__int64)v6;
-    v6 = (_QWORD *)*v6;
-    v9 = *((_BYTE *)v7 + 16);
+    v7 = Flink;
+    v8 = (__int64)Flink;
+    Flink = Flink->Flink;
+    v9 = (char)v7[1].Flink;
     switch ( v9 )
     {
       case 1:
-        v10 = *((unsigned __int16 *)v7 + 9);
+        v10 = WORD1(v7[1].Flink);
         goto LABEL_9;
       case 2:
         *(_BYTE *)(v8 + 17) = 5;
-        KiInsertQueueInternal(v7[3], (_QWORD *)v8);
+        KiInsertQueueInternal((__int64)v7[1].Blink, (LIST_ENTRY *)v8);
         break;
       case 4:
         *(_BYTE *)(v8 + 17) = 5;
-        *(_DWORD *)(a1 + 4) = 0;
-        KiInsertQueueDpc(v7[3], a1, v8, 0LL, 0);
+        a1->Header.SignalState = 0;
+        KiInsertQueueDpc((ULONG_PTR)v7[1].Blink, (__int64)a1, v8, 0LL, 0);
         break;
       default:
         v10 = 256LL;
@@ -65,9 +65,9 @@ LABEL_9:
         break;
     }
   }
-  *(_QWORD *)(a1 + 16) = v5;
-  *v5 = v5;
-  _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
-  return v4;
+  a1->Header.WaitListHead.Blink = p_WaitListHead;
+  p_WaitListHead->Flink = p_WaitListHead;
+  _InterlockedAnd(&a1->Header.Lock, 0xFFFFFF7F);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, CurrentIrql);
+  return SignalState;
 }

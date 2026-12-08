@@ -21,7 +21,7 @@ PVOID __fastcall NSInstrumentation::CLeakTrackingAllocator::AllocateCommon__lamb
 {
   int v4; // eax
   unsigned __int64 v6; // rbp
-  SIZE_T v7; // rdi
+  unsigned __int64 v7; // rdi
   PVOID result; // rax
   _QWORD *Pool2; // rax
   __int64 v11; // rdi

@@ -86,7 +86,7 @@ LABEL_9:
       }
       SchedulerAssist[5] |= v9;
     }
-    KiSetClockTimer((__int64)CurrentPrcb, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 3, 1, 0);
+    KiSetClockTimer(CurrentPrcb, -(__int64)KeMaximumIncrement, KeMinimumIncrement, 3, 1, 0);
     if ( v0 || !KiSerializeTimerExpiration )
     {
       KiSetClockTimerKTimerDeadlines((__int64)CurrentPrcb, v0);
@@ -103,7 +103,7 @@ LABEL_9:
         v12[5] &= v13;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(v11);
+          KiRemoveSystemWorkPriorityKick((__int64)v11);
         }
       }
     }

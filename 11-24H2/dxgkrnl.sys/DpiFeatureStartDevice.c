@@ -8,9 +8,9 @@
  *     DpiQueryMiniportInterface
  */
 
-__int64 __fastcall DpiFeatureStartDevice(__int64 a1)
+__int64 __fastcall DpiFeatureStartDevice(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // rbx
+  PVOID DeviceExtension; // rbx
   int MiniportInterface; // eax
   int FeatureDatabase; // eax
   unsigned int v5; // ebx
@@ -19,9 +19,9 @@ __int64 __fastcall DpiFeatureStartDevice(__int64 a1)
   __int128 v9; // [rsp+30h] [rbp-40h] BYREF
   __int128 v10; // [rsp+40h] [rbp-30h]
   __int128 v11; // [rsp+50h] [rbp-20h]
-  __int64 (__fastcall *v12)(); // [rsp+60h] [rbp-10h]
+  __int64 (__fastcall *v12)(__int64, __int64); // [rsp+60h] [rbp-10h]
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   v12 = 0LL;
   v9 = 0LL;
   v10 = 0LL;
@@ -39,15 +39,15 @@ __int64 __fastcall DpiFeatureStartDevice(__int64 a1)
       v12 = DpiQueryFeatureSupportLegacy;
       WdLogGlobalForLineNumber = 147;
       LODWORD(v9) = 131128;
-      *((_QWORD *)&v9 + 1) = v1;
+      *((_QWORD *)&v9 + 1) = DeviceExtension;
     }
   }
   FeatureDatabase = DxgkCreateFeatureDatabase(
-                      (PCUNICODE_STRING)(v1 + 528),
+                      (PCUNICODE_STRING)DeviceExtension + 33,
                       (const struct _DXGKDDI_FEATURE_INTERFACE_2 *)&v9,
                       0,
-                      *(_BYTE *)(v1 + 481) != 0,
-                      (struct DXGK_FEATURE_DATABASE **)(v1 + 5840));
+                      *((_BYTE *)DeviceExtension + 481) != 0,
+                      (struct DXGK_FEATURE_DATABASE **)DeviceExtension + 730);
   v5 = FeatureDatabase;
   if ( FeatureDatabase >= 0 )
   {

@@ -54,7 +54,7 @@ __int64 __fastcall lambda_68362e5c940cad5d70924bd93a4e53c9_::operator()(
   __int64 v34; // r9
   int v35; // ebx
   __int64 v36; // rax
-  __int64 v37; // r14
+  enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 *v37; // r14
   __int64 v38; // r8
   __int64 v39; // r9
   __int64 v40; // rax
@@ -220,7 +220,7 @@ LABEL_37:
         goto LABEL_38;
       }
     }
-    v37 = (__int64)v53;
+    v37 = v53;
     updated = SystemEffectDescriptor::UpdateEffectsInOverridingChain((__int64)v53, v54, 1u, (__int64)&v49, 2, 0);
     if ( updated < 0 )
     {
@@ -228,7 +228,7 @@ LABEL_37:
     }
     v40 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
             (unsigned __int64 *)(*(_QWORD *)&a1->Data1 + 1712LL),
-            *(int *)(v37 + 48),
+            *((int *)v37 + 12),
             v38,
             v39);
     if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v40, v19) != -1 )
@@ -244,7 +244,7 @@ LABEL_37:
       }
       v44 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
               (unsigned __int64 *)(*(_QWORD *)&a1->Data1 + 1712LL),
-              *(int *)(v37 + 48),
+              *((int *)v37 + 12),
               v42,
               v43);
       ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Remove(v44, &a1[6].Data1);

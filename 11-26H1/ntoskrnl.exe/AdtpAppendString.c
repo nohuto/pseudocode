@@ -10,13 +10,13 @@
  *     RtlAppendUnicodeStringToString
  */
 
-__int64 __fastcall AdtpAppendString(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4)
+__int64 __fastcall AdtpAppendString(__int64 a1, __int64 a2, UNICODE_STRING *a3, _DWORD *a4)
 {
   __int64 v4; // r12
   __int64 v5; // rax
   __int64 result; // rax
-  unsigned __int16 v8; // bx
-  wchar_t *v9; // rbp
+  unsigned __int16 Length; // bx
+  wchar_t *Buffer; // rbp
   UNICODE_STRING *v10; // rcx
   unsigned __int16 v11; // ax
   bool v12; // zf
@@ -34,9 +34,9 @@ __int64 __fastcall AdtpAppendString(__int64 a1, __int64 a2, __int64 a3, _DWORD *
   {
     return 0LL;
   }
-  v8 = *(_WORD *)a3;
-  v9 = *(wchar_t **)(a3 + 8);
-  while ( v8 )
+  Length = a3->Length;
+  Buffer = a3->Buffer;
+  while ( Length )
   {
     v20 = (_BYTE *)(v4 + v5);
     if ( *(_BYTE *)(v4 + v5) )
@@ -45,31 +45,31 @@ __int64 __fastcall AdtpAppendString(__int64 a1, __int64 a2, __int64 a3, _DWORD *
       if ( v10->Length != 0xFFFE )
       {
         v11 = v10->MaximumLength - v10->Length;
-        v12 = *v9 == 37;
+        v12 = *Buffer == 37;
         Source = 0LL;
         if ( !v12 )
         {
-          if ( v11 >= v8 )
+          if ( v11 >= Length )
           {
 LABEL_9:
-            v11 = v8;
-            Source.Length = v8;
+            v11 = Length;
+            Source.Length = Length;
           }
           else
           {
             Source.Length = v11;
           }
-          v8 -= v11;
-          Source.Buffer = v9;
-          v9 = (wchar_t *)((char *)v9 + v11);
+          Length -= v11;
+          Source.Buffer = Buffer;
+          Buffer = (wchar_t *)((char *)Buffer + v11);
           RtlAppendUnicodeStringToString(v10, &Source);
-          if ( !v8 )
+          if ( !Length )
           {
             goto LABEL_24;
           }
           goto LABEL_11;
         }
-        if ( v11 >= v8 )
+        if ( v11 >= Length )
         {
           goto LABEL_9;
         }
@@ -77,12 +77,12 @@ LABEL_9:
     }
 LABEL_11:
     v13 = *(unsigned __int16 *)(a1 + 16 * v4);
-    if ( (unsigned __int16)v13 >= 0xFFFEu || *v9 == 37 && (unsigned int)v8 + v13 >= 0xFFFE )
+    if ( (unsigned __int16)v13 >= 0xFFFEu || *Buffer == 37 && (unsigned int)Length + v13 >= 0xFFFE )
     {
       break;
     }
-    v14 = v8;
-    if ( (unsigned int)*(unsigned __int16 *)(a1 + 16 * v4 + 2) + 1024 > v8 )
+    v14 = Length;
+    if ( (unsigned int)*(unsigned __int16 *)(a1 + 16 * v4 + 2) + 1024 > Length )
     {
       v14 = *(unsigned __int16 *)(a1 + 16 * v4 + 2) + 1024;
     }

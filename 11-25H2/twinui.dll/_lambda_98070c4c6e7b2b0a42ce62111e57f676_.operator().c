@@ -29,15 +29,15 @@ void __fastcall lambda_98070c4c6e7b2b0a42ce62111e57f676_::operator()(const WCHAR
   LPCWSTR pszPath; // [rsp+38h] [rbp-38h] BYREF
   __int64 v18; // [rsp+40h] [rbp-30h]
   __int64 v19; // [rsp+48h] [rbp-28h]
-  PCWSTR pszMore[4]; // [rsp+50h] [rbp-20h] BYREF
+  HSTRING_HEADER pszMore; // [rsp+50h] [rbp-20h] BYREF
 
   CurrentThread = GetCurrentThread();
   v3 = SetThreadPriority(CurrentThread, 0x10000);
   v4 = *a1;
-  memset(pszMore, 0, 24);
+  memset(&pszMore, 0, sizeof(pszMore));
   v5 = v3;
   if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-              pszMore,
+              &pszMore,
               L"!%s",
               v4) >= 0 )
   {
@@ -58,7 +58,7 @@ void __fastcall lambda_98070c4c6e7b2b0a42ce62111e57f676_::operator()(const WCHAR
       v15 = -1LL;
       v16 = -1LL;
       FilePathForDownloadedTemplate = TemplateDownloadHelpers::GetFilePathForDownloadedTemplate(
-                                        pszMore[0],
+                                        (PCWSTR)pszMore.Reserved.Reserved1,
                                         (unsigned __int16 *)&lpNewFileName,
                                         v8);
     }
@@ -80,7 +80,7 @@ LABEL_11:
       v15 = -1LL;
       v16 = -1LL;
       FilePathForDownloadedTemplate = TemplateDownloadHelpers::GetFilePathForDownloadedLocalTemplate(
-                                        pszMore[0],
+                                        (PCWSTR)pszMore.Reserved.Reserved1,
                                         (unsigned __int16 *)&lpNewFileName,
                                         v12);
     }
@@ -96,5 +96,5 @@ LABEL_12:
     v13 = GetCurrentThread();
     SetThreadPriority(v13, 0x20000);
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)pszMore);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszMore);
 }

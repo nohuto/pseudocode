@@ -247,7 +247,7 @@ LABEL_36:
     v13 = FsRtlpAttachOplockKey(Irp);
     v54 = v13;
   }
-  FsRtlpOplockStoreKeyForDeleteOperation(v12, (__int64)Irp, v10);
+  FsRtlpOplockStoreKeyForDeleteOperation(v12, Irp, v10);
   if ( v14 != *v12 )
   {
     v14 = (char *)*v12;
@@ -497,7 +497,7 @@ LABEL_101:
               v43 = v55;
               v13 = FsRtlpOplockBreakToII(
                       (__int64)v14,
-                      (__int64)CurrentStackLocation,
+                      CurrentStackLocation,
                       (__int64)v55,
                       v53,
                       v45,
@@ -530,7 +530,7 @@ LABEL_124:
             v43 = v55;
             v13 = FsRtlpOplockBreakToNone(
                     (__int64)v14,
-                    (__int64)CurrentStackLocation,
+                    CurrentStackLocation,
                     (__int64)v55,
                     v53,
                     v45,

@@ -14,11 +14,11 @@ char __fastcall CcInsertPrivateVolumeCacheMap(__int64 a1, __int64 a2, _QWORD *a3
 {
   const void *v3; // r12
   char v7; // r15
-  _QWORD *v8; // rax
+  __int64 v8; // rax
   _QWORD *i; // rdx
   _QWORD *v10; // rcx
-  _QWORD *v11; // rdx
-  _QWORD *v12; // rcx
+  __int64 **v11; // rdx
+  __int64 *v12; // rcx
   unsigned __int64 OldIrql; // r14
   __int64 v14; // r14
   _QWORD *v15; // rdx
@@ -54,8 +54,8 @@ char __fastcall CcInsertPrivateVolumeCacheMap(__int64 a1, __int64 a2, _QWORD *a3
     (const void *)a2,
     *(_DWORD *)(a2 + 24));
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 768), &LockHandle);
-  v8 = (_QWORD *)(a1 + 32);
-  for ( i = *(_QWORD **)(a1 + 32); i != v8; i = (_QWORD *)*i )
+  v8 = a1 + 32;
+  for ( i = *(_QWORD **)(a1 + 32); i != (_QWORD *)v8; i = (_QWORD *)*i )
   {
     v10 = i - 72;
     if ( (const void *)*(i - 70) == v3 )
@@ -65,9 +65,9 @@ char __fastcall CcInsertPrivateVolumeCacheMap(__int64 a1, __int64 a2, _QWORD *a3
       goto LABEL_8;
     }
   }
-  v11 = *(_QWORD **)(a1 + 40);
-  v12 = (_QWORD *)(a2 + 576);
-  if ( (_QWORD *)*v11 != v8 )
+  v11 = *(__int64 ***)(a1 + 40);
+  v12 = (__int64 *)(a2 + 576);
+  if ( *v11 != (__int64 *)v8 )
   {
     goto LABEL_30;
   }
@@ -82,7 +82,7 @@ char __fastcall CcInsertPrivateVolumeCacheMap(__int64 a1, __int64 a2, _QWORD *a3
     KeResetEvent((PRKEVENT)(a1 + 56));
   }
 LABEL_8:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -121,7 +121,7 @@ LABEL_8:
       *(_QWORD *)(a2 + 600) = v15;
       *v15 = v16;
       *(_QWORD *)(v14 + 216) = v16;
-      KxReleaseQueuedSpinLock((signed __int64)&v30);
+      KxReleaseQueuedSpinLock(&v30);
       v17 = v30.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

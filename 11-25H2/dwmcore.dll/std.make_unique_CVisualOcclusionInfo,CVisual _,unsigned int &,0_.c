@@ -7,7 +7,10 @@
  *     ModuleFailFastForHRESULT
  */
 
-_QWORD *__fastcall std::make_unique<CVisualOcclusionInfo,CVisual *,unsigned int &,0>(_QWORD *a1, _QWORD *a2, int *a3)
+_QWORD *__fastcall std::make_unique<CVisualOcclusionInfo,CVisual *,unsigned int &,0>(
+        struct tagRECT *a1,
+        _QWORD *a2,
+        int *a3)
 {
   HANDLE ProcessHeap; // rax
   _QWORD *v7; // rax
@@ -25,6 +28,6 @@ _QWORD *__fastcall std::make_unique<CVisualOcclusionInfo,CVisual *,unsigned int 
   *v7 = &CVisualOcclusionInfo::`vftable';
   v7[2] = 0LL;
   *((_DWORD *)v7 + 8) = v8;
-  *a1 = v7;
-  return a1;
+  *(_QWORD *)&a1->left = v7;
+  return &a1->left;
 }

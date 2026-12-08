@@ -38,7 +38,7 @@ __int64 __fastcall AsyncEvalObject(
         char a7)
 {
   __int64 v7; // r15
-  unsigned __int64 v8; // r13
+  const void *v8; // r13
   KIRQL CurrentIrql; // al
   struct _KTHREAD *CurrentThread; // r11
   __int64 v13; // r9
@@ -96,7 +96,7 @@ __int64 __fastcall AsyncEvalObject(
 
   v7 = a4;
   v57 = a4;
-  v8 = a3;
+  v8 = (const void *)a3;
   CurrentIrql = KeGetCurrentIrql();
   CurrentThread = KeGetCurrentThread();
   if ( (gDebugger & 0x8000) != 0 && qword_14008BD20 )
@@ -234,7 +234,7 @@ LABEL_25:
       {
         v41 = *(_QWORD *)(v16 + 464);
         *(_BYTE *)(v41 + 88) = 1;
-        KeInitializeDpc((PRKDPC)(v41 + 24), AmliWatchdog, (PVOID)v41);
+        KeInitializeDpc((PRKDPC)(v41 + 24), (PKDEFERRED_ROUTINE)AmliWatchdog, (PVOID)v41);
         KeInitializeTimer((PKTIMER)(v41 + 104));
         *(_QWORD *)(v41 + 96) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
         KeSetTimer((PKTIMER)(v41 + 104), (LARGE_INTEGER)(-10000000 * v40), (PKDPC)(v41 + 24));
@@ -335,7 +335,7 @@ LABEL_60:
       LogError(-1072431093);
       AcpiDiagTraceAmlError(v16, -1072431093);
       v47 = (const void *)*(unsigned int *)(v35 + 60);
-      v49 = (const void *)v8;
+      v49 = v8;
       v48 = 12;
 LABEL_69:
       PrintDebugMessage(v48, v49, v47, 0LL, 0LL);

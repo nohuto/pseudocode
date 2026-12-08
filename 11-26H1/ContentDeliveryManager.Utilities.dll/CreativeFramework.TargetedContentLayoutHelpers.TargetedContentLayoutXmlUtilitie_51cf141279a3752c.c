@@ -16,7 +16,7 @@ CreativeFramework::TargetedContentLayoutHelpers::TargetedContentLayoutXmlUtiliti
 {
   __int64 *v4; // rax
   __int64 v5; // r8
-  __int64 v6; // rcx
+  __int64 (__fastcall ***v6)(_QWORD, GUID *, __int64 *); // rcx
   __int64 (__fastcall ***v7)(_QWORD, GUID *, __int64 *); // rcx
   int v8; // eax
   int v9; // eax
@@ -29,13 +29,13 @@ CreativeFramework::TargetedContentLayoutHelpers::TargetedContentLayoutXmlUtiliti
   v4 = wil::ActivateInstance<Windows::Data::Xml::Dom::IXmlDocument>(&v14);
   v5 = *v4;
   *v4 = 0LL;
-  v6 = *(_QWORD *)this;
+  v6 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this;
   *(_QWORD *)this = v5;
   if ( v6 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v6)[2])(v6);
   }
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v14);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v14);
   v7 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this;
   v13 = 0LL;
   v8 = (**v7)(v7, &GUID_6cd0e74e_ee65_4489_9ebf_ca43e87ba637, &v13);
@@ -58,6 +58,6 @@ CreativeFramework::TargetedContentLayoutHelpers::TargetedContentLayoutXmlUtiliti
       (const char *)(unsigned int)v9,
       v11);
   }
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v13);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v13);
   return this;
 }

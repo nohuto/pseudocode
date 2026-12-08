@@ -8,21 +8,23 @@
  *     WPP_IFR_SF_
  */
 
-char __fastcall FxRegKey::DvIsolationRulesSetCallerContext(_FX_DRIVER_GLOBALS *pFxDriverGlobals, void *CallerAddress)
+unsigned __int8 __fastcall FxRegKey::DvIsolationRulesSetCallerContext(
+        _FX_DRIVER_GLOBALS *pFxDriverGlobals,
+        void *CallerAddress)
 {
-  __int64 (__fastcall *v3)(void *, _QWORD); // rax
-  char v4; // bl
+  unsigned __int8 (__fastcall *VfSetCallerContext)(void *, wchar_t *); // rax
+  unsigned __int8 v4; // bl
 
-  if ( !unk_1400C7EA0 )
+  if ( !FxLibraryGlobals.VfDomainTable )
   {
     return 0;
   }
-  v3 = *(__int64 (__fastcall **)(void *, _QWORD))(unk_1400C7EA0 + 8LL);
-  if ( !v3 )
+  VfSetCallerContext = FxLibraryGlobals.VfDomainTable->VfSetCallerContext;
+  if ( !VfSetCallerContext )
   {
     return 0;
   }
-  v4 = v3(CallerAddress, 0LL);
+  v4 = VfSetCallerContext(CallerAddress, 0LL);
   if ( !v4 )
   {
     WPP_IFR_SF_(pFxDriverGlobals, 3u, 0x11u, 0xAu, WPP_FxRegKeyKM_cpp_Traceguids);

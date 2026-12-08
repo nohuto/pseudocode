@@ -18,7 +18,7 @@ BOOLEAN IoTryQueueWorkItem(
   BOOLEAN v7; // bl
   _ETHREAD *WorkOnBehalfThread; // rcx
 
-  v6 = (__int64 *)IopQueueWorkItemProlog((__int64)IoWorkItem, (__int64)WorkerRoutine, (__int64)Context);
+  v6 = (__int64 *)IopQueueWorkItemProlog(IoWorkItem, (__int64)WorkerRoutine, (__int64)Context);
   v7 = ExpTryQueueWorkItem(*((_QWORD *)PspSystemPartition + 2), v6, QueueType, 1);
   if ( !v7 )
   {

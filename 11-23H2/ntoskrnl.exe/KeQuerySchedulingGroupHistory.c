@@ -56,7 +56,7 @@ void __fastcall KeQuerySchedulingGroupHistory(__int64 a1, _QWORD *a2, _DWORD *a3
   v16 = 1000 * (v13.QuadPart - *(_QWORD *)(a1 + 24));
   *(LARGE_INTEGER *)(a1 + 24) = v15;
   *a4 = v16 / PerformanceFrequency.QuadPart / v14;
-  KxReleaseQueuedSpinLock((signed __int64)&v23);
+  KxReleaseQueuedSpinLock(&v23);
   OldIrql = v23.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

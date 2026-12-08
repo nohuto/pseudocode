@@ -63,7 +63,7 @@ __int16 __fastcall KiSetSystemAffinityThread(struct _KPRCB *a1, char *a2, __int6
   unsigned __int16 v39; // cx
   $B38C3B1372D6E954799962D5DD404846 *v40; // r9
   __int64 v41; // r10
-  signed __int64 v42; // rdx
+  char *v42; // rdx
   __int64 v43; // rax
   _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r14
   struct _KI_RESCHEDULE_CONTEXT_ENTRY *RescheduleContextEntryForPrcb; // r9
@@ -94,7 +94,7 @@ __int16 __fastcall KiSetSystemAffinityThread(struct _KPRCB *a1, char *a2, __int6
   unsigned __int64 v71; // [rsp+38h] [rbp-18h] BYREF
   _KTHREAD *v72; // [rsp+40h] [rbp-10h]
   unsigned __int64 v73; // [rsp+48h] [rbp-8h] BYREF
-  int v74; // [rsp+A8h] [rbp+58h]
+  unsigned int v74; // [rsp+A8h] [rbp+58h]
 
   v74 = a4;
   CurrentThread = a1->CurrentThread;
@@ -120,11 +120,11 @@ __int16 __fastcall KiSetSystemAffinityThread(struct _KPRCB *a1, char *a2, __int6
     {
       v40 = &Affinity->8;
       v41 = v38;
-      v42 = a2 - (char *)Affinity;
+      v42 = (char *)(a2 - (char *)Affinity);
       v39 = v38;
       do
       {
-        v40->Bitmap[0] = *(unsigned __int64 *)((char *)v40->Bitmap + v42);
+        v40->Bitmap[0] = *(unsigned __int64 *)((char *)v40->Bitmap + (_QWORD)v42);
         v40 = ($B38C3B1372D6E954799962D5DD404846 *)((char *)v40 + 8);
         --v41;
       }
@@ -209,7 +209,7 @@ LABEL_45:
     v14 = KiProcessorBlock[v6];
   }
   CurrentThread->AffinityPrimaryGroup = *(unsigned __int8 *)(v14 + 208);
-  if ( (CurrentThread->MiscFlags & 8) != 0 || !(unsigned int)KiComputeThreadAffinity((__int64)CurrentThread) )
+  if ( (CurrentThread->MiscFlags & 8) != 0 || !(unsigned int)KiComputeThreadAffinity(CurrentThread) )
   {
     v15 = *(_QWORD *)(v14 + 36416);
     v16 = 0;
@@ -231,7 +231,7 @@ LABEL_45:
     {
       _InterlockedXor((volatile signed __int32 *)&CurrentThread->116 + 1, 0x2000u);
     }
-    KiUpdateNodeAffinitizedFlag((__int64)CurrentThread);
+    KiUpdateNodeAffinitizedFlag(CurrentThread);
   }
   v20 = CurrentThread->Affinity;
   Group = a1->Group;
@@ -287,7 +287,7 @@ LABEL_45:
   }
   StaticRescheduleContext = a1->StaticRescheduleContext;
   memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
-  KiStartRescheduleContext((__int64)StaticRescheduleContext, &v71, (__int64)CurrentThread);
+  KiStartRescheduleContext(StaticRescheduleContext, &v71, (__int64)CurrentThread);
   RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(StaticRescheduleContext, a1);
   AllCompareThreadStateFlags = RescheduleContextEntryForPrcb->AllCompareThreadStateFlags;
   RescheduleContextEntryForPrcb->___u5[0] |= 2u;
@@ -391,7 +391,7 @@ LABEL_62:
 LABEL_69:
     if ( (StaticRescheduleContext->ProcessorEntries[v52].___u6[0] & 2) != 0 )
     {
-      EtwTraceScheduleThread((__int64)StaticRescheduleContext->ProcessorEntries[v52].NewThread, (__int64)v54, 0LL);
+      EtwTraceScheduleThread((__int64)StaticRescheduleContext->ProcessorEntries[v52].NewThread, v54, 0LL);
     }
     if ( (StaticRescheduleContext->ProcessorEntries[v52].___u6[0] & 4) != 0 )
     {
@@ -443,7 +443,7 @@ LABEL_69:
   v22 = v71;
   CurrentThread = v72;
 LABEL_77:
-  LOWORD(Group) = KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+  LOWORD(Group) = KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
   v10 = 0;
 LABEL_24:
   if ( v22 )
@@ -456,7 +456,7 @@ LABEL_27:
     CurrentThread->ThreadLock = 0LL;
   }
 LABEL_28:
-  if ( (WORD2(PerfGlobalGroupMask) & 0x1000) != 0 )
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x1000) != 0 )
   {
     LOWORD(Group) = EtwTraceThreadAffinity(
                       (__int64)CurrentThread,

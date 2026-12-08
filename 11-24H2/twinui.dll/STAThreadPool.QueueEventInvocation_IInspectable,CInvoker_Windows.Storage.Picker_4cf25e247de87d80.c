@@ -27,8 +27,8 @@ __int64 STAThreadPool::QueueEventInvocation<IInspectable,CInvoker<Windows::Stora
   __int64 v12[3]; // [rsp+48h] [rbp-18h] BYREF
   __int64 v13; // [rsp+88h] [rbp+28h] BYREF
   volatile signed __int32 *v14; // [rsp+98h] [rbp+38h] BYREF
-  va_list va; // [rsp+98h] [rbp+38h]
   va_list va1; // [rsp+A0h] [rbp+40h] BYREF
+  va_list va; // [rsp+98h] [rbp+38h]
 
   va_start(va1, a3);
   va_start(va, a3);

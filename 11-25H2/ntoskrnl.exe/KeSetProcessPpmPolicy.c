@@ -31,12 +31,12 @@ __int64 __fastcall KeSetProcessPpmPolicy(__int64 a1, int a2)
   _BYTE *v17; // rax
   __int64 *v18; // r15
   __int64 v19; // r13
-  __int64 v20; // rcx
+  _KPRCB *v20; // rcx
   int v21; // ecx
   _BYTE *v22; // rax
   __int64 *v23; // r15
   __int64 v24; // r13
-  __int64 v25; // rcx
+  _KPRCB *v25; // rcx
   __int64 v26; // [rsp+30h] [rbp-38h] BYREF
   __int64 v27; // [rsp+38h] [rbp-30h] BYREF
   __int64 v28; // [rsp+40h] [rbp-28h] BYREF
@@ -49,7 +49,7 @@ __int64 __fastcall KeSetProcessPpmPolicy(__int64 a1, int a2)
   v32 = 0LL;
   v30 = 0;
   v29[0] = 0LL;
-  KiAcquireProcessLockExclusive(a1, &v30);
+  KiAcquireProcessLockExclusive((struct _KPROCESS *)a1, &v30);
   v5 = a2 << 7;
   do
   {
@@ -82,7 +82,12 @@ __int64 __fastcall KeSetProcessPpmPolicy(__int64 a1, int a2)
     v9 = v8;
     if ( v8 != *((unsigned __int8 *)v11 + 516) )
     {
-      v13 = KiAcquireThreadStateLockForWrite((__int64)(i - 95), &v31, &v26, &v32, (volatile signed __int64 **)v29);
+      v13 = KiAcquireThreadStateLockForWrite(
+              (struct _KTHREAD *)(i - 95),
+              &v31,
+              &v26,
+              &v32,
+              (volatile signed __int64 **)v29);
       *((_BYTE *)v11 + 516) = v9;
       v14 = v31;
       v15 = (unsigned int)v13 - 2;
@@ -110,7 +115,7 @@ LABEL_19:
               v19 = (unsigned int)v15;
               do
               {
-                v20 = *v18;
+                v20 = (_KPRCB *)*v18;
                 *(_BYTE *)(*(_QWORD *)(*v18 + 56) + 64LL) ^= (*((_BYTE *)v11 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v18 + 56)
                                                                                                + 64LL)) & 7;
                 KiUpdateThreadQosGroupingSummaries(v20);
@@ -149,7 +154,7 @@ LABEL_19:
         v24 = (unsigned int)v15;
         do
         {
-          v25 = *v23;
+          v25 = (_KPRCB *)*v23;
           *(_BYTE *)(*(_QWORD *)(*v23 + 56) + 64LL) ^= (*((_BYTE *)v11 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v23 + 56) + 64LL)) & 7;
           KiUpdateThreadQosGroupingSummaries(v25);
           ++v23;
@@ -163,5 +168,5 @@ LABEL_21:
     *((_QWORD *)v11 + 8) = 0LL;
   }
   LOBYTE(v4) = v30;
-  return KiReleaseProcessLockExclusive(a1, v4);
+  return KiReleaseProcessLockExclusive((struct _KPROCESS *)a1, v4);
 }

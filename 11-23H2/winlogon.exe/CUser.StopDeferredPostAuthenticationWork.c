@@ -20,11 +20,11 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
 
   if ( this[59] )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x8Bu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x8Bu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     TpSetTimer(this[59], 0LL, 0, 0);
     TpWaitForTimer(this[59], 1u);
@@ -33,11 +33,11 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[39] )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x8Cu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x8Cu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     TpSetWait(this[39], 0LL, 0LL);
     TpWaitForWait(this[39], 1u);
@@ -46,11 +46,11 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[41] )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x8Du, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x8Du, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     TpSetWait(this[41], 0LL, 0LL);
     TpWaitForWait(this[41], 1u);
@@ -71,11 +71,11 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[43] )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x8Eu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x8Eu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     TpSetWait(this[43], 0LL, 0LL);
     TpWaitForWait(this[43], 1u);
@@ -84,11 +84,11 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[45] )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x8Fu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x8Fu, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     TpSetWait(this[45], 0LL, 0LL);
     TpWaitForWait(this[45], 1u);
@@ -109,11 +109,11 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[47] )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x90u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x90u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     TpSetWait(this[47], 0LL, 0LL);
     TpWaitForWait(this[47], 1u);
@@ -122,11 +122,11 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[49] )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x91u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x91u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     TpSetWait(this[49], 0LL, 0LL);
     TpWaitForWait(this[49], 1u);
@@ -147,11 +147,11 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[51] )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x92u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x92u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     TpSetWait(this[51], 0LL, 0LL);
     TpWaitForWait(this[51], 1u);
@@ -160,11 +160,11 @@ void __fastcall CUser::StopDeferredPostAuthenticationWork(PTP_TIMER *this)
   }
   if ( this[53] )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x93u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x93u, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids);
     }
     TpSetWait(this[53], 0LL, 0LL);
     TpWaitForWait(this[53], 1u);

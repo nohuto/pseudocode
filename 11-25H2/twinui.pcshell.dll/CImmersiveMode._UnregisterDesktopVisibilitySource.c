@@ -43,18 +43,14 @@ void __fastcall CImmersiveMode::_UnregisterDesktopVisibilitySource(CImmersiveMod
       }
       v4 = *(_DWORD *)(v7 + 8);
       CImmersiveMode::CDesktopVisibilityChangeSource::`scalar deleting destructor'((HWND *)v7);
-      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
       {
         LODWORD(ppvOut) = 0;
         if ( ((int (__fastcall *)(struct IUnknown *, void **))a2->lpVtbl[1].QueryInterface)(a2, &ppvOut) >= 0
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xCu,
-            &WPP_7be50b031803361a15ec72c7fdc37b59_Traceguids,
-            (int)ppvOut);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, &WPP_7be50b031803361a15ec72c7fdc37b59_Traceguids, (int)ppvOut);
         }
       }
       break;

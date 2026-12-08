@@ -24,7 +24,12 @@ __int64 __fastcall CSyncSettingsProvider::GetDescriptionForSync(unsigned __int16
   v4 = -2147467259;
   v10 = 0LL;
   v9 = 0;
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x15CEu, a3, (const unsigned __int16 **)&v10, &v9) )
+  if ( Windows::Internal::ResourceString::FindAndSize(
+         (HINSTANCE)&_ImageBase,
+         0x15CEu,
+         a3,
+         (const unsigned __int16 **)&v10,
+         &v9) )
   {
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)&v6,

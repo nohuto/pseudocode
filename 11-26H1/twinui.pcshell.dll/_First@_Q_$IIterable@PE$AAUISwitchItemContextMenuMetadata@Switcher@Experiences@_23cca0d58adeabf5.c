@@ -17,14 +17,14 @@ __int64 __fastcall _First__Q__IIterable_PE_AAUISwitchItemContextMenuMetadata_Swi
 {
   __int64 v2; // rax
   __int64 v3; // rbx
-  __int64 v5; // [rsp+30h] [rbp+8h]
+  struct IUnknown *v5; // [rsp+30h] [rbp+8h]
 
   Platform::Collections::Details::ValidateCounter((_QWORD *)(a1 + 64), *(_DWORD *)(a1 + 96));
   v2 = Platform::Details::Heap::Allocate(88LL, 112LL);
-  v5 = Platform::Collections::Details::IteratorForVectorView<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>::IteratorForVectorView<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>(
-         v2,
-         (_QWORD *)(a1 + 64),
-         (_QWORD *)(a1 + 80));
+  v5 = (struct IUnknown *)Platform::Collections::Details::IteratorForVectorView<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>::IteratorForVectorView<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *>(
+                            v2,
+                            (_QWORD *)(a1 + 64),
+                            (_QWORD *)(a1 + 80));
   v3 = __abi_winrt_ptr_ctor(v5);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v5);
   return v3;

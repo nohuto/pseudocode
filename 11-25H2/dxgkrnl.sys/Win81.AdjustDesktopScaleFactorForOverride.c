@@ -21,7 +21,7 @@ __int64 __fastcall Win81::AdjustDesktopScaleFactorForOverride(
   v6 = (unsigned int)this;
   if ( (unsigned int)(a3.cx + 4) > 8 )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3, a4);
     WdLogGlobalForLineNumber = 464;
     DxgkLogInternalTriageEvent(
       0LL,

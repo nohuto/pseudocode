@@ -87,7 +87,7 @@ __int64 __fastcall EfspConstructNewPfileHeader(
   {
     goto LABEL_28;
   }
-  EfsStreamInfo = EfspAquirePFileStream((_DWORD *)a1, &Src);
+  EfsStreamInfo = EfspAquirePFileStream((UUID *)a1, &Src);
   if ( EfsStreamInfo < 0 )
   {
     goto LABEL_28;

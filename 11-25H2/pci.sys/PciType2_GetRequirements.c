@@ -46,7 +46,7 @@ __int64 __fastcall PciType2_GetRequirements(__int64 a1, char *a2)
   memset(a2, 0, 0x1A0uLL);
   PciProbeDeviceConfig(a1, (unsigned __int8 *)&v32[4], &v32[24], 0x10u, 4u);
   PciProbeDeviceConfig(a1, (unsigned __int8 *)&v32[7], &v32[27], 0x1Cu, 0x20u);
-  result = PciRequirementFromBar(v32[24], 0, (__int64)(a2 + 192), 0LL);
+  result = PciRequirementFromBar(v32[24], 0, (_IO_RESOURCE_DESCRIPTOR *)a2 + 6, 0LL);
   v34 = result;
   if ( (int)result < 0 )
   {

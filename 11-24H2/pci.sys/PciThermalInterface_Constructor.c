@@ -27,10 +27,14 @@ __int64 __fastcall PciThermalInterface_Constructor(__int64 a1, __int64 a2, __int
   *(_QWORD *)(a5 + 8) = a1;
   *(_WORD *)a5 = a4;
   *(_WORD *)(a5 + 2) = a3;
-  PciGetDriverProxyEndpoint((_QWORD *)(a5 + 16), (__int64)PciRefDereferenceNoop);
-  PciGetDriverProxyEndpoint((_QWORD *)(v6 + 24), v7);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+    (__int64)PciRefDereferenceNoop);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v6 + 24), v7);
   *(_QWORD *)(v8 + 40) = 0LL;
   *(_DWORD *)(v8 + 32) = 2;
-  PciGetDriverProxyEndpoint((_QWORD *)(v8 + 48), (__int64)PciThermalInterfacePassiveCoolingCallback);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v8 + 48),
+    (__int64)PciThermalInterfacePassiveCoolingCallback);
   return 0LL;
 }

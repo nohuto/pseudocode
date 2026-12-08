@@ -19,7 +19,7 @@ __int64 __fastcall Windows::Internal::Details::CreateGitHelper<Windows::Foundati
   HRESULT AgileReference; // edi
   __int64 *v9; // rax
   IAgileReference **v10; // rdi
-  __int64 v11; // rcx
+  struct IUnknown v11; // rcx
   char v12; // [rsp+20h] [rbp-28h] BYREF
   __int64 v13; // [rsp+58h] [rbp+10h] BYREF
   __int64 *v14; // [rsp+60h] [rbp+18h] BYREF
@@ -48,7 +48,7 @@ __int64 __fastcall Windows::Internal::Details::CreateGitHelper<Windows::Foundati
   v10 = (IAgileReference **)v9;
   if ( pUnk )
   {
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v9);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)v9);
     AgileReference = RoGetAgileReference(AGILEREFERENCE_DEFAULT, &GUID_26b3f929_7275_5554_8092_5102d037ae06, pUnk, v10);
     if ( AgileReference < 0 )
     {
@@ -57,11 +57,11 @@ __int64 __fastcall Windows::Internal::Details::CreateGitHelper<Windows::Foundati
   }
   else
   {
-    v11 = *v9;
+    v11.lpVtbl = (IUnknownVtbl *)*v9;
     *v9 = 0LL;
-    if ( v11 )
+    if ( v11.lpVtbl )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+      (*((void (__fastcall **)(struct IUnknown))v11.lpVtbl->QueryInterface + 2))(v11);
     }
   }
   AgileReference = (*(__int64 (__fastcall **)(__int64 *, GUID *, _QWORD *))*v5)(

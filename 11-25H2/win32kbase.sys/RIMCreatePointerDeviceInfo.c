@@ -59,7 +59,7 @@ __int64 __fastcall RIMCreatePointerDeviceInfo(
   __int64 v21; // rcx
   __int64 v22; // r8
   __int64 v23; // r9
-  __int16 Usage; // cx
+  USAGE Usage; // cx
   __int64 v25; // r8
   __int64 v26; // rcx
   BOOL v27; // r15d
@@ -67,138 +67,135 @@ __int64 __fastcall RIMCreatePointerDeviceInfo(
   __int64 v29; // rcx
   __int64 v30; // r8
   __int64 v31; // rdx
-  __int64 v32; // r8
-  WPP_TRACE_CONTROL_BLOCK *v33; // rcx
-  char v34; // si
-  char v35; // r14
-  __int64 v36; // rax
-  _HIDP_PREPARSED_DATA *v37; // r14
+  WPP_TRACE_CONTROL_BLOCK *v32; // rcx
+  char v33; // si
+  char v34; // r14
+  __int64 v35; // rax
+  _HIDP_PREPARSED_DATA *v36; // r14
   NTSTATUS SpecificValueCaps; // eax
-  __int64 v39; // r8
-  int v40; // r14d
-  int v41; // esi
-  int v42; // edx
-  __int64 v43; // rcx
-  __int64 v44; // r8
-  __int64 v45; // r9
-  int v46; // ecx
-  int v47; // edx
-  __int64 v48; // rcx
-  __int64 v49; // r8
-  __int64 v50; // r9
-  int v51; // edx
-  __int64 v52; // rcx
-  __int64 v53; // r8
-  __int64 v54; // r9
-  __int64 v55; // rcx
-  _DWORD *v56; // rax
-  _HIDP_PREPARSED_DATA *v57; // r13
-  _HIDP_VALUE_CAPS *v58; // r15
-  __int64 v59; // rdx
-  __int64 v60; // r8
-  char v61; // si
-  char v62; // r13
-  __int64 v63; // rax
-  unsigned int v64; // r10d
-  __int64 v65; // r8
-  _HIDP_VALUE_CAPS *v66; // rdx
-  unsigned int v67; // r9d
-  __int64 v68; // rcx
-  __int64 v69; // xmm0_8
-  unsigned int v70; // edx
-  unsigned int v71; // r13d
-  __int64 v72; // r8
-  USAGE v73; // cx
-  __int64 v74; // r10
-  __int64 v75; // r8
-  __int64 v76; // r9
+  __int64 v38; // r8
+  int v39; // r14d
+  int v40; // esi
+  int v41; // edx
+  __int64 v42; // rcx
+  __int64 v43; // r8
+  __int64 v44; // r9
+  int v45; // ecx
+  int v46; // edx
+  __int64 v47; // rcx
+  __int64 v48; // r8
+  __int64 v49; // r9
+  int v50; // edx
+  __int64 v51; // rcx
+  __int64 v52; // r8
+  __int64 v53; // r9
+  __int64 v54; // rcx
+  _DWORD *v55; // rax
+  _HIDP_PREPARSED_DATA *v56; // r13
+  _HIDP_VALUE_CAPS *v57; // r15
+  __int64 v58; // rdx
+  char v59; // si
+  char v60; // r13
+  __int64 v61; // rax
+  unsigned int v62; // r10d
+  __int64 v63; // r8
+  _HIDP_VALUE_CAPS *v64; // rdx
+  unsigned int v65; // r9d
+  __int64 v66; // rcx
+  __int64 v67; // xmm0_8
+  unsigned int v68; // edx
+  unsigned int v69; // r13d
+  __int64 v70; // r8
+  USAGE v71; // cx
+  __int64 v72; // r10
+  __int64 v73; // r8
+  __int64 v74; // r9
   __int16 UsageMin; // dx
-  __int128 v78; // xmm1
-  __int128 v79; // xmm0
-  __m128i v80; // xmm1
-  __m128i v81; // xmm5
-  __int128 v82; // xmm2
-  __int128 v83; // xmm3
-  __int128 v84; // xmm4
-  __m128i v85; // xmm5
-  __int128 v86; // xmm2
-  __int128 v87; // xmm3
-  __int128 v88; // xmm4
-  int v89; // r10d
-  int v90; // eax
-  struct _HIDP_CAPS *v91; // r13
-  __int64 v92; // xmm0_8
-  __int64 v93; // rdx
-  char v94; // r12
-  __int64 v95; // rax
-  int v96; // eax
-  _HIDP_PREPARSED_DATA *v97; // r12
-  __int64 v98; // r8
-  __int64 v99; // r9
-  char v100; // r12
-  __int64 v101; // rax
-  __int64 v102; // rdx
-  __int64 v103; // xmm0_8
-  int v104; // edx
-  __int64 v105; // rcx
-  __int64 v106; // r8
-  __int64 v107; // r9
-  int v108; // edx
-  const wchar_t *v109; // rax
-  __int64 v110; // rcx
-  __int64 v111; // r8
-  __int64 v112; // r9
-  int v113; // edx
-  int v114; // eax
-  __int64 v115; // rcx
-  __int64 v116; // rdx
-  __int64 *v117; // rax
-  __int64 v118; // rcx
-  __int64 v119; // rcx
-  __int64 **v120; // rdx
-  _DEVICE_OBJECT *v121; // rcx
-  __int64 v122; // rdx
-  __int64 v123; // r8
-  char v124; // bl
-  char v125; // di
-  __int64 v126; // rax
+  __int128 v76; // xmm1
+  __int128 v77; // xmm0
+  __m128i v78; // xmm1
+  __m128i v79; // xmm5
+  __int128 v80; // xmm2
+  __int128 v81; // xmm3
+  __int128 v82; // xmm4
+  __m128i v83; // xmm5
+  __int128 v84; // xmm2
+  __int128 v85; // xmm3
+  __int128 v86; // xmm4
+  int v87; // r10d
+  int v88; // eax
+  struct _HIDP_CAPS *v89; // r13
+  __int64 v90; // xmm0_8
+  __int64 v91; // rdx
+  char v92; // r12
+  __int64 v93; // rax
+  int v94; // eax
+  _HIDP_PREPARSED_DATA *v95; // r12
+  __int64 v96; // r8
+  __int64 v97; // r9
+  char v98; // r12
+  __int64 v99; // rax
+  __int64 v100; // rdx
+  __int64 v101; // xmm0_8
+  int v102; // edx
+  __int64 v103; // rcx
+  __int64 v104; // r8
+  __int64 v105; // r9
+  int v106; // edx
+  const wchar_t *v107; // rax
+  __int64 v108; // rcx
+  __int64 v109; // r8
+  __int64 v110; // r9
+  int v111; // edx
+  int v112; // eax
+  __int64 v113; // rcx
+  __int64 v114; // rdx
+  __int64 *v115; // rax
+  __int64 v116; // rcx
+  __int64 v117; // rcx
+  __int64 **v118; // rdx
+  _DEVICE_OBJECT *v119; // rcx
+  __int64 v120; // rdx
+  char v121; // bl
+  char v122; // di
+  __int64 v123; // rax
   USHORT ValueCapsLength[2]; // [rsp+40h] [rbp-C0h] BYREF
-  USHORT v128; // [rsp+44h] [rbp-BCh] BYREF
-  int v129; // [rsp+48h] [rbp-B8h]
-  _FILE_OBJECT *v130; // [rsp+50h] [rbp-B0h] BYREF
-  const WCHAR *v131; // [rsp+58h] [rbp-A8h] BYREF
-  USAGE v132; // [rsp+60h] [rbp-A0h]
-  UNICODE_STRING v133; // [rsp+70h] [rbp-90h] BYREF
+  USHORT v125; // [rsp+44h] [rbp-BCh] BYREF
+  int v126; // [rsp+48h] [rbp-B8h]
+  _FILE_OBJECT *v127; // [rsp+50h] [rbp-B0h] BYREF
+  const WCHAR *v128; // [rsp+58h] [rbp-A8h] BYREF
+  USAGE v129; // [rsp+60h] [rbp-A0h]
+  UNICODE_STRING v130; // [rsp+70h] [rbp-90h] BYREF
   PHIDP_PREPARSED_DATA PreparsedData; // [rsp+80h] [rbp-80h]
-  const WCHAR *v135; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v136; // [rsp+90h] [rbp-70h]
-  const WCHAR *v137; // [rsp+98h] [rbp-68h] BYREF
-  int v138; // [rsp+A0h] [rbp-60h]
-  int v139; // [rsp+A4h] [rbp-5Ch]
-  struct _HIDP_CAPS *v140; // [rsp+A8h] [rbp-58h]
-  _DEVICE_OBJECT *v141; // [rsp+B0h] [rbp-50h]
-  __int128 v142; // [rsp+C0h] [rbp-40h] BYREF
-  __int128 v143; // [rsp+D0h] [rbp-30h]
-  __int128 v144; // [rsp+E0h] [rbp-20h]
-  __m128i v145; // [rsp+F0h] [rbp-10h]
-  __int64 v146; // [rsp+100h] [rbp+0h]
+  const WCHAR *v132; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v133; // [rsp+90h] [rbp-70h]
+  const WCHAR *v134; // [rsp+98h] [rbp-68h] BYREF
+  int v135; // [rsp+A0h] [rbp-60h]
+  int v136; // [rsp+A4h] [rbp-5Ch]
+  struct _HIDP_CAPS *v137; // [rsp+A8h] [rbp-58h]
+  _DEVICE_OBJECT *v138; // [rsp+B0h] [rbp-50h]
+  __int128 v139; // [rsp+C0h] [rbp-40h] BYREF
+  __int128 v140; // [rsp+D0h] [rbp-30h]
+  __int128 v141; // [rsp+E0h] [rbp-20h]
+  __m128i v142; // [rsp+F0h] [rbp-10h]
+  __int64 v143; // [rsp+100h] [rbp+0h]
   _HIDP_VALUE_CAPS ValueCaps; // [rsp+110h] [rbp+10h] BYREF
-  _HIDP_VALUE_CAPS v148[2]; // [rsp+160h] [rbp+60h] BYREF
+  _HIDP_VALUE_CAPS v145[2]; // [rsp+160h] [rbp+60h] BYREF
 
   v7 = a3;
   v9 = a1;
-  v138 = -1;
-  v139 = -1;
+  v135 = -1;
+  v136 = -1;
   PreparsedData = a3;
-  v136 = a1;
-  v141 = a5;
-  v130 = a6;
-  v131 = a7;
+  v133 = a1;
+  v138 = a5;
+  v127 = a6;
+  v128 = a7;
   ValueCapsLength[0] = 0;
-  v140 = a4;
-  memset(v148, 0, sizeof(v148));
-  v128 = 0;
-  v129 = 0;
+  v137 = a4;
+  memset(v145, 0, sizeof(v145));
+  v125 = 0;
+  v126 = 0;
   memset(&ValueCaps, 0, sizeof(ValueCaps));
   v11 = Win32AllocPoolZInitImpl(256LL, 0x518uLL, 1668313938LL);
   v12 = v11;
@@ -223,7 +220,7 @@ __int64 __fastcall RIMCreatePointerDeviceInfo(
     v18 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v17 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v16, &WPP_RECORDER_INITIALIZED);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v16);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v17,
@@ -237,29 +234,29 @@ __int64 __fastcall RIMCreatePointerDeviceInfo(
     if ( (unsigned int)dword_1402ADEC8 > 5 && tlgKeywordOn((__int64)&dword_1402ADEC8, 0x400000000000LL) )
     {
       v20 = *(_DWORD *)(a2 + 48);
-      v135 = L"Failed to retrieve productString";
-      v137 = *(const WCHAR **)(a2 + 200);
-      *(_QWORD *)&v133.Length = RimDeviceTypeToRimInputTypeString(a2, v20);
+      v132 = L"Failed to retrieve productString";
+      v134 = *(const WCHAR **)(a2 + 200);
+      *(_QWORD *)&v130.Length = RimDeviceTypeToRimInputTypeString(a2, v20);
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>>(
         v21,
         byte_140288B4E,
         v22,
         v23,
-        (const WCHAR **)&v133,
-        &v137,
-        &v135);
+        (const WCHAR **)&v130,
+        &v134,
+        &v132);
     }
     v7 = PreparsedData;
-    v9 = v136;
+    v9 = v133;
   }
   if ( (int)RIMGetDeviceLocationInfo(a5, a2 + 2144) < 0 )
   {
-    LODWORD(v135) = 0x20000;
+    LODWORD(v132) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 337);
   }
   Usage = a4->Usage;
-  v133 = *(UNICODE_STRING *)(v12 + 384);
-  if ( !RIMIsDeviceExcluded(Usage, &v133) )
+  v130 = *(UNICODE_STRING *)(v12 + 384);
+  if ( !RIMIsDeviceExcluded(Usage, &v130) )
   {
     v26 = *(unsigned int *)(v9 + 84);
     v27 = 1;
@@ -271,28 +268,28 @@ __int64 __fastcall RIMCreatePointerDeviceInfo(
         rimSetupPalmTelemetry(v9);
         if ( (int)RIMInitializeDeadzone(v29, v28, v30) < 0 )
         {
-          v33 = WPP_GLOBAL_Control;
+          v32 = WPP_GLOBAL_Control;
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (v31 = 1LL, (WPP_GLOBAL_Control->Flags[0] & 1) == 0)
-            || (v34 = 1, WPP_GLOBAL_Control->Level < 3u) )
+            || (v33 = 1, WPP_GLOBAL_Control->Level < 3u) )
           {
-            v34 = 0;
+            v33 = 0;
           }
-          v35 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-          if ( v34 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          v34 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+          if ( v33 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            v36 = W32GetUserSessionState(WPP_GLOBAL_Control, v31, v32);
+            v35 = W32GetUserSessionState(WPP_GLOBAL_Control, v31);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
+              v33,
               v34,
-              v35,
-              *(void **)(v36 + 20520),
+              *(void **)(v35 + 20520),
               3u,
               1u,
               0xFu,
               &WPP_43b59f1f40aa3fa7549b5018f057b1dc_Traceguids);
           }
-          *(_DWORD *)(W32GetUserSessionState(v33, v31, v32) + 236) = 1;
+          *(_DWORD *)(W32GetUserSessionState(v32, v31) + 236) = 1;
         }
         goto LABEL_29;
       }
@@ -310,38 +307,38 @@ __int64 __fastcall RIMCreatePointerDeviceInfo(
         goto LABEL_29;
       }
 LABEL_63:
-      v40 = -1073741808;
+      v39 = -1073741808;
 LABEL_64:
       if ( *(_QWORD *)(v12 + 800) )
       {
-        v129 = 0x20000;
+        v126 = 0x20000;
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 884);
       }
-      RIMFreePointerDevice(v136, v12);
-      return (unsigned int)v40;
+      RIMFreePointerDevice(v133, v12);
+      return (unsigned int)v39;
     }
     *(_DWORD *)(v12 + 24) = 1;
-    v40 = RIMAssignTouchType(v12, v7);
-    v41 = 0;
-    if ( v40 == -1073741668 )
+    v39 = RIMAssignTouchType(v12, v7);
+    v40 = 0;
+    if ( v39 == -1073741668 )
     {
       goto LABEL_166;
     }
     if ( a4->Usage == 5 )
     {
-      v129 = *(_DWORD *)(v12 + 24);
+      v126 = *(_DWORD *)(v12 + 24);
       *(_DWORD *)(v12 + 24) = 7;
     }
-    v46 = *(_DWORD *)(v136 + 84);
-    if ( (v46 & 4) != 0 && (unsigned int)(*(_DWORD *)(v12 + 24) - 5) <= 1 )
+    v45 = *(_DWORD *)(v133 + 84);
+    if ( (v45 & 4) != 0 && (unsigned int)(*(_DWORD *)(v12 + 24) - 5) <= 1 )
     {
       v27 = 0;
     }
-    if ( (v46 & 8) != 0 && *(_DWORD *)(v12 + 24) == 7 )
+    if ( (v45 & 8) != 0 && *(_DWORD *)(v12 + 24) == 7 )
     {
       v27 = 0;
     }
-    if ( ((v46 & 0x10) == 0 || (unsigned int)(*(_DWORD *)(v12 + 24) - 1) > 3) && v27 )
+    if ( ((v45 & 0x10) == 0 || (unsigned int)(*(_DWORD *)(v12 + 24) - 1) > 3) && v27 )
     {
 LABEL_59:
       if ( !v27 )
@@ -350,292 +347,292 @@ LABEL_59:
       }
       goto LABEL_63;
     }
-    v40 = RIMGetMaxCountFeatureDetails((struct RIMDEV *)a2, v136, v12, PreparsedData, a4, v141, v130);
-    if ( v40 == -1073741668 )
+    v39 = RIMGetMaxCountFeatureDetails((struct RIMDEV *)a2, v133, v12, PreparsedData, a4, v138, v127);
+    if ( v39 == -1073741668 )
     {
       if ( (unsigned int)dword_1402ADEC8 > 5 && tlgKeywordOn((__int64)&dword_1402ADEC8, 0x400000000000LL) )
       {
-        v47 = *(_DWORD *)(a2 + 48);
-        *(_QWORD *)&v133.Length = L"Failed to get max count feature details";
-        v131 = *(const WCHAR **)(a2 + 200);
-        v130 = (_FILE_OBJECT *)RimDeviceTypeToRimInputTypeString(a2, v47);
+        v46 = *(_DWORD *)(a2 + 48);
+        *(_QWORD *)&v130.Length = L"Failed to get max count feature details";
+        v128 = *(const WCHAR **)(a2 + 200);
+        v127 = (_FILE_OBJECT *)RimDeviceTypeToRimInputTypeString(a2, v46);
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>>(
-          v48,
+          v47,
           byte_140288B4E,
+          v48,
           v49,
-          v50,
-          (const WCHAR **)&v130,
-          &v131,
-          (const WCHAR **)&v133);
+          (const WCHAR **)&v127,
+          &v128,
+          (const WCHAR **)&v130);
       }
       goto LABEL_64;
     }
   }
 LABEL_29:
   ValueCapsLength[0] = 1;
-  v37 = PreparsedData;
+  v36 = PreparsedData;
   if ( HidP_GetSpecificValueCaps(HidP_Input, 0xDu, 0, 0x56u, &ValueCaps, ValueCapsLength, PreparsedData) >= 0 )
   {
     if ( ValueCaps.LogicalMin >= ValueCaps.LogicalMax || ValueCaps.LogicalMin < 0 || ValueCaps.LogicalMax < 0xFFFF )
     {
       if ( (unsigned int)dword_1402ADEC8 > 5 && tlgKeywordOn((__int64)&dword_1402ADEC8, 0x400000000000LL) )
       {
-        v51 = *(_DWORD *)(a2 + 48);
-        *(_QWORD *)&v133.Length = L"Bad ScanTime minimum";
-        v131 = *(const WCHAR **)(a2 + 200);
-        v130 = (_FILE_OBJECT *)RimDeviceTypeToRimInputTypeString(a2, v51);
+        v50 = *(_DWORD *)(a2 + 48);
+        *(_QWORD *)&v130.Length = L"Bad ScanTime minimum";
+        v128 = *(const WCHAR **)(a2 + 200);
+        v127 = (_FILE_OBJECT *)RimDeviceTypeToRimInputTypeString(a2, v50);
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>>(
-          v52,
+          v51,
           byte_140288B4E,
+          v52,
           v53,
-          v54,
-          (const WCHAR **)&v130,
-          &v131,
-          (const WCHAR **)&v133);
+          (const WCHAR **)&v127,
+          &v128,
+          (const WCHAR **)&v130);
       }
-      v40 = -1073741668;
+      v39 = -1073741668;
       goto LABEL_64;
     }
     *(_DWORD *)(v12 + 368) |= 0x80u;
     *(_DWORD *)(v12 + 904) = ValueCaps.LogicalMax;
   }
   ValueCapsLength[0] = 0;
-  SpecificValueCaps = HidP_GetSpecificValueCaps(HidP_Input, 0, *(_WORD *)(v12 + 792), 0, 0LL, ValueCapsLength, v37);
-  v40 = SpecificValueCaps;
+  SpecificValueCaps = HidP_GetSpecificValueCaps(HidP_Input, 0, *(_WORD *)(v12 + 792), 0, 0LL, ValueCapsLength, v36);
+  v39 = SpecificValueCaps;
   if ( !SpecificValueCaps || SpecificValueCaps == -1072627705 )
   {
-    v55 = 6LL;
-    v56 = (_DWORD *)(v12 + 32);
+    v54 = 6LL;
+    v55 = (_DWORD *)(v12 + 32);
     do
     {
-      *v56 = -1;
-      v56 += 4;
-      --v55;
+      *v55 = -1;
+      v55 += 4;
+      --v54;
     }
-    while ( v55 );
-    v41 = 0;
+    while ( v54 );
+    v40 = 0;
     if ( (int)RIMCmAllocPointerDeviceContacts(v12, 0x78707352u) < 0 )
     {
       goto LABEL_166;
     }
     if ( (*(_DWORD *)(v12 + 368) & 2) != 0 )
     {
-      v57 = PreparsedData;
+      v56 = PreparsedData;
       if ( *(_WORD *)(*(_QWORD *)(v12 + 776) + 8LL) )
       {
-        v128 = 2;
-        v40 = HidP_GetSpecificValueCaps(
+        v125 = 2;
+        v39 = HidP_GetSpecificValueCaps(
                 HidP_Input,
                 0,
                 *(_WORD *)(*(_QWORD *)(v12 + 776) + 8LL),
                 0,
-                v148,
-                &v128,
+                v145,
+                &v125,
                 PreparsedData);
-        if ( v40 < 0 )
+        if ( v39 < 0 )
         {
-          v40 = -1073741668;
+          v39 = -1073741668;
           goto LABEL_64;
         }
       }
     }
     else
     {
-      v57 = PreparsedData;
+      v56 = PreparsedData;
     }
-    LODWORD(v135) = ValueCapsLength[0] + v128;
-    v58 = (_HIDP_VALUE_CAPS *)Win32AllocPoolZInitImpl(256LL, 72LL * (unsigned int)v135, 2020635474LL);
-    v41 = 0;
-    if ( !v58 )
+    LODWORD(v132) = ValueCapsLength[0] + v125;
+    v57 = (_HIDP_VALUE_CAPS *)Win32AllocPoolZInitImpl(256LL, 72LL * (unsigned int)v132, 2020635474LL);
+    v40 = 0;
+    if ( !v57 )
     {
       goto LABEL_166;
     }
-    v40 = HidP_GetSpecificValueCaps(HidP_Input, 0, *(_WORD *)(v12 + 792), 0, v58, ValueCapsLength, v57);
-    if ( v40 < 0 )
+    v39 = HidP_GetSpecificValueCaps(HidP_Input, 0, *(_WORD *)(v12 + 792), 0, v57, ValueCapsLength, v56);
+    if ( v39 < 0 )
     {
       goto LABEL_165;
     }
-    if ( (*(_DWORD *)(v12 + 368) & 2) == 0 && !RIMGetPropertyCount(v12, *(_WORD *)(v12 + 792), ValueCapsLength[0], v57) )
+    if ( (*(_DWORD *)(v12 + 368) & 2) == 0 && !RIMGetPropertyCount(v12, *(_WORD *)(v12 + 792), ValueCapsLength[0], v56) )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-        || (v59 = 1LL, (WPP_GLOBAL_Control->Flags[0] & 1) == 0)
-        || (v61 = 1, WPP_GLOBAL_Control->Level < 3u) )
+        || (v58 = 1LL, (WPP_GLOBAL_Control->Flags[0] & 1) == 0)
+        || (v59 = 1, WPP_GLOBAL_Control->Level < 3u) )
       {
-        v61 = 0;
+        v59 = 0;
       }
-      v62 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-      if ( v61 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      v60 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      if ( v59 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v63 = W32GetUserSessionState(WPP_GLOBAL_Control, v59, v60);
+        v61 = W32GetUserSessionState(WPP_GLOBAL_Control, v58);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v61,
-          v62,
-          *(void **)(v63 + 20520),
+          v59,
+          v60,
+          *(void **)(v61 + 20520),
           3u,
           1u,
           0x10u,
           &WPP_43b59f1f40aa3fa7549b5018f057b1dc_Traceguids);
       }
     }
-    v64 = (unsigned int)v135;
-    if ( v128 )
+    v62 = (unsigned int)v132;
+    if ( v125 )
     {
-      v65 = ValueCapsLength[0];
-      v66 = v148;
-      v67 = 0;
+      v63 = ValueCapsLength[0];
+      v64 = v145;
+      v65 = 0;
       do
       {
-        if ( (unsigned int)v65 >= v64 )
+        if ( (unsigned int)v63 >= v62 )
         {
           break;
         }
-        v68 = v65;
-        ++v67;
-        v65 = (unsigned int)(v65 + 1);
-        *(_OWORD *)&v58[v68].UsagePage = *(_OWORD *)&v66->UsagePage;
-        *(_OWORD *)&v58[v68].HasNull = *(_OWORD *)&v66->HasNull;
-        *(_OWORD *)&v58[v68].UnitsExp = *(_OWORD *)&v66->UnitsExp;
-        *(_OWORD *)&v58[v68].PhysicalMin = *(_OWORD *)&v66->PhysicalMin;
-        v69 = *(_QWORD *)&v66->NotRange.DesignatorIndex;
-        ++v66;
-        *(_QWORD *)&v58[v68].NotRange.DesignatorIndex = v69;
+        v66 = v63;
+        ++v65;
+        v63 = (unsigned int)(v63 + 1);
+        *(_OWORD *)&v57[v66].UsagePage = *(_OWORD *)&v64->UsagePage;
+        *(_OWORD *)&v57[v66].HasNull = *(_OWORD *)&v64->HasNull;
+        *(_OWORD *)&v57[v66].UnitsExp = *(_OWORD *)&v64->UnitsExp;
+        *(_OWORD *)&v57[v66].PhysicalMin = *(_OWORD *)&v64->PhysicalMin;
+        v67 = *(_QWORD *)&v64->NotRange.DesignatorIndex;
+        ++v64;
+        *(_QWORD *)&v57[v66].NotRange.DesignatorIndex = v67;
       }
-      while ( v67 < 2 );
+      while ( v65 < 2 );
     }
-    v70 = 0;
-    v71 = 0;
-    LODWORD(v137) = 0;
+    v68 = 0;
+    v69 = 0;
+    LODWORD(v134) = 0;
     while ( 1 )
     {
-      v72 = 4LL;
-      if ( v71 >= v64 || v70 >= 6 )
+      v70 = 4LL;
+      if ( v69 >= v62 || v68 >= 6 )
       {
         break;
       }
-      if ( *(_DWORD *)(v12 + 24) == 4 && !v58[v71].HasNull )
+      if ( *(_DWORD *)(v12 + 24) == 4 && !v57[v69].HasNull )
       {
-        v40 = -1073741668;
+        v39 = -1073741668;
         break;
       }
-      v73 = v140->Usage;
-      v132 = v73;
-      if ( v73 == 2 )
+      v71 = v137->Usage;
+      v129 = v71;
+      if ( v71 == 2 )
       {
-        v73 = 1;
-        v132 = 1;
+        v71 = 1;
+        v129 = 1;
       }
-      if ( (unsigned int)RIMIsEssentialUsage(v58[v71].UsagePage, v58[v71].Range.UsageMin, v73) )
+      if ( (unsigned int)RIMIsEssentialUsage(v57[v69].UsagePage, v57[v69].Range.UsageMin, v71) )
       {
-        v74 = (unsigned int)v137;
-        v75 = 60LL * (unsigned int)v137;
-        v76 = 16LL * (unsigned int)v137;
-        *(_WORD *)(v75 + v12 + 416) = v58[v71].UsagePage;
-        *(_WORD *)(v75 + v12 + 428) = v58[v71].Range.UsageMin;
-        *(_DWORD *)(60 * (v74 + 7) + v12) = v58[v71].ReportID;
-        *(_WORD *)(v75 + v12 + 426) = v58[v71].LinkUsagePage;
-        *(_DWORD *)(v75 + v12 + 432) = v58[v71].HasNull;
-        *(_DWORD *)(v75 + v12 + 448) = v58[v71].LogicalMin;
-        *(_DWORD *)(v75 + v12 + 452) = v58[v71].LogicalMax;
-        *(_DWORD *)(v75 + v12 + 456) = v58[v71].PhysicalMin;
-        *(_DWORD *)(v75 + v12 + 460) = v58[v71].PhysicalMax;
-        *(_WORD *)(v75 + v12 + 472) = v58[v71].BitSize;
-        LOWORD(v75) = v132;
-        *(_DWORD *)(v12 + 16 * (v74 + 2)) = v74;
-        *(_WORD *)(v76 + v12 + 28) = v58[v71].UsagePage;
-        *(_WORD *)(v76 + v12 + 30) = v58[v71].Range.UsageMin;
-        UsageMin = v58[v71].Range.UsageMin;
-        v78 = *(_OWORD *)&v58[v71].HasNull;
-        v142 = *(_OWORD *)&v58[v71].UsagePage;
-        v79 = *(_OWORD *)&v58[v71].UnitsExp;
-        v143 = v78;
-        v80 = *(__m128i *)&v58[v71].PhysicalMin;
-        v144 = v79;
-        v146 = *(_QWORD *)&v58[v71].NotRange.DesignatorIndex;
-        v145 = v80;
-        RIMRetrieveNormalizationRange(v142, UsageMin, v75, (__int64)&v142, (_QWORD *)(v12 + v76 + 36));
-        LODWORD(v137) = (_DWORD)v137 + 1;
-        if ( v58[v71].Range.UsageMin == 48 && v58[v71].UsagePage == 1 )
+        v72 = (unsigned int)v134;
+        v73 = 60LL * (unsigned int)v134;
+        v74 = 16LL * (unsigned int)v134;
+        *(_WORD *)(v73 + v12 + 416) = v57[v69].UsagePage;
+        *(_WORD *)(v73 + v12 + 428) = v57[v69].Range.UsageMin;
+        *(_DWORD *)(60 * (v72 + 7) + v12) = v57[v69].ReportID;
+        *(_WORD *)(v73 + v12 + 426) = v57[v69].LinkUsagePage;
+        *(_DWORD *)(v73 + v12 + 432) = v57[v69].HasNull;
+        *(_DWORD *)(v73 + v12 + 448) = v57[v69].LogicalMin;
+        *(_DWORD *)(v73 + v12 + 452) = v57[v69].LogicalMax;
+        *(_DWORD *)(v73 + v12 + 456) = v57[v69].PhysicalMin;
+        *(_DWORD *)(v73 + v12 + 460) = v57[v69].PhysicalMax;
+        *(_WORD *)(v73 + v12 + 472) = v57[v69].BitSize;
+        LOWORD(v73) = v129;
+        *(_DWORD *)(v12 + 16 * (v72 + 2)) = v72;
+        *(_WORD *)(v74 + v12 + 28) = v57[v69].UsagePage;
+        *(_WORD *)(v74 + v12 + 30) = v57[v69].Range.UsageMin;
+        UsageMin = v57[v69].Range.UsageMin;
+        v76 = *(_OWORD *)&v57[v69].HasNull;
+        v139 = *(_OWORD *)&v57[v69].UsagePage;
+        v77 = *(_OWORD *)&v57[v69].UnitsExp;
+        v140 = v76;
+        v78 = *(__m128i *)&v57[v69].PhysicalMin;
+        v141 = v77;
+        v143 = *(_QWORD *)&v57[v69].NotRange.DesignatorIndex;
+        v142 = v78;
+        RIMRetrieveNormalizationRange(v139, UsageMin, v73, (__int64)&v139, (_QWORD *)(v12 + v74 + 36));
+        LODWORD(v134) = (_DWORD)v134 + 1;
+        if ( v57[v69].Range.UsageMin == 48 && v57[v69].UsagePage == 1 )
         {
-          v81 = *(__m128i *)&v58[v71].PhysicalMin;
-          v138 = v71;
-          v82 = *(_OWORD *)&v58[v71].UsagePage;
-          v83 = *(_OWORD *)&v58[v71].HasNull;
-          v84 = *(_OWORD *)&v58[v71].UnitsExp;
-          v146 = *(_QWORD *)&v58[v71].NotRange.DesignatorIndex;
-          v142 = v82;
-          v143 = v83;
-          v144 = v84;
-          v145 = v81;
+          v79 = *(__m128i *)&v57[v69].PhysicalMin;
+          v135 = v69;
+          v80 = *(_OWORD *)&v57[v69].UsagePage;
+          v81 = *(_OWORD *)&v57[v69].HasNull;
+          v82 = *(_OWORD *)&v57[v69].UnitsExp;
+          v143 = *(_QWORD *)&v57[v69].NotRange.DesignatorIndex;
+          v139 = v80;
+          v140 = v81;
+          v141 = v82;
+          v142 = v79;
           *(_DWORD *)(v12 + 148) = RIMComputeSpecificHighMetricValue(
-                                     _mm_cvtsi128_si32(_mm_srli_si128(v81, 4)) - _mm_cvtsi128_si32(v81),
-                                     (__int64)&v142)
+                                     _mm_cvtsi128_si32(_mm_srli_si128(v79, 4)) - _mm_cvtsi128_si32(v79),
+                                     (__int64)&v139)
                                  + 1;
-          *(_DWORD *)(v12 + 124) = v58[v71].LogicalMin;
-          *(_DWORD *)(v12 + 132) = v58[v71].LogicalMax + 1;
+          *(_DWORD *)(v12 + 124) = v57[v69].LogicalMin;
+          *(_DWORD *)(v12 + 132) = v57[v69].LogicalMax + 1;
         }
-        if ( v58[v71].Range.UsageMin == 49 && v58[v71].UsagePage == 1 )
+        if ( v57[v69].Range.UsageMin == 49 && v57[v69].UsagePage == 1 )
         {
-          v85 = *(__m128i *)&v58[v71].PhysicalMin;
-          v139 = v71;
-          v86 = *(_OWORD *)&v58[v71].UsagePage;
-          v87 = *(_OWORD *)&v58[v71].HasNull;
-          v88 = *(_OWORD *)&v58[v71].UnitsExp;
-          v146 = *(_QWORD *)&v58[v71].NotRange.DesignatorIndex;
-          v142 = v86;
-          v143 = v87;
-          v144 = v88;
-          v145 = v85;
+          v83 = *(__m128i *)&v57[v69].PhysicalMin;
+          v136 = v69;
+          v84 = *(_OWORD *)&v57[v69].UsagePage;
+          v85 = *(_OWORD *)&v57[v69].HasNull;
+          v86 = *(_OWORD *)&v57[v69].UnitsExp;
+          v143 = *(_QWORD *)&v57[v69].NotRange.DesignatorIndex;
+          v139 = v84;
+          v140 = v85;
+          v141 = v86;
+          v142 = v83;
           *(_DWORD *)(v12 + 152) = RIMComputeSpecificHighMetricValue(
-                                     _mm_cvtsi128_si32(_mm_srli_si128(v85, 4)) - _mm_cvtsi128_si32(v85),
-                                     (__int64)&v142)
+                                     _mm_cvtsi128_si32(_mm_srli_si128(v83, 4)) - _mm_cvtsi128_si32(v83),
+                                     (__int64)&v139)
                                  + 1;
-          *(_DWORD *)(v12 + 128) = v58[v71].LogicalMin;
-          *(_DWORD *)(v12 + 136) = v58[v71].LogicalMax + 1;
+          *(_DWORD *)(v12 + 128) = v57[v69].LogicalMin;
+          *(_DWORD *)(v12 + 136) = v57[v69].LogicalMax + 1;
         }
-        RIMCheckPressureUsageStatus(v136, v12, v58[v71].UsagePage, v58[v71].Range.UsageMin, v132);
+        RIMCheckPressureUsageStatus(v133, v12, v57[v69].UsagePage, v57[v69].Range.UsageMin, v129);
       }
       else
       {
-        v89 = 1;
+        v87 = 1;
       }
-      v70 = (unsigned int)v137;
-      v71 += v89;
-      v64 = (unsigned int)v135;
+      v68 = (unsigned int)v134;
+      v69 += v87;
+      v62 = (unsigned int)v132;
     }
-    *(_DWORD *)(v12 + 788) = v70;
-    v41 = 0;
-    if ( v40 < 0 )
+    *(_DWORD *)(v12 + 788) = v68;
+    v40 = 0;
+    if ( v39 < 0 )
     {
 LABEL_165:
-      GreDeleteFastMutex((char *)v58);
+      GreDeleteFastMutex((char *)v57);
       goto LABEL_166;
     }
-    if ( v138 == -1 || v139 == -1 )
+    if ( v135 == -1 || v136 == -1 )
     {
       if ( (unsigned int)dword_1402ADEC8 <= 5 || !tlgKeywordOn((__int64)&dword_1402ADEC8, 0x400000000000LL) )
       {
         goto LABEL_161;
       }
-      v113 = *(_DWORD *)(a2 + 48);
-      *(_QWORD *)&v133.Length = L"coordinate usage missing";
-      v131 = *(const WCHAR **)(a2 + 200);
-      v109 = RimDeviceTypeToRimInputTypeString(a2, v113);
+      v111 = *(_DWORD *)(a2 + 48);
+      *(_QWORD *)&v130.Length = L"coordinate usage missing";
+      v128 = *(const WCHAR **)(a2 + 200);
+      v107 = RimDeviceTypeToRimInputTypeString(a2, v111);
     }
     else
     {
-      if ( v58[v138].LogicalMax != v58[v138].LogicalMin && v58[v139].LogicalMax != v58[v139].LogicalMin )
+      if ( v57[v135].LogicalMax != v57[v135].LogicalMin && v57[v136].LogicalMax != v57[v136].LogicalMin )
       {
-        v90 = *(_DWORD *)(v12 + 24);
-        v91 = v140;
-        if ( v90 == 7 )
+        v88 = *(_DWORD *)(v12 + 24);
+        v89 = v137;
+        if ( v88 == 7 )
         {
-          v103 = *(_QWORD *)v131;
-          LODWORD(v133.Buffer) = *((_DWORD *)v131 + 2);
-          *(_QWORD *)&v133.Length = v103;
-          if ( (int)RIMApiSetValidateDeviceSignature(v141, v130, PreparsedData, v140, v12, (__int64 *)&v133) < 0 )
+          v101 = *(_QWORD *)v128;
+          LODWORD(v130.Buffer) = *((_DWORD *)v128 + 2);
+          *(_QWORD *)&v130.Length = v101;
+          if ( (int)RIMApiSetValidateDeviceSignature(v138, v127, PreparsedData, v137, v12, &v130) < 0 )
           {
-            v40 = -1073741668;
+            v39 = -1073741668;
             if ( (unsigned int)dword_1402ADEC8 <= 5 || !tlgKeywordOn((__int64)&dword_1402ADEC8, 0x400000000000LL) )
             {
               goto LABEL_154;
@@ -643,31 +640,31 @@ LABEL_165:
             goto LABEL_153;
           }
         }
-        else if ( v90 != 6 && v140->Usage == 4 )
+        else if ( v88 != 6 && v137->Usage == 4 )
         {
-          v92 = *(_QWORD *)v131;
-          LODWORD(v133.Buffer) = *((_DWORD *)v131 + 2);
-          *(_QWORD *)&v133.Length = v92;
-          if ( (int)RIMApiSetValidateDeviceSignature(v141, v130, PreparsedData, v140, v12, (__int64 *)&v133) < 0 )
+          v90 = *(_QWORD *)v128;
+          LODWORD(v130.Buffer) = *((_DWORD *)v128 + 2);
+          *(_QWORD *)&v130.Length = v90;
+          if ( (int)RIMApiSetValidateDeviceSignature(v138, v127, PreparsedData, v137, v12, &v130) < 0 )
           {
-            v40 = -1073741668;
+            v39 = -1073741668;
             if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
             {
-              v93 = 1LL;
+              v91 = 1LL;
               if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 3u )
               {
-                LOBYTE(v41) = 1;
+                LOBYTE(v40) = 1;
               }
             }
-            v94 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-            if ( (_BYTE)v41 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+            v92 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+            if ( (_BYTE)v40 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
             {
-              v95 = W32GetUserSessionState(WPP_GLOBAL_Control, v93, v72);
+              v93 = W32GetUserSessionState(WPP_GLOBAL_Control, v91);
               WPP_RECORDER_AND_TRACE_SF_(
                 WPP_GLOBAL_Control->Logger,
-                v41,
-                v94,
-                *(void **)(v95 + 20520),
+                v40,
+                v92,
+                *(void **)(v93 + 20520),
                 3u,
                 1u,
                 0x11u,
@@ -678,70 +675,68 @@ LABEL_165:
               goto LABEL_154;
             }
 LABEL_153:
-            v104 = *(_DWORD *)(a2 + 48);
-            *(_QWORD *)&v133.Length = L"Failed to validate device signature";
-            v131 = *(const WCHAR **)(a2 + 200);
-            v130 = (_FILE_OBJECT *)RimDeviceTypeToRimInputTypeString(a2, v104);
+            v102 = *(_DWORD *)(a2 + 48);
+            *(_QWORD *)&v130.Length = L"Failed to validate device signature";
+            v128 = *(const WCHAR **)(a2 + 200);
+            v127 = (_FILE_OBJECT *)RimDeviceTypeToRimInputTypeString(a2, v102);
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>>(
-              v105,
+              v103,
               byte_140288B4E,
-              v106,
-              v107,
-              (const WCHAR **)&v130,
-              &v131,
-              (const WCHAR **)&v133);
+              v104,
+              v105,
+              (const WCHAR **)&v127,
+              &v128,
+              (const WCHAR **)&v130);
 LABEL_154:
-            v41 = 0;
+            v40 = 0;
             goto LABEL_165;
           }
-          v96 = *(_DWORD *)(v12 + 368);
-          if ( (v96 & 0x100) == 0 )
+          v94 = *(_DWORD *)(v12 + 368);
+          if ( (v94 & 0x100) == 0 )
           {
-            *(_DWORD *)(v12 + 368) = v96 & 0xFFFFFF7F;
+            *(_DWORD *)(v12 + 368) = v94 & 0xFFFFFF7F;
           }
         }
-        RIMPopulateExtendedPointerDeviceProperties(a2, v12, v72);
-        v97 = PreparsedData;
-        v40 = RIMGetDeviceButtons(v136, v12, PreparsedData, v91);
-        if ( v40 >= 0 )
+        RIMPopulateExtendedPointerDeviceProperties(a2, v12, v70);
+        v95 = PreparsedData;
+        v39 = RIMGetDeviceButtons(v133, v12, PreparsedData, v89);
+        if ( v39 >= 0 )
         {
           if ( *(_DWORD *)(v12 + 24) != 7 )
           {
-            v133 = *(UNICODE_STRING *)(a2 + 192);
-            ApiSetRetrieveCalibrationData(v12, (__int128 *)&v133, v98, v99);
+            v130 = *(UNICODE_STRING *)(a2 + 192);
+            ApiSetRetrieveCalibrationData(v12, (__int128 *)&v130, v96, v97);
           }
         }
         else
         {
-          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+            && WPP_GLOBAL_Control->Level >= 3u )
           {
-            v98 = 1LL;
-            if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 3u )
-            {
-              LOBYTE(v41) = 1;
-            }
+            LOBYTE(v40) = 1;
           }
-          v100 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-          if ( (_BYTE)v41 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          v98 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+          if ( (_BYTE)v40 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            v101 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, v98);
+            v99 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
-              v41,
-              v100,
-              *(void **)(v101 + 20520),
+              v40,
+              v98,
+              *(void **)(v99 + 20520),
               3u,
               1u,
               0x12u,
               &WPP_43b59f1f40aa3fa7549b5018f057b1dc_Traceguids);
           }
-          v97 = PreparsedData;
+          v95 = PreparsedData;
         }
-        v41 = 1;
-        if ( v91->UsagePage == 13
-          && v91->Usage == 2
-          && RIMIsInputUsagePresent(v97, 2LL, 0x5Bu)
-          && RIMIsInputUsagePresent(v97, v102, 0x91u) )
+        v40 = 1;
+        if ( v89->UsagePage == 13
+          && v89->Usage == 2
+          && RIMIsInputUsagePresent(v95, 2LL, 0x5Bu)
+          && RIMIsInputUsagePresent(v95, v100, 0x91u) )
         {
           *(_DWORD *)(v12 + 368) |= 0x8000u;
         }
@@ -750,109 +745,109 @@ LABEL_154:
       if ( (unsigned int)dword_1402ADEC8 <= 5 || !tlgKeywordOn((__int64)&dword_1402ADEC8, 0x400000000000LL) )
       {
 LABEL_161:
-        v40 = -1073741668;
+        v39 = -1073741668;
         goto LABEL_165;
       }
-      v108 = *(_DWORD *)(a2 + 48);
-      *(_QWORD *)&v133.Length = L"coordinate range invalid";
-      v131 = *(const WCHAR **)(a2 + 200);
-      v109 = RimDeviceTypeToRimInputTypeString(a2, v108);
+      v106 = *(_DWORD *)(a2 + 48);
+      *(_QWORD *)&v130.Length = L"coordinate range invalid";
+      v128 = *(const WCHAR **)(a2 + 200);
+      v107 = RimDeviceTypeToRimInputTypeString(a2, v106);
     }
-    v130 = (_FILE_OBJECT *)v109;
+    v127 = (_FILE_OBJECT *)v107;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>>(
-      v110,
+      v108,
       byte_140288B4E,
-      v111,
-      v112,
-      (const WCHAR **)&v130,
-      &v131,
-      (const WCHAR **)&v133);
+      v109,
+      v110,
+      (const WCHAR **)&v127,
+      &v128,
+      (const WCHAR **)&v130);
     goto LABEL_161;
   }
-  v41 = 0;
+  v40 = 0;
   if ( (unsigned int)dword_1402ADEC8 > 5 && tlgKeywordOn((__int64)&dword_1402ADEC8, 0x400000000000LL) )
   {
-    v42 = *(_DWORD *)(a2 + 48);
-    *(_QWORD *)&v133.Length = L"Coordinate usage missing";
-    v131 = *(const WCHAR **)(a2 + 200);
-    v130 = (_FILE_OBJECT *)RimDeviceTypeToRimInputTypeString(a2, v42);
+    v41 = *(_DWORD *)(a2 + 48);
+    *(_QWORD *)&v130.Length = L"Coordinate usage missing";
+    v128 = *(const WCHAR **)(a2 + 200);
+    v127 = (_FILE_OBJECT *)RimDeviceTypeToRimInputTypeString(a2, v41);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>>(
-      v43,
+      v42,
       byte_140288B4E,
+      v43,
       v44,
-      v45,
-      (const WCHAR **)&v130,
-      &v131,
-      (const WCHAR **)&v133);
+      (const WCHAR **)&v127,
+      &v128,
+      (const WCHAR **)&v130);
   }
 LABEL_166:
-  if ( v40 < 0 )
+  if ( v39 < 0 )
   {
     goto LABEL_64;
   }
   if ( *(_DWORD *)(v12 + 24) == 7 )
   {
-    v40 = RIMValidatePTPProperties(v129, (_DWORD *)v12, v39);
-    if ( v40 < 0 )
+    v39 = RIMValidatePTPProperties(v126, (_DWORD *)v12, v38);
+    if ( v39 < 0 )
     {
       goto LABEL_64;
     }
   }
-  v114 = *(_DWORD *)(a2 + 80);
+  v112 = *(_DWORD *)(a2 + 80);
   *(_DWORD *)(a2 + 184) |= 0x80u;
-  *(_DWORD *)(a2 + 80) = v114 ^ (v114 ^ v41) & 1;
+  *(_DWORD *)(a2 + 80) = v112 ^ (v112 ^ v40) & 1;
   if ( (unsigned int)(*(_DWORD *)(v12 + 24) - 1) <= 3 )
   {
-    v115 = v136;
-    *(_DWORD *)(v136 + 720) += *(_DWORD *)(v12 + 784);
+    v113 = v133;
+    *(_DWORD *)(v133 + 720) += *(_DWORD *)(v12 + 784);
     *(_DWORD *)(v12 + 368) |= 0x400u;
-    if ( *(_DWORD *)(v115 + 720) > 0xA00u )
+    if ( *(_DWORD *)(v113 + 720) > 0xA00u )
     {
-      v129 = 0x20000;
+      v126 = 0x20000;
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 865);
     }
   }
   *(_DWORD *)(v12 + 808) = 100;
-  v116 = ((unsigned __int64)(100 * gliQpcFreq.QuadPart) * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64;
-  v117 = (__int64 *)(v12 + 928);
-  *(_QWORD *)(v12 + 816) = (v116 + ((unsigned __int64)(100 * gliQpcFreq.QuadPart - v116) >> 1)) >> 9;
-  v118 = v136;
+  v114 = ((unsigned __int64)(100 * gliQpcFreq.QuadPart) * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64;
+  v115 = (__int64 *)(v12 + 928);
+  *(_QWORD *)(v12 + 816) = (v114 + ((unsigned __int64)(100 * gliQpcFreq.QuadPart - v114) >> 1)) >> 9;
+  v116 = v133;
   *(_QWORD *)(a2 + 480) = v12;
-  v119 = v118 + 432;
+  v117 = v116 + 432;
   *(_QWORD *)(v12 + 16) = a2;
-  v120 = *(__int64 ***)(v119 + 8);
-  if ( *v120 != (__int64 *)v119 )
+  v118 = *(__int64 ***)(v117 + 8);
+  if ( *v118 != (__int64 *)v117 )
   {
     __fastfail(3u);
   }
-  *v117 = v119;
-  *(_QWORD *)(v12 + 936) = v120;
-  *v120 = v117;
-  *(_QWORD *)(v119 + 8) = v117;
-  v121 = v141;
+  *v115 = v117;
+  *(_QWORD *)(v12 + 936) = v118;
+  *v118 = v115;
+  *(_QWORD *)(v117 + 8) = v115;
+  v119 = v138;
   *(_QWORD *)(v12 + 800) = -1LL;
-  if ( !(unsigned int)RIMGetDeviceParent(v121, a2, v39) )
+  if ( !(unsigned int)RIMGetDeviceParent(v119, a2, v38) )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-      || (v124 = 1, WPP_GLOBAL_Control->Level < 3u) )
+      || (v121 = 1, WPP_GLOBAL_Control->Level < 3u) )
     {
-      v124 = 0;
+      v121 = 0;
     }
-    v125 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v124 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v122 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v121 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v126 = W32GetUserSessionState(WPP_GLOBAL_Control, v122, v123);
+      v123 = W32GetUserSessionState(WPP_GLOBAL_Control, v120);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v124,
-        v125,
-        *(void **)(v126 + 20520),
+        v121,
+        v122,
+        *(void **)(v123 + 20520),
         3u,
         1u,
         0x13u,
         &WPP_43b59f1f40aa3fa7549b5018f057b1dc_Traceguids);
     }
   }
-  return (unsigned int)v40;
+  return (unsigned int)v39;
 }

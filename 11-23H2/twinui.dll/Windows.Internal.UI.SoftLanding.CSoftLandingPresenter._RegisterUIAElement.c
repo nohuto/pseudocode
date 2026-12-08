@@ -32,7 +32,7 @@ __int64 __fastcall Windows::Internal::UI::SoftLanding::CSoftLandingPresenter::_R
 
   v8 = (RTL_SRWLOCK *)((char *)this + 392);
   AcquireSRWLockExclusive((PSRWLOCK)this + 49);
-  Microsoft::WRL::ComPtr<IUIAutomation>::operator=((__int64 *)this + 41, (__int64)a3);
+  Microsoft::WRL::ComPtr<IUIAutomation>::operator=((__int64 *)this + 41, a3);
   v9 = Windows::Internal::UI::SoftLanding::CSoftLandingPresenter::_RegisterForAutomationPropertyChanges(
          this,
          a3,

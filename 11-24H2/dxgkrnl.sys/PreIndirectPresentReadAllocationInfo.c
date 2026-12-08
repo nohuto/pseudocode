@@ -38,7 +38,7 @@ __int64 __fastcall PreIndirectPresentReadAllocationInfo(
   unsigned int v21; // ebx
   const wchar_t *v23; // r9
   _EX_RUNDOWN_REF *v24; // [rsp+50h] [rbp-B0h] BYREF
-  struct DXGDEVICE *v25; // [rsp+58h] [rbp-A8h] BYREF
+  ADAPTER_RENDER **v25; // [rsp+58h] [rbp-A8h] BYREF
   char v26; // [rsp+60h] [rbp-A0h]
   _EX_RUNDOWN_REF *v27; // [rsp+68h] [rbp-98h] BYREF
   struct _DXGKARG_DESCRIBEALLOCATION v28; // [rsp+70h] [rbp-90h] BYREF
@@ -53,11 +53,11 @@ __int64 __fastcall PreIndirectPresentReadAllocationInfo(
   __int64 v37; // [rsp+F8h] [rbp-8h]
   char v38; // [rsp+100h] [rbp+0h]
   __int64 v39; // [rsp+108h] [rbp+8h]
-  struct DXGDEVICE *v40; // [rsp+128h] [rbp+28h]
+  ADAPTER_RENDER **v40; // [rsp+128h] [rbp+28h]
   char v41; // [rsp+130h] [rbp+30h]
 
   v4 = a3;
-  v25 = (struct DXGDEVICE *)a2;
+  v25 = a2;
   v26 = 0;
   if ( a2 )
   {
@@ -116,7 +116,7 @@ LABEL_9:
     v36 = -1LL;
     v12 = v24;
   }
-  v40 = (struct DXGDEVICE *)a2;
+  v40 = a2;
   v41 = 0;
   v16 = COREDEVICEACCESS::AcquireShared((COREDEVICEACCESS *)v29, 0LL);
   v18 = v16;
@@ -139,7 +139,7 @@ LABEL_9:
     DXGALLOCATIONREFERENCE::~DXGALLOCATIONREFERENCE(&v24);
     if ( v25 && v26 )
     {
-      ExReleaseResourceLite(*((PERESOURCE *)v25 + 17));
+      ExReleaseResourceLite((PERESOURCE)v25[17]);
       KeLeaveCriticalRegion();
     }
     return (unsigned int)v18;
@@ -167,7 +167,7 @@ LABEL_9:
           {
             if ( v26 )
             {
-              ExReleaseResourceLite(*((PERESOURCE *)v25 + 17));
+              ExReleaseResourceLite((PERESOURCE)v25[17]);
               KeLeaveCriticalRegion();
             }
           }
@@ -190,7 +190,7 @@ LABEL_9:
     DXGALLOCATIONREFERENCE::~DXGALLOCATIONREFERENCE(&v24);
     if ( v25 && v26 )
     {
-      ExReleaseResourceLite(*((PERESOURCE *)v25 + 17));
+      ExReleaseResourceLite((PERESOURCE)v25[17]);
       KeLeaveCriticalRegion();
     }
     return 3221225485LL;

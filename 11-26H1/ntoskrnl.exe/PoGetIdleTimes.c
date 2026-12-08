@@ -169,7 +169,7 @@ LABEL_33:
     || (v17 = PpmIdlePolicyLock,
         v17 != _InterlockedCompareExchange64((volatile signed __int64 *)&PpmIdlePolicyLock, v16, PpmIdlePolicyLock)) )
   {
-    ExfReleasePushLock(&PpmIdlePolicyLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&PpmIdlePolicyLock);
   }
   KeAbPostRelease((ULONG_PTR)&PpmIdlePolicyLock);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

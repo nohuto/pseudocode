@@ -15,7 +15,7 @@
 __int64 __fastcall CFrameTask::InternalResumeRT(CFrameTask *this, __int64 a2, __int64 a3)
 {
   CGetPropertiesWorkItem *v4; // rcx
-  __int64 (*v5)(void); // rax
+  __int64 (__fastcall *v5)(CGetPropertiesWorkItem *, __int64, __int64); // rax
   int v6; // eax
   int v7; // ebx
   __int64 v8; // rdx
@@ -25,8 +25,8 @@ __int64 __fastcall CFrameTask::InternalResumeRT(CFrameTask *this, __int64 a2, __
   __int64 v13; // [rsp+38h] [rbp+10h] BYREF
 
   v4 = (CGetPropertiesWorkItem *)*((_QWORD *)this + 9);
-  v5 = *(__int64 (**)(void))(*(_QWORD *)v4 + 24LL);
-  if ( (char *)v5 == (char *)CGetPropertiesWorkItem::DoWork )
+  v5 = *(__int64 (__fastcall **)(CGetPropertiesWorkItem *, __int64, __int64))(*(_QWORD *)v4 + 24LL);
+  if ( v5 == CGetPropertiesWorkItem::DoWork )
   {
     v6 = CGetPropertiesWorkItem::DoWork(v4, (__int64)CGetPropertiesWorkItem::DoWork, a3);
   }
@@ -40,7 +40,7 @@ __int64 __fastcall CFrameTask::InternalResumeRT(CFrameTask *this, __int64 a2, __
   }
   else
   {
-    v6 = v5();
+    v6 = v5(v4, (__int64)CPreviewThumbnailDevirtualizeSelectionWorkItem::DoWork, a3);
   }
   v7 = (*(__int64 (__fastcall **)(_QWORD, bool))(**((_QWORD **)this + 9) + 32LL))(*((_QWORD *)this + 9), v6 >= 0);
   if ( v7 < 0 )

@@ -18,7 +18,7 @@
 
 __int64 __fastcall MiMarkHugePfnGood(unsigned __int64 a1)
 {
-  __int64 v1; // rbx
+  unsigned __int64 v1; // rbx
   __int64 v2; // rdi
   unsigned __int64 v4; // rbp
   __int64 *v5; // r14
@@ -129,7 +129,7 @@ LABEL_22:
       {
         v15 = 0;
       }
-      RtlAvlRemoveNode(&qword_140E2EF20, v2);
+      RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E2EF20, v2);
       ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E2EED0);
       v16 = *v5;
       *v5 &= ~8uLL;

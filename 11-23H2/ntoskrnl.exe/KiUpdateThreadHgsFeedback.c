@@ -50,7 +50,7 @@ char __fastcall KiUpdateThreadHgsFeedback(struct _KPRCB *a1, __int64 a2, __int64
           v13 = __readmsr(0x17D2u);
           if ( SBYTE4(xmmword_140D1EAD0) < 0 )
           {
-            EtwTraceThreadFeedbackRead(a2, (__int64)KeGetCurrentPrcb(), v13);
+            EtwTraceThreadFeedbackRead(a2, KeGetCurrentPrcb(), v13);
           }
           if ( v13 >= 0 )
           {

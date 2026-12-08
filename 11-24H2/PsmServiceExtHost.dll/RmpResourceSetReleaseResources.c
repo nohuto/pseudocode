@@ -10,15 +10,15 @@
 
 void __fastcall RmpResourceSetReleaseResources(_QWORD *P)
 {
-  _QWORD *v2; // rcx
+  _LIST_ENTRY *v2; // rcx
   __int64 *v3; // rbx
   __int64 v4; // rsi
   __int64 v5; // rax
   _QWORD *i; // rdx
   __int64 v7; // [rsp+30h] [rbp+8h]
 
-  v2 = P + 8;
-  if ( *v2 && v2[1] )
+  v2 = (_LIST_ENTRY *)(P + 8);
+  if ( v2->Flink && v2->Blink )
   {
     CempListEntryRemoveAndClear(v2);
   }

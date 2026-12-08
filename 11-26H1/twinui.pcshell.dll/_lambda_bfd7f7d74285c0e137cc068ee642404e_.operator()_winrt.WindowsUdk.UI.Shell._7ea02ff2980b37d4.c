@@ -54,7 +54,7 @@ void __fastcall lambda_bfd7f7d74285c0e137cc068ee642404e_::operator()_winrt::Wind
       (const char *)(unsigned int)v5);
   }
   winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-    a3,
+    (struct IUnknown *)a3,
     0LL);
 LABEL_4:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);

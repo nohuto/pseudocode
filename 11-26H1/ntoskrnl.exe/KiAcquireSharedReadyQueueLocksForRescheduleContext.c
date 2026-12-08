@@ -16,8 +16,8 @@ void __fastcall KiAcquireSharedReadyQueueLocksForRescheduleContext(struct _KI_RE
   __int64 v6; // rax
   _KSHARED_READY_QUEUE *SharedReadyQueue; // rcx
   __int64 v8; // rax
-  _QWORD *v9; // rdx
-  unsigned int v10; // [rsp+30h] [rbp+8h] BYREF
+  struct _KLOCK_ENTRY *v9; // rdx
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = 0LL;
   v3 = 0;
@@ -49,7 +49,9 @@ void __fastcall KiAcquireSharedReadyQueueLocksForRescheduleContext(struct _KI_RE
       v8 = v3;
       a1->SharedReadyLockQueues[v8].Queue.Lock = &v5->Lock;
       a1->SharedReadyLockQueues[v8].Queue.Next = 0LL;
-      v9 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v5, (__int64)&a1->SharedReadyLockQueues[v8]);
+      v9 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(
+                                    (volatile __int64 *)v5,
+                                    (__int64)&a1->SharedReadyLockQueues[v8]);
       if ( !v9 )
       {
         goto LABEL_12;
@@ -60,7 +62,7 @@ void __fastcall KiAcquireSharedReadyQueueLocksForRescheduleContext(struct _KI_RE
     }
     else
     {
-      v10 = 0;
+      v10.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
       {
         do

@@ -31,7 +31,7 @@ __int64 __fastcall MmSetAccessLogging(int a1, int a2)
   dword_140C680AC = a2;
   if ( a1 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     result = (unsigned int)KiIrqlFlags;
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
@@ -49,7 +49,7 @@ __int64 __fastcall MmSetAccessLogging(int a1, int a2)
         SchedulerAssist[5] &= result;
         if ( v10 )
         {
-          result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -75,7 +75,7 @@ __int64 __fastcall MmSetAccessLogging(int a1, int a2)
       stru_140C68088.Parameter = (void *)1;
       ExQueueWorkItem(&stru_140C68088, DelayedWorkQueue);
     }
-    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
     v6 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -92,7 +92,7 @@ __int64 __fastcall MmSetAccessLogging(int a1, int a2)
         v12[5] &= result;
         if ( v10 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v11);
+          KiRemoveSystemWorkPriorityKick((__int64)v11);
         }
       }
     }

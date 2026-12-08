@@ -7,7 +7,7 @@
  *     memset
  */
 
-void __fastcall NtfsIoPerfWriteVcbSummaryToEventLog(__int64 a1, __int64 a2, const wchar_t *a3)
+void __fastcall NtfsIoPerfWriteVcbSummaryToEventLog(__int64 a1, UNICODE_STRING *a2, const wchar_t *a3)
 {
   __int64 v3; // rsi
   int v4; // ebx
@@ -95,7 +95,7 @@ void __fastcall NtfsIoPerfWriteVcbSummaryToEventLog(__int64 a1, __int64 a2, cons
         (__int64)v7,
         a1 + 7824,
         a1 + 8528,
-        *(const wchar_t **)(a2 + 8),
+        a2->Buffer,
         v4,
         v7,
         v13,

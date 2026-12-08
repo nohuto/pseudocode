@@ -30,7 +30,7 @@ __int64 __fastcall RaidAdapterCreateDriverInfo(__int64 a1, __int64 a2, UNICODE_S
   wchar_t *v22; // r11
   wchar_t *v23; // rax
   int v24; // ecx
-  __int128 v26; // [rsp+20h] [rbp-48h] BYREF
+  UNICODE_STRING v26; // [rsp+20h] [rbp-48h] BYREF
   UNICODE_STRING *v27; // [rsp+70h] [rbp+8h] BYREF
   __int64 v28; // [rsp+78h] [rbp+10h]
 
@@ -41,15 +41,15 @@ __int64 __fastcall RaidAdapterCreateDriverInfo(__int64 a1, __int64 a2, UNICODE_S
   *a4 = 0;
   v7 = *(_QWORD *)(a1 + 16);
   v26 = 0LL;
-  RaidDriverGetName(v7, (__int64)&v26);
-  v10 = (unsigned int)(unsigned __int16)v26 + 10;
+  RaidDriverGetName(v7, &v26);
+  v10 = (unsigned int)v26.Length + 10;
   Pool = (wchar_t *)RaidAllocatePool(POOL_FLAG_NON_PAGED, v10, 0x44436152u, *(void **)(a1 + 8));
   v12 = Pool;
   if ( !Pool )
   {
     return (unsigned int)-1073741670;
   }
-  RtlStringCbPrintfW(Pool, v10, L"%ws.sys", *((_QWORD *)&v26 + 1));
+  RtlStringCbPrintfW(Pool, v10, L"%ws.sys", v26.Buffer);
   v13 = (_QWORD *)(v4 + 56);
   v14 = *(_QWORD **)(v4 + 56);
   if ( v14 != (_QWORD *)(v4 + 56) )

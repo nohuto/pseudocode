@@ -101,7 +101,7 @@ LABEL_7:
     {
       for ( j = 0; j < v15; ++j )
       {
-        KsepStringFree((__int64)&v14[2 * j]);
+        KsepStringFree((UNICODE_STRING *)&v14[2 * j]);
       }
       KsepPoolFreePaged(v14);
     }

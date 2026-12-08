@@ -60,7 +60,7 @@ __int64 __fastcall CBrushRenderingEffect::SetStateOnDevice(
   unsigned int v12; // r13d
   char *v13; // rdx
   char v14; // r12
-  char v15; // di
+  __int64 v15; // rdi
   unsigned int v16; // r15d
   enum DXGI_COLOR_SPACE_TYPE v17; // eax
   CCachedImageProducer *v18; // rbx
@@ -290,7 +290,7 @@ __int64 __fastcall CBrushRenderingEffect::SetStateOnDevice(
   }
   v14 = 0;
 LABEL_11:
-  v15 = 0;
+  LOBYTE(v15) = 0;
   v121 = 0;
   v16 = 0;
   v17 = *(_DWORD *)(*(_QWORD *)v13 + 260LL);
@@ -300,7 +300,7 @@ LABEL_11:
     if ( v16 >= v17 )
     {
       v119 = v14 ^ 1;
-      v120 = v122 && v15;
+      v120 = v122 && (_BYTE)v15;
       v22 = 0;
       goto LABEL_46;
     }
@@ -309,7 +309,7 @@ LABEL_11:
     {
       *((_QWORD *)v160 + v16) = 0LL;
       v14 = 0;
-      v15 = v121;
+      LOBYTE(v15) = v121;
       goto LABEL_42;
     }
     v123 = 0LL;
@@ -437,7 +437,7 @@ LABEL_102:
     }
     v33 = 0;
 LABEL_33:
-    v15 = v33 | v121;
+    v15 = (unsigned __int8)(v33 | v121);
     v121 |= v33;
     if ( !ColorConversion::IsHDRColorSpace(v31) )
     {

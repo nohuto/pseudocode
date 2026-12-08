@@ -11,6 +11,6 @@ void __fastcall CTryHarderItemPinnedLibrary::~CTryHarderItemPinnedLibrary(CTryHa
 {
   *(_QWORD *)this = &CTryHarderItemPinnedLibrary::`vftable'{for `ITryHarderItem'};
   *((_QWORD *)this + 1) = &CTryHarderItemPinnedLibrary::`vftable'{for `CObjectWithSite'};
-  SafeRelease<IViewSettings>((__int64 *)this + 9);
+  SafeRelease<IViewSettings>((IUnknown *)this + 9);
   CTryHarderItem::~CTryHarderItem(this);
 }

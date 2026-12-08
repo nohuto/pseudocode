@@ -16,7 +16,7 @@ __int64 __fastcall CAutoplayDeviceData::SetUI(CAutoplayDeviceData *this, struct 
   {
     (*(void (__fastcall **)(struct IAutoPlayUI *))(*(_QWORD *)a2 + 8LL))(a2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 67);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 67);
   *((_QWORD *)this + 67) = a2;
   return 0LL;
 }

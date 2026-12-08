@@ -7,7 +7,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-float *__fastcall CTreeDirty::GetBounds(__int64 a1, float *a2)
+float *__fastcall CTreeDirty::GetBounds(__int64 a1, _EVENT_DATA_DESCRIPTOR *a2)
 {
   float *v2; // r11
   __int64 v3; // rax
@@ -16,9 +16,9 @@ float *__fastcall CTreeDirty::GetBounds(__int64 a1, float *a2)
   float *v6; // r10
   __int64 v7; // rdx
 
-  v2 = a2;
-  *((_QWORD *)a2 + 1) = 0LL;
-  *(_QWORD *)a2 = 0LL;
+  v2 = (float *)a2;
+  *(_QWORD *)&a2->Size = 0LL;
+  a2->Ptr = 0LL;
   if ( *(_BYTE *)(a1 + 2324) )
   {
     v4 = (float *)(a1 + 2308);

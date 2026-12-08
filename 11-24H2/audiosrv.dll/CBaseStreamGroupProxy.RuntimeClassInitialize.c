@@ -54,7 +54,7 @@ __int64 __fastcall CBaseStreamGroupProxy::RuntimeClassInitialize(
     {
       (**v11)(v11, &GUID_475d74a7_6824_4b91_89be_33d893b255ed, (char *)this + 304);
     }
-    v12 = _AllocString<CTCoAllocPolicy>((__int64)v11, v8, *(const WCHAR **)a3, (_QWORD *)this + 7);
+    v12 = _AllocString<CTCoAllocPolicy>((__int64)v11, v8, *(const WCHAR **)a3, (IMMDevice *)this + 7);
     v13 = v12;
     if ( v12 < 0 )
     {
@@ -120,7 +120,7 @@ __int64 __fastcall CBaseStreamGroupProxy::RuntimeClassInitialize(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x144,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\devicegraphmanagement.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\devicegraphmanagement.cpp",
                            v20);
   }
   return result;

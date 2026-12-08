@@ -62,19 +62,19 @@ __int64 __fastcall CDrawListEntryBatch::Render(CDrawListEntryBatch *this)
   CRenderingBatchCommand **v28; // r12
   CRenderingBatchCommand **v29; // rax
   volatile signed __int32 *v30; // r15
-  unsigned __int64 v31; // r9
+  void (__fastcall *v31)(__int64, char); // r9
   __int64 (__fastcall *v32)(__int64, int); // r8
   CRenderingBatchCommand *v33; // rsi
   int v34; // ecx
   __int64 v35; // rdi
-  void (__fastcall *v36)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void *); // rax
+  void (__fastcall *v36)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)); // rax
   __int64 v37; // rdx
   __int64 v38; // rdi
   __int64 v39; // rdi
   volatile signed __int32 *RenderingEffect; // rdi
   __int64 (__fastcall *v41)(CMILRefCountImpl *); // rax
   signed __int32 v42; // eax
-  __int64 (__fastcall *v43)(CCommonRenderingEffect *, struct CD3DBatchExecutionContext *, unsigned int *); // rax
+  __int64 (__fastcall *v43)(CBrushRenderingEffect *__hidden, struct CD3DBatchExecutionContext *, unsigned int *); // rax
   signed __int32 v44; // eax
   DWORD v45; // esi
   __int64 v46; // rsi
@@ -88,7 +88,7 @@ __int64 __fastcall CDrawListEntryBatch::Render(CDrawListEntryBatch *this)
   __m128 *v54; // rdi
   char HasImageLightingEffect; // al
   signed __int32 v56; // eax
-  int (*v57)(CBrushRenderingEffect *__hidden, struct CD3DBatchExecutionContext *, const struct CRenderingBatchCommand *); // rax
+  __int64 (__fastcall *v57)(CBrushRenderingEffect *, struct CD3DBatchExecutionContext *, const struct CRenderingBatchCommand *); // rax
   __m128 *v58; // rsi
   char v59; // al
   signed __int32 v60; // eax
@@ -127,14 +127,14 @@ __int64 __fastcall CDrawListEntryBatch::Render(CDrawListEntryBatch *this)
   int v94; // ecx
   int v95; // ecx
   __int64 v96; // r12
-  void (__fastcall *v97)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void *); // rax
+  void (__fastcall *v97)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)); // rax
   __int64 v98; // rdx
   __int64 v99; // rdx
   __int64 (__fastcall *v100)(__int64, int); // rax
   unsigned __int8 v101; // r12
-  void (__fastcall *v102)(void ***, _QWORD, __int64 (__fastcall *)(__int64, int), void *); // rax
+  void (__fastcall *v102)(__int64, char); // rax
   __int64 v103; // rdi
-  void (__fastcall *v104)(CD3DBatchExecutionContext *__hidden, const struct CGroupBatchCommand *); // rax
+  void (__fastcall *v104)(CD3DBatchExecutionContext *, const struct CGroupBatchCommand *); // rax
   int **v105; // rax
   int v106; // edx
   int v107; // ecx
@@ -446,7 +446,7 @@ LABEL_23:
         {
           v134 = v28;
           v30 = v27;
-          v31 = (unsigned __int64)&CD3DBatchExecutionContext::SetDrawMethod;
+          v31 = CD3DBatchExecutionContext::SetDrawMethod;
           v32 = CD3DBatchExecutionContext::SetBlendMode;
           if ( v28 == v29 )
           {
@@ -455,7 +455,7 @@ LABEL_23:
               goto LABEL_84;
             }
 LABEL_83:
-            (*(void (__fastcall **)(volatile signed __int32 *, unsigned __int64, __int64 (__fastcall *)(__int64, int), unsigned __int64))(*(_QWORD *)v27 + 8LL))(
+            (*(void (__fastcall **)(volatile signed __int32 *, unsigned __int64, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)))(*(_QWORD *)v27 + 8LL))(
               v27,
               v23,
               v32,
@@ -472,9 +472,7 @@ LABEL_85:
               v142 |= 0x1000u;
               if ( *(_QWORD *)(v141 + 40) )
               {
-                (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, unsigned __int64))(**(_QWORD **)(*(_QWORD *)(v141 + 16)
-                                                                                               + 560LL)
-                                                                                 + 120LL))(
+                (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, void (__fastcall *)(__int64, char)))(**(_QWORD **)(*(_QWORD *)(v141 + 16) + 560LL) + 120LL))(
                   *(_QWORD *)(*(_QWORD *)(v141 + 16) + 560LL),
                   *(_QWORD *)(v141 + 24),
                   0LL,
@@ -514,10 +512,10 @@ LABEL_85:
           if ( v34 == 1 )
           {
             v35 = *(_QWORD *)(*((_QWORD *)v33 + 1) + 16LL);
-            v36 = (void (__fastcall *)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void *))v138[1];
+            v36 = (void (__fastcall *)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)))v138[1];
             if ( *((_BYTE *)v33 + 92) )
             {
-              v36(&v138, 24LL, CD3DBatchExecutionContext::SetBlendMode, &CD3DBatchExecutionContext::SetDrawMethod);
+              v36(&v138, 24LL, CD3DBatchExecutionContext::SetBlendMode, CD3DBatchExecutionContext::SetDrawMethod);
               LOBYTE(v37) = 2;
             }
             else
@@ -526,7 +524,7 @@ LABEL_85:
                 &v138,
                 *((unsigned int *)v33 + 21),
                 CD3DBatchExecutionContext::SetBlendMode,
-                &CD3DBatchExecutionContext::SetDrawMethod);
+                CD3DBatchExecutionContext::SetDrawMethod);
               v37 = *(unsigned __int8 *)(v35 + 80);
             }
             ((void (__fastcall *)(void ***, __int64))v138[3])(&v138, v37);
@@ -549,11 +547,11 @@ LABEL_85:
           {
             if ( v123 != CD3DBatchExecutionContext::SetLights )
             {
-              ((void (__fastcall *)(void ***, struct CHwLightCollectionBuffer *, __int64 (__fastcall *)(__int64, int), void *))v123)(
+              ((void (__fastcall *)(void ***, struct CHwLightCollectionBuffer *, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)))v123)(
                 &v138,
                 v122,
                 CD3DBatchExecutionContext::SetBlendMode,
-                &CD3DBatchExecutionContext::SetDrawMethod);
+                CD3DBatchExecutionContext::SetDrawMethod);
               goto LABEL_71;
             }
             CD3DBatchExecutionContext::SetLights((CD3DBatchExecutionContext *)&v138, v122);
@@ -576,19 +574,19 @@ LABEL_85:
           }
           else
           {
-            ((void (__fastcall *)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void *))v100)(
+            ((void (__fastcall *)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)))v100)(
               &v138,
               v99,
               CD3DBatchExecutionContext::SetBlendMode,
-              &CD3DBatchExecutionContext::SetDrawMethod);
+              CD3DBatchExecutionContext::SetDrawMethod);
           }
-          v31 = (unsigned __int64)&CD3DBatchExecutionContext::SetDrawMethod;
+          v31 = CD3DBatchExecutionContext::SetDrawMethod;
         }
         v101 = *((_BYTE *)v33 + 20);
         if ( v101 != 2 )
         {
-          v102 = (void (__fastcall *)(void ***, _QWORD, __int64 (__fastcall *)(__int64, int), void *))v138[3];
-          if ( (char *)v102 == (char *)&CD3DBatchExecutionContext::SetDrawMethod )
+          v102 = (void (__fastcall *)(__int64, char))v138[3];
+          if ( v102 == CD3DBatchExecutionContext::SetDrawMethod )
           {
             if ( v101 != v149 )
             {
@@ -596,12 +594,11 @@ LABEL_85:
               v142 |= 0x200u;
               if ( *(_QWORD *)(v141 + 40) )
               {
-                (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, void *))(**(_QWORD **)(*(_QWORD *)(v141 + 16) + 560LL)
-                                                                       + 120LL))(
+                (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, void (__fastcall *)(__int64, char)))(**(_QWORD **)(*(_QWORD *)(v141 + 16) + 560LL) + 120LL))(
                   *(_QWORD *)(*(_QWORD *)(v141 + 16) + 560LL),
                   *(_QWORD *)(v141 + 24),
                   0LL,
-                  &CD3DBatchExecutionContext::SetDrawMethod);
+                  CD3DBatchExecutionContext::SetDrawMethod);
                 *(_QWORD *)(v103 + 40) = 0LL;
                 *(_DWORD *)(v103 + 48) = 0;
                 if ( v149 )
@@ -634,17 +631,21 @@ LABEL_85:
           }
           else
           {
-            v102(&v138, v101, v32, &CD3DBatchExecutionContext::SetDrawMethod);
+            ((void (__fastcall *)(void ***, _QWORD, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)))v102)(
+              &v138,
+              v101,
+              v32,
+              CD3DBatchExecutionContext::SetDrawMethod);
           }
         }
-        v104 = (void (__fastcall *)(CD3DBatchExecutionContext *__hidden, const struct CGroupBatchCommand *))v138[2];
+        v104 = (void (__fastcall *)(CD3DBatchExecutionContext *, const struct CGroupBatchCommand *))v138[2];
         if ( v104 == CD3DBatchExecutionContext::SetStateGroup )
         {
           v144 = v33;
         }
         else
         {
-          ((void (__fastcall *)(void ***, CRenderingBatchCommand *, __int64 (__fastcall *)(__int64, int), unsigned __int64))v104)(
+          ((void (__fastcall *)(void ***, CRenderingBatchCommand *, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)))v104)(
             &v138,
             v33,
             v32,
@@ -756,7 +757,7 @@ LABEL_41:
             &v159);
           LOBYTE(v148) = 1;
         }
-        v43 = *(__int64 (__fastcall **)(CCommonRenderingEffect *, struct CD3DBatchExecutionContext *, unsigned int *))(*(_QWORD *)RenderingEffect + 32LL);
+        v43 = *(__int64 (__fastcall **)(CBrushRenderingEffect *__hidden, struct CD3DBatchExecutionContext *, unsigned int *))(*(_QWORD *)RenderingEffect + 32LL);
         if ( v43 == CCommonRenderingEffect::SetStateOnDevice )
         {
           v44 = CCommonRenderingEffect::SetStateOnDevice(
@@ -773,7 +774,7 @@ LABEL_41:
         }
         else
         {
-          v44 = v43((CCommonRenderingEffect *)RenderingEffect, (struct CD3DBatchExecutionContext *)&v138, &v146);
+          v44 = v43((CBrushRenderingEffect *)RenderingEffect, (struct CD3DBatchExecutionContext *)&v138, &v146);
         }
         v45 = v44;
         if ( v44 < 0 )
@@ -803,8 +804,8 @@ LABEL_41:
           if ( (v146 & 0x80000000) == 0 )
           {
             v47 = (v146 & 4) != 0;
-            LODWORD(v132) = v47;
-            LODWORD(v136) = v47;
+            v132 = v47;
+            v136 = v47;
             v48 = 2;
             if ( (v146 & 1) != 0 )
             {
@@ -888,7 +889,7 @@ LABEL_41:
           else
           {
             v28 = v134;
-            v57 = *(int (**)(CBrushRenderingEffect *__hidden, struct CD3DBatchExecutionContext *, const struct CRenderingBatchCommand *))(*(_QWORD *)RenderingEffect + 40LL);
+            v57 = *(__int64 (__fastcall **)(CBrushRenderingEffect *, struct CD3DBatchExecutionContext *, const struct CRenderingBatchCommand *))(*(_QWORD *)RenderingEffect + 40LL);
             v58 = (__m128 *)*v134;
             if ( v57 == CBrushRenderingEffect::EmitGeometry )
             {
@@ -897,10 +898,7 @@ LABEL_41:
             }
             else
             {
-              v60 = ((__int64 (__fastcall *)(volatile signed __int32 *, void ***, CRenderingBatchCommand *))v57)(
-                      RenderingEffect,
-                      &v138,
-                      *v134);
+              v60 = v57((CBrushRenderingEffect *)RenderingEffect, (struct CD3DBatchExecutionContext *)&v138, *v134);
             }
             v26 = v60;
             if ( v60 < 0 )
@@ -939,10 +937,10 @@ LABEL_71:
       else if ( **((_DWORD **)v33 + 12) )
       {
         v96 = *(_QWORD *)(*((_QWORD *)v33 + 1) + 16LL);
-        v97 = (void (__fastcall *)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void *))v138[1];
+        v97 = (void (__fastcall *)(void ***, __int64, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)))v138[1];
         if ( *((_BYTE *)v33 + 92) )
         {
-          v97(&v138, 24LL, CD3DBatchExecutionContext::SetBlendMode, &CD3DBatchExecutionContext::SetDrawMethod);
+          v97(&v138, 24LL, CD3DBatchExecutionContext::SetBlendMode, CD3DBatchExecutionContext::SetDrawMethod);
           LOBYTE(v98) = 2;
         }
         else
@@ -951,7 +949,7 @@ LABEL_71:
             &v138,
             *((unsigned int *)v33 + 21),
             CD3DBatchExecutionContext::SetBlendMode,
-            &CD3DBatchExecutionContext::SetDrawMethod);
+            CD3DBatchExecutionContext::SetDrawMethod);
           v98 = *(unsigned __int8 *)(v96 + 80);
         }
         ((void (__fastcall *)(void ***, __int64))v138[3])(&v138, v98);
@@ -994,7 +992,7 @@ LABEL_89:
   if ( v67 )
   {
     *((_QWORD *)v2 + 3) = 0LL;
-    (*(void (__fastcall **)(__int64, unsigned __int64, __int64 (__fastcall *)(__int64, int), unsigned __int64))(*(_QWORD *)v67 + 8LL))(
+    (*(void (__fastcall **)(__int64, unsigned __int64, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)))(*(_QWORD *)v67 + 8LL))(
       v67,
       v23,
       v32,
@@ -1063,7 +1061,7 @@ LABEL_89:
     v126 = 181;
     LODWORD(v31) = -2147024362;
 LABEL_214:
-    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v31, v126, 0LL);
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, (DWORD)v31, v126, 0LL);
     ModuleFailFastForHRESULT(v125, retaddr);
   }
   if ( (unsigned int)v77 <= *(_DWORD *)(v75 + 124) )
@@ -1073,7 +1071,7 @@ LABEL_214:
     goto LABEL_118;
   }
   v125 = DynArrayImpl<0>::AddMultipleAndSet(v75 + 104, 8u, 1, &v156);
-  v31 = (unsigned int)v125;
+  v31 = (void (__fastcall *)(__int64, char))(unsigned int)v125;
   if ( v125 < 0 )
   {
     v126 = 192;
@@ -1173,7 +1171,7 @@ LABEL_140:
     v91 = *((_QWORD *)v81 + 1);
     if ( v91 )
     {
-      (*(void (__fastcall **)(__int64, __int64, __int64 (__fastcall *)(__int64, int), unsigned __int64))(*(_QWORD *)v91 + 8LL))(
+      (*(void (__fastcall **)(__int64, __int64, __int64 (__fastcall *)(__int64, int), void (__fastcall *)(__int64, char)))(*(_QWORD *)v91 + 8LL))(
         v91,
         v77,
         v32,

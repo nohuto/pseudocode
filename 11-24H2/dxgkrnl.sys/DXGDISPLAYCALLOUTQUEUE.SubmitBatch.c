@@ -14,7 +14,7 @@
 __int64 __fastcall DXGDISPLAYCALLOUTQUEUE::SubmitBatch(_LIST_ENTRY **this, struct _LIST_ENTRY *a2, __int64 a3)
 {
   _LIST_ENTRY *Flink; // r9
-  _LIST_ENTRY *v7; // rdx
+  _LIST_ENTRY **v7; // rdx
   _LIST_ENTRY *Blink; // rax
   _LIST_ENTRY *v9; // rcx
   int v10; // eax
@@ -26,20 +26,20 @@ __int64 __fastcall DXGDISPLAYCALLOUTQUEUE::SubmitBatch(_LIST_ENTRY **this, struc
   Flink = a2->Flink;
   if ( a2->Flink == a2 )
   {
-    v7 = (_LIST_ENTRY *)(this + 6);
+    v7 = this + 6;
   }
   else
   {
     if ( Flink->Blink != a2
       || (Blink = a2->Blink, Blink->Flink != a2)
       || (Blink->Flink = Flink,
-          v7 = (_LIST_ENTRY *)(this + 6),
+          v7 = this + 6,
           Flink->Blink = Blink,
           a2->Blink = a2,
           a2->Flink = a2,
           v9 = this[7],
           (_LIST_ENTRY **)this[6]->Blink != this + 6)
-      || v9->Flink != v7
+      || (_LIST_ENTRY **)v9->Flink != v7
       || Flink->Flink->Blink != Flink
       || Flink->Blink->Flink != Flink )
     {
@@ -47,10 +47,10 @@ __int64 __fastcall DXGDISPLAYCALLOUTQUEUE::SubmitBatch(_LIST_ENTRY **this, struc
     }
     v9->Flink = Flink;
     this[7] = Flink->Blink;
-    Flink->Blink->Flink = v7;
+    Flink->Blink->Flink = (_LIST_ENTRY *)v7;
     Flink->Blink = v9;
   }
-  if ( v7->Flink == v7
+  if ( *v7 == (_LIST_ENTRY *)v7
     || this[8]
     || (DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v13), v10 = DpiGdiAsyncDisplayCallout(a3), v11 = v10, v10 >= 0) )
   {

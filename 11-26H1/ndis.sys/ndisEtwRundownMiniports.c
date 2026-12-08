@@ -22,7 +22,7 @@ void ndisEtwRundownMiniports()
     if ( (unsigned __int8)ndisReferenceMiniport(v1, 0x54u) )
     {
       KeReleaseSpinLock(&ndisMiniportListLock, v2);
-      ndisEtwWriteMiniportRundown((__int64)v1);
+      ndisEtwWriteMiniportRundown(v1);
       v2 = KeAcquireSpinLockRaiseToDpc(&ndisMiniportListLock);
       ndisDereferenceMiniport(v1, 0x54u);
     }

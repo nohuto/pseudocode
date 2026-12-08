@@ -26,7 +26,7 @@ __int64 __fastcall VirtualDesktopGestureWindow::RegisterWindow(
   memset_0(&WndClass, 0, sizeof(WndClass));
   WndClass.lpszClassName = a2;
   WndClass.lpfnWndProc = (WNDPROC)CWRLImpWndProc<VirtualDesktopGestureWindow>::s_WndProcBase;
-  WndClass.hInstance = &_ImageBase;
+  WndClass.hInstance = (HINSTANCE)&_ImageBase;
   CursorW = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   WndClass.cbWndExtra = 8;
   WndClass.hCursor = CursorW;

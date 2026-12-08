@@ -103,7 +103,10 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::AddF
   else
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v59);
-    Folders = SystemSettings::Personalization::CSlideshowFolderHelper::GetFolders(this);
+    Folders = SystemSettings::Personalization::CSlideshowFolderHelper::GetFolders(
+                (volatile int **)this,
+                a3,
+                (__int64 *)&v59);
   }
   v51 = 0;
   v55 = 0;

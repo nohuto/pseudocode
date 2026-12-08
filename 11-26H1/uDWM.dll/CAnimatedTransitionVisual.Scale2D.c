@@ -15,7 +15,7 @@ __int64 __fastcall CAnimatedTransitionVisual::Scale2D(
   bool v3; // zf
   int *v4; // rax
   __int64 v5; // r8
-  int v7; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v7; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = *((float *)a2 + 5);
   if ( *((float *)this + 175) != v2

@@ -36,7 +36,7 @@ __int64 __fastcall AudioEffectsWatcher::RebuildAndPublishFullEffectsListFromApos
   char *v13; // r14
   unsigned int v14; // esi
   __int64 *v15; // rbx
-  void (*ExplicitScope)(void *); // [rsp+20h] [rbp-59h]
+  void (__fastcall *ExplicitScope)(void **); // [rsp+20h] [rbp-59h]
   char *v18; // [rsp+30h] [rbp-49h] BYREF
   void *v19; // [rsp+38h] [rbp-41h] BYREF
   char v20; // [rsp+40h] [rbp-39h]
@@ -81,7 +81,7 @@ __int64 __fastcall AudioEffectsWatcher::RebuildAndPublishFullEffectsListFromApos
         v18 = (char *)&v24 + v5;
         v19 = 0LL;
         v20 = 1;
-        v8 = (*(__int64 (__fastcall **)(__int64 *, void **, char *, _QWORD, void (*)(void *)))(v7 + 24))(
+        v8 = (*(__int64 (__fastcall **)(__int64 *, void **, char *, _QWORD, void (__fastcall *)(void **)))(v7 + 24))(
                v6,
                &v19,
                (char *)&v25 + v5,

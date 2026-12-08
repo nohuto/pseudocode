@@ -43,10 +43,11 @@ __int64 __fastcall CObservableItemCollection::OnItemsDeleted(__int64 a1, int a2,
           (unsigned int)v9);
         LODWORD(v9) = *v4;
       }
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
       {
         LODWORD(v11) = v9;
-        WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x16u, a3, (__int64)v6, v11);
+        WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0x16u, a3, (__int64)v6, v11);
       }
       v13 = 0LL;
       v12 = 2;

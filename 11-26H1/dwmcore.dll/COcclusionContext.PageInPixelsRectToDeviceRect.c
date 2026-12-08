@@ -11,14 +11,14 @@
  *     __security_check_cookie
  */
 
-char __fastcall COcclusionContext::PageInPixelsRectToDeviceRect(__int64 a1, _OWORD *a2, __int64 a3)
+char __fastcall COcclusionContext::PageInPixelsRectToDeviceRect(__int64 a1, _OWORD *a2, struct D2D_RECT_F *a3)
 {
   char v3; // di
   float *v5; // r10
   __int64 v6; // r11
   unsigned int v7; // xmm3_4
   unsigned int v8; // xmm1_4
-  float v9; // xmm2_4
+  FLOAT v9; // xmm2_4
   CMILMatrix *v11; // rcx
   const struct D2D_RECT_F *v12; // r10
   float *v13; // r11
@@ -29,7 +29,7 @@ char __fastcall COcclusionContext::PageInPixelsRectToDeviceRect(__int64 a1, _OWO
   float v18; // xmm2_4
   float v19; // xmm1_4
   float v20; // xmm2_4
-  __int128 v21; // [rsp+28h] [rbp-29h] BYREF
+  struct D2D_RECT_F v21; // [rsp+28h] [rbp-29h] BYREF
   unsigned __int64 v22[2]; // [rsp+38h] [rbp-19h] BYREF
   struct D2D_POINT_2F v23; // [rsp+48h] [rbp-9h] BYREF
 
@@ -42,9 +42,9 @@ char __fastcall COcclusionContext::PageInPixelsRectToDeviceRect(__int64 a1, _OWO
       *(float *)&v7 = *(float *)(v6 + 48) + v5[2];
       *(float *)&v8 = *(float *)(v6 + 52) + v5[1];
       v9 = *(float *)(v6 + 52) + v5[3];
-      *(float *)&v21 = *(float *)(v6 + 48) + *v5;
-      *(_QWORD *)((char *)&v21 + 4) = __PAIR64__(v7, v8);
-      *((float *)&v21 + 3) = v9;
+      v21.left = *(float *)(v6 + 48) + *v5;
+      *(_QWORD *)&v21.top = __PAIR64__(v7, v8);
+      v21.bottom = v9;
     }
     else if ( CMILMatrix::IsTranslateAndScaleIgnoreZ<1>(v6) )
     {
@@ -54,21 +54,21 @@ char __fastcall COcclusionContext::PageInPixelsRectToDeviceRect(__int64 a1, _OWO
       v17 = (float)(*v13 * v12->right) + v13[12];
       v18 = v15 * v12->bottom;
       v19 = (float)(v15 * v12->top) + v13[13];
-      *(float *)&v21 = v16;
+      v21.left = v16;
       v20 = v18 + v13[13];
-      *(_QWORD *)((char *)&v21 + 4) = __PAIR64__(LODWORD(v17), LODWORD(v19));
-      *((float *)&v21 + 3) = v20;
+      *(_QWORD *)&v21.top = __PAIR64__(LODWORD(v17), LODWORD(v19));
+      v21.bottom = v20;
       if ( v14 <= 0.0 || v15 <= 0.0 )
       {
         if ( v16 > v17 )
         {
-          *(float *)&v21 = v17;
-          *((float *)&v21 + 2) = v16;
+          v21.left = v17;
+          v21.right = v16;
         }
         if ( v19 > v20 )
         {
-          *((float *)&v21 + 1) = v20;
-          *((float *)&v21 + 3) = v19;
+          v21.top = v20;
+          v21.bottom = v19;
         }
       }
     }
@@ -78,16 +78,16 @@ char __fastcall COcclusionContext::PageInPixelsRectToDeviceRect(__int64 a1, _OWO
       v22[0] = 4LL;
       v22[1] = (unsigned __int64)&v23;
       TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::SetToBoundsOfUnorderedPointSet<D2D_POINT_2F>(
-        (float *)&v21,
+        &v21.left,
         v22);
     }
-    *(_OWORD *)a3 = v21;
+    *a3 = v21;
   }
   else
   {
-    *(_OWORD *)a3 = *a2;
+    *a3 = *(struct D2D_RECT_F *)a2;
   }
-  if ( *(float *)(a3 + 8) > *(float *)a3 && *(float *)(a3 + 12) > *(float *)(a3 + 4) )
+  if ( a3->right > a3->left && a3->bottom > a3->top )
   {
     return 1;
   }

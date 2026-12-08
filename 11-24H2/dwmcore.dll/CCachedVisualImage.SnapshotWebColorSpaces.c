@@ -54,7 +54,7 @@ __int64 __fastcall CCachedVisualImage::SnapshotWebColorSpaces(CCachedVisualImage
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &VISUALTREEREMOTING_SKIP_RENDER_ON_SERVER,
         v2,
         1u,

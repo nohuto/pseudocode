@@ -23,13 +23,13 @@ void __fastcall SeOpenObjectAuditAlarmForNonObObject(
         char GenerateAudit,
         _BYTE *a11)
 {
-  BOOLEAN AccessGranted; // si
+  char AccessGranted; // si
   __int64 *v12; // rdi
   unsigned __int16 *v14; // rbx
   char v16; // al
   unsigned int v17; // r12d
   void *v18; // r8
-  __int64 v19; // rbx
+  unsigned int *v19; // rbx
   __int16 v20; // ax
   __int16 v21; // cx
   __int64 v22; // rax
@@ -64,7 +64,7 @@ void __fastcall SeOpenObjectAuditAlarmForNonObObject(
   {
     v18 = (void *)v12[2];
   }
-  v19 = (__int64)a5;
+  v19 = a5;
   v20 = *((_WORD *)a5 + 1);
   v21 = v20 & 0x8000;
   if ( (v20 & 0x10) == 0 )
@@ -111,19 +111,19 @@ LABEL_18:
   {
     v28 = (void *)v12[2];
   }
-  v30 = *(_WORD *)(v19 + 2);
+  v30 = *((_WORD *)v19 + 1);
   if ( (v30 & 0x10) != 0 )
   {
     if ( v30 >= 0 )
     {
-      v29 = *(ACL **)(v19 + 24);
+      v29 = (ACL *)*((_QWORD *)v19 + 3);
     }
     else
     {
-      v31 = *(unsigned int *)(v19 + 12);
+      v31 = v19[3];
       if ( (_DWORD)v31 )
       {
-        v29 = (ACL *)(v19 + v31);
+        v29 = (ACL *)((char *)v19 + v31);
       }
     }
   }

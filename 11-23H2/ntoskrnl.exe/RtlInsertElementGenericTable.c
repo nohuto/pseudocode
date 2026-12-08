@@ -17,6 +17,6 @@ PVOID __stdcall RtlInsertElementGenericTable(
   PVOID NodeOrParent[3]; // [rsp+30h] [rbp-18h] BYREF
 
   NodeOrParent[0] = 0LL;
-  SearchResult = (unsigned int)FindNodeOrParent((__int64 *)Table, (__int64)Buffer, NodeOrParent);
+  SearchResult = (unsigned int)FindNodeOrParent(Table, (__int64)Buffer, NodeOrParent);
   return RtlInsertElementGenericTableFull(Table, Buffer, BufferSize, NewElement, NodeOrParent[0], SearchResult);
 }

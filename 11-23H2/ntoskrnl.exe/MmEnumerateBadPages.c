@@ -25,7 +25,7 @@ __int64 __fastcall MmEnumerateBadPages(__int64 **a1)
   __int64 *v6; // rax
   __int64 *v7; // r15
   bool v8; // zf
-  _QWORD *Pool; // rax
+  __int64 *Pool; // rax
   const void **v10; // rbx
   __int64 v11; // rax
   __int64 result; // rax
@@ -55,10 +55,10 @@ __int64 __fastcall MmEnumerateBadPages(__int64 **a1)
   {
     *((_BYTE *)v7 + 18) = 1;
   }
-  MiIterateOverPartitions((void (__fastcall *)(__int64, __int64))MiEnumeratePartitionBadPages, (__int64)P);
+  MiIterateOverPartitions(MiEnumeratePartitionBadPages, (__int64)P);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C67448);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C67448);
   v8 = CurrentThread->SpecialApcDisable++ == -1;
@@ -73,7 +73,7 @@ __int64 __fastcall MmEnumerateBadPages(__int64 **a1)
     {
       if ( v16 + 1 >= v16
         && v16 + 1 <= 0x1FFFFFFFFFFFFFFFLL
-        && (Pool = MiAllocatePool(64LL, 8 * v16 + 8, 0x61426D4Du), (v2 = Pool) != 0LL) )
+        && (Pool = (__int64 *)MiAllocatePool(64LL, 8 * v16 + 8, 0x61426D4Du), (v2 = Pool) != 0LL) )
       {
         v3 = (char *)(Pool + 1);
       }

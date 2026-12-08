@@ -24,6 +24,6 @@ __int64 __fastcall lambda_0c5affb431bf714a4aabb516927c6336_::_lambda_0c5affb431b
   *(_QWORD *)(a1 + 132) = *(_QWORD *)(a2 + 132);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)(a1 + 144),
-    (_QWORD *)(a2 + 144));
+    (RTL_SRWLOCK *)(a2 + 144));
   return a1;
 }

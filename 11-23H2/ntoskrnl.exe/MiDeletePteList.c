@@ -97,14 +97,14 @@ __int64 MiDeletePteList(__int64 a1, __int64 a2, __int64 a3, ...)
   __int64 v65; // [rsp+78h] [rbp-40h]
   __int64 v66; // [rsp+C0h] [rbp+8h]
   __int64 v68; // [rsp+D8h] [rbp+20h] BYREF
-  va_list va; // [rsp+D8h] [rbp+20h]
-  __int64 v70; // [rsp+E0h] [rbp+28h]
+  __int64 v69; // [rsp+E0h] [rbp+28h]
   va_list va1; // [rsp+E8h] [rbp+30h] BYREF
+  va_list va; // [rsp+D8h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v68 = va_arg(va1, _QWORD);
-  v70 = va_arg(va1, _QWORD);
+  v69 = va_arg(va1, _QWORD);
   v66 = a1;
   v3 = *(_DWORD *)(a1 + 12);
   v4 = 0;
@@ -114,7 +114,7 @@ __int64 MiDeletePteList(__int64 a1, __int64 a2, __int64 a3, ...)
   v53 = 0;
   v63 = -1LL;
   v56 = v3;
-  if ( (_DWORD)v70 )
+  if ( (_DWORD)v69 )
   {
     MiFlushTbList(a1);
     a1 = v66;
@@ -126,7 +126,7 @@ __int64 MiDeletePteList(__int64 a1, __int64 a2, __int64 a3, ...)
   }
   v7 = 0LL;
   v8 = 0LL;
-  LODWORD(v70) = 0;
+  LODWORD(v69) = 0;
   if ( !v3 )
   {
     return v4;
@@ -404,8 +404,8 @@ LABEL_28:
       v64 += 4096LL;
     }
     while ( !v29 );
-    v8 = (unsigned int)(v70 + 1);
-    LODWORD(v70) = v8;
+    v8 = (unsigned int)(v69 + 1);
+    LODWORD(v69) = v8;
     if ( (unsigned int)v8 < v56 )
     {
       a1 = v66;

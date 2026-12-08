@@ -13,9 +13,9 @@
 void __fastcall NtfsDeleteCcb(__int64 a1, __int16 **a2)
 {
   __int16 *v2; // rax
-  __int64 v5; // rax
+  __int16 *v5; // rax
   __int64 v6; // rdx
-  _QWORD *v7; // rcx
+  __int16 **v7; // rcx
   __int64 v8; // rdi
   int v9; // eax
   __int16 *v10; // rcx
@@ -75,13 +75,13 @@ void __fastcall NtfsDeleteCcb(__int64 a1, __int16 **a2)
     ExFreePoolWithTag(*((PVOID *)*a2 + 3), 0);
   }
   ExAcquireFastMutex((PFAST_MUTEX)(*(_QWORD *)(a1 + 104) + 8LL));
-  v5 = (__int64)(*a2 + 20);
+  v5 = *a2 + 20;
   v6 = *(_QWORD *)v5;
-  if ( *(_QWORD *)(*(_QWORD *)v5 + 8LL) != v5 || (v7 = (_QWORD *)*((_QWORD *)*a2 + 6), *v7 != v5) )
+  if ( *(__int16 **)(*(_QWORD *)v5 + 8LL) != v5 || (v7 = (__int16 **)*((_QWORD *)*a2 + 6), *v7 != v5) )
   {
     __fastfail(3u);
   }
-  *v7 = v6;
+  *v7 = (__int16 *)v6;
   *(_QWORD *)(v6 + 8) = v7;
   *((_QWORD *)*a2 + 6) = 2989LL;
   *((_QWORD *)*a2 + 5) = 2989LL;

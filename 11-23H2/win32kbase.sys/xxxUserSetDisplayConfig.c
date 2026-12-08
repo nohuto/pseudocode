@@ -39,7 +39,7 @@ __int64 __fastcall xxxUserSetDisplayConfig(
         _DWORD *a11)
 {
   unsigned int v12; // r13d
-  __int64 v13; // rsi
+  struct DISPLAYCONFIG_PATH_INFO_INTERNAL *v13; // rsi
   struct tagDESKTOP *v14; // rdi
   __int64 v15; // rdx
   __int64 v16; // rcx
@@ -53,36 +53,35 @@ __int64 __fastcall xxxUserSetDisplayConfig(
   int v24; // ecx
   void *v25; // rax
   int v26; // eax
-  __int64 v27; // rcx
-  __int64 v28; // r14
-  struct _MDEV *v29; // rcx
-  _QWORD *v30; // rcx
-  _DWORD *v32; // rax
-  char v33; // dl
-  _DWORD *v34; // rcx
-  struct tagDESKTOP *v35; // rbx
-  struct _UNICODE_STRING *v36; // rbx
-  struct _UNICODE_STRING *v37; // rax
-  int v38; // r9d
-  void *v39; // rax
+  _DWORD *v27; // r14
+  struct _MDEV *v28; // rcx
+  _QWORD *v29; // rcx
+  _DWORD *v31; // rax
+  char v32; // dl
+  _DWORD *v33; // rcx
+  struct tagDESKTOP *v34; // rbx
+  struct _UNICODE_STRING *v35; // rbx
+  struct _UNICODE_STRING *v36; // rax
+  int v37; // r9d
+  void *v38; // rax
   __int64 i; // rdx
-  char v41; // [rsp+88h] [rbp-19h] BYREF
-  _BYTE v42[3]; // [rsp+89h] [rbp-18h] BYREF
-  int v43; // [rsp+8Ch] [rbp-15h] BYREF
-  int v44; // [rsp+90h] [rbp-11h] BYREF
-  __int64 v45; // [rsp+98h] [rbp-9h]
-  struct _MDEV *v46[7]; // [rsp+A0h] [rbp-1h] BYREF
+  char v40; // [rsp+88h] [rbp-19h] BYREF
+  _BYTE v41[3]; // [rsp+89h] [rbp-18h] BYREF
+  int v42; // [rsp+8Ch] [rbp-15h] BYREF
+  int v43; // [rsp+90h] [rbp-11h] BYREF
+  __int64 v44; // [rsp+98h] [rbp-9h]
+  struct _MDEV *v45[7]; // [rsp+A0h] [rbp-1h] BYREF
 
-  v46[0] = 0LL;
-  v44 = 0;
-  v12 = a3;
-  v41 = 0;
-  v13 = (__int64)a2;
-  v42[0] = 0;
+  v45[0] = 0LL;
   v43 = 0;
+  v12 = a3;
+  v40 = 0;
+  v13 = a2;
+  v41[0] = 0;
+  v42 = 0;
   v14 = (struct tagDESKTOP *)a5;
   v18 = SharedUserData.TickCountQuad * KeQueryTimeIncrement();
-  v45 = v18;
+  v44 = v18;
   if ( !a5 || (*(_DWORD *)(a5 + 48) & 8) != 0 )
   {
     v14 = (struct tagDESKTOP *)*((_QWORD *)gptiCurrent + 58);
@@ -96,41 +95,41 @@ __int64 __fastcall xxxUserSetDisplayConfig(
   }
   else
   {
-    v35 = grpdeskRitInput;
+    v34 = grpdeskRitInput;
     if ( gbDesktopLocked )
     {
-      v35 = (struct tagDESKTOP *)gspdeskShouldBeForeground;
+      v34 = (struct tagDESKTOP *)gspdeskShouldBeForeground;
     }
-    if ( v14 != v35 )
+    if ( v14 != v34 )
     {
-      if ( v35 && ObQueryNameInfo((__int64)v35) )
+      if ( v34 && ObQueryNameInfo((__int64)v34) )
       {
-        v36 = (struct _UNICODE_STRING *)(ObQueryNameInfo((__int64)v35) + 8);
+        v35 = (struct _UNICODE_STRING *)(ObQueryNameInfo((__int64)v34) + 8);
+      }
+      else
+      {
+        v35 = 0LL;
+      }
+      if ( v14 && ObQueryNameInfo((__int64)v14) )
+      {
+        v36 = (struct _UNICODE_STRING *)(ObQueryNameInfo((__int64)v14) + 8);
       }
       else
       {
         v36 = 0LL;
       }
-      if ( v14 && ObQueryNameInfo((__int64)v14) )
-      {
-        v37 = (struct _UNICODE_STRING *)(ObQueryNameInfo((__int64)v14) + 8);
-      }
-      else
-      {
-        v37 = 0LL;
-      }
-      LogDiagSDCAccessDenied(v37, v36);
+      LogDiagSDCAccessDenied(v36, v35);
       v22 = -1073741790;
-      v43 = 49;
+      v42 = 49;
       goto LABEL_42;
     }
   }
   v19 = v12 & 0x10000;
   if ( ((v12 & 0x10000) != 0) != (a7 != 0) )
   {
-    v18 = v45;
+    v18 = v44;
     v22 = -1073741811;
-    v43 = 1;
+    v42 = 1;
     goto LABEL_42;
   }
   v20 = a4 | 4;
@@ -142,34 +141,34 @@ __int64 __fastcall xxxUserSetDisplayConfig(
   v22 = DrvSetDisplayConfigValidateParams(a1, a2, v12, v20, a6);
   if ( v22 < 0 )
   {
-    v13 = (__int64)a2;
-    v18 = v45;
-    v43 = 1;
+    v13 = a2;
+    v18 = v44;
+    v42 = 1;
     goto LABEL_43;
   }
   if ( v19 || gProtocolType && (v12 & 0x88F) == 0x88F || (v20 & 0xC01) != 0 )
   {
     goto LABEL_13;
   }
-  v32 = DispBroker::DispBrokerClient::s_pSessionBroker;
-  v33 = *((_BYTE *)DispBroker::DispBrokerClient::s_pSessionBroker + 8);
-  v34 = (char *)DispBroker::DispBrokerClient::s_pSessionBroker + 4;
-  if ( !v33 )
+  v31 = DispBroker::DispBrokerClient::s_pSessionBroker;
+  v32 = *((_BYTE *)DispBroker::DispBrokerClient::s_pSessionBroker + 8);
+  v33 = (char *)DispBroker::DispBrokerClient::s_pSessionBroker + 4;
+  if ( !v32 )
   {
-    v34 = DispBroker::DispBrokerClient::s_pSessionBroker;
+    v33 = DispBroker::DispBrokerClient::s_pSessionBroker;
   }
-  if ( *v34 == 3 )
+  if ( *v33 == 3 )
   {
-    v38 = v20;
-    v13 = (__int64)a2;
-    v22 = xxxDispBrokerSetDisplayConfig((NSInstrumentation::CLeakTrackingAllocator *)a1, a2, v12, v38, a6 != 0);
+    v37 = v20;
+    v13 = a2;
+    v22 = xxxDispBrokerSetDisplayConfig((NSInstrumentation::CLeakTrackingAllocator *)a1, a2, v12, v37, a6 != 0);
     goto LABEL_77;
   }
-  if ( v33 )
+  if ( v32 )
   {
-    v32 = (char *)DispBroker::DispBrokerClient::s_pSessionBroker + 4;
+    v31 = (char *)DispBroker::DispBrokerClient::s_pSessionBroker + 4;
   }
-  if ( *v32 != 2 )
+  if ( *v31 != 2 )
   {
 LABEL_13:
     if ( (v12 & 0x80) == 0 )
@@ -178,19 +177,19 @@ LABEL_13:
     }
     if ( gbMDEVDisabled )
     {
-      v43 = 27;
+      v42 = 27;
     }
     else
     {
       if ( (unsigned int)DrvQueryMDEVPowerState(*((_QWORD *)gpDispInfo + 2)) )
       {
         CachedMonitor = CreateCachedMonitor();
-        v24 = v43;
+        v24 = v42;
         if ( !CachedMonitor )
         {
           v24 = 53;
         }
-        v43 = v24;
+        v42 = v24;
         if ( qword_1C028D9E8 )
         {
           qword_1C028D9E8(0LL);
@@ -226,11 +225,11 @@ LABEL_25:
                 a7,
                 0LL,
                 *((struct _MDEV **)gpDispInfo + 2),
-                v46,
-                (unsigned int *)&v44,
+                v45,
                 (unsigned int *)&v43,
-                (bool *)&v41,
-                v42,
+                (unsigned int *)&v42,
+                (bool *)&v40,
+                v41,
                 a10,
                 a11);
         v22 = v26;
@@ -239,33 +238,33 @@ LABEL_25:
 LABEL_40:
           v12 = a3;
 LABEL_41:
-          v13 = (__int64)a2;
-          v18 = v45;
+          v13 = a2;
+          v18 = v44;
 LABEL_42:
           v21 = a1;
           goto LABEL_43;
         }
         if ( v26 < 0 )
         {
-          if ( !v42[0]
+          if ( !v41[0]
             || v19
             || a7
-            || (!v14 ? (v39 = 0LL) : (v39 = (void *)***((_QWORD ***)v14 + 1)),
-                v28 = (__int64)a11,
+            || (!v14 ? (v38 = 0LL) : (v38 = (void *)***((_QWORD ***)v14 + 1)),
+                v27 = a11,
                 v26 = DrvSetDisplayConfig(
                         0,
                         0LL,
                         0x98Fu,
                         0x102u,
-                        v39,
+                        v38,
                         0,
                         0LL,
                         0LL,
                         *((struct _MDEV **)gpDispInfo + 2),
-                        v46,
+                        v45,
                         0LL,
                         0LL,
-                        (bool *)&v41,
+                        (bool *)&v40,
                         0LL,
                         a10,
                         a11),
@@ -280,12 +279,12 @@ LABEL_42:
         }
         else
         {
-          v28 = (__int64)a11;
+          v27 = a11;
         }
         v22 = v26;
         if ( (v20 & 0x200) != 0 )
         {
-          *((_WORD *)gpsi + 3499) = *(_WORD *)(*(_QWORD *)(SGDGetSessionState(v27) + 24) + 1248LL);
+          *((_WORD *)gpsi + 3499) = *(_WORD *)(*(_QWORD *)(SGDGetSessionState() + 24) + 1248LL);
           ++*((_WORD *)gpsi + 3507);
           for ( i = gppiList; i; i = *(_QWORD *)(i + 376) )
           {
@@ -293,15 +292,15 @@ LABEL_42:
           }
         }
         TrackFullscreenMode(0);
-        if ( !v41 )
+        if ( !v40 )
         {
-          v29 = v46[0];
-          *((struct _MDEV **)gpDispInfo + 2) = v46[0];
-          PowerDimUndimResend((__int64)v29);
-          v22 = xxxResetDisplayDevice((__int64)v14, 0, (v20 >> 4) & 1, v28);
+          v28 = v45[0];
+          *((struct _MDEV **)gpDispInfo + 2) = v45[0];
+          PowerDimUndimResend((__int64)v28);
+          v22 = xxxResetDisplayDevice((__int64)v14, 0, (v20 >> 4) & 1, (__int64)v27);
           if ( v22 < 0 )
           {
-            v43 = 36;
+            v42 = 36;
           }
           goto LABEL_34;
         }
@@ -322,12 +321,12 @@ LABEL_101:
 LABEL_34:
         if ( v14 )
         {
-          v30 = (_QWORD *)*((_QWORD *)v14 + 1);
-          if ( (*(_DWORD *)(*v30 + 64LL) & 1) == 0 )
+          v29 = (_QWORD *)*((_QWORD *)v14 + 1);
+          if ( (*(_DWORD *)(*v29 + 64LL) & 1) == 0 )
           {
             if ( qword_1C028DEF0 )
             {
-              qword_1C028DEF0(v30[3], 1LL, 66693LL);
+              qword_1C028DEF0(v29[3], 1LL, 66693LL);
             }
           }
         }
@@ -341,28 +340,28 @@ LABEL_34:
         }
         goto LABEL_40;
       }
-      v43 = 28;
+      v42 = 28;
     }
     v22 = -1073741823;
     goto LABEL_41;
   }
-  v13 = (__int64)a2;
+  v13 = a2;
   v22 = -1073741790;
 LABEL_77:
-  v18 = v45;
+  v18 = v44;
 LABEL_43:
   if ( a8 )
   {
-    *a8 = (unsigned int)(v43 - 27) <= 1;
+    *a8 = (unsigned int)(v42 - 27) <= 1;
   }
   if ( a9 )
   {
-    *a9 = v41;
+    *a9 = v40;
   }
-  if ( v22 >= 0 && v43 == 29 )
+  if ( v22 >= 0 && v42 == 29 )
   {
     v22 = -1073741266;
   }
-  LogDiagSDC(v21, v13, v12, v22, v44, v43, v18, v41, a11);
+  LogDiagSDC(v21, (__int64)v13, v12, v22, v43, v42, v18, v40, a11);
   return (unsigned int)v22;
 }

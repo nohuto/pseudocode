@@ -19,40 +19,40 @@
  *     KiResetGlobalDpcWatchdogProfiler
  */
 
-void __fastcall KeAccumulateTicks(__int64 a1, int a2, int a3, unsigned __int8 a4, char a5, unsigned int a6)
+void __fastcall KeAccumulateTicks(struct _KPRCB *a1, int a2, int a3, unsigned __int8 a4, char a5, unsigned int a6)
 {
-  _DWORD *v10; // rbp
+  _KTHREAD *CurrentThread; // rbp
   unsigned int v11; // edi
-  int v12; // edx
+  unsigned int DpcCount; // edx
   unsigned int v13; // eax
-  unsigned int v14; // eax
+  unsigned int MaximumDpcQueueDepth; // eax
   __int16 v15; // cx
   unsigned int v16; // ecx
   unsigned int v17; // ecx
-  unsigned int v18; // eax
+  unsigned int InterruptRate; // eax
   int v19; // esi
   int v20; // r15d
   ULONG_PTR v21; // rsi
   char v22; // cl
   __int64 v23; // r13
-  unsigned int v24; // r12d
-  unsigned int v25; // esi
-  unsigned int *v26; // r14
+  unsigned int DpcWatchdogProfileSingleDpcThresholdTicks; // r12d
+  unsigned int DpcWatchdogProfileCumulativeDpcThresholdTicks; // esi
+  int *p_DpcWatchdogCount; // r14
   unsigned int v27; // eax
-  unsigned int v28; // r13d
+  unsigned int DpcTimeCount; // r13d
   unsigned int v29; // r14d
   int v30; // r12d
   bool v31; // zf
-  unsigned int v32; // eax
+  unsigned int SingleDpcSoftTimeLimitTicks; // eax
   unsigned int v33; // ecx
-  unsigned int v34; // edx
+  unsigned int DpcWatchdogPeriodTicks; // edx
   int v35; // r13d
-  unsigned int v36; // r8d
+  unsigned int DpcTimeLimitTicks; // r8d
   unsigned int v37; // r9d
   int v38; // esi
   ULONG_PTR *BugCheckParameter4; // r14
-  ULONG_PTR v40; // r10
-  __int64 v41; // rdx
+  _KSINGLE_DPC_SOFT_TIMEOUT_EVENT_INFO *SingleDpcSoftTimeoutEventInfo; // r10
+  _KDPC *volatile ActiveDpc; // rdx
   ULONG_PTR BugCheckParameter2; // [rsp+30h] [rbp-48h]
   ULONG_PTR BugCheckParameter1; // [rsp+38h] [rbp-40h]
   ULONG_PTR BugCheckParameter3; // [rsp+80h] [rbp+8h]
@@ -61,14 +61,14 @@ void __fastcall KeAccumulateTicks(__int64 a1, int a2, int a3, unsigned __int8 a4
 
   if ( a6 != 4 )
   {
-    KiCheckForTimerExpiration(a1, a6);
+    KiCheckForTimerExpiration((__int64)a1, a6);
   }
-  v10 = *(_DWORD **)(a1 + 8);
-  if ( KiTickAccumulationFromAccountingPeriods && (v10[29] & 0x400) == 0 )
+  CurrentThread = a1->CurrentThread;
+  if ( KiTickAccumulationFromAccountingPeriods && (CurrentThread->MiscFlags & 0x400) == 0 )
   {
-    v10[275] = a5 | (2 * v10[275]);
+    CurrentThread->ModeHistory = a5 | (2 * CurrentThread->ModeHistory);
   }
-  *(_DWORD *)(a1 + 14656) = a3;
+  a1->LastTick = a3;
   v11 = a3 - a2;
   if ( !v11 )
   {
@@ -78,7 +78,7 @@ void __fastcall KeAccumulateTicks(__int64 a1, int a2, int a3, unsigned __int8 a4
     }
     goto LABEL_12;
   }
-  if ( *(_BYTE *)(a1 + 33) )
+  if ( a1->ClockOwner )
   {
     if ( !--KiClockPollCycle )
     {
@@ -106,10 +106,10 @@ void __fastcall KeAccumulateTicks(__int64 a1, int a2, int a3, unsigned __int8 a4
   {
     if ( !KiTickAccumulationFromAccountingPeriods )
     {
-      *(_DWORD *)(a1 + 34504) += v11;
-      v10[183] += v11;
+      a1->UserTime += v11;
+      CurrentThread->UserTime += v11;
     }
-    ++*(_DWORD *)(a1 + 33900);
+    ++a1->DpcWatchdogSequenceNumber;
     KiDpcWatchdogCounterReset(a1);
     goto LABEL_30;
   }
@@ -117,114 +117,122 @@ void __fastcall KeAccumulateTicks(__int64 a1, int a2, int a3, unsigned __int8 a4
   v20 = 1;
   if ( KiTickAccumulationFromAccountingPeriods )
   {
-    if ( *(_BYTE *)(a1 + 32) == 2 && *(_BYTE *)(a1 + 14650) )
+    if ( a1->NestingLevel == 2 && a1->DpcRoutineActive )
     {
-      ++*(_DWORD *)(a1 + 34524);
+      ++a1->DpcTimeCount;
       v19 = 1;
     }
   }
   else
   {
-    v31 = *(_BYTE *)(a1 + 32) == 2;
-    *(_DWORD *)(a1 + 34500) += v11;
-    if ( v31 && *(_BYTE *)(a1 + 14650) )
+    v31 = a1->NestingLevel == 2;
+    a1->KernelTime += v11;
+    if ( v31 && a1->DpcRoutineActive )
     {
-      *(_DWORD *)(a1 + 34508) += v11;
+      a1->DpcTime += v11;
       v19 = 1;
-      ++*(_DWORD *)(a1 + 34524);
+      ++a1->DpcTimeCount;
     }
-    else if ( *(_BYTE *)(a1 + 32) <= 1u )
+    else if ( a1->NestingLevel <= 1u )
     {
-      *(_DWORD *)(*(_QWORD *)(a1 + 8) + 652LL) += v11;
+      a1->CurrentThread->SchedulerApc.SpareLong0 += v11;
     }
     else
     {
-      *(_DWORD *)(a1 + 34512) += v11;
+      a1->InterruptTime += v11;
     }
   }
   if ( a4 >= 2u )
   {
-    ++*(_DWORD *)(a1 + 33836);
+    ++a1->DpcWatchdogCount;
 LABEL_47:
-    v24 = *(_DWORD *)(a1 + 34752);
-    v25 = *(_DWORD *)(a1 + 33844);
-    if ( v24 && v24 <= v25 )
+    DpcWatchdogProfileSingleDpcThresholdTicks = a1->DpcWatchdogProfileSingleDpcThresholdTicks;
+    DpcWatchdogProfileCumulativeDpcThresholdTicks = a1->DpcWatchdogProfileCumulativeDpcThresholdTicks;
+    if ( DpcWatchdogProfileSingleDpcThresholdTicks
+      && DpcWatchdogProfileSingleDpcThresholdTicks <= DpcWatchdogProfileCumulativeDpcThresholdTicks )
     {
-      v25 = *(_DWORD *)(a1 + 34752);
-      v26 = (unsigned int *)(a1 + 33836);
+      DpcWatchdogProfileCumulativeDpcThresholdTicks = a1->DpcWatchdogProfileSingleDpcThresholdTicks;
+      p_DpcWatchdogCount = &a1->DpcWatchdogCount;
     }
     else
     {
-      v26 = (unsigned int *)(a1 + 33836);
-      if ( !v25 )
+      p_DpcWatchdogCount = &a1->DpcWatchdogCount;
+      if ( !DpcWatchdogProfileCumulativeDpcThresholdTicks )
       {
         v30 = 0;
         goto LABEL_63;
       }
     }
-    v27 = *v26;
-    v28 = *(_DWORD *)(a1 + 34524);
-    BugCheckParameter3 = (ULONG_PTR)v26;
-    v29 = v28;
-    if ( v28 <= v27 )
+    v27 = *p_DpcWatchdogCount;
+    DpcTimeCount = a1->DpcTimeCount;
+    BugCheckParameter3 = (ULONG_PTR)p_DpcWatchdogCount;
+    v29 = DpcTimeCount;
+    if ( DpcTimeCount <= v27 )
     {
       v29 = v27;
     }
     v46 = v27;
-    if ( v25 == v29 )
+    if ( DpcWatchdogProfileCumulativeDpcThresholdTicks == v29 )
     {
-      EtwTraceDpcProfilingStackBegin(*(_DWORD *)(a1 + 33900), v25, v28, v27, 0);
+      EtwTraceDpcProfilingStackBegin(
+        a1->DpcWatchdogSequenceNumber,
+        DpcWatchdogProfileCumulativeDpcThresholdTicks,
+        DpcTimeCount,
+        v27,
+        0);
       v27 = v46;
     }
-    if ( v24 && v24 == v28 )
+    if ( DpcWatchdogProfileSingleDpcThresholdTicks && DpcWatchdogProfileSingleDpcThresholdTicks == DpcTimeCount )
     {
-      EtwTraceDpcProfilingStackBegin(*(_DWORD *)(a1 + 33900), v28, v28, v27, 1);
+      EtwTraceDpcProfilingStackBegin(a1->DpcWatchdogSequenceNumber, DpcTimeCount, DpcTimeCount, v27, 1);
     }
-    if ( v25 <= v29 )
+    if ( DpcWatchdogProfileCumulativeDpcThresholdTicks <= v29 )
     {
-      KiDpcWatchdogCaptureStack(a1);
-      EtwTraceDpcProfilingStack(*(_DWORD *)(a1 + 33900), v29);
+      KiDpcWatchdogCaptureStack((__int64)a1);
+      EtwTraceDpcProfilingStack(a1->DpcWatchdogSequenceNumber, v29);
     }
     v30 = 0;
-    if ( v25 < 0x20 )
+    if ( DpcWatchdogProfileCumulativeDpcThresholdTicks < 0x20 )
     {
       v31 = v29 == 16;
     }
     else
     {
-      v31 = v29 == v25 >> 1;
+      v31 = v29 == DpcWatchdogProfileCumulativeDpcThresholdTicks >> 1;
     }
-    v26 = (unsigned int *)BugCheckParameter3;
+    p_DpcWatchdogCount = (int *)BugCheckParameter3;
     LOBYTE(v30) = v31;
 LABEL_63:
-    v32 = *(_DWORD *)(a1 + 14668);
-    if ( v32 )
+    SingleDpcSoftTimeLimitTicks = a1->SingleDpcSoftTimeLimitTicks;
+    if ( SingleDpcSoftTimeLimitTicks )
     {
-      v33 = *(_DWORD *)(a1 + 34524);
-      if ( v33 >= v32 )
+      v33 = a1->DpcTimeCount;
+      if ( v33 >= SingleDpcSoftTimeLimitTicks )
       {
-        v40 = *(_QWORD *)(a1 + 14672);
-        if ( v40 )
+        SingleDpcSoftTimeoutEventInfo = a1->SingleDpcSoftTimeoutEventInfo;
+        if ( SingleDpcSoftTimeoutEventInfo )
         {
-          v41 = *(_QWORD *)(a1 + 14560);
-          if ( v41 )
+          ActiveDpc = a1->DpcData[0].ActiveDpc;
+          if ( ActiveDpc )
           {
-            if ( *(_DWORD *)(v40 + 72) )
+            if ( SingleDpcSoftTimeoutEventInfo->TickCount )
             {
-              if ( *(_QWORD *)(v40 + 64) == *(_QWORD *)(v41 + 24) )
+              if ( SingleDpcSoftTimeoutEventInfo->DeferredRoutine == ActiveDpc->DeferredRoutine )
               {
-                *(_DWORD *)(v40 + 72) = v33;
+                SingleDpcSoftTimeoutEventInfo->TickCount = v33;
               }
             }
             else
             {
-              *(_DWORD *)(v40 + 72) = v33;
-              *(_QWORD *)(v40 + 64) = *(_QWORD *)(v41 + 24);
+              SingleDpcSoftTimeoutEventInfo->TickCount = v33;
+              SingleDpcSoftTimeoutEventInfo->DeferredRoutine = ActiveDpc->DeferredRoutine;
               KiInsertQueueDpc(
-                v40,
-                *(_QWORD *)(a1 + 8),
+                (ULONG_PTR)SingleDpcSoftTimeoutEventInfo,
+                (__int64)a1->CurrentThread,
                 0x7E35C6C7F3DD7277LL
-              * (KiWaitNever ^ __ROR8__(*(_QWORD *)(v41 + 24) ^ _byteswap_uint64(KiWaitAlways ^ v41), KiWaitNever)),
+              * (KiWaitNever ^ __ROR8__(
+                                 (unsigned __int64)ActiveDpc->DeferredRoutine ^ _byteswap_uint64(KiWaitAlways ^ (unsigned __int64)ActiveDpc),
+                                 KiWaitNever)),
                 0LL,
                 0);
             }
@@ -232,33 +240,33 @@ LABEL_63:
         }
       }
     }
-    v34 = *(_DWORD *)(a1 + 33832);
+    DpcWatchdogPeriodTicks = a1->DpcWatchdogPeriodTicks;
     v35 = 0;
-    v36 = *(_DWORD *)(a1 + 34528);
+    DpcTimeLimitTicks = a1->DpcTimeLimitTicks;
     v37 = 0;
     v38 = 0;
     BugCheckParameter1 = 0LL;
     BugCheckParameter2 = 0LL;
     BugCheckParameter3a = 0LL;
-    if ( v34 )
+    if ( DpcWatchdogPeriodTicks )
     {
-      LOBYTE(v38) = *v26 == v34 >> 1;
-      if ( *v26 >= v34 )
+      LOBYTE(v38) = *p_DpcWatchdogCount == DpcWatchdogPeriodTicks >> 1;
+      if ( *p_DpcWatchdogCount >= DpcWatchdogPeriodTicks )
       {
         BugCheckParameter1 = 1LL;
         BugCheckParameter3a = (ULONG_PTR)&KeDpcWatchdogProfileGlobalTriageBlock;
         v35 = 1;
-        BugCheckParameter2 = *(unsigned int *)(a1 + 33832);
+        BugCheckParameter2 = (unsigned int)a1->DpcWatchdogPeriodTicks;
         v37 = 2;
       }
     }
-    if ( v36 && *(_DWORD *)(a1 + 34524) >= v36 )
+    if ( DpcTimeLimitTicks && a1->DpcTimeCount >= DpcTimeLimitTicks )
     {
       BugCheckParameter1 = 0LL;
       BugCheckParameter4 = &KeDpcWatchdogProfileGlobalTriageBlock;
-      BugCheckParameter2 = *(unsigned int *)(a1 + 34524);
+      BugCheckParameter2 = a1->DpcTimeCount;
       v37 = 3;
-      BugCheckParameter3a = *(unsigned int *)(a1 + 34528);
+      BugCheckParameter3a = a1->DpcTimeLimitTicks;
     }
     else
     {
@@ -269,7 +277,7 @@ LABEL_63:
 LABEL_71:
         if ( v30 | v38 )
         {
-          KiInsertQueueDpc(a1 + 35752, 0LL, 0LL, 0LL, 0);
+          KiInsertQueueDpc((ULONG_PTR)&a1->DpcWatchdogDpc, 0LL, 0LL, 0LL, 0);
         }
         goto LABEL_30;
       }
@@ -291,13 +299,13 @@ LABEL_71:
         }
         KiDeferDpcWatchdogViolation();
 LABEL_95:
-        *(_DWORD *)(a1 + 34524) = 0;
-        KiResetGlobalDpcWatchdogProfiler(a1);
+        a1->DpcTimeCount = 0;
+        KiResetGlobalDpcWatchdogProfiler((__int64)a1);
 LABEL_96:
         if ( v35 )
         {
           KiDpcWatchdogCounterReset(a1);
-          ++*(_DWORD *)(a1 + 33900);
+          ++a1->DpcWatchdogSequenceNumber;
         }
         goto LABEL_71;
       }
@@ -317,69 +325,69 @@ LABEL_96:
     goto LABEL_95;
   }
   KiDpcWatchdogCounterReset(a1);
-  ++*(_DWORD *)(a1 + 33900);
+  ++a1->DpcWatchdogSequenceNumber;
   if ( v19 )
   {
     goto LABEL_47;
   }
 LABEL_30:
   if ( !KiTickAccumulationFromAccountingPeriods
-    && v10 != *(_DWORD **)(a1 + 24)
-    && *(_BYTE *)(a1 + 32) <= 1u
-    && (int)KiQueryEffectivePriorityThread((__int64)v10, (struct _KPRCB *)a1) < 8 )
+    && CurrentThread != a1->IdleThread
+    && a1->NestingLevel <= 1u
+    && (int)KiQueryEffectivePriorityThread(CurrentThread, a1) < 8 )
   {
-    *(_DWORD *)(a1 + 34540) += v11;
+    a1->AvailableTime += v11;
   }
   if ( v11 >= 8 )
   {
-    *(_DWORD *)(a1 + 11812) = 0;
+    a1->InterruptRate = 0;
   }
   else
   {
     v17 = v11;
-    *(_DWORD *)(a1 + 11812) += 15 * (*(_DWORD *)(a1 + 34496) - *(_DWORD *)(a1 + 11808));
-    v18 = *(_DWORD *)(a1 + 11812);
+    a1->InterruptRate += 15 * (a1->InterruptCount - a1->InterruptLastCount);
+    InterruptRate = a1->InterruptRate;
     do
     {
-      v18 >>= 4;
+      InterruptRate >>= 4;
       --v17;
     }
     while ( v17 );
-    *(_DWORD *)(a1 + 11812) = v18;
+    a1->InterruptRate = InterruptRate;
   }
-  *(_DWORD *)(a1 + 11808) = *(_DWORD *)(a1 + 34496);
-  v12 = *(_DWORD *)(a1 + 14556);
-  v13 = v12 + *(_DWORD *)(a1 + 14636) - *(_DWORD *)(a1 + 14644);
-  *(_DWORD *)(a1 + 14644) = v12;
-  *(_DWORD *)(a1 + 14636) = v13 >> v11;
-  if ( !*(_DWORD *)(a1 + 14552) || (v15 = *(_WORD *)(a1 + 14652), (v15 & 3) != 0) )
+  a1->InterruptLastCount = a1->InterruptCount;
+  DpcCount = a1->DpcData[0].DpcCount;
+  v13 = DpcCount + a1->DpcRequestRate - a1->DpcLastCount;
+  a1->DpcLastCount = DpcCount;
+  a1->DpcRequestRate = v13 >> v11;
+  if ( !a1->DpcData[0].DpcQueueDepth || (v15 = a1->DpcRequestSlot[0], (v15 & 3) != 0) )
   {
-    v31 = (*(_DWORD *)(a1 + 34516))-- == 1;
+    v31 = a1->AdjustDpcThreshold-- == 1;
     if ( v31 )
     {
-      *(_DWORD *)(a1 + 34516) = KiAdjustDpcThreshold;
-      v14 = *(_DWORD *)(a1 + 14632);
-      if ( v14 < KiMaximumDpcQueueDepth )
+      a1->AdjustDpcThreshold = KiAdjustDpcThreshold;
+      MaximumDpcQueueDepth = a1->MaximumDpcQueueDepth;
+      if ( MaximumDpcQueueDepth < KiMaximumDpcQueueDepth )
       {
-        *(_DWORD *)(a1 + 14632) = v14 + 1;
+        a1->MaximumDpcQueueDepth = MaximumDpcQueueDepth + 1;
       }
     }
   }
   else
   {
-    *(_DWORD *)(a1 + 34516) = KiAdjustDpcThreshold;
+    a1->AdjustDpcThreshold = KiAdjustDpcThreshold;
     if ( (v15 & 0xAF) == 0 )
     {
-      KiRequestSoftwareInterrupt((struct _KPRCB *)a1, 2);
+      KiRequestSoftwareInterrupt(a1, 2);
     }
-    v16 = *(_DWORD *)(a1 + 14632);
-    if ( *(_DWORD *)(a1 + 14636) < (unsigned int)KiIdealDpcRate && v16 > 1 )
+    v16 = a1->MaximumDpcQueueDepth;
+    if ( a1->DpcRequestRate < KiIdealDpcRate && v16 > 1 )
     {
-      *(_DWORD *)(a1 + 14632) = v16 - 1;
+      a1->MaximumDpcQueueDepth = v16 - 1;
     }
   }
 LABEL_12:
-  if ( ((_BYTE)KdDebuggerEnabled || KdEventLoggingEnabled) && KiPollSlot == *(_DWORD *)(a1 + 36) )
+  if ( ((_BYTE)KdDebuggerEnabled || KdEventLoggingEnabled) && KiPollSlot == a1->Number )
   {
     KdCheckForDebugBreak();
   }

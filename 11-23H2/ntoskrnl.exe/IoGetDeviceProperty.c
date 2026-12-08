@@ -69,8 +69,8 @@ NTSTATUS __stdcall IoGetDeviceProperty(
   unsigned int v30; // ebx
   unsigned int v31; // ebx
   unsigned int v32; // ebx
-  _DWORD *v33; // rcx
-  _DWORD *v34; // rbx
+  struct _CM_RESOURCE_LIST *v33; // rcx
+  struct _CM_RESOURCE_LIST *v34; // rbx
   size_t v35; // rdi
   unsigned int v36; // eax
   size_t v37; // r15
@@ -80,7 +80,7 @@ NTSTATUS __stdcall IoGetDeviceProperty(
   int v41; // eax
   unsigned int v42; // ebx
   unsigned int v43; // ebx
-  _DWORD *v44; // rcx
+  struct _CM_RESOURCE_LIST *v44; // rcx
   ULONG v45; // eax
   unsigned int v46; // ebx
   unsigned int v47; // ebx
@@ -189,7 +189,7 @@ NTSTATUS __stdcall IoGetDeviceProperty(
               }
               if ( v43 == 1 )
               {
-                v44 = (_DWORD *)*((_QWORD *)DeviceNode + 69);
+                v44 = (struct _CM_RESOURCE_LIST *)*((_QWORD *)DeviceNode + 69);
                 if ( v44 )
                 {
                   v45 = PnpDetermineResourceListSize(v44);
@@ -393,8 +393,8 @@ LABEL_58:
         goto LABEL_38;
       }
       ExAcquireFastMutex(&PiResourceListLock);
-      v33 = (_DWORD *)*((_QWORD *)DeviceNode + 52);
-      if ( !v33 || (v34 = (_DWORD *)*((_QWORD *)DeviceNode + 53)) == 0LL )
+      v33 = (struct _CM_RESOURCE_LIST *)*((_QWORD *)DeviceNode + 52);
+      if ( !v33 || (v34 = (struct _CM_RESOURCE_LIST *)*((_QWORD *)DeviceNode + 53)) == 0LL )
       {
         *ResultLength = 0;
         DeviceRegProperty = 0;

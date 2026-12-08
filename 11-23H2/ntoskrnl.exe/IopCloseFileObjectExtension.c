@@ -7,15 +7,15 @@
  *     PsReleaseSiloHardReference
  */
 
-void __fastcall IopCloseFileObjectExtension(__int64 a1)
+void __fastcall IopCloseFileObjectExtension(PFILE_OBJECT a1)
 {
-  _QWORD *v1; // rcx
+  _QWORD *FileObjectExtension; // rcx
   __int64 v2; // rcx
 
-  v1 = *(_QWORD **)(a1 + 208);
-  if ( v1 != IopRevocationExtension )
+  FileObjectExtension = a1->FileObjectExtension;
+  if ( FileObjectExtension != IopRevocationExtension )
   {
-    v2 = v1[8];
+    v2 = FileObjectExtension[8];
     if ( v2 )
     {
       *(_DWORD *)(v2 + 4) &= ~1u;

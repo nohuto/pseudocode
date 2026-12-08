@@ -19,7 +19,7 @@ __int64 __fastcall std::map<enum winrt::WindowsUdk::UI::Shell::ShellView,std::sh
   __int64 *v8; // rbx
   __int64 *v9; // rax
   int v10; // ecx
-  __int64 *v11; // rbx
+  __int64 v11; // rbx
   _DWORD *v12; // rax
   __int64 v14; // rax
   __int64 v15; // rdx
@@ -53,7 +53,7 @@ __int64 __fastcall std::map<enum winrt::WindowsUdk::UI::Shell::ShellView,std::sh
   if ( *((_BYTE *)v8 + 25) || *a3 < *((_DWORD *)v8 + 8) )
   {
     std::_Tree<std::_Tmap_traits<enum winrt::WindowsUdk::UI::Shell::ShellView,std::shared_ptr<InputAppViewCoodinatorHandler>,std::less<enum winrt::WindowsUdk::UI::Shell::ShellView>,std::allocator<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,std::shared_ptr<InputAppViewCoodinatorHandler>>>,0>>::_Check_grow_by_1((__int64)a1);
-    v11 = (__int64 *)*a1;
+    v11 = *a1;
     v17 = (unsigned __int64)a1;
     v12 = std::_Allocate<16,std::_Default_allocate_traits>(56LL);
     v12[8] = *a3;

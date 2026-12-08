@@ -7,7 +7,7 @@
  *     <none>
  */
 
-int *__fastcall PnpGetLogString(__int64 a1)
+int *__fastcall PnpGetLogString(UNICODE_STRING *a1)
 {
   int *result; // rax
 
@@ -15,7 +15,7 @@ int *__fastcall PnpGetLogString(__int64 a1)
   {
     return &dword_140B593B4;
   }
-  result = *(int **)(a1 + 8);
+  result = (int *)a1->Buffer;
   if ( !result )
   {
     return &dword_140B593B4;

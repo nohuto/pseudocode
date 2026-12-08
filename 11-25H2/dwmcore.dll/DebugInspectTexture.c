@@ -35,7 +35,7 @@ __int64 __fastcall DebugInspectTexture(struct ID3D11Texture2D *a1, unsigned int 
 
   v14 = 0LL;
   wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)&v14);
-  StagingTexture = GetStagingTexture((__int64)a1, (__int64 *)&v14);
+  StagingTexture = GetStagingTexture(a1, (__int64 *)&v14);
   v5 = StagingTexture;
   if ( StagingTexture >= 0 )
   {

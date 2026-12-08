@@ -34,7 +34,11 @@ __int64 __fastcall DXGPROTECTEDSESSION::QueueSignal(_EX_RUNDOWN_REF *this)
     }
     WdLogSingleEntry1(4LL, 1218LL);
     DXGPROTECTEDSESSION::AddReference((DXGPROTECTEDSESSION *)this, 0);
-    IoQueueWorkItemEx(WorkItem, DXGPROTECTEDSESSION::SignalFenceWorkItemRoutine, DelayedWorkQueue, this);
+    IoQueueWorkItemEx(
+      WorkItem,
+      (PIO_WORKITEM_ROUTINE_EX)DXGPROTECTEDSESSION::SignalFenceWorkItemRoutine,
+      DelayedWorkQueue,
+      this);
   }
   else
   {

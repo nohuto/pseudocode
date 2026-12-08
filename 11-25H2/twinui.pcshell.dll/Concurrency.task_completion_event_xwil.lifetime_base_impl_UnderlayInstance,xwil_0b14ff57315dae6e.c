@@ -17,28 +17,26 @@ char __fastcall Concurrency::task_completion_event<xwil::lifetime_base_impl<Unde
 {
   char v6; // di
   std::_Mutex_base *v7; // rbx
-  __int64 v8; // rax
-  __int128 v10; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v11; // [rsp+30h] [rbp-10h] BYREF
-  std::_Ref_count_base *v12; // [rsp+38h] [rbp-8h]
+  __int128 v9; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v10; // [rsp+30h] [rbp-10h] BYREF
+  std::_Ref_count_base *v11; // [rsp+38h] [rbp-8h]
 
   v6 = 0;
   v7 = (std::_Mutex_base *)(*a1 + 24);
   std::_Mutex_base::lock(v7);
-  v8 = *a1;
-  if ( !*(_BYTE *)(*a1 + 104) && !*(_BYTE *)(v8 + 105) && !*(_QWORD *)(v8 + 88) )
+  if ( !*(_WORD *)(*a1 + 104) && !*(_QWORD *)(*a1 + 88) )
   {
-    v10 = 0LL;
-    __ExceptionPtrCopy((__int64)&v10, a2);
+    v9 = 0LL;
+    __ExceptionPtrCopy((__int64)&v9, a2);
     std::make_shared<Concurrency::details::_ExceptionHolder,std::exception_ptr &,Concurrency::details::_TaskCreationCallstack const &>(
-      (__int64)&v11,
-      (const struct std::exception_ptr *)&v10,
+      (__int64)&v10,
+      (const struct std::exception_ptr *)&v9,
       a3);
-    __ExceptionPtrDestroy((__int64)&v10);
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(*a1 + 88), &v11);
-    if ( v12 )
+    __ExceptionPtrDestroy((__int64)&v9);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(*a1 + 88), (HSTRING_HEADER *)&v10);
+    if ( v11 )
     {
-      std::_Ref_count_base::_Decref(v12);
+      std::_Ref_count_base::_Decref(v11);
     }
     v6 = 1;
   }

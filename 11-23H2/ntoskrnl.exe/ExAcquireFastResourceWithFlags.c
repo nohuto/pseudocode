@@ -55,7 +55,7 @@ char __fastcall ExAcquireFastResourceWithFlags(ULONG_PTR BugCheckParameter2, ULO
   char v40; // r14
   signed __int64 v41; // rax
   __int64 v42; // rdx
-  volatile signed __int64 v43; // rtt
+  signed __int64 v43; // rtt
   int v44; // r13d
   int v45; // r12d
   int v46; // r14d

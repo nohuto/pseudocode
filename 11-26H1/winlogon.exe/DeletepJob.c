@@ -49,19 +49,11 @@ void __fastcall DeletepJob(struct _WINLOGON_JOB **a1, int a2)
     }
     *v10 = v9;
     v9[1] = v10;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_DDqqD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xEu,
-        v6,
-        v2[4],
-        v2[5],
-        *((_QWORD *)v2 + 3),
-        *((_QWORD *)v2 + 4),
-        v2[12]);
+      WPP_SF_DDqqD(WPP_GLOBAL_Control->Logger, 0xEu, v6, v2[4], v2[5], *((_QWORD *)v2 + 3), *((_QWORD *)v2 + 4), v2[12]);
     }
     v2[13] = 0;
     v11 = (void *)*((_QWORD *)v2 + 5);

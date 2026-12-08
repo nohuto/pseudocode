@@ -111,7 +111,7 @@ __int64 __fastcall NtfsDeleteReparsePoint(__int64 a1, _IRP *a2)
   ULONG BufferLength; // [rsp+98h] [rbp-1B0h] BYREF
   __int64 v71; // [rsp+A0h] [rbp-1A8h]
   PREPARSE_DATA_BUFFER ReparseBuffer; // [rsp+A8h] [rbp-1A0h] BYREF
-  ULONGLONG v73; // [rsp+B0h] [rbp-198h] BYREF
+  CLFS_LSN v73; // [rsp+B0h] [rbp-198h] BYREF
   __int64 v74; // [rsp+B8h] [rbp-190h]
   __int64 v75[2]; // [rsp+C0h] [rbp-188h] BYREF
   PVOID v76[2]; // [rsp+D0h] [rbp-178h]
@@ -547,7 +547,7 @@ LABEL_137:
     v28 = v65;
     goto LABEL_159;
   }
-  Record = TxfSetupTransactionContextFromCcb(a1, (__int64)v77->FileObject, 1, 0, 0LL);
+  Record = TxfSetupTransactionContextFromCcb(a1, v77->FileObject, 1, 0, 0LL);
   if ( Record >= 0 )
   {
     if ( *(_DWORD *)(a1 + 24) )
@@ -581,8 +581,8 @@ LABEL_159:
       }
       if ( *(_QWORD *)(FsContext2 + 80) )
       {
-        v73 = 0LL;
-        v73 = TxfWriteAttributeLogRecord(a1, (_QWORD *)v13, 192, &NtfsEmptyString.Length, 0LL, 0, 0, 0, 16);
+        v73.Internal = 0LL;
+        v73.Internal = TxfWriteAttributeLogRecord(a1, (_QWORD *)v13, 192, &NtfsEmptyString.Length, 0LL, 0, 0, 0, 16);
         TxfUpdateTxfDataAttributeMembers(
           (_LIST_ENTRY *)a1,
           v13,

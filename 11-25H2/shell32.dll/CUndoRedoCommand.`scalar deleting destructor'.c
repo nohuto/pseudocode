@@ -12,7 +12,7 @@
 CUndoRedoCommand *__fastcall CUndoRedoCommand::`scalar deleting destructor'(CUndoRedoCommand *this, char a2)
 {
   *((_QWORD *)this + 2) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 3);
+  SafeRelease<IViewSettings>((IUnknown *)this + 3);
   if ( (a2 & 1) != 0 )
   {
     operator delete(this, (const struct std::nothrow_t *)0x28);

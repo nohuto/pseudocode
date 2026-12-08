@@ -101,7 +101,7 @@ LABEL_14:
     {
       InterruptTimePrecise = 0LL;
     }
-    KiSetClockTimerKTimerDeadlines((__int64)KeGetCurrentPrcb(), InterruptTimePrecise, 0);
+    KiSetClockTimerKTimerDeadlines(KeGetCurrentPrcb(), InterruptTimePrecise, 0);
     ClockTickDueTime = KiSetNextClockTickDueTime(InterruptTimePrecise, 1);
   }
   else

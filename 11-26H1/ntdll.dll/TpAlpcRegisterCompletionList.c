@@ -33,5 +33,5 @@ void TpAlpcRegisterCompletionList(PTP_ALPC Alpc)
 LABEL_8:
   _InterlockedExchange(&Alpc->LastConcurrencyCount, 0);
   v3->Flags |= 2u;
-  TppFastAlpcAdjustConcurrencyCount((__int64)Alpc);
+  TppFastAlpcAdjustConcurrencyCount(Alpc);
 }

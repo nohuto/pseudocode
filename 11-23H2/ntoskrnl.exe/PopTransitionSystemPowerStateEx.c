@@ -1070,6 +1070,6 @@ LABEL_226:
   PopShutdownWorkItem.List.Flink = 0LL;
   PopShutdownWorkItem.WorkerRoutine = (void (__fastcall *)(void *))PopGracefulShutdown;
   ExQueueWorkItem(&PopShutdownWorkItem, CriticalWorkQueue);
-  KeSuspendThread((__int64)KeGetCurrentThread());
+  KeSuspendThread(KeGetCurrentThread());
   return STATUS_SYSTEM_SHUTDOWN;
 }

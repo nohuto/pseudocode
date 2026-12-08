@@ -33,7 +33,7 @@ void __fastcall NtfsUpdateRepairConfigurationFlags(__int64 a1, int a2, char a3)
   int v15; // eax
   __int64 v16; // rdx
   unsigned int v17; // [rsp+74h] [rbp-C4h]
-  unsigned int v18; // [rsp+78h] [rbp-C0h]
+  __int64 v18; // [rsp+78h] [rbp-C0h]
   LARGE_INTEGER *v19; // [rsp+88h] [rbp-B0h]
   _QWORD v20[19]; // [rsp+A0h] [rbp-98h] BYREF
   unsigned __int64 v22; // [rsp+158h] [rbp+20h] BYREF
@@ -94,7 +94,7 @@ void __fastcall NtfsUpdateRepairConfigurationFlags(__int64 a1, int a2, char a3)
       *(unsigned int *)(*(_QWORD *)(v7 + 96) + 360LL),
       (PVOID *)&v20[2]);
     v19 = (LARGE_INTEGER *)v20[1];
-    v18 = LODWORD(v20[0]) - LODWORD(v20[1]);
+    v18 = (unsigned int)(LODWORD(v20[0]) - LODWORD(v20[1]));
     v13 = *(_WORD *)(v20[0] + 20LL) + 4;
     v17 = *(unsigned __int16 *)(v20[0] + 20LL) + 4;
     v14 = *(_DWORD *)(v11 + 4);

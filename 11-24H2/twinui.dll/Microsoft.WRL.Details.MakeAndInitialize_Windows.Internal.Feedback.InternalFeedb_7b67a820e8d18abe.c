@@ -47,7 +47,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
     v3[10] = 0LL;
     v6 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::Feedback::IFeedbackBroker,Windows::Internal::Feedback::IStepsRecorder,Microsoft::WRL::FtmBase>>(
            (__int64)v3,
-           (__int64)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
+           &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
            a1);
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::Feedback::IFeedbackBroker,Windows::Internal::Feedback::IStepsRecorder,Microsoft::WRL::FtmBase>::Release((__int64)v3);
     return v6;

@@ -26,25 +26,26 @@ _QWORD *__fastcall ExSweepHandleTable(_KPROCESS *a1, __int64 a2, unsigned __int8
   int v7; // r12d
   ULONG_PTR v8; // rbx
   __int64 *v9; // rdi
-  __int64 v10; // r8
-  int v11; // eax
-  AutoBoost *v12; // rax
-  void *v13; // rdx
-  AutoBoost *v14; // rdi
+  struct _KLOCK_ENTRIES *v10; // r9
+  __int64 v11; // r8
+  int v12; // eax
+  AutoBoost *v13; // rax
+  void *v14; // rdx
+  AutoBoost *v15; // rdi
   _QWORD *result; // rax
-  char v16; // [rsp+40h] [rbp-88h]
-  ULONG_PTR v18; // [rsp+48h] [rbp-80h]
+  char v17; // [rsp+40h] [rbp-88h]
+  ULONG_PTR v19; // [rsp+48h] [rbp-80h]
   _KAPC_STATE ApcState; // [rsp+50h] [rbp-78h] BYREF
 
   memset(&ApcState, 0, sizeof(ApcState));
   v3 = 0;
-  v16 = 0;
+  v17 = 0;
   CurrentThread = KeGetCurrentThread();
   if ( CurrentThread->ApcState.Process != a1 )
   {
     KeStackAttachProcess(a1, &ApcState);
     v3 = 1;
-    v16 = 1;
+    v17 = 1;
   }
   v7 = 0;
   --CurrentThread->KernelApcDisable;
@@ -54,28 +55,28 @@ _QWORD *__fastcall ExSweepHandleTable(_KPROCESS *a1, __int64 a2, unsigned __int8
   {
     while ( 1 )
     {
-      v18 = v8;
+      v19 = v8;
       do
       {
         while ( 1 )
         {
           _m_prefetchw(v9);
-          v10 = *v9;
+          v11 = *v9;
           if ( (*v9 & 1) != 0 )
           {
             break;
           }
-          if ( !v10 )
+          if ( !v11 )
           {
             goto LABEL_9;
           }
-          ExpBlockOnLockedHandleEntry(a2, v9, v10);
+          ExpBlockOnLockedHandleEntry(a2, v9, v11);
         }
       }
-      while ( v10 != _InterlockedCompareExchange64(v9, v10 - 1, v10) );
-      v11 = ObCloseHandleTableEntry2(a2, v9, a1, v8, a3, 1, 0LL);
+      while ( v11 != _InterlockedCompareExchange64(v9, v11 - 1, v11) );
+      v12 = ObCloseHandleTableEntry2(a2, v9, a1, v8, a3, 1, 0LL);
       --CurrentThread->KernelApcDisable;
-      if ( v11 >= 0 )
+      if ( v12 >= 0 )
       {
         ++v7;
       }
@@ -84,31 +85,31 @@ LABEL_9:
       v9 += 2;
       if ( (v8 & 0x3FF) == 0 )
       {
-        v8 = v18 + 8;
-        v9 = (__int64 *)ExpLookupHandleTableEntry((unsigned int *)a2, v18 + 8);
+        v8 = v19 + 8;
+        v9 = (__int64 *)ExpLookupHandleTableEntry((unsigned int *)a2, v19 + 8);
         if ( !v9 )
         {
           break;
         }
       }
     }
-    v3 = v16;
+    v3 = v17;
   }
-  v12 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(a2 + 64), 0LL);
-  v14 = v12;
+  v13 = (AutoBoost *)KeAbPreAcquire(a2 + 64, 0LL, 0LL, v10);
+  v15 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 64), 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(a2 + 64), v12, (struct _KTHREAD *)(a2 + 64));
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(a2 + 64), v13, (struct _KTHREAD *)(a2 + 64));
   }
-  if ( v14 )
+  if ( v15 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v14, v13);
+      AutoBoost::KiAbpPostAcquire(v15, v14);
     }
     else
     {
-      *((_BYTE *)v14 + 10) = 1;
+      *((_BYTE *)v15 + 10) = 1;
     }
   }
   *(_DWORD *)(a2 + 88) -= v7;

@@ -21,14 +21,14 @@
 
 __int64 __fastcall PopFreePowerLimitRequest(_QWORD *P)
 {
-  unsigned __int64 *v2; // rdi
+  _QWORD *v2; // rdi
   unsigned int i; // ebp
   char v4; // bp
   _QWORD *v5; // rcx
-  PVOID *v6; // rax
-  __int64 v7; // rcx
-  unsigned __int64 v8; // rcx
-  unsigned __int64 **v9; // rax
+  _QWORD **v6; // rax
+  struct _DEVICE_OBJECT *v7; // rcx
+  __int64 v8; // rcx
+  _QWORD *v9; // rax
   _QWORD *v10; // rcx
   void *v11; // rcx
   void *v12; // rcx
@@ -36,12 +36,12 @@ __int64 __fastcall PopFreePowerLimitRequest(_QWORD *P)
 
   memset(&Event, 0, sizeof(Event));
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerLimitExtensionLock);
-  v2 = (unsigned __int64 *)P[8];
+  v2 = (_QWORD *)P[8];
   if ( !v2 )
   {
     goto LABEL_23;
   }
-  PopReleaseRwLock(&PopPowerLimitExtensionLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerLimitExtensionLock);
   PopAcquireRwLockExclusive(v2 + 4);
   if ( *((_BYTE *)P + 16) )
   {
@@ -59,7 +59,7 @@ __int64 __fastcall PopFreePowerLimitRequest(_QWORD *P)
     }
     PopEvaluatePowerLimitChange((__int64)v2);
   }
-  PopReleaseRwLock((signed __int64 *)v2 + 4);
+  PopReleaseRwLock((UNICODE_STRING *)v2 + 2);
   v4 = 0;
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerLimitExtensionLock);
   PopAcquireRwLockExclusive(v2 + 4);
@@ -70,7 +70,7 @@ __int64 __fastcall PopFreePowerLimitRequest(_QWORD *P)
     {
       goto LABEL_30;
     }
-    v6 = (PVOID *)P[1];
+    v6 = (_QWORD **)P[1];
     if ( *v6 != P )
     {
       goto LABEL_30;
@@ -78,9 +78,9 @@ __int64 __fastcall PopFreePowerLimitRequest(_QWORD *P)
     *v6 = v5;
     v5[1] = v6;
     P[8] = 0LL;
-    if ( (unsigned __int64 *)v2[2] == v2 + 2 )
+    if ( (_QWORD *)v2[2] == v2 + 2 )
     {
-      v7 = v2[7];
+      v7 = (struct _DEVICE_OBJECT *)v2[7];
       if ( !v7 )
       {
 LABEL_16:
@@ -89,12 +89,12 @@ LABEL_16:
       }
       *(_QWORD *)(PopGetDope(v7) + 72) = 0LL;
       v8 = *v2;
-      if ( *(unsigned __int64 **)(*v2 + 8) == v2 )
+      if ( *(_QWORD **)(*v2 + 8LL) == v2 )
       {
-        v9 = (unsigned __int64 **)v2[1];
-        if ( *v9 == v2 )
+        v9 = (_QWORD *)v2[1];
+        if ( (_QWORD *)*v9 == v2 )
         {
-          *v9 = (unsigned __int64 *)v8;
+          *v9 = v8;
           *(_QWORD *)(v8 + 8) = v9;
           *v2 = 0LL;
           goto LABEL_16;
@@ -105,21 +105,21 @@ LABEL_30:
     }
   }
 LABEL_17:
-  PopReleaseRwLock((signed __int64 *)v2 + 4);
-  PopReleaseRwLock(&PopPowerLimitExtensionLock);
+  PopReleaseRwLock((UNICODE_STRING *)v2 + 2);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerLimitExtensionLock);
   if ( v4 )
   {
     PopAcquireRwLockExclusive(v2 + 4);
     if ( *((_DWORD *)v2 + 44) || *((_DWORD *)v2 + 45) )
     {
       KeInitializeEvent(&Event, NotificationEvent, 0);
-      v2[23] = (unsigned __int64)&Event;
-      PopReleaseRwLock((signed __int64 *)v2 + 4);
+      v2[23] = &Event;
+      PopReleaseRwLock((UNICODE_STRING *)v2 + 2);
       KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
       PopAcquireRwLockExclusive(v2 + 4);
       v2[23] = 0LL;
     }
-    PopReleaseRwLock((signed __int64 *)v2 + 4);
+    PopReleaseRwLock((UNICODE_STRING *)v2 + 2);
     PopCleanPowerLimitExtension(v2);
   }
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopPowerLimitExtensionLock);
@@ -143,5 +143,5 @@ LABEL_23:
     P[5] = 0LL;
   }
   ExFreePoolWithTag(P, 'mlPP');
-  return PopReleaseRwLock(&PopPowerLimitExtensionLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopPowerLimitExtensionLock);
 }

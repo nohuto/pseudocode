@@ -11,7 +11,7 @@ void __fastcall KsepCacheHwIdFree(void *a1)
 {
   if ( a1 )
   {
-    KsepStringFree((__int64)a1 + 40);
+    KsepStringFree((UNICODE_STRING *)((char *)a1 + 40));
     KsepPoolFreePaged(a1);
   }
 }

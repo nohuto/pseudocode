@@ -34,7 +34,7 @@ void __fastcall MiMarkBootGuardPage(unsigned __int64 a1)
   v2 = (__int64)(a1 << 25) >> 16;
   v3 = MiVaToFlushVm(v2);
   v5 = v4 + ((a1 >> 9) & 0x7FFFFFFFF8LL);
-  v6 = MiLockWorkingSetShared((__int64)v3);
+  v6 = MiLockWorkingSetShared((_KPROCESS *)v3);
   MiLockPageTableInternal((__int64)v3, v5, 0);
   if ( (*(_QWORD *)a1 & 1) != 0 )
   {

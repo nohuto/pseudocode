@@ -15,7 +15,7 @@
 __int64 __fastcall CDefView::GetWorkingDirectory(CDefView *this, char **a2)
 {
   __int64 v4; // rcx
-  unsigned __int16 *v5; // rax
+  char *v5; // rax
   __int64 v7; // rcx
   int v8; // eax
   __int64 v9; // rdx
@@ -33,9 +33,9 @@ __int64 __fastcall CDefView::GetWorkingDirectory(CDefView *this, char **a2)
   v4 = *((_QWORD *)this + 113);
   if ( v4 && (*(int (__fastcall **)(__int64, __int64, _QWORD, void **))(*(_QWORD *)v4 + 24LL))(v4, 109LL, 0LL, v15) >= 0 )
   {
-    v5 = (unsigned __int16 *)v15[0];
+    v5 = (char *)v15[0];
     v15[0] = 0LL;
-    *a2 = (char *)v5;
+    *a2 = v5;
 LABEL_4:
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(v15);
     return 0LL;

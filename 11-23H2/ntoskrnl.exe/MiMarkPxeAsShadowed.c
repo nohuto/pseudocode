@@ -23,7 +23,7 @@ void __fastcall MiMarkPxeAsShadowed(unsigned int a1)
   v1 = ((a1 >> 3) & 0x1FF) - 256;
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, &v8);
   *((_BYTE *)qword_140C67044 + ((unsigned __int64)v1 >> 3)) |= 1 << (v1 & 7);
-  KxReleaseQueuedSpinLock((signed __int64)&v8);
+  KxReleaseQueuedSpinLock(&v8);
   OldIrql = v8.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

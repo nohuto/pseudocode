@@ -14,11 +14,11 @@
 
 __int64 __fastcall PopDisablePowerLimitExtension(__int64 a1)
 {
-  signed __int64 *v1; // rsi
+  UNICODE_STRING *v1; // rsi
   __int64 v4; // rbx
   _KEVENT Event; // [rsp+30h] [rbp-28h] BYREF
 
-  v1 = (signed __int64 *)(a1 + 32);
+  v1 = (UNICODE_STRING *)(a1 + 32);
   memset(&Event, 0, sizeof(Event));
   PopAcquireRwLockExclusive((unsigned __int64 *)(a1 + 32));
   if ( !*(_BYTE *)(a1 + 48) )
@@ -32,7 +32,7 @@ __int64 __fastcall PopDisablePowerLimitExtension(__int64 a1)
   PopEvaluatePowerLimitChange(a1);
   PopReleaseRwLock(v1);
   KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
-  PopAcquireRwLockExclusive((unsigned __int64 *)v1);
+  PopAcquireRwLockExclusive((unsigned __int64 *)&v1->Length);
   *(_QWORD *)(a1 + 192) = 0LL;
   v4 = *(_QWORD *)(a1 + 120);
   PopReleaseRwLock(v1);

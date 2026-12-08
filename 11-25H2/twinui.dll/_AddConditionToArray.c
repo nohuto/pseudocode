@@ -11,7 +11,7 @@ __int64 __fastcall _AddConditionToArray(_QWORD *a1, __int64 a2, void *a3)
 {
   int v4; // edi
   __int64 v5; // rdx
-  _QWORD *v7; // rax
+  __int64 *v7; // rax
 
   v4 = 0;
   v5 = a1[1];
@@ -22,11 +22,11 @@ __int64 __fastcall _AddConditionToArray(_QWORD *a1, __int64 a2, void *a3)
                a3),
         v4 >= 0) )
   {
-    v7 = (_QWORD *)(*a1 + 8 * a1[1]++);
+    v7 = (__int64 *)(*a1 + 8 * a1[1]++);
     if ( !v7 )
     {
 LABEL_5:
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+      (*(void (__fastcall **)(__int64, __int64, void *))(*(_QWORD *)a2 + 8LL))(a2, v5, a3);
       return (unsigned int)v4;
     }
     *v7 = a2;

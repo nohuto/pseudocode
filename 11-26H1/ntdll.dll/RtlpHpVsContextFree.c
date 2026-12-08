@@ -12,7 +12,7 @@
 __int64 __fastcall RtlpHpVsContextFree(__int64 a1, _WORD *a2, unsigned __int64 a3, unsigned int *a4)
 {
   unsigned int v4; // esi
-  __int64 v5; // rbx
+  unsigned __int64 v5; // rbx
   __int64 v7; // rdi
   __int64 v8; // r9
   int v9; // ecx
@@ -22,7 +22,7 @@ __int64 __fastcall RtlpHpVsContextFree(__int64 a1, _WORD *a2, unsigned __int64 a
   unsigned int v14; // ecx
   __int64 v15; // r14
   __int128 *v16; // rcx
-  __int64 v17; // rdx
+  unsigned __int64 v17; // rdx
   char v18; // cl
   int v19; // ecx
   __int64 v20; // rax
@@ -36,25 +36,25 @@ __int64 __fastcall RtlpHpVsContextFree(__int64 a1, _WORD *a2, unsigned __int64 a
   }
   if ( !a2 )
   {
-    if ( (unsigned __int8)((v5 ^ (unsigned __int64)RtlpHpHeapGlobals ^ *(_QWORD *)v5) >> 48) )
+    if ( (unsigned __int8)((v5 ^ RtlpHpHeapGlobals ^ *(_QWORD *)v5) >> 48) )
     {
       v19 = (unsigned __int8)(RtlpHpHeapGlobals ^ *(_BYTE *)(v5 + 8) ^ v5);
     }
     else
     {
-      if ( (unsigned __int16)((v5 ^ (unsigned __int64)RtlpHpHeapGlobals ^ *(_QWORD *)v5) >> 32) )
+      if ( (unsigned __int16)((v5 ^ RtlpHpHeapGlobals ^ *(_QWORD *)v5) >> 32) )
       {
-        v17 = v5 - 16LL * (unsigned __int16)((v5 ^ (unsigned __int64)RtlpHpHeapGlobals ^ *(_QWORD *)v5) >> 32);
+        v17 = v5 - 16LL * (unsigned __int16)((v5 ^ RtlpHpHeapGlobals ^ *(_QWORD *)v5) >> 32);
         v18 = RtlpHpHeapGlobals;
-        if ( !(unsigned __int8)((v17 ^ (unsigned __int64)RtlpHpHeapGlobals ^ *(_QWORD *)v17) >> 48) )
+        if ( !(unsigned __int8)((v17 ^ RtlpHpHeapGlobals ^ *(_QWORD *)v17) >> 48) )
         {
-          if ( !(unsigned __int16)((v17 ^ (unsigned __int64)RtlpHpHeapGlobals ^ *(_QWORD *)v17) >> 32) )
+          if ( !(unsigned __int16)((v17 ^ RtlpHpHeapGlobals ^ *(_QWORD *)v17) >> 32) )
           {
             v19 = 0;
             goto LABEL_22;
           }
           v18 = RtlpHpHeapGlobals;
-          v17 -= 16LL * (unsigned __int16)((v17 ^ (unsigned __int64)RtlpHpHeapGlobals ^ *(_QWORD *)v17) >> 32);
+          v17 -= 16LL * (unsigned __int16)((v17 ^ RtlpHpHeapGlobals ^ *(_QWORD *)v17) >> 32);
         }
         v19 = (unsigned __int8)(v18 ^ *(_BYTE *)(v17 + 8) ^ v17);
 LABEL_22:

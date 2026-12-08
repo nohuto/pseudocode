@@ -32,86 +32,84 @@ __int64 __fastcall PALMEMOBJ::bCreatePalette(
         unsigned int a8,
         ULONG a9)
 {
-  __int64 v12; // rcx
-  SIZE_T v13; // r12
+  SIZE_T v12; // r12
   struct HOBJ__ *inserted; // r13
-  unsigned int v15; // ebx
-  unsigned int v16; // r14d
-  unsigned int v17; // edi
-  __int64 v18; // rcx
-  PVOID v19; // rax
-  NSInstrumentation::CLeakTrackingAllocator *v20; // r13
-  int v21; // eax
+  unsigned int v14; // ebx
+  unsigned int v15; // r14d
+  unsigned int v16; // edi
+  __int64 v17; // rcx
+  PVOID v18; // rax
+  NSInstrumentation::CLeakTrackingAllocator *v19; // r13
+  int v20; // eax
   __int64 Pool2; // r12
-  _DWORD *v23; // r8
+  _DWORD *v22; // r8
   int i; // eax
-  int v25; // ecx
-  int v26; // edx
-  unsigned int v27; // ecx
-  int v28; // edx
-  unsigned int v29; // eax
-  _DWORD *v30; // r9
+  int v24; // ecx
+  int v25; // edx
+  unsigned int v26; // ecx
+  int v27; // edx
+  unsigned int v28; // eax
+  _DWORD *v29; // r9
   int j; // ecx
-  int v32; // eax
-  int v33; // r8d
-  unsigned int v34; // eax
-  int v35; // ecx
-  _DWORD *v36; // r8
+  int v31; // eax
+  int v32; // r8d
+  unsigned int v33; // eax
+  int v34; // ecx
+  _DWORD *v35; // r8
   int k; // r9d
-  int v38; // eax
-  int v39; // edx
-  unsigned int v40; // eax
-  int v41; // r8d
-  int v42; // r14d
-  __int64 v43; // rax
-  int v44; // ecx
-  _DWORD *v45; // rdx
-  int v46; // ecx
-  __int64 v47; // rbx
-  unsigned __int16 v48; // dx
+  int v37; // eax
+  int v38; // edx
+  unsigned int v39; // eax
+  int v40; // r8d
+  ULONG v41; // r14d
+  __int64 v42; // rax
+  int v43; // ecx
+  _DWORD *v44; // rdx
+  int v45; // ecx
+  __int64 v46; // rbx
+  unsigned __int16 v47; // dx
+  int v49; // r15d
   int v50; // r15d
-  int v51; // r15d
-  _DWORD *v52; // rcx
-  const unsigned int *v53; // r8
+  _DWORD *v51; // rcx
+  const unsigned int *v52; // r8
   ULONG n; // eax
   ULONG m; // edx
-  int v56; // eax
-  _QWORD *v57; // rax
-  ULONG v58; // edx
-  unsigned int v59; // [rsp+20h] [rbp-158h]
+  int v55; // eax
+  _QWORD *v56; // rax
+  ULONG v57; // edx
+  unsigned int v58; // [rsp+20h] [rbp-158h]
   ULONG Tag[4]; // [rsp+28h] [rbp-150h] BYREF
-  unsigned __int64 v61; // [rsp+38h] [rbp-140h] BYREF
-  __int64 v62; // [rsp+40h] [rbp-138h] BYREF
-  SIZE_T v63; // [rsp+48h] [rbp-130h] BYREF
-  __int64 v64; // [rsp+50h] [rbp-128h]
-  _QWORD v65[3]; // [rsp+60h] [rbp-118h] BYREF
-  _BYTE v66[32]; // [rsp+78h] [rbp-100h] BYREF
-  __int64 v67; // [rsp+98h] [rbp-E0h]
+  unsigned __int64 v60; // [rsp+38h] [rbp-140h] BYREF
+  __int64 v61; // [rsp+40h] [rbp-138h] BYREF
+  SIZE_T v62; // [rsp+48h] [rbp-130h] BYREF
+  __int64 v63; // [rsp+50h] [rbp-128h]
+  _QWORD v64[3]; // [rsp+60h] [rbp-118h] BYREF
+  _BYTE v65[32]; // [rsp+78h] [rbp-100h] BYREF
+  __int64 v66; // [rsp+98h] [rbp-E0h]
   __m128i BackTrace[13]; // [rsp+A0h] [rbp-D8h] BYREF
-  char v69; // [rsp+188h] [rbp+10h]
-  ULONG v70; // [rsp+190h] [rbp+18h]
+  char v68; // [rsp+188h] [rbp+10h]
+  ULONG v69; // [rsp+190h] [rbp+18h]
 
-  v70 = a3;
+  v69 = a3;
   Tag[3] = a9;
-  v12 = *(_QWORD *)(SGDGetSessionState(this) + 24);
-  v64 = v12;
-  v13 = 4LL;
+  v63 = *(_QWORD *)(SGDGetSessionState() + 24);
+  v12 = 4LL;
   if ( a2 == 2 )
   {
-    v59 = a8 & 0x3100300;
+    v58 = a8 & 0x3100300;
     inserted = 0LL;
-    v70 = 0;
-    v15 = a5;
+    v69 = 0;
+    v14 = a5;
     if ( !a5 )
     {
       return 0LL;
     }
-    v16 = a7;
+    v15 = a7;
     if ( !a7 )
     {
       return 0LL;
     }
-    v17 = a6;
+    v16 = a6;
     if ( !a6 )
     {
       return 0LL;
@@ -124,75 +122,75 @@ __int64 __fastcall PALMEMOBJ::bCreatePalette(
     {
       return 0LL;
     }
-    v59 = a8 & 0x3100100 | 0x200;
+    v58 = a8 & 0x3100100 | 0x200;
     inserted = 0LL;
-    v70 = 0;
+    v69 = 0;
     if ( a2 != 16 )
     {
       if ( a2 == 4 )
       {
-        v15 = 255;
-        v17 = 65280;
-        v16 = 16711680;
+        v14 = 255;
+        v16 = 65280;
+        v15 = 16711680;
       }
       else
       {
-        v15 = 16711680;
-        v17 = 65280;
-        v16 = 255;
+        v14 = 16711680;
+        v16 = 65280;
+        v15 = 255;
       }
 LABEL_5:
-      v13 = 52LL;
+      v12 = 52LL;
       goto LABEL_6;
     }
 LABEL_75:
-    v16 = a7;
-    v17 = a6;
-    v15 = a5;
+    v15 = a7;
+    v16 = a6;
+    v14 = a5;
 LABEL_6:
-    v18 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(SGDGetSessionState(v12) + 24) + 6504LL) + 8LL);
-    if ( v18 )
+    v17 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(SGDGetSessionState() + 24) + 6504LL) + 8LL);
+    if ( v17 )
     {
-      v19 = ExAllocateFromLookasideListEx((PLOOKASIDE_LIST_EX)(v18 + 48));
+      v18 = ExAllocateFromLookasideListEx((PLOOKASIDE_LIST_EX)(v17 + 48));
     }
     else
     {
-      v19 = 0LL;
+      v18 = 0LL;
     }
-    *(_QWORD *)this = v19;
-    if ( !v19 )
+    *(_QWORD *)this = v18;
+    if ( !v18 )
     {
       return 0LL;
     }
-    if ( (_DWORD)v13 )
+    if ( (_DWORD)v12 )
     {
       Tag[0] = 1819304263;
-      v62 = 260LL;
-      v20 = gpLeakTrackingAllocator;
-      v63 = v13;
-      v21 = *(_DWORD *)gpLeakTrackingAllocator;
+      v61 = 260LL;
+      v19 = gpLeakTrackingAllocator;
+      v62 = v12;
+      v20 = *(_DWORD *)gpLeakTrackingAllocator;
       if ( !*(_DWORD *)gpLeakTrackingAllocator )
       {
-        Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_PAGED, v13, 'lpaG');
+        Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_PAGED, v12, 'lpaG');
         if ( Pool2 )
         {
-          _InterlockedIncrement64((volatile signed __int64 *)v20 + 14);
+          _InterlockedIncrement64((volatile signed __int64 *)v19 + 14);
         }
         goto LABEL_13;
       }
-      if ( v21 == 1 )
+      if ( v20 == 1 )
       {
         if ( NSInstrumentation::CLeakTrackingAllocator::EnsurePoolTagIncrement(gpLeakTrackingAllocator, 0x6C706147u)
-          && v13 + 16 >= v13 )
+          && v12 + 16 >= v12 )
         {
-          v57 = ExAllocatePool2((POOL_FLAGS)(v62 & 0xFFFFFFFFFFFFFFFDuLL), v13 + 16, Tag[0]);
-          Pool2 = (__int64)v57;
-          if ( v57 )
+          v56 = ExAllocatePool2((POOL_FLAGS)(v61 & 0xFFFFFFFFFFFFFFFDuLL), v12 + 16, Tag[0]);
+          Pool2 = (__int64)v56;
+          if ( v56 )
           {
-            _InterlockedIncrement64((volatile signed __int64 *)v20 + 14);
-            *v57 = 1819304263LL;
-            Pool2 = (__int64)(v57 + 2);
-            if ( v57 != (_QWORD *)-16LL )
+            _InterlockedIncrement64((volatile signed __int64 *)v19 + 14);
+            *v56 = 1819304263LL;
+            Pool2 = (__int64)(v56 + 2);
+            if ( v56 != (_QWORD *)-16LL )
             {
 LABEL_13:
               inserted = 0LL;
@@ -200,7 +198,7 @@ LABEL_13:
             }
           }
           NSInstrumentation::CPointerHashTable::LookupInterlockedDecrement(
-            *((NSInstrumentation::CPointerHashTable **)v20 + 1),
+            *((NSInstrumentation::CPointerHashTable **)v19 + 1),
             0x6C706147uLL);
           inserted = 0LL;
 LABEL_14:
@@ -211,9 +209,9 @@ LABEL_125:
             XEPALOBJ::FreePaletteMemory(this);
             return 0LL;
           }
-          *(_DWORD *)(*(_QWORD *)this + 24LL) = v59 | a2;
-          *(_DWORD *)(*(_QWORD *)this + 28LL) = v70;
-          *(_DWORD *)(*(_QWORD *)this + 32LL) = _InterlockedIncrement((volatile signed __int32 *)(v64 + 3848));
+          *(_DWORD *)(*(_QWORD *)this + 24LL) = v58 | a2;
+          *(_DWORD *)(*(_QWORD *)this + 28LL) = v69;
+          *(_DWORD *)(*(_QWORD *)this + 32LL) = _InterlockedIncrement((volatile signed __int32 *)(v63 + 3848));
           *(_QWORD *)(*(_QWORD *)this + 40LL) = 0LL;
           *(_QWORD *)(*(_QWORD *)this + 48LL) = 0LL;
           *(_DWORD *)(*(_QWORD *)this + 60LL) = 0;
@@ -229,234 +227,234 @@ LABEL_125:
           {
             goto LABEL_16;
           }
-          v50 = a2 - 1;
-          if ( v50 )
+          v49 = a2 - 1;
+          if ( v49 )
           {
-            v51 = v50 - 3;
-            if ( !v51 || v51 == 4 )
+            v50 = v49 - 3;
+            if ( !v50 || v50 == 4 )
             {
 LABEL_16:
-              **(_DWORD **)(*(_QWORD *)this + 112LL) = v15;
-              *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 112LL) + 4LL) = v17;
-              *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 112LL) + 8LL) = v16;
-              if ( v15 == 255 && v17 == 65280 && v16 == 16711680 )
+              **(_DWORD **)(*(_QWORD *)this + 112LL) = v14;
+              *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 112LL) + 4LL) = v16;
+              *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 112LL) + 8LL) = v15;
+              if ( v14 == 255 && v16 == 65280 && v15 == 16711680 )
               {
                 *(_DWORD *)(*(_QWORD *)this + 24LL) |= 4u;
               }
-              else if ( v15 == 63488 && v17 == 2016 && v16 == 31 )
+              else if ( v14 == 63488 && v16 == 2016 && v15 == 31 )
               {
                 *(_DWORD *)(*(_QWORD *)this + 24LL) |= 0x400000u;
               }
-              else if ( v15 == 31744 && v17 == 992 && v16 == 31 )
+              else if ( v14 == 31744 && v16 == 992 && v15 == 31 )
               {
                 *(_DWORD *)(*(_QWORD *)this + 24LL) |= 0x200000u;
               }
-              v23 = *(_DWORD **)(*(_QWORD *)this + 112LL);
-              for ( i = 0; (v15 & 1) == 0; ++i )
+              v22 = *(_DWORD **)(*(_QWORD *)this + 112LL);
+              for ( i = 0; (v14 & 1) == 0; ++i )
               {
-                v15 >>= 1;
+                v14 >>= 1;
               }
-              v25 = i;
+              v24 = i;
               do
               {
-                v26 = v25;
-                v15 >>= 1;
-                ++v25;
+                v25 = v24;
+                v14 >>= 1;
+                ++v24;
               }
-              while ( (v15 & 1) != 0 );
-              v27 = v25 - i;
-              v23[9] = v27;
-              if ( v27 > 8 )
+              while ( (v14 & 1) != 0 );
+              v26 = v24 - i;
+              v22[9] = v26;
+              if ( v26 > 8 )
               {
-                i = v26 - 7;
+                i = v25 - 7;
               }
-              v23[6] = i;
-              v28 = 8;
-              if ( v27 > 8 )
+              v22[6] = i;
+              v27 = 8;
+              if ( v26 > 8 )
               {
-                v29 = 0;
+                v28 = 0;
               }
               else
               {
-                v29 = 8 - v27;
+                v28 = 8 - v26;
               }
-              v23[3] = v29;
-              v30 = *(_DWORD **)(*(_QWORD *)this + 112LL);
-              for ( j = 0; (v17 & 1) == 0; ++j )
-              {
-                v17 >>= 1;
-              }
-              v32 = j;
-              do
-              {
-                v33 = v32;
-                v17 >>= 1;
-                ++v32;
-              }
-              while ( (v17 & 1) != 0 );
-              v34 = v32 - j;
-              v30[10] = v34;
-              if ( v34 > 8 )
-              {
-                j = v33 - 7;
-              }
-              v30[7] = j;
-              v35 = 16;
-              if ( v34 <= 8 )
-              {
-                v28 = 16 - v34;
-              }
-              v30[4] = v28;
-              v36 = *(_DWORD **)(*(_QWORD *)this + 112LL);
-              for ( k = 0; (v16 & 1) == 0; ++k )
+              v22[3] = v28;
+              v29 = *(_DWORD **)(*(_QWORD *)this + 112LL);
+              for ( j = 0; (v16 & 1) == 0; ++j )
               {
                 v16 >>= 1;
               }
-              v38 = k;
+              v31 = j;
               do
               {
-                v39 = v38;
+                v32 = v31;
                 v16 >>= 1;
-                ++v38;
+                ++v31;
               }
               while ( (v16 & 1) != 0 );
-              v40 = v38 - k;
-              v36[11] = v40;
-              if ( v40 > 8 )
+              v33 = v31 - j;
+              v29[10] = v33;
+              if ( v33 > 8 )
               {
-                k = v39 - 7;
+                j = v32 - 7;
               }
-              v36[8] = k;
-              if ( v40 <= 8 )
+              v29[7] = j;
+              v34 = 16;
+              if ( v33 <= 8 )
               {
-                v35 = 24 - v40;
+                v27 = 16 - v33;
               }
-              v36[5] = v35;
+              v29[4] = v27;
+              v35 = *(_DWORD **)(*(_QWORD *)this + 112LL);
+              for ( k = 0; (v15 & 1) == 0; ++k )
+              {
+                v15 >>= 1;
+              }
+              v37 = k;
+              do
+              {
+                v38 = v37;
+                v15 >>= 1;
+                ++v37;
+              }
+              while ( (v15 & 1) != 0 );
+              v39 = v37 - k;
+              v35[11] = v39;
+              if ( v39 > 8 )
+              {
+                k = v38 - 7;
+              }
+              v35[8] = k;
+              if ( v39 <= 8 )
+              {
+                v34 = 24 - v39;
+              }
+              v35[5] = v34;
             }
           }
           else
           {
-            v52 = *(_DWORD **)(*(_QWORD *)this + 112LL);
-            v53 = a4;
+            v51 = *(_DWORD **)(*(_QWORD *)this + 112LL);
+            v52 = a4;
             if ( a4 )
             {
               for ( m = 0; ; ++m )
               {
                 Tag[2] = m;
-                if ( m >= v70 )
+                if ( m >= v69 )
                 {
                   break;
                 }
-                v56 = *v53++;
-                *v52++ = v56;
-                v65[2] = v52;
+                v55 = *v52++;
+                *v51++ = v55;
+                v64[2] = v51;
               }
-              v41 = 4;
-              v42 = a9;
+              v40 = 4;
+              v41 = a9;
 LABEL_44:
-              v43 = *(_QWORD *)this;
+              v42 = *(_QWORD *)this;
               if ( *(_DWORD *)(*(_QWORD *)this + 28LL) )
               {
-                v46 = 2;
-                v41 = 1;
+                v45 = 2;
+                v40 = 1;
 LABEL_49:
-                *(_DWORD *)(v43 + 100) = v41;
-                *(_DWORD *)(*(_QWORD *)this + 96LL) = v46;
-                HmgInsertObjectHelper::HmgInsertObjectHelper((HmgInsertObjectHelper *)v66);
-                v47 = *(_QWORD *)this;
-                if ( !v67 )
+                *(_DWORD *)(v42 + 100) = v40;
+                *(_DWORD *)(*(_QWORD *)this + 96LL) = v45;
+                HmgInsertObjectHelper::HmgInsertObjectHelper((HmgInsertObjectHelper *)v65);
+                v46 = *(_QWORD *)this;
+                if ( !v66 )
                 {
-                  v48 = 11;
-                  if ( !v42 )
+                  v47 = 11;
+                  if ( !v41 )
                   {
-                    v48 = 3;
+                    v47 = 3;
                   }
-                  inserted = HmgInsertObjectInternal(*(void **)this, v48, 8);
+                  inserted = HmgInsertObjectInternal(*(void **)this, v47, 8);
                   if ( inserted )
                   {
-                    v67 = v47;
+                    v66 = v46;
                   }
                 }
-                HmgInsertObjectHelper::~HmgInsertObjectHelper((HmgInsertObjectHelper *)v66);
+                HmgInsertObjectHelper::~HmgInsertObjectHelper((HmgInsertObjectHelper *)v65);
                 if ( inserted )
                 {
                   return 1LL;
                 }
                 goto LABEL_125;
               }
-              v44 = *(_DWORD *)(v43 + 24);
-              if ( (v44 & 2) == 0 )
+              v43 = *(_DWORD *)(v42 + 24);
+              if ( (v43 & 2) == 0 )
               {
-                if ( (v44 & 8) != 0 )
+                if ( (v43 & 8) != 0 )
                 {
-                  v41 = 6;
+                  v40 = 6;
                 }
                 else
                 {
-                  v41 = 8 - ((v44 & 0x10) != 0);
+                  v40 = 8 - ((v43 & 0x10) != 0);
                 }
                 goto LABEL_48;
               }
-              v45 = *(_DWORD **)(v43 + 112);
-              if ( v45[2] == 31 )
+              v44 = *(_DWORD **)(v42 + 112);
+              if ( v44[2] == 31 )
               {
-                if ( v45[1] == 2016 && *v45 == 63488 )
+                if ( v44[1] == 2016 && *v44 == 63488 )
                 {
-                  v41 = 3;
+                  v40 = 3;
                   goto LABEL_48;
                 }
-                if ( v45[1] == 992 && *v45 == 31744 )
+                if ( v44[1] == 992 && *v44 == 31744 )
                 {
                   goto LABEL_48;
                 }
               }
-              v41 = 5;
+              v40 = 5;
 LABEL_48:
-              v46 = v41;
+              v45 = v40;
               goto LABEL_49;
             }
-            for ( n = 0; n < v70; ++n )
+            for ( n = 0; n < v69; ++n )
             {
-              *v52++ = 0;
+              *v51++ = 0;
             }
           }
-          v41 = 4;
-          v42 = a9;
+          v40 = 4;
+          v41 = a9;
           goto LABEL_44;
         }
       }
-      else if ( v21 == 2 )
+      else if ( v20 == 2 )
       {
-        v61 = 0LL;
-        if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1819304263, &v61) )
+        v60 = 0LL;
+        if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1819304263, &v60) )
         {
-          v65[0] = &v62;
-          v65[1] = Tag;
+          v64[0] = &v61;
+          v64[1] = Tag;
           Pool2 = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64___(
-                             (__int64)v20,
-                             (__int64)v65,
-                             &v63);
+                             (__int64)v19,
+                             (__int64)v64,
+                             &v62);
           inserted = 0LL;
           goto LABEL_14;
         }
-        v69 = 0;
-        if ( v13 < 0x1000 || (v13 & 0xFFF) != 0 )
+        v68 = 0;
+        if ( v12 < 0x1000 || (v12 & 0xFFF) != 0 )
         {
-          v69 = 1;
-          v13 += 16LL;
-          v63 = v13;
+          v68 = 1;
+          v12 += 16LL;
+          v62 = v12;
         }
-        Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_PAGED, v13, v58);
+        Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_PAGED, v12, v57);
         if ( Pool2 )
         {
-          _InterlockedIncrement64((volatile signed __int64 *)v20 + 16);
+          _InterlockedIncrement64((volatile signed __int64 *)v19 + 16);
           NSInstrumentation::CBackTrace::CBackTrace((PVOID *)BackTrace);
-          if ( v69 && (unsigned __int64)(Pool2 & 0xFFF) + 16 < 0x1000 )
+          if ( v68 && (unsigned __int64)(Pool2 & 0xFFF) + 16 < 0x1000 )
           {
             if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
-                   (__int64)v20,
+                   (__int64)v19,
                    (unsigned __int64 *)Pool2,
-                   v61,
+                   v60,
                    BackTrace) )
             {
               Pool2 += 16LL;
@@ -465,15 +463,15 @@ LABEL_48:
             }
           }
           else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
-                      (__int64)v20,
+                      (__int64)v19,
                       Pool2,
-                      v61,
+                      v60,
                       BackTrace) )
           {
             inserted = 0LL;
             goto LABEL_14;
           }
-          _InterlockedIncrement64((volatile signed __int64 *)v20 + 17);
+          _InterlockedIncrement64((volatile signed __int64 *)v19 + 17);
           _lambda_fbf80a8de0504b0922e6810f5f982d9a_::_lambda_invoker_cdecl_<void *>((PVOID)Pool2);
         }
       }
@@ -482,8 +480,8 @@ LABEL_48:
     Pool2 = 0LL;
     goto LABEL_14;
   }
-  v13 = 4 * a3 + 4;
-  v59 = a8 & 0x3102F00;
+  v12 = 4 * a3 + 4;
+  v58 = a8 & 0x3102F00;
   if ( a3 )
   {
     inserted = 0LL;

@@ -12,13 +12,13 @@
 
 __int64 __fastcall CExecuteItem::_GetContextMenu(CExecuteItem *this, struct IContextMenu **a2)
 {
-  HRESULT v4; // ebx
+  int v4; // ebx
   const unsigned __int16 *v5; // rdx
   __int64 (__fastcall ***v6)(_QWORD, GUID *, __int64 *); // rdi
   __int64 (__fastcall *v7)(_QWORD, GUID *, __int64 *); // rbx
   __int64 v8; // rbx
   __int64 (__fastcall *v9)(__int64, __int64 *); // rdi
-  struct IBindCtx v10; // rcx
+  struct IContextMenu *v10; // rcx
   __int64 v12; // [rsp+60h] [rbp+28h] BYREF
   __int64 v13; // [rsp+68h] [rbp+30h] BYREF
   void *ppvOut; // [rsp+70h] [rbp+38h] BYREF
@@ -75,11 +75,11 @@ __int64 __fastcall CExecuteItem::_GetContextMenu(CExecuteItem *this, struct ICon
           if ( v4 < 0 )
           {
 LABEL_12:
-            v10.lpVtbl = (IBindCtxVtbl *)*a2;
+            v10 = *a2;
             *a2 = 0LL;
-            if ( v10.lpVtbl )
+            if ( v10 )
             {
-              (*((void (__fastcall **)(struct IBindCtx))v10.lpVtbl->QueryInterface + 2))(v10);
+              ((void (__fastcall *)(struct IContextMenu *))v10->lpVtbl->Release)(v10);
             }
           }
           Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&ppvOut);

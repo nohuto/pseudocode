@@ -51,7 +51,7 @@ __int64 __fastcall rimObsAddInputObserver(
   void *v28; // r9
   __int64 v29; // rax
   _QWORD *v30; // rdx
-  _QWORD *p_Callback; // rcx
+  ULONG64 v31; // rcx
   int v32; // ebx
   __int64 v33; // rdx
   __int64 v34; // r8
@@ -268,7 +268,7 @@ __int64 __fastcall rimObsAddInputObserver(
     KeLeaveCriticalRegion();
     if ( v32 < 0 )
     {
-      p_Callback = &WPP_GLOBAL_Control->Callback;
+      v31 = (ULONG64)WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
         || (v47 = 1, WPP_GLOBAL_Control->Level < 3u) )
@@ -296,7 +296,7 @@ __int64 __fastcall rimObsAddInputObserver(
       v32 = RawInputManagerInputObserverObjectResolveHandle((char *)Handle, (__int64)v30, a4, &Object);
       if ( v32 < 0 )
       {
-        p_Callback = &WPP_GLOBAL_Control->Callback;
+        v31 = (ULONG64)WPP_GLOBAL_Control;
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
           || (v45 = 1, WPP_GLOBAL_Control->Level < 3u) )
@@ -444,7 +444,7 @@ __int64 __fastcall rimObsAddInputObserver(
     else if ( a4 )
     {
       v30 = a9;
-      p_Callback = (_QWORD *)MmUserProbeAddress;
+      v31 = MmUserProbeAddress;
       if ( (unsigned __int64)a9 >= MmUserProbeAddress )
       {
         v30 = (_QWORD *)MmUserProbeAddress;
@@ -453,7 +453,7 @@ __int64 __fastcall rimObsAddInputObserver(
     }
     else
     {
-      p_Callback = a9;
+      v31 = (ULONG64)a9;
       *a9 = Handle;
     }
   }
@@ -461,7 +461,7 @@ __int64 __fastcall rimObsAddInputObserver(
   {
     v32 = -1073741823;
   }
-  v51 = W32GetUserSessionState(p_Callback, v30);
+  v51 = W32GetUserSessionState(v31, v30);
   RIMUnlockExclusive((unsigned __int64 *)(v51 + 64));
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 1) == 0

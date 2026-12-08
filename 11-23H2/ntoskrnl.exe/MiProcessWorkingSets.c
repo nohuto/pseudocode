@@ -402,7 +402,7 @@ LABEL_102:
           }
           if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
           {
-            KiReleaseQueuedSpinLockInstrumented((__int64 *)&LockHandle, retaddr);
+            KiReleaseQueuedSpinLockInstrumented(&LockHandle, retaddr);
             goto LABEL_128;
           }
           _m_prefetchw(&LockHandle);
@@ -416,7 +416,7 @@ LABEL_102:
             {
               goto LABEL_40;
             }
-            Next = KxWaitForLockChainValid((__int64 *)&LockHandle);
+            Next = KxWaitForLockChainValid(&LockHandle);
             v22 = v89;
           }
           LockHandle.LockQueue.Next = 0LL;
@@ -483,7 +483,7 @@ LABEL_40:
           v34 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&qword_140C69880, (__int64)&LockHandle);
           if ( v34 )
           {
-            KxWaitForLockOwnerShip((__int64)&LockHandle, v34);
+            KxWaitForLockOwnerShip(&LockHandle, v34);
 LABEL_85:
             v22 = v89;
           }
@@ -551,7 +551,7 @@ LABEL_51:
           v87 = *v29;
           BYTE1(v87) |= 6u;
           *(_WORD *)v29 = v87;
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           v68 = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -631,7 +631,7 @@ LABEL_64:
       {
         LOBYTE(v82[2].Header.SignalState) = 0;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v47 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -693,7 +693,7 @@ LABEL_64:
         *(_QWORD *)&v2[103].Header.Lock = v50;
         v2[100].Header.WaitListHead.Flink = (struct _LIST_ENTRY *)((char *)v49 + v50);
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v47 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

@@ -20,7 +20,7 @@ void __fastcall lambda_e810a50df65146e26d3c731c6ecf4f33_::operator()(_QWORD *a1)
   v4._Hnd = SystemSettings::Personalization::BackgroundChooseBackground::Unsubscribe;
   v4._Id = 0;
   std::thread::_Start<void (SystemSettings::Personalization::BackgroundChooseBackground::*)(void),SystemSettings::Personalization::BackgroundChooseBackground * const &>(
-    (__int64)&v3,
+    &v3,
     &v4,
     a1);
   if ( !v3._Id )

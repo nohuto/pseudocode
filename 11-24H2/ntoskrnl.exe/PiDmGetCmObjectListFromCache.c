@@ -27,5 +27,5 @@ __int64 __fastcall PiDmGetCmObjectListFromCache(
   v9[1] = a3;
   v10 = a1;
   v6 = CmMapCmObjectTypeToPnpObjectType(a1);
-  return PiDmGetObjectList(v6, PiDmCmObjectMatchCallback, (__int64)v9, v7, a5, a6);
+  return PiDmGetObjectList(v6, PiDmCmObjectMatchCallback, (__int64)v9, v7, a5, (GUID *)a6);
 }

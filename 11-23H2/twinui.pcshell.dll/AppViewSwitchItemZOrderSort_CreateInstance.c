@@ -16,7 +16,7 @@ __int64 __fastcall AppViewSwitchItemZOrderSort_CreateInstance(const struct _GUID
 {
   _DWORD *v3; // rcx
   _DWORD *v4; // rcx
-  _DWORD *v5; // r9
+  GUID *v5; // r9
   _DWORD *v6; // rdx
   int CanCastTo; // edi
   const struct _GUID *v9; // rcx

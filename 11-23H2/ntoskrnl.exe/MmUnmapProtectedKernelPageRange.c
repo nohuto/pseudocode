@@ -21,6 +21,7 @@ __int64 __fastcall MmUnmapProtectedKernelPageRange(unsigned __int64 a1, __int64 
   unsigned __int64 v5; // rbx
   int v6; // ebp
   bool v7; // zf
+  __int64 result; // rax
   _BYTE v9[192]; // [rsp+20h] [rbp-E8h] BYREF
 
   memset(v9, 0, 0xB8uLL);
@@ -34,7 +35,7 @@ LABEL_13:
       PteAddress += 8LL;
       if ( !--a2 )
       {
-        return MiFlushTbList(v9);
+        goto LABEL_14;
       }
     }
     MiInsertTbFlushEntry((__int64)v9, PteAddress << 25 >> 16, 1LL, 0);
@@ -68,5 +69,7 @@ LABEL_9:
     }
     goto LABEL_13;
   }
-  return MiFlushTbList(v9);
+LABEL_14:
+  MiFlushTbList((__int64)v9);
+  return result;
 }

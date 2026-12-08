@@ -25,8 +25,8 @@ __int64 __fastcall MiCoalesceFreeSmallPages(unsigned __int64 a1, char a2)
   unsigned int v2; // r14d
   unsigned __int64 v3; // rdi
   __int64 v4; // rt0
-  __int64 v5; // rsi
-  __int64 v6; // r13
+  unsigned __int64 v5; // rsi
+  unsigned __int64 v6; // r13
   unsigned __int16 v7; // r9
   __int64 v8; // r8
   int v9; // ecx
@@ -240,7 +240,7 @@ LABEL_34:
     {
       if ( (v31 & 0x70000) != 0 )
       {
-        MiSetOriginalPtePfnFromFreeList((__int64 *)(v28 + 16));
+        MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v28 + 16));
         v26 = v60;
         v28 += 48LL;
         ++v25;
@@ -274,7 +274,7 @@ LABEL_104:
           {
             if ( v48 != v6 )
             {
-              MiReturnFreeZeroPage(v48, 512LL);
+              MiReturnFreeZeroPage(v48, 512);
             }
             if ( v48 != v5 )
             {
@@ -471,7 +471,8 @@ LABEL_77:
     v44 += 48LL;
   }
   while ( v43 < 0x10 );
-  MiInsertPageInFreeOrZeroedList(v3);
+  LOBYTE(v2) = v63 != 0;
+  MiInsertPageInFreeOrZeroedList(v3, v2 + 1);
   if ( v64 != v5 )
   {
     _InterlockedAnd64((volatile signed __int64 *)(v64 + 24), 0x7FFFFFFFFFFFFFFFuLL);

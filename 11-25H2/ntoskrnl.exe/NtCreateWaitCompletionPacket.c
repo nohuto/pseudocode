@@ -30,14 +30,14 @@ NTSTATUS NtCreateWaitCompletionPacket(
   _GENERAL_LOOKASIDE *P; // rdi
   __int64 v10; // rbx
   _GENERAL_LOOKASIDE *L; // rdi
-  NTSTATUS Information; // edi
+  NTSTATUS inserted; // edi
   unsigned int DefaultNonPagedPoolCharge; // ecx
   void *v14; // rcx
   struct _KPRCB *v15; // rdx
   _GENERAL_LOOKASIDE *v16; // rcx
   __int64 v18; // [rsp+48h] [rbp-70h] BYREF
   __int64 v19[3]; // [rsp+50h] [rbp-68h] BYREF
-  _OWORD v20[5]; // [rsp+68h] [rbp-50h] BYREF
+  UNICODE_STRING v20; // [rsp+68h] [rbp-50h] BYREF
 
   v19[0] = 0LL;
   v4 = 0LL;
@@ -52,7 +52,7 @@ NTSTATUS NtCreateWaitCompletionPacket(
     *(_QWORD *)v6 = *(_QWORD *)v6;
   }
   v7 = IopWaitCompletionPacketObjectType;
-  v20[0] = 0LL;
+  v20 = 0LL;
   v18 = 0LL;
   CurrentPrcb = KeGetCurrentPrcb();
   P = CurrentPrcb->PPLookasideList[4].P;
@@ -73,8 +73,8 @@ NTSTATUS NtCreateWaitCompletionPacket(
   if ( v10 )
   {
     *(_DWORD *)v10 = CurrentPrcb->Number;
-    Information = ObpCaptureObjectCreateInformation(PreviousMode, PreviousMode, (__int64)ObjectAttributes, v20, v10, 0);
-    if ( Information < 0 )
+    inserted = ObpCaptureObjectCreateInformation(PreviousMode, PreviousMode, (__int64)ObjectAttributes, &v20, v10, 0);
+    if ( inserted < 0 )
     {
 LABEL_19:
       v15 = KeGetCurrentPrcb();
@@ -104,24 +104,24 @@ LABEL_19:
     }
     if ( (*(_DWORD *)v10 & v7->TypeInfo.InvalidAttributes) != 0 )
     {
-      Information = STATUS_INVALID_PARAMETER;
+      inserted = STATUS_INVALID_PARAMETER;
       goto LABEL_13;
     }
     if ( (*(_DWORD *)v10 & 0x10) != 0 && !SeSinglePrivilegeCheck(SeCreatePermanentPrivilege, PreviousMode) )
     {
-      Information = STATUS_PRIVILEGE_NOT_HELD;
+      inserted = STATUS_PRIVILEGE_NOT_HELD;
       goto LABEL_13;
     }
     DefaultNonPagedPoolCharge = v7->TypeInfo.DefaultNonPagedPoolCharge;
     *(_DWORD *)(v10 + 20) = v7->TypeInfo.DefaultPagedPoolCharge;
     *(_DWORD *)(v10 + 24) = DefaultNonPagedPoolCharge;
-    Information = ObpAllocateObject((_DWORD *)v10, PreviousMode, (__int64)v7, v20, 112, &v18, 0LL);
-    if ( Information < 0 )
+    inserted = ObpAllocateObject((_DWORD *)v10, PreviousMode, v7, &v20, 112, &v18, 0LL);
+    if ( inserted < 0 )
     {
 LABEL_13:
-      if ( *((_QWORD *)&v20[0] + 1) )
+      if ( v20.Buffer )
       {
-        ObpFreeObjectNameBuffer((__int64)v20);
+        ObpFreeObjectNameBuffer((__int64)&v20);
       }
       v14 = *(void **)(v10 + 32);
       if ( v14 )
@@ -143,20 +143,20 @@ LABEL_13:
   }
   else
   {
-    Information = STATUS_INSUFFICIENT_RESOURCES;
+    inserted = STATUS_INSUFFICIENT_RESOURCES;
   }
 LABEL_21:
-  if ( Information >= 0 )
+  if ( inserted >= 0 )
   {
     *(_QWORD *)(v4 + 96) = 0LL;
     *(_BYTE *)(v4 + 104) = 0;
     *(_BYTE *)(v4 + 105) = 0;
     *(_QWORD *)(v4 + 88) = 0LL;
-    Information = ObInsertObjectEx((_QWORD *)v4, 0LL, DesiredAccess, 0, 0, 0LL, (__int64)v19);
-    if ( Information >= 0 )
+    inserted = ObInsertObjectEx((_QWORD *)v4, 0LL, DesiredAccess, 0, 0, 0LL, (__int64)v19);
+    if ( inserted >= 0 )
     {
       *WaitCompletionPacketHandle = (HANDLE)v19[0];
     }
   }
-  return Information;
+  return inserted;
 }

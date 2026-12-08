@@ -44,7 +44,7 @@ __int64 __fastcall IommupMapDeviceInternal(KSPIN_LOCK *a1, __int64 a2, int *a3)
   __int64 v26; // rcx
   _QWORD *v28; // rax
   unsigned __int8 CurrentIrql; // bl
-  _QWORD *v30; // rax
+  KSPIN_LOCK *v30; // rax
   KSPIN_LOCK v31; // rcx
   KSPIN_LOCK *v32; // rax
   KSPIN_LOCK *v33; // rcx
@@ -155,7 +155,7 @@ __int64 __fastcall IommupMapDeviceInternal(KSPIN_LOCK *a1, __int64 a2, int *a3)
           v16[1] = v30;
           *v16 = v31;
           *(_QWORD *)(v31 + 8) = v16;
-          *v30 = v16;
+          *v30 = (KSPIN_LOCK)v16;
           v32 = a1 + 4;
           v33 = (KSPIN_LOCK *)a1[4];
           if ( v33 == a1 + 4 )

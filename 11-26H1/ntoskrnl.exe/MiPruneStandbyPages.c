@@ -34,7 +34,7 @@ __int64 __fastcall MiPruneStandbyPages(__int64 a1, unsigned int a2, unsigned __i
   unsigned int v15; // ebp
   int v16; // edx
   __int64 v17; // rbx
-  unsigned int v18; // r15d
+  unsigned int Value; // r15d
   unsigned __int8 v19; // bl
   unsigned int v20; // ebp
   ULONG_PTR v21; // rax
@@ -55,7 +55,7 @@ __int64 __fastcall MiPruneStandbyPages(__int64 a1, unsigned int a2, unsigned __i
   int v36; // [rsp+20h] [rbp-68h]
   __int64 v37; // [rsp+28h] [rbp-60h]
   __int128 v38; // [rsp+30h] [rbp-58h] BYREF
-  unsigned int v40; // [rsp+98h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v40; // [rsp+98h] [rbp+10h] BYREF
   unsigned __int8 v41; // [rsp+A0h] [rbp+18h]
   __int64 v42; // [rsp+A8h] [rbp+20h]
 
@@ -116,7 +116,7 @@ __int64 __fastcall MiPruneStandbyPages(__int64 a1, unsigned int a2, unsigned __i
                 LOBYTE(v31) = 2;
                 KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v31);
               }
-              v40 = 0;
+              v40.Value = 0;
               while ( _interlockedbittestandset64((volatile signed __int32 *)(v33 + 24), 0x3FuLL) )
               {
                 do
@@ -173,7 +173,7 @@ __int64 __fastcall MiPruneStandbyPages(__int64 a1, unsigned int a2, unsigned __i
     while ( 1 )
     {
       v13 = 48 * v12 - 0x220000000000LL;
-      v40 = 0;
+      v40.Value = 0;
       v14 = *(_QWORD *)(v13 + 16);
       ++v7;
       if ( qword_140E2DB00 && (v14 & 0x10) == 0 )
@@ -212,7 +212,7 @@ __int64 __fastcall MiPruneStandbyPages(__int64 a1, unsigned int a2, unsigned __i
         v9 &= ~0x400u;
         goto LABEL_14;
       }
-      v18 = 1;
+      Value = 1;
       v9 = v15;
 LABEL_15:
       v19 = KeGetCurrentIrql();
@@ -255,7 +255,7 @@ LABEL_15:
         result = v19;
         __writecr8(v19);
       }
-      if ( v18 )
+      if ( Value )
       {
         return result;
       }
@@ -279,7 +279,7 @@ LABEL_15:
     }
     v9 = v15;
 LABEL_14:
-    v18 = v40;
+    Value = v40.Value;
     goto LABEL_15;
   }
   return result;

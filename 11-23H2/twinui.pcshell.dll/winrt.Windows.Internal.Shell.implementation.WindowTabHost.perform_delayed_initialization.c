@@ -28,7 +28,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   void (__fastcall ***v6)(_QWORD, __int64 *, __int64 *); // rcx
   void (__fastcall ***v7)(_QWORD, __int64 *, __int64 *); // rcx
   __int64 (__fastcall ***v8)(_QWORD, void *, __int64 *); // [rsp+20h] [rbp-30h] BYREF
-  __int64 (__fastcall *v9)(const struct winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelStatics *); // [rsp+28h] [rbp-28h] BYREF
+  const struct winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelStatics *(__fastcall *v9)(const struct winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelStatics *, __int64 *); // [rsp+28h] [rbp-28h] BYREF
   void (__fastcall *v10[4])(__int64, __int64 *); // [rsp+30h] [rbp-20h] BYREF
   char v11; // [rsp+70h] [rbp+20h] BYREF
   __int64 v12; // [rsp+78h] [rbp+28h] BYREF

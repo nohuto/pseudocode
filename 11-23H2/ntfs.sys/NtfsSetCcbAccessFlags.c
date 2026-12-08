@@ -7,10 +7,10 @@
  *     NtfsEffectiveMode
  */
 
-__int64 __fastcall NtfsSetCcbAccessFlags(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall NtfsSetCcbAccessFlags(__int64 a1, PIRP a2, __int64 a3)
 {
   __int64 v5; // rbx
-  __int64 v6; // rax
+  ULONG_PTR Information; // rax
   KPROCESSOR_MODE v7; // al
   _SECURITY_SUBJECT_CONTEXT *p_SubjectContext; // rdx
   char v9; // r12
@@ -30,7 +30,7 @@ __int64 __fastcall NtfsSetCcbAccessFlags(__int64 a1, __int64 a2, __int64 a3)
   _PRIVILEGE_SET RequiredPrivileges; // [rsp+68h] [rbp-70h] BYREF
   _PRIVILEGE_SET v24; // [rsp+80h] [rbp-58h] BYREF
 
-  v5 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 184) + 8LL) + 8LL);
+  v5 = *(_QWORD *)(a2->Tail.Overlay.CurrentStackLocation->Parameters.WMI.ProviderId + 8);
   *(_WORD *)(*(_QWORD *)(a3 + 112) + 104LL) |= *(_WORD *)(v5 + 20) & 0x1A7;
   if ( (*(_DWORD *)(v5 + 20) & 0x81) != 0 && (*(_DWORD *)(v5 + 12) & 2) != 0 )
   {
@@ -40,8 +40,8 @@ __int64 __fastcall NtfsSetCcbAccessFlags(__int64 a1, __int64 a2, __int64 a3)
   {
     *(_WORD *)(*(_QWORD *)(a3 + 112) + 104LL) |= 0x10u;
   }
-  v6 = *(_QWORD *)(a2 + 56);
-  if ( (v6 & 0xFFFFFFFFFFFFFFFCuLL) == 0 && v6 != 1 )
+  Information = a2->IoStatus.Information;
+  if ( (Information & 0xFFFFFFFFFFFFFFFCuLL) == 0 && Information != 1 )
   {
     *(_WORD *)(*(_QWORD *)(a3 + 112) + 104LL) |= 0x800u;
   }

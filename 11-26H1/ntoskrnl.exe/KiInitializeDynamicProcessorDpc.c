@@ -47,10 +47,11 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(
     Context[0] = *(_DWORD *)(v7 + 36);
     Context[1] = KeGetPcr()->Prcb.Number;
     Context[2] = KeNumberProcessors_0 - 1;
-    *(_QWORD *)&Context[3] = (unsigned int)(KeNumberProcessors_0 - 1);
-    KeIpiGenericCall(KiUpdateNumberProcessorsIpi, (ULONG_PTR)Context);
+    Context[3] = KeNumberProcessors_0 - 1;
+    Context[4] = 0;
+    KeIpiGenericCall((PKIPI_BROADCAST_WORKER)KiUpdateNumberProcessorsIpi, (ULONG_PTR)Context);
     KiInitializeProcessor(*a2);
-    KiConfigureProcessorBlock(*a2);
+    KiConfigureProcessorBlock((struct _KPRCB *)*a2);
     KeSetAffinityProcess((__int64)PsInitialSystemProcess, 0, &KeActiveProcessors);
     v13 = 2097153LL;
     memset_0(v14, 0, 0x100uLL);
@@ -73,7 +74,7 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(
     __writecr8(CurrentIrql);
     KeRestoreMtrrBroadcast();
     guard_dispatch_icall_no_overrides(0LL, *a2 + 36);
-    KiConfigureSchedulingInformation(*a2);
+    KiConfigureSchedulingInformation((struct _KPRCB *)*a2);
     KiFinalizeCoreControlBlockAssignment(*a2, v10);
     KiReconfigureSubNodeSchedulingInformation(*(_QWORD *)(*a2 + 192), (_QWORD *)*a2);
     KiConfigureSubNodeShareCounts();
@@ -88,7 +89,7 @@ __int64 __fastcall KiInitializeDynamicProcessorDpc(
       _mm_pause();
     }
   }
-  result = KiConfigureSchedulingInformation((__int64)KeGetCurrentPrcb());
+  result = KiConfigureSchedulingInformation(KeGetCurrentPrcb());
   _InterlockedDecrement(a3);
   return result;
 }

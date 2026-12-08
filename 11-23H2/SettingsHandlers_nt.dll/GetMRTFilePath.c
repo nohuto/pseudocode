@@ -20,7 +20,7 @@ __int64 __fastcall GetMRTFilePath(
 {
   unsigned int *v6; // r15
   int v10; // ebx
-  _QWORD *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   USHORT v12; // dx
   int v14; // [rsp+28h] [rbp-18h]
   int v15; // [rsp+28h] [rbp-18h]
@@ -42,7 +42,8 @@ __int64 __fastcall GetMRTFilePath(
     if ( v10 < 0 )
     {
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
       {
         goto LABEL_29;
       }
@@ -66,11 +67,12 @@ __int64 __fastcall GetMRTFilePath(
                   &v21);
           if ( v10 < 0 )
           {
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
             {
               v16 = v10;
               WPP_SF_SSd(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                WPP_GLOBAL_Control->Logger,
                 0x16u,
                 &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
                 (const HSTRING__ *)a2,
@@ -83,12 +85,12 @@ __int64 __fastcall GetMRTFilePath(
             v10 = (*(__int64 (__fastcall **)(__int64, struct IResourceCandidate **))(*(_QWORD *)v21 + 48LL))(v21, &a5);
             if ( v10 < 0 )
             {
-              if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
               {
                 v15 = v10;
                 WPP_SF_SSd(
-                  *((_QWORD *)WPP_GLOBAL_Control + 2),
+                  WPP_GLOBAL_Control->Logger,
                   0x15u,
                   &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
                   (const HSTRING__ *)a2,
@@ -103,12 +105,12 @@ __int64 __fastcall GetMRTFilePath(
                       a3);
               if ( v10 < 0 )
               {
-                if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                  && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+                if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                  && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
                 {
                   v14 = v10;
                   WPP_SF_SSd(
-                    *((_QWORD *)WPP_GLOBAL_Control + 2),
+                    WPP_GLOBAL_Control->Logger,
                     0x14u,
                     &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
                     (const HSTRING__ *)a2,
@@ -130,7 +132,8 @@ __int64 __fastcall GetMRTFilePath(
         goto LABEL_29;
       }
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
       {
 LABEL_29:
         (*(void (__fastcall **)(LPVOID))(*(_QWORD *)ppv + 16LL))(ppv);
@@ -140,7 +143,7 @@ LABEL_29:
     }
     v17 = v10;
     WPP_SF_SSd(
-      v11[2],
+      v11->Logger,
       v12,
       &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
       (const HSTRING__ *)a2,

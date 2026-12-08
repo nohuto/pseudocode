@@ -8,20 +8,20 @@
  */
 
 signed int *__fastcall winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_LogoLoading_ILogoOptions<winrt::WindowsInternal::Shell::UnifiedTile::LogoLoading::ILogoOptions>::IsUnplated(
-        __int64 *a1,
+        struct IUnknown *a1,
         __int64 a2)
 {
-  __int64 v2; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v3; // eax
   unsigned int v5; // [rsp+20h] [rbp-28h] BYREF
   __int128 v6; // [rsp+28h] [rbp-20h]
   signed int v7; // [rsp+58h] [rbp+10h] BYREF
 
   LOBYTE(v7) = a2;
-  v2 = *a1;
+  lpVtbl = a1->lpVtbl;
   v5 = 0;
   LOBYTE(a2) = 1;
   v6 = 0LL;
-  v3 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v2 + 136LL))(v2, a2);
+  v3 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64))lpVtbl->QueryInterface + 17))(lpVtbl, a2);
   return winrt::check_hresult(&v7, v3, &v5);
 }

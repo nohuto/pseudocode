@@ -26,7 +26,7 @@ void __fastcall SepAdtDeleteObjectAuditAlarm(
   _KPROCESS *CurrentThreadProcess; // rax
   signed int AllocatedFullProcessImageName; // eax
   __int128 *v11; // rsi
-  const int *v12; // r8
+  unsigned __int16 *v12; // r8
   __int64 v13; // rdx
   __int64 v14; // rax
   __int64 v15; // rax
@@ -43,13 +43,13 @@ void __fastcall SepAdtDeleteObjectAuditAlarm(
   __int64 v26; // [rsp+80h] [rbp-80h]
   int v27; // [rsp+88h] [rbp-78h]
   int v28; // [rsp+8Ch] [rbp-74h]
-  const int *v29; // [rsp+A0h] [rbp-60h]
+  unsigned __int16 *v29; // [rsp+A0h] [rbp-60h]
   int v30; // [rsp+A8h] [rbp-58h]
   int v31; // [rsp+ACh] [rbp-54h]
   __int64 v32; // [rsp+B0h] [rbp-50h]
   int v33; // [rsp+C8h] [rbp-38h]
   int v34; // [rsp+CCh] [rbp-34h]
-  const int *v35; // [rsp+E0h] [rbp-20h]
+  unsigned __int16 *v35; // [rsp+E0h] [rbp-20h]
   int v36; // [rsp+E8h] [rbp-18h]
   int v37; // [rsp+ECh] [rbp-14h]
   unsigned __int64 v38; // [rsp+F0h] [rbp-10h]
@@ -85,12 +85,12 @@ void __fastcall SepAdtDeleteObjectAuditAlarm(
         v11 = a5;
       }
       memset_0(&Src.PrimaryToken, 0, 0x418uLL);
-      v12 = &SeSubsystemName;
+      v12 = (unsigned __int16 *)&SeSubsystemName;
       v13 = *a3;
       ClientToken = (__int16)Src.ClientToken;
       if ( a1 )
       {
-        v12 = (const int *)a1;
+        v12 = a1;
       }
       Src.PrimaryToken = (PACCESS_TOKEN)0x123400000003LL;
       v14 = v13;
@@ -111,7 +111,7 @@ void __fastcall SepAdtDeleteObjectAuditAlarm(
       v29 = v12;
       v30 = 5;
       v26 = *v16;
-      v17 = *(unsigned __int16 *)v12 + 16;
+      v17 = *v12 + 16;
       v31 = 8;
       v28 = v17;
       if ( !v13 )

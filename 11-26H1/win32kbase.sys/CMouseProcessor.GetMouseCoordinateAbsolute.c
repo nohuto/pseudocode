@@ -14,7 +14,7 @@ __int64 (*__fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
         __int64 a2,
         __int64 a3,
         char a4,
-        int *a5,
+        struct tagPOINT *a5,
         _DWORD *a6,
         unsigned int a7,
         __int64 a8,
@@ -24,87 +24,76 @@ __int64 (*__fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
   int v11; // r12d
   char v13; // si
   __int128 *UnionRegion; // rax
-  int v15; // eax
-  unsigned __int64 v16; // r8
-  int v17; // ecx
-  __int64 v18; // rdx
-  __int64 v19; // rcx
+  LONG v15; // eax
+  int v16; // ecx
+  __int64 x_high; // rdx
+  __int64 y_high; // rcx
   __int64 (*result)(void); // rax
   __int64 UserSessionState; // rdi
-  __int64 v22; // rdx
+  __int64 v21; // rdx
+  __int64 v22; // rcx
   __int64 v23; // rcx
-  __int64 v24; // r8
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // rdi
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // r8
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // rbx
-  __int64 v34; // rdx
-  __int64 v35; // rcx
-  __int64 v36; // r8
-  __int64 v37; // rdx
-  __int64 v38; // r8
-  __int64 v39; // rbx
-  __int64 v40; // rdx
-  __int64 v41; // rcx
-  __int64 v42; // r8
-  __int64 v43; // rdx
-  __int64 v44; // r8
-  __int64 v45; // rdx
-  __int64 v46; // rcx
-  __int64 v47; // r8
-  __int128 v48; // [rsp+20h] [rbp-5D8h]
-  _OWORD v49[45]; // [rsp+30h] [rbp-5C8h] BYREF
-  _OWORD v50[45]; // [rsp+300h] [rbp-2F8h] BYREF
+  __int64 v24; // rdi
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // rcx
+  __int64 v28; // rbx
+  __int64 v29; // rdx
+  __int64 v30; // rcx
+  __int64 v31; // rdx
+  __int64 v32; // rbx
+  __int64 v33; // rdx
+  __int64 v34; // rcx
+  __int64 v35; // rdx
+  __int64 v36; // rdx
+  __int64 v37; // rcx
+  __int128 v38; // [rsp+20h] [rbp-5D8h]
+  _OWORD v39[45]; // [rsp+30h] [rbp-5C8h] BYREF
+  _OWORD v40[45]; // [rsp+300h] [rbp-2F8h] BYREF
 
   v10 = a3;
   v11 = a2;
   if ( (a4 & 2) != 0 )
   {
     v13 = 1;
-    UnionRegion = InputConfig::Mouse::GetUnionRegion(v49, a2, a3);
+    UnionRegion = InputConfig::Mouse::GetUnionRegion(v39, a2, a3);
   }
   else
   {
     v13 = 0;
-    UnionRegion = InputConfig::Mouse::GetPrimaryRegion(v50, a2, a3);
+    UnionRegion = InputConfig::Mouse::GetPrimaryRegion(v40, a2, a3);
   }
-  v48 = *UnionRegion;
-  v15 = v11 * (DWORD2(v48) - v48);
-  v16 = DWORD1(v48);
-  v17 = HIDWORD(v48) - DWORD1(v48);
-  *a5 = v15;
+  v38 = *UnionRegion;
+  v15 = v11 * (DWORD2(v38) - v38);
+  v16 = HIDWORD(v38) - DWORD1(v38);
+  a5->x = v15;
   if ( v15 < 0 )
   {
     *a6 = -(unsigned __int16)-(__int16)v15;
-    v18 = -((unsigned int)-*a5 >> 16);
+    x_high = -((unsigned int)-a5->x >> 16);
   }
   else
   {
     *a6 = (unsigned __int16)v15;
-    v18 = HIWORD(*a5);
+    x_high = HIWORD(a5->x);
   }
-  *a5 = v18;
-  a5[1] = v10 * v17;
-  if ( v10 * v17 < 0 )
+  a5->x = x_high;
+  a5->y = v10 * v16;
+  if ( v10 * v16 < 0 )
   {
-    a6[1] = -(unsigned __int16)-(__int16)(v17 * v10);
-    v19 = -((unsigned int)-a5[1] >> 16);
+    a6[1] = -(unsigned __int16)-(__int16)(v16 * v10);
+    y_high = -((unsigned int)-a5->y >> 16);
   }
   else
   {
-    a6[1] = (unsigned __int16)(v10 * v17);
-    v19 = HIWORD(a5[1]);
+    a6[1] = (unsigned __int16)(v10 * v16);
+    y_high = HIWORD(a5->y);
   }
-  a5[1] = v19;
+  a5->y = y_high;
   if ( v13 )
   {
-    *a5 += v48;
-    a5[1] = DWORD1(v48) + v19;
+    a5->x += v38;
+    a5->y = DWORD1(v38) + y_high;
   }
   result = 0LL;
   *(_QWORD *)(a1 + 36) = 0LL;
@@ -114,21 +103,21 @@ __int64 (*__fastcall CMouseProcessor::GetMouseCoordinateAbsolute(
   }
   if ( (a9 & 4) == 0 )
   {
-    UserSessionState = W32GetUserSessionState(v19, v18, v16);
-    v25 = *(unsigned int *)(W32GetUserSessionState(v23, v22, v24) + 15732);
-    *(_DWORD *)(UserSessionState + 24 * v25 + 15736) = v11 | 0xFFFF0000;
-    v27 = W32GetUserSessionState(v25, 3 * v25, v26);
-    v31 = *(unsigned int *)(W32GetUserSessionState(v29, v28, v30) + 15732);
-    *(_DWORD *)(v27 + 24 * v31 + 15740) = v10 | 0xFFFF0000;
-    v33 = W32GetUserSessionState(v31, 3 * v31, v32);
-    v37 = 3 * (*(unsigned int *)(W32GetUserSessionState(v35, v34, v36) + 15732) + 656LL);
-    *(_DWORD *)(v33 + 8 * v37) = a7;
-    v39 = W32GetUserSessionState(a7, v37, v38);
-    v43 = 3LL * *(unsigned int *)(W32GetUserSessionState(v41, v40, v42) + 15732);
-    *(_QWORD *)(v39 + 8 * v43 + 15752) = a8;
-    LODWORD(v39) = ((unsigned __int8)*(_DWORD *)(W32GetUserSessionState(a8, v43, v44) + 15732) + 1) & 0x3F;
-    result = (__int64 (*)(void))W32GetUserSessionState(v46, v45, v47);
-    *((_DWORD *)result + 3933) = v39;
+    UserSessionState = W32GetUserSessionState(y_high, x_high);
+    v23 = *(unsigned int *)(W32GetUserSessionState(v22, v21) + 15732);
+    *(_DWORD *)(UserSessionState + 24 * v23 + 15736) = v11 | 0xFFFF0000;
+    v24 = W32GetUserSessionState(v23, 3 * v23);
+    v27 = *(unsigned int *)(W32GetUserSessionState(v26, v25) + 15732);
+    *(_DWORD *)(v24 + 24 * v27 + 15740) = v10 | 0xFFFF0000;
+    v28 = W32GetUserSessionState(v27, 3 * v27);
+    v31 = 3 * (*(unsigned int *)(W32GetUserSessionState(v30, v29) + 15732) + 656LL);
+    *(_DWORD *)(v28 + 8 * v31) = a7;
+    v32 = W32GetUserSessionState(a7, v31);
+    v35 = 3LL * *(unsigned int *)(W32GetUserSessionState(v34, v33) + 15732);
+    *(_QWORD *)(v32 + 8 * v35 + 15752) = a8;
+    LODWORD(v32) = ((unsigned __int8)*(_DWORD *)(W32GetUserSessionState(a8, v35) + 15732) + 1) & 0x3F;
+    result = (__int64 (*)(void))W32GetUserSessionState(v37, v36);
+    *((_DWORD *)result + 3933) = v32;
   }
   return result;
 }

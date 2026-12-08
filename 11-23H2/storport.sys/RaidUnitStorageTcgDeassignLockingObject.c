@@ -24,7 +24,7 @@ __int64 __fastcall RaidUnitStorageTcgDeassignLockingObject(__int64 a1, PIRP Irp)
   __int64 v12; // r9
   const wchar_t *v13; // rsi
   int v15; // [rsp+B0h] [rbp-58h]
-  __int128 v16; // [rsp+B8h] [rbp-50h] BYREF
+  UNICODE_STRING v16; // [rsp+B8h] [rbp-50h] BYREF
   _OWORD pszDest[2]; // [rsp+C8h] [rbp-40h] BYREF
 
   MasterIrp = Irp->AssociatedIrp.MasterIrp;
@@ -104,7 +104,7 @@ LABEL_18:
     if ( v5 )
     {
       v15 = *(_DWORD *)(a1 + 96);
-      RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), (__int64)&v16);
+      RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), &v16);
       v12 = *(_QWORD *)(a1 + 24);
       if ( (byte_1C0093A07 & 4) != 0 )
       {
@@ -123,7 +123,7 @@ LABEL_18:
           SBYTE2(v15),
           a1 + 2024,
           v12 + 5000,
-          *((const wchar_t **)&v16 + 1),
+          v16.Buffer,
           (const char *)(a1 + 160),
           (const char *)(a1 + 169),
           (const char *)(a1 + 186),

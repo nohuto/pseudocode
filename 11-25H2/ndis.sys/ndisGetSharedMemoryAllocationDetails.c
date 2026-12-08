@@ -7,7 +7,10 @@
  *     ?ndisFindReceiveQueueByQueueId@@YAPEAU_NDIS_RECEIVE_QUEUE_BLOCK@@PEAU_NDIS_MINIPORT_BLOCK@@KKPEAK@Z
  */
 
-__int64 __fastcall ndisGetSharedMemoryAllocationDetails(struct _NDIS_MINIPORT_BLOCK *a1, __int64 a2, __int64 a3)
+__int64 __fastcall ndisGetSharedMemoryAllocationDetails(
+        struct _NDIS_MINIPORT_BLOCK *a1,
+        PNDIS_SHARED_MEMORY_PARAMETERS a2,
+        __int64 a3)
 {
   struct _NDIS_MINIPORT_BLOCK *BaseMiniport; // rax
   __int64 v7; // r8
@@ -42,13 +45,13 @@ LABEL_11:
       return 0LL;
     }
   }
-  if ( *(_DWORD *)(a2 + 8) )
+  if ( a2->QueueId )
   {
     v12 = 0;
     NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(a1, &v12);
     ReceiveQueueByQueueId = ndisFindReceiveQueueByQueueId(
                               *(struct _NDIS_MINIPORT_BLOCK **)(a3 + 8),
-                              *(_DWORD *)(a2 + 8),
+                              a2->QueueId,
                               v7,
                               v8);
     v10 = *(_QWORD *)(a3 + 8);

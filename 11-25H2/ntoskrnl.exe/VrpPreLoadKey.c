@@ -89,7 +89,7 @@ __int64 __fastcall VrpPreLoadKey(_QWORD *a1, GUID *a2)
   __int128 v57; // [rsp+178h] [rbp-130h]
   __int128 v58; // [rsp+188h] [rbp-120h]
   GUID v59; // [rsp+198h] [rbp-110h] BYREF
-  _BYTE v60[32]; // [rsp+1B0h] [rbp-F8h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v60[2]; // [rsp+1B0h] [rbp-F8h] BYREF
   int *v61; // [rsp+1D0h] [rbp-D8h]
   __int64 v62; // [rsp+1D8h] [rbp-D0h]
   const wchar_t *v63; // [rsp+1E0h] [rbp-C8h]
@@ -164,7 +164,13 @@ __int64 __fastcall VrpPreLoadKey(_QWORD *a1, GUID *a2)
     v63 = v13;
     v64 = v14;
     v65 = 0;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E0A6B0, &dword_14005AE6C, &v59, 0LL, 4, v60);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E0A6B0,
+      (unsigned __int8 *)&dword_14005AE6C,
+      &v59,
+      0LL,
+      4u,
+      v60);
   }
   v6 = 0;
   String1.Length = 0;
@@ -209,7 +215,7 @@ __int64 __fastcall VrpPreLoadKey(_QWORD *a1, GUID *a2)
   {
     goto LABEL_15;
   }
-  VrpGetNextToken((unsigned __int16 *)P, (__int64 *)&v38, (__int64)&String1);
+  VrpGetNextToken((unsigned __int16 *)P, (__int64 *)&v38, &String1);
   if ( RtlEqualUnicodeString(&String1, &VrpAppString, 1u) || RtlEqualUnicodeString(&String1, &VrpWcString, 1u) )
   {
     NamespaceNodePlaceholderKey = 0;
@@ -438,7 +444,13 @@ LABEL_15:
                         v33 = -1073740541;
                         v70 = &v33;
                         v71 = 4LL;
-                        tlgWriteTransfer_EtwWriteTransfer(&dword_140E0A6B0, &word_14005AD96, &v59, 0LL, 7, v60);
+                        tlgWriteTransfer_EtwWriteTransfer(
+                          (__int64)&dword_140E0A6B0,
+                          (unsigned __int8 *)&word_14005AD96,
+                          &v59,
+                          0LL,
+                          7u,
+                          v60);
                       }
                     }
                   }
@@ -473,7 +485,7 @@ LABEL_21:
     v33 = NamespaceNodePlaceholderKey;
     v61 = &v33;
     v62 = 4LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E0A6B0, word_14005B01A, &v59, 0LL, 3, v60);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E0A6B0, (unsigned __int8 *)word_14005B01A, &v59, 0LL, 3u, v60);
   }
   if ( v5 )
   {

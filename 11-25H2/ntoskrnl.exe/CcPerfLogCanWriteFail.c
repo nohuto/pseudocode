@@ -7,7 +7,7 @@
  *     EtwTraceKernelEvent
  */
 
-__int64 __fastcall CcPerfLogCanWriteFail(__int64 a1, int a2, __int64 a3, __int64 a4)
+__int64 __fastcall CcPerfLogCanWriteFail(PFILE_OBJECT a1, int a2, __int64 a3, __int64 a4)
 {
   _QWORD v5[2]; // [rsp+30h] [rbp-48h] BYREF
   _QWORD v6[3]; // [rsp+40h] [rbp-38h] BYREF
@@ -17,7 +17,7 @@ __int64 __fastcall CcPerfLogCanWriteFail(__int64 a1, int a2, __int64 a3, __int64
   v8 = 0;
   if ( a1 )
   {
-    v6[0] = *(_QWORD *)(a1 + 24);
+    v6[0] = a1->FsContext;
   }
   else
   {

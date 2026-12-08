@@ -76,7 +76,7 @@ void __stdcall MmProbeAndLockSelectedPages(
   v14 = 0;
   v15 = (unsigned __int64 *)&v10[v11];
   memmove(P[0], v12, v11);
-  v16 = MiProbeAndLockPrepare((__int64)v21, (__int64)MemoryDescriptorList, *(_QWORD *)P[0], 1uLL, AccessMode, v8, 1);
+  v16 = MiProbeAndLockPrepare((__int64)v21, MemoryDescriptorList, *(_QWORD *)P[0], 1uLL, AccessMode, v8, 1);
   if ( v16 >= 0 )
   {
     for ( i = (unsigned __int64 *)P[0]; i < v15; ++i )

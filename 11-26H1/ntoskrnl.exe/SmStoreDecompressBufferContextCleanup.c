@@ -23,6 +23,6 @@ void __fastcall SmStoreDecompressBufferContextCleanup(
     {
       SmHwAcceleratorWaitForRequest(*((_QWORD *)a1 + 1), i, 0LL, &v7, &v6);
     }
-    SmHwAcceleratorPartitionMgrFreeDescriptor(*(_QWORD *)a1, *((_QWORD *)a1 + 1), a3, a4);
+    SmHwAcceleratorPartitionMgrFreeDescriptor(*(_QWORD *)a1, *((PSLIST_ENTRY *)a1 + 1), a3, a4);
   }
 }

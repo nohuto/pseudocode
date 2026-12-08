@@ -19,7 +19,7 @@
 
 __int64 __fastcall AMLIEvalPackageElement(__int64 *a1, unsigned int a2, __int64 a3)
 {
-  unsigned __int64 v3; // rbp
+  const void *v3; // rbp
   __int64 v6; // rcx
   __int64 v7; // rcx
   unsigned int v8; // ebx
@@ -36,11 +36,11 @@ __int64 __fastcall AMLIEvalPackageElement(__int64 *a1, unsigned int a2, __int64 
   __int128 v20; // [rsp+40h] [rbp-48h]
   __int64 v21; // [rsp+50h] [rbp-38h] BYREF
 
-  v3 = a2;
+  v3 = (const void *)a2;
   v21 = 0LL;
   dword_14008BD48 = 0;
   v19 = 0LL;
-  pszDest = 0;
+  pszDest[0] = 0;
   v20 = 0LL;
   if ( (gDebugger & 0x1000) != 0 )
   {
@@ -70,7 +70,7 @@ __int64 __fastcall AMLIEvalPackageElement(__int64 *a1, unsigned int a2, __int64 
       v12 = ObjectPath;
     }
     v13 = (char *)ObjectPath;
-    PrintDebugMessage(0x2Eu, CurrentThread, v12, (const void *)v3, 0LL);
+    PrintDebugMessage(0x2Eu, CurrentThread, v12, v3, 0LL);
     if ( v13 )
     {
       ExFreePoolWithTag(v13, 0);
@@ -100,7 +100,7 @@ LABEL_19:
     {
       v15 = (unsigned int **)&v21;
 LABEL_17:
-      v8 = EvalPackageElement(*v15, v3, a3);
+      v8 = EvalPackageElement(*v15, (unsigned int)v3, a3);
       goto LABEL_20;
     }
     v8 = -1072431095;

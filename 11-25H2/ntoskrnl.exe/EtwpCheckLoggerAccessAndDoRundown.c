@@ -23,7 +23,7 @@ __int64 __fastcall EtwpCheckLoggerAccessAndDoRundown(
   unsigned int *v8; // rbx
   int v9; // edi
 
-  v7 = EtwpAcquireLoggerContextByLoggerId((__int64)a1, a2, 1);
+  v7 = EtwpAcquireLoggerContextByLoggerId(a1, a2, 1);
   v8 = v7;
   if ( v7 )
   {

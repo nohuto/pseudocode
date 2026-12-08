@@ -20,11 +20,11 @@ void __fastcall CProgressDialog::~CProgressDialog(CProgressDialog *this)
   *((_QWORD *)this + 5) = &CProgressDialog::`vftable'{for `IActionProgress'};
   *((_QWORD *)this + 6) = &CProgressDialog::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 8) = &CProgressDialog::`vftable'{for `IProgressDialogInternal'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 10);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 10);
   for ( i = 0LL; i != 5; ++i )
   {
     Str_SetPtrW((LPWSTR *)this + i + 26, 0LL);
   }
   *((_QWORD *)this + 6) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 7);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 7);
 }

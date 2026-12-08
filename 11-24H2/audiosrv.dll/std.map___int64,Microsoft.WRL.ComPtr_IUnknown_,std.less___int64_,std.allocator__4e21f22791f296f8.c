@@ -18,19 +18,19 @@
 __int64 __fastcall std::map<__int64,Microsoft::WRL::ComPtr<IUnknown>>::_Try_emplace<__int64 const &,>(
         _QWORD *a1,
         __int64 a2,
-        __int64 *a3)
+        RTL_SRWLOCK *a3)
 {
   __int64 *v5; // r14
   __int64 *v6; // rax
   __int64 *v7; // rdx
-  __int64 v8; // rcx
+  PVOID Ptr; // rcx
   unsigned __int64 size_of; // rax
   _QWORD *v10; // rbx
   __int64 v11; // rcx
   __int64 v12; // r8
   __int128 v14; // [rsp+30h] [rbp-30h] BYREF
   __int128 v15; // [rsp+40h] [rbp-20h]
-  __int64 *v16; // [rsp+80h] [rbp+20h] BYREF
+  RTL_SRWLOCK *v16; // [rsp+80h] [rbp+20h] BYREF
 
   v5 = (__int64 *)*a1;
   v6 = *(__int64 **)(*a1 + 8LL);
@@ -38,11 +38,11 @@ __int64 __fastcall std::map<__int64,Microsoft::WRL::ComPtr<IUnknown>>::_Try_empl
   v7 = v5;
   if ( !*((_BYTE *)v6 + 25) )
   {
-    v8 = *a3;
+    Ptr = a3->Ptr;
     do
     {
       *(_QWORD *)&v15 = v6;
-      if ( v6[4] >= v8 )
+      if ( v6[4] >= (__int64)Ptr )
       {
         DWORD2(v15) = 1;
         v7 = v6;
@@ -56,21 +56,21 @@ __int64 __fastcall std::map<__int64,Microsoft::WRL::ComPtr<IUnknown>>::_Try_empl
     }
     while ( !*((_BYTE *)v6 + 25) );
   }
-  if ( *((_BYTE *)v7 + 25) || *a3 < v7[4] )
+  if ( *((_BYTE *)v7 + 25) || (__int64)a3->Ptr < v7[4] )
   {
     if ( a1[1] == 0x555555555555555LL )
     {
       std::_Throw_tree_length_error();
     }
     v16 = a3;
-    *(_QWORD *)&v14 = a1;
+    v14 = (unsigned __int64)a1;
     size_of = std::_Get_size_of_n<48>(1uLL);
     v10 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
     std::_Default_allocator_traits<std::allocator<std::_Tree_node<std::pair<__int64 const,Microsoft::WRL::ComPtr<IUnknown>>,void *>>>::construct<std::pair<__int64 const,Microsoft::WRL::ComPtr<IUnknown>>,std::piecewise_construct_t const &,std::tuple<__int64 const &>,std::tuple<>>(
       v11,
       v10 + 4,
       v12,
-      &v16);
+      (__int64 **)&v16);
     *v10 = v5;
     v10[1] = v5;
     v10[2] = v5;

@@ -20,6 +20,6 @@ BOOL __fastcall UT_GetParentDCClipBox(const struct tagWND *a1, __int64 a2, RECT 
   {
     return 1;
   }
-  GetRect(a1, (__int64)&rcSrc2, 17);
+  GetRect(a1, &rcSrc2, 17);
   return IntersectRect(a3, a3, &rcSrc2);
 }

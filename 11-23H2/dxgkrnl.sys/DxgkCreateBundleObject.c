@@ -12,7 +12,7 @@ __int64 __fastcall DxgkCreateBundleObject(ULONG64 a1)
   __int64 v2; // rcx
   __int64 v3; // r8
 
-  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode() != 1 )
+  if ( (unsigned __int8)PsGetCurrentThreadPreviousMode(a1) != 1 )
   {
     WdLogSingleEntry1(1LL, 2463LL);
     DxgkLogInternalTriageEvent(

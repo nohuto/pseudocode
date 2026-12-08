@@ -26,7 +26,7 @@ __int64 __fastcall FsRtlReleaseFileForCcFlush(PFILE_OBJECT FileObject)
   unsigned int v2; // ebx
   char *v3; // rdi
   char v4; // r12
-  PDEVICE_OBJECT RelatedDeviceObject; // r14
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // r14
   PDEVICE_OBJECT BaseFileSystemDeviceObject; // rbp
   __int64 v7; // r9
   struct _DRIVER_OBJECT *DriverObject; // rcx
@@ -81,7 +81,7 @@ LABEL_12:
     }
     goto LABEL_24;
   }
-  FsFilterCtrlInit((__int64)v19, 250, (__int64)RelatedDeviceObject, v7, (__int64)FileObject, 0);
+  FsFilterCtrlInit((__int64)v19, 250, RelatedDeviceObject, v7, (__int64)FileObject, 0);
   v12 = FsFilterPerformCallbacks((__int64)v19, 0, 1, v18);
   v2 = v12;
   if ( v12 < 0 )

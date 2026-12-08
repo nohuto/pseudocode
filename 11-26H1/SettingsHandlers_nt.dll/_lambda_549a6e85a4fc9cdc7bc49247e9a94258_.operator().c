@@ -16,7 +16,7 @@ bool __fastcall lambda_549a6e85a4fc9cdc7bc49247e9a94258_::operator()(int **a1, _
   int *v5; // rbx
   int *v6; // rax
   __int64 i; // rbx
-  bool v8; // bl
+  _BOOL8 v8; // rbx
   _QWORD v10[2]; // [rsp+20h] [rbp-38h] BYREF
   __int128 v11; // [rsp+30h] [rbp-28h] BYREF
   __int64 v12; // [rsp+40h] [rbp-18h]

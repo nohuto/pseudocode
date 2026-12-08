@@ -551,7 +551,7 @@ __int64 __fastcall CDrawingContext::PreSubgraph(CDrawingContext *this, const str
   __int64 v413; // rcx
   __int64 *v414; // rcx
   __int64 v415; // rcx
-  __int64 (__fastcall *v416)(); // rax
+  bool (__fastcall *v416)(__int64, int); // rax
   __int64 v417; // rcx
   __int64 v418; // r8
   unsigned __int64 v419; // rcx
@@ -694,7 +694,7 @@ __int64 __fastcall CDrawingContext::PreSubgraph(CDrawingContext *this, const str
   __int128 v556; // [rsp+330h] [rbp+230h] BYREF
   __int64 v557; // [rsp+340h] [rbp+240h]
   __int128 v558; // [rsp+348h] [rbp+248h] BYREF
-  float v559[6]; // [rsp+358h] [rbp+258h] BYREF
+  _QWORD v559[3]; // [rsp+358h] [rbp+258h] BYREF
   char v560[16]; // [rsp+370h] [rbp+270h] BYREF
   _DWORD v561[6]; // [rsp+380h] [rbp+280h] BYREF
   _DWORD v562[6]; // [rsp+398h] [rbp+298h] BYREF
@@ -2920,7 +2920,7 @@ LABEL_755:
     }
     v399 = *v398;
     v400 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v399 + 64LL);
-    if ( (char *)v400 != (char *)CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
+    if ( v400 != CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
     {
       if ( v400 == CMatrixTransform3D::IsOfType )
       {
@@ -3001,7 +3001,7 @@ LABEL_760:
       v414 = (__int64 *)((char *)v350 + 8LL * i8 - (((_BYTE)v413 + 15) & 7) + v413 + 15);
     }
     v415 = *v414;
-    v416 = *(__int64 (__fastcall **)())(*(_QWORD *)v415 + 64LL);
+    v416 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v415 + 64LL);
     if ( v416 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
     {
       if ( !CEffectGeneratedT<CEffect,CPropertyChangeResource>::IsOfType(v415, 59) )
@@ -3009,7 +3009,7 @@ LABEL_760:
         goto LABEL_771;
       }
     }
-    else if ( !((unsigned __int8 (__fastcall *)(__int64, __int64))v416)(v415, 59LL) )
+    else if ( !v416(v415, 59) )
     {
       goto LABEL_771;
     }
@@ -3094,7 +3094,7 @@ LABEL_774:
     }
     else
     {
-      if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start) )
+      if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_LAYEREVENT_BeginLayer_Start) )
       {
         v6 = (unsigned int)CPtrArray<CVisual>::GetCount((_QWORD *)v15 + 10) == 0;
         v451 = HIDWORD(v523);
@@ -3225,7 +3225,7 @@ LABEL_774:
     *(_DWORD *)&v494[4] = 0;
     goto LABEL_287;
   }
-  if ( (char *)v109 != (char *)CRegionShape::GetTightBounds )
+  if ( v109 != CRegionShape::GetTightBounds )
   {
     if ( (char *)v109 == (char *)CRoundedRectangleShape::GetTightBounds )
     {
@@ -4268,11 +4268,11 @@ LABEL_105:
   WindowBackgroundTreatmentInternal = CVisual::GetWindowBackgroundTreatmentInternal(v80);
   if ( !CWindowBackgroundTreatment::HasValidBounds(WindowBackgroundTreatmentInternal)
     || (TMilRect_<int,tagRECT,D2D_POINTANDSIZE_L,Mil3DRectL,RectUniqueness::_CMilRectL_>::TMilRect_<int,tagRECT,D2D_POINTANDSIZE_L,Mil3DRectL,RectUniqueness::_CMilRectL_>(&v545),
-        CDrawingContext::GetClipBoundsWorld((__int64)v13, &v545.left),
+        CDrawingContext::GetClipBoundsWorld((__int64)v13, (_EVENT_DATA_DESCRIPTOR *)&v545),
         TMil3DRect<float,TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POINTANDSIZE_F,RectUniqueness::NotNeeded>,D3D_RECT_F,MilPointAndSizeF,RectUniqueness::NotNeeded>::TMil3DRect<float,TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POINTANDSIZE_F,RectUniqueness::NotNeeded>,D3D_RECT_F,MilPointAndSizeF,RectUniqueness::NotNeeded>(v559),
         CMatrixStack::GetTopByReference((CDrawingContext *)((char *)v13 + 288)),
         v182 = (float *)CWindowBackgroundTreatment::GetBounds((__int64)WindowBackgroundTreatmentInternal),
-        CMILMatrix::Transform3DBounds(v183, v182, v559),
+        CMILMatrix::Transform3DBounds(v183, v182, (float *)v559),
         v184 = (float *)Microsoft::BamoImpl::BamoPrincipalImpl::AsPrincipal((Microsoft::BamoImpl::BamoPrincipalImpl *)v559),
         !TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::DoesIntersect(&v545.left, v184)) )
   {
@@ -4287,10 +4287,7 @@ LABEL_108:
       }
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
       {
-        McTemplateU0_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
-          &EVTDESC_P3D_RENDERING_Start,
-          v118);
+        McTemplateU0_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_P3D_RENDERING_Start, v118);
       }
       v119 = CDrawingContext::DrawBspPolygonList(v13, v77, v81);
       v496 = v119;
@@ -4302,7 +4299,7 @@ LABEL_108:
       }
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
       {
-        McTemplateU0_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_P3D_RENDERING_Stop, v120);
+        McTemplateU0_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_P3D_RENDERING_Stop, v120);
       }
       CProcessAttribution::MarkCompositorRendered(v529);
       v64 = v498;
@@ -4442,7 +4439,7 @@ LABEL_115:
     && (CVisual::SubgraphHasBackdropInput(v15) || CVisual::SubgraphHasWindowBackdropInput(v225)) )
   {
     TMilRect_<int,tagRECT,D2D_POINTANDSIZE_L,Mil3DRectL,RectUniqueness::_CMilRectL_>::TMilRect_<int,tagRECT,D2D_POINTANDSIZE_L,Mil3DRectL,RectUniqueness::_CMilRectL_>(&v545);
-    CDrawingContext::GetClipBoundsWorld((__int64)v13, &v545.left);
+    CDrawingContext::GetClipBoundsWorld((__int64)v13, (_EVENT_DATA_DESCRIPTOR *)&v545);
     v226 = (const void *)*((_QWORD *)v13 + 25);
     v227 = *DwmDbg::DbgString::DbgString((char **)v537, &v545);
     v228 = DwmDbg::DbgString::DbgString((char **)&v536, &v496);

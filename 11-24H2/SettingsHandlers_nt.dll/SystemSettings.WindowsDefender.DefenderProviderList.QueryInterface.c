@@ -25,7 +25,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall SystemSettings::WindowsDefender::DefenderProviderList::QueryInterface(
         SystemSettings::WindowsDefender::DefenderProviderList *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   unsigned int v3; // ebx
@@ -63,7 +63,7 @@ __int64 __fastcall SystemSettings::WindowsDefender::DefenderProviderList::QueryI
         return (unsigned int)CanCastTo;
       }
     }
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
     return (unsigned int)CanCastTo;
   }
   *a3 = this;

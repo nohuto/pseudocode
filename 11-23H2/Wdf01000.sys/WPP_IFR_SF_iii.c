@@ -17,10 +17,10 @@ void __fastcall WPP_IFR_SF_iii(
         __int64 flags,
         __int64 id)
 {
-  if ( (*(_DWORD *)&word_1C009FD34 & 0x10000) != 0 && unk_1C009FD31 >= 5u )
+  if ( (WPP_GLOBAL_WDF_Control[0].Control.Flags[0] & 0x10000) != 0 && WPP_GLOBAL_WDF_Control[0].Control.Level >= 5u )
   {
     FxWmiTraceMessage(
-      unk_1C009FD20,
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
       43LL,
       WPP_FxTelemetryKm_cpp_Traceguids,
       0xAu,

@@ -6,14 +6,14 @@
  *     McTemplateK0z_EtwWriteTransfer
  */
 
-__int64 __fastcall FlpCloneMdl(__int64 a1, unsigned int a2, int a3, _DWORD *a4)
+__int64 __fastcall FlpCloneMdl(PNET_BUFFER_LIST a1, unsigned int a2, int a3, _DWORD *a4)
 {
-  __int64 *v4; // rbx
+  NET_BUFFER *FirstNetBuffer; // rbx
   int v5; // esi
   int v7; // eax
   __int64 v8; // r12
-  __int64 v10; // r15
-  __int64 v11; // r13
+  __int64 DataOffset; // r15
+  __int64 DataLength; // r13
   unsigned int v12; // ecx
   MDL *v13; // rax
   __int64 v14; // r8
@@ -21,29 +21,29 @@ __int64 __fastcall FlpCloneMdl(__int64 a1, unsigned int a2, int a3, _DWORD *a4)
   PVOID MappedSystemVa; // rax
   bool v17; // sf
   unsigned int v18; // ebx
-  _QWORD *i; // rdi
+  NET_BUFFER *i; // rdi
   ULONG BufferSize; // [rsp+70h] [rbp+8h] BYREF
   int v22; // [rsp+80h] [rbp+18h]
   __int64 v23; // [rsp+88h] [rbp+20h] BYREF
 
   v22 = a3;
-  v4 = *(__int64 **)(a1 + 8);
+  FirstNetBuffer = a1->FirstNetBuffer;
   v5 = 0;
   *a4 = 0;
   v7 = a3;
   v8 = a2;
   while ( 1 )
   {
-    if ( !v4 )
+    if ( !FirstNetBuffer )
     {
-      *(_DWORD *)(*(_QWORD *)(a1 + 8) + 92LL) |= 0x200u;
+      *(_DWORD *)(a1->Link.Region + 92) |= 0x200u;
       return 0;
     }
-    v10 = *((unsigned int *)v4 + 10);
-    v11 = *((unsigned int *)v4 + 6);
+    DataOffset = FirstNetBuffer->DataOffset;
+    DataLength = FirstNetBuffer->DataLength;
     v23 = 0LL;
-    v12 = v10 + v11;
-    if ( (int)v10 + (int)v11 < (unsigned int)v10
+    v12 = DataOffset + DataLength;
+    if ( (int)DataOffset + (int)DataLength < (unsigned int)DataOffset
       || v12 + (unsigned int)v8 < v12
       || v12 + (_DWORD)v8 + v7 < v12 + (unsigned int)v8 )
     {
@@ -66,16 +66,21 @@ __int64 __fastcall FlpCloneMdl(__int64 a1, unsigned int a2, int a3, _DWORD *a4)
     {
       MappedSystemVa = MmMapLockedPagesSpecifyCache(v13, 0, MmCached, 0LL, 0, 0x40000000u);
     }
-    RtlCopyMdlToBuffer(v4[4], v10, (__int64)MappedSystemVa + v10 + v8, v11, (__int64)&v23);
-    *(_DWORD *)(a1 + 136) |= 0x10000000u;
-    *((_DWORD *)v4 + 10) = v10 + v8;
+    RtlCopyMdlToBuffer(
+      (__int64)FirstNetBuffer->MdlChain,
+      DataOffset,
+      (__int64)MappedSystemVa + DataOffset + v8,
+      DataLength,
+      (__int64)&v23);
+    a1->Flags |= 0x10000000u;
+    FirstNetBuffer->DataOffset = DataOffset + v8;
     ++v5;
-    *((_DWORD *)v4 + 4) = v10 + v8;
+    FirstNetBuffer->CurrentMdlOffset = DataOffset + v8;
     v7 = v22;
-    v4[4] = (__int64)v15;
-    *((_DWORD *)v4 + 6) = v11;
-    v4[1] = (__int64)v15;
-    v4 = (__int64 *)*v4;
+    FirstNetBuffer->MdlChain = v15;
+    FirstNetBuffer->DataLength = DataLength;
+    FirstNetBuffer->Link.Region = (ULONGLONG)v15;
+    FirstNetBuffer = (NET_BUFFER *)FirstNetBuffer->Link.Alignment;
   }
   v17 = unk_140236823 < 0;
   v18 = -1073741670;
@@ -85,10 +90,10 @@ __int64 __fastcall FlpCloneMdl(__int64 a1, unsigned int a2, int a3, _DWORD *a4)
     McTemplateK0z_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &TCPIP_MEMORY_FAILURES, v14, L"FLS MDL (FLNG)");
   }
 LABEL_14:
-  for ( i = *(_QWORD **)(a1 + 8); i && v5; i = (_QWORD *)*i )
+  for ( i = a1->FirstNetBuffer; i && v5; i = (NET_BUFFER *)i->Link.Alignment )
   {
     --v5;
-    NetioFreeMdl(i[4]);
+    NetioFreeMdl(i->MdlChain);
   }
   return v18;
 }

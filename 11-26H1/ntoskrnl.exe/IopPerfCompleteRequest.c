@@ -12,119 +12,120 @@
  *     IopProcessIoTracking
  */
 
-void __fastcall IopPerfCompleteRequest(__int64 BugCheckParameter1, unsigned __int8 a2)
+void __fastcall IopPerfCompleteRequest(PIRP BugCheckParameter1, unsigned __int8 a2)
 {
   bool v2; // zf
-  char v5; // cl
-  char v6; // dl
-  _QWORD *v7; // r14
-  unsigned __int8 *v8; // rbx
-  __int64 v9; // rcx
+  CHAR StackCount; // cl
+  CHAR CurrentLocation; // dl
+  PIO_COMPLETION_ROUTINE CompletionRoutine; // r14
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // rbx
+  struct _DRIVER_OBJECT *DriverObject; // rcx
   signed __int32 v10; // esi
   bool v11; // sf
-  char v12; // al
-  __int64 v13; // rax
+  char Control; // al
+  __int64 MajorFunction; // rax
   __int128 v14; // [rsp+30h] [rbp-50h] BYREF
   __int128 v15; // [rsp+40h] [rbp-40h]
-  _QWORD **v16; // [rsp+50h] [rbp-30h] BYREF
+  PIRP v16; // [rsp+50h] [rbp-30h] BYREF
   __int64 v17; // [rsp+58h] [rbp-28h]
-  _QWORD *v18; // [rsp+60h] [rbp-20h] BYREF
+  PIRP *v18; // [rsp+60h] [rbp-20h] BYREF
   __int64 v19; // [rsp+68h] [rbp-18h]
   signed __int32 v20; // [rsp+70h] [rbp-10h]
 
-  v2 = *(_WORD *)BugCheckParameter1 == 6;
+  v2 = BugCheckParameter1->Type == 6;
   v14 = 0LL;
   v15 = 0LL;
   if ( !v2 )
   {
     goto LABEL_8;
   }
-  v5 = *(_BYTE *)(BugCheckParameter1 + 66);
-  v6 = *(_BYTE *)(BugCheckParameter1 + 67);
-  if ( v6 > (char)(v5 + 1) )
+  StackCount = BugCheckParameter1->StackCount;
+  CurrentLocation = BugCheckParameter1->CurrentLocation;
+  if ( CurrentLocation > (char)(StackCount + 1) )
   {
     goto LABEL_8;
   }
-  v7 = 0LL;
-  v8 = 0LL;
-  if ( v6 <= v5 )
+  CompletionRoutine = 0LL;
+  CurrentStackLocation = 0LL;
+  if ( CurrentLocation <= StackCount )
   {
-    v8 = *(unsigned __int8 **)(BugCheckParameter1 + 184);
-    if ( *((_QWORD *)v8 + 5) )
+    CurrentStackLocation = BugCheckParameter1->Tail.Overlay.CurrentStackLocation;
+    if ( CurrentStackLocation->DeviceObject )
     {
       if ( (IopPerfStatus & 2) != 0
         && IopIrpHasExtensionType(BugCheckParameter1, 1u)
         && !IopIrpHasExtensionType(BugCheckParameter1, 4u) )
       {
         IopProcessIoTracking(
-          *(_QWORD *)&SharedUserData.SystemTime.LowPart - *(_QWORD *)(*(_QWORD *)(BugCheckParameter1 + 200) + 40LL),
-          *(_DWORD *)(*((_QWORD *)v8 + 5) + 72LL));
-        IopFreeIrpExtension(BugCheckParameter1, 1, 1);
+          *(_QWORD *)&SharedUserData.SystemTime.LowPart
+        - *(_QWORD *)(*((_QWORD *)&BugCheckParameter1->Tail.CompletionKey + 10) + 40LL),
+          CurrentStackLocation->DeviceObject->DeviceType);
+        IopFreeIrpExtension((__int64)BugCheckParameter1, 1, 1);
       }
-      v9 = *(_QWORD *)(*((_QWORD *)v8 + 5) + 8LL);
-      if ( v9 )
+      DriverObject = CurrentStackLocation->DeviceObject->DriverObject;
+      if ( DriverObject )
       {
-        v13 = *v8;
-        if ( (unsigned __int8)v13 <= 0x1Bu )
+        MajorFunction = CurrentStackLocation->MajorFunction;
+        if ( (unsigned __int8)MajorFunction <= 0x1Bu )
         {
-          v7 = *(_QWORD **)(v9 + 8 * v13 + 112);
+          CompletionRoutine = (PIO_COMPLETION_ROUTINE)DriverObject->MajorFunction[MajorFunction];
         }
       }
     }
     else
     {
-      v7 = (_QWORD *)*((_QWORD *)v8 + 7);
+      CompletionRoutine = CurrentStackLocation->CompletionRoutine;
     }
   }
   if ( (IopPerfStatus & 1) == 0 )
   {
 LABEL_8:
-    IopfCompleteRequest((IRP *)BugCheckParameter1, a2);
+    IopfCompleteRequest(BugCheckParameter1, a2);
     return;
   }
-  v18 = v7;
-  v19 = BugCheckParameter1;
+  v18 = (PIRP *)CompletionRoutine;
+  v19 = (__int64)BugCheckParameter1;
   v10 = _InterlockedIncrement(&IopPerfDriverUniqueMatchId);
   v20 = v10;
-  v16 = &v18;
+  v16 = (PIRP)&v18;
   v17 = 20LL;
-  EtwTraceKernelEvent((unsigned int)&v16, 1, 536870928, 308, 5249026);
-  if ( v8 )
+  EtwTraceKernelEvent((__int64)&v16, 1u, 0x20000010u, 308, 0x501802u);
+  if ( CurrentStackLocation )
   {
-    v11 = *(int *)(BugCheckParameter1 + 48) < 0;
+    v11 = BugCheckParameter1->IoStatus.Status < 0;
     *(_QWORD *)&v15 = 0LL;
-    *((_QWORD *)&v14 + 1) = *((_QWORD *)v8 + 8);
-    *(_QWORD *)&v14 = v8;
+    *((_QWORD *)&v14 + 1) = CurrentStackLocation->Context;
+    *(_QWORD *)&v14 = CurrentStackLocation;
     DWORD2(v15) = v10;
-    BYTE12(v15) = v8[3];
-    v12 = v8[3];
+    BYTE12(v15) = CurrentStackLocation->Control;
+    Control = CurrentStackLocation->Control;
     if ( v11 )
     {
-      if ( v12 < 0 )
+      if ( Control < 0 )
       {
         goto LABEL_14;
       }
     }
-    else if ( (v12 & 0x40) != 0 )
+    else if ( (Control & 0x40) != 0 )
     {
       goto LABEL_14;
     }
-    if ( !*(_BYTE *)(BugCheckParameter1 + 68) || (v12 & 0x20) == 0 )
+    if ( !BugCheckParameter1->Cancel || (Control & 0x20) == 0 )
     {
-      v8[3] = v12 | 0xC0;
+      CurrentStackLocation->Control = Control | 0xC0;
       goto LABEL_18;
     }
 LABEL_14:
-    *(_QWORD *)&v15 = *((_QWORD *)v8 + 7);
-    *((_QWORD *)&v14 + 1) = *((_QWORD *)v8 + 8);
+    *(_QWORD *)&v15 = CurrentStackLocation->CompletionRoutine;
+    *((_QWORD *)&v14 + 1) = CurrentStackLocation->Context;
 LABEL_18:
-    *((_QWORD *)v8 + 7) = IopPerfCompletionRoutine;
-    *((_QWORD *)v8 + 8) = &v14;
+    CurrentStackLocation->CompletionRoutine = (PIO_COMPLETION_ROUTINE)IopPerfCompletionRoutine;
+    CurrentStackLocation->Context = &v14;
   }
-  IopfCompleteRequest((IRP *)BugCheckParameter1, a2);
-  v16 = (_QWORD **)BugCheckParameter1;
+  IopfCompleteRequest(BugCheckParameter1, a2);
+  v16 = BugCheckParameter1;
   v18 = &v16;
   LODWORD(v17) = v10;
   v19 = 12LL;
-  EtwTraceKernelEvent((unsigned int)&v18, 1, 536870928, 309, 5249026);
+  EtwTraceKernelEvent((__int64)&v18, 1u, 0x20000010u, 309, 0x501802u);
 }

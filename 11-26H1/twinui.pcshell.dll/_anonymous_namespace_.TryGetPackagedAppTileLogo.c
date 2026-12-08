@@ -43,7 +43,7 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
   const struct winrt::Windows::Storage::Streams::IRandomAccessStream *v13; // rax
   __int64 v14; // rcx
   __int64 v16[2]; // [rsp+30h] [rbp-D0h] BYREF
-  _BYTE v17[24]; // [rsp+40h] [rbp-C0h] BYREF
+  PROPVARIANT v17; // [rsp+40h] [rbp-C0h] BYREF
   __int64 (__fastcall ***v18)(_QWORD, GUID *, __int64 *); // [rsp+60h] [rbp-A0h] BYREF
   IUnknownVtbl *lpVtbl; // [rsp+68h] [rbp-98h] BYREF
   _QWORD v20[2]; // [rsp+70h] [rbp-90h] BYREF
@@ -56,10 +56,10 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
   unsigned __int16 *v27; // [rsp+F0h] [rbp-10h] BYREF
   unsigned __int16 *v28; // [rsp+F8h] [rbp-8h] BYREF
 
-  *(_QWORD *)v17 = a1;
-  *(_OWORD *)v17 = *a3;
+  *(_QWORD *)&v17.vt = a1;
+  *(_OWORD *)&v17.vt = *a3;
   v21 = *a2;
-  TryGetAppsFolderItem(&v18, (SecondaryTileIdentifierHelpers **)&v21, (__int64)v17);
+  TryGetAppsFolderItem(&v18, (SecondaryTileIdentifierHelpers **)&v21, &v17);
   if ( v18 )
   {
     v26 = 0LL;
@@ -68,19 +68,19 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
     if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(&v26, v18, 1u, (__int64)&unk_1808048F8, 2u) >= 0 )
     {
       v4 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v28);
-      *(_OWORD *)v17 = PKEY_Tile_SmallLogoPath;
-      *(_DWORD *)&v17[16] = 2;
+      *(_OWORD *)&v17.vt = PKEY_Tile_SmallLogoPath;
+      *((_DWORD *)&v17.decVal + 4) = 2;
       if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::GetAsString<_tagpropertykey>(
                   &v26,
-                  (__int128 *)v17,
+                  (__int128 *)&v17,
                   (PWSTR *)v4) >= 0 )
       {
         v5 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v27);
-        *(_OWORD *)v17 = PKEY_AppUserModel_PackageFullName;
-        *(_DWORD *)&v17[16] = 21;
+        *(_OWORD *)&v17.vt = PKEY_AppUserModel_PackageFullName;
+        *((_DWORD *)&v17.decVal + 4) = 21;
         if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::GetAsString<_tagpropertykey>(
                     &v26,
-                    (__int128 *)v17,
+                    (__int128 *)&v17,
                     (PWSTR *)v5) >= 0 )
         {
           winrt::param::hstring::hstring((winrt::param::hstring *)v22, v27);
@@ -91,32 +91,32 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
             v22);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v16);
           winrt::param::hstring::hstring((winrt::param::hstring *)v23, v28);
-          *(_OWORD *)v17 = 0LL;
+          *(_OWORD *)&v17.vt = 0LL;
           winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IMRTHelper<winrt::WindowsInternal::Shell::UnifiedTile::IMRTHelper>::CreateTileImageResource(
             (__int64 **)&v21,
             v20,
-            (__int128 *)v17,
+            (__int128 *)&v17,
             v6,
             v23);
           winrt::WindowsInternal::Shell::UnifiedTile::LogoLoading::LogoOptions::LogoOptions(&v24);
           winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_LogoLoading_ILogoOptions<winrt::WindowsInternal::Shell::UnifiedTile::LogoLoading::ILogoOptions>::IsUnplated(
-            (__int64 *)&v24,
+            &v24,
             v7);
           winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_LogoLoading_ILogoOptions<winrt::WindowsInternal::Shell::UnifiedTile::LogoLoading::ILogoOptions>::IsOriginalSizePreferred(
-            (__int64 *)&v24,
+            &v24,
             v8);
           LogoTileTheme = anonymous_namespace_::GetLogoTileTheme(v9);
-          *(_DWORD *)v17 = 0;
-          *(_OWORD *)&v17[8] = 0LL;
+          *(_DWORD *)&v17.vt = 0;
+          *(_OWORD *)&v17.decVal.Lo32 = 0LL;
           v11 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))v24.lpVtbl->QueryInterface + 15))(
                   v24.lpVtbl,
                   LogoTileTheme);
-          winrt::check_hresult((signed int *)&v25, v11, (unsigned int *)v17);
+          winrt::check_hresult((signed int *)&v25, v11, (unsigned int *)&v17.vt);
           anonymous_namespace_::GetLogoTileScaleFactor();
-          *(_DWORD *)v17 = 0;
-          *(_OWORD *)&v17[8] = 0LL;
+          *(_DWORD *)&v17.vt = 0;
+          *(_OWORD *)&v17.decVal.Lo32 = 0LL;
           v12 = (*((__int64 (__fastcall **)(IUnknownVtbl *))v24.lpVtbl->QueryInterface + 7))(v24.lpVtbl);
-          winrt::check_hresult((signed int *)&v25, v12, (unsigned int *)v17);
+          winrt::check_hresult((signed int *)&v25, v12, (unsigned int *)&v17.vt);
           lpVtbl = v24.lpVtbl;
           Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&lpVtbl);
           v16[0] = v20[0];
@@ -128,14 +128,14 @@ __int64 __fastcall anonymous_namespace_::TryGetPackagedAppTileLogo(__int64 a1, _
           if ( v25 )
           {
             v13 = winrt::Windows::Storage::Streams::RandomAccessStreamReference::CreateFromStream(
-                    (const struct winrt::Windows::Storage::Streams::IRandomAccessStream *)v17,
+                    (const struct winrt::Windows::Storage::Streams::IRandomAccessStream *)&v17,
                     &v25);
             v14 = *(_QWORD *)v13;
             *(_QWORD *)v13 = 0LL;
             *(_QWORD *)a1 = v14;
             *(_BYTE *)(a1 + 8) = 1;
             *(_BYTE *)(a1 + 16) = 1;
-            winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v17);
+            winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
             winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
             winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
             winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v20);

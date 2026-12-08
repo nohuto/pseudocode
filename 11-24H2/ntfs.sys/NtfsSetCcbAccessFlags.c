@@ -6,37 +6,37 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall NtfsSetCcbAccessFlags(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall NtfsSetCcbAccessFlags(__int64 a1, PIRP a2, __int64 a3)
 {
   __int64 v5; // rsi
-  __int64 v6; // rax
-  char *v7; // rcx
+  ULONG_PTR Information; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   __int64 v8; // r8
-  char v9; // al
-  KPROCESSOR_MODE v10; // bp
+  UCHAR MajorFunction; // al
+  KPROCESSOR_MODE RequestorMode; // bp
   _SECURITY_SUBJECT_CONTEXT *p_SubjectContext; // rdx
   char v12; // r14
   BOOLEAN v13; // bp
   __int16 v14; // cx
-  char *v15; // rcx
-  char v16; // al
+  _IO_STACK_LOCATION *v15; // rcx
+  UCHAR v16; // al
   KPROCESSOR_MODE v17; // bp
   _SECURITY_SUBJECT_CONTEXT *p_SubjectSecurityContext; // rdx
   char v19; // r14
   BOOLEAN v20; // bp
   __int64 v21; // rcx
   __int64 result; // rax
-  char *v23; // rcx
-  char v24; // al
+  _IO_STACK_LOCATION *v23; // rcx
+  UCHAR v24; // al
   KPROCESSOR_MODE v25; // dl
-  int v26; // edx
+  ULONG Options; // edx
   unsigned __int64 v27; // rax
-  int v28; // edx
+  ULONG v28; // edx
   unsigned __int64 v29; // rax
   __int64 v30; // r8
   bool v31; // zf
   bool v32; // zf
-  int v33; // edx
+  ULONG v33; // edx
   unsigned __int64 v34; // rax
   __int64 v35; // r8
   bool v36; // zf
@@ -45,7 +45,7 @@ __int64 __fastcall NtfsSetCcbAccessFlags(__int64 a1, __int64 a2, __int64 a3)
   _PRIVILEGE_SET RequiredPrivileges; // [rsp+68h] [rbp-70h] BYREF
   _PRIVILEGE_SET v40; // [rsp+80h] [rbp-58h] BYREF
 
-  v5 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 184) + 8LL) + 8LL);
+  v5 = *(_QWORD *)(a2->Tail.Overlay.CurrentStackLocation->Parameters.WMI.ProviderId + 8);
   *(_WORD *)(*(_QWORD *)(a3 + 112) + 104LL) |= *(_WORD *)(v5 + 20) & 0x1A7;
   if ( (*(_DWORD *)(v5 + 20) & 0x81) != 0 && (*(_DWORD *)(v5 + 12) & 2) != 0 )
   {
@@ -55,65 +55,65 @@ __int64 __fastcall NtfsSetCcbAccessFlags(__int64 a1, __int64 a2, __int64 a3)
   {
     *(_WORD *)(*(_QWORD *)(a3 + 112) + 104LL) |= 0x10u;
   }
-  v6 = *(_QWORD *)(a2 + 56);
-  if ( (v6 & 0xFFFFFFFFFFFFFFFCuLL) == 0 && v6 != 1 )
+  Information = a2->IoStatus.Information;
+  if ( (Information & 0xFFFFFFFFFFFFFFFCuLL) == 0 && Information != 1 )
   {
     *(_WORD *)(*(_QWORD *)(a3 + 112) + 104LL) |= 0x800u;
   }
-  v7 = *(char **)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v8 = 0x4080000000000003LL;
-  v9 = *v7;
-  if ( *v7 )
+  MajorFunction = CurrentStackLocation->MajorFunction;
+  if ( CurrentStackLocation->MajorFunction )
   {
-    if ( v9 == 13 )
+    if ( MajorFunction == 13 )
     {
-      if ( !*(_BYTE *)(a2 + 64) && v7[1] == 4 )
+      if ( !a2->RequestorMode && CurrentStackLocation->MinorFunction == 4 )
       {
-        v10 = 0;
+        RequestorMode = 0;
         goto LABEL_9;
       }
     }
     else
     {
-      if ( v9 == 6 )
+      if ( MajorFunction == 6 )
       {
-        v26 = *((_DWORD *)v7 + 4);
-        v27 = (unsigned int)(v26 - 10);
+        Options = CurrentStackLocation->Parameters.Create.Options;
+        v27 = Options - 10;
         if ( (unsigned int)v27 <= 0x3E && _bittest64(&v8, v27) )
         {
-          v10 = (v7[2] & 1) == 0;
+          RequestorMode = (CurrentStackLocation->Flags & 1) == 0;
           goto LABEL_9;
         }
-        v31 = v26 == 71;
+        v31 = Options == 71;
       }
       else
       {
-        if ( v9 != 5 )
+        if ( MajorFunction != 5 )
         {
           goto LABEL_8;
         }
-        v31 = *((_DWORD *)v7 + 4) == 71;
+        v31 = CurrentStackLocation->Parameters.Create.Options == 71;
       }
-      if ( !v31 || (v7[2] & 1) == 0 )
+      if ( !v31 || (CurrentStackLocation->Flags & 1) == 0 )
       {
         goto LABEL_8;
       }
     }
-    v10 = 1;
+    RequestorMode = 1;
     goto LABEL_9;
   }
-  if ( (v7[2] & 1) != 0 )
+  if ( (CurrentStackLocation->Flags & 1) != 0 )
   {
-    v10 = 1;
+    RequestorMode = 1;
     goto LABEL_9;
   }
 LABEL_8:
-  v10 = *(_BYTE *)(a2 + 64);
+  RequestorMode = a2->RequestorMode;
 LABEL_9:
   p_SubjectContext = (_SECURITY_SUBJECT_CONTEXT *)(v5 + 32);
   v12 = 0;
   memset(&SubjectContext, 0, sizeof(SubjectContext));
-  if ( !v10 )
+  if ( !RequestorMode )
   {
     goto LABEL_15;
   }
@@ -127,7 +127,7 @@ LABEL_9:
   RequiredPrivileges.PrivilegeCount = 1;
   RequiredPrivileges.Control = 1;
   RequiredPrivileges.Privilege[0].Attributes = 0;
-  v13 = SePrivilegeCheck(&RequiredPrivileges, p_SubjectContext, v10);
+  v13 = SePrivilegeCheck(&RequiredPrivileges, p_SubjectContext, RequestorMode);
   if ( v12 )
   {
     SeReleaseSubjectContext(&SubjectContext);
@@ -144,17 +144,17 @@ LABEL_15:
     {
       goto LABEL_38;
     }
-    v15 = *(char **)(a2 + 184);
-    v16 = *v15;
-    if ( !*v15 )
+    v15 = a2->Tail.Overlay.CurrentStackLocation;
+    v16 = v15->MajorFunction;
+    if ( !v15->MajorFunction )
     {
-      if ( (v15[2] & 1) != 0 )
+      if ( (v15->Flags & 1) != 0 )
       {
         v17 = 1;
         goto LABEL_21;
       }
 LABEL_20:
-      v17 = *(_BYTE *)(a2 + 64);
+      v17 = a2->RequestorMode;
 LABEL_21:
       p_SubjectSecurityContext = (_SECURITY_SUBJECT_CONTEXT *)(v5 + 32);
       v19 = 0;
@@ -186,14 +186,14 @@ LABEL_21:
       {
         goto LABEL_28;
       }
-      v23 = *(char **)(a2 + 184);
-      v24 = *v23;
-      if ( !*v23 )
+      v23 = a2->Tail.Overlay.CurrentStackLocation;
+      v24 = v23->MajorFunction;
+      if ( !v23->MajorFunction )
       {
-        if ( (v23[2] & 1) == 0 )
+        if ( (v23->Flags & 1) == 0 )
         {
 LABEL_36:
-          v25 = *(_BYTE *)(a2 + 64);
+          v25 = a2->RequestorMode;
           goto LABEL_37;
         }
         v25 = 1;
@@ -208,7 +208,7 @@ LABEL_38:
       }
       if ( v24 == 13 )
       {
-        if ( !*(_BYTE *)(a2 + 64) && v23[1] == 4 )
+        if ( !a2->RequestorMode && v23->MinorFunction == 4 )
         {
           v25 = 0;
           goto LABEL_37;
@@ -218,14 +218,14 @@ LABEL_38:
       {
         if ( v24 == 6 )
         {
-          v33 = *((_DWORD *)v23 + 4);
-          v34 = (unsigned int)(v33 - 10);
+          v33 = v23->Parameters.Create.Options;
+          v34 = v33 - 10;
           if ( (unsigned int)v34 <= 0x3E )
           {
             v35 = 0x4080000000000003LL;
             if ( _bittest64(&v35, v34) )
             {
-              v25 = (v23[2] & 1) == 0;
+              v25 = (v23->Flags & 1) == 0;
               goto LABEL_37;
             }
           }
@@ -237,9 +237,9 @@ LABEL_38:
           {
             goto LABEL_36;
           }
-          v36 = *((_DWORD *)v23 + 4) == 71;
+          v36 = v23->Parameters.Create.Options == 71;
         }
-        if ( !v36 || (v23[2] & 1) == 0 )
+        if ( !v36 || (v23->Flags & 1) == 0 )
         {
           goto LABEL_36;
         }
@@ -249,7 +249,7 @@ LABEL_38:
     }
     if ( v16 == 13 )
     {
-      if ( !*(_BYTE *)(a2 + 64) && v15[1] == 4 )
+      if ( !a2->RequestorMode && v15->MinorFunction == 4 )
       {
         v17 = 0;
         goto LABEL_21;
@@ -259,14 +259,14 @@ LABEL_38:
     {
       if ( v16 == 6 )
       {
-        v28 = *((_DWORD *)v15 + 4);
-        v29 = (unsigned int)(v28 - 10);
+        v28 = v15->Parameters.Create.Options;
+        v29 = v28 - 10;
         if ( (unsigned int)v29 <= 0x3E )
         {
           v30 = 0x4080000000000003LL;
           if ( _bittest64(&v30, v29) )
           {
-            v17 = (v15[2] & 1) == 0;
+            v17 = (v15->Flags & 1) == 0;
             goto LABEL_21;
           }
         }
@@ -278,9 +278,9 @@ LABEL_38:
         {
           goto LABEL_20;
         }
-        v32 = *((_DWORD *)v15 + 4) == 71;
+        v32 = v15->Parameters.Create.Options == 71;
       }
-      if ( !v32 || (v15[2] & 1) == 0 )
+      if ( !v32 || (v15->Flags & 1) == 0 )
       {
         goto LABEL_20;
       }

@@ -20,7 +20,7 @@ __int64 __fastcall RIMDiscoverDevicesOfInputType(_DRIVER_OBJECT **Object)
   __int64 v3; // rcx
   unsigned int v4; // esi
   void **v5; // r14
-  _QWORD *v6; // rbp
+  _DRIVER_OBJECT **v6; // rbp
   __int64 v8; // rdx
   char v9; // dl
   __int64 v10; // [rsp+20h] [rbp-48h]

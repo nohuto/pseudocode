@@ -25,138 +25,142 @@ __int64 (__fastcall ***__fastcall CAppThumbnailWindow::CreateTriggerForFlickScal
         __int64 a1,
         __int64 (__fastcall ***a2)(_QWORD, void *, __int64 *),
         __int64 *a3,
-        __int64 *a4))(_QWORD, void *, __int64 *)
+        __int64 *a4,
+        __int64 a5))(_QWORD, void *, __int64 *)
 {
-  __int64 (__fastcall ****v8)(_QWORD, void *, __int64 *); // r14
-  __int64 v9; // rdx
-  __int64 **v10; // rbx
-  __int64 v11; // r8
-  __int64 **v12; // rbx
-  __int64 v13; // r8
-  __int64 **v14; // rbx
-  void (__fastcall ***v15)(_QWORD, void *, __int64 *); // rcx
-  __int64 **v16; // rbx
-  void (__fastcall ***v17)(_QWORD, void *, __int64 *); // rcx
-  __int64 v19[4]; // [rsp+38h] [rbp-48h] BYREF
-  __int64 v20[5]; // [rsp+58h] [rbp-28h] BYREF
-  __int64 v21; // [rsp+C0h] [rbp+40h] BYREF
-  __int64 (__fastcall ***v22)(_QWORD, void *, __int64 *); // [rsp+C8h] [rbp+48h] BYREF
-  __int64 v23; // [rsp+D0h] [rbp+50h] BYREF
-  __int64 v24; // [rsp+D8h] [rbp+58h] BYREF
+  __int64 (__fastcall ****v9)(_QWORD, void *, __int64 *); // r14
+  __int64 v10; // rdx
+  __int64 **v11; // rbx
+  __int64 v12; // r8
+  __int64 **v13; // rbx
+  __int64 v14; // r8
+  __int64 **v15; // rbx
+  void (__fastcall ***v16)(_QWORD, void *, __int64 *); // rcx
+  __int64 **v17; // rbx
+  void (__fastcall ***v18)(_QWORD, void *, __int64 *); // rcx
+  __int64 v20[4]; // [rsp+38h] [rbp-48h] BYREF
+  __int64 v21[5]; // [rsp+58h] [rbp-28h] BYREF
+  __int64 v22; // [rsp+C0h] [rbp+40h] BYREF
+  struct IUnknown v23; // [rsp+C8h] [rbp+48h] BYREF
+  __int64 v24; // [rsp+D0h] [rbp+50h] BYREF
+  __int64 v25; // [rsp+D8h] [rbp+58h] BYREF
 
-  v22 = a2;
-  v8 = (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 384);
+  v23.lpVtbl = (IUnknownVtbl *)a2;
+  v9 = (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 384);
   winrt::impl::consume_Windows_UI_Composition_ICompositor4<winrt::Windows::UI::Composition::Compositor>::CreateSpringScalarAnimation(
     (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))(a1 + 384),
-    &v22);
-  winrt::param::hstring::hstring((winrt::param::hstring *)v19, L"operation");
+    &v23);
+  winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"operation");
   winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation4<winrt::Windows::UI::Composition::ExpressionAnimation>::SetExpressionReferenceParameter(
-    &v22,
-    v19,
+    &v23,
+    v20,
     (_QWORD *)(a1 + 464));
-  v21 = 250000LL;
+  v22 = 250000LL;
   winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnSearchActivated(
-    (__int64 *)&v22,
-    &v21);
+    (__int64 *)&v23,
+    &v22);
   winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-    (__int64 *)&v22,
-    v9);
-  v10 = (__int64 **)winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
-                      (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))&v22,
-                      &v21);
-  winrt::param::hstring::hstring((winrt::param::hstring *)v19, L"operation.Velocity.X * growthRate");
-  winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"InitialVelocity");
+    &v23,
+    v10);
+  v11 = (__int64 **)winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
+                      &v23,
+                      &v22);
+  winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"operation.Velocity.X * growthRate");
+  winrt::param::hstring::hstring((winrt::param::hstring *)v21, L"InitialVelocity");
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Insert(
-    v10,
-    v20,
-    v19);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
-  winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"growthRate");
-  winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::ExpressionAnimation>::SetScalarParameter(
-    &v22,
-    v20,
-    v11);
-  v12 = (__int64 **)winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
-                      (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))&v22,
-                      &v21);
-  winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"finalScaleFactor");
-  winrt::param::hstring::hstring((winrt::param::hstring *)v19, L"FinalValue");
-  winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Insert(
-    v12,
-    v19,
+    v11,
+    v21,
     v20);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
-  winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"finalScaleFactor");
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
+  winrt::param::hstring::hstring((winrt::param::hstring *)v21, L"growthRate");
   winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::ExpressionAnimation>::SetScalarParameter(
-    &v22,
+    &v23,
+    v21,
+    v12);
+  v13 = (__int64 **)winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
+                      &v23,
+                      &v22);
+  winrt::param::hstring::hstring((winrt::param::hstring *)v21, L"finalScaleFactor");
+  winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"FinalValue");
+  winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Insert(
+    v13,
     v20,
-    v13);
+    v21);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
+  winrt::param::hstring::hstring((winrt::param::hstring *)v21, L"finalScaleFactor");
+  winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::ExpressionAnimation>::SetScalarParameter(
+    &v23,
+    v21,
+    v14);
   if ( *a3 )
   {
-    v14 = (__int64 **)winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
-                        (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))&v22,
-                        &v23);
-    v20[0] = *(_QWORD *)winrt::operator+((volatile signed __int32 *)&v21, L"m_compPropertySet.", a3);
-    winrt::param::hstring::hstring((winrt::param::hstring *)v19, L"InitialValue");
+    v15 = (__int64 **)winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
+                        &v23,
+                        &v24);
+    v21[0] = *(_QWORD *)winrt::operator+((volatile signed __int32 *)&v22, L"m_compPropertySet.", a3);
+    winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"InitialValue");
     winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Insert(
-      v14,
-      v19,
-      v20);
-    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v21);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
-    v15 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 392);
-    v21 = 0LL;
-    if ( v15 )
-    {
-      (**v15)(v15, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionObject>, &v21);
-    }
-    winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"m_compPropertySet");
-    winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::SetReferenceParameter(
-      &v22,
+      v15,
       v20,
-      &v21);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
+      v21);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v22);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
+    v16 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 392);
+    v22 = 0LL;
+    if ( v16 )
+    {
+      (**v16)(v16, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionObject>, &v22);
+    }
+    winrt::param::hstring::hstring((winrt::param::hstring *)v21, L"m_compPropertySet");
+    winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::SetReferenceParameter(
+      &v23,
+      v21,
+      &v22);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
   }
   else
   {
-    v16 = (__int64 **)winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
-                        (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))&v22,
-                        &v21);
-    winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"1.0f");
-    winrt::param::hstring::hstring((winrt::param::hstring *)v19, L"InitialValue");
+    v17 = (__int64 **)winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
+                        &v23,
+                        &v22);
+    winrt::param::hstring::hstring((winrt::param::hstring *)v21, L"1.0f");
+    winrt::param::hstring::hstring((winrt::param::hstring *)v20, L"InitialValue");
     winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Insert(
-      v16,
-      v19,
-      v20);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
+      v17,
+      v20,
+      v21);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
   }
-  winrt::Windows::Foundation::IUnknown::as<winrt::Windows::UI::Composition::Internal::ICompositorInternal>(v8, &v24);
-  if ( v22 )
+  winrt::Windows::Foundation::IUnknown::as<winrt::Windows::UI::Composition::Internal::ICompositorInternal>(v9, &v25);
+  if ( v23.lpVtbl )
   {
-    v21 = 0LL;
-    (**v22)(v22, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionAnimationBase>, &v21);
-    v23 = v21;
+    v22 = 0LL;
+    (*(void (__fastcall **)(IUnknownVtbl *, void *, __int64 *))v23.lpVtbl->QueryInterface)(
+      v23.lpVtbl,
+      &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionAnimationBase>,
+      &v22);
+    v24 = v22;
   }
   else
   {
-    v23 = 0LL;
+    v24 = 0LL;
   }
-  v17 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 392);
-  v21 = 0LL;
-  if ( v17 )
+  v18 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 392);
+  v22 = 0LL;
+  if ( v18 )
   {
-    (**v17)(v17, &winrt::impl::guid_v<winrt::Windows::UI::Composition::IAnimationObject>, &v21);
+    (**v18)(v18, &winrt::impl::guid_v<winrt::Windows::UI::Composition::IAnimationObject>, &v22);
   }
-  v20[0] = *a4;
+  v21[0] = *a4;
   winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerValuePartner(
-    &v24,
+    &v25,
     a2,
-    v20,
-    &v21,
-    &v23);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v21);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
+    v21,
+    &v22,
+    &v24);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
   return a2;
 }

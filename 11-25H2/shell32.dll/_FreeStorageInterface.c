@@ -31,7 +31,7 @@ void __fastcall _FreeStorageInterface(struct _storageinterface *a1)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
   }
-  SafeRelease<IViewSettings>((__int64 *)a1 + 3);
-  SafeRelease<IViewSettings>((__int64 *)a1 + 5);
+  SafeRelease<IViewSettings>((IUnknown *)a1 + 3);
+  SafeRelease<IViewSettings>((IUnknown *)a1 + 5);
   CoTaskMemFree(*((LPVOID *)a1 + 1));
 }

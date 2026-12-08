@@ -7,9 +7,9 @@
  *     <none>
  */
 
-__int64 __fastcall CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(int a1, __int64 a2)
+__int64 __fastcall CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyClass(int a1, UNICODE_STRING *a2)
 {
-  const wchar_t *v3; // rcx
+  wchar_t *v3; // rcx
   __int64 result; // rax
 
   switch ( a1 )
@@ -18,10 +18,10 @@ __int64 __fastcall CCD_STORE::CONNECTED_SET_DESCRIPTOR::_GetValueNameByTopologyC
       v3 = L"Internal";
 LABEL_11:
       result = 16LL;
-      *(_WORD *)(a2 + 2) = 18;
+      a2->MaximumLength = 18;
       goto LABEL_9;
     case 2:
-      *(_WORD *)(a2 + 2) = 12;
+      a2->MaximumLength = 12;
       v3 = L"Clone";
       result = 10LL;
       goto LABEL_9;
@@ -37,16 +37,16 @@ LABEL_11:
     WdLogSingleEntry1(1LL, a1);
     v3 = L"Recent";
     WdLogGlobalForLineNumber = 940;
-    *(_WORD *)(a2 + 2) = 14;
+    a2->MaximumLength = 14;
     goto LABEL_8;
   }
   v3 = L"Recent";
 LABEL_7:
-  *(_WORD *)(a2 + 2) = 14;
+  a2->MaximumLength = 14;
 LABEL_8:
   result = 12LL;
 LABEL_9:
-  *(_QWORD *)(a2 + 8) = v3;
-  *(_WORD *)a2 = result;
+  a2->Buffer = v3;
+  a2->Length = result;
   return result;
 }

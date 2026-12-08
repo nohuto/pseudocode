@@ -23,7 +23,7 @@ char __fastcall IoCancelMiniCompletionPacket(__int64 a1, _QWORD *a2)
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 64), &LockHandle);
   v4 = KeRemoveQueueEntry(a1, a2);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -10,7 +10,7 @@ __int64 __fastcall MiGetLargeVadMappingIndex(__int64 a1, unsigned __int64 a2)
 {
   __int64 v2; // r8
   unsigned int v4; // ebx
-  __int64 v5; // rdx
+  unsigned __int64 v5; // rdx
   __int64 v6; // rsi
   __int64 v7; // rbp
   __int64 ProtoPteAddress; // rax
@@ -23,7 +23,7 @@ __int64 __fastcall MiGetLargeVadMappingIndex(__int64 a1, unsigned __int64 a2)
   v4 = 1;
   v5 = a2 >> 12;
   v6 = v5 & 0xFFFFFFFFC0000LL;
-  if ( (v5 & 0xFFFFFFFFC0000uLL) >= (*(unsigned int *)(a1 + 24) | (unsigned __int64)(v2 << 32))
+  if ( (v5 & 0xFFFFFFFFC0000LL) >= (*(unsigned int *)(a1 + 24) | (unsigned __int64)(v2 << 32))
     && v6 + 0x3FFFF <= (*(unsigned int *)(a1 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 33) << 32)) )
   {
     MiGetProtoPteAddress(a1, v5, 12, &v10);

@@ -176,7 +176,7 @@ LABEL_156:
   }
   NtfsDecodeFileObject(
     a1,
-    (__int64)CurrentStackLocation->FileObject,
+    CurrentStackLocation->FileObject,
     (__int64)&v53,
     &DestinationString,
     (__int64)&v58,
@@ -301,7 +301,7 @@ LABEL_112:
           {
             NtfsFillVcbVolumeGuid(a1);
           }
-          NtfsRepairGetVolumeId(a1, v14, 0, (__int64)&DestinationString, &v48);
+          NtfsRepairGetVolumeId(a1, v14, 0, &DestinationString, &v48);
           Length = DestinationString.Length;
           if ( !DestinationString.Length )
           {
@@ -519,7 +519,7 @@ LABEL_50:
           KeAcquireGuardedMutex((PKGUARDED_MUTEX)(v14 + 576));
           v46 = 1;
         }
-        NtfsPostSpecial(a1, v14, NtfsDeleteUsnSpecial, (_QWORD *)(v14 + 2144), 13);
+        NtfsPostSpecial(a1, v14, (__int64 (__fastcall *)(int))NtfsDeleteUsnSpecial, (_QWORD *)(v14 + 2144), 13);
       }
     }
     if ( (*(_DWORD *)(v14 + 4) & 0x100000) != 0 && (p_Type[2] & 2) != 0 )
@@ -530,7 +530,7 @@ LABEL_50:
       }
       v5 = 259;
       v52 = 259;
-      if ( NtfsSetCancelRoutine((__int64)v2, (__int64)NtfsCancelDeleteUsnJournal, 0LL, 1) )
+      if ( NtfsSetCancelRoutine(v2, (__int64)NtfsCancelDeleteUsnJournal, 0LL, 1) )
       {
         p_ListEntry = ($5F940F69EA830676E291F339BE65BA6D *)&v2->Tail.Overlay.ListEntry;
         v14 = v53;

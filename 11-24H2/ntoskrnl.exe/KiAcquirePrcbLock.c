@@ -7,12 +7,12 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-void __fastcall KiAcquirePrcbLock(__int64 a1)
+void __fastcall KiAcquirePrcbLock(struct _KPRCB *a1)
 {
   unsigned int v2; // edi
 
   v2 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 48), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
   {
     do
     {
@@ -27,6 +27,6 @@ void __fastcall KiAcquirePrcbLock(__int64 a1)
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)(a1 + 48) );
+    while ( a1->PrcbLock );
   }
 }

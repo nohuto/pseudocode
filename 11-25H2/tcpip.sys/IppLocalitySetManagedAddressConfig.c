@@ -10,46 +10,46 @@
  *     RoReferenceEx
  */
 
-char __fastcall IppLocalitySetManagedAddressConfig(__int128 *a1)
+char __fastcall IppLocalitySetManagedAddressConfig(__int128 *a1, __int64 a2)
 {
-  KIRQL v2; // bl
-  char v3; // di
+  KIRQL v3; // bl
+  char v4; // di
   char result; // al
   PRTL_DYNAMIC_HASH_TABLE_ENTRY NetworkTableEntry; // r10
-  bool v6; // zf
+  bool v7; // zf
   int Signature; // edx
   __int128 Linkage; // [rsp+20h] [rbp-18h] BYREF
 
-  v2 = 0;
   v3 = 0;
+  v4 = 0;
   result = RoReferenceEx(&dword_14022D870);
   if ( result )
   {
     if ( !NetworkTableEntry )
     {
-      v2 = KeAcquireSpinLockRaiseToDpc(&qword_14022D8C8);
+      v3 = KeAcquireSpinLockRaiseToDpc(&qword_14022D8C8);
       Linkage = *a1;
       NetworkTableEntry = IppGetNetworkTableEntry(&Linkage);
-      v3 = 1;
+      v4 = 1;
       if ( !NetworkTableEntry )
       {
         goto LABEL_7;
       }
     }
     LOBYTE(NetworkTableEntry[2].Signature) = 1;
-    v6 = TcpipPowerSource == 0;
+    v7 = TcpipPowerSource == 0;
     NetworkTableEntry[3].Linkage.Flink = *(_LIST_ENTRY **)&SharedUserData.SystemTime.LowPart;
     BYTE4(NetworkTableEntry[1].Signature) = 1;
-    if ( v6 )
+    if ( v7 )
     {
       Signature = NetworkTableEntry[1].Signature;
       Linkage = (__int128)NetworkTableEntry[1].Linkage;
       IppDeferNetworkStateUpdateProcessing(&Linkage, Signature, 0LL, 1, Linkage);
     }
-    if ( v3 )
+    if ( v4 )
     {
 LABEL_7:
-      KeReleaseSpinLock(&qword_14022D8C8, v2);
+      KeReleaseSpinLock(&qword_14022D8C8, v3);
     }
     return IppLocalityDereferenceGlobal();
   }

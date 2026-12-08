@@ -17,13 +17,13 @@ __int64 __fastcall RaidUnitStorageTcgEnumerateLockingObjects(__int64 a1, _IRP *a
 {
   char v2; // r15
   char v3; // r12
-  __int64 MasterIrp; // rbx
+  _IRP *MasterIrp; // rbx
   _IO_STACK_LOCATION *CurrentStackLocation; // r13
   int TcgProperties; // edi
-  __int64 v9; // rcx
+  __int64 MdlAddress_high; // rcx
   _IRP *v10; // r15
-  __int64 v11; // rax
-  __int64 v12; // rax
+  __int64 Flags; // rax
+  unsigned __int64 v12; // rax
   __int64 v13; // rcx
   __int64 v14; // rcx
   char v15; // r11
@@ -34,27 +34,27 @@ __int64 __fastcall RaidUnitStorageTcgEnumerateLockingObjects(__int64 a1, _IRP *a
   const wchar_t *v20; // rbx
   int Length; // [rsp+B0h] [rbp-80h] BYREF
   PVOID P; // [rsp+B8h] [rbp-78h] BYREF
-  __int64 v24; // [rsp+C0h] [rbp-70h]
+  _IRP *v24; // [rsp+C0h] [rbp-70h]
   __int64 v25; // [rsp+C8h] [rbp-68h]
   __int64 v26; // [rsp+D0h] [rbp-60h]
-  __int64 v27; // [rsp+D8h] [rbp-58h]
-  __int128 v28; // [rsp+E0h] [rbp-50h] BYREF
+  __int64 MdlAddress_low; // [rsp+D8h] [rbp-58h]
+  UNICODE_STRING v28; // [rsp+E0h] [rbp-50h] BYREF
   _OWORD v29[2]; // [rsp+F0h] [rbp-40h] BYREF
 
   P = 0LL;
-  v27 = 0LL;
+  MdlAddress_low = 0LL;
   v2 = 0;
   v24 = 0LL;
   v3 = 0;
   v26 = 0LL;
-  MasterIrp = (__int64)a2->AssociatedIrp.MasterIrp;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v28 = 0LL;
   memset(v29, 0, sizeof(v29));
   if ( MasterIrp
     && CurrentStackLocation->Parameters.Create.Options >= 0x20
-    && *(_WORD *)MasterIrp == 1
-    && *(_DWORD *)(MasterIrp + 4) == 32 )
+    && MasterIrp->Type == 1
+    && *(_DWORD *)(&MasterIrp->Size + 1) == 32 )
   {
     if ( CurrentStackLocation->Parameters.Read.Length < 0x10 )
     {
@@ -67,20 +67,20 @@ __int64 __fastcall RaidUnitStorageTcgEnumerateLockingObjects(__int64 a1, _IRP *a
       goto LABEL_20;
     }
     v3 = 1;
-    v9 = *(unsigned int *)(MasterIrp + 12);
+    MdlAddress_high = HIDWORD(MasterIrp->MdlAddress);
     v10 = a2->AssociatedIrp.MasterIrp;
-    v27 = *(unsigned int *)(MasterIrp + 8);
-    v26 = v9;
-    if ( (v27 & 1) != 0 )
+    MdlAddress_low = LODWORD(MasterIrp->MdlAddress);
+    v26 = MdlAddress_high;
+    if ( (MdlAddress_low & 1) != 0 )
     {
-      v25 = *(_QWORD *)(MasterIrp + 16);
-      v24 = *(_QWORD *)(MasterIrp + 24);
+      v25 = *(_QWORD *)&MasterIrp->Flags;
+      v24 = MasterIrp->AssociatedIrp.MasterIrp;
     }
     else
     {
-      v11 = *(unsigned int *)(MasterIrp + 16);
+      Flags = MasterIrp->Flags;
       v24 = 0LL;
-      v25 = v11;
+      v25 = Flags;
     }
     TcgProperties = RaidGetTcgProperties(a1, (char *)v29);
     if ( TcgProperties < 0 )
@@ -99,7 +99,7 @@ LABEL_18:
       }
       v13 = *(_QWORD *)(a1 + 3504);
       Length = CurrentStackLocation->Parameters.Read.Length;
-      RaidFillTcgLockingObjects(v13, (__int64)P, MasterIrp, &Length, v10);
+      RaidFillTcgLockingObjects(v13, (__int64)P, (__int64)MasterIrp, &Length, v10);
       v12 = (unsigned int)Length;
     }
     else
@@ -125,7 +125,7 @@ LABEL_20:
     {
       v14 = *(_QWORD *)(a1 + 24);
       Length = *(_DWORD *)(a1 + 96);
-      RaidDriverGetName(*(_QWORD *)(v14 + 16), (__int64)&v28);
+      RaidDriverGetName(*(_QWORD *)(v14 + 16), &v28);
       v16 = *(_QWORD *)(a1 + 24);
       if ( (byte_1C0093A07 & 4) != 0 )
       {
@@ -147,7 +147,7 @@ LABEL_20:
           SBYTE2(Length),
           a1 + 2024,
           v18,
-          *((const wchar_t **)&v28 + 1),
+          v28.Buffer,
           (const char *)(a1 + 160),
           (const char *)(a1 + 169),
           (const char *)(a1 + 186),
@@ -155,10 +155,10 @@ LABEL_20:
           "TcgEnumerateLockingObjects",
           (const char *)v29,
           TcgProperties,
-          v27,
+          MdlAddress_low,
           v26,
           v2,
-          v24);
+          (char)v24);
       }
     }
   }

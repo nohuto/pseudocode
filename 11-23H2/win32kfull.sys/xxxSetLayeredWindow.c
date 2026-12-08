@@ -46,13 +46,13 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
   HRGN ExplicitClipRgn; // rax
   Gre::Base *v15; // rcx
   _QWORD *v16; // rax
-  __int64 v17; // rbx
+  Gre::Base *v17; // rbx
   __int64 v18; // rcx
   void *v19; // rax
-  __int64 Sprite; // rax
+  struct SPRITE *Sprite; // rax
   __int64 v21; // rcx
   __int64 v22; // rax
-  __int64 v23; // rdi
+  Gre::Base *v23; // rdi
   int v24; // ebx
   void *v25; // rax
   HDC DCEx; // rax
@@ -70,7 +70,7 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
   struct tagPOINT v38; // [rsp+58h] [rbp-28h] BYREF
   __int128 v39; // [rsp+60h] [rbp-20h] BYREF
   __int64 v40; // [rsp+70h] [rbp-10h]
-  __int64 v41; // [rsp+C0h] [rbp+40h] BYREF
+  struct _POINTL v41; // [rsp+C0h] [rbp+40h] BYREF
   __int64 v42; // [rsp+C8h] [rbp+48h] BYREF
 
   v3 = 0;
@@ -115,9 +115,9 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
         if ( (unsigned int)IsToplevelWindowDesktopComposed((__int64)a1) )
         {
           SendDwmIconChange(a1);
-          v17 = *(_QWORD *)a1;
+          v17 = *(Gre::Base **)a1;
           v19 = (void *)ReferenceDwmApiPort(v18);
-          DwmAsyncTextChange(v19, v17);
+          DwmAsyncTextChange(v19, (__int64)v17);
         }
         AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v41);
         zzzLockDisplayAreaAndInvalidateDCCache((__int64)a1, 17, 0LL);
@@ -133,10 +133,10 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
             v38 = *(struct tagPOINT *)(v28 + 88);
             v37.cx = *(_DWORD *)(v28 + 96) - *(_DWORD *)(v28 + 88);
             v37.cy = *(_DWORD *)(v28 + 100) - *(_DWORD *)(v28 + 92);
-            UserGetRedirectedWindowOrigin((__int64)DCEx, (__int64)&v41);
+            UserGetRedirectedWindowOrigin((__int64)DCEx, &v41);
             v29 = *((_QWORD *)a1 + 5);
-            LODWORD(v42) = *(_DWORD *)(v29 + 88) - v41;
-            HIDWORD(v42) = *(_DWORD *)(v29 + 92) - HIDWORD(v41);
+            LODWORD(v42) = *(_DWORD *)(v29 + 88) - v41.x;
+            HIDWORD(v42) = *(_DWORD *)(v29 + 92) - v41.y;
             updated = zzzUpdateLayeredWindow(
                         a1,
                         (HDC)v27,
@@ -177,18 +177,18 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
     }
     return 2151546883LL;
   }
-  Sprite = GreGetSprite(v9, *(Gre::Base **)a1);
+  Sprite = (struct SPRITE *)GreGetSprite(v9, *(Gre::Base **)a1);
   v21 = *((_QWORD *)a1 + 5);
   *(_DWORD *)(v21 + 232) &= ~2u;
   *((_DWORD *)a1 + 80) |= 0x8000u;
   if ( a3 )
   {
-    *a3 = (struct SPRITE *)Sprite;
+    *a3 = Sprite;
   }
   v22 = *((_QWORD *)a1 + 5);
-  v23 = *(_QWORD *)a1;
+  v23 = *(Gre::Base **)a1;
   v24 = *(_DWORD *)(v22 + 232);
   v25 = (void *)ReferenceDwmApiPort(v21);
-  DwmAsyncChildStyleChange(v25, v23, -268435456, v24);
+  DwmAsyncChildStyleChange(v25, (__int64)v23, -268435456, v24);
   return 0LL;
 }

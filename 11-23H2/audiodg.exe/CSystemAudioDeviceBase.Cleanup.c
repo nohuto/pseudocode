@@ -12,18 +12,18 @@
 
 void __fastcall CSystemAudioDeviceBase::Cleanup(__int64 **this)
 {
-  _UNKNOWN **v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   CStreamInstance *v3; // rax
   CStreamInstance *v4; // rax
   CStreamInstance *v5; // rax
 
-  v2 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v2 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_17ee35be398e333f76426bebeb3cbce6_Traceguids);
-    v2 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_17ee35be398e333f76426bebeb3cbce6_Traceguids);
+    v2 = WPP_GLOBAL_Control;
   }
   if ( this[13] )
   {
@@ -36,7 +36,7 @@ void __fastcall CSystemAudioDeviceBase::Cleanup(__int64 **this)
       }
     }
     while ( this[13] );
-    v2 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v2 = WPP_GLOBAL_Control;
   }
   if ( this[7] )
   {
@@ -49,7 +49,7 @@ void __fastcall CSystemAudioDeviceBase::Cleanup(__int64 **this)
       }
     }
     while ( this[7] );
-    v2 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v2 = WPP_GLOBAL_Control;
   }
   if ( this[19] )
   {
@@ -62,10 +62,10 @@ void __fastcall CSystemAudioDeviceBase::Cleanup(__int64 **this)
       }
     }
     while ( this[19] );
-    v2 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v2 = WPP_GLOBAL_Control;
   }
-  if ( v2 != &WPP_GLOBAL_Control && (*((_DWORD *)v2 + 7) & 0x200) != 0 && *((_BYTE *)v2 + 25) >= 4u )
+  if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x200) != 0 && v2->Level >= 4u )
   {
-    WPP_SF_((__int64)v2[2], 0xBu, (__int64)&WPP_17ee35be398e333f76426bebeb3cbce6_Traceguids);
+    WPP_SF_(v2->Logger, 0xBu, (__int64)&WPP_17ee35be398e333f76426bebeb3cbce6_Traceguids);
   }
 }

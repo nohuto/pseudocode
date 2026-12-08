@@ -45,7 +45,7 @@ NTSTATUS __fastcall RaUnitSetTemperatureThresholdIoctl(__int64 a1, __int64 a2)
   __int64 v34; // [rsp+30h] [rbp-39h]
   char v35; // [rsp+60h] [rbp-9h]
   char v36; // [rsp+61h] [rbp-8h]
-  int v37; // [rsp+64h] [rbp-5h]
+  NTSTATUS v37; // [rsp+64h] [rbp-5h]
   unsigned int v38; // [rsp+68h] [rbp-1h] BYREF
   PVOID P[2]; // [rsp+70h] [rbp+7h] BYREF
 
@@ -56,7 +56,7 @@ NTSTATUS __fastcall RaUnitSetTemperatureThresholdIoctl(__int64 a1, __int64 a2)
   if ( *(_DWORD *)(v4 + 16) < 0x10u )
   {
     v6 = -1073741820;
-    v37 = -1073741820;
+    v37 = STATUS_INFO_LENGTH_MISMATCH;
     goto LABEL_10;
   }
   if ( (*(_BYTE *)(*(_QWORD *)(a2 + 24) + 8LL) & 1) != 0 )

@@ -13,7 +13,7 @@ char __fastcall DesktopIconLayoutTelemetry::SpotlightFlyoutPositionLogging<long 
         int *a2,
         int *a3,
         int *a4,
-        int *a5,
+        tagPOINT *a5,
         int *a6,
         char *a7)
 {
@@ -22,10 +22,10 @@ char __fastcall DesktopIconLayoutTelemetry::SpotlightFlyoutPositionLogging<long 
   __int64 v13; // r9
   __int64 v14; // r10
   char v15; // dl
-  int v16; // ecx
+  LONG x; // ecx
   _BYTE v18[4]; // [rsp+60h] [rbp-11h] BYREF
   int v19; // [rsp+64h] [rbp-Dh] BYREF
-  int v20; // [rsp+68h] [rbp-9h] BYREF
+  LONG v20; // [rsp+68h] [rbp-9h] BYREF
   int v21; // [rsp+6Ch] [rbp-5h] BYREF
   int v22; // [rsp+70h] [rbp-1h] BYREF
   int v23; // [rsp+74h] [rbp+3h] BYREF
@@ -42,12 +42,12 @@ char __fastcall DesktopIconLayoutTelemetry::SpotlightFlyoutPositionLogging<long 
       v15 = *a7;
       v19 = *a6;
       v18[0] = v15;
-      v16 = *a5;
+      x = a5->x;
       v21 = *a4;
       v22 = *a3;
       v23 = *a2;
       v24 = *a1;
-      v20 = v16;
+      v20 = x;
       LOBYTE(v11) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<8>>(
                       v14,
                       byte_1806A5BB2,

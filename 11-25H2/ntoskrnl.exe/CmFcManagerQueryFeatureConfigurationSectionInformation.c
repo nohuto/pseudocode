@@ -31,8 +31,8 @@ __int64 __fastcall CmFcManagerQueryFeatureConfigurationSectionInformation(
   unsigned int i; // edi
   void *v14; // rcx
   NTSTATUS v15; // ebp
-  _QWORD *v16; // rdx
-  _QWORD *v17; // rcx
+  __int64 *v16; // rdx
+  __int64 *v17; // rcx
   __int64 v18; // r10
   HANDLE *v19; // rdi
   _BYTE *v20; // rsi
@@ -88,13 +88,13 @@ __int64 __fastcall CmFcManagerQueryFeatureConfigurationSectionInformation(
   }
   memset_0(a3 + 1, 0, 0x60uLL);
   *a3 = v9;
-  v16 = v22;
+  v16 = (__int64 *)v22;
   v17 = a3 + 3;
   v18 = 4LL;
   do
   {
-    *(v17 - 2) = *(_QWORD *)((char *)v17 + v23 - (_BYTE *)a3 - 24);
-    *v17 = *(_QWORD *)((char *)v17 + v25 - (_BYTE *)a3 - 24);
+    *(v17 - 2) = *(__int64 *)((char *)v17 + v23 - (_BYTE *)a3 - 24);
+    *v17 = *(__int64 *)((char *)v17 + v25 - (_BYTE *)a3 - 24);
     v17 += 3;
     *(v17 - 4) = *v16;
     *v16++ = 0LL;

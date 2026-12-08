@@ -60,7 +60,7 @@ void __fastcall StepInterpolation::Compute(
       case 0:
         break;
       case 1:
-        KeyframeInterpolation::InterpolateSpherical(v12, a3, (__int64)a4, (__m128i *)a5, (__int64)a6);
+        KeyframeInterpolation::InterpolateSpherical(v12, a3, a4, (__m128i *)a5, (__int64)a6);
         return;
       case 2:
         KeyframeInterpolation::InterpolateHsl(v12, (__int64)&_ImageBase, &a4->r, &a5->r, (__int64)a6);

@@ -34,7 +34,7 @@ __int64 __fastcall CFileOpenPickerActivatedEventArgs::RuntimeClassInitialize(
   __int64 v17; // [rsp+28h] [rbp-18h] BYREF
   IUnknown *v18[2]; // [rsp+30h] [rbp-10h] BYREF
   const unsigned __int16 *v19; // [rsp+80h] [rbp+40h] BYREF
-  int v20; // [rsp+88h] [rbp+48h] BYREF
+  _FILETIME v20; // [rsp+88h] [rbp+48h] BYREF
 
   v19 = a3;
   v16 = 0LL;
@@ -79,7 +79,7 @@ __int64 __fastcall CFileOpenPickerActivatedEventArgs::RuntimeClassInitialize(
   }
   if ( v16 )
   {
-    v20 = 2;
+    v20.dwLowDateTime = 2;
     v18[0] = v16;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)(a1 + 240));
     v14 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(

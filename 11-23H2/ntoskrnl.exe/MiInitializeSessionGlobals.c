@@ -60,7 +60,7 @@ __int64 MiInitializeSessionGlobals()
       }
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65AA0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65AA0);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65AA0);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140C65AA0);
       v7 = CurrentThread->SpecialApcDisable++ == -1;
@@ -97,7 +97,7 @@ __int64 MiInitializeSessionGlobals()
       v6 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65AA0, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v6 & 2) != 0 && (v6 & 4) == 0 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65AA0);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65AA0);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140C65AA0);
       v7 = CurrentThread->SpecialApcDisable++ == -1;
@@ -111,7 +111,7 @@ __int64 MiInitializeSessionGlobals()
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65AA0, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65AA0);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65AA0);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C65AA0);
     v7 = CurrentThread->SpecialApcDisable++ == -1;

@@ -211,7 +211,7 @@ LABEL_34:
           hstringHeader.Reserved.Reserved1 = (PVOID)(a1 - 160);
           *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] = newString;
           *(_QWORD *)&hstringHeader.Reserved.Reserved2[16] = &v29;
-          v25 = wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf39856c2___((__int64)&hstringHeader);
+          v25 = wil::ResultFromException__lambda_c8d1b294b02a6521fac1b81cf39856c2___(&hstringHeader);
           v18 = v25;
           if ( v25 < 0 )
           {

@@ -29,7 +29,7 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
   unsigned int v5; // r13d
   __int64 v6; // rdi
   unsigned __int64 v7; // rax
-  struct _LIST_ENTRY **p_Blink; // rsi
+  _KPROCESS *v8; // rsi
   __int64 v9; // r8
   unsigned __int64 v10; // r15
   unsigned __int64 v11; // rcx
@@ -79,7 +79,7 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
   v6 = a2;
   v39 = 0;
   v7 = a4[2];
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
+  v8 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
   v9 = MiPageSizes[a3];
   v10 = v7 >> 9;
   v44 = 0LL;
@@ -119,8 +119,8 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
   {
     v51 = 0LL;
     v50 = 0LL;
-    v38 = MiLockWorkingSetShared((__int64)p_Blink);
-    v43 = MiLockLowestValidPageTableEx((__int64)p_Blink, v13, (unsigned __int64 *)&v43, 0);
+    v38 = MiLockWorkingSetShared(v8);
+    v43 = MiLockLowestValidPageTableEx((__int64)v8, v13, (unsigned __int64 *)&v43, 0);
     if ( v43 != (volatile signed __int64 *)v15 )
     {
       break;
@@ -168,12 +168,12 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
       {
         break;
       }
-      MiRewritePteWithLockBit((__int64)p_Blink, 0, v13, *(unsigned __int64 *)&RtlpInterceptorRoutines);
+      MiRewritePteWithLockBit((__int64)v8, 0, v13, *(unsigned __int64 *)&RtlpInterceptorRoutines);
       v21 = v45;
       v16 &= 0xCFFFFFFFFFFFFFFFuLL;
     }
     ProcessorFlushList = MiGetProcessorFlushList();
-    MiInitializeTbFlushList((__int64)ProcessorFlushList, (__int64)p_Blink, *((_DWORD *)ProcessorFlushList + 3), 0, 1);
+    MiInitializeTbFlushList((__int64)ProcessorFlushList, (__int64)v8, *((_DWORD *)ProcessorFlushList + 3), 0, 1);
     if ( v4 < 1 )
     {
       MiInsertTbFlushEntry(v24, v48, v21, v41);
@@ -197,8 +197,8 @@ __int64 __fastcall MiScrubLargeMappedPage(__int64 a1, __int64 a2, unsigned int a
         {
           MiMakePageBad((__int64)(i + 0x220000000000LL) / 48, 1);
         }
-        if ( MiWorkingSetIsContended((__int64)p_Blink, 0)
-          || (unsigned int)MiPageTableLockIsContended((__int64)p_Blink, (unsigned __int64)v43)
+        if ( MiWorkingSetIsContended((__int64)v8, 0)
+          || (unsigned int)MiPageTableLockIsContended((__int64)v8, (unsigned __int64)v43)
           || KeShouldYieldProcessor() )
         {
           v25 = 1;
@@ -243,13 +243,13 @@ LABEL_40:
     v6 = a2;
     if ( !v34 )
     {
-      MiUnlockPageTableInternal((__int64)p_Blink, (unsigned __int64)v43);
+      MiUnlockPageTableInternal((__int64)v8, (unsigned __int64)v43);
       LOBYTE(v35) = v38;
-      MiUnlockWorkingSetShared((__int64)p_Blink, v35);
+      MiUnlockWorkingSetShared((__int64)v8, v35);
     }
   }
-  MiUnlockPageTableInternal((__int64)p_Blink, (unsigned __int64)v43);
+  MiUnlockPageTableInternal((__int64)v8, (unsigned __int64)v43);
   LOBYTE(v36) = v38;
-  MiUnlockWorkingSetShared((__int64)p_Blink, v36);
+  MiUnlockWorkingSetShared((__int64)v8, v36);
   return v42;
 }

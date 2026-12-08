@@ -72,10 +72,10 @@ LABEL_10:
       SchedulerAssist[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(v4);
-  return KeReleaseSemaphoreEx(v3 + 1584, 0, 1);
+  return KeReleaseSemaphoreEx((_KSEMAPHORE *)(v3 + 1584), 0, 1);
 }

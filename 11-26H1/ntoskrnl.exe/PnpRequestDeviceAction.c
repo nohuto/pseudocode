@@ -70,7 +70,7 @@ __int64 __fastcall PnpRequestDeviceAction(
   _QWORD *v21; // rax
   unsigned int v22; // esi
   _QWORD *v26; // [rsp+30h] [rbp-88h]
-  __int128 Destination; // [rsp+70h] [rbp-48h] BYREF
+  GUID Destination; // [rsp+70h] [rbp-48h] BYREF
 
   v7 = a4;
   v11 = a4;
@@ -122,7 +122,7 @@ LABEL_14:
         Flink = KeGetCurrentThread()[1].WaitBlock[1].WaitListEntry.Flink;
         if ( Flink )
         {
-          Destination = (__int128)*Flink;
+          Destination = (GUID)*Flink;
         }
         else if ( PnpIsSafeToExamineUserModeTeb()
                && KeGetPcr()->NtTib.$CA37915D5C870FB789FDB4E1DFAF4AA9::$0C350721555332B8E5F23F027599D251::Self )
@@ -140,7 +140,7 @@ LABEL_44:
     goto LABEL_14;
   }
 LABEL_18:
-  *((_OWORD *)Pool2 + 4) = Destination;
+  *((GUID *)Pool2 + 4) = Destination;
   if ( Object )
   {
     v15 = *(_QWORD *)(*((_QWORD *)Object + 39) + 40LL);

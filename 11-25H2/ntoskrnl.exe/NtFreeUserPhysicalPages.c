@@ -140,7 +140,7 @@ LABEL_14:
     v43 = v12;
     if ( v10 || (v10 = (_KPROCESS *)v14[2].ActiveProcessors[4].StaticBitmap[4], (v36 = v10) != 0LL) )
     {
-      v16 = MiPageChainCount((__int64)v10);
+      v16 = MiPageChainCount(v10);
       v44 = v16;
       p_Mdl = (struct _MDL *)Irp;
       v18 = 512LL;
@@ -215,7 +215,7 @@ LABEL_14:
             break;
           }
         }
-        v15 = MiBuildPhysicalPageFreeChain((__int64)v10, (__int64)p_Mdl, (__int64)&v47);
+        v15 = MiBuildPhysicalPageFreeChain(v10, (__int64)p_Mdl, (__int64)&v47);
         ByteOffset = p_Mdl->ByteOffset;
         v46 = ByteOffset;
         Irp = 0LL;
@@ -240,9 +240,9 @@ LABEL_14:
           {
             p_Mdl->MdlFlags |= 2u;
             p_Mdl->ByteCount = (_DWORD)ByteCount << 12;
-            MiPreparePhysicalPagesMdlForFree((__int64)p_Mdl, 1uLL);
+            MiPreparePhysicalPagesMdlForFree(p_Mdl, 1uLL);
             MiFreePagesFromMdl((ULONG_PTR)p_Mdl, 0, 0, v36);
-            AweInfoPartition = MiGetAweInfoPartition((__int64)v36);
+            AweInfoPartition = MiGetAweInfoPartition(v36);
             v25 = -v45;
             _InterlockedAdd64((volatile signed __int64 *)(AweInfoPartition + 19624), -v45);
             v13 = v37;

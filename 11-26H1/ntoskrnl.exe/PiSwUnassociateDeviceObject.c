@@ -9,9 +9,9 @@
  *     PiSwPdoAssociationFree
  */
 
-void __fastcall PiSwUnassociateDeviceObject(__int64 a1)
+void __fastcall PiSwUnassociateDeviceObject(PDEVICE_OBJECT a1)
 {
-  __int64 *v1; // rdi
+  __int64 *DeviceExtension; // rdi
   void *v2; // rbx
   PVOID *PdoAssociation; // rax
   PVOID *v4; // rcx
@@ -19,11 +19,11 @@ void __fastcall PiSwUnassociateDeviceObject(__int64 a1)
   PVOID **v6; // rdx
   PVOID **v7; // rcx
 
-  v1 = *(__int64 **)(a1 + 64);
-  v2 = (void *)*v1;
-  if ( *v1 )
+  DeviceExtension = (__int64 *)a1->DeviceExtension;
+  v2 = (void *)*DeviceExtension;
+  if ( *DeviceExtension )
   {
-    PdoAssociation = (PVOID *)PiSwFindPdoAssociation(*v1, a1, 0);
+    PdoAssociation = (PVOID *)PiSwFindPdoAssociation(*DeviceExtension, (__int64)a1, 0);
     if ( PdoAssociation )
     {
       v4 = (PVOID *)*PdoAssociation;
@@ -39,6 +39,6 @@ void __fastcall PiSwUnassociateDeviceObject(__int64 a1)
       PiSwPdoAssociationFree(PdoAssociation);
     }
     PiSwDeviceDereference(v2);
-    *v1 = 0LL;
+    *DeviceExtension = 0LL;
   }
 }

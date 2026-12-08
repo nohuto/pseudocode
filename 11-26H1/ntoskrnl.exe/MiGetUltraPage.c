@@ -24,13 +24,13 @@ __int64 __fastcall MiGetUltraPage(__int64 a1, char a2)
     {
       v7 = 12;
     }
-    SlabPage = MiGetSlabPage((unsigned int)&MiSystemPartition, 7, v4, v7, 0LL, 0);
+    SlabPage = MiGetSlabPage((_EX_RUNDOWN_REF *)&MiSystemPartition, 7, v4, v7, 0LL, 0);
     if ( SlabPage != -1 )
     {
       goto LABEL_3;
     }
   }
-  result = MiGetPage(&MiSystemPartition, v4, (unsigned int)((a2 & 4) != 0) + 176);
+  result = MiGetPage((__int64)&MiSystemPartition, v4, (unsigned int)((a2 & 4) != 0) + 176);
   SlabPage = result;
   if ( result != -1 )
   {

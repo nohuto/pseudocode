@@ -20,9 +20,9 @@ __int64 __fastcall _SetDefaultHandler(int a1, const wchar_t *a2, wchar_t *a3, __
   HKEY hKey; // [rsp+50h] [rbp-258h] BYREF
   WCHAR SubKey[264]; // [rsp+60h] [rbp-248h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_dSS(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)a2, (__int64)a3, a1, a2, a3);
+    WPP_SF_dSS(WPP_GLOBAL_Control->Logger, (__int64)a2, (__int64)a3, a1, a2, a3);
   }
   v8 = L"UserChosenExecuteHandlers";
   if ( a1 != 1 )

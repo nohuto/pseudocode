@@ -14,7 +14,7 @@
 
 struct CPenSession *__fastcall CServiceModule::EnsurePenSession(CServiceModule *this, unsigned int a2)
 {
-  struct _GUID *v4; // r10
+  WPP_TRACE_CONTROL_BLOCK *v4; // r10
   __int64 i; // rdx
   __int64 v6; // rax
   __int64 v7; // r8
@@ -22,10 +22,11 @@ struct CPenSession *__fastcall CServiceModule::EnsurePenSession(CServiceModule *
   __int64 v9; // rax
 
   v4 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x27u,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::EnsurePenSession",
@@ -50,10 +51,10 @@ struct CPenSession *__fastcall CServiceModule::EnsurePenSession(CServiceModule *
   v4 = WPP_GLOBAL_Control;
   v8 = v9;
 LABEL_12:
-  if ( v4 != (struct _GUID *)&WPP_GLOBAL_Control && (v4[1].Data4[4] & 0x10) != 0 )
+  if ( v4 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v4->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v4[1].Data1,
+      v4->Logger,
       0x28u,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::EnsurePenSession");

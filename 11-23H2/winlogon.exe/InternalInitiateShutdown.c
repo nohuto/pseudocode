@@ -21,7 +21,7 @@ __int64 __fastcall InternalInitiateShutdown(char a1, DWORD a2, DWORD a3, unsigne
   NTSTATUS v10; // edi
   DWORD v11; // eax
   ULONG v12; // edi
-  CUser *v13; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
   NTSTATUS v14; // eax
   bool v16[4]; // [rsp+30h] [rbp-28h] BYREF
   ULONG v17; // [rsp+34h] [rbp-24h]
@@ -36,15 +36,11 @@ __int64 __fastcall InternalInitiateShutdown(char a1, DWORD a2, DWORD a3, unsigne
   v10 = v9;
   if ( v9 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x18u,
-        (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
-        v9);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids, v9);
     }
     v12 = RtlNtStatusToDosError(v10);
     v17 = v12;
@@ -57,22 +53,18 @@ __int64 __fastcall InternalInitiateShutdown(char a1, DWORD a2, DWORD a3, unsigne
     if ( v11 )
     {
       v13 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_l(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x19u,
-          (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
-          v11);
+        WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids, v11);
         v13 = WPP_GLOBAL_Control;
       }
       if ( a5 )
       {
-        if ( v13 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v13 + 28) & 1) != 0 && *((_BYTE *)v13 + 25) )
+        if ( v13 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v13->Flags[0] & 1) != 0 && v13->Level )
         {
-          WPP_SF_(*((_QWORD *)v13 + 2), 0x1Au, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids);
+          WPP_SF_(v13->Logger, 0x1Au, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids);
         }
         NtShutdownSystem(ShutdownReboot);
       }
@@ -82,15 +74,11 @@ __int64 __fastcall InternalInitiateShutdown(char a1, DWORD a2, DWORD a3, unsigne
   {
     v14 = MyRtlAdjustPrivilege(0x13u, 0, a1, v16);
     if ( v14 < 0
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Bu,
-        (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
-        v14);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x1Bu, (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids, v14);
     }
   }
   WLEventWrite(&WLEvt_InitiateShutdown_Stop, v12);

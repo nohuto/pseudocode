@@ -24,8 +24,8 @@ __int64 __fastcall MiCoalesceFreeSmallPages(unsigned __int64 a1, char a2)
 {
   unsigned int v2; // r14d
   unsigned __int64 v3; // rdi
-  __int64 v4; // rsi
-  __int64 v5; // r13
+  unsigned __int64 v4; // rsi
+  unsigned __int64 v5; // r13
   unsigned __int16 v6; // r9
   __int64 v7; // r8
   int v8; // ecx
@@ -42,7 +42,7 @@ __int64 __fastcall MiCoalesceFreeSmallPages(unsigned __int64 a1, char a2)
   unsigned __int64 v19; // rcx
   __int64 v20; // rbp
   __int64 v21; // rcx
-  unsigned int v22; // ebp
+  int v22; // ebp
   ULONG_PTR v24; // r15
   int v25; // edx
   __int64 v26; // r10
@@ -53,7 +53,7 @@ __int64 __fastcall MiCoalesceFreeSmallPages(unsigned __int64 a1, char a2)
   signed __int64 v31; // rax
   signed __int64 v32; // rtt
   int v33; // r8d
-  __int64 v34; // rbx
+  unsigned __int64 v34; // rbx
   unsigned int k; // r15d
   unsigned __int64 v36; // rax
   unsigned __int8 v37; // cl
@@ -238,7 +238,7 @@ LABEL_34:
     {
       if ( (v30 & 0x70000) != 0 )
       {
-        MiSetOriginalPtePfnFromFreeList((__int64 *)(v27 + 16));
+        MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v27 + 16));
         v25 = v59;
         v27 += 48LL;
         ++v24;
@@ -272,7 +272,7 @@ LABEL_104:
           {
             if ( v47 != v5 )
             {
-              MiReturnFreeZeroPage(v47, 512LL);
+              MiReturnFreeZeroPage(v47, 512);
             }
             if ( v47 != v4 )
             {
@@ -405,7 +405,7 @@ LABEL_77:
   {
     if ( !v5 && (unsigned __int8)BYTE2(*(_DWORD *)(v34 + 32)) >> 6 != v22 )
     {
-      MiChangePageAttribute(v34, v22, 1LL);
+      MiChangePageAttribute(v34, v22);
       v33 = v60;
     }
     v36 = *(_QWORD *)(v34 + 16);
@@ -469,7 +469,8 @@ LABEL_77:
     v43 += 48LL;
   }
   while ( v42 < 0x10 );
-  MiInsertPageInFreeOrZeroedList(v3);
+  LOBYTE(v2) = v62 != 0;
+  MiInsertPageInFreeOrZeroedList(v3, v2 + 1);
   if ( v63 != v4 )
   {
     _InterlockedAnd64((volatile signed __int64 *)(v63 + 24), 0x7FFFFFFFFFFFFFFFuLL);

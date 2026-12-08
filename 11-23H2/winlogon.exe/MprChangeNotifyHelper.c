@@ -30,7 +30,7 @@ __int64 __fastcall MprChangeNotifyHelper(CMachine **a1, int a2, __int64 a3, __in
   __int64 v7; // rdi
   __int64 v8; // rcx
   int started; // r9d
-  CUser *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned __int16 v11; // dx
   __int64 v12; // rsi
   void *v13; // rax
@@ -55,22 +55,22 @@ __int64 __fastcall MprChangeNotifyHelper(CMachine **a1, int a2, __int64 a3, __in
     a4);
   if ( !(unsigned int)CMachine::GetMachinePolicy(a1[1], L"EnableMPR", 1u) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x16u, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x16u, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
     }
     IsKnownAuthenticationPackage = 1260;
     goto LABEL_8;
   }
   if ( MprIsProtectedUser((struct _WLSM_GLOBAL_CONTEXT *)a1, 0) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x17u, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids);
     }
     goto LABEL_48;
   }
@@ -78,12 +78,12 @@ __int64 __fastcall MprChangeNotifyHelper(CMachine **a1, int a2, __int64 a3, __in
   v18 = IsKnownAuthenticationPackage;
   if ( IsKnownAuthenticationPackage )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       WPP_SF_D(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x18u,
         (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids,
         IsKnownAuthenticationPackage);
@@ -99,15 +99,15 @@ __int64 __fastcall MprChangeNotifyHelper(CMachine **a1, int a2, __int64 a3, __in
   if ( started == 21 )
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_28;
     }
     v11 = 25;
 LABEL_27:
-    WPP_SF_l(*((_QWORD *)v10 + 2), v11, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids, started);
+    WPP_SF_l(v10->Logger, v11, (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids, started);
 LABEL_28:
     IsKnownAuthenticationPackage = 0;
 LABEL_8:
@@ -117,9 +117,9 @@ LABEL_8:
   if ( started )
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_28;
     }
@@ -131,9 +131,9 @@ LABEL_8:
   if ( started )
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x10000) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_28;
     }
@@ -161,12 +161,12 @@ LABEL_8:
   WinlogonProvider::MpNotifyStatus<enum MpNotifyReason,unsigned long &>(&v19, (int *)&v18);
   UHHeapFree(&v20);
   if ( IsKnownAuthenticationPackage
-    && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     WPP_SF_l(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x1Cu,
       (__int64)&WPP_0ea4689726ba3570eb279077a31c47c3_Traceguids,
       IsKnownAuthenticationPackage);

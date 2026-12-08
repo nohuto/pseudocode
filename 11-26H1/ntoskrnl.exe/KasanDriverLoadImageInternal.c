@@ -22,7 +22,7 @@ __int64 __fastcall KasanDriverLoadImageInternal(__int64 a1, int a2)
 {
   unsigned __int64 v2; // rbx
   __int64 v5; // rsi
-  _DWORD *v6; // rcx
+  _IMAGE_NT_HEADERS64 *v6; // rcx
   const char *v7; // rax
   __int64 v8; // rdx
   unsigned __int64 v9; // r14
@@ -57,13 +57,13 @@ __int64 __fastcall KasanDriverLoadImageInternal(__int64 a1, int a2)
     return 0LL;
   }
   v5 = *(unsigned int *)(a1 + 152);
-  v6 = (_DWORD *)(v2 + *(unsigned int *)(v2 + 60));
+  v6 = (_IMAGE_NT_HEADERS64 *)(v2 + *(unsigned int *)(v2 + 60));
   if ( (unsigned __int64)v6 < v2
-    || v2 < 0x7FFFFFFF0000LL && ((unsigned __int64)(v6 + 66) > 0x7FFFFFFF0000LL || v6 + 66 <= v6) )
+    || v2 < 0x7FFFFFFF0000LL && ((unsigned __int64)&v6[1] > 0x7FFFFFFF0000LL || &v6[1] <= v6) )
   {
     return 0LL;
   }
-  if ( *v6 != 17744 )
+  if ( v6->Signature != 17744 )
   {
     return 0LL;
   }
@@ -71,7 +71,7 @@ __int64 __fastcall KasanDriverLoadImageInternal(__int64 a1, int a2)
   {
     return 0LL;
   }
-  v7 = RtlLookupImageSectionByName((__int64)v6, "KASAN");
+  v7 = RtlLookupImageSectionByName(v6, "KASAN");
   if ( !v7 )
   {
     return 0LL;

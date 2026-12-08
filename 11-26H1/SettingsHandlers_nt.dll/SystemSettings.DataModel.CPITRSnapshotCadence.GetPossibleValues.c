@@ -52,7 +52,7 @@ __int64 __fastcall SystemSettings::DataModel::CPITRSnapshotCadence::GetPossibleV
   volatile int *v30; // [rsp+28h] [rbp-D8h] BYREF
   struct IInspectable *v31; // [rsp+30h] [rbp-D0h] BYREF
   struct IInspectable *v32; // [rsp+38h] [rbp-C8h] BYREF
-  _QWORD *v33; // [rsp+40h] [rbp-C0h]
+  struct IInspectable **v33; // [rsp+40h] [rbp-C0h]
   unsigned __int16 v34[264]; // [rsp+50h] [rbp-B0h] BYREF
   unsigned __int16 v35[264]; // [rsp+260h] [rbp+160h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+4B8h] [rbp+3B8h]
@@ -96,7 +96,7 @@ LABEL_34:
   {
     v8 = 0;
     v9 = 0;
-    v10 = (unsigned int *)&unk_18030AEB8;
+    v10 = dword_18030AEB8;
     while ( 1 )
     {
       WindowsDeleteString(0LL);

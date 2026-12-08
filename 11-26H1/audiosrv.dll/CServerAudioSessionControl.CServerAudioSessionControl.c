@@ -16,11 +16,11 @@ CServerAudioSessionControl *__fastcall CServerAudioSessionControl::CServerAudioS
   InitializeCriticalSectionEx((LPCRITICAL_SECTION)((char *)this + 32), 0, 0);
   *((_QWORD *)this + 9) = 0LL;
   *((_BYTE *)this + 84) = 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids, 0LL);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_ab1375f163c73c4b99e57586ff560771_Traceguids, 0LL);
   }
   return this;
 }

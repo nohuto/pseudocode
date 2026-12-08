@@ -13,7 +13,7 @@ __int64 __fastcall IopCancelApcRequired(__int64 a1, __int64 a2, __int64 a3)
 {
   volatile signed __int64 *v3; // r14
   KIRQL v7; // al
-  _QWORD *v8; // rdx
+  __int64 v8; // rdx
   unsigned __int64 v9; // rbp
   _QWORD *v10; // rcx
   unsigned int v11; // ebx
@@ -25,7 +25,7 @@ __int64 __fastcall IopCancelApcRequired(__int64 a1, __int64 a2, __int64 a3)
 
   v3 = (volatile signed __int64 *)(a1 + 1496);
   v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 1496));
-  v8 = (_QWORD *)(a1 + 1280);
+  v8 = a1 + 1280;
   v9 = v7;
   v10 = *(_QWORD **)(a1 + 1280);
   if ( v10 == (_QWORD *)(a1 + 1280) )
@@ -38,7 +38,7 @@ LABEL_2:
     while ( (*(_DWORD *)(v10 - 2) & 2) != 0 || (v10[5] != a3 || a2 && v10[20] != a2) && (a3 || v10[20] != a2) )
     {
       v10 = (_QWORD *)*v10;
-      if ( v8 == v10 )
+      if ( (_QWORD *)v8 == v10 )
       {
         goto LABEL_2;
       }

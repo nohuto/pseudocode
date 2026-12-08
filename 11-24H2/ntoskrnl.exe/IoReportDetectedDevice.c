@@ -90,7 +90,7 @@ NTSTATUS __stdcall IoReportDetectedDevice(
   __int16 v29; // cx
   _QWORD *v30; // rax
   struct _DEVICE_OBJECT *v31; // r12
-  PVOID v32; // rcx
+  struct _DEVICE_OBJECT *v32; // rcx
   int v33; // eax
   PVOID Pool2; // rax
   int v35; // r8d
@@ -290,7 +290,7 @@ LABEL_31:
             goto LABEL_50;
           }
           v70 = 0;
-          if ( IopIsReportedAlready((__int64)&Destination, *(char **)&cbMax[1], p_ServiceKeyName, ResourceList, &v70) )
+          if ( IopIsReportedAlready(&Destination, *(char **)&cbMax[1], p_ServiceKeyName, ResourceList, &v70) )
           {
             break;
           }
@@ -319,10 +319,10 @@ LABEL_50:
           goto LABEL_31;
         }
         v31 = (struct _DEVICE_OBJECT *)SiloContext;
-        v32 = SiloContext;
+        v32 = (struct _DEVICE_OBJECT *)SiloContext;
         v68 = 1;
         *((_DWORD *)SiloContext + 12) |= 0x1000u;
-        v33 = PipAllocateDeviceNode((__int64)v32, (__int64)&v72);
+        v33 = PipAllocateDeviceNode(v32, (__int64)&v72);
         v24 = v72;
         if ( v33 == -1073740946 || !v72 )
         {
@@ -405,7 +405,7 @@ LABEL_65:
         appended = RtlStringCbLengthW(psz, cbMax[0], &pcbLength);
         if ( appended < 0 )
         {
-          PnpUnicodeStringToWstrFree(v43, (__int64)p_ServiceKeyName);
+          PnpUnicodeStringToWstrFree(v43, p_ServiceKeyName);
           v40 = appended;
           v41 = 19;
           goto LABEL_65;
@@ -419,7 +419,7 @@ LABEL_65:
                      v43,
                      (int)pcbLength + 2,
                      0);
-        PnpUnicodeStringToWstrFree(v43, (__int64)p_ServiceKeyName);
+        PnpUnicodeStringToWstrFree(v43, p_ServiceKeyName);
         if ( appended < 0 )
         {
           v35 = appended;
@@ -467,7 +467,7 @@ LABEL_65:
           LOWORD(v86) = LOWORD(cbMax[0]) - 2;
           v46 = (UNICODE_STRING *)&v86;
         }
-        LegacyDeviceIds = IopCreateLegacyDeviceIds((__int64)v31, &v46->Length, (__int64)ResourceList);
+        LegacyDeviceIds = IopCreateLegacyDeviceIds(v31, &v46->Length, ResourceList);
         appended = LegacyDeviceIds;
         v37 = v24;
         if ( LegacyDeviceIds < 0 )

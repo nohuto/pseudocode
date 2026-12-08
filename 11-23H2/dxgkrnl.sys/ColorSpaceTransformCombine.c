@@ -9,21 +9,24 @@
  *     memmove
  */
 
-__int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 a3)
+__int64 __fastcall ColorSpaceTransformCombine(
+        const void **a1,
+        struct _D3DKMDT_GAMMA_RAMP *a2,
+        struct _D3DKMDT_GAMMA_RAMP *a3)
 {
-  const void *v3; // r10
-  int v8; // eax
+  char *v3; // r10
+  D3DDDI_GAMMARAMP_TYPE Type; // eax
   bool v9; // zf
-  char *v10; // rbp
-  _DWORD *v11; // rax
+  USHORT *v10; // rbp
+  D3DDDI_GAMMA_RAMP_RGB256x3x16 *pRgb256x3x16; // rax
   int v12; // eax
   _DWORD *v13; // rax
   int v14; // r9d
-  unsigned int v15; // edi
+  int v15; // edi
   __int64 v16; // r14
-  char *v17; // rbp
+  USHORT *v17; // rbp
   int v18; // r13d
-  __int64 v19; // r14
+  D3DDDI_GAMMA_RAMP_RGB256x3x16 *v19; // r14
   __int64 v20; // rsi
   __int64 v21; // rdx
   unsigned __int64 v22; // r12
@@ -35,7 +38,7 @@ __int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 
   float v28; // xmm4_4
   float v29; // xmm2_4
   float v30; // xmm3_4
-  float *v31; // rdx
+  float *Red; // rdx
   __int64 v32; // rcx
   float v33; // xmm4_4
   float v34; // xmm2_4
@@ -50,56 +53,56 @@ __int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 
   {
     return 3221225485LL;
   }
-  v8 = *a2;
-  if ( *a2 == 1 )
+  Type = a2->Type;
+  if ( a2->Type == D3DDDI_GAMMARAMP_DEFAULT )
   {
-    if ( *((_QWORD *)a2 + 1) || *((_QWORD *)a2 + 2) )
+    if ( a2->DataSize || a2->Data.pRgb256x3x16 )
     {
       return 3223192391LL;
     }
   }
   else
   {
-    if ( v8 == 2 )
+    if ( Type == D3DDDI_GAMMARAMP_RGB256x3x16 )
     {
-      v9 = *((_QWORD *)a2 + 1) == 1536LL;
+      v9 = a2->DataSize == 1536;
     }
     else
     {
-      if ( v8 != 3 )
+      if ( Type != D3DDDI_GAMMARAMP_DXGI_1 )
       {
         return 3223192391LL;
       }
-      v9 = *((_QWORD *)a2 + 1) == 12324LL;
+      v9 = a2->DataSize == 12324;
     }
-    if ( !v9 || !*((_QWORD *)a2 + 2) )
+    if ( !v9 || !a2->Data.pRgb256x3x16 )
     {
       return 3223192391LL;
     }
   }
-  if ( *(_DWORD *)a3 == 4 )
+  if ( a3->Type == D3DDDI_GAMMARAMP_MATRIX_3x4 )
   {
-    v10 = (char *)(*(_QWORD *)(a3 + 16) + 52LL);
+    v10 = &a3->Data.pRgb256x3x16->Red[26];
   }
   else
   {
-    if ( *(_DWORD *)a3 != 5 )
+    if ( a3->Type != (D3DDDI_GAMMARAMP_MATRIX_3x4|D3DDDI_GAMMARAMP_DEFAULT) )
     {
       return 3223192391LL;
     }
-    v11 = *(_DWORD **)(a3 + 16);
-    v10 = (char *)(v11 + 1);
-    *v11 = 1;
+    pRgb256x3x16 = a3->Data.pRgb256x3x16;
+    v10 = &pRgb256x3x16->Red[2];
+    *(_DWORD *)pRgb256x3x16->Red = 1;
   }
   if ( a1 )
   {
     v12 = *(_DWORD *)a1;
-    if ( *(_DWORD *)a1 == *(_DWORD *)a3 )
+    if ( *(_DWORD *)a1 == a3->Type )
     {
       if ( v12 == 4 )
       {
-        memmove(*(void **)(a3 + 16), a1[2], 0x30uLL);
-        *(_DWORD *)(*(_QWORD *)(a3 + 16) + 48LL) = *((_DWORD *)a1[2] + 12);
+        memmove(a3->Data.pRgb256x3x16, a1[2], 0x30uLL);
+        *(_DWORD *)&a3->Data.pRgb256x3x16->Red[24] = *((_DWORD *)a1[2] + 12);
         v3 = (char *)a1[2] + 52;
       }
       else if ( v12 == 5 )
@@ -107,7 +110,7 @@ __int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 
         v13 = a1[2];
         if ( *v13 == 1 )
         {
-          v3 = v13 + 1;
+          v3 = (char *)(v13 + 1);
         }
       }
       goto LABEL_24;
@@ -115,7 +118,7 @@ __int64 __fastcall ColorSpaceTransformCombine(const void **a1, int *a2, __int64 
     return 3223192391LL;
   }
 LABEL_24:
-  if ( *a2 == 1 )
+  if ( a2->Type == D3DDDI_GAMMARAMP_DEFAULT )
   {
     if ( v3 )
     {
@@ -127,44 +130,30 @@ LABEL_24:
     v14 = 0;
     v15 = 0;
     v16 = 4096LL;
-    v17 = v10 + 4;
+    v17 = v10 + 2;
     v39 = 4096LL;
     do
     {
       v18 = 4095 - v14;
-      if ( *a2 == 2 )
+      if ( a2->Type == D3DDDI_GAMMARAMP_RGB256x3x16 )
       {
-        v19 = *((_QWORD *)a2 + 2);
-        v20 = v15 + 1;
+        v19 = a2->Data.pRgb256x3x16;
+        v20 = (unsigned int)(v15 + 1);
         if ( v14 )
         {
-          v21 = ((v18 * *(unsigned __int16 *)(v19 + 2LL * v15) + v14
-                                                               * (unsigned int)*(unsigned __int16 *)(v19 + 2 * v20))
-               * (unsigned __int128)0x10010010010011uLL) >> 64;
-          v22 = (v21
-               + (((unsigned __int64)(v18 * *(unsigned __int16 *)(v19 + 2LL * v15)
-                                    + v14 * (unsigned int)*(unsigned __int16 *)(v19 + 2 * v20))
-                 - v21) >> 1)) >> 15;
-          v23 = ((v18 * *(unsigned __int16 *)(v19 + 2LL * v15 + 512)
-                + v14 * (unsigned int)*(unsigned __int16 *)(v19 + 2 * v20 + 512))
-               * (unsigned __int128)0x10010010010011uLL) >> 64;
-          v24 = (v23
-               + (((unsigned __int64)(v18 * *(unsigned __int16 *)(v19 + 2LL * v15 + 512)
-                                    + v14 * (unsigned int)*(unsigned __int16 *)(v19 + 2 * v20 + 512))
-                 - v23) >> 1)) >> 15;
-          v25 = (v18 * *(unsigned __int16 *)(v19 + 2LL * v15 + 1024)
-               + v14 * (unsigned int)*(unsigned __int16 *)(v19 + 2 * v20 + 1024))
-              * (unsigned __int128)0x10010010010011uLL;
+          v21 = ((v18 * v19->Red[v15] + v14 * (unsigned int)v19->Red[v20]) * (unsigned __int128)0x10010010010011uLL) >> 64;
+          v22 = (v21 + (((unsigned __int64)(v18 * v19->Red[v15] + v14 * (unsigned int)v19->Red[v20]) - v21) >> 1)) >> 15;
+          v23 = ((v18 * v19->Green[v15] + v14 * (unsigned int)v19->Green[v20]) * (unsigned __int128)0x10010010010011uLL) >> 64;
+          v24 = (v23 + (((unsigned __int64)(v18 * v19->Green[v15] + v14 * (unsigned int)v19->Green[v20]) - v23) >> 1)) >> 15;
+          v25 = (v18 * v19->Blue[v15] + v14 * (unsigned int)v19->Blue[v20]) * (unsigned __int128)0x10010010010011uLL;
           v26 = (*((_QWORD *)&v25 + 1)
-               + (((unsigned __int64)(v18 * *(unsigned __int16 *)(v19 + 2LL * v15 + 1024)
-                                    + v14 * (unsigned int)*(unsigned __int16 *)(v19 + 2 * v20 + 1024))
-                 - *((_QWORD *)&v25 + 1)) >> 1)) >> 15;
+               + (((unsigned __int64)(v18 * v19->Blue[v15] + v14 * (unsigned int)v19->Blue[v20]) - *((_QWORD *)&v25 + 1)) >> 1)) >> 15;
         }
         else
         {
-          LODWORD(v22) = *(unsigned __int16 *)(v19 + 2LL * v15) >> 4;
-          LODWORD(v24) = *(unsigned __int16 *)(v19 + 2LL * v15 + 512) >> 4;
-          LODWORD(v26) = *(unsigned __int16 *)(v19 + 2LL * v15 + 1024) >> 4;
+          LODWORD(v22) = v19->Red[v15] >> 4;
+          LODWORD(v24) = v19->Green[v15] >> 4;
+          LODWORD(v26) = v19->Blue[v15] >> 4;
         }
         v16 = v39;
         v27 = v14 + 255;
@@ -181,23 +170,23 @@ LABEL_24:
       }
       else
       {
-        v31 = (float *)*((_QWORD *)a2 + 2);
+        Red = (float *)a2->Data.pRgb256x3x16->Red;
         if ( v14 )
         {
-          v32 = v15 + 1;
-          v33 = (float)((float)((float)v14 * v31[3 * v32 + 6]) + (float)((float)v18 * v31[3 * v15 + 6])) / 4095.0;
-          v34 = (float)((float)((float)v18 * v31[3 * v15 + 8]) + (float)((float)v14 * v31[3 * v32 + 8])) / 4095.0;
-          v35 = (float)((float)((float)v18 * v31[3 * v15 + 7]) + (float)((float)v14 * v31[3 * v32 + 7])) / 4095.0;
+          v32 = (unsigned int)(v15 + 1);
+          v33 = (float)((float)((float)v14 * Red[3 * v32 + 6]) + (float)((float)v18 * Red[3 * v15 + 6])) / 4095.0;
+          v34 = (float)((float)((float)v18 * Red[3 * v15 + 8]) + (float)((float)v14 * Red[3 * v32 + 8])) / 4095.0;
+          v35 = (float)((float)((float)v18 * Red[3 * v15 + 7]) + (float)((float)v14 * Red[3 * v32 + 7])) / 4095.0;
         }
         else
         {
-          v33 = v31[3 * v15 + 6];
-          v35 = v31[3 * v15 + 7];
-          v34 = v31[3 * v15 + 8];
+          v33 = Red[3 * v15 + 6];
+          v35 = Red[3 * v15 + 7];
+          v34 = Red[3 * v15 + 8];
         }
-        v28 = (float)(v33 * *v31) + v31[3];
-        v30 = (float)(v35 * v31[1]) + v31[4];
-        v29 = (float)(v34 * v31[2]) + v31[5];
+        v28 = (float)(v33 * *Red) + Red[3];
+        v30 = (float)(v35 * Red[1]) + Red[4];
+        v29 = (float)(v34 * Red[2]) + Red[5];
         if ( v28 >= 0.0 )
         {
           v36 = fminf(1.0, v28);
@@ -234,9 +223,9 @@ LABEL_24:
       }
       if ( v3 )
       {
-        *((_DWORD *)v17 - 1) = *((_DWORD *)v3 + 3 * (unsigned int)v22);
-        *(_DWORD *)v17 = *((_DWORD *)v3 + 3 * (unsigned int)v24 + 1);
-        v29 = *((float *)v3 + 3 * (unsigned int)v26 + 2);
+        *((_DWORD *)v17 - 1) = *(_DWORD *)&v3[12 * (unsigned int)v22];
+        *(_DWORD *)v17 = *(_DWORD *)&v3[12 * (unsigned int)v24 + 4];
+        v29 = *(float *)&v3[12 * (unsigned int)v26 + 8];
       }
       else
       {
@@ -244,7 +233,7 @@ LABEL_24:
         *(float *)v17 = v30;
       }
       *((float *)v17 + 1) = v29;
-      v17 += 12;
+      v17 += 6;
       v39 = --v16;
     }
     while ( v16 );

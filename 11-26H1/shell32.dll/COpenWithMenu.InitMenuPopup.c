@@ -127,7 +127,7 @@ LABEL_5:
           v29.cy = *(_DWORD *)(Global_WindowsStorage_Untyped_rgshil((unsigned int)v29.cx) + 60);
           h = 0LL;
           v16 = CAppInfo::IconIndex((CAppInfo *)Ptr);
-          if ( (int)CreateBitmapFromIcon(0LL, v16, v17, (LONG *)&v29, &h) >= 0
+          if ( (int)CreateBitmapFromIcon(0LL, v16, v17, &v29, &h) >= 0
             && (v28.unused = 0, *Ptr)
             && (int)GetModernAppBackgroundColorFromHandler((struct IAssocHandler *)*Ptr, (unsigned int *)&v28) >= 0 )
           {

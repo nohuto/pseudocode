@@ -27,7 +27,7 @@ void __stdcall FsRtlUninitializeFileLock(PFILE_LOCK FileLock)
   _RTL_SPLAY_LINKS *Parent; // rdx
   __int64 v11; // rsi
   KIRQL v12; // dl
-  int v13; // [rsp+60h] [rbp+8h] BYREF
+  struct _IO_STATUS_BLOCK v13; // [rsp+60h] [rbp+8h] BYREF
 
   LockInformation = (char *)FileLock->LockInformation;
   if ( LockInformation )

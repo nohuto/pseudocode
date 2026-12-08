@@ -35,15 +35,15 @@ void __fastcall BluetoothBroadcastProvider::OnEndpointPropertyChanged(
   __int128 v15; // [rsp+60h] [rbp-38h]
   __int64 *v16; // [rsp+88h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
-  _WORD *v18; // [rsp+A8h] [rbp+10h] BYREF
+  const unsigned __int16 *v18; // [rsp+A8h] [rbp+10h] BYREF
   volatile int *v19; // [rsp+B8h] [rbp+20h] BYREF
 
   v18 = a2;
-  if ( (unsigned int)operator==((__int64)a3, (__int64)&PKEY_Multicast_Child_SessionDescriptor) )
+  if ( (unsigned int)operator==(a3, &PKEY_Multicast_Child_SessionDescriptor) )
   {
     try
     {
-      std::make_shared<std::wstring,unsigned short const * &>(&v10, &v18);
+      std::make_shared<std::wstring,unsigned short const * &>(&v10, (_WORD **)&v18);
       wil::com_ptr_t<BluetoothBroadcastProvider,wil::err_returncode_policy>::com_ptr_t<BluetoothBroadcastProvider,wil::err_returncode_policy>(
         &v19,
         (volatile int *)this);

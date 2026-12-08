@@ -14,13 +14,13 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall OverlayModeTelemetry::ExitCompactOverlayModeForView::StartActivity(__int64 a1, __int64 a2, int a3)
+void __fastcall OverlayModeTelemetry::ExitCompactOverlayModeForView::StartActivity(__int64 a1, RTL_SRWLOCK *a2, int a3)
 {
-  int (__fastcall *v6)(__int64, const WCHAR **); // rbx
+  int (__fastcall *v6)(RTL_SRWLOCK *, const WCHAR **); // rbx
   const struct _tlgProvider_t *v7; // rax
   __int64 v8; // rbx
   const GUID *v9; // rax
-  __int64 v10; // [rsp+50h] [rbp-30h] BYREF
+  RTL_SRWLOCK *v10; // [rsp+50h] [rbp-30h] BYREF
   const WCHAR *v11; // [rsp+58h] [rbp-28h] BYREF
   __int64 v12; // [rsp+60h] [rbp-20h] BYREF
   const WCHAR *v13; // [rsp+68h] [rbp-18h] BYREF
@@ -32,7 +32,7 @@ void __fastcall OverlayModeTelemetry::ExitCompactOverlayModeForView::StartActivi
   v13 = 0LL;
   v14 = 0LL;
   v15 = 0LL;
-  v6 = *(int (__fastcall **)(__int64, const WCHAR **))(*(_QWORD *)a2 + 136LL);
+  v6 = (int (__fastcall *)(RTL_SRWLOCK *, const WCHAR **))*((_QWORD *)a2->Ptr + 17);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);
   v14 = -1LL;
   v15 = -1LL;

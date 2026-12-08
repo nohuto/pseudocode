@@ -63,9 +63,9 @@ LABEL_3:
   {
     while ( 1 )
     {
-      if ( (unsigned int)xxxInternalGetMessage(&v18, 1, 0)
-        || (unsigned int)xxxInternalGetMessage(&v18, 1, 0)
-        || (unsigned int)xxxInternalGetMessage(&v18, 1, 0)
+      if ( (unsigned int)xxxInternalGetMessage(&v18, 0LL, 0x200u, 0x20Eu, 1, 0)
+        || (unsigned int)xxxInternalGetMessage(&v18, 0LL, 0x23u, 0x23u, 1, 0)
+        || (unsigned int)xxxInternalGetMessage(&v18, 0LL, 0x100u, 0x109u, 1, 0)
         || *(_QWORD *)(*((_QWORD *)v4 + 59) + 128LL) != a1 )
       {
         if ( *(_QWORD *)(*((_QWORD *)v4 + 59) + 128LL) != a1 || v18.message == 514 )
@@ -100,7 +100,7 @@ LABEL_8:
       {
         break;
       }
-      if ( !(unsigned int)xxxSleepThread(7LL, 500LL, 1LL) )
+      if ( !(unsigned int)xxxSleepThread(7u, 0x1F4u, 1, 0) )
       {
         goto LABEL_13;
       }

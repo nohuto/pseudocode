@@ -91,7 +91,7 @@ struct _KTHREAD *__fastcall PopSleepstudyCaptureSessionStatistics(
       guard_dispatch_icall_no_overrides(1LL);
     }
   }
-  PopReleaseRwLock(&PopSleepstudySessionLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopSleepstudySessionLock);
   PopCaptureSleepStudyStatistics(a2, a3, a4, (__int64)a5);
   if ( qword_140E67890 )
   {

@@ -11,12 +11,12 @@
  *     memset
  */
 
-char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
+char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, PGENERIC_MAPPING a3)
 {
   __int64 v3; // rsi
   unsigned int v4; // r10d
   char v6; // r8
-  char *v7; // r11
+  __int64 v7; // r11
   int v8; // r9d
   __int64 v9; // rdx
   unsigned int v10; // r15d
@@ -28,7 +28,7 @@ char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
   __int64 v16; // rbp
   unsigned int v17; // ecx
   unsigned int v18; // esi
-  unsigned __int16 *v19; // rbx
+  __int64 v19; // rbx
   __int64 v20; // rdi
   char *v21; // rbx
   unsigned int v22; // ebx
@@ -36,14 +36,14 @@ char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
   char v24; // di
   unsigned __int64 v26; // r8
   int v27; // r8d
-  int v28; // r8d
+  ACCESS_MASK v28; // r8d
   int v29; // [rsp+20h] [rbp-88h]
   int v30; // [rsp+24h] [rbp-84h]
   unsigned __int64 v31; // [rsp+28h] [rbp-80h]
   unsigned int v33; // [rsp+38h] [rbp-70h]
   unsigned int v34; // [rsp+3Ch] [rbp-6Ch]
-  unsigned __int16 *v35; // [rsp+40h] [rbp-68h]
-  _DWORD *v36; // [rsp+48h] [rbp-60h]
+  __int64 v35; // [rsp+40h] [rbp-68h]
+  GENERIC_MAPPING *v36; // [rsp+48h] [rbp-60h]
   __int64 v38; // [rsp+58h] [rbp-50h]
 
   v3 = a2;
@@ -51,15 +51,15 @@ char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
   v30 = 0;
   v6 = 0;
   v36 = a3;
-  v7 = (char *)(a2 + 8);
+  v7 = a2 + 8;
   v34 = *(unsigned __int16 *)(a2 + 4);
   v8 = 8;
   v29 = 8;
   v9 = a1;
-  v35 = (unsigned __int16 *)v7;
+  v35 = v7;
   v10 = 0;
   v11 = (char *)(a1 + 8);
-  v12 = v7;
+  v12 = (char *)v7;
   if ( !v34 )
   {
     goto LABEL_22;
@@ -85,28 +85,28 @@ char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
         v26 = HIDWORD(v31);
         if ( (v31 & 0x8000000000000000uLL) != 0LL )
         {
-          LODWORD(v26) = *a3 | HIDWORD(v31);
+          LODWORD(v26) = a3->GenericRead | HIDWORD(v31);
         }
         if ( (v26 & 0x40000000) != 0 )
         {
-          LODWORD(v26) = a3[1] | v26;
+          LODWORD(v26) = a3->GenericWrite | v26;
         }
         if ( (v26 & 0x20000000) != 0 )
         {
-          LODWORD(v26) = a3[2] | v26;
+          LODWORD(v26) = a3->GenericExecute | v26;
         }
         if ( (v26 & 0x10000000) != 0 )
         {
-          LODWORD(v26) = a3[3] | v26;
+          LODWORD(v26) = a3->GenericAll | v26;
         }
         v27 = v26 & 0xFFFFFFF;
         if ( (unsigned __int8)v38 <= 0xAu && _bittest(&v14, (unsigned __int8)v38) )
         {
-          v28 = a3[3] & v27;
+          v28 = a3->GenericAll & v27;
         }
         else
         {
-          v28 = (a3[3] | 0x1000000) & v27;
+          v28 = (a3->GenericAll | 0x1000000) & v27;
         }
         HIDWORD(v38) = v28;
         v13 = v38;
@@ -121,7 +121,7 @@ LABEL_35:
     v16 = *((unsigned __int16 *)v12 + 1);
     v17 = *((unsigned __int16 *)v12 + 1) - v15;
     v33 = v17;
-    if ( *v12 || (v18 = 0, v19 = (unsigned __int16 *)v7, !v10) )
+    if ( *v12 || (v18 = 0, v19 = v7, !v10) )
     {
 LABEL_9:
       v21 = &v12[v16];
@@ -144,14 +144,14 @@ LABEL_9:
     }
     while ( 1 )
     {
-      v20 = v19[1];
+      v20 = *(unsigned __int16 *)(v19 + 2);
       if ( (_WORD)v20 == (_WORD)v16 && (!v15 || *(_QWORD *)v19 == v13) )
       {
         break;
       }
 LABEL_6:
       ++v18;
-      v19 = (unsigned __int16 *)((char *)v19 + v20);
+      v19 += v20;
       if ( v18 >= v10 )
       {
         v9 = a1;
@@ -160,7 +160,7 @@ LABEL_6:
       }
       v13 = v31;
     }
-    if ( memcmp(&v19[v15 / 2], &v12[v15], v17) )
+    if ( memcmp((const void *)(v15 + v19), &v12[v15], v17) )
     {
       v17 = v33;
       goto LABEL_6;
@@ -177,7 +177,7 @@ LABEL_16:
     v12 = v21;
     if ( ++v30 < v34 )
     {
-      v7 = (char *)v35;
+      v7 = v35;
       a3 = v36;
       continue;
     }

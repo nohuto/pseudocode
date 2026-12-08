@@ -64,7 +64,7 @@ __int64 __fastcall RaidAdapterRemoveDeviceIrp(__int64 a1, __int64 a2)
     RaidAdapterDisableNonPoFxMiniportInterface((UNICODE_STRING *)a1);
     RaidAdapterDisableRpmbInterface(a1);
     RaidReleaseAdapterRemoveLockAndWait(a1);
-    RaidAdapterReleaseResources(a1, a2);
+    RaidAdapterReleaseResources(a1, (_IRP *)a2);
   }
   if ( (*(_DWORD *)(a1 + 6072) & 1) != 0 )
   {

@@ -64,7 +64,7 @@ __int64 __fastcall EfsOpenFile(
   signed int v49; // [rsp+58h] [rbp-A0h]
   _DWORD *v50; // [rsp+60h] [rbp-98h]
   _QWORD *v51; // [rsp+68h] [rbp-90h]
-  __int64 v52; // [rsp+70h] [rbp-88h]
+  _QWORD *v52; // [rsp+70h] [rbp-88h]
   __int64 v53; // [rsp+78h] [rbp-80h]
   __int64 **v54; // [rsp+80h] [rbp-78h]
   __int64 v55; // [rsp+88h] [rbp-70h]
@@ -77,7 +77,7 @@ __int64 __fastcall EfsOpenFile(
   v50 = a6;
   v54 = a9;
   v48 = a10;
-  v52 = (__int64)a10;
+  v52 = a10;
   v12 = 0;
   v13 = 0;
   v44 = 0;

@@ -16,5 +16,5 @@
 __int64 __fastcall Microsoft::WRL::ComPtr<IDefaultFolderMenuGetStateFromWrapperInstances>::~ComPtr<IDefaultFolderMenuGetStateFromWrapperInstances>(
         __int64 *a1)
 {
-  return Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(a1);
+  return Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)a1);
 }

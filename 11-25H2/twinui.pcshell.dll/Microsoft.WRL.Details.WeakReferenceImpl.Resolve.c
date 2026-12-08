@@ -27,12 +27,12 @@
 
 __int64 __fastcall Microsoft::WRL::Details::WeakReferenceImpl::Resolve(
         Microsoft::WRL::Details::WeakReferenceImpl *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         struct IInspectable **a3)
 {
   signed __int32 v4; // eax
   _QWORD **v5; // rcx
-  __int64 (__fastcall *v6)(_QWORD **, struct _GUID *); // rax
+  __int64 (__fastcall *v6)(_QWORD **, const struct _GUID *); // rax
   unsigned int Interface; // eax
   volatile signed __int64 *v8; // rcx
   unsigned int v9; // edi
@@ -49,26 +49,26 @@ __int64 __fastcall Microsoft::WRL::Details::WeakReferenceImpl::Resolve(
   }
   while ( v4 != _InterlockedCompareExchange((volatile signed __int32 *)this + 4, v4 + 1, v4) );
   v5 = (_QWORD **)*((_QWORD *)this + 3);
-  v6 = (__int64 (__fastcall *)(_QWORD **, struct _GUID *))**v5;
+  v6 = (__int64 (__fastcall *)(_QWORD **, const struct _GUID *))**v5;
   if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,AppViewDataSourceAdapterBase,IAppViewDataSourceAdapter,Microsoft::WRL::FtmBase>::QueryInterface(
                   (__int64)v5,
-                  a2,
+                  (GUID *)a2,
                   (void **)a3);
   }
   else if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CWRLObjectWithSite,Windows::Internal::Shell::Experience::IStartExperienceManager,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IDWMStoryboardListener,IInputHostLayoutChanges>> )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CWRLObjectWithSite,Windows::Internal::Shell::Experience::IStartExperienceManager,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IDWMStoryboardListener,IInputHostLayoutChanges>>(
                   (__int64)v5,
-                  a2,
+                  (GUID *)a2,
                   a3);
   }
   else if ( (char *)v6 == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IBaseExperienceManager,Windows::Internal::Shell::Experience::IToastCenterExperienceManager,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,Windows::Foundation::IClosable,Windows::Internal::Shell::Holographic::IHolographicExperienceExtension,IInputHostLayoutChanges>> )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IBaseExperienceManager,Windows::Internal::Shell::Experience::IToastCenterExperienceManager,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,Windows::Foundation::IClosable,Windows::Internal::Shell::Holographic::IHolographicExperienceExtension,IInputHostLayoutChanges>>(
                   (__int64)v5,
-                  a2,
+                  (GUID *)a2,
                   a3);
   }
   else

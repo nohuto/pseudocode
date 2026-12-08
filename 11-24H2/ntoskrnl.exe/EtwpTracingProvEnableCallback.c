@@ -24,7 +24,7 @@ void __fastcall EtwpTracingProvEnableCallback(
         UCHAR Level,
         ULONGLONG MatchAnyKeyword)
 {
-  __int64 v4; // rcx
+  struct _ETW_SILODRIVERSTATE *v4; // rcx
   char v5; // r14
   unsigned int i; // ebx
   unsigned int *v7; // rax
@@ -63,7 +63,7 @@ void __fastcall EtwpTracingProvEnableCallback(
 
   if ( ControlCode == 2 )
   {
-    v4 = EtwpHostSiloState;
+    v4 = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState;
     v5 = 0;
     for ( i = 0; i < *(_DWORD *)(EtwpHostSiloState + 16); ++i )
     {
@@ -74,11 +74,11 @@ void __fastcall EtwpTracingProvEnableCallback(
         EtwpEventWriteTemplateSession(v8, (const EVENT_DESCRIPTOR *)ETW_EVENT_SESSION_INFO, (__int64)v7);
         EtwpReleaseLoggerContext(v9, 0);
       }
-      v4 = EtwpHostSiloState;
+      v4 = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState;
     }
     for ( j = 0LL; ; j = (_DWORD *)v23 )
     {
-      NextGuidEntry = EtwpGetNextGuidEntry(v4, j, 2u);
+      NextGuidEntry = EtwpGetNextGuidEntry((__int64)v4, j, 2u);
       v23 = (__int64)NextGuidEntry;
       if ( !NextGuidEntry )
       {
@@ -129,7 +129,7 @@ void __fastcall EtwpTracingProvEnableCallback(
       }
       KeAbPostRelease(v23 + 664);
       KeLeaveCriticalRegion();
-      v4 = EtwpHostSiloState;
+      v4 = (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState;
     }
     for ( k = 0LL; ; k = v39 )
     {

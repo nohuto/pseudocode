@@ -123,7 +123,7 @@ LABEL_36:
   }
   if ( (_InterlockedExchangeAdd64(a1 + 13, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock(a1 + 13);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)a1 + 13);
   }
   KeAbPostRelease((ULONG_PTR)(a1 + 13));
   if ( _InterlockedCompareExchange64(a1 + 10, 0LL, 17LL) != 17 )

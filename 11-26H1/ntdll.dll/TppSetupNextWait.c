@@ -11,7 +11,7 @@
 __int64 __fastcall TppSetupNextWait(_QWORD *a1, void *a2, __int64 *a3)
 {
   _RTL_SRWLOCK *v3; // rbp
-  void *v4; // r9
+  _QWORD *v4; // r9
   void *v8; // rcx
   NTSTATUS v9; // eax
   __int64 v11; // rax
@@ -29,7 +29,7 @@ __int64 __fastcall TppSetupNextWait(_QWORD *a1, void *a2, __int64 *a3)
   if ( v9 < 0 )
   {
     a1[45] = 0LL;
-    TppRaiseHandleStatus(v9, (unsigned __int64)a2, (unsigned __int64)a1);
+    TppRaiseHandleStatus(v9, (unsigned __int64)a2, (PTP_WAIT)a1);
     return 0LL;
   }
   if ( !a3 || v16 )

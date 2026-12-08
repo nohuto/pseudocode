@@ -28,7 +28,7 @@ __int64 __fastcall HDXA_QueryContextMenu(
         __int64 a4,
         __int64 a5,
         __int64 a6,
-        _QWORD *a7,
+        struct _QCMINFO *a7,
         unsigned int a8,
         int *a9,
         __int64 a10,
@@ -37,10 +37,10 @@ __int64 __fastcall HDXA_QueryContextMenu(
 {
   unsigned int v12; // edi
   int *v13; // rsi
-  unsigned int v14; // r15d
+  UINT v14; // r15d
   int MenuPosFromID; // r13d
   int v16; // r14d
-  int v17; // ebx
+  unsigned int v17; // ebx
   struct _GUID *v18; // rax
   unsigned int v19; // ebx
   ULONGLONG v20; // r15
@@ -75,7 +75,7 @@ __int64 __fastcall HDXA_QueryContextMenu(
   unsigned int v49; // esi
   LSTATUS ValueW; // eax
   bool v51; // sf
-  unsigned int *v52; // rcx
+  const QCMINFO_IDMAP *pIdMap; // rcx
   int v53; // edi
   unsigned int v54; // edi
   int v55; // esi
@@ -85,11 +85,11 @@ __int64 __fastcall HDXA_QueryContextMenu(
   __int64 v59; // rcx
   __int64 v60; // r8
   __int64 v61; // r9
-  HMENU v62; // rcx
+  HMENU hmenu; // rcx
   int v63; // edi
   IUnknown *v64; // rcx
   bool v65; // zf
-  unsigned int v67; // [rsp+40h] [rbp-C0h]
+  UINT v67; // [rsp+40h] [rbp-C0h]
   int v68; // [rsp+44h] [rbp-BCh]
   unsigned int v69; // [rsp+48h] [rbp-B8h]
   ULONGLONG TickCount64; // [rsp+50h] [rbp-B0h]
@@ -101,7 +101,7 @@ __int64 __fastcall HDXA_QueryContextMenu(
   int v76; // [rsp+58h] [rbp-A8h]
   UINT id; // [rsp+5Ch] [rbp-A4h]
   __int64 v78; // [rsp+60h] [rbp-A0h]
-  unsigned int v79; // [rsp+68h] [rbp-98h]
+  UINT idCmdFirst; // [rsp+68h] [rbp-98h]
   __int64 v81; // [rsp+78h] [rbp-88h]
   unsigned __int64 v82; // [rsp+90h] [rbp-70h] BYREF
   struct _GUID *v83; // [rsp+98h] [rbp-68h] BYREF
@@ -118,10 +118,10 @@ __int64 __fastcall HDXA_QueryContextMenu(
   __int64 v94; // [rsp+F0h] [rbp-10h]
   __int64 v95; // [rsp+F8h] [rbp-8h]
   __int64 v96; // [rsp+100h] [rbp+0h]
-  unsigned int pvData; // [rsp+108h] [rbp+8h] BYREF
+  UINT pvData; // [rsp+108h] [rbp+8h] BYREF
   __int64 v98; // [rsp+110h] [rbp+10h] BYREF
   IUnknown *punk; // [rsp+118h] [rbp+18h] BYREF
-  unsigned int v100; // [rsp+120h] [rbp+20h]
+  UINT v100; // [rsp+120h] [rbp+20h]
   int v101; // [rsp+124h] [rbp+24h]
   int v102; // [rsp+128h] [rbp+28h]
   struct _GUID v103; // [rsp+12Ch] [rbp+2Ch]
@@ -143,12 +143,12 @@ __int64 __fastcall HDXA_QueryContextMenu(
   v13 = a9;
   v90 = a10;
   punkSite = a11;
-  v79 = *((_DWORD *)a7 + 3);
-  v14 = v79;
-  v67 = v79;
+  idCmdFirst = a7->idCmdFirst;
+  v14 = idCmdFirst;
+  v67 = idCmdFirst;
   if ( *(int *)a1 > 0 )
   {
-    v14 = *((_DWORD *)DSA_GetItemPtr(a1, *(_DWORD *)a1 - 1) + 3) + v79;
+    v14 = *((_DWORD *)DSA_GetItemPtr(a1, *(_DWORD *)a1 - 1) + 3) + idCmdFirst;
     v67 = v14;
   }
   MenuPosFromID = 0;
@@ -392,31 +392,31 @@ LABEL_35:
       {
         v51 = 1;
       }
-      if ( v51 || (v52 = (unsigned int *)a7[3]) == 0LL || pvData >= *v52 )
+      if ( v51 || (pIdMap = a7->pIdMap) == 0LL || pvData >= pIdMap->nMaxIds )
       {
-        v54 = MenuPosFromID + *((_DWORD *)a7 + 2);
+        v54 = MenuPosFromID + a7->indexMenu;
       }
       else
       {
-        v53 = v52[2 * pvData + 2] & 1;
-        v54 = GetMenuPosFromID((HMENU)*a7, v52[2 * pvData + 1]) + v53;
+        v53 = pIdMap->pIdList[pvData].fFlags & 1;
+        v54 = GetMenuPosFromID(a7->hmenu, pIdMap->pIdList[pvData].id) + v53;
       }
       if ( *(_QWORD *)&v106.Data1 == *(_QWORD *)&CLSID_ShellFileDefExt.Data1
         && *(_QWORD *)v106.Data4 == *(_QWORD *)CLSID_ShellFileDefExt.Data4 )
       {
-        id = GetMenuItemID((HMENU)*a7, v54);
+        id = GetMenuItemID(a7->hmenu, v54);
         if ( id == -1 )
         {
-          MenuItemCount = GetMenuItemCount((HMENU)*a7);
+          MenuItemCount = GetMenuItemCount(a7->hmenu);
         }
       }
       v74 = GetTickCount64();
-      v55 = ((__int64 (__fastcall *)(IUnknown *, _QWORD, _QWORD, _QWORD, _DWORD, unsigned int))v105->lpVtbl[1].QueryInterface)(
+      v55 = ((__int64 (__fastcall *)(IUnknown *, HMENU, _QWORD, _QWORD, UINT, unsigned int))v105->lpVtbl[1].QueryInterface)(
               v105,
-              *a7,
+              a7->hmenu,
               v54,
               v67,
-              *((_DWORD *)a7 + 4),
+              a7->idCmdLast,
               v49);
       v57 = GetTickCount64();
       if ( v57 - v20 > 0x64 )
@@ -453,8 +453,8 @@ LABEL_35:
         }
         goto LABEL_105;
       }
-      v100 = v67 - v79;
-      v101 = (unsigned __int16)v55 + v67 - v79;
+      v100 = v67 - idCmdFirst;
+      v101 = (unsigned __int16)v55 + v67 - idCmdFirst;
       v103 = v106;
       if ( DSA_InsertItem(v87, 0x7FFFFFFF, &punk) == -1 )
       {
@@ -474,22 +474,22 @@ LABEL_35:
       {
         if ( !MenuPosFromID )
         {
-          MenuPosFromID = GetMenuDefaultItem((HMENU)*a7, 1u, 0) == 0;
+          MenuPosFromID = GetMenuDefaultItem(a7->hmenu, 1u, 0) == 0;
         }
         v63 = 0;
         v68 = 0;
         goto LABEL_107;
       }
-      if ( GetMenuDefaultItem((HMENU)*a7, 1u, 0) != -1 )
+      if ( GetMenuDefaultItem(a7->hmenu, 1u, 0) != -1 )
       {
-        v62 = (HMENU)*a7;
+        hmenu = a7->hmenu;
         if ( id == -1 )
         {
-          MenuPosFromID += GetMenuItemCount(v62) - MenuItemCount;
+          MenuPosFromID += GetMenuItemCount(hmenu) - MenuItemCount;
         }
         else
         {
-          MenuPosFromID = GetMenuPosFromID(v62, id);
+          MenuPosFromID = GetMenuPosFromID(hmenu, id);
         }
 LABEL_105:
         v14 = v67;

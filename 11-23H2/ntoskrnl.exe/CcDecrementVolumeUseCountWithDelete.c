@@ -20,13 +20,13 @@ int __fastcall CcDecrementVolumeUseCountWithDelete(_DWORD *P, char a2, _BYTE *a3
 {
   int v5; // ebx
   int v6; // eax
-  char *v7; // rax
+  _DWORD *v7; // rax
   unsigned __int64 OldIrql; // rbx
   int v9; // ebx
   unsigned int CurrentRunTime; // eax
   int CycleTime; // r9d
   __int64 v12; // rdx
-  char **v13; // rcx
+  _QWORD *v13; // rcx
   void *v14; // rcx
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *SchedulerAssist; // r8
@@ -49,15 +49,15 @@ int __fastcall CcDecrementVolumeUseCountWithDelete(_DWORD *P, char a2, _BYTE *a3
   P[1] = (_DWORD)v7;
   if ( !(_DWORD)v7 )
   {
-    v7 = (char *)(P + 4);
+    v7 = P + 4;
     *a3 = 1;
     v12 = *((_QWORD *)P + 2);
-    v13 = (char **)*((_QWORD *)P + 3);
-    if ( *(_DWORD **)(v12 + 8) != P + 4 || *v13 != v7 )
+    v13 = (_QWORD *)*((_QWORD *)P + 3);
+    if ( *(_DWORD **)(v12 + 8) != P + 4 || (_DWORD *)*v13 != v7 )
     {
       __fastfail(3u);
     }
-    *v13 = (char *)v12;
+    *v13 = v12;
     *(_QWORD *)(v12 + 8) = v13;
     _InterlockedAdd64(&qword_140C5F968, 0xFFFFFFFFFFFFFFFFuLL);
     v14 = (void *)*((_QWORD *)P + 20);
@@ -69,7 +69,7 @@ int __fastcall CcDecrementVolumeUseCountWithDelete(_DWORD *P, char a2, _BYTE *a3
   }
   if ( !v5 )
   {
-    LODWORD(v7) = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    LODWORD(v7) = (unsigned int)KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -86,7 +86,7 @@ int __fastcall CcDecrementVolumeUseCountWithDelete(_DWORD *P, char a2, _BYTE *a3
         SchedulerAssist[5] &= (unsigned int)v7;
         if ( v17 )
         {
-          LODWORD(v7) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

@@ -61,7 +61,7 @@ void __fastcall KeResumeClockTimerFromIdle(unsigned __int8 a1, char a2, _DWORD *
   _BYTE v35[5]; // [rsp+43h] [rbp-76h] BYREF
   __int64 v36; // [rsp+48h] [rbp-71h] BYREF
   __int64 v37; // [rsp+50h] [rbp-69h] BYREF
-  unsigned int v38; // [rsp+58h] [rbp-61h] BYREF
+  _KSCHEDULING_GROUP_POLICY v38; // [rsp+58h] [rbp-61h] BYREF
   __int64 v39[2]; // [rsp+60h] [rbp-59h] BYREF
   LARGE_INTEGER PerformanceCounter; // [rsp+70h] [rbp-49h] BYREF
   int v41; // [rsp+78h] [rbp-41h]
@@ -78,7 +78,7 @@ void __fastcall KeResumeClockTimerFromIdle(unsigned __int8 a1, char a2, _DWORD *
   PerformanceCounter.QuadPart = 0LL;
   v32 = 0;
   ClockArmedForIdle = 0;
-  v38 = 0;
+  v38.Value = 0;
   if ( (_BYTE)KiDynamicTickDisableReason )
   {
     return;
@@ -158,7 +158,7 @@ void __fastcall KeResumeClockTimerFromIdle(unsigned __int8 a1, char a2, _DWORD *
     KiAdjustTimersAfterDripsExit((__int64)CurrentPrcb, v8);
     KiConsiderTimerRebasing = 0;
   }
-  NextClockOwner = KiGetNextClockOwner((__int64)CurrentPrcb);
+  NextClockOwner = KiGetNextClockOwner(CurrentPrcb);
   Number = CurrentPrcb->Number;
   v19 = NextClockOwner;
   if ( Number == NextClockOwner )
@@ -187,14 +187,14 @@ void __fastcall KeResumeClockTimerFromIdle(unsigned __int8 a1, char a2, _DWORD *
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
         }
         KiSetClockTimer(
-          (__int64)CurrentPrcb,
+          CurrentPrcb,
           v8,
           -(__int64)(unsigned int)KeQuantumEndTimerIncrement,
           KeMinimumIncrement,
           3,
           1,
           0);
-        KiSetClockTimerKTimerDeadlines((__int64)CurrentPrcb, v8, 1);
+        KiSetClockTimerKTimerDeadlines(CurrentPrcb, v8, 1);
         if ( KiIrqlFlags )
         {
           KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
@@ -309,7 +309,7 @@ LABEL_84:
     KiRaiseIrqlProcessIrqlFlags(v30, v28);
   }
   KiSetClockTimer(
-    (__int64)CurrentPrcb,
+    CurrentPrcb,
     InterruptTimePrecise,
     -(__int64)(unsigned int)KeQuantumEndTimerIncrement,
     KeMinimumIncrement,
@@ -319,7 +319,7 @@ LABEL_84:
   ClockOwner = CurrentPrcb->ClockOwner;
   if ( ClockOwner || !KiSerializeTimerExpiration )
   {
-    KiSetClockTimerKTimerDeadlines((__int64)CurrentPrcb, InterruptTimePrecise, ClockOwner);
+    KiSetClockTimerKTimerDeadlines(CurrentPrcb, InterruptTimePrecise, ClockOwner);
   }
   KiRestoreClockTickRate(InterruptTimePrecise, &v36, (int *)&v37);
   if ( KiIrqlFlags )

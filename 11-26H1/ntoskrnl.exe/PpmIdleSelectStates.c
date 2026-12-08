@@ -42,10 +42,10 @@ _QWORD *__fastcall PpmIdleSelectStates(
   char v14; // al
   __int64 v15; // r12
   bool v16; // zf
-  unsigned __int64 v17; // rdx
-  unsigned __int64 v18; // rax
+  ULONGLONG v17; // rdx
+  ULONGLONG v18; // rax
   unsigned int v19; // eax
-  unsigned __int64 v20; // r8
+  ULONGLONG v20; // r8
   int v21; // ecx
   int v22; // eax
   __int64 v23; // rsi
@@ -444,7 +444,7 @@ LABEL_51:
   if ( (unsigned int)RtlSubtractAffinityEx(
                        (struct _KAFFINITY_EX *)(v13 + 336),
                        (struct _KAFFINITY_EX *)(v43 + v77 + 128),
-                       (__int64)&v101) )
+                       (struct _KAFFINITY_EX *)&v101) )
   {
     PpmUnlockProcessors((unsigned __int16 *)v13 + 168, (__int64)&v101);
   }

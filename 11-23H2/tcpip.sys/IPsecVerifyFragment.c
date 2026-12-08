@@ -41,7 +41,7 @@ __int64 __fastcall IPsecVerifyFragment(__int64 *a1, __int64 a2, int a3, unsigned
     {
       return v5;
     }
-    v11 = IpSecSetSecurityContext(a2, 0LL);
+    v11 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a2, 0LL);
     goto LABEL_19;
   }
   if ( !(unsigned int)Feature_3900163386__private_IsEnabledDeviceUsage() )

@@ -213,7 +213,7 @@ __int64 __fastcall xxxMouseEventDirect(
     v52[1] = v34 + EngMulDiv(aa, _mm_cvtsi128_si32(_mm_srli_si128(v31, 12)) - v34, 0xFFFF);
     CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext(v35);
     LogicalToPhysicalDPIPoint((__int64)&v51, (__int64)v52, CurrentThreadDpiAwarenessContext, 0LL);
-    PhysicalScreenRect = (__m128i *)GetPhysicalScreenRect(&v60, v37);
+    PhysicalScreenRect = (__m128i *)GetPhysicalScreenRect((struct tagRECT *)&v60, v37);
     v39 = PhysicalScreenRect->m128i_i32[2];
     v40 = *PhysicalScreenRect;
     LODWORD(PhysicalScreenRect) = _mm_cvtsi128_si32(*PhysicalScreenRect);

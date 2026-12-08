@@ -46,11 +46,11 @@ void __fastcall AcpiDiagTraceActiveCoolingDevicePower(__int64 a1, __int64 a2, in
   {
     if ( EtwEventEnabled(AcpiDiagHandle, &ACPI_ETW_EVENT_ACTIVE_COOLING_DEVICE_POWER) )
     {
-      if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), (__int64)&DestinationString, 1) >= 0 )
+      if ( (int)ACPIAmliBuildObjectPathnameUnicode(*(__int64 **)(a1 + 760), &DestinationString, 1) >= 0 )
       {
         v7 = *(__int64 **)(a2 + 760);
         v8 = DestinationString.Length >> 1;
-        if ( (int)ACPIAmliBuildObjectPathnameUnicode(v7, (__int64)&v12, 1) >= 0 )
+        if ( (int)ACPIAmliBuildObjectPathnameUnicode(v7, &v12, 1) >= 0 )
         {
           UserData.Ptr = (unsigned __int64)&v8;
           Buffer = DestinationString.Buffer;

@@ -19,7 +19,7 @@ struct CPointerInfoNode *__fastcall CTouchProcessor::FindNodeInFrame(
   __int64 v7; // rcx
   __int64 v8; // rax
   unsigned int v9; // ebx
-  unsigned __int64 i; // rsi
+  struct CPointerInfoNode *i; // rsi
   bool v11; // zf
 
   if ( !tagDomLock::IsLockedShared(this + 4) )
@@ -36,18 +36,18 @@ struct CPointerInfoNode *__fastcall CTouchProcessor::FindNodeInFrame(
   }
   v8 = *((unsigned int *)a2 + 12);
   v9 = 0;
-  for ( i = *((_QWORD *)a2 + 30); v9 < (unsigned int)v8; ++v9 )
+  for ( i = (struct CPointerInfoNode *)*((_QWORD *)a2 + 30); v9 < (unsigned int)v8; ++v9 )
   {
-    if ( i >= *((_QWORD *)a2 + 30) + 480 * v8 )
+    if ( (unsigned __int64)i >= *((_QWORD *)a2 + 30) + 480 * v8 )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 9489);
     }
-    if ( *(_WORD *)(i + 172) == a3 )
+    if ( *((_WORD *)i + 86) == a3 )
     {
       break;
     }
     v8 = *((unsigned int *)a2 + 12);
-    i += 480LL;
+    i = (struct CPointerInfoNode *)((char *)i + 480);
   }
   v11 = v9 == *((_DWORD *)a2 + 12);
   if ( v9 > *((_DWORD *)a2 + 12) )
@@ -63,5 +63,5 @@ struct CPointerInfoNode *__fastcall CTouchProcessor::FindNodeInFrame(
   {
     *a4 = v9;
   }
-  return (struct CPointerInfoNode *)i;
+  return i;
 }

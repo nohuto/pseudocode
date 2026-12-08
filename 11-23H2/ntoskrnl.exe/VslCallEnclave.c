@@ -22,7 +22,7 @@ __int64 __fastcall VslCallEnclave(
         _DWORD *a8,
         _BYTE *a9)
 {
-  __int64 CurrentThread; // rsi
+  struct _KTHREAD *CurrentThread; // rsi
   int v12; // ebx
   __int64 MemoryDescriptorList; // [rsp+40h] [rbp-F8h] BYREF
   __int16 MemoryDescriptorList_8; // [rsp+48h] [rbp-F0h]
@@ -38,12 +38,12 @@ __int64 __fastcall VslCallEnclave(
   MemoryDescriptorList_12 = 0LL;
   MemoryDescriptorList_28 = 0;
   *(_DWORD *)&MemoryDescriptorList_44[8] = 0;
-  CurrentThread = (__int64)KeGetCurrentThread();
+  CurrentThread = KeGetCurrentThread();
   MemoryDescriptorList = 0LL;
-  MemoryDescriptorList_8 = 8 * (((unsigned __int16)((CurrentThread & 0xFFF) + 6415) >> 12) + 6);
+  MemoryDescriptorList_8 = 8 * (((unsigned __int16)(((unsigned __int16)CurrentThread & 0xFFF) + 6415) >> 12) + 6);
   MemoryDescriptorList_10 = 0;
-  MemoryDescriptorList_32 = CurrentThread & 0xFFFFFFFFFFFFF000uLL;
-  *(_QWORD *)MemoryDescriptorList_44 = CurrentThread & 0xFFF;
+  MemoryDescriptorList_32 = (unsigned __int64)CurrentThread & 0xFFFFFFFFFFFFF000uLL;
+  *(_QWORD *)MemoryDescriptorList_44 = (unsigned __int16)CurrentThread & 0xFFF;
   MemoryDescriptorList_40 = 2320;
   MmProbeAndLockPages((PMDL)&MemoryDescriptorList, 0, IoWriteAccess);
   LODWORD(v24[1]) = a4;

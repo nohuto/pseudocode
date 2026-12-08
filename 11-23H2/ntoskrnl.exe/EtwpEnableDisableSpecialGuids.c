@@ -26,10 +26,10 @@ __int64 __fastcall EtwpEnableDisableSpecialGuids(
   unsigned int *v14; // rcx
   char v15; // r15
   unsigned int v16; // ebp
-  __int64 (**v17)[2]; // r14
+  GUID **v17; // r14
   __int64 v18; // rax
   __int64 v19; // r8
-  unsigned __int64 v20; // r8
+  __int64 v20; // r8
   __int64 v22; // r8
   unsigned int v23; // ecx
   __int64 v25; // rax
@@ -62,10 +62,10 @@ __int64 __fastcall EtwpEnableDisableSpecialGuids(
     do
     {
       v18 = *a2;
-      v19 = (**v17)[0] - *a2;
+      v19 = *(_QWORD *)&(*v17)->Data1 - *a2;
       if ( !v19 )
       {
-        v19 = (**v17)[1] - a2[1];
+        v19 = *(_QWORD *)(*v17)->Data4 - a2[1];
       }
       if ( !v19 )
       {
@@ -91,16 +91,23 @@ __int64 __fastcall EtwpEnableDisableSpecialGuids(
 LABEL_41:
           v27 = 0;
         }
-        return EtwpEnableDisableUMGL(a1, v15, v9, a5, LOBYTE((&EtwpUmglProviders)[2 * v16 + 1]), v14, v27);
+        return EtwpEnableDisableUMGL(
+                 a1,
+                 v15,
+                 v9,
+                 a5,
+                 *((unsigned __int8 *)&(&EtwpUmglProviders)[2 * v16] + 8),
+                 v14,
+                 v27);
       }
       ++v16;
       v17 += 2;
     }
     while ( v16 < 0xA );
-    v20 = KernelRundownGuid - v18;
-    if ( KernelRundownGuid == v18 )
+    v20 = *(_QWORD *)&KernelRundownGuid.Data1 - v18;
+    if ( *(_QWORD *)&KernelRundownGuid.Data1 == v18 )
     {
-      v20 = 0xCDF584518E9C7793uLL - a2[1];
+      v20 = *(_QWORD *)KernelRundownGuid.Data4 - a2[1];
     }
     if ( v20 )
     {
@@ -128,10 +135,10 @@ LABEL_41:
     }
     return 0;
   }
-  v22 = SystemTraceControlGuid - *a2;
-  if ( SystemTraceControlGuid == *a2 )
+  v22 = *(_QWORD *)&SystemTraceControlGuid.Data1 - *a2;
+  if ( *(_QWORD *)&SystemTraceControlGuid.Data1 == *a2 )
   {
-    v22 = 0x3969A8086000829ALL - a2[1];
+    v22 = *(_QWORD *)SystemTraceControlGuid.Data4 - a2[1];
   }
   v23 = 0;
   if ( v22 || a1 != EtwpHostSiloState )

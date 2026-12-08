@@ -29,7 +29,7 @@ char __fastcall tip::tip_test<_tip_RemoteSessionActivationTipTest>::open(_QWORD 
                                  &v5);
   v6 = (__int64)v3 + 16;
   v7 = v3;
-  std::shared_ptr<KBViewInfo>::operator=(a1, &v6);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a1, &v6);
   if ( v7 )
   {
     std::_Ref_count_base::_Decref(v7);

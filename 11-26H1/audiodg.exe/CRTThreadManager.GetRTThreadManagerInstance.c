@@ -17,7 +17,7 @@ __int64 __fastcall CRTThreadManager::GetRTThreadManagerInstance(struct CRTThread
   __int64 v5; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   int v8; // [rsp+38h] [rbp+10h] BYREF
-  __int64 v9; // [rsp+40h] [rbp+18h] BYREF
+  EVENT_DESCRIPTOR v9; // [rsp+40h] [rbp+18h] BYREF
 
   v8 = a2;
   v3 = (int **)lambda_fd363d759ea9383e34f29f9fac21f9f1_::_lambda_fd363d759ea9383e34f29f9fac21f9f1_(&v9, (__int64)&v8);

@@ -23,7 +23,7 @@ __int64 __fastcall DxgkWaitForSynchronizationObjectFromGpuInternal(
         unsigned __int64 *a4,
         bool a5)
 {
-  const struct _D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMGPU *v7; // rbx
+  _OWORD *p_hContext; // rbx
   unsigned int *v8; // rsi
   __int64 v9; // rdx
   __int64 v10; // rcx
@@ -50,7 +50,7 @@ __int64 __fastcall DxgkWaitForSynchronizationObjectFromGpuInternal(
   __int64 v32; // r8
   __int64 v33; // rcx
   __int64 v34; // r8
-  bool v35; // [rsp+60h] [rbp-E8h]
+  char v35; // [rsp+60h] [rbp-E8h]
   int v36; // [rsp+68h] [rbp-E0h] BYREF
   __int64 v37; // [rsp+70h] [rbp-D8h]
   char v38; // [rsp+78h] [rbp-D0h]
@@ -65,7 +65,7 @@ __int64 __fastcall DxgkWaitForSynchronizationObjectFromGpuInternal(
   int v47; // [rsp+F8h] [rbp-50h]
 
   v35 = a3;
-  v7 = a1;
+  p_hContext = &a1->hContext;
   v36 = -1;
   v8 = 0LL;
   v37 = 0LL;
@@ -91,8 +91,8 @@ __int64 __fastcall DxgkWaitForSynchronizationObjectFromGpuInternal(
     v47 = 0;
     if ( !a2 )
     {
-      *(_OWORD *)Src = *(_OWORD *)&v7->hContext;
-      *(_OWORD *)v41 = *(_OWORD *)&v7->MonitoredFenceValueArray;
+      *(_OWORD *)Src = *p_hContext;
+      *(_OWORD *)v41 = p_hContext[1];
       v8 = (unsigned int *)Src[1];
       v14 = Src[0];
 LABEL_29:
@@ -147,15 +147,15 @@ LABEL_29:
         return 0LL;
       }
     }
-    if ( (unsigned __int64)v7 >= MmUserProbeAddress )
+    if ( (unsigned __int64)p_hContext >= MmUserProbeAddress )
     {
-      v7 = (const struct _D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMGPU *)MmUserProbeAddress;
+      p_hContext = (_OWORD *)MmUserProbeAddress;
     }
-    *(_OWORD *)Src = *(_OWORD *)&v7->hContext;
-    *(_OWORD *)v41 = *(_OWORD *)&v7->MonitoredFenceValueArray;
-    v42 = *(_OWORD *)&v7->Reserved[2];
-    v43 = *(_OWORD *)&v7->Reserved[4];
-    v44 = *(_OWORD *)&v7->Reserved[6];
+    *(_OWORD *)Src = *p_hContext;
+    *(_OWORD *)v41 = p_hContext[1];
+    v42 = p_hContext[2];
+    v43 = p_hContext[3];
+    v44 = p_hContext[4];
     v14 = Src[0];
     if ( HIDWORD(Src[0]) )
     {

@@ -48,7 +48,7 @@ __int64 __fastcall CComposition::Present(CComposition *this, struct FRAME_TIME_I
   else if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_DXGI_PRESENT_SUCCEEDED,
       v6,
       1u,

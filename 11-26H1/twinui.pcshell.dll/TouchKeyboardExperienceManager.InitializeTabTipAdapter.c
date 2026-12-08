@@ -177,7 +177,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::InitializeTabTipAdapter(Touch
                 (void (__fastcall ****)(_QWORD, const char *, __int64 *))this + 272,
                 (__int64 *)&p_hKey,
                 v20,
-                v36);
+                (struct IUnknown *)v36);
         __4__event_revoker_UITapInvokeSetting_TouchKeyboard_Shell_Internal_Windows_winrt___MP8type___abi_UITapInvokeSetting_TouchKeyboard_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
           (__int64 *)this + 273,
           v21);
@@ -245,7 +245,14 @@ __int64 __fastcall TouchKeyboardExperienceManager::InitializeTabTipAdapter(Touch
               }
               wistd::function<bool (long)>::~function<bool (long)>((__int64)&v40);
             }
-            v32 = SetWinEventHook(0x23u, 0x23u, 0LL, TouchKeyboardExperienceManager::HandleUtilityChangeEvent, 0, 0, 2u);
+            v32 = SetWinEventHook(
+                    0x23u,
+                    0x23u,
+                    0LL,
+                    (WINEVENTPROC)TouchKeyboardExperienceManager::HandleUtilityChangeEvent,
+                    0,
+                    0,
+                    2u);
             wil::details::unique_storage<wil::details::resource_policy<HWINEVENTHOOK__ *,int (*)(HWINEVENTHOOK__ *),&int UnhookWinEvent(HWINEVENTHOOK__ *),wistd::integral_constant<unsigned __int64,0>,HWINEVENTHOOK__ *,HWINEVENTHOOK__ *,0,std::nullptr_t>>::reset(
               (HWINEVENTHOOK *)this + 77,
               v32);

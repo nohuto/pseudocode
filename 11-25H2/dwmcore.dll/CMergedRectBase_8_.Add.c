@@ -13,20 +13,20 @@
  *     ?UpdateOverhead@?$CRectangleCollection@$07@@AEAAXII@Z
  */
 
-void __fastcall CMergedRectBase<8>::Add(unsigned int *a1, __int64 a2, __int64 a3, const char *a4)
+void __fastcall CMergedRectBase<8>::Add(unsigned int *a1, struct D2D_RECT_F *a2, __int64 a3, const char *a4)
 {
   unsigned int v5; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   unsigned int v7; // [rsp+38h] [rbp+10h] BYREF
   unsigned int v8; // [rsp+40h] [rbp+18h] BYREF
 
-  if ( *(float *)(a2 + 8) > *(float *)a2 && *(float *)(a2 + 12) > *(float *)(a2 + 4) )
+  if ( a2->right > a2->left && a2->bottom > a2->top )
   {
     if ( *((_BYTE *)a1 + 440) == 1 )
     {
       *((_BYTE *)a1 + 440) = 0;
     }
-    *(_OWORD *)&a1[4 * *a1 + 1] = *(_OWORD *)a2;
+    *(struct D2D_RECT_F *)&a1[4 * *a1 + 1] = *a2;
     v5 = *a1 + 1;
     *a1 = v5;
     if ( v5 > 8 )

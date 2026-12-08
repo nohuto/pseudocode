@@ -23,7 +23,7 @@ unsigned int *__fastcall winrt::event<winrt::delegate<bool>>::add_agile(RTL_SRWL
   char *Ptr; // rsi
   unsigned int *v8; // rdi
   int v9; // r12d
-  __int64 *v10; // rsi
+  struct MenuItem *v10; // rsi
   __int64 *v11; // r15
   int i; // r12d
   __int64 v13; // rcx
@@ -52,7 +52,7 @@ unsigned int *__fastcall winrt::event<winrt::delegate<bool>>::add_agile(RTL_SRWL
   if ( a1->Ptr )
   {
     v9 = *((_DWORD *)Ptr + 1);
-    v10 = (__int64 *)(Ptr + 8);
+    v10 = (struct MenuItem *)(Ptr + 8);
     if ( v9 )
     {
       winrt::Windows::Foundation::IUnknown::operator=((__int64 *)v18 + 1, v10);

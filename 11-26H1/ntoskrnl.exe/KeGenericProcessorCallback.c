@@ -23,7 +23,7 @@
  *     memset_0
  */
 
-__int64 __fastcall KeGenericProcessorCallback(__int64 *a1, __int64 a2, __int64 a3, int a4)
+__int64 __fastcall KeGenericProcessorCallback(struct _KAFFINITY_EX *a1, __int64 a2, __int64 a3, int a4)
 {
   unsigned __int16 v6; // si
   _KTHREAD *CurrentThread; // r14
@@ -32,11 +32,12 @@ __int64 __fastcall KeGenericProcessorCallback(__int64 *a1, __int64 a2, __int64 a
   KPRIORITY v10; // r13d
   unsigned __int64 v11; // r12
   __int64 v12; // r14
-  unsigned int v13; // ecx
+  unsigned int Count; // ecx
   unsigned __int64 v14; // rcx
   unsigned __int8 CurrentIrql; // di
   _KTHREAD *v16; // r14
-  __int64 v17; // rdx
+  struct _KTHREAD *v17; // rdx
+  __int64 result; // rax
   _GROUP_AFFINITY Affinity; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v21; // [rsp+40h] [rbp-C0h]
   PKTHREAD Thread; // [rsp+48h] [rbp-B8h]
@@ -52,7 +53,7 @@ __int64 __fastcall KeGenericProcessorCallback(__int64 *a1, __int64 a2, __int64 a
   if ( !a1 )
   {
     v24 = 2097153LL;
-    a1 = &v24;
+    a1 = (struct _KAFFINITY_EX *)&v24;
     memset_0(v25, 0, 0x100uLL);
     if ( (_WORD)v24 )
     {
@@ -82,20 +83,20 @@ LABEL_4:
     }
     else
     {
-      KeSetPriorityBoost((unsigned __int64)CurrentThread, 15);
+      KeSetPriorityBoost(CurrentThread, 15);
     }
     p_PreviousAffinity = &PreviousAffinity;
   }
-  v11 = a1[1];
+  v11 = a1->Bitmap[0];
   v12 = v21;
 LABEL_9:
   if ( a1 )
   {
-    v13 = *(unsigned __int16 *)a1;
+    Count = a1->Count;
   }
   else
   {
-    v13 = v6 + 1;
+    Count = v6 + 1;
   }
   while ( 1 )
   {
@@ -111,11 +112,11 @@ LABEL_9:
       p_PreviousAffinity = 0LL;
       goto LABEL_9;
     }
-    if ( ++v6 >= v13 )
+    if ( ++v6 >= Count )
     {
       break;
     }
-    v11 = a1[v6 + 1];
+    v11 = a1->Bitmap[v6];
   }
   CurrentIrql = KeGetCurrentIrql();
   v16 = Thread;
@@ -137,11 +138,12 @@ LABEL_9:
     }
     else
     {
-      KiRemoveBoostThread(CurrentPrcb, (__int64)v16);
+      KiRemoveBoostThread(CurrentPrcb, v16);
     }
   }
   KeRevertToUserGroupAffinityThread(&PreviousAffinity);
   LOBYTE(v17) = CurrentIrql;
   CurrentPrcb->DpcRoutineActive = 0;
-  return KiCheckForThreadDispatch(CurrentPrcb, v17);
+  KiCheckForThreadDispatch((__int64)CurrentPrcb, v17);
+  return result;
 }

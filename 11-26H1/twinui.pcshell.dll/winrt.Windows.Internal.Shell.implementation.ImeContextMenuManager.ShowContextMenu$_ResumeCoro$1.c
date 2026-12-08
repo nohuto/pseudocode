@@ -40,7 +40,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ImeContextMenuM
       v4 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryShowAsync(
              (__int64 **)(v2 + 104),
              (_QWORD *)(a1 + 32),
-             (__int64 *)(a1 + 24));
+             (struct IUnknown *)(a1 + 24));
       *(_QWORD *)(a1 + 40) = 0LL;
       *(_QWORD *)(a1 + 48) = v4;
       *(_QWORD *)(a1 + 56) = 0LL;

@@ -121,7 +121,7 @@ LABEL_28:
   }
 LABEL_17:
   *((_QWORD *)SharedCacheMap + 31) = LogHandle;
-  KxReleaseQueuedSpinLock((signed __int64)&v23);
+  KxReleaseQueuedSpinLock(&v23);
   OldIrql = v23.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

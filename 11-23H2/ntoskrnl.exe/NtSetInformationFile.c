@@ -634,7 +634,7 @@ LABEL_247:
                 v98 = v106;
                 goto LABEL_266;
               }
-              v19 = IopWaitForSynchronousIo((IRP *)v41, (unsigned int *)v108, v92);
+              v19 = IopWaitForSynchronousIo((IRP *)v41, (struct _FILE_OBJECT *)v108, v92);
             }
             else
             {
@@ -724,7 +724,7 @@ LABEL_266:
       }
       if ( *(_WORD *)(v67 + 20) == 92 || *(_QWORD *)(v67 + 8) )
       {
-        v70 = IopOpenLinkOrRenameTarget(&Handle, v41, v67, (struct _FILE_OBJECT *)v108);
+        v70 = IopOpenLinkOrRenameTarget(&Handle, (IRP *)v41, v67, (struct _FILE_OBJECT *)v108);
         v19 = v70;
         v64 = v105;
         if ( v70 < 0 )
@@ -951,7 +951,7 @@ LABEL_156:
             }
             else
             {
-              v19 = IopAllocateFileObjectExtension((__int64)v108, &v121);
+              v19 = IopAllocateFileObjectExtension((PFILE_OBJECT)v108, &v121);
               if ( v19 >= 0 )
               {
                 *(_DWORD *)(v121 + 88) = *v94 + 1;

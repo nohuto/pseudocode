@@ -32,11 +32,10 @@ void __fastcall CImmersiveApp::CImmersiveWindowCollection::_CleanupPendingPresen
     (*(void (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v4 + 208LL))(v4, 0LL, 0LL);
     CImmersiveApp::CImmersiveWindowCollection::ReconcileVisibility((__int64 **)this);
   }
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_q(
-      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+      WPP_GLOBAL_Control->Logger,
       0x20u,
       &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
       *((_QWORD *)this + 16));

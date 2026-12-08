@@ -25,7 +25,7 @@ void __fastcall __noreturn KiFloatingErrorFault()
   ULONG_PTR v14; // r9
   ULONG_PTR v15; // r8
   char v16; // [rsp+160h] [rbp+E0h]
-  void *retaddr; // [rsp+168h] [rbp+E8h]
+  __int64 retaddr; // [rsp+168h] [rbp+E8h]
   char v18; // [rsp+170h] [rbp+F0h]
   __int16 v19; // [rsp+178h] [rbp+F8h]
 

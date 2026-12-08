@@ -43,14 +43,14 @@ void __fastcall CDesktopBrowser::BroadcastSettingsChanged__ResumeCoro_1(_QWORD *
         {
           winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(a1 + 3);
         }
-        goto LABEL_6;
+        goto LABEL_9;
       case 5:
         v3 = a1 + 3;
         if ( a1[3] )
         {
           winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(v3);
         }
-LABEL_6:
+LABEL_9:
         winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)(a1 + 2));
 LABEL_10:
         if ( *((_WORD *)a1 + 5) )
@@ -66,6 +66,6 @@ LABEL_10:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,IShellItem2 *,IAssocHandler *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,IShellItem2 *,IAssocHandler *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

@@ -46,7 +46,7 @@ __int64 __fastcall SystemSettings::DataModel::CQuickMachineRecoveryRetryInterval
   char *v19; // rsi
   HSTRING *v20; // rdx
   _BYTE *v21; // rdx
-  BOOL v22; // r15d
+  _BOOL8 v22; // r15
   _DWORD *v23; // r14
   _BYTE *v24; // rdx
   _BYTE *v25; // rdx
@@ -77,7 +77,7 @@ __int64 __fastcall SystemSettings::DataModel::CQuickMachineRecoveryRetryInterval
   struct IInspectable *v50; // [rsp+40h] [rbp-C0h] BYREF
   struct IInspectable *v51; // [rsp+48h] [rbp-B8h] BYREF
   struct IInspectable *v52; // [rsp+50h] [rbp-B0h] BYREF
-  _QWORD *v53; // [rsp+58h] [rbp-A8h]
+  struct IInspectable **v53; // [rsp+58h] [rbp-A8h]
   WCHAR sourceString[264]; // [rsp+60h] [rbp-A0h] BYREF
   unsigned __int16 v55[264]; // [rsp+270h] [rbp+170h] BYREF
   unsigned __int16 v56[264]; // [rsp+480h] [rbp+380h] BYREF
@@ -340,7 +340,7 @@ LABEL_17:
     v25 = (_BYTE *)*((_QWORD *)v17 + 1);
     if ( *v23 == v16 )
     {
-      v22 = 1;
+      LODWORD(v22) = 1;
     }
     ++v3;
     ++v23;

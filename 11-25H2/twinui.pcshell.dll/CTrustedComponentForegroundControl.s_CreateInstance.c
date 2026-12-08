@@ -43,7 +43,7 @@ __int64 __fastcall CTrustedComponentForegroundControl::s_CreateInstance(
           *a3 = v11;
           v10 = 0;
 LABEL_7:
-          (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+          (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
         }
       }
       else

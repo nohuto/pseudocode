@@ -130,9 +130,9 @@ __int64 __fastcall CFindMyMouseVisual::OnGraphicsDeviceLost(
   __m128i v82; // [rsp+F8h] [rbp-C0h] BYREF
   __m128i si128; // [rsp+108h] [rbp-B0h] BYREF
   __m128i v84; // [rsp+118h] [rbp-A0h] BYREF
-  float v85[4]; // [rsp+128h] [rbp-90h]
+  _QWORD v85[2]; // [rsp+128h] [rbp-90h]
   __m128i v86; // [rsp+138h] [rbp-80h] BYREF
-  float v87[4]; // [rsp+148h] [rbp-70h]
+  _QWORD v87[2]; // [rsp+148h] [rbp-70h]
   _BYTE v88[20]; // [rsp+158h] [rbp-60h] BYREF
   __m128i v89; // [rsp+16Ch] [rbp-4Ch]
   __int64 v90; // [rsp+17Ch] [rbp-3Ch]
@@ -314,8 +314,8 @@ LABEL_13:
           &v62);
   winrt::check_hresult(&v61, v37, (unsigned int *)&v79);
   v84 = _mm_load_si128((const __m128i *)&_xmm);
-  v85[0] = (float)(int)v62;
-  v85[1] = (float)SHIDWORD(v62);
+  *(float *)v85 = (float)(int)v62;
+  *((float *)v85 + 1) = (float)SHIDWORD(v62);
   (*(void (__fastcall **)(ID2D1DeviceContext *, __m128i *))(*(_QWORD *)v64 + 240LL))(v64, &v84);
   if ( v36 )
   {
@@ -641,7 +641,7 @@ LABEL_172:
   v62 = 0LL;
   v84.m128i_i32[0] = 424;
   v84.m128i_i64[1] = (__int64)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp";
-  *(_QWORD *)v85 = 0LL;
+  v85[0] = 0LL;
   v49 = v78[0];
   v50 = (*(__int64 (__fastcall **)(struct ID2D1Effect *, _QWORD, void *, ID2D1DeviceContext **, struct IUnknown **))(*(_QWORD *)v78[0] + 24LL))(
           v78[0],
@@ -651,8 +651,8 @@ LABEL_172:
           &v62);
   winrt::check_hresult(&v61, v50, (unsigned int *)&v84);
   v86 = _mm_load_si128((const __m128i *)&_xmm);
-  v87[0] = (float)(int)v62;
-  v87[1] = (float)SHIDWORD(v62);
+  *(float *)v87 = (float)(int)v62;
+  *((float *)v87 + 1) = (float)SHIDWORD(v62);
   (*(void (__fastcall **)(ID2D1DeviceContext *, __m128i *))(*(_QWORD *)v64 + 240LL))(v64, &v86);
   if ( v49 )
   {
@@ -795,7 +795,7 @@ LABEL_172:
   v62 = 0LL;
   v86.m128i_i32[0] = 465;
   v86.m128i_i64[1] = (__int64)"clientcore\\windows\\dwm\\udwm\\findmymousevisual.cpp";
-  *(_QWORD *)v87 = 0LL;
+  v87[0] = 0LL;
   v54 = v64;
   v55 = (*(__int64 (__fastcall **)(ID2D1DeviceContext *, _QWORD, void *, struct ID2D1Effect **, struct IUnknown **))(*(_QWORD *)v64 + 24LL))(
           v64,
@@ -805,8 +805,8 @@ LABEL_172:
           &v62);
   winrt::check_hresult(&v61, v55, (unsigned int *)&v86);
   v84 = _mm_load_si128((const __m128i *)&_xmm);
-  v85[0] = (float)(int)v62;
-  v85[1] = (float)SHIDWORD(v62);
+  *(float *)v85 = (float)(int)v62;
+  *((float *)v85 + 1) = (float)SHIDWORD(v62);
   (*(void (__fastcall **)(struct ID2D1Effect *, __m128i *))(*(_QWORD *)v65 + 240LL))(v65, &v84);
   if ( v54 )
   {

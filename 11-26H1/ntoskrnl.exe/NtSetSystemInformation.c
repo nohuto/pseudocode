@@ -128,7 +128,7 @@ NTSTATUS NtSetSystemInformation(
   ULONG ActiveProcessorCount; // eax
   __int64 v16; // rdx
   char v17; // al
-  __int64 v18; // rax
+  unsigned __int64 v18; // rax
   char v19; // al
   unsigned __int32 v20; // eax
   __int32 v21; // esi

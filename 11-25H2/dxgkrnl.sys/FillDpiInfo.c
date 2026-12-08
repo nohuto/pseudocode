@@ -34,7 +34,7 @@ void __fastcall FillDpiInfo(
   __int64 v19; // rdx
   __int64 v20; // rt2
   unsigned __int32 cx; // r12d
-  const struct _DPI_SCALE_FACTOR_COLLECTION *v22; // rdx
+  struct tagSIZE *v22; // rdx
   unsigned int v23; // eax
   unsigned int v24; // edx
   unsigned int PlateauIndexForScaleFactor; // eax
@@ -72,7 +72,7 @@ void __fastcall FillDpiInfo(
   cx = OptimalZoomPercentage.cx;
   if ( !a7 )
   {
-    v22 = (const struct _DPI_SCALE_FACTOR_COLLECTION *)a3;
+    v22 = a3;
     if ( a6 )
     {
       v23 = RoundToNearestScaleFactor(a6, (const struct _DPI_SCALE_FACTOR_COLLECTION *)a3);
@@ -118,7 +118,7 @@ LABEL_20:
   {
     if ( !a6 )
     {
-      v22 = (const struct _DPI_SCALE_FACTOR_COLLECTION *)a3;
+      v22 = a3;
       goto LABEL_20;
     }
 LABEL_18:

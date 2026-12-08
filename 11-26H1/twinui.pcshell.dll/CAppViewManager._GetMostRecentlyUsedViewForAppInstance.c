@@ -25,10 +25,10 @@ __int64 __fastcall CAppViewManager::_GetMostRecentlyUsedViewForAppInstance(
 {
   int v7; // r14d
   __int64 v8; // rbx
-  __int64 (__fastcall *v9)(__int64, __int64, __int64 *); // rdi
+  __int64 (__fastcall *v9)(__int64, __int64, struct IObjectArray **); // rdi
   bool v10; // cc
-  __int64 v11; // rbx
-  __int64 (__fastcall *v12)(__int64, _QWORD, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, struct IImmersiveApplicationInternal **)); // rdi
+  struct IObjectArray *v11; // rbx
+  HRESULT (__stdcall *GetAt)(IObjectArray *, UINT, const IID *const, void **); // rdi
   void *v13; // rbx
   __int64 (__fastcall *v14)(void *, __int64 *); // rdi
   __int64 v15; // rdi
@@ -38,12 +38,12 @@ __int64 __fastcall CAppViewManager::_GetMostRecentlyUsedViewForAppInstance(
   PVOID Ptr; // r14
   __int64 (__fastcall *v20)(PVOID, __int64, __int64 *); // rbx
   __int64 *v21; // rcx
-  __int64 v22; // rbx
-  __int64 (__fastcall *v23)(__int64, _QWORD, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, struct IImmersiveApplicationInternal **)); // rdi
+  struct IObjectArray *v22; // rbx
+  HRESULT (__stdcall *v23)(IObjectArray *, UINT, const IID *const, void **); // rdi
   __int64 v24; // rcx
-  __int64 v25; // rcx
+  struct IObjectArray *v25; // rcx
   __int64 v26; // rcx
-  __int64 v28; // [rsp+30h] [rbp-69h] BYREF
+  struct IObjectArray *v28; // [rsp+30h] [rbp-69h] BYREF
   struct IImmersiveApplicationInternal *v29; // [rsp+38h] [rbp-61h] BYREF
   __int64 v30; // [rsp+40h] [rbp-59h] BYREF
   __int64 v31; // [rsp+48h] [rbp-51h] BYREF
@@ -79,14 +79,14 @@ __int64 __fastcall CAppViewManager::_GetMostRecentlyUsedViewForAppInstance(
     goto LABEL_38;
   }
   v8 = v31;
-  v9 = *(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v31 + 24LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
+  v9 = *(__int64 (__fastcall **)(__int64, __int64, struct IObjectArray **))(*(_QWORD *)v31 + 24LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v28);
   v7 = v9(v8, a2, &v28);
   if ( v7 < 0 )
   {
     goto LABEL_38;
   }
-  v7 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v28 + 24LL))(v28, &v44);
+  v7 = ((__int64 (__fastcall *)(struct IObjectArray *, unsigned int *))v28->lpVtbl->GetCount)(v28, &v44);
   if ( v7 < 0 )
   {
     goto LABEL_38;
@@ -95,9 +95,13 @@ __int64 __fastcall CAppViewManager::_GetMostRecentlyUsedViewForAppInstance(
   if ( v44 == 1 )
   {
     v11 = v28;
-    v12 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, struct IImmersiveApplicationInternal **)))(*(_QWORD *)v28 + 32LL);
+    GetAt = v28->lpVtbl->GetAt;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v46);
-    v7 = v12(v11, 0LL, &GUID_8b14e88b_5663_4caf_b196_c31479262831, &v46);
+    v7 = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, struct IImmersiveApplicationInternal **)))GetAt)(
+           v11,
+           0LL,
+           &GUID_8b14e88b_5663_4caf_b196_c31479262831,
+           &v46);
     if ( v7 < 0 )
     {
       goto LABEL_38;
@@ -220,18 +224,18 @@ LABEL_29:
 LABEL_31:
   if ( !v46 )
   {
-    if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-      && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(
-        *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-        0x1Du,
-        &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Du, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
     }
     v22 = v28;
-    v23 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, struct IImmersiveApplicationInternal **)))(*(_QWORD *)v28 + 32LL);
+    v23 = v28->lpVtbl->GetAt;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v46);
-    v7 = v23(v22, 0LL, &GUID_8b14e88b_5663_4caf_b196_c31479262831, &v46);
+    v7 = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, struct IImmersiveApplicationInternal **)))v23)(
+           v22,
+           0LL,
+           &GUID_8b14e88b_5663_4caf_b196_c31479262831,
+           &v46);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
   if ( v7 >= 0 )
@@ -250,7 +254,7 @@ LABEL_38:
   if ( v28 )
   {
     v28 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v25 + 16LL))(v25);
+    ((void (__fastcall *)(struct IObjectArray *))v25->lpVtbl->Release)(v25);
   }
   v26 = (__int64)v46;
   if ( v46 )

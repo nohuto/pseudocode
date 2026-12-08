@@ -8,7 +8,10 @@
  *     IoGetDeviceProperty
  */
 
-void __fastcall PopWakeSourceGetDeviceProperty(__int64 a1, DEVICE_REGISTRY_PROPERTY a2, struct _DEVICE_OBJECT *a3)
+void __fastcall PopWakeSourceGetDeviceProperty(
+        UNICODE_STRING *a1,
+        DEVICE_REGISTRY_PROPERTY a2,
+        struct _DEVICE_OBJECT *a3)
 {
   PVOID Pool2; // rbx
   __int64 v7; // rax
@@ -26,15 +29,15 @@ void __fastcall PopWakeSourceGetDeviceProperty(__int64 a1, DEVICE_REGISTRY_PROPE
       }
       else
       {
-        *(_WORD *)(a1 + 2) = NumberOfBytes;
+        a1->MaximumLength = NumberOfBytes;
         v7 = -1LL;
         do
         {
           ++v7;
         }
         while ( *((_WORD *)Pool2 + v7) );
-        *(_QWORD *)(a1 + 8) = Pool2;
-        *(_WORD *)a1 = 2 * v7;
+        a1->Buffer = (wchar_t *)Pool2;
+        a1->Length = 2 * v7;
       }
     }
   }

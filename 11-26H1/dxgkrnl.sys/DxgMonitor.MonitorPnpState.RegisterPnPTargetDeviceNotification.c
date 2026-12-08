@@ -21,7 +21,7 @@ __int64 __fastcall DxgMonitor::MonitorPnpState::RegisterPnPTargetDeviceNotificat
         _DEVICE_OBJECT *a3)
 {
   void *v5; // rcx
-  unsigned __int16 v6; // ax
+  __int64 v6; // rax
   PVOID v7; // rax
   __int64 result; // rax
   __int64 v9; // rcx
@@ -54,9 +54,9 @@ __int64 __fastcall DxgMonitor::MonitorPnpState::RegisterPnPTargetDeviceNotificat
     *((_QWORD *)this + 9) = 0LL;
   }
   *((_WORD *)this + 32) = 0;
-  v6 = SourceString->Length + 2;
+  v6 = (unsigned __int16)(SourceString->Length + 2);
   *((_WORD *)this + 33) = v6;
-  v7 = operator new[](v6, 0x4D677844u, POOL_FLAG_PAGED);
+  v7 = operator new[]((unsigned __int16)v6, 0x4D677844u, POOL_FLAG_PAGED);
   *((_QWORD *)this + 9) = v7;
   if ( !v7 )
   {

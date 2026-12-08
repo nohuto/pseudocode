@@ -45,7 +45,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CJumpViewExperienc
   {
     v10 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::Shell::Experience::IJumpViewExperienceEventArgs,Microsoft::WRL::FtmBase>>(
             v8,
-            (__int64)&GUID_afe9aba4_877b_44b7_b9cb_1d0c97c6b204,
+            &GUID_afe9aba4_877b_44b7_b9cb_1d0c97c6b204,
             a1);
   }
   else

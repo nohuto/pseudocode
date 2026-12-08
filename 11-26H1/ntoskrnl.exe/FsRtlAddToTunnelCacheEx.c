@@ -238,7 +238,7 @@ LABEL_22:
     {
       *((_DWORD *)v12 + 14) |= 1u;
     }
-    FsRtlPruneTunnelCache((__int64)Cache, v37);
+    FsRtlPruneTunnelCache(Cache, v37);
     KeReleaseGuardedMutex(&Cache->Mutex);
     FsRtlEmptyFreePoolList(v37);
   }

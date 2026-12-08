@@ -15,7 +15,7 @@
 
 __int64 __fastcall NtfsPlanComplexIoRuns(
         __int64 a1,
-        __int64 a2,
+        _IRP *a2,
         __int64 a3,
         __int64 a4,
         unsigned int a5,
@@ -31,9 +31,9 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
   __int64 v16; // rdx
   unsigned int v17; // r12d
   unsigned int v18; // r9d
-  int v19; // edi
+  unsigned int v19; // edi
   __int64 v20; // r15
-  unsigned int v21; // ecx
+  ULONG v21; // ecx
   ULONG *v22; // rbx
   __int64 v23; // rcx
   unsigned int v24; // edi
@@ -43,7 +43,7 @@ __int64 __fastcall NtfsPlanComplexIoRuns(
   __int64 v28; // r10
   unsigned int v29; // ebx
   unsigned __int64 v30; // rdx
-  _DWORD *v31; // r9
+  unsigned int *v31; // r9
   unsigned int v32; // r8d
   LONGLONG v33; // rdx
   int v34; // r8d
@@ -133,10 +133,10 @@ LABEL_11:
     }
     if ( *(_QWORD *)(a8 + 48) )
     {
-      *(_DWORD *)(*(_QWORD *)(a2 + 8) + 40LL) = v21;
-      NtfsDeleteMdlAndBuffer(*(_QWORD *)(a3 + 192), *(_QWORD *)(a2 + 8), *(void **)(a8 + 32));
-      *(_QWORD *)(a2 + 8) = *(_QWORD *)(a8 + 48);
-      *(_QWORD *)(a2 + 112) = *(_QWORD *)(a8 + 56);
+      a2->MdlAddress->ByteCount = v21;
+      NtfsDeleteMdlAndBuffer(*(_QWORD *)(a3 + 192), a2->MdlAddress, *(void **)(a8 + 32));
+      a2->MdlAddress = *(PMDL *)(a8 + 48);
+      a2->UserBuffer = *(PVOID *)(a8 + 56);
       *(_QWORD *)(a8 + 48) = 0LL;
       *(_QWORD *)(a8 + 32) = 0LL;
     }
@@ -151,10 +151,10 @@ LABEL_11:
       (_QWORD *)(a8 + 32));
     v12 = 0;
     v14 = v58;
-    *(_QWORD *)(a8 + 48) = *(_QWORD *)(a2 + 8);
-    *(_QWORD *)(a8 + 56) = *(_QWORD *)(a2 + 112);
-    *(_QWORD *)(a2 + 8) = v59;
-    *(_QWORD *)(a2 + 112) = *(_QWORD *)(a8 + 32);
+    *(_QWORD *)(a8 + 48) = a2->MdlAddress;
+    *(_QWORD *)(a8 + 56) = a2->UserBuffer;
+    a2->MdlAddress = v59;
+    a2->UserBuffer = *(PVOID *)(a8 + 32);
     goto LABEL_11;
   }
 LABEL_12:
@@ -257,8 +257,12 @@ LABEL_13:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0xC146Fu);
         }
-        NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a3 + 184) + 8, *(_QWORD *)(a3 + 184), 791663LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(
+          (_LIST_ENTRY *)a1,
+          0xC0000102,
+          (__int64 *)(*(_QWORD *)(a3 + 184) + 8LL),
+          *(_LIST_ENTRY **)(a3 + 184),
+          791663LL);
       }
       if ( v24 == v29 || v64 )
       {
@@ -278,16 +282,7 @@ LABEL_13:
       LODWORD(v51) = v29;
       LODWORD(v50) = v57;
       v60 = v35;
-      *(_QWORD *)(*(_QWORD *)(a8 + 80) + 16LL * *a7 + 8) = NtfsSetupSubrequest(
-                                                             a1,
-                                                             (_IRP *)a2,
-                                                             a3,
-                                                             v13,
-                                                             v33,
-                                                             v50,
-                                                             v51,
-                                                             v52,
-                                                             v53);
+      *(_QWORD *)(*(_QWORD *)(a8 + 80) + 16LL * *a7 + 8) = NtfsSetupSubrequest(a1, a2, a3, v13, v33, v50, v51, v52, v53);
       v36 = *(_QWORD *)(a8 + 80);
       if ( !*(_QWORD *)(v36 + 16LL * *a7 + 8) )
       {

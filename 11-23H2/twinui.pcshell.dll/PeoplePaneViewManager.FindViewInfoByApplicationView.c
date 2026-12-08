@@ -17,7 +17,7 @@ __int64 __fastcall PeoplePaneViewManager::FindViewInfoByApplicationView(RTL_SRWL
   unsigned int v8; // ebx
   _QWORD v10[5]; // [rsp+20h] [rbp-28h] BYREF
 
-  std::shared_ptr<PeoplePaneViewInfo>::reset(a3);
+  std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a3);
   AcquireSRWLockShared(a1 + 16);
   Ptr = a1[17].Ptr;
   v10[0] = a2;

@@ -42,7 +42,7 @@ __int64 __fastcall EtwpGetTraceGroupInfo(__int64 a1, _DWORD *a2, _DWORD *a3, uns
   v5 = *a4;
   v6 = 0;
   v8 = 0;
-  GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, a2, 2);
+  GuidEntryByGuid = EtwpFindGuidEntryByGuid(a1, (GUID *)a2, 2);
   if ( !GuidEntryByGuid )
   {
     return 3221226133LL;
@@ -96,7 +96,7 @@ LABEL_16:
       }
       else if ( v6 > 1 )
       {
-        qsort(v19, v6, 0x10uLL, EtwpCompareGuid);
+        qsort(v19, v6, 0x10uLL, (int (__cdecl *)(const void *, const void *))EtwpCompareGuid);
         v24 = v19 + 2;
         v8 = 1;
         v25 = v6 - 1;

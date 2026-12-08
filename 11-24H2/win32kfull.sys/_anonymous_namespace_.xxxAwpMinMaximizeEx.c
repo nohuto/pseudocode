@@ -23,6 +23,7 @@ __int64 __fastcall anonymous_namespace_::xxxAwpMinMaximizeEx(__int64 a1, __int64
   char v14; // r14
   __int64 v15; // rbx
   __int64 v16; // rax
+  __int64 result; // rax
 
   v5 = a3;
   v6 = a2;
@@ -95,5 +96,6 @@ __int64 __fastcall anonymous_namespace_::xxxAwpMinMaximizeEx(__int64 a1, __int64
       }
     }
   }
-  return xxxMinMaximizeEx(a1, v6, v5 | 1u, a4);
+  xxxMinMaximizeEx(a1, v6, v5 | 1, (struct tagMONITOR **)a4);
+  return result;
 }

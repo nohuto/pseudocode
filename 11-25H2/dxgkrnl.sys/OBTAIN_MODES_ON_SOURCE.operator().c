@@ -47,7 +47,7 @@ __int64 __fastcall OBTAIN_MODES_ON_SOURCE::operator()(
   __int64 v15; // rdx
   int v16; // eax
   __int64 v17; // rbx
-  __int64 v18; // rsi
+  DXGADAPTER *v18; // rsi
   int VideoOutputTechnology; // eax
   __int64 v20; // rdi
   const wchar_t *v21; // r9
@@ -203,7 +203,7 @@ __int64 __fastcall OBTAIN_MODES_ON_SOURCE::operator()(
   __int64 v172; // [rsp+178h] [rbp+78h] BYREF
   __int64 v173; // [rsp+180h] [rbp+80h] BYREF
   struct _D3DKMT_DISPLAYMODE v174; // [rsp+188h] [rbp+88h] BYREF
-  _QWORD *v175; // [rsp+1B8h] [rbp+B8h]
+  DXGADAPTER *v175; // [rsp+1B8h] [rbp+B8h]
   struct _D3DKMT_DISPLAYMODE **v176; // [rsp+1C0h] [rbp+C0h]
   unsigned int *v177; // [rsp+1C8h] [rbp+C8h]
   unsigned int *v178; // [rsp+1D0h] [rbp+D0h]
@@ -302,8 +302,8 @@ __int64 __fastcall OBTAIN_MODES_ON_SOURCE::operator()(
       0LL,
       0LL);
   }
-  v18 = *(_QWORD *)this;
-  v175 = *(_QWORD **)this;
+  v18 = *(DXGADAPTER **)this;
+  v175 = *(DXGADAPTER **)this;
   v161 = D3DKMDT_VOT_HD15;
   VideoOutputTechnology = DmmGetVideoOutputTechnology(v175, v136, 0LL, &v161);
   v20 = VideoOutputTechnology;
@@ -322,8 +322,8 @@ LABEL_15:
   {
     v130 = 1;
   }
-  if ( *(_QWORD *)(v18 + 3176)
-    || (DisplayOnlyDriverUseRawModes = ADAPTER_DISPLAY::GetDisplayOnlyDriverUseRawModes(*(ADAPTER_DISPLAY **)(v18 + 3168)),
+  if ( *((_QWORD *)v18 + 397)
+    || (DisplayOnlyDriverUseRawModes = ADAPTER_DISPLAY::GetDisplayOnlyDriverUseRawModes(*((ADAPTER_DISPLAY **)v18 + 396)),
         v129 = 1,
         !DisplayOnlyDriverUseRawModes) )
   {
@@ -981,7 +981,7 @@ LABEL_166:
       {
         v131 = 0;
         memset(&v174, 0, sizeof(v174));
-        v67 = v175[397] || !*(_BYTE *)(v175[396] + 289LL) || v135 == 1;
+        v67 = *((_QWORD *)v175 + 397) || !*(_BYTE *)(*((_QWORD *)v175 + 396) + 289LL) || v135 == 1;
         v68 = v127 && *(_DWORD *)v144 == 1;
         PopulateDisplayModeFromPresentPath(
           v36,

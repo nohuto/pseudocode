@@ -35,7 +35,7 @@ __int64 __fastcall MiRemoveLowestPriorityStandbyPage(__int64 a1, unsigned int a2
 {
   unsigned int v3; // r14d
   ULONG_PTR v6; // r12
-  ULONG_PTR v7; // rsi
+  __int64 v7; // rsi
   __int64 v8; // rdi
   unsigned __int8 CurrentIrql; // r15
   _QWORD *v10; // r12
@@ -109,10 +109,10 @@ __int64 __fastcall MiRemoveLowestPriorityStandbyPage(__int64 a1, unsigned int a2
       MiInitializePageColorBase(0LL, 3, 0, (__int64)&v28);
       v12 = _InterlockedExchangeAdd((volatile signed __int32 *)v28, 1u);
       Page = MiGetPage(
-               v10,
+               (__int64)v10,
                DWORD2(v28) ^ (unsigned int)(unsigned __int8)(BYTE8(v28) ^ (v12
                                                                          % dword_140E2DE40[(*((_QWORD *)&v28 + 1) >> 16) & 3LL])),
-               1LL);
+               1);
       if ( Page == -1 )
       {
         v24 = 1LL;
@@ -183,7 +183,7 @@ LABEL_23:
   BYTE2(v21) = BYTE2(v21) & 0xF8 | 5;
   *(_DWORD *)(v8 + 32) = v21;
   *(_QWORD *)(v8 + 16) = CLFS_LSN_NULL_EXT;
-  MiSetOriginalPtePfnFromFreeList((__int64 *)(v8 + 16));
+  MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v8 + 16));
   if ( v16 )
   {
     MiSetFreeZeroPfnCold(v8, v16);

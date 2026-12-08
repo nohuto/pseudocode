@@ -7,20 +7,23 @@
  *     ndisValidateEmbeddedBufferBounds
  */
 
-char __fastcall ndisValidateNdisOffsetAndLengthInputBufferBounds(__int64 a1, unsigned int *a2, unsigned __int64 *a3)
+char __fastcall ndisValidateNdisOffsetAndLengthInputBufferBounds(
+        struct _IRP *a1,
+        unsigned int *a2,
+        unsigned __int64 *a3)
 {
-  unsigned __int64 v3; // r10
-  __int64 v4; // rcx
+  unsigned __int64 MasterIrp; // r10
+  __int64 Options; // rcx
 
   *a3 = 0LL;
-  v3 = *(_QWORD *)(a1 + 24);
-  v4 = *(unsigned int *)(*(_QWORD *)(a1 + 184) + 16LL);
-  if ( (unsigned __int64)a2 < v3 || (unsigned __int64)(a2 + 2) > v3 + v4 )
+  MasterIrp = (unsigned __int64)a1->AssociatedIrp.MasterIrp;
+  Options = a1->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options;
+  if ( (unsigned __int64)a2 < MasterIrp || (unsigned __int64)(a2 + 2) > MasterIrp + Options )
   {
     return 0;
   }
   else
   {
-    return ndisValidateEmbeddedBufferBounds(v3, v4, (unsigned __int64)a2, 8u, 0, *a2, a2[1], 0, a3);
+    return ndisValidateEmbeddedBufferBounds(MasterIrp, Options, (unsigned __int64)a2, 8u, 0, *a2, a2[1], 0, a3);
   }
 }

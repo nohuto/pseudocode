@@ -22,7 +22,7 @@ __int64 __fastcall RtlDecompressBufferLZNT1(
 {
   __int16 *v6; // rsi
   int v7; // edi
-  unsigned __int64 v8; // r15
+  __int16 *v8; // r15
   struct _LIST_ENTRY *v10; // r14
   struct _LIST_ENTRY *v11; // r12
   __int16 v12; // bx
@@ -45,7 +45,7 @@ __int64 __fastcall RtlDecompressBufferLZNT1(
   v26 = 0;
   v7 = 0;
   memset(&Event, 0, sizeof(Event));
-  v8 = (unsigned __int64)a3 + a4;
+  v8 = (__int16 *)((char *)a3 + a4);
   v10 = a1;
   v11 = (struct _LIST_ENTRY *)((char *)a1 + a2);
   KeInitializeEvent(&Event, SynchronizationEvent, 0);
@@ -59,7 +59,7 @@ __int64 __fastcall RtlDecompressBufferLZNT1(
   while ( 1 )
   {
     v13 = (v12 & 0xFFFu) + 3;
-    if ( (unsigned __int64)v6 + v13 > v8 )
+    if ( (__int16 *)((char *)v6 + v13) > v8 )
     {
 LABEL_25:
       v21 = a6;
@@ -81,7 +81,7 @@ LABEL_25:
         v26 = (_DWORD)v11 - (_DWORD)v10;
         v18 = (_DWORD)v11 - (_DWORD)v10;
       }
-      if ( (unsigned __int64)v6 + v17 + 2 > v8 )
+      if ( (__int16 *)((char *)v6 + v17 + 2) > v8 )
       {
         goto LABEL_25;
       }
@@ -122,7 +122,7 @@ LABEL_17:
     {
       break;
     }
-    if ( (unsigned __int64)v6 > v8 - 2 )
+    if ( v6 > v8 - 1 )
     {
       break;
     }
@@ -144,7 +144,7 @@ LABEL_17:
     }
   }
   v21 = a6;
-  if ( (unsigned __int64)v6 <= v8 )
+  if ( v6 <= v8 )
   {
     *a6 = (_DWORD)v10 - v25;
     goto LABEL_28;

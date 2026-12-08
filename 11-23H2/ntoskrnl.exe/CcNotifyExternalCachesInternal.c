@@ -57,7 +57,7 @@ void __fastcall CcNotifyExternalCachesInternal(unsigned int a1, __int64 a2, __in
   {
     LODWORD(v10) = 0;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   if ( (_DWORD)v10 )
   {
     for ( i = (__int64 *)*v8; i != v8; i = (__int64 *)*i )

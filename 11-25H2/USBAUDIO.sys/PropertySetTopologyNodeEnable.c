@@ -12,7 +12,7 @@ __int64 __fastcall PropertySetTopologyNodeEnable(PIRP Irp, __int64 a2, _LIST_ENT
 {
   PKSFILTER FilterFromIrp; // rax
   int v7; // r10d
-  __int64 Context; // rcx
+  struct _KSDEVICE *Context; // rcx
   __int64 v9; // rbx
 
   FilterFromIrp = KsGetFilterFromIrp(Irp);
@@ -21,9 +21,9 @@ __int64 __fastcall PropertySetTopologyNodeEnable(PIRP Irp, __int64 a2, _LIST_ENT
   {
     return (unsigned int)v7;
   }
-  Context = (__int64)FilterFromIrp->Context;
+  Context = (struct _KSDEVICE *)FilterFromIrp->Context;
   v9 = (__int64)&FilterFromIrp->Descriptor->NodeDescriptors[7 * *(unsigned int *)(a2 + 24)];
-  if ( *(_DWORD *)(*(_QWORD *)(Context + 16) + 536LL) == 1 )
+  if ( *((_DWORD *)Context->Context + 134) == 1 )
   {
     Irp->IoStatus.Information = 1LL;
     if ( *(_BYTE *)(v9 + 72) )
@@ -34,7 +34,11 @@ __int64 __fastcall PropertySetTopologyNodeEnable(PIRP Irp, __int64 a2, _LIST_ENT
       }
       else
       {
-        v7 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, _LIST_ENTRY *))(v9 + 144))(Context, v9, 1LL, a3);
+        v7 = (*(__int64 (__fastcall **)(struct _KSDEVICE *, __int64, __int64, _LIST_ENTRY *))(v9 + 144))(
+               Context,
+               v9,
+               1LL,
+               a3);
         if ( v7 >= 0 )
         {
           *(_BYTE *)(v9 + 73) = a3->Flink;

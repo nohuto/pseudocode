@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<EDPNotificationHos
   EDPNotificationHost *v2; // rax
   __int64 v3; // rbx
   int CanCastTo; // edi
-  _DWORD *v5; // rdx
+  struct _GUID *v5; // rdx
   struct IUnknown *AsSite; // rax
   _DWORD *v8; // rdx
   EDPNotificationHost *v9; // [rsp+20h] [rbp-48h] BYREF

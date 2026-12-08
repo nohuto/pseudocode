@@ -95,8 +95,8 @@ __int64 __fastcall CSearchPageText::_GenerateScopeList(CSearchPageText *this, st
       if ( v6 >= 0 )
       {
         v6 = CSearchPageText::_CheckSingleSubQuery(this, ppv, v13, 0);
-        SafeRelease<IUpdatableItemSet>((__int64 *)&ppv);
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v13);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&ppv);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&v13);
       }
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
     }

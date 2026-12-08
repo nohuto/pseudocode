@@ -64,7 +64,7 @@ __int64 __fastcall CTaskContinuityActivitiesExperienceManager::RuntimeClassIniti
       v6 = 82LL;
       goto LABEL_3;
     }
-    Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 8, (__int64)this);
+    Microsoft::WRL::ComPtr<IUnknown>::operator=((IUnknown *)this + 8, (IUnknown *)this);
     v12 = 0LL;
     QueryService = a2->lpVtbl->QueryService;
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v12);
@@ -83,7 +83,7 @@ __int64 __fastcall CTaskContinuityActivitiesExperienceManager::RuntimeClassIniti
       v5 = v9;
       if ( v9 >= 0 )
       {
-        Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 36, (__int64)a2);
+        Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 36, (__int64)a2);
         v5 = 0;
         goto LABEL_12;
       }

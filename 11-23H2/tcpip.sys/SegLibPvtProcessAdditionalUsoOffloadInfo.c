@@ -7,7 +7,7 @@
  */
 
 char *__fastcall SegLibPvtProcessAdditionalUsoOffloadInfo(
-        __int64 a1,
+        _NET_BUFFER_LIST *a1,
         __int64 a2,
         _QWORD *a3,
         _WORD *a4,
@@ -25,8 +25,8 @@ char *__fastcall SegLibPvtProcessAdditionalUsoOffloadInfo(
   bool v14; // di
   char v15; // r12
   int v16; // eax
-  __int64 v17; // rax
-  __int64 v18; // rax
+  PVOID v17; // rax
+  PVOID v18; // rax
   char *result; // rax
 
   v9 = 0LL;
@@ -48,7 +48,7 @@ char *__fastcall SegLibPvtProcessAdditionalUsoOffloadInfo(
     }
     if ( (v16 & 0xFFFFFFFD) != 0 )
     {
-      v17 = *(_QWORD *)(a1 + 320);
+      v17 = a1->NetBufferListInfo[22];
       if ( v17 || (*(_WORD *)a2 & 8) != 0 )
       {
         v13 = 1;
@@ -64,11 +64,11 @@ char *__fastcall SegLibPvtProcessAdditionalUsoOffloadInfo(
       }
       else if ( !v17 )
       {
-        v18 = *(_QWORD *)(a1 + 144);
-        if ( (v18 & 0x1C) != 0 )
+        v18 = a1->NetBufferListInfo[0];
+        if ( ((unsigned __int8)v18 & 0x1C) != 0 )
         {
           v13 = 1;
-          v12 = (v18 & 2) != 0;
+          v12 = ((unsigned __int8)v18 & 2) != 0;
         }
         else
         {

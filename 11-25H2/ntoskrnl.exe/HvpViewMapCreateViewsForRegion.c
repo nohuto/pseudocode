@@ -15,10 +15,10 @@
 __int64 __fastcall HvpViewMapCreateViewsForRegion(ULONG_PTR a1, __int64 a2, __int64 a3, char a4)
 {
   PRTL_BALANCED_NODE **v4; // rbx
-  __int64 v7; // r14
+  ULONG_PTR v7; // r14
   __int64 MemoryAllocationGranularity; // rax
   __int64 v9; // rsi
-  __int64 v10; // rbx
+  LARGE_INTEGER v10; // rbx
   __int64 v11; // r14
   __int64 v12; // r13
   int View; // eax
@@ -139,18 +139,18 @@ LABEL_19:
 LABEL_8:
       __fastfail(3u);
     }
-    v10 = a2 & -MemoryAllocationGranularity;
-    if ( v9 <= a3 - v10 )
+    v10.QuadPart = a2 & -MemoryAllocationGranularity;
+    if ( v9 <= a3 - v10.QuadPart )
     {
-      v11 = v9 + v10;
-      v12 = v9 + v10;
+      v11 = v9 + v10.QuadPart;
+      v12 = v9 + v10.QuadPart;
     }
     else
     {
-      v11 = HvpDetermineFinalViewReservationEnd(v7, v10);
+      v11 = HvpDetermineFinalViewReservationEnd(v7, v10.QuadPart);
       v12 = a3;
     }
-    View = HvpViewMapCreateView(a1, (LARGE_INTEGER)v10, v11, (__int64 *)&v29);
+    View = HvpViewMapCreateView(a1, v10, v11, (__int64 *)&v29);
     v4 = v29;
     ViewRangeValid = View;
     if ( View < 0 )

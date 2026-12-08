@@ -21,7 +21,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK::FailFastIfNotOnCreationThread(this);
   if ( *((_QWORD *)this + 13) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 13);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 13);
   }
   if ( *((_QWORD *)this + 10) )
   {

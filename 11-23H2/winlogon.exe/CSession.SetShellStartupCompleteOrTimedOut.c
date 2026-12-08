@@ -17,10 +17,10 @@ void __fastcall CSession::SetShellStartupCompleteOrTimedOut(CSession *this, int 
   *((_DWORD *)this + 50) = 1;
   v2 = RtlPublishWnfStateData(WNF_SHEL_LOCK_ON_LOGON, 0LL, &Buffer, 1u, (char *)this + 88);
   if ( v2
-    && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 3u )
   {
-    WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x5Cu, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, v2);
+    WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x5Cu, (__int64)&WPP_d033b02a224336b643ae996ac6a12eb4_Traceguids, v2);
   }
 }

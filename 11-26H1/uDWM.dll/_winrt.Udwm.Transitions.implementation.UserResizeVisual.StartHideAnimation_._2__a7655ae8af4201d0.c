@@ -19,7 +19,7 @@ __int64 __fastcall winrt::Udwm::Transitions::implementation::UserResizeVisual::S
 
   if ( *a1 )
   {
-    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(a1);
+    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)a1);
   }
   return result;
 }

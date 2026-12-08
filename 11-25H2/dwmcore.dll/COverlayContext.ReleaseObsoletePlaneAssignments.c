@@ -23,7 +23,7 @@ void __fastcall COverlayContext::ReleaseObsoletePlaneAssignments(COverlayContext
   __int64 (__fastcall *v8)(CGlobalCompositionSurfaceInfo *, __int64); // rax
   __int64 v9; // rcx
   void (__fastcall *v10)(__int64, int, char); // rax
-  _BYTE v11[16]; // [rsp+20h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+20h] [rbp-28h] BYREF
 
   MonitorTransform = COverlayContext::GetMonitorTransform(this);
   v3 = *((_QWORD *)this + 1585);
@@ -57,8 +57,8 @@ void __fastcall COverlayContext::ReleaseObsoletePlaneAssignments(COverlayContext
       {
         ((void (__fastcall *)(__int64, __int64))v10)(v9, 2LL);
       }
-      COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v3, (__int64)v11, (__int64)v4 + 152);
-      (*(void (__fastcall **)(_QWORD, _BYTE *))(**(_QWORD **)this + 296LL))(*(_QWORD *)this, v11);
+      COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v3, &v11, (__int64)v4 + 152);
+      (*(void (__fastcall **)(_QWORD, _EVENT_DATA_DESCRIPTOR *))(**(_QWORD **)this + 296LL))(*(_QWORD *)this, &v11);
     }
     v3 += 392LL;
   }

@@ -294,7 +294,7 @@ LABEL_22:
           v24 = 2LL;
         }
         v25 = (volatile signed __int64 **)&v22->SelfmapLockHandle[v24];
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           _m_prefetchw(v25);
           CurrentThread = (__int64)*v25;
@@ -347,7 +347,7 @@ LABEL_22:
         v21 = (volatile signed __int32 *)(v19 + 4 * v20);
         if ( (CurrentThread & 0x3FFFFFFF) != 0 )
         {
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
             || (LOBYTE(CurrentThread) = PopHibernateInProgress, PopHibernateInProgress) )
           {
             _InterlockedAnd(v21, 0xBFFFFFFF);
@@ -364,7 +364,7 @@ LABEL_22:
           {
             KeBugCheckEx(0x10u, (ULONG_PTR)v21, 0x100uLL, 0LL, 0LL);
           }
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
             || (LOBYTE(CurrentThread) = PopHibernateInProgress, PopHibernateInProgress) )
           {
             *v21 = 0;

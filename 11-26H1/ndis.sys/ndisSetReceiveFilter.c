@@ -38,7 +38,7 @@ char __fastcall ndisSetReceiveFilter(
   char v16; // bp
   char v17; // al
   char v18; // r14
-  _BYTE *OidSourceHandle; // rax
+  struct _NDIS_OPEN_BLOCK *OidSourceHandle; // rax
   unsigned int *v20; // rbp
   __int64 v21; // rax
   __int64 v22; // rcx
@@ -92,7 +92,7 @@ char __fastcall ndisSetReceiveFilter(
   unsigned int Size; // [rsp+4Ch] [rbp-5Ch]
   unsigned int Size_4; // [rsp+50h] [rbp-58h]
   void *Src; // [rsp+58h] [rbp-50h]
-  _BYTE *v74; // [rsp+60h] [rbp-48h]
+  struct _NDIS_OPEN_BLOCK *v74; // [rsp+60h] [rbp-48h]
   struct _NDIS_MINIPORT_BLOCK *VPortByVPortId; // [rsp+68h] [rbp-40h]
   char v76; // [rsp+B0h] [rbp+8h]
 
@@ -140,8 +140,8 @@ char __fastcall ndisSetReceiveFilter(
     v18 = 0;
     goto LABEL_23;
   }
-  OidSourceHandle = ndisGetOidSourceHandle(v4);
-  if ( OidSourceHandle && *OidSourceHandle == 18 )
+  OidSourceHandle = (struct _NDIS_OPEN_BLOCK *)ndisGetOidSourceHandle(v4);
+  if ( OidSourceHandle && OidSourceHandle->Header.Type == 18 )
   {
     v74 = OidSourceHandle;
     if ( !(unsigned __int8)ndisReferenceOpenByHandle((__int64)OidSourceHandle, 0xBu) )
@@ -252,7 +252,7 @@ LABEL_50:
   {
     if ( v74 )
     {
-      if ( v74 != *((_BYTE **)ReceiveQueueByQueueId + 9) )
+      if ( v74 != *((struct _NDIS_OPEN_BLOCK **)ReceiveQueueByQueueId + 9) )
       {
         goto LABEL_50;
       }
@@ -443,7 +443,7 @@ LABEL_23:
     }
     if ( v16 )
     {
-      ndisMDereferenceOpenUnlocked((__int64)v74, 0xBu);
+      ndisMDereferenceOpenUnlocked(v74, 0xBu);
     }
     if ( v18 )
     {

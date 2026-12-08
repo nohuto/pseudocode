@@ -19,9 +19,9 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
   __int64 v6; // r14
   _QWORD *v7; // r13
   _QWORD *v8; // r12
-  _QWORD *v9; // rax
+  __int64 ***v9; // rax
   __int64 *v10; // r8
-  _QWORD *v11; // rdx
+  __int64 **i; // rdx
   _QWORD *v12; // rsi
   __int64 *v13; // r12
   __int64 v14; // rdi
@@ -37,8 +37,8 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
   __int64 v24; // rbx
   unsigned int v25; // eax
   int v26; // edx
-  unsigned __int64 i; // rcx
-  unsigned __int64 j; // rcx
+  unsigned __int64 k; // rcx
+  unsigned __int64 m; // rcx
   __int64 v29; // rcx
   unsigned __int64 v30; // r9
   unsigned __int64 v31; // rdx
@@ -48,8 +48,8 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
   __int64 v35; // rcx
   _QWORD *v36; // rbx
   __int64 v37; // rdx
-  _QWORD *v38; // rax
-  _QWORD *v39; // rdx
+  __int64 ***v38; // rax
+  __int64 **j; // rdx
   _QWORD *v40; // rcx
   __int64 v41; // rcx
   __int64 v42; // [rsp+70h] [rbp+8h] BYREF
@@ -63,20 +63,14 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
   v8 = (_QWORD *)(v6 + 48);
   if ( *(_QWORD *)(v6 + 64) )
   {
-    v9 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)this + 39, 0LL);
+    v9 = (__int64 ***)_InterlockedExchange64((volatile __int64 *)this + 39, 0LL);
     v10 = (__int64 *)((char *)this + 320);
     *((_QWORD *)this + 40) = v9;
-    v11 = (_QWORD *)*v9;
-    if ( *v9 )
+    for ( i = *v9; i; *(_DWORD *)(*((_QWORD *)this + 13) + 32LL) = 0 )
     {
-      do
-      {
-        this = (CAudioProcessor *)v11[2];
-        v11 = (_QWORD *)*v11;
-        *(_DWORD *)(*((_QWORD *)this + 13) + 12LL) = 0;
-        *(_DWORD *)(*((_QWORD *)this + 13) + 32LL) = 0;
-      }
-      while ( v11 );
+      this = (CAudioProcessor *)i[2];
+      i = (__int64 **)*i;
+      *(_DWORD *)(*((_QWORD *)this + 13) + 12LL) = 0;
     }
   }
   else
@@ -85,27 +79,21 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
     {
       return;
     }
-    v38 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)this + 39, 0LL);
+    v38 = (__int64 ***)_InterlockedExchange64((volatile __int64 *)this + 39, 0LL);
     v10 = (__int64 *)((char *)this + 320);
     *((_QWORD *)this + 40) = v38;
-    v39 = (_QWORD *)*v38;
-    if ( *v38 )
+    for ( j = *v38; j; *(_DWORD *)(*((_QWORD *)this + 13) + 32LL) = 0 )
     {
-      do
-      {
-        this = (CAudioProcessor *)v39[2];
-        v39 = (_QWORD *)*v39;
-        *(_DWORD *)(*((_QWORD *)this + 13) + 12LL) = 2;
-        *(_DWORD *)(*((_QWORD *)this + 13) + 32LL) = 0;
-      }
-      while ( v39 );
+      this = (CAudioProcessor *)j[2];
+      j = (__int64 **)*j;
+      *(_DWORD *)(*((_QWORD *)this + 13) + 12LL) = 2;
     }
   }
   _InterlockedExchange64((volatile __int64 *)v5 + 39, *v10);
   *v10 = 0LL;
   if ( *((_DWORD *)v5 + 18) )
   {
-    CAudioProcessor::SetupInputConnectionsFromEndpoints((__int64)this, (_QWORD *)(v6 + 48), v4, (__int64)a3);
+    CAudioProcessor::SetupInputConnectionsFromEndpoints((__int64)this, (_QWORD *)(v6 + 48), v4, a3);
     CAudioProcessor::BubbleInputFramesToOutput(v40, (_QWORD **)v6);
     CAudioProcessor::GetOutputEndpointBuffers(v41, (_QWORD *)(v6 + 96), (__int64)a3);
   }
@@ -204,17 +192,17 @@ LABEL_16:
           v26 = 1094930482;
         }
       }
-      for ( i = 0LL; i < *(_QWORD *)(v24 + 200); ++i )
+      for ( k = 0LL; k < *(_QWORD *)(v24 + 200); ++k )
       {
-        *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v24 + 192) + 8 * i) + 16LL) = v26;
+        *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v24 + 192) + 8 * k) + 16LL) = v26;
       }
-      for ( j = 0LL; j < *(_QWORD *)(v24 + 232); ++j )
+      for ( m = 0LL; m < *(_QWORD *)(v24 + 232); ++m )
       {
-        *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v24 + 224) + 8 * j) + 16LL) = v26;
+        *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v24 + 224) + 8 * m) + 16LL) = v26;
       }
       if ( (byte_1400D09C1 & 4) != 0 )
       {
-        McTemplateU0pq_EventWriteTransfer(j, &AudioCore_AECPUUsage, *(_QWORD *)(v24 + 16), 1);
+        McTemplateU0pq_EventWriteTransfer(m, &AudioCore_AECPUUsage, *(_QWORD *)(v24 + 16), 1);
       }
       (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD))(**(_QWORD **)(v24 + 16) + 24LL))(
         *(_QWORD *)(v24 + 16),

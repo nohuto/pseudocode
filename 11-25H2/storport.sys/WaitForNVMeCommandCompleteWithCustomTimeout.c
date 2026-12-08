@@ -20,7 +20,7 @@ __int64 __fastcall WaitForNVMeCommandCompleteWithCustomTimeout(
         char a3)
 {
   __int16 v3; // di
-  unsigned int v6; // r14d
+  __int64 v6; // r14
   __int64 v8; // rcx
   int v9; // r9d
   signed int v10; // ebx
@@ -88,7 +88,7 @@ __int64 __fastcall WaitForNVMeCommandCompleteWithCustomTimeout(
 
   HIBYTE(v3) = 0;
   v64 = 0;
-  v6 = 0;
+  LODWORD(v6) = 0;
   v61 = 0;
   v71 = 0;
   v62 = 0;
@@ -157,7 +157,7 @@ LABEL_178:
       v10 = v33 != 0 ? 0xC000042B : 0;
       v19 = v33 != 0;
       v20 = v33 == 0;
-      v6 = v33 != 0 ? 2 : 0;
+      LODWORD(v6) = v33 != 0 ? 2 : 0;
 LABEL_56:
       v61 = v19;
 LABEL_57:
@@ -507,7 +507,7 @@ LABEL_179:
       }
       goto LABEL_182;
     }
-    if ( v6 > v67 )
+    if ( (unsigned int)v6 > v67 )
     {
       v19 = 1;
       v10 = -1073741643;
@@ -515,7 +515,7 @@ LABEL_179:
       v20 = 0;
       goto LABEL_56;
     }
-    v6 += v16;
+    LODWORD(v6) = v16 + v6;
     v16 = v63;
     MicroSeconds = v63;
     if ( StorCheckDpcWatchdogTimerExpire(0xAu, 5u) )
@@ -534,7 +534,7 @@ LABEL_179:
     v10 = v18 != 0 ? 0xC000042B : 0;
     v19 = v18 != 0;
     v20 = v18 == 0;
-    LOBYTE(v6) = v18 != 0;
+    v6 = v18 != 0;
     goto LABEL_56;
   }
   if ( ((*(_DWORD *)(a2 + 4256) & 0x40) != 0 || (*(_DWORD *)(a2 + 4256) & 0x2000) != 0)
@@ -552,7 +552,7 @@ LABEL_179:
       }
     }
     v24 = v17 & *(_DWORD *)(*(_QWORD *)v21 + 4256LL);
-    StorPushRequestToDeviceQueue(*((_QWORD *)SystemArgument2 + 128), v22, (signed __int64)v21);
+    StorPushRequestToDeviceQueue(*((_QWORD *)SystemArgument2 + 128), v22, (_IRP *)v21);
     _InterlockedOr(v60, 0);
     if ( !_InterlockedCompareExchange(
             *(volatile signed __int32 **)(*((_QWORD *)SystemArgument2 + 128) + 8 * v22 + 64),
@@ -613,7 +613,7 @@ LABEL_41:
       v19 = v31 != 0;
       v61 = v31 != 0;
       v20 = v31 == 0;
-      v6 = v31 != 0 ? 6 : 0;
+      LODWORD(v6) = v31 != 0 ? 6 : 0;
       goto LABEL_58;
     }
     if ( v25 > v67 )

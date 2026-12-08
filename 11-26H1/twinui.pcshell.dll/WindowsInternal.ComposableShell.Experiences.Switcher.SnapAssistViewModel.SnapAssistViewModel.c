@@ -17,12 +17,12 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Snap
         void **a4)
 {
   int ActivationFactoryByPCWSTR; // eax
-  __int64 Instance; // rbx
-  __int64 v8; // rdi
+  struct IUnknown *Instance; // rbx
+  struct IUnknown *v8; // rdi
   __int64 v9; // rbx
   _DWORD v11[4]; // [rsp+20h] [rbp-10h] BYREF
-  __int64 v12; // [rsp+40h] [rbp+10h] BYREF
-  __int64 v13; // [rsp+58h] [rbp+28h]
+  struct IUnknown *v12; // [rsp+40h] [rbp+10h] BYREF
+  struct IUnknown *v13; // [rsp+58h] [rbp+28h]
 
   v11[0] = -522916957;
   v11[1] = 994124819;
@@ -35,12 +35,12 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Snap
                                 (void **)&v12,
                                 a4);
   __abi_ThrowIfFailed(ActivationFactoryByPCWSTR);
-  Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__ISnapAssistViewModelFactory::CreateInstance(
-               v12,
-               a2,
-               a3);
+  Instance = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISnapAssistViewModelFactory::CreateInstance(
+                                  (__int64)v12,
+                                  a2,
+                                  a3);
   v13 = Instance;
-  v8 = __abi_winrt_ptr_ctor(Instance);
+  v8 = (struct IUnknown *)__abi_winrt_ptr_ctor(Instance);
   v13 = v8;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(Instance);
   v9 = __abi_winrt_ptr_ctor(v8);

@@ -101,7 +101,7 @@ void __fastcall CcScheduleReadAheadNuma(_QWORD *Object, _DWORD *a2, unsigned int
     && (*(_DWORD *)(v12 + 152) & 1) == 0
     && (Object[10] & 0x100000) == 0
     && IoPriorityThread >= 2
-    && CcCanIWriteStreamEx(v14, v15, (__int64)Object, 0x1000000u, 0, 4, 0LL)
+    && CcCanIWriteStreamEx(v14, v15, (PFILE_OBJECT)Object, 0x1000000u, 0, 4, 0LL)
     && !*(_BYTE *)(CurrentNumaNode + 196) )
   {
     v37 = *(_QWORD *)a2;

@@ -51,7 +51,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Allocate(
   VIDMM_RECYCLE_HEAP_MGR **v13; // r14
   __int64 v14; // rcx
   __int64 v15; // r8
-  __int64 v16; // rbx
+  VIDMM_RECYCLE_HEAP_MGR **v16; // rbx
   __int64 v17; // rcx
   __int64 v18; // rcx
   __int64 v19; // r8
@@ -65,7 +65,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Allocate(
   __int64 v27; // rsi
   int v28; // eax
   VIDMM_RECYCLE_HEAP_MGR **v29; // rcx
-  __int64 v30; // rbx
+  VIDMM_RECYCLE_HEAP_MGR **v30; // rbx
   __int64 v31; // rcx
   __int64 v32; // r8
   __int64 v35; // r15
@@ -147,7 +147,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Allocate(
   __int64 v111; // r9
   int v112; // edx
   void *v113; // rax
-  char v114; // r8
+  unsigned __int8 v114; // r8
   struct VIDMM_RECYCLE_RANGE *v115; // rax
   struct VIDMM_RECYCLE_RANGE *v116; // r9
   __int64 v117; // rcx
@@ -181,44 +181,44 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Allocate(
     WdLogSingleEntry1(1LL, 592LL);
     DxgkLogInternalTriageEvent(v14, 262146LL, v15);
   }
-  v16 = (__int64)v124;
+  v16 = v124;
   KeEnterCriticalRegion();
-  if ( *(struct _KTHREAD **)(v16 + 24) == KeGetCurrentThread() )
+  if ( v16[3] == KeGetCurrentThread() )
   {
-    if ( *(int *)(v16 + 32) <= 0 )
+    if ( *((int *)v16 + 8) <= 0 )
     {
       WdLogSingleEntry1(1LL, 491LL);
       DxgkLogInternalTriageEvent(v18, 262146LL, v19);
     }
-    ++*(_DWORD *)(v16 + 32);
+    ++*((_DWORD *)v16 + 8);
   }
   else
   {
-    if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)(v16 + 8), 0) )
+    if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v16 + 1, 0) )
     {
       if ( bTracingEnabled )
       {
-        v21 = *(_DWORD *)(v16 + 36);
+        v21 = *((_DWORD *)v16 + 9);
         if ( v21 != -1 && (byte_1C0076A41 & 1) != 0 )
         {
           McTemplateK0q_EtwWriteTransfer(v17, (const EVENT_DESCRIPTOR *)"g", v20, v21);
         }
       }
-      _InterlockedIncrement64((volatile signed __int64 *)(v16 + 16));
-      ExAcquirePushLockExclusiveEx((PULONG_PTR)(v16 + 8), 0);
+      _InterlockedIncrement64((volatile signed __int64 *)v16 + 2);
+      ExAcquirePushLockExclusiveEx((PULONG_PTR)v16 + 1, 0);
     }
-    if ( *(_QWORD *)(v16 + 24) )
+    if ( v16[3] )
     {
       WdLogSingleEntry1(1LL, 515LL);
       DxgkLogInternalTriageEvent(v22, 262146LL, v23);
     }
-    if ( *(_DWORD *)(v16 + 32) )
+    if ( *((_DWORD *)v16 + 8) )
     {
       WdLogSingleEntry1(1LL, 516LL);
       DxgkLogInternalTriageEvent(v24, 262146LL, v25);
     }
-    *(_QWORD *)(v16 + 24) = KeGetCurrentThread();
-    *(_DWORD *)(v16 + 32) = 1;
+    v16[3] = KeGetCurrentThread();
+    *((_DWORD *)v16 + 8) = 1;
   }
   v26 = a9;
   LODWORD(v27) = -1073741823;
@@ -1090,21 +1090,21 @@ LABEL_187:
 LABEL_43:
   if ( v125 )
   {
-    v30 = (__int64)v124;
+    v30 = v124;
     v125 = 0;
     if ( v124[3] != KeGetCurrentThread() )
     {
       WdLogSingleEntry5(0LL, 275LL, 4LL, (__int64)v124, 0LL, 0LL);
     }
-    if ( *(int *)(v30 + 32) <= 0 )
+    if ( *((int *)v30 + 8) <= 0 )
     {
       WdLogSingleEntry1(1LL, 535LL);
       DxgkLogInternalTriageEvent(v31, 262146LL, v32);
     }
-    if ( (*(_DWORD *)(v30 + 32))-- == 1 )
+    if ( (*((_DWORD *)v30 + 8))-- == 1 )
     {
-      *(_QWORD *)(v30 + 24) = 0LL;
-      ExReleasePushLockExclusiveEx((PULONG_PTR)(v30 + 8), 0);
+      v30[3] = 0LL;
+      ExReleasePushLockExclusiveEx((PULONG_PTR)v30 + 1, 0);
     }
     KeLeaveCriticalRegion();
   }

@@ -41,7 +41,7 @@ void __fastcall SnapFlyoutHost::OnFlyoutInstanceShown(
   WindowDragInputProvider *v15; // r14
   const struct _tlgProvider_t *v16; // rax
   __int64 v17; // r14
-  void (__fastcall ***v18)(_QWORD, void *, volatile signed __int32 **); // rcx
+  void (__fastcall ***v18)(_QWORD, _QWORD *, volatile signed __int32 **); // rcx
   volatile signed __int32 *v19; // rdi
   const char *v20; // r9
   _QWORD v21[2]; // [rsp+30h] [rbp-10h] BYREF
@@ -99,11 +99,11 @@ void __fastcall SnapFlyoutHost::OnFlyoutInstanceShown(
         }
         WindowDragInputProvider::RegisterForCustomDockTargetMessages(v15);
         v17 = *((_QWORD *)this + 14);
-        v18 = *(void (__fastcall ****)(_QWORD, void *, volatile signed __int32 **))a2;
+        v18 = *(void (__fastcall ****)(_QWORD, _QWORD *, volatile signed __int32 **))a2;
         v23 = 0LL;
         if ( v18 )
         {
-          (**v18)(v18, &winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>, &v23);
+          (**v18)(v18, winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>, &v23);
           v19 = v23;
         }
         else
@@ -139,7 +139,7 @@ void __fastcall SnapFlyoutHost::OnFlyoutInstanceShown(
                + 266) = 1;
     }
     tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(&v23);
-    tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete(v12);
+    tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)v12);
   }
   tip::tip_test<XamlExplorerHostTipTests::_tip_OnLaunchedTest>::~tip_test<XamlExplorerHostTipTests::_tip_OnLaunchedTest>((__int64)v21);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v24);

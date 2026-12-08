@@ -21,7 +21,7 @@ unsigned __int64 __fastcall detail::vector_facade<CCompositionSurfaceBitmap *,de
   __int64 v3; // rbx
   unsigned __int64 v7; // rdi
   unsigned __int64 v8; // r15
-  unsigned __int64 v9; // rbx
+  __int64 v9; // rbx
   unsigned __int64 result; // rax
   void *v11; // rdi
   __int64 v12; // rbx
@@ -53,7 +53,7 @@ unsigned __int64 __fastcall detail::vector_facade<CCompositionSurfaceBitmap *,de
         ModuleFailFastForHRESULT(0x8000FFFF, retaddr);
       }
     }
-    v9 = (unsigned __int64)a1;
+    v9 = (__int64)a1;
     goto LABEL_4;
   }
   std::_Xoverflow_error((__int64)"overflow");

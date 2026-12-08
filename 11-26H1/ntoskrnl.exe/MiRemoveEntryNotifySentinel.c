@@ -52,7 +52,7 @@ unsigned __int64 __fastcall MiRemoveEntryNotifySentinel(__int64 *a1, unsigned __
     if ( v2 )
     {
       v11 = *a2;
-      RtlAvlRemoveNode(a1, (__int64)v2);
+      RtlAvlRemoveNode((struct _LIST_ENTRY *)a1, (__int64)v2);
       v2[3] = v11;
       v12 = (_QWORD **)(v2 + 4);
       v13 = (_QWORD *)*a1;
@@ -152,7 +152,7 @@ LABEL_22:
             v15 = v17;
           }
         }
-        RtlAvlInsertNodeEx(a1, (unsigned __int64)v15, v16, v2);
+        RtlAvlInsertNodeEx((LIST_ENTRY *)a1, (unsigned __int64)v15, v16, v2);
       }
     }
   }

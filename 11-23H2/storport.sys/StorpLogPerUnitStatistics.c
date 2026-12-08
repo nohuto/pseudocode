@@ -50,7 +50,7 @@ void __fastcall StorpLogPerUnitStatistics(__int64 a1, __int16 a2)
         }
         else
         {
-          IoQueueWorkItem(v5, StorpDeviceHealthWorkItemRoutine, NormalWorkQueue, v5);
+          IoQueueWorkItem(v5, (PIO_WORKITEM_ROUTINE)StorpDeviceHealthWorkItemRoutine, NormalWorkQueue, v5);
         }
       }
     }
@@ -75,7 +75,7 @@ void __fastcall StorpLogPerUnitStatistics(__int64 a1, __int16 a2)
           }
           else
           {
-            IoQueueWorkItem(v7, StorpDeviceLogPagesWorkItemRoutine, NormalWorkQueue, v7);
+            IoQueueWorkItem(v7, (PIO_WORKITEM_ROUTINE)StorpDeviceLogPagesWorkItemRoutine, NormalWorkQueue, v7);
           }
         }
       }

@@ -14,13 +14,13 @@
 
 __int64 __fastcall CFilterControl::OnItemChanged(__int64 a1, int a2, __int64 a3, int a4)
 {
-  struct IFilterCondition *v4; // rbx
+  struct IFilterCondition *lpVtbl; // rbx
   int v7; // ecx
-  BOOL v8; // ebp
+  _BOOL8 v8; // rbp
   __int64 v9; // rcx
-  struct IFilterCondition *v11; // [rsp+30h] [rbp-28h] BYREF
+  IUnknown v11; // [rsp+30h] [rbp-28h] BYREF
 
-  v4 = 0LL;
+  lpVtbl = 0LL;
   if ( !*(_DWORD *)(a1 + 140) && a4 && ((*(_BYTE *)(a3 + 36) ^ *(_BYTE *)(a3 + 32)) & 2) != 0 )
   {
     v7 = *(_DWORD *)(a3 + 32) & 2;
@@ -47,17 +47,17 @@ __int64 __fastcall CFilterControl::OnItemChanged(__int64 a1, int a2, __int64 a3,
     }
     else if ( !a2 && (*(_BYTE *)(a3 + 40) & 8) != 0 )
     {
-      v11 = 0LL;
+      v11.lpVtbl = 0LL;
       if ( v7 )
       {
-        (*(void (__fastcall **)(_QWORD, GUID *, struct IFilterCondition **))(**(_QWORD **)(a1 + 88) + 128LL))(
+        (*(void (__fastcall **)(_QWORD, GUID *, IUnknown *))(**(_QWORD **)(a1 + 88) + 128LL))(
           *(_QWORD *)(a1 + 88),
           &GUID_fca2857d_1760_4ad3_8c63_c9b602fcbaea,
           &v11);
-        v4 = v11;
+        lpVtbl = (struct IFilterCondition *)v11.lpVtbl;
       }
-      CFilterControl::OnPropCtrlInvoke((CFilterControl *)a1, v4);
-      SafeRelease<IViewSettings>((__int64 *)&v11);
+      CFilterControl::OnPropCtrlInvoke((CFilterControl *)a1, lpVtbl);
+      SafeRelease<IViewSettings>(&v11);
     }
   }
   return 0LL;

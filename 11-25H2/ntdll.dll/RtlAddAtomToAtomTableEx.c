@@ -31,7 +31,7 @@ __int64 __fastcall RtlAddAtomToAtomTableEx(__int64 a1, unsigned __int16 *a2, _WO
   unsigned int v17; // ebx
   _RTL_SRWLOCK *v18; // rdi
   __int16 v19; // dx
-  _WORD *v20; // rax
+  unsigned __int16 *v20; // rax
   NTSTATUS v21; // eax
   size_t v22; // r15
   _QWORD *Atom; // rax
@@ -45,7 +45,7 @@ __int64 __fastcall RtlAddAtomToAtomTableEx(__int64 a1, unsigned __int16 *a2, _WO
   __int64 v32; // [rsp+40h] [rbp-78h]
   __int64 *v33; // [rsp+48h] [rbp-70h]
   __int64 *j; // [rsp+50h] [rbp-68h]
-  _WORD *v35; // [rsp+58h] [rbp-60h]
+  unsigned __int16 *v35; // [rsp+58h] [rbp-60h]
   unsigned __int16 *v36; // [rsp+60h] [rbp-58h]
   UNICODE_STRING String; // [rsp+68h] [rbp-50h] BYREF
   unsigned __int16 *v38; // [rsp+78h] [rbp-40h]

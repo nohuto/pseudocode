@@ -11,10 +11,10 @@
 __int64 __fastcall IoClearAdapterCryptoEngineExtension(__int64 a1)
 {
   int v2; // edx
-  __int64 v3; // rcx
+  IRP *v3; // rcx
   _WORD *IrpExtension; // rax
 
-  if ( !IopIrpHasExtensionType(a1, 7u) )
+  if ( !IopIrpHasExtensionType((PIRP)a1, 7u) )
   {
     return 3221226021LL;
   }

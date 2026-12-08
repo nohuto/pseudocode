@@ -21,12 +21,12 @@ __int64 __fastcall CMonitor::OnSimpleVolumeChanged(CMonitor *this, float a2, __i
   int v14; // [rsp+20h] [rbp-28h]
 
   v6 = a3;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     v14 = a3;
-    WPP_SF_gd(*((_QWORD *)WPP_GLOBAL_Control + 2), v4, a3, a2, v14);
+    WPP_SF_gd(WPP_GLOBAL_Control->Logger, v4, a3, a2, v14);
   }
   v8 = (SimpleVolumeChangedContext *)operator new(0x28uLL, (const struct std::nothrow_t *)&std::nothrow);
   if ( !v8 )
@@ -53,15 +53,11 @@ LABEL_15:
   {
     LastError = (unsigned __int16)LastError | 0x80070000;
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x24u,
-      (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids,
-      LastError);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x24u, (__int64)&WPP_bd59d04cb15c3bed485848ef4f6ee602_Traceguids, LastError);
   }
 LABEL_16:
   free(v10);

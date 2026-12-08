@@ -83,7 +83,7 @@ LABEL_6:
   {
     if ( a2 )
     {
-      wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=((__int64 *)this + 7, (__int64)a2);
+      wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=((__int64 *)this + 7, (struct IMMDevice *)a2);
     }
     if ( v14 )
     {

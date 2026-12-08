@@ -29,11 +29,7 @@ __int64 __fastcall IsAppLockScreenCapable(__int64 a1, __int64 a2, char a3, _DWOR
   }
   v12.pid = 14;
   v12.fmtid = (GUID)PKEY_Tile_Flags;
-  AsUInt32With = CPropertyStoreHelperBase<IPropertyStore>::GetAsUInt32WithDefault<_tagpropertykey>(
-                   &v14,
-                   (__int64)&v12,
-                   0,
-                   &v13);
+  AsUInt32With = CPropertyStoreHelperBase<IPropertyStore>::GetAsUInt32WithDefault<_tagpropertykey>(&v14, &v12, 0, &v13);
   if ( AsUInt32With >= 0 && ((unsigned __int8)((4 * (a3 & 1)) | (4 * (a3 & 2))) & (unsigned __int8)v13) != 0 )
   {
     v12.pid = 19;
@@ -58,15 +54,11 @@ __int64 __fastcall IsAppLockScreenCapable(__int64 a1, __int64 a2, char a3, _DWOR
                        a4);
       if ( AsUInt32With < 0 )
       {
-        if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
         {
           LODWORD(v10) = AsUInt32With;
-          WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xBu,
-            &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids,
-            v8,
-            v10);
+          WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0xBu, &WPP_91dc976c038631aac4d6c5632ffa1fa1_Traceguids, v8, v10);
         }
         *a4 = 0;
       }

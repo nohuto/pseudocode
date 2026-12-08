@@ -19,15 +19,15 @@
 __int64 __fastcall GrepAngleArc(struct XDCOBJ *a1, int a2, LONG a3, int a4, unsigned int a5, unsigned int a6)
 {
   unsigned int v6; // esi
-  struct XDCOBJ *v8; // r8
+  __int64 *v8; // r8
   __int64 v9; // rcx
   __int64 v11; // rdi
   __int64 v12; // rdx
   int v13; // r14d
-  LONG v14; // r14d
+  int v14; // r14d
   LONG v15; // r12d
   LONG v16; // r13d
-  LONG v17; // r15d
+  int v17; // r15d
   int v18; // ebx
   LONG v19; // eax
   __m128 v20; // xmm7
@@ -55,7 +55,7 @@ __int64 __fastcall GrepAngleArc(struct XDCOBJ *a1, int a2, LONG a3, int a4, unsi
   POINTL **v42; // r10
   _QWORD *v43; // rdx
   ULONG v45; // ecx
-  float v46; // [rsp+58h] [rbp-B0h] BYREF
+  int v46; // [rsp+58h] [rbp-B0h] BYREF
   LONG v47; // [rsp+5Ch] [rbp-ACh] BYREF
   __int64 v48; // [rsp+60h] [rbp-A8h] BYREF
   __int64 v49; // [rsp+68h] [rbp-A0h] BYREF
@@ -69,8 +69,8 @@ __int64 __fastcall GrepAngleArc(struct XDCOBJ *a1, int a2, LONG a3, int a4, unsi
 
   v6 = 0;
   v51 = a1;
-  v46 = *(float *)&a4;
-  v8 = a1;
+  v46 = a4;
+  v8 = (__int64 *)a1;
   v47 = a2;
   v9 = *(_QWORD *)a1;
   LODWORD(v11) = 0;
@@ -86,11 +86,11 @@ LABEL_63:
   if ( (v13 & 0x1000) != 0 )
   {
     GreDCSelectBrush(v9, *(_QWORD *)(v12 + 160));
-    v8 = v51;
+    v8 = (__int64 *)v51;
   }
   if ( (v13 & 0x2000) != 0 )
   {
-    GreDCSelectPen(*(_QWORD *)v8, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v8 + 976LL) + 168LL));
+    GreDCSelectPen(*v8, *(_QWORD *)(*(_QWORD *)(*v8 + 976) + 168LL));
   }
   v14 = a3 - a4;
   v15 = v47 - a4;
@@ -100,7 +100,7 @@ LABEL_63:
   v17 = a3 + a4;
   v50.right = v16;
   v50.bottom = v17;
-  if ( v46 < 0.0 || v15 > v47 || v16 < v47 || v14 > a3 || v17 < a3 )
+  if ( v46 < 0 || v15 > v47 || v16 < v47 || v14 > a3 || v17 < a3 )
   {
     v45 = 87;
     goto LABEL_63;
@@ -162,7 +162,7 @@ LABEL_63:
   }
   v29 = v27;
   v30 = *(float *)v27.m128i_i32 - *(float *)v21.m128i_i32;
-  v46 = *(float *)v29.m128i_i32;
+  v46 = v29.m128i_i32[0];
   if ( (float)(v30 - FP_3_0) >= 0.0 || v30 == 0.0 )
   {
     vCosSin(_mm_cvtsi128_si32(v21), (float *)&v50.left, (float *)&v50.top);
@@ -210,7 +210,7 @@ LABEL_63:
     vArctan(v49, HIDWORD(v49), &v46, &v47);
     v36 = v47;
     LOBYTE(v11) = (v47 - v32) & 3;
-    if ( ((v47 - v32) & 3) == 0 && *(float *)v21.m128i_i32 > v46 )
+    if ( ((v47 - v32) & 3) == 0 && *(float *)v21.m128i_i32 > *(float *)&v46 )
     {
       LOBYTE(v11) = 3;
     }
@@ -242,7 +242,7 @@ LABEL_63:
                           (__int64)v54,
                           (float *)&v49,
                           v37,
-                          &v46,
+                          (float *)&v46,
                           (float *)&v50.left,
                           v38,
                           (unsigned int *)&v48,

@@ -54,7 +54,7 @@ __int64 __fastcall KeForceResumeProcess(__int64 a1)
       KiThawSingleThread((__int64)CurrentPrcb, (__int64)(i - 95), 1, 1);
     }
     ExReleaseSpinLockExclusiveFromDpcLevel(v5);
-    return KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
+    return KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
   }
   else
   {
@@ -71,7 +71,7 @@ __int64 __fastcall KeForceResumeProcess(__int64 a1)
         v12[5] &= v13;
         if ( v14 )
         {
-          KiRemoveSystemWorkPriorityKick(v11);
+          KiRemoveSystemWorkPriorityKick((__int64)v11);
         }
       }
     }

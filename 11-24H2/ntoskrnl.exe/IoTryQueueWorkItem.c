@@ -17,11 +17,11 @@ BOOLEAN IoTryQueueWorkItem(
   _QWORD *v6; // rax
   BOOLEAN v7; // bl
 
-  v6 = (_QWORD *)IopQueueWorkItemProlog((__int64)IoWorkItem, QueueType, (__int64)WorkerRoutine, (__int64)Context);
+  v6 = (_QWORD *)IopQueueWorkItemProlog(IoWorkItem, QueueType, (__int64)WorkerRoutine, (__int64)Context);
   v7 = ExpTryQueueWorkItem(*((PVOID **)PspSystemPartition + 2), v6, QueueType, 1);
   if ( !v7 )
   {
-    IopQueueWorkItemNotInsertedEpilog((__int64)IoWorkItem);
+    IopQueueWorkItemNotInsertedEpilog(IoWorkItem);
   }
   return v7;
 }

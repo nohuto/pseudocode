@@ -38,51 +38,51 @@
  *     <none>
  */
 
-__int64 __fastcall KiComputeThreadPriority(__int64 a1, char a2, char a3)
+__int64 __fastcall KiComputeThreadPriority(PKTHREAD a1, char a2, char a3)
 {
-  int v3; // r9d
+  int BasePriority; // r9d
   int v5; // ecx
   char v6; // cl
-  unsigned int v7; // eax
+  unsigned int PriorityFloorSummary; // eax
   int v8; // ecx
 
-  v3 = *(char *)(a1 + 563);
-  if ( v3 < 16 )
+  BasePriority = a1->BasePriority;
+  if ( BasePriority < 16 )
   {
     if ( (a2 & 1) == 0 )
     {
-      v5 = v3 + (*(_WORD *)(a1 + 518) & 0xF);
-      if ( v5 > v3 )
+      v5 = BasePriority + (a1->PriorityDecrement & 0xF);
+      if ( v5 > BasePriority )
       {
-        v3 = v5;
+        BasePriority = v5;
       }
     }
     if ( (a2 & 4) == 0 )
     {
-      v6 = *(_BYTE *)(a1 + 870) - a3;
-      if ( *(char *)(a1 + 870) <= a3 )
+      v6 = a1->DecayBoost - a3;
+      if ( a1->DecayBoost <= a3 )
       {
         v6 = 0;
       }
-      v3 += v6;
+      BasePriority += v6;
     }
-    if ( v3 >= 16 )
+    if ( BasePriority >= 16 )
     {
-      v3 = 15;
+      BasePriority = 15;
     }
-    if ( (a2 & 2) == 0 && (unsigned __int8)(*(unsigned __int16 *)(a1 + 518) >> 4) > v3 )
+    if ( (a2 & 2) == 0 && (unsigned __int8)((unsigned __int16)a1->PriorityDecrement >> 4) > BasePriority )
     {
-      v3 = (unsigned __int8)(*(unsigned __int16 *)(a1 + 518) >> 4);
+      BasePriority = (unsigned __int8)((unsigned __int16)a1->PriorityDecrement >> 4);
     }
   }
-  v7 = *(_DWORD *)(a1 + 856);
-  if ( v7 )
+  PriorityFloorSummary = a1->PriorityFloorSummary;
+  if ( PriorityFloorSummary )
   {
-    _BitScanReverse((unsigned int *)&v8, v7);
-    if ( v3 < v8 )
+    _BitScanReverse((unsigned int *)&v8, PriorityFloorSummary);
+    if ( BasePriority < v8 )
     {
       return (unsigned int)v8;
     }
   }
-  return (unsigned int)v3;
+  return (unsigned int)BasePriority;
 }

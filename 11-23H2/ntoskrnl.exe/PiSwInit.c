@@ -16,15 +16,15 @@ NTSTATUS PiSwInit()
   DWORD1(v1) = 0;
   RtlInitializeGenericTableAvl(
     &PiSwDeviceInstanceTable,
-    PiSwDeviceCompareObjects,
-    PiSwAllocateGenericTableEntry,
-    PiSwFreeGenericTableEntry,
+    (PRTL_AVL_COMPARE_ROUTINE)PiSwDeviceCompareObjects,
+    (PRTL_AVL_ALLOCATE_ROUTINE)PiSwAllocateGenericTableEntry,
+    (PRTL_AVL_FREE_ROUTINE)PiSwFreeGenericTableEntry,
     0LL);
   RtlInitializeGenericTableAvl(
     &PiSwBusRelationsTable,
     (PRTL_AVL_COMPARE_ROUTINE)PiSwBusRelationsCompareInstancePath,
-    PiSwAllocateGenericTableEntry,
-    PiSwFreeGenericTableEntry,
+    (PRTL_AVL_ALLOCATE_ROUTINE)PiSwAllocateGenericTableEntry,
+    (PRTL_AVL_FREE_ROUTINE)PiSwFreeGenericTableEntry,
     0LL);
   qword_140C5B238 = (__int64)&PiSwGlobalPdoAssociationList;
   PiSwGlobalPdoAssociationList = (__int64)&PiSwGlobalPdoAssociationList;

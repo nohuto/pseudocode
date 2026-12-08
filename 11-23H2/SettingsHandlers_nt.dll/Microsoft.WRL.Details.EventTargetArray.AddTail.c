@@ -10,7 +10,7 @@
 
 void __fastcall Microsoft::WRL::Details::EventTargetArray::AddTail(__int64 **this, struct IUnknown *a2, __int64 a3)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::operator=(this[3], (__int64)a2);
+  Microsoft::WRL::ComPtr<IUnknown>::operator=(this[3], a2);
   this[4][this[3] - this[2]] = a3;
   ++this[3];
 }

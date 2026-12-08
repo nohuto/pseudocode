@@ -13,7 +13,7 @@
  *     memset_0
  */
 
-__int64 __fastcall CAppInstanceFolder_CreateInstance(struct _GUID *a1, void **a2)
+__int64 __fastcall CAppInstanceFolder_CreateInstance(const struct _GUID *a1, void **a2)
 {
   __int64 v2; // rbx
   void *v5; // rax

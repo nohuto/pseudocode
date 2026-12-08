@@ -132,11 +132,11 @@ __int64 __fastcall DpiFdoInitializeFdo(struct _DEVICE_OBJECT *a1)
   RequiredSize = 0LL;
   ThreadHandle = 0LL;
   SymbolicLinkName = 0LL;
-  *((_QWORD *)DeviceExtension + 14) = &DpiFdoDispatchInternalIoctl;
+  *((_QWORD *)DeviceExtension + 14) = DpiFdoDispatchInternalIoctl;
   *((_QWORD *)DeviceExtension + 18) = DpiFdoDispatchSystemControl;
   v3 = 0;
-  *((_QWORD *)DeviceExtension + 44) = &DpiFdoHandleQueryInterface;
-  *((_QWORD *)DeviceExtension + 43) = &DpiFdoHandleQueryDeviceRelations;
+  *((_QWORD *)DeviceExtension + 44) = DpiFdoHandleQueryInterface;
+  *((_QWORD *)DeviceExtension + 43) = DpiFdoHandleQueryDeviceRelations;
   QueryTable.Flags = 288;
   v67 = 288;
   QueryTable.Name = L"GpuVirtualizationFlags";
@@ -267,7 +267,7 @@ LABEL_163:
     if ( DeviceExtension[480] )
     {
       MiniportInterface = DpiQueryMiniportInterface(
-                            (__int64)a1,
+                            a1,
                             (__int64)&GUID_DEVINTERFACE_MSBDD_FALLBACK,
                             56,
                             1,
@@ -381,7 +381,7 @@ LABEL_163:
     *((_DWORD *)DeviceExtension + 1042) = 64;
     KeInitializeTimer((PKTIMER)(DeviceExtension + 4304));
     KeInitializeDpc((PRKDPC)(DeviceExtension + 4368), (PKDEFERRED_ROUTINE)DpiSuspendAdapterDpc, DeviceExtension);
-    v23 = PsCreateSystemThread(&ThreadHandle, 0x1FFFFFu, 0LL, 0LL, 0LL, DpiPowerArbiterThread, a1);
+    v23 = PsCreateSystemThread(&ThreadHandle, 0x1FFFFFu, 0LL, 0LL, 0LL, (PKSTART_ROUTINE)DpiPowerArbiterThread, a1);
     LODWORD(v9) = v23;
     if ( v23 < 0 )
     {
@@ -434,7 +434,7 @@ LABEL_163:
   *((_QWORD *)DeviceExtension + 464) = DeviceExtension + 3704;
   *((_QWORD *)DeviceExtension + 463) = DeviceExtension + 3704;
   ExInitializeResourceLite((PERESOURCE)(DeviceExtension + 3928));
-  LODWORD(v9) = DpiFdoInitializeAdapterUniqueString((__int64)a1);
+  LODWORD(v9) = DpiFdoInitializeAdapterUniqueString(a1);
   if ( (int)v9 < 0 )
   {
 LABEL_162:
@@ -459,7 +459,7 @@ LABEL_162:
   if ( (unsigned int)Feature_I2CInterface_V2__private_IsEnabledDeviceUsageNoInline() )
   {
     v25 = DpiQueryMiniportInterface(
-            (__int64)a1,
+            a1,
             (__int64)&GUID_DEVINTERFACE_I2C_VERSION_2,
             56,
             2,
@@ -492,7 +492,7 @@ LABEL_162:
   if ( !(unsigned int)Feature_I2CInterface_V2__private_IsEnabledDeviceUsageNoInline() || v25 < 0 )
   {
     DpiQueryMiniportInterface(
-      (__int64)a1,
+      a1,
       (__int64)&GUID_DEVINTERFACE_I2C,
       48,
       1,
@@ -506,7 +506,7 @@ LABEL_162:
   {
     v27 = DeviceExtension + 5904;
     if ( (int)DpiQueryMiniportInterface(
-                (__int64)a1,
+                a1,
                 (__int64)&GUID_WDDM_INTERFACE_DISPLAYMUX_2,
                 128,
                 2,
@@ -597,7 +597,7 @@ LABEL_91:
   {
     v37 = DeviceExtension + 6408;
     if ( (int)DpiQueryMiniportInterface(
-                (__int64)a1,
+                a1,
                 (__int64)&GUID_WDDM_INTERFACE_DISPLAY_CORE,
                 40,
                 1,
@@ -620,7 +620,7 @@ LABEL_91:
   {
     v27 = DeviceExtension + 3160;
     if ( (int)DpiQueryMiniportInterface(
-                (__int64)a1,
+                a1,
                 (__int64)&GUID_DEVINTERFACE_OPM_3,
                 128,
                 4,
@@ -650,7 +650,7 @@ LABEL_91:
       goto LABEL_123;
     }
     if ( (int)DpiQueryMiniportInterface(
-                (__int64)a1,
+                a1,
                 (__int64)&GUID_DEVINTERFACE_OPM_2,
                 112,
                 3,
@@ -681,7 +681,7 @@ LABEL_123:
       goto LABEL_142;
     }
     if ( (int)DpiQueryMiniportInterface(
-                (__int64)a1,
+                a1,
                 (__int64)&GUID_DEVINTERFACE_OPM_2_JTP,
                 120,
                 2,
@@ -689,7 +689,7 @@ LABEL_123:
                 (unsigned __int64)(DeviceExtension + 3160)) < 0 )
     {
       if ( (int)DpiQueryMiniportInterface(
-                  (__int64)a1,
+                  a1,
                   (__int64)&GUID_DEVINTERFACE_OPM,
                   104,
                   1,
@@ -731,7 +731,7 @@ LABEL_142:
   {
     v27 = DeviceExtension + 3288;
     if ( (int)DpiQueryMiniportInterface(
-                (__int64)a1,
+                a1,
                 (__int64)&GUID_DEVINTERFACE_MIRACAST_DISPLAY,
                 64,
                 1,
@@ -760,11 +760,11 @@ LABEL_142:
   }
   if ( DeviceExtension[1158] )
   {
-    *((_QWORD *)DeviceExtension + 13) = &DpiFdoDispatchCreate;
-    *((_QWORD *)DeviceExtension + 12) = &DpiFdoDispatchCleanupAndClose;
+    *((_QWORD *)DeviceExtension + 13) = DpiFdoDispatchCreate;
+    *((_QWORD *)DeviceExtension + 12) = DpiFdoDispatchCleanupAndClose;
   }
   DpiBrightnessInitialize(a1);
-  LODWORD(v9) = DpiInitializeBlockList((__int64)a1);
+  LODWORD(v9) = DpiInitializeBlockList(a1);
 LABEL_160:
   if ( (int)v9 >= 0 )
   {
@@ -778,7 +778,7 @@ LABEL_160:
 LABEL_164:
   if ( *((_QWORD *)DeviceExtension + 508) )
   {
-    DpiRequestIoPowerState((__int64)a1, 7, v11, 0, 0LL);
+    DpiRequestIoPowerState(a1, 7, v11, 0, 0LL);
   }
   if ( v8 == 1 )
   {

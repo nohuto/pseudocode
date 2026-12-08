@@ -26,14 +26,14 @@ __int64 PspGetNewSessionId()
   unsigned int *v9; // rsi
 
   CurrentThread = KeGetCurrentThread();
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   ClearBitsAndSet = RtlFindClearBitsAndSet(&PspSessionIdBitmap, 1u, 0);
   v2 = -1;
   v3 = ClearBitsAndSet;
   if ( ClearBitsAndSet != -1 )
   {
 LABEL_10:
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     return v3;
   }
   if ( PspSessionIdBitmap.SizeOfBitMap + 128 > PspSessionIdBitmap.SizeOfBitMap )

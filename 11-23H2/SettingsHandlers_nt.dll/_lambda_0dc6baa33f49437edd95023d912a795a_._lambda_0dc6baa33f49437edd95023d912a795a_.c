@@ -13,7 +13,7 @@ _lambda_0dc6baa33f49437edd95023d912a795a_ *__fastcall _lambda_0dc6baa33f49437edd
   __int64 v4; // rax
 
   *(_QWORD *)this = *(_QWORD *)a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)this);
   *((_QWORD *)this + 1) = *((_QWORD *)a2 + 1);
   *((_QWORD *)this + 2) = 0LL;
   *((_QWORD *)this + 3) = 0LL;

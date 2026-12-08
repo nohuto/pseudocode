@@ -18,12 +18,12 @@ __int64 __fastcall DpiFdoHandleQueryThermalInterface(_QWORD *Object, __int16 a2,
   int v11; // [rsp+20h] [rbp-50h]
   __int128 Src; // [rsp+30h] [rbp-40h] BYREF
   __int128 v13; // [rsp+40h] [rbp-30h]
-  _QWORD v14[3]; // [rsp+50h] [rbp-20h] BYREF
+  _QWORD v14[4]; // [rsp+50h] [rbp-20h] BYREF
 
   v4 = Object[8];
   Src = 0LL;
   v13 = 0LL;
-  memset(v14, 0, sizeof(v14));
+  memset(v14, 0, 24);
   if ( a3 != 1 )
   {
     WdLogSingleEntry1(3LL, 0LL);
@@ -42,10 +42,10 @@ __int64 __fastcall DpiFdoHandleQueryThermalInterface(_QWORD *Object, __int16 a2,
   ExAcquireResourceSharedLite(*(PERESOURCE *)(v4 + 168), 1u);
   if ( *(_QWORD *)(v4 + 4880) )
   {
-    goto LABEL_19;
+    goto LABEL_20;
   }
   MiniportInterface = DpiQueryMiniportInterface(
-                        (__int64)Object,
+                        (struct _DEVICE_OBJECT *)Object,
                         (__int128 *)&GUID_THERMAL_COOLING_INTERFACE,
                         a2,
                         1,
@@ -53,14 +53,14 @@ __int64 __fastcall DpiFdoHandleQueryThermalInterface(_QWORD *Object, __int16 a2,
                         (__int64)&Src);
   if ( MiniportInterface < 0 )
   {
-LABEL_16:
+LABEL_17:
     if ( *(_BYTE *)(v4 + 484) )
     {
       DpiEnableD3Requests(*(_QWORD *)(v4 + 24));
     }
-    goto LABEL_26;
+    goto LABEL_27;
   }
-  if ( *(_OWORD *)&v14[1] != 0LL )
+  if ( v14[1] || v14[2] )
   {
     Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x40uLL, 'trpD');
     *(_QWORD *)(v4 + 4880) = Pool2;
@@ -73,16 +73,16 @@ LABEL_16:
         (*((void (__fastcall **)(_QWORD))&v13 + 1))(*((_QWORD *)&Src + 1));
         Src = 0LL;
         v13 = 0LL;
-        memset(v14, 0, sizeof(v14));
+        memset(v14, 0, 24);
       }
-      goto LABEL_16;
+      goto LABEL_17;
     }
     *Pool2 = 0;
     *(_BYTE *)(*(_QWORD *)(v4 + 4880) + 1LL) = 0;
     *(_BYTE *)(*(_QWORD *)(v4 + 4880) + 2LL) = 0;
     *(_DWORD *)(*(_QWORD *)(v4 + 4880) + 4LL) = 100;
     memmove((void *)(*(_QWORD *)(v4 + 4880) + 8LL), &Src, 0x38uLL);
-LABEL_19:
+LABEL_20:
     memmove(a4, &unk_1C013FDD0, 0x38uLL);
     a4[1] = Object;
     if ( !*(_QWORD *)(*(_QWORD *)(v4 + 4880) + 48LL) )
@@ -99,7 +99,7 @@ LABEL_19:
       DpiEnableD3Requests(*(_QWORD *)(v4 + 24));
     }
     MiniportInterface = 0;
-    goto LABEL_26;
+    goto LABEL_27;
   }
   WdLogSingleEntry1(3LL, 0LL);
   if ( *(_BYTE *)(v4 + 484) )
@@ -107,7 +107,7 @@ LABEL_19:
     DpiEnableD3Requests(*(_QWORD *)(v4 + 24));
   }
   MiniportInterface = -1073741637;
-LABEL_26:
+LABEL_27:
   ExReleaseResourceLite(*(PERESOURCE *)(v4 + 168));
   KeLeaveCriticalRegion();
   return (unsigned int)MiniportInterface;

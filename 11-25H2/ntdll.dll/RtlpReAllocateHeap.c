@@ -33,7 +33,7 @@ char *__fastcall RtlpReAllocateHeap(unsigned __int64 a1, int a2, char *a3, SIZE_
   unsigned __int64 v8; // r8
   __int64 v9; // rax
   int v10; // eax
-  __int64 v11; // rax
+  SIZE_T v11; // rax
   unsigned __int64 v12; // rax
   _DWORD *v13; // r8
   __int64 **v14; // rcx
@@ -44,18 +44,18 @@ char *__fastcall RtlpReAllocateHeap(unsigned __int64 a1, int a2, char *a3, SIZE_
   unsigned __int64 v19; // rcx
   char v20; // cl
   char *v21; // r13
-  unsigned __int64 v22; // rdi
+  SIZE_T v22; // rdi
   __int64 v23; // r8
-  unsigned __int64 v24; // rdx
+  SIZE_T v24; // rdx
   __int64 v25; // rcx
   unsigned __int16 v26; // ax
   unsigned __int64 v27; // rdi
-  size_t v28; // rcx
+  SIZE_T v28; // rcx
   __int16 *v29; // rax
   char v30; // r9
   __int64 v31; // rdi
   int v32; // ecx
-  __int64 v33; // rdx
+  unsigned __int64 v33; // rdx
   _OWORD *ExtraStuffPointer; // rdx
   __int64 v35; // rax
   __int64 v36; // rdx
@@ -79,7 +79,7 @@ char *__fastcall RtlpReAllocateHeap(unsigned __int64 a1, int a2, char *a3, SIZE_
   char v55; // [rsp+40h] [rbp-128h]
   unsigned __int64 v56; // [rsp+48h] [rbp-120h]
   unsigned __int64 v57; // [rsp+50h] [rbp-118h]
-  unsigned __int64 v58; // [rsp+58h] [rbp-110h]
+  SIZE_T v58; // [rsp+58h] [rbp-110h]
   __int64 v59; // [rsp+58h] [rbp-110h]
   unsigned __int64 v60; // [rsp+60h] [rbp-108h]
   unsigned __int64 v61; // [rsp+68h] [rbp-100h]
@@ -93,13 +93,13 @@ char *__fastcall RtlpReAllocateHeap(unsigned __int64 a1, int a2, char *a3, SIZE_
   unsigned __int64 v69; // [rsp+B8h] [rbp-B0h]
   PVOID v70; // [rsp+C0h] [rbp-A8h] BYREF
   _WORD *v71; // [rsp+C8h] [rbp-A0h]
-  unsigned __int64 v72; // [rsp+D0h] [rbp-98h]
-  unsigned __int64 v73; // [rsp+D8h] [rbp-90h]
-  __int64 v74; // [rsp+E0h] [rbp-88h]
+  SIZE_T v72; // [rsp+D0h] [rbp-98h]
+  SIZE_T v73; // [rsp+D8h] [rbp-90h]
+  char *v74; // [rsp+E0h] [rbp-88h]
   unsigned int NtGlobalFlag; // [rsp+E8h] [rbp-80h]
   unsigned int v76; // [rsp+ECh] [rbp-7Ch]
   __int64 v77; // [rsp+F0h] [rbp-78h]
-  __int64 v78; // [rsp+F8h] [rbp-70h]
+  unsigned __int64 v78; // [rsp+F8h] [rbp-70h]
   __int128 v79; // [rsp+100h] [rbp-68h]
   __int128 v80; // [rsp+110h] [rbp-58h]
   _OWORD *v81; // [rsp+120h] [rbp-48h]
@@ -677,7 +677,7 @@ LABEL_98:
     memmove(v21, Src, v28);
     RtlFreeHeap((HANDLE)a1, Flagsa, Src);
 LABEL_68:
-    v74 = (__int64)Src;
+    v74 = Src;
     Src = v21;
     goto LABEL_150;
   }
@@ -702,7 +702,7 @@ LABEL_150:
   }
   if ( *v41 && (NtCurrentPeb()->TracingFlags & 1) != 0 && Src && (Flagsa & 0x800000) == 0 )
   {
-    RtlpLogHeapReallocateEvent(a1, (__int64)Src, v74, v58, a4, 3);
+    RtlpLogHeapReallocateEvent(a1, (__int64)Src, (__int64)v74, v58, a4, 3);
   }
   return Src;
 }

@@ -25,9 +25,9 @@ __int64 __fastcall SystemEffectDescriptor::GetSupportedProcessingModes(__int64 a
   __int64 v11; // rcx
   __int64 v13; // rdx
   int i; // ebp
-  __int64 *v15; // rax
+  struct _GUID **v15; // rax
   _QWORD *v16; // rax
-  __int64 *v17; // rax
+  struct _GUID **v17; // rax
   _OWORD *v18; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
@@ -46,17 +46,19 @@ __int64 __fastcall SystemEffectDescriptor::GetSupportedProcessingModes(__int64 a
                             + 8LL);
               ++i )
         {
-          v15 = (__int64 *)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
-                             a1 + 32,
-                             v5);
+          v15 = (struct _GUID **)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
+                                   a1 + 32,
+                                   v5);
           v16 = (_QWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](*v15, i);
           if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find((__int64 *)a2, v16) == -1 )
           {
-            v17 = (__int64 *)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
-                               a1 + 32,
-                               v5);
+            v17 = (struct _GUID **)ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::operator[](
+                                     a1 + 32,
+                                     v5);
             v18 = (_OWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](*v17, i);
-            if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(a2, v18) )
+            if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
+                                  (struct _GUID *)a2,
+                                  v18) )
             {
               v13 = 582LL;
 LABEL_20:
@@ -112,7 +114,9 @@ LABEL_20:
         if ( v9 == -1 )
         {
 LABEL_14:
-          if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(a2, (_OWORD *)v8) )
+          if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(
+                                (struct _GUID *)a2,
+                                (_OWORD *)v8) )
           {
             v13 = 594LL;
             goto LABEL_20;

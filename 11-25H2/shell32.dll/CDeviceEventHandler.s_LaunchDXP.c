@@ -60,9 +60,10 @@ __int64 __fastcall CDeviceEventHandler::s_LaunchDXP(
       v12 = 2;
       if ( _DXPDeviceHasDefaultHandler(a1) )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
-          WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Cu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
+          WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Cu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
         }
         *a5 = 1;
       }
@@ -84,26 +85,20 @@ __int64 __fastcall CDeviceEventHandler::s_LaunchDXP(
         {
           v13 = (*(__int64 (__fastcall **)(struct ITrustedComponentForegroundControl *))(*(_QWORD *)g_pAutoPlayForegroundControl
                                                                                        + 32LL))(g_pAutoPlayForegroundControl);
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
           {
-            WPP_SF_d(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x1Du,
-              (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-              v13);
+            WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Du, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, v13);
           }
         }
       }
       LeaveCriticalSection(&g_csAutoPlayForegroundControl);
       if ( v10 >= 0 )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x1Eu,
-            (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids,
-            v12);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Eu, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids, v12);
         }
         v10 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *))(*(_QWORD *)v15 + 72LL))(v15, v12, &GUID_NULL);
         if ( v10 >= 0 )

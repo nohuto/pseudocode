@@ -27,7 +27,7 @@ __int64 __fastcall CDefView::NavigateToIDList(CDefView *this, const ITEMIDLIST *
   struct IUnknown *v9; // rbx
   struct IUnknown *v10; // rcx
   HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
-  HRESULT v12; // ebx
+  int v12; // ebx
   struct IUnknown *v13; // rcx
   HRESULT (__stdcall *v14)(IUnknown *, const IID *const, void **); // rax
   __int64 v15; // rcx
@@ -110,7 +110,7 @@ __int64 __fastcall CDefView::NavigateToIDList(CDefView *this, const ITEMIDLIST *
     {
       return (unsigned int)-2147024882;
     }
-    SafeRelease<IViewSettings>((__int64 *)this + 96);
+    SafeRelease<IViewSettings>((IUnknown *)this + 96);
     v12 = SHCreateItemFromIDList(a2, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)this + 96);
     if ( v12 >= 0 )
     {

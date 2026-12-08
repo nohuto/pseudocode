@@ -28,7 +28,7 @@ __int64 __fastcall VIDMM_PROCESS::MapHostAddressesToGuest(
   int v15; // eax
   __int64 v16; // rax
   _RTL_BALANCED_NODE *v17; // r15
-  __int64 v18; // r14
+  unsigned __int64 v18; // r14
   __int64 v20; // rcx
   __int64 v21; // r8
   unsigned __int64 v22; // [rsp+80h] [rbp+8h] BYREF

@@ -32,7 +32,7 @@
 
 _DWORD *__fastcall xxxDrawMenuItem(Gre::Base *a1, int a2, __int64 **a3, __int64 a4, char a5, __int64 a6)
 {
-  __int64 v9; // rcx
+  __int64 *v9; // rcx
   unsigned int v10; // ebx
   int v12; // r8d
   int v13; // r12d
@@ -42,9 +42,9 @@ _DWORD *__fastcall xxxDrawMenuItem(Gre::Base *a1, int a2, __int64 **a3, __int64 
   __int64 DPIServerInfoForDpi; // rbx
   struct HOBJ__ **DPIMETRICSForDpi; // rax
   int v19; // edx
-  __int64 v20; // rcx
+  __int64 *v20; // rcx
   _DWORD *result; // rax
-  __int64 v22; // rcx
+  __int64 *v22; // rcx
   __int64 v23; // rdi
   int v24; // ebx
   UINT DpiForSystem; // eax
@@ -66,8 +66,8 @@ _DWORD *__fastcall xxxDrawMenuItem(Gre::Base *a1, int a2, __int64 **a3, __int64 
   _DWORD *v41; // rcx
   unsigned int v42; // ebx
   int v43; // r15d
-  __int64 v44; // rcx
-  __int64 v45; // rcx
+  __int64 *v44; // rcx
+  __int64 *v45; // rcx
   int v46; // eax
   int v47; // [rsp+20h] [rbp-A8h]
   int v48; // [rsp+50h] [rbp-78h]
@@ -81,13 +81,13 @@ _DWORD *__fastcall xxxDrawMenuItem(Gre::Base *a1, int a2, __int64 **a3, __int64 
   v48 = 0;
   v50 = 0LL;
   v54 = 0;
-  v9 = (__int64)a3[2];
+  v9 = a3[2];
   v10 = (unsigned int)gpdwCPUserPreferencesMask & 0x80020000;
   if ( !v9 )
   {
-    v9 = **a3;
+    v9 = (__int64 *)**a3;
   }
-  v49 = MNIsOwnerDrawItem(v9, (_DWORD **)a4);
+  v49 = MNIsOwnerDrawItem((__int64)v9, (_DWORD **)a4);
   if ( v10 == v12 )
   {
     if ( (unsigned int)MNDrawHilite((__int64)a3, a4) || (v13 = 0, (*(_DWORD *)(*(_QWORD *)a4 + 4LL) & 0x10000100) != 0) )
@@ -133,22 +133,22 @@ _DWORD *__fastcall xxxDrawMenuItem(Gre::Base *a1, int a2, __int64 **a3, __int64 
     }
     GreSetBkColor((__int64)a1, v19);
     xxxSendMenuDrawItemMessage((__int64)a1, (a5 & 1) + 1, a3, a4, 0, 0, a6);
-    v20 = (__int64)a3[2];
+    v20 = a3[2];
     if ( !v20 )
     {
-      v20 = **a3;
+      v20 = (__int64 *)**a3;
     }
-    result = (_DWORD *)MNGetpItemIndex(v20, a4);
+    result = (_DWORD *)MNGetpItemIndex((__int64)v20, a4);
     if ( (_DWORD)result != -1 )
     {
       if ( (*(_DWORD *)(*(_QWORD *)(**a3 + 40) + 40LL) & 1) != 0 && *(_QWORD *)(a4 + 16) )
       {
-        v22 = (__int64)a3[2];
+        v22 = a3[2];
         if ( !v22 )
         {
-          v22 = **a3;
+          v22 = (__int64 *)**a3;
         }
-        if ( !(unsigned int)MNIsUAHMenu(v22) )
+        if ( !(unsigned int)MNIsUAHMenu((__int64)v22) )
         {
           v23 = v13 ? *(_QWORD *)(gpsi + 4808LL) : *(_QWORD *)(gpsi + 4752LL);
           v24 = (**(_DWORD **)a4 & 0x2000) != 0 ? 0x1E : 0;
@@ -303,13 +303,13 @@ LABEL_60:
     v43 = 0;
   }
   GreSelectBrush((__int64)a1, v37);
-  v44 = (__int64)a3[2];
+  v44 = a3[2];
   v51[1] = a4;
   if ( !v44 )
   {
-    v44 = **a3;
+    v44 = (__int64 *)**a3;
   }
-  v51[0] = v44;
+  v51[0] = (__int64)v44;
   xxxDrawState(
     a1,
     v37,
@@ -319,12 +319,12 @@ LABEL_60:
     *(_DWORD *)(*(_QWORD *)a4 + 72LL),
     *(_DWORD *)(*(_QWORD *)a4 + 76LL),
     v54);
-  v45 = (__int64)a3[2];
+  v45 = a3[2];
   if ( !v45 )
   {
-    v45 = **a3;
+    v45 = (__int64 *)**a3;
   }
-  result = (_DWORD *)MNGetpItemIndex(v45, a4);
+  result = (_DWORD *)MNGetpItemIndex((__int64)v45, a4);
   if ( (_DWORD)result != -1 )
   {
     if ( v42 != -2147352576 )

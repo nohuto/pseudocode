@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall DrvIsDisplayStateCurrent(__int64 a1, _DWORD *a2)
+__int64 __fastcall DrvIsDisplayStateCurrent(__int64 a1, struct _GUID *a2)
 {
   int v3; // ebx
   __int64 SessionState; // rax
@@ -19,10 +19,10 @@ __int64 __fastcall DrvIsDisplayStateCurrent(__int64 a1, _DWORD *a2)
   SessionState = W32GetSessionState(a1);
   v5 = 0;
   v6 = *(_QWORD *)(SessionState + 88);
-  if ( !v3 || *a2 == *(_DWORD *)(*(_QWORD *)(v6 + 1856) + 1573008LL) )
+  if ( !v3 || a2->Data1 == *(_DWORD *)(*(_QWORD *)(v6 + 1856) + 1573008LL) )
   {
     v7 = *(_QWORD *)(v6 + 1856);
-    if ( a2[1] == *(_DWORD *)(v7 + 1573032) && a2[2] == *(_DWORD *)(v7 + 1573024) )
+    if ( *(_DWORD *)&a2->Data2 == *(_DWORD *)(v7 + 1573032) && *(_DWORD *)a2->Data4 == *(_DWORD *)(v7 + 1573024) )
     {
       return 1;
     }

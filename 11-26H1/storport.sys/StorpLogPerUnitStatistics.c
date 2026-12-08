@@ -17,9 +17,9 @@ void __fastcall StorpLogPerUnitStatistics(__int64 a1, __int16 a2)
 {
   __int16 v4; // bp
   __int16 v5; // r14
-  PIO_WORKITEM WorkItem; // rax
+  _IRP *WorkItem; // rax
   _IO_WORKITEM *v7; // rsi
-  PIO_WORKITEM v8; // rax
+  _IRP *v8; // rax
   _IO_WORKITEM *v9; // rdi
 
   if ( (a2 & 4) != 0 )
@@ -44,17 +44,17 @@ void __fastcall StorpLogPerUnitStatistics(__int64 a1, __int16 a2)
   {
     if ( RaidUnitDeviceHealthTelemetrySupported(a1) )
     {
-      WorkItem = IoAllocateWorkItem(*(PDEVICE_OBJECT *)(a1 + 8));
-      v7 = WorkItem;
+      WorkItem = (_IRP *)IoAllocateWorkItem(*(PDEVICE_OBJECT *)(a1 + 8));
+      v7 = (_IO_WORKITEM *)WorkItem;
       if ( WorkItem )
       {
-        if ( (int)RaUnitAcquireRemoveLock(a1, (__int64)WorkItem, 0) < 0 )
+        if ( (int)RaUnitAcquireRemoveLock(a1, WorkItem, 0) < 0 )
         {
           IoFreeWorkItem(v7);
         }
         else
         {
-          IoQueueWorkItem(v7, StorpDeviceHealthWorkItemRoutine, NormalWorkQueue, v7);
+          IoQueueWorkItem(v7, (PIO_WORKITEM_ROUTINE)StorpDeviceHealthWorkItemRoutine, NormalWorkQueue, v7);
         }
       }
     }
@@ -69,17 +69,17 @@ void __fastcall StorpLogPerUnitStatistics(__int64 a1, __int16 a2)
     {
       if ( *(_DWORD *)(a1 + 56) == 1 && *(_DWORD *)(a1 + 3432) == 17 )
       {
-        v8 = IoAllocateWorkItem(*(PDEVICE_OBJECT *)(a1 + 8));
-        v9 = v8;
+        v8 = (_IRP *)IoAllocateWorkItem(*(PDEVICE_OBJECT *)(a1 + 8));
+        v9 = (_IO_WORKITEM *)v8;
         if ( v8 )
         {
-          if ( (int)RaUnitAcquireRemoveLock(a1, (__int64)v8, 0) < 0 )
+          if ( (int)RaUnitAcquireRemoveLock(a1, v8, 0) < 0 )
           {
             IoFreeWorkItem(v9);
           }
           else
           {
-            IoQueueWorkItem(v9, StorpDeviceLogPagesWorkItemRoutine, NormalWorkQueue, v9);
+            IoQueueWorkItem(v9, (PIO_WORKITEM_ROUTINE)StorpDeviceLogPagesWorkItemRoutine, NormalWorkQueue, v9);
           }
         }
       }

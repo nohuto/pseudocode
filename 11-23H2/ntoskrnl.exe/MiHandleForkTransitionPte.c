@@ -61,15 +61,15 @@ __int64 __fastcall MiHandleForkTransitionPte(
   __int64 v25; // rdx
   unsigned __int64 v26; // rdi
   __int64 v27; // r12
-  __int64 v28; // r12
+  _MMSUPPORT_FULL *v28; // r12
   signed __int32 v29; // eax
   unsigned int v30; // ebp
-  __int64 Page; // rax
+  ULONG_PTR Page; // rax
   unsigned __int8 v32; // bl
   volatile signed __int64 *v33; // rsi
   LONG *v34; // rdi
   KIRQL v35; // al
-  __int64 v36; // rax
+  ULONG_PTR v36; // rax
   __int64 v37; // rdi
   int v38; // r15d
   int v39; // edx
@@ -94,7 +94,7 @@ __int64 __fastcall MiHandleForkTransitionPte(
   int v58; // [rsp+40h] [rbp-78h]
   __int64 v59; // [rsp+48h] [rbp-70h] BYREF
   volatile signed __int64 *v60; // [rsp+50h] [rbp-68h]
-  __int128 v61; // [rsp+58h] [rbp-60h] BYREF
+  LIST_ENTRY v61; // [rsp+58h] [rbp-60h] BYREF
   __int64 v62; // [rsp+68h] [rbp-50h]
   __int64 v63; // [rsp+70h] [rbp-48h]
   int v65; // [rsp+C8h] [rbp+10h]
@@ -150,7 +150,7 @@ LABEL_17:
     {
       break;
     }
-    v28 = a1 + 1664;
+    v28 = (_MMSUPPORT_FULL *)(a1 + 1664);
     v58 = *(unsigned __int8 *)(v23 + 34) >> 6;
     if ( *a8 != -1LL )
     {
@@ -182,12 +182,12 @@ LABEL_17:
       goto LABEL_17;
     }
     _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-    MiInitializePageColorBase(v28, v25, (__int64)&v61);
-    v29 = _InterlockedExchangeAdd((volatile signed __int32 *)v61, 1u);
-    v30 = HIDWORD(v61) | v29 & DWORD2(v61);
+    MiInitializePageColorBase((__int64)v28, v25, &v61);
+    v29 = _InterlockedExchangeAdd((volatile signed __int32 *)v61.Flink, 1u);
+    v30 = HIDWORD(v61.Blink) | v29 & (__int64)v61.Blink;
     Page = MiGetPage((__int64)v60, v30, 0);
     *a8 = Page;
-    if ( Page == -1 )
+    if ( Page == -1LL )
     {
       v32 = a10;
       v33 = v60;
@@ -204,7 +204,7 @@ LABEL_17:
         v36 = MiGetPage((__int64)v33, v30, 0);
         *a8 = v36;
       }
-      while ( v36 == -1 );
+      while ( v36 == -1LL );
       v16 = v63;
       v12 = a5;
       a10 = v32;
@@ -370,7 +370,7 @@ LABEL_67:
   {
     MiWritePteShadow((__int64)a4);
   }
-  MiLockAndDecrementShareCount(48 * v66 - 0x220000000000LL, 0);
+  MiLockAndDecrementShareCount((struct _KTHREAD *)(48 * v66 - 0x220000000000LL), 0);
   _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 1272), 0xFFFFFFFFFFFFFFFFuLL);
   return 2LL;
 }

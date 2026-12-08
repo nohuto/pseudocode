@@ -48,7 +48,7 @@ __int64 __fastcall CmpReplicateKeyToVirtual(ULONG_PTR BugCheckParameter2, __int6
   memset(v27, 0, sizeof(v27));
   if ( CmpTraceRoutine )
   {
-    EtwGetKernelTraceTimestamp(v27, 0x20000LL);
+    EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v27, 0x20000u);
   }
   v25 = 0LL;
   P = 0LL;
@@ -76,7 +76,7 @@ LABEL_29:
   VirtualStoreRoot = CmRealKCBToVirtualPath(BugCheckParameter2, 0LL, a2, &DestinationString);
   if ( VirtualStoreRoot >= 0 )
   {
-    if ( (int)CmpBuildVirtualReplicationStack(BugCheckParameter2, (__int64)&DestinationString, &v21, &P) >= 0 )
+    if ( (int)CmpBuildVirtualReplicationStack(BugCheckParameter2, &DestinationString, &v21, &P) >= 0 )
     {
       v10 = v21;
       v11 = (char *)P;

@@ -194,7 +194,7 @@ void __fastcall ndisAttachFilter(struct _NDIS_MINIPORT_BLOCK *a1, struct NDIS_BI
     if ( ndisMDoesMiniportNeedCoNdisNdProxy(m_miniport) )
     {
       ndisBindEnumerateProtocolDrivers(
-        (void (__fastcall *)(__int64, __int64 *))lambda_1b37a015b038c0fb9460a3d4ca11395f_::_lambda_invoker_cdecl_,
+        lambda_1b37a015b038c0fb9460a3d4ca11395f_::_lambda_invoker_cdecl_,
         (__int64)m_miniport);
     }
     Ndis::BindRules::ReEnableTemporaryUnbind((Ndis::BindRules *)&m_miniport->Bindings, v20);

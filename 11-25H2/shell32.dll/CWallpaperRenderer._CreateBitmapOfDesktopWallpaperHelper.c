@@ -12,7 +12,7 @@
 bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
         CWallpaperRenderer *this,
         HBITMAP a2,
-        struct tagRECT *a3,
+        const struct tagRECT *a3,
         HBITMAP *a4)
 {
   bool v6; // r13
@@ -53,7 +53,7 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
   HGDIOBJ h; // [rsp+58h] [rbp-41h] BYREF
   HGDIOBJ v43; // [rsp+60h] [rbp-39h]
   HGDIOBJ v44; // [rsp+68h] [rbp-31h]
-  RECT pv[2]; // [rsp+70h] [rbp-29h] BYREF
+  RECT pv; // [rsp+70h] [rbp-29h] BYREF
   RECT rc; // [rsp+90h] [rbp-9h] BYREF
 
   v43 = a4;
@@ -77,12 +77,12 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
     v44 = SelectObject(CompatibleDC, h);
     if ( v44 )
     {
-      memset(pv, 0, sizeof(pv));
-      if ( GetObjectW(h, 32, pv) == 32 )
+      memset(&pv, 0, 32);
+      if ( GetObjectW(h, 32, &pv) == 32 )
       {
         LODWORD(h) = 0;
         y = 0;
-        CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, a3, (__int64)pv, v7, 0, (int *)&h, &y);
+        CWallpaperRenderer::_GetOffsetAndTileMode((__int64)this, (RECT *)a3, &pv, v7, 0, (int *)&h, &y);
         v12 = CreateCompatibleDC(0LL);
         if ( v12 )
         {
@@ -104,22 +104,22 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
                 top = a3->top;
                 v18 = a3->left - SystemMetrics;
                 v19 = GetSystemMetrics(77);
-                v20 = pv[0].top;
-                cy = pv[0].right;
-                v22 = a3->left - v18 % pv[0].top;
-                v23 = top - (top - v19) % pv[0].right;
+                v20 = pv.top;
+                cy = pv.right;
+                v22 = a3->left - v18 % pv.top;
+                v23 = top - (top - v19) % pv.right;
                 if ( v23 < a3->bottom )
                 {
                   right = a3->right;
                   do
                   {
-                    for ( i = v22; i < right; i += pv[0].top )
+                    for ( i = v22; i < right; i += pv.top )
                     {
                       v26 = BitBlt(v12, i - a3->left, v23 - a3->top, v20, cy, hdcSrc, 0, 0, 0xCC0020u);
-                      v20 = pv[0].top;
+                      v20 = pv.top;
                       v27 = !v26;
                       right = a3->right;
-                      cy = pv[0].right;
+                      cy = pv.right;
                       v6 = !v27;
                     }
                     v23 += cy;
@@ -129,7 +129,7 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
               }
               else if ( v7 == 5 )
               {
-                v6 = BitBlt(v12, (_DWORD)h - a3->left, y - a3->top, pv[0].top, pv[0].right, hdcSrc, 0, 0, 0xCC0020u);
+                v6 = BitBlt(v12, (_DWORD)h - a3->left, y - a3->top, pv.top, pv.right, hdcSrc, 0, 0, 0xCC0020u);
               }
               else
               {
@@ -159,14 +159,14 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
                 {
                   v29 = y;
                 }
-                if ( v9 - v28 >= pv[0].right + v29 )
+                if ( v9 - v28 >= pv.right + v29 )
                 {
                   v39 = 0;
                   if ( y < 0 )
                   {
                     v39 = y;
                   }
-                  v31 = v39 + pv[0].right;
+                  v31 = v39 + pv.right;
                 }
                 else
                 {
@@ -187,14 +187,14 @@ bool __fastcall CWallpaperRenderer::_CreateBitmapOfDesktopWallpaperHelper(
                 {
                   v33 = (int)h;
                 }
-                if ( v8 - v32 >= pv[0].top + v33 )
+                if ( v8 - v32 >= pv.top + v33 )
                 {
                   v40 = 0;
                   if ( (int)h < 0 )
                   {
                     v40 = (int)h;
                   }
-                  v35 = v40 + pv[0].top;
+                  v35 = v40 + pv.top;
                 }
                 else
                 {

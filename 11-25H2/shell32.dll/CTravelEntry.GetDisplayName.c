@@ -21,10 +21,10 @@ __int64 __fastcall CTravelEntry::GetDisplayName(CTravelEntry *this, char *a2, un
   const ITEMIDLIST *v7; // rcx
   const ITEMIDLIST *ID; // rax
   __int64 v9; // rdi
-  __int64 *v10; // r14
+  IUnknown *v10; // r14
   int v11; // r12d
   __int64 v13; // rcx
-  __int64 *v14; // rbp
+  IUnknown *v14; // rbp
   unsigned int v15; // [rsp+20h] [rbp-58h] BYREF
   LPVOID pv; // [rsp+28h] [rbp-50h] BYREF
   unsigned __int16 *v17; // [rsp+30h] [rbp-48h] BYREF
@@ -52,7 +52,7 @@ __int64 __fastcall CTravelEntry::GetDisplayName(CTravelEntry *this, char *a2, un
       if ( (int)SHGetFiltersFromIDList(ID, (struct IFilterCondition ***)&pv, &v15) >= 0 )
       {
         v9 = v15;
-        v10 = (__int64 *)pv;
+        v10 = (IUnknown *)pv;
         if ( v15 )
         {
           v13 = *((_QWORD *)pv + v15 - 1);

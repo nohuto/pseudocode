@@ -25,13 +25,14 @@ _QWORD *__fastcall xxxEndMenu(__int64 a1)
   __int64 v7; // rdx
   int v8; // eax
   int v9; // ebx
-  __int64 v11[3]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v10; // rdx
+  __int64 v12[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  SmartObjStackRefBase<tagPOPUPMENU>::Init(v11, 0LL);
-  SmartObjStackRefBase<tagPOPUPMENU>::operator=(v11, *(_QWORD *)a1);
-  if ( *(_QWORD *)v11[0] )
+  SmartObjStackRefBase<tagPOPUPMENU>::Init(v12, 0LL);
+  SmartObjStackRefBase<tagPOPUPMENU>::operator=(v12, *(_QWORD *)a1);
+  if ( *(_QWORD *)v12[0] )
   {
-    v3 = (_DWORD **)v11[0];
+    v3 = (_DWORD **)v12[0];
     *(_DWORD *)(a1 + 8) &= 0xFFFFFFFA;
     v4 = *v3;
     **v3 |= 0x8000u;
@@ -52,20 +53,20 @@ _QWORD *__fastcall xxxEndMenu(__int64 a1)
         {
           if ( (**(_DWORD **)a1 & 0x80000) == 0 )
           {
-            xxxMNCancel(a1, 0LL, 0LL, 0LL);
+            xxxMNCancel(a1, 0, 0, 0LL);
           }
         }
         else
         {
-          v9 = **(_DWORD **)v11[0];
-          xxxMNCloseHierarchy(*(_QWORD *)v11[0], a1);
-          if ( (v9 & 8) != 0 && *(_QWORD *)(*(_QWORD *)v11[0] + 16LL) )
+          v9 = **(_DWORD **)v12[0];
+          xxxMNCloseHierarchy(*(_QWORD *)v12[0], a1);
+          if ( (v9 & 8) != 0 && *(_QWORD *)(*(_QWORD *)v12[0] + 16LL) )
           {
-            xxxDestroyWindow(*(struct tagWND **)(*(_QWORD *)v11[0] + 16LL));
+            xxxDestroyWindow(*(struct tagTHREADINFO ***)(*(_QWORD *)v12[0] + 16LL), v10);
           }
         }
       }
     }
   }
-  return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v11);
+  return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v12);
 }

@@ -140,7 +140,7 @@ LABEL_20:
   if ( OidSourceHandle && OidSourceHandle->Header.Type == 18 )
   {
     v69 = OidSourceHandle;
-    if ( !(unsigned __int8)ndisReferenceOpenByHandle((__int64)OidSourceHandle, 0xBu) )
+    if ( !(unsigned __int8)ndisReferenceOpenByHandle(OidSourceHandle, 0xBu) )
     {
       *((_DWORD *)a1 + 10) = -1073676286;
       v16 = 0;

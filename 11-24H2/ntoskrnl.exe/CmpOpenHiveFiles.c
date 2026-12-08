@@ -22,7 +22,7 @@ __int64 __fastcall CmpOpenHiveFiles(
         int *a8,
         __int64 a9)
 {
-  int v10; // ecx
+  unsigned int v10; // ecx
   HANDLE v11; // rbx
   HANDLE v12; // rdi
   struct _PRIVILEGE_SET *v13; // r13

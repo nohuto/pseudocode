@@ -8,7 +8,7 @@
  *     WPP_SF_qq
  */
 
-__int64 __fastcall StorpFreeWorkItem(__int64 a1, __int64 a2)
+__int64 __fastcall StorpFreeWorkItem(__int64 a1, _MDL *a2)
 {
   unsigned int v2; // ebx
   _DWORD *Adapter; // rsi
@@ -28,7 +28,7 @@ __int64 __fastcall StorpFreeWorkItem(__int64 a1, __int64 a2)
     }
     return (unsigned int)-1056964602;
   }
-  if ( !*(_QWORD *)a2 )
+  if ( !a2->Next )
   {
     v9 = WPP_GLOBAL_Control;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -40,7 +40,7 @@ __int64 __fastcall StorpFreeWorkItem(__int64 a1, __int64 a2)
     v10 = 65;
     goto LABEL_30;
   }
-  if ( *(_QWORD *)(a2 + 8) )
+  if ( *(_QWORD *)&a2->Size )
   {
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
@@ -63,12 +63,12 @@ __int64 __fastcall StorpFreeWorkItem(__int64 a1, __int64 a2)
   Adapter = RaidpPortGetAdapter(a1);
   if ( Adapter )
   {
-    v7 = _InterlockedCompareExchange((volatile signed __int32 *)(a2 + 24), v6, 1);
+    v7 = _InterlockedCompareExchange((volatile signed __int32 *)&a2->MappedSystemVa, v6, 1);
     if ( !v7 )
     {
-      IoFreeWorkItem(*(PIO_WORKITEM *)a2);
-      *(_QWORD *)a2 = 0LL;
-      ExFreePoolWithTag((PVOID)a2, 'IWaR');
+      IoFreeWorkItem((PIO_WORKITEM)a2->Next);
+      a2->Next = 0LL;
+      ExFreePoolWithTag(a2, 'IWaR');
       _InterlockedDecrement(Adapter + 1206);
       return v2;
     }

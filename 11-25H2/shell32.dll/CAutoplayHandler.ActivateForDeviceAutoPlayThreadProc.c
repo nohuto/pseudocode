@@ -22,10 +22,10 @@
 // Hidden C++ exception states: #wind=7
 __int64 __fastcall CAutoplayHandler::ActivateForDeviceAutoPlayThreadProc(LPVOID lpThreadParameter)
 {
-  HRESULT v2; // eax
+  HRESULT Instance; // eax
   int v3; // eax
-  LPVOID v4; // rbx
-  __int64 (__fastcall *v5)(LPVOID, PVOID, _QWORD, __int64, __int64, _DWORD, DWORD *); // r14
+  ULONGLONG Ptr; // rbx
+  __int64 (__fastcall *v5)(ULONGLONG, PVOID, _QWORD, __int64, __int64, _DWORD, DWORD *); // r14
   __int64 v6; // rsi
   __int64 v7; // rdi
   HSTRING_HEADER *v8; // rax
@@ -35,8 +35,7 @@ __int64 __fastcall CAutoplayHandler::ActivateForDeviceAutoPlayThreadProc(LPVOID 
   __int64 v13; // [rsp+58h] [rbp-A8h]
   HSTRING_HEADER v14; // [rsp+60h] [rbp-A0h] BYREF
   DWORD pcbData; // [rsp+80h] [rbp-80h] BYREF
-  LPVOID ppv; // [rsp+88h] [rbp-78h] BYREF
-  DWORD pdwType[2]; // [rsp+90h] [rbp-70h] BYREF
+  _EVENT_DATA_DESCRIPTOR ppv; // [rsp+88h] [rbp-78h] BYREF
   CLSID pclsid; // [rsp+98h] [rbp-68h] BYREF
   WCHAR pvData[264]; // [rsp+B0h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+2F8h] [rbp+1F8h]
@@ -44,70 +43,66 @@ __int64 __fastcall CAutoplayHandler::ActivateForDeviceAutoPlayThreadProc(LPVOID 
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_62141177>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_62141177>::GetImpl'::`2'::impl) )
   {
     memset_0(pvData, 0, 0x208uLL);
-    pdwType[0] = 0;
+    ppv.Size = 0;
     pcbData = 520;
     v10 = SHGetValueW(
             HKEY_LOCAL_MACHINE,
             L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayExtensions\\ShellUI",
             0LL,
-            pdwType,
+            &ppv.Size,
             pvData,
             &pcbData);
     if ( v10 >= 0 )
     {
-      ppv = 0LL;
+      ppv.Ptr = 0LL;
       pclsid = 0LL;
       SHCLSIDFromString(pvData, &pclsid);
-      v10 = CoCreateInstance(&pclsid, 0LL, 1u, &GUID_4d0bbc56_877f_463a_8252_8853f813470f, &ppv);
+      v10 = CoCreateInstance(&pclsid, 0LL, 1u, &GUID_4d0bbc56_877f_463a_8252_8853f813470f, (LPVOID *)&ppv);
       if ( v10 >= 0 )
       {
-        v10 = (*(__int64 (__fastcall **)(LPVOID, _QWORD, _QWORD, _QWORD))(*(_QWORD *)ppv + 56LL))(
-                ppv,
+        v10 = (*(__int64 (__fastcall **)(ULONGLONG, _QWORD, _QWORD, _QWORD))(*(_QWORD *)ppv.Ptr + 56LL))(
+                ppv.Ptr,
                 *((_QWORD *)lpThreadParameter + 14),
                 *((_QWORD *)lpThreadParameter + 11),
                 *((_QWORD *)lpThreadParameter + 17));
       }
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppv);
     }
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xDu,
-        (__int64)&WPP_d0e3f207877f30507f8dfac6107936a0_Traceguids,
-        v10);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_d0e3f207877f30507f8dfac6107936a0_Traceguids, v10);
     }
     goto LABEL_23;
   }
   *(_QWORD *)&pclsid.Data1 = lpThreadParameter;
   if ( *((_QWORD *)lpThreadParameter + 11) && *((_QWORD *)lpThreadParameter + 17) && *((_QWORD *)lpThreadParameter + 14) )
   {
-    ppv = 0LL;
-    v2 = CoCreateInstance(
-           &CLSID_ApplicationActivationManager,
-           0LL,
-           1u,
-           &GUID_54e4c428_d1d4_47d4_ade6_46c829114a7d,
-           &ppv);
-    if ( v2 >= 0 )
+    ppv.Ptr = 0LL;
+    Instance = CoCreateInstance(
+                 &CLSID_ApplicationActivationManager,
+                 0LL,
+                 1u,
+                 &GUID_54e4c428_d1d4_47d4_ade6_46c829114a7d,
+                 (LPVOID *)&ppv);
+    if ( Instance >= 0 )
     {
-      *(_QWORD *)pdwType = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)pdwType);
+      *(_QWORD *)&ppv.Size = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv.Size);
       v3 = Microsoft::WRL::Details::MakeAndInitialize<CAutoPlayDeviceActivatedEventArgs,Windows::ApplicationModel::Activation::IActivatedEventArgs,unsigned short * &,unsigned short * &>(
-             pdwType,
+             &ppv.Size,
              (const unsigned __int16 **)lpThreadParameter + 11,
              (const unsigned __int16 **)lpThreadParameter + 17);
       if ( v3 >= 0 )
       {
         pcbData = 0;
-        v4 = ppv;
-        v5 = *(__int64 (__fastcall **)(LPVOID, PVOID, _QWORD, __int64, __int64, _DWORD, DWORD *))(*(_QWORD *)ppv + 32LL);
-        v6 = *(_QWORD *)pdwType;
+        Ptr = ppv.Ptr;
+        v5 = *(__int64 (__fastcall **)(ULONGLONG, PVOID, _QWORD, __int64, __int64, _DWORD, DWORD *))(*(_QWORD *)ppv.Ptr + 32LL);
+        v6 = *(_QWORD *)&ppv.Size;
         v13 = 0LL;
         Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"Windows.Device", 0xFu, 0xEu);
         v7 = v13;
         v8 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v14, (const WCHAR **)lpThreadParameter + 14);
-        v9 = v5(v4, v8[1].Reserved.Reserved1, 0LL, v7, v6, 0, &pcbData);
+        v9 = v5(Ptr, v8[1].Reserved.Reserved1, 0LL, v7, v6, 0, &pcbData);
         if ( v9 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
@@ -125,7 +120,7 @@ __int64 __fastcall CAutoplayHandler::ActivateForDeviceAutoPlayThreadProc(LPVOID 
           (__int64)"shell\\shell32\\autoplayhandler.cpp",
           (const char *)(unsigned int)v3);
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)pdwType);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv.Size);
     }
     else
     {
@@ -133,9 +128,9 @@ __int64 __fastcall CAutoplayHandler::ActivateForDeviceAutoPlayThreadProc(LPVOID 
         retaddr,
         1167LL,
         (__int64)"shell\\shell32\\autoplayhandler.cpp",
-        (const char *)(unsigned int)v2);
+        (const char *)(unsigned int)Instance);
     }
-    wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((__int64 *)&ppv);
+    wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&ppv);
   }
   else
   {

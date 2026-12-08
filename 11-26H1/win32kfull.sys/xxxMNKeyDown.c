@@ -46,8 +46,8 @@ _QWORD *__fastcall xxxMNKeyDown(__int64 **a1, __int64 a2, unsigned int a3)
   int v10; // r8d
   int ValidItem; // r8d
   int v12; // esi
-  int v13; // r12d
-  int v14; // eax
+  unsigned int v13; // r12d
+  unsigned int v14; // eax
   int v15; // r9d
   int v16; // r8d
   int v17; // eax
@@ -83,7 +83,7 @@ _QWORD *__fastcall xxxMNKeyDown(__int64 **a1, __int64 a2, unsigned int a3)
   _QWORD *v48; // [rsp+58h] [rbp-31h]
   ULONG_PTR v49[2]; // [rsp+70h] [rbp-19h] BYREF
   ULONG_PTR v50[2]; // [rsp+80h] [rbp-9h] BYREF
-  __int64 v51; // [rsp+90h] [rbp+7h] BYREF
+  void *v51; // [rsp+90h] [rbp+7h] BYREF
   __int128 v52; // [rsp+98h] [rbp+Fh]
   unsigned int v53; // [rsp+F8h] [rbp+6Fh]
   BOOL v54; // [rsp+100h] [rbp+77h]
@@ -159,7 +159,7 @@ LABEL_104:
           return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v46, v6);
         }
         Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(v50, *(_QWORD *)(**a1 + 32));
-        xxxSendMessage(*(_QWORD *)(**a1 + 32), 484LL, 0LL, 0LL);
+        xxxSendMessage(*(_SLIST_HEADER ***)(**a1 + 32), 484LL, 0LL, 0LL);
         p_BugCheckParameter3 = (__int64 *)v50;
         goto LABEL_61;
       }
@@ -283,11 +283,11 @@ LABEL_56:
           v25 = v23;
           v56 = v23;
           v26 = (*(_DWORD *)*v24 & 4) != 0 ? (_QWORD *)GetSubMenu(*(_QWORD *)(**a1 + 40)) : *(_QWORD **)(**a1 + 40);
-          v51 = v26 ? *v26 : 0LL;
+          v51 = v26 ? (void *)*v26 : 0LL;
           Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(
             &BugCheckParameter3,
             *(_QWORD *)(**a1 + 8));
-          xxxSendMessage(*(_QWORD *)(**a1 + 8), 531LL, v53, &v51);
+          xxxSendMessage(*(_SLIST_HEADER ***)(**a1 + 8), 531LL, v53, &v51);
           Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&BugCheckParameter3, v27);
           v28 = HMValidateHandleNoSecure(SDWORD2(v52), 1);
           v29 = (_QWORD *)v28;
@@ -397,7 +397,7 @@ LABEL_92:
         a3 = v13;
       }
       SmartObjStackRefBase<tagPOPUPMENU>::Init(&BugCheckParameter3, *(_QWORD *)(**a1 + 64));
-      xxxMNKeyDown(&BugCheckParameter3, a2, a3);
+      xxxMNKeyDown((__int64 **)&BugCheckParameter3, a2, a3);
       goto LABEL_104;
     }
     v6 = **a1;
@@ -412,7 +412,7 @@ LABEL_92:
       goto LABEL_56;
     }
     Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(&BugCheckParameter3, *(_QWORD *)(*v20 + 32));
-    xxxSendMessage(*(_QWORD *)(**a1 + 32), 256LL, v53, 0LL);
+    xxxSendMessage(*(_SLIST_HEADER ***)(**a1 + 32), 256LL, v53, 0LL);
     p_BugCheckParameter3 = (__int64 *)&BugCheckParameter3;
 LABEL_61:
     Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>(p_BugCheckParameter3, v21);

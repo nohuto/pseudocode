@@ -234,14 +234,7 @@ LABEL_31:
       goto LABEL_31;
     }
     *(_OWORD *)&v48.Reserved.Reserved1 = v29;
-    v30 = CJumpViewExperienceManager::CalcWindowPosition(
-            (int *)&v48,
-            *(_QWORD *)&v44,
-            v47,
-            v42[0],
-            (__int64)v36,
-            v37,
-            &v50);
+    v30 = CJumpViewExperienceManager::CalcWindowPosition(&v48, *(_QWORD *)&v44, v47, v42[0], (__int64)v36, v37, &v50);
     v5 = v30;
     if ( v30 < 0 )
     {

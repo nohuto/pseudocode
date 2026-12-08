@@ -152,22 +152,22 @@ __int64 __fastcall USBHwSelectStreamingAudioInterfaceSideband(__int64 a1, __int6
     }
     goto LABEL_93;
   }
-  EndpointOffloadInformationForIndex = USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 0);
+  EndpointOffloadInformationForIndex = USBD_GetEndpointOffloadInformationForIndex(Urb, 0);
   *((_WORD *)EndpointOffloadInformationForIndex + 2) = v17;
   if ( *(_DWORD *)(v8 + 860) == 2 )
   {
-    *(unsigned int *)((char *)USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 0) + 6) = *(_DWORD *)(v7 + 224);
+    *(unsigned int *)((char *)USBD_GetEndpointOffloadInformationForIndex(Urb, 0) + 6) = *(_DWORD *)(v7 + 224);
   }
   v11 = 1;
   if ( v5 > 1 )
   {
     if ( *(_QWORD *)(v7 + 176) )
     {
-      v18 = USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 1u);
+      v18 = USBD_GetEndpointOffloadInformationForIndex(Urb, 1u);
       *((_WORD *)v18 + 2) = v19;
       if ( *(_DWORD *)(v8 + 860) == 2 )
       {
-        *(unsigned int *)((char *)USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 1u) + 6) = *(_DWORD *)(v7 + 228);
+        *(unsigned int *)((char *)USBD_GetEndpointOffloadInformationForIndex(Urb, 1u) + 6) = *(_DWORD *)(v7 + 228);
       }
     }
   }
@@ -203,7 +203,7 @@ LABEL_41:
   }
   v22 = *(_QWORD *)(v44 + 152);
   USBHwFreeOffloadInformation(a1);
-  v23 = USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 0);
+  v23 = USBD_GetEndpointOffloadInformationForIndex(Urb, 0);
   v24 = v23;
   if ( !v23 )
   {
@@ -262,7 +262,7 @@ LABEL_66:
   memmove(v29, v24, *v24);
   if ( *(_QWORD *)(v7 + 176) )
   {
-    v34 = USBD_GetEndpointOffloadInformationForIndex((__int64)Urb, 1u);
+    v34 = USBD_GetEndpointOffloadInformationForIndex(Urb, 1u);
     v35 = v34;
     if ( !v34 )
     {

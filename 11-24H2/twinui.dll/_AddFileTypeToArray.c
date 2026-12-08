@@ -18,7 +18,7 @@ __int64 __fastcall _AddFileTypeToArray(const WCHAR *a1, HDPA *a2)
 
   p = 0LL;
   CoTaskMemFree(0LL);
-  v6 = _AllocString<CTCoAllocPolicy>(v5, v4, a1, &p);
+  v6 = _AllocString<CTCoAllocPolicy>(v5, v4, a1, (HSTRING_HEADER *)&p);
   v7 = p;
   if ( v6 >= 0 )
   {

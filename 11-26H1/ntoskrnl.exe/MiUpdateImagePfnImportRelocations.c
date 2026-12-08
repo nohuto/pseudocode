@@ -58,12 +58,12 @@ __int64 __fastcall MiUpdateImagePfnImportRelocations(__int64 a1, unsigned __int6
   }
   else
   {
-    MI_LOCK_RELOCATIONS_SHARED((__int64)CurrentThread, v8);
+    MI_LOCK_RELOCATIONS_SHARED(CurrentThread, v8);
   }
   MiUpdateRetpolineImportFixups(a2, *(_QWORD *)(v8 + 88), a3);
   if ( CurrentThread )
   {
-    MI_UNLOCK_RELOCATIONS_SHARED((__int64)CurrentThread, v8);
+    MI_UNLOCK_RELOCATIONS_SHARED(CurrentThread, v8);
   }
   if ( v9 )
   {

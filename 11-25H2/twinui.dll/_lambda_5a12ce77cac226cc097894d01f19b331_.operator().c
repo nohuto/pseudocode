@@ -31,8 +31,8 @@ void __fastcall lambda_5a12ce77cac226cc097894d01f19b331_::operator()(__int64 *a1
   int CookieValue; // ebx
   LoggerHelpers *v12; // rcx
   __int64 v13; // rsi
-  __int64 v14; // rbx
-  __int64 v15; // rbx
+  RTL_SRWLOCK *v14; // rbx
+  RTL_SRWLOCK *v15; // rbx
   CJsonSerializer *v16; // rbx
   const unsigned __int16 *v17; // r8
   DWORD v18; // edx
@@ -62,7 +62,7 @@ void __fastcall lambda_5a12ce77cac226cc097894d01f19b331_::operator()(__int64 *a1
   unsigned __int16 *v42; // [rsp+E8h] [rbp-20h] BYREF
   __int64 v43; // [rsp+F0h] [rbp-18h]
   __int64 v44; // [rsp+F8h] [rbp-10h]
-  unsigned __int16 *v45[3]; // [rsp+100h] [rbp-8h] BYREF
+  HSTRING_HEADER v45; // [rsp+100h] [rbp-8h] BYREF
   _EVENT_DATA_DESCRIPTOR v46; // [rsp+118h] [rbp+10h] BYREF
   __int64 v47; // [rsp+128h] [rbp+20h]
 
@@ -109,16 +109,16 @@ void __fastcall lambda_5a12ce77cac226cc097894d01f19b331_::operator()(__int64 *a1
         v36 = 0LL;
         v37 = 0LL;
         v38 = 0LL;
-        v14 = *(_QWORD *)(v13 + 264);
+        v14 = *(RTL_SRWLOCK **)(v13 + 264);
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v36);
         v37 = -1LL;
         v38 = -1LL;
         CookieValue = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                        (__int64 *)(v14 + 88),
+                        v14 + 11,
                         &v36);
         if ( CookieValue >= 0 )
         {
-          v15 = *(_QWORD *)(v13 + 264);
+          v15 = *(RTL_SRWLOCK **)(v13 + 264);
           v33 = 0LL;
           v34 = 0LL;
           v35 = 0LL;
@@ -126,13 +126,13 @@ void __fastcall lambda_5a12ce77cac226cc097894d01f19b331_::operator()(__int64 *a1
           v34 = -1LL;
           v35 = -1LL;
           CookieValue = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-                          (__int64 *)(v15 + 64),
+                          v15 + 8,
                           &v33);
           if ( CookieValue >= 0 )
           {
-            memset(v45, 0, sizeof(v45));
+            memset(&v45, 0, sizeof(v45));
             CookieValue = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                            v45,
+                            &v45,
                             L"%s",
                             v33);
             if ( CookieValue >= 0 )
@@ -156,7 +156,7 @@ void __fastcall lambda_5a12ce77cac226cc097894d01f19b331_::operator()(__int64 *a1
                               v24,
                               v39,
                               v36,
-                              v45[0],
+                              (unsigned __int16 *)v45.Reserved.Reserved1,
                               v25,
                               &v30);
               if ( CookieValue >= 0 )
@@ -205,7 +205,7 @@ void __fastcall lambda_5a12ce77cac226cc097894d01f19b331_::operator()(__int64 *a1
               }
               Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v30);
             }
-            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v45);
+            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v45);
           }
           Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v33);
         }

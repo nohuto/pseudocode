@@ -12,12 +12,12 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v4; // rcx
-  _QWORD *v5; // r8
+  struct _GUID *v4; // rcx
+  __int64 *v5; // r8
   __int64 result; // rax
-  _DWORD *v7; // rcx
+  struct _GUID *v7; // rcx
 
-  if ( InlineIsEqualGUID(a2, &GUID_000214e3_0000_0000_c000_000000000046)
+  if ( InlineIsEqualGUID((struct _GUID *)a2, &GUID_000214e3_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v4, &GUID_00000114_0000_0000_c000_000000000046) )
   {
     goto LABEL_3;
@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   if ( (_DWORD)result == -2147467262 )
   {
     a1 += 64LL;
-    if ( InlineIsEqualGUID(a2, &GUID_68284faa_6a48_11d0_8c78_00c04fd918b4)
+    if ( InlineIsEqualGUID((struct _GUID *)a2, &GUID_68284faa_6a48_11d0_8c78_00c04fd918b4)
       || (a1 += 8LL, InlineIsEqualGUID(v7, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa)) )
     {
 LABEL_3:

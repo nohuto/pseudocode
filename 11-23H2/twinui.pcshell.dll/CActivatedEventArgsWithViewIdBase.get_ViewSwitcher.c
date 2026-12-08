@@ -18,7 +18,7 @@ __int64 __fastcall CActivatedEventArgsWithViewIdBase::get_ViewSwitcher(
   *a2 = 0LL;
   if ( *((_QWORD *)this + 3) )
   {
-    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)this + 3);
+    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)((char *)this + 24));
     *a2 = (struct Windows::UI::ViewManagement::IActivationViewSwitcher *)*((_QWORD *)this + 3);
   }
   if ( v4 )

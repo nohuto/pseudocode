@@ -27,9 +27,8 @@ __int64 __fastcall CAPOEnvironmentStateChangedNotificationsHandler::RegisterForE
   void (__fastcall ***v8)(void *, __int64); // rcx
   struct wil::details::wnf_subscription_state_base *v9; // rdx
   void (__fastcall ***v11)(void *, __int64); // [rsp+20h] [rbp-39h] BYREF
-  __int64 v12; // [rsp+28h] [rbp-31h] BYREF
-  _BYTE v13[8]; // [rsp+30h] [rbp-29h] BYREF
-  _QWORD v14[14]; // [rsp+38h] [rbp-21h] BYREF
+  EVENT_DESCRIPTOR v12; // [rsp+28h] [rbp-31h] BYREF
+  _QWORD v13[14]; // [rsp+38h] [rbp-21h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+5Fh]
 
   v1 = (wil::details **)((char *)this + 88);
@@ -44,16 +43,16 @@ __int64 __fastcall CAPOEnvironmentStateChangedNotificationsHandler::RegisterForE
   wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>::operator=<IWeakReference,wil::err_exception_policy,void>(
     (__int64 *)this + 14,
     v3);
-  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v12);
+  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v12);
   v4 = lambda_fd363d759ea9383e34f29f9fac21f9f1_::_lambda_fd363d759ea9383e34f29f9fac21f9f1_(&v12, (__int64)this);
   v11 = 0LL;
   v5 = *v4;
-  v14[0] = off_1400BA860;
-  v14[13] = v14;
-  v14[1] = v5;
+  v13[0] = off_1400BA860;
+  v13[13] = v13;
+  v13[1] = v5;
   v7 = wil::details::make_wnf_subscription_state__CAPOEnvironmentStateChangedNotificationsHandler::RegisterForEnvironmentalStateChangedNotifications_::_2_::WnfPayload4k_(
          v5,
-         (__int64)v13,
+         (__int64)&v12.Keyword,
          v6,
          &v11);
   v8 = 0LL;
@@ -68,7 +67,7 @@ __int64 __fastcall CAPOEnvironmentStateChangedNotificationsHandler::RegisterForE
   wil::details::unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<wil::details::wnf_subscription_state_base *,void (*)(wil::details::wnf_subscription_state_base *),&void wil::details::delete_wnf_subscription_state(wil::details::wnf_subscription_state_base *),wistd::integral_constant<unsigned __int64,2>,wil::details::wnf_subscription_state_base *,wil::details::wnf_subscription_state_base *,0,std::nullptr_t>>(
     (wil::details **)&v11,
     v9);
-  wistd::function_void___cdecl__CAPOEnvironmentStateChangedNotificationsHandler::RegisterForEnvironmentalStateChangedNotifications_::_2_::WnfPayload4k_const____::_function_void___cdecl__CAPOEnvironmentStateChangedNotificationsHandler::RegisterForEnvironmentalStateChangedNotifications_::_2_::WnfPayload4k_const____((__int64)v13);
+  wistd::function_void___cdecl__CAPOEnvironmentStateChangedNotificationsHandler::RegisterForEnvironmentalStateChangedNotifications_::_2_::WnfPayload4k_const____::_function_void___cdecl__CAPOEnvironmentStateChangedNotificationsHandler::RegisterForEnvironmentalStateChangedNotifications_::_2_::WnfPayload4k_const____((__int64)&v12.Keyword);
   if ( *v1 )
   {
     return 0LL;

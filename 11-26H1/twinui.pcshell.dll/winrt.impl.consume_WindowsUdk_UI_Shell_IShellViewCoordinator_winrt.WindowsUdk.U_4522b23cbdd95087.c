@@ -15,8 +15,8 @@
 
 _QWORD *__fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryDismissAsync(
         __int64 *a1,
-        _QWORD *a2,
-        _QWORD *a3)
+        struct IUnknown *a2,
+        struct IUnknown *a3)
 {
   __int64 v3; // rcx
   signed int v5; // eax
@@ -24,16 +24,19 @@ _QWORD *__fastcall winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinato
   signed int v7; // [rsp+24h] [rbp-34h] BYREF
   unsigned int v8; // [rsp+28h] [rbp-30h] BYREF
   __int128 v9; // [rsp+30h] [rbp-28h]
-  _QWORD *v10; // [rsp+40h] [rbp-18h] BYREF
+  struct IUnknown *v10; // [rsp+40h] [rbp-18h] BYREF
 
   v10 = a2;
   v3 = *a1;
   v10 = 0LL;
   v8 = 0;
   v9 = 0LL;
-  v5 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD **))(*(_QWORD *)v3 + 96LL))(v3, *a3, &v10);
+  v5 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *, struct IUnknown **))(*(_QWORD *)v3 + 96LL))(
+         v3,
+         a3->lpVtbl,
+         &v10);
   winrt::check_hresult(&v7, v5, &v8);
-  result = a2;
-  *a2 = v10;
+  result = &a2->lpVtbl;
+  a2->lpVtbl = (IUnknownVtbl *)v10;
   return result;
 }

@@ -11,13 +11,13 @@ __int64 __fastcall Microsoft::WRL::DelegateTraits<-1>::EnsureStackSnapshot(unsig
   __int64 v2; // rdx
   __int64 v3; // r8
   __int64 v4; // r9
-  __int64 v6; // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v6; // [rsp+38h] [rbp+10h] BYREF
 
-  v6 = 0LL;
+  v6.Reserved.Reserved1 = 0LL;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v6);
   if ( (int)RoGetMatchingRestrictedErrorInfo(a1, (__int64)&v6) >= 0 )
   {
-    SetRestrictedErrorInfo(v6, v2, v3, v4);
+    SetRestrictedErrorInfo(v6.Reserved.Reserved1, v2, v3, v4);
   }
   return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v6);
 }

@@ -159,7 +159,7 @@ void __fastcall Ipv6pReassembleDatagram(__int64 a1, __int64 a2, KIRQL a3)
                 *v23 = WorkItem;
                 if ( WorkItem )
                 {
-                  IoQueueWorkItem(WorkItem, IppReassembledReceive, DelayedWorkQueue, v23);
+                  IoQueueWorkItem(WorkItem, (PIO_WORKITEM_ROUTINE)IppReassembledReceive, DelayedWorkQueue, v23);
                   return;
                 }
                 IppCompleteAndFreePacketList(v16, 0);

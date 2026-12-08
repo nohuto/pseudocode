@@ -158,7 +158,7 @@ LABEL_26:
         {
           v25 = TargetObjectHandle;
           Wait->Handle = 0LL;
-          TppRaiseHandleStatus(v19, (unsigned __int64)v25, (unsigned __int64)Wait);
+          TppRaiseHandleStatus(v19, (unsigned __int64)v25, Wait);
           v10 = 0;
 LABEL_20:
           v13 += v10;

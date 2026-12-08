@@ -35,7 +35,7 @@ void __fastcall StorLogMFNDQueryChildPFSettings(__int64 a1, __int64 a2, unsigned
   __int16 v29; // [rsp+10Ch] [rbp-6Ch]
   __int16 v30; // [rsp+110h] [rbp-68h]
   __int16 v31; // [rsp+114h] [rbp-64h]
-  __int128 v32; // [rsp+120h] [rbp-58h] BYREF
+  UNICODE_STRING v32; // [rsp+120h] [rbp-58h] BYREF
   __int128 v33; // [rsp+130h] [rbp-48h] BYREF
 
   if ( StorEtwLoggingEnabled )
@@ -45,7 +45,7 @@ void __fastcall StorLogMFNDQueryChildPFSettings(__int64 a1, __int64 a2, unsigned
     v9 = *(_QWORD *)(a1 + 16);
     v33 = v7;
     v32 = 0LL;
-    RaidDriverGetName(v9, (__int64)&v32);
+    RaidDriverGetName(v9, &v32);
     if ( byte_1C0093A03 < 0 )
     {
       LOBYTE(v11) = 0;
@@ -108,7 +108,7 @@ void __fastcall StorLogMFNDQueryChildPFSettings(__int64 a1, __int64 a2, unsigned
         v18,
         *(_DWORD *)(v10 + 56),
         (__int64)&v33,
-        *((const wchar_t **)&v32 + 1),
+        v32.Buffer,
         v20,
         v21,
         v19,

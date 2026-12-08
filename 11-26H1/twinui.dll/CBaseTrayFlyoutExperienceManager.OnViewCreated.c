@@ -38,10 +38,8 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewCreated(
   __int128 v16; // [rsp+20h] [rbp-38h] BYREF
   _BYTE v17[40]; // [rsp+30h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+20h]
-  volatile int *v19; // [rsp+80h] [rbp+28h] BYREF
-  __int64 v20; // [rsp+88h] [rbp+30h] BYREF
-  struct IUnknown *v21; // [rsp+90h] [rbp+38h] BYREF
-  __int64 v22; // [rsp+98h] [rbp+40h] BYREF
+  HSTRING_HEADER v19; // [rsp+80h] [rbp+28h] BYREF
+  __int64 v20; // [rsp+98h] [rbp+40h] BYREF
 
   v4 = SingleViewExperienceLogging::Provider((__int64)this);
   if ( *(_DWORD *)v4 > 5u )
@@ -78,39 +76,43 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewCreated(
   v9 = (HWND)ExperienceManagerUtils::WindowFromViewWrapper(a2[3], v5);
   if ( !v9 || SetPropW(v9, L"UIA_WindowPatternEnabled", HANDLE_FLAG_INHERIT) )
   {
-    v22 = 0LL;
+    v20 = 0LL;
     v11 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>::As<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState>(
             (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))a2 + 3,
-            &v22);
+            &v20);
     v10 = v11;
     if ( v11 >= 0 )
     {
       *(_QWORD *)&v16 = CBaseTrayFlyoutExperienceManager::OnClientWindowReadyForPresentationChanged;
       DWORD2(v16) = 0;
-      v19 = (volatile int *)((char *)this - 48);
+      v19.Reserved.Reserved1 = (char *)this - 48;
       v12 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(
-              (__int64)v17,
+              (HSTRING_HEADER *)v17,
               &v19,
               &v16);
       Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState *,Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs *>,_lambda_e43dc2e1fa0304aa9de44a3a56da83c1_>(
-        (volatile int **)&v21,
+        (volatile int **)&v19.Reserved.Reserved2[16],
         v12);
-      CMarshaledInterface::CMarshaledInterface(&v20, v21);
-      v13 = lambda_8195b75535b9c48731cbf6869f517794_::_lambda_8195b75535b9c48731cbf6869f517794_((__int64 *)&v16, &v20);
+      CMarshaledInterface::CMarshaledInterface(
+        (__int64 *)&v19.Reserved.Reserved2[8],
+        *(struct IUnknown **)&v19.Reserved.Reserved2[16]);
+      v13 = lambda_8195b75535b9c48731cbf6869f517794_::_lambda_8195b75535b9c48731cbf6869f517794_(
+              (__int64 *)&v16,
+              (__int64 *)&v19.Reserved.Reserved2[8]);
       Microsoft::WRL::Callback_Windows::Foundation::ITypedEventHandler_Windows::Internal::Shell::ViewManagerInterop::IClientWindowState___Windows::Internal::Shell::ViewManagerInterop::IClientWindowReadyForPresentationChangedEventArgs_____lambda_8195b75535b9c48731cbf6869f517794___(
-        &v19,
+        (volatile int **)&v19,
         v13);
       Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)&v16);
-      v14 = (*(__int64 (__fastcall **)(__int64, volatile int *, char *))(*(_QWORD *)v22 + 80LL))(
-              v22,
-              v19,
+      v14 = (*(__int64 (__fastcall **)(__int64, PVOID, char *))(*(_QWORD *)v20 + 80LL))(
+              v20,
+              v19.Reserved.Reserved1,
               (char *)this + 440);
       v10 = v14;
       if ( v14 >= 0 )
       {
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19.Reserved.Reserved2[8]);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19.Reserved.Reserved2[16]);
         v10 = 0;
       }
       else
@@ -121,8 +123,8 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewCreated(
           (__int64)"shell\\twinui\\experiencemanagers\\lib\\basetrayflyoutexperience.cpp",
           (const char *)(unsigned int)v14);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19.Reserved.Reserved2[8]);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19.Reserved.Reserved2[16]);
       }
     }
     else
@@ -133,7 +135,7 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewCreated(
         (__int64)"shell\\twinui\\experiencemanagers\\lib\\basetrayflyoutexperience.cpp",
         (const char *)(unsigned int)v11);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
   }
   else
   {

@@ -183,7 +183,7 @@ LABEL_8:
         DpiSetDriverVersion(*((_QWORD *)this + 27), v48[1], &v48[3], &v48[23]);
       }
       LODWORD(v12) = DpiGetAdapterInfo(
-                       *((_QWORD *)this + 27),
+                       *((PDEVICE_OBJECT *)this + 27),
                        (__int64)this + 1568,
                        (_QWORD *)this + 35,
                        (DXGADAPTER *)((char *)this + 2104));

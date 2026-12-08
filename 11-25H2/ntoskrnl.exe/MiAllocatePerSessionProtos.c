@@ -17,7 +17,7 @@
 __int64 __fastcall MiAllocatePerSessionProtos(__int64 a1, _QWORD *a2)
 {
   __int64 ControlAreaPartition; // rbp
-  __int64 Pool; // rax
+  _QWORD *Pool; // rax
   _QWORD *v6; // rdi
   _QWORD *v7; // rax
   _QWORD *v8; // rbx
@@ -34,12 +34,12 @@ __int64 __fastcall MiAllocatePerSessionProtos(__int64 a1, _QWORD *a2)
   ControlAreaPartition = MiGetControlAreaPartition(*(_QWORD *)a1);
   if ( (unsigned int)MiChargeCommit(ControlAreaPartition, *(unsigned int *)(a1 + 44), 0) )
   {
-    Pool = MiAllocatePool(0x40uLL, 0x58uLL);
-    v6 = (_QWORD *)Pool;
+    Pool = MiAllocatePool(0x40uLL, 0x58uLL, 1934847309);
+    v6 = Pool;
     if ( Pool )
     {
-      *(_DWORD *)(Pool + 80) = 1;
-      v7 = (_QWORD *)MiAllocatePool(0x112uLL, 8LL * *(unsigned int *)(a1 + 44));
+      *((_DWORD *)Pool + 20) = 1;
+      v7 = MiAllocatePool(0x112uLL, 8LL * *(unsigned int *)(a1 + 44), 1951624525);
       v8 = v7;
       if ( v7 )
       {

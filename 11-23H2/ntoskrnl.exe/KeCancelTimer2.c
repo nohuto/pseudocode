@@ -47,7 +47,7 @@ char __fastcall KeCancelTimer2(__int64 a1)
   v1 = 0;
   v3 = 0;
   v4 = 2;
-  if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+  if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {
     v6 = *(_QWORD *)(a1 + 96);
     v5 = 1;
@@ -106,7 +106,7 @@ LABEL_8:
       v13[5] &= v14;
       if ( v15 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

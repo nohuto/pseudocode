@@ -9,9 +9,9 @@
 void __fastcall std::_Tidy_guard<std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>>::~_Tidy_guard<std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>>(
         __int64 *a1)
 {
-  __int64 v1; // rcx
+  _RTL_CRITICAL_SECTION *v1; // rcx
 
-  v1 = *a1;
+  v1 = (_RTL_CRITICAL_SECTION *)*a1;
   if ( v1 )
   {
     std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::_Tidy(v1);

@@ -30,7 +30,7 @@ void __fastcall Endpoint_TransferEventHandler(__int64 a1, __int64 a2, __int64 a3
   int v10; // r8d
   __int64 v11; // rcx
   __int64 v12; // rdx
-  signed __int64 v13; // rcx
+  __int64 v13; // rcx
   __int64 v14; // rbp
   __int64 v15; // rax
   unsigned int i; // esi
@@ -95,7 +95,7 @@ void __fastcall Endpoint_TransferEventHandler(__int64 a1, __int64 a2, __int64 a3
     v12 = *(_QWORD *)(a2 + 96);
     if ( v12 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v12 + 32) + 88LL))(a1);
+      (*(void (__fastcall **)(__int64, __int64, __int64, __int64))(*(_QWORD *)(v12 + 32) + 88LL))(a1, v12, v8, a4);
     }
     else if ( (*(_DWORD *)a1 & 3) != 0 )
     {

@@ -33,7 +33,7 @@ __int64 __fastcall MagApplyInputTransformsForPoint(POINT *a1)
     {
       if ( PtInRect((const RECT *)(56LL * i + v5 + 1840), *a1) )
       {
-        MagnificationTransformPoint((__int128 *)(v8 + v5 + 1824), (int *)a1);
+        MagnificationTransformPoint((__int128 *)(v8 + v5 + 1824), a1);
         v2 = 1;
       }
     }
@@ -42,7 +42,7 @@ __int64 __fastcall MagApplyInputTransformsForPoint(POINT *a1)
     {
       if ( PtInRect(v9 + 1, *a1) )
       {
-        MagnificationTransformPoint(v10, (int *)a1);
+        MagnificationTransformPoint(v10, a1);
         return 1;
       }
     }

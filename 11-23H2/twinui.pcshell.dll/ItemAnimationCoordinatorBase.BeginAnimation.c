@@ -57,7 +57,7 @@ __int64 __fastcall ItemAnimationCoordinatorBase::BeginAnimation(ItemAnimationCoo
   __int128 *v34; // [rsp+50h] [rbp-B8h] BYREF
   __int64 v35; // [rsp+58h] [rbp-B0h] BYREF
   ItemAnimationCoordinatorBase *v36; // [rsp+60h] [rbp-A8h] BYREF
-  __int64 v37; // [rsp+68h] [rbp-A0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v37; // [rsp+68h] [rbp-A0h] BYREF
   __int128 v38; // [rsp+78h] [rbp-90h] BYREF
   __int128 v39; // [rsp+88h] [rbp-80h]
   __int64 v40; // [rsp+98h] [rbp-70h]

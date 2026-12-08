@@ -30,7 +30,7 @@ char __fastcall InitializeTypeIsolation(__int64 a1)
   __int64 v13; // [rsp+110h] [rbp+77h] BYREF
   SIZE_T v14; // [rsp+118h] [rbp+7Fh] BYREF
 
-  v1 = SGDGetSessionState(a1);
+  v1 = SGDGetSessionState();
   v2 = gpLeakTrackingAllocator;
   Tag = 1869834581;
   v13 = 260LL;

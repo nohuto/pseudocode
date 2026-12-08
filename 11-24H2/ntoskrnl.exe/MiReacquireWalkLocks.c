@@ -161,7 +161,7 @@ __int64 __fastcall MiReacquireWalkLocks(__int64 a1, __int64 a2, int a3)
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       _m_prefetchw(v9);
       v51 = *v9 & 0x7FFFFFFF;
@@ -239,7 +239,7 @@ LABEL_50:
   v17 = &CurrentPrcb->SelfmapLockHandle[0].LockQueue.Next + 2 * v15 + v15;
   *((_QWORD *)v17 + 1) = v16;
   *v17 = 0LL;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v18 = (_QWORD *)_InterlockedExchange64(v16, (__int64)v17);
     if ( v18 )
@@ -346,7 +346,7 @@ LABEL_50:
         v28 = &v24->SelfmapLockHandle[0].LockQueue.Next + 2 * v26 + v26;
         *((_QWORD *)v28 + 1) = v27;
         *v28 = 0LL;
-        if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
         {
           v29 = (_QWORD *)_InterlockedExchange64(v27, (__int64)v28);
           if ( v29 )
@@ -537,7 +537,7 @@ LABEL_50:
           v47 = 2LL;
         }
         v48 = (volatile signed __int64 **)&v45->SelfmapLockHandle[v47];
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           _m_prefetchw(v48);
           v49 = (__int64)*v48;
@@ -594,7 +594,7 @@ LABEL_84:
         v44 = (volatile signed __int32 *)(v41 + 4 * v42);
         if ( (v43 & 0x3FFFFFFF) != 0 )
         {
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
           {
             _InterlockedAnd(v44, 0xBFFFFFFF);
             _InterlockedDecrement(v44);
@@ -614,7 +614,7 @@ LABEL_84:
           {
             KeBugCheckEx(0x10u, (ULONG_PTR)v44, 0x100uLL, 0LL, 0LL);
           }
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
           {
             *v44 = 0;
             v12 = v20;
@@ -673,7 +673,7 @@ LABEL_133:
       v60 = (volatile signed __int32 *)(v57 + 4 * v58);
       if ( (v59 & 0x3FFFFFFF) != 0 )
       {
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           _InterlockedAnd(v60, 0xBFFFFFFF);
           _InterlockedDecrement(v60);
@@ -689,7 +689,7 @@ LABEL_133:
         {
           KeBugCheckEx(0x10u, (ULONG_PTR)v60, 0x100uLL, 0LL, 0LL);
         }
-        if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
         {
           *v60 = 0;
         }
@@ -728,7 +728,7 @@ LABEL_133:
       v63 = 2LL;
     }
     v64 = (volatile signed __int64 **)&v61->SelfmapLockHandle[v63];
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       _m_prefetchw(v64);
       v65 = (__int64)*v64;
@@ -755,7 +755,7 @@ LABEL_133:
 LABEL_46:
   if ( !a3 )
   {
-    MiUnlockWorkingSetShared(*(_QWORD *)(v5 + 32), *(unsigned __int8 *)(v5 + 9));
+    MiUnlockWorkingSetShared(*(_QWORD *)(v5 + 32), *(_BYTE *)(v5 + 9));
   }
   return 0LL;
 }

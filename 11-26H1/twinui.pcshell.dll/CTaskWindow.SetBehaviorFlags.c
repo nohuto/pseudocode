@@ -22,10 +22,9 @@ int __fastcall CTaskWindow::SetBehaviorFlags(HWND *a1, int a2)
     if ( HIWORD(CApplicationManagerUtility::g_pIAMGlobals[13].Ptr) )
     {
       LODWORD(v4) = SetPropW(a1[4], (LPCWSTR)HIWORD(CApplicationManagerUtility::g_pIAMGlobals[13].Ptr), v3);
-      if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-        && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+      if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        LODWORD(v4) = WPP_SF_Dq(*(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL), v5, v6, (int)v3, a1[4]);
+        LODWORD(v4) = WPP_SF_Dq(WPP_GLOBAL_Control->Logger, v5, v6, (int)v3, a1[4]);
       }
     }
   }

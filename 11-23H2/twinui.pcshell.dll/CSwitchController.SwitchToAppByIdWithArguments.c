@@ -27,7 +27,7 @@ __int64 __fastcall CSwitchController::SwitchToAppByIdWithArguments(
         const struct SWITCH_TO_APP_OPTIONS *a5)
 {
   WCHAR *v6; // rdi
-  const wchar_t *v9; // r9
+  WCHAR *v9; // r9
   __int64 v10; // rdx
   __int64 v11; // rcx
   int MonitorForAppSwitchWithPreference; // ebx
@@ -40,7 +40,7 @@ __int64 __fastcall CSwitchController::SwitchToAppByIdWithArguments(
   __int128 v20; // [rsp+38h] [rbp-38h] BYREF
   __int128 v21; // [rsp+48h] [rbp-28h] BYREF
   char v22; // [rsp+58h] [rbp-18h]
-  __int64 v23; // [rsp+60h] [rbp-10h] BYREF
+  IUnknown v23; // [rsp+60h] [rbp-10h] BYREF
   __int64 v24; // [rsp+A0h] [rbp+30h] BYREF
 
   v6 = a3;
@@ -49,7 +49,7 @@ __int64 __fastcall CSwitchController::SwitchToAppByIdWithArguments(
     v9 = a3;
     if ( !a3 )
     {
-      v9 = &Buffer;
+      v9 = (WCHAR *)&Buffer;
     }
     McTemplateU0zzz_EventWriteTransfer((__int64)this, (__int64)a2, a2, v9, a4);
   }
@@ -62,10 +62,10 @@ __int64 __fastcall CSwitchController::SwitchToAppByIdWithArguments(
     v20 = 0LL;
     v21 = 0LL;
     v22 = 0;
-    v23 = 0LL;
+    v23.lpVtbl = 0LL;
     v13 = a5;
     LODWORD(v19) = *((_DWORD *)a5 + 6);
-    Microsoft::WRL::ComPtr<IUnknown>::operator=(&v23, *((_QWORD *)a5 + 5));
+    Microsoft::WRL::ComPtr<IUnknown>::operator=(&v23, *((IUnknown **)a5 + 5));
     if ( *((_QWORD *)v13 + 4) )
     {
       AddressOf = Microsoft::WRL::ComPtr<IImmersiveApplication>::ReleaseAndGetAddressOf((__int64 *)&v21 + 1);

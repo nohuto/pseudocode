@@ -178,7 +178,7 @@ __int64 __fastcall CPublishedItemsFolder::v_BindToObject(
                                             pidla);
               if ( PropertyStorageFromIDList < 0 )
               {
-                (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*ppv + 16LL))(*ppv);
+                (*(void (__fastcall **)(void *))(*(_QWORD *)*ppv + 16LL))(*ppv);
                 *ppv = 0LL;
               }
               else

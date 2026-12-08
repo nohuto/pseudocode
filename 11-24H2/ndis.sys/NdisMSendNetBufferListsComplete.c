@@ -187,8 +187,8 @@ LABEL_3:
   {
     v46 = NdisStatusToDropReason(Status);
     PktMonClientNblDrop(
-      (__int64)MiniportAdapterHandle + 5816,
-      (__int64)NetBufferList,
+      (_PKTMON_COMPONENT_CONTEXT *)((char *)MiniportAdapterHandle + 5816),
+      NetBufferList,
       *((_DWORD *)MiniportAdapterHandle + 1467),
       v47,
       Context,
@@ -375,7 +375,7 @@ LABEL_19:
         v48 = Size;
       }
       if ( KeExpandKernelStackAndCalloutEx(
-             ndisDataPathExpandStackCallback<1,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
+             (PEXPAND_STACK_CALLOUT)ndisDataPathExpandStackCallback<1,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
              Parameter,
              v48,
              0,

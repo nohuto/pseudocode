@@ -69,7 +69,7 @@ __int64 __fastcall PspFindFirstThreadByTebValue(
         v12 = (_EX_RUNDOWN_REF *)(NextProcessThread + 177);
         if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)NextProcessThread + 177) )
         {
-          ThreadTeb = PsGetThreadTeb((__int64)v11);
+          ThreadTeb = PsGetThreadTeb(v11);
           if ( ThreadTeb )
           {
             v14 = 1;

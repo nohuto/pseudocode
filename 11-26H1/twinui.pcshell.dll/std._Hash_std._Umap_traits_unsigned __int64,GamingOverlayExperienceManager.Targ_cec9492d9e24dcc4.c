@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall std::_Hash<std::_Umap_traits<unsigned __int64,GamingOverlayExperienceManager::TargetWindowContext,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64>>,std::allocator<std::pair<unsigned __int64 const,GamingOverlayExperienceManager::TargetWindowContext>>,0>>::emplace<unsigned __int64,GamingOverlayExperienceManager::TargetWindowContext>(
         float *a1,
-        __int64 a2,
+        _RTL_CRITICAL_SECTION *a2,
         unsigned __int8 *a3,
         __int64 *a4)
 {
@@ -30,7 +30,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<unsigned __int64,GamingOverlayEx
   float v16; // xmm1_4
   __int64 v17; // rax
   unsigned __int64 v18; // rax
-  _QWORD *v20; // [rsp+20h] [rbp-38h] BYREF
+  float *v20; // [rsp+20h] [rbp-38h] BYREF
   _QWORD *v21; // [rsp+28h] [rbp-30h]
   _OWORD v22[2]; // [rsp+30h] [rbp-28h] BYREF
 
@@ -42,8 +42,8 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<unsigned __int64,GamingOverlayEx
     v8);
   if ( *((_QWORD *)&v22[0] + 1) )
   {
-    *(_QWORD *)a2 = *((_QWORD *)&v22[0] + 1);
-    *(_BYTE *)(a2 + 8) = 0;
+    a2->DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)*((_QWORD *)&v22[0] + 1);
+    LOBYTE(a2->LockCount) = 0;
   }
   else
   {
@@ -100,13 +100,13 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<unsigned __int64,GamingOverlayEx
                             v8);
     }
     v21 = 0LL;
-    *(_QWORD *)a2 = std::_Hash<std::_Umap_traits<enum winrt::Windows::Internal::Shell::CloudPCState,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::ConnectionStateBase>,std::_Uhash_compare<enum winrt::Windows::Internal::Shell::CloudPCState,std::hash<enum winrt::Windows::Internal::Shell::CloudPCState>,std::equal_to<enum winrt::Windows::Internal::Shell::CloudPCState>>,std::allocator<std::pair<enum winrt::Windows::Internal::Shell::CloudPCState const,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::ConnectionStateBase>>>,0>>::_Insert_new_node_before(
-                      a1,
-                      v8,
-                      *(__int64 *)&v22[0],
-                      v9);
-    *(_BYTE *)(a2 + 8) = 1;
+    a2->DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)std::_Hash<std::_Umap_traits<enum winrt::Windows::Internal::Shell::CloudPCState,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::ConnectionStateBase>,std::_Uhash_compare<enum winrt::Windows::Internal::Shell::CloudPCState,std::hash<enum winrt::Windows::Internal::Shell::CloudPCState>,std::equal_to<enum winrt::Windows::Internal::Shell::CloudPCState>>,std::allocator<std::pair<enum winrt::Windows::Internal::Shell::CloudPCState const,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::ConnectionStateBase>>>,0>>::_Insert_new_node_before(
+                                                   a1,
+                                                   v8,
+                                                   *(__int64 *)&v22[0],
+                                                   v9);
+    LOBYTE(a2->LockCount) = 1;
     std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<unsigned __int64 const,GamingOverlayExperienceManager::TargetWindowContext>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<unsigned __int64 const,GamingOverlayExperienceManager::TargetWindowContext>,void *>>>((__int64)&v20);
   }
-  return a2;
+  return (__int64)a2;
 }

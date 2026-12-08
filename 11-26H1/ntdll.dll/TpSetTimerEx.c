@@ -48,16 +48,16 @@ NTSTATUS TpSetTimerEx(PTP_TIMER Timer, PLARGE_INTEGER DueTime, ULONG Period, ULO
   __int64 v19; // r13
   __int64 v20; // r13
   _BYTE *v21; // rcx
-  $A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *v22; // rcx
+  $A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *Value; // rcx
   __int64 v23; // r9
-  __int64 *v24; // r9
+  _RTL_SRWLOCK *v24; // r9
   _LIST_ENTRY *Flink; // rax
   _LIST_ENTRY *Blink; // rdx
   _LIST_ENTRY *p_Children; // rdx
   _LIST_ENTRY *v28; // r8
   _TPP_PH_LINKS *p_WindowStartLinks; // r11
   __int64 v30; // r8
-  __int64 *v31; // r8
+  _RTL_SRWLOCK *v31; // r8
   _LIST_ENTRY *v32; // rax
   _LIST_ENTRY *v33; // rcx
   _LIST_ENTRY *v34; // rcx
@@ -166,41 +166,42 @@ LABEL_23:
         RtlAcquireSRWLockExclusive(&Pool->TimerQueue.Lock);
         if ( Timer->Inserted )
         {
-          v22 = &Timer->248;
+          Value = &Timer->248;
           v23 = 136LL;
           if ( !v18 )
           {
             v23 = 256LL;
           }
-          v24 = (__int64 *)((char *)&Pool->Refcount.Refcount + v23);
-          if ( v22 == ($A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *)*v24 )
+          v24 = (_RTL_SRWLOCK *)((char *)Pool + v23);
+          if ( Value == ($A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *)v24->Value )
           {
-            v22 = ($A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *)*v24;
+            Value = ($A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *)v24->Value;
           }
           else
           {
-            Flink = v22->WindowEndLinks.Siblings.Flink;
-            if ( ($A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *)v22->WindowEndLinks.Siblings.Flink->Blink != v22
-              || (Blink = Timer->WindowEndLinks.Siblings.Blink, ($A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *)Blink->Flink != v22)
+            Flink = Value->WindowEndLinks.Siblings.Flink;
+            if ( ($A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *)Value->WindowEndLinks.Siblings.Flink->Blink != Value
+              || (Blink = Timer->WindowEndLinks.Siblings.Blink,
+                  ($A7B5A0AD1D6B5F8F6AA8C84BD4A926D5 *)Blink->Flink != Value)
               || (Blink->Flink = Flink,
                   Flink->Blink = Blink,
                   p_Children = &Timer->WindowEndLinks.Children,
-                  Timer->WindowEndLinks.Siblings.Blink = &v22->WindowEndLinks.Siblings,
-                  v22->WindowEndLinks.Siblings.Flink = &v22->WindowEndLinks.Siblings,
+                  Timer->WindowEndLinks.Siblings.Blink = &Value->WindowEndLinks.Siblings,
+                  Value->WindowEndLinks.Siblings.Flink = &Value->WindowEndLinks.Siblings,
                   v28 = Timer->WindowEndLinks.Children.Flink,
                   v28->Blink != &Timer->ExpirationLinks + 1) )
             {
 LABEL_48:
               __fastfail(3u);
             }
-            v37 = (_LIST_ENTRY *)*v24;
+            v37 = (_LIST_ENTRY *)v24->Value;
             v37->Flink = v28;
             v37->Blink = p_Children;
             v28->Blink = v37;
             p_Children->Flink = v37;
-            *v24 = (__int64)v22;
+            v24->Value = (unsigned __int64)Value;
           }
-          v22->WindowEndLinks.Key = 0LL;
+          Value->WindowEndLinks.Key = 0LL;
           TppPHExtractMin(v24);
           p_WindowStartLinks = &Timer->WindowStartLinks;
           v30 = 128LL;
@@ -208,10 +209,10 @@ LABEL_48:
           {
             v30 = 248LL;
           }
-          v31 = (__int64 *)((char *)&Pool->Refcount.Refcount + v30);
-          if ( p_WindowStartLinks == (_TPP_PH_LINKS *)*v31 )
+          v31 = (_RTL_SRWLOCK *)((char *)Pool + v30);
+          if ( p_WindowStartLinks == (_TPP_PH_LINKS *)v31->Value )
           {
-            p_WindowStartLinks = (_TPP_PH_LINKS *)*v31;
+            p_WindowStartLinks = (_TPP_PH_LINKS *)v31->Value;
           }
           else
           {
@@ -235,12 +236,12 @@ LABEL_48:
             {
               goto LABEL_48;
             }
-            v36 = (_LIST_ENTRY *)*v31;
+            v36 = (_LIST_ENTRY *)v31->Value;
             v36->Flink = v35;
             v36->Blink = v34;
             v35->Blink = v36;
             v34->Flink = v36;
-            *v31 = (__int64)p_WindowStartLinks;
+            v31->Value = (unsigned __int64)p_WindowStartLinks;
           }
           p_WindowStartLinks->Key = 0LL;
           TppPHExtractMin(v31);

@@ -55,7 +55,7 @@ __int64 __fastcall IopReleaseDeviceResources(__int64 a1, int a2)
       v6 = Data;
     }
   }
-  result = IopLegacyResourceAllocation(-1, (__int64)PnpDriverObject, *(_QWORD *)(a1 + 32), 0LL, 0LL);
+  result = IopLegacyResourceAllocation(-1, (__int64)PnpDriverObject, *(PDEVICE_OBJECT *)(a1 + 32), 0LL, 0LL);
   if ( (int)result >= 0 )
   {
     PnpRequestDeviceAction(0LL, 0, 0, 0LL, 0LL, 0LL, 0LL);

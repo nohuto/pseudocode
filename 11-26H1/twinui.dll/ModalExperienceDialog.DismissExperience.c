@@ -26,35 +26,32 @@ void __fastcall ModalExperienceDialog::DismissExperience(ModalExperienceDialog *
 {
   __int64 *v2; // rcx
   __int64 v3; // rcx
-  __int64 v4; // rbx
+  ModalExperienceManagerTelemetry **Reserved1; // rbx
   __int64 v5; // rcx
   ModalExperienceManagerTelemetry *v6; // rcx
-  __int64 v7[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v7; // [rsp+20h] [rbp-18h] BYREF
   RTL_SRWLOCK *v8; // [rsp+40h] [rbp+8h] BYREF
 
-  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v7);
+  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v7);
   ObjectWithSrwLock::LockExclusive((RTL_SRWLOCK *)((char *)this + *(int *)(*((_QWORD *)this + 2) + 4LL) + 16), &v8);
   if ( std::shared_ptr<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>::operator bool((_QWORD *)this + 21) )
   {
-    std::shared_ptr<ViewInfoAuto>::swap(v2, v7);
+    std::shared_ptr<ViewInfoAuto>::swap(v2, (__int64 *)&v7);
   }
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v8);
-  if ( std::shared_ptr<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>::operator bool(v7) )
+  if ( std::shared_ptr<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>::operator bool(&v7) )
   {
-    v4 = v7[0];
+    Reserved1 = (ModalExperienceManagerTelemetry **)v7.Reserved.Reserved1;
     if ( ModalExperienceManagerTelemetry::IsEnabled(v3) )
     {
       wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(
         v5,
         (void (__cdecl *)())_lambda_0684b42d408370a41e35966251551308_::_lambda_invoker_cdecl_);
-      ModalExperienceManagerTelemetry::TraceDebugExperiencMsg_(
-        v6,
-        L"DismissExperience",
-        *(ModalExperienceManagerTelemetry **)(v4 + 32));
+      ModalExperienceManagerTelemetry::TraceDebugExperiencMsg_(v6, L"DismissExperience", Reserved1[4]);
     }
     ModalWindowExperienceManager::Dismiss(
       (ModalWindowExperienceManager *)(*((_QWORD *)this + 20) + 120LL),
-      *(struct EventRegistrationToken *)(v4 + 32));
+      (struct EventRegistrationToken)Reserved1[4]);
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v7);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v7);
 }

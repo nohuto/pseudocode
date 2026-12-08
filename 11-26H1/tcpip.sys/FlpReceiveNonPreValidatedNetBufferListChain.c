@@ -17,7 +17,12 @@
  *     NetioAdvanceNetBuffer
  */
 
-void __fastcall FlpReceiveNonPreValidatedNetBufferListChain(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4, int a5)
+void __fastcall FlpReceiveNonPreValidatedNetBufferListChain(
+        __int64 a1,
+        _NET_BUFFER_LIST *a2,
+        __int64 a3,
+        _DWORD *a4,
+        int a5)
 {
   __int64 *v7; // r13
   __int64 *v8; // rsi
@@ -30,20 +35,20 @@ void __fastcall FlpReceiveNonPreValidatedNetBufferListChain(__int64 a1, __int64 
   _NET_BUFFER_LIST **v15; // r8
   __int64 **v16; // rdx
   __int64 **v17; // rcx
-  _QWORD *v18; // rsi
-  __int64 *v19; // rax
+  _NET_BUFFER_LIST *v18; // rsi
+  _QWORD *v19; // rax
   bool v20; // al
   __int64 v21; // r9
   int v22; // r12d
-  __int64 v23; // rsi
-  __int64 v24; // rax
+  _NET_BUFFER_LIST *v23; // rsi
+  _NET_BUFFER_LIST *v24; // rax
   ULONG v25; // edx
-  _NET_BUFFER *v26; // rcx
+  _NET_BUFFER *FirstNetBuffer; // rcx
   _QWORD *v27; // rax
-  _QWORD *v28; // rax
+  _QWORD *p_Alignment; // rax
   __int64 *v29; // rdx
   __int64 *v30; // rdi
-  __int64 **v31; // rax
+  SLIST_HEADER *v31; // rax
   __int64 v32; // r12
   __int64 *v33; // rdi
   void (__fastcall *v34)(_NET_BUFFER_LIST *, unsigned int, char); // rdx
@@ -72,7 +77,7 @@ void __fastcall FlpReceiveNonPreValidatedNetBufferListChain(__int64 a1, __int64 
   ULONG_PTR v57; // rcx
   ULONG v58; // r14d
   _NET_BUFFER_LIST *v59; // rsi
-  SLIST_HEADER *Alignment; // rdi
+  SLIST_HEADER *v60; // rdi
   ULONG Count; // [rsp+40h] [rbp-71h] BYREF
   __int16 v62; // [rsp+44h] [rbp-6Dh]
   unsigned __int16 v63[2]; // [rsp+48h] [rbp-69h] BYREF
@@ -80,17 +85,17 @@ void __fastcall FlpReceiveNonPreValidatedNetBufferListChain(__int64 a1, __int64 
   unsigned int v65; // [rsp+50h] [rbp-61h]
   __int64 *v66; // [rsp+58h] [rbp-59h] BYREF
   __int64 *v67; // [rsp+60h] [rbp-51h] BYREF
-  __int64 **v68; // [rsp+68h] [rbp-49h]
+  _NET_BUFFER_LIST *v68; // [rsp+68h] [rbp-49h]
   __int64 *v69; // [rsp+70h] [rbp-41h] BYREF
   ULONG v70; // [rsp+78h] [rbp-39h]
   int v71; // [rsp+7Ch] [rbp-35h] BYREF
   ULONG v72; // [rsp+80h] [rbp-31h]
-  _QWORD *v73; // [rsp+88h] [rbp-29h]
-  __int64 **v74; // [rsp+90h] [rbp-21h]
+  _NET_BUFFER_LIST *v73; // [rsp+88h] [rbp-29h]
+  _NET_BUFFER_LIST *v74; // [rsp+90h] [rbp-21h]
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v75; // [rsp+98h] [rbp-19h] BYREF
   _NET_BUFFER_LIST *v76; // [rsp+A0h] [rbp-11h] BYREF
   const void *v77; // [rsp+A8h] [rbp-9h] BYREF
-  __int64 v78; // [rsp+B0h] [rbp-1h]
+  _NET_BUFFER_LIST *Alignment; // [rsp+B0h] [rbp-1h]
   bool v79; // [rsp+110h] [rbp+5Fh]
   KIRQL v80; // [rsp+118h] [rbp+67h]
 
@@ -119,37 +124,41 @@ void __fastcall FlpReceiveNonPreValidatedNetBufferListChain(__int64 a1, __int64 
   CurrentProcessorNumber = KeGetCurrentProcessorNumberEx(0LL);
   v15 = &v76;
   v72 = CurrentProcessorNumber;
-  v73 = &v76;
+  v73 = (_NET_BUFFER_LIST *)&v76;
   v16 = &v69;
-  v74 = &v69;
+  v74 = (_NET_BUFFER_LIST *)&v69;
   v17 = &v66;
-  v68 = &v66;
+  v68 = (_NET_BUFFER_LIST *)&v66;
   if ( !a2 )
   {
     goto LABEL_41;
   }
   do
   {
-    v78 = *(_QWORD *)a2;
-    if ( !**(_QWORD **)(a2 + 8) )
+    Alignment = (_NET_BUFFER_LIST *)a2->Link.Alignment;
+    if ( !a2->FirstNetBuffer->Next )
     {
-      if ( FlpParsePacket(&v77, &v71, v63, &v64, a1, a2) )
+      if ( FlpParsePacket(&v77, &v71, v63, &v64, a1, (__int64)a2) )
       {
         v20 = FlpFilterInterface(a1);
         v22 = v71;
-        if ( !v20 || FlpAcceptPacket(v77, v71, a1, v13, 0, a2) )
+        if ( !v20 || FlpAcceptPacket(v77, v71, a1, v13, 0, (__int64)a2) )
         {
           if ( (a5 & 2) != 0 )
           {
             LOBYTE(v21) = v13;
             v23 = a2;
-            v24 = NetioAllocateAndReferenceCopyNetBufferListEx(a2, (__int64)FlpFreeNetBufferListChain, a1, v21);
+            v24 = (_NET_BUFFER_LIST *)NetioAllocateAndReferenceCopyNetBufferListEx(
+                                        (__int64)a2,
+                                        (__int64)FlpFreeNetBufferListChain,
+                                        a1,
+                                        v21);
             a2 = v24;
             if ( !v24 )
             {
               FlpLogPacketDiscardWithType(
                 *(_QWORD *)(a1 + 288),
-                v23,
+                (__int64)v23,
                 1LL,
                 1,
                 7,
@@ -161,39 +170,39 @@ LABEL_24:
               v18 = v68;
               goto LABEL_25;
             }
-            NetioCopyNetBufferListInformation(v24);
+            NetioCopyNetBufferListInformation((__int64)v24);
             ++v70;
           }
           else
           {
             if ( a3 )
             {
-              NetioInitializeNetBufferListContext(a2, 0LL, a3, a1);
+              NetioInitializeNetBufferListContext((__int64)a2, 0LL, a3, a1);
             }
-            *(_DWORD *)(a2 + 136) |= 0x20000000u;
+            a2->Flags |= 0x20000000u;
           }
-          FlpUpdateNblRealArrivalInterface(a2, (unsigned int *)a1);
+          FlpUpdateNblRealArrivalInterface((__int64)a2, (unsigned int *)a1);
           if ( v22 )
           {
-            *(_DWORD *)(a2 + 136) |= 0x40000000u;
+            a2->Flags |= 0x40000000u;
           }
           v25 = v63[0];
           ++v9;
-          v26 = *(_NET_BUFFER **)(a2 + 8);
-          *(_DWORD *)(a2 + 140) = 0;
-          NetioAdvanceNetBuffer(v26, v25);
+          FirstNetBuffer = a2->FirstNetBuffer;
+          a2->Status = 0;
+          NetioAdvanceNetBuffer(FirstNetBuffer, v25);
           v10 = Count;
           if ( v64 != 2054 )
           {
-            v28 = v68;
+            p_Alignment = &v68->Link.Alignment;
             v10 = ++Count;
-            v18 = (_QWORD *)a2;
-            v68 = (__int64 **)a2;
-            *v28 = a2;
+            v18 = a2;
+            v68 = a2;
+            *p_Alignment = a2;
             goto LABEL_25;
           }
-          v27 = v74;
-          v74 = (__int64 **)a2;
+          v27 = &v74->Link.Alignment;
+          v74 = a2;
 LABEL_23:
           *v27 = a2;
           goto LABEL_24;
@@ -204,14 +213,14 @@ LABEL_23:
       {
         goto LABEL_24;
       }
-      v27 = v73;
+      v27 = &v73->Link.Alignment;
       ++v65;
-      v73 = (_QWORD *)a2;
+      v73 = a2;
       goto LABEL_23;
     }
     FlpLogPacketDiscardWithType(
       *(_QWORD *)(a1 + 288),
-      a2,
+      (__int64)a2,
       1LL,
       1,
       15,
@@ -221,15 +230,15 @@ LABEL_23:
     v18 = v68;
     if ( (a5 & 2) == 0 )
     {
-      v19 = v73;
+      v19 = &v73->Link.Alignment;
       ++v65;
-      v73 = (_QWORD *)a2;
+      v73 = a2;
       *v19 = a2;
     }
 LABEL_25:
-    a2 = v78;
+    a2 = Alignment;
   }
-  while ( v78 );
+  while ( Alignment );
   v7 = 0LL;
   if ( v9 && !ExAcquireRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(a1 + 72), v9) )
   {
@@ -243,11 +252,11 @@ LABEL_25:
     {
       FlpLogPacketDiscardWithType(*(_QWORD *)(a1 + 288), (__int64)v69, 1LL, v9 - v10, 8, 0, 7u, -536854527);
     }
-    v31 = v74;
+    v31 = (SLIST_HEADER *)v74;
     v32 = a3;
-    *v18 = v30;
+    v18->Link.Alignment = (ULONGLONG)v30;
     v33 = v66;
-    *v31 = 0LL;
+    v31->Alignment = 0LL;
     if ( v33 )
     {
       do
@@ -272,7 +281,7 @@ LABEL_25:
   }
   v7 = v69;
   v8 = v66;
-  v17 = v68;
+  v17 = (__int64 **)v68;
 LABEL_41:
   *a4 += v9;
   if ( v8 )
@@ -381,7 +390,7 @@ LABEL_68:
   if ( v7 )
   {
     v7 = 0LL;
-    *v74 = 0LL;
+    v74->Link.Alignment = 0LL;
     if ( *(_DWORD *)(a1 + 944) )
     {
       if ( v69 )
@@ -461,17 +470,17 @@ LABEL_88:
   if ( v76 != (_NET_BUFFER_LIST *)v7 )
   {
     v58 = (unsigned int)v7;
-    *v73 = v7;
+    v73->Link.Alignment = (ULONGLONG)v7;
     v59 = v76;
-    Alignment = (SLIST_HEADER *)v76;
+    v60 = (SLIST_HEADER *)v76;
     if ( v76 )
     {
       do
       {
-        WfpNblInfoClearFlags((__int64)Alignment, 1LL);
-        Alignment = (SLIST_HEADER *)Alignment->Alignment;
+        WfpNblInfoClearFlags((__int64)v60, 1LL);
+        v60 = (SLIST_HEADER *)v60->Alignment;
       }
-      while ( Alignment );
+      while ( v60 );
     }
     if ( v32 )
     {

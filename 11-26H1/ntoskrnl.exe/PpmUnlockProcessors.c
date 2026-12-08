@@ -46,7 +46,7 @@ __int64 __fastcall PpmUnlockProcessors(unsigned __int16 *a1, __int64 a2)
       {
         KeAddProcessorAffinityEx((unsigned __int16 *)&v13, v8);
       }
-      KeInterlockedClearProcessorAffinityEx(v10 + 72, Number);
+      KeInterlockedClearProcessorAffinityEx((struct _KAFFINITY_EX *)(v10 + 72), Number);
       KeRemoveProcessorAffinityEx(a1, v8);
     }
     result = ++v5;

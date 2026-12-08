@@ -58,7 +58,7 @@ __int64 __fastcall SystemSettings::Speech::CHStringTaggedSpeechPlatformListSetti
       v9 = v10;
       if ( v10 >= 0 )
       {
-        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v14);
+        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)&v14);
         v12 = newString;
         *a2 = v14;
         WindowsDeleteString(v12);

@@ -21,7 +21,7 @@ void __fastcall CAppControlHost::OnDestroy(CAppControlHost *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 32LL))(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 42);
-  SafeRelease<IViewSettings>((__int64 *)this + 44);
+  SafeRelease<IViewSettings>((IUnknown *)this + 42);
+  SafeRelease<IViewSettings>((IUnknown *)this + 44);
   HWNDFloat::OnDestroy((HWND *)this);
 }

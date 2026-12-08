@@ -24,11 +24,11 @@ void __fastcall RtlpAddDebugInfoToCriticalSection(__int64 a1)
   unsigned int v4; // edi
   PRTL_SRWLOCK v5; // rbp
   __int64 v6; // rsi
-  volatile signed __int64 v7; // rbx
+  __int64 v7; // rbx
   char *v8; // rdx
   char *v9; // rcx
-  signed __int64 *v11; // rax
-  signed __int64 v12; // rbx
+  _QWORD *v11; // rax
+  __int64 v12; // rbx
   PSLIST_ENTRY v13; // rax
   __int64 v14; // r15
   __int64 v15; // rdx
@@ -235,7 +235,7 @@ LABEL_9:
     {
       RtlpAcquireSRWLockExclusiveContended((volatile signed __int64 *)&RtlCriticalSectionLock, (__int64)v8);
     }
-    v11 = (signed __int64 *)off_1801D18D8;
+    v11 = off_1801D18D8;
     v12 = v7 + 16;
     if ( *off_1801D18D8 != (_UNKNOWN *)&RtlCriticalSectionList )
     {

@@ -23,7 +23,7 @@ BOOLEAN RtlIsNameInExpression(PCUNICODE_STRING Expression, PCUNICODE_STRING Name
   }
   else
   {
-    v6 = RtlpUpcaseUnicodeStringPrivate((__int64)&UnicodeString, &Name->Length);
+    v6 = RtlpUpcaseUnicodeStringPrivate(&UnicodeString, &Name->Length);
     if ( v6 < 0 )
     {
       RtlRaiseStatus(v6);

@@ -12,7 +12,7 @@
 bool __fastcall MmCheckForSafeExecution(unsigned __int64 a1, unsigned __int64 a2, unsigned __int64 a3, char a4)
 {
   struct _KTHREAD *CurrentThread; // rbp
-  char v9; // di
+  bool v9; // di
   __int64 Process; // r14
   __int64 **Address; // rax
   __int64 v12; // r10

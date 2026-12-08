@@ -53,7 +53,7 @@ __int64 __fastcall NtfsOpenAttribute(
   unsigned __int16 v18; // di
   int v19; // ebx
   char v20; // r13
-  __int16 *Scb; // rcx
+  __int64 Scb; // rcx
   __int64 v22; // r8
   __int64 v23; // r15
   __int64 v24; // r13
@@ -137,15 +137,15 @@ __int64 __fastcall NtfsOpenAttribute(
   v20 = 0;
   v97 = 0;
   v83 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 8) + 8LL) + 20LL);
-  Scb = (__int16 *)*a14;
+  Scb = *a14;
   if ( !*a14 )
   {
-    Scb = NtfsCreateScb(a1, a5, a8, a7, 0, 0LL, 0LL);
-    *a14 = (__int64)Scb;
+    Scb = (__int64)NtfsCreateScb(a1, a5, a8, a7, 0, 0LL, 0LL);
+    *a14 = Scb;
   }
-  if ( (*((_DWORD *)Scb + 50) & 2) != 0 )
+  if ( (*(_DWORD *)(Scb + 200) & 2) != 0 )
   {
-    v22 = *((_QWORD *)Scb + 66);
+    v22 = *(_QWORD *)(Scb + 528);
     if ( !v22 || (v23 = a15, !(unsigned __int8)TxfIsolatedOpenOfLockedFile(a1, a15, *(_DWORD *)(v22 + 4), a5)) )
     {
       v19 = -1073741738;
@@ -562,7 +562,7 @@ LABEL_133:
   }
   v98 = v54;
   v55 = a8 == 160 || a10 == 4;
-  v85 = NtfsCreateCcb(a5, *a14, v55, *(_WORD *)(a5 + 34), v54, *(_QWORD *)(a2 + 48), a6, &v84);
+  v85 = NtfsCreateCcb(a5, *a14, v55, *(_WORD *)(a5 + 34), v54, *(PFILE_OBJECT *)(a2 + 48), a6, &v84);
   *a16 = (__int64)v85;
   v56 = a5;
   if ( (*(_DWORD *)(*(_QWORD *)(a5 + 96) + 4504LL) & 0x10) != 0 && (*(_DWORD *)(a2 + 16) & 0x800000) != 0 )
@@ -655,7 +655,7 @@ LABEL_133:
   {
     v70 = 6;
   }
-  NtfsSetFileObject(a1, *(_QWORD **)(a2 + 48), v70, *a14, *a16);
+  NtfsSetFileObject(a1, *(PFILE_OBJECT *)(a2 + 48), v70, *a14, *a16);
   if ( !a11 && (v83 & 7) != 0 )
   {
     v71 = *a14;

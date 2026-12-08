@@ -63,7 +63,7 @@ LABEL_2:
   {
     MiWritePteShadow((__int64)v1);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v11);
+  KxReleaseQueuedSpinLock(&v11);
   OldIrql = v11.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

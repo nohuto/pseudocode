@@ -21,7 +21,7 @@ NTSTATUS __fastcall KRegKey::QueryValueString(HANDLE *a1, UNICODE_STRING *a2, vo
   _DWORD *v8; // rbp
   NTSTATUS result; // eax
   PVOID Pool2; // rax
-  NTSTATUS v11; // edi
+  int v11; // edi
   void *v12; // rcx
   int v13; // edx
   struct Rtl::KString *v14; // rax

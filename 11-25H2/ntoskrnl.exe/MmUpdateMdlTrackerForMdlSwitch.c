@@ -24,7 +24,7 @@ __int64 __fastcall MmUpdateMdlTrackerForMdlSwitch(ULONG_PTR BugCheckParameter3, 
   LONG *p_Blink; // rcx
   struct _LIST_ENTRY *Blink; // rbx
   ULONG_PTR ProcessNumberOfLockedPages; // rax
-  __int64 v11; // r13
+  ULONG_PTR v11; // r13
   unsigned __int64 *v12; // r15
   struct _LIST_ENTRY *v13; // rcx
   ULONG_PTR v14; // rax
@@ -93,7 +93,7 @@ __int64 __fastcall MmUpdateMdlTrackerForMdlSwitch(ULONG_PTR BugCheckParameter3, 
     }
     MiValidateMdlTracker((ULONG_PTR)Blink, 1);
     Blink[1].Blink = (struct _LIST_ENTRY *)((unsigned __int64)Blink[1].Blink & ~0x8000000000000000uLL);
-    RtlAvlRemoveNode((unsigned __int64 *)Flink, (__int64)Blink);
+    RtlAvlRemoveNode(Flink, (__int64)Blink);
     v11 = *(_QWORD *)(BugCheckParameter3 + 48);
     v12 = (unsigned __int64 *)&Flink->Blink;
   }
@@ -133,7 +133,7 @@ LABEL_43:
     }
     Blink[1].Blink = (struct _LIST_ENTRY *)BugCheckParameter3;
     MiValidateMdlTracker((ULONG_PTR)Blink, 1);
-    RtlAvlRemoveNode((unsigned __int64 *)&Flink->Blink, (__int64)Blink);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&Flink->Blink, (__int64)Blink);
     v12 = (unsigned __int64 *)Flink;
     v11 = BugCheckParameter3;
   }

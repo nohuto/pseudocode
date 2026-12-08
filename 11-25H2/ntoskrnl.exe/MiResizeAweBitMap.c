@@ -69,14 +69,14 @@ __int64 __fastcall MiResizeAweBitMap(__int64 a1)
         return 3221225738LL;
       }
     }
-    MiLockAwePagesExclusive(a1, (__int64)CurrentThread);
+    MiLockAwePagesExclusive(a1, CurrentThread);
     if ( *(_QWORD *)(((unsigned __int64)v16 & 0xFFFFFFFFFFFFFFC0uLL) + 0x58) > *(_QWORD *)v13 )
     {
       RtlCopyBitMapEx((unsigned __int64 *)(a1 + 24), (_QWORD *)(v1 + 88), 0LL);
       v15 = *(_OWORD *)(((unsigned __int64)v16 & 0xFFFFFFFFFFFFFFC0uLL) + 0x58);
       *(_OWORD *)v1 = *v13;
       *v13 = v15;
-      MiUnlockAwePagesExclusive(a1, (__int64)CurrentThread);
+      MiUnlockAwePagesExclusive(a1, CurrentThread);
       if ( Process )
       {
         UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, Process);
@@ -89,7 +89,7 @@ __int64 __fastcall MiResizeAweBitMap(__int64 a1)
     }
     else
     {
-      MiUnlockAwePagesExclusive(a1, (__int64)CurrentThread);
+      MiUnlockAwePagesExclusive(a1, CurrentThread);
       if ( Process )
       {
         UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, Process);

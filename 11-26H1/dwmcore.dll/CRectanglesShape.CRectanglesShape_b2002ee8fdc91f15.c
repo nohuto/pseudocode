@@ -45,7 +45,7 @@ CRectanglesShape *__fastcall CRectanglesShape::CRectanglesShape(CRectanglesShape
   void *v21; // rdx
   char *v22; // rcx
   __int64 v23; // rsi
-  __int128 v24; // [rsp+20h] [rbp-58h]
+  struct D2D_RECT_F v24; // [rsp+20h] [rbp-58h]
   __int128 v25; // [rsp+30h] [rbp-48h] BYREF
   __int64 v26; // [rsp+40h] [rbp-38h]
   __int128 v27; // [rsp+50h] [rbp-28h] BYREF
@@ -74,7 +74,7 @@ CRectanglesShape *__fastcall CRectanglesShape::CRectanglesShape(CRectanglesShape
   }
   v8 = *((_QWORD *)v4 + 2);
   v9 = (*((_QWORD *)v4 + 3) - v8) >> 4;
-  v24 = (__int128)*a2;
+  v24 = *a2;
   if ( !((__int64)(*((_QWORD *)v4 + 4) - *((_QWORD *)v4 + 3)) >> 4) )
   {
     if ( v9 + 1 >= v9 )
@@ -153,6 +153,6 @@ CRectanglesShape *__fastcall CRectanglesShape::CRectanglesShape(CRectanglesShape
   }
   *((_QWORD *)v4 + 3) += 16LL;
   result = v4;
-  *(_OWORD *)(v10 + 16 * v9) = v24;
+  *(struct D2D_RECT_F *)(v10 + 16 * v9) = v24;
   return result;
 }

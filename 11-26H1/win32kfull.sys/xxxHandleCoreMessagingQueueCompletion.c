@@ -35,10 +35,10 @@ void __fastcall xxxHandleCoreMessagingQueueCompletion(
   v9 = ULong64FromUser;
   if ( (((unsigned int)a3 & 0x80000000) != 0 || a3 != ApcContext)
     && !ULong64FromUser
-    && !(unsigned int)PostMessage(a1, 96LL, 1LL, 0LL) )
+    && !(unsigned int)PostMessage(a1, 0x60u, 1LL, 0LL) )
   {
     Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)a1);
-    xxxSendMessage(a1, 96LL, 2LL, 0LL);
+    xxxSendMessage((_SLIST_HEADER **)a1, 96LL, 2uLL, 0LL);
     Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v12);
   }
   KeyContext = a2->KeyContext;

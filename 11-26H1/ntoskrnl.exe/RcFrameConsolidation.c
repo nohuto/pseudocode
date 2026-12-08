@@ -33,12 +33,12 @@ NTSTATUS __fastcall RcFrameConsolidation(
   __int64 v21; // rax
   __int64 v22; // rdx
   _UNKNOWN *retaddr; // [rsp+0h] [rbp+0h] BYREF
-  void *v37; // [rsp+F8h] [rbp+F8h]
+  void *v25; // [rsp+F8h] [rbp+F8h]
 
-  v37 = (void *)guard_dispatch_icall_no_overrides(a1);
+  v25 = (void *)guard_dispatch_icall_no_overrides(a1, a2, a3, a4);
   if ( (a6 & 0xFFFFFF3F) == 0x10000F )
   {
-    KeCheckStackAndTargetAddress((unsigned __int64)v37, a19);
+    KeCheckStackAndTargetAddress((unsigned __int64)v25, a19);
     if ( (KiKernelCetEnabled & 1) != 0 )
     {
       __asm { rdsspq  rdx }
@@ -58,7 +58,7 @@ NTSTATUS __fastcall RcFrameConsolidation(
       }
     }
     _mm_setcsr(HIDWORD(a6));
-    retaddr = v37;
+    retaddr = v25;
     _disable();
     __asm { iretq }
   }

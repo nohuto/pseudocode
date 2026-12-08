@@ -14,87 +14,87 @@
  *     memset_0
  */
 
-void *__fastcall KiInitPrcb(__int64 a1, int a2)
+void *__fastcall KiInitPrcb(struct _KPRCB *a1, int a2)
 {
   __int64 v4; // r8
   __int64 v5; // rcx
-  __int64 v6; // rax
-  __int64 v7; // rcx
+  struct _LIST_ENTRY *v6; // rax
+  struct _KPRCB *v7; // rcx
   __int64 i; // rdi
   void *result; // rax
 
-  *(_DWORD *)(a1 + 33888) = 1;
-  *(_DWORD *)(a1 + 33880) = 0;
-  *(_DWORD *)(a1 + 34548) = 0;
+  a1->QueueIndex = 1;
+  a1->ReadySummary = 0;
+  a1->ReadyThreadCount = 0;
   v4 = 0LL;
-  *(_QWORD *)(a1 + 34552) = 0LL;
-  *(_QWORD *)(a1 + 11656) = 0LL;
+  a1->ReadyQueueExpectedRunTime = 0LL;
+  a1->DeferredReadyListHead.Next = 0LL;
   do
   {
-    v5 = 16 * v4++;
-    v6 = v5 + a1 + 33984;
-    *(_QWORD *)(a1 + v5 + 33992) = v6;
-    *(_QWORD *)(a1 + v5 + 33984) = v6;
+    v5 = v4++;
+    v6 = &a1->DispatcherReadyListHead[v5];
+    a1->DispatcherReadyListHead[v5].Blink = v6;
+    a1->DispatcherReadyListHead[v5].Flink = v6;
   }
   while ( v4 != 32 );
-  KiInitializeSharedReadyQueue(*(_QWORD *)(a1 + 36616), a1);
-  *(_QWORD *)(a1 + 56) = *(_QWORD *)(a1 + 36616) + 576LL;
-  KiInitializeDpcList((_QWORD *)(a1 + 14528));
-  *(_QWORD *)(a1 + 14544) = 0LL;
-  *(_QWORD *)(a1 + 14552) = 0LL;
-  *(_DWORD *)(a1 + 14652) = 0;
-  *(_BYTE *)(a1 + 14650) = 0;
-  *(_DWORD *)(a1 + 14632) = KiMaximumDpcQueueDepth;
-  *(_DWORD *)(a1 + 14640) = KiMinimumDpcRate;
-  *(_DWORD *)(a1 + 34516) = KiAdjustDpcThreshold;
-  KeInitializeDpc((PRKDPC)(a1 + 33760), (PKDEFERRED_ROUTINE)KiDpcWatchdog, 0LL);
-  if ( !*(_QWORD *)(a1 + 33816) )
+  KiInitializeSharedReadyQueue((__int64)a1->SharedReadyQueue, (__int64)a1);
+  a1->PriorityState = a1->SharedReadyQueue->RunningSummary;
+  KiInitializeDpcList(&a1->DpcData[0].DpcList.ListHead.Next);
+  a1->DpcData[0].DpcLock = 0LL;
+  *(_QWORD *)&a1->DpcData[0].DpcQueueDepth = 0LL;
+  a1->DpcRequestSummary = 0;
+  a1->DpcRoutineActive = 0;
+  a1->MaximumDpcQueueDepth = KiMaximumDpcQueueDepth;
+  a1->MinimumDpcRate = KiMinimumDpcRate;
+  a1->AdjustDpcThreshold = KiAdjustDpcThreshold;
+  KeInitializeDpc(&a1->CallDpc, (PKDEFERRED_ROUTINE)KiDpcWatchdog, 0LL);
+  if ( !a1->CallDpc.DpcData )
   {
-    *(_WORD *)(a1 + 33762) = a2 + 2048;
+    a1->CallDpc.Number = a2 + 2048;
   }
-  *(_BYTE *)(a1 + 33761) = 2;
-  KeInitializeDpc((PRKDPC)(a1 + 41552), (PKDEFERRED_ROUTINE)KiSlistRollbackDpc, 0LL);
-  if ( !*(_QWORD *)(a1 + 41608) )
+  a1->CallDpc.Importance = 2;
+  KeInitializeDpc(&a1->SlistRollbackDpc, (PKDEFERRED_ROUTINE)KiSlistRollbackDpc, 0LL);
+  if ( !a1->SlistRollbackDpc.DpcData )
   {
-    *(_WORD *)(a1 + 41554) = a2 + 2048;
+    a1->SlistRollbackDpc.Number = a2 + 2048;
   }
-  KiInitializeBugcheckRecoveryProcessor(a1);
-  *(_QWORD *)(a1 + 14504) = -1LL;
-  *(_QWORD *)(a1 + 33864) = a1 + 33856;
-  *(_QWORD *)(a1 + 33856) = a1 + 33856;
-  InitializeSListHead((PSLIST_HEADER)(a1 + 14464));
-  KeGetPcr()->NtTib.ArbitraryUserPointer = (void *)(a1 + 1968);
-  *(_QWORD *)(a1 + 2200) = &CcBcbSpinLock;
-  *(_QWORD *)(a1 + 2192) = 0LL;
-  *(_QWORD *)(a1 + 2056) = &CcMasterSpinLock;
-  *(_QWORD *)(a1 + 2040) = &CcVacbSpinLock;
-  *(_QWORD *)(a1 + 2072) = &NonPagedPoolLock;
-  *(_QWORD *)(a1 + 2088) = &IopCancelSpinLock;
-  *(_QWORD *)(a1 + 2120) = &IopVpbSpinLock;
-  *(_QWORD *)(a1 + 2136) = &IopDatabaseLock;
-  *(_QWORD *)(a1 + 2152) = &IopCompletionLock;
-  *(_QWORD *)(a1 + 2168) = &NtfsStructLock;
-  *(_QWORD *)(a1 + 2184) = &AfdWorkQueueSpinLock;
-  *(_QWORD *)(a1 + 2048) = 0LL;
-  *(_QWORD *)(a1 + 2032) = 0LL;
-  *(_QWORD *)(a1 + 2064) = 0LL;
-  *(_QWORD *)(a1 + 2080) = 0LL;
-  *(_QWORD *)(a1 + 2112) = 0LL;
-  *(_QWORD *)(a1 + 2128) = 0LL;
-  *(_QWORD *)(a1 + 2144) = 0LL;
-  *(_QWORD *)(a1 + 2160) = 0LL;
-  *(_QWORD *)(a1 + 2176) = 0LL;
-  *(_QWORD *)(a1 + 2224) = 0LL;
-  *(_QWORD *)(a1 + 2232) = 0LL;
-  *(_DWORD *)(a1 + 37024) = (3 * (_WORD)a2) & 0x3FF;
-  *(_QWORD *)(a1 + 48) = 0LL;
-  *(_QWORD *)(a1 + 33872) = 0LL;
-  *(_DWORD *)(a1 + 33824) = 1;
-  KeInitializeDpc((PRKDPC)(a1 + 37288), (PKDEFERRED_ROUTINE)KiEntropyDpcRoutine, (PVOID)(a1 + 37024));
-  SymCryptEntropyAccumulatorInit0(a1 + 37504);
+  KiInitializeBugcheckRecoveryProcessor((__int64)a1);
+  a1->CurrentDpcRuntimeHistoryCached = -1LL;
+  a1->WaitListHead.Blink = &a1->WaitListHead;
+  a1->WaitListHead.Flink = &a1->WaitListHead;
+  InitializeSListHead(&a1->InterruptObjectPool);
+  KeGetPcr()->NtTib.ArbitraryUserPointer = a1->LockQueue;
+  a1->LockQueue[14].Lock = (unsigned __int64 *volatile)&CcBcbSpinLock;
+  a1->LockQueue[14].Next = 0LL;
+  a1->LockQueue[5].Lock = (unsigned __int64 *volatile)&CcMasterSpinLock;
+  a1->LockQueue[4].Lock = (unsigned __int64 *volatile)&CcVacbSpinLock;
+  a1->LockQueue[6].Lock = (unsigned __int64 *volatile)&NonPagedPoolLock;
+  a1->LockQueue[7].Lock = (unsigned __int64 *volatile)&IopCancelSpinLock;
+  a1->LockQueue[9].Lock = (unsigned __int64 *volatile)&IopVpbSpinLock;
+  a1->LockQueue[10].Lock = (unsigned __int64 *volatile)&IopDatabaseLock;
+  a1->LockQueue[11].Lock = (unsigned __int64 *volatile)&IopCompletionLock;
+  a1->LockQueue[12].Lock = (unsigned __int64 *volatile)&NtfsStructLock;
+  a1->LockQueue[13].Lock = (unsigned __int64 *volatile)&AfdWorkQueueSpinLock;
+  a1->LockQueue[5].Next = 0LL;
+  a1->LockQueue[4].Next = 0LL;
+  a1->LockQueue[6].Next = 0LL;
+  a1->LockQueue[7].Next = 0LL;
+  a1->LockQueue[9].Next = 0LL;
+  a1->LockQueue[10].Next = 0LL;
+  a1->LockQueue[11].Next = 0LL;
+  a1->LockQueue[12].Next = 0LL;
+  a1->LockQueue[13].Next = 0LL;
+  a1->LockQueue[16].Next = 0LL;
+  a1->LockQueue[16].Lock = 0LL;
+  a1->EntropyTimingState.EntropyCount = (3 * (_WORD)a2) & 0x3FF;
+  a1->PrcbLock = 0LL;
+  a1->WaitLock = 0LL;
+  a1->ClockKeepAlive = 1;
+  KeInitializeDpc(&a1->EntropyTimingState.Dpc, (PKDEFERRED_ROUTINE)KiEntropyDpcRoutine, &a1->EntropyTimingState);
+  SymCryptEntropyAccumulatorInit0((__int64)&a1->SymCryptEntropyAccumulatorState);
   if ( a2 )
   {
-    SymCryptEntropyAccumulatorInit1(a1 + 37504, 0LL);
+    SymCryptEntropyAccumulatorInit1((__int64)&a1->SymCryptEntropyAccumulatorState, 0LL);
   }
   else
   {
@@ -113,14 +113,14 @@ void *__fastcall KiInitPrcb(__int64 a1, int a2)
     KeSleepingProcessors[0] = 2097184LL;
     memset_0(&unk_140F16268, 0, 0x100uLL);
   }
-  KiIntSteerInitPrcb(a1);
+  KiIntSteerInitPrcb((__int64)a1);
   KeAbInitializeDpc(v7, a2);
-  KiInitializeSoftwareInterruptBatch((_DWORD *)(a1 + 13912));
-  *(_DWORD *)(a1 + 35924) = 0;
+  KiInitializeSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts.Level);
+  a1->CacheCount = 0;
   for ( i = 0LL; i != 5; ++i )
   {
-    *(_QWORD *)(264 * i + a1 + 44800) = 2097153LL;
-    result = memset_0((void *)(264 * i + a1 + 44808), 0, 0x100uLL);
+    *(_QWORD *)&a1->CacheProcessorSet[i].Count = 2097153LL;
+    result = memset_0(&a1->CacheProcessorSet[i].8, 0, sizeof(a1->CacheProcessorSet[i].8));
   }
   return result;
 }

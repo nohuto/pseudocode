@@ -38,13 +38,13 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   __int64 *v7; // rax
   __int64 v8; // rcx
   signed int v9; // eax
-  void (__fastcall *v10)(__int64, __int64 *); // rbx
-  volatile signed __int32 *v11; // rdx
+  IUnknownVtbl *lpVtbl; // rbx
+  IUnknownVtbl *v11; // rdx
   signed int v12; // eax
   unsigned int v13; // [rsp+20h] [rbp-E0h] BYREF
   unsigned int v14; // [rsp+24h] [rbp-DCh] BYREF
-  void (__fastcall ***v15)(_QWORD, void *, volatile signed __int32 **); // [rsp+28h] [rbp-D8h] BYREF
-  void (__fastcall *v16)(__int64, __int64 *); // [rsp+30h] [rbp-D0h] BYREF
+  RTL_SRWLOCK v15; // [rsp+28h] [rbp-D8h] BYREF
+  IUnknownVtbl *v16; // [rsp+30h] [rbp-D0h] BYREF
   signed int v17; // [rsp+38h] [rbp-C8h] BYREF
   signed int v18; // [rsp+3Ch] [rbp-C4h] BYREF
   volatile signed __int32 *v19; // [rsp+40h] [rbp-C0h] BYREF
@@ -53,8 +53,8 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   __int128 v22; // [rsp+58h] [rbp-A8h]
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v23; // [rsp+68h] [rbp-98h]
   __int64 *v24; // [rsp+70h] [rbp-90h]
-  void (__fastcall *v25)(__int64, __int64 *); // [rsp+78h] [rbp-88h] BYREF
-  volatile signed __int32 *v26; // [rsp+80h] [rbp-80h] BYREF
+  struct IUnknown v25; // [rsp+78h] [rbp-88h] BYREF
+  IUnknownVtbl *v26; // [rsp+80h] [rbp-80h] BYREF
   RTL_SRWLOCK *v27; // [rsp+88h] [rbp-78h] BYREF
   _BYTE v28[56]; // [rsp+90h] [rbp-70h] BYREF
   volatile signed __int32 *v29; // [rsp+C8h] [rbp-38h]
@@ -64,7 +64,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   memset_0(v30, 0, sizeof(v30));
   XamlExplorerHostTelemetry::XamlLaunchedOnThread::Start<>((XamlExplorerHostTelemetry::XamlLaunchedOnThread *)v30);
   memset_0(v28, 0, 0x40uLL);
-  v25 = 0LL;
+  v25.lpVtbl = 0LL;
   tip2::tip_test<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_OnLaunchedTest_WASDK,XamlExplorerHostTipTests::_tip_OnLaunchedTest_WASDK>>::start_and_watch_errors(
     (volatile signed __int32 **)&v25,
     (__int64)v28);
@@ -87,7 +87,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   winrt::impl::consume_Microsoft_UI_Xaml_IApplication<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK>::HighContrastAdjustment(
     (__int64)a1,
     &v13);
-  v15 = 0LL;
+  v15.Ptr = 0LL;
   v27 = 0LL;
   wil::AcquireSRWLockExclusive(&v27, a1 + 10);
   v24 = &qword_180948BE8;
@@ -102,41 +102,44 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   else
   {
     _InterlockedDecrement64(&qword_180948BE8);
-    v16 = (void (__fastcall *)(__int64, __int64 *))_lambda_1f68f4413181401bb9e1178e14cf0745_::_lambda_invoker_cdecl_;
+    v16 = (IUnknownVtbl *)_lambda_1f68f4413181401bb9e1178e14cf0745_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       v6,
       (__int64)&v25,
-      &v16);
+      (void (__fastcall **)(__int64, __int64 *))&v16);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v15, (__int64 *)&v25);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v15, &v25);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v27);
   v7 = winrt::impl::consume_Microsoft_UI_Xaml_IApplication<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK>::Resources(
          (__int64)a1,
          &v20);
-  v25 = 0LL;
+  v25.lpVtbl = 0LL;
   v8 = *v7;
   v21 = 0;
   v22 = 0LL;
-  v9 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v8 + 64LL))(v8, &v25);
+  v9 = (*(__int64 (__fastcall **)(__int64, struct IUnknown *))(*(_QWORD *)v8 + 64LL))(v8, &v25);
   winrt::check_hresult(&v17, v9, &v21);
-  v10 = v25;
-  v16 = v25;
-  if ( v15 )
+  lpVtbl = v25.lpVtbl;
+  v16 = v25.lpVtbl;
+  if ( v15.Ptr )
   {
     v26 = 0LL;
-    (**v15)(v15, &winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IResourceDictionary>, &v26);
+    (**(void (__fastcall ***)(PVOID, void *, IUnknownVtbl **))v15.Ptr)(
+      v15.Ptr,
+      &winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IResourceDictionary>,
+      &v26);
     v11 = v26;
-    v25 = (void (__fastcall *)(__int64, __int64 *))v26;
+    v25.lpVtbl = v26;
   }
   else
   {
-    v25 = 0LL;
+    v25.lpVtbl = 0LL;
     v11 = 0LL;
   }
   v21 = 0;
   v22 = 0LL;
-  v12 = (*(__int64 (__fastcall **)(_QWORD, volatile signed __int32 *))(*(_QWORD *)v10 + 104LL))(v10, v11);
+  v12 = (*((__int64 (__fastcall **)(IUnknownVtbl *, IUnknownVtbl *))lpVtbl->QueryInterface + 13))(lpVtbl, v11);
   winrt::check_hresult(&v18, v12, &v21);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);

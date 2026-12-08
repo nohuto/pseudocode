@@ -37,7 +37,7 @@
 char anonymous_namespace_::GetIsAadAccountAttached()
 {
   __int64 *v0; // rax
-  volatile signed __int32 *v1; // rdi
+  HRESULT (__stdcall *v1)(IInspectable *, HSTRING *); // rdi
   winrt *v2; // rax
   volatile signed __int64 *v3; // rbx
   _QWORD *v4; // rax
@@ -50,65 +50,61 @@ char anonymous_namespace_::GetIsAadAccountAttached()
   unsigned int v11; // eax
   enum AsyncStatus v12; // edx
   volatile signed __int64 *v14; // [rsp+20h] [rbp-19h] BYREF
-  _QWORD *v15; // [rsp+28h] [rbp-11h] BYREF
-  _QWORD *v16; // [rsp+30h] [rbp-9h] BYREF
-  void (__fastcall ***v17)(_QWORD, void *, __int64 *); // [rsp+38h] [rbp-1h] BYREF
-  RTL_SRWLOCK *v18; // [rsp+40h] [rbp+7h] BYREF
-  _QWORD v19[4]; // [rsp+48h] [rbp+Fh] BYREF
-  volatile signed __int32 *v20[3]; // [rsp+68h] [rbp+2Fh] BYREF
+  struct IInspectableVtbl v15; // [rsp+28h] [rbp-11h] BYREF
+  volatile signed __int32 *v16[3]; // [rsp+68h] [rbp+2Fh] BYREF
 
   if ( (unsigned int)IsDesktopExplorerProcess() )
   {
-    v0 = winrt::get_activation_factory<winrt::Windows::ApplicationModel::Core::CoreApplication,winrt::Windows::ApplicationModel::Core::ICoreApplicationPrivate>((__int64 *)v20);
+    v0 = winrt::get_activation_factory<winrt::Windows::ApplicationModel::Core::CoreApplication,winrt::Windows::ApplicationModel::Core::ICoreApplicationPrivate>((__int64 *)v16);
     winrt::impl::consume_Windows_System_IDispatcherQueueController<winrt::Windows::System::IDispatcherQueueController>::ShutdownQueueAsync(
       v0,
-      &v17);
-    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)v20);
+      &v15.Release);
+    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)v16);
     v14 = 0LL;
-    wil::AcquireSRWLockExclusive(&v18, (RTL_SRWLOCK *)&unk_18072B250);
-    winrt::hstring::hstring((winrt::hstring *)v20, (winrt::impl *)L"109AC4C8-3A39-4C99-AE27-0A8DAF7B66FC");
-    v1 = v20[0];
-    v19[0] = v20[0];
+    wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v15.GetIids, (RTL_SRWLOCK *)&unk_18072B250);
+    winrt::hstring::hstring((winrt::hstring *)v16, (winrt::impl *)L"109AC4C8-3A39-4C99-AE27-0A8DAF7B66FC");
+    v1 = (HRESULT (__stdcall *)(IInspectable *, HSTRING *))v16[0];
+    v15.GetRuntimeClassName = (HRESULT (__stdcall *)(IInspectable *, HSTRING *))v16[0];
     v2 = winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::TryLookup(
-           &v17,
-           (winrt *)&v16,
-           v19);
+           (void (__fastcall ****)(_QWORD, void *, __int64 *))&v15.Release,
+           (winrt *)&v15.AddRef,
+           &v15.GetRuntimeClassName);
     winrt::impl::as__anonymous_namespace_::AccountStatusMonitor_winrt::impl::abi_winrt::Windows::Foundation::IUnknown_void_::type_0_(
       (__int64 *)&v15,
       *(__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 **))v2);
     winrt::com_ptr__anonymous_namespace_::AccountStatusMonitor_::operator_((_QWORD **)&v14, &v15);
-    if ( v15 )
+    if ( v15.QueryInterface )
     {
       winrt::com_ptr__anonymous_namespace_::AccountStatusMonitor_::unconditional_release_ref(&v15);
     }
-    if ( v16 )
+    if ( v15.AddRef )
     {
-      winrt::com_ptr<CDesktopSpotlightNextContextMenuVerb>::unconditional_release_ref((__int64 *)&v16);
+      winrt::com_ptr<CDesktopSpotlightNextContextMenuVerb>::unconditional_release_ref((__int64 *)&v15.AddRef);
     }
     v3 = v14;
     if ( !v14 )
     {
-      v4 = winrt::make_self__anonymous_namespace_::AccountStatusMonitor_(&v16);
+      v4 = winrt::make_self__anonymous_namespace_::AccountStatusMonitor_(&v15.AddRef);
       winrt::com_ptr__anonymous_namespace_::AccountStatusMonitor_::operator_((_QWORD **)&v14, v4);
-      if ( v16 )
+      if ( v15.AddRef )
       {
-        winrt::com_ptr__anonymous_namespace_::AccountStatusMonitor_::unconditional_release_ref(&v16);
+        winrt::com_ptr__anonymous_namespace_::AccountStatusMonitor_::unconditional_release_ref((_QWORD **)&v15.AddRef);
       }
       v3 = v14;
       winrt::impl::as_winrt::Windows::Foundation::IInspectable__anonymous_namespace_::AccountStatusMonitor_0_(&v15, v14);
-      v19[0] = v1;
+      v15.GetRuntimeClassName = v1;
       winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
-        (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v17,
-        v19,
+        (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v15.Release,
+        &v15.GetRuntimeClassName,
         &v15);
-      if ( v15 )
+      if ( v15.QueryInterface )
       {
         winrt::com_ptr<CDesktopSpotlightNextContextMenuVerb>::unconditional_release_ref((__int64 *)&v15);
       }
       anonymous_namespace_::AccountStatusMonitor::Start((__int64)v3, v5);
     }
-    winrt::handle_type<winrt::impl::hstring_traits>::close(v20);
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v18);
+    winrt::handle_type<winrt::impl::hstring_traits>::close(v16);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)&v15.GetIids);
     if ( v3 )
     {
       wil::handle_wait(*((wil **)v3 + 4), (void *)0xFFFFFFFFLL);
@@ -116,25 +112,25 @@ char anonymous_namespace_::GetIsAadAccountAttached()
                                 L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
                                 L"AadAccountAttachedCache",
                                 0);
-      LODWORD(v15) = BoolValueFromHKCUHKLM;
+      LODWORD(v15.QueryInterface) = BoolValueFromHKCUHKLM;
       FileExplorerTelemetry::AccountStatusMonitorAadAttachedStateQueried<int &>(&v15);
       Results = BoolValueFromHKCUHKLM;
       winrt::com_ptr__anonymous_namespace_::AccountStatusMonitor_::unconditional_release_ref((_QWORD **)&v14);
-      winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v17);
+      winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v15.Release);
       return Results;
     }
-    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v17);
+    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v15.Release);
   }
   v8 = (char *)operator new(0x180uLL);
-  v18 = (RTL_SRWLOCK *)(v8 + 112);
+  v15.GetIids = (HRESULT (__stdcall *)(IInspectable *, ULONG *, IID **))(v8 + 112);
   *((_QWORD *)v8 + 14) = anonymous_namespace_::GetIsAadAccountAttachedFromTokenBrokerAsync__ResumeCoro_1;
   *((_DWORD *)v8 + 30) = 65538;
   memset_0(v8, 0, 0x70uLL);
   std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,>::promise_type::promise_type((__int64)v8);
   v14 = (volatile signed __int64 *)(v8 + 16);
   Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalAddRef((__int64 *)&v14);
-  v20[0] = 0LL;
-  winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)v20);
+  v16[0] = 0LL;
+  winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)v16);
   v8[368] = 0;
   anonymous_namespace_::GetIsAadAccountAttachedFromTokenBrokerAsync__ResumeCoro_1((__int64)(v8 + 112));
   v11 = winrt::impl::consume_Windows_Foundation_IAsyncInfo<winrt::Windows::Foundation::IAsyncOperation<bool>>::Status(

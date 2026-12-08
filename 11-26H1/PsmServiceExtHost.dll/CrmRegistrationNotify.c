@@ -15,14 +15,14 @@ __int64 __fastcall CrmRegistrationNotify(PRTL_SRWLOCK SRWLock, WNF_STATE_NAME *a
   NTSTATUS v4; // r13d
   unsigned int v5; // r12d
   ULONG v7; // eax
-  unsigned __int64 v8; // rdx
+  ULONGLONG v8; // rdx
   ULONGLONG Value; // rdi
   ULONGLONG v11; // rsi
   unsigned __int64 UnbiasedInterruptTimeMs64; // rax
   ULONGLONG v13; // rcx
   unsigned __int64 v14; // rbp
   unsigned __int64 v15; // r14
-  unsigned __int64 v16; // rax
+  ULONGLONG v16; // rax
   LARGE_INTEGER InterruptTime; // [rsp+70h] [rbp+8h] BYREF
   ULONG Buffer; // [rsp+80h] [rbp+18h] BYREF
 

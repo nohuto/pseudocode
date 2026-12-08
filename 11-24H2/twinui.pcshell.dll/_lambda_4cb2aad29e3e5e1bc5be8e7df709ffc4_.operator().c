@@ -38,7 +38,7 @@ __int64 __fastcall lambda_4cb2aad29e3e5e1bc5be8e7df709ffc4_::operator()(__int64 
     v3 = *(KeyboardHosting::InputAppLifecycleController **)(a1 + 48);
     v4 = *(_BYTE *)(a1 + 36);
     v5 = *(_DWORD *)(a1 + 32);
-    v6 = (RTL_SRWLOCK *)std::wstring::wstring((__int64)v9, a1);
+    v6 = (RTL_SRWLOCK *)std::wstring::wstring((__int64)v9, (_RTL_CRITICAL_SECTION *)a1);
     v7 = KeyboardHosting::InputAppLifecycleController::OnApplicationStateChanged_Dispatched(v3, v6, v5, v4);
     if ( v7 < 0 )
     {

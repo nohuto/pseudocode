@@ -85,7 +85,7 @@ LABEL_9:
           SchedulerAssist[5] &= v14;
           if ( v15 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -96,7 +96,7 @@ LABEL_9:
   }
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(v8 - 48);
+    ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(v8 - 48), 1, 1, a2);
   }
   if ( !v8 )
   {

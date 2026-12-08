@@ -24,16 +24,16 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::GetHighContra
   unsigned __int64 v5; // rsi
   unsigned __int64 v6; // r12
   unsigned __int64 v7; // r14
-  __int64 v8; // rbx
+  void *v8; // rbx
   unsigned __int64 v9; // r8
-  __int64 *v10; // rax
+  _QWORD *v10; // rax
   unsigned __int64 i; // r14
   __int64 v12; // rcx
-  unsigned __int64 v13; // rax
+  unsigned __int64 Ptr_low; // rax
   unsigned __int64 v14; // r12
   volatile signed __int32 *v15; // rbx
   __int64 (__fastcall *v16)(volatile signed __int32 *, HSTRING *); // rdi
-  const WCHAR *StringRawBuffer; // rax
+  const WCHAR *StringRawBuffer; // r8
   unsigned __int64 v18; // rbx
   unsigned __int64 v19; // rbx
   unsigned __int64 v20; // rbx
@@ -45,16 +45,16 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::GetHighContra
   __int64 v27; // [rsp+50h] [rbp-20h]
   __int64 v28; // [rsp+58h] [rbp-18h]
   __int64 v29; // [rsp+60h] [rbp-10h]
-  __int64 v30; // [rsp+B0h] [rbp+40h] BYREF
+  RTL_SRWLOCK v30; // [rsp+B0h] [rbp+40h] BYREF
   HSTRING string; // [rsp+C0h] [rbp+50h] BYREF
   volatile signed __int32 *v32; // [rsp+C8h] [rbp+58h] BYREF
 
-  HIDWORD(v30) = HIDWORD(a1);
-  LODWORD(v30) = 0;
+  HIDWORD(v30.Ptr) = HIDWORD(a1);
+  LODWORD(v30.Ptr) = 0;
   SureHCThemesLoaded = SystemSettings::DataModel::CHighContrastHelper::_MakeSureHCThemesLoaded(
                          (RTL_SRWLOCK *)&off_18041A7E0,
                          (enum SystemSettings::DataModel::ELoadStatus *)&v30);
-  if ( SureHCThemesLoaded >= 0 && (_DWORD)v30 == 2 )
+  if ( SureHCThemesLoaded >= 0 && LODWORD(v30.Ptr) == 2 )
   {
     v4 = 0LL;
     v26 = 0LL;
@@ -71,8 +71,8 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::GetHighContra
       {
         break;
       }
-      v8 = *(_QWORD *)(*((_QWORD *)*(&xmmword_18041A900 + 1) + v7) + 8LL);
-      v30 = v8;
+      v8 = *(void **)(*((_QWORD *)*(&xmmword_18041A900 + 1) + v7) + 8LL);
+      v30.Ptr = v8;
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v30);
       SureHCThemesLoaded = 0;
       if ( v5 == v29 )
@@ -98,8 +98,8 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::GetHighContra
       {
         v8 = 0LL;
       }
-      v30 = v8;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v30);
+      v30.Ptr = v8;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
       ++v7;
     }
     while ( SureHCThemesLoaded >= 0 );
@@ -110,16 +110,16 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::GetHighContra
       v23 = v12;
       if ( SureHCThemesLoaded >= 0 )
       {
-        LODWORD(v30) = 0;
+        LODWORD(v30.Ptr) = 0;
         SureHCThemesLoaded = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::get_Size(
                                a2,
                                &v30);
-        v13 = (unsigned int)v30;
-        v24 = (unsigned int)v30;
+        Ptr_low = LODWORD(v30.Ptr);
+        v24 = LODWORD(v30.Ptr);
         v14 = i;
         while ( SureHCThemesLoaded >= 0 )
         {
-          if ( v14 >= v13 )
+          if ( v14 >= Ptr_low )
           {
             v18 = v24;
             goto LABEL_24;
@@ -163,7 +163,7 @@ LABEL_24:
                   while ( v19 );
                   v18 = v24;
                 }
-                if ( v18 == (unsigned int)v30 )
+                if ( v18 == LODWORD(v30.Ptr) )
                 {
                   SureHCThemesLoaded = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
                                          a2,
@@ -178,7 +178,7 @@ LABEL_24:
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
           ++v14;
-          v13 = (unsigned int)v30;
+          Ptr_low = LODWORD(v30.Ptr);
         }
         v12 = v23;
       }
@@ -186,14 +186,14 @@ LABEL_24:
     }
     if ( SureHCThemesLoaded >= 0 )
     {
-      LODWORD(v30) = 0;
+      LODWORD(v30.Ptr) = 0;
       SureHCThemesLoaded = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::get_Size(
                              a2,
                              &v30);
       v20 = v5;
       if ( SureHCThemesLoaded >= 0 )
       {
-        v21 = (unsigned int)v30;
+        v21 = LODWORD(v30.Ptr);
         do
         {
           if ( v20 >= v21 )

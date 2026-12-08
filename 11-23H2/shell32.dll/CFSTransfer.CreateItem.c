@@ -40,13 +40,13 @@ __int64 __fastcall CFSTransfer::CreateItem(
   HANDLE v17; // r14
   int v19; // [rsp+50h] [rbp-39h] BYREF
   HANDLE hObject; // [rsp+58h] [rbp-31h] BYREF
-  __int64 v21; // [rsp+60h] [rbp-29h]
+  void *v21; // [rsp+60h] [rbp-29h]
   const struct _GUID *v22; // [rsp+68h] [rbp-21h]
   const struct _GUID *v23; // [rsp+70h] [rbp-19h]
   struct IUnknown *v24; // [rsp+78h] [rbp-11h] BYREF
   void *v25; // [rsp+80h] [rbp-9h] BYREF
 
-  v21 = (__int64)a4;
+  v21 = a4;
   v22 = a6;
   v23 = a8;
   *a9 = 0LL;
@@ -111,7 +111,7 @@ __int64 __fastcall CFSTransfer::CreateItem(
                          a5,
                          *((_DWORD *)this + 56),
                          v19,
-                         v21,
+                         (__int64)v21,
                          *((_DWORD *)this + 206),
                          &GUID_ff5693be_2ce0_4d48_b5c5_40817d1acdb9,
                          (void **)&v24);

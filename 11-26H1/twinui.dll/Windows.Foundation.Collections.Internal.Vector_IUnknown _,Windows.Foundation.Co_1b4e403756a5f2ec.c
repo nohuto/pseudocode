@@ -25,7 +25,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<IUnknown *
   unsigned int *v8; // rsi
   __int64 v9; // r9
   _BYTE *v10; // rcx
-  unsigned int *v11; // r14
+  __int64 v11; // r14
   unsigned int v12; // edx
   unsigned int v13; // r9d
   unsigned int v14; // r8d
@@ -58,20 +58,17 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<IUnknown *
       v7 = 0;
       v9 = *(_QWORD *)(a1 + 96);
       v10 = (_BYTE *)(v9 + 16LL * a2);
-      v11 = (unsigned int *)(a1 + 80);
+      v11 = a1 + 80;
       if ( v10[8] )
       {
         --*(_DWORD *)(a1 + 88);
-        v11 = (unsigned int *)(a1 + 80);
+        v11 = a1 + 80;
       }
       v18 = *(_OWORD *)v10;
       v12 = *v8;
       if ( a2 < *v8 - 1
-        && (v8 = v11, memmove_s_0(
-                        v10,
-                        16LL * (~a2 + v12),
-                        (const void *const)(v9 + 16LL * (a2 + 1)),
-                        16LL * (~a2 + v12))) )
+        && (v8 = (unsigned int *)v11,
+            memmove_s_0(v10, 16LL * (~a2 + v12), (const void *const)(v9 + 16LL * (a2 + 1)), 16LL * (~a2 + v12))) )
       {
         v7 = -2147418113;
         RoOriginateError(2147549183LL, 0LL);

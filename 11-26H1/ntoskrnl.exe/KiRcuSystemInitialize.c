@@ -8,7 +8,7 @@
  *     KiSrcuProcessorInitialize
  */
 
-void __fastcall KiRcuSystemInitialize(__int64 a1)
+void __fastcall KiRcuSystemInitialize(struct _KPRCB *a1)
 {
   _QWORD *v2; // r9
   __int64 v3; // r8
@@ -62,9 +62,9 @@ void __fastcall KiRcuSystemInitialize(__int64 a1)
   qword_140F16460 = 0LL;
   qword_140F16478 = 0LL;
   qword_140F16450 = 0LL;
-  v8 = 32LL * *(unsigned int *)(a1 + 36);
-  v9 = qword_140F16410 + ((unsigned __int64)(*(_DWORD *)(a1 + 36) / (unsigned int)BYTE1(KiRcuState[0])) << 6);
-  v10 = 1LL << (*(_DWORD *)(a1 + 36) % (unsigned int)BYTE1(KiRcuState[0]));
+  v8 = 32LL * a1->Number;
+  v9 = qword_140F16410 + ((unsigned __int64)(a1->Number / BYTE1(KiRcuState[0])) << 6);
+  v10 = 1LL << (a1->Number % BYTE1(KiRcuState[0]));
   *(_QWORD *)((char *)&unk_140F164C8 + v8) = v9;
   *(_QWORD *)((char *)&KiRcuData + v8) = v10;
   *(_QWORD *)((char *)&unk_140F164D0 + v8) = a1;
@@ -92,5 +92,5 @@ void __fastcall KiRcuSystemInitialize(__int64 a1)
   *(_QWORD *)(v9 + 16) |= *(_QWORD *)((char *)&KiRcuData + v8);
   KeReleaseSpinLock((PKSPIN_LOCK)(v9 + 24), v15);
   *(_DWORD *)((char *)&unk_140F164D8 + v8) |= 1u;
-  KiSrcuProcessorInitialize(a1, 1);
+  KiSrcuProcessorInitialize((__int64)a1, 1);
 }

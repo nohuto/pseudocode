@@ -71,7 +71,7 @@ __int64 __fastcall CoverWindowAcc::RuntimeClassInitialize(
     Instance = CoverWindowAcc_CreateInstance(
                  0LL,
                  v13,
-                 (struct IRawElementProviderFragment *)(((unsigned __int64)this + 8) & -(__int64)(this != 0LL)),
+                 (IRawElementProviderSimple *)(((unsigned __int64)this + 8) & -(__int64)(this != 0LL)),
                  &GUID_d6dd68d1_86fd_4332_8666_9abedea2d24c,
                  (void **)&pProvider);
     v9 = Instance;
@@ -109,7 +109,7 @@ LABEL_27:
     Instance = CoverWindowAcc_CreateInstance(
                  0LL,
                  L"TabletModeCoverWindow_EdgeTop",
-                 (struct IRawElementProviderFragment *)(((unsigned __int64)this + 8) & -(__int64)(this != 0LL)),
+                 (IRawElementProviderSimple *)(((unsigned __int64)this + 8) & -(__int64)(this != 0LL)),
                  &GUID_d6dd68d1_86fd_4332_8666_9abedea2d24c,
                  (void **)&pProvider);
     v9 = Instance;
@@ -144,7 +144,7 @@ LABEL_27:
     Instance = CoverWindowAcc_CreateInstance(
                  0LL,
                  v12,
-                 (struct IRawElementProviderFragment *)this + 1,
+                 (IRawElementProviderSimple *)this + 1,
                  &GUID_d6dd68d1_86fd_4332_8666_9abedea2d24c,
                  (void **)&pProvider);
     v9 = Instance;

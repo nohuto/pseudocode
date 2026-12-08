@@ -83,7 +83,7 @@ __int64 __fastcall CCompSwapChain::CopyFrontToBackBuffer(CCompSwapChain *this)
     v21.Size = *(_DWORD *)(v17 + 4 * v7 + 4);
     v10 = *((_QWORD *)this + 7);
     LODWORD(v21.Ptr) = v8;
-    CD3DDevice::CopySubresourceRegion(v10, *((_QWORD *)this + 12), 0, (int *)&v21, v9, 0, v8, SHIDWORD(v21.Ptr), 0);
+    CD3DDevice::CopySubresourceRegion(v10, *((_QWORD *)this + 12), 0, &v21, v9, 0, v8, SHIDWORD(v21.Ptr), 0);
     v11 = (FastRegion::Internal::CRgnData *)((v21.Reserved - HIDWORD(v21.Ptr)) * (v21.Size - LODWORD(v21.Ptr)));
     v5 += (int)v11;
     FastRegion::Internal::CRgnData::StepIterator(v11, (struct FastRegion::CRegion::Iterator *)v14);

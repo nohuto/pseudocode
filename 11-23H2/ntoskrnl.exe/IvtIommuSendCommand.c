@@ -31,12 +31,12 @@ __int64 __fastcall IvtIommuSendCommand(__int64 a1, unsigned __int64 a2, __int64 
   __int64 v14; // rax
   _QWORD *v15; // rdx
   _QWORD *v16; // rcx
-  __int64 v17; // r8
+  unsigned __int64 v17; // r8
   __int64 result; // rax
   _DWORD *SchedulerAssist; // r9
   __int64 v20; // rdx
   _QWORD *v21; // rdx
-  __int64 v22; // r8
+  unsigned __int64 v22; // r8
   __int64 v23; // rcx
   unsigned __int8 v24; // al
   struct _KPRCB *CurrentPrcb; // r9
@@ -157,7 +157,7 @@ __int64 __fastcall IvtIommuSendCommand(__int64 a1, unsigned __int64 a2, __int64 
   _InterlockedOr(v29, 0);
   if ( !v32 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     if ( (_DWORD)KiIrqlFlags )
     {
       v24 = KeGetCurrentIrql();

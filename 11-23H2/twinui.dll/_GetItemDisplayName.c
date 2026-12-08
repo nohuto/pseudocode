@@ -32,10 +32,7 @@ __int64 __fastcall _GetItemDisplayName(IUnknown *a1, unsigned __int16 **a2)
     {
       memset(v7, 0, 24);
       v6 = PKEY_ItemNameDisplay;
-      ActionInformation = CPropertyStoreHelperBase<IPropertyStore>::GetAsString<_tagpropertykey>(
-                            &v8,
-                            (__int128 *)&v6,
-                            a2);
+      ActionInformation = CPropertyStoreHelperBase<IPropertyStore>::GetAsString<_tagpropertykey>(&v8, &v6, a2);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v7);
     }
     CPropertyStoreHelperBase<IPropertyStore>::ClearPropertyStore(&v8);

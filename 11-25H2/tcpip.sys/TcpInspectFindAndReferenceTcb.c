@@ -16,7 +16,7 @@ PRTL_DYNAMIC_HASH_TABLE_ENTRY __fastcall TcpInspectFindAndReferenceTcb(
         __int16 a4,
         __int16 a5)
 {
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v8; // rdi
+  _RTL_DYNAMIC_HASH_TABLE_ENTRY *v8; // rdi
   __int64 v9; // rsi
   KIRQL v10; // bl
 

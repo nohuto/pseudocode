@@ -9,21 +9,21 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>,IEdgeUiTouchInvocation,IEdgeUiDiscreteInvocation>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
+        struct _GUID *a2,
         _QWORD *a3)
 {
   unsigned int v3; // r8d
   BOOL IsEqualGUID; // eax
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _QWORD *v6; // r10
   __int64 v7; // r11
   _QWORD *v8; // r10
   __int64 v9; // r11
 
-  if ( *a2 == -62389853
-    && a2[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
-    && a2[2] == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
-    && a2[3] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
+  if ( a2->Data1 == -62389853
+    && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
   {
     *a3 = a1;
     return 0;

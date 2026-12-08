@@ -31,7 +31,7 @@ __int64 __fastcall PopEsPowerSettingPolicyCallback(__int64 a1, _DWORD *a2, int a
       v5 = 1;
       byte_140F0D0B4 = 0;
     }
-    PopReleaseRwLock(&PopEsLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopEsLock);
     if ( v5 )
     {
       PopEsQueueStateEvaluation(0);

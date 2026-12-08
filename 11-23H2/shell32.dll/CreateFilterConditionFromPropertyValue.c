@@ -16,7 +16,12 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CreateFilterConditionFromPropertyValue(__int64 a1, __int64 a2, __int64 a3, IID *a4, void **a5)
+__int64 __fastcall CreateFilterConditionFromPropertyValue(
+        __int64 a1,
+        struct IUnknown *a2,
+        __int64 a3,
+        IID *a4,
+        void **a5)
 {
   int Instance; // esi
   const unsigned __int16 *v9; // rdx
@@ -36,11 +41,14 @@ __int64 __fastcall CreateFilterConditionFromPropertyValue(__int64 a1, __int64 a2
   PROPVARIANT pvar; // [rsp+80h] [rbp-21h] BYREF
   struct _tagpropertykey v25; // [rsp+98h] [rbp-9h] BYREF
 
-  Instance = (*(__int64 (__fastcall **)(__int64, struct _tagpropertykey *))(*(_QWORD *)a1 + 24LL))(a1, &v25);
+  Instance = (*(__int64 (__fastcall **)(__int64, struct _tagpropertykey *, __int64))(*(_QWORD *)a1 + 24LL))(
+               a1,
+               &v25,
+               a3);
   if ( Instance >= 0 )
   {
     memset(&v23, 0, sizeof(v23));
-    Instance = (*(__int64 (__fastcall **)(__int64, PROPVARIANT *))(*(_QWORD *)a2 + 40LL))(a2, &v23);
+    Instance = ((__int64 (__fastcall *)(struct IUnknown *, PROPVARIANT *))a2->lpVtbl[1].Release)(a2, &v23);
     if ( Instance >= 0 )
     {
       Instance = (*(__int64 (__fastcall **)(__int64, PROPVARIANT *, _QWORD, LPVOID *))(*(_QWORD *)a1 + 176LL))(
@@ -50,7 +58,7 @@ __int64 __fastcall CreateFilterConditionFromPropertyValue(__int64 a1, __int64 a2
                    &pv);
       if ( Instance >= 0 )
       {
-        if ( (**(int (__fastcall ***)(__int64, GUID *, __int64 *))a2)(
+        if ( ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))a2->lpVtbl->QueryInterface)(
                a2,
                &GUID_ad4ae633_00bf_4bb6_b527_91a0e28a6c78,
                &v19) < 0 )
@@ -156,7 +164,7 @@ LABEL_17:
               {
                 DPA_DestroyCallback(
                   (HDPA)v11,
-                  CDPA_Base<ICondition,CTContainer_PolicyRelease<ICondition>>::_StandardDestroyCB,
+                  (PFNDAENUMCALLBACK)CDPA_Base<ICondition,CTContainer_PolicyRelease<ICondition>>::_StandardDestroyCB,
                   0LL);
                 v11 = 0LL;
               }
@@ -169,7 +177,7 @@ LABEL_17:
             {
               DPA_DestroyCallback(
                 (HDPA)v11,
-                CDPA_Base<ICondition,CTContainer_PolicyUnOwned<ICondition>>::_StandardDestroyCB,
+                (PFNDAENUMCALLBACK)CDPA_Base<ICondition,CTContainer_PolicyUnOwned<ICondition>>::_StandardDestroyCB,
                 0LL);
               DPA_Destroy(0LL);
             }

@@ -15,7 +15,7 @@
 void __fastcall TransferCredentialsWorkerThread(PTP_CALLBACK_INSTANCE Instance, _LUID *Context)
 {
   int NegotiatePackage; // eax
-  CUser *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   unsigned __int16 v5; // dx
   NTSTATUS v6; // eax
   void *v7; // rcx
@@ -34,23 +34,23 @@ void __fastcall TransferCredentialsWorkerThread(PTP_CALLBACK_INSTANCE Instance, 
   Buffer = 0LL;
   LsaHandle = 0LL;
   memset(DestinationLuid, 0, sizeof(DestinationLuid));
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
   }
   NegotiatePackage = CGlobalStore::GetLsaHandle(xGlobalContext, &LsaHandle);
   if ( NegotiatePackage )
   {
     v4 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v5 = 15;
 LABEL_15:
-      WPP_SF_d(*((_QWORD *)v4 + 2), v5, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids, NegotiatePackage);
+      WPP_SF_d(v4->Logger, v5, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids, NegotiatePackage);
     }
   }
   else
@@ -59,9 +59,9 @@ LABEL_15:
     if ( NegotiatePackage )
     {
       v4 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v5 = 16;
         goto LABEL_15;
@@ -85,24 +85,24 @@ LABEL_15:
              &ProtocolStatus);
       if ( v6 < 0 || ProtocolStatus < 0 )
       {
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           LODWORD(ProtocolReturnBuffer) = ProtocolStatus;
           WPP_SF_dd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x11u,
             (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids,
             v6,
             ProtocolReturnBuffer);
         }
       }
-      else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-             && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
-             && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+             && (WPP_GLOBAL_Control->Flags[0] & 0x4000) != 0
+             && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x12u, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x12u, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
       }
     }
   }

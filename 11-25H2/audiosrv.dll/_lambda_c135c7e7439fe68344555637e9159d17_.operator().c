@@ -40,21 +40,21 @@ __int64 __fastcall lambda_c135c7e7439fe68344555637e9159d17_::operator()(
   int updated; // r14d
   int v21; // ebx
   int v22; // ebx
-  struct EffectPack *v23; // r13
+  __int64 v23; // r13
   unsigned __int64 v24; // rbx
   __int64 v25; // rax
   int v26; // eax
   __int64 v27; // rax
-  __int64 v28; // rax
+  struct _GUID *v28; // rax
   __int64 v29; // rax
-  struct EffectPack *v30; // rbx
+  __int64 v30; // rbx
   unsigned __int64 *v31; // r13
   __int64 v32; // rax
-  __int64 v33; // rax
+  struct _GUID *v33; // rax
   __int64 v34; // rax
   int v35; // eax
   struct _GUID *v36; // rax
-  struct EffectPack *v37; // rbx
+  __int64 v37; // rbx
   enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 v38; // edi
   struct _GUID v39; // xmm0
   int v40; // [rsp+30h] [rbp-50h] BYREF
@@ -148,7 +148,7 @@ LABEL_16:
       {
         if ( v22 == 1 )
         {
-          v23 = (struct EffectPack *)*a1;
+          v23 = *a1;
           v24 = *((int *)a1 + 28);
           v25 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(*a1 + 1712), v24);
           v26 = ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v25, a1 + 12);
@@ -164,17 +164,19 @@ LABEL_16:
             PropVariantClear(&pvar);
             goto LABEL_16;
           }
-          v27 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)v23 + 248, v24);
+          v27 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(v23 + 1984), v24);
           if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v27, a1 + 12) != -1 )
           {
-            v28 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)v23 + 214, v24);
+            v28 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                                    (unsigned __int64 *)(v23 + 1712),
+                                    v24);
             if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(v28, (_OWORD *)a1 + 6) )
             {
 LABEL_25:
               DelayedAECInsertionPolicy = -2147024882;
               goto LABEL_37;
             }
-            v29 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)v23 + 248, v24);
+            v29 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)(v23 + 1984), v24);
             ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Remove(v29, a1 + 12);
           }
           goto LABEL_34;
@@ -196,12 +198,14 @@ LABEL_36:
     {
       goto LABEL_6;
     }
-    v30 = (struct EffectPack *)*a1;
+    v30 = *a1;
     v31 = (unsigned __int64 *)(*a1 + 1712);
     v32 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](v31, a2[12]);
     if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Find(v32, a1 + 12) != -1 )
     {
-      v33 = gsl::span<CAudioSignalProcessingModeArray,-1>::operator[]((unsigned __int64 *)v30 + 248, *((int *)a1 + 28));
+      v33 = (struct _GUID *)gsl::span<CAudioSignalProcessingModeArray,-1>::operator[](
+                              (unsigned __int64 *)(v30 + 1984),
+                              *((int *)a1 + 28));
       if ( !(unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add(v33, (_OWORD *)a1 + 6) )
       {
         goto LABEL_25;
@@ -211,29 +215,29 @@ LABEL_36:
     }
     if ( *((_DWORD *)pData + 16) == 8 )
     {
-      v35 = *((_DWORD *)v30 + 528);
+      v35 = *(_DWORD *)(v30 + 2112);
       if ( v35 )
       {
-        *((_DWORD *)v30 + 528) = v35 - 1;
+        *(_DWORD *)(v30 + 2112) = v35 - 1;
         *((_DWORD *)v42 + 4) = 1;
       }
     }
   }
 LABEL_34:
   v36 = lambda_b5d2e7512e0cec9d80c41e9eebd2b3f7_::operator()((__int64)(a1 + 19), &v43);
-  v37 = (struct EffectPack *)*a1;
+  v37 = *a1;
   v38 = *((_DWORD *)a1 + 28);
   v39 = *v36;
   v43 = (struct _GUID)*((_OWORD *)a1 + 6);
   *(struct _GUID *)(pData + 44) = v39;
   LogAecEffectPolicyInsertion(
-    *((const struct _tlgProvider_t **)v37 + 265),
+    *(const struct _tlgProvider_t **)(v37 + 2120),
     (const struct _AEC_POLICY_RESULTS *)pData,
-    *(const unsigned __int16 **)(*((_QWORD *)v37 + 198) + 48LL),
+    *(const unsigned __int16 **)(*(_QWORD *)(v37 + 1584) + 48LL),
     &v43,
     v38);
   DelayedAECInsertionPolicy = CEndpointCharacteristics::PersistAECPolicy(
-                                *((CEndpointCharacteristics **)v37 + 198),
+                                *(CEndpointCharacteristics **)(v37 + 1584),
                                 v38,
                                 (const struct _tagpropertykey *)(a1 + 1),
                                 (const struct _AEC_POLICY_RESULTS *)pData);

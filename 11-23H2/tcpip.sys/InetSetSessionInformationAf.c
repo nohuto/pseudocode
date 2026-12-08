@@ -34,10 +34,10 @@ __int64 __fastcall InetSetSessionInformationAf(
         _DWORD *a18,
         _BYTE *a19,
         _BYTE *a20,
-        _DWORD *a21,
+        GUID *a21,
         _DWORD *a22,
         _WORD *a23,
-        _DWORD *a24)
+        GUID *a24)
 {
   __int64 v28; // rax
   __int64 (__fastcall *v29)(__int64 **); // rax
@@ -60,7 +60,8 @@ __int64 __fastcall InetSetSessionInformationAf(
   }
   v34[13] = a8;
   v34[12] = a9;
-  v34[7] = (__int64 *)__PAIR64__(a11, a10);
+  LODWORD(v34[7]) = a10;
+  HIDWORD(v34[7]) = a11;
   v34[8] = a12;
   LODWORD(v34[9]) = a13;
   v34[10] = a14;
@@ -105,7 +106,7 @@ __int64 __fastcall InetSetSessionInformationAf(
       {
         if ( a21 )
         {
-          *a21 = HIDWORD(v34[16]);
+          a21->Data1 = HIDWORD(v34[16]);
         }
         if ( a22 )
         {
@@ -117,7 +118,7 @@ __int64 __fastcall InetSetSessionInformationAf(
         }
         if ( a24 )
         {
-          *a24 = v34[18];
+          a24->Data1 = (unsigned int)v34[18];
         }
       }
     }

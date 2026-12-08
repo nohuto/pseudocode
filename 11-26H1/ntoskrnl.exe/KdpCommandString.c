@@ -31,13 +31,13 @@ void __fastcall KdpCommandString(
     v9 = KdEnterDebugger(a5, a6);
     CurrentPrcb = KeGetCurrentPrcb();
     v11 = v9;
-    KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v12);
+    KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v12);
     KdpCopyContext((__int64)CurrentPrcb->Context, *(_DWORD *)(a4 + 48) & CurrentPrcb->ContextFlagsInit, a4);
     KdpReportCommandStringStateChange(a1, a2, (__int64)CurrentPrcb->Context);
     v13 = *(_DWORD *)(a4 + 48);
     KdpCopyContext(a4, v13 & CurrentPrcb->ContextFlagsInit, (__int64)CurrentPrcb->Context);
     *(_DWORD *)(a4 + 48) = v13;
-    KiRestoreProcessorControlState((__int64)&CurrentPrcb->ProcessorState);
+    KiRestoreProcessorControlState(&CurrentPrcb->ProcessorState);
     LOBYTE(v14) = v11;
     KdExitDebugger(v14);
   }

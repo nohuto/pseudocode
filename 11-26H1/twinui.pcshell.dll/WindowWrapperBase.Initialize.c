@@ -27,32 +27,32 @@ __int64 WindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, __int6
   DWORD CurrentThreadId; // eax
   __int64 v14; // rcx
   int v15; // eax
-  _QWORD v17[3]; // [rsp+20h] [rbp-60h] BYREF
+  HSTRING_HEADER v17; // [rsp+20h] [rbp-60h] BYREF
   _QWORD v18[9]; // [rsp+38h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
   const WCHAR *v20; // [rsp+B0h] [rbp+30h] BYREF
   const WCHAR *v21; // [rsp+B8h] [rbp+38h] BYREF
   __int64 v22; // [rsp+D0h] [rbp+50h] BYREF
-  va_list va; // [rsp+D0h] [rbp+50h]
-  __int64 v24; // [rsp+D8h] [rbp+58h]
-  __int64 v25; // [rsp+E0h] [rbp+60h]
-  __int64 v26; // [rsp+E8h] [rbp+68h] BYREF
-  va_list va1; // [rsp+E8h] [rbp+68h]
-  const WCHAR *v28; // [rsp+F0h] [rbp+70h] BYREF
-  va_list va2; // [rsp+F0h] [rbp+70h]
+  __int64 v23; // [rsp+D8h] [rbp+58h]
+  struct IUnknown *v24; // [rsp+E0h] [rbp+60h]
+  __int64 v25; // [rsp+E8h] [rbp+68h] BYREF
+  const WCHAR *v26; // [rsp+F0h] [rbp+70h] BYREF
   va_list va3; // [rsp+F8h] [rbp+78h] BYREF
+  va_list va; // [rsp+D0h] [rbp+50h]
+  va_list va1; // [rsp+E8h] [rbp+68h]
+  va_list va2; // [rsp+F0h] [rbp+70h]
 
   va_start(va3, a4);
   va_start(va2, a4);
   va_start(va1, a4);
   va_start(va, a4);
   v22 = va_arg(va1, _QWORD);
-  v24 = va_arg(va1, _QWORD);
-  v25 = va_arg(va1, _QWORD);
+  v23 = va_arg(va1, _QWORD);
+  v24 = va_arg(va1, struct IUnknown *);
   va_copy(va2, va1);
-  v26 = va_arg(va2, _QWORD);
+  v25 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v28 = va_arg(va3, const WCHAR *);
+  v26 = va_arg(va3, const WCHAR *);
   (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 216LL))(a2);
   RmActivityImportanceInitialize(a1 + 252);
   v8 = *(_QWORD *)(a1 + 104);
@@ -76,13 +76,13 @@ __int64 WindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, __int6
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
   }
   *(_DWORD *)(a1 + 328) = v22;
-  *(_DWORD *)(a1 + 352) = v24;
+  *(_DWORD *)(a1 + 352) = v23;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 128),
-    v25);
+    v24);
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 280),
-    a2);
+    (struct IUnknown *)a2);
   v10 = Windows::Internal::String::Initialize<unsigned short const *>((HSTRING *)(a1 + 312), (const WCHAR **)va2);
   if ( v10 < 0 )
   {
@@ -91,7 +91,7 @@ __int64 WindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, __int6
       114LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windowwrapperbase.cpp",
       (const char *)(unsigned int)v10,
-      v17[0]);
+      (int)v17.Reserved.Reserved1);
   }
   winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
     &v20,
@@ -105,7 +105,7 @@ __int64 WindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, __int6
     (__int64)v18,
     v11);
   v12 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-          v17,
+          &v17,
           a1,
           (__int64)va1,
           (__int64)va3);
@@ -121,7 +121,7 @@ __int64 WindowWrapperBase::Initialize(__int64 a1, __int64 a2, __int64 a3, __int6
       195LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windowwrapperbase.cpp",
       (const char *)(unsigned int)v15,
-      v17[0]);
+      (int)v17.Reserved.Reserved1);
   }
   v20 = (const WCHAR *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(a1 + 16) + 280LL))(a1 + 16);
   v21 = (const WCHAR *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(a1 + 16) + 272LL))(a1 + 16);

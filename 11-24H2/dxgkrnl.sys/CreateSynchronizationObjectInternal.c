@@ -30,7 +30,7 @@ __int64 __fastcall CreateSynchronizationObjectInternal(
         struct DXGDEVICESYNCOBJECT **a8,
         struct DXGADAPTERSYNCOBJECT **a9)
 {
-  __int64 v10; // r14
+  struct ADAPTER_RENDER *v10; // r14
   DXGSYNCOBJECT **v13; // r12
   int v14; // eax
   int v15; // edx
@@ -66,7 +66,7 @@ __int64 __fastcall CreateSynchronizationObjectInternal(
   ADAPTER_RENDER *v46; // [rsp+F0h] [rbp+57h]
 
   v46 = a3;
-  v10 = (__int64)a3;
+  v10 = a3;
   if ( a1 && !ADAPTER_RENDER::IsCoreResourceSharedOwner(a3) )
   {
     WdLogSingleEntry0(1LL);
@@ -171,7 +171,7 @@ LABEL_5:
   v20 = a5;
   LODWORD(v10) = DXGGLOBAL::CreateSyncObject(
                    (__int64)v19,
-                   (struct ADAPTER_RENDER *)v10,
+                   v10,
                    (struct DXGDEVICE *)a1,
                    v16,
                    a4 + 8,
@@ -238,7 +238,7 @@ LABEL_38:
       v33 = 0;
     }
     SyncObject = DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendCreateSyncObject(v32, HostProcess, v33, (__int128 *)a4, v20, v43);
-    v10 = SyncObject;
+    v10 = (struct ADAPTER_RENDER *)SyncObject;
     if ( SyncObject >= 0 )
     {
       if ( (unsigned int)(*(_DWORD *)(a4 + 8) - 5) <= 1 )
@@ -257,7 +257,7 @@ LABEL_38:
         }
         v37 = (__int64 *)((char *)v35 + 56);
         v38 = MapGuestFenceCpuVaToHost(v44[0], (void **)v35 + 7, (unsigned __int64 *)v35 + 10, (unsigned int *)v35 + 22);
-        v10 = v38;
+        v10 = (struct ADAPTER_RENDER *)v38;
         if ( v38 >= 0 )
         {
           v39 = *v37;
@@ -279,7 +279,7 @@ LABEL_38:
             0x40000LL,
             0xFFFFFFFFLL,
             L"MapCpuVaForParavirtualization failed, returning 0x%I64x",
-            v10,
+            (__int64)v10,
             0LL,
             0LL,
             0LL,
@@ -306,7 +306,7 @@ LABEL_38:
         0x40000LL,
         0xFFFFFFFFLL,
         L"VmBusSendCreateSyncObject failed, returning 0x%I64x",
-        v10,
+        (__int64)v10,
         0LL,
         0LL,
         0LL,

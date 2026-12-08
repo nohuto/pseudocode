@@ -160,7 +160,7 @@ LABEL_16:
             SchedulerAssist[5] &= v27;
             if ( v23 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -174,7 +174,7 @@ LABEL_16:
       {
         if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v16, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)v16);
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)v16);
         }
         KeAbPostRelease((ULONG_PTR)v16);
         CurrentThread = KeGetCurrentThread();
@@ -202,7 +202,7 @@ LABEL_16:
               v32[5] &= v31;
               if ( v23 )
               {
-                KiRemoveSystemWorkPriorityKick(v30);
+                KiRemoveSystemWorkPriorityKick((__int64)v30);
               }
             }
           }

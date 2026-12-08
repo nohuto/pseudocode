@@ -48,7 +48,7 @@ unsigned __int64 __fastcall EtwpCovSampContextPruneModules(__int64 a1)
   _QWORD *v29; // rcx
   _OWORD **v30; // rcx
   __int64 v31; // rcx
-  _QWORD *v32; // rbx
+  void *v32; // rbx
   __int64 v33; // [rsp+28h] [rbp-89h]
   __int128 v34; // [rsp+30h] [rbp-81h] BYREF
   __int128 v35; // [rsp+40h] [rbp-71h] BYREF
@@ -236,7 +236,7 @@ LABEL_54:
       *(_QWORD *)(a1 + 1184) = 0LL;
       if ( (_InterlockedExchangeAdd64(v7, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 1176));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 1176));
       }
       KeAbPostRelease(a1 + 1176);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -257,7 +257,7 @@ LABEL_54:
           goto LABEL_54;
         }
         *(_QWORD *)&v34 = *(_QWORD *)v34;
-        v32 = (_QWORD *)(result - 72);
+        v32 = (void *)(result - 72);
         *(_QWORD *)(v31 + 8) = &v34;
         *(_QWORD *)(result - 72 + 64) = 0LL;
         *(_QWORD *)(result + 8) = result;

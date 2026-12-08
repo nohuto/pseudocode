@@ -28,6 +28,6 @@ BOOLEAN IoTryQueueWorkItem(
   {
     return 1;
   }
-  IopQueueWorkItemNotInsertedEpilog((__int64)IoWorkItem);
+  IopQueueWorkItemNotInsertedEpilog(IoWorkItem);
   return 0;
 }

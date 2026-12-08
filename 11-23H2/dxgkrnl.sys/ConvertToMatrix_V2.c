@@ -52,8 +52,8 @@ __int64 __fastcall ConvertToMatrix_V2(struct _D3DKMDT_GAMMA_RAMP *a1, struct _D3
   }
   else if ( (unsigned int)(a1->Type - 2) <= 1 )
   {
-    ColorSpaceTransformInitIdentityTransform((__int64)a2, (__int64)a2, a3);
-    return (unsigned int)ColorSpaceTransformCombine(0LL, (int *)a1, (__int64)a2);
+    ColorSpaceTransformInitIdentityTransform(a2, (__int64)a2, a3);
+    return (unsigned int)ColorSpaceTransformCombine(0LL, a1, a2);
   }
   return v3;
 }

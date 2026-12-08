@@ -39,11 +39,11 @@ MiracastConnection *__fastcall MiracastConnection::MiracastConnection(MiracastCo
   *((_QWORD *)this + 20) = 0LL;
   InitializeSRWLock((PSRWLOCK)this + 21);
   InitializeSRWLock((PSRWLOCK)this + 22);
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xAu, &WPP_239ccf8195023ab7a93406cf44abe986_Traceguids, this);
+    WPP_SF_q(WPP_GLOBAL_Control[2].Logger, 0xAu, &WPP_239ccf8195023ab7a93406cf44abe986_Traceguids, this);
   }
   return this;
 }

@@ -16,7 +16,7 @@ __int64 __fastcall SystemSettings::DataModel::CRadioInstanceListBase::GetValue(
 {
   int v6; // ebx
   const unsigned __int16 *v7; // r8
-  __int64 DebugInfo; // rcx
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rcx
   _RTL_CRITICAL_SECTION *v10; // [rsp+30h] [rbp+8h] BYREF
 
   WindowsGetStringRawBuffer((HSTRING)a2, 0LL);
@@ -25,10 +25,10 @@ __int64 __fastcall SystemSettings::DataModel::CRadioInstanceListBase::GetValue(
   if ( v6 >= 0 && SystemSettings::DataModel::IsHstringEqual(a2, L"Value", v7) )
   {
     EnterCriticalSection(this + 6);
-    DebugInfo = (__int64)this[7].DebugInfo;
+    DebugInfo = this[7].DebugInfo;
     v10 = this + 6;
     v6 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IIterable<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IObservableVector<SystemSettings::DataModel::ISettingItem *>>,Microsoft::WRL::FtmBase>>(
-           DebugInfo,
+           (__int64)DebugInfo,
            &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
            a3);
     Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v10);

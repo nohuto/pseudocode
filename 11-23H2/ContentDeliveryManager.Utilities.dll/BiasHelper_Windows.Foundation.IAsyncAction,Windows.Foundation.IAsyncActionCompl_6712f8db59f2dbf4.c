@@ -19,7 +19,7 @@ LPSTREAM *__fastcall BiasHelper<Windows::Foundation::IAsyncAction,Windows::Found
   *((_DWORD *)ppstm + 2) = 0;
   if ( a2 && a4 )
   {
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)ppstm);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)ppstm);
     StreamOnHGlobal = CreateStreamOnHGlobal(0LL, 1, ppstm);
     *((_DWORD *)ppstm + 2) = StreamOnHGlobal;
     if ( StreamOnHGlobal >= 0 )

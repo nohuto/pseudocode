@@ -10,6 +10,6 @@ void __fastcall CTaskCondition::~CTaskCondition(CTaskCondition *this)
 {
   *(_QWORD *)this = &CTaskCondition::`vftable'{for `CTaskConditionBase'};
   *((_QWORD *)this + 2) = &CTaskCondition::`vftable'{for `ITaskConditionInit'};
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
   *(_QWORD *)this = &CTaskConditionBase::`vftable';
 }

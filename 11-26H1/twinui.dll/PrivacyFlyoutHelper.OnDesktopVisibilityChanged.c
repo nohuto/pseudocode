@@ -30,7 +30,7 @@ __int64 __fastcall PrivacyFlyoutHelper::OnDesktopVisibilityChanged(
   else if ( _InterlockedExchange((volatile __int32 *)this + 22, 0) == 1 )
   {
     v4 = (__int128 *)lambda_547110194625afb30e1346eed892b91c_::_lambda_547110194625afb30e1346eed892b91c_(
-                       (__int64)v8,
+                       (IID *)v8,
                        &v10,
                        (__int64)this - 16);
     v6 = PrivacyFlyoutHelper::_TryAcquireLockAndExecuteOrRunLater__lambda_b2f6fcc786b41e2b75e40243883e93c6___(v5, v4);

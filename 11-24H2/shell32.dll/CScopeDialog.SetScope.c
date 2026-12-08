@@ -13,7 +13,7 @@ __int64 __fastcall CScopeDialog::SetScope(CScopeDialog *this, struct IScope *a2)
   __int64 result; // rax
 
   v2 = (char *)this + 152;
-  SafeRelease<IViewSettings>((__int64 *)this + 19);
+  SafeRelease<IViewSettings>((IUnknown *)this + 19);
   result = 0LL;
   if ( a2 )
   {

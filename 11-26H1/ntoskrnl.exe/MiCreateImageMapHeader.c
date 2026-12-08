@@ -71,7 +71,7 @@ signed int __fastcall MiCreateImageMapHeader(__int64 a1)
     *(_QWORD *)(a1 + 72) = Mdl;
     *(_QWORD *)(a1 + 88) = Mdl[1].Next;
     CcZeroEndOfLastPage(v1);
-    v10 = MiFlushDataSection((__int64)v1, &v21);
+    v10 = MiFlushDataSection(v1, &v21);
     if ( v10 == -1073741740 )
     {
       return -1073741740;
@@ -103,7 +103,7 @@ signed int __fastcall MiCreateImageMapHeader(__int64 a1)
     *(_QWORD *)(a1 + 112) = *v2;
     if ( (v3 & 0x4000) == 0 )
     {
-      if ( (unsigned int)MiCopyHeaderIfResident((__int64)v1, *(_QWORD *)(a1 + 88)) )
+      if ( (unsigned int)MiCopyHeaderIfResident(v1, *(_QWORD *)(a1 + 88)) )
       {
         *(_QWORD *)(a1 + 32) = 4096LL;
       }

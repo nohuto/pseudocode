@@ -93,7 +93,7 @@ void __fastcall MiHandleForceTrimWorkingSets(__int64 a1)
   if ( !v3 )
   {
 LABEL_37:
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -135,7 +135,7 @@ LABEL_37:
       v30 = *(_DWORD *)(v11 + 184);
       BYTE1(v30) = BYTE1(v30) & 0xF9 | 2;
       *(_WORD *)(v11 + 184) = v30;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v13 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -155,7 +155,7 @@ LABEL_37:
       }
       __writecr8(v13);
       MiAttachWorkingSet(v11);
-      v19 = MiLockWorkingSetShared(v11);
+      v19 = MiLockWorkingSetShared((_KPROCESS *)v11);
       MiSelfTrim(v11, v19);
       MiUnlockWorkingSetShared(v11, v19);
       MiDetachAndUnlockWorkingSet(v11, v20);
@@ -194,7 +194,7 @@ LABEL_28:
   {
     KeSetEvent((PRKEVENT)v1, 0, 0);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

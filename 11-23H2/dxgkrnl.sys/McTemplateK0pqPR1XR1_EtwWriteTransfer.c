@@ -23,30 +23,30 @@ NTSTATUS McTemplateK0pqPR1XR1_EtwWriteTransfer(__int64 a1, const EVENT_DESCRIPTO
   int v13; // [rsp+78h] [rbp+27h]
   int v14; // [rsp+7Ch] [rbp+2Bh]
   __int64 v15; // [rsp+B8h] [rbp+67h] BYREF
-  va_list va; // [rsp+B8h] [rbp+67h]
-  __int64 v17; // [rsp+C0h] [rbp+6Fh] BYREF
-  va_list va1; // [rsp+C0h] [rbp+6Fh]
-  __int64 v19; // [rsp+C8h] [rbp+77h]
-  __int64 v20; // [rsp+D0h] [rbp+7Fh]
+  __int64 v16; // [rsp+C0h] [rbp+6Fh] BYREF
+  __int64 v17; // [rsp+C8h] [rbp+77h]
+  __int64 v18; // [rsp+D0h] [rbp+7Fh]
   va_list va2; // [rsp+D8h] [rbp+87h] BYREF
+  va_list va; // [rsp+B8h] [rbp+67h]
+  va_list va1; // [rsp+C0h] [rbp+6Fh]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v15 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
+  v16 = va_arg(va2, _QWORD);
   v17 = va_arg(va2, _QWORD);
-  v19 = va_arg(va2, _QWORD);
-  v20 = va_arg(va2, _QWORD);
+  v18 = va_arg(va2, _QWORD);
   v6 = 8LL;
   v8 = 4LL;
   va_copy(v5, va);
   va_copy(v7, va1);
-  v9 = v19;
+  v9 = v17;
   v11 = 0;
   v14 = 0;
-  v12 = v20;
-  v10 = 8 * v17;
-  v13 = 8 * v17;
+  v12 = v18;
+  v10 = 8 * v16;
+  v13 = 8 * v16;
   return McGenEventWrite_EtwWriteTransfer((REGHANDLE *)&DxgkControlGuid_Context, a2, 0LL, 5u, &v4);
 }

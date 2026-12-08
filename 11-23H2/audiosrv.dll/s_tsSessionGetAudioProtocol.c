@@ -51,7 +51,7 @@ __int64 __fastcall s_tsSessionGetAudioProtocol(__int64 a1, unsigned int a2, __in
   v19 = L"s_tsSessionGetAudioProtocol";
   if ( (unsigned int)v8 >= 0x3E8 )
   {
-    ThreadpoolTimer = CreateThreadpoolTimer(CWatchdogTimer<1>::TimerCallback, pv, 0LL);
+    ThreadpoolTimer = CreateThreadpoolTimer((PTP_TIMER_CALLBACK)CWatchdogTimer<1>::TimerCallback, pv, 0LL);
     pv[0] = ThreadpoolTimer;
     if ( ThreadpoolTimer )
     {

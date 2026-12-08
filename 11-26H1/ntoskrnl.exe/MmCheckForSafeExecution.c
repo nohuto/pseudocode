@@ -22,7 +22,7 @@ bool __fastcall MmCheckForSafeExecution(
   struct _LIST_ENTRY *Address; // rbx
   struct _LIST_ENTRY *v11; // rax
   struct _LIST_ENTRY *v12; // rax
-  char v13; // bl
+  bool v13; // bl
 
   CurrentThread = KeGetCurrentThread();
   v7 = (char)a4;

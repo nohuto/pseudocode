@@ -221,7 +221,7 @@ LABEL_13:
                 {
                   if ( v16 )
                   {
-                    AddVideoModesWithStereoCode(v17, v43, v33, (__int64)v48, &v56, (__int64)a3);
+                    AddVideoModesWithStereoCode(v17, v43, v33, (__int64)v48, &v56, a3);
                     v19 = (unsigned __int16)v56;
                     v12 = 0LL;
                   }

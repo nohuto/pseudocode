@@ -6,7 +6,7 @@
  *     __security_check_cookie
  */
 
-LRESULT __fastcall LVUtil_ClientToLV(HWND a1, _DWORD *a2)
+LRESULT __fastcall LVUtil_ClientToLV(HWND a1, tagPOINT *a2)
 {
   LRESULT result; // rax
   int lParam; // [rsp+20h] [rbp-18h] BYREF
@@ -15,9 +15,9 @@ LRESULT __fastcall LVUtil_ClientToLV(HWND a1, _DWORD *a2)
   result = SendMessageW(a1, 0x1029u, 0LL, (LPARAM)&lParam);
   if ( (_DWORD)result )
   {
-    *a2 += lParam;
+    a2->x += lParam;
     result = lParam_4;
-    a2[1] += lParam_4;
+    a2->y += lParam_4;
   }
   return result;
 }

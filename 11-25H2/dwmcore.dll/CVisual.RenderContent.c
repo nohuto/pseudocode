@@ -91,17 +91,17 @@ __int64 __fastcall CVisual::RenderContent(CVisual *this, struct CDrawingContext 
   const struct CSurfaceBrush *v25; // rax
   __int64 (__fastcall *v26)(CEffectBrush **, struct CDrawingContext *, struct D2D_SIZE_F *, __m128 *); // r10
   float v27; // xmm0_4
-  bool (*v28)(CMaskBrush *__hidden, struct CDrawingContext *, bool *); // rax
+  __int64 (__fastcall *v28)(CMaskBrush *, struct CDrawingContext *, bool *); // rax
   CEffectBrush *v29; // rdi
   char v30; // r14
-  bool (__fastcall *v31)(CGradientBrush *__hidden, struct CDrawingContext *, bool *); // rax
+  bool (__fastcall *v31)(CGradientBrush *, struct CDrawingContext *, bool *); // rax
   char IsReadyToDraw; // al
   const struct CSurfaceBrush *v33; // rdi
-  bool (__fastcall *v34)(CNineGridBrush *__hidden, struct CDrawingContext *, bool *); // rax
+  char (__fastcall *v34)(CNineGridBrush *, struct CDrawingContext *, bool *); // rax
   const struct CSurfaceBrush *v35; // rdi
   char (__fastcall *v36)(CColorBrush *, struct CDrawingContext *, bool *); // rax
-  bool (__fastcall ***v37)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CDrawingContext *, bool *); // rcx
-  bool (__fastcall *v38)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CDrawingContext *, bool *); // r10
+  _BOOL8 (__fastcall ***v37)(CBitmapRenderStrategy *, const struct CSurfaceBrush *, struct CDrawingContext *, bool *); // rcx
+  _BOOL8 (__fastcall *v38)(CBitmapRenderStrategy *, const struct CSurfaceBrush *, struct CDrawingContext *, bool *); // r10
   __int64 v39; // r8
   char HasRenderingRealization; // di
   bool v41; // al
@@ -109,7 +109,7 @@ __int64 __fastcall CVisual::RenderContent(CVisual *this, struct CDrawingContext 
   signed __int32 v43; // edi
   int v44; // edi
   int v45; // edi
-  CReconstructableDrawListEntry_UVx2 *(__fastcall *v46)(CReconstructableDrawListEntry_UVx2 *, char); // rax
+  CDrawListCache *(__fastcall *v46)(CDrawListCache *, char); // rax
   struct _LIST_ENTRY *TreeDataListHead; // rax
   struct _LIST_ENTRY *v49; // r10
   _LIST_ENTRY *i; // rcx
@@ -118,8 +118,8 @@ __int64 __fastcall CVisual::RenderContent(CVisual *this, struct CDrawingContext 
   __int64 j; // rdx
   struct CDrawingContext **v54; // rdx
   struct CDrawingContext *k; // rcx
-  bool (__fastcall ***v56)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CDrawingContext *, bool *); // rcx
-  bool (__fastcall *v57)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CDrawingContext *, bool *); // r10
+  _BOOL8 (__fastcall ***v56)(CBitmapRenderStrategy *, const struct CSurfaceBrush *, struct CDrawingContext *, bool *); // rcx
+  _BOOL8 (__fastcall *v57)(CBitmapRenderStrategy *, const struct CSurfaceBrush *, struct CDrawingContext *, bool *); // r10
   __int64 v58; // r8
   char v59; // di
   struct CResource *Surface; // rcx
@@ -206,14 +206,14 @@ __int64 __fastcall CVisual::RenderContent(CVisual *this, struct CDrawingContext 
   void *v141; // [rsp+60h] [rbp-A0h] BYREF
   volatile signed __int32 *v142; // [rsp+68h] [rbp-98h] BYREF
   __m128 *v143; // [rsp+70h] [rbp-90h] BYREF
-  volatile signed __int32 *v144; // [rsp+78h] [rbp-88h] BYREF
+  CVisual *v144; // [rsp+78h] [rbp-88h] BYREF
   struct D2D_RECT_F v145; // [rsp+80h] [rbp-80h] BYREF
   volatile signed __int32 *v146; // [rsp+90h] [rbp-70h] BYREF
   char *v147; // [rsp+98h] [rbp-68h] BYREF
   char *v148; // [rsp+A0h] [rbp-60h] BYREF
   __int64 v149[3]; // [rsp+A8h] [rbp-58h] BYREF
   _EVENT_DATA_DESCRIPTOR v150; // [rsp+C0h] [rbp-40h] BYREF
-  volatile signed __int32 **v151; // [rsp+D0h] [rbp-30h]
+  CVisual **v151; // [rsp+D0h] [rbp-30h]
   __int64 v152; // [rsp+D8h] [rbp-28h]
   unsigned int *v153; // [rsp+E0h] [rbp-20h]
   __int64 v154; // [rsp+E8h] [rbp-18h]
@@ -485,7 +485,7 @@ LABEL_31:
             0,
             0,
             (__int64 *)&v143);
-          wil::com_ptr_t<CDrawListCache,wil::err_returncode_policy>::~com_ptr_t<CDrawListCache,wil::err_returncode_policy>(&v144);
+          wil::com_ptr_t<CDrawListCache,wil::err_returncode_policy>::~com_ptr_t<CDrawListCache,wil::err_returncode_policy>((volatile signed __int32 **)&v144);
         }
 LABEL_34:
         v24 = *v19;
@@ -537,7 +537,7 @@ LABEL_38:
           v134 = 0;
           if ( v27 > 0.0 && *((float *)this + 37) > 0.0 )
           {
-            v28 = (bool (*)(CMaskBrush *__hidden, struct CDrawingContext *, bool *))*((_QWORD *)v25 + 39);
+            v28 = (__int64 (__fastcall *)(CMaskBrush *, struct CDrawingContext *, bool *))*((_QWORD *)v25 + 39);
             if ( v28 == CMaskBrush::IsReadyToDraw )
             {
               v29 = v13[15];
@@ -548,7 +548,7 @@ LABEL_38:
               {
                 goto LABEL_56;
               }
-              v31 = *(bool (__fastcall **)(CGradientBrush *__hidden, struct CDrawingContext *, bool *))(*(_QWORD *)v29 + 312LL);
+              v31 = *(bool (__fastcall **)(CGradientBrush *, struct CDrawingContext *, bool *))(*(_QWORD *)v29 + 312LL);
               if ( v31 == CGradientBrush::IsReadyToDraw )
               {
                 v133 = std::vector<CColorGradientStop *>::empty((_QWORD *)v29 + 21);
@@ -579,7 +579,7 @@ LABEL_46:
               {
                 goto LABEL_53;
               }
-              v34 = *(bool (__fastcall **)(CNineGridBrush *__hidden, struct CDrawingContext *, bool *))(*(_QWORD *)v33 + 312LL);
+              v34 = *(char (__fastcall **)(CNineGridBrush *, struct CDrawingContext *, bool *))(*(_QWORD *)v33 + 312LL);
               if ( v34 == CNineGridBrush::IsReadyToDraw )
               {
                 v35 = (const struct CSurfaceBrush *)*((_QWORD *)v33 + 13);
@@ -590,7 +590,7 @@ LABEL_46:
                 v36 = *(char (__fastcall **)(CColorBrush *, struct CDrawingContext *, bool *))(*(_QWORD *)v35 + 312LL);
                 if ( v36 == CSurfaceBrush::IsReadyToDraw )
                 {
-                  v37 = (bool (__fastcall ***)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CDrawingContext *, bool *))*((_QWORD *)v35 + 17);
+                  v37 = (_BOOL8 (__fastcall ***)(CBitmapRenderStrategy *, const struct CSurfaceBrush *, struct CDrawingContext *, bool *))*((_QWORD *)v35 + 17);
                   v38 = **v37;
                   if ( v38 == CBitmapRenderStrategy::IsReadyToDraw )
                   {
@@ -601,7 +601,7 @@ LABEL_46:
                     wil::com_ptr_t<IBitmapResource,wil::err_returncode_policy>::~com_ptr_t<IBitmapResource,wil::err_returncode_policy>((__int64 *)&v138);
                     goto LABEL_52;
                   }
-                  if ( v38 == CPrimitiveGroupRenderStrategy::IsReadyToDraw )
+                  if ( (char *)v38 == (char *)CPrimitiveGroupRenderStrategy::IsReadyToDraw )
                   {
                     Surface = CSurfaceBrush::GetSurface(v35, (__int64)a2, (__int64)a3);
                     a2 = *(struct CDrawingContext **)(*(_QWORD *)Surface + 216LL);
@@ -642,7 +642,7 @@ LABEL_56:
                     v134 = v41;
                     goto LABEL_58;
                   }
-                  if ( v38 != CVisualSurfaceRenderStrategy::IsReadyToDraw )
+                  if ( (char *)v38 != (char *)CVisualSurfaceRenderStrategy::IsReadyToDraw )
                   {
                     HasRenderingRealization = (**v37)((CBitmapRenderStrategy *)v37, v35, v136, &v132);
                     goto LABEL_52;
@@ -662,9 +662,9 @@ LABEL_56:
                 HasRenderingRealization = HasSomethingToDraw;
                 goto LABEL_52;
               }
-              if ( (char *)v34 == (char *)CSurfaceBrush::IsReadyToDraw )
+              if ( v34 == CSurfaceBrush::IsReadyToDraw )
               {
-                v56 = (bool (__fastcall ***)(CBitmapRenderStrategy *__hidden, const struct CSurfaceBrush *, struct CDrawingContext *, bool *))*((_QWORD *)v33 + 17);
+                v56 = (_BOOL8 (__fastcall ***)(CBitmapRenderStrategy *, const struct CSurfaceBrush *, struct CDrawingContext *, bool *))*((_QWORD *)v33 + 17);
                 v57 = **v56;
                 if ( v57 == CBitmapRenderStrategy::IsReadyToDraw )
                 {
@@ -675,7 +675,7 @@ LABEL_56:
                   wil::com_ptr_t<IBitmapResource,wil::err_returncode_policy>::~com_ptr_t<IBitmapResource,wil::err_returncode_policy>((__int64 *)&v139);
                   goto LABEL_106;
                 }
-                if ( v57 == CPrimitiveGroupRenderStrategy::IsReadyToDraw )
+                if ( (char *)v57 == (char *)CPrimitiveGroupRenderStrategy::IsReadyToDraw )
                 {
                   v62 = CSurfaceBrush::GetSurface(v13[14], (__int64)a2, (__int64)a3);
                   a2 = *(struct CDrawingContext **)(*(_QWORD *)v62 + 216LL);
@@ -703,7 +703,7 @@ LABEL_106:
                   }
                   goto LABEL_54;
                 }
-                if ( v57 != CVisualSurfaceRenderStrategy::IsReadyToDraw )
+                if ( (char *)v57 != (char *)CVisualSurfaceRenderStrategy::IsReadyToDraw )
                 {
                   v59 = (**v56)((CBitmapRenderStrategy *)v56, v13[14], v136, &v132);
                   goto LABEL_106;
@@ -736,10 +736,7 @@ LABEL_106:
                 v30 = CColorBrush::IsReadyToDraw((CColorBrush *)v13, v136, &v134);
                 goto LABEL_58;
               }
-              v106 = ((__int64 (__fastcall *)(const struct CSurfaceBrush **, struct CDrawingContext *, bool *))v28)(
-                       v13,
-                       v136,
-                       &v134);
+              v106 = v28((CMaskBrush *)v13, v136, &v134);
             }
             v30 = v106;
 LABEL_58:
@@ -837,8 +834,8 @@ LABEL_65:
                   (__int64)"onecoreuap\\windows\\dwm\\common\\shared\\refcountbase.cpp",
                   (const char *)0x8007029CLL);
               }
-              v46 = *(CReconstructableDrawListEntry_UVx2 *(__fastcall **)(CReconstructableDrawListEntry_UVx2 *, char))(v14->m128_u64[0] + 16);
-              if ( (char *)v46 == (char *)CDrawListEntry::`scalar deleting destructor' )
+              v46 = *(CDrawListCache *(__fastcall **)(CDrawListCache *, char))(v14->m128_u64[0] + 16);
+              if ( v46 == CDrawListEntry::`scalar deleting destructor' )
               {
                 CDrawListEntry::~CDrawListEntry((CDrawListEntry *)v14);
                 CThreadLocalObjectCache<CDrawListEntry,CDrawListEntry>::Free(v14);
@@ -848,14 +845,14 @@ LABEL_65:
                 CReconstructableDrawListEntry::~CReconstructableDrawListEntry((CReconstructableDrawListEntry *)v14);
                 CThreadLocalObjectCache<CReconstructableDrawListEntry_UVx2,CReconstructableDrawListEntry_UVx2>::Free(v14);
               }
-              else if ( (char *)v46 == (char *)CDrawListCache::`scalar deleting destructor' )
+              else if ( v46 == CDrawListCache::`scalar deleting destructor' )
               {
                 CDrawListCache::~CDrawListCache((CDrawListCache *)v14);
                 CThreadLocalObjectCache<CDrawListCache,CDrawListCache>::Free(v14);
               }
               else
               {
-                v46((CReconstructableDrawListEntry_UVx2 *)v14, 1);
+                v46((CDrawListCache *)v14, 1);
               }
             }
           }
@@ -894,7 +891,7 @@ LABEL_27:
         v20 = v138;
         goto LABEL_299;
       }
-      Device = (struct CD3DDevice *)((__int64 (__fastcall *)(struct IBitmapResource *, __int64 (__fastcall *)(__int64), struct CD3DDevice *(__fastcall *)(CD2DResource *__hidden), struct CD3DDevice *(__fastcall *)(CD2DContext *)))v22)(
+      Device = (struct CD3DDevice *)((__int64 (__fastcall *)(struct IBitmapResource *, __int64 (__fastcall *)(__int64), struct CD3DDevice *(__fastcall *)(CD2DResource *), struct CD3DDevice *(__fastcall *)(CD2DContext *)))v22)(
                                       v139,
                                       IDeviceResourceMethodsT<CD2DBitmap,IDeviceTextureTarget>::GetDevice,
                                       CD2DResource::GetDevice,
@@ -1197,7 +1194,7 @@ LABEL_195:
         v115 = -1LL;
         LODWORD(v141) = v113;
         v137 = v114;
-        v144 = (volatile signed __int32 *)this;
+        v144 = this;
         v152 = 8LL;
         v154 = 4LL;
         v156 = 4LL;
@@ -1220,7 +1217,7 @@ LABEL_195:
         v165 = v6 + 1;
         v166 = 0;
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_ETWGUID_VISUAL_RENDERCONTENT,
           v110,
           8u,

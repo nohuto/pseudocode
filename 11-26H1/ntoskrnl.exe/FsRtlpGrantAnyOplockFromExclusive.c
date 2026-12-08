@@ -154,7 +154,17 @@ LABEL_16:
           FsRtlpOplockPerfSendData((__int64)(v30 + 21));
           v25 = 0;
         }
-        v26 = FsRtlpRequestShareableOplock(&v30, a3, a2, a4, a5, a6, 1, a10, a11, v25);
+        v26 = FsRtlpRequestShareableOplock(
+                &v30,
+                (struct _IO_STACK_LOCATION *)a3,
+                (PIRP)a2,
+                a4,
+                a5,
+                a6,
+                1,
+                a10,
+                a11,
+                v25);
         goto LABEL_30;
       }
 LABEL_15:

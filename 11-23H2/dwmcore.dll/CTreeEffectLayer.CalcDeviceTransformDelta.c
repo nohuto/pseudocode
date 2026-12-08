@@ -29,7 +29,7 @@ __int64 __fastcall CTreeEffectLayer::CalcDeviceTransformDelta(
   __int64 v8; // rcx
   signed __int32 ShadowBounds; // eax
   __int64 v10; // rcx
-  float *v11; // r8
+  _EVENT_DATA_DESCRIPTOR *v11; // r8
   CVisual *v12; // rcx
   float v13; // xmm0_4
   float v14; // xmm2_4
@@ -39,7 +39,7 @@ __int64 __fastcall CTreeEffectLayer::CalcDeviceTransformDelta(
   __int128 v18; // xmm0
   signed __int32 v20; // eax
   __int64 v21; // rcx
-  float v22[4]; // [rsp+30h] [rbp-49h] BYREF
+  _QWORD v22[2]; // [rsp+30h] [rbp-49h] BYREF
   _OWORD v23[4]; // [rsp+40h] [rbp-39h] BYREF
   int v24; // [rsp+80h] [rbp+7h]
   __int128 v25; // [rsp+90h] [rbp+17h] BYREF
@@ -64,14 +64,14 @@ __int64 __fastcall CTreeEffectLayer::CalcDeviceTransformDelta(
     }
     else
     {
-      v11 = (float *)((char *)this + 212);
+      v11 = (_EVENT_DATA_DESCRIPTOR *)((char *)this + 212);
       if ( *(_BYTE *)(*((_QWORD *)this + 32) + 729LL) )
       {
         CDrawingContext::CalcLocalSpaceClippedBounds((__int64)a2, &v25, v11);
       }
       else
       {
-        CDrawingContext::CalcWorldSpaceClippedBounds((__int64)a2, (__int64)&v25, v11);
+        CDrawingContext::CalcWorldSpaceClippedBounds((__int64)a2, (__int64)&v25, (float *)v11);
       }
     }
   }
@@ -93,18 +93,18 @@ __int64 __fastcall CTreeEffectLayer::CalcDeviceTransformDelta(
     }
     else
     {
-      CVisual::GetEffectiveSize(*((CVisual **)this + 32), v22, &v22[1]);
+      CVisual::GetEffectiveSize(*((CVisual **)this + 32), (float *)v22, (float *)v22 + 1);
       *(_QWORD *)&v25 = 0LL;
-      *((_QWORD *)&v25 + 1) = *(_QWORD *)v22;
+      *((_QWORD *)&v25 + 1) = v22[0];
       CMILMatrix::Transform2DBoundsHelper<1>((CMILMatrix *)v23, (struct MilRectF *)&v25, (float *)this + 49);
       CMILMatrix::SetToIdentity(a3);
     }
   }
   else
   {
-    CVisual::GetEffectiveSize(v12, v22, &v22[1]);
+    CVisual::GetEffectiveSize(v12, (float *)v22, (float *)v22 + 1);
     *(_QWORD *)&v25 = 0LL;
-    *((_QWORD *)&v25 + 1) = *(_QWORD *)v22;
+    *((_QWORD *)&v25 + 1) = v22[0];
     CMILMatrix::Transform2DBoundsHelper<1>(v3, (struct MilRectF *)&v25, (float *)this + 49);
     v13 = *((float *)this + 51) - *((float *)this + 49);
     v14 = *((float *)this + 70);

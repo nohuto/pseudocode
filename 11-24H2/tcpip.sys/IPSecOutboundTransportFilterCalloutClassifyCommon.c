@@ -81,7 +81,7 @@ LABEL_9:
   }
   memset(Entry, 0, 0x208uLL);
   *(_DWORD *)v15 = 6;
-  v18 = IpSecSetSecurityContext(a3, (__int64)v15);
+  v18 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a3, (__int64)v15);
   v17 = v18;
   if ( v18 )
   {

@@ -23,28 +23,27 @@ __int64 *__fastcall wil::details::shared_storage<wil::unique_any_t<wil::details:
   _QWORD *v4; // rdx
   __int64 v5; // r8
   __int64 *v6; // rax
-  _QWORD v8[2]; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v9[3]; // [rsp+30h] [rbp-18h] BYREF
-  void *v10; // [rsp+50h] [rbp+8h]
+  HSTRING_HEADER v8; // [rsp+20h] [rbp-28h] BYREF
+  void *v9; // [rsp+50h] [rbp+8h]
 
   std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(a1);
   if ( *v4 )
   {
-    v10 = operator new(24LL);
+    v9 = operator new(24LL);
     std::_Ref_count_obj2<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::_Ref_count_obj2<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-      (__int64)v10,
+      (__int64)v9,
       a2);
-    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v8);
+    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v8);
     std::shared_ptr<wil::details::shared_cloud_store_state>::_Set_ptr_rep_and_enable_shared<wil::details::shared_cloud_store_state>(
-      v8,
+      &v8,
       v5 + 16,
       v5);
     v6 = std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>(
-           v9,
-           v8);
+           &v8.Reserved.Reserved2[16],
+           &v8);
     std::shared_ptr<ViewInfoAuto>::swap(v6, a1);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v9);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v8);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)&v8.Reserved.Reserved2[16]);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v8);
   }
   return a1;
 }

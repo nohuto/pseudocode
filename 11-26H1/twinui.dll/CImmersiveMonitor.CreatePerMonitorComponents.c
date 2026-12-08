@@ -60,7 +60,7 @@ __int64 __fastcall CImmersiveMonitor::CreatePerMonitorComponents(RTL_SRWLOCK *th
     a2);
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-  v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)&this[-5], &v13);
+  v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(this - 5, &v13);
   v6 = IUnknown_QueryService(
          *v5,
          &IID_IImmersiveShellCreationBehavior,

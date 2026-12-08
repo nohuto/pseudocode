@@ -73,7 +73,7 @@ LONG __fastcall IopCancelIrpsInCurrentThreadListSpecialApc(__int64 a1, __int64 a
     KeReleaseSpinLock((PKSPIN_LOCK)&CurrentThread[1].WaitBlock[0].Thread, v8);
     if ( v11 )
     {
-      KeAlertThread((__int64)CurrentThread, 0);
+      KeAlertThread(CurrentThread, 0);
     }
   }
   return KeSetEvent((PRKEVENT)(a1 + 104), 0, 0);

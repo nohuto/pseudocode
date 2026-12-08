@@ -12,17 +12,17 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v4; // rcx
-  _QWORD *v5; // r8
+  GUID *v4; // rcx
+  __int64 *v5; // r8
   __int64 v7; // rdi
-  _DWORD *v8; // rcx
-  _QWORD *v9; // r8
+  GUID *v8; // rcx
+  __int64 *v9; // r8
   unsigned int CanCastTo; // r9d
   _QWORD *v11; // r8
   __int64 v12; // r10
   bool v13; // zf
 
-  if ( InlineIsEqualGUID(a2, &GUID_94569fa9_d3bb_4d01_bf7c_b8e1d8f8b30c) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_94569fa9_d3bb_4d01_bf7c_b8e1d8f8b30c) )
   {
     *v5 = a1;
     return 0LL;

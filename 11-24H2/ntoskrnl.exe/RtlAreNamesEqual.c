@@ -38,12 +38,12 @@ BOOLEAN __stdcall RtlAreNamesEqual(
   v7 = Length >> 1;
   if ( IgnoreCase && !UpcaseTable )
   {
-    v14 = RtlpUpcaseUnicodeStringPrivate((__int64)&UnicodeString, &ConstantNameA->Length);
+    v14 = RtlpUpcaseUnicodeStringPrivate(&UnicodeString, &ConstantNameA->Length);
     if ( v14 < 0 )
     {
       RtlRaiseStatus(v14);
     }
-    v15 = RtlpUpcaseUnicodeStringPrivate((__int64)&v18, &ConstantNameB->Length);
+    v15 = RtlpUpcaseUnicodeStringPrivate(&v18, &ConstantNameB->Length);
     ConstantNameA = &UnicodeString;
     v16 = v15;
     if ( v15 < 0 )

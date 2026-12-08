@@ -7,15 +7,15 @@
  *     UnRegisterOperationRegionHandler
  */
 
-__int64 __fastcall ACPIIoctlUnRegisterOpRegionHandler(ULONG_PTR a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlUnRegisterOpRegionHandler(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  unsigned int v3; // ebx
+  unsigned int Options; // ebx
   __int64 DeviceExtension; // rax
   unsigned int v6; // ebx
 
-  v3 = *(_DWORD *)(a3 + 16);
+  Options = a3->Parameters.Create.Options;
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  if ( v3 >= 0x10 )
+  if ( Options >= 0x10 )
   {
     v6 = UnRegisterOperationRegionHandler(
            *(__int64 **)(DeviceExtension + 760),

@@ -18,20 +18,20 @@ _QWORD *__fastcall std::vector<std::shared_ptr<WallpaperSurface>>::_Emplace_real
 {
   unsigned __int64 v5; // r14
   __int64 v6; // rax
-  unsigned __int64 v7; // rbx
+  __int64 v7; // rbx
   unsigned __int64 v8; // r15
   unsigned __int64 v9; // rcx
   unsigned __int64 v10; // rdx
   SIZE_T size_of; // rax
-  _QWORD *v12; // rax
-  _QWORD *v13; // rdi
-  _QWORD *v14; // r14
+  tagRECT *v12; // rax
+  tagRECT *v13; // rdi
+  tagRECT *v14; // r14
   char *v15; // rdx
-  _QWORD *v16; // r8
+  tagRECT *v16; // r8
   char *v17; // rcx
   _QWORD *result; // rax
   __int64 v19; // rcx
-  _QWORD *v20; // [rsp+20h] [rbp-48h]
+  tagRECT *v20; // [rsp+20h] [rbp-48h]
   __int64 v21; // [rsp+70h] [rbp+8h]
 
   v5 = (unsigned __int64)&a2[-*a1];
@@ -53,10 +53,10 @@ _QWORD *__fastcall std::vector<std::shared_ptr<WallpaperSurface>>::_Emplace_real
     }
   }
   size_of = std::_Get_size_of_n<16>(v7);
-  v12 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
+  v12 = (tagRECT *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
   v13 = v12;
   v20 = v12;
-  v14 = (_QWORD *)((char *)v12 + (v5 & 0xFFFFFFFFFFFFFFF0uLL));
+  v14 = (tagRECT *)((char *)v12 + (v5 & 0xFFFFFFFFFFFFFFF0uLL));
   try
   {
     std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v14, a3);
@@ -71,7 +71,7 @@ _QWORD *__fastcall std::vector<std::shared_ptr<WallpaperSurface>>::_Emplace_real
         a2,
         v13);
       v21 = (__int64)v13;
-      v16 = v14 + 2;
+      v16 = v14 + 1;
       v15 = (char *)a1[1];
       v17 = a2;
     }
@@ -80,11 +80,11 @@ _QWORD *__fastcall std::vector<std::shared_ptr<WallpaperSurface>>::_Emplace_real
       v15,
       v16);
     std::vector<std::shared_ptr<WallpaperSurface>>::_Change_array((__int64)a1, (__int64)v13, v8, v7);
-    result = v14;
+    result = &v14->left;
   }
   catch ( ... )
   {
-    std::_Destroy_range<std::allocator<std::shared_ptr<WallpaperSurface>>>(v21, (__int64)(v14 + 2));
+    std::_Destroy_range<std::allocator<std::shared_ptr<WallpaperSurface>>>(v21, (__int64)&v14[1]);
     std::allocator<std::shared_ptr<WallpaperVisual>>::deallocate(v19, v20, v7);
     throw;
   }

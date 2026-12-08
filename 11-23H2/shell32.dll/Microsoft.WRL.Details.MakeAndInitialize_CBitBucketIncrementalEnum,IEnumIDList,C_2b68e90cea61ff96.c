@@ -18,59 +18,60 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CBitBucketIncremen
         CBitBucketIncrementalEnum **a1,
         struct CBitBucket **a2,
         struct IRecycleBinManager **a3,
-        int *a4)
+        int *a4,
+        __int64 a5)
 {
-  void *v8; // rax
-  int v9; // esi
-  CBitBucketIncrementalEnum *v10; // rbx
-  volatile int *v11; // rdx
-  _DWORD *v13; // rcx
-  volatile int *v14; // rdx
-  unsigned int v15; // edi
-  CBitBucketIncrementalEnum *v16; // [rsp+20h] [rbp-28h] BYREF
-  void *v17; // [rsp+50h] [rbp+8h] BYREF
+  void *v9; // rax
+  int v10; // esi
+  CBitBucketIncrementalEnum *v11; // rbx
+  volatile int *v12; // rdx
+  GUID *v14; // rcx
+  volatile int *v15; // rdx
+  unsigned int v16; // edi
+  CBitBucketIncrementalEnum *v17; // [rsp+20h] [rbp-28h] BYREF
+  void *v18; // [rsp+50h] [rbp+8h] BYREF
 
   *a1 = 0LL;
-  v8 = operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v17 = v8;
-  if ( !v8 )
+  v9 = operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v18 = v9;
+  if ( !v9 )
   {
-    v9 = -2147024882;
+    v10 = -2147024882;
 LABEL_5:
-    Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>(&v17);
-    return (unsigned int)v9;
+    Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>(&v18);
+    return (unsigned int)v10;
   }
-  v10 = CBitBucketIncrementalEnum::CBitBucketIncrementalEnum((CBitBucketIncrementalEnum *)v8);
-  v16 = v10;
-  v17 = 0LL;
-  v9 = CBitBucketIncrementalEnum::RuntimeClassInitialize(v10, *a2, *a3, *a4);
-  if ( v9 < 0 )
+  v11 = CBitBucketIncrementalEnum::CBitBucketIncrementalEnum((CBitBucketIncrementalEnum *)v9);
+  v17 = v11;
+  v18 = 0LL;
+  v10 = CBitBucketIncrementalEnum::RuntimeClassInitialize(v11, *a2, *a3, *a4);
+  if ( v10 < 0 )
   {
-    Microsoft::WRL::ComPtr<CBitBucketIncrementalEnum>::~ComPtr<CBitBucketIncrementalEnum>((__int64 *)&v16, v11);
+    Microsoft::WRL::ComPtr<CBitBucketIncrementalEnum>::~ComPtr<CBitBucketIncrementalEnum>((__int64 *)&v17, v12);
     goto LABEL_5;
   }
   *a1 = 0LL;
   if ( InlineIsEqualGUID(&GUID_000214f2_0000_0000_c000_000000000046, &GUID_00000000_0000_0000_c000_000000000046) )
   {
-    *a1 = v10;
-    (*(void (__fastcall **)(CBitBucketIncrementalEnum *))(*(_QWORD *)v10 + 8LL))(v10);
-    v15 = 0;
+    *a1 = v11;
+    (*(void (__fastcall **)(CBitBucketIncrementalEnum *))(*(_QWORD *)v11 + 8LL))(v11);
+    v16 = 0;
   }
-  else if ( InlineIsEqualGUID(v13, v13) )
+  else if ( InlineIsEqualGUID(v14, v14) )
   {
-    *a1 = v10;
-    v15 = 0;
-    (*(void (__fastcall **)(CBitBucketIncrementalEnum *))(*(_QWORD *)v10 + 8LL))(v10);
+    *a1 = v11;
+    v16 = 0;
+    (*(void (__fastcall **)(CBitBucketIncrementalEnum *))(*(_QWORD *)v11 + 8LL))(v11);
   }
   else
   {
-    v15 = -2147467262;
+    v16 = -2147467262;
   }
-  if ( v10 )
+  if ( v11 )
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IRowsetEvents>::Release(
-      (__int64)v10,
-      v14);
+      (__int64)v11,
+      v15);
   }
-  return v15;
+  return v16;
 }

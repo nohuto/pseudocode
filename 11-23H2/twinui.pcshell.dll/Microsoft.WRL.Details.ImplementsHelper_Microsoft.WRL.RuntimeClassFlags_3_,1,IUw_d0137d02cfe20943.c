@@ -80,7 +80,7 @@ LABEL_29:
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                     v11 + 8,
-                    (_DWORD *)a2,
+                    (struct _GUID *)a2,
                     v7);
       if ( CanCastTo != -2147467262 )
       {

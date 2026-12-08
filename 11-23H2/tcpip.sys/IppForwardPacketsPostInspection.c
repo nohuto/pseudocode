@@ -61,7 +61,7 @@ LABEL_19:
     return 0;
   }
   DataBufferIfSafe = NetioGetDataBufferIfSafe(
-                       *(_QWORD *)(*v4 + 8),
+                       *(_NET_BUFFER **)(*v4 + 8),
                        *(unsigned __int8 *)(*(_QWORD *)(a2 + 48) + 8LL),
                        *(unsigned __int8 *)(*(_QWORD *)(a2 + 48) + 9LL));
   v15 = *(unsigned __int8 *)(*(_QWORD *)(a2 + 48) + 8LL);

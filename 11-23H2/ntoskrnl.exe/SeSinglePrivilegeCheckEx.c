@@ -25,7 +25,7 @@ BOOLEAN __fastcall SeSinglePrivilegeCheckEx(LUID a1, struct _SECURITY_SUBJECT_CO
   v6 = v5;
   if ( a3 )
   {
-    SePrivilegedServiceAuditAlarm(0LL, (__int64 *)a2, &v8.PrivilegeCount, v5);
+    SePrivilegedServiceAuditAlarm(0LL, a2, &v8.PrivilegeCount, v5);
   }
   return v6;
 }

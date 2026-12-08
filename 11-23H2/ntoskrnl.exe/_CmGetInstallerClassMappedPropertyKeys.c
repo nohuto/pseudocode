@@ -20,9 +20,9 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyKeys(
         unsigned int *a7)
 {
   unsigned int *v7; // rbx
-  __int64 *v8; // r14
+  const DEVPROPKEY **v8; // r14
   unsigned int v11; // ebp
-  __int64 v12; // rsi
+  const DEVPROPKEY *v12; // rsi
   __int64 result; // rax
   __int64 v14; // rax
   __int64 v15; // rcx
@@ -49,7 +49,7 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyKeys(
   v34 = a3;
   v33 = a1;
   v7 = a7;
-  v8 = (__int64 *)&CmClassRegPropMap;
+  v8 = (const DEVPROPKEY **)&CmClassRegPropMap;
   v32[0] = 0;
   LODWORD(a7) = 0;
   *v7 = 0;
@@ -78,8 +78,8 @@ __int64 __fastcall CmGetInstallerClassMappedPropertyKeys(
           if ( (unsigned int)v14 < a6 )
           {
             v15 = 5 * v14;
-            *(_OWORD *)(a5 + 4 * v15) = *(_OWORD *)v12;
-            *(_DWORD *)(a5 + 4 * v15 + 16) = *(_DWORD *)(v12 + 16);
+            *(_GUID *)(a5 + 4 * v15) = v12->fmtid;
+            *(_DWORD *)(a5 + 4 * v15 + 16) = v12->pid;
           }
         }
         v16 = *v7 + 1;

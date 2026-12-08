@@ -21,8 +21,9 @@ __int64 __fastcall ExpressEnablePri(ULONG_PTR BugCheckParameter1)
   unsigned __int8 v10; // [rsp+78h] [rbp+38h] BYREF
 
   LOBYTE(v8) = 0;
+  v7[1] = 0;
   v9 = 0;
-  *(_WORD *)v7 = 0;
+  v7[0] = 0;
   v10 = 0;
   ExpressQueryPri(BugCheckParameter1, &v8, &v7[1], &v10, v7, &v9);
   if ( (_BYTE)v8 )

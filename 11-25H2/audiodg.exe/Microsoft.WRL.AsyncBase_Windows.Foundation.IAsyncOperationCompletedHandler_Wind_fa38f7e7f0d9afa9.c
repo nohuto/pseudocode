@@ -31,7 +31,7 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
         *a2 = *(_QWORD *)(a1 + 24);
         if ( _InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 32), 0xFFFFFFFF) == 1 )
         {
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 24));
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)(a1 + 24));
         }
         return (unsigned int)v4;
       }

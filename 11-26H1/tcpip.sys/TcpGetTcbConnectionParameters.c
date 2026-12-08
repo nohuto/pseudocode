@@ -82,7 +82,7 @@ __int64 __fastcall TcpGetTcbConnectionParameters(SOCKADDR_IN6 *a, _QWORD *a2, _Q
                     v27,
                     v22,
                     NewIrql,
-                    (__int64)&a[1],
+                    a + 1,
                     &v21,
                     &v23) >= 0 )
         {

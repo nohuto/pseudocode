@@ -13,7 +13,7 @@ __int64 __fastcall CAcrylicSheet::SetIsLightTheme(CAcrylicSheet *this, char a2)
 {
   _DWORD *v3; // rax
   _DWORD *v4; // r8
-  int v6; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v6; // [rsp+30h] [rbp+8h] BYREF
   int v7; // [rsp+38h] [rbp+10h] BYREF
 
   if ( a2 != *((_BYTE *)this + 353) )

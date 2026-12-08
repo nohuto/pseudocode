@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<NonAgileDispatcher
   unsigned int v2; // edi
   volatile signed __int32 *v3; // rax
   volatile signed __int32 *v4; // rbx
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   volatile signed __int32 *v7; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = 0;

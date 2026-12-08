@@ -17,7 +17,7 @@
 void __fastcall CcDeleteBcbs(__int64 a1)
 {
   __int64 v1; // r15
-  _QWORD *v2; // r14
+  __int64 v2; // r14
   _QWORD *v3; // rdi
   _QWORD *v5; // rbx
   _QWORD *v6; // rax
@@ -33,7 +33,7 @@ void __fastcall CcDeleteBcbs(__int64 a1)
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-38h] BYREF
 
   v1 = *(_QWORD *)(a1 + 536);
-  v2 = (_QWORD *)(a1 + 16);
+  v2 = a1 + 16;
   v3 = *(_QWORD **)(a1 + 16);
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( v3 != (_QWORD *)(a1 + 16) )
@@ -78,7 +78,7 @@ void __fastcall CcDeleteBcbs(__int64 a1)
         {
           CcDeductDirtyPages(a1, *((_DWORD *)v5 + 1) >> 12);
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -95,7 +95,7 @@ void __fastcall CcDeleteBcbs(__int64 a1)
             SchedulerAssist[5] &= v14;
             if ( v15 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -103,6 +103,6 @@ void __fastcall CcDeleteBcbs(__int64 a1)
         CcDeallocateBcb((char *)v5);
       }
     }
-    while ( v3 != v2 );
+    while ( v3 != (_QWORD *)v2 );
   }
 }

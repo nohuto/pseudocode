@@ -30,7 +30,7 @@ __int64 __fastcall RaidCaptureLiveDump(__int64 a1, __int64 a2, __int64 a3)
   const char *v21; // rdi
   __int64 v23; // [rsp+40h] [rbp-B8h]
   int v24; // [rsp+90h] [rbp-68h]
-  __int128 v25; // [rsp+98h] [rbp-60h] BYREF
+  UNICODE_STRING v25; // [rsp+98h] [rbp-60h] BYREF
   __int128 v26; // [rsp+A8h] [rbp-50h] BYREF
   __int128 v27; // [rsp+B8h] [rbp-40h] BYREF
 
@@ -86,7 +86,7 @@ __int64 __fastcall RaidCaptureLiveDump(__int64 a1, __int64 a2, __int64 a3)
     }
     v15 = *(_QWORD *)(a1 + 16);
     v26 = *(_OWORD *)(a1 + 5000);
-    RaidDriverGetName(v15, (__int64)&v25);
+    RaidDriverGetName(v15, &v25);
     if ( (byte_1C0093A06 & 0x10) != 0 )
     {
       if ( a2 )
@@ -124,7 +124,7 @@ __int64 __fastcall RaidCaptureLiveDump(__int64 a1, __int64 a2, __int64 a3)
         SBYTE2(v24),
         (__int64)&v27,
         (__int64)&v26,
-        *((const wchar_t **)&v25 + 1),
+        v25.Buffer,
         v21,
         v20,
         v19,

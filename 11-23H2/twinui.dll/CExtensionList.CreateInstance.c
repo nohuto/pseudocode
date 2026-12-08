@@ -19,7 +19,7 @@
 __int64 __fastcall CExtensionList::CreateInstance(
         const unsigned __int16 *a1,
         const unsigned __int16 *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   __int64 v8; // r8

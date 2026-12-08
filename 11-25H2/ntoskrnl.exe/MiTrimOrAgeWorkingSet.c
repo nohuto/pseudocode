@@ -75,7 +75,7 @@ __int64 __fastcall MiTrimOrAgeWorkingSet(__int64 a1, __int64 a2, int a3)
   {
     MiEmptyWorkingSetInitiate(a1, 0, 0LL, -1LL);
   }
-  v10 = MiLockWorkingSetShared(a1);
+  v10 = MiLockWorkingSetShared((_KPROCESS *)a1);
   v11 = v10;
   if ( (v4 & 0x300) != 0 )
   {

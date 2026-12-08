@@ -10,5 +10,5 @@ __int64 __fastcall IoSetIoCompletion(__int64 a1, __int64 a2, __int64 a3, int a4,
 {
   int v7; // [rsp+38h] [rbp-10h]
 
-  return IoSetIoCompletionEx2(a1, a2, a3, a4, a5, a6, 0LL, v7);
+  return IoSetIoCompletionEx2((PDEVICE_OBJECT)a1, a2, a3, a4, a5, a6, 0LL, v7);
 }

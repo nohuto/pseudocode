@@ -40,7 +40,7 @@ void __fastcall KiAcquirePrcbLocksForPreemptionAttemptSlowPath(__int64 a1, int a
       return;
     }
     KiReleasePrcbLocksForIsolationUnit((__int64 *)a3);
-    KiAcquirePrcbLocksForIsolationUnit(a1, v7, a3);
+    KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)a1, v7, a3);
     if ( v8 >> 7 == **(_BYTE **)(a1 + 56) >> 7 )
     {
       return;

@@ -206,7 +206,7 @@ LABEL_20:
     }
     if ( v29 )
     {
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v29);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v29);
     }
   }
   Microsoft::WRL::ComPtr<IStreamGroupProxy>::InternalRelease(&v39);

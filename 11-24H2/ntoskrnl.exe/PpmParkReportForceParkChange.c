@@ -13,7 +13,7 @@
 void __fastcall PpmParkReportForceParkChange(struct _KPRCB *a1)
 {
   unsigned int Number; // r14d
-  char v3; // si
+  unsigned __int8 v3; // si
   char v4; // bp
   int v5; // ebx
   unsigned int v6; // edx
@@ -40,21 +40,21 @@ void __fastcall PpmParkReportForceParkChange(struct _KPRCB *a1)
   v6 = a1->Number;
   if ( v4 )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)&PpmParkForceParkingMask, v6);
+    KeInterlockedSetProcessorAffinityEx(&PpmParkForceParkingMask, v6);
   }
   else
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)&PpmParkForceParkingMask, v6);
+    KeInterlockedClearProcessorAffinityEx(&PpmParkForceParkingMask, v6);
   }
   v7 = a1->Number;
   if ( v3 )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)&PpmParkSoftParkingMask, v7);
+    KeInterlockedSetProcessorAffinityEx(&PpmParkSoftParkingMask, v7);
   }
   else
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)&PpmParkSoftParkingMask, v7);
+    KeInterlockedClearProcessorAffinityEx(&PpmParkSoftParkingMask, v7);
   }
   a1->PowerState.SoftParked = v3;
-  PpmEventCoreParkingForceParkedStateChange((__int64)a1, v4);
+  PpmEventCoreParkingForceParkedStateChange(a1, v4);
 }

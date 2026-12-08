@@ -23,19 +23,19 @@ _QWORD *__fastcall winrt::impl::composable_factory<winrt::Windows::Internal::She
   signed int v10; // eax
   unsigned int v12; // [rsp+28h] [rbp-18h] BYREF
   __int128 v13; // [rsp+30h] [rbp-10h]
-  _QWORD *v14; // [rsp+60h] [rbp+20h] BYREF
+  struct IUnknown v14; // [rsp+60h] [rbp+20h] BYREF
   __int64 v15; // [rsp+68h] [rbp+28h] BYREF
 
-  v14 = a1;
+  v14.lpVtbl = (IUnknownVtbl *)a1;
   v7 = winrt::impl::create_and_initialize<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::UI::WindowManagement::DisplayRegion const &>(a4);
   *((_QWORD *)v7 + 3) = *a2;
-  v14 = 0LL;
+  v14.lpVtbl = 0LL;
   winrt::attach_abi(
     (winrt *)&v14,
     (struct IUnknown *)(((unsigned __int64)v7 + 16) & ((unsigned __int128)-(__int128)(unsigned __int64)v7 >> 64)),
     (char *)v7 + 16);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a3, (__int64 *)&v14);
-  if ( v14 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a3, &v14);
+  if ( v14.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v14);
   }

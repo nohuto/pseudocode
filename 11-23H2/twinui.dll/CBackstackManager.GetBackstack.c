@@ -22,7 +22,7 @@
 
 __int64 __fastcall CBackstackManager::GetBackstack(IUnknown **this, struct IObjectArray **a2, __int64 a3)
 {
-  struct IObjectArray **Ptr; // r13
+  _QWORD *Ptr; // r13
   unsigned __int64 v5; // r15
   int v6; // r14d
   int ImmersiveAppArray; // edi
@@ -263,9 +263,9 @@ LABEL_6:
         ++v15;
       }
       while ( v15 < v14 );
-      Ptr = (struct IObjectArray **)v45.Ptr;
+      Ptr = (_QWORD *)v45.Ptr;
     }
-    ImmersiveAppArray = (**(__int64 (__fastcall ***)(struct IImmersiveApplication *, GUID *, struct IObjectArray **))v31)(
+    ImmersiveAppArray = (**(__int64 (__fastcall ***)(struct IImmersiveApplication *, GUID *, _QWORD *))v31)(
                           v31,
                           &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9,
                           Ptr);

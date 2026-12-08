@@ -35,18 +35,18 @@ void __fastcall CPTPEngine::RunStateMachine(RECT *this, struct PTPInput *a2)
   int v4; // r15d
   int v5; // r12d
   int v6; // edi
-  int v9; // eax
+  LONG v9; // eax
   LONG left; // eax
   unsigned int i; // edx
   LONG right; // eax
-  int bottom; // ecx
+  LONG bottom; // ecx
   unsigned __int64 v14; // rax
   unsigned __int64 v15; // rax
   LONG v16; // ecx
-  unsigned int v17; // eax
-  int v18; // ecx
+  LONG v17; // eax
+  LONG v18; // ecx
   char *v19; // r13
-  int v20; // edx
+  LONG v20; // edx
   LONG *p_right; // rsi
   unsigned int v22; // ecx
   unsigned int v23; // r15d
@@ -61,9 +61,9 @@ void __fastcall CPTPEngine::RunStateMachine(RECT *this, struct PTPInput *a2)
   unsigned int *p_bottom; // r12
   LONG v33; // eax
   int v34; // r8d
-  int v35; // eax
+  LONG v35; // eax
   int GestureAndMarkGesturingContactsAsNonResting; // r10d
-  int v37; // r9d
+  LONG v37; // r9d
   __int64 v38; // rax
   int v39; // eax
   LONG *v40; // r9
@@ -74,13 +74,13 @@ void __fastcall CPTPEngine::RunStateMachine(RECT *this, struct PTPInput *a2)
   int v45; // ecx
   int v46; // r8d
   char v47; // cl
-  CPTPEngine *j; // rax
-  int v49; // edx
+  RECT *j; // rax
+  LONG v49; // edx
   unsigned int v50; // r15d
   int v51; // r8d
   unsigned int v52; // edx
   LONG *v53; // rsi
-  int v54; // eax
+  LONG v54; // eax
   unsigned int v55; // ecx
   struct CContactState *v56; // rdx
   __int64 v57; // r10
@@ -116,7 +116,7 @@ void __fastcall CPTPEngine::RunStateMachine(RECT *this, struct PTPInput *a2)
   unsigned int v87; // r9d
   char *v88; // rcx
   __int64 v89; // r8
-  unsigned int v90; // edx
+  LONG v90; // edx
   int v91; // ecx
   int v92; // edx
   unsigned int k; // edx
@@ -521,10 +521,10 @@ LABEL_112:
   if ( this[244].right )
   {
     v47 = 0;
-    for ( j = (CPTPEngine *)&this[75].right; j != (CPTPEngine *)&this[225].right; j = (CPTPEngine *)((char *)j + 400) )
+    for ( j = (RECT *)((char *)this + 1208); j != (RECT *)&this[225].right; j += 25 )
     {
-      v49 = *(_DWORD *)j;
-      if ( (*(_DWORD *)j & 1) != 0 && (v49 & 0x80u) != 0 && (v49 & 4) != 0 )
+      v49 = j->left;
+      if ( (j->left & 1) != 0 && (v49 & 0x80u) != 0 && (v49 & 4) != 0 )
       {
         v47 = 1;
       }

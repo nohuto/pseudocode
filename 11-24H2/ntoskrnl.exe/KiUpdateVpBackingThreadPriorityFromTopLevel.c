@@ -34,16 +34,16 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(ULONG_PTR BugCheckPa
   __int64 v19; // rdi
   unsigned __int64 v20; // rcx
   int v21; // edx
-  __int64 *v22; // r15
+  struct _KPRCB **v22; // r15
   __int64 v23; // r12
-  __int64 v24; // rcx
+  struct _KPRCB *v24; // rcx
   int v25; // edx
-  __int64 *v26; // r15
+  struct _KPRCB **v26; // r15
   __int64 v27; // r12
-  __int64 v28; // rcx
+  struct _KPRCB *v28; // rcx
   __int64 v29; // [rsp+30h] [rbp-50h] BYREF
-  __int64 *v30; // [rsp+38h] [rbp-48h] BYREF
-  __int64 *v31; // [rsp+40h] [rbp-40h] BYREF
+  struct _KPRCB **v30; // [rsp+38h] [rbp-48h] BYREF
+  struct _KPRCB **v31; // [rsp+40h] [rbp-40h] BYREF
   volatile __int64 *v32; // [rsp+48h] [rbp-38h] BYREF
   __int64 v33; // [rsp+50h] [rbp-30h] BYREF
   __int64 v34; // [rsp+58h] [rbp-28h] BYREF
@@ -118,7 +118,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(ULONG_PTR BugCheckPa
     v33 = 0LL;
     v37 = 0LL;
     v18 = KiAcquireThreadStateLockForWrite(
-            BugCheckParameter1,
+            (struct _KTHREAD *)BugCheckParameter1,
             &v29,
             (unsigned __int64 *)&v33,
             &v32,
@@ -142,7 +142,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(ULONG_PTR BugCheckPa
           do
           {
             v28 = *v26;
-            *(_BYTE *)(*(_QWORD *)(*v26 + 56) + 64LL) ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v26 + 56) + 64LL)) & 7;
+            (*v26)->PriorityState[64].AllFields ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ (*v26)->PriorityState[64].AllFields) & 7;
             KiUpdateThreadQosGroupingSummaries(v28);
             ++v26;
             --v27;
@@ -165,7 +165,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(ULONG_PTR BugCheckPa
         do
         {
           v24 = *v22;
-          *(_BYTE *)(*(_QWORD *)(*v22 + 56) + 64LL) ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ *(_BYTE *)(*(_QWORD *)(*v22 + 56) + 64LL)) & 7;
+          (*v22)->PriorityState[64].AllFields ^= (*(_BYTE *)(BugCheckParameter1 + 516) ^ (*v22)->PriorityState[64].AllFields) & 7;
           KiUpdateThreadQosGroupingSummaries(v24);
           ++v22;
           --v23;

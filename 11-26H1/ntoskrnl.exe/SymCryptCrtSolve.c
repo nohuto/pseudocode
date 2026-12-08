@@ -28,7 +28,7 @@ __int64 __fastcall SymCryptCrtSolve(
         _DWORD *a7,
         __int64 a8)
 {
-  __int64 *v8; // r14
+  PKTIMER *v8; // r14
   unsigned int v10; // eax
   unsigned int v11; // ebx
   unsigned int v12; // eax
@@ -41,26 +41,26 @@ __int64 __fastcall SymCryptCrtSolve(
   unsigned int v19; // r13d
   int v20; // r8d
   __int64 v21; // r15
-  __int64 v22; // rbx
+  char *v22; // rbx
   _DWORD *v23; // rsi
-  _DWORD *v24; // rcx
+  char *v24; // rcx
   __int64 v25; // rbx
   __int64 v26; // rbp
-  _QWORD *v27; // r13
+  char *v27; // r13
   __int64 v28; // rax
   unsigned int v29; // ebx
   void *v31; // [rsp+30h] [rbp-58h]
   _DWORD *v32; // [rsp+38h] [rbp-50h]
-  __int64 v34; // [rsp+98h] [rbp+10h]
+  char *v34; // [rsp+98h] [rbp+10h]
 
-  v8 = (__int64 *)(a2 + 1);
+  v8 = a2 + 1;
   LOBYTE(v10) = KeReadStateSemaphore(a2[1]);
   v11 = v10;
   LOBYTE(v12) = KeReadStateSemaphore(*a2);
   v13 = a2;
   if ( v12 <= v11 )
   {
-    v13 = (PKTIMER *)v8;
+    v13 = v8;
   }
   LOBYTE(v14) = KeReadStateSemaphore(*v13);
   v15 = v14;
@@ -74,11 +74,11 @@ __int64 __fastcall SymCryptCrtSolve(
   }
   v20 = v15;
   v21 = v16;
-  v22 = (__int64)a7 + v16;
+  v22 = (char *)a7 + v16;
   v23 = SymCryptIntCreate(a7, v16, v20);
-  v31 = (void *)SymCryptModElementCreate(v22, (unsigned int)v18, (__int64)*a2);
-  v24 = (_DWORD *)(v18 + v22);
-  v34 = v18 + v22;
+  v31 = (void *)SymCryptModElementCreate((__int64)v22, (unsigned int)v18, (__int64)*a2);
+  v24 = &v22[v18];
+  v34 = &v22[v18];
   v25 = v19;
   v32 = SymCryptIntCreate(v24, v19, v17);
   if ( a1 != 2 )
@@ -86,18 +86,18 @@ __int64 __fastcall SymCryptCrtSolve(
     return 32782;
   }
   v26 = a8 - v19 - v18 - v21;
-  v27 = (_QWORD *)(v19 + v34);
-  SymCryptModElementToInt((_DWORD *)*v8, a4[1], (__int64)v23, v25 + v34, v26);
+  v27 = &v34[v19];
+  SymCryptModElementToInt(*v8, a4[1], (__int64)v23, (__int64)&v34[v25], v26);
   SymCryptIntToModElement((__int64)v23, *a2, v31, v27, v26);
   SymCryptModSub(*a2, *a4);
   SymCryptModMul(*a2, *a3);
   SymCryptModElementToInt(*a2, (__int64)v31, (__int64)v23, (__int64)v27, v26);
-  v28 = SymCryptIntFromModulus(*v8);
+  v28 = SymCryptIntFromModulus((__int64)*v8);
   SymCryptIntMulMixedSize((__int64)v23, v28, (__int64)v32, (__int64)v27, v26);
   v29 = SymCryptIntCopyMixedSize((__int64)v32, a6);
   if ( !v29 )
   {
-    SymCryptModElementToInt((_DWORD *)*v8, a4[1], (__int64)v23, (__int64)v27, v26);
+    SymCryptModElementToInt(*v8, a4[1], (__int64)v23, (__int64)v27, v26);
     if ( (unsigned int)SymCryptIntAddMixedSize((__int64)v23, a6, a6) )
     {
       return 32782;

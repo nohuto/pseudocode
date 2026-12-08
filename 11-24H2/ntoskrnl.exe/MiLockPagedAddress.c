@@ -41,7 +41,7 @@ __int64 __fastcall MiLockPagedAddress(ULONG_PTR BugCheckParameter1)
   v2 = ((BugCheckParameter1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v3 = 0LL;
   v4 = ((v2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v5 = MiLockWorkingSetShared((__int64)&unk_140E38140);
+  v5 = MiLockWorkingSetShared((_KPROCESS *)&unk_140E38140);
   while ( 1 )
   {
     while ( 1 )
@@ -62,7 +62,7 @@ __int64 __fastcall MiLockPagedAddress(ULONG_PTR BugCheckParameter1)
         KeBugCheckEx(0x7Au, 2uLL, v15, 0LL, BugCheckParameter1);
       }
 LABEL_18:
-      MiLockWorkingSetShared((__int64)&unk_140E38140);
+      MiLockWorkingSetShared((_KPROCESS *)&unk_140E38140);
     }
     if ( (v6 & 0x200) == 0 )
     {

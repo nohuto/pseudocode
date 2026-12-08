@@ -18,13 +18,13 @@
  */
 
 _QWORD *__fastcall wil::com_ptr_t<IUnknown,wil::err_exception_policy>::com_ptr_t<IUnknown,wil::err_exception_policy>(
-        _QWORD *a1,
-        __int64 a2)
+        GUID *a1,
+        IAgileReference *a2)
 {
-  *a1 = a2;
+  *(_QWORD *)&a1->Data1 = a2;
   if ( a2 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+    ((void (__fastcall *)(IAgileReference *))a2->lpVtbl->AddRef)(a2);
   }
-  return a1;
+  return &a1->Data1;
 }

@@ -56,7 +56,7 @@ __int64 __fastcall DXGGLOBAL::CreateAdapter(
   ADAPTER_RENDER **v22; // r15
   struct _LUID *v23; // rdx
   __int64 v24; // r12
-  bool IsAdapterSessionized; // al
+  char IsAdapterSessionized; // al
   char v26; // r8
   unsigned __int64 v27; // rax
   __int64 *v28; // rax
@@ -154,7 +154,7 @@ __int64 __fastcall DXGGLOBAL::CreateAdapter(
           }
           v8 = a4;
         }
-        DpiReportAdapter((__int64)DeviceObject, v11);
+        DpiReportAdapter(DeviceObject, v11);
         v22 = (ADAPTER_RENDER **)(v11 + 2928);
         if ( *(_QWORD *)(v11 + 2928) )
         {

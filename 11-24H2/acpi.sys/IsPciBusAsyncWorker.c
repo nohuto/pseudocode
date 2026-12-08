@@ -22,7 +22,7 @@ __int64 __fastcall IsPciBusAsyncWorker(__int64 a1, int a2, __int64 a3, _QWORD *a
   __int64 v8; // rdi
   __int64 v9; // rax
   int v10; // eax
-  __int64 v11; // r14
+  _QWORD *v11; // r14
   __int64 *v12; // rbp
   const char *v13; // rcx
   int v14; // eax
@@ -80,13 +80,13 @@ LABEL_52:
   v10 = *((_DWORD *)a4 + 2);
   if ( (v10 & 1) == 0 )
   {
-    v11 = (__int64)(a4 + 2);
+    v11 = a4 + 2;
     *((_DWORD *)a4 + 2) = v10 | 1;
     a4[2] = 0LL;
     v12 = AMLIGetNamedChild(v7, 1145653343);
     if ( v12 )
     {
-      v6 = ACPIGet(*a4, 1145653343, 738722310, 0LL, 0, (__int64)IsPciBusAsyncWorker, (__int64)a4, v11, 0LL);
+      v6 = ACPIGet(*a4, 1145653343, 738722310, 0LL, 0, (__int64)IsPciBusAsyncWorker, (__int64)a4, (__int64)v11, 0LL);
       AMLIDereferenceHandleEx((volatile signed __int32 *)v12);
       if ( v6 == 259 )
       {
@@ -219,7 +219,7 @@ LABEL_12:
     v6 = -1073741661;
     goto LABEL_22;
   }
-  v6 = IsPciBusAsync(v21, IsPciBusAsyncWorker, a4, (char *)a4 + 36);
+  v6 = IsPciBusAsync(v21, (KSPIN_LOCK)IsPciBusAsyncWorker, (KSPIN_LOCK)a4, (_BYTE *)a4 + 36);
   AMLIDereferenceHandleEx(v22);
   if ( v6 == 259 )
   {

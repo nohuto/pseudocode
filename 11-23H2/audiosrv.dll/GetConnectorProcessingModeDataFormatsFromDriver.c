@@ -14,7 +14,7 @@
 
 // Hidden C++ exception states: #wind=12
 __int64 __fastcall GetConnectorProcessingModeDataFormatsFromDriver(
-        __int64 *a1,
+        struct IMMDeviceEnumerator *a1,
         __int64 a2,
         __int128 *a3,
         int a4,
@@ -24,7 +24,7 @@ __int64 __fastcall GetConnectorProcessingModeDataFormatsFromDriver(
   unsigned int v9; // ebx
   int v10; // eax
   unsigned int v11; // ebx
-  __int64 v12; // rax
+  struct IMMDeviceEnumeratorVtbl *lpVtbl; // rax
   int v13; // eax
   unsigned int v14; // ebx
   __int64 v15; // rax
@@ -126,9 +126,12 @@ __int64 __fastcall GetConnectorProcessingModeDataFormatsFromDriver(
     PropVariantClear(&v55);
     return v11;
   }
-  v12 = *a1;
+  lpVtbl = a1->lpVtbl;
   v52 = 0LL;
-  v13 = (*(__int64 (__fastcall **)(__int64 *, LARGE_INTEGER, __int64 **))(v12 + 40))(a1, v55.hVal, &v52);
+  v13 = ((__int64 (__fastcall *)(struct IMMDeviceEnumerator *, LARGE_INTEGER, __int64 **))lpVtbl->GetDevice)(
+          a1,
+          v55.hVal,
+          &v52);
   v14 = v13;
   if ( v13 < 0 )
   {

@@ -25,7 +25,7 @@ void __fastcall ndisPeriodicReceivesWorker(struct _NDIS_MINIPORT_BLOCK *a1)
   unsigned int v8; // edi
   _QWORD *v9; // r8
   KIRQL v10; // al
-  struct _NDIS_REFCOUNT_BLOCK *RefCountTracker; // rcx
+  NDIS_REFCOUNT_HANDLE__ *RefCountTracker; // rcx
   KIRQL v12; // si
   char *v13; // rdi
   KIRQL v14; // al
@@ -38,7 +38,7 @@ void __fastcall ndisPeriodicReceivesWorker(struct _NDIS_MINIPORT_BLOCK *a1)
   if ( BYTE1(dword_1401220D8) )
   {
     v3 = 1;
-    ndisTracePeriodicReceivesStart((__int64)a1);
+    ndisTracePeriodicReceivesStart(a1);
     Clock = WmiGetClock(0LL, 0LL);
   }
   else
@@ -65,7 +65,7 @@ void __fastcall ndisPeriodicReceivesWorker(struct _NDIS_MINIPORT_BLOCK *a1)
   if ( v3 )
   {
     v17 = WmiGetClock(0LL, 0LL);
-    ndisTracePeriodicReceivesEnd((__int64)a1, v17 - Clock, v8);
+    ndisTracePeriodicReceivesEnd(a1, v17 - Clock, v8);
   }
   a1->PeriodicReceiveQueue.WorkItemQueued = 0;
   _InterlockedOr(v18, 0);
@@ -78,11 +78,11 @@ void __fastcall ndisPeriodicReceivesWorker(struct _NDIS_MINIPORT_BLOCK *a1)
         ndisTraceQueueWorkItem();
       }
       v10 = KeAcquireSpinLockRaiseToDpc(&a1->Ref.SpinLock);
-      RefCountTracker = (struct _NDIS_REFCOUNT_BLOCK *)a1->RefCountTracker;
+      RefCountTracker = a1->RefCountTracker;
       v12 = v10;
       if ( RefCountTracker )
       {
-        NdisReferenceWithTag(RefCountTracker, 0x4Cu);
+        NdisReferenceWithTag((struct _NDIS_REFCOUNT_BLOCK *)RefCountTracker, 0x4Cu);
       }
       ++a1->Ref.ReferenceCount;
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

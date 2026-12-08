@@ -52,7 +52,7 @@ __int64 __fastcall NvmeSetNonOperationalPowerStatePermissiveMode(_SLIST_HEADER *
       *(_BYTE *)(QuadPart + 4136) = 17;
       *(_DWORD *)(QuadPart + 4140) = v9 ^ ((unsigned __int8)v9 ^ a2) & 1;
       v10 = NvmeControllerProcessCommandSync((volatile signed __int32 *)a1, v7, 1);
-      NvmeControllerReclaimExtendedCommand(a1, (__int64)v7);
+      NvmeControllerReclaimExtendedCommand(a1, v7);
       return v10;
     }
     else

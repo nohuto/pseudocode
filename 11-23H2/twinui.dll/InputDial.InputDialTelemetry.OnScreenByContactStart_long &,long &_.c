@@ -8,7 +8,7 @@
  *     _tlgKeywordOn
  */
 
-char __fastcall InputDial::InputDialTelemetry::OnScreenByContactStart<long &,long &>(int *a1, int *a2)
+char __fastcall InputDial::InputDialTelemetry::OnScreenByContactStart<long &,long &>(struct tagPOINT *a1, int *a2)
 {
   __int64 *v4; // rax
   _DWORD *v5; // rcx
@@ -16,7 +16,7 @@ char __fastcall InputDial::InputDialTelemetry::OnScreenByContactStart<long &,lon
   __int64 v7; // r8
   __int64 v8; // r9
   int v10; // [rsp+50h] [rbp+18h] BYREF
-  int v11; // [rsp+58h] [rbp+20h] BYREF
+  LONG x; // [rsp+58h] [rbp+20h] BYREF
 
   v4 = wil::details::static_lazy<InputDial::InputDialTelemetry>::get(
          (__int64)a1,
@@ -28,13 +28,13 @@ char __fastcall InputDial::InputDialTelemetry::OnScreenByContactStart<long &,lon
     if ( (_BYTE)v4 )
     {
       v10 = *a2;
-      v11 = *a1;
+      x = a1->x;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
                      v6,
                      byte_1804B4B84,
                      v7,
                      v8,
-                     (__int64)&v11,
+                     (__int64)&x,
                      (__int64)&v10);
     }
   }

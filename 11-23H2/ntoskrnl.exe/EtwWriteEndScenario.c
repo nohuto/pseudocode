@@ -34,7 +34,7 @@ NTSTATUS __fastcall EtwWriteEndScenario(
   result = EtwGetProviderIdFromHandle(RegHandle, 0, &v10);
   if ( result >= 0 )
   {
-    WdipStartEndScenario(&v10, ActivityId, (__int16 *)EventDescriptor, 11);
+    WdipStartEndScenario(&v10, ActivityId, EventDescriptor, 11);
     return EtwWrite((REGHANDLE)RegHandle, EventDescriptor, ActivityId, UserDataCount, UserData);
   }
   return result;

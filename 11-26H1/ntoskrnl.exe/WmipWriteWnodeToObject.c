@@ -26,7 +26,7 @@ __int64 __fastcall WmipWriteWnodeToObject(__int64 a1, unsigned int *a2, char a3)
   v6 = *(_QWORD *)(a1 + 72);
   if ( v6 )
   {
-    WmipClearIrpObjectList(*(_QWORD *)(a1 + 72));
+    WmipClearIrpObjectList(*(IRP **)(a1 + 72));
     v6 &= -(__int64)(_InterlockedExchange64((volatile __int64 *)(v6 + 104), 0LL) != 0);
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);

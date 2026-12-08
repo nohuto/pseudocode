@@ -31,7 +31,7 @@ void __fastcall winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivated
   __int64 *v8; // rbx
   winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs *v9; // rcx
   signed int v10; // eax
-  _QWORD *v11; // [rsp+20h] [rbp-50h] BYREF
+  winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs *v11; // [rsp+20h] [rbp-50h] BYREF
   __int64 v12; // [rsp+28h] [rbp-48h] BYREF
   __int128 v13; // [rsp+30h] [rbp-40h]
   __int64 v14[5]; // [rsp+48h] [rbp-28h] BYREF
@@ -132,7 +132,7 @@ void __fastcall winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivated
       v13 = 0LL;
       v10 = winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs::QueryInterface(
               v9,
-              (struct _GUID *)&winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppActivatedEventArgs>,
+              &winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppActivatedEventArgs>,
               &v17);
       winrt::check_hresult((signed int *)&v15, v10, (unsigned int *)&v12);
       v15 = v17;
@@ -142,7 +142,7 @@ void __fastcall winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivated
         v14,
         (__int64 *)&v15);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);
-      winrt::com_ptr<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v11);
+      winrt::com_ptr<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)&v11);
     }
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);

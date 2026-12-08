@@ -29,7 +29,7 @@ void __fastcall SearchAppDesktopExperienceView::CreateSearchAltTabProxyWindow(HW
   memset_0(&v8.style, 0, 0x4CuLL);
   v8.style = 512;
   v8.lpfnWndProc = (WNDPROC)SearchAppDesktopExperienceView::s_SearchAltTabProxyWndProc;
-  v8.hInstance = &_ImageBase;
+  v8.hInstance = (HINSTANCE)&_ImageBase;
   v8.lpszClassName = L"Shell_CortanaProxy";
   v8.cbWndExtra = 8;
   RegisterClassExW(&v8);
@@ -58,7 +58,7 @@ void __fastcall SearchAppDesktopExperienceView::CreateSearchAltTabProxyWindow(HW
              0x80000000,
              0LL,
              0LL,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              lpParam);
   wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::reset(
     this + 29,
@@ -74,7 +74,7 @@ void __fastcall SearchAppDesktopExperienceView::CreateSearchAltTabProxyWindow(HW
          0x80000000,
          this[29],
          0LL,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          lpParam);
   wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::reset(
     this + 28,

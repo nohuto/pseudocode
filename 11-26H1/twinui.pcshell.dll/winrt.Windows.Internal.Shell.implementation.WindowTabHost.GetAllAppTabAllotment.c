@@ -76,7 +76,7 @@ float *__fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost
   __int64 v44; // rdi
   __int64 v45; // rdx
   __int64 *v46; // rbx
-  _QWORD *v47; // rax
+  float *v47; // rax
   __int64 *v48; // r15
   __int64 v50; // rdx
   __int64 v51; // rdx
@@ -129,7 +129,7 @@ float *__fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost
   __int64 v98; // [rsp+88h] [rbp-78h]
   __int64 v99; // [rsp+90h] [rbp-70h]
   __int64 *v100; // [rsp+98h] [rbp-68h]
-  _QWORD *v101; // [rsp+A0h] [rbp-60h]
+  float *v101; // [rsp+A0h] [rbp-60h]
   __int64 *v102; // [rsp+A8h] [rbp-58h]
   _QWORD *v103; // [rsp+B0h] [rbp-50h]
   _QWORD *v104; // [rsp+B8h] [rbp-48h]

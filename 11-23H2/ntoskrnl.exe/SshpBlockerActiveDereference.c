@@ -63,7 +63,7 @@ LABEL_6:
           SchedulerAssist[5] &= v16;
           if ( v6 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -92,7 +92,7 @@ LABEL_5:
         v12[5] &= v13;
         if ( v6 )
         {
-          KiRemoveSystemWorkPriorityKick(v11);
+          KiRemoveSystemWorkPriorityKick((__int64)v11);
         }
       }
     }
@@ -122,7 +122,7 @@ LABEL_5:
       v21[5] &= v20;
       if ( v6 )
       {
-        KiRemoveSystemWorkPriorityKick(v19);
+        KiRemoveSystemWorkPriorityKick((__int64)v19);
       }
     }
   }

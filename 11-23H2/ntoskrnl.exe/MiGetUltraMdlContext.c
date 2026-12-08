@@ -20,7 +20,7 @@ PSLIST_ENTRY MiGetUltraMdlContext()
   unsigned int v1; // esi
   unsigned __int64 v2; // rdi
   PSLIST_ENTRY result; // rax
-  PVOID Pool; // rdi
+  _SLIST_ENTRY *Pool; // rdi
   int v5; // ebx
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
@@ -28,7 +28,7 @@ PSLIST_ENTRY MiGetUltraMdlContext()
   _DWORD *SchedulerAssist; // r9
   int v10; // eax
   bool v11; // zf
-  __int128 v12; // [rsp+20h] [rbp-38h] BYREF
+  LIST_ENTRY v12; // [rsp+20h] [rbp-38h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -52,13 +52,13 @@ PSLIST_ENTRY MiGetUltraMdlContext()
   {
     return 0LL;
   }
-  Pool = MiAllocatePool(64LL, 0x28uLL, 0x6D55694Du);
+  Pool = (_SLIST_ENTRY *)MiAllocatePool(64LL, 0x28uLL, 0x6D55694Du);
   if ( !Pool )
   {
     return 0LL;
   }
-  MiInitializePageColorBase(0LL, v0 + 1, (__int64)&v12);
-  if ( !(unsigned int)MiCreateUltraThreadContextHelper((__int64)Pool + 8, 3u, (__int64)&v12, 0) )
+  MiInitializePageColorBase(0LL, v0 + 1, &v12);
+  if ( !(unsigned int)MiCreateUltraThreadContextHelper((__int64)(&Pool->Next + 1), 3u, (__int64)&v12, 0) )
   {
     ExFreePoolWithTag(Pool, 0);
     return 0LL;
@@ -73,7 +73,7 @@ PSLIST_ENTRY MiGetUltraMdlContext()
   {
     ++dword_140C685F0;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -97,9 +97,9 @@ PSLIST_ENTRY MiGetUltraMdlContext()
   __writecr8(OldIrql);
   if ( v5 )
   {
-    MiDeleteUltraMapContext((__int64)Pool + 8, 3u);
+    MiDeleteUltraMapContext((__int64)(&Pool->Next + 1), 3u);
     ExFreePoolWithTag(Pool, 0);
     return 0LL;
   }
-  return (PSLIST_ENTRY)Pool;
+  return Pool;
 }

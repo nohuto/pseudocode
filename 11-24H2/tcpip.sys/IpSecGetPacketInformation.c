@@ -11,7 +11,7 @@ __int64 __fastcall IpSecGetPacketInformation(__int64 a1, unsigned int a2, unsign
 {
   __int64 SecurityContext; // r10
   unsigned int v6; // r9d
-  int v7; // edx
+  unsigned int v7; // edx
   unsigned __int8 v8; // r9
   __int64 result; // rax
 

@@ -25,10 +25,10 @@ __int64 __fastcall CApplicationManager::_GetSingleMonitorObjectArray(
   __int64 v7; // rcx
   int Instance; // ebx
   __int64 v10; // rdi
-  __int64 (__fastcall *v11)(__int64, _QWORD, GUID *, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v11)(__int64, _QWORD, GUID *, GUID *, RTL_SRWLOCK *); // rbx
   void *v12[2]; // [rsp+30h] [rbp-10h] BYREF
   int v13; // [rsp+70h] [rbp+30h] BYREF
-  __int64 v14; // [rsp+78h] [rbp+38h] BYREF
+  RTL_SRWLOCK v14; // [rsp+78h] [rbp+38h] BYREF
 
   *a3 = 0LL;
   v12[0] = 0LL;
@@ -36,7 +36,7 @@ __int64 __fastcall CApplicationManager::_GetSingleMonitorObjectArray(
   Instance = CEnumerableObjectCollection::CreateInstance(v7, v6, v12);
   if ( Instance >= 0 )
   {
-    v14 = 0LL;
+    v14.Ptr = 0LL;
     if ( a2 )
     {
       (*(void (__fastcall **)(struct IImmersiveMonitor *, int *))(*(_QWORD *)a2 + 48LL))(a2, &v13);
@@ -44,14 +44,14 @@ __int64 __fastcall CApplicationManager::_GetSingleMonitorObjectArray(
       {
         Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=(&v14, (__int64)a2);
       }
-      if ( v14 )
+      if ( v14.Ptr )
       {
         goto LABEL_6;
       }
     }
     v10 = *((_QWORD *)this + 70);
-    v11 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, GUID *, __int64 *))(*(_QWORD *)v10 + 72LL);
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v14);
+    v11 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, GUID *, RTL_SRWLOCK *))(*(_QWORD *)v10 + 72LL);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v14);
     Instance = v11(
                  v10,
                  0LL,
@@ -63,7 +63,7 @@ __int64 __fastcall CApplicationManager::_GetSingleMonitorObjectArray(
 LABEL_6:
       Instance = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)v12[0] + 40LL))(v12[0]);
     }
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v14);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v14);
     if ( Instance >= 0 )
     {
       Instance = (**(__int64 (__fastcall ***)(void *, GUID *, struct IObjectArray **))v12[0])(

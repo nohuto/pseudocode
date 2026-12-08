@@ -35,14 +35,14 @@ __int64 __fastcall VmpPinMemoryRange(
   LONG *v12; // rcx
   int PinnedRanges; // r14d
   __int64 v14; // rsi
-  signed __int64 Count; // rcx
-  signed __int64 v16; // rdx
-  signed __int64 v17; // rax
+  unsigned __int64 Count; // rcx
+  unsigned __int64 v16; // rdx
+  unsigned __int64 v17; // rax
   __int64 v18; // rcx
   __int64 v19; // r13
   unsigned __int64 v20; // rax
   __int64 v21; // rcx
-  BOOL v22; // r12d
+  _BOOL8 v22; // r12
   unsigned __int64 v23; // r14
   __int64 v24; // rax
   void *v25; // r14
@@ -128,7 +128,7 @@ __int64 __fastcall VmpPinMemoryRange(
       }
     }
     v17 = Count - 24;
-    v18 = -Count;
+    v18 = -(__int64)Count;
     v19 = v17 & -(__int64)(v18 != 0);
     if ( !v19 )
     {

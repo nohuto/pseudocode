@@ -18,7 +18,7 @@ __int64 __fastcall ACPICMLidSetPowerCompletion(__int64 a1, int a2, __int64 a3, _
   __int64 v10; // r15
   KSPIN_LOCK *v12; // rbx
   KIRQL v13; // al
-  BOOL v14; // edi
+  _BOOL8 v14; // rdi
 
   CurrentStackLocation = a4->Tail.Overlay.CurrentStackLocation;
   DeviceObject = CurrentStackLocation->DeviceObject;

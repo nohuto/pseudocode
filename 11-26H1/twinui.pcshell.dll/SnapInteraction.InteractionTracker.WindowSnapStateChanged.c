@@ -21,15 +21,15 @@ __int64 __fastcall SnapInteraction::InteractionTracker::WindowSnapStateChanged(R
   SnapInteraction::InteractionRecord *v8; // [rsp+20h] [rbp-28h] BYREF
   std::_Ref_count_base *v9; // [rsp+28h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v11; // [rsp+58h] [rbp+10h] BYREF
+  RTL_SRWLOCK v11; // [rsp+58h] [rbp+10h] BYREF
   RTL_SRWLOCK *v13; // [rsp+68h] [rbp+20h] BYREF
 
-  v11 = 0LL;
+  v11.Ptr = 0LL;
   if ( a2 )
   {
     winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(&v11);
-    v11 = a2;
-    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v11);
+    v11.Ptr = (PVOID)a2;
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v11);
   }
   try
   {

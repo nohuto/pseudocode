@@ -16,18 +16,18 @@ void __fastcall BadgeWindowController::ViewGainedForeground(BadgeWindowControlle
 {
   int v4; // eax
   __int64 v5; // rcx
-  _QWORD v6[3]; // [rsp+20h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v6; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   if ( BadgeWindowController::ShouldAttachToView(this, (struct IUnknown *)a2) )
   {
     wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
       (__int64)this + 400,
-      v6);
+      &v6);
     v4 = BadgeWindowController::AttachToView(this, a2);
     if ( v4 >= 0 )
     {
-      v5 = *(_QWORD *)(v6[0] + 8LL);
+      v5 = *(_QWORD *)(v6.Ptr + 8);
       if ( v5 )
       {
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 24LL))(v5);
@@ -41,6 +41,6 @@ void __fastcall BadgeWindowController::ViewGainedForeground(BadgeWindowControlle
         (__int64)"shell\\twinui\\enterprisechrome\\lib\\badgewindowcontroller.cpp",
         (const char *)(unsigned int)v4);
     }
-    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v6);
+    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v6);
   }
 }

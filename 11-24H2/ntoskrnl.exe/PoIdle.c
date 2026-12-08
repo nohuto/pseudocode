@@ -15,20 +15,20 @@
  *     PpmWakeClockOwnerIfNeeded
  */
 
-char __fastcall PoIdle(ULONG_PTR BugCheckParameter4)
+char __fastcall PoIdle(struct _KPRCB *BugCheckParameter4)
 {
   char result; // al
-  __int64 v3; // rsi
-  unsigned int *v4; // r15
+  _PPM_IDLE_STATES *IdleStates; // rsi
+  _PROC_IDLE_ACCOUNTING *IdleAccounting; // r15
   char i; // r12
   bool v6; // zf
   char v7; // r13
-  int v8; // edx
+  int TargetState; // edx
   unsigned __int16 v9; // si
-  unsigned __int16 v10; // ax
+  unsigned __int16 BpbCurrentSpecCtrl; // ax
   unsigned __int16 v11; // ax
-  __int64 v12; // rdx
-  signed __int16 v13; // tt
+  _KPRCB *PairPrcb; // rdx
+  signed __int16 PairRegister; // tt
   unsigned int v14; // [rsp+60h] [rbp-9h] BYREF
   int v15; // [rsp+64h] [rbp-5h] BYREF
   int v16; // [rsp+68h] [rbp-1h] BYREF
@@ -52,9 +52,9 @@ char __fastcall PoIdle(ULONG_PTR BugCheckParameter4)
   LOBYTE(v21) = 0;
   if ( !BYTE5(PpmCurrentProfile[61 * dword_140F0D06C + 25]) )
   {
-    v3 = *(_QWORD *)(BugCheckParameter4 + 34880);
-    v4 = *(unsigned int **)(BugCheckParameter4 + 34888);
-    if ( !v3 )
+    IdleStates = BugCheckParameter4->PowerState.IdleStates;
+    IdleAccounting = BugCheckParameter4->PowerState.IdleAccounting;
+    if ( !IdleStates )
     {
       v15 = 0;
       KeIdleSpecCtrl(BugCheckParameter4, 1, &v15, 0);
@@ -70,51 +70,54 @@ char __fastcall PoIdle(ULONG_PTR BugCheckParameter4)
     }
     for ( i = 0; ; i = 1 )
     {
-      *(_DWORD *)(v3 + 1036) = 0;
-      PpmUpdateProcessorIdleAccounting((_QWORD *)(BugCheckParameter4 + 34880));
-      *(_BYTE *)(v3 + 5) = 1;
-      PpmPerfSetProcessorIdle(BugCheckParameter4, (char *)&v21);
+      IdleStates->CoordinatedSelection.SelectedStates = 0;
+      PpmUpdateProcessorIdleAccounting(&BugCheckParameter4->PowerState.IdleStates);
+      IdleStates->UnaccountedTransition = 1;
+      PpmPerfSetProcessorIdle((__int64)BugCheckParameter4, (char *)&v21);
       v6 = PpmIdleVetoBias == 0;
-      *(_WORD *)(v3 + 56) = 0;
-      if ( !v6 && *(_BYTE *)(v3 + 16) )
+      IdleStates->ReasonFlags = 0;
+      if ( !v6 && IdleStates->StrictVetoBias )
       {
         v9 = 0;
-        if ( (*(_BYTE *)(BugCheckParameter4 + 1756) & 1) != 0 )
+        if ( (BugCheckParameter4->BpbFeatures.AllFlags & 1) != 0 )
         {
-          v10 = *(_WORD *)(BugCheckParameter4 + 1766);
-          if ( v10 )
+          BpbCurrentSpecCtrl = BugCheckParameter4->BpbCurrentSpecCtrl;
+          if ( BpbCurrentSpecCtrl )
           {
-            *(_WORD *)(BugCheckParameter4 + 1752) |= 1u;
-            v9 = v10;
+            BugCheckParameter4->BpbState.AllFlags |= 1u;
+            v9 = BpbCurrentSpecCtrl;
           }
         }
-        _m_prefetchw((const void *)(BugCheckParameter4 + 1760));
-        if ( (*(_WORD *)(BugCheckParameter4 + 1760) & 4) != 0 )
+        _m_prefetchw(&BugCheckParameter4->PrcbPad12a[2]);
+        if ( (BugCheckParameter4->PairRegister & 4) != 0 )
         {
-          if ( (*(_BYTE *)(BugCheckParameter4 + 1752) & 1) != 0 )
+          if ( (BugCheckParameter4->PrcbPad12a[1] & 1) != 0 )
           {
-            v11 = *(_WORD *)(BugCheckParameter4 + 1766);
+            v11 = BugCheckParameter4->BpbCurrentSpecCtrl;
             if ( (v11 & 3) == 0 )
             {
               v9 |= 2u;
-              *(_WORD *)(BugCheckParameter4 + 1766) = v11 | 2;
+              BugCheckParameter4->BpbCurrentSpecCtrl = v11 | 2;
               __writemsr(0x48u, v11 | 2u);
             }
           }
-          _InterlockedOr16((volatile signed __int16 *)(BugCheckParameter4 + 1760), 2u);
-          v12 = *(_QWORD *)(BugCheckParameter4 + 11696);
-          _m_prefetchw((const void *)(v12 + 1760));
+          _InterlockedOr16(&BugCheckParameter4->PairRegister, 2u);
+          PairPrcb = BugCheckParameter4->PairPrcb;
+          _m_prefetchw(&PairPrcb->PrcbPad12a[2]);
           do
           {
-            v13 = *(_WORD *)(v12 + 1760);
+            PairRegister = PairPrcb->PairRegister;
           }
-          while ( v13 != _InterlockedCompareExchange16((volatile signed __int16 *)(v12 + 1760), v13 & 0xFFE4 | 0xA, v13) );
+          while ( PairRegister != _InterlockedCompareExchange16(
+                                    &PairPrcb->PairRegister,
+                                    PairRegister & 0xFFE4 | 0xA,
+                                    PairRegister) );
         }
-        v6 = (*(_BYTE *)(BugCheckParameter4 + 1756) & 0x40) == 0;
+        v6 = (BugCheckParameter4->BpbFeatures.AllFlags & 0x40) == 0;
         v21 = v9;
         if ( !v6 )
         {
-          HIWORD(v21) = *(_WORD *)(BugCheckParameter4 + 44714);
+          HIWORD(v21) = BugCheckParameter4->VerwSelector;
         }
         v15 = v21;
         if ( v9 )
@@ -129,7 +132,7 @@ char __fastcall PoIdle(ULONG_PTR BugCheckParameter4)
       }
       v7 = v21;
       PpmIdleSelectStates(
-        BugCheckParameter4,
+        (unsigned __int64)BugCheckParameter4,
         v21,
         (LARGE_INTEGER *)&v18,
         (ULONGLONG *)&v19,
@@ -138,20 +141,31 @@ char __fastcall PoIdle(ULONG_PTR BugCheckParameter4)
         &v17,
         v20,
         (bool *)&v22);
-      v8 = *(_DWORD *)(v3 + 24);
-      if ( v14 != v8 )
+      TargetState = IdleStates->TargetState;
+      if ( v14 != TargetState )
       {
-        *(_DWORD *)(v3 + 32) = v8;
-        *(_DWORD *)(v3 + 24) = v14;
-        PpmEventIdleStateChange(v14, v8);
+        IdleStates->OldState = TargetState;
+        IdleStates->TargetState = v14;
+        PpmEventIdleStateChange(v14, TargetState);
       }
-      v6 = v4[1]++ == -1;
+      v6 = IdleAccounting->TotalTransitions++ == -1;
       if ( v6 )
       {
-        PpmResetProcessorIdleAccounting(v4, v18);
+        PpmResetProcessorIdleAccounting(&IdleAccounting->StateCount, v18);
       }
-      PpmWakeClockOwnerIfNeeded(BugCheckParameter4, *(_BYTE *)(344LL * v14 + v3 + 1393));
-      result = PpmIdleExecuteTransition(BugCheckParameter4, v14, v17, v20[0], v16, v18, v19, v22, v7, i, (char *)&v23);
+      PpmWakeClockOwnerIfNeeded((__int64)BugCheckParameter4, IdleStates->State[v14].InterruptsEnabled);
+      result = PpmIdleExecuteTransition(
+                 (ULONG_PTR)BugCheckParameter4,
+                 v14,
+                 v17,
+                 v20[0],
+                 v16,
+                 v18,
+                 v19,
+                 v22,
+                 v7,
+                 i,
+                 (char *)&v23);
       if ( !(_BYTE)v23 )
       {
         break;

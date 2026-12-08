@@ -13,40 +13,40 @@
  *     RtlInterlockedSetClearBits
  */
 
-__int64 __fastcall PspApplyJobChainLimitsToProcess(__int64 a1, __int64 a2, unsigned __int64 a3)
+__int64 __fastcall PspApplyJobChainLimitsToProcess(PESILO a1, _EJOB *a2, unsigned __int64 a3)
 {
   char v6; // al
   __int64 v7; // rcx
   char v8; // r8
-  __int64 v9; // rdx
+  __int64 EffectiveIoPriorityLimit; // rdx
 
   PspApplyJobLimitsToProcess(a3, 0);
-  if ( *(_QWORD *)(a1 + 1232) )
+  if ( a1->EffectiveSchedulingGroup )
   {
-    if ( a2 && *(_QWORD *)(a2 + 1232) || PsCpuFairShareEnabled )
+    if ( a2 && a2->EffectiveSchedulingGroup || PsCpuFairShareEnabled )
     {
       PspSetProcessSchedulingGroup(a3, 0LL);
     }
-    PspSetProcessSchedulingGroup(a3, *(_QWORD *)(a1 + 1232));
+    PspSetProcessSchedulingGroup(a3, (__int64)a1->EffectiveSchedulingGroup);
   }
-  v6 = PspComputeExecutionState(a1);
+  v6 = PspComputeExecutionState((__int64)a1);
   PspRequestProcessExecutionState(a3, v6, 0);
   if ( a2 )
   {
-    v9 = *(unsigned int *)(a2 + 1068);
+    EffectiveIoPriorityLimit = a2->EffectiveIoPriorityLimit;
   }
   else
   {
-    v9 = 5LL;
+    EffectiveIoPriorityLimit = 5LL;
   }
-  if ( (_DWORD)v9 != *(_DWORD *)(a1 + 1068) )
+  if ( (_DWORD)EffectiveIoPriorityLimit != a1->EffectiveIoPriorityLimit )
   {
-    PspNotifyProcessEffectiveIoLimitChanged(v7, v9, v8);
+    PspNotifyProcessEffectiveIoLimitChanged(v7, EffectiveIoPriorityLimit, v8);
   }
-  if ( (*(_DWORD *)(a1 + 1536) & 0x40000) != 0 )
+  if ( (a1->JobFlags & 0x40000) != 0 )
   {
     _interlockedbittestandset((volatile signed __int32 *)(a3 + 632), 4u);
   }
-  PsUpdateComponentPower((struct _KPROCESS *)a3, 8, *(_QWORD *)(a1 + 1792));
+  PsUpdateComponentPower((struct _KPROCESS *)a3, 8, a1->EnergyTrackingState.Value);
   return RtlInterlockedSetClearBits((volatile signed __int32 *)(a3 + 1120), 4, 32);
 }

@@ -186,10 +186,10 @@ void __fastcall StartupRegKeyNotification::CheckForNewStartupAppAdded(HKEY *this
         {
           if ( a2 )
           {
-            std::wstring::wstring((__int64)&v53, (__int64)lpValueName);
-            std::wstring::wstring((__int64)&v51, (__int64)lpData);
+            std::wstring::wstring((__int64)&v53, (_RTL_CRITICAL_SECTION *)lpValueName);
+            std::wstring::wstring((__int64)&v51, (_RTL_CRITICAL_SECTION *)lpData);
             v31 = this[9];
-            std::wstring::wstring((__int64)v32, (__int64)(this + 10));
+            std::wstring::wstring((__int64)v32, (_RTL_CRITICAL_SECTION *)this + 2);
             v33 = v53;
             v34 = v54;
             *(_QWORD *)&v54 = 0LL;
@@ -208,7 +208,7 @@ void __fastcall StartupRegKeyNotification::CheckForNewStartupAppAdded(HKEY *this
             v39 = *((_DWORD *)this + 14);
             v40 = 0;
             std::chrono::steady_clock::now(&v41);
-            std::wstring::wstring((__int64)v42, (__int64)(this + 3));
+            std::wstring::wstring((__int64)v42, (_RTL_CRITICAL_SECTION *)(this + 3));
             v16 = (STARTUPAPPINFO *)STARTUPAPPINFO::STARTUPAPPINFO((__int64)v30, (__int64)&v31);
             updated = StartupAppMonitor::UpdateNotificationMap(v16);
             if ( updated < 0 )

@@ -14,7 +14,7 @@
 __int64 __fastcall NtfsAllocateCompressionBuffer(
         _BOOL8 a1,
         __int64 a2,
-        __int64 a3,
+        _IRP *a3,
         __int64 a4,
         ULONG *a5,
         unsigned __int8 a6)
@@ -39,10 +39,10 @@ __int64 __fastcall NtfsAllocateCompressionBuffer(
   {
     if ( *(_QWORD *)(a4 + 48) )
     {
-      *(_DWORD *)(*(_QWORD *)(a3 + 8) + 40LL) = v11;
-      NtfsDeleteMdlAndBuffer(*(_QWORD *)(a2 + 184), *(_QWORD *)(a3 + 8), *v9);
-      *(_QWORD *)(a3 + 8) = *(_QWORD *)(a4 + 48);
-      *(_QWORD *)(a3 + 112) = *(_QWORD *)(a4 + 56);
+      a3->MdlAddress->ByteCount = v11;
+      NtfsDeleteMdlAndBuffer(*(_QWORD *)(a2 + 184), a3->MdlAddress, *v9);
+      a3->MdlAddress = *(PMDL *)(a4 + 48);
+      a3->UserBuffer = *(PVOID *)(a4 + 56);
       *(_QWORD *)(a4 + 48) = 0LL;
       *v9 = 0LL;
     }
@@ -57,8 +57,7 @@ __int64 __fastcall NtfsAllocateCompressionBuffer(
         {
           NtfsStatusTraceAndDebugInternal(v13, 0xC000009A, 0xC0E79u);
         }
-        NtfsRaiseStatusInternal((_DWORD)v13, -1073741670, 0, 0, 790137LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(v13, 0xC000009A, 0LL, 0LL, 790137LL);
       }
       *v7 = v16->ByteCount;
     }
@@ -74,10 +73,10 @@ __int64 __fastcall NtfsAllocateCompressionBuffer(
         v9);
       v15 = v17;
     }
-    *(_QWORD *)(a4 + 48) = *(_QWORD *)(a3 + 8);
-    *(_QWORD *)(a4 + 56) = *(_QWORD *)(a3 + 112);
-    *(_QWORD *)(a3 + 8) = v15;
-    *(_QWORD *)(a3 + 112) = *v9;
+    *(_QWORD *)(a4 + 48) = a3->MdlAddress;
+    *(_QWORD *)(a4 + 56) = a3->UserBuffer;
+    a3->MdlAddress = v15;
+    a3->UserBuffer = *v9;
   }
   result = *v7;
   *v6 = result;

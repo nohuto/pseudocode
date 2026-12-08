@@ -39,11 +39,7 @@ __int64 __fastcall ExpandWordWheelNotCondition(
     v12 = ExpandWordWheelCondition(a1, a2, v16, a4, a5, (int)&GUID_0fc988d4_c935_4b97_a973_46282ea175c8, &v15);
     if ( !v12 )
     {
-      v12 = SHCreateNotConditionEx(
-              (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v15,
-              (__int64)a4,
-              (__int64)a6,
-              &v14);
+      v12 = SHCreateNotConditionEx((__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v15, a4, (__int64)a6, &v14);
       (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 16LL))(v15);
       v11 = v14;
     }

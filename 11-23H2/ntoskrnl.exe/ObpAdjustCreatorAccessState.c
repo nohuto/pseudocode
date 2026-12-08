@@ -54,11 +54,7 @@ __int64 __fastcall ObpAdjustCreatorAccessState(PACCESS_STATE AccessState, KPROCE
     RequiredPrivileges.Privilege[0].Luid = SeSecurityPrivilege;
     if ( !SePrivilegeCheck(&RequiredPrivileges, &AccessState->SubjectSecurityContext, a2) )
     {
-      SePrivilegedServiceAuditAlarm(
-        0LL,
-        (__int64 *)&AccessState->SubjectSecurityContext,
-        &RequiredPrivileges.PrivilegeCount,
-        0);
+      SePrivilegedServiceAuditAlarm(0LL, &AccessState->SubjectSecurityContext, &RequiredPrivileges.PrivilegeCount, 0);
       return 3221225569LL;
     }
     AccessState->RemainingDesiredAccess &= ~0x1000000u;

@@ -101,7 +101,7 @@ void __fastcall ndisMCommonHaltMiniport(struct _NDIS_MINIPORT_BLOCK *a1, int a2)
   struct NDISWATCHDOG__ *v64; // [rsp+B0h] [rbp+50h] BYREF
 
   v63 = a2;
-  PacketIndicateHandler = ndisMDummyIndicatePacket;
+  PacketIndicateHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMDummyIndicatePacket;
   NewIrql = 0;
   v3 = a2;
   memset(&Event, 0, sizeof(Event));
@@ -238,7 +238,7 @@ void __fastcall ndisMCommonHaltMiniport(struct _NDIS_MINIPORT_BLOCK *a1, int a2)
   if ( (mem::ReadNoFence<unsigned long,void>(&a1->Flags) & 0x8000) != 0 )
   {
     PacketIndicateHandler = a1->PacketIndicateHandler;
-    a1->PacketIndicateHandler = ndisMDummyIndicatePacket;
+    a1->PacketIndicateHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMDummyIndicatePacket;
     while ( a1->IndicatedPacketsCount )
     {
       NdisMSleep(0x3E8u);
@@ -552,7 +552,7 @@ void __fastcall ndisMCommonHaltMiniport(struct _NDIS_MINIPORT_BLOCK *a1, int a2)
   {
     ndisSelectiveSuspendFree(a1);
   }
-  PktMonClientComponentUnregister((__int64 *)&a1->PktMonComp);
+  PktMonClientComponentUnregister(&a1->PktMonComp);
   if ( a1 == ndisMiniportTrackAlloc )
   {
     ndisMiniportTrackAlloc = 0LL;

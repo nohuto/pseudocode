@@ -124,7 +124,7 @@ LABEL_16:
     {
       v27 = MiReferenceControlAreaFileWithTag(*(_QWORD *)SubsectionFromPte, 0x63536D4Du, 1);
       v20 = *(_QWORD *)(v27 + 24);
-      ObFastDereferenceObjectDeferDelete((signed __int64 *)(v26 + 64), v27, 0x63536D4Du);
+      ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(v26 + 64), v27, 0x63536D4Du);
       v28 = MiStartingOffset(SubsectionFromPte, v17, 0xFFFFFFFF) << *((_DWORD *)&v29 + ((*(_DWORD *)(v26 + 56) >> 5) & 1));
       v29 = __PAIR64__(HIDWORD(v28), v28 & 0xFFFFFBFF | (32 * (*(_DWORD *)(v26 + 56) & 0x20)));
       v19 -= 8LL;

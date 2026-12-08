@@ -7,17 +7,17 @@
  */
 
 void __fastcall ApplyRangeColorKey<GpCCRf16>(
-        __int64 a1,
+        const struct WICRect *a1,
         unsigned int a2,
         __int64 a3,
         __int64 a4,
         unsigned __int16 *a5,
         unsigned __int16 *a6)
 {
-  int v6; // r11d
-  __int64 v8; // r10
+  INT v6; // r11d
+  const struct WICRect *v8; // r10
   __int64 v9; // r12
-  int i; // edi
+  INT i; // edi
   __int64 v11; // r9
   float v12; // xmm1_4
   __int64 v13; // r9
@@ -37,12 +37,12 @@ void __fastcall ApplyRangeColorKey<GpCCRf16>(
 
   v6 = 0;
   v8 = a1;
-  if ( *(int *)(a1 + 12) > 0 )
+  if ( a1->Height > 0 )
   {
     v9 = a2;
     do
     {
-      for ( i = 0; i < *(_DWORD *)(v8 + 8); ++i )
+      for ( i = 0; i < v8->Width; ++i )
       {
         v12 = *(float *)CFloat16::operator float(a5 + 3).m128i_i32;
         if ( *(float *)CFloat16::operator float((unsigned __int16 *)(v11 + 4)).m128i_i32 >= v12 )
@@ -82,6 +82,6 @@ void __fastcall ApplyRangeColorKey<GpCCRf16>(
       a4 += v9;
       ++v6;
     }
-    while ( v6 < *(_DWORD *)(v8 + 12) );
+    while ( v6 < v8->Height );
   }
 }

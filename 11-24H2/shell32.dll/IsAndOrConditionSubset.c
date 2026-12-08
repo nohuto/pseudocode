@@ -60,8 +60,8 @@ __int64 __fastcall IsAndOrConditionSubset(struct ICondition *a1, struct IConditi
                 break;
               }
               v9 = IsConditionSubset(v11, v12);
-              SafeRelease<IViewSettings>((__int64 *)&v11);
-              SafeRelease<IViewSettings>((__int64 *)&v12);
+              SafeRelease<IViewSettings>((IUnknown *)&v11);
+              SafeRelease<IViewSettings>((IUnknown *)&v12);
             }
             while ( (int)SHNextObjectFromEnumUnknown(v13, &GUID_0fc988d4_c935_4b97_a973_46282ea175c8, (void **)&v11) >= 0 );
             if ( v9 && !v11 && !v12 )
@@ -69,8 +69,8 @@ __int64 __fastcall IsAndOrConditionSubset(struct ICondition *a1, struct IConditi
               v4 = 1;
             }
           }
-          SafeRelease<IViewSettings>((__int64 *)&v11);
-          SafeRelease<IViewSettings>((__int64 *)&v12);
+          SafeRelease<IViewSettings>((IUnknown *)&v11);
+          SafeRelease<IViewSettings>((IUnknown *)&v12);
           ((void (__fastcall *)(struct IEnumUnknown *))v14->lpVtbl->Release)(v14);
         }
         ((void (__fastcall *)(struct IEnumUnknown *))v13->lpVtbl->Release)(v13);

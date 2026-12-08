@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDspDeviceGraphBuf
   int CanCastTo; // edi
   CDspDeviceGraphBuffer *v14; // rbx
   volatile int *v15; // rdx
-  _DWORD *v16; // rcx
+  struct _GUID *v16; // rcx
   _DWORD *v17; // rcx
   void *v19; // [rsp+70h] [rbp+8h] BYREF
 

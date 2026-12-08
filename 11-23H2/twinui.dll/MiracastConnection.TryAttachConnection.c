@@ -16,7 +16,7 @@ char __fastcall MiracastConnection::TryAttachConnection(__int64 a1, int a2, unsi
   _RTL_CRITICAL_SECTION *v3; // rbx
   char v7; // di
   __int64 v8; // r8
-  PVOID *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   int v10; // edx
   int ConnectionErrorFromDeviceStatus; // eax
   _RTL_CRITICAL_SECTION *v13; // [rsp+60h] [rbp+8h] BYREF
@@ -25,19 +25,19 @@ char __fastcall MiracastConnection::TryAttachConnection(__int64 a1, int a2, unsi
   v7 = 1;
   EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 104));
   v13 = v3;
-  v9 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  v9 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_qSDD(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xDu, v8, a1, *(_QWORD *)(a1 + 80), a2, a3);
-    v9 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_qSDD(WPP_GLOBAL_Control[2].Logger, 0xDu, v8, a1, *(_QWORD *)(a1 + 80), a2, a3);
+    v9 = WPP_GLOBAL_Control;
   }
   if ( a3 <= 1 && a2 == 2 )
   {
-    if ( v9 != &WPP_GLOBAL_Control && (*((_BYTE *)v9 + 108) & 1) != 0 && *((_BYTE *)v9 + 105) >= 4u )
+    if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9[2].Flags[0] & 1) != 0 && v9[2].Level >= 4u )
     {
-      WPP_SF_((__int64)v9[12], 0xEu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(v9[2].Logger, 0xEu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     v10 = 3;
 LABEL_32:
@@ -48,18 +48,18 @@ LABEL_32:
   {
     if ( a2 == 1 )
     {
-      if ( v9 != &WPP_GLOBAL_Control && (*((_BYTE *)v9 + 108) & 1) != 0 && *((_BYTE *)v9 + 105) >= 4u )
+      if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9[2].Flags[0] & 1) != 0 && v9[2].Level >= 4u )
       {
-        WPP_SF_((__int64)v9[12], 0xFu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+        WPP_SF_(v9[2].Logger, 0xFu, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
       }
       v10 = 1;
       goto LABEL_32;
     }
     if ( a2 == 3 )
     {
-      if ( v9 != &WPP_GLOBAL_Control && (*((_BYTE *)v9 + 108) & 1) != 0 && *((_BYTE *)v9 + 105) >= 4u )
+      if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9[2].Flags[0] & 1) != 0 && v9[2].Level >= 4u )
       {
-        WPP_SF_((__int64)v9[12], 0x10u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+        WPP_SF_(v9[2].Logger, 0x10u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
       }
       v10 = 5;
       goto LABEL_32;
@@ -67,9 +67,9 @@ LABEL_32:
   }
   else if ( a3 > 1 )
   {
-    if ( v9 != &WPP_GLOBAL_Control && (*((_BYTE *)v9 + 108) & 1) != 0 && *((_BYTE *)v9 + 105) >= 4u )
+    if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9[2].Flags[0] & 1) != 0 && v9[2].Level >= 4u )
     {
-      WPP_SF_((__int64)v9[12], 0x12u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(v9[2].Logger, 0x12u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     ConnectionErrorFromDeviceStatus = MiracastConnection::GetConnectionErrorFromDeviceStatus(a3);
     MiracastConnection::TransitionToErrorStateUnderLock(a1, ConnectionErrorFromDeviceStatus);
@@ -77,16 +77,16 @@ LABEL_32:
   }
   if ( !a2 )
   {
-    if ( v9 != &WPP_GLOBAL_Control && (*((_BYTE *)v9 + 108) & 1) != 0 && *((_BYTE *)v9 + 105) >= 4u )
+    if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9[2].Flags[0] & 1) != 0 && v9[2].Level >= 4u )
     {
-      WPP_SF_((__int64)v9[12], 0x11u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+      WPP_SF_(v9[2].Logger, 0x11u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
     }
     v10 = 4;
     goto LABEL_32;
   }
-  if ( v9 != &WPP_GLOBAL_Control && (*((_BYTE *)v9 + 108) & 1) != 0 && *((_BYTE *)v9 + 105) >= 2u )
+  if ( v9 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v9[2].Flags[0] & 1) != 0 && v9[2].Level >= 2u )
   {
-    WPP_SF_((__int64)v9[12], 0x13u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
+    WPP_SF_(v9[2].Logger, 0x13u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids);
   }
   v7 = 0;
 LABEL_43:

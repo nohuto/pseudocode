@@ -25,7 +25,7 @@
 __int64 __fastcall MiClearPteAccessed(__int64 a1, __int64 a2, unsigned __int64 a3, __int64 a4, char a5)
 {
   BOOL v7; // r15d
-  BOOL v8; // r13d
+  _BOOL8 v8; // r13
   unsigned __int64 v9; // rdi
   char v10; // r14
   int v11; // ebx
@@ -291,7 +291,7 @@ LABEL_132:
     v22 = a1;
   }
 LABEL_19:
-  v8 = 1;
+  LODWORD(v8) = 1;
   if ( !a4 )
   {
     v12 = v61;
@@ -371,7 +371,11 @@ LABEL_30:
     {
       goto LABEL_43;
     }
-    qsort((void *)(a4 + 40), *(unsigned int *)(a4 + 28), 8uLL, MiTbFlushSort);
+    qsort(
+      (void *)(a4 + 40),
+      *(unsigned int *)(a4 + 28),
+      8uLL,
+      (int (__cdecl *)(const void *, const void *))MiTbFlushSort);
     MiCompressTbFlushList(a4);
   }
   v12 = v61;

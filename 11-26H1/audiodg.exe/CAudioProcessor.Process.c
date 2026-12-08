@@ -18,9 +18,9 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
   CAudioProcessor *v5; // r9
   __int64 v6; // r13
   __int64 v7; // rax
-  _QWORD *v8; // rax
-  _QWORD *v9; // rdx
-  _QWORD *k; // rsi
+  __int64 ***v8; // rax
+  __int64 **i; // rdx
+  _QWORD *m; // rsi
   __int64 v11; // rdi
   unsigned int v12; // ebx
   __int64 v13; // rax
@@ -50,7 +50,7 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
   int (__fastcall ***v37)(_QWORD, GUID *, __int64 *); // rcx
   _QWORD *v38; // rbx
   __int64 v39; // rcx
-  _QWORD *i; // rdi
+  _QWORD *j; // rdi
   __int64 v41; // rbx
   _QWORD *v42; // rax
   _QWORD *v43; // rsi
@@ -58,7 +58,7 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
   unsigned __int64 v45; // rdi
   int v46; // eax
   unsigned __int64 v47; // r8
-  _QWORD *j; // rdi
+  _QWORD *k; // rdi
   __int64 v49; // rbx
   int v50; // eax
   int (__fastcall ***v51)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-39h] BYREF
@@ -77,19 +77,13 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
   }
   if ( v7 )
   {
-    v8 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)this + 39, 0LL);
+    v8 = (__int64 ***)_InterlockedExchange64((volatile __int64 *)this + 39, 0LL);
     *((_QWORD *)this + 40) = v8;
-    v9 = (_QWORD *)*v8;
-    if ( *v8 )
+    for ( i = *v8; i; *(_DWORD *)(*((_QWORD *)this + 14) + 32LL) = 0 )
     {
-      do
-      {
-        this = (CAudioProcessor *)v9[2];
-        v9 = (_QWORD *)*v9;
-        *(_DWORD *)(*((_QWORD *)this + 14) + 12LL) = 0;
-        *(_DWORD *)(*((_QWORD *)this + 14) + 32LL) = 0;
-      }
-      while ( v9 );
+      this = (CAudioProcessor *)i[2];
+      i = (__int64 **)*i;
+      *(_DWORD *)(*((_QWORD *)this + 14) + 12LL) = 0;
     }
     _InterlockedExchange64((volatile __int64 *)v5 + 39, *((_QWORD *)v5 + 40));
     *((_QWORD *)v5 + 40) = 0LL;
@@ -100,10 +94,10 @@ void __fastcall CAudioProcessor::Process(CAudioProcessor *this, __int64 *a2, str
   }
   if ( *((_DWORD *)v5 + 18) )
   {
-    for ( i = *(_QWORD **)(v6 + 48); i; *(_QWORD *)(*(_QWORD *)(v41 + 112) + 24LL) = a3->hnsQPCPosition )
+    for ( j = *(_QWORD **)(v6 + 48); j; *(_QWORD *)(*(_QWORD *)(v41 + 112) + 24LL) = a3->hnsQPCPosition )
     {
-      v41 = i[2];
-      i = (_QWORD *)*i;
+      v41 = j[2];
+      j = (_QWORD *)*j;
       *(_DWORD *)(*(_QWORD *)(v41 + 112) + 8LL) = (int)(*(float *)(v41 + 52) * (double)(int)*a2 / 10000000.0 + 0.5);
       (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))(**(_QWORD **)(v41 + 128) + 24LL))(
         *(_QWORD *)(v41 + 128),
@@ -148,23 +142,23 @@ LABEL_59:
       ATL::AtlThrowImpl(-2147024809);
     }
 LABEL_69:
-    for ( j = *(_QWORD **)(v6 + 96);
-          j;
+    for ( k = *(_QWORD **)(v6 + 96);
+          k;
           **(_QWORD **)(v49 + 112) = (*(__int64 (__fastcall **)(_QWORD, _QWORD, struct AE_CURRENT_POSITION *))(**(_QWORD **)(v49 + 136) + 24LL))(
                                        *(_QWORD *)(v49 + 136),
                                        *(unsigned int *)(*(_QWORD *)(v49 + 112) + 8LL),
                                        a3) )
     {
-      v49 = j[2];
-      j = (_QWORD *)*j;
+      v49 = k[2];
+      k = (_QWORD *)*k;
     }
   }
   else
   {
-    for ( k = *(_QWORD **)(v6 + 96); k; *((_QWORD *)this + 3) = a3->hnsQPCPosition )
+    for ( m = *(_QWORD **)(v6 + 96); m; *((_QWORD *)this + 3) = a3->hnsQPCPosition )
     {
-      v11 = k[2];
-      k = (_QWORD *)*k;
+      v11 = m[2];
+      m = (_QWORD *)*m;
       v12 = (int)(*(float *)(v11 + 52) * (double)(int)*a2 / 10000000.0 + 0.5);
       **(_QWORD **)(v11 + 112) = (*(__int64 (__fastcall **)(_QWORD, _QWORD, struct AE_CURRENT_POSITION *))(**(_QWORD **)(v11 + 136) + 24LL))(
                                    *(_QWORD *)(v11 + 136),

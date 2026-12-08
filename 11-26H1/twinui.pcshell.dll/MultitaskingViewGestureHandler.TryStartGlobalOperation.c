@@ -55,7 +55,10 @@ LABEL_11:
     {
       v15 = 0;
       LODWORD(v12) = 0;
-      v9 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v11, a1, (__int64)&v12);
+      v9 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+             (struct tagRECT *)v11,
+             a1,
+             (__int64)&v12);
       if ( (int)lambda_437fa58503517304dd979000588ba553_::operator()(v9) >= 0
         && !(_DWORD)v12
         && (*(int (__fastcall **)(_QWORD, int *))(**(_QWORD **)(a1 + 40) + 32LL))(*(_QWORD *)(a1 + 40), &v15) >= 0

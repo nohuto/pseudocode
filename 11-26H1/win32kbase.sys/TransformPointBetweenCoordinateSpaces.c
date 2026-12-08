@@ -33,7 +33,11 @@ __int64 __fastcall TransformPointBetweenCoordinateSpaces(__int64 *a1, __int64 *a
   if ( (((unsigned __int16)(CurrentThreadDpiAwarenessContext >> 8) ^ (unsigned __int16)(v8 >> 8)) & 0x1FF) != 0 )
   {
     v10 = LogicalToPhysicalDPIPoint((__int64)a1, a2, v8, 0LL);
-    return v10 | (unsigned int)PhysicalToLogicalDPIPoint((__int64)a1, a1, CurrentThreadDpiAwarenessContext, 0LL);
+    return v10 | (unsigned int)PhysicalToLogicalDPIPoint(
+                                 (__int64)a1,
+                                 (struct tagPOINT *)a1,
+                                 CurrentThreadDpiAwarenessContext,
+                                 0LL);
   }
   else
   {

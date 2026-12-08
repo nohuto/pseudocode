@@ -42,7 +42,7 @@ __int64 __fastcall ndisMDoDirectOidRequest(struct _NDIS_MINIPORT_BLOCK *a1, stru
       a1,
       a2);
   }
-  if ( !a3 && a1->SelectiveSuspend && !ndisSetBusyAsync((__int64)a1, 1, 0x32u, (__int64)a2, 0) )
+  if ( !a3 && a1->SelectiveSuspend && !ndisSetBusyAsync(a1, 1, 0x32u, (__int64)a2, 0) )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {

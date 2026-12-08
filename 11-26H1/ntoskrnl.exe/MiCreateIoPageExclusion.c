@@ -16,12 +16,11 @@ __int64 __fastcall MiCreateIoPageExclusion(_QWORD *a1, int a2)
   int v2; // ebx
   unsigned __int8 CurrentIrql; // si
   _QWORD *v5; // rcx
-  unsigned __int64 v6; // rdx
-  int v7; // ebx
+  int v6; // ebx
   int i; // edi
-  _QWORD *v9; // rdx
-  bool v10; // r8
-  _QWORD *v11; // rax
+  _QWORD *v8; // rdx
+  bool v9; // r8
+  _QWORD *v10; // rax
 
   v2 = a2;
   CurrentIrql = KeGetCurrentIrql();
@@ -39,10 +38,9 @@ __int64 __fastcall MiCreateIoPageExclusion(_QWORD *a1, int a2)
     v5 = (_QWORD *)xmmword_140E36280;
     if ( (_QWORD)xmmword_140E36280 )
     {
-      v6 = a1[4];
       do
       {
-        if ( v6 < v5[3] )
+        if ( a1[4] < v5[3] )
         {
           v5 = (_QWORD *)*v5;
         }
@@ -60,58 +58,57 @@ __int64 __fastcall MiCreateIoPageExclusion(_QWORD *a1, int a2)
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v6) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
-LABEL_17:
-        v7 = -1073741800;
-        goto LABEL_27;
+LABEL_16:
+        v6 = -1073741800;
+        goto LABEL_26;
       }
     }
   }
   MiLockIoPfnTree(6);
   for ( i = 0; i < 2; ++i )
   {
-    v7 = MiIoPfnTreeExclusionCompatible(i, (__int64)a1);
-    if ( v7 < 0 )
-    {
-      goto LABEL_27;
-    }
-  }
-  v9 = (_QWORD *)*((_QWORD *)&xmmword_140E36280 + 1);
-  v10 = 0;
-  if ( !*((_QWORD *)&xmmword_140E36280 + 1) )
-  {
-    goto LABEL_26;
-  }
-  while ( a1[4] < v9[3] )
-  {
-    v11 = (_QWORD *)*v9;
-    if ( !*v9 )
+    v6 = MiIoPfnTreeExclusionCompatible(i, (__int64)a1);
+    if ( v6 < 0 )
     {
       goto LABEL_26;
     }
-LABEL_31:
-    v9 = v11;
   }
-  if ( a1[3] <= v9[4] )
+  v8 = (_QWORD *)*((_QWORD *)&xmmword_140E36280 + 1);
+  v9 = 0;
+  if ( !*((_QWORD *)&xmmword_140E36280 + 1) )
   {
-    goto LABEL_17;
+    goto LABEL_25;
   }
-  v11 = (_QWORD *)v9[1];
-  if ( v11 )
+  while ( a1[4] < v8[3] )
   {
-    goto LABEL_31;
+    v10 = (_QWORD *)*v8;
+    if ( !*v8 )
+    {
+      goto LABEL_25;
+    }
+LABEL_30:
+    v8 = v10;
   }
-  v10 = 1;
+  if ( a1[3] <= v8[4] )
+  {
+    goto LABEL_16;
+  }
+  v10 = (_QWORD *)v8[1];
+  if ( v10 )
+  {
+    goto LABEL_30;
+  }
+  v9 = 1;
+LABEL_25:
+  RtlAvlInsertNodeEx((LIST_ENTRY *)((char *)&xmmword_140E36280 + 8), (unsigned __int64)v8, v9, a1);
 LABEL_26:
-  RtlAvlInsertNodeEx((__int64 *)&xmmword_140E36280 + 1, (unsigned __int64)v9, v10, a1);
-LABEL_27:
   MiUnlockIoPfnTree(CurrentIrql, 2);
-  if ( v7 < 0 )
+  if ( v6 < 0 )
   {
     _InterlockedIncrement(&dword_140E362C8);
   }
-  return (unsigned int)v7;
+  return (unsigned int)v6;
 }

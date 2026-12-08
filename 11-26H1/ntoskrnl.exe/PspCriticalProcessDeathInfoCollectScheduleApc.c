@@ -25,7 +25,7 @@ int __fastcall PspCriticalProcessDeathInfoCollectScheduleApc(__int64 a1)
 
   memset_0(v5, 0, 0x78uLL);
   Timeout.QuadPart = 0LL;
-  ThreadTeb = (volatile void *)PsGetThreadTeb(*(_QWORD *)(a1 + 56));
+  ThreadTeb = (volatile void *)PsGetThreadTeb(*(struct _KTHREAD **)(a1 + 56));
   RtlCopyFromUser((volatile void *)(a1 + 64), ThreadTeb, 0x38uLL);
   memset_0(v5, 0, 0x70uLL);
   v7 = a1 + 8;
@@ -47,7 +47,7 @@ int __fastcall PspCriticalProcessDeathInfoCollectScheduleApc(__int64 a1)
     v4 = result;
     if ( result == 258 )
     {
-      result = KeRemoveQueueApc(v5);
+      LOBYTE(result) = KeRemoveQueueApc((__int64)v5);
       if ( !(_BYTE)result )
       {
         result = KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);

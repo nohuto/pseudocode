@@ -23,7 +23,7 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
   __int64 v3; // rax
   void *v4; // rsi
   unsigned int v5; // edi
-  unsigned __int64 *v6; // r15
+  _KPROCESS *v6; // r15
   unsigned __int64 v7; // rdi
   unsigned __int8 v8; // r12
   unsigned __int64 valid; // r13
@@ -53,11 +53,11 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
   {
     if ( (*(_DWORD *)(v3 + 48) & 0xA200000) == 0x8200000 )
     {
-      v6 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+      v6 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
       v7 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       while ( 1 )
       {
-        v8 = MiLockWorkingSetShared((__int64)v6);
+        v8 = MiLockWorkingSetShared(v6);
         v22 = v8;
         valid = MiLockLowestValidPageTable((__int64)v6, v7, &v19);
         v10 = MI_READ_PTE_LOCK_FREE(v19);

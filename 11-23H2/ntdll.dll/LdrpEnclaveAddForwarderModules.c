@@ -40,7 +40,7 @@ __int64 __fastcall LdrpEnclaveAddForwarderModules(__int64 a1)
       {
         if ( v3 + *v6 - (unsigned __int64)v5 < v8 )
         {
-          v2 = LdrpParseForwarderDescription((const char *)(v3 + *v6), (__int64)v10, &v12, &v11);
+          v2 = LdrpParseForwarderDescription((const char *)(v3 + *v6), v10, &v12, &v11);
           if ( v2 < 0 )
           {
             break;

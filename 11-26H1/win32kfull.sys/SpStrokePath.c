@@ -175,7 +175,7 @@ LABEL_47:
 LABEL_15:
     v20 = OffStrokePath(
             (__int64 (__fastcall *)(SURFOBJ *, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, POINTL *, LINEATTRS *, MIX))v19,
-            (int *)&v27,
+            &v27,
             v14,
             this,
             v18,

@@ -647,10 +647,10 @@ void __fastcall CLauncherTipContextMenu::_AddLinkToCommands(
   _BYTE *v600; // rcx
   unsigned __int64 v601; // rax
   __m128 v602; // xmm1
-  __m128 v603; // xmm0
-  __m128 v604; // xmm1
-  __m128 v605; // xmm1
-  __m128 v606; // xmm1
+  __m128i v603; // xmm0
+  __m128i v604; // xmm1
+  __m128i v605; // xmm1
+  __m128i v606; // xmm1
   __int64 v607; // rdx
   __int64 v608; // r8
   __int64 *v609; // r9
@@ -4165,7 +4165,7 @@ LABEL_694:
                                           }
                                           *(_QWORD *)&pullResult.fmtid.Data1 = 0LL;
                                           dword_18092E2E8 = v1197;
-                                          ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+                                          ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
                                           if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
                                           {
                                             goto LABEL_1204;
@@ -6860,7 +6860,7 @@ LABEL_82:
                                                                                     {
                                                                                       As = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                                                                                              v50,
-                                                                                             &_ImageBase,
+                                                                                             (HMODULE)&_ImageBase,
                                                                                              v1205);
                                                                                       goto LABEL_74;
                                                                                     }
@@ -8986,19 +8986,25 @@ LABEL_828:
                                                   v602 = 0LL;
                                                   do
                                                   {
-                                                    v603 = _mm_xor_ps(
-                                                             (__m128)_mm_loadu_si128((const __m128i *)&v571[v601]),
-                                                             v602);
-                                                    v602 = v603;
+                                                    v603 = (__m128i)_mm_xor_ps(
+                                                                      (__m128)_mm_loadu_si128((const __m128i *)&v571[v601]),
+                                                                      v602);
+                                                    v602 = (__m128)v603;
                                                     v601 += 16LL;
                                                   }
                                                   while ( v601 < 0x1C90 );
-                                                  v604 = _mm_xor_ps(v603, (__m128)_mm_srli_si128((__m128i)v603, 8));
-                                                  v605 = _mm_xor_ps(v604, (__m128)_mm_srli_si128((__m128i)v604, 4));
-                                                  v606 = _mm_xor_ps(v605, (__m128)_mm_srli_si128((__m128i)v605, 2));
+                                                  v604 = (__m128i)_mm_xor_ps(
+                                                                    (__m128)v603,
+                                                                    (__m128)_mm_srli_si128(v603, 8));
+                                                  v605 = (__m128i)_mm_xor_ps(
+                                                                    (__m128)v604,
+                                                                    (__m128)_mm_srli_si128(v604, 4));
+                                                  v606 = (__m128i)_mm_xor_ps(
+                                                                    (__m128)v605,
+                                                                    (__m128)_mm_srli_si128(v605, 2));
                                                   if ( (unsigned __int8)_mm_cvtsi128_si32((__m128i)_mm_xor_ps(
-                                                                                                     v606,
-                                                                                                     (__m128)_mm_srli_si128((__m128i)v606, 1))) != 127LL )
+                                                                                                     (__m128)v606,
+                                                                                                     (__m128)_mm_srli_si128(v606, 1))) != 127LL )
                                                   {
                                                     v36 = -1073425151;
                                                     MemoryFree(v1186);
@@ -10042,7 +10048,7 @@ LABEL_200:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x4F9,
-      (unsigned int)"pcshell\\twinui\\launchertipcontextmenu\\lib\\launchertipcontextmenu.cpp",
+      (__int64)"pcshell\\twinui\\launchertipcontextmenu\\lib\\launchertipcontextmenu.cpp",
       v53);
   }
 }

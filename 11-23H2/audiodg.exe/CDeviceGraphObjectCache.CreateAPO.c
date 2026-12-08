@@ -38,23 +38,23 @@ __int64 CDeviceGraphObjectCache::CreateAPO(__int64 a1, ULONGLONG a2, int a3, ...
   int v31; // [rsp+C4h] [rbp+23h]
   int v32; // [rsp+108h] [rbp+67h] BYREF
   __int64 v33; // [rsp+110h] [rbp+6Fh] BYREF
-  va_list va; // [rsp+110h] [rbp+6Fh]
-  __int64 v35; // [rsp+118h] [rbp+77h] BYREF
-  va_list va1; // [rsp+118h] [rbp+77h]
-  __int64 *v37; // [rsp+120h] [rbp+7Fh]
+  __int64 v34; // [rsp+118h] [rbp+77h] BYREF
+  __int64 *v35; // [rsp+120h] [rbp+7Fh]
   va_list va2; // [rsp+128h] [rbp+87h] BYREF
+  va_list va; // [rsp+110h] [rbp+6Fh]
+  va_list va1; // [rsp+118h] [rbp+77h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v33 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v35 = va_arg(va2, _QWORD);
-  v37 = va_arg(va2, __int64 *);
+  v34 = va_arg(va2, _QWORD);
+  v35 = va_arg(va2, __int64 *);
   v32 = a3;
-  v14 = v37;
+  v14 = v35;
   v16.Ptr = a2;
-  *v37 = 0LL;
+  *v35 = 0LL;
   va_copy(*(va_list *)&v16.Size, va);
   v17 = &v32;
   va_copy(v18, va1);

@@ -81,7 +81,7 @@ __int64 __fastcall SepSetTokenAntiTamperEntry(__int64 a1, unsigned int a2, unsig
       }
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)&AntiTamperSessionMapLock, 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(&AntiTamperSessionMapLock);
+        ExfReleasePushLockShared((signed __int64 *)&AntiTamperSessionMapLock);
       }
       KeAbPostRelease((ULONG_PTR)&AntiTamperSessionMapLock);
       KeLeaveCriticalRegion();
@@ -190,7 +190,7 @@ LABEL_43:
 LABEL_41:
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&AntiTamperSessionMapLock, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(&AntiTamperSessionMapLock);
+      ExfReleasePushLockShared((signed __int64 *)&AntiTamperSessionMapLock);
     }
     goto LABEL_43;
   }

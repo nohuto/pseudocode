@@ -20,7 +20,6 @@
 void __fastcall PopFxActivateComponent(ULONG_PTR a1, __int64 a2, char a3, char a4)
 {
   int v6; // eax
-  __int64 v7; // rbp
   char v8; // si
   unsigned int *v9; // r9
   int v10; // eax
@@ -39,7 +38,6 @@ void __fastcall PopFxActivateComponent(ULONG_PTR a1, __int64 a2, char a3, char a
   v20 = 0LL;
   v21 = 0;
   v6 = *(_DWORD *)(a1 + 824);
-  v7 = a2;
   memset(v19, 0, sizeof(v19));
   if ( (v6 & 1) != 0 )
   {
@@ -68,7 +66,7 @@ void __fastcall PopFxActivateComponent(ULONG_PTR a1, __int64 a2, char a3, char a
 LABEL_14:
     if ( (a3 & 1) != 0 )
     {
-      KeWaitForSingleObject((PVOID)(v7 + 104), Executive, 0, 0, 0LL);
+      KeWaitForSingleObject((PVOID)(a2 + 104), Executive, 0, 0, 0LL);
     }
     goto LABEL_8;
   }
@@ -77,7 +75,7 @@ LABEL_14:
     if ( (v10 & 0x40000000) != 0 && (a3 & 8) == 0 )
     {
       v14 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a2 + 128));
-      KxReleaseSpinLock((volatile signed __int64 *)(v7 + 128));
+      KxReleaseSpinLock((volatile signed __int64 *)(a2 + 128));
       if ( (_DWORD)KiIrqlFlags )
       {
         CurrentIrql = KeGetCurrentIrql();
@@ -87,14 +85,13 @@ LABEL_14:
           && CurrentIrql >= 2u )
         {
           CurrentPrcb = KeGetCurrentPrcb();
-          a2 = -1LL << ((unsigned __int8)v14 + 1);
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v18 = ~(unsigned __int16)a2;
+          v18 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v14 + 1));
           v12 = (v18 & SchedulerAssist[5]) == 0;
           SchedulerAssist[5] &= v18;
           if ( v12 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -109,7 +106,7 @@ LABEL_8:
     v12 = v11->SpecialApcDisable++ == -1;
     if ( v12 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v11->ApcState.ApcListHead[0].Flink != &v11->152 )
     {
-      KiCheckForKernelApcDelivery(v11, a2);
+      KiCheckForKernelApcDelivery();
     }
   }
 }

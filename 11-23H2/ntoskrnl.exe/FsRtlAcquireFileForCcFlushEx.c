@@ -94,7 +94,7 @@ LABEL_12:
     }
     goto LABEL_24;
   }
-  result = FsFilterCtrlInit((__int64)v24, 251, (__int64)RelatedDeviceObject, v5, (__int64)FileObject, 1);
+  result = FsFilterCtrlInit((__int64)v24, 251, RelatedDeviceObject, v5, (__int64)FileObject, 1);
   if ( (int)result < 0 )
   {
     return result;

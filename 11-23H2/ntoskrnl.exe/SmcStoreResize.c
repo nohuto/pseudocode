@@ -30,7 +30,7 @@ __int64 __fastcall SmcStoreResize(__int64 a1, _DWORD *a2)
   unsigned __int64 v9; // r13
   bool v10; // zf
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v12; // r15
+  _EX_RUNDOWN_REF *v12; // r15
   _EX_RUNDOWN_REF *v13; // rax
   _EX_RUNDOWN_REF *v14; // r14
   struct _PRIVILEGE_SET *v15; // rcx
@@ -88,7 +88,7 @@ __int64 __fastcall SmcStoreResize(__int64 a1, _DWORD *a2)
       *((_QWORD *)&v27 + 1) = NonPaged;
     }
     CurrentThread = KeGetCurrentThread();
-    v12 = (volatile signed __int64 *)(v6 + 160);
+    v12 = (_EX_RUNDOWN_REF *)(v6 + 160);
     --CurrentThread->KernelApcDisable;
     ExAcquirePushLockExclusiveEx((PULONG_PTR)(v6 + 160), 0);
     v13 = (_EX_RUNDOWN_REF *)SmcStoreEntryFind(v6, a2[2], a2[3]);
@@ -118,7 +118,7 @@ __int64 __fastcall SmcStoreResize(__int64 a1, _DWORD *a2)
           while ( v15 < v17 );
         }
       }
-      if ( (_InterlockedExchangeAdd64(v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock(v12);
       }
@@ -138,7 +138,7 @@ LABEL_27:
       }
       v19 = KeGetCurrentThread();
       --v19->KernelApcDisable;
-      ExAcquirePushLockExclusiveEx((PULONG_PTR)v12, 0);
+      ExAcquirePushLockExclusiveEx(&v12->Count, 0);
       v20 = NonPaged;
       v21 = (_DWORD *)v31[1].Count;
       v22 = (struct _PRIVILEGE_SET *)((char *)NonPaged + 4 * (unsigned int)v9);
@@ -159,7 +159,7 @@ LABEL_27:
       v7 = -1073741672;
     }
 LABEL_24:
-    if ( (_InterlockedExchangeAdd64(v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v12);
     }

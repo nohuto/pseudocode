@@ -12,13 +12,13 @@ __int64 __fastcall Microsoft::WRL::ChainInterfaces<IPersistFolder2,IPersistFolde
         _DWORD *a2)
 {
   BOOL IsEqualGUID; // eax
-  _DWORD *v3; // rcx
+  GUID *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r9
   unsigned int v6; // r10d
-  _DWORD *v7; // rcx
+  GUID *v7; // rcx
 
-  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_1ac3d9f0_175c_11d1_95be_00609797ea4f);
+  IsEqualGUID = InlineIsEqualGUID((GUID *)a2, &GUID_1ac3d9f0_175c_11d1_95be_00609797ea4f);
   v6 = 0;
   if ( IsEqualGUID
     || InlineIsEqualGUID(v3, &GUID_000214ea_0000_0000_c000_000000000046)

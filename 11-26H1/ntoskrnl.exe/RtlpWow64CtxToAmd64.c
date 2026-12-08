@@ -92,7 +92,12 @@ __int64 __fastcall RtlpWow64CtxToAmd64(unsigned int a1, _DWORD *a2, __int64 a3)
   }
   if ( (v8 & 0x10040) == 0x10040 && (v5 & 0x100040) == 1048640 && (v3 & 0x10040) == 65600 )
   {
-    v4 = RtlpCopyXStateChunk(0, a3 + 1232, a3 + 1232, (__int64)(a2 + 179), (__int64)(a2 + 179));
+    v4 = RtlpCopyXStateChunk(
+           0,
+           a3 + 1232,
+           (struct _CONTEXT_EX *)(a3 + 1232),
+           (__int64)(a2 + 179),
+           (struct _CONTEXT_EX *)(a2 + 179));
   }
   *(_DWORD *)(a3 + 48) = v5;
   return v4;

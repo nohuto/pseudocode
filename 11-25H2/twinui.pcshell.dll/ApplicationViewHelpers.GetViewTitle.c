@@ -80,7 +80,7 @@ __int64 __fastcall ApplicationViewHelpers::GetViewTitle(
     v21 = *this;
     *(_QWORD *)v30 = 0LL;
     v22 = *v21;
-    v23 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)v30);
+    v23 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)v30);
     v24 = v22((CWin32ApplicationView *)this, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, (void **)v23);
     v11 = v24;
     if ( v24 < 0 )

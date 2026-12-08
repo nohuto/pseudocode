@@ -19,8 +19,8 @@ __int64 __fastcall MiCaptureSecureImageBaseAddress(_QWORD *a1)
   v3 = *(_QWORD *)(v2 + 32);
   v4 = *(_QWORD *)(v2 + 40);
   CurrentThread = KeGetCurrentThread();
-  MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v3);
+  MI_LOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v3);
   LODWORD(v4) = SeSetImageBaseAddress(v4 & 0xFFFFFFFFFFFFFFF8uLL, *(_QWORD *)(*a1 + 32LL));
-  MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v3);
+  MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v3);
   return (unsigned int)v4;
 }

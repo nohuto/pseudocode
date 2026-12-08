@@ -289,7 +289,7 @@ LABEL_26:
                 {
                   do
                   {
-                    KeYieldProcessorEx((unsigned int *)&a5);
+                    KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&a5);
                   }
                   while ( v10[1].m128i_i64[1] < 0 );
                 }

@@ -34,11 +34,11 @@ __int64 __fastcall KeRemoveSchedulingGroup(unsigned __int16 *a1)
   unsigned __int16 **v16; // rcx
   int v17; // edi
   _DWORD *v18; // r8
-  __int64 v19; // r8
+  struct _KSCHEDULING_GROUP *v19; // r8
   int v21; // eax
   __int64 j; // rdi
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-68h] BYREF
-  unsigned int v24; // [rsp+90h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v24; // [rsp+90h] [rbp+8h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock(&KiSchedulingGroupLock, &LockHandle);
@@ -58,7 +58,7 @@ LABEL_21:
   {
     v9 = KiProcessorBlock[i];
     v10 = 232LL * (unsigned int)i;
-    v24 = 0;
+    v24.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 48), 0LL) )
     {
       do
@@ -152,7 +152,7 @@ LABEL_26:
   }
   if ( (WORD2(xmmword_140FC1C10) & 0x4000) != 0 )
   {
-    EtwTraceSchedulingGroup((__int64 *)a1, 1379);
+    EtwTraceSchedulingGroup((struct _KSCHEDULING_GROUP *)a1, 1379);
   }
   return v4;
 }

@@ -16,8 +16,8 @@ _BOOL8 __fastcall SepCanTokenMatchAllPackageSid(__int64 a1)
 {
   char v2; // bl
   struct _KTHREAD *CurrentThread; // rax
-  ULONG_PTR v4; // rcx
-  char v5; // dl
+  _ERESOURCE *v4; // rcx
+  UCHAR ReservedLowFlags; // dl
   bool v6; // di
   unsigned __int8 CurrentIrql; // dl
   struct _KTHREAD *v9; // r8
@@ -38,13 +38,13 @@ _BOOL8 __fastcall SepCanTokenMatchAllPackageSid(__int64 a1)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v4 = *(_QWORD *)(a1 + 48);
-    v5 = *(_BYTE *)(v4 + 26);
-    if ( (v5 & 0x41) == 1 )
+    v4 = *(_ERESOURCE **)(a1 + 48);
+    ReservedLowFlags = v4->ReservedLowFlags;
+    if ( (ReservedLowFlags & 0x41) == 1 )
     {
-      KeBugCheckEx(0x1C6u, 0xFuLL, v4, 0LL, 0LL);
+      KeBugCheckEx(0x1C6u, 0xFuLL, (ULONG_PTR)v4, 0LL, 0LL);
     }
-    if ( (v5 & 1) != 0 )
+    if ( (ReservedLowFlags & 1) != 0 )
     {
       CurrentIrql = KeGetCurrentIrql();
       v9 = KeGetCurrentThread();
@@ -61,7 +61,7 @@ _BOOL8 __fastcall SepCanTokenMatchAllPackageSid(__int64 a1)
         KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
       }
     }
-    if ( (*(_BYTE *)(v4 + 26) & 1) != 0 )
+    if ( (v4->ReservedLowFlags & 1) != 0 )
     {
       ExpFastResourceLegacyAcquireShared((__int64 *)v4, 1);
     }

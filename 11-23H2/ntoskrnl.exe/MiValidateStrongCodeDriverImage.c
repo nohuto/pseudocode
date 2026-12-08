@@ -6,19 +6,21 @@
  *     <none>
  */
 
-__int64 __fastcall MiValidateStrongCodeDriverImage(__int64 a1, char a2)
+__int64 __fastcall MiValidateStrongCodeDriverImage(PIMAGE_NT_HEADERS a1, char a2)
 {
-  int v3; // r9d
+  int NumberOfSections; // r9d
   unsigned int *i; // r8
   unsigned int v5; // edx
   __int64 v6; // r10
 
-  v3 = *(unsigned __int16 *)(a1 + 6);
-  if ( !*(_WORD *)(a1 + 6) )
+  NumberOfSections = a1->FileHeader.NumberOfSections;
+  if ( !a1->FileHeader.NumberOfSections )
   {
     return 0LL;
   }
-  for ( i = (unsigned int *)(a1 + *(unsigned __int16 *)(a1 + 20) + 40LL); ; i += 10 )
+  for ( i = (unsigned int *)((char *)&a1->OptionalHeader.AddressOfEntryPoint + a1->FileHeader.SizeOfOptionalHeader);
+        ;
+        i += 10 )
   {
     v5 = i[5];
     if ( (v5 & 0x20000000) == 0 )
@@ -44,7 +46,7 @@ __int64 __fastcall MiValidateStrongCodeDriverImage(__int64 a1, char a2)
       }
     }
 LABEL_9:
-    if ( !--v3 )
+    if ( !--NumberOfSections )
     {
       return 0LL;
     }

@@ -40,7 +40,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   unsigned int *v15[2]; // [rsp+28h] [rbp-28h] BYREF
   __int64 v16[3]; // [rsp+38h] [rbp-18h] BYREF
   __int64 v17; // [rsp+70h] [rbp+20h] BYREF
-  __int64 v18; // [rsp+88h] [rbp+38h] BYREF
+  struct IUnknown v18; // [rsp+88h] [rbp+38h] BYREF
 
   v4 = (char *)this - 24;
   v5 = 0LL;
@@ -75,9 +75,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
       v15);
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 17, &v18);
-  if ( v18 )
+  if ( v18.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v18);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v18);
   }
   v6 = lambda_df68147c6dfee85e97755cbe2cb862f5_::_lambda_df68147c6dfee85e97755cbe2cb862f5_(v15, (__int64)v4, &v14);
   winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::ShowShellViewRequestedEventArgs_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::ShowShellViewRequestedEventArgs___lambda_df68147c6dfee85e97755cbe2cb862f5___(
@@ -93,7 +93,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
     v8);
   if ( v16[0] )
   {
-    v9 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v16, &v18);
+    v9 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v16, (HSTRING_HEADER *)&v18);
     _revoke_impl___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__AEAAXUIShellViewCoordinator_Shell_UI_WindowsUdk_3__Z(
       (__int64)v16,
       v9);
@@ -120,7 +120,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
     v12);
   if ( v16[0] )
   {
-    v13 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v16, &v18);
+    v13 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(v16, (HSTRING_HEADER *)&v18);
     _revoke_impl___event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_3__Z(
       (__int64)v16,
       v13);

@@ -235,7 +235,7 @@ __int64 __fastcall PfFileInfoNotify(__int64 a1)
     return 0;
   }
   v76 = 0;
-  First = PfpPartitionGetFirst((__int64)&unk_140E672E8);
+  First = PfpPartitionGetFirst((__int64)qword_140E672E8);
   if ( First )
   {
     while ( 1 )
@@ -375,7 +375,7 @@ LABEL_91:
           v56 = &v77;
           DWORD2(v77) = 24;
           v66 = ((v61 << 8) + (v60 >> 24)) >> 10;
-          v57 = (__int64 (__fastcall *)(__int64, __int64))PfpPartitionLogEventCallback;
+          v57 = PfpPartitionLogEventCallback;
           DWORD1(v77) = dword_140E6718C + v66;
           v78 = v62;
 LABEL_80:

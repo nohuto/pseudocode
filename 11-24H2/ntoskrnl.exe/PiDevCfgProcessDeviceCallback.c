@@ -22,15 +22,15 @@
 __int64 __fastcall PiDevCfgProcessDeviceCallback(__int64 a1, __int64 a2)
 {
   bool v4; // zf
-  __int64 v5; // rsi
+  UNICODE_STRING *v5; // rsi
   unsigned __int16 *v6; // rdx
   unsigned int v7; // eax
   __int64 v8; // rcx
   unsigned int v9; // edx
   int v10; // eax
   __int64 v11; // rcx
-  _QWORD *Pool2; // rax
-  _QWORD *v13; // rbx
+  UNICODE_STRING *Pool2; // rax
+  _QWORD *p_Length; // rbx
   _QWORD *v14; // rax
   _QWORD *v15; // rcx
   int v17; // [rsp+40h] [rbp-79h]
@@ -53,7 +53,7 @@ __int64 __fastcall PiDevCfgProcessDeviceCallback(__int64 a1, __int64 a2)
   {
     if ( *(_QWORD *)(a1 + 48) )
     {
-      v5 = a1 + 40;
+      v5 = (UNICODE_STRING *)(a1 + 40);
       if ( (int)CmOpenDeviceRegKey(
                   *(_QWORD **)&PiPnpRtlCtx,
                   *(unsigned __int16 **)(a1 + 48),
@@ -118,25 +118,25 @@ __int64 __fastcall PiDevCfgProcessDeviceCallback(__int64 a1, __int64 a2)
           }
           else
           {
-            Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x20uLL, 'cdpP');
-            v13 = Pool2;
+            Pool2 = (UNICODE_STRING *)ExAllocatePool2(POOL_FLAG_PAGED, 0x20uLL, 'cdpP');
+            p_Length = &Pool2->Length;
             if ( Pool2 )
             {
-              if ( PnpDuplicateUnicodeString((__int64)(Pool2 + 2), v5) )
+              if ( PnpDuplicateUnicodeString(Pool2 + 1, v5) )
               {
                 v14 = *(_QWORD **)(a2 + 8);
                 if ( *v14 != a2 )
                 {
                   __fastfail(3u);
                 }
-                *v13 = a2;
-                v13[1] = v14;
-                *v14 = v13;
-                *(_QWORD *)(a2 + 8) = v13;
+                *p_Length = a2;
+                p_Length[1] = v14;
+                *v14 = p_Length;
+                *(_QWORD *)(a2 + 8) = p_Length;
               }
               else
               {
-                ExFreePoolWithTag(v13, 0);
+                ExFreePoolWithTag(p_Length, 0);
               }
             }
           }

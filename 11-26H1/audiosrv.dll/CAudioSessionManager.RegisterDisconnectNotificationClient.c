@@ -77,7 +77,7 @@ __int64 __fastcall CAudioSessionManager::RegisterDisconnectNotificationClient(__
         return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                                retaddr,
                                (void *)0x6C9,
-                               (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
+                               (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosessionmanager.cpp",
                                v11);
       }
     }

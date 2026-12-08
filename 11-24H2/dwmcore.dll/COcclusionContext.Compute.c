@@ -149,7 +149,7 @@ __int64 __fastcall COcclusionContext::Compute(
     v87 = 8LL;
     v89 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_OCCLUSIONEVENT_Start,
       (__int64)a3,
       3u,
@@ -460,7 +460,7 @@ LABEL_66:
     v87 = 8LL;
     v89 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_OCCLUSIONEVENT_Stop,
       v60,
       3u,

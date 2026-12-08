@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<VirtualDesktopData
   VirtualDesktopDataSourceComponent *v2; // rax
   VirtualDesktopDataSourceComponent *v3; // rdi
   int CanCastTo; // ebx
-  _DWORD *v5; // rdx
+  struct _GUID *v5; // rdx
   const struct _GUID *v7; // rdx
   void **v8; // r8
   int v9; // r10d

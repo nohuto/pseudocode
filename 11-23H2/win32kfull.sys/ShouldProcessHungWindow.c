@@ -15,7 +15,7 @@
 struct tagWND *__fastcall ShouldProcessHungWindow(struct tagWND *a1)
 {
   const struct tagTHREADINFO **TopLevelWindow; // rax
-  __int64 v2; // rbx
+  struct tagWND *v2; // rbx
   const struct tagWND *v3; // rdi
 
   TopLevelWindow = (const struct tagTHREADINFO **)GetTopLevelWindow((__int64)a1);
@@ -32,5 +32,5 @@ struct tagWND *__fastcall ShouldProcessHungWindow(struct tagWND *a1)
   {
     return v3;
   }
-  return (struct tagWND *)v2;
+  return v2;
 }

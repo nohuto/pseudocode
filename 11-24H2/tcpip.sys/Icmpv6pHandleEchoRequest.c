@@ -131,7 +131,7 @@ void __fastcall Icmpv6pHandleEchoRequest(__int64 a1, __int64 a2)
         LODWORD(v26[17]) = scopeid_unspecified;
         HIDWORD(v26[26]) = *(_DWORD *)(a1 + 4);
         LOBYTE(v26[26]) = -127;
-        IppSendControl(0LL, &Ipv6Global, v26);
+        IppSendControl(0, (__int64)&Ipv6Global, (__int64)v26);
         v21 = (__int64)v20;
       }
       IppDereferencePath(v21);

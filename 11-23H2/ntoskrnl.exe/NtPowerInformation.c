@@ -214,7 +214,7 @@ NTSTATUS __stdcall NtPowerInformation(
   int v88; // r14d
   unsigned int v89; // eax
   int v90; // ebx
-  _OWORD *v91; // rax
+  _DWORD *v91; // rax
   bool v92; // sf
   __int128 *v93; // rax
   int v94; // r14d
@@ -690,7 +690,7 @@ LABEL_128:
                 {
                   goto LABEL_313;
                 }
-                v91 = &unk_140C3D7C4;
+                v91 = dword_140C3D7C4;
               }
 LABEL_357:
               Src = v91;
@@ -801,7 +801,8 @@ LABEL_257:
           if ( *((_QWORD *)&PopPowerStateHandlers + 3 * v69 + 1) )
           {
             if ( (_DWORD)v69 != 5
-              && ((_DWORD)v69 != 4 || (void (__fastcall __noreturn *)())qword_140C3DA48 != PopShutdownHandler) )
+              && ((_DWORD)v69 != 4
+               || (void (__fastcall __noreturn *)(__int64, __int64, __int64))qword_140C3DA48 != PopShutdownHandler) )
             {
               goto LABEL_313;
             }
@@ -1263,11 +1264,11 @@ LABEL_195:
             goto LABEL_197;
           }
           DbgkWerCaptureLiveKernelDump(
-            (unsigned int)L"InvalidDisplayStateTransition",
+            L"InvalidDisplayStateTransition",
             160,
-            2049,
-            *((_DWORD *)Pool2 + 2),
-            *(unsigned int *)Pool2,
+            2049LL,
+            (struct _KTHREAD *)*((int *)Pool2 + 2),
+            (_KPROCESS *)*(unsigned int *)Pool2,
             0LL,
             0LL,
             0LL,

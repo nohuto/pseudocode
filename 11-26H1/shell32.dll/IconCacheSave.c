@@ -139,7 +139,7 @@ _BOOL8 IconCacheSave()
             }
           }
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)&pstm);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&pstm);
         if ( IconCachePath < 0 )
         {
 LABEL_22:

@@ -24,7 +24,7 @@ __int64 __fastcall CEdgeUiManager::_IndexFromEdgeInput(
   unsigned __int64 i; // rsi
   __int64 (__fastcall ***v6)(__int64, GUID *, __int64 *); // rcx
   __int64 (__fastcall **v7)(__int64, GUID *, __int64 *); // rax
-  __int64 (__fastcall *v8)(__int64, GUID *, __int64 *); // rax
+  __int64 (__fastcall *v8)(struct IUnknown *, GUID *, __int64 *); // rax
   int v9; // eax
   __int64 (__fastcall *v10)(__int64, GUID *, __int64 *); // rax
   int v11; // eax
@@ -47,7 +47,7 @@ __int64 __fastcall CEdgeUiManager::_IndexFromEdgeInput(
       v7 = *v6;
       v16 = 0LL;
       v15 = 0LL;
-      v8 = *v7;
+      v8 = (__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))*v7;
       if ( (char *)v8 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface )
       {
         v9 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::QueryInterface(
@@ -57,12 +57,12 @@ __int64 __fastcall CEdgeUiManager::_IndexFromEdgeInput(
       }
       else
       {
-        v9 = (char *)v8 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
+        v9 = v8 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
            ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-               (__int64)v6,
+               (struct IUnknown *)v6,
                &GUID_00000000_0000_0000_c000_000000000046,
                &v16)
-           : v8((__int64)v6, &GUID_00000000_0000_0000_c000_000000000046, &v16);
+           : v8((struct IUnknown *)v6, &GUID_00000000_0000_0000_c000_000000000046, &v16);
       }
       if ( v9 < 0 )
       {
@@ -80,7 +80,7 @@ __int64 __fastcall CEdgeUiManager::_IndexFromEdgeInput(
       {
         v11 = (char *)v10 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface
             ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IBandWorkArea>::QueryInterface(
-                (__int64)a2,
+                (struct IUnknown *)a2,
                 &GUID_00000000_0000_0000_c000_000000000046,
                 &v15)
             : v10((__int64)a2, &GUID_00000000_0000_0000_c000_000000000046, &v15);

@@ -25,9 +25,9 @@ __int64 __fastcall HalAllocateAdapterChannelV2(__int64 a1, __int64 a2, ULONG a3,
   char v8; // r12
   KSPIN_LOCK *v9; // rcx
   char v10; // r15
-  _QWORD *v11; // rdx
+  struct _KLOCK_ENTRY *v11; // rdx
   char v12; // al
-  _QWORD *v13; // rax
+  __int64 *v13; // rax
   __int64 MapRegisters; // rax
   __int64 v15; // rcx
   __int64 v16; // r8
@@ -70,7 +70,7 @@ __int64 __fastcall HalAllocateAdapterChannelV2(__int64 a1, __int64 a2, ULONG a3,
     LockHandle.LockQueue.Next = 0LL;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v11 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v9, (__int64)&LockHandle);
+      v11 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)v9, (__int64)&LockHandle);
       if ( v11 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v11);
@@ -85,7 +85,7 @@ __int64 __fastcall HalAllocateAdapterChannelV2(__int64 a1, __int64 a2, ULONG a3,
   *(_BYTE *)(a1 + 216) = 1;
   if ( v12 == 1 )
   {
-    v13 = *(_QWORD **)(a1 + 200);
+    v13 = *(__int64 **)(a1 + 200);
     if ( *v13 != a1 + 192 )
     {
       __fastfail(3u);

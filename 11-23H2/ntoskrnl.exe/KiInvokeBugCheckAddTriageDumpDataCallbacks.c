@@ -16,7 +16,7 @@ char __fastcall KiInvokeBugCheckAddTriageDumpDataCallbacks(char a1)
 {
   __int64 v1; // rax
   PVOID *v2; // rbx
-  BOOL v3; // esi
+  _BOOL8 v3; // rsi
   __int64 v4; // rdx
   __int64 *v5; // rcx
   __int128 v7; // [rsp+40h] [rbp-58h] BYREF
@@ -37,7 +37,7 @@ char __fastcall KiInvokeBugCheckAddTriageDumpDataCallbacks(char a1)
   if ( KeBugCheckReasonCallbackListHead && qword_140C422E8 )
   {
     v3 = a1 != 0;
-    v12 = v3;
+    v12 = a1 != 0;
     v13 = &KeBugCheckReasonCallbackListHead;
     while ( v2 != &KeBugCheckReasonCallbackListHead )
     {
@@ -46,13 +46,13 @@ char __fastcall KiInvokeBugCheckAddTriageDumpDataCallbacks(char a1)
       {
         *(_QWORD *)&v7 = 0LL;
         *((_QWORD *)&v7 + 1) = v3 | 0x200000000000000LL;
-        LODWORD(v8) = KiBugCheckData;
+        LODWORD(v8) = KiBugCheckData[0];
         *((_QWORD *)&v8 + 1) = qword_140C42848;
         v9 = xmmword_140C42850;
         v10 = qword_140C42860;
         LOBYTE(v1) = ((__int64 (__fastcall *)(__int64, PVOID *, __int128 *))v2[2])(7LL, v2, &v7);
         if ( (_QWORD)v7
-          && (LOBYTE(v1) = KiValidateTriageDumpDataArray(v7, v4, 0x2000000u), (_BYTE)v1)
+          && (LOBYTE(v1) = KiValidateTriageDumpDataArray((PKTRIAGE_DUMP_DATA_ARRAY)v7, v4, 0x2000000u), (_BYTE)v1)
           && (LOBYTE(v1) = KiValidateComponentName((__int64)v2[3], &v11), (_BYTE)v1) )
         {
           if ( (unsigned int)Feature_TriageDumpDataExtension__private_IsEnabledDeviceUsage() )

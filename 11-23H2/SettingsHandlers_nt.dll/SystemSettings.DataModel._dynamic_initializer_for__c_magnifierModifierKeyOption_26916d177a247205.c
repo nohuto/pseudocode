@@ -10,7 +10,7 @@
 // Hidden C++ exception states: #wind=4
 int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierModifierKeyOptions160KeyJapaneseLayout2__()
 {
-  std::wstring::wstring((__int64)&unk_180384E50, L"SystemSettings_Accessibility_Magnifier_ModifierKey_CtrlAlt2");
+  std::wstring::wstring((__int64)byte_180384E50, L"SystemSettings_Accessibility_Magnifier_ModifierKey_CtrlAlt2");
   dword_180384E70 = 1;
   byte_180384E74 = 1;
   std::wstring::wstring(
@@ -31,5 +31,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierModifierKeyO
     L"SystemSettings_Accessibility_Magnifier_ModifierKey_106JapaneseKeyboard_Convert");
   dword_180384F10 = 8;
   byte_180384F14 = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierModifierKeyOptions160KeyJapaneseLayout2__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierModifierKeyOptions160KeyJapaneseLayout2__);
 }

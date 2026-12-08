@@ -31,7 +31,7 @@ __int64 __fastcall CAccentAcrylicBlurBehind::ValidateGraphicsDevice(CAccentAcryl
   unsigned int v11; // ebx
   int v12; // eax
   bool v13; // [rsp+20h] [rbp-40h] BYREF
-  __int64 v14; // [rsp+28h] [rbp-38h] BYREF
+  RTL_SRWLOCK v14; // [rsp+28h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+30h] [rbp-30h] BYREF
   __int64 v16; // [rsp+48h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
@@ -92,14 +92,14 @@ LABEL_9:
     }
     if ( *((_QWORD *)this + 41) )
     {
-      v14 = 0LL;
+      v14.Ptr = 0LL;
       Microsoft::WRL::ComPtr<Windows::UI::Composition::ICompositionBrush>::As<Windows::UI::Composition::ICompositionEffectBrush>(
         (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 41,
-        &v14);
+        (__int64 *)&v14);
       v16 = 0LL;
       Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"Noise", 6u, 5u);
-      v12 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v14 + 56LL))(
-              v14,
+      v12 = (*(__int64 (__fastcall **)(PVOID, __int64, _QWORD))(*(_QWORD *)v14.Ptr + 56LL))(
+              v14.Ptr,
               v16,
               *((_QWORD *)this + 42));
       v11 = v12;

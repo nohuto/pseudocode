@@ -59,7 +59,7 @@ NTSTATUS RtlCopyContext(PCONTEXT Context, ULONG ContextFlags, PCONTEXT Source)
           }
           else
           {
-            RtlpCopyLegacyContext(1, (__int64)Context, v14, (__int64)Source);
+            RtlpCopyLegacyContext(1, Context, v14, Source);
             *ContextFlagsLocation |= v12;
             if ( (v19 & 0xFFFFFFFE) != 0 )
             {

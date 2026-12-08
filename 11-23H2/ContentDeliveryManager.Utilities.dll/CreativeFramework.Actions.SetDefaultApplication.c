@@ -53,5 +53,5 @@ __int64 __fastcall CreativeFramework::Actions::SetDefaultApplication(const WCHAR
       (const char *)(unsigned int)v10,
       applicationUserModelIdLength);
   }
-  return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v13);
+  return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v13);
 }

@@ -119,7 +119,7 @@ void __fastcall SnapAccessibilityHelpers::MonitorIDFinder::BuildMonitorIndex(
   }
   hdsa = 0LL;
   CDSA_Base<_AdapterInfo>::Create(&hdsa);
-  v14 = _BuildDisplayIndex((__int64)v9, v13, numPathArrayElements, &hdsa);
+  v14 = _BuildDisplayIndex(v9, v13, numPathArrayElements, &hdsa);
   if ( v14 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(

@@ -30,7 +30,7 @@ __int64 __fastcall CActivationErrorPopupCommand::get_Label(
   v11 = 0LL;
   v10 = 0;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          *((_DWORD *)this + 6),
          a3,
          (const unsigned __int16 **)&v11,
@@ -39,7 +39,7 @@ __int64 __fastcall CActivationErrorPopupCommand::get_Label(
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)&v7,
            (__int64)v11,
-           v10);
+           (IRawElementProviderSimple *)v10);
     if ( v4 >= 0 )
     {
       v5 = v7;

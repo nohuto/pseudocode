@@ -22,7 +22,7 @@ __int64 __fastcall W32kCddStrokePathApiExt(
   int (*v14)(void); // rax
 
   v13 = 0;
-  v14 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2, a3, a4) + 24) + 528LL);
+  v14 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1) + 24) + 528LL);
   if ( v14 && v14() >= 0 )
   {
     return (unsigned int)W32kCddStrokePath(

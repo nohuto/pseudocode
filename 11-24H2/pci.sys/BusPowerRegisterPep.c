@@ -39,11 +39,19 @@ __int64 __fastcall BusPowerRegisterPep(__int64 a1)
   memset(Device, 0, sizeof(Device));
   *(_DWORD *)Device = 3;
   *(_DWORD *)&Device[96] = 1;
-  PciGetDriverProxyEndpoint(&Device[16], (__int64)PciBus_PoFxActive);
-  PciGetDriverProxyEndpoint(&Device[24], (__int64)PciBus_PoFxIdle);
-  PciGetDriverProxyEndpoint(&Device[32], (__int64)PciBus_PoFxIdleState);
-  PciGetDriverProxyEndpoint(&Device[40], (__int64)PciBusDevicePowerRequired);
-  PciGetDriverProxyEndpoint(&Device[48], (__int64)PciBusDevicePowerNotRequired);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&Device[16],
+    (__int64)PciBus_PoFxActive);
+  PciGetDriverProxyEndpoint((_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&Device[24], (__int64)PciBus_PoFxIdle);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&Device[32],
+    (__int64)PciBus_PoFxIdleState);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&Device[40],
+    (__int64)PciBusDevicePowerRequired);
+  PciGetDriverProxyEndpoint(
+    (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&Device[48],
+    (__int64)PciBusDevicePowerNotRequired);
   v5 = *(_DEVICE_OBJECT **)(a1 + 280);
   v6 = (POHANDLE *)(a1 + 864);
   *(_QWORD *)&Device[88] = a1;
@@ -74,7 +82,9 @@ __int64 __fastcall BusPowerRegisterPep(__int64 a1)
     }
     if ( !*(_QWORD *)(a1 + 144) || (v11 = *(_QWORD *)(a1 + 104)) != 0 && !*(_QWORD *)(v11 + 144) )
     {
-      PciGetDriverProxyEndpoint(Callback, (__int64)PciBus_PoFxDripsWatchdogCallback);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)Callback,
+        (__int64)PciBus_PoFxDripsWatchdogCallback);
       PoFxRegisterDripsWatchdogCallback(
         *(POHANDLE *)(a1 + 864),
         Callback[0],

@@ -6,13 +6,13 @@
  *     <none>
  */
 
-__int64 __fastcall GetDebugHookLParamSize(unsigned __int64 a1, __int64 a2)
+__int64 __fastcall GetDebugHookLParamSize(unsigned __int64 a1, struct tagDEBUGHOOKINFO *a2)
 {
   unsigned int v2; // r8d
   unsigned __int64 v3; // rcx
   unsigned __int64 v4; // rcx
   unsigned __int64 v5; // rcx
-  int v6; // ecx
+  int code; // ecx
   int v7; // ecx
   int v8; // ecx
 
@@ -24,7 +24,7 @@ __int64 __fastcall GetDebugHookLParamSize(unsigned __int64 a1, __int64 a2)
       case 7uLL:
         return 40;
       case 0xAuLL:
-        if ( *(_DWORD *)(a2 + 24) != 5 )
+        if ( a2->code != 5 )
         {
           return v2;
         }
@@ -65,12 +65,12 @@ __int64 __fastcall GetDebugHookLParamSize(unsigned __int64 a1, __int64 a2)
   {
     return v2;
   }
-  v6 = *(_DWORD *)(a2 + 24);
-  if ( !v6 )
+  code = a2->code;
+  if ( !code )
   {
     return 16;
   }
-  v7 = v6 - 3;
+  v7 = code - 3;
   if ( !v7 )
   {
     return 16;

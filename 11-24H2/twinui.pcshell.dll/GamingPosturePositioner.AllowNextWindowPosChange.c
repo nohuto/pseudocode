@@ -33,7 +33,7 @@ void __fastcall GamingPosturePositioner::AllowNextWindowPosChange(
       p_bottom);
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 116,
-      (__int64)a2);
+      (IUnknown *)a2);
     top = a3->top;
     right = a3->right;
     v10 = *p_bottom;

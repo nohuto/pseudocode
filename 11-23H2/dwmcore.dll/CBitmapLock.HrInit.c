@@ -43,7 +43,7 @@ __int64 __fastcall CBitmapLock::HrInit(
   {
     *((_BYTE *)this + 73) = a10;
     *((_BYTE *)this + 72) = 1;
-    SetInterface<IUnknown,IUnknown>((_QWORD *)this + 10, (__int64)a11);
+    SetInterface<IUnknown,IUnknown>((_QWORD *)this + 10, a11);
     *((_DWORD *)this + 22) = v14;
     *((_DWORD *)this + 23) = v13;
     *(_QWORD *)((char *)this + 100) = *(_QWORD *)a5;

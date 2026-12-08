@@ -38,7 +38,7 @@ __int64 __fastcall CConnectedSearchTransport::_GetSQMMachineID(CConnectedSearchT
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)&v7,
            (__int64)pvData,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v4 >= 0 )
     {
       *a2 = v7;

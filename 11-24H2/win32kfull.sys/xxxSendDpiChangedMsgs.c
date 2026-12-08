@@ -66,7 +66,7 @@ bool __fastcall xxxSendDpiChangedMsgs(struct tagWND *a1, struct tagRECT *a2, str
     v25 = 1;
     if ( (*(_BYTE *)(v15 + 31) & 1) != 0 )
     {
-      GetRect(a1, (__int64)&v28, 66);
+      GetRect(a1, &v28, 66);
     }
     else if ( v16 )
     {
@@ -74,7 +74,7 @@ bool __fastcall xxxSendDpiChangedMsgs(struct tagWND *a1, struct tagRECT *a2, str
     }
     else
     {
-      GetRect(a1, (__int64)&v28, 66);
+      GetRect(a1, &v28, 66);
       if ( a4 )
       {
         v19 = *(_WORD *)(*((_QWORD *)a1 + 5) + 284LL);

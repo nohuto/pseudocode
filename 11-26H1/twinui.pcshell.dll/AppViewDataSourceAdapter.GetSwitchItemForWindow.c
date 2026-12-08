@@ -25,7 +25,7 @@ __int64 __fastcall AppViewDataSourceAdapter::GetSwitchItemForWindow(
   __int64 result; // rax
   int v12; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  ApplicationViewHelpers *v14; // [rsp+40h] [rbp+8h] BYREF
+  HSTRING_HEADER v14; // [rsp+40h] [rbp+8h] BYREF
   __int64 v15; // [rsp+58h] [rbp+20h] BYREF
 
   *a4 = 0LL;
@@ -46,10 +46,10 @@ __int64 __fastcall AppViewDataSourceAdapter::GetSwitchItemForWindow(
       }
       v8 = v7 + 32;
       wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-        (__int64 *)&v14,
+        &v14,
         (__int64 *)(v7 + 32));
       if ( a2 == (HWND)ApplicationViewHelpers::GetWindowForView(
-                         (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v14,
+                         (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v14.Reserved.Reserved1,
                          v9) )
       {
         break;

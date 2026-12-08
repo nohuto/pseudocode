@@ -18,7 +18,7 @@
 __int64 __fastcall ImmersiveShellComponentCreator::CreateComponent(
         ImmersiveShellComponentCreator *this,
         const struct _GUID *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   unsigned __int64 v7; // rsi
@@ -48,7 +48,7 @@ __int64 __fastcall ImmersiveShellComponentCreator::CreateComponent(
 
   InitOnceExecuteOnce(
     &Microsoft::WRL::Module<1,Microsoft::WRL::Details::DefaultModule<1>>::initOnceInProc_,
-    _lambda_5f1dd388c03885d19ee806198d2ac5ef_::_lambda_invoker_cdecl_,
+    (PINIT_ONCE_FN)_lambda_5f1dd388c03885d19ee806198d2ac5ef_::_lambda_invoker_cdecl_,
     0LL,
     0LL);
   byte_1804D2D58 = 1;
@@ -203,7 +203,7 @@ LABEL_20:
       Instance = Microsoft::WRL::SimpleClassFactory<Windows::Internal::UI::SoftLanding::CSoftLandingManager,0>::CreateInstance(
                    (__int64)v14,
                    0LL,
-                   a3,
+                   (struct _GUID *)a3,
                    (__int64 *)a4);
     }
     else if ( v19 == Microsoft::WRL::SimpleClassFactory<OOBEExperienceManager,0>::CreateInstance )
@@ -211,7 +211,7 @@ LABEL_20:
       Instance = Microsoft::WRL::SimpleClassFactory<OOBEExperienceManager,0>::CreateInstance(
                    (__int64)v14,
                    0LL,
-                   a3,
+                   (struct _GUID *)a3,
                    (__int64 *)a4);
     }
     else if ( v19 == Microsoft::WRL::SimpleClassFactory<HostedApplicationExperienceManager,0>::CreateInstance )
@@ -219,12 +219,12 @@ LABEL_20:
       Instance = Microsoft::WRL::SimpleClassFactory<HostedApplicationExperienceManager,0>::CreateInstance(
                    (__int64)v14,
                    0LL,
-                   a3,
+                   (struct _GUID *)a3,
                    (__int64 *)a4);
     }
     else
     {
-      Instance = v19((__int64)v14, 0LL, a3, (__int64 *)a4);
+      Instance = v19((__int64)v14, 0LL, (struct _GUID *)a3, (__int64 *)a4);
     }
     v21 = Instance;
     if ( Instance < 0 )

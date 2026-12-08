@@ -10,62 +10,62 @@
  *     ZwCancelWaitCompletionPacket
  */
 
-__int64 __fastcall TppCancelWait(__int64 a1, _RTL_SRWLOCK *a2, char a3, _DWORD *a4)
+__int64 __fastcall TppCancelWait(PTP_WAIT a1, _RTL_SRWLOCK *a2, char a3, _DWORD *a4)
 {
   int v4; // r8d
-  _BYTE *v8; // rbx
+  $1AC2AACFF7B48B357C878F85CB00261C *p_WaitFlags; // rbx
   unsigned __int8 v9; // di
   __int64 result; // rax
   NTSTATUS v11; // eax
   char v12; // al
-  char v13; // al
+  unsigned __int8 AllFlags; // al
 
   v4 = a3 & 2;
-  if ( *(_QWORD *)(a1 + 360) )
+  if ( a1->Handle )
   {
-    v11 = ZwCancelWaitCompletionPacket(*(HANDLE *)(a1 + 368), v4 != 0);
+    v11 = ZwCancelWaitCompletionPacket(a1->WaitPkt, v4 != 0);
     if ( v11 )
     {
       if ( v11 != STATUS_PENDING && v11 != STATUS_CANCELLED )
       {
         TppRaiseInvalidParameter();
       }
-      v8 = (_BYTE *)(a1 + 464);
+      p_WaitFlags = &a1->WaitFlags;
       v9 = 0;
-      v13 = *(_BYTE *)(a1 + 464);
-      if ( (v13 & 4) == 0 )
+      AllFlags = a1->WaitFlags.AllFlags;
+      if ( (AllFlags & 4) == 0 )
       {
-        *v8 = v13 | 4;
-        TppBarrierAdjust((_RTL_SRWLOCK *)(a1 + 56), 1, 0);
+        p_WaitFlags->AllFlags = AllFlags | 4;
+        TppBarrierAdjust((_RTL_SRWLOCK *)&a1->Timer.Work.CleanupGroupMember.CallbackBarrier, 1, 0);
       }
       *a4 = 0;
     }
     else
     {
       v9 = 1;
-      *(_QWORD *)(a1 + 360) = 0LL;
-      v12 = TppCancelTimer(a1, a2, 1);
+      a1->Handle = 0LL;
+      v12 = TppCancelTimer((__int64)a1, a2, 1);
       *a4 = -1;
       if ( v12 )
       {
         *a4 = -2;
       }
-      v8 = (_BYTE *)(a1 + 464);
-      if ( (*(_BYTE *)(a1 + 464) & 4) != 0 )
+      p_WaitFlags = &a1->WaitFlags;
+      if ( (a1->WaitFlags.AllFlags & 4) != 0 )
       {
-        TppBarrierAdjust((_RTL_SRWLOCK *)(a1 + 56), -1, 0);
-        *v8 &= ~4u;
+        TppBarrierAdjust((_RTL_SRWLOCK *)&a1->Timer.Work.CleanupGroupMember.CallbackBarrier, -1, 0);
+        p_WaitFlags->AllFlags &= ~4u;
       }
     }
   }
   else
   {
-    v8 = (_BYTE *)(a1 + 464);
+    p_WaitFlags = &a1->WaitFlags;
     *a4 = 0;
     v9 = 1;
   }
-  *v8 &= ~1u;
+  p_WaitFlags->AllFlags &= ~1u;
   result = v9;
-  *v8 &= ~2u;
+  p_WaitFlags->AllFlags &= ~2u;
   return result;
 }

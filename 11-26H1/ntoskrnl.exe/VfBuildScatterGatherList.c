@@ -43,7 +43,7 @@ __int64 __fastcall VfBuildScatterGatherList(
   unsigned int v18; // eax
   unsigned int v19; // ebx
   _QWORD *v20; // rax
-  __int64 (__fastcall *v21)(); // r12
+  void *v21; // r12
   __int64 v22; // r15
   unsigned __int64 v23; // rdx
   _QWORD *v24; // rax

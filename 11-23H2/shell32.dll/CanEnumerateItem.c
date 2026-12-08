@@ -8,14 +8,14 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CanEnumerateItem(__int64 a1)
+__int64 __fastcall CanEnumerateItem(struct IShellItem *a1)
 {
   unsigned int v1; // ebx
   __int64 v3; // [rsp+30h] [rbp-28h] BYREF
   __int64 v4; // [rsp+38h] [rbp-20h] BYREF
 
   v1 = 0;
-  if ( (*(int (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, __int64 *))(*(_QWORD *)a1 + 24LL))(
+  if ( ((int (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 *))a1->lpVtbl->BindToHandler)(
          a1,
          0LL,
          &BHID_SFObject,

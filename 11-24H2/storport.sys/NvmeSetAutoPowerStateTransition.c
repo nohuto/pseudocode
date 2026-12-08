@@ -39,6 +39,6 @@ __int64 __fastcall NvmeSetAutoPowerStateTransition(_SLIST_HEADER *SystemArgument
   *(_BYTE *)(QuadPart + 4136) = 12;
   *(_DWORD *)(QuadPart + 4140) = v8 ^ ((unsigned __int8)v8 ^ a2) & 1;
   v9 = NvmeControllerProcessCommandSync((volatile signed __int32 *)SystemArgument2, v5, 1);
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)v5);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, v5);
   return v9;
 }

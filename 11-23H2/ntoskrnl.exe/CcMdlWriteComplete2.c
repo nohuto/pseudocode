@@ -16,15 +16,15 @@
  *     RtlRaiseStatus
  */
 
-void __fastcall CcMdlWriteComplete2(__int64 a1, __int64 *a2, struct _MDL *a3)
+void __fastcall CcMdlWriteComplete2(PFILE_OBJECT a1, __int64 *a2, struct _MDL *a3)
 {
   __int64 v3; // rbx
-  __int64 v4; // rax
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
   CSHORT MdlFlags; // r15
   struct _MDL *v6; // rdi
-  NTSTATUS v8; // esi
+  int Status; // esi
   __int16 v9; // r15
-  __int64 v10; // r13
+  __int64 SharedCacheMap; // r13
   struct _MDL *Next; // r12
   __int64 ByteCount; // r8
   __int64 v13; // rax
@@ -38,7 +38,7 @@ void __fastcall CcMdlWriteComplete2(__int64 a1, __int64 *a2, struct _MDL *a3)
   bool v21; // zf
   BOOLEAN IsNtstatusExpected; // al
   NTSTATUS v23; // ecx
-  __int128 v24; // [rsp+30h] [rbp-30h] BYREF
+  struct _IO_STATUS_BLOCK v24; // [rsp+30h] [rbp-30h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-20h] BYREF
   __int64 v26; // [rsp+A8h] [rbp+48h] BYREF
   PMDL Mdl; // [rsp+B0h] [rbp+50h]
@@ -46,14 +46,14 @@ void __fastcall CcMdlWriteComplete2(__int64 a1, __int64 *a2, struct _MDL *a3)
   Mdl = a3;
   v3 = *a2;
   v26 = *a2;
-  v4 = *(_QWORD *)(a1 + 40);
+  SectionObjectPointer = a1->SectionObjectPointer;
   MdlFlags = a3->MdlFlags;
   v6 = a3;
-  v8 = 0;
+  Status = 0;
   v24 = 0LL;
   v9 = MdlFlags & 2;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v10 = *(_QWORD *)(v4 + 8);
+  SharedCacheMap = (__int64)SectionObjectPointer->SharedCacheMap;
   do
   {
     Next = v6->Next;
@@ -62,17 +62,17 @@ void __fastcall CcMdlWriteComplete2(__int64 a1, __int64 *a2, struct _MDL *a3)
       MmUnlockPages(v6);
     }
     ByteCount = v6->ByteCount;
-    if ( (*(_DWORD *)(a1 + 80) & 0x10) != 0 )
+    if ( (a1->Flags & 0x10) != 0 )
     {
-      MmFlushSection(*(__int64 **)(a1 + 40), (unsigned __int64 *)&v26, ByteCount, 0LL, &v24, 1);
-      if ( (int)v24 < 0 )
+      MmFlushSection((__int64 *)a1->SectionObjectPointer, (unsigned __int64 *)&v26, ByteCount, 0LL, &v24, 1);
+      if ( v24.Status < 0 )
       {
-        v8 = v24;
+        Status = v24.Status;
       }
     }
     else
     {
-      CcSetDirtyInMask(v10, &v26, ByteCount, 0LL);
+      CcSetDirtyInMask(SharedCacheMap, &v26, ByteCount, 0LL);
     }
     v13 = v6->ByteCount;
     v6 = Next;
@@ -83,9 +83,9 @@ void __fastcall CcMdlWriteComplete2(__int64 a1, __int64 *a2, struct _MDL *a3)
   v14 = Mdl;
   if ( v9 )
   {
-    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*(_QWORD *)(v10 + 536) + 768LL), &LockHandle);
-    CcDecrementOpenCount(v10);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*(_QWORD *)(SharedCacheMap + 536) + 768LL), &LockHandle);
+    CcDecrementOpenCount(SharedCacheMap);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -108,13 +108,13 @@ void __fastcall CcMdlWriteComplete2(__int64 a1, __int64 *a2, struct _MDL *a3)
     }
     __writecr8(OldIrql);
   }
-  if ( v8 < 0 )
+  if ( Status < 0 )
   {
-    IsNtstatusExpected = FsRtlIsNtstatusExpected(v8);
+    IsNtstatusExpected = FsRtlIsNtstatusExpected(Status);
     v23 = STATUS_UNEXPECTED_IO_ERROR;
     if ( IsNtstatusExpected )
     {
-      v23 = v8;
+      v23 = Status;
     }
     RtlRaiseStatus(v23);
   }

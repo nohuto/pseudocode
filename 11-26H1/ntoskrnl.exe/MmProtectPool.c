@@ -27,7 +27,7 @@ __int64 __fastcall MmProtectPool(unsigned __int64 a1, __int64 a2, unsigned int a
   unsigned __int64 v7; // rdi
   int SystemRegionType; // eax
   int v9; // r12d
-  void *v10; // rsi
+  _KPROCESS *v10; // rsi
   ULONG_PTR v11; // rbx
   unsigned __int64 v12; // r15
   __int64 v13; // rdx
@@ -55,7 +55,7 @@ __int64 __fastcall MmProtectPool(unsigned __int64 a1, __int64 a2, unsigned int a
   SystemRegionType = MiGetSystemRegionType(a1);
   if ( SystemRegionType == 5 )
   {
-    v10 = &unk_140E37440;
+    v10 = (_KPROCESS *)&unk_140E37440;
     v9 = 0;
     goto LABEL_8;
   }
@@ -64,14 +64,14 @@ __int64 __fastcall MmProtectPool(unsigned __int64 a1, __int64 a2, unsigned int a
     return 0LL;
   }
   v9 = 1;
-  v10 = &unk_140E37800;
+  v10 = (_KPROCESS *)&unk_140E37800;
 LABEL_8:
   v23 = v9;
   v11 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v12 = 0LL;
   v20 = ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v21 = 0LL;
-  v22 = MiLockWorkingSetShared((__int64)v10);
+  v22 = MiLockWorkingSetShared(v10);
   v14 = v22;
   if ( v11 <= v20 )
   {
@@ -118,16 +118,16 @@ LABEL_40:
             }
             MiUnlockPageTableInternal((__int64)v10, v12);
             LOBYTE(v19) = v22;
-            MiUnlockWorkingSetShared(v10, v19);
+            MiUnlockWorkingSetShared((__int64)v10, v19);
             if ( v17 == 3 )
             {
               MiCopyOnWriteCheckConditions((__int64)v10, v18, 0LL);
             }
             else if ( v17 == 4 )
             {
-              MmAccessFault(0, (__int64)(v11 << 25) >> 16);
+              MmAccessFault(0LL, (__int64)(v11 << 25) >> 16, 0, 0LL);
             }
-            MiLockWorkingSetShared((__int64)v10);
+            MiLockWorkingSetShared(v10);
             MiLockPageTableInternal((__int64)v10, v12, 0);
             goto LABEL_40;
           }
@@ -168,6 +168,6 @@ LABEL_17:
     MiUnlockPageTableInternal((__int64)v10, v12);
   }
   LOBYTE(v13) = v14;
-  MiUnlockWorkingSetShared(v10, v13);
+  MiUnlockWorkingSetShared((__int64)v10, v13);
   return 1LL;
 }

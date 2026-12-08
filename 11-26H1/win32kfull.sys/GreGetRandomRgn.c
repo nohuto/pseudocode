@@ -23,263 +23,264 @@ __int64 __fastcall GreGetRandomRgn(Gre::Base *a1, __int64 a2, int a3)
   int v6; // esi
   __int64 v7; // r8
   __int64 v8; // rax
-  unsigned int v9; // ebx
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // rdx
-  int v13; // edi
-  __int64 v14; // rcx
-  int v15; // eax
-  int v16; // edi
-  int v18; // edi
+  __int64 v9; // rcx
+  unsigned int v10; // ebx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  int v14; // edi
+  struct _POINTL v15; // rcx
+  int v16; // eax
+  int v17; // edi
   int v19; // edi
-  char *v20; // rsi
-  __int64 v21; // rcx
-  char *v22; // r14
-  int v23; // eax
-  __int64 v24; // r8
-  __int64 v25; // rcx
-  __int64 v26; // [rsp+20h] [rbp-E0h] BYREF
-  _BYTE v27[40]; // [rsp+28h] [rbp-D8h] BYREF
-  int v28; // [rsp+50h] [rbp-B0h]
-  __int64 v29; // [rsp+58h] [rbp-A8h] BYREF
-  DC *v30; // [rsp+60h] [rbp-A0h] BYREF
-  int v31; // [rsp+68h] [rbp-98h]
-  struct Gre::Base::SESSION_GLOBALS *v32; // [rsp+70h] [rbp-90h]
-  __int64 v33; // [rsp+78h] [rbp-88h]
-  _OWORD v34[2]; // [rsp+80h] [rbp-80h] BYREF
-  _OWORD v35[2]; // [rsp+A0h] [rbp-60h] BYREF
-  char v36; // [rsp+C0h] [rbp-40h]
-  __int64 v37; // [rsp+D0h] [rbp-30h] BYREF
-  _BYTE v38[160]; // [rsp+E0h] [rbp-20h] BYREF
-  __int64 v39; // [rsp+1C8h] [rbp+C8h] BYREF
+  int v20; // edi
+  char *v21; // rsi
+  __int64 v22; // rcx
+  char *v23; // r14
+  int v24; // eax
+  __int64 v25; // r8
+  __int64 v26; // rcx
+  __int64 v27; // [rsp+20h] [rbp-E0h] BYREF
+  _BYTE v28[40]; // [rsp+28h] [rbp-D8h] BYREF
+  int v29; // [rsp+50h] [rbp-B0h]
+  __int64 v30; // [rsp+58h] [rbp-A8h] BYREF
+  DC *v31; // [rsp+60h] [rbp-A0h] BYREF
+  int v32; // [rsp+68h] [rbp-98h]
+  struct Gre::Base::SESSION_GLOBALS *v33; // [rsp+70h] [rbp-90h]
+  __int64 v34; // [rsp+78h] [rbp-88h]
+  _OWORD v35[2]; // [rsp+80h] [rbp-80h] BYREF
+  _OWORD v36[2]; // [rsp+A0h] [rbp-60h] BYREF
+  char v37; // [rsp+C0h] [rbp-40h]
+  __int64 v38; // [rsp+D0h] [rbp-30h] BYREF
+  _BYTE v39[160]; // [rsp+E0h] [rbp-20h] BYREF
+  struct _POINTL v40; // [rsp+1C8h] [rbp+C8h] BYREF
 
-  v32 = Gre::Base::Globals(a1);
-  memset(v34, 0, sizeof(v34));
-  v33 = 0LL;
-  v30 = 0LL;
-  v31 = 0;
+  v33 = Gre::Base::Globals(a1);
+  memset(v35, 0, sizeof(v35));
+  v34 = 0LL;
+  v31 = 0LL;
+  v32 = 0;
   PushThreadGuardedObject(
-    (__int64)v34,
-    (__int64)&v30,
+    (__int64)v35,
+    (__int64)&v31,
     (__int64)UnexpectedThreadTerminationHandler<HmgLockResult<META>>::OnUnexpectedThreadTerminationStatic);
   v6 = 1;
   LOBYTE(v7) = 1;
-  v8 = HmgLock((__int64)v32, (__int64)a1, v7, 0LL);
-  v9 = -1;
-  v30 = (DC *)v8;
+  v8 = HmgLock((__int64)v33, (__int64)a1, v7, 0LL);
+  v10 = -1;
+  v31 = (DC *)v8;
   if ( v8 )
   {
     if ( *(_DWORD *)(v8 + 2136) )
     {
       _InterlockedAdd16((volatile signed __int16 *)(v8 + 12), 0xFFFFu);
-      v30 = 0LL;
+      v31 = 0LL;
     }
   }
-  else if ( (unsigned int)GrepGetCurrentProcessBehaviorRestriction() != 1 )
+  else if ( (unsigned int)GrepGetCurrentProcessBehaviorRestriction(v9) != 1 )
   {
     GrepAuditBehaviorRestrictionViolations(1LL);
   }
-  if ( v30 )
+  if ( v31 )
   {
-    if ( (unsigned int)DCOBJ::SaveAttributes((DCOBJ *)&v30) )
+    if ( (unsigned int)DCOBJ::SaveAttributes((DCOBJ *)&v31) )
     {
-      if ( (*((_DWORD *)v30 + 130) & 4) != 0 )
+      if ( (*((_DWORD *)v31 + 130) & 4) != 0 )
       {
-        DC::vMarkTransformDirty(v30);
+        DC::vMarkTransformDirty(v31);
       }
     }
     else
     {
-      _InterlockedAdd16((volatile signed __int16 *)v30 + 6, 0xFFFFu);
-      v30 = 0LL;
+      _InterlockedAdd16((volatile signed __int16 *)v31 + 6, 0xFFFFu);
+      v31 = 0LL;
     }
   }
-  memset(v35, 0, sizeof(v35));
+  memset(v36, 0, sizeof(v36));
   PushThreadGuardedObject(
-    (__int64)v35,
-    (__int64)&v30,
+    (__int64)v36,
+    (__int64)&v31,
     (__int64)UnexpectedThreadTerminationHandler<APIDCOBJ>::OnUnexpectedThreadTerminationStatic);
-  v36 = 1;
-  if ( !v30 )
+  v37 = 1;
+  if ( !v31 )
   {
     goto LABEL_29;
   }
-  if ( *((_WORD *)v30 + 6) != 1 )
+  if ( *((_WORD *)v31 + 6) != 1 )
   {
-    MicrosoftTelemetryAssertTriggeredNoArgsKM(v11, v10);
+    MicrosoftTelemetryAssertTriggeredNoArgsKM(v12, v11);
   }
-  if ( *((_WORD *)v30 + 6) != 1 )
+  if ( *((_WORD *)v31 + 6) != 1 )
   {
-    DCOBJ::vUnlock((DCOBJ *)&v30);
+    DCOBJ::vUnlock((DCOBJ *)&v31);
   }
-  if ( !v30 )
+  if ( !v31 )
   {
 LABEL_29:
     EngSetLastError(6u);
     goto LABEL_28;
   }
-  DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v38);
-  if ( (unsigned int)DEVLOCKOBJ::bLock((__int64)v38, (__int64)&v30, 1LL) )
+  DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v39);
+  if ( (unsigned int)DEVLOCKOBJ::bLock((__int64)v39, (__int64)&v31, 1LL) )
   {
-    RGNOBJAPI::RGNOBJAPI((__int64)&v26, a2, 0LL, 0LL);
-    v12 = v26;
-    if ( !v26 )
+    RGNOBJAPI::RGNOBJAPI((__int64)&v27, a2, 0LL, 0LL);
+    v13 = v27;
+    if ( !v27 )
     {
-      if ( !v28 )
+      if ( !v29 )
       {
-        RGNOBJ::UpdateUserRgn((__int64)&v26);
-        if ( v26 )
+        RGNOBJ::UpdateUserRgn((__int64)&v27);
+        if ( v27 )
         {
-          _InterlockedAdd16((volatile signed __int16 *)(v26 + 12), 0xFFFFu);
+          _InterlockedAdd16((volatile signed __int16 *)(v27 + 12), 0xFFFFu);
         }
       }
       goto LABEL_26;
     }
     if ( a3 == 4 )
     {
-      if ( (*((_DWORD *)v30 + 9) & 0x4000) != 0 )
+      if ( (*((_DWORD *)v31 + 9) & 0x4000) != 0 )
       {
-        v22 = (char *)v30 + 1112;
-        GreInnermostPushLock::AcquireLockShared((__int64)v30 + 1112);
-        v29 = *((_QWORD *)v30 + 142);
-        if ( v29 )
+        v23 = (char *)v31 + 1112;
+        GreInnermostPushLock::AcquireLockShared((__int64)v31 + 1112);
+        v30 = *((_QWORD *)v31 + 142);
+        if ( v30 )
         {
-          v23 = RGNOBJAPI::bCopy((__int64)&v26, (__int64)&v29);
-          v16 = v23 != 0 ? 1 : -1;
-          if ( v23 )
+          v24 = RGNOBJAPI::bCopy((__int64)&v27, (__int64)&v30);
+          v17 = v24 != 0 ? 1 : -1;
+          if ( v24 )
           {
-            GreInnermostPushLock::ReleaseLock((__int64)v22);
-            v39 = 0LL;
-            if ( !(unsigned int)UserGetRedirectedWindowOrigin((__int64)a1, (__int64)&v39)
-              || !(unsigned int)RGNOBJ::bOffset((__int64)&v26, (__int64)&v39) )
+            GreInnermostPushLock::ReleaseLock((__int64)v23);
+            v40 = 0LL;
+            if ( !(unsigned int)UserGetRedirectedWindowOrigin((__int64)a1, &v40)
+              || !(unsigned int)RGNOBJ::bOffset((__int64)&v27, (__int64)&v40) )
             {
               v6 = -1;
             }
-            if ( !v28 )
+            if ( !v29 )
             {
-              RGNOBJ::UpdateUserRgn((__int64)&v26);
+              RGNOBJ::UpdateUserRgn((__int64)&v27);
             }
-            if ( v26 )
+            if ( v27 )
             {
-              _InterlockedAdd16((volatile signed __int16 *)(v26 + 12), 0xFFFFu);
+              _InterlockedAdd16((volatile signed __int16 *)(v27 + 12), 0xFFFFu);
             }
-            v9 = v6;
+            v10 = v6;
             goto LABEL_26;
           }
         }
         else
         {
-          v16 = 0;
+          v17 = 0;
         }
-        v21 = (__int64)v22;
+        v22 = (__int64)v23;
         goto LABEL_45;
       }
 LABEL_42:
-      v20 = (char *)v30 + 1112;
-      GreInnermostPushLock::AcquireLockShared((__int64)v30 + 1112);
-      v39 = *((_QWORD *)v30 + 142);
-      if ( v39 )
+      v21 = (char *)v31 + 1112;
+      GreInnermostPushLock::AcquireLockShared((__int64)v31 + 1112);
+      v40 = (struct _POINTL)*((_QWORD *)v31 + 142);
+      if ( v40 )
       {
-        v16 = (unsigned int)RGNOBJAPI::bCopy((__int64)&v26, (__int64)&v39) != 0 ? 1 : -1;
+        v17 = (unsigned int)RGNOBJAPI::bCopy((__int64)&v27, (__int64)&v40) != 0 ? 1 : -1;
       }
       else
       {
-        v16 = 0;
+        v17 = 0;
       }
-      v21 = (__int64)v20;
+      v22 = (__int64)v21;
 LABEL_45:
-      GreInnermostPushLock::ReleaseLock(v21);
-      if ( !v28 )
+      GreInnermostPushLock::ReleaseLock(v22);
+      if ( !v29 )
       {
-        RGNOBJ::UpdateUserRgn((__int64)&v26);
+        RGNOBJ::UpdateUserRgn((__int64)&v27);
       }
-      if ( v26 )
+      if ( v27 )
       {
-        _InterlockedAdd16((volatile signed __int16 *)(v26 + 12), 0xFFFFu);
+        _InterlockedAdd16((volatile signed __int16 *)(v27 + 12), 0xFFFFu);
       }
       goto LABEL_25;
     }
-    v13 = a3 - 1;
-    if ( !v13 )
+    v14 = a3 - 1;
+    if ( !v14 )
     {
-      v14 = *((_QWORD *)v30 + 20);
+      v15 = (struct _POINTL)*((_QWORD *)v31 + 20);
 LABEL_19:
-      v39 = v14;
-      if ( v14 )
+      v40 = v15;
+      if ( v15 )
       {
-        v15 = RGNOBJAPI::bCopy((__int64)&v26, (__int64)&v39);
-        v12 = v26;
-        v16 = v15 != 0 ? 1 : -1;
+        v16 = RGNOBJAPI::bCopy((__int64)&v27, (__int64)&v40);
+        v13 = v27;
+        v17 = v16 != 0 ? 1 : -1;
       }
       else
       {
-        v16 = 0;
+        v17 = 0;
       }
-      if ( !v28 )
+      if ( !v29 )
       {
-        RGNOBJ::UpdateUserRgn((__int64)&v26);
-        v12 = v26;
+        RGNOBJ::UpdateUserRgn((__int64)&v27);
+        v13 = v27;
       }
-      if ( v12 )
+      if ( v13 )
       {
-        _InterlockedAdd16((volatile signed __int16 *)(v12 + 12), 0xFFFFu);
+        _InterlockedAdd16((volatile signed __int16 *)(v13 + 12), 0xFFFFu);
       }
 LABEL_25:
-      v9 = v16;
+      v10 = v17;
 LABEL_26:
-      PopThreadGuardedObject((__int64)v27);
+      PopThreadGuardedObject((__int64)v28);
       goto LABEL_27;
     }
-    v18 = v13 - 1;
-    if ( !v18 )
+    v19 = v14 - 1;
+    if ( !v19 )
     {
-      v14 = *((_QWORD *)v30 + 21);
+      v15 = (struct _POINTL)*((_QWORD *)v31 + 21);
       goto LABEL_19;
     }
-    v19 = v18 - 1;
-    if ( v19 )
+    v20 = v19 - 1;
+    if ( v20 )
     {
-      if ( (unsigned int)(v19 - 1) >= 2 )
+      if ( (unsigned int)(v20 - 1) >= 2 )
       {
-        if ( !v28 )
+        if ( !v29 )
         {
-          RGNOBJ::UpdateUserRgn((__int64)&v26);
-          v12 = v26;
+          RGNOBJ::UpdateUserRgn((__int64)&v27);
+          v13 = v27;
         }
-        if ( v12 )
+        if ( v13 )
         {
-          _InterlockedAdd16((volatile signed __int16 *)(v12 + 12), 0xFFFFu);
+          _InterlockedAdd16((volatile signed __int16 *)(v13 + 12), 0xFFFFu);
         }
-        v9 = 0;
+        v10 = 0;
         goto LABEL_26;
       }
       goto LABEL_42;
     }
-    v24 = *((_QWORD *)v30 + 21);
-    v25 = *((_QWORD *)v30 + 20);
-    if ( v24 )
+    v25 = *((_QWORD *)v31 + 21);
+    v26 = *((_QWORD *)v31 + 20);
+    if ( v25 )
     {
-      if ( v25 )
+      if ( v26 )
       {
-        v37 = *((_QWORD *)v30 + 20);
-        v29 = v24;
-        v9 = (unsigned int)RGNOBJAPI::iCombine((__int64)&v26, (__int64)&v37, (__int64)&v29, 1LL) != 0 ? 1 : -1;
+        v38 = *((_QWORD *)v31 + 20);
+        v30 = v25;
+        v10 = (unsigned int)RGNOBJAPI::iCombine((__int64)&v27, (__int64)&v38, (__int64)&v30, 1LL) != 0 ? 1 : -1;
 LABEL_73:
-        RGNOBJAPI::~RGNOBJAPI((RGNOBJAPI *)&v26);
+        RGNOBJAPI::~RGNOBJAPI((RGNOBJAPI *)&v27);
         goto LABEL_27;
       }
     }
-    else if ( v25 )
+    else if ( v26 )
     {
-      v24 = *((_QWORD *)v30 + 20);
+      v25 = *((_QWORD *)v31 + 20);
     }
-    v9 = GreGetRandomRgn_::_2_::_lambda_1_::operator()(v25, (__int64)&v26, v24);
+    v10 = GreGetRandomRgn_::_2_::_lambda_1_::operator()(v26, (__int64)&v27, v25);
     goto LABEL_73;
   }
 LABEL_27:
-  DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v38);
+  DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v39);
 LABEL_28:
-  APIDCOBJ::~APIDCOBJ((APIDCOBJ *)&v30);
-  return v9;
+  APIDCOBJ::~APIDCOBJ((APIDCOBJ *)&v31);
+  return v10;
 }

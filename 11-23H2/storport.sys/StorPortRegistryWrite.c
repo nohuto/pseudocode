@@ -53,7 +53,7 @@ bool __fastcall StorPortRegistryWrite(PVOID VirtualAddress, PCSZ SourceString, i
     RtlInitAnsiString(&DestinationString, SourceString);
     if ( RtlAnsiStringToUnicodeString(&UnicodeString, &DestinationString, 1u) >= 0 )
     {
-      v10 = PortMiniportRegistryWrite((__int64)&Destination, (__int64)&UnicodeString, a4, (__int64)v12) >= 0;
+      v10 = PortMiniportRegistryWrite(&Destination, &UnicodeString, a4, (__int64)v12) >= 0;
     }
   }
   if ( UnicodeString.Buffer )

@@ -25,11 +25,11 @@ __int64 __fastcall CSystemAudioDeviceOffloadGraph::GetVolumeCoefficients(
          a3);
   if ( v6 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_73715f9ee22d38db1d35d5de395f8c05_Traceguids, v6);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_73715f9ee22d38db1d35d5de395f8c05_Traceguids, v6);
     }
     AudDGTraceLoggingErrorHelper("CSystemAudioDeviceOffloadGraph::GetVolumeCoefficients", 159, v6);
   }

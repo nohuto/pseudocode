@@ -46,7 +46,9 @@ __int64 __fastcall CStatusBarModuleInner::ScopeRequiresDisclaimer_Old(IUnknown *
   {
     v12 = 3;
     v11[0] = 1;
-    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(v11, &v12);
+    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
+      v11,
+      (_EVENT_DATA_DESCRIPTOR *)&v12);
     *a2 = 1;
 LABEL_8:
     SearchScope = 0;
@@ -68,7 +70,9 @@ LABEL_9:
     {
       v12 = 4;
       v11[0] = 1;
-      StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(v11, &v12);
+      StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
+        v11,
+        (_EVENT_DATA_DESCRIPTOR *)&v12);
       *a2 = 1;
       wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
         (void **)&pidl1,
@@ -80,14 +84,18 @@ LABEL_9:
   {
     v12 = 4;
     v11[0] = 1;
-    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(v11, &v12);
+    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
+      v11,
+      (_EVENT_DATA_DESCRIPTOR *)&v12);
     *a2 = 1;
   }
   else
   {
     v12 = 2;
     v11[0] = 0;
-    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(v11, &v12);
+    StatusBarModuleTelemetry::StatusBarModuleDisclaimerVisibility<bool,enum DisclaimerVisibilityReason>(
+      v11,
+      (_EVENT_DATA_DESCRIPTOR *)&v12);
   }
   wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
     (void **)&pidl1,

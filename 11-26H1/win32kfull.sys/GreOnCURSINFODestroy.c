@@ -25,7 +25,7 @@ __int64 __fastcall GreOnCURSINFODestroy(__int64 a1, __int64 a2)
   __int64 v11; // [rsp+40h] [rbp+8h] BYREF
   __int64 v12; // [rsp+48h] [rbp+10h] BYREF
 
-  result = W32GetSessionState(a1, a2);
+  result = W32GetSessionState(a1);
   v5 = *(_QWORD *)(result + 96);
   if ( *(_QWORD *)(v5 + 24) == a1 )
   {

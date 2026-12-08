@@ -20,8 +20,8 @@
 struct IStreamInstanceInternal *__fastcall CSubmixImpl::FindStream(CSubmixImpl *this, __int64 a2)
 {
   __int64 *Next; // rax
-  __int64 v4; // rbx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IStreamInstanceInternal *v4; // rbx
+  struct IStreamInstanceInternal *v6; // [rsp+30h] [rbp+8h] BYREF
   _QWORD *v7; // [rsp+40h] [rbp+18h] BYREF
 
   v7 = (_QWORD *)*((_QWORD *)this + 9);
@@ -38,16 +38,16 @@ struct IStreamInstanceInternal *__fastcall CSubmixImpl::FindStream(CSubmixImpl *
       &v6,
       *Next);
     v4 = v6;
-    if ( (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v6 + 88LL))(v6) == a2 )
+    if ( (*(__int64 (__fastcall **)(struct IStreamInstanceInternal *))(*(_QWORD *)v6 + 88LL))(v6) == a2 )
     {
       break;
     }
-    wil::com_ptr_t<CPrivateAPO,wil::err_returncode_policy>::~com_ptr_t<CPrivateAPO,wil::err_returncode_policy>(&v6);
+    wil::com_ptr_t<CPrivateAPO,wil::err_returncode_policy>::~com_ptr_t<CPrivateAPO,wil::err_returncode_policy>((__int64 *)&v6);
     if ( !v7 )
     {
       return 0LL;
     }
   }
-  wil::com_ptr_t<CPrivateAPO,wil::err_returncode_policy>::~com_ptr_t<CPrivateAPO,wil::err_returncode_policy>(&v6);
-  return (struct IStreamInstanceInternal *)v4;
+  wil::com_ptr_t<CPrivateAPO,wil::err_returncode_policy>::~com_ptr_t<CPrivateAPO,wil::err_returncode_policy>((__int64 *)&v6);
+  return v4;
 }

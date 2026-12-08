@@ -69,13 +69,13 @@ _BOOL8 __fastcall LegacyAutoBoost::KiAbSetMinimumThreadPriority(
   if ( (int)PsGetBaseIoPriorityThread(EntryLock) < (char)a2->Reserved[0]
     && (this->BoostBitmap.AllBoosts & 0x40000000) == 0 )
   {
-    PsBoostThreadIo((LegacyAutoBoost *)EntryLock);
+    PsBoostThreadIo((LegacyAutoBoost *)EntryLock, 0, v15, v16);
     _InterlockedOr(v22, 0);
     if ( !*(_DWORD *)(EntryLock + 860) )
     {
       if ( a5 )
       {
-        PsBoostThreadIo((LegacyAutoBoost *)EntryLock);
+        PsBoostThreadIo((LegacyAutoBoost *)EntryLock, 1, v15, v16);
         if ( (unsigned int)LegacyAutoBoost::KiAbThreadInsertList(
                              (LegacyAutoBoost *)EntryLock,
                              (struct _KTHREAD *)a5,

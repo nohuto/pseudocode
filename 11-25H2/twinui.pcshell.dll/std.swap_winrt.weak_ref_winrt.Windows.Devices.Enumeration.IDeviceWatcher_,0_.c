@@ -20,8 +20,8 @@ __int64 *__fastcall std::swap<winrt::weak_ref<winrt::Windows::Devices::Enumerati
   v2 = *a1;
   *a1 = 0LL;
   v5 = v2;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, a2);
-  result = winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, &v5);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, a2);
+  result = winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, &v5);
   if ( v5 )
   {
     return (__int64 *)winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v5);

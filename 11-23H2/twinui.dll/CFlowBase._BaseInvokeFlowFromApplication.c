@@ -49,7 +49,7 @@ __int64 __fastcall CFlowBase::_BaseInvokeFlowFromApplication(CFlowBase *this, HW
   if ( byte_180555250 )
   {
     ItsCurrentWindowForFlow = -2147417846;
-    OriginateErrorWithResourceString(0x8001010A, &_ImageBase, 0xAF2u);
+    OriginateErrorWithResourceString(0x8001010A, (HINSTANCE)&_ImageBase, 0xAF2u);
     goto LABEL_30;
   }
   v5 = hWnd;
@@ -147,16 +147,16 @@ LABEL_27:
     goto LABEL_27;
   }
 LABEL_22:
-  OriginateErrorWithResourceString(0x80070005, &_ImageBase, 0xAF3u);
+  OriginateErrorWithResourceString(0x80070005, (HINSTANCE)&_ImageBase, 0xAF3u);
 LABEL_28:
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszStr1);
   byte_180555250 = 0;
 LABEL_30:
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_dq(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xCu, v18, ItsCurrentWindowForFlow, hWnd);
+    WPP_SF_dq(WPP_GLOBAL_Control[2].Logger, 0xCu, v18, ItsCurrentWindowForFlow, hWnd);
   }
   return (unsigned int)ItsCurrentWindowForFlow;
 }

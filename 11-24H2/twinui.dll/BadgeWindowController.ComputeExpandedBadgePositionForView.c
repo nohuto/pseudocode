@@ -21,47 +21,47 @@ __int64 __fastcall BadgeWindowController::ComputeExpandedBadgePositionForView(
   __int64 v7; // rdx
   __int64 result; // rax
   __int64 v9; // rcx
-  int v10; // edi
-  int v11; // esi
+  LONG right; // edi
+  LONG left; // esi
   int v12; // r15d
   __int64 v13; // rdx
   __int64 v14; // rax
   unsigned int v15; // r12d
   int v16; // r13d
-  __int128 *v17; // rax
+  tagRECT *v17; // rax
   __m128i v18; // xmm1
-  int v19; // eax
+  LONG v19; // eax
   int v20; // r15d
   unsigned __int64 v21; // r8
   __m128i v22; // xmm0
-  int v23; // edx
+  LONG v23; // edx
   unsigned __int64 v24; // rcx
   __int64 v25; // rcx
   int v26; // r10d
   __m128i *v27; // rax
-  __int32 v28; // edx
+  LONG v28; // edx
   unsigned __int64 v29; // r8
   unsigned __int64 v30; // rcx
-  int v31; // eax
+  LONG v31; // eax
   unsigned __int64 v32; // rcx
   int v33; // r9d
-  unsigned int v34; // r10d
+  LONG v34; // r10d
   int v35; // r11d
-  __int128 v36; // xmm0
+  tagRECT v36; // xmm0
   bool v37; // al
   int v38; // [rsp+20h] [rbp-89h] BYREF
-  __int128 v39; // [rsp+28h] [rbp-81h] BYREF
+  RECT v39; // [rsp+28h] [rbp-81h] BYREF
   int v40; // [rsp+38h] [rbp-71h]
   __int64 v41; // [rsp+40h] [rbp-69h] BYREF
-  __int128 v42; // [rsp+50h] [rbp-59h] BYREF
+  tagRECT v42; // [rsp+50h] [rbp-59h] BYREF
   __int128 v43; // [rsp+60h] [rbp-49h] BYREF
   __int64 v44; // [rsp+70h] [rbp-39h]
   char v45; // [rsp+78h] [rbp-31h]
   int v46; // [rsp+7Ch] [rbp-2Dh]
-  _DWORD v47[4]; // [rsp+80h] [rbp-29h] BYREF
-  __int128 v48; // [rsp+90h] [rbp-19h] BYREF
+  tagRECT v47; // [rsp+80h] [rbp-29h] BYREF
+  __m128i v48; // [rsp+90h] [rbp-19h] BYREF
   __int128 v49; // [rsp+A0h] [rbp-9h]
-  __int128 v50; // [rsp+B0h] [rbp+7h] BYREF
+  tagRECT v50; // [rsp+B0h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
 
   *(_OWORD *)a3 = 0LL;
@@ -86,12 +86,12 @@ LABEL_3:
     return (unsigned int)TargetViewPosition;
   }
   v9 = *((_QWORD *)this + 3);
-  v10 = DWORD2(v39);
-  v11 = v39;
+  right = v39.right;
+  left = v39.left;
   v41 = 0LL;
   v12 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v9 + 112LL))(
           v9,
-          (unsigned int)(DWORD2(v39) - v39),
+          (unsigned int)(v39.right - v39.left),
           &v41);
   if ( v12 < 0 )
   {
@@ -124,48 +124,48 @@ LABEL_6:
   }
   v15 = DWORD1(v43);
   v16 = HIDWORD(v41);
-  *(_QWORD *)&v50 = v43;
-  DWORD2(v50) = v43 + v41;
-  HIDWORD(v50) = DWORD1(v43) + HIDWORD(v41);
-  v48 = v50;
-  LODWORD(v48) = DWORD2(v43) - v41;
-  DWORD2(v48) = DWORD2(v43);
+  *(_QWORD *)&v50.left = v43;
+  v50.right = v43 + v41;
+  v50.bottom = DWORD1(v43) + HIDWORD(v41);
+  v48 = (__m128i)v50;
+  v48.m128i_i32[0] = DWORD2(v43) - v41;
+  v48.m128i_i32[2] = DWORD2(v43);
   v17 = &v50;
   if ( !v38 )
   {
-    v17 = &v48;
+    v17 = (tagRECT *)&v48;
   }
-  v18 = (__m128i)*v17;
+  v18 = *(__m128i *)v17;
   v19 = _mm_cvtsi128_si32(*(__m128i *)v17);
   v20 = 2 - (v38 != 0);
-  v42 = (__int128)v18;
+  v42 = (tagRECT)v18;
   v21 = HIDWORD(_mm_srli_si128(v18, 8).m128i_u64[0]);
   v22 = _mm_srli_si128(v18, 8);
-  if ( SHIDWORD(v39) > (int)v21 )
+  if ( v39.bottom > (int)v21 )
   {
-    LODWORD(v21) = HIDWORD(v39);
+    LODWORD(v21) = v39.bottom;
   }
   v23 = _mm_cvtsi128_si32(v22);
-  v47[3] = v21;
-  if ( v10 > v23 )
+  v47.bottom = v21;
+  if ( right > v23 )
   {
-    v23 = v10;
+    v23 = right;
   }
   v24 = HIDWORD(v18.m128i_i64[0]);
-  v47[2] = v23;
-  if ( SDWORD1(v39) < v18.m128i_i32[1] )
+  v47.right = v23;
+  if ( v39.top < v18.m128i_i32[1] )
   {
-    LODWORD(v24) = DWORD1(v39);
+    LODWORD(v24) = v39.top;
   }
-  v47[1] = v24;
-  if ( v11 < v19 )
+  v47.top = v24;
+  if ( left < v19 )
   {
-    v19 = v11;
+    v19 = left;
   }
-  v47[0] = v19;
-  if ( !Geometry::operator==(v47, &v39) )
+  v47.left = v19;
+  if ( !Geometry::operator==(&v47, &v39) )
   {
-    v27 = (__m128i *)&v48;
+    v27 = &v48;
     if ( !v38 )
     {
       v27 = (__m128i *)&v50;
@@ -176,50 +176,52 @@ LABEL_6:
     v29 = HIDWORD(v27->m128i_i64[1]);
     v30 = v27->m128i_i64[0];
     v31 = _mm_cvtsi128_si32(*v27);
-    if ( SHIDWORD(v39) > (int)v29 )
+    if ( v39.bottom > (int)v29 )
     {
-      LODWORD(v29) = HIDWORD(v39);
+      LODWORD(v29) = v39.bottom;
     }
-    v42 = (__int128)v18;
-    if ( v10 > v28 )
+    v42 = (tagRECT)v18;
+    if ( right > v28 )
     {
-      v28 = v10;
+      v28 = right;
     }
+    v48.m128i_i32[3] = v29;
     v32 = HIDWORD(v30);
-    *((_QWORD *)&v48 + 1) = __PAIR64__(v29, v28);
+    v48.m128i_i32[2] = v28;
     if ( v26 < (int)v32 )
     {
       LODWORD(v32) = v26;
     }
-    DWORD1(v48) = v32;
-    if ( v11 < v31 )
+    v48.m128i_i32[1] = v32;
+    if ( left < v31 )
     {
-      v31 = v11;
+      v31 = left;
     }
-    LODWORD(v48) = v31;
-    if ( !Geometry::operator==(&v48, &v39) )
+    v48.m128i_i32[0] = v31;
+    if ( !Geometry::operator==((tagRECT *)&v48, &v39) )
     {
-      if ( v33 - v11 > v10 - DWORD2(v43) )
+      if ( v33 - left > right - DWORD2(v43) )
       {
-        *(_QWORD *)((char *)&v42 + 4) = __PAIR64__(v10, v15);
-        LODWORD(v42) = v10 - v35;
+        *(_QWORD *)&v42.top = __PAIR64__(right, v15);
+        v42.left = right - v35;
         v20 = 2;
-        HIDWORD(v42) = HIDWORD(v43);
+        v42.bottom = HIDWORD(v43);
         v18 = (__m128i)v42;
       }
       else
       {
-        *(_QWORD *)&v48 = __PAIR64__(v34, v11);
-        DWORD2(v48) = v11 + v35;
+        v48.m128i_i32[0] = left;
+        v48.m128i_i32[2] = left + v35;
         v20 = 1;
-        HIDWORD(v48) = v34 + v16;
-        v18 = (__m128i)v48;
-        v42 = v48;
+        v48.m128i_i32[1] = v34;
+        v48.m128i_i32[3] = v34 + v16;
+        v18 = v48;
+        v42 = (tagRECT)v48;
       }
     }
   }
-  v48 = (__int128)v18;
-  TargetViewPosition = BadgeWindowController::EnsureValidBadgeRect(v25, (__int64)a2, &v48, &v42);
+  v48 = v18;
+  TargetViewPosition = BadgeWindowController::EnsureValidBadgeRect(v25, (__int64)a2, (__int128 *)v48.m128i_i8, &v42);
   if ( TargetViewPosition < 0 )
   {
     v7 = 294LL;
@@ -231,7 +233,7 @@ LABEL_6:
   *((_BYTE *)a3 + 24) = v37;
   *((_DWORD *)a3 + 7) = v40;
   result = 0LL;
-  *(_OWORD *)a3 = v36;
+  *(tagRECT *)a3 = v36;
   *((_DWORD *)a3 + 5) = v20;
   return result;
 }

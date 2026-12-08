@@ -74,7 +74,7 @@ NTSTATUS LdrGetDllHandleEx(
     v14 = BaseAddress;
     if ( v10 )
     {
-      Count = LdrpPinModule((__int64)BaseAddress);
+      Count = LdrpPinModule((PLDR_DATA_TABLE_ENTRY)BaseAddress);
     }
     else
     {

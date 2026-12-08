@@ -40,7 +40,7 @@ void __fastcall TxfTransSetAttrSizes(
         int a7)
 {
   char v10; // r12
-  CLFS_LSN *v11; // rbx
+  __int64 v11; // rbx
   BOOLEAN v12; // al
   CLFS_LSN *v13; // rcx
   NTSTATUS v14; // ebx
@@ -89,7 +89,7 @@ void __fastcall TxfTransSetAttrSizes(
   bool v57; // zf
   signed __int64 v58; // r8
   CLFS_LSN *v59; // r14
-  _QWORD *v60; // rdx
+  CLFS_LSN *v60; // rdx
   __int64 v61; // r8
   __int64 v62; // r9
   BOOL v63; // eax
@@ -119,7 +119,7 @@ void __fastcall TxfTransSetAttrSizes(
   CLFS_LSN *plsn1; // [rsp+A8h] [rbp-90h]
   PFILE_OBJECT FileObject; // [rsp+B0h] [rbp-88h] BYREF
   PVOID P; // [rsp+B8h] [rbp-80h]
-  __int64 FileInformation; // [rsp+C0h] [rbp-78h] BYREF
+  signed __int64 FileInformation; // [rsp+C0h] [rbp-78h] BYREF
   __int64 v91; // [rsp+C8h] [rbp-70h] BYREF
   char *v92; // [rsp+D0h] [rbp-68h]
   CLFS_WRITE_ENTRY v93; // [rsp+D8h] [rbp-60h] BYREF
@@ -144,12 +144,12 @@ void __fastcall TxfTransSetAttrSizes(
   }
   else
   {
-    v11 = (CLFS_LSN *)(a3 + 104);
+    v11 = a3 + 104;
     v12 = ClfsLsnNull((const CLFS_LSN *)(a3 + 104));
     v13 = a6;
     if ( !v12 )
     {
-      v13 = v11;
+      v13 = (CLFS_LSN *)v11;
     }
     plsn1 = v13;
   }
@@ -565,9 +565,9 @@ LABEL_169:
           {
             v59 = plsn1;
           }
-          v60 = (_QWORD *)((unsigned __int64)v59 & -(__int64)(ClfsLsnLess(
-                                                                (const CLFS_LSN *)(*((_QWORD *)v92 + 23) + 256LL),
-                                                                v59) != 0));
+          v60 = (CLFS_LSN *)((unsigned __int64)v59 & -(__int64)(ClfsLsnLess(
+                                                                  (const CLFS_LSN *)(*((_QWORD *)v92 + 23) + 256LL),
+                                                                  v59) != 0));
           v63 = v59 && (*(_DWORD *)(*((_QWORD *)FsContext + 23) + 4LL) & 0x100000) == 0;
           TxfUpdateTxfDataAttributeMembers(
             (_LIST_ENTRY *)a1,

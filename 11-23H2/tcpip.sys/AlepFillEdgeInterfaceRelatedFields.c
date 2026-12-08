@@ -41,31 +41,30 @@ __int64 __fastcall AlepFillEdgeInterfaceRelatedFields(
   _QWORD *v22; // rax
   _QWORD *v23; // rdi
   _QWORD *v24; // rax
-  volatile signed __int32 *v25; // rbx
+  _QWORD *v25; // rbx
   int v26; // ebx
   _QWORD **v27; // rcx
   _QWORD *v28; // rax
   _QWORD *v29; // rdi
   _QWORD *v30; // rax
-  volatile signed __int32 *v31; // rbx
+  _QWORD *v31; // rbx
   __int64 result; // rax
   int v33; // esi
   __int64 v34; // rbx
   __int64 v35; // rax
   __int64 v36; // rdi
   int OutgoingPhysicalInterfaceForTunnel; // eax
-  __int64 v38; // r8
-  PVOID v39; // rcx
-  int v40; // ebp
-  int v41; // [rsp+30h] [rbp-A8h]
+  PVOID v38; // rcx
+  int v39; // ebp
+  int v40; // [rsp+30h] [rbp-A8h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-A0h] BYREF
-  _KLOCK_QUEUE_HANDLE v43; // [rsp+50h] [rbp-88h] BYREF
-  _KLOCK_QUEUE_HANDLE v44; // [rsp+68h] [rbp-70h] BYREF
-  _KLOCK_QUEUE_HANDLE v45; // [rsp+80h] [rbp-58h] BYREF
+  _KLOCK_QUEUE_HANDLE v42; // [rsp+50h] [rbp-88h] BYREF
+  _KLOCK_QUEUE_HANDLE v43; // [rsp+68h] [rbp-70h] BYREF
+  _KLOCK_QUEUE_HANDLE v44; // [rsp+80h] [rbp-58h] BYREF
+  KIRQL v45; // [rsp+E0h] [rbp+8h]
   KIRQL v46; // [rsp+E0h] [rbp+8h]
   KIRQL v47; // [rsp+E0h] [rbp+8h]
   KIRQL v48; // [rsp+E0h] [rbp+8h]
-  KIRQL v49; // [rsp+E0h] [rbp+8h]
   PVOID Context; // [rsp+F0h] [rbp+18h] BYREF
 
   Context = a3;
@@ -96,7 +95,7 @@ __int64 __fastcall AlepFillEdgeInterfaceRelatedFields(
     {
       if ( a4 )
       {
-        ProfileIdFromPacketInbound = WfpGetProfileIdFromPacketInbound((int **)a3, (__int64)a2, a4);
+        ProfileIdFromPacketInbound = WfpGetProfileIdFromPacketInbound((int **)a3, (__int64)a2, (NET_BUFFER_LIST *)a4);
       }
       goto LABEL_54;
     }
@@ -107,7 +106,7 @@ __int64 __fastcall AlepFillEdgeInterfaceRelatedFields(
     }
     v16 = *(_DWORD *)(a4 + 272);
     v17 = 0;
-    v41 = 0;
+    v40 = 0;
     v18 = 0;
     v19 = 0;
     if ( !v16 )
@@ -126,7 +125,7 @@ LABEL_52:
     {
       ThreadObjectCompartmentId = NdisGetThreadObjectCompartmentId((__int64)KeGetCurrentThread());
     }
-    v46 = KfRaiseIrql(2u);
+    v45 = KfRaiseIrql(2u);
     memset(&LockHandle, 0, sizeof(LockHandle));
     _InterlockedIncrement(&dword_1C0219760);
     if ( !KeTestSpinLock(&SpinLock) )
@@ -142,7 +141,7 @@ LABEL_52:
     {
 LABEL_71:
       _InterlockedDecrement(&dword_1C0219760);
-      KeLowerIrql(v46);
+      KeLowerIrql(v45);
     }
     else
     {
@@ -162,20 +161,20 @@ LABEL_71:
       }
       _InterlockedIncrement((volatile signed __int32 *)v23 + 8);
       _InterlockedDecrement(&dword_1C0219760);
-      KeLowerIrql(v46);
+      KeLowerIrql(v45);
       if ( !v23 )
       {
         goto LABEL_75;
       }
-      v47 = KfRaiseIrql(2u);
-      memset(&v43, 0, sizeof(v43));
+      v46 = KfRaiseIrql(2u);
+      memset(&v42, 0, sizeof(v42));
       _InterlockedIncrement((volatile signed __int32 *)v23 + 38);
       if ( !KeTestSpinLock(v23 + 18) )
       {
         _InterlockedDecrement((volatile signed __int32 *)v23 + 38);
-        KeAcquireInStackQueuedSpinLockAtDpcLevel(v23 + 18, &v43);
+        KeAcquireInStackQueuedSpinLockAtDpcLevel(v23 + 18, &v42);
         _InterlockedIncrement((volatile signed __int32 *)v23 + 38);
-        KeReleaseInStackQueuedSpinLockFromDpcLevel(&v43);
+        KeReleaseInStackQueuedSpinLockFromDpcLevel(&v42);
       }
       v24 = (_QWORD *)v23[20];
       if ( v24 == v23 + 20 )
@@ -187,7 +186,7 @@ LABEL_72:
       {
         while ( 1 )
         {
-          v25 = (volatile signed __int32 *)(v24 - 22);
+          v25 = v24 - 22;
           if ( *((_DWORD *)v24 - 42) == v16 )
           {
             break;
@@ -198,30 +197,38 @@ LABEL_72:
             goto LABEL_72;
           }
         }
-        _InterlockedIncrement(v25 + 38);
+        _InterlockedIncrement((volatile signed __int32 *)v25 + 38);
       }
       _InterlockedDecrement((volatile signed __int32 *)v23 + 38);
-      KeLowerIrql(v47);
+      KeLowerIrql(v46);
       if ( *((int *)v23 + 8) <= 0 )
       {
         KeBugCheck(0x1Cu);
       }
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)v23 + 8, 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem((PIO_WORKITEM)v23[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v23);
+        IoQueueWorkItem(
+          (PIO_WORKITEM)v23[16],
+          (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+          DelayedWorkQueue,
+          v23);
       }
       if ( v25 )
       {
         v18 = 1;
         v17 = *((_DWORD *)v25 + 14);
-        v41 = 1;
+        v40 = 1;
         if ( *((int *)v25 + 38) <= 0 )
         {
           KeBugCheck(0x1Cu);
         }
-        if ( _InterlockedExchangeAdd(v25 + 38, 0xFFFFFFFF) == 1 )
+        if ( _InterlockedExchangeAdd((volatile signed __int32 *)v25 + 38, 0xFFFFFFFF) == 1 )
         {
-          IoQueueWorkItem(*((PIO_WORKITEM *)v25 + 18), IppCleanupInterfaceWorkerRoutine, DelayedWorkQueue, (PVOID)v25);
+          IoQueueWorkItem(
+            (PIO_WORKITEM)v25[18],
+            (PIO_WORKITEM_ROUTINE)IppCleanupInterfaceWorkerRoutine,
+            DelayedWorkQueue,
+            v25);
         }
       }
       else
@@ -235,15 +242,15 @@ LABEL_75:
     {
       v26 = NdisGetThreadObjectCompartmentId((__int64)KeGetCurrentThread());
     }
-    v48 = KfRaiseIrql(2u);
-    memset(&v44, 0, sizeof(v44));
+    v47 = KfRaiseIrql(2u);
+    memset(&v43, 0, sizeof(v43));
     _InterlockedIncrement(&dword_1C0213D90);
     if ( !KeTestSpinLock(&qword_1C0213D88) )
     {
       _InterlockedDecrement(&dword_1C0213D90);
-      KeAcquireInStackQueuedSpinLockAtDpcLevel(&qword_1C0213D88, &v44);
+      KeAcquireInStackQueuedSpinLockAtDpcLevel(&qword_1C0213D88, &v43);
       _InterlockedIncrement(&dword_1C0213D90);
-      KeReleaseInStackQueuedSpinLockFromDpcLevel(&v44);
+      KeReleaseInStackQueuedSpinLockFromDpcLevel(&v43);
     }
     v27 = (_QWORD **)(qword_1C0213D80 + 16LL * (v26 & (unsigned int)(dword_1C0213D7C - 1)));
     v28 = *v27;
@@ -251,7 +258,7 @@ LABEL_75:
     {
 LABEL_78:
       _InterlockedDecrement(&dword_1C0213D90);
-      KeLowerIrql(v48);
+      KeLowerIrql(v47);
       v19 = 0;
     }
     else
@@ -266,26 +273,26 @@ LABEL_78:
         v28 = (_QWORD *)*v28;
         if ( v28 == v27 )
         {
-          v18 = v41;
+          v18 = v40;
           goto LABEL_78;
         }
       }
       _InterlockedIncrement((volatile signed __int32 *)v29 + 8);
       _InterlockedDecrement(&dword_1C0213D90);
-      KeLowerIrql(v48);
+      KeLowerIrql(v47);
       if ( !v29 )
       {
         goto LABEL_82;
       }
-      v49 = KfRaiseIrql(2u);
-      memset(&v45, 0, sizeof(v45));
+      v48 = KfRaiseIrql(2u);
+      memset(&v44, 0, sizeof(v44));
       _InterlockedIncrement((volatile signed __int32 *)v29 + 38);
       if ( !KeTestSpinLock(v29 + 18) )
       {
         _InterlockedDecrement((volatile signed __int32 *)v29 + 38);
-        KeAcquireInStackQueuedSpinLockAtDpcLevel(v29 + 18, &v45);
+        KeAcquireInStackQueuedSpinLockAtDpcLevel(v29 + 18, &v44);
         _InterlockedIncrement((volatile signed __int32 *)v29 + 38);
-        KeReleaseInStackQueuedSpinLockFromDpcLevel(&v45);
+        KeReleaseInStackQueuedSpinLockFromDpcLevel(&v44);
       }
       v30 = (_QWORD *)v29[20];
       if ( v30 == v29 + 20 )
@@ -297,7 +304,7 @@ LABEL_79:
       {
         while ( 1 )
         {
-          v31 = (volatile signed __int32 *)(v30 - 22);
+          v31 = v30 - 22;
           if ( *((_DWORD *)v30 - 42) == v16 )
           {
             break;
@@ -308,17 +315,21 @@ LABEL_79:
             goto LABEL_79;
           }
         }
-        _InterlockedIncrement(v31 + 38);
+        _InterlockedIncrement((volatile signed __int32 *)v31 + 38);
       }
       _InterlockedDecrement((volatile signed __int32 *)v29 + 38);
-      KeLowerIrql(v49);
+      KeLowerIrql(v48);
       if ( *((int *)v29 + 8) <= 0 )
       {
         KeBugCheck(0x1Cu);
       }
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)v29 + 8, 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem((PIO_WORKITEM)v29[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v29);
+        IoQueueWorkItem(
+          (PIO_WORKITEM)v29[16],
+          (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+          DelayedWorkQueue,
+          v29);
       }
       if ( v31 )
       {
@@ -328,9 +339,13 @@ LABEL_79:
         {
           KeBugCheck(0x1Cu);
         }
-        if ( _InterlockedExchangeAdd(v31 + 38, 0xFFFFFFFF) == 1 )
+        if ( _InterlockedExchangeAdd((volatile signed __int32 *)v31 + 38, 0xFFFFFFFF) == 1 )
         {
-          IoQueueWorkItem(*((PIO_WORKITEM *)v31 + 18), IppCleanupInterfaceWorkerRoutine, DelayedWorkQueue, (PVOID)v31);
+          IoQueueWorkItem(
+            (PIO_WORKITEM)v31[18],
+            (PIO_WORKITEM_ROUTINE)IppCleanupInterfaceWorkerRoutine,
+            DelayedWorkQueue,
+            v31);
           v19 = 1;
         }
       }
@@ -339,7 +354,7 @@ LABEL_79:
 LABEL_82:
         v19 = 0;
       }
-      v18 = v41;
+      v18 = v40;
     }
     if ( v18 )
     {
@@ -407,21 +422,20 @@ LABEL_54:
                                                a7,
                                                (volatile signed __int32 **)&Context,
                                                0LL);
-        v39 = Context;
-        v40 = OutgoingPhysicalInterfaceForTunnel;
+        v38 = Context;
+        v39 = OutgoingPhysicalInterfaceForTunnel;
         if ( Context )
         {
           v33 = *((_DWORD *)Context + 14);
           IppDereferenceInterface(Context);
         }
-        if ( v40 == -1073741802 || v40 == -1073741267 )
+        if ( v39 == -1073741802 || v39 == -1073741267 )
         {
-          LOBYTE(v38) = 1;
-          IppResolveNeighbor(v36, 0LL, v38, 0LL);
+          IppResolveNeighbor(v36, 0LL, 1, 0);
         }
         if ( !v33 && *(_DWORD *)(*(_QWORD *)(v34 + 48) + 24LL) == 14 )
         {
-          v33 = WfpQueryForSingleProfile((__int64)v39);
+          v33 = WfpQueryForSingleProfile((__int64)v38);
         }
       }
     }

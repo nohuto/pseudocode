@@ -31,7 +31,7 @@ __int64 __fastcall IPSecNsProcessInboundSecurePacketIcmpError(__int64 a1, _NET_B
   __int128 v15; // xmm1
   __int64 v16; // rcx
   __int64 v17; // rcx
-  __int64 v18; // rcx
+  _NET_BUFFER *v18; // rcx
   unsigned int v19; // r8d
   __int64 v20; // rax
   _LOCK_STATE_EX v22; // [rsp+30h] [rbp-79h] BYREF
@@ -85,7 +85,7 @@ __int64 __fastcall IPSecNsProcessInboundSecurePacketIcmpError(__int64 a1, _NET_B
         if ( v7 )
         {
           IPSecNsTranslateTransportHeaderWireToHost(v17, v11, v7, (_WORD *)(v10 + 28), 0, &v24);
-          v18 = (__int64)v26;
+          v18 = v26;
           v19 = v24 + (unsigned __int16)~*(_WORD *)(v10 + 2);
           *(_WORD *)(v10 + 2) = ~(v19 + HIWORD(v19) + ((unsigned int)((unsigned __int16)v19 + HIWORD(v19)) >> 16));
           IPSecSetICMPErrorToNetBuffer(v18, v10, (__int64)&v25);

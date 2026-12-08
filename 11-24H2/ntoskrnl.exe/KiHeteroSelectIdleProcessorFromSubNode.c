@@ -9,7 +9,7 @@
  */
 
 __int64 __fastcall KiHeteroSelectIdleProcessorFromSubNode(
-        __int64 a1,
+        struct _KTHREAD *a1,
         __int64 a2,
         __int64 a3,
         _WORD *a4,
@@ -104,7 +104,7 @@ __int64 __fastcall KiHeteroSelectIdleProcessorFromSubNode(
   {
     BiasedProcessorIndex = KiFindBiasedProcessorIndex(
                              *(unsigned __int8 *)(a3 + 208),
-                             (*(_QWORD *)(a1 + 72) >> KiFavoredCoreCycleTimeBits) + *(unsigned __int8 *)(a3 + 209),
+                             (a1->CycleTime >> KiFavoredCoreCycleTimeBits) + *(unsigned __int8 *)(a3 + 209),
                              v16);
   }
   return KiProcessorBlock[BiasedProcessorIndex];

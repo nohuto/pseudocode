@@ -30,7 +30,7 @@ __int64 __fastcall WnfScreenOnCallback(
     if ( (_BYTE)v9 )
     {
       Global = DXGGLOBAL::GetGlobal();
-      v5 = (__int64 (__fastcall *)(struct DXGADAPTER *, const GUID *))ScreenOnStudyStartCallback;
+      v5 = ScreenOnStudyStartCallback;
     }
     else
     {

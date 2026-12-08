@@ -16,11 +16,11 @@ __int64 *__fastcall std::_Insertion_sort_unchecked_winrt::com_ptr_IApplicationVi
         __int64 *a2)
 {
   __int64 *i; // rdi
-  __int64 *v5; // rsi
+  RTL_SRWLOCK *v5; // rsi
   __int64 v6; // r13
   __int64 v7; // rbx
-  __int64 *j; // r14
-  __int64 v9; // rax
+  RTL_SRWLOCK *j; // r14
+  PVOID Ptr; // rax
   __int64 v11[2]; // [rsp+20h] [rbp-10h] BYREF
   FILETIME FileTime2; // [rsp+70h] [rbp+40h] BYREF
   FILETIME FileTime1; // [rsp+78h] [rbp+48h] BYREF
@@ -29,7 +29,7 @@ __int64 *__fastcall std::_Insertion_sort_unchecked_winrt::com_ptr_IApplicationVi
   {
     for ( i = a1 + 1; i != a2; ++i )
     {
-      v5 = i;
+      v5 = (RTL_SRWLOCK *)i;
       v6 = *i;
       *i = 0LL;
       v7 = v6;
@@ -49,13 +49,13 @@ __int64 *__fastcall std::_Insertion_sort_unchecked_winrt::com_ptr_IApplicationVi
       }
       else
       {
-        for ( j = i; ; v5 = j )
+        for ( j = (RTL_SRWLOCK *)i; ; v5 = j )
         {
           --j;
           FileTime1 = 0LL;
           FileTime2 = 0LL;
           if ( (*(int (__fastcall **)(__int64, FILETIME *))(*(_QWORD *)v6 + 480LL))(v6, &FileTime1) >= 0
-            && (*(int (__fastcall **)(__int64, FILETIME *))(*(_QWORD *)*j + 480LL))(*j, &FileTime2) >= 0
+            && (*(int (__fastcall **)(PVOID, FILETIME *))(*(_QWORD *)j->Ptr + 480LL))(j->Ptr, &FileTime2) >= 0
             && CompareFileTime(&FileTime1, &FileTime2) != 1 )
           {
             break;
@@ -63,17 +63,17 @@ __int64 *__fastcall std::_Insertion_sort_unchecked_winrt::com_ptr_IApplicationVi
           if ( v5 != j )
           {
             winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(v5);
-            v9 = *j;
-            *j = 0LL;
-            *v5 = v9;
+            Ptr = j->Ptr;
+            j->Ptr = 0LL;
+            v5->Ptr = Ptr;
           }
         }
-        if ( v5 != v11 )
+        if ( v5 != (RTL_SRWLOCK *)v11 )
         {
           winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(v5);
           v7 = 0LL;
           v11[0] = 0LL;
-          *v5 = v6;
+          v5->Ptr = (PVOID)v6;
         }
       }
       if ( v7 )

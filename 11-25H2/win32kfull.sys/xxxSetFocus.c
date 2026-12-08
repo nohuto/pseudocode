@@ -27,12 +27,12 @@
 struct tagWND *__fastcall xxxSetFocus(struct tagWND *a1)
 {
   struct tagTHREADINFO *v2; // rax
-  __int64 v3; // rdi
+  struct tagWND *v3; // rdi
   __int64 v4; // rsi
   char *v5; // rbx
   __int64 v6; // r8
   __int64 *v7; // rcx
-  __int64 *v9; // rcx
+  struct tagWND **v9; // rcx
   int v10; // ecx
   struct tagWND *i; // r14
   char v12; // cl
@@ -194,7 +194,7 @@ LABEL_54:
           UserSetLastError(87);
 LABEL_66:
           Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v32);
-          return (struct tagWND *)v3;
+          return v3;
         }
       }
       v15 = *(struct tagWND **)(*(_QWORD *)(v4 + 472) + 136LL);
@@ -226,9 +226,9 @@ LABEL_66:
     }
     if ( v15 )
     {
-      v3 = *(_QWORD *)v15;
+      v3 = *(struct tagWND **)v15;
     }
-    v3 = HMValidateHandleNoSecure(v3, 1);
+    v3 = (struct tagWND *)HMValidateHandleNoSecure((int)v3, 1);
     goto LABEL_66;
   }
   if ( ((*((_BYTE *)v2 + 728) | *(_BYTE *)(**((_QWORD **)v2 + 64) + 16LL)) & 0x40) != 0 )
@@ -244,11 +244,11 @@ LABEL_66:
       return 0LL;
     }
   }
-  v9 = *(__int64 **)(*(_QWORD *)v5 + 136LL);
+  v9 = *(struct tagWND ***)(*(_QWORD *)v5 + 136LL);
   if ( v9 )
   {
     v3 = *v9;
   }
   anonymous_namespace_::xxxSendFocusMessages(v4, 0LL);
-  return (struct tagWND *)HMValidateHandleNoSecure(v3, 1);
+  return (struct tagWND *)HMValidateHandleNoSecure((int)v3, 1);
 }

@@ -12,16 +12,16 @@
 void __fastcall winrt::Udwm::Transitions::TransitionManager::ForceUpdateScene(
         winrt::Udwm::Transitions::TransitionManager *this)
 {
-  __int64 v1; // rbx
-  __int64 v2; // [rsp+38h] [rbp+10h] BYREF
+  IUnknownVtbl *lpVtbl; // rbx
+  struct IUnknown v2; // [rsp+38h] [rbp+10h] BYREF
 
   winrt::Udwm::Transitions::TransitionManager::GetHandler(this, &v2, 1);
-  v1 = v2;
-  if ( v2 )
+  lpVtbl = v2.lpVtbl;
+  if ( v2.lpVtbl )
   {
-    winrt::impl::consume_Udwm_Transitions_ITransition<winrt::Udwm::Transitions::ITransition>::UpdateScene(&v2);
+    winrt::impl::consume_Udwm_Transitions_ITransition<winrt::Udwm::Transitions::ITransition>::UpdateScene((__int64 *)&v2);
   }
-  if ( v1 )
+  if ( lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v2);
   }

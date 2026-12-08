@@ -23,14 +23,13 @@ __int64 __fastcall RIMDiscoverDevicesOfInputType(_DRIVER_OBJECT **Object, __int6
   __int64 v7; // r8
   unsigned int v9; // esi
   void **v10; // r12
-  _QWORD *v11; // rbp
+  _DRIVER_OBJECT **v11; // rbp
   __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // rdx
-  char v15; // r14
-  char v16; // r15
+  __int64 v13; // rdx
+  char v14; // r14
+  char v15; // r15
   __int64 UserSessionState; // rax
-  __int64 v18; // [rsp+20h] [rbp-48h]
+  __int64 v17; // [rsp+20h] [rbp-48h]
 
   v4 = STATUS_INVALID_PARAMETER;
   if ( RIMChildInputTypeIsVirtualized(*((unsigned int *)Object + 21), a2, a3) )
@@ -54,18 +53,18 @@ __int64 __fastcall RIMDiscoverDevicesOfInputType(_DRIVER_OBJECT **Object, __int6
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-            || (v15 = 1, WPP_GLOBAL_Control->Level < 3u) )
+            || (v14 = 1, WPP_GLOBAL_Control->Level < 3u) )
           {
-            v15 = 0;
+            v14 = 0;
           }
-          v16 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-          if ( v15 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          v15 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+          if ( v14 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v12, v13);
+            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
+              v14,
               v15,
-              v16,
               *(void **)(UserSessionState + 20504),
               3u,
               1u,
@@ -84,10 +83,10 @@ __int64 __fastcall RIMDiscoverDevicesOfInputType(_DRIVER_OBJECT **Object, __int6
           {
             v4 = RIMRegisterForDeviceClassNotifications(
                    (__int64)&Object[v9 + 28],
-                   v14,
+                   v13,
                    *v10,
                    Object[15],
-                   v18,
+                   v17,
                    &Object[2 * v9 + 31],
                    (PVOID *)&Object[v9 + 28]);
             if ( v4 < 0 )

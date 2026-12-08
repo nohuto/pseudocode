@@ -45,7 +45,7 @@ __int64 __fastcall NtfsCommonSetQuota(_LIST_ENTRY *StartContext, PIRP Irp)
   v16 = 0LL;
   PoolWithTag = 0LL;
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-  v6 = NtfsDecodeFileObject((__int64)StartContext, (__int64)CurrentStackLocation->FileObject, &v22, v17, v18, &v16, 1);
+  v6 = NtfsDecodeFileObject((__int64)StartContext, CurrentStackLocation->FileObject, &v22, v17, v18, &v16, 1);
   v19 = v6;
   Irp->IoStatus.Information = 0LL;
   Irp->IoStatus.Status = 0;
@@ -134,7 +134,7 @@ LABEL_54:
     NtfsAcquireSharedVcb((__int64)StartContext, v22, 1);
     if ( (*(_DWORD *)(v9 + 4) & 1) != 0 )
     {
-      v12 = (_FILE_QUOTA_INFORMATION *)NtfsMapUserBuffer((__int64)Irp, 16);
+      v12 = (_FILE_QUOTA_INFORMATION *)NtfsMapUserBuffer(Irp, 16);
       if ( Irp->RequestorMode )
       {
         PoolWithTag = (_FILE_QUOTA_INFORMATION *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), Length, 'QFtN');

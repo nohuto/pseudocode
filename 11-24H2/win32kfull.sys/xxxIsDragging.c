@@ -63,9 +63,9 @@ LABEL_3:
   {
     while ( 1 )
     {
-      if ( (unsigned int)xxxInternalGetMessage(&v18, 1, 0)
-        || (unsigned int)xxxInternalGetMessage(&v18, 1, 0)
-        || (unsigned int)xxxInternalGetMessage(&v18, 1, 0)
+      if ( (unsigned int)xxxInternalGetMessage(&v18, 0LL, 0x200u, 0x20Eu, 1, 0)
+        || (unsigned int)xxxInternalGetMessage(&v18, 0LL, 0x23u, 0x23u, 1, 0)
+        || (unsigned int)xxxInternalGetMessage(&v18, 0LL, 0x100u, 0x109u, 1, 0)
         || *(struct tagWND **)(*((_QWORD *)v4 + 59) + 128LL) != a1 )
       {
         if ( *(struct tagWND **)(*((_QWORD *)v4 + 59) + 128LL) != a1 || v18.message == 514 )
@@ -77,7 +77,7 @@ LABEL_8:
         switch ( v18.message )
         {
           case 0x23u:
-            xxxCallHook(2, 0LL, 0LL, 5);
+            xxxCallHook(2LL, 0LL, 0LL, 5);
             break;
           case 0x100u:
             if ( v18.wParam == 27 )
@@ -100,14 +100,14 @@ LABEL_8:
       {
         break;
       }
-      if ( !(unsigned int)xxxSleepThread(7LL, 500LL, 1LL) )
+      if ( !(unsigned int)xxxSleepThread(7LL, 500LL, 1, 0) )
       {
         goto LABEL_13;
       }
     }
     v16 = 0;
   }
-  while ( (unsigned int)xxxSleepThread2(7u, 0x1F4u, 1, 0, (enum SLEEP_STATUS *)&v16) && !v16 );
+  while ( (unsigned int)xxxSleepThread2(7LL, 500LL, 1, 0, (enum SLEEP_STATUS *)&v16) && !v16 );
 LABEL_13:
   v11 = 1;
 LABEL_14:

@@ -9,25 +9,25 @@
  *     RtlGetInterruptTimePrecise
  */
 
-__int64 __fastcall PpmResetPerfEngineForProcessor(__int64 a1, char a2)
+__int64 __fastcall PpmResetPerfEngineForProcessor(struct _KPRCB *a1, char a2)
 {
   __int64 i; // rbx
   __int64 j; // rdi
   __int64 v6; // rcx
   void (__fastcall *v7)(_QWORD); // rax
-  __int64 v8; // rdi
-  __int64 v9; // rbx
-  __int64 v10; // rsi
+  _PROC_PERF_CHECK_CONTEXT *p_CheckContext; // rdi
+  _PROC_PERF_DOMAIN *Domain; // rbx
+  _PROC_PERF_CONSTRAINT *Constraint; // rsi
   ULONGLONG InterruptTimePrecise; // rax
   __int64 v12; // r8
-  void (__fastcall *v13)(_QWORD); // rax
+  void (__fastcall *ReinitializeHandler)(unsigned __int64); // rax
   __int64 k; // rsi
   __int64 v15; // rcx
   int v16; // eax
-  void (__fastcall *v17)(_QWORD); // rax
+  void (__fastcall *v17)(unsigned __int64); // rax
   LARGE_INTEGER PerformanceCounter; // [rsp+40h] [rbp+8h] BYREF
 
-  if ( !*(_DWORD *)(a1 + 36) )
+  if ( !a1->Number )
   {
     for ( i = PpmPerfDomainHead; (__int64 *)i != &PpmPerfDomainHead; i = *(_QWORD *)i )
     {
@@ -55,33 +55,33 @@ __int64 __fastcall PpmResetPerfEngineForProcessor(__int64 a1, char a2)
       }
     }
   }
-  v8 = a1 + 33968;
-  v9 = *(_QWORD *)(a1 + 33968);
-  v10 = *(_QWORD *)(a1 + 33976);
-  if ( v9 && v10 )
+  p_CheckContext = &a1->PowerState.CheckContext;
+  Domain = a1->PowerState.CheckContext.Domain;
+  Constraint = a1->PowerState.CheckContext.Constraint;
+  if ( Domain && Constraint )
   {
     if ( a2 )
     {
-      if ( *(_QWORD *)(v9 + 408) )
+      if ( Domain->PerfUpdateHwDebugData )
       {
         InterruptTimePrecise = RtlGetInterruptTimePrecise(&PerformanceCounter);
         LOBYTE(v12) = 1;
-        (*(void (__fastcall **)(_QWORD, ULONGLONG, __int64))(v9 + 408))(*(_QWORD *)(v10 + 8), InterruptTimePrecise, v12);
+        Domain->PerfUpdateHwDebugData(Constraint->PerfContext, InterruptTimePrecise, v12);
       }
     }
     else
     {
-      v13 = *(void (__fastcall **)(_QWORD))(v9 + 368);
-      if ( v13 )
+      ReinitializeHandler = Domain->ReinitializeHandler;
+      if ( ReinitializeHandler )
       {
-        v13(*(_QWORD *)(v10 + 8));
+        ReinitializeHandler(Constraint->PerfContext);
       }
     }
-    if ( v8 == *(_QWORD *)(v9 + 16) )
+    if ( p_CheckContext == Domain->Master )
     {
-      for ( k = 0LL; (unsigned int)k < *(_DWORD *)(v9 + 296); k = (unsigned int)(k + 1) )
+      for ( k = 0LL; (unsigned int)k < Domain->ProcessorCount; k = (unsigned int)(k + 1) )
       {
-        v15 = *(_QWORD *)(v9 + 312) + 144 * k;
+        v15 = (__int64)&Domain->Processors[k];
         v16 = *(_DWORD *)(v15 + 16);
         if ( v16 )
         {
@@ -94,7 +94,7 @@ __int64 __fastcall PpmResetPerfEngineForProcessor(__int64 a1, char a2)
           }
           else
           {
-            v17 = *(void (__fastcall **)(_QWORD))(v9 + 368);
+            v17 = Domain->ReinitializeHandler;
             if ( v17 )
             {
               v17(*(_QWORD *)(v15 + 8));
@@ -106,7 +106,7 @@ __int64 __fastcall PpmResetPerfEngineForProcessor(__int64 a1, char a2)
   }
   if ( a2 )
   {
-    return PpmResetPerfTimes(v8);
+    return PpmResetPerfTimes((__int64)p_CheckContext);
   }
   else
   {

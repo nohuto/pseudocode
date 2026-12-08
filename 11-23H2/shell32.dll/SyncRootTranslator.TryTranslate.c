@@ -61,7 +61,7 @@ void **__fastcall SyncRootTranslator::TryTranslate(void **a1, const unsigned __i
   __int64 v30; // rdx
   __int64 v31; // r8
   int *v32; // r9
-  LPCITEMIDLIST v33; // rax
+  ITEMIDLIST *v33; // rax
   void *v34; // rcx
   bool v35; // zf
   const ITEMIDLIST *v36; // rax
@@ -263,7 +263,7 @@ LABEL_52:
                              v31,
                              v32) )
                       {
-                        v33 = pidl1;
+                        v33 = (ITEMIDLIST *)pidl1;
                         pidl1 = 0LL;
                       }
                       else
@@ -272,7 +272,7 @@ LABEL_52:
                       }
                       v34 = *a1;
                       v35 = *a1 == 0LL;
-                      *a1 = (void *)v33;
+                      *a1 = v33;
                       if ( !v35 )
                       {
                         CoTaskMemFree(v34);

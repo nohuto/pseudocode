@@ -49,7 +49,7 @@ __int64 __fastcall NamespaceRestrictionHelper::GetKnownFolderIdNearestMatch(
     return (unsigned int)v9;
   }
   *(_QWORD *)v16 = 0LL;
-  Related = GetRelatedItem<IIdentityName>((__int64)a2, v7, v8);
+  Related = GetRelatedItem<IIdentityName>(a2, v7, v8);
   v9 = Related;
   if ( Related < 0 )
   {

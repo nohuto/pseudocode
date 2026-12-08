@@ -20,7 +20,7 @@ void __fastcall EtwpLockBufferList(__int64 a1, unsigned __int8 *a2)
 {
   unsigned __int8 CurrentIrql; // bl
   bool v5; // zf
-  volatile signed __int32 *v6; // rcx
+  struct _LIST_ENTRY *v6; // rcx
   unsigned __int64 *v7; // rdi
   __int64 *v8; // rax
   __int64 *v9; // rbx
@@ -47,19 +47,19 @@ void __fastcall EtwpLockBufferList(__int64 a1, unsigned __int8 *a2)
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
     }
-    v5 = (BYTE6(PerfGlobalGroupMask) & 0x21) == 0;
-    v6 = (volatile signed __int32 *)(a1 + 696);
+    v5 = (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0;
+    v6 = (struct _LIST_ENTRY *)(a1 + 696);
     *a2 = CurrentIrql;
     if ( v5 || PopHibernateInProgress )
     {
-      if ( _interlockedbittestandset64(v6, 0LL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
       {
         KxWaitForSpinLockAndAcquire(v6);
       }
     }
     else
     {
-      KiAcquireSpinLockInstrumented(v6);
+      KiAcquireSpinLockInstrumented((volatile signed __int32 *)v6);
     }
   }
 }

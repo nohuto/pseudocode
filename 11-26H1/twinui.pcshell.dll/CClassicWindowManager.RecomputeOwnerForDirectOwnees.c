@@ -49,7 +49,7 @@ void __fastcall CClassicWindowManager::RecomputeOwnerForDirectOwnees(
   v31 = a3;
   v3 = a2;
   v27 = *(_OWORD *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v28,
+                     (struct tagRECT *)v28,
                      (__int64)&v31,
                      (__int64)this);
   v5 = *((_QWORD *)v4 + 25);

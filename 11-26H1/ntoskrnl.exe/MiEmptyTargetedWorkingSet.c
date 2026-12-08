@@ -18,7 +18,7 @@ void __fastcall MiEmptyTargetedWorkingSet(__int64 a1)
 
   v2 = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(a1 + 174));
   MiEmptyWorkingSetInitiate(a1, 0, 0LL, -1LL);
-  v3 = MiLockWorkingSetShared(a1);
+  v3 = MiLockWorkingSetShared((_KPROCESS *)a1);
   MiDrainOldAccessBuffers(a1, SharedUserData.TickCountQuad);
   LOBYTE(v4) = v3;
   MiUnlockWorkingSetShared(a1, v4);

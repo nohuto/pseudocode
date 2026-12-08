@@ -11,6 +11,6 @@ void __fastcall __noreturn std::vector_Microsoft::WRL::ComPtr_SttInternal::IInte
         __int64 a1,
         __int64 a2)
 {
-  std::vector<Microsoft::WRL::ComPtr<SttInternal::IInternalMessageReceivedListener>>::_Tidy(*(__int64 **)(a2 + 80));
+  std::vector<Microsoft::WRL::ComPtr<SttInternal::IInternalMessageReceivedListener>>::_Tidy(*(HSTRING_HEADER **)(a2 + 80));
   throw;
 }

@@ -82,10 +82,10 @@ _KAFFINITY_EX *__fastcall CmpFinishSystemHivesLoad(PRKEVENT Event)
   __int64 v32; // rdx
   __int64 v33; // r8
   struct _KLOCK_ENTRIES *v34; // r9
-  wchar_t **v35; // rbx
+  struct _LIST_ENTRY *v35; // rbx
   signed __int64 v36; // rax
   signed __int64 v37; // r8
-  wchar_t *v38; // rtt
+  struct _LIST_ENTRY *v38; // rtt
   __int64 v39; // rcx
   ULONG_PTR v40; // rcx
   struct _KLOCK_ENTRIES *v41; // r9
@@ -97,10 +97,10 @@ _KAFFINITY_EX *__fastcall CmpFinishSystemHivesLoad(PRKEVENT Event)
   __int64 v47; // rdx
   __int64 v48; // r8
   struct _KLOCK_ENTRIES *v49; // r9
-  wchar_t **v50; // rbx
-  signed __int64 v51; // rax
+  struct _LIST_ENTRY *v50; // rbx
+  signed __int64 Flink; // rax
   signed __int64 v52; // r8
-  wchar_t *v53; // rtt
+  struct _LIST_ENTRY *v53; // rtt
   char v54; // al
   int v55; // edx
   struct _KLOCK_ENTRIES *v56; // r9
@@ -274,17 +274,20 @@ _KAFFINITY_EX *__fastcall CmpFinishSystemHivesLoad(PRKEVENT Event)
                 }
                 KeSetEvent((PRKEVENT)&CmpMachineHiveList[v43 + 14], 0, 0);
                 CmpNotifyMachineHiveLoaded(k, v47, v48, v49);
-                v50 = &CmpMachineHiveList[v43 + 17];
+                v50 = (struct _LIST_ENTRY *)&CmpMachineHiveList[v43 + 17];
                 _m_prefetchw(v50);
-                v51 = (signed __int64)*v50;
-                v52 = (signed __int64)(*v50 - 8);
-                if ( (unsigned __int64)*v50 >> 4 <= 1 )
+                Flink = (signed __int64)v50->Flink;
+                v52 = (signed __int64)&v50->Flink[-1];
+                if ( (unsigned __int64)v50->Flink >> 4 <= 1 )
                 {
                   v52 = 0LL;
                 }
-                if ( (v51 & 2) != 0
-                  || (v53 = *v50,
-                      v53 != (wchar_t *)_InterlockedCompareExchange64((volatile signed __int64 *)v50, v52, v51)) )
+                if ( (Flink & 2) != 0
+                  || (v53 = v50->Flink,
+                      v53 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64(
+                                                     (volatile signed __int64 *)v50,
+                                                     v52,
+                                                     Flink)) )
                 {
                   ExfReleasePushLock(v50);
                 }
@@ -365,16 +368,17 @@ LABEL_43:
             }
             KeSetEvent((PRKEVENT)&CmpMachineHiveList[v15 + 14], 0, 0);
             CmpNotifyMachineHiveLoaded(j, v32, v33, v34);
-            v35 = &CmpMachineHiveList[v15 + 17];
+            v35 = (struct _LIST_ENTRY *)&CmpMachineHiveList[v15 + 17];
             _m_prefetchw(v35);
-            v36 = (signed __int64)*v35;
-            v37 = (signed __int64)(*v35 - 8);
-            if ( (unsigned __int64)*v35 >> 4 <= 1 )
+            v36 = (signed __int64)v35->Flink;
+            v37 = (signed __int64)&v35->Flink[-1];
+            if ( (unsigned __int64)v35->Flink >> 4 <= 1 )
             {
               v37 = 0LL;
             }
             if ( (v36 & 2) != 0
-              || (v38 = *v35, v38 != (wchar_t *)_InterlockedCompareExchange64((volatile signed __int64 *)v35, v37, v36)) )
+              || (v38 = v35->Flink,
+                  v38 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v35, v37, v36)) )
             {
               ExfReleasePushLock(v35);
             }
@@ -498,7 +502,7 @@ LABEL_55:
       }
       if ( (v66 & 2) != 0 || (v68 = *v65, v68 != _InterlockedCompareExchange64(v65, v67, v66)) )
       {
-        ExfReleasePushLock(&CmpMachineHiveList[v58 + 17]);
+        ExfReleasePushLock((struct _LIST_ENTRY *)&CmpMachineHiveList[v58 + 17]);
       }
       KeAbPostRelease((ULONG_PTR)&CmpMachineHiveList[v58 + 17]);
     }

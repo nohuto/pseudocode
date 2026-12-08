@@ -47,7 +47,7 @@ void __fastcall UwpAppStateManager::UpdateAppEngagementState(
   __int64 (__fastcall *v12)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), void **); // rbx
   void **v13; // rax
   int v14; // eax
-  const unsigned __int16 *v15; // rdx
+  char *v15; // rdx
   char IsAppActive; // r14
   int v17; // ebx
   __int64 v18; // rdi
@@ -109,10 +109,10 @@ void __fastcall UwpAppStateManager::UpdateAppEngagementState(
   Windows::Internal::FamilySafety::AppLimits::AumidToAppId(v41, v29);
   if ( a3 != 3 )
   {
-    v15 = (const unsigned __int16 *)v41;
+    v15 = (char *)v41;
     if ( v42 > 7 )
     {
-      v15 = v41[0];
+      v15 = (char *)v41[0];
     }
     UwpAppStateManager::RemoveStaleViews((UwpAppStateManager *)a1, v15, a4);
     if ( !UwpAppStateManager::IsViewRegistered(
@@ -129,7 +129,7 @@ void __fastcall UwpAppStateManager::UpdateAppEngagementState(
   if ( UwpAppStateManager::IsCurrentViewUpdate((UwpAppStateManager *)a1, v27, v30) )
   {
     std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-      a1 + 112,
+      (RTL_SRWLOCK *)(a1 + 112),
       v35,
       (unsigned __int16 *)v41);
     v18 = v36;

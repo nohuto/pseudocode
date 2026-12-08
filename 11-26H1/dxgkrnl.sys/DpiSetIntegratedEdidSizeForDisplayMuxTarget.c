@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall DpiSetIntegratedEdidSizeForDisplayMuxTarget(__int64 a1, int a2, __int16 a3)
+__int64 __fastcall DpiSetIntegratedEdidSizeForDisplayMuxTarget(struct _DEVICE_OBJECT *a1, int a2, __int16 a3)
 {
   unsigned int v3; // r9d
   _QWORD **v4; // r11
@@ -14,7 +14,7 @@ __int64 __fastcall DpiSetIntegratedEdidSizeForDisplayMuxTarget(__int64 a1, int a
   _QWORD *v6; // rax
 
   v3 = -1073741072;
-  v4 = (_QWORD **)(*(_QWORD *)(a1 + 64) + 3600LL);
+  v4 = (_QWORD **)((char *)a1->DeviceExtension + 3600);
   v5 = *v4;
   while ( v5 != v4 )
   {

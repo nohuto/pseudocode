@@ -27,7 +27,7 @@ __int64 __fastcall WindowSizeConverter::GetFrameForMonitor(
   v10 = a3;
   v9 = a2;
   v3 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-         v7,
+         (HSTRING_HEADER *)v7,
          (__int64)this,
          (__int64)&v9,
          (__int64)&v10);

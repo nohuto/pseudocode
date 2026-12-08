@@ -23,7 +23,7 @@ __int64 __fastcall DpiPdoDispatchPnp(PDEVICE_OBJECT Pdo, _IRP *Tag)
   __int64 MinorFunction; // rcx
   __int64 v7; // r13
   __int64 (__fastcall *v8)(PDEVICE_OBJECT); // rax
-  int Status; // edi
+  NTSTATUS Status; // edi
   __int64 v11; // rdi
   __int64 v12; // r8
   int v13; // ecx
@@ -84,14 +84,14 @@ __int64 __fastcall DpiPdoDispatchPnp(PDEVICE_OBJECT Pdo, _IRP *Tag)
       v37 = *((_DWORD *)DeviceExtension + 126);
       v34 = 0;
       v38 = 0;
-      if ( !*(_QWORD *)(v11 + 256) || (int)DpiAcquireCoreSyncAccessSafe((__int64)Pdo, 1) < 0 )
+      if ( !*(_QWORD *)(v11 + 256) || (int)DpiAcquireCoreSyncAccessSafe(Pdo, 1) < 0 )
       {
         goto LABEL_13;
       }
       DxgkAcquireAdapterDdiSync(*(_QWORD *)(v7 + 3912), 1);
       Status = DpiDxgkDdiQueryInterface(v11, *((_QWORD *)DeviceExtension + 6), &SecurityContext);
       DxgkReleaseAdapterDdiSync(*(DXGADAPTER **)(v7 + 3912));
-      DpiReleaseCoreSyncAccessSafe((__int64)Pdo, 1, v12);
+      DpiReleaseCoreSyncAccessSafe(Pdo, 1, v12);
       if ( Status >= 0 )
       {
         CurrentStackLocation->Parameters.WMI.ProviderId = (ULONG_PTR)SecurityContext;
@@ -102,7 +102,7 @@ __int64 __fastcall DpiPdoDispatchPnp(PDEVICE_OBJECT Pdo, _IRP *Tag)
         goto LABEL_5;
       }
 LABEL_4:
-      if ( Status != -1073741637 )
+      if ( Status != STATUS_NOT_SUPPORTED )
       {
         goto LABEL_5;
       }
@@ -192,7 +192,7 @@ LABEL_19:
     }
     if ( *((_DWORD *)DeviceExtension + 60) == 2 )
     {
-      DpiPdoHandleStopDevice((__int64)Pdo);
+      DpiPdoHandleStopDevice(Pdo);
     }
     v29 = (_IO_REMOVE_LOCK *)(DeviceExtension + 64);
     if ( DeviceExtension[509] )
@@ -202,7 +202,11 @@ LABEL_19:
     else
     {
       IoReleaseRemoveLockAndWaitEx(v29, Tag, 0x20u);
-      IoQueueWorkItem(*((PIO_WORKITEM *)DeviceExtension + 119), DpiPdoDestroyPdo, DelayedWorkQueue, 0LL);
+      IoQueueWorkItem(
+        *((PIO_WORKITEM *)DeviceExtension + 119),
+        (PIO_WORKITEM_ROUTINE)DpiPdoDestroyPdo,
+        DelayedWorkQueue,
+        0LL);
     }
     *(_DWORD *)&DeviceExtension[4 * (*((_DWORD *)DeviceExtension + 69) & 7) + 244] = *((_DWORD *)DeviceExtension + 60);
     v30 = *((_DWORD *)DeviceExtension + 59);
@@ -227,7 +231,7 @@ LABEL_20:
   v15 = v14 - 11;
   if ( !v15 )
   {
-    Status = -1073741823;
+    Status = STATUS_UNSUCCESSFUL;
     goto LABEL_5;
   }
   v16 = v15 - 1;
@@ -262,7 +266,7 @@ LABEL_20:
   {
     goto LABEL_13;
   }
-  Status = DpiAcquireCoreSyncAccessSafe((__int64)Pdo, 1);
+  Status = DpiAcquireCoreSyncAccessSafe(Pdo, 1);
   if ( Status < 0 )
   {
     goto LABEL_4;
@@ -275,7 +279,7 @@ LABEL_20:
   }
   MonitorNotifyDeviceNodeReady(*(PERESOURCE **)(v7 + 3912), *((_DWORD *)DeviceExtension + 126), (__int64)Pdo);
   DeviceExtension[944] = 1;
-  DpiReleaseCoreSyncAccessSafe((__int64)Pdo, 1, v20);
+  DpiReleaseCoreSyncAccessSafe(Pdo, 1, v20);
 LABEL_5:
   Tag->IoStatus.Status = Status;
   IofCompleteRequest(Tag, 0);

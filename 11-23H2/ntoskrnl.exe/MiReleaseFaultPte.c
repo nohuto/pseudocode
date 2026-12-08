@@ -61,7 +61,7 @@ LABEL_9:
   v5 = (__int64)(a1 - qword_140C69788) >> 3;
   KeAcquireInStackQueuedSpinLock(&qword_140C69790, &LockHandle);
   byte_140C69798[(unsigned __int64)(unsigned int)v5 >> 3] &= ~(1 << (v5 & 7));
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -78,7 +78,7 @@ LABEL_9:
       SchedulerAssist[5] &= result;
       if ( v4 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

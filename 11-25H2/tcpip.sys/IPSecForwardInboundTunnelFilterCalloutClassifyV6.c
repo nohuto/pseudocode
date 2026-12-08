@@ -25,7 +25,7 @@ char __fastcall IPSecForwardInboundTunnelFilterCalloutClassifyV6(
   int v12; // ecx
   int v13; // ecx
   bool v14; // zf
-  SLIST_HEADER *Alignment; // rbx
+  NET_BUFFER_LIST *Alignment; // rbx
   __int64 v17; // [rsp+50h] [rbp-B0h] BYREF
   _BYTE *v18; // [rsp+58h] [rbp-A8h]
   _RTL_DYNAMIC_HASH_TABLE_ENTRY *v19; // [rsp+60h] [rbp-A0h] BYREF
@@ -58,7 +58,7 @@ char __fastcall IPSecForwardInboundTunnelFilterCalloutClassifyV6(
     if ( v13 )
     {
 LABEL_12:
-      Alignment = (SLIST_HEADER *)a3;
+      Alignment = a3;
       do
       {
         LOBYTE(v11) = IPSecInboundTunnelFilterCalloutClassifyCommon(
@@ -75,13 +75,13 @@ LABEL_12:
         {
           break;
         }
-        Alignment = (SLIST_HEADER *)Alignment->Alignment;
+        Alignment = (NET_BUFFER_LIST *)Alignment->Link.Alignment;
       }
       while ( Alignment );
       v7 = v19;
       goto LABEL_9;
     }
-    LOBYTE(v11) = IpIsPacketFragmentGrouped(41, (__int64)a3);
+    LOBYTE(v11) = IpIsPacketFragmentGrouped(41, a3);
     v14 = (_BYTE)v11 == 0;
   }
   else

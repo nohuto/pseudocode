@@ -64,7 +64,7 @@ __int64 __fastcall CmpWalkOneLevel(
   ULONG_PTR v17; // r13
   __int64 v18; // r11
   _WORD *v19; // rcx
-  _WORD *v20; // r12
+  __int64 v20; // r12
   __int16 v21; // di
   __int64 v22; // r15
   __int64 v23; // r14
@@ -123,10 +123,10 @@ __int64 __fastcall CmpWalkOneLevel(
   volatile signed __int32 *v76; // rbx
   __int64 v77; // rcx
   __int64 v78; // rax
-  signed __int64 *v79; // rdi
+  struct _LIST_ENTRY *v79; // rdi
   signed __int64 v80; // rax
   signed __int64 v81; // r8
-  signed __int64 v82; // rtt
+  struct _LIST_ENTRY *v82; // rtt
   volatile signed __int32 *v83; // rdi
   __int64 v84; // rcx
   volatile signed __int32 **v85; // rax
@@ -274,10 +274,10 @@ __int64 __fastcall CmpWalkOneLevel(
   __int64 v227; // r8
   __int64 v228; // rcx
   volatile signed __int32 *v229; // rsi
-  signed __int64 *v230; // r14
-  signed __int64 v231; // rax
+  struct _LIST_ENTRY *v230; // r14
+  signed __int64 Flink; // rax
   signed __int64 v232; // r8
-  signed __int64 v233; // rtt
+  struct _LIST_ENTRY *v233; // rtt
   volatile signed __int32 *v234; // r14
   __int64 v235; // rax
   volatile signed __int32 **v236; // rcx
@@ -355,7 +355,7 @@ __int64 __fastcall CmpWalkOneLevel(
       CmpUnlockHashEntry(*(char **)(v98 + 32), a8);
       v18 = a4;
       v19 = (_WORD *)(a4 + 2);
-      v20 = (_WORD *)(a4 + 2);
+      v20 = a4 + 2;
       goto LABEL_145;
     }
     CmpUnlockHashEntry(*(char **)(v98 + 32), a8);
@@ -363,7 +363,7 @@ __int64 __fastcall CmpWalkOneLevel(
   v18 = a4;
   v19 = (_WORD *)(a4 + 2);
   v247 = (_WORD *)(a4 + 2);
-  v20 = (_WORD *)(a4 + 2);
+  v20 = a4 + 2;
   if ( !v17 )
   {
     *v19 = -1;
@@ -374,7 +374,7 @@ __int64 __fastcall CmpWalkOneLevel(
 LABEL_145:
   *v19 = *(_WORD *)(v17 + 66);
   v100 = *(_WORD *)(v17 + 66);
-  v247 = v20;
+  v247 = (_WORD *)v20;
   if ( v100 )
   {
     for ( i = *(_QWORD *)(v17 + 192); i; --v100 )
@@ -1898,7 +1898,7 @@ LABEL_125:
 LABEL_196:
             LODWORD(v246) = v11;
             LODWORD(v245) = v38;
-            v115 = CmpCreateKeyControlBlock(*v43, v96, (ULONG_PTR)v41, v17, 0, (__int64)a6, v245, v246, &v275);
+            v115 = CmpCreateKeyControlBlock(*v43, v96, (ULONG_PTR)v41, v17, 0, (UNICODE_STRING *)a6, v245, v246, &v275);
             v59 = v115;
             if ( v115 < 0 )
             {
@@ -1928,17 +1928,22 @@ LABEL_196:
             if ( (_WORD)v37 != *(_WORD *)(a1 + 66) )
             {
               v229 = (volatile signed __int32 *)*v43;
-              v230 = (signed __int64 *)(*(_QWORD *)(*v43 + 1648)
-                                      + 24LL * ((v274 ^ (v274 >> 9)) & (*(_DWORD *)(*v43 + 1656) - 1)));
-              v230[1] = 0LL;
+              v230 = (struct _LIST_ENTRY *)(*(_QWORD *)(*v43 + 1648)
+                                          + 24LL * ((v274 ^ (v274 >> 9)) & (*(_DWORD *)(*v43 + 1656) - 1)));
+              v230->Blink = 0LL;
               _m_prefetchw(v230);
-              v231 = *v230;
-              v232 = *v230 - 16;
-              if ( (unsigned __int64)*v230 >> 4 <= 1 )
+              Flink = (signed __int64)v230->Flink;
+              v232 = (signed __int64)&v230->Flink[-1];
+              if ( (unsigned __int64)v230->Flink >> 4 <= 1 )
               {
                 v232 = 0LL;
               }
-              if ( (v231 & 2) != 0 || (v233 = *v230, v233 != _InterlockedCompareExchange64(v230, v232, v231)) )
+              if ( (Flink & 2) != 0
+                || (v233 = v230->Flink,
+                    v233 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64(
+                                                    (volatile signed __int64 *)v230,
+                                                    v232,
+                                                    Flink)) )
               {
                 ExfReleasePushLock(v230);
               }
@@ -2060,15 +2065,17 @@ LABEL_80:
       v77 = 3LL * (v74 & (*((_DWORD *)v76 + 414) - 1));
       v78 = *((_QWORD *)v76 + 206);
       *(_QWORD *)(v78 + 8 * v77 + 8) = 0LL;
-      v79 = (signed __int64 *)(v78 + 8 * v77);
+      v79 = (struct _LIST_ENTRY *)(v78 + 8 * v77);
       _m_prefetchw(v79);
-      v80 = *v79;
-      v81 = *v79 - 16;
-      if ( (unsigned __int64)*v79 >> 4 <= 1 )
+      v80 = (signed __int64)v79->Flink;
+      v81 = (signed __int64)&v79->Flink[-1];
+      if ( (unsigned __int64)v79->Flink >> 4 <= 1 )
       {
         v81 = 0LL;
       }
-      if ( (v80 & 2) != 0 || (v82 = *v79, v82 != _InterlockedCompareExchange64(v79, v81, v80)) )
+      if ( (v80 & 2) != 0
+        || (v82 = v79->Flink,
+            v82 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v79, v81, v80)) )
       {
         ExfReleasePushLock(v79);
       }

@@ -13,26 +13,26 @@
 // Hidden C++ exception states: #wind=1
 Microsoft::WRL::FtmBase *__fastcall Microsoft::WRL::FtmBase::FtmBase(Microsoft::WRL::FtmBase *this)
 {
-  __int64 *v2; // r14
+  RTL_SRWLOCK *v2; // r14
   LPUNKNOWN v3; // rbx
   HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rdi
   LPUNKNOWN ppunkMarshal; // [rsp+30h] [rbp+8h] BYREF
 
   *(_QWORD *)this = &Microsoft::WRL::FtmBase::`vftable';
-  v2 = (__int64 *)((char *)this + 24);
+  v2 = (RTL_SRWLOCK *)((char *)this + 24);
   *((_QWORD *)this + 3) = 0LL;
   ppunkMarshal = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppunkMarshal);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&ppunkMarshal);
   if ( CoCreateFreeThreadedMarshaler(0LL, &ppunkMarshal) >= 0 )
   {
     v3 = ppunkMarshal;
     QueryInterface = ppunkMarshal->lpVtbl->QueryInterface;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v2);
-    ((void (__fastcall *)(LPUNKNOWN, GUID *, __int64 *))QueryInterface)(
+    ((void (__fastcall *)(LPUNKNOWN, GUID *, RTL_SRWLOCK *))QueryInterface)(
       v3,
       &GUID_00000003_0000_0000_c000_000000000046,
       v2);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&ppunkMarshal);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&ppunkMarshal);
   return this;
 }

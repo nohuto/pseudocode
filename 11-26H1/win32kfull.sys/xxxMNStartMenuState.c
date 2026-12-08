@@ -170,7 +170,7 @@ LABEL_16:
   }
   **(_DWORD **)v32[0] = **(_DWORD **)v32[0] & 0xFFBFFFFF | (v28 ? 0x400000 : 0);
   Win32HM_LockIntoThread<0>((__int64)v7, (__int64)a1, &BugCheckParameter3);
-  xxxSendMessage(a1, 529LL, 0LL, 0LL);
+  xxxSendMessage((_SLIST_HEADER **)a1, 529LL, 0LL, 0LL);
   Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v29);
   v30 = v35;
   if ( !v35 || (unsigned int)xxxUnlockMenuStateInternal(v35, 0) )

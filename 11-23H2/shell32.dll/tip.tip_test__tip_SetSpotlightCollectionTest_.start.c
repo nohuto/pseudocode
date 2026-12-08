@@ -51,6 +51,6 @@ _OWORD *__fastcall tip::tip_test<_tip_SetSpotlightCollectionTest>::start(__int64
       std::_Ref_count_base::_Decref(v8);
     }
   }
-  tip::details::test_common_data<0>::start(*a1 + 8, a2);
+  tip::details::test_common_data<0>::start(*a1 + 8, (IID *)a2);
   return a2;
 }

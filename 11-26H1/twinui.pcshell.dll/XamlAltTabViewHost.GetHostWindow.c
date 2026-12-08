@@ -29,7 +29,7 @@ __int64 *__fastcall XamlAltTabViewHost::GetHostWindow(__int64 a1, __int64 *a2, _
   int v7; // eax
   int v8; // eax
   DWORD v9; // edx
-  __int64 *v10; // rax
+  struct IUnknown *v10; // rax
   const char *v11; // r9
   int v13[2]; // [rsp+20h] [rbp-E0h] BYREF
   __int128 v14; // [rsp+28h] [rbp-D8h] BYREF
@@ -86,13 +86,13 @@ __int64 *__fastcall XamlAltTabViewHost::GetHostWindow(__int64 a1, __int64 *a2, _
   }
   else
   {
-    v10 = (__int64 *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
-                       (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)v13,
-                       16,
-                       (const struct winrt::Windows::Foundation::Rect *)&v14);
+    v10 = (struct IUnknown *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
+                               (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)v13,
+                               16,
+                               (const struct winrt::Windows::Foundation::Rect *)&v14);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v5, v10);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v13);
-    if ( !LoadStringW(&_ImageBase, 0x5E9u, Buffer, 260) )
+    if ( !LoadStringW((HINSTANCE)&_ImageBase, 0x5E9u, Buffer, 260) )
     {
       wil::details::in1diag3::_Throw_GetLastError(
         retaddr,

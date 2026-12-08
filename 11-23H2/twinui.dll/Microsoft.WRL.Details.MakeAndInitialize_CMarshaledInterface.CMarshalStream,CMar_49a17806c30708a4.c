@@ -54,13 +54,13 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterfac
         __int64 *a1,
         const IID *a2,
         IUnknown **a3,
-        int *a4)
+        _FILETIME *a4)
 {
   void *v8; // rax
   __int64 v9; // rbx
   int v10; // edi
   __int64 v11; // rbx
-  int v12; // r9d
+  DWORD dwLowDateTime; // r9d
   IUnknown *v13; // r8
   void *v15; // [rsp+20h] [rbp-28h] BYREF
   __int64 v16; // [rsp+50h] [rbp+8h] BYREF
@@ -85,10 +85,10 @@ LABEL_5:
   *(_DWORD *)(v9 + 40) = 0;
   Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::Attach(&v16, v9);
   v11 = v16;
-  v12 = *a4;
+  dwLowDateTime = a4->dwLowDateTime;
   v13 = *a3;
   v15 = 0LL;
-  v10 = CMarshaledInterface::CMarshalStream::RuntimeClassInitialize(v16, a2, v13, v12);
+  v10 = CMarshaledInterface::CMarshalStream::RuntimeClassInitialize(v16, a2, v13, dwLowDateTime);
   if ( v10 < 0 )
   {
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v16);

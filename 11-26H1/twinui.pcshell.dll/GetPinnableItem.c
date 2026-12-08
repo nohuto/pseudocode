@@ -33,7 +33,7 @@ void **__fastcall GetPinnableItem(void **a1, __int128 *a2, _OWORD *a3)
   v12[0] = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a1;
   *(_OWORD *)&pvar.vt = *a3;
   v13 = *a2;
-  TryGetAppsFolderItem(v12, (SecondaryTileIdentifierHelpers **)&v13, (__int64)&pvar);
+  TryGetAppsFolderItem(v12, (SecondaryTileIdentifierHelpers **)&v13, &pvar);
   v5 = v12[0];
   if ( !v12[0] )
   {

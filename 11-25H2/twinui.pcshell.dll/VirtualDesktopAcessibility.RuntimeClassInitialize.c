@@ -45,7 +45,7 @@ LABEL_3:
   {
     v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
             (LPVOID *)(a1 + 224),
-            &_ImageBase,
+            (HMODULE)&_ImageBase,
             0x34BEu);
     if ( v10 < 0 )
     {

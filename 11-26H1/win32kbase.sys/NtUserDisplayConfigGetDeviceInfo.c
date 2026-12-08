@@ -53,36 +53,35 @@ __int64 __fastcall NtUserDisplayConfigGetDeviceInfo(unsigned int *Destination)
   unsigned int v29; // eax
   __int64 v30; // rdx
   __int64 v31; // rcx
-  __int64 v32; // r8
-  int v33; // r13d
-  __int64 v34; // r15
+  int v32; // r13d
+  __int64 v33; // r15
   __int64 UserSessionState; // rax
-  enum DISPLAYCONFIG_DEVICE_INFO_TYPE v36; // [rsp+30h] [rbp-A8h]
-  int v37; // [rsp+34h] [rbp-A4h]
-  int v38; // [rsp+38h] [rbp-A0h]
-  unsigned int v39; // [rsp+3Ch] [rbp-9Ch]
-  __int128 v40; // [rsp+80h] [rbp-58h] BYREF
-  __int64 v41; // [rsp+90h] [rbp-48h]
-  int v42; // [rsp+98h] [rbp-40h]
+  enum DISPLAYCONFIG_DEVICE_INFO_TYPE v35; // [rsp+30h] [rbp-A8h]
+  int v36; // [rsp+34h] [rbp-A4h]
+  int v37; // [rsp+38h] [rbp-A0h]
+  unsigned int v38; // [rsp+3Ch] [rbp-9Ch]
+  __int128 v39; // [rsp+80h] [rbp-58h] BYREF
+  __int64 v40; // [rsp+90h] [rbp-48h]
+  int v41; // [rsp+98h] [rbp-40h]
   int Source; // [rsp+E8h] [rbp+10h] BYREF
-  int v44; // [rsp+F0h] [rbp+18h] BYREF
+  int v43; // [rsp+F0h] [rbp+18h] BYREF
   volatile void *Address; // [rsp+F8h] [rbp+20h] BYREF
 
   v2 = 0LL;
   v3 = 0LL;
   Address = 0LL;
   LODWORD(v4) = 0;
-  v37 = 0;
-  v39 = 0;
-  v5 = 0;
   v36 = 0;
   v38 = 0;
+  v5 = 0;
+  v35 = 0;
+  v37 = 0;
   DeviceInfoInternal = 0;
-  v44 = 0;
+  v43 = 0;
   if ( !*(_DWORD *)(W32GetUserGdiSessionState(Destination) + 32) )
   {
     DeviceInfoInternal = -1073741823;
-    v44 = -1073741823;
+    v43 = -1073741823;
     goto LABEL_52;
   }
   ULongFromUser = RtlReadULongFromUser(Destination + 1);
@@ -100,8 +99,8 @@ __int64 __fastcall NtUserDisplayConfigGetDeviceInfo(unsigned int *Destination)
       RtlReadULongFromUser(Destination + 505);
       Source = 0;
       RtlCopyToUser(Destination + 504, &Source, 4uLL);
-      v44 = 0;
-      RtlCopyToUser(Destination + 505, &v44, 4uLL);
+      v43 = 0;
+      RtlCopyToUser(Destination + 505, &v43, 4uLL);
       LODWORD(Address) = 1144084230;
       RtlCopyToUser(Destination + 506, &Address, 4uLL);
     }
@@ -139,49 +138,49 @@ LABEL_11:
       }
       DeviceInfoInternal = -1073741801;
 LABEL_50:
-      v44 = DeviceInfoInternal;
+      v43 = DeviceInfoInternal;
 LABEL_51:
-      v5 = v36;
-      LODWORD(v4) = v37;
+      v5 = v35;
+      LODWORD(v4) = v36;
 LABEL_52:
-      if ( v38 )
+      if ( v37 )
       {
+        v39 = 0LL;
         v40 = 0LL;
-        v41 = 0LL;
-        v42 = 0;
-        DrvSampleDisplayState((__int64)&v40);
-        if ( v39 == (_DWORD)v40 && v5 == DWORD2(v40) )
+        v41 = 0;
+        DrvSampleDisplayState((__int64)&v39);
+        if ( v38 == (_DWORD)v39 && v5 == DWORD2(v39) )
         {
-          v33 = 1;
+          v32 = 1;
           v4 = (int)v4;
-          v34 = DeviceInfoInternal;
+          v33 = DeviceInfoInternal;
         }
         else
         {
-          v33 = 0;
+          v32 = 0;
           Source = 0;
           RtlCopyToUser(Destination + 506, &Source, 4uLL);
           v4 = (int)v4;
-          WdLogSingleEntry5(2LL, v39, (unsigned int)v36, (unsigned int)v40, DWORD2(v40), (int)v4);
+          WdLogSingleEntry5(2LL, v38, (unsigned int)v35, (unsigned int)v39, DWORD2(v39), (int)v4);
           WdLogGlobalForLineNumber = 2439;
-          v34 = DeviceInfoInternal;
+          v33 = DeviceInfoInternal;
           WdLogSingleEntry2(2LL, DeviceInfoInternal, (int)v4);
           WdLogGlobalForLineNumber = 2444;
         }
-        UserSessionState = W32GetUserSessionState(v31, v30, v32);
+        UserSessionState = W32GetUserSessionState(v31, v30);
         if ( *(_DWORD *)(UserSessionState + 58128) )
         {
-          WdLogSingleEntry2(2LL, v34, v4);
+          WdLogSingleEntry2(2LL, v33, v4);
           WdLogGlobalForLineNumber = 2474;
         }
-        else if ( v33 )
+        else if ( v32 )
         {
           *(_DWORD *)(UserSessionState + 58128) = 1;
-          DrvCreateLiveDumpWithWdLogs((unsigned int)DeviceInfoInternal, v37);
+          DrvCreateLiveDumpWithWdLogs((unsigned int)DeviceInfoInternal, v36);
         }
         else
         {
-          WdLogSingleEntry2(2LL, v34, v4);
+          WdLogSingleEntry2(2LL, v33, v4);
           WdLogGlobalForLineNumber = 2466;
         }
       }
@@ -195,12 +194,12 @@ LABEL_48:
   {
     goto LABEL_48;
   }
-  v39 = v2[504];
+  v38 = v2[504];
   v13 = v2[505];
-  v36 = v13;
+  v35 = v13;
   *((_QWORD *)v2 + 252) = 0LL;
   v15 = 1;
-  v38 = 1;
+  v37 = 1;
 LABEL_12:
   LOBYTE(Source) = DispConfigTypes::RequiresUserCritShared((DispConfigTypes *)v14, v13);
   if ( (_BYTE)Source )
@@ -212,14 +211,14 @@ LABEL_12:
     if ( *(_DWORD *)(W32GetUserGdiSessionState(v19) + 36) )
     {
       DeviceInfoInternal = -1073741823;
-      v44 = -1073741823;
+      v43 = -1073741823;
       goto LABEL_20;
     }
     if ( !(unsigned int)UserIsWddmConnectedSession(v28, v18, v20) )
     {
       DeviceInfoInternal = -1073741790;
     }
-    v44 = DeviceInfoInternal;
+    v43 = DeviceInfoInternal;
   }
   if ( DeviceInfoInternal >= 0 )
   {
@@ -229,12 +228,12 @@ LABEL_12:
     if ( !GetterTypeSize || v2[1] != GetterTypeSize )
     {
       DeviceInfoInternal = -1073741811;
-      v44 = -1073741811;
+      v43 = -1073741811;
     }
     if ( DeviceInfoInternal >= 0 )
     {
       DeviceInfoInternal = DrvDisplayConfigGetDeviceInfoInternal((struct DISPLAYCONFIG_DEVICE_INFO_HEADER *)v2, 1);
-      v44 = DeviceInfoInternal;
+      v43 = DeviceInfoInternal;
     }
   }
 LABEL_20:
@@ -242,19 +241,19 @@ LABEL_20:
   if ( DeviceInfoInternal < 0 && v15 )
   {
     v22 = v2[506];
-    v37 = v2[506];
+    v36 = v2[506];
   }
   if ( DeviceInfoInternal != -1073741789 )
   {
     if ( DeviceInfoInternal == -2147483643 )
     {
       DeviceInfoInternal = -1073741789;
-      v44 = -1073741789;
+      v43 = -1073741789;
     }
     else
     {
       DeviceInfoInternal = DeviceInfoTranslateStatusDefault(*v2, DeviceInfoInternal);
-      v44 = DeviceInfoInternal;
+      v43 = DeviceInfoInternal;
     }
   }
   if ( *v2 == -15 )

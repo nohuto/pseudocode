@@ -27,6 +27,7 @@
 
 __int64 __fastcall DxgkUnlock2(struct _D3DKMT_UNLOCK2 *a1)
 {
+  struct _D3DKMT_UNLOCK2 *v1; // r14
   __int64 v2; // rcx
   __int64 v3; // r8
   bool v4; // r15
@@ -80,7 +81,8 @@ __int64 __fastcall DxgkUnlock2(struct _D3DKMT_UNLOCK2 *a1)
   __int64 v53; // [rsp+118h] [rbp-50h]
   char v54; // [rsp+120h] [rbp-48h]
 
-  v4 = (unsigned __int8)PsGetCurrentThreadPreviousMode() == 1;
+  v1 = a1;
+  v4 = (unsigned __int8)PsGetCurrentThreadPreviousMode(a1) == 1;
   v39 = -1;
   v40 = 0LL;
   if ( (qword_1C013F870 & 2) != 0 )
@@ -149,17 +151,17 @@ LABEL_7:
   v11 = &v42;
   if ( v4 )
   {
-    if ( (unsigned __int64)a1 >= MmUserProbeAddress )
+    if ( (unsigned __int64)v1 >= MmUserProbeAddress )
     {
-      a1 = (struct _D3DKMT_UNLOCK2 *)MmUserProbeAddress;
+      v1 = (struct _D3DKMT_UNLOCK2 *)MmUserProbeAddress;
     }
-    v12 = *a1;
-    v42 = *a1;
+    v12 = *v1;
+    v42 = *v1;
   }
   else
   {
-    v11 = a1;
-    v12.hDevice = a1->hDevice;
+    v11 = v1;
+    v12.hDevice = v1->hDevice;
   }
   v43 = 0LL;
   DXGDEVICEBYHANDLE::DXGDEVICEBYHANDLE((DXGDEVICEBYHANDLE *)&v38, v12.hDevice, v10, &v43);

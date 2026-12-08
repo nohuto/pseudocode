@@ -25,7 +25,7 @@ __int64 __fastcall FullscreenCXHExperienceManagerBase::_UpdateShellHostWindowBan
   if ( *((_QWORD *)this + 41) )
   {
     ppvOut = 0LL;
-    v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v11);
+    v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v11);
     v5 = (unsigned int)IUnknown_QueryService(
                          *v4,
                          &GUID_ea149c36_d9b1_42c3_8f3e_be55df1a26d9,

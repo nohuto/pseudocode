@@ -14,7 +14,7 @@
 
 __int64 __fastcall DxgkDispMgrOperation(_OWORD *a1)
 {
-  ULONG64 v2; // rcx
+  _OWORD *v2; // rcx
   __int64 v3; // rsi
   NTSTATUS v4; // eax
   __int64 v5; // rdx
@@ -36,8 +36,8 @@ __int64 __fastcall DxgkDispMgrOperation(_OWORD *a1)
   PVOID v22; // [rsp+88h] [rbp+10h] BYREF
   PVOID Object; // [rsp+90h] [rbp+18h] BYREF
 
-  v2 = (ULONG64)(a1 + 2);
-  if ( v2 < (unsigned __int64)a1 || v2 > MmUserProbeAddress )
+  v2 = a1 + 2;
+  if ( v2 < a1 || (unsigned __int64)v2 > MmUserProbeAddress )
   {
     *(_BYTE *)MmUserProbeAddress = 0;
   }

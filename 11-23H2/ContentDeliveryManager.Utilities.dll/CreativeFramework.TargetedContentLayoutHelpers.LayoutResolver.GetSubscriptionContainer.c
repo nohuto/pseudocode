@@ -24,7 +24,7 @@ __int64 *__fastcall CreativeFramework::TargetedContentLayoutHelpers::LayoutResol
   const char *StringRawBuffer; // rax
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   __int64 v12; // [rsp+50h] [rbp+8h] BYREF
-  _QWORD *v13; // [rsp+58h] [rbp+10h]
+  __int64 *v13; // [rsp+58h] [rbp+10h]
   HSTRING v14; // [rsp+60h] [rbp+18h] BYREF
   __int64 v15; // [rsp+68h] [rbp+20h] BYREF
 
@@ -56,15 +56,15 @@ __int64 *__fastcall CreativeFramework::TargetedContentLayoutHelpers::LayoutResol
       v12 = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
     }
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v15);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v15);
   }
   catch ( ... )
   {
     StringRawBuffer = (const char *)WindowsGetStringRawBuffer(v14, 0LL);
     wil::details::in1diag3::Log_CaughtExceptionMsg(
       retaddr,
-      (void *)0x135,
-      (unsigned int)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\targetedcontentlayoutresolver\\layoutresolver.cpp",
+      (unsigned __int16 *)0x135,
+      (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\targetedcontentlayoutresolver\\layoutresolver.cpp",
       "Content ID: %ls",
       StringRawBuffer);
     return v13;

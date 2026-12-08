@@ -200,7 +200,7 @@ int PopAccountCbEnergyChange()
         v89 = dword_140F11434;
         v97 = v4;
         v108 = &v89;
-        if ( (dword_140F11460 & 1) == 0 )
+        if ( (qword_140F11460 & 1) == 0 )
         {
           v16 = "DC Power";
         }
@@ -263,7 +263,7 @@ int PopAccountCbEnergyChange()
         tlgCreate1Sz_char((__int64)v119, v43);
         if ( dword_140F114A0 )
         {
-          v45 = (((unsigned int)dword_140F114A0 >> 1) + 100 * dword_140F11464) / dword_140F114A0;
+          v45 = (((unsigned int)dword_140F114A0 >> 1) + 100 * HIDWORD(qword_140F11460)) / dword_140F114A0;
         }
         else
         {
@@ -274,7 +274,7 @@ int PopAccountCbEnergyChange()
         v121 = v44;
         if ( dword_140F114A0 )
         {
-          v46 = 100000 * (unsigned __int64)(unsigned int)dword_140F11464 / (unsigned int)dword_140F114A0;
+          v46 = 100000 * (unsigned __int64)HIDWORD(qword_140F11460) / (unsigned int)dword_140F114A0;
         }
         else
         {
@@ -284,7 +284,7 @@ int PopAccountCbEnergyChange()
         v47 = (unsigned __int8 *)byte_14004ECE1;
         v93 = dword_140F114A0;
         v122 = &v91;
-        v92 = dword_140F11464;
+        v92 = HIDWORD(qword_140F11460);
         v124 = &v92;
         v126 = &v93;
         v94 = dword_140F11468;
@@ -335,7 +335,7 @@ LABEL_80:
       v95 = dword_140F11434;
       v96 = v4;
       v108 = &v95;
-      if ( (dword_140F11460 & 1) == 0 )
+      if ( (qword_140F11460 & 1) == 0 )
       {
         v59 = "DC Power";
       }
@@ -392,7 +392,7 @@ LABEL_80:
       tlgCreate1Sz_char((__int64)v118, v84);
       if ( dword_140F114A0 )
       {
-        v85 = (((unsigned int)dword_140F114A0 >> 1) + 100 * dword_140F11464) / dword_140F114A0;
+        v85 = (((unsigned int)dword_140F114A0 >> 1) + 100 * HIDWORD(qword_140F11460)) / dword_140F114A0;
       }
       else
       {
@@ -403,7 +403,7 @@ LABEL_80:
       v119[1] = v44;
       if ( dword_140F114A0 )
       {
-        v86 = 100000 * (unsigned __int64)(unsigned int)dword_140F11464 / (unsigned int)dword_140F114A0;
+        v86 = 100000 * (unsigned __int64)HIDWORD(qword_140F11460) / (unsigned int)dword_140F114A0;
       }
       else
       {
@@ -413,7 +413,7 @@ LABEL_80:
       v47 = (unsigned __int8 *)&dword_14004F1B4;
       v121 = v44;
       v120 = &v93;
-      v92 = dword_140F11464;
+      v92 = HIDWORD(qword_140F11460);
       v122 = &v92;
       v124 = &v91;
       v90 = dword_140F11468;

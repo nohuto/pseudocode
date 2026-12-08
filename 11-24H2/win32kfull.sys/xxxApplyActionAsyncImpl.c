@@ -154,7 +154,16 @@ char __fastcall xxxApplyActionAsyncImpl(struct tagWND *a1, struct CMonitorTopolo
         {
           DesktopRecalc::SetLastInterceptedTopology(a1, (struct tagWND *)v5, v8);
         }
-        xxxSendTransformableMessageTimeout(a1, 0x346u, 0, 0, 0LL, 1, 1);
+        xxxSendTransformableMessageTimeout(
+          (const struct tagTHREADINFO **)a1,
+          838LL,
+          0LL,
+          (ULONG_PTR *)a3,
+          0,
+          0,
+          0LL,
+          1u,
+          1);
         return 1;
       }
       kinds = a3->kinds;

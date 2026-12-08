@@ -21,7 +21,7 @@ __int64 __fastcall _SaveImageWithWIC(
         const unsigned __int16 *a4,
         struct IStream *a5)
 {
-  const struct _GUID *v5; // rdi
+  struct IStream *v5; // rdi
   int Instance; // ebx
   __int64 *v9; // rbx
   __int64 *ppstm; // rbx
@@ -31,7 +31,7 @@ __int64 __fastcall _SaveImageWithWIC(
   __int64 v15; // [rsp+88h] [rbp+48h] BYREF
 
   v14 = a3;
-  v5 = (const struct _GUID *)a5;
+  v5 = a5;
   if ( a4 || a5 )
   {
     Instance = 0;
@@ -68,7 +68,7 @@ __int64 __fastcall _SaveImageWithWIC(
                  v9);
     if ( Instance >= 0 )
     {
-      v14 = v5;
+      v14 = (const struct _GUID *)v5;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v14);
       if ( v14
         || (ppstm = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(

@@ -99,7 +99,7 @@ NTSTATUS NtCreateJobObject(PHANDLE JobHandle, ACCESS_MASK DesiredAccess, PCOBJEC
     v9[44].Header.SignalState = 10;
     v9[24].Header.SignalState = 5;
     ExInitializeFastResource((ULONG_PTR)&v9[2].Header.WaitListHead, 1uLL);
-    PspLockJobListExclusive((__int64)CurrentThread, v10, v11, v12);
+    PspLockJobListExclusive(CurrentThread, v10, v11, v12);
     v13 = (struct _LIST_ENTRY *)qword_140FD90B0;
     if ( *(__int64 **)qword_140FD90B0 != &PspJobList )
     {
@@ -109,7 +109,7 @@ NTSTATUS NtCreateJobObject(PHANDLE JobHandle, ACCESS_MASK DesiredAccess, PCOBJEC
     v9[1].Header.WaitListHead.Flink = v13;
     v13->Flink = (struct _LIST_ENTRY *)&v9[1];
     qword_140FD90B0 = (__int64)&v9[1];
-    PspUnlockJobListExclusive((__int64)CurrentThread);
+    PspUnlockJobListExclusive(CurrentThread);
     v9[45].Header.SignalState = 5;
     LODWORD(v9[45].Header.WaitListHead.Flink) = 5;
     HIDWORD(v9[45].Header.WaitListHead.Flink) = 8;

@@ -33,7 +33,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHos
   __int64 v13; // r8
   __int64 v14; // rax
   __int64 v15; // rbx
-  __int64 v17; // [rsp+30h] [rbp-78h] BYREF
+  struct tagRECT v17; // [rsp+30h] [rbp-78h] BYREF
   float v18; // [rsp+40h] [rbp-68h] BYREF
   unsigned __int8 *v19; // [rsp+48h] [rbp-60h]
   __int64 v20; // [rsp+B8h] [rbp+10h] BYREF

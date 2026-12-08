@@ -12,8 +12,8 @@ struct PFF *__fastcall vUnlinkEudcRFONTsWorker(_QWORD *a1, struct PFF *a2)
   char *v4; // rsi
   char *i; // rbx
   __int64 j; // rbp
-  __int64 *v7; // rcx
-  __int64 v8; // rax
+  _LIST_ENTRY *v7; // rcx
+  _LIST_ENTRY *Blink; // rax
   struct PFF *result; // rax
   struct PFF *v10; // rdi
 
@@ -32,11 +32,11 @@ struct PFF *__fastcall vUnlinkEudcRFONTsWorker(_QWORD *a1, struct PFF *a2)
       {
         for ( j = 0LL; (unsigned int)j < *((_DWORD *)i + 90); j = (unsigned int)(j + 1) )
         {
-          v7 = (__int64 *)(*((_QWORD *)i + 33) + 8 * j);
-          if ( *v7 )
+          v7 = (_LIST_ENTRY *)(*((_QWORD *)i + 33) + 8 * j);
+          if ( v7->Flink )
           {
-            v8 = *(_QWORD *)(*v7 + 120);
-            if ( v8 == *a1 || v8 == a1[1] )
+            Blink = v7->Flink[7].Blink;
+            if ( Blink == (_LIST_ENTRY *)*a1 || Blink == (_LIST_ENTRY *)a1[1] )
             {
               vMakeInactiveHelper(v7);
             }

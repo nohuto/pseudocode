@@ -24,7 +24,7 @@ NTSTATUS __fastcall IopConnectLineBasedInterrupt(
   NTSTATUS result; // eax
   char *v9; // r8
   __int64 v10; // r9
-  int v11; // ebx
+  NTSTATUS v11; // ebx
   char v12; // r12
   _QWORD *Pool2; // rax
   unsigned int v14; // r13d
@@ -109,7 +109,7 @@ NTSTATUS __fastcall IopConnectLineBasedInterrupt(
         if ( a6 < v26 )
         {
 LABEL_6:
-          v11 = -1073741811;
+          v11 = STATUS_INVALID_PARAMETER;
 LABEL_7:
           ExFreePoolWithTag(v24, 0);
           if ( v11 < 0 && v6 )
@@ -158,7 +158,7 @@ LABEL_7:
             v38 = v18;
             v40 = *(_QWORD *)&v24[v15 + 22];
             v39 = v19;
-            v11 = IopConnectInterrupt(&v6[v7 + 37], (ULONG_PTR)a1, a3, 0LL, a4, 0, a5, v12, 1, v31, (__int64)&v33);
+            v11 = IopConnectInterrupt(&v6[v7 + 37], a1, a3, 0LL, a4, 0, a5, v12, 1, v31, (__int64)&v33);
             if ( v11 < 0 )
             {
               goto LABEL_7;
@@ -195,7 +195,7 @@ LABEL_7:
       }
       else
       {
-        v11 = -1073741670;
+        v11 = STATUS_INSUFFICIENT_RESOURCES;
       }
       goto LABEL_7;
     }

@@ -235,13 +235,13 @@
 
 struct DXGTHREAD *DXGTHREAD::GetCurrent(void)
 {
-  __int64 v0; // rdi
+  struct DXGTHREAD *v0; // rdi
   struct DXGTHREAD *result; // rax
   char *v2; // rax
   ReferenceCounted *v3; // rdi
   int v4; // eax
   __int64 v5; // rbx
-  __int64 v6; // [rsp+60h] [rbp+8h] BYREF
+  struct DXGTHREAD *v6; // [rsp+60h] [rbp+8h] BYREF
 
   v6 = 0LL;
   if ( (int)PsTlsGetValue(g_DxgkThreadTlsId, (__int64)&v6) < 0 )
@@ -251,7 +251,7 @@ struct DXGTHREAD *DXGTHREAD::GetCurrent(void)
   v0 = v6;
   if ( v6 )
   {
-    return (struct DXGTHREAD *)v0;
+    return v0;
   }
   v2 = (char *)ExAllocateFromLookasideListEx(&g_DxgkThreadLookasideList);
   v3 = (ReferenceCounted *)v2;

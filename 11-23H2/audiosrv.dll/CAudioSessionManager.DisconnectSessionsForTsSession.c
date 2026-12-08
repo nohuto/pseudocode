@@ -41,16 +41,11 @@ __int64 __fastcall CAudioSessionManager::DisconnectSessionsForTsSession(
   struct CAudioSession *v22; // [rsp+A0h] [rbp+30h] BYREF
   void *v23; // [rsp+B8h] [rbp+48h] BYREF
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x23u,
-      (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids,
-      a2,
-      a3);
+    WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0x23u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, a2, a3);
   }
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 8));
   v22 = (CAudioSessionManager *)((char *)this + 8);

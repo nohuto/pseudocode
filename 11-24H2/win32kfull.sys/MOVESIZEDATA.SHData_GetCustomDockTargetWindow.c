@@ -13,7 +13,7 @@ struct tagWND *__fastcall MOVESIZEDATA::SHData_GetCustomDockTargetWindow(MOVESIZ
 {
   __int64 v3; // rcx
   __int64 v5; // rcx
-  __int64 v6; // rbp
+  struct tagWND *v6; // rbp
   char v7; // di
   char v8; // si
   __int64 v9; // rbx
@@ -25,7 +25,7 @@ struct tagWND *__fastcall MOVESIZEDATA::SHData_GetCustomDockTargetWindow(MOVESIZ
     return 0LL;
   }
   LOBYTE(a2) = 1;
-  v6 = HMValidateHandleNoSecure(v3, a2);
+  v6 = (struct tagWND *)HMValidateHandleNoSecure(v3, a2);
   v7 = 0;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
@@ -52,5 +52,5 @@ struct tagWND *__fastcall MOVESIZEDATA::SHData_GetCustomDockTargetWindow(MOVESIZ
       v9,
       v6);
   }
-  return (struct tagWND *)v6;
+  return v6;
 }

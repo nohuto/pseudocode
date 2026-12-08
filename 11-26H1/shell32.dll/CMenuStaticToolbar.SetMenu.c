@@ -31,7 +31,7 @@ __int64 __fastcall CMenuStaticToolbar::SetMenu(CMenuStaticToolbar *this, HMENU a
     CMenuToolbarBase::EmptyToolbar(this);
     *(_DWORD *)(*((_QWORD *)this + 5) + 336LL) &= ~0x10u;
     IUnknown_SetSite(*(IUnknown **)(*((_QWORD *)this + 5) + 312LL), 0LL);
-    SafeRelease<IUpdatableItemSet>((__int64 *)(*((_QWORD *)this + 5) + 312LL));
+    SafeRelease<IUpdatableItemSet>((IUnknown *)(*((_QWORD *)this + 5) + 312LL));
     if ( (*((_DWORD *)this + 30) & 0x1000) != 0 )
     {
       CMenuStaticToolbar::_FillToolbar(this);

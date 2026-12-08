@@ -97,7 +97,7 @@ __int64 __fastcall CEndpointCharacteristicsCache::GetEndpointCharacteristics(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x1493,
-                           (unsigned int)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
+                           (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
                            v14);
   }
   return result;

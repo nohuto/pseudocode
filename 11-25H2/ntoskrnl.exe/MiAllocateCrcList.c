@@ -13,7 +13,7 @@ PVOID __fastcall MiAllocateCrcList(__int64 *a1, char a2, ULONG_PTR *a3)
 {
   _QWORD *v3; // rbp
   __int64 v5; // rbx
-  unsigned __int64 v7; // rsi
+  ULONG_PTR v7; // rsi
   unsigned __int64 PrivatePageCount; // rax
   unsigned __int64 v9; // rcx
   _QWORD *v10; // rax

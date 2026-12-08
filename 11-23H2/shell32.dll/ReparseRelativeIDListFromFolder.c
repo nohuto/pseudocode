@@ -14,12 +14,12 @@
 __int64 __fastcall ReparseRelativeIDListFromFolder(
         __int64 (__fastcall ***a1)(_QWORD, GUID *, IUnknown **),
         _WORD *a2,
-        __int64 a3,
+        struct IShellItem *a3,
         char a4,
         __int64 a5,
         void **a6)
 {
-  __int64 (__fastcall *v10)(__int64, _QWORD, const GUID *, GUID *); // rbx
+  HRESULT (__stdcall *BindToHandler)(IShellItem *, IBindCtx *, const GUID *const, const IID *const, void **); // rbx
   int Item; // eax
   unsigned int v12; // ebx
   __int64 v13; // rdx
@@ -28,9 +28,13 @@ __int64 __fastcall ReparseRelativeIDListFromFolder(
 
   *a6 = 0LL;
   *(_QWORD *)v15 = 0LL;
-  v10 = *(__int64 (__fastcall **)(__int64, _QWORD, const GUID *, GUID *))(*(_QWORD *)a3 + 24LL);
+  BindToHandler = a3->lpVtbl->BindToHandler;
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)v15);
-  Item = v10(a3, 0LL, &BHID_SFObject, &GUID_000214e6_0000_0000_c000_000000000046);
+  Item = ((__int64 (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *))BindToHandler)(
+           a3,
+           0LL,
+           &BHID_SFObject,
+           &GUID_000214e6_0000_0000_c000_000000000046);
   v12 = Item;
   if ( Item >= 0 )
   {

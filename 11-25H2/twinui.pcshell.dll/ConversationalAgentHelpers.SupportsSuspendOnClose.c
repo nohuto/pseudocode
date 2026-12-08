@@ -24,15 +24,15 @@ char __fastcall ConversationalAgentHelpers::SupportsSuspendOnClose(
   __int64 *v5; // rax
   char v6; // bl
   volatile signed __int32 *v8[2]; // [rsp+20h] [rbp-50h] BYREF
-  __int64 *v9; // [rsp+30h] [rbp-40h] BYREF
+  struct IUnknown *v9; // [rsp+30h] [rbp-40h] BYREF
   int v10; // [rsp+38h] [rbp-38h]
   _QWORD v11[2]; // [rsp+40h] [rbp-30h] BYREF
   _DWORD *v12; // [rsp+50h] [rbp-20h] BYREF
   _DWORD v13[4]; // [rsp+58h] [rbp-18h] BYREF
   const wchar_t *v14; // [rsp+68h] [rbp-8h]
   unsigned int v15; // [rsp+A8h] [rbp+38h] BYREF
-  __int64 v16; // [rsp+B0h] [rbp+40h] BYREF
-  __int64 v17; // [rsp+B8h] [rbp+48h] BYREF
+  struct IUnknown v16; // [rsp+B0h] [rbp+40h] BYREF
+  RTL_SRWLOCK v17; // [rsp+B8h] [rbp+48h] BYREF
 
   v15 = 1;
   if ( aComMicrosoftWi_3[67] )
@@ -86,9 +86,9 @@ char __fastcall ConversationalAgentHelpers::SupportsSuspendOnClose(
     }
     v10 = ++v3;
   }
-  if ( v16 )
+  if ( v16.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
   }
   return 0;
 }

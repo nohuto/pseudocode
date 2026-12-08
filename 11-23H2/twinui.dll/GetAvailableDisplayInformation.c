@@ -36,7 +36,7 @@ __int64 __fastcall GetAvailableDisplayInformation(bool *a1, bool *a2, bool *a3, 
       v14 = g_pfn_DSA_Create(32, 3);
       if ( v14 || (DisplayConfigPathAndModeInfo = ResultFromKnownLastError(), DisplayConfigPathAndModeInfo >= 0) )
       {
-        DisplayConfigPathAndModeInfo = _BuildDisplayIndex((__int64)v15, v9, v12, &v14);
+        DisplayConfigPathAndModeInfo = _BuildDisplayIndex(v15, v9, v12, &v14);
       }
     }
   }

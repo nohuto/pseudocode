@@ -50,7 +50,7 @@ __int64 __fastcall lambda_cdce16f825702c0a1c57b181431f22d2_::operator()(__int64 
   __int64 v20; // [rsp+40h] [rbp-1E8h] BYREF
   __int64 v21; // [rsp+48h] [rbp-1E0h] BYREF
   struct IInspectable *v22; // [rsp+50h] [rbp-1D8h] BYREF
-  __int64 v23; // [rsp+58h] [rbp-1D0h] BYREF
+  RTL_SRWLOCK v23; // [rsp+58h] [rbp-1D0h] BYREF
   _OWORD v24[3]; // [rsp+60h] [rbp-1C8h] BYREF
   __int64 v25; // [rsp+90h] [rbp-198h]
   int v26; // [rsp+98h] [rbp-190h]
@@ -149,7 +149,7 @@ __int64 __fastcall lambda_cdce16f825702c0a1c57b181431f22d2_::operator()(__int64 
     &v23);
   v8 = winrt::hstring::c_str((winrt::hstring *)(a1 + 320));
   v11 = (int)ActivateApplicationForExperienceWithPropertySet((__int64)v8, v10, *v9, 0LL, v7, 1, 0LL);
-  if ( v23 )
+  if ( v23.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v23);
   }

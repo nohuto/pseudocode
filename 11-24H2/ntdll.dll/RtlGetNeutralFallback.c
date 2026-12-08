@@ -21,7 +21,7 @@ __int64 __fastcall RtlGetNeutralFallback(__int64 a1, wchar_t *a2, _UNICODE_STRIN
   __int64 v10; // rbx
   int v11; // edi
   __int64 i; // rbp
-  const wchar_t *v13; // rcx
+  wchar_t *v13; // rcx
   int j; // ecx
   _WORD *v15; // rax
   __int64 v16; // rdx
@@ -69,7 +69,7 @@ __int64 __fastcall RtlGetNeutralFallback(__int64 a1, wchar_t *a2, _UNICODE_STRIN
               v9 = *(_QWORD *)&String.Length;
               goto LABEL_42;
             }
-            v13 = (const wchar_t *)(*(_QWORD *)(v10 + 24) + 2LL * *(__int16 *)(*(_QWORD *)(v10 + 16) + i));
+            v13 = (wchar_t *)(*(_QWORD *)(v10 + 24) + 2LL * *(__int16 *)(*(_QWORD *)(v10 + 16) + i));
             if ( v13 == a2 || !wcsicmp(v13, a2) )
             {
               break;

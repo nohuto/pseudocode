@@ -22,7 +22,7 @@ __int64 __fastcall MiInsertRegistryPageInModifiedList(__int64 a1, __int64 a2)
   _DWORD *SubsectionFromPte; // rax
   __int64 v10; // rax
   __int64 v11; // rax
-  unsigned int v12; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+58h] [rbp+10h] BYREF
 
   result = MiMakeDemandZeroPte(4);
   v5 = result;
@@ -31,7 +31,7 @@ __int64 __fastcall MiInsertRegistryPageInModifiedList(__int64 a1, __int64 a2)
     while ( 1 )
     {
       v7 = 48 * a1 - 0x220000000000LL;
-      v12 = 0;
+      v12.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
       {
         do

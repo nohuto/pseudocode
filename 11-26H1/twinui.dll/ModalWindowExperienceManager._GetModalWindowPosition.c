@@ -48,7 +48,7 @@ __int64 __fastcall ModalWindowExperienceManager::_GetModalWindowPosition(
   struct tagSIZE v31; // [rsp+48h] [rbp-41h] BYREF
   __int64 v32; // [rsp+50h] [rbp-39h] BYREF
   struct Windows::Internal::Shell::ModalExperience::IModalExperienceDefaultOptions *v33; // [rsp+58h] [rbp-31h] BYREF
-  tagRECT *v34; // [rsp+60h] [rbp-29h]
+  struct tagRECT *v34; // [rsp+60h] [rbp-29h]
   tagRECT Rect; // [rsp+68h] [rbp-21h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+78h] [rbp-11h] BYREF
   HSTRING string; // [rsp+90h] [rbp+7h] BYREF

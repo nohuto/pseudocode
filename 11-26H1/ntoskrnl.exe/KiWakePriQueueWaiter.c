@@ -15,10 +15,10 @@
  *     KiSetPriorityThread
  */
 
-__int64 __fastcall KiWakePriQueueWaiter(__int64 a1, __int64 a2, __int64 a3, int a4)
+__int64 __fastcall KiWakePriQueueWaiter(struct _KPRCB *a1, __int64 a2, __int64 a3, int a4)
 {
   __int64 *v4; // rsi
-  __int64 *v5; // r12
+  __int64 v5; // r12
   ULONG_PTR v7; // r15
   __int64 *v8; // r14
   __int64 **v9; // rax
@@ -57,11 +57,11 @@ __int64 __fastcall KiWakePriQueueWaiter(__int64 a1, __int64 a2, __int64 a3, int 
   char v43; // al
   unsigned int v44; // r8d
   int v45; // edx
-  __int64 *v46; // [rsp+30h] [rbp-48h]
+  __int64 v46; // [rsp+30h] [rbp-48h]
 
   v4 = *(__int64 **)(a2 + 8);
-  v5 = (__int64 *)(a2 + 8);
-  v46 = (__int64 *)(a2 + 8);
+  v5 = a2 + 8;
+  v46 = a2 + 8;
   v7 = a4;
   do
   {
@@ -142,8 +142,8 @@ __int64 __fastcall KiWakePriQueueWaiter(__int64 a1, __int64 a2, __int64 a3, int 
           }
         }
         *(_BYTE *)(v12 + 388) = 7;
-        *(_QWORD *)(v12 + 216) = *(_QWORD *)(a1 + 11656);
-        *(_QWORD *)(a1 + 11656) = v12 + 216;
+        *(_QWORD *)(v12 + 216) = a1->DeferredReadyListHead.Next;
+        a1->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)(v12 + 216);
         *(_QWORD *)(v12 + 200) = a3;
         v5 = v46;
         *(_QWORD *)(v12 + 976) = 0LL;
@@ -338,7 +338,7 @@ LABEL_55:
             _interlockedbittestandreset((volatile signed __int32 *)(v12 + 120), 5u);
           }
           *(_QWORD *)(v12 + 32) = v29 + v32;
-          KiSetPriorityThread(v12, 0LL, v40);
+          KiSetPriorityThread((struct _KTHREAD *)v12, 0LL, v40);
         }
         goto LABEL_50;
       }
@@ -368,6 +368,6 @@ LABEL_50:
     }
     v4 = v8;
   }
-  while ( v8 != v5 );
+  while ( v8 != (__int64 *)v5 );
   return v10;
 }

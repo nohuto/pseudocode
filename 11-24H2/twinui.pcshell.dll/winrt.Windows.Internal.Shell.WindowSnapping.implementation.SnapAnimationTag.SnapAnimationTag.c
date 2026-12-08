@@ -29,7 +29,7 @@ winrt::Windows::Internal::Shell::WindowSnapping::implementation::SnapAnimationTa
   *((_QWORD *)this + 3) = v7;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)this + 4,
-    (__int64)a4);
+    (struct IInspectable *)a4);
   v8 = *((float *)a3 + 1) + *((float *)a3 + 3);
   v9 = *(float *)a3 + *((float *)a3 + 2);
   v10 = (int)*((float *)a3 + 1);

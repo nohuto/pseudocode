@@ -10,11 +10,11 @@
  *     ObReferenceObjectByName
  */
 
-__int64 __fastcall IopGetDriverPathInformation(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall IopGetDriverPathInformation(struct _FILE_OBJECT *a1, __int64 a2, int a3)
 {
   __int64 result; // rax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
+  PVPB Vpb; // rdx
+  __int64 DeviceObject; // rcx
   KIRQL v8; // r8
   _WORD v9[2]; // [rsp+40h] [rbp-18h] BYREF
   int v10; // [rsp+44h] [rbp-14h]
@@ -34,14 +34,14 @@ __int64 __fastcall IopGetDriverPathInformation(__int64 a1, __int64 a2, int a3)
   if ( (int)result >= 0 )
   {
     KeAcquireQueuedSpinLock(0xAuLL);
-    v6 = *(_QWORD *)(a1 + 16);
-    if ( v6 && (v7 = *(_QWORD *)(v6 + 8)) != 0 && IopVerifyDriverObjectOnStack(v7) )
+    Vpb = a1->Vpb;
+    if ( Vpb && (DeviceObject = (__int64)Vpb->DeviceObject) != 0 && IopVerifyDriverObjectOnStack(DeviceObject) )
     {
       *(_BYTE *)a2 = 1;
     }
     else
     {
-      *(_BYTE *)a2 = IopVerifyDriverObjectOnStack(*(_QWORD *)(a1 + 8));
+      *(_BYTE *)a2 = IopVerifyDriverObjectOnStack((__int64)a1->DeviceObject);
     }
     KeReleaseQueuedSpinLock(0xAuLL, v8);
     ObfDereferenceObjectWithTag(Object, 'tlfD');

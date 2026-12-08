@@ -76,8 +76,8 @@ void __fastcall PiSwCompleteCreate(_QWORD *SiloContext)
   __int64 v45; // [rsp+80h] [rbp-80h]
   PVOID P[2]; // [rsp+88h] [rbp-78h] BYREF
   UNICODE_STRING DestinationString; // [rsp+98h] [rbp-68h] BYREF
-  __int128 v48; // [rsp+A8h] [rbp-58h] BYREF
-  __int128 v49; // [rsp+B8h] [rbp-48h]
+  _GUID fmtid; // [rsp+A8h] [rbp-58h] BYREF
+  __int128 pid; // [rsp+B8h] [rbp-48h]
   __int128 v50; // [rsp+C8h] [rbp-38h]
   GUID InterfaceClassGuid; // [rsp+D8h] [rbp-28h] BYREF
   WCHAR v52[264]; // [rsp+F0h] [rbp-10h] BYREF
@@ -97,8 +97,8 @@ void __fastcall PiSwCompleteCreate(_QWORD *SiloContext)
   DestinationString = 0LL;
   v37 = 0;
   *(_OWORD *)P = 0LL;
-  v48 = 0LL;
-  v49 = 0LL;
+  fmtid = 0LL;
+  pid = 0LL;
   v50 = 0LL;
   PiSwLock();
   v7 = (__int64 *)SiloContext[8];
@@ -190,9 +190,9 @@ LABEL_16:
         }
       }
       v37 = *(_DWORD *)(v8 + 164);
-      v49 = 0x19uLL;
+      pid = DEVPKEY_Device_CreatorProcessId.pid;
       *((_QWORD *)&v50 + 1) = &v37;
-      v48 = DEVPKEY_Device_CreatorProcessId;
+      fmtid = DEVPKEY_Device_CreatorProcessId.fmtid;
       *(_QWORD *)&v50 = 0x400000007LL;
       PWSTR = PnpCopyDevPropertyArray(*(_DWORD *)(v8 + 176), *(_QWORD *)(v8 + 168), v15, &v34, (PVOID *)&v39);
       if ( PWSTR >= 0 )
@@ -230,7 +230,7 @@ LABEL_17:
   KeLeaveCriticalRegion();
   if ( PWSTR >= 0 )
   {
-    if ( !*((_QWORD *)&v50 + 1) || (PWSTR = PiSwPropertySet(v10[1], 1u, (__int64)&v48, 1u), PWSTR >= 0) )
+    if ( !*((_QWORD *)&v50 + 1) || (PWSTR = PiSwPropertySet(v10[1], 1u, (__int64)&fmtid, 1u), PWSTR >= 0) )
     {
       if ( !v3 || (PWSTR = PiSwPropertySet(v10[1], 1u, (__int64)v3, v4), PWSTR >= 0) )
       {
@@ -240,7 +240,7 @@ LABEL_17:
           v24 = (struct _DEVICE_OBJECT *)Object;
           do
           {
-            PWSTR = CmGetDeviceInterfaceClassGuid(v18, *((const WCHAR **)v23 + 2), (__int64)&InterfaceClassGuid);
+            PWSTR = CmGetDeviceInterfaceClassGuid(v18, *((const WCHAR **)v23 + 2), &InterfaceClassGuid);
             if ( PWSTR < 0 )
             {
               break;

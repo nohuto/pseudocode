@@ -19,30 +19,27 @@ __int64 __fastcall DxgkEngQueryWin32Info(struct _DXGK_QUERY_WIN32_INFO *a1, __in
   __int64 v10; // r8
   __int64 result; // rax
   __int64 (*v12)(void); // rax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 (__fastcall *v17)(struct _DXGK_QUERY_WIN32_INFO *); // rax
-  _DWORD *v18; // rsi
-  __int64 v19; // rcx
+  __int64 v13; // rcx
+  __int64 (__fastcall *v14)(struct _DXGK_QUERY_WIN32_INFO *); // rax
+  _DWORD *v15; // rsi
+  __int64 v16; // rcx
 
   v5 = 0;
   v6 = *(unsigned int *)a1;
   if ( !(_DWORD)v6 )
   {
-    v18 = (_DWORD *)*((_QWORD *)a1 + 1);
+    v15 = (_DWORD *)*((_QWORD *)a1 + 1);
     if ( *((_DWORD *)a1 + 1) != 4 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 1360;
     }
-    v19 = *(_QWORD *)(W32GetSessionState(v6) + 88);
-    if ( *(_DWORD *)(v19 + 1124) )
+    v16 = *(_QWORD *)(W32GetSessionState(v6) + 88);
+    if ( *(_DWORD *)(v16 + 1124) )
     {
-      v5 = *(unsigned __int16 *)(*(_QWORD *)(W32GetSessionState(v19) + 88) + 1080LL);
+      v5 = *(unsigned __int16 *)(*(_QWORD *)(W32GetSessionState(v16) + 88) + 1080LL);
     }
-    *v18 = v5;
+    *v15 = v5;
     return 0LL;
   }
   v7 = (unsigned int)(v6 - 2);
@@ -71,7 +68,7 @@ __int64 __fastcall DxgkEngQueryWin32Info(struct _DXGK_QUERY_WIN32_INFO *a1, __in
     }
     return 3221225485LL;
   }
-  v12 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v7, a2, a3, a4) + 24) + 432LL);
+  v12 = *(__int64 (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v7) + 24) + 432LL);
   if ( !v12 )
   {
     return 3221225659LL;
@@ -79,16 +76,11 @@ __int64 __fastcall DxgkEngQueryWin32Info(struct _DXGK_QUERY_WIN32_INFO *a1, __in
   result = v12();
   if ( (int)result >= 0 )
   {
-    v17 = *(__int64 (__fastcall **)(struct _DXGK_QUERY_WIN32_INFO *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(
-                                                                                    v14,
-                                                                                    v13,
-                                                                                    v15,
-                                                                                    v16)
-                                                                                + 24)
+    v14 = *(__int64 (__fastcall **)(struct _DXGK_QUERY_WIN32_INFO *))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v13) + 24)
                                                                     + 440LL);
-    if ( v17 )
+    if ( v14 )
     {
-      return v17(a1);
+      return v14(a1);
     }
     return 3221225659LL;
   }

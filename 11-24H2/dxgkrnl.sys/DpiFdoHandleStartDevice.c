@@ -279,9 +279,7 @@ LABEL_49:
 LABEL_51:
   v51 = 0;
   v32 = 0;
-  if ( *((_BYTE *)DeviceExtension + 2716)
-    || (int)DpiFdoIsMdmDeviceAndOwnsMux((__int64)DeviceObject, &v51, &v32) < 0
-    || !v51 )
+  if ( *((_BYTE *)DeviceExtension + 2716) || (int)DpiFdoIsMdmDeviceAndOwnsMux(DeviceObject, &v51, &v32) < 0 || !v51 )
   {
     if ( qword_14016C278 )
     {

@@ -11,7 +11,7 @@ ULONG __fastcall CUser::SetElevatedToken(CUser *this)
   void *v2; // rcx
   NTSTATUS v3; // eax
   NTSTATUS v4; // ebx
-  CMachine *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned __int16 v7; // dx
   int TokenInformation; // [rsp+40h] [rbp+8h] BYREF
   ULONG ReturnLength; // [rsp+48h] [rbp+10h] BYREF
@@ -26,13 +26,13 @@ ULONG __fastcall CUser::SetElevatedToken(CUser *this)
   if ( v3 < 0 )
   {
     v6 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v7 = 248;
 LABEL_10:
-      WPP_SF_d(*((_QWORD *)v6 + 2), v7, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v3);
+      WPP_SF_d(v6->Logger, v7, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, v3);
     }
   }
   else if ( TokenInformation == 3 )
@@ -45,9 +45,9 @@ LABEL_10:
       return RtlNtStatusToDosError(v4);
     }
     v6 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v7 = 249;
       goto LABEL_10;

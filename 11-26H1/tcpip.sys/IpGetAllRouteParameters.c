@@ -79,7 +79,7 @@ __int64 __fastcall IpGetAllRouteParameters(__int64 a1)
   v47[0] = 0;
   memset(&v50, 0, sizeof(v50));
   v6 = 8 * v5;
-  IppGetThreadCompartmentInfo(v4, (__int64)&v50);
+  IppGetThreadCompartmentInfo(v4, &v50);
   if ( (int *)v4 == &Ipv4Global )
   {
     v7 = 12LL;
@@ -275,7 +275,11 @@ LABEL_53:
       {
         __fastfail(0xEu);
       }
-      IoQueueWorkItem(*((PIO_WORKITEM *)v30 + 16), IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v30);
+      IoQueueWorkItem(
+        *((PIO_WORKITEM *)v30 + 16),
+        (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+        DelayedWorkQueue,
+        v30);
     }
     if ( NextRoute )
     {

@@ -176,7 +176,7 @@ LABEL_52:
     && *(_QWORD *)&rcDst.left == *(_QWORD *)v6
     && *(_QWORD *)&rcDst.right == *(_QWORD *)(v6 + 8) )
   {
-    FrameBoundsOverlapInfo = GetFrameBoundsOverlapInfo((_DWORD *)(v24 + 44), (_DWORD *)v6, 1);
+    FrameBoundsOverlapInfo = GetFrameBoundsOverlapInfo((RECT *)(v24 + 44), (_DWORD *)v6, 1);
     if ( (unsigned int)ArrangementStyleFromOverlap(FrameBoundsOverlapInfo) )
     {
       IsEnabledDeviceUsageNoInline = Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline();

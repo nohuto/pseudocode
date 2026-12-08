@@ -8,14 +8,14 @@
  *     ?NdisTraceLoggingCompletedDxState@@YAXPEAU_NDIS_MINIPORT_BLOCK@@JW4_DEVICE_POWER_STATE@@E@Z
  */
 
-void __fastcall ndisWdfMiniportUpdatePowerState(__int64 a1, enum _DEVICE_POWER_STATE a2)
+void __fastcall ndisWdfMiniportUpdatePowerState(struct _NDIS_MINIPORT_BLOCK *a1, enum _DEVICE_POWER_STATE a2)
 {
-  *(_DWORD *)(a1 + 3884) = *(_DWORD *)(a1 + 3880);
-  *(_DWORD *)(a1 + 3880) = a2;
-  *(_DWORD *)(a1 + 3868) = a2;
+  a1->PrevDriverPowerState = a1->DriverPowerState;
+  a1->DriverPowerState = a2;
+  a1->CurrentDevicePowerState = a2;
   if ( a2 == PowerDeviceD0 )
   {
-    NdisTraceLoggingCompletedD0State((struct _NDIS_MINIPORT_BLOCK *)a1, 0);
+    NdisTraceLoggingCompletedD0State(a1, 0);
   }
   else
   {
@@ -23,6 +23,6 @@ void __fastcall ndisWdfMiniportUpdatePowerState(__int64 a1, enum _DEVICE_POWER_S
     {
       __int2c();
     }
-    NdisTraceLoggingCompletedDxState((struct _NDIS_MINIPORT_BLOCK *)a1, 0, a2, 0);
+    NdisTraceLoggingCompletedDxState(a1, 0, a2, 0);
   }
 }

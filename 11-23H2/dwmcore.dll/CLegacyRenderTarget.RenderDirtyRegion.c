@@ -204,8 +204,8 @@ LABEL_11:
         MilInstrumentationCheckHR_MaybeFailFast(v52, 0LL, 0, v51, 0x2C8u, 0LL);
         goto LABEL_29;
       }
-      v10 = (**((__int64 (__fastcall ***)(__int64, const struct _D3DCOLORVALUE *))a2 + 2))(
-              (__int64)a2 + 16,
+      v10 = (**((__int64 (__fastcall ***)(char *, const struct _D3DCOLORVALUE *))a2 + 2))(
+              (char *)a2 + 16,
               &stru_180386510);
       CDrawingContext::PopGpuClipRectInternal(a2, 0);
       if ( (v10 & 0x80000000) != 0 )
@@ -317,7 +317,7 @@ LABEL_27:
       v34 = (CMILMatrix *)(a1 + 18352);
     }
     CMILMatrix::Transform2DBoundsHelper<0>(v34, (struct MilRectF *)&v61, (float *)v64);
-    v35 = PixelAlign((int *)&v68, (float *)v64);
+    v35 = PixelAlign((int *)&v68, (_EVENT_DATA_DESCRIPTOR *)v64);
     v36 = *(_QWORD *)(a1 + 184);
     v65 = *(_OWORD *)v35;
     (*(void (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v36 + 16LL))(v36, &v65);

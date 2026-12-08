@@ -71,7 +71,7 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
                     (__int64 *)&v20)
                + 285) = a2 == 0;
       tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(&v20);
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 240));
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(a1 + 240));
     }
     std::deque<tagRECT>::_Tidy((_QWORD *)(a1 + 176));
     *(_QWORD *)(a1 + 272) = 0LL;
@@ -149,7 +149,7 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x31A,
-      (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
+      (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
       v14);
     v3 = v22;
   }

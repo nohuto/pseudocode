@@ -250,7 +250,7 @@ LABEL_4:
         *(_BYTE *)(*(_QWORD *)v29 + 271LL) = LockScreenWidgetPackageHelperBase::IsPackageInstalled((LockScreenWidgetPackageHelperBase *)(a1 + 304));
         *(_BYTE *)(*((_QWORD *)a1 + 104) + 272LL) = LockScreenWidgetPackageHelperBase::IsPackageInstalled((LockScreenWidgetPackageHelperBase *)(a1 + 592));
         tip2::test_data_control<tip2::details::merged_data<_tip_LockWidgetCanvasDelayedInitializationTest,_tip_LockWidgetCanvasDelayedInitializationTest>>::close((volatile signed __int32 **)a1 + 104);
-        tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)a1 + 4);
+        tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)a1 + 4);
         tip2::test_data_control<tip2::details::merged_data<_tip_LockWidgetCanvasDelayedInitializationTest,_tip_LockWidgetCanvasDelayedInitializationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockWidgetCanvasDelayedInitializationTest,_tip_LockWidgetCanvasDelayedInitializationTest>>((volatile signed __int32 **)a1 + 104);
         std::wstring::_Tidy_deallocate((__int64)(a1 + 640));
         std::wstring::_Tidy_deallocate((__int64)(a1 + 352));

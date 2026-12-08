@@ -19,7 +19,7 @@ void __fastcall CMonitorManager::HandleDeviceArrivalForExistingMonitors(
         const unsigned __int16 *a2)
 {
   __int64 v4; // rcx
-  __int64 *Next; // rax
+  struct IAudioEndpointVolumeCallback **Next; // rax
   int restarted; // eax
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+20h] [rbp-18h] BYREF
   char v8; // [rsp+28h] [rbp-10h]
@@ -32,28 +32,26 @@ void __fastcall CMonitorManager::HandleDeviceArrivalForExistingMonitors(
   v10 = (_QWORD *)*((_QWORD *)this + 14);
   while ( v10 )
   {
-    Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(v4, &v10);
+    Next = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(
+                                                     v4,
+                                                     &v10);
     ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v9, *Next);
     if ( CMonitorManager::CaptureMonitor::IsConnectedTo(v9, a2) )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x4Du,
-          (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
-          a2);
+        WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x4Du, (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids, a2);
       }
       restarted = CMonitorManager::CaptureMonitor::RestartMonitorIfAppropriate(v9);
       if ( restarted < 0
-        && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x4Eu,
           (__int64)&WPP_72c9fd82aa603dc17c55ee7407a1fef9_Traceguids,
           restarted);

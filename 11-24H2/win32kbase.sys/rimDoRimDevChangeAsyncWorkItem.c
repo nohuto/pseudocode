@@ -30,9 +30,8 @@ void __fastcall rimDoRimDevChangeAsyncWorkItem(__int64 a1, __int64 a2, __int64 a
   int v14; // eax
   int PointerDeviceInfo; // eax
   __int64 v16; // rdx
-  __int64 v17; // r8
-  char v18; // bp
-  char v19; // r14
+  char v17; // bp
+  char v18; // r14
   __int64 UserSessionState; // rax
 
   v3 = *(_QWORD *)(a1 + 56);
@@ -50,17 +49,17 @@ void __fastcall rimDoRimDevChangeAsyncWorkItem(__int64 a1, __int64 a2, __int64 a
       *(_DWORD *)(v10 + 80) &= ~1u;
       if ( PointerDeviceInfo < 0 )
       {
-        v18 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        v17 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
            && WPP_GLOBAL_Control->Level >= 2u;
-        v19 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-        if ( v18 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        v18 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+        if ( v17 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v16, v17);
+          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v16);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
+            v17,
             v18,
-            v19,
             *(void **)(UserSessionState + 20520),
             2u,
             1u,

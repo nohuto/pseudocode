@@ -21,7 +21,7 @@ __int64 __fastcall NtfsSetSfioReservation(
   _IRP *MasterIrp; // r14
   _OWORD *PoolWithTag; // rsi
   int v13; // edx
-  int v14; // ecx
+  ULONG v14; // ecx
   _KEVENT *v15; // r15
   _IO_STACK_LOCATION *CurrentStackLocation; // rdx
   _IO_STACK_LOCATION *v17; // rcx
@@ -89,7 +89,7 @@ __int64 __fastcall NtfsSetSfioReservation(
       CurrentStackLocation[-1].MajorFunction = 14;
       CurrentStackLocation[-1].FileObject = a3;
       v17 = a2->Tail.Overlay.CurrentStackLocation;
-      v17[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+      v17[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
       v17[-1].Context = v15;
       v17[-1].Control = 0;
       v17[-1].Control = 64;

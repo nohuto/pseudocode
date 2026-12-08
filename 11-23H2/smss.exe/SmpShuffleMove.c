@@ -32,7 +32,7 @@ __int64 __fastcall SmpShuffleMove(UNICODE_STRING *a1, void *a2, char a3)
   v11 = (HANDLE)-1LL;
   if ( a3 != 1 || SmpCheckFolderForRedirections(&a1->Length, &v11) )
   {
-    ParentDirectory = SmpGetParentDirectory((__int64)a1, (__int64)&v14);
+    ParentDirectory = SmpGetParentDirectory(a1, &v14);
     if ( ParentDirectory >= 0 )
     {
       ParentDirectory = SmpCheckDirectoryWritable(&v14);

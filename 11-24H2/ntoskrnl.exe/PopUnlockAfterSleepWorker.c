@@ -42,7 +42,7 @@ void PopUnlockAfterSleepWorker()
   {
     PopWaitingForTransitionLock = 0;
   }
-  PopReleaseRwLock(&PopUnlockAfterSleepLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopUnlockAfterSleepLock);
   CmSetLazyFlushState(1);
   ExSwapinWorkerThreads(1u);
   ExNotifyCallback(ExCbPowerState, (PVOID)3, (PVOID)1);
@@ -67,6 +67,6 @@ void PopUnlockAfterSleepWorker()
   {
     PoDelistPowerStateTransitionBlocker();
   }
-  PopReleaseRwLock(&PopUnlockAfterSleepLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopUnlockAfterSleepLock);
   PopReleaseTransitionLock(1);
 }

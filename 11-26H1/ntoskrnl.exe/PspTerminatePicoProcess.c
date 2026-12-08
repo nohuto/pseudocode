@@ -15,6 +15,6 @@ __int64 __fastcall PspTerminatePicoProcess(_KPROCESS *a1, unsigned int a2)
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v3 = PspTerminateProcess(a1, (__int64)CurrentThread, a2, 8);
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   return v3;
 }

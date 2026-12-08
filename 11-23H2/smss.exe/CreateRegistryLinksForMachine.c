@@ -16,7 +16,7 @@ __int64 __fastcall CreateRegistryLinksForMachine(unsigned __int16 a1)
   UNICODE_STRING *v5; // rbx
   __int16 v6; // di
   USHORT v7; // si
-  USHORT v8; // di
+  __int64 v8; // rdi
   WCHAR *Heap; // rax
   WCHAR *v10; // rax
   int MergeLink; // edi
@@ -63,8 +63,8 @@ LABEL_13:
   }
   v6 = 2 * abs32(24 - *v2);
   v7 = v5[1].MaximumLength + v6;
-  v8 = v5->MaximumLength + v6;
-  Heap = (WCHAR *)RtlAllocateHeap(*(PVOID *)(*(_QWORD *)&KeGetPcr()->MajorVersion + 48LL), 0, v8);
+  v8 = (unsigned __int16)(v5->MaximumLength + v6);
+  Heap = (WCHAR *)RtlAllocateHeap(*(PVOID *)(*(_QWORD *)&KeGetPcr()->MajorVersion + 48LL), 0, (unsigned __int16)v8);
   *(_QWORD *)&DestinationString.Length = 0LL;
   DestinationString.MaximumLength = v8;
   DestinationString.Buffer = Heap;

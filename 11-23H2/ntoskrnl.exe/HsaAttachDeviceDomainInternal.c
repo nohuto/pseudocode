@@ -62,7 +62,7 @@ __int64 __fastcall HsaAttachDeviceDomainInternal(KSPIN_LOCK a1, __int64 a2, _DWO
   }
   KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 152), &LockHandle);
   HsaUpdateDeviceTableEntry(a1, *(int **)(a2 + 40), 0LL, 1, (__int64)a3, 1, 0, v16, v17, &v20);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   if ( (_DWORD)KiIrqlFlags )
   {
     v11 = KeGetCurrentIrql();

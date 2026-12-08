@@ -117,7 +117,7 @@ __int64 __fastcall RtlpHpSegMgrCommit(__int64 a1, unsigned __int64 a2, unsigned 
     v48 = a2 & 0xFFFFFFFFFFE00000uLL;
     v58 = 0LL;
     v59 = 0LL;
-    RtlpHpVaMgrCtxQuery((__int64)&unk_1801D39A8, a2 & 0xFFFFFFFFFFE00000uLL, (__int64)&v58);
+    RtlpHpVaMgrCtxQuery((__int64)qword_1801D39A8, a2 & 0xFFFFFFFFFFE00000uLL, (__int64)&v58);
     a2 = v65;
     if ( (int)v8 <= 0 || (_DWORD)v11 || v12 >= 0x200000 || v65 <= v48 )
     {
@@ -170,7 +170,7 @@ LABEL_8:
       v38 = _mm_cvtsi128_si32(_mm_srli_si128(v37, 1));
       if ( (unsigned __int8)(v38 - 2) <= 2u )
       {
-        RtlpHpVaMgrCtxDecommit((__int64)&unk_1801D39A8, (__int64)v25, v23);
+        RtlpHpVaMgrCtxDecommit((__int64)qword_1801D39A8, (__int64)v25, v23);
         v35 = 0;
       }
       else
@@ -200,7 +200,7 @@ LABEL_8:
     v49 = v34;
     if ( (char *)v25 + v23 != v42 )
     {
-      RtlpHpVaMgrCtxFree((__int64)&unk_1801D39A8, (unsigned __int64 *)&v48, (__int64 *)&v49);
+      RtlpHpVaMgrCtxFree((__int64)qword_1801D39A8, (unsigned __int64 *)&v48, (__int64 *)&v49);
       v35 = 0;
 LABEL_32:
       if ( (RtlpHpHeapFeatures & 8) != 0 )
@@ -309,7 +309,7 @@ LABEL_9:
       if ( v10 == 0x2000 )
       {
         v50 = v23 - (v31 & 0xFFFFF) + 0xFFFFF;
-        v43 = (_OWORD *)RtlpHpVaMgrCtxAlloc((__int64)&unk_1801D39A8, &v50, 0LL, v55);
+        v43 = (_OWORD *)RtlpHpVaMgrCtxAlloc((__int64)qword_1801D39A8, &v50, 0LL, v55);
         v34 = (__int64)v43;
         if ( !v43 )
         {
@@ -324,7 +324,7 @@ LABEL_9:
         v50 = v33;
         if ( (unsigned __int8)(_mm_cvtsi128_si32(_mm_srli_si128(v27, 1)) - 2) <= 2u )
         {
-          v35 = RtlpHpVaMgrCtxCommit((__int64)&unk_1801D39A8, (__int64)v25, v33, v28);
+          v35 = RtlpHpVaMgrCtxCommit((__int64)qword_1801D39A8, (__int64)v25, v33, v28);
           if ( v35 < 0 )
           {
             goto LABEL_21;

@@ -17,22 +17,22 @@ __int64 *__fastcall std::_Destroy_range<std::allocator<winrt::immersive_shell_co
         __int64 *a1,
         __int64 *a2)
 {
-  __int64 *v3; // rbx
+  RTL_SRWLOCK *v3; // rbx
   __int64 *result; // rax
 
   if ( a1 != a2 )
   {
-    v3 = a1 + 2;
+    v3 = (RTL_SRWLOCK *)(a1 + 2);
     do
     {
-      if ( *v3 )
+      if ( v3->Ptr )
       {
         winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v3);
       }
       v3 += 4;
-      result = v3 - 2;
+      result = (__int64 *)&v3[-2];
     }
-    while ( v3 - 2 != a2 );
+    while ( &v3[-2] != (RTL_SRWLOCK *)a2 );
   }
   return result;
 }

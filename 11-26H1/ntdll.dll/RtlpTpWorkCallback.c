@@ -29,7 +29,7 @@ void __fastcall RtlpTpWorkCallback(PTP_CALLBACK_INSTANCE Instance, char *BaseAdd
   _BYTE *v6; // rcx
   _TP_POOL *v7; // rax
   __int64 v8; // rcx
-  __int64 v9; // r13
+  void (__fastcall *v9)(__int64, unsigned __int64, _QWORD *, void *); // r13
   _ACTIVATION_CONTEXT *v10; // rdi
   void *v11; // r15
   void *v12; // rsi
@@ -91,8 +91,8 @@ void __fastcall RtlpTpWorkCallback(PTP_CALLBACK_INSTANCE Instance, char *BaseAdd
   {
     RtlpTpImpersonate(v8);
   }
-  v9 = *((_QWORD *)BaseAddress + 7);
-  v25 = (void (__fastcall *)(__int64, unsigned __int64, _QWORD *, void *))v9;
+  v9 = (void (__fastcall *)(__int64, unsigned __int64, _QWORD *, void *))*((_QWORD *)BaseAddress + 7);
+  v25 = v9;
   v24 = *((_QWORD *)BaseAddress + 8);
   v10 = (_ACTIVATION_CONTEXT *)*((_QWORD *)BaseAddress + 9);
   v11 = (void *)*((_QWORD *)BaseAddress + 10);
@@ -116,7 +116,7 @@ void __fastcall RtlpTpWorkCallback(PTP_CALLBACK_INSTANCE Instance, char *BaseAdd
   }
   if ( v10 != (_ACTIVATION_CONTEXT *)-1LL )
   {
-    RtlActivateActivationContextUnsafeFast((__int64)v19, (__int64)v10);
+    RtlActivateActivationContextUnsafeFast((PTP_CALLBACK_INSTANCE)v19, (__int64)v10);
   }
   if ( RtlGetCurrentServiceSessionId() )
   {
@@ -128,7 +128,7 @@ void __fastcall RtlpTpWorkCallback(PTP_CALLBACK_INSTANCE Instance, char *BaseAdd
   }
   if ( *v14 )
   {
-    RtlpTpETWCallbackStart(0LL, (__int64)BaseAddress, v9, v24, (__int64)v12);
+    RtlpTpETWCallbackStart(0LL, (__int64)BaseAddress, (__int64)v9, v24, (__int64)v12);
   }
   SubProcessTag = NtCurrentTeb()->SubProcessTag;
   ThreadPoolData = (unsigned __int64)NtCurrentTeb()->ThreadPoolData;

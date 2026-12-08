@@ -59,7 +59,7 @@ char __fastcall PopAdaptiveStandbySessionStop(__int64 a1, int a2)
     if ( *(_BYTE *)a1 )
     {
       *(_BYTE *)(a1 + 336) = 0;
-      LOBYTE(IsEnabledDeviceUsageNoInline) = KeCancelTimer2(a1 + 344);
+      LOBYTE(IsEnabledDeviceUsageNoInline) = KeCancelTimer2((_KTIMER2 *)(a1 + 344));
     }
     if ( (unsigned int)dword_140E081F8 > 5 )
     {

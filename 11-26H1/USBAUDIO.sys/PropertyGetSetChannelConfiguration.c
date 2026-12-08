@@ -10,10 +10,10 @@
 
 __int64 __fastcall PropertyGetSetChannelConfiguration(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
 {
-  __int64 *FilterFromIrp; // rax
+  PKSDEVICE *FilterFromIrp; // rax
   __int64 v7; // r8
   unsigned int v8; // r10d
-  __int64 v9; // rsi
+  PKSDEVICE v9; // rsi
   __int64 v10; // rbp
   __int64 v11; // rbx
   unsigned int i; // eax
@@ -23,16 +23,16 @@ __int64 __fastcall PropertyGetSetChannelConfiguration(PIRP Irp, __int64 a2, _LIS
   unsigned int v16; // eax
   unsigned int v18; // [rsp+68h] [rbp+10h] BYREF
 
-  FilterFromIrp = (__int64 *)KsGetFilterFromIrp(Irp);
+  FilterFromIrp = (PKSDEVICE *)KsGetFilterFromIrp(Irp);
   v8 = -1073741637;
   if ( !FilterFromIrp )
   {
     return v8;
   }
   v9 = FilterFromIrp[2];
-  if ( *(_DWORD *)(*(_QWORD *)(v9 + 16) + 536LL) == 1 )
+  if ( *((_DWORD *)v9->Context + 134) == 1 )
   {
-    v10 = *(_QWORD *)(*FilterFromIrp + 72) + 168LL * *(unsigned int *)(a2 + 24);
+    v10 = (__int64)(*FilterFromIrp)[1].Bag + 168 * *(unsigned int *)(a2 + 24);
     v11 = *(_QWORD *)(v10 + 128);
     if ( (*(_DWORD *)(a2 + 20) & 3) == 1 )
     {
@@ -50,7 +50,7 @@ __int64 __fastcall PropertyGetSetChannelConfiguration(PIRP Irp, __int64 a2, _LIS
         if ( LODWORD(a3->Flink) == *(_DWORD *)(v15 + 4 * v14) )
         {
           LOBYTE(v7) = 1;
-          v8 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int64, unsigned int *, int))(v10 + 136))(
+          v8 = (*(__int64 (__fastcall **)(PKSDEVICE, __int64, __int64, __int64, unsigned int *, int))(v10 + 136))(
                  v9,
                  v10,
                  v7,

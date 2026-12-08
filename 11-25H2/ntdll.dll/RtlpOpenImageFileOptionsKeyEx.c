@@ -33,7 +33,7 @@ NTSTATUS __fastcall RtlpOpenImageFileOptionsKeyEx(UNICODE_STRING *a1, ACCESS_MAS
   NTSTATUS result; // eax
   void *v14; // rdi
   NTSTATUS v15; // eax
-  NTSTATUS v16; // ebx
+  int v16; // ebx
   int IFEOKeyFilterKey; // eax
   void *v18; // rdi
   size_t v19; // rax
@@ -175,7 +175,7 @@ LABEL_29:
         goto LABEL_29;
       }
     }
-    v16 = STATUS_NAME_TOO_LONG;
+    v16 = -1073741562;
     goto LABEL_29;
   }
   return result;

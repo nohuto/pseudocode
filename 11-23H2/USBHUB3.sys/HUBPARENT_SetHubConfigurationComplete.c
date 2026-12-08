@@ -21,7 +21,7 @@ __int64 __fastcall HUBPARENT_SetHubConfigurationComplete(__int64 a1, __int64 a2,
   char v15[4]; // [rsp+28h] [rbp-40h]
   char v16[4]; // [rsp+30h] [rbp-38h]
 
-  v7 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS))(WdfFunctions_01015 + 1392))(WdfDriverGlobals);
+  v7 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 1392))(WdfDriverGlobals, a2);
   v8 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01015 + 1616))(
          WdfDriverGlobals,
          v7,

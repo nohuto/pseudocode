@@ -26,15 +26,15 @@ void __fastcall IopIoRingCompleteIrp(PIRP Irp, ULONG_PTR BugCheckParameter2, KPR
   {
     v3 = Irp->Overlay.AllocationSize.QuadPart & 0xFFFFFFFFFFFFFFF9uLL;
   }
-  IopProcessBufferedIoCompletion((__int64)Irp);
+  IopProcessBufferedIoCompletion(Irp);
   if ( BugCheckParameter2 )
   {
     *(_DWORD *)(BugCheckParameter2 + 56) = Irp->IoStatus.Status;
   }
-  IopUpdateIrpTransferCount((__int64)Irp, v3);
+  IopUpdateIrpTransferCount(Irp, v3);
   if ( (Irp->Flags & 0x2000) != 0 )
   {
-    IopDequeueIrpFromFileObject((__int64)Irp, BugCheckParameter2);
+    IopDequeueIrpFromFileObject(Irp, BugCheckParameter2);
   }
   else
   {

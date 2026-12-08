@@ -487,7 +487,7 @@ __int64 __fastcall DXGCONTEXT::Present(
   _BYTE v395[64]; // [rsp+950h] [rbp+830h] BYREF
   _BYTE v396[64]; // [rsp+990h] [rbp+870h] BYREF
   _BYTE v397[64]; // [rsp+9D0h] [rbp+8B0h] BYREF
-  _BYTE v398[64]; // [rsp+A10h] [rbp+8F0h] BYREF
+  char v398[64]; // [rsp+A10h] [rbp+8F0h] BYREF
   char v399[64]; // [rsp+A50h] [rbp+930h] BYREF
 
   v8 = a7;

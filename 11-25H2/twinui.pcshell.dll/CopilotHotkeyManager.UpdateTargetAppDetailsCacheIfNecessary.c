@@ -23,7 +23,7 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall CopilotHotkeyManager::UpdateTargetAppDetailsCacheIfNecessary(CopilotHotkeyManager *this)
 {
-  __int64 v2; // rax
+  _RTL_CRITICAL_SECTION *v2; // rax
   __int64 v3; // rax
   volatile signed __int32 *TargetAppExtensionDetails; // rax
   volatile signed __int32 *v5; // [rsp+28h] [rbp-E0h] BYREF
@@ -73,7 +73,7 @@ void __fastcall CopilotHotkeyManager::UpdateTargetAppDetailsCacheIfNecessary(Cop
   {
     if ( !*((_QWORD *)this + 28) || std::operator!=<unsigned short>(v6, (unsigned __int16 *)this + 104) )
     {
-      v2 = std::optional<std::wstring>::value((__int64)v6);
+      v2 = (_RTL_CRITICAL_SECTION *)std::optional<std::wstring>::value((__int64)v6);
       v3 = std::wstring::wstring((__int64)v9, v2);
       TargetAppExtensionDetails = CopilotHotkeyManager::GetTargetAppExtensionDetails(
                                     (volatile signed __int32 **)this,

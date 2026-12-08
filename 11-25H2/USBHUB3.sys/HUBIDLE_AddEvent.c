@@ -252,7 +252,7 @@ LABEL_10:
             }
             v29 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 168) + 184LL) + 32LL);
             (*(void (__fastcall **)(_QWORD))v29)(*(_QWORD *)(v29 + 8));
-            HUBIDLE_AddEvent(a1, 6001LL, 0LL);
+            HUBIDLE_AddEvent(a1, 6001, 0LL);
           }
         }
         else

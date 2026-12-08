@@ -37,7 +37,7 @@ TouchEdgeGestureProcessor *__fastcall TouchEdgeGestureProcessor::TouchEdgeGestur
     0,
     a4);
   winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator::Create(&v9, v5, v6, v7);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 14, &v9);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 14, &v9);
   if ( v9 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);

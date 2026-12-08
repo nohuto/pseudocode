@@ -23,22 +23,22 @@ __int64 __fastcall CPrivacyUIController::_ApplicationCameraState::UpdateCameraSt
   __int64 v12; // [rsp+20h] [rbp-28h]
   __int64 v13; // [rsp+28h] [rbp-20h]
   ULONG ProcessId; // [rsp+28h] [rbp-20h]
-  int *v15; // [rsp+50h] [rbp+8h] BYREF
+  const struct _WNF_KSCAMERA_STREAMSTATE_INFO *v15; // [rsp+50h] [rbp+8h] BYREF
   unsigned __int64 v16; // [rsp+58h] [rbp+10h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     ProcessId = a2->ProcessId;
-    WPP_SF_dSL(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)a3, a2->StreamState, this[4], ProcessId);
+    WPP_SF_dSL(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)a3, a2->StreamState, this[4], ProcessId);
   }
   *a3 = 0;
-  v15 = (int *)a2;
+  v15 = a2;
   if ( (unsigned int)CTSimpleFixedArray<_WNF_KSCAMERA_STREAMSTATE_INFO *,CSimpleArrayStandardCompareHelper<_WNF_KSCAMERA_STREAMSTATE_INFO *>>::FindEx<_WnfKSCameraStreamstateInfoProcessFinder>(
                        (__int64)this,
                        (__int64)a2,
-                       &v15,
+                       (int **)&v15,
                        &v16) == -2147319765 )
   {
     *a3 = 1;
@@ -70,13 +70,13 @@ __int64 __fastcall CPrivacyUIController::_ApplicationCameraState::UpdateCameraSt
         *((_DWORD *)this + 14) += v11;
       }
       result = 0LL;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         LODWORD(v13) = *((_DWORD *)this + 14);
         LODWORD(v12) = a2->ProcessId;
-        WPP_SF_SLd(*((_QWORD *)WPP_GLOBAL_Control + 2), v6, v8, this[4], v12, v13);
+        WPP_SF_SLd(WPP_GLOBAL_Control->Logger, v6, v8, this[4], v12, v13);
         return 0LL;
       }
     }

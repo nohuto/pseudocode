@@ -27,11 +27,11 @@ __int64 __fastcall DXG_GUEST_GLOBAL_VMBUS::VmBusSendOpmRequest(
   unsigned int v11; // edi
   unsigned int v12; // eax
   struct DXGKVMB_COMMAND_BASE *v13; // rcx
-  int v15; // eax
+  unsigned int v15; // eax
   unsigned int v16; // r8d
   void *v17; // rdx
   int v18; // r8d
-  int *v19; // r14
+  unsigned int *v19; // r14
   int v20; // ebx
   unsigned int v21; // eax
   __int64 v22; // rbx
@@ -92,7 +92,7 @@ __int64 __fastcall DXG_GUEST_GLOBAL_VMBUS::VmBusSendOpmRequest(
       *((_DWORD *)v13 + 10) = Size;
       *((_DWORD *)v13 + 11) = v15;
       memmove((char *)v13 + 48, v17, Size);
-      v19 = (int *)operator new[](v11, 0x4B677844u, POOL_FLAG_NON_PAGED);
+      v19 = (unsigned int *)operator new[](v11, 0x4B677844u, POOL_FLAG_NON_PAGED);
       Src = v19;
       v25 = v11;
       v20 = DXG_VMBUS_CHANNEL_BASE::VmBusSendSyncMessage(
@@ -108,7 +108,7 @@ __int64 __fastcall DXG_GUEST_GLOBAL_VMBUS::VmBusSendOpmRequest(
         if ( v25 >= 8 )
         {
           v20 = *v19;
-          if ( *v19 >= 0 )
+          if ( (*v19 & 0x80000000) == 0 )
           {
             v21 = v19[1];
             if ( v21 <= *a8 )

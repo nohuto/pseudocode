@@ -69,7 +69,7 @@ __int64 __fastcall InitializeStreamAndModeDescriptors(
   struct IAudioProcessingObject *v32; // r15
   IID *v33; // rsi
   unsigned int *v34; // rbx
-  struct IAudioProcessingObject v35; // rcx
+  struct IAudioProcessingObjectVtbl *lpVtbl; // rcx
   __int64 v36; // r8
   int *v37; // r9
   bool v38; // al
@@ -138,7 +138,7 @@ __int64 __fastcall InitializeStreamAndModeDescriptors(
   struct _GUID *v102; // r13
   __int64 *v103; // rax
   __int64 *v104; // rsi
-  EffectPack *lpVtbl; // rcx
+  EffectPack *v105; // rcx
   int v106; // eax
   void *v107; // rcx
   unsigned int *v108; // rax
@@ -180,10 +180,10 @@ __int64 __fastcall InitializeStreamAndModeDescriptors(
   v34 = 0LL;
   v123 = 0LL;
   v113 = 0LL;
-  v35.lpVtbl = a1->lpVtbl;
+  lpVtbl = a1->lpVtbl;
   v128 = 0LL;
   wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::copy_to<IMMDevice>(
-    (__int64 *)&v35.lpVtbl->GetRegistrationProperties,
+    (__int64 *)&lpVtbl->GetRegistrationProperties,
     &v128);
   if ( !a28 )
   {
@@ -591,12 +591,12 @@ LABEL_163:
               *(_OWORD *)v103 = 0LL;
               if ( CanProcessingModeBeParameterized )
               {
-                lpVtbl = (EffectPack *)v122[1].lpVtbl;
+                v105 = (EffectPack *)v122[1].lpVtbl;
                 v122 = 0LL;
                 *v103 = 0LL;
                 v126 = *v102;
                 v106 = EffectPack::GetModeEffect(
-                         lpVtbl,
+                         v105,
                          &v126,
                          1u,
                          a5,

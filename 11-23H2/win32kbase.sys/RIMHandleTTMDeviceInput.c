@@ -13,7 +13,7 @@ __int64 __fastcall RIMHandleTTMDeviceInput(__int64 a1)
   _BOOL8 v2; // r8
   char v3; // dl
 
-  if ( !*(_BYTE *)SGDGetUserGdiSessionState() )
+  if ( !*(_BYTE *)SGDGetUserGdiSessionState(a1) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 201);
   }

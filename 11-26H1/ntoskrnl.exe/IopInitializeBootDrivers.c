@@ -432,7 +432,7 @@ LABEL_130:
       result = IopCreateArcNames(a1);
       if ( (int)result >= 0 )
       {
-        PnpBootDeviceWait(a1, 1, (__int64)&IopMarkBootPartition, 0LL);
+        PnpBootDeviceWait(a1, 1, (__int64)IopMarkBootPartition, 0LL);
         PnPBootDriversInitialized = 1;
         VhdAutoAttachVirtualDisks();
         result = PipWaitCriticalDevices(a1);
@@ -527,7 +527,7 @@ LABEL_130:
                               {
                                 McTemplateK0dzd_EtwWriteTransfer(v51, v50, v52, v62, (const wchar_t *)Object, v61);
                               }
-                              PnpUnicodeStringToWstrFree(v53, *(_QWORD *)(v43 + 48) + 24LL);
+                              PnpUnicodeStringToWstrFree(v53, (PUNICODE_STRING)(*(_QWORD *)(v43 + 48) + 24LL));
                             }
                           }
                         }

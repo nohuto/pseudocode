@@ -50,7 +50,7 @@ void __fastcall MiInsertVad(ULONG_PTR BugCheckParameter2, __int64 a2, char a3)
   unsigned __int64 v16; // rbx
   bool v17; // r8
   __int64 v18; // rax
-  __int64 v19; // rsi
+  ULONG_PTR v19; // rsi
   char v20; // r15
   char v21; // al
   unsigned __int8 v22; // cl
@@ -388,7 +388,7 @@ LABEL_21:
         }
         *(_QWORD *)(v16 + 8 * v69) = v46;
         *(_QWORD *)(v19 + 8 * v70) = v16;
-        *(_QWORD *)(v16 + 16) = *(_DWORD *)(v16 + 16) & 3 | (unsigned __int64)v19;
+        *(_QWORD *)(v16 + 16) = *(_DWORD *)(v16 + 16) & 3 | v19;
         *(_BYTE *)(v19 + 16) &= 0xFCu;
         *(_BYTE *)(v16 + 16) &= 0xFCu;
       }
@@ -511,7 +511,7 @@ LABEL_39:
   }
   v54 = KeGetCurrentThread();
   ActiveProcessors = v54->ApcState.Process[2].ActiveProcessors;
-  MiLockAweVadsExclusive((__int64)v54);
+  MiLockAweVadsExclusive(v54);
   v56 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)&ActiveProcessors[5].8);
   v57 = 0;
   v58 = v56;
@@ -546,7 +546,11 @@ LABEL_112:
   }
   v57 = 0;
 LABEL_107:
-  RtlAvlInsertNodeEx((__int64 *)&ActiveProcessors[4].StaticBitmap[30], (unsigned __int64)v59, v57, (_QWORD *)(v73 + 16));
+  RtlAvlInsertNodeEx(
+    (LIST_ENTRY *)&ActiveProcessors[4].StaticBitmap[30],
+    (unsigned __int64)v59,
+    v57,
+    (_QWORD *)(v73 + 16));
   v63 = (LONG *)&ActiveProcessors[5].8;
   if ( v58 == 17 )
   {
@@ -556,5 +560,5 @@ LABEL_107:
   {
     ExReleaseSpinLockExclusive(v63, v58);
   }
-  MiUnlockAweVadsExclusive((__int64)v54);
+  MiUnlockAweVadsExclusive(v54);
 }

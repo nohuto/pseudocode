@@ -86,7 +86,7 @@ __int64 __fastcall HalpCreateMcaProcessorErrorRecord(__int64 a1, __int64 a2, __i
   *(_QWORD *)(v14 + a3 + 1) |= 1uLL;
   *(_BYTE *)(v14 + a3 + 13) = -1;
   *(_DWORD *)(a3 + 344) = v14;
-  *(_OWORD *)(a3 + 360) = RECOVERY_INFO_SECTION_GUID;
+  *(GUID *)(a3 + 360) = RECOVERY_INFO_SECTION_GUID;
   *(_DWORD *)(a3 + 348) = 39;
   *(_WORD *)(a3 + 352) = 768;
   *(_DWORD *)(a3 + 392) = 3;

@@ -12,7 +12,7 @@ __int64 __fastcall _CanPrint(struct IUnknown *a1, struct IShellItemArray *a2, __
   int v7; // [rsp+68h] [rbp+20h] BYREF
 
   v5 = 0;
-  if ( (int)SHIsVerbAvailableOnSelection(a1, a2, a3, 0x410u, 0, "print", &v7) < 0 || !v7 )
+  if ( (int)SHIsVerbAvailableOnSelection(a1, a2, a3, 0x410u, 0, "print", (struct tagRECT *)&v7) < 0 || !v7 )
   {
     v5 = 2;
   }

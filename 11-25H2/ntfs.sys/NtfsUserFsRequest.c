@@ -163,7 +163,7 @@ LABEL_160:
       NtfsExtendedCompleteRequestInternal(a1, Irp, 0, Irp != 0LL, 1);
       return 0LL;
     case 0x900BBu:
-      return NtfsReadUsnJournal(a1, (__int64)Irp, 1, 0);
+      return NtfsReadUsnJournal(a1, Irp, 1, 0);
     case 0x90240u:
       return NtfsOplockRequest(a1, Irp);
   }
@@ -255,7 +255,7 @@ LABEL_160:
         result = NtfsDeleteObjectId(a1, Irp);
         break;
       case 0x900A4u:
-        result = NtfsSetReparsePoint(a1, (__int64)Irp);
+        result = NtfsSetReparsePoint(a1, Irp);
         break;
       case 0x900A8u:
         result = NtfsGetReparsePoint(a1, Irp);
@@ -268,7 +268,7 @@ LABEL_160:
         break;
       case 0x900BCu:
         NtfsTelemetryFeatureUsage(LowPart, a1);
-        result = NtfsSetObjectIdExtendedInfo(a1, (__int64)Irp);
+        result = NtfsSetObjectIdExtendedInfo(a1, Irp);
         break;
       case 0x900C0u:
         NtfsTelemetryFeatureUsage(LowPart, a1);
@@ -337,7 +337,7 @@ LABEL_160:
           result = NtfsWaitForRepair((_LIST_ENTRY *)a1, Irp);
           break;
         case 0x901A8u:
-          result = NtfsInitiateRepair(a1, (__int64)Irp);
+          result = NtfsInitiateRepair(a1, Irp);
           break;
         case 0x901B0u:
           NtfsTelemetryFeatureUsage(LowPart, a1);
@@ -345,7 +345,7 @@ LABEL_160:
           break;
         case 0x901B4u:
           NtfsTelemetryFeatureUsage(LowPart, a1);
-          result = NtfsSetShortNameBehavior(a1, (__int64)Irp);
+          result = NtfsSetShortNameBehavior(a1, Irp);
           break;
         case 0x901ECu:
           result = NtfsResetVolsnapBehaviorForVolume(a1, Irp);
@@ -414,7 +414,7 @@ LABEL_15:
     if ( LowPart == 590804 )
     {
       NtfsTelemetryFeatureUsage(590804, a1);
-      return NtfsQueryVolumeNumaInfo((_LIST_ENTRY *)a1, (__int64)Irp);
+      return NtfsQueryVolumeNumaInfo((_LIST_ENTRY *)a1, Irp);
     }
     else
     {
@@ -457,7 +457,7 @@ LABEL_15:
           result = NtfsQueryFileMetadataOptimization(a1, Irp);
           break;
         case 0x9037Cu:
-          result = NtfsCleanVolumeMetadata(a1, (__int64)Irp);
+          result = NtfsCleanVolumeMetadata(a1, Irp);
           break;
         case 0x9038Cu:
           result = NtfsGetStatisticsEx((_LIST_ENTRY *)a1, Irp);
@@ -467,7 +467,7 @@ LABEL_15:
           result = NtfsQueryDirectAccessExtents(a1, Irp);
           break;
         case 0x903ABu:
-          result = NtfsReadUsnJournal(a1, (__int64)Irp, 1, 1);
+          result = NtfsReadUsnJournal(a1, Irp, 1, 1);
           break;
         default:
           goto LABEL_148;
@@ -545,7 +545,7 @@ LABEL_15:
           v9 = (char *)a1;
           if ( (*(_DWORD *)(a1 + 12) & 1) != 0 )
           {
-            return NtfsRepairCopies(a1, (__int64)Irp);
+            return NtfsRepairCopies(a1, Irp);
           }
           goto LABEL_15;
         case 0x9C340u:
@@ -591,7 +591,7 @@ LABEL_15:
         v13 = 1181559;
         break;
       case 0x98208u:
-        return NtfsFileLevelTrim((_LIST_ENTRY *)a1, (__int64)Irp);
+        return NtfsFileLevelTrim((_LIST_ENTRY *)a1, Irp);
       default:
         goto LABEL_148;
     }
@@ -631,7 +631,7 @@ LABEL_167:
       v11 = v10 - 8;
       if ( !v11 )
       {
-        return NtfsToggleTraceVolume(a1, (__int64)Irp);
+        return NtfsToggleTraceVolume(a1, Irp);
       }
       if ( v11 == 8395 )
       {

@@ -14,19 +14,19 @@ bool __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
 {
   float v4; // xmm0_4
   float v5; // xmm1_4
-  int v6; // r9d
+  LONG v6; // r9d
   float v7; // xmm0_4
-  int v8; // r10d
+  LONG v8; // r10d
   float v9; // xmm1_4
-  int v10; // r11d
+  LONG v10; // r11d
   float v11; // xmm0_4
-  int v12; // ebx
+  LONG v12; // ebx
   float v13; // xmm1_4
   int v14; // eax
   float v15; // xmm0_4
   int v16; // ecx
   float v17; // xmm1_4
-  _DWORD v19[4]; // [rsp+20h] [rbp-28h] BYREF
+  struct tagRECT v19; // [rsp+20h] [rbp-28h] BYREF
   _DWORD v20[6]; // [rsp+30h] [rbp-18h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_OutOfProcSnapLayoutExtension>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_OutOfProcSnapLayoutExtension>::GetImpl'::`2'::impl);
@@ -35,16 +35,16 @@ bool __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   v6 = (int)v4;
   v7 = v4 + *((float *)this + 20);
   v8 = (int)v5;
-  v19[0] = v6;
+  v19.left = v6;
   v9 = v5 + *((float *)this + 21);
   v10 = (int)v7;
-  v19[1] = v8;
+  v19.top = v8;
   v11 = *(float *)a2;
   v12 = (int)v9;
-  v19[2] = v10;
+  v19.right = v10;
   v13 = *((float *)a2 + 1);
   v14 = (int)v11;
-  v19[3] = v12;
+  v19.bottom = v12;
   v15 = v11 + *((float *)a2 + 2);
   v16 = (int)v13;
   if ( v6 >= v14 )
@@ -68,5 +68,5 @@ bool __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
     v12 = (int)v17;
   }
   v20[3] = v12;
-  return Geometry::operator==(v20, v19);
+  return Geometry::operator==(v20, &v19);
 }

@@ -42,7 +42,7 @@ __int64 __fastcall CExecuteOpenSearchDescription::Execute(CExecuteOpenSearchDesc
   struct IShellItem *v19; // [rsp+58h] [rbp-28h] BYREF
   struct ILocationDescription *v20; // [rsp+60h] [rbp-20h] BYREF
   struct IShellItem *v21; // [rsp+68h] [rbp-18h] BYREF
-  __int64 *v22; // [rsp+70h] [rbp-10h] BYREF
+  struct INamedPropertyStore *v22; // [rsp+70h] [rbp-10h] BYREF
 
   IUnknown_GetParentWindow(*((struct IUnknown **)this - 1), (HWND *)this + 12);
   v3 = CExecuteCommandBase::_SelectionCount((CExecuteOpenSearchDescription *)((char *)this - 16));
@@ -71,8 +71,7 @@ LABEL_33:
     if ( SelectedItem >= 0 )
     {
       v22 = 0LL;
-      SelectedItem = (*(__int64 (__fastcall **)(struct ILocationDescription *, GUID *, __int64 **))(*(_QWORD *)v20
-                                                                                                  + 192LL))(
+      SelectedItem = (*(__int64 (__fastcall **)(struct ILocationDescription *, GUID *, struct INamedPropertyStore **))(*(_QWORD *)v20 + 192LL))(
                        v20,
                        &GUID_71604b0f_97b0_4764_8577_2f13e98a1422,
                        &v22);

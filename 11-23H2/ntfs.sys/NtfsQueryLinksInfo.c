@@ -14,13 +14,13 @@
  *     TxfIsNameVisibleInParent
  */
 
-__int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsigned int *a4, __int64 a5)
+__int64 __fastcall NtfsQueryLinksInfo(__int64 a1, _IRP *a2, __int64 a3, unsigned int *a4, __int64 a5)
 {
   char v9; // si
-  unsigned int *v10; // r13
+  PMDL *v10; // r13
   __int64 v11; // rcx
   __int64 v12; // rcx
-  unsigned int *v13; // r14
+  PMDL *p_MdlAddress; // r14
   char v14; // al
   unsigned __int64 i; // rcx
   unsigned __int64 v16; // r15
@@ -36,13 +36,13 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
   char v27; // [rsp+60h] [rbp-D8h]
   char v28; // [rsp+61h] [rbp-D7h]
   unsigned int v29; // [rsp+64h] [rbp-D4h]
-  unsigned int *v30; // [rsp+68h] [rbp-D0h]
-  unsigned int *v31; // [rsp+70h] [rbp-C8h]
+  PMDL *v30; // [rsp+68h] [rbp-D0h]
+  PMDL *v31; // [rsp+70h] [rbp-C8h]
   _DWORD *v32; // [rsp+80h] [rbp-B8h]
-  _DWORD *v33; // [rsp+88h] [rbp-B0h]
+  _IRP *v33; // [rsp+88h] [rbp-B0h]
   unsigned int *v34[19]; // [rsp+A0h] [rbp-98h] BYREF
   char v35; // [rsp+140h] [rbp+8h]
-  _DWORD *v37; // [rsp+160h] [rbp+28h]
+  _IRP *MasterIrp; // [rsp+160h] [rbp+28h]
 
   memset(v34, 0, 0x58uLL);
   v9 = 0;
@@ -54,9 +54,9 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
   *(_DWORD *)(a1 + 12) |= 1u;
   if ( a5 && (*(_DWORD *)(a5 + 4) & 0x80u) == 0 )
   {
-    if ( *(_BYTE *)(a2 + 64) )
+    if ( a2->RequestorMode )
     {
-      ProbeForWrite(*(volatile void **)(a2 + 112), *a4, 1u);
+      ProbeForWrite(a2->UserBuffer, *a4, 1u);
     }
     if ( *a4 < 8 )
     {
@@ -84,13 +84,13 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
     v35 = 0;
 LABEL_14:
     *a4 -= 8;
-    v37 = *(_DWORD **)(a2 + 24);
-    v33 = v37;
-    *v37 = 8;
-    v32 = v37 + 1;
-    v37[1] = 0;
-    v13 = v37 + 2;
-    v30 = v37 + 2;
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
+    v33 = MasterIrp;
+    *(_DWORD *)&MasterIrp->Type = 8;
+    v32 = &MasterIrp->Size + 1;
+    *(_DWORD *)(&MasterIrp->Size + 1) = 0;
+    p_MdlAddress = &MasterIrp->MdlAddress;
+    v30 = &MasterIrp->MdlAddress;
     v14 = NtfsLookupInFileRecord(
             (_LIST_ENTRY *)a1,
             a3,
@@ -115,30 +115,30 @@ LABEL_14:
         if ( IsNameVisibleInParent )
         {
           v18 = (2 * *(unsigned __int8 *)(v16 + 64) + 27) & 0xFFFFFFF8;
-          *v37 += v18;
+          *(_DWORD *)&MasterIrp->Type += v18;
           if ( !v27 )
           {
             if ( *a4 < v18 )
             {
               v29 = -2147483643;
               v27 = 1;
-              v37 = v33;
-              v13 = v30;
+              MasterIrp = v33;
+              p_MdlAddress = v30;
               v10 = v31;
               v9 = v35;
             }
             else
             {
-              *((_QWORD *)v13 + 1) = *(_QWORD *)v16;
-              v13[4] = *(unsigned __int8 *)(v16 + 64);
-              memmove(v13 + 5, (const void *)(v16 + 66), 2LL * *(unsigned __int8 *)(v16 + 64));
+              p_MdlAddress[1] = *(PMDL *)v16;
+              *((_DWORD *)p_MdlAddress + 4) = *(unsigned __int8 *)(v16 + 64);
+              memmove((char *)p_MdlAddress + 20, (const void *)(v16 + 66), 2LL * *(unsigned __int8 *)(v16 + 64));
               ++*v32;
               *a4 -= v18;
-              v10 = v13;
-              v31 = v13;
-              *v13 = v18;
-              v13 = (unsigned int *)((char *)v13 + v18);
-              v30 = v13;
+              v10 = p_MdlAddress;
+              v31 = p_MdlAddress;
+              *(_DWORD *)p_MdlAddress = v18;
+              p_MdlAddress = (PMDL *)((char *)p_MdlAddress + v18);
+              v30 = p_MdlAddress;
             }
           }
         }
@@ -173,29 +173,29 @@ LABEL_14:
                 break;
               }
               v23 = (*((unsigned __int16 *)v22 + 8) + 27) & 0xFFFFFFF8;
-              *v37 += v23;
+              *(_DWORD *)&MasterIrp->Type += v23;
               if ( !v27 )
               {
                 if ( *a4 < v23 )
                 {
                   v29 = -2147483643;
                   v27 = 1;
-                  v37 = v33;
-                  v13 = v30;
+                  MasterIrp = v33;
+                  p_MdlAddress = v30;
                   v10 = v31;
                 }
                 else
                 {
-                  *((_QWORD *)v13 + 1) = v22[4];
-                  v13[4] = *((unsigned __int16 *)v22 + 8) >> 1;
-                  memmove(v13 + 5, (const void *)v22[3], *((unsigned __int16 *)v22 + 8));
+                  p_MdlAddress[1] = (PMDL)v22[4];
+                  *((_DWORD *)p_MdlAddress + 4) = *((unsigned __int16 *)v22 + 8) >> 1;
+                  memmove((char *)p_MdlAddress + 20, (const void *)v22[3], *((unsigned __int16 *)v22 + 8));
                   ++*v32;
                   *a4 -= v23;
-                  v10 = v13;
-                  v31 = v13;
-                  *v13 = v23;
-                  v13 = (unsigned int *)((char *)v13 + v23);
-                  v30 = v13;
+                  v10 = p_MdlAddress;
+                  v31 = p_MdlAddress;
+                  *(_DWORD *)p_MdlAddress = v23;
+                  p_MdlAddress = (PMDL *)((char *)p_MdlAddress + v23);
+                  v30 = p_MdlAddress;
                 }
               }
               v22 = (_QWORD *)*v22;
@@ -206,7 +206,7 @@ LABEL_14:
     }
     if ( v10 )
     {
-      *v10 = 0;
+      *(_DWORD *)v10 = 0;
     }
     NtfsCleanupAttributeContext(i, v34);
     if ( v28 )

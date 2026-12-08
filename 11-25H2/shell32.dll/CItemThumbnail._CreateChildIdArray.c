@@ -18,8 +18,8 @@
 __int64 __fastcall CItemThumbnail::_CreateChildIdArray(__int64 a1, __int64 a2, unsigned int a3, HDSA *a4, __int64 *a5)
 {
   int v8; // ebx
-  int v9; // edx
-  HDSA v10; // rax
+  unsigned int v9; // edx
+  struct _DSA *v10; // rax
   unsigned int i; // edi
   const struct _GUID *v12; // rdx
   void (*v13)(void); // rax
@@ -149,7 +149,7 @@ __int64 __fastcall CItemThumbnail::_CreateChildIdArray(__int64 a1, __int64 a2, u
           }
           if ( v8 < 0 )
           {
-            SafeRelease<IViewSettings>(a5);
+            SafeRelease<IViewSettings>((IUnknown *)a5);
             CDSA_Base<CItemThumbnail::CHILDID_AND_ITEM>::DestroyCallback(a4);
             return (unsigned int)v8;
           }

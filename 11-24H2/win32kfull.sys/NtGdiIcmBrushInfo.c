@@ -95,7 +95,7 @@ LABEL_45:
         v16 = *v14;
       }
       v25 = *v16;
-      BitmapBitsSize = GreGetBitmapBitsSize(result);
+      BitmapBitsSize = GreGetBitmapBitsSize((struct tagBITMAPINFO *)result);
       if ( !BitmapBitsSize || BitmapBitsSize > v18 )
       {
         goto LABEL_5;

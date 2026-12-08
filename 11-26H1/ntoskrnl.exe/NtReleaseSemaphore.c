@@ -36,7 +36,7 @@ NTSTATUS NtReleaseSemaphore(HANDLE SemaphoreHandle, LONG ReleaseCount, PLONG Pre
   {
     v9 = Object;
     v13 = 0;
-    v7 = KeReleaseSemaphoreEx((__int64)Object, 1, ReleaseCount, v8, 0, &v13);
+    v7 = KeReleaseSemaphoreEx((_KSEMAPHORE *)Object, 1, ReleaseCount, v8, 0, &v13);
     ObfDereferenceObject(v9);
     if ( v7 >= 0 )
     {

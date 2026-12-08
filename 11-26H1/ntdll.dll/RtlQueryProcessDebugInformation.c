@@ -210,7 +210,7 @@ LABEL_107:
     if ( ((Flags & 0x41) == 0 || (ProcessMachine = RtlQueryProcessModuleInformation(v10, Flags, Buffer)) == 0)
       && ((Flags & 2) == 0 || (ProcessMachine = RtlQueryProcessBackTraceInformation(Buffer)) == 0)
       && ((Flags & 0x20) == 0 || (ProcessMachine = RtlQueryProcessLockInformation(Buffer)) == 0)
-      && ((Flags & 0x21C) == 0 || (ProcessMachine = RtlQueryProcessHeapInformation((__int64)Buffer)) == 0)
+      && ((Flags & 0x21C) == 0 || (ProcessMachine = RtlQueryProcessHeapInformation(Buffer)) == 0)
       && ((Flags & 0x80u) == 0 || (ProcessMachine = AVrfpQueryProcessVerifierOptions(Buffer)) == 0)
       && (Flags & 0xC00) != 0 )
     {
@@ -358,7 +358,7 @@ LABEL_30:
   }
 LABEL_47:
   InputBuffer = 0LL;
-  result = RtlpChangeQueryDebugBufferTarget((__int64)Buffer, UniqueProcessId, v12, &InputBuffer);
+  result = RtlpChangeQueryDebugBufferTarget(Buffer, UniqueProcessId, v12, &InputBuffer);
   if ( result < 0 )
   {
     return result;
@@ -515,11 +515,7 @@ LABEL_57:
   }
   if ( ProcessMachine >= 0 )
   {
-    return RtlpValidateRemoteDebugInformation(
-             (unsigned __int64 *)Buffer,
-             Flags,
-             (unsigned __int64)&Buffer[1],
-             Buffer->OffsetFree - 208);
+    return RtlpValidateRemoteDebugInformation(Buffer, Flags, (unsigned __int64)&Buffer[1], Buffer->OffsetFree - 208);
   }
   return ProcessMachine;
 }

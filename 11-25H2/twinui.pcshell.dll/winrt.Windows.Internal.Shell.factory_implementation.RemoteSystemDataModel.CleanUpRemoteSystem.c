@@ -28,7 +28,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   __int64 v8; // [rsp+20h] [rbp-28h] BYREF
   __int128 v9; // [rsp+28h] [rbp-20h]
   __int64 v10; // [rsp+80h] [rbp+38h] BYREF
-  __int64 v11; // [rsp+88h] [rbp+40h] BYREF
+  struct IUnknown v11; // [rsp+88h] [rbp+40h] BYREF
   __int64 v12; // [rsp+90h] [rbp+48h] BYREF
   RTL_SRWLOCK *v13; // [rsp+98h] [rbp+50h] BYREF
 
@@ -48,11 +48,11 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     while ( v4 != NetworkConnectivityLevel )
     {
       winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetAt(
-        &v11,
+        (__int64 *)&v11,
         &v10,
         v4);
       winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Remove(
-        (__int64 *)this + 19,
+        (struct IUnknown *)this + 19,
         &v10);
       winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper::DeleteWindow(
         *((winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper **)this + 4),

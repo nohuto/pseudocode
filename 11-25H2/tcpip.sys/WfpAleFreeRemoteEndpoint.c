@@ -24,7 +24,7 @@
 
 __int64 __fastcall WfpAleFreeRemoteEndpoint(__int64 SpinLock)
 {
-  KSPIN_LOCK v1; // rsi
+  __int64 v1; // rsi
   __int64 v3; // rcx
   void *v4; // rcx
   void *v5; // rdi
@@ -33,8 +33,9 @@ __int64 __fastcall WfpAleFreeRemoteEndpoint(__int64 SpinLock)
   char *v8; // rdi
   __int64 v9; // rdx
   __int64 v10; // r8
-  KSPIN_LOCK v11; // rax
+  __int64 v11; // rax
   char *v12; // rdi
+  __int64 result; // rax
   __int16 v14; // r9
   void *v15; // r8
   __int16 v16; // dx
@@ -143,5 +144,6 @@ __int64 __fastcall WfpAleFreeRemoteEndpoint(__int64 SpinLock)
   {
     --CurrentLifeTimeThresholdIndex;
   }
-  return WfpAleDereferenceEndpoint(v1, 2LL);
+  WfpAleDereferenceEndpoint(v1, 2);
+  return result;
 }

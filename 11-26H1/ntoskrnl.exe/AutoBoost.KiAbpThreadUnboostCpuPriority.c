@@ -28,8 +28,8 @@ void __fastcall AutoBoost::KiAbpThreadUnboostCpuPriority(
   unsigned int v12; // r14d
   char v13; // al
   struct _KPRCB *CurrentPrcb; // rbp
-  char v15; // si
   struct _SINGLE_LIST_ENTRY *Next; // rbx
+  char v16; // si
   char v17; // al
   unsigned int v18; // edx
   int IsEnabledNoReportingNoInline; // eax
@@ -173,7 +173,7 @@ void __fastcall AutoBoost::KiAbpThreadUnboostCpuPriority(
 LABEL_42:
     if ( v21 < *(char *)(BugCheckParameter1 + 195) )
     {
-      KiSetPriorityThread(BugCheckParameter1, v7, v21);
+      KiSetPriorityThread((struct _KTHREAD *)BugCheckParameter1, v7, v21);
     }
 LABEL_44:
     *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
@@ -182,27 +182,28 @@ LABEL_44:
   if ( !a3 )
   {
     CurrentPrcb = KeGetCurrentPrcb();
+    Next = v7->Next;
     if ( v7->Next )
     {
-      v15 = 0;
-      v7->Next = v7->Next->Next;
+      v16 = 0;
+      v7->Next = Next->Next;
       do
       {
-        KiDeferredReadySingleThread(CurrentPrcb);
+        KiDeferredReadySingleThread(CurrentPrcb, Next - 27, v7, 0LL);
         Next = v7->Next;
-        ++v15;
+        ++v16;
         if ( v7->Next )
         {
           v7->Next = Next->Next;
         }
-        if ( (v15 & 0xF) == 0 )
+        if ( (v16 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
         }
       }
       while ( Next );
     }
-    KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
     KiCheckForThreadDispatch((__int64)CurrentPrcb, (struct _KTHREAD *)CurrentIrql);
   }
 }

@@ -60,7 +60,7 @@ __int64 __fastcall PopEtEnergyTrackerCreate(int *a1, HANDLE *a2)
     v22 = v5 ? 0 : 0x200;
     inserted = ObCreateObjectEx(
                  0,
-                 *(_DWORD **)(PopEtGlobals + 32),
+                 *(POBJECT_TYPE *)(PopEtGlobals + 32),
                  (__int64)v19,
                  KeGetCurrentThread()->PreviousMode,
                  (__int64)NewObject,
@@ -110,9 +110,7 @@ __int64 __fastcall PopEtEnergyTrackerCreate(int *a1, HANDLE *a2)
       PopReleaseRwLock((_QWORD *)(v12 + 16));
       v17 = 1uLL;
       v18 = (unsigned __int64)v8;
-      inserted = PsEnumProcesses(
-                   (__int64 (__fastcall *)(__int64 *, __int64))PopEtProcessEnumSnapshotCallback,
-                   (__int64)&v17);
+      inserted = PsEnumProcesses(PopEtProcessEnumSnapshotCallback, (__int64)&v17);
       if ( inserted >= 0 )
       {
         PopAcquireRwLockExclusive((unsigned __int64 *)v8 + 2);

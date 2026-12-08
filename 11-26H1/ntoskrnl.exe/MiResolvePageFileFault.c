@@ -21,17 +21,17 @@
  *     MiUnlockProtoPoolPage
  */
 
-__int64 __fastcall MiResolvePageFileFault(unsigned __int64 *a1, __int64 *a2, __int64 a3, _SLIST_ENTRY **a4)
+__int64 __fastcall MiResolvePageFileFault(unsigned __int64 *a1, _SLIST_ENTRY *a2, __int64 a3, _SLIST_ENTRY **a4)
 {
   __int64 result; // rax
   _BYTE *v9; // rdi
   __int64 v10; // rbx
   PSLIST_ENTRY v11; // rax
   _SLIST_ENTRY *v12; // rsi
-  __int64 PteShadow; // rax
+  __int64 Next; // rax
   __int64 v14; // r8
   __int64 v15; // r9
-  __int64 *v16; // [rsp+38h] [rbp-89h] BYREF
+  _SLIST_ENTRY *v16; // [rsp+38h] [rbp-89h] BYREF
   __int64 v17; // [rsp+40h] [rbp-81h]
   __int64 v18; // [rsp+48h] [rbp-79h]
   __int64 v19; // [rsp+50h] [rbp-71h]
@@ -82,12 +82,12 @@ LABEL_33:
     return result;
   }
   v25 = v11;
-  PteShadow = *a2;
+  Next = (__int64)a2->Next;
   if ( (unsigned __int64)a2 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)a2 <= 0xFFFFF6FB7DBED7F8uLL )
   {
-    PteShadow = MiReadPteShadow((unsigned __int64)a2, *a2);
+    Next = MiReadPteShadow((unsigned __int64)a2, (__int64)a2->Next);
   }
-  if ( PteShadow != v10
+  if ( Next != v10
     || (v10 & 0x800) != 0
     && ((*(_BYTE *)(v28 + 34) & 0x28) == 0x28
      || (*(_BYTE *)(v28 + 34) & 0x20) == 0

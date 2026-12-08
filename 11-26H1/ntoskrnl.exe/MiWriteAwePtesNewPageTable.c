@@ -53,7 +53,7 @@ __int64 __fastcall MiWriteAwePtesNewPageTable(__int64 a1, __int64 a2)
       *v2 &= ~2u;
     }
   }
-  v11 = MiLockWorkingSetShared(*(_QWORD *)(a1 + 40));
+  v11 = MiLockWorkingSetShared(*(_KPROCESS **)(a1 + 40));
   v12 = *(_DWORD *)(a1 + 236) < 1;
   *(_BYTE *)(a1 + 256) = v11;
   if ( !v12 )

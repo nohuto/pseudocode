@@ -92,7 +92,7 @@ __int64 __fastcall RawSendMessages(unsigned __int64 a1, __int64 a2)
       if ( (*(_DWORD *)(a1 + 24) & 0x20) != 0 || v12 == 23 || *(_DWORD *)(v9 + 4) != -1 )
       {
         v7 = InetResolveSockAddrToRemoteAddressAndAf(
-               (__int64)&RawInetTransport,
+               (__int64)RawInetTransport,
                *(_QWORD *)(a1 + 96),
                *(_WORD *)(a1 + 104),
                *(_QWORD *)(a1 + 120),

@@ -15,18 +15,18 @@
 
 void __fastcall CProjectedShadowCaster::InvalidateMaskContent(CProjectedShadowCaster *this)
 {
-  __int64 v2; // rcx
+  ULONGLONG Ptr; // rcx
   CProjectedShadowScene **v3; // rdi
   CProjectedShadowScene **i; // rbx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = **((_QWORD **)this + 11);
-  v5 = v2;
-  while ( v2 != *((_QWORD *)this + 11) )
+  Ptr = **((_QWORD **)this + 11);
+  v5.Ptr = Ptr;
+  while ( Ptr != *((_QWORD *)this + 11) )
   {
-    Microsoft::WRL::ComPtr<CShadowMaskProducer>::InternalRelease((volatile signed __int32 **)(v2 + 80));
+    Microsoft::WRL::ComPtr<CShadowMaskProducer>::InternalRelease((volatile signed __int32 **)(Ptr + 80));
     std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v5);
-    v2 = v5;
+    Ptr = v5.Ptr;
   }
   if ( !CCommonRegistryData::DisableProjectedShadows )
   {

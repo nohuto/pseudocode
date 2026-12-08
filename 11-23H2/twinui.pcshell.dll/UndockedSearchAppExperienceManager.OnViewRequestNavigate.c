@@ -85,7 +85,7 @@ __int64 __fastcall UndockedSearchAppExperienceManager::OnViewRequestNavigate(
   int v35; // [rsp+20h] [rbp-E0h]
   unsigned __int8 v36; // [rsp+30h] [rbp-D0h] BYREF
   unsigned __int8 v37[7]; // [rsp+31h] [rbp-CFh] BYREF
-  void (__fastcall ***v38)(_QWORD, __int64 *, __int64 *); // [rsp+38h] [rbp-C8h] BYREF
+  struct Windows::Foundation::Collections::IPropertySet *v38; // [rsp+38h] [rbp-C8h] BYREF
   HSTRING v39; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v40; // [rsp+48h] [rbp-B8h] BYREF
   LPVOID v41[2]; // [rsp+50h] [rbp-B0h] BYREF
@@ -107,7 +107,7 @@ __int64 __fastcall UndockedSearchAppExperienceManager::OnViewRequestNavigate(
   v37[0] = 0;
   if ( a2 )
   {
-    v38 = (void (__fastcall ***)(_QWORD, __int64 *, __int64 *))a2;
+    v38 = a2;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v38);
     v48 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(
@@ -181,8 +181,8 @@ LABEL_12:
       1u,
       v9,
       v10);
-    (*(void (__fastcall **)(_QWORD, void (__fastcall ****)(_QWORD, __int64 *, __int64 *)))(**((_QWORD **)this + 12)
-                                                                                         + 80LL))(
+    (*(void (__fastcall **)(_QWORD, struct Windows::Foundation::Collections::IPropertySet **))(**((_QWORD **)this + 12)
+                                                                                             + 80LL))(
       *((_QWORD *)this + 12),
       &v38);
     v39 = 0LL;
@@ -208,14 +208,14 @@ LABEL_12:
       &v40,
       v41);
     v15 = winrt::impl::consume_WindowsUdk_UI_Shell_ITaskbarLayout<winrt::WindowsUdk::UI::Shell::ITaskbarLayout>::ShellViewButtonBoundsChanged(
-            &v38,
+            (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))&v38,
             (__int64 *)&hstringHeader,
             v14,
             &v40);
     __4__event_revoker_UITaskbarLayout_Shell_UI_WindowsUdk_winrt___MP8type___abi_UITaskbarLayout_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BGI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
       (__int64 *)this + 110,
       v15);
-    __1__event_revoker_UITaskbarLayout_Shell_UI_WindowsUdk_winrt___MP8type___abi_UITaskbarLayout_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BGI_AA_impl_winrt__QEAA_XZ((__int64 *)&hstringHeader);
+    __1__event_revoker_UITaskbarLayout_Shell_UI_WindowsUdk_winrt___MP8type___abi_UITaskbarLayout_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BGI_AA_impl_winrt__QEAA_XZ(&hstringHeader);
     if ( v40 )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v40);

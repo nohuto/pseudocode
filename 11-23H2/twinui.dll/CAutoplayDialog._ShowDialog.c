@@ -17,11 +17,11 @@ __int64 __fastcall CAutoplayDialog::_ShowDialog(CAutoplayDialog *this)
   void *v4; // rcx
   LPVOID pv; // [rsp+30h] [rbp+8h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[1].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 7), 0x12u, (__int64)&WPP_e749d865168d34635d0bc124a43c07cf_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[1].Logger, 0x12u, (__int64)&WPP_e749d865168d34635d0bc124a43c07cf_Traceguids);
   }
   v2 = (*(__int64 (__fastcall **)(_QWORD, LPVOID *))(**((_QWORD **)this + 52) + 72LL))(*((_QWORD *)this + 52), &pv);
   if ( v2 >= 0 )

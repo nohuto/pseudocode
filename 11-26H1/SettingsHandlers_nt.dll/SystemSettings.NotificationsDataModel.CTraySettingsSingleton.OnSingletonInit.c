@@ -31,12 +31,12 @@ __int64 __fastcall SystemSettings::NotificationsDataModel::CTraySettingsSingleto
   int v10; // eax
   unsigned int v11; // r14d
   __int64 *v12; // rax
-  __int64 v13; // rcx
+  SystemSettings::NotificationsDataModel::CTrayNotifyImpl *v13; // rcx
   SystemSettings::NotificationsDataModel::CTrayNotifyImpl *v14; // rcx
   int v15; // eax
-  __int64 (__fastcall *v17)(SystemSettings::NotificationsDataModel::CTraySettingsSingleton *, struct IInspectable *, struct IInspectable *); // [rsp+20h] [rbp-60h] BYREF
+  void *v17; // [rsp+20h] [rbp-60h] BYREF
   __int64 v18; // [rsp+28h] [rbp-58h] BYREF
-  SystemSettings::NotificationsDataModel::CTraySettingsSingleton *v19; // [rsp+30h] [rbp-50h] BYREF
+  SystemSettings::NotificationsDataModel::CTrayNotifyImpl **v19; // [rsp+30h] [rbp-50h] BYREF
   SystemSettings::NotificationsDataModel::CTrayNotifyImpl *v20; // [rsp+38h] [rbp-48h] BYREF
   volatile int *v21[2]; // [rsp+40h] [rbp-40h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+50h] [rbp-30h] BYREF
@@ -56,19 +56,22 @@ __int64 __fastcall SystemSettings::NotificationsDataModel::CTraySettingsSingleto
   v3 = v2;
   if ( v2 >= 0 )
   {
-    v17 = (__int64 (__fastcall *)(SystemSettings::NotificationsDataModel::CTraySettingsSingleton *, struct IInspectable *, struct IInspectable *))SystemSettings::NotificationsDataModel::CTraySettingsSingleton::OnSuspending;
-    v19 = (SystemSettings::NotificationsDataModel::CTraySettingsSingleton *)this;
-    v4 = _lambda_88f340da8e3d9318e274dc95da2b1a9f_::_lambda_88f340da8e3d9318e274dc95da2b1a9f_(v21, &v19, &v17);
+    v17 = SystemSettings::NotificationsDataModel::CTraySettingsSingleton::OnSuspending;
+    v19 = this;
+    v4 = _lambda_88f340da8e3d9318e274dc95da2b1a9f_::_lambda_88f340da8e3d9318e274dc95da2b1a9f_(
+           (HSTRING_HEADER *)v21,
+           &v19,
+           &v17);
     Microsoft::WRL::Callback<Windows::Foundation::IEventHandler<Windows::ApplicationModel::SuspendingEventArgs *>,_lambda_a75ce9ca0d62e5901b4dbc903f280c84_>(
       (__int64 *)&v19,
       v4);
     v5 = (__int64)v19;
     if ( v19 )
     {
-      v6 = (*(__int64 (__fastcall **)(__int64, SystemSettings::NotificationsDataModel::CTraySettingsSingleton *, char *))(*(_QWORD *)v18 + 56LL))(
+      v6 = (*(__int64 (__fastcall **)(__int64, SystemSettings::NotificationsDataModel::CTrayNotifyImpl **, SystemSettings::NotificationsDataModel::CTrayNotifyImpl **))(*(_QWORD *)v18 + 56LL))(
              v18,
              v19,
-             (char *)this + 248);
+             this + 31);
       v7 = v6;
       if ( v6 < 0 )
       {
@@ -93,10 +96,10 @@ __int64 __fastcall SystemSettings::NotificationsDataModel::CTraySettingsSingleto
       v9 = v21[0];
       if ( v21[0] )
       {
-        v10 = (*(__int64 (__fastcall **)(__int64, volatile int *, char *))(*(_QWORD *)v18 + 72LL))(
+        v10 = (*(__int64 (__fastcall **)(__int64, volatile int *, SystemSettings::NotificationsDataModel::CTrayNotifyImpl **))(*(_QWORD *)v18 + 72LL))(
                 v18,
                 v21[0],
-                (char *)this + 256);
+                this + 32);
         v11 = v10;
         if ( v10 >= 0 )
         {
@@ -104,11 +107,11 @@ __int64 __fastcall SystemSettings::NotificationsDataModel::CTraySettingsSingleto
           v13 = 0LL;
           if ( &v20 != (SystemSettings::NotificationsDataModel::CTrayNotifyImpl **)v12 )
           {
-            v13 = *v12;
+            v13 = (SystemSettings::NotificationsDataModel::CTrayNotifyImpl *)*v12;
             *v12 = 0LL;
           }
           v20 = this[29];
-          this[29] = (SystemSettings::NotificationsDataModel::CTrayNotifyImpl *)v13;
+          this[29] = v13;
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
           v14 = this[29];

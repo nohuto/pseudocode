@@ -25,17 +25,17 @@ LONGLONG __fastcall NtfsDeleteAllocationForward(
 {
   LONGLONG v6; // r15
   int v8; // r12d
-  __int64 v9; // r13
+  LONGLONG v9; // r13
   LARGE_INTEGER ValidDataLength; // rbx
   LONG HighPart; // eax
   unsigned int v12; // r14d
   LARGE_INTEGER AllocationSize; // rdx
   LARGE_INTEGER v14; // rax
-  __int64 v15; // rdi
+  LONGLONG v15; // rdi
   __int64 v16; // rbx
   __int64 v17; // rcx
   LONGLONG v18; // rdx
-  __int64 v19; // r12
+  LONGLONG v19; // r12
   LONGLONG v20; // r9
   char v21; // al
   __int64 v22; // r12

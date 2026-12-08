@@ -19,7 +19,7 @@
 
 void __fastcall CMonitorTransform::Initialize_Old(
         __int64 a1,
-        int *a2,
+        struct D2D_SIZE_U *a2,
         const struct D2D_RECT_F *a3,
         float a4,
         int a5,
@@ -42,9 +42,9 @@ void __fastcall CMonitorTransform::Initialize_Old(
   char v23; // al
   char v24; // al
   float v25; // xmm0_4
-  int v26; // ecx
-  __int64 v27; // rdx
-  unsigned int v28; // eax
+  int width; // ecx
+  __int64 height; // rdx
+  UINT32 v28; // eax
   unsigned int v29; // eax
   unsigned __int8 IsEnabled; // al
   float *p_left; // rdx
@@ -82,7 +82,7 @@ void __fastcall CMonitorTransform::Initialize_Old(
   v11 = 0;
   v55 = 0.0;
   v13 = a3;
-  if ( !*a2 || (v51 = 1, !a2[1]) )
+  if ( !a2->width || (v51 = 1, !a2->height) )
   {
     v51 = 0;
   }
@@ -157,47 +157,47 @@ void __fastcall CMonitorTransform::Initialize_Old(
   *(_BYTE *)(a1 + 285) = v24 & 0xC0 | 0x29;
   v25 = (float)((float)(v13->right - v13->left) * a4) + 6291456.25;
   v52 = v25;
-  v26 = (int)(LODWORD(v25) << 10) >> 11;
-  *(_DWORD *)(a1 + 72) = v26;
+  width = (int)(LODWORD(v25) << 10) >> 11;
+  *(_DWORD *)(a1 + 72) = width;
   v52 = (float)((float)(v13->bottom - v13->top) * a4) + 6291456.25;
-  v27 = (unsigned int)((int)(LODWORD(v52) << 10) >> 11);
-  *(_DWORD *)(a1 + 76) = v27;
+  height = (unsigned int)((int)(LODWORD(v52) << 10) >> 11);
+  *(_DWORD *)(a1 + 76) = height;
   if ( v51 )
   {
     v28 = (int)(LODWORD(v25) << 10) >> 11;
     if ( ((a6 - 2) & 0xFFFFFFFD) != 0 )
     {
-      v26 = *a2;
-      if ( v28 < *a2 )
+      width = a2->width;
+      if ( v28 < a2->width )
       {
-        v26 = (int)(LODWORD(v25) << 10) >> 11;
+        width = (int)(LODWORD(v25) << 10) >> 11;
       }
-      v29 = v27;
-      *(_DWORD *)(a1 + 72) = v26;
-      v27 = (unsigned int)a2[1];
+      v29 = height;
+      *(_DWORD *)(a1 + 72) = width;
+      height = a2->height;
     }
     else
     {
-      v26 = a2[1];
-      if ( v28 < v26 )
+      width = a2->height;
+      if ( v28 < width )
       {
-        v26 = (int)(LODWORD(v25) << 10) >> 11;
+        width = (int)(LODWORD(v25) << 10) >> 11;
       }
-      v29 = v27;
-      *(_DWORD *)(a1 + 72) = v26;
-      v27 = (unsigned int)*a2;
+      v29 = height;
+      *(_DWORD *)(a1 + 72) = width;
+      height = a2->width;
     }
-    if ( v29 < (unsigned int)v27 )
+    if ( v29 < (unsigned int)height )
     {
-      v27 = v29;
+      height = v29;
     }
-    *(_DWORD *)(a1 + 76) = v27;
+    *(_DWORD *)(a1 + 76) = height;
   }
-  v56 = (float)v26;
-  v57 = (float)(int)v27;
+  v56 = (float)width;
+  v57 = (float)(int)height;
   IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_Magnifier_PerMonitorScale>::__private_IsEnabled(
                 (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Magnifier_PerMonitorScale>::GetImpl'::`2'::impl,
-                v27,
+                height,
                 v16);
   p_left = (float *)(a1 + 24);
   if ( !IsEnabled )
@@ -268,7 +268,7 @@ LABEL_35:
   *(_OWORD *)(a1 + 200) = *(_OWORD *)(a1 + 132);
   *(_DWORD *)(a1 + 216) = *(_DWORD *)(a1 + 148);
   CMILMatrix::Invert((CMILMatrix *)(a1 + 152), v32, v33);
-  if ( a7 && v51 && (*a7 || a7[1] || a7[2] != *a2 || a7[3] != a2[1]) )
+  if ( a7 && v51 && (*a7 || a7[1] || a7[2] != a2->width || a7[3] != a2->height) )
   {
     v46 = 1;
     v47 = 1;

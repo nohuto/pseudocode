@@ -21,7 +21,7 @@ __int64 __fastcall CreateAndGiveWindowForeground(HWND *a1)
   __int64 v10; // [rsp+60h] [rbp-78h]
   _BYTE v11[8]; // [rsp+70h] [rbp-68h] BYREF
   LRESULT (__stdcall *v12)(HWND, UINT, WPARAM, LPARAM); // [rsp+78h] [rbp-60h]
-  HINSTANCE__ *v13; // [rsp+88h] [rbp-50h]
+  IMAGE_DOS_HEADER *v13; // [rsp+88h] [rbp-50h]
   HCURSOR v14; // [rsp+98h] [rbp-40h]
   __int64 v15; // [rsp+A0h] [rbp-38h]
   const wchar_t *v16; // [rsp+B0h] [rbp-28h]

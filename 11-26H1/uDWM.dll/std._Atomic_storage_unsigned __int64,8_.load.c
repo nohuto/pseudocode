@@ -25,7 +25,7 @@
  *     ??$to_abi@UITransitionAnimationVisualNative@@UTopLevelWindow3DWrapper@implementation@Transitions@Udwm@winrt@@@winrt@@YAPEAUITransitionAnimationVisualNative@@PEBU?$producer_convert@UTopLevelWindow3DWrapper@implementation@Transitions@Udwm@winrt@@UITransitionAnimationVisualNative@@X@impl@0@@Z
  */
 
-__int64 __fastcall std::_Atomic_storage<unsigned __int64,8>::load(__int64 a1)
+__int64 std::_Atomic_storage<unsigned __int64,8>::load(__int64 a1, ...)
 {
   return *(_QWORD *)winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>(a1);
 }

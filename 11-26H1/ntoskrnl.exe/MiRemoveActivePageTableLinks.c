@@ -69,7 +69,7 @@ __int64 __fastcall MiRemoveActivePageTableLinks(__int64 a1, __int64 a2, int a3)
   {
     return MiRevertPfnActivePageTable(a2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     *v6 = 0;
     return MiRevertPfnActivePageTable(a2);

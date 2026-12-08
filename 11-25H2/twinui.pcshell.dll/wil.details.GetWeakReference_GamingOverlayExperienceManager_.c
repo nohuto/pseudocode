@@ -15,7 +15,7 @@
 __int64 __fastcall wil::details::GetWeakReference<GamingOverlayExperienceManager>(__int64 a1, _QWORD *a2)
 {
   const struct _GUID *v4; // rcx
-  _DWORD *v5; // r10
+  struct _GUID *v5; // r10
   const struct _GUID *v6; // rdx
   int CanCastTo; // edi
   const struct _GUID *v8; // r10

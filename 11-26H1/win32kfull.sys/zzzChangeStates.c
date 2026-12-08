@@ -565,7 +565,7 @@ LABEL_96:
           *(_DWORD *)(v7 + 32) |= 0x20000000u;
         }
         SetRedrawProp(v10, 0);
-        if ( (unsigned __int8)SetVisible(v10, 10LL) )
+        if ( SetVisible(v10, 0xAu) )
         {
           DecomposeWindowIfNeeded((struct tagWND *)v10);
         }
@@ -593,7 +593,7 @@ LABEL_96:
       }
     }
     SetRedrawProp(v10, 0);
-    v81 = SetVisible(v10, 9LL);
+    v81 = SetVisible(v10, 9u);
     v84 = W32GetUserSessionState(v83, v82);
     v85 = 3;
     if ( !*(_DWORD *)(v84 + 71872) )

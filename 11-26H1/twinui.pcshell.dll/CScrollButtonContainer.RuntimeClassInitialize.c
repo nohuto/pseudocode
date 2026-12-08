@@ -20,31 +20,32 @@ __int64 __fastcall CScrollButtonContainer::RuntimeClassInitialize(
         int a3,
         __int64 a4,
         __int64 a5,
-        __int64 a6)
+        __int64 a6,
+        __int64 a7)
 {
-  __int64 v7; // r12
-  __int64 v8; // r14
-  __int64 (__fastcall *v9)(__int64, _QWORD, __int64, GUID *, __int64); // rdi
-  int v10; // ebx
-  __int64 v11; // rdx
-  int v13; // eax
-  __int64 v14; // rdi
-  __int64 v15; // rbx
-  __int64 v16; // r13
+  __int64 v8; // r12
+  __int64 v9; // r14
+  __int64 (__fastcall *v10)(__int64, _QWORD, __int64, GUID *, __int64); // rdi
+  int v11; // ebx
+  __int64 v12; // rdx
+  int v14; // eax
+  __int64 v15; // rdi
+  __int64 v16; // rbx
+  __int64 v17; // r13
   int Instance; // eax
-  unsigned int v18; // ebp
-  int v19; // r9d
-  int v20; // eax
+  unsigned int v19; // ebp
+  int v20; // r9d
   int v21; // eax
   int v22; // eax
   int v23; // eax
-  __int64 v24; // [rsp+38h] [rbp-60h]
+  int v24; // eax
   __int64 v25; // [rsp+38h] [rbp-60h]
+  __int64 v26; // [rsp+38h] [rbp-60h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
-  __int64 v27; // [rsp+A0h] [rbp+8h] BYREF
-  __int64 v28; // [rsp+A8h] [rbp+10h] BYREF
+  __int64 v28; // [rsp+A0h] [rbp+8h] BYREF
+  __int64 v29; // [rsp+A8h] [rbp+10h] BYREF
 
-  v7 = a1 + 240;
+  v8 = a1 + 240;
   *(_OWORD *)(a1 + 240) = *(_OWORD *)a2;
   *(_OWORD *)(a1 + 256) = *(_OWORD *)(a2 + 16);
   *(_OWORD *)(a1 + 272) = *(_OWORD *)(a2 + 32);
@@ -58,92 +59,92 @@ __int64 __fastcall CScrollButtonContainer::RuntimeClassInitialize(
   *(_QWORD *)(a1 + 400) = *(_QWORD *)(a2 + 160);
   *(_DWORD *)(a1 + 232) = a3;
   Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)(a1 + 424), a4);
-  v8 = a6;
-  v9 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, GUID *, __int64))(*(_QWORD *)a6 + 112LL);
+  v9 = a6;
+  v10 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, GUID *, __int64))(*(_QWORD *)a6 + 112LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 88));
-  v27 = 0x100000001LL;
-  v10 = v9(v8, 0LL, 0x100000001LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, a1 + 88);
-  if ( v10 < 0 )
+  v28 = 0x100000001LL;
+  v11 = v10(v9, 0LL, 0x100000001LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, a1 + 88);
+  if ( v11 < 0 )
   {
-    v11 = 57LL;
+    v12 = 57LL;
 LABEL_3:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v11,
+      v12,
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\scrollbuttoncontainerelement.cpp",
-      (const char *)(unsigned int)v10);
-    return (unsigned int)v10;
+      (const char *)(unsigned int)v11);
+    return (unsigned int)v11;
   }
-  v27 = a1;
+  v28 = a1;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 432));
-  v13 = Microsoft::WRL::Details::MakeAndInitialize<WeakReference::CWeakReference<CSwitchItemGrid>,WeakReference::CWeakReference<CSwitchItemGrid>,CSwitchItemGrid * &>(
+  v14 = Microsoft::WRL::Details::MakeAndInitialize<WeakReference::CWeakReference<CSwitchItemGrid>,WeakReference::CWeakReference<CSwitchItemGrid>,CSwitchItemGrid * &>(
           (_QWORD *)(a1 + 432),
-          &v27);
-  v10 = v13;
-  if ( v13 < 0 )
+          &v28);
+  v11 = v14;
+  if ( v14 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
       49LL,
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\CustomWeakReference.h",
-      (const char *)(unsigned int)v13);
-    v11 = 58LL;
+      (const char *)(unsigned int)v14);
+    v12 = 58LL;
     goto LABEL_3;
   }
-  v27 = *(_QWORD *)(a1 + 432);
-  v14 = v27;
-  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v27);
-  v15 = *winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
-           &v28,
+  v28 = *(_QWORD *)(a1 + 432);
+  v15 = v28;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v28);
+  v16 = *winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
+           &v29,
            a1);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 408));
-  v16 = a5;
+  v17 = a5;
   Instance = CGlyphButtonElement_CreateInstance(
                (*(_DWORD *)(a1 + 232) & 1) != 0 ? -6293 : -6386,
                1,
-               (_OWORD *)(v7 + 40),
+               (_OWORD *)(v8 + 40),
                2 * (*(_DWORD *)(a1 + 232) & 1u) + 13018,
-               v14,
+               v15,
                a5,
-               v8,
-               v24,
+               v9,
+               v25,
                (_QWORD *)(a1 + 408));
-  v18 = Instance;
+  v19 = Instance;
   if ( Instance >= 0 )
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 416));
     if ( (*(_BYTE *)(a1 + 232) & 1) != 0 )
     {
-      v19 = 13021;
-      v20 = 1;
+      v20 = 13021;
+      v21 = 1;
     }
     else
     {
-      v20 = 0;
-      v19 = 13019;
+      v21 = 0;
+      v20 = 13019;
     }
-    v21 = CGlyphButtonElement_CreateInstance(
-            v20 != 0 ? -6292 : -6387,
+    v22 = CGlyphButtonElement_CreateInstance(
+            v21 != 0 ? -6292 : -6387,
             1,
-            (_OWORD *)(v7 + 40),
-            v19,
-            v14,
-            v16,
+            (_OWORD *)(v8 + 40),
+            v20,
+            v15,
+            v17,
             a6,
-            v25,
+            v26,
             (_QWORD *)(a1 + 416));
-    v18 = v21;
-    if ( v21 >= 0 )
+    v19 = v22;
+    if ( v22 >= 0 )
     {
-      v22 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a1 + 64LL))(a1, *(_QWORD *)(a1 + 408));
-      v18 = v22;
-      if ( v22 >= 0 )
+      v23 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a1 + 64LL))(a1, *(_QWORD *)(a1 + 408));
+      v19 = v23;
+      if ( v23 >= 0 )
       {
-        v23 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a1 + 64LL))(a1, *(_QWORD *)(a1 + 416));
-        v18 = v23;
-        if ( v23 >= 0 )
+        v24 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a1 + 64LL))(a1, *(_QWORD *)(a1 + 416));
+        v19 = v24;
+        if ( v24 >= 0 )
         {
-          v18 = 0;
+          v19 = 0;
         }
         else
         {
@@ -151,8 +152,8 @@ LABEL_3:
             retaddr,
             88LL,
             (__int64)"pcshell\\twinui\\multitaskingview\\lib\\scrollbuttoncontainerelement.cpp",
-            (const char *)(unsigned int)v23);
-          (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 80LL))(v15);
+            (const char *)(unsigned int)v24);
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 80LL))(v16);
         }
       }
       else
@@ -161,8 +162,8 @@ LABEL_3:
           retaddr,
           87LL,
           (__int64)"pcshell\\twinui\\multitaskingview\\lib\\scrollbuttoncontainerelement.cpp",
-          (const char *)(unsigned int)v22);
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 80LL))(v15);
+          (const char *)(unsigned int)v23);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 80LL))(v16);
       }
     }
     else
@@ -171,8 +172,8 @@ LABEL_3:
         retaddr,
         85LL,
         (__int64)"pcshell\\twinui\\multitaskingview\\lib\\scrollbuttoncontainerelement.cpp",
-        (const char *)(unsigned int)v21);
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 80LL))(v15);
+        (const char *)(unsigned int)v22);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 80LL))(v16);
     }
   }
   else
@@ -182,8 +183,8 @@ LABEL_3:
       75LL,
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\scrollbuttoncontainerelement.cpp",
       (const char *)(unsigned int)Instance);
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 80LL))(v15);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 80LL))(v16);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
-  return v18;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
+  return v19;
 }

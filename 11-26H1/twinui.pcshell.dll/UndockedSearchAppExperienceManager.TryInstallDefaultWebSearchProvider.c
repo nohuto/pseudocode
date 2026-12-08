@@ -143,7 +143,7 @@ char __fastcall UndockedSearchAppExperienceManager::TryInstallDefaultWebSearchPr
     return wil::details::in1diag3::Log_CaughtException(
              retaddr,
              (void *)0x1222,
-             (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
+             (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
              v7);
   }
   return result;

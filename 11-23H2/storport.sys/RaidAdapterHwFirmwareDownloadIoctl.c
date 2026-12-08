@@ -49,7 +49,7 @@ LABEL_7:
     P = 0LL;
     v7 = 0;
 LABEL_10:
-    RaBuildHwFirmwareDownloadBufferForMiniport(*(_QWORD **)(a1 + 8), (__int64)a2, &P, &v7);
+    RaBuildHwFirmwareDownloadBufferForMiniport(*(_QWORD **)(a1 + 8), a2, &P, &v7);
     v2 = P;
     if ( !P )
     {

@@ -18,7 +18,7 @@ __int64 __fastcall SESSION_ADAPTER::GetCddDeviceAndContext(
         struct DXGHWQUEUE **a4,
         char a5)
 {
-  struct DXGDEVICE *v5; // r15
+  struct DXGADAPTER *v5; // r15
   struct DXGADAPTER *v6; // rsi
   unsigned __int64 *v9; // r14
   struct DXGADAPTER **v10; // rax
@@ -26,8 +26,8 @@ __int64 __fastcall SESSION_ADAPTER::GetCddDeviceAndContext(
   struct DXGADAPTER *v12; // rdx
   unsigned __int64 *v13; // rdi
   int CddDevice; // esi
-  struct DXGDEVICE *v15; // rdx
-  volatile signed __int64 **v17; // rax
+  struct DXGADAPTER *v15; // rdx
+  struct DXGADAPTER **v17; // rax
   volatile signed __int64 *v18; // rax
   struct DXGHWQUEUE **v19; // rax
   struct DXGHWQUEUE *v20; // rcx
@@ -98,12 +98,12 @@ __int64 __fastcall SESSION_ADAPTER::GetCddDeviceAndContext(
         }
         if ( a3 )
         {
-          v17 = (volatile signed __int64 **)(this + 8);
+          v17 = this + 8;
           if ( *((_DWORD *)this + 13) != 1 )
           {
-            v17 = (volatile signed __int64 **)*v17;
+            v17 = (struct DXGADAPTER **)*v17;
           }
-          v18 = *v17;
+          v18 = (volatile signed __int64 *)*v17;
           *a3 = (struct DXGCONTEXT *)v18;
           _InterlockedIncrement64(v18 + 4);
         }

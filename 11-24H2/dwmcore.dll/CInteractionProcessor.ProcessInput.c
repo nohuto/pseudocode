@@ -130,14 +130,14 @@ __int64 __fastcall CInteractionProcessor::ProcessInput(
       return (unsigned int)CInputTypeContext<DwmTouchInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypeTouchPrimitiveType::FlagsEnum>,enum DwmInteractionTypeTouchPrimitiveType::FlagsEnum>::ProcessInput(
                              this,
                              (__int64)this + 784,
-                             (__int64)a3,
+                             a3,
                              (__int64)a4,
                              (__int64)this + 1272);
     case 3:
       return (unsigned int)CInputTypeContext<DwmTouchpadInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypeTouchpadPrimitiveType::FlagsEnum>,enum DwmInteractionTypeTouchpadPrimitiveType::FlagsEnum>::ProcessInput(
                              (_QWORD *)this + 20,
                              (__int64)this + 784,
-                             (__int64)a3,
+                             a3,
                              (__int64)a4,
                              (__int64)this + 1272);
     case 4:
@@ -146,7 +146,7 @@ __int64 __fastcall CInteractionProcessor::ProcessInput(
         return (unsigned int)CInputTypeContext<DwmPenInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypePenPrimitiveType::FlagsEnum>,enum DwmInteractionTypePenPrimitiveType::FlagsEnum>::ProcessInput(
                                (_QWORD *)this + 40,
                                (__int64)this + 784,
-                               (__int64)a3,
+                               a3,
                                (__int64)a4,
                                (__int64)this + 1272);
       }
@@ -155,7 +155,7 @@ __int64 __fastcall CInteractionProcessor::ProcessInput(
       return (unsigned int)CInputTypeContext<DwmMousewheelInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypeMousewheelPrimitiveType::FlagsEnum>,enum DwmInteractionTypeMousewheelPrimitiveType::FlagsEnum>::ProcessInput(
                              (_QWORD *)this + 60,
                              (__int64)this + 784,
-                             (__int64)a3,
+                             a3,
                              (__int64)a4,
                              (__int64)this + 1272);
   }

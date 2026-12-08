@@ -30,7 +30,7 @@ __int64 __fastcall AppCustomizedMenuMap::SetGlobalTools(__int64 a1, unsigned __i
   v14 = a2;
   SRWExclusiveLock::SRWExclusiveLock((SRWExclusiveLock *)&v15, (RTL_SRWLOCK *)a1);
   std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
-    (__int64 *)(a1 + 8),
+    (RTL_SRWLOCK *)(a1 + 8),
     (__int64)&v13,
     &v14);
   if ( v13 == *(_QWORD *)(a1 + 8) )

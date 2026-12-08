@@ -71,7 +71,7 @@ __int64 __fastcall CFileExtensionVector::CheckFileExtension(
 LABEL_12:
   v13 = -2147024809;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          v11,
          v10,
          (const unsigned __int16 **)&v19,

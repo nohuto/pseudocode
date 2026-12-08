@@ -27,7 +27,7 @@ __int64 __fastcall CVirtualDesktopSoftLandingHandler::RuntimeClassInitialize(
 
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 5,
-    (__int64)a2);
+    (struct IUnknown *)a2);
   v7 = *((_QWORD *)this + 4);
   *((_QWORD *)this + 4) = a4;
   if ( a4 )

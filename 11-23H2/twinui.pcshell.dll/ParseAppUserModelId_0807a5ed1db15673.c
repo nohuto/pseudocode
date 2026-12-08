@@ -18,9 +18,9 @@ __int64 __fastcall ParseAppUserModelId(wchar_t *a1, unsigned __int16 **a2, unsig
   int v5; // eax
   __int64 v6; // rdx
   void *v7; // rcx
-  unsigned __int64 v8; // rsi
+  __int64 v8; // rsi
   int v9; // edi
-  unsigned __int64 v10; // r9
+  __int64 v10; // r9
   unsigned __int64 v12; // [rsp+20h] [rbp-158h]
   wchar_t v13[72]; // [rsp+30h] [rbp-148h] BYREF
   unsigned __int16 v14[72]; // [rsp+C0h] [rbp-B8h] BYREF
@@ -44,7 +44,7 @@ __int64 __fastcall ParseAppUserModelId(wchar_t *a1, unsigned __int16 **a2, unsig
       ++v10;
     }
     while ( v13[v10] );
-    v9 = _AllocStringWorker<CTCoAllocPolicy>(v7, v6, v13, v10, v12, (void **)a2);
+    v9 = _AllocStringWorker<CTCoAllocPolicy>(v7, v6, v13, (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)v10, v12, (void **)a2);
   }
   if ( a3 && v9 >= 0 )
   {
@@ -53,7 +53,7 @@ __int64 __fastcall ParseAppUserModelId(wchar_t *a1, unsigned __int16 **a2, unsig
       ++v8;
     }
     while ( v14[v8] );
-    v9 = _AllocStringWorker<CTCoAllocPolicy>(v7, v6, v14, v8, v12, (void **)a3);
+    v9 = _AllocStringWorker<CTCoAllocPolicy>(v7, v6, v14, (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)v8, v12, (void **)a3);
     if ( v9 < 0 && a2 )
     {
       CoTaskMemFree(*a2);

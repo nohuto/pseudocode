@@ -10,10 +10,10 @@
 void __fastcall std::pair<winrt::hstring const,winrt::com_ptr<IVirtualDesktop>>::~pair<winrt::hstring const,winrt::com_ptr<IVirtualDesktop>>(
         volatile signed __int32 **a1)
 {
-  __int64 *v2; // rcx
+  RTL_SRWLOCK *v2; // rcx
 
-  v2 = (__int64 *)(a1 + 1);
-  if ( *v2 )
+  v2 = (RTL_SRWLOCK *)(a1 + 1);
+  if ( v2->Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v2);
   }

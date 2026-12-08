@@ -58,37 +58,36 @@ __int64 __fastcall DrvEnumDisplaySettings(
   int ULongFromUser; // eax
   __int64 v33; // rdx
   __int64 v34; // rcx
-  __int64 v35; // r8
-  char v36; // al
-  int v37; // r11d
-  __int64 v38; // rcx
-  __int64 *v39; // rax
-  __int64 v40; // r8
-  __int64 v41; // rcx
-  struct _devicemodeW *v42; // rax
-  struct _devicemodeW *v43; // rbx
-  __int64 v44; // rsi
-  unsigned int v45; // r10d
-  int v46; // eax
-  unsigned int v47; // r8d
+  char v35; // al
+  unsigned int v36; // r11d
+  __int64 v37; // rcx
+  __int64 *v38; // rax
+  __int64 v39; // r8
+  __int64 v40; // rcx
+  struct _devicemodeW *v41; // rax
+  struct _devicemodeW *v42; // rbx
+  __int64 v43; // rsi
+  unsigned int v44; // r10d
+  unsigned int v45; // eax
+  unsigned int v46; // r8d
   int j; // r9d
-  unsigned __int16 v49; // ax
-  unsigned int v50; // ebx
-  size_t v51; // r14
+  unsigned __int16 v48; // ax
+  unsigned int v49; // ebx
+  size_t v50; // r14
+  char *v51; // rcx
   char *v52; // rcx
-  char *v53; // rcx
   unsigned __int16 UShortFromUser; // [rsp+38h] [rbp-60h]
   PCUNICODE_STRING String1; // [rsp+40h] [rbp-58h] BYREF
-  int v56; // [rsp+48h] [rbp-50h]
-  unsigned __int64 v57; // [rsp+50h] [rbp-48h]
-  __int64 v58; // [rsp+58h] [rbp-40h] BYREF
-  __int64 v59; // [rsp+60h] [rbp-38h] BYREF
+  int v55; // [rsp+48h] [rbp-50h]
+  unsigned __int64 v56; // [rsp+50h] [rbp-48h]
+  __int64 v57; // [rsp+58h] [rbp-40h] BYREF
+  __int64 v58; // [rsp+60h] [rbp-38h] BYREF
   WORD *p_dmDriverExtra; // [rsp+68h] [rbp-30h]
 
   v6 = a3;
   PreferredMode = -1073741585;
   DeviceFromName = 0LL;
-  v57 = 0LL;
+  v56 = 0LL;
   WdLogSingleEntry4(4LL, (__int64)a1, a2, a3, a5);
   WdLogGlobalForLineNumber = 10924;
   if ( ((unsigned __int8)a4 & 1) != 0 )
@@ -114,7 +113,7 @@ __int64 __fastcall DrvEnumDisplaySettings(
     if ( v15 >= 0 )
     {
       DeviceFromName = DrvGetDeviceFromName(String1);
-      v57 = DeviceFromName;
+      v56 = DeviceFromName;
     }
     if ( DeviceFromName && !*(_QWORD *)(DeviceFromName + 136) )
     {
@@ -122,7 +121,7 @@ __int64 __fastcall DrvEnumDisplaySettings(
       {
         DeviceFromName = 0LL;
       }
-      v57 = DeviceFromName;
+      v56 = DeviceFromName;
     }
     if ( v16 )
     {
@@ -132,7 +131,7 @@ __int64 __fastcall DrvEnumDisplaySettings(
   else if ( a2 )
   {
     DeviceFromName = *(_QWORD *)(a2 + 2568);
-    v57 = DeviceFromName;
+    v56 = DeviceFromName;
   }
   if ( !DeviceFromName )
   {
@@ -154,7 +153,7 @@ LABEL_105:
     case 0xFFFFFFFE:
       v18 = PALLOCMEM(0x100DBuLL, 0x76656447u);
       v19 = (_WORD *)v18;
-      v57 = v18;
+      v56 = v18;
       if ( v18 )
       {
         if ( (*(_DWORD *)(DeviceFromName + 160) & 0x800000) != 0 )
@@ -193,7 +192,7 @@ LABEL_105:
       PreferredMode = -1073741801;
       break;
     case 0xFFFFFFFF:
-      SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v58);
+      SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v57);
       for ( i = hdevEnumerate<1>(0LL); ; i = hdevEnumerate<1>(v26) )
       {
         String1 = (PCUNICODE_STRING)i;
@@ -238,12 +237,12 @@ LABEL_105:
           ULongFromUser = RtlReadULongFromUser(&a4->dmFields);
           RtlWriteULongToUser(&a4->dmFields, ULongFromUser & 0xF9FFFFFF);
           PreferredMode = 0;
-          v56 = 0;
+          v55 = 0;
         }
       }
       GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(
         (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
-        v58,
+        v57,
         v25);
       goto LABEL_104;
     default:
@@ -254,113 +253,113 @@ LABEL_105:
       }
       DrvBuildDevmodeList((struct tagGRAPHICS_DEVICE *)DeviceFromName, a3 == 0, 1LL);
       LODWORD(String1) = 0;
-      v36 = a5;
-      v37 = a5 & 4;
-      LODWORD(v58) = v37;
+      v35 = a5;
+      v36 = a5 & 4;
+      LODWORD(v57) = v36;
       if ( (a5 & 4) == 0 )
       {
-        if ( *(_WORD *)(W32GetUserSessionState(v34, v33, v35) + 70120) )
+        if ( *(_WORD *)(W32GetUserSessionState(v34, v33) + 70120) )
         {
-          SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v59);
-          v39 = *(__int64 **)(*(_QWORD *)(W32GetSessionState(v38) + 88) + 3952LL);
-          if ( v39 )
+          SEMOBJSHARED<1>::SEMOBJSHARED<1>((HSEMAPHORE *)&v58);
+          v38 = *(__int64 **)(*(_QWORD *)(W32GetSessionState(v37) + 88) + 3952LL);
+          if ( v38 )
           {
-            while ( v39[321] != DeviceFromName || !*((_DWORD *)v39 + 3) )
+            while ( v38[321] != DeviceFromName || !*((_DWORD *)v38 + 3) )
             {
-              v39 = (__int64 *)*v39;
-              if ( !v39 )
+              v38 = (__int64 *)*v38;
+              if ( !v38 )
               {
                 goto LABEL_63;
               }
             }
-            v41 = v39[323];
-            if ( (*(_DWORD *)(v41 + 72) & 0x80u) != 0 )
+            v40 = v38[323];
+            if ( (*(_DWORD *)(v40 + 72) & 0x80u) != 0 )
             {
-              LODWORD(String1) = *(_DWORD *)(v41 + 84);
+              LODWORD(String1) = *(_DWORD *)(v40 + 84);
             }
           }
 LABEL_63:
           GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(
             (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
-            v59,
-            v40);
+            v58,
+            v39);
         }
         else
         {
-          v42 = (struct _devicemodeW *)PALLOCMEM(0x100DBuLL, 0x76656447u);
-          v43 = v42;
-          if ( v42 )
+          v41 = (struct _devicemodeW *)PALLOCMEM(0x100DBuLL, 0x76656447u);
+          v42 = v41;
+          if ( v41 )
           {
-            memset(v42, 0, sizeof(struct _devicemodeW));
-            v43->dmSize = -8739;
-            if ( (int)DrvGetDisplayDriverParameters(DeviceFromName, v43, 0, 0LL) >= 0 && (v43->dmFields & 0x80u) != 0 )
+            memset(v41, 0, sizeof(struct _devicemodeW));
+            v42->dmSize = -8739;
+            if ( (int)DrvGetDisplayDriverParameters(DeviceFromName, v42, 0, 0LL) >= 0 && (v42->dmFields & 0x80u) != 0 )
             {
-              LODWORD(String1) = v43->dmDisplayOrientation;
+              LODWORD(String1) = v42->dmDisplayOrientation;
             }
-            GreDeleteFastMutex((char *)v43);
+            GreDeleteFastMutex((char *)v42);
           }
           v17 = a3;
         }
-        v37 = v58;
-        v36 = a5;
+        v36 = v57;
+        v35 = a5;
       }
       if ( *(_DWORD *)(DeviceFromName + 184) && *(_QWORD *)(DeviceFromName + 176) )
       {
-        v44 = 0LL;
+        v43 = 0LL;
         PreferredMode = -1073741584;
-        v45 = *(_DWORD *)(DeviceFromName + 188);
-        if ( v17 >= v45 )
+        v44 = *(_DWORD *)(DeviceFromName + 188);
+        if ( v17 >= v44 )
         {
           goto LABEL_87;
         }
-        v46 = v36 & 2;
-        a5 = v46;
-        if ( v46 && v37 )
+        v45 = v35 & 2;
+        a5 = v45;
+        if ( v45 && v36 )
         {
           _mm_lfence();
-          v44 = *(_QWORD *)(*(_QWORD *)(DeviceFromName + 192) + 16 * v6 + 8);
+          v43 = *(_QWORD *)(*(_QWORD *)(DeviceFromName + 192) + 16 * v6 + 8);
           goto LABEL_87;
         }
-        v47 = 0;
-        for ( j = 0; v47 < v45; v46 = a5 )
+        v46 = 0;
+        for ( j = 0; v46 < v44; v45 = a5 )
         {
-          if ( (v46 || !*(_DWORD *)(*(_QWORD *)(DeviceFromName + 192) + 16LL * v47))
-            && (v37
-             || *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(DeviceFromName + 192) + 16LL * v47 + 8) + 84LL) == (_DWORD)String1) )
+          if ( (v45 || !*(_DWORD *)(*(_QWORD *)(DeviceFromName + 192) + 16LL * v46))
+            && (v36
+             || *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(DeviceFromName + 192) + 16LL * v46 + 8) + 84LL) == (_DWORD)String1) )
           {
             if ( j == v17 )
             {
-              v44 = *(_QWORD *)(*(_QWORD *)(DeviceFromName + 192) + 16LL * v47 + 8);
+              v43 = *(_QWORD *)(*(_QWORD *)(DeviceFromName + 192) + 16LL * v46 + 8);
               break;
             }
             ++j;
           }
-          ++v47;
+          ++v46;
         }
 LABEL_87:
-        if ( v44 )
+        if ( v43 )
         {
-          v49 = *(_WORD *)(v44 + 70);
-          if ( UShortFromUser < v49 )
+          v48 = *(_WORD *)(v43 + 70);
+          if ( UShortFromUser < v48 )
           {
-            v49 = UShortFromUser;
+            v48 = UShortFromUser;
           }
-          v50 = v49;
-          v23 = v49;
-          v51 = 220LL;
+          v49 = v48;
+          v23 = v48;
+          v50 = 220LL;
           RtlSetUserMemory(a4, 0, 0xDCuLL);
-          RtlCopyToUser(&a4[1], (volatile void *)(v44 + *(unsigned __int16 *)(v44 + 68)), v50);
-          if ( *(_WORD *)(v44 + 68) <= 0xDCu )
+          RtlCopyToUser(&a4[1], (volatile void *)(v43 + *(unsigned __int16 *)(v43 + 68)), v49);
+          if ( *(_WORD *)(v43 + 68) <= 0xDCu )
           {
-            v51 = *(unsigned __int16 *)(v44 + 68);
+            v50 = *(unsigned __int16 *)(v43 + 68);
           }
-          RtlCopyToUser(a4, (volatile void *)v44, v51);
-          if ( (*(_DWORD *)(DeviceFromName + 160) & 0x800000) != 0 && *(_DWORD *)(v44 + 184) == 1 )
+          RtlCopyToUser(a4, (volatile void *)v43, v50);
+          if ( (*(_DWORD *)(DeviceFromName + 160) & 0x800000) != 0 && *(_DWORD *)(v43 + 184) == 1 )
           {
             RtlWriteULongToUser(&a4->dmDisplayFrequency, 64);
           }
           PreferredMode = 0;
-          v56 = 0;
+          v55 = 0;
         }
         else
         {
@@ -369,16 +368,16 @@ LABEL_87:
         if ( PreferredMode == -1073741584 )
         {
           *(_DWORD *)(DeviceFromName + 184) = 0;
-          v52 = *(char **)(DeviceFromName + 176);
+          v51 = *(char **)(DeviceFromName + 176);
+          if ( v51 )
+          {
+            GreDeleteFastMutex(v51);
+            *(_QWORD *)(DeviceFromName + 176) = 0LL;
+          }
+          v52 = *(char **)(DeviceFromName + 192);
           if ( v52 )
           {
             GreDeleteFastMutex(v52);
-            *(_QWORD *)(DeviceFromName + 176) = 0LL;
-          }
-          v53 = *(char **)(DeviceFromName + 192);
-          if ( v53 )
-          {
-            GreDeleteFastMutex(v53);
             *(_QWORD *)(DeviceFromName + 192) = 0LL;
           }
           *(_DWORD *)(DeviceFromName + 188) = 0;

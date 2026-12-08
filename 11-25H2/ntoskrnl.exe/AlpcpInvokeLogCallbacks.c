@@ -38,7 +38,7 @@ __int64 __fastcall AlpcpInvokeLogCallbacks(__int64 a1, unsigned int a2)
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&AlpcpLogLock, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(&AlpcpLogLock);
+    ExfReleasePushLockShared((signed __int64 *)&AlpcpLogLock);
   }
   return KeAbPostRelease((ULONG_PTR)&AlpcpLogLock);
 }

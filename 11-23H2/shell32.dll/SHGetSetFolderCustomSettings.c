@@ -39,15 +39,15 @@ HRESULT __stdcall SHGetSetFolderCustomSettings(LPSHFOLDERCUSTOMSETTINGS pfcs, PC
     {
       v9 = 0;
     }
-    if ( !(unsigned int)SHGetSetCLSID((__int64)pfcs, v15, dwReadWrite) )
+    if ( !(unsigned int)SHGetSetCLSID(pfcs, v15, dwReadWrite) )
     {
       v9 |= 8u;
     }
-    if ( !(unsigned int)SHGetSetFlags((__int64)pfcs, v15, dwReadWrite) )
+    if ( !(unsigned int)SHGetSetFlags(pfcs, v15, dwReadWrite) )
     {
       v9 |= 0x40u;
     }
-    if ( !(unsigned int)SHGetSetIconFileIndex((__int64)pfcs, v15, dwReadWrite) )
+    if ( !(unsigned int)SHGetSetIconFileIndex(pfcs, v15, dwReadWrite) )
     {
       v9 |= 0x10u;
     }

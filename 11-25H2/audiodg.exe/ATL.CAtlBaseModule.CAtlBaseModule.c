@@ -14,7 +14,7 @@ void *__fastcall ATL::CAtlBaseModule::CAtlBaseModule(ATL::CAtlBaseModule *this)
   dword_1400C495C = 0;
   qword_1400C4948 = 0LL;
   qword_1400C4910 = (__int64)&_ImageBase;
-  hModule = &_ImageBase;
+  hModule = (HMODULE)&_ImageBase;
   qword_1400C4920 = (__int64)&GUID_ATLVer70;
   xmmword_1400C4928 = 0LL;
   byte_1400C4918 = 1;

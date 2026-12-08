@@ -21,21 +21,21 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall TouchKeyboardExperienceManager::CreateModalExperienceAsync(_RTL_CRITICAL_SECTION *this)
 {
-  TouchKeyboardExperienceManager **v2; // rax
-  TouchKeyboardExperienceManager *v3; // rcx
+  _RTL_CRITICAL_SECTION **v2; // rax
+  _RTL_CRITICAL_SECTION *v3; // rcx
   __int64 v4; // rax
   __int64 *p_OwningThread; // rdi
-  TouchKeyboardExperienceManager **v7; // rax
-  TouchKeyboardExperienceManager *v8; // rcx
-  __int64 v9; // rax
+  _RTL_CRITICAL_SECTION **v7; // rax
+  _RTL_CRITICAL_SECTION *v8; // rcx
+  __int64 p_LockSemaphore; // rax
   int v10; // ebx
-  TouchKeyboardExperienceManager **v11; // rax
-  TouchKeyboardExperienceManager *v12; // rcx
+  _RTL_CRITICAL_SECTION **v11; // rax
+  _RTL_CRITICAL_SECTION *v12; // rcx
   __int64 v13; // rax
   _QWORD *v14; // rax
   __int64 v15; // rdx
   __int64 v16; // rcx
-  TouchKeyboardExperienceManager *v17; // [rsp+20h] [rbp-60h] BYREF
+  _RTL_CRITICAL_SECTION *v17; // [rsp+20h] [rbp-60h] BYREF
   std::_Ref_count_base *v18; // [rsp+28h] [rbp-58h]
   _RTL_CRITICAL_SECTION v19; // [rsp+30h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+8h]
@@ -47,7 +47,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::CreateModalExperienceAsync(_R
     {
       if ( !BYTE1(this[25].RecursionCount) )
       {
-        v17 = (TouchKeyboardExperienceManager *)this;
+        v17 = this;
         v14 = lambda_ca8ece6d0ba6e230db3589fff51d060c_::_lambda_ca8ece6d0ba6e230db3589fff51d060c_(
                 &v19.SpinCount,
                 (__int64)&v19,
@@ -73,16 +73,16 @@ __int64 __fastcall TouchKeyboardExperienceManager::CreateModalExperienceAsync(_R
         goto LABEL_29;
       }
       p_OwningThread = (__int64 *)&this[54].OwningThread;
-      v11 = (TouchKeyboardExperienceManager **)tip::tip_test<KeyboardHostingTipTests::_tip_InputAppActivationTest>::ensure_data(&this[54].OwningThread);
+      v11 = (_RTL_CRITICAL_SECTION **)tip::tip_test<KeyboardHostingTipTests::_tip_InputAppActivationTest>::ensure_data(&this[54].OwningThread);
       v12 = v11[1];
       if ( v12 )
       {
-        _InterlockedIncrement((volatile signed __int32 *)v12 + 2);
+        _InterlockedIncrement(&v12->LockCount);
       }
       v17 = *v11;
-      v18 = v11[1];
-      tip::details::test_common_data<0>::begin_update((__int64)v17 + 8);
-      v13 = (__int64)v17 + 200;
+      v18 = (std::_Ref_count_base *)v11[1];
+      tip::details::test_common_data<0>::begin_update((__int64)&v17->LockCount);
+      v13 = (__int64)&v17[5];
       if ( !v17 )
       {
         v13 = 24LL;
@@ -98,21 +98,21 @@ __int64 __fastcall TouchKeyboardExperienceManager::CreateModalExperienceAsync(_R
     else
     {
       p_OwningThread = (__int64 *)&this[54].OwningThread;
-      v7 = (TouchKeyboardExperienceManager **)tip::tip_test<KeyboardHostingTipTests::_tip_InputAppActivationTest>::ensure_data(&this[54].OwningThread);
+      v7 = (_RTL_CRITICAL_SECTION **)tip::tip_test<KeyboardHostingTipTests::_tip_InputAppActivationTest>::ensure_data(&this[54].OwningThread);
       v8 = v7[1];
       if ( v8 )
       {
-        _InterlockedIncrement((volatile signed __int32 *)v8 + 2);
+        _InterlockedIncrement(&v8->LockCount);
       }
       v17 = *v7;
-      v18 = v7[1];
-      tip::details::test_common_data<0>::begin_update((__int64)v17 + 8);
-      v9 = (__int64)v17 + 184;
+      v18 = (std::_Ref_count_base *)v7[1];
+      tip::details::test_common_data<0>::begin_update((__int64)&v17->LockCount);
+      p_LockSemaphore = (__int64)&v17[4].LockSemaphore;
       if ( !v17 )
       {
-        v9 = 8LL;
+        p_LockSemaphore = 8LL;
       }
-      *(_BYTE *)v9 = 1;
+      *(_BYTE *)p_LockSemaphore = 1;
       tip::test_data_control<KeyboardHostingTipTests::_tip_InputAppActivationTest>::close((__int64 *)&v17);
       if ( v18 )
       {
@@ -125,16 +125,16 @@ LABEL_29:
     wil::reg::value_iterator_data<std::wstring>::~value_iterator_data<std::wstring>((__int64)&v19);
     return (unsigned int)v10;
   }
-  v2 = (TouchKeyboardExperienceManager **)tip::tip_test<KeyboardHostingTipTests::_tip_InputAppActivationTest>::ensure_data(&this[54].OwningThread);
+  v2 = (_RTL_CRITICAL_SECTION **)tip::tip_test<KeyboardHostingTipTests::_tip_InputAppActivationTest>::ensure_data(&this[54].OwningThread);
   v3 = v2[1];
   if ( v3 )
   {
-    _InterlockedIncrement((volatile signed __int32 *)v3 + 2);
+    _InterlockedIncrement(&v3->LockCount);
   }
   v17 = *v2;
-  v18 = v2[1];
-  tip::details::test_common_data<0>::begin_update((__int64)v17 + 8);
-  v4 = (__int64)v17 + 193;
+  v18 = (std::_Ref_count_base *)v2[1];
+  tip::details::test_common_data<0>::begin_update((__int64)&v17->LockCount);
+  v4 = (__int64)&v17[4].SpinCount + 1;
   if ( !v17 )
   {
     v4 = 17LL;

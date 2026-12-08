@@ -18,13 +18,13 @@
  *     RtlWriteULong64ToUser
  */
 
-__int64 __fastcall NtfsWriteUsnCloseRecord(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsWriteUsnCloseRecord(__int64 a1, PIRP a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // r14
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  PFILE_OBJECT FileObject; // rcx
+  __int64 FsContext; // r14
   __int64 *v7; // r12
-  __int64 v8; // rcx
+  _DWORD *FsContext2; // rcx
   __int64 v9; // r15
   __int64 v10; // r13
   int v11; // eax
@@ -37,20 +37,20 @@ __int64 __fastcall NtfsWriteUsnCloseRecord(__int64 a1, __int64 a2)
   __int64 v19; // rcx
   __int64 v20; // rdx
   _ERESOURCE *v21; // rcx
-  __int64 v22; // [rsp+98h] [rbp+10h] BYREF
+  _IO_STACK_LOCATION *v22; // [rsp+98h] [rbp+10h] BYREF
   __int64 v23; // [rsp+A0h] [rbp+18h]
 
   *(_DWORD *)(a1 + 12) |= 1u;
-  v4 = *(_QWORD *)(a2 + 184);
-  v22 = v4;
-  v5 = *(_QWORD *)(v4 + 48);
-  v6 = *(_QWORD *)(v5 + 24);
-  v23 = v6;
-  v7 = (__int64 *)(v6 + 184);
-  if ( !v6 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v22 = CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = (__int64)FileObject->FsContext;
+  v23 = FsContext;
+  v7 = (__int64 *)(FsContext + 184);
+  if ( !FsContext )
   {
     v9 = 0LL;
-    v8 = 0LL;
+    FsContext2 = 0LL;
     v10 = 0LL;
     v11 = 1;
 LABEL_5:
@@ -65,20 +65,20 @@ LABEL_5:
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC00000A2, 0x1230C7u);
       }
-      NtfsExtendedCompleteRequestInternal(a1, a2, -1073741662, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741662, a2 != 0LL, 0);
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal(0LL, 0xC00000A2, 0x1230C8u);
       }
       return (unsigned int)v13;
     }
-    if ( *(_DWORD *)(v4 + 8) < 8u )
+    if ( CurrentStackLocation->Parameters.Read.Length < 8 )
     {
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC000000D, 0x1230D1u);
       }
-      NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741811, a2 != 0LL, 0);
       if ( !NtfsStatusDebugFlags )
       {
         return 3221225485LL;
@@ -86,13 +86,13 @@ LABEL_5:
       v12 = 1192146;
       goto LABEL_27;
     }
-    if ( v8 && (*(_DWORD *)(v8 + 4) & 0x2000) != 0 )
+    if ( FsContext2 && (FsContext2[1] & 0x2000) != 0 )
     {
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC000000D, 0x1230DDu);
       }
-      NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741811, a2 != 0LL, 0);
       if ( !NtfsStatusDebugFlags )
       {
         return 3221225485LL;
@@ -102,8 +102,8 @@ LABEL_5:
     }
     v15 = NtfsMapUserBuffer(a2, 16);
     *(_DWORD *)(a1 + 4) |= 0x10000u;
-    NtfsAcquireFcbWithPaging(a1, *v7, v6, 0);
-    v16 = *(_DWORD *)(v6 + 512);
+    NtfsAcquireFcbWithPaging(a1, *v7, FsContext, 0);
+    v16 = *(_DWORD *)(FsContext + 512);
     if ( (v16 & 0x10000) != 0 )
     {
       v13 = -1073741202;
@@ -158,9 +158,9 @@ LABEL_60:
           }
           ExReleaseResourceLite(v21);
         }
-        if ( *(_BYTE *)(a2 + 64) )
+        if ( a2->RequestorMode )
         {
-          ProbeForWrite(v15, *(unsigned int *)(v22 + 8), 4u);
+          ProbeForWrite(v15, v22->Parameters.Read.Length, 4u);
         }
         else if ( v15 != (_QWORD *)(((unsigned __int64)v15 + 3) & 0xFFFFFFFFFFFFFFFCuLL) )
         {
@@ -172,15 +172,15 @@ LABEL_60:
           LODWORD(v22) = -1073741592;
           goto LABEL_62;
         }
-        LODWORD(v22) = NtfsFlushUserStream(a1, v6, 0LL, 0, 0);
+        LODWORD(v22) = NtfsFlushUserStream(a1, FsContext, 0LL, 0, 0);
         NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)&v22);
-        NtfsPostUsnChangeWithOverrideOption(a1, v6, 0x80000000, 0, 0LL, 0LL, 0LL);
+        NtfsPostUsnChangeWithOverrideOption(a1, FsContext, 0x80000000, 0, 0LL, 0LL, 0LL);
         if ( *(_QWORD *)(a1 + 240) )
         {
           NtfsWriteUsnJournalChanges(a1);
           NtfsCheckpointCurrentTransaction(a1);
         }
-        if ( *(_BYTE *)(a2 + 64) )
+        if ( a2->RequestorMode )
         {
           RtlWriteULong64ToUser(v15, *(_QWORD *)(v10 + 288));
         }
@@ -188,12 +188,12 @@ LABEL_60:
         {
           *v15 = *(_QWORD *)(v10 + 288);
         }
-        v13 = v22;
+        v13 = (int)v22;
 LABEL_62:
         NtfsReleaseFcbWithPaging(a1, *v7);
         if ( v13 >= 0 )
         {
-          *(_QWORD *)(a2 + 56) = 8LL;
+          a2->IoStatus.Information = 8LL;
         }
         if ( NtfsStatusDebugFlags
           && v13
@@ -208,7 +208,7 @@ LABEL_62:
         {
           NtfsStatusTraceAndDebugInternal(a1, v13, 0x123185u);
         }
-        NtfsExtendedCompleteRequestInternal(a1, a2, v13, a2 != 0, v13 >= 0);
+        NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, v13, a2 != 0LL, v13 >= 0);
         return (unsigned int)v13;
       }
       v13 = -1073741128;
@@ -222,12 +222,12 @@ LABEL_61:
     LODWORD(v22) = v13;
     goto LABEL_62;
   }
-  v8 = *(_QWORD *)(v5 + 32);
-  v9 = *(_QWORD *)(v6 + 192);
+  FsContext2 = FileObject->FsContext2;
+  v9 = *(_QWORD *)(FsContext + 192);
   v10 = *v7;
-  if ( v8 )
+  if ( FsContext2 )
   {
-    v11 = *(unsigned __int8 *)(v8 + 88);
+    v11 = *((unsigned __int8 *)FsContext2 + 88);
     goto LABEL_5;
   }
 LABEL_6:
@@ -235,7 +235,7 @@ LABEL_6:
   {
     NtfsStatusTraceAndDebugInternal(a1, 0xC000000D, 0x1230C1u);
   }
-  NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0, 0);
+  NtfsExtendedCompleteRequestInternal(a1, (__int64)a2, -1073741811, a2 != 0LL, 0);
   if ( !NtfsStatusDebugFlags )
   {
     return 3221225485LL;

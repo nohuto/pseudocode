@@ -287,7 +287,7 @@ LABEL_18:
         TppAdjustRunningThreadGoalWithLock(a1);
         RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 72));
       }
-      if ( TppPrepareDirectParams((__int64)&v65, (__int64)MiniPacket, v45, ApcContext_high, a1, &v35) )
+      if ( TppPrepareDirectParams((__int64)&v65, MiniPacket, v45, ApcContext_high, a1, &v35) )
       {
         goto LABEL_108;
       }

@@ -604,9 +604,9 @@ LABEL_86:
   }
   if ( !UseWOW64 && v25 >= 0 )
   {
-    if ( qword_1801EF508 )
+    if ( LdrSystemDllInitBlock.CfgBitMap )
     {
-      if ( (dword_1801EF4EC & 1) == 0 && (BYTE5(xmmword_1801EF4F0) & 3) == 3 )
+      if ( (LdrSystemDllInitBlock.Flags & 1) == 0 && (BYTE5(LdrSystemDllInitBlock.MitigationOptionsMap.Map[0]) & 3) == 3 )
       {
         RtlValidateUserCallTarget(Address, &v65);
         if ( v46 != 1 && (v65 & 0x10) != 0 )

@@ -31,12 +31,12 @@ __int64 __fastcall MiCompleteSecureProcessFault(const __m128i **a1, __int64 *a2,
   unsigned int v13; // eax
   __int64 *v14; // rbp
   __int64 SlabPage; // rax
-  __int64 v16; // rbp
+  const __m128i *v16; // rbp
   __int64 v17; // rax
   unsigned __int64 DemandZeroPte; // rax
   __int64 PteShadow; // rax
   int v20; // esi
-  unsigned int v21; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v21; // [rsp+80h] [rbp+8h] BYREF
 
   v3 = *a1;
   v5 = *a2;
@@ -48,7 +48,7 @@ __int64 __fastcall MiCompleteSecureProcessFault(const __m128i **a1, __int64 *a2,
   {
     return 1LL;
   }
-  v21 = 0;
+  v21.Value = 0;
   while ( _interlockedbittestandset64(&v3[1].m128i_i32[2], 0x3FuLL) )
   {
     do
@@ -88,8 +88,8 @@ __int64 __fastcall MiCompleteSecureProcessFault(const __m128i **a1, __int64 *a2,
     SlabPage = MiGetSlabPage(v8, 2, v13, 16, v14, 0);
     if ( SlabPage != -1 )
     {
-      v16 = 48 * SlabPage - 0x220000000000LL;
-      if ( (unsigned int)MiTradeActivePage(v3, v16, v10, 0, 0) )
+      v16 = (const __m128i *)(48 * SlabPage - 0x220000000000LL);
+      if ( (unsigned int)MiTradeActivePage(v3, (unsigned __int64)v16, v10, 0, 0) )
       {
         v3[1].m128i_i64[0] = 0LL;
         v17 = v3[1].m128i_i64[0];
@@ -104,24 +104,24 @@ __int64 __fastcall MiCompleteSecureProcessFault(const __m128i **a1, __int64 *a2,
         v3[1].m128i_i64[0] = DemandZeroPte;
         MiReleaseFreshPageAtDpc((__int64)v3);
         PteShadow = *(_QWORD *)v9;
-        v3 = (const __m128i *)v16;
+        v3 = v16;
         if ( v9 >= 0xFFFFF6FB7DBED000uLL && v9 <= 0xFFFFF6FB7DBED7F8uLL )
         {
           PteShadow = MiReadPteShadow(v9, *(_QWORD *)v9);
         }
         *a2 = PteShadow;
-        *a1 = (const __m128i *)v16;
+        *a1 = v16;
       }
       else
       {
-        MiReleaseFreshPageAtDpc(v16);
+        MiReleaseFreshPageAtDpc((__int64)v16);
       }
       goto LABEL_18;
     }
     if ( !*v14 )
     {
 LABEL_18:
-      v21 = 0;
+      v21.Value = 0;
       while ( _interlockedbittestandset64(&v3[1].m128i_i32[2], 0x3FuLL) )
       {
         do

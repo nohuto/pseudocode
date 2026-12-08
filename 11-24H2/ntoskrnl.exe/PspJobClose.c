@@ -21,7 +21,7 @@ void __fastcall PspJobClose(__int64 a1, __int64 a2, __int64 a3, unsigned __int64
   char v4; // di
   struct _KTHREAD *CurrentThread; // rsi
   void *v7; // rbp
-  __int64 v8; // rcx
+  _EJOB *v8; // rcx
   char *ServerSiloGlobals; // rbx
   void *v10; // rcx
 
@@ -30,7 +30,7 @@ void __fastcall PspJobClose(__int64 a1, __int64 a2, __int64 a3, unsigned __int64
   {
     CurrentThread = KeGetCurrentThread();
     _InterlockedOr((volatile signed __int32 *)(a2 + 1552), 1u);
-    PspLockJobExclusive(a2, (__int64)CurrentThread);
+    PspLockJobExclusive(a2, CurrentThread);
     if ( (*(_DWORD *)(a2 + 256) & 0x2000) != 0 )
     {
       if ( _interlockedbittestandset((volatile signed __int32 *)(a2 + 1552), 0x1Du)
@@ -38,12 +38,12 @@ void __fastcall PspJobClose(__int64 a1, __int64 a2, __int64 a3, unsigned __int64
       {
         v4 = 0;
       }
-      PspUnlockJob(a2, (__int64)CurrentThread);
+      PspUnlockJob(a2, CurrentThread);
       PspTerminateAllProcessesInJobHierarchy((volatile signed __int32 *)a2, 0, 0);
-      PspLockJobExclusive(a2, (__int64)CurrentThread);
+      PspLockJobExclusive(a2, CurrentThread);
       if ( v4 )
       {
-        PspHardDereferenceSiloWorker(a2);
+        PspHardDereferenceSiloWorker((PESILO)a2);
       }
     }
     PspLockJobMemoryLimitsExclusive(a2, 0LL, 0LL);
@@ -54,7 +54,7 @@ void __fastcall PspJobClose(__int64 a1, __int64 a2, __int64 a3, unsigned __int64
       ExfTryToWakePushLock((volatile signed __int64 *)(a2 + 1264));
     }
     KeAbPostRelease(a2 + 1264);
-    PspUnlockJob(a2, (__int64)CurrentThread);
+    PspUnlockJob(a2, CurrentThread);
     if ( v7 )
     {
       ObfDereferenceObjectWithTag(v7, 'bJsP');

@@ -20,7 +20,7 @@ unsigned __int64 __fastcall MiDecommitHandleZeroPte(__int64 a1)
   _KPROCESS *v10; // rax
   unsigned __int64 v11; // r8
   unsigned __int64 KernelWaitTime; // rax
-  unsigned int v13; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v13; // [rsp+30h] [rbp+8h] BYREF
 
   result = *(unsigned int *)(a1 + 100);
   if ( (result & 0xF0) == 0 )
@@ -58,7 +58,7 @@ unsigned __int64 __fastcall MiDecommitHandleZeroPte(__int64 a1)
         }
       }
       v6 = 48 * ((v5 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-      v13 = 0;
+      v13.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
       {
         do

@@ -239,7 +239,11 @@ void __fastcall CMouseProcessor::ProcessMouseMove(CMouseProcessor *this, const s
       v31 = *(_DWORD *)(*(_QWORD *)(PtiFromInputDest + 464) + 268LL);
     }
     v32 = W32GetUserSessionState(v30, a2);
-    PhysicalToLogicalDPIPoint((__int64)v73, *(_QWORD *)(v32 + 21056) + 4960LL, (unsigned int)v31, 0LL);
+    PhysicalToLogicalDPIPoint(
+      (__int64)v73,
+      (struct tagPOINT *)(*(_QWORD *)(v32 + 21056) + 4960LL),
+      (unsigned int)v31,
+      0LL);
     v33 = v73[1];
     *((_DWORD *)this + 11) = v73[0];
     *((_DWORD *)this + 12) = v33;

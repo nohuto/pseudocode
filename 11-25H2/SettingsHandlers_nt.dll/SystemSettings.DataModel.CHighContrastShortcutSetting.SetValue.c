@@ -14,7 +14,7 @@ signed int __fastcall SystemSettings::DataModel::CHighContrastShortcutSetting::S
         char a2)
 {
   int InitResultWait; // eax
-  int v5; // ebx
+  signed int v5; // ebx
   signed int result; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 

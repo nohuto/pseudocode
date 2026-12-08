@@ -11,7 +11,7 @@
 
 __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
         int a1,
-        __int64 a2,
+        tagMENUITEMINFOW *a2,
         _WORD *a3,
         POINT *a4,
         _QWORD *a5,
@@ -23,9 +23,9 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
   void **v13; // rbx
   struct tagPOINT *v14; // rdx
   int v15; // esi
-  void *v16; // rcx
+  HBITMAP hbmpItem; // rcx
   int DpiForMonitorFromPoint; // eax
-  int v18; // edx
+  UINT fType; // edx
   int v19; // eax
 
   *a8 = 0LL;
@@ -55,17 +55,17 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
     {
       if ( a1 == 1 )
       {
-        v16 = *(void **)(a2 + 72);
-        *((_DWORD *)v13 + 7) = v16 != 0LL ? 77 : -1;
-        DeleteObject(v16);
+        hbmpItem = a2->hbmpItem;
+        *((_DWORD *)v13 + 7) = hbmpItem != 0LL ? 77 : -1;
+        DeleteObject(hbmpItem);
       }
       else
       {
-        v13[4] = *(void **)(a2 + 72);
+        v13[4] = a2->hbmpItem;
         *((_DWORD *)v13 + 7) = -1;
       }
-      v13[5] = *(void **)(a2 + 32);
-      v13[6] = *(void **)(a2 + 40);
+      v13[5] = a2->hbmpChecked;
+      v13[6] = a2->hbmpUnchecked;
       if ( a6 )
       {
         DpiForMonitorFromPoint = *(_DWORD *)(a6 + 64);
@@ -79,13 +79,13 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
         DpiForMonitorFromPoint = ImmersiveContextMenuHelper::_GetDpiForMonitorFromPoint(a4, v14);
       }
       *((_DWORD *)v13 + 16) = DpiForMonitorFromPoint;
-      v18 = *(_DWORD *)(a2 + 8);
-      if ( (v18 & 0x800) != 0 )
+      fType = a2->fType;
+      if ( (fType & 0x800) != 0 )
       {
         *((_DWORD *)v13 + 6) = 2048;
         v19 = 2560;
       }
-      else if ( *(_QWORD *)(a2 + 24) )
+      else if ( a2->hSubMenu )
       {
         *((_DWORD *)v13 + 6) = 16;
         v19 = 528;
@@ -95,7 +95,7 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
         *((_DWORD *)v13 + 6) = 0;
         v19 = 512;
       }
-      if ( (v18 & 0x200) != 0 )
+      if ( (fType & 0x200) != 0 )
       {
         *((_DWORD *)v13 + 6) = v19;
       }

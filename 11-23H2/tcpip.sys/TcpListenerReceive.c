@@ -34,7 +34,7 @@ void __fastcall TcpListenerReceive(
 {
   unsigned int *v7; // r13
   __int64 v10; // r12
-  __int64 v11; // rcx
+  SCOPE_ID *v11; // rcx
   __int64 v12; // rdi
   __int64 v13; // r14
   __int64 v14; // rbx
@@ -49,7 +49,7 @@ void __fastcall TcpListenerReceive(
   char *SynTcb; // rax
   __int64 v24; // rdx
   int v25; // eax
-  __int64 v26; // rbx
+  SCOPE_ID *v26; // rbx
   int v27; // r8d
   __int64 v28; // r9
   __int16 v29[4]; // [rsp+20h] [rbp-B1h]
@@ -76,11 +76,11 @@ void __fastcall TcpListenerReceive(
   *(_QWORD *)v40 = a6;
   v10 = a2;
   *(_QWORD *)v39 = a7;
-  v11 = (__int64)*a3;
+  v11 = *a3;
   v45 = (SCOPE_ID *)a4;
   v44 = a2;
   v38 = a5;
-  if ( v11 == a4 )
+  if ( v11 == (SCOPE_ID *)a4 )
   {
     return;
   }
@@ -88,7 +88,7 @@ void __fastcall TcpListenerReceive(
   {
     v35 = 5;
     v12 = 0LL;
-    v13 = *(_QWORD *)(v11 + 72);
+    v13 = *(_QWORD *)&v11[18].0;
     v14 = 0LL;
     RunRef = 0LL;
     v37 = 0LL;
@@ -115,7 +115,7 @@ void __fastcall TcpListenerReceive(
       v27 = 23;
       goto LABEL_40;
     }
-    if ( (*(_BYTE *)(v11 + 16) & 1) == 0 )
+    if ( (*(_BYTE *)&v11[4].0 & 1) == 0 )
     {
       if ( v7[2] )
       {
@@ -327,7 +327,7 @@ LABEL_17:
     {
       break;
     }
-    v26 = (__int64)v45;
+    v26 = v45;
     if ( v21 == v45 )
     {
       return;
@@ -338,9 +338,9 @@ LABEL_17:
       _InterlockedDecrement(v15);
       return;
     }
-    v11 = (__int64)*a3;
+    v11 = *a3;
     v7 = v38;
-    if ( *a3 == (SCOPE_ID *)v26 )
+    if ( *a3 == v26 )
     {
       return;
     }

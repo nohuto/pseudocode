@@ -46,8 +46,8 @@ __int64 WfpSetVpnTriggerFilePaths(__int64 a1, __int64 a2, _QWORD *a3, ...)
   ULONG_PTR v24[2]; // [rsp+30h] [rbp-10h] BYREF
   PRTL_DYNAMIC_HASH_TABLE HashTable; // [rsp+90h] [rbp+50h] BYREF
   __int64 v26; // [rsp+98h] [rbp+58h] BYREF
-  va_list va; // [rsp+98h] [rbp+58h]
   va_list va1; // [rsp+A0h] [rbp+60h] BYREF
+  va_list va; // [rsp+98h] [rbp+58h]
 
   va_start(va1, a3);
   va_start(va, a3);
@@ -157,7 +157,7 @@ LABEL_23:
       {
         LODWORD((*v15)[2].Linkage.Blink) = v17[2].Linkage.Blink;
         BYTE4(v17[2].Linkage.Blink) = 1;
-        v7 = WfpCopyTriggerTimeEntryList(&v17[1], (__int64)&(*v15)[1]);
+        v7 = WfpCopyTriggerTimeEntryList(&v17[1], *v15 + 1);
         if ( v7 )
         {
           goto LABEL_17;

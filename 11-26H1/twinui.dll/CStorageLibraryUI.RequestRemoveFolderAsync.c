@@ -26,14 +26,14 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(struct IUnknown *
   __int64 v10; // rbx
   __int64 (__fastcall *v11)(__int64, GUID *, __int64 *); // rdi
   __int64 v12; // rbx
-  __int64 lpVtbl; // rdi
+  IUnknownVtbl *lpVtbl; // rdi
   void *v14; // rax
   __int64 v15; // r8
   __int64 (__fastcall ***v17)(_QWORD, GUID *, __int64 *); // [rsp+20h] [rbp-49h] BYREF
   int v18; // [rsp+28h] [rbp-41h] BYREF
   __int64 v19; // [rsp+2Ch] [rbp-3Dh]
   __int64 v20; // [rsp+38h] [rbp-31h] BYREF
-  __int64 v21; // [rsp+40h] [rbp-29h]
+  struct IUnknown *v21; // [rsp+40h] [rbp-29h]
   __int64 v22; // [rsp+48h] [rbp-21h] BYREF
   int v23; // [rsp+50h] [rbp-19h]
   __int128 v24; // [rsp+58h] [rbp-11h]
@@ -66,7 +66,7 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(struct IUnknown *
         v20 = 0LL;
         CMarshaledInterface::Marshal(&v20, &GUID_00000000_0000_0000_c000_000000000046, a1, 2);
         v21 = 0LL;
-        if ( !v20 || (v21 = (__int64)&a1[-2], a1 == (struct IUnknown *)16) )
+        if ( !v20 || (v21 = a1 - 2, a1 == (struct IUnknown *)16) )
         {
           ValidatedStorageItem = -2147024882;
         }
@@ -77,12 +77,12 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(struct IUnknown *
           v24 = 0LL;
           v25[0] = v20;
           Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v25);
-          v25[1] = v21;
+          v25[1] = (__int64)v21;
           Windows::Internal::AsyncWindowOperation::AsyncWindowOperation(
             (Windows::Internal::AsyncWindowOperation *)v26,
             (const struct Windows::Internal::AsyncWindowOperation *)&v22);
           v12 = v27;
-          lpVtbl = (__int64)a1[6].lpVtbl;
+          lpVtbl = a1[6].lpVtbl;
           v18 = 1;
           v19 = 128LL;
           v14 = operator new(88LL, (const struct std::nothrow_t *)&std::nothrow);
@@ -91,7 +91,7 @@ __int64 __fastcall CStorageLibraryUI::RequestRemoveFolderAsync(struct IUnknown *
             v6 = Windows::Internal::COperationLambdaVar_1__lambda_4af098f92d5666742543a53418d89411__Windows::Internal::CBasicResult_unsigned_char_0__IShellItem_IShellItem_::COperationLambdaVar_1__lambda_4af098f92d5666742543a53418d89411__Windows::Internal::CBasicResult_unsigned_char_0__IShellItem_IShellItem___lambda_4af098f92d5666742543a53418d89411___(
                    (__int64)v14,
                    v25,
-                   lpVtbl,
+                   (__int64)lpVtbl,
                    v12);
           }
           ValidatedStorageItem = Windows::Internal::MakeAsyncOperationHelper<Windows::Internal::CBasicResult<unsigned char,0>,bool,Windows::Internal::ComTaskPoolHandler>(

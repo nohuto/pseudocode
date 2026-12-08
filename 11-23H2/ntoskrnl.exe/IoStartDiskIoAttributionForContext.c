@@ -46,7 +46,7 @@ void __fastcall IoStartDiskIoAttributionForContext(PRTL_BALANCED_NODE Node)
   {
     while ( 1 )
     {
-      if ( (int)IopDiskIoAttributionTreeCompare((unsigned __int64 *)&Node[1], v3) < 0 )
+      if ( (int)IopDiskIoAttributionTreeCompare(Node + 1, v3) < 0 )
       {
         v6 = *(_QWORD *)v3;
         if ( v5 )

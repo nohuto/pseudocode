@@ -38,7 +38,7 @@ __int64 __fastcall XamlLauncherState::Initialize(
         struct IXamlLauncherStateCallback *a5)
 {
   __int64 v9; // r14
-  BOOL v10; // ebx
+  _BOOL8 v10; // rbx
   __int64 v11; // rdx
   DisableSearchPolicy *v12; // rcx
   __int64 v13; // r8
@@ -186,8 +186,14 @@ __int64 __fastcall XamlLauncherState::Initialize(
   }
   *((_QWORD *)this + 13) = a5;
   memset(StringSid, 0, sizeof(StringSid));
-  v10 = (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, StringSid) >= 0
-     && GetAssignedAccessTypeForUser(StringSid[0], 0) == 2;
+  if ( (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, StringSid) < 0 )
+  {
+    LODWORD(v10) = 0;
+  }
+  else
+  {
+    v10 = (unsigned int)GetAssignedAccessTypeForUser(StringSid[0], 0) == 2;
+  }
   Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)StringSid);
   if ( v10 || (v15 = !IsPPIEdition(), v16 = 0, !v15) )
   {
@@ -740,7 +746,7 @@ __int64 __fastcall XamlLauncherState::Initialize(
                                 }
                                 else
                                 {
-                                  *(_QWORD *)v76 = &XamlLauncherState::OnCortanaNotifyRelaunch;
+                                  *(_QWORD *)v76 = XamlLauncherState::OnCortanaNotifyRelaunch;
                                   v76[2] = 0;
                                   v126 = StringSid[0];
                                   v127 = *(_OWORD *)v76;

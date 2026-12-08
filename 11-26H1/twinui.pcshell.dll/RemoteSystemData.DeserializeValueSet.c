@@ -17,19 +17,19 @@ struct IUnknown *__fastcall RemoteSystemData::DeserializeValueSet(struct IUnknow
 {
   signed int v6; // eax
   signed int v7; // eax
-  void (__fastcall *v8)(__int64, __int64 *); // rbx
+  struct IUnknown *(__fastcall *v8)(struct IUnknown *, __int64 *); // rbx
   struct IUnknown *v9; // rdx
   void **v10; // rax
   signed int PropertySetSerializer; // eax
   signed int v12; // eax
-  void (__fastcall *v14)(__int64, __int64 *); // [rsp+28h] [rbp-30h] BYREF
+  struct IUnknown *(__fastcall *v14)(struct IUnknown *, __int64 *); // [rsp+28h] [rbp-30h] BYREF
   unsigned int v15; // [rsp+30h] [rbp-28h] BYREF
   __int128 v16; // [rsp+38h] [rbp-20h]
   struct IUnknown v17; // [rsp+98h] [rbp+40h] BYREF
   signed int v18; // [rsp+A0h] [rbp+48h] BYREF
   __int64 v19; // [rsp+A8h] [rbp+50h] BYREF
 
-  v14 = (void (__fastcall *)(__int64, __int64 *))&qword_18092F128;
+  v14 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))&qword_18092F128;
   _InterlockedAdd64(&qword_18092F128, 1uLL);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Storage::Streams::DataWriter,winrt::Windows::Foundation::IActivationFactory> )
   {
@@ -41,11 +41,11 @@ struct IUnknown *__fastcall RemoteSystemData::DeserializeValueSet(struct IUnknow
   else
   {
     _InterlockedDecrement64(&qword_18092F128);
-    v14 = (void (__fastcall *)(__int64, __int64 *))_lambda_8441d61fff3622fd578730ad9b988339_::_lambda_invoker_cdecl_;
+    v14 = _lambda_8441d61fff3622fd578730ad9b988339_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::Storage::Streams::DataWriter,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Storage::Streams::DataWriter (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       a1,
       (__int64)&v17,
-      &v14);
+      (void (__fastcall **)(__int64, __int64 *))&v14);
   }
   v15 = 0;
   v16 = 0LL;
@@ -73,7 +73,7 @@ struct IUnknown *__fastcall RemoteSystemData::DeserializeValueSet(struct IUnknow
   winrt::Windows::Foundation::Collections::ValueSet::ValueSet(a1);
   v15 = 0;
   v16 = 0LL;
-  v12 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *, void (__fastcall *)(__int64, __int64 *)))(*(_QWORD *)v19 + 56LL))(
+  v12 = (*(__int64 (__fastcall **)(__int64, IUnknownVtbl *, struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *)))(*(_QWORD *)v19 + 56LL))(
           v19,
           a1->lpVtbl,
           v8);

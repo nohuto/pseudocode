@@ -23,7 +23,7 @@ __int64 __fastcall CBrushRenderingGraph::RenderSubgraphToIntermediate(
         const struct D2D_SIZE_F *a6,
         struct EffectInput *a7)
 {
-  __int64 v9; // xmm1_8
+  struct D2D_VECTOR_2F v9; // xmm1_8
   int v11; // eax
   unsigned int v12; // ebx
   unsigned int v14; // ebx
@@ -51,11 +51,11 @@ __int64 __fastcall CBrushRenderingGraph::RenderSubgraphToIntermediate(
   v33 = 0LL;
   v26 = 0LL;
   v31 = 0LL;
-  v9 = (__int64)*a5;
+  v9 = *a5;
   v30 = *a4;
   v32 = a6;
   v25 = 0LL;
-  *(_QWORD *)&v31 = v9;
+  *(struct D2D_VECTOR_2F *)&v31 = v9;
   v11 = CBrushRenderingGraph::GatherEffectInputs((CBrushRenderingGraph *)this, (__int64)a3, a4, (__int64 *)&v25);
   v12 = v11;
   if ( v11 < 0 )

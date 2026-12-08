@@ -80,7 +80,7 @@ void __fastcall FsRtlReleaseHeaderMutex(__int64 a1, volatile signed __int32 *a2)
   ULONG_PTR v55; // [rsp+30h] [rbp-58h]
   unsigned __int16 v56; // [rsp+90h] [rbp+8h]
   char Priority; // [rsp+98h] [rbp+10h]
-  __int64 v58; // [rsp+A0h] [rbp+18h]
+  struct _KPRCB *v58; // [rsp+A0h] [rbp+18h]
   ULONG_PTR v59; // [rsp+A8h] [rbp+20h]
 
   if ( a2 )
@@ -120,7 +120,7 @@ void __fastcall FsRtlReleaseHeaderMutex(__int64 a1, volatile signed __int32 *a2)
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
       }
       CurrentPrcb = KeGetCurrentPrcb();
-      v58 = (__int64)CurrentPrcb;
+      v58 = CurrentPrcb;
       KiAcquireKobjectLockSafe((volatile signed __int32 *)(v2 + 24));
       v12 = v2 + 32;
       *(_DWORD *)(v2 + 28) = 1;
@@ -140,7 +140,7 @@ LABEL_29:
               KeAbPreWakeupThread((AutoBoost *)&Next[-27], (struct _KTHREAD *)v2, v11);
             }
           }
-          KiExitDispatcher((__int64)CurrentPrcb, 0LL, 1, 1u, CurrentIrql);
+          KiExitDispatcher(CurrentPrcb, 0LL, 1, 1u, CurrentIrql);
           goto LABEL_31;
         }
         v14 = *(_QWORD *)v13;
@@ -158,7 +158,7 @@ LABEL_29:
         if ( v16 == 2 )
         {
           *(_BYTE *)(v13 + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(v13 + 24), (_QWORD *)v13);
+          KiInsertQueueInternal(*(_QWORD *)(v13 + 24), (LIST_ENTRY *)v13);
 LABEL_28:
           v20 = *(_DWORD *)(v2 + 28) - 1;
           *(_DWORD *)(v2 + 28) = v20;
@@ -207,19 +207,19 @@ LABEL_25:
       }
       if ( *(_BYTE *)(v18 + 388) == 5 )
       {
-        v17 = KiSignalThread(v58, v18, v56, v13);
+        v17 = KiSignalThread((__int64)v58, v18, v56, v13);
         if ( v17 )
         {
           v40 = *(int **)(v13 + 32);
           if ( (*(_BYTE *)v40 & 0x7F) == 2 )
           {
-            KiWaitSatisfyMutant(v40, v18, v58);
+            KiWaitSatisfyMutant(v40, (struct _KTHREAD *)v18, v58);
           }
         }
       }
       v2 = v59;
       *(_QWORD *)(v18 + 64) = 0LL;
-      CurrentPrcb = (struct _KPRCB *)v58;
+      CurrentPrcb = v58;
       ++*(_BYTE *)(v13 + 17);
       if ( !v17 )
       {

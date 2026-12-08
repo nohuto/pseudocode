@@ -21,20 +21,20 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IUwpWindowWrapperInternal,wil::er
         __int64 *a3)
 {
   unsigned __int64 v3; // rbx
-  __int64 v5; // r15
-  __int64 v7; // rax
+  signed __int64 v5; // r15
+  signed __int64 v7; // rax
   unsigned __int64 v9; // rbp
   unsigned __int64 v10; // rcx
   unsigned __int64 v11; // rdx
   __int64 size_of; // rax
   __int64 *v13; // rsi
-  __int64 *v14; // r15
+  HSTRING_HEADER *v14; // r15
   __int64 *v15; // rdx
   __int64 *v16; // r8
   __int64 *v17; // rcx
   _QWORD v19[3]; // [rsp+20h] [rbp-58h] BYREF
-  __int64 *v20; // [rsp+38h] [rbp-40h]
-  __int64 *v21; // [rsp+40h] [rbp-38h]
+  void *v20; // [rsp+38h] [rbp-40h]
+  char *v21; // [rsp+40h] [rbp-38h]
 
   v3 = 0x1FFFFFFFFFFFFFFFLL;
   v5 = a2 - *a1;
@@ -58,8 +58,8 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IUwpWindowWrapperInternal,wil::er
   v19[0] = a1;
   v13 = (__int64 *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
   v19[2] = v3;
-  v14 = &v13[v5];
-  v21 = v14 + 1;
+  v14 = (HSTRING_HEADER *)&v13[v5];
+  v21 = &v14->Reserved.Reserved2[8];
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
     v14,
     a3);
@@ -74,7 +74,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IUwpWindowWrapperInternal,wil::er
       a2,
       v13);
     v15 = a1[1];
-    v16 = v14 + 1;
+    v16 = (__int64 *)&v14->Reserved.Reserved2[8];
     v17 = a2;
     v20 = v13;
   }
@@ -89,5 +89,5 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IUwpWindowWrapperInternal,wil::er
     v9,
     v3);
   std::vector<wil::com_ptr_t<IDCompThumbnail,wil::err_returncode_policy>>::_Reallocation_guard::~_Reallocation_guard((__int64)v19);
-  return v14;
+  return (__int64 *)v14;
 }

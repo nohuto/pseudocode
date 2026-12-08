@@ -14,13 +14,13 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
         winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow *this,
         const struct IInspectable *a2)
 {
-  __int64 *v3; // rbx
+  struct IUnknown *v3; // rbx
   int v4; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   __int64 v6; // [rsp+30h] [rbp+8h] BYREF
 
   v6 = 0LL;
-  v3 = (__int64 *)((char *)this + 32);
+  v3 = (struct IUnknown *)((char *)this + 32);
   if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 4, &v6) )
   {
     wil::details::in1diag3::Throw_Hr(

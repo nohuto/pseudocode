@@ -37,7 +37,7 @@ _QWORD *VrpDecrementSiloCount()
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&VrpActiveSilosLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&VrpActiveSilosLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&VrpActiveSilosLock);
   }
   KeAbPostRelease((ULONG_PTR)&VrpActiveSilosLock);
   return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

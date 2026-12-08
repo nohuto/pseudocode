@@ -46,7 +46,7 @@ __int64 __fastcall CmpLoadKeyCommon(
         _OWORD *a11)
 {
   __int16 v12; // r12
-  char *v14; // rbx
+  __int64 v14; // rbx
   int v15; // r14d
   _DWORD *v16; // rdi
   int v17; // eax
@@ -71,7 +71,7 @@ __int64 __fastcall CmpLoadKeyCommon(
   *(_DWORD *)(P + 160) |= 0x20u;
   v12 = a3;
   Event = a6;
-  v14 = (char *)P;
+  v14 = P;
   v33 = a8;
   BugCheckParameter2 = 0LL;
   memset(&ApcState, 0, sizeof(ApcState));
@@ -80,14 +80,14 @@ __int64 __fastcall CmpLoadKeyCommon(
   if ( (a3 & 0x10) != 0 )
   {
     P = *(unsigned int *)(P + 4120);
-    *((_DWORD *)v14 + 1030) = P | 0x20;
+    *(_DWORD *)(v14 + 4120) = P | 0x20;
     if ( (a3 & 0x20) != 0 )
     {
       P = (unsigned int)P | 0x60;
-      *((_DWORD *)v14 + 1030) = P;
+      *(_DWORD *)(v14 + 4120) = P;
     }
   }
-  *((_DWORD *)v14 + 1030) |= 1u;
+  *(_DWORD *)(v14 + 4120) |= 1u;
   LOCK_HIVE_LOAD(P, a2, a3, (struct _KLOCK_ENTRIES *)a4);
   CmpLockRegistryFreezeAware(1);
   if ( a4 && !v15 )
@@ -98,14 +98,14 @@ __int64 __fastcall CmpLoadKeyCommon(
       v31 = 16;
       goto LABEL_16;
     }
-    v22 = CmpJoinClassOfTrust((__int64)v14, *(_QWORD *)(*(_QWORD *)(a4 + 8) + 32LL), a7);
+    v22 = CmpJoinClassOfTrust(v14, *(_QWORD *)(*(_QWORD *)(a4 + 8) + 32LL), a7);
     v18 = v22;
     if ( v22 < 0 )
     {
       v31 = 32;
       goto LABEL_35;
     }
-    v22 = CmpVEAddHiveToSIDMappingTable((__int64)v14, a2);
+    v22 = CmpVEAddHiveToSIDMappingTable(v14, a2);
     v18 = v22;
     if ( v22 < 0 )
     {
@@ -138,7 +138,7 @@ LABEL_42:
       CmpUnlockRegistry();
       UNLOCK_HIVE_LOAD();
       CmpAttachToRegistryProcess(&ApcState);
-      CmpDestroyHive(v14);
+      CmpDestroyHive((char *)v14);
       CmpDetachFromRegistryProcess((__int64)&ApcState);
       goto LABEL_31;
     }
@@ -147,7 +147,7 @@ LABEL_42:
   v17 = CmpLinkHiveToMaster(
           *(unsigned __int16 **)(a2 + 16),
           *(_QWORD *)(a2 + 8),
-          (__int64)v14,
+          v14,
           a9,
           0x200u,
           v15 != 0,
@@ -178,8 +178,8 @@ LABEL_42:
   CmpLockRegistryFreezeAware(1);
   if ( v15 )
   {
-    CmpReferenceKeyControlBlockUnsafe(*((volatile signed __int64 **)v14 + 368));
-    *v20 = (volatile signed __int64 *)*((_QWORD *)v14 + 368);
+    CmpReferenceKeyControlBlockUnsafe(*(volatile signed __int64 **)(v14 + 2944));
+    *v20 = *(volatile signed __int64 **)(v14 + 2944);
   }
   CmpLockHiveListExclusive();
   v21 = (_QWORD *)qword_140FD8D50;
@@ -187,43 +187,43 @@ LABEL_42:
   {
     __fastfail(3u);
   }
-  *((_QWORD *)v14 + 202) = qword_140FD8D50;
-  *((_QWORD *)v14 + 201) = &CmpHiveListHead;
+  *(_QWORD *)(v14 + 1616) = qword_140FD8D50;
+  *(_QWORD *)(v14 + 1608) = &CmpHiveListHead;
   *v21 = v14 + 1608;
-  qword_140FD8D50 = (__int64)(v14 + 1608);
+  qword_140FD8D50 = v14 + 1608;
   CmpUnlockHiveList();
   CmpUnlockRegistry();
   CmpAttachToRegistryProcess(&ApcState);
-  CmpRecheckHiveVolumePolicy((__int64)v14);
+  CmpRecheckHiveVolumePolicy(v14);
   CmpDetachFromRegistryProcess((__int64)&ApcState);
   CmpDereferenceKeyControlBlockUnsafe(v19);
   UNLOCK_HIVE_LOAD();
   if ( (v12 & 0x110) == 0 )
   {
     LOBYTE(v24) = a10;
-    CmpInitCmRM((__int64)v14, v24);
-    *((_DWORD *)v14 + 1030) |= 8u;
+    CmpInitCmRM(v14, v24);
+    *(_DWORD *)(v14 + 4120) |= 8u;
   }
   if ( a9 )
   {
     CmpAttachToRegistryProcess(&ApcState);
-    CmpFlushHive((ULONG_PTR)v14, 4);
+    CmpFlushHive(v14, 4);
     CmpDetachFromRegistryProcess((__int64)&ApcState);
   }
   if ( !v15 )
   {
-    CmpAddToHiveFileList((__int64)v14);
+    CmpAddToHiveFileList(v14);
   }
-  v25 = *((_QWORD *)v14 + 520);
+  v25 = *(_QWORD *)(v14 + 4160);
   if ( v25 )
   {
-    TmEnableCallbacks(*(PKRESOURCEMANAGER *)(v25 + 56), CmKtmNotification, *((PVOID *)v14 + 520));
-    CmRmFinalizeRecovery(*((_QWORD *)v14 + 520));
+    TmEnableCallbacks(*(PKRESOURCEMANAGER *)(v25 + 56), (PTM_RM_NOTIFICATION)CmKtmNotification, *(PVOID *)(v14 + 4160));
+    CmRmFinalizeRecovery(*(_QWORD *)(v14 + 4160));
   }
-  CmpTrimHive(v14);
+  CmpTrimHive((_DWORD *)v14);
   LOCK_HIVE_LOAD(v27, v26, v28, v29);
-  *((_DWORD *)v14 + 40) &= ~0x20u;
-  *((_QWORD *)v14 + 522) = 0LL;
+  *(_DWORD *)(v14 + 160) &= ~0x20u;
+  *(_QWORD *)(v14 + 4176) = 0LL;
   UNLOCK_HIVE_LOAD();
   v18 = 0;
 LABEL_31:

@@ -22,7 +22,7 @@ __int64 __fastcall RtlpInitRandomExVector(PRTL_RUN_ONCE RunOnce, PVOID Parameter
     RtlRaiseStatus(v3);
   }
   v4 = &RtlpRandomExConstantVector;
-  LODWORD(v5) = dword_18019C3A8 ^ ProcessInformation;
+  LODWORD(v5) = unk_18019C3A8 ^ ProcessInformation;
   v6 = 128LL;
   do
   {

@@ -27,19 +27,19 @@
 __int64 __fastcall IPSecPlumbSa(volatile signed __int32 *a1, volatile signed __int32 *a2, unsigned int a3)
 {
   SIZE_T v3; // r15
-  __int64 *v4; // rsi
-  __int64 v5; // r12
+  volatile signed __int32 **v4; // rsi
+  PVOID v5; // r12
   unsigned __int32 *v6; // rdi
   volatile signed __int32 *v7; // r13
-  __int64 v8; // r14
+  volatile signed __int32 *v8; // r14
   __int64 v9; // rcx
   __int64 v10; // rbx
   __int64 v11; // rax
   __int64 v12; // rcx
   __int64 v13; // rax
-  __int64 *v14; // rax
-  PVOID *v15; // rcx
-  _QWORD *v16; // rax
+  volatile signed __int32 **v14; // rax
+  volatile signed __int32 **v15; // rcx
+  volatile signed __int32 *v16; // rax
   __int64 v17; // rcx
   __int64 v18; // rcx
   unsigned __int32 v19; // edx
@@ -98,24 +98,24 @@ __int64 __fastcall IPSecPlumbSa(volatile signed __int32 *a1, volatile signed __i
   __int64 v72; // rcx
   volatile signed __int32 *v73; // rdx
   __int64 v74; // rcx
-  __int64 *v76; // r15
+  volatile signed __int32 *v76; // r15
   __int64 v77; // rcx
   __int64 v78; // r8
-  __int64 **v79; // rax
+  volatile signed __int32 **v79; // rax
   __int64 v80; // rcx
   __int64 v81; // [rsp+20h] [rbp-79h]
   unsigned __int32 *v82; // [rsp+30h] [rbp-69h]
-  __int64 *v83; // [rsp+38h] [rbp-61h]
+  volatile signed __int32 **v83; // [rsp+38h] [rbp-61h]
   unsigned __int32 *v84; // [rsp+40h] [rbp-59h] BYREF
-  __int64 *v85; // [rsp+48h] [rbp-51h] BYREF
-  __int64 v86; // [rsp+50h] [rbp-49h]
+  volatile signed __int32 **v85; // [rsp+48h] [rbp-51h] BYREF
+  PVOID v86; // [rsp+50h] [rbp-49h]
   _DWORD *v87; // [rsp+58h] [rbp-41h] BYREF
   unsigned __int32 *v88; // [rsp+60h] [rbp-39h]
   unsigned __int32 *v89; // [rsp+68h] [rbp-31h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+70h] [rbp-29h] BYREF
   _KLOCK_QUEUE_HANDLE v91; // [rsp+88h] [rbp-11h] BYREF
   _KLOCK_QUEUE_HANDLE v92[3]; // [rsp+A0h] [rbp+7h] BYREF
-  __int64 *v93; // [rsp+100h] [rbp+67h] BYREF
+  volatile signed __int32 **v93; // [rsp+100h] [rbp+67h] BYREF
   volatile signed __int32 *v94; // [rsp+108h] [rbp+6Fh] BYREF
   __int64 v95; // [rsp+118h] [rbp+7Fh]
 
@@ -131,7 +131,7 @@ __int64 __fastcall IPSecPlumbSa(volatile signed __int32 *a1, volatile signed __i
   v83 = 0LL;
   v93 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v8 = (__int64)a1;
+  v8 = a1;
   ReferenceAdd((__int64)a1, a1);
   _InterlockedIncrement(v7 + 21);
   if ( *((_DWORD *)v7 + 20) != 2 || *((_DWORD *)v7 + 21) <= *((_DWORD *)v7 + 29) )
@@ -141,14 +141,14 @@ __int64 __fastcall IPSecPlumbSa(volatile signed __int32 *a1, volatile signed __i
     if ( v11 )
     {
       WfpReportErrorIPSec(v11, "IPSecAllocateOffloadSaParams", 1165LL);
-      v5 = (__int64)v87;
+      v5 = v87;
       goto LABEL_95;
     }
-    v5 = (__int64)v87;
-    v86 = (__int64)v87;
+    v5 = v87;
+    v86 = v87;
     ReferenceInit(v87);
     IPSecRefItomIf(v12, (__int64)v7);
-    *(_QWORD *)(v5 + 16) = v7;
+    *((_QWORD *)v5 + 2) = v7;
     v10 = WfpPoolAllocNonPaged(v3, 'SotI', &v84);
     if ( !v10 )
     {
@@ -163,49 +163,49 @@ __int64 __fastcall IPSecPlumbSa(volatile signed __int32 *a1, volatile signed __i
           WfpReportErrorIPSec(v13, "IPsecInsertInSaList", 2151LL);
           v4 = v85;
           v6 = v84;
-          v76 = v93;
+          v76 = (volatile signed __int32 *)v93;
           goto LABEL_96;
         }
         IPSecAcquireLockItomIf((__int64)v7, &v91);
         v14 = v93;
         v83 = v93;
         *v93 = v8;
-        v15 = (PVOID *)*((_QWORD *)v7 + 5);
+        v15 = (volatile signed __int32 **)*((_QWORD *)v7 + 5);
         if ( *v15 != v7 + 8 )
         {
           goto LABEL_114;
         }
-        v16 = v14 + 1;
-        *v16 = v7 + 8;
-        v16[1] = v15;
+        v16 = (volatile signed __int32 *)(v14 + 1);
+        *(_QWORD *)v16 = v7 + 8;
+        *((_QWORD *)v16 + 1) = v15;
         *v15 = v16;
         *((_QWORD *)v7 + 5) = v16;
         IPSecReleaseLockItomIf((__int64)v15, &v91);
-        ReferenceAdd(v17, (volatile signed __int32 *)v8);
-        KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v8 + 496), &LockHandle);
-        v18 = 1072LL;
+        ReferenceAdd(v17, v8);
+        KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v8 + 62, &LockHandle);
+        v18 = 268LL;
         v6 = v84;
         v19 = 1084;
         if ( *((_DWORD *)v7 + 20) == 1 )
         {
-          v20 = *(__int16 *)(v8 + 184);
-          if ( *(_DWORD *)(v8 + 120) == 4 )
+          v20 = *((__int16 *)v8 + 92);
+          if ( *((_DWORD *)v8 + 30) == 4 )
           {
-            if ( *(_WORD *)(v8 + 1078) || *(_WORD *)(v8 + 1076) )
+            if ( *((_WORD *)v8 + 539) || *((_WORD *)v8 + 538) )
             {
               if ( (unsigned int)v3 < 0xC8 )
               {
                 goto LABEL_78;
               }
-              *v84 = _byteswap_ulong(*(_DWORD *)(v8 + 1068));
-              v6[2] = _byteswap_ulong(*(_DWORD *)(v8 + 1072));
+              *v84 = _byteswap_ulong(*((_DWORD *)v8 + 267));
+              v6[2] = _byteswap_ulong(*((_DWORD *)v8 + 268));
               v6[1] = -1;
               v6[3] = -1;
               *((_QWORD *)v6 + 2) = 0LL;
               v6[44] = 1;
               *((_WORD *)v6 + 90) = -27631;
               *((_QWORD *)v6 + 23) = 0LL;
-              v21 = *(_DWORD *)(v8 + 504) & 2;
+              v21 = v8[126] & 2;
               v89 = 0LL;
               v22 = v21 != 0;
               LOBYTE(v93) = 1;
@@ -224,7 +224,7 @@ LABEL_22:
               {
                 while ( 1 )
                 {
-                  v31 = *(_QWORD *)(v8 + 192);
+                  v31 = *((_QWORD *)v8 + 24);
                   v32 = 11LL * v30;
                   v19 = 2 * v30;
                   v33 = &v6[v32 + 9];
@@ -334,60 +334,60 @@ LABEL_46:
           }
           else
           {
-            v18 = 1084LL;
+            v18 = 271LL;
           }
           if ( (unsigned int)v3 < 0xB8 )
           {
             goto LABEL_78;
           }
-          v24 = *(_DWORD *)(v8 + 1068);
-          v25 = (*(_DWORD *)(v8 + 504) & 0x100) == 0;
+          v24 = *((_DWORD *)v8 + 267);
+          v25 = (v8[126] & 0x100) == 0;
           v88 = 0LL;
           v89 = v84;
           v26 = _byteswap_ulong(v24);
           if ( v25 )
           {
             *v84 = v26;
-            v6[2] = _byteswap_ulong(*(_DWORD *)(v8 + v18));
+            v6[2] = _byteswap_ulong(v8[v18]);
           }
           else
           {
             v84[6] = v26;
-            v6[7] = _byteswap_ulong(*(_DWORD *)(v8 + v18));
+            v6[7] = _byteswap_ulong(v8[v18]);
           }
           v6[1] = -1;
           v6[3] = -1;
           *((_QWORD *)v6 + 2) = 0LL;
-          v27 = *(_DWORD *)(v8 + 504) & 2;
+          v27 = v8[126] & 2;
           LOBYTE(v93) = 0;
           v22 = v27 != 0;
           v23 = 45LL;
           goto LABEL_22;
         }
         *v84 = 11141504;
-        if ( *(_DWORD *)(v8 + 120) != 4 )
+        if ( *((_DWORD *)v8 + 30) != 4 )
         {
-          v18 = 1084LL;
+          v18 = 271LL;
         }
-        v19 = *(_DWORD *)(v8 + 184);
+        v19 = *((_DWORD *)v8 + 46);
         v6[1] = v19;
-        if ( (*(_DWORD *)(v8 + 504) & 2) != 0 )
+        if ( (v8[126] & 2) != 0 )
         {
           v6[2] |= 1u;
         }
-        if ( *(_DWORD *)(v8 + 120) == 4 )
+        if ( *((_DWORD *)v8 + 30) == 4 )
         {
-          v6[3] = _byteswap_ulong(*(_DWORD *)(v8 + 1068));
-          v6[4] = _byteswap_ulong(*(_DWORD *)(v18 + v8));
+          v6[3] = _byteswap_ulong(*((_DWORD *)v8 + 267));
+          v6[4] = _byteswap_ulong(v8[v18]);
         }
         else
         {
-          *(_OWORD *)(v6 + 3) = *(_OWORD *)(v8 + 1068);
-          v46 = *(_OWORD *)(v18 + v8);
+          *(_OWORD *)(v6 + 3) = *(_OWORD *)(v8 + 267);
+          v46 = *(_OWORD *)&v8[v18];
           v6[2] |= 0x10u;
           *(_OWORD *)(v6 + 7) = v46;
         }
-        if ( *(_DWORD *)(v8 + 120) == 4 && (*(_WORD *)(v8 + 1078) || *(_WORD *)(v8 + 1076)) )
+        if ( *((_DWORD *)v8 + 30) == 4 && (*((_WORD *)v8 + 539) || *((_WORD *)v8 + 538)) )
         {
           v6[14] = 1;
         }
@@ -410,17 +410,17 @@ LABEL_78:
           *((_DWORD *)v85 + 6) = gIPSecIfdbEpoch;
           v69 = 0;
           *v4 = v8;
-          v4[4] = v5;
+          v4[4] = (volatile signed __int32 *)v5;
           *((_DWORD *)v4 + 2) = v68;
-          if ( *(_DWORD *)(v8 + 120) == 4 && (*(_WORD *)(v8 + 1078) || *(_WORD *)(v8 + 1076)) )
+          if ( *((_DWORD *)v8 + 30) == 4 && (*((_WORD *)v8 + 539) || *((_WORD *)v8 + 538)) )
           {
             v69 = 1;
           }
-          *(_BYTE *)(v5 + 32) = v69;
-          v70 = v4[4];
-          *(_DWORD *)(v70 + 28) = *(_DWORD *)(v8 + 120);
-          v4[2] = (__int64)v6;
-          v71 = *(_DWORD *)(v8 + 868);
+          *((_BYTE *)v5 + 32) = v69;
+          v70 = (__int64)v4[4];
+          *(_DWORD *)(v70 + 28) = *((_DWORD *)v8 + 30);
+          v4[2] = (volatile signed __int32 *)v6;
+          v71 = *((_DWORD *)v8 + 217);
           if ( !v71 || v71 == 3 )
           {
             if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -432,18 +432,18 @@ LABEL_78:
                 WPP_GLOBAL_Control->Logger,
                 0xDu,
                 (__int64)&WPP_4c5907e8e9233d3850ad087eb60b0175_Traceguids,
-                *(_DWORD *)(v8 + 216),
+                *((_DWORD *)v8 + 54),
                 v81);
             }
-            IPSecTraceSa(v8, v19);
+            IPSecTraceSa((__int64)v8, v19);
             v10 = IPSecAllocateAndQueueWorkItem((__int64)IPSecPlumbHw, (__int64)v4);
             if ( !v10 )
             {
-              *(_DWORD *)(v8 + 868) = 1;
-              *(_QWORD *)(v8 + 872) = *((_QWORD *)v7 + 6);
+              *((_DWORD *)v8 + 217) = 1;
+              *((_QWORD *)v8 + 109) = *((_QWORD *)v7 + 6);
               ReferenceAdd(v72, (volatile signed __int32 *)v5);
               ReferenceAdd(v74, v73);
-              *(_QWORD *)(v8 + 896) = v5;
+              *((_QWORD *)v8 + 112) = v5;
               KeReleaseInStackQueuedSpinLock(&LockHandle);
               return 0LL;
             }
@@ -457,7 +457,7 @@ LABEL_78:
         }
         while ( 1 )
         {
-          v50 = *(_QWORD *)(v8 + 192);
+          v50 = *((_QWORD *)v8 + 24);
           v51 = 12 * v49;
           v19 = 2 * v49;
           v95 = (__int64)&v6[12 * v49 + 15];
@@ -536,42 +536,43 @@ LABEL_75:
   }
   v10 = WfpReportSysErrorAsNtStatus(v9, "IPSecPlumbSa", -1073741670);
 LABEL_95:
-  v76 = v83;
+  v76 = (volatile signed __int32 *)v83;
 LABEL_96:
   _InterlockedDecrement(v7 + 21);
-  if ( !(unsigned int)ReferenceRemove(18LL, (volatile signed __int32 *)v8) )
+  if ( !(unsigned int)ReferenceRemove(18LL, v8) )
   {
-    IPSecDestroySa(v8);
+    IPSecDestroySa((__int64)v8);
     v8 = 0LL;
   }
   if ( !v76 )
   {
     goto LABEL_103;
   }
-  v94 = (volatile signed __int32 *)v76;
+  v94 = v76;
   memset(v92, 0, 24);
   IPSecAcquireLockItomIf((__int64)v7, v92);
-  v78 = v76[1];
-  if ( *(__int64 **)(v78 + 8) != v76 + 1 || (v79 = (__int64 **)v76[2], *v79 != v76 + 1) )
+  v78 = *((_QWORD *)v76 + 1);
+  if ( *(volatile signed __int32 **)(v78 + 8) != v76 + 2
+    || (v79 = (volatile signed __int32 **)*((_QWORD *)v76 + 2), *v79 != v76 + 2) )
   {
 LABEL_114:
     __fastfail(3u);
   }
-  *v79 = (__int64 *)v78;
+  *v79 = (volatile signed __int32 *)v78;
   *(_QWORD *)(v78 + 8) = v79;
   WfpNamedPoolFree('eLSI', (PVOID *)&v94);
   IPSecReleaseLockItomIf(v80, v92);
-  if ( !(unsigned int)ReferenceRemove(21LL, (volatile signed __int32 *)v8) )
+  if ( !(unsigned int)ReferenceRemove(21LL, v8) )
   {
-    IPSecDestroySa(v8);
+    IPSecDestroySa((__int64)v8);
   }
 LABEL_103:
   if ( v5 )
   {
-    if ( *(_QWORD *)(v5 + 16) )
+    if ( *((_QWORD *)v5 + 2) )
     {
-      IPSecDeRefItomIf(v77, (PVOID *)(v5 + 16));
-      *(_QWORD *)(v5 + 16) = 0LL;
+      IPSecDeRefItomIf(v77, (PVOID *)v5 + 2);
+      *((_QWORD *)v5 + 2) = 0LL;
     }
     WfpNamedPoolFree('OotI', (PVOID *)&v87);
   }

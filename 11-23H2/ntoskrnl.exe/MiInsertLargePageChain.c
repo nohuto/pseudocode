@@ -22,7 +22,7 @@ void __fastcall MiInsertLargePageChain(__int64 a1, __int64 a2, unsigned int a3, 
   unsigned __int64 v12; // r14
   unsigned __int64 v13; // rsi
   unsigned __int64 v14; // rdi
-  unsigned __int64 v15; // rbx
+  __int64 v15; // rbx
   __int64 v16; // r15
   char v17; // r12
   __int64 v18; // r9

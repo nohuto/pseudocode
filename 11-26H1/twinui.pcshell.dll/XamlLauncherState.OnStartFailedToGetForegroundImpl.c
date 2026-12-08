@@ -38,14 +38,14 @@ __int64 __fastcall XamlLauncherState::OnStartFailedToGetForegroundImpl(XamlLaunc
   int v11[2]; // [rsp+30h] [rbp-D8h] BYREF
   XamlLauncherState *v12; // [rsp+38h] [rbp-D0h]
   char v13; // [rsp+40h] [rbp-C8h]
-  __int64 v14; // [rsp+48h] [rbp-C0h] BYREF
+  RTL_SRWLOCK v14; // [rsp+48h] [rbp-C0h] BYREF
   volatile signed __int32 *v15[42]; // [rsp+58h] [rbp-B0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1C0h] [rbp+B8h]
 
   StartWindowTelemetry::StartBlockedBySetForegroundFailure((__int64)this);
   v2 = (_DWORD *)((char *)this + 64);
   v11[0] = *((_DWORD *)this + 16);
-  v11[1] = HIDWORD(v14);
+  v11[1] = HIDWORD(v14.Ptr);
   v12 = this;
   v13 = 1;
   if ( v11[0] == 15 )
@@ -77,7 +77,7 @@ __int64 __fastcall XamlLauncherState::OnStartFailedToGetForegroundImpl(XamlLaunc
                     &v10)
       + 290) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::~test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>(&v10);
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)this + 125);
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)this + 125);
     }
     CommonStartTelemetry::LauncherInvokeActivity::TransferToCurrentThread(
       (__int64)this + 312,

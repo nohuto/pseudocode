@@ -29,12 +29,12 @@ __int64 __fastcall WinLogonSetup(int *a1, int *a2, enum _SHUTDOWN_ACTION *a3)
   PWSTR Environment; // [rsp+48h] [rbp+10h] BYREF
 
   Environment = 0LL;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     WPP_SF_l(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x33u,
       (__int64)&WPP_730fdf1e2db4360f866c1f15ff8914f8_Traceguids,
       g_fExecuteSetup);
@@ -42,11 +42,11 @@ __int64 __fastcall WinLogonSetup(int *a1, int *a2, enum _SHUTDOWN_ACTION *a3)
   *a2 = 0;
   if ( CreateEnvironment(&Environment) )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x34u, (__int64)&WPP_730fdf1e2db4360f866c1f15ff8914f8_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x34u, (__int64)&WPP_730fdf1e2db4360f866c1f15ff8914f8_Traceguids);
     }
     Environment = 0LL;
   }
@@ -56,23 +56,19 @@ __int64 __fastcall WinLogonSetup(int *a1, int *a2, enum _SHUTDOWN_ACTION *a3)
   }
   if ( !g_fWinPEMode && !(unsigned int)IsSetupInProgress() )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x35u, (__int64)&WPP_730fdf1e2db4360f866c1f15ff8914f8_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x35u, (__int64)&WPP_730fdf1e2db4360f866c1f15ff8914f8_Traceguids);
     }
     if ( !(unsigned int)ThemeWatchForStart()
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       LastError = GetLastError();
-      WPP_SF_l(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x36u,
-        (__int64)&WPP_730fdf1e2db4360f866c1f15ff8914f8_Traceguids,
-        LastError);
+      WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x36u, (__int64)&WPP_730fdf1e2db4360f866c1f15ff8914f8_Traceguids, LastError);
     }
   }
   dword_1400E4CA0 = 1;
@@ -84,11 +80,11 @@ __int64 __fastcall WinLogonSetup(int *a1, int *a2, enum _SHUTDOWN_ACTION *a3)
   dword_1400E4CA0 = 0;
   v8 = CSession::TerminateAtJob((HANDLE *)qword_1400E4520);
   if ( v8
-    && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x6Eu, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids, v8);
+    WPP_SF_l(WPP_GLOBAL_Control->Logger, 0x6Eu, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids, v8);
   }
   if ( v7 )
   {

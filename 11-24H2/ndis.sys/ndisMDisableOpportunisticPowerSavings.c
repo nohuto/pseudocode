@@ -28,7 +28,7 @@ void __fastcall ndisMDisableOpportunisticPowerSavings(struct _NDIS_MINIPORT_BLOC
       ndisSelectiveSuspendStopWdf((struct _NDIS_FILTER_BLOCK *)a1, 8);
     }
   }
-  if ( !Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::TryAcquire((__int64)&a1->MiniportOwner, 2) )
+  if ( !Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::TryAcquire(&a1->MiniportOwner, 2) )
   {
     v4 = a1->AoAc == 0LL;
     a1->PmInterruptedByPnp = 1;

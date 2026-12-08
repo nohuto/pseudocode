@@ -143,7 +143,7 @@ LABEL_22:
                    PnpObjectType,
                    Handle,
                    *(_QWORD *)(v12 + 24),
-                   (_DWORD *)v12,
+                   (const DEVPROPKEY *)v12,
                    *(_DWORD *)(v12 + 32),
                    *(const wchar_t **)(v12 + 40),
                    *(_DWORD *)(v12 + 36),

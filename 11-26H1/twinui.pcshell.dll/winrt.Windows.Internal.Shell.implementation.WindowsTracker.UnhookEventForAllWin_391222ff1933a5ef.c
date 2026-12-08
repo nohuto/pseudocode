@@ -19,7 +19,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker:
         __int64 a1)
 {
   __int64 v2; // r15
-  HINSTANCE__ *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   __int64 v4; // r10
   const struct winrt::impl::slim_source_location *v5; // rax
   _QWORD *v6; // rdi

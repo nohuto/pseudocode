@@ -48,7 +48,7 @@ __int64 __fastcall NvmeControllerCreateErrorRecoveryContext(_QWORD *DeferredCont
     {
       KeInitializeDpc(
         (PRKDPC)(*(_QWORD *)(DeferredContext[161] + 40LL) + 64LL),
-        NvmeControllerCommandTimeoutDetectDpcRoutine,
+        (PKDEFERRED_ROUTINE)NvmeControllerCommandTimeoutDetectDpcRoutine,
         DeferredContext);
       KeInitializeTimer((PKTIMER)(*(_QWORD *)(DeferredContext[161] + 40LL) + 128LL));
       return (unsigned int)CommandTimeoutDetectThread;

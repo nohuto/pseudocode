@@ -55,7 +55,7 @@ void __fastcall DifExfReleasePushLockWrapper(_QWORD *a1)
       }
     }
   }
-  ExfReleasePushLock(a1);
+  ExfReleasePushLock((struct _LIST_ENTRY *)a1);
   if ( v3 )
   {
     if ( !VfDifRunningWithoutReboot && (v7 = 0, (VfOptionFlags & 0x800) == 0)

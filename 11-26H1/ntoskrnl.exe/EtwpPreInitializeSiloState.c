@@ -80,7 +80,7 @@ __int64 __fastcall EtwpPreInitializeSiloState(__int64 a1, unsigned int a2)
     while ( v10 != 64 );
     v5[86] = 0LL;
     v5[84] = v5;
-    *((_OWORD *)v5 + 4) = SecurityProviderGuid;
+    *((GUID *)v5 + 4) = SecurityProviderGuid;
     *((_QWORD *)PsGetServerSiloGlobals(a1) + 104) = v5;
   }
   else

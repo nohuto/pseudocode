@@ -27,7 +27,7 @@ BOOLEAN __stdcall ExAcquireSharedStarveExclusive(PERESOURCE Resource, BOOLEAN Wa
     {
       if ( (Flag & 1) == 0 )
       {
-        return ExpAcquireSharedStarveExclusive((__int64)Resource, Wait);
+        return ExpAcquireSharedStarveExclusive(Resource, Wait);
       }
       CurrentIrql = KeGetCurrentIrql();
       CurrentThread = KeGetCurrentThread();
@@ -87,5 +87,5 @@ LABEL_22:
   {
     return ExpFastResourceLegacyAcquireSharedStarveExclusive(Resource, Wait);
   }
-  return ExpAcquireSharedStarveExclusive((__int64)Resource, Wait);
+  return ExpAcquireSharedStarveExclusive(Resource, Wait);
 }

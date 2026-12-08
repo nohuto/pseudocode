@@ -102,7 +102,7 @@ LABEL_20:
 LABEL_21:
   if ( v8 )
   {
-    DereferenceObjectEx(v8, 0LL);
+    DereferenceObjectEx(v8);
   }
   return ConvertNtStatusToAMLIStatus(v10);
 }

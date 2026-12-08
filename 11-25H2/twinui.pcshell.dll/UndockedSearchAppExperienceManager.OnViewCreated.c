@@ -110,7 +110,7 @@ __int64 __fastcall UndockedSearchAppExperienceManager::OnViewCreated(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x7EF,
-                           (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
+                           (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
                            v8);
   }
   return result;

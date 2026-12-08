@@ -15,7 +15,7 @@ __int64 __fastcall UwpAppEngagementPackageInfo::UwpAppEngagementPackageInfo(__in
 {
   _QWORD *v4; // rax
 
-  std::wstring::wstring(a1, (__int64)a2);
+  std::wstring::wstring(a1, (_RTL_CRITICAL_SECTION *)a2);
   *(_QWORD *)(a1 + 32) = 0LL;
   *(_QWORD *)(a1 + 40) = 0LL;
   v4 = std::_Allocate<16,std::_Default_allocate_traits,0>(56LL);

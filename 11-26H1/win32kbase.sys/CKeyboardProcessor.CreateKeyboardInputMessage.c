@@ -47,30 +47,29 @@ void __fastcall CKeyboardProcessor::CreateKeyboardInputMessage(
   unsigned __int64 v33; // r12
   int v34; // r13d
   __int64 v35; // rdx
-  __int64 v36; // r8
-  __int64 v37; // rax
-  __int16 v38; // ax
-  _OWORD *v39; // rax
-  __int128 v40; // xmm1
-  __int128 v41; // xmm0
-  __int128 v42; // xmm1
-  __int128 v43; // xmm0
-  __int128 v44; // xmm1
-  __int128 v45; // xmm0
+  __int64 v36; // rax
+  __int16 v37; // ax
+  _OWORD *v38; // rax
+  __int128 v39; // xmm1
+  __int128 v40; // xmm0
+  __int128 v41; // xmm1
+  __int128 v42; // xmm0
+  __int128 v43; // xmm1
+  __int128 v44; // xmm0
+  __int128 v45; // xmm1
   __int128 v46; // xmm1
-  __int128 v47; // xmm1
-  __int128 v48; // xmm0
-  __int128 v49; // xmm1
-  __int128 v50; // xmm0
-  __int128 v51; // xmm1
-  __int64 v52; // rax
-  _BYTE *v53; // rax
+  __int128 v47; // xmm0
+  __int128 v48; // xmm1
+  __int128 v49; // xmm0
+  __int128 v50; // xmm1
   __int64 UserSessionState; // rax
-  __int16 v56; // [rsp+24h] [rbp-DCh]
-  _OWORD v58[22]; // [rsp+30h] [rbp-D0h] BYREF
+  _BYTE *v52; // rax
+  __int64 v53; // rax
+  __int16 v55; // [rsp+24h] [rbp-DCh]
+  _OWORD v57[22]; // [rsp+30h] [rbp-D0h] BYREF
 
   v13 = a1;
-  memset(v58, 0, sizeof(v58));
+  memset(v57, 0, sizeof(v57));
   if ( (_BYTE)a3 == 19 && a2 == 69 )
   {
     v16 = -7907;
@@ -79,7 +78,7 @@ void __fastcall CKeyboardProcessor::CreateKeyboardInputMessage(
   {
     v16 = a2;
   }
-  v56 = v16;
+  v55 = v16;
   InputTraceLogging::Keyboard::SendToUserMode(a3 & 0x8000, a5, v13, v15);
   v18 = 0;
   if ( a5 )
@@ -88,7 +87,7 @@ void __fastcall CKeyboardProcessor::CreateKeyboardInputMessage(
     v19 = (_QWORD *)HMValidateHandleNoSecure((__int64)a5, v17);
     if ( v19 )
     {
-      *(_QWORD *)&v58[0] = *v19;
+      *(_QWORD *)&v57[0] = *v19;
     }
   }
   if ( a10 )
@@ -99,27 +98,27 @@ void __fastcall CKeyboardProcessor::CreateKeyboardInputMessage(
   {
     v20 = 0LL;
   }
-  v21 = WORD6(v58[20]);
-  v58[21] = v20;
+  v21 = WORD6(v57[20]);
+  v57[21] = v20;
   if ( a1 )
   {
     v21 = a9;
   }
-  WORD6(v58[20]) = v21;
-  DWORD2(v58[20]) = a7;
+  WORD6(v57[20]) = v21;
+  DWORD2(v57[20]) = a7;
   if ( a6 )
   {
-    *((_QWORD *)&v58[19] + 1) = a6;
+    *((_QWORD *)&v57[19] + 1) = a6;
   }
   else
   {
-    *((_QWORD *)&v58[19] + 1) = (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
+    *((_QWORD *)&v57[19] + 1) = (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
                                * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64;
   }
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
   v24 = 1LL;
-  *(LARGE_INTEGER *)&v58[20] = PerformanceCounter;
-  WORD4(v58[0]) = a4;
+  *(LARGE_INTEGER *)&v57[20] = PerformanceCounter;
+  WORD4(v57[0]) = a4;
   v25 = (a3 & 0x8000) != 0;
   v26 = 256;
   if ( (a8 & 0x100) != 0 || (v26 = 512, (a8 & 0x200) != 0) )
@@ -136,21 +135,18 @@ void __fastcall CKeyboardProcessor::CreateKeyboardInputMessage(
   {
     if ( (unsigned __int8)(a3 - 127) > 1u )
     {
-      v52 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))W32GetUserSessionState)(
-              1LL,
-              128LL,
-              (LARGE_INTEGER)v23.QuadPart);
-      v16 = InternalMapVirtualKeyEx((unsigned __int8)a3, 4, *(_QWORD *)(v52 + 15072));
-      v53 = &ausNumPadCvt;
-      v56 = v16;
-      while ( *(_WORD *)v53 )
+      UserSessionState = W32GetUserSessionState(1LL, 128LL);
+      v16 = InternalMapVirtualKeyEx((unsigned __int8)a3, 4, *(_QWORD *)(UserSessionState + 15072));
+      v52 = ausNumPadCvt;
+      v55 = v16;
+      while ( *(_WORD *)v52 )
       {
-        if ( *v53 == (_BYTE)a3 )
+        if ( *v52 == (_BYTE)a3 )
         {
           v25 |= 2u;
           break;
         }
-        v53 += 2;
+        v52 += 2;
       }
     }
     v25 |= 0x40u;
@@ -162,29 +158,29 @@ void __fastcall CKeyboardProcessor::CreateKeyboardInputMessage(
   if ( ((GetActiveHKL(v24, v27, v23.QuadPart) & 0x3FF) == 0x11 || (GetActiveHKL(v30, v29, v31) & 0x3FF) == 0x12)
     && (a3 & 0x400) != 0 )
   {
-    UserSessionState = W32GetUserSessionState(v30, v29, v31);
-    if ( (unsigned __int8)InternalMapVirtualKeyEx((unsigned __int8)a3, 4, *(_QWORD *)(UserSessionState + 15072)) != (_BYTE)v16 )
+    v53 = W32GetUserSessionState(v30, v29);
+    if ( (unsigned __int8)InternalMapVirtualKeyEx((unsigned __int8)a3, 4, *(_QWORD *)(v53 + 15072)) != (_BYTE)v16 )
     {
       v16 = 0;
-      v56 = 0;
+      v55 = 0;
     }
   }
-  WORD6(v58[0]) = (unsigned __int8)a3;
-  WORD5(v58[0]) = v16;
-  HIWORD(v58[16]) = (a3 >> 7) & 2 | v25;
-  v32 = (char *)v58 + 14;
+  WORD6(v57[0]) = (unsigned __int8)a3;
+  WORD5(v57[0]) = v16;
+  HIWORD(v57[16]) = (a3 >> 7) & 2 | v25;
+  v32 = (char *)v57 + 14;
   do
   {
     v33 = (unsigned __int64)(unsigned __int8)v18 >> 2;
     v34 = v18 & 3;
-    LOBYTE(v35) = *(_BYTE *)(W32GetUserSessionState(v30, v29, v31) + v33 + 15344);
+    LOBYTE(v35) = *(_BYTE *)(W32GetUserSessionState(v30, v29) + v33 + 15344);
     if ( ((unsigned __int8)v35 & (unsigned __int8)(1 << (2 * v34))) != 0 )
     {
       *v32 |= 0x80u;
     }
-    v37 = W32GetUserSessionState((unsigned int)(2 * v34), v35, v36);
+    v36 = W32GetUserSessionState((unsigned int)(2 * v34), v35);
     v30 = (unsigned int)(2 * v34 + 1);
-    LOBYTE(v29) = *(_BYTE *)(v37 + v33 + 15344);
+    LOBYTE(v29) = *(_BYTE *)(v36 + v33 + 15344);
     if ( ((unsigned __int8)v29 & (unsigned __int8)(1 << (2 * v34 + 1))) != 0 )
     {
       *v32 |= 1u;
@@ -193,44 +189,44 @@ void __fastcall CKeyboardProcessor::CreateKeyboardInputMessage(
     ++v32;
   }
   while ( v18 < 256 );
-  v38 = WORD2(v58[17]);
+  v37 = WORD2(v57[17]);
   if ( (_BYTE)a3 == 0xE7 )
   {
-    v38 = v56;
+    v37 = v55;
   }
-  WORD2(v58[17]) = v38;
-  v39 = v58;
+  WORD2(v57[17]) = v37;
+  v38 = v57;
   do
   {
-    v40 = v39[1];
-    *(_OWORD *)a11 = *v39;
-    v41 = v39[2];
-    *((_OWORD *)a11 + 1) = v40;
-    v42 = v39[3];
-    *((_OWORD *)a11 + 2) = v41;
-    v43 = v39[4];
-    *((_OWORD *)a11 + 3) = v42;
-    v44 = v39[5];
-    *((_OWORD *)a11 + 4) = v43;
-    v45 = v39[6];
-    *((_OWORD *)a11 + 5) = v44;
-    v46 = v39[7];
-    v39 += 8;
-    *((_OWORD *)a11 + 6) = v45;
+    v39 = v38[1];
+    *(_OWORD *)a11 = *v38;
+    v40 = v38[2];
+    *((_OWORD *)a11 + 1) = v39;
+    v41 = v38[3];
+    *((_OWORD *)a11 + 2) = v40;
+    v42 = v38[4];
+    *((_OWORD *)a11 + 3) = v41;
+    v43 = v38[5];
+    *((_OWORD *)a11 + 4) = v42;
+    v44 = v38[6];
+    *((_OWORD *)a11 + 5) = v43;
+    v45 = v38[7];
+    v38 += 8;
+    *((_OWORD *)a11 + 6) = v44;
     a11 = (struct _MIT_KEYBOARD_INPUT_MESSAGE *)((char *)a11 + 128);
-    *((_OWORD *)a11 - 1) = v46;
+    *((_OWORD *)a11 - 1) = v45;
     --v28;
   }
   while ( v28 );
-  v47 = v39[1];
-  *(_OWORD *)a11 = *v39;
-  v48 = v39[2];
-  *((_OWORD *)a11 + 1) = v47;
-  v49 = v39[3];
-  *((_OWORD *)a11 + 2) = v48;
-  v50 = v39[4];
-  *((_OWORD *)a11 + 3) = v49;
-  v51 = v39[5];
-  *((_OWORD *)a11 + 4) = v50;
-  *((_OWORD *)a11 + 5) = v51;
+  v46 = v38[1];
+  *(_OWORD *)a11 = *v38;
+  v47 = v38[2];
+  *((_OWORD *)a11 + 1) = v46;
+  v48 = v38[3];
+  *((_OWORD *)a11 + 2) = v47;
+  v49 = v38[4];
+  *((_OWORD *)a11 + 3) = v48;
+  v50 = v38[5];
+  *((_OWORD *)a11 + 4) = v49;
+  *((_OWORD *)a11 + 5) = v50;
 }

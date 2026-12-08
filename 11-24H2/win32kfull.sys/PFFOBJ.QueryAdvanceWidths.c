@@ -18,7 +18,7 @@ __int64 __fastcall PFFOBJ::QueryAdvanceWidths(
         void *a6,
         unsigned int a7)
 {
-  __int64 (__fastcall *v9)(__int64, __int64, int, __int64, __int64, int); // rbx
+  __int64 (__fastcall *v9)(__int64, struct _FONTOBJ *, int, __int64, __int64, int); // rbx
   unsigned int AdvanceWidths; // eax
   unsigned int v11; // esi
   ULONG_PTR *v12; // rbx
@@ -26,16 +26,16 @@ __int64 __fastcall PFFOBJ::QueryAdvanceWidths(
   ULONG_PTR *v15; // [rsp+40h] [rbp-18h] BYREF
   unsigned int v16; // [rsp+48h] [rbp-10h]
 
-  v9 = *(__int64 (__fastcall **)(__int64, __int64, int, __int64, __int64, int))(*(_QWORD *)(*(_QWORD *)this + 96LL)
-                                                                              + 3104LL);
+  v9 = *(__int64 (__fastcall **)(__int64, struct _FONTOBJ *, int, __int64, __int64, int))(*(_QWORD *)(*(_QWORD *)this + 96LL)
+                                                                                        + 3104LL);
   ATTACHOBJ::ATTACHOBJ((ATTACHOBJ *)&v15, this);
   if ( v9 == UmfdQueryAdvanceWidths )
   {
-    AdvanceWidths = UmfdQueryAdvanceWidths((__int64)a2, (__int64)a3, 1, (__int64)a5, (__int64)a6, a7);
+    AdvanceWidths = UmfdQueryAdvanceWidths((__int64)a2, a3, 1, (__int64)a5, (__int64)a6, a7);
   }
   else
   {
-    AdvanceWidths = v9((__int64)a2, (__int64)a3, 1, (__int64)a5, (__int64)a6, a7);
+    AdvanceWidths = v9((__int64)a2, a3, 1, (__int64)a5, (__int64)a6, a7);
   }
   v11 = AdvanceWidths;
   if ( v16 )

@@ -66,7 +66,7 @@ LABEL_22:
 LABEL_11:
         if ( *((_DWORD *)this + 56) )
         {
-          Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 200);
+          Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 200));
           v5 = TokenHandle;
           *((_QWORD *)this + 26) = -1LL;
           *((_QWORD *)this + 27) = -1LL;

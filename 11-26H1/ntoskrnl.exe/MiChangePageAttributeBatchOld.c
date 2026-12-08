@@ -33,27 +33,26 @@ unsigned __int64 __fastcall MiChangePageAttributeBatchOld(__int64 a1, int a2)
   __int64 v15; // rbp
   __int64 v16; // r14
   __int64 v17; // rdi
-  __int64 v18; // rdx
-  __int64 v19; // [rsp+30h] [rbp-68h]
-  __int64 v20; // [rsp+38h] [rbp-60h]
-  __int64 v21; // [rsp+40h] [rbp-58h]
-  char v22; // [rsp+A0h] [rbp+8h]
-  int v24; // [rsp+B0h] [rbp+18h]
-  unsigned int v25; // [rsp+B8h] [rbp+20h] BYREF
+  __int64 v18; // [rsp+30h] [rbp-68h]
+  __int64 v19; // [rsp+38h] [rbp-60h]
+  __int64 v20; // [rsp+40h] [rbp-58h]
+  char v21; // [rsp+A0h] [rbp+8h]
+  int v23; // [rsp+B0h] [rbp+18h]
+  _KSCHEDULING_GROUP_POLICY v24; // [rsp+B8h] [rbp+20h] BYREF
 
   CurrentIrql = 17;
   v3 = *(_QWORD *)a1;
-  v24 = *(_DWORD *)(a1 + 8);
-  v22 = *(_BYTE *)(a1 + 12);
+  v23 = *(_DWORD *)(a1 + 8);
+  v21 = *(_BYTE *)(a1 + 12);
   result = 0x7FFFFFFFFFLL;
-  v20 = *(_QWORD *)(a1 + 16);
-  v19 = *(_QWORD *)a1;
+  v19 = *(_QWORD *)(a1 + 16);
+  v18 = *(_QWORD *)a1;
   if ( *(_QWORD *)a1 != 0x7FFFFFFFFFLL )
   {
     while ( 1 )
     {
       v5 = 0LL;
-      v21 = v3;
+      v20 = v3;
       PteLink = v3;
       v7 = 0LL;
       v8 = 1;
@@ -70,12 +69,12 @@ unsigned __int64 __fastcall MiChangePageAttributeBatchOld(__int64 a1, int a2)
         }
         else if ( a2 )
         {
-          v25 = 0;
+          v24.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
           {
             do
             {
-              KeYieldProcessorEx(&v25);
+              KeYieldProcessorEx(&v24);
             }
             while ( *(__int64 *)(v9 + 24) < 0 );
           }
@@ -91,12 +90,12 @@ unsigned __int64 __fastcall MiChangePageAttributeBatchOld(__int64 a1, int a2)
           {
             KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v10);
           }
-          v25 = 0;
+          v24.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
           {
             do
             {
-              KeYieldProcessorEx(&v25);
+              KeYieldProcessorEx(&v24);
             }
             while ( *(__int64 *)(v9 + 24) < 0 );
           }
@@ -123,30 +122,30 @@ unsigned __int64 __fastcall MiChangePageAttributeBatchOld(__int64 a1, int a2)
         goto LABEL_30;
       }
       MiFlushEntireTbDueToAttributeChange();
-      v14 = v24;
+      v14 = v23;
       if ( v5 >= (unsigned int)dword_140E2DAF4 )
       {
         break;
       }
-      if ( v24 == 1 )
+      if ( v23 == 1 )
       {
         goto LABEL_31;
       }
 LABEL_32:
-      MiBatchFlushCacheForAttributeChange(v19, v5, v14, v7, 0);
+      MiBatchFlushCacheForAttributeChange(v18, v5, v14, v7, 0);
       result = 0x7FFFFFFFFFLL;
       v15 = 0LL;
-      v16 = v19;
-      if ( v19 != 0x7FFFFFFFFFLL )
+      v16 = v18;
+      if ( v18 != 0x7FFFFFFFFFLL )
       {
         while ( 1 )
         {
           v17 = 48 * v16 - 0x220000000000LL;
           v16 = MiGetPteLink(*(_QWORD *)(v17 + 16));
           MiSetPfnTbFlushStamp(v17, 0LL, 1);
-          if ( !v22 )
+          if ( !v21 )
           {
-            *(_QWORD *)(v17 + 16) = v20;
+            *(_QWORD *)(v17 + 16) = v19;
           }
           ++v15;
           _InterlockedAnd64((volatile signed __int64 *)(v17 + 24), 0x7FFFFFFFFFFFFFFFuLL);
@@ -154,8 +153,8 @@ LABEL_32:
           {
             break;
           }
-          v19 = v21;
-          v3 = v21;
+          v18 = v20;
+          v3 = v20;
           if ( v16 == 0x7FFFFFFFFFLL )
           {
             goto LABEL_45;
@@ -165,13 +164,12 @@ LABEL_32:
         {
           if ( KiIrqlFlags )
           {
-            LOBYTE(v18) = CurrentIrql;
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v18);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
           }
           __writecr8(CurrentIrql);
         }
         v3 = v16;
-        v19 = v16;
+        v18 = v16;
 LABEL_45:
         result = 0xFFFFDE0000000000uLL;
         if ( v3 != 0x7FFFFFFFFFLL )
@@ -181,12 +179,12 @@ LABEL_45:
       }
       return result;
     }
-    if ( v24 != 1 )
+    if ( v23 != 1 )
     {
       ++dword_140E2DAEC;
       KeInvalidateAllCaches();
 LABEL_30:
-      v14 = v24;
+      v14 = v23;
     }
 LABEL_31:
     v7 = 0LL;

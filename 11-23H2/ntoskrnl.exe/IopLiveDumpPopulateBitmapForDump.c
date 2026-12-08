@@ -15,7 +15,7 @@ char __fastcall IopLiveDumpPopulateBitmapForDump(__int64 a1, __int64 a2)
 {
   __int64 MillisecondCounter; // r12
   int v3; // eax
-  __int64 v5; // rsi
+  _RTL_BITMAP_EX *v5; // rsi
   unsigned __int64 v6; // r15
   _RTL_BITMAP_EX *v7; // r14
   ULONG64 SetBits; // rdi
@@ -44,7 +44,7 @@ char __fastcall IopLiveDumpPopulateBitmapForDump(__int64 a1, __int64 a2)
   {
     MillisecondCounter = IopLiveDumpGetMillisecondCounter(0);
   }
-  v5 = a1 + 544;
+  v5 = (_RTL_BITMAP_EX *)(a1 + 544);
   v6 = *(_QWORD *)(a1 + 544);
   v19 = v6;
   IopLiveDumpRemoveSystemCacheFromDump(a1, a2, &v23);
@@ -92,7 +92,7 @@ char __fastcall IopLiveDumpPopulateBitmapForDump(__int64 a1, __int64 a2)
               v15 = v21;
               if ( v13 )
               {
-                RtlSetBitsEx((__int64)v20, v21, v13);
+                RtlSetBitsEx((_RTL_BITMAP_EX *)v20, v21, v13);
                 *(_QWORD *)(a1 + 688) -= v13;
               }
               v16 = *(_DWORD *)(a1 + 80);
@@ -104,7 +104,7 @@ char __fastcall IopLiveDumpPopulateBitmapForDump(__int64 a1, __int64 a2)
               v21 = SetBits;
             }
             while ( SetBits < v12 );
-            v5 = a1 + 544;
+            v5 = (_RTL_BITMAP_EX *)(a1 + 544);
           }
           SetBits = v12 + v24;
           v6 = v19;

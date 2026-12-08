@@ -99,7 +99,7 @@ void __fastcall CExplorerBrowser::_NavigateNotifySuccess(CExplorerBrowser *this)
   if ( v3 && *((_QWORD *)this + 77) )
   {
     CExplorerBrowser::_PopulateWithWalkResults(this, *((enum EXPLORER_BROWSER_FILL_FLAGS *)this + 73), v3);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 75);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 75);
   }
   if ( *((_QWORD *)this + 58) )
   {

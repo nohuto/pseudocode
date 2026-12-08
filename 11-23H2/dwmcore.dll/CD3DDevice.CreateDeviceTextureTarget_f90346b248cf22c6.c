@@ -36,36 +36,35 @@ __int64 __fastcall CD3DDevice::CreateDeviceTextureTarget(
   int v23; // [rsp+68h] [rbp-41h]
   __int64 v24; // [rsp+6Ch] [rbp-3Dh]
   int v25; // [rsp+74h] [rbp-35h]
-  struct D2D_SIZE_U pSysMem; // [rsp+80h] [rbp-29h] BYREF
-  int v27; // [rsp+88h] [rbp-21h]
-  int v28; // [rsp+8Ch] [rbp-1Dh]
-  unsigned int v29; // [rsp+90h] [rbp-19h]
-  int v30; // [rsp+94h] [rbp-15h]
-  int v31; // [rsp+98h] [rbp-11h]
-  int v32; // [rsp+9Ch] [rbp-Dh]
-  int v33; // [rsp+A0h] [rbp-9h]
-  int v34; // [rsp+A4h] [rbp-5h]
-  int v35; // [rsp+A8h] [rbp-1h]
-  __int128 v36; // [rsp+B0h] [rbp+7h]
+  _DWORD v26[4]; // [rsp+80h] [rbp-29h] BYREF
+  unsigned int v27; // [rsp+90h] [rbp-19h]
+  int v28; // [rsp+94h] [rbp-15h]
+  int v29; // [rsp+98h] [rbp-11h]
+  int v30; // [rsp+9Ch] [rbp-Dh]
+  int v31; // [rsp+A0h] [rbp-9h]
+  int v32; // [rsp+A4h] [rbp-5h]
+  int v33; // [rsp+A8h] [rbp-1h]
+  __int128 v34; // [rsp+B0h] [rbp+7h]
 
-  v31 = 0;
+  v29 = 0;
+  v30 = 0;
   v32 = 0;
-  v34 = 0;
   v24 = 0LL;
   v25 = 0;
   *a6 = 0LL;
   v8 = *(_OWORD *)a2;
-  pSysMem = (struct D2D_SIZE_U)a3->pSysMem;
-  v29 = *(_DWORD *)a4;
+  v26[0] = a3->pSysMem;
+  v26[1] = HIDWORD(a3->pSysMem);
+  v27 = *(_DWORD *)a4;
   v9 = *((_BYTE *)a5 + 20) != 0;
-  v27 = 1;
-  v36 = v8;
-  v28 = 1;
+  v26[2] = 1;
+  v34 = v8;
+  v26[3] = 1;
   v21 = 0LL;
-  v35 = v9 ? 0x80000 : 0;
-  v30 = 1;
-  v33 = 40;
-  v10 = CD3DDevice::CreateTexture((CD3DDevice *)this, (const struct DWM_TEXTURE2D_DESC *)&pSysMem, a3, &v21);
+  v33 = v9 ? 0x80000 : 0;
+  v28 = 1;
+  v31 = 40;
+  v10 = CD3DDevice::CreateTexture((CD3DDevice *)this, (const struct DWM_TEXTURE2D_DESC *)v26, a3, &v21);
   v12 = v10;
   if ( v10 < 0 )
   {
@@ -75,13 +74,13 @@ __int64 __fastcall CD3DDevice::CreateDeviceTextureTarget(
   {
     v13 = *((_DWORD *)a4 + 2);
     v20 = *((_DWORD *)a5 + 4);
-    *(_QWORD *)&v22 = __PAIR64__(*((_DWORD *)a4 + 1), v29);
+    *(_QWORD *)&v22 = __PAIR64__(*((_DWORD *)a4 + 1), v27);
     v19 = *((_DWORD *)a5 + 2);
     LODWORD(v18) = v13;
     v14 = this[23];
     *((_QWORD *)&v22 + 1) = 0x42C0000042C00000LL;
     v23 = 1;
-    v15 = CDeviceTextureTarget::Create(v14, (__int64)v21, (__int64)&pSysMem, &v22, v18, v19, v20, 0, (__int64 *)a6);
+    v15 = CDeviceTextureTarget::Create(v14, (__int64)v21, (__int64)v26, &v22, v18, v19, v20, 0, (__int64 *)a6);
     v12 = v15;
     if ( v15 < 0 )
     {

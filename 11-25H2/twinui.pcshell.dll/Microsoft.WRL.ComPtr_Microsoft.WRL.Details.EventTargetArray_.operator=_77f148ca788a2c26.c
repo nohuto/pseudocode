@@ -25,22 +25,22 @@
 
 volatile signed __int32 **__fastcall Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
         volatile signed __int32 **a1,
-        char *a2)
+        RTL_SRWLOCK *a2)
 {
-  volatile signed __int32 *v3; // rax
+  volatile signed __int32 *Ptr; // rax
   volatile signed __int32 *v4; // rcx
   __int64 v5; // r8
   void (__fastcall *v7)(volatile signed __int32 *, __int64, __int64, __int64); // rax
   char v8; // [rsp+20h] [rbp-18h] BYREF
 
-  v3 = 0LL;
-  if ( &v8 != a2 )
+  Ptr = 0LL;
+  if ( &v8 != (char *)a2 )
   {
-    v3 = *(volatile signed __int32 **)a2;
-    *(_QWORD *)a2 = 0LL;
+    Ptr = (volatile signed __int32 *)a2->Ptr;
+    a2->Ptr = 0LL;
   }
   v4 = *a1;
-  *a1 = v3;
+  *a1 = Ptr;
   if ( v4 )
   {
     do

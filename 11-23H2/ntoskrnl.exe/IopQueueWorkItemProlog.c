@@ -13,13 +13,13 @@
  *     PsGetWorkOnBehalfThread
  */
 
-__int64 __fastcall IopQueueWorkItemProlog(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall IopQueueWorkItemProlog(PIO_WORKITEM a1, __int64 a2, __int64 a3)
 {
-  ULONG_PTR v6; // r15
+  _SINGLE_LIST_ENTRY *IoObject; // r15
   signed __int64 BugCheckParameter4; // rdi
   __int64 result; // rax
-  struct _KTHREAD *CurrentThread; // rdi
-  PVOID WorkOnBehalfThread; // rax
+  _ETHREAD *CurrentThread; // rdi
+  _ETHREAD *WorkOnBehalfThread; // rax
   struct _LIST_ENTRY *Flink; // rcx
   int v12; // [rsp+50h] [rbp+8h] BYREF
 
@@ -29,22 +29,22 @@ __int64 __fastcall IopQueueWorkItemProlog(__int64 a1, __int64 a2, __int64 a3)
     Flink = KeGetCurrentThread()[1].WaitBlock[1].WaitListEntry.Flink;
     if ( Flink )
     {
-      *(struct _LIST_ENTRY *)(a1 + 68) = *Flink;
+      a1->ActivityId = (_GUID)*Flink;
     }
     else
     {
-      *(_OWORD *)(a1 + 68) = 0LL;
+      a1->ActivityId = 0LL;
     }
   }
   else
   {
-    *(_OWORD *)(a1 + 68) = 0LL;
+    a1->ActivityId = 0LL;
   }
   if ( (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) == 0 )
   {
-    CurrentThread = KeGetCurrentThread();
-    WorkOnBehalfThread = PsGetWorkOnBehalfThread(CurrentThread, &v12);
-    *(_QWORD *)(a1 + 56) = WorkOnBehalfThread;
+    CurrentThread = (_ETHREAD *)KeGetCurrentThread();
+    WorkOnBehalfThread = (_ETHREAD *)PsGetWorkOnBehalfThread(&CurrentThread->Tcb, &v12);
+    a1->WorkOnBehalfThread = WorkOnBehalfThread;
     if ( WorkOnBehalfThread )
     {
       if ( !v12 )
@@ -55,21 +55,21 @@ __int64 __fastcall IopQueueWorkItemProlog(__int64 a1, __int64 a2, __int64 a3)
     else if ( KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[16] || PopEnergyEstimationEnabled )
     {
       ObfReferenceObjectWithTag(CurrentThread, 'tlfD');
-      *(_QWORD *)(a1 + 56) = CurrentThread;
+      a1->WorkOnBehalfThread = CurrentThread;
     }
   }
-  v6 = *(_QWORD *)(a1 + 40);
+  IoObject = (_SINGLE_LIST_ENTRY *)a1->IoObject;
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(v6 - 48);
+    ObpPushStackInfo(IoObject - 6, 1, 1, 1953261124);
   }
-  BugCheckParameter4 = _InterlockedIncrement64((volatile signed __int64 *)(v6 - 48));
+  BugCheckParameter4 = _InterlockedIncrement64((volatile signed __int64 *)&IoObject[-6]);
   if ( BugCheckParameter4 <= 1 )
   {
-    KeBugCheckEx(0x18u, 0LL, v6, 0x10uLL, BugCheckParameter4);
+    KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)IoObject, 0x10uLL, BugCheckParameter4);
   }
-  result = a1;
-  *(_QWORD *)(a1 + 48) = a3;
-  *(_QWORD *)(a1 + 32) = a2;
+  result = (__int64)a1;
+  a1->Context = (void *)a3;
+  a1->Routine = (void (__fastcall *)(void *, void *, _IO_WORKITEM *))a2;
   return result;
 }

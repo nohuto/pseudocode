@@ -23,7 +23,7 @@ __int64 __fastcall DesktopDictionary::Deserialize(DesktopDictionary *this, struc
 
   LODWORD(v10) = 0;
   *((_BYTE *)this + 16) = 0;
-  v4 = StreamHelper_Read<int>((__int64)&v10, (__int64 *)a2);
+  v4 = StreamHelper_Read<int>((__int64)&v10, a2);
   Desktops = v4;
   if ( v4 < 0 )
   {

@@ -111,7 +111,7 @@ void __fastcall MiFlushTbList(__int64 a1)
   unsigned __int64 v6; // rax
   int v7; // ebx
   _BYTE *v8; // r8
-  _DWORD *v9; // r10
+  __int64 v9; // r10
   int v10; // eax
   unsigned int v11; // r12d
   int *v12; // r11
@@ -198,7 +198,7 @@ void __fastcall MiFlushTbList(__int64 a1)
   __int128 v97; // [rsp+B8h] [rbp-50h]
   __int128 v98; // [rsp+C8h] [rbp-40h]
   __int128 v99; // [rsp+D8h] [rbp-30h]
-  _BYTE v100[272]; // [rsp+E8h] [rbp-20h] BYREF
+  _KAFFINITY_EX v100; // [rsp+E8h] [rbp-20h] BYREF
 
   v1 = *(_DWORD *)(a1 + 28);
   v2 = a1;
@@ -223,7 +223,7 @@ void __fastcall MiFlushTbList(__int64 a1)
       {
         v7 = *v4;
         v8 = (_BYTE *)(v2 + 16);
-        v9 = (_DWORD *)(v2 + 16);
+        v9 = v2 + 16;
         v86 = (_DWORD *)(v2 + 16);
         v6 = -1LL;
         v84 = v7;
@@ -235,7 +235,7 @@ void __fastcall MiFlushTbList(__int64 a1)
   v7 = *v4;
   v8 = (_BYTE *)(v2 + 16);
   v86 = (_DWORD *)(v2 + 16);
-  v9 = (_DWORD *)(v2 + 16);
+  v9 = v2 + 16;
   v84 = v7;
   if ( v7 == 1 )
   {
@@ -291,7 +291,7 @@ LABEL_9:
       if ( (v16 & 1) == 0 )
       {
         v18 = 0;
-        v86 = v9;
+        v86 = (_DWORD *)v9;
         LODWORD(CurrentPrcb) = 12;
         if ( (HvlEnlightenments & 4) != 0 )
         {
@@ -333,7 +333,7 @@ LABEL_9:
                 {
                   if ( KiIrqlFlags )
                   {
-                    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)CurrentIrql);
+                    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
                   }
                   v24 = 1;
                   goto LABEL_53;
@@ -402,12 +402,12 @@ LABEL_9:
               }
               if ( KiIrqlFlags )
               {
-                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)CurrentIrql);
+                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
               }
               v18 = 1;
 LABEL_53:
               __writecr8((unsigned __int8)CurrentIrql);
-              v9 = v86;
+              v9 = (__int64)v86;
               v14 = 2147483652LL;
               v12 = v87;
               v17 = v90;
@@ -433,14 +433,14 @@ LABEL_55:
                 v89 = v87;
                 goto LABEL_81;
               }
-              v9 = v86;
+              v9 = (__int64)v86;
               v12 = v87;
             }
             v89 = v12;
             v32 = 0LL;
             v87 = v12;
             v4 = v12;
-            v86 = v9;
+            v86 = (_DWORD *)v9;
             if ( !v24 )
             {
               v33 = v84;
@@ -472,7 +472,7 @@ LABEL_81:
               _InterlockedOr(v83, 0);
               v50 = KeGetCurrentThread()->ApcState.Process->ActiveProcessors;
             }
-            v18 |= HvlFlushRangeListTb(v49, (__int64)v50, v48, v32, v24, v85, v90);
+            v18 |= HvlFlushRangeListTb(v49, v50, v48, v32, v24, v85, v90);
 LABEL_59:
             if ( !v18 )
             {
@@ -550,7 +550,7 @@ LABEL_189:
                       v73 = 0;
                       v74 = 4LL;
 LABEL_194:
-                      KiIpiSendRequest((__int64)v35, v73, p_Count, &v92, v74);
+                      KiIpiSendRequest(v35, v73, p_Count, &v92, v74);
                       v75 = (void **)v92;
                       v94 = v92 + 8LL * DWORD2(v92);
                       v76 = v94;
@@ -674,7 +674,7 @@ LABEL_136:
               v59 = v91;
               if ( KiIrqlFlags )
               {
-                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v91);
+                KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v91);
               }
               __writecr8(v59);
             }
@@ -788,13 +788,13 @@ LABEL_94:
 LABEL_101:
         v53 = (HvlEnlightenments & 0x800000) != 0 && (HvlEnlightenments & 2) != 0;
         if ( (v11 || v53)
-          && ((memset_0(v100, 0, 0x108uLL), !KiKvaShadow)
+          && ((memset_0(&v100, 0, sizeof(v100)), !KiKvaShadow)
             ? (v7 != 1
              ? (v72 = 0LL, v71 = 1)
              : (v72 = KeGetCurrentThread()->ApcState.Process->DirectoryTableBase & 0xFFFFFFFFFFFFF000uLL, v71 = 0))
             : (v71 = v7 != 0, v72 = 0LL),
-              KiPrepareFlushCurrentAffinity((__int64)v100),
-              (unsigned __int8)HvlFlushRangeListTb(v72, (__int64)v100, v71, v11, v53, v85, (char *)(v2 + 40))) )
+              KiPrepareFlushCurrentAffinity((__int64)&v100),
+              (unsigned __int8)HvlFlushRangeListTb(v72, &v100, v71, v11, v53, v85, (char *)(v2 + 40))) )
         {
           v54 = v85;
         }

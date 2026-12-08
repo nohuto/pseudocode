@@ -15,8 +15,8 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall FrameWrapper::UpdateHostedViewPosition(FrameWrapper *this)
 {
-  __int64 (__fastcall ***v2)(__int64, int *, __int64); // rbx
-  __int64 (__fastcall *v3)(__int64, int *, __int64); // rdi
+  _QWORD **v2; // rbx
+  __int64 (__fastcall *v3)(_QWORD **, GUID *, UwpWindowWrapperBase **); // rdi
   int Interface; // eax
   unsigned int v5; // ebx
   int v6; // eax
@@ -30,7 +30,7 @@ __int64 __fastcall FrameWrapper::UpdateHostedViewPosition(FrameWrapper *this)
   struct tagRECT v15; // [rsp+28h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
 
-  v2 = (__int64 (__fastcall ***)(__int64, int *, __int64))*((_QWORD *)this + 5);
+  v2 = (_QWORD **)*((_QWORD *)this + 5);
   if ( !v2 )
   {
     v5 = -2147019873;
@@ -42,25 +42,25 @@ __int64 __fastcall FrameWrapper::UpdateHostedViewPosition(FrameWrapper *this)
     return v5;
   }
   v14 = 0LL;
-  v3 = **v2;
+  v3 = (__int64 (__fastcall *)(_QWORD **, GUID *, UwpWindowWrapperBase **))**v2;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
-  if ( v3 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+  if ( (char *)v3 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
                   (__int64)v2,
                   (int *)&GUID_9230a21d_831d_414f_87f1_f0131a16a75a,
                   (__int64)&v14);
   }
-  else if ( v3 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+  else if ( (char *)v3 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
                   (__int64)v2,
-                  (int *)&GUID_9230a21d_831d_414f_87f1_f0131a16a75a,
+                  &GUID_9230a21d_831d_414f_87f1_f0131a16a75a,
                   (__int64)&v14);
   }
   else
   {
-    Interface = v3((__int64)v2, (int *)&GUID_9230a21d_831d_414f_87f1_f0131a16a75a, (__int64)&v14);
+    Interface = v3(v2, &GUID_9230a21d_831d_414f_87f1_f0131a16a75a, &v14);
   }
   v5 = Interface;
   if ( Interface < 0 )

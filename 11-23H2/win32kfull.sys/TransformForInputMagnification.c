@@ -26,7 +26,7 @@ int __fastcall TransformForInputMagnification(__int64 a1, _QWORD *a2, POINT *a3)
     LODWORD(v6) = PtInRect(v6 + 1, *a3);
     if ( (_DWORD)v6 )
     {
-      MagnificationTransformPoint(v7, (int *)a3);
+      MagnificationTransformPoint(v7, a3);
       v8 = (__int64)*a3;
       v9 = *(_OWORD *)(a1 + 160);
       v11 = *(_OWORD *)(a1 + 176);

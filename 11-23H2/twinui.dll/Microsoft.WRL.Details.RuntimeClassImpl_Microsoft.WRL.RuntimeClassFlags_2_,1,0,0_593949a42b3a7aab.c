@@ -32,7 +32,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   __int64 *v5; // r8
   __int64 v6; // r9
   BOOL IsEqualGUID; // eax
-  _DWORD *v8; // rcx
+  GUID *v8; // rcx
   struct IUnknown *v9; // r8
   struct IUnknown *v10; // r9
   int v11; // r10d
@@ -42,7 +42,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( !InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( *a2 == -62389853
       && a2[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
@@ -54,7 +54,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     }
     else
     {
-      IsEqualGUID = InlineIsEqualGUID(a2, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4);
+      IsEqualGUID = InlineIsEqualGUID((GUID *)a2, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4);
       v11 = -2147467262;
       if ( IsEqualGUID )
       {
@@ -80,7 +80,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
       if ( CanCastTo == v11 )
       {
         v14 = v10 + 11;
-        if ( InlineIsEqualGUID(a2, &GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c) )
+        if ( InlineIsEqualGUID((GUID *)a2, &GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c) )
         {
           *a3 = v14;
           CanCastTo = 0;

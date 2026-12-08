@@ -63,7 +63,7 @@ void __fastcall IvtFreeScalableModePasidTables(__int64 a1, unsigned __int64 a2)
   }
   *v10 = v9;
   *(_QWORD *)(v9 + 8) = v10;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v11 = (unsigned int)KiIrqlFlags;
   if ( (_DWORD)KiIrqlFlags )
   {

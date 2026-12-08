@@ -21,7 +21,7 @@ void __fastcall CProgressDialog::~CProgressDialog(CProgressDialog *this)
   *((_QWORD *)this + 5) = &CProgressDialog::`vftable'{for `IActionProgress'};
   *((_QWORD *)this + 6) = &CProgressDialog::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 8) = &CProgressDialog::`vftable'{for `IProgressDialogInternal'};
-  SafeRelease<IViewSettings>((__int64 *)this + 10);
+  SafeRelease<IViewSettings>((IUnknown *)this + 10);
   v2 = (LPWSTR *)((char *)this + 208);
   v3 = 5LL;
   do
@@ -31,5 +31,5 @@ void __fastcall CProgressDialog::~CProgressDialog(CProgressDialog *this)
   }
   while ( v3 );
   *((_QWORD *)this + 6) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 7);
+  SafeRelease<IViewSettings>((IUnknown *)this + 7);
 }

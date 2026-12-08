@@ -12,12 +12,12 @@
  */
 
 __int64 __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>::_Emplace_reallocate<ATL::CComPtr<ISessionInternalEvents> &,int>(
-        __int64 *a1,
+        _RTL_CRITICAL_SECTION *a1,
         __int64 a2,
         __int64 *a3,
         int *a4)
 {
-  __int64 v7; // r14
+  unsigned __int64 v7; // r14
   __int64 v8; // r12
   unsigned __int64 v9; // rbx
   unsigned __int64 v10; // r12
@@ -27,23 +27,23 @@ __int64 __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessio
   __int64 v14; // r14
   __int64 v15; // rcx
   __int64 v16; // rcx
-  __int64 v17; // r13
-  __int64 v18; // r15
+  _RTL_CRITICAL_SECTION_DEBUG *v17; // r13
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // r15
   _QWORD *v19; // r14
   __int64 v21; // [rsp+28h] [rbp-40h]
   _QWORD *v22; // [rsp+70h] [rbp+8h] BYREF
-  __int64 v23; // [rsp+78h] [rbp+10h]
+  _RTL_CRITICAL_SECTION_DEBUG *v23; // [rsp+78h] [rbp+10h]
 
-  v23 = a2;
-  v7 = a2 - *a1;
-  v8 = (a1[1] - *a1) >> 4;
+  v23 = (_RTL_CRITICAL_SECTION_DEBUG *)a2;
+  v7 = a2 - (unsigned __int64)a1->DebugInfo;
+  v8 = (__int64)(*(_QWORD *)&a1->LockCount - (unsigned __int64)a1->DebugInfo) >> 4;
   v9 = 0xFFFFFFFFFFFFFFFLL;
   if ( v8 == 0xFFFFFFFFFFFFFFFLL )
   {
     std::_Xlength_error((__int64)"vector too long");
   }
   v10 = v8 + 1;
-  v11 = (a1[2] - *a1) >> 4;
+  v11 = ((PRTL_CRITICAL_SECTION_DEBUG)a1->OwningThread - a1->DebugInfo) >> 4;
   v12 = v11 >> 1;
   if ( v11 <= 0xFFFFFFFFFFFFFFFLL - (v11 >> 1) )
   {
@@ -65,19 +65,19 @@ __int64 __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessio
     a3,
     a4);
   v22 = (_QWORD *)v14;
-  v17 = a1[1];
-  v18 = *a1;
+  v17 = *(_RTL_CRITICAL_SECTION_DEBUG **)&a1->LockCount;
+  DebugInfo = a1->DebugInfo;
   if ( v23 == v17 )
   {
     v19 = v13;
-    while ( v18 != v17 )
+    while ( DebugInfo != v17 )
     {
       std::_Default_allocator_traits<std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>::construct<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry,CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry &>(
         v16,
         (__int64)v19,
-        v18);
+        (__int64)DebugInfo);
       v19 += 2;
-      v18 += 16LL;
+      DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)((char *)DebugInfo + 16);
     }
     std::_Destroy_range<std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>(
       v19,
@@ -87,24 +87,26 @@ __int64 __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessio
   else
   {
     std::_Uninitialized_move<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry *,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>(
-      *a1,
-      v23,
+      (__int64)a1->DebugInfo,
+      (__int64)v23,
       v13);
     v22 = v13;
     std::_Uninitialized_move<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry *,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>(
-      v23,
-      a1[1],
+      (__int64)v23,
+      *(_QWORD *)&a1->LockCount,
       (_QWORD *)(v14 + 16));
   }
-  if ( *a1 )
+  if ( a1->DebugInfo )
   {
     std::_Destroy_range<std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<ISessionInternalEvents>,0>::LockedListEntry>>(
-      (_QWORD *)*a1,
-      (_QWORD *)a1[1]);
-    std::_Deallocate<16,0>((char *)*a1, (const struct std::nothrow_t *)((a1[2] - *a1) & 0xFFFFFFFFFFFFFFF0uLL));
+      &a1->DebugInfo->Type,
+      *(_QWORD **)&a1->LockCount);
+    std::_Deallocate<16,0>(
+      (char *)a1->DebugInfo,
+      (const struct std::nothrow_t *)(((PRTL_CRITICAL_SECTION_DEBUG)a1->OwningThread - a1->DebugInfo) & 0xFFFFFFFFFFFFFFF0uLL));
   }
-  *a1 = (__int64)v13;
-  a1[1] = (__int64)&v13[2 * v10];
-  a1[2] = (__int64)&v13[2 * v9];
+  a1->DebugInfo = (PRTL_CRITICAL_SECTION_DEBUG)v13;
+  *(_QWORD *)&a1->LockCount = &v13[2 * v10];
+  a1->OwningThread = &v13[2 * v9];
   return v14;
 }

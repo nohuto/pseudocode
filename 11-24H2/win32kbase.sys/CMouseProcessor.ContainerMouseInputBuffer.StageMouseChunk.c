@@ -20,32 +20,29 @@ void __fastcall CMouseProcessor::ContainerMouseInputBuffer::StageMouseChunk(
         __int64 a4)
 {
   int (*v7)(void); // rax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  void (*v12)(void); // rax
+  __int64 v8; // rcx
+  void (*v9)(void); // rax
   HWND WindowHandle; // rbx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rcx
-  __int64 v17; // rdx
+  __int64 v11; // r8
+  __int64 v12; // r9
+  __int64 v13; // rcx
+  __int64 v14; // rdx
   __int64 UserSessionState; // rax
-  float *v19; // rax
-  int v20; // edx
-  unsigned __int64 v21; // [rsp+20h] [rbp-78h] BYREF
-  _BYTE v22[8]; // [rsp+28h] [rbp-70h] BYREF
-  float v23[16]; // [rsp+30h] [rbp-68h] BYREF
+  float *v16; // rax
+  int v17; // edx
+  unsigned __int64 v18; // [rsp+20h] [rbp-78h] BYREF
+  _BYTE v19[8]; // [rsp+28h] [rbp-70h] BYREF
+  float v20[16]; // [rsp+30h] [rbp-68h] BYREF
 
-  v7 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(this, a2, a3, a4) + 48) + 7560LL);
+  v7 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(this) + 48) + 7560LL);
   if ( v7 )
   {
     if ( v7() >= 0 )
     {
-      v12 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v9, v8, v10, v11) + 48) + 7568LL);
-      if ( v12 )
+      v9 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v8) + 48) + 7568LL);
+      if ( v9 )
       {
-        v12();
+        v9();
       }
     }
   }
@@ -54,19 +51,19 @@ void __fastcall CMouseProcessor::ContainerMouseInputBuffer::StageMouseChunk(
     *((_QWORD *)this + 129));
   *(_QWORD *)(*((_QWORD *)this + 129) + 56LL) = CInputDest::GetContainerHwndDest(a3);
   WindowHandle = CInputDest::GetWindowHandle(a3);
-  memset(v23, 0, sizeof(v23));
-  if ( (unsigned int)ApiSetGetLatestInputTransform((__int64)WindowHandle, (__int64)v23, v14, v15) )
+  memset(v20, 0, sizeof(v20));
+  if ( (unsigned int)ApiSetGetLatestInputTransform((__int64)WindowHandle, (__int64)v20, v11, v12) )
   {
     *((_BYTE *)this + 1040) = 1;
-    v16 = (unsigned int)*CInputDest::GetContainerId(a3, (__int64)&v21);
-    *((_DWORD *)this + 264) = v16;
-    UserSessionState = W32GetUserSessionState(v16, v17);
-    v21 = _mm_unpacklo_ps(
+    v13 = (unsigned int)*CInputDest::GetContainerId(a3, (__int64)&v18);
+    *((_DWORD *)this + 264) = v13;
+    UserSessionState = W32GetUserSessionState(v13, v14);
+    v18 = _mm_unpacklo_ps(
             (__m128)COERCE_UNSIGNED_INT((float)*(int *)(UserSessionState + 20368)),
             (__m128)COERCE_UNSIGNED_INT((float)*(int *)(UserSessionState + 20372))).m128_u64[0];
-    v19 = (float *)InverseTransformPoint((__int64)v22, (float *)&v21, v23);
-    v20 = (int)v19[1];
-    *(_DWORD *)(*((_QWORD *)this + 129) + 12LL) = (int)*v19;
-    *(_DWORD *)(*((_QWORD *)this + 129) + 16LL) = v20;
+    v16 = (float *)InverseTransformPoint((__int64)v19, (float *)&v18, v20);
+    v17 = (int)v16[1];
+    *(_DWORD *)(*((_QWORD *)this + 129) + 12LL) = (int)*v16;
+    *(_DWORD *)(*((_QWORD *)this + 129) + 16LL) = v17;
   }
 }

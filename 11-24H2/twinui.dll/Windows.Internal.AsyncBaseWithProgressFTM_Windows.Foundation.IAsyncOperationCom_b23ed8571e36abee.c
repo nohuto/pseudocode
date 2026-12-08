@@ -27,7 +27,7 @@ __int64 __fastcall Windows::Internal::AsyncBaseWithProgressFTM<Windows::Foundati
   IUnknown *v7; // rdi
   struct IUnknown *v8; // rcx
   unsigned int v9; // eax
-  __int64 (__fastcall ***v11)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp-30h] BYREF
+  char *v11; // [rsp+40h] [rbp-30h] BYREF
   LPSTREAM ppstm; // [rsp+48h] [rbp-28h] BYREF
   HRESULT v13; // [rsp+50h] [rbp-20h]
   GUID v14; // [rsp+60h] [rbp-10h] BYREF
@@ -35,12 +35,14 @@ __int64 __fastcall Windows::Internal::AsyncBaseWithProgressFTM<Windows::Foundati
   struct IRpcOptions *v16; // [rsp+B0h] [rbp+40h] BYREF
   LPUNKNOWN pUnk; // [rsp+B8h] [rbp+48h] BYREF
 
-  v11 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))pvDestContext;
+  v11 = pvDestContext;
   v4 = 0;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v11);
   pUnk = 0LL;
   if ( Windows::Internal::AsyncBaseWithProgressFTM<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Foundation::Collections::IVectorView<Windows::Storage::Pickers::UpdateFilesResult *> *>,Windows::Internal::INilDelegate,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TryLockProgressDelegate((__int64)pvDestContext)
-    && (int)Microsoft::WRL::ComPtr<IAsyncInfo>::As<IUnknown>(&v11, (__int64 *)&pUnk) >= 0 )
+    && (int)Microsoft::WRL::ComPtr<IAsyncInfo>::As<IUnknown>(
+              (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v11,
+              (__int64 *)&pUnk) >= 0 )
   {
     v15 = 0LL;
     if ( (int)Windows::Internal::GitPtrSupportsAgile<Windows::Internal::INilDelegate>::CopyLocal<Windows::Internal::INilDelegate>(

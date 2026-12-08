@@ -51,7 +51,7 @@ unsigned __int8 __fastcall KiRestoreClockTickRate(unsigned __int64 a1, _QWORD *a
       }
       SchedulerAssist[5] |= v13;
     }
-    if ( KiShouldRearmClockTimer((__int64)CurrentPrcb, 1) )
+    if ( KiShouldRearmClockTimer(CurrentPrcb, 1) )
     {
       CurrentPrcb->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
       KiSetNextClockTickDueTime(1);
@@ -71,7 +71,7 @@ unsigned __int8 __fastcall KiRestoreClockTickRate(unsigned __int64 a1, _QWORD *a
         v16[5] &= v17;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(v15);
+          KiRemoveSystemWorkPriorityKick((__int64)v15);
         }
       }
     }
@@ -108,7 +108,7 @@ unsigned __int8 __fastcall KiRestoreClockTickRate(unsigned __int64 a1, _QWORD *a
     CurrentPrcb->ClockTimerState.OneShotState = v10;
     CurrentPrcb->ClockTimerState.TimeIncrement = *a3;
     CurrentPrcb->ClockTimerState.ClockActive = 1;
-    KiLogClockIncrementUpdate((__int64)CurrentPrcb, a1, v11, *a3, v10 == 1);
+    KiLogClockIncrementUpdate(CurrentPrcb, a1, v11, *a3, v10 == 1);
     return KiSetPendingTick(1);
   }
   return result;

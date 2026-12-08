@@ -11,7 +11,7 @@ __int64 __fastcall CLockScreenApplicationFlyout::_InitializeSelectionAppList(
         struct CSimpleAppList *a2,
         struct DirectUI::Element *a3)
 {
-  if ( (unsigned int)(LoadStringW(&_ImageBase, 0x28D7u, (LPWSTR)this + 45, 260) - 1) <= 0x103 )
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x28D7u, (LPWSTR)this + 45, 260) - 1) <= 0x103 )
   {
     return CSimpleAppList::InitializeElement((__int64)a2, *((_DWORD *)this + 153), a3, *((_BYTE *)this + 88) != 0);
   }

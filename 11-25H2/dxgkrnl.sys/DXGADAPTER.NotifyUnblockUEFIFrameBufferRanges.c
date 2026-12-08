@@ -56,7 +56,7 @@ LABEL_3:
     *(DXGK_MEMORYRANGE *)(Pool2 + 24) = *pMemoryRanges;
     WdLogSingleEntry0(4LL);
     WdLogGlobalForLineNumber = 2662;
-    IoQueueWorkItemEx(WorkItem, HandleUnblockUEFIFrameBufferRanges, DelayedWorkQueue, Pool2);
+    IoQueueWorkItemEx(WorkItem, (PIO_WORKITEM_ROUTINE_EX)HandleUnblockUEFIFrameBufferRanges, DelayedWorkQueue, Pool2);
   }
   else
   {

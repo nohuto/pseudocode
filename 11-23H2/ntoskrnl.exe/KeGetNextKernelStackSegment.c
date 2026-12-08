@@ -9,20 +9,20 @@
  *     <none>
  */
 
-char __fastcall KeGetNextKernelStackSegment(_QWORD *a1, _QWORD *a2, char a3)
+char __fastcall KeGetNextKernelStackSegment(_KTHREAD *a1, _QWORD *a2, char a3)
 {
   __int64 v3; // rax
 
   if ( a3 )
   {
-    *a2 = a1[7];
-    a2[1] = a1[6];
-    a2[2] = a1[11];
-    a2[3] = a1[5];
-    a2[4] = a1[131];
-    a2[5] = a1[132];
-    a2[6] = a1[129];
-    a2[7] = a1[130];
+    *a2 = a1->StackBase;
+    a2[1] = a1->StackLimit;
+    a2[2] = a1->KernelStack;
+    a2[3] = a1->InitialStack;
+    a2[4] = a1->KernelShadowStackBase;
+    a2[5] = a1->KernelShadowStackLimit.AllFields;
+    a2[6] = a1->KernelShadowStack;
+    a2[7] = a1->KernelShadowStackInitial;
   }
   else
   {

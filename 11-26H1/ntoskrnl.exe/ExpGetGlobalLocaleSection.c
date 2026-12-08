@@ -28,7 +28,7 @@ NTSTATUS __fastcall ExpGetGlobalLocaleSection(struct _LIST_ENTRY **a1)
   void *v7; // rdx
   AutoBoost *v8; // rsi
   struct _LIST_ENTRY *v9; // rsi
-  NTSTATUS v10; // edi
+  int v10; // edi
   struct _KLOCK_ENTRIES *v11; // r9
   struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+40h] [rbp-40h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+50h] [rbp-30h] BYREF
@@ -112,7 +112,7 @@ LABEL_3:
       ExfTryToWakePushLock((volatile signed __int64 *)&v2->Header.Lock);
     }
     KeAbPostRelease((ULONG_PTR)v2);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     goto LABEL_3;
   }
   return result;

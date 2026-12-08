@@ -13,8 +13,8 @@
  */
 
 _DWORD *__fastcall ___ConvertDirtyEnumToFlag__MW4ToplevelWindowDirtyFlags_CTopLevelWindow__0N__00__YA_AVDirtyFlags__XZ(
-        _DWORD *a1)
+        struct tagPOINT *a1)
 {
-  *a1 = 0x2000;
+  a1->x = 0x2000;
   return a1;
 }

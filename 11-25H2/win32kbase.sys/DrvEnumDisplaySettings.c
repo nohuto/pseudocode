@@ -82,8 +82,8 @@ __int64 DrvEnumDisplaySettings(struct _UNICODE_STRING *a1, __int64 a2, unsigned 
   __int64 v63; // [rsp+60h] [rbp-38h] BYREF
   __int64 v64; // [rsp+68h] [rbp-30h] BYREF
   __int64 v66; // [rsp+C0h] [rbp+28h] BYREF
-  va_list va; // [rsp+C0h] [rbp+28h]
   va_list va1; // [rsp+C8h] [rbp+30h] BYREF
+  va_list va; // [rsp+C0h] [rbp+28h]
 
   va_start(va1, a4);
   va_start(va, a4);

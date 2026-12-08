@@ -24,8 +24,8 @@ int __fastcall DesktopIconLayoutTelemetry::DesktopIconMoves::LogGridWorkspace(
   int v16; // [rsp+70h] [rbp-59h] BYREF
   int v17; // [rsp+74h] [rbp-55h] BYREF
   int v18; // [rsp+78h] [rbp-51h] BYREF
-  int v19; // [rsp+7Ch] [rbp-4Dh] BYREF
-  int v20; // [rsp+80h] [rbp-49h] BYREF
+  unsigned int v19; // [rsp+7Ch] [rbp-4Dh] BYREF
+  unsigned int v20; // [rsp+80h] [rbp-49h] BYREF
   __int64 v21; // [rsp+88h] [rbp-41h] BYREF
   int v22; // [rsp+90h] [rbp-39h]
   __int64 v23; // [rsp+98h] [rbp-31h] BYREF

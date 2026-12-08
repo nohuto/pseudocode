@@ -24,7 +24,7 @@ __int64 __fastcall SeInitServerSilo(_EJOB *a1)
   {
     KeBugCheckEx(0x33u, 0LL, 0LL, 0LL, 0LL);
   }
-  ServerSiloGlobals = (__int64 *)PsGetServerSiloGlobals((__int64)a1);
+  ServerSiloGlobals = (__int64 *)PsGetServerSiloGlobals(a1);
   v4 = PsAttachSiloToCurrentThread(v3);
   LogonSessionTrack = SepCreateLogonSessionTrack((__int64)&SeSystemAuthenticationId);
   if ( LogonSessionTrack >= 0 )

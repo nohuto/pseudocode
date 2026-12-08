@@ -308,7 +308,7 @@ NTSTATUS NtQueryInformationThread(
         }
         *(_QWORD *)&v122 = Flink;
         DWORD2(v122) = v17->Priority;
-        HIDWORD(v122) = KeQueryBasePriorityThread((__int64)v17);
+        HIDWORD(v122) = KeQueryBasePriorityThread(v17);
         ObfDereferenceObjectWithTag(v17, 'yQsP');
         *(_OWORD *)ThreadInformation = v120;
         *((_OWORD *)ThreadInformation + 1) = v19;
@@ -575,11 +575,7 @@ NTSTATUS NtQueryInformationThread(
       {
         return result;
       }
-      v32 = PspQueryLastCallThread(
-              (__int64)Thread,
-              (__int64)ThreadInformation,
-              ThreadInformationLength,
-              (int *)ReturnLength);
+      v32 = PspQueryLastCallThread(Thread, (__int64)ThreadInformation, ThreadInformationLength, (int *)ReturnLength);
 LABEL_55:
       v33 = v32;
       goto LABEL_56;
@@ -824,9 +820,9 @@ LABEL_317:
             else
             {
               LODWORD(v102) = MiCopyVirtualMemory(
-                                (__int64)Process,
+                                Process,
                                 v51,
-                                (__int64)v111,
+                                v111,
                                 *(void **)ThreadInformation,
                                 *v47,
                                 PreviousMode,
@@ -873,7 +869,7 @@ LABEL_134:
         return result;
       }
       LODWORD(Flink) = PspWow64GetContextThread(
-                         (__int64)Thread,
+                         Thread,
                          (unsigned __int64)ThreadInformation,
                          ThreadInformationLength,
                          PreviousMode,
@@ -925,7 +921,7 @@ LABEL_134:
       *(_QWORD *)&v134.Count = 2097153LL;
       memset_0(&v134.8, 0, sizeof(v134.8));
       v24 = Thread;
-      KeQueryUserAffinityThread((__int64)Thread, &v134);
+      KeQueryUserAffinityThread(Thread, &v134);
       v25 = v24->UserAffinityPrimaryGroup;
       WORD4(v114) = v25;
       if ( (unsigned __int16)v25 < v134.Count )
@@ -1042,7 +1038,7 @@ LABEL_134:
       v55 = Thread;
       if ( IsEnabledNoReportingNoInline )
       {
-        TotalSuspendCountThread = KeQueryTotalSuspendCountThread((__int64)Thread);
+        TotalSuspendCountThread = KeQueryTotalSuspendCountThread(Thread);
       }
       else
       {
@@ -1215,7 +1211,7 @@ LABEL_192:
         return result;
       }
       v24 = Thread;
-      KeQueryValuesThread((__int64)Thread, (__int64)v119);
+      KeQueryValuesThread(Thread, (__int64)v119);
       if ( (v24->MiscFlags & 0x400) != 0 )
       {
         v62 = (unsigned __int64)v24[1].ApcState.ApcListHead[0].Blink;
@@ -1279,7 +1275,7 @@ LABEL_45:
       if ( result >= 0 )
       {
         v65 = Thread;
-        KeQueryPrimaryGroupAffinityThread((__int64)Thread, (__int64)&v114);
+        KeQueryPrimaryGroupAffinityThread(Thread, (__int64)&v114);
         *(_OWORD *)ThreadInformation = v114;
         if ( ReturnLength )
         {
@@ -1430,7 +1426,7 @@ LABEL_57:
                        0LL);
             if ( result >= 0 )
             {
-              ThreadPpmPolicy = KeGetThreadPpmPolicy((__int64)Thread, v74, (__int64)Thread);
+              ThreadPpmPolicy = KeGetThreadPpmPolicy(Thread, v74, (__int64)Thread);
               if ( ThreadPpmPolicy )
               {
                 v77 = ThreadPpmPolicy - 1;

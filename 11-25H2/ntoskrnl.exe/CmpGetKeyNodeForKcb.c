@@ -105,7 +105,7 @@ unsigned __int64 __fastcall CmpGetKeyNodeForKcb(__int64 a1, unsigned int *a2, ch
   v18 = *(_QWORD *)(a1 + 32);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v18 + 72), 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v18 + 72);
+    ExfReleasePushLockShared((signed __int64 *)(v18 + 72));
   }
   KeAbPostRelease(v18 + 72);
   return v17;

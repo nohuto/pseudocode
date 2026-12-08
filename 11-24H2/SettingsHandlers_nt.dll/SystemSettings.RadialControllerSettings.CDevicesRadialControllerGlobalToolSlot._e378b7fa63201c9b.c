@@ -22,7 +22,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
   int v7; // eax
   int ToolIdFromSettingItem; // eax
   volatile signed __int32 *v10; // [rsp+20h] [rbp-10h] BYREF
-  volatile signed __int32 *v11; // [rsp+28h] [rbp-8h] BYREF
+  RTL_SRWLOCK v11; // [rsp+28h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
   signed int v13; // [rsp+60h] [rbp+30h] BYREF
   int v14; // [rsp+68h] [rbp+38h] BYREF
@@ -59,8 +59,8 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
         (int)v10);
     }
     v14 = 0;
-    v11 = v10;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
+    v11.Ptr = (PVOID)v10;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
     ToolIdFromSettingItem = SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::GetToolIdFromSettingItem(
                               (__int64 *)&v11,
                               &v14);

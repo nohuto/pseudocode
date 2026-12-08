@@ -148,21 +148,21 @@ LABEL_18:
         }
         LOBYTE(v18) = 1;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (__int64 *)(*((_QWORD *)a1 + 20) + 176LL),
+          (struct IUnknown *)(*((_QWORD *)a1 + 20) + 176LL),
           v18);
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run((__int64 *)a1 + 2);
         if ( *((_QWORD *)a1 + 3) )
         {
           winrt::com_ptr<XamlLauncher>::unconditional_release_ref((volatile signed __int32 **)a1 + 3);
         }
-        goto LABEL_9;
+        goto LABEL_22;
       case 5:
         v5 = (volatile signed __int32 **)(a1 + 24);
         if ( *((_QWORD *)a1 + 3) )
         {
           winrt::com_ptr<XamlLauncher>::unconditional_release_ref(v5);
         }
-LABEL_9:
+LABEL_22:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));
 LABEL_23:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 192));
@@ -179,6 +179,6 @@ LABEL_23:
   catch ( ... )
   {
     *((_WORD *)a1 + 4) = -1;
-    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception();
+    std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception((winrt *)0xFFFFFFFFLL);
   }
 }

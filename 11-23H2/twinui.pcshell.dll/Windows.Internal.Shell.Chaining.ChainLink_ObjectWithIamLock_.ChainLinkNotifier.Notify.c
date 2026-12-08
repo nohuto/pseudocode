@@ -23,7 +23,7 @@
 void __fastcall Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>::ChainLinkNotifier::Notify(__int64 a1)
 {
   __int64 *v2; // r14
-  int *v3; // r12
+  __int64 v3; // r12
   int *v4; // rsi
   __int64 v5; // rdi
   void *v6; // rax
@@ -40,7 +40,7 @@ void __fastcall Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>
   v2 = (__int64 *)(a1 + 8);
   if ( *(_QWORD *)(a1 + 8) )
   {
-    v3 = (int *)(a1 + 64);
+    v3 = a1 + 64;
     if ( a1 + 16 != a1 + 64 )
     {
       v4 = (int *)(a1 + 32);
@@ -100,7 +100,7 @@ void __fastcall Windows::Internal::Shell::Chaining::ChainLink<ObjectWithIamLock>
         }
         v4 += 6;
       }
-      while ( v4 - 4 != v3 );
+      while ( v4 - 4 != (int *)v3 );
     }
     for ( i = a1 + 64; i != a1 + 80; i += 8LL )
     {

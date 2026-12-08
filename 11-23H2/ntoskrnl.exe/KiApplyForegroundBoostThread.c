@@ -267,7 +267,7 @@ LABEL_9:
     v50 = KiComputeHeteroThreadQos(a1, 0LL);
     if ( v50 != (unsigned __int8)*(_DWORD *)(a1 + 512) )
     {
-      KiSetThreadQosLevelUnsafe(a1, v50);
+      KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, v50);
     }
     if ( (*(_DWORD *)(a1 + 120) & 0x400000) != 0 )
     {
@@ -290,7 +290,7 @@ LABEL_9:
         v52->Next = p_AbPropagateBoostsList->Next;
         p_AbPropagateBoostsList->Next = v52;
         _InterlockedAdd16((volatile signed __int16 *)(a1 + 868), 1u);
-        KiAbQueueAutoBoostDpc((__int64)v14);
+        KiAbQueueAutoBoostDpc(v14);
       }
     }
   }
@@ -298,7 +298,7 @@ LABEL_9:
   v16 = KiComputeHeteroThreadQos(a1, 0LL);
   if ( v16 != (unsigned __int8)*(_DWORD *)(a1 + 512) )
   {
-    KiSetThreadQosLevelUnsafe(a1, v16);
+    KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, v16);
   }
   if ( !v13 )
   {
@@ -521,11 +521,11 @@ LABEL_71:
   if ( v39 )
   {
     KiCompleteRescheduleContext(v68, (__int64)CurrentPrcb);
-    KiFlushSoftwareInterruptBatch((__int64)&v43->DeferredDispatchInterrupts);
+    KiFlushSoftwareInterruptBatch(&v43->DeferredDispatchInterrupts);
   }
   if ( v30 > 0 )
   {
-    KiHvEnlightenedGuestPriorityKick((__int64)v43, v5, v30);
+    KiHvEnlightenedGuestPriorityKick(v43, v5, v30);
   }
   return v3;
 }

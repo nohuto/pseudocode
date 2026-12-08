@@ -47,7 +47,7 @@ void __fastcall MiSectionDelete(__int64 a1)
     {
       *((_BYTE *)v11 + 10) = 1;
     }
-    RtlAvlRemoveNode((unsigned __int64 *)&qword_140E2CD88, a1);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E2CD88, a1);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2CD90, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2CD90);

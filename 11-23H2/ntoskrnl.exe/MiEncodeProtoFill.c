@@ -15,18 +15,17 @@ __int64 __fastcall MiEncodeProtoFill(unsigned __int64 a1, unsigned __int64 a2, _
   unsigned __int64 v4; // rsi
   unsigned __int64 v5; // rdi
   unsigned __int64 v6; // r14
-  char *AnyMultiplexedVm; // rbp
-  __int64 v8; // rdx
-  char v9; // r15
+  _KPROCESS *AnyMultiplexedVm; // rbp
+  unsigned __int8 v8; // r15
 
   v4 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v5 = 0LL;
   v6 = v4 + 8 * (a2 >> 12);
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(2);
-  v9 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(2);
+  v8 = MiLockWorkingSetShared(AnyMultiplexedVm);
   if ( v4 >= v6 )
   {
-    goto LABEL_7;
+    return MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v8);
   }
   do
   {
@@ -49,7 +48,5 @@ LABEL_4:
   {
     MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v5);
   }
-LABEL_7:
-  LOBYTE(v8) = v9;
-  return MiUnlockWorkingSetShared(AnyMultiplexedVm, v8);
+  return MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v8);
 }

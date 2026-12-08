@@ -34,7 +34,7 @@ void __fastcall winrt::when_any__ResumeCoro_1_winrt::Windows::Foundation::IAsync
   __int64 v5; // rcx
   const struct winrt::impl::slim_source_location *v6; // rax
   enum AsyncStatus v7; // edx
-  __int64 *Results; // rax
+  struct IUnknown *Results; // rax
   _BYTE pExceptionObject[56]; // [rsp+38h] [rbp-50h] BYREF
 
   v2 = (_WORD *)(a1 + 8);
@@ -95,10 +95,12 @@ LABEL_7:
       winrt::impl::signal_awaiter::await_resume((winrt::impl::signal_awaiter *)(a1 + 88));
       winrt::impl::signal_awaiter::~signal_awaiter((_TP_WAIT **)(a1 + 88));
       winrt::impl::check_status_canceled((winrt::impl *)*(unsigned int *)(*(_QWORD *)(a1 + 72) + 8LL), v7);
-      Results = (__int64 *)winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStreamReference>,winrt::Windows::Storage::Streams::IRandomAccessStreamReference>::GetResults(
-                             (__int64 *)(*(_QWORD *)(a1 + 72) + 16LL),
-                             (winrt *)(a1 + 144));
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)(a1 + 160) + 104LL), Results);
+      Results = (struct IUnknown *)winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStreamReference>,winrt::Windows::Storage::Streams::IRandomAccessStreamReference>::GetResults(
+                                     (__int64 *)(*(_QWORD *)(a1 + 72) + 16LL),
+                                     (winrt *)(a1 + 144));
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+        (RTL_SRWLOCK *)(*(_QWORD *)(a1 + 160) + 104LL),
+        Results);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 144));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 80));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 64));

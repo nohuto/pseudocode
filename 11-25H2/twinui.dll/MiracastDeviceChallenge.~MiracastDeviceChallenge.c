@@ -15,7 +15,7 @@ void __fastcall MiracastDeviceChallenge::~MiracastDeviceChallenge(_RTL_CRITICAL_
 
   DeleteCriticalSection(this + 2);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&this[1].SpinCount);
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&this[1].LockCount);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)&this[1].LockCount);
   HIDWORD(this[1].DebugInfo) = -1073741823;
   Microsoft::WRL::ComPtr<IMarshal>::InternalRelease((_QWORD **)&this->SpinCount, v2);
 }

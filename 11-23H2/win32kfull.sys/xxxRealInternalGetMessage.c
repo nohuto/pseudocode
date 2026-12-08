@@ -627,7 +627,7 @@ LABEL_67:
                     v43 = LODWORD(IoCompletionInformation.ApcContext) + 4;
                     xxxHandleCoreMessagingQueueCompletion(
                       v27,
-                      (ULONG64 *)&IoCompletionInformation,
+                      &IoCompletionInformation,
                       LODWORD(IoCompletionInformation.ApcContext) + 1);
                   }
                   if ( v43 != 3 )
@@ -950,10 +950,10 @@ LABEL_181:
                     }
                     while ( v73 < 7 );
                     v70 = 8 * (v73 + 8LL * gTimerCoalCurrentState);
-                    ++*(_DWORD *)((char *)&gaTimerDeliveryDistribution + v70);
-                    v75 = v52 + *(_DWORD *)((char *)&gaTimerDeliveryDistribution + v70 + 4) - *((_DWORD *)v69 + 10);
-                    *(_DWORD *)((char *)&gaTimerDeliveryDistribution + v70 + 4) = v75;
-                    if ( *(_DWORD *)((char *)&gaTimerDeliveryDistribution + v70) >= 0x7FFFFFFFu
+                    ++*(_DWORD *)((char *)gaTimerDeliveryDistribution + v70);
+                    v75 = v52 + *(_DWORD *)((char *)&gaTimerDeliveryDistribution[1] + v70) - *((_DWORD *)v69 + 10);
+                    *(_DWORD *)((char *)&gaTimerDeliveryDistribution[1] + v70) = v75;
+                    if ( *(_DWORD *)((char *)gaTimerDeliveryDistribution + v70) >= 0x7FFFFFFFu
                       || (v76 = 0LL, v75 >= 0x3FFFFFFF) )
                     {
                       v76 = 1LL;
@@ -990,14 +990,14 @@ LABEL_181:
                         (__int64)&unk_1C0317EA0,
                         IoStatus,
                         IoStatusInformation,
-                        (__int64)&gaTimerDeliveryDistribution);
+                        (__int64)gaTimerDeliveryDistribution);
                       dword_1C03643AC = v71;
                       LODWORD(v76) = 1;
                       v29 = gptiCurrent;
                     }
                     if ( (_DWORD)v76 )
                     {
-                      memset_0(&gaTimerDeliveryDistribution, 0, 0x100uLL);
+                      memset_0(gaTimerDeliveryDistribution, 0, 0x100uLL);
                     }
                   }
                   v83 = *((_DWORD *)v69 + 33);

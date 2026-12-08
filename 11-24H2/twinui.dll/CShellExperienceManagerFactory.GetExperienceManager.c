@@ -33,7 +33,7 @@ __int64 __fastcall CShellExperienceManagerFactory::GetExperienceManager(
   HRESULT v12; // eax
   RTL_SRWLOCK *v13; // rsi
   Microsoft::WRL::Details::WeakReferenceImpl *Ptr; // rcx
-  __int64 (__fastcall *v15)(Microsoft::WRL::Details::WeakReferenceImpl *, struct _GUID *, struct IInspectable **); // rax
+  __int64 (__fastcall *v15)(Microsoft::WRL::Details::WeakReferenceImpl *__hidden, const struct _GUID *, struct IInspectable **); // rax
   struct IInspectable *v16; // rax
   struct IInspectable *v17; // rdx
   struct IInspectable *v18; // rcx
@@ -50,7 +50,7 @@ __int64 __fastcall CShellExperienceManagerFactory::GetExperienceManager(
   int v30; // eax
   struct IInspectable *v31; // rax
   Microsoft::WRL::Details::WeakReferenceImpl *v32; // rcx
-  __int64 (__fastcall *v33)(Microsoft::WRL::Details::WeakReferenceImpl *, struct _GUID *, struct IInspectable **); // rax
+  __int64 (__fastcall *v33)(Microsoft::WRL::Details::WeakReferenceImpl *__hidden, const struct _GUID *, struct IInspectable **); // rax
   PVOID v34; // rcx
   int v35; // eax
   struct IInspectable *v36; // rcx
@@ -130,7 +130,7 @@ __int64 __fastcall CShellExperienceManagerFactory::GetExperienceManager(
     Ptr = (Microsoft::WRL::Details::WeakReferenceImpl *)v13[5].Ptr;
     if ( Ptr )
     {
-      v15 = *(__int64 (__fastcall **)(Microsoft::WRL::Details::WeakReferenceImpl *, struct _GUID *, struct IInspectable **))(*(_QWORD *)Ptr + 24LL);
+      v15 = *(__int64 (__fastcall **)(Microsoft::WRL::Details::WeakReferenceImpl *__hidden, const struct _GUID *, struct IInspectable **))(*(_QWORD *)Ptr + 24LL);
       if ( v15 == Microsoft::WRL::Details::WeakReferenceImpl::Resolve )
       {
         Microsoft::WRL::Details::WeakReferenceImpl::Resolve(Ptr, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90, &v38);
@@ -238,7 +238,7 @@ __int64 __fastcall CShellExperienceManagerFactory::GetExperienceManager(
         v32 = (Microsoft::WRL::Details::WeakReferenceImpl *)v13[5].Ptr;
         if ( v32 )
         {
-          v33 = *(__int64 (__fastcall **)(Microsoft::WRL::Details::WeakReferenceImpl *, struct _GUID *, struct IInspectable **))(*(_QWORD *)v32 + 24LL);
+          v33 = *(__int64 (__fastcall **)(Microsoft::WRL::Details::WeakReferenceImpl *__hidden, const struct _GUID *, struct IInspectable **))(*(_QWORD *)v32 + 24LL);
           if ( v33 == Microsoft::WRL::Details::WeakReferenceImpl::Resolve )
           {
             Microsoft::WRL::Details::WeakReferenceImpl::Resolve(v32, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90, &v39);
@@ -263,7 +263,7 @@ __int64 __fastcall CShellExperienceManagerFactory::GetExperienceManager(
         {
           (*(void (__fastcall **)(PVOID))(*(_QWORD *)v34 + 16LL))(v34);
         }
-        v35 = Microsoft::WRL::AsWeak<IInspectable>(v40, (__int64 *)&v13[5]);
+        v35 = Microsoft::WRL::AsWeak<IInspectable>(v40, v13 + 5);
         v24 = v35;
         if ( v35 >= 0 )
         {

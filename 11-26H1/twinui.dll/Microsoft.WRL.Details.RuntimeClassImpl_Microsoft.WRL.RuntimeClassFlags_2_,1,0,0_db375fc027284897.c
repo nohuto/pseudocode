@@ -17,22 +17,22 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         _DWORD *a2,
         _QWORD *a3)
 {
-  _DWORD *v3; // rcx
+  struct _GUID *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r10
   _QWORD *v6; // r8
-  _DWORD *v7; // r9
+  struct _GUID *v7; // r9
   __int64 v8; // r10
   int CanCastTo; // ebx
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
+  struct _GUID *v10; // rcx
+  struct _GUID *v11; // rcx
   __int64 v12; // r10
-  _DWORD *v13; // r9
+  struct _GUID *v13; // r9
   _DWORD *v14; // r9
   __int64 v15; // r10
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((struct _GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v4 = v5;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);

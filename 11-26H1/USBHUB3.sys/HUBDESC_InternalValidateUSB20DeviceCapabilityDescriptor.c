@@ -23,13 +23,13 @@ char __fastcall HUBDESC_InternalValidateUSB20DeviceCapabilityDescriptor(
   int *v6; // rdi
   const GUID *v10; // r8
   int v11; // r12d
-  void (__fastcall **v12)(_QWORD, __int64, const GUID *); // r15
+  void (__fastcall **v12)(_QWORD, __int64); // r15
   unsigned int v13; // r13d
   __int64 v14; // r8
   _QWORD *v15; // r14
   char v16; // bl
-  void (__fastcall **v17)(_QWORD, __int64, const GUID *); // r12
-  _QWORD *v18; // r13
+  __int64 v17; // r12
+  __int64 v18; // r13
   int v19; // eax
   int *v20; // r14
   int v21; // ecx
@@ -58,13 +58,16 @@ char __fastcall HUBDESC_InternalValidateUSB20DeviceCapabilityDescriptor(
   }
   v10 = &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids;
   v11 = (_DWORD)a1 - *(_DWORD *)(a2 + 56);
-  v12 = (void (__fastcall **)(_QWORD, __int64, const GUID *))(a2 + 24);
+  v12 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
   v13 = *(_DWORD *)(a2 + 72) - v11;
   if ( *a1 >= 7u )
   {
     goto LABEL_10;
   }
-  (*v12)(*(_QWORD *)(a2 + 40), 146LL, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids);
+  ((void (__fastcall *)(_QWORD, __int64, const GUID *))*v12)(
+    *(_QWORD *)(a2 + 40),
+    146LL,
+    &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids);
   if ( v13 >= 7 )
   {
     *v6 = 2;
@@ -109,7 +112,7 @@ LABEL_10:
           v27,
           v28);
       }
-      v12 = (void (__fastcall **)(_QWORD, __int64, const GUID *))(a2 + 24);
+      v12 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
       v15 = (_QWORD *)(a2 + 40);
       (*(void (__fastcall **)(_QWORD, __int64, const GUID *))(a2 + 24))(*(_QWORD *)(a2 + 40), 145LL, v10);
     }
@@ -120,22 +123,22 @@ LABEL_10:
         if ( *(_BYTE *)(a2 + 15) )
         {
           *v6 = 2;
-          v17 = (void (__fastcall **)(_QWORD, __int64, const GUID *))(a2 + 24);
-          v18 = (_QWORD *)(a2 + 40);
+          v17 = a2 + 24;
+          v18 = a2 + 40;
         }
         else
         {
-          v17 = v12;
-          v18 = v15;
+          v17 = (__int64)v12;
+          v18 = (__int64)v15;
         }
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
           LODWORD(v26) = *(_DWORD *)(a1 + 3);
           WPP_RECORDER_SF_d(AutoLogContext, 2u, 5u, 0xDEu, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids, v26);
-          v12 = v17;
-          v15 = v18;
+          v12 = (void (__fastcall **)(_QWORD, __int64))v17;
+          v15 = (_QWORD *)v18;
         }
-        ((void (__fastcall *)(_QWORD, __int64))*v12)(*v15, 147LL);
+        (*v12)(*v15, 147LL);
       }
       v19 = *(_DWORD *)(a1 + 3);
       if ( (v19 & 2) != 0 )
@@ -189,7 +192,7 @@ LABEL_10:
           LODWORD(v26) = *(_DWORD *)(a1 + 3);
           WPP_RECORDER_SF_d(AutoLogContext, 2u, 5u, 0xE0u, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids, v26);
         }
-        ((void (__fastcall *)(_QWORD, __int64))*v12)(*v15, 150LL);
+        (*v12)(*v15, 150LL);
       }
     }
     else

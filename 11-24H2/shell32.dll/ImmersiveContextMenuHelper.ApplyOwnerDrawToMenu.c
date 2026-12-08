@@ -98,7 +98,7 @@ __int64 __fastcall ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu(HMENU a1, HW
       v26 = mii;
       Error = ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
                 a4 & 1,
-                (__int64)&v26,
+                &v26,
                 (__int64)v27,
                 *(POINT **)v23,
                 hData,
@@ -158,7 +158,7 @@ LABEL_29:
                 }
                 else
                 {
-                  ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu((int)mii.hSubMenu, (int)a2, v23[0], a4 | 0x10, hData);
+                  ImmersiveContextMenuHelper::ApplyOwnerDrawToMenu(mii.hSubMenu, a2, *(HWND *)v23, a4 | 0x10, hData);
                 }
               }
             }

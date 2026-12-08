@@ -54,10 +54,10 @@ BOOLEAN __stdcall CcIsThereDirtyDataEx(PVPB Vpb, PULONG NumberOfDirtyPages)
         }
         v4 = 1;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v15);
+  KxReleaseQueuedSpinLock(&v15);
   OldIrql = v15.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

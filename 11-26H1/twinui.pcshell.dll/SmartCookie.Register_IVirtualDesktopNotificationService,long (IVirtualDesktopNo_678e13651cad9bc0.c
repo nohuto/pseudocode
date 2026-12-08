@@ -38,7 +38,11 @@ __int64 __fastcall SmartCookie::Register<IVirtualDesktopNotificationService,long
   }
   else
   {
-    v8 =  IVirtualDesktopNotification::`vcall'{24,{flat}}(a2, (a5 + 8) & ((unsigned __int128)-(__int128)a5 >> 64));
+    v8 =  IVirtualDesktopNotification::`vcall'{24,{flat}}(
+           a2,
+           (a5 + 8) & ((unsigned __int128)-(__int128)a5 >> 64),
+           a1 + 120,
+           a4);
     v9 = v8;
     if ( v8 >= 0 )
     {

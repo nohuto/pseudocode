@@ -66,7 +66,7 @@ HWND *__fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementat
         v17 = 0LL;
         a2[1] = 0LL;
         wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-          (__int64 *)a2 + 2,
+          (HSTRING_HEADER *)(a2 + 2),
           &v15);
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v17);
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v15);
@@ -81,7 +81,7 @@ HWND *__fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementat
     {
       *a2 = a3;
       wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-        (__int64 *)a2 + 1,
+        (HSTRING_HEADER *)(a2 + 1),
         &v14);
       v20 = 0LL;
       a2[2] = 0LL;

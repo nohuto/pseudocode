@@ -91,14 +91,14 @@ void __fastcall NtfsPostUsnChangeWithOverrideOption(
   __int64 v28; // rcx
   __int64 v29; // rax
   __int64 LastLsn; // rbx
-  char *v31; // rax
+  __int64 v31; // rax
   _QWORD *v32; // r12
   __int64 v33; // rax
   __int64 v34; // r12
   __int64 v35; // rcx
   _ERESOURCE *v36; // rcx
   __int64 v37; // [rsp+38h] [rbp-A0h] BYREF
-  char *v38; // [rsp+40h] [rbp-98h]
+  __int64 v38; // [rsp+40h] [rbp-98h]
   PVOID v39[12]; // [rsp+50h] [rbp-88h] BYREF
   __int64 v40; // [rsp+E8h] [rbp+10h] BYREF
   int v41; // [rsp+F0h] [rbp+18h]
@@ -119,7 +119,7 @@ void __fastcall NtfsPostUsnChangeWithOverrideOption(
   if ( (*(_DWORD *)(a2 + 4) & 0x20100) == 0 && a3 )
   {
     PoolWithTag = (char *)(a1 + 232);
-    v38 = (char *)(a1 + 232);
+    v38 = a1 + 232;
     v15 = *(_QWORD *)(v13 + 328);
     if ( v15 && (v33 = *(_QWORD *)(v15 + 24)) != 0 )
     {
@@ -233,13 +233,13 @@ LABEL_17:
         *((_QWORD *)PoolWithTag + 1) = a2;
         break;
       }
-      v31 = *(char **)PoolWithTag;
+      v31 = *(_QWORD *)PoolWithTag;
       v32 = PoolWithTag;
       if ( !*(_QWORD *)PoolWithTag )
       {
         PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), 0x28uLL, 'UFtN');
         *v32 = PoolWithTag;
-        v38 = PoolWithTag;
+        v38 = (__int64)PoolWithTag;
         *(_OWORD *)PoolWithTag = 0LL;
         *((_OWORD *)PoolWithTag + 1) = 0LL;
         *((_QWORD *)PoolWithTag + 4) = 0LL;

@@ -51,7 +51,7 @@ __int64 __fastcall ACPIFilterIrpSetPower(ULONG_PTR a1, _IRP *a2)
       _InterlockedAdd((volatile signed __int32 *)(DeviceExtension + 728), 1u);
       ACPIDeviceIrpWarmEjectRequest(
         (_QWORD *)DeviceExtension,
-        (__int64)a2,
+        a2,
         (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpForwardRequest,
         0);
     }
@@ -85,10 +85,7 @@ __int64 __fastcall ACPIFilterIrpSetPower(ULONG_PTR a1, _IRP *a2)
     }
     a2->IoStatus.Status = 0;
     _InterlockedAdd((volatile signed __int32 *)(v6 + 728), 1u);
-    ACPIBuildRegRequest(
-      a1,
-      (__int64)a2,
-      (void (__fastcall *)(__int64, __int64, _QWORD))ACPIDeviceIrpDelayedDeviceOffRequest);
+    ACPIBuildRegRequest(a1, a2, (void (__fastcall *)(__int64, __int64, _QWORD))ACPIDeviceIrpDelayedDeviceOffRequest);
     goto LABEL_37;
   }
   *(_BYTE *)(v6 + 556) = 1;
@@ -166,7 +163,7 @@ __int64 __fastcall ACPIFilterIrpSetPower(ULONG_PTR a1, _IRP *a2)
   {
     v20 = (__int64 (__fastcall *)())ACPIDeviceIrpForwardRequest;
   }
-  ACPIDeviceIrpDeviceRequest(a1, (__int64)a2, v20);
+  ACPIDeviceIrpDeviceRequest(a1, a2, v20);
   if ( v7 )
   {
 LABEL_37:

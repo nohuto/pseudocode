@@ -18,7 +18,7 @@ __int64 __fastcall CConflictResolutionDlg::_GetShellItems(HDPA *this, unsigned i
   int appended; // edi
   unsigned int i; // esi
   HDPA v10; // rcx
-  _OWORD v12[3]; // [rsp+20h] [rbp-78h] BYREF
+  struct CONFIRM_CONFLICT_ITEM v12; // [rsp+20h] [rbp-78h] BYREF
 
   v3 = 0;
   v4 = this + 53;
@@ -34,18 +34,21 @@ __int64 __fastcall CConflictResolutionDlg::_GetShellItems(HDPA *this, unsigned i
     for ( i = 0; i < *((_DWORD *)this + 88); ++i )
     {
       v10 = this[50];
-      memset(v12, 0, sizeof(v12));
-      appended = (*(__int64 (__fastcall **)(HDPA, _QWORD, _OWORD *))(*(_QWORD *)v10 + 32LL))(v10, i, v12);
+      memset(&v12, 0, sizeof(v12));
+      appended = (*(__int64 (__fastcall **)(HDPA, _QWORD, struct CONFIRM_CONFLICT_ITEM *))(*(_QWORD *)v10 + 32LL))(
+                   v10,
+                   i,
+                   &v12);
       if ( appended >= 0 )
       {
         appended = CDPA_Base<_ITEMIDLIST_ABSOLUTE,CTContainer_PolicyUnOwned<_ITEMIDLIST_ABSOLUTE>>::AppendPtr(
                      v4,
-                     *(void **)&v12[0]);
+                     v12.pShellItem);
         if ( appended >= 0 )
         {
-          (*(void (__fastcall **)(_QWORD))(**(_QWORD **)&v12[0] + 8LL))(*(_QWORD *)&v12[0]);
+          ((void (__fastcall *)(IShellItem2 *))v12.pShellItem->lpVtbl->AddRef)(v12.pShellItem);
         }
-        FreeConfirmConflictItem((__int64 *)v12);
+        FreeConfirmConflictItem(&v12);
       }
       if ( appended < 0 )
       {

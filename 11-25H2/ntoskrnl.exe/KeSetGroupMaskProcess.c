@@ -6,7 +6,7 @@
  *     <none>
  */
 
-void __fastcall KeSetGroupMaskProcess(__int64 a1, _OWORD *a2)
+void __fastcall KeSetGroupMaskProcess(struct _KPROCESS *a1, _OWORD *a2)
 {
-  *(_OWORD *)(a1 + 152) = *a2;
+  a1->ActiveGroupsMask = (_KGROUP_MASK)*a2;
 }

@@ -17,13 +17,13 @@ __int64 __fastcall SfsFwpApplyPatch(__int64 a1, unsigned __int64 a2)
   _DWORD *v4; // rbx
   unsigned __int64 v5; // rax
   int v6; // ebx
-  unsigned int v8; // [rsp+40h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v8; // [rsp+40h] [rbp+18h] BYREF
 
   if ( !SfsInterfaceInitialized )
   {
     return (unsigned int)-1073741637;
   }
-  v8 = 0;
+  v8.Value = 0;
   while ( (int)SfsIsAspReady() < 0 )
   {
     KeYieldProcessorEx(&v8);
@@ -57,7 +57,7 @@ __int64 __fastcall SfsFwpApplyPatch(__int64 a1, unsigned __int64 a2)
   }
   else
   {
-    v8 = 0;
+    v8.Value = 0;
     while ( (int)SfsIsAspReady() < 0 )
     {
       KeYieldProcessorEx(&v8);

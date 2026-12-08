@@ -148,7 +148,11 @@ LABEL_30:
         ZwClose(Handle);
         if ( v21 >= 0 )
         {
-          RegistryValues = RtlpQueryRegistryValues(0x40000000, (const WCHAR *)v28, QueryTable, 0LL);
+          RegistryValues = RtlpQueryRegistryValues(
+                             0x40000000,
+                             (const WCHAR *)v28,
+                             (PRTL_QUERY_REGISTRY_TABLE)QueryTable,
+                             0LL);
           ZwClose(v28);
           PpmReleaseLock(&PpmPerfPolicyLock);
           if ( RegistryValues < 0 )

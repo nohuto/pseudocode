@@ -45,22 +45,22 @@ __int64 __fastcall VIDMM_GLOBAL::OpenOneAllocation(
 {
   __int64 v8; // r15
   __int64 v9; // rdi
-  struct VIDMM_DEVICE *v11; // r14
+  struct VIDMM_DEVICE ***v11; // r14
   VIDMM_GLOBAL *v12; // rsi
   __int64 v13; // rax
   VIDMM_ALLOC *v14; // rax
   __int64 v15; // r12
   PVOID v16; // rax
   struct VIDMM_ALLOC *v17; // rbx
-  __int64 v18; // rax
-  __int64 v19; // r14
+  struct VIDMM_DEVICE **v18; // rax
+  struct VIDMM_DEVICE **v19; // r14
   __int64 v20; // rcx
   __int64 v21; // r8
   __int64 v22; // rcx
   __int64 v23; // r8
   int v24; // r9d
-  struct VIDMM_DEVICE *v25; // rcx
-  struct VIDMM_DEVICE **v26; // rdx
+  struct VIDMM_DEVICE **v25; // rcx
+  struct VIDMM_DEVICE ****v26; // rdx
   __int64 v27; // rcx
   __int64 v28; // rcx
   __int64 v29; // r8
@@ -115,7 +115,7 @@ __int64 __fastcall VIDMM_GLOBAL::OpenOneAllocation(
   __int64 v78; // rax
   unsigned int v79; // ecx
   struct VIDMM_ALLOC **v80; // rax
-  __int64 v81; // rax
+  struct VIDMM_DEVICE **v81; // rax
   __int64 v82; // rax
   struct _VIDSCH_SYNC_OBJECT **v83; // rbx
   int Resident; // eax
@@ -128,7 +128,7 @@ __int64 __fastcall VIDMM_GLOBAL::OpenOneAllocation(
   __int64 *v91; // rax
   bool v92; // zf
   __int64 v93; // rbx
-  __int64 v94; // r14
+  struct VIDMM_DEVICE **v94; // r14
   HANDLE CurrentProcessId; // r9
   __int64 v96; // rax
   __int64 v97; // rcx
@@ -165,7 +165,7 @@ __int64 __fastcall VIDMM_GLOBAL::OpenOneAllocation(
   LODWORD(v9) = 0;
   v103 = 0;
   v102 = 0;
-  v11 = (struct VIDMM_DEVICE *)a2;
+  v11 = a2;
   v111 = 0LL;
   v12 = this;
   v108 = 0LL;
@@ -212,11 +212,11 @@ LABEL_133:
 LABEL_8:
   v17 = (struct VIDMM_ALLOC *)v15;
   *(_BYTE *)(v15 + 36) ^= (*(_BYTE *)(v15 + 36) ^ (*((_DWORD *)v12 + 1764) >> 13)) & 1;
-  v18 = *((_QWORD *)v11 + 2);
+  v18 = v11[2];
   if ( v18 )
   {
-    v19 = v18 + 360;
-    if ( v18 != -360 && *(struct _KTHREAD **)(v18 + 368) == KeGetCurrentThread() )
+    v19 = v18 + 45;
+    if ( v18 != (struct VIDMM_DEVICE **)-360LL && v18[46] == KeGetCurrentThread() )
     {
       WdLogSingleEntry1(1LL, 1453LL);
       HIDWORD(v100) = 0;
@@ -227,7 +227,7 @@ LABEL_8:
     {
       if ( bTracingEnabled )
       {
-        v24 = *(_DWORD *)(v19 + 24);
+        v24 = *((_DWORD *)v19 + 6);
         if ( v24 != -1 && (byte_1C0076A41 & 1) != 0 )
         {
           McTemplateK0q_EtwWriteTransfer(v22, (const EVENT_DESCRIPTOR *)"g", v23, v24);
@@ -235,21 +235,21 @@ LABEL_8:
       }
       ExAcquirePushLockExclusiveEx((PULONG_PTR)v19, 0);
     }
-    v25 = (struct VIDMM_DEVICE *)(v15 + 112);
-    *(_QWORD *)(v19 + 8) = KeGetCurrentThread();
-    v26 = a2[23];
-    if ( *v26 != (struct VIDMM_DEVICE *)(a2 + 22) )
+    v25 = (struct VIDMM_DEVICE **)(v15 + 112);
+    v19[1] = KeGetCurrentThread();
+    v26 = (struct VIDMM_DEVICE ****)a2[23];
+    if ( *v26 != a2 + 22 )
     {
       goto LABEL_132;
     }
     *(_QWORD *)(v15 + 120) = v26;
-    *(_QWORD *)v25 = a2 + 22;
-    *v26 = v25;
-    a2[23] = (struct VIDMM_DEVICE **)v25;
-    *(_QWORD *)(v19 + 8) = 0LL;
+    *v25 = (struct VIDMM_DEVICE *)(a2 + 22);
+    *v26 = (struct VIDMM_DEVICE ***)v25;
+    a2[23] = v25;
+    v19[1] = 0LL;
     ExReleasePushLockExclusiveEx((PULONG_PTR)v19, 0);
     KeLeaveCriticalRegion();
-    v11 = (struct VIDMM_DEVICE *)a2;
+    v11 = a2;
   }
   *(_DWORD *)(v15 + 32) ^= (*(_DWORD *)(v15 + 32) ^ (4 * *((_DWORD *)a3 + 17))) & 0xFC;
   KeEnterCriticalRegion();
@@ -321,7 +321,7 @@ LABEL_8:
     v108 = *(struct VIDMM_PROCESS_ADAPTER_INFO **)(*(_QWORD *)(*(_QWORD *)(v38 + 8) + 16LL)
                                                  + 8LL * *(unsigned int *)(*((_QWORD *)v12 + 3) + 240LL));
   }
-  v39 = VIDMM_GLOBAL::OpenLocalAllocation(v12, a3, *((struct VIDMM_PROCESS **)v11 + 1), a4, a8);
+  v39 = VIDMM_GLOBAL::OpenLocalAllocation(v12, a3, (struct VIDMM_PROCESS *)v11[1], a4, a8);
   v101 = v39;
   if ( v39 )
   {
@@ -412,7 +412,7 @@ LABEL_113:
           }
           v46 = v107;
           v12 = this;
-          v11 = (struct VIDMM_DEVICE *)a2;
+          v11 = a2;
           v43 = v101;
         }
       }
@@ -525,7 +525,7 @@ LABEL_114:
               *(_QWORD *)(v88 + 8) = v90;
 LABEL_120:
               VIDMM_GLOBAL::CloseLocalAllocation(v12, v72, 1);
-              v11 = (struct VIDMM_DEVICE *)a2;
+              v11 = a2;
               v17 = (struct VIDMM_ALLOC *)v15;
               goto LABEL_121;
             }
@@ -568,10 +568,10 @@ LABEL_132:
     }
     else
     {
-      v81 = *((_QWORD *)v11 + 3);
+      v81 = v11[3];
       if ( v81
-        && (!*(_BYTE *)(v81 + 1903)
-         && (*(_DWORD *)(v81 + 464) != 2 || *(int *)(*(_QWORD *)(*(_QWORD *)(v81 + 16) + 16LL) + 2820LL) < 2000)
+        && (!*((_BYTE *)v81 + 1903)
+         && (*((_DWORD *)v81 + 116) != 2 || *(int *)(*((_QWORD *)v81[2] + 2) + 2820LL) < 2000)
          || (*((_DWORD *)a3 + 18) & 0x20) != 0) )
       {
         v82 = *((_DWORD *)a3 + 17) & 0x3F;
@@ -642,7 +642,7 @@ LABEL_131:
 LABEL_128:
         v93 = *v91;
 LABEL_129:
-        v94 = *((_QWORD *)v11 + 3);
+        v94 = v11[3];
         v104 = *((_QWORD *)v12 + 3);
         CurrentProcessId = PsGetCurrentProcessId();
         if ( (byte_1C0076A41 & 8) != 0 )
@@ -678,7 +678,7 @@ LABEL_129:
   v36 = (struct _VIDMM_GLOBAL_ALLOC *)((char *)a3 + 296);
   LODWORD(v9) = -1071775488;
 LABEL_121:
-  VIDMM_DEVICE::NotifyAllocationClosed(v11, v17);
+  VIDMM_DEVICE::NotifyAllocationClosed((VIDMM_DEVICE *)v11, v17);
   operator delete((void *)v15);
   DXGFASTMUTEX::Release(v36);
   return (unsigned int)v9;

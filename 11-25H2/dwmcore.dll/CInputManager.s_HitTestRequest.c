@@ -169,7 +169,7 @@ _BOOL8 __fastcall CInputManager::s_HitTestRequest(struct tagDITCALLBACKSTRUCT *a
     v109 = 8LL;
     v111 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_HIT_TEST_Start,
       v2,
       5u,
@@ -376,7 +376,7 @@ LABEL_21:
     v100 = 4LL;
     v102 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_HIT_TEST_Stop,
       v2,
       0x16u,

@@ -88,13 +88,9 @@ void __fastcall CCDBurn::_StoreDiscInfoFromIMAPI(
   v9 = ((__int64 (__fastcall *)(struct IDiscFormat2Data *, struct IDiscRecorder2 *))v49->lpVtbl->put_Recorder)(v49, a2);
   if ( v9 < 0 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x2Fu,
-        (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
-        v9);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x2Fu, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, v9);
     }
     goto LABEL_73;
   }
@@ -113,23 +109,20 @@ void __fastcall CCDBurn::_StoreDiscInfoFromIMAPI(
       *a5 = 1;
       *(_DWORD *)Data = MapImapiMediaTypeToHWDMC(v13);
       RegSetValueExW(hKey, L"Media Type", 0, v14, Data, v14);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         cbData[0] = v47;
         LODWORD(ppv) = *(_DWORD *)Data;
-        WPP_SF_SDD(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x31u, v12, L"Media Type", ppv, *(_QWORD *)cbData);
+        WPP_SF_SDD(WPP_GLOBAL_Control->Logger, 0x31u, v12, L"Media Type", ppv, *(_QWORD *)cbData);
       }
     }
   }
-  else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
   {
     LODWORD(ppv) = v47;
-    WPP_SF_Dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x30u,
-      (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
-      v10,
-      ppv);
+    WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x30u, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, v10, ppv);
   }
   if ( *a5 )
   {
@@ -144,26 +137,23 @@ void __fastcall CCDBurn::_StoreDiscInfoFromIMAPI(
     {
       *(_DWORD *)Data = v46;
       RegSetValueExW(hKey, L"Imapi Media State", 0, 4u, Data, 4u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(ppv) = *(_DWORD *)Data;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x33u,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"Imapi Media State",
           ppv);
       }
     }
-    else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
       LODWORD(ppv) = v46;
-      WPP_SF_Dd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x32u,
-        (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
-        v15,
-        ppv);
+      WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x32u, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, v15, ppv);
     }
     if ( a3 )
     {
@@ -180,12 +170,13 @@ void __fastcall CCDBurn::_StoreDiscInfoFromIMAPI(
     {
       *(_QWORD *)v50 = (__int64)v48 << 11;
       RegSetValueExW(hKey, L"TotalBytes", 0, 3u, v50, 8u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         cbDataa[0] = v48;
         LODWORD(ppv) = *(_DWORD *)v50;
         WPP_SF_Sdd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x35u,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"TotalBytes",
@@ -193,15 +184,11 @@ void __fastcall CCDBurn::_StoreDiscInfoFromIMAPI(
           *(_QWORD *)cbDataa);
       }
     }
-    else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
       LODWORD(ppv) = v48;
-      WPP_SF_Dd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x34u,
-        (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
-        v18,
-        ppv);
+      WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x34u, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, v18, ppv);
     }
     v45 = 0;
     v21 = ((__int64 (__fastcall *)(struct IDiscFormat2Data *, int *, __int64, __int64))v49->lpVtbl->get_FreeSectorsOnMedia)(
@@ -213,12 +200,13 @@ void __fastcall CCDBurn::_StoreDiscInfoFromIMAPI(
     {
       *(_QWORD *)v50 = (__int64)v45 << 11;
       RegSetValueExW(hKey, L"FreeBytes", 0, 3u, v50, 8u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         cbDatab[0] = v45;
         LODWORD(ppva) = *(_DWORD *)v50;
         WPP_SF_Sdd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x37u,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"FreeBytes",
@@ -226,15 +214,11 @@ void __fastcall CCDBurn::_StoreDiscInfoFromIMAPI(
           *(_QWORD *)cbDatab);
       }
     }
-    else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
       LODWORD(ppv) = v45;
-      WPP_SF_Dd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x36u,
-        (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
-        v21,
-        ppv);
+      WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x36u, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, v21, ppv);
     }
     *(_DWORD *)v50 = 0;
     v41 = 0;
@@ -260,11 +244,12 @@ LABEL_61:
       *(_DWORD *)Data = v24;
       *v42 = v24;
       RegSetValueExW(hKey, L"Blank Disc", 0, 4u, Data, 4u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(ppvb) = *(_DWORD *)Data;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x38u,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"Blank Disc",
@@ -333,11 +318,12 @@ LABEL_62:
     {
       *(_DWORD *)Data = v45;
       RegSetValueExW(hKey, L"IsImapiDataBurnSupported", 0, 4u, Data, 4u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(ppvc) = *(_DWORD *)Data;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x39u,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"IsImapiDataBurnSupported",
@@ -352,11 +338,12 @@ LABEL_62:
       }
       *(_DWORD *)Data = v25;
       RegSetValueExW(hKey, L"IsImapiEraseSupported", 0, 4u, Data, 4u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(ppvd) = *(_DWORD *)Data;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x3Au,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"IsImapiEraseSupported",

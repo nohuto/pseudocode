@@ -20,15 +20,15 @@
 void __fastcall MiReleaseWalkLocks(__int64 a1)
 {
   unsigned __int64 v1; // rdx
-  __int64 v3; // rdi
-  __int64 v4; // rdx
+  _MMSUPPORT_FULL *v3; // rdi
+  unsigned __int8 v4; // dl
   unsigned __int64 v5; // rcx
   struct _KPRCB *CurrentPrcb; // rdx
   char v7; // al
   __int64 v8; // rcx
 
   v1 = *(_QWORD *)(a1 + 56);
-  v3 = *(_QWORD *)(a1 + 32);
+  v3 = *(_MMSUPPORT_FULL **)(a1 + 32);
   if ( !v1 )
   {
     goto LABEL_2;
@@ -45,7 +45,7 @@ LABEL_7:
   else if ( v1 == 0xFFFFF6FB7DBEDF68uLL )
   {
     CurrentPrcb = KeGetCurrentPrcb();
-    v7 = *(_DWORD *)(v3 + 184) & 0xF;
+    v7 = v3->Instance.Flags.EntireFlags & 0xF;
     if ( v7 )
     {
       if ( v7 == 7 )
@@ -69,12 +69,12 @@ LABEL_7:
     *(_QWORD *)(a1 + 56) = 0LL;
     goto LABEL_2;
   }
-  if ( (*(_DWORD *)(v3 + 184) & 0xF) != 0
+  if ( (v3->Instance.Flags.EntireFlags & 0xF) != 0
     || v1 < 0xFFFFF6FB7DBED000uLL
     || v1 > 0xFFFFF6FB7DBEDFFFuLL
     || (v5 = KeGetCurrentThread()->ApcState.Process[2].ActiveProcessors[5].StaticBitmap[7]) == 0 )
   {
-    if ( (*(_DWORD *)(v3 + 184) & 0xF) == 0 || v1 < 0xFFFFF6FB7DBED000uLL || v1 > 0xFFFFF6FB7DBEDFFFuLL )
+    if ( (v3->Instance.Flags.EntireFlags & 0xF) == 0 || v1 < 0xFFFFF6FB7DBED000uLL || v1 > 0xFFFFF6FB7DBEDFFFuLL )
     {
       _InterlockedAnd64((volatile signed __int64 *)v1, 0xCFFFFFFFFFFFFFFFuLL);
       goto LABEL_7;
@@ -90,10 +90,10 @@ LABEL_7:
     *(_QWORD *)(a1 + 56) = 0LL;
   }
 LABEL_2:
-  v4 = *(unsigned __int8 *)(a1 + 9);
+  v4 = *(_BYTE *)(a1 + 9);
   if ( (*(_DWORD *)a1 & 4) != 0 )
   {
-    MiUnlockWorkingSetShared(v3, v4);
+    MiUnlockWorkingSetShared((__int64)v3, v4);
   }
   else
   {

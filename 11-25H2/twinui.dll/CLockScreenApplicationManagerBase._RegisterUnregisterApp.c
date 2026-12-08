@@ -19,7 +19,7 @@ int __fastcall CLockScreenApplicationManagerBase::_RegisterUnregisterApp(
   int v7; // ebx
   int v8; // eax
   __int64 v9; // r8
-  PVOID *v10; // rax
+  WPP_TRACE_CONTROL_BLOCK **v10; // rax
   const wchar_t *v11; // rax
   const wchar_t *v12; // r9
   const wchar_t *v13; // rax
@@ -37,7 +37,7 @@ int __fastcall CLockScreenApplicationManagerBase::_RegisterUnregisterApp(
   if ( v8 < 0 )
   {
     v10 = &WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       if ( v7 == 1 )
       {
@@ -60,13 +60,13 @@ int __fastcall CLockScreenApplicationManagerBase::_RegisterUnregisterApp(
       {
         v14 = L"register";
       }
-      LODWORD(v10) = WPP_SF_SSSdd(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)L"register", v9, v14, v13, a3, a4, v9);
+      LODWORD(v10) = WPP_SF_SSSdd(WPP_GLOBAL_Control->Logger, (__int64)L"register", v9, v14, v13, a3, a4, v9);
     }
   }
   else
   {
     v10 = &WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
       if ( v7 == 1 )
       {
@@ -89,7 +89,7 @@ int __fastcall CLockScreenApplicationManagerBase::_RegisterUnregisterApp(
       {
         v12 = L"registered";
       }
-      LODWORD(v10) = WPP_SF_SSSd(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)L"registered", v9, v12, v11, a3, a4);
+      LODWORD(v10) = WPP_SF_SSSd(WPP_GLOBAL_Control->Logger, (__int64)L"registered", v9, v12, v11, a3, a4);
     }
   }
   return (int)v10;

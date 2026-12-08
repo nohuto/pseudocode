@@ -24,17 +24,16 @@ void __fastcall std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b85
   __int64 *i; // rbx
   __int64 ***v10; // r15
   std::_Ref_count_base *v11; // r14
-  __int64 v12; // r9
-  __int64 ***v13; // r15
-  __int64 *v14; // r8
-  std::_Ref_count_base *v15; // rax
-  _QWORD *v16; // rcx
-  __int64 **v17; // rax
+  __int64 ***v12; // r15
+  tagRECT *v13; // r8
+  std::_Ref_count_base *v14; // rax
+  _QWORD *v15; // rcx
+  __int64 **v16; // rax
   __int64 *k; // rbp
-  __int64 *v19; // rcx
+  tagRECT *v18; // rcx
   __int64 *j; // r14
-  __int64 ***v21; // [rsp+20h] [rbp-28h] BYREF
-  std::_Ref_count_base *v22; // [rsp+28h] [rbp-20h]
+  __int64 ***v20; // [rsp+20h] [rbp-28h] BYREF
+  std::_Ref_count_base *v21; // [rsp+28h] [rbp-20h]
 
   v5 = a2 - (_QWORD)a1;
   v7 = a2;
@@ -51,21 +50,28 @@ void __fastcall std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b85
       return;
     }
     std::_Partition_by_median_guess_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(
-      &v21,
+      &v20,
       (__int64 ***)v8,
       v7);
-    v10 = v21;
-    v11 = v22;
+    v10 = v20;
+    v11 = v21;
     a3 = (a3 >> 2) + (a3 >> 1);
-    LOBYTE(v12) = a4;
-    if ( (__int64)(((char *)v21 - (char *)v8) & 0xFFFFFFFFFFFFFFF0uLL) >= (__int64)((v7 - (_QWORD)v22) & 0xFFFFFFFFFFFFFFF0uLL) )
+    if ( (__int64)(((char *)v20 - (char *)v8) & 0xFFFFFFFFFFFFFFF0uLL) >= (__int64)((v7 - (_QWORD)v21) & 0xFFFFFFFFFFFFFFF0uLL) )
     {
-      std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(v22, v7, a3, v12);
+      std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(
+        (__int64 *)v21,
+        v7,
+        a3,
+        a4);
       v7 = (unsigned __int64)v10;
     }
     else
     {
-      std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(v8, v21, a3, v12);
+      std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(
+        v8,
+        (unsigned __int64)v20,
+        a3,
+        a4);
       v8 = (__int64 *)v11;
     }
     v5 = v7 - (_QWORD)v8;
@@ -74,40 +80,40 @@ void __fastcall std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b85
   {
     for ( i = v8 + 2; i != (__int64 *)v7; i += 2 )
     {
-      v13 = (__int64 ***)*i;
-      v14 = i;
-      v15 = (std::_Ref_count_base *)i[1];
+      v12 = (__int64 ***)*i;
+      v13 = (tagRECT *)i;
+      v14 = (std::_Ref_count_base *)i[1];
       *i = 0LL;
       i[1] = 0LL;
-      v16 = (_QWORD *)*v8;
-      v22 = v15;
-      v17 = *v13;
-      v21 = v13;
-      if ( *v16 >= (__int64)v17 )
+      v15 = (_QWORD *)*v8;
+      v21 = v14;
+      v16 = *v12;
+      v20 = v12;
+      if ( *v15 >= (__int64)v16 )
       {
-        for ( j = i; ; v14 = j )
+        for ( j = i; ; v13 = (tagRECT *)j )
         {
           j -= 2;
-          if ( *(_QWORD *)*j >= (__int64)*v13 )
+          if ( *(_QWORD *)*j >= (__int64)*v12 )
           {
             break;
           }
-          std::shared_ptr<KBViewInfo>::operator=(v14, j);
+          std::shared_ptr<KBViewInfo>::operator=(v13, j);
         }
       }
       else
       {
-        for ( k = i; k != v8; std::shared_ptr<KBViewInfo>::operator=(v19, k) )
+        for ( k = i; k != v8; std::shared_ptr<KBViewInfo>::operator=(v18, k) )
         {
-          v19 = k;
+          v18 = (tagRECT *)k;
           k -= 2;
         }
-        v14 = v8;
+        v13 = (tagRECT *)v8;
       }
-      std::shared_ptr<KBViewInfo>::operator=(v14, (__int64 *)&v21);
-      if ( v22 )
+      std::shared_ptr<KBViewInfo>::operator=(v13, (__int64 *)&v20);
+      if ( v21 )
       {
-        std::_Ref_count_base::_Decref(v22);
+        std::_Ref_count_base::_Decref(v21);
       }
     }
   }

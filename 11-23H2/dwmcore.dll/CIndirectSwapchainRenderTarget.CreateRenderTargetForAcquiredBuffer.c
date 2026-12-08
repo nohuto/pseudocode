@@ -27,7 +27,7 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
   __int64 *v3; // r15
   __int64 v4; // rcx
   CD3DDevice *v5; // rdi
-  __int64 (__fastcall ***v6)(_QWORD, GUID *, __int64 *); // rcx
+  __int64 (__fastcall ***v6)(_QWORD, GUID *, struct ID3D11Texture2D **); // rcx
   signed __int32 v7; // eax
   __int64 v8; // rcx
   unsigned int v9; // edi
@@ -47,12 +47,12 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
   signed __int32 v23; // eax
   __int64 v24; // rcx
   CD3DDevice *v25; // rcx
-  __int64 (__fastcall ***v27)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp-30h] BYREF
+  __int64 (__fastcall ***v27)(_QWORD, GUID *, struct ID3D11Texture2D **); // [rsp+40h] [rbp-30h] BYREF
   __int64 v28; // [rsp+48h] [rbp-28h] BYREF
   _BYTE v29[16]; // [rsp+50h] [rbp-20h] BYREF
   __int64 v30; // [rsp+60h] [rbp-10h]
   struct IRenderTargetBitmap *v31; // [rsp+B0h] [rbp+40h] BYREF
-  __int64 v32; // [rsp+B8h] [rbp+48h] BYREF
+  struct ID3D11Texture2D *v32; // [rsp+B8h] [rbp+48h] BYREF
   CD3DDevice *v33; // [rsp+C0h] [rbp+50h] BYREF
 
   v1 = (_QWORD *)((char *)this + 1944);
@@ -69,7 +69,7 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
     v5 = v31;
     goto LABEL_13;
   }
-  v6 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v1;
+  v6 = (__int64 (__fastcall ***)(_QWORD, GUID *, struct ID3D11Texture2D **))*v1;
   v32 = 0LL;
   v7 = (**v6)(v6, &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c, &v32);
   v9 = v7;
@@ -121,7 +121,7 @@ LABEL_24:
   (*(void (__fastcall **)(char *, _QWORD))(*(_QWORD *)v18 + 40LL))(
     v18,
     ((unsigned __int64)this + 1872) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64));
-  v27 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v1;
+  v27 = (__int64 (__fastcall ***)(_QWORD, GUID *, struct ID3D11Texture2D **))*v1;
   wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>(
     &v28,
     (__int64)v5);
@@ -168,6 +168,6 @@ LABEL_20:
   v9 = v21;
 LABEL_26:
   wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::~com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>((__int64)&v31);
-  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(&v32);
+  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v32);
   return v9;
 }

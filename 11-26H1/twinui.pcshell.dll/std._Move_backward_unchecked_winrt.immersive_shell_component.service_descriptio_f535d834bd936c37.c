@@ -18,7 +18,7 @@ __int64 __fastcall std::_Move_backward_unchecked<winrt::immersive_shell_componen
     i -= 32LL;
     a3 -= 32LL;
     *(_OWORD *)a3 = *(_OWORD *)i;
-    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)(a3 + 16), (__int64 *)(i + 16));
+    winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((IUnknownVtbl *)(a3 + 16), (__int64 *)(i + 16));
   }
   return a3;
 }

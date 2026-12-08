@@ -13,7 +13,7 @@
 char __fastcall ScoobeEligibility::DoesDeviceOrUserStateBlockScoobe(ScoobeEligibility *this)
 {
   int v1; // eax
-  bool v2; // bl
+  char v2; // bl
   int v4; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   char v6; // [rsp+30h] [rbp+8h] BYREF

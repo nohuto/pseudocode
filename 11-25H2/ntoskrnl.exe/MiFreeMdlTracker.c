@@ -60,7 +60,7 @@ __int64 __fastcall MiFreeMdlTracker(ULONG_PTR BugCheckParameter2, __int64 a2)
       {
         v6 = v9;
         MiValidateMdlTracker((ULONG_PTR)v9, 0);
-        RtlAvlRemoveNode((unsigned __int64 *)Flink, (__int64)v9);
+        RtlAvlRemoveNode(Flink, (__int64)v9);
         Flink[1].Flink = (struct _LIST_ENTRY *)((char *)Flink[1].Flink - a2);
       }
       MiReleaseSpinLockExclusive(&Flink[1].Blink, v8);

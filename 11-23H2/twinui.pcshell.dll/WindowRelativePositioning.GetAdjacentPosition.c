@@ -31,7 +31,7 @@ struct tagRECT *__fastcall WindowRelativePositioning::GetAdjacentPosition(
         struct tagRECT *a8)
 {
   int ScaleFactorForRect; // eax
-  LONG v13; // ecx
+  __int32 v13; // ecx
   __int64 v14; // rdi
   _BYTE *v15; // rsi
   _BYTE *v16; // rdi

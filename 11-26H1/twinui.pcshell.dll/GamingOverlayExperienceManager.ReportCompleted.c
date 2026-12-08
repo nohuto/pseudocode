@@ -39,7 +39,7 @@ __int64 __fastcall GamingOverlayExperienceManager::ReportCompleted(
   void *v8; // rdx
   __int64 v9; // rdx
   void *v10; // r8
-  __int64 *v11; // rax
+  struct IUnknown *v11; // rax
   winrt *v12; // rbx
   void *v13; // rdx
   __int64 (__fastcall ***v15)(_QWORD, void *, __int64 *); // [rsp+20h] [rbp-29h] BYREF
@@ -117,7 +117,7 @@ LABEL_10:
   }
   v15 = 0LL;
   winrt::copy_from_abi((winrt *)&v15, a3, v10);
-  v11 = (__int64 *)winrt::Windows::Foundation::Collections::ValueSet::ValueSet(&v18);
+  v11 = winrt::Windows::Foundation::Collections::ValueSet::ValueSet(&v18);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v7 + 3, v11);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
   winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IPropertySet,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Foundation::IInspectable>>::begin(

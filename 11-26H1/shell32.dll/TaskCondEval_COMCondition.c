@@ -21,7 +21,7 @@ __int64 __fastcall TaskCondEval_COMCondition(struct INamedPropertyStore *a1, int
 
   *a2 = 0;
   pv = 0LL;
-  String = INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"CLSID", (PWSTR *)&pv);
+  String = INamedPropertyStore_GetString(a1, (__int64)L"CLSID", (PWSTR *)&pv);
   if ( String >= 0 )
   {
     rclsid = 0LL;

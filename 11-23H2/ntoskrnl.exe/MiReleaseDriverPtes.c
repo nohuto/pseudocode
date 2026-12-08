@@ -37,7 +37,7 @@ void __fastcall MiReleaseDriverPtes(unsigned int a1, unsigned __int64 a2, unsign
   v7 = 0LL;
   v8 = 0LL;
   v9 = (__int64)(a2 << 25) >> 16;
-  MiLockDriverMappings((__int64)CurrentThread);
+  MiLockDriverMappings(CurrentThread);
   v13 = v5;
   for ( i = (RTL_BITMAP *)*(&qword_140C65A00 + v5); i; i = *(RTL_BITMAP **)&i->SizeOfBitMap )
   {
@@ -79,11 +79,11 @@ void __fastcall MiReleaseDriverPtes(unsigned int a1, unsigned __int64 a2, unsign
     {
       *(&qword_140C65A00 + v13) = v12;
     }
-    MiUnlockDriverMappings((__int64)CurrentThread);
+    MiUnlockDriverMappings(CurrentThread);
     ExFreePoolWithTag(i, 0);
   }
   else
   {
-    MiUnlockDriverMappings((__int64)CurrentThread);
+    MiUnlockDriverMappings(CurrentThread);
   }
 }

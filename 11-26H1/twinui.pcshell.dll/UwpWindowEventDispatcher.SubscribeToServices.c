@@ -49,7 +49,7 @@ __int64 __fastcall UwpWindowEventDispatcher::SubscribeToServices(
   CCriticalFailureHandler *v28; // rcx
   int v29; // eax
   CCriticalFailureHandler *v30; // rcx
-  __int64 *v31; // rax
+  HSTRING_HEADER *v31; // rax
   CCriticalFailureHandler *v32; // rcx
   int v33; // ebx
   const char *v34; // r9
@@ -353,8 +353,8 @@ LABEL_50:
               (_DWORD)this + 352);
           }
         }
-        v31 = std::make_shared<ConnectedStandbyHelper,>(&v41);
-        std::shared_ptr<KBViewInfo>::operator=((_QWORD *)this + 30, v31);
+        v31 = (HSTRING_HEADER *)std::make_shared<ConnectedStandbyHelper,>(&v41);
+        std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)this + 10, v31);
         if ( v42 )
         {
           std::_Ref_count_base::_Decref(v42);

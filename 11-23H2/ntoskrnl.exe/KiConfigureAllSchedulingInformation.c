@@ -22,7 +22,7 @@ __int64 KiConfigureAllSchedulingInformation()
   v0 = 0;
   for ( result = (unsigned int)KeNumberProcessors_0; v0 < (unsigned int)KeNumberProcessors_0; ++v0 )
   {
-    KiConfigureSchedulingInformation(KiProcessorBlock[v0], 0);
+    KiConfigureSchedulingInformation((struct _KPRCB *)KiProcessorBlock[v0], 0);
     result = (unsigned int)KeNumberProcessors_0;
   }
   for ( i = 0; i < (unsigned __int16)KeNumberNodes; ++i )

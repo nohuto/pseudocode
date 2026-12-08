@@ -31,60 +31,55 @@ __int64 __fastcall RIMDeadzone::IsInDeadzone(
   LONG v15; // ebx
   __int64 v16; // rdx
   __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // rax
+  __int64 v18; // rax
   unsigned int i; // r13d
-  __int64 v21; // rbx
-  __int64 v22; // rsi
-  __int64 v23; // rbx
+  __int64 v20; // rbx
+  __int64 v21; // rsi
+  __int64 v22; // rbx
   __int64 UserSessionState; // rax
-  unsigned int v25; // ebx
-  unsigned int v26; // eax
-  const struct DEVICE_OUTPUT_CONFIG *v27; // rsi
-  int v28; // r10d
-  __int128 v29; // xmm0
-  __int128 v30; // xmm1
-  __int64 v31; // r8
-  int v32; // eax
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  __int64 v35; // r8
-  int v36; // ebx
-  int v37; // edi
-  int v38; // r14d
-  __int64 v39; // rax
+  unsigned int v24; // ebx
+  unsigned int v25; // eax
+  const struct DEVICE_OUTPUT_CONFIG *v26; // rsi
+  int v27; // r10d
+  __int128 v28; // xmm0
+  __int128 v29; // xmm1
+  __int64 v30; // r8
+  int v31; // eax
+  __int64 v32; // rdx
+  __int64 v33; // rcx
+  int v34; // ebx
+  int v35; // edi
+  int v36; // r14d
+  __int64 v37; // rax
+  __int64 v38; // rcx
+  __int64 v39; // rdx
   __int64 v40; // rcx
-  __int64 v41; // rdx
+  __int64 v41; // rax
   __int64 v42; // rcx
-  __int64 v43; // r8
-  __int64 v44; // rax
-  __int64 v45; // rcx
-  __int64 v46; // rdx
-  __int64 v47; // rcx
-  __int64 v48; // r8
-  __int64 v49; // rax
-  __int64 v50; // rcx
-  __int64 v51; // rdx
-  __int64 v52; // rcx
-  __int64 v53; // r8
-  struct tagPOINT v55; // [rsp+38h] [rbp-79h] BYREF
-  unsigned int v56[2]; // [rsp+40h] [rbp-71h] BYREF
-  __int64 v57; // [rsp+48h] [rbp-69h]
-  __int64 v58; // [rsp+50h] [rbp-61h]
-  __int64 v59; // [rsp+58h] [rbp-59h] BYREF
-  __int128 v60; // [rsp+60h] [rbp-51h]
-  __int128 v61; // [rsp+78h] [rbp-39h] BYREF
-  __int64 v62; // [rsp+88h] [rbp-29h]
+  __int64 v43; // rdx
+  __int64 v44; // rcx
+  __int64 v45; // rax
+  __int64 v46; // rcx
+  __int64 v47; // rdx
+  __int64 v48; // rcx
+  struct tagPOINT v50; // [rsp+38h] [rbp-79h] BYREF
+  struct tagPOINT v51; // [rsp+40h] [rbp-71h] BYREF
+  __int64 v52; // [rsp+48h] [rbp-69h]
+  __int64 v53; // [rsp+50h] [rbp-61h]
+  __int64 v54; // [rsp+58h] [rbp-59h] BYREF
+  __int128 v55; // [rsp+60h] [rbp-51h]
+  __int128 v56; // [rsp+78h] [rbp-39h] BYREF
+  __int64 v57; // [rsp+88h] [rbp-29h]
   POINT *p_ptPixelLocation; // [rsp+90h] [rbp-21h]
-  POINT *v64; // [rsp+98h] [rbp-19h]
-  __int128 v65; // [rsp+A8h] [rbp-9h] BYREF
-  _OWORD v66[4]; // [rsp+B8h] [rbp+7h] BYREF
-  struct tagPOINT v67; // [rsp+110h] [rbp+5Fh] BYREF
-  const struct tagPOINTER_INFO *v68; // [rsp+118h] [rbp+67h]
-  const struct DEVICE_OUTPUT_CONFIG *v69; // [rsp+120h] [rbp+6Fh]
+  POINT *v59; // [rsp+98h] [rbp-19h]
+  __int128 v60; // [rsp+A8h] [rbp-9h] BYREF
+  _OWORD v61[4]; // [rsp+B8h] [rbp+7h] BYREF
+  struct tagPOINT v62; // [rsp+110h] [rbp+5Fh] BYREF
+  const struct tagPOINTER_INFO *v63; // [rsp+118h] [rbp+67h]
+  const struct DEVICE_OUTPUT_CONFIG *v64; // [rsp+120h] [rbp+6Fh]
 
-  v69 = a4;
-  v68 = a3;
+  v64 = a4;
+  v63 = a3;
   if ( *((_QWORD *)a2 + 9) == *((_QWORD *)a4 + 9) )
   {
     v9 = a6;
@@ -107,50 +102,50 @@ LABEL_10:
       y = a3->ptPixelLocation.y;
       x = a3->ptPixelLocation.x;
       p_ptPixelLocation = &a3->ptPixelLocation;
-      v55 = (struct tagPOINT)__PAIR64__(y, x);
+      v50 = (struct tagPOINT)__PAIR64__(y, x);
       v14 = a5->ptPixelLocation.y;
       v15 = a5->ptPixelLocation.x;
-      v64 = &a5->ptPixelLocation;
-      v67 = (struct tagPOINT)__PAIR64__(v14, v15);
-      v56[0] = RIMDeadzone::_GetAngle((struct tagPOINT)__PAIR64__(y, x), (struct tagPOINT)__PAIR64__(v14, v15));
-      v19 = 0LL;
-      v67.x = 0;
-      for ( i = (x - v15) * (x - v15) + (y - v14) * (y - v14); (unsigned int)v19 < *((_DWORD *)this + 8); v67.x = v19 )
+      v59 = &a5->ptPixelLocation;
+      v62 = (struct tagPOINT)__PAIR64__(v14, v15);
+      v51.x = RIMDeadzone::_GetAngle((struct tagPOINT)__PAIR64__(y, x), (struct tagPOINT)__PAIR64__(v14, v15));
+      v18 = 0LL;
+      v62.x = 0;
+      for ( i = (x - v15) * (x - v15) + (y - v14) * (y - v14); (unsigned int)v18 < *((_DWORD *)this + 8); v62.x = v18 )
       {
-        v21 = *((_QWORD *)this + 3);
-        v22 = 3 * v19;
-        v62 = 3 * v19;
-        v23 = *(_QWORD *)(v21 + 24 * v19);
-        UserSessionState = W32GetUserSessionState(v17, v16, v18);
-        if ( RIMDeadzone::_IsAngleWithinRange(v56[0], *(_DWORD *)(UserSessionState + 264), v23) )
+        v20 = *((_QWORD *)this + 3);
+        v21 = 3 * v18;
+        v57 = 3 * v18;
+        v22 = *(_QWORD *)(v20 + 24 * v18);
+        UserSessionState = W32GetUserSessionState(v17, v16);
+        if ( RIMDeadzone::_IsAngleWithinRange(v51.x, *(_DWORD *)(UserSessionState + 264), v22) )
         {
           v17 = *((_QWORD *)this + 3);
-          v25 = 0;
-          *(_QWORD *)&v60 = v17;
-          v26 = *(_DWORD *)(v17 + 8 * v22 + 16);
-          v27 = v69;
-          v55.x = v26;
-          while ( v25 < v26 )
+          v24 = 0;
+          *(_QWORD *)&v55 = v17;
+          v25 = *(_DWORD *)(v17 + 8 * v21 + 16);
+          v26 = v64;
+          v50.x = v25;
+          while ( v24 < v25 )
           {
-            v28 = *((_DWORD *)v27 + 5);
-            v29 = *(_OWORD *)((char *)v27 + 4);
-            v30 = *(_OWORD *)((char *)v27 + 20);
-            v31 = *(_QWORD *)(v17 + 8 * v62 + 8);
-            HIDWORD(v57) = *((_DWORD *)v27 + 6);
-            HIDWORD(v58) = HIDWORD(v57);
-            v59 = 0LL;
-            LODWORD(v57) = v28 + *(_DWORD *)(v31 + 8LL * v25);
-            LODWORD(v58) = v28 + *(_DWORD *)(v31 + 8LL * v25 + 4);
-            v61 = v29;
-            v65 = v30;
-            ConvertPointCoordinates(v57, &v65, (int *)&v61, &v59);
-            *(_QWORD *)&v61 = 0LL;
-            v65 = v29;
-            v66[0] = v30;
-            ConvertPointCoordinates(v58, v66, (int *)&v65, &v61);
-            v32 = *((_DWORD *)v27 + 1);
-            v17 = (unsigned int)((v59 - v32) * (v59 - v32));
-            v16 = (unsigned int)(v61 - v32);
+            v27 = *((_DWORD *)v26 + 5);
+            v28 = *(_OWORD *)((char *)v26 + 4);
+            v29 = *(_OWORD *)((char *)v26 + 20);
+            v30 = *(_QWORD *)(v17 + 8 * v57 + 8);
+            HIDWORD(v52) = *((_DWORD *)v26 + 6);
+            HIDWORD(v53) = HIDWORD(v52);
+            v54 = 0LL;
+            LODWORD(v52) = v27 + *(_DWORD *)(v30 + 8LL * v24);
+            LODWORD(v53) = v27 + *(_DWORD *)(v30 + 8LL * v24 + 4);
+            v56 = v28;
+            v60 = v29;
+            ConvertPointCoordinates(v52, &v60, (int *)&v56, &v54);
+            *(_QWORD *)&v56 = 0LL;
+            v60 = v28;
+            v61[0] = v29;
+            ConvertPointCoordinates(v53, v61, (int *)&v60, &v56);
+            v31 = *((_DWORD *)v26 + 1);
+            v17 = (unsigned int)((v54 - v31) * (v54 - v31));
+            v16 = (unsigned int)(v56 - v31);
             if ( i >= (unsigned int)v17 )
             {
               v16 = (unsigned int)(v16 * v16);
@@ -160,61 +155,56 @@ LABEL_10:
                 goto LABEL_19;
               }
             }
-            v17 = v60;
-            ++v25;
-            v26 = v55.x;
+            v17 = v55;
+            ++v24;
+            v25 = v50.x;
           }
         }
-        v19 = (unsigned int)(v67.x + 1);
+        v18 = (unsigned int)(v62.x + 1);
       }
-      v27 = v69;
+      v26 = v64;
 LABEL_19:
-      v60 = *(_OWORD *)((char *)a2 + 20);
-      if ( *(_DWORD *)(W32GetUserSessionState(v17, v16, v18) + 264) == 90
-        || *(_DWORD *)(W32GetUserSessionState(v34, v33, v35) + 264) == 270 )
+      v55 = *(_OWORD *)((char *)a2 + 20);
+      if ( *(_DWORD *)(W32GetUserSessionState(v17, v16) + 264) == 90
+        || *(_DWORD *)(W32GetUserSessionState(v33, v32) + 264) == 270 )
       {
-        v38 = *((_DWORD *)a2 + 6);
-        v37 = *((_DWORD *)a2 + 8);
-        v36 = *((_DWORD *)a2 + 7);
+        v36 = *((_DWORD *)a2 + 6);
+        v35 = *((_DWORD *)a2 + 8);
+        v34 = *((_DWORD *)a2 + 7);
       }
       else
       {
-        v36 = HIDWORD(v60);
-        v37 = DWORD2(v60);
-        v38 = v60;
+        v34 = HIDWORD(v55);
+        v35 = DWORD2(v55);
+        v36 = v55;
       }
-      v39 = W32GetUserSessionState(v34, v33, v35);
+      v37 = W32GetUserSessionState(v33, v32);
       lambda_0204d79c2644d1b9cd88bde7d32e7162_::operator()(
-        v40,
-        &v67,
-        (int *)&v68->ptHimetricLocation,
+        v38,
+        &v62,
+        &v63->ptHimetricLocation,
         (__int64)a2 + 20,
-        *(_DWORD *)(v39 + 264));
-      v44 = W32GetUserSessionState(v42, v41, v43);
+        *(_DWORD *)(v37 + 264));
+      v41 = W32GetUserSessionState(v40, v39);
       lambda_0204d79c2644d1b9cd88bde7d32e7162_::operator()(
-        v45,
-        v56,
-        (int *)p_ptPixelLocation,
+        v42,
+        &v51,
+        p_ptPixelLocation,
         (__int64)a2 + 4,
-        *(_DWORD *)(v44 + 264));
-      v49 = W32GetUserSessionState(v47, v46, v48);
-      lambda_0204d79c2644d1b9cd88bde7d32e7162_::operator()(
-        v50,
-        &v55,
-        (int *)v64,
-        (__int64)v27 + 4,
-        *(_DWORD *)(v49 + 264));
-      if ( v10 || *(_DWORD *)(W32GetUserSessionState(v52, v51, v53) + 28) == 6 )
+        *(_DWORD *)(v41 + 264));
+      v45 = W32GetUserSessionState(v44, v43);
+      lambda_0204d79c2644d1b9cd88bde7d32e7162_::operator()(v46, &v50, v59, (__int64)v26 + 4, *(_DWORD *)(v45 + 264));
+      if ( v10 || *(_DWORD *)(W32GetUserSessionState(v48, v47) + 28) == 6 )
       {
         return v10;
       }
       if ( a6 == HANDEDNESS_RIGHT )
       {
-        if ( v67.y > v36 - 1000 && (int)v56[0] >= v55.x )
+        if ( v62.y > v34 - 1000 && v51.x >= v50.x )
         {
           return 1;
         }
-        if ( v67.x <= v37 - 530 )
+        if ( v62.x <= v35 - 530 )
         {
           return v10;
         }
@@ -223,19 +213,19 @@ LABEL_19:
       {
         if ( a6 )
         {
-          LODWORD(v69) = 0x20000;
+          LODWORD(v64) = 0x20000;
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 840);
         }
-        if ( v67.y > v36 - 1000 && (int)v56[0] <= v55.x )
+        if ( v62.y > v34 - 1000 && v51.x <= v50.x )
         {
           return 1;
         }
-        if ( v67.x >= v38 + 530 )
+        if ( v62.x >= v36 + 530 )
         {
           return v10;
         }
       }
-      if ( (int)v56[1] >= v55.y )
+      if ( v51.y >= v50.y )
       {
         return 1;
       }

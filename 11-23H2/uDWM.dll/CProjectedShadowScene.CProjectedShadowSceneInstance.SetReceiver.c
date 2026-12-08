@@ -14,7 +14,7 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::SetRece
         struct Windows::UI::Composition::IVisual *a2)
 {
   __int64 v4; // rdi
-  __int64 (__fastcall *v5)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v5)(__int64, RTL_SRWLOCK *); // rbx
   int v6; // eax
   unsigned int v7; // ebx
   __int64 v8; // rdx
@@ -22,11 +22,11 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::SetRece
   __int64 v10; // rdi
   __int64 (__fastcall *v11)(__int64, char *); // rbx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v14; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK v14; // [rsp+40h] [rbp+8h] BYREF
 
-  v14 = 0LL;
+  v14.Ptr = 0LL;
   v4 = *((_QWORD *)this + 12);
-  v5 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v4 + 120LL);
+  v5 = *(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v4 + 120LL);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
   v6 = v5(v4, &v14);
   v7 = v6;
@@ -35,20 +35,20 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::SetRece
     v9 = (_QWORD *)((char *)this + 104);
     if ( *((_QWORD *)this + 13) )
     {
-      v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v14 + 64LL))(v14);
+      v6 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v14.Ptr + 64LL))(v14.Ptr);
       v7 = v6;
       if ( v6 < 0 )
       {
         v8 = 274LL;
         goto LABEL_6;
       }
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 13);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 13);
     }
     if ( a2 )
     {
       v10 = *((_QWORD *)this + 11);
       v11 = *(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v10 + 64LL);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 13);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 13);
       v6 = v11(v10, (char *)this + 104);
       v7 = v6;
       if ( v6 < 0 )
@@ -65,7 +65,7 @@ __int64 __fastcall CProjectedShadowScene::CProjectedShadowSceneInstance::SetRece
         v8 = 281LL;
         goto LABEL_6;
       }
-      v6 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v14 + 48LL))(v14, *v9);
+      v6 = (*(__int64 (__fastcall **)(PVOID, _QWORD))(*(_QWORD *)v14.Ptr + 48LL))(v14.Ptr, *v9);
       v7 = v6;
       if ( v6 < 0 )
       {

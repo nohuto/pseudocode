@@ -17,11 +17,10 @@ struct D2D_SIZE_U __fastcall CCachedVisualImage::GetSize(CCachedVisualImage *thi
   float v7; // xmm0_4
   __int64 v9; // rax
   __int128 v10; // xmm0
-  float v11; // xmm1_4
-  __int64 v12; // rax
-  float *v13; // rdx
-  float v14; // [rsp+20h] [rbp-28h]
-  int v15[4]; // [rsp+28h] [rbp-20h] BYREF
+  __int64 v11; // rax
+  _EVENT_DATA_DESCRIPTOR *v12; // rdx
+  float v13; // [rsp+20h] [rbp-28h]
+  __int128 v14; // [rsp+28h] [rbp-20h] BYREF
 
   *(_QWORD *)a2 = 0LL;
   if ( *((_BYTE *)this + 1705) )
@@ -32,15 +31,15 @@ struct D2D_SIZE_U __fastcall CCachedVisualImage::GetSize(CCachedVisualImage *thi
   {
     if ( *((_QWORD *)this + 14) )
     {
-      v12 = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)this - 9) + 216LL))((char *)this - 72);
-      v13 = (float *)(v12 + 72);
-      if ( !*(_QWORD *)(v12 + 64) )
+      v11 = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)this - 9) + 216LL))((char *)this - 72);
+      v12 = (_EVENT_DATA_DESCRIPTOR *)(v11 + 72);
+      if ( !*(_QWORD *)(v11 + 64) )
       {
-        v13 = (float *)&TMil3DRect<float,TMilRect_<float,MilRectF,Mil3DRectF,MilPointAndSizeF,RectUniqueness::NotNeeded>,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty;
+        v12 = (_EVENT_DATA_DESCRIPTOR *)&TMil3DRect<float,TMilRect_<float,MilRectF,Mil3DRectF,MilPointAndSizeF,RectUniqueness::NotNeeded>,Mil3DRectF,RectUniqueness::NotNeeded>::sc_rcEmpty;
       }
-      PixelAlign(v15, v13);
-      *(_DWORD *)a2 = v15[2] - v15[0];
-      *(_DWORD *)(a2 + 4) = v15[3] - v15[1];
+      PixelAlign((int *)&v14, v12);
+      *(_DWORD *)a2 = DWORD2(v14) - v14;
+      *(_DWORD *)(a2 + 4) = HIDWORD(v14) - DWORD1(v14);
     }
   }
   else
@@ -67,15 +66,15 @@ struct D2D_SIZE_U __fastcall CCachedVisualImage::GetSize(CCachedVisualImage *thi
       {
         v10 = *(_OWORD *)((char *)this + 24);
       }
-      v11 = *((float *)&v10 + 3) - *((float *)&v10 + 1);
+      v14 = v10;
       v4 = (float)(*((float *)&v10 + 2) - *(float *)&v10);
-      v5 = v11;
+      v5 = (float)(*((float *)&v14 + 3) - *((float *)&v14 + 1));
     }
     v6 = v4;
     v7 = v6 + 6291456.25;
     *(_DWORD *)a2 = (int)(LODWORD(v7) << 10) >> 11;
-    v14 = (float)v5 + 6291456.25;
-    *(_DWORD *)(a2 + 4) = (int)(LODWORD(v14) << 10) >> 11;
+    v13 = (float)v5 + 6291456.25;
+    *(_DWORD *)(a2 + 4) = (int)(LODWORD(v13) << 10) >> 11;
   }
   return (struct D2D_SIZE_U)a2;
 }

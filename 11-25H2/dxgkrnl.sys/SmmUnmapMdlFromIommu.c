@@ -20,6 +20,6 @@ void __fastcall SmmUnmapMdlFromIommu(struct SYSMM_IOMMU *a1, __int64 a2, struct 
   }
   else
   {
-    SmmIommuUnmapReferenced((__int64)a1, (__int64)a3);
+    SmmIommuUnmapReferenced((__int64)a1, a3);
   }
 }

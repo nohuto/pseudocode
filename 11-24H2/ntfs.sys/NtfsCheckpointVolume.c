@@ -506,7 +506,7 @@ LABEL_67:
               LfsResetUndoTotal(*(_QWORD *)(a2 + 232), 1, -8192);
               if ( a5 )
               {
-                NtfsFlushVolume(a1);
+                NtfsFlushVolume((_LIST_ENTRY *)a1, a2, 1u);
                 for ( i = NtfsGetFirstRestartTable(a2 + 832); i; i = NtfsGetNextRestartTable(a2 + 832, (__int64)i) )
                 {
                   NtfsFreeAttributeEntry(a1, a2, (__int64)i);
@@ -692,7 +692,7 @@ LABEL_207:
           Context2 = (unsigned __int64)Resource;
           Object[1] = (PVOID)0x7FFFFFFFFFFFFFFFLL;
           *((_QWORD *)&v137 + 1) = &v112;
-          CcGetDirtyPages(*(PVOID *)(a2 + 232), DirtyPageRoutine, (PVOID)a1, &Context2);
+          CcGetDirtyPages(*(PVOID *)(a2 + 232), (PDIRTY_PAGE_ROUTINE)DirtyPageRoutine, (PVOID)a1, &Context2);
           v38 = Object[1];
           QuadPart = Object[1];
           if ( (_BYTE)v137 )

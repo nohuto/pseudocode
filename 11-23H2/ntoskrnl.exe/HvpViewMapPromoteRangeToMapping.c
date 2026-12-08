@@ -20,30 +20,30 @@
 __int64 __fastcall HvpViewMapPromoteRangeToMapping(ULONG_PTR a1, int a2, unsigned int a3, __int64 *a4)
 {
   ULONG_PTR v4; // r14
-  unsigned __int64 v5; // rdi
+  ULONG_PTR v5; // rdi
   __int64 v6; // r12
   __int64 v7; // r13
   bool v8; // zf
   ULONG_PTR v9; // rbx
   int v10; // ecx
-  unsigned __int64 v11; // rax
+  ULONG_PTR v11; // rax
   int ViewRangeValid; // esi
   __int64 MemoryAllocationGranularity; // rax
   int v15; // eax
   __int64 v16; // rcx
   PRTL_BALANCED_NODE v17; // r15
   __int64 v18; // rdx
-  unsigned __int64 v19; // rbx
-  unsigned __int64 v20; // rax
+  ULONG_PTR v19; // rbx
+  ULONG_PTR v20; // rax
   __int64 v21; // rdx
-  unsigned __int64 v22; // rbx
-  unsigned __int64 v23; // rax
+  ULONG_PTR v22; // rbx
+  ULONG_PTR v23; // rax
   _RTL_BALANCED_NODE *i; // rdx
   _RTL_BALANCED_NODE *v25; // rdx
   __int64 v26; // r9
   ULONG_PTR v27; // rdi
   PPRIVILEGE_SET *v28; // rax
-  unsigned __int64 v29; // rdx
+  ULONG_PTR v29; // rdx
   BOOLEAN v30; // r8
   unsigned __int64 v31; // rax
   PPRIVILEGE_SET v32; // rbx
@@ -51,8 +51,8 @@ __int64 __fastcall HvpViewMapPromoteRangeToMapping(ULONG_PTR a1, int a2, unsigne
   void *v34; // r8
   __int64 v35; // rax
   __int64 v36; // rcx
-  unsigned __int64 v37; // rsi
-  unsigned __int64 v38; // rax
+  ULONG_PTR v37; // rsi
+  ULONG_PTR v38; // rax
   PPRIVILEGE_SET *v39; // rax
   PPRIVILEGE_SET *v40; // rax
   _RTL_BALANCED_NODE *v41; // r8

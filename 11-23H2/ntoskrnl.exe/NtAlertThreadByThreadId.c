@@ -27,7 +27,7 @@ NTSTATUS NtAlertThreadByThreadId(HANDLE ThreadId)
     v5 = Thread;
     if ( Thread->Process == Process )
     {
-      KeAlertThreadByThreadId((__int64)Thread);
+      KeAlertThreadByThreadId(Thread);
     }
     else
     {

@@ -39,7 +39,7 @@ void __fastcall UndockedSearchAppExperienceManager::OnViewVisibilityChanged(
     }
     if ( !v8 )
     {
-      SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_SearchAppVisibilityChanged<enum SearchAppState &>((int *)&this[92]);
+      SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_SearchAppVisibilityChanged<enum SearchAppState &>(this + 92);
       UndockedSearchAppExperienceManager::CancelVisibilityChangedTimeoutTimer((UndockedSearchAppExperienceManager *)this);
       ExperienceManagerUtils::PostToUIThread(
         (__int64 (__fastcall ***)(ExperienceManagerUtils *, GUID *, LPVOID *))this[7].lpVtbl,

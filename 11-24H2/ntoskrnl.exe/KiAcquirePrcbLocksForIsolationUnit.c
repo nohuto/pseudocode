@@ -44,28 +44,28 @@
  *     KiCheckVpBackingLongSpinWaitHypercall
  */
 
-_BYTE *__fastcall KiAcquirePrcbLocksForIsolationUnit(__int64 a1, int a2, unsigned __int64 *a3)
+_BYTE *__fastcall KiAcquirePrcbLocksForIsolationUnit(struct _KPRCB *a1, int a2, unsigned __int64 *a3)
 {
   _BYTE *result; // rax
   unsigned int v4; // ecx
-  __int64 *v5; // rsi
+  struct _KPRCB **v5; // rsi
   __int64 v6; // rbp
-  __int64 v7; // rbx
+  struct _KPRCB *v7; // rbx
   unsigned int v8; // edi
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  struct _KPRCB *v9; // [rsp+30h] [rbp+8h] BYREF
 
   v9 = a1;
   result = (_BYTE *)a2;
-  *a3 = a2 ^ (a1 ^ a2) & 0xFFFFFFFFFFFFFFFEuLL;
+  *a3 = a2 ^ ((unsigned __int64)a1 ^ a2) & 0xFFFFFFFFFFFFFFFEuLL;
   if ( a2 )
   {
     if ( a2 != 1 )
     {
       return result;
     }
-    result = *(_BYTE **)(a1 + 36440);
+    result = &a1->CoreControlBlock->ProcessorCount;
     v4 = (unsigned __int8)*result;
-    v5 = (__int64 *)(result + 8);
+    v5 = (struct _KPRCB **)(result + 8);
     if ( !*result )
     {
       return result;
@@ -81,7 +81,7 @@ _BYTE *__fastcall KiAcquirePrcbLocksForIsolationUnit(__int64 a1, int a2, unsigne
   {
     v7 = *v5;
     v8 = 0;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 48), 0LL) )
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&v7->PrcbLock, 0LL) )
     {
       do
       {
@@ -95,7 +95,7 @@ _BYTE *__fastcall KiAcquirePrcbLocksForIsolationUnit(__int64 a1, int a2, unsigne
         {
           _mm_pause();
         }
-        result = *(_BYTE **)(v7 + 48);
+        result = (_BYTE *)v7->PrcbLock;
       }
       while ( result );
     }

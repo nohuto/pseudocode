@@ -21,13 +21,13 @@ NTSTATUS __fastcall MiCreateUserPhysicalView(ULONG_PTR a1, __int64 a2, int a3, _
   void *v5; // r10
   __int64 v6; // rbx
   PVOID v8; // r14
-  __int64 v9; // r13
+  _KPROCESS *v9; // r13
   ACCESS_MASK v10; // edx
   NTSTATUS result; // eax
   unsigned __int64 v12; // rax
   __int64 v13; // r15
   unsigned __int64 v14; // rdi
-  int v15; // ebx
+  NTSTATUS v15; // ebx
   unsigned __int64 v16; // rax
   _QWORD *v17; // rsi
   __int64 v18; // rdx
@@ -39,7 +39,7 @@ NTSTATUS __fastcall MiCreateUserPhysicalView(ULONG_PTR a1, __int64 a2, int a3, _
   unsigned int v24; // eax
   char v25; // [rsp+30h] [rbp-61h]
   PVOID Object; // [rsp+38h] [rbp-59h] BYREF
-  __int64 v27; // [rsp+40h] [rbp-51h] BYREF
+  _KPROCESS *v27; // [rsp+40h] [rbp-51h] BYREF
   PVOID v28; // [rsp+48h] [rbp-49h] BYREF
   __int64 v29; // [rsp+50h] [rbp-41h] BYREF
   __int64 v30; // [rsp+58h] [rbp-39h]
@@ -96,7 +96,7 @@ NTSTATUS __fastcall MiCreateUserPhysicalView(ULONG_PTR a1, __int64 a2, int a3, _
       return STATUS_INVALID_HANDLE;
     }
     Object = (PVOID)MiSectionControlArea((__int64)v28);
-    v9 = *((_QWORD *)Object + 1);
+    v9 = (_KPROCESS *)*((_QWORD *)Object + 1);
     v27 = v9;
     v12 = MiPageChainCount(v9);
     v13 = v12;
@@ -199,7 +199,7 @@ LABEL_22:
     if ( v14 <= v12 || v14 % v12 || v14 != 512 || v12 != 16 )
     {
 LABEL_19:
-      v15 = -1073741811;
+      v15 = STATUS_INVALID_PARAMETER;
       goto LABEL_20;
     }
     goto LABEL_27;

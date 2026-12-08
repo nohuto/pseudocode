@@ -54,9 +54,9 @@ __int64 __fastcall HvLoadHive(ULONG_PTR BugCheckParameter2, __int64 a2, int a3, 
   int v32; // ecx
   char v33; // zf
   int v34; // r9d
-  unsigned int v35; // r8d
+  ULONG v35; // r8d
   int v36; // r8d
-  __int64 v37; // r9
+  const GUID *v37; // r9
   int v38; // [rsp+20h] [rbp-E0h]
   int v39; // [rsp+20h] [rbp-E0h]
   __int64 v40; // [rsp+48h] [rbp-B8h] BYREF
@@ -70,7 +70,7 @@ __int64 __fastcall HvLoadHive(ULONG_PTR BugCheckParameter2, __int64 a2, int a3, 
   __int128 v48; // [rsp+A8h] [rbp-58h] BYREF
   PPRIVILEGE_SET v49[3]; // [rsp+B8h] [rbp-48h]
   _DWORD v50[24]; // [rsp+D0h] [rbp-30h] BYREF
-  _BYTE v51[32]; // [rsp+130h] [rbp+30h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v51[2]; // [rsp+130h] [rbp+30h] BYREF
   __int64 *v52; // [rsp+150h] [rbp+50h]
   __int64 v53; // [rsp+158h] [rbp+58h]
   __int64 *v54; // [rsp+160h] [rbp+60h]
@@ -212,7 +212,7 @@ LABEL_92:
     LODWORD(v40) = v10;
     v42 = 0x1000000LL;
     v55 = 8LL;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E09F68, byte_1400572B9, 0LL, 0LL, v35, v51);
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E09F68, (unsigned __int8 *)byte_1400572B9, 0LL, 0LL, v35, v51);
   }
   v6 = 0;
 LABEL_7:
@@ -243,7 +243,7 @@ LABEL_7:
       v42 = 0x1000000LL;
       v56 = &v42;
       v57 = 8LL;
-      tlgWriteTransfer_EtwWriteTransfer(&dword_140E09F68, word_14005730A, 0LL, v37, 5, v51);
+      tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E09F68, (unsigned __int8 *)word_14005730A, 0LL, v37, 5u, v51);
     }
     *(_DWORD *)(*(_QWORD *)(BugCheckParameter2 + 64) + 4088LL) |= 4u;
     *(_DWORD *)(*(_QWORD *)(BugCheckParameter2 + 64) + 40LL) = (v15 - 4096) & 0xFFFFF000;

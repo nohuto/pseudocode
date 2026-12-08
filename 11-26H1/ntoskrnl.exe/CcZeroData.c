@@ -54,7 +54,7 @@ BOOLEAN __stdcall CcZeroData(
   }
   v9 = EndOffset->QuadPart - v6.QuadPart;
   KeRcuReadLock();
-  v10 = CcReferencePartitionFromFileObject((__int64)FileObject);
+  v10 = CcReferencePartitionFromFileObject(FileObject);
   v19 = v10;
   KeRcuReadUnlock();
   if ( !v8 && v9 <= 0x200000 && (*(_QWORD *)(**(_QWORD **)(v10 + 8) + 22464LL) >= 0x800uLL || v9 <= 0x2000) || Wait )

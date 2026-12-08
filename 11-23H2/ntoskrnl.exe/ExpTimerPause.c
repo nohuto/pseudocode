@@ -28,7 +28,7 @@ char __fastcall ExpTimerPause(__int64 a1, __int64 a2, unsigned __int64 a3, char 
   if ( (v8 & 2) == 0 )
   {
     *(_BYTE *)(a1 + 304) = v8 | 2;
-    LOBYTE(v8) = KeCancelTimerInternal(a1, &v12, &v13, (unsigned int *)(a1 + 320));
+    LOBYTE(v8) = KeCancelTimerInternal((PKTIMER)a1, &v12, &v13, (_KTIMER *)(a1 + 320));
     if ( (_BYTE)v8 )
     {
       v9 = v13;

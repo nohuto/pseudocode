@@ -13,15 +13,15 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v4; // rcx
-  _QWORD *v5; // r8
+  GUID *v4; // rcx
+  __int64 *v5; // r8
   __int64 result; // rax
   _QWORD *v7; // r8
   __int64 v8; // r9
-  _DWORD *v9; // rcx
-  _DWORD *v10; // rcx
+  GUID *v9; // rcx
+  GUID *v10; // rcx
 
-  if ( InlineIsEqualGUID(a2, &GUID_2bd6990f_2d1a_4b5a_9d61_ab6229a36caa) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_2bd6990f_2d1a_4b5a_9d61_ab6229a36caa) )
   {
     goto LABEL_2;
   }
@@ -39,7 +39,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   if ( (_DWORD)result == -2147467262 )
   {
     a1 += 48LL;
-    if ( InlineIsEqualGUID(a2, &GUID_c8ad25a1_3294_41ee_8165_71174bd01c57)
+    if ( InlineIsEqualGUID((GUID *)a2, &GUID_c8ad25a1_3294_41ee_8165_71174bd01c57)
       || InlineIsEqualGUID(v9, &GUID_10339516_2894_11d2_9039_00c04f8eeb3e)
       || InlineIsEqualGUID(v10, &GUID_000214f1_0000_0000_c000_000000000046) )
     {

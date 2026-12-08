@@ -40,7 +40,7 @@ winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelati
   void *v19[3]; // [rsp+A0h] [rbp-60h] BYREF
   void *v20[3]; // [rsp+B8h] [rbp-48h] BYREF
   void *v21[3]; // [rsp+D0h] [rbp-30h] BYREF
-  _BYTE v22[24]; // [rsp+E8h] [rbp-18h] BYREF
+  char v22[24]; // [rsp+E8h] [rbp-18h] BYREF
   char v23[8]; // [rsp+100h] [rbp+0h] BYREF
   void *v24; // [rsp+108h] [rbp+8h] BYREF
   int v25; // [rsp+120h] [rbp+20h]
@@ -132,7 +132,7 @@ winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelati
     v23,
     32LL,
     4LL,
-    std::pair<enum winrt::Windows::Internal::Shell::Animations::EdgeLocation const,std::vector<enum winrt::WindowsUdk::UI::Shell::ShellView>>::~pair<enum winrt::Windows::Internal::Shell::Animations::EdgeLocation const,std::vector<enum winrt::WindowsUdk::UI::Shell::ShellView>>);
+    (void (*)(void *))std::pair<enum winrt::Windows::Internal::Shell::Animations::EdgeLocation const,std::vector<enum winrt::WindowsUdk::UI::Shell::ShellView>>::~pair<enum winrt::Windows::Internal::Shell::Animations::EdgeLocation const,std::vector<enum winrt::WindowsUdk::UI::Shell::ShellView>>);
   std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((__int64)v18);
   std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((__int64)v19);
   std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((__int64)v20);

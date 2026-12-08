@@ -45,7 +45,7 @@ unsigned int __fastcall LegacyAutoBoost::KiAbTryReclaimOrphanedEntries(
       while ( v10 != v9 );
       if ( (v9 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();

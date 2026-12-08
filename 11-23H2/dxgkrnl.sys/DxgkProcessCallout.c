@@ -34,7 +34,7 @@ __int64 __fastcall DxgkProcessCallout(
   __int64 v10; // rcx
   __int64 v11; // r8
   struct DXGGLOBAL *Global; // rax
-  DXGPROCESS *v14; // rbx
+  DXGFASTMUTEX *v14; // rbx
   __int64 Win32kImportTable; // rax
   DXGFASTMUTEX *v16; // [rsp+50h] [rbp-B0h] BYREF
   char v17; // [rsp+58h] [rbp-A8h]

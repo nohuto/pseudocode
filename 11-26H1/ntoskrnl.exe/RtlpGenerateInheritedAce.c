@@ -22,19 +22,19 @@ __int64 __fastcall RtlpGenerateInheritedAce(
         __int64 a9,
         unsigned int a10,
         unsigned int *a11,
-        __int64 a12,
+        PACL a12,
         unsigned int *a13,
         _BYTE *a14)
 {
   unsigned int v14; // r15d
   char v16; // r13
-  __int64 v17; // r10
-  unsigned __int8 *v18; // r12
-  unsigned int v19; // r8d
+  __int64 AclSize; // r10
+  PACL v18; // r12
+  unsigned int AceCount; // r8d
   unsigned __int8 *v20; // r9
   unsigned int v21; // eax
-  unsigned __int64 v22; // rdx
-  unsigned __int64 v23; // r10
+  PACL v22; // rdx
+  ACL *v23; // r10
   unsigned __int16 *v24; // rcx
   unsigned int v25; // r14d
   unsigned int v26; // ebx
@@ -46,13 +46,13 @@ __int64 __fastcall RtlpGenerateInheritedAce(
   int v32; // ebx
   int v33; // r8d
   int v34; // r13d
-  __int64 v35; // rcx
-  unsigned __int8 v36; // r9
+  __int64 AclRevision; // rcx
+  UCHAR Sbz1; // r9
   __int64 v37; // rdx
   bool v38; // al
   char v39; // al
   unsigned int v40; // eax
-  unsigned __int8 v41; // dl
+  UCHAR v41; // dl
   int v42; // ecx
   int v43; // r8d
   int v44; // ecx
@@ -98,28 +98,28 @@ __int64 __fastcall RtlpGenerateInheritedAce(
       v16 = 1;
     }
   }
-  v17 = *(unsigned __int16 *)(a12 + 2);
-  v18 = (unsigned __int8 *)(a12 + 8);
-  v19 = *(unsigned __int16 *)(a12 + 4);
+  AclSize = a12->AclSize;
+  v18 = a12 + 1;
+  AceCount = a12->AceCount;
   v20 = 0LL;
   v21 = 0;
-  v22 = a12 + 8;
+  v22 = a12 + 1;
   v50 = 0LL;
-  v23 = a12 + v17;
+  v23 = (PACL)((char *)a12 + AclSize);
   v46 = v16;
-  while ( v21 < v19 )
+  while ( v21 < AceCount )
   {
     if ( v22 >= v23 )
     {
       return 3221225597LL;
     }
     ++v21;
-    v22 += *(unsigned __int16 *)(v22 + 2);
+    v22 = (PACL)((char *)v22 + v22->AclSize);
   }
   if ( v22 <= v23 )
   {
     v20 = (unsigned __int8 *)v22;
-    v50 = v22;
+    v50 = (__int64)v22;
   }
   if ( !v20 )
   {
@@ -159,7 +159,7 @@ __int64 __fastcall RtlpGenerateInheritedAce(
           a10,
           (void **)&v50,
           &v49,
-          a12,
+          (__int64)a12,
           (_BYTE *)v51,
           &v48,
           &v45) )
@@ -195,54 +195,54 @@ LABEL_34:
   }
   while ( 1 )
   {
-    if ( v32 >= *(unsigned __int16 *)(a12 + 4) - 1 )
+    if ( v32 >= a12->AceCount - 1 )
     {
       v14 = v49;
       v16 = v46;
       goto LABEL_34;
     }
-    v35 = *v18;
-    if ( (unsigned __int8)v35 > 8u )
+    AclRevision = v18->AclRevision;
+    if ( (unsigned __int8)AclRevision > 8u )
     {
       goto LABEL_32;
     }
-    if ( (_BYTE)v35 == 4 )
+    if ( (_BYTE)AclRevision == 4 )
     {
       goto LABEL_32;
     }
-    v36 = v18[1];
-    if ( (v36 & 0x10) == 0 )
+    Sbz1 = v18->Sbz1;
+    if ( (Sbz1 & 0x10) == 0 )
     {
       goto LABEL_32;
     }
-    if ( (unsigned __int8)v35 < 5u )
+    if ( (unsigned __int8)AclRevision < 5u )
     {
       break;
     }
     if ( (unsigned __int8)(*v27 - 5) <= 3u )
     {
-      v38 = RtlpCompareKnownObjectAces(v18, v27);
+      v38 = RtlpCompareKnownObjectAces((unsigned __int8 *)v18, v27);
       goto LABEL_40;
     }
 LABEL_32:
     ++v32;
-    v18 += *((unsigned __int16 *)v18 + 1);
+    v18 = (PACL)((char *)v18 + v18->AclSize);
   }
   v37 = *v27;
   if ( (unsigned __int8)(v37 - 5) <= 3u )
   {
     goto LABEL_32;
   }
-  v38 = RtlBaseAceType[v37] == RtlBaseAceType[v35]
-     && (!RtlIsSystemAceType[v37] || (v27[1] & 0xC0) == (v36 & 0xC0))
-     && RtlEqualSid(v31, v18 + 8) != 0;
+  v38 = RtlBaseAceType[v37] == RtlBaseAceType[AclRevision]
+     && (!RtlIsSystemAceType[v37] || (v27[1] & 0xC0) == (Sbz1 & 0xC0))
+     && RtlEqualSid(v31, &v18[1]) != 0;
 LABEL_40:
   if ( !v38 )
   {
     goto LABEL_41;
   }
-  v41 = v18[1];
-  v42 = *((_DWORD *)v18 + 1);
+  v41 = v18->Sbz1;
+  v42 = *(_DWORD *)&v18->AceCount;
   v43 = v51;
   if ( (v41 & 2) != 0 )
   {
@@ -264,7 +264,7 @@ LABEL_41:
     v31 = v27 + 8;
     goto LABEL_32;
   }
-  --*(_WORD *)(a12 + 4);
+  --a12->AceCount;
   v20 = v27;
   v25 = v49;
   v14 = 0;
@@ -295,7 +295,7 @@ LABEL_10:
     v26 += v24[1];
     if ( v26 <= 0xFFFF )
     {
-      if ( v24[1] > a12 + *(unsigned __int16 *)(a12 + 2) - (_QWORD)v20 )
+      if ( v24[1] > (__int64)a12 + a12->AclSize - (_QWORD)v20 )
       {
         v45 = 1;
       }
@@ -303,13 +303,13 @@ LABEL_10:
       {
         memmove(v20, v24, v24[1]);
         *(_BYTE *)(v50 + 1) |= 8u;
-        ++*(_WORD *)(a12 + 4);
+        ++a12->AceCount;
         if ( v47 )
         {
           *(_BYTE *)(v50 + 1) |= 0x10u;
-          if ( RtlpIsDuplicateAce(a12, (unsigned __int8 *)v50) )
+          if ( RtlpIsDuplicateAce((__int64)a12, (unsigned __int8 *)v50) )
           {
-            --*(_WORD *)(a12 + 4);
+            --a12->AceCount;
             v40 = *((unsigned __int16 *)Src + 1);
             if ( v25 <= v40 )
             {

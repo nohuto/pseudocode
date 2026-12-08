@@ -51,10 +51,10 @@ _KAFFINITY_EX *__fastcall CmpDelayCloseWorker(__int64 a1)
   __int64 v22; // rax
   char *v23; // r14
   unsigned int v24; // edx
-  __int64 *v25; // rbx
-  signed __int64 v26; // rax
+  struct _LIST_ENTRY *v25; // rbx
+  signed __int64 Flink; // rax
   signed __int64 v27; // r8
-  __int64 v28; // rtt
+  struct _LIST_ENTRY *v28; // rtt
   __int64 v30; // rdx
   char *v31; // [rsp+38h] [rbp-C8h]
   __int128 v33; // [rsp+48h] [rbp-B8h] BYREF
@@ -198,17 +198,19 @@ LABEL_3:
           while ( v18 < (unsigned int)v2 );
           v23 = *(char **)v31;
           v24 = 101027 * (*(_DWORD *)v19 ^ (*(_DWORD *)v19 >> 9));
-          v25 = (__int64 *)(*(_QWORD *)(*(_QWORD *)v31 + 1648LL)
-                          + 24LL * ((v24 ^ (v24 >> 9)) & (*(_DWORD *)(*(_QWORD *)v31 + 1656LL) - 1)));
-          v25[1] = 0LL;
+          v25 = (struct _LIST_ENTRY *)(*(_QWORD *)(*(_QWORD *)v31 + 1648LL)
+                                     + 24LL * ((v24 ^ (v24 >> 9)) & (*(_DWORD *)(*(_QWORD *)v31 + 1656LL) - 1)));
+          v25->Blink = 0LL;
           _m_prefetchw(v25);
-          v26 = *v25;
-          v27 = *v25 - 16;
-          if ( (unsigned __int64)*v25 >> 4 <= 1 )
+          Flink = (signed __int64)v25->Flink;
+          v27 = (signed __int64)&v25->Flink[-1];
+          if ( (unsigned __int64)v25->Flink >> 4 <= 1 )
           {
             v27 = 0LL;
           }
-          if ( (v26 & 2) != 0 || (v28 = *v25, v28 != _InterlockedCompareExchange64(v25, v27, v26)) )
+          if ( (Flink & 2) != 0
+            || (v28 = v25->Flink,
+                v28 != (struct _LIST_ENTRY *)_InterlockedCompareExchange64((volatile signed __int64 *)v25, v27, Flink)) )
           {
             ExfReleasePushLock(v25);
           }

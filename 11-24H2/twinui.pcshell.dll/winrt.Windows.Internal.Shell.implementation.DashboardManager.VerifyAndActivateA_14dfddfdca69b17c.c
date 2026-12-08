@@ -55,7 +55,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
         __int64 a2,
         __int64 a3)
 {
-  HINSTANCE__ *v4; // rdx
+  IMAGE_DOS_HEADER *v4; // rdx
   __int64 v5; // rcx
   __int64 *v6; // rcx
   winrt::impl::implements_delegate_base **DashboardAppExtension; // rax

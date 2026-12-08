@@ -26,7 +26,7 @@ __int64 __fastcall CmpGetRegistryNamespaceRootForSilo(PESILO Silo)
     }
     if ( Silo )
     {
-      Silo = (PESILO)PspGetJobSilo((__int64)Silo->ParentJob);
+      Silo = (PESILO)PspGetJobSilo(Silo->ParentJob);
     }
     else
     {

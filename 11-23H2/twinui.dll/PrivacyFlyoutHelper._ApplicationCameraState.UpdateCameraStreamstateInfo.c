@@ -19,15 +19,15 @@ __int64 __fastcall PrivacyFlyoutHelper::_ApplicationCameraState::UpdateCameraStr
   __int64 v9; // rdx
   int v10; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  int *v12; // [rsp+40h] [rbp+8h] BYREF
+  const struct _WNF_KSCAMERA_STREAMSTATE_INFO *v12; // [rsp+40h] [rbp+8h] BYREF
   unsigned __int64 v13; // [rsp+48h] [rbp+10h] BYREF
 
   *a3 = 0;
-  v12 = (int *)a2;
+  v12 = a2;
   if ( (unsigned int)CTSimpleFixedArray<_WNF_KSCAMERA_STREAMSTATE_INFO *,CSimpleArrayStandardCompareHelper<_WNF_KSCAMERA_STREAMSTATE_INFO *>>::FindEx<_WnfKSCameraStreamstateInfoProcessFinder>(
                        (__int64)this,
                        (__int64)a2,
-                       &v12,
+                       (int **)&v12,
                        &v13) == -2147319765 )
   {
     *a3 = 1;

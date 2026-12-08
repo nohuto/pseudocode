@@ -23,7 +23,6 @@ char __fastcall CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleCli
         __int64 a4,
         detail::liberal_expansion_policy *a5)
 {
-  int v5; // r14d
   float v6; // xmm5_4
   unsigned int v7; // r12d
   float v8; // xmm7_4
@@ -157,7 +156,6 @@ char __fastcall CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleCli
   __int128 v139; // [rsp+C8h] [rbp-40h] BYREF
   __int128 v140; // [rsp+D8h] [rbp-30h] BYREF
 
-  v5 = a4;
   v6 = *(float *)(a4 + 4);
   v7 = a3;
   v8 = *(float *)a4;
@@ -333,12 +331,7 @@ LABEL_73:
       *(_QWORD *)&v139 = __PAIR64__(*((_DWORD *)a2 + 1), LODWORD(v33));
       *((_QWORD *)&v139 + 1) = __PAIR64__(v71, LODWORD(v70));
       v128 = v58 & 0xFFFFFCFF;
-      if ( (unsigned __int8)CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(
-                              a1,
-                              (unsigned int)&v139,
-                              v72,
-                              v5,
-                              (__int64)a5) )
+      if ( CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(a1, (float *)&v139, v72, a4, a5) )
       {
 LABEL_82:
         v33 = v129;
@@ -556,12 +549,7 @@ LABEL_128:
     *((_QWORD *)&v139 + 1) = __PAIR64__(LODWORD(v18), v24);
     v128 = a3 & 0xFCFFFFFF;
     v137 = a3 & 0xFFFFFCFF;
-    if ( (unsigned __int8)CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(
-                            a1,
-                            (unsigned int)&v139,
-                            a3 & 0xFFFFFCFF,
-                            a4,
-                            (__int64)a5) )
+    if ( CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(a1, (float *)&v139, a3 & 0xFFFFFCFF, a4, a5) )
     {
 LABEL_72:
       a1 = v132;
@@ -678,12 +666,12 @@ LABEL_125:
       v96 = a3 & 0xFFFCFFFF;
       *((_QWORD *)&v140 + 1) = __PAIR64__(LODWORD(v29), LODWORD(v15));
       v43 = a3 & 0xFFFFFFFC;
-      if ( !(unsigned __int8)CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(
-                               a1,
-                               (unsigned int)&v140,
-                               a3 & 0xFFFCFFFF,
-                               a4,
-                               (__int64)a5) )
+      if ( !CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(
+              a1,
+              (float *)&v140,
+              a3 & 0xFFFCFFFF,
+              a4,
+              a5) )
       {
         v133 = v140;
         detail::vector_facade<CDrawListEntryBuilder::PrimitiveSubRect,detail::buffer_impl<CDrawListEntryBuilder::PrimitiveSubRect,9,1,detail::liberal_expansion_policy>>::emplace_back<D2D_RECT_F,enum D2D1_EDGE_FLAGS,bool>(
@@ -703,12 +691,7 @@ LABEL_125:
       *(_QWORD *)((char *)&v139 + 4) = __PAIR64__(v92, LODWORD(v37));
       *((float *)&v139 + 3) = v44;
       v43 = (unsigned int)v43 & 0xFFFCFFFF;
-      if ( !(unsigned __int8)CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(
-                               a1,
-                               (unsigned int)&v139,
-                               v93,
-                               v5,
-                               (__int64)a5) )
+      if ( !CDrawListEntryBuilder::PartitionPrimitiveWithRoundedRectangleClip(a1, (float *)&v139, v93, a4, a5) )
       {
         v94 = *((_QWORD *)a5 + 1) - *(_QWORD *)a5;
         v140 = v139;

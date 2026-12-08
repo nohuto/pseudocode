@@ -122,7 +122,7 @@ __int64 __fastcall KeUpdateDpcWatchdogConfiguration(void *Src, size_t Size, int 
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&KiDpcWatchdogConfigurationLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&KiDpcWatchdogConfigurationLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&KiDpcWatchdogConfigurationLock);
   }
   KeAbPostRelease((ULONG_PTR)&KiDpcWatchdogConfigurationLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

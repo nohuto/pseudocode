@@ -48,8 +48,8 @@ __int64 __fastcall DragViewEventSource::_RequestDataForOperation(
   RTL_SRWLOCK *v29; // [rsp+28h] [rbp-48h] BYREF
   RTL_SRWLOCK *v30; // [rsp+30h] [rbp-40h] BYREF
   int v31; // [rsp+38h] [rbp-38h] BYREF
-  DragViewEventSource *v32; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v33; // [rsp+48h] [rbp-28h]
+  RTL_SRWLOCK *v32; // [rsp+40h] [rbp-30h] BYREF
+  struct _GUID v33; // [rsp+48h] [rbp-28h]
   int v34; // [rsp+58h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
 
@@ -128,9 +128,9 @@ LABEL_17:
       }
       v30 = this;
       Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)((char *)&this[6].Ptr + 4), v18);
-      v32 = (DragViewEventSource *)this;
+      v32 = this;
       Microsoft::WRL::Details::SafeUnknownIncrementReference(v21, v20);
-      v33 = (__int128)*a3;
+      v33 = *a3;
       v34 = 1;
       v22 = wil::details::RunWhenComplete_IUnknown_Windows::Foundation::IAsyncOperation_IInspectable_______lambda_d48d6a1f026edfd6c9d561afab7a96a1___(
               v28,
@@ -157,9 +157,9 @@ LABEL_17:
       }
       v30 = this;
       Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)((char *)&this[6].Ptr + 4), v24);
-      v32 = (DragViewEventSource *)this;
+      v32 = this;
       Microsoft::WRL::Details::SafeUnknownIncrementReference(v26, v25);
-      v33 = (__int128)*a3;
+      v33 = *a3;
       v34 = OperationType;
       v27 = wil::details::RunWhenComplete_IUnknown_Windows::Foundation::IAsyncOperation_IInspectable_______lambda_b836113d50b11ea722eed57be8ee6680___(
               v28,

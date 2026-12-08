@@ -62,7 +62,7 @@ void __fastcall AlpcpLookasidePacketCallbackRoutine(_IO_MINI_COMPLETION_PACKET_U
         }
       }
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

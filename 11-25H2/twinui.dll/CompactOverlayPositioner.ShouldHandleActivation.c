@@ -33,7 +33,7 @@ _BOOL8 __fastcall CompactOverlayPositioner::ShouldHandleActivation(
   __int64 v9; // rcx
   char v11; // bl
   int lpVtbl; // r14d
-  HRESULT (__cdecl *v13)(IUnknown *, const IID *const, void **); // rdi
+  __int64 (__fastcall *v13)(struct IApplicationView *, GUID *, ViewSizePreferenceHelpers **); // rdi
   int v14; // eax
   bool *v15; // r9
   int v16; // esi
@@ -44,7 +44,7 @@ _BOOL8 __fastcall CompactOverlayPositioner::ShouldHandleActivation(
   int SizeHintHeight; // eax
   enum ViewModePreferencesHelpers::CompactOverlaySizeConstraints *v22; // r8
   int CompactOverlaySizeConstraints; // eax
-  BOOL v24; // edi
+  _BOOL8 v24; // rdi
   int DetailsForActivation; // eax
   int v26; // eax
   int v27; // eax
@@ -89,12 +89,9 @@ _BOOL8 __fastcall CompactOverlayPositioner::ShouldHandleActivation(
   if ( a3 )
   {
     v31 = 0LL;
-    v13 = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))**a3;
+    v13 = **a3;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
-    v14 = ((__int64 (__fastcall *)(_QWORD, GUID *, ViewModePreferencesHelpers **))v13)(
-            a3,
-            &GUID_8a43ed9f_f4e6_4421_acf9_1dab2986820c,
-            &v31);
+    v14 = v13((struct IApplicationView *)a3, &GUID_8a43ed9f_f4e6_4421_acf9_1dab2986820c, &v31);
     v16 = v14;
     if ( v14 >= 0 )
     {
@@ -165,10 +162,10 @@ _BOOL8 __fastcall CompactOverlayPositioner::ShouldHandleActivation(
       goto LABEL_20;
     }
   }
-  if ( !v11 || (v24 = 1, HIDWORD(v33) != 1) )
+  if ( !v11 || (LODWORD(v24) = 1, HIDWORD(v33) != 1) )
   {
 LABEL_20:
-    v24 = 0;
+    LODWORD(v24) = 0;
   }
   LODWORD(v32.lpVtbl) = 0;
   DetailsForActivation = PositionerPropertySetHelpers::GetDetailsForActivation(v7, a3, &v32, v8);
@@ -194,7 +191,7 @@ LABEL_20:
       v39,
       (__int64 *)&v37,
       &v33,
-      (int *)&v32);
+      &v32);
     v26 = CompactOverlayPositioner::SetViewSizeConstraints((__int64)this - 96, v37, lpVtbl);
     if ( v26 < 0 )
     {
@@ -235,7 +232,7 @@ LABEL_20:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
     if ( ((int (__fastcall *)(struct IUnknown *, ViewModePreferencesHelpers **))v28)(a2, &v31) >= 0 )
     {
-      v24 = (*(__int64 (__fastcall **)(ViewModePreferencesHelpers *))(*(_QWORD *)v31 + 24LL))(v31) == 7;
+      v24 = (*(unsigned int (__fastcall **)(ViewModePreferencesHelpers *))(*(_QWORD *)v31 + 24LL))(v31) == 7;
     }
     v29 = v31;
     if ( v31 )

@@ -15,7 +15,7 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromComposite(
         __int64 a1,
         const WCHAR *a2,
         void *a3,
-        __int64 a4,
+        DEVPROPKEY *a4,
         _DWORD *a5,
         __int64 a6,
         ULONG a7,
@@ -25,7 +25,7 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromComposite(
   _DWORD *v9; // r14
   __int64 v11; // rsi
   ULONG v13; // edi
-  __int64 v14; // rcx
+  __int64 pid; // rcx
   __int64 v15; // rax
   unsigned int ObjectProperty; // ebx
   __int64 v18; // rax
@@ -57,19 +57,19 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromComposite(
   {
     v13 = 0;
   }
-  v14 = *(unsigned int *)(a4 + 16);
-  if ( (unsigned int)v14 < 2 )
+  pid = a4->pid;
+  if ( (unsigned int)pid < 2 )
   {
     return (unsigned int)-1073741264;
   }
-  if ( (_DWORD)v14 != 10 )
+  if ( (_DWORD)pid != 10 )
   {
-    if ( (_DWORD)v14 == 4 )
+    if ( (_DWORD)pid == 4 )
     {
-      v15 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceInterface_ClassGuid.fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceInterface_ClassGuid.fmtid.Data1 )
+      v15 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceInterface_ClassGuid.fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceInterface_ClassGuid.fmtid.Data1 )
       {
-        v15 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceInterface_ClassGuid.fmtid.Data4;
+        v15 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceInterface_ClassGuid.fmtid.Data4;
       }
       if ( !v15 )
       {
@@ -81,21 +81,21 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromComposite(
         }
         else
         {
-          return (unsigned int)CmGetDeviceInterfaceClassGuid(v14, a2, v11);
+          return (unsigned int)CmGetDeviceInterfaceClassGuid(pid, a2, (GUID *)v11);
         }
       }
       goto LABEL_28;
     }
-    if ( (_DWORD)v14 == 5 )
+    if ( (_DWORD)pid == 5 )
     {
-      v18 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_DeviceInterface_ReferenceString.fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_DeviceInterface_ReferenceString.fmtid.Data1 )
+      v18 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_DeviceInterface_ReferenceString.fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_DeviceInterface_ReferenceString.fmtid.Data1 )
       {
-        v18 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_DeviceInterface_ReferenceString.fmtid.Data4;
+        v18 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_DeviceInterface_ReferenceString.fmtid.Data4;
       }
       if ( !v18 )
       {
-        DeviceInterfaceReferenceString = CmGetDeviceInterfaceReferenceString(v14, a2, (wchar_t *)v11, v13 >> 1, &v26);
+        DeviceInterfaceReferenceString = CmGetDeviceInterfaceReferenceString(pid, a2, (wchar_t *)v11, v13 >> 1, &v26);
         ObjectProperty = DeviceInterfaceReferenceString;
         if ( DeviceInterfaceReferenceString == STATUS_OBJECT_NAME_NOT_FOUND )
         {
@@ -119,12 +119,12 @@ __int64 __fastcall CmGetDeviceInterfaceMappedPropertyFromComposite(
     }
 LABEL_28:
     ObjectProperty = 0;
-    if ( (_DWORD)v14 == 2 )
+    if ( (_DWORD)pid == 2 )
     {
-      v23 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_Device_ContainerId.fmtid.Data1;
-      if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_Device_ContainerId.fmtid.Data1 )
+      v23 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_Device_ContainerId.fmtid.Data1;
+      if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_Device_ContainerId.fmtid.Data1 )
       {
-        v23 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_Device_ContainerId.fmtid.Data4;
+        v23 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_Device_ContainerId.fmtid.Data4;
       }
       if ( !v23 )
       {
@@ -178,10 +178,10 @@ LABEL_28:
     }
     return ObjectProperty;
   }
-  v21 = *(_QWORD *)a4 - *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1;
-  if ( *(_QWORD *)a4 == *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1 )
+  v21 = *(_QWORD *)&a4->fmtid.Data1 - *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1;
+  if ( *(_QWORD *)&a4->fmtid.Data1 == *(_QWORD *)&DEVPKEY_NAME.fmtid.Data1 )
   {
-    v21 = *(_QWORD *)(a4 + 8) - *(_QWORD *)DEVPKEY_NAME.fmtid.Data4;
+    v21 = *(_QWORD *)a4->fmtid.Data4 - *(_QWORD *)DEVPKEY_NAME.fmtid.Data4;
   }
   if ( v21 )
   {

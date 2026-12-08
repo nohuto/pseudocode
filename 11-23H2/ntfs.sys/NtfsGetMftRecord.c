@@ -70,14 +70,7 @@ __int64 __fastcall NtfsGetMftRecord(__int64 a1, _IRP *a2)
     NtfsStatusTraceAndDebugInternal(0LL, 0xC0000001, 0x1224CAu);
   }
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  NtfsDecodeFileObject(
-    a1,
-    (__int64)CurrentStackLocation->FileObject,
-    (__int64)&v24,
-    &v34,
-    (__int64)&v40,
-    (__int64)&v39,
-    1);
+  NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, (__int64)&v24, &v34, (__int64)&v40, (__int64)&v39, 1);
   if ( !v39 || !_bittest16((const signed __int16 *)(v39 + 104), 9u) )
   {
     v19 = -1073741790;

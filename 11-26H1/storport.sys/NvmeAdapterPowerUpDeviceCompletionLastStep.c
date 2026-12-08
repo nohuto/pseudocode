@@ -17,19 +17,19 @@
  *     StorSetDevicePowerState
  */
 
-void __fastcall NvmeAdapterPowerUpDeviceCompletionLastStep(__int64 a1, __int64 a2)
+void __fastcall NvmeAdapterPowerUpDeviceCompletionLastStep(__int64 a1, _IRP *a2)
 {
-  int *v2; // r14
+  _IO_STATUS_BLOCK *p_IoStatus; // r14
   int v3; // eax
-  POWER_STATE v6; // ebx
+  unsigned int LowPart; // ebx
   __int64 v7; // rcx
   bool v8; // zf
   unsigned __int64 v9; // rcx
-  __int64 v10; // rdx
-  unsigned int *v11; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  unsigned int *Information; // rax
   __int64 v12; // rcx
   const EVENT_DESCRIPTOR *v13; // rdx
-  __int64 v14; // rdx
+  __int64 SecurityContext; // rdx
   _BYTE *v15; // r9
   unsigned __int8 v16; // r10
   char v17; // r15
@@ -57,23 +57,23 @@ void __fastcall NvmeAdapterPowerUpDeviceCompletionLastStep(__int64 a1, __int64 a
   char v39; // [rsp+61h] [rbp-18h]
   int v40; // [rsp+64h] [rbp-15h]
   unsigned int v41; // [rsp+68h] [rbp-11h]
-  int v42; // [rsp+6Ch] [rbp-Dh]
+  int Status; // [rsp+6Ch] [rbp-Dh]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+70h] [rbp-9h] BYREF
   _IO_REPORT_INTERRUPT_ACTIVE_STATE_PARAMETERS Parameters; // [rsp+88h] [rbp+Fh] BYREF
 
-  v2 = (int *)(a2 + 48);
+  p_IoStatus = &a2->IoStatus;
   v3 = *(_DWORD *)(a1 + 416);
   memset(&LockHandle, 0, sizeof(LockHandle));
-  if ( (v3 & 0x40) != 0 && *v2 >= 0 )
+  if ( (v3 & 0x40) != 0 && p_IoStatus->Status >= 0 )
   {
-    NvmeAdapterStorMQPowerUpDeviceLastStepA(a1, a2);
+    NvmeAdapterStorMQPowerUpDeviceLastStepA(a1, (__int64)a2);
   }
   NvmeAdapterUnlock(a1);
   NvmeAdapterRestart(a1);
-  v6.SystemState = *(_SYSTEM_POWER_STATE *)(*(_QWORD *)(a2 + 184) + 24LL);
+  LowPart = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*(_QWORD *)(a1 + 160) + 120LL), &LockHandle);
-  *(POWER_STATE *)(*(_QWORD *)(a1 + 160) + 68LL) = v6;
-  StorSetDevicePowerState(*(_DEVICE_OBJECT **)(a1 + 8), v6);
+  *(_DWORD *)(*(_QWORD *)(a1 + 160) + 68LL) = LowPart;
+  StorSetDevicePowerState(*(_DEVICE_OBJECT **)(a1 + 8), (POWER_STATE)LowPart);
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( (*(_DWORD *)(*(_QWORD *)(a1 + 160) + 176LL) & 0x200) != 0 )
   {
@@ -84,15 +84,15 @@ void __fastcall NvmeAdapterPowerUpDeviceCompletionLastStep(__int64 a1, __int64 a
     IoReportInterruptActive(&Parameters);
   }
   v8 = StorEtwLoggingEnabled == 0;
-  v42 = *v2;
-  *v2 = *v2;
-  *(_BYTE *)(a2 + 141) = -84;
+  Status = p_IoStatus->Status;
+  p_IoStatus->Status = p_IoStatus->Status;
+  *((_BYTE *)&a2->Tail.CompletionKey + 21) = -84;
   if ( !v8 )
   {
     Parameters = 0LL;
-    IoGetActivityIdIrp((PIRP)a2, (LPGUID)&Parameters);
-    v10 = *(_QWORD *)(a2 + 184);
-    if ( *(_BYTE *)v10 == 14 )
+    IoGetActivityIdIrp(a2, (LPGUID)&Parameters);
+    CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+    if ( CurrentStackLocation->MajorFunction == 14 )
     {
       if ( (byte_1401784B2 & 8) == 0 )
       {
@@ -101,26 +101,32 @@ void __fastcall NvmeAdapterPowerUpDeviceCompletionLastStep(__int64 a1, __int64 a
       v13 = &EventNonReadWriteRequestComplete;
       goto LABEL_19;
     }
-    if ( *(_BYTE *)v10 != 15 )
+    if ( CurrentStackLocation->MajorFunction != 15 )
     {
-      if ( *(_BYTE *)v10 != 27 )
+      if ( CurrentStackLocation->MajorFunction != 27 )
       {
         goto LABEL_71;
       }
-      if ( *(_BYTE *)(v10 + 1) == 7 && !*(_DWORD *)(v10 + 8) )
+      if ( CurrentStackLocation->MinorFunction == 7 && !CurrentStackLocation->Parameters.Read.Length )
       {
         if ( (byte_1401784B2 & 0x40) != 0 )
         {
-          v11 = *(unsigned int **)(a2 + 56);
-          if ( v11 )
+          Information = (unsigned int *)a2->IoStatus.Information;
+          if ( Information )
           {
-            v12 = *v11;
+            v12 = *Information;
           }
           else
           {
             v12 = 0LL;
           }
-          McTemplateK0pqd_EtwWriteTransfer(v12, v10, (const GUID *)&Parameters, a2, v12, *v2);
+          McTemplateK0pqd_EtwWriteTransfer(
+            v12,
+            (__int64)CurrentStackLocation,
+            (const GUID *)&Parameters,
+            a2,
+            v12,
+            p_IoStatus->Status);
         }
         goto LABEL_71;
       }
@@ -130,14 +136,14 @@ void __fastcall NvmeAdapterPowerUpDeviceCompletionLastStep(__int64 a1, __int64 a
       }
       v13 = &EventPnpRequestComplete;
 LABEL_19:
-      McTemplateK0pd_EtwWriteTransfer(v9, v13, (const GUID *)&Parameters, a2, *v2);
+      McTemplateK0pd_EtwWriteTransfer(v9, v13, (const GUID *)&Parameters, a2, p_IoStatus->Status);
       goto LABEL_71;
     }
     if ( byte_1401784B1 >= 0 )
     {
       goto LABEL_71;
     }
-    v14 = *(_QWORD *)(v10 + 8);
+    SecurityContext = (__int64)CurrentStackLocation->Parameters.Create.SecurityContext;
     v38 = 0;
     v15 = 0LL;
     v16 = 0;
@@ -145,13 +151,13 @@ LABEL_19:
     v18 = 0;
     v19 = 0;
     v20 = 0;
-    if ( *(_BYTE *)(v14 + 2) != 40 )
+    if ( *(_BYTE *)(SecurityContext + 2) != 40 )
     {
-      v27 = *(_BYTE *)(v14 + 72);
-      v15 = *(_BYTE **)(v14 + 32);
-      v16 = *(_BYTE *)(v14 + 11);
-      v26 = *(_BYTE *)(v14 + 4);
-      if ( *(_BYTE *)(v14 + 2) )
+      v27 = *(_BYTE *)(SecurityContext + 72);
+      v15 = *(_BYTE **)(SecurityContext + 32);
+      v16 = *(_BYTE *)(SecurityContext + 11);
+      v26 = *(_BYTE *)(SecurityContext + 4);
+      if ( *(_BYTE *)(SecurityContext + 2) )
       {
         goto LABEL_71;
       }
@@ -161,7 +167,7 @@ LABEL_48:
       {
         goto LABEL_71;
       }
-      v28 = *(_BYTE *)(v14 + 3);
+      v28 = *(_BYTE *)(SecurityContext + 3);
       if ( v28 == 1 || !v15 || !v16 )
       {
         goto LABEL_67;
@@ -170,7 +176,7 @@ LABEL_48:
       if ( v29 == 114 || v29 == 115 )
       {
         v9 = (unsigned __int64)&v15[v16];
-        LOBYTE(v14) = 0;
+        LOBYTE(SecurityContext) = 0;
         if ( (unsigned __int64)(v15 + 8) > v9 )
         {
           goto LABEL_65;
@@ -182,7 +188,7 @@ LABEL_48:
       else
       {
         v9 = (unsigned __int64)&v15[v16];
-        LOBYTE(v14) = 0;
+        LOBYTE(SecurityContext) = 0;
         if ( (unsigned __int64)(v15 + 8) > v9 )
         {
           goto LABEL_65;
@@ -208,9 +214,9 @@ LABEL_48:
           v19 = *v30;
         }
       }
-      LOBYTE(v14) = 1;
+      LOBYTE(SecurityContext) = 1;
 LABEL_65:
-      if ( (_BYTE)v14 )
+      if ( (_BYTE)SecurityContext )
       {
         v20 = 1;
       }
@@ -223,29 +229,40 @@ LABEL_67:
           v18 = 0;
           v17 = 0;
         }
-        McTemplateK0pduuuuup_EtwWriteTransfer(v9, v14, (const GUID *)&Parameters, a2, *v2, v28, v26, v17, v18, v19, a2);
+        McTemplateK0pduuuuup_EtwWriteTransfer(
+          v9,
+          SecurityContext,
+          (const GUID *)&Parameters,
+          a2,
+          p_IoStatus->Status,
+          v28,
+          v26,
+          v17,
+          v18,
+          v19,
+          a2);
       }
       goto LABEL_71;
     }
     v21 = 0LL;
     v39 = 0;
-    if ( !*(_DWORD *)(v14 + 20) )
+    if ( !*(_DWORD *)(SecurityContext + 20) )
     {
       v22 = 0LL;
       v40 = 0;
-      v41 = *(_DWORD *)(v14 + 56);
+      v41 = *(_DWORD *)(SecurityContext + 56);
       if ( v41 )
       {
         do
         {
-          v9 = *(unsigned int *)(v14 + 4 * v22 + 120);
+          v9 = *(unsigned int *)(SecurityContext + 4 * v22 + 120);
           if ( (unsigned int)v9 >= 0x80 )
           {
-            v23 = *(unsigned int *)(v14 + 16);
+            v23 = *(unsigned int *)(SecurityContext + 16);
             if ( (unsigned int)v9 < (unsigned int)v23 )
             {
               v24 = (unsigned int)v9;
-              v25 = *(_DWORD *)(v9 + v14) - 64;
+              v25 = *(_DWORD *)(v9 + SecurityContext) - 64;
               if ( v25 )
               {
                 v9 = (unsigned int)(v25 - 1);
@@ -256,14 +273,14 @@ LABEL_67:
                     v9 = v24 + 40;
                     if ( v24 + 40 <= v23 )
                     {
-                      if ( *(_DWORD *)(v24 + v14 + 12) )
+                      if ( *(_DWORD *)(v24 + SecurityContext + 12) )
                       {
-                        v21 = (char *)(v24 + v14 + 32);
+                        v21 = (char *)(v24 + SecurityContext + 32);
                       }
-                      v15 = *(_BYTE **)(v24 + v14 + 24);
+                      v15 = *(_BYTE **)(v24 + SecurityContext + 24);
 LABEL_33:
-                      v26 = *(_BYTE *)(v24 + v14 + 8);
-                      v16 = *(_BYTE *)(v24 + v14 + 9);
+                      v26 = *(_BYTE *)(v24 + SecurityContext + 8);
+                      v16 = *(_BYTE *)(v24 + SecurityContext + 9);
                       goto LABEL_42;
                     }
                   }
@@ -274,13 +291,13 @@ LABEL_33:
                   if ( v24 + 56 <= v23 )
                   {
                     v39 = 1;
-                    if ( *(_BYTE *)(v24 + v14 + 10) )
+                    if ( *(_BYTE *)(v24 + SecurityContext + 10) )
                     {
-                      v21 = (char *)(v24 + v14 + 24);
+                      v21 = (char *)(v24 + SecurityContext + 24);
                     }
-                    v15 = *(_BYTE **)(v24 + v14 + 16);
-                    v16 = *(_BYTE *)(v24 + v14 + 9);
-                    v38 = *(_BYTE *)(v24 + v14 + 8);
+                    v15 = *(_BYTE **)(v24 + SecurityContext + 16);
+                    v16 = *(_BYTE *)(v24 + SecurityContext + 9);
+                    v38 = *(_BYTE *)(v24 + SecurityContext + 8);
                   }
                 }
               }
@@ -289,11 +306,11 @@ LABEL_33:
                 v9 = v24 + 40;
                 if ( v24 + 40 <= v23 )
                 {
-                  if ( *(_BYTE *)(v24 + v14 + 10) )
+                  if ( *(_BYTE *)(v24 + SecurityContext + 10) )
                   {
-                    v21 = (char *)(v24 + v14 + 24);
+                    v21 = (char *)(v24 + SecurityContext + 24);
                   }
-                  v15 = *(_BYTE **)(v24 + v14 + 16);
+                  v15 = *(_BYTE **)(v24 + SecurityContext + 16);
                   goto LABEL_33;
                 }
               }
@@ -319,8 +336,8 @@ LABEL_42:
     }
   }
 LABEL_71:
-  IofCompleteRequest((PIRP)a2, 0);
-  if ( v42 >= 0 )
+  IofCompleteRequest(a2, 0);
+  if ( Status >= 0 )
   {
     while ( 1 )
     {

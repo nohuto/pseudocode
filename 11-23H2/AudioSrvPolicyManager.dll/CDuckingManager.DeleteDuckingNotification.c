@@ -42,11 +42,11 @@ __int64 __fastcall CDuckingManager::DeleteDuckingNotification(CDuckingManager *t
   v22 = 0LL;
   si128 = _mm_load_si128((const __m128i *)&_xmm);
   v24 = 0LL;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_di(*((_QWORD *)WPP_GLOBAL_Control + 2), a2, a3, a2, a3);
+    WPP_SF_di(WPP_GLOBAL_Control->Logger, a2, a3, a2, a3);
   }
   v6 = CDuckingNotification::Init((CDuckingNotification *)v21, v4, 0LL, a3);
   if ( v6 < 0 )
@@ -91,11 +91,11 @@ __int64 __fastcall CDuckingManager::DeleteDuckingNotification(CDuckingManager *t
     if ( (int)v16 < 0 )
     {
 LABEL_8:
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x8000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x8000000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v6);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v6);
       }
       AudPolicyLogError("CDuckingManager::DeleteDuckingNotification", 469, v6);
     }

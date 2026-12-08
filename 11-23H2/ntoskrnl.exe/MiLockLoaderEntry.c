@@ -20,7 +20,7 @@
 int __fastcall MiLockLoaderEntry(__int64 a1, int a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  volatile signed __int64 *v3; // rbx
+  __int64 v3; // rbx
   struct _KTHREAD *v4; // rsi
   __int64 v5; // rdi
   signed __int64 v6; // rax
@@ -42,7 +42,7 @@ int __fastcall MiLockLoaderEntry(__int64 a1, int a2)
   unsigned int v23; // [rsp+60h] [rbp+18h]
 
   CurrentThread = KeGetCurrentThread();
-  v3 = (volatile signed __int64 *)(a1 + 104);
+  v3 = a1 + 104;
   --CurrentThread->SpecialApcDisable;
   if ( a2 )
   {
@@ -55,7 +55,7 @@ int __fastcall MiLockLoaderEntry(__int64 a1, int a2)
     v5 = 0LL;
     _disable();
     AbEntrySummary = v13->AbEntrySummary;
-    if ( v13->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v13)) != 0 )
+    if ( v13->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v13)) != 0 )
     {
       _BitScanForward(&v15, AbEntrySummary);
       v23 = v15;
@@ -74,12 +74,12 @@ int __fastcall MiLockLoaderEntry(__int64 a1, int a2)
         while ( v20 != v19 );
         if ( (v19 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
       v5 = (__int64)(&v13[1].Process + 12 * v23);
-      if ( (unsigned __int64)v3 - qword_140C65AA8 < 0x8000000000LL )
+      if ( (unsigned __int64)(v3 - qword_140C65AA8) < 0x8000000000LL )
       {
         SessionId = MmGetSessionIdEx((__int64)v13->ApcState.Process);
       }
@@ -88,12 +88,12 @@ int __fastcall MiLockLoaderEntry(__int64 a1, int a2)
         SessionId = -1;
       }
       *(_DWORD *)(v5 + 8) = SessionId;
-      *(_QWORD *)v5 = (unsigned __int64)v3 & 0x7FFFFFFFFFFFFFFCLL;
+      *(_QWORD *)v5 = v3 & 0x7FFFFFFFFFFFFFFCLL;
     }
-    v6 = _InterlockedCompareExchange64(v3, 17LL, 0LL);
+    v6 = _InterlockedCompareExchange64((volatile signed __int64 *)v3, 17LL, 0LL);
     if ( v6 )
     {
-      LODWORD(v6) = ExfAcquirePushLockSharedEx(v3, 0LL, v5, v3);
+      LODWORD(v6) = ExfAcquirePushLockSharedEx((signed __int64 *)v3, 0, (__int64 *)v5, v3);
     }
   }
   else
@@ -102,7 +102,7 @@ int __fastcall MiLockLoaderEntry(__int64 a1, int a2)
     v5 = 0LL;
     _disable();
     LODWORD(v6) = v4->AbEntrySummary;
-    if ( v4->AbEntrySummary || (LODWORD(v6) = KiAbTryReclaimOrphanedEntries(a1, (__int64)v4), (_DWORD)v6) )
+    if ( v4->AbEntrySummary || (LODWORD(v6) = KiAbTryReclaimOrphanedEntries(a1, v4), (_DWORD)v6) )
     {
       _BitScanForward(&v7, v6);
       v22 = v7;
@@ -121,12 +121,12 @@ int __fastcall MiLockLoaderEntry(__int64 a1, int a2)
         while ( v12 != v11 );
         if ( (v11 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v8);
+          KiRemoveSystemWorkPriorityKick((__int64)v8);
         }
       }
       _enable();
       v5 = (__int64)(&v4[1].Process + 12 * v22);
-      if ( (unsigned __int64)v3 - qword_140C65AA8 < 0x8000000000LL )
+      if ( (unsigned __int64)(v3 - qword_140C65AA8) < 0x8000000000LL )
       {
         v10 = MmGetSessionIdEx((__int64)v4->ApcState.Process);
       }
@@ -135,12 +135,12 @@ int __fastcall MiLockLoaderEntry(__int64 a1, int a2)
         v10 = -1;
       }
       *(_DWORD *)(v5 + 8) = v10;
-      LODWORD(v6) = (unsigned int)v3 & 0xFFFFFFFC;
-      *(_QWORD *)v5 = (unsigned __int64)v3 & 0x7FFFFFFFFFFFFFFCLL;
+      LODWORD(v6) = v3 & 0xFFFFFFFC;
+      *(_QWORD *)v5 = v3 & 0x7FFFFFFFFFFFFFFCLL;
     }
     if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
     {
-      LODWORD(v6) = ExfAcquirePushLockExclusiveEx(v3, v5, v3);
+      LODWORD(v6) = ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v3, (__int64 *)v5, v3);
     }
   }
   if ( v5 )

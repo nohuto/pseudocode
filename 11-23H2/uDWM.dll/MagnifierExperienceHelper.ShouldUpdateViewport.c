@@ -11,7 +11,7 @@ bool __fastcall MagnifierExperienceHelper::ShouldUpdateViewport(
         RECT *lprc,
         const struct tagPOINT *a2,
         const struct tagPOINT *a3,
-        struct tagPOINT *a4)
+        const struct tagPOINT *a4)
 {
   LONG x; // eax
   struct tagRECT v10; // [rsp+20h] [rbp-18h] BYREF

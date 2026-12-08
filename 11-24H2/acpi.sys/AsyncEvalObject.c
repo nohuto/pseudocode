@@ -68,7 +68,7 @@ __int64 __fastcall AsyncEvalObject(
   __int64 v33; // rcx
   unsigned int Object; // edi
   __int64 v35; // rbx
-  unsigned __int64 v36; // r14
+  const void *v36; // r14
   __int64 v38; // rax
   __int16 v39; // dx
   __int64 v40; // rbx
@@ -82,36 +82,37 @@ __int64 __fastcall AsyncEvalObject(
   __int64 v48; // rbx
   int v49; // eax
   __int64 v50; // rcx
-  __int64 v51; // rdx
-  char *v52; // r8
-  __int16 v53; // cx
-  __int64 v54; // rcx
-  __int64 v55; // r15
-  unsigned int v56; // eax
-  unsigned __int16 v57; // ax
+  __int64 v51; // rcx
+  __int64 v52; // rdx
+  char *v53; // r8
+  __int16 v54; // cx
+  __int64 v55; // rcx
+  __int64 v56; // r15
+  unsigned int v57; // eax
+  unsigned __int16 v58; // ax
   const char *ObjectPath; // rax
-  struct _KTHREAD *v59; // rdx
-  char *v60; // rdi
-  __int64 v61; // rdx
-  _QWORD *v62; // rcx
-  unsigned int v63; // eax
-  __int64 v64; // rcx
-  __int64 v65; // [rsp+30h] [rbp-61h] BYREF
-  __int16 v66; // [rsp+38h] [rbp-59h] BYREF
-  __int16 v67; // [rsp+3Ch] [rbp-55h] BYREF
-  unsigned int v68; // [rsp+40h] [rbp-51h]
-  __int64 v69; // [rsp+48h] [rbp-49h]
+  struct _KTHREAD *v60; // rdx
+  char *v61; // rdi
+  __int64 v62; // rdx
+  _QWORD *v63; // rcx
+  unsigned int v64; // eax
+  __int64 v65; // rcx
+  __int64 v66; // [rsp+30h] [rbp-61h] BYREF
+  __int16 v67; // [rsp+38h] [rbp-59h] BYREF
+  __int16 v68; // [rsp+3Ch] [rbp-55h] BYREF
+  unsigned int v69; // [rsp+40h] [rbp-51h]
+  __int64 v70; // [rsp+48h] [rbp-49h]
   _EVENT_DATA_DESCRIPTOR UserData; // [rsp+50h] [rbp-41h] BYREF
-  __int64 v71; // [rsp+60h] [rbp-31h]
-  int v72; // [rsp+68h] [rbp-29h]
-  int v73; // [rsp+6Ch] [rbp-25h]
-  __int16 *v74; // [rsp+70h] [rbp-21h]
-  __int64 v75; // [rsp+78h] [rbp-19h]
-  __int64 *v76; // [rsp+80h] [rbp-11h]
-  __int64 v77; // [rsp+88h] [rbp-9h]
+  __int64 v72; // [rsp+60h] [rbp-31h]
+  int v73; // [rsp+68h] [rbp-29h]
+  int v74; // [rsp+6Ch] [rbp-25h]
+  __int16 *v75; // [rsp+70h] [rbp-21h]
+  __int64 v76; // [rsp+78h] [rbp-19h]
+  __int64 *v77; // [rsp+80h] [rbp-11h]
+  __int64 v78; // [rsp+88h] [rbp-9h]
 
-  v69 = a4;
-  v68 = a3;
+  v70 = a4;
+  v69 = a3;
   v9 = 0;
   CurrentIrql = KeGetCurrentIrql();
   CurrentThread = KeGetCurrentThread();
@@ -188,7 +189,7 @@ __int64 __fastcall AsyncEvalObject(
   {
     *(_QWORD *)(v15 + 424) = v23;
     ReferenceObjectEx(v23);
-    a1 = v64;
+    a1 = v65;
   }
   v26 = *(_QWORD *)(v15 + 72);
   *(_QWORD *)(v15 + 168) = a5;
@@ -219,18 +220,19 @@ LABEL_25:
       *(_QWORD *)(v15 + 448) = Pool2;
       if ( Pool2 )
       {
-        *(_WORD *)(v15 + 440) = 2 * v22;
-        *(_WORD *)(v15 + 442) = 2 * v22 + 2;
+        v51 = (unsigned __int16)(2 * v22);
+        *(_WORD *)(v15 + 440) = v51;
+        *(_WORD *)(v15 + 442) = v51 + 2;
         if ( v22 )
         {
-          v51 = 0LL;
-          v52 = ObjectPathNoLock;
+          v52 = 0LL;
+          v53 = ObjectPathNoLock;
           do
           {
-            v53 = *v52;
-            v51 += 2LL;
-            ++v52;
-            *(_WORD *)(v51 + *(_QWORD *)(v15 + 448) - 2) = v53;
+            v54 = *v53;
+            v52 += 2LL;
+            ++v53;
+            *(_WORD *)(v52 + *(_QWORD *)(v15 + 448) - 2) = v54;
             --v31;
           }
           while ( v31 );
@@ -255,21 +257,21 @@ LABEL_25:
     AmliEnableWatchdog(*(char **)(v15 + 464));
   }
   AcpiDiagTraceFrequentAmlEvaluation(v15);
-  v65 = 0LL;
+  v66 = 0LL;
   if ( AcpiDiagHandle && EtwEventEnabled(AcpiDiagHandle, &ACPI_ETW_EVENT_AML_METHOD_TRACE) )
   {
-    v57 = *(_WORD *)(v15 + 440);
-    v72 = v57;
-    v66 = v57 >> 1;
-    UserData.Ptr = (unsigned __int64)&v66;
-    v71 = *(_QWORD *)(v15 + 448);
-    v67 = 1;
-    v74 = &v67;
-    v76 = &v65;
+    v58 = *(_WORD *)(v15 + 440);
+    v73 = v58;
+    v67 = v58 >> 1;
+    UserData.Ptr = (unsigned __int64)&v67;
+    v72 = *(_QWORD *)(v15 + 448);
+    v68 = 1;
+    v75 = &v68;
+    v77 = &v66;
     *(_QWORD *)&UserData.Size = 2LL;
-    v73 = 0;
-    v75 = 2LL;
-    v77 = 8LL;
+    v74 = 0;
+    v76 = 2LL;
+    v78 = 8LL;
     EtwWrite(AcpiDiagHandle, &ACPI_ETW_EVENT_AML_METHOD_TRACE, 0LL, 4u, &UserData);
   }
   if ( a7 )
@@ -283,7 +285,7 @@ LABEL_25:
     v42 = 0LL;
     v43 = KeAcquireSpinLockRaiseToDpc(&gmutHeap);
     v44 = v15 + 480;
-    v65 = v15 + 480;
+    v66 = v15 + 480;
     byte_140088F40 = v43;
     v45 = v15 + 480;
     v46 = v15 + 480;
@@ -308,19 +310,19 @@ LABEL_25:
       }
       if ( v40 )
       {
-        v61 = *(_QWORD *)(v40 + 16);
-        if ( *(_QWORD *)(v61 + 8) == v40 + 16 )
+        v62 = *(_QWORD *)(v40 + 16);
+        if ( *(_QWORD *)(v62 + 8) == v40 + 16 )
         {
-          v62 = *(_QWORD **)(v40 + 24);
-          if ( *v62 == v40 + 16 )
+          v63 = *(_QWORD **)(v40 + 24);
+          if ( *v63 == v40 + 16 )
           {
-            *v62 = v61;
-            *(_QWORD *)(v61 + 8) = v62;
-            v63 = *(_DWORD *)(v40 + 4);
-            if ( v63 >= 0x68 )
+            *v63 = v62;
+            *(_QWORD *)(v62 + 8) = v63;
+            v64 = *(_DWORD *)(v40 + 4);
+            if ( v64 >= 0x68 )
             {
               *(_DWORD *)(v40 + 72) = 0;
-              *(_DWORD *)(v40 + 76) = v63 - 72;
+              *(_DWORD *)(v40 + 76) = v64 - 72;
               *(_QWORD *)(v40 + 80) = v44;
               *(_DWORD *)(v40 + 4) = 72;
               HeapInsertFreeList(v44, (unsigned int *)(v40 + 72));
@@ -376,7 +378,7 @@ LABEL_54:
       }
       v44 = *(_QWORD *)(v44 + 24);
       v46 = v44;
-      v65 = v44;
+      v66 = v44;
       v45 = v44;
       v47 = v44;
     }
@@ -390,18 +392,18 @@ LABEL_54:
           LODWORD(gdwGlobalHeapBlkSize) = 72;
         }
       }
-      v49 = NewGlobalHeap(&v65);
+      v49 = NewGlobalHeap(&v66);
     }
     else
     {
-      v49 = NewLocalHeap(&v65);
+      v49 = NewLocalHeap(&v66);
     }
     if ( v49 )
     {
       goto LABEL_62;
     }
-    v44 = v65;
-    *(_QWORD *)(v65 + 16) = v41;
+    v44 = v66;
+    *(_QWORD *)(v66 + 16) = v41;
     *(_QWORD *)(v42 + 24) = v44;
 LABEL_60:
     v40 = *(_QWORD *)(v44 + 32);
@@ -417,54 +419,54 @@ LABEL_60:
       goto LABEL_75;
     }
     v35 = *(_QWORD *)(v15 + 416);
-    v36 = v68;
-    if ( v68 != *(_DWORD *)(v35 + 60) )
+    v36 = (const void *)v69;
+    if ( v69 != *(_DWORD *)(v35 + 60) )
     {
       Object = -1072431093;
       LogError(-1072431093);
       AcpiDiagTraceAmlError(v15, -1072431093);
-      PrintDebugMessage(0xCu, (const void *)v36, (const void *)*(unsigned int *)(v35 + 60), 0LL, 0LL);
+      PrintDebugMessage(0xCu, v36, (const void *)*(unsigned int *)(v35 + 60), 0LL, 0LL);
       goto LABEL_75;
     }
     if ( (gDebugger & 0xD0) != 0 )
     {
       ObjectPath = GetObjectPath(a1);
-      v59 = KeGetCurrentThread();
-      v60 = (char *)ObjectPath;
+      v60 = KeGetCurrentThread();
+      v61 = (char *)ObjectPath;
       if ( ObjectPath )
       {
-        ConPrintf("\nAMLI: %p: %s(", v59, ObjectPath);
-        ExFreePoolWithTag(v60, 0);
+        ConPrintf("\nAMLI: %p: %s(", v60, ObjectPath);
+        ExFreePoolWithTag(v61, 0);
       }
       else
       {
-        ConPrintf("\nAMLI: %p: %s(", v59, byte_1400753D8);
+        ConPrintf("\nAMLI: %p: %s(", v60, byte_1400753D8);
       }
     }
     *(_DWORD *)(v35 + 56) = 0;
     if ( (_DWORD)v36 )
     {
-      v55 = v69;
+      v56 = v70;
       do
       {
-        Object = DupObjData(*(HANDLE *)(v15 + 320), *(_QWORD *)(v35 + 64) + 40LL * v9, v55 + 40LL * v9);
+        Object = DupObjData(*(HANDLE *)(v15 + 320), *(_QWORD *)(v35 + 64) + 40LL * v9, v56 + 40LL * v9);
         if ( Object )
         {
           goto LABEL_75;
         }
         if ( (gDebugger & 0xD0) != 0 )
         {
-          PrintObject(v55 + 40LL * *(unsigned int *)(v35 + 56));
+          PrintObject(v56 + 40LL * *(unsigned int *)(v35 + 56));
           if ( *(_DWORD *)(v35 + 56) + 1 < (unsigned int)v36 )
           {
             ConPrintf(",");
           }
         }
-        v56 = *(_DWORD *)(v35 + 56) + 1;
-        *(_DWORD *)(v35 + 56) = v56;
-        v9 = v56;
+        v57 = *(_DWORD *)(v35 + 56) + 1;
+        *(_DWORD *)(v35 + 56) = v57;
+        v9 = v57;
       }
-      while ( v56 < (unsigned int)v36 );
+      while ( v57 < (unsigned int)v36 );
     }
     if ( (gDebugger & 0xD0) != 0 )
     {
@@ -474,16 +476,16 @@ LABEL_60:
   }
   else
   {
-    v65 = 0LL;
-    Object = PushFrame((_QWORD *)v15, 1414745936, 0x38u, (__int64)ProcessEvalObj, &v65);
+    v66 = 0LL;
+    Object = PushFrame((_QWORD *)v15, 1414745936, 0x38u, (__int64)ProcessEvalObj, &v66);
     if ( Object )
     {
       goto LABEL_75;
     }
-    v54 = v65;
-    *(_QWORD *)(v65 + 32) = a1;
-    *(_QWORD *)(v54 + 40) = 0LL;
-    *(_QWORD *)(v54 + 48) = v15 + 128;
+    v55 = v66;
+    *(_QWORD *)(v66 + 32) = a1;
+    *(_QWORD *)(v55 + 40) = 0LL;
+    *(_QWORD *)(v55 + 48) = v15 + 128;
     Object = ReadObject(v15, a1 + 64, v15 + 128);
     if ( Object == 32772 )
     {

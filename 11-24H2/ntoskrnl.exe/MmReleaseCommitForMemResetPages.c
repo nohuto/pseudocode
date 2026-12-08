@@ -19,7 +19,7 @@
 __int64 __fastcall MmReleaseCommitForMemResetPages(__int64 BugCheckParameter1, int a2)
 {
   unsigned int v2; // edi
-  __int64 v3; // rsi
+  _MMSUPPORT_FULL *v3; // rsi
   __int64 *v5; // r14
   char v7; // al
   int v8; // ebx
@@ -33,7 +33,7 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(__int64 BugCheckParameter1, i
   Object = 393216LL;
   v2 = 0;
   v14[1] = v14;
-  v3 = BugCheckParameter1 + 1024;
+  v3 = (_MMSUPPORT_FULL *)(BugCheckParameter1 + 1024);
   v14[0] = v14;
   v5 = (__int64 *)&unk_140E388E0;
   v7 = *(_DWORD *)(BugCheckParameter1 + 1208) & 0xF;
@@ -45,13 +45,13 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(__int64 BugCheckParameter1, i
   if ( (HIBYTE(*(_DWORD *)(BugCheckParameter1 + 1208)) & 0x30) == 0x20 )
   {
     ExAcquireSpinLockExclusive(&dword_140E37540);
-    v8 = MiPrepareAttachThread(BugCheckParameter1, v3);
+    v8 = MiPrepareAttachThread(BugCheckParameter1, (__int64)v3);
     MiReleaseSpinLockExclusive(&dword_140E37540, v9);
     if ( v8 )
     {
       KeForceAttachProcess((_KPROCESS *)BugCheckParameter1, v15, 0);
       v10 = MiLockWorkingSetExclusive(v3);
-      if ( (HIBYTE(*(_DWORD *)(v3 + 184)) & 0x30) == 0x20 )
+      if ( (HIBYTE(v3->Instance.Flags.EntireFlags) & 0x30) == 0x20 )
       {
         v11 = *v5;
         if ( !*(_QWORD *)(*v5 + 40) )
@@ -61,7 +61,7 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(__int64 BugCheckParameter1, i
           MiUnlockWorkingSetExclusive(v3, v10);
           KeRetryOutswapProcess((volatile signed __int32 *)BugCheckParameter1);
           KeForceDetachProcess((volatile _KAFFINITY_EX *)v15, 0);
-          MiAttachThreadDone(v3);
+          MiAttachThreadDone((__int64)v3);
           KeWaitForSingleObject(&Object, WrKernel, 0, 0, 0LL);
           return v2;
         }
@@ -76,7 +76,7 @@ __int64 __fastcall MmReleaseCommitForMemResetPages(__int64 BugCheckParameter1, i
         MiUnlockWorkingSetExclusive(v3, v10);
       }
       KeForceDetachProcess((volatile _KAFFINITY_EX *)v15, 0);
-      MiAttachThreadDone(v3);
+      MiAttachThreadDone((__int64)v3);
     }
     else
     {

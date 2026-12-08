@@ -67,7 +67,7 @@ unsigned __int64 __fastcall MiIncreaseAvailablePages(__int64 a1, unsigned __int6
         v13 = (_KEVENT *)((char *)v13 + 32);
       }
       while ( v3 < 3 );
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
     }
 LABEL_9:
     v7 = *(_QWORD *)(a1 + 16160);
@@ -104,7 +104,7 @@ LABEL_9:
     KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 15872), &LockHandle);
     KeSetEvent((PRKEVENT)(v12 + a1 + 15880), 0, 0);
     ++*(_DWORD *)(v12 + a1 + 15904);
-    result = (unsigned __int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    result = (unsigned __int64)KxReleaseQueuedSpinLock(&LockHandle);
   }
 LABEL_13:
   v10 = v9 - 1;

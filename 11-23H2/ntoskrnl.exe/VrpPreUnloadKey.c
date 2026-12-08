@@ -14,7 +14,7 @@
 __int64 __fastcall VrpPreUnloadKey(__int64 a1, unsigned __int64 *a2)
 {
   __int64 v2; // r13
-  unsigned __int64 *v3; // rdi
+  _EX_RUNDOWN_REF *v3; // rdi
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v7; // rax
   __int64 *v8; // rbp
@@ -23,14 +23,14 @@ __int64 __fastcall VrpPreUnloadKey(__int64 a1, unsigned __int64 *a2)
   unsigned __int64 v12; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)(a1 + 24);
-  v3 = a2 + 2;
+  v3 = (_EX_RUNDOWN_REF *)(a2 + 2);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v7 = (__int64 *)KeAbPreAcquire((__int64)(a2 + 2), 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v3, v7, (__int64)v3);
+    ExfAcquirePushLockExclusiveEx(&v3->Count, v7, (__int64)v3);
   }
   v9 = 0;
   if ( v8 )
@@ -49,7 +49,7 @@ __int64 __fastcall VrpPreUnloadKey(__int64 a1, unsigned __int64 *a2)
       v9 = -1073741790;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v3);
+        ExfTryToWakePushLock(v3);
       }
       KeAbPostRelease((ULONG_PTR)v3);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -60,7 +60,7 @@ __int64 __fastcall VrpPreUnloadKey(__int64 a1, unsigned __int64 *a2)
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v3);
+      ExfTryToWakePushLock(v3);
     }
     KeAbPostRelease((ULONG_PTR)v3);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -24,7 +24,7 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceInterfaceFilters(
   PVOID Pool2; // rdi
   char *i; // rbx
   _QWORD *v10; // r15
-  __int64 (__fastcall *v11)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD); // r14
+  __int64 (__fastcall *v11)(PVOID, unsigned __int16 *, __int64, int, int, __int64); // r14
   int v12; // eax
   unsigned int v13; // ebx
   int v14; // eax
@@ -69,7 +69,8 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceInterfaceFilters(
     v20[0] = 0LL;
     v20[1] = 0LL;
     v27 = 0;
-    v11 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _QWORD))(*(_QWORD *)&PiPnpRtlCtx + 488LL);
+    v11 = *(__int64 (__fastcall **)(PVOID, unsigned __int16 *, __int64, int, int, __int64))(*(_QWORD *)&PiPnpRtlCtx
+                                                                                          + 488LL);
     v30 = 0;
     v22 = 0LL;
     v29 = 0;
@@ -83,7 +84,7 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceInterfaceFilters(
     {
       if ( v11 == PiPnpRtlObjectActionCallback )
       {
-        v12 = PiPnpRtlObjectActionCallback(*(_QWORD *)&PiPnpRtlCtx, a2, 3LL, 8LL, 1, v20);
+        v12 = PiPnpRtlObjectActionCallback(*(PVOID *)&PiPnpRtlCtx, a2, 3LL, 8, 1, (__int64)v20);
       }
       else
       {
@@ -105,13 +106,13 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceInterfaceFilters(
         }
       }
     }
-    ObjectPropertyWorker = PnpGetObjectPropertyWorker(v10, a2, 3, v21, v22, (__int64)v23, v24, v25, v26, v28, v29);
+    ObjectPropertyWorker = PnpGetObjectPropertyWorker(v10, a2, 3, v21, v22, v23, v24, v25, v26, v28, v29);
     v13 = ObjectPropertyWorker;
     if ( v11 )
     {
       LODWORD(v20[0]) = ObjectPropertyWorker;
       v17 = v11 == PiPnpRtlObjectActionCallback
-          ? PiPnpRtlObjectActionCallback(v10, a2, 3LL, 8LL, 2, v20)
+          ? PiPnpRtlObjectActionCallback(v10, a2, 3LL, 8, 2, (__int64)v20)
           : guard_dispatch_icall_no_overrides(v10);
       if ( v17 != -1073741822 )
       {

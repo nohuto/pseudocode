@@ -54,7 +54,7 @@ __int64 __fastcall CConditionEvaluator::FilterConditionCompareValues(
   }
   if ( a11 )
   {
-    return (unsigned int)BitwiseCompareValues((__int64)a2, (__int64)v15, a11, a9, a14);
+    return (unsigned int)BitwiseCompareValues(a2, v15, a11, a9, a14);
   }
   p_ppropvarDest = a2;
   *a14 = 0;

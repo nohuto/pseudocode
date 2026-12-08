@@ -28,7 +28,7 @@ __int64 __fastcall CApplicationViewManager::SetViewStateForDesiredAppState(
   v7 = ApplicationViewsById;
   if ( ApplicationViewsById >= 0 )
   {
-    v7 = CApplicationViewManager::SetAppStateForViews((__int64)v5, (__int64)v10, a3);
+    v7 = CApplicationViewManager::SetAppStateForViews((__int64)v5, v10, a3);
   }
   else
   {

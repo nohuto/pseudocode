@@ -26,7 +26,7 @@ __int64 __fastcall MiCoalesceFreeLargePages(_WORD *a1, ULONG_PTR a2, int a3, uns
   __int64 v12; // r13
   __int64 v13; // rax
   unsigned int v14; // r9d
-  __int64 v15; // r10
+  ULONG_PTR v15; // r10
   __int64 v16; // r8
   signed int v17; // ecx
   unsigned int v18; // r11d
@@ -38,8 +38,8 @@ __int64 __fastcall MiCoalesceFreeLargePages(_WORD *a1, ULONG_PTR a2, int a3, uns
   unsigned __int64 v24; // rax
   unsigned int v25; // edi
   int v26; // r14d
-  __int64 v27; // rcx
-  __int64 v28; // rdx
+  ULONG_PTR v27; // rcx
+  ULONG_PTR v28; // rdx
   unsigned __int64 v30; // rbx
   unsigned __int64 v31; // rdi
   __int64 v32; // rdx
@@ -49,7 +49,7 @@ __int64 __fastcall MiCoalesceFreeLargePages(_WORD *a1, ULONG_PTR a2, int a3, uns
   int v38; // [rsp+50h] [rbp-31h] BYREF
   unsigned __int64 v39; // [rsp+58h] [rbp-29h]
   _WORD *v40; // [rsp+60h] [rbp-21h]
-  __int64 v41; // [rsp+68h] [rbp-19h]
+  ULONG_PTR v41; // [rsp+68h] [rbp-19h]
   __int128 v42; // [rsp+70h] [rbp-11h]
   __int128 v43; // [rsp+80h] [rbp-1h] BYREF
   __int64 v44; // [rsp+90h] [rbp+Fh]
@@ -205,8 +205,7 @@ LABEL_25:
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v28) = v5;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v28);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
     }
     __writecr8(v5);
   }

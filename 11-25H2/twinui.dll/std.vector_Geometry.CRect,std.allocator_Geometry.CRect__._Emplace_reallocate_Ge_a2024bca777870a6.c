@@ -25,7 +25,7 @@ char *__fastcall std::vector<Geometry::CRect>::_Emplace_reallocate<Geometry::CRe
   char *v14; // r14
   char *v15; // r15
   char *v16; // r8
-  _BYTE *v17; // rdx
+  char *v17; // rdx
   void *v18; // rcx
   size_t v19; // r8
   char *result; // rax
@@ -58,7 +58,7 @@ char *__fastcall std::vector<Geometry::CRect>::_Emplace_reallocate<Geometry::CRe
     v15 = &v13[v6 & 0xFFFFFFFFFFFFFFF0uLL];
     *(_OWORD *)v15 = *a3;
     v16 = *(char **)(a1 + 8);
-    v17 = *(_BYTE **)a1;
+    v17 = *(char **)a1;
     v18 = v13;
     if ( a2 == v16 )
     {

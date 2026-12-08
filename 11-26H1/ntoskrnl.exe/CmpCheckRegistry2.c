@@ -89,8 +89,8 @@ __int64 __fastcall CmpCheckRegistry2(
   int v68; // [rsp+78h] [rbp-31h]
   unsigned __int64 v69; // [rsp+80h] [rbp-29h]
   __int64 v70; // [rsp+88h] [rbp-21h]
-  __int128 v71; // [rsp+90h] [rbp-19h] BYREF
-  __int128 v72; // [rsp+A0h] [rbp-9h] BYREF
+  UNICODE_STRING v71; // [rsp+90h] [rbp-19h] BYREF
+  UNICODE_STRING v72; // [rsp+A0h] [rbp-9h] BYREF
   char v75; // [rsp+108h] [rbp+5Fh]
 
   v8 = BugCheckParameter2;
@@ -429,10 +429,10 @@ LABEL_41:
     if ( v28 )
     {
       v56 = *(_WORD *)(v26 + 72);
-      LOWORD(v72) = *(_WORD *)(v24 + 72);
-      WORD1(v72) = v72;
-      *((_QWORD *)&v72 + 1) = v24 + 76;
-      if ( (int)CmpCompareCompressedName((__int64)&v72, v27, v56, 0) <= 0 )
+      v72.Length = *(_WORD *)(v24 + 72);
+      v72.MaximumLength = v72.Length;
+      v72.Buffer = (wchar_t *)(v24 + 76);
+      if ( (int)CmpCompareCompressedName(&v72, v27, v56, 0) <= 0 )
       {
         v17 = v67;
         v20 = -1073741492;
@@ -442,9 +442,14 @@ LABEL_41:
     else
     {
       v55 = *(unsigned __int16 *)(v24 + 72);
-      WORD1(v71) = *(_WORD *)(v26 + 72);
-      WORD1(v72) = v55;
-      if ( RtlCompareUnicodeStrings((PCWCH)v27, (unsigned __int64)WORD1(v71) >> 1, (PCWCH)(v24 + 76), v55 >> 1, 1u) >= 0 )
+      v71.MaximumLength = *(_WORD *)(v26 + 72);
+      v72.MaximumLength = v55;
+      if ( RtlCompareUnicodeStrings(
+             (PCWCH)v27,
+             (unsigned __int64)v71.MaximumLength >> 1,
+             (PCWCH)(v24 + 76),
+             v55 >> 1,
+             1u) >= 0 )
       {
         v17 = v67;
         v20 = -1073741492;
@@ -514,10 +519,10 @@ LABEL_61:
     goto LABEL_86;
   }
   v57 = *(_WORD *)(v24 + 72);
-  *((_QWORD *)&v71 + 1) = v27;
-  LOWORD(v71) = v30;
-  WORD1(v71) = v30;
-  if ( (int)CmpCompareCompressedName((__int64)&v71, (unsigned __int8 *)(v24 + 76), v57, 0) < 0 )
+  v71.Buffer = (wchar_t *)v27;
+  v71.Length = v30;
+  v71.MaximumLength = v30;
+  if ( (int)CmpCompareCompressedName(&v71, (unsigned __int8 *)(v24 + 76), v57, 0) < 0 )
   {
     goto LABEL_86;
   }

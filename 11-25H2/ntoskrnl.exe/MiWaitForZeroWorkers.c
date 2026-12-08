@@ -14,7 +14,7 @@ __int64 __fastcall MiWaitForZeroWorkers(__int64 a1)
 
   if ( (*(_DWORD *)(a1 + 16) & 0x200) != 0 )
   {
-    result = KeWaitForGate(a1 + 120, 0LL);
+    result = KeWaitForGate(a1 + 120, 0, 0);
   }
   while ( 1 )
   {

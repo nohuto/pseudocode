@@ -97,7 +97,7 @@ LABEL_30:
       RtlpSanitizeContext(ContextRecord);
       v6 = 0;
       v7 = 0LL;
-      if ( (((unsigned __int64)qword_18019C3B8 >> 60) & 3) == 1 )
+      if ( ((unk_18019C3B8 >> 60) & 3) == 1 )
       {
         v6 = 64;
         v7 = 2048LL;
@@ -226,7 +226,7 @@ LABEL_30:
             v17 = v46;
             v36 = (__int64)v27;
             EstablisherFrame = v46;
-            if ( (((unsigned __int64)qword_18019C3B8 >> 12) & 3) == 1 )
+            if ( ((unk_18019C3B8 >> 12) & 3) == 1 )
             {
               v30 = RtlLookupFunctionEntry(ControlPc, &ImageBase, (PUNWIND_HISTORY_TABLE)ContextEx);
               *((_QWORD *)&v34 + 1) = v30;

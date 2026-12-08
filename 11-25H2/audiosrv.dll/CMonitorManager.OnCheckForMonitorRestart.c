@@ -16,9 +16,9 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall CMonitorManager::OnCheckForMonitorRestart(CMonitorManager *this)
 {
-  void *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   _QWORD *v3; // rax
-  __int64 *Next; // rax
+  struct IAudioEndpointVolumeCallback **Next; // rax
   CMonitorManager::CaptureMonitor *v5; // rbx
   LPCRITICAL_SECTION v6[3]; // [rsp+20h] [rbp-18h] BYREF
   CMonitorManager::CaptureMonitor *v7; // [rsp+40h] [rbp+8h] BYREF
@@ -26,11 +26,11 @@ void __fastcall CMonitorManager::OnCheckForMonitorRestart(CMonitorManager *this)
 
   ATL::CCritSecLock::CCritSecLock((ATL::CCritSecLock *)v6, (struct _RTL_CRITICAL_SECTION *)((char *)this + 72));
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x35u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x35u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids);
   }
   if ( *((_QWORD *)this + 16) )
   {
@@ -38,15 +38,17 @@ void __fastcall CMonitorManager::OnCheckForMonitorRestart(CMonitorManager *this)
     v8 = v3;
     while ( v3 )
     {
-      Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext((__int64)v2, &v8);
+      Next = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(
+                                                       (__int64)v2,
+                                                       &v8);
       ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v7, *Next);
       v5 = v7;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_q(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x36u,
           (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
           *((_QWORD *)v7 + 26));

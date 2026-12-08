@@ -357,7 +357,7 @@ LABEL_46:
 LABEL_2:
   DmaBuffer = -1073741670;
 LABEL_50:
-  NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), ExtendedCommand);
   if ( (_QWORD)v52 )
   {
     NvmeFreeDmaBuffer(*(_QWORD *)(a1 + 16), v6, v48, v52, *((__int64 *)&v52 + 1));

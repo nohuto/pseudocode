@@ -6,16 +6,16 @@
  *     ACPIReleaseGlobalLock
  */
 
-__int64 __fastcall ACPIIoctlReleaseGlobalLock(__int64 a1, _IRP *a2, __int64 a3)
+__int64 __fastcall ACPIIoctlReleaseGlobalLock(__int64 a1, _IRP *a2, _IO_STACK_LOCATION *a3)
 {
-  unsigned int v3; // eax
+  unsigned int Options; // eax
   unsigned int v5; // edi
   _IRP *MasterIrp; // rbx
   _MDL *MdlAddress; // rbx
 
-  v3 = *(_DWORD *)(a3 + 16);
+  Options = a3->Parameters.Create.Options;
   a2->IoStatus.Information = 0LL;
-  if ( v3 >= 0x10 )
+  if ( Options >= 0x10 )
   {
     MasterIrp = a2->AssociatedIrp.MasterIrp;
     if ( *(_DWORD *)&MasterIrp->Type == 1281847873 )

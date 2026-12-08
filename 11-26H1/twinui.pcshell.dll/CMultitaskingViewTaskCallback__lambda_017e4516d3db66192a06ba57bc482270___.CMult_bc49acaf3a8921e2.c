@@ -20,9 +20,9 @@ __int64 __fastcall CMultitaskingViewTaskCallback__lambda_017e4516d3db66192a06ba5
   *(_DWORD *)(a1 + 48) = *(_DWORD *)a2;
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)(a1 + 56),
-    *(_QWORD *)(a2 + 8));
+    *(struct IInspectable **)(a2 + 8));
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    (__int64 *)(a1 + 64),
+    (HSTRING_HEADER *)(a1 + 64),
     (__int64 *)(a2 + 16));
   std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
     (_QWORD *)(a1 + 72),

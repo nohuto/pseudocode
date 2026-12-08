@@ -61,7 +61,7 @@ __int64 __fastcall ExInitializeResourceLite2(_QWORD *a1, int a2)
     v10 = (a2 + 3999) / 0xFA0u;
   }
   *((_DWORD *)a1 + 21) = v10;
-  ExpAddResourceToSystemResourceList(a1);
+  ExpAddResourceToSystemResourceList((_ERESOURCE *)a1);
   __incgsdword(0x9118u);
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
   {

@@ -32,7 +32,7 @@ __int64 __fastcall GetKindFlags(__int64 (__fastcall ***a1)(_QWORD, GUID *, __int
       && pvar.vt
       && (int)wil::PropVariant::ChangeType(&pvar, v3, v4) >= 0 )
     {
-      v2 = ParseKindFlags((__int64)&pvar);
+      v2 = ParseKindFlags(&pvar);
     }
     PropVariantClear(&pvar);
   }

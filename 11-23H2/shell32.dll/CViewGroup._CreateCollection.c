@@ -15,7 +15,7 @@
 __int64 __fastcall CViewGroup::_CreateCollection(CViewGroup *this, struct IResultShape *a2, HWND a3)
 {
   int v6; // ebx
-  __int64 *v7; // rsi
+  IUnknown **v7; // rsi
   __int64 v9; // [rsp+50h] [rbp-38h] BYREF
 
   v9 = 0LL;
@@ -26,7 +26,7 @@ __int64 __fastcall CViewGroup::_CreateCollection(CViewGroup *this, struct IResul
          &v9);
   if ( v6 >= 0 )
   {
-    v7 = (__int64 *)((char *)this + 40);
+    v7 = (IUnknown **)((char *)this + 40);
     v6 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, struct IResultShape *, _QWORD, const PROPERTYKEY *, GUID *, char *))(*(_QWORD *)v9 + 24LL))(
            v9,
            1LL,
@@ -38,7 +38,7 @@ __int64 __fastcall CViewGroup::_CreateCollection(CViewGroup *this, struct IResul
            (char *)this + 40);
     if ( v6 >= 0 )
     {
-      v6 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)*v7 + 48LL))(*v7, (char *)this + 48);
+      v6 = ((__int64 (__fastcall *)(IUnknown *, char *))(*v7)->lpVtbl[2].QueryInterface)(*v7, (char *)this + 48);
       if ( v6 >= 0 )
       {
         v6 = WrapSinkAndAdviseCollection(*v7, this, a3, (_DWORD *)this + 13);

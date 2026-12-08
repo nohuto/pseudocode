@@ -70,7 +70,10 @@ void __fastcall TxfAllocateAndStoreNameForTxfLogging(__int64 a1, __int64 a2, __i
   }
   if ( !a5 || (PoolWithTag = *(char **)(v8 + 152)) == 0LL || (unsigned __int16)v13 > *((_WORD *)PoolWithTag + 1) )
   {
-    PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned __int16)v13 + 16LL, 'afxT');
+    PoolWithTag = (char *)ExAllocatePoolWithTag(
+                            (POOL_TYPE)(PoolType | 0x10),
+                            (unsigned __int16)(v12 + v19) + 16LL,
+                            'afxT');
     *((_WORD *)PoolWithTag + 1) = v13;
     *((_QWORD *)PoolWithTag + 1) = PoolWithTag + 16;
     v15 = *(void **)(v8 + 152);

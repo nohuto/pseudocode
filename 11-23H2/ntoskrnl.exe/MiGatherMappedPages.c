@@ -405,7 +405,7 @@ LABEL_45:
   __addgsdword(0x2EB0u, v73);
   if ( (*(_BYTE *)(v12 + 62) & 0xC) != 0 )
   {
-    MiFlushFileOnlyMdl(a3, (ULONG_PTR)v67, v66.QuadPart, 0LL, v11, a3 + 16);
+    MiFlushFileOnlyMdl(a3, (struct _MDL *)v67, v66.QuadPart, 0LL, v11, (struct _IO_STATUS_BLOCK *)(a3 + 16));
     v32 = KeGetCurrentIrql();
     __writecr8(1uLL);
     MiWriteComplete(a3, (int *)(a3 + 16), 0);

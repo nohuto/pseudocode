@@ -9,10 +9,10 @@
 
 NTSTATUS IoSetFsTrackOffsetState(PIRP Irp, PIO_IRP_EXT_TRACK_OFFSET_HEADER FsTrackOffsetBlob, LONGLONG TrackedOffset)
 {
-  __int64 v5; // r11
+  IRP *v5; // r11
   _WORD *IrpExtension; // rax
 
-  if ( !IopIrpHasValidCombinationOfExtensionTypes((__int64)Irp, 5) )
+  if ( !IopIrpHasValidCombinationOfExtensionTypes(Irp, 5) )
   {
     return STATUS_NOT_SUPPORTED;
   }

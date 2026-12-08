@@ -38,7 +38,7 @@ __int64 __fastcall _CopyStringArray(
     v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            &v13,
            (__int64)v8,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v3 >= 0 )
     {
       v10 = *((_QWORD *)a1 + 1);

@@ -41,5 +41,5 @@ __int64 __fastcall SmKmUnlockMdl(PMDL MemoryDescriptorList, __int64 SpinLock, __
     SmFpFree(SpinLock, 4, a3, (__int64)MemoryDescriptorList->Next);
     MemoryDescriptorList->Next = 0LL;
   }
-  return MiUnlockStoreLockedPages((__int64)MemoryDescriptorList);
+  return MiUnlockStoreLockedPages(MemoryDescriptorList);
 }

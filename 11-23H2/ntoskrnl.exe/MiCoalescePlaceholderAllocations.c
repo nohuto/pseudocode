@@ -31,15 +31,15 @@ __int64 __fastcall MiCoalescePlaceholderAllocations(__int64 a1, unsigned __int64
   __int64 v13; // rax
   int v14; // ebx
   ULONG_PTR v15; // rbx
-  _QWORD *v16; // rdi
+  _EX_RUNDOWN_REF *v16; // rdi
   unsigned __int64 v17; // r14
   unsigned __int64 v18; // rax
   __int64 v19; // rcx
-  _QWORD *v20; // r12
+  _EX_RUNDOWN_REF *v20; // r12
   __int64 v21; // rbp
-  _QWORD *v22; // r14
-  _QWORD *v23; // rbx
-  void *v24; // rbx
+  _EX_RUNDOWN_REF *Count; // r14
+  _EX_RUNDOWN_REF *v23; // rbx
+  unsigned int *v24; // rbx
   struct _KTHREAD *CurrentThread; // [rsp+80h] [rbp+18h]
 
   v4 = a4;
@@ -85,19 +85,19 @@ __int64 __fastcall MiCoalescePlaceholderAllocations(__int64 a1, unsigned __int64
           {
             break;
           }
-          v16 = (_QWORD *)MiGetNextVad(v10);
+          v16 = (_EX_RUNDOWN_REF *)MiGetNextVad(v10);
           v17 = MiGetNextVad((unsigned __int64)v16);
           MiReferenceVad((__int64)v16);
           MiRemoveVad((__int64)v16, 0, 0LL);
           MiSetVadDeleted((__int64)v16);
-          for ( *v16 = 0LL; ; *v16 = v20 )
+          for ( v16->Count = 0LL; ; v16->Count = (unsigned __int64)v20 )
           {
             v20 = v16;
-            if ( v16 == (_QWORD *)v15 )
+            if ( v16 == (_EX_RUNDOWN_REF *)v15 )
             {
               break;
             }
-            v16 = (_QWORD *)v17;
+            v16 = (_EX_RUNDOWN_REF *)v17;
             v18 = MiGetNextVad(v17);
             v19 = v17;
             v17 = v18;
@@ -110,25 +110,25 @@ __int64 __fastcall MiCoalescePlaceholderAllocations(__int64 a1, unsigned __int64
           v21 = *(_QWORD *)(a1 + 1680);
           _InterlockedIncrement((volatile signed __int32 *)(v21 + 280));
           UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, a1);
-          v22 = v16;
+          Count = v16;
           do
           {
-            v23 = v22;
-            v22 = (_QWORD *)*v22;
-            if ( (_InterlockedExchangeAdd64(v23 + 5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+            v23 = Count;
+            Count = (_EX_RUNDOWN_REF *)Count->Count;
+            if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v23[5], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
               ExfTryToWakePushLock(v23 + 5);
             }
-            KeAbPostRelease((ULONG_PTR)(v23 + 5));
+            KeAbPostRelease((ULONG_PTR)&v23[5]);
           }
-          while ( v22 );
+          while ( Count );
           MiUnlockVad((__int64)CurrentThread, v10);
           while ( v16 )
           {
-            v24 = v16;
-            v16 = (_QWORD *)*v16;
+            v24 = (unsigned int *)v16;
+            v16 = (_EX_RUNDOWN_REF *)v16->Count;
             MiLockVad((__int64)CurrentThread, (__int64)v24);
-            MiDeleteVad(v24);
+            MiDeleteVad(v24, 0LL, 0);
           }
           MiDecrementVadsBeingDeleted(v21 + 48);
           return 0;

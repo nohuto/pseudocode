@@ -15,6 +15,7 @@
  *     KeAbPreAcquire
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall ExpSaAllocatorFree(
         struct _KTHREAD *BugCheckParameter2,
         __int64 a2,
@@ -22,18 +23,19 @@ __int64 __fastcall ExpSaAllocatorFree(
         unsigned int a4)
 {
   bool v8; // r15
-  __int64 v9; // r14
+  AutoBoost *v9; // r14
   int ThreadLock; // eax
+  __int64 result; // rax
   AutoBoost *v12; // rax
   void *v13; // rdx
   AutoBoost *v14; // r14
   __int64 v15; // rax
   _QWORD *v16; // rcx
-  struct _KTHREAD **Blink; // rax
+  struct _LIST_ENTRY *Blink; // rax
 
   if ( *(_DWORD *)(a2 + 40) == 1 )
   {
-    v12 = (AutoBoost *)KeAbPreAcquire(BugCheckParameter2, 0LL);
+    v12 = (AutoBoost *)KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL, *(struct _KLOCK_ENTRIES **)&a4);
     v14 = v12;
     if ( _interlockedbittestandset64(&BugCheckParameter2->Header.Lock, 0LL) )
     {
@@ -56,34 +58,38 @@ __int64 __fastcall ExpSaAllocatorFree(
       || (v16 = *(_QWORD **)(a2 + 8), *v16 != a2)
       || (*v16 = v15,
           *(_QWORD *)(v15 + 8) = v16,
-          Blink = (struct _KTHREAD **)BugCheckParameter2->Header.WaitListHead.Blink,
-          *Blink != (struct _KTHREAD *)&BugCheckParameter2->Header.WaitListHead) )
+          Blink = BugCheckParameter2->Header.WaitListHead.Blink,
+          Blink->Flink != &BugCheckParameter2->Header.WaitListHead) )
     {
       __fastfail(3u);
     }
     *(_QWORD *)a2 = &BugCheckParameter2->Header.WaitListHead;
     v8 = 1;
     *(_QWORD *)(a2 + 8) = Blink;
-    *Blink = (struct _KTHREAD *)a2;
+    Blink->Flink = (struct _LIST_ENTRY *)a2;
     BugCheckParameter2->Header.WaitListHead.Blink = (struct _LIST_ENTRY *)a2;
   }
   else
   {
     v8 = 0;
-    v9 = KeAbPreAcquire(BugCheckParameter2, 0LL);
+    v9 = (AutoBoost *)KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL, *(struct _KLOCK_ENTRIES **)&a4);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&BugCheckParameter2->Header.Lock, 17LL, 0LL) )
     {
-      ExfAcquirePushLockSharedEx(BugCheckParameter2, 0LL, v9, BugCheckParameter2);
+      ExfAcquirePushLockSharedEx(
+        (unsigned __int64 *)BugCheckParameter2,
+        0,
+        v9,
+        (struct _KLOCK_ENTRIES *)BugCheckParameter2);
     }
     if ( v9 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        *(_BYTE *)(v9 + 33) |= 2u;
+        *((_BYTE *)v9 + 33) |= 2u;
       }
       else
       {
-        *(_BYTE *)(v9 + 10) = 1;
+        *((_BYTE *)v9 + 10) = 1;
       }
     }
   }
@@ -108,15 +114,17 @@ __int64 __fastcall ExpSaAllocatorFree(
   {
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&BugCheckParameter2->Header.Lock, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(BugCheckParameter2);
+      ExfReleasePushLockShared((unsigned __int64 *)BugCheckParameter2);
     }
-    return KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
+    goto LABEL_17;
   }
 LABEL_15:
-  ExpSaAllocatorOptimizeList((__int64)BugCheckParameter2);
+  ExpSaAllocatorOptimizeList(BugCheckParameter2);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&BugCheckParameter2->Header.Lock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock((volatile signed __int64 *)&BugCheckParameter2->Header.Lock);
   }
-  return KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
+LABEL_17:
+  KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
+  return result;
 }

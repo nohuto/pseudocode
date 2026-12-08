@@ -42,7 +42,7 @@ void __fastcall CServiceModule::OnSessionLogoffCancelled(CServiceModule *this, s
         v10,
         (__int64)&v11);
     }
-    CServiceModule::_StartPenProcessesWorker(this, v7, WTSActive, 0, 1, 0);
+    CServiceModule::_StartPenProcessesWorker(this, v7, 0LL, 0, 1u, 0);
   }
   else if ( (unsigned int)dword_18004B1C8 > 5 && tlgKeywordOn((__int64)&dword_18004B1C8, 0x4000000LL) )
   {

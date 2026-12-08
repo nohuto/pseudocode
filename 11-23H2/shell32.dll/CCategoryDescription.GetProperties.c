@@ -23,7 +23,7 @@ __int64 __fastcall CCategoryDescription::GetProperties(CCategoryDescription *thi
   v4 = *((_QWORD *)this + 1);
   if ( v4 )
   {
-    PropertyFromFilterCondition = GetPropertyFromFilterCondition(v4, (__int64)a2, (__int64)&pvar);
+    PropertyFromFilterCondition = GetPropertyFromFilterCondition(v4, (__int64)a2, &pvar);
     if ( PropertyFromFilterCondition >= 0 )
     {
       PropertyFromFilterCondition = ((__int64 (__fastcall *)(struct IPropertyStore *, char *, PROPVARIANT *))a2->lpVtbl->SetValue)(

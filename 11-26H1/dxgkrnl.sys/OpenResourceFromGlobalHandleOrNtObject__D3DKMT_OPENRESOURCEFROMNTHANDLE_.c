@@ -53,7 +53,7 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCEFR
   __int64 v12; // r9
   int v13; // eax
   unsigned int v14; // r14d
-  __int64 Count; // r14
+  ULONG_PTR Count; // r14
   int v16; // eax
   char v17; // r8
   __int64 v18; // rdx
@@ -75,7 +75,7 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCEFR
   int v34; // eax
   int StandardAllocation; // r14d
   DXGRESOURCEREFERENCE *ResourceSafe; // rax
-  __int64 v37; // rdi
+  ULONG_PTR v37; // rdi
   _DWORD *v38; // rcx
   ADAPTER_RENDER **v39; // rcx
   unsigned int v40; // eax
@@ -104,15 +104,15 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCEFR
   struct DXGDEVICE *v66[2]; // [rsp+78h] [rbp-3D0h] BYREF
   void *v67; // [rsp+88h] [rbp-3C0h]
   _EX_RUNDOWN_REF *v68; // [rsp+90h] [rbp-3B8h] BYREF
-  _BYTE v69[16]; // [rsp+98h] [rbp-3B0h] BYREF
+  char v69[16]; // [rsp+98h] [rbp-3B0h] BYREF
   char v70[8]; // [rsp+A8h] [rbp-3A0h] BYREF
   __int64 v71; // [rsp+B0h] [rbp-398h]
   char v72; // [rsp+B8h] [rbp-390h]
   void *v73; // [rsp+C0h] [rbp-388h]
   DXGSHAREDRESOURCE *v74; // [rsp+C8h] [rbp-380h] BYREF
-  _DWORD *v75; // [rsp+D0h] [rbp-378h]
+  unsigned int *v75; // [rsp+D0h] [rbp-378h]
   volatile void *v76; // [rsp+D8h] [rbp-370h]
-  __int64 v77; // [rsp+E0h] [rbp-368h]
+  ULONG_PTR v77; // [rsp+E0h] [rbp-368h]
   __int64 v78; // [rsp+E8h] [rbp-360h]
   volatile void *v79; // [rsp+F0h] [rbp-358h]
   volatile void *v80; // [rsp+F8h] [rbp-350h]
@@ -125,7 +125,7 @@ __int64 __fastcall OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCEFR
 
   v68 = a3;
   v75 = Source;
-  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode();
+  CurrentThreadPreviousMode = PsGetCurrentThreadPreviousMode(Source, a2);
   v59 = CurrentThreadPreviousMode;
   Current = DXGPROCESS::GetCurrent(v8, v7);
   v63 = Current;

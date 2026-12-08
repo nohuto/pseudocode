@@ -15,6 +15,7 @@
 
 void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
 {
+  __int128 *v3; // r14
   __int64 v4; // rax
   __int64 v5; // rsi
   __int64 DesktopWindow; // rax
@@ -41,6 +42,7 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
   __int64 v28; // [rsp+30h] [rbp-48h]
   struct tagBWL *v29; // [rsp+80h] [rbp+8h]
 
+  v3 = (__int128 *)(int)a2;
   v28 = 0LL;
   v4 = *(_QWORD *)(a1 + 40);
   v5 = a3;
@@ -55,11 +57,11 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
       v9 = 4LL;
       v10 = (_QWORD *)((char *)v8 + 32);
       v11 = *((_QWORD *)v8 + 4);
-      if ( a2 != 2 )
+      if ( (_DWORD)v3 != 2 )
       {
         v9 = 0LL;
       }
-      if ( a2 == 4 )
+      if ( (_DWORD)v3 == 4 )
       {
         v9 = 3LL;
       }
@@ -71,7 +73,7 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
           PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
           if ( (unsigned __int64)(unsigned __int16)v11 < *(_QWORD *)(gpsi + 8LL) )
           {
-            v13 = *((_QWORD *)&gSharedInfo + 1) + *((_DWORD *)&gSharedInfo + 4) * (unsigned int)(unsigned __int16)v11;
+            v13 = gSharedInfo[1] + LODWORD(gSharedInfo[2]) * (unsigned int)(unsigned __int16)v11;
             v17 = (struct tagWND **)HMPkheFromPhe(v13);
             LOWORD(v11) = WORD1(v11) & 0x7FFF;
             if ( ((WORD1(v11) & 0x7FFF) == *(_WORD *)(v13 + 26)
@@ -124,7 +126,7 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
             {
               goto LABEL_19;
             }
-            if ( a2 == 4 )
+            if ( (_DWORD)v3 == 4 )
             {
               if ( (*(_BYTE *)(*(_QWORD *)(v19 + 40) + 31LL) & 0x28) == 0x20 )
               {
@@ -137,7 +139,7 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
           {
             goto LABEL_19;
           }
-          if ( a2 < 3 )
+          if ( (unsigned int)v3 < 3 )
           {
             v22 = *((_QWORD *)v12 + 5);
             if ( (*(_BYTE *)(v22 + 31) & 0x10) != 0 )
@@ -162,7 +164,7 @@ LABEL_33:
             else
             {
               ThreadLockAlways((__int64)v12, (__int64)&v27);
-              xxxSendMessage(v12, 24LL, a2 >= 3);
+              xxxSendMessage((unsigned __int64 *)v12, 0x18u, (unsigned int)v3 >= 3, v3);
               ThreadUnlock1(v24, v23, v25);
             }
           }

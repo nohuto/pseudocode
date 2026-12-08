@@ -10,7 +10,7 @@
 
 bool __fastcall CmMatchLastKnownParentCallback(_QWORD *a1, unsigned __int16 *a2, __int64 a3, const wchar_t *a4)
 {
-  char v4; // bl
+  bool v4; // bl
   int v7; // [rsp+60h] [rbp-1B8h] BYREF
   _DWORD v8[3]; // [rsp+64h] [rbp-1B4h] BYREF
   wchar_t Str2[200]; // [rsp+70h] [rbp-1A8h] BYREF

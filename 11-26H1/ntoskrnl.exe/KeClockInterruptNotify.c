@@ -94,7 +94,7 @@ void __fastcall KeClockInterruptNotify(__int64 a1, unsigned __int8 a2, unsigned 
   p_ClockTimerState = &CurrentPrcb->ClockTimerState;
   v47 = 0LL;
   v44 = 0LL;
-  KiRcuCheckQuiescent((__int64)CurrentPrcb);
+  KiRcuCheckQuiescent(CurrentPrcb);
   if ( KiForceIdleDisabled || !CurrentPrcb->ClockOwner )
   {
     goto LABEL_23;
@@ -233,7 +233,7 @@ LABEL_23:
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 15);
         }
         v17 = v44;
-        KiSetClockTimerKTimerDeadlines((__int64)CurrentPrcb, v44, 0);
+        KiSetClockTimerKTimerDeadlines(CurrentPrcb, v44, 0);
         if ( KiIrqlFlags )
         {
           KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

@@ -28,13 +28,13 @@ __int64 __fastcall FsRtlpGrantAnyOplockFromExclusive(
   __int64 *v12; // rdx
   __int64 v14; // r8
   unsigned int v15; // edx
-  _QWORD *v17; // rcx
-  _QWORD *v18; // rax
+  __int64 *v17; // rcx
+  __int64 **v18; // rax
   __int64 v19; // rdx
   __int64 v20; // rcx
   int v21; // eax
-  int v22; // ecx
-  int v23; // eax
+  unsigned int v22; // ecx
+  unsigned int v23; // eax
   unsigned int v24; // r14d
   struct _KTHREAD *CurrentThread; // rcx
   KIRQL v26; // al
@@ -73,15 +73,15 @@ __int64 __fastcall FsRtlpGrantAnyOplockFromExclusive(
   if ( a6 )
   {
     *(_QWORD *)(*(_QWORD *)a7 + 16LL) = a1[1];
-    v17 = *(_QWORD **)a7;
-    v18 = v28 + 13;
+    v17 = *(__int64 **)a7;
+    v18 = (__int64 **)(v28 + 13);
     v19 = v28[13];
     if ( *(__int64 **)(v19 + 8) != v28 + 13 )
     {
       __fastfail(3u);
     }
     *v17 = v19;
-    v17[1] = v18;
+    v17[1] = (__int64)v18;
     *(_QWORD *)(v19 + 8) = v17;
     *v18 = v17;
     if ( (unsigned int)dword_140C03768 > 5 )
@@ -130,7 +130,7 @@ __int64 __fastcall FsRtlpGrantAnyOplockFromExclusive(
 LABEL_17:
       if ( (a4 & 0x4040) == 0 && v23 != 0 )
       {
-        v24 = FsRtlpRequestShareableOplock(&v28, a3, a2, a4, a5, a6, 1, a10);
+        v24 = FsRtlpRequestShareableOplock(&v28, a3, (PIRP)a2, a4, a5, a6, 1, a10);
       }
       else
       {

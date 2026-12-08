@@ -28,15 +28,16 @@
 
 NTSTATUS __stdcall ExUuidCreate(UUID *Uuid)
 {
+  struct _KLOCK_ENTRIES *v1; // r9
   struct _KTHREAD *CurrentThread; // r14
   NTSTATUS Values; // esi
-  __int64 v4; // rbx
-  char v5; // cl
-  int v6; // eax
-  __int64 v7; // rbx
-  AutoBoost *v9; // rax
-  void *v10; // rdx
-  AutoBoost *v11; // r15
+  __int64 v5; // rbx
+  char v6; // cl
+  int v7; // eax
+  __int64 v8; // rbx
+  AutoBoost *v10; // rax
+  void *v11; // rdx
+  AutoBoost *v12; // r15
 
   CurrentThread = KeGetCurrentThread();
   Values = 0;
@@ -44,43 +45,43 @@ NTSTATUS __stdcall ExUuidCreate(UUID *Uuid)
   {
     do
     {
-      v4 = ExpUuidCachedValues;
-      v5 = HIBYTE(NlsMbOemCodePageTag);
+      v5 = ExpUuidCachedValues;
+      v6 = HIBYTE(NlsMbOemCodePageTag);
       *(_QWORD *)Uuid->Data4 = qword_140FD724C;
-      v6 = _InterlockedDecrement(&dword_140FD7248);
+      v7 = _InterlockedDecrement(&dword_140FD7248);
     }
-    while ( v4 != ExpUuidCachedValues );
-    if ( v6 >= 0 )
+    while ( v5 != ExpUuidCachedValues );
+    if ( v7 >= 0 )
     {
-      v7 = v4 - v6;
-      Uuid->Data1 = v7;
-      Uuid->Data2 = WORD2(v7);
-      Uuid->Data3 = HIWORD(v7) & 0xFFF | 0x1000;
-      if ( !v5 )
+      v8 = v5 - v7;
+      Uuid->Data1 = v8;
+      Uuid->Data2 = WORD2(v8);
+      Uuid->Data3 = HIWORD(v8) & 0xFFF | 0x1000;
+      if ( !v6 )
       {
         return 1073872982;
       }
       return Values;
     }
     --CurrentThread->KernelApcDisable;
-    v9 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&ExpUuidLock, 0LL);
-    v11 = v9;
+    v10 = (AutoBoost *)KeAbPreAcquire((__int64)&ExpUuidLock, 0LL, 0LL, v1);
+    v12 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpUuidLock, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(&ExpUuidLock, v9, (struct _KTHREAD *)&ExpUuidLock);
+      ExfAcquirePushLockExclusiveEx(&ExpUuidLock, v10, (struct _KTHREAD *)&ExpUuidLock);
     }
-    if ( v11 )
+    if ( v12 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        AutoBoost::KiAbpPostAcquire(v11, v10);
+        AutoBoost::KiAbpPostAcquire(v12, v11);
       }
       else
       {
-        *((_BYTE *)v11 + 10) = 1;
+        *((_BYTE *)v12 + 10) = 1;
       }
     }
-    if ( v4 == ExpUuidCachedValues )
+    if ( v5 == ExpUuidCachedValues )
     {
       break;
     }

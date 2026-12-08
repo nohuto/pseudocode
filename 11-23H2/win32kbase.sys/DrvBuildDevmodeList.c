@@ -82,7 +82,7 @@ void __fastcall DrvBuildDevmodeList(struct tagGRAPHICS_DEVICE *a1, int a2, int a
         goto LABEL_16;
       }
       v47 = 0LL;
-      DxgkWin32kInterface = DxDdGetDxgkWin32kInterface();
+      DxgkWin32kInterface = DxDdGetDxgkWin32kInterface(a1);
       if ( (*(int (__fastcall **)(char *, _QWORD, __int64 *))(DxgkWin32kInterface + 344))(
              (char *)a1 + 240,
              *((unsigned int *)a1 + 62),

@@ -74,11 +74,11 @@ __int64 __fastcall CDeviceGraphObjectsStore::AddSaDevice(
       Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease(v14);
     }
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, (__int64)&WPP_cde6b4e0c3b236ab5d448129360c4228_Traceguids, 0);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_cde6b4e0c3b236ab5d448129360c4228_Traceguids, 0);
   }
   if ( v6 )
   {

@@ -13,15 +13,15 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         _QWORD *a3)
 {
   unsigned int v3; // ebx
-  _DWORD *v4; // rcx
+  GUID *v4; // rcx
   _QWORD *v5; // r8
   _DWORD *v6; // r9
   __int64 v7; // r11
-  _DWORD *v8; // rcx
+  GUID *v8; // rcx
 
   v3 = 0;
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v5 = v7;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 8LL))(v7);

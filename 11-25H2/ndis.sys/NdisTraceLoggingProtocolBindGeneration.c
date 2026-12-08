@@ -68,7 +68,7 @@ void __fastcall NdisTraceLoggingProtocolBindGeneration(
       FrameTypeArraySize = a1->FrameTypeArraySize;
       v39 = v12;
       v30 = v11;
-      v31 = NdisTraceLoggingDiscoverOperationalStatus((__int64)a2);
+      v31 = NdisTraceLoggingDiscoverOperationalStatus(a2);
       MinorNdisVersion = a2->MinorNdisVersion;
       MajorNdisVersion = a2->MajorNdisVersion;
       PhysicalMediumType = a2->PhysicalMediumType;

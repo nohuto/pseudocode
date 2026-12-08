@@ -38,7 +38,7 @@ void PopAdaptiveStandbyInitialize()
   GUID ActivityId; // [rsp+50h] [rbp-11h] BYREF
   LPCGUID OriginalId; // [rsp+60h] [rbp-1h]
   _QWORD v15[3]; // [rsp+68h] [rbp+7h] BYREF
-  _BYTE v16[32]; // [rsp+80h] [rbp+1Fh] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v16[2]; // [rsp+80h] [rbp+1Fh] BYREF
   __int64 *v17; // [rsp+A0h] [rbp+3Fh]
   int v18; // [rsp+A8h] [rbp+47h]
   int v19; // [rsp+ACh] [rbp+4Bh]
@@ -54,7 +54,13 @@ void PopAdaptiveStandbyInitialize()
   OriginalId = v0;
   if ( (unsigned int)dword_140E082E8 > 5 )
   {
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E082E8, byte_1400500B8, &ActivityId, v0, 2, v16);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E082E8,
+      (unsigned __int8 *)byte_1400500B8,
+      &ActivityId,
+      v0,
+      2u,
+      v16);
   }
   qword_140F07E38 = 0LL;
   PopAdaptiveStandbyLock = 0LL;
@@ -99,7 +105,12 @@ void PopAdaptiveStandbyInitialize()
     v3 = &PopAdaptiveStandbyPowerSettings;
     do
     {
-      v4 = PoRegisterPowerSettingCallback(0LL, *v3, PopAdaptiveStandbyPowerSettingCallback, v3, (PVOID *)v3 + 2);
+      v4 = PoRegisterPowerSettingCallback(
+             0LL,
+             *v3,
+             (PPOWER_SETTING_CALLBACK)PopAdaptiveStandbyPowerSettingCallback,
+             v3,
+             (PVOID *)v3 + 2);
       if ( v4 < 0 )
       {
         goto LABEL_26;
@@ -146,20 +157,26 @@ LABEL_23:
         xmmword_140E0C3B8 = v9;
       }
     }
-    PopAdaptiveStandbyContext = 1;
+    PopAdaptiveStandbyContext[0] = 1;
     v4 = 0;
     goto LABEL_26;
   }
   v4 = -1073741637;
 LABEL_26:
-  PopReleaseRwLock(&PopAdaptiveStandbyLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopAdaptiveStandbyLock);
   if ( (unsigned int)dword_140E082E8 > 5 )
   {
     v19 = 0;
     v17 = &v12;
     LODWORD(v12) = v4;
     v18 = 4;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E082E8, byte_14004FF6D, &ActivityId, OriginalId, 3, v16);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E082E8,
+      (unsigned __int8 *)byte_14004FF6D,
+      &ActivityId,
+      OriginalId,
+      3u,
+      v16);
   }
   IoClearActivityIdThread(OriginalId);
 }

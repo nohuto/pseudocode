@@ -43,7 +43,7 @@ void __stdcall PsRestoreImpersonation(PETHREAD Thread, PSE_IMPERSONATION_STATE I
   {
     v10 = 0LL;
   }
-  PspLockThreadSecurityExclusive((__int64)Thread, (__int64)CurrentThread);
+  PspLockThreadSecurityExclusive((__int64)Thread, CurrentThread);
   if ( (*(_DWORD *)(&Thread[1].SwapListEntry + 1) & 8) != 0 )
   {
     v11 = Thread[1].WaitBlock[1].Thread;

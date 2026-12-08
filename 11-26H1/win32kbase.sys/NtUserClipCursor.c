@@ -38,7 +38,7 @@ BOOL NtUserClipCursor(const RECT *lpRect)
   CCursorClip *v16; // rcx
   __int64 v17; // rax
   struct tagRECT Destination; // [rsp+20h] [rbp-48h] BYREF
-  struct tagRECT v20; // [rsp+40h] [rbp-28h] BYREF
+  RECT v20; // [rsp+40h] [rbp-28h] BYREF
 
   UserSessionState = (_QWORD *)W32GetUserSessionState(lpRect, v1);
   v4 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
@@ -69,7 +69,7 @@ BOOL NtUserClipCursor(const RECT *lpRect)
                                        *(__int64 *)&Destination.left,
                                        CurrentThreadDpiAwarenessContext,
                                        0LL);
-      LogicalToPhysicalDPIRect((__int64)&v20, &v20, CurrentThreadDpiAwarenessContext, (__int64 *)&Destination.left);
+      LogicalToPhysicalDPIRect(&v20, &v20, CurrentThreadDpiAwarenessContext, (__int64 *)&Destination.left);
       v16 = *(CCursorClip **)(W32GetUserSessionState(v15, v14) + 37408);
       Destination = v20;
       CCursorClip::SetClip(v16, &Destination);

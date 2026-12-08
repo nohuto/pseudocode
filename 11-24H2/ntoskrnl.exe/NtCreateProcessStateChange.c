@@ -58,7 +58,7 @@ NTSTATUS NtCreateProcessStateChange(
     {
       inserted = ObCreateObjectEx(
                    PreviousMode,
-                   (_DWORD *)PspProcessStateChangeType,
+                   (POBJECT_TYPE)PspProcessStateChangeType,
                    (__int64)ObjectAttributes,
                    PreviousMode,
                    Tag,

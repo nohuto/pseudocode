@@ -14,12 +14,12 @@ __int64 __fastcall _BindableGetAt__QIBindableVectorView_Interop_Xaml_UI_Windows_
         unsigned int a2)
 {
   __int64 v2; // rbx
-  CWin32ApplicationView *v4; // [rsp+40h] [rbp+18h]
+  struct IUnknown *v4; // [rsp+40h] [rbp+18h]
 
-  v4 = (CWin32ApplicationView *)_GetAt__Q__IVectorView_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___Collections_Foundation_Windows____VectorView_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__U__equal_to_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___std___00_2Platform__UE_AAAPE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__I_Z(
-                                  a1,
-                                  a2);
-  v2 = __abi_winrt_ptr_ctor((__int64)v4);
-  __abi_winrt_ptr_dtor(v4);
+  v4 = (struct IUnknown *)_GetAt__Q__IVectorView_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___Collections_Foundation_Windows____VectorView_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__U__equal_to_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___std___00_2Platform__UE_AAAPE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__I_Z(
+                            a1,
+                            a2);
+  v2 = __abi_winrt_ptr_ctor(v4);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v4);
   return v2;
 }

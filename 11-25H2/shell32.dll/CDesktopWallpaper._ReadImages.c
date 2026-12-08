@@ -27,7 +27,7 @@ __int64 __fastcall CDesktopWallpaper::_ReadImages(CDesktopWallpaper *this, struc
   char v15; // r14
   unsigned __int16 *v16; // [rsp+20h] [rbp-30h] BYREF
   struct IShellItemArray *v17; // [rsp+28h] [rbp-28h] BYREF
-  __int64 v18; // [rsp+30h] [rbp-20h] BYREF
+  IUnknown v18; // [rsp+30h] [rbp-20h] BYREF
   int pv; // [rsp+38h] [rbp-18h] BYREF
 
   pv = 0;
@@ -93,16 +93,17 @@ LABEL_7:
         {
           while ( 1 )
           {
-            v18 = 0LL;
+            v18.lpVtbl = 0LL;
             v16 = 0LL;
-            v6 = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, __int64 *))v8->lpVtbl->GetItemAt)(
+            v6 = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, IUnknown *))v8->lpVtbl->GetItemAt)(
                    v8,
                    (unsigned int)v14,
                    &v18);
             if ( v6 >= 0 )
             {
-              v6 = (*(__int64 (__fastcall **)(__int64, __int64, unsigned __int16 **))(*(_QWORD *)v18 + 40LL))(
-                     v18,
+              v6 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, __int64, unsigned __int16 **))v18.lpVtbl->QueryInterface
+                    + 5))(
+                     v18.lpVtbl,
                      2147844096LL,
                      &v16);
               if ( v6 < 0 )

@@ -22,7 +22,7 @@ _OWORD *__fastcall IppFillIpHeaderForFastSend(
         char a12,
         unsigned int a13,
         int a14,
-        __int64 a15,
+        PNET_BUFFER_LIST a15,
         __int64 a16)
 {
   __int16 v16; // cx
@@ -100,7 +100,7 @@ _OWORD *__fastcall IppFillIpHeaderForFastSend(
     {
       if ( TcpipGlobalDisableRandomFlowLabel )
       {
-        a10 = *(_DWORD *)(a15 + 208);
+        a10 = (unsigned int)a15->NetBufferListInfo[8];
       }
     }
     else

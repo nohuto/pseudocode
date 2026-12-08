@@ -21,7 +21,7 @@
 
 __int64 __fastcall DxgkOpenAdapterFromLuidImpl(struct _D3DKMT_OPENADAPTERFROMLUID *a1, char a2, __int64 a3)
 {
-  struct _D3DKMT_OPENADAPTERFROMLUID *v5; // rdx
+  const volatile void *v5; // rdx
   struct DXGPROCESS *Current; // rax
   struct DXGPROCESS *v7; // rdi
   __int64 v8; // rax
@@ -75,7 +75,7 @@ __int64 __fastcall DxgkOpenAdapterFromLuidImpl(struct _D3DKMT_OPENADAPTERFROMLUI
     v5 = a1;
     if ( (unsigned __int64)a1 >= MmUserProbeAddress )
     {
-      v5 = (struct _D3DKMT_OPENADAPTERFROMLUID *)MmUserProbeAddress;
+      v5 = (const volatile void *)MmUserProbeAddress;
     }
     RtlCopyVolatileMemory(&Destination, v5, 0xCuLL);
   }

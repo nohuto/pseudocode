@@ -56,7 +56,7 @@ __int64 __fastcall CConflictResolutionDlg::_InitItems(CConflictResolutionDlg *th
               v3 = 1;
             }
           }
-          FreeConfirmConflictItem((__int64 *)&v9);
+          FreeConfirmConflictItem(&v9);
         }
         ++v6;
       }

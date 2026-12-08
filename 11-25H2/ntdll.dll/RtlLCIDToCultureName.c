@@ -85,7 +85,7 @@ BOOLEAN RtlLCIDToCultureName(LCID Lcid, PUNICODE_STRING String)
   v8 = (__int64)g_RegInfo;
   if ( g_RegInfo )
   {
-    if ( (int)RtlpMuiRegGetInstalledLanguageIndexByLangId(g_RegInfo, (unsigned __int16)v7, 0LL, &v30) >= 0 )
+    if ( (int)RtlpMuiRegGetInstalledLanguageIndexByLangId((__int64)g_RegInfo, v7, 0, &v30) >= 0 )
     {
       v2 = g_RegInfo;
       v8 = 28LL * v30;

@@ -61,7 +61,7 @@ void __fastcall ndisOpenAdapterLegacyProtocol(
   struct _NDIS_OPEN_BLOCK *OpenBlock; // rdi
   struct _NDIS_MINIPORT_BLOCK *v15; // rbx
   char v16; // r12
-  UNICODE_STRING *v17; // r15
+  struct _UNICODE_STRING *v17; // r15
   struct _UNICODE_STRING *v18; // r14
   __int64 MediaType; // r8
   char v20; // r15
@@ -97,7 +97,7 @@ void __fastcall ndisOpenAdapterLegacyProtocol(
   int v50; // [rsp+A4h] [rbp-5Ch]
   struct _UNICODE_STRING *v51; // [rsp+A8h] [rbp-58h]
   void *v52; // [rsp+B0h] [rbp-50h]
-  UNICODE_STRING *v53; // [rsp+B8h] [rbp-48h]
+  struct _UNICODE_STRING *v53; // [rsp+B8h] [rbp-48h]
   char v54[224]; // [rsp+C0h] [rbp-40h] BYREF
   char v55; // [rsp+1B0h] [rbp+B0h]
 
@@ -160,9 +160,9 @@ void __fastcall ndisOpenAdapterLegacyProtocol(
       v53 = v17;
       Ndis::BindEngine::BeginPolicyUpdates(&v42->BindEngine);
       DynamicBinding = (struct NDIS_BIND_PROTOCOL_LINK *)Ndis::BindStack::CreateDynamicBinding(
-                                                           (__int64)&v15->Bindings,
+                                                           &v15->Bindings,
                                                            (__int64 *)&v18[51].Buffer,
-                                                           (__int64)v15,
+                                                           v15,
                                                            UnsolicitedOpen);
       if ( DynamicBinding )
       {

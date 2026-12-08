@@ -26,7 +26,7 @@ __int64 *__fastcall winrt::Windows::Foundation::IUnknown::operator=(__int64 *a1,
   {
     if ( *a1 )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(a1);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)a1);
     }
     v4 = *a2;
     *a1 = *a2;

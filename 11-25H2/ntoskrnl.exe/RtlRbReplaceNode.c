@@ -6,13 +6,13 @@
  *     <none>
  */
 
-_QWORD *__fastcall RtlRbReplaceNode(unsigned __int64 a1, __int64 a2, unsigned __int64 a3)
+_QWORD *__fastcall RtlRbReplaceNode(PRTL_RB_TREE a1, __int64 a2, unsigned __int64 a3)
 {
-  unsigned __int64 v4; // r11
+  _RTL_BALANCED_NODE *v4; // r11
   __int64 v5; // rcx
   _QWORD *result; // rax
-  __int64 v7; // rax
-  __int64 v8; // rcx
+  _RTL_BALANCED_NODE *Min; // rax
+  unsigned __int64 v8; // rcx
   unsigned __int64 v9; // rcx
 
   v4 = 0LL;
@@ -24,37 +24,37 @@ _QWORD *__fastcall RtlRbReplaceNode(unsigned __int64 a1, __int64 a2, unsigned __
   }
   else
   {
-    v7 = *(_QWORD *)(a1 + 8);
-    if ( (v7 & 1) != 0 )
+    Min = a1->Min;
+    if ( ((unsigned __int8)Min & 1) != 0 )
     {
-      if ( v7 == 1 )
+      if ( Min == (_RTL_BALANCED_NODE *)1 )
       {
         v8 = 0LL;
       }
       else
       {
-        v8 = v7 ^ (a1 | 1);
+        v8 = (unsigned __int64)Min ^ ((unsigned __int64)a1 | 1);
       }
     }
     else
     {
-      v8 = *(_QWORD *)(a1 + 8);
+      v8 = (unsigned __int64)a1->Min;
     }
     if ( v8 == a2 )
     {
-      if ( (v7 & 1) != 0 )
+      if ( ((unsigned __int8)Min & 1) != 0 )
       {
         v9 = 0LL;
         if ( a3 )
         {
-          v9 = a3 ^ a1;
+          v9 = a3 ^ (unsigned __int64)a1;
         }
-        *(_QWORD *)(a1 + 8) = v9;
-        *(_BYTE *)(a1 + 8) = v9 | 1;
+        a1->Min = (_RTL_BALANCED_NODE *)v9;
+        a1->0 = ($7D93978C745EB1C2D28075BAF55422B4)(v9 | 1);
       }
       else
       {
-        *(_QWORD *)(a1 + 8) = a3;
+        a1->Min = (_RTL_BALANCED_NODE *)a3;
       }
     }
   }
@@ -75,18 +75,18 @@ _QWORD *__fastcall RtlRbReplaceNode(unsigned __int64 a1, __int64 a2, unsigned __
       result[1] = a3;
     }
   }
-  else if ( (*(_BYTE *)(a1 + 8) & 1) != 0 )
+  else if ( (*(_BYTE *)&a1->0 & 1) != 0 )
   {
-    result = (_QWORD *)(a3 ^ a1);
+    result = (_QWORD *)(a3 ^ (unsigned __int64)a1);
     if ( a3 )
     {
-      v4 = a3 ^ a1;
+      v4 = (_RTL_BALANCED_NODE *)(a3 ^ (unsigned __int64)a1);
     }
-    *(_QWORD *)a1 = v4;
+    a1->Root = v4;
   }
   else
   {
-    *(_QWORD *)a1 = a3;
+    a1->Root = (_RTL_BALANCED_NODE *)a3;
   }
   return result;
 }

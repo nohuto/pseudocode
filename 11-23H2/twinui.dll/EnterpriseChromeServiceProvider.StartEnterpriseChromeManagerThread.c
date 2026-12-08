@@ -34,7 +34,7 @@ __int64 __fastcall EnterpriseChromeServiceProvider::StartEnterpriseChromeManager
   char *v15; // rcx
   IUnknown *v17; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
-  int v19; // [rsp+68h] [rbp+38h] BYREF
+  _FILETIME v19; // [rsp+68h] [rbp+38h] BYREF
   IUnknown *v20; // [rsp+70h] [rbp+40h] BYREF
   EnterpriseChromeServiceProvider::INIT_THREAD_DATA *v21; // [rsp+78h] [rbp+48h] BYREF
 
@@ -68,7 +68,7 @@ LABEL_26:
     return LastError;
   }
   v7 = (IUnknown *)*((_QWORD *)this + 19);
-  v19 = 2;
+  v19.dwLowDateTime = 2;
   v20 = v7;
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(v3);
   v8 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -85,7 +85,7 @@ LABEL_8:
     goto LABEL_9;
   }
   v9 = (IUnknown *)*((_QWORD *)this + 20);
-  v19 = 2;
+  v19.dwLowDateTime = 2;
   v20 = v9;
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(v3 + 2);
   v8 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -104,7 +104,7 @@ LABEL_8:
   {
     (*(void (__fastcall **)(char *))(*((_QWORD *)this + 11) + 8LL))((char *)this + 88);
   }
-  v19 = 2;
+  v19.dwLowDateTime = 2;
   v17 = (IUnknown *)((char *)this + 88);
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(v3 + 1);
   v10 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -145,7 +145,11 @@ LABEL_24:
   }
   v3[3] = (__int64)EventW;
   v21 = 0LL;
-  if ( !SHCreateThread(EnterpriseChromeServiceProvider::s_EnterpriseChromeManagerThreadProc, v3, 8u, 0LL) )
+  if ( !SHCreateThread(
+          (LPTHREAD_START_ROUTINE)EnterpriseChromeServiceProvider::s_EnterpriseChromeManagerThreadProc,
+          v3,
+          8u,
+          0LL) )
   {
     v15 = (char *)*((_QWORD *)this + 29);
     *((_QWORD *)this + 29) = 0LL;

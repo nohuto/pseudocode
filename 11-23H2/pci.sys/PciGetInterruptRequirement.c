@@ -34,7 +34,7 @@ __int64 __fastcall PciGetInterruptRequirement(__int64 a1, __int64 a2)
   v18 = 0;
   if ( v2 && *(_BYTE *)(a1 + 42) == 1 && (*(_BYTE *)(a1 + 43) & 5) != 5 )
   {
-    NullResourceRequirement((_WORD *)a2);
+    NullResourceRequirement((_IO_RESOURCE_DESCRIPTOR *)a2);
     return 0LL;
   }
   if ( *(_BYTE *)(a1 + 49) )
@@ -55,7 +55,7 @@ __int64 __fastcall PciGetInterruptRequirement(__int64 a1, __int64 a2)
   }
   else
   {
-    NullResourceRequirement((_WORD *)a2);
+    NullResourceRequirement((_IO_RESOURCE_DESCRIPTOR *)a2);
   }
   v6 = *(_QWORD *)(*(_QWORD *)(a1 + 144) + 144LL);
   v7 = (_DWORD *)(v6 + 920);

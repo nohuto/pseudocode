@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CAPOEndpointNotifi
   if ( v4 )
   {
     v6 = (__int64 *)CAPOEndpointNotificationsHandler::CAPOEndpointNotificationsHandler((CAPOEndpointNotificationsHandler *)v4);
-    wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=(v6 + 5, *a2);
+    wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::operator=(v6 + 5, (struct IMMDevice *)*a2);
     if ( v6 )
     {
       (*(void (__fastcall **)(__int64 *))(*v6 + 8))(v6);

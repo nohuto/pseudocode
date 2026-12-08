@@ -11,7 +11,7 @@
 int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierModifierKeyOptions2__()
 {
   std::wstring::wstring(
-    (__int64)&unk_1803A4340,
+    (__int64)byte_1803A4340,
     (__int64)L"SystemSettings_Accessibility_Magnifier_ModifierKey_CtrlAlt2");
   dword_1803A4360 = 1;
   byte_1803A4364 = 1;
@@ -26,5 +26,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierModifierKeyO
     (__int64)L"SystemSettings_Accessibility_Magnifier_ModifierKey_CapsInsert");
   dword_1803A43D8 = 6;
   byte_1803A43DC = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierModifierKeyOptions2__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierModifierKeyOptions2__);
 }

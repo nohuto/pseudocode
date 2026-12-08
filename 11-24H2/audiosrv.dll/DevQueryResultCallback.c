@@ -13,17 +13,17 @@ void __fastcall DevQueryResultCallback(struct HDEVQUERY__ *a1, _DWORD *a2, const
   __int64 **v5; // rdi
   __int64 *v6; // rax
   __int64 **v7; // rcx
-  LPVOID v8; // [rsp+38h] [rbp+10h] BYREF
+  IMMDevice v8; // [rsp+38h] [rbp+10h] BYREF
 
   v3 = *(unsigned int *)a3;
-  v8 = 0LL;
+  v8.lpVtbl = 0LL;
   if ( (_DWORD)v3 )
   {
     if ( (_DWORD)v3 == 1 && *((_DWORD *)a3 + 2) == 1 )
     {
       if ( (int)_AllocString<CTCoAllocPolicy>(v3, (__int64)a2, a3[2], &v8) < 0 )
       {
-        CoTaskMemFree(v8);
+        CoTaskMemFree(v8.lpVtbl);
         return;
       }
       v5 = *(__int64 ***)a2;

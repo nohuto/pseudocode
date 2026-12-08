@@ -28,7 +28,7 @@ __int64 __fastcall SettingsCopier::CopyATSettings(SettingsCopier *this, HKEY *a2
   void *v14; // rbx
   LSTATUS v15; // eax
   void *v16; // rcx
-  _QWORD *v17; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v17; // rcx
   USHORT v18; // dx
   int v19; // r9d
   DWORD lpData; // [rsp+20h] [rbp-E0h]
@@ -80,7 +80,8 @@ __int64 __fastcall SettingsCopier::CopyATSettings(SettingsCopier *this, HKEY *a2
       if ( RegKeyValue == 1 )
       {
         v17 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) == 0 )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0 )
         {
           goto LABEL_29;
         }
@@ -91,23 +92,25 @@ __int64 __fastcall SettingsCopier::CopyATSettings(SettingsCopier *this, HKEY *a2
       if ( RegKeyValue < 0 )
       {
         v17 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
         {
           goto LABEL_29;
         }
         v18 = 11;
         v19 = RegKeyValue;
 LABEL_28:
-        WPP_SF_D(v17[2], v18, &WPP_52f2c25973ba3ab773056b23ddbc5b5b_Traceguids, v19);
+        WPP_SF_D(v17->Logger, v18, &WPP_52f2c25973ba3ab773056b23ddbc5b5b_Traceguids, v19);
 LABEL_29:
         v16 = Block;
         goto LABEL_30;
       }
       if ( !(unsigned int)CATUtils::IsInteractiveUser() && IsBlockedCopyValue((__int64)ValueName) )
       {
-        if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
         {
-          WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, &WPP_52f2c25973ba3ab773056b23ddbc5b5b_Traceguids, v12);
+          WPP_SF_D(WPP_GLOBAL_Control->Logger, 0xCu, &WPP_52f2c25973ba3ab773056b23ddbc5b5b_Traceguids, v12);
         }
         v13 = Block;
         goto LABEL_16;
@@ -126,9 +129,9 @@ LABEL_16:
         goto LABEL_31;
       }
     }
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, &WPP_52f2c25973ba3ab773056b23ddbc5b5b_Traceguids, v15);
+      WPP_SF_D(WPP_GLOBAL_Control->Logger, 0xDu, &WPP_52f2c25973ba3ab773056b23ddbc5b5b_Traceguids, v15);
     }
     v16 = v14;
 LABEL_30:

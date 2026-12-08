@@ -8,7 +8,7 @@
 
 __int64 __fastcall Microsoft::BamoImpl::ConnectionIndirector::QueryInterface(
         Microsoft::BamoImpl::ConnectionIndirector *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   return Microsoft::BamoImpl::Util::QueryInterface<Microsoft::BamoImpl::ConnectionIndirector,IMessageConversationHost,IMessageConversationBouncer>(

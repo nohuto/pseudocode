@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CFileSavePickerAct
   int v12; // ebx
   __int64 v13; // rdi
   __int64 v14; // rsi
-  _DWORD *v15; // rcx
+  GUID *v15; // rcx
   _DWORD *v16; // rdx
   CFileSavePickerActivatedEventArgs *v18; // [rsp+30h] [rbp-28h] BYREF
   CFileSavePickerActivatedEventArgs *v19; // [rsp+38h] [rbp-20h] BYREF

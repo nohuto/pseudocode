@@ -22,7 +22,7 @@ __int64 __fastcall CreateIconFromImagePathWithWIC(
         HICON *a5)
 {
   HICON *v5; // rsi
-  struct IWICImagingFactory *v8; // rcx
+  HICON *v8; // rcx
   int Instance_0; // ebx
   __int64 v10; // r9
   struct IWICBitmapDecoder *ppv; // [rsp+20h] [rbp-30h]
@@ -33,8 +33,8 @@ __int64 __fastcall CreateIconFromImagePathWithWIC(
 
   v5 = a5;
   *a5 = 0LL;
-  ATL::CComPtr<IWICImagingFactory>::CComPtr<IWICImagingFactory>(&a5, (__int64)a1);
-  v8 = (struct IWICImagingFactory *)a5;
+  ATL::CComPtr<IWICImagingFactory>::CComPtr<IWICImagingFactory>(&a5, a1);
+  v8 = a5;
   if ( !a5 )
   {
     Instance_0 = CoCreateInstance_0(
@@ -47,10 +47,10 @@ __int64 __fastcall CreateIconFromImagePathWithWIC(
     {
       goto LABEL_11;
     }
-    v8 = (struct IWICImagingFactory *)a5;
+    v8 = a5;
   }
   v15 = 0LL;
-  Instance_0 = LoadImageWithWIC(v8, (__int64)a2, 2, &v15, ppv);
+  Instance_0 = LoadImageWithWIC((struct IWICImagingFactory *)v8, (__int64)a2, 2, &v15, ppv);
   if ( Instance_0 >= 0 )
   {
     v14 = 0LL;

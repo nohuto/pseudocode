@@ -112,9 +112,9 @@ void __fastcall CApplicationManager::OnApplicationInteractivityChanged(
   lpCriticalSection = (_RTL_CRITICAL_SECTION *)((char *)this + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 32));
   v56 = v4;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v5 = L"INTERACTIVE";
     if ( !*((_DWORD *)v2 + 52) )
@@ -122,7 +122,7 @@ void __fastcall CApplicationManager::OnApplicationInteractivityChanged(
       v5 = (const wchar_t *)L"NOT_INTERACTIVE";
     }
     WPP_SF_SS(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x2Du,
       &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids,
       *((const wchar_t **)v2 + 3),
@@ -201,9 +201,9 @@ LABEL_84:
       }
       PLMExemptionStatus = CApplicationManager::GetPLMExemptionStatus((__int64)this, v14, SoundLevel);
       v63 = PLMExemptionStatus;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
         v19 = L"(override)";
         if ( !*(_DWORD *)(v14 + 640) )
@@ -254,9 +254,9 @@ LABEL_84:
           }
           else
           {
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
               v33 = SoundLevelToString(v17);
               WPP_SF_SS(
@@ -294,11 +294,11 @@ LABEL_84:
             v59 = v14 + 224;
             *(_DWORD *)(v14 + 272) = 1;
             v53 = 0LL;
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
-              WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids);
+              WPP_SF_(WPP_GLOBAL_Control->Logger, 0x14u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids);
             }
             v53 = -4400000LL;
             (*(void (__fastcall **)(struct CAudioThreadPool *, _QWORD, __int64 *, _QWORD, _DWORD))(*(_QWORD *)ThreadPool

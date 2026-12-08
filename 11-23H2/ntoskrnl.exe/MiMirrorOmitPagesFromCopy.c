@@ -67,7 +67,7 @@ LABEL_12:
 LABEL_13:
   if ( *(_QWORD *)(a1 + 24) )
   {
-    RtlClearBitsEx((__int64)xmmword_140C67F50, v6, v3);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)xmmword_140C67F50, v6, v3);
   }
   result = *(unsigned int *)(a1 + 32);
   if ( (result & 0x20) != 0 && v3 )

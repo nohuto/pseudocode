@@ -106,7 +106,7 @@ void __fastcall PaintBatch::ProcessBatch(PaintBatch *this)
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x147,
-        (unsigned int)"shell\\shell32\\unicpp\\wallpaper2.cpp",
+        (__int64)"shell\\shell32\\unicpp\\wallpaper2.cpp",
         v10);
       v2 = v12;
       goto LABEL_16;

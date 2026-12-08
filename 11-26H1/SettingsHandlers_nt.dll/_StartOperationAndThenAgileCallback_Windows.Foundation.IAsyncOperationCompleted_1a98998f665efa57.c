@@ -17,7 +17,7 @@ _QWORD *__fastcall StartOperationAndThenAgileCallback_Windows::Foundation::IAsyn
   *a1 = off_1802AE548;
   a1[1] = `StartOperationAndThenAgileCallback<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *>,_lambda_0dc6baa33f49437edd95023d912a795a_>'::`2'::FTMEventDelegate::`vftable';
   a1[6] = *a2;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a1 + 6);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)a1 + 6);
   a1[7] = a2[1];
   a1[8] = 0LL;
   a1[9] = 0LL;

@@ -53,8 +53,8 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlAllUpVi
   ApplicationViewHelpers *v18; // [rsp+40h] [rbp-49h] BYREF
   LPVOID pv[3]; // [rsp+48h] [rbp-41h] BYREF
   _BYTE v20[64]; // [rsp+60h] [rbp-29h] BYREF
-  __int128 v21; // [rsp+A0h] [rbp+17h] BYREF
-  __int128 v22; // [rsp+B0h] [rbp+27h] BYREF
+  struct tagRECT v21; // [rsp+A0h] [rbp+17h] BYREF
+  struct tagRECT v22; // [rsp+B0h] [rbp+27h] BYREF
 
   v4 = 0;
   LODWORD(v14) = 0;

@@ -10,10 +10,10 @@
  *     std::vector__TranscodeCache::Prune_::_2_::Entry_std::allocator__TranscodeCache::Prune_::_2_::Entry___::_Emplace_one_at_back__TranscodeCache::Prune_::_2_::Entry_const_&_
  */
 
-int __fastcall lambda_77eb7b8d6fc4007bf6c1f46dfee1211c_::operator()(__int64 a1, __int64 a2)
+int __fastcall lambda_77eb7b8d6fc4007bf6c1f46dfee1211c_::operator()(__int64 a1, _WIN32_FIND_DATAW *a2)
 {
   __int64 v2; // rsi
-  WCHAR *v3; // r14
+  WCHAR *cFileName; // r14
   unsigned __int64 v4; // rbx
   PWSTR v7; // rax
   char v8; // r15
@@ -21,17 +21,17 @@ int __fastcall lambda_77eb7b8d6fc4007bf6c1f46dfee1211c_::operator()(__int64 a1, 
   unsigned __int64 v10; // rsi
   _QWORD *v11; // rcx
   WCHAR pszPathOut[80]; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v14; // [rsp+C0h] [rbp-40h]
+  FILETIME ftLastWriteTime; // [rsp+C0h] [rbp-40h]
   WCHAR pszFirst[264]; // [rsp+230h] [rbp+130h] BYREF
 
   v2 = -1LL;
-  v3 = (WCHAR *)(a2 + 44);
+  cFileName = a2->cFileName;
   v4 = -1LL;
   do
   {
     ++v4;
   }
-  while ( v3[v4] );
+  while ( cFileName[v4] );
   if ( v4 <= 9 )
   {
     if ( v4 <= 5 )
@@ -39,22 +39,22 @@ int __fastcall lambda_77eb7b8d6fc4007bf6c1f46dfee1211c_::operator()(__int64 a1, 
       goto LABEL_10;
     }
   }
-  else if ( !(unsigned int)_o__wcsicmp(a2 + 26 + 2 * v4, (__int64)L".meta.tmp") )
+  else if ( !(unsigned int)_o__wcsicmp((__int64)&a2->ftLastWriteTime.dwHighDateTime + 2 * v4 + 2, (__int64)L".meta.tmp") )
   {
 LABEL_5:
-    LODWORD(v7) = PathCchCombine(pszPathOut, 0x104uLL, **(PCWSTR **)a1, v3);
+    LODWORD(v7) = PathCchCombine(pszPathOut, 0x104uLL, **(PCWSTR **)a1, cFileName);
     if ( (int)v7 >= 0 )
     {
       LODWORD(v7) = DeleteFileW(pszPathOut);
     }
     return (int)v7;
   }
-  if ( (unsigned int)_o__wcsicmp(a2 + 34 + 2 * v4, (__int64)L".meta") )
+  if ( (unsigned int)_o__wcsicmp((__int64)&a2->nFileSizeLow + 2 * v4 + 2, (__int64)L".meta") )
   {
 LABEL_10:
     v8 = 0;
     v9 = 1;
-    if ( StrStrIW(v3, L"_HDR_") )
+    if ( StrStrIW(cFileName, L"_HDR_") )
     {
       goto LABEL_12;
     }
@@ -64,7 +64,7 @@ LABEL_10:
 LABEL_11:
   v9 = 0;
 LABEL_12:
-  LODWORD(v7) = PathCchCombine(pszFirst, 0x104uLL, **(PCWSTR **)a1, v3);
+  LODWORD(v7) = PathCchCombine(pszFirst, 0x104uLL, **(PCWSTR **)a1, cFileName);
   if ( (int)v7 < 0 )
   {
     return (int)v7;
@@ -108,11 +108,11 @@ LABEL_12:
   if ( v8 )
   {
     memset_0(pszPathOut, 0, 0xA8uLL);
-    LODWORD(v7) = StringCchCopyW(pszPathOut, 0x50uLL, v3);
+    LODWORD(v7) = StringCchCopyW(pszPathOut, 0x50uLL, cFileName);
     if ( (int)v7 >= 0 )
     {
       v11 = *(_QWORD **)(a1 + 8);
-      v14 = *(_QWORD *)(a2 + 20);
+      ftLastWriteTime = a2->ftLastWriteTime;
       LODWORD(v7) = (unsigned int)std::vector__TranscodeCache::Prune_::_2_::Entry_std::allocator__TranscodeCache::Prune_::_2_::Entry___::_Emplace_one_at_back__TranscodeCache::Prune_::_2_::Entry_const___(
                                     v11,
                                     (__int64)pszPathOut);

@@ -11,14 +11,14 @@
 
 void __fastcall PsDeleteVsmEnclave(__int64 a1, _QWORD *a2)
 {
-  volatile signed __int64 *v4; // rdi
+  _EX_RUNDOWN_REF *v4; // rdi
   __int64 v5; // r11
   _QWORD *i; // r8
   __int64 v7; // [rsp+38h] [rbp+10h]
 
   if ( !*((_BYTE *)a2 + 76) )
   {
-    v4 = (volatile signed __int64 *)(a1 + 2264);
+    v4 = (_EX_RUNDOWN_REF *)(a1 + 2264);
     ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 2264), 0);
     v5 = *(_QWORD *)(a1 + 2248);
     v7 = a2[1] & (-1LL << (*(_DWORD *)(v5 + 4) & 0x1F));
@@ -42,7 +42,7 @@ void __fastcall PsDeleteVsmEnclave(__int64 a1, _QWORD *a2)
         break;
       }
     }
-    if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v4);
     }

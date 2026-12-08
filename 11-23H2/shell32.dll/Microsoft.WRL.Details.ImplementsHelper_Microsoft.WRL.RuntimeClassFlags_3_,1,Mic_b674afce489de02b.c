@@ -11,10 +11,10 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _QWORD *v4; // r8
+  __int64 *v4; // r8
   __int64 result; // rax
 
-  if ( InlineIsEqualGUID(a2, &GUID_9715007e_ea54_470a_aa65_c31cadde5c75) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_9715007e_ea54_470a_aa65_c31cadde5c75) )
   {
     goto LABEL_2;
   }

@@ -49,11 +49,11 @@ void __fastcall WLGeneric_DwmControl_Enter(struct _StateMachineCallContext *a1)
   __int64 *v30; // [rsp+B0h] [rbp+17h]
   __int64 v31; // [rsp+B8h] [rbp+1Fh]
 
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Cu, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x3Cu, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
   }
   v2 = *((_DWORD *)a1 + 12);
   v3 = *((_DWORD *)a1 + 13);
@@ -79,15 +79,11 @@ void __fastcall WLGeneric_DwmControl_Enter(struct _StateMachineCallContext *a1)
       v17 = v10;
       v11 = v10;
       if ( v10 < 0
-        && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x100000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x3Fu,
-          (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids,
-          v10);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x3Fu, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids, v10);
       }
       WLGetTSActivityId(&ActivityId);
       Context = 0LL;
@@ -138,12 +134,12 @@ void __fastcall WLGeneric_DwmControl_Enter(struct _StateMachineCallContext *a1)
         SessionProcess = DwmpCreateSessionProcess(v3);
         v17 = SessionProcess;
         if ( SessionProcess < 0
-          && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x100000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x3Du,
             (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids,
             SessionProcess);
@@ -159,15 +155,11 @@ void __fastcall WLGeneric_DwmControl_Enter(struct _StateMachineCallContext *a1)
       v8 = DwmpTerminateSessionProcess(v3);
       v17 = v8;
       if ( v8 < 0
-        && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x100000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x3Eu,
-          (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids,
-          v8);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x3Eu, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids, v8);
       }
       WinlogonProvider::DwmpTerminateSessionProcess<long &>(&v17);
       WLEventWrite(&WLEvt_DwmpTerminateSessionProcess_Stop);

@@ -14,13 +14,13 @@ bool __fastcall TabletModePositioner::IsWindowStateStale(
         int *a3,
         int a4)
 {
-  char v6; // si
+  bool v6; // si
   HWND WindowForView; // rax
   HWND v8; // rdi
   int v9; // ebx
   BOOL v10; // eax
-  int v11; // eax
-  _DWORD v13[4]; // [rsp+20h] [rbp-48h] BYREF
+  LONG v11; // eax
+  struct tagRECT v13; // [rsp+20h] [rbp-48h] BYREF
   tagRECT Rect; // [rsp+30h] [rbp-38h] BYREF
 
   v6 = 1;
@@ -45,11 +45,11 @@ bool __fastcall TabletModePositioner::IsWindowStateStale(
     Rect = 0LL;
     GetWindowRect(v8, &Rect);
     v11 = *a3;
-    v13[1] = a3[1];
-    v13[2] = a3[2];
-    v13[3] = a3[3];
-    v13[0] = v11;
-    return !Geometry::operator==(&Rect, v13);
+    v13.top = a3[1];
+    v13.right = a3[2];
+    v13.bottom = a3[3];
+    v13.left = v11;
+    return !Geometry::operator==(&Rect, &v13);
   }
   return v6;
 }

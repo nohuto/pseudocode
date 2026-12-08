@@ -35,7 +35,7 @@ __int64 __fastcall CmpParseKey(
         _QWORD *a11)
 {
   struct _ACCESS_STATE *v12; // rbx
-  __int64 v13; // r15
+  __int64 *v13; // r15
   struct _PRIVILEGE_SET *v14; // r14
   __m128i v15; // xmm0
   POBJECT_TYPE *v16; // r10
@@ -69,7 +69,7 @@ __int64 __fastcall CmpParseKey(
   __int64 v45; // [rsp+28h] [rbp-D8h]
   __m128i v46; // [rsp+50h] [rbp-B0h] BYREF
   _QWORD v47[2]; // [rsp+60h] [rbp-A0h] BYREF
-  PVOID v48; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v48; // [rsp+70h] [rbp-90h] BYREF
   __int128 v49; // [rsp+78h] [rbp-88h] BYREF
   ULONG *p_Control; // [rsp+88h] [rbp-78h]
   __int128 v51; // [rsp+90h] [rbp-70h] BYREF
@@ -106,7 +106,7 @@ __int64 __fastcall CmpParseKey(
   v46 = 0LL;
   v71 = 0LL;
   CmpInitializeThreadInfo((__int64)&v72);
-  v13 = (__int64)a11;
+  v13 = a11;
   v14 = ReturnedSiloContext;
   v73 = 0;
   v15 = *a7;
@@ -150,7 +150,7 @@ __int64 __fastcall CmpParseKey(
         }
       }
     }
-    v13 = (__int64)a11;
+    v13 = a11;
     v12 = v75;
   }
   v18 = v46.m128i_i16[0];
@@ -295,7 +295,7 @@ LABEL_9:
       while ( 1 )
       {
         v71 = v46;
-        v28 = CmpDoParseKey(a1, v27, v76, a5, v23, &v71, (__int64)v14, a9, &v48);
+        v28 = CmpDoParseKey(a1, v27, v76, a5, v23, &v71, (__int64)v14, a9, (PVOID *)&v48);
         v26 = v28;
         if ( v28 != 259 )
         {
@@ -327,14 +327,14 @@ LABEL_9:
     v21 = *(_DWORD *)(v17 + 4) & *(_DWORD *)(a1 + 96);
     if ( v28 >= 0 )
     {
-      *(_QWORD *)v13 = v48;
+      *v13 = v48;
       v48 = 0LL;
     }
 LABEL_27:
     if ( v73 )
     {
       v30 = v75;
-      v31 = *(_QWORD *)v13;
+      v31 = *v13;
       PreviouslyGrantedAccess = v75->PreviouslyGrantedAccess;
       HIDWORD(v65) = PreviouslyGrantedAccess;
       if ( (v14->PrivilegeCount & 1) != 0 )
@@ -347,9 +347,9 @@ LABEL_35:
             v30->PreviouslyGrantedAccess = PreviouslyGrantedAccess;
             v30->RemainingDesiredAccess = v30->OriginalDesiredAccess & ~(PreviouslyGrantedAccess | 0x2000000);
           }
-          if ( *(_QWORD *)v13 )
+          if ( *v13 )
           {
-            *(_DWORD *)(*(_QWORD *)v13 + 96LL) = DWORD2(v49);
+            *(_DWORD *)(*v13 + 96) = DWORD2(v49);
           }
           goto LABEL_40;
         }

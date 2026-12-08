@@ -25,33 +25,32 @@ __int64 __fastcall CWin32ApplicationView::SizeConstraintsQueried(
   unsigned int v10; // ebx
   __int64 *ViewManager; // rax
   __int64 v13; // rcx
-  __int128 v14; // [rsp+20h] [rbp-20h] BYREF
-  _DWORD v15[4]; // [rsp+30h] [rbp-10h] BYREF
+  int v14; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v15; // [rsp+24h] [rbp-1Ch]
+  int v16; // [rsp+2Ch] [rbp-14h]
+  _DWORD v17[4]; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
-  struct tagSIZE v17; // [rsp+80h] [rbp+40h] BYREF
-  struct tagSIZE v18; // [rsp+88h] [rbp+48h]
+  struct tagSIZE v19; // [rsp+80h] [rbp+40h] BYREF
+  struct tagSIZE v20; // [rsp+88h] [rbp+48h]
 
-  v18 = a4;
-  v17 = a3;
+  v20 = a4;
+  v19 = a3;
   cx = a4.cx;
   v5 = a3.cx;
   v7 = (CWin32ApplicationView *)((char *)this - 160);
   v8 = (RTL_SRWLOCK *)((char *)this - 112);
   AcquireSRWLockExclusive(v8);
-  (*(void (__fastcall **)(_QWORD *, __int128 *, _QWORD))(**((_QWORD **)v7 + 28) + 24LL))(
-    *((_QWORD **)v7 + 28),
-    &v14,
-    a2);
-  v15[0] = v5;
-  v15[1] = v17.cy;
-  v15[2] = cx;
-  v15[3] = v18.cy;
-  if ( v14 != __PAIR128__(__PAIR64__(v18.cy, cx), __PAIR64__(v17.cy, v5)) )
+  (*(void (__fastcall **)(_QWORD *, int *, _QWORD))(**((_QWORD **)v7 + 28) + 24LL))(*((_QWORD **)v7 + 28), &v14, a2);
+  v17[0] = v5;
+  v17[1] = v19.cy;
+  v17[2] = cx;
+  v17[3] = v20.cy;
+  if ( v14 != v5 || v15 != __PAIR64__(cx, v19.cy) || v16 != v20.cy )
   {
     v9 = (*(__int64 (__fastcall **)(_QWORD *, _QWORD, _DWORD *))(**((_QWORD **)v7 + 28) + 32LL))(
            *((_QWORD **)v7 + 28),
            a2,
-           v15);
+           v17);
     v10 = v9;
     if ( v9 < 0 )
     {
@@ -71,12 +70,12 @@ __int64 __fastcall CWin32ApplicationView::SizeConstraintsQueried(
         (const char *)v10);
       return v10;
     }
-    ViewManager = ApplicationViewManagement::CGlobals::GetViewManager((__int64 *)&v17);
+    ViewManager = ApplicationViewManagement::CGlobals::GetViewManager((__int64 *)&v19);
     CApplicationViewManager::RaiseApplicationViewChanged((RTL_SRWLOCK *)(*ViewManager + 136), v7, 0xFu, 0LL);
-    v13 = (__int64)v17;
-    if ( v17 )
+    v13 = (__int64)v19;
+    if ( v19 )
     {
-      v17 = 0LL;
+      v19 = 0LL;
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::ChainInterfaces<IApplicationViewCollectionManagement,IApplicationViewCollection,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IApplicationViewCollectionTestHook,IApplicationViewSwitcher,IApplicationViewFlashingNotification,IWindowManagementConstraintsEvents,IImmersiveApplicationNotification,IEnterpriseIdChangeNotification,IApplicationViewStateControl>>::Release(v13);
     }
   }

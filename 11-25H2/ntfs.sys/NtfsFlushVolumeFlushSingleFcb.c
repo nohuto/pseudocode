@@ -51,15 +51,15 @@ void __fastcall NtfsFlushVolumeFlushSingleFcb(
   int v18; // edx
   __int64 v19; // rax
   _QWORD *v20; // rcx
-  _QWORD *v21; // rax
+  __int64 v21; // rax
   volatile signed __int32 *v22; // r14
-  unsigned __int8 v23; // cl
+  char v23; // cl
   __int64 v24; // r14
   int v25; // edx
   unsigned __int8 v26; // al
   __int64 v27; // r12
   int v28; // ecx
-  _BYTE *v29; // rcx
+  char *v29; // rcx
   char v30; // al
   __int64 v31; // rax
   __int64 v32; // rdx
@@ -262,14 +262,14 @@ LABEL_187:
         if ( v19 )
         {
           v20 = *(_QWORD **)(v19 + 168);
-          v21 = (_QWORD *)(v72 + 64);
+          v21 = v72 + 64;
         }
         else
         {
-          v21 = (_QWORD *)(a3 + 64);
+          v21 = a3 + 64;
           v20 = *(_QWORD **)(a3 + 64);
         }
-        if ( v20 == v21 )
+        if ( v20 == (_QWORD *)v21 )
         {
           *((_QWORD *)&v64 + 1) = 0LL;
           goto LABEL_51;
@@ -283,7 +283,7 @@ LABEL_187:
         if ( *((_DWORD *)v22 + 64) == 32 )
         {
           v36 = *v20;
-          if ( (_QWORD *)*v20 != v21 )
+          if ( *v20 != v21 )
           {
             v37 = v36 == 168;
             v38 = (volatile signed __int32 *)(v36 - 168);

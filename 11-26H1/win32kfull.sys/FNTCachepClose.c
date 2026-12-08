@@ -19,7 +19,7 @@ void __fastcall FNTCachepClose(__int64 a1, __int64 a2)
   __int64 v7; // rdx
   __int64 v8; // rcx
 
-  v2 = *(_QWORD *)(W32GetSessionState(a1, a2) + 96);
+  v2 = *(_QWORD *)(W32GetSessionState(a1) + 96);
   v3 = *(_DWORD *)(v2 + 19584);
   if ( (v3 & 3) != 0 )
   {

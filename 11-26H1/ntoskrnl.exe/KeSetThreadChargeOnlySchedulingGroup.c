@@ -17,9 +17,9 @@
  *     KiUpdateTotalCyclesCurrentThread
  */
 
-char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
+char __fastcall KeSetThreadChargeOnlySchedulingGroup(struct _KTHREAD *a1, __int64 a2)
 {
-  __int64 v2; // r15
+  _KSCHEDULING_GROUP *v2; // r15
   unsigned __int8 CurrentIrql; // r14
   struct _KPRCB *CurrentPrcb; // r12
   struct _KPRCB *v6; // rcx
@@ -27,16 +27,15 @@ char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
   unsigned int v8; // esi
   char v9; // di
   unsigned __int64 v10; // rcx
-  __int64 v11; // rdx
-  signed __int32 v13; // eax
-  signed __int32 v14; // ett
-  __int128 v15; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v16; // [rsp+30h] [rbp-20h]
-  __int64 v17; // [rsp+40h] [rbp-10h]
-  _QWORD *v18; // [rsp+80h] [rbp+30h] BYREF
+  signed __int32 v12; // eax
+  signed __int32 v13; // ett
+  struct _EVENT_DATA_DESCRIPTOR v14; // [rsp+20h] [rbp-30h] BYREF
+  __int128 v15; // [rsp+30h] [rbp-20h]
+  __int64 v16; // [rsp+40h] [rbp-10h]
+  _QWORD *v17; // [rsp+80h] [rbp+30h] BYREF
 
-  v2 = a2;
-  v18 = 0LL;
+  v2 = (_KSCHEDULING_GROUP *)a2;
+  v17 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
   {
@@ -49,28 +48,28 @@ char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
   }
   CurrentPrcb = KeGetCurrentPrcb();
   _disable();
-  KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, a1, 0LL);
+  KiUpdateTotalCyclesCurrentThread(CurrentPrcb, (__int64)a1, 0LL);
   v6 = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)v6->SchedulerAssist;
   if ( SchedulerAssist )
   {
     _m_prefetchw(SchedulerAssist);
-    v13 = *SchedulerAssist;
+    v12 = *SchedulerAssist;
     do
     {
-      v14 = v13;
-      v13 = _InterlockedCompareExchange(SchedulerAssist, v13 & 0xFFDFFFFF, v13);
+      v13 = v12;
+      v12 = _InterlockedCompareExchange(SchedulerAssist, v12 & 0xFFDFFFFF, v12);
     }
-    while ( v14 != v13 );
-    if ( (v13 & 0x200000) != 0 )
+    while ( v13 != v12 );
+    if ( (v12 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v6);
+      KiRemoveSystemWorkPriorityKick((__int64)v6);
     }
   }
   _enable();
   v8 = 0;
   v9 = 1;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
@@ -85,53 +84,52 @@ char __fastcall KeSetThreadChargeOnlySchedulingGroup(__int64 a1, __int64 a2)
         _mm_pause();
       }
     }
-    while ( *(_QWORD *)(a1 + 64) );
+    while ( a1->ThreadLock );
   }
   if ( v2 )
   {
-    if ( !*(_QWORD *)(a1 + 104) && (*(_DWORD *)(a1 + 512) & 8) == 0 )
+    if ( !a1->SchedulingGroup && (a1->ThreadFlags2 & 8) == 0 )
     {
-      v15 = 0LL;
-      v17 = 0LL;
+      v14 = 0LL;
       v16 = 0LL;
-      if ( (unsigned int)KiAcquireThreadStateLockForWrite(a1, (__int64 *)&v15) == 2 )
+      v15 = 0LL;
+      if ( (unsigned int)KiAcquireThreadStateLockForWrite((__int64)a1, &v14) == 2 )
       {
-        KiActivateScb(v15, v2 + *(unsigned int *)(v15 + 216));
+        KiActivateScb((struct _KPRCB *)v14.Ptr, (struct _KSCB *)((char *)v2 + *(unsigned int *)(v14.Ptr + 216)));
       }
-      _interlockedbittestandset((volatile signed __int32 *)(a1 + 120), 9u);
-      *(_QWORD *)(a1 + 104) = v2;
-      _interlockedbittestandset((volatile signed __int32 *)a1, 0x12u);
+      _interlockedbittestandset((volatile signed __int32 *)&a1->116 + 1, 9u);
+      a1->SchedulingGroup = v2;
+      _interlockedbittestandset(&a1->Header.Lock, 0x12u);
       goto LABEL_18;
     }
 LABEL_24:
     v9 = 0;
     goto LABEL_19;
   }
-  if ( (*(_DWORD *)(a1 + 120) & 0x200) != 0 )
+  if ( (*((_DWORD *)&a1->0 + 1) & 0x200) != 0 )
   {
-    v15 = 0LL;
-    v17 = 0LL;
+    v14 = 0LL;
     v16 = 0LL;
-    KiAcquireThreadStateLockForWrite(a1, (__int64 *)&v15);
-    _interlockedbittestandreset((volatile signed __int32 *)a1, 0x12u);
-    *(_QWORD *)(a1 + 104) = 0LL;
-    _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 9u);
+    v15 = 0LL;
+    KiAcquireThreadStateLockForWrite((__int64)a1, &v14);
+    _interlockedbittestandreset(&a1->Header.Lock, 0x12u);
+    a1->SchedulingGroup = 0LL;
+    _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, 9u);
 LABEL_18:
-    KiReleaseThreadStateLock(v10, (__int64)&v15);
+    KiReleaseThreadStateLock(v10, (__int64)&v14);
     goto LABEL_19;
   }
-  if ( (*(_DWORD *)(a1 + 512) & 8) == 0 )
+  if ( (a1->ThreadFlags2 & 8) == 0 )
   {
     goto LABEL_24;
   }
-  _interlockedbittestandreset((volatile signed __int32 *)(a1 + 512), 3u);
+  _interlockedbittestandreset(&a1->ThreadFlags2, 3u);
 LABEL_19:
-  *(_QWORD *)(a1 + 64) = 0LL;
-  KiReadyDeferredReadyList(CurrentPrcb, &v18);
+  a1->ThreadLock = 0LL;
+  KiReadyDeferredReadyList(CurrentPrcb, &v17);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v11) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   return v9;

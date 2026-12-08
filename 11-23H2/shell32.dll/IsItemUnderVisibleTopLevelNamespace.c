@@ -20,7 +20,9 @@ _BOOL8 __fastcall IsItemUnderVisibleTopLevelNamespace(IUnknown *a1)
 
   v2 = 0;
   v8 = 0LL;
-  v3 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v8, v5);
+  v3 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                     (__int64)&v8,
+                     (struct _GUID *)v5);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v3);
   if ( (int)GetTopLevelNamespaceItem(a1, (struct IShellItem2 **)v3) >= 0
     && (*(unsigned int (__fastcall **)(__int64, __int64, char *))(*(_QWORD *)v8 + 48LL))(v8, 0x100000LL, &v7)

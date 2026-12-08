@@ -7,7 +7,7 @@
  *     DSA_GetItemPtr
  */
 
-__int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
+__int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, struct tagPROPVARIANT *a2)
 {
   HRESULT v4; // edi
   struct _DSA *v5; // rcx
@@ -25,7 +25,7 @@ __int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
   const PROPVARIANT *ItemPtr; // rax
   _OWORD *QuadPart; // rax
   PWSTR bstrVal; // rax
-  LPVOID v20; // xmm1_8
+  BYTE *v20; // xmm1_8
   PWSTR ppszOut; // [rsp+20h] [rbp-30h] BYREF
   __int64 v23; // [rsp+28h] [rbp-28h]
   __int128 v24; // [rsp+30h] [rbp-20h]
@@ -34,8 +34,8 @@ __int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
   _OWORD *v28; // [rsp+A8h] [rbp+58h]
 
   v4 = -2147024809;
-  *(_OWORD *)a2 = 0LL;
-  *(_QWORD *)(a2 + 16) = 0LL;
+  *(_OWORD *)&a2->vt = 0LL;
+  a2->bstrblobVal.pData = 0LL;
   if ( a1 )
   {
     v5 = *a1;
@@ -79,9 +79,9 @@ __int64 __fastcall InitPropVariantFromPropVariantDSA(HDSA *a1, __int64 a2)
             {
               if ( v16 >= v13 )
               {
-                v20 = v25;
-                *(_OWORD *)a2 = v24;
-                *(_QWORD *)(a2 + 16) = v20;
+                v20 = (BYTE *)v25;
+                *(_OWORD *)&a2->vt = v24;
+                a2->bstrblobVal.pData = v20;
                 return (unsigned int)v4;
               }
               ItemPtr = (const PROPVARIANT *)g_pfn_DSA_GetItemPtr(*a1, v14);

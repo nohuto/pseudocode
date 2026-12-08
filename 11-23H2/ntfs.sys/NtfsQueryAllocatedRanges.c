@@ -34,7 +34,7 @@ __int64 __fastcall NtfsQueryAllocatedRanges(__int64 a1, _IRP *a2)
   _QWORD *v13; // rbx
   _QWORD *v14; // rdi
   PNAMED_PIPE_CREATE_PARAMETERS Parameters; // rcx
-  __int64 *v16; // rax
+  _QWORD *p_NamedPipeType; // rax
   __int64 v17; // r14
   __int64 v18; // r12
   __int64 v19; // r15
@@ -109,7 +109,7 @@ __int64 __fastcall NtfsQueryAllocatedRanges(__int64 a1, _IRP *a2)
   *(_DWORD *)(a1 + 12) |= 1u;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v60,
                        &v81,
                        (__int64)&v58,
@@ -223,7 +223,7 @@ LABEL_11:
   Length = CurrentStackLocation->Parameters.Read.Length;
   LODWORD(v81) = Length;
   v66 = Length;
-  v13 = NtfsMapUserBuffer((__int64)v2, 16);
+  v13 = NtfsMapUserBuffer(v2, 16);
   v63 = v13;
   v14 = v13 - 2;
   v62 = v13 - 2;
@@ -245,11 +245,11 @@ LABEL_11:
     goto LABEL_93;
   }
 LABEL_18:
-  v16 = (__int64 *)CurrentStackLocation->Parameters.CreatePipe.Parameters;
-  v17 = *v16;
+  p_NamedPipeType = &CurrentStackLocation->Parameters.CreatePipe.Parameters->NamedPipeType;
+  v17 = *p_NamedPipeType;
   v68 = v17;
   v75 = v17;
-  v18 = v16[1];
+  v18 = p_NamedPipeType[1];
   v73 = v18;
   if ( v18 < 0 || v17 < 0 || v18 > 0x7FFFFFFFFFFFFFFFLL - v17 )
   {
@@ -375,7 +375,7 @@ LABEL_53:
             *(_QWORD *)(v48 + 280) + 16LL,
             (__int64)&v69,
             v64 << *(_BYTE *)(v60 + 488),
-            (unsigned int *)&a2->IoStatus);
+            &a2->IoStatus);
           NtfsAcquireExclusiveScbEx((_QWORD *)a1, v48, 0);
           v54 = 1;
           NtfsNormalizeAndCleanupTransaction(a1, (NTSTATUS *)&a2->IoStatus.0);

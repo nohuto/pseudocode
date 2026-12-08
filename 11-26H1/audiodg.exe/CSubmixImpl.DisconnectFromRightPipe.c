@@ -20,7 +20,7 @@ __int64 __fastcall CSubmixImpl::DisconnectFromRightPipe(CSubmixImpl *this, __int
   CPipeInstance *v7; // rcx
   __int64 v8; // rcx
   _QWORD *v9; // rax
-  __int64 *Next; // rax
+  struct IPropertyStore **Next; // rax
   int v11; // eax
   _QWORD *v12; // rax
   _QWORD *v13; // rax
@@ -65,7 +65,7 @@ LABEL_4:
   v19 = (_RTL_CRITICAL_SECTION *)((char *)this + 32);
   while ( v9 )
   {
-    Next = ATL::CAtlList<CConnectionNode *,CConnectionNodeTraits>::GetNext(v8, &v17);
+    Next = (struct IPropertyStore **)ATL::CAtlList<CConnectionNode *,CConnectionNodeTraits>::GetNext(v8, &v17);
     wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
       &v18,
       *Next);

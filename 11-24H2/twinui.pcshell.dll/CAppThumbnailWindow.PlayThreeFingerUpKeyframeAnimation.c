@@ -27,7 +27,7 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerUpKeyframeAnimation(
 {
   __int64 v5; // r8
   char *v6; // rsi
-  __int64 *v7; // rax
+  struct IUnknown *v7; // rax
   char *v8; // rbx
   void (__fastcall ***v9)(_QWORD, void *, __int64 *); // rcx
   void (__fastcall ***v10)(_QWORD, void *, __int64 *); // rcx
@@ -74,12 +74,12 @@ __int64 __fastcall CAppThumbnailWindow::PlayThreeFingerUpKeyframeAnimation(
     winrt::param::hstring::hstring(
       (winrt::param::hstring *)v18,
       L"Matrix4x4.CreateFromScale(Vector3(m_dragScalePropertySet.ThumbnailScale, m_dragScalePropertySet.ThumbnailScale, 0.0f))");
-    v7 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateExpressionAnimation(
-           (__int64 **)this + 48,
-           &v20,
-           v18);
+    v7 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateExpressionAnimation(
+                              (__int64 **)this + 48,
+                              &v20,
+                              v18);
     v8 = (char *)this + 536;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 67, v7);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 67, v7);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
     v9 = *(void (__fastcall ****)(_QWORD, void *, __int64 *))v6;
     if ( *(_QWORD *)v6 )

@@ -371,7 +371,7 @@ LABEL_20:
       v209 = v26;
       if ( KiClockTimerPerCpuTickScheduling )
       {
-        KiSetClockTimer(v13, v26, 0, 5, 0, *(_BYTE *)(v10 + 740) == 0);
+        KiSetClockTimer((struct _KPRCB *)v13, v26, 0, 5, 0, *(_BYTE *)(v10 + 740) == 0);
       }
       else
       {
@@ -640,7 +640,7 @@ LABEL_100:
       {
         *(_QWORD *)(v13 + 33800) = v69;
       }
-      PpmUpdatePerformanceFeedback(v13, 0, 0, 1, 0LL);
+      PpmUpdatePerformanceFeedback((struct _KPRCB *)v13, 0, 0, 1, 0LL);
       if ( PopSnapEnergyCounters )
       {
         PopSnapEnergyCounters(*(unsigned int *)(v13 + 36), 0LL, 0LL);
@@ -1165,7 +1165,7 @@ LABEL_92:
       }
       KeResumeClockTimerFromIdle(v55, v41);
       off_140C01B60();
-      KeAccumulateTicks(v13, *(_DWORD *)(v13 + 13248), SharedUserData.TickCount.LowPart, 0, 0, 3u);
+      KeAccumulateTicks((struct _KPRCB *)v13, *(_DWORD *)(v13 + 13248), SharedUserData.TickCount.LowPart, 0, 0, 3u);
 LABEL_282:
       LOBYTE(v143) = 1;
       v147 = v215;
@@ -1191,7 +1191,7 @@ LABEL_282:
               }
               v149[5] |= v150;
             }
-            KiCancelClockTimer(v13, 5, 0);
+            KiCancelClockTimer((struct _KPRCB *)v13, 5, 0);
             if ( (_DWORD)KiIrqlFlags )
             {
               v151 = KeGetCurrentIrql();
@@ -1212,7 +1212,7 @@ LABEL_282:
           }
           else
           {
-            KiCancelClockTimer(v13, 5, 0);
+            KiCancelClockTimer((struct _KPRCB *)v13, 5, 0);
           }
         }
         else

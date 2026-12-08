@@ -24,15 +24,15 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
   __int64 v4; // r12
   __int64 Process; // rbx
   __int64 AweInfoPartition; // r14
-  __int64 v7; // r8
+  struct _KTHREAD *v7; // r8
   _RTL_BITMAP_EX *v8; // rbp
   __int64 v9; // r13
   ULONG64 SetBits; // rax
   unsigned __int64 v11; // rbx
   unsigned __int64 NextForwardRunClear; // rax
-  unsigned __int64 v13; // rsi
+  unsigned __int64 SizeOfBitMap; // rsi
   unsigned __int64 v14; // rbp
-  unsigned __int64 *v15; // rcx
+  _RTL_BITMAP_EX *v15; // rcx
   unsigned __int64 v16; // rsi
   unsigned __int64 v17; // rax
   unsigned __int64 v18; // rbp
@@ -52,10 +52,10 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
   v4 = 0LL;
   Process = (__int64)CurrentThread->ApcState.Process;
   ProcessPartition = MiGetProcessPartition(Process);
-  AweInfoPartition = MiGetAweInfoPartition(a1);
+  AweInfoPartition = MiGetAweInfoPartition((_KPROCESS *)a1);
   MiLockAwePagesExclusive(a1, v7);
   v8 = (_RTL_BITMAP_EX *)(a1 + 24);
-  v9 = MiPageChainCount(a1);
+  v9 = MiPageChainCount((_KPROCESS *)a1);
   if ( (*(_DWORD *)(a1 + 8) & 1) == 0 || *(_QWORD *)(Process + 1392) )
   {
     do
@@ -67,15 +67,15 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
         break;
       }
       NextForwardRunClear = RtlFindNextForwardRunClearEx(&v8->SizeOfBitMap, SetBits, &v25);
-      v13 = v25;
+      SizeOfBitMap = v25;
       v14 = NextForwardRunClear;
-      v15 = (unsigned __int64 *)(a1 + 24);
+      v15 = (_RTL_BITMAP_EX *)(a1 + 24);
       if ( !NextForwardRunClear )
       {
-        v13 = *v15;
+        SizeOfBitMap = v15->SizeOfBitMap;
       }
-      v16 = v13 - v11;
-      RtlClearBitsEx((__int64)v15, v11, v16);
+      v16 = SizeOfBitMap - v11;
+      RtlClearBitsEx(v15, v11, v16);
       v17 = v11 + v16 + v14;
       v18 = v9 * v16;
       v19 = v9 * v11;
@@ -135,6 +135,6 @@ __int64 __fastcall MiDeleteAweInfoPages(__int64 a1)
     }
     v1 = v4;
   }
-  MiUnlockAwePagesExclusive(a1, (__int64)CurrentThread);
+  MiUnlockAwePagesExclusive(a1, CurrentThread);
   return v1;
 }

@@ -52,7 +52,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   __int64 v14; // r9
   bool v15; // r14
   char v16; // r12
-  __int64 v17; // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   RTL_SRWLOCK *v18; // rcx
   PVOID v19; // rcx
   signed int v20; // eax
@@ -68,7 +68,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   __int64 (__fastcall *v30)(PVOID, volatile signed __int32 *, void **); // rbx
   void **v31; // rax
   signed int v32; // eax
-  RTL_SRWLOCK *v33; // rbx
+  RTL_SRWLOCK *p_AddRef; // rbx
   __int64 v34; // r9
   signed int v35; // eax
   __int64 v36; // rcx
@@ -84,7 +84,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   __int64 v46; // r9
   _QWORD *v47; // rax
   char v48; // [rsp+38h] [rbp-49h]
-  __int64 v49; // [rsp+40h] [rbp-41h] BYREF
+  struct IUnknown v49; // [rsp+40h] [rbp-41h] BYREF
   int v50; // [rsp+48h] [rbp-39h]
   signed int v51; // [rsp+4Ch] [rbp-35h] BYREF
   volatile signed __int32 *v52; // [rsp+50h] [rbp-31h] BYREF
@@ -93,7 +93,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   unsigned int v55; // [rsp+60h] [rbp-21h] BYREF
   __int128 v56; // [rsp+68h] [rbp-19h]
   unsigned int v57; // [rsp+78h] [rbp-9h] BYREF
-  _OWORD v58[5]; // [rsp+80h] [rbp-1h] BYREF
+  GUID v58[5]; // [rsp+80h] [rbp-1h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E0h] [rbp+5Fh]
   LPVOID ppv; // [rsp+E8h] [rbp+67h] BYREF
   struct winrt::Windows::UI::WindowId *v61; // [rsp+F0h] [rbp+6Fh]
@@ -123,7 +123,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   winrt::check_hresult(&v51, v11, &v55);
   if ( (_BYTE)ppv )
   {
-    v49 = 0LL;
+    v49.lpVtbl = 0LL;
     LODWORD(ppv) = 1;
     v29 = this[18].Ptr;
     v55 = 0;
@@ -132,18 +132,18 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     v31 = winrt::put_abi((winrt *)&v49, v12);
     v32 = v30(v29, v10, v31);
     winrt::check_hresult(&v51, v32, &v55);
-    if ( v49 )
+    if ( v49.lpVtbl )
     {
-      v33 = (RTL_SRWLOCK *)(v49 - 16);
+      p_AddRef = (RTL_SRWLOCK *)&v49.lpVtbl[-1].AddRef;
     }
     else
     {
-      v33 = 0LL;
+      p_AddRef = 0LL;
     }
     v28 = v61;
-    if ( !winrt::Windows::Internal::Shell::implementation::RemoteSystem::HasWindow(v33, v61) )
+    if ( !winrt::Windows::Internal::Shell::implementation::RemoteSystem::HasWindow(p_AddRef, v61) )
     {
-      winrt::Windows::Internal::Shell::implementation::RemoteSystem::AddWindow(v33, v28);
+      winrt::Windows::Internal::Shell::implementation::RemoteSystem::AddWindow(p_AddRef, v28);
       v48 = 1;
     }
     if ( v7 == 100
@@ -155,7 +155,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     {
       v55 = 0;
       v56 = 0LL;
-      v35 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v49 + 64LL))(v49, v7);
+      v35 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))v49.lpVtbl->QueryInterface + 8))(v49.lpVtbl, v7);
       winrt::check_hresult(&v51, v35, &v55);
       v15 = 1;
     }
@@ -173,7 +173,9 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     {
       v55 = 0;
       v56 = 0LL;
-      v39 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v49 + 80LL))(v49, 600000000LL * (int)v8);
+      v39 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int64))v49.lpVtbl->QueryInterface + 10))(
+              v49.lpVtbl,
+              600000000LL * (int)v8);
       winrt::check_hresult(&v51, v39, &v55);
       LOBYTE(v50) = 1;
     }
@@ -190,10 +192,10 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
       &v49,
       (__int64)a3,
       v14);
-    v17 = v49;
-    if ( v49 )
+    lpVtbl = v49.lpVtbl;
+    if ( v49.lpVtbl )
     {
-      v18 = (RTL_SRWLOCK *)(v49 - 16);
+      v18 = (RTL_SRWLOCK *)&v49.lpVtbl[-1].AddRef;
     }
     else
     {
@@ -204,10 +206,10 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     v19 = this[18].Ptr;
     v55 = 0;
     v56 = 0LL;
-    v20 = (*(__int64 (__fastcall **)(PVOID, volatile signed __int32 *, __int64, LPVOID *))(*(_QWORD *)v19 + 80LL))(
+    v20 = (*(__int64 (__fastcall **)(PVOID, volatile signed __int32 *, IUnknownVtbl *, LPVOID *))(*(_QWORD *)v19 + 80LL))(
             v19,
             v10,
-            v17,
+            lpVtbl,
             &ppv);
     winrt::check_hresult(&v51, v20, &v55);
     v21 = 1;
@@ -270,7 +272,7 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Internal::Shell::RemoteSystemDisplayInfoChangedEventArgs>>::operator()<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel,winrt::Windows::Internal::Shell::RemoteSystemDisplayInfoChangedEventArgs>(
       this + 23,
       (__int64)this,
-      &v49);
+      (__int64 *)&v49);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v49);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppv);
   }

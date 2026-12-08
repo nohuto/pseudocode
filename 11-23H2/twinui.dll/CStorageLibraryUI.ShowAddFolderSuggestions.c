@@ -354,7 +354,12 @@ LABEL_19:
   }
   memset(&sourceString, 0, sizeof(sourceString));
   v16 = -2147467259;
-  if ( !Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x3E3u, v34, (const unsigned __int16 **)&v88, v72)
+  if ( !Windows::Internal::ResourceString::FindAndSize(
+          (HINSTANCE)&_ImageBase,
+          0x3E3u,
+          v34,
+          (const unsigned __int16 **)&v88,
+          v72)
     || (v16 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                 (__int64)&sourceString,
                 (__int64)v88.Reserved.Reserved1,

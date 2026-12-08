@@ -27,14 +27,14 @@ __int64 __fastcall KeEnumerateKernelStackSegments(
   _OWORD v11[4]; // [rsp+60h] [rbp-19h] BYREF
 
   memset(v10, 0, sizeof(v10));
-  KeGetNextKernelStackSegment((_QWORD *)a1, v10, 1);
+  KeGetNextKernelStackSegment((_KTHREAD *)a1, v10, 1);
   do
   {
     v11[0] = v10[0];
     v11[1] = v10[1];
     v11[2] = v10[2];
     v11[3] = v10[3];
-    NextKernelStackSegment = KeGetNextKernelStackSegment((_QWORD *)a1, v10, 0);
+    NextKernelStackSegment = KeGetNextKernelStackSegment((_KTHREAD *)a1, v10, 0);
     result = a2(v7, v11, a3);
   }
   while ( NextKernelStackSegment );

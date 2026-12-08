@@ -65,7 +65,7 @@ __int64 __fastcall KeyboardHosting::TabTipAdapter::SetOverrideMonitorSizeForSIP(
       return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                              retaddr,
                              (void *)0xB70,
-                             (unsigned int)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\tabtipadapter.cpp",
+                             (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\tabtipadapter.cpp",
                              v6);
     }
   }

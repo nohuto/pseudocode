@@ -60,22 +60,18 @@ __int64 __fastcall DrvDbSetDriverPackageMappedProperty(
   __int64 v39; // rdx
   __int64 v40; // rcx
   HANDLE v41; // r8
-  int v42; // r8d
+  HANDLE v42; // r8
   HANDLE v43; // rdx
   int v44; // r8d
   HANDLE v45; // r8
   HANDLE v46; // rdx
-  int v47; // r8d
+  HANDLE v47; // r8
   unsigned int v49; // [rsp+40h] [rbp-20h] BYREF
   int v50; // [rsp+44h] [rbp-1Ch] BYREF
   int v51; // [rsp+48h] [rbp-18h] BYREF
   HANDLE Handle; // [rsp+50h] [rbp-10h] BYREF
   __int64 (**v53)[3]; // [rsp+58h] [rbp-8h]
-  int v54; // [rsp+A0h] [rbp+40h]
-  int v55; // [rsp+A8h] [rbp+48h]
 
-  v55 = a2;
-  v54 = (int)a1;
   Handle = 0LL;
   v51 = 0;
   v8 = 0;
@@ -138,7 +134,7 @@ __int64 __fastcall DrvDbSetDriverPackageMappedProperty(
     {
       goto LABEL_93;
     }
-    LODWORD(v10) = v55;
+    LODWORD(v10) = a2;
   }
   v21 = dword_1400019F0[2 * v16];
   v22 = 0LL;
@@ -238,7 +234,7 @@ LABEL_91:
             {
               v35 = (int)a3;
             }
-            if ( (int)DrvDbGetDriverPackageSignerScore(v54, v10, v35, (wchar_t *)&v50) >= 0 && v50 == 218103811 )
+            if ( (int)DrvDbGetDriverPackageSignerScore((int)a1, v10, v35, (wchar_t *)&v50) >= 0 && v50 == 218103811 )
             {
               v36 = Handle;
               if ( a3 )
@@ -314,12 +310,12 @@ LABEL_30:
           && !*((_WORD *)v22 + v49 - 1)
           && !wcsicmp((const wchar_t *)v22, L"Microsoft Windows") )
         {
-          v42 = (int)Handle;
+          v42 = Handle;
           if ( a3 )
           {
-            v42 = (int)a3;
+            v42 = a3;
           }
-          DrvDbSetDriverPackageMappedProperty(v54, v55, v42, (int)&DEVPKEY_DriverPackage_SignerName, 0, 0LL, 0);
+          DrvDbSetDriverPackageMappedProperty(a1, a2, v42, (__int64)&DEVPKEY_DriverPackage_SignerName, 0, 0LL, 0);
         }
       }
       goto LABEL_88;
@@ -334,7 +330,7 @@ LABEL_30:
   {
     v44 = (int)a3;
   }
-  if ( (int)DrvDbGetDriverPackageSignerScore(v54, v55, v44, (wchar_t *)&v50) < 0 || v50 != 218103811 )
+  if ( (int)DrvDbGetDriverPackageSignerScore((int)a1, a2, v44, (wchar_t *)&v50) < 0 || v50 != 218103811 )
   {
     goto LABEL_88;
   }
@@ -357,19 +353,19 @@ LABEL_30:
   {
     goto LABEL_93;
   }
-  v47 = (int)Handle;
+  v47 = Handle;
   if ( a3 )
   {
-    v47 = (int)a3;
+    v47 = a3;
   }
   DrvDbSetDriverPackageMappedProperty(
-    v54,
-    v55,
+    a1,
+    a2,
     v47,
-    (int)&DEVPKEY_DriverPackage_SignerName,
+    (__int64)&DEVPKEY_DriverPackage_SignerName,
     18,
-    (void *)L"Microsoft Windows",
-    36);
+    L"Microsoft Windows",
+    0x24u);
 LABEL_64:
   v14 = 0;
 LABEL_93:

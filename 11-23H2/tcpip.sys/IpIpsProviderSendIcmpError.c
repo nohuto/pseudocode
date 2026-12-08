@@ -105,7 +105,7 @@ void __fastcall IpIpsProviderSendIcmpError(__int64 a1, int a2, int a3, __int64 a
           v21 = *(unsigned int *)(v18 + 16) + 8LL;
         }
         v30[18] = (__int64)v20 + v21;
-        ScopeId = IppGetScopeId((unsigned int *)v11, (__int64)v20 + v21);
+        ScopeId = IppGetScopeId((_LIST_ENTRY *)v11, (__int64)v20 + v21);
         NextHopAndSource = IppFindNextHopAndSource(
                              *(_QWORD **)v11,
                              (__int64)v11,

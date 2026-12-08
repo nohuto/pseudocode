@@ -12,7 +12,7 @@ unsigned __int64 sub_140B53E50()
   signed __int64 v0; // rcx
   unsigned __int64 result; // rax
 
-  KiInitializeMutant((__int64)&Mutex, 0, 0, 0);
+  KiInitializeMutant(&Mutex, 0, 0, 0);
   stru_140C0EE20.Header.Size = 6;
   LOWORD(stru_140C0EE20.Header.Lock) = 0;
   stru_140C0EE20.Header.SignalState = 0;

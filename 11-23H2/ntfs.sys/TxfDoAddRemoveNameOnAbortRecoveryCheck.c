@@ -36,7 +36,7 @@ char __fastcall TxfDoAddRemoveNameOnAbortRecoveryCheck(
   __int64 v20; // rdx
   __int64 v21; // rdi
   unsigned int v22; // eax
-  unsigned int v23; // edi
+  int v23; // edi
   char matched; // al
   const char *v25; // rcx
   const CLFS_LSN *v26; // rcx

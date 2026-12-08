@@ -35,7 +35,7 @@ __int64 __fastcall CFlowBase::_CreateWindow(CFlowBase *this, struct IPopupWindow
     goto LABEL_7;
   }
   v6 = (*(__int64 (__fastcall **)(CFlowBase *))(*(_QWORD *)this + 64LL))(this);
-  StringW = LoadStringW(&_ImageBase, v6, Buffer, 255);
+  StringW = LoadStringW((HINSTANCE)&_ImageBase, v6, Buffer, 255);
   v8 = v10;
   if ( (unsigned int)(StringW - 1) > 0xFE )
   {
@@ -60,11 +60,11 @@ LABEL_8:
     (*(void (__fastcall **)(struct IPopupWindow *))(*(_QWORD *)v8 + 16LL))(v8);
   }
 LABEL_10:
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_dq(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xBu, v5, v4, *a2);
+    WPP_SF_dq(WPP_GLOBAL_Control[2].Logger, 0xBu, v5, v4, *a2);
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
   return (unsigned int)v4;

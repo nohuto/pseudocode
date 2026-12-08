@@ -69,10 +69,10 @@ LABEL_11:
       {
         ModalWindowExperienceManager::_DismissView((ModalWindowExperienceManager *)((char *)this - 184), v9);
         ModalWindowExperienceManager::_UnRegisterForHookService((ModalWindowExperienceManager *)((char *)this - 184));
-        std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v16);
+        std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v16);
         return 0LL;
       }
-      std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v16);
+      std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v16);
       std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizePair>>>::operator++(&v19);
     }
     v18 = 0LL;

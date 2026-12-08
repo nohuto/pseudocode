@@ -29,7 +29,7 @@ NTSTATUS NtAssociateWaitCompletionPacket(
   PVOID v13; // r14
   char v14; // al
   __int16 *AssociatedWaitObject; // rax
-  __int64 v17; // r12
+  _KTIMER *v17; // r12
   char v18; // di
   KPROCESSOR_MODE PreviousMode; // [rsp+31h] [rbp-47h]
   PVOID Object; // [rsp+38h] [rbp-40h] BYREF
@@ -70,7 +70,7 @@ LABEL_3:
     goto LABEL_3;
   }
   AssociatedWaitObject = ObGetAssociatedWaitObject((__int64)v10);
-  v17 = (__int64)AssociatedWaitObject;
+  v17 = (_KTIMER *)AssociatedWaitObject;
   if ( !AssociatedWaitObject
     || (*(_BYTE *)AssociatedWaitObject & 0x7F) == 2
     || (*(_BYTE *)AssociatedWaitObject & 0x7F) == 4 )

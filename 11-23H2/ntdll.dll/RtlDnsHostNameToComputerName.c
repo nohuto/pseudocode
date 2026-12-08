@@ -56,7 +56,7 @@ LABEL_4:
   SourceString.Buffer = OemString;
   SourceString.MaximumLength = 16;
   SourceString.Length = BytesInOemString;
-  if ( !RtlpDidUnicodeToOemWork((__int64)&SourceString, (__int64)UnicodeString) )
+  if ( !RtlpDidUnicodeToOemWork((__int64)&SourceString, (PCUNICODE_STRING)UnicodeString) )
   {
     return STATUS_INVALID_COMPUTER_NAME;
   }

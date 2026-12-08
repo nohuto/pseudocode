@@ -498,7 +498,7 @@ LABEL_30:
     v70 = *((_QWORD *)hWnd + 17);
     v71 = *(_QWORD *)(v70 + 8);
     if ( *(char *)(v71 + 8) >= 0
-      || (GetRect((const struct tagWND *)hWnd, (__int64)&rcSrc2, 17),
+      || (GetRect((const struct tagWND *)hWnd, &rcSrc2, 17),
           IntersectRect((LPRECT)(a2 + 12), (const RECT *)(a2 + 12), &rcSrc2)) )
     {
       if ( v27 && v66 && (*(_BYTE *)(*((_QWORD *)hWnd + 5) + 31LL) & 0x20) == 0 )
@@ -515,7 +515,7 @@ LABEL_30:
         {
           GreSetDCOwnerEx((__int64)v72, 0LL, 0LL, 1LL);
         }
-        v73 = xxxSendMessage(hWnd, 20LL, v72);
+        v73 = xxxSendMessage((unsigned __int64 *)hWnd, 0x14u, (__int64)v72, 0LL);
         v70 = *((_QWORD *)hWnd + 2);
         v74 = v73;
         if ( *(_QWORD *)(v70 + 432) != *(_QWORD *)(gptiCurrent + 432LL) )

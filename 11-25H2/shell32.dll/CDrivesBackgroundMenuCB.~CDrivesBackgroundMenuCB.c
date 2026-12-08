@@ -13,5 +13,5 @@ void __fastcall CDrivesBackgroundMenuCB::~CDrivesBackgroundMenuCB(CDrivesBackgro
   *((_QWORD *)this + 1) = &CDrivesBackgroundMenuCB::`vftable'{for `CObjectWithSite'};
   ILFree(*((LPITEMIDLIST *)this + 4));
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 2);
+  SafeRelease<IViewSettings>((IUnknown *)this + 2);
 }

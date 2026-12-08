@@ -44,7 +44,7 @@ __int64 __fastcall RtlQueryAtomsInAtomTable(__int64 a1, unsigned int a2, _DWORD 
   *a3 = v9;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 8), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 8));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 8));
   }
   KeAbPostRelease(a1 + 8);
   KeLeaveCriticalRegion();

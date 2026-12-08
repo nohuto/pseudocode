@@ -41,7 +41,7 @@ __int64 __fastcall NtfsGetObjectIdExtendedInfo(_QWORD *a1, __int64 a2, __int64 a
   v12 = a3;
   v11[0] = 16;
   v13 = 0LL;
-  NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(*(_QWORD *)(a2 + 160) + 184LL), *(_QWORD *)(a2 + 160), 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(a2 + 160) + 184LL), *(_QWORD *)(a2 + 160), 0);
   if ( (unsigned int)NtOfsFindRecord(a1, *(_QWORD *)(a2 + 160), (__int64)v11, (__int64)&v15, (__int64)&v18, 0LL) )
   {
     *(_DWORD *)(a2 + 4692) |= 1u;

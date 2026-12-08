@@ -10,7 +10,7 @@
 // Hidden C++ exception states: #wind=4
 int SystemSettings::DataModel::_dynamic_initializer_for__c_contextualReadingVerbosityItems__()
 {
-  std::wstring::wstring((__int64)&unk_180384FF0, L"SystemSettings_Accessibility_Narrator_ContextualReadingAmount1");
+  std::wstring::wstring((__int64)byte_180384FF0, L"SystemSettings_Accessibility_Narrator_ContextualReadingAmount1");
   dword_180385010 = 1;
   byte_180385014 = 0;
   std::wstring::wstring((__int64)&unk_180385018, L"SystemSettings_Accessibility_Narrator_ContextualReadingAmount2");
@@ -25,5 +25,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_contextualReadingVerb
   std::wstring::wstring((__int64)&unk_180385090, L"SystemSettings_Accessibility_Narrator_ContextualReadingAmount5");
   dword_1803850B0 = 5;
   byte_1803850B4 = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_contextualReadingVerbosityItems__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_contextualReadingVerbosityItems__);
 }

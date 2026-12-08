@@ -46,7 +46,7 @@ void __fastcall CMouseProcessor::GetMouseCoord(
       v13,
       v12,
       v6,
-      (int *)a3,
+      a3,
       a4,
       *((_QWORD *)a2 + 6),
       PublicExtraInfo,

@@ -16,7 +16,7 @@ __int64 __fastcall CLauncherUIOptions::get_SelectionRect(__int64 a1, _QWORD *a2)
   wil::AcquireSRWLockShared(&v5, (RTL_SRWLOCK *)(a1 + 144));
   if ( *(_QWORD *)(a1 + 88) )
   {
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)(a1 + 88));
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)(a1 + 88));
     *a2 = *(_QWORD *)(a1 + 88);
   }
   wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v5);

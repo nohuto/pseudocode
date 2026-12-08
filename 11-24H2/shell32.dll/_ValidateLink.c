@@ -34,8 +34,8 @@ __int64 __fastcall _ValidateLink(HWND *a1, __int64 a2)
   __int64 v10; // r8
   __int64 v11; // r8
   int v12; // r14d
-  int (__fastcall ***v13)(_QWORD, _QWORD, _QWORD); // rdi
-  int (__fastcall *v14)(_QWORD, GUID *, __int64 *); // rbx
+  HWND v13; // rdi
+  int (__fastcall *v14)(HWND, GUID *, __int64 *); // rbx
   const char *v15; // r9
   void **v16; // rax
   int v17; // eax
@@ -111,8 +111,8 @@ LABEL_22:
             v21 = 0LL;
             lpString = 0LL;
             v22 = 0LL;
-            v13 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))a1[1];
-            v14 = (int (__fastcall *)(_QWORD, GUID *, __int64 *))**v13;
+            v13 = a1[1];
+            v14 = **(int (__fastcall ***)(HWND, GUID *, __int64 *))v13;
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
             if ( v14(v13, &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, &v21) < 0
               || (v16 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put(&v22),

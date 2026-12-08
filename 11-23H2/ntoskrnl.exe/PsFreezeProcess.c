@@ -40,7 +40,7 @@ char __fastcall PsFreezeProcess(__int64 BugCheckParameter1, char a2)
   CurrentThread = KeGetCurrentThread();
   if ( !v4 && (*(_DWORD *)(BugCheckParameter1 + 2172) & 0x80000) != 0 )
   {
-    EtwTiLogSuspendResumeProcess(0, (__int64)CurrentThread, BugCheckParameter1, 2);
+    EtwTiLogSuspendResumeProcess(0, CurrentThread, BugCheckParameter1, 2);
   }
   if ( a2 )
   {
@@ -50,7 +50,7 @@ char __fastcall PsFreezeProcess(__int64 BugCheckParameter1, char a2)
     *(_QWORD *)(BugCheckParameter1 + 2224) = KiQueryUnbiasedInterruptTime(v6);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter1 + 1080), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter1 + 1080));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter1 + 1080));
     }
     KeAbPostRelease(BugCheckParameter1 + 1080);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
@@ -59,7 +59,7 @@ char __fastcall PsFreezeProcess(__int64 BugCheckParameter1, char a2)
       ProcessSessionId = PsGetProcessSessionIdEx(BugCheckParameter1);
       PsInvokeWin32Callout(22, BugCheckParameter1, 1, &ProcessSessionId);
     }
-    if ( (BYTE8(PerfGlobalGroupMask) & 2) != 0 )
+    if ( (BYTE8(PerfGlobalGroupMask[0]) & 2) != 0 )
     {
       EtwTraceFreezeThawProcess(BugCheckParameter1, 1);
     }

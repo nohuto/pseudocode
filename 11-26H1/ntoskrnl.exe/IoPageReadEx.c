@@ -73,11 +73,11 @@ NTSTATUS __fastcall IoPageReadEx(
   __int16 v49; // [rsp+28h] [rbp-60h]
   PDEVICE_OBJECT DeviceObject; // [rsp+30h] [rbp-58h]
   __int64 v51; // [rsp+38h] [rbp-50h]
-  char v52[8]; // [rsp+B8h] [rbp+30h]
+  char v52; // [rsp+B8h] [rbp+30h]
 
   if ( (a6 & 1) != 0 )
   {
-    v52[0] = 1;
+    v52 = 1;
     v12 = 4;
     v14 = 0x100000000LL;
     v49 = 1;
@@ -88,7 +88,7 @@ NTSTATUS __fastcall IoPageReadEx(
     v12 = 0;
     v13 = 1;
     v14 = 0LL;
-    v52[0] = 0;
+    v52 = 0;
     v49 = 0;
   }
   v15 = v13;
@@ -166,9 +166,7 @@ LABEL_12:
     {
       v24 = 2;
     }
-    else if ( (v47 & 1) == 0
-           || v52[0] == 1
-           || (*(_DWORD *)(&KeGetCurrentThread()[1].SwapListEntry + 1) & 0x2000000) != 0 )
+    else if ( (v47 & 1) == 0 || v52 == 1 || (*(_DWORD *)(&KeGetCurrentThread()[1].SwapListEntry + 1) & 0x2000000) != 0 )
     {
       ++IoPagingReadLowPriorityCount;
     }
@@ -237,7 +235,7 @@ LABEL_25:
         ExReleaseSpinLockSharedFromDpcLevel(&IopDiskIoAttributionLock);
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v41);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v41);
         }
         __writecr8(v41);
         if ( UserWaitTime )

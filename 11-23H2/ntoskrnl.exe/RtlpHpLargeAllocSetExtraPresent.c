@@ -17,13 +17,12 @@ void __fastcall RtlpHpLargeAllocSetExtraPresent(__int64 a1, unsigned __int64 a2,
   unsigned __int64 v7; // rbx
   unsigned __int64 v8; // rax
   unsigned __int64 v9; // rax
-  __int64 v10; // rdx
   struct _KTHREAD *CurrentThread; // rcx
-  bool v12; // zf
+  bool v11; // zf
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v16; // eax
+  int v15; // eax
 
   v6 = RtlpHpLargeLockAcquireShared((_DWORD *)a1, a3);
   v7 = *(_QWORD *)(a1 + 72);
@@ -70,12 +69,12 @@ void __fastcall RtlpHpLargeAllocSetExtraPresent(__int64 a1, unsigned __int64 a2,
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v16 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
-          v12 = (v16 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v16;
-          if ( v12 )
+          v15 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
+          v11 = (v15 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v15;
+          if ( v11 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -89,11 +88,11 @@ void __fastcall RtlpHpLargeAllocSetExtraPresent(__int64 a1, unsigned __int64 a2,
       }
       KeAbPostRelease(a1 + 64);
       CurrentThread = KeGetCurrentThread();
-      v12 = CurrentThread->SpecialApcDisable++ == -1;
-      if ( v12
+      v11 = CurrentThread->SpecialApcDisable++ == -1;
+      if ( v11
         && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
-        KiCheckForKernelApcDelivery(CurrentThread, v10);
+        KiCheckForKernelApcDelivery();
       }
     }
   }

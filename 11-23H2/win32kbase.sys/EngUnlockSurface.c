@@ -33,7 +33,7 @@ void __stdcall EngUnlockSurface(SURFOBJ *pso)
     p_pvScan0 = (struct OBJECT *)&pso[-1].pvScan0;
     EntryObject = 0LL;
     v4 = (unsigned __int16)hsurf | (hsurf >> 8) & 0xFF0000;
-    v5 = *(_QWORD *)(*(_QWORD *)(SGDGetSessionState(pso) + 24) + 8008LL);
+    v5 = *(_QWORD *)(*(_QWORD *)(SGDGetSessionState() + 24) + 8008LL);
     v6 = GdiHandleManager::DecodeIndex((GdiHandleEntryDirectory **)v5, v4);
     v7 = *(_QWORD *)(v5 + 16);
     v8 = v6;

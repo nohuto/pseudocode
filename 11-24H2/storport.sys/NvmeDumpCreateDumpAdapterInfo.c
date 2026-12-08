@@ -20,7 +20,7 @@ __int64 __fastcall NvmeDumpCreateDumpAdapterInfo(
         _BYTE *a7)
 {
   _BYTE *v7; // rbx
-  _QWORD *v8; // r11
+  __int64 v8; // r11
   UNICODE_STRING **v9; // r12
   _BYTE *v11; // r13
   _QWORD *v12; // rcx
@@ -29,8 +29,8 @@ __int64 __fastcall NvmeDumpCreateDumpAdapterInfo(
   _QWORD *v16; // r10
   _QWORD *v17; // r9
   __int64 v18; // rdx
-  char *Pool; // rax
-  char *v20; // rbx
+  _BYTE *Pool; // rax
+  _BYTE *v20; // rbx
   _QWORD *v21; // rax
   _DWORD *v22; // rax
   _DWORD *v23; // r14
@@ -48,7 +48,7 @@ __int64 __fastcall NvmeDumpCreateDumpAdapterInfo(
   v33 = a3;
   v32 = a2;
   v7 = a5;
-  v8 = (_QWORD *)(a3 + 40);
+  v8 = a3 + 40;
   v9 = a6;
   v11 = a7;
   v12 = 0LL;
@@ -64,7 +64,7 @@ __int64 __fastcall NvmeDumpCreateDumpAdapterInfo(
   {
     v16 = 0LL;
     v17 = 0LL;
-    if ( v15 == v8 )
+    if ( v15 == (_QWORD *)v8 )
     {
       break;
     }
@@ -91,7 +91,7 @@ __int64 __fastcall NvmeDumpCreateDumpAdapterInfo(
     *v11 = 1;
     return v13;
   }
-  Pool = (char *)RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x70uLL, 0x44436152u, *(void **)(a1 + 8));
+  Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x70uLL, 0x44436152u, *(void **)(a1 + 8));
   a5 = Pool;
   v20 = Pool;
   if ( Pool

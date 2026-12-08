@@ -19,7 +19,7 @@ __int64 __fastcall AdtpBuildLogonIdStrings(
   int LogonSessionAccountInfo; // eax
   unsigned int v12; // ebx
 
-  LogonSessionAccountInfo = SepGetLogonSessionAccountInfo(a1, (__int64)a4, (__int64)DestinationString, a2);
+  LogonSessionAccountInfo = SepGetLogonSessionAccountInfo(a1, a4, DestinationString, a2);
   v12 = LogonSessionAccountInfo;
   if ( LogonSessionAccountInfo < 0 )
   {

@@ -351,7 +351,7 @@ void __stdcall ExReleaseResourceLite(PERESOURCE Resource)
   UCHAR ReservedLowFlags; // cl
   ULONG_PTR v3; // rdi
   unsigned __int8 v4; // r15
-  _QWORD *v5; // rdx
+  struct _KLOCK_ENTRY *v5; // rdx
   struct _KTHREAD *v6; // r8
   int v7; // r14d
   int v8; // r14d
@@ -510,9 +510,9 @@ LABEL_53:
     KiRaiseIrqlProcessIrqlFlags(v4, 2);
   }
   LockHandle.OldIrql = v4;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v5 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&Resource->SpinLock, (__int64)&LockHandle);
+    v5 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)&Resource->SpinLock, (__int64)&LockHandle);
     if ( v5 )
     {
       KxWaitForLockOwnerShip((__int64)&LockHandle, v5);
@@ -531,8 +531,8 @@ LABEL_53:
   }
   if ( (Resource->ReservedLowFlags & 0x80u) != 0 )
   {
-    v7 = DWORD1(PerfGlobalGroupMask);
-    if ( ExpResourceEnforcesOwnershipTransfer((__int64)Resource) && Resource->OwnerEntry.OwnerThread != v3 )
+    v7 = DWORD1(PerfGlobalGroupMask[0]);
+    if ( ExpResourceEnforcesOwnershipTransfer(Resource) && Resource->OwnerEntry.OwnerThread != v3 )
     {
       KeBugCheckEx(0xE3u, (ULONG_PTR)Resource, v3, (ULONG_PTR)Resource->OwnerTable, 1uLL);
     }
@@ -553,7 +553,7 @@ LABEL_27:
       }
       return;
     }
-    ExpFreeOwnerEntry((__int64)&Resource->OwnerEntry);
+    ExpFreeOwnerEntry(&Resource->OwnerEntry);
     ContentionCount = Resource->ContentionCount;
     v11 = 0LL;
     v12 = Resource->ReservedLowFlags;
@@ -609,7 +609,7 @@ LABEL_21:
     goto LABEL_27;
   }
   v19 = 0;
-  v20 = DWORD1(PerfGlobalGroupMask);
+  v20 = DWORD1(PerfGlobalGroupMask[0]);
   if ( (v3 & 3) == 0 )
   {
     v19 = *(unsigned __int8 *)(v3 + 1120);
@@ -664,7 +664,7 @@ LABEL_63:
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     goto LABEL_87;
   }
-  ExpFreeOwnerEntry((__int64)p_OwnerEntry);
+  ExpFreeOwnerEntry(p_OwnerEntry);
   v37 = 0LL;
   v38 = Resource->ReservedLowFlags;
   ActiveEntries = Resource->ActiveEntries;
@@ -867,7 +867,7 @@ LABEL_109:
     v75[1] = 48LL;
     HIDWORD(v73) = KeGetCurrentThread()[1].CurrentRunTime;
     v75[0] = &v72;
-    EtwTraceKernelEvent((unsigned int)v75, 1, 537001984, 1323, 23074818);
+    EtwTraceKernelEvent((__int64)v75, 1u, 0x20020000u, 1323, 0x1601802u);
 LABEL_118:
     *((_DWORD *)v51 + 7) = 0;
     return;

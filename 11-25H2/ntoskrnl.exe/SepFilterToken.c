@@ -254,7 +254,7 @@ LABEL_140:
   v94 = 0LL;
   v91 = 48;
   v97 = 0LL;
-  v28 = ObCreateObjectEx(a2, SeTokenObjectType, 0LL, a2, SidArea, v24, v27, v24, &Object, 0LL);
+  v28 = ObCreateObjectEx(a2, (POBJECT_TYPE)SeTokenObjectType, 0LL, a2, SidArea, v24, v27, v24, &Object, 0LL);
   v29 = 0;
   v26 = v28;
   if ( v28 < 0 )

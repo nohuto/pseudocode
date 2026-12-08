@@ -21,7 +21,7 @@ __int64 __fastcall ModalWindowExperienceManager::GetExistingExperienceForOwnerWi
   int v6; // eax
   unsigned int v7; // ebx
   int ViewInfoByOwnerWindow; // eax
-  __int64 v10[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v10; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   _RTL_CRITICAL_SECTION *v12; // [rsp+40h] [rbp+8h] BYREF
 
@@ -45,14 +45,17 @@ __int64 __fastcall ModalWindowExperienceManager::GetExistingExperienceForOwnerWi
   }
   else
   {
-    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v10);
+    std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(&v10);
     wil::EnterCriticalSection(&v12, (_RTL_CRITICAL_SECTION *)((char *)this + 216));
-    ViewInfoByOwnerWindow = ModalWindowExperienceManager::_FindViewInfoByOwnerWindow((__int64)this - 120, a2, v10);
+    ViewInfoByOwnerWindow = ModalWindowExperienceManager::_FindViewInfoByOwnerWindow(
+                              (__int64)this - 120,
+                              a2,
+                              (__int64 *)&v10);
     v7 = ViewInfoByOwnerWindow;
     if ( ViewInfoByOwnerWindow >= 0 )
     {
       v7 = 0;
-      a3->value = *(__int64 *)(v10[0] + 32);
+      a3->value = *(_QWORD *)((__int64)v10.Reserved.Reserved1 + 32);
     }
     else
     {
@@ -63,7 +66,7 @@ __int64 __fastcall ModalWindowExperienceManager::GetExistingExperienceForOwnerWi
         (const char *)(unsigned int)ViewInfoByOwnerWindow);
     }
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v12);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v10);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref(&v10);
   }
   return v7;
 }

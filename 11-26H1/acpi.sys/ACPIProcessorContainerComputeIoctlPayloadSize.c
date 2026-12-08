@@ -43,7 +43,7 @@ __int64 __fastcall ACPIProcessorContainerComputeIoctlPayloadSize(_QWORD *a1, uns
     }
     v8 = (__int64 *)v2[72];
     *a2 = ((*a2 + 3) & 0xFFFFFFFC) + 4 * v6;
-    result = ACPIAmliBuildObjectPathnameUnicode(v8, (__int64)P, 1);
+    result = ACPIAmliBuildObjectPathnameUnicode(v8, (UNICODE_STRING *)P, 1);
     if ( (int)result < 0 )
     {
       return result;

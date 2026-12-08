@@ -37,7 +37,7 @@ __int64 __fastcall IterateOutputDuplMgrsForRender(
     Global = DXGGLOBAL::GetGlobal();
     return DXGGLOBAL::IterateOutputDuplMgrsWithCallback(
              Global,
-             lambda_e58e30cb45ac044955360754130b33ae_::_lambda_invoker_cdecl_,
+             (int (*)(struct OUTPUTDUPL_MGR_INDIRECT *, void *))lambda_e58e30cb45ac044955360754130b33ae_::_lambda_invoker_cdecl_,
              v10);
   }
   return result;

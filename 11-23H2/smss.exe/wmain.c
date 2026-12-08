@@ -86,7 +86,7 @@ __int64 __fastcall wmain(signed int a1, PCWSTR *a2, __int64 a3, int a4)
   WPP_MAIN_CB = 0LL;
   qword_14002B618 = 1LL;
   WPP_REGISTRATION_GUIDS = (__int64)&WPP_ThisDir_CTLGUID_Smss;
-  WPP_GLOBAL_Control = &WPP_MAIN_CB;
+  WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
   WppInitUm();
   SmpHostSmss = RtlGetCurrentServiceSessionId() == 0;
   SmpGetSoftBootStatus();

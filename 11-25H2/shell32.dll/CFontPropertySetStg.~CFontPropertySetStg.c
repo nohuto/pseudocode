@@ -19,5 +19,5 @@ void __fastcall CFontPropertySetStg::~CFontPropertySetStg(CFontPropertySetStg *t
   {
     (**v2)(v2, 1LL);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
 }

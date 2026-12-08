@@ -24,7 +24,10 @@ void __fastcall AtmosCheck::UpdateLicenseRefreshTimer(AtmosCheck *pv)
 
   ThreadpoolTimer = (_TP_TIMER *)*((_QWORD *)pv + 29);
   if ( ThreadpoolTimer
-    || (ThreadpoolTimer = CreateThreadpoolTimer(AtmosCheck::StaticAtmosRefreshTimerCallback, pv, 0LL),
+    || (ThreadpoolTimer = CreateThreadpoolTimer(
+                            (PTP_TIMER_CALLBACK)AtmosCheck::StaticAtmosRefreshTimerCallback,
+                            pv,
+                            0LL),
         (*((_QWORD *)pv + 29) = ThreadpoolTimer) != 0LL) )
   {
     if ( *((_BYTE *)pv + 249) )

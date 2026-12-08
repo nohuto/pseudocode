@@ -84,7 +84,7 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmFeSetEvictFailed(__int64 a1, unsign
   while ( v6 != a3 );
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 440), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 440));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 440));
   }
   KeAbPostRelease(a1 + 440);
   v13 = KeGetCurrentThread();

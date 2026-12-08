@@ -64,9 +64,10 @@ __int64 __fastcall CPenProcess::Init(CPenProcess *this, const struct CPenProcess
     return 0LL;
   }
   v11 = *((_DWORD *)a3 + 3);
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
-    WPP_SF_slSS(*(_QWORD *)&WPP_GLOBAL_Control[1].Data1, v7, v8, v9, v11, v6, (const wchar_t *)v5);
+    WPP_SF_slSS(WPP_GLOBAL_Control->Logger, v7, v8, v9, v11, v6, (const wchar_t *)v5);
   }
   if ( (unsigned int)dword_18004B1C8 > 5
     && (qword_18004B1D8 & 0x4000000) != 0
@@ -139,10 +140,11 @@ __int64 __fastcall CPenProcess::Init(CPenProcess *this, const struct CPenProcess
       }
     }
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xBu,
       (__int64)&WPP_f886ffadde3a3e0cab7bc46efaff0626_Traceguids,
       "PENSERVICE_CPenProcess::Init");

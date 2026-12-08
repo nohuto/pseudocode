@@ -14,7 +14,7 @@ NTSTATUS TcpTemplatesShutdown()
 
   for ( i = 0LL; i < 4; ++i )
   {
-    result = FwpsCalloutUnregisterByKey0((const GUID *)*(&TemplateCalloutKeys + i));
+    result = FwpsCalloutUnregisterByKey0(*((const GUID **)&TemplateCalloutKeys + i));
   }
   return result;
 }

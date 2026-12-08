@@ -11,7 +11,7 @@ void __fastcall CLibraryDropTarget::~CLibraryDropTarget(CLibraryDropTarget *this
 {
   *(_QWORD *)this = &CLibraryDropTarget::`vftable'{for `IDropTarget'};
   *((_QWORD *)this + 1) = &CLibraryDropTarget::`vftable'{for `CObjectWithSite'};
-  SafeRelease<IViewSettings>((__int64 *)this + 10);
-  SafeRelease<IViewSettings>((__int64 *)this + 11);
+  SafeRelease<IViewSettings>((IUnknown *)this + 10);
+  SafeRelease<IViewSettings>((IUnknown *)this + 11);
   CIDLDropTarget::~CIDLDropTarget(this);
 }

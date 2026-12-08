@@ -142,7 +142,7 @@ LABEL_32:
     StorEtwIORequestDispatch((_IRP *)a2);
   }
   *(_BYTE *)(a2 + 141) = -88;
-  v11 = RaidUnitSubmitRequest(v2, a2);
+  v11 = RaidUnitSubmitRequest(v2, (_IRP *)a2);
 LABEL_46:
   v20 = v11;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

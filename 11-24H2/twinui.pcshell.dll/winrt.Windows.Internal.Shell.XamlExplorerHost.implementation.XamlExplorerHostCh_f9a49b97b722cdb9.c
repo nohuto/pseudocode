@@ -18,7 +18,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   __int64 v3; // rax
   __int64 *v4; // rax
   __int64 v5; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v6; // [rsp+28h] [rbp-20h] BYREF
+  struct IUnknown v6; // [rsp+28h] [rbp-20h] BYREF
   __int64 v7; // [rsp+30h] [rbp-18h] BYREF
 
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow,winrt::Windows::Foundation::IInspectable>>::remove(
@@ -26,11 +26,11 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
     *a2);
   if ( !*((_QWORD *)this + 12) )
   {
-    v6 = 0LL;
+    v6.lpVtbl = 0LL;
     v3 = *((_QWORD *)this + 5);
     *((_QWORD *)this + 5) = 0LL;
     v5 = v3;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 5, &v6);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 5, &v6);
     v4 = winrt::weak_ref<winrt::Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource>::get(&v5, &v7);
     _revoke_impl___event_revoker_UIDesktopWindowXamlSource_Hosting_Xaml_UI_Windows_winrt___MP8type___abi_UIDesktopWindowXamlSource_Hosting_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__AEAAXUIDesktopWindowXamlSource_Hosting_Xaml_UI_Windows_3__Z(
       (__int64)this + 40,
@@ -39,9 +39,9 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v5);
     }
-    if ( v6 )
+    if ( v6.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v6);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v6);
     }
   }
 }

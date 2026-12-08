@@ -66,7 +66,7 @@ BOOLEAN __stdcall CcPinMappedData(
         v17 = ++v12;
       }
       if ( !(unsigned __int8)CcPinFileData(
-                               (__int64)FileObject,
+                               FileObject,
                                &QuadPart,
                                v10,
                                (SharedCacheMap[38] & 0x200) == 0,

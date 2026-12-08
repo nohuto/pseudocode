@@ -18,7 +18,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::System::Threading::Time
   v2 = *(_QWORD *)(a1 + 16);
   *(_BYTE *)(v2 + 176) = 0;
   v4 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v2 + 208), &v4);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v2 + 208), &v4);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
   try
   {

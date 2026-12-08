@@ -49,7 +49,7 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, bool a3, char
   int v24; // eax
   char v25; // si
   bool v26; // zf
-  __int64 v27; // r13
+  struct _DEVICE_OBJECT *v27; // r13
   __int64 v28; // r8
   _QWORD *v30; // rdi
   _DWORD *v31; // rax
@@ -128,7 +128,7 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, bool a3, char
   {
     goto LABEL_11;
   }
-  v11 = DpiAcquireCoreSyncAccessSafe(a1, 1);
+  v11 = DpiAcquireCoreSyncAccessSafe((struct _DEVICE_OBJECT *)a1, 1);
   v12 = v11;
   if ( v11 < 0 )
   {
@@ -367,7 +367,7 @@ LABEL_33:
     memset(v70, 0, 0x48uLL);
     EtwActivityIdControl(3u, (LPGUID)&v70[1]);
     v41 = *(_QWORD **)(v6 + 3480);
-    v27 = v55;
+    v27 = (struct _DEVICE_OBJECT *)v55;
     v70[8] = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
     LODWORD(v70[3]) = 68;
     LOBYTE(v70[6]) = -1;
@@ -381,7 +381,7 @@ LABEL_33:
       if ( (int)MonitorQuerySkippedRemovalState(v42, v44, (bool *)&v48) >= 0 && v48 )
       {
         v45 = DpiPdoHandleChildConnectionChange(
-                v27,
+                (__int64)v27,
                 *((_DWORD *)v43 - 2),
                 -2,
                 0,
@@ -414,7 +414,7 @@ LABEL_33:
   }
   else
   {
-    v27 = v55;
+    v27 = (struct _DEVICE_OBJECT *)v55;
   }
   if ( v49 )
   {

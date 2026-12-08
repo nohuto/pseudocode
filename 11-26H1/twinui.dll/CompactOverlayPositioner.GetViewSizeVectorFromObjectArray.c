@@ -47,7 +47,7 @@ __int64 __fastcall CompactOverlayPositioner::GetViewSizeVectorFromObjectArray(__
   }
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>(
     (__int64)v12,
-    a2);
+    (struct IObjectArray *)a2);
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::begin(
     (__int64)v12,
     (__int64)&v13);
@@ -89,7 +89,7 @@ __int64 __fastcall CompactOverlayPositioner::GetViewSizeVectorFromObjectArray(__
       v19.cx = wil::details::in1diag3::Return_CaughtException(
                  retaddr,
                  (void *)0x4BE,
-                 (unsigned int)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
+                 (__int64)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
                  v10);
       cx = v19.cx;
       goto LABEL_11;

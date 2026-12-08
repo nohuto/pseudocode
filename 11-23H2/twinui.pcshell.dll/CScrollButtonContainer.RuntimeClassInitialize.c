@@ -20,25 +20,26 @@ __int64 __fastcall CScrollButtonContainer::RuntimeClassInitialize(
         int a3,
         __int64 a4,
         __int64 a5,
-        __int64 a6)
+        __int64 a6,
+        __int64 a7)
 {
-  __int64 v7; // r15
-  __int64 (__fastcall *v8)(__int64, _QWORD, __int64, GUID *, __int64); // rdi
-  char v9; // bp
-  int v10; // ebx
-  __int64 v11; // rdx
-  int v13; // eax
-  __int64 v14; // rbx
-  __int64 v15; // r13
+  __int64 v8; // r15
+  __int64 (__fastcall *v9)(__int64, _QWORD, __int64, GUID *, __int64); // rdi
+  char v10; // bp
+  int v11; // ebx
+  __int64 v12; // rdx
+  int v14; // eax
+  __int64 v15; // rbx
+  __int64 v16; // r13
   int Instance; // eax
-  unsigned int v17; // edi
-  __int64 v18; // rdx
-  int v19; // r9d
-  int v20; // eax
-  __int64 v21; // [rsp+38h] [rbp-50h]
+  unsigned int v18; // edi
+  __int64 v19; // rdx
+  int v20; // r9d
+  int v21; // eax
   __int64 v22; // [rsp+38h] [rbp-50h]
+  __int64 v23; // [rsp+38h] [rbp-50h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
-  __int64 v24; // [rsp+90h] [rbp+8h] BYREF
+  __int64 v25; // [rsp+90h] [rbp+8h] BYREF
 
   *(_OWORD *)(a1 + 240) = *(_OWORD *)a2;
   *(_OWORD *)(a1 + 256) = *(_OWORD *)(a2 + 16);
@@ -52,120 +53,120 @@ __int64 __fastcall CScrollButtonContainer::RuntimeClassInitialize(
   *(_OWORD *)(a1 + 384) = *(_OWORD *)(a2 + 144);
   *(_QWORD *)(a1 + 400) = *(_QWORD *)(a2 + 160);
   *(_DWORD *)(a1 + 232) = a3;
-  Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)(a1 + 424), a4);
-  v7 = a6;
-  v8 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, GUID *, __int64))(*(_QWORD *)a6 + 120LL);
+  Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)(a1 + 424), (struct IWeakReference *)a4);
+  v8 = a6;
+  v9 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, GUID *, __int64))(*(_QWORD *)a6 + 120LL);
   Microsoft::WRL::ComPtr<IWICBitmapDecoder>::InternalRelease((__int64 *)(a1 + 88));
-  v9 = 1;
-  v24 = 0x100000001LL;
-  v10 = v8(v7, 0LL, 0x100000001LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, a1 + 88);
-  if ( v10 < 0 )
+  v10 = 1;
+  v25 = 0x100000001LL;
+  v11 = v9(v8, 0LL, 0x100000001LL, &GUID_47267895_a4f8_4012_9e98_087c619e7cfc, a1 + 88);
+  if ( v11 < 0 )
   {
-    v11 = 58LL;
+    v12 = 58LL;
 LABEL_3:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v11,
+      v12,
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\scrollbuttoncontainerelement.cpp",
-      (const char *)(unsigned int)v10);
-    return (unsigned int)v10;
+      (const char *)(unsigned int)v11);
+    return (unsigned int)v11;
   }
-  v24 = a1;
+  v25 = a1;
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)(a1 + 432));
-  v13 = Microsoft::WRL::Details::MakeAndInitialize<WeakReference::CWeakReference<CScrollButtonContainer>,WeakReference::CWeakReference<CScrollButtonContainer>,CScrollButtonContainer * &>(
+  v14 = Microsoft::WRL::Details::MakeAndInitialize<WeakReference::CWeakReference<CScrollButtonContainer>,WeakReference::CWeakReference<CScrollButtonContainer>,CScrollButtonContainer * &>(
           (_QWORD *)(a1 + 432),
-          &v24);
-  v10 = v13;
-  if ( v13 < 0 )
+          &v25);
+  v11 = v14;
+  if ( v14 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
       49LL,
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\CustomWeakReference.h",
-      (const char *)(unsigned int)v13);
-    v11 = 59LL;
+      (const char *)(unsigned int)v14);
+    v12 = 59LL;
     goto LABEL_3;
   }
-  v24 = *(_QWORD *)(a1 + 432);
-  v14 = v24;
-  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v24);
+  v25 = *(_QWORD *)(a1 + 432);
+  v15 = v25;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v25);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)(a1 + 408));
-  v15 = a5;
+  v16 = a5;
   Instance = CGlyphButtonElement_CreateInstance(
                (*(_DWORD *)(a1 + 232) & 1) != 0 ? -6293 : -6386,
                1,
                (_OWORD *)(a1 + 280),
                2 * (*(_DWORD *)(a1 + 232) & 1u) + 13018,
-               v14,
+               v15,
                a5,
-               v7,
-               v21,
+               v8,
+               v22,
                (CGlyphButtonElement *)(a1 + 408));
-  v17 = Instance;
+  v18 = Instance;
   if ( Instance >= 0 )
   {
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)(a1 + 416));
     if ( (*(_BYTE *)(a1 + 232) & 1) != 0 )
     {
-      v19 = 13021;
-      v20 = 1;
+      v20 = 13021;
+      v21 = 1;
     }
     else
     {
-      v20 = 0;
-      v19 = 13019;
+      v21 = 0;
+      v20 = 13019;
     }
     Instance = CGlyphButtonElement_CreateInstance(
-                 v20 != 0 ? -6292 : -6387,
+                 v21 != 0 ? -6292 : -6387,
                  1,
                  (_OWORD *)(a1 + 280),
-                 v19,
-                 v14,
+                 v20,
                  v15,
+                 v16,
                  a6,
-                 v22,
+                 v23,
                  (CGlyphButtonElement *)(a1 + 416));
-    v17 = Instance;
+    v18 = Instance;
     if ( Instance >= 0 )
     {
       Instance = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a1 + 64LL))(a1, *(_QWORD *)(a1 + 408));
-      v17 = Instance;
+      v18 = Instance;
       if ( Instance >= 0 )
       {
         Instance = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a1 + 64LL))(a1, *(_QWORD *)(a1 + 416));
-        v17 = Instance;
+        v18 = Instance;
         if ( Instance >= 0 )
         {
-          v9 = 0;
-          v17 = 0;
+          v10 = 0;
+          v18 = 0;
           goto LABEL_19;
         }
-        v18 = 89LL;
+        v19 = 89LL;
       }
       else
       {
-        v18 = 88LL;
+        v19 = 88LL;
       }
     }
     else
     {
-      v18 = 86LL;
+      v19 = 86LL;
     }
   }
   else
   {
-    v18 = 76LL;
+    v19 = 76LL;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v18,
+    v19,
     (__int64)"pcshell\\twinui\\multitaskingview\\lib\\scrollbuttoncontainerelement.cpp",
     (const char *)(unsigned int)Instance);
 LABEL_19:
-  if ( v9 )
+  if ( v10 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 80LL))(a1);
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v24);
-  return v17;
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v25);
+  return v18;
 }

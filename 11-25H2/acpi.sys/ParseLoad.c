@@ -16,7 +16,7 @@ __int64 __fastcall ParseLoad(_QWORD *a1, __int64 a2, void *a3)
   int *v3; // rdi
   int v6; // ecx
   unsigned int v7; // ebx
-  int *v8; // rdx
+  __int64 v8; // rdx
   bool v9; // zf
   __int64 v10; // rcx
   _QWORD *v11; // rcx
@@ -25,7 +25,7 @@ __int64 __fastcall ParseLoad(_QWORD *a1, __int64 a2, void *a3)
   v3 = (int *)(a2 + 16);
   v6 = *(_DWORD *)(a2 + 16);
   v7 = (unsigned int)a3;
-  v8 = (int *)(a2 + 16);
+  v8 = a2 + 16;
   switch ( v6 & 0xF )
   {
     case 0:
@@ -79,10 +79,10 @@ LABEL_20:
       v7 = ((__int64 (__fastcall *)(__int64, __int64, _QWORD *))ghLoadTable)(18LL, 2LL, a1);
       if ( v7 != 259 )
       {
-        v8 = (int *)(a2 + 16);
+        v8 = a2 + 16;
 LABEL_12:
         v9 = (++*v3 & 0x10000) == 0;
-        v3 = v8;
+        v3 = (int *)v8;
         v10 = *(_QWORD *)(a2 + 48);
         if ( v9 )
         {
@@ -104,7 +104,7 @@ LABEL_15:
       ++*v3;
       v11 = (_QWORD *)a1[52];
       a1[52] = v11[1];
-      HeapFree(v11, (DWORD)v8, a3);
+      HeapFree(v11, v8, a3);
       break;
   }
   return v7;

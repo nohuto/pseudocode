@@ -9,28 +9,28 @@
  *     NtfsSendBypassIoctl
  */
 
-__int64 __fastcall NtfsBypassIoDisableCore(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsBypassIoDisableCore(__int64 a1, _FILE_OBJECT *a2)
 {
   __int64 v2; // r14
-  __int64 v4; // rcx
+  char *FsContext; // rcx
   __int64 v6; // rsi
   volatile signed __int32 *v7; // rbx
   int v8; // eax
   char v10; // [rsp+30h] [rbp-48h] BYREF
 
   v2 = *(_QWORD *)(a1 + 104);
-  v4 = *(_QWORD *)(a2 + 24);
+  FsContext = (char *)a2->FsContext;
   v6 = *(_QWORD *)(v2 + 11784);
-  if ( v4 && (*(_BYTE *)(v4 + 7) & 0xF0u) >= 0x40 )
+  if ( FsContext && (FsContext[7] & 0xF0u) >= 0x40 )
   {
-    v7 = (volatile signed __int32 *)(v4 + 104);
+    v7 = (volatile signed __int32 *)(FsContext + 104);
   }
   else
   {
     v7 = 0LL;
   }
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(v6 + 16), 0);
-  *(_DWORD *)(a2 + 80) &= ~0x800000u;
+  a2->Flags &= ~0x800000u;
   _InterlockedDecrement(v7);
   v8 = *(_DWORD *)(v6 + 8);
   if ( v8 <= 1 )

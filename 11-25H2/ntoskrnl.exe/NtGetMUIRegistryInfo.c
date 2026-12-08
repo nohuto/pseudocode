@@ -33,21 +33,17 @@ NTSTATUS NtGetMUIRegistryInfo(ULONG Flags, PULONG DataSize, PVOID Data)
   __int128 v15; // [rsp+78h] [rbp-80h]
   HANDLE Handle; // [rsp+88h] [rbp-70h] BYREF
   _KEVENT Event; // [rsp+90h] [rbp-68h] BYREF
-  __int128 v18; // [rsp+A8h] [rbp-50h] BYREF
-  __int64 v19; // [rsp+B8h] [rbp-40h]
-  int v20; // [rsp+C0h] [rbp-38h]
-  int v21; // [rsp+C4h] [rbp-34h]
-  __int128 v22; // [rsp+C8h] [rbp-30h]
-  char v23; // [rsp+118h] [rbp+20h]
+  OBJECT_ATTRIBUTES v18; // [rsp+A8h] [rbp-50h] BYREF
+  char v19; // [rsp+118h] [rbp+20h]
 
-  DWORD1(v18) = 0;
-  v21 = 0;
+  *(&v18.Length + 1) = 0;
+  *(&v18.Attributes + 1) = 0;
   memset(&Event, 0, sizeof(Event));
   Handle = 0LL;
   v13 = 0LL;
   v14 = 0LL;
   v15 = 0LL;
-  v23 = 0;
+  v19 = 0;
   if ( !KeGetCurrentThread()->PreviousMode || InitSafeBootMode )
   {
     goto LABEL_25;
@@ -101,7 +97,7 @@ LABEL_10:
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     ExAcquireResourceExclusiveLite(MUIRegistryLock, 1u);
-    v23 = 1;
+    v19 = 1;
     if ( MUIRegistryInfo != (PVOID)-1LL )
     {
       if ( (v8 & 1) != 0 )
@@ -118,11 +114,11 @@ LABEL_10:
         *((_QWORD *)&v14 + 1) = (unsigned __int16)PsInstallUILanguageId;
         *(_QWORD *)&v15 = (unsigned __int16)PsMachineUILanguageId;
         DWORD2(v15) = -1073741823;
-        LODWORD(v18) = 48;
-        *((_QWORD *)&v18 + 1) = 0LL;
-        v20 = 512;
-        v19 = 0LL;
-        v22 = 0LL;
+        v18.Length = 48;
+        v18.RootDirectory = 0LL;
+        v18.Attributes = OBJ_KERNEL_HANDLE;
+        v18.ObjectName = 0LL;
+        *(_OWORD *)&v18.SecurityDescriptor = 0LL;
         v7 = PsCreateSystemThreadEx(
                (__int64)&Handle,
                0x1FFFFF,
@@ -236,7 +232,7 @@ LABEL_25:
     v7 = STATUS_UNSUCCESSFUL;
   }
 LABEL_26:
-  if ( v23 )
+  if ( v19 )
   {
     ExReleaseResourceLite(MUIRegistryLock);
     KeLeaveCriticalRegion();

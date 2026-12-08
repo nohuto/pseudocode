@@ -12,21 +12,21 @@
  */
 
 __int64 __fastcall KeQueryProcessAvailableCpus(
-        __int64 a1,
+        PEPROCESS a1,
         struct _KAFFINITY_EX *a2,
         _QWORD *a3,
         ULONGLONG *a4,
         _DWORD *a5)
 {
-  __int64 v5; // rbx
-  ULONGLONG TickLock; // rdi
+  _KPROCESS_AVAILABLE_CPU_STATE *AvailableCpuState; // rbx
+  ULONGLONG AsULong64; // rdi
   __int64 result; // rax
 
-  v5 = *(_QWORD *)(a1 + 448);
-  TickLock = *(_QWORD *)v5;
-  if ( *(_QWORD *)(v5 + 8) == KiCpuSetSequence && *(_QWORD *)(v5 + 16) == KiForceParkingSequence )
+  AvailableCpuState = a1->AvailableCpuState;
+  AsULong64 = AvailableCpuState->SequenceNumber.AsULong64;
+  if ( *(_OWORD *)&AvailableCpuState->CpuSetSequenceNumber == __PAIR128__(KiForceParkingSequence, KiCpuSetSequence) )
   {
-    if ( a3 && *a3 == TickLock )
+    if ( a3 && *a3 == AsULong64 )
     {
       result = 2147483698LL;
       goto LABEL_9;
@@ -38,19 +38,19 @@ __int64 __fastcall KeQueryProcessAvailableCpus(
   }
   do
   {
-    TickLock = RtlBeginReadTickLock((PULONGLONG)v5);
+    AsULong64 = RtlBeginReadTickLock(&AvailableCpuState->SequenceNumber.AsULong64);
     if ( a2 )
     {
-      RtlpCopyAffinityEx(a2, a2->Size, *(struct _KAFFINITY_EX **)(v5 + 24));
+      RtlpCopyAffinityEx(a2, a2->Size, AvailableCpuState->Affinity);
     }
     if ( a5 )
     {
-      *a5 = RtlCountSetBitsAffinityEx(*(unsigned __int16 **)(v5 + 24));
+      *a5 = RtlCountSetBitsAffinityEx(&AvailableCpuState->Affinity->Count);
     }
   }
-  while ( *(_QWORD *)v5 != TickLock );
+  while ( AvailableCpuState->SequenceNumber.AsULong64 != AsULong64 );
   result = 0LL;
 LABEL_9:
-  *a4 = TickLock;
+  *a4 = AsULong64;
   return result;
 }

@@ -13,7 +13,7 @@
  *     PopComputeWatchdogTimeout
  */
 
-__int64 __fastcall PopEnableIrpWatchdog(__int64 a1)
+__int64 __fastcall PopEnableIrpWatchdog(IRP *a1)
 {
   __int64 v1; // rbx
   unsigned __int64 v2; // rdi
@@ -26,7 +26,7 @@ __int64 __fastcall PopEnableIrpWatchdog(__int64 a1)
   _DWORD *SchedulerAssist; // r9
   bool v10; // zf
 
-  v1 = *(_QWORD *)(a1 + 72LL * *(char *)(a1 + 66) + 200);
+  v1 = *((_QWORD *)&a1->Tail.CompletionKey + 9 * a1->StackCount + 10);
   v2 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v1 + 288));
   if ( !*(_DWORD *)(v1 + 296) )
   {
@@ -42,7 +42,7 @@ __int64 __fastcall PopEnableIrpWatchdog(__int64 a1)
       {
         *(_DWORD *)(v1 + 120) = 275;
         *(_QWORD *)(v1 + 152) = v1;
-        *(_QWORD *)(v1 + 144) = &PopIrpWatchdog;
+        *(_QWORD *)(v1 + 144) = PopIrpWatchdog;
         *(_QWORD *)(v1 + 176) = 0LL;
         *(_QWORD *)(v1 + 136) = 0LL;
         *(_QWORD *)(v1 + 56) = 0LL;
@@ -75,7 +75,7 @@ __int64 __fastcall PopEnableIrpWatchdog(__int64 a1)
       SchedulerAssist[5] &= result;
       if ( v10 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

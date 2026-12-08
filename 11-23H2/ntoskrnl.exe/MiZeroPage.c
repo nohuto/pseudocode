@@ -45,7 +45,7 @@
 
 __int64 __fastcall MiZeroPage(_BYTE *a1, _QWORD *a2)
 {
-  __int64 v3; // r12
+  _BYTE *v3; // r12
   __int64 v4; // r8
   __int64 v5; // r13
   __m128i *v6; // rdi
@@ -145,14 +145,14 @@ __int64 __fastcall MiZeroPage(_BYTE *a1, _QWORD *a2)
   int v102; // [rsp+D8h] [rbp-158h]
   unsigned __int64 v103; // [rsp+E0h] [rbp-150h]
   int v104[4]; // [rsp+E8h] [rbp-148h] BYREF
-  __int64 v105; // [rsp+F8h] [rbp-138h]
+  _BYTE *v105; // [rsp+F8h] [rbp-138h]
   __int64 v106; // [rsp+108h] [rbp-128h]
   struct _KTHREAD *v107; // [rsp+110h] [rbp-120h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+118h] [rbp-118h] BYREF
   _QWORD v109[24]; // [rsp+138h] [rbp-F8h] BYREF
 
-  v3 = (__int64)a1;
-  v105 = (__int64)a1;
+  v3 = a1;
+  v105 = a1;
   memset(&LockHandle, 0, sizeof(LockHandle));
   v4 = 0LL;
   v80 = 0LL;
@@ -179,7 +179,7 @@ __int64 __fastcall MiZeroPage(_BYTE *a1, _QWORD *a2)
     }
     if ( (HvlEnlightenments & 0x200000) != 0 && a1[72] )
     {
-      MiZeroPageMakeHot(v5, v8, v3, (__int64)a2);
+      MiZeroPageMakeHot(v5, v8, (__int64)v3, (__int64)a2);
       a1 = v91;
       v9 = v99;
       v4 = v80;
@@ -193,11 +193,11 @@ __int64 __fastcall MiZeroPage(_BYTE *a1, _QWORD *a2)
     v99 = (unsigned int)v8;
   }
   v11 = v4;
-  if ( a1 == (_BYTE *)v3 )
+  if ( a1 == v3 )
   {
     ++dword_140C13100[v9];
   }
-  v98 = MiZeroEngineMemory(*(_QWORD **)(v3 + 88), 1, v6, v10 << 12);
+  v98 = MiZeroEngineMemory(*((_QWORD **)v3 + 11), 1, v6, v10 << 12);
   v81 = 1;
   v12 = 1;
   v97 = 1;
@@ -216,7 +216,7 @@ __int64 __fastcall MiZeroPage(_BYTE *a1, _QWORD *a2)
     && !v91[70] )
   {
     v88 = 1;
-    v90 = MiSetZeroPageThreadPriority(v3, 1);
+    v90 = MiSetZeroPageThreadPriority((__int64)v3, 1);
     --CurrentThread->SpecialApcDisable;
     v48 = (__int64)(a2 + 27);
     v106 = 0LL;
@@ -226,10 +226,7 @@ __int64 __fastcall MiZeroPage(_BYTE *a1, _QWORD *a2)
     _disable();
     AbEntrySummary = v49->AbEntrySummary;
     if ( v49->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v47, (__int64)v49),
-          v48 = (__int64)(a2 + 27),
-          v49 = v86,
-          AbEntrySummary) )
+      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v47, v49), v48 = (__int64)(a2 + 27), v49 = v86, AbEntrySummary) )
     {
       _BitScanForward(&v52, AbEntrySummary);
       v96 = v52;
@@ -270,7 +267,7 @@ __int64 __fastcall MiZeroPage(_BYTE *a1, _QWORD *a2)
     }
     if ( (_DWORD)v106 )
     {
-      KiAbThreadRemoveBoostsSlow((ULONG_PTR)v49, v48, v106);
+      KiAbThreadRemoveBoostsSlow(v49, v48, v106);
       v48 = (__int64)(a2 + 27);
     }
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)v48, 17LL, 0LL) )
@@ -377,7 +374,7 @@ LABEL_11:
   {
     if ( v83 )
     {
-      v45 = *(_QWORD *)(v3 + 344);
+      v45 = *((_QWORD *)v3 + 43);
       v46 = *(_QWORD *)(v45 + 312);
       *(_QWORD *)(v45 + 312) = 0LL;
       MiFreeUltraMapping(v46);
@@ -387,7 +384,7 @@ LABEL_11:
     {
       v18 = *v7;
       v94 = *v7;
-      v19 = *(_QWORD *)(v3 + 32);
+      v19 = *((_QWORD *)v3 + 4);
       v103 = v19;
       memset(v109, 0, 0xB8uLL);
       for ( i = v19; i >= 0xFFFFF68000000000uLL; i = (__int64)(i << 25) >> 16 )
@@ -482,7 +479,7 @@ LABEL_23:
   v28 = v80;
   if ( v80 && v97 )
   {
-    *(_QWORD *)(v3 + 344) = 0LL;
+    *((_QWORD *)v3 + 43) = 0LL;
   }
   v29 = v81;
   if ( v81 || P )
@@ -539,7 +536,7 @@ LABEL_78:
   {
     v32 = 1;
     ++dword_140C130C4;
-    *(_QWORD *)(v3 + 24) = 0LL;
+    *((_QWORD *)v3 + 3) = 0LL;
     *(_BYTE *)(v5 + 34) &= ~8u;
     v33 = 128LL;
     if ( qword_140C65C00 )
@@ -654,7 +651,7 @@ LABEL_49:
       }
       __writecr8(v89);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -695,7 +692,7 @@ LABEL_49:
     {
       KiCheckForKernelApcDelivery();
     }
-    MiSetZeroPageThreadPriority(v3, v90);
+    MiSetZeroPageThreadPriority((__int64)v3, v90);
   }
   return v98;
 }

@@ -20,7 +20,7 @@ void __fastcall ADAPTER_DISPLAY::SetDisplayModeInfo(
   __int64 v6; // rdx
   __int64 v7; // r8
   PERESOURCE *v8; // rax
-  __int64 v9; // rsi
+  unsigned __int64 v9; // rsi
   PERESOURCE *v10; // rcx
   int v11; // eax
   PERESOURCE *v12; // rcx

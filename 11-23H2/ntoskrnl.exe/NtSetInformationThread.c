@@ -140,7 +140,7 @@ NTSTATUS __stdcall NtSetInformationThread(
   unsigned int v70; // edi
   PETHREAD v71; // rcx
   __int64 v72; // rdi
-  PETHREAD v73; // rsi
+  struct _KTHREAD *v73; // rsi
   _KPROCESS *v74; // r15
   struct _KTHREAD *v75; // rcx
   int v76; // edi
@@ -457,7 +457,7 @@ LABEL_42:
           v74 = Thread->Process;
           if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)&v74[1].ProfileListHead.Blink) )
           {
-            if ( !KiSetLegacyAffinityThread((__int64)v73, v72) )
+            if ( !KiSetLegacyAffinityThread(v73, v72) )
             {
               LODWORD(v7) = -1073741811;
             }
@@ -651,7 +651,7 @@ LABEL_123:
         v46 = KeSetIdealProcessorThread(Thread, v44);
         if ( (v45->MiscFlags & 0x400) == 0 )
         {
-          PspWriteTebIdealProcessor((__int64)CurrentThread, (__int64)v45);
+          PspWriteTebIdealProcessor(CurrentThread, (__int64)v45);
         }
 LABEL_107:
         ObfDereferenceObjectWithTag(v45, 'yQsP');
@@ -950,8 +950,8 @@ LABEL_166:
         }
         else
         {
-          KeSetUserAffinityThread((__int64)Thread, (unsigned __int16 *)v139);
-          KeQueryPrimaryGroupProcess((__int64)v65, v105);
+          KeSetUserAffinityThread(Thread, (unsigned __int16 *)v139);
+          KeQueryPrimaryGroupProcess(v65, v105);
           v100 = 0;
           if ( !(unsigned int)KeIsEmptyAffinityEx(v139) )
           {
@@ -1009,11 +1009,11 @@ LABEL_166:
           {
             if ( HIDWORD(v117) )
             {
-              v84 = KeEnableProfiling((__int64)Thread, SDWORD2(v117), v117, v118);
+              v84 = KeEnableProfiling(Thread, SDWORD2(v117), v117, v118);
             }
             else
             {
-              v84 = KeDisableProfiling((__int64)Thread, v118);
+              v84 = KeDisableProfiling(Thread, v118);
             }
           }
           else
@@ -1049,7 +1049,7 @@ LABEL_166:
         {
           if ( (v45->MiscFlags & 0x400) == 0 )
           {
-            PspWriteTebIdealProcessor((__int64)CurrentThread, (__int64)v45);
+            PspWriteTebIdealProcessor(CurrentThread, (__int64)v45);
           }
           *(_PROCESSOR_NUMBER *)ThreadInformation = v106;
         }
@@ -1086,7 +1086,7 @@ LABEL_166:
             ObfDereferenceObjectWithTag(v119, 'yQsP');
             return STATUS_INVALID_SESSION;
           }
-          if ( !KeSetThreadChargeOnlySchedulingGroup((__int64)CurrentThread, v85) )
+          if ( !KeSetThreadChargeOnlySchedulingGroup(CurrentThread, v85) )
           {
             ObfDereferenceObjectWithTag(v7, 'yQsP');
             return STATUS_THREAD_ALREADY_IN_SESSION;
@@ -1094,7 +1094,7 @@ LABEL_166:
         }
         else
         {
-          if ( !KeSetThreadChargeOnlySchedulingGroup((__int64)CurrentThread, 0LL) )
+          if ( !KeSetThreadChargeOnlySchedulingGroup(CurrentThread, 0LL) )
           {
             return STATUS_THREAD_NOT_IN_SESSION;
           }
@@ -1223,7 +1223,7 @@ LABEL_82:
           v41 = Thread;
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&Thread[1].WaitBlockList, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)&v41[1].WaitBlockList);
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&v41[1].WaitBlockList);
           }
           KeAbPostRelease((ULONG_PTR)&v41[1].WaitBlockList);
           KeLeaveCriticalRegionThread((__int64)CurrentThread);
@@ -1262,7 +1262,7 @@ LABEL_82:
         {
           return result;
         }
-        LODWORD(v7) = KeSetSelectedCpuSetsThread((__int64)Thread, (unsigned int)v4 >> 3, v140);
+        LODWORD(v7) = KeSetSelectedCpuSetsThread(Thread, (unsigned int)v4 >> 3, v140);
         goto LABEL_21;
       case ThreadDynamicCodePolicyInfo:
         if ( *(_QWORD *)v101 != -2LL )
@@ -1406,7 +1406,7 @@ LABEL_176:
           }
           v92 = IoThreadToProcess(Thread);
           ProcessSilo = PsGetProcessSilo((__int64)v92);
-          IsSiloInSilo = PspIsSiloInSilo((__int64)v91, ProcessSilo);
+          IsSiloInSilo = PspIsSiloInSilo(v91, ProcessSilo);
           v95 = v91;
           if ( !IsSiloInSilo
             || (EffectiveServerSilo = PsGetEffectiveServerSilo(v91),

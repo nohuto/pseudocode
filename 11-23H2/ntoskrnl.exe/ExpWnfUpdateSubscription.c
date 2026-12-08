@@ -23,9 +23,9 @@ __int64 __fastcall ExpWnfUpdateSubscription(
 {
   _QWORD *v9; // rax
   _QWORD *v13; // rbx
-  volatile signed __int32 *v15; // rsi
-  __int64 v16; // rax
-  __int64 v17; // rbp
+  _EX_RUNDOWN_REF *v15; // rsi
+  __int64 *v16; // rax
+  __int64 *v17; // rbp
   int v18; // edx
   int v19; // r9d
   int v20; // r8d
@@ -50,18 +50,18 @@ __int64 __fastcall ExpWnfUpdateSubscription(
       return 3221225524LL;
     }
   }
-  v15 = (volatile signed __int32 *)(a2 + 104);
+  v15 = (_EX_RUNDOWN_REF *)(a2 + 104);
   *a7 = 0;
   *a8 = 0;
-  v16 = KeAbPreAcquire(a2 + 104, 0LL, 0LL);
+  v16 = (__int64 *)KeAbPreAcquire(a2 + 104, 0LL);
   v17 = v16;
-  if ( _interlockedbittestandset64(v15, 0LL) )
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v15, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v15, v16, v15);
+    ExfAcquirePushLockExclusiveEx(&v15->Count, v16, (__int64)v15);
   }
   if ( v17 )
   {
-    *(_BYTE *)(v17 + 18) = 1;
+    *((_BYTE *)v17 + 18) = 1;
   }
   v18 = *((_DWORD *)v13 + 25) & 1;
   if ( (a5 & 1) != 0 )
@@ -98,7 +98,7 @@ __int64 __fastcall ExpWnfUpdateSubscription(
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v15, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v15);
+    ExfTryToWakePushLock(v15);
   }
   KeAbPostRelease((ULONG_PTR)v15);
   ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)v13 + 1);

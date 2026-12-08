@@ -213,7 +213,7 @@ LABEL_59:
               }
               LODWORD(CurrentThread[1].WaitListEntry.Flink) = v42;
             }
-            v43 = MmAccessFault(0LL, (__int64)(v8 << 25) >> 16);
+            v43 = MmAccessFault(0LL, (__int64)(v8 << 25) >> 16, 0, 0LL);
             if ( v43 < 0 )
             {
               v45 = v54;
@@ -416,7 +416,7 @@ LABEL_39:
           *(_QWORD *)(v23 + 24) &= 0xFFFFFF0000000000uLL;
           MiClearPfnReuseFields(v23);
           *(_QWORD *)(v23 + 24) |= 0x4000000000000000uLL;
-          MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((v23 + 0x220000000000LL) >> 4));
+          MiInsertPageInFreeOrZeroedList(0xAAAAAAAAAAAAAAABuLL * ((v23 + 0x220000000000LL) >> 4), 2);
           _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           v6 = 0LL;
           goto LABEL_10;

@@ -43,13 +43,12 @@ __int64 __fastcall CGrepConditionEvaluator::v_DoesItemMatchLeafCondition(
   PROPVARIANT *v23; // rbx
   ULONG pulRet; // [rsp+40h] [rbp-49h] BYREF
   PROPVARIANT *propvarIn; // [rsp+48h] [rbp-41h]
-  int v27; // [rsp+50h] [rbp-39h] BYREF
+  LONG v27; // [rsp+50h] [rbp-39h] BYREF
   enum tagCONDITION_OPERATION v28; // [rsp+54h] [rbp-35h]
   int *v29; // [rsp+58h] [rbp-31h]
-  __int16 v30; // [rsp+60h] [rbp-29h] BYREF
-  int v31; // [rsp+68h] [rbp-21h]
+  PROPVARIANT v30; // [rsp+60h] [rbp-29h] BYREF
   struct ICondition *pitem; // [rsp+78h] [rbp-11h] BYREF
-  __int64 v33; // [rsp+80h] [rbp-9h] BYREF
+  __int64 v32; // [rsp+80h] [rbp-9h] BYREF
 
   appended = 0;
   v29 = a8;
@@ -141,12 +140,12 @@ LABEL_39:
     v11 = 2;
     goto LABEL_39;
   }
-  v33 = 0LL;
+  v32 = 0LL;
   pitem = a5;
   v18 = CDSA_Base<CONDITIONBITSSETCACHE>::Search(v17, (const struct CONDITIONBITSSETCACHE *)&pitem);
   if ( v18 == -1 )
   {
-    appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)&v33);
+    appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)&v32);
     if ( appended < 0 )
     {
       goto LABEL_40;
@@ -156,12 +155,12 @@ LABEL_39:
     {
       goto LABEL_40;
     }
-    v19 = v33;
+    v19 = v32;
   }
   else
   {
     v19 = *((_DWORD *)DSA_GetItemPtr(**((HDSA **)this + 26), v18) + 2);
-    LODWORD(v33) = v19;
+    LODWORD(v32) = v19;
   }
   if ( !v19 )
   {
@@ -172,16 +171,16 @@ LABEL_40:
   }
   v20 = *v12;
   v27 = 0;
-  v21 = (*(__int64 (__fastcall **)(__int64, _QWORD, int *))(*(_QWORD *)v20 + 48LL))(v20, pulRet, &v27);
+  v21 = (*(__int64 (__fastcall **)(__int64, _QWORD, LONG *))(*(_QWORD *)v20 + 48LL))(v20, pulRet, &v27);
   v22 = a6;
   appended = v21;
   v23 = propvarIn;
   if ( v21 >= 0 )
   {
     pulRet = 0;
-    v30 = 19;
-    v31 = v27;
-    appended = BitwiseCompareValues((__int64)propvarIn, (__int64)&v30, v33, a6, (int *)&pulRet);
+    v30.vt = 19;
+    v30.lVal = v27;
+    appended = BitwiseCompareValues(propvarIn, &v30, v32, a6, (int *)&pulRet);
     if ( appended >= 0 )
     {
       *(_DWORD *)a7 = 2 - (pulRet != 0);

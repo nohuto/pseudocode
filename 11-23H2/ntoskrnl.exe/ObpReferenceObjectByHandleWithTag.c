@@ -121,7 +121,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
 {
   struct _KTHREAD *CurrentThread; // r12
   unsigned int v9; // edi
-  unsigned __int64 v10; // rbx
+  ULONG_PTR v10; // rbx
   _KPROCESS *Process; // rsi
   ULONG_PTR v12; // rbx
   signed __int64 BugCheckParameter4; // rbp
@@ -154,7 +154,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
   char v41; // [rsp+30h] [rbp-68h]
   _EX_RUNDOWN_REF *v42; // [rsp+38h] [rbp-60h]
   signed __int64 v43[3]; // [rsp+40h] [rbp-58h] BYREF
-  unsigned __int64 v44; // [rsp+A0h] [rbp+8h]
+  ULONG_PTR v44; // [rsp+A0h] [rbp+8h]
 
   v44 = a1;
   CurrentThread = KeGetCurrentThread();
@@ -186,7 +186,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
         }
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(v12 - 48);
+          ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(v12 - 48), 1, 1, Tag);
         }
         BugCheckParameter4 = _InterlockedIncrement64((volatile signed __int64 *)(v12 - 48));
         if ( BugCheckParameter4 <= 1 )
@@ -213,7 +213,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
         }
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo((_DWORD)CurrentThread - 48);
+          ObpPushStackInfo(&CurrentThread[-1].SystemAffinityTokenListHead, 1, 1, Tag);
         }
         v14 = _InterlockedIncrement64((volatile signed __int64 *)&CurrentThread[-1].SystemAffinityTokenListHead);
         if ( v14 <= 1 )
@@ -336,9 +336,9 @@ LABEL_48:
   *(_QWORD *)&v21 = v20;
   *((_QWORD *)&v21 + 1) = v19;
   v22 = _InterlockedCompareExchange128(v18, v19, v20 - 2, (signed __int64 *)&v21);
+  v19 = *((_QWORD *)&v21 + 1);
   v20 = v21;
   *(_OWORD *)v43 = v21;
-  v19 = *((_QWORD *)&v21 + 1);
   if ( !v22 )
   {
     goto LABEL_46;
@@ -362,7 +362,7 @@ LABEL_60:
 LABEL_61:
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(HandlePointer);
+    ObpPushStackInfo((_SINGLE_LIST_ENTRY *)HandlePointer, 1, 1, Tag);
   }
   v28 = ObHeaderCookie ^ *(_BYTE *)(HandlePointer + 24) ^ BYTE1(HandlePointer);
   if ( !a3 || *(_BYTE *)(a3 + 40) != v28 )

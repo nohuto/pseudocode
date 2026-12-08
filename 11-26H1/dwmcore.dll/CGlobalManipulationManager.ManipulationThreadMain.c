@@ -32,7 +32,7 @@ __int64 __fastcall CGlobalManipulationManager::ManipulationThreadMain(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x4000) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &MANIPULATION_THREAD_STARTUP,
       a3,
       1u,
@@ -78,7 +78,7 @@ __int64 __fastcall CGlobalManipulationManager::ManipulationThreadMain(
     {
       ModuleFailFastForHRESULT(v8, retaddr);
     }
-    v9 = (*(__int64 (__fastcall **)(struct IMessageSession *, HANDLE, __int64 (__fastcall *)(), CGlobalManipulationManager *))(*(_QWORD *)*v4 + 272LL))(
+    v9 = (*(__int64 (__fastcall **)(struct IMessageSession *, HANDLE, __int64 (__fastcall *)(CManipulationManager *), CGlobalManipulationManager *))(*(_QWORD *)*v4 + 272LL))(
            *v4,
            hEvent,
            CGlobalManipulationManager::ManipulationThreadMain_::_25_::_lambda_1_::_lambda_invoker_cdecl_,
@@ -87,7 +87,7 @@ __int64 __fastcall CGlobalManipulationManager::ManipulationThreadMain(
     {
       ModuleFailFastForHRESULT(v9, retaddr);
     }
-    v10 = (*(__int64 (__fastcall **)(struct IMessageSession *, void * near *, __int64 (__fastcall *)(), CGlobalManipulationManager *))(*(_QWORD *)*v4 + 272LL))(
+    v10 = (*(__int64 (__fastcall **)(struct IMessageSession *, void * near *, __int64 (__fastcall *)(CManipulationManager *), CGlobalManipulationManager *))(*(_QWORD *)*v4 + 272LL))(
             *v4,
             CManipulationManager::s_rghWaitEvents,
             CGlobalManipulationManager::ManipulationThreadMain_::_30_::_lambda_2_::_lambda_invoker_cdecl_,
@@ -96,7 +96,7 @@ __int64 __fastcall CGlobalManipulationManager::ManipulationThreadMain(
     {
       ModuleFailFastForHRESULT(v10, retaddr);
     }
-    v11 = (*(__int64 (__fastcall **)(struct IMessageSession *, HANDLE, __int64 (__fastcall *)(), CGlobalManipulationManager *))(*(_QWORD *)*v4 + 272LL))(
+    v11 = (*(__int64 (__fastcall **)(struct IMessageSession *, HANDLE, __int64 (__fastcall *)(__int64), CGlobalManipulationManager *))(*(_QWORD *)*v4 + 272LL))(
             *v4,
             qword_1803F9A80,
             CGlobalManipulationManager::ManipulationThreadMain_::_35_::_lambda_3_::_lambda_invoker_cdecl_,
@@ -113,7 +113,7 @@ __int64 __fastcall CGlobalManipulationManager::ManipulationThreadMain(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x4000) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &MANIPULATION_THREAD_CLEANUP,
       v6,
       1u,

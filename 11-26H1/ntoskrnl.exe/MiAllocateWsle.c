@@ -56,7 +56,7 @@ __int64 __fastcall MiAllocateWsle(
   char v14; // dl
   char v15; // r10
   int v16; // r11d
-  signed __int64 v17; // rbx
+  __int64 v17; // rbx
   unsigned int v18; // r8d
   unsigned int v19; // eax
   unsigned int v20; // r9d
@@ -70,7 +70,7 @@ __int64 __fastcall MiAllocateWsle(
   int v29; // eax
   _QWORD *v30; // r10
   struct _KPRCB *CurrentPrcb; // r15
-  signed __int64 v32; // rdx
+  __int64 v32; // rdx
   int v33; // eax
   unsigned __int64 *v34; // r15
   char v35; // al
@@ -81,7 +81,7 @@ __int64 __fastcall MiAllocateWsle(
   char v40; // al
   unsigned __int64 v41; // [rsp+20h] [rbp-58h]
   char v42; // [rsp+30h] [rbp-48h]
-  signed __int64 v43; // [rsp+30h] [rbp-48h]
+  __int64 v43; // [rsp+30h] [rbp-48h]
   unsigned __int64 *v44; // [rsp+38h] [rbp-40h] BYREF
   unsigned __int64 v45; // [rsp+40h] [rbp-38h]
   int v46; // [rsp+48h] [rbp-30h]
@@ -194,7 +194,7 @@ LABEL_9:
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v44);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v44);
       }
       while ( v8[1].m128i_i64[1] < 0 );
     }
@@ -225,7 +225,7 @@ LABEL_9:
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v44);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v44);
       }
       while ( v8[1].m128i_i64[1] < 0 );
     }
@@ -340,7 +340,7 @@ LABEL_44:
   v23 = 1LL;
   if ( (v21 & 1) != 0 )
   {
-    MiReplicatePteChange(v30, 1LL);
+    MiReplicatePteChange((ULONG_PTR)v30, 1);
     ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E36440);
     v23 = 1LL;
   }
@@ -416,7 +416,7 @@ LABEL_17:
     }
     MiAddWorkingSetEntries(v24, v10, v23, v36);
   }
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x8000001) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x8000001) != 0 )
   {
     MiLogAllocateWsleEvent((__int64)v8, v9 & 0xF, v10);
   }

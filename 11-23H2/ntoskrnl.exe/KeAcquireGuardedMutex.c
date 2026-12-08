@@ -17,7 +17,7 @@ void __stdcall KeAcquireGuardedMutex(PKGUARDED_MUTEX Mutex)
   __writecr8(1uLL);
   if ( !_interlockedbittestandreset(&Mutex->Count, 0) )
   {
-    ExpAcquireFastMutexContended((__int64)Mutex, (__int64 *)v2);
+    ExpAcquireFastMutexContended(Mutex, (__int64 *)v2);
   }
   if ( v2 )
   {

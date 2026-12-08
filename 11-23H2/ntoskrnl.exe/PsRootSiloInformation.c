@@ -37,7 +37,7 @@ __int64 __fastcall PsRootSiloInformation(_DWORD *a1, unsigned int a2, unsigned i
     {
       break;
     }
-    if ( NextSilo != (__int64 *)CurrentSilo && PspIsSiloInSilo((__int64)NextSilo, (__int64)CurrentSilo) )
+    if ( NextSilo != (__int64 *)CurrentSilo && PspIsSiloInSilo((_EJOB *)NextSilo, (__int64)CurrentSilo) )
     {
       if ( (unsigned __int64)v5 + 4 > v3 )
       {

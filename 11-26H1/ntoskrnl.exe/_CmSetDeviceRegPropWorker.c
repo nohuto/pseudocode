@@ -105,7 +105,7 @@ __int64 __fastcall CmSetDeviceRegPropWorker(
     goto LABEL_30;
   }
   v13 = 0;
-  if ( a3 || (v13 = CmOpenDeviceRegKey(a1, (_DWORD)a2, 16, 0, 33554434, 0, (__int64)Handle, 0LL), v13 >= 0) )
+  if ( a3 || (v13 = CmOpenDeviceRegKey((_QWORD *)a1, a2, 16, 0, 33554434, 0, (__int64)Handle, 0LL), v13 >= 0) )
   {
     if ( a4 == 8 )
     {

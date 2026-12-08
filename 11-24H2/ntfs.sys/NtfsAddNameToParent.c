@@ -164,7 +164,7 @@ LABEL_17:
   v23 = (_LIST_ENTRY *)a1;
   if ( *(_QWORD *)(v14 + 528) && *(_QWORD *)(a1 + 392) )
   {
-    v35 = TxfCheckName(a1, v14, (__int64)&SourceString, FileOffset.QuadPart);
+    v35 = TxfCheckName(a1, v14, &SourceString, FileOffset.QuadPart);
     if ( *a9 == 1 )
     {
       v23 = (_LIST_ENTRY *)a1;

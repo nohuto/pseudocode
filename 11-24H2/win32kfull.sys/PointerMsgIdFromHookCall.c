@@ -16,7 +16,7 @@ __int64 __fastcall PointerMsgIdFromHookCall(struct tagTHREADINFO *a1, int a2, __
   unsigned __int16 v7; // dx
   struct tagTHREADPOINTERDATA *ThreadPointerData; // rcx
   int v10; // edx
-  __int64 v11; // r8
+  __int64 *v11; // r8
   __int64 v12; // r8
 
   v3 = 0LL;
@@ -33,7 +33,7 @@ __int64 __fastcall PointerMsgIdFromHookCall(struct tagTHREADINFO *a1, int a2, __
     }
     else if ( !IsMiPPointerMessage(*(_DWORD *)(a3 + 16), *(_QWORD *)(a3 + 8)) )
     {
-      return *(_QWORD *)v11;
+      return *v11;
     }
   }
   else if ( !IsMiPPointerMessage(*(_DWORD *)(a3 + 8), *(_QWORD *)(a3 + 16)) )

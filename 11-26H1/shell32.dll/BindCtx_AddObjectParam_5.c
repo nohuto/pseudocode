@@ -11,7 +11,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall BindCtx_AddObjectParam_5(__int64 a1, __int64 a2, CDummyUnknown *a3)
+__int64 __fastcall BindCtx_AddObjectParam_5(LPBC a1, __int64 a2, CDummyUnknown *a3)
 {
   CDummyUnknown *v5; // rax
   unsigned int v6; // ebx
@@ -22,7 +22,7 @@ __int64 __fastcall BindCtx_AddObjectParam_5(__int64 a1, __int64 a2, CDummyUnknow
     || (v5 = (CDummyUnknown *)operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow), (v8 = v5) != 0LL)
     && (v8 = CDummyUnknown::CDummyUnknown(v5), (a3 = v8) != 0LL) )
   {
-    v6 = (*(__int64 (__fastcall **)(__int64, __int64, CDummyUnknown *))(*(_QWORD *)a1 + 72LL))(a1, a2, a3);
+    v6 = ((__int64 (__fastcall *)(LPBC, __int64, CDummyUnknown *))a1->lpVtbl->RegisterObjectParam)(a1, a2, a3);
     SafeRelease<CDummyUnknown>((_DWORD **)&v8);
   }
   else

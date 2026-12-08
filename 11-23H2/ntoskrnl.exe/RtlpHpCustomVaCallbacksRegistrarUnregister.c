@@ -12,7 +12,7 @@
 
 void __fastcall RtlpHpCustomVaCallbacksRegistrarUnregister(__int64 a1, __int64 a2, __int128 *a3)
 {
-  volatile signed __int64 *v3; // rsi
+  _EX_RUNDOWN_REF *v3; // rsi
   __int64 v5; // rdi
   __int64 v7; // rax
   _QWORD *i; // rdx
@@ -20,7 +20,7 @@ void __fastcall RtlpHpCustomVaCallbacksRegistrarUnregister(__int64 a1, __int64 a
   __int128 v11; // [rsp+20h] [rbp-28h] BYREF
   __int64 v12; // [rsp+50h] [rbp+8h]
 
-  v3 = (volatile signed __int64 *)(a1 + 16);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 16);
   v5 = a2 - 16;
   RtlpHpAcquireLockExclusive((LONG *)(a1 + 16), 0);
   v7 = _InterlockedDecrement64((volatile signed __int64 *)(v5 + 48));
@@ -55,7 +55,7 @@ void __fastcall RtlpHpCustomVaCallbacksRegistrarUnregister(__int64 a1, __int64 a
     v11 = *a3;
     RtlpHpMetadataFree(v5, &v11);
   }
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }

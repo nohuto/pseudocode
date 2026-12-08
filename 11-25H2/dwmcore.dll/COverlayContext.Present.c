@@ -63,7 +63,7 @@ __int64 __fastcall COverlayContext::Present(
   __int128 v40; // [rsp+58h] [rbp-39h] BYREF
   struct D2D_RECT_F v41; // [rsp+68h] [rbp-29h] BYREF
 
-  v11 = (*(__int64 (__fastcall **)(__int64))(*((_QWORD *)*this + 1) + 32LL))((__int64)*this + 8);
+  v11 = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)*this + 1) + 32LL))((char *)*this + 8);
   v12 = this[2437];
   v13 = v11;
   v38 = 0;

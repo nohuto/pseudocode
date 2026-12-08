@@ -18,7 +18,7 @@ __int64 __fastcall BadgeWindowAccessibility::SetEnterpriseId(
 
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
          (__int64)&this[4],
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          13105LL,
          a2);
   if ( v4 < 0 )
@@ -34,7 +34,7 @@ LABEL_3:
   }
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
          (__int64)&this[7],
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          13106LL,
          a2);
   if ( v4 < 0 )

@@ -19,5 +19,5 @@ __int64 __fastcall XamlGamingTaskViewHost::CreateGamingTaskBarViewModelAsync__Re
   *(_QWORD *)a2[15] = a2[16];
   a2[17] = a2[28] + 88LL;
   a2[18] = *(_QWORD *)a2[17];
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(a2[18]);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)a2[18]);
 }

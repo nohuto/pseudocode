@@ -177,7 +177,11 @@ LABEL_34:
   while ( (unsigned int)v8 < a4 );
   if ( (unsigned int)v8 > 1 )
   {
-    qsort(&a3[-v8], (unsigned int)v8, 8uLL, MiModifiedWriterNoReservationSort);
+    qsort(
+      &a3[-v8],
+      (unsigned int)v8,
+      8uLL,
+      (int (__cdecl *)(const void *, const void *))MiModifiedWriterNoReservationSort);
   }
   return (unsigned int)v8;
 }

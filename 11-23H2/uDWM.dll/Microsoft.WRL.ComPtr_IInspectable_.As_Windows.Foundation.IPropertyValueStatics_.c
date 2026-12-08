@@ -16,6 +16,6 @@ __int64 __fastcall Microsoft::WRL::ComPtr<IInspectable>::As<Windows::Foundation:
 
   v3 = *a1;
   v4 = ***a1;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)a2);
   return v4(v3, &GUID_629bdbc8_d932_4ff4_96b9_8d96c5c1e858, a2);
 }

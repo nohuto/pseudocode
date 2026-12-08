@@ -12,6 +12,6 @@ void __fastcall CDelegateDropTarget::~CDelegateDropTarget(CDelegateDropTarget *t
 {
   *(_QWORD *)this = &CDelegateDropTarget::`vftable'{for `IDropTarget'};
   *((_QWORD *)this + 1) = &CDelegateDropTarget::`vftable'{for `IEnterpriseDropTarget'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
 }

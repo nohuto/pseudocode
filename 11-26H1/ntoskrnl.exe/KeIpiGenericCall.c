@@ -35,15 +35,13 @@ ULONG_PTR __stdcall KeIpiGenericCall(PKIPI_BROADCAST_WORKER BroadcastFunction, U
   unsigned __int8 v5; // cl
   ULONG v6; // esi
   unsigned __int8 v7; // cl
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  ULONG_PTR v10; // rdi
-  __int64 v11; // rdx
-  __int128 v13; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v8; // rcx
+  ULONG_PTR v9; // rdi
+  __int128 v11; // [rsp+30h] [rbp-20h] BYREF
   ULONG *p_ActiveProcessorCount; // [rsp+40h] [rbp-10h]
-  __int64 (__fastcall *v15)(); // [rsp+48h] [rbp-8h]
+  __int64 (__fastcall *v13)(__int64, __int64, __int64, volatile signed __int32 *); // [rsp+48h] [rbp-8h]
   ULONG ActiveProcessorCount; // [rsp+80h] [rbp+30h] BYREF
-  unsigned int v17; // [rsp+90h] [rbp+40h] BYREF
+  _KSCHEDULING_GROUP_POLICY v15; // [rsp+90h] [rbp+40h] BYREF
 
   v2 = Context;
   CurrentIrql = KeGetCurrentIrql();
@@ -60,21 +58,21 @@ ULONG_PTR __stdcall KeIpiGenericCall(PKIPI_BROADCAST_WORKER BroadcastFunction, U
       KiRaiseIrqlProcessIrqlFlags(v5, Context);
     }
   }
-  v17 = 0;
+  v15.Value = 0;
   ActiveProcessorCount = KeQueryActiveProcessorCountEx(0xFFFFu);
   v6 = ActiveProcessorCount - 1;
   KeAcquireSpinLockAtDpcLevel(&KiReverseStallIpiLock);
   if ( v6 )
   {
     p_ActiveProcessorCount = &ActiveProcessorCount;
-    v15 = KiIpiGenericCallTarget;
-    *(_QWORD *)&v13 = BroadcastFunction;
-    *((_QWORD *)&v13 + 1) = v2;
-    KiIpiSendRequest((__int64)KeGetCurrentPrcb(), 1, 0LL, &v13, 5LL);
+    v13 = KiIpiGenericCallTarget;
+    *(_QWORD *)&v11 = BroadcastFunction;
+    *((_QWORD *)&v11 + 1) = v2;
+    KiIpiSendRequest(KeGetCurrentPrcb(), 1, 0LL, &v11, 5LL);
   }
   while ( ActiveProcessorCount != 1 )
   {
-    KeYieldProcessorEx(&v17);
+    KeYieldProcessorEx(&v15);
   }
   v7 = KeGetCurrentIrql();
   if ( v7 != 14 )
@@ -87,26 +85,24 @@ ULONG_PTR __stdcall KeIpiGenericCall(PKIPI_BROADCAST_WORKER BroadcastFunction, U
   }
   ActiveProcessorCount = 0;
   KeGetCurrentPrcb()->IpiFrame = 0LL;
-  v10 = guard_dispatch_icall_no_overrides(v2);
+  v9 = guard_dispatch_icall_no_overrides(v2);
   if ( v6 )
   {
     if ( CurrentIrql <= 0xCu )
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v8) = 12;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0xCu);
       }
       __writecr8(0xCuLL);
     }
-    KiIpiStallOnPacketTargets(v9);
+    KiIpiStallOnPacketTargets(v8);
   }
   KxReleaseSpinLock(&KiReverseStallIpiLock);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v11) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
-  return v10;
+  return v9;
 }

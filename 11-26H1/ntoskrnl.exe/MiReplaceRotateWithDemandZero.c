@@ -85,7 +85,7 @@ LABEL_4:
   p_P->MdlFlags = 0x2000;
   VadFlags = MiReadVadFlags(a1);
   VadCacheAttribute = MiGetVadCacheAttribute(VadFlags);
-  v14 = MiSwitchToTransition((ULONG_PTR)p_P, a1, VadCacheAttribute);
+  v14 = MiSwitchToTransition(p_P, a1, VadCacheAttribute);
   ByteCount = p_P->ByteCount;
   v16 = v14;
   if ( ByteCount != a3 )

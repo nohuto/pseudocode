@@ -45,7 +45,10 @@ __int64 __fastcall GetOpenSearchUrl(struct IShellItemArray *a1, struct IUnknown 
         if ( ItemAt >= 0 )
         {
           v7 = 0LL;
-          ItemAt = INamedPropertyStore_GetString(*(__int64 **)v8.Data4, (__int64)L"OpenSearchHTMLRolloverTemplate", &v7);
+          ItemAt = INamedPropertyStore_GetString(
+                     *(struct INamedPropertyStore **)v8.Data4,
+                     (__int64)L"OpenSearchHTMLRolloverTemplate",
+                     &v7);
           if ( ItemAt >= 0 )
           {
             if ( *v7 )

@@ -17,19 +17,19 @@ bool __fastcall Platform::Collections::Details::VectorIndexOf<WindowsInternal::C
         __int64 a2,
         _DWORD *a3)
 {
-  __int64 v5; // r14
+  struct IUnknown *v5; // r14
   __int64 v6; // rdi
   __int64 v7; // rbp
   __int64 v8; // rdi
   bool v9; // bl
-  __int64 v11; // [rsp+50h] [rbp+8h]
+  struct IUnknown *v11; // [rsp+50h] [rbp+8h]
 
-  v5 = __abi_winrt_ptr_ctor(a2);
+  v5 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)a2);
   v6 = *a1;
   v7 = a1[1];
   while ( v6 != v7 )
   {
-    v11 = Platform::Collections::Details::Unwrap<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata>(v6);
+    v11 = (struct IUnknown *)Platform::Collections::Details::Unwrap<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata>(v6);
     __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v11);
     if ( v11 == v5 )
     {

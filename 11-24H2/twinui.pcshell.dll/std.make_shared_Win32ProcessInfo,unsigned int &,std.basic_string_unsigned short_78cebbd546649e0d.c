@@ -32,7 +32,7 @@ _QWORD *__fastcall std::make_shared<Win32ProcessInfo,unsigned int &,std::wstring
   *((_WORD *)v6 + 12) = 257;
   *((_QWORD *)v8 + 2) = v6;
   v8[8] = (_DWORD)a2;
-  std::wstring::wstring((__int64)(v8 + 10), a3);
+  std::wstring::wstring((__int64)(v8 + 10), (_RTL_CRITICAL_SECTION *)a3);
   *a1 = v8 + 4;
   a1[1] = v8;
   return a1;

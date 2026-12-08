@@ -86,7 +86,7 @@ LABEL_8:
     HUBSM_AddEvent((__int64)(a1 + 63), 4020);
     return (unsigned int)v12;
   }
-  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64 (__fastcall *)(), __int64 *))(WdfFunctions_01015 + 2080))(
+  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, char (__fastcall *)(__int64, __int64, __int64, __int64), __int64 *))(WdfFunctions_01015 + 2080))(
     WdfDriverGlobals,
     a1[52],
     HUBUCX_UCXIoctlComplete,

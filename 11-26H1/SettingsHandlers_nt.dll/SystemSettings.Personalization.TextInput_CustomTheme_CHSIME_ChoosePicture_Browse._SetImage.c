@@ -33,14 +33,14 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CustomTheme_CHSIME
   SystemSettings::Personalization::TouchKeyboardCustomThemeSingleton *v9; // rcx
   unsigned int v11; // [rsp+20h] [rbp-50h] BYREF
   __int64 v12; // [rsp+28h] [rbp-48h] BYREF
-  __int64 (__fastcall ***v13)(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-40h] BYREF
+  RTL_SRWLOCK v13; // [rsp+30h] [rbp-40h] BYREF
   HSTRING string; // [rsp+38h] [rbp-38h] BYREF
   _QWORD v15[4]; // [rsp+40h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+8h]
 
   string = 0LL;
-  v13 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a3;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v13);
+  v13.Ptr = a3;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v13);
   v12 = 0LL;
   v3 = Microsoft::WRL::ComPtr<Windows::Storage::IStorageFolder>::As<Windows::Storage::IStorageItem>(&v13, &v12);
   v4 = v3;

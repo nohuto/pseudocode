@@ -60,7 +60,7 @@ void __stdcall ExUnregisterCallback(PVOID CallbackRegistration)
         SchedulerAssist[5] &= v10;
         if ( v11 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -88,7 +88,7 @@ void __stdcall ExUnregisterCallback(PVOID CallbackRegistration)
       v14[5] &= v15;
       if ( v11 )
       {
-        KiRemoveSystemWorkPriorityKick(v13);
+        KiRemoveSystemWorkPriorityKick((__int64)v13);
       }
     }
   }

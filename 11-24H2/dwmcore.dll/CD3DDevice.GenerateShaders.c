@@ -28,7 +28,7 @@ __int64 __fastcall CD3DDevice::GenerateShaders(CD3DDevice *this)
   unsigned int i; // eax
   signed __int32 CommonRenderingShaderInternalNoRef; // eax
   unsigned int v15; // esi
-  __int16 *v16; // r9
+  IMAGE_DOS_HEADER *v16; // r9
   unsigned int v17; // eax
   __int64 v18; // r8
   int v19; // ecx
@@ -49,7 +49,7 @@ __int64 __fastcall CD3DDevice::GenerateShaders(CD3DDevice *this)
   __int64 v34; // rdx
   unsigned int v35; // r14d
   __int64 v36; // r15
-  __int64 (__fastcall *v37)(__int64, char *, char *, __int16 *); // r12
+  __int64 (__fastcall *v37)(__int64, char *, char *, IMAGE_DOS_HEADER *); // r12
   char *v38; // rbx
   __int64 v39; // rcx
   unsigned int v40; // esi
@@ -67,7 +67,7 @@ __int64 __fastcall CD3DDevice::GenerateShaders(CD3DDevice *this)
   __int64 v52; // rdx
   unsigned int v53; // r14d
   __int64 v54; // r15
-  __int64 (__fastcall *v55)(__int64, char *, char *, __int16 *); // r12
+  __int64 (__fastcall *v55)(__int64, char *, char *, IMAGE_DOS_HEADER *); // r12
   char *v56; // rbx
   __int64 v57; // rcx
   __int64 v58; // rcx
@@ -229,7 +229,7 @@ LABEL_60:
         v30 = *(__int64 (__fastcall **)(__int64 *, unsigned __int64, __int64, unsigned __int64, __int64, char *))(v27 + 88);
         if ( v29 )
         {
-          (*(void (__fastcall **)(__int64, __int64, __int64, __int16 *))(*(_QWORD *)v29 + 16LL))(
+          (*(void (__fastcall **)(__int64, __int64, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v29 + 16LL))(
             v29,
             v22,
             v18,
@@ -262,13 +262,17 @@ LABEL_60:
   while ( v32 < 0x18 )
   {
     v36 = *((_QWORD *)this + 69);
-    v37 = *(__int64 (__fastcall **)(__int64, char *, char *, __int16 *))(*(_QWORD *)v36 + 160LL);
+    v37 = *(__int64 (__fastcall **)(__int64, char *, char *, IMAGE_DOS_HEADER *))(*(_QWORD *)v36 + 160LL);
     v38 = (char *)this + 8 * v33;
     v39 = *((_QWORD *)v38 + 229);
     *((_QWORD *)v38 + 229) = 0LL;
     if ( v39 )
     {
-      (*(void (__fastcall **)(__int64, __int64, __int64, __int16 *))(*(_QWORD *)v39 + 16LL))(v39, v34, v18, v16);
+      (*(void (__fastcall **)(__int64, __int64, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v39 + 16LL))(
+        v39,
+        v34,
+        v18,
+        v16);
       LODWORD(v34) = v35;
     }
     CommonRenderingShaderInternalNoRef = v37(v36, &byte_180345CA0[264 * (int)v34], v38 + 1832, v16);
@@ -297,7 +301,11 @@ LABEL_60:
     *((_QWORD *)v47 + 301) = 0LL;
     if ( v48 )
     {
-      (*(void (__fastcall **)(__int64, __int64, __int64, __int16 *))(*(_QWORD *)v48 + 16LL))(v48, v43, v18, v16);
+      (*(void (__fastcall **)(__int64, __int64, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v48 + 16LL))(
+        v48,
+        v43,
+        v18,
+        v16);
       LODWORD(v43) = v44;
     }
     CommonRenderingShaderInternalNoRef = v46(v45, &byte_1803C54D8[40 * (int)v43], v47 + 2408);
@@ -320,13 +328,17 @@ LABEL_60:
   while ( v50 < 4 )
   {
     v54 = *((_QWORD *)this + 69);
-    v55 = *(__int64 (__fastcall **)(__int64, char *, char *, __int16 *))(*(_QWORD *)v54 + 168LL);
+    v55 = *(__int64 (__fastcall **)(__int64, char *, char *, IMAGE_DOS_HEADER *))(*(_QWORD *)v54 + 168LL);
     v56 = (char *)this + 8 * v51;
     v57 = *((_QWORD *)v56 + 302);
     *((_QWORD *)v56 + 302) = 0LL;
     if ( v57 )
     {
-      (*(void (__fastcall **)(__int64, __int64, __int64, __int16 *))(*(_QWORD *)v57 + 16LL))(v57, v52, v18, v16);
+      (*(void (__fastcall **)(__int64, __int64, __int64, IMAGE_DOS_HEADER *))(*(_QWORD *)v57 + 16LL))(
+        v57,
+        v52,
+        v18,
+        v16);
       LODWORD(v52) = v53;
     }
     CommonRenderingShaderInternalNoRef = v55(v54, &byte_180347560[52 * (int)v52], v56 + 2416, v16);

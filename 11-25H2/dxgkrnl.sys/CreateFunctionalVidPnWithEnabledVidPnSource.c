@@ -38,7 +38,7 @@ __int64 __fastcall CreateFunctionalVidPnWithEnabledVidPnSource(
   __int64 v25; // rdx
   __int64 v26; // rcx
   _QWORD *v27; // r8
-  unsigned int v28; // eax
+  UINT v28; // eax
   __int64 v29; // [rsp+20h] [rbp-E0h]
   __int64 v30; // [rsp+28h] [rbp-D8h]
   __int64 v31; // [rsp+28h] [rbp-D8h]

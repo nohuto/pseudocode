@@ -13,13 +13,13 @@
 
 __int64 __fastcall SmpSystemStoreCreate(__int64 a1)
 {
-  volatile signed __int64 *v1; // rdi
+  _EX_RUNDOWN_REF *v1; // rdi
   struct _KTHREAD *CurrentThread; // rax
   int v4; // ebp
   int v6; // [rsp+30h] [rbp+8h] BYREF
 
   v6 = 0;
-  v1 = (volatile signed __int64 *)(a1 + 2120);
+  v1 = (_EX_RUNDOWN_REF *)(a1 + 2120);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 2120), 0);
@@ -35,7 +35,7 @@ __int64 __fastcall SmpSystemStoreCreate(__int64 a1)
   {
     v4 = -1073740008;
   }
-  if ( (_InterlockedExchangeAdd64(v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v1);
   }

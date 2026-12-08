@@ -21,7 +21,7 @@ __int64 __fastcall UwpWindowWrapperBase::SetActivationTimeoutPolicy(__int64 a1, 
 
   v10 = a2;
   v2 = (__int128 *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                     v7,
+                     (struct tagRECT *)v7,
                      a1 - 40,
                      (__int64)&v10);
   v3 = Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_68183e30dd74880fb14ba7e5e36f78e1___(v2);

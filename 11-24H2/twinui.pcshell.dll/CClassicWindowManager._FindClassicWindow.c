@@ -16,8 +16,8 @@ __int64 __fastcall CClassicWindowManager::_FindClassicWindow(
 {
   int v8; // esi
   unsigned __int64 i; // rdi
-  __int64 (__fastcall ***v10)(__int64, __int64, HWND **); // rbx
-  __int64 (__fastcall *v11)(__int64, __int64, HWND **); // rax
+  __int64 (__fastcall ***v10)(__int64, GUID *, HWND **); // rbx
+  __int64 (__fastcall *v11)(__int64, GUID *, HWND **); // rax
   int v12; // eax
   HWND *v13; // rcx
   bool (__fastcall *v14)(HWND *, HWND); // rax
@@ -25,8 +25,8 @@ __int64 __fastcall CClassicWindowManager::_FindClassicWindow(
   int v16; // ebp
   unsigned __int64 v17; // rbx
   __int64 result; // rax
-  __int64 (__fastcall ***v19)(__int64, __int64, struct IClassicWindow **); // rcx
-  __int64 (__fastcall *v20)(__int64, __int64, struct IClassicWindow **); // rax
+  __int64 (__fastcall ***v19)(__int64, GUID *, struct IClassicWindow **); // rcx
+  __int64 (__fastcall *v20)(__int64, GUID *, struct IClassicWindow **); // rax
   int v21; // eax
   HWND *v22; // [rsp+80h] [rbp+8h] BYREF
   unsigned __int64 v23; // [rsp+88h] [rbp+10h]
@@ -47,10 +47,10 @@ __int64 __fastcall CClassicWindowManager::_FindClassicWindow(
   for ( i = 0LL; i < *((_QWORD *)this + 25); ++i )
   {
     v25 = 0LL;
-    v10 = *(__int64 (__fastcall ****)(__int64, __int64, HWND **))(*((_QWORD *)this + 24) + 8 * i);
+    v10 = *(__int64 (__fastcall ****)(__int64, GUID *, HWND **))(*((_QWORD *)this + 24) + 8 * i);
     if ( v10 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, HWND **)))(*v10)[1])(v10);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, HWND **)))(*v10)[1])(v10);
     }
     v22 = 0LL;
     v11 = **v10;
@@ -63,7 +63,7 @@ __int64 __fastcall CClassicWindowManager::_FindClassicWindow(
     }
     else
     {
-      v12 = v11((__int64)v10, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v22);
+      v12 = v11((__int64)v10, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v22);
     }
     v13 = v22;
     if ( v12 >= 0
@@ -83,7 +83,7 @@ __int64 __fastcall CClassicWindowManager::_FindClassicWindow(
       v22 = 0LL;
       (*((void (__fastcall **)(HWND *))*v13 + 2))(v13);
     }
-    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, HWND **)))(*v10)[2])(v10);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, HWND **)))(*v10)[2])(v10);
     if ( !v16 )
     {
       v17 = i;
@@ -99,7 +99,7 @@ LABEL_22:
   }
   if ( a3 )
   {
-    v19 = *(__int64 (__fastcall ****)(__int64, __int64, struct IClassicWindow **))(*((_QWORD *)this + 24) + 8 * v17);
+    v19 = *(__int64 (__fastcall ****)(__int64, GUID *, struct IClassicWindow **))(*((_QWORD *)this + 24) + 8 * v17);
     v20 = **v19;
     if ( (char *)v20 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface )
     {
@@ -110,7 +110,7 @@ LABEL_22:
     }
     else
     {
-      v21 = v20((__int64)v19, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, a3);
+      v21 = v20((__int64)v19, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, a3);
     }
     v8 = v21;
   }

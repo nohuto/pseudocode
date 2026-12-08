@@ -39,7 +39,7 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, char a2, c
   bool v18; // zf
   struct _KPRCB *CurrentPrcb; // rax
   char Level; // dl
-  int SingleTargetIndex; // ecx
+  unsigned int SingleTargetIndex; // ecx
   _KAFFINITY_EX *p_MultipleTargetAffinity; // rbx
   unsigned int v23; // r8d
   struct _SINGLE_LIST_ENTRY *v24; // rdx
@@ -108,7 +108,7 @@ unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, char a2, c
         }
         if ( (v16 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((__int64)&a1->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
         }
       }
       while ( v8 );

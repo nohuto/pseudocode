@@ -156,7 +156,7 @@ LABEL_11:
   SourceString.Length = v13;
   SourceString.Buffer = UTF8StringDestination;
   SourceString.MaximumLength = 16;
-  if ( !RtlpDidUnicodeToOemWork((__int64)&SourceString, (__int64)&v33) )
+  if ( !RtlpDidUnicodeToOemWork(&SourceString, (__int64)&v33) )
   {
     return STATUS_INVALID_COMPUTER_NAME;
   }

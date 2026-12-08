@@ -15,7 +15,7 @@ void __fastcall PciFilterRequirementsListInterrupts(unsigned int a1, __int64 a2)
   __int64 v6; // rax
   unsigned int v7; // r10d
   unsigned int j; // edx
-  __int64 v9; // rcx
+  _IO_RESOURCE_DESCRIPTOR *v9; // rcx
   unsigned int v10; // r9d
 
   v2 = 0;
@@ -26,26 +26,26 @@ void __fastcall PciFilterRequirementsListInterrupts(unsigned int a1, __int64 a2)
     v7 = 0;
     for ( j = a1; v7 < (unsigned int)v6; ++v7 )
     {
-      v9 = 32LL * v7 + v3 + 8;
-      if ( *(_BYTE *)(v9 + 1) == 2 && (!a1 || (*(_BYTE *)v9 & 8) == 0) )
+      v9 = (_IO_RESOURCE_DESCRIPTOR *)(32LL * v7 + v3 + 8);
+      if ( v9->Type == 2 && (!a1 || (v9->Option & 8) == 0) )
       {
         if ( j )
         {
           if ( !PciInterruptSteeringEnabled )
           {
-            *(_WORD *)(v9 + 4) |= 4u;
-            *(_WORD *)(v9 + 16) = 2;
+            v9->Flags |= 4u;
+            v9->u.Interrupt.AffinityPolicy = 2;
           }
-          if ( (*(_BYTE *)(v9 + 4) & 2) != 0 )
+          if ( (v9->Flags & 2) != 0 )
           {
-            v10 = *(_DWORD *)(v9 + 12) - *(_DWORD *)(v9 + 8) + 1;
+            v10 = v9->u.Port.Alignment - v9->u.Port.Length + 1;
             if ( v10 <= j )
             {
               j -= v10;
             }
             else
             {
-              *(_DWORD *)(v9 + 8) = *(_DWORD *)(v9 + 12) - j + 1;
+              v9->u.Port.Length = v9->u.Port.Alignment - j + 1;
               j = 0;
             }
           }
@@ -56,7 +56,7 @@ void __fastcall PciFilterRequirementsListInterrupts(unsigned int a1, __int64 a2)
         }
         else
         {
-          NullResourceRequirement((_WORD *)v9);
+          NullResourceRequirement(v9);
         }
       }
       v6 = *(unsigned int *)(v3 + 4);

@@ -39,7 +39,7 @@ __int64 __fastcall CBackPropSheetPage::_SetNewWallpaper(LPWSTR *this, char *a2)
   int v21; // eax
   const WCHAR **v22; // r14
   int valid; // eax
-  const WCHAR *v24; // rdx
+  char *v24; // rdx
   LPWSTR *v25; // rcx
   const WCHAR *v26; // rdx
   HLOCAL v28; // [rsp+30h] [rbp-30h] BYREF
@@ -119,9 +119,9 @@ LABEL_24:
               v24 = 0LL;
               if ( !valid )
               {
-                v24 = (const WCHAR *)a2;
+                v24 = a2;
               }
-              Str_SetPtrW(this + 685, v24);
+              Str_SetPtrW(this + 685, (LPCWSTR)v24);
               v10 = (*(__int64 (__fastcall **)(struct IActiveDesktop *, HLOCAL, _QWORD))(*(_QWORD *)g_pActiveDesk + 40LL))(
                       g_pActiveDesk,
                       v5,

@@ -109,11 +109,11 @@ __int64 __fastcall CShellSnapComponent::SubscribeToServices(CShellSnapComponent 
   int v87; // eax
   unsigned int v88; // ebx
   __int64 v89; // [rsp+30h] [rbp-38h] BYREF
-  unsigned __int64 v90; // [rsp+38h] [rbp-30h] BYREF
+  struct IUnknown v90; // [rsp+38h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
   QueryService = (__int64 (*)(void))a2->lpVtbl->QueryService;
-  IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 22);
+  IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 22);
   try
   {
     v5 = QueryService();
@@ -302,11 +302,11 @@ __int64 __fastcall CShellSnapComponent::SubscribeToServices(CShellSnapComponent 
                                 v60 = (SnapMigrationHandler *)operator new(48LL);
                                 SnapMigrationHandler::SnapMigrationHandler(v60, v59, v58);
                                 *(_QWORD *)v60 = &SnapMigrationHandler::`vftable';
-                                v90 = ((unsigned __int64)v60 + 16) & -(__int64)(v60 != 0LL);
+                                v90.lpVtbl = (IUnknownVtbl *)(((unsigned __int64)v60 + 16) & -(__int64)(v60 != 0LL));
                                 winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
-                                  (__int64 *)this + 110,
-                                  (__int64 *)&v90);
-                                if ( v90 )
+                                  (RTL_SRWLOCK *)this + 110,
+                                  &v90);
+                                if ( v90.lpVtbl )
                                 {
                                   winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v90);
                                 }

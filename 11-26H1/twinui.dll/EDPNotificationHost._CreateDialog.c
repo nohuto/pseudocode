@@ -73,7 +73,7 @@ __int64 __fastcall EDPNotificationHost::_CreateDialog(__int64 a1, int a2, _WORD 
   memset(v45, 0, 24);
   v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
          (__int64)v45,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          v7);
   v9 = v8;
   if ( v8 >= 0 )
@@ -194,7 +194,7 @@ LABEL_65:
     {
       v25 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
               (__int64)v45,
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               v6 != 0 ? 12402 : 12412);
       v9 = v25;
       if ( v25 < 0 )

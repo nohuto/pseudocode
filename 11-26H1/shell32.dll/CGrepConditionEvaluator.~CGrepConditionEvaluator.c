@@ -14,7 +14,7 @@ void __fastcall CGrepConditionEvaluator::~CGrepConditionEvaluator(CGrepCondition
   __int64 v2; // rcx
 
   *(_QWORD *)this = &CGrepConditionEvaluator::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 23);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 23);
   v2 = *((_QWORD *)this + 13);
   *((_QWORD *)this + 13) = 0LL;
   if ( v2 )

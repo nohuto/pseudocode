@@ -25,7 +25,7 @@ __int64 __fastcall ACPIDockIrpSetPower(_DEVICE_OBJECT *a1, _IRP *a2)
     _InterlockedIncrement((volatile signed __int32 *)(DeviceExtension + 728));
     ACPIDeviceIrpDeviceRequest(
       (ULONG_PTR)a1,
-      (__int64)a2,
+      a2,
       (void (__fastcall *)(__int64, __int64, __int64))ACPIDeviceIrpCompleteRequest);
   }
   else

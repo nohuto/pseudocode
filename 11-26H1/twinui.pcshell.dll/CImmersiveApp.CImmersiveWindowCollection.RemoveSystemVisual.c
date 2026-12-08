@@ -38,13 +38,12 @@ void __fastcall CImmersiveApp::CImmersiveWindowCollection::RemoveSystemVisual(
   __int64 v11; // [rsp+50h] [rbp+18h]
   __int64 *v12; // [rsp+58h] [rbp+20h]
 
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     v8 = *((_QWORD *)this + 19);
     v9 = *(_DWORD *)(v8 + 584);
     WPP_SF_Sd(
-      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+      WPP_GLOBAL_Control->Logger,
       0x15u,
       &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids,
       *(const wchar_t **)(v8 + 576),

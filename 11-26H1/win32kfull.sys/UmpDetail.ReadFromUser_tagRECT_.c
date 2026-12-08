@@ -21,9 +21,9 @@
  *     RtlCopyFromUser
  */
 
-_OWORD *__fastcall UmpDetail::ReadFromUser<tagRECT>(_OWORD *a1, volatile void *a2)
+_OWORD *__fastcall UmpDetail::ReadFromUser<tagRECT>(struct tagRECT *a1, volatile void *a2)
 {
   *a1 = 0LL;
   RtlCopyFromUser(a1, a2, 0x10uLL);
-  return a1;
+  return &a1->left;
 }

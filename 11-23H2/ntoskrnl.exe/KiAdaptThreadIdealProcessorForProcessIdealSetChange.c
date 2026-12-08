@@ -24,7 +24,7 @@ char __fastcall KiAdaptThreadIdealProcessorForProcessIdealSetChange(
   _DWORD *v13; // r14
   __int64 v14; // r8
   _WORD *v15; // r9
-  __int64 v16; // r9
+  unsigned __int64 v16; // r9
   unsigned __int64 v17; // r10
   unsigned __int64 v18; // rdx
   int v19; // edi
@@ -35,7 +35,7 @@ char __fastcall KiAdaptThreadIdealProcessorForProcessIdealSetChange(
   unsigned int v24; // edx
   __int64 v25; // rdi
   bool v26; // zf
-  __int128 v28; // [rsp+20h] [rbp-38h] BYREF
+  _GROUP_AFFINITY v28; // [rsp+20h] [rbp-38h] BYREF
   __int64 v29; // [rsp+68h] [rbp+10h] BYREF
 
   v6 = a5;
@@ -74,9 +74,9 @@ char __fastcall KiAdaptThreadIdealProcessorForProcessIdealSetChange(
     v14 = *(unsigned __int16 *)(a2 + 584);
     v15 = *(_WORD **)(a2 + 576);
   }
-  WORD4(v28) = v14;
+  v28.Group = v14;
   v16 = (unsigned __int16)v14 >= *v15 ? 0LL : *(_QWORD *)&v15[4 * v14 + 4];
-  *(_QWORD *)&v28 = v16;
+  v28.Mask = v16;
   if ( (unsigned __int16)v14 >= *a3 )
   {
     v17 = 0LL;
@@ -132,11 +132,7 @@ LABEL_28:
                   + (((v17 - ((v17 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)) >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 56,
           v24 >= (unsigned int)v8) )
     {
-      v25 = (unsigned __int16)KeSelectIdealProcessor(
-                                (__int64)&v28,
-                                (_WORD *)(a1 + 644 + 2LL * (unsigned __int16)v14),
-                                &v29,
-                                1u);
+      v25 = (unsigned __int16)KeSelectIdealProcessor(&v28, (_WORD *)(a1 + 644 + 2LL * (unsigned __int16)v14), &v29, 1u);
       KiSetIdealProcessorThread(a2, v25, 0, 0LL);
       *(_QWORD *)(a2 + 64) = 0LL;
       LOBYTE(v8) = *(_WORD *)(*(_QWORD *)(KiProcessorBlock[v25] + 192) + 138LL) != *(_WORD *)(*(_QWORD *)(v22 + 192)

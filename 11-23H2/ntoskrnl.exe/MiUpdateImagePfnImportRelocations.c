@@ -32,7 +32,7 @@ __int64 __fastcall MiUpdateImagePfnImportRelocations(__int64 a1, unsigned __int6
   __int64 v10; // r9
   __int64 v11; // r15
   __int64 v12; // rbx
-  __int64 v13; // rsi
+  unsigned __int64 v13; // rsi
   int ProtectionPfnCompatible; // eax
   unsigned __int64 ValidPte; // rbx
   int v16; // r14d
@@ -44,15 +44,13 @@ __int64 __fastcall MiUpdateImagePfnImportRelocations(__int64 a1, unsigned __int6
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
   int SessionId; // eax
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  bool v27; // zf
-  signed __int32 v29; // eax
-  signed __int32 v30; // ett
-  unsigned __int64 v31; // rbx
-  int v32; // r14d
-  unsigned __int64 v33; // [rsp+70h] [rbp+8h]
-  unsigned int v36; // [rsp+90h] [rbp+28h]
+  bool v25; // zf
+  signed __int32 v27; // eax
+  signed __int32 v28; // ett
+  unsigned __int64 v29; // rbx
+  int v30; // r14d
+  unsigned __int64 v31; // [rsp+70h] [rbp+8h]
+  unsigned int v33; // [rsp+90h] [rbp+28h]
 
   v4 = *(_QWORD *)(a1 + 96);
   v7 = *(_QWORD **)(v4 + 32);
@@ -66,15 +64,15 @@ __int64 __fastcall MiUpdateImagePfnImportRelocations(__int64 a1, unsigned __int6
   if ( a2 && (a2 < 0xFFFFF68000000000uLL || a2 > 0xFFFFF6FFFFFFFFFFuLL) )
   {
     v13 = 0LL;
-    v33 = 0LL;
+    v31 = 0LL;
     goto LABEL_9;
   }
-  v33 = a2;
+  v31 = a2;
   v13 = MiReservePtes((__int64)&qword_140C69A00, 1u);
   if ( v13 )
   {
 LABEL_6:
-    a2 = v13 << 25 >> 16;
+    a2 = (__int64)(v13 << 25) >> 16;
     ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(4, v12);
     ValidPte = MiMakeValidPte(v13, a4, ProtectionPfnCompatible | 0xA0000000);
     v16 = 0;
@@ -121,30 +119,30 @@ LABEL_9:
       v19 = KeGetCurrentThread();
       _disable();
       AbEntrySummary = v19->AbEntrySummary;
-      if ( v19->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)Process, (__int64)v19)) != 0 )
+      if ( v19->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries((__int64)Process, v19)) != 0 )
       {
         _BitScanForward(&v21, AbEntrySummary);
-        v36 = v21;
+        v33 = v21;
         v19->AbEntrySummary = AbEntrySummary & ~(1 << v21);
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
-          v29 = *SchedulerAssist;
+          v27 = *SchedulerAssist;
           do
           {
-            v30 = v29;
-            v29 = _InterlockedCompareExchange(SchedulerAssist, v29 & 0xFFDFFFFF, v29);
+            v28 = v27;
+            v27 = _InterlockedCompareExchange(SchedulerAssist, v27 & 0xFFDFFFFF, v27);
           }
-          while ( v30 != v29 );
-          if ( (v29 & 0x200000) != 0 )
+          while ( v28 != v27 );
+          if ( (v27 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();
-        v11 = (__int64)(&v19[1].Process + 12 * v36);
+        v11 = (__int64)(&v19[1].Process + 12 * v33);
         if ( (unsigned __int64)v18 - qword_140C65AA8 < 0x8000000000LL )
         {
           SessionId = MmGetSessionIdEx((__int64)v19->ApcState.Process);
@@ -158,7 +156,7 @@ LABEL_9:
       }
       if ( _InterlockedCompareExchange64(v18, 17LL, 0LL) )
       {
-        ExfAcquirePushLockSharedEx(v7 + 3, 0LL, v11, v7 + 3);
+        ExfAcquirePushLockSharedEx(v7 + 3, 0, (__int64 *)v11, (__int64)(v7 + 3));
       }
       if ( v11 )
       {
@@ -173,29 +171,29 @@ LABEL_9:
         ExfReleasePushLockShared(v7 + 3);
       }
       KeAbPostRelease((ULONG_PTR)(v7 + 3));
-      v27 = CurrentThread->SpecialApcDisable++ == -1;
-      if ( v27
+      v25 = CurrentThread->SpecialApcDisable++ == -1;
+      if ( v25
         && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
-        KiCheckForKernelApcDelivery(v26, v25);
+        KiCheckForKernelApcDelivery();
       }
     }
     if ( !v13 )
     {
       return 0LL;
     }
-    if ( v13 != v33 )
+    if ( v13 != v31 )
     {
-      MiReleasePtes(&qword_140C69A00, v13, 1LL);
+      MiReleasePtes((__int64)&qword_140C69A00, v13, 1u);
       return 0LL;
     }
-    v31 = ZeroPte;
-    v32 = 0;
+    v29 = ZeroPte;
+    v30 = 0;
     if ( MiPteInShadowRange(v13) )
     {
       if ( MiPteHasShadow() )
       {
-        v32 = 1;
+        v30 = 1;
         if ( HIBYTE(word_140C66DBC) )
         {
           goto LABEL_55;
@@ -203,7 +201,7 @@ LABEL_9:
 LABEL_53:
         if ( (ZeroPte & 1) != 0 )
         {
-          v31 = ZeroPte | 0x8000000000000000uLL;
+          v29 = ZeroPte | 0x8000000000000000uLL;
         }
         goto LABEL_55;
       }
@@ -213,8 +211,8 @@ LABEL_53:
       }
     }
 LABEL_55:
-    *(_QWORD *)v13 = v31;
-    if ( v32 )
+    *(_QWORD *)v13 = v29;
+    if ( v30 )
     {
       MiWritePteShadow(v13);
     }

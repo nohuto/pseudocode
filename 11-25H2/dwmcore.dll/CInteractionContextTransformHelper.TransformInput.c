@@ -21,8 +21,8 @@ __int64 __fastcall CInteractionContextTransformHelper::TransformInput(
      || a2->pointerType != 5)
     && !D2D1::Matrix3x2F::IsIdentity(this) )
   {
-    s_TransformPointByMatrix((float *)((char *)this + (a3 != 0 ? 144LL : 72LL)), (int *)&a4->ptHimetricLocation);
-    s_TransformPointByMatrix(v8, (int *)&a4->ptHimetricLocationRaw);
+    s_TransformPointByMatrix((float *)((char *)this + (a3 != 0 ? 144LL : 72LL)), &a4->ptHimetricLocation);
+    s_TransformPointByMatrix(v8, &a4->ptHimetricLocationRaw);
   }
   return 0LL;
 }

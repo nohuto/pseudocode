@@ -24,7 +24,7 @@
 
 _OWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
         __int64 *a1,
-        _OWORD *a2)
+        struct tagRECT *a2)
 {
   __int64 v2; // rcx
   signed int v4; // eax
@@ -41,5 +41,5 @@ _OWORD *__fastcall winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskG
   {
     winrt::throw_hresult(v4, &v7, v5);
   }
-  return a2;
+  return &a2->left;
 }

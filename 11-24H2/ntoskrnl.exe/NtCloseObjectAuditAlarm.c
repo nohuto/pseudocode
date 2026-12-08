@@ -27,7 +27,7 @@ NTSTATUS __stdcall NtCloseObjectAuditAlarm(PUNICODE_STRING SubsystemName, PVOID 
     return 0;
   }
   SeCaptureSubjectContext(&SubjectContext);
-  if ( SeCheckAuditPrivilege((__int64 *)&SubjectContext, PreviousMode) )
+  if ( SeCheckAuditPrivilege(&SubjectContext, PreviousMode) )
   {
     v7 = SepProbeAndCaptureString_U((unsigned __int64)SubsystemName, (__int64)&P);
     if ( v7 >= 0 )

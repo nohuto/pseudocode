@@ -49,7 +49,7 @@
  */
 
 __int64 __fastcall CcPinFileData(
-        __int64 a1,
+        PFILE_OBJECT a1,
         __int64 *a2,
         unsigned int a3,
         struct _KLOCK_ENTRIES *a4,
@@ -60,7 +60,7 @@ __int64 __fastcall CcPinFileData(
         _QWORD *a9)
 {
   __int64 *v9; // r14
-  __int64 v10; // rsi
+  char *SharedCacheMap; // rsi
   __int64 v11; // r12
   int v12; // edi
   struct AutoBoost::_AB_THREAD_ENTRY *v13; // rdx
@@ -195,7 +195,7 @@ __int64 __fastcall CcPinFileData(
   _QWORD *v144; // [rsp+120h] [rbp-C8h]
   __int64 *v145; // [rsp+128h] [rbp-C0h]
   __int64 *v146; // [rsp+130h] [rbp-B8h]
-  __int64 v147; // [rsp+138h] [rbp-B0h]
+  _QWORD *v147; // [rsp+138h] [rbp-B0h]
   __int64 *v148; // [rsp+140h] [rbp-A8h]
   __int128 v149; // [rsp+148h] [rbp-A0h] BYREF
   __int64 v150; // [rsp+158h] [rbp-90h]
@@ -213,12 +213,12 @@ __int64 __fastcall CcPinFileData(
   v129 = a8;
   v148 = a8;
   v144 = a9;
-  v147 = (__int64)a9;
+  v147 = a9;
   LODWORD(v138.Thread) = 0;
   v128 = 0LL;
-  v10 = *(_QWORD *)(*(_QWORD *)(a1 + 40) + 8LL);
+  SharedCacheMap = (char *)a1->SectionObjectPointer->SharedCacheMap;
   v11 = a3;
-  if ( a3 + *a2 > *(_QWORD *)(v10 + 32) )
+  if ( a3 + *a2 > *((_QWORD *)SharedCacheMap + 4) )
   {
     KeBugCheckEx(0x34u, 0x146uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }
@@ -227,14 +227,14 @@ __int64 __fastcall CcPinFileData(
   *(_DWORD *)&v138.AvailableEntryBitmap = a6 & 4;
   if ( (a6 & 4) == 0 )
   {
-    *a8 = CcGetVirtualAddress(v10, *a2, (__int64 **)&v128, &v138, (a6 & 0x40) != 0, 0);
+    *a8 = CcGetVirtualAddress((__int64)SharedCacheMap, *a2, (__int64 **)&v128, &v138, (a6 & 0x40) != 0, 0);
     LODWORD(v137) = v138.Thread;
 LABEL_4:
     v12 = 1;
     goto LABEL_5;
   }
   LODWORD(v137) = 0x40000 - (*(_DWORD *)a2 & 0x3FFFF);
-  if ( *(__int64 *)(v10 + 32) <= 0x2000000 )
+  if ( *((__int64 *)SharedCacheMap + 4) <= 0x2000000 )
   {
     goto LABEL_4;
   }
@@ -243,21 +243,21 @@ LABEL_4:
   *((_QWORD *)&v149 + 1) = &v149;
   *(_QWORD *)&v149 = &v149;
   v150 = 0LL;
-  if ( !CcAllocateVacbLevels(CcMaxVacbLevelsSeen - 1, (*(_DWORD *)(v10 + 152) & 0x200) != 0, (__int64)&v149) )
+  if ( !CcAllocateVacbLevels(CcMaxVacbLevelsSeen - 1, (*((_DWORD *)SharedCacheMap + 38) & 0x200) != 0, (__int64)&v149) )
   {
     RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
   }
   v12 = 1;
-  CcAcquireBcbLockAndVacbLock(1, v10);
-  SetVacb(v10, v122, 0xFFFFFFFFFFFFFFFFuLL, &v149);
-  CcReleaseBcbLockAndVacbLock(1, v10);
+  CcAcquireBcbLockAndVacbLock(1, (__int64)SharedCacheMap);
+  SetVacb((__int64)SharedCacheMap, v122, 0xFFFFFFFFFFFFFFFFuLL, &v149);
+  CcReleaseBcbLockAndVacbLock(1, (__int64)SharedCacheMap);
   CcFreeUnusedVacbLevels((__int64)&v149);
 LABEL_5:
-  v138.Entries[0].BoostBitmap.AllFields = v10;
+  v138.Entries[0].BoostBitmap.AllFields = (unsigned __int64)SharedCacheMap;
   v135 = 0LL;
   v127 = 0;
-  Mutex = (PKGUARDED_MUTEX)(v10 + 288);
-  v14 = KeAbPreAcquire(v10 + 288, 0LL, 0LL, a4);
+  Mutex = (PKGUARDED_MUTEX)(SharedCacheMap + 288);
+  v14 = KeAbPreAcquire((__int64)(SharedCacheMap + 288), 0LL, 0LL, a4);
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 1 )
   {
@@ -268,11 +268,11 @@ LABEL_5:
     LOBYTE(v13) = 1;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, (int)v13);
   }
-  v16 = (_FAST_MUTEX *)(v10 + 288);
-  if ( !_interlockedbittestandreset((volatile signed __int32 *)(v10 + 288), 0) )
+  v16 = (_FAST_MUTEX *)(SharedCacheMap + 288);
+  if ( !_interlockedbittestandreset((volatile signed __int32 *)SharedCacheMap + 72, 0) )
   {
     v17 = (AutoBoost *)v14;
-    ++*(_DWORD *)(v10 + 304);
+    ++*((_DWORD *)SharedCacheMap + 76);
     v18 = 4;
 LABEL_11:
     Count = v16->Count;
@@ -288,15 +288,15 @@ LABEL_11:
           {
             KeAbPreWait(v17, v13);
           }
-          KeWaitForSingleObject((PVOID)(v10 + 312), WrFastMutex, 0, 0, 0LL);
-          v16 = (_FAST_MUTEX *)(v10 + 288);
-          _m_prefetchw((const void *)(v10 + 288));
+          KeWaitForSingleObject(SharedCacheMap + 312, WrFastMutex, 0, 0, 0LL);
+          v16 = (_FAST_MUTEX *)(SharedCacheMap + 288);
+          _m_prefetchw(SharedCacheMap + 288);
           v12 = 3;
           v18 = 2;
           if ( v17 )
           {
-            v17 = (AutoBoost *)KeAbPreAcquire(v10 + 288, (__int64)v17, 0LL, v21);
-            v16 = (_FAST_MUTEX *)(v10 + 288);
+            v17 = (AutoBoost *)KeAbPreAcquire((__int64)(SharedCacheMap + 288), (__int64)v17, 0LL, v21);
+            v16 = (_FAST_MUTEX *)(SharedCacheMap + 288);
           }
           goto LABEL_11;
         }
@@ -318,8 +318,8 @@ LABEL_11:
       *(_BYTE *)(v14 + 10) = 1;
     }
   }
-  *(_QWORD *)(v10 + 296) = KeGetCurrentThread();
-  *(_DWORD *)(v10 + 336) = CurrentIrql;
+  *((_QWORD *)SharedCacheMap + 37) = KeGetCurrentThread();
+  *((_DWORD *)SharedCacheMap + 84) = CurrentIrql;
   LODWORD(v23) = 0;
   v138.Entries[0].LockState.0 = 0LL;
   v136 = 0LL;
@@ -328,12 +328,12 @@ LABEL_11:
   *(_QWORD *)&v138.Entries[0].EntryFlags = v25;
   v138.Entries[0].WaiterTree.Root = 0LL;
   v26 = 0;
-  if ( *(__int64 *)(v10 + 32) <= 0x200000 || (*(_DWORD *)(v10 + 152) & 0x200) == 0 )
+  if ( *((__int64 *)SharedCacheMap + 4) <= 0x200000 || (*((_DWORD *)SharedCacheMap + 38) & 0x200) == 0 )
   {
     goto LABEL_133;
   }
   v27 = v24 + 0x80000;
-  v28 = *(_QWORD *)(v10 + 32);
+  v28 = *((_QWORD *)SharedCacheMap + 4);
   if ( v28 <= 0x2000000 )
   {
     if ( v24 < ((__int64)((int)((((int)v28 >> 18) + 1) & 0xFFFFFFFE) / 2) << 19) - 0x80000 )
@@ -350,13 +350,13 @@ LABEL_11:
       {
         v47 = 8 * ((unsigned __int64)(unsigned int)v28 >> 18);
       }
-      v35 = ($48EF82AE76937D4D00C01C6E0FDE974C *)(v47 + *(_QWORD *)(v10 + 88) + 16 * (v27 >> 19));
-      v16 = (_FAST_MUTEX *)(v10 + 288);
+      v35 = ($48EF82AE76937D4D00C01C6E0FDE974C *)(v47 + *((_QWORD *)SharedCacheMap + 11) + 16 * (v27 >> 19));
+      v16 = (_FAST_MUTEX *)(SharedCacheMap + 288);
       goto LABEL_34;
     }
-    v16 = (_FAST_MUTEX *)(v10 + 288);
+    v16 = (_FAST_MUTEX *)(SharedCacheMap + 288);
 LABEL_133:
-    v35 = ($48EF82AE76937D4D00C01C6E0FDE974C *)(v10 + 16);
+    v35 = ($48EF82AE76937D4D00C01C6E0FDE974C *)(SharedCacheMap + 16);
     goto LABEL_34;
   }
   v138.Entries[0].EntryLock = v24 + 0x80000;
@@ -370,7 +370,7 @@ LABEL_133:
   v130 = 0;
   v30 = 25;
   v131 = 25;
-  v31 = *(_RTL_BALANCED_NODE **)(v10 + 88);
+  v31 = (_RTL_BALANCED_NODE *)*((_QWORD *)SharedCacheMap + 11);
   v138.Entries[0].OwnerTree.Min = v31;
   do
   {
@@ -381,7 +381,7 @@ LABEL_133:
   while ( v28 > 1LL << v30 );
   if ( v27 >= 1LL << v30 )
   {
-    v35 = ($48EF82AE76937D4D00C01C6E0FDE974C *)(v10 + 16);
+    v35 = ($48EF82AE76937D4D00C01C6E0FDE974C *)(SharedCacheMap + 16);
   }
   else
   {
@@ -456,10 +456,10 @@ LABEL_31:
       v31 = (_RTL_BALANCED_NODE *)*((_QWORD *)v152 + v23);
       v138.Entries[0].OwnerTree.Min = v31;
     }
-    v35 = ($48EF82AE76937D4D00C01C6E0FDE974C *)(v10 + 16);
+    v35 = ($48EF82AE76937D4D00C01C6E0FDE974C *)(SharedCacheMap + 16);
   }
 LABEL_33:
-  v16 = (_FAST_MUTEX *)(v10 + 288);
+  v16 = (_FAST_MUTEX *)(SharedCacheMap + 288);
 LABEL_34:
   v36 = v35->ParentValue - 16;
   v138.Entries[0].WaiterTree.Root = (_RTL_BALANCED_NODE *)v36;
@@ -512,7 +512,7 @@ LABEL_44:
   if ( v26 )
   {
     v39 = (unsigned __int8)v126;
-    if ( (*(_DWORD *)(v10 + 152) & 0x200) == 0 )
+    if ( (*((_DWORD *)SharedCacheMap + 38) & 0x200) == 0 )
     {
       v39 = 1;
     }
@@ -563,7 +563,7 @@ LABEL_73:
               }
               else
               {
-                ExpAcquireSharedStarveExclusive((__int64)v41, 1);
+                ExpAcquireSharedStarveExclusive(v41, 1);
               }
               goto LABEL_75;
             }
@@ -576,7 +576,7 @@ LABEL_75:
         if ( *(_DWORD *)&v138.AvailableEntryBitmap )
         {
           v46 = a2;
-          v44 = (_FAST_MUTEX *)(v10 + 288);
+          v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
         }
         else
         {
@@ -626,8 +626,8 @@ LABEL_75:
           {
             RtlRaiseStatus(v51);
           }
-          v44 = (_FAST_MUTEX *)(v10 + 288);
-          ExAcquireFastMutex((PKGUARDED_MUTEX)(v10 + 288));
+          v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
+          ExAcquireFastMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
           v58 = v129;
           if ( !*(_QWORD *)(v36 + 184) )
           {
@@ -635,7 +635,7 @@ LABEL_75:
             *(_QWORD *)(v36 + 56) = v128;
             v128 = 0LL;
           }
-          KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v10 + 288));
+          KeReleaseGuardedMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
           v46 = a2;
           *v58 = *(_QWORD *)(v36 + 184) + (unsigned int)(*(_DWORD *)a2 - *(_DWORD *)(v36 + 8));
         }
@@ -649,23 +649,23 @@ LABEL_75:
       }
       if ( ExAcquireSharedStarveExclusive((PERESOURCE)(v36 + 72), 0) )
       {
-        v16 = (_FAST_MUTEX *)(v10 + 288);
+        v16 = (_FAST_MUTEX *)(SharedCacheMap + 288);
 LABEL_163:
         ++*(_DWORD *)(v36 + 64);
         KeReleaseGuardedMutex(v16);
         v45 = 0;
         v94 = v129;
-        v44 = (_FAST_MUTEX *)(v10 + 288);
+        v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
         if ( (unsigned __int8)CcMapAndRead(*(_DWORD *)(v36 + 4), 0, 0, *v129) )
         {
-          ExAcquireFastMutex((PKGUARDED_MUTEX)(v10 + 288));
+          ExAcquireFastMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
           if ( !*(_QWORD *)(v36 + 184) )
           {
             *(_QWORD *)(v36 + 184) = *v94;
             *(_QWORD *)(v36 + 56) = v128;
             v128 = 0LL;
           }
-          KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v10 + 288));
+          KeReleaseGuardedMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
           *v94 = *(_QWORD *)(v36 + 184) + (unsigned int)(*(_DWORD *)v9 - *(_DWORD *)(v36 + 8));
           v43 = 1;
         }
@@ -723,18 +723,18 @@ LABEL_163:
           }
           else
           {
-            ExpAcquireSharedStarveExclusive((__int64)v77, 1);
+            ExpAcquireSharedStarveExclusive(v77, 1);
           }
         }
       }
-      v44 = (_FAST_MUTEX *)(v10 + 288);
+      v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
       goto LABEL_129;
     }
     if ( (_BYTE)v39 || ExAcquireSharedStarveExclusive((PERESOURCE)(v36 + 72), 0) )
     {
       ++*(_DWORD *)(v36 + 64);
-      v44 = (_FAST_MUTEX *)(v10 + 288);
-      KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v10 + 288));
+      v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
+      KeReleaseGuardedMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
       v45 = 0;
 LABEL_129:
       *v129 = *(_QWORD *)(v36 + 184) + (unsigned int)(*(_DWORD *)v9 - *(_DWORD *)(v36 + 8));
@@ -745,7 +745,7 @@ LABEL_55:
     v36 = 0LL;
     v135 = 0LL;
     v43 = 0;
-    v44 = (_FAST_MUTEX *)(v10 + 288);
+    v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
     v45 = 1;
 LABEL_56:
     v46 = a2;
@@ -764,7 +764,7 @@ LABEL_56:
   LODWORD(v136) = v63 + v62;
   LODWORD(v137) = v63 + v137;
   LODWORD(v138.Thread) = v137;
-  if ( !(_BYTE)v126 && (*(_DWORD *)(v10 + 152) & 4) == 0 || a5 )
+  if ( !(_BYTE)v126 && (*((_DWORD *)SharedCacheMap + 38) & 4) == 0 || a5 )
   {
     v95 = 2;
     v127 = 2;
@@ -785,7 +785,7 @@ LABEL_56:
     }
   }
   v65 = (unsigned __int8)v126;
-  if ( (*(_DWORD *)(v10 + 152) & 0x200) == 0 )
+  if ( (*((_DWORD *)SharedCacheMap + 38) & 0x200) == 0 )
   {
     v65 = 1;
   }
@@ -812,7 +812,7 @@ LABEL_56:
       *((_QWORD *)PoolWithTag + 1) = v138.Entries[0].LockState.0;
       *((_DWORD *)PoolWithTag + 1) = v66;
       *((_QWORD *)PoolWithTag + 4) = *(_QWORD *)&v70.0 + v136;
-      *((_QWORD *)PoolWithTag + 22) = v10;
+      *((_QWORD *)PoolWithTag + 22) = SharedCacheMap;
       ++*((_DWORD *)PoolWithTag + 16);
       v71 = (_ERESOURCE *)(PoolWithTag + 72);
       if ( (unsigned __int64)(PoolWithTag + 72) < 0xFFFF800000000000uLL
@@ -857,11 +857,14 @@ LABEL_56:
       {
         PerfLogExecutiveResourceInitialize(0x10008u, (__int64)v71, 0, 0);
       }
-      v74 = (AutoBoost *)KeAbPreAcquire(v10 + 104, 0LL, 0LL, v73);
+      v74 = (AutoBoost *)KeAbPreAcquire((__int64)(SharedCacheMap + 104), 0LL, 0LL, v73);
       v75 = v74;
-      if ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 104), 0LL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)SharedCacheMap + 26, 0LL) )
       {
-        ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v10 + 104), v74, (struct _KTHREAD *)(v10 + 104));
+        ExfAcquirePushLockExclusiveEx(
+          (unsigned __int64 *)SharedCacheMap + 13,
+          v74,
+          (struct _KTHREAD *)(SharedCacheMap + 104));
       }
       if ( v75 )
       {
@@ -883,8 +886,8 @@ LABEL_56:
       v69[3] = v76;
       *v76 = v69 + 2;
       *(_QWORD *)(v36 + 24) = v69 + 2;
-      v80 = *(_QWORD *)(v10 + 32);
-      if ( v80 > 0x2000000 && (*(_DWORD *)(v10 + 152) & 0x200) != 0 )
+      v80 = *((_QWORD *)SharedCacheMap + 4);
+      if ( v80 > 0x2000000 && (*((_DWORD *)SharedCacheMap + 38) & 0x200) != 0 )
       {
         v141.0 = v70.0;
         v81.0 = v70.0;
@@ -892,7 +895,7 @@ LABEL_56:
         HIDWORD(v138.Thread) = 0;
         v83 = 25;
         v133 = 25;
-        v84 = *(_QWORD *)(v10 + 88);
+        v84 = *((_QWORD *)SharedCacheMap + 11);
         do
         {
           HIDWORD(v138.Thread) = ++v82;
@@ -914,12 +917,12 @@ LABEL_56:
         while ( v82 );
         v86 = 2048LL;
         v87 = 2048LL;
-        if ( (*(_DWORD *)(v10 + 152) & 0x200) == 0 )
+        if ( (*((_DWORD *)SharedCacheMap + 38) & 0x200) == 0 )
         {
           v87 = 1024LL;
         }
         ++*(_DWORD *)(v84 + v87);
-        v88 = *(_DWORD *)(v10 + 152);
+        v88 = *((_DWORD *)SharedCacheMap + 38);
         if ( (v88 & 0x200) == 0 )
         {
           v86 = 1024LL;
@@ -932,29 +935,33 @@ LABEL_56:
         }
         if ( !(*(_DWORD *)(v84 + v86) | *(_DWORD *)(v84 + v90)) )
         {
-          if ( (*(_DWORD *)(v10 + 152) & 0x200) == 0 )
+          if ( (*((_DWORD *)SharedCacheMap + 38) & 0x200) == 0 )
           {
             v89 = 1028LL;
           }
           ++*(_DWORD *)(v84 + v89);
-          CcSetVacbLargeOffset(v10, *(_QWORD *)&v81.0 & 0xFFFFFFFFFE000000uLL, 0xFFFFFFFFFFFFFFFEuLL, 0LL);
+          CcSetVacbLargeOffset(
+            (__int64)SharedCacheMap,
+            *(_QWORD *)&v81.0 & 0xFFFFFFFFFE000000uLL,
+            0xFFFFFFFFFFFFFFFEuLL,
+            0LL);
         }
       }
-      _m_prefetchw((const void *)(v10 + 104));
-      v91 = *(_QWORD *)(v10 + 104);
+      _m_prefetchw(SharedCacheMap + 104);
+      v91 = *((_QWORD *)SharedCacheMap + 13);
       v92 = v91 - 16;
       if ( v91 >> 4 <= 1 )
       {
         v92 = 0LL;
       }
       if ( (v91 & 2) != 0
-        || (v93 = *(_QWORD *)(v10 + 104),
-            v93 != _InterlockedCompareExchange64((volatile signed __int64 *)(v10 + 104), v92, v91)) )
+        || (v93 = *((_QWORD *)SharedCacheMap + 13),
+            v93 != _InterlockedCompareExchange64((volatile signed __int64 *)SharedCacheMap + 13, v92, v91)) )
       {
-        ExfReleasePushLock((_QWORD *)(v10 + 104));
+        ExfReleasePushLock((struct _LIST_ENTRY *)(SharedCacheMap + 104));
       }
-      KeAbPostRelease(v10 + 104);
-      if ( (*(_DWORD *)(v10 + 152) & 2) != 0 )
+      KeAbPostRelease((ULONG_PTR)(SharedCacheMap + 104));
+      if ( (*((_DWORD *)SharedCacheMap + 38) & 2) != 0 )
       {
         ExDisableResourceBoostLite(v71);
       }
@@ -1015,7 +1022,7 @@ LABEL_56:
         }
         else
         {
-          v110 = ExpAcquireSharedStarveExclusive((__int64)v98, 0);
+          v110 = ExpAcquireSharedStarveExclusive(v98, 0);
         }
         if ( !v110 )
         {
@@ -1023,8 +1030,8 @@ LABEL_56:
         }
       }
     }
-    v44 = (_FAST_MUTEX *)(v10 + 288);
-    KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v10 + 288));
+    v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
+    KeReleaseGuardedMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
     if ( *(_DWORD *)&v138.AvailableEntryBitmap )
     {
       v46 = a2;
@@ -1094,8 +1101,8 @@ LABEL_56:
       {
         RtlRaiseStatus(v103);
       }
-      v44 = (_FAST_MUTEX *)(v10 + 288);
-      ExAcquireFastMutex((PKGUARDED_MUTEX)(v10 + 288));
+      v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
+      ExAcquireFastMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
       v109 = v129;
       if ( !*(_QWORD *)(v36 + 184) )
       {
@@ -1103,7 +1110,7 @@ LABEL_56:
         *(_QWORD *)(v36 + 56) = v128;
         v128 = 0LL;
       }
-      KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v10 + 288));
+      KeReleaseGuardedMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
       v46 = a2;
       *v109 = *(_QWORD *)(v36 + 184) + (unsigned int)(*(_DWORD *)a2 - *(_DWORD *)(v36 + 8));
     }
@@ -1112,7 +1119,7 @@ LABEL_56:
   }
   else
   {
-    v79 = CcAllocateInitializeBcb(v10, v36, (__int64 *)v138.Entries, &v136);
+    v79 = CcAllocateInitializeBcb((__int64)SharedCacheMap, v36, v138.Entries, &v136);
     v36 = (__int64)v79;
     v135 = v79;
     if ( v79 )
@@ -1121,18 +1128,18 @@ LABEL_56:
       {
         KeBugCheckEx(0x34u, 0x2027BuLL, v36, 0LL, 0LL);
       }
-      v44 = (_FAST_MUTEX *)(v10 + 288);
-      KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v10 + 288));
+      v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
+      KeReleaseGuardedMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
       if ( (unsigned __int8)CcMapAndRead(v66, v127, 0, *v67) )
       {
-        ExAcquireFastMutex((PKGUARDED_MUTEX)(v10 + 288));
+        ExAcquireFastMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
         if ( !*(_QWORD *)(v36 + 184) )
         {
           *(_QWORD *)(v36 + 184) = *v67;
           *(_QWORD *)(v36 + 56) = v128;
           v128 = 0LL;
         }
-        KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v10 + 288));
+        KeReleaseGuardedMutex((PKGUARDED_MUTEX)(SharedCacheMap + 288));
         *v67 = *(_QWORD *)(v36 + 184) + (unsigned int)(*(_DWORD *)v9 - *(_DWORD *)(v36 + 8));
         v43 = 1;
         v45 = 0;
@@ -1148,7 +1155,7 @@ LABEL_56:
     else
     {
       v43 = 0;
-      v44 = (_FAST_MUTEX *)(v10 + 288);
+      v44 = (_FAST_MUTEX *)(SharedCacheMap + 288);
       v45 = 1;
       v46 = a2;
     }
@@ -1189,14 +1196,14 @@ LABEL_88:
   if ( *(_DWORD *)&v138.AvailableEntryBitmap )
   {
     v120 = *v46;
-    if ( *(__int64 *)(v10 + 32) > 0x2000000 )
+    if ( *((__int64 *)SharedCacheMap + 4) > 0x2000000 )
     {
-      CcAcquireBcbLockAndVacbLock(1, v10);
-      if ( *(__int64 *)(v10 + 32) > 0x2000000 )
+      CcAcquireBcbLockAndVacbLock(1, (__int64)SharedCacheMap);
+      if ( *((__int64 *)SharedCacheMap + 4) > 0x2000000 )
       {
-        CcSetVacbLargeOffset(v10, v120, 0xFFFFFFFFFFFFFFFEuLL, 0LL);
+        CcSetVacbLargeOffset((__int64)SharedCacheMap, v120, 0xFFFFFFFFFFFFFFFEuLL, 0LL);
       }
-      CcReleaseBcbLockAndVacbLock(1, v10);
+      CcReleaseBcbLockAndVacbLock(1, (__int64)SharedCacheMap);
     }
   }
   if ( v43 )

@@ -15,8 +15,8 @@ void __fastcall SplashScreen::CSplashScreenDCompVisual::~CSplashScreenDCompVisua
 {
   CancelPendingComTaskPoolTasks(*((_DWORD *)this + 38));
   ImageLoaders::CDCompVisualImageLoader::~CDCompVisualImageLoader((SplashScreen::CSplashScreenDCompVisual *)((char *)this + 120));
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)this + 104);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)this + 88);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)((char *)this + 104));
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)((char *)this + 88));
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 10);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 9);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 8);

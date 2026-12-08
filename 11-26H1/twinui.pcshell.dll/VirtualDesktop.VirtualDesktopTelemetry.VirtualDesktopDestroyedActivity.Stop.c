@@ -16,11 +16,11 @@
 
 void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopDestroyedActivity::Stop(
         __int64 a1,
-        __int64 a2,
+        struct IUnknown *a2,
         __int64 a3,
         int a4)
 {
-  __int64 (__fastcall *v6)(__int64, __int128 *); // rax
+  ULONG (__cdecl *AddRef)(IUnknown *); // rax
   int v8; // eax
   int v9; // eax
   __int64 v10; // rdi
@@ -73,10 +73,10 @@ void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopDestroyed
   __int64 v57; // [rsp+1D8h] [rbp+98h]
   wil::details::in1diag3 *retaddr; // [rsp+208h] [rbp+C8h]
 
-  v6 = *(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)a2 + 32LL);
+  AddRef = a2->lpVtbl[1].AddRef;
   v44 = 0LL;
   v43 = 0LL;
-  v8 = v6(a2, &v44);
+  v8 = ((__int64 (__fastcall *)(struct IUnknown *, __int128 *))AddRef)(a2, &v44);
   if ( v8 < 0 )
   {
     wil::details::in1diag3::FailFast_Hr(

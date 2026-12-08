@@ -35,7 +35,7 @@ _BOOL8 __fastcall MiArePagefileContentsCorrupted(__int64 a1, __int128 *a2, int a
   __int64 v14; // rcx
   unsigned __int64 v15; // rbx
   unsigned __int64 v16; // rbx
-  __int64 v17; // r10
+  unsigned __int64 v17; // r10
   _QWORD *v18; // rcx
   __int64 v19; // r8
   unsigned __int64 v20; // rsi
@@ -95,7 +95,7 @@ _BOOL8 __fastcall MiArePagefileContentsCorrupted(__int64 a1, __int128 *a2, int a
   if ( !a2 )
   {
     v9 = (_DWORD *)(v7 + 200);
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       _m_prefetchw(v9);
       v10 = *v9 & 0x7FFFFFFF;
@@ -182,7 +182,7 @@ _BOOL8 __fastcall MiArePagefileContentsCorrupted(__int64 a1, __int128 *a2, int a
     LODWORD(v16) = 0;
   }
   v49 = 0;
-  v17 = MiMapPageInHyperSpaceWorker(v5, &v49, 0LL);
+  v17 = MiMapPageInHyperSpaceWorker(v5, &v49, 0);
   v18 = (_QWORD *)v17;
   v19 = *(_QWORD *)v17;
   do
@@ -194,7 +194,7 @@ _BOOL8 __fastcall MiArePagefileContentsCorrupted(__int64 a1, __int128 *a2, int a
   v20 = v49;
   v21 = v18[3] + v19 + v18[1] + v18[2];
   *(_QWORD *)&v45 = v19;
-  v22 = (_QWORD *)((((v17 & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
+  v22 = (_QWORD *)((((v17 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
   v23 = 1LL;
   *(_QWORD *)KeGetCurrentPrcb()->MmInternal = 0LL;
   do
@@ -207,7 +207,7 @@ _BOOL8 __fastcall MiArePagefileContentsCorrupted(__int64 a1, __int128 *a2, int a
   {
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v20);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v20);
     }
     __writecr8(v20);
   }
@@ -255,7 +255,7 @@ _BOOL8 __fastcall MiArePagefileContentsCorrupted(__int64 a1, __int128 *a2, int a
   {
     v28 = (volatile signed __int32 *)(v7 + 200);
     v45 = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v29 = 0;
       if ( _interlockedbittestandset(v28, 0x1Fu) )
@@ -332,7 +332,7 @@ _BOOL8 __fastcall MiArePagefileContentsCorrupted(__int64 a1, __int128 *a2, int a
       }
     }
     v39 = (_DWORD *)(v7 + 200);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *v39 = 0;
     }

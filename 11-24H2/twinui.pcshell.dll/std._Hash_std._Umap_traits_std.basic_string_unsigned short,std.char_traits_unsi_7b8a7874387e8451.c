@@ -102,7 +102,7 @@ LABEL_22:
     v25[0] = a1 + 1;
     v20 = std::_Allocate<16,std::_Default_allocate_traits,0>(64LL);
     v25[1] = v20;
-    std::wstring::wstring((__int64)v20 + 16, (__int64)a3);
+    std::wstring::wstring((__int64)v20 + 16, (_RTL_CRITICAL_SECTION *)a3);
     std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>((_QWORD *)v20 + 6, a4);
     if ( std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<PenWorkspace::Discover::AppUsageData>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<PenWorkspace::Discover::AppUsageData>>>,0>>::_Check_rehash_required_1((__int64)a1) )
     {

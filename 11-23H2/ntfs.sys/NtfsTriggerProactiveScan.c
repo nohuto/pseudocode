@@ -10,18 +10,21 @@
  *     NtfsTriggerFullChkdsk
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall NtfsTriggerProactiveScan(int a1, __int64 a2, __int64 *a3)
 {
+  _LIST_ENTRY *v5; // r12
   unsigned int v6; // esi
   _ERESOURCE *v7; // r14
   __int64 v8; // rdx
   __int64 v9; // r8
   unsigned __int64 v10; // rax
-  BOOL v11; // eax
+  _BOOL8 v11; // rax
   __int64 v12; // rax
   int v13; // ecx
   char v15; // [rsp+30h] [rbp-38h]
 
+  v5 = *(_LIST_ENTRY **)&a1;
   v6 = 0;
   v15 = 0;
   v7 = (_ERESOURCE *)(a2 + 6880);
@@ -44,7 +47,7 @@ __int64 __fastcall NtfsTriggerProactiveScan(int a1, __int64 a2, __int64 *a3)
   }
   if ( v10 <= 0x8000 )
   {
-    v11 = (unsigned __int16)v8 < (unsigned __int16)v9;
+    LODWORD(v11) = (unsigned __int16)v8 < (unsigned __int16)v9;
   }
   else
   {
@@ -58,7 +61,7 @@ LABEL_14:
   }
   if ( (*(_DWORD *)(a2 + 6984) & 0x5000) != 0 )
   {
-    v6 = NtfsTriggerFullChkdsk(a1, a2);
+    v6 = NtfsTriggerFullChkdsk((int)v5, a2);
   }
   else if ( (*(_DWORD *)(a2 + 6988) & 4) == 0 )
   {
@@ -75,7 +78,7 @@ LABEL_14:
       }
       else
       {
-        NtfsSetVolumeInformationFlags(a1, a2, 512, 512, 0, 0LL);
+        NtfsSetVolumeInformationFlags(v5, a2, 0x200u, 0x200u, 0, 0LL);
       }
     }
     else

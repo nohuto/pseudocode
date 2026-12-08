@@ -50,29 +50,25 @@ void __fastcall GamingPosturePositioner::HandleViewNoLongerTracked(
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+38h]
   struct IUnknown *v25; // [rsp+70h] [rbp+40h] BYREF
   __int64 v26; // [rsp+80h] [rbp+50h] BYREF
-  __int64 (__fastcall ***WindowForView)(ApplicationViewHelpers *, GUID *, __int64 *); // [rsp+88h] [rbp+58h] BYREF
+  __int64 WindowForView; // [rsp+88h] [rbp+58h] BYREF
 
   v26 = a3;
   v6 = 0LL;
   v25 = 0LL;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
   {
-    RootSwitchableView = GamingPosturePositioner::GetRootSwitchableView(v7, (__int64 *)&WindowForView, (__int64)a2);
+    RootSwitchableView = GamingPosturePositioner::GetRootSwitchableView(v7, &WindowForView, (struct IUnknown *)a2);
     wil::com_ptr_t<Windows::Internal::Shell::TaskFlow::DataEngine::ISnapSignalData,wil::err_exception_policy>::operator=(
       (__int64 *)&v25,
       RootSwitchableView);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&WindowForView);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&WindowForView);
     WindowForView = 0LL;
     v6 = (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v25;
     if ( v25 && !SHIsSameObject((struct IUnknown *)a2, v25) )
     {
-      WindowForView = (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))ApplicationViewHelpers::GetWindowForView(
-                                                                                               a2,
-                                                                                               v9);
+      WindowForView = ApplicationViewHelpers::GetWindowForView(a2, v9);
     }
-    GamingPosturePositionerTelemetryProvider::HandlingViewNoLongerTracked<HWND__ * &,HWND__ * &>(
-      &v26,
-      (__int64 *)&WindowForView);
+    GamingPosturePositionerTelemetryProvider::HandlingViewNoLongerTracked<HWND__ * &,HWND__ * &>(&v26, &WindowForView);
   }
   GamingApplicationViewCollection::RemoveView((RTL_SRWLOCK *)this + 106, (struct IUnknown *)a2);
   v10 = (struct IUnknown *)*((_QWORD *)this + 32);
@@ -83,7 +79,7 @@ void __fastcall GamingPosturePositioner::HandleViewNoLongerTracked(
       v12 = GamingPosturePositionerTelemetryProvider::Provider(v11);
       if ( *(_DWORD *)v12 > 4u )
       {
-        WindowForView = a2;
+        WindowForView = (__int64)a2;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>>(
           (__int64)v12,
           byte_180862508,
@@ -95,11 +91,11 @@ void __fastcall GamingPosturePositioner::HandleViewNoLongerTracked(
     GamingPosturePositioner::ReleasePrimaryView(this, 0, 0);
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
     {
-      v15 = GamingPosturePositioner::GetRootSwitchableView(v14, (__int64 *)&WindowForView, (__int64)a2);
+      v15 = GamingPosturePositioner::GetRootSwitchableView(v14, &WindowForView, (struct IUnknown *)a2);
       wil::com_ptr_t<Windows::Internal::Shell::TaskFlow::DataEngine::ISnapSignalData,wil::err_exception_policy>::operator=(
         (__int64 *)&v25,
         v15);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&WindowForView);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&WindowForView);
       v6 = (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v25;
     }
     if ( v6 && GamingApplicationViewCollection::ContainView((RTL_SRWLOCK *)this + 106, (struct IUnknown *)v6) )
@@ -126,11 +122,11 @@ LABEL_30:
   {
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
     {
-      v20 = GamingPosturePositioner::GetRootSwitchableView(v19, (__int64 *)&WindowForView, (__int64)a2);
+      v20 = GamingPosturePositioner::GetRootSwitchableView(v19, &WindowForView, (struct IUnknown *)a2);
       wil::com_ptr_t<Windows::Internal::Shell::TaskFlow::DataEngine::ISnapSignalData,wil::err_exception_policy>::operator=(
         (__int64 *)&v25,
         v20);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&WindowForView);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&WindowForView);
       v6 = (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v25;
     }
     if ( v6 && SHIsSameObject(*((struct IUnknown **)this + 32), (struct IUnknown *)v6) )
@@ -146,7 +142,7 @@ LABEL_30:
           v22 = GamingPosturePositionerTelemetryProvider::Provider(v21);
           if ( *(_DWORD *)v22 > 4u )
           {
-            WindowForView = a2;
+            WindowForView = (__int64)a2;
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>>(
               (__int64)v22,
               byte_1808624B4,

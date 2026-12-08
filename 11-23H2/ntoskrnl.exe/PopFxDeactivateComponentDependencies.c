@@ -30,14 +30,18 @@ __int64 __fastcall PopFxDeactivateComponentDependencies(__int64 a1)
   v5 = 0LL;
   for ( i = v3; (unsigned int)v5 < *(_DWORD *)(a1 + 172); v5 = (unsigned int)(v5 + 1) )
   {
-    PopFxIdleComponent(v4, *(unsigned int *)(*(_QWORD *)(a1 + 176) + 8 * v5));
+    PopFxIdleComponent(v4, *(unsigned int *)(*(_QWORD *)(a1 + 176) + 8 * v5), 2, 0LL);
   }
   v7 = 0LL;
   v12 = 0LL;
   while ( PopFxNextParentRelationSafe((_QWORD **)(a1 + 456), v7, &v12) )
   {
     v7 = v12;
-    PopFxIdleComponent(*(_QWORD *)(*(_QWORD *)(v12 + 24) + 80LL), *(unsigned int *)(*(_QWORD *)(v12 + 24) + 16LL));
+    PopFxIdleComponent(
+      *(_QWORD *)(*(_QWORD *)(v12 + 24) + 80LL),
+      *(unsigned int *)(*(_QWORD *)(v12 + 24) + 16LL),
+      2,
+      0LL);
     *(_DWORD *)(v7 + 16) &= ~2u;
   }
   result = KxReleaseSpinLock(v1);
@@ -56,7 +60,7 @@ __int64 __fastcall PopFxDeactivateComponentDependencies(__int64 a1)
       SchedulerAssist[5] &= result;
       if ( v11 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

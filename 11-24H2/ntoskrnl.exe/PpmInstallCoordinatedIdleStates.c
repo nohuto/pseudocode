@@ -98,7 +98,7 @@ __int64 __fastcall PpmInstallCoordinatedIdleStates(unsigned int *a1)
   {
     updated = -1073741431;
 LABEL_57:
-    PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
     return (unsigned int)updated;
   }
   updated = PpmIdleUpdateCoordinatedDependencies(v1);

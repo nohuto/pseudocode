@@ -11,7 +11,7 @@
 
 struct tagWND *__fastcall _HungWindowFromGhostWindow(const struct tagWND *a1)
 {
-  __int64 v2; // rbx
+  struct tagWND *v2; // rbx
   __int64 Prop; // rax
   __int64 v5; // rax
 
@@ -22,12 +22,12 @@ struct tagWND *__fastcall _HungWindowFromGhostWindow(const struct tagWND *a1)
     if ( Prop || (Prop = GetProp((__int64)a1, *(unsigned __int16 *)(gpsi + 1378LL), 1u)) != 0 )
     {
       v5 = HMValidateHandleNoSecure(Prop, 1);
-      v2 = v5;
+      v2 = (struct tagWND *)v5;
       if ( v5 && (unsigned int)IsWindowBeingDestroyed(v5) )
       {
         return 0LL;
       }
     }
   }
-  return (struct tagWND *)v2;
+  return v2;
 }

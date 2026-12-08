@@ -22,11 +22,11 @@ __int64 __fastcall CDefView::_CreateGroupFolderSearchItem(IUnknown **this, struc
   signed int IDListbyFilterFlags; // ebx
   struct ICompositionProcessor *v6; // rdx
   __int64 v7; // rdx
-  struct _ITEMIDLIST_ABSOLUTE *v8; // rax
+  ITEMIDLIST *v8; // rax
   __int64 v9; // rdx
   IUnknown *v10; // rbx
   ULONG (__stdcall *Release)(IUnknown *); // rdi
-  struct _ITEMIDLIST_ABSOLUTE *v12; // rax
+  ITEMIDLIST *v12; // rax
   ITEMIDLIST *v13; // rcx
   LPVOID pv; // [rsp+30h] [rbp-59h] BYREF
   IUnknown *punk; // [rsp+38h] [rbp-51h] BYREF
@@ -68,9 +68,9 @@ __int64 __fastcall CDefView::_CreateGroupFolderSearchItem(IUnknown **this, struc
             {
               IUnknown_Set(this + 149, punk);
             }
-            v8 = (struct _ITEMIDLIST_ABSOLUTE *)pidl;
+            v8 = (ITEMIDLIST *)pidl;
             pidl = 0LL;
-            *a3 = (ITEMIDLIST *)v8;
+            *a3 = v8;
             ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&punk);
           }
           else
@@ -122,8 +122,11 @@ __int64 __fastcall CDefView::_CreateGroupFolderSearchItem(IUnknown **this, struc
                                               &punk);
                       if ( IDListbyFilterFlags >= 0 )
                       {
-                        v12 = ILAppendHiddenStringW((struct _ITEMIDLIST_RELATIVE *)pv, -1091633130, (WCHAR *)punk);
-                        *a3 = (ITEMIDLIST *)v12;
+                        v12 = (ITEMIDLIST *)ILAppendHiddenStringW(
+                                              (struct _ITEMIDLIST_RELATIVE *)pv,
+                                              -1091633130,
+                                              (WCHAR *)punk);
+                        *a3 = v12;
                         pv = 0LL;
                         IDListbyFilterFlags = v12 == 0LL ? 0x8007000E : 0;
                       }

@@ -8,5 +8,5 @@
 
 void __fastcall CSharePlatformHost::ReportError(__int64 a1, int a2, unsigned int a3)
 {
-  OriginateErrorWithResourceString(a3, &_ImageBase, dword_180444740[a2]);
+  OriginateErrorWithResourceString(a3, (HINSTANCE)&_ImageBase, dword_180444740[a2]);
 }

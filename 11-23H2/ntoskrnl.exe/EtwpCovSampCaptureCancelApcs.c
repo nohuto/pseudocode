@@ -15,7 +15,7 @@
 
 void __fastcall EtwpCovSampCaptureCancelApcs(__int64 a1)
 {
-  __int64 *v1; // r14
+  __int64 v1; // r14
   __int64 *v2; // rdi
   KSPIN_LOCK *v3; // r12
   void *v4; // rsi
@@ -30,7 +30,7 @@ void __fastcall EtwpCovSampCaptureCancelApcs(__int64 a1)
 
   if ( *(_DWORD *)(a1 + 716) != *(_DWORD *)(a1 + 712) )
   {
-    v1 = (__int64 *)(a1 + 672);
+    v1 = a1 + 672;
     v2 = *(__int64 **)(a1 + 672);
     if ( v2 != (__int64 *)(a1 + 672) )
     {
@@ -82,7 +82,7 @@ void __fastcall EtwpCovSampCaptureCancelApcs(__int64 a1)
         }
         v2 = (__int64 *)*v2;
       }
-      while ( v2 != v1 );
+      while ( v2 != (__int64 *)v1 );
     }
   }
 }

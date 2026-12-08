@@ -120,7 +120,7 @@ __int64 __fastcall CCrossProcessBaseServerEndpoint<StaticControlData_V2,Volatile
   void *v89; // rax
   __int64 v90; // r8
   __int64 v91; // rdi
-  __int64 (__fastcall *v92)(__int64, _QWORD, __int64 *); // rbx
+  __int64 (__fastcall *v92)(__int64, _QWORD, struct IAudioProcessingObject **); // rbx
   int v93; // eax
   void *v94; // rax
   __int64 v95; // r8
@@ -163,7 +163,7 @@ __int64 __fastcall CCrossProcessBaseServerEndpoint<StaticControlData_V2,Volatile
   __int64 v132; // r8
   void *v133; // rcx
   unsigned int v135[2]; // [rsp+28h] [rbp-B1h] BYREF
-  __int64 v136; // [rsp+30h] [rbp-A9h] BYREF
+  struct IAudioProcessingObject *v136; // [rsp+30h] [rbp-A9h] BYREF
   unsigned int v137; // [rsp+38h] [rbp-A1h]
   int v138; // [rsp+3Ch] [rbp-9Dh]
   unsigned int v139; // [rsp+40h] [rbp-99h] BYREF
@@ -618,8 +618,8 @@ LABEL_65:
 LABEL_100:
         v136 = 0LL;
         v91 = a11;
-        v92 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)a11 + 32LL);
-        wil::com_ptr_t<Windows::Foundation::Collections::IVector<Windows::Media::Devices::AudioDeviceModule *>,wil::err_returncode_policy>::reset(&v136);
+        v92 = *(__int64 (__fastcall **)(__int64, _QWORD, struct IAudioProcessingObject **))(*(_QWORD *)a11 + 32LL);
+        wil::com_ptr_t<Windows::Foundation::Collections::IVector<Windows::Media::Devices::AudioDeviceModule *>,wil::err_returncode_policy>::reset((__int64 *)&v136);
         v93 = v92(v91, v135[0], &v136);
         started = v93;
         if ( v93 < 0 )
@@ -629,7 +629,7 @@ LABEL_100:
             778LL,
             (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\crossprocess\\cpbaseendpoint.cpp",
             (const char *)(unsigned int)v93);
-          ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v136);
+          ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v136);
           v94 = (void *)AERTGetDLLRTHeap();
           AERTFree(*(PVOID *)(a1 - 328), v94, v95);
           *(_QWORD *)(a1 - 328) = 0LL;
@@ -643,7 +643,7 @@ LABEL_100:
         }
         v140 = 0;
         v142 = 0LL;
-        v99 = (*(__int64 (__fastcall **)(__int64, unsigned int *, __int64 *))(*(_QWORD *)v136 + 32LL))(
+        v99 = ((__int64 (__fastcall *)(struct IAudioProcessingObject *, unsigned int *, __int64 *))v136->lpVtbl->GetLatency)(
                 v136,
                 &v140,
                 &v142);
@@ -655,7 +655,7 @@ LABEL_100:
             783LL,
             (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\crossprocess\\cpbaseendpoint.cpp",
             (const char *)(unsigned int)v99);
-          ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v136);
+          ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v136);
           v100 = (void *)AERTGetDLLRTHeap();
           AERTFree(*(PVOID *)(a1 - 328), v100, v101);
           *(_QWORD *)(a1 - 328) = 0LL;
@@ -675,7 +675,7 @@ LABEL_100:
             785LL,
             (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\crossprocess\\cpbaseendpoint.cpp",
             (const char *)0x8007000ELL);
-          ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v136);
+          ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v136);
           v105 = (void *)AERTGetDLLRTHeap();
           AERTFree(*(PVOID *)(a1 - 328), v105, v106);
           *(_QWORD *)(a1 - 328) = 0LL;
@@ -728,7 +728,7 @@ LABEL_100:
                 817LL,
                 (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\crossprocess\\cpbaseendpoint.cpp",
                 (const char *)(unsigned int)v115);
-              ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v136);
+              ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v136);
               v116 = (void *)AERTGetDLLRTHeap();
               AERTFree(*(PVOID *)(a1 - 328), v116, v117);
               *(_QWORD *)(a1 - 328) = 0LL;
@@ -766,7 +766,7 @@ LABEL_100:
               (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\crossprocess\\cpbaseendpoint.cpp",
               (const char *)started);
             wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>((void **)&InitialSize);
-            ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v136);
+            ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v136);
             v122 = (void *)AERTGetDLLRTHeap();
             AERTFree(*(PVOID *)(a1 - 328), v122, v123);
             *(_QWORD *)(a1 - 328) = 0LL;
@@ -823,12 +823,14 @@ LABEL_129:
         }
         *(_DWORD *)(v128 + 200) = 1162888004;
         wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)(a1 - 352), v136);
-        wil::com_ptr_t<ICrossProcessEvent,wil::err_returncode_policy>::copy_to<ICrossProcessEvent>(&v136, a13);
+        wil::com_ptr_t<ICrossProcessEvent,wil::err_returncode_policy>::copy_to<ICrossProcessEvent>(
+          (__int64 *)&v136,
+          a13);
         wil::com_ptr_t<ICrossProcessEvent,wil::err_returncode_policy>::copy_to<ICrossProcessEvent>(
           (__int64 *)(a1 + 16),
           a14);
         *(_DWORD *)(a1 - 368) = 1;
-        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v136);
+        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v136);
         started = 0;
         goto LABEL_142;
       }

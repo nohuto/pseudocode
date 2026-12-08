@@ -51,13 +51,12 @@ char __fastcall UndockedSearchAppExperienceManager::TryInstallDefaultWebSearchPr
   volatile signed __int32 *v16; // [rsp+30h] [rbp-528h] BYREF
   __int128 v17; // [rsp+38h] [rbp-520h] BYREF
   _BYTE v18[64]; // [rsp+50h] [rbp-508h] BYREF
-  void *v19[4]; // [rsp+90h] [rbp-4C8h] BYREF
-  void *v20[4]; // [rsp+B0h] [rbp-4A8h] BYREF
-  _BYTE v21[32]; // [rsp+D0h] [rbp-488h] BYREF
-  _BYTE v22[32]; // [rsp+F0h] [rbp-468h] BYREF
-  volatile signed __int32 *v23; // [rsp+110h] [rbp-448h] BYREF
+  _RTL_CRITICAL_SECTION v19; // [rsp+90h] [rbp-4C8h] BYREF
+  _BYTE v20[32]; // [rsp+D0h] [rbp-488h] BYREF
+  _BYTE v21[32]; // [rsp+F0h] [rbp-468h] BYREF
+  volatile signed __int32 *v22; // [rsp+110h] [rbp-448h] BYREF
   unsigned __int16 Src[264]; // [rsp+120h] [rbp-438h] BYREF
-  unsigned __int16 v25[264]; // [rsp+330h] [rbp-228h] BYREF
+  unsigned __int16 v24[264]; // [rsp+330h] [rbp-228h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+558h] [rbp+0h]
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_54865932>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_54865932>::GetImpl'::`2'::impl);
@@ -94,7 +93,7 @@ char __fastcall UndockedSearchAppExperienceManager::TryInstallDefaultWebSearchPr
              L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
              L"WebSearchProviderPackagePath",
              v8,
-             v25,
+             v24,
              0x104u) < 0 )
       {
         *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>::operator->(
@@ -112,16 +111,16 @@ char __fastcall UndockedSearchAppExperienceManager::TryInstallDefaultWebSearchPr
                      + 280);
         std::wstring::assign(v9, Src);
         tip2::test_data_control<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>::~test_data_control<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>((volatile signed __int32 **)&v17);
-        std::wstring::wstring((char **)v20, Src);
-        std::wstring::wstring((char **)v19, v25);
-        std::wstring::wstring((__int64)v21, (__int64)v20);
-        std::wstring::wstring((__int64)v22, (__int64)v19);
+        std::wstring::wstring((char **)&v19.SpinCount, Src);
+        std::wstring::wstring((char **)&v19, v24);
+        std::wstring::wstring((__int64)v20, (_RTL_CRITICAL_SECTION *)&v19.SpinCount);
+        std::wstring::wstring((__int64)v21, &v19);
         tip2::tip_test<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>::tip_test<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>(
-          &v23,
+          &v22,
           &v16);
         v10 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_630b2476087197e3d624f13f03cc25bb_____lambda_630b2476087197e3d624f13f03cc25bb___(
                 (volatile signed __int32 **)&v17,
-                (__int64)v21);
+                (__int64)v20);
         v11 = (__int64)*v10;
         *v10 = 0LL;
         v12 = (volatile signed __int32 *)v17;
@@ -145,9 +144,9 @@ char __fastcall UndockedSearchAppExperienceManager::TryInstallDefaultWebSearchPr
             (const char *)(unsigned int)v14,
             v15);
         }
-        lambda_630b2476087197e3d624f13f03cc25bb_::__lambda_630b2476087197e3d624f13f03cc25bb_(v21);
-        std::wstring::_Tidy_deallocate(v19);
-        std::wstring::_Tidy_deallocate(v20);
+        lambda_630b2476087197e3d624f13f03cc25bb_::__lambda_630b2476087197e3d624f13f03cc25bb_(v20);
+        std::wstring::_Tidy_deallocate((void **)&v19.DebugInfo);
+        std::wstring::_Tidy_deallocate((void **)&v19.SpinCount);
       }
       tip2::test_watcher<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>::~test_watcher<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>>((__int64)v18);
       result = wil::com_ptr_t<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>,wil::err_returncode_policy>(&v16);
@@ -162,7 +161,7 @@ char __fastcall UndockedSearchAppExperienceManager::TryInstallDefaultWebSearchPr
     return wil::details::in1diag3::Log_CaughtException(
              retaddr,
              (void *)0x1049,
-             (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
+             (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
              v5);
   }
   return result;

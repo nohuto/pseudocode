@@ -87,7 +87,7 @@ char PpmCheckSnapAllDeliveredPerformance()
   }
   LODWORD(v26[0]) = 2097153;
   memset((char *)v26 + 4, 0, 0x104uLL);
-  KiCopyAffinityEx((__int64)v26, 0x20u, (unsigned __int16 *)&PpmCheckRegistered);
+  KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v26, 0x20u, (unsigned __int16 *)&PpmCheckRegistered);
   v22 = v26[1];
   v21 = (unsigned __int16 *)v26;
   v23 = 0;

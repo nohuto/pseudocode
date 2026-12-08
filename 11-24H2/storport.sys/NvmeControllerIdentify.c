@@ -20,7 +20,7 @@ __int64 __fastcall NvmeControllerIdentify(_SLIST_HEADER *SystemArgument2)
   int DmaBuffer; // edi
   void *v6; // rax
   __int64 v7; // rcx
-  PVOID Alignment; // rax
+  void *Alignment; // rax
   __int64 v9; // r8
   void *Src[3]; // [rsp+30h] [rbp-18h] BYREF
 
@@ -53,7 +53,7 @@ __int64 __fastcall NvmeControllerIdentify(_SLIST_HEADER *SystemArgument2)
     DmaBuffer = NvmeControllerProcessCommandSync((volatile signed __int32 *)SystemArgument2, ExtendedCommand, 1);
     if ( DmaBuffer >= 0 )
     {
-      Alignment = (PVOID)SystemArgument2[37].Alignment;
+      Alignment = (void *)SystemArgument2[37].Alignment;
       if ( Alignment
         || (Alignment = RaidAllocatePool(
                           POOL_FLAG_NON_PAGED,
@@ -70,7 +70,7 @@ __int64 __fastcall NvmeControllerIdentify(_SLIST_HEADER *SystemArgument2)
       }
     }
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x1000u, v9, (__int64)Src[0], (__int64)Src[1]);
   return (unsigned int)DmaBuffer;
 }

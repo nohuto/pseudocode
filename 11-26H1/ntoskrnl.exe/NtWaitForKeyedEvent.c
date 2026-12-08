@@ -170,11 +170,11 @@ LABEL_19:
   if ( p_Blink )
   {
     KeReleaseSemaphore((PRKSEMAPHORE)v22, 1, 1, 0);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
   else
   {
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     v9 = KeWaitForSingleObject(&CurrentThread[1].KernelStack, WrKeyedEvent, WaitMode, Alertable, v4);
     if ( !v9 )
     {
@@ -224,7 +224,7 @@ LABEL_41:
       ExfTryToWakePushLock((volatile signed __int64 *)&v11->Header.Lock);
     }
     KeAbPostRelease((ULONG_PTR)v11);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     if ( v6 )
     {
       v9 = KeWaitForSingleObject(&CurrentThread[1].KernelStack, WrKeyedEvent, 0, 0, 0LL);

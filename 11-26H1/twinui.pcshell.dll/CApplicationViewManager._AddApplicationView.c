@@ -63,7 +63,7 @@ __int64 __fastcall CApplicationViewManager::_AddApplicationView(
       (__int64)this + 136,
       (void (__fastcall ***)(_QWORD, GUID *, __int64 **))a2,
       0,
-      (__int64)a3);
+      a3);
   }
   return (unsigned int)v7;
 }

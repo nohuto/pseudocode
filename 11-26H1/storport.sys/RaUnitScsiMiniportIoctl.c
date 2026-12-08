@@ -60,7 +60,7 @@ __int64 __fastcall RaUnitScsiMiniportIoctl(__int64 a1, __int64 a2)
   *(_QWORD *)&Guid.Data1 = 0LL;
   v42 = 0;
   v41 = 0;
-  SrbIoctlFromIrp = RaidGetSrbIoctlFromIrp(a2, &Guid, &v42, (unsigned int *)&v41, 1);
+  SrbIoctlFromIrp = RaidGetSrbIoctlFromIrp((_IRP *)a2, &Guid, &v42, (unsigned int *)&v41, 1);
   v41 = SrbIoctlFromIrp;
   if ( SrbIoctlFromIrp < 0 )
   {

@@ -41,10 +41,10 @@ void __fastcall KiRescheduleThreadAfterAffinityChange(
   unsigned int v18; // eax
   __int64 v19; // rdx
   bool v20; // zf
-  _BYTE *v21; // r9
+  unsigned __int8 *v21; // r9
   unsigned int i; // edx
-  struct _KPRCB **v23; // rax
-  char v24; // r10
+  unsigned __int8 *v23; // rax
+  unsigned __int8 v24; // r10
   __int64 v25; // rcx
   __int64 v26; // rax
   unsigned int k; // ebx
@@ -58,18 +58,18 @@ void __fastcall KiRescheduleThreadAfterAffinityChange(
   __int64 v35; // rax
   __int64 v36; // rdx
   int v37; // r15d
-  char v38; // al
-  __int64 Prcb; // rbx
+  unsigned __int8 v38; // al
+  struct _KPRCB *Prcb; // rbx
   unsigned __int8 TargetType; // al
-  int *v41; // rcx
+  int *SchedulerAssist; // rcx
   unsigned int SingleTargetIndex; // edx
   unsigned __int16 *p_Count; // r14
   int v44; // ecx
-  _DWORD *SchedulerAssist; // rcx
-  __int64 v46; // r14
+  _DWORD *v45; // rcx
+  __int64 Number; // r14
   int v47; // ebx
   unsigned int j; // r8d
-  _BYTE *v49; // rdx
+  unsigned __int8 *v49; // rdx
   __int64 v50; // rcx
   __int64 v51; // rax
 
@@ -83,7 +83,7 @@ void __fastcall KiRescheduleThreadAfterAffinityChange(
   {
     v47 = *(char *)(a1 + 195);
     KiRemoveThreadFromAnyReadyQueue(a5, a7, a1, *(_BYTE *)(a1 + 195));
-    KiPrepareReadyThreadForRescheduling(a1, v47, (__int64 *)a9);
+    KiPrepareReadyThreadForRescheduling(a1, v47, a9);
     goto LABEL_22;
   }
   if ( a4 == 2 )
@@ -119,14 +119,14 @@ void __fastcall KiRescheduleThreadAfterAffinityChange(
   {
     StaticRescheduleContext = CurrentPrcb->StaticRescheduleContext;
     memset_0(StaticRescheduleContext, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
-    KiStartRescheduleContext((__int64)StaticRescheduleContext, a6, a1);
+    KiStartRescheduleContext(StaticRescheduleContext, a6, a1);
     v21 = 0LL;
     for ( i = 0; i < StaticRescheduleContext->ProcessorCount; ++i )
     {
-      v23 = (struct _KPRCB **)((char *)StaticRescheduleContext + 40 * i);
-      if ( v23[2] == v13 )
+      v23 = &StaticRescheduleContext->ProcessorCount + 40 * i;
+      if ( *((struct _KPRCB **)v23 + 2) == v13 )
       {
-        v21 = v23 + 2;
+        v21 = v23 + 16;
         break;
       }
     }
@@ -142,7 +142,7 @@ void __fastcall KiRescheduleThreadAfterAffinityChange(
     {
       for ( j = 0; j < StaticRescheduleContext->ProcessorCount; ++j )
       {
-        v49 = (char *)StaticRescheduleContext->ProcessorEntries + 32 * j + 8 * j;
+        v49 = (unsigned __int8 *)StaticRescheduleContext->ProcessorEntries + 32 * j + 8 * j;
         if ( v49 != v21 )
         {
           v49[34] |= 2u;
@@ -241,14 +241,14 @@ LABEL_33:
     if ( !StaticRescheduleContext->ProcessorCount )
     {
 LABEL_52:
-      KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+      KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       return;
     }
     while ( 1 )
     {
       v38 = StaticRescheduleContext->ProcessorEntries[v37].___u6[0];
-      Prcb = (__int64)StaticRescheduleContext->ProcessorEntries[v37].Prcb;
-      if ( (v38 & 0x10) == 0 && ((v38 & 8) == 0 || !*(_BYTE *)(Prcb + 7)) )
+      Prcb = StaticRescheduleContext->ProcessorEntries[v37].Prcb;
+      if ( (v38 & 0x10) == 0 && ((v38 & 8) == 0 || !Prcb->IdleHalt) )
       {
         goto LABEL_45;
       }
@@ -261,7 +261,7 @@ LABEL_52:
           goto LABEL_56;
         }
         SingleTargetIndex = CurrentPrcb->DeferredDispatchInterrupts.SingleTargetIndex;
-        if ( SingleTargetIndex != *(_DWORD *)(Prcb + 36) )
+        if ( SingleTargetIndex != Prcb->Number )
         {
           p_Count = &CurrentPrcb->DeferredDispatchInterrupts.MultipleTargetAffinity.Count;
           CurrentPrcb->DeferredDispatchInterrupts.TargetType = 2;
@@ -269,13 +269,13 @@ LABEL_52:
             &CurrentPrcb->DeferredDispatchInterrupts.MultipleTargetAffinity.Count,
             SingleTargetIndex);
 LABEL_56:
-          KeAddGroupAffinityEx(p_Count, *(unsigned __int8 *)(Prcb + 208), *(_QWORD *)(Prcb + 200));
+          KeAddGroupAffinityEx(p_Count, Prcb->Group, Prcb->GroupSetMember);
         }
       }
       else
       {
         CurrentPrcb->DeferredDispatchInterrupts.TargetType = 1;
-        CurrentPrcb->DeferredDispatchInterrupts.SingleTargetIndex = *(_DWORD *)(Prcb + 36);
+        CurrentPrcb->DeferredDispatchInterrupts.SingleTargetIndex = Prcb->Number;
       }
 LABEL_45:
       if ( (StaticRescheduleContext->ProcessorEntries[v37].___u6[0] & 2) != 0 )
@@ -284,32 +284,32 @@ LABEL_45:
       }
       if ( (StaticRescheduleContext->ProcessorEntries[v37].___u6[0] & 4) != 0 )
       {
-        v41 = *(int **)(Prcb + 36536);
-        if ( v41 )
+        SchedulerAssist = (int *)Prcb->SchedulerAssist;
+        if ( SchedulerAssist )
         {
           if ( CurrentPrcb->SchedulerAssist )
           {
-            if ( CurrentPrcb != (struct _KPRCB *)Prcb )
+            if ( CurrentPrcb != Prcb )
             {
-              v44 = *v41;
+              v44 = *SchedulerAssist;
               if ( (v44 & 0x100000) != 0
                 || (v44 & 0x40000) != 0
                 && (unsigned __int8)v44 < StaticRescheduleContext->ProcessorEntries[v37].KickPriority )
               {
-                SchedulerAssist = CurrentPrcb->SchedulerAssist;
+                v45 = CurrentPrcb->SchedulerAssist;
                 v20 = HvlpVirtualProcessorsIdentityMapped == 0;
-                SchedulerAssist[3] = 2;
-                v46 = *(unsigned int *)(Prcb + 36);
+                v45[3] = 2;
+                Number = Prcb->Number;
                 if ( v20 )
                 {
-                  LODWORD(v46) = (unsigned __int8)HvlpVirtualProcessorMapping[2 * v46 + 1] | ((unsigned __int8)HvlpVirtualProcessorMapping[2 * v46] << 6);
+                  LODWORD(Number) = (unsigned __int8)HvlpVirtualProcessorMapping[2 * Number + 1] | ((unsigned __int8)HvlpVirtualProcessorMapping[2 * Number] << 6);
                 }
-                SchedulerAssist[2] = v46;
+                v45[2] = Number;
                 if ( (BYTE4(xmmword_140FC7B50) & 0x20) != 0 )
                 {
-                  EtwTraceXSchedulerPriorityKickSend(*(_DWORD *)(Prcb + 36), 2);
+                  EtwTraceXSchedulerPriorityKickSend(Prcb->Number, 2);
                 }
-                __writemsr(0x400000C2u, (unsigned int)v46);
+                __writemsr(0x400000C2u, (unsigned int)Number);
               }
             }
           }

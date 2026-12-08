@@ -25,146 +25,147 @@
 
 void __fastcall ObpDecrementHandleCount2(PRKPROCESS PROCESS, __int64 a2, __int64 a3)
 {
-  unsigned int v4; // r13d
-  __int64 v6; // rax
-  __int64 v7; // rdi
-  signed __int64 v8; // rsi
-  char v9; // bp
+  struct _KLOCK_ENTRIES *v3; // r9
+  unsigned int v5; // r13d
+  __int64 v7; // rax
+  __int64 v8; // rdi
+  signed __int64 v9; // rsi
+  char v10; // bp
   _EJOB *ProcessServerSilo; // rax
-  _EJOB *v11; // r12
-  __int64 v12; // rdx
+  _EJOB *v12; // r12
+  __int64 v13; // rdx
   struct _KTHREAD *CurrentThread; // rax
-  AutoBoost *v14; // rax
-  void *v15; // rdx
-  AutoBoost *v16; // rsi
-  __int64 v17; // r8
-  int v18; // edx
-  unsigned __int64 v19; // rax
-  signed __int64 v20; // r8
-  __int64 v21; // rtt
-  int v22; // ecx
+  AutoBoost *v15; // rax
+  void *v16; // rdx
+  AutoBoost *v17; // rsi
+  __int64 v18; // r8
+  int v19; // edx
+  unsigned __int64 v20; // rax
+  signed __int64 v21; // r8
+  __int64 v22; // rtt
+  int v23; // ecx
   _KAPC_STATE ApcState; // [rsp+38h] [rbp-70h] BYREF
 
-  v4 = 0;
-  v6 = (unsigned __int8)(ObHeaderCookie ^ *(_BYTE *)(a2 + 24) ^ BYTE1(a2));
+  v5 = 0;
+  v7 = (unsigned __int8)(ObHeaderCookie ^ *(_BYTE *)(a2 + 24) ^ BYTE1(a2));
   memset(&ApcState, 0, sizeof(ApcState));
-  v7 = ObTypeIndexTable[v6];
-  if ( (*(_BYTE *)(v7 + 66) & 0x10) != 0 || (*(_BYTE *)(a2 + 27) & 8) != 0 )
+  v8 = ObTypeIndexTable[v7];
+  if ( (*(_BYTE *)(v8 + 66) & 0x10) != 0 || (*(_BYTE *)(a2 + 27) & 8) != 0 )
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v14 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(a2 + 16), 0LL);
-    v16 = v14;
+    v15 = (AutoBoost *)KeAbPreAcquire(a2 + 16, 0LL, 0LL, v3);
+    v17 = v15;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 16), 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(a2 + 16), v14, (struct _KTHREAD *)(a2 + 16));
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(a2 + 16), v15, (struct _KTHREAD *)(a2 + 16));
     }
-    if ( v16 )
+    if ( v17 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        AutoBoost::KiAbpPostAcquire(v16, v15);
+        AutoBoost::KiAbpPostAcquire(v17, v16);
       }
       else
       {
-        *((_BYTE *)v16 + 10) = 1;
+        *((_BYTE *)v17 + 10) = 1;
       }
     }
-    v8 = *(_QWORD *)(a2 + 8);
+    v9 = *(_QWORD *)(a2 + 8);
     if ( !_InterlockedDecrement64((volatile signed __int64 *)(a2 + 8)) && (*(_BYTE *)(a2 + 27) & 8) != 0 )
     {
       *(_QWORD *)(a2 - (unsigned __int8)ObpInfoMaskToOffset[*(_BYTE *)(a2 + 26) & 0x1F]) = 0LL;
     }
-    if ( (*(_BYTE *)(v7 + 66) & 0x10) != 0 )
+    if ( (*(_BYTE *)(v8 + 66) & 0x10) != 0 )
     {
       if ( (*(_BYTE *)(a2 + 26) & 4) != 0 )
       {
-        v17 = a2 - (unsigned __int8)ObpInfoMaskToOffset[*(_BYTE *)(a2 + 26) & 7];
+        v18 = a2 - (unsigned __int8)ObpInfoMaskToOffset[*(_BYTE *)(a2 + 26) & 7];
       }
       else
       {
-        v17 = 0LL;
+        v18 = 0LL;
       }
       if ( (*(_BYTE *)(a2 + 27) & 0x40) != 0 )
       {
-        v18 = *(_DWORD *)(v17 + 8);
-        v4 = v18 & 0xFFFFFF;
+        v19 = *(_DWORD *)(v18 + 8);
+        v5 = v19 & 0xFFFFFF;
 LABEL_28:
-        *(_DWORD *)(v17 + 8) = v18 ^ ((v18 - 1) ^ v18) & 0xFFFFFF;
+        *(_DWORD *)(v18 + 8) = v19 ^ ((v19 - 1) ^ v19) & 0xFFFFFF;
       }
       else
       {
-        v22 = **(_DWORD **)v17;
-        v17 = *(_QWORD *)v17 + 8LL;
-        while ( v22 )
+        v23 = **(_DWORD **)v18;
+        v18 = *(_QWORD *)v18 + 8LL;
+        while ( v23 )
         {
-          v18 = *(_DWORD *)(v17 + 8);
-          if ( (v18 & 0xFFFFFF) != 0 && *(PRKPROCESS *)v17 == PROCESS )
+          v19 = *(_DWORD *)(v18 + 8);
+          if ( (v19 & 0xFFFFFF) != 0 && *(PRKPROCESS *)v18 == PROCESS )
           {
-            v4 = *(_DWORD *)(v17 + 8) & 0xFFFFFF;
+            v5 = *(_DWORD *)(v18 + 8) & 0xFFFFFF;
             goto LABEL_28;
           }
-          v17 += 16LL;
-          --v22;
+          v18 += 16LL;
+          --v23;
         }
       }
-      if ( !*(_BYTE *)(v17 + 11) && (*(_DWORD *)(v17 + 8) & 0xFFFFFF) == 0 )
+      if ( !*(_BYTE *)(v18 + 11) && (*(_DWORD *)(v18 + 8) & 0xFFFFFF) == 0 )
       {
-        *(_QWORD *)v17 = 0LL;
+        *(_QWORD *)v18 = 0LL;
       }
     }
     _m_prefetchw((const void *)(a2 + 16));
-    v19 = *(_QWORD *)(a2 + 16);
-    v20 = v19 - 16;
-    if ( v19 >> 4 <= 1 )
+    v20 = *(_QWORD *)(a2 + 16);
+    v21 = v20 - 16;
+    if ( v20 >> 4 <= 1 )
     {
-      v20 = 0LL;
+      v21 = 0LL;
     }
-    if ( (v19 & 2) != 0
-      || (v21 = *(_QWORD *)(a2 + 16),
-          v21 != _InterlockedCompareExchange64((volatile signed __int64 *)(a2 + 16), v20, v19)) )
+    if ( (v20 & 2) != 0
+      || (v22 = *(_QWORD *)(a2 + 16),
+          v22 != _InterlockedCompareExchange64((volatile signed __int64 *)(a2 + 16), v21, v20)) )
     {
-      ExfReleasePushLock((_QWORD *)(a2 + 16));
+      ExfReleasePushLock((struct _LIST_ENTRY *)(a2 + 16));
     }
     KeAbPostRelease(a2 + 16);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
   }
   else
   {
-    v8 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 8), 0xFFFFFFFFFFFFFFFFuLL);
+    v9 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 8), 0xFFFFFFFFFFFFFFFFuLL);
   }
-  if ( *(_QWORD *)(v7 + 128) )
+  if ( *(_QWORD *)(v8 + 128) )
   {
     if ( KeGetCurrentThread()->ApcState.Process == PROCESS )
     {
-      v9 = 0;
-      v11 = 0LL;
+      v10 = 0;
+      v12 = 0LL;
     }
     else
     {
-      v9 = 1;
+      v10 = 1;
       ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)PROCESS);
-      v11 = PsAttachSiloToCurrentThread(ProcessServerSilo);
+      v12 = PsAttachSiloToCurrentThread(ProcessServerSilo);
       KeStackAttachProcess(PROCESS, &ApcState);
     }
-    v12 = a2 + 48;
-    if ( (*(_BYTE *)(v7 + 67) & 4) != 0 )
+    v13 = a2 + 48;
+    if ( (*(_BYTE *)(v8 + 67) & 4) != 0 )
     {
-      guard_dispatch_icall_no_overrides((__int64)PROCESS, v12, v4, v8, a3);
+      guard_dispatch_icall_no_overrides((__int64)PROCESS, v13, v5, v9, a3);
     }
     else
     {
-      guard_dispatch_icall_no_overrides((__int64)PROCESS, v12, v4, v8);
+      guard_dispatch_icall_no_overrides((__int64)PROCESS, v13, v5, v9);
     }
-    if ( v9 )
+    if ( v10 )
     {
       KiUnstackDetachProcess((__int64)&ApcState, 0);
-      PsDetachSiloFromCurrentThread(v11);
+      PsDetachSiloFromCurrentThread(v12);
     }
   }
-  if ( v8 == 1 )
+  if ( v9 == 1 )
   {
     ObpDeleteNameCheck(a2);
   }
-  _InterlockedDecrement((volatile signed __int32 *)(v7 + 48));
+  _InterlockedDecrement((volatile signed __int32 *)(v8 + 48));
 }

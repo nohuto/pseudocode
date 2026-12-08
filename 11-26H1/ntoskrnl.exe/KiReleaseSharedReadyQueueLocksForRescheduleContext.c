@@ -62,7 +62,7 @@ void __fastcall KiReleaseSharedReadyQueueLocksForRescheduleContext(struct _KI_RE
       {
         goto LABEL_16;
       }
-      v9 = KxWaitForLockChainValid((__int64 *)v8 + 22);
+      v9 = KxWaitForLockChainValid((_KLOCK_QUEUE_HANDLE *)(v8 + 176));
     }
     *((_QWORD *)v8 + 22) = 0LL;
     v10 = (volatile __int64 *)(v9 + 8);

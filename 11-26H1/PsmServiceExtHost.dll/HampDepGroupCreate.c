@@ -41,7 +41,7 @@ __int64 __fastcall HampDepGroupCreate(
     v10[9] = 0LL;
     v10[10] = 0LL;
     v10[12] = 1LL;
-    v12 = TpAllocWork((PTP_WORK *)v10 + 15, HampDepGroupStateWorker, v10, 0LL);
+    v12 = TpAllocWork((PTP_WORK *)v10 + 15, (PTP_WORK_CALLBACK)HampDepGroupStateWorker, v10, 0LL);
     v13 = 0;
     if ( v12 < 0 )
     {

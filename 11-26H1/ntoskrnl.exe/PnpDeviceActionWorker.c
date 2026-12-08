@@ -49,42 +49,42 @@ _QWORD *PnpDeviceActionWorker()
   __int64 v4; // rdi
   KIRQL v5; // bl
   __int64 v6; // rax
+  struct _KLOCK_ENTRIES *v7; // r9
   struct _KTHREAD *CurrentThread; // rax
-  AutoBoost *v8; // rax
-  void *v9; // rdx
-  AutoBoost *v10; // rbx
-  char v11; // si
-  unsigned __int64 v12; // rax
-  signed __int64 v13; // r8
-  __int64 v14; // rtt
-  int v15; // ebx
-  KIRQL v16; // al
+  AutoBoost *v9; // rax
+  void *v10; // rdx
+  AutoBoost *v11; // rbx
+  char v12; // si
+  unsigned __int64 v13; // rax
+  signed __int64 v14; // r8
+  __int64 v15; // rtt
+  int v16; // ebx
   KIRQL v17; // al
-  __int64 v18; // r8
-  SIZE_T v19; // r9
-  _QWORD *v20; // rcx
-  __int64 v21; // rdx
-  int v22; // ebx
-  __int64 v23; // rsi
-  KIRQL v24; // al
+  KIRQL v18; // al
+  __int64 v19; // r8
+  SIZE_T v20; // r9
+  _QWORD *v21; // rcx
+  __int64 v22; // rdx
+  int v23; // ebx
+  __int64 v24; // rsi
   KIRQL v25; // al
-  int v26; // r12d
-  int **v27; // rsi
-  int *v28; // rax
-  __int64 v29; // r15
-  KIRQL v30; // al
-  bool v31; // zf
-  KIRQL v32; // r14
-  KIRQL v33; // r8
-  int *v34; // rax
-  _KEVENT *v35; // rcx
-  __int64 v36; // rsi
-  int v37; // ecx
+  KIRQL v26; // al
+  int v27; // r12d
+  int **v28; // rsi
+  int *v29; // rax
+  __int64 v30; // r15
+  KIRQL v31; // al
+  bool v32; // zf
+  KIRQL v33; // r14
+  KIRQL v34; // r8
+  int *v35; // rax
+  _KEVENT *v36; // rcx
+  __int64 v37; // rsi
   int v38; // ecx
   int v39; // ecx
   int v40; // ecx
+  int v41; // ecx
   int restarted; // eax
-  int v43; // ecx
   int v44; // ecx
   int v45; // ecx
   int v46; // ecx
@@ -96,30 +96,31 @@ _QWORD *PnpDeviceActionWorker()
   int v52; // ecx
   int v53; // ecx
   int v54; // ecx
-  __int64 v55; // rax
-  __int64 v56; // rcx
-  unsigned int v57; // edx
-  int v58; // ecx
+  int v55; // ecx
+  __int64 v56; // rax
+  __int64 v57; // rcx
+  unsigned int v58; // edx
   int v59; // ecx
   int v60; // ecx
   int v61; // ecx
   int v62; // ecx
-  char v63; // [rsp+48h] [rbp-49h]
-  char v64; // [rsp+49h] [rbp-48h]
-  char v65; // [rsp+4Ah] [rbp-47h]
-  char v66; // [rsp+4Bh] [rbp-46h]
-  __int64 v67; // [rsp+50h] [rbp-41h] BYREF
+  int v63; // ecx
+  char v64; // [rsp+48h] [rbp-49h]
+  char v65; // [rsp+49h] [rbp-48h]
+  char v66; // [rsp+4Ah] [rbp-47h]
+  char v67; // [rsp+4Bh] [rbp-46h]
+  __int64 v68; // [rsp+50h] [rbp-41h] BYREF
   _OWORD NotificationStructure[2]; // [rsp+58h] [rbp-39h] BYREF
-  __int64 v69; // [rsp+78h] [rbp-19h]
-  __int128 v70; // [rsp+80h] [rbp-11h] BYREF
+  __int64 v70; // [rsp+78h] [rbp-19h]
+  __int128 v71; // [rsp+80h] [rbp-11h] BYREF
 
-  v67 = 0LL;
+  v68 = 0LL;
   memset(NotificationStructure, 0, sizeof(NotificationStructure));
-  v69 = 0LL;
-  v0 = 0;
-  v63 = 0;
-  v64 = 0;
   v70 = 0LL;
+  v0 = 0;
+  v64 = 0;
+  v65 = 0;
+  v71 = 0LL;
   _InterlockedExchange64((volatile __int64 *)&PnpDeviceActionThread, (__int64)KeGetCurrentThread());
   v1 = 0;
   v2 = 0;
@@ -152,140 +153,140 @@ LABEL_6:
     KeReleaseSpinLock(&PnpSpinLock, v5);
     if ( v4 )
     {
-      v66 = 0;
-      v65 = 1;
+      v67 = 0;
+      v66 = 1;
       if ( memcmp(&NullGuid, (const void *)(v4 + 64), 0x10uLL) )
       {
-        v66 = 1;
-        v70 = *(_OWORD *)(v4 + 64);
-        KeGetCurrentThread()[1].WaitBlock[1].WaitListEntry.Flink = (struct _LIST_ENTRY *)&v70;
+        v67 = 1;
+        v71 = *(_OWORD *)(v4 + 64);
+        KeGetCurrentThread()[1].WaitBlock[1].WaitListEntry.Flink = (struct _LIST_ENTRY *)&v71;
       }
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v8 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v4 + 88), 0LL);
-      v10 = v8;
+      v9 = (AutoBoost *)KeAbPreAcquire(v4 + 88, 0LL, 0LL, v7);
+      v11 = v9;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 88), 0LL) )
       {
-        ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v4 + 88), v8, (struct _KTHREAD *)(v4 + 88));
+        ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v4 + 88), v9, (struct _KTHREAD *)(v4 + 88));
       }
-      if ( v10 )
+      if ( v11 )
       {
         if ( (KiAbpGlobalState & 1) != 0 )
         {
-          AutoBoost::KiAbpPostAcquire(v10, v9);
+          AutoBoost::KiAbpPostAcquire(v11, v10);
         }
         else
         {
-          *((_BYTE *)v10 + 10) = 1;
+          *((_BYTE *)v11 + 10) = 1;
         }
       }
-      v11 = *(_BYTE *)(v4 + 96);
+      v12 = *(_BYTE *)(v4 + 96);
       _m_prefetchw((const void *)(v4 + 88));
-      v12 = *(_QWORD *)(v4 + 88);
-      v13 = v12 - 16;
-      if ( v12 >> 4 <= 1 )
+      v13 = *(_QWORD *)(v4 + 88);
+      v14 = v13 - 16;
+      if ( v13 >> 4 <= 1 )
       {
-        v13 = 0LL;
+        v14 = 0LL;
       }
-      if ( (v12 & 2) != 0
-        || (v14 = *(_QWORD *)(v4 + 88),
-            v14 != _InterlockedCompareExchange64((volatile signed __int64 *)(v4 + 88), v13, v12)) )
+      if ( (v13 & 2) != 0
+        || (v15 = *(_QWORD *)(v4 + 88),
+            v15 != _InterlockedCompareExchange64((volatile signed __int64 *)(v4 + 88), v14, v13)) )
       {
-        ExfReleasePushLock((_QWORD *)(v4 + 88));
+        ExfReleasePushLock((struct _LIST_ENTRY *)(v4 + 88));
       }
       KeAbPostRelease(v4 + 88);
       KeLeaveCriticalRegion();
-      v15 = *(_DWORD *)(v4 + 24);
-      v16 = KeAcquireSpinLockRaiseToDpc(&qword_140F14140);
-      KeReleaseSpinLock(&qword_140F14140, v16);
-      v17 = KeAcquireSpinLockRaiseToDpc(&qword_140F0BD90);
-      dword_140F0BD9C = v15;
+      v16 = *(_DWORD *)(v4 + 24);
+      v17 = KeAcquireSpinLockRaiseToDpc(&qword_140F14140);
+      KeReleaseSpinLock(&qword_140F14140, v17);
+      v18 = KeAcquireSpinLockRaiseToDpc(&qword_140F0BD90);
+      dword_140F0BD9C = v16;
       if ( byte_140F0BE18 )
       {
         qword_140F0BE30 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
       }
-      KeReleaseSpinLock(&qword_140F0BD90, v17);
+      KeReleaseSpinLock(&qword_140F0BD90, v18);
       *(_QWORD *)(v4 + 8) = v4;
       *(_QWORD *)v4 = v4;
       if ( PnpShutdownEvent.Header.SignalState )
       {
-        v22 = -1073741431;
+        v23 = -1073741431;
       }
-      else if ( v11 )
+      else if ( v12 )
       {
-        v22 = -1073741536;
+        v23 = -1073741536;
       }
       else
       {
-        v20 = *(_QWORD **)(v4 + 16);
-        if ( v20 )
+        v21 = *(_QWORD **)(v4 + 16);
+        if ( v21 )
         {
-          v21 = *(_QWORD *)(v20[39] + 40LL);
+          v22 = *(_QWORD *)(v21[39] + 40LL);
         }
         else
         {
-          v21 = 0LL;
+          v22 = 0LL;
         }
-        if ( *(_DWORD *)(v21 + 300) != 790 )
+        if ( *(_DWORD *)(v22 + 300) != 790 )
         {
-          v22 = 0;
-          if ( v20 )
+          v23 = 0;
+          if ( v21 )
           {
-            v36 = *(_QWORD *)(v20[39] + 40LL);
-            if ( v36 )
+            v37 = *(_QWORD *)(v21[39] + 40LL);
+            if ( v37 )
             {
-              ObfReferenceObjectWithTag(v20, 'epnP');
-              PnpLogActionQueueEvent(v36, *(_DWORD *)(v4 + 24), 1LL, 0);
+              ObfReferenceObjectWithTag(v21, 'epnP');
+              PnpLogActionQueueEvent(v37, *(_DWORD *)(v4 + 24), 1LL, 0);
             }
           }
           else
           {
-            v36 = 0LL;
+            v37 = 0LL;
           }
-          v37 = *(_DWORD *)(v4 + 24);
-          if ( v37 <= 15 )
+          v38 = *(_DWORD *)(v4 + 24);
+          if ( v38 <= 15 )
           {
-            if ( v37 == 15 )
+            if ( v38 == 15 )
             {
               restarted = PiProcessSetDeviceProblem(v4);
               goto LABEL_54;
             }
-            if ( v37 > 8 )
+            if ( v38 > 8 )
             {
-              v38 = v37 - 9;
-              if ( v38 )
+              v39 = v38 - 9;
+              if ( v39 )
               {
-                v39 = v38 - 1;
-                if ( v39 )
+                v40 = v39 - 1;
+                if ( v40 )
                 {
-                  v40 = v39 - 1;
-                  if ( !v40 )
+                  v41 = v40 - 1;
+                  if ( !v41 )
                   {
-                    restarted = PiProcessRequeryDeviceState(v4, v21, v18, v19);
+                    restarted = PiProcessRequeryDeviceState(v4, v22, v19, v20);
                     goto LABEL_54;
                   }
-                  v43 = v40 - 1;
-                  if ( !v43 )
+                  v44 = v41 - 1;
+                  if ( !v44 )
                   {
 LABEL_66:
                     restarted = PiRestartDevice(v4);
                     goto LABEL_54;
                   }
-                  v49 = v43 - 1;
-                  if ( !v49 )
+                  v50 = v44 - 1;
+                  if ( !v50 )
                   {
-                    v22 = PiProcessResourceRequirementsChanged(v4);
-                    if ( v22 < 0 )
+                    v23 = PiProcessResourceRequirementsChanged(v4);
+                    if ( v23 < 0 )
                     {
                       v0 = 1;
-                      v22 = 0;
+                      v23 = 0;
                     }
                     goto LABEL_55;
                   }
-                  if ( v49 != 1 )
+                  if ( v50 != 1 )
                   {
 LABEL_121:
-                    v22 = -1073741823;
+                    v23 = -1073741823;
                     goto LABEL_55;
                   }
                 }
@@ -293,62 +294,62 @@ LABEL_121:
 LABEL_68:
               restarted = PiProcessReenumeration(v4);
 LABEL_69:
-              v65 = 0;
+              v66 = 0;
 LABEL_54:
-              v22 = restarted;
+              v23 = restarted;
               goto LABEL_55;
             }
-            if ( v37 == 8 )
+            if ( v38 == 8 )
             {
               goto LABEL_68;
             }
-            if ( !v37 )
+            if ( !v38 )
             {
               v0 = 1;
               goto LABEL_55;
             }
-            v44 = v37 - 1;
-            if ( v44 )
+            v45 = v38 - 1;
+            if ( v45 )
             {
-              v45 = v44 - 1;
-              if ( !v45 )
+              v46 = v45 - 1;
+              if ( !v46 )
               {
                 restarted = PpProcessClearProblem(v4);
                 goto LABEL_54;
               }
-              v46 = v45 - 1;
-              if ( v46 )
+              v47 = v46 - 1;
+              if ( v47 )
               {
-                v47 = v46 - 2;
-                if ( !v47 )
+                v48 = v47 - 2;
+                if ( !v48 )
                 {
-                  v55 = *(_QWORD *)(v4 + 16);
-                  if ( v55 )
+                  v56 = *(_QWORD *)(v4 + 16);
+                  if ( v56 )
                   {
-                    v56 = *(_QWORD *)(*(_QWORD *)(v55 + 312) + 40LL);
+                    v57 = *(_QWORD *)(*(_QWORD *)(v56 + 312) + 40LL);
                   }
                   else
                   {
-                    v56 = 0LL;
+                    v57 = 0LL;
                   }
-                  restarted = PiQueryPowerRelations(v56, 0);
+                  restarted = PiQueryPowerRelations(v57, 0);
                   goto LABEL_54;
                 }
-                v48 = v47 - 1;
-                if ( !v48 )
+                v49 = v48 - 1;
+                if ( !v49 )
                 {
                   restarted = PnpProcessRebalance(v4);
                   goto LABEL_54;
                 }
-                if ( v48 != 1 )
+                if ( v49 != 1 )
                 {
                   goto LABEL_121;
                 }
-                v63 = 1;
+                v64 = 1;
 LABEL_55:
-                if ( v36 )
+                if ( v37 )
                 {
-                  PnpLogActionQueueEvent(v36, *(_DWORD *)(v4 + 24), 2LL, v22);
+                  PnpLogActionQueueEvent(v37, *(_DWORD *)(v4 + 24), 2LL, v23);
                   ObfDereferenceObjectWithTag(*(PVOID *)(v4 + 16), 'epnP');
                 }
                 goto LABEL_26;
@@ -356,30 +357,30 @@ LABEL_55:
             }
             goto LABEL_124;
           }
-          if ( v37 > 22 )
+          if ( v38 > 22 )
           {
-            v58 = v37 - 23;
-            if ( v58 )
+            v59 = v38 - 23;
+            if ( v59 )
             {
-              v59 = v58 - 1;
-              if ( v59 )
+              v60 = v59 - 1;
+              if ( v60 )
               {
-                v60 = v59 - 1;
-                if ( v60 )
+                v61 = v60 - 1;
+                if ( v61 )
                 {
-                  v61 = v60 - 1;
-                  if ( !v61 )
-                  {
-                    restarted = PiProcessDeviceResetAction(v4, v21, v18);
-                    goto LABEL_54;
-                  }
                   v62 = v61 - 1;
                   if ( !v62 )
                   {
-                    restarted = PiDmaGuardProcessUpdateConsoleLockStateAction(v4, v21, v18);
+                    restarted = PiProcessDeviceResetAction(v4, v22, v19);
                     goto LABEL_54;
                   }
-                  if ( v62 != 2 )
+                  v63 = v62 - 1;
+                  if ( !v63 )
+                  {
+                    restarted = PiDmaGuardProcessUpdateConsoleLockStateAction(v4, v22, v19);
+                    goto LABEL_54;
+                  }
+                  if ( v63 != 2 )
                   {
                     goto LABEL_121;
                   }
@@ -391,38 +392,38 @@ LABEL_124:
               }
             }
           }
-          else if ( v37 != 22 )
+          else if ( v38 != 22 )
           {
-            v50 = v37 - 16;
-            if ( !v50 )
-            {
-              goto LABEL_66;
-            }
-            v51 = v50 - 1;
+            v51 = v38 - 16;
             if ( !v51 )
             {
-              restarted = PiProcessStartSystemDevices(v4);
-              goto LABEL_69;
+              goto LABEL_66;
             }
             v52 = v51 - 1;
             if ( !v52 )
             {
-              v64 = 1;
-              goto LABEL_55;
+              restarted = PiProcessStartSystemDevices(v4);
+              goto LABEL_69;
             }
             v53 = v52 - 1;
-            if ( v53 )
+            if ( !v53 )
             {
-              v54 = v53 - 1;
-              if ( v54 )
+              v65 = 1;
+              goto LABEL_55;
+            }
+            v54 = v53 - 1;
+            if ( v54 )
+            {
+              v55 = v54 - 1;
+              if ( v55 )
               {
-                if ( v54 != 1 )
+                if ( v55 != 1 )
                 {
                   goto LABEL_121;
                 }
                 goto LABEL_125;
               }
-              v57 = 17;
+              v58 = 17;
             }
             else
             {
@@ -430,108 +431,108 @@ LABEL_124:
               LODWORD(NotificationStructure[0]) = 2359297;
               *(GUID *)((char *)NotificationStructure + 4) = GUID_TARGET_DEVICE_TRANSPORT_RELATIONS_CHANGED;
               *((_QWORD *)&NotificationStructure[1] + 1) = 0LL;
-              v69 = 0xFFFFFFFFLL;
+              v70 = 0xFFFFFFFFLL;
               IoReportTargetDeviceChangeAsynchronous(*(PDEVICE_OBJECT *)(v4 + 16), NotificationStructure, 0LL, 0LL);
-              v57 = 21;
+              v58 = 21;
             }
-            PiPnpRtlPdoRaiseNtPlugPlayPropertyChangeEvent(*(_QWORD *)(v4 + 16), v57, v18, v19);
+            PiPnpRtlPdoRaiseNtPlugPlayPropertyChangeEvent(*(_QWORD *)(v4 + 16), v58, v19, v20);
             goto LABEL_55;
           }
 LABEL_125:
           restarted = PiConfigureDevice(v4);
           goto LABEL_54;
         }
-        v22 = -1073741823;
+        v23 = -1073741823;
       }
 LABEL_26:
-      v23 = *(unsigned int *)(v4 + 24);
-      v24 = KeAcquireSpinLockRaiseToDpc(&qword_140F14140);
-      KeReleaseSpinLock(&qword_140F14140, v24);
-      v25 = KeAcquireSpinLockRaiseToDpc(&qword_140F0BD90);
+      v24 = *(unsigned int *)(v4 + 24);
+      v25 = KeAcquireSpinLockRaiseToDpc(&qword_140F14140);
+      KeReleaseSpinLock(&qword_140F14140, v25);
+      v26 = KeAcquireSpinLockRaiseToDpc(&qword_140F0BD90);
       if ( byte_140F0BE18 )
       {
-        *(&PopDirectedDripsDiagSessionContext + v23 + 27) = (char *)*(&PopDirectedDripsDiagSessionContext + v23 + 27)
+        *(&PopDirectedDripsDiagSessionContext + v24 + 27) = (char *)*(&PopDirectedDripsDiagSessionContext + v24 + 27)
                                                           + *(_QWORD *)&SharedUserData.InterruptTime.LowPart
                                                           - qword_140F0BE30;
         qword_140F0BE30 = 0LL;
       }
       dword_140F0BD9C = 30;
-      KeReleaseSpinLock(&qword_140F0BD90, v25);
-      v26 = 1;
+      KeReleaseSpinLock(&qword_140F0BD90, v26);
+      v27 = 1;
       do
       {
-        v27 = *(int ***)v4;
+        v28 = *(int ***)v4;
         if ( *(_QWORD *)(*(_QWORD *)v4 + 8LL) != v4 )
         {
           goto LABEL_63;
         }
-        v28 = *v27;
-        if ( *((int ***)*v27 + 1) != v27 )
+        v29 = *v28;
+        if ( *((int ***)*v28 + 1) != v28 )
         {
           goto LABEL_63;
         }
-        *(_QWORD *)v4 = v28;
-        *((_QWORD *)v28 + 1) = v4;
-        v29 = *((unsigned int *)v27 + 6);
-        v30 = KeAcquireSpinLockRaiseToDpc(&qword_140F14140);
-        v31 = dword_140F14148-- == 1;
-        v32 = v30;
-        if ( v31 )
+        *(_QWORD *)v4 = v29;
+        *((_QWORD *)v29 + 1) = v4;
+        v30 = *((unsigned int *)v28 + 6);
+        v31 = KeAcquireSpinLockRaiseToDpc(&qword_140F14140);
+        v32 = dword_140F14148-- == 1;
+        v33 = v31;
+        if ( v32 )
         {
           PopDirectedDripsClearDisengageReason(4);
         }
-        KeReleaseSpinLock(&qword_140F14140, v32);
-        v33 = KeAcquireSpinLockRaiseToDpc(&qword_140F0BD90);
+        KeReleaseSpinLock(&qword_140F14140, v33);
+        v34 = KeAcquireSpinLockRaiseToDpc(&qword_140F0BD90);
         if ( !--dword_140F0BD98 && byte_140F0BE18 )
         {
           qword_140F0BE20 += *(_QWORD *)&SharedUserData.InterruptTime.LowPart - qword_140F0BE28;
           qword_140F0BE28 = 0LL;
         }
-        --*((_DWORD *)&PopDirectedDripsDiagSessionContext + v29 + 16);
-        KeReleaseSpinLock(&qword_140F0BD90, v33);
-        v34 = v27[7];
-        if ( v34 )
-        {
-          *v34 = v22;
-        }
-        v35 = (_KEVENT *)v27[6];
+        --*((_DWORD *)&PopDirectedDripsDiagSessionContext + v30 + 16);
+        KeReleaseSpinLock(&qword_140F0BD90, v34);
+        v35 = v28[7];
         if ( v35 )
         {
-          KeSetEvent(v35, 0, 0);
+          *v35 = v23;
         }
-        if ( v27 == (int **)v4 )
+        v36 = (_KEVENT *)v28[6];
+        if ( v36 )
         {
-          v26 = 0;
-          if ( v65 )
+          KeSetEvent(v36, 0, 0);
+        }
+        if ( v28 == (int **)v4 )
+        {
+          v27 = 0;
+          if ( v66 )
           {
-            ObfDereferenceObjectWithTag(v27[2], 'tlfD');
+            ObfDereferenceObjectWithTag(v28[2], 'tlfD');
           }
         }
-        PnpDeleteDeviceActionRequest(v27);
+        PnpDeleteDeviceActionRequest(v28);
       }
-      while ( v26 );
-      v1 = v63;
-      v2 = v64;
-      if ( v66 )
+      while ( v27 );
+      v1 = v64;
+      v2 = v65;
+      if ( v67 )
       {
         KeGetCurrentThread()[1].WaitBlock[1].WaitListEntry.Flink = 0LL;
       }
     }
     else if ( v0 || v1 )
     {
-      LODWORD(v67) = 3;
-      BYTE4(v67) = PnPBootDriversInitialized;
+      LODWORD(v68) = 3;
+      BYTE4(v68) = PnPBootDriversInitialized;
       ObfReferenceObjectWithTag(*((PVOID *)IopRootDeviceNode + 4), 'tlfD');
-      PipProcessDevNodeTree((__int64)IopRootDeviceNode, 0LL, (__int64)&v67, v1 == 0 ? 3 : 0, v0, 0, 0);
+      PipProcessDevNodeTree((__int64)IopRootDeviceNode, 0LL, (__int64)&v68, v1 == 0 ? 3 : 0, v0, 0, 0);
       v0 = 0;
-      v63 = 0;
+      v64 = 0;
       v1 = 0;
     }
     else
     {
       PnpCompleteSystemStartProcess();
       v2 = 0;
-      v64 = 0;
+      v65 = 0;
     }
   }
   PnpEnumerationInProgress = 0;

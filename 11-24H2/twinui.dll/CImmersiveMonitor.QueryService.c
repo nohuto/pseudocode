@@ -19,7 +19,7 @@
 __int64 __fastcall CImmersiveMonitor::QueryService(RTL_SRWLOCK *this, struct _GUID *a2, struct _GUID *a3, void **a4)
 {
   __int64 v8; // rax
-  __int64 (__fastcall ***v9)(__int64, unsigned int *, __int64 *); // rcx
+  RTL_SRWLOCK *v9; // rcx
   __int64 (__fastcall *v10)(__int64, unsigned int *, __int64 *); // rax
   __int64 result; // rax
   __int64 (__fastcall *v12)(RTL_SRWLOCK *, struct _GUID *, void **); // rbx
@@ -31,7 +31,7 @@ __int64 __fastcall CImmersiveMonitor::QueryService(RTL_SRWLOCK *this, struct _GU
   bool v18; // bl
   IUnknown *v19; // rcx
   _QWORD *v20; // r12
-  __int64 (__fastcall *v21)(CImmersiveMonitorManager *__hidden, struct IImmersiveMonitor **); // rax
+  __int64 (__fastcall *v21)(CImmersiveMonitorManager *, struct IImmersiveMonitor **); // rax
   HRESULT Service; // ebx
   _QWORD *v23; // rcx
   HRESULT v24; // eax
@@ -55,13 +55,13 @@ __int64 __fastcall CImmersiveMonitor::QueryService(RTL_SRWLOCK *this, struct _GU
   }
   if ( !v8 )
   {
-    v9 = (__int64 (__fastcall ***)(__int64, unsigned int *, __int64 *))&this[-17];
-    v10 = **v9;
+    v9 = this - 17;
+    v10 = *(__int64 (__fastcall **)(__int64, unsigned int *, __int64 *))v9->Ptr;
     if ( v10 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,Microsoft::WRL::ChainInterfaces<IImmersiveMonitorInternal,IImmersiveMonitor,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::ChainInterfaces<AgileProfferServiceImpl,IProfferService,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IServiceProvider>::QueryInterface )
     {
       return Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,Microsoft::WRL::ChainInterfaces<IImmersiveMonitorInternal,IImmersiveMonitor,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::ChainInterfaces<AgileProfferServiceImpl,IProfferService,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IServiceProvider>>(
                (__int64)v9,
-               (int *)a3,
+               a3,
                a4);
     }
     else
@@ -116,7 +116,7 @@ __int64 __fastcall CImmersiveMonitor::QueryService(RTL_SRWLOCK *this, struct _GU
   if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IServiceProvider,IImmersiveMonitorNotificationService,IImmersiveShellComponent,IImmersiveMonitorManager,IImmersiveMonitorManagerInternal,IImmersiveShellHookNotification,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IImmersiveWindowMessageNotification,IImmersiveSystemModeNotification,IImmersiveLauncherVisibilityListener>>::QueryInterface )
   {
     v17 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CWRLObjectWithGITSite,IServiceProvider,IImmersiveMonitorNotificationService,IImmersiveShellComponent,IImmersiveMonitorManager,IImmersiveMonitorManagerInternal,IImmersiveShellHookNotification,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IImmersiveWindowMessageNotification,IImmersiveSystemModeNotification,IImmersiveLauncherVisibilityListener>>>(
-            (__int64)v14,
+            v14,
             &GUID_4d4c1e64_e410_4faa_bafa_59ca069bfec2,
             (__int64 *)&v33);
   }
@@ -138,7 +138,7 @@ __int64 __fastcall CImmersiveMonitor::QueryService(RTL_SRWLOCK *this, struct _GU
   {
     v34 = 0LL;
     v20 = v33;
-    v21 = *(__int64 (__fastcall **)(CImmersiveMonitorManager *__hidden, struct IImmersiveMonitor **))(*v33 + 64LL);
+    v21 = *(__int64 (__fastcall **)(CImmersiveMonitorManager *, struct IImmersiveMonitor **))(*v33 + 64LL);
     if ( v21 == CImmersiveMonitorManager::GetImmersiveProxyMonitor )
     {
       Service = -2147023728;

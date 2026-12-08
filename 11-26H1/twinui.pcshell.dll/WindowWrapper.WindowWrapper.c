@@ -15,22 +15,32 @@
  */
 
 // Hidden C++ exception states: #wind=4
-__int64 __fastcall WindowWrapper::WindowWrapper(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5)
+__int64 __fastcall WindowWrapper::WindowWrapper(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        int a5,
+        __int64 a6,
+        __int64 a7,
+        __int64 a8,
+        __int64 a9,
+        __int64 a10)
 {
-  _QWORD *v9; // r15
-  __int64 *v10; // rax
-  __int64 v11; // rbx
-  __int64 (__fastcall *v12)(__int64, __int64); // rdi
-  __int64 v13; // rcx
-  int v14; // eax
-  int v15; // eax
-  int v16; // eax
-  int v18; // [rsp+20h] [rbp-58h]
-  const WCHAR *v19[2]; // [rsp+50h] [rbp-28h] BYREF
+  _QWORD *v14; // r15
+  __int64 *v15; // rax
+  __int64 v16; // rbx
+  __int64 (__fastcall *v17)(__int64, __int64); // rdi
+  __int64 v18; // rcx
+  int v19; // eax
+  int v20; // eax
+  int v21; // eax
+  int v23; // [rsp+20h] [rbp-58h]
+  const WCHAR *v24[2]; // [rsp+50h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
-  PCWSTR StringRawBuffer; // [rsp+80h] [rbp+8h] BYREF
+  const WCHAR *StringRawBuffer; // [rsp+80h] [rbp+8h] BYREF
 
-  StringRawBuffer = (PCWSTR)a1;
+  StringRawBuffer = (const WCHAR *)a1;
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,WindowWrapperBase,IUAPViewWrapper,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,WindowWrapperBase,IUAPViewWrapper,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>((_QWORD *)a1);
   *(_QWORD *)a1 = &WindowWrapper::`vftable';
   *(_QWORD *)(a1 + 8) = &WindowWrapper::`vftable'{for `Microsoft::WRL::Details::Selector<WindowWrapperBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<WindowWrapperBase>,IWeakReferenceSource,IUAPViewWrapper,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>>'};
@@ -45,7 +55,7 @@ __int64 __fastcall WindowWrapper::WindowWrapper(__int64 a1, __int64 a2, __int64 
   *(_QWORD *)(a1 + 560) = &WindowWrapper::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,IUAPViewWrapper,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<WindowWrapperBase>,IWeakReferenceSource,IUAPViewWrapper,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>>'};
   *(_QWORD *)(a1 + 568) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,WindowWrapperBase,IUAPViewWrapper,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::`vftable'{for `IUAPViewWrapper'};
   *(_QWORD *)(a1 + 576) = &WindowWrapper::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>'};
-  v9 = (_QWORD *)(a1 + 600);
+  v14 = (_QWORD *)(a1 + 600);
   *(_QWORD *)(a1 + 600) = 0LL;
   *(_QWORD *)(a1 + 608) = 0LL;
   *(_BYTE *)(a1 + 616) = 0;
@@ -56,56 +66,56 @@ __int64 __fastcall WindowWrapper::WindowWrapper(__int64 a1, __int64 a2, __int64 
   *(_QWORD *)(a1 + 672) = 0LL;
   *(_OWORD *)(a1 + 680) = 0LL;
   *(_OWORD *)(a1 + 696) = 0LL;
-  v18 = a5;
+  v23 = a5;
   WindowWrapperBase::Initialize(a1 + 8, a2, a3, a4);
   *(_BYTE *)(a1 + 616) = 0;
-  v10 = wil::com_ptr_t<Windows::Internal::ApplicationModel::WindowManagement::IAppModel,wil::err_exception_policy>::query<Windows::Internal::ApplicationModel::WindowManagement::IUniversalAppModel>(
+  v15 = wil::com_ptr_t<Windows::Internal::ApplicationModel::WindowManagement::IAppModel,wil::err_exception_policy>::query<Windows::Internal::ApplicationModel::WindowManagement::IUniversalAppModel>(
           (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))(a1 + 328),
-          v19);
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)(a1 + 600), v10);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v19);
-  v11 = *(_QWORD *)(a1 + 600);
-  v12 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v11 + 528LL);
-  v13 = *(_QWORD *)(a1 + 608);
+          v24);
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)(a1 + 600), v15);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v24);
+  v16 = *(_QWORD *)(a1 + 600);
+  v17 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v16 + 528LL);
+  v18 = *(_QWORD *)(a1 + 608);
   *(_QWORD *)(a1 + 608) = 0LL;
-  if ( v13 )
+  if ( v18 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v18 + 16LL))(v18);
   }
-  v14 = v12(v11, a1 + 608);
-  if ( v14 < 0 )
+  v19 = v17(v16, a1 + 608);
+  if ( v19 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       36LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windowwrapper.cpp",
-      (const char *)(unsigned int)v14,
-      v18);
+      (const char *)(unsigned int)v19,
+      v23);
   }
-  v15 = (*(__int64 (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v9 + 80LL))(*v9, a1 + 456);
-  if ( v15 < 0 )
+  v20 = (*(__int64 (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v14 + 80LL))(*v14, a1 + 456);
+  if ( v20 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       38LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windowwrapper.cpp",
-      (const char *)(unsigned int)v15,
-      v18);
+      (const char *)(unsigned int)v20,
+      v23);
   }
-  v16 = (*(__int64 (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v9 + 120LL))(*v9, a1 + 460);
-  if ( v16 < 0 )
+  v21 = (*(__int64 (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v14 + 120LL))(*v14, a1 + 460);
+  if ( v21 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       39LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windowwrapper.cpp",
-      (const char *)(unsigned int)v16,
-      v18);
+      (const char *)(unsigned int)v21,
+      v23);
   }
   StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)(a1 + 320), 0LL);
-  v19[0] = WindowsGetStringRawBuffer(*(HSTRING *)(a1 + 312), 0LL);
+  v24[0] = WindowsGetStringRawBuffer(*(HSTRING *)(a1 + 312), 0LL);
   ViewManagerInteropTraceLogging::WindowEventDispatcher_CreatedWindowWrapper<unsigned short const *,unsigned short const *,unsigned int &>(
-    v19,
+    v24,
     &StringRawBuffer,
     (int *)(a1 + 360));
   return a1;

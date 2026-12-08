@@ -52,11 +52,11 @@ void __fastcall DragTrayShellHostHandler::ProcessDropEventAsync__ResumeCoro_1(un
   __int64 v9; // r12
   __int64 *v10; // r15
   volatile signed __int32 **v11; // r12
-  _BYTE *v12; // [rsp+20h] [rbp-128h]
+  struct IInspectableVtbl *v12; // [rsp+20h] [rbp-128h]
   __int64 *v13; // [rsp+20h] [rbp-128h]
-  _BYTE *v14; // [rsp+20h] [rbp-128h]
+  struct IInspectableVtbl *v14; // [rsp+20h] [rbp-128h]
   struct IInspectableVtbl *lpVtbl; // [rsp+20h] [rbp-128h]
-  _QWORD *v16; // [rsp+20h] [rbp-128h]
+  struct IInspectableVtbl *v16; // [rsp+20h] [rbp-128h]
   _BYTE pExceptionObject[24]; // [rsp+90h] [rbp-B8h] BYREF
   _BYTE v18[120]; // [rsp+A8h] [rbp-A0h] BYREF
 
@@ -136,7 +136,7 @@ LABEL_23:
           {
             winrt::Windows::Foundation::Collections::ValueSet::ValueSet((struct IUnknown *)(a1 + 152));
             *(_BYTE *)(a1 + 160) = 1;
-            v14 = winrt::box_value<bool,0>((_BYTE *)(a1 + 168), (char *)(a1 + 160));
+            v14 = (struct IInspectableVtbl *)winrt::box_value<bool,0>((_BYTE *)(a1 + 168), (char *)(a1 + 160));
             winrt::param::hstring::hstring((winrt::param::hstring *)(a1 + 176), L"Dismiss");
             winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
               (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 152),
@@ -160,9 +160,9 @@ LABEL_23:
               winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)(a1 + 248));
             }
             winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)(a1 + 240));
-            v16 = winrt::box_value<std::chrono::duration<__int64,std::ratio<1,10000000>>,0>(
-                    (_QWORD *)(a1 + 288),
-                    (_QWORD *)(v9 + 136));
+            v16 = (struct IInspectableVtbl *)winrt::box_value<std::chrono::duration<__int64,std::ratio<1,10000000>>,0>(
+                                               (_QWORD *)(a1 + 288),
+                                               (_QWORD *)(v9 + 136));
             winrt::param::hstring::hstring((winrt::param::hstring *)(a1 + 296), L"CorrelationVectorGenerationTime");
             winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
               (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 152),
@@ -205,7 +205,7 @@ LABEL_23:
       {
         winrt::Windows::Foundation::Collections::ValueSet::ValueSet((struct IUnknown *)(a1 + 360));
         *(_BYTE *)(a1 + 368) = 1;
-        v12 = winrt::box_value<bool,0>((_BYTE *)(a1 + 376), (char *)(a1 + 368));
+        v12 = (struct IInspectableVtbl *)winrt::box_value<bool,0>((_BYTE *)(a1 + 376), (char *)(a1 + 368));
         winrt::param::hstring::hstring((winrt::param::hstring *)(a1 + 384), L"Dismiss");
         winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
           (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 360),

@@ -16,7 +16,7 @@
 __int64 __fastcall MmCheckProcessShadow(__int64 a1, __int64 a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
 {
   struct _KTHREAD *CurrentThread; // rdi
-  __int64 p_Blink; // rbp
+  _KPROCESS *v5; // rbp
   AutoBoost *v6; // rbx
   char v7; // bl
   __int64 v8; // rax
@@ -25,7 +25,7 @@ __int64 __fastcall MmCheckProcessShadow(__int64 a1, __int64 a2, __int64 a3, stru
   bool v11; // zf
 
   CurrentThread = KeGetCurrentThread();
-  p_Blink = (__int64)&CurrentThread->ApcState.Process[2].ReadyListHead.Blink;
+  v5 = (_KPROCESS *)((char *)CurrentThread->ApcState.Process + 1024);
   --CurrentThread->SpecialApcDisable;
   v6 = (AutoBoost *)KeAbPreAcquire((__int64)&qword_140E2DCF0, 0LL, 0LL, a4);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E2DCF0, 17LL, 0LL) )
@@ -43,11 +43,11 @@ __int64 __fastcall MmCheckProcessShadow(__int64 a1, __int64 a2, __int64 a3, stru
       *((_BYTE *)v6 + 10) = 1;
     }
   }
-  v7 = MiLockWorkingSetShared(p_Blink);
-  v8 = MiCheckProcessShadow(p_Blink, 29);
+  v7 = MiLockWorkingSetShared(v5);
+  v8 = MiCheckProcessShadow((__int64)v5, 29);
   LOBYTE(v9) = v7;
   v10 = v8;
-  MiUnlockWorkingSetShared(p_Blink, v9);
+  MiUnlockWorkingSetShared((__int64)v5, v9);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E2DCF0, 0LL, 17LL) != 17 )
   {
     ExfReleasePushLockShared(&qword_140E2DCF0);

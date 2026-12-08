@@ -58,7 +58,7 @@ void __fastcall MiContractWsSwapPageFileWorker(__int64 a1)
   v9 = KeGetCurrentThread();
   _disable();
   AbEntrySummary = v9->AbEntrySummary;
-  if ( v9->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(1LL, (__int64)v9)) != 0 )
+  if ( v9->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(1LL, v9)) != 0 )
   {
     _BitScanForward(&v11, AbEntrySummary);
     v19 = v11;
@@ -105,7 +105,7 @@ void __fastcall MiContractWsSwapPageFileWorker(__int64 a1)
   KeWaitForSingleObject(&v18[6], Executive, 0, 0, 0LL);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 1168));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 1168));
   }
   KeAbPostRelease(a1 + 1168);
   v17 = CurrentThread->SpecialApcDisable++ == -1;

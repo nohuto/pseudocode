@@ -50,7 +50,7 @@ unsigned __int64 __fastcall EtwpCovSampContextPruneModules(__int64 a1)
   _QWORD *v30; // rcx
   _OWORD **v31; // rcx
   __int64 v32; // rcx
-  _QWORD *v33; // rbx
+  void *v33; // rbx
   _QWORD *v34; // rax
   _QWORD *v35; // rdx
   __int64 v36; // [rsp+28h] [rbp-99h]
@@ -126,7 +126,7 @@ LABEL_19:
       }
       if ( _InterlockedCompareExchange64(v8, 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(a1 + 1176);
+        ExfReleasePushLockShared((signed __int64 *)(a1 + 1176));
       }
       KeAbPostRelease(a1 + 1176);
       KeLeaveCriticalRegion();
@@ -280,7 +280,7 @@ LABEL_19:
           goto LABEL_19;
         }
         *(_QWORD *)&v37 = *(_QWORD *)v37;
-        v33 = (_QWORD *)(result - 72);
+        v33 = (void *)(result - 72);
         *(_QWORD *)(v32 + 8) = &v37;
         *(_QWORD *)(result - 72 + 64) = 0LL;
         *(_QWORD *)(result + 8) = result;

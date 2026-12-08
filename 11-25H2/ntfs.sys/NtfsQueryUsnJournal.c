@@ -27,7 +27,7 @@ __int64 __fastcall NtfsQueryUsnJournal(__int64 a1, _IRP *a2)
   int v14; // eax
   int v15; // r9d
   int v16; // eax
-  __int64 v17; // r12
+  ULONG_PTR v17; // r12
   __int64 v18; // r10
   unsigned __int16 v19; // cx
 
@@ -49,7 +49,7 @@ __int64 __fastcall NtfsQueryUsnJournal(__int64 a1, _IRP *a2)
         return 3221225704LL;
       }
       v8 = 2823239;
-      goto LABEL_70;
+      goto LABEL_69;
     }
     if ( (MdlAddress->MdlFlags & 5) != 0 )
     {
@@ -85,7 +85,7 @@ __int64 __fastcall NtfsQueryUsnJournal(__int64 a1, _IRP *a2)
       return 3221225704LL;
     }
     v8 = 2823249;
-LABEL_70:
+LABEL_69:
     NtfsStatusTraceAndDebugInternal(0LL, 0xC00000E8, v8);
     return 3221225704LL;
   }

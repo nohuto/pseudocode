@@ -36,27 +36,25 @@ __int64 __fastcall MiGetHugeRange(__int64 a1, unsigned int a2, int a3)
   int v20; // edi
   int v21; // edx
   unsigned __int8 CurrentIrql; // di
-  __int64 v23; // r14
-  __int64 v24; // rdx
-  unsigned int v25; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v26; // [rsp+28h] [rbp-50h]
-  int v27; // [rsp+30h] [rbp-48h] BYREF
-  __int16 v28; // [rsp+34h] [rbp-44h]
+  _KSCHEDULING_GROUP_POLICY v23; // [rsp+20h] [rbp-58h] BYREF
+  __int64 v24; // [rsp+28h] [rbp-50h]
+  int v25; // [rsp+30h] [rbp-48h] BYREF
+  __int16 v26; // [rsp+34h] [rbp-44h]
 
-  v26 = a1;
-  v27 = 0;
-  v28 = 0;
-  v4 = a2;
-  MiInitializeGetPageChannels((char *)&v27, 0LL, a2, a3);
-  v6 = *(_QWORD *)(a1 + 16) + 56320LL * ((v4 >> 9) & 0x3F);
-  MiInitializeGetPageChannels((char *)&v27, v6, v4, a3);
+  v24 = a1;
   v25 = 0;
+  v26 = 0;
+  v4 = a2;
+  MiInitializeGetPageChannels((char *)&v25, 0LL, a2, a3);
+  v6 = *(_QWORD *)(a1 + 16) + 56320LL * ((v4 >> 9) & 0x3F);
+  MiInitializeGetPageChannels((char *)&v25, v6, v4, a3);
+  v23.Value = 0;
   while ( dword_140E2F0A8 )
   {
-    KeYieldProcessorEx(&v25);
+    KeYieldProcessorEx(&v23);
   }
   v7 = MiSnapPageMoveInProgress(v6, 4);
-  v8 = BYTE2(v27);
+  v8 = BYTE2(v25);
   v10 = v9 - 3;
   while ( 2 )
   {
@@ -72,7 +70,7 @@ __int64 __fastcall MiGetHugeRange(__int64 a1, unsigned int a2, int a3)
         if ( (a3 & 0x20) != 0 && (*(_QWORD *)((v18 & 0x1FFFFF8) + qword_140E2EFC0) & 0x10000LL) != 0 )
         {
           v20 = v10 & a3;
-          MiHugePageOperation(v26, ((v18 >> 3) & 0x3FFFFF) << 18, v13, v20);
+          MiHugePageOperation(v24, ((v18 >> 3) & 0x3FFFFF) << 18, v13, v20);
           if ( v20 )
           {
             CurrentIrql = 17;
@@ -92,15 +90,15 @@ __int64 __fastcall MiGetHugeRange(__int64 a1, unsigned int a2, int a3)
           }
           MiLockHugePfnInternal((__int64)v14, 0);
           *v14 &= ~0x10000uLL;
-          v23 = ((__int64)v14 - qword_140E2EFC0) >> 3;
-          v24 = ((unsigned int)v23 >> 5) & 0x1FFFF;
-          _InterlockedAnd((volatile signed __int32 *)(qword_140E2EFC8 + 4 * v24), ~(v10 << v23));
+          _InterlockedAnd(
+            (volatile signed __int32 *)(qword_140E2EFC8
+                                      + 4LL * (((unsigned int)(((__int64)v14 - qword_140E2EFC0) >> 3) >> 5) & 0x1FFFF)),
+            ~(v10 << (((__int64)v14 - qword_140E2EFC0) >> 3)));
           if ( CurrentIrql != 17 )
           {
             if ( KiIrqlFlags )
             {
-              LOBYTE(v24) = CurrentIrql;
-              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v24);
+              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
             }
             __writecr8(CurrentIrql);
           }
@@ -108,20 +106,20 @@ __int64 __fastcall MiGetHugeRange(__int64 a1, unsigned int a2, int a3)
         return v19;
       }
       v8 += v10;
-      BYTE2(v27) = v8;
-      if ( v8 >= HIBYTE(v27) )
+      BYTE2(v25) = v8;
+      if ( v8 >= HIBYTE(v25) )
       {
         break;
       }
-      v15 = *((_BYTE *)&v27 + v8);
+      v15 = *((_BYTE *)&v25 + v8);
       if ( v15 == 2 )
       {
         v15 = MiAssignDefaultChannel((v4 >> 9) & 0x3F);
       }
       v4 ^= ((unsigned __int16)v4 ^ (unsigned __int16)(v15 << 8)) & 0x100;
     }
-    v16 = v28;
-    if ( (_BYTE)v28 == 2 )
+    v16 = v26;
+    if ( (_BYTE)v26 == 2 )
     {
       v16 = MiAssignDefaultChannel((v4 >> 9) & 0x3F);
     }

@@ -31,7 +31,7 @@ __int64 __fastcall RtlpProbeAssemblyStorageRootForAssembly(
   WCHAR *v11; // rbx
   _WORD *v12; // rsi
   _WORD *v13; // rcx
-  unsigned __int16 v14; // si
+  __int64 v14; // rsi
   NTSTATUS v15; // edi
   HANDLE ContainingDirectory; // rax
   HANDLE *v18; // rcx
@@ -145,16 +145,9 @@ __int64 __fastcall RtlpProbeAssemblyStorageRootForAssembly(
   v13 = *(_WORD **)&DestinationString.Length;
   DestinationString = 0LL;
   *(_WORD *)((char *)v12 + (unsigned __int16)*v13) = 0;
-  v14 = *v13 + *(_WORD *)a2 + 2 * v23;
+  v14 = (unsigned __int16)(*v13 + *(_WORD *)a2 + 2 * v23);
   if ( RtlInitUnicodeStringEx(&DestinationString, v11) >= 0
-    && (int)RtlpDosPathNameToRelativeNtPathName(
-              2,
-              &DestinationString.Length,
-              0LL,
-              &v27.Length,
-              0LL,
-              0LL,
-              (__int64)&RelativeName) >= 0 )
+    && (int)RtlpDosPathNameToRelativeNtPathName(2, &DestinationString.Length, 0LL, &v27.Length, 0LL, 0LL, &RelativeName) >= 0 )
   {
     *(_QWORD *)&DestinationString.Length = v27.Buffer;
     if ( RelativeName.RelativeName.Length )
@@ -209,7 +202,7 @@ __int64 __fastcall RtlpProbeAssemblyStorageRootForAssembly(
           v15 = STATUS_NO_MEMORY;
           goto LABEL_32;
         }
-        memmove(Atom, v11, v14);
+        memmove(Atom, v11, (unsigned __int16)v14);
       }
       else
       {
@@ -222,12 +215,12 @@ __int64 __fastcall RtlpProbeAssemblyStorageRootForAssembly(
     }
     else
     {
-      memmove(*(void **)(v7 + 8), v11, v14);
+      memmove(*(void **)(v7 + 8), v11, (unsigned __int16)v14);
     }
     v18 = v28;
     v15 = 0;
     *a6 = v7;
-    *(_DWORD *)(*(_QWORD *)(v7 + 8) + v14) = 92;
+    *(_DWORD *)(*(_QWORD *)(v7 + 8) + (unsigned __int16)v14) = 92;
     *(_WORD *)*a6 = v14 + 2;
     *v18 = FileHandle;
     FileHandle = 0LL;

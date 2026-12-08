@@ -31,7 +31,7 @@ __int64 __fastcall NtfsEnumerateUsnData(__int64 a1, _IRP *a2)
   unsigned int v20; // [rsp+50h] [rbp-78h]
   __int128 v21; // [rsp+68h] [rbp-60h] BYREF
   __int128 v22; // [rsp+78h] [rbp-50h]
-  __int128 v23; // [rsp+88h] [rbp-40h] BYREF
+  _LIST_ENTRY v23; // [rsp+88h] [rbp-40h] BYREF
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v21 = 0LL;
@@ -147,22 +147,22 @@ LABEL_73:
   if ( CurrentStackLocation->Parameters.Create.Options < 0x20 )
   {
 LABEL_36:
-    *(_QWORD *)&v23 = *p_NamedPipeType;
-    if ( ((unsigned __int64)v23 & 0xFFFFFFFFFFFFLL) < 0x10 )
+    v23.Flink = (_LIST_ENTRY *)*p_NamedPipeType;
+    if ( ((unsigned __int64)v23.Flink & 0xFFFFFFFFFFFFLL) < 0x10 )
     {
-      WORD2(v23) = 0;
-      LODWORD(v23) = 16;
+      WORD2(v23.Flink) = 0;
+      LODWORD(v23.Flink) = 16;
     }
     DWORD2(v21) = CurrentStackLocation->Parameters.Read.Length - 8;
     *(_QWORD *)&v21 = (char *)*p_UserBuffer + 8;
     HIDWORD(v21) = 8;
     v22 = *(_OWORD *)(p_NamedPipeType + 1);
-    WORD4(v23) = v7;
-    WORD5(v23) = v6;
+    LOWORD(v23.Blink) = v7;
+    WORD1(v23.Blink) = v6;
     v16 = NtfsIterateMft(
             a1,
             v11,
-            (__int64 *)&v23,
+            &v23,
             0,
             (__int64 (__fastcall *)(_LIST_ENTRY *, __int64, __int64))NtfsReadUsnWorker,
             (__int64)&v21);
@@ -175,7 +175,7 @@ LABEL_43:
         if ( v16 >= 0 )
         {
           a2->IoStatus.Information = HIDWORD(v21);
-          *(_QWORD *)*p_UserBuffer = v23;
+          *(_QWORD *)*p_UserBuffer = v23.Flink;
         }
 LABEL_48:
         v12 = v20;

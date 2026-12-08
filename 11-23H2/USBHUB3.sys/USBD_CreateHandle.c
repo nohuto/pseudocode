@@ -83,7 +83,7 @@ LABEL_17:
   }
   if ( USBDHandle )
   {
-    USBDInternal_BuildServicePath((__int64)DeviceObject, &v20);
+    USBDInternal_BuildServicePath(DeviceObject, &v20);
     PoolWithTag = (USBD_HANDLE)ExAllocatePoolWithTag(PoolType, 0xE8uLL, 'h3HU');
     v10 = PoolWithTag;
     if ( !PoolWithTag )

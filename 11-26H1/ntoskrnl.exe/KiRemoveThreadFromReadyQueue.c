@@ -10,7 +10,7 @@
  *     KiUpdateLocalReadyQueueStatisticsOnRemoval
  */
 
-__int64 __fastcall KiRemoveThreadFromReadyQueue(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall KiRemoveThreadFromReadyQueue(struct _KPRCB *a1, __int64 a2, char a3)
 {
   _QWORD *v4; // rax
   _QWORD *v5; // rcx
@@ -28,7 +28,7 @@ __int64 __fastcall KiRemoveThreadFromReadyQueue(__int64 a1, __int64 a2, char a3)
   v4[1] = v5;
   if ( v5 == v4 )
   {
-    *(_DWORD *)(a1 + 33880) &= ~(1 << a3);
+    a1->ReadySummary &= ~(1 << a3);
   }
   return KiUpdateLocalReadyQueueStatisticsOnRemoval(a1, a2 - 216);
 }

@@ -44,7 +44,7 @@ char __fastcall CcMapAndCopyInToCache(
         int *a3,
         int a4,
         int a5,
-        __int64 a6,
+        PFILE_OBJECT a6,
         _QWORD *a7,
         char a8,
         struct _KTHREAD *a9,
@@ -52,7 +52,7 @@ char __fastcall CcMapAndCopyInToCache(
 {
   unsigned int v10; // r15d
   __int64 v11; // r12
-  int v12; // ecx
+  ULONG Flags; // ecx
   int v13; // r13d
   volatile signed __int32 *v14; // rsi
   int v15; // edi
@@ -80,7 +80,7 @@ char __fastcall CcMapAndCopyInToCache(
   unsigned int v38; // ecx
   NTSTATUS v39; // esi
   char v40; // di
-  BOOL v41; // r12d
+  _BOOL8 v41; // r12
   int v42; // r9d
   int v43; // eax
   int v44; // r14d
@@ -125,7 +125,7 @@ char __fastcall CcMapAndCopyInToCache(
   char v83; // al
   NTSTATUS v85; // ebx
   int v86; // r8d
-  __int64 v87; // rdx
+  int *v87; // rdx
   BOOLEAN v88; // al
   NTSTATUS v89; // ecx
   _SLIST_ENTRY *Next; // rcx
@@ -142,7 +142,7 @@ char __fastcall CcMapAndCopyInToCache(
   unsigned int v101; // [rsp+94h] [rbp-14Ch] BYREF
   char v102; // [rsp+98h] [rbp-148h]
   int v103; // [rsp+9Ch] [rbp-144h]
-  int v104; // [rsp+A0h] [rbp-140h]
+  ULONG v104; // [rsp+A0h] [rbp-140h]
   BOOL v105; // [rsp+A4h] [rbp-13Ch]
   int v106; // [rsp+A8h] [rbp-138h]
   NTSTATUS Exception; // [rsp+ACh] [rbp-134h]
@@ -186,10 +186,10 @@ char __fastcall CcMapAndCopyInToCache(
   v11 = a1;
   v101 = 0;
   *(_OWORD *)Status = 0LL;
-  v12 = *(_DWORD *)(a6 + 80);
-  LOBYTE(v12) = (v12 & 0x10) != 0;
-  v104 = v12;
-  v97 = v12;
+  Flags = a6->Flags;
+  LOBYTE(Flags) = (Flags & 0x10) != 0;
+  v104 = Flags;
+  v97 = Flags;
   v111 = 0LL;
   v13 = *a3;
   v14 = 0LL;
@@ -202,14 +202,14 @@ char __fastcall CcMapAndCopyInToCache(
   v111 = *(_QWORD *)a3;
   v15 = BYTE4(CurrentThread[1].Queue);
   Flink = (int)CurrentThread[1].WaitListEntry.Flink;
-  if ( (_BYTE)v12 )
+  if ( (_BYTE)Flags )
   {
-    v17 = v12;
+    v17 = Flags;
   }
   else
   {
     v17 = CcForceWriteThrough(a6, a4, v11, 1);
-    LOBYTE(v12) = v104;
+    LOBYTE(Flags) = v104;
   }
   v98 = v17;
   v18 = a8;
@@ -224,7 +224,7 @@ char __fastcall CcMapAndCopyInToCache(
   if ( v17 )
   {
     *a10 = KeQueryPerformanceCounter(0LL);
-    LOBYTE(v12) = v104;
+    LOBYTE(Flags) = v104;
     v18 = a8;
   }
   v20 = 6;
@@ -235,7 +235,7 @@ char __fastcall CcMapAndCopyInToCache(
   v132 = v20;
   v21 = *(_QWORD *)(v11 + 536);
   v135 = v21;
-  if ( (_BYTE)v12 )
+  if ( (_BYTE)Flags )
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v21 + 768), &LockHandle);
     if ( (*(_DWORD *)(v11 + 152) & 0x20) != 0 )
@@ -294,7 +294,7 @@ char __fastcall CcMapAndCopyInToCache(
   if ( (int)IoReferenceIoAttributionFromThread(v23, &MemoryDescriptorList) >= 0 )
   {
     v94 = 0;
-    v24 = MiLockSectionControlArea(*(__int64 **)(a6 + 40), 1, &v94);
+    v24 = MiLockSectionControlArea(a6->SectionObjectPointer, 1, &v94);
     v25 = (__int64)MemoryDescriptorList;
     if ( v24 )
     {
@@ -364,7 +364,7 @@ LABEL_24:
       v40 = 1;
       v100[0] = 1;
       v41 = v38 > 0x1000;
-      v137 = v41;
+      v137 = v38 > 0x1000;
       Exception = 0;
       if ( (v36 & a5) != 0 )
       {
@@ -657,7 +657,7 @@ LABEL_98:
           {
             *a10 = KeQueryPerformanceCounter(0LL);
           }
-          CcFlushCachePriv(*(const void **)(a6 + 40), (__int64)&v111, v71, 0LL, v104, (__int128 *)Status, 0LL);
+          CcFlushCachePriv(a6->SectionObjectPointer, (__int64)&v111, v71, 0LL, v104, (__int128 *)Status, 0LL);
           v73 = Status[0];
           if ( Status[0] < 0 )
           {
@@ -729,7 +729,7 @@ LABEL_140:
     CcSetDirtyInMask(v11, &v111, v108, a9);
   }
   if ( CcRemoteFileDPInlineFlushThreshold == -1
-    || (*(_DWORD *)(a6 + 80) & 0x1000000) == 0
+    || (a6->Flags & 0x1000000) == 0
     || (_BYTE)v104
     || *(_DWORD *)(v11 + 112) < (unsigned int)CcRemoteFileDPInlineFlushThreshold )
   {
@@ -755,9 +755,9 @@ LABEL_140:
       v87 = 0LL;
       if ( !v82 )
       {
-        v87 = (__int64)a3;
+        v87 = a3;
       }
-      CcFlushCachePriv(*(const void **)(a6 + 40), v87, v86, 0LL, v104, (__int128 *)Status, 0LL);
+      CcFlushCachePriv(a6->SectionObjectPointer, (__int64)v87, v86, 0LL, v104, (__int128 *)Status, 0LL);
       v85 = Status[0];
     }
     if ( v99 )

@@ -30,7 +30,7 @@ __int64 __fastcall CLayerVisual::GetBoundsWithEffects(CDropShadow **this, __int1
   __int64 v16; // rcx
   float v17[2]; // [rsp+30h] [rbp-50h] BYREF
   float v18; // [rsp+38h] [rbp-48h] BYREF
-  float v19[4]; // [rsp+40h] [rbp-40h]
+  _QWORD v19[2]; // [rsp+40h] [rbp-40h]
   __int128 v20; // [rsp+50h] [rbp-30h] BYREF
 
   BoundsWithEffects = CVisual::GetBoundsWithEffects((CVisual *)this, a2, a3);
@@ -45,7 +45,7 @@ __int64 __fastcall CLayerVisual::GetBoundsWithEffects(CDropShadow **this, __int1
   {
     v20 = 0LL;
     Radius = CDropShadow::GetRadius(v8);
-    *(_QWORD *)v19 = *((_QWORD *)v10 + 12);
+    v19[0] = *((_QWORD *)v10 + 12);
     if ( CDropShadow::GetMaskForLayerVisualNoRef(v10) )
     {
       if ( CVisual::GetEffectiveSize((CVisual *)this, v17, &v18) )
@@ -69,11 +69,13 @@ __int64 __fastcall CLayerVisual::GetBoundsWithEffects(CDropShadow **this, __int1
     if ( !TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::IsEmpty((float *)&v20) )
     {
       TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::Inflate((float *)&v20, Radius, Radius);
-      *((float *)&v20 + 1) = *((float *)&v20 + 1) + v19[1];
-      *(float *)&v20 = *(float *)&v20 + v19[0];
-      *((float *)&v20 + 2) = *((float *)&v20 + 2) + v19[0];
-      *((float *)&v20 + 3) = *((float *)&v20 + 3) + v19[1];
-      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)a3, (float *)&v20);
+      *((float *)&v20 + 1) = *((float *)&v20 + 1) + *((float *)v19 + 1);
+      *(float *)&v20 = *(float *)&v20 + *(float *)v19;
+      *((float *)&v20 + 2) = *((float *)&v20 + 2) + *(float *)v19;
+      *((float *)&v20 + 3) = *((float *)&v20 + 3) + *((float *)v19 + 1);
+      TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+        (_EVENT_DATA_DESCRIPTOR *)a3,
+        (_EVENT_DATA_DESCRIPTOR *)&v20);
     }
   }
   return v7;

@@ -20,11 +20,11 @@ int __fastcall WindowDragInputProvider::HitTestControl(__int64 *a1, __int64 a2)
   signed int v4; // eax
   int result; // eax
   __int64 v6; // [rsp+20h] [rbp-30h] BYREF
-  __int64 (__fastcall ***v7)(_QWORD, void *, __int64 *); // [rsp+28h] [rbp-28h] BYREF
+  __int64 (__fastcall ***v7)(_QWORD, void *, IUnknownVtbl **); // [rsp+28h] [rbp-28h] BYREF
   unsigned int v8; // [rsp+30h] [rbp-20h] BYREF
   __int128 v9; // [rsp+38h] [rbp-18h]
-  __int64 v10; // [rsp+80h] [rbp+30h] BYREF
-  __int64 v11; // [rsp+88h] [rbp+38h] BYREF
+  struct IUnknown v10; // [rsp+80h] [rbp+30h] BYREF
+  IUnknownVtbl *v11; // [rsp+88h] [rbp+38h] BYREF
 
   v6 = a2;
   WindowDragInputProvider::GetHitTestResultForPoint(
@@ -39,14 +39,14 @@ int __fastcall WindowDragInputProvider::HitTestControl(__int64 *a1, __int64 a2)
     v9 = 0LL;
     v4 = (**v7)(v7, &winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>, &v11);
     winrt::check_hresult((signed int *)&v10, v4, &v8);
-    v10 = v11;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1 + 7, &v10);
+    v10.lpVtbl = v11;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1 + 7, &v10);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
-    LOBYTE(v10) = 1;
+    LOBYTE(v10.lpVtbl) = 1;
   }
   else
   {
-    LOBYTE(v10) = 0;
+    LOBYTE(v10.lpVtbl) = 0;
   }
   result = WindowDragInputProviderTelemetry::SnapBar_HitTestSystemArrangementArea<float &,float &,bool>(
              (int *)&v6,

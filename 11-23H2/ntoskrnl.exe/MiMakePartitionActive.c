@@ -42,7 +42,7 @@ __int64 __fastcall MiMakePartitionActive(__int64 a1)
     KeAcquireInStackQueuedSpinLock(&qword_140C67440, &LockHandle);
     if ( (*(_DWORD *)(a1 + 4) & 0x10) == 0 )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -59,7 +59,7 @@ __int64 __fastcall MiMakePartitionActive(__int64 a1)
           SchedulerAssist[5] &= v8;
           if ( v9 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -70,7 +70,7 @@ __int64 __fastcall MiMakePartitionActive(__int64 a1)
     {
       *(_DWORD *)(a1 + 4) &= ~0x10u;
       *(_QWORD *)(a1 + 16432) = 160LL;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v15 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -84,19 +84,19 @@ __int64 __fastcall MiMakePartitionActive(__int64 a1)
           v18[5] &= v19;
           if ( v9 )
           {
-            KiRemoveSystemWorkPriorityKick(v17);
+            KiRemoveSystemWorkPriorityKick((__int64)v17);
           }
         }
       }
       __writecr8(v15);
       MiReturnCommit(a1, 0xA0uLL);
-      if ( (_UNKNOWN *)a1 != &MiSystemPartition )
+      if ( (unsigned __int16 *)a1 != MiSystemPartition )
       {
         MiSetSlabAllocatorPolicy(a1);
       }
       return 1LL;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v10 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -110,7 +110,7 @@ __int64 __fastcall MiMakePartitionActive(__int64 a1)
         v13[5] &= v14;
         if ( v9 )
         {
-          KiRemoveSystemWorkPriorityKick(v12);
+          KiRemoveSystemWorkPriorityKick((__int64)v12);
         }
       }
     }

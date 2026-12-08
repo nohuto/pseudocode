@@ -72,8 +72,8 @@ LABEL_22:
   v7 = (HostedApplicationExperienceManager *)((char *)this - 48);
   *(_QWORD *)&v26 = (char *)this - 48;
   v8 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(
-         (__int64)&hstringHeader,
-         &v26,
+         &hstringHeader,
+         (HSTRING_HEADER *)&v26,
          &v27);
   Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs *>,_lambda_5441bf51019edaf288d0f64fff6e08ee_>(
     (volatile signed __int32 **)&v26,

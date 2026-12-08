@@ -83,7 +83,7 @@ void __fastcall WindowWrapperBase::ReconcileSessionIdleTaskCompletion(WindowWrap
         }
         wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
           &v24,
-          (__int64)this);
+          (struct IInspectable *)this);
         v7 = lambda_79917a46c0d9777cd1553539ded46aa9_::_lambda_79917a46c0d9777cd1553539ded46aa9_(
                (__int64)v27,
                (__int64)this,
@@ -131,7 +131,7 @@ void __fastcall WindowWrapperBase::ReconcileSessionIdleTaskCompletion(WindowWrap
         (int *)&v22);
       wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
         &v22,
-        (__int64)this);
+        (struct IInspectable *)this);
       v13 = lambda_55084e4f2abaab1e6a5f5781ce063f25_::_lambda_55084e4f2abaab1e6a5f5781ce063f25_(
               v27,
               (__int64)this,

@@ -26,9 +26,9 @@ __int64 __fastcall XamlGamingTaskViewHost::DismissViewAnimated(XamlGamingTaskVie
 {
   winrt::impl::implements_delegate_base **v2; // rax
   __int64 v3; // r9
-  CWin32ApplicationView *v4; // rsi
-  CWin32ApplicationView *v5; // rdi
-  CWin32ApplicationView *v6; // rsi
+  struct IUnknown *v4; // rsi
+  struct IUnknown *v5; // rdi
+  struct IUnknown *v6; // rsi
   volatile int *v7; // rdx
   const char *v8; // r9
   __int64 result; // rax
@@ -62,17 +62,17 @@ __int64 __fastcall XamlGamingTaskViewHost::DismissViewAnimated(XamlGamingTaskVie
       wil::com_ptr_t<XamlGamingTaskViewHost,wil::err_exception_policy>::com_ptr_t<XamlGamingTaskViewHost,wil::err_exception_policy>(
         (volatile int **)&v17,
         v18);
-      v4 = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::AnimationCompletedEventHandler::AnimationCompletedEventHandler__lambda_e08935d099780f9e63b576af5ed85740___(
-                                      v3,
-                                      (volatile int *)&v17);
+      v4 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::AnimationCompletedEventHandler::AnimationCompletedEventHandler__lambda_e08935d099780f9e63b576af5ed85740___(
+                                v3,
+                                (volatile int *)&v17);
       v19 = (__int64)v4;
-      v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v4);
+      v5 = (struct IUnknown *)__abi_winrt_ptr_ctor(v4);
       v19 = (__int64)v5;
-      __abi_winrt_ptr_dtor(v4);
-      v6 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v5);
-      v12 = __abi_winrt_ptr_ctor((__int64)v6);
+      __abi_winrt_ptr_dtor((CWin32ApplicationView *)v4);
+      v6 = (struct IUnknown *)__abi_winrt_ptr_ctor(v5);
+      v12 = __abi_winrt_ptr_ctor(v6);
       v13 = 1;
-      __abi_winrt_ptr_dtor(v6);
+      __abi_winrt_ptr_dtor((CWin32ApplicationView *)v6);
       v10 = (CWin32ApplicationView *)__abi_winrt_cast_to(
                                        0,
                                        *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this + 74),
@@ -90,7 +90,7 @@ __int64 __fastcall XamlGamingTaskViewHost::DismissViewAnimated(XamlGamingTaskVie
       *((_BYTE *)this + 920) = 1;
       v13 = 0;
       wil::details::ScopeExitFn__lambda_85c2999b5b2db8f0992a2defe3530b0e___::_ScopeExitFn__lambda_85c2999b5b2db8f0992a2defe3530b0e___((__int64)&v12);
-      __abi_winrt_ptr_dtor(v5);
+      __abi_winrt_ptr_dtor((CWin32ApplicationView *)v5);
       wil::com_ptr_t<XamlGamingTaskViewHost,wil::err_exception_policy>::~com_ptr_t<XamlGamingTaskViewHost,wil::err_exception_policy>(
         (__int64 *)&v18,
         v7);

@@ -10,7 +10,7 @@
 char __fastcall CGlobalCompositionSurfaceInfo::GetScaledLetterboxingMargins(__int64 a1, __int64 a2)
 {
   __int64 v3; // rcx
-  __int64 (*v4)(void); // rax
+  char (__fastcall *v4)(__int64, __int64); // rax
 
   v3 = *(_QWORD *)(a1 + 240);
   if ( !v3
@@ -18,13 +18,13 @@ char __fastcall CGlobalCompositionSurfaceInfo::GetScaledLetterboxingMargins(__in
   {
     return 0;
   }
-  v4 = *(__int64 (**)(void))(*(_QWORD *)v3 + 256LL);
-  if ( (char *)v4 == (char *)CDxHandleBitmapRealization::GetScaledLetterboxingMargins )
+  v4 = *(char (__fastcall **)(__int64, __int64))(*(_QWORD *)v3 + 256LL);
+  if ( v4 == CDxHandleBitmapRealization::GetScaledLetterboxingMargins )
   {
-    return CBitmapRealization::GetScaledLetterboxingMargins(v3 - 328, a2);
+    return CBitmapRealization::GetScaledLetterboxingMargins(v3 - 328, (struct D2D_RECT_F *)a2);
   }
   else
   {
-    return v4();
+    return v4(v3, a2);
   }
 }

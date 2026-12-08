@@ -156,7 +156,7 @@ LABEL_39:
       *(_QWORD *)(v22 + 392) = v22 + 384;
       *(_QWORD *)(v22 + 384) = v22 + 384;
       if ( RtlCreateUnicodeString((PUNICODE_STRING)(v22 + 40), v8)
-        && PnpDuplicateUnicodeString(v22 + 56, (__int64)&UnicodeString)
+        && PnpDuplicateUnicodeString((UNICODE_STRING *)(v22 + 56), &UnicodeString)
         && RtlCreateUnicodeString((PUNICODE_STRING)(v22 + 88), a3) )
       {
         *(_DWORD *)(v22 + 104) = a4;
@@ -244,7 +244,7 @@ LABEL_45:
     }
     v8 = *(unsigned __int16 **)(a1 + 48);
 LABEL_6:
-    if ( !PnpDuplicateUnicodeString((__int64)&UnicodeString, a1 + 56) )
+    if ( !PnpDuplicateUnicodeString(&UnicodeString, (UNICODE_STRING *)(a1 + 56)) )
     {
 LABEL_7:
       v9 = -1073741670;

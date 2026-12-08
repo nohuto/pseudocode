@@ -59,7 +59,7 @@ __int64 __fastcall IsGameManager::LoadKGLFromGameDVRFolder(RTL_SRWLOCK *this, ch
   unsigned int v38; // [rsp+8Ch] [rbp-74h]
   char v39[28]; // [rsp+A0h] [rbp-60h] BYREF
   char v40[4]; // [rsp+BCh] [rbp-44h] BYREF
-  _BYTE v41[32]; // [rsp+C0h] [rbp-40h] BYREF
+  char v41[32]; // [rsp+C0h] [rbp-40h] BYREF
   char v42[40]; // [rsp+E0h] [rbp-20h] BYREF
   char v43[624]; // [rsp+108h] [rbp+8h] BYREF
   char v44[4]; // [rsp+378h] [rbp+278h] BYREF
@@ -234,7 +234,7 @@ LABEL_11:
       }
       if ( v28 >= 3 )
       {
-        v26 = (*(__int64 (__fastcall **)(PVOID, _BYTE *))(*(_QWORD *)v14->Ptr + 112LL))(v14->Ptr, v41);
+        v26 = (*(__int64 (__fastcall **)(PVOID, char *))(*(_QWORD *)v14->Ptr + 112LL))(v14->Ptr, v41);
         v5 = v26;
         if ( v26 < 0 )
         {
@@ -263,7 +263,7 @@ LABEL_11:
       }
       if ( v28 >= 4 )
       {
-        v26 = (*(__int64 (__fastcall **)(PVOID, _BYTE *))(*(_QWORD *)v14->Ptr + 120LL))(v14->Ptr, v41);
+        v26 = (*(__int64 (__fastcall **)(PVOID, char *))(*(_QWORD *)v14->Ptr + 120LL))(v14->Ptr, v41);
         v5 = v26;
         if ( v26 < 0 )
         {
@@ -290,7 +290,7 @@ LABEL_11:
       {
         goto LABEL_11;
       }
-      v26 = (*(__int64 (__fastcall **)(PVOID, _BYTE *))(*(_QWORD *)v14->Ptr + 128LL))(v14->Ptr, v41);
+      v26 = (*(__int64 (__fastcall **)(PVOID, char *))(*(_QWORD *)v14->Ptr + 128LL))(v14->Ptr, v41);
       v5 = v26;
       if ( v26 >= 0 )
       {

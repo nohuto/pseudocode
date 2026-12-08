@@ -23,7 +23,7 @@ void __fastcall detail::buffer_impl<wil::com_ptr_t<CD2DGenericInk,wil::err_retur
   unsigned __int64 v7; // rdi
   LPVOID v8; // rbx
   __int64 *v9; // r8
-  __int64 *v10; // rdx
+  volatile signed __int32 **v10; // rdx
   volatile signed __int32 **v11; // rcx
   volatile signed __int32 **v12; // rcx
   __int128 v13; // [rsp+20h] [rbp-48h] BYREF
@@ -50,12 +50,12 @@ void __fastcall detail::buffer_impl<wil::com_ptr_t<CD2DGenericInk,wil::err_retur
     v8 = operator new[](saturated_mul(v7, 8uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v13, (__int64)v8, v5);
     v9 = *(__int64 **)(a1 + 8);
-    v10 = *(__int64 **)a1;
+    v10 = *(volatile signed __int32 ***)a1;
     v15 = v13;
     v16 = v14;
     std::uninitialized_move<std::move_iterator<wil::com_ptr_t<CVisualTree,wil::err_returncode_policy> *>,stdext::checked_array_iterator<wil::com_ptr_t<CVisualTree,wil::err_returncode_policy> *>>(
       (__int64)&v13,
-      v10,
+      (__int64 *)v10,
       v9,
       &v15);
     detail::destruct_range<wil::com_ptr_t<CD2DGenericInk,wil::err_returncode_policy>>(

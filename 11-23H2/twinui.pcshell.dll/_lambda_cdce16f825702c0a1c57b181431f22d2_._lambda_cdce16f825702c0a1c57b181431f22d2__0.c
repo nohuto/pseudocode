@@ -28,7 +28,7 @@ __int64 __fastcall lambda_cdce16f825702c0a1c57b181431f22d2_::_lambda_cdce16f8257
   *(_BYTE *)(a1 + 328) = *a4;
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
     (winrt::Windows::Foundation::IUnknown *)(a1 + 336),
-    a5);
+    (RTL_SRWLOCK *)a5);
   *(_BYTE *)(a1 + 344) = *a6;
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::com_ptr_t<IDataObject,wil::err_exception_policy>(
     (__int64 *)(a1 + 352),

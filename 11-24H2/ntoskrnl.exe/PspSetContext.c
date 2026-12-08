@@ -8,7 +8,7 @@
  *     RtlXRestoreS
  */
 
-__int64 __fastcall PspSetContext(__int64 a1, __int64 a2, __int64 a3, char a4)
+__int64 __fastcall PspSetContext(__int64 a1, _KNONVOLATILE_CONTEXT_POINTERS *a2, __int64 a3, char a4)
 {
   int v5; // esi
   int v9; // eax
@@ -75,19 +75,19 @@ __int64 __fastcall PspSetContext(__int64 a1, __int64 a2, __int64 a3, char a4)
     *(_QWORD *)(a1 + 80) = *(_QWORD *)(a3 + 192);
     *(_QWORD *)(a1 + 88) = *(_QWORD *)(a3 + 200);
     *(_QWORD *)(a1 + 96) = *(_QWORD *)(a3 + 208);
-    **(_QWORD **)(a2 + 152) = *(_QWORD *)(a3 + 144);
-    **(_QWORD **)(a2 + 168) = *(_QWORD *)(a3 + 160);
-    **(_QWORD **)(a2 + 176) = *(_QWORD *)(a3 + 168);
-    **(_QWORD **)(a2 + 184) = *(_QWORD *)(a3 + 176);
-    **(_QWORD **)(a2 + 224) = *(_QWORD *)(a3 + 216);
-    **(_QWORD **)(a2 + 232) = *(_QWORD *)(a3 + 224);
-    **(_QWORD **)(a2 + 240) = *(_QWORD *)(a3 + 232);
-    **(_QWORD **)(a2 + 248) = *(_QWORD *)(a3 + 240);
+    *a2->IntegerContext[3] = *(_QWORD *)(a3 + 144);
+    *a2->IntegerContext[5] = *(_QWORD *)(a3 + 160);
+    *a2->IntegerContext[6] = *(_QWORD *)(a3 + 168);
+    *a2->IntegerContext[7] = *(_QWORD *)(a3 + 176);
+    *a2->IntegerContext[12] = *(_QWORD *)(a3 + 216);
+    *a2->IntegerContext[13] = *(_QWORD *)(a3 + 224);
+    *a2->IntegerContext[14] = *(_QWORD *)(a3 + 232);
+    *a2->IntegerContext[15] = *(_QWORD *)(a3 + 240);
   }
   if ( (v5 & 0x100040) == 0x100040 && a4 == 1 )
   {
     v19 = *(int *)(a3 + 1248);
-    AllocatedXSaveArea = KiGetAllocatedXSaveArea((__int64)KeGetCurrentThread());
+    AllocatedXSaveArea = KiGetAllocatedXSaveArea(KeGetCurrentThread());
     if ( AllocatedXSaveArea )
     {
       RtlCopyXStateArea(
@@ -111,16 +111,16 @@ __int64 __fastcall PspSetContext(__int64 a1, __int64 a2, __int64 a3, char a4)
     *(_OWORD *)(a1 + 160) = *(_OWORD *)(a3 + 464);
     *(_OWORD *)(a1 + 176) = *(_OWORD *)(a3 + 480);
     *(_OWORD *)(a1 + 192) = *(_OWORD *)(a3 + 496);
-    *(_OWORD *)*(_QWORD *)(a2 + 48) = *(_OWORD *)(a3 + 512);
-    *(_OWORD *)*(_QWORD *)(a2 + 56) = *(_OWORD *)(a3 + 528);
-    *(_OWORD *)*(_QWORD *)(a2 + 64) = *(_OWORD *)(a3 + 544);
-    *(_OWORD *)*(_QWORD *)(a2 + 72) = *(_OWORD *)(a3 + 560);
-    *(_OWORD *)*(_QWORD *)(a2 + 80) = *(_OWORD *)(a3 + 576);
-    *(_OWORD *)*(_QWORD *)(a2 + 88) = *(_OWORD *)(a3 + 592);
-    *(_OWORD *)*(_QWORD *)(a2 + 96) = *(_OWORD *)(a3 + 608);
-    *(_OWORD *)*(_QWORD *)(a2 + 104) = *(_OWORD *)(a3 + 624);
-    *(_OWORD *)*(_QWORD *)(a2 + 112) = *(_OWORD *)(a3 + 640);
-    *(_OWORD *)*(_QWORD *)(a2 + 120) = *(_OWORD *)(a3 + 656);
+    *a2->FloatingContext[6] = *(_M128A *)(a3 + 512);
+    *a2->FloatingContext[7] = *(_M128A *)(a3 + 528);
+    *a2->FloatingContext[8] = *(_M128A *)(a3 + 544);
+    *a2->FloatingContext[9] = *(_M128A *)(a3 + 560);
+    *a2->FloatingContext[10] = *(_M128A *)(a3 + 576);
+    *a2->FloatingContext[11] = *(_M128A *)(a3 + 592);
+    *a2->FloatingContext[12] = *(_M128A *)(a3 + 608);
+    *a2->FloatingContext[13] = *(_M128A *)(a3 + 624);
+    *a2->FloatingContext[14] = *(_M128A *)(a3 + 640);
+    *a2->FloatingContext[15] = *(_M128A *)(a3 + 656);
     *(_DWORD *)(a1 + 44) = KiMxCsrMask & *(_DWORD *)(a3 + 52);
     *(_DWORD *)(a3 + 280) = _mm_getcsr();
     result = 7999LL;

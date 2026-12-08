@@ -438,7 +438,7 @@ LABEL_25:
     else
     {
 LABEL_83:
-      v59 = EtwpReserveTraceBuffer(v11, 40, (unsigned int)&v69, (unsigned int)v67, 4217348);
+      v59 = EtwpReserveTraceBuffer(v11, 0x28u, (__int64)&v69, (signed __int64 *)v67, 23044);
       if ( !v59 )
       {
 LABEL_114:

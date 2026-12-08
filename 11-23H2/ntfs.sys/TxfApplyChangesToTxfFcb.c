@@ -16,9 +16,9 @@ void __fastcall TxfApplyChangesToTxfFcb(void *a1, _QWORD *a2, char a3)
   __int64 v7; // rdi
   unsigned int v8; // ebx
   __int64 *v9; // r15
-  void *v10; // [rsp+60h] [rbp+8h] BYREF
+  CLFS_WRITE_ENTRY v10; // [rsp+60h] [rbp+8h] BYREF
 
-  v10 = a1;
+  v10.Buffer = a1;
   v5 = *a2;
   v6 = 0;
   v7 = 0LL;
@@ -75,8 +75,8 @@ void __fastcall TxfApplyChangesToTxfFcb(void *a1, _QWORD *a2, char a3)
       }
       if ( (v8 & 0x200) != 0 )
       {
-        v10 = *(void **)(v5 + 8);
-        TxfDereferenceTransaction((__int64 *)&v10, 1);
+        v10.Buffer = *(PVOID *)(v5 + 8);
+        TxfDereferenceTransaction(&v10, 1);
       }
       break;
   }

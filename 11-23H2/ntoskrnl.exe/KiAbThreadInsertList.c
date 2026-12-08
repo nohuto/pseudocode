@@ -11,7 +11,7 @@
  *     KeYieldProcessorEx
  */
 
-__int64 __fastcall KiAbThreadInsertList(__int64 a1, _QWORD *a2, _QWORD *a3)
+__int64 __fastcall KiAbThreadInsertList(__int64 a1, _SINGLE_LIST_ENTRY *a2, _QWORD *a3)
 {
   unsigned int v3; // edi
   int v8; // [rsp+30h] [rbp+8h] BYREF
@@ -29,8 +29,8 @@ __int64 __fastcall KiAbThreadInsertList(__int64 a1, _QWORD *a2, _QWORD *a3)
   if ( *a3 == 1LL )
   {
     v3 = 1;
-    *a3 = *a2;
-    *a2 = a3;
+    *a3 = a2->Next;
+    a2->Next = (struct _SINGLE_LIST_ENTRY *)a3;
   }
   *(_QWORD *)(a1 + 64) = 0LL;
   if ( v3 )

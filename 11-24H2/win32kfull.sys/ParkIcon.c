@@ -65,7 +65,7 @@ int __fastcall ParkIcon(const struct tagWND *a1, LONG *a2)
     return Prop;
   }
   v39 = (const struct tagWND **)*((_QWORD *)a1 + 13);
-  InternalGetRealClientRect((const struct tagWND *)v39, (__int64)&rcDst, 1, 0LL, 1);
+  InternalGetRealClientRect((const struct tagWND *)v39, &rcDst, 1, 0LL, 1);
   v8 = *(_QWORD *)(W32GetUserSessionState(v7) + 21056);
   if ( (*(_DWORD *)(v8 + 2120) & 1) != 0 )
   {
@@ -143,7 +143,7 @@ int __fastcall ParkIcon(const struct tagWND *a1, LONG *a2)
       }
       if ( (v16 & 0x20) != 0 )
       {
-        GetRect(v19, (__int64)&rcDst, 66);
+        GetRect(v19, &rcDst, 66);
       }
       else
       {

@@ -9,25 +9,25 @@
  *     KiSignalThreadForApc
  */
 
-void __fastcall KiRequestSchedulerApcThread(__int64 a1)
+void __fastcall KiRequestSchedulerApcThread(struct _KTHREAD *a1)
 {
-  __int64 v2; // rsi
+  $E25170D0094B6FD5FF84F6EC6CBCA4B2 *v2; // rsi
   struct _KPRCB *CurrentPrcb; // rbp
   unsigned __int64 v4; // rdi
   unsigned __int8 v5; // [rsp+30h] [rbp+8h] BYREF
 
   v5 = 0;
-  v2 = a1 + 648;
+  v2 = &a1->648;
   KiAcquireThreadLockRaiseToDpc(a1, &v5);
   CurrentPrcb = KeGetCurrentPrcb();
   v4 = v5;
-  if ( (*(_DWORD *)(a1 + 116) & 0x4000) != 0 && !*(_BYTE *)(v2 + 82) )
+  if ( (a1->MiscFlags & 0x4000) != 0 && !v2->SchedulerApc.Inserted )
   {
-    *(_BYTE *)(v2 + 82) = 1;
-    KiInsertQueueApc(v2);
-    KiSignalThreadForApc((__int64)CurrentPrcb, v2, v4, 0);
+    v2->SchedulerApc.Inserted = 1;
+    KiInsertQueueApc((__int64)v2);
+    KiSignalThreadForApc(CurrentPrcb, (__int64)v2, v4, 0);
   }
-  *(_QWORD *)(a1 + 64) = 0LL;
+  a1->ThreadLock = 0LL;
   if ( KiIrqlFlags )
   {
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v4);

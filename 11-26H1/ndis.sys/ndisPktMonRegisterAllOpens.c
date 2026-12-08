@@ -18,7 +18,7 @@ void ndisPktMonRegisterAllOpens(void)
   PVOID *v4; // rcx
   _QWORD *v5; // rcx
   __int64 v6; // rax
-  __int64 v7; // rbx
+  struct _NDIS_OPEN_BLOCK *v7; // rbx
   PVOID P; // [rsp+20h] [rbp-10h] BYREF
   PVOID *p_P; // [rsp+28h] [rbp-8h]
 
@@ -29,7 +29,7 @@ void ndisPktMonRegisterAllOpens(void)
   v2 = v0;
   while ( NextGlobalOpen )
   {
-    if ( !ndisMTryReferenceOpen((__int64)NextGlobalOpen, 0x13u) )
+    if ( !ndisMTryReferenceOpen(NextGlobalOpen, 0x13u) )
     {
       goto LABEL_10;
     }
@@ -38,7 +38,7 @@ void ndisPktMonRegisterAllOpens(void)
     {
       KeReleaseSpinLockFromDpcLevel(&NextGlobalOpen->SpinLock);
 LABEL_9:
-      ndisMDereferenceOpenUnlocked((__int64)NextGlobalOpen, 0x13u);
+      ndisMDereferenceOpenUnlocked(NextGlobalOpen, 0x13u);
       goto LABEL_10;
     }
     KeReleaseSpinLockFromDpcLevel(&NextGlobalOpen->SpinLock);
@@ -80,12 +80,12 @@ LABEL_10:
     }
     P = *(PVOID *)P;
     *(_QWORD *)(v6 + 8) = &P;
-    v7 = v5[2];
+    v7 = (struct _NDIS_OPEN_BLOCK *)v5[2];
     ExFreePoolWithTag(v5, 0);
-    if ( (*(_DWORD *)(v7 + 224) & 0x8000) == 0 && (*(_DWORD *)(v7 + 224) & 0x10000) == 0 )
+    if ( (v7->OpenFlags & 0x8000) == 0 && (v7->OpenFlags & 0x10000) == 0 )
     {
-      memset((void *)(v7 + 920), 0, 0x40uLL);
-      ndisPktMonOpenRegister(v7);
+      memset(&v7->PktMonComp, 0, sizeof(v7->PktMonComp));
+      ndisPktMonOpenRegister((__int64)v7);
     }
     ndisMDereferenceOpenUnlocked(v7, 0x13u);
   }

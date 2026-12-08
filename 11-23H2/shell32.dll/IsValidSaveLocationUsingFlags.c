@@ -33,7 +33,7 @@ __int64 __fastcall IsValidSaveLocationUsingFlags(struct IShellItem *a1, int a2)
     if ( (v7 & 0x40000) == 0 )
     {
       v4 = -2144927228;
-      if ( (unsigned int)CanEnumerateItem((__int64)a1) )
+      if ( (unsigned int)CanEnumerateItem(a1) )
       {
         v4 = 0;
         if ( a2 == 2 && !(unsigned int)CanWriteToFolderItem(a1) )

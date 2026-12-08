@@ -22,7 +22,7 @@ __int64 __fastcall PspStorageInsertObject(__int64 a1, unsigned int a2, char a3, 
   __int64 v11; // rbx
   __int64 v12; // r14
   __int64 v13; // rcx
-  volatile signed __int64 *v14; // rbx
+  _EX_RUNDOWN_REF *v14; // rbx
   char v15; // si
   unsigned int v16; // [rsp+20h] [rbp-28h] BYREF
   _QWORD v17[4]; // [rsp+28h] [rbp-20h] BYREF
@@ -54,8 +54,8 @@ __int64 __fastcall PspStorageInsertObject(__int64 a1, unsigned int a2, char a3, 
       }
       *(_QWORD *)(v12 + 16LL * (unsigned int)v11 + 8) = v13;
     }
-    v14 = (volatile signed __int64 *)(v12 + 16 * v11);
-    v15 = _InterlockedExchangeAdd64(v14, 0xFFFFFFFFFFFFFFFFuLL);
+    v14 = (_EX_RUNDOWN_REF *)(v12 + 16 * v11);
+    v15 = _InterlockedExchangeAdd64((volatile signed __int64 *)v14, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v15 & 2) != 0 && (v15 & 4) == 0 )
     {
       ExfTryToWakePushLock(v14);

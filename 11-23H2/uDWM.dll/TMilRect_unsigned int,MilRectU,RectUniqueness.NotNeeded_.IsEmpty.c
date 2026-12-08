@@ -7,7 +7,7 @@
  *     <none>
  */
 
-bool __fastcall TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(_DWORD *a1)
+bool __fastcall TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(struct tagRECT *a1)
 {
-  return a1[2] <= *a1 || a1[3] <= a1[1];
+  return a1->right <= (unsigned __int32)a1->left || a1->bottom <= (unsigned __int32)a1->top;
 }

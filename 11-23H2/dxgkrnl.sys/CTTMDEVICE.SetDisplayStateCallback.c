@@ -40,7 +40,7 @@ __int64 __fastcall CTTMDEVICE::SetDisplayStateCallback(_EX_RUNDOWN_REF *a1, int 
   _EX_RUNDOWN_REF *v25; // r9
   __int64 v26; // rax
   __int64 v27; // r8
-  unsigned __int64 *p_Count; // rax
+  _EX_RUNDOWN_REF *v28; // rax
   unsigned __int64 *v29; // r8
   unsigned int v30; // edx
   _EX_RUNDOWN_REF *v31; // rax
@@ -316,9 +316,9 @@ LABEL_28:
         v26 = _InterlockedExchangeAdd((volatile signed __int32 *)&v25[78], 1u) & 0x1F;
         v27 = (unsigned int)v26;
         HIDWORD(v25[v26 + 78].Ptr) = v6;
-        p_Count = &v60[111].Count;
+        v28 = v60 + 111;
         LODWORD(v25[v27 + 79].Count) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL;
-        PushLock = p_Count;
+        PushLock = &v28->Count;
         KeEnterCriticalRegion();
         ExAcquirePushLockExclusiveEx(PushLock, 0);
         v29 = PushLock;

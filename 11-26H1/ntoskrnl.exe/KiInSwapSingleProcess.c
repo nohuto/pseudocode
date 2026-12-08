@@ -14,75 +14,75 @@
  *     MmNotifyProcessInSwapTrigger
  */
 
-char __fastcall KiInSwapSingleProcess(__int64 a1, __int64 a2, unsigned __int8 a3)
+char __fastcall KiInSwapSingleProcess(struct _KTHREAD *a1, _KPROCESS *a2, unsigned __int8 a3)
 {
   unsigned __int64 v4; // r14
+  unsigned int v6; // ebp
+  char v7; // si
+  struct _LIST_ENTRY *Blink; // rcx
+  char v9; // dl
   struct _KPRCB *CurrentPrcb; // rdx
-  unsigned int v7; // ebp
-  char v8; // si
-  _QWORD *v9; // rcx
-  char v10; // dl
-  signed __int64 *v12; // rdi
+  _SINGLE_LIST_ENTRY *p_SwapListEntry; // rdi
   signed __int64 v13; // rax
   signed __int64 v14; // rcx
 
   v4 = a3;
-  KiAcquireKobjectLockSafe((volatile signed __int32 *)a2);
-  if ( (*(_DWORD *)(a2 + 264) & 7) != 0 )
+  KiAcquireKobjectLockSafe(&a2->Header.Lock);
+  if ( (a2->StackCount.Value & 7) != 0 )
   {
-    v7 = 0;
-    v8 = 1;
-    *(_DWORD *)(a1 + 436) = SharedUserData.TickCount.LowPart;
-    while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+    v6 = 0;
+    v7 = 1;
+    a1->WaitBlock[2].SpareLong = SharedUserData.TickCount.LowPart;
+    while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
     {
       do
       {
-        if ( (++v7 & HvlLongSpinCountMask) == 0
+        if ( (++v6 & HvlLongSpinCountMask) == 0
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v7);
+          HvlNotifyLongSpinWait(v6);
         }
         else
         {
           _mm_pause();
         }
       }
-      while ( *(_QWORD *)(a1 + 64) );
+      while ( a1->ThreadLock );
     }
-    *(_BYTE *)(a1 + 388) = 9;
-    if ( (*(_DWORD *)(a1 + 120) & 0x1000) != 0 )
+    a1->WaitBlockFill6[68] = 9;
+    if ( (*((_DWORD *)&a1->0 + 1) & 0x1000) != 0 )
     {
-      _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 0xCu);
+      _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, 0xCu);
     }
-    *(_QWORD *)(a1 + 64) = 0LL;
-    v9 = *(_QWORD **)(a2 + 112);
-    if ( *v9 != a2 + 104 )
+    a1->ThreadLock = 0LL;
+    Blink = a2->ReadyListHead.Blink;
+    if ( Blink->Flink != &a2->ReadyListHead )
     {
       __fastfail(3u);
     }
-    *(_QWORD *)(a1 + 224) = v9;
-    *(_QWORD *)(a1 + 216) = a2 + 104;
-    v10 = 0;
-    *v9 = a1 + 216;
-    *(_QWORD *)(a2 + 112) = a1 + 216;
-    if ( (*(_DWORD *)(a2 + 264) & 7) == 1 )
+    a1->WaitListEntry.Blink = Blink;
+    a1->WaitListEntry.Flink = &a2->ReadyListHead;
+    v9 = 0;
+    Blink->Flink = &a1->WaitListEntry;
+    a2->ReadyListHead.Blink = &a1->WaitListEntry;
+    if ( (a2->StackCount.Value & 7) == 1 )
     {
-      _InterlockedXor((volatile signed __int32 *)(a2 + 264), 3u);
-      v10 = 1;
+      _InterlockedXor(&a2->StackCount.Value, 3u);
+      v9 = 1;
     }
-    _InterlockedAnd((volatile signed __int32 *)a2, 0xFFFFFF7F);
-    if ( v10 )
+    _InterlockedAnd(&a2->Header.Lock, 0xFFFFFF7F);
+    if ( v9 )
     {
-      MmNotifyProcessInSwapTrigger(a2);
-      v12 = (signed __int64 *)(a2 + 120);
+      MmNotifyProcessInSwapTrigger((__int64)a2);
+      p_SwapListEntry = &a2->SwapListEntry;
       _m_prefetchw(&KiProcessInSwapListHead);
       v13 = KiProcessInSwapListHead;
       do
       {
-        *v12 = v13;
+        p_SwapListEntry->Next = (struct _SINGLE_LIST_ENTRY *)v13;
         v14 = v13;
-        v13 = _InterlockedCompareExchange64(&KiProcessInSwapListHead, (signed __int64)v12, v13);
+        v13 = _InterlockedCompareExchange64(&KiProcessInSwapListHead, (signed __int64)p_SwapListEntry, v13);
       }
       while ( v13 != v14 );
       if ( !v13 )
@@ -91,24 +91,23 @@ char __fastcall KiInSwapSingleProcess(__int64 a1, __int64 a2, unsigned __int8 a3
       }
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    if ( (_KTHREAD *)a1 == CurrentPrcb->CurrentThread )
+    if ( a1 == CurrentPrcb->CurrentThread )
     {
-      *(_BYTE *)(a1 + 643) = 23;
-      *(_BYTE *)(a1 + 390) = v4;
-      KiSwapThread((struct _KLOCK_ENTRY *)a1);
-      return v8;
+      a1->WaitReason = 23;
+      a1->WaitIrql = v4;
+      KiSwapThread(a1, CurrentPrcb, 0LL);
+      return v7;
     }
   }
   else
   {
-    _InterlockedAnd((volatile signed __int32 *)a2, 0xFFFFFF7F);
-    v8 = 0;
+    _InterlockedAnd(&a2->Header.Lock, 0xFFFFFF7F);
+    v7 = 0;
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(CurrentPrcb) = v4;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentPrcb);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v4);
   }
   __writecr8(v4);
-  return v8;
+  return v7;
 }

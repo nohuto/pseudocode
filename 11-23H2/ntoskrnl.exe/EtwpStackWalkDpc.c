@@ -14,7 +14,7 @@ void __fastcall EtwpStackWalkDpc(
         PVOID SystemArgument2)
 {
   EtwpQueueStackWalkApc(
-    *((_QWORD *)SystemArgument1 + 105),
+    *((struct _KTHREAD **)SystemArgument1 + 105),
     2u,
     SystemArgument1,
     0,

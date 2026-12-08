@@ -40,7 +40,7 @@ void __fastcall MiOutPageSingleKernelStack(__int64 a1, _QWORD *a2, __int64 a3)
   __int64 v15; // r15
   unsigned __int64 v16; // rsi
   unsigned __int64 v17; // rbx
-  ULONG_PTR v18; // rbp
+  struct _KTHREAD *v18; // rbp
   char v19; // di
   int v20; // r12d
   __int64 v21; // rbx
@@ -67,7 +67,7 @@ void __fastcall MiOutPageSingleKernelStack(__int64 a1, _QWORD *a2, __int64 a3)
   int v42; // r11d
   int v43; // r11d
   __int64 v44; // [rsp+20h] [rbp-88h] BYREF
-  char *AnyMultiplexedVm; // [rsp+28h] [rbp-80h]
+  _KPROCESS *AnyMultiplexedVm; // [rsp+28h] [rbp-80h]
   __int64 v46; // [rsp+30h] [rbp-78h]
   unsigned __int64 v47; // [rsp+38h] [rbp-70h]
   unsigned __int64 v48; // [rsp+40h] [rbp-68h]
@@ -105,8 +105,8 @@ void __fastcall MiOutPageSingleKernelStack(__int64 a1, _QWORD *a2, __int64 a3)
   }
   v47 = v9 + (v10 & (v8 >> 9));
   v48 = (v10 & (v5 >> 9)) + v9;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
-  v51 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(4);
+  v51 = MiLockWorkingSetShared(AnyMultiplexedVm);
   MiLockPageTableInternal((__int64)AnyMultiplexedVm, v47, 0);
   if ( v47 != v48 )
   {
@@ -130,7 +130,7 @@ void __fastcall MiOutPageSingleKernelStack(__int64 a1, _QWORD *a2, __int64 a3)
   {
     v44 = MI_READ_PTE_LOCK_FREE((unsigned __int64)v7);
     v17 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v44) >> 12) & 0xFFFFFFFFFFLL;
-    v18 = 48 * v17 - 0x220000000000LL;
+    v18 = (struct _KTHREAD *)(48 * v17 - 0x220000000000LL);
     if ( WorkingSetSwapSupport )
     {
       MiOutSwapKernelStackPage(WorkingSetSwapSupport, v15, (__int64)v7);

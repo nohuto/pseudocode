@@ -15,13 +15,13 @@
 __int64 __fastcall PsSetProcessWin32Process(unsigned __int64 *Object, unsigned __int64 a2, __int64 a3)
 {
   struct _KTHREAD *CurrentThread; // r15
-  volatile signed __int64 *v4; // rbp
+  _EX_RUNDOWN_REF *v4; // rbp
   unsigned int v8; // edi
   _WORK_QUEUE_ITEM *Pool2; // rax
   _WORK_QUEUE_ITEM *v11; // r14
 
   CurrentThread = KeGetCurrentThread();
-  v4 = (volatile signed __int64 *)(Object + 135);
+  v4 = (_EX_RUNDOWN_REF *)(Object + 135);
   --CurrentThread->KernelApcDisable;
   v8 = 0;
   ExAcquirePushLockExclusiveEx(Object + 135, 0);
@@ -58,7 +58,7 @@ __int64 __fastcall PsSetProcessWin32Process(unsigned __int64 *Object, unsigned _
   {
     v8 = -1073741823;
   }
-  if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v4);
   }

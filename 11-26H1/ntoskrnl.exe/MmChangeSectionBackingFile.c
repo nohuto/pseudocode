@@ -20,7 +20,7 @@ __int64 __fastcall MmChangeSectionBackingFile(__int64 **a1, __int64 **a2, int a3
   volatile __int64 *v7; // rcx
   __int64 v8; // rdi
   unsigned __int64 v9; // rdi
-  void *v10; // rcx
+  __int64 **v10; // rcx
   LONG *v11; // rcx
   KIRQL OldIrql; // [rsp+60h] [rbp+18h] BYREF
 
@@ -31,7 +31,7 @@ __int64 __fastcall MmChangeSectionBackingFile(__int64 **a1, __int64 **a2, int a3
   }
   if ( !a1 || a1[5] == a2[5] )
   {
-    v5 = MiLockSectionControlArea(a2[5], a3 & 1, &OldIrql);
+    v5 = MiLockSectionControlArea((PSECTION_OBJECT_POINTERS)a2[5], a3 & 1, &OldIrql);
     v6 = v5;
     if ( !v5 )
     {
@@ -50,7 +50,7 @@ __int64 __fastcall MmChangeSectionBackingFile(__int64 **a1, __int64 **a2, int a3
         }
         ObFastReplaceObject(v7, (ULONG_PTR)a2);
         ObfReferenceObjectWithTag(a2, 'CSmM');
-        v10 = (void *)v9;
+        v10 = (__int64 **)v9;
         goto LABEL_9;
       }
       if ( (__int64 **)(v8 & 0xFFFFFFFFFFFFFFF0uLL) == a1 )

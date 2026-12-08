@@ -17,22 +17,22 @@ __int64 __fastcall SnapInteraction::InteractionTracker::OnApplicationViewChanged
         int a3,
         const char *a4)
 {
-  __int64 (__fastcall ***v6)(ApplicationViewHelpers *, GUID *, __int64 *); // rbx
+  PVOID Ptr; // rbx
   int v7; // edi
   int v8; // edi
   int v9; // edi
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 (__fastcall ***v12)(ApplicationViewHelpers *, GUID *, __int64 *); // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK v12; // [rsp+38h] [rbp+10h] BYREF
 
   try
   {
-    v6 = 0LL;
-    v12 = 0LL;
+    Ptr = 0LL;
+    v12.Ptr = 0LL;
     if ( a2 )
     {
-      v6 = a2;
-      v12 = a2;
+      Ptr = a2;
+      v12.Ptr = a2;
       ((void (__fastcall *)(__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *)))(*a2)[1])(a2);
     }
     v7 = a3 - 1;
@@ -48,17 +48,19 @@ __int64 __fastcall SnapInteraction::InteractionTracker::OnApplicationViewChanged
       }
       else
       {
-        SnapInteraction::InteractionTracker::OnViewFocused((__int64)a1, &v12);
-        v6 = v12;
+        SnapInteraction::InteractionTracker::OnViewFocused(
+          (__int64)a1,
+          (__int64 (__fastcall ****)(ApplicationViewHelpers *, GUID *, __int64 *))&v12);
+        Ptr = v12.Ptr;
       }
     }
     else
     {
       SnapInteraction::InteractionTracker::OnViewRemoved((__int64)a1, (unsigned __int64 *)&v12);
     }
-    if ( v6 )
+    if ( Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v12);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v12);
     }
     result = 0LL;
   }
@@ -67,7 +69,7 @@ __int64 __fastcall SnapInteraction::InteractionTracker::OnApplicationViewChanged
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0xDD,
-                           (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\interactiontracker.cpp",
+                           (__int64)"pcshell\\twinui\\snapcomponent\\lib\\interactiontracker.cpp",
                            a4);
   }
   return result;

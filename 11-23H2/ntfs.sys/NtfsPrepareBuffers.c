@@ -83,8 +83,7 @@ __int64 __fastcall NtfsPrepareBuffers(
   }
   if ( (*(_DWORD *)(a1 + 12) & 1) == 0 )
   {
-    NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 793758LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 793758LL);
   }
   if ( v9 || *(_BYTE *)(a8 + 109) )
   {
@@ -129,8 +128,7 @@ LABEL_7:
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000009A, 0xC1D37u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 793911LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000009A, 0LL, 0LL, 793911LL);
     }
     if ( a2->IoStatus.Status >= 0 )
     {

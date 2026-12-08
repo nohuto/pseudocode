@@ -26,7 +26,7 @@ unsigned __int64 __fastcall MiSystemImageHasPrivateFixups(unsigned __int64 a1, u
   {
     return 0LL;
   }
-  ExAcquireSpinLockSharedAtDpcLevel(&dword_140E2DA9C);
+  ExAcquireSpinLockSharedAtDpcLevel(dword_140E2DA9C);
   for ( i = (__int64 *)qword_140E2DA80; i != &qword_140E2DA80; i = (__int64 *)*i )
   {
     v10 = i[2];
@@ -44,6 +44,6 @@ unsigned __int64 __fastcall MiSystemImageHasPrivateFixups(unsigned __int64 a1, u
       break;
     }
   }
-  ExReleaseSpinLockSharedFromDpcLevel(&dword_140E2DA9C);
+  ExReleaseSpinLockSharedFromDpcLevel(dword_140E2DA9C);
   return v3;
 }

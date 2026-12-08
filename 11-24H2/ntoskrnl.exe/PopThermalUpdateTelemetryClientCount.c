@@ -34,5 +34,5 @@ __int64 __fastcall PopThermalUpdateTelemetryClientCount(char a1)
   {
     KeCancelTimer2((__int64)&PopThermalTelemetryTimer);
   }
-  return PopReleaseRwLock(&PopThermalTelemetryLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopThermalTelemetryLock);
 }

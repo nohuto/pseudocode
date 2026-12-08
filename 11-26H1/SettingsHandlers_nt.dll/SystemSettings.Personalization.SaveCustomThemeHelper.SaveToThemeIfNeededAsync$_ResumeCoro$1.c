@@ -21,9 +21,9 @@ void __fastcall SystemSettings::Personalization::SaveCustomThemeHelper::SaveToTh
         __int64 a1)
 {
   _WORD *v2; // r14
-  WCHAR *v3; // rdx
+  IMAGE_DOS_HEADER *v3; // rdx
   __int64 v4; // rcx
-  char v5; // al
+  __int64 v5; // rax
   __int64 v6; // rsi
   __int64 *v7; // rax
   const struct winrt::impl::slim_source_location *v8; // rax
@@ -40,11 +40,11 @@ void __fastcall SystemSettings::Personalization::SaveCustomThemeHelper::SaveToTh
       goto LABEL_11;
     case 2:
       v4 = *(_QWORD *)(a1 + 120);
-      v5 = *(_BYTE *)(*(_QWORD *)(a1 + 120) + 16LL);
+      v5 = *(unsigned __int8 *)(*(_QWORD *)(a1 + 120) + 16LL);
       *(_BYTE *)(v4 + 16) = 0;
       v6 = a1 - 112;
       *(_QWORD *)(a1 + 96) = a1 - 112;
-      if ( v5 )
+      if ( (_BYTE)v5 )
       {
         v7 = SystemSettings::Personalization::SaveCustomThemeHelper::SaveToThemeAsync(v4, (__int64 *)(a1 + 16));
         if ( *(_DWORD *)(a1 - 16) == 2 )

@@ -36,7 +36,7 @@ __int64 __fastcall GenerateUserAssocChangeNotification(char *a1)
       v2 = _CreateFileSysBindCtx(v3, 0LL, &pbc);
       if ( v2 >= 0 )
       {
-        v2 = BindCtx_AddObjectParam_1((__int64)pbc, v4, v5);
+        v2 = BindCtx_AddObjectParam_1(pbc, v4, v5);
         if ( v2 >= 0 )
         {
           ppidl = 0LL;

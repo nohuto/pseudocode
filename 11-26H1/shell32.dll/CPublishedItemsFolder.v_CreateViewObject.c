@@ -69,8 +69,8 @@ __int64 __fastcall CPublishedItemsFolder::v_CreateViewObject(
     {
       v10 = ((__int64 (__fastcall *)(IShellView *, struct _GUID *, void **))ppsv->lpVtbl->QueryInterface)(ppsv, a3, a4);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&pcsfv.pshf);
-    SafeRelease<IUpdatableItemSet>((__int64 *)&pcsfv.psfvcb);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&pcsfv.pshf);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&pcsfv.psfvcb);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppsv);
     return v10;
   }

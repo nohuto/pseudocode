@@ -21,7 +21,7 @@ void __fastcall CAppListTileElement::_EnsureTooltip(CAppListTileElement *this)
   bool v9; // di
   __int64 ContentString; // rsi
   __int64 v11; // rax
-  __int64 v12[4]; // [rsp+20h] [rbp-20h] BYREF
+  HSTRING_HEADER v12; // [rsp+20h] [rbp-20h] BYREF
   __int64 v13; // [rsp+60h] [rbp+20h] BYREF
   __int64 v14; // [rsp+68h] [rbp+28h] BYREF
 
@@ -53,16 +53,16 @@ void __fastcall CAppListTileElement::_EnsureTooltip(CAppListTileElement *this)
         }
         if ( v11 )
         {
-          memset(v12, 0, 24);
+          memset(&v12, 0, sizeof(v12));
           if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                      v12,
+                      &v12,
                       L"%s\n%s",
                       ContentString,
                       v11) >= 0 )
           {
-            DirectUI::Element::SetAccDesc((__int64)this, v12[0]);
+            DirectUI::Element::SetAccDesc((__int64)this, (__int64)v12.Reserved.Reserved1);
           }
-          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v12);
+          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v12);
         }
         else
         {

@@ -11,18 +11,18 @@
 _QWORD *__fastcall detail::vector_facade<wil::com_ptr_t<CD3DPixelShader,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CD3DPixelShader,wil::err_returncode_policy>,2,1,detail::liberal_expansion_policy>>::emplace<wil::com_ptr_t<CD3DPixelShader,wil::err_returncode_policy>>(
         __int64 *a1,
         _QWORD *a2,
-        __int64 *a3,
+        _EVENT_DATA_DESCRIPTOR *a3,
         __int64 *a4)
 {
-  __int64 v6; // rbx
+  signed __int64 v6; // rbx
   _QWORD *v8; // rax
   __int64 v9; // r8
 
-  v6 = (*a3 - *a1) >> 3;
+  v6 = (signed __int64)(a3->Ptr - *a1) >> 3;
   v8 = (_QWORD *)detail::vector_facade<wil::com_ptr_t<CD3DPixelShader,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CD3DPixelShader,wil::err_returncode_policy>,2,1,detail::liberal_expansion_policy>>::reserve_region(
                    a1,
                    v6,
-                   a3);
+                   (__int64 *)a3);
   v9 = *a4;
   *a4 = 0LL;
   *v8 = v9;

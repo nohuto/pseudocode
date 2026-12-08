@@ -17,41 +17,41 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CObservableItemSin
         __int64 *a1,
         _QWORD *a2)
 {
-  void *v4; // rax
+  struct IShellItemVtbl *v4; // rax
   int v5; // edi
   CObservableItemSink *v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // rbx
-  _QWORD *v10; // [rsp+30h] [rbp+8h] BYREF
-  void *v11; // [rsp+40h] [rbp+18h] BYREF
+  HRESULT (__stdcall *v7)(IShellItem *, SFGAOF, SFGAOF *); // rdx
+  struct IShellItemVtbl *lpVtbl; // rbx
+  struct IShellItem v10; // [rsp+30h] [rbp+8h] BYREF
+  struct IShellItemVtbl *v11; // [rsp+40h] [rbp+18h] BYREF
 
   *a1 = 0LL;
-  v4 = operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v4 = (struct IShellItemVtbl *)operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
   v11 = v4;
-  v10 = v4;
+  v10.lpVtbl = v4;
   if ( !v4 )
   {
     v5 = -2147024882;
 LABEL_5:
-    Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>(&v11);
+    Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>((void **)&v11);
     return (unsigned int)v5;
   }
   v6 = CObservableItemSink::CObservableItemSink((CObservableItemSink *)v4);
-  v10 = 0LL;
+  v10.lpVtbl = 0LL;
   Microsoft::WRL::ComPtr<CObservableItemSink>::Attach((__int64 *)&v10, (__int64)v6);
   v11 = 0LL;
-  v7 = (*a2 + 56LL) & ((unsigned __int128)-(__int128)(unsigned __int64)*a2 >> 64);
-  v8 = (__int64)v10;
-  v10[6] = v7;
-  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)(v8 + 56));
-  v5 = CNotificationDispatcher::GetForCurrentThread((struct INotificationDispatcher **)(v8 + 56));
+  v7 = (HRESULT (__stdcall *)(IShellItem *, SFGAOF, SFGAOF *))((*a2 + 56LL) & ((unsigned __int128)-(__int128)(unsigned __int64)*a2 >> 64));
+  lpVtbl = v10.lpVtbl;
+  v10.lpVtbl->GetAttributes = v7;
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&lpVtbl->Compare);
+  v5 = CNotificationDispatcher::GetForCurrentThread((struct INotificationDispatcher **)&lpVtbl->Compare);
   if ( v5 < 0 )
   {
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v10);
     goto LABEL_5;
   }
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v10);
-  *a1 = v8;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v10);
+  *a1 = (__int64)lpVtbl;
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v10);
   return 0LL;
 }

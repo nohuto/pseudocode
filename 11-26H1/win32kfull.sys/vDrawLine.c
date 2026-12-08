@@ -44,8 +44,8 @@
  */
 
 __int64 __fastcall vDrawLine(
-        int *a1,
-        int *a2,
+        struct _POINTFIX *a1,
+        struct _POINTFIX *a2,
         __int64 a3,
         unsigned int a4,
         unsigned int a5,
@@ -55,12 +55,12 @@ __int64 __fastcall vDrawLine(
 {
   unsigned int v10; // ebx
   unsigned int v11; // r12d
-  int v12; // r9d
+  FIX y; // r9d
   __int64 result; // rax
-  int v14; // r11d
+  FIX v14; // r11d
   int v15; // r9d
-  int v16; // r10d
-  int v17; // ecx
+  FIX v16; // r10d
+  FIX v17; // ecx
   int v18; // edx
   int v19; // r14d
   int v20; // r11d
@@ -77,14 +77,14 @@ __int64 __fastcall vDrawLine(
   int v31; // r12d
   int v32; // r13d
   bool v33; // cc
-  int v34; // eax
+  FIX v34; // eax
   int v35; // eax
   unsigned int v36; // [rsp+30h] [rbp-88h]
   __int64 v37; // [rsp+38h] [rbp-80h] BYREF
   __int128 v38; // [rsp+40h] [rbp-78h]
   __int64 v39; // [rsp+50h] [rbp-68h]
   __int64 v40; // [rsp+58h] [rbp-60h]
-  int *v41; // [rsp+60h] [rbp-58h]
+  struct _POINTFIX *v41; // [rsp+60h] [rbp-58h]
   __int128 v42; // [rsp+68h] [rbp-50h] BYREF
 
   v41 = a2;
@@ -100,16 +100,16 @@ __int64 __fastcall vDrawLine(
     v11 = a7;
   }
   v36 = v11;
-  v12 = a1[1];
-  result = *a1 | v12 | *a2 | (unsigned int)a2[1];
-  if ( (((unsigned __int8)*a1 | (unsigned __int8)(v12 | *a2 | *((_BYTE *)a2 + 4))) & 0xF) != 0 )
+  y = a1->y;
+  result = a1->x | y | (unsigned int)(a2->x | a2->y);
+  if ( (((unsigned __int8)a1->x | (unsigned __int8)(y | a2->x | LOBYTE(a2->y))) & 0xF) != 0 )
   {
     goto LABEL_31;
   }
-  v14 = *a1 >> 4;
-  v15 = v12 >> 4;
-  v16 = *a2 >> 4;
-  v17 = a2[1] >> 4;
+  v14 = a1->x >> 4;
+  v15 = y >> 4;
+  v16 = a2->x >> 4;
+  v17 = a2->y >> 4;
   HIDWORD(v37) = v14;
   LODWORD(v38) = v15;
   v18 = 0;
@@ -170,7 +170,7 @@ __int64 __fastcall vDrawLine(
       }
     }
 LABEL_31:
-    result = bGIQtoIntegerLine((int *)v42, v41, (__int64)a6, &v37);
+    result = bGIQtoIntegerLine((int *)v42, (int *)v41, (__int64)a6, &v37);
     if ( !(_DWORD)result || SDWORD1(v38) <= 0 )
     {
       return result;

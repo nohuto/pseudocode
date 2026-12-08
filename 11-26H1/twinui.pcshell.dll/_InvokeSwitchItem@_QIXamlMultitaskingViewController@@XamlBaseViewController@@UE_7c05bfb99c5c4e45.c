@@ -23,7 +23,7 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlBaseVie
         struct IUnknown *a2)
 {
   char v4; // di
-  __int64 v5; // rbx
+  struct IInspectable *v5; // rbx
   IUnknown *v6; // rdi
   __int64 v7; // rcx
   __int64 **v8; // r14
@@ -35,7 +35,7 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlBaseVie
   IUnknown *v14; // [rsp+28h] [rbp-18h] BYREF
   __int64 v15[2]; // [rsp+30h] [rbp-10h] BYREF
   __int64 v16; // [rsp+80h] [rbp+40h] BYREF
-  __int64 v17; // [rsp+88h] [rbp+48h] BYREF
+  struct IInspectable *v17; // [rsp+88h] [rbp+48h] BYREF
 
   v4 = 0;
   LODWORD(v16) = 0;
@@ -100,6 +100,6 @@ void __fastcall _InvokeSwitchItem__QIXamlMultitaskingViewController__XamlBaseVie
   }
   if ( v5 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+    ((void (__fastcall *)(struct IInspectable *))v5->lpVtbl->Release)(v5);
   }
 }

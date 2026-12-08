@@ -346,7 +346,7 @@ LABEL_22:
       v37 = Size;
     }
     if ( KeExpandKernelStackAndCalloutEx(
-           ndisDataPathExpandStackCallback<1,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
+           (PEXPAND_STACK_CALLOUT)ndisDataPathExpandStackCallback<1,void (void *,_NET_BUFFER_LIST *,unsigned long)>,
            Parameter,
            v37,
            0,

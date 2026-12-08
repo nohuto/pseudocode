@@ -35,27 +35,27 @@ PIRP NtfsSetupSubrequest(__int64 a1, _IRP *a2, __int64 a3, ...)
   const EVENT_DESCRIPTOR *v27; // rdx
   char *VirtualAddress; // [rsp+80h] [rbp+8h]
   __int64 v29; // [rsp+98h] [rbp+20h] BYREF
-  va_list va; // [rsp+98h] [rbp+20h]
-  LARGE_INTEGER v31; // [rsp+A0h] [rbp+28h]
-  __int64 v32; // [rsp+A8h] [rbp+30h]
+  LARGE_INTEGER v30; // [rsp+A0h] [rbp+28h]
+  __int64 v31; // [rsp+A8h] [rbp+30h]
   __int64 Length; // [rsp+B0h] [rbp+38h]
-  __int64 v34; // [rsp+B8h] [rbp+40h]
-  __int64 v35; // [rsp+C0h] [rbp+48h]
+  __int64 v33; // [rsp+B8h] [rbp+40h]
+  __int64 v34; // [rsp+C0h] [rbp+48h]
   va_list va1; // [rsp+C8h] [rbp+50h] BYREF
+  va_list va; // [rsp+98h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v29 = va_arg(va1, _QWORD);
-  v31.QuadPart = va_arg(va1, _QWORD);
-  v32 = va_arg(va1, _QWORD);
+  v30.QuadPart = va_arg(va1, _QWORD);
+  v31 = va_arg(va1, _QWORD);
   Length = va_arg(va1, _QWORD);
+  v33 = va_arg(va1, _QWORD);
   v34 = va_arg(va1, _QWORD);
-  v35 = va_arg(va1, _QWORD);
-  v4 = v34;
+  v4 = v33;
   v5 = *(_BYTE *)(a1 + 12) & 1;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v9 = (unsigned int)v32;
-  if ( a2->AssociatedIrp.IrpCount || (**(_DWORD **)(a1 + 200) & 0x4000) == 0 && ((_DWORD)v32 || (v34 & 0x100) == 0) )
+  v9 = (unsigned int)v31;
+  if ( a2->AssociatedIrp.IrpCount || (**(_DWORD **)(a1 + 200) & 0x4000) == 0 && ((_DWORD)v31 || (v33 & 0x100) == 0) )
   {
     Irp = IoMakeAssociatedIrpEx(
             a2,
@@ -122,7 +122,7 @@ LABEL_8:
     goto LABEL_9;
   }
   v24 = *(_QWORD *)(a3 + 488);
-  if ( !v24 || (v35 & 6) != 0 )
+  if ( !v24 || (v34 & 6) != 0 )
   {
     goto LABEL_9;
   }
@@ -179,11 +179,11 @@ LABEL_9:
   v13[-1].Parameters.Read.Length = v11;
   if ( (**(_DWORD **)(a1 + 200) & 0x1000) != 0 )
   {
-    v16.QuadPart = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 96) + 11864LL) + 40LL) + v31.QuadPart;
+    v16.QuadPart = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 96) + 11864LL) + 40LL) + v30.QuadPart;
   }
   else
   {
-    v16 = v31;
+    v16 = v30;
   }
   v13[-1].Parameters.Read.ByteOffset = v16;
   v13[-1].Parameters.Read.Flags = CurrentStackLocation->Parameters.Read.Flags;

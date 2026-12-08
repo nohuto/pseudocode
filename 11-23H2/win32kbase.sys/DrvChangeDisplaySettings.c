@@ -39,7 +39,7 @@ __int64 __fastcall DrvChangeDisplaySettings(
   int v22; // r15d
   int v23; // r14d
   struct tagGRAPHICS_DEVICE *v24; // rsi
-  int PruneFlag; // eax
+  __int64 v25; // rax
   unsigned int v26; // r9d
   unsigned int v27; // r8d
   int v28; // eax
@@ -62,7 +62,7 @@ __int64 __fastcall DrvChangeDisplaySettings(
   v31 = 0;
   v33 = 0LL;
   v32 = 0LL;
-  v18 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v18 = *(_QWORD *)(SGDGetSessionState() + 24);
   v39 = v18;
   TimeIncrement = KeQueryTimeIncrement();
   *a9 = 0LL;
@@ -106,19 +106,20 @@ __int64 __fastcall DrvChangeDisplaySettings(
       WdLogSingleEntry0(1LL);
     }
     DWORD2(v35) = a11;
-    *(_QWORD *)&v36 = __PAIR64__(a6, a13);
+    LODWORD(v36) = a13;
     *(_QWORD *)&v35 = v24;
     *(_QWORD *)&v37 = a3;
+    DWORD1(v36) = a6;
     DWORD2(v36) = a7;
     if ( a10 == -1 )
     {
-      PruneFlag = DrvGetPruneFlag(v24);
+      LODWORD(v25) = DrvGetPruneFlag(v24);
     }
     else
     {
-      PruneFlag = a10 != 0;
+      v25 = a10 != 0;
     }
-    HIDWORD(v35) = PruneFlag;
+    HIDWORD(v35) = v25;
   }
   v22 = a12;
   v26 = 32;

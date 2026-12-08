@@ -37,7 +37,7 @@ __int64 __fastcall DevicesUI::_CreateSecondScreenTile(DevicesUI *this, struct Di
   v19 = 0LL;
   LOWORD(v17) = 0;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          0x256Cu,
          a3,
          (const unsigned __int16 **)&v19,
@@ -46,7 +46,7 @@ __int64 __fastcall DevicesUI::_CreateSecondScreenTile(DevicesUI *this, struct Di
     v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            v16,
            (__int64)v19,
-           (unsigned __int16)v17);
+           (IRawElementProviderSimple *)(unsigned __int16)v17);
     v5 = v16[0];
     v7 = v9;
   }
@@ -58,7 +58,7 @@ __int64 __fastcall DevicesUI::_CreateSecondScreenTile(DevicesUI *this, struct Di
   LOWORD(v17) = 0;
   v7 = -2147467259;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          0x256Du,
          v8,
          (const unsigned __int16 **)&v19,
@@ -67,7 +67,7 @@ __int64 __fastcall DevicesUI::_CreateSecondScreenTile(DevicesUI *this, struct Di
     v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             v15,
             (__int64)v19,
-            (unsigned __int16)v17);
+            (IRawElementProviderSimple *)(unsigned __int16)v17);
     v6 = v15[0];
     v7 = v10;
   }

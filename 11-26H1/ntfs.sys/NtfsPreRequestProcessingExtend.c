@@ -147,7 +147,7 @@ void __fastcall NtfsPreRequestProcessingExtend(__int64 a1, int a2)
       v25 = NtfsWalkDownTreeOnDisk(
               a1,
               CurrentStackLocation->FileObject,
-              (__int64)v7,
+              v7,
               20LL,
               (__int64)NtfsInheritStorageReserveId,
               &v60);
@@ -491,7 +491,7 @@ LABEL_125:
                                Irp,
                                Flags,
                                v40,
-                               TxfOplockCompletion,
+                               (POPLOCK_WAIT_COMPLETE_ROUTINE)TxfOplockCompletion,
                                0LL);
         if ( TransactionRequest != 259 )
         {

@@ -15,7 +15,7 @@ unsigned __int64 __fastcall PopMeasureEnergyChange(__int64 a1, __int64 a2)
 
   PopAcquireRwLockShared((volatile signed __int64 *)&xmmword_140F0C738);
   v4 = (__m128i)xmmword_140F0C7B0;
-  PopReleaseRwLock((signed __int64 *)&xmmword_140F0C738);
+  PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F0C738);
   result = 0LL;
   if ( *(_QWORD *)(a2 + 8) )
   {

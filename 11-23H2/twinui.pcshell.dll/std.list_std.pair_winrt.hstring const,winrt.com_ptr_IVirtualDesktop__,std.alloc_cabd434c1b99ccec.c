@@ -20,7 +20,7 @@ _QWORD *__fastcall std::list<std::pair<winrt::hstring const,winrt::com_ptr<IVirt
   v2[1] = *((_QWORD *)a2 + 1);
   if ( *((_QWORD *)a2 + 3) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)a2 + 3);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a2 + 3);
   }
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)a2 + 2);
   std::_Deallocate<16,0>(a2, 0x20uLL);

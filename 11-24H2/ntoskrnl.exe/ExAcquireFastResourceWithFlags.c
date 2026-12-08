@@ -52,7 +52,7 @@ char __fastcall ExAcquireFastResourceWithFlags(ULONG_PTR BugCheckParameter2, ULO
   int v37; // ecx
   _KLOCK_ENTRY *v38; // rbp
   signed __int64 v39; // rax
-  volatile signed __int64 v40; // rtt
+  signed __int64 v40; // rtt
   char v41; // r14
   int v42; // r13d
   int v43; // r12d
@@ -165,7 +165,7 @@ LABEL_94:
             }
             if ( v9 )
             {
-              ExpAcquireFastResourceExclusiveSlow((signed __int64 *)BugCheckParameter2, v15, CurrentThread, v14, a3);
+              ExpAcquireFastResourceExclusiveSlow((PERESOURCE)BugCheckParameter2, v15, CurrentThread, v14, a3);
               return v3;
             }
             if ( v14 )

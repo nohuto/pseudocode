@@ -41,7 +41,7 @@ __int64 __fastcall RtlpFcAddDelayedUsageReportToBuffer(unsigned __int32 *a1, _QW
     ClearBits = RtlFindClearBits(&BitMapHeader, 1u, v4);
     v6 = ClearBits;
   }
-  while ( !(unsigned int)RtlInterlockedSetClearRun((__int64)&BitMapHeader, ClearBits, 1u) );
+  while ( !(unsigned int)RtlInterlockedSetClearRun(&BitMapHeader, ClearBits, 1u) );
   *(_QWORD *)&a1[3 * v6 + 5] = *a2;
   return 0LL;
 }

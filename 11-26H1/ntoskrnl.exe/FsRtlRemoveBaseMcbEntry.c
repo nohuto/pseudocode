@@ -159,7 +159,7 @@ LABEL_2:
           else
           {
 LABEL_59:
-            FsRtlRemoveLargeEntry((__int64)Mcb, v11, 1);
+            FsRtlRemoveLargeEntry(Mcb, v11, 1);
             v4 += v14;
           }
         }
@@ -215,7 +215,7 @@ LABEL_44:
                 goto LABEL_45;
               }
 LABEL_62:
-              FsRtlRemoveLargeEntry((__int64)Mcb, v13, 2);
+              FsRtlRemoveLargeEntry(Mcb, v13, 2);
               v4 += v14;
             }
             else
@@ -226,7 +226,7 @@ LABEL_45:
                 goto LABEL_62;
               }
               Mapping[(unsigned __int64)v17 / 4 + 1] = -1;
-              FsRtlRemoveLargeEntry((__int64)Mcb, v20, 1);
+              FsRtlRemoveLargeEntry(Mcb, v20, 1);
               v4 += v14;
             }
           }
@@ -261,7 +261,7 @@ LABEL_69:
         {
           goto LABEL_35;
         }
-        if ( FsRtlAddEntry((__int64)Mcb, v11, 2) )
+        if ( FsRtlAddEntry(Mcb, v11, 2) )
         {
           v37 = (unsigned int)(v11 + 1);
           *(_DWORD *)((char *)Mcb->Mapping + v17 + 4) = *((_DWORD *)Mcb->Mapping + 2 * (unsigned int)(v11 + 2) + 1);
@@ -299,7 +299,7 @@ LABEL_69:
         }
         else
         {
-          if ( !FsRtlAddEntry((__int64)Mcb, v46, 1) )
+          if ( !FsRtlAddEntry(Mcb, v46, 1) )
           {
             return 0;
           }
@@ -336,7 +336,7 @@ LABEL_69:
     v50 = 0LL;
     v4 += v14;
   }
-  if ( FsRtlAddEntry((__int64)Mcb, v11, 1) )
+  if ( FsRtlAddEntry(Mcb, v11, 1) )
   {
     *(_DWORD *)((char *)Mcb->Mapping + v17 + 4) = -1;
     *(_DWORD *)((char *)Mcb->Mapping + v17) = v4 + v3;

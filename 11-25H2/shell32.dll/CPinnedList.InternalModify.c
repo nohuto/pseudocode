@@ -41,6 +41,7 @@
 // Hidden C++ exception states: #wind=20
 __int64 __fastcall CPinnedList::InternalModify(struct CPinnedList *a1, ITEMIDLIST *a2, __int64 a3, int a4)
 {
+  ITEMIDLIST *v4; // r15
   ITEMIDLIST *v7; // rax
   const WCHAR *v8; // rax
   int v9; // edi
@@ -105,20 +106,21 @@ __int64 __fastcall CPinnedList::InternalModify(struct CPinnedList *a1, ITEMIDLIS
   wil::details::in1diag3 *retaddr; // [rsp+308h] [rbp+208h]
 
   v43 = a4;
-  if ( (*(unsigned int (__fastcall **)(struct CPinnedList *))(*(_QWORD *)a1 + 112LL))(a1) )
+  v4 = a2;
+  if ( (*(unsigned int (__fastcall **)(struct CPinnedList *, ITEMIDLIST *, __int64))(*(_QWORD *)a1 + 112LL))(a1, a2, a3) )
   {
     return 2147942405LL;
   }
   TaskbarPinningTelemetry::PinningActivity::Start<>((TaskbarPinningTelemetry::PinningActivity *)v67);
   v45 = 0LL;
   v46 = 0LL;
-  if ( a2 )
+  if ( v4 )
   {
-    v7 = (ITEMIDLIST *)SHLogILFromFSIL((__int64)a2);
+    v7 = (ITEMIDLIST *)SHLogILFromFSIL((__int64)v4);
     v45 = v7;
     if ( v7 )
     {
-      a2 = v7;
+      v4 = v7;
     }
   }
   v44 = 0LL;
@@ -158,9 +160,9 @@ __int64 __fastcall CPinnedList::InternalModify(struct CPinnedList *a1, ITEMIDLIS
   {
     v13 = 0LL;
     pidl = 0LL;
-    if ( a2 )
+    if ( v4 )
     {
-      v14 = CPinList::ReplacePidl((HDSA *)&v66, a1, a2, 0LL, (__int64)ppv, (struct _ITEMIDLIST_RELATIVE **)&pidl);
+      v14 = CPinList::ReplacePidl((HDSA *)&v66, a1, v4, 0LL, (__int64)ppv, (struct _ITEMIDLIST_RELATIVE **)&pidl);
       v16 = (_DWORD *)wil::details::static_lazy<TaskbarPinningTelemetry>::get(
                         v15,
                         (void (__cdecl *)())_lambda_576b8a055e1eddaf8c0f48bcebe2427e_::_lambda_invoker_cdecl_)[1];
@@ -192,14 +194,14 @@ __int64 __fastcall CPinnedList::InternalModify(struct CPinnedList *a1, ITEMIDLIS
             Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&Str);
             v51 = -1LL;
             v52 = -1LL;
-            GetAppIDFromIDList((__int64)v49, a2, &Str, 0LL);
+            GetAppIDFromIDList((__int64)v49, v4, &Str, 0LL);
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v49);
         }
         pvar.vt = 0;
         v40 = 0;
         if ( (int)TaskbarPinHelper::Impl::GetPropertyFromPidl(
-                    (TaskbarPinHelper::Impl *)a2,
+                    (TaskbarPinHelper::Impl *)v4,
                     v19,
                     (const struct _tagpropertykey *)&pvar,
                     v20) < 0
@@ -385,7 +387,7 @@ __int64 __fastcall CPinnedList::InternalModify(struct CPinnedList *a1, ITEMIDLIS
     &v41,
     0LL);
   v36 = v14;
-  if ( a2 )
+  if ( v4 )
   {
     if ( v14 == -2147023728 )
     {

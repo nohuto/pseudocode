@@ -17,38 +17,38 @@ void **__fastcall std::string::_Reallocate_grow_by<_lambda_e1befb086ad3257e3f042
         __int64 a3,
         size_t a4)
 {
-  size_t v4; // r14
-  unsigned __int64 v7; // r13
-  size_t v8; // rdi
-  unsigned __int64 v9; // rbx
-  char *v10; // rax
-  char *v11; // r15
+  char *v4; // r14
+  char *v7; // r13
+  char *v8; // rdi
+  void *v9; // rbx
+  void *v10; // rax
+  void *v11; // r15
   char *v12; // rdi
   void *v13; // rbx
 
-  v4 = (size_t)Src[2];
-  if ( 0x7FFFFFFFFFFFFFFFLL - v4 < a2 )
+  v4 = (char *)Src[2];
+  if ( 0x7FFFFFFFFFFFFFFFLL - (__int64)v4 < a2 )
   {
     std::_Xlen_string();
   }
-  v7 = (unsigned __int64)Src[3];
-  v8 = v4 + a2;
-  v9 = std::string::_Calculate_growth((__int64)Src, v4 + a2);
-  v10 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(v9 + 1);
-  Src[2] = (void *)v8;
+  v7 = (char *)Src[3];
+  v8 = &v4[a2];
+  v9 = (void *)std::string::_Calculate_growth((__int64)Src, (__int64)&v4[a2]);
+  v10 = std::_Allocate<16,std::_Default_allocate_traits,0>((unsigned __int64)v9 + 1);
+  Src[2] = v8;
   v11 = v10;
-  Src[3] = (void *)v9;
-  v12 = &v10[v4];
-  if ( v7 <= 0xF )
+  Src[3] = v9;
+  v12 = &v4[(_QWORD)v10];
+  if ( (unsigned __int64)v7 <= 0xF )
   {
-    memcpy_0(v10, Src, v4);
+    memcpy_0(v10, Src, (size_t)v4);
     memset_0(v12, 0, a4);
     v12[a4] = 0;
   }
   else
   {
     v13 = *Src;
-    memcpy_0(v10, *Src, v4);
+    memcpy_0(v10, *Src, (size_t)v4);
     memset_0(v12, 0, a4);
     v12[a4] = 0;
     std::_Deallocate<16,0>(v13, (struct std::nothrow_t *)(v7 + 1));

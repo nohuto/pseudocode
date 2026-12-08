@@ -127,7 +127,7 @@ __int64 __fastcall NtfsWriteRawEncrypted(__int64 a1, _IRP *a2)
   char v96; // [rsp+79h] [rbp-15Fh]
   __int64 v97; // [rsp+80h] [rbp-158h] BYREF
   unsigned __int16 LowPart_high; // [rsp+88h] [rbp-150h]
-  unsigned int v99; // [rsp+8Ch] [rbp-14Ch]
+  ULONG v99; // [rsp+8Ch] [rbp-14Ch]
   char v100; // [rsp+90h] [rbp-148h]
   LARGE_INTEGER StartingOffset; // [rsp+98h] [rbp-140h] BYREF
   __int64 v102; // [rsp+A0h] [rbp-138h] BYREF
@@ -135,7 +135,7 @@ __int64 __fastcall NtfsWriteRawEncrypted(__int64 a1, _IRP *a2)
   unsigned int v104; // [rsp+ACh] [rbp-12Ch]
   ULONG Length[2]; // [rsp+B0h] [rbp-128h]
   __int64 v106; // [rsp+B8h] [rbp-120h] BYREF
-  unsigned int v107; // [rsp+C0h] [rbp-118h]
+  ULONG v107; // [rsp+C0h] [rbp-118h]
   void *Src; // [rsp+C8h] [rbp-110h]
   __int64 v109; // [rsp+D0h] [rbp-108h]
   char v110; // [rsp+D8h] [rbp-100h]
@@ -195,14 +195,7 @@ __int64 __fastcall NtfsWriteRawEncrypted(__int64 a1, _IRP *a2)
   KeInitializeEvent(&Object, SynchronizationEvent, 0);
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   FileObject = CurrentStackLocation->FileObject;
-  if ( (unsigned int)NtfsDecodeFileObject(
-                       a1,
-                       (__int64)FileObject,
-                       (__int64)&v102,
-                       &v106,
-                       (__int64)&v97,
-                       (__int64)&v113,
-                       1) != 2 )
+  if ( (unsigned int)NtfsDecodeFileObject(a1, FileObject, (__int64)&v102, &v106, (__int64)&v97, (__int64)&v113, 1) != 2 )
   {
     v6 = -1073741811;
     if ( NtfsStatusDebugFlags )

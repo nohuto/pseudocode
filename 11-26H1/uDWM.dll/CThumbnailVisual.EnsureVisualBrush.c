@@ -37,7 +37,7 @@ __int64 __fastcall CThumbnailVisual::EnsureVisualBrush(CBaseObject **this)
   CBaseObject *v12; // rax
   CThumbnailVisual *v13; // rcx
   CBaseObject *v14; // rcx
-  int v15; // [rsp+20h] [rbp-18h] BYREF
+  struct tagPOINT v15; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   if ( *((_BYTE *)this + 416) )

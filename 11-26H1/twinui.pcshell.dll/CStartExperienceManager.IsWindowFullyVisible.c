@@ -18,7 +18,7 @@ __int64 __fastcall CStartExperienceManager::IsWindowFullyVisible(CStartExperienc
     || (v3 = 1,
         v7 = 1,
         v5 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-               v6,
+               (struct tagRECT *)v6,
                (__int64)this + 280,
                (__int64)&v7),
         lambda_0be4a072d54d679db2d5c07ef8ed037a_::operator()(v5),

@@ -12,9 +12,9 @@ __int64 __fastcall SnapInteraction::InteractionRecord::CommitInteraction(__int64
 {
   __int64 result; // rax
   bool v4; // zf
-  __int64 v5; // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK v5; // [rsp+38h] [rbp+10h] BYREF
 
-  v5 = a2;
+  v5.Ptr = (PVOID)a2;
   if ( *(_BYTE *)(a1 + 24) )
   {
     std::chrono::steady_clock::now(&v5);
@@ -22,8 +22,8 @@ __int64 __fastcall SnapInteraction::InteractionRecord::CommitInteraction(__int64
     {
       std::_Throw_bad_optional_access();
     }
-    result = v5;
-    *(_QWORD *)(a1 + 32) += v5 - *(_QWORD *)(a1 + 16);
+    result = (__int64)v5.Ptr;
+    *(_QWORD *)(a1 + 32) += (char *)v5.Ptr - *(_QWORD *)(a1 + 16);
     v4 = *(_BYTE *)(a1 + 24) == 0;
     *(_QWORD *)(a1 + 16) = result;
     if ( v4 )

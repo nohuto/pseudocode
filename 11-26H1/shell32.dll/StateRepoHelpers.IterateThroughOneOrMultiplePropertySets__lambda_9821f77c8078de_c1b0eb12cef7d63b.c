@@ -26,7 +26,7 @@
 __int64 __fastcall StateRepoHelpers::IterateThroughOneOrMultiplePropertySets<_lambda_9821f77c8078defda8eb326c50a5516d_>(
         __int64 (__fastcall ***this)(StateRepoHelpers *, GUID *, NewMenuEntry **),
         __int64 a2,
-        __int64 a3)
+        HSTRING_HEADER *a3)
 {
   __int64 (__fastcall *v5)(StateRepoHelpers *, GUID *, NewMenuEntry **); // rbx
   int v6; // eax
@@ -86,21 +86,20 @@ __int64 __fastcall StateRepoHelpers::IterateThroughOneOrMultiplePropertySets<_la
   __int64 v61; // rdx
   HSTRING_HEADER hstringHeader; // [rsp+30h] [rbp-49h] BYREF
   HSTRING string; // [rsp+48h] [rbp-31h] BYREF
-  LPWSTR ppwsz; // [rsp+50h] [rbp-29h] BYREF
-  struct _GUID v65; // [rsp+58h] [rbp-21h] BYREF
-  NewMenuEntry *v66; // [rsp+68h] [rbp-11h] BYREF
-  __int64 v67; // [rsp+70h] [rbp-9h] BYREF
+  HSTRING_HEADER ppwsz; // [rsp+50h] [rbp-29h] BYREF
+  NewMenuEntry *v65; // [rsp+68h] [rbp-11h] BYREF
+  __int64 v66; // [rsp+70h] [rbp-9h] BYREF
   HSTRING_HEADER pv; // [rsp+78h] [rbp-1h] BYREF
-  __int64 v69; // [rsp+90h] [rbp+17h]
+  __int64 v68; // [rsp+90h] [rbp+17h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
 
-  v67 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v67);
-  v67 = 0LL;
   v66 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v66);
+  v66 = 0LL;
+  v65 = 0LL;
   v5 = **this;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v66);
-  v6 = v5((StateRepoHelpers *)this, &GUID_1b0d3570_0877_5ec2_8a2c_3b9539506aca, &v66);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v65);
+  v6 = v5((StateRepoHelpers *)this, &GUID_1b0d3570_0877_5ec2_8a2c_3b9539506aca, &v65);
   v7 = (unsigned __int64 **)"onecoreuap\\internal\\shell\\inc\\private\\StateRepoUtil.h";
   if ( v6 < 0 )
   {
@@ -111,14 +110,14 @@ __int64 __fastcall StateRepoHelpers::IterateThroughOneOrMultiplePropertySets<_la
       (const char *)(unsigned int)v6);
     goto LABEL_57;
   }
-  *(_QWORD *)&v65.Data1 = 0LL;
-  v8 = v66;
-  v9 = *(_QWORD *)v66;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v65);
-  v69 = 0LL;
+  *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
+  v8 = v65;
+  v9 = *(_QWORD *)v65;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppwsz.Reserved.Reserved2[8]);
+  v68 = 0LL;
   v10 = Microsoft::WRL::Wrappers::HStringReference::AddOne(8u);
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(&pv, L"FileType", v10, 8u);
-  v11 = (*(__int64 (__fastcall **)(NewMenuEntry *, __int64, struct _GUID *))(v9 + 48))(v8, v69, &v65);
+  v11 = (*(__int64 (__fastcall **)(NewMenuEntry *, __int64, char *))(v9 + 48))(v8, v68, &ppwsz.Reserved.Reserved2[8]);
   if ( v11 < 0 )
   {
     if ( v11 != -2147483637 )
@@ -131,43 +130,43 @@ LABEL_95:
         v61,
         (__int64)"onecoreuap\\internal\\shell\\inc\\private\\StateRepoUtil.h",
         (const char *)v60);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppwsz.Reserved.Reserved2[8]);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v65);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v66);
       goto LABEL_59;
     }
-    v46 = *(_QWORD *)&v65.Data1;
-    if ( *(_QWORD *)&v65.Data1 )
+    v46 = *(_QWORD *)&ppwsz.Reserved.Reserved2[8];
+    if ( *(_QWORD *)&ppwsz.Reserved.Reserved2[8] )
     {
-      *(_QWORD *)&v65.Data1 = 0LL;
+      *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v46 + 16LL))(v46);
     }
 LABEL_57:
-    v47 = v66;
-    if ( v66 )
+    v47 = v65;
+    if ( v65 )
     {
-      v66 = 0LL;
+      v65 = 0LL;
       (*(void (__fastcall **)(NewMenuEntry *))(*(_QWORD *)v47 + 16LL))(v47);
     }
     goto LABEL_59;
   }
-  v12 = (***(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v65.Data1)(
-          *(_QWORD *)&v65.Data1,
+  v12 = (***(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&ppwsz.Reserved.Reserved2[8])(
+          *(_QWORD *)&ppwsz.Reserved.Reserved2[8],
           &GUID_4bd682dd_7554_40e9_9a9b_82654ede7e62,
-          &v67);
+          &v66);
   if ( (unsigned int)(v12 + 2147467263) > 1 )
   {
     if ( v12 >= 0 )
     {
-      v58 = *(_QWORD *)&v65.Data1;
-      if ( *(_QWORD *)&v65.Data1 )
+      v58 = *(_QWORD *)&ppwsz.Reserved.Reserved2[8];
+      if ( *(_QWORD *)&ppwsz.Reserved.Reserved2[8] )
       {
-        *(_QWORD *)&v65.Data1 = 0LL;
+        *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v58 + 16LL))(v58);
       }
-      v59 = v66;
-      if ( v66 )
+      v59 = v65;
+      if ( v65 )
       {
-        v66 = 0LL;
+        v65 = 0LL;
         (*(void (__fastcall **)(NewMenuEntry *))(*(_QWORD *)v59 + 16LL))(v59);
       }
       goto LABEL_9;
@@ -176,25 +175,25 @@ LABEL_57:
     v61 = 71LL;
     goto LABEL_95;
   }
-  v13 = *(_QWORD *)&v65.Data1;
-  if ( *(_QWORD *)&v65.Data1 )
+  v13 = *(_QWORD *)&ppwsz.Reserved.Reserved2[8];
+  if ( *(_QWORD *)&ppwsz.Reserved.Reserved2[8] )
   {
-    *(_QWORD *)&v65.Data1 = 0LL;
+    *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
   }
-  v14 = v66;
-  if ( v66 )
+  v14 = v65;
+  if ( v65 )
   {
-    v66 = 0LL;
+    v65 = 0LL;
     (*(void (__fastcall **)(NewMenuEntry *))(*(_QWORD *)v14 + 16LL))(v14);
   }
   if ( v12 >= 0 )
   {
 LABEL_9:
     *(_OWORD *)&pv.Reserved.Reserved1 = 0uLL;
-    v15 = v67;
-    v17 = *(__int64 (__fastcall **)(__int64, char *, HSTRING_HEADER *))(*(_QWORD *)v67 + 304LL);
-    wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::reset((__int64)&pv);
+    v15 = v66;
+    v17 = *(__int64 (__fastcall **)(__int64, char *, HSTRING_HEADER *))(*(_QWORD *)v66 + 304LL);
+    wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::reset(&pv);
     hstringHeader.Reserved.Reserved1 = &pv;
     *(_DWORD *)&hstringHeader.Reserved.Reserved2[8] = 0;
     hstringHeader.Reserved.Reserved2[12] = 1;
@@ -232,13 +231,13 @@ LABEL_9:
           goto LABEL_32;
         }
         v7 = (unsigned __int64 **)*((_QWORD *)pv.Reserved.Reserved1 + i);
-        v19 = **(struct Windows::Internal::StateRepository::IFileTypeAssociation ***)(a3 + 16);
-        v20 = *(_QWORD *)(a3 + 8);
-        *(_QWORD *)&v65.Data1 = 0LL;
-        v21 = ((__int64 (__fastcall *)(unsigned __int64 **, GUID *, struct _GUID *))**v7)(
+        v19 = **(struct Windows::Internal::StateRepository::IFileTypeAssociation ***)&a3->Reserved.Reserved2[16];
+        v20 = *(_QWORD *)&a3->Reserved.Reserved2[8];
+        *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
+        v21 = ((__int64 (__fastcall *)(unsigned __int64 **, GUID *, char *))**v7)(
                 v7,
                 &GUID_1b0d3570_0877_5ec2_8a2c_3b9539506aca,
-                &v65);
+                &ppwsz.Reserved.Reserved2[8]);
         LODWORD(v17) = v21;
         if ( v21 < 0 )
         {
@@ -247,10 +246,10 @@ LABEL_9:
             208LL,
             (__int64)"shell\\shell32\\unicpp\\statereponewmenucache.cpp",
             (const char *)(unsigned int)v21);
-          v55 = *(_QWORD *)&v65.Data1;
-          if ( *(_QWORD *)&v65.Data1 )
+          v55 = *(_QWORD *)&ppwsz.Reserved.Reserved2[8];
+          if ( *(_QWORD *)&ppwsz.Reserved.Reserved2[8] )
           {
-            *(_QWORD *)&v65.Data1 = 0LL;
+            *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
             (*(void (__fastcall **)(__int64))(*(_QWORD *)v55 + 16LL))(v55);
           }
 LABEL_77:
@@ -261,9 +260,9 @@ LABEL_77:
             (const char *)(unsigned int)v17);
           goto LABEL_72;
         }
-        v65.Data4[0] = 0;
-        v17 = *(__int64 (__fastcall **)(__int64, char *, HSTRING_HEADER *))&v65.Data1;
-        v22 = **(_QWORD **)&v65.Data1;
+        ppwsz.Reserved.Reserved2[16] = 0;
+        v17 = *(__int64 (__fastcall **)(__int64, char *, HSTRING_HEADER *))&ppwsz.Reserved.Reserved2[8];
+        v22 = **(_QWORD **)&ppwsz.Reserved.Reserved2[8];
         string = 0LL;
         v23 = WindowsCreateStringReference(L"@ShellNewFileName", 0x11u, &hstringHeader, &string);
         if ( v23 < 0 )
@@ -271,7 +270,10 @@ LABEL_77:
           Microsoft::WRL::Details::RaiseException((Microsoft::WRL::Details *)(unsigned int)v23);
           goto LABEL_101;
         }
-        v24 = (*(__int64 (__fastcall **)(_QWORD, HSTRING, unsigned __int8 *))(v22 + 64))(v17, string, v65.Data4);
+        v24 = (*(__int64 (__fastcall **)(_QWORD, HSTRING, char *))(v22 + 64))(
+                v17,
+                string,
+                &ppwsz.Reserved.Reserved2[16]);
         LODWORD(v17) = v24;
         if ( v24 < 0 )
         {
@@ -280,17 +282,17 @@ LABEL_77:
             213LL,
             (__int64)"shell\\shell32\\unicpp\\statereponewmenucache.cpp",
             (const char *)(unsigned int)v24);
-          v57 = *(_QWORD *)&v65.Data1;
-          if ( *(_QWORD *)&v65.Data1 )
+          v57 = *(_QWORD *)&ppwsz.Reserved.Reserved2[8];
+          if ( *(_QWORD *)&ppwsz.Reserved.Reserved2[8] )
           {
-            *(_QWORD *)&v65.Data1 = 0LL;
+            *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
             (*(void (__fastcall **)(__int64))(*(_QWORD *)v57 + 16LL))(v57);
           }
           goto LABEL_77;
         }
-        v65.Data4[1] = 0;
-        v17 = *(__int64 (__fastcall **)(__int64, char *, HSTRING_HEADER *))&v65.Data1;
-        v25 = **(_QWORD **)&v65.Data1;
+        ppwsz.Reserved.Reserved2[17] = 0;
+        v17 = *(__int64 (__fastcall **)(__int64, char *, HSTRING_HEADER *))&ppwsz.Reserved.Reserved2[8];
+        v25 = **(_QWORD **)&ppwsz.Reserved.Reserved2[8];
         string = 0LL;
         v26 = WindowsCreateStringReference(L"@ShellNewCommandParameters", 0x1Au, &hstringHeader, &string);
         if ( v26 < 0 )
@@ -298,7 +300,10 @@ LABEL_77:
           Microsoft::WRL::Details::RaiseException((Microsoft::WRL::Details *)(unsigned int)v26);
           __debugbreak();
         }
-        v27 = (*(__int64 (__fastcall **)(_QWORD, HSTRING, unsigned __int8 *))(v25 + 64))(v17, string, &v65.Data4[1]);
+        v27 = (*(__int64 (__fastcall **)(_QWORD, HSTRING, char *))(v25 + 64))(
+                v17,
+                string,
+                &ppwsz.Reserved.Reserved2[17]);
         LODWORD(v17) = v27;
         if ( v27 < 0 )
         {
@@ -307,22 +312,22 @@ LABEL_77:
             215LL,
             (__int64)"shell\\shell32\\unicpp\\statereponewmenucache.cpp",
             (const char *)(unsigned int)v27);
-          v54 = *(_QWORD *)&v65.Data1;
-          if ( *(_QWORD *)&v65.Data1 )
+          v54 = *(_QWORD *)&ppwsz.Reserved.Reserved2[8];
+          if ( *(_QWORD *)&ppwsz.Reserved.Reserved2[8] )
           {
-            *(_QWORD *)&v65.Data1 = 0LL;
+            *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
             (*(void (__fastcall **)(__int64))(*(_QWORD *)v54 + 16LL))(v54);
           }
           goto LABEL_77;
         }
-        if ( v65.Data4[0] || (v28 = 0, v65.Data4[1]) )
+        if ( ppwsz.Reserved.Reserved2[16] || (v28 = 0, ppwsz.Reserved.Reserved2[17]) )
         {
           v28 = 1;
         }
-        v29 = *(_QWORD *)&v65.Data1;
-        if ( *(_QWORD *)&v65.Data1 )
+        v29 = *(_QWORD *)&ppwsz.Reserved.Reserved2[8];
+        if ( *(_QWORD *)&ppwsz.Reserved.Reserved2[8] )
         {
-          *(_QWORD *)&v65.Data1 = 0LL;
+          *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
           (*(void (__fastcall **)(__int64))(*(_QWORD *)v29 + 16LL))(v29);
         }
         if ( v28 )
@@ -332,13 +337,13 @@ LABEL_77:
 LABEL_24:
         ;
       }
-      *(_QWORD *)&v65.Data1 = 0LL;
+      *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
       WindowsDeleteString(0LL);
-      *(_QWORD *)&v65.Data1 = 0LL;
+      *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
       v35 = StateRepoHelpers::LookupStringInPropertySet(
               v7,
               (const WCHAR *)&stru_18063F860,
-              (const unsigned __int16 *)&v65,
+              (const unsigned __int16 *)&ppwsz.Reserved.Reserved2[8],
               v34);
       LODWORD(v17) = v35;
       if ( v35 < 0 )
@@ -350,11 +355,11 @@ LABEL_24:
           (const char *)(unsigned int)v35);
         goto LABEL_71;
       }
-      v66 = 0LL;
-      hstringHeader.Reserved.Reserved1 = &v66;
+      v65 = 0LL;
+      hstringHeader.Reserved.Reserved1 = &v65;
       *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] = 0LL;
       hstringHeader.Reserved.Reserved2[16] = 1;
-      StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)&v65.Data1, 0LL);
+      StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)&ppwsz.Reserved.Reserved2[8], 0LL);
       LODWORD(v17) = StateRepoNewMenuCache::GetInfoForShellNewEntry(
                        v37,
                        StringRawBuffer,
@@ -377,14 +382,14 @@ LABEL_24:
           462LL,
           (__int64)"shell\\shell32\\unicpp\\statereponewmenucache.cpp",
           (const char *)(unsigned int)v17);
-        v52 = (void **)v66;
-        v66 = 0LL;
+        v52 = (void **)v65;
+        v65 = 0LL;
         if ( v52 )
         {
           NewMenuEntry::`scalar deleting destructor'(v52);
         }
 LABEL_71:
-        WindowsDeleteString(*(HSTRING *)&v65.Data1);
+        WindowsDeleteString(*(HSTRING *)&ppwsz.Reserved.Reserved2[8]);
 LABEL_72:
         wil::details::in1diag3::Return_Hr(
           retaddr,
@@ -396,16 +401,16 @@ LABEL_72:
           113LL,
           (__int64)"onecoreuap\\internal\\shell\\inc\\private\\StateRepoUtil.h",
           (const char *)(unsigned int)v17);
-        wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::reset((__int64)&pv);
-        v53 = v67;
-        if ( v67 )
+        wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::reset(&pv);
+        v53 = v66;
+        if ( v66 )
         {
-          v67 = 0LL;
+          v66 = 0LL;
           (*(void (__fastcall **)(__int64))(*(_QWORD *)v53 + 16LL))(v53);
         }
         return (unsigned int)v17;
       }
-      ppwsz = (LPWSTR)WindowsGetStringRawBuffer(*(HSTRING *)&v65.Data1, 0LL);
+      ppwsz.Reserved.Reserved1 = (PVOID)WindowsGetStringRawBuffer(*(HSTRING *)&ppwsz.Reserved.Reserved2[8], 0LL);
       v39 = *(_QWORD *)(v20 + 16);
       if ( v39
         && (v40 = CSimpleHashTable<unsigned short const *,NewMenuEntry *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::s_LookupEntry(
@@ -415,11 +420,13 @@ LABEL_72:
             *(_DWORD *)v40 == 1) )
       {
         v42 = *(void ***)(v40 + 16);
-        v43 = WindowsGetStringRawBuffer(*(HSTRING *)&v65.Data1, 0LL);
+        v43 = WindowsGetStringRawBuffer(*(HSTRING *)&ppwsz.Reserved.Reserved2[8], 0LL);
         if ( StateRepoNewMenuCache::IsDefaultHandler(v44, v43, v19) )
         {
-          ppwsz = (LPWSTR)v66;
-          hstringHeader.Reserved.Reserved1 = (PVOID)WindowsGetStringRawBuffer(*(HSTRING *)&v65.Data1, 0LL);
+          ppwsz.Reserved.Reserved1 = v65;
+          hstringHeader.Reserved.Reserved1 = (PVOID)WindowsGetStringRawBuffer(
+                                                      *(HSTRING *)&ppwsz.Reserved.Reserved2[8],
+                                                      0LL);
           if ( (int)CSimpleHashTable<unsigned short const *,NewMenuEntry *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::_AddUpdateItem(
                       v20,
                       0,
@@ -436,10 +443,10 @@ LABEL_72:
       }
       else
       {
-        hstringHeader.Reserved.Reserved1 = v66;
-        ppwsz = 0LL;
-        v41 = WindowsGetStringRawBuffer(*(HSTRING *)&v65.Data1, 0LL);
-        if ( SHStrDupW(v41, &ppwsz) >= 0 )
+        hstringHeader.Reserved.Reserved1 = v65;
+        ppwsz.Reserved.Reserved1 = 0LL;
+        v41 = WindowsGetStringRawBuffer(*(HSTRING *)&ppwsz.Reserved.Reserved2[8], 0LL);
+        if ( SHStrDupW(v41, (LPWSTR *)&ppwsz) >= 0 )
         {
           if ( (int)CSimpleHashTable<unsigned short const *,NewMenuEntry *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::_AddUpdateItem(
                       v20,
@@ -447,23 +454,25 @@ LABEL_72:
                       (const unsigned __int16 **)&ppwsz,
                       &hstringHeader) >= 0 )
           {
-            hstringHeader.Reserved.Reserved1 = (PVOID)WindowsGetStringRawBuffer(*(HSTRING *)&v65.Data1, 0LL);
+            hstringHeader.Reserved.Reserved1 = (PVOID)WindowsGetStringRawBuffer(
+                                                        *(HSTRING *)&ppwsz.Reserved.Reserved2[8],
+                                                        0LL);
             FileExplorerTelemetry::ShellNew_CentennialExtCached<unsigned short const *>((const WCHAR **)&hstringHeader);
 LABEL_49:
             v45 = 0LL;
 LABEL_50:
-            v66 = 0LL;
+            v65 = 0LL;
             if ( v45 )
             {
               NewMenuEntry::`scalar deleting destructor'(v45);
             }
-            WindowsDeleteString(*(HSTRING *)&v65.Data1);
+            WindowsDeleteString(*(HSTRING *)&ppwsz.Reserved.Reserved2[8]);
             goto LABEL_24;
           }
-          CoTaskMemFree(ppwsz);
+          CoTaskMemFree(ppwsz.Reserved.Reserved1);
         }
       }
-      v45 = (void **)v66;
+      v45 = (void **)v65;
       goto LABEL_50;
     }
     wil::details::in1diag3::Return_Hr(
@@ -471,32 +480,34 @@ LABEL_50:
       110LL,
       (__int64)"onecoreuap\\internal\\shell\\inc\\private\\StateRepoUtil.h",
       (const char *)(unsigned int)v16);
-    wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::reset((__int64)&pv);
-    v56 = v67;
-    if ( v67 )
+    wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::reset(&pv);
+    v56 = v66;
+    if ( v66 )
     {
-      v67 = 0LL;
+      v66 = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v56 + 16LL))(v56);
     }
     return (unsigned int)v17;
   }
 LABEL_59:
-  *(_QWORD *)&v65.Data1 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v65);
+  *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppwsz.Reserved.Reserved2[8]);
   LODWORD(v17) = StateRepoHelpers::LookupInPropertySet(
                    (StateRepoHelpers *)this,
                    L"FileType",
                    (const unsigned __int16 *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-                   &v65);
+                   (const struct _GUID *)&ppwsz.Reserved.Reserved2[8]);
   if ( (int)v17 < 0 )
   {
 LABEL_101:
     wil::details::in1diag3::Return_Hr(retaddr, 119LL, (__int64)v7, (const char *)(unsigned int)v17);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v65);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v67);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppwsz.Reserved.Reserved2[8]);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v66);
     return (unsigned int)v17;
   }
-  v48 = _lambda_9821f77c8078defda8eb326c50a5516d_::operator()(a3, *(unsigned __int64 ***)&v65.Data1);
+  v48 = _lambda_9821f77c8078defda8eb326c50a5516d_::operator()(
+          (__int64)a3,
+          *(unsigned __int64 ***)&ppwsz.Reserved.Reserved2[8]);
   LODWORD(v17) = v48;
   if ( v48 < 0 )
   {
@@ -505,31 +516,31 @@ LABEL_101:
       120LL,
       (__int64)"onecoreuap\\internal\\shell\\inc\\private\\StateRepoUtil.h",
       (const char *)(unsigned int)v48);
-    v50 = *(_QWORD *)&v65.Data1;
-    if ( *(_QWORD *)&v65.Data1 )
+    v50 = *(_QWORD *)&ppwsz.Reserved.Reserved2[8];
+    if ( *(_QWORD *)&ppwsz.Reserved.Reserved2[8] )
     {
-      *(_QWORD *)&v65.Data1 = 0LL;
+      *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v50 + 16LL))(v50);
     }
-    v51 = v67;
-    if ( v67 )
+    v51 = v66;
+    if ( v66 )
     {
-      v67 = 0LL;
+      v66 = 0LL;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v51 + 16LL))(v51);
     }
     return (unsigned int)v17;
   }
-  v49 = *(_QWORD *)&v65.Data1;
-  if ( *(_QWORD *)&v65.Data1 )
+  v49 = *(_QWORD *)&ppwsz.Reserved.Reserved2[8];
+  if ( *(_QWORD *)&ppwsz.Reserved.Reserved2[8] )
   {
-    *(_QWORD *)&v65.Data1 = 0LL;
+    *(_QWORD *)&ppwsz.Reserved.Reserved2[8] = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v49 + 16LL))(v49);
   }
 LABEL_32:
-  v32 = v67;
-  if ( v67 )
+  v32 = v66;
+  if ( v66 )
   {
-    v67 = 0LL;
+    v66 = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v32 + 16LL))(v32);
   }
   return 0LL;

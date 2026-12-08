@@ -13,7 +13,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
 {
   __int64 v1; // rbx
   __int64 result; // rax
-  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v3; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = a1 + 32;
   if ( !a1 )
@@ -25,7 +25,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
     if ( *(_QWORD *)v1 )
     {
       winrt::impl::consume_Windows_Foundation_IClosable<winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource>::Close((__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v1);
-      v3 = 0LL;
+      v3.lpVtbl = 0LL;
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v1, &v3);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v3);
     }

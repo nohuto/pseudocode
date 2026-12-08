@@ -42,5 +42,5 @@ __int64 __fastcall PopBatteryAdd(__int64 a1)
   byte_140F0C538 = 1;
   PopBatteryWaitTag(a1);
   PopBatteryQueueWork(8u);
-  return PopReleaseRwLock((signed __int64 *)&PopCB);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopCB);
 }

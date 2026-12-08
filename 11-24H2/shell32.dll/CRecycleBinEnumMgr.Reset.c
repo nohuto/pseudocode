@@ -8,7 +8,7 @@
 
 __int64 __fastcall CRecycleBinEnumMgr::Reset(CRecycleBinEnumMgr *this)
 {
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
   *((_DWORD *)this + 7) = 0;
   return 0LL;
 }

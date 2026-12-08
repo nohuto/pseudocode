@@ -107,7 +107,7 @@ LABEL_10:
         }
         LOBYTE(v5) = 1;
         winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (__int64 *)(*(_QWORD *)(a1 + 64) + 80LL),
+          (struct IUnknown *)(*(_QWORD *)(a1 + 64) + 80LL),
           v5);
         winrt::impl::consume_Windows_Internal_Shell_SnapComponent_IImmersiveShellThreadDispatcherCallback<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcherCallback>::Run((__int64 *)(a1 + 16));
         if ( *(_QWORD *)(a1 + 24) )
@@ -118,7 +118,9 @@ LABEL_10:
       case 5:
         if ( *(_QWORD *)(a1 + 24) )
         {
-          winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref((__int64 *)(a1 + 24), &_ImageBase.unused);
+          winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref(
+            (__int64 *)(a1 + 24),
+            (volatile int *)&_ImageBase);
         }
 LABEL_20:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 16));

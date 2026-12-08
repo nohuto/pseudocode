@@ -40,7 +40,7 @@ __int64 __fastcall CVirtualAudioStream::RuntimeClassInitialize(
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
     (void **)this + 3,
     0LL);
-  v11 = _AllocString<CTCoAllocPolicy>(v10, v9, a4, (_QWORD *)this + 3);
+  v11 = _AllocString<CTCoAllocPolicy>(v10, v9, a4, (IMMDevice *)this + 3);
   if ( v11 < 0 )
   {
     v12 = 26LL;

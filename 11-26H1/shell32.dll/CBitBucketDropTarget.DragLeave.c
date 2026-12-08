@@ -10,9 +10,9 @@
 
 __int64 __fastcall CBitBucketDropTarget::DragLeave(struct IDataObject **this)
 {
-  __int64 *v1; // rbx
+  IUnknown *v1; // rbx
 
-  v1 = (__int64 *)(this + 7);
+  v1 = (IUnknown *)(this + 7);
   RemoveDescriptionFromDataObject(this[7], g_cfDropDescription);
   SafeRelease<IUpdatableItemSet>(v1);
   return 0LL;

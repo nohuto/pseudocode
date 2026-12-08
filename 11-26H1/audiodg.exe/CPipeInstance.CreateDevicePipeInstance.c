@@ -69,7 +69,7 @@ __int64 __fastcall CPipeInstance::CreateDevicePipeInstance(
   int v35; // ebx
   int v36; // r9d
   CPipeInstance *v37; // rcx
-  _UNKNOWN **v38; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v38; // rcx
   void (__fastcall ***v40)(_QWORD, __int64); // rax
   struct CDeviceProcessNode *v41; // [rsp+40h] [rbp-138h] BYREF
   int v42; // [rsp+48h] [rbp-130h]
@@ -121,11 +121,11 @@ __int64 __fastcall CPipeInstance::CreateDevicePipeInstance(
   v8 = 0;
   v61 = 0LL;
   v60 = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids);
   }
   try
   {
@@ -241,7 +241,7 @@ __int64 __fastcall CPipeInstance::CreateDevicePipeInstance(
             {
               ATL::AtlComPtrAssign((struct IUnknown **)v29 + 19, a1);
             }
-            ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v30 + 30, a2);
+            ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v30 + 30, (struct IAudioMediaType *)a2);
             ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::AddHeadList(
               (struct ATL::CAtlPlex **)v30 + 2,
               (__int64)&v65);
@@ -267,15 +267,11 @@ __int64 __fastcall CPipeInstance::CreateDevicePipeInstance(
                       / 10000000.0
                       + 0.5);
             *((_DWORD *)v30 + 37) = v36;
-            if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+              && WPP_GLOBAL_Control->Level >= 4u )
             {
-              WPP_SF_d(
-                *((_QWORD *)WPP_GLOBAL_Control + 2),
-                0xBu,
-                (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids,
-                v36);
+              WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids, v36);
             }
             goto LABEL_107;
           }
@@ -364,7 +360,7 @@ LABEL_32:
       {
         wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
           v63,
-          (__int64)v60);
+          v60);
         v21 = v6 | 1;
         v22 = (struct IPropertyStore *)v63[0];
         v16 = (int)v75;
@@ -379,7 +375,7 @@ LABEL_32:
       {
         wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
           &v62,
-          (__int64)v61);
+          v61);
         v6 = v21 | 4;
         v23 = v62;
       }
@@ -484,19 +480,19 @@ LABEL_76:
     CPipeInstance::`scalar deleting destructor'(v37);
   }
 LABEL_77:
-  v38 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v38 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids, v35);
-    v38 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids, v35);
+    v38 = WPP_GLOBAL_Control;
   }
   if ( v35 < 0 )
   {
-    if ( v38 != &WPP_GLOBAL_Control && (*((_DWORD *)v38 + 7) & 0x20000) != 0 && *((_BYTE *)v38 + 25) >= 2u )
+    if ( v38 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v38->Flags[0] & 0x20000) != 0 && v38->Level >= 2u )
     {
-      WPP_SF_d((__int64)v38[2], 0xDu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids, v35);
+      WPP_SF_d(v38->Logger, 0xDu, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids, v35);
     }
     AudDGTraceLoggingErrorHelper("CPipeInstance::CreateDevicePipeInstance", 352, v35);
   }

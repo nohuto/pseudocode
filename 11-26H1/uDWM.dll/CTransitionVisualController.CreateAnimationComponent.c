@@ -108,7 +108,7 @@ __int64 __fastcall CTransitionVisualController::CreateAnimationComponent(
   __int64 v48; // rcx
   const struct tagRECT *v49; // r9
   __int64 *v50; // rax
-  __int64 v51; // rdx
+  struct CWindowData *v51; // rdx
   struct tagRECT *v52; // rbx
   char v53; // r14
   const struct tagRECT *v54; // r8
@@ -126,8 +126,8 @@ __int64 __fastcall CTransitionVisualController::CreateAnimationComponent(
   DWORD v66; // r9d
   int v67; // ecx
   int v68; // eax
-  __int64 v69; // r9
-  __int64 v70; // rdx
+  struct tagRECT *v69; // r9
+  struct CWindowData *v70; // rdx
   CTransitionVisualController *v71; // rcx
   signed __int32 v72; // eax
   bool IsRTL; // al
@@ -540,24 +540,24 @@ LABEL_71:
     {
       v68 = v67;
     }
-    v69 = (__int64)v52;
+    v69 = v52;
     if ( !v52 )
     {
-      v69 = (__int64)WindowDataByHwnd + 48;
+      v69 = (struct tagRECT *)((char *)WindowDataByHwnd + 48);
     }
     if ( v44 )
     {
-      v70 = *((_QWORD *)v104 + 3);
+      v70 = (struct CWindowData *)*((_QWORD *)v104 + 3);
     }
     else
     {
-      v70 = (__int64)WindowDataByHwnd;
+      v70 = WindowDataByHwnd;
     }
     if ( (int)CTransitionVisualController::GetIconicThumbnailRepresentation(
                 (__int64)&v114,
-                v70,
+                (__int64)v70,
                 (CAnimationComponent *)v15,
-                v69,
+                (__int64)v69,
                 v68,
                 &v114) >= 0 )
     {
@@ -583,15 +583,15 @@ LABEL_71:
     {
       v50 = (__int64 *)*((_QWORD *)WindowDataByHwnd + 67);
       v48 = *v50;
-      v51 = *(_QWORD *)(*v50 + 24);
+      v51 = *(struct CWindowData **)(*v50 + 24);
     }
     else
     {
-      v51 = (__int64)WindowDataByHwnd;
+      v51 = WindowDataByHwnd;
     }
     if ( (int)CTransitionVisualController::GetSurfaceFromThumbnail(
                 v48,
-                v51,
+                (__int64)v51,
                 *((_DWORD *)WindowDataByHwnd + 186),
                 v49,
                 v98[1],

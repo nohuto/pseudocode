@@ -10,15 +10,15 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsGetBootAreaInfo(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsGetBootAreaInfo(__int64 a1, PIRP a2)
 {
   char v4; // r15
-  __int64 v5; // rax
-  unsigned int v6; // edx
-  __int64 v7; // rbx
-  __int64 v8; // rax
-  __int64 v9; // rsi
-  __int64 v10; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  unsigned int Length; // edx
+  _IRP *MasterIrp; // rbx
+  PFILE_OBJECT FileObject; // rax
+  __int64 FsContext; // rsi
+  unsigned __int8 *FsContext2; // rax
   int v11; // ecx
   unsigned int v12; // ebx
   unsigned int v13; // r8d
@@ -29,24 +29,24 @@ __int64 __fastcall NtfsGetBootAreaInfo(__int64 a1, _QWORD *a2)
   unsigned int v19; // r8d
 
   v4 = 0;
-  v5 = a2[23];
-  v6 = *(_DWORD *)(v5 + 8);
-  v7 = a2[3];
-  v8 = *(_QWORD *)(v5 + 48);
-  v9 = *(_QWORD *)(v8 + 24);
-  if ( v9 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = (__int64)FileObject->FsContext;
+  if ( FsContext )
   {
-    v10 = *(_QWORD *)(v8 + 32);
-    v9 = *(_QWORD *)(v9 + 192);
-    if ( !v10 )
+    FsContext2 = (unsigned __int8 *)FileObject->FsContext2;
+    FsContext = *(_QWORD *)(FsContext + 192);
+    if ( !FsContext2 )
     {
       goto LABEL_6;
     }
-    v11 = *(unsigned __int8 *)(v10 + 88);
+    v11 = FsContext2[88];
   }
   else
   {
-    v10 = 0LL;
+    FsContext2 = 0LL;
     v11 = 1;
   }
   if ( v11 != 4 )
@@ -67,19 +67,19 @@ LABEL_10:
     }
     return v12;
   }
-  if ( v6 >= 0x18 )
+  if ( Length >= 0x18 )
   {
-    v15 = *(unsigned __int16 *)(v10 + 104);
+    v15 = *((unsigned __int16 *)FsContext2 + 52);
     if ( (v15 & 0x200) != 0 )
     {
-      NtfsAcquireSharedVcb(a1, v9, 1);
+      NtfsAcquireSharedVcb(a1, FsContext, 1);
       v4 = 1;
-      if ( (*(_DWORD *)(v9 + 4) & 1) != 0 )
+      if ( (*(_DWORD *)(FsContext + 4) & 1) != 0 )
       {
-        *(_DWORD *)v7 = 2;
-        *(_QWORD *)(v7 + 8) = 0LL;
-        *(_QWORD *)(v7 + 16) = *(_QWORD *)(v9 + 432) - 1LL;
-        a2[7] = 24LL;
+        *(_DWORD *)&MasterIrp->Type = 2;
+        MasterIrp->MdlAddress = 0LL;
+        *(_QWORD *)&MasterIrp->Flags = *(_QWORD *)(FsContext + 432) - 1LL;
+        a2->IoStatus.Information = 24LL;
         v12 = 0;
       }
       else
@@ -97,7 +97,7 @@ LABEL_10:
       if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
         && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
       {
-        v16 = *(_QWORD *)(v9 + 248);
+        v16 = *(_QWORD *)(FsContext + 248);
         v17 = *(unsigned __int16 *)(v16 + 6);
         if ( v17 > 0x40 || (v17 & 1) != 0 )
         {
@@ -111,9 +111,9 @@ LABEL_10:
           v18 >> 1,
           &fsctrl_c8621,
           KeGetCurrentThread(),
-          v9,
-          *(unsigned __int16 *)(v9 + 7872) >> 1,
-          *(_QWORD *)(v9 + 7880),
+          FsContext,
+          *(unsigned __int16 *)(FsContext + 7872) >> 1,
+          *(_QWORD *)(FsContext + 7880),
           v18 >> 1,
           v16 + 32,
           v15);
@@ -128,7 +128,7 @@ LABEL_28:
     }
     if ( v4 )
     {
-      NtfsReleaseVcb(a1, v9);
+      NtfsReleaseVcb(a1, FsContext);
     }
     if ( NtfsStatusDebugFlags && v12 )
     {

@@ -14,5 +14,5 @@ NTSTATUS __stdcall NtSetQuotaInformationFile(
 {
   char v5; // [rsp+20h] [rbp-18h]
 
-  return IopSetEaOrQuotaInformationFile(FileHandle, (unsigned __int64)IoStatusBlock, Buffer, Length, v5);
+  return IopSetEaOrQuotaInformationFile(FileHandle, IoStatusBlock, Buffer, Length, v5);
 }

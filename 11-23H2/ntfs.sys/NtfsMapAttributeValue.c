@@ -41,7 +41,7 @@ PVOID *__fastcall NtfsMapAttributeValue(_LIST_ENTRY *a1, __int64 a2, PVOID *a3, 
   __int64 v9; // rbx
   PVOID *result; // rax
   __int16 *v12; // rax
-  __int64 v13; // rsi
+  _CC_FILE_SIZES *v13; // rsi
   __int64 v14; // r9
   int v15; // [rsp+28h] [rbp-50h]
   char v16; // [rsp+30h] [rbp-48h]
@@ -57,12 +57,12 @@ PVOID *__fastcall NtfsMapAttributeValue(_LIST_ENTRY *a1, __int64 a2, PVOID *a3, 
     v18.MaximumLength = v18.Length;
     v18.Buffer = (PWCH)(v9 + *(unsigned __int16 *)(v9 + 10));
     v12 = NtfsCreateScb((__int64)a1, a2, *(_DWORD *)v9, &v18, 0, 0LL, v17);
-    v13 = (__int64)v12;
+    v13 = (_CC_FILE_SIZES *)v12;
     if ( (*((_DWORD *)v12 + 48) & 0x20) == 0 )
     {
       NtfsUpdateScbFromAttribute((__int64)a1, (__int64)v12, v9);
     }
-    NtfsCreateInternalAttributeStream((_DWORD)a1, v13, 0, 0, (__int64)L"&(", 0LL);
+    NtfsCreateInternalAttributeStream(a1, v13, 0, 0, (__int64)L"&(", 0LL);
     v14 = *(unsigned int *)(v9 + 48);
     if ( (unsigned int)v14 > 0x40000 )
     {
@@ -72,7 +72,7 @@ PVOID *__fastcall NtfsMapAttributeValue(_LIST_ENTRY *a1, __int64 a2, PVOID *a3, 
       }
       NtfsRaiseFsLimitationStatusInternal(3, (__int64)a1, a2, *(_QWORD *)(v9 + 48), 201039LL, v15, v16);
     }
-    NtfsMapStream(a1, v13, 0LL, v14, a5, a3);
+    NtfsMapStream(a1, (__int64)v13, 0LL, v14, a5, a3);
     result = (PVOID *)*(unsigned int *)(v9 + 48);
     *a4 = (_DWORD)result;
   }

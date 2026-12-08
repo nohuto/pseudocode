@@ -11,6 +11,6 @@ void __fastcall CHolographicSlate::~CHolographicSlate(CHolographicSlate *this)
 {
   *(_QWORD *)this = &CHolographicSlate::`vftable';
   CHolographicSlate::UnbindWindow(this);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 3);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)this + 3);
   *(_QWORD *)this = &CGlassColorizationResources::`vftable';
 }

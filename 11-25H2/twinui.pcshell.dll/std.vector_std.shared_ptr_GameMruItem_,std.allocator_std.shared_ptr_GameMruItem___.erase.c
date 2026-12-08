@@ -9,15 +9,15 @@
 
 _QWORD *__fastcall std::vector<std::shared_ptr<GameMruItem>>::erase(__int64 a1, _QWORD *a2, __int64 a3)
 {
-  __int64 *v3; // rbp
-  __int64 *i; // rdi
+  HSTRING_HEADER *v3; // rbp
+  HSTRING_HEADER *i; // rdi
   std::_Ref_count_base *v8; // rcx
   _QWORD *result; // rax
 
-  v3 = *(__int64 **)(a1 + 8);
-  for ( i = (__int64 *)(a3 + 16); i != v3; i += 2 )
+  v3 = *(HSTRING_HEADER **)(a1 + 8);
+  for ( i = (HSTRING_HEADER *)(a3 + 16); i != v3; i = (HSTRING_HEADER *)((char *)i + 16) )
   {
-    std::shared_ptr<KBViewInfo>::operator=(i - 2, i);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)((char *)i - 16), i);
   }
   v8 = *(std::_Ref_count_base **)(*(_QWORD *)(a1 + 8) - 8LL);
   if ( v8 )

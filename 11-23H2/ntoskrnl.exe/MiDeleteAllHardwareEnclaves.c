@@ -65,7 +65,7 @@ void MiDeleteAllHardwareEnclaves()
     v6 = (*(unsigned int *)(v4 - 96) | ((unsigned __int64)*(unsigned __int8 *)(v4 - 88) << 32)) << 12;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C69980, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C69980);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C69980);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C69980);
     v7 = CurrentThread->SpecialApcDisable++ == -1;
@@ -101,7 +101,7 @@ void MiDeleteAllHardwareEnclaves()
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C69980, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C69980);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C69980);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140C69980);
   v7 = CurrentThread->SpecialApcDisable++ == -1;

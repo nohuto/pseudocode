@@ -33,7 +33,7 @@ __int64 __fastcall GenerateUserAssocChangeNotification(char *a1)
       v2 = _CreateFileSysBindCtx(v3, 0LL, &pbc);
       if ( v2 >= 0 )
       {
-        v2 = BindCtx_AddObjectParam_4((__int64)pbc, v4, v5);
+        v2 = BindCtx_AddObjectParam_4(pbc, v4, v5);
         if ( v2 >= 0 )
         {
           v2 = SHParseDisplayName(Buffer, pbc, &ppidl, 0, 0LL);

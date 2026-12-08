@@ -68,7 +68,7 @@ LABEL_28:
     }
     goto LABEL_29;
   }
-  v6 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 9, (__int64)v13, 1u);
+  v6 = PktMonClientSetCompProperty(&a1->PktMonComp, 9, (__int64)v13, 1u);
   if ( v6 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -77,10 +77,10 @@ LABEL_28:
       goto LABEL_28;
     }
 LABEL_29:
-    PktMonClientComponentUnregister((__int64 *)&a1->PktMonComp);
+    PktMonClientComponentUnregister(&a1->PktMonComp);
     return v6;
   }
-  v6 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 1, (__int64)&a1->IfIndex, 4u);
+  v6 = PktMonClientSetCompProperty(&a1->PktMonComp, 1, (__int64)&a1->IfIndex, 4u);
   if ( v6 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -90,7 +90,7 @@ LABEL_29:
     }
     goto LABEL_29;
   }
-  v6 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 4, (__int64)&a1->InterfaceGuid, 0x10u);
+  v6 = PktMonClientSetCompProperty(&a1->PktMonComp, 4, (__int64)&a1->InterfaceGuid, 0x10u);
   if ( v6 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -100,7 +100,7 @@ LABEL_29:
     }
     goto LABEL_29;
   }
-  v6 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 5, (__int64)p_MiniportMediaType, 4u);
+  v6 = PktMonClientSetCompProperty(&a1->PktMonComp, 5, (__int64)p_MiniportMediaType, 4u);
   if ( v6 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -116,7 +116,7 @@ LABEL_29:
     Length = IfBlock->ifPhysAddress.Length;
     if ( Length )
     {
-      v6 = PktMonClientSetCompProperty((__int64)&a1->PktMonComp, 6, (__int64)IfBlock->ifPhysAddress.Address, Length);
+      v6 = PktMonClientSetCompProperty(&a1->PktMonComp, 6, (__int64)IfBlock->ifPhysAddress.Address, Length);
     }
     ndisMDereferenceIfBlock(a1, 0x1Bu);
     if ( v6 )

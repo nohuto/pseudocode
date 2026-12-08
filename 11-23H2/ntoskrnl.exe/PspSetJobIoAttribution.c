@@ -77,7 +77,7 @@ __int64 __fastcall PspSetJobIoAttribution(_QWORD *Object, __int64 a2, char a3, u
     }
     goto LABEL_11;
   }
-  if ( PspIsSetJobIoAttribution(Object, a2, 0) )
+  if ( PspIsSetJobIoAttribution((_EJOB *)Object, a2, 0) )
   {
     v12 = 0LL;
     v13 = -1073741637;
@@ -115,7 +115,7 @@ __int64 __fastcall PspSetJobIoAttribution(_QWORD *Object, __int64 a2, char a3, u
         v23[1] = (__int64)Object;
         PspEnumJobsAndProcessesInJobHierarchy(
           Object,
-          (__int64 (__fastcall *)(__int64, __int64))PspSetJobIoAttributionJobPreCallback,
+          PspSetJobIoAttributionJobPreCallback,
           0LL,
           (__int64 (__fastcall *)(_QWORD *, __int64))PspSetJobIoAttributionProcessCallback,
           (__int64)v23,

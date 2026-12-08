@@ -107,7 +107,7 @@ void __fastcall NtfsFillVcbVolumeGuid(__int64 a1)
           }
         }
       }
-      if ( (v4 || v5 || v6) && NtfsAcquireExclusiveVcb(a1, v1, 0) )
+      if ( (v4 || v5 || v6) && NtfsAcquireExclusiveVcb((GUID *)a1, v1, 0) )
       {
         if ( v4 )
         {

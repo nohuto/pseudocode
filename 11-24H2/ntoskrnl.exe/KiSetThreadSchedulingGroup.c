@@ -58,7 +58,12 @@ void __fastcall KiSetThreadSchedulingGroup(__int64 a1, __int64 a2)
       }
       while ( *(_QWORD *)(a1 + 64) );
     }
-    v7 = KiAcquireThreadStateLockForWrite(a1, &v16, (unsigned __int64 *)&v17, &v15, (volatile signed __int64 **)&v14);
+    v7 = KiAcquireThreadStateLockForWrite(
+           (struct _KTHREAD *)a1,
+           &v16,
+           (unsigned __int64 *)&v17,
+           &v15,
+           (volatile signed __int64 **)&v14);
     *(_QWORD *)(a1 + 104) = a2;
     LOBYTE(v8) = v7;
     _interlockedbittestandset((volatile signed __int32 *)a1, 0x12u);

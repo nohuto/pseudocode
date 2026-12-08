@@ -18,5 +18,5 @@ void __fastcall CFilePropSheetPage::_FreeDlgDependentInfo(CFilePropSheetPage *th
   {
     ReplaceDlgIcon(*((HWND *)this + 2), 13108, 0LL);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 181);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 181);
 }

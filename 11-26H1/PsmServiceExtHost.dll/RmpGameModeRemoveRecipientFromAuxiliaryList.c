@@ -12,6 +12,6 @@ void __fastcall RmpGameModeRemoveRecipientFromAuxiliaryList(struct _RM_GAME_MODE
 {
   struct _RM_GAME_MODE_RECIPIENT_PROCESS *v1; // r8
 
-  CempListEntryRemoveAndClear((_QWORD *)a1 + 7);
+  CempListEntryRemoveAndClear((_LIST_ENTRY *)((char *)a1 + 56));
   RmpGameModeDereferenceRecipientProcess(v1);
 }

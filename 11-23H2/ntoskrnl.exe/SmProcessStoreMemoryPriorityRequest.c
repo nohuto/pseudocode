@@ -18,7 +18,7 @@ __int64 __fastcall SmProcessStoreMemoryPriorityRequest(unsigned __int64 a1, int 
 {
   _KPROCESS *v4; // rdi
   int v5; // esi
-  __int64 v6; // rcx
+  unsigned __int64 v6; // rcx
   NTSTATUS v7; // ebx
   __int64 ProcessPartition; // r14
   __int64 v10; // rcx

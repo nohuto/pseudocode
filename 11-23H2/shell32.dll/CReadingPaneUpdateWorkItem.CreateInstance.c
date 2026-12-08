@@ -45,7 +45,7 @@ __int64 __fastcall CReadingPaneUpdateWorkItem::CreateInstance(
     v8 = (struct IUnknown *)*((_QWORD *)a1 + 2);
     Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)&v5[8]);
     v6 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-           (__int64 *)&v5[8],
+           v5 + 8,
            &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
            &v8,
            &v9);

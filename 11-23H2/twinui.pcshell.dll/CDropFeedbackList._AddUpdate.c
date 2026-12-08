@@ -25,8 +25,8 @@ __int64 __fastcall CDropFeedbackList::_AddUpdate(CDropFeedbackList *this, struct
   __int64 v10; // rbx
   __int64 v11; // rdx
   int v12; // r8d
-  __int64 *v13; // rdx
-  struct IDropFeedbackItem *v15; // [rsp+50h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR *v13; // rdx
+  _EVENT_DATA_DESCRIPTOR v15; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *((_QWORD *)this + 3);
   v3 = (__int64 *)((char *)this + 16);
@@ -35,8 +35,8 @@ __int64 __fastcall CDropFeedbackList::_AddUpdate(CDropFeedbackList *this, struct
   {
     if ( i >= v2 )
     {
-      v15 = a2;
-      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v15);
+      v15.Ptr = (ULONGLONG)a2;
+      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v15);
       v11 = v3[1];
       v12 = 0;
       if ( v11 != v3[3]
@@ -46,14 +46,14 @@ __int64 __fastcall CDropFeedbackList::_AddUpdate(CDropFeedbackList *this, struct
                     0LL),
             v12 >= 0) )
       {
-        v13 = (__int64 *)(*v3 + 8 * v3[1]++);
+        v13 = (_EVENT_DATA_DESCRIPTOR *)(*v3 + 8 * v3[1]++);
         if ( v13 )
         {
-          *v13 = 0LL;
-          if ( v13 != (__int64 *)&v15 )
+          v13->Ptr = 0LL;
+          if ( v13 != &v15 )
           {
-            *v13 = (__int64)a2;
-            v15 = 0LL;
+            v13->Ptr = (ULONGLONG)a2;
+            v15.Ptr = 0LL;
           }
         }
       }
@@ -76,9 +76,9 @@ __int64 __fastcall CDropFeedbackList::_AddUpdate(CDropFeedbackList *this, struct
   {
     return v4;
   }
-  v15 = a2;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v15);
-  v15 = *(struct IDropFeedbackItem **)(v10 + 8 * i);
+  v15.Ptr = (ULONGLONG)a2;
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v15);
+  v15.Ptr = *(_QWORD *)(v10 + 8 * i);
   *(_QWORD *)(v10 + 8 * i) = a2;
 LABEL_14:
   Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v15);

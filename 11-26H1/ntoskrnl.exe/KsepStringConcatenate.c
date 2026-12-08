@@ -11,14 +11,14 @@
  *     RtlAssert
  */
 
-__int64 __fastcall KsepStringConcatenate(__int64 a1, _WORD *a2, _WORD *a3, int a4)
+__int64 __fastcall KsepStringConcatenate(UNICODE_STRING *a1, _WORD *a2, _WORD *a3, int a4)
 {
   __int64 v8; // rbx
   __int64 v9; // rdi
   __int64 v10; // r13
   __int64 v11; // r14
   SIZE_T v12; // rcx
-  PVOID Paged; // rax
+  wchar_t *Paged; // rax
   __int64 v15; // rbp
   size_t v16; // rbx
   __int16 v17; // bp
@@ -57,7 +57,7 @@ __int64 __fastcall KsepStringConcatenate(__int64 a1, _WORD *a2, _WORD *a3, int a
     }
   }
   v8 = -1LL;
-  *(_OWORD *)a1 = 0LL;
+  *a1 = 0LL;
   v9 = -1LL;
   do
   {
@@ -76,23 +76,23 @@ __int64 __fastcall KsepStringConcatenate(__int64 a1, _WORD *a2, _WORD *a3, int a
   {
     return 2147483653LL;
   }
-  Paged = KsepPoolAllocatePaged(v12);
+  Paged = (wchar_t *)KsepPoolAllocatePaged(v12);
   if ( !Paged )
   {
     return 3221225495LL;
   }
   v15 = 2 * v9;
-  *(_QWORD *)(a1 + 8) = Paged;
+  a1->Buffer = Paged;
   v16 = 2 * v8;
   memmove(Paged, a2, 2 * v9);
   if ( a4 )
   {
-    *(_WORD *)(*(_QWORD *)(a1 + 8) + 2 * v9) = 92;
+    a1->Buffer[v9] = 92;
   }
-  memmove((void *)(*(_QWORD *)(a1 + 8) + 2 * ((unsigned __int64)(v11 + v15) >> 1)), a3, v16);
+  memmove(&a1->Buffer[(unsigned __int64)(v11 + v15) >> 1], a3, v16);
   v17 = v16 + v15;
-  *(_WORD *)(*(_QWORD *)(a1 + 8) + 2 * ((unsigned __int64)(v11 + 2 * v10) >> 1)) = 0;
-  *(_WORD *)a1 = (a4 != 0 ? 2 : 0) + v17;
-  *(_WORD *)(a1 + 2) = (a4 != 0 ? 4 : 2) + v17;
+  a1->Buffer[(unsigned __int64)(v11 + 2 * v10) >> 1] = 0;
+  a1->Length = (a4 != 0 ? 2 : 0) + v17;
+  a1->MaximumLength = (a4 != 0 ? 4 : 2) + v17;
   return 0LL;
 }

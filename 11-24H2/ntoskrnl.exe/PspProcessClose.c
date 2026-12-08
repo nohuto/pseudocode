@@ -27,7 +27,7 @@ void __fastcall PspProcessClose(__int64 a1, __int64 a2, __int64 a3, unsigned __i
   {
     CurrentThread = KeGetCurrentThread();
     v6 = 0x2000000;
-    PspLockProcessExclusive(a2, (__int64)CurrentThread);
+    PspLockProcessExclusive(a2, CurrentThread);
     if ( !*(_DWORD *)(a2 + 896) )
     {
       _m_prefetchw((const void *)(a2 + 500));

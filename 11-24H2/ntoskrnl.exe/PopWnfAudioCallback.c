@@ -75,7 +75,7 @@ __int64 __fastcall PopWnfAudioCallback(__int64 a1)
           PopPowerRequestStatsNotifyScenarioStateChange(0, v5);
         }
         PopPowerRequestHandleExecutionEnablementUpdate();
-        PopReleaseRwLock(&PopPowerRequestLock);
+        PopReleaseRwLock((UNICODE_STRING *)&PopPowerRequestLock);
         PopReleasePolicyLock();
       }
     }

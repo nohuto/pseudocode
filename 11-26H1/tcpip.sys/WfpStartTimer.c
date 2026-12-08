@@ -54,7 +54,7 @@ __int64 __fastcall WfpStartTimer(__int64 a1, unsigned int a2, _LIST_ENTRY *a3, P
     if ( !v10 )
     {
       KeInitializeTimer(v11);
-      KeInitializeDpc((PRKDPC)&v11[1], WfpKernelModeTimerInternalCallback, v11);
+      KeInitializeDpc((PRKDPC)&v11[1], (PKDEFERRED_ROUTINE)WfpKernelModeTimerInternalCallback, v11);
     }
     if ( a2 <= 1 )
     {

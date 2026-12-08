@@ -545,7 +545,7 @@ LABEL_138:
     v19 = v68;
     do
     {
-      v48 = NtfsIterateMft(a1, v68, (_QWORD *)((char *)&v61[6] + 4), 1, NtfsQueryFileLayoutWorker, (__int64)v61);
+      v48 = NtfsIterateMft(a1, v68, (_LIST_ENTRY *)((char *)&v61[6] + 4), 1, NtfsQueryFileLayoutWorker, (__int64)v61);
       v57 = v48;
       if ( v48 == -1073741267 )
       {

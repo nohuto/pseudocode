@@ -18,7 +18,7 @@ void __fastcall NvmeAdapterWaitForOutstandingIoComplete(__int64 DeviceObject, PV
 
   v3 = 1000;
   v4 = 0;
-  NvmeAdapter = GetNvmeAdapter(DeviceObject);
+  NvmeAdapter = GetNvmeAdapter((_DEVICE_OBJECT *)DeviceObject);
   v6 = 1000000 * *(unsigned __int8 *)(*((_QWORD *)NvmeAdapter + 20) + 112LL);
   while ( NvmeAdapterIsOutstandingRequest((__int64)NvmeAdapter) )
   {

@@ -111,10 +111,10 @@ __int64 __fastcall xxxInterSendMsgEx(
   int v67; // edx
   int v68; // r8d
   __int64 v69; // rax
-  struct tagTHREADINFO *v70; // rax
+  _SLIST_HEADER *v70; // rax
   _SLIST_HEADER *v71; // r8
   char *v72; // rcx
-  struct tagTHREADINFO **v73; // rdx
+  _SLIST_HEADER **v73; // rdx
   __int64 v74; // rcx
   __int64 v75; // rax
   int v76; // ebx
@@ -127,7 +127,7 @@ __int64 __fastcall xxxInterSendMsgEx(
   int v83; // eax
   __int64 v84; // rdx
   int v85; // r13d
-  BOOL v86; // r12d
+  _BOOL8 v86; // r12
   int v87; // ecx
   int v88; // ecx
   _QWORD *v89; // r14
@@ -907,15 +907,15 @@ LABEL_223:
   {
     *(_DWORD *)(v34 + 84) |= 0x10000u;
   }
-  v70 = (struct tagTHREADINFO *)(v34 + 16);
+  v70 = (_SLIST_HEADER *)(v34 + 16);
   v71 = a6;
   v72 = (char *)&a6[35].HeaderX64 + 8;
-  v73 = (struct tagTHREADINFO **)a6[36].Alignment;
-  if ( *v73 != (struct tagTHREADINFO *)((char *)&a6[35].HeaderX64 + 8) )
+  v73 = (_SLIST_HEADER **)a6[36].Alignment;
+  if ( *v73 != (_SLIST_HEADER *)((char *)&a6[35].HeaderX64 + 8) )
   {
     goto LABEL_329;
   }
-  *(_QWORD *)v70 = v72;
+  v70->Alignment = (ULONGLONG)v72;
   *(_QWORD *)(v34 + 24) = v73;
   *v73 = v70;
   *((_QWORD *)v72 + 1) = v70;

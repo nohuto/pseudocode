@@ -11,7 +11,5 @@ NTSTATUS __stdcall IoAttachDeviceToDeviceStackSafe(
         PDEVICE_OBJECT TargetDevice,
         PDEVICE_OBJECT *AttachedToDeviceObject)
 {
-  return IopAttachDeviceToDeviceStackSafe((__int64)SourceDevice, TargetDevice, AttachedToDeviceObject) == 0LL
-       ? 0xC000000E
-       : 0;
+  return IopAttachDeviceToDeviceStackSafe(SourceDevice, TargetDevice, AttachedToDeviceObject) == 0LL ? 0xC000000E : 0;
 }

@@ -17,7 +17,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
         char a3,
         unsigned int a4,
         unsigned int *a5,
-        __int64 a6,
+        PTOKEN_PRIVILEGES a6,
         int *a7,
         _DWORD *a8,
         _BYTE *a9)
@@ -25,20 +25,20 @@ NTSTATUS __fastcall SepAdjustPrivileges(
   BOOL v9; // r13d
   int v11; // r14d
   NTSTATUS result; // eax
-  int v14; // r15d
+  NTSTATUS v14; // r15d
   unsigned int i; // edi
   bool v16; // cf
-  int v17; // r14d
+  ULONG v17; // r14d
   __int64 v18; // rcx
   __int64 v19; // rcx
   bool v21; // r15
   __int64 v22; // r9
   __int64 v23; // r8
   __int64 v24; // rdx
-  char v25; // di
+  char LowPart; // di
   __int64 v26; // r11
   unsigned int v27; // eax
-  int v28; // r10d
+  ULONG v28; // r10d
   unsigned int v29; // r8d
   int v30; // eax
   __int64 v31; // r8
@@ -47,8 +47,8 @@ NTSTATUS __fastcall SepAdjustPrivileges(
   __int64 v34; // rax
   __int64 v35; // rcx
   BOOLEAN Dominates[8]; // [rsp+38h] [rbp-D0h] BYREF
-  __int64 v37; // [rsp+40h] [rbp-C8h] BYREF
-  int v38; // [rsp+48h] [rbp-C0h]
+  LUID v37; // [rsp+40h] [rbp-C8h] BYREF
+  ULONG v38; // [rsp+48h] [rbp-C0h]
   unsigned int v39; // [rsp+50h] [rbp-B8h]
   unsigned int v40; // [rsp+54h] [rbp-B4h] BYREF
   BOOL v41; // [rsp+58h] [rbp-B0h]
@@ -79,7 +79,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
   memset(v48, 0, sizeof(v48));
   *a8 = 0;
   *a9 = 0;
-  SepCopyTokenIntegrity(a1, (__int64)&Sid1[1]);
+  SepCopyTokenIntegrity(a1, (_SID_AND_ATTRIBUTES *)&Sid1[1]);
   result = RtlSidDominates((PSID)Sid1[1], SeHighMandatorySid, &Dominates[1]);
   LODWORD(v43) = result;
   v14 = result;
@@ -109,14 +109,14 @@ NTSTATUS __fastcall SepAdjustPrivileges(
           v16 = ((1LL << i) & *(_QWORD *)(a1 + 80)) != 0;
           v43 = (int)i;
           v17 = v16 + 2;
-          v37 = (int)i;
+          v37 = (LUID)(int)i;
           v38 = v17;
           SepTryAddUniqueAuditPrivilege((__int64)v47, &v40, &v37);
           if ( a6 )
           {
-            v18 = 3LL * (unsigned int)*a8;
-            *(_QWORD *)(a6 + 4 * v18 + 4) = v37;
-            *(_DWORD *)(a6 + 4 * v18 + 12) = v17;
+            v18 = (unsigned int)*a8;
+            a6->Privileges[v18].Luid = v37;
+            a6->Privileges[v18].Attributes = v17;
           }
           v19 = *(_QWORD *)(a1 + 72);
           _bittestandreset64(&v19, i);
@@ -143,9 +143,9 @@ NTSTATUS __fastcall SepAdjustPrivileges(
     }
     ++v39;
     v24 = *(_QWORD *)(a1 + 72);
-    v37 = *(_QWORD *)a5;
-    v25 = v37;
-    v26 = 1LL << v37;
+    v37 = *(LUID *)a5;
+    LowPart = v37.LowPart;
+    v26 = 1LL << SLOBYTE(v37.LowPart);
     v27 = a5[2];
     v28 = ((v24 & v26) != 0 ? 2 : 0) | ((v26 & *(_QWORD *)(a1 + 80)) != 0);
     v38 = v28;
@@ -153,9 +153,9 @@ NTSTATUS __fastcall SepAdjustPrivileges(
     {
       if ( Dominates[0] )
       {
-        *(_QWORD *)(a1 + 72) = v24 & ~(1LL << v37);
+        *(_QWORD *)(a1 + 72) = v24 & ~(1LL << SLOBYTE(v37.LowPart));
         *(_DWORD *)(a1 + 200) |= 0x800u;
-        *(_QWORD *)(a1 + 64) = v22 & ~(1LL << v25);
+        *(_QWORD *)(a1 + 64) = v22 & ~(1LL << LowPart);
       }
     }
     else
@@ -173,9 +173,9 @@ NTSTATUS __fastcall SepAdjustPrivileges(
         }
         if ( a6 )
         {
-          v32 = 3LL * (unsigned int)*a8;
-          *(_QWORD *)(a6 + 4 * v32 + 4) = v37;
-          *(_DWORD *)(a6 + 4 * v32 + 12) = v28;
+          v32 = (unsigned int)*a8;
+          a6->Privileges[v32].Luid = v37;
+          a6->Privileges[v32].Attributes = v28;
           v24 = *(_QWORD *)(a1 + 72);
         }
         if ( Dominates[1] )
@@ -191,7 +191,7 @@ NTSTATUS __fastcall SepAdjustPrivileges(
             goto LABEL_46;
           }
 LABEL_44:
-          v24 |= 1LL << v25;
+          v24 |= 1LL << LowPart;
           *(_QWORD *)(a1 + 72) = v24;
         }
         else if ( v21 )
@@ -222,12 +222,12 @@ LABEL_48:
         {
           if ( a6 )
           {
-            v35 = 3LL * (unsigned int)*a8;
-            *(_QWORD *)(a6 + 4 * v35 + 4) = v37;
-            *(_DWORD *)(a6 + 4 * v35 + 12) = v28;
+            v35 = (unsigned int)*a8;
+            a6->Privileges[v35].Luid = v37;
+            a6->Privileges[v35].Attributes = v28;
           }
           SepTryAddUniqueAuditPrivilege((__int64)v47, &v40, &v37);
-          *(_QWORD *)(a1 + 72) &= ~(1LL << v25);
+          *(_QWORD *)(a1 + 72) &= ~(1LL << LowPart);
         }
         goto LABEL_48;
       }
@@ -240,7 +240,7 @@ LABEL_21:
   v14 = v43;
   if ( v39 < v42 || v11 )
   {
-    v14 = 262;
+    v14 = STATUS_NOT_ALL_ASSIGNED;
   }
 LABEL_25:
   if ( *a8 && Dominates[0] )

@@ -35,7 +35,7 @@ __int64 __fastcall LdrpGetFileSizeFromLoadAsDataTable(__int64 a1)
   }
   else
   {
-    RtlpEnterCriticalSectionContended((unsigned __int64)&LoadAsDataCrits);
+    RtlpEnterCriticalSectionContended(&LoadAsDataCrits);
   }
   v3 = LoadAsDataTableCount;
   if ( LoadAsDataTableCount )

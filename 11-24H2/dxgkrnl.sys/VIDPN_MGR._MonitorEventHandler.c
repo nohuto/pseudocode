@@ -285,7 +285,7 @@ LABEL_49:
     v9 = v29;
     goto LABEL_80;
   }
-  WdLogSingleEntry0(2LL);
+  WdLogSingleEntry0(2LL, a2, a3);
   WdLogGlobalForLineNumber = 6185;
   v9 = -1071775742;
 LABEL_81:

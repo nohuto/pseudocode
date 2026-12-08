@@ -10,7 +10,7 @@
  *     WfpReportSysErrorAsNtStatus
  */
 
-__int64 __fastcall IdpGetArrivalIfLuid(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall IdpGetArrivalIfLuid(NET_BUFFER_LIST *a1, __int64 a2, _QWORD *a3)
 {
   __int64 v3; // rax
   int v5; // r8d
@@ -19,7 +19,7 @@ __int64 __fastcall IdpGetArrivalIfLuid(__int64 a1, __int64 a2, _QWORD *a3)
   __int64 v8; // rax
 
   v3 = *(_QWORD *)(a2 + 8);
-  v5 = *(_DWORD *)(a1 + 272);
+  v5 = (int)a1->NetBufferListInfo[16];
   v6 = 0LL;
   if ( !v5 || v5 == *(_DWORD *)(v3 + 88) )
   {

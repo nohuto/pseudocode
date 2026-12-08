@@ -3301,7 +3301,7 @@ void __stdcall ExFreePoolWithTag(PVOID P, ULONG Tag)
   __int128 v194; // [rsp+90h] [rbp-11h]
   __int128 v195; // [rsp+A0h] [rbp-1h] BYREF
   __int128 v196; // [rsp+B0h] [rbp+Fh]
-  _UNKNOWN *retaddr; // [rsp+100h] [rbp+5Fh]
+  __int64 retaddr; // [rsp+100h] [rbp+5Fh]
   PVOID v198; // [rsp+108h] [rbp+67h] BYREF
   __int64 v199; // [rsp+118h] [rbp+77h] BYREF
   char v200; // [rsp+120h] [rbp+7Fh] BYREF
@@ -3337,7 +3337,7 @@ LABEL_5:
   }
   v195 = 0LL;
   v196 = 0LL;
-  RtlpHpVaMgrCtxQuery((__int64)&unk_140E68758, v2, (__int64)&v195);
+  RtlpHpVaMgrCtxQuery((__int64)dword_140E68758, v2, (__int64)&v195);
   v6 = *(_QWORD *)v196;
 LABEL_6:
   v199 = v6;
@@ -3347,7 +3347,7 @@ LABEL_6:
   }
   if ( ExpSpecialAllocations )
   {
-    for ( i = &qword_140EEF040; (__int64)i < (__int64)qword_140EEF060; ++i )
+    for ( i = qword_140EEF040; (__int64)i < (__int64)qword_140EEF060; ++i )
     {
       if ( v6 == *i )
       {
@@ -3588,7 +3588,7 @@ LABEL_108:
               }
               if ( ObpTraceFlags )
               {
-                ObpPushStackInfo((_DWORD)v100 - 48);
+                ObpPushStackInfo((LIST_ENTRY *)&v100[-1].ExtendedFeatureDisableMask, 0, 1u, v97);
               }
               v114 = _InterlockedExchangeAdd64(
                        (volatile signed __int64 *)&v100[-1].ExtendedFeatureDisableMask,
@@ -3610,7 +3610,7 @@ LABEL_108:
                 {
                   KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)v100, 4uLL, v116);
                 }
-                ObpDeferObjectDeletion((signed __int64)&v100[-1].ExtendedFeatureDisableMask);
+                ObpDeferObjectDeletion((LIST_ENTRY *)&v100[-1].ExtendedFeatureDisableMask);
               }
             }
           }
@@ -3841,7 +3841,7 @@ LABEL_122:
       }
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v117 - 48);
+        ObpPushStackInfo((LIST_ENTRY *)(v117 - 48), 0, 1u, v11);
       }
       v144 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v117 - 48), 0xFFFFFFFFFFFFFFFFuLL);
       v115 = v144 <= 1;
@@ -3861,7 +3861,7 @@ LABEL_122:
         {
           KeBugCheckEx(0x18u, 0LL, v117, 4uLL, BugCheckParameter4);
         }
-        ObpDeferObjectDeletion(v117 - 48);
+        ObpDeferObjectDeletion((LIST_ENTRY *)(v117 - 48));
       }
     }
     v18 = BugCheckParameter3;
@@ -4241,7 +4241,7 @@ LABEL_59:
               *((_BYTE *)v47 + v60 + 92) = 1;
               if ( !(BYTE1(**(_QWORD **)(*v47 + 56)) == 1 ? ExpHpGCScheduledNonPaged : ExpHpGCScheduledPaged) )
               {
-                RtlpHpEnvCompactionSchedule(*(_QWORD *)(*v47 + 56));
+                RtlpHpEnvCompactionSchedule(*(_QWORD **)(*v47 + 56));
               }
             }
             if ( BYTE2(BugCheckParameter3_4) == 1 )

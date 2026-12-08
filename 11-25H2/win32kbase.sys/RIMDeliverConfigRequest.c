@@ -27,30 +27,28 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
   __int64 v8; // r9
   char v9; // r14
   __int64 v10; // rdx
-  __int64 v11; // r8
-  char v12; // r15
+  char v11; // r15
   __int64 UserSessionState; // rax
-  ULONG v14; // r15d
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  unsigned __int32 v17; // eax
-  char v18; // bl
+  ULONG v13; // r15d
+  __int64 v14; // rdx
+  __int64 v15; // r8
+  unsigned __int32 v16; // eax
+  char v17; // bl
   PKEVENT NotificationEvent; // r14
-  __int64 v20; // rdx
-  __int64 v21; // r8
-  char v22; // di
-  __int64 v23; // rax
+  __int64 v19; // rdx
+  char v20; // di
+  __int64 v21; // rax
   LARGE_INTEGER PerformanceCounter; // rax
-  int v25; // edx
-  __int64 v26; // rcx
-  __int64 v27; // r8
-  __int64 v28; // r9
-  char v29; // bl
-  char v30; // bl
+  int v23; // edx
+  __int64 v24; // rcx
+  __int64 v25; // r8
+  __int64 v26; // r9
+  char v27; // bl
+  char v28; // bl
+  char v29; // di
+  __int64 v30; // rax
   char v31; // di
   __int64 v32; // rax
-  char v33; // di
-  __int64 v34; // rax
   PHIDP_VALUE_CAPS ValueCaps; // [rsp+20h] [rbp-E0h]
   PUSHORT ValueCapsLength; // [rsp+28h] [rbp-D8h]
   _HIDP_PREPARSED_DATA *ValueCapsLengtha; // [rsp+28h] [rbp-D8h]
@@ -65,15 +63,15 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
   USHORT UsageList[4]; // [rsp+88h] [rbp-78h] BYREF
   HANDLE FileHandle; // [rsp+90h] [rbp-70h] BYREF
   LARGE_INTEGER Timeout; // [rsp+98h] [rbp-68h] BYREF
-  const WCHAR *v50; // [rsp+A0h] [rbp-60h] BYREF
-  _QWORD v51[3]; // [rsp+A8h] [rbp-58h] BYREF
-  unsigned int v52; // [rsp+C0h] [rbp-40h]
-  int *v53; // [rsp+C8h] [rbp-38h]
-  _HIDP_VALUE_CAPS v54; // [rsp+D0h] [rbp-30h] BYREF
+  const WCHAR *v48; // [rsp+A0h] [rbp-60h] BYREF
+  _QWORD v49[3]; // [rsp+A8h] [rbp-58h] BYREF
+  unsigned int v50; // [rsp+C0h] [rbp-40h]
+  int *v51; // [rsp+C8h] [rbp-38h]
+  _HIDP_VALUE_CAPS v52; // [rsp+D0h] [rbp-30h] BYREF
   _HIDP_BUTTON_CAPS ButtonCaps; // [rsp+120h] [rbp+20h] BYREF
 
   UsageValue[0] = a4;
-  memset(&v54, 0, sizeof(v54));
+  memset(&v52, 0, sizeof(v52));
   memset(&ButtonCaps, 0, sizeof(ButtonCaps));
   v9 = 1;
   ButtonCapsLength = 1;
@@ -94,14 +92,14 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
   {
     v9 = 0;
   }
-  v12 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+  v11 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v10, v11);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v10);
     WPP_RECORDER_AND_TRACE_SF_qDDdd(
       WPP_GLOBAL_Control->Logger,
       v9,
-      v12,
+      v11,
       *(void **)(UserSessionState + 20520),
       (__int64)ValueCaps,
       (__int64)ValueCapsLength,
@@ -112,26 +110,26 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
   PreparsedDataa = *(_HIDP_PREPARSED_DATA **)(a2 + 16);
   if ( a3 == 82 )
   {
-    v14 = UsageValue[0];
-    SpecificValueCaps = HidP_GetSpecificValueCaps(HidP_Feature, 0xDu, 0, 0x52u, &v54, &ButtonCapsLength, PreparsedDataa);
-    v16 = (unsigned int)SpecificValueCaps;
+    v13 = UsageValue[0];
+    SpecificValueCaps = HidP_GetSpecificValueCaps(HidP_Feature, 0xDu, 0, 0x52u, &v52, &ButtonCapsLength, PreparsedDataa);
+    v15 = (unsigned int)SpecificValueCaps;
     if ( SpecificValueCaps != 1114112 )
     {
       goto LABEL_20;
     }
-    **(_BYTE **)(a2 + 32) = v54.ReportID;
-    v17 = HidP_SetUsageValue(
+    **(_BYTE **)(a2 + 32) = v52.ReportID;
+    v16 = HidP_SetUsageValue(
             HidP_Feature,
             0xDu,
             0,
             0x52u,
-            v14,
+            v13,
             *(PHIDP_PREPARSED_DATA *)(a2 + 16),
             *(PCHAR *)(a2 + 32),
             *(unsigned __int16 *)(a2 + 48));
     goto LABEL_15;
   }
-  v14 = UsageValue[0];
+  v13 = UsageValue[0];
   SpecificValueCaps = HidP_GetSpecificButtonCaps(
                         HidP_Feature,
                         0xDu,
@@ -140,18 +138,18 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
                         &ButtonCaps,
                         &ButtonCapsLength,
                         PreparsedDataa);
-  v16 = (unsigned int)SpecificValueCaps;
+  v15 = (unsigned int)SpecificValueCaps;
   if ( SpecificValueCaps == 1114112 )
   {
     **(_BYTE **)(a2 + 32) = ButtonCaps.ReportID;
-    if ( v14 )
+    if ( v13 )
     {
       ReportLengtha = *(unsigned __int16 *)(a2 + 48);
       PreparsedDatab = *(CHAR **)(a2 + 32);
       ValueCapsLengtha = *(_HIDP_PREPARSED_DATA **)(a2 + 16);
       UsageValue[0] = 2;
       *(_DWORD *)UsageList = 5767255;
-      v17 = HidP_SetUsages(
+      v16 = HidP_SetUsages(
               HidP_Feature,
               0xDu,
               0,
@@ -161,33 +159,33 @@ __int64 __fastcall RIMDeliverConfigRequest(struct RIMDEV *a1, __int64 a2, __int1
               PreparsedDatab,
               ReportLengtha);
 LABEL_15:
-      v16 = v17;
-      SpecificValueCaps = v17;
+      v15 = v16;
+      SpecificValueCaps = v16;
       goto LABEL_20;
     }
-    v16 = (unsigned int)SpecificValueCaps;
+    v15 = (unsigned int)SpecificValueCaps;
   }
 LABEL_20:
-  if ( (_DWORD)v16 == 1114112 )
+  if ( (_DWORD)v15 == 1114112 )
   {
-    v18 = 0;
+    v17 = 0;
     *(_QWORD *)UsageValue = 0LL;
     Timeout.QuadPart = 0LL;
     FileHandle = 0LL;
     *(_QWORD *)UsageList = 0LL;
     SpecificValueCaps = RIMGetDeviceObjectPointer(
                           (UNICODE_STRING *)a1 + 12,
+                          v14,
                           v15,
-                          v16,
                           &FileHandle,
                           (PVOID *)UsageValue,
                           (PDEVICE_OBJECT *)&Timeout);
-    v16 = (unsigned int)SpecificValueCaps;
+    LODWORD(v15) = SpecificValueCaps;
     if ( SpecificValueCaps >= 0 )
     {
       NotificationEvent = IoCreateNotificationEvent(0LL, (PHANDLE)UsageList);
       RimTelemetryScopedIoctlObserver::RimTelemetryScopedIoctlObserver(
-        (RimTelemetryScopedIoctlObserver *)v51,
+        (RimTelemetryScopedIoctlObserver *)v49,
         "DeliverConfigRequest",
         a1,
         &SpecificValueCaps,
@@ -211,17 +209,17 @@ LABEL_20:
           if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             && (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
           {
-            v18 = WPP_GLOBAL_Control->Level >= 4u;
+            v17 = WPP_GLOBAL_Control->Level >= 4u;
           }
-          v22 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-          if ( v18 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          v20 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+          if ( v17 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            v23 = W32GetUserSessionState(WPP_GLOBAL_Control, v20, v21);
+            v21 = W32GetUserSessionState(WPP_GLOBAL_Control, v19);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
-              v18,
-              v22,
-              *(void **)(v23 + 20520),
+              v17,
+              v20,
+              *(void **)(v21 + 20520),
               4u,
               1u,
               0x42u,
@@ -239,76 +237,76 @@ LABEL_20:
       ZwClose(*(HANDLE *)UsageList);
       PerformanceCounter = KeQueryPerformanceCounter(0LL);
       RimTelemetry::LogBlockingIoControlRequest(
-        (const char *)v51[2],
-        (struct RIMDEV *const)v51[1],
-        (unsigned __int64)(1000 * (PerformanceCounter.QuadPart - v51[0])) / gliQpcFreq.QuadPart,
-        *v53,
-        v52);
-      v16 = (unsigned int)SpecificValueCaps;
+        (const char *)v49[2],
+        (struct RIMDEV *const)v49[1],
+        (unsigned __int64)(1000 * (PerformanceCounter.QuadPart - v49[0])) / gliQpcFreq.QuadPart,
+        *v51,
+        v50);
+      LODWORD(v15) = SpecificValueCaps;
     }
   }
   else if ( (unsigned __int16)(a3 - 87) <= 1u )
   {
-    v30 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v28 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
        && WPP_GLOBAL_Control->Level >= 4u;
-    v31 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v30 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v29 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v28 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v32 = W32GetUserSessionState(WPP_GLOBAL_Control, v15, v16);
+      v30 = W32GetUserSessionState(WPP_GLOBAL_Control, v14);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v30,
-        v31,
-        *(void **)(v32 + 20520),
+        v28,
+        v29,
+        *(void **)(v30 + 20520),
         4u,
         1u,
         0x43u,
         (GUID *)&WPP_d6a2dd327b813527c1da8c39f5555e3e_Traceguids);
     }
-    v16 = 0LL;
+    LODWORD(v15) = 0;
     SpecificValueCaps = 0;
   }
-  if ( (int)v16 < 0 )
+  if ( (int)v15 < 0 )
   {
     if ( (unsigned int)dword_1402ADEC8 > 5 && tlgKeywordOn((__int64)&dword_1402ADEC8, 0x400000000000LL) )
     {
-      v25 = *((_DWORD *)a1 + 12);
+      v23 = *((_DWORD *)a1 + 12);
       Timeout = *(LARGE_INTEGER *)((char *)a1 + 200);
-      *(_DWORD *)UsageList = v16;
-      LODWORD(FileHandle) = v14;
+      *(_DWORD *)UsageList = v15;
+      LODWORD(FileHandle) = v13;
       LOWORD(UsageValue[0]) = a3;
-      v50 = RimDeviceTypeToRimInputTypeString((__int64)a1, v25);
+      v48 = RimDeviceTypeToRimInputTypeString((__int64)a1, v23);
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v26,
+        v24,
         byte_1402889B5,
-        v27,
-        v28,
-        &v50,
+        v25,
+        v26,
+        &v48,
         (const WCHAR **)&Timeout,
         (__int64)UsageValue,
         (__int64)&FileHandle,
         (__int64)UsageList);
-      v16 = (unsigned int)SpecificValueCaps;
+      LODWORD(v15) = SpecificValueCaps;
     }
-    v29 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v27 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
        && WPP_GLOBAL_Control->Level >= 2u;
-    v33 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-    if ( v29 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v31 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+    if ( v27 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v34 = W32GetUserSessionState(WPP_GLOBAL_Control, v15, v16);
+      v32 = W32GetUserSessionState(WPP_GLOBAL_Control, v14);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v29,
-        v33,
-        *(void **)(v34 + 20520),
+        v27,
+        v31,
+        *(void **)(v32 + 20520),
         2u,
         1u,
         0x44u,
         (GUID *)&WPP_d6a2dd327b813527c1da8c39f5555e3e_Traceguids);
-      LODWORD(v16) = SpecificValueCaps;
+      LODWORD(v15) = SpecificValueCaps;
     }
   }
-  return (unsigned int)v16;
+  return (unsigned int)v15;
 }

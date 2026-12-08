@@ -16,7 +16,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Udwm::Transitions::implementation
   __int64 v3; // rdx
   __int64 *v4; // rax
   __int64 result; // rax
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v6; // [rsp+30h] [rbp+8h] BYREF
 
   winrt::impl::clear_abi<void>(a2);
   try
@@ -25,7 +25,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Udwm::Transitions::implementation
            (v3 - 16) & -(__int64)(v3 != 0),
            &v6);
     *a2 = winrt::impl::detach_from<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper>(v4);
-    if ( v6 )
+    if ( v6.lpVtbl )
     {
       winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v6);
     }
@@ -33,7 +33,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Udwm::Transitions::implementation
   }
   catch ( ... )
   {
-    return *(unsigned int *)winrt::to_hresult(&v6);
+    return (unsigned int)*winrt::to_hresult(&v6);
   }
   return result;
 }

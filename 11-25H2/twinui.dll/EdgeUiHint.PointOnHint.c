@@ -21,7 +21,7 @@ bool __fastcall EdgeUiHint::PointOnHint(EdgeUiHint *this, POINT a2, __int64 a3, 
   HRESULT Service; // eax
   wil::details::in1diag3 *v11; // rcx
   __int64 v12; // rdx
-  float v13; // xmm0_4
+  int v13; // r8d
   int nNumerator; // [rsp+20h] [rbp-60h] BYREF
   __int64 v16; // [rsp+28h] [rbp-58h] BYREF
   _DWORD v17[4]; // [rsp+30h] [rbp-50h] BYREF
@@ -101,7 +101,7 @@ LABEL_15:
   }
   rc = 0LL;
   if ( GetWindowRect(v8, &rc)
-    && (v13 = (float)(30 * *((_DWORD *)this + 12)) / 100.0, InflateRect(&rc, (int)v13, (int)v13)) )
+    && (v13 = (int)(float)((float)(30 * *((_DWORD *)this + 12)) / 100.0), InflateRect(&rc, v13, v13)) )
   {
     return PtInRect(&rc, a2);
   }

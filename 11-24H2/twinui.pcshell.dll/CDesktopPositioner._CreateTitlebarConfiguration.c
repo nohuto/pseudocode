@@ -31,12 +31,12 @@ __int64 __fastcall CDesktopPositioner::_CreateTitlebarConfiguration(
   int v9; // eax
   char v11; // al
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  volatile signed __int32 *v13; // [rsp+30h] [rbp+8h] BYREF
+  CDesktopPositioner *v13; // [rsp+30h] [rbp+8h] BYREF
 
-  v13 = (volatile signed __int32 *)this;
+  v13 = this;
   *a3 = 0LL;
-  Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>(&v13);
-  v5 = v13;
+  Microsoft::WRL::Details::Make<ApplicationViewTitlebarConfiguration,>((volatile signed __int32 **)&v13);
+  v5 = (volatile signed __int32 *)v13;
   if ( v13 )
   {
     if ( !a2 || (v11 = IsPeoplePane((__int64 *)a2), v6 = 4, !v11) )
@@ -53,7 +53,7 @@ __int64 __fastcall CDesktopPositioner::_CreateTitlebarConfiguration(
         2687LL,
         (__int64)"pcshell\\twinui\\shellpositioners\\lib\\desktoppositioner.cpp",
         (const char *)(unsigned int)v7);
-      Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease(&v13);
+      Microsoft::WRL::ComPtr<ApplicationViewTitlebarConfiguration>::InternalRelease((volatile signed __int32 **)&v13);
     }
     else
     {

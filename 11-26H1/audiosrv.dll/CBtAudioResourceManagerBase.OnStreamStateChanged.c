@@ -44,7 +44,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::OnStreamStateChanged(
   {
     v6 = -1;
   }
-  v9 = (*(__int64 (__fastcall **)(__int64 *))(*a5 + 56))(a5);
+  v9 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int64))(*a5 + 56))(a5, a2, a3);
   v10 = 0;
   LODWORD(a5) = v9 == 1;
   EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 248));

@@ -588,10 +588,12 @@ LABEL_41:
                 *(_QWORD *)(v4 + 112));
               LODWORD(BugCheckParameter4) = 0;
               xxxInterSendMsgEx(
-                *(struct tagWND **)(v4 + 112),
+                *(_SLIST_HEADER ***)(v4 + 112),
                 *(_DWORD *)(v4 + 104),
+                0LL,
+                0LL,
                 BugCheckParameter4,
-                *(struct tagTHREADINFO **)(v4 + 64),
+                *(_SLIST_HEADER **)(v4 + 64),
                 (__int64)v123,
                 1,
                 *(_DWORD *)(v4 + 84) & 0x10000);

@@ -12,7 +12,7 @@ void TpReleaseAlpcCompletion(PTP_ALPC Alpc)
 {
   void *retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( (unsigned int)TppAlpcpValidateAlpc((__int64)Alpc, 1, 0)
+  if ( (unsigned int)TppAlpcpValidateAlpc(Alpc, 1, 0)
     && TppCleanupGroupMemberRelease((__int64)&Alpc->CleanupGroupMember, 1) )
   {
     Alpc->CleanupGroupMember.ReleaseCaller.ReturnAddress = retaddr;

@@ -10,7 +10,7 @@
  *     GetSrbScsiData
  */
 
-void __fastcall RaidLogRequestComplete(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall RaidLogRequestComplete(__int64 a1, _IRP *a2, __int64 a3)
 {
   unsigned __int8 v3; // di
   unsigned __int8 v7; // r10
@@ -196,5 +196,5 @@ LABEL_52:
       v21 = v14 | (v13 << 8);
       break;
   }
-  DbgLogRequest(a1, 2, a2, *(int *)(a2 + 48), a3, v21, 0LL);
+  DbgLogRequest(a1, 2, (__int64)a2, a2->IoStatus.Status, a3, v21, 0LL);
 }

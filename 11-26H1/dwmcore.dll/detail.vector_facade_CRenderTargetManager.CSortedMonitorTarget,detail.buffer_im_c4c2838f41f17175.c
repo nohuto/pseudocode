@@ -30,10 +30,10 @@ __int64 __fastcall detail::vector_facade<CRenderTargetManager::CSortedMonitorTar
   unsigned __int64 v13; // r15
   LPVOID v14; // r14
   __int64 v15; // rbx
-  _QWORD *v16; // rdi
+  detail::liberal_expansion_policy *v16; // rdi
   __int64 v17; // rdx
   void *v18; // rax
-  _QWORD *v19; // rcx
+  detail::liberal_expansion_policy *v19; // rcx
   __int128 v20; // [rsp+20h] [rbp-60h] BYREF
   __int64 v21; // [rsp+30h] [rbp-50h]
   __int128 v22; // [rsp+40h] [rbp-40h] BYREF
@@ -54,7 +54,7 @@ __int64 __fastcall detail::vector_facade<CRenderTargetManager::CSortedMonitorTar
     v14 = operator new[](saturated_mul(v13, 0x10uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v22, (__int64)v14, v12);
     v15 = *((_QWORD *)a1 + 1);
-    v16 = *(_QWORD **)a1;
+    v16 = *(detail::liberal_expansion_policy **)a1;
     v17 = (v15 - *(_QWORD *)a1) >> 4;
     v20 = v22;
     v21 = v23;
@@ -62,9 +62,9 @@ __int64 __fastcall detail::vector_facade<CRenderTargetManager::CSortedMonitorTar
                     &v20,
                     v17);
     std::_Uninitialized_copy_unchecked<CMegaRectBatchCommand * * *,CMegaRectBatchCommand * * *>(v16, v15, v18);
-    v19 = *(_QWORD **)a1;
+    v19 = *(detail::liberal_expansion_policy **)a1;
     *(_QWORD *)a1 = v14;
-    if ( v19 == (_QWORD *)((char *)a1 + 24) )
+    if ( v19 == (detail::liberal_expansion_policy *)((char *)a1 + 24) )
     {
       v19 = 0LL;
     }

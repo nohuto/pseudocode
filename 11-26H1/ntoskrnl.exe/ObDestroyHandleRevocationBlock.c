@@ -16,72 +16,73 @@
 
 void __fastcall ObDestroyHandleRevocationBlock(signed __int64 a1)
 {
+  struct _KLOCK_ENTRIES *v1; // r9
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 *v3; // rsi
-  AutoBoost *v4; // rax
-  void *v5; // rdx
-  AutoBoost *v6; // rbx
-  __int64 *v7; // rbx
-  unsigned __int64 v8; // rax
-  signed __int64 v9; // r8
-  __int64 v10; // rtt
-  __int64 *v11; // rsi
-  __int64 *v12; // rax
-  __int64 **v13; // rcx
+  unsigned __int64 *v4; // rsi
+  AutoBoost *v5; // rax
+  void *v6; // rdx
+  AutoBoost *v7; // rbx
+  __int64 *v8; // rbx
+  unsigned __int64 v9; // rax
+  signed __int64 v10; // r8
+  __int64 v11; // rtt
+  __int64 *v12; // rsi
+  __int64 *v13; // rax
+  __int64 **v14; // rcx
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = (unsigned __int64 *)(a1 + 16);
-  v4 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(a1 + 16), 0LL);
-  v6 = v4;
-  if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
+  v4 = (unsigned __int64 *)(a1 + 16);
+  v5 = (AutoBoost *)KeAbPreAcquire(a1 + 16, 0LL, 0LL, v1);
+  v7 = v5;
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v3, v4, (struct _KTHREAD *)v3);
+    ExfAcquirePushLockExclusiveEx(v4, v5, (struct _KTHREAD *)v4);
   }
-  if ( v6 )
+  if ( v7 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v6, v5);
+      AutoBoost::KiAbpPostAcquire(v7, v6);
     }
     else
     {
-      *((_BYTE *)v6 + 10) = 1;
+      *((_BYTE *)v7 + 10) = 1;
     }
   }
-  v7 = *(__int64 **)a1;
+  v8 = *(__int64 **)a1;
   if ( *(_QWORD *)a1 != a1 )
   {
     do
     {
-      v11 = (__int64 *)*v7;
-      if ( a1 == _InterlockedCompareExchange64(v7 + 2, 2LL, a1) )
+      v12 = (__int64 *)*v8;
+      if ( a1 == _InterlockedCompareExchange64(v8 + 2, 2LL, a1) )
       {
-        v12 = (__int64 *)*v7;
-        if ( *(__int64 **)(*v7 + 8) != v7 || (v13 = (__int64 **)v7[1], *v13 != v7) )
+        v13 = (__int64 *)*v8;
+        if ( *(__int64 **)(*v8 + 8) != v8 || (v14 = (__int64 **)v8[1], *v14 != v8) )
         {
           __fastfail(3u);
         }
-        *v13 = v12;
-        v12[1] = (__int64)v13;
+        *v14 = v13;
+        v13[1] = (__int64)v14;
         ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(a1 + 24));
-        v7[2] = 0LL;
+        v8[2] = 0LL;
       }
-      v7 = v11;
+      v8 = v12;
     }
-    while ( v11 != (__int64 *)a1 );
+    while ( v12 != (__int64 *)a1 );
   }
   _m_prefetchw((const void *)(a1 + 16));
-  v8 = *(_QWORD *)(a1 + 16);
-  v9 = v8 - 16;
-  if ( v8 >> 4 <= 1 )
+  v9 = *(_QWORD *)(a1 + 16);
+  v10 = v9 - 16;
+  if ( v9 >> 4 <= 1 )
   {
-    v9 = 0LL;
+    v10 = 0LL;
   }
-  if ( (v8 & 2) != 0
-    || (v10 = *(_QWORD *)(a1 + 16), v10 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 16), v9, v8)) )
+  if ( (v9 & 2) != 0
+    || (v11 = *(_QWORD *)(a1 + 16), v11 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 16), v10, v9)) )
   {
-    ExfReleasePushLock((_QWORD *)(a1 + 16));
+    ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 16));
   }
   KeAbPostRelease(a1 + 16);
   KeLeaveCriticalRegion();

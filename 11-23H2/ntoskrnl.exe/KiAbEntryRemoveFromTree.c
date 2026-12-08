@@ -160,7 +160,7 @@ LABEL_13:
       {
         v22 = (unsigned __int64)v14->Root;
         RtlRbRemoveNode(v14, v14->Root);
-        RtlRbReplaceNode((unsigned __int64)v4, Root, v22);
+        RtlRbReplaceNode(v4, Root, v22);
         KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(v22 + 56), &v31);
         ExReleaseSpinLockExclusiveFromDpcLevel(v3);
         *(_OWORD *)(v22 + 24) = *v21;
@@ -169,7 +169,7 @@ LABEL_13:
         *(_DWORD *)(v22 + 68) ^= (*(_DWORD *)(v22 + 68) ^ *(_DWORD *)(v13 + 92)) & 0x7F00;
         KiAbTryDecrementIoWaiterCounts(Root - 24, v22 - 24);
         *(_BYTE *)(v22 - 5) |= 1u;
-        KxReleaseQueuedSpinLock((signed __int64)&v31);
+        KxReleaseQueuedSpinLock(&v31);
       }
       else
       {
@@ -194,7 +194,7 @@ LABEL_17:
       goto LABEL_22;
     }
     ExReleaseSpinLockSharedFromDpcLevel(v3);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v6 = 1;
   }
   if ( v6 )
@@ -217,7 +217,7 @@ LABEL_17:
   }
   RtlRbRemoveNode(v20, (PRTL_BALANCED_NODE)(a1 + 24));
 LABEL_22:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v16 = a1 - 96LL * *(unsigned __int8 *)(a1 + 16);
   if ( *v15 )
   {
@@ -239,7 +239,7 @@ LABEL_22:
       v25[5] &= v26;
       if ( v27 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

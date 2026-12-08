@@ -24,17 +24,17 @@ WindowDragInputProvider *__fastcall WindowDragInputProvider::WindowDragInputProv
   __int64 v5; // rcx
   __int64 v6; // rdx
   __int64 *v7; // rax
-  __int64 v8; // rcx
+  IUnknownVtbl *v8; // rcx
   __int64 v9; // rax
   __int64 v11; // [rsp+20h] [rbp-28h] BYREF
   __int64 v12; // [rsp+28h] [rbp-20h]
   __int64 v13[3]; // [rsp+30h] [rbp-18h] BYREF
-  WindowDragInputProvider *v14; // [rsp+70h] [rbp+28h] BYREF
+  struct IUnknown v14; // [rsp+70h] [rbp+28h] BYREF
   __int64 v15; // [rsp+78h] [rbp+30h] BYREF
   __int64 v16; // [rsp+80h] [rbp+38h] BYREF
   __int64 *v17; // [rsp+88h] [rbp+40h] BYREF
 
-  v14 = this;
+  v14.lpVtbl = (IUnknownVtbl *)this;
   *((_QWORD *)this + 2) = &winrt::impl::produce_base<SnapMigrationHandler,winrt::Windows::Foundation::IInspectable,void>::`vftable';
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *((_QWORD *)this + 1) = 1LL;
@@ -73,13 +73,13 @@ WindowDragInputProvider *__fastcall WindowDragInputProvider::WindowDragInputProv
          v13,
          v6,
          (__int64 *)&v17);
-  v8 = *v7;
+  v8 = (IUnknownVtbl *)*v7;
   *v7 = 0LL;
   v12 = v7[1];
   v11 = 0LL;
-  v14 = (WindowDragInputProvider *)v8;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v11, (__int64 *)this + 11);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, (__int64 *)&v14);
+  v14.lpVtbl = v8;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v11, (struct IUnknown *)this + 11);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, &v14);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
   v9 = v12;
   v12 = *((_QWORD *)this + 12);

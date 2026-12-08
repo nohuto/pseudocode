@@ -95,7 +95,7 @@ LABEL_7:
   {
     goto LABEL_15;
   }
-  RtlClearBitsEx((__int64)v19, v7, v10);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)v19, v7, v10);
   if ( (*(_DWORD *)(a1 + 20) & 0x8000000) == 0 )
   {
     RtlpHpReleaseLockExclusive((volatile signed __int64 *)(a1 + 24), *(unsigned __int8 *)(a1 + 32), v8);

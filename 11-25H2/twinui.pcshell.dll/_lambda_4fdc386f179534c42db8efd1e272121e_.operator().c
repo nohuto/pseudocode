@@ -34,7 +34,7 @@ __int64 __fastcall _lambda_4fdc386f179534c42db8efd1e272121e_::operator()(__int64
   volatile signed __int32 *v16; // [rsp+28h] [rbp-40h] BYREF
   __int128 v17; // [rsp+30h] [rbp-38h] BYREF
   _BYTE v18[40]; // [rsp+40h] [rbp-28h] BYREF
-  volatile signed __int32 *v19; // [rsp+90h] [rbp+28h] BYREF
+  IUnknown v19; // [rsp+90h] [rbp+28h] BYREF
   int v20; // [rsp+98h] [rbp+30h] BYREF
   char v21; // [rsp+A0h] [rbp+38h] BYREF
   __int128 *v22; // [rsp+A8h] [rbp+40h] BYREF
@@ -46,18 +46,18 @@ __int64 __fastcall _lambda_4fdc386f179534c42db8efd1e272121e_::operator()(__int64
     &v20,
     (int *)(a1 + 40),
     &v21);
-  v19 = 0LL;
+  v19.lpVtbl = 0LL;
   v17 = *(_OWORD *)(a1 + 44);
   v22 = &v17;
   v6 = tip2::details::tip_make_shared_nothrow<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>,_GUID * &>(
          (__int64 *)&v15,
          (__int64 *)&v22);
   wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>,wil::err_returncode_policy>::operator=(
-    &v19,
+    (volatile signed __int32 **)&v19,
     (volatile signed __int32 **)v6);
   wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>,wil::err_returncode_policy>(&v15);
   *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::operator->(
-                &v19,
+                (volatile signed __int32 **)&v19,
                 (volatile signed __int32 **)&v22)
   + 278) = 1;
   tip2::test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>((volatile signed __int32 **)&v22);
@@ -66,22 +66,22 @@ __int64 __fastcall _lambda_4fdc386f179534c42db8efd1e272121e_::operator()(__int64
     if ( a2 == 1 )
     {
       *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::operator->(
-                    &v19,
+                    (volatile signed __int32 **)&v19,
                     (volatile signed __int32 **)&v22)
       + 280) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>((volatile signed __int32 **)&v22);
       updated = CopilotHotkeyManager::UpdateKeyMapping(v10, (wchar_t *)L"DoNothing", (BYTE *)&pvData);
       *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::operator->(
-                    &v19,
+                    (volatile signed __int32 **)&v19,
                     (volatile signed __int32 **)&v22)
       + 282) = updated;
       tip2::test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>((volatile signed __int32 **)&v22);
       v12 = *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::operator->(
-                          &v19,
+                          (volatile signed __int32 **)&v19,
                           &v16)
             + 282);
       *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::operator->(
-                    &v19,
+                    (volatile signed __int32 **)&v19,
                     (volatile signed __int32 **)&v22)
       + 283) = v12 == 0;
       tip2::test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>((volatile signed __int32 **)&v22);
@@ -94,7 +94,7 @@ __int64 __fastcall _lambda_4fdc386f179534c42db8efd1e272121e_::operator()(__int64
         goto LABEL_10;
       }
       *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::operator->(
-                    &v19,
+                    (volatile signed __int32 **)&v19,
                     (volatile signed __int32 **)&v22)
       + 281) = 1;
       v13 = (volatile signed __int32 **)&v22;
@@ -103,7 +103,7 @@ __int64 __fastcall _lambda_4fdc386f179534c42db8efd1e272121e_::operator()(__int64
     goto LABEL_10;
   }
   *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::operator->(
-                &v19,
+                (volatile signed __int32 **)&v19,
                 (volatile signed __int32 **)&v22)
   + 279) = 1;
   tip2::test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>((volatile signed __int32 **)&v22);
@@ -111,7 +111,7 @@ __int64 __fastcall _lambda_4fdc386f179534c42db8efd1e272121e_::operator()(__int64
   {
     v8 = CopilotHotkeyManager::SuppressStorePrompt(v7);
     *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::operator->(
-                  &v19,
+                  (volatile signed __int32 **)&v19,
                   (volatile signed __int32 **)&v22)
     + 284) = !v8;
     tip2::test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>>((volatile signed __int32 **)&v22);
@@ -125,6 +125,6 @@ __int64 __fastcall _lambda_4fdc386f179534c42db8efd1e272121e_::operator()(__int64
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
 LABEL_10:
-  tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)&v19);
-  return wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>,wil::err_returncode_policy>(&v19);
+  tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete(&v19);
+  return wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CopilotKeyUnmappedFlowTest,_tip_CopilotKeyUnmappedFlowTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v19);
 }

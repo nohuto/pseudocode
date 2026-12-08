@@ -75,7 +75,7 @@ __int64 __fastcall CSubmixImpl::OnConnectedToStream(CSubmixImpl *this, __int64 (
       v11 = *v10;
       wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
         v10 + 2,
-        (__int64)v16);
+        v16);
       *((_QWORD *)this + 13) = v11;
       v10[1] = 0LL;
       *v10 = v17;
@@ -127,7 +127,7 @@ __int64 __fastcall CSubmixImpl::OnConnectedToStream(CSubmixImpl *this, __int64 (
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x463,
-                           (unsigned int)"avcore\\audiocore\\server\\audiodg\\exe\\submix.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\submix.cpp",
                            v12);
   }
   return result;

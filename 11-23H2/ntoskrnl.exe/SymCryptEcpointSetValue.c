@@ -30,7 +30,7 @@ __int64 __fastcall SymCryptEcpointSetValue(
   int v13; // r14d
   unsigned __int64 v14; // rdi
   __int64 result; // rax
-  __int64 v16; // rbp
+  unsigned __int64 v16; // rbp
   unsigned int v17; // eax
   unsigned int v18; // ebx
   _DWORD *v19; // rdi
@@ -42,7 +42,7 @@ __int64 __fastcall SymCryptEcpointSetValue(
   __int64 v25; // rbx
   _DWORD *v26; // rbp
   __int64 v27; // rax
-  __int64 v28; // [rsp+90h] [rbp+18h]
+  unsigned __int64 v28; // [rsp+90h] [rbp+18h]
 
   v13 = SymCryptFdefSizeofModElementFromModulus(a1);
   v14 = *((unsigned int *)SymCryptEcpointFormatNumberofElements + (int)a5);

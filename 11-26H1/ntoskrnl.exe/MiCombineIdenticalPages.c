@@ -163,7 +163,7 @@ LABEL_29:
         v12 = -1073741670;
       }
       MiCombiningInProgress((__int64 *)Object, v29, 0);
-      KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+      KiLeaveCriticalRegionUnsafe(CurrentThread);
     }
     else
     {

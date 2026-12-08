@@ -24,9 +24,9 @@ __int64 __fastcall ExpWnfGetPermanentDataStore(__int64 a1, int a2, int a3, _QWOR
   char *v13; // r14
   __int64 v14; // r9
   int PermanentDataStoreHandleByScopeId; // ebp
-  __int64 v16; // rax
+  __int64 *v16; // rax
   signed __int8 v17; // cf
-  __int64 v18; // rbp
+  __int64 *v18; // rbp
   _QWORD *v19; // rax
 
   v8 = (unsigned int)(a2 - 2) <= 1;
@@ -64,16 +64,19 @@ __int64 __fastcall ExpWnfGetPermanentDataStore(__int64 a1, int a2, int a3, _QWOR
                                         (HANDLE *)(v12 + 16));
   if ( PermanentDataStoreHandleByScopeId >= 0 )
   {
-    v16 = KeAbPreAcquire(&ExpWnfPermenentDataStoresListLock, 0LL, 0LL);
+    v16 = (__int64 *)KeAbPreAcquire((__int64)&ExpWnfPermenentDataStoresListLock, 0LL);
     v17 = _interlockedbittestandset64((volatile signed __int32 *)&ExpWnfPermenentDataStoresListLock, 0LL);
     v18 = v16;
     if ( v17 )
     {
-      ExfAcquirePushLockExclusiveEx(&ExpWnfPermenentDataStoresListLock, v16, &ExpWnfPermenentDataStoresListLock);
+      ExfAcquirePushLockExclusiveEx(
+        &ExpWnfPermenentDataStoresListLock,
+        v16,
+        (__int64)&ExpWnfPermenentDataStoresListLock);
     }
     if ( v18 )
     {
-      *(_BYTE *)(v18 + 18) = 1;
+      *((_BYTE *)v18 + 18) = 1;
     }
     v19 = off_140D53308;
     if ( *off_140D53308 != (_UNKNOWN *)&ExpWnfPermenentDataStoresList )
@@ -88,7 +91,7 @@ __int64 __fastcall ExpWnfGetPermanentDataStore(__int64 a1, int a2, int a3, _QWOR
             (volatile signed __int64 *)&ExpWnfPermenentDataStoresListLock,
             0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ExpWnfPermenentDataStoresListLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpWnfPermenentDataStoresListLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpWnfPermenentDataStoresListLock);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 8 * v8 + 64), v12, 0LL) )

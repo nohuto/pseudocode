@@ -37,13 +37,13 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::LaunchRemote
   __int64 v10; // rdx
   __int64 v11; // rdx
   __int64 v12; // [rsp+30h] [rbp-89h] BYREF
-  __int64 v13; // [rsp+38h] [rbp-81h] BYREF
+  struct IObjectArray *v13; // [rsp+38h] [rbp-81h] BYREF
   __int64 v14; // [rsp+40h] [rbp-79h] BYREF
   __int64 v15; // [rsp+48h] [rbp-71h] BYREF
   __int64 (__fastcall ***v16)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-69h] BYREF
   __int64 v17; // [rsp+58h] [rbp-61h] BYREF
   int v18; // [rsp+60h] [rbp-59h] BYREF
-  __int128 v19; // [rsp+68h] [rbp-51h] BYREF
+  struct tagRECT v19; // [rsp+68h] [rbp-51h] BYREF
   unsigned int v20; // [rsp+78h] [rbp-41h] BYREF
   __int64 v21[2]; // [rsp+80h] [rbp-39h] BYREF
   volatile signed __int32 *v22; // [rsp+90h] [rbp-29h] BYREF
@@ -160,7 +160,7 @@ LABEL_19:
     goto LABEL_39;
   }
   v13 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v12 + 56LL))(v12, &v13);
+  v6 = (*(__int64 (__fastcall **)(__int64, struct IObjectArray **))(*(_QWORD *)v12 + 56LL))(v12, &v13);
   v3 = v6;
   if ( v6 < 0 )
   {
@@ -172,29 +172,27 @@ LABEL_19:
 LABEL_23:
     if ( v13 )
     {
-      winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref(&v13);
+      winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref((__int64 *)&v13);
     }
     goto LABEL_19;
   }
   details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-    (__int64)&v19,
+    &v19,
     v13);
   details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::begin(
     (__int64)&v19,
     (__int64)&v20);
-  details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(
-    (__int64)&v19,
-    (__int64)&v24);
+  details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(&v19, (__int64)&v24);
   while ( 1 )
   {
     if ( v20 == v24 && v21[1] == v25[1] )
     {
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v21);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19.left);
       if ( v13 )
       {
-        winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref(&v13);
+        winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref((__int64 *)&v13);
       }
       if ( v12 )
       {
@@ -266,7 +264,7 @@ LABEL_58:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v21);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19.left);
     goto LABEL_23;
   }
   v9 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v15 + 168LL))(v15, v14, 1LL);
@@ -288,10 +286,10 @@ LABEL_58:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v21);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19.left);
   if ( v13 )
   {
-    winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref(&v13);
+    winrt::com_ptr<Windows::Internal::Shell::KeyboardHosting::IViewOptions>::unconditional_release_ref((__int64 *)&v13);
   }
   if ( v12 )
   {

@@ -16,7 +16,7 @@
 __int64 __fastcall CCommonParentUndoUnit::DiscardFrom(int **this, struct IOleUndoUnit *a2)
 {
   unsigned int v2; // edi
-  CCommonParentUndoUnit *v4; // rbx
+  int **v4; // rbx
   struct IOleUndoUnit *v5; // rax
   int *v7; // rsi
   int v8; // esi
@@ -24,7 +24,7 @@ __int64 __fastcall CCommonParentUndoUnit::DiscardFrom(int **this, struct IOleUnd
   struct IOleUndoUnit *v10; // rsi
 
   v2 = 0;
-  v4 = (CCommonParentUndoUnit *)this;
+  v4 = this;
   if ( !*((_DWORD *)this + 18) )
   {
     if ( a2 )
@@ -39,12 +39,12 @@ __int64 __fastcall CCommonParentUndoUnit::DiscardFrom(int **this, struct IOleUnd
       {
         --v8;
       }
-      while ( v8 >= 0 && DPA_GetPtr(*((HDPA *)v4 + 8), (unsigned int)v8) != a2 );
+      while ( v8 >= 0 && DPA_GetPtr((HDPA)v4[8], (unsigned int)v8) != a2 );
       if ( v8 >= 0 )
       {
         do
         {
-          v9 = (struct _DPA *)*((_QWORD *)v4 + 8);
+          v9 = (struct _DPA *)v4[8];
           if ( v9 && *(int *)v9 > 0 )
           {
             v10 = (struct IOleUndoUnit *)DPA_DeletePtr(v9, *(_DWORD *)v9 - 1);
@@ -60,9 +60,9 @@ __int64 __fastcall CCommonParentUndoUnit::DiscardFrom(int **this, struct IOleUnd
       else
       {
 LABEL_15:
-        if ( *((struct IOleUndoUnit **)v4 + 5) == a2 )
+        if ( v4[5] == (int *)a2 )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)v4 + 5);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)v4 + 5);
         }
         else
         {
@@ -81,9 +81,9 @@ LABEL_15:
           break;
         }
         ((void (__fastcall *)(struct IOleUndoUnit *))v5->lpVtbl->Release)(v5);
-        this = (int **)v4;
+        this = v4;
       }
-      SafeRelease<IUpdatableItemSet>((__int64 *)v4 + 5);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)v4 + 5);
       *((_DWORD *)v4 + 18) = 0;
     }
   }

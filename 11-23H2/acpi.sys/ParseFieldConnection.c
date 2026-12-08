@@ -27,7 +27,7 @@ __int64 __fastcall ParseFieldConnection(__int64 a1, unsigned int **a2)
   unsigned __int64 v11; // rdi
   const void *v12; // r15
   const void *v13; // rbx
-  int v14; // r12d
+  unsigned int v14; // r12d
   int v15; // eax
   char *v16; // rax
   unsigned __int64 v17; // rdi
@@ -35,7 +35,7 @@ __int64 __fastcall ParseFieldConnection(__int64 a1, unsigned int **a2)
   const void *v19; // rdx
   int v20; // ecx
   unsigned int *v21; // rax
-  void *v22; // rcx
+  unsigned int *v22; // rcx
   unsigned int v23; // eax
   unsigned __int64 v25; // [rsp+30h] [rbp-178h] BYREF
   __int128 v26; // [rsp+38h] [rbp-170h] BYREF

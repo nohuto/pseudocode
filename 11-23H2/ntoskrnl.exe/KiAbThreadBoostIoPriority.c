@@ -47,9 +47,9 @@ LABEL_12:
   {
     PsBoostThreadIoEx(a1, 1, 0, 0LL);
   }
-  if ( (unsigned int)KiAbThreadInsertList(a1, a2, (_QWORD *)(a1 + 816)) )
+  if ( (unsigned int)KiAbThreadInsertList(a1, (_SINGLE_LIST_ENTRY *)a2, (_QWORD *)(a1 + 816)) )
   {
-    KiAbQueueAutoBoostDpc((__int64)(a2 - 4462));
+    KiAbQueueAutoBoostDpc((struct _KPRCB *)(a2 - 4462));
   }
   return 0;
 }

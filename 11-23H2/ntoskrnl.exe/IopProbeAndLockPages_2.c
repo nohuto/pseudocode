@@ -9,7 +9,12 @@
  *     MmUpdateMdlTracker
  */
 
-__int64 __fastcall IopProbeAndLockPages_2(unsigned __int64 a1, char a2, __int64 a3, __int64 a4, unsigned int a5)
+__int64 __fastcall IopProbeAndLockPages_2(
+        unsigned __int64 a1,
+        char a2,
+        __int64 a3,
+        struct _DEVICE_OBJECT *a4,
+        unsigned int a5)
 {
   bool v7; // zf
   char v8; // dl
@@ -25,7 +30,7 @@ __int64 __fastcall IopProbeAndLockPages_2(unsigned __int64 a1, char a2, __int64 
   result = (unsigned int)MmTrackLockedPages;
   if ( (MmTrackLockedPages & 1) != 0 )
   {
-    return MmUpdateMdlTracker(a1, *(_QWORD *)(*(_QWORD *)(a4 + 8) + 8LL * a5 + 112), a4);
+    return MmUpdateMdlTracker(a1, (__int64)a4->DriverObject->MajorFunction[a5], (__int64)a4);
   }
   return result;
 }

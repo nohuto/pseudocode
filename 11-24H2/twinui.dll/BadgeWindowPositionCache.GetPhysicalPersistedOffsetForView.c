@@ -61,7 +61,7 @@ __int64 __fastcall BadgeWindowPositionCache::GetPhysicalPersistedOffsetForView(
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 144));
   *(_QWORD *)v21 = a2;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)v21);
-  v9 = std::hash<Microsoft::WRL::ComPtr<IApplicationView>>::operator()(v8, (__int64 *)v21);
+  v9 = std::hash<Microsoft::WRL::ComPtr<IApplicationView>>::operator()(v8, (struct IUnknown *)v21);
   v10 = std::_Hash<std::_Uset_traits<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::_Uhash_compare<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::hash<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,std::equal_to<Microsoft::WRL::ComPtr<IImmersiveMonitor>>>,std::allocator<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,0>>::_Find_last<Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
           v6 + 8,
           v28,

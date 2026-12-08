@@ -10,23 +10,23 @@
 
 _QWORD *__fastcall EtwTraceThreadSchedulingGroupRundown(__int64 a1, int a2, __int64 a3, __int64 a4)
 {
-  int v4; // r10d
-  __int64 v5; // rdx
+  unsigned int v4; // r10d
+  _SLIST_ENTRY *v5; // rdx
   _QWORD *result; // rax
   __int128 v7; // [rsp+30h] [rbp-38h] BYREF
-  _QWORD v8[2]; // [rsp+40h] [rbp-28h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v8; // [rsp+40h] [rbp-28h] BYREF
 
   v4 = a2;
-  LODWORD(v5) = a1;
+  v5 = (_SLIST_ENTRY *)a1;
   v7 = 0LL;
   if ( a1 == EtwpHostSiloState
-    || (result = PsGetServerSiloGlobals(*(_QWORD *)(*(_QWORD *)(a3 + 544) + 1520LL)), result[104] == v5) )
+    || (result = PsGetServerSiloGlobals(*(_EJOB **)(*(_QWORD *)(a3 + 544) + 1520LL)), (_SLIST_ENTRY *)result[104] == v5) )
   {
     LODWORD(v7) = *(_DWORD *)(a3 + 1296);
     *((_QWORD *)&v7 + 1) = a4;
-    v8[0] = &v7;
-    v8[1] = 16LL;
-    return (_QWORD *)EtwpLogKernelEvent((unsigned int)v8, v5, v4, 1, 1377, 6291714);
+    v8.Ptr = (ULONGLONG)&v7;
+    *(_QWORD *)&v8.Size = 16LL;
+    EtwpLogKernelEvent(&v8, v5, v4, 1u, 1377, 0x600102u);
   }
   return result;
 }

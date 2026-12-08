@@ -36,10 +36,11 @@ void __fastcall CServiceModule::OnConsoleConnect(CServiceModule *this, DWORD a2)
   DWORD v18; // [rsp+60h] [rbp+8h] BYREF
   LPWSTR ppBuffer; // [rsp+70h] [rbp+18h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x69u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnConsoleConnect");
@@ -81,11 +82,12 @@ void __fastcall CServiceModule::OnConsoleConnect(CServiceModule *this, DWORD a2)
              v11,
              v12) )
       {
-        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
         {
           LODWORD(pBytesReturned) = v18;
           WPP_SF_sl(
-            *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+            WPP_GLOBAL_Control->Logger,
             0x6Au,
             (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
             "PENSERVICE_CServiceModule::OnConsoleConnect",
@@ -99,11 +101,12 @@ void __fastcall CServiceModule::OnConsoleConnect(CServiceModule *this, DWORD a2)
           "unexpected return from WTSQuerySessionInformation",
           (const char *)pBytesReturned);
       }
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
       {
         LODWORD(pBytesReturned) = v18;
         WPP_SF_sl(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x6Bu,
           (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
           "PENSERVICE_CServiceModule::OnConsoleConnect",
@@ -113,10 +116,11 @@ void __fastcall CServiceModule::OnConsoleConnect(CServiceModule *this, DWORD a2)
     }
 LABEL_27:
     CServiceModule::_StartPenProcessesWorker((const unsigned __int16 ***)this, a2, v9, 0, 1, 0, 0);
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x6Eu,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::OnConsoleConnect");
@@ -129,11 +133,11 @@ LABEL_27:
           v11,
           v12) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       LODWORD(pBytesReturned) = GetLastError();
       WPP_SF_sl(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x6Du,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::OnConsoleConnect",
@@ -141,11 +145,11 @@ LABEL_27:
     }
     goto LABEL_27;
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     LODWORD(pBytesReturned) = GetLastError();
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x6Cu,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnConsoleConnect",

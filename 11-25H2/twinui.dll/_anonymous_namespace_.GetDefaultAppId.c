@@ -40,7 +40,7 @@ __int64 __fastcall anonymous_namespace_::GetDefaultAppId(__int64 *a1, __int64 a2
     if ( AppIdFromProgId >= 0 )
     {
       StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-      AppIdFromProgId = _AllocString<CTCoAllocPolicy>(v11, v10, StringRawBuffer, a3);
+      AppIdFromProgId = _AllocString<CTCoAllocPolicy>(v11, v10, StringRawBuffer, (HSTRING_HEADER *)a3);
     }
     WindowsDeleteString(string);
   }

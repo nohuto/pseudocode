@@ -39,15 +39,15 @@ LABEL_2:
       if ( (*(_BYTE *)(a2 + 13) & 1) != 0 )
       {
         MiReferenceVad(i[1]);
-        MiUnlockWorkingSetExclusive((__int64)&Process[2].ReadyListHead.Blink, *(_BYTE *)(a2 + 12));
+        MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[2].ReadyListHead.Blink, *(_BYTE *)(a2 + 12));
         MiLockVadShared((__int64)CurrentThread, v8);
         MiUnlockAndDereferenceVadShared(v8);
-        MiLockWorkingSetExclusive((__int64)&Process[2].ReadyListHead.Blink);
+        MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[2].ReadyListHead.Blink);
       }
       else
       {
         MiUnlockFaultWorkingSet(a2, a2);
-        MiLockWorkingSetExclusive((__int64)&Process[2].ReadyListHead.Blink);
+        MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[2].ReadyListHead.Blink);
         *(_BYTE *)(a2 + 13) |= 1u;
       }
       goto LABEL_2;

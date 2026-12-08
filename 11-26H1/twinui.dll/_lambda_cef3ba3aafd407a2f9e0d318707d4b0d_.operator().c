@@ -26,7 +26,7 @@ __int64 __fastcall _lambda_cef3ba3aafd407a2f9e0d318707d4b0d_::operator()(
         __int64 a1,
         int a2,
         int a3,
-        __int64 a4,
+        struct IInspectable *a4,
         __int64 *a5)
 {
   int v6; // ebx
@@ -57,11 +57,11 @@ __int64 __fastcall _lambda_cef3ba3aafd407a2f9e0d318707d4b0d_::operator()(
         v22 = 0;
         memset(v20, 0, sizeof(v20));
         v21 = 0LL;
-        v6 = (*(__int64 (__fastcall **)(__int64, _OWORD *))(*(_QWORD *)a4 + 32LL))(a4, v20);
+        v6 = ((__int64 (__fastcall *)(struct IInspectable *, _OWORD *))a4->lpVtbl->GetRuntimeClassName)(a4, v20);
         if ( v6 >= 0 )
         {
           v14 = 0;
-          v6 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)a4 + 40LL))(a4, &v14);
+          v6 = ((__int64 (__fastcall *)(struct IInspectable *, int *))a4->lpVtbl->GetTrustLevel)(a4, &v14);
           if ( v6 >= 0 )
           {
             v15 = 0LL;

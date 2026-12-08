@@ -79,11 +79,12 @@ _BOOL8 __fastcall CPenSession::Initialize(CPenSession *this)
   HANDLE phToken; // [rsp+B0h] [rbp+58h] BYREF
   unsigned __int16 *v60; // [rsp+B8h] [rbp+60h]
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     v52[0] = *((_DWORD *)this + 3);
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xAu,
       (__int64)&WPP_766d9c485f0b376a701ba301a5edcd47_Traceguids,
       "PENSERVICE_CPenSession::Initialize");
@@ -97,11 +98,12 @@ _BOOL8 __fastcall CPenSession::Initialize(CPenSession *this)
   phToken = 0LL;
   if ( !WTSQueryUserToken(*((_DWORD *)this + 3), &phToken) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       LastError = GetLastError();
       WPP_SF_sd(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0xBu,
         (__int64)&WPP_766d9c485f0b376a701ba301a5edcd47_Traceguids,
         "PENSERVICE_CPenSession::Initialize",
@@ -637,11 +639,12 @@ LABEL_146:
   {
     CloseHandle(phToken);
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     v52[0] = LogonSessionSid;
     WPP_SF_sd(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xCu,
       (__int64)&WPP_766d9c485f0b376a701ba301a5edcd47_Traceguids,
       "PENSERVICE_CPenSession::Initialize",

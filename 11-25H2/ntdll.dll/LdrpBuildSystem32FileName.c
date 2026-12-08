@@ -145,7 +145,7 @@ LABEL_11:
       v34 = RtlpAllocateAtom(v33);
       if ( !v34 )
       {
-        goto LABEL_46;
+        goto LABEL_45;
       }
       if ( *a1 )
       {
@@ -157,24 +157,24 @@ LABEL_11:
       v34 = NtdllpReallocateStringRoutine(v33, v32);
       if ( !v34 )
       {
-        goto LABEL_46;
+        goto LABEL_45;
       }
     }
     *((_QWORD *)a1 + 1) = v34;
     a1[1] = v33;
     goto LABEL_11;
   }
-LABEL_46:
+LABEL_45:
   v14 = a1 + 1;
 LABEL_12:
-  if ( !a2 )
+  if ( a2 )
   {
-    return 0LL;
-  }
-  v17 = *(unsigned __int16 *)a2;
-  v18 = 0;
-  if ( (_WORD)v17 )
-  {
+    v17 = *(unsigned __int16 *)a2;
+    v18 = 0;
+    if ( !(_WORD)v17 )
+    {
+      return v18;
+    }
     v19 = v17 + 2 + *a1;
     if ( v19 <= *v14 )
     {
@@ -222,5 +222,5 @@ LABEL_15:
     *((_QWORD *)a1 + 1) = v26;
     goto LABEL_15;
   }
-  return v18;
+  return 0LL;
 }

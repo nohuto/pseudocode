@@ -101,7 +101,7 @@ LABEL_7:
       *(_BYTE *)(v12 + 1428) = v14;
       *(_QWORD *)(v12 + 1448) = a7;
       *(_QWORD *)(v12 + 1456) = a8;
-      v19 = PnpCtxRegEnumKeyWithCallback(a1, Handle, (__int64)&CmDeviceClassesSubkeyCallback, v12);
+      v19 = PnpCtxRegEnumKeyWithCallback(a1, Handle, (__int64)CmDeviceClassesSubkeyCallback, v12);
       v20 = *(void **)(v12 + 1416);
       CachedContextBaseKey = v19;
       if ( v20 )

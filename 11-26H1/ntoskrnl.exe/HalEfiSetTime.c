@@ -22,7 +22,7 @@ __int64 __fastcall HalEfiSetTime(__int64 *a1)
   __int64 v6; // rax
   KPCR *Pcr; // rdx
   __int64 v8; // r8
-  __int128 v9; // [rsp+20h] [rbp-30h] BYREF
+  TIME_FIELDS v9; // [rsp+20h] [rbp-30h] BYREF
   __int64 v10; // [rsp+30h] [rbp-20h] BYREF
   __int128 v11; // [rsp+38h] [rbp-18h] BYREF
 
@@ -78,13 +78,13 @@ __int64 __fastcall HalEfiSetTime(__int64 *a1)
       v10 = *a1 - 600000000LL * SWORD6(v11);
     }
     RtlpTimeToTimeFields(&v10, &v9);
-    LOWORD(v11) = v9;
-    BYTE2(v11) = BYTE2(v9);
-    BYTE3(v11) = BYTE4(v9);
-    BYTE4(v11) = BYTE6(v9);
-    BYTE5(v11) = BYTE8(v9);
-    BYTE6(v11) = BYTE10(v9);
-    DWORD2(v11) = 1000000 * SWORD6(v9);
+    LOWORD(v11) = v9.Year;
+    BYTE2(v11) = v9.Month;
+    BYTE3(v11) = v9.Day;
+    BYTE4(v11) = v9.Hour;
+    BYTE5(v11) = v9.Minute;
+    BYTE6(v11) = v9.Second;
+    DWORD2(v11) = 1000000 * v9.Milliseconds;
     HalpEfiIncrementEfiCall(&HalpEfiTimeCalls);
     HalpEfiIncrementEfiCall(&HalpEfiTimeWrites);
     HalpEfiStartRuntimeCode(2u);

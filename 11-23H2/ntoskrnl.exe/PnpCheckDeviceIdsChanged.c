@@ -17,7 +17,7 @@ __int64 __fastcall PnpCheckDeviceIdsChanged(__int64 a1, void *a2, const WCHAR *a
   _BYTE *v6; // r14
   const wchar_t **v7; // rsi
   bool v9; // cf
-  HANDLE v10; // r15
+  void *v10; // r15
   int v11; // r13d
   PVOID Pool2; // r12
   int DeviceRegProp; // ebx

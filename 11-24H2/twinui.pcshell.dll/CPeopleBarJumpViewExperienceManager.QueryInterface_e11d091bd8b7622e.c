@@ -13,6 +13,6 @@ __int64 __fastcall CPeopleBarJumpViewExperienceManager::QueryInterface(__int64 t
 {
   return Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IPeopleBarJumpViewExperienceManager,ILightDismissNotification,Windows::Foundation::IClosable>>(
            this,
-           a2,
+           (GUID *)a2,
            a3);
 }

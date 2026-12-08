@@ -37,7 +37,7 @@ __int64 __fastcall CFlipToken::CreateCompleted(
   v10 = (CFlipToken *)operator new[](0x250uLL, 0x6F744D54u, POOL_FLAG_PAGED);
   if ( v10 && (v11 = CFlipToken::CFlipToken(v10, a1, this), (v13 = v11) != 0LL) )
   {
-    v14 = CFlipToken::InitializeCompleted((__int64)v11, (__int64)a3, v5, v12);
+    v14 = CFlipToken::InitializeCompleted((__int64)v11, a3, v5, v12);
     if ( v14 < 0 )
     {
       (**(void (__fastcall ***)(struct CFlipToken *, __int64))v13)(v13, 1LL);

@@ -141,7 +141,7 @@ LABEL_27:
       (struct wil::details::IFailureCallback *)v30,
       (__int64)"ExitCompactOverlayModeForView");
     v30[0] = (volatile signed __int32 *)&OverlayModeTelemetry::ExitCompactOverlayModeForView::`vftable';
-    OverlayModeTelemetry::ExitCompactOverlayModeForView::StartActivity((__int64)v30, (__int64)a2, 1);
+    OverlayModeTelemetry::ExitCompactOverlayModeForView::StartActivity((__int64)v30, a2, 1);
     OverlayModeTelemetry::ExitCompactOverlayModeForView::operator=((__int64)&v25, (__int64)v30);
     OverlayModeTelemetry::ExitCompactOverlayModeForView::~ExitCompactOverlayModeForView(v30);
   }

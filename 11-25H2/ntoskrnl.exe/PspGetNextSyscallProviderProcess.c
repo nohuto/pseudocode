@@ -19,7 +19,7 @@ __int64 __fastcall PspGetNextSyscallProviderProcess(__int64 a1, _QWORD *a2)
   unsigned __int64 v6; // r15
   char v7; // r14
   __int64 *v8; // rdi
-  _QWORD *v9; // rbp
+  __int64 v9; // rbp
   _QWORD *v10; // rdi
 
   CurrentThread = KeGetCurrentThread();
@@ -36,16 +36,16 @@ __int64 __fastcall PspGetNextSyscallProviderProcess(__int64 a1, _QWORD *a2)
   {
     *((_BYTE *)v8 + 10) = 1;
   }
-  v9 = (_QWORD *)(a1 + 72);
+  v9 = a1 + 72;
   v10 = a2 + 248;
   if ( !a2 )
   {
-    v10 = v9;
+    v10 = (_QWORD *)v9;
   }
   while ( 1 )
   {
     v10 = (_QWORD *)*v10;
-    if ( v10 == v9 )
+    if ( v10 == (_QWORD *)v9 )
     {
       break;
     }

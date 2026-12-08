@@ -125,13 +125,13 @@ __int64 __fastcall CSynchronousSuperWetInk::CreateScribble(
             8LL);
         }
         wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v21);
-        std::shared_ptr<unsigned char [0]>::~shared_ptr<unsigned char [0]>((__int64)v24);
+        std::shared_ptr<unsigned char [0]>::~shared_ptr<unsigned char [0]>((struct tagRECT *)v24);
         v11 = v16;
       }
     }
     else
     {
-      std::shared_ptr<unsigned char [0]>::~shared_ptr<unsigned char [0]>((__int64)v24);
+      std::shared_ptr<unsigned char [0]>::~shared_ptr<unsigned char [0]>((struct tagRECT *)v24);
     }
   }
   else

@@ -10,19 +10,19 @@
 
 signed __int32 __fastcall AlpcpWalkConnectionList(__int64 a1)
 {
-  _QWORD **v1; // rbx
-  _QWORD *i; // rdi
+  _EX_RUNDOWN_REF **v1; // rbx
+  _EX_RUNDOWN_REF *i; // rdi
   signed __int32 result; // eax
 
-  v1 = (_QWORD **)(*(_QWORD *)(a1 + 16) + 24LL);
-  for ( i = *v1; i != v1; i = (_QWORD *)*i )
+  v1 = (_EX_RUNDOWN_REF **)(*(_QWORD *)(a1 + 16) + 24LL);
+  for ( i = *v1; i != (_EX_RUNDOWN_REF *)v1; i = (_EX_RUNDOWN_REF *)i->Count )
   {
-    ExAcquirePushLockExclusiveEx(i - 5, 0);
-    if ( (_InterlockedExchangeAdd64(i - 5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    ExAcquirePushLockExclusiveEx(&i[-5].Count, 0);
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&i[-5], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(i - 5);
     }
-    result = KeAbPostRelease((ULONG_PTR)(i - 5));
+    result = KeAbPostRelease((ULONG_PTR)&i[-5]);
   }
   return result;
 }

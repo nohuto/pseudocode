@@ -43,7 +43,7 @@ __int64 __fastcall COverlayContext::PresentMPO(
   COverlayContext *v6; // r13
   __int64 v8; // rdi
   _BYTE *v9; // rbx
-  int v10; // esi
+  unsigned int v10; // esi
   __int64 v11; // rax
   ULONGLONG v12; // r14
   __int64 v13; // rcx
@@ -571,7 +571,7 @@ LABEL_31:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_OVERLAY_PRESENT_Stop,
         v79,
         1u,

@@ -10,31 +10,31 @@
  *     KxWaitForLockOwnerShip
  */
 
-__int64 __fastcall IopRecordIoAttribution(unsigned __int64 *a1, __int64 a2, char a3)
+__int64 __fastcall IopRecordIoAttribution(unsigned __int64 *a1, IO_ATTRIBUTION_INFORMATION *a2, char a3)
 {
-  int v4; // eax
+  ULONG AllFlags; // eax
   __int64 v6; // r13
   __int64 v7; // rbp
   __int64 v8; // rdi
   __int64 v9; // r12
   __int64 v10; // r15
-  unsigned __int64 v11; // rsi
+  ULONGLONG CurrentTime; // rsi
   int v12; // r9d
   volatile __int64 *v13; // rcx
   unsigned __int8 CurrentIrql; // al
-  _QWORD *v15; // rdx
+  struct _KLOCK_ENTRY *v15; // rdx
   unsigned __int64 v16; // rax
   __int64 result; // rax
-  unsigned __int64 v18; // r8
-  __int64 v19; // rcx
-  unsigned __int64 v20; // rdx
+  ULONGLONG v18; // r8
+  ULONGLONG v19; // rcx
+  ULONGLONG ServiceStartTime; // rdx
   unsigned __int64 v21; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
   unsigned __int8 v24; // [rsp+98h] [rbp+20h]
 
-  v4 = *(_DWORD *)(a2 + 4);
+  AllFlags = a2->Flags.AllFlags;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  if ( (unsigned __int8)v4 == 3 )
+  if ( (unsigned __int8)AllFlags == 3 )
   {
 LABEL_2:
     v6 = 14LL;
@@ -44,7 +44,7 @@ LABEL_2:
     v10 = 12LL;
     goto LABEL_3;
   }
-  if ( (unsigned __int8)v4 != 4 )
+  if ( (unsigned __int8)AllFlags != 4 )
   {
     if ( (a3 & 1) == 0 )
     {
@@ -65,7 +65,7 @@ LABEL_2:
   v9 = 18LL;
   v6 = 19LL;
 LABEL_3:
-  v11 = *(_QWORD *)(a2 + 24);
+  CurrentTime = a2->CurrentTime;
   v12 = 0;
   if ( (a3 & 2) != 0 )
   {
@@ -91,7 +91,7 @@ LABEL_3:
   LockHandle.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v15 = (_QWORD *)_InterlockedExchange64(v13, (__int64)&LockHandle);
+    v15 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v13, (__int64)&LockHandle);
     if ( !v15 )
     {
       goto LABEL_10;
@@ -104,12 +104,12 @@ LABEL_3:
   }
   v12 = 1;
 LABEL_10:
-  if ( (*(_DWORD *)(a2 + 4) & 0x100) != 0 )
+  if ( (a2->Flags.AllFlags & 0x100) != 0 )
   {
     v16 = a1[9];
-    if ( !v16 || v11 < a1[8] )
+    if ( !v16 || CurrentTime < a1[8] )
     {
-      a1[8] = v11;
+      a1[8] = CurrentTime;
     }
     a1[9] = v16 + 1;
     ++a1[v8];
@@ -123,33 +123,32 @@ LABEL_10:
       --a1[9];
       --a1[v8];
     }
-    if ( !_bittest((const signed __int32 *)(a2 + 4), 9u) )
+    if ( !_bittest((const signed __int32 *)&a2->Flags, 9u) )
     {
-      v20 = a1[6];
-      if ( v20 <= *(_QWORD *)(a2 + 16) )
+      ServiceStartTime = a1[6];
+      if ( ServiceStartTime <= a2->ServiceStartTime )
       {
-        v20 = *(_QWORD *)(a2 + 16);
+        ServiceStartTime = a2->ServiceStartTime;
       }
-      if ( v11 >= v20 )
+      if ( CurrentTime >= ServiceStartTime )
       {
-        a1[6] = v11;
-        v18 = v11 - v20;
+        a1[6] = CurrentTime;
+        v18 = CurrentTime - ServiceStartTime;
       }
-      v11 = *(_QWORD *)(a2 + 16);
+      CurrentTime = a2->ServiceStartTime;
     }
     v21 = *(unsigned __int64 *)((char *)a1 + (-(__int64)(a1[8] < a1[7]) & 0xFFFFFFFFFFFFFFF8uLL) + 64);
-    if ( v11 >= v21 )
+    if ( CurrentTime >= v21 )
     {
-      a1[7] = v11;
-      v19 = v11 - v21;
+      a1[7] = CurrentTime;
+      v19 = CurrentTime - v21;
     }
     a1[v7] += v19;
-    if ( !_bittest((const signed __int32 *)(a2 + 4), 9u) )
+    if ( !_bittest((const signed __int32 *)&a2->Flags, 9u) )
     {
       a1[v10] += v18;
-      a1[v9] += *(unsigned int *)(a2 + 8);
-      a1[v6] += (IopDiskIoAttributionBaseIoSize + *(_DWORD *)(a2 + 8) - 1)
-              / (unsigned int)IopDiskIoAttributionBaseIoSize;
+      a1[v9] += a2->Length;
+      a1[v6] += (IopDiskIoAttributionBaseIoSize + a2->Length - 1) / IopDiskIoAttributionBaseIoSize;
     }
   }
   result = 0LL;

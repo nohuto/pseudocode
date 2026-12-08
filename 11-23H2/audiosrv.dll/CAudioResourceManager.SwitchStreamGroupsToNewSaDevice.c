@@ -90,11 +90,11 @@ LABEL_33:
     std::vector<Microsoft::WRL::ComPtr<IProcessSubmixProxy>>::~vector<Microsoft::WRL::ComPtr<IProcessSubmixProxy>>((__int64)&v35);
     return v12;
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_P(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, v11, (__int64)(*((_QWORD *)&v35 + 1) - v35) >> 3);
+    WPP_SF_P(WPP_GLOBAL_Control->Logger, 0x1Du, v11, (__int64)(*((_QWORD *)&v35 + 1) - v35) >> 3);
   }
   v13 = (__int64 *)v35;
   if ( (__int64)(*((_QWORD *)&v35 + 1) - v35) >> 3 )
@@ -147,11 +147,11 @@ LABEL_13:
       *((_QWORD **)&v35 + 1),
       (__int64 *)&v37);
     Microsoft::WRL::ComPtr<IProcessSubmixProxy>::~ComPtr<IProcessSubmixProxy>((__int64 *)&v30);
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Fu, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids);
     }
     Microsoft::WRL::ComPtr<IStreamGroupProxy>::InternalRelease(a7);
     pv = 0LL;
@@ -251,11 +251,11 @@ LABEL_20:
       *((_QWORD **)&v35 + 1),
       v27);
     Microsoft::WRL::ComPtr<IProcessSubmixProxy>::~ComPtr<IProcessSubmixProxy>((__int64 *)&v37);
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x23u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x23u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids);
     }
     v43 = 0;
     Microsoft::WRL::ComPtr<IStreamGroupProxy>::InternalRelease(&v34);

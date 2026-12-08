@@ -20,6 +20,6 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmStoreRequestEx(
     *a5 = a4;
   }
   *(_QWORD *)(a3 + 32) = a5;
-  SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(a2, a3, 0);
+  SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(a2, (struct _IO_STATUS_BLOCK *)a3, 0);
   return 259LL;
 }

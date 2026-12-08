@@ -19,7 +19,7 @@ char __fastcall winrt::Windows::Internal::Shell::implementation::InputSwitchingM
         winrt::Windows::Internal::Shell::implementation::InputSwitchingManager *this)
 {
   __int64 v2; // rax
-  __int64 *v3; // rbx
+  IUnknown *v3; // rbx
   int v4; // esi
   __int64 v5; // rax
   volatile signed __int32 **v6; // rbx
@@ -43,7 +43,7 @@ char __fastcall winrt::Windows::Internal::Shell::implementation::InputSwitchingM
       v2 = std::deque<winrt::Windows::Internal::Shell::implementation::InputSwitcherAsyncAction>::front((_QWORD *)this + 17);
       if ( !*(_DWORD *)v2 )
       {
-        v3 = (__int64 *)(v2 + 16);
+        v3 = (IUnknown *)(v2 + 16);
         *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_InputSwitcherShowTest,_tip_InputSwitcherShowTest>>::operator->(
                       (volatile signed __int32 **)(v2 + 16),
                       &v12)

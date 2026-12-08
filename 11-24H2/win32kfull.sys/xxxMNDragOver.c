@@ -33,7 +33,7 @@ __int64 __fastcall xxxMNDragOver(unsigned __int16 *a1, __int64 a2)
   __int64 v16; // rax
   int v17; // eax
   __int64 v19[2]; // [rsp+30h] [rbp-28h] BYREF
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+40h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+40h] [rbp-18h] BYREF
 
   SmartObjStackRefBase<tagPOPUPMENU>::Init(v19, 0LL);
   v6 = 0LL;
@@ -45,9 +45,9 @@ __int64 __fastcall xxxMNDragOver(unsigned __int16 *a1, __int64 a2)
         (v10 = (__int64 *)MenuStateWindow) != 0LL) )
   {
     ++*(_DWORD *)(v7 + 40);
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, MenuStateWindow);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, MenuStateWindow);
     xxxCallHandleMenuMessages(v7, v10, 160, 0LL, *a1 | (a1[2] << 16));
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v11);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v11);
     LOBYTE(v12) = IsMFMWFPWindow(*(_QWORD *)(v7 + 80));
     if ( v12 )
     {

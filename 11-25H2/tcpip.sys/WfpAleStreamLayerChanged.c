@@ -20,7 +20,7 @@ _QWORD *__fastcall WfpAleStreamLayerChanged(__int16 a1)
 {
   _QWORD *v1; // rdi
   __int64 v3; // rcx
-  BOOL v4; // r12d
+  _BOOL8 v4; // r12
   unsigned int v5; // esi
   __int64 v6; // rdi
   __int64 v7; // rbx
@@ -62,7 +62,7 @@ _QWORD *__fastcall WfpAleStreamLayerChanged(__int16 a1)
   v1 = &v35;
   v35 = &v35;
   v3 = endpointHandleTable;
-  v4 = 1;
+  LODWORD(v4) = 1;
   v36 = &v35;
   v5 = 0;
   memset(Enumerator, 0, 48);

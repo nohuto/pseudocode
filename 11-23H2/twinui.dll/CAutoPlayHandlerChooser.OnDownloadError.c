@@ -20,7 +20,7 @@ void __fastcall CAutoPlayHandlerChooser::OnDownloadError(CAutoPlayHandlerChooser
   v2 = *((_QWORD *)this + 29);
   v5 = StrToID((__int64)L"DownloadingFailedText");
   Descendent = DirectUI::Element::FindDescendent(v2, v5);
-  if ( Descendent && (int)SHFormatResMessageArgAlloc(&_ImageBase, a2, (WCHAR *)&pv) >= 0 )
+  if ( Descendent && (int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, a2, (WCHAR *)&pv) >= 0 )
   {
     DirectUI::Element::SetContentString(Descendent, (__int64)pv);
     DirectUI::Element::SetLayoutPos(Descendent, 1LL);

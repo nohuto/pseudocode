@@ -25,7 +25,7 @@ __int64 __fastcall UdpConnectRedirect(__int64 a1, KSPIN_LOCK *a2)
   int v10; // ecx
   size_t v11; // r8
   KSPIN_LOCK v12; // r8
-  unsigned int *v13; // rbp
+  KSPIN_LOCK v13; // rbp
   int v14; // eax
   int v15; // esi
   signed __int64 v16; // rax
@@ -93,7 +93,7 @@ LABEL_21:
           ;
         }
         v12 = a2[13];
-        v13 = (unsigned int *)a2[9];
+        v13 = a2[9];
         if ( v12 )
         {
           INETADDR_SETSOCKADDR(
@@ -118,7 +118,7 @@ LABEL_21:
           __fastfail(0xEu);
         }
         v14 = AleInspectConnectRequest(
-                v13,
+                (unsigned int *)v13,
                 0LL,
                 0LL,
                 (__int64)UdpConnectRedirectCallback,

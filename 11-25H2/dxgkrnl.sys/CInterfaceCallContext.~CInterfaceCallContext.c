@@ -48,7 +48,7 @@ void __fastcall CInterfaceCallContext::~CInterfaceCallContext(CInterfaceCallCont
   {
     *((_BYTE *)*v1 + 5604) = 0;
     ExReleasePushLockExclusiveEx((PULONG_PTR)*v1 + 695, 0);
-    DpiReleaseCoreSyncAccessSafe(*(_QWORD *)this, *((_BYTE *)this + 38), v3);
+    DpiReleaseCoreSyncAccessSafe(*(struct _DEVICE_OBJECT **)this, *((_BYTE *)this + 38), v3);
   }
   if ( *((_BYTE *)this + 39) )
   {

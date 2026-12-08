@@ -54,17 +54,17 @@ __int64 __fastcall PspConvertSiloToServerSilo(PEJOB Job, char a2, ULONG_PTR a3, 
         SiloRootDirectoryPath < 0)
     || (SiloRootDirectoryPath = ObGetSiloRootDirectoryPath(Job, &v11->SiloRootDirectoryName), SiloRootDirectoryPath < 0)
     || ((CurrentThread = KeGetCurrentThread(),
-         PspLockJobExclusive((__int64)Job, (__int64)CurrentThread),
+         PspLockJobExclusive((__int64)Job, CurrentThread),
          !PsIsServerSilo((__int64)Job))
       ? (!PsGetParentSilo(v14)
-       ? (!PspJobHasChildren((__int64)Job)
+       ? (!PspJobHasChildren(Job)
         ? ((Job->LimitFlags & 0x400000) != 0
          ? (Job->ServerSiloGlobals = v11, SiloRootDirectoryPath = 0)
          : (SiloRootDirectoryPath = -1073741811))
         : (SiloRootDirectoryPath = -1073740529))
        : (SiloRootDirectoryPath = -1073741791))
       : (SiloRootDirectoryPath = -1073740536),
-        PspUnlockJob((__int64)Job, (__int64)CurrentThread),
+        PspUnlockJob((__int64)Job, CurrentThread),
         SiloRootDirectoryPath < 0) )
   {
     PspDeleteServerSiloGlobals((char *)v11);
@@ -72,7 +72,7 @@ __int64 __fastcall PspConvertSiloToServerSilo(PEJOB Job, char a2, ULONG_PTR a3, 
   }
   else
   {
-    EtwTraceJobServerSiloStateChange((__int64)Job, 0);
+    EtwTraceJobServerSiloStateChange(Job, 0);
     if ( (int)PspQueueDeferredWorkAndWait(v15, Job) < 0 )
     {
       return (unsigned int)-1073740955;

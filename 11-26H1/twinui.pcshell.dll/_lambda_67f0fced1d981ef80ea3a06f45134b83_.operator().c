@@ -26,7 +26,7 @@ void __fastcall lambda_67f0fced1d981ef80ea3a06f45134b83_::operator()(__int64 a1,
   _BYTE v7[56]; // [rsp+40h] [rbp-48h] BYREF
   __int64 v8; // [rsp+78h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
-  volatile signed __int32 *v10; // [rsp+90h] [rbp+8h] BYREF
+  RTL_SRWLOCK v10; // [rsp+90h] [rbp+8h] BYREF
 
   tip2::open_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>>(
     (__int64)v7,
@@ -56,10 +56,10 @@ void __fastcall lambda_67f0fced1d981ef80ea3a06f45134b83_::operator()(__int64 a1,
     if ( tip2::details::shared_data<1,0,0>::is_running(v8 + 8) )
     {
       tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(
-        (__int64 *)&v10,
+        &v10,
         &v8);
-      *((_BYTE *)v10 + 305) = 1;
-      tip2::test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>(&v10);
+      *((_BYTE *)v10.Ptr + 305) = 1;
+      tip2::test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((volatile signed __int32 **)&v10);
       tip2::details::shared_data<1,0,0>::complete_without_lock(v8 + 8);
     }
   }

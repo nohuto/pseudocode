@@ -89,7 +89,7 @@ LABEL_7:
   v4 = v6;
   if ( v6 >= 0 )
   {
-    std::wstring::wstring((__int64)&v16.SpinCount, (__int64)&v16);
+    std::wstring::wstring((__int64)&v16.SpinCount, &v16);
     v17 = v15;
     if ( v15 )
     {

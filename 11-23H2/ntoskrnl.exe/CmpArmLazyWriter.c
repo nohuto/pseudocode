@@ -122,7 +122,7 @@ LABEL_11:
       SchedulerAssist[5] &= v22;
       if ( v23 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

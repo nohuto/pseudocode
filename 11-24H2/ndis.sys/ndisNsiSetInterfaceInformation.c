@@ -110,7 +110,7 @@ LABEL_14:
       NdisReferenceWithTag(RefCountTracker, 5u);
       ++v8->Ref;
       KeReleaseSpinLock(&ndisIfListLock, v2);
-      ndisNsiNotifyClientInterfaceChange((__int64)v8, 0, (__int64)v13, 0);
+      ndisNsiNotifyClientInterfaceChange(v8, 0, (__int64)v13, 0);
       v2 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
       IFBLOCK_DECREMENT_REF(v8, 5u);
     }

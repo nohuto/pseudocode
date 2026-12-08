@@ -66,7 +66,7 @@ LABEL_4:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v10);
       return (unsigned int)String;
     }
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)v10);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)v10);
     *a3 = *(struct IInspectable **)v10;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v10);
   }

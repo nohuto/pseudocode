@@ -24,7 +24,7 @@ struct _FILETIME __fastcall CreativeFramework::CommonHelper::StringUtils::GetFil
   const char *v4; // r9
   __int64 v5; // rbx
   const char *v6; // r9
-  _FILETIME v7; // rbx
+  struct _FILETIME v7; // rbx
   FILETIME LocalFileTime; // [rsp+28h] [rbp-E0h] BYREF
   _FILETIME FileTime; // [rsp+30h] [rbp-D8h] BYREF
   _QWORD v11[2]; // [rsp+38h] [rbp-D0h] BYREF

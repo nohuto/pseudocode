@@ -57,7 +57,7 @@ NTSTATUS WheaRegisterErrorSourceOverride(
   v9 = KeGetCurrentThread();
   _disable();
   AbEntrySummary = v9->AbEntrySummary;
-  if ( v9->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, (__int64)v9)) != 0 )
+  if ( v9->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, v9)) != 0 )
   {
     _BitScanForward(&v11, AbEntrySummary);
     v22 = v11;
@@ -146,7 +146,7 @@ NTSTATUS WheaRegisterErrorSourceOverride(
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&WheapSourceConfigOverride[8 * Type]);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&WheapSourceConfigOverride[8 * Type]);
   }
   KeAbPostRelease((ULONG_PTR)&WheapSourceConfigOverride[8 * Type]);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

@@ -26,7 +26,7 @@ __int64 __fastcall CmpGetMappingHiveForString(__m128i *a1, _QWORD *a2)
   WCHAR v13; // r15
   unsigned int j; // edi
   __int64 v16; // r14
-  _WORD *v17; // rcx
+  UNICODE_STRING *v17; // rcx
   WCHAR *v18; // [rsp+20h] [rbp-48h]
   WCHAR *v19; // [rsp+88h] [rbp+20h]
 
@@ -103,10 +103,10 @@ LABEL_22:
     for ( j = 0; j < CmpSIDToHiveMappingCount; ++j )
     {
       v16 = 32LL * j;
-      v17 = (char *)CmpSIDToHiveMapping + v16;
+      v17 = (UNICODE_STRING *)((char *)CmpSIDToHiveMapping + v16);
       if ( *(_DWORD *)((char *)CmpSIDToHiveMapping + v16 + 16) == v5
-        && *v17 == a1->m128i_i16[0]
-        && !(unsigned int)CmpCompareUnicodeString((__int64)v17, (__int64)a1, 0) )
+        && v17->Length == a1->m128i_i16[0]
+        && !(unsigned int)CmpCompareUnicodeString(v17, (__int64)a1, 0) )
       {
         CmSIDMappingCacheHit = j;
         *a2 = *(_QWORD *)((char *)CmpSIDToHiveMapping + v16 + 24);

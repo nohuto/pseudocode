@@ -29,7 +29,7 @@ struct _HAM_RC_TREE_NODE *__fastcall HamRcNodeGetSuccessor(struct _HAM_RC_TREE_N
   unsigned __int64 i; // rbx
   struct _HAM_RC_TREE_NODE *v7; // rax
   _QWORD *v8; // rcx
-  __int64 v9; // rdi
+  struct _HAM_RC_TREE_NODE *v9; // rdi
   signed __int64 v10; // rax
   signed __int64 v11; // rcx
   bool v12; // zf
@@ -181,7 +181,7 @@ LABEL_29:
     {
       return (struct _HAM_RC_TREE_NODE *)i;
     }
-    return (struct _HAM_RC_TREE_NODE *)v9;
+    return v9;
   }
   Successor = (struct _HAM_RC_TREE_NODE *)(v2 - 40);
   if ( _InterlockedIncrement64((volatile signed __int64 *)(v2 - 40 + 24)) <= 1 )

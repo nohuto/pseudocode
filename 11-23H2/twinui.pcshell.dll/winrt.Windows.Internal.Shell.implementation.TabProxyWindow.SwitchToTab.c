@@ -17,8 +17,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
   signed int v6; // eax
   int v7; // ebx
   const char *v8; // r9
-  __int64 v9; // [rsp+0h] [rbp-38h] BYREF
-  const winrt::hresult_error *v10; // [rsp+20h] [rbp-18h] BYREF
+  const winrt::hresult_error *v9; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
@@ -46,10 +45,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
     {
       return;
     }
-    catch ( const winrt::hresult_error *v10 )
+    catch ( const winrt::hresult_error *v9 )
     {
-      v7 = *((_DWORD *)v10 + 3);
-      if ( !Windows::Internal::Shell::IsRpcDisconnectError((Windows::Internal::Shell *)(unsigned int)v7, (int)&v9) )
+      v7 = *((_DWORD *)v9 + 3);
+      if ( !Windows::Internal::Shell::IsRpcDisconnectError((Windows::Internal::Shell *)(unsigned int)v7) )
       {
         wil::details::in1diag3::_FailFast_Unexpected(
           retaddr,

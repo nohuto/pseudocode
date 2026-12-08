@@ -26,7 +26,7 @@
 NTSTATUS __fastcall PspCreateProcess(
         _QWORD *a1,
         int a2,
-        __int64 a3,
+        PCOBJECT_ATTRIBUTES a3,
         ULONG_PTR a4,
         KPROCESSOR_MODE AccessMode,
         int a6,
@@ -37,16 +37,16 @@ NTSTATUS __fastcall PspCreateProcess(
   PVOID v11; // r12
   _BYTE *v12; // r14
   __int64 v13; // rdx
-  int SigningPolicy; // esi
+  NTSTATUS SigningPolicy; // esi
   char v15; // bl
   char v16; // r13
   char v17; // al
   int v18; // eax
-  int v19; // ebx
+  NTSTATUS v19; // ebx
   char v20; // al
   NTSTATUS result; // eax
-  __int64 v22; // rax
-  int v23; // eax
+  PUNICODE_STRING ObjectName; // rax
+  ULONG Attributes; // eax
   int v24; // eax
   const void **v25; // rdx
   char v26; // [rsp+80h] [rbp-248h] BYREF
@@ -99,17 +99,17 @@ NTSTATUS __fastcall PspCreateProcess(
     }
     if ( a3 )
     {
-      if ( *(_QWORD *)(a3 + 8) )
+      if ( a3->RootDirectory )
       {
         return STATUS_INVALID_PARAMETER;
       }
-      v22 = *(_QWORD *)(a3 + 16);
-      if ( !v22
-        || !*(_QWORD *)(v22 + 8)
-        || !*(_WORD *)v22
-        || *(_DWORD *)(a3 + 24) != 512
-        || *(_QWORD *)(a3 + 32)
-        || *(_QWORD *)(a3 + 40) )
+      ObjectName = a3->ObjectName;
+      if ( !ObjectName
+        || !ObjectName->Buffer
+        || !ObjectName->Length
+        || a3->Attributes != 512
+        || a3->SecurityDescriptor
+        || a3->SecurityQualityOfService )
       {
         return STATUS_INVALID_PARAMETER;
       }
@@ -129,24 +129,24 @@ NTSTATUS __fastcall PspCreateProcess(
   {
     if ( AccessMode )
     {
-      if ( (a3 & 3) != 0 )
+      if ( ((unsigned __int8)a3 & 3) != 0 )
       {
         ExRaiseDatatypeMisalignment();
       }
-      v23 = *(_DWORD *)(a3 + 24);
-      *(_DWORD *)&v41[384] = v23;
+      Attributes = a3->Attributes;
+      *(_DWORD *)&v41[384] = Attributes;
     }
     else
     {
-      v23 = *(_DWORD *)(a3 + 24);
+      Attributes = a3->Attributes;
     }
     if ( AccessMode )
     {
-      v24 = v23 & 0x1DF2;
+      v24 = Attributes & 0x1DF2;
     }
     else
     {
-      v24 = v23 & 0x11FF2;
+      v24 = Attributes & 0x11FF2;
     }
     *(_DWORD *)&v41[384] = v24;
   }
@@ -205,7 +205,7 @@ NTSTATUS __fastcall PspCreateProcess(
         if ( (unsigned __int8)v27 > 1u || (v15 = v26) != 0 )
         {
 LABEL_72:
-          SigningPolicy = -1073741637;
+          SigningPolicy = STATUS_NOT_SUPPORTED;
           goto LABEL_27;
         }
 LABEL_15:
@@ -224,7 +224,7 @@ LABEL_16:
             {
               if ( a3 )
               {
-                v25 = *(const void ***)(a3 + 16);
+                v25 = (const void **)a3->ObjectName;
               }
               else
               {

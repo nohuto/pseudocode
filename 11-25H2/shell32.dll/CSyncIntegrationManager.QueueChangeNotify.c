@@ -20,15 +20,15 @@ __int64 __fastcall CSyncIntegrationManager::QueueChangeNotify(
   signed int LastError; // eax
   _BYTE v6[8]; // [rsp+20h] [rbp-18h] BYREF
   HANDLE hMutex; // [rsp+28h] [rbp-10h]
-  __int64 (__fastcall ***v8)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp+8h] BYREF
+  struct ISyncStatusCacheEntry *v8; // [rsp+40h] [rbp+8h] BYREF
 
-  v8 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a2;
+  v8 = a2;
   v3 = -2147467259;
   Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalAddRef((__int64 *)&v8);
   Microsoft::WRL::Wrappers::Mutex::Lock((__int64)this + 160, (__int64)v6, 0x1F4u);
   if ( Microsoft::WRL::Wrappers::Details::SyncLockWithStatusT<Microsoft::WRL::Wrappers::HandleTraits::MutexTraits>::IsLocked((__int64)v6) )
   {
-    v3 = AddEntryToArray((__int64 *)this + 11, &v8);
+    v3 = AddEntryToArray((__int64 *)this + 11, (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v8);
     if ( !ReleaseMutex(hMutex) )
     {
       LastError = GetLastError();

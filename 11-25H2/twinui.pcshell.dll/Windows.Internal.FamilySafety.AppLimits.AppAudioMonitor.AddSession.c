@@ -90,7 +90,7 @@ __int64 __fastcall Windows::Internal::FamilySafety::AppLimits::AppAudioMonitor::
       v26[0]);
   }
   v10 = std::wstring::wstring((char **)v35, v27);
-  std::wstring::wstring((__int64)v32, (__int64)a2);
+  std::wstring::wstring((__int64)v32, (_RTL_CRITICAL_SECTION *)a2);
   v33 = *(_OWORD *)v10;
   v34 = *((_OWORD *)v10 + 1);
   v10[2] = 0LL;

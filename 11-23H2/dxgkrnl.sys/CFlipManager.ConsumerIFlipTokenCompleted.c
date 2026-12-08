@@ -44,7 +44,7 @@ void __fastcall CFlipManager::ConsumerIFlipTokenCompleted(
   __int64 v15; // r9
   int v16; // edx
   int v17; // eax
-  CFlipManager *v18; // rcx
+  CFlipManager::PresentHistory **v18; // rcx
   int updated; // eax
   _LIST_ENTRY *v20; // rax
   _LIST_ENTRY *v21; // rcx
@@ -105,7 +105,7 @@ void __fastcall CFlipManager::ConsumerIFlipTokenCompleted(
       v15 = *((_QWORD *)v14 + 8);
       v16 = -1073741823;
 LABEL_39:
-      v18 = (CFlipManager *)this;
+      v18 = this;
       goto LABEL_40;
     }
     CFlipManager::PurgeSkippedTokens((CFlipManager *)this, *((_QWORD *)v14 + 8), v8);
@@ -118,7 +118,7 @@ LABEL_55:
     if ( !v8 )
     {
       v17 = CFlipManager::ApplyUpdateToConsumer((CFlipManager *)this, UpdateForPresentId);
-      v18 = (CFlipManager *)this;
+      v18 = this;
       if ( v17 < 0 )
       {
         v15 = 0LL;

@@ -18,7 +18,7 @@
  *     PopEnableIrpWatchdog
  */
 
-void __fastcall PopDequeueQuerySetIrp(__int64 a1)
+void __fastcall PopDequeueQuerySetIrp(IRP *a1)
 {
   __int64 v2; // rsi
   __int64 v3; // rax
@@ -52,11 +52,11 @@ void __fastcall PopDequeueQuerySetIrp(__int64 a1)
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
-  PopDiagTraceIrpFinish(a1);
-  PopCompleteIrpWatchdog(a1);
+  PopDiagTraceIrpFinish((__int64)a1);
+  PopCompleteIrpWatchdog((__int64)a1);
   v30 = (__int64 *)&v29;
   v29 = (__int64 *)&v29;
-  v2 = *(_QWORD *)(a1 + 72LL * *(char *)(a1 + 66) + 200);
+  v2 = *((_QWORD *)&a1->Tail.CompletionKey + 9 * a1->StackCount + 10);
   v3 = *(_QWORD *)(v2 + 24);
   if ( v3 )
   {
@@ -84,7 +84,7 @@ void __fastcall PopDequeueQuerySetIrp(__int64 a1)
   {
     v7 = 280LL;
   }
-  v5 = a1 == PopInrushIrp;
+  v5 = a1 == (IRP *)PopInrushIrp;
   *(_QWORD *)(v7 + v4) = 0LL;
   if ( v5 )
   {
@@ -199,8 +199,8 @@ LABEL_11:
     v14 = (IRP *)(v10 - 15);
     *(_QWORD *)(v13 + 8) = &v29;
     v15 = *(struct _DEVICE_OBJECT **)(v10[8] - 32);
-    PopDiagTraceIrpStart(v13, (__int64)(v10 - 15));
-    PopEnableIrpWatchdog((__int64)v14);
+    PopDiagTraceIrpStart(v13, (PIRP)(v10 - 15));
+    PopEnableIrpWatchdog(v14);
     IofCallDriver(v15, v14);
   }
   if ( *(_BYTE *)(v2 + 184) == 2 && *(_DWORD *)(v2 + 188) == 1 )

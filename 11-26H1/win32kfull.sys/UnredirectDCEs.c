@@ -13,50 +13,52 @@
 
 __int64 __fastcall UnredirectDCEs(__int64 a1)
 {
-  __int64 v2; // rdx
+  int v2; // edx
   __int64 v3; // rcx
   __int64 v4; // rdx
   __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   tagDCE *i; // rbx
-  int v8; // eax
-  __int64 v9; // r9
-  __int16 v10; // r10
+  int v10; // eax
+  __int64 v11; // r9
+  __int16 v12; // r10
 
   if ( !GetStyleWindow(a1, 2848) )
   {
-    GreLockVisRgn();
-    v5 = *(_QWORD *)(W32GetUserSessionState(v3, v2) + 58104);
-    for ( i = *(tagDCE **)(v5 + 24); ; i = *(tagDCE **)i )
+    GreLockVisRgn(v3, v2);
+    v7 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 58104);
+    for ( i = *(tagDCE **)(v7 + 24); ; i = *(tagDCE **)i )
     {
-      v5 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 58104) + 24LL;
-      if ( i == (tagDCE *)v5 )
+      v7 = *(_QWORD *)(W32GetUserSessionState(v7, v6) + 58104) + 24LL;
+      if ( i == (tagDCE *)v7 )
       {
-        return GreUnlockVisRgn();
+        return GreUnlockVisRgn(v7);
       }
       if ( (*((_DWORD *)i + 12) & 0x4400800) == 0 && *((_QWORD *)i + 10) )
       {
-        LOBYTE(v8) = IsDesktopWindow(a1);
-        if ( v8 )
+        LOBYTE(v10) = IsDesktopWindow(a1);
+        if ( v10 )
         {
-          if ( a1 != v9 )
+          if ( a1 != v11 )
           {
             continue;
           }
         }
         else
         {
-          while ( a1 != v9 )
+          while ( a1 != v11 )
           {
-            v5 = *(_WORD *)(*(_QWORD *)(v9 + 40) + 42LL) & 0x2FFF;
-            if ( (_DWORD)v5 == 669 )
+            v7 = *(_WORD *)(*(_QWORD *)(v11 + 40) + 42LL) & 0x2FFF;
+            if ( (_DWORD)v7 == 669 )
             {
               goto LABEL_4;
             }
-            v9 = *(_QWORD *)(v9 + 104);
+            v11 = *(_QWORD *)(v11 + 104);
           }
         }
-        LOBYTE(v5) = (v10 & 0x1000) == 0;
-        if ( ((unsigned __int8)v5 & ((v10 & 2) != 0)) == 0 )
+        LOBYTE(v7) = (v12 & 0x1000) == 0;
+        if ( ((unsigned __int8)v7 & ((v12 & 2) != 0)) == 0 )
         {
           UpdateRedirectedDCE(i, 0);
         }

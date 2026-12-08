@@ -8,7 +8,10 @@
  *     memset_0
  */
 
-signed int __fastcall ControllerDetector::RegisterForInterfaceConnectionEvents(__int64 a1, __int128 *a2, __int64 *a3)
+signed int __fastcall ControllerDetector::RegisterForInterfaceConnectionEvents(
+        __int64 a1,
+        __int128 *a2,
+        RTL_SRWLOCK *a3)
 {
   __int128 v6; // xmm0
   CONFIGRET v7; // eax
@@ -16,7 +19,7 @@ signed int __fastcall ControllerDetector::RegisterForInterfaceConnectionEvents(_
   _DWORD v9[4]; // [rsp+20h] [rbp-1C8h] BYREF
   _OWORD v10[25]; // [rsp+30h] [rbp-1B8h] BYREF
 
-  if ( *a3 )
+  if ( a3->Ptr )
   {
     return 0;
   }
@@ -28,9 +31,9 @@ signed int __fastcall ControllerDetector::RegisterForInterfaceConnectionEvents(_
   v10[0] = v6;
   v9[0] = 416;
   wil::details::unique_storage<wil::details::resource_policy<HCMNOTIFICATION__ *,unsigned long (*)(HCMNOTIFICATION__ *),&unsigned long CM_Unregister_Notification(HCMNOTIFICATION__ *),wistd::integral_constant<unsigned __int64,0>,HCMNOTIFICATION__ *,HCMNOTIFICATION__ *,0,std::nullptr_t>>::reset(
-    a3,
+    (__int64 *)a3,
     0LL);
-  v7 = CM_Register_Notification((__int64)v9, a1, (__int64)&ControllerDetector::CMEventCallback, (__int64)a3);
+  v7 = CM_Register_Notification((__int64)v9, a1, (__int64)ControllerDetector::CMEventCallback, (__int64)a3);
   if ( !v7 )
   {
     return 0;

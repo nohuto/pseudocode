@@ -19,7 +19,7 @@ __int64 __fastcall PsSetProcessWin32Process(struct _LIST_ENTRY *Object, struct _
 
   CurrentThread = KeGetCurrentThread();
   v7 = 0;
-  PspLockProcessExclusive((__int64)Object, (__int64)CurrentThread);
+  PspLockProcessExclusive((__int64)Object, CurrentThread);
   if ( a2 )
   {
     if ( (HIDWORD(Object[31].Flink) & 8) != 0 || Object[41].Blink )

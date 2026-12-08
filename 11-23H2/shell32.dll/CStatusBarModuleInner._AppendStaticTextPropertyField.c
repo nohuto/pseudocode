@@ -36,7 +36,7 @@ __int64 __fastcall CStatusBarModuleInner::_AppendStaticTextPropertyField(
     v8 = StrToID((__int64)L"PropertyValue");
     Descendent = DirectUI::Element::FindDescendent((__int64)v14, v8);
     memset(&pvar, 0, sizeof(pvar));
-    PropertyValue = GetPropertyValue((__int64)a4, (__int64)a5, (__int64)&pvar);
+    PropertyValue = GetPropertyValue(a4, (__int64)a5, &pvar);
     if ( PropertyValue < 0 )
     {
       goto LABEL_3;

@@ -19,7 +19,7 @@
  */
 
 int __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CompareOrdinalIgnoreCase(
-        __int64 a1,
+        _EVENT_DATA_DESCRIPTOR *a1,
         const WCHAR *a2,
         int a3)
 {
@@ -27,10 +27,10 @@ int __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolic
   __int64 v4; // rax
   int v5; // r9d
   __int64 v6; // rdx
-  const WCHAR *v7; // rcx
+  const WCHAR *Ptr; // rcx
 
   v3 = a2;
-  v4 = *(_QWORD *)(a1 + 8);
+  v4 = *(_QWORD *)&a1->Size;
   v5 = a2 != 0LL ? a3 : 0;
   if ( !a2 )
   {
@@ -39,17 +39,17 @@ int __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolic
   v6 = -1LL;
   if ( v4 != -1 )
   {
-    v7 = *(const WCHAR **)a1;
+    Ptr = (const WCHAR *)a1->Ptr;
     LODWORD(v6) = v4;
-    if ( v7 )
+    if ( Ptr )
     {
-      return CompareStringOrdinal(v7, v6, v3, v5, 1);
+      return CompareStringOrdinal(Ptr, v6, v3, v5, 1);
     }
 LABEL_9:
-    v7 = &pszDefault;
-    return CompareStringOrdinal(v7, v6, v3, v5, 1);
+    Ptr = &pszDefault;
+    return CompareStringOrdinal(Ptr, v6, v3, v5, 1);
   }
-  if ( !*(_QWORD *)a1 )
+  if ( !a1->Ptr )
   {
     LODWORD(v6) = 0;
     goto LABEL_9;
@@ -58,7 +58,7 @@ LABEL_9:
   {
     ++v6;
   }
-  while ( *(_WORD *)(*(_QWORD *)a1 + 2 * v6) );
-  v7 = *(const WCHAR **)a1;
-  return CompareStringOrdinal(v7, v6, v3, v5, 1);
+  while ( *(_WORD *)(a1->Ptr + 2 * v6) );
+  Ptr = (const WCHAR *)a1->Ptr;
+  return CompareStringOrdinal(Ptr, v6, v3, v5, 1);
 }

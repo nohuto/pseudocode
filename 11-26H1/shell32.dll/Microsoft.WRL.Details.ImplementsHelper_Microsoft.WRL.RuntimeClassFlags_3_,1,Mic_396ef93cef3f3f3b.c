@@ -11,35 +11,35 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v2; // rcx
+  GUID *v2; // rcx
   _QWORD *v3; // r8
   __int64 v4; // r9
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   void **v6; // r8
   __int64 v7; // r9
   void *v8; // rax
   BOOL IsEqualGUID; // eax
-  _DWORD *v10; // rcx
+  GUID *v10; // rcx
   _QWORD *v11; // r8
   __int64 v12; // r9
-  _DWORD *v13; // r10
+  GUID *v13; // r10
   unsigned int v14; // r11d
   __int64 v15; // rax
   __int64 result; // rax
   __int64 v17; // r9
-  _DWORD *v18; // rcx
+  GUID *v18; // rcx
   __int64 v19; // r9
-  _DWORD *v20; // rcx
+  GUID *v20; // rcx
   __int64 v21; // r9
-  _DWORD *v22; // rcx
+  GUID *v22; // rcx
   __int64 v23; // r9
-  _DWORD *v24; // rcx
+  GUID *v24; // rcx
   __int64 v25; // r9
   __int64 v26; // r9
   const struct _GUID *v27; // r10
   unsigned int v28; // r11d
 
-  if ( InlineIsEqualGUID(a2, &GUID_8a9b29f1_7ca7_49de_9bd3_3c5b7184f616) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_8a9b29f1_7ca7_49de_9bd3_3c5b7184f616) )
   {
     *v3 = v4;
     return 0LL;

@@ -38,11 +38,11 @@ char __fastcall WfpAleMatchStatefulEndpoint(
   int v25; // [rsp+80h] [rbp-88h] BYREF
   __int64 v26; // [rsp+88h] [rbp-80h] BYREF
   __int64 *v27; // [rsp+90h] [rbp-78h]
-  char *v28; // [rsp+98h] [rbp-70h]
+  IN_ADDR *v28; // [rsp+98h] [rbp-70h]
   __int128 v29; // [rsp+A0h] [rbp-68h] BYREF
 
   v17 = 0;
-  v28 = a6;
+  v28 = (IN_ADDR *)a6;
   v27 = a9;
   if ( a13 )
   {
@@ -99,7 +99,7 @@ char __fastcall WfpAleMatchStatefulEndpoint(
           && !WfpAleFindRemoteEndpoint(a1, a2, a3, a4, a5, (__int64)v19, 0, a8, (__int64)&v26, 2, 0, a11, a14)
           && *a14 )
         {
-          if ( a11 || (*(_BYTE *)(*a14 + 492LL) & 8) != 0 || HasPrefix(v28, **(char ***)(a4 + 16), a12) )
+          if ( a11 || (*(_BYTE *)(*a14 + 492LL) & 8) != 0 || HasPrefix(v28, **(IN6_ADDR ***)(a4 + 16), a12) )
           {
             return 1;
           }

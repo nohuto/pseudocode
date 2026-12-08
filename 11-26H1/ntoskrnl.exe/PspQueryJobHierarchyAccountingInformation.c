@@ -14,14 +14,14 @@
  *     PspLockJobAndRootShared
  */
 
-void __fastcall PspQueryJobHierarchyAccountingInformation(_QWORD *Object, __int64 a2)
+void __fastcall PspQueryJobHierarchyAccountingInformation(PEJOB Object, __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // rdi
   __int64 v5; // rcx
   __int64 v6; // rcx
   __int64 v7; // r14
-  __int64 v8; // rcx
-  __int64 v9; // rdx
+  _JOB_CPU_RATE_CONTROL *CpuRateControl; // rcx
+  _PROCESS_EXTENDED_ENERGY_VALUES_V1 *EnergyValues; // rdx
   _OWORD *v10; // rbx
   __int64 v11; // rcx
   _OWORD *v12; // rax
@@ -72,44 +72,44 @@ void __fastcall PspQueryJobHierarchyAccountingInformation(_QWORD *Object, __int6
     (__int64)v23,
     1);
   v5 = v25;
-  *(_QWORD *)a2 = v25 + Object[20];
-  *(_QWORD *)(a2 + 16) = Object[23] + v5;
+  *(_QWORD *)a2 = v25 + Object->TotalUserTime.QuadPart;
+  *(_QWORD *)(a2 + 16) = Object->ThisPeriodTotalUserTime.QuadPart + v5;
   v6 = v24;
-  *(_QWORD *)(a2 + 8) = v24 + Object[21];
-  *(_QWORD *)(a2 + 24) = Object[24] + v6;
-  *(_DWORD *)(a2 + 32) = v42 + *((_DWORD *)Object + 52);
-  *(_DWORD *)(a2 + 36) = *((_DWORD *)Object + 53);
-  *(_DWORD *)(a2 + 40) = *((_DWORD *)Object + 54);
-  *(_DWORD *)(a2 + 44) = *((_DWORD *)Object + 55);
-  *(_QWORD *)(a2 + 48) = v29 + Object[73];
-  *(_QWORD *)(a2 + 56) = v30 + Object[74];
-  *(_QWORD *)(a2 + 64) = v31 + Object[75];
-  *(_QWORD *)(a2 + 72) = v32 + Object[76];
-  *(_QWORD *)(a2 + 80) = v33 + Object[77];
-  *(_QWORD *)(a2 + 88) = v34 + Object[78];
-  *(_QWORD *)(a2 + 96) = v37 + Object[79];
-  *(_QWORD *)(a2 + 104) = v38 + Object[80];
-  *(_QWORD *)(a2 + 112) = v39 + Object[81];
-  *(_QWORD *)(a2 + 120) = v40 + Object[82];
-  *(_QWORD *)(a2 + 128) = v41 + Object[83];
-  *(_QWORD *)(a2 + 136) = v28 + Object[25];
-  *(_QWORD *)(a2 + 144) = v27 + Object[22];
-  v7 = v26 + Object[157];
+  *(_QWORD *)(a2 + 8) = v24 + Object->TotalKernelTime.QuadPart;
+  *(_QWORD *)(a2 + 24) = Object->ThisPeriodTotalKernelTime.QuadPart + v6;
+  *(_DWORD *)(a2 + 32) = v42 + Object->TotalPageFaultCount;
+  *(_DWORD *)(a2 + 36) = Object->TotalProcesses;
+  *(_DWORD *)(a2 + 40) = Object->ActiveProcesses;
+  *(_DWORD *)(a2 + 44) = Object->TotalTerminatedProcesses;
+  *(_QWORD *)(a2 + 48) = v29 + Object->ReadOperationCount;
+  *(_QWORD *)(a2 + 56) = v30 + Object->WriteOperationCount;
+  *(_QWORD *)(a2 + 64) = v31 + Object->OtherOperationCount;
+  *(_QWORD *)(a2 + 72) = v32 + Object->ReadTransferCount;
+  *(_QWORD *)(a2 + 80) = v33 + Object->WriteTransferCount;
+  *(_QWORD *)(a2 + 88) = v34 + Object->OtherTransferCount;
+  *(_QWORD *)(a2 + 96) = v37 + Object->DiskIoInfo.BytesRead;
+  *(_QWORD *)(a2 + 104) = v38 + Object->DiskIoInfo.BytesWritten;
+  *(_QWORD *)(a2 + 112) = v39 + Object->DiskIoInfo.ReadOperationCount;
+  *(_QWORD *)(a2 + 120) = v40 + Object->DiskIoInfo.WriteOperationCount;
+  *(_QWORD *)(a2 + 128) = v41 + Object->DiskIoInfo.FlushOperationCount;
+  *(_QWORD *)(a2 + 136) = v28 + Object->TotalContextSwitches;
+  *(_QWORD *)(a2 + 144) = v27 + Object->TotalCycleTime.QuadPart;
+  v7 = v26 + Object->ReadyTime;
   *(_QWORD *)(a2 + 152) = v7;
-  *(_QWORD *)(a2 + 432) = v35 + Object[227];
-  *(_QWORD *)(a2 + 440) = v36 + Object[228];
-  *(_QWORD *)(a2 + 448) = v43[55] + Object[84];
-  *(_QWORD *)(a2 + 456) = v43[56] + Object[85];
-  v8 = Object[155];
-  if ( v8 )
+  *(_QWORD *)(a2 + 432) = v35 + Object->KernelWaitTime;
+  *(_QWORD *)(a2 + 440) = v36 + Object->UserWaitTime;
+  *(_QWORD *)(a2 + 448) = v43[55] + Object->NetworkIoInfo.BytesIn;
+  *(_QWORD *)(a2 + 456) = v43[56] + Object->NetworkIoInfo.BytesOut;
+  CpuRateControl = Object->CpuRateControl;
+  if ( CpuRateControl )
   {
-    *(_QWORD *)(a2 + 152) = v7 + KeQuerySchedulingGroupReadyTime(v8 + 128);
+    *(_QWORD *)(a2 + 152) = v7 + KeQuerySchedulingGroupReadyTime((__int64)&CpuRateControl->SchedulingGroup);
   }
-  v9 = Object[195];
+  EnergyValues = Object->EnergyValues;
   v10 = (_OWORD *)(a2 + 160);
-  if ( v9 )
+  if ( EnergyValues )
   {
-    PsAddProcessEnergyValues(v43, v9);
+    PsAddProcessEnergyValues(v43, (__int64)EnergyValues);
     v11 = 2LL;
     v12 = v43;
     do
@@ -140,9 +140,9 @@ void __fastcall PspQueryJobHierarchyAccountingInformation(_QWORD *Object, __int6
   {
     memset_0(v10, 0, 0x110uLL);
   }
-  if ( Object != (_QWORD *)Object[164] )
+  if ( Object != Object->RootJob )
   {
-    ExReleaseFastResourceShared((ULONG_PTR)(Object + 7), (ULONG_PTR)v21);
+    ExReleaseFastResourceShared((ULONG_PTR)&Object->JobLock, (ULONG_PTR)v21);
     if ( CurrentThread )
     {
       v20 = CurrentThread->SpecialApcDisable++ == -1;
@@ -153,7 +153,7 @@ void __fastcall PspQueryJobHierarchyAccountingInformation(_QWORD *Object, __int6
       }
     }
   }
-  ExReleaseFastResourceShared(Object[164] + 56LL, (ULONG_PTR)v22);
+  ExReleaseFastResourceShared((ULONG_PTR)&Object->RootJob->JobLock, (ULONG_PTR)v22);
   if ( CurrentThread )
   {
     v20 = CurrentThread->SpecialApcDisable++ == -1;

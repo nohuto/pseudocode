@@ -17,7 +17,7 @@ void __fastcall KiDpcWatchdog(struct _KDPC *Dpc, PVOID DeferredContext, PVOID Sy
 
   CurrentPrcb = KeGetCurrentPrcb();
   _disable();
-  KiDpcWatchdogCounterReset((__int64)CurrentPrcb);
+  KiDpcWatchdogCounterReset(CurrentPrcb);
   v5 = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)v5->SchedulerAssist;
   if ( SchedulerAssist )

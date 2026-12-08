@@ -64,11 +64,7 @@ unsigned __int64 __fastcall RtlpHpAllocateHeap(__int64 a1, unsigned __int64 a2, 
       {
         v8 |= 8u;
         if ( (_WORD)v11 != 1
-          || (int)((__int64 (__fastcall *)(__int64, _QWORD, __int64, unsigned __int64 *))CLFS_LSN_NULL_EXT)(
-                    a1,
-                    0LL,
-                    1LL,
-                    &v24) < 0 )
+          || ((int (__fastcall *)(__int64, _QWORD, __int64, unsigned __int64 *))CLFS_LSN_NULL_EXT)(a1, 0LL, 1LL, &v24) < 0 )
         {
           return 0LL;
         }
@@ -132,13 +128,13 @@ unsigned __int64 __fastcall RtlpHpAllocateHeap(__int64 a1, unsigned __int64 a2, 
         && (v8 & 0x30000F08) != 0
         && (v21 = RtlpHpExtrasAppend(a1, v16, a2, v15, v24, v8, 0), v11)
         && ((*(_BYTE *)(v21 + 2) ^= (*(_BYTE *)(v21 + 2) ^ v11) & 0xF, (_WORD)v11 != 1)
-         || (int)((__int64 (__fastcall *)(__int64, unsigned __int64, __int64, unsigned __int64))CLFS_LSN_NULL_EXT)(
-                   a1,
-                   v16,
-                   2LL,
-                   v21 + 16) < 0) )
+         || ((int (__fastcall *)(__int64, unsigned __int64, __int64, unsigned __int64))CLFS_LSN_NULL_EXT)(
+              a1,
+              v16,
+              2LL,
+              v21 + 16) < 0) )
       {
-        RtlpHpFreeHeap(a1, v16, v8, 0, 0LL);
+        RtlpHpFreeHeap((_DWORD *)a1, v16, v8, 0LL, 0LL);
         return 0LL;
       }
       else

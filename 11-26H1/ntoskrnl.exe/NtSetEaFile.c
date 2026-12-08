@@ -144,7 +144,7 @@ LABEL_25:
   v15 = 0;
 LABEL_7:
   v35 = v15;
-  IopResetEvent((__int64)v11);
+  IopResetEvent(v11);
   DeviceObject = IoGetRelatedDeviceObject(v11);
   v16 = (IRP *)IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, 0);
   Irp = v16;

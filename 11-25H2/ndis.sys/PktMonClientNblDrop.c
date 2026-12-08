@@ -15,13 +15,21 @@
  *     _guard_dispatch_icall
  */
 
-void __fastcall PktMonClientNblDrop(__int64 a1, __int64 a2, int a3, __int64 a4, int a5, int a6, int a7, int a8)
+void __fastcall PktMonClientNblDrop(
+        _PKTMON_COMPONENT_CONTEXT *a1,
+        struct _NET_BUFFER_LIST *a2,
+        int a3,
+        __int64 a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8)
 {
-  __int64 v11; // rdx
+  void *CompHandle; // rdx
   __int16 v12; // [rsp+30h] [rbp-58h] BYREF
   int v13; // [rsp+32h] [rbp-56h]
   __int16 v14; // [rsp+36h] [rbp-52h]
-  __int64 v15; // [rsp+38h] [rbp-50h]
+  struct _NET_BUFFER_LIST *v15; // [rsp+38h] [rbp-50h]
   int v16; // [rsp+40h] [rbp-48h]
   int v17; // [rsp+44h] [rbp-44h]
   int v18; // [rsp+48h] [rbp-40h]
@@ -35,11 +43,11 @@ void __fastcall PktMonClientNblDrop(__int64 a1, __int64 a2, int a3, __int64 a4, 
   v14 = 0;
   v19 = 0;
   v21[1] = 0;
-  if ( byte_140133A10 && (*(_DWORD *)(a1 + 56) & 2) != 0 && (*(_DWORD *)(a2 + 128) & 0x8000) == 0 )
+  if ( byte_140133A10 && (*((_DWORD *)a1 + 14) & 2) != 0 && (a2->NblFlags & 0x8000) == 0 )
   {
     if ( ExAcquireRundownProtectionCacheAware(RunRefCacheAware) )
     {
-      v11 = *(_QWORD *)(a1 + 40);
+      CompHandle = a1->CompHandle;
       v15 = a2;
       v12 = 40;
       v18 = a6;
@@ -49,9 +57,9 @@ void __fastcall PktMonClientNblDrop(__int64 a1, __int64 a2, int a3, __int64 a4, 
       v16 = 1;
       v17 = a3;
       v20 = 0LL;
-      (*(void (__fastcall **)(_QWORD, __int64, __int16 *, _WORD *, _QWORD))(*((_QWORD *)&xmmword_140133A30 + 1) + 48LL))(
+      (*(void (__fastcall **)(_QWORD, void *, __int16 *, _WORD *, _QWORD))(*((_QWORD *)&xmmword_140133A30 + 1) + 48LL))(
         xmmword_140133A30,
-        v11,
+        CompHandle,
         &v12,
         v21,
         0LL);

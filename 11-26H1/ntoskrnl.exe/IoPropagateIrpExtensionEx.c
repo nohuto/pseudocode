@@ -39,13 +39,13 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
   {
     if ( (a4 & 1) != 0 )
     {
-      *((_DWORD *)IopAllocateIrpExtension(a2, 2) + 1) = v4;
+      *((_DWORD *)IopAllocateIrpExtension((PIRP)a2, 2) + 1) = v4;
     }
     return 0LL;
   }
-  if ( (a4 & 2) != 0 && IopIrpHasExtensionType(a1, 0) )
+  if ( (a4 & 2) != 0 && IopIrpHasExtensionType((PIRP)a1, 0) )
   {
-    IrpExtension = IopAllocateIrpExtension(a2, v9);
+    IrpExtension = IopAllocateIrpExtension((PIRP)a2, v9);
     if ( !IrpExtension )
     {
       return 3221225626LL;
@@ -53,13 +53,13 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
     *(_OWORD *)(IrpExtension + 12) = *(_OWORD *)(v4 + 24);
   }
   v11 = 1;
-  if ( (a4 & 1) != 0 && IopIrpHasExtensionType(a1, 2u) )
+  if ( (a4 & 1) != 0 && IopIrpHasExtensionType((PIRP)a1, 2u) )
   {
-    *((_DWORD *)IopAllocateIrpExtension(a2, v12) + 1) = *(_DWORD *)(v4 + 4);
+    *((_DWORD *)IopAllocateIrpExtension((PIRP)a2, v12) + 1) = *(_DWORD *)(v4 + 4);
   }
-  if ( (a4 & 4) != 0 && IopIrpHasExtensionType(a1, 5u) )
+  if ( (a4 & 4) != 0 && IopIrpHasExtensionType((PIRP)a1, 5u) )
   {
-    v14 = IopAllocateIrpExtension(a2, v13);
+    v14 = IopAllocateIrpExtension((PIRP)a2, v13);
     if ( !v14 )
     {
       return 3221225626LL;
@@ -73,11 +73,11 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
       guard_dispatch_icall_no_overrides(v16, v15, a3);
     }
   }
-  if ( (a4 & 8) != 0 && IopIrpHasExtensionType(a1, 6u) )
+  if ( (a4 & 8) != 0 && IopIrpHasExtensionType((PIRP)a1, 6u) )
   {
     IopSetDiskIoAttributionExtension(a2, *(_QWORD *)(v4 + 16), (__int64)KeGetCurrentThread(), 1);
   }
-  if ( (a4 & 0x10) != 0 && IopIrpHasExtensionType(a1, 7u) )
+  if ( (a4 & 0x10) != 0 && IopIrpHasExtensionType((PIRP)a1, 7u) )
   {
     v25[0] = 0LL;
     v17 = *(_QWORD *)(v4 + 48);
@@ -91,7 +91,7 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
         {
           return result;
         }
-        v19 = IopAllocateIrpExtension(a2, 7);
+        v19 = IopAllocateIrpExtension((PIRP)a2, 7);
         if ( !v19 )
         {
           return 3221225626LL;
@@ -111,7 +111,7 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
     {
       return 3221225485LL;
     }
-    v22 = IopAllocateIrpExtension(a2, 7);
+    v22 = IopAllocateIrpExtension((PIRP)a2, 7);
     if ( !v22 )
     {
       return 3221225626LL;
@@ -120,11 +120,11 @@ __int64 __fastcall IoPropagateIrpExtensionEx(__int64 a1, __int64 a2, __int64 a3,
     *((_QWORD *)v22 + 5) += v21;
   }
 LABEL_33:
-  if ( (a4 & 0x20) == 0 || !IopIrpHasExtensionType(a1, 8u) )
+  if ( (a4 & 0x20) == 0 || !IopIrpHasExtensionType((PIRP)a1, 8u) )
   {
     return 0LL;
   }
-  v24 = IopAllocateIrpExtension(a2, v23);
+  v24 = IopAllocateIrpExtension((PIRP)a2, v23);
   if ( !v24 )
   {
     return 3221225626LL;

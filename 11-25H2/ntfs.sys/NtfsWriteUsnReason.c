@@ -45,7 +45,7 @@ __int64 __fastcall NtfsWriteUsnReason(__int64 a1, _IRP *a2)
   if ( !a2->RequestorMode )
   {
     CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-    if ( (unsigned int)NtfsDecodeFileObject(a1, (__int64)CurrentStackLocation->FileObject, &v23, v20, &v22, &v19, 0) - 2 > 1 )
+    if ( (unsigned int)NtfsDecodeFileObject(a1, CurrentStackLocation->FileObject, &v23, v20, &v22, &v19, 0) - 2 > 1 )
     {
       if ( NtfsStatusDebugFlags )
       {

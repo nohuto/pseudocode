@@ -67,7 +67,7 @@ LABEL_4:
   {
     if ( (v12 & 1) != 0 )
     {
-      KeYieldProcessorEx(v20);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)v20);
       goto LABEL_4;
     }
     v13 = v12;

@@ -109,7 +109,7 @@ LABEL_15:
   *(_QWORD *)(48 * ((*(_QWORD *)(((v4 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL) >> 12) & 0xFFFFFFFFFFLL)
             - 0x220000000000LL
             + 16) = Pool;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

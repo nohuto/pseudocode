@@ -15,17 +15,17 @@ struct IInspectable __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost
         __int64 *a1)
 {
   _QWORD *v2; // rdi
-  __int64 v4; // [rsp+48h] [rbp+10h] BYREF
+  struct IUnknown v4; // [rsp+48h] [rbp+10h] BYREF
   _QWORD *v5; // [rsp+50h] [rbp+18h] BYREF
 
   *a1 = 0LL;
   v2 = winrt::impl::create_and_initialize<WASDKInitializationWrapper,>();
   v5 = v2;
   winrt::impl::as<winrt::Windows::Foundation::IInspectable,WASDKInitializationWrapper,0>(&v4, v2);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v4);
-  if ( v4 )
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v4);
+  if ( v4.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v4);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v4);
   }
   if ( v2 )
   {

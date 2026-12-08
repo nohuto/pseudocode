@@ -30,13 +30,13 @@ __int64 __fastcall MiHotAddPartitionMemory(ULONG *a1, __int64 *a2, int *a3)
   unsigned __int64 v15; // r8
   int v16; // eax
   int v17; // esi
-  int v18; // esi
+  int Blink_high; // esi
   int v19; // r12d
   char v20; // al
   int v21; // r12d
-  _QWORD *j; // rdi
-  _QWORD *v23; // rax
-  int v24; // r13d
+  _QWORD *p_Flink; // rdi
+  struct _LIST_ENTRY *Flink; // rax
+  int Blink; // r13d
   _QWORD **v25; // rax
   __int64 v26; // r14
   _QWORD *v27; // rcx
@@ -44,27 +44,25 @@ __int64 __fastcall MiHotAddPartitionMemory(ULONG *a1, __int64 *a2, int *a3)
   int v29; // eax
   unsigned int v30; // [rsp+28h] [rbp-69h]
   __int16 v31; // [rsp+28h] [rbp-69h]
-  _QWORD *v32; // [rsp+30h] [rbp-61h] BYREF
-  int v33; // [rsp+38h] [rbp-59h]
-  int v34; // [rsp+3Ch] [rbp-55h]
-  __int128 v35; // [rsp+40h] [rbp-51h] BYREF
-  __int128 v36; // [rsp+50h] [rbp-41h]
-  unsigned __int16 *v37[2]; // [rsp+68h] [rbp-29h] BYREF
-  char v38; // [rsp+78h] [rbp-19h]
-  char v39; // [rsp+79h] [rbp-18h]
-  unsigned int v40; // [rsp+7Ch] [rbp-15h]
-  int v41; // [rsp+80h] [rbp-11h]
-  unsigned __int64 v42; // [rsp+98h] [rbp+7h]
-  __int64 v43; // [rsp+A0h] [rbp+Fh]
-  unsigned int v46; // [rsp+110h] [rbp+7Fh]
+  struct _LIST_ENTRY v32; // [rsp+30h] [rbp-61h] BYREF
+  __int128 v33; // [rsp+40h] [rbp-51h] BYREF
+  __int128 v34; // [rsp+50h] [rbp-41h]
+  unsigned __int16 *v35[2]; // [rsp+68h] [rbp-29h] BYREF
+  char v36; // [rsp+78h] [rbp-19h]
+  char v37; // [rsp+79h] [rbp-18h]
+  unsigned int v38; // [rsp+7Ch] [rbp-15h]
+  int v39; // [rsp+80h] [rbp-11h]
+  unsigned __int64 v40; // [rsp+98h] [rbp+7h]
+  __int64 v41; // [rsp+A0h] [rbp+Fh]
+  unsigned int v44; // [rsp+110h] [rbp+7Fh]
 
   v4 = a3;
   v5 = a1;
-  v35 = 0LL;
-  v36 = 0LL;
-  memset_0(v37, 0, 0x48uLL);
-  v32 = 0LL;
-  v46 = 14;
+  v33 = 0LL;
+  v34 = 0LL;
+  memset_0(v35, 0, 0x48uLL);
+  v32.Flink = 0LL;
+  v44 = 14;
   if ( v5 == &MiSystemPartition && ((*v4 & 4) == 0 || (*v4 & 8) != 0) )
   {
     updated = -1073741637;
@@ -121,8 +119,8 @@ __int64 __fastcall MiHotAddPartitionMemory(ULONG *a1, __int64 *a2, int *a3)
   v16 = *v4;
   if ( (*v4 & 4) != 0 )
   {
-    v39 = 1;
-    v40 = (v16 & 2 | 4u) >> 1;
+    v37 = 1;
+    v38 = (v16 & 2 | 4u) >> 1;
   }
   else
   {
@@ -133,91 +131,91 @@ __int64 __fastcall MiHotAddPartitionMemory(ULONG *a1, __int64 *a2, int *a3)
     }
   }
   updated = 0;
-  v17 = DWORD2(v36);
+  v17 = DWORD2(v34);
   if ( (v5[1] & 0x20) != 0 )
   {
-    v38 = 1;
-    v17 = DWORD2(v36) | 8;
+    v36 = 1;
+    v17 = DWORD2(v34) | 8;
   }
   if ( v12 )
   {
     v19 = *v4;
     v20 = *v4;
-    v33 = 0;
+    LODWORD(v32.Blink) = 0;
     v31 = 8 * (v20 & 8);
     v21 = v19 & 2;
     if ( !v21 )
     {
       v17 |= 0x80u;
     }
-    v37[0] = (unsigned __int16 *)v5;
-    v43 = v9;
-    v18 = v17 | 0x100;
-    v34 = v18;
-    v46 = 12 - (v21 != 0);
-    j = 0LL;
-    v23 = v32;
-    DWORD2(v36) = v18;
-    while ( v23 )
+    v35[0] = (unsigned __int16 *)v5;
+    v41 = v9;
+    Blink_high = v17 | 0x100;
+    HIDWORD(v32.Blink) = Blink_high;
+    v44 = 12 - (v21 != 0);
+    p_Flink = 0LL;
+    Flink = v32.Flink;
+    DWORD2(v34) = Blink_high;
+    while ( Flink )
     {
-      j = v23;
-      v23 = (_QWORD *)*v23;
+      p_Flink = &Flink->Flink;
+      Flink = Flink->Flink;
     }
-    if ( j )
+    if ( p_Flink )
     {
-      v24 = v33;
+      Blink = (int)v32.Blink;
       do
       {
-        v25 = (_QWORD **)j[1];
-        v26 = (__int64)j;
-        v27 = j;
+        v25 = (_QWORD **)p_Flink[1];
+        v26 = (__int64)p_Flink;
+        v27 = p_Flink;
         if ( v25 )
         {
           v28 = *v25;
-          for ( j = (_QWORD *)j[1]; v28; v28 = (_QWORD *)*v28 )
+          for ( p_Flink = (_QWORD *)p_Flink[1]; v28; v28 = (_QWORD *)*v28 )
           {
-            j = v28;
+            p_Flink = v28;
           }
         }
         else
         {
           while ( 1 )
           {
-            j = (_QWORD *)(j[2] & 0xFFFFFFFFFFFFFFFCuLL);
-            if ( !j || (_QWORD *)*j == v27 )
+            p_Flink = (_QWORD *)(p_Flink[2] & 0xFFFFFFFFFFFFFFFCuLL);
+            if ( !p_Flink || (_QWORD *)*p_Flink == v27 )
             {
               break;
             }
-            v27 = j;
+            v27 = p_Flink;
           }
         }
-        if ( !v24 )
+        if ( !Blink )
         {
-          MiActOnPartitionNodePages(v26, v46, v31, v37);
-          if ( v41 < 0 )
+          MiActOnPartitionNodePages(v26, v44, v31, v35);
+          if ( v39 < 0 )
           {
-            updated = v41;
+            updated = v39;
             if ( v21 && RtlAreBitsClearEx((unsigned __int64 *)(v26 + 32), 0LL, *(_QWORD *)(v26 + 32)) )
             {
-              j = (_QWORD *)v26;
+              p_Flink = (_QWORD *)v26;
             }
-            v24 = 1;
+            Blink = 1;
           }
           if ( v21 )
           {
             continue;
           }
         }
-        RtlAvlRemoveNode((unsigned __int64 *)&v32, v26);
+        RtlAvlRemoveNode(&v32, v26);
         MiDeletePartitionPageNode((PVOID *)v26);
       }
-      while ( j );
-      v18 = v34;
+      while ( p_Flink );
+      Blink_high = HIDWORD(v32.Blink);
       v4 = a3;
       v5 = a1;
     }
-    v13 = v42;
-    if ( v42 )
+    v13 = v40;
+    if ( v40 )
     {
       IoUpdateDumpPhysicalRanges();
       goto LABEL_57;
@@ -226,22 +224,22 @@ LABEL_4:
     MiFreePartitionTree((unsigned __int16 *)v5, (unsigned __int64 *)&v32, 0, 0);
     return (unsigned int)updated;
   }
-  v18 = v17 | 2;
-  DWORD2(v36) = v18;
+  Blink_high = v17 | 2;
+  DWORD2(v34) = Blink_high;
 LABEL_57:
   v29 = *v4;
   if ( (*v4 & 2) == 0 )
   {
-    DWORD2(v36) = v18 | 1;
+    DWORD2(v34) = Blink_high | 1;
   }
-  *(_QWORD *)&v35 = &v32;
+  *(_QWORD *)&v33 = &v32;
   if ( (v29 & 4) != 0 )
   {
     MiFreePartitionTree((unsigned __int16 *)v5, (unsigned __int64 *)&v32, 0, 0);
   }
-  else if ( v46 != 12 )
+  else if ( v44 != 12 )
   {
-    MiInsertPartitionPages((unsigned __int16 *)&MiSystemPartition, (unsigned __int16 *)v5, (__int64)&v35, v13);
+    MiInsertPartitionPages((unsigned __int16 *)&MiSystemPartition, (unsigned __int16 *)v5, (__int64)&v33, v13);
   }
   *((_QWORD *)v4 + 1) = v13;
   return (unsigned int)updated;

@@ -19,14 +19,14 @@
 
 __int64 __fastcall AMLIEvalPkgDataElement(__int64 a1, unsigned int a2, __int64 a3)
 {
-  unsigned __int64 v5; // rsi
+  const void *v5; // rsi
   unsigned int v6; // ebx
   __int64 v8; // rcx
   const void *ObjectTypeName; // rax
 
   dword_140089668 = 0;
-  v5 = a2;
-  pszDest = 0;
+  v5 = (const void *)a2;
+  pszDest[0] = 0;
   if ( (gDebugger & 0x1000) != 0 )
   {
     ConPrintf("\nProcess AML Debugger Request.\n");
@@ -38,11 +38,11 @@ __int64 __fastcall AMLIEvalPkgDataElement(__int64 a1, unsigned int a2, __int64 a
   *(_QWORD *)(a3 + 32) = 0LL;
   if ( (gDebugger & 8) != 0 )
   {
-    PrintDebugMessage(0x31u, KeGetCurrentThread(), (const void *)a1, (const void *)v5, 0LL);
+    PrintDebugMessage(0x31u, KeGetCurrentThread(), (const void *)a1, v5, 0LL);
   }
   if ( *(_WORD *)(a1 + 2) == 4 )
   {
-    v6 = EvalPackageElement(*(unsigned int **)(a1 + 32), v5, a3);
+    v6 = EvalPackageElement(*(unsigned int **)(a1 + 32), (unsigned int)v5, a3);
     if ( v6 == 32772 )
     {
       return 259;

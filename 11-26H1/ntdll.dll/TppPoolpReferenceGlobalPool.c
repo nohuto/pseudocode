@@ -110,7 +110,7 @@ __int64 __fastcall TppPoolpReferenceGlobalPool(
             v13 = 384;
           }
         }
-        TpSetPoolMaxThreadsSoftLimit((__int64)v9, v13);
+        TpSetPoolMaxThreadsSoftLimit(v9, v13);
       }
       if ( TppPoolpGlobalPoolStackSize )
       {

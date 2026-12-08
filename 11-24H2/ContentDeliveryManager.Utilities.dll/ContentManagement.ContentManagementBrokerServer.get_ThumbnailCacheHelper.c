@@ -17,16 +17,19 @@ __int64 __fastcall ContentManagement::ContentManagementBrokerServer::get_Thumbna
   unsigned int v4; // ebx
   __int64 v5; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 (__fastcall ***v8)(_QWORD, GUID *, struct ContentManagement::IThumbnailCacheHelper **); // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v8; // [rsp+38h] [rbp+10h] BYREF
 
   *a2 = 0LL;
-  v8 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v8);
+  v8.Reserved.Reserved1 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v8);
   v3 = Microsoft::WRL::Details::MakeAndInitialize<ContentManagement::ThumbnailCacheHelper,ContentManagement::IThumbnailCacheHelper,>(&v8);
   v4 = v3;
   if ( v3 >= 0 )
   {
-    v3 = (**v8)(v8, &GUID_d75aa9a4_4b0c_4d61_8fa9_51016cc2622c, a2);
+    v3 = (**(__int64 (__fastcall ***)(PVOID, GUID *, struct ContentManagement::IThumbnailCacheHelper **))v8.Reserved.Reserved1)(
+           v8.Reserved.Reserved1,
+           &GUID_d75aa9a4_4b0c_4d61_8fa9_51016cc2622c,
+           a2);
     v4 = v3;
     if ( v3 >= 0 )
     {
@@ -45,6 +48,6 @@ __int64 __fastcall ContentManagement::ContentManagementBrokerServer::get_Thumbna
     (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementbroker.cpp",
     (const char *)(unsigned int)v3);
 LABEL_7:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v8);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v8);
   return v4;
 }

@@ -55,7 +55,7 @@ __int64 __fastcall ExpFastResourceLegacyConvertExclusiveToShared2(_QWORD *BugChe
       v11[5] &= v12;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

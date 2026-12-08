@@ -28,7 +28,7 @@ __int64 __fastcall CMultitaskingViewHostBase<IVirtualDesktopSwitcherHost>::Dismi
 {
   _RTL_CRITICAL_SECTION *v2; // rsi
   int v3; // r14d
-  void (__fastcall *v4)(VirtualDesktopSwitcherHost *); // rax
+  void (__fastcall *v4)(VirtualDesktopSwitcherHost *__hidden); // rax
   int v5; // eax
   unsigned int v6; // edi
   __int64 v7; // rcx
@@ -56,7 +56,7 @@ __int64 __fastcall CMultitaskingViewHostBase<IVirtualDesktopSwitcherHost>::Dismi
   v16 = &MultitaskingViewTelemetry::DismissMultitaskingView::`vftable';
   MultitaskingViewTelemetry::DismissMultitaskingView::StartActivity((__int64)&v16, *((_DWORD *)this + 18));
   EventRegistrationHelpers::EventListener_IImmersiveMonitorNotificationService_IImmersiveMonitorNotification__anonymous_namespace_::MonitorEventRegistration_::Unregister((__int64)this + 96);
-  v4 = *(void (__fastcall **)(VirtualDesktopSwitcherHost *))(*(_QWORD *)this + 64LL);
+  v4 = *(void (__fastcall **)(VirtualDesktopSwitcherHost *__hidden))(*(_QWORD *)this + 64LL);
   if ( v4 == VirtualDesktopSwitcherHost::v_DismissView )
   {
     VirtualDesktopSwitcherHost::v_DismissView(this);

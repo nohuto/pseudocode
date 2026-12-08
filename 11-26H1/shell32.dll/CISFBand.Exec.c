@@ -136,7 +136,7 @@ __int64 __fastcall CISFBand::Exec(
         v16 = v25;
       }
       CISFBand::_SetCacheMenuPopup((struct IUnknown **)this - 5, (struct IUnknown *)v16);
-      SafeRelease<IUpdatableItemSet>((__int64 *)&v25);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)&v25);
     }
     if ( a6 )
     {

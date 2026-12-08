@@ -28,7 +28,7 @@ ReadGenAddrEx	0x25CC	.text	ReadGenAddrEx.c	ed051b74c8e0a493
 AmdPctSnapPlatformCtrsEx	0x2630	.text	AmdPctSnapPlatformCtrsEx.c	ee6f693d61ccac93
 ReadGenAddr	0x297C	.text	ReadGenAddr.c	6ef1e57d2aec7544
 ReadIoMemRaw	0x29E0	.text	ReadIoMemRaw.c	db49916e674c43a6
-SetPerformanceBoostMode	0x2A50	.text	SetPerformanceBoostMode.c	f41f53656ff0efdd
+SetPerformanceBoostMode	0x2A50	.text	SetPerformanceBoostMode.c	8765b78cab93c5fb
 InvokePTStateChange	0x2AE0	.text	InvokePTStateChange.c	f4fca857842a14ca
 WriteIoMemRaw	0x2B20	.text	WriteIoMemRaw.c	a11c0863fcb8c9ef
 ProcLibGetProcessorNumber	0x2B8C	.text	ProcLibGetProcessorNumber.c	4bbe8eb4891f87be
@@ -62,7 +62,7 @@ WPP_RECORDER_SF_	0x3C68	.text	WPP_RECORDER_SF_.c	92993e4c44a1d760
 ReadGenAddrHiddenEx	0x3D40	.text	ReadGenAddrHiddenEx.c	5b2d7f1d38ddd6a2
 WriteGenAddrHiddenEx	0x3D74	.text	WriteGenAddrHiddenEx.c	fbe6aa27347e928b
 WriteGenAddrHidden	0x3DA8	.text	WriteGenAddrHidden.c	f9086480b2019144
-WriteIoMemRawHidden	0x3E48	.text	WriteIoMemRawHidden.c	35fc01dfae43a6c6
+WriteIoMemRawHidden	0x3E48	.text	WriteIoMemRawHidden.c	4b7fe1865eb3bd31
 ReadGenAddrHidden	0x3ED8	.text	ReadGenAddrHidden.c	2eec3a678b9d6ca9
 WriteGenAddr	0x3F3C	.text	WriteGenAddr.c	6d2c2b3696baf651
 __report_gsfailure	0x3FC0	.text	__report_gsfailure.c	d324f0a31ebf51b5
@@ -79,10 +79,10 @@ Feature_QosHysteresisExperiment__private_IsEnabledDeviceUsageNoInline	0x4288	.te
 Feature_QosHysteresisExperiment__private_IsEnabledFallback	0x42C0	.text	Feature_QosHysteresisExperiment__private_IsEnabledFallback.c	a9f136d4b4c9fc8d
 IsFastCppcSupported	0x42D8	.text	IsFastCppcSupported.c	c0ec21e3a5400795
 IsTargettedCpuForQosExperiment_AMD	0x4354	.text	IsTargettedCpuForQosExperiment_AMD.c	ebaafbd1801b7ce1
-PerfControlCppcRequestMsrHidden	0x43C0	.text	PerfControlCppcRequestMsrHidden.c	b7577e407970722d
-PerfControlCppcRequestMsrHiddenHv	0x4480	.text	PerfControlCppcRequestMsrHiddenHv.c	b1efe608f1f78c96
+PerfControlCppcRequestMsrHidden	0x43C0	.text	PerfControlCppcRequestMsrHidden.c	e7d4c3bbcf0deb33
+PerfControlCppcRequestMsrHiddenHv	0x4480	.text	PerfControlCppcRequestMsrHiddenHv.c	bc2c1e12b022100e
 PerfControlCppcRequestMsrLp	0x4540	.text	PerfControlCppcRequestMsrLp.c	2ff6a913e0a87d2c
-SetFFHPStateHidden	0x4590	.text	SetFFHPStateHidden.c	602097bc9a71585a
+SetFFHPStateHidden	0x4590	.text	SetFFHPStateHidden.c	32b4a19004d2df00
 wil_details_AreDependenciesEnabled	0x45CC	.text	wil_details_AreDependenciesEnabled.c	65d90c4fea005375
 wil_details_FeatureReporting_IncrementOpportunityInCache	0x464C	.text	wil_details_FeatureReporting_IncrementOpportunityInCache.c	c61821f2e9736bf2
 wil_details_FeatureReporting_IncrementUsageInCache	0x4724	.text	wil_details_FeatureReporting_IncrementUsageInCache.c	5829c905e02a5eae
@@ -111,7 +111,7 @@ GetDevExtByAcpiId	0x5704	.text	GetDevExtByAcpiId.c	19448a963226b995
 GetDevExtFromLpIndex	0x5730	.text	GetDevExtFromLpIndex.c	664f229f3f865de2
 InitializeSingleEnumerationContext	0x575C	.text	InitializeSingleEnumerationContext.c	2746c696f3f15636
 MapAdddressSpaceForGenAddr	0x5774	.text	MapAdddressSpaceForGenAddr.c	b1ed84811b6fe825
-ReadIoMemRawHidden	0x57B8	.text	ReadIoMemRawHidden.c	7e229c19e89cdbdc
+ReadIoMemRawHidden	0x57B8	.text	ReadIoMemRawHidden.c	cb55d3e1303a25d3
 ProcLibTracePccCapChange	0x5848	.text	ProcLibTracePccCapChange.c	3c0b38dab9a421bd
 ProcLibTraceRegisterGroupEvents	0x5880	.text	ProcLibTraceRegisterGroupEvents.c	6f901fc834dcd9c7
 ProcLibTraceRegisterParameterEvents	0x5AF8	.text	ProcLibTraceRegisterParameterEvents.c	ade1a28b250e9f15
@@ -305,7 +305,7 @@ AmdPctGetPlatformCtrInfo	0x23A50	PAGE	AmdPctGetPlatformCtrInfo.c	c86f165998699ad
 AmdPctProbePlatformCtr	0x23A98	PAGE	AmdPctProbePlatformCtr.c	416d2a2f20a50ee6
 GetCppcPerfFeedbackHandler	0x23B40	PAGE	GetCppcPerfFeedbackHandler.c	eec46d9cde7ab9f2
 GetCppcRequestMsrPerfControlHandler	0x23BB0	PAGE	GetCppcRequestMsrPerfControlHandler.c	31d115fa6e2a0786
-InitDriver	0x23E94	PAGE	InitDriver.c	86fb1192ef9d9d86
+InitDriver	0x23E94	PAGE	InitDriver.c	7f8401a48b863e9e
 IsACountMCountSupported	0x2417C	PAGE	IsACountMCountSupported.c	ebabd121c80d39d0
 ValidatePStateCapability	0x241F0	PAGE	ValidatePStateCapability.c	3119dbd25e9aa724
 wil_RtlStagingConfig_QueryFeatureState	0x24294	PAGE	wil_RtlStagingConfig_QueryFeatureState.c	c70406ad724f2648

@@ -9,16 +9,16 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, __int64 *a3)
+__int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, _EVENT_DATA_DESCRIPTOR *a3)
 {
   HRESULT v6; // ebx
   LPVOID v7; // rbx
-  __int64 (__fastcall *v8)(LPVOID, _QWORD, __int64 *); // rdi
-  __int64 v9; // rax
-  __int64 v11; // [rsp+70h] [rbp+40h] BYREF
+  __int64 (__fastcall *v8)(LPVOID, _QWORD, ULONGLONG *); // rdi
+  ULONGLONG v9; // rax
+  ULONGLONG v11; // [rsp+70h] [rbp+40h] BYREF
   LPVOID ppv; // [rsp+78h] [rbp+48h] BYREF
 
-  *a3 = 0LL;
+  a3->Ptr = 0LL;
   v11 = 0LL;
   ppv = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
@@ -29,23 +29,23 @@ __int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, __int64 *a3)
     if ( v6 >= 0 )
     {
       v7 = ppv;
-      v8 = *(__int64 (__fastcall **)(LPVOID, _QWORD, __int64 *))(*(_QWORD *)ppv + 88LL);
-      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v11);
+      v8 = *(__int64 (__fastcall **)(LPVOID, _QWORD, ULONGLONG *))(*(_QWORD *)ppv + 88LL);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v11);
       v6 = v8(v7, 0LL, &v11);
       if ( v6 >= 0 )
       {
         if ( a1 )
         {
-          (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v11 + 32LL))(v11, a1);
+          (*(void (__fastcall **)(ULONGLONG, __int64))(*(_QWORD *)v11 + 32LL))(v11, a1);
         }
-        (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v11 + 144LL))(v11, a2);
+        (*(void (__fastcall **)(ULONGLONG, __int64))(*(_QWORD *)v11 + 144LL))(v11, a2);
         v9 = v11;
         v11 = 0LL;
-        *a3 = v9;
+        a3->Ptr = v9;
       }
     }
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
-  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v11);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v11);
   return (unsigned int)v6;
 }

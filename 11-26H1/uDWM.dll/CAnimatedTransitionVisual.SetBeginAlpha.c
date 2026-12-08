@@ -25,7 +25,7 @@ void __fastcall CAnimatedTransitionVisual::SetBeginAlpha(CAnimatedTransitionVisu
 {
   int *v2; // rax
   __int64 v3; // rdx
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   if ( !*((_BYTE *)this + 904) )
   {

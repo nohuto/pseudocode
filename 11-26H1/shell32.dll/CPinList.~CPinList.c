@@ -19,7 +19,7 @@
 
 void __fastcall CPinList::~CPinList(CPinList *this)
 {
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 1);
   if ( *(_QWORD *)this )
   {
     DSA_DestroyCallback(*(HDSA *)this, (PFNDAENUMCALLBACK)PINENTRY::DestroyCallback, 0LL);

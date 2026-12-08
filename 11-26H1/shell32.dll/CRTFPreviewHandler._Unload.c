@@ -18,7 +18,7 @@ __int64 __fastcall CRTFPreviewHandler::_Unload(CRTFPreviewHandler *this)
     DeleteObject(v2);
     *((_QWORD *)this + 6) = 0LL;
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
   v3 = (HWND)*((_QWORD *)this + 8);
   if ( v3 )
   {

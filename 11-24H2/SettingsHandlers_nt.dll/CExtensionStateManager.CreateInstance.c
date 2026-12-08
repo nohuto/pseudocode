@@ -19,7 +19,7 @@ __int64 __fastcall CExtensionStateManager::CreateInstance(
   unsigned __int16 *v6; // rdx
   CExtensionStateManager *v7; // rbx
   int v8; // edi
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   CExtensionStateManager *v11; // [rsp+40h] [rbp+18h] BYREF
 
   v11 = (CExtensionStateManager *)a3;

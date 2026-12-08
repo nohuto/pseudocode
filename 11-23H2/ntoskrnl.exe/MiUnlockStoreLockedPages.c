@@ -10,11 +10,11 @@
  *     MiWriteCompletePfn
  */
 
-void __fastcall MiUnlockStoreLockedPages(__int64 a1)
+void __fastcall MiUnlockStoreLockedPages(PMDL a1)
 {
-  _QWORD *v1; // r14
+  PMDL v1; // r14
   unsigned int v3; // ebx
-  unsigned __int64 v4; // r13
+  struct _MDL *v4; // r13
   __int64 v5; // rbp
   unsigned __int64 v6; // r15
   unsigned int v7; // ecx
@@ -26,19 +26,18 @@ void __fastcall MiUnlockStoreLockedPages(__int64 a1)
   int v13; // eax
   bool v14; // zf
 
-  v1 = (_QWORD *)(a1 + 48);
+  v1 = a1 + 1;
   v3 = 0;
-  v4 = a1
-     + 48
-     + 8
-     * ((*(unsigned int *)(a1 + 40) + 4095LL + (unsigned __int64)((*(_DWORD *)(a1 + 32) + *(_DWORD *)(a1 + 44)) & 0xFFF)) >> 12);
+  v4 = (PMDL)((char *)a1
+            + 8 * ((a1->ByteCount + 4095LL + (unsigned __int64)((LODWORD(a1->StartVa) + a1->ByteOffset) & 0xFFF)) >> 12)
+            + 48);
   do
   {
-    if ( *v1 == -1LL )
+    if ( v1->Next == (struct _MDL *)-1LL )
     {
       break;
     }
-    v5 = 48LL * *v1 - 0x220000000000LL;
+    v5 = 48 * (__int64)v1->Next - 0x220000000000LL;
     v6 = (unsigned __int8)MiLockPageInline(v5);
     v7 = v3 & 0xFFFFFFFD;
     v3 |= 2u;
@@ -80,8 +79,8 @@ void __fastcall MiUnlockStoreLockedPages(__int64 a1)
     {
       MiReleasePageFileInfo(v9, v8, 0);
     }
-    ++v1;
+    v1 = (PMDL)((char *)v1 + 8);
   }
-  while ( (unsigned __int64)v1 < v4 );
-  *(_WORD *)(a1 + 10) &= ~2u;
+  while ( v1 < v4 );
+  a1->MdlFlags &= ~2u;
 }

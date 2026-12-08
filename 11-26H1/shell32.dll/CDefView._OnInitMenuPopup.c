@@ -41,7 +41,7 @@ __int64 __fastcall CDefView::_OnInitMenuPopup(CDefView *this, HMENU hMenu, UINT 
   __int64 v23; // rcx
   struct IContextMenu *v25[2]; // [rsp+40h] [rbp-59h] BYREF
   void *v26; // [rsp+50h] [rbp-49h] BYREF
-  struct IContextMenu *v27; // [rsp+58h] [rbp-41h] BYREF
+  IUnknown v27; // [rsp+58h] [rbp-41h] BYREF
   tagMENUITEMINFOW mii; // [rsp+60h] [rbp-39h] BYREF
 
   v4 = (HMENU)*((_QWORD *)this + 94);
@@ -66,7 +66,7 @@ __int64 __fastcall CDefView::_OnInitMenuPopup(CDefView *this, HMENU hMenu, UINT 
             }
             v11 = (IUnknown **)((char *)this + 656);
             IUnknown_SetSite(*((IUnknown **)this + 82), 0LL);
-            SafeRelease<IUpdatableItemSet>((__int64 *)this + 82);
+            SafeRelease<IUpdatableItemSet>((IUnknown *)this + 82);
             v12 = *((_DWORD *)this + 186);
             if ( v12 == 2 )
             {
@@ -76,17 +76,17 @@ __int64 __fastcall CDefView::_OnInitMenuPopup(CDefView *this, HMENU hMenu, UINT 
               CDefView::_CreateSelectionContextMenu(this, 0, &GUID_000214e4_0000_0000_c000_000000000046, &v26);
               v14 = *((_QWORD *)this + 78);
               v15 = *((_QWORD *)this + 89);
-              v27 = 0LL;
-              (*(void (__fastcall **)(__int64, __int64, GUID *, struct IContextMenu **))(*(_QWORD *)v14 + 64LL))(
+              v27.lpVtbl = 0LL;
+              (*(void (__fastcall **)(__int64, __int64, GUID *, IUnknown *))(*(_QWORD *)v14 + 64LL))(
                 v14,
                 v15,
                 &GUID_000214e4_0000_0000_c000_000000000046,
                 &v27);
               v25[0] = (struct IContextMenu *)v26;
-              v25[1] = v27;
+              v25[1] = (struct IContextMenu *)v27.lpVtbl;
               Create_ContextMenuOnContextMenuArrayNoDuplicateVerbs(v25, v16, v17, (_QWORD *)this + 82);
-              SafeRelease<IUpdatableItemSet>((__int64 *)&v26);
-              SafeRelease<IUpdatableItemSet>((__int64 *)&v27);
+              SafeRelease<IUpdatableItemSet>((IUnknown *)&v26);
+              SafeRelease<IUpdatableItemSet>(&v27);
             }
             else if ( v12 == 1 )
             {

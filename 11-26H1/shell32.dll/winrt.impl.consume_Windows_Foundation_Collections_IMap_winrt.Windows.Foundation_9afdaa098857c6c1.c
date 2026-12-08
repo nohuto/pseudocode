@@ -17,7 +17,7 @@
 char __fastcall winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
         _QWORD *a2,
-        _QWORD *a3)
+        struct IInspectableVtbl *a3)
 {
   __int64 (__fastcall ***v5)(_QWORD, void *, __int64 *); // rcx
   signed int v6; // eax
@@ -52,7 +52,11 @@ char __fastcall winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::
   winrt::check_hresult((signed int *)&v13, v6, &v11);
   v11 = 0;
   v12 = 0LL;
-  v8 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _BYTE *))(*(_QWORD *)v7 + 80LL))(v7, *a2, *a3, v14);
+  v8 = (*(__int64 (__fastcall **)(__int64, _QWORD, HRESULT (__stdcall *)(IInspectable *, const IID *const, void **), _BYTE *))(*(_QWORD *)v7 + 80LL))(
+         v7,
+         *a2,
+         a3->QueryInterface,
+         v14);
   winrt::check_hresult((signed int *)&v13, v8, &v11);
   winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v10);
   return v14[0];

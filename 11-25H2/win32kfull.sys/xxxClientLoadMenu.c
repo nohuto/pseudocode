@@ -20,7 +20,7 @@ __int64 __fastcall xxxClientLoadMenu(__int64 a1, char **a2)
 {
   __int64 v4; // r9
   unsigned __int8 *v5; // rbx
-  unsigned __int16 v6; // ax
+  __int16 v6; // ax
   int v7; // esi
   __int64 v8; // rsi
   struct tagTHREADINFO *v10; // rax

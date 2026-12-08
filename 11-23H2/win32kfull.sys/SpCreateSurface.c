@@ -15,13 +15,13 @@
  *     GreDwmUseDeviceBitmaps
  */
 
-__int64 __fastcall SpCreateSurface(__int64 a1, __int64 a2, unsigned int *a3)
+__int64 __fastcall SpCreateSurface(__int64 a1, __int64 a2, struct tagSIZE *a3)
 {
   Gre::Base *v6; // rcx
   unsigned int v7; // esi
   Gre::Base *v8; // rcx
   __int64 v9; // r8
-  unsigned int v10; // eax
+  LONG cy; // eax
   __int64 v11; // rdi
   __int64 v13; // [rsp+20h] [rbp-E0h]
   __int64 v14; // [rsp+38h] [rbp-C8h]
@@ -43,7 +43,7 @@ __int64 __fastcall SpCreateSurface(__int64 a1, __int64 a2, unsigned int *a3)
   __int64 v30; // [rsp+198h] [rbp+98h] BYREF
 
   v30 = a2;
-  if ( (!*(_DWORD *)(*(_QWORD *)(SGDGetSessionState() + 32) + 8696LL) || !(unsigned int)GreDwmUseDeviceBitmaps(v6))
+  if ( (!*(_DWORD *)(*(_QWORD *)(SGDGetSessionState(a1) + 32) + 8696LL) || !(unsigned int)GreDwmUseDeviceBitmaps(v6))
     && !(unsigned int)bRemoteDriverNeedsDeviceBitmaps((struct PDEVOBJ *)&v30) )
   {
     v7 = 0;
@@ -52,8 +52,8 @@ LABEL_12:
     LODWORD(v16) = 0;
     LODWORD(v15) = 1;
     LODWORD(v14) = 1;
-    v21[1] = *a3;
-    v10 = a3[1];
+    v21[1] = a3->cx;
+    cy = a3->cy;
     LODWORD(v13) = 0;
     v18 = 0LL;
     v19 = 0;
@@ -61,7 +61,7 @@ LABEL_12:
     v21[3] = 0;
     v23 = 2049LL;
     v21[0] = 6;
-    v21[2] = v10;
+    v21[2] = cy;
     v22 = 0LL;
     if ( (unsigned int)SURFMEM::bCreateDIB((__int64)&v18, (__int64)v21, 0LL, 0LL, v13, 0LL, 0LL, v14, v15, v16, v17) )
     {
@@ -98,7 +98,7 @@ LABEL_12:
     GreAcquireSemaphore(v26);
     EtwTraceGreLockAcquireSemaphoreExclusive((__int64)L"hsemTrg", v26, 11LL);
   }
-  CreateCompatibleSurface((SURFREF *)v24, a2, 6, 0LL, *a3, a3[1], 1u, 0, 1, 1, 0, 0, 0, 0, 0, 0LL);
+  CreateCompatibleSurface((SURFREF *)v24, a2, 6, 0LL, a3->cx, a3->cy, 1u, 0, 1, 1, 0, 0, 0, 0, 0, 0LL);
   if ( !v25 )
   {
     UnexpectedThreadTerminationHandler<DLODCOBJ>::~UnexpectedThreadTerminationHandler<DLODCOBJ>((__int64)v24);

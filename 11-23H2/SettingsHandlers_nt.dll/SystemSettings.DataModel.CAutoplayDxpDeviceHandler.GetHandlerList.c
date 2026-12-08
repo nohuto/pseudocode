@@ -18,10 +18,10 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayDxpDeviceHandler::GetHand
         struct IInspectable **a2)
 {
   void *v4; // rax
-  __int64 v5; // rbx
+  void *v5; // rbx
   int v6; // ebx
-  struct IInspectable *v7; // rax
-  struct IInspectable *v8; // [rsp+40h] [rbp+20h] BYREF
+  struct IInspectable *Ptr; // rax
+  RTL_SRWLOCK v8; // [rsp+40h] [rbp+20h] BYREF
   struct IInspectable *v9; // [rsp+48h] [rbp+28h] BYREF
   struct IInspectable *v10; // [rsp+50h] [rbp+30h] BYREF
   void *v11; // [rsp+58h] [rbp+38h] BYREF
@@ -31,21 +31,21 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayDxpDeviceHandler::GetHand
   {
     return 2147500037LL;
   }
-  v8 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)&v8);
-  v8 = 0LL;
+  v8.Ptr = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v8);
+  v8.Ptr = 0LL;
   v4 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   v11 = v4;
   v5 = 0LL;
   if ( v4 )
   {
-    v5 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
+    v5 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
     v11 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v11);
   if ( v5 )
   {
-    v8 = (struct IInspectable *)v5;
+    v8.Ptr = v5;
     v6 = 0;
   }
   else
@@ -60,7 +60,7 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayDxpDeviceHandler::GetHand
     if ( v6 >= 0 )
     {
       Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-        (__int64)v8,
+        (__int64)v8.Ptr,
         0,
         (__int64)v9,
         1);
@@ -70,13 +70,13 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayDxpDeviceHandler::GetHand
       if ( v6 >= 0 )
       {
         Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-          (__int64)v8,
+          (__int64)v8.Ptr,
           0,
           (__int64)v10,
           1);
-        v7 = v8;
-        v8 = 0LL;
-        *a2 = v7;
+        Ptr = (struct IInspectable *)v8.Ptr;
+        v8.Ptr = 0LL;
+        *a2 = Ptr;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v9);
         v6 = 0;
@@ -87,6 +87,6 @@ __int64 __fastcall SystemSettings::DataModel::CAutoplayDxpDeviceHandler::GetHand
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v9);
   }
 LABEL_14:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)&v8);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v8);
   return (unsigned int)v6;
 }

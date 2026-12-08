@@ -205,7 +205,16 @@ __int64 __fastcall xxxSendMessageCallback(
         *(_QWORD *)&v46 = a6;
         v24 = v45;
       }
-      return xxxInterSendMsgEx((struct tagWND *)a1, a2, 0, a1[2], (__int64)v24, a8, a9);
+      return xxxInterSendMsgEx(
+               (_SLIST_HEADER **)a1,
+               a2,
+               (unsigned __int64)v43,
+               (void **)v42,
+               0,
+               (_SLIST_HEADER *)a1[2],
+               (__int64)v24,
+               a8,
+               a9);
     }
     SharedUserCritOnly::DomainShared<DLT_HOOK>::DomainExclusive<>::ObjectLock<>::ObjectLock<>((__int64)v51);
     v26 = v43;
@@ -216,7 +225,7 @@ __int64 __fastcall xxxSendMessageCallback(
       v45[1] = (__int64)v43;
       v45[0] = v42;
       *(_QWORD *)&v47 = 0LL;
-      xxxCallHook(0, 0LL, (__int64)v45, 4);
+      xxxCallHook(0LL, 0LL, (__int64)v45, 4);
     }
     SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v51);
     FreeDelayedHooks();
@@ -294,7 +303,7 @@ LABEL_29:
         *(_QWORD *)&v46 = v26;
         v45[1] = v42;
         v45[0] = v29;
-        xxxCallHook(0, 0LL, (__int64)v45, 12);
+        xxxCallHook(0LL, 0LL, (__int64)v45, 12);
       }
       SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v51);
       FreeDelayedHooks();
@@ -310,5 +319,5 @@ LABEL_29:
     LODWORD(v46) = a7;
     v11 = v45;
   }
-  return xxxBroadcastMessage(0, a2, (_DWORD)a3, a4, v12, (union tagBROADCASTMSG *)v11, a8);
+  return xxxBroadcastMessage(0LL, a2, a3, (ULONG_PTR *)a4, v12, (union tagBROADCASTMSG *)v11, a8);
 }

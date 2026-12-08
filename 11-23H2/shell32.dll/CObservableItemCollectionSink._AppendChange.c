@@ -19,7 +19,7 @@ void __fastcall CObservableItemCollectionSink::_AppendChange(
         CObservableItemCollectionSink *this,
         const struct CollectionChangeArgs *a2)
 {
-  RTL_SRWLOCK *v4; // rbp
+  struct IShellItemVtbl *v4; // rbp
   char v5; // si
   _QWORD *v6; // rbx
   __int64 v7; // rdx
@@ -27,12 +27,12 @@ void __fastcall CObservableItemCollectionSink::_AppendChange(
   __int64 v9; // rax
   bool v10; // zf
   CollectionChangeArgs *v11; // rcx
-  CObservableItemCollectionSink *v12; // [rsp+40h] [rbp+8h] BYREF
-  CObservableItemCollectionSink *v13; // [rsp+50h] [rbp+18h] BYREF
+  struct IShellItem v12; // [rsp+40h] [rbp+8h] BYREF
+  struct IShellItem v13; // [rsp+50h] [rbp+18h] BYREF
 
-  v4 = (RTL_SRWLOCK *)((char *)this + 96);
+  v4 = (struct IShellItemVtbl *)((char *)this + 96);
   AcquireSRWLockExclusive((PSRWLOCK)this + 12);
-  v12 = (CObservableItemCollectionSink *)v4;
+  v12.lpVtbl = v4;
   if ( *((_DWORD *)this + 26) == -2147483638 || *((_QWORD *)this + 9) )
   {
     v5 = 0;
@@ -77,14 +77,14 @@ LABEL_5:
 LABEL_11:
   if ( v4 )
   {
-    ReleaseSRWLockExclusive(v4);
+    ReleaseSRWLockExclusive((PSRWLOCK)v4);
   }
   if ( v5 )
   {
-    v13 = this;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v13);
-    v12 = this;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v12);
+    v13.lpVtbl = (struct IShellItemVtbl *)this;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v13);
+    v12.lpVtbl = (struct IShellItemVtbl *)this;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v12);
     BeginInvoke__lambda_fbc298754eb7256a143bd2fe6002cc58_(*((_QWORD *)this + 7), &v12);
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v12);
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v13);

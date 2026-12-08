@@ -15,30 +15,30 @@
 __int64 __fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler::LightDismissEventHandler'::`2'::__abi_PointerToMemberWeakRefCapture::Invoke(
         __int64 a1)
 {
-  __int64 v2; // rbx
-  __int64 (__fastcall ***v3)(_QWORD, __int64, __int64 *); // rdi
-  __int64 v4; // rbx
+  struct IUnknown *v2; // rbx
+  struct IUnknown *v3; // rdi
+  struct IUnknown *v4; // rbx
   __int64 pExceptionObject; // [rsp+40h] [rbp+8h] BYREF
-  __int64 (__fastcall ***v7)(_QWORD, __int64, __int64 *); // [rsp+48h] [rbp+10h]
-  __int64 Exception; // [rsp+50h] [rbp+18h]
+  struct IUnknown *v7; // [rsp+48h] [rbp+10h]
+  struct IUnknown *Exception; // [rsp+50h] [rbp+18h]
 
-  v2 = Platform::Details::IWeakReference::Resolve(
-         *(_QWORD *)(a1 + 8),
-         (__int64)&_uuidof__AVGuidedSnapAssistViewController__);
-  pExceptionObject = v2;
-  v3 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))__abi_winrt_ptr_ctor(v2);
+  v2 = (struct IUnknown *)Platform::Details::IWeakReference::Resolve(
+                            *(_QWORD *)(a1 + 8),
+                            (__int64)&_uuidof__AVGuidedSnapAssistViewController__);
+  pExceptionObject = (__int64)v2;
+  v3 = (struct IUnknown *)__abi_winrt_ptr_ctor(v2);
   v7 = v3;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v2);
   if ( !v3 )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::DisconnectedException::DisconnectedException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::DisconnectedException::DisconnectedException((__int64)Exception);
     pExceptionObject = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::DisconnectedException **)&pExceptionObject;
   }
-  v4 = __abi_winrt_cast_to(0, v3, (__int64)&_uuidof__AVGuidedSnapAssistViewController__);
-  pExceptionObject = v4;
-  (*(void (__fastcall **)(__int64))(a1 + 16))(v4 + *(int *)(a1 + 24));
+  v4 = (struct IUnknown *)__abi_winrt_cast_to(0, v3, (__int64)&_uuidof__AVGuidedSnapAssistViewController__);
+  pExceptionObject = (__int64)v4;
+  (*(void (__fastcall **)(char *))(a1 + 16))((char *)v4 + *(int *)(a1 + 24));
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v4);
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v3);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);
 }

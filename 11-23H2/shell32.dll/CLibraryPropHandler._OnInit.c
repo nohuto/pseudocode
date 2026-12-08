@@ -63,7 +63,7 @@ __int64 __fastcall CLibraryPropHandler::_OnInit(CLibraryPropHandler *this)
     if ( v7 >= 0 )
     {
       CLibraryPropHandler::_FillTemplateComboBox((HWND *)this);
-      if ( IsInUsersLibrariesFolder(*((_QWORD *)this + 41)) )
+      if ( IsInUsersLibrariesFolder(*((struct IShellItem **)this + 41)) )
       {
         v8 = ShouldNavPaneShowAllFolders() == 0;
         v9 = GetDlgItem(*((HWND *)this + 53), 34662);

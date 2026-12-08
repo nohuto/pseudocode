@@ -27,8 +27,8 @@
  */
 
 _DWORD *__fastcall ___ConvertDirtyEnumToFlag__MW4ATVDirtyFlags_CAnimatedTransitionVisual__0L__00__YA_AVDirtyFlags__XZ(
-        _DWORD *a1)
+        struct tagPOINT *a1)
 {
-  *a1 = 2048;
+  a1->x = 2048;
   return a1;
 }

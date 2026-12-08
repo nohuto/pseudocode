@@ -13,7 +13,7 @@
  *     RtlGetSystemTimePrecise
  */
 
-unsigned __int64 __fastcall KiLoadDirectoryTableBase(__int64 a1, unsigned __int64 a2)
+unsigned __int64 __fastcall KiLoadDirectoryTableBase(_KPROCESS *a1, unsigned __int64 a2)
 {
   unsigned __int64 v3; // rax
   unsigned __int64 result; // rax
@@ -36,7 +36,7 @@ unsigned __int64 __fastcall KiLoadDirectoryTableBase(__int64 a1, unsigned __int6
       v3 = a2;
     }
     __writegsqword(0xB000u, v3);
-    KiSetAddressPolicy(*(unsigned __int8 *)(a1 + 352));
+    KiSetAddressPolicy(a1->AddressPolicy);
   }
   result = (unsigned int)HvlEnlightenments;
   if ( (HvlEnlightenments & 1) == 0 )

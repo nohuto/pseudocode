@@ -71,7 +71,7 @@ __int64 __fastcall CProperTreeHost::_ConnectToView(CProperTreeHost *this, BOOL f
                 *((IUnknown **)this + 58),
                 (DWORD *)this + 110,
                 0LL);
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 58);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 58);
     v4 = (char *)this + 416;
   }
   ppvOut = 0LL;

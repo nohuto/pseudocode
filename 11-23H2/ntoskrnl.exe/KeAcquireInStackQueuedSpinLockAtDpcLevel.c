@@ -75,7 +75,7 @@ void __stdcall KeAcquireInStackQueuedSpinLockAtDpcLevel(PKSPIN_LOCK SpinLock, PK
 
   LockHandle->LockQueue.Lock = SpinLock;
   LockHandle->LockQueue.Next = 0LL;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     KiAcquireQueuedSpinLockInstrumented((__int64)LockHandle, (volatile __int64 *)SpinLock);
   }
@@ -84,7 +84,7 @@ void __stdcall KeAcquireInStackQueuedSpinLockAtDpcLevel(PKSPIN_LOCK SpinLock, PK
     v3 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)SpinLock, (__int64)LockHandle);
     if ( v3 )
     {
-      KxWaitForLockOwnerShip((__int64)LockHandle, v3);
+      KxWaitForLockOwnerShip(LockHandle, v3);
     }
   }
 }

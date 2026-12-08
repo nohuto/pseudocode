@@ -26,7 +26,7 @@ _BOOL8 __fastcall HMSDCheck(__int64 a1, __int64 a2, __int64 a3)
   memset(&SubjectContext, 0, sizeof(SubjectContext));
   v4 = a3;
   v6 = 0;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   SeCaptureSubjectContext(&SubjectContext);
   LOBYTE(v8) = v3;
   v9 = (_DWORD *)HMValidateHandleNoSecure(a1, v8);

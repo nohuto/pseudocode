@@ -40,7 +40,8 @@ char __fastcall IpNlpValidateLocalAddress(_QWORD *a1)
   if ( !AddressInScope )
   {
     v6 = *(_QWORD **)(v1 + 8);
-    if ( *(_DWORD *)(v6[6] + 12LL) == 24 && IppIsEphemeralAddressCandidate(*(int **)(*v6 + 40LL), **(int ***)(v1 + 16)) )
+    if ( *(_DWORD *)(v6[6] + 12LL) == 24
+      && IppIsEphemeralAddressCandidate(*(int **)(*v6 + 40LL), **(IN_ADDR ***)(v1 + 16)) )
     {
       IppFindOrCreateLocalEphemeralAddress(v8, v7, &AddressInScope);
       v5 = AddressInScope;

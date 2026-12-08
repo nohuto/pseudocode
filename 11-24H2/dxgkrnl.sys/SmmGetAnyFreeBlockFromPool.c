@@ -9,7 +9,7 @@
 
 _QWORD *__fastcall SmmGetAnyFreeBlockFromPool(_QWORD *a1)
 {
-  _QWORD *v2; // rbx
+  __int64 v2; // rbx
 
   if ( (_QWORD *)*a1 == a1 )
   {
@@ -26,7 +26,7 @@ _QWORD *__fastcall SmmGetAnyFreeBlockFromPool(_QWORD *a1)
       0LL,
       0LL);
   }
-  v2 = (_QWORD *)*a1;
+  v2 = *a1;
   SmmRemoveBlockFromPool((__int64)a1, *a1 - 16LL);
-  return v2 - 2;
+  return (_QWORD *)(v2 - 16);
 }

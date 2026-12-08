@@ -29,7 +29,7 @@ char __fastcall ShouldMaximizeOnSmallScreenDevice(
 {
   char v5; // di
   int v6; // r14d
-  int (__fastcall **v7)(_QWORD, GUID *, __int64 **); // rax
+  __int64 (__fastcall **v7)(ApplicationViewHelpers *, GUID *, __int64 *); // rax
   __int64 v8; // rax
   int v10; // r15d
   signed int v11; // eax
@@ -41,7 +41,7 @@ char __fastcall ShouldMaximizeOnSmallScreenDevice(
   ApplicationViewHelpers *WindowForView; // rbx
   HWND v18; // rdx
   HWND v19; // rcx
-  bool v20; // bl
+  char v20; // bl
   __int64 *v21; // [rsp+20h] [rbp-49h] BYREF
   int (__fastcall ***v22)(_QWORD, GUID *, __int64 *); // [rsp+28h] [rbp-41h] BYREF
   __int64 *v23; // [rsp+30h] [rbp-39h] BYREF
@@ -69,9 +69,13 @@ char __fastcall ShouldMaximizeOnSmallScreenDevice(
       (__int64)"pcshell\\twinui\\shellpositioners\\lib\\desktoppositioner.cpp",
       a4);
   }
-  v7 = (int (__fastcall **)(_QWORD, GUID *, __int64 **))*this;
+  v7 = *this;
   v21 = 0LL;
-  if ( (*v7)(this, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, &v21) >= 0 )
+  if ( ((int (__fastcall *)(__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *), GUID *, __int64 **, const char *))*v7)(
+         this,
+         &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b,
+         &v21,
+         a4) >= 0 )
   {
     v22 = 0LL;
     v8 = *v21;

@@ -16,7 +16,7 @@ CDDARenderTarget *__fastcall CDDARenderTarget::CDDARenderTarget(
         struct IDXGIOutputDWM *a2,
         const struct RenderTargetInfo *a3)
 {
-  __int64 v5; // r9
+  struct ID3D11Texture2D *v5; // r9
   bool IsHDR; // al
 
   CRenderTarget::CRenderTarget(this, g_pComposition);

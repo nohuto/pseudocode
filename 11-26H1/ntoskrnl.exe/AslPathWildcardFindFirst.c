@@ -62,7 +62,7 @@ __int64 __fastcall AslPathWildcardFindFirst(NTSTRSAFE_PWSTR pszDest, char *a2, c
   void *v37; // rbx
   PVOID v38; // rax
   size_t v39; // r8
-  void *v40; // rsi
+  char *v40; // rsi
   ULONGLONG v41; // rcx
   unsigned __int64 v42; // rcx
   char *v43; // rdx

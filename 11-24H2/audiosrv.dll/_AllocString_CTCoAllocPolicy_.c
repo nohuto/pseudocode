@@ -30,22 +30,22 @@
  *     memset_0
  */
 
-__int64 __fastcall _AllocString<CTCoAllocPolicy>(__int64 a1, __int64 a2, const WCHAR *a3, _QWORD *a4)
+__int64 __fastcall _AllocString<CTCoAllocPolicy>(__int64 a1, __int64 a2, const WCHAR *a3, IMMDevice *a4)
 {
   unsigned __int64 v4; // rbx
   unsigned __int64 v7; // rdi
   unsigned int v8; // ebx
-  _WORD *v10; // rax
-  _WORD *v11; // rcx
+  struct IMMDeviceVtbl *v10; // rax
+  struct IMMDeviceVtbl *v11; // rcx
   const WCHAR *v12; // r9
   __int64 v13; // rdx
   __int64 v14; // rdx
   __int64 v15; // r10
   signed __int64 v16; // r9
   unsigned __int64 v17; // r8
-  _WORD *v18; // r11
+  struct IMMDeviceVtbl *v18; // r11
   __int16 v19; // ax
-  _WORD *v20; // rax
+  struct IMMDeviceVtbl *v20; // rax
   __int64 v21; // rax
   unsigned __int64 v22; // r8
   unsigned __int64 v23; // r8
@@ -57,17 +57,17 @@ __int64 __fastcall _AllocString<CTCoAllocPolicy>(__int64 a1, __int64 a2, const W
   }
   while ( a3[v4] );
   v7 = v4 + 1;
-  *a4 = 0LL;
-  if ( v4 + 1 >= v4 && (*a4 = 0LL, is_mul_ok(v7, 2uLL)) )
+  a4->lpVtbl = 0LL;
+  if ( v4 + 1 >= v4 && (a4->lpVtbl = 0LL, is_mul_ok(v7, 2uLL)) )
   {
-    v10 = CoTaskMemAlloc(2 * v7);
-    *a4 = v10;
+    v10 = (struct IMMDeviceVtbl *)CoTaskMemAlloc(2 * v7);
+    a4->lpVtbl = v10;
     v11 = v10;
     if ( v10 )
     {
       if ( v7 > 0x7FFFFFFF )
       {
-        *v10 = 0;
+        LOWORD(v10->QueryInterface) = 0;
         return 0;
       }
       else if ( v4 >= 0x7FFFFFFF )
@@ -75,7 +75,7 @@ __int64 __fastcall _AllocString<CTCoAllocPolicy>(__int64 a1, __int64 a2, const W
         v8 = 0;
         if ( v7 )
         {
-          *v10 = 0;
+          LOWORD(v10->QueryInterface) = 0;
         }
       }
       else
@@ -100,23 +100,23 @@ __int64 __fastcall _AllocString<CTCoAllocPolicy>(__int64 a1, __int64 a2, const W
             {
               break;
             }
-            v19 = *(_WORD *)((char *)v11 + v16);
+            v19 = *(_WORD *)((char *)&v11->QueryInterface + v16);
             if ( !v19 )
             {
               break;
             }
-            *v11 = v19;
+            LOWORD(v11->QueryInterface) = v19;
             ++v15;
-            ++v11;
+            v11 = (struct IMMDeviceVtbl *)((char *)v11 + 2);
             --v7;
           }
           while ( v7 );
-          v20 = v11 - 1;
+          v20 = (struct IMMDeviceVtbl *)((char *)v11 - 2);
           if ( v7 )
           {
             v20 = v11;
           }
-          *v20 = 0;
+          LOWORD(v20->QueryInterface) = 0;
           v21 = v15 - 1;
           if ( v7 )
           {
@@ -130,7 +130,7 @@ __int64 __fastcall _AllocString<CTCoAllocPolicy>(__int64 a1, __int64 a2, const W
               v23 = 2 * v22;
               if ( v23 > 2 )
               {
-                memset_0(&v18[v21 + 1], 0, v23 - 2);
+                memset_0((char *)&v18->QueryInterface + 2 * v21 + 2, 0, v23 - 2);
               }
             }
           }

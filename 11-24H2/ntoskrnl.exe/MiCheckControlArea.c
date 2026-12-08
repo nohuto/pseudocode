@@ -218,7 +218,7 @@ LABEL_30:
   {
     if ( a2 == 17 )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         *(_DWORD *)(a1 + 72) = 0;
       }
@@ -229,7 +229,7 @@ LABEL_30:
     }
     else
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         *(_DWORD *)(a1 + 72) = 0;
       }

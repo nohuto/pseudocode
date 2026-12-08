@@ -45,7 +45,7 @@ __int64 __fastcall CCollapsibleDeviceList::Initialize(
   v12 = -2147467259;
   LOWORD(a6) = 0;
   if ( Windows::Internal::ResourceString::FindAndSize(
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          v10,
          (__int64)a3,
          (const unsigned __int16 **)&v17,
@@ -54,7 +54,7 @@ __int64 __fastcall CCollapsibleDeviceList::Initialize(
     v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             v16,
             (__int64)v17,
-            (unsigned __int16)a6);
+            (IRawElementProviderSimple *)(unsigned __int16)a6);
     v11 = v16[0];
     v12 = v13;
   }

@@ -55,7 +55,7 @@ void __fastcall CopilotHotkeyManager::InvokeSystemComposer(CopilotHotkeyManager 
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
     &v15,
     v11,
-    v5);
+    (struct IInspectableVtbl *)v5);
   if ( v13 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v13);
@@ -68,7 +68,7 @@ void __fastcall CopilotHotkeyManager::InvokeSystemComposer(CopilotHotkeyManager 
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
     &v15,
     v11,
-    v6);
+    (struct IInspectableVtbl *)v6);
   if ( v13 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v13);
@@ -79,7 +79,7 @@ void __fastcall CopilotHotkeyManager::InvokeSystemComposer(CopilotHotkeyManager 
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IPropertySet,winrt::hstring,winrt::Windows::Foundation::IInspectable>::Insert(
     &v15,
     v11,
-    v7);
+    (struct IInspectableVtbl *)v7);
   if ( v14 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v14);

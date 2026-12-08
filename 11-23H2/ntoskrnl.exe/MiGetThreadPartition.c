@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall MiGetThreadPartition(__int64 a1)
+__int64 __fastcall MiGetThreadPartition(struct _KTHREAD *a1)
 {
-  return *(_QWORD *)(qword_140C67488 + 8LL * *(unsigned __int16 *)(*(_QWORD *)(a1 + 184) + 1838LL));
+  return *(_QWORD *)(qword_140C67488 + 8LL * a1->ApcState.Process[1].IdealProcessor[25]);
 }

@@ -10,35 +10,35 @@
  *     ?noOverflowCJSCAN@@YAKKGGK@Z
  */
 
-__int64 __fastcall GreGetBitmapBitsSize(__int64 a1)
+__int64 __fastcall GreGetBitmapBitsSize(struct tagBITMAPINFO *a1)
 {
-  unsigned int v2; // eax
+  DWORD biCompression; // eax
   int v3; // ecx
-  unsigned __int16 v4; // r8
-  unsigned int v5; // ecx
-  unsigned __int16 v6; // dx
-  unsigned int v7; // r9d
+  WORD biHeight_high; // r8
+  LONG biWidth_low; // ecx
+  WORD biHeight; // dx
+  unsigned int biWidth_high; // r9d
 
-  if ( *(_DWORD *)a1 == 12 )
+  if ( a1->bmiHeader.biSize == 12 )
   {
-    v7 = *(unsigned __int16 *)(a1 + 6);
-    v5 = *(unsigned __int16 *)(a1 + 4);
-    v4 = *(_WORD *)(a1 + 10);
-    v6 = *(_WORD *)(a1 + 8);
-    return noOverflowCJSCAN(v5, v6, v4, v7);
+    biWidth_high = HIWORD(a1->bmiHeader.biWidth);
+    biWidth_low = LOWORD(a1->bmiHeader.biWidth);
+    biHeight_high = HIWORD(a1->bmiHeader.biHeight);
+    biHeight = a1->bmiHeader.biHeight;
+    return noOverflowCJSCAN(biWidth_low, biHeight, biHeight_high, biWidth_high);
   }
-  v2 = *(_DWORD *)(a1 + 16);
-  if ( v2 <= 0xA )
+  biCompression = a1->bmiHeader.biCompression;
+  if ( biCompression <= 0xA )
   {
     v3 = 1033;
-    if ( _bittest(&v3, v2) )
+    if ( _bittest(&v3, biCompression) )
     {
-      v4 = *(_WORD *)(a1 + 14);
-      v5 = *(_DWORD *)(a1 + 4);
-      v6 = *(_WORD *)(a1 + 12);
-      v7 = abs32(*(_DWORD *)(a1 + 8));
-      return noOverflowCJSCAN(v5, v6, v4, v7);
+      biHeight_high = a1->bmiHeader.biBitCount;
+      biWidth_low = a1->bmiHeader.biWidth;
+      biHeight = a1->bmiHeader.biPlanes;
+      biWidth_high = abs32(a1->bmiHeader.biHeight);
+      return noOverflowCJSCAN(biWidth_low, biHeight, biHeight_high, biWidth_high);
     }
   }
-  return *(unsigned int *)(a1 + 20);
+  return a1->bmiHeader.biSizeImage;
 }

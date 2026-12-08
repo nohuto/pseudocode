@@ -14,7 +14,7 @@
 __int64 __fastcall CPublishedItem::_EnsureItem(CPublishedItem *this, const struct _GUID *a2, void **a3)
 {
   void **v3; // r14
-  __int64 *v7; // rcx
+  struct INamedPropertyStore *v7; // rcx
   int String; // ebx
   const WCHAR *v9; // rdi
   PCWSTR pszPath; // [rsp+30h] [rbp-258h] BYREF
@@ -26,7 +26,7 @@ __int64 __fastcall CPublishedItem::_EnsureItem(CPublishedItem *this, const struc
   {
     return (unsigned int)(**(__int64 (__fastcall ***)(void *, const struct _GUID *, void **))*v3)(*v3, a2, a3);
   }
-  v7 = (__int64 *)*((_QWORD *)this + 5);
+  v7 = (struct INamedPropertyStore *)*((_QWORD *)this + 5);
   pszPath = 0LL;
   String = INamedPropertyStore_GetString(v7, (__int64)L"p", (PWSTR *)&pszPath);
   if ( String >= 0 )

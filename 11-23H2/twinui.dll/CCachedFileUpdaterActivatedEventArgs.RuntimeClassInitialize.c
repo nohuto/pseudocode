@@ -45,7 +45,7 @@ __int64 __fastcall CCachedFileUpdaterActivatedEventArgs::RuntimeClassInitialize(
            (__int64 *)(a1 + 232),
            &GUID_9e6f41e6_baf2_4a97_b600_9333f5df80fd,
            &v10,
-           (int *)&v13);
+           (_FILETIME *)&v13);
   }
   else
   {

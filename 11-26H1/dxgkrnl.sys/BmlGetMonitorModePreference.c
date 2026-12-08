@@ -10,12 +10,12 @@
  *     BmlIsLowResAnalogTvOutput
  */
 
-__int64 __fastcall BmlGetMonitorModePreference(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall BmlGetMonitorModePreference(struct _D3DKMDT_MONITOR_SOURCE_MODE *a1, int a2, __int64 a3)
 {
-  int v3; // ecx
-  int v4; // ecx
-  int v5; // ecx
-  int v6; // ecx
+  __int32 v3; // ecx
+  __int32 v4; // ecx
+  __int32 v5; // ecx
+  __int32 v6; // ecx
   __int64 v7; // rcx
   __int64 v8; // r9
   _DWORD *v9; // r9
@@ -28,7 +28,7 @@ __int64 __fastcall BmlGetMonitorModePreference(__int64 a1, int a2, __int64 a3)
   int v17; // edx
   __int64 v18; // r9
 
-  v3 = *(_DWORD *)(a1 + 84) - 1;
+  v3 = a1->Origin - 1;
   if ( v3 )
   {
     v4 = v3 - 1;

@@ -89,10 +89,10 @@ __int64 __fastcall DeriveStreamGroupParametersForStream(
   _OWORD *v59; // [rsp+D0h] [rbp-30h]
   int v60; // [rsp+D8h] [rbp-28h]
   int v61; // [rsp+DCh] [rbp-24h]
-  char *v62; // [rsp+E0h] [rbp-20h]
+  unsigned __int8 *v62; // [rsp+E0h] [rbp-20h]
   int v63; // [rsp+E8h] [rbp-18h]
   int v64; // [rsp+ECh] [rbp-14h]
-  char *v65; // [rsp+F0h] [rbp-10h]
+  unsigned __int8 *v65; // [rsp+F0h] [rbp-10h]
   int v66; // [rsp+F8h] [rbp-8h]
   int v67; // [rsp+FCh] [rbp-4h]
   StreamGroupParams **v68; // [rsp+100h] [rbp+0h]
@@ -126,10 +126,10 @@ __int64 __fastcall DeriveStreamGroupParametersForStream(
     v68 = &v49;
     v69 = 8;
     v70 = 0;
-    v65 = (char *)&v45;
+    v65 = &v45;
     v66 = 1;
     v67 = 0;
-    v62 = (char *)&v46;
+    v62 = &v46;
     v63 = 1;
     v64 = 0;
     v59 = a6;
@@ -272,7 +272,7 @@ LABEL_34:
         goto LABEL_15;
       }
       wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-        pv,
+        (struct _tagpropertykey *)pv,
         v34,
         0xFFFFFFFFFFFFFFFFuLL,
         v28);
@@ -312,13 +312,13 @@ LABEL_15:
       operator delete(v29);
     }
   }
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(v44) = a8;
     v43[0] = a7;
-    WPP_SF_Idd(*((_QWORD *)WPP_GLOBAL_Control + 2), a7, v26, v54, *(_QWORD *)v43, v44);
+    WPP_SF_Idd(WPP_GLOBAL_Control->Logger, a7, v26, v54, *(_QWORD *)v43, v44);
   }
   if ( v23 )
   {

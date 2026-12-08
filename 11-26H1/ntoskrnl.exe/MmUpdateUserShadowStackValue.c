@@ -25,13 +25,13 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
   ULONG_PTR v5; // rsi
   unsigned int v6; // edi
   unsigned __int64 v7; // rdx
-  BOOL v8; // r14d
+  _BOOL8 v8; // r14
   _QWORD *v9; // rdx
   __int64 v10; // rax
   unsigned __int64 v11; // rax
   __int64 v12; // rcx
   __int64 v13; // rdx
-  struct _LIST_ENTRY **p_Blink; // r15
+  _KPROCESS *v15; // r15
   unsigned __int64 v16; // rdi
   volatile signed __int64 *v17; // r13
   unsigned __int64 PteShadow; // r14
@@ -57,13 +57,13 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
   {
     if ( (*(_DWORD *)(v4 + 48) & 0x1080000) == 0x1080000 )
     {
-      p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
+      v15 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
       v16 = (((a1 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL;
       while ( 1 )
       {
         RtlReadUCharFromUser(a1);
-        LOBYTE(v24) = MiLockWorkingSetShared((__int64)p_Blink);
-        v17 = MiLockLowestValidPageTableEx((__int64)p_Blink, v16, (unsigned __int64 *)&v22, 0);
+        LOBYTE(v24) = MiLockWorkingSetShared(v15);
+        v17 = MiLockLowestValidPageTableEx((__int64)v15, v16, (unsigned __int64 *)&v22, 0);
         PteShadow = *v22;
         if ( (unsigned __int64)v22 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v22 <= 0xFFFFF6FB7DBED7F8uLL )
         {
@@ -74,9 +74,9 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
         {
           break;
         }
-        MiUnlockPageTableInternal((__int64)p_Blink, (unsigned __int64)v17);
+        MiUnlockPageTableInternal((__int64)v15, (unsigned __int64)v17);
         LOBYTE(v21) = v24;
-        MiUnlockWorkingSetShared((__int64)p_Blink, v21);
+        MiUnlockWorkingSetShared((__int64)v15, v21);
       }
       v19 = (PteShadow >> 12) & 0xFFFFFFFFFFLL;
       v20 = 48 * v19 - 0x220000000000LL;
@@ -85,7 +85,7 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v26);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v26);
         }
         while ( *(__int64 *)(v20 + 24) < 0 );
       }
@@ -114,9 +114,9 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
       {
         MiReleasePageFileInfo(v12, v11, 1);
       }
-      MiUnlockPageTableInternal((__int64)p_Blink, (unsigned __int64)v17);
+      MiUnlockPageTableInternal((__int64)v15, (unsigned __int64)v17);
       LOBYTE(v13) = v24;
-      MiUnlockWorkingSetShared((__int64)p_Blink, v13);
+      MiUnlockWorkingSetShared((__int64)v15, v13);
       v6 = !v8 ? 0xC0000272 : 0;
     }
     else

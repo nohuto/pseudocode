@@ -73,10 +73,10 @@ LABEL_13:
       v8 = ((__int64 (__fastcall *)(LPBC, _QWORD *))ppbc->lpVtbl->SetBindOptions)(ppbc, v21);
       if ( v8 < 0 )
       {
-        SafeRelease<IUpdatableItemSet>((__int64 *)&ppbc);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&ppbc);
         goto LABEL_10;
       }
-      v8 = BindCtx_AddObjectParam_6((__int64)ppbc, v9, v10);
+      v8 = BindCtx_AddObjectParam_6(ppbc, v9, v10);
       if ( v8 < 0 )
       {
         goto LABEL_10;

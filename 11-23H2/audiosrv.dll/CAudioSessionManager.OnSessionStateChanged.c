@@ -36,7 +36,7 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
   __int64 v9; // rax
   int v10; // eax
   unsigned int v11; // ebx
-  CAudioSessionManager *v12; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v12; // rcx
   __int64 v13; // rcx
   _DWORD *v14; // rcx
   __int64 v15; // rcx
@@ -87,37 +87,30 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
     else
     {
       v12 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x13u,
-          (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids,
-          0LL,
-          a4);
+        WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x13u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, 0LL, a4);
         v12 = WPP_GLOBAL_Control;
       }
       if ( a3 == AudioSessionStateExpired )
       {
-        if ( v12 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)v12 + 28) & 0x40) != 0
-          && *((_BYTE *)v12 + 25) >= 4u )
+        if ( v12 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v12->Flags[0] & 0x40) != 0 && v12->Level >= 4u )
         {
-          WPP_SF_d(*((_QWORD *)v12 + 2), 0x14u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, a4);
+          WPP_SF_d(v12->Logger, 0x14u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, a4);
         }
         CAudioSessionInstanceId::CAudioSessionInstanceId(
           (CAudioSessionInstanceId *)v23,
           (struct CAudioSession *)((char *)v19 + 584));
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 8));
         v21 = (__int64)this + 8;
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_SS(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x15u,
             (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids,
             0LL,
@@ -141,22 +134,20 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
       }
       else if ( a4 == AudioSessionStateExpired )
       {
-        if ( v12 != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)v12 + 28) & 0x40) != 0
-          && *((_BYTE *)v12 + 25) >= 4u )
+        if ( v12 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v12->Flags[0] & 0x40) != 0 && v12->Level >= 4u )
         {
-          WPP_SF_S(*((_QWORD *)v12 + 2), 0x16u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, 0LL);
+          WPP_SF_S(v12->Logger, 0x16u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, 0LL);
         }
         CAudioSessionInstanceId::CAudioSessionInstanceId(
           (CAudioSessionInstanceId *)v23,
           (struct CAudioSession *)((char *)v19 + 584));
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 8));
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_SS(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x17u,
             (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids,
             0LL,
@@ -166,14 +157,11 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
                (_QWORD *)this + 6,
                (__int64)v23) )
         {
-          if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
-            WPP_SF_(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
-              0x18u,
-              (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids);
+            WPP_SF_(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids);
           }
           CAudioSessionManager::UnregisterInternalAudioSessionNotificationClients(this, v19);
           v14 = (_DWORD *)wil::details::static_lazy<AudioSrvTelemetryProvider>::get(
@@ -190,15 +178,11 @@ __int64 __fastcall CAudioSessionManager::OnSessionStateChanged(
               (const WCHAR **)&v21);
           }
         }
-        else if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-               && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-               && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+               && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+               && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_S(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x19u,
-            (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids,
-            v24);
+          WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)&WPP_c22fced76a16385f24e46043528014d7_Traceguids, v24);
         }
         if ( this != (CAudioSessionManager *)-8LL )
         {

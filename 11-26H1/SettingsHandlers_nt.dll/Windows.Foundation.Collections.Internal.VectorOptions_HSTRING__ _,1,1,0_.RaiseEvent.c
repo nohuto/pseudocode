@@ -63,7 +63,7 @@ __int64 Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,
       v13 = a3;
       v15 = 0LL;
       wil::AcquireSRWLockExclusive(v12, (RTL_SRWLOCK *)(a2 + 8));
-      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)&v15, (volatile int *)a2);
+      Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)&v15, (RTL_SRWLOCK *)a2);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v12);
       v9 = v15;
       if ( v15 )

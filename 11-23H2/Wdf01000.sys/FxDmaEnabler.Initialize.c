@@ -145,7 +145,9 @@ LABEL_28:
                 v30 = 12;
                 goto LABEL_27;
               }
-              if ( unk_1C009FD74 > 6u || unk_1C009FD74 == 6 && unk_1C009FD78 >= 2u )
+              if ( FxLibraryGlobals.OsVersionInfo.dwMajorVersion > 6
+                || FxLibraryGlobals.OsVersionInfo.dwMajorVersion == 6
+                && FxLibraryGlobals.OsVersionInfo.dwMinorVersion >= 2 )
               {
                 v8 = 3;
                 deviceDescription.DmaAddressWidth = Config->AddressWidthOverride;

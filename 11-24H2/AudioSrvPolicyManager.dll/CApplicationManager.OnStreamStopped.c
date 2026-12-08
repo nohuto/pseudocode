@@ -51,7 +51,7 @@ __int64 __fastcall CApplicationManager::OnStreamStopped(
   PVOID v11; // rbx
   int v13; // eax
   int v14; // r15d
-  __int16 *v15; // rdx
+  IMAGE_DOS_HEADER *v15; // rdx
   int v16; // ecx
   __int64 v17; // rcx
   __int64 v18; // r8
@@ -119,7 +119,7 @@ __int64 __fastcall CApplicationManager::OnStreamStopped(
   int v80; // eax
   int v81; // eax
   int v82; // eax
-  BOOL v83; // ebx
+  _BOOL8 v83; // rbx
   const wchar_t *v84; // rax
   __int64 v85; // r10
   _QWORD *v86; // rbx
@@ -151,14 +151,14 @@ __int64 __fastcall CApplicationManager::OnStreamStopped(
   v107 = this;
   v97 = g_ApplicationManager;
   v94 = a2[28];
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     v6 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a4 + 48LL))(a4);
     v7 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a4 + 56LL))(a4);
     v8 = StreamTypeToString(v7);
-    WPP_SF_dSd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, v9, *((_DWORD *)pv + 40), v8, v6);
+    WPP_SF_dSd(WPP_GLOBAL_Control->Logger, 0xBu, v9, *((_DWORD *)pv + 40), v8, v6);
   }
   v10 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *))(*(_QWORD *)a4 + 48LL))(a4);
   v11 = pv;
@@ -184,7 +184,7 @@ __int64 __fastcall CApplicationManager::OnStreamStopped(
   {
     goto LABEL_13;
   }
-  if ( (*(unsigned int (__fastcall **)(PVOID, __int16 *))(*(_QWORD *)v11 + 136LL))(v11, &_ImageBase)
+  if ( (*(unsigned int (__fastcall **)(PVOID, IMAGE_DOS_HEADER *))(*(_QWORD *)v11 + 136LL))(v11, &_ImageBase)
     || (*(unsigned int (__fastcall **)(PVOID))(*(_QWORD *)v11 + 376LL))(v11) )
   {
 LABEL_12:
@@ -197,7 +197,7 @@ LABEL_12:
   }
 LABEL_13:
   if ( v16 == 3
-    && !(*(unsigned int (__fastcall **)(struct IAudioStreamInfo *, __int16 *))(*(_QWORD *)a4 + 56LL))(a4, v15) )
+    && !(*(unsigned int (__fastcall **)(struct IAudioStreamInfo *, IMAGE_DOS_HEADER *))(*(_QWORD *)a4 + 56LL))(a4, v15) )
   {
     CDuckingManager::OnRenderCommunicationsStreamStateChanged(v17, (__int64)a3, v18, 0, (__int64)a4);
   }
@@ -205,7 +205,7 @@ LABEL_13:
   v103 = &v94;
   v104 = &v107;
   v105 = 1;
-  v19 = (unsigned __int16 *)(*(__int64 (__fastcall **)(struct IAudioSessionInfo *, __int16 *))(*(_QWORD *)a3 + 72LL))(
+  v19 = (unsigned __int16 *)(*(__int64 (__fastcall **)(struct IAudioSessionInfo *, IMAGE_DOS_HEADER *))(*(_QWORD *)a3 + 72LL))(
                               a3,
                               v15);
   v100 = v19;
@@ -250,12 +250,12 @@ LABEL_13:
   v24 = v22[88];
   if ( (_DWORD)v23 != (_DWORD)v24 )
   {
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_dSS(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         (__int64)off_1800567C8[v24],
         (__int64)WPP_GLOBAL_Control,
         v22[40],
@@ -540,9 +540,9 @@ LABEL_112:
         }
         PLMExemptionStatus = CApplicationManager::GetPLMExemptionStatus((__int64)v64, v63, SoundLevel);
         LODWORD(SessionId) = PLMExemptionStatus;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+          && WPP_GLOBAL_Control->Level >= 5u )
         {
           v69 = L"(override)";
           if ( !*(_DWORD *)(v63 + 640) )
@@ -589,9 +589,9 @@ LABEL_112:
             *(_DWORD *)(v63 + 216) = v67;
             if ( v82 != v67 )
             {
-              if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+                && WPP_GLOBAL_Control->Level >= 4u )
               {
                 v84 = SoundLevelToString(v67);
                 WPP_SF_SS(
@@ -629,11 +629,11 @@ LABEL_112:
               v99 = (struct IDuckingController *)(v63 + 224);
               *(_DWORD *)(v63 + 272) = 1;
               v96 = 0LL;
-              if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+                && WPP_GLOBAL_Control->Level >= 4u )
               {
-                WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids);
+                WPP_SF_(WPP_GLOBAL_Control->Logger, 0x14u, &WPP_779210261cfa344ddffcdd5800459f11_Traceguids);
               }
               v96 = -4400000LL;
               (*(void (__fastcall **)(struct CAudioThreadPool *, _QWORD, __int64 *, _QWORD, _DWORD))(*(_QWORD *)ThreadPool + 24LL))(

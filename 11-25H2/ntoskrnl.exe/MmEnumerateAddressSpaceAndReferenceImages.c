@@ -54,7 +54,7 @@ __int64 __fastcall MmEnumerateAddressSpaceAndReferenceImages(PRKPROCESS PROCESS,
   int v34; // ecx
   unsigned int v35; // [rsp+20h] [rbp-78h]
   int v36; // [rsp+24h] [rbp-74h]
-  __int64 Pool; // [rsp+28h] [rbp-70h]
+  PVOID Pool; // [rsp+28h] [rbp-70h]
   _KAPC_STATE ApcState; // [rsp+30h] [rbp-68h] BYREF
 
   v4 = a2 & 1;
@@ -89,8 +89,8 @@ __int64 __fastcall MmEnumerateAddressSpaceAndReferenceImages(PRKPROCESS PROCESS,
     v10 = (unsigned __int64)&Blink->Flink + 1;
     if ( v10 <= 0x555555555555555LL )
     {
-      Pool = MiAllocatePool(0x100uLL, 48 * v10);
-      v8 = Pool;
+      Pool = MiAllocatePool(0x100uLL, 48 * v10, 808546381);
+      v8 = (__int64)Pool;
       if ( Pool )
       {
         v11 = *(_QWORD **)&PROCESS[3].Header.Lock;
@@ -107,7 +107,7 @@ __int64 __fastcall MmEnumerateAddressSpaceAndReferenceImages(PRKPROCESS PROCESS,
             if ( !i )
             {
               *(_QWORD *)v8 = 0LL;
-              v8 = Pool;
+              v8 = (__int64)Pool;
               goto LABEL_42;
             }
             v26 = (_QWORD **)i[1];

@@ -34,7 +34,7 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityByDescriptor(
   unsigned int v12; // ecx
   int v13; // ebx
   unsigned int v14; // eax
-  volatile signed __int32 *v15; // rdi
+  _DWORD *v15; // rdi
   volatile signed __int32 *CachedSharedSecurityByHashUnsafe; // rsi
   _LIST_ENTRY *Blink; // rdi
   _LIST_ENTRY *v18; // rcx
@@ -44,12 +44,12 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityByDescriptor(
   signed __int32 v22; // ebx
   bool v23; // cc
   signed __int32 v24; // ebx
-  char *PoolWithTag; // rax
+  _DWORD *PoolWithTag; // rax
   _DWORD *v26; // r14
   unsigned int v27; // r8d
   size_t Size; // [rsp+38h] [rbp-90h] BYREF
   int v30; // [rsp+40h] [rbp-88h]
-  char *v31; // [rsp+48h] [rbp-80h]
+  _DWORD *v31; // [rsp+48h] [rbp-80h]
   int v32; // [rsp+50h] [rbp-78h]
   volatile signed __int32 *v33; // [rsp+58h] [rbp-70h]
   void *Buf2; // [rsp+60h] [rbp-68h] BYREF
@@ -80,8 +80,7 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityByDescriptor(
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000079, 0x1F0F62u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741703, 0, 0, 2035554LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC0000079, 0LL, 0LL, 2035554LL);
     }
     Buf2 = ::SecurityDescriptor;
     LODWORD(Size) = ::Length;
@@ -91,8 +90,7 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityByDescriptor(
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC000000D, 0x1F0F6Cu);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741811, 0, 0, 2035564LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(a1, 0xC000000D, 0LL, 0LL, 2035564LL);
     }
   }
   v11 = Buf2;
@@ -112,13 +110,13 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityByDescriptor(
     v38 = v11;
   }
   v32 = v13;
-  v15 = (volatile signed __int32 *)*((_QWORD *)&a1[6].Flink[217].Flink + (v13 & 0x7F));
+  v15 = (_DWORD *)*((_QWORD *)&a1[6].Flink[217].Flink + (v13 & 0x7F));
   if ( v15
-    && *((_DWORD *)v15 + 2) == v13
-    && *((unsigned int *)v15 + 6) - 20LL == (unsigned int)Size
-    && !memcmp((const void *)(v15 + 7), Buf2, (unsigned int)Size) )
+    && v15[2] == v13
+    && (unsigned int)v15[6] - 20LL == (unsigned int)Size
+    && !memcmp(v15 + 7, Buf2, (unsigned int)Size) )
   {
-    v31 = (char *)v15;
+    v31 = v15;
     if ( _InterlockedIncrement(v15) <= 1 )
     {
       __fastfail(0xEu);
@@ -135,18 +133,18 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityByDescriptor(
       }
       ExRaiseStatus(STATUS_DRIVER_INTERNAL_ERROR);
     }
-    PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned int)(Size + 28), 'SFtN');
-    v15 = (volatile signed __int32 *)PoolWithTag;
+    PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned int)(Size + 28), 'SFtN');
+    v15 = PoolWithTag;
     NewSecurityDescriptor[1] = PoolWithTag;
     v31 = PoolWithTag;
-    v26 = PoolWithTag + 28;
+    v26 = PoolWithTag + 7;
     if ( a5 )
     {
-      memmove(PoolWithTag + 28, Buf2, (unsigned int)Size);
+      memmove(PoolWithTag + 7, Buf2, (unsigned int)Size);
     }
     else
     {
-      NewSecurityDescriptor[0] = PoolWithTag + 28;
+      NewSecurityDescriptor[0] = PoolWithTag + 7;
       if ( RtlNormalizeSecurityDescriptor(&Buf2, Size, NewSecurityDescriptor, (PDWORD)&Size, 0) )
       {
         v13 = NtfsHashSecurityDescriptor(v26, Size);
@@ -154,7 +152,7 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityByDescriptor(
         CachedSharedSecurityByHashUnsafe = FindCachedSharedSecurityByHashUnsafe((__int64)a1[6].Flink, v26, v27, v13);
         if ( CachedSharedSecurityByHashUnsafe )
         {
-          ExFreePoolWithTag((PVOID)v15, 0);
+          ExFreePoolWithTag(v15, 0);
           if ( _InterlockedIncrement(CachedSharedSecurityByHashUnsafe) <= 1 )
           {
             __fastfail(0xEu);
@@ -165,11 +163,11 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityByDescriptor(
       }
     }
     *v15 = 1;
-    *((_DWORD *)v15 + 1) = NtfsSecurityDescriptorFlags(v26);
-    *((_DWORD *)v15 + 3) = 0;
-    *((_DWORD *)v15 + 2) = v13;
+    v15[1] = NtfsSecurityDescriptorFlags(v26);
+    v15[3] = 0;
+    v15[2] = v13;
     *((_QWORD *)v15 + 2) = -1LL;
-    *((_DWORD *)v15 + 6) = Size + 20;
+    v15[6] = Size + 20;
   }
   CachedSharedSecurityByHashUnsafe = v15;
   v33 = v15;

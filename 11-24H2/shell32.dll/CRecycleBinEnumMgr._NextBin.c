@@ -36,7 +36,7 @@ __int64 __fastcall CRecycleBinEnumMgr::_NextBin(CRecycleBinEnumMgr *this)
     {
       break;
     }
-    SafeRelease<IViewSettings>((__int64 *)this + 4);
+    SafeRelease<IViewSettings>((IUnknown *)this + 4);
     v4 = *((_QWORD *)this + 2);
     v5 = *((int *)this + 7);
     *((_DWORD *)this + 7) = v5 + 1;
@@ -57,11 +57,12 @@ __int64 __fastcall CRecycleBinEnumMgr::_NextBin(CRecycleBinEnumMgr *this)
       {
         memset_0(v11, 0, 0x208uLL);
         (*(void (__fastcall **)(PVOID, wchar_t *, __int64))(*(_QWORD *)v7 + 160LL))(v7, v11, 260LL);
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
         {
           LODWORD(v10) = v3;
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xAu,
             (__int64)&WPP_329686ce1f3535ceed8afeb327007ece_Traceguids,
             v11,
@@ -69,10 +70,11 @@ __int64 __fastcall CRecycleBinEnumMgr::_NextBin(CRecycleBinEnumMgr *this)
         }
       }
     }
-    else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0 )
+    else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+           && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0xBu,
         (__int64)&WPP_329686ce1f3535ceed8afeb327007ece_Traceguids,
         *((_DWORD *)this + 7) - 1);

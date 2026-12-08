@@ -23,7 +23,7 @@
  *     RtlpInterlockedPopEntrySList
  */
 
-_SLIST_ENTRY *__fastcall IopAllocateMdl(__int64 a1, unsigned int a2, char a3, __int64 a4, __int64 a5, int a6)
+_SLIST_ENTRY *__fastcall IopAllocateMdl(__int64 a1, unsigned int a2, char a3, __int64 a4, IRP *a5, int a6)
 {
   __int16 v6; // r15
   unsigned __int64 v8; // rdi
@@ -39,8 +39,8 @@ _SLIST_ENTRY *__fastcall IopAllocateMdl(__int64 a1, unsigned int a2, char a3, __
   void *(__fastcall *AllocateEx)(_POOL_TYPE, unsigned __int64, unsigned int, _LOOKASIDE_LIST_EX *); // rax
   __int64 Tag; // r8
   __int64 Type; // rcx
-  _QWORD **v21; // rax
-  _QWORD *i; // rdx
+  PMDL MdlAddress; // rax
+  struct _MDL *i; // rdx
 
   v6 = a1;
   v8 = ((a1 & 0xFFF) + (unsigned __int64)a2 + 4095) >> 12;
@@ -101,16 +101,16 @@ LABEL_8:
   {
     if ( a3 )
     {
-      v21 = *(_QWORD ***)(a5 + 8);
-      for ( i = *v21; i; i = (_QWORD *)*i )
+      MdlAddress = a5->MdlAddress;
+      for ( i = MdlAddress->Next; i; i = i->Next )
       {
-        v21 = (_QWORD **)i;
+        MdlAddress = i;
       }
-      *v21 = &v13->Next;
+      MdlAddress->Next = (struct _MDL *)v13;
     }
     else
     {
-      *(_QWORD *)(a5 + 8) = v13;
+      a5->MdlAddress = (PMDL)v13;
     }
   }
   return v13;

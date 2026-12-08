@@ -21,7 +21,7 @@ __int64 __fastcall CLockScreenStatics::_CheckLockScreenCapable(CLockScreenStatic
   v3 = -2147024846;
   if ( IsRunningInImmersiveSimulator() )
   {
-    OriginateErrorWithResourceString(0x80070032, &_ImageBase, 0x291Bu);
+    OriginateErrorWithResourceString(0x80070032, (HINSTANCE)&_ImageBase, 0x291Bu);
   }
   else
   {
@@ -43,7 +43,7 @@ __int64 __fastcall CLockScreenStatics::_CheckLockScreenCapable(CLockScreenStatic
       if ( v3 >= 0 && !(_DWORD)v5 )
       {
         v3 = -2147467259;
-        OriginateErrorWithResourceString(0x80004005, &_ImageBase, 0x2918u);
+        OriginateErrorWithResourceString(0x80004005, (HINSTANCE)&_ImageBase, 0x2918u);
       }
     }
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);

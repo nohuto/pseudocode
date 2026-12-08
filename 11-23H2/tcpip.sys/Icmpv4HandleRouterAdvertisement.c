@@ -97,7 +97,7 @@ void __fastcall Icmpv4HandleRouterAdvertisement(__int64 a1, __int64 a2)
       v22 = _byteswap_ulong(DataBuffer[1]);
       NetioAdvanceNetBuffer(NetBuffer, v30);
       *(_DWORD *)(a2 + 48) += v30;
-      ScopeId = IppGetScopeId((unsigned int *)v8, (__int64)&v28);
+      ScopeId = IppGetScopeId((_LIST_ENTRY *)v8, (__int64)&v28);
       if ( (int)IppFindNextHopAtDpc(*(_QWORD **)v8, (char *)&v28, 0LL, v8, ScopeId, -1, 0, 0LL, &v23, (char *)&v21, 0LL) >= 0 )
       {
         v17 = v23;

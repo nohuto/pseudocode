@@ -62,7 +62,7 @@ __int64 __fastcall SeSubProcessToken(
 {
   char v14; // di
   char v15; // si
-  BOOLEAN v16; // r14
+  char v16; // r14
   unsigned int v17; // edi
   void *v18; // rax
   BOOLEAN *v19; // rdx
@@ -108,47 +108,45 @@ __int64 __fastcall SeSubProcessToken(
   __int64 v60; // [rsp+28h] [rbp-D8h]
   PVOID Object; // [rsp+48h] [rbp-B8h] BYREF
   char v62; // [rsp+50h] [rbp-B0h] BYREF
-  BOOLEAN AuditOnly; // [rsp+51h] [rbp-AFh] BYREF
-  BOOLEAN Enforced; // [rsp+52h] [rbp-AEh] BYREF
+  __int16 AuditOnly; // [rsp+51h] [rbp-AFh] BYREF
   BOOLEAN UnlessSecure; // [rsp+53h] [rbp-ADh] BYREF
-  char v66; // [rsp+54h] [rbp-ACh] BYREF
-  char v67[3]; // [rsp+55h] [rbp-ABh] BYREF
-  int v68; // [rsp+58h] [rbp-A8h]
+  char v65; // [rsp+54h] [rbp-ACh] BYREF
+  char v66[3]; // [rsp+55h] [rbp-ABh] BYREF
+  int v67; // [rsp+58h] [rbp-A8h]
   _RTL_ELEVATION_FLAGS Flags; // [rsp+5Ch] [rbp-A4h] BYREF
-  int v70; // [rsp+60h] [rbp-A0h] BYREF
-  const UNICODE_STRING *v71; // [rsp+68h] [rbp-98h] BYREF
-  void *v72; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v73; // [rsp+78h] [rbp-88h]
-  UNICODE_STRING *v74; // [rsp+80h] [rbp-80h]
-  __int64 v75; // [rsp+88h] [rbp-78h]
-  __int128 *v76; // [rsp+90h] [rbp-70h]
-  PVOID *v77; // [rsp+98h] [rbp-68h]
-  char *v78; // [rsp+A0h] [rbp-60h]
-  _BYTE v79[48]; // [rsp+A8h] [rbp-58h] BYREF
-  _BYTE v80[48]; // [rsp+D8h] [rbp-28h] BYREF
-  __int128 v81; // [rsp+108h] [rbp+8h] BYREF
-  PVOID v82; // [rsp+118h] [rbp+18h]
+  int v69; // [rsp+60h] [rbp-A0h] BYREF
+  const UNICODE_STRING *v70; // [rsp+68h] [rbp-98h] BYREF
+  void *v71; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v72; // [rsp+78h] [rbp-88h]
+  UNICODE_STRING *v73; // [rsp+80h] [rbp-80h]
+  __int64 v74; // [rsp+88h] [rbp-78h]
+  __int128 *v75; // [rsp+90h] [rbp-70h]
+  PVOID *v76; // [rsp+98h] [rbp-68h]
+  char *v77; // [rsp+A0h] [rbp-60h]
+  _BYTE v78[48]; // [rsp+A8h] [rbp-58h] BYREF
+  _BYTE v79[48]; // [rsp+D8h] [rbp-28h] BYREF
+  __int128 v80; // [rsp+108h] [rbp+8h] BYREF
+  PVOID v81; // [rsp+118h] [rbp+18h]
   struct _LIST_ENTRY *Flink; // [rsp+120h] [rbp+20h]
   struct _ACCESS_STATE AccessState; // [rsp+130h] [rbp+30h] BYREF
-  _QWORD v85[28]; // [rsp+1D0h] [rbp+D0h] BYREF
+  _QWORD v84[28]; // [rsp+1D0h] [rbp+D0h] BYREF
 
-  v75 = a8;
-  v76 = a10;
-  v77 = a3;
-  v71 = a1;
-  v68 = a4;
+  v74 = a8;
+  v75 = a10;
+  v76 = a3;
+  v70 = a1;
+  v67 = a4;
   v14 = a4;
-  v73 = a6;
-  v78 = a11;
+  v72 = a6;
+  v77 = a11;
   Object = 0LL;
-  memset(v79, 0, 44);
-  HIDWORD(v81) = 0;
+  memset(v78, 0, 44);
+  HIDWORD(v80) = 0;
   memset_0(&AccessState, 0, sizeof(AccessState));
-  memset_0(v85, 0, sizeof(v85));
-  Enforced = 0;
+  memset_0(v84, 0, sizeof(v84));
   UnlessSecure = 0;
   AuditOnly = 0;
-  memset(v80, 0, 44);
+  memset(v79, 0, 44);
   if ( (unsigned int)Feature_2275824952__private_IsEnabledDeviceUsageNoInline() )
   {
     Object = 0LL;
@@ -158,29 +156,29 @@ __int64 __fastcall SeSubProcessToken(
   a11[2] = 0;
   v62 = 0;
   v15 = 0;
-  v66 = 0;
-  v67[0] = 0;
-  v72 = 0LL;
-  v74 = 0LL;
-  SeTokenGetNoChildProcessRestricted((PACCESS_TOKEN)a2, &Enforced, &UnlessSecure, &AuditOnly);
-  v16 = Enforced;
-  if ( Enforced || AuditOnly )
+  v65 = 0;
+  v66[0] = 0;
+  v71 = 0LL;
+  v73 = 0LL;
+  SeTokenGetNoChildProcessRestricted((PACCESS_TOKEN)a2, (PBOOLEAN)&AuditOnly + 1, &UnlessSecure, (PBOOLEAN)&AuditOnly);
+  v16 = HIBYTE(AuditOnly);
+  if ( AuditOnly )
   {
     v17 = -1073740643;
     if ( (*(_DWORD *)a6 & 2) != 0 )
     {
-      v70 = 0;
+      v69 = 0;
       Flags.Flags = 0;
       v18 = (void *)PsReferenceEffectiveToken(
                       (__int64)KeGetCurrentThread(),
                       0x74726853u,
-                      &v70,
+                      &v69,
                       (bool *)&AuditOnly,
                       (int *)&Flags,
                       0LL);
       v20 = v18;
-      if ( v70 == 2 && (int)Flags.Flags < 2
-        || (v17 = SeTokenIsNoChildProcessRestrictionEnforced(v18, v19) != 0 ? 0xC000049D : 0, v70 != 1) )
+      if ( v69 == 2 && (int)Flags.Flags < 2
+        || (v17 = SeTokenIsNoChildProcessRestrictionEnforced(v18, v19) != 0 ? 0xC000049D : 0, v69 != 1) )
       {
         if ( v20 )
         {
@@ -209,14 +207,14 @@ __int64 __fastcall SeSubProcessToken(
       v24 = v22 + 96;
       v25 = v22 != 0;
       v26 = *(_QWORD *)(a6 + 16);
-      v74 = (UNICODE_STRING *)(v24 & -(__int64)v25);
-      EtwTimLogProhibitChildProcessCreation((v16 != 0) + 1, v26, v74, v23);
+      v73 = (UNICODE_STRING *)(v24 & -(__int64)v25);
+      EtwTimLogProhibitChildProcessCreation((v16 != 0) + 1, v26, v73, v23);
       if ( v16 )
       {
-        goto LABEL_20;
+        goto LABEL_19;
       }
     }
-    v14 = v68;
+    v14 = v67;
   }
   v28 = 0LL;
   v29 = 0;
@@ -243,34 +241,34 @@ __int64 __fastcall SeSubProcessToken(
       }
     }
   }
-  memset(&v79[8], 0, 20);
-  *(_DWORD *)v79 = 48;
-  *(_OWORD *)&v79[32] = 0LL;
+  memset(&v78[8], 0, 20);
+  *(_DWORD *)v78 = 48;
+  *(_OWORD *)&v78[32] = 0LL;
   if ( (unsigned int)Feature_DecoupleAppContainerAndIntegrityLevel__private_IsEnabledDeviceUsageNoInline()
-    && *(_QWORD *)(v73 + 32) )
+    && *(_QWORD *)(v72 + 32) )
   {
-    v60 = *(_QWORD *)(v73 + 32);
-    *(_DWORD *)v80 = 48;
-    *(_QWORD *)&v80[8] = 0LL;
-    *(_DWORD *)&v80[24] = 1536;
-    *(_QWORD *)&v80[16] = 0LL;
-    *(_OWORD *)&v80[32] = 0LL;
-    inserted = SepCreateAppContainerToken(0LL, &Object, 0xF01FFu, v80, 0, v60);
+    v60 = *(_QWORD *)(v72 + 32);
+    *(_DWORD *)v79 = 48;
+    *(_QWORD *)&v79[8] = 0LL;
+    *(_DWORD *)&v79[24] = 1536;
+    *(_QWORD *)&v79[16] = 0LL;
+    *(_OWORD *)&v79[32] = 0LL;
+    inserted = SepCreateAppContainerToken(0LL, &Object, 0xF01FFu, v79, 0, v60);
     if ( inserted < 0 )
     {
-      goto LABEL_21;
+      goto LABEL_20;
     }
   }
   else
   {
-    inserted = SepDuplicateToken(a2, v79, 0, 1, 0, 0, 1, (char **)&Object);
+    inserted = SepDuplicateToken(a2, v78, 0, 1, 0, 0, 1, (char **)&Object);
     if ( inserted < 0 )
     {
-LABEL_20:
+LABEL_19:
       Object = 0LL;
-LABEL_21:
+LABEL_20:
       v27 = 0;
-      goto LABEL_22;
+      goto LABEL_21;
     }
   }
   IsEnabledDeviceUsageNoInline = Feature_OutsideInProtection__private_IsEnabledDeviceUsageNoInline();
@@ -279,12 +277,12 @@ LABEL_21:
   {
     if ( !_bittest((const signed __int32 *)Object + 50, 0xEu) )
     {
-      goto LABEL_55;
+      goto LABEL_54;
     }
     v41 = *((_DWORD *)Object + 30);
     if ( v41 == a5 )
     {
-      goto LABEL_55;
+      goto LABEL_54;
     }
     SepDereferenceLowBoxNumberEntry(v41, *((_QWORD *)Object + 135));
     *((_QWORD *)Object + 135) = 0LL;
@@ -292,7 +290,7 @@ LABEL_21:
     *((_DWORD *)Object + 30) = a5;
     inserted = SepSetTokenLowboxNumber((__int64)Object, *((unsigned __int8 **)Object + 98));
     v40 = inserted < 0;
-    goto LABEL_50;
+    goto LABEL_49;
   }
   v36 = *((_DWORD *)Object + 30);
   if ( v36 != a5 )
@@ -304,7 +302,7 @@ LABEL_21:
       inserted = SepSetTokenLowboxNumberEntry((__int64)Object, a5, *((unsigned __int8 **)Object + 98));
       if ( inserted < 0 )
       {
-        goto LABEL_21;
+        goto LABEL_20;
       }
       v35 = Object;
     }
@@ -323,18 +321,18 @@ LABEL_21:
       SepDereferenceAntiTamperEntry(v37[30], v28);
       v28 = 0LL;
       v40 = inserted < 0;
-LABEL_50:
+LABEL_49:
       if ( v40 )
       {
-        goto LABEL_21;
+        goto LABEL_20;
       }
       v35 = Object;
     }
   }
-LABEL_55:
+LABEL_54:
   SepSetTokenSessionById((__int64)v35, a5, 0, 0LL, (_QWORD *)v28);
   *((_DWORD *)Object + 30) = a5;
-  v42 = (_DWORD *)v73;
+  v42 = (_DWORD *)v72;
   *((_DWORD *)Object + 50) &= ~0x200000u;
   if ( (*v42 & 1) != 0 )
   {
@@ -347,20 +345,20 @@ LABEL_55:
   inserted = SepSetTokenBnoIsolation((__int64)Object, 0, 0LL, 0, (struct _KLOCK_ENTRIES *)v28);
   if ( inserted < 0 )
   {
-    goto LABEL_21;
+    goto LABEL_20;
   }
   v44 = v42[1];
-  v45 = v71;
-  inserted = SepDesktopAppxSubProcessToken((PERESOURCE *)Object, (__int64)v71, 0LL, v43, v44, &v66, v67);
+  v45 = v70;
+  inserted = SepDesktopAppxSubProcessToken((PERESOURCE *)Object, (__int64)v70, 0LL, v43, v44, &v65, v66);
   if ( inserted < 0 )
   {
-    goto LABEL_21;
+    goto LABEL_20;
   }
-  v46 = v68 & 2;
-  inserted = SepMandatorySubProcessToken((void *)(a2 & -(__int64)(v46 != 0)), (__int64)Object, (__int64)v45, &v72);
+  v46 = v67 & 2;
+  inserted = SepMandatorySubProcessToken((void *)(a2 & -(__int64)(v46 != 0)), (__int64)Object, (__int64)v45, &v71);
   if ( inserted < 0 )
   {
-    goto LABEL_21;
+    goto LABEL_20;
   }
   if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline()
     && v29
@@ -380,19 +378,19 @@ LABEL_55:
   }
   else
   {
-    v52 = v72;
+    v52 = v71;
   }
-  inserted = SepSetTrustLevelForProcessToken((__int64)Object, (__int64)v71, &v62);
+  inserted = SepSetTrustLevelForProcessToken((__int64)Object, (__int64)v70, &v62);
   if ( inserted < 0 )
   {
-    goto LABEL_75;
+    goto LABEL_74;
   }
   if ( (SepTokenSingletonAttributesConfig & 3) == 3 )
   {
     inserted = SepSetProcessUniqueAttribute((__int64)Object);
     if ( inserted < 0 )
     {
-      goto LABEL_75;
+      goto LABEL_74;
     }
   }
   v53 = Object;
@@ -401,63 +399,63 @@ LABEL_55:
     inserted = SepSetTokenAllApplicationPackagesPolicy((__int64)Object, a7);
     if ( inserted < 0 )
     {
-      goto LABEL_75;
+      goto LABEL_74;
     }
     v53 = Object;
   }
-  v54 = v75;
-  if ( v75 )
+  v54 = v74;
+  if ( v74 )
   {
-    SepAddTokenOriginClaim(v75, a9, (__int64)v53, 0);
+    SepAddTokenOriginClaim(v74, a9, (__int64)v53, 0);
   }
   if ( (unsigned int)Feature_AgentId2__private_IsEnabledDeviceUsageNoInline() )
   {
-    v71 = 0LL;
-    if ( SepGetAgentIdFromOriginClaim(v54, a9, &v71) )
+    v70 = 0LL;
+    if ( SepGetAgentIdFromOriginClaim(v54, a9, &v70) )
     {
       v55 = Object;
       if ( (*((_DWORD *)Object + 292) & 2) != 0 )
       {
-        goto LABEL_92;
+        goto LABEL_91;
       }
-      v56 = v71;
-      if ( !v71 || !v71->Length )
+      v56 = v70;
+      if ( !v70 || !v70->Length )
       {
-        if ( !v74 )
+        if ( !v73 )
         {
-          goto LABEL_92;
+          goto LABEL_91;
         }
-        v56 = v74;
+        v56 = v73;
       }
       inserted = SepAddAgentIdClaimToToken((__int64)Object, v56, L"WINDOWS");
       if ( inserted < 0 )
       {
-        goto LABEL_75;
+        goto LABEL_74;
       }
       *((_DWORD *)Object + 292) |= 2u;
     }
   }
   v55 = Object;
-LABEL_92:
-  if ( v76 )
+LABEL_91:
+  if ( v75 )
   {
     inserted = SepSetTokenBnoIsolation(
                  (__int64)v55,
-                 *((_BYTE *)v76 + 32),
-                 v76,
-                 *((_DWORD *)v76 + 4),
-                 *((struct _KLOCK_ENTRIES **)v76 + 3));
+                 *((_BYTE *)v75 + 32),
+                 v75,
+                 *((_DWORD *)v75 + 4),
+                 *((struct _KLOCK_ENTRIES **)v75 + 3));
     if ( inserted >= 0 )
     {
       v55 = Object;
-      goto LABEL_95;
+      goto LABEL_94;
     }
-LABEL_75:
+LABEL_74:
     v15 = v62;
     v27 = 0;
-    goto LABEL_22;
+    goto LABEL_21;
   }
-LABEL_95:
+LABEL_94:
   if ( !v46 || v52 )
   {
     v15 = 1;
@@ -468,36 +466,36 @@ LABEL_95:
   }
   if ( v15 )
   {
-    v82 = v55;
-    *(_QWORD *)&v81 = 0LL;
-    DWORD2(v81) = 0;
+    v81 = v55;
+    *(_QWORD *)&v80 = 0LL;
+    DWORD2(v80) = 0;
     Flink = KeGetCurrentThread()->ApcState.Process[1].Header.WaitListHead.Flink;
-    SepCreateAccessStateFromSubjectContext(&v81, &AccessState, v85, 0, 0LL);
+    SepCreateAccessStateFromSubjectContext(&v80, &AccessState, (struct _KLOCK_ENTRIES *)v84, 0, 0LL);
   }
   else
   {
-    SeCreateAccessState(&AccessState, v85, 0, 0LL);
+    SeCreateAccessState(&AccessState, v84, 0, 0LL);
   }
   v27 = 1;
   inserted = ObInsertObjectEx(Object, &AccessState, 0, 0, 0, 0LL, 0LL);
   if ( inserted >= 0 )
   {
     if ( !(unsigned int)Feature_DecoupleAppContainerAndIntegrityLevel__private_IsEnabledDeviceUsageNoInline()
-      || (v57 = *(_QWORD *)(v73 + 32)) == 0
+      || (v57 = *(_QWORD *)(v72 + 32)) == 0
       || (inserted = SepAppendAceToTokenObjectAcl((__int64)Object, 983551, *(_WORD **)(*(_QWORD *)(v57 + 8) + 16LL)),
           inserted >= 0) )
     {
       SepFinalizeTokenAcls(Object);
-      *((_BYTE *)Object + 204) = v68 & 1;
-      *v77 = Object;
-      v58 = v78;
-      v78[1] = v66;
-      v58[2] = v67[0];
+      *((_BYTE *)Object + 204) = v67 & 1;
+      *v76 = Object;
+      v58 = v77;
+      v77[1] = v65;
+      v58[2] = v66[0];
       *v58 = v15;
-LABEL_25:
+LABEL_24:
       if ( v15 )
       {
-        SepDeleteAccessState((__int64)&AccessState);
+        SepDeleteAccessState(&AccessState);
       }
       else
       {
@@ -510,14 +508,14 @@ LABEL_25:
   {
     Object = 0LL;
   }
-LABEL_22:
+LABEL_21:
   if ( Object )
   {
     ObfDereferenceObject(Object);
   }
   if ( v27 )
   {
-    goto LABEL_25;
+    goto LABEL_24;
   }
   return (unsigned int)inserted;
 }

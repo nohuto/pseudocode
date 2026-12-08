@@ -120,7 +120,7 @@ __int64 __fastcall DxgkGetMonitorInternalInfo(__int64 a1, unsigned int a2, __int
   unsigned int v84; // [rsp+98h] [rbp-68h] BYREF
   struct _LUID v85; // [rsp+A0h] [rbp-60h] BYREF
   __int64 v86; // [rsp+A8h] [rbp-58h] BYREF
-  __int64 (__fastcall *v87)(_DWORD, _DWORD, _DWORD, _DWORD, __int64); // [rsp+B0h] [rbp-50h] BYREF
+  __int64 (__fastcall *v87)(__int64, unsigned int, __int64, unsigned int *, __int64); // [rsp+B0h] [rbp-50h] BYREF
   struct DXGMONITOR *v88; // [rsp+B8h] [rbp-48h]
   unsigned int v89; // [rsp+C0h] [rbp-40h] BYREF
   unsigned int *v90; // [rsp+C8h] [rbp-38h]

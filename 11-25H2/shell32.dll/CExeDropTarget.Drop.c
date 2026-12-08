@@ -121,6 +121,6 @@ __int64 __fastcall CExeDropTarget::Drop(
     }
     *a5 = v8;
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 71);
+  SafeRelease<IViewSettings>((IUnknown *)this + 71);
   return 0LL;
 }

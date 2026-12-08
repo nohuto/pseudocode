@@ -8,44 +8,44 @@
  *     <none>
  */
 
-unsigned __int64 __fastcall IopUpdateIrpTransferCount(__int64 a1, volatile signed __int64 *a2)
+unsigned __int64 __fastcall IopUpdateIrpTransferCount(IRP *a1, volatile signed __int64 *a2)
 {
   unsigned __int64 result; // rax
-  __int64 v3; // r8
+  signed __int64 Information; // r8
   struct _KTHREAD *v4; // rcx
   unsigned __int64 v5; // r8
   struct _KTHREAD *v6; // rcx
-  unsigned __int64 v7; // r8
+  unsigned __int64 Information_low; // r8
   struct _KTHREAD *CurrentThread; // rcx
 
-  result = *(unsigned int *)(a1 + 16);
+  result = a1->Flags;
   if ( (result & 0x100) != 0 )
   {
-    v7 = *(unsigned int *)(a1 + 56);
+    Information_low = LODWORD(a1->IoStatus.Information);
     CurrentThread = KeGetCurrentThread();
     if ( (IopVelocityFlags & 2) != 0 && a2 && a2 == (volatile signed __int64 *)CurrentThread->Process )
     {
-      result = v7;
-      CurrentThread->ReadTransferCount += v7;
-      __addgsqword(0x2F68u, v7);
+      result = Information_low;
+      CurrentThread->ReadTransferCount += Information_low;
+      __addgsqword(0x2F68u, Information_low);
     }
     else
     {
-      result = v7;
+      result = Information_low;
       if ( a2 )
       {
-        _InterlockedAdd64(a2 + 119, v7);
+        _InterlockedAdd64(a2 + 119, Information_low);
       }
       else
       {
-        CurrentThread->ReadTransferCount += v7;
+        CurrentThread->ReadTransferCount += Information_low;
       }
-      __addgsqword(0x2F68u, v7);
+      __addgsqword(0x2F68u, Information_low);
     }
   }
   else if ( (result & 0x200) != 0 )
   {
-    v5 = *(unsigned int *)(a1 + 56);
+    v5 = LODWORD(a1->IoStatus.Information);
     v6 = KeGetCurrentThread();
     if ( (IopVelocityFlags & 2) != 0 && a2 && a2 == (volatile signed __int64 *)v6->Process )
     {
@@ -69,28 +69,28 @@ unsigned __int64 __fastcall IopUpdateIrpTransferCount(__int64 a1, volatile signe
   }
   else
   {
-    v3 = *(_QWORD *)(a1 + 56);
-    if ( v3 >= 0 )
+    Information = a1->IoStatus.Information;
+    if ( Information >= 0 )
     {
       v4 = KeGetCurrentThread();
       if ( (IopVelocityFlags & 2) != 0 && a2 && a2 == (volatile signed __int64 *)v4->Process )
       {
-        result = (unsigned int)v3;
-        v4->OtherTransferCount += (unsigned int)v3;
-        __addgsqword(0x2F78u, (unsigned int)v3);
+        result = (unsigned int)Information;
+        v4->OtherTransferCount += (unsigned int)Information;
+        __addgsqword(0x2F78u, (unsigned int)Information);
       }
       else
       {
-        result = (unsigned int)v3;
+        result = (unsigned int)Information;
         if ( a2 )
         {
-          _InterlockedAdd64(a2 + 121, (unsigned int)v3);
+          _InterlockedAdd64(a2 + 121, (unsigned int)Information);
         }
         else
         {
-          v4->OtherTransferCount += (unsigned int)v3;
+          v4->OtherTransferCount += (unsigned int)Information;
         }
-        __addgsqword(0x2F78u, (unsigned int)v3);
+        __addgsqword(0x2F78u, (unsigned int)Information);
       }
     }
   }

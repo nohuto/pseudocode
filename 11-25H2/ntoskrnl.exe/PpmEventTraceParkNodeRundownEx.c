@@ -24,7 +24,7 @@ void __fastcall PpmEventTraceParkNodeRundownEx(__int16 a1, __int64 a2)
   unsigned __int16 v10[2]; // [rsp+44h] [rbp-BCh] BYREF
   ULONG UserDataCount; // [rsp+48h] [rbp-B8h] BYREF
   int v12; // [rsp+4Ch] [rbp-B4h] BYREF
-  _DWORD v13[4]; // [rsp+50h] [rbp-B0h] BYREF
+  GUID v13; // [rsp+50h] [rbp-B0h] BYREF
   struct _KAFFINITY_EX v14; // [rsp+60h] [rbp-A0h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+170h] [rbp+70h] BYREF
   __int64 v16; // [rsp+180h] [rbp+80h]
@@ -45,7 +45,7 @@ void __fastcall PpmEventTraceParkNodeRundownEx(__int16 a1, __int64 a2)
 
   v30 = a1;
   v2 = PpmEventPerfCheckData;
-  v13[0] = 0;
+  v13.Data1 = 0;
   v12 = 0;
   if ( PpmEventPerfCheckData )
   {
@@ -94,20 +94,20 @@ void __fastcall PpmEventTraceParkNodeRundownEx(__int16 a1, __int64 a2)
           UserDataCount = 1;
           PpmEventAddAffinityMaskAsSubset(
             0LL,
-            (_WORD *)(a2 + 48),
+            (struct _KAFFINITY_EX *)(a2 + 48),
             (__int64)v28,
             (__int64)v29,
             (__int64)v2,
-            v13,
+            &v13,
             &v12,
             &UserDataCount);
           PpmEventAddAffinityMaskAsSubset(
             (_WORD *)(a2 + 48),
-            (_WORD *)(a2 + 312),
+            (struct _KAFFINITY_EX *)(a2 + 312),
             (__int64)v28,
             (__int64)v29,
             (__int64)v2,
-            v13,
+            &v13,
             &v12,
             &UserDataCount);
           v5 = UserDataCount;
@@ -124,16 +124,16 @@ void __fastcall PpmEventTraceParkNodeRundownEx(__int16 a1, __int64 a2)
             (__int64)v28,
             (__int64)v29,
             (__int64)v2,
-            v13,
+            &v13,
             &v12,
             &UserDataCount);
           PpmEventAddAffinityMaskAsSubset(
             (_WORD *)(a2 + 48),
-            (_WORD *)(a2 + 840),
+            (struct _KAFFINITY_EX *)(a2 + 840),
             (__int64)v28,
             (__int64)v29,
             (__int64)v2,
-            v13,
+            &v13,
             &v12,
             &UserDataCount);
           EtwWrite(PpmEtwHandle, &PPM_ETW_PARK_NODE_RUNDOWN, 0LL, UserDataCount, v2);

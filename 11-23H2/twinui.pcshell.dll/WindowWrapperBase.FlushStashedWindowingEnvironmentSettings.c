@@ -12,13 +12,13 @@ __int64 __fastcall WindowWrapperBase::FlushStashedWindowingEnvironmentSettings(
         WindowWrapperBase *this,
         struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings **a2)
 {
-  __int64 *v2; // rbx
+  RTL_SRWLOCK *v2; // rbx
   __int64 *v3; // rcx
   const char *v4; // r9
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  v2 = (__int64 *)((char *)this - 16);
+  v2 = (RTL_SRWLOCK *)((char *)this - 16);
   v3 = (__int64 *)((char *)this + 128);
   try
   {

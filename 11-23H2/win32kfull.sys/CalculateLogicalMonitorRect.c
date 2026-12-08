@@ -23,7 +23,7 @@ __m128i *__fastcall CalculateLogicalMonitorRect(
   if ( a4 )
   {
     v9 = ExpandMonitorSpaceVertex(a4, a5, a1->m128i_i64[0]);
-    ScaleDPIRect(a1, a1, a4, a3, v9, a1->m128i_i64[0]);
+    ScaleDPIRect((RECT *)a1, a1, a4, a3, v9, a1->m128i_i64[0]);
   }
   return a1;
 }

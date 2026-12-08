@@ -17,27 +17,27 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall VirtualDesktopAnimationSyncNotifications_CreateInstance(int a1, struct _GUID *a2, void **a3)
 {
-  VirtualDesktopAnimationSyncNotifications *v5; // rax
+  struct _GUID *v5; // rax
   VirtualDesktopAnimationSyncNotifications *v6; // rax
   volatile int *v7; // rdx
   volatile int *v8; // r8
   _DWORD *v9; // rcx
-  _DWORD *v10; // r9
+  GUID *v10; // r9
   _DWORD *v11; // rcx
   const struct _GUID *v12; // r9
   int CanCastTo; // ebx
   __int64 v15; // rdx
   volatile int *v16; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+8h]
-  VirtualDesktopAnimationSyncNotifications *v18; // [rsp+38h] [rbp+18h] BYREF
+  struct _GUID *v18; // [rsp+38h] [rbp+18h] BYREF
   volatile int *v19; // [rsp+40h] [rbp+20h] BYREF
 
-  v18 = (VirtualDesktopAnimationSyncNotifications *)a2;
+  v18 = a2;
   *a3 = 0LL;
   v19 = 0LL;
   Microsoft::WRL::ComPtr<CPrivilegedForegroundOperations>::InternalRelease(&v19);
   v19 = 0LL;
-  v5 = (VirtualDesktopAnimationSyncNotifications *)operator new(96LL, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = (struct _GUID *)operator new(96LL, (const struct std::nothrow_t *)&std::nothrow);
   v18 = v5;
   if ( !v5 )
   {
@@ -52,8 +52,8 @@ LABEL_15:
       (const char *)(unsigned int)CanCastTo);
     goto LABEL_11;
   }
-  v6 = VirtualDesktopAnimationSyncNotifications::VirtualDesktopAnimationSyncNotifications(v5);
-  v18 = v6;
+  v6 = VirtualDesktopAnimationSyncNotifications::VirtualDesktopAnimationSyncNotifications((VirtualDesktopAnimationSyncNotifications *)v5);
+  v18 = (struct _GUID *)v6;
   *((_DWORD *)v6 + 22) = a1;
   Microsoft::WRL::Details::SafeUnknownIncrementReference(
     (VirtualDesktopAnimationSyncNotifications *)((char *)v6 + 44),
@@ -75,7 +75,7 @@ LABEL_15:
       *a3 = (void *)v19;
       CanCastTo = 0;
 LABEL_9:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
       goto LABEL_10;
     }
     CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v19 + 2), v12, a3);

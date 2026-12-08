@@ -12,7 +12,7 @@ _QWORD *__fastcall KiProcessPendingDisconnect(int a1, __int64 a2, __int64 a3)
   _QWORD *result; // rax
   __int64 v6; // rsi
   int v7; // eax
-  _QWORD *v8; // rbx
+  __int64 *v8; // rbx
 
   result = (_QWORD *)*(unsigned int *)(a2 + 104);
   if ( ((unsigned __int8)result & 2) != 0 )
@@ -30,14 +30,14 @@ _QWORD *__fastcall KiProcessPendingDisconnect(int a1, __int64 a2, __int64 a3)
         v7 = KiDisconnectInterruptInternal(a2, *(_DWORD **)(v6 + 8));
       }
       *(_DWORD *)(v6 + 16) = v7;
-      v8 = (_QWORD *)(a2 + 8);
+      v8 = (__int64 *)(a2 + 8);
       result = *(_QWORD **)(a3 + 8);
       if ( *result != a3 )
       {
         __fastfail(3u);
       }
       *v8 = a3;
-      v8[1] = result;
+      v8[1] = (__int64)result;
       *result = v8;
       *(_QWORD *)(a3 + 8) = v8;
     }

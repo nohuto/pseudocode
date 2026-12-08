@@ -135,7 +135,7 @@ LABEL_5:
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v28);
     return 1;
   }
-  std::wstring::wstring((__int64)v50, v10);
+  std::wstring::wstring((__int64)v50, (_RTL_CRITICAL_SECTION *)v10);
   v11 = (const unsigned __int16 *)((char *)a2 + 32);
   if ( *((_QWORD *)a2 + 7) > 7uLL )
   {

@@ -150,7 +150,7 @@ LABEL_22:
   v34 = 0LL;
   v16 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IMap<_GUID,IInspectable *>,Windows::Foundation::Collections::IIterable<Windows::Foundation::Collections::IKeyValuePair<_GUID,IInspectable *> *>,Microsoft::WRL::FtmBase>>(
           (__int64)v10,
-          (__int64)&GUID_f3b20528_e3b3_5331_b2d0_0c2623aee785,
+          &GUID_f3b20528_e3b3_5331_b2d0_0c2623aee785,
           &v34);
   v13 = v16;
   if ( v16 >= 0 )

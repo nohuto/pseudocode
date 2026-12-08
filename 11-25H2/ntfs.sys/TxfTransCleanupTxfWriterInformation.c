@@ -19,7 +19,7 @@ void __fastcall TxfTransCleanupTxfWriterInformation(__int64 a1, __int64 a2, int 
   char v5; // r12
   int v6; // ecx
   bool v7; // dl
-  _QWORD *v8; // rax
+  __int64 v8; // rax
   _QWORD *v9; // r15
   __int64 v10; // rbx
   _QWORD *v11; // rdi
@@ -47,7 +47,7 @@ void __fastcall TxfTransCleanupTxfWriterInformation(__int64 a1, __int64 a2, int 
   __int64 v33; // [rsp+68h] [rbp-70h]
   unsigned int *v34; // [rsp+70h] [rbp-68h]
   __int64 v35; // [rsp+78h] [rbp-60h]
-  _QWORD *v36; // [rsp+80h] [rbp-58h]
+  __int64 v36; // [rsp+80h] [rbp-58h]
   unsigned __int64 v37; // [rsp+88h] [rbp-50h]
   unsigned __int64 v38; // [rsp+90h] [rbp-48h]
   bool v39; // [rsp+E8h] [rbp+10h]
@@ -70,12 +70,12 @@ void __fastcall TxfTransCleanupTxfWriterInformation(__int64 a1, __int64 a2, int 
       v5 = 1;
       v28 = 1;
     }
-    v8 = (_QWORD *)(a2 + 192);
-    v36 = (_QWORD *)(a2 + 192);
+    v8 = a2 + 192;
+    v36 = a2 + 192;
     v9 = *(_QWORD **)(a2 + 192);
     v31 = v9;
     v33 = 0xFFFFFFFFFFFFLL;
-    while ( v9 != v8 )
+    while ( v9 != (_QWORD *)v8 )
     {
       v10 = 0LL;
       v41 = 0LL;

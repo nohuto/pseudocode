@@ -15,15 +15,15 @@
 void __fastcall XDCOBJ::vAltUnlockFast(HDC **this)
 {
   HDC *v1; // rcx
-  HDC v2; // rbx
+  struct HOBJ__ *v2; // rbx
   int v3; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = *this;
   v3 = 0;
-  v2 = *v1;
+  v2 = (struct HOBJ__ *)*v1;
   HmgDecrementShareReferenceCountEx((__int64)v1, (__int64)&v3);
   if ( v3 )
   {
-    GrepDeleteDC(v2);
+    GrepDeleteDC(v2, 0x2000000u);
   }
 }

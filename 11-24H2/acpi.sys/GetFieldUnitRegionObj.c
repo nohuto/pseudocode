@@ -33,7 +33,7 @@ __int64 __fastcall GetFieldUnitRegionObj(__int64 *a1, __int64 *a2)
   }
   else if ( v11 == 1 )
   {
-    FieldUnitRegionObj = GetFieldUnitRegionObj(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v4 + 96) + 8LL) + 96LL), a2);
+    FieldUnitRegionObj = GetFieldUnitRegionObj(*(__int64 **)(*(_QWORD *)(*(_QWORD *)(v4 + 96) + 8LL) + 96LL), a2);
   }
   else
   {

@@ -10,15 +10,15 @@
 
 __int64 __fastcall CShape::GetBoundsForOcclusion(_QWORD *a1, __int64 a2)
 {
-  __int64 (__fastcall *v4)(_QWORD, _QWORD, _QWORD); // rax
+  __int64 (__fastcall *v4)(__int64, struct D2D_RECT_F *, __int64); // rax
   _OWORD *v5; // rcx
   unsigned __int64 v6; // rsi
   __int64 v7; // rdx
   __int64 result; // rax
   __int64 v9; // r14
 
-  v4 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD))(*a1 + 48LL);
-  if ( (char *)v4 == (char *)CRectanglesShape::GetTightBounds )
+  v4 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(*a1 + 48LL);
+  if ( v4 == CRectanglesShape::GetTightBounds )
   {
     v5 = (_OWORD *)a1[2];
     if ( (_OWORD *)a1[3] == v5 )
@@ -49,11 +49,11 @@ __int64 __fastcall CShape::GetBoundsForOcclusion(_QWORD *a1, __int64 a2)
   }
   else if ( v4 == CRegionShape::GetTightBounds )
   {
-    return CRegionShape::GetTightBounds((__int64)a1, a2, 0LL);
+    return CRegionShape::GetTightBounds((__int64)a1, (struct D2D_RECT_F *)a2, 0LL);
   }
   else
   {
-    return v4(a1, a2, 0LL);
+    return v4((__int64)a1, (struct D2D_RECT_F *)a2, 0LL);
   }
   return result;
 }

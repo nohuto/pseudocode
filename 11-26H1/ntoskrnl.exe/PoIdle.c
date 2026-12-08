@@ -106,7 +106,7 @@ char __fastcall PoIdle(ULONG_PTR BugCheckParameter4)
       }
     }
     v15 = 0;
-    KeIdleSpecCtrl(BugCheckParameter4, 1, &v15, 0);
+    KeIdleSpecCtrl((struct _KPRCB *)BugCheckParameter4, 1, &v15, 0);
     if ( (_WORD)v15 )
     {
       __writemsr(0x48u, 0LL);

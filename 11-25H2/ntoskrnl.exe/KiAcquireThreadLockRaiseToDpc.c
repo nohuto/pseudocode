@@ -38,7 +38,7 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-unsigned __int64 __fastcall KiAcquireThreadLockRaiseToDpc(__int64 a1, unsigned __int8 *a2)
+unsigned __int64 __fastcall KiAcquireThreadLockRaiseToDpc(struct _KTHREAD *a1, unsigned __int8 *a2)
 {
   unsigned __int8 CurrentIrql; // di
   unsigned __int64 result; // rax
@@ -53,7 +53,7 @@ unsigned __int64 __fastcall KiAcquireThreadLockRaiseToDpc(__int64 a1, unsigned _
   }
   *a2 = CurrentIrql;
   v6 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
@@ -67,7 +67,7 @@ unsigned __int64 __fastcall KiAcquireThreadLockRaiseToDpc(__int64 a1, unsigned _
       {
         _mm_pause();
       }
-      result = *(_QWORD *)(a1 + 64);
+      result = a1->ThreadLock;
     }
     while ( result );
   }

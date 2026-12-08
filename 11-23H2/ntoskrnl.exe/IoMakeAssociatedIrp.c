@@ -8,5 +8,5 @@
 
 PIRP __stdcall IoMakeAssociatedIrp(PIRP Irp, CCHAR StackSize)
 {
-  return (PIRP)IoMakeAssociatedIrpPriv((__int64)Irp, 0LL, StackSize);
+  return (PIRP)IoMakeAssociatedIrpPriv(Irp, 0LL, StackSize);
 }

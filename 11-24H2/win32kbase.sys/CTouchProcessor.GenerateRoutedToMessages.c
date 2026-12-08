@@ -30,23 +30,22 @@ void __fastcall CTouchProcessor::GenerateRoutedToMessages(
   char v13; // r8
   __int64 v14; // r14
   __int64 v15; // rdx
-  __int64 v16; // r8
-  char v17; // bp
-  char v18; // r15
+  char v16; // bp
+  char v17; // r15
   __int64 UserSessionState; // rax
-  CInputDest *v20; // rbp
+  CInputDest *v19; // rbp
   struct CInputPointerNode *NodeById; // rax
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  struct tagCPointerRoutedAwayTarget **v24; // rdi
-  struct tagCPointerRoutedAwayTarget **v25; // rbx
-  char v26; // dl
-  __int64 v27; // [rsp+28h] [rbp-D0h]
-  __int64 v28; // [rsp+38h] [rbp-C0h]
-  _BYTE v29[113]; // [rsp+50h] [rbp-A8h] BYREF
-  int v30; // [rsp+C1h] [rbp-37h]
-  __int16 v31; // [rsp+C5h] [rbp-33h]
-  char v32; // [rsp+C7h] [rbp-31h]
+  __int64 v21; // rdx
+  __int64 v22; // r8
+  struct tagCPointerRoutedAwayTarget **v23; // rdi
+  struct tagCPointerRoutedAwayTarget **v24; // rbx
+  char v25; // dl
+  __int64 v26; // [rsp+28h] [rbp-D0h]
+  __int64 v27; // [rsp+38h] [rbp-C0h]
+  _BYTE v28[113]; // [rsp+50h] [rbp-A8h] BYREF
+  int v29; // [rsp+C1h] [rbp-37h]
+  __int16 v30; // [rsp+C5h] [rbp-33h]
+  char v31; // [rsp+C7h] [rbp-31h]
 
   v8 = a3;
   v11 = 1;
@@ -80,10 +79,10 @@ void __fastcall CTouchProcessor::GenerateRoutedToMessages(
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 7395);
     }
+    v29 = 0;
     v30 = 0;
     v31 = 0;
-    v32 = 0;
-    memset(v29, 0, sizeof(v29));
+    memset(v28, 0, sizeof(v28));
     if ( !(unsigned int)CTouchProcessor::GenerateMessage(
                           (__int64)this,
                           v14,
@@ -93,65 +92,65 @@ void __fastcall CTouchProcessor::GenerateRoutedToMessages(
                           a5,
                           a6,
                           a7,
-                          (CInputDest *)v29) )
+                          (CInputDest *)v28) )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-        || (v17 = 1, WPP_GLOBAL_Control->Level < 2u) )
+        || (v16 = 1, WPP_GLOBAL_Control->Level < 2u) )
       {
-        v17 = 0;
+        v16 = 0;
       }
-      v18 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-      if ( v17 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      v17 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      if ( v16 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v15, v16);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v15);
         WPP_RECORDER_AND_TRACE_SF_LL(
           WPP_GLOBAL_Control->Logger,
+          v16,
           v17,
-          v18,
           *(void **)(UserSessionState + 56728),
           2u,
-          v27,
+          v26,
           0xD7u,
-          v28);
+          v27);
       }
     }
-    v20 = CInputDest::CInputDest((CInputDest *)v29, (const struct CInputDest *)(v14 + 352));
+    v19 = CInputDest::CInputDest((CInputDest *)v28, (const struct CInputDest *)(v14 + 352));
     NodeById = CTouchProcessor::FindNodeById(this, *(_WORD *)(v14 + 172), 0, 0);
     if ( NodeById )
     {
-      v24 = (struct tagCPointerRoutedAwayTarget **)((char *)NodeById + 280);
-      v25 = (struct tagCPointerRoutedAwayTarget **)*((_QWORD *)NodeById + 35);
-      if ( v25 != (struct tagCPointerRoutedAwayTarget **)((char *)NodeById + 280) )
+      v23 = (struct tagCPointerRoutedAwayTarget **)((char *)NodeById + 280);
+      v24 = (struct tagCPointerRoutedAwayTarget **)*((_QWORD *)NodeById + 35);
+      if ( v24 != (struct tagCPointerRoutedAwayTarget **)((char *)NodeById + 280) )
       {
-        while ( v25 != v24 )
+        while ( v24 != v23 )
         {
-          if ( CInputDest::operator==((int *)v25 + 4, (__int64)v20) )
+          if ( CInputDest::operator==((int *)v24 + 4, (__int64)v19) )
           {
-            CTouchProcessor::FreeRoutedAwayTarget(this, (struct tagCPointerRoutedAwayTarget ***)v25);
+            CTouchProcessor::FreeRoutedAwayTarget(this, (struct tagCPointerRoutedAwayTarget ***)v24);
             break;
           }
-          v25 = (struct tagCPointerRoutedAwayTarget **)*v25;
+          v24 = (struct tagCPointerRoutedAwayTarget **)*v24;
         }
       }
     }
-    CInputDest::~CInputDest(v20, v22, v23);
+    CInputDest::~CInputDest(v19, v21, v22);
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-    || (v26 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v25 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v26 = 0;
+    v25 = 0;
   }
   if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
     v11 = 0;
   }
-  if ( v26 || v11 )
+  if ( v25 || v11 )
   {
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v26,
+      v25,
       v11,
       WPP_GLOBAL_Control->AutoLogContext,
       5u,

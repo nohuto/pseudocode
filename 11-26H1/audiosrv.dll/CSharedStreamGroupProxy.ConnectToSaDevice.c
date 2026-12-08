@@ -59,7 +59,7 @@ __int64 __fastcall CSharedStreamGroupProxy::ConnectToSaDevice(
       if ( v11 >= 0 )
       {
         CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);
-        Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)&this[2].SpinCount, (__int64)a2);
+        Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)&this[2].SpinCount, (struct IPropertyStore *)a2);
         v12 = CBaseStreamGroupProxy::ConnectToSaDevice_Base((CBaseStreamGroupProxy *)this);
         v7 = v12;
         if ( v12 >= 0 )

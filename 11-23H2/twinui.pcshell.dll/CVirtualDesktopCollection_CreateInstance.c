@@ -21,7 +21,7 @@ __int64 __fastcall CVirtualDesktopCollection_CreateInstance(
   void **v5; // rdi
   int v6; // eax
   int v7; // ebx
-  _DWORD *v8; // rcx
+  GUID *v8; // rcx
   volatile int *v9; // rcx
   unsigned __int64 v11; // r9
   __int64 v12; // rdx

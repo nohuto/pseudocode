@@ -22,7 +22,7 @@ void __fastcall CDeviceOrientationNotificationsHandler::RemoveNotificationClient
   v6 = v2;
   wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
     &v5,
-    (__int64)a2);
+    (struct IPropertyStore *)a2);
   std::forward_list<wil::com_ptr_t<CAPOProcessingHostObject,wil::err_returncode_policy>>::remove(
     (_QWORD **)&this[2].LockCount,
     &v5);

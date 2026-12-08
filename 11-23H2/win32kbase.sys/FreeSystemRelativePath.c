@@ -7,15 +7,15 @@
  *     ?Free@CLeakTrackingAllocator@NSInstrumentation@@QEAAXPEAX@Z
  */
 
-void __fastcall FreeSystemRelativePath(__int64 a1)
+void __fastcall FreeSystemRelativePath(UNICODE_STRING *a1)
 {
-  char *v1; // rdx
+  char *Buffer; // rdx
 
-  v1 = *(char **)(a1 + 8);
-  if ( v1 )
+  Buffer = (char *)a1->Buffer;
+  if ( Buffer )
   {
-    NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, v1);
+    NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, Buffer);
   }
-  *(_QWORD *)(a1 + 8) = 0LL;
-  *(_DWORD *)a1 = 0;
+  a1->Buffer = 0LL;
+  *(_DWORD *)&a1->Length = 0;
 }

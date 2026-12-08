@@ -141,7 +141,7 @@ __int64 __fastcall IopCreateArcName(PDEVICE_OBJECT DeviceObject, int a2)
     {
       v15 = (IRP *)IopBuildAsynchronousFsdRequest(
                      3u,
-                     (__int64)DeviceObject,
+                     DeviceObject,
                      Pool2,
                      HIDWORD(v36),
                      &v33,

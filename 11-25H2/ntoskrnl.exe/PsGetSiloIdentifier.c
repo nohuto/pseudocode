@@ -8,14 +8,14 @@
  *     <none>
  */
 
-__int64 __fastcall PsGetSiloIdentifier(__int64 a1)
+__int64 __fastcall PsGetSiloIdentifier(PESILO a1)
 {
   __int64 result; // rax
 
   result = 0LL;
   if ( a1 )
   {
-    return *(unsigned int *)(a1 + 1468);
+    return a1->JobId;
   }
   return result;
 }

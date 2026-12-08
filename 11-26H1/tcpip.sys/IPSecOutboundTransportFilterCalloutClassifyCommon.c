@@ -64,7 +64,7 @@ int *__fastcall IPSecOutboundTransportFilterCalloutClassifyCommon(
     {
       memset(Entry, 0, 0x208uLL);
       *(_DWORD *)v14 = 6;
-      v17 = IpSecSetSecurityContext(a3, (__int64)v14);
+      v17 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a3, (__int64)v14);
       v16 = v17;
       if ( !v17 )
       {

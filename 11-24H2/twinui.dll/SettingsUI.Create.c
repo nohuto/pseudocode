@@ -43,13 +43,13 @@ __int64 __fastcall SettingsUI::Create(struct AppInfo *a1, struct IPopupBase *a2,
   memset(v12, 0, sizeof(v12));
   v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
          (__int64)v12,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          5621LL);
   if ( v6 >= 0 )
   {
     v13.Ptr = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v13);
-    v6 = CreateInAppSettingsPopup(*((_QWORD *)a1 + 4), v12[0], v8, (__int64 *)&v13);
+    v6 = CreateInAppSettingsPopup(*((_QWORD *)a1 + 4), v12[0], v8, &v13);
     if ( v6 >= 0 )
     {
       v9 = (SettingsUI *)DirectUI::HAllocAndZero((DirectUI *)0x100);

@@ -10,7 +10,11 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall CTypeAheadFramework::_StoreProviderResults(void *a1, __int64 a2, _QWORD *a3, __int64 a4)
+__int64 __fastcall CTypeAheadFramework::_StoreProviderResults(
+        void *a1,
+        __int64 a2,
+        _QWORD *a3,
+        struct IObjectArray *a4)
 {
   int v6; // ebx
   unsigned int v7; // r14d
@@ -31,7 +35,7 @@ __int64 __fastcall CTypeAheadFramework::_StoreProviderResults(void *a1, __int64 
   }
   else
   {
-    v6 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a4 + 24LL))(a4, &v15);
+    v6 = ((__int64 (__fastcall *)(struct IObjectArray *, unsigned int *))a4->lpVtbl->GetCount)(a4, &v15);
     if ( v6 >= 0 )
     {
       v7 = v15;
@@ -51,7 +55,7 @@ __int64 __fastcall CTypeAheadFramework::_StoreProviderResults(void *a1, __int64 
           break;
         }
         v16 = 0LL;
-        v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, struct ITextTypeAheadResult **))(*(_QWORD *)a4 + 32LL))(
+        v6 = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, struct ITextTypeAheadResult **))a4->lpVtbl->GetAt)(
                a4,
                v8,
                &GUID_bcc6d6e8_7c46_47bd_90fe_ef28b703d1b4,

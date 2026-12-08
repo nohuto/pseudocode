@@ -26,16 +26,16 @@ _QWORD *__fastcall xxxSendMenuSelect(__int64 *a1, struct tagWND *a2, __int64 a3,
   int v12; // r15d
   int v13; // ecx
   __int64 v14; // rdi
-  __int64 *v15; // rax
+  struct _LARGE_STRING **v15; // rax
   unsigned int v16; // ebx
   __int64 v18[2]; // [rsp+38h] [rbp-31h] BYREF
-  __int64 *v19; // [rsp+48h] [rbp-21h]
+  struct _LARGE_STRING **v19; // [rsp+48h] [rbp-21h]
   __int64 v20[3]; // [rsp+50h] [rbp-19h] BYREF
   __int64 v21; // [rsp+68h] [rbp-1h] BYREF
   int v22; // [rsp+70h] [rbp+7h]
   int v23; // [rsp+74h] [rbp+Bh]
   unsigned __int64 v24; // [rsp+78h] [rbp+Fh]
-  __int64 v25; // [rsp+80h] [rbp+17h]
+  struct _LARGE_STRING *v25; // [rsp+80h] [rbp+17h]
   __int128 v26; // [rsp+88h] [rbp+1Fh]
 
   v6 = a4;
@@ -109,13 +109,13 @@ _QWORD *__fastcall xxxSendMenuSelect(__int64 *a1, struct tagWND *a2, __int64 a3,
     v15 = v19;
     if ( !v19 )
     {
-      v15 = *(__int64 **)v18[0];
+      v15 = *(struct _LARGE_STRING ***)v18[0];
     }
     v25 = *v15;
   }
   if ( !(unsigned int)xxxCallMsgFilter((unsigned int *)&v21, 2) )
   {
-    xxxSendNotifyMessage(a1, 287LL, v24, v25, 1);
+    xxxSendNotifyMessage((struct tagWND *)a1, 0x11Fu, v24, v25, 1);
   }
   if ( a2 )
   {

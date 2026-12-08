@@ -20,7 +20,7 @@
 
 void __fastcall PfpParametersWatcher(__int64 a1)
 {
-  volatile signed __int64 *v1; // rsi
+  _EX_RUNDOWN_REF *v1; // rsi
   struct _KTHREAD *CurrentThread; // rax
   void *v4; // rcx
   NTSTATUS v5; // eax
@@ -30,7 +30,7 @@ void __fastcall PfpParametersWatcher(__int64 a1)
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+60h] [rbp+7h] BYREF
   HANDLE KeyHandle; // [rsp+C0h] [rbp+67h] BYREF
 
-  v1 = (volatile signed __int64 *)(a1 + 504);
+  v1 = (_EX_RUNDOWN_REF *)(a1 + 504);
   KeyHandle = 0LL;
   memset(&ObjectAttributes, 0, 44);
   DestinationString = 0LL;
@@ -112,7 +112,7 @@ LABEL_8:
     }
   }
 LABEL_15:
-  if ( (_InterlockedExchangeAdd64(v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v1);
   }

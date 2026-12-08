@@ -34,7 +34,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
   __int64 (__fastcall *v21)(__int64, HSTRING *); // rbx
   __int64 v22; // rbx
   __int64 (__fastcall *v23)(__int64, HSTRING *); // rsi
-  HSTRING *v24; // rcx
+  _QWORD *v24; // rcx
   __int64 v26; // [rsp+20h] [rbp-40h] BYREF
   HSTRING v27; // [rsp+28h] [rbp-38h] BYREF
   HSTRING v28; // [rsp+30h] [rbp-30h] BYREF
@@ -65,7 +65,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
     v14 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             (LPVOID *)&lpsz,
             (__int64)StringRawBuffer,
-            0xFFFFFFFFFFFFFFFFuLL);
+            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v14 >= 0 )
     {
       Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(&lpsz);
@@ -118,7 +118,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
                     }
                     else
                     {
-                      v24 = (HSTRING *)a6;
+                      v24 = a6;
                       *a4 = v35;
                       *v8 = v28;
                       *v24 = v27;

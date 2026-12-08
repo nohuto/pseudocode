@@ -11,42 +11,43 @@ _QWORD *__fastcall std::_Pop_heap_hole_by_index_std::shared_ptr_GameMruItem____s
         __int64 a1,
         __int64 a2,
         __int64 a3,
-        __int64 *a4)
+        __int64 *a4,
+        __int64 a5)
 {
-  __int64 v4; // r12
-  __int64 v7; // rbp
-  __int64 v8; // r10
+  __int64 v5; // r12
+  __int64 v8; // rbp
+  __int64 v9; // r10
   __int64 i; // rdi
-  __int64 v12; // rdi
-  __int64 *v13; // rdx
+  __int64 v13; // rdi
+  HSTRING_HEADER *v14; // rdx
 
-  v4 = a3 - 1;
-  v7 = (a3 - 1) >> 1;
-  v8 = a2;
-  for ( i = a2; i < v7; v8 = i )
+  v5 = a3 - 1;
+  v8 = (a3 - 1) >> 1;
+  v9 = a2;
+  for ( i = a2; i < v8; v9 = i )
   {
     i = 2 * i + 1 + (**(_QWORD **)(a1 + 32 * i + 16) >= **(_QWORD **)(a1 + 32 * i + 32));
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 16 * v8), (__int64 *)(a1 + 16 * i));
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 16 * v9), (HSTRING_HEADER *)(a1 + 16 * i));
   }
-  if ( i == v7 && (a3 & 1) == 0 )
+  if ( i == v8 && (a3 & 1) == 0 )
   {
-    std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 16 * v8), (__int64 *)(16 * a3 + a1 - 16));
-    v8 = v4;
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 16 * v9), (HSTRING_HEADER *)(16 * a3 + a1 - 16));
+    v9 = v5;
   }
-  if ( a2 < v8 )
+  if ( a2 < v9 )
   {
     do
     {
-      v12 = (v8 - 1) >> 1;
-      v13 = (__int64 *)(a1 + 16 * v12);
-      if ( *(_QWORD *)*a4 >= *(_QWORD *)*v13 )
+      v13 = (v9 - 1) >> 1;
+      v14 = (HSTRING_HEADER *)(a1 + 16 * v13);
+      if ( *(_QWORD *)*a4 >= *(_QWORD *)v14->Reserved.Reserved1 )
       {
         break;
       }
-      std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 16 * v8), v13);
-      v8 = v12;
+      std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 16 * v9), v14);
+      v9 = v13;
     }
-    while ( a2 < v12 );
+    while ( a2 < v13 );
   }
-  return std::shared_ptr<KBViewInfo>::operator=((_QWORD *)(a1 + 16 * v8), a4);
+  return std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)(a1 + 16 * v9), (HSTRING_HEADER *)a4);
 }

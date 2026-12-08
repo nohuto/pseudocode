@@ -14,7 +14,7 @@
 __int64 __fastcall PpDevNodeInsertIntoTree(__int64 a1, __int64 a2)
 {
   unsigned __int64 v4; // rdi
-  _QWORD *v5; // rax
+  __int64 *v5; // rax
   __int64 result; // rax
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -25,7 +25,7 @@ __int64 __fastcall PpDevNodeInsertIntoTree(__int64 a1, __int64 a2)
   *(_DWORD *)(a2 + 152) = *(_DWORD *)(a1 + 152) + 1;
   *(_QWORD *)(a2 + 16) = a1;
   _InterlockedOr(v10, 0);
-  v5 = *(_QWORD **)(a1 + 24);
+  v5 = *(__int64 **)(a1 + 24);
   if ( v5 )
   {
     *v5 = a2;
@@ -51,7 +51,7 @@ __int64 __fastcall PpDevNodeInsertIntoTree(__int64 a1, __int64 a2)
       SchedulerAssist[5] &= result;
       if ( v9 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

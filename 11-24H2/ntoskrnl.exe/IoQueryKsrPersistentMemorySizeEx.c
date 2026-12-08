@@ -84,7 +84,7 @@ NTSTATUS IoQueryKsrPersistentMemorySizeEx(
   *BufferSize = 0LL;
   result = PipGetPersistentMemory(
              (__int64)DriverObject,
-             (__int64)PhysicalDeviceObject,
+             PhysicalDeviceObject,
              (const void **)PhysicalDeviceId,
              DataTag,
              DataVersion,

@@ -11,7 +11,7 @@
 
 bool __fastcall PnpValidateRegistryMultiSz(_DWORD *a1)
 {
-  char v1; // r9
+  bool v1; // r9
 
   v1 = 0;
   if ( a1[1] == 7 )

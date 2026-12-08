@@ -16,7 +16,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
         winrt::impl::implements_delegate_base *a2,
         winrt::impl::implements_delegate_base *a3)
 {
-  __int64 *v4; // rbx
+  struct IUnknown *v4; // rbx
   signed int v5; // eax
   __int64 v6; // rdx
   __int64 result; // rax
@@ -27,7 +27,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
   winrt::impl::implements_delegate_base *v12; // [rsp+80h] [rbp+18h] BYREF
   winrt::impl::implements_delegate_base *v13; // [rsp+88h] [rbp+20h] BYREF
 
-  v4 = (__int64 *)(a1 + 16);
+  v4 = (struct IUnknown *)(a1 + 16);
   v12 = a3;
   winrt::Windows::Foundation::IUnknown::add_ref(&v12);
   v13 = a2;

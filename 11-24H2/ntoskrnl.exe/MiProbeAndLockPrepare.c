@@ -14,9 +14,10 @@
  *     MiVadPureReserve
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall MiProbeAndLockPrepare(
         __int64 a1,
-        __int64 a2,
+        PMDL a2,
         unsigned __int64 a3,
         unsigned __int64 a4,
         char a5,
@@ -30,12 +31,12 @@ __int64 __fastcall MiProbeAndLockPrepare(
   unsigned int v14; // ecx
   unsigned __int64 v15; // rbp
   unsigned __int64 v16; // rsi
-  __int64 v17; // rax
+  PMDL v17; // rax
   __int16 v18; // ax
-  unsigned __int64 v19; // rcx
-  _KPROCESS *Process; // rax
+  unsigned __int64 MdlFlags; // rcx
+  struct _EPROCESS *Process; // rax
   unsigned __int64 v22; // rax
-  __int64 v23; // rax
+  struct _LIST_ENTRY *v23; // rax
   ULONG_PTR v24; // rdi
   int v25; // ecx
   unsigned __int64 v26; // rdx
@@ -71,52 +72,52 @@ __int64 __fastcall MiProbeAndLockPrepare(
   }
   else
   {
-    v17 = a2 + 48;
-    v16 = ((*(_DWORD *)(a1 + 8) & 0xFFF) + (unsigned __int64)*(unsigned int *)(a2 + 40) + 4095) >> 12;
+    v17 = a2 + 1;
+    v16 = ((*(_DWORD *)(a1 + 8) & 0xFFF) + (unsigned __int64)a2->ByteCount + 4095) >> 12;
   }
   *(_QWORD *)(a1 + 56) = v17;
   *(_QWORD *)(a1 + 24) = ((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   *(_QWORD *)(a1 + 32) = ((v15 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v19 = *(unsigned __int16 *)(a2 + 10);
+  MdlFlags = (unsigned __int16)a2->MdlFlags;
   *(_QWORD *)(a1 + 144) = 0x3FFFFFFFFFLL;
-  v18 = v19 & 0xFF7F;
-  LOWORD(v19) = v19 | 0x80;
+  v18 = MdlFlags & 0xFF7F;
+  LOWORD(MdlFlags) = MdlFlags | 0x80;
   if ( !v10 )
   {
-    LOWORD(v19) = v18;
+    LOWORD(MdlFlags) = v18;
   }
   *(_QWORD *)(a1 + 128) = 0LL;
   *(_QWORD *)(a1 + 112) = 0LL;
   *(_QWORD *)(a1 + 120) = 0LL;
-  *(_WORD *)(a2 + 10) = v19 | 2;
+  a2->MdlFlags = MdlFlags | 2;
   if ( a3 > 0x7FFFFFFEFFFFLL )
   {
     *(_QWORD *)(a1 + 88) = 0LL;
-    *(_QWORD *)(a2 + 16) = 0LL;
+    a2->Process = 0LL;
     return MiInitializeProbePacketVm(a1);
   }
-  Process = CurrentThread->ApcState.Process;
+  Process = (struct _EPROCESS *)CurrentThread->ApcState.Process;
   *(_QWORD *)(a1 + 88) = Process;
-  *(_QWORD *)(a2 + 16) = Process;
+  a2->Process = Process;
   if ( v10 != 3 )
   {
 LABEL_8:
     if ( (a7 & 1) != 0 )
     {
-      LODWORD(v19) = KeGetPcr()->Prcb.Number;
+      LODWORD(MdlFlags) = KeGetPcr()->Prcb.Number;
       _InterlockedAdd64(
-        (volatile signed __int64 *)(*(_QWORD *)(*(_QWORD *)(a1 + 88) + 1040LL) + ((((v19 >> 1) & 3) + 8) << 6)),
+        (volatile signed __int64 *)(*(_QWORD *)(*(_QWORD *)(a1 + 88) + 1040LL) + ((((MdlFlags >> 1) & 3) + 8) << 6)),
         v16);
     }
     return MiInitializeProbePacketVm(a1);
   }
-  v23 = MiObtainReferencedVadEx(a3, 0LL, &a6);
-  v24 = v23;
+  v23 = MiObtainReferencedVadEx(a3, 0, &a6);
+  v24 = (ULONG_PTR)v23;
   if ( !v23 )
   {
     return (unsigned int)a6;
   }
-  if ( !MiVadPureReserve(v23)
+  if ( !MiVadPureReserve((__int64)v23)
     && (*(unsigned int *)(v24 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v24 + 34) << 32)) < 0x7FFFFFFFDLL )
   {
     v25 = *(_DWORD *)(v24 + 48);

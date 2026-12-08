@@ -15,46 +15,48 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolyg
         float **a1,
         __int64 a2,
         _QWORD *a3,
-        __int64 a4)
+        __int64 a4,
+        __int64 a5,
+        __int64 a6)
 {
-  float *v4; // rdi
-  __int64 v9; // r14
-  __int64 v10; // rax
-  __int128 v11; // xmm6
-  __int128 v13; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v14; // [rsp+30h] [rbp-38h]
+  float *v6; // rdi
+  __int64 v11; // r14
+  __int64 v12; // rax
+  __int128 v13; // xmm6
+  __int128 v15; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v16; // [rsp+30h] [rbp-38h]
 
-  v4 = *a1;
-  v9 = std::_Allocate<16,std::_Default_allocate_traits,0>(0x30uLL);
-  *(_QWORD *)(v9 + 28) = *a3;
-  *(_QWORD *)(v9 + 36) = *(_QWORD *)a4;
-  *(_DWORD *)(v9 + 44) = *(_DWORD *)(a4 + 8);
-  *(_QWORD *)v9 = v4;
-  *(_QWORD *)(v9 + 8) = v4;
-  *(_QWORD *)(v9 + 16) = v4;
-  *(_WORD *)(v9 + 24) = 0;
-  v10 = std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData,CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData>>,0>>::_Find_hint<D2D_VECTOR_2F>(
+  v6 = *a1;
+  v11 = std::_Allocate<16,std::_Default_allocate_traits,0>(0x30uLL);
+  *(_QWORD *)(v11 + 28) = *a3;
+  *(_QWORD *)(v11 + 36) = *(_QWORD *)a4;
+  *(_DWORD *)(v11 + 44) = *(_DWORD *)(a4 + 8);
+  *(_QWORD *)v11 = v6;
+  *(_QWORD *)(v11 + 8) = v6;
+  *(_QWORD *)(v11 + 16) = v6;
+  *(_WORD *)(v11 + 24) = 0;
+  v12 = std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData,CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData>>,0>>::_Find_hint<D2D_VECTOR_2F>(
           a1,
-          (__int64)&v13,
+          (__int64)&v15,
           a2,
-          (float *)(v9 + 28));
-  v11 = *(_OWORD *)v10;
-  v14 = *(_QWORD *)(v10 + 16);
-  if ( (_BYTE)v14 )
+          (float *)(v11 + 28));
+  v13 = *(_OWORD *)v12;
+  v16 = *(_QWORD *)(v12 + 16);
+  if ( (_BYTE)v16 )
   {
-    if ( v9 )
+    if ( v11 )
     {
-      std::_Deallocate<16,0>((_QWORD *)v9, 0x30uLL);
+      std::_Deallocate<16,0>((_QWORD *)v11, 0x30uLL);
     }
-    return v11;
+    return v13;
   }
   else
   {
     std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData,CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData>>,0>>::_Check_grow_by_1((__int64)a1);
-    v13 = v11;
+    v15 = v13;
     return std::_Tree_val<std::_Tree_simple_types<std::pair<CResource * const,wil::com_ptr_t<ISpectreTexture,wil::err_returncode_policy>>>>::_Insert_node(
              a1,
-             (__int64)&v13,
-             v9);
+             (__int64)&v15,
+             v11);
   }
 }

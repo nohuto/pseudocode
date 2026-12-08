@@ -21,8 +21,8 @@ void __fastcall VirtualDesktopController::InitializeTaskGroupController(VirtualD
   __int64 *v1; // rdi
   __int64 *v2; // rbx
   _QWORD *v3; // rax
-  __int64 *v4; // rax
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *v4; // rax
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
   __int64 *v6; // [rsp+38h] [rbp+10h] BYREF
   __int64 v7; // [rsp+40h] [rbp+18h] BYREF
 
@@ -44,9 +44,9 @@ void __fastcall VirtualDesktopController::InitializeTaskGroupController(VirtualD
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
     }
-    v4 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapter<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataSourceAdapter>::TaskGroupController(
-           (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))v2,
-           &v5);
+    v4 = (struct IUnknown *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapter<winrt::Windows::Internal::Shell::TaskGroups::TaskGroupDataSourceAdapter>::TaskGroupController(
+                              (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))v2,
+                              &v5);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1, v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
   }

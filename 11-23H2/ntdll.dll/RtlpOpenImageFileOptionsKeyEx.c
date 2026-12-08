@@ -32,7 +32,7 @@ NTSTATUS __fastcall RtlpOpenImageFileOptionsKeyEx(UNICODE_STRING *a1, ACCESS_MAS
   NTSTATUS result; // eax
   void *v14; // rdi
   NTSTATUS v15; // eax
-  NTSTATUS inited; // ebx
+  int inited; // ebx
   NTSTATUS v17; // eax
   void *v18; // rdi
   int IFEOKeyFilterKey; // eax

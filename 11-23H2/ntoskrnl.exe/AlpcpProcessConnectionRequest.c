@@ -31,7 +31,7 @@ __int64 __fastcall AlpcpProcessConnectionRequest(
 {
   __int64 v11; // rbx
   __int64 v12; // rbx
-  __int64 v13; // r12
+  int *v13; // r12
   KPROCESSOR_MODE PreviousMode; // r14
   __int64 v15; // rax
   __int64 v16; // rcx
@@ -97,7 +97,7 @@ __int64 __fastcall AlpcpProcessConnectionRequest(
       }
       *(_QWORD *)v16 = *(_QWORD *)v16;
     }
-    v13 = (__int64)a6;
+    v13 = a6;
     PreviousMode = 1;
     if ( a6 )
     {
@@ -126,7 +126,7 @@ __int64 __fastcall AlpcpProcessConnectionRequest(
     {
       v34 = *a4;
     }
-    v13 = (__int64)a6;
+    v13 = a6;
     PreviousMode = 1;
     if ( a6 )
     {
@@ -268,7 +268,7 @@ __int64 __fastcall AlpcpProcessConnectionRequest(
     }
     if ( v13 )
     {
-      AlpcpExposeAttributes(v26, a2, v22, v31, v13);
+      AlpcpExposeAttributes(v26, a2, v22, v31, (__int64)v13);
     }
     AlpcpUnlockMessage(v22);
   }

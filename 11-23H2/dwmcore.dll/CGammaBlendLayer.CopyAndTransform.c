@@ -22,13 +22,13 @@ __int64 __fastcall CGammaBlendLayer::CopyAndTransform(
         __int64 a5,
         unsigned int a6)
 {
-  __int64 v9; // rcx
+  char *v9; // rcx
   __int64 v10; // rcx
   CSurfaceShaderComposer *v11; // r15
   __int64 v12; // rax
   unsigned int v13; // edi
   __int64 v14; // rax
-  void (__fastcall ***v15)(_QWORD, int *); // rcx
+  char *v15; // rcx
   __m128i v16; // xmm4
   float v17; // xmm2_4
   int v18; // eax
@@ -88,8 +88,8 @@ __int64 __fastcall CGammaBlendLayer::CopyAndTransform(
   __int128 v73; // [rsp+138h] [rbp+38h] BYREF
   __int64 v74; // [rsp+148h] [rbp+48h]
 
-  v9 = (__int64)a3 + *(int *)(a3[1] + 8LL) + 8;
-  v11 = *(CSurfaceShaderComposer **)((*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9) + 1536);
+  v9 = (char *)a3 + *(int *)(a3[1] + 8LL) + 8;
+  v11 = *(CSurfaceShaderComposer **)((*(__int64 (__fastcall **)(char *))(*(_QWORD *)v9 + 8LL))(v9) + 1536);
   v12 = 0LL;
   v74 = 0LL;
   v33 = 256;
@@ -109,8 +109,8 @@ __int64 __fastcall CGammaBlendLayer::CopyAndTransform(
   while ( v12 < 4 );
   v14 = a3[1];
   HIDWORD(v74) = 1065353216;
-  v15 = (void (__fastcall ***)(_QWORD, int *))((char *)a3 + *(int *)(v14 + 16) + 8);
-  (**v15)(v15, &v35);
+  v15 = (char *)a3 + *(int *)(v14 + 16) + 8;
+  (**(void (__fastcall ***)(char *, int *))v15)(v15, &v35);
   v16 = _mm_cvtsi32_si128(a4[1]);
   v17 = (float)*a4;
   *(_QWORD *)&v38 = 0x3F800000BF800000LL;
@@ -161,8 +161,8 @@ __int64 __fastcall CGammaBlendLayer::CopyAndTransform(
   if ( g_LockAndReadLayer )
   {
     v23 = *(int *)(a3[1] + 16LL);
-    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)((char *)a3 + v23 + 8) + 24LL))(
-      (__int64)a3 + v23 + 8,
+    (*(void (__fastcall **)(char *, _QWORD))(*(_QWORD *)((char *)a3 + v23 + 8) + 24LL))(
+      (char *)a3 + v23 + 8,
       v22 & ((unsigned __int128)-(__int128)(unsigned __int64)a2 >> 64));
   }
   v37 = 0LL;
@@ -173,7 +173,7 @@ __int64 __fastcall CGammaBlendLayer::CopyAndTransform(
     v32 = 187;
     goto LABEL_14;
   }
-  v24 = (*(__int64 (__fastcall **)(_QWORD *))(*(_QWORD *)v22 + 40LL))((_QWORD *)a2 + 3);
+  v24 = (*(__int64 (__fastcall **)(char *))(*(_QWORD *)v22 + 40LL))((char *)a2 + 24);
   SurfacePixelShaderNoRef = CSurfaceShaderComposer::UpdateSDRBoostConstantBuffer(v11, *(float *)(v24 + 16));
   v13 = SurfacePixelShaderNoRef;
   if ( SurfacePixelShaderNoRef < 0 )
@@ -188,7 +188,7 @@ LABEL_14:
   v71 = v25;
   v27 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v26 + 56LL))(v26);
   v28 = *(int *)(a3[1] + 8LL);
-  v29 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)((char *)a3 + v28 + 8) + 24LL))((__int64)a3 + v28 + 8);
+  v29 = (*(__int64 (__fastcall **)(char *))(*(_QWORD *)((char *)a3 + v28 + 8) + 24LL))((char *)a3 + v28 + 8);
   v72[1] = (unsigned __int64)&v33;
   v72[0] = 1LL;
   CSurfaceShaderComposer::RunShader(

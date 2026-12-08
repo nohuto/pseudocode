@@ -28,7 +28,7 @@ void __fastcall UndockedSearchAppExperienceManager::RegisterViewCoordinatorEvent
 {
   __int64 *v2; // rax
   signed int v3; // eax
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   __int64 *v5; // rdx
   __int64 v6; // [rsp+20h] [rbp-30h] BYREF
   UndockedSearchAppExperienceManager *v7; // [rsp+28h] [rbp-28h]
@@ -50,7 +50,7 @@ void __fastcall UndockedSearchAppExperienceManager::RegisterViewCoordinatorEvent
   v10 = 0LL;
   if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 39, &v10) )
   {
-    v4 = winrt::WindowsUdk::UI::Shell::ViewCoordinator::Current(&v10);
+    v4 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ViewCoordinator::Current(&v10);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 39, v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   }

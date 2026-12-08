@@ -9,31 +9,31 @@
 
 int __fastcall DesktopIconLayoutTelemetry::UpdateIconSpacing<int const &,float const &,int &,int &,int &>(
         _DWORD *a1,
-        int *a2,
+        struct tagSIZE *a2,
         unsigned int *a3,
         unsigned int *a4,
         int *a5)
 {
   const struct _tlgProvider_t *v9; // rax
-  int v10; // xmm0_4
+  LONG cx; // xmm0_4
   __int64 v11; // r9
   __int64 v12; // r8
   int v13; // r11d
   int v15; // [rsp+50h] [rbp-28h] BYREF
   int v16; // [rsp+54h] [rbp-24h] BYREF
   int v17; // [rsp+58h] [rbp-20h] BYREF
-  int v18; // [rsp+5Ch] [rbp-1Ch] BYREF
+  LONG v18; // [rsp+5Ch] [rbp-1Ch] BYREF
   _DWORD v19[4]; // [rsp+60h] [rbp-18h] BYREF
 
   v9 = DesktopIconLayoutLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v9 > 5u )
   {
-    v10 = *a2;
+    cx = a2->cx;
     v11 = *a4;
     v12 = *a3;
     v13 = *a5;
     v19[0] = *a1;
-    v18 = v10;
+    v18 = cx;
     v15 = v13;
     v16 = v11;
     v17 = v12;

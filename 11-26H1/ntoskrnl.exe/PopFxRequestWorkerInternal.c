@@ -35,7 +35,7 @@ __int64 __fastcall PopFxRequestWorkerInternal(__int64 a1, char a2, __int64 a3, _
     v6 = &unk_140F13740;
     v7 = (__int64 *)&unk_140F13750;
   }
-  result = KeReleaseSemaphoreEx((__int64)v5, 0, 1, a4, 8, &v10);
+  result = KeReleaseSemaphoreEx(v5, 0, 1, a4, 8, &v10);
   if ( !a1 || (*(_BYTE *)(a1 + 24) & 1) != 0 )
   {
     v9 = 0LL;

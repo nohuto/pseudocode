@@ -12,7 +12,7 @@
 
 __int64 __fastcall RtlpInheritAcl2(
         UCHAR *a1,
-        unsigned __int8 *a2,
+        ACL *a2,
         __int16 a3,
         char a4,
         unsigned __int8 a5,
@@ -100,9 +100,9 @@ LABEL_42:
   }
   if ( a2 )
   {
-    if ( *a2 >= 2u )
+    if ( a2->AclRevision >= 2u )
     {
-      HIDWORD(v39) = *a2;
+      HIDWORD(v39) = a2->AclRevision;
     }
     BYTE1(v39) = 0;
     if ( a5 )
@@ -182,7 +182,7 @@ LABEL_20:
   {
     if ( !v18 && !v22 )
     {
-      if ( a2 && !*((_WORD *)a2 + 2) )
+      if ( a2 && !a2->AceCount )
       {
         v29 = a3 & 8;
         *v27 = 1;

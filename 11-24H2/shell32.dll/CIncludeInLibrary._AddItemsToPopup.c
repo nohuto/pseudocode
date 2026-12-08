@@ -96,7 +96,7 @@ __int64 __fastcall CIncludeInLibrary::_AddItemsToPopup(CIncludeInLibrary *this)
         {
           do
           {
-            SafeRelease<IViewSettings>((__int64 *)v13 + v1++);
+            SafeRelease<IViewSettings>((IUnknown *)v13 + v1++);
           }
           while ( v1 < (unsigned int)v14 );
         }

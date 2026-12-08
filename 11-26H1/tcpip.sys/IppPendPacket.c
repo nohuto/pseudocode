@@ -14,7 +14,7 @@
 
 _OWORD *__fastcall IppPendPacket(__int64 a1)
 {
-  _OWORD *v1; // rbx
+  __int64 v1; // rbx
   char *v2; // rdi
   _OWORD *v3; // rax
   __int64 v4; // r8
@@ -29,7 +29,7 @@ _OWORD *__fastcall IppPendPacket(__int64 a1)
   __int64 v14; // r8
   __int64 v15; // rcx
 
-  v1 = (_OWORD *)a1;
+  v1 = a1;
   if ( (*(_BYTE *)(a1 + 185) & 1) != 0 )
   {
     goto LABEL_10;
@@ -43,7 +43,7 @@ _OWORD *__fastcall IppPendPacket(__int64 a1)
   v5 = v3;
   if ( v3 )
   {
-    v6 = v1;
+    v6 = (__int128 *)v1;
     v7 = 2LL;
     do
     {
@@ -66,18 +66,18 @@ _OWORD *__fastcall IppPendPacket(__int64 a1)
     v3[2] = v6[2];
     v3[3] = v6[3];
     v3[4] = v6[4];
-    if ( *((_OWORD **)v1 + 31) == (_OWORD *)((char *)v1 + 232) )
+    if ( *(_QWORD *)(v1 + 248) == v1 + 232 )
     {
       *((_QWORD *)v5 + 31) = (char *)v5 + 232;
     }
     *((_BYTE *)v5 + 185) |= 1u;
-    v1 = v5;
+    v1 = (__int64)v5;
     *(_QWORD *)v5 = 0LL;
 LABEL_10:
-    v9 = *((_BYTE *)v1 + 184);
-    if ( (v9 & 0x10) != 0 && *((char *)v1 + 186) >= 0 )
+    v9 = *(_BYTE *)(v1 + 184);
+    if ( (v9 & 0x10) != 0 && *(char *)(v1 + 186) >= 0 )
     {
-      v10 = *((_QWORD *)v1 + 26);
+      v10 = *(_QWORD *)(v1 + 208);
       if ( v10 )
       {
         if ( (v9 & 0x20) == 0 )
@@ -87,14 +87,14 @@ LABEL_10:
             __fastfail(0xEu);
           }
           *(_DWORD *)(v10 + 104) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4;
-          *((_BYTE *)v1 + 184) |= 0x20u;
+          *(_BYTE *)(v1 + 184) |= 0x20u;
           goto LABEL_16;
         }
 LABEL_17:
-        v11 = *((_QWORD *)v1 + 27);
+        v11 = *(_QWORD *)(v1 + 216);
         if ( !v11 || v9 < 0 )
         {
-          return v1;
+          return (_OWORD *)v1;
         }
         if ( *(_DWORD *)v11 == 1634496585 )
         {
@@ -111,13 +111,13 @@ LABEL_17:
         else if ( *(_DWORD *)v11 == 1701736521 )
         {
           IppReferenceNeighborEx(v11, 1);
-          *((_BYTE *)v1 + 184) |= 0x80u;
-          return v1;
+          *(_BYTE *)(v1 + 184) |= 0x80u;
+          return (_OWORD *)v1;
         }
-        *((_BYTE *)v1 + 184) |= 0x80u;
-        return v1;
+        *(_BYTE *)(v1 + 184) |= 0x80u;
+        return (_OWORD *)v1;
       }
-      v15 = *((_QWORD *)v1 + 28);
+      v15 = *(_QWORD *)(v1 + 224);
       if ( !v15 || (v9 & 0x40) != 0 )
       {
         goto LABEL_17;
@@ -126,7 +126,7 @@ LABEL_17:
     }
     else
     {
-      v13 = *((_QWORD *)v1 + 28);
+      v13 = *(_QWORD *)(v1 + 224);
       if ( !v13 || (v9 & 0x40) != 0 )
       {
         goto LABEL_17;
@@ -136,9 +136,9 @@ LABEL_17:
         __fastfail(0xEu);
       }
     }
-    *((_BYTE *)v1 + 184) |= 0x40u;
+    *(_BYTE *)(v1 + 184) |= 0x40u;
 LABEL_16:
-    v9 = *((_BYTE *)v1 + 184);
+    v9 = *(_BYTE *)(v1 + 184);
     goto LABEL_17;
   }
   if ( unk_140236823 < 0 )

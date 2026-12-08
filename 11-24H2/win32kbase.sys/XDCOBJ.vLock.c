@@ -62,14 +62,14 @@ void __fastcall XDCOBJ::vLock(XDCOBJ *this, HDC a2)
   unsigned int v42; // r8d
   unsigned int v43; // ecx
   __int64 v44; // r10
-  struct OBJECT *v45; // rdx
+  OBJECT *v45; // rdx
   struct _ENTRY *EntryFromObject; // rax
   struct _DC_ATTR *v47; // rax
   unsigned int v48; // edx
   __int64 v49; // rcx
   int v50; // eax
   int v51; // eax
-  __int64 v52; // rcx
+  OBJECT *v52; // rcx
   int v53; // edx
   __int64 v54; // r8
   int v55; // ebx
@@ -367,7 +367,7 @@ LABEL_66:
   {
     GrepAuditBehaviorRestrictionViolations(1);
   }
-  v45 = *(struct OBJECT **)this;
+  v45 = *(OBJECT **)this;
   if ( *(_QWORD *)this )
   {
     if ( (*((_DWORD *)v45 + 11) & 2) == 0 )
@@ -394,13 +394,13 @@ LABEL_66:
       *(_DWORD *)(*(_QWORD *)this + 44LL) |= 2u;
       *((_DWORD *)this + 2) = 1;
     }
-    v52 = *(_QWORD *)this;
+    v52 = *(OBJECT **)this;
     v53 = *(_DWORD *)(*(_QWORD *)this + 520LL);
     if ( (v53 & 4) != 0 )
     {
       v48 = v53 & 0xFFFFFFFB;
-      *(_DWORD *)(v52 + 520) = v48;
-      v49 = *(_QWORD *)(v52 + 976);
+      *((_DWORD *)v52 + 130) = v48;
+      v49 = *((_QWORD *)v52 + 122);
       v50 = *(_DWORD *)(v49 + 340);
       if ( (v48 & 1) != 0 )
       {

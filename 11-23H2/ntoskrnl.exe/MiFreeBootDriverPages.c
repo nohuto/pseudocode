@@ -49,7 +49,7 @@ _QWORD *__fastcall MiFreeBootDriverPages(void *a1, unsigned __int64 a2, __int64 
   unsigned __int64 v31; // [rsp+30h] [rbp-138h]
   _QWORD *v32; // [rsp+38h] [rbp-130h]
   __int64 v33; // [rsp+48h] [rbp-120h] BYREF
-  ULONG_PTR v34; // [rsp+50h] [rbp-118h]
+  struct _KTHREAD *v34; // [rsp+50h] [rbp-118h]
   void *v35; // [rsp+58h] [rbp-110h]
   _QWORD v36[24]; // [rsp+60h] [rbp-108h] BYREF
 
@@ -117,7 +117,7 @@ LABEL_7:
       }
       v14 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v33) >> 12) & 0xFFFFFFFFFFLL;
       v15 = 48 * v14 - 0x220000000000LL;
-      v34 = 48 * (*(_QWORD *)(v15 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
+      v34 = (struct _KTHREAD *)(48 * (*(_QWORD *)(v15 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL);
       if ( v28 )
       {
         MiInsertLargeTbFlushEntry((__int64)v5, 1, a2);
@@ -146,7 +146,7 @@ LABEL_7:
               SchedulerAssist[5] &= v27;
               if ( v19 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
           }
@@ -163,9 +163,9 @@ LABEL_7:
       else
       {
         *(_BYTE *)(v15 + 35) &= ~8u;
-        MiLockAndDecrementShareCount(v15, 1);
+        MiLockAndDecrementShareCount((struct _KTHREAD *)v15, 1);
         ++v11;
-        MiReturnCommit((__int64)&MiSystemPartition, 1uLL);
+        MiReturnCommit((__int64)MiSystemPartition, 1uLL);
         v16 = KeGetCurrentPrcb();
         v17 = 1LL;
         CachedResidentAvailable = (int)v16->CachedResidentAvailable;
@@ -218,7 +218,7 @@ LABEL_13:
   result = v36;
   if ( v5 == v36 )
   {
-    result = (_QWORD *)MiFlushTbList(v5);
+    MiFlushTbList((__int64)v5);
   }
   if ( v8 == PsNtosImageBase || v8 == PsHalImageBase )
   {

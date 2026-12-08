@@ -82,7 +82,7 @@ struct IUnknownVtbl **__fastcall GetDebugVisualsForDesktopRoot(struct IUnknownVt
     std::wstring::_Tidy_deallocate(Src);
     winrt::param::hstring::hstring((winrt::param::hstring *)v21, (const unsigned __int16 *)v35);
     winrt::impl::consume_Microsoft_UI_Xaml_Controls_ITextBlock<winrt::Microsoft::UI::Xaml::Controls::ITextBlock>::Text(
-      (__int64 *)&v32,
+      &v32,
       (__int64 *)v21);
     v5 = winrt::impl::consume_Microsoft_UI_Xaml_Controls_IPanel<winrt::Microsoft::UI::Xaml::Controls::Grid>::Children(
            &v19,
@@ -102,7 +102,7 @@ struct IUnknownVtbl **__fastcall GetDebugVisualsForDesktopRoot(struct IUnknownVt
     }
     winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>,winrt::Microsoft::UI::Xaml::UIElement>::Append(
       v5,
-      (__int64 *)&v31);
+      &v31);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v31);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)v20);
     std::wstring::_Tidy_deallocate(v35);
@@ -138,7 +138,7 @@ struct IUnknownVtbl **__fastcall GetDebugVisualsForDesktopRoot(struct IUnknownVt
     }
     winrt::param::hstring::hstring((winrt::param::hstring *)v38, (const unsigned __int16 *)Src);
     winrt::impl::consume_Microsoft_UI_Xaml_Controls_ITextBlock<winrt::Microsoft::UI::Xaml::Controls::ITextBlock>::Text(
-      (__int64 *)&v31,
+      &v31,
       v38);
     v16 = winrt::impl::consume_Microsoft_UI_Xaml_Controls_IPanel<winrt::Microsoft::UI::Xaml::Controls::Grid>::Children(
             &v19,
@@ -158,7 +158,7 @@ struct IUnknownVtbl **__fastcall GetDebugVisualsForDesktopRoot(struct IUnknownVt
     }
     winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>,winrt::Microsoft::UI::Xaml::UIElement>::Append(
       v16,
-      (__int64 *)&v32);
+      &v32);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v32);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)v20);
     std::wstring::_Tidy_deallocate(Src);
@@ -166,7 +166,7 @@ struct IUnknownVtbl **__fastcall GetDebugVisualsForDesktopRoot(struct IUnknownVt
     winrt::Microsoft::UI::Xaml::Controls::TextBlock::TextBlock(&v31);
     winrt::param::hstring::hstring((winrt::param::hstring *)v38, v37);
     winrt::impl::consume_Microsoft_UI_Xaml_Controls_ITextBlock<winrt::Microsoft::UI::Xaml::Controls::ITextBlock>::Text(
-      (__int64 *)&v31,
+      &v31,
       v38);
     v17 = winrt::impl::consume_Microsoft_UI_Xaml_Controls_IPanel<winrt::Microsoft::UI::Xaml::Controls::Grid>::Children(
             &v19,
@@ -186,7 +186,7 @@ struct IUnknownVtbl **__fastcall GetDebugVisualsForDesktopRoot(struct IUnknownVt
     }
     winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>,winrt::Microsoft::UI::Xaml::UIElement>::Append(
       v17,
-      (__int64 *)&v32);
+      &v32);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v32);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)v20);
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v31);

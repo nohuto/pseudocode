@@ -113,7 +113,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   __m128 v6; // xmm11
   __int64 *v7; // rdi
   unsigned __int32 v8; // xmm9_4
-  bool (__fastcall *v9)(CRectanglesShape *__hidden, unsigned int *); // r9
+  char (__fastcall *v9)(CRectanglesShape *, unsigned int *); // r9
   float v10; // xmm10_4
   __int64 v11; // r15
   unsigned __int64 v12; // r13
@@ -134,7 +134,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   detail::liberal_expansion_policy *v28; // r8
   bool v29; // cf
   bool (__fastcall *v30)(LONG **); // rax
-  __int64 (__fastcall *v31)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v31)(__int64, struct D2D_RECT_F *, __int64); // rax
   __m128 v32; // xmm3
   __m128 v33; // xmm3
   __m128 v34; // xmm3
@@ -143,7 +143,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   struct _D3DCOLORVALUE *v37; // r8
   char v38; // cl
   int left_low; // r12d
-  bool (__fastcall *v40)(CRectanglesShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v40)(CRectanglesShape *, unsigned int *); // rax
   CDrawListEntryBuilder *v41; // r13
   __int64 v42; // rcx
   unsigned __int64 v43; // rdx
@@ -167,7 +167,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   _QWORD *v61; // rsi
   __m128 *v62; // r14
   CRoundedRectangleShape *v63; // rcx
-  bool (__fastcall *v64)(CRoundedRectangleShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v64)(CRoundedRectangleShape *, unsigned int *); // rax
   __int64 v65; // rsi
   unsigned __int64 v66; // r12
   __m128 v67; // xmm0
@@ -190,7 +190,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   float v84; // xmm1_4
   float v85; // xmm2_4
   float v86; // xmm3_4
-  bool (__fastcall *v87)(CRectanglesShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v87)(CRectanglesShape *, unsigned int *); // rax
   __m128 v88; // xmm11
   __m128 v89; // xmm11
   __m128 v90; // xmm0
@@ -219,7 +219,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   int v113; // esi
   int v114; // eax
   int v115; // esi
-  bool (__fastcall *v116)(CRoundedRectangleShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v116)(CRoundedRectangleShape *, unsigned int *); // rax
   float v117; // xmm7_4
   float v118; // xmm6_4
   int v119; // edx
@@ -302,7 +302,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   detail::liberal_expansion_policy *v197; // rdx
   __int64 v198; // rdx
   signed __int32 v199; // esi
-  void (__fastcall *v200)(CRoundedRectangleShape *, struct D2D_RECT_F *, _QWORD); // rax
+  __int64 (__fastcall *v200)(__int64, struct D2D_RECT_F *, __int64); // rax
   __int64 v201; // rcx
   CMILMatrix *v202; // rcx
   float left; // xmm4_4
@@ -311,7 +311,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   float right; // xmm2_4
   float bottom; // xmm1_4
   __int64 v208; // rax
-  __int64 (__fastcall *v209)(CPolygonShape *, struct D2D_RECT_F *, CMILMatrix *); // rax
+  __int64 (__fastcall *v209)(__int64, struct D2D_RECT_F *, __int64); // rax
   struct D2D_RECT_F *v210; // rcx
   unsigned __int64 v211; // rdi
   __int64 v212; // rcx
@@ -555,7 +555,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   v372 = 0LL;
   if ( (LOBYTE(a2[1].right) & 1) != 0 )
   {
-    v267 = (*(__int64 (__fastcall **)(_QWORD, struct D2D_RECT_F *, _QWORD, bool (__fastcall *)(CRectanglesShape *__hidden, unsigned int *)))(**(_QWORD **)&a2->left + 48LL))(
+    v267 = (*(__int64 (__fastcall **)(_QWORD, struct D2D_RECT_F *, _QWORD, char (__fastcall *)(CRectanglesShape *, unsigned int *)))(**(_QWORD **)&a2->left + 48LL))(
              *(_QWORD *)&a2->left,
              &v372,
              0LL,
@@ -583,7 +583,7 @@ __int64 __fastcall CDrawListEntryBuilder::AppendHWPrimitive(
   {
     v63 = (CRoundedRectangleShape *)*v61;
     v315 = 0;
-    v64 = *(bool (__fastcall **)(CRoundedRectangleShape *__hidden, unsigned int *))(*(_QWORD *)v63 + 64LL);
+    v64 = *(char (__fastcall **)(CRoundedRectangleShape *, unsigned int *))(*(_QWORD *)v63 + 64LL);
     if ( v64 == CRoundedRectangleShape::IsRectangles )
     {
       if ( CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(*((_QWORD *)v63 + 2)
@@ -626,7 +626,7 @@ LABEL_272:
       v182 = (__int64)(*((_QWORD *)v63 + 3) - *((_QWORD *)v63 + 2)) >> 4;
       v315 = v182;
     }
-    else if ( v64 == CRegionShape::IsRectangles )
+    else if ( (char *)v64 == (char *)CRegionShape::IsRectangles )
     {
       LODWORD(v182) = FastRegion::CRegion::GetRectangleCount((int **)v63 + 2);
       v315 = v182;
@@ -701,18 +701,18 @@ LABEL_274:
   }
   v370 = 0LL;
   v189 = 0;
-  v200 = *(void (__fastcall **)(CRoundedRectangleShape *, struct D2D_RECT_F *, _QWORD))(*(_QWORD *)v183 + 48LL);
-  if ( (char *)v200 == (char *)CRectanglesShape::GetTightBounds )
+  v200 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(*(_QWORD *)v183 + 48LL);
+  if ( v200 == CRectanglesShape::GetTightBounds )
   {
     CRectanglesShape::GetTightBounds((__int64)v183, &v370, 0LL);
   }
-  else if ( (char *)v200 == (char *)CRegionShape::GetTightBounds )
+  else if ( v200 == CRegionShape::GetTightBounds )
   {
-    CRegionShape::GetTightBounds((__int64)v183, (__int64)&v370, 0LL);
+    CRegionShape::GetTightBounds((__int64)v183, &v370, 0LL);
   }
   else
   {
-    v200(v183, &v370, 0LL);
+    v200((__int64)v183, &v370, 0LL);
   }
   if ( v370.right > v370.left && v370.bottom > v370.top )
   {
@@ -873,7 +873,7 @@ LABEL_3:
       }
       else
       {
-        (*(void (__fastcall **)(__int64 *, __int64 (__fastcall *)(CResource *), __int64, bool (__fastcall *)(CRectanglesShape *__hidden, unsigned int *)))(*v18 + 16))(
+        (*(void (__fastcall **)(__int64 *, __int64 (__fastcall *)(CResource *), __int64, char (__fastcall *)(CRectanglesShape *, unsigned int *)))(*v18 + 16))(
           v18,
           v21,
           v20,
@@ -1368,7 +1368,7 @@ LABEL_304:
   LODWORD(v12) = 0;
   v307 = 1;
   v316 = 0;
-  v87 = *(bool (__fastcall **)(CRectanglesShape *__hidden, unsigned int *))(*(_QWORD *)v66 + 64LL);
+  v87 = *(char (__fastcall **)(CRectanglesShape *, unsigned int *))(*(_QWORD *)v66 + 64LL);
   if ( v87 != CRoundedRectangleShape::IsRectangles )
   {
     if ( v87 == CRectanglesShape::IsRectangles )
@@ -1376,7 +1376,7 @@ LABEL_304:
       v281 = (__int64)(*(_QWORD *)(v66 + 24) - *(_QWORD *)(v66 + 16)) >> 4;
       v316 = v281;
     }
-    else if ( v87 == CRegionShape::IsRectangles )
+    else if ( (char *)v87 == (char *)CRegionShape::IsRectangles )
     {
       LODWORD(v281) = FastRegion::CRegion::GetRectangleCount((int **)(v66 + 16));
       v316 = v281;
@@ -1444,7 +1444,7 @@ LABEL_32:
   if ( v30 == CShape::IsEmpty )
   {
     v381 = 0LL;
-    v31 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v11 + 48LL);
+    v31 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(*(_QWORD *)v11 + 48LL);
     if ( v31 == CRegionShape::GetTightBounds )
     {
       v387 = 0LL;
@@ -1466,7 +1466,7 @@ LABEL_104:
     }
     else
     {
-      v31(v11, (__int64)&v381, 0LL);
+      v31(v11, (struct D2D_RECT_F *)&v381, 0LL);
     }
     if ( v381.m128_f32[2] > v381.m128_f32[0] && v381.m128_f32[3] > v381.m128_f32[1] )
     {
@@ -1657,9 +1657,9 @@ LABEL_155:
           }
           CConvexPolygonEdgeMap<unsigned int>::TryAddEdge(
             (float **)&v325,
-            &flt_180360230[8 * v120],
+            (struct D2D_VECTOR_2F *)&flt_180360230[8 * v120],
             (__int64)&v409 + 8 * v120,
-            (int *)&v321,
+            (struct D2D_POINT_2F *)&v321,
             0.000081380211);
           ++v120;
         }
@@ -1669,7 +1669,7 @@ LABEL_155:
       goto LABEL_44;
     }
     v317 = 0;
-    v116 = *(bool (__fastcall **)(CRoundedRectangleShape *__hidden, unsigned int *))(*(_QWORD *)v11 + 64LL);
+    v116 = *(char (__fastcall **)(CRoundedRectangleShape *, unsigned int *))(*(_QWORD *)v11 + 64LL);
     if ( v116 == CRoundedRectangleShape::IsRectangles )
     {
       if ( !CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(*(_QWORD *)(v11 + 16)
@@ -1688,7 +1688,7 @@ LABEL_155:
     }
     else
     {
-      if ( v116 == CRegionShape::IsRectangles )
+      if ( (char *)v116 == (char *)CRegionShape::IsRectangles )
       {
         LODWORD(v268) = FastRegion::CRegion::GetRectangleCount((int **)(v11 + 16));
         v317 = v268;
@@ -1744,7 +1744,7 @@ LABEL_47:
     goto LABEL_48;
   }
   v318 = 0;
-  v40 = *(bool (__fastcall **)(CRectanglesShape *__hidden, unsigned int *))(*(_QWORD *)v11 + 64LL);
+  v40 = *(char (__fastcall **)(CRectanglesShape *, unsigned int *))(*(_QWORD *)v11 + 64LL);
   if ( v40 == CRoundedRectangleShape::IsRectangles )
   {
     if ( CRoundedRectangleGeometryData::HasAnyRoundedCorners((CRoundedRectangleGeometryData *)(*(_QWORD *)(v11 + 16)
@@ -1761,7 +1761,7 @@ LABEL_47:
       v208 = (__int64)(*(_QWORD *)(v11 + 24) - *(_QWORD *)(v11 + 16)) >> 4;
       v318 = v208;
     }
-    else if ( v40 == CRegionShape::IsRectangles )
+    else if ( (char *)v40 == (char *)CRegionShape::IsRectangles )
     {
       LODWORD(v208) = FastRegion::CRegion::GetRectangleCount((int **)(v11 + 16));
       v318 = v208;
@@ -1785,8 +1785,8 @@ LABEL_47:
   if ( v6.m128_f32[0] == 1.0 && v4 == 0.0 && v3 == 0.0 && *(float *)&v8 == 1.0 && v16 == 0.0 && v17 == 0.0 )
   {
     v379 = 0LL;
-    v209 = *(__int64 (__fastcall **)(CPolygonShape *, struct D2D_RECT_F *, CMILMatrix *))(*(_QWORD *)v11 + 48LL);
-    if ( (char *)v209 == (char *)CRectanglesShape::GetTightBounds )
+    v209 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(*(_QWORD *)v11 + 48LL);
+    if ( v209 == CRectanglesShape::GetTightBounds )
     {
       v210 = *(struct D2D_RECT_F **)(v11 + 16);
       if ( *(struct D2D_RECT_F **)(v11 + 24) == v210 )
@@ -1815,7 +1815,7 @@ LABEL_47:
         }
       }
     }
-    else if ( (char *)v209 == (char *)CRegionShape::GetTightBounds )
+    else if ( v209 == CRegionShape::GetTightBounds )
     {
       v388 = 0LL;
       if ( FastRegion::CRegion::GetBoundingRect((LONG **)(v11 + 16), &v388) )
@@ -1834,13 +1834,13 @@ LABEL_47:
     }
     else
     {
-      if ( v209 == CRoundedRectangleShape::GetTightBounds )
+      if ( (char *)v209 == (char *)CRoundedRectangleShape::GetTightBounds )
       {
         v235 = CRoundedRectangleShape::GetTightBounds((CPolygonShape *)v11, &v379, 0LL);
       }
       else
       {
-        v235 = v209((CPolygonShape *)v11, &v379, 0LL);
+        v235 = v209(v11, &v379, 0LL);
       }
       v236 = v235;
       Outline = v235;

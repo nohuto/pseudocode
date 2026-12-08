@@ -175,7 +175,7 @@ LABEL_6:
       *(_DWORD *)(v3 + 12) |= 1u;
       SystemThread = PoRegisterForEffectivePowerModeNotifications(
                        2u,
-                       DlrmEffectivePowerModeCallback,
+                       (PPO_EFFECTIVE_POWER_MODE_CALLBACK)DlrmEffectivePowerModeCallback,
                        *(PVOID *)(a1 + 6288),
                        (PO_EPM_HANDLE *)(v3 + 64),
                        *(PDEVICE_OBJECT *)(a1 + 8));

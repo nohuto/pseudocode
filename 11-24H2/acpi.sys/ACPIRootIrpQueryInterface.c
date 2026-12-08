@@ -41,7 +41,7 @@ __int64 __fastcall ACPIRootIrpQueryInterface(ULONG_PTR BugCheckParameter3, _IRP 
      || RtlCompareMemory(SecurityContext, &GUID_ARBITER_INTERFACE_STANDARD, 0x10uLL) == 16)
     && EaLength == 2 )
   {
-    v10 = AcpiIrqLibEjectArbiterInterface(v6, (__int64)a2);
+    v10 = AcpiIrqLibEjectArbiterInterface(v6, a2);
 LABEL_4:
     a2->IoStatus.Status = v10;
     goto LABEL_5;
@@ -68,7 +68,7 @@ LABEL_4:
   else if ( SecurityContext == &GUID_PNP_LOCATION_INTERFACE
          || RtlCompareMemory(SecurityContext, &GUID_PNP_LOCATION_INTERFACE, 0x10uLL) == 16 )
   {
-    v10 = ACPIEjectPnpLocationInterface(BugCheckParameter3, (__int64)a2);
+    v10 = ACPIEjectPnpLocationInterface(BugCheckParameter3, a2);
     goto LABEL_4;
   }
 LABEL_5:

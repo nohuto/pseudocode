@@ -16,8 +16,8 @@ __int64 __fastcall MobilityExperienceManager::get_PairingContext(MobilityExperie
   const wchar_t *v3; // rdx
   CreativeFramework::MobilityExperienceSettings *v4; // rcx
   wchar_t **v5; // r9
-  HRESULT MobilityString; // eax
-  unsigned __int32 v7; // ebx
+  int MobilityString; // eax
+  unsigned int v7; // ebx
   __int64 v8; // rdx
   HSTRING_HEADER *v9; // rax
   wchar_t v11[4]; // [rsp+20h] [rbp-48h] BYREF

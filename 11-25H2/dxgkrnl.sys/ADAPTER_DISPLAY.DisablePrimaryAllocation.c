@@ -47,7 +47,7 @@ void __fastcall ADAPTER_DISPLAY::DisablePrimaryAllocation(
   __int64 v18; // r8
   int v19; // eax
   __int64 v20; // rbx
-  __int64 v21; // [rsp+28h] [rbp-50h]
+  PERESOURCE *v21; // [rsp+28h] [rbp-50h]
 
   VidPnSourceOwner = a2;
   v6 = 0;
@@ -207,7 +207,7 @@ void __fastcall ADAPTER_DISPLAY::DisablePrimaryAllocation(
         {
           v20 = v19;
           WdLogSingleEntry3(2LL, (unsigned int)v8, (__int64)this[2], v19);
-          v21 = (__int64)this[2];
+          v21 = this[2];
           WdLogGlobalForLineNumber = 3697;
           DxgkLogInternalTriageEvent(
             0LL,
@@ -215,7 +215,7 @@ void __fastcall ADAPTER_DISPLAY::DisablePrimaryAllocation(
             0xFFFFFFFFLL,
             L"Failed to turn Visibility on VidPn source 0x%I64x on adapter 0x%I64x (Status = 0x%I64x).",
             (unsigned int)v8,
-            v21,
+            (__int64)v21,
             v20,
             0LL,
             0LL);

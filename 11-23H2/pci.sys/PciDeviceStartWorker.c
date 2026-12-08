@@ -37,7 +37,7 @@ void __fastcall PciDeviceStartWorker(PDEVICE_OBJECT DeviceObject, _QWORD *Contex
 {
   char *DeviceExtension; // rdi
   _IRP *v4; // r13
-  _DWORD *v5; // rsi
+  _CM_RESOURCE_LIST *v5; // rsi
   __int64 v6; // r15
   char v7; // r14
   int v8; // eax
@@ -91,7 +91,7 @@ void __fastcall PciDeviceStartWorker(PDEVICE_OBJECT DeviceObject, _QWORD *Contex
   v38 = Context;
   memset(Buf2, 0, 0x104uLL);
   v4 = (_IRP *)*Context;
-  v5 = (_DWORD *)Context[1];
+  v5 = (_CM_RESOURCE_LIST *)Context[1];
   v6 = Context[2];
   v7 = 0;
   v39 = 0LL;

@@ -117,7 +117,7 @@ LABEL_14:
   }
   AccessState->PreviouslyGrantedAccess &= ~(unsigned int)SeComputeCreatorDeniedRights(
                                                            &AccessState->SubjectSecurityContext,
-                                                           (__int64)AccessState,
+                                                           AccessState,
                                                            AccessState->PreviouslyGrantedAccess,
                                                            (unsigned int *)v13);
   if ( v13 )

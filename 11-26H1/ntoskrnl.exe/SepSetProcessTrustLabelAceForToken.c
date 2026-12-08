@@ -25,7 +25,7 @@ NTSTATUS __fastcall SepSetProcessTrustLabelAceForToken(_QWORD *a1)
   unsigned __int8 *v2; // rbp
   NTSTATUS result; // eax
   _WORD *v4; // rdi
-  int Acl; // ebx
+  NTSTATUS Acl; // ebx
   __int16 v6; // ax
   int v7; // ecx
   ULONG v8; // r12d
@@ -121,7 +121,7 @@ LABEL_31:
         }
         else
         {
-          Acl = -1073741670;
+          Acl = STATUS_INSUFFICIENT_RESOURCES;
         }
       }
       else
@@ -177,7 +177,7 @@ LABEL_19:
         v8 = AclRevision;
         goto LABEL_31;
       }
-      Acl = -1073741811;
+      Acl = STATUS_INVALID_PARAMETER;
     }
   }
 LABEL_3:

@@ -34,7 +34,7 @@ void __fastcall CJumpViewExperienceManager::~CJumpViewExperienceManager(CJumpVie
     CJumpViewExperienceManager::StopMouseHoverHook(this);
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((CJumpViewExperienceManager *)((char *)this + 920));
-  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ((__int64 *)this + 113);
+  __1__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)((char *)this + 904));
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((CJumpViewExperienceManager *)((char *)this + 896));
   v2 = (_TP_TIMER *)*((_QWORD *)this + 111);
   if ( v2 )

@@ -49,7 +49,7 @@ unsigned __int64 __fastcall MiPreparePfnDatabasePageForFree(unsigned __int64 a1,
   *(_QWORD *)(v5 + 16) = ZeroPte;
   if ( a2 )
   {
-    return MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(v5 + 16));
+    return MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v5 + 16));
   }
   return result;
 }

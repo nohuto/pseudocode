@@ -22,39 +22,36 @@ BOOLEAN __stdcall SeAccessCheckFromState(
         PACCESS_MASK GrantedAccess,
         PNTSTATUS AccessStatus)
 {
-  _BYTE *v14; // rax
-  _BYTE *v16; // [rsp+68h] [rbp-98h] BYREF
-  __int64 v17; // [rsp+70h] [rbp-90h]
-  _BYTE *v18; // [rsp+78h] [rbp-88h]
-  __int64 v19; // [rsp+80h] [rbp-80h]
-  _BYTE v20[1488]; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v21[1488]; // [rsp+660h] [rbp+560h] BYREF
+  SECURITY_IMPERSONATION_LEVEL *v14; // rax
+  struct _SECURITY_SUBJECT_CONTEXT v16; // [rsp+68h] [rbp-98h] BYREF
+  _BYTE v17[1488]; // [rsp+90h] [rbp-70h] BYREF
+  _BYTE v18[1488]; // [rsp+660h] [rbp+560h] BYREF
 
-  memset_0(v21, 0, sizeof(v21));
-  memset_0(v20, 0, sizeof(v20));
-  SepTokenFromAccessInformation(PrimaryTokenInformation, (__int64)v21);
+  memset_0(v18, 0, sizeof(v18));
+  memset_0(v17, 0, sizeof(v17));
+  SepTokenFromAccessInformation(PrimaryTokenInformation, (__int64)v18);
   if ( ClientTokenInformation )
   {
-    SepTokenFromAccessInformation(ClientTokenInformation, (__int64)v20);
-    v14 = v20;
+    SepTokenFromAccessInformation(ClientTokenInformation, (__int64)v17);
+    v14 = (SECURITY_IMPERSONATION_LEVEL *)v17;
   }
   else
   {
     v14 = 0LL;
   }
-  v16 = 0LL;
-  v18 = v21;
-  v17 = 0LL;
-  v19 = 0LL;
+  v16.ClientToken = 0LL;
+  v16.PrimaryToken = v18;
+  *(_QWORD *)&v16.ImpersonationLevel = 0LL;
+  v16.ProcessAuditId = 0LL;
   if ( v14 )
   {
-    v16 = v14;
-    LODWORD(v17) = *((_DWORD *)v14 + 49);
+    v16.ClientToken = v14;
+    v16.ImpersonationLevel = v14[49];
   }
   return SeAccessCheckWithHint(
            (__int64)SecurityDescriptor,
            0,
-           (__int64)&v16,
+           &v16,
            1,
            DesiredAccess,
            PreviouslyGrantedAccess,

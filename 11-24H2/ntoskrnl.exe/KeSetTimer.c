@@ -283,14 +283,11 @@ LABEL_18:
   Timer->Dpc = v5;
   Timer->Period = 0;
   if ( (unsigned int)KiComputeDueTime(&Timer->Header.LockNV, DueTime.QuadPart, 0, &v35)
-    && (v26 = v35,
-        Timer->Header.SignalState = 0,
-        v27 = v41,
-        KiInsertTimerTable((__int64)CurrentPrcb, (__int64)Timer, (__int64)v41, v26, 0LL)) )
+    && (v26 = v35, Timer->Header.SignalState = 0, v27 = v41, KiInsertTimerTable(CurrentPrcb, Timer, v41, v26, 0LL)) )
   {
     if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
     {
-      KiTraceSetTimer((__int64)Timer, (__int64)v27, 0);
+      KiTraceSetTimer(Timer, (__int64)v27, 0);
     }
     else
     {
@@ -299,8 +296,8 @@ LABEL_18:
   }
   else
   {
-    KiTimerWaitTest((__int64)CurrentPrcb, (__int64)Timer, 0LL);
+    KiTimerWaitTest(CurrentPrcb, Timer, 0LL);
   }
-  KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 0, CurrentIrql);
   return v9;
 }

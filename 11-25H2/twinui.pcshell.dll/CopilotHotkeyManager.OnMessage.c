@@ -35,7 +35,7 @@ __int64 __fastcall CopilotHotkeyManager::OnMessage(CopilotHotkeyManager *this, _
   volatile signed __int32 *v10; // rdx
   volatile signed __int32 *v11; // rcx
   _BYTE v12[8]; // [rsp+20h] [rbp-68h] BYREF
-  volatile signed __int32 *v13; // [rsp+28h] [rbp-60h] BYREF
+  IUnknown v13; // [rsp+28h] [rbp-60h] BYREF
   volatile signed __int32 *v14; // [rsp+30h] [rbp-58h] BYREF
   _BYTE v15[72]; // [rsp+38h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
@@ -46,25 +46,25 @@ __int64 __fastcall CopilotHotkeyManager::OnMessage(CopilotHotkeyManager *this, _
       && a3 == 30 )
     {
       CopilotHotkeyManagerTelemetry::CopilotHotkey_Output_Debug_String<unsigned short const (&)[51]>(v5);
-      v13 = 0LL;
+      v13.lpVtbl = 0LL;
       tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::operator->(
-        &v13,
+        (volatile signed __int32 **)&v13,
         &v14);
       _tip_CopilotHardwareKeyInvokedTest::set_data_version<tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>>(
         v7,
-        &v13);
+        (volatile signed __int32 **)&v13);
       tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>(&v14);
       CoCreateGuid((GUID *)((char *)this + 180));
       *((_DWORD *)this + 167) = 1;
       *((_DWORD *)this + 144) = 30;
       *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::operator->(
-                    &v13,
+                    (volatile signed __int32 **)&v13,
                     &v14)
       + 278) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>(&v14);
       CopilotHotkeyManager::InvokeSystemComposer(this, L"WinS");
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)&v13);
-      wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>,wil::err_returncode_policy>(&v13);
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete(&v13);
+      wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v13);
       return 0LL;
     }
     if ( (unsigned int)(a3 - 111) > 1 )
@@ -81,11 +81,11 @@ __int64 __fastcall CopilotHotkeyManager::OnMessage(CopilotHotkeyManager *this, _
     {
       v9 = (volatile signed __int32 **)((char *)this + 568);
       wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)this + 71);
-      v13 = 0LL;
+      v13.lpVtbl = 0LL;
       wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::operator=(
         (volatile signed __int32 **)this + 71,
-        &v13);
-      wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>(&v13);
+        (volatile signed __int32 **)&v13);
+      wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v13);
     }
     v10 = (volatile signed __int32 *)*((_QWORD *)tip2::start_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>>((struct wil::details::IFailureCallback *)v15)
                                      + 7);
@@ -110,7 +110,7 @@ __int64 __fastcall CopilotHotkeyManager::OnMessage(CopilotHotkeyManager *this, _
     {
       *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::operator->(
                      v9,
-                     &v13)
+                     (volatile signed __int32 **)&v13)
       + 84) = 1;
     }
     else
@@ -123,10 +123,10 @@ LABEL_18:
       }
       *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::operator->(
                      v9,
-                     &v13)
+                     (volatile signed __int32 **)&v13)
       + 84) = 2;
     }
-    tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>(&v13);
+    tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>((volatile signed __int32 **)&v13);
     goto LABEL_18;
   }
   catch ( ... )

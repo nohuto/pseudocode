@@ -21,7 +21,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowModal(
         WCHAR *a2,
         enum ACTIVATIONERROR_DISMISS_METHOD *a3)
 {
-  LPWSTR v3; // rbx
+  WCHAR *v3; // rbx
   int v7; // ecx
   char **v8; // r14
   unsigned __int16 **v9; // r8
@@ -36,7 +36,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowModal(
   __int64 v18; // rax
   _DWORD *v19; // rcx
   __int128 v21; // [rsp+30h] [rbp-28h] BYREF
-  LPWSTR v22; // [rsp+60h] [rbp+8h] BYREF
+  WCHAR *v22; // [rsp+60h] [rbp+8h] BYREF
 
   v3 = 0LL;
   *(_DWORD *)a3 = 0;

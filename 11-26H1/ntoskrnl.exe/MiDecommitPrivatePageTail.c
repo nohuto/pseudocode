@@ -23,7 +23,7 @@
 
 void __fastcall MiDecommitPrivatePageTail(__int64 a1, ULONG_PTR a2, ULONG_PTR a3, __int64 a4)
 {
-  unsigned __int64 v4; // r14
+  ULONG_PTR v4; // r14
   int v6; // esi
   __int64 v7; // rdi
   int v8; // r13d
@@ -31,7 +31,7 @@ void __fastcall MiDecommitPrivatePageTail(__int64 a1, ULONG_PTR a2, ULONG_PTR a3
   unsigned int v10; // ebx
   int v11; // esi
   unsigned __int64 v12; // rbx
-  __int64 v13; // r12
+  ULONG_PTR *v13; // r12
   char v14; // al
   int v15; // r14d
   int v16; // eax
@@ -131,7 +131,7 @@ LABEL_39:
       *(_DWORD *)(a1 + 100) |= 1u;
     }
   }
-  if ( (BYTE4(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     if ( v11 )
     {
@@ -146,7 +146,7 @@ LABEL_39:
   }
 LABEL_11:
   v12 = 0LL;
-  v13 = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v7 + 40) >> 43) & 0x3FFLL));
+  v13 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v7 + 40) >> 43) & 0x3FFLL));
   if ( (*(_DWORD *)(a1 + 112) & 0x20) != 0 )
   {
     v14 = *(_BYTE *)(v7 + 34);
@@ -269,7 +269,7 @@ LABEL_17:
   _InterlockedAnd64((volatile signed __int64 *)(v7 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( (*(_DWORD *)(a1 + 100) & 1) != 0 )
   {
-    MiChargeCommit(v13, 1LL, 4LL, a4);
+    MiChargeCommit(v13, 1uLL, 4);
   }
   else if ( IsZero == 3 || v33 )
   {
@@ -279,10 +279,10 @@ LABEL_17:
   {
     v37[1] = 24LL;
     v37[0] = &v35;
-    EtwTraceKernelEvent((unsigned int)v37, 1, 536870913, 631, 290462468);
+    EtwTraceKernelEvent((__int64)v37, 1u, 0x20000001u, 631, 0x11501B04u);
   }
   if ( v12 )
   {
-    MiReleasePageFileInfo(v13, v12, 1);
+    MiReleasePageFileInfo((__int64)v13, v12, 1);
   }
 }

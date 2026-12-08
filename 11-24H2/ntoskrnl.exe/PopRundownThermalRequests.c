@@ -28,8 +28,8 @@ __int64 PopRundownThermalRequests()
           PopDiagTraceThermalRequest(j, (const EVENT_DESCRIPTOR *)POP_ETW_EVENT_THERMAL_REQUEST_RUNDOWN);
         }
       }
-      PopReleaseRwLock((signed __int64 *)(i + 32));
+      PopReleaseRwLock((UNICODE_STRING *)(i + 32));
     }
   }
-  return PopReleaseRwLock(&PopCoolingExtensionLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopCoolingExtensionLock);
 }

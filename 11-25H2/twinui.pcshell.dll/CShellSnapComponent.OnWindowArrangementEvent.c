@@ -303,7 +303,7 @@ LABEL_47:
         {
           v45 = (float *)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowPosition(
                            v38,
-                           v53);
+                           (struct tagRECT *)v53);
           v46 = v45[1] + v45[3];
           v47 = *v45 + v45[2];
           v48 = (unsigned int)(int)v45[1];

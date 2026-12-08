@@ -93,7 +93,7 @@ LABEL_15:
     else
     {
       NumberOfFreeClusters = 0LL;
-      if ( (int)CMountPoint::GetMountPoint(String1, 1, &NumberOfFreeClusters) >= 0 )
+      if ( (int)CMountPoint::GetMountPoint(String1, 1, (_EVENT_DATA_DESCRIPTOR *)&NumberOfFreeClusters) >= 0 )
       {
         ClusterSize = CMountPoint::GetClusterSize(NumberOfFreeClusters);
         CMountPoint::Release(NumberOfFreeClusters);

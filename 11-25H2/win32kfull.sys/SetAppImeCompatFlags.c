@@ -6,7 +6,7 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall SetAppImeCompatFlags(__int64 a1, __int64 a2)
+__int64 __fastcall SetAppImeCompatFlags(__int64 a1, UNICODE_STRING *a2)
 {
   unsigned int v2; // r14d
   __int64 CurrentProcessWin32Process; // rax
@@ -32,7 +32,7 @@ __int64 __fastcall SetAppImeCompatFlags(__int64 a1, __int64 a2)
   v2 = 0;
   v21[1] = 0LL;
   DestinationString = 0LL;
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(a1);
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
   v6 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {
@@ -43,7 +43,7 @@ __int64 __fastcall SetAppImeCompatFlags(__int64 a1, __int64 a2)
   if ( (unsigned int)FastGetProfileStringW(
                        0LL,
                        (*(_DWORD *)(v6 + 12) & 0x80u) != 0 ? 44 : 30,
-                       *(_QWORD *)(a2 + 8),
+                       (__int64)a2->Buffer,
                        0LL,
                        (__int64)SourceString,
                        v16,

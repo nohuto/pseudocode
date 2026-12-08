@@ -17,12 +17,12 @@ __int64 __fastcall CManageLibraryLocationBase::_ChangeDefaultSave(__int64 a1, st
   struct IShellItem *v10; // rdx
   int v11; // r8d
 
-  if ( !a4 && !(unsigned int)IsValidSaveLocation((__int64)a2) )
+  if ( !a4 && !(unsigned int)IsValidSaveLocation(a2) )
   {
     return (unsigned int)-2147467259;
   }
   v8 = 0;
-  if ( (unsigned int)CManageLibraryLocationBase::IsCurrentSaveLocation(a1, (__int64)a2, a3) )
+  if ( (unsigned int)CManageLibraryLocationBase::IsCurrentSaveLocation(a1, a2, a3) )
   {
     return (unsigned int)v8;
   }

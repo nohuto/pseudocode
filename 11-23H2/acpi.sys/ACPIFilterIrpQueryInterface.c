@@ -109,7 +109,7 @@ LABEL_33:
     }
     return ACPIDispatchForwardIrp((ULONG_PTR)DeviceObject, Irp);
   }
-  v10 = AcpiSdevIdentifierInterface((ULONG_PTR)DeviceObject, (__int64)CurrentStackLocation);
+  v10 = AcpiSdevIdentifierInterface(DeviceObject, CurrentStackLocation);
   if ( v10 == -1073741637 )
   {
     return ACPIDispatchForwardIrp((ULONG_PTR)DeviceObject, Irp);

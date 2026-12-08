@@ -14,14 +14,14 @@ __int64 __fastcall CLauncherOptions::put_NeighboringFilesQuery(
 {
   RTL_SRWLOCK *v4; // rbx
   PVOID Ptr; // rcx
-  struct Windows::Storage::Search::IStorageFileQueryResult *v7; // [rsp+30h] [rbp+8h] BYREF
+  struct IShellItem v7; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = this + 14;
   AcquireSRWLockExclusive(this + 14);
   if ( this[21].Ptr != a2 )
   {
-    v7 = a2;
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v7);
+    v7.lpVtbl = (struct IShellItemVtbl *)a2;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v7);
     Ptr = this[21].Ptr;
     this[21].Ptr = a2;
     if ( Ptr )

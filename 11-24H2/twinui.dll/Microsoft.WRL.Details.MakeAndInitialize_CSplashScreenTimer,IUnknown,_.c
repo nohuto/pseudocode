@@ -20,8 +20,8 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSplashScreenTimer
   volatile int *v4; // rax
   volatile int *v5; // rbx
   volatile int *v6; // rsi
-  _DWORD *v7; // rcx
-  _DWORD *v8; // rcx
+  struct _GUID *v7; // rcx
+  struct _GUID *v8; // rcx
   volatile int *v9; // rcx
   volatile int *v10; // r8
   volatile int *v11; // rdx

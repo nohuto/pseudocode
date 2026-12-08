@@ -19,12 +19,12 @@ __int64 __fastcall ACPIProcessorContainerComputeIoctlPayloadSize(_QWORD *a1, _DW
   __int64 v9; // rcx
   int v10; // r11d
   int v11; // ecx
-  PVOID P[2]; // [rsp+30h] [rbp-28h] BYREF
+  UNICODE_STRING P; // [rsp+30h] [rbp-28h] BYREF
   int v13; // [rsp+60h] [rbp+8h] BYREF
   int v14; // [rsp+70h] [rbp+18h] BYREF
 
   v2 = (_QWORD *)*a1;
-  *(_OWORD *)P = 0LL;
+  P = 0LL;
   if ( v2 == a1 )
   {
     return 0LL;
@@ -45,14 +45,14 @@ __int64 __fastcall ACPIProcessorContainerComputeIoctlPayloadSize(_QWORD *a1, _DW
     }
     v8 = (__int64 *)v2[72];
     *a2 = ((*a2 + 3) & 0xFFFFFFFC) + 4 * v6;
-    result = ACPIAmliBuildObjectPathnameUnicode(v8, (__int64)P, 1);
+    result = ACPIAmliBuildObjectPathnameUnicode(v8, &P, 1);
     if ( (int)result < 0 )
     {
       break;
     }
-    ExFreePoolWithTag(P[1], 0);
+    ExFreePoolWithTag(P.Buffer, 0);
     v9 = v2[6];
-    *a2 = WORD1(P[0]) + ((*a2 + 1) & 0xFFFFFFFE);
+    *a2 = P.MaximumLength + ((*a2 + 1) & 0xFFFFFFFE);
     if ( v9 )
     {
       v13 = 0;

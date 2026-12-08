@@ -14,10 +14,10 @@ void RtlDeleteElementGenericTableAvlEx(PRTL_AVL_TABLE Table, PVOID NodeOrParent)
 
   if ( NodeOrParent == Table->RestartKey )
   {
-    Table->RestartKey = (_RTL_BALANCED_LINKS *)RealPredecessor(NodeOrParent);
+    Table->RestartKey = (_RTL_BALANCED_LINKS *)RealPredecessor((_RTL_BALANCED_LINKS *)NodeOrParent);
   }
   ++Table->DeleteCount;
-  DeleteNodeFromTree((__int64)Table, (__int64)NodeOrParent);
+  DeleteNodeFromTree(Table, (_RTL_BALANCED_LINKS *)NodeOrParent);
   FreeRoutine = Table->FreeRoutine;
   --Table->NumberGenericTableElements;
   Table->WhichOrderedElement = 0;

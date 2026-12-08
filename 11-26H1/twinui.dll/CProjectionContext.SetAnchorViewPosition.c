@@ -16,7 +16,7 @@ void __fastcall CProjectionContext::SetAnchorViewPosition(
 
   CAutoSRWExclusiveLock::CAutoSRWExclusiveLock((CAutoSRWExclusiveLock *)&v4, (RTL_SRWLOCK *)this + 6);
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 14,
-    (__int64)a2);
+    (RTL_SRWLOCK *)this + 14,
+    (struct IWICBitmapSource *)a2);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v4);
 }

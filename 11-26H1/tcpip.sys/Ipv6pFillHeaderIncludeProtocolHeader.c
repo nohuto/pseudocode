@@ -21,7 +21,7 @@ __int64 __fastcall Ipv6pFillHeaderIncludeProtocolHeader(__int64 a1, __int64 a2, 
   char *v15; // r12
   ULONG v16; // r13d
   __int64 v17; // rcx
-  _MDL *CurrentMdl; // rcx
+  MDL *CurrentMdl; // rcx
   __int16 v19; // ax
 
   v8 = (_QWORD *)a1;

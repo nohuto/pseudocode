@@ -12,7 +12,7 @@
 __int64 __fastcall CmDeleteInstallerClassMappedPropertyFromRegValue(__int64 a1, const WCHAR *a2, void *a3, __int64 a4)
 {
   int v4; // r10d
-  HANDLE v5; // rbx
+  void *v5; // rbx
   int v6; // edi
   DEVPROPKEY **v9; // r9
   __int64 v10; // r8

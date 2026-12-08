@@ -30,7 +30,7 @@ __int64 __fastcall NtDCompositionCreateAndBindSharedSection(__int64 a1, int a2, 
   }
   if ( v8 >= 0 )
   {
-    RtlWriteULong64ToUser(a4, (__int64)v7);
+    RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a4, (__int64)v7);
   }
   return (unsigned int)v8;
 }

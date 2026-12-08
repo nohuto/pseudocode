@@ -16,7 +16,7 @@
 
 void __fastcall TcpUnbindListenerWorkQueueRoutine(_QWORD *P)
 {
-  PVOID v2; // rdi
+  _QWORD *v2; // rdi
   unsigned __int64 v3; // rbx
   int v4; // eax
   KIRQL v5; // r15
@@ -129,8 +129,8 @@ void __fastcall TcpUnbindListenerWorkQueueRoutine(_QWORD *P)
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       v13 = 3221226041LL;
     }
-    (*((void (__fastcall **)(_QWORD, __int64, _QWORD))v2 + 2))(*((_QWORD *)v2 + 3), v13, 0LL);
-    TcpDereferenceListener(*((_QWORD *)v2 + 1));
+    ((void (__fastcall *)(_QWORD, __int64, _QWORD))v2[2])(v2[3], v13, 0LL);
+    TcpDereferenceListener(v2[1]);
     ExFreePoolWithTag(v2, 'WLcT');
   }
   while ( P );

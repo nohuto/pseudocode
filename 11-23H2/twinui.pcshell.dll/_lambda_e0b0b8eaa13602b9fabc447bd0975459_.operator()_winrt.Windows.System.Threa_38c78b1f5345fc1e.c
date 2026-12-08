@@ -17,57 +17,57 @@ void __fastcall lambda_e0b0b8eaa13602b9fabc447bd0975459_::operator()_winrt::Wind
         __int64 a2)
 {
   __int64 v2; // rcx
-  volatile __int64 *v3; // rbx
+  volatile __int64 *Ptr; // rbx
   volatile __int64 *v4; // rdi
   volatile __int64 *v5; // r14
   __int64 v6; // rdx
   volatile __int64 *v7; // [rsp+50h] [rbp+30h] BYREF
-  volatile __int64 *v8; // [rsp+58h] [rbp+38h] BYREF
+  RTL_SRWLOCK v8; // [rsp+58h] [rbp+38h] BYREF
   volatile __int64 *v9; // [rsp+60h] [rbp+40h]
 
-  v8 = (volatile __int64 *)a2;
+  v8.Ptr = (PVOID)a2;
   v2 = *a1;
   if ( v2 )
   {
-    v8 = 0LL;
-    (*(void (__fastcall **)(__int64, __int64 *, volatile __int64 **))(*(_QWORD *)v2 + 24LL))(
+    v8.Ptr = 0LL;
+    (*(void (__fastcall **)(__int64, __int64 *, RTL_SRWLOCK *))(*(_QWORD *)v2 + 24LL))(
       v2,
       &winrt::impl::guid_v<IInspectable>,
       &v8);
-    v3 = v8;
-    if ( v8 )
+    Ptr = (volatile __int64 *)v8.Ptr;
+    if ( v8.Ptr )
     {
-      v3 = v8 - 2;
+      Ptr = (volatile __int64 *)((char *)v8.Ptr - 16);
     }
-    v4 = v3;
-    v5 = v3;
+    v4 = Ptr;
+    v5 = Ptr;
   }
   else
   {
-    v3 = 0LL;
+    Ptr = 0LL;
     v4 = 0LL;
     v5 = 0LL;
   }
-  v7 = v3;
+  v7 = Ptr;
   if ( v4 )
   {
     AcquireSRWLockExclusive((PSRWLOCK)v4 + 29);
     v9 = v4 + 29;
-    TouchEdgeGripperHost::StopDismissTimer((__int64)v3, v6);
+    TouchEdgeGripperHost::StopDismissTimer((__int64)Ptr, v6);
     *((_DWORD *)v5 + 7) = 0;
-    v8 = 0LL;
+    v8.Ptr = 0LL;
     winrt::com_ptr<ITouchSwipe>::operator=((__int64 *)v4 + 6, (__int64 *)&v8);
-    if ( v8 )
+    if ( v8.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v8);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v8);
     }
-    TouchEdgeGripperHost::DismissGripperWindowAsync((__int64)v3, &v8, 1);
+    TouchEdgeGripperHost::DismissGripperWindowAsync((__int64)Ptr, &v8, 1);
     if ( v4 != (volatile __int64 *)-232LL )
     {
       ReleaseSRWLockExclusive((PSRWLOCK)v4 + 29);
     }
   }
-  if ( v3 )
+  if ( Ptr )
   {
     winrt::com_ptr<TouchEdgeGripperHost>::unconditional_release_ref(&v7);
   }

@@ -8,7 +8,7 @@
  *     StringCchPrintfW
  */
 
-__int64 __fastcall AdtpBuildGuidString(unsigned int *a1, __int64 a2, __int64 a3, __int64 a4, int a5, _BYTE *a6)
+__int64 __fastcall AdtpBuildGuidString(unsigned int *a1, UNICODE_STRING *a2, __int64 a3, __int64 a4, int a5, _BYTE *a6)
 {
   PVOID Pool2; // rbp
   __int64 result; // rax
@@ -46,8 +46,8 @@ __int64 __fastcall AdtpBuildGuidString(unsigned int *a1, __int64 a2, __int64 a3,
     }
     return 3221225485LL;
   }
-  *(_DWORD *)a2 = 5111884;
+  *(_DWORD *)&a2->Length = 5111884;
   result = 0LL;
-  *(_QWORD *)(a2 + 8) = Pool2;
+  a2->Buffer = (wchar_t *)Pool2;
   return result;
 }

@@ -32,7 +32,7 @@ __int64 __fastcall MiGetLargePageDemoteAsNeeded(
   unsigned int v11; // esi
   int v12; // eax
   unsigned __int64 v13; // rdx
-  unsigned int v14; // r9d
+  unsigned int Value; // r9d
   __int64 v15; // r8
   unsigned __int64 v16; // rbp
   unsigned __int8 v17; // al
@@ -44,9 +44,9 @@ __int64 __fastcall MiGetLargePageDemoteAsNeeded(
   __int64 v24; // [rsp+30h] [rbp-68h]
   __int128 v25; // [rsp+38h] [rbp-60h] BYREF
   char v28; // [rsp+B0h] [rbp+18h]
-  unsigned int v29; // [rsp+B8h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v29; // [rsp+B8h] [rbp+20h] BYREF
 
-  v29 = a4;
+  v29.Value = a4;
   v28 = a3;
   v6 = (a2 >> 9) & 0x3F;
   v7 = a2;
@@ -57,7 +57,7 @@ __int64 __fastcall MiGetLargePageDemoteAsNeeded(
   v11 = a3 | 0x33400;
   v12 = MiPageIndexToMoveInProgress(1u, 0);
   v16 = *(_QWORD *)(v15 + 8LL * v12 + 14104);
-  while ( (unsigned int)v8 <= v14 )
+  while ( (unsigned int)v8 <= Value )
   {
     if ( a5 )
     {
@@ -73,7 +73,7 @@ __int64 __fastcall MiGetLargePageDemoteAsNeeded(
                                              (volatile signed __int32 *)(v24 + ((unsigned __int64)(unsigned int)v8 << 10)),
                                              1u) ^ v18);
     }
-    Page = MiGetPage(a1, v7, v11);
+    Page = MiGetPage((__int64)a1, v7, v11);
     if ( Page != -1 )
     {
       break;
@@ -82,18 +82,18 @@ __int64 __fastcall MiGetLargePageDemoteAsNeeded(
     {
       v9 = 1;
       v23 = MiPerformOnDemandLargePageCoalesce(a1, v8, v6, (v7 >> 15) & 1, QpcTimeStamp);
-      v14 = v29;
+      Value = v29.Value;
       if ( v23 )
       {
         continue;
       }
     }
     v19 = MiWaitForPageMoveComplete(v24, 1);
-    v14 = v29;
+    Value = v29.Value;
     v13 = v16 >> 16;
     if ( v19 >> 16 == v16 >> 16 )
     {
-      if ( (_DWORD)v8 == v29 )
+      if ( (_DWORD)v8 == v29.Value )
       {
         return 0LL;
       }
@@ -109,7 +109,7 @@ __int64 __fastcall MiGetLargePageDemoteAsNeeded(
   if ( (v28 & 1) != 0 )
   {
     CurrentIrql = 17;
-    v29 = 0;
+    v29.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v21 + 24), 0x3FuLL) )
     {
       do
@@ -131,7 +131,7 @@ __int64 __fastcall MiGetLargePageDemoteAsNeeded(
       LOBYTE(v13) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v13);
     }
-    v29 = 0;
+    v29.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v21 + 24), 0x3FuLL) )
     {
       do
@@ -148,8 +148,7 @@ __int64 __fastcall MiGetLargePageDemoteAsNeeded(
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v13) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }

@@ -66,7 +66,7 @@ void __fastcall _lambda_711bfd1af15e27d1f27b55343e53885b_::operator()(
           goto LABEL_12;
         }
         InputSwitchingManagerTelemetry::InputSwitchTrace<unsigned short const (&)[15]>(L"Failed Show");
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v3 + 16));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v3 + 16));
 LABEL_9:
         std::deque<winrt::Windows::Internal::Shell::implementation::InputSwitcherAsyncAction>::pop_front((_QWORD *)*a1 + 17);
         goto LABEL_12;
@@ -83,11 +83,11 @@ LABEL_9:
       {
         *(_BYTE *)(v3 + 36) = 1;
         *(_QWORD *)(v3 + 8) = GetTickCount64();
-        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v3 + 24));
+        tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v3 + 24));
         goto LABEL_9;
       }
       InputSwitchingManagerTelemetry::InputSwitchTrace<unsigned short const (&)[15]>(L"Failed Hide");
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(v3 + 24));
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)(v3 + 24));
       std::deque<winrt::Windows::Internal::Shell::implementation::InputSwitcherAsyncAction>::pop_front((_QWORD *)*a1 + 17);
       if ( *((_BYTE *)*a1 + 280) )
       {

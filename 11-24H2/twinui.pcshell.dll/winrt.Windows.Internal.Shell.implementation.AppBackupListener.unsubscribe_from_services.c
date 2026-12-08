@@ -41,23 +41,23 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   wil::details::registry_watcher_state **i; // rdi
   wil::details::registry_watcher_state *v17; // r15
   DWORD LastError; // ebx
-  __int64 *v19; // r15
-  __int64 *v20; // rdi
+  RTL_SRWLOCK *v19; // r15
+  RTL_SRWLOCK *v20; // rdi
   __int64 *v21; // r14
-  __int64 v22; // rax
+  __int64 Ptr; // rax
   __int64 *v23; // r12
   __int64 v24; // rcx
   char v25; // [rsp+20h] [rbp-10h] BYREF
-  __int64 v26; // [rsp+70h] [rbp+40h] BYREF
+  struct IUnknown v26; // [rsp+70h] [rbp+40h] BYREF
   __int64 v27; // [rsp+80h] [rbp+50h] BYREF
   __int64 v28; // [rsp+88h] [rbp+58h] BYREF
 
   v2 = (char *)this + 104;
   v27 = *((_QWORD *)this + 13);
   v4 = v27;
-  v26 = 0LL;
+  v26.lpVtbl = 0LL;
   *((_QWORD *)this + 13) = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 13, &v26);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 13, &v26);
   v5 = winrt::weak_ref<winrt::Windows::ApplicationModel::IPackageCatalog>::get(&v27, &v28);
   _revoke_impl___event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_3__Z(
     (__int64)v2,
@@ -66,15 +66,15 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v27);
   }
-  if ( v26 )
+  if ( v26.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v26);
   }
-  v26 = 0LL;
+  v26.lpVtbl = 0LL;
   v27 = *((_QWORD *)this + 15);
   v6 = v27;
   *((_QWORD *)this + 15) = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 15, &v26);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 15, &v26);
   v7 = winrt::weak_ref<winrt::Windows::ApplicationModel::IPackageCatalog>::get(&v27, &v28);
   _revoke_impl___event_revoker_UITileCollection_StartScreen_UI_WindowsUdk_winrt___MP8type___abi_UITileCollection_StartScreen_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BFI_AA_impl_winrt__AEAAXUITileCollection_StartScreen_UI_WindowsUdk_3__Z(
     (__int64)this + 120,
@@ -83,15 +83,15 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v27);
   }
-  if ( v26 )
+  if ( v26.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v26);
   }
-  v26 = 0LL;
+  v26.lpVtbl = 0LL;
   v27 = *((_QWORD *)this + 17);
   v8 = v27;
   *((_QWORD *)this + 17) = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 17, &v26);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 17, &v26);
   v9 = winrt::weak_ref<winrt::Windows::ApplicationModel::IPackageCatalog>::get(&v27, &v28);
   _revoke_impl___event_revoker_UIPackageCatalog_ApplicationModel_Windows_winrt___MP8type___abi_UIPackageCatalog_ApplicationModel_Windows_winrt__X_impl_4_EAAHUevent_token_4___E1___95674__BGI_AA_impl_winrt__AEAAXUIPackageCatalog_ApplicationModel_Windows_3__Z(
     (__int64)this + 136,
@@ -100,15 +100,15 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v27);
   }
-  if ( v26 )
+  if ( v26.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v26);
   }
-  v26 = 0LL;
+  v26.lpVtbl = 0LL;
   v27 = *((_QWORD *)this + 20);
   v10 = v27;
   *((_QWORD *)this + 20) = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 20, &v26);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 20, &v26);
   v11 = winrt::weak_ref<winrt::WindowsUdk::UI::StartScreen::ITileCollection>::get(&v27, &v28);
   _revoke_impl___event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__AEAAXUISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_3__Z(
     (__int64)this + 160,
@@ -117,15 +117,15 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v27);
   }
-  if ( v26 )
+  if ( v26.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v26);
   }
-  v26 = 0LL;
+  v26.lpVtbl = 0LL;
   v27 = *((_QWORD *)this + 22);
   v12 = v27;
   *((_QWORD *)this + 22) = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 22, &v26);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 22, &v26);
   v13 = winrt::weak_ref<winrt::WindowsUdk::UI::StartScreen::ITileCollection>::get(&v27, &v28);
   _revoke_impl___event_revoker_UITileCollection_StartScreen_UI_WindowsUdk_winrt___MP8type___abi_UITileCollection_StartScreen_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BFI_AA_impl_winrt__AEAAXUITileCollection_StartScreen_UI_WindowsUdk_3__Z(
     (__int64)this + 176,
@@ -134,9 +134,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v27);
   }
-  if ( v26 )
+  if ( v26.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v26);
   }
   v14 = (_QWORD *)((char *)this + 96);
   if ( (char *)this + 96 != &v25 )
@@ -160,19 +160,19 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
     }
   }
   std::_Mutex_base::lock((winrt::Windows::Internal::Shell::implementation::AppBackupListener *)((char *)this + 328));
-  v19 = (__int64 *)*((_QWORD *)this + 25);
-  v20 = (__int64 *)*((_QWORD *)this + 24);
+  v19 = (RTL_SRWLOCK *)*((_QWORD *)this + 25);
+  v20 = (RTL_SRWLOCK *)*((_QWORD *)this + 24);
   if ( v20 != v19 )
   {
-    v21 = v20 + 1;
+    v21 = (__int64 *)&v20[1];
     do
     {
-      v22 = *v20;
-      if ( *v20 )
+      Ptr = (__int64)v20->Ptr;
+      if ( v20->Ptr )
       {
-        v26 = 0LL;
-        *v20 = 0LL;
-        v27 = v22;
+        v26.lpVtbl = 0LL;
+        v20->Ptr = 0LL;
+        v27 = Ptr;
         winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v20, &v26);
         v23 = winrt::weak_ref<winrt::WindowsUdk::UI::StartScreen::ITile>::get(&v27, &v28);
         if ( *v23 )
@@ -183,9 +183,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         }
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v23);
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v27);
-        if ( v26 )
+        if ( v26.lpVtbl )
         {
-          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v26);
+          winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v26);
         }
       }
       v20 += 2;

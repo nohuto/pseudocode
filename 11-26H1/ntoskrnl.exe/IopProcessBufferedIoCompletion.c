@@ -12,48 +12,48 @@
  *     RtlCopyVolatileMemory
  */
 
-__int64 __fastcall IopProcessBufferedIoCompletion(__int64 a1)
+__int64 __fastcall IopProcessBufferedIoCompletion(IRP *a1)
 {
-  _DWORD *v2; // rdi
-  int v3; // eax
-  unsigned int v4; // eax
-  volatile void *v5; // rdx
-  volatile void *v6; // rcx
-  size_t v7; // r8
+  ULONG *p_Flags; // rdi
+  ULONG Flags; // eax
+  unsigned int Status; // eax
+  struct _IRP *MasterIrp; // rdx
+  struct _IRP *UserBuffer; // rcx
+  size_t Information; // r8
   __int64 result; // rax
 
-  v2 = (_DWORD *)(a1 + 16);
-  v3 = *(_DWORD *)(a1 + 16);
-  if ( (v3 & 0x10) != 0 )
+  p_Flags = &a1->Flags;
+  Flags = a1->Flags;
+  if ( (Flags & 0x10) != 0 )
   {
-    if ( (v3 & 0x40) != 0 )
+    if ( (Flags & 0x40) != 0 )
     {
-      v4 = *(_DWORD *)(a1 + 48);
-      if ( v4 != -2147483626 && v4 >> 30 != 3 )
+      Status = a1->IoStatus.Status;
+      if ( Status != -2147483626 && Status >> 30 != 3 )
       {
-        v5 = *(volatile void **)(a1 + 24);
-        v6 = *(volatile void **)(a1 + 112);
-        if ( v6 != v5 )
+        MasterIrp = a1->AssociatedIrp.MasterIrp;
+        UserBuffer = (struct _IRP *)a1->UserBuffer;
+        if ( UserBuffer != MasterIrp )
         {
-          v7 = *(_QWORD *)(a1 + 56);
-          if ( (unsigned __int64)v6 >= 0xFFFF800000000000uLL )
+          Information = a1->IoStatus.Information;
+          if ( (unsigned __int64)UserBuffer >= 0xFFFF800000000000uLL )
           {
-            RtlCopyVolatileMemory(v6, v5, v7);
+            RtlCopyVolatileMemory(UserBuffer, MasterIrp, Information);
           }
           else
           {
-            RtlCopyToUser(v6, v5, v7);
+            RtlCopyToUser(UserBuffer, MasterIrp, Information);
           }
         }
       }
     }
-    if ( (*v2 & 0x20) != 0 )
+    if ( (*p_Flags & 0x20) != 0 )
     {
-      ExFreePoolWithTag(*(PVOID *)(a1 + 24), 0);
-      *(_QWORD *)(a1 + 24) = 0LL;
+      ExFreePoolWithTag(a1->AssociatedIrp.MasterIrp, 0);
+      a1->AssociatedIrp.MasterIrp = 0LL;
     }
   }
-  result = *(_DWORD *)(a1 + 16) & 0xFFFFFFCF;
-  *(_DWORD *)(a1 + 16) = result;
+  result = a1->Flags & 0xFFFFFFCF;
+  a1->Flags = result;
   return result;
 }

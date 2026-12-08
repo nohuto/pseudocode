@@ -47,7 +47,7 @@ __int64 __fastcall RaidAdapterSendRPMBCommandSynchronously(__int64 a1, _IRP *a2,
   __int16 v28; // ax
   int v29; // eax
   __int64 v31; // [rsp+80h] [rbp+8h]
-  unsigned int v35; // [rsp+A0h] [rbp+28h]
+  int v35; // [rsp+A0h] [rbp+28h]
 
   v6 = 0LL;
   v7 = *(_DWORD *)a1;

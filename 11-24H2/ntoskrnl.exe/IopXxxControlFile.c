@@ -69,13 +69,13 @@ __int64 __fastcall IopXxxControlFile(
         char a11,
         char a12)
 {
-  HANDLE v12; // r13
-  PDEVICE_OBJECT v13; // r10
+  void *v12; // r13
+  struct _DEVICE_OBJECT *v13; // r10
   char v14; // bl
   char *v15; // r8
-  PVOID v16; // rdx
+  void *v16; // rdx
   LOCK_OPERATION v17; // r14d
-  int v18; // r12d
+  unsigned int v18; // r12d
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int8 PreviousMode; // si
   __int64 v21; // rcx
@@ -95,7 +95,7 @@ __int64 __fastcall IopXxxControlFile(
   unsigned __int8 v35; // r10
   PDEVICE_OBJECT v36; // rcx
   PFAST_IO_DISPATCH FastIoDispatch; // r10
-  __int64 (__fastcall *FastIoDeviceControl)(int, int, int, int, __int64, int, int, __int64, __int64); // r10
+  char (__fastcall *FastIoDeviceControl)(__int64, __int64, _DWORD *, unsigned int, _QWORD *, unsigned int, int, __int64, __int64); // r10
   unsigned __int64 v39; // rcx
   unsigned __int64 v40; // r8
   unsigned __int64 v41; // r8
@@ -118,7 +118,7 @@ __int64 __fastcall IopXxxControlFile(
   __int16 v58; // ax
   unsigned int *v59; // rcx
   void *v60; // rsi
-  _DWORD *v61; // rcx
+  unsigned int *v61; // rcx
   NTSTATUS v62; // r9d
   HANDLE v63; // rbx
   PVOID v64; // rbx
@@ -159,7 +159,7 @@ __int64 __fastcall IopXxxControlFile(
   PDEVICE_OBJECT DeviceObject; // [rsp+80h] [rbp-1E8h]
   PFILE_OBJECT FileObject; // [rsp+88h] [rbp-1E0h] BYREF
   PVOID v102; // [rsp+98h] [rbp-1D0h]
-  __int64 (__fastcall *v103)(int, int, int, int, __int64, int, int, __int64, __int64); // [rsp+A0h] [rbp-1C8h]
+  char (__fastcall *v103)(__int64, __int64, _DWORD *, unsigned int, _QWORD *, unsigned int, int, __int64, __int64); // [rsp+A0h] [rbp-1C8h]
   void *Src; // [rsp+A8h] [rbp-1C0h]
   PVOID VirtualAddress; // [rsp+B0h] [rbp-1B8h]
   ULONG_PTR IoStatusInformation[2]; // [rsp+B8h] [rbp-1B0h] BYREF
@@ -169,7 +169,7 @@ __int64 __fastcall IopXxxControlFile(
   HANDLE Handle; // [rsp+D8h] [rbp-190h]
   PVOID P; // [rsp+E0h] [rbp-188h] BYREF
   PETHREAD Thread; // [rsp+E8h] [rbp-180h]
-  ULONG *p_Flags; // [rsp+F0h] [rbp-178h]
+  _DWORD *p_Flags; // [rsp+F0h] [rbp-178h]
   unsigned int v114; // [rsp+F8h] [rbp-170h] BYREF
   int v115; // [rsp+FCh] [rbp-16Ch] BYREF
   void *v116; // [rsp+100h] [rbp-168h] BYREF
@@ -208,7 +208,7 @@ __int64 __fastcall IopXxxControlFile(
   DeviceObject = a1;
   v14 = a11;
   v98 = a11;
-  p_Flags = (ULONG *)a2;
+  p_Flags = a2;
   v109 = a5;
   v15 = a7;
   Src = a7;
@@ -382,7 +382,7 @@ LABEL_163:
   }
   if ( a6 == 590892 )
   {
-    LODWORD(Entry) = IopSetFileObjectExtensionFlag((__int64)FileObject, 0x10u);
+    LODWORD(Entry) = IopSetFileObjectExtensionFlag(FileObject, 0x10u);
     if ( (int)Entry < 0 )
     {
       ObfDereferenceObject(v26);
@@ -722,7 +722,7 @@ LABEL_247:
   {
     goto LABEL_84;
   }
-  FastIoDeviceControl = (__int64 (__fastcall *)(int, int, int, int, __int64, int, int, __int64, __int64))FastIoDispatch->FastIoDeviceControl;
+  FastIoDeviceControl = (char (__fastcall *)(__int64, __int64, _DWORD *, unsigned int, _QWORD *, unsigned int, int, __int64, __int64))FastIoDispatch->FastIoDeviceControl;
   v103 = FastIoDeviceControl;
   if ( !FastIoDeviceControl )
   {
@@ -789,7 +789,7 @@ LABEL_74:
     Entry = 0LL;
     goto LABEL_75;
   }
-  Entry = VfFastIoSnapState((__int64)Entry);
+  Entry = VfFastIoSnapState((struct _DRIVER_OBJECT *)Entry);
   FastIoDeviceControl = v103;
 LABEL_75:
   if ( FastIoDeviceControl != PiDaFastIoDispatch )

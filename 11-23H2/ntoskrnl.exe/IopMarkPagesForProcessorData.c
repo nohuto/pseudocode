@@ -41,7 +41,7 @@ __int64 __fastcall IopMarkPagesForProcessorData(__int64 a1, int a2)
     {
       memset(v8, 0, sizeof(v8));
       v7 = 0;
-      KeGetNextKernelStackSegment((_QWORD *)v6, v8, 1);
+      KeGetNextKernelStackSegment((_KTHREAD *)v6, v8, 1);
       while ( 1 )
       {
         result = MmAddRangeToCrashDump(a1, v8[1], v8[0] - v8[1]);
@@ -49,7 +49,7 @@ __int64 __fastcall IopMarkPagesForProcessorData(__int64 a1, int a2)
         {
           break;
         }
-        if ( (unsigned int)++v7 >= 0x64 || !KeGetNextKernelStackSegment(*(_QWORD **)(v3 + 8), v8, 0) )
+        if ( (unsigned int)++v7 >= 0x64 || !KeGetNextKernelStackSegment(*(_KTHREAD **)(v3 + 8), v8, 0) )
         {
           goto LABEL_12;
         }

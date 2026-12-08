@@ -14,7 +14,7 @@ BOOLEAN RtlInitEnumerationHashTable(PRTL_DYNAMIC_HASH_TABLE HashTable, PRTL_DYNA
   __int128 v8; // [rsp+20h] [rbp-28h] BYREF
 
   v8 = 0LL;
-  RtlpPopulateContext((__int64)HashTable, (unsigned __int64 **)&v8, 0LL);
+  RtlpPopulateContext(HashTable, (unsigned __int64 **)&v8, 0LL);
   v5 = (_LIST_ENTRY *)v8;
   ++HashTable->NumEnumerators;
   if ( v5->Flink == v5 )

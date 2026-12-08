@@ -51,10 +51,10 @@ __int64 __fastcall DXGVMBUSCHANNEL::Initialize(
   __int128 v39; // [rsp+68h] [rbp-19h] BYREF
   _DWORD v40[2]; // [rsp+78h] [rbp-9h] BYREF
   __int64 v41; // [rsp+80h] [rbp-1h]
-  __int64 (__fastcall *v42)(); // [rsp+88h] [rbp+7h]
-  __int64 (__fastcall *v43)(); // [rsp+90h] [rbp+Fh]
-  __int64 (__fastcall *v44)(); // [rsp+98h] [rbp+17h]
-  __int64 (__fastcall *v45)(); // [rsp+A0h] [rbp+1Fh]
+  void (*v42)(); // [rsp+88h] [rbp+7h]
+  void (*v43)(); // [rsp+90h] [rbp+Fh]
+  __int64 (*v44)(); // [rsp+98h] [rbp+17h]
+  void (*v45)(); // [rsp+A0h] [rbp+1Fh]
   unsigned int v46; // [rsp+100h] [rbp+7Fh]
 
   v8 = a6 == 0;
@@ -229,7 +229,10 @@ LABEL_35:
     }
 LABEL_19:
     ((void (__fastcall *)(_QWORD, DXGVMBUSCHANNEL *))qword_1C0141F88)(*v26, this);
-    v27 = ((__int64 (__fastcall *)(_QWORD, void *, _QWORD))qword_1C0141F38)(*v26, &ProcessRingPacket, 0LL);
+    v27 = ((__int64 (__fastcall *)(_QWORD, __int64 (__fastcall *)(__int64, struct VMBPACKETCOMPLETION__ *, int *, unsigned int), _QWORD))qword_1C0141F38)(
+            *v26,
+            ProcessRingPacket,
+            0LL);
     v13 = v27;
     if ( v27 >= 0 )
     {

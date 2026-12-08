@@ -70,11 +70,11 @@ __int64 __fastcall IppUpdateBestSourceAddress(
   int v53; // eax
   __int64 v54; // r10
   __int64 v55; // rdx
-  __int64 v56; // r11
+  int *v56; // r11
   int v57; // edi
-  const void *v58; // rax
-  const void *v59; // rdx
-  const void *v60; // rcx
+  int *v58; // rax
+  int *v59; // rdx
+  int *v60; // rcx
   char v61; // r8
   char v62; // dl
   __int64 v63; // rax
@@ -96,7 +96,7 @@ __int64 __fastcall IppUpdateBestSourceAddress(
   unsigned int v79; // ebx
   bool v81; // [rsp+70h] [rbp-98h]
   _DWORD *v82; // [rsp+80h] [rbp-88h]
-  const void *v83; // [rsp+80h] [rbp-88h]
+  int *v83; // [rsp+80h] [rbp-88h]
   __int128 v84; // [rsp+88h] [rbp-80h] BYREF
   __int64 *v85; // [rsp+98h] [rbp-70h]
   unsigned int *v86; // [rsp+A0h] [rbp-68h]
@@ -257,7 +257,7 @@ LABEL_26:
   v55 = *(_QWORD *)(a1 + 8);
   if ( (*(_QWORD *)(v34 + 8) == a9) == (v55 == a9) )
   {
-    v56 = (__int64)a10;
+    v56 = a10;
     if ( !a10 )
     {
 LABEL_59:
@@ -304,8 +304,8 @@ LABEL_63:
       {
         if ( v56 )
         {
-          if ( *(int **)(**(_QWORD **)(v56 + 8) + 40LL) == &Ipv4Global
-            && *(_DWORD *)addr != *(_DWORD *)IppAddressFromNextHop(v56) )
+          if ( *(int **)(**((_QWORD **)v56 + 1) + 40LL) == &Ipv4Global
+            && *(_DWORD *)addr != *(_DWORD *)IppAddressFromNextHop((__int64)v56) )
           {
             Hop = IppAddressFromNextHop(v76);
             v37 = 114;
@@ -400,11 +400,11 @@ LABEL_28:
       return v31;
     }
     v57 = *a10;
-    v58 = &`IppAddressFromNextHop'::`2'::ZeroAddress;
-    v83 = &`IppAddressFromNextHop'::`2'::ZeroAddress;
+    v58 = (int *)&`IppAddressFromNextHop'::`2'::ZeroAddress;
+    v83 = (int *)&`IppAddressFromNextHop'::`2'::ZeroAddress;
     if ( *a10 == 1634496585 )
     {
-      v58 = (const void *)**((_QWORD **)a10 + 2);
+      v58 = (int *)**((_QWORD **)a10 + 2);
     }
     else if ( v57 == 1701736521 )
     {
@@ -413,7 +413,7 @@ LABEL_28:
     if ( !memcmp(addr, v58, (unsigned int)Size) )
     {
 LABEL_58:
-      v56 = (__int64)a10;
+      v56 = a10;
       v54 = a9;
       goto LABEL_59;
     }
@@ -423,16 +423,16 @@ LABEL_58:
     }
     else if ( v57 == 1634496585 )
     {
-      v59 = (const void *)**((_QWORD **)a10 + 2);
+      v59 = (int *)**((_QWORD **)a10 + 2);
     }
     else
     {
-      v59 = &`IppAddressFromNextHop'::`2'::ZeroAddress;
+      v59 = (int *)&`IppAddressFromNextHop'::`2'::ZeroAddress;
     }
     v81 = memcmp((const void *)(a1 + 204), v59, (unsigned int)Size) == 0;
     if ( v57 == 1634496585 )
     {
-      v60 = (const void *)**((_QWORD **)a10 + 2);
+      v60 = (int *)**((_QWORD **)a10 + 2);
     }
     else
     {

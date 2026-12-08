@@ -47,7 +47,7 @@ __int64 __fastcall UdpGetAllGlobalParameters(__int64 a1)
     }
     v4 = KfRaiseIrql(2u);
     RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)&qword_140232770);
-    v5 = *((_QWORD *)&UdpInetTransport + v3 + 59);
+    v5 = UdpInetTransport[v3 + 59];
     if ( v5
       && (v6 = *(_QWORD *)(v5 + 16),
           (_InterlockedExchangeAdd64(

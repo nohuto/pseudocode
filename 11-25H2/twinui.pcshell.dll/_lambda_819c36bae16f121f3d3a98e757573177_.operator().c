@@ -17,7 +17,7 @@ struct wil::details::IFailureCallback *__fastcall lambda_819c36bae16f121f3d3a98e
 {
   volatile signed __int32 **v3; // rax
   volatile signed __int32 **v4; // rax
-  __int128 v6; // [rsp+20h] [rbp-18h] BYREF
+  GUID v6; // [rsp+20h] [rbp-18h] BYREF
   LPVOID pv; // [rsp+40h] [rbp+8h] BYREF
 
   pv = 0LL;

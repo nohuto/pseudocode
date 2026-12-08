@@ -43,7 +43,7 @@ __int64 __fastcall KeWakeWaitChain(volatile signed __int32 **a1, int a2, char a3
   volatile signed __int32 *v27; // [rsp+48h] [rbp-60h]
   __int64 v28; // [rsp+50h] [rbp-58h]
   volatile signed __int32 *v29; // [rsp+58h] [rbp-50h]
-  char v30; // [rsp+60h] [rbp-48h]
+  unsigned __int8 v30; // [rsp+60h] [rbp-48h]
   unsigned __int16 v31; // [rsp+C8h] [rbp+20h]
 
   v3 = *a1;
@@ -77,8 +77,7 @@ __int64 __fastcall KeWakeWaitChain(volatile signed __int32 **a1, int a2, char a3
         AutoBoost::KiAbpConvertWaiterToOwner(
           *(AutoBoost **)(v24 - 48LL * (*(_BYTE *)(v24 + 36) & 0x7F) - 16),
           *((struct _KTHREAD **)v10 + 6),
-          (struct AutoBoost::_AB_THREAD_ENTRY *)1,
-          v24);
+          (struct AutoBoost::_AB_THREAD_ENTRY *)1);
       }
       else
       {
@@ -171,7 +170,7 @@ LABEL_10:
           goto LABEL_27;
         case 2:
           *(_BYTE *)(v14 + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(v14 + 24), (_QWORD *)v14);
+          KiInsertQueueInternal(*(_QWORD *)(v14 + 24), (LIST_ENTRY *)v14);
 LABEL_27:
           v21 = *((_DWORD *)v10 + 7) - 1;
           *((_DWORD *)v10 + 7) = v21;
@@ -211,7 +210,7 @@ LABEL_29:
   v22 = 1;
   if ( (a3 & 1) != 0 )
   {
-    v23 = KiRemoveBoostThread(CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
+    v23 = KiRemoveBoostThread(CurrentPrcb, CurrentPrcb->CurrentThread);
     if ( a2 )
     {
       v22 = 2;
@@ -225,7 +224,7 @@ LABEL_29:
   {
     a2 = 1;
   }
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, v22, a2, v30);
+  KiExitDispatcher(CurrentPrcb, 0LL, v22, a2, v30);
   *a1 = 0LL;
   return v4;
 }

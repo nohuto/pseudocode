@@ -112,7 +112,7 @@ void __fastcall KiComputeGroupSchedulingRank(
   }
   if ( (*(_BYTE *)&a4->0 & 4) != 0 && !a2->GroupSchedulingOverQuota )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)KiGroupSchedulingOverQuotaMask, a2->Number);
+    KeInterlockedSetProcessorAffinityEx((struct _KAFFINITY_EX *)KiGroupSchedulingOverQuotaMask, a2->Number);
     v20 = KiClockTimerPerCpuTickScheduling == 0;
     a2->GroupSchedulingOverQuota = 1;
     if ( !v20 )
@@ -127,7 +127,7 @@ void __fastcall KiComputeGroupSchedulingRank(
         LOBYTE(v19) = 15;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v19);
       }
-      KiSetClockTimerDeadlineNoWake((__int64)a2);
+      KiSetClockTimerDeadlineNoWake(a2);
       if ( KiIrqlFlags )
       {
         KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

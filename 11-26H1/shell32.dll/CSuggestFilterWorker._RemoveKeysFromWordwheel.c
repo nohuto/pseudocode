@@ -55,7 +55,7 @@ __int64 __fastcall CSuggestFilterWorker::_RemoveKeysFromWordwheel(
                        (void **)a2);
           CoTaskMemFree(pv);
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v9);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&v9);
       }
       ((void (__fastcall *)(struct ICondition *))v10->lpVtbl->Release)(v10);
     }

@@ -8,25 +8,25 @@
  *     RtlUpcaseUnicodeChar
  */
 
-__int64 __fastcall CmpCompareUnicodeString(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall CmpCompareUnicodeString(UNICODE_STRING *a1, __int64 a2, char a3)
 {
-  WCHAR *v4; // r14
+  wchar_t *Buffer; // r14
   WCHAR *v5; // r15
   unsigned __int16 v6; // si
   unsigned __int16 i; // bp
   WCHAR v8; // bx
   WCHAR v9; // di
 
-  v4 = *(WCHAR **)(a1 + 8);
+  Buffer = a1->Buffer;
   v5 = *(WCHAR **)(a2 + 8);
-  v6 = *(_WORD *)a1 >> 1;
+  v6 = a1->Length >> 1;
   for ( i = *(_WORD *)a2 >> 1; ; --i )
   {
     if ( !v6 || !i )
     {
       return v6 - (unsigned int)i;
     }
-    v8 = *v4++;
+    v8 = *Buffer++;
     v9 = *v5++;
     if ( v8 != v9 )
     {

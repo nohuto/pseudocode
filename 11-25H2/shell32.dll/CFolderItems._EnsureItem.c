@@ -127,7 +127,7 @@ LABEL_26:
              &hMem,
              0LL) )
       {
-        SafeRelease<IViewSettings>((__int64 *)this + 13);
+        SafeRelease<IViewSettings>((IUnknown *)this + 13);
         goto LABEL_34;
       }
       v14 = *((_QWORD *)this + 10);

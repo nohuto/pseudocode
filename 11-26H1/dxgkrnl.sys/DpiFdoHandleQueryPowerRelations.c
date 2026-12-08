@@ -9,10 +9,10 @@
  *     memmove
  */
 
-__int64 __fastcall DpiFdoHandleQueryPowerRelations(__int64 a1, __int64 a2)
+__int64 __fastcall DpiFdoHandleQueryPowerRelations(__int64 a1, _IRP *a2)
 {
-  unsigned int *v2; // rdi
-  __int64 v3; // rbx
+  unsigned int *Information; // rdi
+  _IRP *v3; // rbx
   unsigned int v5; // ebp
   __int64 v6; // r15
   unsigned int v7; // esi
@@ -21,13 +21,13 @@ __int64 __fastcall DpiFdoHandleQueryPowerRelations(__int64 a1, __int64 a2)
   __int64 v10; // rbx
   int v11; // ecx
   __int64 v12; // rbp
-  unsigned int *Pool2; // rax
-  unsigned int *v14; // rbp
+  _DWORD *Pool2; // rax
+  ULONG_PTR v14; // rbp
   unsigned int v15; // ebp
   int v17; // [rsp+80h] [rbp+8h]
   unsigned int v19; // [rsp+90h] [rbp+18h]
 
-  v2 = *(unsigned int **)(a2 + 56);
+  Information = (unsigned int *)a2->IoStatus.Information;
   v3 = a2;
   if ( !*(_BYTE *)(*(_QWORD *)(a1 + 40) + 133LL) || *(_BYTE *)(a1 + 480) )
   {
@@ -37,9 +37,9 @@ __int64 __fastcall DpiFdoHandleQueryPowerRelations(__int64 a1, __int64 a2)
   }
   v17 = 4;
   v5 = 0;
-  if ( v2 )
+  if ( Information )
   {
-    v5 = *v2;
+    v5 = *Information;
   }
   AcquireMiniportListMutex();
   v6 = qword_14016AEC8;
@@ -117,33 +117,33 @@ LABEL_34:
 LABEL_33:
     ObfReferenceObject((PVOID)i[19]);
     ++v7;
-    *(_QWORD *)&v2[2 * (*v2)++ + 2] = i[19];
+    *(_QWORD *)&Information[2 * (*Information)++ + 2] = i[19];
     goto LABEL_34;
   }
   v12 = v17 + v5;
   v19 = v12;
-  Pool2 = (unsigned int *)ExAllocatePool2(POOL_FLAG_PAGED, 8 * v12 + 15, 'trpD');
-  v14 = Pool2;
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 8 * v12 + 15, 'trpD');
+  v14 = (ULONG_PTR)Pool2;
   if ( Pool2 )
   {
-    if ( v2 && v7 )
+    if ( Information && v7 )
     {
-      memmove(Pool2, v2, 8LL * (v7 - 1) + 16);
+      memmove(Pool2, Information, 8LL * (v7 - 1) + 16);
     }
     else
     {
       *Pool2 = 0;
-      if ( !v2 )
+      if ( !Information )
       {
 LABEL_32:
-        v2 = v14;
+        Information = (unsigned int *)v14;
         v17 *= 2;
-        *(_QWORD *)(a2 + 56) = v14;
+        a2->IoStatus.Information = v14;
         v5 = v19;
         goto LABEL_33;
       }
     }
-    ExFreePoolWithTag(v2, 0);
+    ExFreePoolWithTag(Information, 0);
     goto LABEL_32;
   }
   v15 = -1073741801;
@@ -159,14 +159,14 @@ LABEL_32:
   ReleaseMiniportListMutex();
   v3 = a2;
 LABEL_45:
-  if ( v2 )
+  if ( Information )
   {
     while ( v7 )
     {
-      ObfDereferenceObject(*(PVOID *)&v2[2 * --v7 + 2]);
+      ObfDereferenceObject(*(PVOID *)&Information[2 * --v7 + 2]);
     }
-    ExFreePoolWithTag(v2, 0);
+    ExFreePoolWithTag(Information, 0);
   }
-  *(_QWORD *)(v3 + 56) = 0LL;
+  v3->IoStatus.Information = 0LL;
   return v15;
 }

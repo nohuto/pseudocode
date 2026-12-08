@@ -20,7 +20,7 @@ __int64 __fastcall AddLinkPage(LPCITEMIDLIST pidl, unsigned int (__fastcall *a2)
   _QWORD *v6; // rax
   LPARAM v7; // rbx
   struct IShellLinkW *v8; // rcx
-  HPROPSHEETPAGE v9; // rax
+  struct _PSP *v9; // rax
   struct _PSP *v10; // rdi
   struct IShellLinkW *v12; // [rsp+30h] [rbp-59h] BYREF
   PROPSHEETPAGEW_V4 constPropSheetPagePointer; // [rsp+40h] [rbp-49h] BYREF

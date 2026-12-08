@@ -47,7 +47,7 @@ __int64 __fastcall DpiFdoStartAdapterThreadImpl(__int64 a1, char a2, _BYTE *a3)
   char v23; // cl
   char v24; // al
   __int64 v25; // rbx
-  unsigned __int64 v26; // rcx
+  __int64 v26; // rcx
   unsigned int v27; // edx
   struct _DEVICE_OBJECT *v28; // rcx
   int started; // eax
@@ -290,7 +290,7 @@ LABEL_40:
                     if ( *(_DWORD *)(v25 + 504) )
                     {
                       started = DpiLdaStartAdapterInChain(
-                                  (__int64)v28,
+                                  v28,
                                   a2,
                                   v21,
                                   (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)v47,

@@ -74,7 +74,7 @@ NTSTATUS __stdcall ObOpenObjectByPointer(
   ULONG_PTR v15; // rax
   NTSTATUS v16; // ebx
   NTSTATUS v17; // edi
-  unsigned __int64 v18; // r8
+  signed __int64 v18; // r8
   _KPROCESS *v19; // rdx
   signed __int64 ActiveProcessors; // rax
   signed __int64 v21; // rtt
@@ -85,11 +85,11 @@ NTSTATUS __stdcall ObOpenObjectByPointer(
   __int128 v27; // [rsp+70h] [rbp-1E8h]
   __int64 v28; // [rsp+80h] [rbp-1D8h]
   struct _KTHREAD *v29; // [rsp+88h] [rbp-1D0h]
-  _QWORD v30[20]; // [rsp+90h] [rbp-1C8h] BYREF
+  struct _ACCESS_STATE v30; // [rsp+90h] [rbp-1C8h] BYREF
   _QWORD v31[28]; // [rsp+130h] [rbp-128h] BYREF
 
   memset_0(v31, 0, sizeof(v31));
-  memset_0(v30, 0, sizeof(v30));
+  memset_0(&v30, 0, sizeof(v30));
   v10 = 0LL;
   v11 = ObjectType;
   *Handle = 0LL;
@@ -148,18 +148,13 @@ NTSTATUS __stdcall ObOpenObjectByPointer(
           }
         }
       }
-      v16 = SepCreateAccessStateFromSubjectContext(
-              &v26,
-              v30,
-              v31,
-              DesiredAccess,
-              &v11->TypeInfo.GenericMapping.GenericRead);
+      v16 = SepCreateAccessStateFromSubjectContext(&v26, &v30, v31, DesiredAccess, &v11->TypeInfo.GenericMapping);
       if ( v16 < 0 )
       {
         ObfDereferenceObjectWithTag(Object, 'nHbO');
         return v16;
       }
-      PassedAccessState = (PACCESS_STATE)v30;
+      PassedAccessState = &v30;
     }
     v17 = ObpCreateHandle(
             1,
@@ -177,9 +172,9 @@ NTSTATUS __stdcall ObOpenObjectByPointer(
     {
       ObfDereferenceObjectWithTag(Object, 'nHbO');
     }
-    if ( PassedAccessState == (PACCESS_STATE)v30 )
+    if ( PassedAccessState == &v30 )
     {
-      SepDeleteAccessState((__int64)PassedAccessState);
+      SepDeleteAccessState(PassedAccessState);
       if ( SeTokenLeakTracking )
       {
         PrimaryToken = PassedAccessState->SubjectSecurityContext.PrimaryToken;
@@ -201,13 +196,13 @@ NTSTATUS __stdcall ObOpenObjectByPointer(
           }
         }
       }
-      v18 = (unsigned __int64)PassedAccessState->SubjectSecurityContext.PrimaryToken;
+      v18 = (signed __int64)PassedAccessState->SubjectSecurityContext.PrimaryToken;
       v19 = KeGetCurrentThread()->ApcState.Process;
       _m_prefetchw(&v19[1].ActiveProcessors);
       ActiveProcessors = (signed __int64)v19[1].ActiveProcessors;
       do
       {
-        if ( (v18 ^ ActiveProcessors) >= 0xF )
+        if ( (v18 ^ (unsigned __int64)ActiveProcessors) >= 0xF )
         {
           ObfDereferenceObjectWithTag((PVOID)v18, 'uSeS');
           goto LABEL_20;
@@ -221,7 +216,7 @@ NTSTATUS __stdcall ObOpenObjectByPointer(
       while ( v21 != ActiveProcessors );
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v18 - 48);
+        ObpPushStackInfo(v18 - 48, 0, 1u, 0x75536553u);
       }
 LABEL_20:
       v22 = PassedAccessState->SubjectSecurityContext.ClientToken;

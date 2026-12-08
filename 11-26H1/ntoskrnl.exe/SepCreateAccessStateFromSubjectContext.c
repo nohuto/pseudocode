@@ -17,11 +17,16 @@
  *     memset_0
  */
 
-__int64 __fastcall SepCreateAccessStateFromSubjectContext(_OWORD *a1, _QWORD *a2, _QWORD *a3, int a4, _DWORD *a5)
+__int64 __fastcall SepCreateAccessStateFromSubjectContext(
+        _OWORD *a1,
+        struct _ACCESS_STATE *a2,
+        struct _KLOCK_ENTRIES *a3,
+        int a4,
+        _DWORD *a5)
 {
-  int v5; // edi
-  __int64 v9; // rcx
-  __int64 v10; // rax
+  ACCESS_MASK v5; // edi
+  _QWORD *ClientToken; // rcx
+  _DWORD *PrimaryToken; // rax
   int v11; // eax
   __int64 result; // rax
 
@@ -46,35 +51,35 @@ __int64 __fastcall SepCreateAccessStateFromSubjectContext(_OWORD *a1, _QWORD *a2
     }
     v5 &= 0xFFFFFFFu;
   }
-  memset_0(a2, 0, 0xA0uLL);
+  memset_0(a2, 0, sizeof(struct _ACCESS_STATE));
   memset_0(a3, 0, 0xE0uLL);
-  a2[9] = a3;
-  *((_OWORD *)a2 + 2) = *a1;
-  *((_OWORD *)a2 + 3) = a1[1];
-  v9 = a2[4];
-  if ( !v9 )
+  a2->AuxData = a3;
+  *(_OWORD *)&a2->SubjectSecurityContext.ClientToken = *a1;
+  *(_OWORD *)&a2->SubjectSecurityContext.PrimaryToken = a1[1];
+  ClientToken = a2->SubjectSecurityContext.ClientToken;
+  if ( !ClientToken )
   {
-    v9 = a2[6];
+    ClientToken = a2->SubjectSecurityContext.PrimaryToken;
   }
-  if ( (*(_QWORD *)(v9 + 64) & *(_QWORD *)(v9 + 72) & 0x800000LL) != 0 )
+  if ( (ClientToken[8] & ClientToken[9] & 0x800000LL) != 0 )
   {
-    *((_DWORD *)a2 + 3) = 1;
+    a2->Flags = 1;
   }
-  v10 = a2[4];
-  if ( !v10 )
+  PrimaryToken = a2->SubjectSecurityContext.ClientToken;
+  if ( !PrimaryToken )
   {
-    v10 = a2[6];
+    PrimaryToken = a2->SubjectSecurityContext.PrimaryToken;
   }
-  v11 = *(_DWORD *)(v10 + 200) & 0x810;
-  *((_DWORD *)a2 + 4) = v5;
-  *((_DWORD *)a2 + 3) |= v11;
-  *((_DWORD *)a2 + 6) = v5;
-  *a3 = a2 + 10;
-  *a2 = _InterlockedIncrement64(&ExpLuid);
+  v11 = PrimaryToken[50] & 0x810;
+  a2->RemainingDesiredAccess = v5;
+  a2->Flags |= v11;
+  a2->OriginalDesiredAccess = v5;
+  a3->Thread = (_KTHREAD *)&a2->Privileges;
+  a2->OperationID = (LUID)_InterlockedIncrement64(&ExpLuid);
   result = 0LL;
   if ( a5 )
   {
-    *(_OWORD *)(a3 + 1) = *(_OWORD *)a5;
+    *(_OWORD *)&a3->AvailableEntryBitmap = *(_OWORD *)a5;
   }
   return result;
 }

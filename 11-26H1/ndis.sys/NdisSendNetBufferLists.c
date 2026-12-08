@@ -464,7 +464,7 @@ LABEL_9:
     {
       if ( (*(_DWORD *)(v42 + 56) & 1) != 0 )
       {
-        PktMonClientNblLogNdis((__int64)NdisBindingHandle + 984, (__int64)NetBufferLists, *(__int64 *)&PortNumber, 2);
+        PktMonClientNblLogNdis((__int64)NdisBindingHandle + 984, NetBufferLists, *(__int64 *)&PortNumber, 2);
         v9 = v79;
       }
     }

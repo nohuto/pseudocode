@@ -10,11 +10,11 @@
  *     __security_check_cookie
  */
 
-int __fastcall ViewManagerInteropTraceLogging::ShellPriorityChanged<unsigned __int64 &>(int *a1)
+int __fastcall ViewManagerInteropTraceLogging::ShellPriorityChanged<unsigned __int64 &>(RTL_SRWLOCK *a1)
 {
   __int64 *v2; // rax
   __int64 v3; // rcx
-  int v4; // eax
+  int Ptr; // eax
   unsigned __int16 *v5; // rax
   REGHANDLE v6; // rcx
   _DWORD v8[2]; // [rsp+30h] [rbp-50h] BYREF
@@ -33,10 +33,10 @@ int __fastcall ViewManagerInteropTraceLogging::ShellPriorityChanged<unsigned __i
   v3 = v2[1];
   if ( *(_DWORD *)v3 > 5u )
   {
-    v4 = *a1;
+    Ptr = (int)a1->Ptr;
     v16 = 0;
     EventDescriptor.Keyword = 0LL;
-    v8[0] = v4;
+    v8[0] = Ptr;
     v14 = v8;
     *(_DWORD *)&EventDescriptor.Level = 5;
     v5 = *(unsigned __int16 **)(v3 + 8);

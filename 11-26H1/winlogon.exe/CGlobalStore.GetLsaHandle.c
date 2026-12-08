@@ -25,7 +25,7 @@ __int64 __fastcall CGlobalStore::GetLsaHandle(CGlobalStore *this, void **a2)
   HANDLE *v8; // r14
   NTSTATUS v9; // eax
   ULONG v10; // eax
-  CMachine *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned __int16 v12; // dx
   int v13; // eax
   _STRING DestinationString; // [rsp+28h] [rbp-40h] BYREF
@@ -42,11 +42,11 @@ __int64 __fastcall CGlobalStore::GetLsaHandle(CGlobalStore *this, void **a2)
     v9 = EnablePrivilege(v7, v6);
     if ( v9 >= 0 )
     {
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids);
       }
       RtlInitString(&DestinationString, "Winlogon");
       v13 = LsaRegisterLogonProcess(&DestinationString, v8, &SecurityMode);
@@ -55,9 +55,9 @@ __int64 __fastcall CGlobalStore::GetLsaHandle(CGlobalStore *this, void **a2)
         v10 = RtlNtStatusToDosError(v13);
         v4 = v10;
         v11 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v12 = 14;
           goto LABEL_16;
@@ -69,13 +69,13 @@ __int64 __fastcall CGlobalStore::GetLsaHandle(CGlobalStore *this, void **a2)
       v10 = RtlNtStatusToDosError(v9);
       v4 = v10;
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v12 = 12;
 LABEL_16:
-        WPP_SF_d(*((_QWORD *)v11 + 2), v12, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v10);
+        WPP_SF_d(v11->Logger, v12, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v10);
       }
     }
   }

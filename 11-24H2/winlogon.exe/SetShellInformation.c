@@ -38,15 +38,11 @@ __int64 __fastcall SetShellInformation(struct _WLSM_GLOBAL_CONTEXT *a1, const BY
       v6 = (unsigned __int16)v6;
     }
     if ( v6
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x134u,
-        (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids,
-        v6);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x134u, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids, v6);
     }
     v7 = (RTL_SRWLOCK *)(*(_QWORD *)a1 + 64LL);
     AcquireSRWLockShared(v7);

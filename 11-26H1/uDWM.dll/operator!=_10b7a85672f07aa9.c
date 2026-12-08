@@ -8,7 +8,10 @@
  *     <none>
  */
 
-bool __fastcall operator!=(_DWORD *a1, _DWORD *a2)
+bool __fastcall operator!=(struct _MARGINS *a1, struct _MARGINS *a2)
 {
-  return *a1 != *a2 || a1[1] != a2[1] || a1[2] != a2[2] || a1[3] != a2[3];
+  return a1->cxLeftWidth != a2->cxLeftWidth
+      || a1->cxRightWidth != a2->cxRightWidth
+      || a1->cyTopHeight != a2->cyTopHeight
+      || a1->cyBottomHeight != a2->cyBottomHeight;
 }

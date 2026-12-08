@@ -30,10 +30,10 @@ __int64 *__fastcall JointResize::TryGetTileIdForWindow(__int64 a1, __int64 *a2, 
   char *FileNameW; // rax
   const char *v12; // r9
   __int64 *v13; // rcx
-  __int64 v14; // rax
-  __int64 v16; // [rsp+20h] [rbp-78h] BYREF
+  PVOID Ptr; // rax
+  RTL_SRWLOCK v16; // [rsp+20h] [rbp-78h] BYREF
   LPCWSTR pszPath; // [rsp+28h] [rbp-70h] BYREF
-  __int64 v18; // [rsp+30h] [rbp-68h] BYREF
+  struct IUnknown v18; // [rsp+30h] [rbp-68h] BYREF
   void *v19; // [rsp+38h] [rbp-60h] BYREF
   __int64 *v20[2]; // [rsp+40h] [rbp-58h] BYREF
   void *v21[2]; // [rsp+50h] [rbp-48h] BYREF
@@ -91,7 +91,7 @@ __int64 *__fastcall JointResize::TryGetTileIdForWindow(__int64 a1, __int64 *a2, 
   }
   if ( v26 )
   {
-    v16 = 0LL;
+    v16.Ptr = 0LL;
     winrt::param::hstring::hstring((winrt::param::hstring *)v22, v26);
     v20[0] = (__int64 *)v22;
     v21[1] = &qword_180947AE8;
@@ -114,9 +114,9 @@ __int64 *__fastcall JointResize::TryGetTileIdForWindow(__int64 a1, __int64 *a2, 
     }
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v16, &v18);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
-    v14 = v16;
-    v16 = 0LL;
-    *v4 = v14;
+    Ptr = v16.Ptr;
+    v16.Ptr = 0LL;
+    *v4 = (__int64)Ptr;
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   }
   else

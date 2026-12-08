@@ -33,7 +33,7 @@ __int64 __fastcall _IsStarQuery(struct ICondition *a1)
     {
       v8 = 0LL;
       v5 = SHNextObjectFromEnumUnknown(v7, &GUID_0fc988d4_c935_4b97_a973_46282ea175c8, &v8);
-      SafeRelease<IViewSettings>((__int64 *)&v8);
+      SafeRelease<IViewSettings>((IUnknown *)&v8);
       ((void (__fastcall *)(struct IEnumUnknown *))v7->lpVtbl->Release)(v7);
       LOBYTE(v2) = v5 != 0;
     }

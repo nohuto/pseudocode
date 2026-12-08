@@ -90,8 +90,7 @@ __int64 __fastcall WheaInitialize(__int64 a1, unsigned int a2)
     v50 = 0;
     _disable();
     AbEntrySummary = CurrentThread->AbEntrySummary;
-    if ( CurrentThread->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v14, (__int64)CurrentThread)) != 0 )
+    if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v14, CurrentThread)) != 0 )
     {
       _BitScanForward(&v18, AbEntrySummary);
       v50 = v18;
@@ -212,7 +211,7 @@ __int64 __fastcall WheaInitialize(__int64 a1, unsigned int a2)
     v32 = _InterlockedExchangeAdd64((volatile signed __int64 *)&WheapConfigTableLock, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v32 & 2) != 0 && (v32 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&WheapConfigTableLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&WheapConfigTableLock);
     }
     KeAbPostRelease((ULONG_PTR)&WheapConfigTableLock);
   }

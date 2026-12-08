@@ -31,7 +31,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
         a2,
         a3);
       v5 = 0LL;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v3, &v5);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v3, &v5);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
     }
     result = 0LL;

@@ -11,7 +11,7 @@
  *     UrlpInitializeContext
  */
 
-__int64 __fastcall RtlCanonicalizeUrl(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall RtlCanonicalizeUrl(__int64 a1, __int64 a2, __int64 a3, UNICODE_STRING *a4)
 {
   unsigned __int16 v4; // dx
   __int64 v5; // rcx
@@ -28,7 +28,7 @@ __int64 __fastcall RtlCanonicalizeUrl(__int64 a1, __int64 a2, __int64 a3, __int6
   v5 = *(_QWORD *)(a1 + 8);
   v13 = 0;
   v14 = 0;
-  *(_OWORD *)a4 = 0LL;
+  *a4 = 0LL;
   memset(v11, 0, sizeof(v11));
   *(_OWORD *)P = 0LL;
   result = UrlpInitializeContext(v5, v4, 192, 1, v10, (__int64)v11);
@@ -44,11 +44,11 @@ __int64 __fastcall RtlCanonicalizeUrl(__int64 a1, __int64 a2, __int64 a3, __int6
     }
     else
     {
-      *(_WORD *)a4 = 2 * v13;
+      a4->Length = 2 * v13;
       UrlpAcceptCharFast(0, (__int64)v11);
       v9 = 0LL;
-      *(PVOID *)(a4 + 8) = P[1];
-      *(_WORD *)(a4 + 2) = 2 * HIWORD(v13);
+      a4->Buffer = (PWCH)P[1];
+      a4->MaximumLength = 2 * HIWORD(v13);
       v8 = 0;
     }
     if ( v9 )

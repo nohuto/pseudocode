@@ -23,9 +23,9 @@ void __fastcall RmpOfferLazyDecommitWorkerCallback(PTP_CALLBACK_INSTANCE Instanc
 {
   unsigned __int64 v4; // rsi
   int v5; // r15d
-  _QWORD **v6; // r13
-  __int64 v7; // rbx
-  _DWORD *v8; // r14
+  _LIST_ENTRY **v6; // r13
+  _LIST_ENTRY *v7; // rbx
+  _LIST_ENTRY *v8; // r14
   unsigned __int64 v9; // rax
   LARGE_INTEGER v10; // rcx
   bool v11; // cc
@@ -37,7 +37,7 @@ void __fastcall RmpOfferLazyDecommitWorkerCallback(PTP_CALLBACK_INSTANCE Instanc
   LONGLONG v17; // [rsp+58h] [rbp-A8h] BYREF
   unsigned __int64 v18; // [rsp+60h] [rbp-A0h] BYREF
   _BYTE v19[64]; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v20; // [rsp+B0h] [rbp-50h]
+  _LIST_ENTRY *v20; // [rsp+B0h] [rbp-50h]
   __int128 v21; // [rsp+C0h] [rbp-40h] BYREF
   __int64 v22; // [rsp+D0h] [rbp-30h]
   _BYTE v23[144]; // [rsp+E0h] [rbp-20h] BYREF
@@ -59,43 +59,43 @@ void __fastcall RmpOfferLazyDecommitWorkerCallback(PTP_CALLBACK_INSTANCE Instanc
   v4 = 0LL;
   v5 = 0;
   RmpAcquireGlobalLock();
-  v6 = (_QWORD **)(Context + 1);
+  v6 = (_LIST_ENTRY **)(Context + 1);
   while ( 1 )
   {
-    v7 = (__int64)*v6;
-    if ( *v6 == v6 )
+    v7 = *v6;
+    if ( *v6 == (_LIST_ENTRY *)v6 )
     {
       break;
     }
     CempListEntryRemoveAndClear(*v6);
-    if ( *(int *)(v7 - 1256) >= 0 && (*(_BYTE *)(*(_QWORD *)(v7 - 1232) + 3536LL) & 1) == 0 )
+    if ( SLODWORD(v7[-79].Blink) >= 0 && ((__int64)v7[-77].Flink[221].Flink & 1) == 0 )
     {
-      v8 = (_DWORD *)(v7 - 32);
-      if ( (*(_BYTE *)(v7 - 28) & 0x10) != 0 )
+      v8 = v7 - 2;
+      if ( (BYTE4(v7[-2].Flink) & 0x10) != 0 )
       {
-        *v8 |= 2u;
+        LODWORD(v8->Flink) |= 2u;
       }
       v22 = 0LL;
       v21 = 0xFFFFFFFFFFFFFFFFuLL;
-      LODWORD(v22) = (*(_DWORD *)(v7 - 28) & 0x10 | 0x20u) >> 4;
+      LODWORD(v22) = (HIDWORD(v7[-2].Flink) & 0x10 | 0x20u) >> 4;
       RmpReleaseGlobalLock();
       if ( (int)RmpActivityHostDecommitOfferedMemory(
-                  (struct _RM_ACTIVITY_HOST *)(v7 - 1280),
+                  (struct _RM_ACTIVITY_HOST *)&v7[-80],
                   (struct _RM_OFFERED_DECOMMIT_INFO *)&v21) >= 0 )
       {
         v4 += *((_QWORD *)&v21 + 1);
         ++v5;
         RmpSystemMemoryMetricsQuery((struct _RM_SYSTEM_MEMORY_METRICS *)v19);
-        *(_QWORD *)(v7 - 48) = v20;
+        v7[-3].Flink = v20;
       }
       RmpAcquireGlobalLock();
-      if ( (*v8 & 2) != 0 )
+      if ( ((__int64)v8->Flink & 2) != 0 )
       {
-        *v8 &= ~2u;
-        RmpActivityHostCheckQueueWork((struct _RM_ACTIVITY_HOST *)(v7 - 1280));
+        LODWORD(v8->Flink) &= ~2u;
+        RmpActivityHostCheckQueueWork((struct _RM_ACTIVITY_HOST *)&v7[-80]);
       }
     }
-    RmpObjectRelease((char *)(v7 - 1280));
+    RmpObjectRelease((char *)&v7[-80]);
   }
   RtlQueryUnbiasedInterruptTime(&v15);
   if ( (unsigned int)dword_1800E2278 > 4 && tlgKeywordOn((__int64)&dword_1800E2278, 25LL) )

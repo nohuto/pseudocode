@@ -111,8 +111,8 @@ __int64 __fastcall EtwpNotifyGuid(__int64 a1, __int64 a2, char a3)
     }
     v9 = 128;
     v10 = 0;
-    v34 = (unsigned int)EtwpCheckGuidAccess((unsigned int *)PrivateLoggerSecurityGuid, 0x80u, 0LL) >> 31;
-    *(_OWORD *)(a2 + 40) = PrivateLoggerNotificationGuid;
+    v34 = (unsigned int)EtwpCheckGuidAccess(&PrivateLoggerSecurityGuid.Data1, 0x80u, 0LL) >> 31;
+    *(GUID *)(a2 + 40) = PrivateLoggerNotificationGuid;
   }
   else
   {

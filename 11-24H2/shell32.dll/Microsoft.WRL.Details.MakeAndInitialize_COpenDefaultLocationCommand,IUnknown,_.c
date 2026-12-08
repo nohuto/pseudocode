@@ -19,8 +19,8 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<COpenDefaultLocati
   void *v2; // rax
   int CanCastTo; // edi
   COpenDefaultLocationCommand *v4; // rbx
-  _DWORD *v5; // rcx
-  _DWORD *v6; // rcx
+  GUID *v5; // rcx
+  GUID *v6; // rcx
   COpenDefaultLocationCommand *v7; // r8
   _DWORD *v8; // r9
   volatile int *v9; // rdx

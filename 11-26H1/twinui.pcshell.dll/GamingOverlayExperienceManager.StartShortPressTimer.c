@@ -26,7 +26,7 @@ void __fastcall GamingOverlayExperienceManager::StartShortPressTimer(__int64 a1)
 
   GamingOverlayExperienceManager::StopShortPressTimer(a1);
   v6 = 10000LL * *(_QWORD *)(a1 + 392);
-  *(_QWORD *)&v5 = &GamingOverlayExperienceManager::OnShortPressTimer;
+  *(_QWORD *)&v5 = GamingOverlayExperienceManager::OnShortPressTimer;
   DWORD2(v5) = 0;
   v4[0] = a1;
   v2 = _lambda_2a327ee47ed75e02b1e43d19de60d1c4_::_lambda_2a327ee47ed75e02b1e43d19de60d1c4_((__int64)v9, v4, &v5);
@@ -34,7 +34,7 @@ void __fastcall GamingOverlayExperienceManager::StartShortPressTimer(__int64 a1)
   v8 = *(_QWORD *)(v2 + 16);
   winrt::Windows::System::Threading::TimerElapsedHandler::TimerElapsedHandler(v4, &v7);
   v3 = winrt::Windows::System::Threading::ThreadPoolTimer::CreateTimer((__int64 *)&v5, v4, &v6);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 320), v3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 320), (struct IUnknown *)v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
   if ( v4[0] )
   {

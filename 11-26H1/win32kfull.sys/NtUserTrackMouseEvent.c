@@ -14,7 +14,7 @@ BOOL NtUserTrackMouseEvent(LPTRACKMOUSEEVENT EventTrack)
   tagTRACKMOUSEEVENT *v1; // rcx
   __int64 v2; // rdx
   LPTRACKMOUSEEVENT v3; // rcx
-  int TrackMouseEvent; // ebx
+  int v4; // ebx
   tagTRACKMOUSEEVENT EventTracka; // [rsp+48h] [rbp-20h] BYREF
 
   EnterCrit(0LL, 0LL);
@@ -29,24 +29,24 @@ BOOL NtUserTrackMouseEvent(LPTRACKMOUSEEVENT EventTrack)
     if ( (EventTracka.dwFlags & 0x3FFFFFEC) != 0 )
     {
       UserSetLastError(1004);
-      TrackMouseEvent = 0;
+      v4 = 0;
     }
     else if ( (EventTracka.dwFlags & 0x40000000) != 0 )
     {
-      TrackMouseEvent = QueryTrackMouseEvent((__int64)&EventTracka);
+      v4 = QueryTrackMouseEvent(&EventTracka);
       v3 = EventTrack;
       *EventTrack = EventTracka;
     }
     else
     {
-      TrackMouseEvent = ::TrackMouseEvent(&EventTracka);
+      v4 = TrackMouseEvent(&EventTracka);
     }
   }
   else
   {
     UserSetLastError(87);
-    TrackMouseEvent = 0;
+    v4 = 0;
   }
   UserSessionSwitchLeaveCrit(v3, v2);
-  return TrackMouseEvent;
+  return v4;
 }

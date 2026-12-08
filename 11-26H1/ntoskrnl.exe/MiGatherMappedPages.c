@@ -229,14 +229,14 @@ LABEL_6:
             v31 = *(_DWORD *)(v13 + 56);
             if ( (v31 & 4) != 0 )
             {
-              ObFastDereferenceObjectDeferDelete((signed __int64 *)(v13 + 64), (ULONG_PTR)v18, 0x63536D4Du);
+              ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(v13 + 64), (ULONG_PTR)v18, 0x63536D4Du);
               v32 = -1073741740;
               v33 = 1;
               goto LABEL_31;
             }
             if ( (v31 & 0x10) != 0 )
             {
-              ObFastDereferenceObjectDeferDelete((signed __int64 *)(v13 + 64), (ULONG_PTR)v18, 0x63536D4Du);
+              ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(v13 + 64), (ULONG_PTR)v18, 0x63536D4Du);
               v32 = -1073741672;
               v33 = 1;
               goto LABEL_31;
@@ -245,7 +245,7 @@ LABEL_6:
             if ( (int)FsRtlAcquireFileForModWriteEx(v18, (__int64)&v47, a3 + 80) < 0 )
             {
               v32 = -1073741740;
-              ObFastDereferenceObjectDeferDelete((signed __int64 *)(v13 + 64), (ULONG_PTR)v18, 0x63536D4Du);
+              ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(v13 + 64), (ULONG_PTR)v18, 0x63536D4Du);
               v33 = 0;
               goto LABEL_30;
             }
@@ -253,7 +253,7 @@ LABEL_6:
             if ( !v36 )
             {
               FsRtlReleaseFileForModWrite(v18, *v27);
-              ObFastDereferenceObjectDeferDelete((signed __int64 *)(v13 + 64), (ULONG_PTR)v18, 0x63536D4Du);
+              ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(v13 + 64), (ULONG_PTR)v18, 0x63536D4Du);
               v32 = -1073741740;
               v33 = 1;
 LABEL_30:

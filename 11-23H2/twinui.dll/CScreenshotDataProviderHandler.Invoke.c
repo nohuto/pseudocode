@@ -62,7 +62,7 @@ __int64 __fastcall CScreenshotDataProviderHandler::Invoke(
                        v28,
                        v6) )
   {
-    if ( (unsigned int)(LoadStringW(&_ImageBase, 0x1BD6u, Buffer, 260) - 1) > 0x103 )
+    if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x1BD6u, Buffer, 260) - 1) > 0x103 )
     {
       ActivationFactory = -2147024774;
       goto LABEL_33;

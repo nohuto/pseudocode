@@ -116,15 +116,7 @@ LABEL_6:
     v12 = Pool2[1];
     LOWORD(v17) = v11 - 2;
     RtlStringCbPrintfW((NTSTRSAFE_PWSTR)v8, v6, L"\\Driver\\%ws", v12);
-    if ( (int)ObReferenceObjectByName(
-                (unsigned __int64)&v17,
-                576LL,
-                0LL,
-                0,
-                (__int64)IoDriverObjectType,
-                0,
-                0LL,
-                &Object) < 0 )
+    if ( (int)ObReferenceObjectByName((unsigned __int64)&v17, 576LL, 0LL, 0, IoDriverObjectType, 0, 0LL, &Object) < 0 )
     {
       v9 = (_DWORD **)(a1 + 24);
     }

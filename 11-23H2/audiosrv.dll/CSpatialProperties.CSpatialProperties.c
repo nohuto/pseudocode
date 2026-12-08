@@ -31,6 +31,6 @@ CSpatialProperties *__fastcall CSpatialProperties::CSpatialProperties(CSpatialPr
   *(_OWORD *)((char *)this + 7732) = 0LL;
   *(_OWORD *)((char *)this + 7748) = 0LL;
   *(_QWORD *)((char *)this + 7764) = 0LL;
-  GetSpatialSettingsMonitoringPKey((__int64)this + 104, v2, v3, v4);
+  GetSpatialSettingsMonitoringPKey((struct _tagpropertykey *)((char *)this + 104), v2, v3, v4);
   return this;
 }

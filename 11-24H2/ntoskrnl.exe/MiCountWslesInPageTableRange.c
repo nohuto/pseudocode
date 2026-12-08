@@ -32,13 +32,13 @@ volatile signed __int32 *__fastcall MiCountWslesInPageTableRange(
   unsigned __int8 v15; // di
   unsigned __int64 v16; // r14
   unsigned __int64 v17; // rax
-  unsigned __int8 VaAge; // r15
+  __int64 v18; // r15
   __int64 v19; // r8
   unsigned int *v20; // rdx
   __int64 v21; // r9
   __int64 v22; // rax
   __int64 v23; // rcx
-  int v24; // eax
+  _BOOL8 v24; // rax
   unsigned __int64 v25; // rax
   unsigned int v26; // [rsp+30h] [rbp-78h]
   _OWORD v29[2]; // [rsp+48h] [rbp-60h] BYREF
@@ -95,22 +95,22 @@ volatile signed __int32 *__fastcall MiCountWslesInPageTableRange(
       if ( !v8 )
       {
         v17 = MI_READ_PTE_LOCK_FREE(((v16 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-        VaAge = HIBYTE(v17) & 0xF;
-        v15 = HIBYTE(v17) & 0xF | (16 * ((v17 >> 60) & 7));
-        if ( (unsigned __int8)((HIBYTE(v17) & 0xF) - 8) <= 2u )
+        v18 = HIBYTE(v17) & 0xF;
+        v15 = v18 | (16 * ((v17 >> 60) & 7));
+        if ( (unsigned __int8)(v18 - 8) <= 2u )
         {
           goto LABEL_9;
         }
 LABEL_20:
-        if ( VaAge == 0xFF )
+        if ( (_BYTE)v18 == 0xFF )
         {
           goto LABEL_9;
         }
-        if ( VaAge >= 8u )
+        if ( (unsigned __int8)v18 >= 8u )
         {
           KeBugCheckEx(0x1Au, 0x41280uLL, (__int64)(v5 << 25) >> 16, v11, v15);
         }
-        if ( VaAge && (v11 & 0x20) != 0 && (a5 & 1) != 0 )
+        if ( (_BYTE)v18 && (v11 & 0x20) != 0 && (a5 & 1) != 0 )
         {
           v23 = a1;
           if ( (*(_DWORD *)(a1 + 184) & 0xF) == 0 )
@@ -122,7 +122,7 @@ LABEL_20:
           {
             goto LABEL_37;
           }
-          v24 = (*(_DWORD *)(a1 + 184) >> 11) & 1;
+          LODWORD(v24) = (*(_DWORD *)(a1 + 184) >> 11) & 1;
 LABEL_36:
           if ( v24 )
           {
@@ -151,16 +151,16 @@ LABEL_37:
               MiWriteWsle(v23, (__int64)(v5 << 25) >> 16, v15 & 0xF0);
             }
             ++v26;
-            ++*((_DWORD *)v29 + VaAge);
-            VaAge = 0;
+            ++*((_DWORD *)v29 + (unsigned __int8)v18);
+            LOBYTE(v18) = 0;
           }
         }
-        ++*(_DWORD *)(a4 + 4LL * VaAge);
+        ++*(_DWORD *)(a4 + 4LL * (unsigned __int8)v18);
         goto LABEL_9;
       }
       if ( (v11 & 0x80u) == 0LL )
       {
-        VaAge = MiGetVaAge(CurrentThread, (__int64)(v5 << 25) >> 16);
+        LOBYTE(v18) = MiGetVaAge(CurrentThread, (__int64)(v5 << 25) >> 16);
         goto LABEL_20;
       }
     }

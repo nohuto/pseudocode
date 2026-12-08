@@ -18,13 +18,13 @@
 
 void *__fastcall MiSharedVaToPartition(__int64 a1, unsigned __int64 a2, unsigned __int64 a3)
 {
-  __int64 v7; // rbx
+  void *v7; // rbx
   unsigned __int64 v8; // rax
   unsigned __int64 v9; // r9
   _KPROCESS *v10; // rcx
   _QWORD *CloneAddress; // rax
   __int64 **Address; // rdi
-  BOOL v13; // ecx
+  _BOOL8 v13; // rcx
   __int64 *v15; // rax
   char v16; // al
   _QWORD *v17; // rdx
@@ -35,9 +35,9 @@ void *__fastcall MiSharedVaToPartition(__int64 a1, unsigned __int64 a2, unsigned
 
   if ( !byte_140C67E94 )
   {
-    return &MiSystemPartition;
+    return MiSystemPartition;
   }
-  v7 = *(_QWORD *)(qword_140C67488 + 8LL * *(unsigned __int16 *)(a1 + 174));
+  v7 = *(void **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(a1 + 174));
   v8 = MI_READ_PTE_LOCK_FREE(((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v9 = v8;
   if ( (v8 & 0x400) != 0 && MI_PROTO_FORMAT_COMBINED(v8) )
@@ -51,21 +51,21 @@ void *__fastcall MiSharedVaToPartition(__int64 a1, unsigned __int64 a2, unsigned
     {
       if ( v16 != 1 )
       {
-        return (void *)v7;
+        return v7;
       }
       Process = KeGetCurrentThread()->ApcState.Process;
       if ( !Process[1].Affinity.StaticBitmap[25] )
       {
-        return (void *)v7;
+        return v7;
       }
       if ( (HIDWORD(Process[2].Header.WaitListHead.Flink) & 0x1000) != 0 )
       {
-        return (void *)v7;
+        return v7;
       }
       v21 = MiSessionLookupImage(a2);
       if ( !v21 )
       {
-        return (void *)v7;
+        return v7;
       }
       v19 = v21[10];
       goto LABEL_34;
@@ -89,7 +89,7 @@ void *__fastcall MiSharedVaToPartition(__int64 a1, unsigned __int64 a2, unsigned
     }
     if ( !v17 )
     {
-      return (void *)v7;
+      return v7;
     }
     v15 = (__int64 *)v17[6];
 LABEL_28:
@@ -99,7 +99,7 @@ LABEL_34:
     {
       return *(void **)(qword_140C67488 + 8LL * (*(_WORD *)(v19 + 60) & 0x3FF));
     }
-    return (void *)v7;
+    return v7;
   }
   if ( MiIsPrototypePteVadLookup(v9) )
   {
@@ -107,19 +107,19 @@ LABEL_12:
     MiLockVadTree(1);
     Address = MiLocateAddress(a2);
     MiUnlockVadTree(1, 0x11u);
-    v13 = Feature_2563479867__private_IsEnabledNoReporting() != 0;
+    v13 = (unsigned int)Feature_2563479867__private_IsEnabledNoReporting() != 0;
     if ( !Address )
     {
-      return (void *)v7;
+      return v7;
     }
     if ( !(v13 ? ((_DWORD)Address[6] & 0x200004) == 0 : ((_DWORD)Address[6] & 0x200000) == 0) )
     {
-      return (void *)v7;
+      return v7;
     }
     v15 = Address[9];
     if ( !v15 )
     {
-      return (void *)v7;
+      return v7;
     }
     goto LABEL_28;
   }
@@ -129,10 +129,10 @@ LABEL_12:
     v7 = 0LL;
     goto LABEL_12;
   }
-  v7 = *(_QWORD *)(CloneAddress[7] + 24LL);
+  v7 = *(void **)(CloneAddress[7] + 24LL);
   if ( !v7 )
   {
     goto LABEL_12;
   }
-  return (void *)v7;
+  return v7;
 }

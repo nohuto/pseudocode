@@ -21,9 +21,9 @@
 __int64 __fastcall MiCreateFileOnlyImageFixupExtents(_DWORD *a1, __int64 a2)
 {
   __int64 v3; // rdi
-  __int64 v5; // rbx
-  __int64 *PoolMm; // rax
-  __int64 *v7; // r14
+  unsigned __int64 v5; // rbx
+  _RTL_BITMAP_EX *PoolMm; // rax
+  _RTL_BITMAP_EX *v7; // r14
   __int64 v8; // r8
   unsigned __int64 MaximumRelocationVpn; // r15
   _DWORD *i; // rdi
@@ -35,12 +35,12 @@ __int64 __fastcall MiCreateFileOnlyImageFixupExtents(_DWORD *a1, __int64 a2)
   unsigned int v16; // ebx
   __int64 v17; // r12
   unsigned __int64 v18; // r10
-  unsigned __int64 v19; // r11
-  __int64 v20; // rbx
+  unsigned __int64 SizeOfBitMap; // r11
+  unsigned __int64 *Buffer; // rbx
   unsigned __int64 v21; // r8
   unsigned __int64 j; // r9
   unsigned __int64 v23; // rsi
-  _QWORD *v24; // rdx
+  unsigned __int64 *v24; // rdx
   __int64 k; // rcx
   unsigned __int64 v26; // rsi
   unsigned __int64 v27; // r8
@@ -59,21 +59,21 @@ __int64 __fastcall MiCreateFileOnlyImageFixupExtents(_DWORD *a1, __int64 a2)
   v3 = *(_QWORD *)a1;
   v37 = *((_QWORD *)a1 + 12);
   v5 = *(unsigned int *)(*(_QWORD *)a1 + 8LL);
-  PoolMm = (__int64 *)ExAllocatePoolMm(
-                        64LL,
-                        8
-                      * (((*(_DWORD *)(*(_QWORD *)a1 + 8LL) & 0x3F) != 0)
-                       + 2LL
-                       + ((unsigned __int64)(unsigned int)v5 >> 6)),
-                        1833068877LL,
-                        KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0] | 0x80000000);
+  PoolMm = (_RTL_BITMAP_EX *)ExAllocatePoolMm(
+                               64LL,
+                               8
+                             * (((*(_DWORD *)(*(_QWORD *)a1 + 8LL) & 0x3F) != 0)
+                              + 2LL
+                              + ((unsigned __int64)(unsigned int)v5 >> 6)),
+                               1833068877LL,
+                               KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0] | 0x80000000);
   v7 = PoolMm;
   if ( !PoolMm )
   {
     return (unsigned int)-1073741670;
   }
-  *PoolMm = v5;
-  PoolMm[1] = (__int64)(PoolMm + 2);
+  PoolMm->SizeOfBitMap = v5;
+  PoolMm->Buffer = &PoolMm[1].SizeOfBitMap;
   v34 = *(_QWORD *)(v3 + 64);
   MaximumRelocationVpn = (unsigned int)MiGetMaximumRelocationVpn(a2, 1);
   for ( i = a1 + 32; i; i = (_DWORD *)*((_QWORD *)i + 2) )
@@ -84,7 +84,7 @@ __int64 __fastcall MiCreateFileOnlyImageFixupExtents(_DWORD *a1, __int64 a2)
     {
       if ( (a1[14] & 8) == 0 || (a1[14] & 0x20) == 0 )
       {
-        RtlSetBitsEx((__int64)v7, v12, (unsigned int)i[11]);
+        RtlSetBitsEx(v7, v12, (unsigned int)i[11]);
 LABEL_12:
         v8 = v34;
         continue;
@@ -99,7 +99,7 @@ LABEL_12:
         {
           if ( (unsigned int)MiPageHasRelocations(a2, v12, 1) )
           {
-            *(_BYTE *)((v12 >> 3) + v7[1]) |= 1 << (v12 & 7);
+            *((_BYTE *)v7->Buffer + (v12 >> 3)) |= 1 << (v12 & 7);
           }
           ++v12;
         }
@@ -108,7 +108,7 @@ LABEL_12:
       }
     }
   }
-  v14 = RtlNumberOfSetBitsEx(v7);
+  v14 = RtlNumberOfSetBitsEx((__int64 *)v7);
   v36 = v14;
   if ( !v14 )
   {
@@ -130,26 +130,26 @@ LABEL_12:
   v18 = 0LL;
   while ( 2 )
   {
-    v19 = *v7;
-    v20 = v7[1];
-    v21 = *v7 - 1;
-    for ( j = v18 & -(__int64)(v18 < *v7); ; j = 0LL )
+    SizeOfBitMap = v7->SizeOfBitMap;
+    Buffer = v7->Buffer;
+    v21 = v7->SizeOfBitMap - 1;
+    for ( j = v18 & -(__int64)(v18 < v7->SizeOfBitMap); ; j = 0LL )
     {
       v40 = 0;
       if ( v21 - j == -1LL )
       {
         goto LABEL_21;
       }
-      v24 = (_QWORD *)(v20 + 8 * (j >> 6));
+      v24 = &Buffer[j >> 6];
       for ( k = ((1LL << j) - 1) | ~*v24; k == -1; k = ~*v24 )
       {
-        if ( (unsigned __int64)++v24 > v20 + 8 * (v21 >> 6) )
+        if ( ++v24 > &Buffer[v21 >> 6] )
         {
           goto LABEL_21;
         }
       }
       _BitScanForward64(&v26, ~k);
-      v23 = (((__int64)v24 - v20) >> 3 << 6) + v26;
+      v23 = ((v24 - Buffer) << 6) + v26;
       if ( v23 > v21 )
       {
 LABEL_21:
@@ -164,15 +164,15 @@ LABEL_21:
         break;
       }
       v27 = v18 + 1;
-      if ( v18 + 1 > v19 )
+      if ( v18 + 1 > SizeOfBitMap )
       {
-        v27 = v19;
+        v27 = SizeOfBitMap;
       }
       v21 = v27 - 1;
     }
     if ( v23 >= v18 && v23 != 0xFFFFFFFF )
     {
-      *(_BYTE *)((v23 >> 3) + v20) &= ~(1 << (v23 & 7));
+      *((_BYTE *)Buffer + (v23 >> 3)) &= ~(1 << (v23 & 7));
       v28 = v34 + 8 * v23;
       if ( !v17 )
       {
@@ -189,7 +189,7 @@ LABEL_37:
       if ( v29 )
       {
         v30 = v29;
-        MiRestoreTransitionPte(v29);
+        MiRestoreTransitionPte(v29, 0);
         *(_DWORD *)(v29 + 32) |= 0x70000u;
         *(_DWORD *)(v29 + 32) = *(_DWORD *)(v29 + 32) & 0xFFFF0000 | 1;
         _InterlockedAnd64((volatile signed __int64 *)(v29 + 24), 0x7FFFFFFFFFFFFFFFuLL);
@@ -203,7 +203,7 @@ LABEL_37:
         v30 = v28 | 1;
       }
       *(_QWORD *)&v15[2 * (*v15)++ + 2] = v30;
-      *(_BYTE *)((v23 >> 3) + v7[1]) |= 1 << (v23 & 7);
+      *((_BYTE *)v7->Buffer + (v23 >> 3)) |= 1 << (v23 & 7);
       if ( *v15 == v36 )
       {
         break;

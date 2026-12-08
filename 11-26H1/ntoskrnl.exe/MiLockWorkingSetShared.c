@@ -179,9 +179,9 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall MiLockWorkingSetShared(__int64 a1)
+__int64 __fastcall MiLockWorkingSetShared(_KPROCESS *a1)
 {
-  __int64 *v1; // rcx
+  unsigned __int64 *Padding; // rcx
   unsigned int v2; // eax
   _DWORD *v3; // rbx
   unsigned int v4; // esi
@@ -191,7 +191,7 @@ __int64 __fastcall MiLockWorkingSetShared(__int64 a1)
   _DWORD *MmInternal; // rcx
   unsigned __int8 CurrentIrql; // bl
 
-  if ( (*(_DWORD *)(a1 + 184) & 0xFu) >= 6 )
+  if ( (unsigned __int64)((__int64)a1->IdealProcessorAssignmentBlock & 0xF) >= 6 )
   {
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
@@ -206,16 +206,16 @@ __int64 __fastcall MiLockWorkingSetShared(__int64 a1)
   }
   else
   {
-    if ( (*(_DWORD *)(a1 + 184) & 0xF) == 1 )
+    if ( ((__int64)a1->IdealProcessorAssignmentBlock & 0xF) == 1 )
     {
-      v1 = &qword_140E37BC0;
+      Padding = (unsigned __int64 *)&qword_140E37BC0;
     }
     else
     {
-      v1 = (__int64 *)(a1 + 192);
+      Padding = a1->Padding;
     }
     v2 = (KeGetPcr()->Prcb.Number >> 1) & 3;
-    v3 = (_DWORD *)(*v1 + ((unsigned __int64)v2 << 6));
+    v3 = (_DWORD *)(*Padding + ((unsigned __int64)v2 << 6));
     v4 = v2;
     v5 = KeGetCurrentIrql();
     if ( v5 != 2 )
@@ -226,7 +226,7 @@ __int64 __fastcall MiLockWorkingSetShared(__int64 a1)
     {
       KiRaiseIrqlProcessIrqlFlags(v5, 2);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       _m_prefetchw(v3);
       v6 = *v3 & 0x7FFFFFFF;

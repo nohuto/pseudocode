@@ -36,7 +36,7 @@ __int64 __fastcall PenSignalManagerImpl::EnsureInkWorkspaceManager(PenSignalMana
   {
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-    v3 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v12);
+    v3 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v12);
     v4 = IUnknown_QueryService(*v3, &stru_180449EB0, &GUID_2e8fcb18_a0ee_41ad_8ef8_77fb3a370ca5, &ppvOut);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v12);
     if ( v4 < 0 )

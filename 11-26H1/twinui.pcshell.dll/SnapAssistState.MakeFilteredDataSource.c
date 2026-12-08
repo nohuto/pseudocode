@@ -31,9 +31,9 @@ volatile signed __int32 *__fastcall SnapAssistState::MakeFilteredDataSource(
   __int64 v9; // [rsp+28h] [rbp-38h] BYREF
   __int64 v10[3]; // [rsp+30h] [rbp-30h] BYREF
   __int64 *v11[3]; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v12; // [rsp+80h] [rbp+20h] BYREF
+  struct IUnknown v12; // [rsp+80h] [rbp+20h] BYREF
   volatile signed __int32 *v13; // [rsp+88h] [rbp+28h] BYREF
-  void (__fastcall ***v14)(__int64 *, void *, __int64 *); // [rsp+98h] [rbp+38h] BYREF
+  void (__fastcall ***v14)(__int64 *, void *, struct IUnknown *); // [rsp+98h] [rbp+38h] BYREF
 
   v13 = a2;
   *(_QWORD *)a2 = 0LL;
@@ -49,7 +49,7 @@ volatile signed __int32 *__fastcall SnapAssistState::MakeFilteredDataSource(
     winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
       (__int64 **)a3,
       &v14);
-    LODWORD(v12) = 0;
+    LODWORD(v12.lpVtbl) = 0;
     winrt::impl::consume_Windows_Internal_ComposableShell_Multitasking_ISwitchItemDataView<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItemDataView>::DefaultEvaluationState(
       (__int64 *)&v14,
       (unsigned int *)&v12);
@@ -62,12 +62,12 @@ volatile signed __int32 *__fastcall SnapAssistState::MakeFilteredDataSource(
     winrt::impl::consume_WindowsUdk_UI_Shell_IViewCoordinator<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::ViewVisibilityChanged(
       (__int64 **)&v14,
       &v9,
-      &v12);
-    if ( v12 )
+      (__int64 *)&v12);
+    if ( v12.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v12);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v12);
     }
-    v12 = 0LL;
+    v12.lpVtbl = 0LL;
     if ( v14 )
     {
       (**v14)(

@@ -118,9 +118,9 @@ __int64 __fastcall NvmeAdapterCreateNvmeController(__int64 a1, __int64 a2, char 
   KeInitializeEvent((PRKEVENT)(Pool + 58), NotificationEvent, 1u);
   KeInitializeEvent((PRKEVENT)(Pool + 64), NotificationEvent, 0);
   KeInitializeTimer((PKTIMER)(Pool + 70));
-  KeInitializeDpc((PRKDPC)(Pool + 86), NvmeAdapterNvmeControllerTimerDpcRoutine, Pool);
+  KeInitializeDpc((PRKDPC)(Pool + 86), (PKDEFERRED_ROUTINE)NvmeAdapterNvmeControllerTimerDpcRoutine, Pool);
   KeInitializeTimer((PKTIMER)(Pool + 102));
-  KeInitializeDpc((PRKDPC)(Pool + 118), NvmeAdapterNvmeControllerTimerDpcRoutine, Pool);
+  KeInitializeDpc((PRKDPC)(Pool + 118), (PKDEFERRED_ROUTINE)NvmeAdapterNvmeControllerTimerDpcRoutine, Pool);
   *((_QWORD *)Pool + 9) = Pool + 16;
   *((_QWORD *)Pool + 8) = Pool + 16;
   *((_QWORD *)Pool + 11) = Pool + 20;

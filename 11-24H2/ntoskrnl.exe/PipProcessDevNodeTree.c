@@ -56,9 +56,9 @@ __int64 __fastcall PipProcessDevNodeTree(
   int v7; // r15d
   char v8; // r12
   int v9; // esi
-  int v10; // edi
+  __int64 v10; // rdi
   char *v11; // r13
-  PVOID *v12; // r14
+  __int64 v12; // r14
   bool v13; // al
   char v14; // al
   __int64 v15; // rcx
@@ -73,7 +73,7 @@ __int64 __fastcall PipProcessDevNodeTree(
   int v24; // esi
   ULONG_PTR v25; // rax
   ULONG_PTR v27; // rax
-  int UnicodeString; // ebx
+  int v28; // ebx
   struct _KTHREAD *CurrentThread; // rax
   _QWORD *v30; // rbx
   int v31; // esi
@@ -96,21 +96,19 @@ __int64 __fastcall PipProcessDevNodeTree(
   int v48; // [rsp+50h] [rbp-39h]
   unsigned int v49; // [rsp+54h] [rbp-35h]
   ULONG_PTR v50; // [rsp+58h] [rbp-31h]
-  PVOID *v51; // [rsp+60h] [rbp-29h]
+  __int64 v51; // [rsp+60h] [rbp-29h]
   unsigned int v52; // [rsp+68h] [rbp-21h]
   UNICODE_STRING DestinationString; // [rsp+70h] [rbp-19h] BYREF
-  char *v54; // [rsp+D8h] [rbp+4Fh]
-  int v55; // [rsp+E0h] [rbp+57h]
+  __int64 v54; // [rsp+D8h] [rbp+4Fh]
 
-  v55 = a2;
-  v54 = (char *)a1;
+  v54 = a1;
   v8 = a7;
   v45 = 0;
   v9 = a4;
-  v51 = (PVOID *)a1;
+  v51 = a1;
   v10 = a2;
   v11 = (char *)a1;
-  v12 = (PVOID *)a1;
+  v12 = a1;
   DestinationString = 0LL;
   if ( a2 && !*(_BYTE *)(a2 + 28) && a4 != 1 && !a7 )
   {
@@ -120,7 +118,7 @@ __int64 __fastcall PipProcessDevNodeTree(
     {
       v11 = (char *)IopRootDeviceNode;
     }
-    v54 = v11;
+    v54 = (__int64)v11;
   }
   LOBYTE(a1) = 0;
   v52 = 0;
@@ -153,7 +151,7 @@ LABEL_9:
     }
     if ( v44 )
     {
-      v42 = PipProcessDevNodeTree((_DWORD)IopRootDeviceNode, v10, a3, v9, 0, 0, 1);
+      v42 = PipProcessDevNodeTree((__int64)IopRootDeviceNode, v10, a3, v9, 0, 0, 1);
       LODWORD(a1) = (unsigned __int8)v49;
       if ( v42 == -1073741106 )
       {
@@ -350,7 +348,7 @@ LABEL_36:
         }
       }
       while ( !PnpDeviceCompletionQueueIsEmpty() );
-      v11 = v54;
+      v11 = (char *)v54;
       v8 = a7;
     }
     if ( started == -1073741106 )
@@ -396,7 +394,7 @@ LABEL_43:
         }
         while ( !PnpDeviceCompletionQueueIsEmpty() );
         v17 = v50;
-        v11 = v54;
+        v11 = (char *)v54;
         v8 = a7;
       }
       v44 = 0;
@@ -487,7 +485,7 @@ LABEL_49:
 LABEL_50:
     v9 = a4;
 LABEL_51:
-    v10 = v55;
+    v10 = a2;
     a1 = v49;
     if ( !v47 )
     {
@@ -496,14 +494,14 @@ LABEL_51:
       {
         if ( !v8 )
         {
-          ObfDereferenceObject(v12[4]);
+          ObfDereferenceObject(*(PVOID *)(v12 + 32));
         }
         return v52;
       }
       goto LABEL_9;
     }
   }
-  v10 = v55;
+  v10 = a2;
 LABEL_75:
   LOBYTE(v49) = 0;
   v45 = 0;
@@ -520,17 +518,17 @@ LABEL_75:
   LOBYTE(v7) = 0;
   v9 = a4;
   v48 = v7;
-  PipProcessDevNodeTree((_DWORD)IopRootDeviceNode, v10, a3, a4, a5, a6, 1);
-  UnicodeString = IopAllocateUnicodeString((__int64)&DestinationString, *((_WORD *)v11 + 20));
-  if ( UnicodeString < 0 )
+  PipProcessDevNodeTree((__int64)IopRootDeviceNode, v10, a3, a4, a5, a6, 1);
+  v28 = IopAllocateUnicodeString(&DestinationString, *((_WORD *)v11 + 20));
+  if ( v28 < 0 )
   {
-    ObfDereferenceObject(v12[4]);
-    return (unsigned int)UnicodeString;
+    ObfDereferenceObject(*(PVOID *)(v12 + 32));
+    return (unsigned int)v28;
   }
   else
   {
     RtlCopyUnicodeString(&DestinationString, (PCUNICODE_STRING)(v11 + 40));
-    ObfDereferenceObject(v12[4]);
+    ObfDereferenceObject(*(PVOID *)(v12 + 32));
     ExReleaseResourceLite(&IopDeviceTreeLock);
     ExReleaseResourceLite(&PiEngineLock);
     KeLeaveCriticalRegion();
@@ -551,9 +549,9 @@ LABEL_75:
       v14 = v43;
       v17 = (ULONG_PTR)v11;
       v50 = (ULONG_PTR)v11;
-      v12 = (PVOID *)v11;
-      v54 = v11;
-      v51 = (PVOID *)v11;
+      v12 = (__int64)v11;
+      v54 = (__int64)v11;
+      v51 = (__int64)v11;
       goto LABEL_51;
     }
     return 3221225473LL;

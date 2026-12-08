@@ -525,8 +525,8 @@ LABEL_67:
             if ( !v135 )
             {
               TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
-                (float *)this + 4 * v38 + 424,
-                X.m128_f32);
+                (_EVENT_DATA_DESCRIPTOR *)this + v38 + 106,
+                (_EVENT_DATA_DESCRIPTOR *)&X);
               v10 = X.m128_f32[3];
               v8 = X.m128_f32[2];
               v11 = X.m128_f32[1];
@@ -543,10 +543,11 @@ LABEL_67:
               *(_QWORD *)v49 = v135;
 LABEL_80:
               X.m128_u64[0] = __PAIR64__(LODWORD(v11), LODWORD(v9));
-              X.m128_u64[1] = __PAIR64__(LODWORD(v10), LODWORD(v8));
+              X.m128_f32[2] = v8;
+              X.m128_f32[3] = v10;
               TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
-                X.m128_f32,
-                (float *)this + 4 * v38 + 392);
+                (_EVENT_DATA_DESCRIPTOR *)&X,
+                (_EVENT_DATA_DESCRIPTOR *)this + v38 + 98);
               v52 = X.m128_f32[2];
               v53 = X.m128_f32[0];
               if ( X.m128_f32[2] <= X.m128_f32[0] )

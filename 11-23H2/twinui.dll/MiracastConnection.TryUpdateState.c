@@ -21,21 +21,21 @@ char __fastcall MiracastConnection::TryUpdateState(__int64 a1, int a2, unsigned 
   __int64 v10; // rcx
   int v12; // [rsp+28h] [rbp-30h]
   int v13; // [rsp+30h] [rbp-28h]
-  int v14; // [rsp+38h] [rbp-20h]
+  unsigned int v14; // [rsp+38h] [rbp-20h]
   _RTL_CRITICAL_SECTION *v15; // [rsp+60h] [rbp+8h] BYREF
   RTL_SRWLOCK *v16; // [rsp+78h] [rbp+20h] BYREF
 
   v3 = (_RTL_CRITICAL_SECTION *)(a1 + 104);
   EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 104));
   v15 = v3;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v14 = a3;
     v13 = a2;
     v12 = *(_DWORD *)(a1 + 144);
-    WPP_SF_qSDDD(*((_QWORD *)WPP_GLOBAL_Control + 12), v7, v8, a1, *(_QWORD *)(a1 + 80), v12, v13, v14);
+    WPP_SF_qSDDD(WPP_GLOBAL_Control[2].Logger, v7, v8, a1, *(_QWORD *)(a1 + 80), v12, v13, v14);
   }
   v9 = MiracastConnection::TryTransitionStateFromMiracastStateUnderLock(a1, a2, a3);
   Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v15);

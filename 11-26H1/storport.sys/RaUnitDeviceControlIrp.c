@@ -255,7 +255,7 @@ __int64 __fastcall RaUnitDeviceControlIrp(__int64 a1, __int64 a2)
         v25 = v54[1];
         v125 = v54[1];
         v123 = *v54;
-        v26 = (const EVENT_DESCRIPTOR *)&EventIOCTL;
+        v26 = &EventIOCTL;
       }
       McTemplateK0pddd_EtwWriteTransfer(v25, v26, &Guid, a2, v123, v125, v127);
     }

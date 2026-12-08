@@ -110,7 +110,7 @@ __int64 __fastcall NtfsWriteUsnCloseRecord(__int64 a1, _IRP *a2)
   }
   if ( !FsContext2 || (FsContext2[1] & 0x2000) == 0 )
   {
-    v10 = NtfsMapUserBuffer((__int64)a2, 16);
+    v10 = NtfsMapUserBuffer(a2, 16);
     *(_DWORD *)(a1 + 4) |= 0x10000u;
     NtfsAcquireFcbWithPaging(a1, *(_QWORD *)(FsContext + 184), FsContext, 0);
     v11 = *(_DWORD *)(FsContext + 512);

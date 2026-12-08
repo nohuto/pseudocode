@@ -42,7 +42,7 @@ unsigned __int64 __fastcall MmCheckProcessShadow(__int64 a1)
   v4 = 0LL;
   _disable();
   AbEntrySummary = v3->AbEntrySummary;
-  if ( v3->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, (__int64)v3)) != 0 )
+  if ( v3->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(a1, v3)) != 0 )
   {
     _BitScanForward(&v6, AbEntrySummary);
     v18 = v6;
@@ -85,7 +85,7 @@ unsigned __int64 __fastcall MmCheckProcessShadow(__int64 a1)
   {
     *(_BYTE *)(v4 + 18) = 1;
   }
-  v10 = MiLockWorkingSetShared((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  v10 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1664));
   v11 = MiCheckProcessShadow((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], 29);
   v12 = (__int64)&Process[1].ActiveProcessors.StaticBitmap[26];
   v13 = v11;

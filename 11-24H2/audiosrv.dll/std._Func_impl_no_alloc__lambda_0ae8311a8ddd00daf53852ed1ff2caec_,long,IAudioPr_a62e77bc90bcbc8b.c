@@ -17,8 +17,8 @@ __int64 std::_Func_impl_no_alloc<_lambda_0ae8311a8ddd00daf53852ed1ff2caec_,long,
   int (__fastcall ***v4)(_QWORD, GUID *, __int64 *); // rcx
   char v5; // bl
   __int64 v7; // [rsp+48h] [rbp+20h] BYREF
-  va_list va; // [rsp+48h] [rbp+20h]
   va_list va1; // [rsp+50h] [rbp+28h] BYREF
+  va_list va; // [rsp+48h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);

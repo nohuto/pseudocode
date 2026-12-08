@@ -10,7 +10,7 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-void __fastcall KiAbEntryFreeAndEnableInterrupts(__int64 a1, ULONG_PTR a2, __int64 a3, int a4, _QWORD *a5)
+void __fastcall KiAbEntryFreeAndEnableInterrupts(__int64 a1, struct _KTHREAD *a2, __int64 a3, int a4, _QWORD *a5)
 {
   __int64 v9; // rbx
   struct _KPRCB *v10; // rcx
@@ -39,7 +39,7 @@ void __fastcall KiAbEntryFreeAndEnableInterrupts(__int64 a1, ULONG_PTR a2, __int
       while ( v17 != v16 );
       if ( (v16 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -52,7 +52,7 @@ void __fastcall KiAbEntryFreeAndEnableInterrupts(__int64 a1, ULONG_PTR a2, __int
   *(_QWORD *)a1 = 0LL;
   if ( a4 )
   {
-    *(_BYTE *)(a2 + 792) |= 1 << *(_BYTE *)(a1 + 16);
+    a2->AbEntrySummary |= 1 << *(_BYTE *)(a1 + 16);
   }
   v10 = KeGetCurrentPrcb();
   v11 = (signed __int32 *)v10->SchedulerAssist;
@@ -68,7 +68,7 @@ void __fastcall KiAbEntryFreeAndEnableInterrupts(__int64 a1, ULONG_PTR a2, __int
     while ( v13 != v12 );
     if ( (v12 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v10);
+      KiRemoveSystemWorkPriorityKick((__int64)v10);
     }
   }
   _enable();

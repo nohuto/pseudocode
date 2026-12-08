@@ -42,7 +42,7 @@ PHYSICAL_ADDRESS *__fastcall HalpDmaAllocateChildAdapterV3(
         char a12,
         ULONG *a13)
 {
-  __int64 *v14; // r13
+  struct _NAMED_PIPE_CREATE_PARAMETERS **v14; // r13
   PHYSICAL_ADDRESS *v15; // rdi
   int SecurityPolicy; // eax
   __int64 v17; // rbx
@@ -55,7 +55,7 @@ PHYSICAL_ADDRESS *__fastcall HalpDmaAllocateChildAdapterV3(
   __int64 *v24; // rax
   int LocalScatterPool; // eax
   ULONG LowPart; // ecx
-  PHYSICAL_ADDRESS *v27; // r12
+  ULONG *v27; // r12
   __int64 *v28; // r15
   PHYSICAL_ADDRESS *v29; // rdx
   int v30; // eax
@@ -63,7 +63,7 @@ PHYSICAL_ADDRESS *__fastcall HalpDmaAllocateChildAdapterV3(
   _DWORD *v32; // rcx
   int DefaultRemappingDomainPolicy; // r14d
   int v34; // esi
-  __int64 *AdapterByDeviceId; // rax
+  struct _NAMED_PIPE_CREATE_PARAMETERS **AdapterByDeviceId; // rax
   unsigned __int64 *v36; // rdi
   __int64 *v37; // rax
   __int64 *v38; // r14
@@ -214,7 +214,7 @@ LABEL_30:
       LowPart = 0;
       BYTE1(v15[43].LowPart) = 1;
     }
-    v27 = v15 + 65;
+    v27 = (ULONG *)&v15[65];
     *a13 = LowPart;
     v15[31].HighPart = a2;
     v15[65].LowPart = 0;
@@ -235,11 +235,11 @@ LABEL_30:
       }
       if ( v30 >= 0 )
       {
-        AdapterByDeviceId = HalpDmaFindAdapterByDeviceId(*v28);
+        AdapterByDeviceId = (struct _NAMED_PIPE_CREATE_PARAMETERS **)HalpDmaFindAdapterByDeviceId(*v28);
         v14 = AdapterByDeviceId;
         if ( AdapterByDeviceId )
         {
-          if ( (struct _NAMED_PIPE_CREATE_PARAMETERS *)AdapterByDeviceId[66] == a11 )
+          if ( AdapterByDeviceId[66] == a11 )
           {
             ObfDereferenceObject(AdapterByDeviceId);
           }
@@ -281,7 +281,7 @@ LABEL_51:
             && DefaultRemappingDomainPolicy == 1
             && (int)guard_dispatch_icall_no_overrides(*v48, 0LL, &v15[68]) >= 0 )
           {
-            v27->LowPart = v19;
+            *v27 = v19;
           }
           else if ( v19 != 2 )
           {
@@ -301,17 +301,17 @@ LABEL_76:
         {
           goto LABEL_83;
         }
-        if ( v27->LowPart )
+        if ( *v27 )
         {
-          if ( v27->LowPart == 2 )
+          if ( *v27 == 2 )
           {
-            v27->LowPart = 0;
+            *v27 = 0;
             goto LABEL_81;
           }
           if ( v34 != 1 )
           {
 LABEL_81:
-            v27->LowPart = 0;
+            *v27 = 0;
             if ( (int)HalJoinDmaDomain((__int64)v15, (__int64 *)0xFFFFFFFFFFFFFFFFLL) < 0 )
             {
               goto LABEL_82;
@@ -334,9 +334,9 @@ LABEL_82:
 LABEL_87:
         if ( v39 )
         {
-          if ( (_InterlockedExchangeAdd64(v14 + 40, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+          if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v14 + 40, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock(v14 + 40);
+            ExfTryToWakePushLock((volatile signed __int64 *)v14 + 40);
           }
           KeAbPostRelease((ULONG_PTR)(v14 + 40));
           ObfDereferenceObject(v14);

@@ -38,7 +38,7 @@ __int64 __fastcall PermissionsUI::Create(const unsigned __int16 **a1, struct IPo
       1u,
       &v12);
   }
-  LoadStringW(&_ImageBase, 0x1591u, Buffer, 128);
+  LoadStringW((HINSTANCE)&_ImageBase, 0x1591u, Buffer, 128);
   v12.Ptr = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v12);
   v7 = CreateSettingsPopup((__int64)Buffer, (__int64)a2, &v12);

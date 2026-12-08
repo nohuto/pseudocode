@@ -20,7 +20,7 @@ void __fastcall CComposition::UpdateExpressions(CComposition *this, __int64 a2, 
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_PROCESS_EXPRESSIONS_Start,
       a3,
       1u,
@@ -28,12 +28,15 @@ void __fastcall CComposition::UpdateExpressions(CComposition *this, __int64 a2, 
   }
   v4 = (CExpressionManager *)*((_QWORD *)this + 108);
   v5 = *((_QWORD *)this + 116);
-  v6 = (__int64 *)(*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 44) + 24LL))(*((_QWORD *)this + 44));
+  v6 = (__int64 *)(*(__int64 (__fastcall **)(_QWORD, __int64, __int64))(**((_QWORD **)this + 44) + 24LL))(
+                    *((_QWORD *)this + 44),
+                    a2,
+                    a3);
   CExpressionManager::UpdateExpressions(v4, *v6, v5);
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_PROCESS_EXPRESSIONS_Stop,
       v7,
       1u,

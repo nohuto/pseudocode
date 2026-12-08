@@ -32,10 +32,10 @@ char __fastcall HUBDESC_Validate20HubDescriptor(unsigned __int8 *a1, __int64 a2,
   __int64 v22; // [rsp+30h] [rbp-68h]
   unsigned int v23; // [rsp+40h] [rbp-58h]
   unsigned int v24; // [rsp+44h] [rbp-54h]
-  void (__fastcall **v25)(_QWORD, __int64); // [rsp+48h] [rbp-50h]
-  _QWORD *v26; // [rsp+48h] [rbp-50h]
-  _QWORD *v27; // [rsp+50h] [rbp-48h]
-  void (__fastcall **v28)(_QWORD, __int64); // [rsp+50h] [rbp-48h]
+  __int64 v25; // [rsp+48h] [rbp-50h]
+  __int64 v26; // [rsp+48h] [rbp-50h]
+  __int64 v27; // [rsp+50h] [rbp-48h]
+  __int64 v28; // [rsp+50h] [rbp-48h]
   unsigned int v30; // [rsp+A8h] [rbp+10h]
 
   v4 = 0;
@@ -68,8 +68,8 @@ char __fastcall HUBDESC_Validate20HubDescriptor(unsigned __int8 *a1, __int64 a2,
     v23 = v13;
     if ( *a1 < v13 )
     {
-      v25 = v10;
-      v27 = v11;
+      v25 = (__int64)v10;
+      v27 = (__int64)v11;
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         LODWORD(v21) = *a1;
@@ -81,40 +81,40 @@ char __fastcall HUBDESC_Validate20HubDescriptor(unsigned __int8 *a1, __int64 a2,
           &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids,
           v21,
           v24 + 7 + ((unsigned int)(v12 + 8) >> 3));
-        v25 = (void (__fastcall **)(_QWORD, __int64))(a3 + 24);
-        v27 = (_QWORD *)(a3 + 40);
+        v25 = a3 + 24;
+        v27 = a3 + 40;
       }
       (*v10)(*v11, 1LL);
       ShouldEnforceWin8ValidationImmutable = HUBDESC_ShouldEnforceWin8ValidationImmutable(a3);
       v13 = v23;
       if ( ShouldEnforceWin8ValidationImmutable )
       {
-        v10 = v25;
+        v10 = (void (__fastcall **)(_QWORD, __int64))v25;
         v4 = 2;
-        v11 = v27;
+        v11 = (_QWORD *)v27;
       }
     }
     v15 = a1;
     if ( *a1 > v13 )
     {
-      v28 = v10;
-      v26 = v11;
+      v28 = (__int64)v10;
+      v26 = (__int64)v11;
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         LODWORD(v22) = v13;
         LODWORD(v21) = *a1;
         WPP_RECORDER_SF_dD(a4, 2u, 5u, 0x137u, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids, v21, v22);
-        v28 = (void (__fastcall **)(_QWORD, __int64))(a3 + 24);
-        v26 = (_QWORD *)(a3 + 40);
+        v28 = a3 + 24;
+        v26 = a3 + 40;
       }
       (*v10)(*v11, 0LL);
       ShouldEnforceWin8ValidationMutable = HUBDESC_ShouldEnforceWin8ValidationMutable(a3);
       v15 = a1;
       if ( ShouldEnforceWin8ValidationMutable )
       {
-        v10 = v28;
+        v10 = (void (__fastcall **)(_QWORD, __int64))v28;
         v4 = 2;
-        v11 = v26;
+        v11 = (_QWORD *)v26;
       }
     }
     if ( v15[1] != 41 )

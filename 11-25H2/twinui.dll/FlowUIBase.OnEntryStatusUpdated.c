@@ -21,39 +21,39 @@ __int64 __fastcall FlowUIBase::OnEntryStatusUpdated(
   const char *v8; // rax
   __int64 v9; // r8
   struct DirectUI::Element *RunningShareTile; // rax
-  __int64 v11; // rbx
+  PVOID Reserved1; // rbx
   __int64 v12; // rdx
   __int64 v13; // rcx
   __int64 v14; // rdi
-  _QWORD v16[3]; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v16; // [rsp+20h] [rbp-18h] BYREF
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     v8 = GuidRepA(a2);
-    WPP_SF_s(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x10u, v9, v8);
+    WPP_SF_s(WPP_GLOBAL_Control[2].Logger, 0x10u, v9, v8);
   }
   RunningShareTile = FlowUIBase::_FindRunningShareTile(this, a2, 0LL);
-  v11 = 0LL;
+  Reserved1 = 0LL;
   if ( RunningShareTile )
   {
     if ( a3 )
     {
       ++*((_DWORD *)this + 100);
     }
-    v16[0] = 0LL;
+    v16.Reserved.Reserved1 = 0LL;
     v14 = element_cast<ProgressTile>((__int64)RunningShareTile);
     if ( !a4 )
     {
       goto LABEL_11;
     }
-    if ( (int)_AllocString<CTCoAllocPolicy>(v13, v12, a4, v16) >= 0 )
+    if ( (int)_AllocString<CTCoAllocPolicy>(v13, v12, a4, &v16) >= 0 )
     {
-      v11 = v16[0];
+      Reserved1 = v16.Reserved.Reserved1;
 LABEL_11:
       CoTaskMemFree(*(LPVOID *)(v14 + 408));
-      *(_QWORD *)(v14 + 408) = v11;
+      *(_QWORD *)(v14 + 408) = Reserved1;
       *(_DWORD *)(v14 + 456) = a3;
       ProgressTile::_SetInfo((ProgressTile *)v14);
     }

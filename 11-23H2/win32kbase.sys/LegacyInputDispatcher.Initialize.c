@@ -42,7 +42,7 @@ __int64 __fastcall LegacyInputDispatcher::Initialize(
   unsigned int v23; // r9d
   struct LegacyDispatcherObject *v24; // r8
   __int64 v25; // r10
-  __int64 v26; // rdx
+  signed __int64 v26; // rdx
   __int64 v27; // rax
   __int64 result; // rax
   _QWORD *v29; // rax

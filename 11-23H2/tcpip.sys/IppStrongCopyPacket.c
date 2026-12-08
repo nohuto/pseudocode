@@ -50,7 +50,7 @@ _QWORD *__fastcall IppStrongCopyPacket(__int64 a1)
   {
     NetioDereferenceNetBufferList(v3, 0LL);
     IppCleanupSendState(v7);
-    IppFreePacket(v7);
+    IppFreePacket((__int64)v7);
     return 0LL;
   }
   IppCopyNetBufferListInfo(v3, v1);

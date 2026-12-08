@@ -58,7 +58,7 @@ void __fastcall NtfsReserveMftRecord(__int64 a1, __int64 a2, __int64 *a3)
   v9 = 0;
   v10 = *(_QWORD *)(a2 + 48);
   *(_QWORD *)&v32.SizeOfBitMap = *(_QWORD *)(v10 + 600);
-  NtfsAcquireExclusiveScbEx(a1, v10, 0LL);
+  NtfsAcquireExclusiveScbEx((_QWORD *)a1, v10, 0);
   v11 = *(_QWORD *)(a2 + 48);
   if ( !*(_BYTE *)(v11 + 712) )
   {
@@ -170,7 +170,7 @@ void __fastcall NtfsReserveMftRecord(__int64 a1, __int64 a2, __int64 *a3)
   UndoNextLsn = NtfsGetUndoNextLsn(a1);
   if ( ClearBits == -1 )
   {
-    ClearBits = NtfsExtendBitmap(a1, v21, *(_QWORD *)(a2 + 48) + 592LL, (__int64)&BitMapHeader, &v25, &Bcb);
+    ClearBits = NtfsExtendBitmap(a1, v21, *(_QWORD *)(a2 + 48) + 592LL, &BitMapHeader, &v25, &Bcb);
     v26 = ClearBits;
   }
   else
@@ -180,7 +180,7 @@ void __fastcall NtfsReserveMftRecord(__int64 a1, __int64 a2, __int64 *a3)
     LODWORD(v32.Buffer) = 0;
     *(_QWORD *)&v32.SizeOfBitMap = 0LL;
     RtlInitializeBitMap(&v32, 0LL, 0);
-    NtfsExtendBitmap(a1, v21, *(_QWORD *)(a2 + 48) + 592LL, (__int64)&v32, &HintIndex, &v23);
+    NtfsExtendBitmap(a1, v21, *(_QWORD *)(a2 + 48) + 592LL, &v32, &HintIndex, &v23);
     if ( v23 )
     {
       CcUnpinData(v23);

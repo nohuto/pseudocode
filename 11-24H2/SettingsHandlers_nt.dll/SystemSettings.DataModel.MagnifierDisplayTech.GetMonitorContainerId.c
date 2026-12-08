@@ -25,7 +25,7 @@ _QWORD *__fastcall SystemSettings::DataModel::MagnifierDisplayTech::GetMonitorCo
   ULONG PropertyBufferSize; // [rsp+44h] [rbp-4Dh] BYREF
   DEVINSTID_W pDeviceID[2]; // [rsp+48h] [rbp-49h] BYREF
   WCHAR *v14; // [rsp+58h] [rbp-39h]
-  const void *v15; // [rsp+60h] [rbp-31h] BYREF
+  _QWORD *v15; // [rsp+60h] [rbp-31h] BYREF
   char *v16; // [rsp+70h] [rbp-21h] BYREF
   BYTE PropertyBuffer[16]; // [rsp+78h] [rbp-19h] BYREF
   OLECHAR sz[40]; // [rsp+88h] [rbp-9h] BYREF
@@ -48,7 +48,7 @@ _QWORD *__fastcall SystemSettings::DataModel::MagnifierDisplayTech::GetMonitorCo
     std::vector<unsigned short>::_Construct_n<unsigned short const *,unsigned short const *>(
       (void **)pDeviceID,
       (v16 - (char *)a2) >> 1,
-      &v15,
+      (const void **)&v15,
       &v16);
     v9[0] = 0;
     if ( pDeviceID[1] == v14 )

@@ -119,6 +119,6 @@ LABEL_9:
            &v19,
            &v18,
            (char *)(a1 + 149),
-           (int *)&pftDueTime,
+           &pftDueTime,
            (char *)(a1 + 148));
 }

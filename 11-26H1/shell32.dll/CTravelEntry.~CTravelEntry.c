@@ -50,7 +50,7 @@ void __fastcall CTravelEntry::~CTravelEntry(CTravelEntry *this)
   {
     CTravelEntry::Release(v6);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 14);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 12);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 14);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 12);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
 }

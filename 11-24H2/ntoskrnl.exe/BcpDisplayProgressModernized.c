@@ -25,13 +25,11 @@ __int64 __fastcall BcpDisplayProgressModernized(unsigned int a1, int a2)
   char v13; // [rsp+58h] [rbp-18h] BYREF
 
   v10 = 0;
-  v4 = 84LL * a2;
+  v4 = 21LL * a2;
   appended = BcpPrintSpaces(
                (__int64 *)qword_140E3EC20,
-               *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 16) + *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 32),
-               *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 32)
-             + *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 16)
-             + *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 24),
+               dword_140E0EFD0[v4 + 4] + dword_140E0EFD0[v4 + 8],
+               dword_140E0EFD0[v4 + 8] + dword_140E0EFD0[v4 + 4] + dword_140E0EFD0[v4 + 6],
                *(&BcpCursor + 1),
                *(_DWORD *)(*(_QWORD *)(qword_140E3EC20 + 24) + 40LL),
                &v10);
@@ -39,7 +37,7 @@ __int64 __fastcall BcpDisplayProgressModernized(unsigned int a1, int a2)
   {
     *(_QWORD *)&Source.Length = 0x80000LL;
     Source.Buffer = (wchar_t *)&v13;
-    BcpConvertProgressToString(a1, (__int64)&Source);
+    BcpConvertProgressToString(a1, &Source);
     v6 = &stru_140E3EB60;
     *(_QWORD *)&Destination.Length = 0LL;
     Destination.MaximumLength = word_140E3EC38;
@@ -65,7 +63,7 @@ __int64 __fastcall BcpDisplayProgressModernized(unsigned int a1, int a2)
           appended = RtlAppendUnicodeStringToString(&Destination, v7);
           if ( appended >= 0 )
           {
-            BcpDisplayCriticalStringCentered(&Destination, *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 8), v8, a2);
+            BcpDisplayCriticalStringCentered(&Destination, dword_140E0EFD0[v4 + 2], v8, a2);
           }
         }
       }

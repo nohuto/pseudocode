@@ -97,7 +97,7 @@ __int64 __fastcall ndisAttachFilterInner(
   char v29; // r12
   struct Rtl::KString *v30; // rax
   void *v31; // rcx
-  unsigned __int16 v32; // bx
+  __int64 v32; // rbx
   _WORD *v33; // rax
   __int64 Watchdog; // rax
   struct NDISWATCHDOG__ *v35; // rcx
@@ -134,8 +134,8 @@ __int64 __fastcall ndisAttachFilterInner(
   _NDIS_IF_BLOCK *IfBlock; // rdx
   _NET_IF_MEDIA_CONNECT_STATE MediaConnectState; // ecx
   void (__stdcall *v68)(PVOID); // r8
-  void (*v69)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int); // r9
-  void (*v70)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int); // r10
+  void *v69; // r9
+  void *v70; // r10
   _NDIS_MEDIUM MediaType; // eax
   const GUID *p_InterfaceGuid; // r9
   const GUID *v73; // r8
@@ -384,8 +384,10 @@ __int64 __fastcall ndisAttachFilterInner(
       FilterAdapterRegistry = -1073741670;
       goto LABEL_70;
     }
-    v32 = v24->DefaultFilterCharacteristics.FriendlyName.Length + 14 + v22->pAdapterInstanceName->Length;
-    v33 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, v32 + 16LL, 'tsDN');
+    v32 = (unsigned __int16)(v24->DefaultFilterCharacteristics.FriendlyName.Length
+                           + 14
+                           + v22->pAdapterInstanceName->Length);
+    v33 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, (unsigned __int16)v32 + 16LL, 'tsDN');
     *(_QWORD *)(v26 + 48) = v33;
     if ( !v33 )
     {
@@ -774,8 +776,8 @@ LABEL_85:
       {
         ndisFilterXStateSetFlag((struct _NDIS_FILTER_BLOCK *)v26, 1);
         v68 = NdisQueryOffloadState;
-        v69 = (void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int))ndisFakeFilterReceiveHandler;
-        v70 = (void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int))ndisFakeFilterSendHandler;
+        v69 = ndisFakeFilterReceiveHandler;
+        v70 = ndisFakeFilterSendHandler;
       }
       *(_QWORD *)(v26 + 624) = v70;
       *(_QWORD *)(v26 + 632) = v69;

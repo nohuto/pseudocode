@@ -24,7 +24,7 @@ void ndisEtwRundownFilterDrivers()
     if ( ndisReferenceRefEx(&v1->Ref.SpinLock, 5u, (enum _NDIS_REFERENCE_STATUS *)&v3) )
     {
       KeReleaseSpinLock(&ndisFilterDriverListLock, v2);
-      ndisEtwWriteFilterDriverRundown((__int64)v1);
+      ndisEtwWriteFilterDriverRundown(v1);
       v2 = KeAcquireSpinLockRaiseToDpc(&ndisFilterDriverListLock);
       ndisDereferenceFilterDriver(v1, 1, 5u);
     }

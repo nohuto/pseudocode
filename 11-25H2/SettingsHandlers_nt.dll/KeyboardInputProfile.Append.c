@@ -13,7 +13,7 @@
 void __fastcall KeyboardInputProfile::Append(struct KeyboardInputProfile *a1, struct KeyboardInputProfile *a2)
 {
   struct KeyboardInputProfile *v3; // rdi
-  _QWORD *v4; // rax
+  struct KeyboardInputProfile **v4; // rax
   int v5; // r9d
 
   v3 = a1;
@@ -52,7 +52,7 @@ LABEL_18:
     {
       *((_WORD *)a2 + 28) = *((_WORD *)v3 + 28) + 1;
     }
-    v4 = (_QWORD *)((char *)v3 + 72);
+    v4 = (struct KeyboardInputProfile **)((char *)v3 + 72);
     v3 = (struct KeyboardInputProfile *)*((_QWORD *)v3 + 9);
     if ( !v3 )
     {

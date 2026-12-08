@@ -81,7 +81,7 @@ unsigned __int8 __fastcall KeFlushMultipleRangeTb(unsigned int a1, unsigned __in
         SchedulerAssist[5] &= v16;
         if ( v17 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -146,7 +146,7 @@ unsigned __int8 __fastcall KeFlushMultipleRangeTb(unsigned int a1, unsigned __in
         v27[5] &= v28;
         if ( v17 )
         {
-          KiRemoveSystemWorkPriorityKick(v26);
+          KiRemoveSystemWorkPriorityKick((__int64)v26);
         }
       }
     }

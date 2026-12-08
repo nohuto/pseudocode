@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall PeoplePaneViewManager::RemovedApplicationView(RTL_SRWLOCK *this, struct IApplicationView *a2)
 {
-  __int64 Ptr; // rsi
+  char *Ptr; // rsi
   PVOID v5; // rdi
   int (__fastcall *v6)(PVOID, struct IApplicationView **); // rbx
   _QWORD *v7; // r8
@@ -33,13 +33,13 @@ __int64 __fastcall PeoplePaneViewManager::RemovedApplicationView(RTL_SRWLOCK *th
                      v11,
                      &v13,
                      (__int64)this);
-  Ptr = (__int64)this[17].Ptr;
-  if ( (PVOID)Ptr != this[18].Ptr )
+  Ptr = (char *)this[17].Ptr;
+  if ( Ptr != this[18].Ptr )
   {
     while ( *(_QWORD *)(*(_QWORD *)Ptr + 32LL) != (_QWORD)v10 )
     {
-      Ptr += 16LL;
-      if ( (PVOID)Ptr == this[18].Ptr )
+      Ptr += 16;
+      if ( Ptr == this[18].Ptr )
       {
         goto LABEL_13;
       }
@@ -63,7 +63,7 @@ __int64 __fastcall PeoplePaneViewManager::RemovedApplicationView(RTL_SRWLOCK *th
       v8 = (_QWORD *)*v8;
     }
     PeoplePaneViewManager::NotifyListeners((__int64)this, 1, (__int64)v8, *(_DWORD *)(*(_QWORD *)Ptr + 40LL));
-    std::vector<std::shared_ptr<PeoplePaneViewInfo>>::erase((__int64)&this[17], &v15, Ptr);
+    std::vector<std::shared_ptr<PeoplePaneViewInfo>>::erase((__int64)&this[17], &v15, (__int64)Ptr);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
   }
 LABEL_13:

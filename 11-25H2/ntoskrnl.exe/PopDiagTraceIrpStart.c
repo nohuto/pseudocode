@@ -12,9 +12,9 @@
  *     RtlInitUnicodeString
  */
 
-void __fastcall PopDiagTraceIrpStart(__int64 a1, __int64 a2)
+void __fastcall PopDiagTraceIrpStart(__int64 a1, IRP *a2)
 {
-  __int64 v2; // rax
+  __int64 StackCount; // rax
   __int64 v3; // rdi
   char v4; // dl
   int v5; // r8d
@@ -29,7 +29,7 @@ void __fastcall PopDiagTraceIrpStart(__int64 a1, __int64 a2)
   __int16 v14; // [rsp+4Ch] [rbp-55h] BYREF
   int v15; // [rsp+50h] [rbp-51h] BYREF
   __int64 v16; // [rsp+58h] [rbp-49h] BYREF
-  __int64 v17; // [rsp+60h] [rbp-41h] BYREF
+  IRP *v17; // [rsp+60h] [rbp-41h] BYREF
   UNICODE_STRING DestinationString; // [rsp+68h] [rbp-39h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+78h] [rbp-29h] BYREF
   int *v20; // [rsp+88h] [rbp-19h]
@@ -45,9 +45,9 @@ void __fastcall PopDiagTraceIrpStart(__int64 a1, __int64 a2)
   int v30; // [rsp+D4h] [rbp+33h]
 
   v17 = a2;
-  v2 = *(char *)(a2 + 66);
+  StackCount = a2->StackCount;
   DestinationString = 0LL;
-  v3 = *(_QWORD *)(a2 + 72 * v2 + 200);
+  v3 = *((_QWORD *)&a2->Tail.CompletionKey + 9 * StackCount + 10);
   v4 = *(_BYTE *)(v3 + 184);
   v12 = v4;
   v5 = *(_DWORD *)(v3 + 188);

@@ -27,7 +27,7 @@ void __fastcall MiUpdatePrefetchPriority(__int64 a1, unsigned __int64 a2, __int6
   unsigned int v11; // r8d
   int v12; // r8d
   struct _LIST_ENTRY *Address; // rax
-  unsigned int v14; // [rsp+60h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v14; // [rsp+60h] [rbp+8h] BYREF
 
   v3 = a3;
   v5 = *(_DWORD *)(a1 + 80) & 7;
@@ -68,7 +68,7 @@ void __fastcall MiUpdatePrefetchPriority(__int64 a1, unsigned __int64 a2, __int6
       MiUnlockVadTree(1, 0x11u);
     }
     v10 = v9 - 0x220000000000LL;
-    v14 = 0;
+    v14.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
     {
       do

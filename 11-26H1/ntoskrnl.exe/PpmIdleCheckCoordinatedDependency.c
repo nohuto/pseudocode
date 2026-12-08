@@ -76,7 +76,7 @@ __int64 __fastcall PpmIdleCheckCoordinatedDependency(
         goto LABEL_24;
       }
       v25 = -1;
-      v15 = PpmIdleCheckCoordinatedStateEligibility(a1, a2, a3, a4, a5, v18, a6, (__int64)&v25, a9, (__int64)&v28);
+      v15 = PpmIdleCheckCoordinatedStateEligibility(a1, a2, a3, a4, a5, v18, a6, &v25, a9, &v28);
       if ( v15 )
       {
 LABEL_6:
@@ -119,8 +119,8 @@ LABEL_6:
               *(_QWORD *)(v16 + 24 * v14 + 16),
               0LL,
               0LL,
-              (__int64)a10,
-              (__int64)&v28);
+              a10,
+              &v28);
       if ( v15 )
       {
         goto LABEL_24;

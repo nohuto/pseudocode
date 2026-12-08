@@ -11,7 +11,7 @@
  *     _guard_dispatch_icall
  */
 
-__int64 __fastcall IppGetExternalScopeId(_DWORD *a1, _WORD *a2)
+__int64 __fastcall IppGetExternalScopeId(_DWORD *a1, IN6_ADDR *a2)
 {
   __int64 v4; // rsi
   int v5; // eax
@@ -19,18 +19,25 @@ __int64 __fastcall IppGetExternalScopeId(_DWORD *a1, _WORD *a2)
   _DWORD *v8; // rax
 
   v4 = *(_QWORD *)(*(_QWORD *)a1 + 40LL);
-  v5 = (*(__int64 (__fastcall **)(_WORD *))(v4 + 168))(a2);
+  v5 = (*(__int64 (__fastcall **)(IN6_ADDR *))(v4 + 168))(a2);
   if ( v5 == 14 )
   {
     return 0LL;
   }
   if ( *(_WORD *)(v4 + 28) == 23 )
   {
-    v7 = !*a2 && !a2[1] && !a2[2] && !a2[3] && !a2[4] && !a2[5] && !a2[6] && a2[7] == 256;
+    v7 = !a2->u.Word[0]
+      && !a2->u.Word[1]
+      && !a2->u.Word[2]
+      && !a2->u.Word[3]
+      && !a2->u.Word[4]
+      && !a2->u.Word[5]
+      && !a2->u.Word[6]
+      && a2->u.Word[7] == 256;
   }
   else
   {
-    v7 = *(_BYTE *)a2 == 127;
+    v7 = a2->u.Byte[0] == 127;
   }
   if ( v7 )
   {

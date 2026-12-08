@@ -204,7 +204,7 @@ LABEL_23:
                 {
                   RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
                 }
-                IopProbeAndLockPages_1((unsigned __int64)Mdl, v22, 0, (__int64)DeviceObject, v24->Header.Type);
+                IopProbeAndLockPages_1((unsigned __int64)Mdl, v22, 0, DeviceObject, v24->Header.Type);
               }
             }
             else

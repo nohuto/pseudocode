@@ -62,49 +62,64 @@ __int64 __fastcall HUBFDO_EvtDevicePrepareHardware(__int64 a1)
   int v30; // r10d
   __int16 v31; // r12
   char v32; // r13
-  int v33; // ecx
-  const char *v34; // r8
-  const char *v35; // rax
-  const char *v36; // rdx
-  int v37; // r11d
-  int v38; // r15d
-  int v39; // r9d
-  int v40; // r10d
-  __int16 v41; // r12
-  char v42; // r13
-  __int64 v43; // rdx
-  PVOID v44; // rax
-  void *v45; // r14
-  __int64 v46; // rax
-  _QWORD *v47; // r8
-  _QWORD *v48; // rdx
-  __int64 v49; // rcx
-  int v50; // eax
+  const EVENT_DESCRIPTOR *v33; // rdx
+  char v34; // al
+  int v35; // ecx
+  const char *v36; // r8
+  const char *v37; // rax
+  const char *v38; // rdx
+  int v39; // r11d
+  int v40; // r15d
+  int v41; // r9d
+  int v42; // r10d
+  __int16 v43; // r12
+  __int64 v44; // rdx
+  PVOID v45; // rax
+  void *v46; // r14
+  __int64 v47; // rax
+  _QWORD *v48; // r8
+  _QWORD *v49; // rdx
+  __int64 v50; // rcx
+  int v51; // eax
   LPGUID MessageGuid; // [rsp+28h] [rbp-120h]
-  __int64 *v53; // [rsp+30h] [rbp-118h]
-  char v54; // [rsp+C8h] [rbp-80h]
-  char v55; // [rsp+C8h] [rbp-80h]
-  char v56; // [rsp+C9h] [rbp-7Fh]
-  int v57; // [rsp+CCh] [rbp-7Ch]
-  int v58; // [rsp+CCh] [rbp-7Ch]
+  __int64 *v54; // [rsp+30h] [rbp-118h]
+  char v55; // [rsp+50h] [rbp-F8h]
+  char v56; // [rsp+58h] [rbp-F0h]
+  char v57; // [rsp+60h] [rbp-E8h]
+  char v58; // [rsp+68h] [rbp-E0h]
+  __int64 v59; // [rsp+70h] [rbp-D8h]
+  int v60; // [rsp+78h] [rbp-D0h]
+  char v61; // [rsp+80h] [rbp-C8h]
+  char v62; // [rsp+88h] [rbp-C0h]
+  char v63; // [rsp+90h] [rbp-B8h]
+  char v64; // [rsp+98h] [rbp-B0h]
+  char v65; // [rsp+A0h] [rbp-A8h]
+  char v66; // [rsp+A8h] [rbp-A0h]
+  const char *v67; // [rsp+B0h] [rbp-98h]
+  const char *v68; // [rsp+B8h] [rbp-90h]
+  const char *v69; // [rsp+C0h] [rbp-88h]
+  char v70; // [rsp+C8h] [rbp-80h]
+  char v71; // [rsp+C9h] [rbp-7Fh]
+  int v72; // [rsp+CCh] [rbp-7Ch]
+  int v73; // [rsp+CCh] [rbp-7Ch]
   int AcpiPortAttributes; // [rsp+D0h] [rbp-78h]
-  char v60; // [rsp+D4h] [rbp-74h]
-  char v61; // [rsp+D8h] [rbp-70h]
-  char v62; // [rsp+DCh] [rbp-6Ch]
-  char v63; // [rsp+E0h] [rbp-68h]
-  char v64; // [rsp+E4h] [rbp-64h]
-  char v65; // [rsp+E8h] [rbp-60h]
-  char v66; // [rsp+ECh] [rbp-5Ch]
-  char v67; // [rsp+F0h] [rbp-58h]
-  __int64 v68; // [rsp+F8h] [rbp-50h] BYREF
+  bool v75; // [rsp+D4h] [rbp-74h]
+  bool v76; // [rsp+D8h] [rbp-70h]
+  bool v77; // [rsp+DCh] [rbp-6Ch]
+  bool v78; // [rsp+E0h] [rbp-68h]
+  bool v79; // [rsp+E4h] [rbp-64h]
+  bool v80; // [rsp+E8h] [rbp-60h]
+  bool v81; // [rsp+ECh] [rbp-5Ch]
+  bool v82; // [rsp+F0h] [rbp-58h]
+  __int64 v83; // [rsp+F8h] [rbp-50h] BYREF
   UNICODE_STRING DestinationString; // [rsp+100h] [rbp-48h] BYREF
   UNICODE_STRING SourceString; // [rsp+110h] [rbp-38h] BYREF
-  __int64 v71; // [rsp+120h] [rbp-28h]
-  char v72; // [rsp+170h] [rbp+28h]
-  char v73; // [rsp+170h] [rbp+28h]
+  __int64 v86; // [rsp+120h] [rbp-28h]
+  char v87; // [rsp+170h] [rbp+28h]
+  char v88; // [rsp+170h] [rbp+28h]
 
   SourceString = 0LL;
-  v68 = 0LL;
+  v83 = 0LL;
   v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01015 + 1616))(
          WdfDriverGlobals,
          a1,
@@ -116,7 +131,7 @@ __int64 __fastcall HUBFDO_EvtDevicePrepareHardware(__int64 a1)
   }
   HUBREG_QueryValuesInHubHardwareKey(v4);
   HUBREG_ReadUsb4HostNameStringFromDeviceHardwareKey(v4);
-  v53 = &v68;
+  v54 = &v83;
   HIDWORD(MessageGuid) = 0;
   v5 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64))(WdfFunctions_01015 + 656))(
          WdfDriverGlobals,
@@ -126,8 +141,8 @@ __int64 __fastcall HUBFDO_EvtDevicePrepareHardware(__int64 a1)
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      LODWORD(v53) = v5;
-      WPP_RECORDER_SF_d(*(PVOID *)(v4 + 2536), 2u, 3u, 0x29u, &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids, v53);
+      LODWORD(v54) = v5;
+      WPP_RECORDER_SF_d(*(PVOID *)(v4 + 2536), 2u, 3u, 0x29u, &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids, v54);
     }
   }
   else
@@ -135,14 +150,14 @@ __int64 __fastcall HUBFDO_EvtDevicePrepareHardware(__int64 a1)
     DestinationString = 0LL;
     v6 = (const WCHAR *)(*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD))(WdfFunctions_01015 + 1552))(
                           WdfDriverGlobals,
-                          v68,
+                          v83,
                           0LL);
     RtlInitUnicodeString(&DestinationString, v6);
     if ( RtlEqualUnicodeString(&DestinationString, &g_SystemContainerId, 1u) )
     {
       *(_DWORD *)(v4 + 44) |= 0x100u;
     }
-    (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 1664))(WdfDriverGlobals, v68);
+    (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 1664))(WdfDriverGlobals, v83);
   }
   if ( *(_BYTE *)(v4 + 240) )
   {
@@ -214,8 +229,8 @@ LABEL_22:
     v12 = HUBFDO_AssignUsb4PortMappingProperty(v4);
     if ( v12 < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      LODWORD(v53) = v12;
-      WPP_RECORDER_SF_d(*(PVOID *)(v4 + 2536), 2u, 3u, 0x2Du, &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids, v53);
+      LODWORD(v54) = v12;
+      WPP_RECORDER_SF_d(*(PVOID *)(v4 + 2536), 2u, 3u, 0x2Du, &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids, v54);
     }
     WMI_RegisterHub(a1);
     if ( (*(unsigned __int8 (__fastcall **)(_QWORD))(v4 + 560))(*(_QWORD *)(v4 + 248)) )
@@ -233,14 +248,14 @@ LABEL_22:
             FirmwareUpdateDevice = FWUPDATE_CreateFirmwareUpdateDevice(v4);
             if ( FirmwareUpdateDevice < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
             {
-              LODWORD(v53) = FirmwareUpdateDevice;
+              LODWORD(v54) = FirmwareUpdateDevice;
               WPP_RECORDER_SF_d(
                 *(PVOID *)(v4 + 2536),
                 2u,
                 2u,
                 0x2Eu,
                 &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids,
-                v53);
+                v54);
             }
           }
         }
@@ -256,7 +271,7 @@ LABEL_42:
           WdfDriverGlobals,
           WdfDriverGlobals->Driver,
           off_14006D1E8);
-  v71 = v14;
+  v86 = v14;
   (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD, _QWORD))(WdfFunctions_01015 + 2504))(
     WdfDriverGlobals,
     *(_QWORD *)(v14 + 32),
@@ -342,94 +357,86 @@ LABEL_42:
         v21 = 0;
 LABEL_62:
         v22 = *(_DWORD *)(v18 + 1256);
-        v56 = v21;
+        v71 = v21;
         if ( v22 == 3000 )
         {
           if ( (Microsoft_Windows_USB_USBHUB3EnableBits & 2) == 0 )
           {
             goto LABEL_91;
           }
-          v33 = *(_DWORD *)(v4 + 168);
-          if ( v33 == 2 )
+          v35 = *(_DWORD *)(v4 + 168);
+          if ( v35 == 2 )
           {
-            v34 = (const char *)(v4 + 176);
-            v35 = (const char *)(v4 + 181);
-            v36 = (const char *)(v4 + 186);
+            v36 = (const char *)(v4 + 176);
+            v37 = (const char *)(v4 + 181);
+            v38 = (const char *)(v4 + 186);
             goto LABEL_80;
           }
+          v38 = 0LL;
+          v37 = 0LL;
           v36 = 0LL;
-          v35 = 0LL;
-          v34 = 0LL;
-          if ( v33 == 1 )
+          if ( v35 == 1 )
           {
-            v39 = *(_DWORD *)(v4 + 192);
-            v40 = *(_DWORD *)(v4 + 196);
-            v37 = *(_DWORD *)(v4 + 176);
-            v38 = *(_DWORD *)(v4 + 180);
-            v41 = *(_WORD *)(v4 + 184);
-            v58 = *(_DWORD *)(v4 + 188);
+            v41 = *(_DWORD *)(v4 + 192);
+            v42 = *(_DWORD *)(v4 + 196);
+            v39 = *(_DWORD *)(v4 + 176);
+            v40 = *(_DWORD *)(v4 + 180);
+            v43 = *(_WORD *)(v4 + 184);
+            v73 = *(_DWORD *)(v4 + 188);
           }
           else
           {
 LABEL_80:
-            LOBYTE(v37) = -1;
-            LOBYTE(v58) = 0;
-            LOBYTE(v38) = -1;
-            LOBYTE(v39) = 0;
-            LOBYTE(v40) = 0;
+            LOBYTE(v39) = -1;
+            LOBYTE(v73) = 0;
+            LOBYTE(v40) = -1;
             LOBYTE(v41) = 0;
+            LOBYTE(v42) = 0;
+            LOBYTE(v43) = 0;
           }
           if ( v21 )
           {
-            v73 = *(_BYTE *)(v18 + 1344) & 3;
-            v64 = (*(_DWORD *)(v18 + 1344) & 8) != 0;
-            v55 = 1;
-            v65 = (*(_DWORD *)(v18 + 1344) & 0x20) != 0;
-            v66 = (*(_DWORD *)(v18 + 1344) & 4) != 0;
-            v67 = (*(_DWORD *)(v18 + 1344) & 0x10) != 0;
+            v88 = *(_BYTE *)(v18 + 1344) & 3;
+            v79 = (*(_DWORD *)(v18 + 1344) & 8) != 0;
+            v70 = 1;
+            v80 = (*(_DWORD *)(v18 + 1344) & 0x20) != 0;
+            v81 = (*(_DWORD *)(v18 + 1344) & 4) != 0;
+            v82 = (*(_DWORD *)(v18 + 1344) & 0x10) != 0;
           }
           else
           {
-            v73 = 0;
-            v64 = 0;
-            v65 = 0;
-            v66 = 0;
-            v67 = 0;
-            v55 = 0;
+            v88 = 0;
+            v79 = 0;
+            v80 = 0;
+            v81 = 0;
+            v82 = 0;
+            v70 = 0;
           }
           if ( v20 )
           {
-            v42 = *(_BYTE *)(v18 + 1341);
+            v32 = *(_BYTE *)(v18 + 1341);
           }
           else
           {
-            v42 = 0;
+            v32 = 0;
           }
-          McTemplateK0pquuuuuuuuxqqqqqqqsss_EtwWriteTransfer(
-            *(unsigned __int16 *)(v18 + 200),
-            &USBHUB3_ETW_EVENT_HUB_PREPARE_HARDWARE_20_PORT_V2,
-            0LL,
-            *(_QWORD *)(v4 + 248),
-            *(_WORD *)(v18 + 200),
-            v20,
-            v42,
-            v55,
-            v67,
-            v66,
-            v65,
-            v64,
-            v73,
-            *(_QWORD *)(v18 + 1416),
-            *(_DWORD *)(v4 + 168),
-            v58,
-            v39,
-            v40,
-            v37,
-            v38,
-            v41,
-            v34,
-            v35,
-            v36);
+          v69 = v38;
+          v33 = &USBHUB3_ETW_EVENT_HUB_PREPARE_HARDWARE_20_PORT_V2;
+          v68 = v37;
+          v67 = v36;
+          v66 = v43;
+          v65 = v40;
+          v64 = v39;
+          v63 = v42;
+          v62 = v41;
+          v61 = v73;
+          v60 = *(_DWORD *)(v4 + 168);
+          v59 = *(_QWORD *)(v18 + 1416);
+          v58 = v88;
+          v57 = v79;
+          v56 = v80;
+          v55 = v81;
+          v34 = v82;
           goto LABEL_90;
         }
         if ( v22 != 5000 || (Microsoft_Windows_USB_USBHUB3EnableBits & 2) == 0 )
@@ -455,12 +462,12 @@ LABEL_80:
             v27 = *(_DWORD *)(v4 + 176);
             v28 = *(_DWORD *)(v4 + 180);
             v31 = *(_WORD *)(v4 + 184);
-            v57 = *(_DWORD *)(v4 + 188);
+            v72 = *(_DWORD *)(v4 + 188);
             goto LABEL_68;
           }
         }
         LOBYTE(v27) = -1;
-        LOBYTE(v57) = 0;
+        LOBYTE(v72) = 0;
         LOBYTE(v28) = -1;
         LOBYTE(v29) = 0;
         LOBYTE(v30) = 0;
@@ -468,21 +475,21 @@ LABEL_80:
 LABEL_68:
         if ( v21 )
         {
-          v72 = *(_BYTE *)(v18 + 1344) & 3;
-          v60 = (*(_DWORD *)(v18 + 1344) & 8) != 0;
-          v54 = 1;
-          v61 = (*(_DWORD *)(v18 + 1344) & 0x20) != 0;
-          v62 = (*(_DWORD *)(v18 + 1344) & 4) != 0;
-          v63 = (*(_DWORD *)(v18 + 1344) & 0x10) != 0;
+          v87 = *(_BYTE *)(v18 + 1344) & 3;
+          v75 = (*(_DWORD *)(v18 + 1344) & 8) != 0;
+          v70 = 1;
+          v76 = (*(_DWORD *)(v18 + 1344) & 0x20) != 0;
+          v77 = (*(_DWORD *)(v18 + 1344) & 4) != 0;
+          v78 = (*(_DWORD *)(v18 + 1344) & 0x10) != 0;
         }
         else
         {
-          v72 = 0;
-          v60 = 0;
-          v61 = 0;
-          v62 = 0;
-          v63 = 0;
-          v54 = 0;
+          v87 = 0;
+          v75 = 0;
+          v76 = 0;
+          v77 = 0;
+          v78 = 0;
+          v70 = 0;
         }
         if ( v20 )
         {
@@ -492,37 +499,54 @@ LABEL_68:
         {
           v32 = 0;
         }
+        v69 = v26;
+        v33 = &USBHUB3_ETW_EVENT_HUB_PREPARE_HARDWARE_30_PORT_V2;
+        v68 = v25;
+        v67 = v24;
+        v66 = v31;
+        v65 = v28;
+        v64 = v27;
+        v63 = v30;
+        v62 = v29;
+        v61 = v72;
+        v60 = *(_DWORD *)(v4 + 168);
+        v59 = *(_QWORD *)(v18 + 1416);
+        v58 = v87;
+        v57 = v75;
+        v56 = v76;
+        v55 = v77;
+        v34 = v78;
+LABEL_90:
         McTemplateK0pquuuuuuuuxqqqqqqqsss_EtwWriteTransfer(
           *(unsigned __int16 *)(v18 + 200),
-          &USBHUB3_ETW_EVENT_HUB_PREPARE_HARDWARE_30_PORT_V2,
+          v33,
           0LL,
           *(_QWORD *)(v4 + 248),
           *(_WORD *)(v18 + 200),
           v20,
           v32,
-          v54,
-          v63,
-          v62,
-          v61,
-          v60,
-          v72,
-          *(_QWORD *)(v18 + 1416),
-          *(_DWORD *)(v4 + 168),
+          v70,
+          v34,
+          v55,
+          v56,
           v57,
-          v29,
-          v30,
-          v27,
-          v28,
-          v31,
-          v24,
-          v25,
-          v26);
-LABEL_90:
+          v58,
+          v59,
+          v60,
+          v61,
+          v62,
+          v63,
+          v64,
+          v65,
+          v66,
+          v67,
+          v68,
+          v69);
         v16 = v4 + 2376;
 LABEL_91:
         if ( v20 && (Microsoft_Windows_USB_USBHUB3EnableBits & 2) != 0 )
         {
-          LOBYTE(v53) = v56;
+          LOBYTE(v54) = v71;
           LODWORD(MessageGuid) = *(unsigned __int16 *)(v18 + 200);
           McTemplateK0pqun_EtwWriteTransfer(
             *(unsigned __int16 *)(v18 + 200),
@@ -530,7 +554,7 @@ LABEL_91:
             0LL,
             *(_QWORD *)(v4 + 248),
             MessageGuid,
-            v53);
+            v54);
         }
         if ( (*(_DWORD *)(v18 + 204) & 4) != 0 && (Microsoft_Windows_USB_USBHUB3EnableBits & 2) != 0 )
         {
@@ -544,17 +568,17 @@ LABEL_91:
         }
         if ( (*(_DWORD *)(v18 + 204) & 0x800) != 0 )
         {
-          v43 = *(_QWORD *)(v18 + 1464);
+          v44 = *(_QWORD *)(v18 + 1464);
           DestinationString = 0LL;
           (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, UNICODE_STRING *))(WdfFunctions_01015 + 2472))(
             WdfDriverGlobals,
-            v43,
+            v44,
             &DestinationString);
-          v44 = ExAllocatePool2(POOL_FLAG_NON_PAGED, DestinationString.Length + 2LL, 'd3HU');
-          v45 = v44;
-          if ( v44 )
+          v45 = ExAllocatePool2(POOL_FLAG_NON_PAGED, DestinationString.Length + 2LL, 'd3HU');
+          v46 = v45;
+          if ( v45 )
           {
-            memmove(v44, DestinationString.Buffer, DestinationString.Length);
+            memmove(v45, DestinationString.Buffer, DestinationString.Length);
             if ( (Microsoft_Windows_USB_USBHUB3EnableBits & 1) != 0 )
             {
               LODWORD(MessageGuid) = *(unsigned __int16 *)(v18 + 200);
@@ -564,49 +588,49 @@ LABEL_91:
                 0LL,
                 *(_QWORD *)(v4 + 248),
                 MessageGuid,
-                v45);
+                v46);
             }
-            ExFreePoolWithTag(v45, 'd3HU');
+            ExFreePoolWithTag(v46, 'd3HU');
           }
         }
-        v46 = *(_QWORD *)(v18 + 248);
-        v18 = v46 - 248;
-        if ( v16 == v46 )
+        v47 = *(_QWORD *)(v18 + 248);
+        v18 = v47 - 248;
+        if ( v16 == v47 )
         {
           v10 = AcpiPortAttributes;
-          v14 = v71;
+          v14 = v86;
           break;
         }
       }
     }
   }
-  v47 = *(_QWORD **)(v14 + 24);
-  v48 = (_QWORD *)(v4 + 2448);
-  if ( *v47 != v14 + 16 )
+  v48 = *(_QWORD **)(v14 + 24);
+  v49 = (_QWORD *)(v4 + 2448);
+  if ( *v48 != v14 + 16 )
   {
     __fastfail(3u);
   }
-  *v48 = v14 + 16;
-  *(_QWORD *)(v4 + 2456) = v47;
-  *v47 = v48;
-  *(_QWORD *)(v14 + 24) = v48;
+  *v49 = v14 + 16;
+  *(_QWORD *)(v4 + 2456) = v48;
+  *v48 = v49;
+  *(_QWORD *)(v14 + 24) = v49;
   (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD))(WdfFunctions_01015 + 2512))(
     WdfDriverGlobals,
     *(_QWORD *)(v14 + 32));
   if ( v10 >= 0 )
   {
-    v50 = HUBFDO_RegisterSleepstudyBlockerReasons(*(_QWORD *)(v4 + 24), v4);
-    if ( v50 < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    v51 = HUBFDO_RegisterSleepstudyBlockerReasons(*(_QWORD *)(v4 + 24), v4);
+    if ( v51 < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      LODWORD(v53) = v50;
-      WPP_RECORDER_SF_d(*(PVOID *)(v4 + 2536), 2u, 2u, 0x2Fu, &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids, v53);
+      LODWORD(v54) = v51;
+      WPP_RECORDER_SF_d(*(PVOID *)(v4 + 2536), 2u, 2u, 0x2Fu, &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids, v54);
     }
   }
   if ( (Microsoft_Windows_USB_USBHUB3EnableBits & 2) != 0 )
   {
     LODWORD(MessageGuid) = v10;
     McTemplateK0pq_EtwWriteTransfer(
-      v49,
+      v50,
       &USBHUB3_ETW_EVENT_HUB_PREPARE_HARDWARE_COMPLETE,
       0LL,
       *(_QWORD *)(v4 + 248),
@@ -614,8 +638,8 @@ LABEL_91:
   }
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    LODWORD(v53) = *(_DWORD *)(v4 + 40);
-    WPP_RECORDER_SF_d(*(PVOID *)(v4 + 2536), 2u, 3u, 0x30u, &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids, v53);
+    LODWORD(v54) = *(_DWORD *)(v4 + 40);
+    WPP_RECORDER_SF_d(*(PVOID *)(v4 + 2536), 2u, 3u, 0x30u, &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids, v54);
   }
   return (unsigned int)v10;
 }

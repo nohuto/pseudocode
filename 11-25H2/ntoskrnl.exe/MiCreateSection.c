@@ -81,7 +81,7 @@ LABEL_6:
           else
           {
             *a1 = v20;
-            if ( (DWORD1(PerfGlobalGroupMask) & 0x400001) != 0 && !*(_QWORD *)(v19 + 64) )
+            if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x400001) != 0 && !*(_QWORD *)(v19 + 64) )
             {
               MiLogSectionObjectEvent((__int64)v20, 1LL);
             }

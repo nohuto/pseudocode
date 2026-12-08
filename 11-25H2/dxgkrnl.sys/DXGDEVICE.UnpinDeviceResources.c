@@ -13,7 +13,7 @@
 
 void __fastcall DXGDEVICE::UnpinDeviceResources(struct _KTHREAD **this)
 {
-  DXGPUSHLOCK *v1; // rbx
+  struct _KTHREAD **v1; // rbx
   __int64 v3; // rdx
   __int64 v4; // r8
   struct _KTHREAD *i; // rdi
@@ -21,7 +21,7 @@ void __fastcall DXGDEVICE::UnpinDeviceResources(struct _KTHREAD **this)
   __int64 v7; // rcx
   _BYTE v8[16]; // [rsp+50h] [rbp-18h] BYREF
 
-  v1 = (DXGPUSHLOCK *)(this + 30);
+  v1 = this + 30;
   if ( this != (struct _KTHREAD **)-240LL && this[31] == KeGetCurrentThread() )
   {
     WdLogSingleEntry0(1LL);
@@ -40,10 +40,10 @@ void __fastcall DXGDEVICE::UnpinDeviceResources(struct _KTHREAD **this)
   KeEnterCriticalRegion();
   if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v1, 0) )
   {
-    DXGPUSHLOCK::LogEvent(v1, v3, v4);
+    DXGPUSHLOCK::LogEvent((DXGPUSHLOCK *)v1, v3, v4);
     ExAcquirePushLockExclusiveEx((PULONG_PTR)v1, 0);
   }
-  *((_QWORD *)v1 + 1) = KeGetCurrentThread();
+  v1[1] = KeGetCurrentThread();
   for ( i = this[7]; i; i = (struct _KTHREAD *)*((_QWORD *)i + 5) )
   {
     v7 = *((_QWORD *)this[2] + 2);
@@ -71,7 +71,7 @@ void __fastcall DXGDEVICE::UnpinDeviceResources(struct _KTHREAD **this)
     }
     DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v8);
   }
-  *((_QWORD *)v1 + 1) = 0LL;
+  v1[1] = 0LL;
   ExReleasePushLockExclusiveEx((PULONG_PTR)v1, 0);
   KeLeaveCriticalRegion();
 }

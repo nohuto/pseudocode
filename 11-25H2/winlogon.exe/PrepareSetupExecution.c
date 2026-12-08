@@ -36,12 +36,12 @@ void __fastcall PrepareSetupExecution(LPBYTE lpData, __int64 a2, unsigned int *a
   }
   SetupCommandLine = GetSetupCommandLine(v5, lpData, 0x400u, a3);
   if ( SetupCommandLine
-    && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     WPP_SF_d(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x16u,
       (__int64)&WPP_bfc59072de923c5882e3e7322dd6de84_Traceguids,
       SetupCommandLine);

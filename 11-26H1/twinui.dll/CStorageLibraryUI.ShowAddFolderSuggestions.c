@@ -194,7 +194,7 @@ LABEL_56:
     v67 = *(_OWORD *)&v84.Reserved.Reserved1;
     v84.Reserved.Reserved1 = v9;
     v20 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(
-            (__int64)&sourceString,
+            &sourceString,
             &v84,
             &v67);
     Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ModalExperience::IModalWindowExperienceManager *,Windows::Internal::Shell::ModalExperience::IModalExperienceEventArgs *>,_lambda_c32e551f784b1f43054f6a980ee0d325_>(
@@ -273,7 +273,7 @@ LABEL_54:
               v84.Reserved.Reserved1 = 0LL;
               v66[0] = 0;
               if ( !Windows::Internal::ResourceString::FindAndSize(
-                      &_ImageBase,
+                      (HINSTANCE)&_ImageBase,
                       0x3E3u,
                       v32,
                       (const unsigned __int16 **)&v84,
@@ -281,7 +281,7 @@ LABEL_54:
                 || (v16 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                             &sourceString.Reserved.Reserved1,
                             (__int64)v84.Reserved.Reserved1,
-                            v66[0]),
+                            (IRawElementProviderSimple *)v66[0]),
                     v16 < 0) )
               {
                 wil::details::in1diag3::Return_Hr(

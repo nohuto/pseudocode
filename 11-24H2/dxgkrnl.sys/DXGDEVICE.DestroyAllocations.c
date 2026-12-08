@@ -124,7 +124,7 @@ void __fastcall DXGDEVICE::DestroyAllocations(
   __int64 v74; // rax
   __int64 v75; // rbx
   __int64 v76; // rdi
-  char v77; // si
+  __int64 v77; // rsi
   __int64 ProcessID; // rax
   __int64 v79; // rcx
   __int64 v80; // r8
@@ -177,7 +177,7 @@ void __fastcall DXGDEVICE::DestroyAllocations(
   __int64 v127; // [rsp+188h] [rbp+8h]
   char v128; // [rsp+190h] [rbp+10h]
   _BYTE v129[16]; // [rsp+198h] [rbp+18h] BYREF
-  _BYTE v130[16]; // [rsp+1A8h] [rbp+28h] BYREF
+  char v130[16]; // [rsp+1A8h] [rbp+28h] BYREF
   char v131[8]; // [rsp+1B8h] [rbp+38h] BYREF
   _KAPC_STATE ApcState; // [rsp+1C0h] [rbp+40h] BYREF
   _BYTE v133[128]; // [rsp+1F0h] [rbp+70h] BYREF

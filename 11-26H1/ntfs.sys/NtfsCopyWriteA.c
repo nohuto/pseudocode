@@ -286,7 +286,7 @@ LABEL_58:
       {
         goto LABEL_23;
       }
-      NtfsUpdateFileTimestampsForModification((__int64)FileObject, FsContext[23].QuadPart, (__int64)FsContext2);
+      NtfsUpdateFileTimestampsForModification(FileObject, FsContext[23].QuadPart, (__int64)FsContext2);
       FileObject->CurrentByteOffset.QuadPart = FileOffseta.QuadPart + Lengtha;
       if ( !v35 )
       {

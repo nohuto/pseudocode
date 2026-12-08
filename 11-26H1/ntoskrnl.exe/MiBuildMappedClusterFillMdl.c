@@ -29,7 +29,7 @@ void __fastcall MiBuildMappedClusterFillMdl(__int64 *a1)
   unsigned __int64 v14; // rax
   __int64 v15; // rcx
   __int16 v16; // [rsp+60h] [rbp+8h]
-  unsigned int v17; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v17; // [rsp+68h] [rbp+10h] BYREF
 
   v2 = a1[1];
   v3 = (__int64 *)(a1[2] + (a1[9] & 0xFFF));
@@ -59,7 +59,7 @@ LABEL_18:
     }
     v8 = ((v7 & (unsigned __int64)qword_140E2DB08) >> 12) & 0xFFFFFFFFFFLL;
     v9 = 48 * v8 - 0x220000000000LL;
-    v17 = 0;
+    v17.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
     {
       do

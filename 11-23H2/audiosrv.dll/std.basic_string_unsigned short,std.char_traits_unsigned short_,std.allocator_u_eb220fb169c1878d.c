@@ -17,13 +17,13 @@
 void **__fastcall std::wstring::assign(void **a1, void *Src, unsigned __int64 a3)
 {
   unsigned __int64 v3; // rsi
-  __int64 v7; // rbx
+  unsigned __int64 v7; // rbx
   __int64 v8; // rdx
   __int64 v9; // rcx
   _WORD *v10; // rax
   _WORD *v11; // rbp
   char *v13; // rbp
-  __int64 v14; // rbx
+  unsigned __int64 v14; // rbx
 
   v3 = (unsigned __int64)a1[3];
   if ( a3 <= v3 )
@@ -57,7 +57,7 @@ void **__fastcall std::wstring::assign(void **a1, void *Src, unsigned __int64 a3
         v7 = a3 | 7;
       }
       v9 = v7 + 1;
-      if ( (unsigned __int64)(v7 + 1) > 0x7FFFFFFFFFFFFFFFLL )
+      if ( v7 + 1 > 0x7FFFFFFFFFFFFFFFLL )
       {
         std::_Throw_bad_array_new_length();
       }

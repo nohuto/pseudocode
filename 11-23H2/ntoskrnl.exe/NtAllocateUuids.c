@@ -93,7 +93,7 @@ LABEL_14:
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpUuidLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpUuidLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
     KeLeaveCriticalRegionThread((__int64)v12);
@@ -106,7 +106,7 @@ LABEL_14:
     v17 = _InterlockedExchangeAdd64((volatile signed __int64 *)&ExpUuidLock, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v17 & 2) != 0 && (v17 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpUuidLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
     KeLeaveCriticalRegionThread((__int64)v12);

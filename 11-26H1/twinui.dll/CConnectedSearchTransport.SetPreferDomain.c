@@ -29,7 +29,7 @@ __int64 __fastcall CConnectedSearchTransport::SetPreferDomain(RTL_SRWLOCK *this,
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            &this[15].Ptr,
            (__int64)a2,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v7 = 8LL;
     v4 = v5;
     if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
@@ -47,7 +47,7 @@ __int64 __fastcall CConnectedSearchTransport::SetPreferDomain(RTL_SRWLOCK *this,
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
         &v9[13].Ptr,
         (__int64)a2,
-        0xFFFFFFFFFFFFFFFFuLL);
+        (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v11);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v12);
       v9 += 25;

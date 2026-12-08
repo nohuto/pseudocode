@@ -113,8 +113,8 @@ __int64 __fastcall ObInsertObjectEx(
   POBJECT_TYPE v12; // rsi
   __int64 v13; // rcx
   char PreviousMode; // r15
-  _QWORD *v15; // rdx
-  int v16; // ecx
+  unsigned __int64 *v15; // rdx
+  unsigned int v16; // ecx
   unsigned int Handle; // edi
   void *v18; // rcx
   struct _KPRCB *CurrentPrcb; // rdx
@@ -123,17 +123,17 @@ __int64 __fastcall ObInsertObjectEx(
   _QWORD *v23; // rax
   ULONG_PTR v24; // rax
   void *v25; // rax
-  __int64 v26; // rdx
+  PSECURITY_DESCRIPTOR v26; // rdx
   int v27; // r15d
   int v28; // eax
   void *v29; // rcx
-  _QWORD *v30; // rdx
+  unsigned __int64 *v30; // rdx
   int v31; // ecx
   __int64 v32; // rax
   void *v33; // rcx
   struct _KPRCB *v34; // rdx
   _GENERAL_LOOKASIDE *v35; // rcx
-  unsigned __int64 v36; // r8
+  PACCESS_TOKEN v36; // r8
   _KPROCESS *Process; // rdx
   signed __int64 ActiveProcessors; // rax
   signed __int64 v39; // rtt
@@ -150,36 +150,33 @@ __int64 __fastcall ObInsertObjectEx(
   _QWORD *ClientToken; // rax
   _QWORD *v51; // rax
   ULONG Index[2]; // [rsp+20h] [rbp-E0h]
-  ULONG Indexa[2]; // [rsp+20h] [rbp-E0h]
-  __int64 v54; // [rsp+28h] [rbp-D8h]
-  int v55; // [rsp+30h] [rbp-D0h]
-  __int64 v56; // [rsp+40h] [rbp-C0h]
-  char v57; // [rsp+60h] [rbp-A0h]
-  int v58; // [rsp+64h] [rbp-9Ch] BYREF
-  PVOID v59; // [rsp+68h] [rbp-98h]
-  int v60; // [rsp+70h] [rbp-90h]
+  __int64 v53; // [rsp+40h] [rbp-C0h]
+  char v54; // [rsp+60h] [rbp-A0h]
+  int v55; // [rsp+64h] [rbp-9Ch] BYREF
+  PVOID v56; // [rsp+68h] [rbp-98h]
+  int v57; // [rsp+70h] [rbp-90h]
   PVOID P; // [rsp+78h] [rbp-88h] BYREF
-  ULONG v62[2]; // [rsp+80h] [rbp-80h] BYREF
+  ULONG v59[2]; // [rsp+80h] [rbp-80h] BYREF
   PSECURITY_DESCRIPTOR SecurityDescriptor; // [rsp+88h] [rbp-78h]
-  struct _KTHREAD *v64; // [rsp+90h] [rbp-70h]
+  struct _KTHREAD *v61; // [rsp+90h] [rbp-70h]
   PVOID Objecta; // [rsp+98h] [rbp-68h]
-  __int64 v66; // [rsp+A0h] [rbp-60h]
-  __int64 v67; // [rsp+A8h] [rbp-58h]
-  _QWORD *v68; // [rsp+B0h] [rbp-50h] BYREF
-  __int128 v69; // [rsp+B8h] [rbp-48h]
-  __int64 v70; // [rsp+C8h] [rbp-38h]
-  struct _KTHREAD *v71; // [rsp+D0h] [rbp-30h]
-  _QWORD v72[20]; // [rsp+E0h] [rbp-20h] BYREF
-  _QWORD v73[28]; // [rsp+180h] [rbp+80h] BYREF
+  __int64 v63; // [rsp+A0h] [rbp-60h]
+  __int64 *v64; // [rsp+A8h] [rbp-58h]
+  _QWORD *v65; // [rsp+B0h] [rbp-50h] BYREF
+  __int128 v66; // [rsp+B8h] [rbp-48h]
+  __int64 v67; // [rsp+C8h] [rbp-38h]
+  struct _KTHREAD *v68; // [rsp+D0h] [rbp-30h]
+  _QWORD v69[20]; // [rsp+E0h] [rbp-20h] BYREF
+  _QWORD v70[28]; // [rsp+180h] [rbp+80h] BYREF
 
-  v67 = a6;
+  v64 = (__int64 *)a6;
   v8 = Object;
-  v58 = a3;
+  v55 = a3;
   Objecta = Object;
-  v66 = a7;
-  v60 = a4;
-  memset_0(v73, 0, sizeof(v73));
-  memset_0(v72, 0, sizeof(v72));
+  v63 = a7;
+  v57 = a4;
+  memset_0(v70, 0, sizeof(v70));
+  memset_0(v69, 0, sizeof(v69));
   v9 = *(v8 - 2);
   v10 = (__int64)(v8 - 6);
   v11 = 0LL;
@@ -193,16 +190,16 @@ __int64 __fastcall ObInsertObjectEx(
     }
   }
   PreviousMode = KeGetCurrentThread()->PreviousMode;
-  v57 = PreviousMode;
+  v54 = PreviousMode;
   if ( (v12->TypeInfo.ObjectTypeFlags & 8) == 0 && !v11 && !*(_QWORD *)(v9 + 32) )
   {
-    v15 = (_QWORD *)v66;
+    v15 = (unsigned __int64 *)v63;
     *(_QWORD *)(v10 + 32) = 0LL;
     if ( v15 )
     {
-      v16 = v60 + 1;
+      v16 = v57 + 1;
       *v15 = 0LL;
-      Handle = ObpCreateHandle(0LL, v8, (unsigned int)v58, 0LL, v16, *(_DWORD *)v9, PreviousMode, 0LL, 0, v67, v15);
+      Handle = ObpCreateHandle(0, (__int64)v8, v55, 0LL, v16, *(_DWORD *)v9, PreviousMode, 0LL, 0, v64, v15);
     }
     else
     {
@@ -243,38 +240,38 @@ __int64 __fastcall ObInsertObjectEx(
   if ( !a2 )
   {
     CurrentThread = KeGetCurrentThread();
-    a2 = (struct _ACCESS_STATE *)v72;
-    v64 = CurrentThread;
-    v69 = 0LL;
+    a2 = (struct _ACCESS_STATE *)v69;
+    v61 = CurrentThread;
+    v66 = 0LL;
     SecurityDescriptor = CurrentThread->ApcState.Process;
-    v70 = *((_QWORD *)SecurityDescriptor + 58);
+    v67 = *((_QWORD *)SecurityDescriptor + 58);
     if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 8) != 0 )
     {
-      v71 = KeGetCurrentThread();
-      PspLockThreadSecurityShared((__int64)CurrentThread, (__int64)v71);
-      v41 = (__int64)v64;
-      if ( (*(_DWORD *)(&v64[1].SwapListEntry + 1) & 8) != 0 )
+      v68 = KeGetCurrentThread();
+      PspLockThreadSecurityShared((__int64)CurrentThread, (__int64)v68);
+      v41 = (__int64)v61;
+      if ( (*(_DWORD *)(&v61[1].SwapListEntry + 1) & 8) != 0 )
       {
-        v59 = (PVOID)(*(_QWORD *)((char *)&v64[1].116 + 4) & 0xFFFFFFFFFFFFFFF8uLL);
-        ObfReferenceObjectWithTag(v59, 'uSeS');
-        v41 = (__int64)v64;
-        LODWORD(v69) = *((_DWORD *)&v64[1].0 + 1) & 3;
+        v56 = (PVOID)(*(_QWORD *)((char *)&v61[1].116 + 4) & 0xFFFFFFFFFFFFFFF8uLL);
+        ObfReferenceObjectWithTag(v56, 'uSeS');
+        v41 = (__int64)v61;
+        LODWORD(v66) = *((_DWORD *)&v61[1].0 + 1) & 3;
       }
       else
       {
-        v59 = 0LL;
+        v56 = 0LL;
       }
-      PspUnlockThreadSecurityShared(v41, (__int64)v71);
-      v23 = v59;
+      PspUnlockThreadSecurityShared(v41, (__int64)v68);
+      v23 = v56;
     }
     else
     {
       v23 = 0LL;
-      v59 = 0LL;
+      v56 = 0LL;
     }
-    v68 = v23;
+    v65 = v23;
     v24 = PsReferencePrimaryTokenWithTag((__int64)SecurityDescriptor, 0x75536553u);
-    *((_QWORD *)&v69 + 1) = v24;
+    *((_QWORD *)&v66 + 1) = v24;
     if ( SeTokenLeakTracking )
     {
       if ( v24 )
@@ -284,31 +281,26 @@ __int64 __fastcall ObInsertObjectEx(
         {
           __debugbreak();
         }
-        v51 = v68;
+        v51 = v65;
       }
       else
       {
-        v51 = v59;
+        v51 = v56;
       }
       if ( v51 )
       {
         _InterlockedIncrement((volatile signed __int32 *)(v51[143] + 284LL));
-        if ( v68 == (_QWORD *)SepTokenLeakToken )
+        if ( v65 == (_QWORD *)SepTokenLeakToken )
         {
           __debugbreak();
         }
       }
     }
-    LODWORD(v59) = SepCreateAccessStateFromSubjectContext(
-                     &v68,
-                     v72,
-                     v73,
-                     v58,
-                     &v12->TypeInfo.GenericMapping.GenericRead);
-    if ( (int)v59 < 0 )
+    LODWORD(v56) = SepCreateAccessStateFromSubjectContext(&v65, v69, v70, v55, &v12->TypeInfo.GenericMapping);
+    if ( (int)v56 < 0 )
     {
       ObfDereferenceObject(v8);
-      return (unsigned int)v59;
+      return (unsigned int)v56;
     }
   }
   v25 = *(void **)(v9 + 32);
@@ -321,54 +313,46 @@ LABEL_20:
     {
       goto LABEL_34;
     }
-    v26 = (__int64)a2->SecurityDescriptor;
-    v62[1] = 0;
-    v58 = 0;
+    v26 = a2->SecurityDescriptor;
+    v59[1] = 0;
+    v55 = 0;
     P = 0LL;
-    v62[0] = 8;
-    v27 = SeComputeAutoInheritByObjectTypeEx((__int64)v12, v26, 0LL, &v58, v62);
+    v59[0] = 8;
+    v27 = SeComputeAutoInheritByObjectTypeEx((__int64)v12, (__int64)v26, 0LL, &v55, v59);
     if ( v27 < 0 )
     {
       v8 = Objecta;
     }
     else
     {
-      v58 |= 16 * (a5 & 1);
+      v55 |= 16 * (a5 & 1);
       v8 = Objecta;
-      LOBYTE(Indexa[0]) = v12 == ObpDirectoryObjectType;
+      LOBYTE(Index[0]) = v12 == ObpDirectoryObjectType;
       v27 = SeAssignSecurityEx2(
               0LL,
               (_OWORD *)a2->SecurityDescriptor,
               &P,
               0LL,
-              *(_QWORD *)Indexa,
-              v58,
-              v62,
+              *(_QWORD *)Index,
+              v55,
+              v59,
               &a2->SubjectSecurityContext,
               &v12->TypeInfo.GenericMapping);
       if ( v27 >= 0 )
       {
-        LOBYTE(v56) = KeGetCurrentThread()->PreviousMode;
-        v55 = 1;
-        if ( (__int64 (__fastcall *)(__int64, int, unsigned int *, __int64, ULONG *, __int64 *, int, _DWORD *, __int64))v12->TypeInfo.SecurityProcedure == SeDefaultObjectMethod )
-        {
-          v28 = SeDefaultObjectMethod(
-                  (__int64)v8,
-                  3,
-                  0LL,
-                  (__int64)P,
-                  0LL,
-                  0LL,
-                  1,
-                  &v12->TypeInfo.GenericMapping.GenericRead,
-                  v56);
-        }
-        else
-        {
-          HIDWORD(v54) = 0;
-          Index[1] = 0;
-          v28 = guard_dispatch_icall_no_overrides(v8);
-        }
+        LOBYTE(v53) = KeGetCurrentThread()->PreviousMode;
+        v28 = (__int64 (__fastcall *)(__int64, int, unsigned int *, __int64, ULONG *, __int64 *, int, _DWORD *, __int64))v12->TypeInfo.SecurityProcedure == SeDefaultObjectMethod
+            ? SeDefaultObjectMethod(
+                (__int64)v8,
+                3,
+                0LL,
+                (__int64)P,
+                0LL,
+                0LL,
+                1,
+                &v12->TypeInfo.GenericMapping.GenericRead,
+                v53)
+            : guard_dispatch_icall_no_overrides(v8);
         v27 = v28;
         if ( v28 >= 0 )
         {
@@ -389,28 +373,36 @@ LABEL_30:
           }
           *(_QWORD *)(v9 + 32) = 0LL;
           a2->SecurityDescriptor = 0LL;
-          PreviousMode = v57;
+          PreviousMode = v54;
 LABEL_34:
-          v30 = (_QWORD *)v66;
+          v30 = (unsigned __int64 *)v63;
           *(_QWORD *)(v10 + 32) = 0LL;
           if ( v30 )
           {
-            v31 = v60;
+            v31 = v57;
             *v30 = 0LL;
             v32 = v9;
             if ( !v11 )
             {
               v32 = 0LL;
             }
-            LOBYTE(v55) = PreviousMode;
-            LODWORD(v54) = *(_DWORD *)v9;
-            Index[0] = v31 + 1;
-            v27 = ObpCreateHandle(0LL, v8, 0LL, a2, *(_QWORD *)Index, v54, v55, v32, 0, v67, v30);
+            v27 = ObpCreateHandle(
+                    0,
+                    (__int64)v8,
+                    0,
+                    (__int64)a2,
+                    v31 + 1,
+                    *(_DWORD *)v9,
+                    PreviousMode,
+                    v32,
+                    0,
+                    v64,
+                    v30);
             ObfDereferenceObject(v8);
           }
           else
           {
-            if ( a2 != (struct _ACCESS_STATE *)v72 )
+            if ( a2 != (struct _ACCESS_STATE *)v69 )
             {
               v48 = PreviousMode;
               if ( (*(_DWORD *)v9 & 0x400) != 0 )
@@ -489,9 +481,9 @@ LABEL_71:
               guard_dispatch_icall_no_overrides(v9);
             }
           }
-          if ( a2 == (struct _ACCESS_STATE *)v72 )
+          if ( a2 == (struct _ACCESS_STATE *)v69 )
           {
-            SepDeleteAccessState((__int64)a2);
+            SepDeleteAccessState(a2);
             if ( SeTokenLeakTracking )
             {
               PrimaryToken = a2->SubjectSecurityContext.PrimaryToken;
@@ -513,15 +505,15 @@ LABEL_71:
                 }
               }
             }
-            v36 = (unsigned __int64)a2->SubjectSecurityContext.PrimaryToken;
+            v36 = a2->SubjectSecurityContext.PrimaryToken;
             Process = KeGetCurrentThread()->ApcState.Process;
             _m_prefetchw(&Process[1].ActiveProcessors);
             ActiveProcessors = (signed __int64)Process[1].ActiveProcessors;
             do
             {
-              if ( (v36 ^ ActiveProcessors) >= 0xF )
+              if ( ((unsigned __int64)v36 ^ ActiveProcessors) >= 0xF )
               {
-                ObfDereferenceObjectWithTag((PVOID)v36, 'uSeS');
+                ObfDereferenceObjectWithTag(v36, 'uSeS');
                 goto LABEL_51;
               }
               v39 = ActiveProcessors;
@@ -533,7 +525,7 @@ LABEL_71:
             while ( v39 != ActiveProcessors );
             if ( ObpTraceFlags )
             {
-              ObpPushStackInfo(v36 - 48);
+              ObpPushStackInfo((LIST_ENTRY *)v36 - 3, 0, 1u, 0x75536553u);
             }
 LABEL_51:
             v40 = a2->SubjectSecurityContext.ClientToken;
@@ -549,7 +541,7 @@ LABEL_51:
       }
     }
     ObfDereferenceObject(v8);
-    if ( a2 == (struct _ACCESS_STATE *)v72 )
+    if ( a2 == (struct _ACCESS_STATE *)v69 )
     {
       SeDeleteAccessState((__int64)a2);
     }
@@ -564,7 +556,7 @@ LABEL_51:
     goto LABEL_20;
   }
   ObfDereferenceObject(v8);
-  if ( a2 == (struct _ACCESS_STATE *)v72 )
+  if ( a2 == (struct _ACCESS_STATE *)v69 )
   {
     SeDeleteAccessState((__int64)a2);
   }

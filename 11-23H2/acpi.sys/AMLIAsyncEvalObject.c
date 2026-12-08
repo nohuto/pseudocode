@@ -67,12 +67,12 @@ __int64 AMLIAsyncEvalObject(__int64 *a1, __int64 a2, unsigned int a3, ...)
   __int64 v17; // [rsp+40h] [rbp-10h] BYREF
   __int64 v18; // [rsp+80h] [rbp+30h] BYREF
   __int64 v19; // [rsp+98h] [rbp+48h] BYREF
-  va_list va; // [rsp+98h] [rbp+48h]
-  __int64 v21; // [rsp+A0h] [rbp+50h] BYREF
-  va_list va1; // [rsp+A0h] [rbp+50h]
-  __int64 v23; // [rsp+A8h] [rbp+58h] BYREF
-  va_list va2; // [rsp+A8h] [rbp+58h]
+  __int64 v20; // [rsp+A0h] [rbp+50h] BYREF
+  __int64 v21; // [rsp+A8h] [rbp+58h] BYREF
   va_list va3; // [rsp+B0h] [rbp+60h] BYREF
+  va_list va; // [rsp+98h] [rbp+48h]
+  va_list va1; // [rsp+A0h] [rbp+50h]
+  va_list va2; // [rsp+A8h] [rbp+58h]
 
   va_start(va3, a3);
   va_start(va2, a3);
@@ -80,14 +80,14 @@ __int64 AMLIAsyncEvalObject(__int64 *a1, __int64 a2, unsigned int a3, ...)
   va_start(va, a3);
   v19 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v21 = va_arg(va2, _QWORD);
+  v20 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v23 = va_arg(va3, _QWORD);
+  v21 = va_arg(va3, _QWORD);
   v3 = 0LL;
   v17 = 0LL;
   dword_1C006F938 = 0;
   v18 = 0LL;
-  pszDest = 0;
+  pszDest[0] = 0;
   if ( (gDebugger & 0x1000) != 0 )
   {
     ConPrintf("\nProcess AML Debugger Request.\n");
@@ -142,7 +142,7 @@ LABEL_8:
         }
         v3 = v18;
       }
-      v9 = AsyncEvalObject(v11, a2, a3, v19, v21, v23, 1);
+      v9 = AsyncEvalObject(v11, a2, a3, v19, v20, v21, 1);
       DereferenceObjectEx(v11);
       if ( v9 == 32772 )
       {

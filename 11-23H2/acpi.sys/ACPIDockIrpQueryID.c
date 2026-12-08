@@ -16,15 +16,15 @@
 __int64 __fastcall ACPIDockIrpQueryID(ULONG_PTR a1, _IRP *a2)
 {
   __int64 DeviceExtension; // rax
-  __int64 CurrentStackLocation; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   const char *v5; // r15
   char v6; // di
   _QWORD *v7; // rbx
-  unsigned __int8 v8; // dl
-  int v9; // eax
-  int v10; // eax
-  int v11; // eax
-  int v12; // eax
+  unsigned __int8 MinorFunction; // dl
+  unsigned int Length; // eax
+  unsigned int v10; // eax
+  unsigned int v11; // eax
+  unsigned int v12; // eax
   char *IrpText; // rax
   __int64 v14; // rdx
   const char *v15; // r8
@@ -46,22 +46,22 @@ __int64 __fastcall ACPIDockIrpQueryID(ULONG_PTR a1, _IRP *a2)
   wchar_t *v32; // [rsp+C8h] [rbp+58h] BYREF
 
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v5 = (const char *)&qword_1C00622D0;
   v6 = 0;
   v32 = 0LL;
   v7 = (_QWORD *)DeviceExtension;
-  v8 = *(_BYTE *)(CurrentStackLocation + 1);
+  MinorFunction = CurrentStackLocation->MinorFunction;
   DestinationString = 0LL;
-  v9 = *(_DWORD *)(CurrentStackLocation + 8);
-  v30 = v8;
-  v31 = v9;
-  if ( !v9 )
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  v30 = MinorFunction;
+  v31 = Length;
+  if ( !Length )
   {
     v27 = (const char *)v7[76];
     goto LABEL_31;
   }
-  v10 = v9 - 1;
+  v10 = Length - 1;
   if ( !v10 )
   {
     v18 = ACPIInitMultiString(&DestinationString, "ACPI\\DockDevice", v7[77], "ACPI\\DockDevice", 0LL);
@@ -100,7 +100,7 @@ LABEL_31:
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      IrpText = ACPIDebugGetIrpText(CurrentStackLocation, v8);
+      IrpText = ACPIDebugGetIrpText((__int64)CurrentStackLocation, MinorFunction);
       WPP_RECORDER_SF_qsdqss(
         WPP_GLOBAL_Control->AutoLogContext,
         v14,

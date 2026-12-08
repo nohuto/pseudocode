@@ -18,7 +18,7 @@ __int64 __fastcall CMergedCategorizer::Release(CMergedCategorizer *this)
   {
     *(_QWORD *)this = &CMergedCategorizer::`vftable'{for `ICategorizer'};
     *((_QWORD *)this + 1) = &CMergedCategorizer::`vftable'{for `IShellExtInit'};
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 3);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 3);
     operator delete(this, (const struct std::nothrow_t *)0x20);
   }
   return v2;

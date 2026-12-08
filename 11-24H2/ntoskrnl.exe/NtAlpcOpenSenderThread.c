@@ -117,7 +117,7 @@ LABEL_18:
           v11 = PsOpenThread(
                   (unsigned __int64)&v22,
                   DesiredAccess,
-                  (__int64)&Destination,
+                  &Destination,
                   (__int128 *)((char *)&v23 + 8),
                   0,
                   PreviousMode);

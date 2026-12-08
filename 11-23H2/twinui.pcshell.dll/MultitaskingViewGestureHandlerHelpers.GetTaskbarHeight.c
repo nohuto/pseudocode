@@ -24,7 +24,7 @@ float __fastcall MultitaskingViewGestureHandlerHelpers::GetTaskbarHeight(
   const char *v7; // r9
   __int64 v9; // [rsp+28h] [rbp-19h] BYREF
   __int128 v10; // [rsp+30h] [rbp-11h] BYREF
-  __int128 v11; // [rsp+40h] [rbp-1h] BYREF
+  RECT v11; // [rsp+40h] [rbp-1h] BYREF
   tagMONITORINFO mi; // [rsp+50h] [rbp+Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A0h] [rbp+5Fh]
 

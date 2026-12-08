@@ -27,7 +27,7 @@ __int64 __fastcall winrt::com_ptr<JointResize>::release_ref(__int64 *a1)
 
   if ( *a1 )
   {
-    return winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+    return winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
   }
   return result;
 }

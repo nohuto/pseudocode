@@ -80,7 +80,7 @@ __int64 __fastcall CallerIdentity::GetSinglePackageFullNameFromPackageFamilyName
         }
         if ( v8 >= 0 )
         {
-          v8 = _AllocString<CTCoAllocPolicy>(v14, v13, *v9, a2);
+          v8 = _AllocString<CTCoAllocPolicy>(v14, v13, *v9, (HSTRING_HEADER *)a2);
         }
       }
     }

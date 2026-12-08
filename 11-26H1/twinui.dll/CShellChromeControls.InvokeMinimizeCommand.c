@@ -29,7 +29,7 @@ __int64 __fastcall CShellChromeControls::InvokeMinimizeCommand(__int64 a1, __int
   v16 = 0;
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
-  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 136, &v13);
+  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 - 136), &v13);
   v5 = IUnknown_QueryService(
          *v4,
          (const GUID *const)&SID_FullScreenManager,
@@ -58,7 +58,7 @@ LABEL_14:
     }
     v13 = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v13);
-    v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 136, &v14);
+    v8 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 - 136), &v14);
     v5 = IUnknown_QueryService(*v8, &stru_18041CA88, &GUID_103231ae_04cb_4e5e_b63d_e3ce47cd0f0a, &v13);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v14);
     if ( v5 >= 0 )

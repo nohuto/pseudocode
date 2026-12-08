@@ -13,104 +13,104 @@
  *     PoGetFrequencyBucket
  */
 
-__int64 __fastcall KiSetQuantumTargetThread(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall KiSetQuantumTargetThread(PKTHREAD a1, struct _KPRCB *a2, char a3)
 {
   unsigned __int64 v5; // rdx
   unsigned __int64 v6; // r8
-  unsigned __int64 v7; // rsi
+  volatile unsigned __int64 CycleTime; // rsi
   unsigned __int64 v8; // rax
   bool v9; // zf
   unsigned __int64 v10; // r11
   struct _KPRCB *CurrentPrcb; // rcx
-  signed __int32 *SchedulerAssist; // r8
+  signed __int32 *v12; // r8
   __int64 result; // rax
   unsigned __int64 v14; // rcx
   signed __int32 v15; // eax
   signed __int32 v16; // ett
   bool ProcessorEfficiencyClass; // al
   __int64 v18; // r9
-  _QWORD *v19; // rdx
+  unsigned __int64 *v19; // rdx
   __int64 v20; // r10
-  __int64 v21; // rax
+  _BYTE *SchedulerAssist; // rax
 
-  if ( !a3 || *(_BYTE *)(a2 + 32) )
+  if ( !a3 || a2->NestingLevel )
   {
-    v7 = *(_QWORD *)(a1 + 72);
+    CycleTime = a1->CycleTime;
   }
   else
   {
     _disable();
-    *(_BYTE *)(a2 + 32) = 1;
+    a2->NestingLevel = 1;
     v5 = __rdtsc();
-    v6 = v5 - *(_QWORD *)(a2 + 33152);
-    v7 = v6 + *(_QWORD *)(a1 + 72);
-    *(_QWORD *)(a1 + 72) = v7;
-    v8 = ((v6 * *(unsigned int *)(a2 + 33208)) >> 16) + *(unsigned int *)(a1 + 80);
+    v6 = v5 - a2->StartCycles;
+    CycleTime = v6 + a1->CycleTime;
+    a1->CycleTime = CycleTime;
+    v8 = ((v6 * a2->CpuCycleScalingFactor) >> 16) + a1->CurrentRunTime;
     if ( v8 > 0xFFFFFFFF )
     {
       LODWORD(v8) = -1;
     }
-    *(_QWORD *)(a2 + 33152) = v5;
-    v9 = (*(_BYTE *)(a1 + 2) & 0xBE) == 0;
-    *(_DWORD *)(a1 + 80) = v8;
+    a2->StartCycles = v5;
+    v9 = (a1->Header.Size & 0xBE) == 0;
+    a1->CurrentRunTime = v8;
     if ( !v9 )
     {
-      KiEndThreadAccountingPeriodEx(a2, a1);
+      KiEndThreadAccountingPeriodEx(a2, (__int64)a1, v6, 0);
     }
     v10 = __rdtsc();
-    *(_QWORD *)(a2 + 33400) += v10 - *(_QWORD *)(a2 + 33152);
-    if ( (*(_BYTE *)(a1 + 2) & 0x20) != 0 )
+    a2->CycleTime += v10 - a2->StartCycles;
+    if ( (a1->Header.Size & 0x20) != 0 )
     {
       PoGetFrequencyBucket(a2);
       ProcessorEfficiencyClass = KiGetProcessorEfficiencyClass(a2);
-      v19 = (_QWORD *)(a2 + 8 * (ProcessorEfficiencyClass + 2 * v18 + 4176));
+      v19 = &a2->Cycles[v18][ProcessorEfficiencyClass];
       *v19 += v20;
     }
-    if ( (*(_BYTE *)(a1 + 2) & 0x40) != 0 )
+    if ( (a1->Header.Size & 0x40) != 0 )
     {
-      v21 = *(_QWORD *)(a1 + 968);
-      if ( v21 )
+      SchedulerAssist = a1->SchedulerAssist;
+      if ( SchedulerAssist )
       {
-        *(_BYTE *)(v21 + 64) = 1;
+        SchedulerAssist[64] = 1;
       }
     }
-    *(_QWORD *)(a2 + 33152) = v10;
-    if ( (*(_BYTE *)(a1 + 2) & 2) != 0 )
+    a2->StartCycles = v10;
+    if ( (a1->Header.Size & 2) != 0 )
     {
       KiBeginCounterAccumulation(a1, 0);
     }
-    v9 = *(_BYTE *)(a2 + 6) == 0;
-    *(_BYTE *)(a2 + 32) = 0;
+    v9 = a2->InterruptRequest == 0;
+    a2->NestingLevel = 0;
     if ( !v9 )
     {
-      *(_BYTE *)(a2 + 6) = 0;
+      a2->InterruptRequest = 0;
       HalRequestSoftwareInterrupt(2);
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
-    if ( SchedulerAssist )
+    v12 = (signed __int32 *)CurrentPrcb->SchedulerAssist;
+    if ( v12 )
     {
-      _m_prefetchw(SchedulerAssist);
-      v15 = *SchedulerAssist;
+      _m_prefetchw(v12);
+      v15 = *v12;
       do
       {
         v16 = v15;
-        v15 = _InterlockedCompareExchange(SchedulerAssist, v15 & 0xFFDFFFFF, v15);
+        v15 = _InterlockedCompareExchange(v12, v15 & 0xFFDFFFFF, v15);
       }
       while ( v16 != v15 );
       if ( (v15 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
   }
-  result = *(unsigned int *)(a1 + 120);
-  v14 = v7 + KiCyclesPerClockQuantum * (unsigned int)*(unsigned __int8 *)(a1 + 651);
+  result = *((unsigned int *)&a1->MiscFlags + 1);
+  v14 = CycleTime + KiCyclesPerClockQuantum * (unsigned int)a1->SchedulerApc.SpareByte1;
   if ( (result & 0x20) != 0 )
   {
-    _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 5u);
+    _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, 5u);
   }
-  *(_QWORD *)(a1 + 32) = v14;
+  a1->QuantumTarget = v14;
   return result;
 }

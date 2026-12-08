@@ -125,7 +125,7 @@ LABEL_15:
   }
   if ( !v25 )
   {
-    v19 = TxfCheckNamePair((__int64)a1, a2, (__int64)a4, (__int64)&Name8dot3, 0);
+    v19 = TxfCheckNamePair((__int64)a1, a2, a4, &Name8dot3, 0);
     if ( v19 < 0 )
     {
       if ( v19 == -33 )

@@ -42,13 +42,13 @@ void __fastcall xxxTM_MoveDragRect(struct MOVESIZEDATA *a1, unsigned int a2)
   __int64 v23; // rax
   __int64 v24; // rax
   int v25; // eax
-  int v26; // r8d
-  __int64 v27; // rcx
+  HDC v26; // r8
+  const struct tagTHREADINFO **v27; // rcx
   char v28; // di
   char v29; // bl
   __int64 v30; // rax
-  int v31; // r8d
-  __int64 v32; // rcx
+  HDC v31; // r8
+  const struct tagTHREADINFO **v32; // rcx
   __int64 v33; // rdx
   __int64 v34; // rcx
   int v35; // eax
@@ -177,10 +177,10 @@ void __fastcall xxxTM_MoveDragRect(struct MOVESIZEDATA *a1, unsigned int a2)
   {
     if ( (v25 & 0x20) != 0 )
     {
-      v26 = *((_DWORD *)a1 + 44);
-      v27 = *((_QWORD *)a1 + 2);
+      v26 = (HDC)*((int *)a1 + 44);
+      v27 = (const struct tagTHREADINFO **)*((_QWORD *)a1 + 2);
       v50 = *(struct tagRECT *)((char *)a1 + 72);
-      xxxSendTransformableMessage(v27, v45, v26, (unsigned int)&v50, 0);
+      xxxSendTransformableMessage(v27, v45, v26, (ULONG_PTR *)&v50, 0);
       xxxDrawDragRectEx(a1, (struct tagRECT *)((char *)a1 + 72), 0x80000000, (struct tagRECT *)((char *)a1 + 56));
     }
     else
@@ -214,10 +214,10 @@ void __fastcall xxxTM_MoveDragRect(struct MOVESIZEDATA *a1, unsigned int a2)
       v11 = (struct tagRECT *)((char *)a1 + 56);
     }
   }
-  v31 = *((_DWORD *)a1 + 44);
-  v32 = *((_QWORD *)a1 + 2);
+  v31 = (HDC)*((int *)a1 + 44);
+  v32 = (const struct tagTHREADINFO **)*((_QWORD *)a1 + 2);
   v50 = *v15;
-  xxxSendTransformableMessage(v32, v45, v31, (unsigned int)&v50, 0);
+  xxxSendTransformableMessage(v32, v45, v31, (ULONG_PTR *)&v50, 0);
   xxxDrawDragRectEx(a1, &v50, v16 | 3, v11);
   if ( !(unsigned int)Feature_ApplyWindowActionConvergence3__private_IsEnabledDeviceUsageNoInline()
     && *((_DWORD *)a1 + 44) == 9 )

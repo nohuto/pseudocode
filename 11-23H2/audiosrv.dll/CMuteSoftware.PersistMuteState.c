@@ -26,12 +26,12 @@ void __fastcall CMuteSoftware::PersistMuteState(CMuteSoftware *this)
 
   if ( _InterlockedExchange((volatile __int32 *)this + 24, 0) )
   {
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x18u,
         (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids,
         *((const wchar_t **)this + 4));
@@ -53,16 +53,11 @@ void __fastcall CMuteSoftware::PersistMuteState(CMuteSoftware *this)
       {
         memset(&pvar, 0, sizeof(pvar));
         pvar.vt = 11;
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_Sl(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x19u,
-            v6,
-            *((const wchar_t **)this + 4),
-            *((_DWORD *)this + 6));
+          WPP_SF_Sl(WPP_GLOBAL_Control->Logger, 0x19u, v6, *((const wchar_t **)this + 4), *((_DWORD *)this + 6));
         }
         if ( *((_DWORD *)this + 6) )
         {

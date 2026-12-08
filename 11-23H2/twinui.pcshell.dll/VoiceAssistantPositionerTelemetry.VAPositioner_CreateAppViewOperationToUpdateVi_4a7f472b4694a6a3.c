@@ -38,7 +38,7 @@ void __fastcall VoiceAssistantPositionerTelemetry::VAPositioner_CreateAppViewOpe
         qword_18098FD50 = (__int64)&IamTraceLogging::`vftable';
         atexit(_lambda_b2cc13a1030bf75285c22b578959c011_::_lambda_invoker_cdecl_);
         v13.right = 0;
-        wil::details::static_lazy<TabletModeTelemetry>::Completer::~Completer((__int64)&v13);
+        wil::details::static_lazy<TabletModeTelemetry>::Completer::~Completer(&v13);
       }
     }
     v10 = *a6;

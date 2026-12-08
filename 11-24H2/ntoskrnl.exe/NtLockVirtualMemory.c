@@ -53,7 +53,7 @@ NTSTATUS NtLockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T R
   unsigned __int64 v13; // r11
   unsigned __int64 i; // r8
   unsigned __int64 v15; // rdi
-  char *v16; // r14
+  _KPROCESS *v16; // r14
   char v17; // r8
   unsigned __int64 v18; // r11
   unsigned __int64 v19; // r10
@@ -165,11 +165,11 @@ NTSTATUS NtLockVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T R
   }
   v43 = MiVadPureReserve(NextVad);
   v15 = 0LL;
-  v16 = (char *)Object + 1024;
+  v16 = (_KPROCESS *)((char *)Object + 1024);
   v53 = (char *)Object + 1024;
   v54 = *((_QWORD *)Object + 130);
 LABEL_9:
-  v17 = MiLockWorkingSetShared((__int64)v16);
+  v17 = MiLockWorkingSetShared(v16);
   v35 = v17;
 LABEL_10:
   v18 = 0xFFFFDE0000000000uLL;
@@ -247,7 +247,7 @@ LABEL_10:
       v22 = v37;
       goto LABEL_29;
     }
-    if ( *((_QWORD *)v16 + 14) <= (unsigned __int64)(*(_QWORD *)(v54 + 32) + 6LL) )
+    if ( v16->ReadyListHead.Blink <= (struct _LIST_ENTRY *)(*(_QWORD *)(v54 + 32) + 6LL) )
     {
       v30 = STATUS_WORKING_SET_QUOTA;
       goto LABEL_62;
@@ -336,7 +336,7 @@ LABEL_31:
         MiUnlockPageTable((__int64)v16, v15);
         MiUnlockWorkingSetShared((__int64)v16, v35);
         v15 = 0LL;
-        MiLockWorkingSetShared((__int64)v16);
+        MiLockWorkingSetShared(v16);
         v10 = v45;
         v17 = v35;
         goto LABEL_10;
@@ -400,7 +400,7 @@ LABEL_102:
             v15 = 0LL;
           }
           MiUnlockWorkingSetShared((__int64)v16, v35);
-          MiLockWorkingSetShared((__int64)v16);
+          MiLockWorkingSetShared(v16);
           v31 = NextVad;
           goto LABEL_78;
         }

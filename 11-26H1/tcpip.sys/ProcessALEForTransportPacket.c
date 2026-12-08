@@ -106,7 +106,7 @@ __int64 __fastcall ProcessALEForTransportPacket(
       a5,
       a9,
       a16,
-      (__int64)netBufferList,
+      netBufferList,
       a14,
       a17,
       1,

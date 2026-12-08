@@ -20,12 +20,12 @@ bool __fastcall CAudioDGModule::ValidateInheritedHandle(CAudioDGModule *this, vo
   {
     return dwFlags & 1;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LastError = GetLastError();
-    WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), v3, v4, a2, LastError);
+    WPP_SF_qd(WPP_GLOBAL_Control->Logger, v3, v4, a2, LastError);
   }
   return 0;
 }

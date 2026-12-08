@@ -24,31 +24,31 @@ __int64 __fastcall CEdgeUiInput::Position(__int64 a1, tagRECT *a2, __int64 a3, c
   int v13; // ecx
   int v14; // ecx
   int v15; // ecx
-  _QWORD **v16; // rbx
-  __int64 (__fastcall *v17)(__int64, _DWORD *, __int64 *, __int64); // rsi
+  __int64 (__fastcall ***v16)(__int64, GUID *, __int64 *, __int64); // rbx
+  __int64 (__fastcall *v17)(__int64, GUID *, __int64 *, __int64); // rsi
   __int64 v18; // r9
   int Interface; // eax
   int v20; // edx
   void *v21; // rcx
-  _QWORD **v23; // rsi
-  __int64 (__fastcall *v24)(__int64, _DWORD *, __int64 *, __int64); // r14
+  __int64 (__fastcall ***v23)(__int64, GUID *, __int64 *, __int64); // rsi
+  __int64 (__fastcall *v24)(__int64, GUID *, __int64 *, __int64); // r14
   __int64 v25; // r9
   int v26; // eax
-  int v27; // edx
-  int v28; // r9d
-  _QWORD **v29; // rsi
-  __int64 (__fastcall *v30)(__int64, _DWORD *, __int64 *, __int64); // r14
+  LONG v27; // edx
+  LONG v28; // r9d
+  __int64 (__fastcall ***v29)(__int64, GUID *, __int64 *, __int64); // rsi
+  __int64 (__fastcall *v30)(__int64, GUID *, __int64 *, __int64); // r14
   __int64 v31; // r9
   int v32; // eax
-  int v33; // edx
-  int v34; // r9d
+  LONG v33; // edx
+  LONG v34; // r9d
   __int64 (__fastcall *v35)(CEdgeUiManager *, enum EDGEUI_TRAYSTUCKPLACE *); // rax
   int v36; // eax
   BOOL v37; // eax
   int v38; // r8d
-  int right; // r9d
-  int left; // edx
-  int yBottom; // [rsp+20h] [rbp-49h]
+  LONG right; // r9d
+  LONG left; // edx
+  LONG yBottom; // [rsp+20h] [rbp-49h]
   void *ppvOut; // [rsp+40h] [rbp-29h] BYREF
   int v43; // [rsp+48h] [rbp-21h] BYREF
   int v44; // [rsp+4Ch] [rbp-1Dh] BYREF
@@ -82,8 +82,8 @@ LABEL_10:
     v45 = 0;
     v44 = 0;
     v46[0] = 0;
-    v16 = *(_QWORD ***)(a1 - 8);
-    v17 = (__int64 (__fastcall *)(__int64, _DWORD *, __int64 *, __int64))**v16;
+    v16 = *(__int64 (__fastcall ****)(__int64, GUID *, __int64 *, __int64))(a1 - 8);
+    v17 = **v16;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
     if ( v17 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IImmersiveShellHookNotification,Microsoft::WRL::ChainInterfaces<IImmersiveMonitorNotificationSync,IImmersiveMonitorNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IImmersiveSystemModeNotification,IImmersiveLayoutChanges,IFullScreenPositionerNotification,IRudeWindowManagerEvents,IInputHostLayoutChanges,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IEdgeUiManager,IEdgeUiManagerInternal,IEdgeUiInputCallback,IEdgeUiPolicy,ITabletModeChangeListener>>::QueryInterface )
     {
@@ -95,7 +95,7 @@ LABEL_10:
     }
     else
     {
-      Interface = ((__int64 (__fastcall *)(_QWORD **, GUID *, void **))v17)(
+      Interface = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *, __int64), GUID *, void **))v17)(
                     v16,
                     &GUID_bd9269d0_df79_47e0_8cd2_78762eb6d1bb,
                     &ppvOut);
@@ -213,8 +213,8 @@ LABEL_10:
     v46[0] = 0;
     v44 = 0;
     v45 = 0;
-    v29 = *(_QWORD ***)(a1 - 8);
-    v30 = (__int64 (__fastcall *)(__int64, _DWORD *, __int64 *, __int64))**v29;
+    v29 = *(__int64 (__fastcall ****)(__int64, GUID *, __int64 *, __int64))(a1 - 8);
+    v30 = **v29;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
     if ( v30 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IImmersiveShellHookNotification,Microsoft::WRL::ChainInterfaces<IImmersiveMonitorNotificationSync,IImmersiveMonitorNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IImmersiveSystemModeNotification,IImmersiveLayoutChanges,IFullScreenPositionerNotification,IRudeWindowManagerEvents,IInputHostLayoutChanges,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IEdgeUiManager,IEdgeUiManagerInternal,IEdgeUiInputCallback,IEdgeUiPolicy,ITabletModeChangeListener>>::QueryInterface )
     {
@@ -226,7 +226,7 @@ LABEL_10:
     }
     else
     {
-      v32 = ((__int64 (__fastcall *)(_QWORD **, GUID *, void **))v30)(
+      v32 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *, __int64), GUID *, void **))v30)(
               v29,
               &GUID_bd9269d0_df79_47e0_8cd2_78762eb6d1bb,
               &ppvOut);
@@ -259,8 +259,8 @@ LABEL_10:
     v44 = 0;
     v46[0] = 0;
     v43 = 0;
-    v23 = *(_QWORD ***)(a1 - 8);
-    v24 = (__int64 (__fastcall *)(__int64, _DWORD *, __int64 *, __int64))**v23;
+    v23 = *(__int64 (__fastcall ****)(__int64, GUID *, __int64 *, __int64))(a1 - 8);
+    v24 = **v23;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
     if ( v24 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IImmersiveShellHookNotification,Microsoft::WRL::ChainInterfaces<IImmersiveMonitorNotificationSync,IImmersiveMonitorNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IImmersiveSystemModeNotification,IImmersiveLayoutChanges,IFullScreenPositionerNotification,IRudeWindowManagerEvents,IInputHostLayoutChanges,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IEdgeUiManager,IEdgeUiManagerInternal,IEdgeUiInputCallback,IEdgeUiPolicy,ITabletModeChangeListener>>::QueryInterface )
     {
@@ -272,7 +272,7 @@ LABEL_10:
     }
     else
     {
-      v26 = ((__int64 (__fastcall *)(_QWORD **, GUID *, void **))v24)(
+      v26 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *, __int64), GUID *, void **))v24)(
               v23,
               &GUID_bd9269d0_df79_47e0_8cd2_78762eb6d1bb,
               &ppvOut);

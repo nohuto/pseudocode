@@ -130,13 +130,16 @@ void __fastcall NtfsDeleteAttributeRecord(__int64 a1, __int64 a2, int a3, __int6
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x505C3u);
     }
-    NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(v14 + 176) + 8, *(_QWORD *)(v14 + 176), 329155LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal(
+      (_LIST_ENTRY *)a1,
+      0xC0000102,
+      (__int64 *)(*(_QWORD *)(v14 + 176) + 8LL),
+      *(_LIST_ENTRY **)(v14 + 176),
+      329155LL);
   }
   if ( !CcPinMappedData(*(PFILE_OBJECT *)(v14 + 272), &FileOffset, v13, *(_DWORD *)(a1 + 12) & 1, (PVOID *)(a4 + 16)) )
   {
-    NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 329169LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 329169LL);
   }
   v15 = v5 & 1;
   if ( (v5 & 1) != 0 )
@@ -224,13 +227,16 @@ void __fastcall NtfsDeleteAttributeRecord(__int64 a1, __int64 a2, int a3, __int6
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0x505C3u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(v26 + 176) + 8, *(_QWORD *)(v26 + 176), 329155LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        (_LIST_ENTRY *)a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(v26 + 176) + 8LL),
+        *(_LIST_ENTRY **)(v26 + 176),
+        329155LL);
     }
     if ( !CcPinMappedData(*(PFILE_OBJECT *)(v26 + 272), &FileOffset, v25, *(_DWORD *)(a1 + 12) & 1, &Bcb) )
     {
-      NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 329169LL);
-      JUMPOUT(0x1C014EC79LL);
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 329169LL);
     }
     *(LARGE_INTEGER *)(v10 + 8) = NtfsWriteLog(
                                     a1,

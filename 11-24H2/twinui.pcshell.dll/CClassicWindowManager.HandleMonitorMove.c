@@ -23,9 +23,9 @@ bool __fastcall CClassicWindowManager::HandleMonitorMove(
   DWORD CurrentThreadId; // ebx
   HRESULT ApartmentType; // edi
   unsigned __int64 v9; // r12
-  __int64 (__fastcall *v10)(__int64, __int64, _QWORD *); // rdx
-  __int64 (__fastcall ***v11)(__int64, __int64, HWND **); // rbx
-  __int64 (__fastcall *v12)(__int64, __int64, HWND **); // rax
+  __int64 (__fastcall *v10)(__int64, GUID *, _QWORD *); // rdx
+  __int64 (__fastcall ***v11)(__int64, GUID *, HWND **); // rbx
+  __int64 (__fastcall *v12)(__int64, GUID *, HWND **); // rax
   int v13; // eax
   bool (__fastcall *v14)(HWND *, HWND); // rax
   bool IsEqualByHWND; // al
@@ -33,7 +33,7 @@ bool __fastcall CClassicWindowManager::HandleMonitorMove(
   HWND *v17; // rcx
   int v18; // ebx
   _QWORD **v19; // rcx
-  __int64 (__fastcall *v20)(__int64, __int64, _QWORD *); // rax
+  __int64 (__fastcall *v20)(__int64, GUID *, _QWORD *); // rax
   int v21; // eax
   bool v22; // bl
   __int64 v23; // rcx
@@ -113,11 +113,11 @@ LABEL_15:
   while ( v6 < *((_QWORD *)this + 16) )
   {
     v25[1] = 0LL;
-    v11 = *(__int64 (__fastcall ****)(__int64, __int64, HWND **))(*((_QWORD *)this + 15) + 8 * v6);
+    v11 = *(__int64 (__fastcall ****)(__int64, GUID *, HWND **))(*((_QWORD *)this + 15) + 8 * v6);
     v25[2] = v11;
     if ( v11 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, HWND **), __int64 (__fastcall *)(__int64, __int64, _QWORD *)))(*v11)[1])(
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, HWND **), __int64 (__fastcall *)(__int64, GUID *, _QWORD *)))(*v11)[1])(
         v11,
         Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface);
     }
@@ -127,12 +127,12 @@ LABEL_15:
     {
       v13 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
               (__int64)v11,
-              (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+              &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
               &pAptType);
     }
     else
     {
-      v13 = v12((__int64)v11, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &pAptType);
+      v13 = v12((__int64)v11, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &pAptType);
     }
     if ( v13 >= 0
       && ((v14 = (bool (__fastcall *)(HWND *, HWND))*((_QWORD *)*pAptType + 24), v14 != CClassicWindow::IsEqualByHWND)
@@ -152,7 +152,7 @@ LABEL_15:
       pAptType = 0LL;
       (*((void (__fastcall **)(HWND *))*v17 + 2))(v17);
     }
-    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, HWND **)))(*v11)[2])(v11);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, HWND **)))(*v11)[2])(v11);
     v10 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface;
     if ( !v16 )
     {
@@ -168,13 +168,13 @@ LABEL_32:
   if ( v18 >= 0 )
   {
     v19 = *(_QWORD ***)(*((_QWORD *)this + 15) + 8 * v9);
-    v20 = (__int64 (__fastcall *)(__int64, __int64, _QWORD *))**v19;
+    v20 = (__int64 (__fastcall *)(__int64, GUID *, _QWORD *))**v19;
     v21 = v20 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface
         ? Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
             (__int64)v19,
-            (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+            &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
             v25)
-        : v20((__int64)v19, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, v25);
+        : v20((__int64)v19, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, v25);
     v18 = v21;
     if ( v21 >= 0 )
     {
@@ -186,7 +186,7 @@ LABEL_32:
   if ( v25[0] )
   {
     v25[0] = 0LL;
-    (*(void (__fastcall **)(__int64, __int64 (__fastcall *)(__int64, __int64, _QWORD *)))(*(_QWORD *)v23 + 16LL))(
+    (*(void (__fastcall **)(__int64, __int64 (__fastcall *)(__int64, GUID *, _QWORD *)))(*(_QWORD *)v23 + 16LL))(
       v23,
       v10);
   }

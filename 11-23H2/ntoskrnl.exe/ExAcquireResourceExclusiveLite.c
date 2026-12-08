@@ -232,7 +232,7 @@ BOOLEAN __stdcall ExAcquireResourceExclusiveLite(PERESOURCE Resource, BOOLEAN Wa
     {
       if ( (Flag & 1) == 0 )
       {
-        return ExpAcquireResourceExclusiveLite((__int64)Resource, Wait);
+        return ExpAcquireResourceExclusiveLite(Resource, Wait);
       }
       CurrentIrql = KeGetCurrentIrql();
       CurrentThread = KeGetCurrentThread();
@@ -291,5 +291,5 @@ LABEL_12:
   {
     return ExpFastResourceLegacyAcquireExclusive((ULONG_PTR)Resource, Wait);
   }
-  return ExpAcquireResourceExclusiveLite((__int64)Resource, Wait);
+  return ExpAcquireResourceExclusiveLite(Resource, Wait);
 }

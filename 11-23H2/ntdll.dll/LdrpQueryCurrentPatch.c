@@ -13,7 +13,7 @@
  *     ZwManageHotPatch
  */
 
-__int64 __fastcall LdrpQueryCurrentPatch(unsigned int a1, unsigned int a2, __int64 a3)
+__int64 __fastcall LdrpQueryCurrentPatch(unsigned int a1, unsigned int a2, UNICODE_STRING *a3)
 {
   unsigned __int16 *v3; // rdi
   unsigned __int64 v4; // rbx
@@ -23,10 +23,10 @@ __int64 __fastcall LdrpQueryCurrentPatch(unsigned int a1, unsigned int a2, __int
   NTSTATUS v9; // eax
   int UnicodeString; // esi
   unsigned __int16 v11; // ax
-  void *v12; // rcx
+  wchar_t *Buffer; // rcx
   SIZE_T Size[2]; // [rsp+28h] [rbp-E0h] BYREF
-  _QWORD BaseAddress[4]; // [rsp+38h] [rbp-D0h] BYREF
-  __int128 v16; // [rsp+58h] [rbp-B0h]
+  _QWORD BaseAddress[3]; // [rsp+38h] [rbp-D0h] BYREF
+  __int128 v16[34]; // [rsp+50h] [rbp-B8h] BYREF
 
   v3 = (unsigned __int16 *)BaseAddress;
   Size[0] = __PAIR64__(a2, a1);
@@ -36,8 +36,7 @@ __int64 __fastcall LdrpQueryCurrentPatch(unsigned int a1, unsigned int a2, __int
   BaseAddress[2] = Size[0];
   BaseAddress[0] = 1LL;
   v7 = 568;
-  BaseAddress[3] = 0LL;
-  v16 = 0LL;
+  memset(v16, 0, 24);
   while ( 1 )
   {
     v9 = ZwManageHotPatch(ManageHotPatchQuerySinglePatch, v5, v7, (PULONG)Size);
@@ -73,15 +72,14 @@ __int64 __fastcall LdrpQueryCurrentPatch(unsigned int a1, unsigned int a2, __int
   {
     if ( v3[16] )
     {
-      if ( *(_QWORD *)(a3 + 8)
-        || (*(_OWORD *)a3 = 0LL, UnicodeString = LdrpAllocateUnicodeString(a3, v3[16]), UnicodeString >= 0) )
+      if ( a3->Buffer || (*a3 = 0LL, UnicodeString = LdrpAllocateUnicodeString(a3, v3[16]), UnicodeString >= 0) )
       {
         v11 = v3[16];
-        if ( v11 <= *(_WORD *)(a3 + 2) )
+        if ( v11 <= a3->MaximumLength )
         {
-          v12 = *(void **)(a3 + 8);
-          *(_WORD *)a3 = v11;
-          memmove(v12, *((const void **)v3 + 5), v3[16]);
+          Buffer = a3->Buffer;
+          a3->Length = v11;
+          memmove(Buffer, *((const void **)v3 + 5), v3[16]);
         }
         else
         {
@@ -91,7 +89,7 @@ __int64 __fastcall LdrpQueryCurrentPatch(unsigned int a1, unsigned int a2, __int
     }
     else
     {
-      *(_WORD *)a3 = 0;
+      a3->Length = 0;
     }
   }
 LABEL_17:

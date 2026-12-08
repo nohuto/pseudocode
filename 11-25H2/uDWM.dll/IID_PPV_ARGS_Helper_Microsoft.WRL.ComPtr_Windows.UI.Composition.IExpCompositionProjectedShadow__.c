@@ -22,6 +22,6 @@
 __int64 *__fastcall IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<Windows::UI::Composition::IExpCompositionProjectedShadow>>(
         __int64 *a1)
 {
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(a1);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)a1);
   return a1;
 }

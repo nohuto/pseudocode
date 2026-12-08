@@ -34,7 +34,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
 
   v14 = a4;
   v13 = a3;
-  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((__int64 *)this + 8, (__int64)a2);
+  Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=((RTL_SRWLOCK *)this + 8, (struct INamedPropertyStore *)a2);
   result = AgileGitPtr::Initialize(
              (Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemBase *)((char *)this + 80),
              v10,

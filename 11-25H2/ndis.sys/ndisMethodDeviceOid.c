@@ -9,7 +9,12 @@
  *     WPP_RECORDER_SF_qDq
  */
 
-__int64 __fastcall ndisMethodDeviceOid(__int64 a1, _DWORD *a2, int *a3, unsigned int a4, unsigned int a5)
+__int64 __fastcall ndisMethodDeviceOid(
+        __int64 a1,
+        struct _NDIS_OID_REQUEST *a2,
+        int *a3,
+        unsigned int a4,
+        unsigned int a5)
 {
   int v9; // ecx
   int v11; // ecx
@@ -61,18 +66,18 @@ __int64 __fastcall ndisMethodDeviceOid(__int64 a1, _DWORD *a2, int *a3, unsigned
   }
   v17 = *(struct _NDIS_MINIPORT_BLOCK **)(a1 + 8);
   memset(a2, 0, 0xF8uLL);
-  a2[22] |= 8u;
-  *((_QWORD *)a2 + 13) = &ndisIntReqIoctl;
-  EtwActivityIdControl(3u, (LPGUID)(a2 + 42));
-  a2[2] = 0;
-  a2[1] = 12;
-  *a2 = 15466902;
+  *(_DWORD *)&a2->NdisReserved[16] |= 8u;
+  *(_QWORD *)&a2->NdisReserved[32] = &ndisIntReqIoctl;
+  EtwActivityIdControl(3u, (LPGUID)&a2->NdisReserved[96]);
+  a2->PortNumber = 0;
+  a2->RequestType = NdisRequestMethod;
+  a2->Header = (NDIS_OBJECT_HEADER)15466902;
   v19 = *a3;
-  a2[8] = *a3;
-  a2[14] = a3[1];
-  *((_QWORD *)a2 + 5) = a3 + 2;
-  a2[12] = a4 - 8;
-  a2[13] = a5 - 8;
+  a2->DATA.QUERY_INFORMATION.Oid = *a3;
+  a2->DATA.QUERY_INFORMATION.BytesNeeded = a3[1];
+  a2->DATA.QUERY_INFORMATION.InformationBuffer = a3 + 2;
+  a2->DATA.QUERY_INFORMATION.InformationBufferLength = a4 - 8;
+  a2->DATA.QUERY_INFORMATION.BytesWritten = a5 - 8;
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     *(_DWORD *)v20 = v19;
@@ -86,5 +91,5 @@ __int64 __fastcall ndisMethodDeviceOid(__int64 a1, _DWORD *a2, int *a3, unsigned
       *(_DWORD *)v20,
       v17);
   }
-  return ndisQuerySetMiniport(v17, 0LL, (struct _NDIS_OID_REQUEST *)a2, 0, 0LL);
+  return ndisQuerySetMiniport(v17, 0LL, a2, 0, 0LL);
 }

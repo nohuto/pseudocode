@@ -15,7 +15,7 @@ __int64 __fastcall IopLiveDumpInitiateCorralStateChange(__int64 a1, __int32 a2, 
   __int64 v4; // rbp
   __int64 MillisecondCounter; // rdi
   __int64 result; // rax
-  unsigned int v10; // [rsp+48h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+48h] [rbp+10h] BYREF
 
   v4 = *(_QWORD *)a1;
   MillisecondCounter = 0LL;
@@ -34,7 +34,7 @@ __int64 __fastcall IopLiveDumpInitiateCorralStateChange(__int64 a1, __int32 a2, 
   {
     IopLiveDumpProcessCorralStateChange(a1, a1 + 112, (__int64)a3, a4);
   }
-  v10 = 0;
+  v10.Value = 0;
   while ( *(_DWORD *)(a1 + 16) != *(_DWORD *)(a1 + 20) )
   {
     KeYieldProcessorEx(&v10);

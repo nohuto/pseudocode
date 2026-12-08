@@ -32,7 +32,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
     }
     catch ( ... )
     {
-      LODWORD(v5.lpVtbl) = *(_DWORD *)winrt::to_hresult(&v5);
+      LODWORD(v5.lpVtbl) = *winrt::to_hresult(&v5);
       result = LODWORD(v5.lpVtbl);
       continue;
     }

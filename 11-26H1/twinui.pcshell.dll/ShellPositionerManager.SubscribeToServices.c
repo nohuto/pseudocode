@@ -48,7 +48,7 @@ LABEL_3:
     return (unsigned int)v6;
   }
   v9 = a2->lpVtbl->QueryService;
-  v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 17);
+  v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 17);
   v6 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v9)(
          a2,
          &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,

@@ -9,36 +9,36 @@
  *     <none>
  */
 
-__int64 __fastcall GetFrameBoundsOverlapInfo(_DWORD *a1, _DWORD *a2, char a3)
+__int64 __fastcall GetFrameBoundsOverlapInfo(struct tagRECT *a1, struct tagRECT *a2, char a3)
 {
   int v4; // r11d
   unsigned int v5; // r8d
   __int64 result; // rax
 
-  if ( a3 && *a1 > *a2 || a3 && a1[1] > a2[1] )
+  if ( a3 && a1->left > a2->left || a3 && a1->top > a2->top )
   {
     return 0LL;
   }
-  v4 = (*a1 == *a2) | 2;
-  if ( a1[1] != a2[1] )
+  v4 = (a1->left == a2->left) | 2;
+  if ( a1->top != a2->top )
   {
-    v4 = *a1 == *a2;
+    v4 = a1->left == a2->left;
   }
-  if ( a3 && a1[2] < a2[2] )
+  if ( a3 && a1->right < a2->right )
   {
     return 0LL;
   }
   v5 = v4 | 4;
-  if ( a1[2] != a2[2] )
+  if ( a1->right != a2->right )
   {
     v5 = v4;
   }
-  if ( a3 && a1[3] < a2[3] )
+  if ( a3 && a1->bottom < a2->bottom )
   {
     return 0LL;
   }
   result = v5 | 8;
-  if ( a1[3] != a2[3] )
+  if ( a1->bottom != a2->bottom )
   {
     return v5;
   }

@@ -23,6 +23,6 @@ void __fastcall NtfsPostUserLimit(__int64 a1, __int64 a2, __int64 a3)
     *(_DWORD *)(a3 + 8) = v7 | 1;
     _InterlockedIncrement((volatile signed __int32 *)(a3 + 12));
     KeReleaseGuardedMutex(v6);
-    NtfsPostSpecial(a1, a2, NtfsMarkUserLimit, (_QWORD *)a3, 16);
+    NtfsPostSpecial(a1, a2, (__int64 (__fastcall *)(int))NtfsMarkUserLimit, (_QWORD *)a3, 16);
   }
 }

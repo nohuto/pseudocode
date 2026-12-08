@@ -19,20 +19,31 @@ __int64 __fastcall DXGCOMPOSITIONSURFACEPROXY::SendUnPairAndRelease(DXGCOMPOSITI
   struct DXGPROCESS *Current; // rdi
   DXGGLOBAL *Global; // rax
   DXGSESSIONDATA *SessionData; // rax
-  __int64 v7; // r8
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // r8
+  __int64 v10; // r9
   unsigned int CurrentProcessSessionId; // eax
-  unsigned int v9; // eax
-  unsigned int v10; // edx
-  int v11; // eax
-  _BYTE v12[16]; // [rsp+50h] [rbp-18h] BYREF
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // r8
+  __int64 v15; // r9
+  unsigned int v16; // eax
+  unsigned int v17; // edx
+  int v18; // eax
+  __int64 v19; // [rsp+20h] [rbp-48h]
+  __int64 v20; // [rsp+20h] [rbp-48h]
+  __int64 v21; // [rsp+28h] [rbp-40h]
+  __int64 v22; // [rsp+28h] [rbp-40h]
+  _BYTE v23[16]; // [rsp+50h] [rbp-18h] BYREF
 
   v2 = 0;
   Current = DXGPROCESS::GetCurrent();
   if ( Current )
   {
     KeEnterCriticalRegion();
-    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v12, (struct DXGPROCESS *)((char *)Current + 104), 0);
-    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v12);
+    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v23, (struct DXGPROCESS *)((char *)Current + 104), 0);
+    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v23);
     if ( *((_DWORD *)Current + 122) && (*((_DWORD *)Current + 102) & 4) != 0 )
     {
       if ( *((_BYTE *)Current + 584) )
@@ -41,18 +52,18 @@ __int64 __fastcall DXGCOMPOSITIONSURFACEPROXY::SendUnPairAndRelease(DXGCOMPOSITI
         SessionData = DXGGLOBAL::GetSessionData(Global);
         if ( SessionData )
         {
-          v10 = *((_DWORD *)this + 5);
-          if ( v10 && *((_BYTE *)this + 40) )
+          v17 = *((_DWORD *)this + 5);
+          if ( v17 && *((_BYTE *)this + 40) )
           {
-            v11 = DXGSESSIONDATA::VailSendReleaseCompositionSurfaceReference(SessionData, v10, v7);
-            v2 = v11;
-            if ( v11 >= 0 )
+            v18 = DXGSESSIONDATA::VailSendReleaseCompositionSurfaceReference(SessionData, v17, v9);
+            v2 = v18;
+            if ( v18 >= 0 )
             {
               *((_BYTE *)this + 40) = 0;
             }
             else
             {
-              WdLogSingleEntry1(3LL, v11);
+              WdLogSingleEntry1(3LL, v18);
               WdLogGlobalForLineNumber = 1441;
             }
           }
@@ -60,16 +71,16 @@ __int64 __fastcall DXGCOMPOSITIONSURFACEPROXY::SendUnPairAndRelease(DXGCOMPOSITI
         else
         {
           v2 = -1073741811;
-          CurrentProcessSessionId = PsGetCurrentProcessSessionId();
+          CurrentProcessSessionId = PsGetCurrentProcessSessionId(v8, v7, v9, v10, v19, v21);
           WdLogSingleEntry2(2LL, CurrentProcessSessionId, -1073741811LL);
           WdLogGlobalForLineNumber = 1430;
-          v9 = PsGetCurrentProcessSessionId();
+          v16 = PsGetCurrentProcessSessionId(v13, v12, v14, v15, v20, v22);
           DxgkLogInternalTriageEvent(
             0LL,
             0x40000LL,
             0xFFFFFFFFLL,
             L"Cannot find the session data for session 0x%I64x, returning 0x%I64x.",
-            v9,
+            v16,
             -1073741811LL,
             0LL,
             0LL,
@@ -85,7 +96,7 @@ __int64 __fastcall DXGCOMPOSITIONSURFACEPROXY::SendUnPairAndRelease(DXGCOMPOSITI
     }
     KeLeaveCriticalRegion();
     *((_DWORD *)this + 5) = 0;
-    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v12);
+    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v23);
     return v2;
   }
   else

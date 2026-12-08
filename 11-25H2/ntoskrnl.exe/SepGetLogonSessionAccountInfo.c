@@ -11,7 +11,7 @@
  *     memmove
  */
 
-__int64 __fastcall SepGetLogonSessionAccountInfo(_DWORD *a1, __int64 a2, __int64 a3, _QWORD *a4)
+__int64 __fastcall SepGetLogonSessionAccountInfo(_DWORD *a1, UNICODE_STRING *a2, PUNICODE_STRING a3, _QWORD *a4)
 {
   unsigned int v4; // r10d
   struct _KTHREAD *CurrentThread; // rax
@@ -20,11 +20,11 @@ __int64 __fastcall SepGetLogonSessionAccountInfo(_DWORD *a1, __int64 a2, __int64
   _ERESOURCE *v12; // r13
   __int64 *i; // rbx
   PVOID v14; // rsi
-  PVOID v15; // rax
-  PVOID Pool2; // rax
+  wchar_t *v15; // rax
+  wchar_t *Pool2; // rax
   __int64 v17; // rbp
-  void *v19; // rcx
-  void *v20; // rcx
+  wchar_t *Buffer; // rcx
+  wchar_t *v20; // rcx
 
   v4 = 1529154084 * *a1;
   CurrentThread = KeGetCurrentThread();
@@ -47,19 +47,20 @@ __int64 __fastcall SepGetLogonSessionAccountInfo(_DWORD *a1, __int64 a2, __int64
     }
   }
   v14 = 0LL;
-  *(_OWORD *)a2 = *((_OWORD *)i + 4);
-  *(_OWORD *)a3 = *((_OWORD *)i + 5);
-  *(_QWORD *)(a2 + 8) = 0LL;
-  *(_QWORD *)(a3 + 8) = 0LL;
+  *a2 = *((UNICODE_STRING *)i + 4);
+  *a3 = *((PUNICODE_STRING)i + 5);
+  a2->Buffer = 0LL;
+  a3->Buffer = 0LL;
   if ( i[9]
-    && (v15 = ExAllocatePool2(POOL_FLAG_PAGED, *((unsigned __int16 *)i + 33), 'kAeS'), (*(_QWORD *)(a2 + 8) = v15) == 0LL) )
+    && (v15 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, *((unsigned __int16 *)i + 33), 'kAeS'),
+        (a2->Buffer = v15) == 0LL) )
   {
     v10 = -1073741670;
   }
   else if ( i[11] )
   {
-    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, *((unsigned __int16 *)i + 41), 'kAeS');
-    *(_QWORD *)(a3 + 8) = Pool2;
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, *((unsigned __int16 *)i + 41), 'kAeS');
+    a3->Buffer = Pool2;
     if ( !Pool2 )
     {
       v10 = -1073741670;
@@ -79,12 +80,12 @@ __int64 __fastcall SepGetLogonSessionAccountInfo(_DWORD *a1, __int64 a2, __int64
       {
         v10 = -1073741670;
 LABEL_20:
-        v19 = *(void **)(a2 + 8);
-        if ( v19 )
+        Buffer = a2->Buffer;
+        if ( Buffer )
         {
-          ExFreePoolWithTag(v19, 0);
+          ExFreePoolWithTag(Buffer, 0);
         }
-        v20 = *(void **)(a3 + 8);
+        v20 = a3->Buffer;
         if ( v20 )
         {
           ExFreePoolWithTag(v20, 0);
@@ -93,8 +94,8 @@ LABEL_20:
       }
     }
   }
-  memmove(*(void **)(a2 + 8), (const void *)i[9], *((unsigned __int16 *)i + 33));
-  memmove(*(void **)(a3 + 8), (const void *)i[11], *((unsigned __int16 *)i + 41));
+  memmove(a2->Buffer, (const void *)i[9], *((unsigned __int16 *)i + 33));
+  memmove(a3->Buffer, (const void *)i[11], *((unsigned __int16 *)i + 41));
   if ( v14 )
   {
     memmove(v14, **(const void ***)(v17 + 152), 4LL * *(unsigned __int8 *)(**(_QWORD **)(v17 + 152) + 1LL) + 8);

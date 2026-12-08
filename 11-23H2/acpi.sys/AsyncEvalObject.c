@@ -35,7 +35,7 @@ __int64 __fastcall AsyncEvalObject(
         __int64 a6,
         char a7)
 {
-  unsigned __int64 v8; // r15
+  const void *v8; // r15
   KIRQL CurrentIrql; // al
   unsigned int v12; // ebx
   __int16 v13; // ax
@@ -56,7 +56,7 @@ __int64 __fastcall AsyncEvalObject(
   PVOID Entry; // [rsp+30h] [rbp-28h] BYREF
 
   Entry = 0LL;
-  v8 = a3;
+  v8 = (const void *)a3;
   CurrentIrql = KeGetCurrentIrql();
   LogSchedEvent(1095981390, 0LL, CurrentIrql, a1, 0LL);
   v12 = NewContext((char **)&Entry);
@@ -205,7 +205,7 @@ LABEL_46:
             v12 = -1072431093;
             LogError(-1072431093);
             AcpiDiagTraceAmlError((__int64)v15, -1072431093);
-            PrintDebugMessage(12, (const void *)v8, (const void *)*(unsigned int *)(v22 + 60), 0LL, 0LL);
+            PrintDebugMessage(12, v8, (const void *)*(unsigned int *)(v22 + 60), 0LL, 0LL);
           }
         }
         goto LABEL_31;

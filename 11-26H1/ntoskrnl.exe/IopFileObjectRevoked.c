@@ -8,10 +8,12 @@
  *     PsIsProcessAppContainer
  */
 
-bool __fastcall IopFileObjectRevoked(__int64 a1)
+bool __fastcall IopFileObjectRevoked(struct _FILE_OBJECT *a1)
 {
-  _DWORD *v1; // rax
+  _DWORD *FileObjectExtension; // rax
 
-  v1 = *(_DWORD **)(a1 + 208);
-  return v1 && (*v1 & 4) != 0 && PsIsProcessAppContainer((__int64)KeGetCurrentThread()->ApcState.Process);
+  FileObjectExtension = a1->FileObjectExtension;
+  return FileObjectExtension
+      && (*FileObjectExtension & 4) != 0
+      && PsIsProcessAppContainer((__int64)KeGetCurrentThread()->ApcState.Process);
 }

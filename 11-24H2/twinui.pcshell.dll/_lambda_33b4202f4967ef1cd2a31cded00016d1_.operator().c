@@ -20,7 +20,7 @@ __int64 __fastcall lambda_33b4202f4967ef1cd2a31cded00016d1_::operator()(__int64 
   int v5; // eax
   unsigned int v6; // ebx
   HGDIOBJ v7; // [rsp+30h] [rbp-18h] BYREF
-  __int64 v8; // [rsp+38h] [rbp-10h] BYREF
+  __int128 v8; // [rsp+38h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   HGDIOBJ ho; // [rsp+50h] [rbp+8h] BYREF
 
@@ -41,7 +41,7 @@ __int64 __fastcall lambda_33b4202f4967ef1cd2a31cded00016d1_::operator()(__int64 
     v7 = ho;
     ho = 0LL;
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      &v8,
+      (HSTRING_HEADER *)&v8,
       (__int64 *)(a1 + 48));
     v5 = CreationThreadDispatcher::RunSync__lambda_d8f5fa1139a2b5a955c089535e3f63ea___(*(_QWORD *)(a1 + 40), &v7);
     v6 = v5;

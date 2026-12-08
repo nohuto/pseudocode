@@ -10,7 +10,7 @@
 
 __int64 __fastcall Windows::Internal::Details::CreateGitHelper<Windows::Foundation::ITypedEventHandler<Windows::Storage::Provider::CachedFileUpdaterUI *,Windows::Storage::Provider::FileUpdateRequestedEventArgs *>,Windows::Internal::GitPtr>(
         __int64 a1,
-        _QWORD *a2)
+        _EVENT_DATA_DESCRIPTOR *a2)
 {
   __int64 *v4; // rax
   _DWORD *v5; // rbx
@@ -20,7 +20,7 @@ __int64 __fastcall Windows::Internal::Details::CreateGitHelper<Windows::Foundati
   __int64 v10; // [rsp+68h] [rbp+10h] BYREF
   _DWORD *v11; // [rsp+70h] [rbp+18h]
 
-  *a2 = 0LL;
+  a2->Ptr = 0LL;
   v4 = Microsoft::WRL::Details::Make<Windows::Internal::Details::GitInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Storage::Provider::CachedFileUpdaterUI *,Windows::Storage::Provider::FileUpdateRequestedEventArgs *>,Windows::Internal::GitPtr,2>,>(&v10);
   v5 = 0LL;
   if ( &v9 != (char *)v4 )
@@ -56,7 +56,7 @@ __int64 __fastcall Windows::Internal::Details::CreateGitHelper<Windows::Foundati
   }
   if ( v7 >= 0 )
   {
-    v7 = (**(__int64 (__fastcall ***)(_DWORD *, GUID *, _QWORD *))v5)(
+    v7 = (**(__int64 (__fastcall ***)(_DWORD *, GUID *, _EVENT_DATA_DESCRIPTOR *))v5)(
            v5,
            &GUID_ed56ab72_ebd3_52c8_b0ac_987d30090351,
            a2);

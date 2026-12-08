@@ -107,7 +107,7 @@ __int64 __fastcall CObservableItemCollection::_HandleCollectionResetEvent(CObser
           {
             (*(void (__fastcall **)(__int64))(*(_QWORD *)v26 + 8LL))(v26);
           }
-          ProcessResetEvent(v23, HIDWORD(v23), v6, (__int64)v7, v8, (__int64)v24, (Microsoft::WRL::WeakRef *)&v16);
+          ProcessResetEvent(v23, HIDWORD(v23), v6, (__int64)v7, v8, v24, (Microsoft::WRL::WeakRef *)&v16);
         }
         else
         {

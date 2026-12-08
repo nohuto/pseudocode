@@ -61,7 +61,7 @@ __int64 __fastcall EtwpEnumerateTraceGuids(__int64 a1, __int64 a2, unsigned int 
   }
   for ( j = 0; j < 0xA; ++j )
   {
-    v17 = LOBYTE((&EtwpUmglProviders)[2 * j + 1]);
+    v17 = *((unsigned __int8 *)&(&EtwpUmglProviders)[2 * j] + 8);
     if ( *(_BYTE *)(v13 + 2 * v17) )
     {
       v18 = v4 + 1;
@@ -75,7 +75,7 @@ __int64 __fastcall EtwpEnumerateTraceGuids(__int64 a1, __int64 a2, unsigned int 
       if ( v18 <= a3 )
       {
         v20 = 9 * v19;
-        *(_OWORD *)(a2 + 4 * v20) = *(_OWORD *)&(*(&EtwpUmglProviders)[2 * j])[0];
+        *(GUID *)(a2 + 4 * v20) = *(&EtwpUmglProviders)[2 * j];
         *(_DWORD *)(a2 + 4 * v20 + 20) = *(unsigned __int8 *)(v13 + 2 * v17);
         *(_DWORD *)(a2 + 4 * v20 + 28) = *(unsigned __int8 *)(v14 + 2 * v17);
         *(_DWORD *)(a2 + 4 * v20 + 24) = 0;

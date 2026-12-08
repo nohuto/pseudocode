@@ -66,7 +66,7 @@ __int64 __fastcall CDefView::_InitArrangeByMenu(IUnknown *punkSite, HMENU hMenu)
               {
                 v7 = (IUnknown **)&punkSite[183];
                 IUnknown_SetSite((IUnknown *)punkSite[183].lpVtbl, 0LL);
-                SafeRelease<IViewSettings>((__int64 *)&punkSite[183]);
+                SafeRelease<IViewSettings>(punkSite + 183);
                 if ( (**(int (__fastcall ***)(void *, GUID *, IUnknown *))v11)(
                        v11,
                        &GUID_000214e4_0000_0000_c000_000000000046,

@@ -23,7 +23,7 @@ void __fastcall detail::buffer_impl<D2D_RECT_F,3,1,detail::liberal_expansion_pol
   unsigned __int64 v8; // rax
   LPVOID v9; // rsi
   __int64 v10; // rbx
-  _QWORD *v11; // rdi
+  void *v11; // rdi
   _QWORD *v12; // rcx
   __int64 v13; // r14
   __int128 v14; // [rsp+20h] [rbp-58h] BYREF
@@ -55,7 +55,7 @@ void __fastcall detail::buffer_impl<D2D_RECT_F,3,1,detail::liberal_expansion_pol
     v9 = operator new[](saturated_mul(v6, 0x10uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v14, (__int64)v9, v4);
     v10 = a1[1];
-    v11 = (_QWORD *)*a1;
+    v11 = (void *)*a1;
     v16 = v14;
     v17 = v15;
     stdext::checked_array_iterator<char *>::_Verify_offset((__int64)&v16, (v10 - (__int64)v11) >> 4);

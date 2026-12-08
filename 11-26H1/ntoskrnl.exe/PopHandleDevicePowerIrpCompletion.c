@@ -29,12 +29,12 @@ LONG __fastcall PopHandleDevicePowerIrpCompletion(__int64 a1)
         {
           if ( *(_DWORD *)(a1 + 192) != 1 )
           {
-            return PopFxQueueWorkItem((__int64)&PopFxSystemWorkPool, (__int64 *)(a1 + 248));
+            return PopFxQueueWorkItem((__int64)PopFxSystemWorkPool, (__int64 *)(a1 + 248));
           }
           _m_prefetchw(v3 + 4);
           if ( (_InterlockedOr((volatile signed __int32 *)v3 + 8, 0) & 2) != 0 )
           {
-            return PopFxQueueWorkItem((__int64)&PopFxSystemWorkPool, (__int64 *)(a1 + 248));
+            return PopFxQueueWorkItem((__int64)PopFxSystemWorkPool, (__int64 *)(a1 + 248));
           }
         }
       }
@@ -54,6 +54,6 @@ LONG __fastcall PopHandleDevicePowerIrpCompletion(__int64 a1)
       PopFxNotifyPostDIrpCompletion((__int64)v3, *(_DWORD *)(a1 + 192));
     }
   }
-  PopDequeueQuerySetIrp((__int64)v1);
+  PopDequeueQuerySetIrp(v1);
   return PopFreeIrp(v1);
 }

@@ -31,7 +31,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemeToColle
         volatile int **a2,
         unsigned int a3)
 {
-  __int64 *v4; // r12
+  volatile int **v4; // r12
   int v6; // r14d
   __int64 v7; // rdi
   __int64 (__fastcall *v8)(__int64, _QWORD, struct ITheme **); // rbx
@@ -105,7 +105,7 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::AddThemeToColle
   wil::details::in1diag3 *retaddr; // [rsp+368h] [rbp+268h]
 
   v73 = a3;
-  v4 = (__int64 *)a2;
+  v4 = a2;
   v74 = a2;
   v75 = a2;
   v6 = 0;
@@ -460,7 +460,7 @@ LABEL_69:
         v46 = 1544LL;
         goto LABEL_69;
       }
-      v4 = (__int64 *)v74;
+      v4 = v74;
     }
     v62 = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v62);
@@ -480,7 +480,7 @@ LABEL_69:
     if ( v45 >= 0 )
     {
       v45 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
-              *v4,
+              (__int64)*v4,
               0,
               (__int64)v62,
               1);

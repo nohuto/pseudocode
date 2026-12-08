@@ -885,7 +885,11 @@ LABEL_184:
               {
                 goto LABEL_11;
               }
-              SHCreateThread(lambda_856f828d9b2937e4e82d7bd7c54ee067_::_lambda_invoker_cdecl_, 0LL, 8u, 0LL);
+              SHCreateThread(
+                (LPTHREAD_START_ROUTINE)lambda_856f828d9b2937e4e82d7bd7c54ee067_::_lambda_invoker_cdecl_,
+                0LL,
+                8u,
+                0LL);
               v10 = 0;
               goto LABEL_34;
             case 1LL:
@@ -900,7 +904,11 @@ LABEL_184:
               {
                 goto LABEL_11;
               }
-              SHCreateThread(lambda_ed7adb8822251162338ef5e1df3b2bd6_::_lambda_invoker_cdecl_, 0LL, 8u, 0LL);
+              SHCreateThread(
+                (LPTHREAD_START_ROUTINE)lambda_ed7adb8822251162338ef5e1df3b2bd6_::_lambda_invoker_cdecl_,
+                0LL,
+                8u,
+                0LL);
               v10 = 0;
               goto LABEL_34;
             case 3LL:
@@ -922,7 +930,11 @@ LABEL_192:
               {
                 goto LABEL_11;
               }
-              SHCreateThread(lambda_88ce2f2e15fe8a737b1ae6b2a654ef52_::_lambda_invoker_cdecl_, 0LL, 8u, 0LL);
+              SHCreateThread(
+                (LPTHREAD_START_ROUTINE)lambda_88ce2f2e15fe8a737b1ae6b2a654ef52_::_lambda_invoker_cdecl_,
+                0LL,
+                8u,
+                0LL);
               v10 = 0;
               break;
             default:

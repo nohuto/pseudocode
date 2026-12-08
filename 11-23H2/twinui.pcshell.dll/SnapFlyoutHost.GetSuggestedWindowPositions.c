@@ -16,68 +16,61 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall SnapFlyoutHost::GetSuggestedWindowPositions(__int64 a1, __int64 a2)
 {
-  __int64 v3; // rbx
+  PVOID Ptr; // rbx
   winrt::Windows::Internal::Shell::RegistrationData *v4; // r14
-  char *v5; // rbp
-  char *v6; // rdi
-  winrt::Windows::Internal::Shell::RegistrationData *i; // rdi
-  LPVOID pv; // [rsp+28h] [rbp-30h] BYREF
-  unsigned int v10; // [rsp+30h] [rbp-28h]
-  __int64 v11; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+68h] [rbp+10h]
+  __int64 v5; // rbp
+  RTL_SRWLOCK *i; // rdi
+  winrt::Windows::Internal::Shell::RegistrationData *j; // rdi
+  struct tagRECT pv; // [rsp+28h] [rbp-30h] BYREF
+  RTL_SRWLOCK v10; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v11; // [rsp+68h] [rbp+10h]
 
-  v12 = a2;
+  v11 = a2;
   *(_QWORD *)a2 = 0LL;
   *(_QWORD *)(a2 + 8) = 0LL;
   *(_QWORD *)(a2 + 16) = 0LL;
-  v11 = *(_QWORD *)(*(_QWORD *)(a1 + 112) + 56LL);
-  v3 = v11;
-  winrt::Windows::Foundation::IUnknown::add_ref((winrt::Windows::Foundation::IUnknown *)&v11);
-  if ( v3
-    && (unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction(&v11) == 1 )
+  v10.Ptr = *(PVOID *)(*(_QWORD *)(a1 + 112) + 56LL);
+  Ptr = v10.Ptr;
+  winrt::Windows::Foundation::IUnknown::add_ref((winrt::Windows::Foundation::IUnknown *)&v10);
+  if ( Ptr
+    && (unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult<winrt::WindowsUdk::UI::Shell::IWindowDragHitTestResult>::WindowAction(&v10) == 1 )
   {
     winrt::impl::consume_WindowsUdk_UI_Shell_IWindowDragHitTestResult2<winrt::WindowsUdk::UI::Shell::WindowDragHitTestResult>::SuggestedWindowPositions(
-      &v11,
-      (__int64)&pv);
-    v4 = (winrt::Windows::Internal::Shell::RegistrationData *)pv;
-    v5 = (char *)pv + 8 * v10;
-    v6 = (char *)pv;
-    if ( pv != v5 )
+      (__int64 *)&v10,
+      &pv);
+    v4 = *(winrt::Windows::Internal::Shell::RegistrationData **)&pv.left;
+    v5 = *(_QWORD *)&pv.left + 8LL * (unsigned int)pv.right;
+    for ( i = *(RTL_SRWLOCK **)&pv.left; i != (RTL_SRWLOCK *)v5; ++i )
     {
-      do
+      if ( *(_QWORD *)(a2 + 8) == *(_QWORD *)(a2 + 16) )
       {
-        if ( *(_QWORD *)(a2 + 8) == *(_QWORD *)(a2 + 16) )
-        {
-          std::vector<winrt::WindowsUdk::UI::Shell::SuggestedWindowPosition>::_Emplace_reallocate<winrt::WindowsUdk::UI::Shell::SuggestedWindowPosition const &>(
-            (__int64 **)a2,
-            *(__int64 **)(a2 + 8),
-            v6);
-        }
-        else
-        {
-          winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
-            *(winrt::Windows::Foundation::IUnknown **)(a2 + 8),
-            v6);
-          *(_QWORD *)(a2 + 8) += 8LL;
-        }
-        v6 += 8;
+        std::vector<winrt::WindowsUdk::UI::Shell::SuggestedWindowPosition>::_Emplace_reallocate<winrt::WindowsUdk::UI::Shell::SuggestedWindowPosition const &>(
+          (__int64 **)a2,
+          *(__int64 **)(a2 + 8),
+          i);
       }
-      while ( v6 != v5 );
+      else
+      {
+        winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
+          *(winrt::Windows::Foundation::IUnknown **)(a2 + 8),
+          i);
+        *(_QWORD *)(a2 + 8) += 8LL;
+      }
     }
     if ( v4 )
     {
-      for ( i = v4;
-            i != (winrt::Windows::Internal::Shell::RegistrationData *)v5;
-            i = (winrt::Windows::Internal::Shell::RegistrationData *)((char *)i + 8) )
+      for ( j = v4;
+            j != (winrt::Windows::Internal::Shell::RegistrationData *)v5;
+            j = (winrt::Windows::Internal::Shell::RegistrationData *)((char *)j + 8) )
       {
-        winrt::Windows::Internal::Shell::RegistrationData::`scalar deleting destructor'(i);
+        winrt::Windows::Internal::Shell::RegistrationData::`scalar deleting destructor'(j);
       }
       CoTaskMemFree_0(v4);
     }
   }
-  if ( v3 )
+  if ( Ptr )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v11);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v10);
   }
   return a2;
 }

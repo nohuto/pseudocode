@@ -17,10 +17,10 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
         winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent *this,
         struct IServiceProvider *a2)
 {
-  __int64 *v3; // rdi
+  RTL_SRWLOCK *v3; // rdi
   __int64 v4; // rbx
   __int64 *v5; // rax
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v6; // [rsp+30h] [rbp+8h] BYREF
   __int64 v7; // [rsp+40h] [rbp+18h] BYREF
   __int64 v8; // [rsp+48h] [rbp+20h] BYREF
 
@@ -28,10 +28,10 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   _revoke___event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BDI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 63);
   _revoke___event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 65);
   _revoke___event_revoker_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt___MP8type___abi_UIWindowManagementEvents2_WindowManagementEvents_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BEI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 67);
-  v6 = 0LL;
-  v3 = (__int64 *)((char *)this + 552);
+  v6.lpVtbl = 0LL;
+  v3 = (RTL_SRWLOCK *)((char *)this + 552);
   v4 = *((_QWORD *)this + 69);
-  *v3 = 0LL;
+  v3->Ptr = 0LL;
   v7 = v4;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v3, &v6);
   v5 = winrt::weak_ref<winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2>::get(&v7, &v8);
@@ -42,8 +42,8 @@ void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::Tas
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v7);
   }
-  if ( v6 )
+  if ( v6.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v6);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v6);
   }
 }

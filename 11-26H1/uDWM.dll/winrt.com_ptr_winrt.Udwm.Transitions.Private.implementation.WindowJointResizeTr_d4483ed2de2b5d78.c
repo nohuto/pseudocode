@@ -67,11 +67,11 @@
  */
 
 __int64 __fastcall winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(
-        __int64 *a1)
+        struct IUnknown *a1)
 {
-  __int64 v1; // rdx
+  IUnknownVtbl *lpVtbl; // rdx
 
-  v1 = *a1;
-  *a1 = 0LL;
-  return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+  lpVtbl = a1->lpVtbl;
+  a1->lpVtbl = 0LL;
+  return (*((__int64 (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
 }

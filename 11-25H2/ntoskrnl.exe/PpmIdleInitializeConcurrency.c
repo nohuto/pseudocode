@@ -20,7 +20,7 @@ __int64 __fastcall PpmIdleInitializeConcurrency(unsigned __int16 a1, unsigned __
 {
   int v4; // r15d
   int v8; // esi
-  unsigned int GroupAffinity; // r14d
+  unsigned int v9; // r14d
   _DWORD *Pool2; // rbx
   POOL_EXTENDED_PARAMETER ExtendedParameters; // [rsp+30h] [rbp-40h] BYREF
   _GROUP_AFFINITY Affinity; // [rsp+40h] [rbp-30h] BYREF
@@ -32,11 +32,11 @@ __int64 __fastcall PpmIdleInitializeConcurrency(unsigned __int16 a1, unsigned __
   v8 = KeCountSetBitsAffinityEx(a2);
   if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
-    GroupAffinity = 0;
+    v9 = 0;
   }
   else
   {
-    GroupAffinity = KeFirstGroupAffinityEx((__int64)&Affinity, a2);
+    v9 = KeFirstGroupAffinityEx(&Affinity, a2);
   }
   if ( a4 && v8 == a4[2] )
   {
@@ -64,8 +64,8 @@ __int64 __fastcall PpmIdleInitializeConcurrency(unsigned __int16 a1, unsigned __
       Pool2[2] = v8;
       PpmQueryTime();
     }
-    GroupAffinity = -1073741670;
+    v9 = -1073741670;
   }
   *a3 = Pool2;
-  return GroupAffinity;
+  return v9;
 }

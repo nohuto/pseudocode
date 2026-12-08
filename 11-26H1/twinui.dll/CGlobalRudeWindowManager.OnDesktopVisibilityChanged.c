@@ -26,7 +26,7 @@ __int64 __fastcall CGlobalRudeWindowManager::OnDesktopVisibilityChanged(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x181,
-                           (unsigned int)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
+                           (__int64)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
                            v3);
   }
   return result;

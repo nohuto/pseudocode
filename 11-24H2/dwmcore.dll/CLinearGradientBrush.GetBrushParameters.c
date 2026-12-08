@@ -188,7 +188,9 @@ __int64 __fastcall CLinearGradientBrush::GetBrushParameters(
       matrix.m12 = 0.0;
       matrix.m22 = 0.0;
       v47 = 0LL;
-      *(_DWORD *)&v42[8] = 0;
+      *(_DWORD *)&v42[4] = 0;
+      *(_QWORD *)&v42[8] = __PAIR64__(LODWORD(matrix.m21), 0);
+      *(_DWORD *)&v42[16] = 0;
       *(_QWORD *)&v42[20] = __PAIR64__(LODWORD(matrix.dx), 0);
       LOBYTE(v48) = 1;
       v44 = 1065353216;
@@ -196,8 +198,7 @@ __int64 __fastcall CLinearGradientBrush::GetBrushParameters(
       v32 = 1;
       v46 = &v33;
       HIBYTE(v31) = *((_BYTE *)this + 232);
-      *(_QWORD *)v42 = LODWORD(matrix.m11);
-      *(_QWORD *)&v42[12] = LODWORD(matrix.m21);
+      *(FLOAT *)v42 = matrix.m11;
       matrix.dy = (float)(*((float *)&v36 + 1) + 0.5) / (float)SHIDWORD(v20);
       dy = matrix.dy;
       v6 = CSurfaceDrawListBrush::CreateWithTextureTransform((__int64)&v34, &v31, v42, &v47);

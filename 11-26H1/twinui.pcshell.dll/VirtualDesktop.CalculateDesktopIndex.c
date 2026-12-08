@@ -22,7 +22,7 @@
 __int64 __fastcall VirtualDesktop::CalculateDesktopIndex(VirtualDesktop *this)
 {
   __int64 v2; // rdi
-  __int64 (__fastcall *v3)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v3)(__int64, struct IObjectArray **); // rbx
   int v4; // eax
   unsigned int v5; // ebx
   char v6; // r15
@@ -34,7 +34,7 @@ __int64 __fastcall VirtualDesktop::CalculateDesktopIndex(VirtualDesktop *this)
   int v12; // eax
   unsigned int v13; // r14d
   RTL_SRWLOCK *v15; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v16[2]; // [rsp+28h] [rbp-50h] BYREF
+  struct tagRECT v16; // [rsp+28h] [rbp-50h] BYREF
   unsigned int v17; // [rsp+38h] [rbp-40h] BYREF
   __int64 v18[2]; // [rsp+40h] [rbp-38h] BYREF
   int v19; // [rsp+50h] [rbp-28h] BYREF
@@ -43,13 +43,13 @@ __int64 __fastcall VirtualDesktop::CalculateDesktopIndex(VirtualDesktop *this)
   int v22; // [rsp+B0h] [rbp+38h] BYREF
   __int64 v23; // [rsp+B8h] [rbp+40h] BYREF
   struct IUnknown *v24; // [rsp+C0h] [rbp+48h] BYREF
-  __int64 v25; // [rsp+C8h] [rbp+50h] BYREF
+  struct IObjectArray *v25; // [rsp+C8h] [rbp+50h] BYREF
 
   wil::AcquireSRWLockExclusive(&v15, (RTL_SRWLOCK *)this + 35);
   v25 = 0LL;
   v2 = *((_QWORD *)this + 15);
-  v3 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v2 + 56LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+  v3 = *(__int64 (__fastcall **)(__int64, struct IObjectArray **))(*(_QWORD *)v2 + 56LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
   v4 = v3(v2, &v25);
   v5 = v4;
   if ( v4 >= 0 )
@@ -57,14 +57,12 @@ __int64 __fastcall VirtualDesktop::CalculateDesktopIndex(VirtualDesktop *this)
     v6 = 0;
     v7 = 0LL;
     details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-      (__int64)v16,
+      &v16,
       v25);
     details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::begin(
-      (__int64)v16,
+      (__int64)&v16,
       (__int64)&v17);
-    details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(
-      (__int64)v16,
-      (__int64)&v19);
+    details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(&v16, (__int64)&v19);
     while ( v17 != v19 || v18[1] != v20[1] )
     {
       details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::operator*(
@@ -91,8 +89,8 @@ __int64 __fastcall VirtualDesktop::CalculateDesktopIndex(VirtualDesktop *this)
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v20);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v18);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v16);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16.left);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
         Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v15);
         return v11;
       }
@@ -109,7 +107,7 @@ __int64 __fastcall VirtualDesktop::CalculateDesktopIndex(VirtualDesktop *this)
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v20);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v18);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v16);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16.left);
         v5 = v13;
         goto LABEL_17;
       }
@@ -131,14 +129,14 @@ __int64 __fastcall VirtualDesktop::CalculateDesktopIndex(VirtualDesktop *this)
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v20);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v18);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v16);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16.left);
     if ( !v6 )
     {
       v5 = -2147319765;
       goto LABEL_17;
     }
     *((_QWORD *)this + 18) = v7;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v15);
     return 0LL;
   }
@@ -150,7 +148,7 @@ __int64 __fastcall VirtualDesktop::CalculateDesktopIndex(VirtualDesktop *this)
       (__int64)"pcshell\\twinui\\virtualdesktopdatasource\\lib\\virtualdesktop.cpp",
       (const char *)(unsigned int)v4);
 LABEL_17:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v15);
     return v5;
   }

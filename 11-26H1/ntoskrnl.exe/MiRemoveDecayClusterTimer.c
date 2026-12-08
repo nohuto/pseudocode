@@ -21,7 +21,7 @@ __int64 __fastcall MiRemoveDecayClusterTimer(__int64 a1)
     *(_QWORD *)(a1 + 8) |= 0x100000000uLL;
     result = MiUnlinkDecayClusterTimer(a1);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     result = (unsigned int)PopHibernateInProgress;
     if ( !PopHibernateInProgress )

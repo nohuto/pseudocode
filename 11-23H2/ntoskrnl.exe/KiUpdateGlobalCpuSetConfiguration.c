@@ -33,7 +33,7 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(_QWORD *a1)
   __int64 v8; // rcx
   __int64 v9; // rcx
   char v10; // r11
-  char v12; // al
+  int v12; // eax
   __int64 *RescheduleContextEntryForPrcb; // rax
   __int64 v14; // rdx
   __int64 v15; // rdx
@@ -104,8 +104,8 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(_QWORD *a1)
         v7 = *(_DWORD *)(v4 + 588);
         if ( !(unsigned int)KeCheckProcessorAffinityEx(*(unsigned __int16 **)(v4 + 576), *(_DWORD *)(v3 + 36)) )
         {
-          v12 = *(_BYTE *)(v4 + 388);
-          if ( v12 == 2 )
+          v12 = *(unsigned __int8 *)(v4 + 388);
+          if ( (_BYTE)v12 == 2 )
           {
             _interlockedbittestandset((volatile signed __int32 *)(v4 + 120), 0xCu);
             if ( !*(_QWORD *)(v3 + 16) )
@@ -135,7 +135,7 @@ __int64 __fastcall KiUpdateGlobalCpuSetConfiguration(_QWORD *a1)
               }
             }
           }
-          else if ( v12 == 5 )
+          else if ( (_BYTE)v12 == 5 )
           {
             *(_BYTE *)(v4 + 112) |= 8u;
           }
@@ -167,7 +167,7 @@ LABEL_10:
       v2 = (unsigned int)(v2 + 1);
       if ( (unsigned int)v2 >= (unsigned int)KeNumberProcessors_0 )
       {
-        return KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+        return KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
       }
     }
     _interlockedbittestandreset((volatile signed __int32 *)(v20 + 120), 0xCu);
@@ -198,5 +198,5 @@ LABEL_37:
     KiCommitRescheduleContext((unsigned __int8 *)v31, CurrentPrcb, 0, v30);
     goto LABEL_10;
   }
-  return KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
+  return KiFlushSoftwareInterruptBatch(&CurrentPrcb->DeferredDispatchInterrupts);
 }

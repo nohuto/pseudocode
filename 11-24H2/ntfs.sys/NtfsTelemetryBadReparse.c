@@ -10,9 +10,9 @@
  *     wil_details_FeatureStateCache_TryEnableDeviceUsageFastPath
  */
 
-char __fastcall NtfsTelemetryBadReparse(__int64 a1, unsigned int a2, unsigned int a3, int *a4)
+char __fastcall NtfsTelemetryBadReparse(__int64 a1, unsigned int a2, unsigned int a3, PREPARSE_DATA_BUFFER a4)
 {
-  int v4; // r15d
+  ULONG ReparseTag; // r15d
   ULONG v6; // esi
   int v10; // eax
   __int64 v11; // rdx
@@ -43,7 +43,7 @@ char __fastcall NtfsTelemetryBadReparse(__int64 a1, unsigned int a2, unsigned in
   int v37; // [rsp+D8h] [rbp+1Fh]
   int v38; // [rsp+DCh] [rbp+23h]
 
-  v4 = 0;
+  ReparseTag = 0;
   v6 = 0;
   v16 = (_RTL_FEATURE_USAGE_REPORT)(unsigned int)Feature_Servicing_NTFSBadReparsePointTelemetry_36672178__private_featureState;
   if ( (Feature_Servicing_NTFSBadReparsePointTelemetry_36672178__private_featureState & 0x10) == 0 )
@@ -65,7 +65,7 @@ char __fastcall NtfsTelemetryBadReparse(__int64 a1, unsigned int a2, unsigned in
     *(_QWORD *)(v11 + 8928) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
     if ( a4 && a3 >= 4 )
     {
-      v4 = *a4;
+      ReparseTag = a4->ReparseTag;
     }
     v16 = (_RTL_FEATURE_USAGE_REPORT)(unsigned int)Feature_Servicing_NTFSBadReparsePointTelemetry_36672178__private_featureState;
     if ( (Feature_Servicing_NTFSBadReparsePointTelemetry_36672178__private_featureState & 0x10) == 0 )
@@ -109,7 +109,7 @@ char __fastcall NtfsTelemetryBadReparse(__int64 a1, unsigned int a2, unsigned in
         v37 = v12;
         v22 = v13;
         v31 = 1;
-        LODWORD(v18) = v4;
+        LODWORD(v18) = ReparseTag;
         v16.FeatureId = v6;
         LOBYTE(v10) = tlgWriteTransfer_EtwWriteTransfer(
                         (__int64)&dword_1400961B8,

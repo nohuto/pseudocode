@@ -19,25 +19,25 @@
  */
 
 __int64 *__fastcall std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         __int64 a2,
         _QWORD *a3)
 {
   _QWORD *v4; // r8
   __int64 *v5; // r11
-  __int64 v6; // r10
+  PVOID Ptr; // r10
   __int64 v8; // [rsp+20h] [rbp-28h] BYREF
   __int64 v9; // [rsp+30h] [rbp-18h]
 
   std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,unsigned __int64>>,0>>::_Find_lower_bound<HWND__ *>(
-    a1,
+    (__int64 *)a1,
     &v8,
     a3);
-  v6 = v9;
+  Ptr = (PVOID)v9;
   if ( *(_BYTE *)(v9 + 25) || *v4 < *(_QWORD *)(v9 + 32) )
   {
-    v6 = *a1;
+    Ptr = a1->Ptr;
   }
-  *v5 = v6;
+  *v5 = (__int64)Ptr;
   return v5;
 }

@@ -22,6 +22,6 @@ _QWORD *__fastcall DeactivatableDuckingDescriptor::DeactivatableDuckingDescripto
   a1[2] = a3[1];
   wil::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>::com_ptr_t<IAudioStreamInfo,wil::err_returncode_policy>(
     a1 + 3,
-    a2);
+    (_RTL_CRITICAL_SECTION *)a2);
   return a1;
 }

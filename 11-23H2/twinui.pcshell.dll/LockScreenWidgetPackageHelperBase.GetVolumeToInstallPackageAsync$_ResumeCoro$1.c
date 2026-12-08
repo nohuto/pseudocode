@@ -79,7 +79,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::GetVolumeToInstallPackageAsyn
       *(_QWORD *)(a1 + 336) = a1 - 112;
       winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
         (winrt::Windows::Foundation::IUnknown *)(a1 + 40),
-        (_QWORD *)(a1 + 32));
+        (RTL_SRWLOCK *)(a1 + 32));
       v3 = LockScreenWidgetPackageHelperBase::IsPackageVolumeSupportedForInstallAsync(
              *(_QWORD *)(a1 + 401),
              (winrt::Windows::Foundation::IUnknown *)(a1 + 48),
@@ -174,7 +174,7 @@ LABEL_6:
       v10);
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
       (winrt::Windows::Foundation::IUnknown *)(a1 + 128),
-      v10);
+      (RTL_SRWLOCK *)v10);
     v14 = LockScreenWidgetPackageHelperBase::IsPackageVolumeSupportedForInstallAsync(
             *(_QWORD *)(a1 + 401),
             v11,
@@ -228,7 +228,7 @@ LABEL_17:
             (winrt *)(a1 + 192));
           winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>::AsyncOperationCompletedHandler<winrt::Windows::Foundation::Rect>(
             (winrt::Windows::Foundation::IUnknown *)(a1 + 200),
-            (_QWORD *)(a1 + 192));
+            (RTL_SRWLOCK *)(a1 + 192));
           if ( LockScreenWidgetPackageHelperBase::IsFileSystemSupported(
                  v17,
                  (struct winrt::impl::shared_hstring_header *)(a1 + 200)) )

@@ -23,11 +23,11 @@ __int64 __fastcall CServerAudioSessionControl::Dispose(CServerAudioSessionContro
   __int64 v10; // r8
   int v12; // [rsp+68h] [rbp+10h]
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_107d044d66f03ac8dbb72b876c94cd4d_Traceguids, 0LL);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_107d044d66f03ac8dbb72b876c94cd4d_Traceguids, 0LL);
   }
   v2 = 0LL;
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 32));
@@ -101,19 +101,19 @@ __int64 __fastcall CServerAudioSessionControl::Dispose(CServerAudioSessionContro
   if ( v2 )
   {
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v2 + 248LL))(v2, *((unsigned __int8 *)this + 84));
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_qqS(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xFu, v10, this, v2, 0LL);
+      WPP_SF_qqS(WPP_GLOBAL_Control->Logger, 0xFu, v10, this, v2, 0LL);
     }
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, (__int64)&WPP_107d044d66f03ac8dbb72b876c94cd4d_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_107d044d66f03ac8dbb72b876c94cd4d_Traceguids);
   }
   return 0LL;
 }

@@ -98,7 +98,7 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
   __int64 v16; // rcx
   void *v17; // rbx
   struct _DEVICE_OBJECT *v18; // rsi
-  PDEVICE_OBJECT v19; // rcx
+  struct _DEVICE_OBJECT *v19; // rcx
   __int64 v20; // rcx
   __int64 v21; // rcx
   unsigned int *v22; // rbx
@@ -344,7 +344,7 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
       }
       while ( (__int64)v4 < (__int64)&PiDDBLock );
       IopInitializeResourceMap(a1);
-      IopAllocateBootResourcesRoutine = (__int64)&IopReportBootResources;
+      IopAllocateBootResourcesRoutine = (__int64)IopReportBootResources;
       IopInitReservedResourceList = 0LL;
       PnpDefaultInterfaceType = 1;
       ArbInitializeOsInaccessibleRange(dword_140C65BA0);
@@ -559,7 +559,7 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
       v18 = DeviceObject;
       v19 = DeviceObject;
       DeviceObject->Flags |= 0x1000u;
-      CachedContextBaseKey = PipAllocateDeviceNode((__int64)v19, (__int64)&IopRootDeviceNode);
+      CachedContextBaseKey = PipAllocateDeviceNode(v19, (__int64)&IopRootDeviceNode);
       if ( IopRootDeviceNode )
       {
         PipSetDevNodeFlags((__int64)IopRootDeviceNode, 305);

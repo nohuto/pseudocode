@@ -16,6 +16,6 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
   {
     Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceOperationComplete(a1);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 48));
-  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 24));
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)(a1 + 48));
+  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((struct IUnknown *)(a1 + 24));
 }

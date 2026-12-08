@@ -16,7 +16,7 @@ __int64 __fastcall input_profile_settings::ParseCustomString(
         struct _GUID *a4,
         struct _GUID *a5)
 {
-  const unsigned __int16 *v7; // r14
+  _QWORD *v7; // r14
   unsigned int v9; // ebx
   struct _GUID *v10; // r15
   __int64 v11; // rdi
@@ -31,7 +31,7 @@ __int64 __fastcall input_profile_settings::ParseCustomString(
   unsigned int v21[4]; // [rsp+30h] [rbp-38h] BYREF
   HSTRING string; // [rsp+70h] [rbp+8h] BYREF
 
-  v7 = (const unsigned __int16 *)a2;
+  v7 = (_QWORD *)a2;
   v9 = 0;
   if ( !this )
   {
@@ -131,7 +131,7 @@ LABEL_28:
     }
     v9 = CompactTagFromBcp47Internal((__int64)string, (__int64)v7);
     WindowsDeleteString(string);
-    if ( !*(_QWORD *)v7 )
+    if ( !*v7 )
     {
       v9 = -2147024809;
       if ( (Microsoft_WindowsPhone_InputEnableBits & 1) == 0 )

@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<BackTracker,IUnkno
   volatile signed __int32 **v4; // rax
   Microsoft::WRL::Details *v5; // rbx
   Microsoft::WRL::Details *v6; // r9
-  __int64 (__fastcall *v7)(Microsoft::WRL::Details *, GUID *, Microsoft::WRL::Details **); // rax
+  __int64 (__fastcall *v7)(Microsoft::WRL::Details *, GUID *, Microsoft::WRL::Details **, Microsoft::WRL::Details *); // rax
   int Interface; // eax
   void *v10; // [rsp+30h] [rbp+8h] BYREF
 
@@ -44,8 +44,8 @@ LABEL_6:
     }
     goto LABEL_6;
   }
-  v7 = **(__int64 (__fastcall ***)(Microsoft::WRL::Details *, GUID *, Microsoft::WRL::Details **))v5;
-  if ( (char *)v7 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IBackComponentService,IInAppBackHandlerNotifications,ITabletModeChangeListener,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>::QueryInterface )
+  v7 = **(__int64 (__fastcall ***)(Microsoft::WRL::Details *, GUID *, Microsoft::WRL::Details **, Microsoft::WRL::Details *))v5;
+  if ( v7 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IBackComponentService,IInAppBackHandlerNotifications,ITabletModeChangeListener,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IBackComponentService,IInAppBackHandlerNotifications,ITabletModeChangeListener,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>::QueryInterface(
                   v5,
@@ -55,7 +55,10 @@ LABEL_6:
   }
   else
   {
-    Interface = v7(v5, &GUID_00000000_0000_0000_c000_000000000046, a1);
+    Interface = ((__int64 (__fastcall *)(Microsoft::WRL::Details *, GUID *, Microsoft::WRL::Details **))v7)(
+                  v5,
+                  &GUID_00000000_0000_0000_c000_000000000046,
+                  a1);
   }
   v3 = Interface;
   (*(void (__fastcall **)(Microsoft::WRL::Details *))(*(_QWORD *)v5 + 16LL))(v5);

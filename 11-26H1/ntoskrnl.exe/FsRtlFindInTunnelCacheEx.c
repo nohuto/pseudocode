@@ -43,7 +43,7 @@ BOOLEAN FsRtlFindInTunnelCacheEx(
   v21[1] = (__int64)v21;
   v21[0] = (__int64)v21;
   ExAcquireFastMutex(&Cache->Mutex);
-  FsRtlPruneTunnelCache((__int64)Cache, v21);
+  FsRtlPruneTunnelCache(Cache, v21);
   v13 = Cache->Cache;
   while ( v13 )
   {

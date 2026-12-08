@@ -19,7 +19,7 @@ unsigned __int64 __fastcall MiMirrorAddPagesToBrownList(int a1, unsigned __int64
 
   v3 = 32LL * a1;
   v4 = a3;
-  RtlSetBitsEx((__int64)&MiState + v3 + 10104, a2, a3);
+  RtlSetBitsEx((_RTL_BITMAP_EX *)((char *)&MiState + v3 + 10104), a2, a3);
   v6 = a2 & 0x1F;
   v7 = (volatile signed __int32 *)(*(_QWORD *)((char *)&MiState + v3 + 10128) + 4 * (a2 >> 5));
   result = v6 + v4;

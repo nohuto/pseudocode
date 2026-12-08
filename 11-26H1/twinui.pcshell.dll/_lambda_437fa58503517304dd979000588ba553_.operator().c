@@ -24,32 +24,32 @@ __int64 __fastcall lambda_437fa58503517304dd979000588ba553_::operator()(_QWORD *
   int v6; // eax
   unsigned __int64 v8; // r9
   __int64 v9; // rdx
-  __int64 v10[2]; // [rsp+20h] [rbp-40h] BYREF
+  struct tagRECT v10; // [rsp+20h] [rbp-40h] BYREF
   unsigned int v11; // [rsp+30h] [rbp-30h] BYREF
   __int64 v12[2]; // [rsp+38h] [rbp-28h] BYREF
   int v13; // [rsp+48h] [rbp-18h] BYREF
   __int64 v14[2]; // [rsp+50h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
   void *ppvOut; // [rsp+80h] [rbp+20h] BYREF
-  __int64 v17; // [rsp+88h] [rbp+28h] BYREF
+  struct IObjectArray *v17; // [rsp+88h] [rbp+28h] BYREF
   IUnknown *punk; // [rsp+90h] [rbp+30h] BYREF
 
   v17 = 0LL;
   v2 = *(__int64 **)(*a1 + 40LL);
   v3 = *v2;
   v17 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v3 + 112))(v2, &v17);
+  v4 = (*(__int64 (__fastcall **)(__int64 *, struct IObjectArray **))(v3 + 112))(v2, &v17);
   v5 = v4;
   if ( v4 >= 0 )
   {
     details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-      (__int64)v10,
+      &v10,
       v17);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::begin(
-      (__int64)v10,
+      (__int64)&v10,
       (__int64)&v11);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::end(
-      (__int64)v10,
+      (__int64)&v10,
       (__int64)&v13);
     while ( 1 )
     {
@@ -85,8 +85,8 @@ __int64 __fastcall lambda_437fa58503517304dd979000588ba553_::operator()(_QWORD *
 LABEL_11:
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v14);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v12);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v10);
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v17);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10.left);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v17);
         return 0LL;
       }
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppvOut);
@@ -106,7 +106,7 @@ LABEL_14:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&punk);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v14);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v12);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v10);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10.left);
   }
   else
   {
@@ -116,6 +116,6 @@ LABEL_14:
       (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewgesturehandler.cpp",
       (const char *)(unsigned int)v4);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v17);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v17);
   return (unsigned int)v5;
 }

@@ -28,7 +28,7 @@ __int64 __fastcall MiHugePurgeZeroList(__int64 a1, __int64 a2)
   _QWORD *v11; // r12
   __int64 v12; // r12
   unsigned int i; // [rsp+20h] [rbp-58h]
-  unsigned int v14[21]; // [rsp+24h] [rbp-54h] BYREF
+  _KSCHEDULING_GROUP_POLICY v14; // [rsp+24h] [rbp-54h] BYREF
   __int64 v15; // [rsp+80h] [rbp+8h]
   __int16 v16; // [rsp+88h] [rbp+10h]
   int v17; // [rsp+90h] [rbp+18h]
@@ -39,7 +39,7 @@ __int64 __fastcall MiHugePurgeZeroList(__int64 a1, __int64 a2)
   v16 = *(_WORD *)a1;
   CurrentIrql = 17;
   result = (unsigned __int16)KeNumberNodes;
-  v14[1] = dword_140E2DB40[0];
+  v14.AllFlags = dword_140E2DB40[0];
   for ( i = 0; v2 < (unsigned __int16)KeNumberNodes; i = v2 )
   {
     v17 = 0;
@@ -77,12 +77,12 @@ __int64 __fastcall MiHugePurgeZeroList(__int64 a1, __int64 a2)
               MiLockHugePfnInternal((__int64)v11, 0);
               if ( ((*v11 >> 4) & 0x7FFLL) == v16 && (*v11 & 7) == 1 )
               {
-                v14[0] = 0;
+                v14.Value = 0;
                 while ( _interlockedbittestandset64(ColorHeadHugeRangeBase, 3uLL) )
                 {
                   do
                   {
-                    KeYieldProcessorEx(v14);
+                    KeYieldProcessorEx(&v14);
                   }
                   while ( (*(_QWORD *)ColorHeadHugeRangeBase & 8) != 0 );
                 }

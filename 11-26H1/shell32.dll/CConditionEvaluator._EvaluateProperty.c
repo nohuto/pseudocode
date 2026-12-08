@@ -143,7 +143,7 @@ LABEL_52:
         }
         v23 = a7;
 LABEL_45:
-        v18 = BitwiseCompareValues((__int64)v24, (__int64)v22, v21, v23, a8);
+        v18 = BitwiseCompareValues(v24, v22, v21, v23, a8);
         goto LABEL_10;
       }
 LABEL_40:

@@ -10,7 +10,7 @@
  *     KeReleaseSpinLock
  */
 
-__int64 __fastcall IopAdjustFileObjectKeepAliveCount(__int64 a1, __int64 a2, int a3, _DWORD *a4, _QWORD *a5)
+__int64 __fastcall IopAdjustFileObjectKeepAliveCount(PFILE_OBJECT a1, __int64 a2, int a3, _DWORD *a4, _QWORD *a5)
 {
   _QWORD *Pool2; // rbx
   _QWORD *v6; // rsi
@@ -23,7 +23,7 @@ __int64 __fastcall IopAdjustFileObjectKeepAliveCount(__int64 a1, __int64 a2, int
   __int64 *i; // r8
   int v17; // eax
   int v18; // edx
-  __int64 v19; // r14
+  _QWORD *FileObjectExtension; // r14
   _DWORD *v20; // rax
   bool v21; // al
   __int64 v22; // [rsp+30h] [rbp-38h] BYREF
@@ -53,19 +53,19 @@ __int64 __fastcall IopAdjustFileObjectKeepAliveCount(__int64 a1, __int64 a2, int
   }
   else
   {
-    v19 = *(_QWORD *)(a1 + 208);
+    FileObjectExtension = a1->FileObjectExtension;
     v11 = 0;
-    if ( !v19 )
+    if ( !FileObjectExtension )
     {
       return 3221225485LL;
     }
-    v12 = *(_QWORD *)(v19 + 16);
+    v12 = FileObjectExtension[2];
     if ( !v12 )
     {
       return 3221225485LL;
     }
   }
-  v13 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 184));
+  v13 = KeAcquireSpinLockRaiseToDpc(&a1->IrpListLock);
   v14 = *(_QWORD *)(v12 + 24);
   v15 = v13;
   if ( v14 )
@@ -99,9 +99,9 @@ __int64 __fastcall IopAdjustFileObjectKeepAliveCount(__int64 a1, __int64 a2, int
       v6[3] = a2;
       v6[5] = a1;
       v21 = 0;
-      if ( (*(_DWORD *)(a1 + 80) & 0x20000000) != 0 )
+      if ( (a1->Flags & 0x20000000) != 0 )
       {
-        v20 = *(_DWORD **)(a1 + 208);
+        v20 = a1->FileObjectExtension;
         if ( !v20 || (*v20 & 8) == 0 )
         {
           v21 = 1;
@@ -123,7 +123,7 @@ __int64 __fastcall IopAdjustFileObjectKeepAliveCount(__int64 a1, __int64 a2, int
     v11 = -1073741811;
   }
 LABEL_12:
-  KeReleaseSpinLock((PKSPIN_LOCK)(a1 + 184), v15);
+  KeReleaseSpinLock(&a1->IrpListLock, v15);
   if ( Pool2 )
   {
     ExFreePoolWithTag(Pool2, 0);

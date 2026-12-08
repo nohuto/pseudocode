@@ -84,8 +84,7 @@ LABEL_29:
     v9 = 0LL;
     _disable();
     AbEntrySummary = CurrentThread->AbEntrySummary;
-    if ( CurrentThread->AbEntrySummary
-      || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v7, (__int64)CurrentThread)) != 0 )
+    if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v7, CurrentThread)) != 0 )
     {
       _BitScanForward(&v11, AbEntrySummary);
       v24 = v11;
@@ -163,7 +162,7 @@ LABEL_29:
 LABEL_26:
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpAtsSvmDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&ExpAtsSvmDeviceListLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpAtsSvmDeviceListLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpAtsSvmDeviceListLock);
     goto LABEL_29;

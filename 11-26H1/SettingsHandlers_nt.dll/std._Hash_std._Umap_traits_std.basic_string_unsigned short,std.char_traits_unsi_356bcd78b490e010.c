@@ -16,7 +16,7 @@
 // Hidden C++ exception states: #wind=2
 _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::emplace<std::pair<std::wstring,std::wstring>>(
         __int64 a1,
-        _QWORD *a2,
+        HSTRING_HEADER *a2,
         __int64 a3)
 {
   _QWORD *v5; // rsi
@@ -80,11 +80,11 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_
     (__int64)(v5 + 2),
     v7);
   v17 = 0LL;
-  *a2 = std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::_Insert_new_node_before(
-          v14,
-          v7,
-          v18[0],
-          v5);
+  a2->Reserved.Reserved1 = std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::_Insert_new_node_before(
+                             v14,
+                             v7,
+                             v18[0],
+                             v5);
   std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::wstring>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::wstring>,void *>>>((__int64)&v16);
-  return a2;
+  return &a2->Reserved.Reserved1;
 }

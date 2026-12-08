@@ -14,7 +14,7 @@ __int64 __fastcall CImmersiveWindowFactoryBase::InitializeWithPosition(
         const unsigned __int16 *a3,
         const struct tagRECT *a4)
 {
-  unsigned __int64 v8; // r9
+  __int64 v8; // r9
   __int64 result; // rax
   __int64 v10; // [rsp+20h] [rbp-18h]
 
@@ -28,11 +28,17 @@ __int64 __fastcall CImmersiveWindowFactoryBase::InitializeWithPosition(
     ++v8;
   }
   while ( a3[v8] );
-  result = _AllocStringWorker<CTCoAllocPolicy>(this, (__int64)a2, a3, v8, v10, this + 8);
+  result = _AllocStringWorker<CTCoAllocPolicy>(
+             this,
+             (__int64)a2,
+             a3,
+             (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)v8,
+             v10,
+             this + 8);
   if ( (int)result >= 0 )
   {
-    return (*((__int64 (__fastcall **)(char *, struct IImmersiveMonitor *, const struct tagRECT *))*(this - 9) + 9))(
-             (char *)this - 72,
+    return (*((__int64 (__fastcall **)(void **, struct IImmersiveMonitor *, const struct tagRECT *))*(this - 9) + 9))(
+             this - 9,
              a2,
              a4);
   }

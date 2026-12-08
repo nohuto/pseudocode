@@ -71,7 +71,7 @@ __int64 __fastcall NtfsRestartIndexEnumeration(
   __int64 *v45; // r11
   signed int v46; // eax
   char v47; // bl
-  __int64 v48; // rax
+  __int64 v48; // r8
   unsigned __int8 v49; // r9
   char v50; // dl
   __int64 v51; // r9

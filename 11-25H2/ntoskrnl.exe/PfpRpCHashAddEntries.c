@@ -15,7 +15,7 @@ __int64 __fastcall PfpRpCHashAddEntries(__int64 a1, __int64 a2, unsigned __int64
   __int64 v5; // rsi
   int v6; // ecx
   __int64 *v7; // rdi
-  unsigned __int64 v9; // rbp
+  __int64 *v9; // rbp
   unsigned int v10; // r15d
   int v12; // esi
   _QWORD *v13; // rbx
@@ -35,13 +35,13 @@ __int64 __fastcall PfpRpCHashAddEntries(__int64 a1, __int64 a2, unsigned __int64
   v6 = *(_DWORD *)(a2 + 8);
   P = 0LL;
   v7 = a4;
-  v9 = (unsigned __int64)a4 + ((unsigned __int64)a5 << v6);
+  v9 = (__int64 *)((char *)a4 + ((unsigned __int64)a5 << v6));
   v10 = 1 << v6;
   if ( a5 )
   {
     FsRtlAcquirePushLockExclusive(a3);
   }
-  while ( (unsigned __int64)v7 < v9 )
+  while ( v7 < v9 )
   {
     if ( (unsigned int)(2 * *(_DWORD *)(a2 + 16)) >= *(_DWORD *)(a2 + 12) )
     {

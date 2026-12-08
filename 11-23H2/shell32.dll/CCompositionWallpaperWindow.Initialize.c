@@ -61,7 +61,7 @@ __int64 __fastcall CCompositionWallpaperWindow::Initialize(CCompositionWallpaper
       }
       v15 = 0x46FFFE0046FFFE00LL;
       winrt::impl::consume_Windows_UI_Composition_IVisual<winrt::Windows::UI::Composition::SpriteVisual>::Size(
-        (__int64 *)this + 27,
+        (struct IInspectable *)this + 27,
         &v15);
       winrt::impl::base_one<winrt::Windows::UI::Composition::SpriteVisual,winrt::Windows::UI::Composition::Visual>::operator winrt::Windows::UI::Composition::Visual(
         (void (__fastcall ****)(_QWORD, void *, __int64 *))this + 27,

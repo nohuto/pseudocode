@@ -130,7 +130,7 @@ LABEL_60:
         }
         result = RtlpFindActivationContextSection_FillOutReturnedData(
                    Flags,
-                   (__int64)ReturnedData,
+                   ReturnedData,
                    (_ACTIVATION_CONTEXT *)v13,
                    (__int64)&v30,
                    (__int64)v14,

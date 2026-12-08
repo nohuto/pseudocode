@@ -30,14 +30,14 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
   int v13[2]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   HSTRING v15; // [rsp+50h] [rbp+18h] BYREF
-  va_list va; // [rsp+50h] [rbp+18h]
-  HSTRING v17; // [rsp+58h] [rbp+20h] BYREF
-  va_list va1; // [rsp+58h] [rbp+20h]
-  HSTRING v19; // [rsp+60h] [rbp+28h] BYREF
-  va_list va2; // [rsp+60h] [rbp+28h]
-  HSTRING v21; // [rsp+68h] [rbp+30h] BYREF
-  va_list va3; // [rsp+68h] [rbp+30h]
+  HSTRING v16; // [rsp+58h] [rbp+20h] BYREF
+  HSTRING v17; // [rsp+60h] [rbp+28h] BYREF
+  HSTRING v18; // [rsp+68h] [rbp+30h] BYREF
   va_list va4; // [rsp+70h] [rbp+38h] BYREF
+  va_list va; // [rsp+50h] [rbp+18h]
+  va_list va1; // [rsp+58h] [rbp+20h]
+  va_list va2; // [rsp+60h] [rbp+28h]
+  va_list va3; // [rsp+68h] [rbp+30h]
 
   va_start(va4, a2);
   va_start(va3, a2);
@@ -46,11 +46,11 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
   va_start(va, a2);
   v15 = va_arg(va1, HSTRING);
   va_copy(va2, va1);
-  v17 = va_arg(va2, HSTRING);
+  v16 = va_arg(va2, HSTRING);
   va_copy(va3, va2);
-  v19 = va_arg(va3, HSTRING);
+  v17 = va_arg(va3, HSTRING);
   va_copy(va4, va3);
-  v21 = va_arg(va4, HSTRING);
+  v18 = va_arg(va4, HSTRING);
   try
   {
     if ( !a2 )
@@ -114,7 +114,7 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
         v13[0]);
     }
     v8 = (__int64 *)(a1 + 192);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,0>>::InternalRelease((__int64 *)(a1 + 192));
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,0>>::InternalRelease((HSTRING_HEADER *)(a1 + 192));
     *(_QWORD *)(a1 + 192) = 0LL;
     v9 = operator new(0x88uLL, (const struct std::nothrow_t *)&std::nothrow);
     *(_QWORD *)v13 = v9;

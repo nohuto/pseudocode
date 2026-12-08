@@ -50,7 +50,7 @@ __int64 __fastcall KiAcquireReleaseDpcData(__int64 a1)
         while ( v7 != (_DWORD)result );
         if ( (result & 0x200000) != 0 )
         {
-          result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();

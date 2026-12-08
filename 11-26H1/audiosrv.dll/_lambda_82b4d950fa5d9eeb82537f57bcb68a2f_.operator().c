@@ -169,7 +169,7 @@ __int64 __fastcall lambda_82b4d950fa5d9eeb82537f57bcb68a2f_::operator()(__int64 
       v29 = (*(__int64 (__fastcall **)(__int64, PROPVARIANT *))(*(_QWORD *)v35 + 56LL))(v35, &pvar);
       winrt::check_hresult(&v34, v29, &v38);
       winrt::impl::make_scoped_input_vector_view<winrt::guid,std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<winrt::guid>>>>(
-        (__int64 *)&pvar,
+        &pvar,
         **(_QWORD **)(a1 + 8),
         *(_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL));
       *((_BYTE *)&pvar.decVal + 16) = 1;
@@ -183,7 +183,7 @@ __int64 __fastcall lambda_82b4d950fa5d9eeb82537f57bcb68a2f_::operator()(__int64 
               v40);
       winrt::check_hresult(&v34, v30, &v38);
       v31 = v40[0];
-      winrt::param::vector_view<winrt::guid>::~vector_view<winrt::guid>((__int64 *)&pvar);
+      winrt::param::vector_view<winrt::guid>::~vector_view<winrt::guid>(&pvar);
       v32 = CoSetProxyBlanket(v31, 0xFFFFFFFF, 0, 0LL, 0, 3u, 0LL, 0);
       v33 = v32;
       if ( v32 >= 0 )

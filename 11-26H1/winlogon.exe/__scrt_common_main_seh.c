@@ -78,7 +78,7 @@ __int64 _scrt_common_main_seh()
   }
   show_window_mode = _scrt_get_show_window_mode();
   narrow_winmain_command_line_0 = (CHAR *)o__get_narrow_winmain_command_line_0();
-  v9 = WinMain(&_ImageBase, 0LL, narrow_winmain_command_line_0, show_window_mode);
+  v9 = WinMain((HINSTANCE)&_ImageBase, 0LL, narrow_winmain_command_line_0, show_window_mode);
   if ( !_scrt_is_managed_app() )
   {
     o_exit_0(v9);

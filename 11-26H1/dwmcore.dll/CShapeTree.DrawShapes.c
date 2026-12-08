@@ -295,7 +295,11 @@ LABEL_30:
     }
     else
     {
-      (*(void (__fastcall **)(_QWORD, __m128 *))(**(_QWORD **)(v33 - 192) + 88LL))(*(_QWORD *)(v33 - 192), &v65);
+      (*(void (__fastcall **)(_QWORD, __m128 *, const struct D2D_SIZE_F *, __int64))(**(_QWORD **)(v33 - 192) + 88LL))(
+        *(_QWORD *)(v33 - 192),
+        &v65,
+        a3,
+        a4);
       v61 = _mm_shuffle_ps((__m128)0LL, (__m128)0LL, 225);
       v61.m128_f32[0] = 0.0;
       v38 = 0.0;

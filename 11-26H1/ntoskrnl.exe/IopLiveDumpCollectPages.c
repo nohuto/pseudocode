@@ -83,7 +83,7 @@ __int64 __fastcall IopLiveDumpCollectPages(__int64 a1)
       *(_QWORD *)(a1 + 16),
       *(_QWORD *)(a1 + 24),
       *(_QWORD *)(a1 + 32),
-      (__int64)KeGetCurrentThread());
+      KeGetCurrentThread());
   }
   if ( (*(_DWORD *)(a1 + 80) & 1) != 0 )
   {
@@ -95,7 +95,7 @@ __int64 __fastcall IopLiveDumpCollectPages(__int64 a1)
       *(unsigned __int64 *)((char *)&CurrentPrcb->Context[1].P2Home + SLODWORD(CurrentPrcb->Context[1].P3Home)) = CompactionMaskInit | 0x8000000000000000uLL;
     }
     RtlCaptureContext2(CurrentPrcb->Context);
-    KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v7);
+    KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v7);
   }
   else
   {
@@ -109,7 +109,7 @@ __int64 __fastcall IopLiveDumpCollectPages(__int64 a1)
       *(unsigned __int64 *)((char *)&v8->Context[1].P2Home + SLODWORD(v8->Context[1].P3Home)) = v11 | 0x8000000000000000uLL;
     }
     RtlCaptureContext2(v8->Context);
-    KiSaveProcessorControlState((__int64)&v8->ProcessorState, v12);
+    KiSaveProcessorControlState(&v8->ProcessorState, v12);
     if ( v9 != -840 )
     {
       memset_0((void *)(v9 + 840), 0, 0xBB8uLL);

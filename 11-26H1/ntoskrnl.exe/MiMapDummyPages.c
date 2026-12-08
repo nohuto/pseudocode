@@ -20,7 +20,7 @@
 void MiMapDummyPages()
 {
   unsigned __int64 v0; // rdi
-  char *AnyMultiplexedVm; // r14
+  _KPROCESS *AnyMultiplexedVm; // r14
   unsigned int i; // esi
   int v3; // r8d
   __int64 v4; // rdx
@@ -39,7 +39,7 @@ void MiMapDummyPages()
   {
     MxInstallMoreMemory(6);
   }
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(4);
   for ( i = 0; i < 3; ++i )
   {
     if ( i >= 2 )
@@ -54,7 +54,7 @@ void MiMapDummyPages()
     }
     ValidPte = MiMakeValidPte(v0, v4, v3);
     v6 = ((v0 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v7 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+    v7 = MiLockWorkingSetShared(AnyMultiplexedVm);
     MiLockPageTableInternal((__int64)AnyMultiplexedVm, v6, 0);
     v8 = 0;
     v9 = 0xFFFFF6FB7DBED000uLL;

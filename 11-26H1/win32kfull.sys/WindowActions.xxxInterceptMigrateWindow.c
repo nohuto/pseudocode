@@ -180,7 +180,7 @@ char __fastcall WindowActions::xxxInterceptMigrateWindow(
                       v32,
                       &v76,
                       v77,
-                      (int *)&v79);
+                      &v79);
       if ( !(_BYTE)v24 )
       {
         return (char)v24;
@@ -368,7 +368,7 @@ char __fastcall WindowActions::xxxInterceptMigrateWindow(
         v71);
     }
     v79.kinds |= 0x100u;
-    LOBYTE(v24) = xxxSendMessage(a1, 838LL, 0LL, &v79);
+    LOBYTE(v24) = xxxSendMessage((_SLIST_HEADER **)a1, 838LL, 0LL, (void **)&v79);
   }
   else
   {

@@ -30,7 +30,7 @@ __int64 __fastcall Windows::Internal::UI::StartScreen::FormatMrtResourceString(
     v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
             pv,
             (__int64)&pszDefault,
-            0xFFFFFFFFFFFFFFFFuLL);
+            (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v8 = v10;
     if ( v10 < 0 )
     {
@@ -52,7 +52,7 @@ __int64 __fastcall Windows::Internal::UI::StartScreen::FormatMrtResourceString(
     v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            pv,
            (__int64)this,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     v8 = v7;
     if ( v7 < 0 )
     {

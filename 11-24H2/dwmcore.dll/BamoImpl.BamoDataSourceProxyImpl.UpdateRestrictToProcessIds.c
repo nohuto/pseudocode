@@ -21,7 +21,7 @@ __int64 __fastcall BamoImpl::BamoDataSourceProxyImpl::UpdateRestrictToProcessIds
         const char *a4)
 {
   Microsoft::BamoImpl::BamoProxyImpl *v4; // rdi
-  void (__fastcall ***v5)(_QWORD); // rsi
+  void (__fastcall ***v5)(_QWORD, __int64, __int64, const char *); // rsi
   char v6; // r12
   __int64 v8; // rsi
   struct Microsoft::BamoImpl::BamoProxyImpl *v9; // rax
@@ -68,7 +68,7 @@ __int64 __fastcall BamoImpl::BamoDataSourceProxyImpl::UpdateRestrictToProcessIds
       }
       return v11;
     }
-    v5 = (void (__fastcall ***)(_QWORD))((char *)v9 - 16);
+    v5 = (void (__fastcall ***)(_QWORD, __int64, __int64, const char *))((char *)v9 - 16);
   }
   v13 = (char *)this + 28;
   v14 = (char *)this + 28;
@@ -79,7 +79,7 @@ __int64 __fastcall BamoImpl::BamoDataSourceProxyImpl::UpdateRestrictToProcessIds
       *(Microsoft::BamoImpl::BaseBamoConnectionImpl **)(*(_QWORD *)(*((_QWORD *)this + 2) + 24LL) + 32LL),
       a3,
       a4);
-    v15 = (*(__int64 (__fastcall **)(char *, void (__fastcall ***)(_QWORD)))(*((_QWORD *)this - 2) + 104LL))(
+    v15 = (*(__int64 (__fastcall **)(char *, void (__fastcall ***)(_QWORD, __int64, __int64, const char *)))(*((_QWORD *)this - 2) + 104LL))(
             (char *)this - 16,
             v5);
     if ( v15 < 0 )
@@ -102,12 +102,12 @@ __int64 __fastcall BamoImpl::BamoDataSourceProxyImpl::UpdateRestrictToProcessIds
   *((_QWORD *)this + 5) = v5;
   if ( v5 )
   {
-    (**v5)(v5);
+    (**v5)(v5, a2, a3, a4);
     v13 = v14;
   }
   if ( v19 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 8LL))(v19);
+    (*(void (__fastcall **)(__int64, __int64, __int64, const char *))(*(_QWORD *)v19 + 8LL))(v19, a2, a3, a4);
   }
   if ( v4 )
   {

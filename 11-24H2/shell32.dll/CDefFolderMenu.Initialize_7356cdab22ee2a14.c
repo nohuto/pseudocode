@@ -25,7 +25,7 @@ __int64 __fastcall CDefFolderMenu::Initialize(CDefFolderMenu *this, const ITEMID
   IUnknown_Set((IUnknown **)this + 11, a3);
   if ( !a2
     || (ILFree(*((LPITEMIDLIST *)this + 23)), v8 = SHILClone(a2, (struct _ITEMIDLIST_RELATIVE **)this + 23), v8 >= 0)
-    && (SafeRelease<IViewSettings>((__int64 *)this + 14),
+    && (SafeRelease<IViewSettings>((IUnknown *)this + 14),
         v8 = SHBindToObject(0LL, a2, 0LL, &GUID_000214e6_0000_0000_c000_000000000046, (void **)this + 14),
         v8 >= 0) )
   {

@@ -29,7 +29,7 @@ NTSTATUS IoSetFsTrackOffsetState(PIRP Irp, PIO_IRP_EXT_TRACK_OFFSET_HEADER FsTra
       }
     }
   }
-  IrpExtension = IopAllocateIrpExtension((__int64)Irp, 5);
+  IrpExtension = IopAllocateIrpExtension(Irp, 5);
   if ( !IrpExtension )
   {
     return STATUS_INSUFFICIENT_RESOURCES;

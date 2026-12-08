@@ -39,8 +39,8 @@ void __fastcall CClassicWindowManager::RecomputeOwnerForDirectOwnees(
   HWND Window; // r12
   unsigned __int64 v19; // r13
   unsigned __int64 i; // r14
-  __int64 (__fastcall ***v21)(__int64, __int64, CClassicWindow **); // rdi
-  __int64 (__fastcall *v22)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v21)(__int64, GUID *, CClassicWindow **); // rdi
+  __int64 (__fastcall *v22)(__int64, GUID *, CClassicWindow **); // rax
   int v23; // eax
   bool (__fastcall *v24)(HWND *, HWND); // rax
   bool IsEqualByHWND; // al
@@ -49,8 +49,8 @@ void __fastcall CClassicWindowManager::RecomputeOwnerForDirectOwnees(
   bool v28; // zf
   int v29; // eax
   CClassicWindow *v30; // rcx
-  __int64 (__fastcall ***v31)(__int64, __int64, CClassicWindow **); // rcx
-  __int64 (__fastcall *v32)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v31)(__int64, GUID *, CClassicWindow **); // rcx
+  __int64 (__fastcall *v32)(__int64, GUID *, CClassicWindow **); // rax
   int v33; // eax
   __int64 v34; // r8
   __int64 v35; // r9
@@ -117,7 +117,7 @@ void __fastcall CClassicWindowManager::RecomputeOwnerForDirectOwnees(
         v19 = 0LL;
         for ( i = 0LL; i < *((_QWORD *)v4 + 25); ++i )
         {
-          v21 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*((_QWORD *)v4 + 24) + 8 * i);
+          v21 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*((_QWORD *)v4 + 24) + 8 * i);
           if ( v21 )
           {
             ((void (__fastcall *)(_QWORD))(*v21)[1])(*(_QWORD *)(*((_QWORD *)v4 + 24) + 8 * i));
@@ -128,12 +128,12 @@ void __fastcall CClassicWindowManager::RecomputeOwnerForDirectOwnees(
           {
             v23 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
                     (__int64)v21,
-                    (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+                    &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
                     &v38);
           }
           else
           {
-            v23 = v22((__int64)v21, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v38);
+            v23 = v22((__int64)v21, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v38);
           }
           if ( v23 >= 0
             && ((v24 = *(bool (__fastcall **)(HWND *, HWND))(*(_QWORD *)v38 + 192LL),
@@ -154,7 +154,7 @@ void __fastcall CClassicWindowManager::RecomputeOwnerForDirectOwnees(
             v38 = 0LL;
             (*(void (__fastcall **)(CClassicWindow *))(*(_QWORD *)v27 + 16LL))(v27);
           }
-          ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v21)[2])(v21);
+          ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v21)[2])(v21);
           v28 = v26 == 0;
           v4 = this;
           if ( v28 )
@@ -167,13 +167,13 @@ void __fastcall CClassicWindowManager::RecomputeOwnerForDirectOwnees(
         v29 = -2147319765;
 LABEL_43:
         if ( v29 >= 0
-          && ((v31 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*((_QWORD *)v4 + 24) + 8 * v19),
+          && ((v31 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*((_QWORD *)v4 + 24) + 8 * v19),
                v32 = **v31,
                (char *)v32 != (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface)
-            ? (v33 = v32((__int64)v31, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v46))
+            ? (v33 = v32((__int64)v31, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v46))
             : (v33 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
                        (__int64)v31,
-                       (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+                       &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
                        &v46)),
               v33 >= 0
            && ((v36 = *(char (__fastcall **)(CClassicWindow *, __int64, __int64, __int64))(*(_QWORD *)v46 + 128LL),

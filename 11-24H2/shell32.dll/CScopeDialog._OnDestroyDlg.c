@@ -15,7 +15,7 @@ void __fastcall CScopeDialog::_OnDestroyDlg(CScopeDialog *this)
   LocalFree(*((HLOCAL *)this + 24));
   LocalFree(*((HLOCAL *)this + 25));
   LocalFree(*((HLOCAL *)this + 26));
-  SafeRelease<IViewSettings>((__int64 *)this + 15);
+  SafeRelease<IViewSettings>((IUnknown *)this + 15);
   v2 = (IUnknown *)*((_QWORD *)this + 7);
   if ( v2 )
   {

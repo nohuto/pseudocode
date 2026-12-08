@@ -14,7 +14,7 @@ void __fastcall CAnimatedTransitionVisual::SetEndAlpha(CAnimatedTransitionVisual
 {
   int *v2; // rax
   __int64 v3; // rdx
-  int v4; // [rsp+38h] [rbp+10h] BYREF
+  struct tagPOINT v4; // [rsp+38h] [rbp+10h] BYREF
 
   *((float *)this + 217) = a2;
   v2 = ___ConvertDirtyEnumToFlag__MW4DTCVIDirtyFlags_CDesktopThumbnailCVIVisual__09_00__YA_AVDirtyFlags__XZ(&v4);

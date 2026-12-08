@@ -114,7 +114,7 @@ void __fastcall ndisUnbindProtocolOpen(struct _NDIS_MINIPORT_BLOCK *a1, struct _
     DWORD2(v22) = 0;
     a2->UnsolicitedUnbindEvent = v23;
     a2->PendingLegacyUnbind = 1;
-    NdisCloseAdapter(&v25, (__int64)a2);
+    NdisCloseAdapter(&v25, a2);
   }
   else if ( ProtocolHandle->MajorNdisVersion < 6u )
   {

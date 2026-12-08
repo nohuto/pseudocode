@@ -79,7 +79,7 @@ LABEL_3:
     }
     *((_QWORD *)v4 + 1) = *(_QWORD *)(a1 + 8);
     *((_QWORD *)v4 + 2) = StorUnitDereferenceDeviceObject;
-    *((_QWORD *)v4 + 3) = &StorUnitStartBypassIo;
+    *((_QWORD *)v4 + 3) = StorUnitStartBypassIo;
     v10 = 40LL;
     *a3 = 1;
   }

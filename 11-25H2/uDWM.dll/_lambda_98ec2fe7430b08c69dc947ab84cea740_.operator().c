@@ -46,7 +46,7 @@ __int64 __fastcall lambda_98ec2fe7430b08c69dc947ab84cea740_::operator()(__int64 
     }
     if ( lpVtbl )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v12);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v12);
     }
     result = 0LL;
   }
@@ -55,7 +55,7 @@ __int64 __fastcall lambda_98ec2fe7430b08c69dc947ab84cea740_::operator()(__int64 
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x68,
-                           (unsigned int)"clientcore\\windows\\dwm\\udwm\\transitions.toplevelwindow3dwrapper.cpp",
+                           (__int64)"clientcore\\windows\\dwm\\udwm\\transitions.toplevelwindow3dwrapper.cpp",
                            v4);
   }
   return result;

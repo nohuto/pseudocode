@@ -12,26 +12,20 @@
 __int64 __fastcall LoggerHelpers::ULONGLONGToPWSTR(LoggerHelpers *this, _QWORD *a2, unsigned __int16 **a3)
 {
   int v4; // ebx
-  __int64 v5; // rcx
-  __int64 v7; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v8; // [rsp+28h] [rbp-20h]
-  __int64 v9; // [rsp+30h] [rbp-18h]
+  PVOID Reserved1; // rcx
+  HSTRING_HEADER v7; // [rsp+20h] [rbp-28h] BYREF
 
   *a2 = 0LL;
-  v7 = 0LL;
-  v8 = 0LL;
-  v9 = 0LL;
+  memset(&v7, 0, sizeof(v7));
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
          &v7,
          L"%llu",
          this);
   if ( v4 >= 0 )
   {
-    v5 = v7;
-    v7 = 0LL;
-    v9 = 0LL;
-    v8 = 0LL;
-    *a2 = v5;
+    Reserved1 = v7.Reserved.Reserved1;
+    memset(&v7, 0, sizeof(v7));
+    *a2 = Reserved1;
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v7);
   return (unsigned int)v4;

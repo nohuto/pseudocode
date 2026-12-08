@@ -6,14 +6,14 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-char __fastcall NtfsFlushCacheOnNewStack(__int64 a1, __int64 a2, int a3, unsigned int *a4)
+char __fastcall NtfsFlushCacheOnNewStack(__int64 a1, __int64 a2, int a3, IO_STATUS_BLOCK *a4)
 {
   NTSTATUS v5; // eax
   unsigned int v6; // ebx
   _QWORD v8[2]; // [rsp+30h] [rbp-38h] BYREF
   int v9; // [rsp+40h] [rbp-28h]
   int v10; // [rsp+44h] [rbp-24h]
-  unsigned int *v11; // [rsp+48h] [rbp-20h]
+  IO_STATUS_BLOCK *v11; // [rsp+48h] [rbp-20h]
   __int64 v12; // [rsp+50h] [rbp-18h]
 
   v10 = 0;
@@ -22,7 +22,7 @@ char __fastcall NtfsFlushCacheOnNewStack(__int64 a1, __int64 a2, int a3, unsigne
   v8[1] = a2;
   v9 = a3;
   v11 = a4;
-  v5 = KeExpandKernelStackAndCalloutEx(NtfsFlushCacheCallout, v8, 0x6000uLL, 0, 0LL);
+  v5 = KeExpandKernelStackAndCalloutEx((PEXPAND_STACK_CALLOUT)NtfsFlushCacheCallout, v8, 0x6000uLL, 0, 0LL);
   v6 = v5;
   if ( v5 < 0 )
   {
@@ -48,7 +48,7 @@ char __fastcall NtfsFlushCacheOnNewStack(__int64 a1, __int64 a2, int a3, unsigne
     }
     if ( a4 )
     {
-      *a4 = v6;
+      a4->Status = v6;
     }
   }
   return v5;

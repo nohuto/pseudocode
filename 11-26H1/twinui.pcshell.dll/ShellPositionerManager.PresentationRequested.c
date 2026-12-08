@@ -37,7 +37,7 @@ __int64 __fastcall ShellPositionerManager::PresentationRequested(
   _QWORD *v11; // rax
   char v12; // r14
   __int64 v13; // rbx
-  int (__fastcall *v14)(__int64, __int64 *); // rdi
+  int (__fastcall *v14)(__int64, struct IInspectable **); // rdi
   int v15; // eax
   __int64 v16; // rdx
   __int64 v17; // rdi
@@ -63,7 +63,7 @@ __int64 __fastcall ShellPositionerManager::PresentationRequested(
   __int64 v37; // rdx
   struct IImmersiveMonitor *v39; // [rsp+40h] [rbp-C0h] BYREF
   IUnknown *v40; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v41; // [rsp+50h] [rbp-B0h] BYREF
+  struct IInspectable *v41; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v42; // [rsp+58h] [rbp-A8h] BYREF
   struct IShellPositionerPriority *v43; // [rsp+60h] [rbp-A0h] BYREF
   __int64 v44; // [rsp+68h] [rbp-98h] BYREF
@@ -116,7 +116,7 @@ LABEL_5:
     }
     v11 = wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
             &v47,
-            (__int64)v3);
+            v3);
     wil::com_ptr_t<IInspectable,wil::err_exception_policy>::query<IPresentationRequestedArgs>(
       (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))v11,
       &v42);
@@ -126,8 +126,8 @@ LABEL_5:
     v12 = 0;
     v41 = 0LL;
     v13 = v42;
-    v14 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v42 + 32LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v41);
+    v14 = *(int (__fastcall **)(__int64, struct IInspectable **))(*(_QWORD *)v42 + 32LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v41);
     if ( v14(v13, &v41) >= 0 )
     {
       wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
@@ -152,7 +152,7 @@ LABEL_9:
 LABEL_10:
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v46);
 LABEL_11:
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v41);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v41);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v42);
         goto LABEL_5;
@@ -163,7 +163,7 @@ LABEL_11:
         if ( v50 > 1 )
         {
           wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v46);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v41);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v41);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
           wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v42);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
@@ -186,7 +186,7 @@ LABEL_11:
           {
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v44);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v46);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v41);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v41);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v42);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);
@@ -287,7 +287,7 @@ LABEL_34:
 LABEL_56:
       wil::ActivityBase<WindowManagementLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v53);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v45);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v41);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v41);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v42);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v40);

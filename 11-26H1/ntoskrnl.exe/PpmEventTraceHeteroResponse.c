@@ -41,17 +41,17 @@ void PpmEventTraceHeteroResponse(__int64 a1, ULONGLONG a2, ULONGLONG a3, ...)
   int v32; // [rsp+58h] [rbp-31h] BYREF
   char v33[64]; // [rsp+60h] [rbp-29h] BYREF
   unsigned __int64 v34; // [rsp+F8h] [rbp+6Fh] BYREF
-  va_list va; // [rsp+F8h] [rbp+6Fh]
-  __int64 v36; // [rsp+100h] [rbp+77h] BYREF
-  va_list va1; // [rsp+100h] [rbp+77h]
+  __int64 v35; // [rsp+100h] [rbp+77h] BYREF
   va_list va2; // [rsp+108h] [rbp+7Fh] BYREF
+  va_list va; // [rsp+F8h] [rbp+6Fh]
+  va_list va1; // [rsp+100h] [rbp+77h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v34 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v36 = va_arg(va2, _QWORD);
+  v35 = va_arg(va2, _QWORD);
   UserData = PpmEventPerfCheckData;
   v32 = 0;
   v31 = 0;
@@ -105,7 +105,7 @@ void PpmEventTraceHeteroResponse(__int64 a1, ULONGLONG a2, ULONGLONG a3, ...)
         }
         PpmEventAddAffinityMaskAsSubset(
           0LL,
-          (_WORD *)(a1 + 16),
+          (struct _KAFFINITY_EX *)(a1 + 16),
           (__int64)v30,
           (__int64)v33,
           (__int64)UserData,

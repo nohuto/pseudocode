@@ -23,6 +23,6 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_SearchFullActi
   }
   v5 = tip2::tip_test<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>::ensure_data(a1);
   *((_DWORD *)*v5 + 18) |= 0x800u;
-  tip2::details::shared_data<1,0,0>::start((__int64)(*v5 + 2), a2);
+  tip2::details::shared_data<1,0,0>::start((__int64)(*v5 + 2), (GUID *)a2);
   return a2;
 }

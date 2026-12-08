@@ -47,7 +47,7 @@ __int64 __fastcall PopGetPolicyWorker(int a1)
       SchedulerAssist[5] &= result;
       if ( v7 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -28,14 +28,14 @@ __int64 __fastcall CPTPEngine::DoTPButtonProcessing(RECT *this, struct PTPInput 
   LONG right; // edi
   int v10; // r10d
   int v11; // r12d
-  BOOL v12; // r8d
+  _BOOL8 v12; // r8
   LONG left; // edx
   unsigned int v16; // edi
   unsigned int v17; // ecx
-  unsigned int v18; // ecx
+  LONG v18; // ecx
   LONG v20; // r9d
   LONG v21; // edi
-  int v22; // r14d
+  LONG v22; // r14d
   int v23; // edi
   unsigned int v24; // esi
   char *v25; // r11
@@ -45,10 +45,10 @@ __int64 __fastcall CPTPEngine::DoTPButtonProcessing(RECT *this, struct PTPInput 
   __int64 v29; // rcx
   LONG v30; // r9d
   LONG top; // eax
-  unsigned int v32; // r9d
+  LONG v32; // r9d
   __int64 v33; // rdi
-  unsigned int v34; // eax
-  unsigned int v35; // eax
+  LONG v34; // eax
+  LONG v35; // eax
   int v36; // esi
   int v37; // eax
   __int64 v38; // r10
@@ -62,7 +62,7 @@ __int64 __fastcall CPTPEngine::DoTPButtonProcessing(RECT *this, struct PTPInput 
   int v46; // ecx
   struct CContactState *v47; // rdi
   LONG v48; // r9d
-  unsigned int v49; // r9d
+  LONG v49; // r9d
   int v50; // ecx
   int v51; // r8d
   LONG v52; // eax
@@ -71,7 +71,7 @@ __int64 __fastcall CPTPEngine::DoTPButtonProcessing(RECT *this, struct PTPInput 
   struct tagPOINTER_INFO *v55; // r13
   signed int v56; // esi
   int v57; // edi
-  struct CContactState *v58; // r14
+  LONG *v58; // r14
   LONG v59; // eax
   unsigned int v60; // eax
   unsigned int v61; // r12d
@@ -573,7 +573,7 @@ LABEL_115:
         v67 = abs32((int)v94) + abs32(SHIDWORD(v94));
         if ( v67 >= v56 )
         {
-          v58 = (struct CContactState *)&v65[75].right;
+          v58 = &v65[75].right;
           a5 = v94;
           v56 = v67;
           v55 = v63;
@@ -623,7 +623,7 @@ LABEL_148:
         *v70 = 5;
         if ( bottom && !v57 )
         {
-          *((_DWORD *)v58 + 36) = 0;
+          v58[36] = 0;
         }
         v83 = 0LL;
         LODWORD(v83) = 8;
@@ -640,7 +640,7 @@ LABEL_148:
         if ( (v75 & 2) == 0 && (v75 & 4) == 0 )
         {
           *v70 = 4;
-          *((_DWORD *)v58 + 36) = 0;
+          v58[36] = 0;
           v83 = 0LL;
           LODWORD(v83) = 7;
           v84 = 0LL;
@@ -665,7 +665,7 @@ LABEL_174:
         {
           this[246].left ^= (this[246].left ^ ((unsigned int)CPTPEngine::ApplyElasticDragModeDeltas(
                                                                (CPTPEngine *)this,
-                                                               v58,
+                                                               (struct CContactState *)v58,
                                                                v55,
                                                                (struct tagPOINT *)&a5) << 18)) & 0x40000;
         }
@@ -684,7 +684,7 @@ LABEL_174:
                             (CPTPEngine *)this,
                             v68,
                             (struct tagPOINT)__PAIR64__(v80, v79),
-                            v58)
+                            (struct CContactState *)v58)
         && (v79 || v80) )
       {
         this[246].left |= 0x20000000u;

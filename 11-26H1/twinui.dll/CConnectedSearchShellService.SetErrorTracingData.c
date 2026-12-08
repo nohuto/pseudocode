@@ -35,7 +35,7 @@ __int64 __fastcall CConnectedSearchShellService::SetErrorTracingData(RTL_SRWLOCK
   v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
          &a1[44].Ptr,
          (__int64)a2,
-         0xFFFFFFFFFFFFFFFFuLL);
+         (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
   Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v11);
   if ( v7 >= 0 )
   {

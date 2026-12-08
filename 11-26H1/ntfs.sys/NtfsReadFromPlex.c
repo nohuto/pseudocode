@@ -248,7 +248,7 @@ LABEL_34:
   }
   if ( v9 != 4 )
   {
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(FsContext + 184), FsContext, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(FsContext + 184), FsContext, 0);
     HIDWORD(v34) = 1;
     if ( (*(_DWORD *)(FsContext + 512) & 0x10000) != 0 )
     {
@@ -332,7 +332,7 @@ LABEL_74:
             HIDWORD(v51) = HIDWORD(v44->MdlAddress);
             v43 = 0LL;
             v24 = *(_DWORD *)(v49[10] + 16LL * v23 + 4);
-            v25 = (char *)NtfsMapUserBuffer((__int64)a2, 16);
+            v25 = (char *)NtfsMapUserBuffer(a2, 16);
             v10 = NtfsDeviceIoControl(
                     a1,
                     *(_DEVICE_OBJECT **)(v42 + 224),
@@ -394,7 +394,7 @@ LABEL_85:
   DWORD2(v51) = MdlAddress_low;
   HIDWORD(v51) = HIDWORD(MasterIrp->MdlAddress);
   v18 = *(_DEVICE_OBJECT **)(v8 + 224);
-  v19 = NtfsMapUserBuffer((__int64)a2, 16);
+  v19 = NtfsMapUserBuffer(a2, 16);
   p_Information = &a2->IoStatus.Information;
   v10 = NtfsDeviceIoControl(a1, v18, 0x56402Eu, 0, &v51, 0x10u, v19, MdlAddress_low, &a2->IoStatus.Information);
   v16 = 0;
@@ -415,7 +415,7 @@ LABEL_86:
     {
       v28 = v36;
       v29 = v16 - v36;
-      v30 = (char *)NtfsMapUserBuffer((__int64)a2, 16);
+      v30 = (char *)NtfsMapUserBuffer(a2, 16);
       memset(&v30[v28], 0, v29);
       *p_Information = v28;
     }

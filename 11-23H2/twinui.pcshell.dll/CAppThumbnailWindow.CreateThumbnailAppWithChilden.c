@@ -45,7 +45,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateThumbnailAppWithChilden(
   *(_QWORD *)v14 = 0LL;
   v6 = *((_QWORD *)this + 2);
   v7 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, __int128 *, int *))(*(_QWORD *)v6 + 96LL);
-  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)v14);
+  wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)v14);
   v18 = *(_OWORD *)((char *)this + 136);
   v8 = v7(v6, *((_QWORD *)this + 5), 0LL, &v18, v14);
   v9 = v8;

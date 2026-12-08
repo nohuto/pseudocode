@@ -35,7 +35,7 @@ void __fastcall RimTelemetry::LogBlockingIoControlRequest(
   const WCHAR *v16; // [rsp+88h] [rbp+Fh] BYREF
   const WCHAR *v17; // [rsp+90h] [rbp+17h] BYREF
   const WCHAR *v18; // [rsp+98h] [rbp+1Fh] BYREF
-  void *v19; // [rsp+A0h] [rbp+27h] BYREF
+  const char *v19; // [rsp+A0h] [rbp+27h] BYREF
   __int64 v20; // [rsp+A8h] [rbp+2Fh] BYREF
   int v21; // [rsp+E0h] [rbp+67h] BYREF
 
@@ -50,7 +50,7 @@ void __fastcall RimTelemetry::LogBlockingIoControlRequest(
     v21 = a4;
     v15 = (__int64)a2 + 2144;
     v18 = v9;
-    v19 = (void *)a1;
+    v19 = a1;
     v20 = a3;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
       (__int64)a2 + 2144,
@@ -58,7 +58,7 @@ void __fastcall RimTelemetry::LogBlockingIoControlRequest(
       v11,
       v12,
       (__int64)&v20,
-      &v19,
+      (void **)&v19,
       &v18,
       &v17,
       &v16,

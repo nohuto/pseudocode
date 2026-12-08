@@ -32,12 +32,12 @@ void __fastcall SnapFlyoutHost::OnFlyoutInstanceShutdown(
   _QWORD *v4; // rax
   volatile signed __int32 **v5; // rbx
   __int64 *Ptr; // rsi
-  __int64 *v7; // rbx
-  __int64 *i; // rdi
+  HSTRING_HEADER *v7; // rbx
+  HSTRING_HEADER *i; // rdi
   __int64 *v9; // r8
   __int64 *v10; // rsi
-  __int64 *v11; // rbx
-  __int64 *j; // rdi
+  HSTRING_HEADER *v11; // rbx
+  HSTRING_HEADER *j; // rdi
   __int64 v13; // rcx
   __int64 v14; // rcx
   volatile signed __int32 **v15; // [rsp+20h] [rbp-30h] BYREF
@@ -45,7 +45,7 @@ void __fastcall SnapFlyoutHost::OnFlyoutInstanceShutdown(
   RTL_SRWLOCK **v17; // [rsp+30h] [rbp-20h]
   __int128 v18; // [rsp+40h] [rbp-10h] BYREF
   RTL_SRWLOCK *v19; // [rsp+90h] [rbp+40h] BYREF
-  __int64 *v20; // [rsp+98h] [rbp+48h] BYREF
+  const struct winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance *v20; // [rsp+98h] [rbp+48h] BYREF
 
   LODWORD(v19) = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::Id((__int64 *)a2);
   SnapFlyoutTelemetry::SnapFlyout_InstanceShutdown<unsigned int>((int *)&v19);
@@ -65,56 +65,69 @@ void __fastcall SnapFlyoutHost::OnFlyoutInstanceShutdown(
                   (volatile signed __int32 **)&v20)
     + 274) = 1;
     tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>((volatile signed __int32 **)&v20);
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)v5);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)v5);
   }
   if ( v16 )
   {
     std::_Ref_count_base::_Decref(v16);
   }
   Ptr = (__int64 *)this[4].Ptr;
-  v7 = (__int64 *)this[3].Ptr;
+  v7 = (HSTRING_HEADER *)this[3].Ptr;
   v15 = (volatile signed __int32 **)a2;
-  v20 = (__int64 *)a2;
-  while ( v7 != Ptr && !lambda_859f4926c3ab381d440196e95fb695e7_::operator()(&v20, (__int64)v7) )
+  v20 = a2;
+  while ( v7 != (HSTRING_HEADER *)Ptr
+       && !lambda_859f4926c3ab381d440196e95fb695e7_::operator()((__int64 **)&v20, (__int64)v7) )
   {
-    v7 += 2;
+    v7 = (HSTRING_HEADER *)((char *)v7 + 16);
   }
-  if ( v7 != Ptr )
+  if ( v7 != (HSTRING_HEADER *)Ptr )
   {
-    for ( i = v7 + 2; i != Ptr; i += 2 )
+    for ( i = (HSTRING_HEADER *)&v7->Reserved.Reserved2[16];
+          i != (HSTRING_HEADER *)Ptr;
+          i = (HSTRING_HEADER *)((char *)i + 16) )
     {
       if ( !lambda_859f4926c3ab381d440196e95fb695e7_::operator()((__int64 **)&v15, (__int64)i) )
       {
         std::shared_ptr<KBViewInfo>::operator=(v7, i);
-        v7 += 2;
+        v7 = (HSTRING_HEADER *)((char *)v7 + 16);
       }
     }
   }
-  std::vector<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceRecord>>::erase((__int64)&this[3], &v20, v7, Ptr);
+  std::vector<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceRecord>>::erase(
+    (__int64)&this[3],
+    (__int64 **)&v20,
+    (__int64 *)v7,
+    Ptr);
   if ( (unsigned int)winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::SnapControlType((__int64 *)a2) == 2 )
   {
     SnapFlyoutHost::RemoveInstanceFromMonitorMap((__int64)this, (__int64 *)a2, v9);
     v10 = (__int64 *)this[4].Ptr;
-    v11 = (__int64 *)this[3].Ptr;
+    v11 = (HSTRING_HEADER *)this[3].Ptr;
     v15 = (volatile signed __int32 **)&v18;
     v16 = (std::_Ref_count_base *)this;
     v17 = &v19;
-    while ( v11 != v10 && !lambda_d3d99d077aa6088e001c766fa29bfd0f_::operator()((__int64 *)&v15, v11) )
+    while ( v11 != (HSTRING_HEADER *)v10 && !lambda_d3d99d077aa6088e001c766fa29bfd0f_::operator()((__int64 *)&v15, v11) )
     {
-      v11 += 2;
+      v11 = (HSTRING_HEADER *)((char *)v11 + 16);
     }
-    if ( v11 != v10 )
+    if ( v11 != (HSTRING_HEADER *)v10 )
     {
-      for ( j = v11 + 2; j != v10; j += 2 )
+      for ( j = (HSTRING_HEADER *)&v11->Reserved.Reserved2[16];
+            j != (HSTRING_HEADER *)v10;
+            j = (HSTRING_HEADER *)((char *)j + 16) )
       {
         if ( !lambda_d3d99d077aa6088e001c766fa29bfd0f_::operator()((__int64 *)&v15, j) )
         {
           std::shared_ptr<KBViewInfo>::operator=(v11, j);
-          v11 += 2;
+          v11 = (HSTRING_HEADER *)((char *)v11 + 16);
         }
       }
     }
-    std::vector<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceRecord>>::erase((__int64)&this[3], &v20, v11, v10);
+    std::vector<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceRecord>>::erase(
+      (__int64)&this[3],
+      (__int64 **)&v20,
+      (__int64 *)v11,
+      v10);
   }
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v19);
   std::_List_node<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceRecord>,void *>::_Free_non_head<std::allocator<std::_List_node<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceRecord>,void *>>>(

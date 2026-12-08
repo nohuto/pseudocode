@@ -334,7 +334,7 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
       }
       wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
         &v60,
-        (__int64)v49);
+        v49);
       std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::push_back(
         a2,
         &v60);

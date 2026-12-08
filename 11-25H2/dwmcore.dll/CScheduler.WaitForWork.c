@@ -111,7 +111,7 @@ LABEL_7:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 4) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_WFW_Start,
       v8,
       1u,
@@ -198,7 +198,7 @@ LABEL_7:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
     {
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_SCHEDULE_DXGI_OCCLUSION_EVENT,
         v19,
         1u,
@@ -248,7 +248,7 @@ LABEL_7:
     v42 = 4LL;
     v44 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       (const EVENT_DESCRIPTOR *)"\t",
       v19,
       6u,

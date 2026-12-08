@@ -12,24 +12,24 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::Deleg
         __int64 *a1,
         char *a2)
 {
-  char *v4; // rax
-  char *v5; // rbx
+  void *v4; // rax
+  __int64 v5; // rbx
   volatile int *v6; // rdx
 
   *a1 = 0LL;
-  v4 = (char *)operator new(48LL, (const struct std::nothrow_t *)&std::nothrow);
-  v5 = v4;
+  v4 = operator new(48LL, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = (__int64)v4;
   if ( v4 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IAsyncCallback>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IAsyncCallback>((__int64)v4);
-    *((_QWORD *)v5 + 2) = 0LL;
-    if ( v5 + 16 != a2 )
+    *(_QWORD *)(v5 + 16) = 0LL;
+    if ( (char *)(v5 + 16) != a2 )
     {
-      *((_QWORD *)v5 + 2) = *(_QWORD *)a2;
+      *(_QWORD *)(v5 + 16) = *(_QWORD *)a2;
       *(_QWORD *)a2 = 0LL;
     }
     *(_OWORD *)(v5 + 24) = *(_OWORD *)(a2 + 8);
-    *((_QWORD *)v5 + 5) = *((_QWORD *)a2 + 3);
+    *(_QWORD *)(v5 + 40) = *((_QWORD *)a2 + 3);
     *(_QWORD *)v5 = off_1807CFDF8;
     if ( *a1 )
     {
@@ -37,7 +37,7 @@ __int64 *__fastcall Microsoft::WRL::Details::Make_Microsoft::WRL::Details::Deleg
         *a1,
         v6);
     }
-    *a1 = (__int64)v5;
+    *a1 = v5;
   }
   return a1;
 }

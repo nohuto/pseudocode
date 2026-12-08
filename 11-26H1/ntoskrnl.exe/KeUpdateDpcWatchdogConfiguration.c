@@ -125,11 +125,7 @@ __int64 __fastcall KeUpdateDpcWatchdogConfiguration(
     }
     __writecr8(CurrentIrql);
     KiCreateDpcLimitsProcessorConfiguration((__int64)v19, v14, v15);
-    KeGenericProcessorCallback(
-      (__int64 *)&KeActiveProcessors,
-      (__int64)KiUpdateProcessorDpcWatchdogConfiguration,
-      (__int64)v19,
-      2);
+    KeGenericProcessorCallback(&KeActiveProcessors, (__int64)KiUpdateProcessorDpcWatchdogConfiguration, (__int64)v19, 2);
     v12 = 0;
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&KiDpcWatchdogConfigurationLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -137,6 +133,6 @@ __int64 __fastcall KeUpdateDpcWatchdogConfiguration(
     ExfTryToWakePushLock((volatile signed __int64 *)&KiDpcWatchdogConfigurationLock);
   }
   KeAbPostRelease((ULONG_PTR)&KiDpcWatchdogConfigurationLock);
-  KiLeaveCriticalRegionUnsafe((__int64)KeGetCurrentThread());
+  KiLeaveCriticalRegionUnsafe(KeGetCurrentThread());
   return (unsigned int)v12;
 }

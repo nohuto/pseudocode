@@ -105,7 +105,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowMessageDialog(CActivation
     v47 = 0LL;
     v41[0] = 0;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             *(_DWORD *)(*((_QWORD *)this + 3) + 16LL),
             v3,
             (const unsigned __int16 **)&v47,
@@ -113,7 +113,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowMessageDialog(CActivation
       || (v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                  (LPVOID *)v48,
                  (__int64)v47,
-                 v41[0]),
+                 (IRawElementProviderSimple *)v41[0]),
           v4 < 0) )
     {
       v7 = (unsigned int)v4;
@@ -219,7 +219,7 @@ LABEL_18:
       v42 = 0LL;
       v41[0] = 0;
       if ( !Windows::Internal::ResourceString::FindAndSize(
-              &_ImageBase,
+              (HINSTANCE)&_ImageBase,
               *(_DWORD *)(*((_QWORD *)this + 3) + 28LL),
               v19,
               (const unsigned __int16 **)&v42,
@@ -227,7 +227,7 @@ LABEL_18:
         || (v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                    &hstringHeader.Reserved.Reserved1,
                    (__int64)v42,
-                   v41[0]),
+                   (IRawElementProviderSimple *)v41[0]),
             v4 < 0) )
       {
         v24 = (unsigned int)v4;
@@ -295,7 +295,7 @@ LABEL_26:
     v42 = 0LL;
     v41[0] = 0;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             0x3550u,
             v27,
             (const unsigned __int16 **)&v42,
@@ -303,7 +303,7 @@ LABEL_26:
       || (v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                  &v52.Reserved.Reserved1,
                  (__int64)v42,
-                 v41[0]),
+                 (IRawElementProviderSimple *)v41[0]),
           v4 < 0) )
     {
       v30 = (unsigned int)v4;
@@ -333,11 +333,16 @@ LABEL_35:
       v4 = -2147467259;
       v42 = 0LL;
       v41[0] = 0;
-      if ( !Windows::Internal::ResourceString::FindAndSize(&_ImageBase, v32, v29, (const unsigned __int16 **)&v42, v41)
+      if ( !Windows::Internal::ResourceString::FindAndSize(
+              (HINSTANCE)&_ImageBase,
+              v32,
+              v29,
+              (const unsigned __int16 **)&v42,
+              v41)
         || (v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                    &hstringHeader.Reserved.Reserved1,
                    (__int64)v42,
-                   v41[0]),
+                   (IRawElementProviderSimple *)v41[0]),
             v4 < 0) )
       {
         v34 = (unsigned int)v4;
@@ -370,7 +375,7 @@ LABEL_45:
     v42 = 0LL;
     v41[0] = 0;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             0x2979u,
             v29,
             (const unsigned __int16 **)&v42,
@@ -378,7 +383,7 @@ LABEL_45:
       || (v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                  &hstringHeader.Reserved.Reserved1,
                  (__int64)v42,
-                 v41[0]),
+                 (IRawElementProviderSimple *)v41[0]),
           v5 < 0) )
     {
       wil::details::in1diag3::Return_Hr(

@@ -17,7 +17,7 @@ __int64 __fastcall CFreeThreadedConflictDialogProxyWrapper::SetConflictItemThumb
         UINT a3,
         void *a4)
 {
-  _UNKNOWN **v8; // r10
+  WPP_TRACE_CONTROL_BLOCK *v8; // r10
   void *v9; // rdi
   int Error; // ebx
   UINT flags[2]; // [rsp+20h] [rbp-88h]
@@ -29,22 +29,17 @@ __int64 __fastcall CFreeThreadedConflictDialogProxyWrapper::SetConflictItemThumb
 
   v17 = a3;
   v16 = a2;
-  v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v8 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_Dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x44u,
-      (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids,
-      a2,
-      a3);
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x44u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2, a3);
+    v8 = WPP_GLOBAL_Control;
   }
   if ( a4 && ((unsigned __int8)a3 & (unsigned __int8)(a3 - 1) & 3) == 0 && (a3 & 3) != 0 )
   {
-    if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 8) != 0 )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 8) != 0 )
     {
-      WPP_SF_((__int64)v8[2], 0x45u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids);
+      WPP_SF_(v8->Logger, 0x45u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids);
     }
     v14 = CopyImage(a4, 0, 0, 0, 0x2000u);
     v9 = v14;
@@ -66,16 +61,16 @@ __int64 __fastcall CFreeThreadedConflictDialogProxyWrapper::SetConflictItemThumb
       }
       DeleteObject(v9);
     }
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v8 = WPP_GLOBAL_Control;
   }
   else
   {
     Error = -2147024809;
   }
-  if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 2) != 0 )
+  if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 2) != 0 )
   {
     flags[0] = a3;
-    WPP_SF_Dd((__int64)v8[2], 0x47u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2, *(_QWORD *)flags);
+    WPP_SF_Dd(v8->Logger, 0x47u, (__int64)&WPP_3a46b690b2d73732f606622f5ecedf11_Traceguids, a2, *(_QWORD *)flags);
   }
   return (unsigned int)Error;
 }

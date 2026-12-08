@@ -19,7 +19,7 @@ void __fastcall StorProcessNotificationWorker(__int64 DeviceObject, PVOID Contex
   v2 = 0LL;
   if ( DeviceObject )
   {
-    EventNotificationContext = (_BYTE *)StorGetEventNotificationContext(DeviceObject);
+    EventNotificationContext = (_BYTE *)StorGetEventNotificationContext((PDEVICE_OBJECT)DeviceObject);
     v2 = EventNotificationContext;
     if ( EventNotificationContext )
     {

@@ -13,7 +13,7 @@
 
 void __fastcall DXGPROCESS::AcquireDeviceLockForAllDevices(struct _KTHREAD **this, struct DXGADAPTER *a2)
 {
-  char *v4; // rax
+  struct _KTHREAD **v4; // rax
   struct _KTHREAD *v5; // rbx
   __int64 Current; // rax
   __int64 v7; // rdi
@@ -35,7 +35,7 @@ void __fastcall DXGPROCESS::AcquireDeviceLockForAllDevices(struct _KTHREAD **thi
       0LL,
       0LL);
   }
-  v4 = (char *)(this + 40);
+  v4 = this + 40;
   v5 = this[40];
   v10[0] = v4;
   while ( 1 )

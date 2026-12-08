@@ -18,16 +18,19 @@ __int64 __fastcall ContentManagement::ContentManagementBrokerServer::get_Context
   unsigned int v4; // ebx
   __int64 v5; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 (__fastcall ***v8)(_QWORD, GUID *, struct ContentManagement::IContextualSuggestionsManager **); // [rsp+38h] [rbp+10h] BYREF
+  HSTRING_HEADER v8; // [rsp+38h] [rbp+10h] BYREF
 
   *a2 = 0LL;
-  v8 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v8);
+  v8.Reserved.Reserved1 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v8);
   v3 = Microsoft::WRL::Details::MakeAndInitialize<ContentManagement::ContextualSuggestionsManager,ContentManagement::IContextualSuggestionsManager,>(&v8);
   v4 = v3;
   if ( v3 >= 0 )
   {
-    v3 = (**v8)(v8, &GUID_b56a8e91_f7d4_47db_a915_40f6f26a2ed6, a2);
+    v3 = (**(__int64 (__fastcall ***)(PVOID, GUID *, struct ContentManagement::IContextualSuggestionsManager **))v8.Reserved.Reserved1)(
+           v8.Reserved.Reserved1,
+           &GUID_b56a8e91_f7d4_47db_a915_40f6f26a2ed6,
+           a2);
     v4 = v3;
     if ( v3 >= 0 )
     {
@@ -46,6 +49,6 @@ __int64 __fastcall ContentManagement::ContentManagementBrokerServer::get_Context
     (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementbroker.cpp",
     (const char *)(unsigned int)v3);
 LABEL_7:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v8);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v8);
   return v4;
 }

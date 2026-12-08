@@ -13,7 +13,7 @@ __int64 __fastcall SystemEffectDescriptor::SetDefaultEffectChain(
         SystemEffectDescriptor *this,
         struct _GUID *a2,
         unsigned int a3,
-        struct _GUID *a4)
+        const struct _GUID *a4)
 {
   unsigned int v7; // ebx
   __int64 v8; // rdx
@@ -26,7 +26,11 @@ __int64 __fastcall SystemEffectDescriptor::SetDefaultEffectChain(
   v12[1] = 0LL;
   if ( (unsigned int)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::Add((__int64)v12, a2) )
   {
-    v10 = SystemEffectDescriptor::SetDefaultEffectChain(this, (struct CAudioSignalProcessingModeArray *)v12, a3, a4);
+    v10 = SystemEffectDescriptor::SetDefaultEffectChain(
+            this,
+            (struct CAudioSignalProcessingModeArray *)v12,
+            a3,
+            (struct _GUID *)a4);
     v7 = v10;
     if ( v10 >= 0 )
     {

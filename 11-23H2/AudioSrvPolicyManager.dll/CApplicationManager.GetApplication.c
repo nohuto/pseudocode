@@ -160,11 +160,11 @@ LABEL_36:
        || !(unsigned int)_o__wcsicmp((__int64)packageFamilyName, (__int64)L"Microsoft.MicrosoftEdge_8wekyb3d8bbwe"))
       && *((_DWORD *)v12 + 53) == v25 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v7);
+        WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x19u, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v7);
       }
       v15 = 0;
       v11 = 0;
@@ -240,11 +240,11 @@ LABEL_37:
     }
     if ( v11 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Bu, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v11);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Bu, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v11);
       }
       AudPolicyLogError("CApplicationManager::GetApplication", 1419, v11);
     }
@@ -257,15 +257,15 @@ LABEL_37:
 LABEL_26:
   v15 = 1;
   v26 = 1LL;
-  if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control
-    || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) == 0
-    || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    || (WPP_GLOBAL_Control->Flags[0] & 0x40000000) == 0
+    || WPP_GLOBAL_Control->Level < 4u )
   {
     v12 = v24;
   }
   else
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v7);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x1Au, &WPP_7bcb4e64156732b2305239eaa24ad5b8_Traceguids, v7);
     v12 = v24;
     v15 = v26;
   }

@@ -19,14 +19,14 @@ __int64 __fastcall _GetAt__Q__IVectorView_PE_AAUISwitchItemContextMenuMetadata_S
   unsigned __int64 v2; // rbx
   Platform::Collections::Details *v4; // rcx
   __int64 v5; // rbx
-  CWin32ApplicationView *v7; // [rsp+30h] [rbp+8h]
+  struct IUnknown *v7; // [rsp+30h] [rbp+8h]
 
   v2 = a2;
   Platform::Collections::Details::ValidateCounter((_QWORD *)(a1 + 64), *(_DWORD *)(a1 + 96));
   LOBYTE(v4) = v2 < (__int64)(*(_QWORD *)(*(_QWORD *)(a1 + 80) + 8LL) - **(_QWORD **)(a1 + 80)) >> 5;
   Platform::Collections::Details::ValidateBounds(v4);
-  v7 = (CWin32ApplicationView *)Platform::Collections::Details::Unwrap<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata>(**(_QWORD **)(a1 + 80) + 32 * v2);
-  v5 = __abi_winrt_ptr_ctor((__int64)v7);
-  __abi_winrt_ptr_dtor(v7);
+  v7 = (struct IUnknown *)Platform::Collections::Details::Unwrap<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata>(**(_QWORD **)(a1 + 80) + 32 * v2);
+  v5 = __abi_winrt_ptr_ctor(v7);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v7);
   return v5;
 }

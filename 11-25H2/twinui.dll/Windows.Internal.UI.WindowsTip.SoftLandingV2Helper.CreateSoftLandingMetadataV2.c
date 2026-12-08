@@ -31,7 +31,7 @@ _QWORD *__fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::Creat
         __int64 a2,
         __int64 a3,
         unsigned int *a4,
-        unsigned int *a5,
+        struct tagRECT *a5,
         unsigned __int16 *a6,
         unsigned __int16 *a7)
 {
@@ -88,7 +88,7 @@ _QWORD *__fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::Creat
   _BYTE v62[8]; // [rsp+F0h] [rbp-10h] BYREF
   volatile signed __int32 *v63; // [rsp+F8h] [rbp-8h] BYREF
   volatile signed __int32 *v64; // [rsp+100h] [rbp+0h] BYREF
-  _BYTE v65[8]; // [rsp+108h] [rbp+8h] BYREF
+  bool v65[8]; // [rsp+108h] [rbp+8h] BYREF
   bool v66[16]; // [rsp+110h] [rbp+10h] BYREF
   wchar_t Buffer[32]; // [rsp+120h] [rbp+20h] BYREF
   wchar_t v68[64]; // [rsp+160h] [rbp+60h] BYREF
@@ -112,10 +112,10 @@ _QWORD *__fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::Creat
     winrt::hresult_error::hresult_error((__int64)pExceptionObject, 0x80004005, (unsigned int *)&v49);
     throw (winrt::hresult_error *)pExceptionObject;
   }
-  LODWORD(v44) = a5[3];
-  LODWORD(v43) = a5[2];
-  LODWORD(v42) = a5[1];
-  if ( swprintf_s(v69, 0x40uLL, L"%d,%d,%d,%d", *a5, v42, v43, v44) < 0 )
+  LODWORD(v44) = a5->bottom;
+  LODWORD(v43) = a5->right;
+  LODWORD(v42) = a5->top;
+  if ( swprintf_s(v69, 0x40uLL, L"%d,%d,%d,%d", (unsigned int)a5->left, v42, v43, v44) < 0 )
   {
     LODWORD(v49) = 0;
     v50 = 0LL;

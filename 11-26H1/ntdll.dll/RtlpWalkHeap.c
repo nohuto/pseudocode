@@ -13,21 +13,21 @@
  *     RtlpWalkLowFragHeapSegment
  */
 
-__int64 __fastcall RtlpWalkHeap(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall RtlpWalkHeap(__int64 a1, PRTL_HEAP_WALK_ENTRY a2, char a3)
 {
-  _QWORD *v6; // rcx
+  _QWORD *DataAddress; // rcx
   unsigned int v7; // ebp
-  __int16 v8; // r15
-  __int16 v9; // ax
-  _WORD *v10; // r14
+  USHORT v8; // r15
+  USHORT Flags; // ax
+  USHORT *p_Flags; // r14
   _DWORD *SharedData; // rcx
   _BYTE *v12; // rcx
-  _QWORD *v14; // rcx
-  __int64 v15; // r9
+  _DWORD *v14; // rcx
+  unsigned __int64 v15; // r9
   int v16; // eax
   unsigned __int16 v17; // r8
   __int64 v18; // rax
-  unsigned __int64 v19; // rdx
+  __int64 v19; // rdx
   char v20; // cl
   unsigned __int8 v21; // al
   int v22; // ecx
@@ -43,12 +43,12 @@ __int64 __fastcall RtlpWalkHeap(__int64 a1, __int64 a2, char a3)
   char v32; // cl
   __int64 v33; // rcx
   char v34; // cl
-  __int64 v35; // rcx
+  unsigned __int64 v35; // rcx
   __int64 v36; // rax
   unsigned int v37; // eax
   int v38; // edx
   unsigned int v39; // ecx
-  __int16 v40; // ax
+  USHORT v40; // ax
   unsigned int v41; // eax
   unsigned int v42; // eax
   int v43; // eax
@@ -56,21 +56,21 @@ __int64 __fastcall RtlpWalkHeap(__int64 a1, __int64 a2, char a3)
   unsigned __int16 v45; // ax
   _QWORD *v46; // r8
   _QWORD *v47; // rax
-  _QWORD *v48; // rdx
+  char *v48; // rdx
   __int64 v49; // rdx
   _QWORD *v50; // rdx
   _QWORD *v51; // rdx
   int v52; // ecx
   unsigned __int16 v53; // ax
-  int v54; // eax
+  ULONG v54; // eax
   __int64 v55; // rsi
   int v56; // eax
   __int64 v57; // rax
-  _QWORD *v58; // rdx
-  __int16 *v59; // rcx
-  __int16 v60; // ax
+  SIZE_T *v58; // rdx
+  USHORT *v59; // rcx
+  USHORT v60; // ax
   int v61; // eax
-  __int64 v62; // rcx
+  SIZE_T v62; // rcx
   int v63; // eax
   __int64 v64; // rsi
   unsigned int v65; // [rsp+50h] [rbp+8h] BYREF
@@ -86,34 +86,34 @@ __int64 __fastcall RtlpWalkHeap(__int64 a1, __int64 a2, char a3)
     v7 = -1073741811;
     goto LABEL_10;
   }
-  v6 = *(_QWORD **)a2;
+  DataAddress = a2->DataAddress;
   v7 = 0;
   LOBYTE(v8) = 1;
   v65 = 0;
-  if ( !v6 )
+  if ( !DataAddress )
   {
     v49 = a1;
     goto LABEL_135;
   }
-  v9 = *(_WORD *)(a2 + 18);
-  v10 = (_WORD *)(a2 + 18);
-  if ( (v9 & 0x1002) != 0 )
+  Flags = a2->Flags;
+  p_Flags = &a2->Flags;
+  if ( (Flags & 0x1002) != 0 )
   {
-    if ( (v9 & 2) == 0 || *(_BYTE *)(a1 + 418) != 2 || v6 != *(_QWORD **)(a1 + 408) )
+    if ( (Flags & 2) == 0 || *(_BYTE *)(a1 + 418) != 2 || DataAddress != *(_QWORD **)(a1 + 408) )
     {
-      if ( a3 && (v9 & 2) != 0 )
+      if ( a3 && (Flags & 2) != 0 )
       {
-        v24 = v6[8];
+        v24 = DataAddress[8];
         goto LABEL_37;
       }
       v46 = (_QWORD *)(a1 + 288);
-      if ( (v9 & 0x1000) == 0 )
+      if ( (Flags & 0x1000) == 0 )
       {
-        v50 = v6;
+        v50 = DataAddress;
         goto LABEL_129;
       }
       v47 = (_QWORD *)*v46;
-      v48 = v6 - 6;
+      v48 = (char *)(DataAddress - 6);
       while ( 1 )
       {
         if ( v47 == v46 )
@@ -131,7 +131,7 @@ __int64 __fastcall RtlpWalkHeap(__int64 a1, __int64 a2, char a3)
 LABEL_129:
       if ( a3 )
       {
-        v24 = (unsigned __int64)v6 + *(_QWORD *)(a2 + 8);
+        v24 = (unsigned __int64)DataAddress + a2->DataSize;
         if ( v24 < v50[9] )
         {
           goto LABEL_37;
@@ -153,26 +153,29 @@ LABEL_129:
   }
   while ( 1 )
   {
-    if ( *(_BYTE *)(a1 + 418) == 2 && *(_QWORD *)(a1 + 408) && RtlpWalkLFHBlock(a1, a2) && (*v10 & 0x2000) == 0 )
+    if ( *(_BYTE *)(a1 + 418) == 2
+      && *(_QWORD *)(a1 + 408)
+      && RtlpWalkLFHBlock(a1, (__int64)a2)
+      && (*p_Flags & 0x2000) == 0 )
     {
       goto LABEL_10;
     }
-    v14 = *(_QWORD **)a2;
-    if ( (*(_BYTE *)v10 & 1) != 0 )
+    v14 = a2->DataAddress;
+    if ( (*(_BYTE *)p_Flags & 1) != 0 )
     {
       break;
     }
-    v15 = (__int64)(v14 - 4);
+    v15 = (unsigned __int64)(v14 - 8);
     if ( *(_DWORD *)(a1 + 124) )
     {
-      v16 = *((_DWORD *)v14 - 6);
+      v16 = *(v14 - 6);
       if ( (v16 & *(_DWORD *)(a1 + 124)) != 0 )
       {
         v17 = v16 ^ *(_WORD *)(a1 + 136);
       }
       else
       {
-        v17 = *((_DWORD *)v14 - 6);
+        v17 = *(v14 - 6);
       }
     }
     else
@@ -196,7 +199,7 @@ LABEL_129:
     {
       goto LABEL_173;
     }
-    v24 = (unsigned __int64)&v14[2 * v17 - 4];
+    v24 = (unsigned __int64)&v14[4 * v17 - 8];
 LABEL_37:
     if ( !v24 )
     {
@@ -215,11 +218,11 @@ LABEL_37:
     {
       v26 = v24;
     }
-    *v10 = 1;
-    *(_QWORD *)a2 = v26 + 16;
-    if ( *(_BYTE *)(a1 + 418) == 2 && *(_QWORD *)(a1 + 408) && RtlpWalkLFHBlock(a1, a2) )
+    *p_Flags = 1;
+    a2->DataAddress = (PVOID)(v26 + 16);
+    if ( *(_BYTE *)(a1 + 418) == 2 && *(_QWORD *)(a1 + 408) && RtlpWalkLFHBlock(a1, (__int64)a2) )
     {
-      if ( (*v10 & 0x2000) == 0 )
+      if ( (*p_Flags & 0x2000) == 0 )
       {
         goto LABEL_10;
       }
@@ -228,7 +231,7 @@ LABEL_37:
     {
       if ( ((*(_BYTE *)(v24 + 10) ^ (unsigned __int8)(*(_BYTE *)(a1 + 138) & (*(_DWORD *)(a1 + 124) >> 20))) & 1) == 0 )
       {
-        *(_QWORD *)a2 = v24 + 32;
+        a2->DataAddress = (PVOID)(v24 + 32);
         if ( *(_DWORD *)(a1 + 124) )
         {
           v43 = *(_DWORD *)(v24 + 8);
@@ -241,11 +244,11 @@ LABEL_37:
         {
           LOWORD(v43) = *(_WORD *)(v24 + 8);
         }
-        *(_QWORD *)(a2 + 8) = 16LL * (unsigned __int16)v43 - 32;
-        *(_BYTE *)(a2 + 17) = *(_BYTE *)(v24 + 14);
-        *v10 = 0;
-        *(_BYTE *)(a2 + 16) = 32;
-        *(_QWORD *)(a2 + 36) = 32LL;
+        a2->DataSize = 16LL * (unsigned __int16)v43 - 32;
+        a2->SegmentIndex = *(_BYTE *)(v24 + 14);
+        *p_Flags = 0;
+        a2->OverheadBytes = 32;
+        *(PVOID *)((char *)&a2->Segment.FirstEntry + 4) = (PVOID)32;
         goto LABEL_10;
       }
       v27 = *(_BYTE *)(v24 + 15);
@@ -261,7 +264,7 @@ LABEL_37:
       {
         v28 = v24;
       }
-      *(_QWORD *)a2 = v28 + 16;
+      a2->DataAddress = (PVOID)(v28 + 16);
       v29 = *(_BYTE *)(v24 + 15);
       if ( v29 == 4 )
       {
@@ -278,9 +281,9 @@ LABEL_37:
           LOWORD(v61) = *(_WORD *)(v24 + 8);
         }
         v62 = *(_QWORD *)(v24 - 16) - (unsigned __int16)v61;
-        *(_BYTE *)(a2 + 17) = 64;
-        *(_QWORD *)(a2 + 8) = v62;
-        *v10 = 16385;
+        a2->SegmentIndex = 64;
+        a2->DataSize = v62;
+        *p_Flags = 16385;
         if ( *(_DWORD *)(a1 + 124) )
         {
           v63 = *(_DWORD *)(v24 + 8);
@@ -293,16 +296,16 @@ LABEL_37:
         {
           LOWORD(v63) = *(_WORD *)(v24 + 8);
         }
-        RtlpSetHeapWalkEntryOverheadBytes(a2, (unsigned __int16)v63);
+        RtlpSetHeapWalkEntryOverheadBytes((__int64)a2, (unsigned __int16)v63);
         goto LABEL_70;
       }
       if ( v29 == 3 )
       {
-        *(_QWORD *)a2 = *(_QWORD *)(v24 + 48);
-        *(_QWORD *)(a2 + 8) = *(_QWORD *)(v24 + 56);
-        *(_WORD *)(a2 + 16) = 0;
-        *v10 = 4096;
-        *(_QWORD *)(a2 + 36) = 0LL;
+        a2->DataAddress = *(PVOID *)(v24 + 48);
+        a2->DataSize = *(_QWORD *)(v24 + 56);
+        *(_WORD *)&a2->OverheadBytes = 0;
+        *p_Flags = 4096;
+        *(PVOID *)((char *)&a2->Segment.FirstEntry + 4) = 0LL;
         goto LABEL_70;
       }
       if ( v29 != 1 )
@@ -368,20 +371,20 @@ LABEL_37:
           v33 = *(_BYTE *)(v24 + 15) & 0x3F;
         }
 LABEL_58:
-        *(_QWORD *)(a2 + 8) = 16LL * (unsigned __int16)v31 - v33;
-        *(_BYTE *)(a2 + 17) = *(_BYTE *)(v24 + 14);
-        *v10 = 1;
+        a2->DataSize = 16LL * (unsigned __int16)v31 - v33;
+        a2->SegmentIndex = *(_BYTE *)(v24 + 14);
+        *p_Flags = 1;
         v34 = *(_BYTE *)(v24 + 15);
         if ( v34 == 5 )
         {
           v45 = *(_WORD *)(v24 + 12) ^ *(_WORD *)(a1 + 140);
           v35 = v45;
-          *(_BYTE *)(a2 + 16) = v45;
+          a2->OverheadBytes = v45;
         }
         else if ( (v34 & 0x40) != 0 )
         {
           v35 = *(unsigned __int16 *)(v24 + 16LL * (*(_BYTE *)(v24 + 15) & 0x3F) + 12);
-          *(_BYTE *)(a2 + 16) = v35;
+          a2->OverheadBytes = v35;
         }
         else if ( (v34 & 0x3F) == 0x3F )
         {
@@ -394,7 +397,7 @@ LABEL_58:
               {
                 LODWORD(v36) = *(_DWORD *)(a1 + 136) ^ v36;
               }
-              v8 = *v10;
+              v8 = *p_Flags;
             }
             else
             {
@@ -413,10 +416,10 @@ LABEL_58:
                               - ((unsigned __int64)(*(_DWORD *)(v24 + 8) ^ (unsigned int)RtlpLFHKey ^ (unsigned int)a1 ^ (unsigned int)(v24 >> 4)) >> 12));
             }
             LOWORD(v36) = *(_WORD *)(v36 + 36);
-            v8 = *v10;
+            v8 = *p_Flags;
           }
           v35 = *(_QWORD *)(v24 + 16LL * (unsigned __int16)v36);
-          *(_BYTE *)(a2 + 16) = v35;
+          a2->OverheadBytes = v35;
           if ( (v8 & 2) != 0 )
           {
             goto LABEL_70;
@@ -425,9 +428,9 @@ LABEL_58:
         else
         {
           v35 = *(_BYTE *)(v24 + 15) & 0x3F;
-          *(_BYTE *)(a2 + 16) = v35;
+          a2->OverheadBytes = v35;
         }
-        *(_QWORD *)(a2 + 36) = v35;
+        *(PVOID *)((char *)&a2->Segment.FirstEntry + 4) = (PVOID)v35;
 LABEL_70:
         if ( *(_DWORD *)(a1 + 124) )
         {
@@ -448,8 +451,8 @@ LABEL_70:
         {
           if ( *(_BYTE *)(v24 + 15) == 4 )
           {
-            v58 = (_QWORD *)(v24 - 24);
-            v59 = (__int16 *)(v24 - 30);
+            v58 = (SIZE_T *)(v24 - 24);
+            v59 = (USHORT *)(v24 - 30);
           }
           else
           {
@@ -466,10 +469,10 @@ LABEL_70:
               LOWORD(v56) = *(_WORD *)(v24 + 8);
             }
             v57 = 16LL * (unsigned __int16)v56;
-            v58 = (_QWORD *)(v24 + v57 - 8);
-            v59 = (__int16 *)(v24 + v57 - 14);
+            v58 = (SIZE_T *)(v24 + v57 - 8);
+            v59 = (USHORT *)(v24 + v57 - 14);
           }
-          *(_QWORD *)(a2 + 24) = *v58;
+          a2->Block.Settable = *v58;
           if ( (NtCurrentPeb()->NtGlobalFlag & 0x800) != 0 )
           {
             v60 = *v59;
@@ -478,8 +481,8 @@ LABEL_70:
           {
             v60 = 0;
           }
-          *(_WORD *)(a2 + 32) = v60;
-          *v10 |= 0x10u;
+          a2->Block.TagIndex = v60;
+          *p_Flags |= 0x10u;
         }
         else
         {
@@ -491,7 +494,7 @@ LABEL_70:
           {
             v40 = 0;
           }
-          *(_WORD *)(a2 + 32) = v40;
+          a2->Block.TagIndex = v40;
         }
         if ( *(_DWORD *)(a1 + 124) )
         {
@@ -506,14 +509,14 @@ LABEL_70:
         {
           LOBYTE(v42) = *(_BYTE *)(v24 + 10);
         }
-        *v10 |= v42 & 0xE0;
+        *p_Flags |= v42 & 0xE0;
         goto LABEL_10;
       }
-      *v10 = 1;
+      *p_Flags = 1;
     }
   }
-  v15 = (__int64)(v14 - 2);
-  _m_prefetchw(v14 - 2);
+  v15 = (unsigned __int64)(v14 - 4);
+  _m_prefetchw(v14 - 4);
   if ( *((_BYTE *)v14 - 1) == 5 )
   {
     v15 -= 16LL * *((unsigned __int8 *)v14 - 2);
@@ -568,13 +571,13 @@ LABEL_21:
     goto LABEL_37;
   }
 LABEL_173:
-  if ( (unsigned __int64)(*(_QWORD *)(v15 + 56) + v15 + 64) < *(_QWORD *)(v19 + 72) )
+  if ( *(_QWORD *)(v15 + 56) + v15 + 64 < *(_QWORD *)(v19 + 72) )
   {
-    *(_QWORD *)a2 = *(_QWORD *)(v15 + 48);
-    *(_QWORD *)(a2 + 8) = *(_QWORD *)(v15 + 56);
-    *(_WORD *)(a2 + 16) = 0;
-    *v10 = 4096;
-    *(_QWORD *)(a2 + 36) = 0LL;
+    a2->DataAddress = *(PVOID *)(v15 + 48);
+    a2->DataSize = *(_QWORD *)(v15 + 56);
+    *(_WORD *)&a2->OverheadBytes = 0;
+    *p_Flags = 4096;
+    *(PVOID *)((char *)&a2->Segment.FirstEntry + 4) = 0LL;
     goto LABEL_10;
   }
   v51 = *(_QWORD **)(v19 + 24);
@@ -587,7 +590,7 @@ LABEL_144:
       goto LABEL_187;
     }
     v24 = v55 + 48;
-    v10 = (_WORD *)(a2 + 18);
+    p_Flags = &a2->Flags;
     goto LABEL_37;
   }
 LABEL_148:
@@ -599,12 +602,12 @@ LABEL_135:
   }
   if ( *(_BYTE *)(a1 + 418) == 2 && v49 == *(_QWORD *)(a1 + 408) )
   {
-    RtlpWalkLowFragHeapSegment(a1, a2, &v65);
+    RtlpWalkLowFragHeapSegment(a1, (__int64)a2, &v65);
     v7 = v65;
   }
   else
   {
-    *(_QWORD *)a2 = v49;
+    a2->DataAddress = (PVOID)v49;
     if ( *(_DWORD *)(a1 + 124) )
     {
       v52 = *(_DWORD *)(v49 + 8);
@@ -621,17 +624,17 @@ LABEL_135:
     {
       v53 = *(_WORD *)(v49 + 8);
     }
-    *(_QWORD *)(a2 + 8) = 16LL * v53;
-    *(_DWORD *)(a2 + 16) = 0x20000;
-    *(_DWORD *)(a2 + 24) = (*(_DWORD *)(v49 + 56) - *(_DWORD *)(v49 + 80)) << 12;
+    a2->DataSize = 16LL * v53;
+    *(_DWORD *)&a2->OverheadBytes = 0x20000;
+    a2->Segment.CommittedSize = (*(_DWORD *)(v49 + 56) - *(_DWORD *)(v49 + 80)) << 12;
     v54 = *(_DWORD *)(v49 + 80) << 12;
-    *(_DWORD *)(a2 + 28) = v54;
+    a2->Segment.UnCommittedSize = v54;
     if ( (*(_BYTE *)(v49 + 20) & 2) != 0 )
     {
-      *(_DWORD *)(a2 + 28) = v54 + 4096;
+      a2->Segment.UnCommittedSize = v54 + 4096;
     }
-    *(_QWORD *)(a2 + 32) = *(_QWORD *)(v49 + 64) + 16LL * !(*(_BYTE *)(*(_QWORD *)(v49 + 64) + 10LL) & 1) + 16;
-    *(_QWORD *)(a2 + 40) = *(_QWORD *)(v49 + 72);
+    a2->Segment.FirstEntry = (PVOID)(*(_QWORD *)(v49 + 64) + 16LL * !(*(_BYTE *)(*(_QWORD *)(v49 + 64) + 10LL) & 1) + 16);
+    a2->Segment.LastEntry = *(PVOID *)(v49 + 72);
   }
 LABEL_10:
   SharedData = NtCurrentPeb()->SharedData;

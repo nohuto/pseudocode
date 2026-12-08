@@ -43,7 +43,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   signed int v12; // eax
   unsigned int v13; // [rsp+20h] [rbp-E0h] BYREF
   unsigned int v14; // [rsp+24h] [rbp-DCh] BYREF
-  void (__fastcall ***v15)(_QWORD, void *, volatile signed __int32 **); // [rsp+28h] [rbp-D8h] BYREF
+  RTL_SRWLOCK v15; // [rsp+28h] [rbp-D8h] BYREF
   void (__fastcall *v16)(__int64, __int64 *); // [rsp+30h] [rbp-D0h] BYREF
   signed int v17; // [rsp+38h] [rbp-C8h] BYREF
   signed int v18; // [rsp+3Ch] [rbp-C4h] BYREF
@@ -87,7 +87,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   winrt::impl::consume_Microsoft_UI_Xaml_IApplication<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK>::HighContrastAdjustment(
     (__int64)a1,
     &v13);
-  v15 = 0LL;
+  v15.Ptr = 0LL;
   v27 = 0LL;
   wil::AcquireSRWLockExclusive(&v27, a1 + 10);
   v24 = &qword_18095EE28;
@@ -108,7 +108,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
       (__int64)&v25,
       &v16);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v15, (__int64 *)&v25);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v15, (__int64 *)&v25);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v27);
   v7 = winrt::impl::consume_Microsoft_UI_Xaml_IApplication<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK>::Resources(
@@ -122,10 +122,13 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   winrt::check_hresult(&v17, v9, &v21);
   v10 = v25;
   v16 = v25;
-  if ( v15 )
+  if ( v15.Ptr )
   {
     v26 = 0LL;
-    (**v15)(v15, &winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IResourceDictionary>, &v26);
+    (**(void (__fastcall ***)(PVOID, void *, volatile signed __int32 **))v15.Ptr)(
+      v15.Ptr,
+      &winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IResourceDictionary>,
+      &v26);
     v11 = v26;
     v25 = (void (__fastcall *)(__int64, __int64 *))v26;
   }

@@ -99,7 +99,7 @@ __int64 __fastcall MiStealPage(ULONG_PTR a1, unsigned __int8 a2, int a3, __int64
   int v36; // eax
   unsigned int v37; // ebx
   __int16 v38; // bx
-  char v39; // r12
+  unsigned __int8 v39; // r12
   unsigned int v40; // ebx
   unsigned int v41; // r12d
   unsigned __int64 v42; // rbx
@@ -144,8 +144,8 @@ __int64 __fastcall MiStealPage(ULONG_PTR a1, unsigned __int8 a2, int a3, __int64
   int v82; // ebx
   int PfnSlabType; // eax
   int v84; // r9d
-  char v85; // [rsp+70h] [rbp-90h]
-  unsigned int v86; // [rsp+74h] [rbp-8Ch]
+  unsigned __int8 v85; // [rsp+70h] [rbp-90h]
+  int v86; // [rsp+74h] [rbp-8Ch]
   int v87; // [rsp+74h] [rbp-8Ch]
   int v88; // [rsp+74h] [rbp-8Ch]
   int v89; // [rsp+74h] [rbp-8Ch]
@@ -161,7 +161,7 @@ __int64 __fastcall MiStealPage(ULONG_PTR a1, unsigned __int8 a2, int a3, __int64
   ULONG_PTR v100; // [rsp+98h] [rbp-68h]
   volatile signed __int64 *BugCheckParameter2; // [rsp+A0h] [rbp-60h]
   ULONG_PTR v102; // [rsp+A8h] [rbp-58h]
-  unsigned int *v103; // [rsp+B0h] [rbp-50h]
+  _MMSUPPORT_FULL *v103; // [rsp+B0h] [rbp-50h]
   ULONG_PTR v104; // [rsp+B8h] [rbp-48h]
   int v105; // [rsp+C0h] [rbp-40h] BYREF
   __int64 v106; // [rsp+C8h] [rbp-38h]
@@ -197,7 +197,7 @@ __int64 __fastcall MiStealPage(ULONG_PTR a1, unsigned __int8 a2, int a3, __int64
   int v136; // [rsp+260h] [rbp+160h]
   __int64 v137; // [rsp+2A8h] [rbp+1A8h]
 
-  ++MiCont;
+  ++MiCont[0];
   v85 = a2;
   v107 = a4;
   v111 = a6;
@@ -259,7 +259,7 @@ __int64 __fastcall MiStealPage(ULONG_PTR a1, unsigned __int8 a2, int a3, __int64
     {
       v20 = 0;
       v96 = 0;
-      v103 = v134;
+      v103 = (_MMSUPPORT_FULL *)v134;
       Process = KeGetCurrentThread()->ApcState.Process;
       goto LABEL_8;
     }
@@ -269,7 +269,7 @@ __int64 __fastcall MiStealPage(ULONG_PTR a1, unsigned __int8 a2, int a3, __int64
     v19 = MiLockStealSystemVm(a1, a2, (_QWORD *)v11, &v131);
     if ( v19 == 1 )
     {
-      v103 = v134;
+      v103 = (_MMSUPPORT_FULL *)v134;
       v20 = 1;
       v53 = 0;
       v96 = 0;
@@ -368,7 +368,7 @@ LABEL_10:
             v69 = MI_NODE_FROM_PFN(a1);
             MiInitializePageChainPacket(
               v17,
-              v103,
+              &v103->Instance.NextPageColor,
               v135 & 1,
               v12,
               v69 + 1,
@@ -552,7 +552,7 @@ LABEL_119:
               }
               if ( (unsigned __int8)BYTE2(*(_DWORD *)(v30 + 32)) >> 6 != v86 )
               {
-                MiChangePageAttribute(v30, v86, 9LL);
+                MiChangePageAttribute(v30, v86);
               }
               *(_QWORD *)(v30 + 24) &= 0xC7FFFFFFFFFFFFFFuLL;
               if ( v136 != 2 )
@@ -906,7 +906,7 @@ LABEL_76:
                     v116 = a3;
                     if ( (*(_QWORD *)(a1 + 40) & 0xFFFFFFFFFFLL) == v16 )
                     {
-                      if ( (v103[46] & 0x2000000) != 0 )
+                      if ( (v103->Instance.Flags.EntireFlags & 0x2000000) != 0 )
                       {
                         LOBYTE(v10) = v10 & 0xFE;
                       }
@@ -927,8 +927,8 @@ LABEL_76:
                           v133 = v76 | 0x2000;
                         }
                         MiReleaseFaultState((__int64)&v134, 0x11u, 0LL);
-                        KeSwapDirectoryTableBase((__int64)v114, v117, (__int64)v112);
-                        MiLockWorkingSetExclusive((__int64)v103);
+                        KeSwapDirectoryTableBase(v114, v117, (__int64)v112);
+                        MiLockWorkingSetExclusive(v103);
                         _InterlockedAnd(
                           (volatile signed __int32 *)&Process[3].ActiveGroupsMask.Masks[1] + 1,
                           0xFFFFFFFD);
@@ -969,9 +969,10 @@ LABEL_113:
                       v94 = *(_DWORD *)(v30 + 32);
                       BYTE2(v94) = BYTE2(v94) & 0xF8 | 5;
                       *(_DWORD *)(v30 + 32) = v94;
-                      if ( (v10 & 4) != 0 && (MiSetOriginalPtePfnFromFreeList((__int64 *)(v30 + 16)), (v10 & 8) != 0) )
+                      if ( (v10 & 4) != 0
+                        && (MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v30 + 16)), (v10 & 8) != 0) )
                       {
-                        MiReturnFreeZeroPage(v30, 4096LL);
+                        MiReturnFreeZeroPage(v30, 4096);
                         _InterlockedAnd64((volatile signed __int64 *)(v30 + 24), 0x7FFFFFFFFFFFFFFFuLL);
                       }
                       else

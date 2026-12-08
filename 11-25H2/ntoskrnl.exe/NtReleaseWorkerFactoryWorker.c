@@ -136,7 +136,7 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
           CurrentThread = (__int64)CurrentPrcb->CurrentThread;
           if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
           {
-            IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+            IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
             EtwTraceEnqueueWork(CurrentThread, (__int64)MiniCompletionPacket, IsThreadRunning);
           }
           KiAcquireKobjectLockSafe((volatile signed __int32 *)v12);
@@ -166,7 +166,7 @@ NTSTATUS NtReleaseWorkerFactoryWorker(HANDLE WorkerFactoryHandle)
             *(_QWORD *)MiniCompletionPacket = 0LL;
           }
           _InterlockedAnd((volatile signed __int32 *)v12, 0xFFFFFF7F);
-          KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, 0, v14);
+          KiExitDispatcher(CurrentPrcb, 0, 1, 0, v14);
           v5 = BugCheckParameter2;
         }
         ExpWorkerFactoryCheckCreate((char *)v5, 0LL, 0);

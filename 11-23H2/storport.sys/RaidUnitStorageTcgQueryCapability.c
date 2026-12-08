@@ -26,7 +26,7 @@ __int64 __fastcall RaidUnitStorageTcgQueryCapability(__int64 a1, _IRP *a2)
   int v14; // r9d
   const wchar_t *v15; // rdi
   int v17; // [rsp+B0h] [rbp-68h]
-  __int128 v18; // [rsp+B8h] [rbp-60h] BYREF
+  UNICODE_STRING v18; // [rsp+B8h] [rbp-60h] BYREF
   char v19[32]; // [rsp+C8h] [rbp-50h] BYREF
 
   a2->IoStatus.Information = 0LL;
@@ -48,7 +48,7 @@ __int64 __fastcall RaidUnitStorageTcgQueryCapability(__int64 a1, _IRP *a2)
     {
       MasterIrp = a2->AssociatedIrp.MasterIrp;
       memset_0(MasterIrp, 0, CurrentStackLocation->Parameters.Read.Length);
-      TcgConfigInformation = RaidGetTcgConfigInformation(a1, (__int64)MasterIrp, v19);
+      TcgConfigInformation = RaidGetTcgConfigInformation(a1, MasterIrp, v19);
       v6 = TcgConfigInformation;
       if ( TcgConfigInformation >= 0 )
       {
@@ -59,7 +59,7 @@ __int64 __fastcall RaidUnitStorageTcgQueryCapability(__int64 a1, _IRP *a2)
       if ( TcgConfigInformation < 0 )
       {
         v17 = *(_DWORD *)(a1 + 96);
-        RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), (__int64)&v18);
+        RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), &v18);
         v6 = v9;
         v11 = *(_QWORD *)(a1 + 24);
         if ( (byte_1C0093A07 & 4) != 0 )
@@ -82,7 +82,7 @@ __int64 __fastcall RaidUnitStorageTcgQueryCapability(__int64 a1, _IRP *a2)
             SBYTE2(v17),
             a1 + 2024,
             v13,
-            *((const wchar_t **)&v18 + 1),
+            v18.Buffer,
             (const char *)(a1 + 160),
             (const char *)(a1 + 169),
             (const char *)(a1 + 186),

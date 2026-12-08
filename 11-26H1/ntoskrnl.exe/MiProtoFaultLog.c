@@ -39,7 +39,7 @@ void __fastcall MiProtoFaultLog(__int64 a1)
   __int64 v18; // rcx
   unsigned __int64 v19; // rdi
   struct _KTHREAD *CurrentThread; // r14
-  char v21; // r15
+  _BOOL8 v21; // r15
   _EX_RUNDOWN_REF *v22; // rbp
   signed __int64 v23; // rax
   signed __int64 v24; // rtt
@@ -203,6 +203,6 @@ LABEL_13:
   while ( v24 != v23 );
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo(v11 - 48, 0xFFFFFFFFLL, 1666411853LL);
+    ObpPushStackInfo(v11 - 48, -1, 0x63536D4Du);
   }
 }

@@ -117,10 +117,7 @@ NTSTATUS RtlAddResourceAttributeAce(
     return STATUS_INVALID_PARAMETER;
   }
   v17 = Src;
-  v11 = RtlpConvertAbsoluteToRelativeSecurityAttribute(
-          (__int64)AttributeInfo->Attribute.pAttributeV1,
-          Src,
-          &NumberOfBytes);
+  v11 = RtlpConvertAbsoluteToRelativeSecurityAttribute(AttributeInfo->Attribute.pAttributeV1, Src, &NumberOfBytes);
   if ( v11 == STATUS_BUFFER_TOO_SMALL )
   {
     Pool2 = (unsigned int *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, NumberOfBytes, 'bPtR');
@@ -129,10 +126,7 @@ NTSTATUS RtlAddResourceAttributeAce(
     {
       return STATUS_NO_MEMORY;
     }
-    v11 = RtlpConvertAbsoluteToRelativeSecurityAttribute(
-            (__int64)AttributeInfo->Attribute.pAttributeV1,
-            Pool2,
-            &NumberOfBytes);
+    v11 = RtlpConvertAbsoluteToRelativeSecurityAttribute(AttributeInfo->Attribute.pAttributeV1, Pool2, &NumberOfBytes);
   }
   if ( v11 >= 0 )
   {

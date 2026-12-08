@@ -50,7 +50,7 @@ __int64 __fastcall IppJoinPath(__int64 a1, __int64 a2)
   __int64 v25; // rdx
   bool v26; // cl
   unsigned __int64 v27; // rax
-  const void **v28; // rax
+  __int64 v28; // rax
   char *v29; // rdx
   int ThreadObjectCompartmentId; // r14d
   KIRQL v31; // r13
@@ -62,33 +62,34 @@ __int64 __fastcall IppJoinPath(__int64 a1, __int64 a2)
   char *AddressOnInterface; // rax
   __int64 v38; // rcx
   __int64 v39; // rdx
-  int v40; // edx
-  int v41; // ecx
-  int v42; // eax
-  const void *v43; // r8
-  __int64 v44; // rdx
-  volatile signed __int32 *v45; // rax
+  _BOOL8 v40; // rcx
+  BOOL v41; // edx
+  int v42; // ecx
+  int v43; // eax
+  const void *v44; // r8
+  __int64 v45; // rdx
+  volatile signed __int32 *v46; // rax
   PVOID Entry; // [rsp+58h] [rbp-29h] BYREF
-  char *v47; // [rsp+60h] [rbp-21h] BYREF
+  char *v48; // [rsp+60h] [rbp-21h] BYREF
   PVOID Interface; // [rsp+68h] [rbp-19h]
   IN6_ADDR *a; // [rsp+70h] [rbp-11h]
-  __int64 *v50; // [rsp+78h] [rbp-9h] BYREF
-  __int64 v51; // [rsp+80h] [rbp-1h]
+  __int64 *v51; // [rsp+78h] [rbp-9h] BYREF
+  __int64 v52; // [rsp+80h] [rbp-1h]
   PVOID Context; // [rsp+88h] [rbp+7h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+90h] [rbp+Fh] BYREF
-  KIRQL v54; // [rsp+F0h] [rbp+6Fh] BYREF
-  void *v55; // [rsp+F8h] [rbp+77h]
-  int v56; // [rsp+100h] [rbp+7Fh]
+  KIRQL v55; // [rsp+F0h] [rbp+6Fh] BYREF
+  void *v56; // [rsp+F8h] [rbp+77h]
+  int v57; // [rsp+100h] [rbp+7Fh]
 
-  v50 = 0LL;
+  v51 = 0LL;
   v4 = 0LL;
   Entry = 0LL;
   v5 = *(_QWORD *)(a2 + 120);
   Context = 0LL;
   Interface = 0LL;
-  v47 = 0LL;
-  v54 = 0;
-  v56 = 0;
+  v48 = 0LL;
+  v55 = 0;
+  v57 = 0;
   if ( v5 )
   {
     _InterlockedIncrement((volatile signed __int32 *)(v5 + 80));
@@ -100,20 +101,21 @@ __int64 __fastcall IppJoinPath(__int64 a1, __int64 a2)
   {
     if ( (unk_1C0222705 & 0x20) != 0 )
     {
-      v40 = (*(_QWORD *)(a2 + 72) != 0LL) | 4;
+      v40 = *(_QWORD *)(a2 + 72) != 0LL;
+      v41 = v40 | 4;
       if ( !*(_QWORD *)(a2 + 40) )
-      {
-        v40 = *(_QWORD *)(a2 + 72) != 0LL;
-      }
-      v41 = v40 | 2;
-      if ( !*(_QWORD *)(a2 + 88) )
       {
         v41 = v40;
       }
-      v56 = v41;
+      v42 = v41 | 2;
+      if ( !*(_QWORD *)(a2 + 88) )
+      {
+        v42 = v41;
+      }
+      v57 = v42;
       if ( *(_DWORD *)(a2 + 48) )
       {
-        v56 = v41 | 8;
+        v57 = v42 | 8;
       }
     }
     v6 = *(_QWORD *)(a2 + 72);
@@ -121,7 +123,7 @@ __int64 __fastcall IppJoinPath(__int64 a1, __int64 a2)
     {
       v7 = *(__int64 **)(v6 + 8);
       v8 = *(_DWORD *)(a2 + 56);
-      v55 = *(void **)(a2 + 64);
+      v56 = *(void **)(a2 + 64);
       v9 = *v7;
       a = *(IN6_ADDR **)(*v7 + 40);
       v10 = (*(__int64 (**)(void))&a[10].u.Word[4])();
@@ -152,19 +154,19 @@ LABEL_10:
       {
         if ( a[1].u.Word[6] == 23 )
         {
-          if ( *(_WORD *)v55
-            || *((_WORD *)v55 + 1)
-            || *((_WORD *)v55 + 2)
-            || *((_WORD *)v55 + 3)
-            || *((_WORD *)v55 + 4)
-            || *((_WORD *)v55 + 5)
-            || *((_WORD *)v55 + 6)
-            || *((_WORD *)v55 + 7) != 256 )
+          if ( *(_WORD *)v56
+            || *((_WORD *)v56 + 1)
+            || *((_WORD *)v56 + 2)
+            || *((_WORD *)v56 + 3)
+            || *((_WORD *)v56 + 4)
+            || *((_WORD *)v56 + 5)
+            || *((_WORD *)v56 + 6)
+            || *((_WORD *)v56 + 7) != 256 )
           {
             goto LABEL_10;
           }
         }
-        else if ( *(_BYTE *)v55 != 127 )
+        else if ( *(_BYTE *)v56 != 127 )
         {
           goto LABEL_10;
         }
@@ -184,13 +186,13 @@ LABEL_52:
       v8 = *(_DWORD *)(a2 + 56);
       v7 = *(__int64 **)(a2 + 40);
       v22 = *(__int64 (__fastcall **)(IN6_ADDR *))(*(_QWORD *)(v9 + 40) + 168LL);
-      v51 = *(_QWORD *)(v9 + 40);
-      LODWORD(v55) = v8 >> 28;
+      v52 = *(_QWORD *)(v9 + 40);
+      LODWORD(v56) = v8 >> 28;
       a = v21;
       if ( v8 >> 28 )
       {
-        v42 = v22(v21);
-        if ( (_DWORD)v55 != v42 )
+        v43 = v22(v21);
+        if ( (_DWORD)v56 != v43 )
         {
           goto LABEL_135;
         }
@@ -209,10 +211,10 @@ LABEL_57:
 LABEL_58:
           v24 = *(_DWORD *)(a2 + 48) == 0;
           v25 = *(_QWORD *)(a2 + 88);
-          v51 = v25;
+          v52 = v25;
           v26 = v24 && !v7;
           v27 = *(unsigned int *)(a2 + 24);
-          LOBYTE(v55) = v26;
+          LOBYTE(v56) = v26;
           if ( (_DWORD)v27 && (v26 || !v25) )
           {
             Path = IppParseAncillaryDataForSourceAndInterface(
@@ -223,23 +225,23 @@ LABEL_58:
                      v8,
                      (_DWORD *)(a2 + 40),
                      a2 + 72,
-                     &v47,
+                     &v48,
                      (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&Entry);
             if ( Path < 0 )
             {
               v4 = (__int64 *)Entry;
               goto LABEL_32;
             }
-            v6 = (__int64)v47;
+            v6 = (__int64)v48;
             if ( (unk_1C0222705 & 0x20) != 0
-              && ((_BYTE)v55 && *(_DWORD *)(a2 + 48) || !v51 && *(_QWORD *)(a2 + 88) || v47) )
+              && ((_BYTE)v56 && *(_DWORD *)(a2 + 48) || !v52 && *(_QWORD *)(a2 + 88) || v48) )
             {
-              v56 |= 0x10u;
+              v57 |= 0x10u;
             }
             v4 = (__int64 *)Entry;
           }
-          v55 = *(void **)(a2 + 16);
-          if ( !v55 )
+          v56 = *(void **)(a2 + 16);
+          if ( !v56 )
           {
             goto LABEL_63;
           }
@@ -263,9 +265,9 @@ LABEL_70:
             }
             Path = -1073741811;
 LABEL_32:
-            if ( v47 )
+            if ( v48 )
             {
-              IppDereferenceLocalAddress((__int64)v47);
+              IppDereferenceLocalAddress((__int64)v48);
             }
 LABEL_34:
             v19 = (PIO_WORKITEM *)Context;
@@ -277,7 +279,11 @@ LABEL_34:
               }
               if ( _InterlockedExchangeAdd((volatile signed __int32 *)Context + 8, 0xFFFFFFFF) == 1 )
               {
-                IoQueueWorkItem(v19[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v19);
+                IoQueueWorkItem(
+                  v19[16],
+                  (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+                  DelayedWorkQueue,
+                  v19);
               }
               v4 = (__int64 *)Entry;
             }
@@ -286,18 +292,18 @@ LABEL_34:
 LABEL_36:
               if ( Path >= 0 )
               {
-                *(_QWORD *)(a2 + 120) = v50;
+                *(_QWORD *)(a2 + 120) = v51;
                 *(_QWORD *)(a2 + 112) = 0LL;
               }
               return (unsigned int)Path;
             }
-            v44 = (*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64;
-            v45 = (volatile signed __int32 *)Entry;
+            v45 = (*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64;
+            v46 = (volatile signed __int32 *)Entry;
             v24 = *((_DWORD *)Entry + 20) == 0;
-            *((_DWORD *)Entry + 21) = (v44 + ((*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL - v44) >> 1)) >> 8;
+            *((_DWORD *)Entry + 21) = (v45 + ((*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL - v45) >> 1)) >> 8;
             if ( !v24 )
             {
-              if ( _InterlockedExchangeAdd(v45 + 20, 0xFFFFFFFF) == 1 )
+              if ( _InterlockedExchangeAdd(v46 + 20, 0xFFFFFFFF) == 1 )
               {
                 IppCleanupPathPrimitive((unsigned int *)Entry);
               }
@@ -308,10 +314,10 @@ LABEL_156:
           }
           if ( (*(unsigned int (__fastcall **)(_QWORD))(*(_QWORD *)(v9 + 40) + 176LL))(*(_QWORD *)(a2 + 64)) == 3 )
           {
-            if ( *((_QWORD *)v55 + 1) )
+            if ( *((_QWORD *)v56 + 1) )
             {
-              v35 = v55;
-              RtlAcquireReadLock((volatile signed __int32 *)v55 + 28, &v54);
+              v35 = v56;
+              RtlAcquireReadLock((volatile signed __int32 *)v56 + 28, &v55);
               v38 = *((_QWORD *)v35 + 1);
               if ( !v38 )
               {
@@ -329,16 +335,16 @@ LABEL_156:
                 goto LABEL_121;
               }
 LABEL_111:
-              v56 |= 0x20u;
+              v57 |= 0x20u;
 LABEL_121:
               _InterlockedDecrement((volatile signed __int32 *)v35 + 30);
-              KeLowerIrql(v54);
+              KeLowerIrql(v55);
               v4 = (__int64 *)Entry;
 LABEL_63:
               if ( v7 )
               {
 LABEL_65:
-                v28 = (const void **)(a2 + 64);
+                v28 = a2 + 64;
                 if ( !v6 && (v29 = *(char **)(a2 + 88)) != 0LL )
                 {
                   if ( v4 )
@@ -355,11 +361,11 @@ LABEL_65:
                     {
                       AddressOnInterface = IppFindLocalAddress(v9, (__int64 *)(a2 + 72));
                     }
-                    v47 = AddressOnInterface;
+                    v48 = AddressOnInterface;
                     v6 = (__int64)AddressOnInterface;
-                    v28 = (const void **)(a2 + 64);
+                    v28 = a2 + 64;
                   }
-                  v12 = v28;
+                  v12 = (const void **)v28;
                   if ( !v6 )
                   {
                     goto LABEL_152;
@@ -376,7 +382,7 @@ LABEL_11:
                 }
                 if ( v6 )
                 {
-                  v43 = **(const void ***)(v6 + 16);
+                  v44 = **(const void ***)(v6 + 16);
                 }
                 else
                 {
@@ -384,13 +390,13 @@ LABEL_11:
                   {
                     goto LABEL_12;
                   }
-                  v43 = 0LL;
+                  v44 = 0LL;
                 }
-                IppLogSourceConstraint(v9, *v12, v43, (__int64)v7, v56);
+                IppLogSourceConstraint(v9, *v12, v44, (__int64)v7, v57);
 LABEL_12:
                 if ( v4 && (!v7 || v7 == *(__int64 **)(*v4 + 8)) && (!v6 || v6 == *v4) )
                 {
-                  v50 = v4;
+                  v51 = v4;
                   v4 = 0LL;
                   Entry = 0LL;
                   Path = 0;
@@ -399,7 +405,7 @@ LABEL_12:
                 v13 = (void *)*v12;
                 v14 = v7;
                 v15 = *(_QWORD *)(v9 + 40);
-                v55 = v13;
+                v56 = v13;
                 if ( !(*(unsigned int (**)(void))(v15 + 176))() )
                 {
                   goto LABEL_152;
@@ -450,7 +456,7 @@ LABEL_26:
                   {
                     v7 = *(__int64 **)(v6 + 8);
                   }
-                  Path = IppFindOrCreatePath(v9, v55, v8, (__int64)v7, v6, (__int64 *)&v50);
+                  Path = IppFindOrCreatePath(v9, v56, v8, (__int64)v7, v6, (__int64 *)&v51);
                   if ( Path == -1073741275 )
                   {
                     Path = -1073741252;
@@ -468,10 +474,10 @@ LABEL_30:
               }
             }
           }
-          else if ( *((_QWORD *)v55 + 2) )
+          else if ( *((_QWORD *)v56 + 2) )
           {
-            v35 = v55;
-            RtlAcquireReadLock((volatile signed __int32 *)v55 + 28, &v54);
+            v35 = v56;
+            RtlAcquireReadLock((volatile signed __int32 *)v56 + 28, &v55);
             v36 = (volatile signed __int32 *)*((_QWORD *)v35 + 2);
             if ( !v36 )
             {
@@ -495,7 +501,7 @@ LABEL_30:
       }
       else
       {
-        if ( *(_WORD *)(v51 + 28) == 23 )
+        if ( *(_WORD *)(v52 + 28) == 23 )
         {
           if ( !IN6_IS_ADDR_LOOPBACK(a) )
           {

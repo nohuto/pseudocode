@@ -26,7 +26,15 @@ __int64 __fastcall CD3DDevice::CreateStereoRenderTargetBitmap(
 
   v15[0] = 0LL;
   wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)v15);
-  DeviceTextureTarget = CD3DDevice::CreateDeviceTextureTarget(a1, a2, a3, a4, a5, a6, 0, (unsigned __int64 *)v15);
+  DeviceTextureTarget = CD3DDevice::CreateDeviceTextureTarget(
+                          a1,
+                          (struct ID3D11Texture2D *)a2,
+                          a3,
+                          a4,
+                          a5,
+                          a6,
+                          0,
+                          (unsigned __int64 *)v15);
   v12 = DeviceTextureTarget;
   if ( DeviceTextureTarget < 0 )
   {

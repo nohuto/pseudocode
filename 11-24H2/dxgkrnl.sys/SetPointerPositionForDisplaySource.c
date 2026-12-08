@@ -59,7 +59,7 @@ __int64 __fastcall SetPointerPositionForDisplaySource(
   __int64 v5; // rbx
   __int64 v7; // rbx
   const struct _DXGKARG_SETPOINTERPOSITION *v8; // r13
-  DXGADAPTER *v9; // r12
+  struct SESSION_VIEW *v9; // r12
   DXGADAPTER *v11; // rcx
   __int64 v12; // rcx
   __int64 v13; // r8

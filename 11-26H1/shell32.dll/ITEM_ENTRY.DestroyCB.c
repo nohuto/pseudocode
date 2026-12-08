@@ -8,7 +8,7 @@
 
 __int64 __fastcall ITEM_ENTRY::DestroyCB(__int64 *p, void *pData)
 {
-  SafeRelease<IUpdatableItemSet>(p + 1);
-  SafeRelease<IUpdatableItemSet>(p + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)p + 1);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)p + 2);
   return 1LL;
 }

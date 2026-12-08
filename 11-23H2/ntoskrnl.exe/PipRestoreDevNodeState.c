@@ -55,7 +55,7 @@ char __fastcall PipRestoreDevNodeState(__int64 a1)
       SchedulerAssist[5] &= v8;
       if ( v14 )
       {
-        LOBYTE(v8) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

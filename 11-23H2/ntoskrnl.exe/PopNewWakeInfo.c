@@ -48,7 +48,7 @@ LONG PopNewWakeInfo()
       --PopWakeInfoCount;
     }
     PopWakeSourceWorkState = 0;
-    PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
+    PopReleaseWakeSourceSpinLock(&LockHandle);
   }
   result = KeResetEvent(&PopWakeSourceAvailable);
   PopFixedWakeSourceMask = 0;

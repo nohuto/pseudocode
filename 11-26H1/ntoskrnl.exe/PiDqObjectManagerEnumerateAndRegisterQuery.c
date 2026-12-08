@@ -66,7 +66,7 @@ __int64 __fastcall PiDqObjectManagerEnumerateAndRegisterQuery(
   __int128 v39; // [rsp+48h] [rbp-81h]
   _OWORD v40[2]; // [rsp+58h] [rbp-71h] BYREF
   __int128 v41; // [rsp+78h] [rbp-51h]
-  int *v42; // [rsp+88h] [rbp-41h]
+  GUID *v42; // [rsp+88h] [rbp-41h]
   wchar_t v43[40]; // [rsp+90h] [rbp-39h] BYREF
 
   v4 = *(_QWORD *)(a2 + 24);

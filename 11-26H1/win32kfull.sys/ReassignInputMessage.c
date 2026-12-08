@@ -29,7 +29,7 @@ void __fastcall ReassignInputMessage(struct tagTHREADINFO *a1, struct tagTHREADI
   char v15; // r15
   __int64 v16; // rax
   __int64 v17; // rdx
-  _QWORD *v18; // rax
+  struct tagQMSG **v18; // rax
   __int64 UserSessionState; // rax
   int v20; // ecx
   __int64 v21; // rdx
@@ -80,7 +80,7 @@ void __fastcall ReassignInputMessage(struct tagTHREADINFO *a1, struct tagTHREADI
   v13 = MsgInsertionPoint;
   if ( MsgInsertionPoint )
   {
-    v18 = (_QWORD *)*((_QWORD *)MsgInsertionPoint + 1);
+    v18 = (struct tagQMSG **)*((_QWORD *)MsgInsertionPoint + 1);
     if ( v18 )
     {
       *v18 = a3;

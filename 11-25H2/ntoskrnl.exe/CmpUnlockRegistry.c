@@ -116,7 +116,7 @@
 
 void CmpUnlockRegistry()
 {
-  unsigned __int64 SharedLockHandle; // rbx
+  signed __int64 *SharedLockHandle; // rbx
   ULONG_PTR v1; // rcx
   PERESOURCE v2; // rbx
   volatile signed __int64 **v3; // rdi
@@ -149,12 +149,12 @@ void CmpUnlockRegistry()
       }
       else
       {
-        SharedLockHandle = CmpGetSharedLockHandle();
-        if ( _InterlockedCompareExchange64((volatile signed __int64 *)SharedLockHandle, 0LL, 17LL) != 17 )
+        SharedLockHandle = (signed __int64 *)CmpGetSharedLockHandle();
+        if ( _InterlockedCompareExchange64(SharedLockHandle, 0LL, 17LL) != 17 )
         {
           ExfReleasePushLockShared(SharedLockHandle);
         }
-        v1 = *(_QWORD *)(SharedLockHandle + 16);
+        v1 = SharedLockHandle[2];
       }
       KeAbPostRelease(v1);
     }

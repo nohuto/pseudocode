@@ -19,7 +19,7 @@
 // Hidden C++ exception states: #wind=5
 __int64 __fastcall CompactOverlayPositioner::GetViewSizeVectorFromObjectArray(__int64 a1, __int64 a2, __int64 *a3)
 {
-  __int64 *v5; // rdi
+  __int64 v5; // rdi
   __int64 *i; // rbx
   struct IApplicationView *v8; // rbx
   CompactOverlayPositioner *v9; // rcx
@@ -39,8 +39,8 @@ __int64 __fastcall CompactOverlayPositioner::GetViewSizeVectorFromObjectArray(__
   struct IApplicationView *v23; // [rsp+A0h] [rbp+18h] BYREF
 
   v21 = a1;
-  v5 = (__int64 *)a3[1];
-  for ( i = (__int64 *)*a3; i != v5; i += 2 )
+  v5 = a3[1];
+  for ( i = (__int64 *)*a3; i != (__int64 *)v5; i += 2 )
   {
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(i);
   }
@@ -52,7 +52,7 @@ __int64 __fastcall CompactOverlayPositioner::GetViewSizeVectorFromObjectArray(__
   }
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>(
     (__int64)&v13,
-    a2);
+    (struct IObjectArray *)a2);
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::Iterator::Iterator(
     (__int64)&v16,
     (__int64)&v13,

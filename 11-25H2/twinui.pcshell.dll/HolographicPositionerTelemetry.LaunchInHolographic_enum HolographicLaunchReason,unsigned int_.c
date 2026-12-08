@@ -11,11 +11,11 @@
 
 char __fastcall HolographicPositionerTelemetry::LaunchInHolographic<enum HolographicLaunchReason,unsigned int>(
         int *a1,
-        int *a2)
+        struct IUnknown *a2)
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r9
-  int v6; // ecx
+  int lpVtbl; // ecx
   __int64 v8[3]; // [rsp+40h] [rbp-18h] BYREF
   int v9; // [rsp+70h] [rbp+18h] BYREF
   int v10; // [rsp+78h] [rbp+20h] BYREF
@@ -26,9 +26,9 @@ char __fastcall HolographicPositionerTelemetry::LaunchInHolographic<enum Hologra
     LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL);
     if ( (_BYTE)v4 )
     {
-      v6 = *a2;
+      lpVtbl = (int)a2->lpVtbl;
       v10 = *a1;
-      v9 = v6;
+      v9 = lpVtbl;
       v8[0] = 0x2000000LL;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
                      v5,

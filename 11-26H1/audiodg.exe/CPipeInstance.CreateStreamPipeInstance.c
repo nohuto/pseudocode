@@ -122,7 +122,7 @@ __int64 __fastcall CPipeInstance::CreateStreamPipeInstance(
   __int64 v89; // [rsp+118h] [rbp-F0h]
   __int128 v90; // [rsp+120h] [rbp-E8h]
   int v91; // [rsp+130h] [rbp-D8h]
-  struct IDeviceGraphObjectCache *v92; // [rsp+138h] [rbp-D0h]
+  struct IAudioMediaType *v92; // [rsp+138h] [rbp-D0h]
   struct CPipeInstance **v93; // [rsp+140h] [rbp-C8h]
   GUID v94; // [rsp+150h] [rbp-B8h] BYREF
   __int64 v95; // [rsp+160h] [rbp-A8h] BYREF
@@ -130,7 +130,7 @@ __int64 __fastcall CPipeInstance::CreateStreamPipeInstance(
   ATL::CAtlException *v97; // [rsp+170h] [rbp-98h] BYREF
   _BYTE v98[40]; // [rsp+178h] [rbp-90h] BYREF
 
-  v92 = a1;
+  v92 = (struct IAudioMediaType *)a1;
   v93 = a6;
   v8 = 0;
   v59[0] = 0;
@@ -324,11 +324,11 @@ LABEL_52:
                       v32 = 1;
                       wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
                         &v87,
-                        (__int64)v81);
+                        v81);
                       v33 = v87;
                       wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
                         &v65,
-                        (__int64)v82);
+                        v82);
                       v8 |= 5u;
                       v34 = (__int64)v65;
                     }
@@ -498,7 +498,7 @@ LABEL_79:
                   {
                     ATL::AtlComPtrAssign((struct IUnknown **)v50 + 19, 0LL);
                   }
-                  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v50 + 30, (__int64)v92);
+                  ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)v50 + 30, v92);
                   *(_QWORD *)v50 = 0LL;
                   *((_DWORD *)v50 + 2) = 1;
                   *((_BYTE *)v50 + 316) = *((_DWORD *)a2 + 47) != 0;
@@ -607,15 +607,11 @@ LABEL_97:
     v52 = v59[0];
     if ( v59[0] < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x13u,
-          (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids,
-          v59[0]);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x13u, (__int64)&WPP_65f1789e3b163f8ddabfb8004888e1c6_Traceguids, v59[0]);
       }
       AudDGTraceLoggingErrorHelper("CPipeInstance::CreateStreamPipeInstance", 923, v52);
     }

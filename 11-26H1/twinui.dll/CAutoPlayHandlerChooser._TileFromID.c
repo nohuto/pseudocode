@@ -15,7 +15,7 @@ struct AutoPlayTile *__fastcall CAutoPlayHandlerChooser::_TileFromID(
         const unsigned __int16 *a2)
 {
   __int64 *v2; // r13
-  __int64 v3; // rdi
+  struct AutoPlayTile *v3; // rdi
   unsigned int v4; // ebp
   CAutoPlayHandlerChooser *v5; // rax
   __int64 v6; // rbx
@@ -47,7 +47,7 @@ struct AutoPlayTile *__fastcall CAutoPlayHandlerChooser::_TileFromID(
   {
     if ( v3 )
     {
-      return (struct AutoPlayTile *)v3;
+      return v3;
     }
     v6 = *((_QWORD *)v5 + 29);
     v7 = StrToID(*v2);
@@ -92,7 +92,7 @@ LABEL_19:
         {
           v20 = StrCmpIW(a2, psz2);
           CoTaskMemFree((LPVOID)psz2);
-          v3 = v17;
+          v3 = (struct AutoPlayTile *)v17;
           if ( v20 )
           {
             v3 = 0LL;
@@ -103,7 +103,7 @@ LABEL_19:
       v21 = *(const WCHAR **)(v17 + 424);
       if ( v21 )
       {
-        v19 = _AllocString<CTCoAllocPolicy>(0LL, v10, v21, &psz2);
+        v19 = _AllocString<CTCoAllocPolicy>(0LL, v10, v21, (HSTRING_HEADER *)&psz2);
         goto LABEL_19;
       }
 LABEL_15:
@@ -129,5 +129,5 @@ LABEL_7:
     v26 = v4;
   }
   while ( v4 < 6 );
-  return (struct AutoPlayTile *)v3;
+  return v3;
 }

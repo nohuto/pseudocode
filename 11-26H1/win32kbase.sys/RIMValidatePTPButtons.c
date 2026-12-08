@@ -6,47 +6,47 @@
  *     WPP_RECORDER_AND_TRACE_SF_
  */
 
-__int64 __fastcall RIMValidatePTPButtons(__int64 a1, __int64 a2)
+__int64 __fastcall RIMValidatePTPButtons(_HIDP_BUTTON_CAPS *a1, __int64 DesignatorMin)
 {
   int v2; // eax
-  __int64 v3; // r8
+  int v3; // r8d
   int v4; // r9d
   int v5; // edi
   unsigned int v6; // esi
-  _WORD *v7; // rcx
+  _HIDP_BUTTON_CAPS::$74FBD8C6DF066E08B9D3013582F27D52 *p_Range; // rcx
   __int64 v8; // rbx
   char v9; // bl
   char v10; // di
   __int64 UserSessionState; // rax
 
   v2 = 0;
-  v3 = 0LL;
+  v3 = 0;
   v4 = 0;
   v5 = 0;
   v6 = -1073741668;
-  if ( !(_DWORD)a2 )
+  if ( !(_DWORD)DesignatorMin )
   {
     goto LABEL_21;
   }
-  v7 = (_WORD *)(a1 + 56);
-  v8 = (unsigned int)a2;
+  p_Range = (_HIDP_BUTTON_CAPS::$74FBD8C6DF066E08B9D3013582F27D52 *)&a1->Range;
+  v8 = (unsigned int)DesignatorMin;
   do
   {
-    a2 = (unsigned __int16)*(v7 - 28);
-    if ( (_WORD)a2 == 13 )
+    DesignatorMin = p_Range[-4].Range.DesignatorMin;
+    if ( (_WORD)DesignatorMin == 13 )
     {
-      if ( *v7 == 71 )
+      if ( p_Range->Range.UsageMin == 71 )
       {
         v5 = 1;
       }
     }
-    else if ( (_WORD)a2 == 9 )
+    else if ( (_WORD)DesignatorMin == 9 )
     {
-      a2 = (unsigned __int16)*v7;
-      switch ( (_WORD)a2 )
+      DesignatorMin = p_Range->Range.UsageMin;
+      switch ( (_WORD)DesignatorMin )
       {
         case 1:
-          v3 = 1LL;
+          v3 = 1;
           break;
         case 2:
           v2 = 1;
@@ -56,7 +56,7 @@ __int64 __fastcall RIMValidatePTPButtons(__int64 a1, __int64 a2)
           break;
       }
     }
-    v7 += 36;
+    p_Range = (_HIDP_BUTTON_CAPS::$74FBD8C6DF066E08B9D3013582F27D52 *)((char *)p_Range + 72);
     --v8;
   }
   while ( v8 );
@@ -64,7 +64,7 @@ __int64 __fastcall RIMValidatePTPButtons(__int64 a1, __int64 a2)
   {
     goto LABEL_21;
   }
-  if ( !(_DWORD)v3 )
+  if ( !v3 )
   {
 LABEL_18:
     if ( !v2 )
@@ -93,7 +93,7 @@ LABEL_21:
   v10 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, v3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, DesignatorMin);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v9,

@@ -62,7 +62,7 @@ __int64 __fastcall DrvProbeAndCaptureDevmode(
   __int64 v44; // rsi
   void (__fastcall *v45)(__int64, int *); // rax
   __int16 v46; // ax
-  int v47; // ecx
+  __int64 v47; // rcx
   bool v48; // zf
   __int64 v49; // r12
   _DWORD *v50; // r14
@@ -684,7 +684,7 @@ LABEL_68:
       *(_WORD *)(v16 + 166) = a8;
       *(_WORD *)(v44 + 1168) = v46;
     }
-    v47 = *(_DWORD *)(v64 + 72);
+    v47 = *(unsigned int *)(v64 + 72);
     *(_WORD *)(v64 + 166) = *(_WORD *)(v16 + 166);
     *(_DWORD *)(v64 + 72) = v47 | 0x18220000;
     if ( (*((_DWORD *)v52 + 40) & 0x4000000) != 0 )
@@ -696,7 +696,7 @@ LABEL_78:
         *(_DWORD *)(v64 + 216) = dmPanningHeight;
         if ( (*((_DWORD *)v52 + 40) & 0x800000) != 0 && Sizea + *(unsigned __int16 *)(v64 + 68) == 244 )
         {
-          DxgkWin32kInterface = DxDdGetDxgkWin32kInterface();
+          DxgkWin32kInterface = DxDdGetDxgkWin32kInterface(v47);
           (*(void (__fastcall **)(unsigned __int64, unsigned __int64))(DxgkWin32kInterface + 232))(v64, v64);
         }
         if ( v87 )
@@ -730,7 +730,8 @@ LABEL_78:
         }
         goto LABEL_21;
       }
-      *(_DWORD *)(v64 + 72) = v47 | 0x18220020;
+      v47 = (unsigned int)v47 | 0x18220020;
+      *(_DWORD *)(v64 + 72) = v47;
     }
     else
     {

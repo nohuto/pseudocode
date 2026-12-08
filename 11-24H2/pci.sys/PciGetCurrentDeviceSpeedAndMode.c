@@ -12,7 +12,7 @@ __int64 __fastcall PciGetCurrentDeviceSpeedAndMode(__int64 a1, unsigned int *a2)
 {
   __int64 v4; // rdx
   int v5; // eax
-  int v6; // eax
+  unsigned int v6; // eax
   _WORD v7[20]; // [rsp+30h] [rbp-38h] BYREF
 
   v7[0] = 0;

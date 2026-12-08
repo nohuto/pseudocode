@@ -24,7 +24,7 @@ char __fastcall _lambda_5077102d9d572d7b1738bc9351b7d376_::operator()(
         unsigned int *a3,
         WindowsInternal::TextInputSettings::SettingsManager::SettingValue *a4)
 {
-  const WCHAR *v5; // rax
+  unsigned int *v5; // rax
   __int64 v9; // rbx
   unsigned int v10; // r9d
   __int64 v11; // rax
@@ -32,10 +32,10 @@ char __fastcall _lambda_5077102d9d572d7b1738bc9351b7d376_::operator()(
   wchar_t v13[4]; // [rsp+38h] [rbp-40h] BYREF
   _QWORD v14[4]; // [rsp+40h] [rbp-38h] BYREF
 
-  v5 = (const WCHAR *)a3;
+  v5 = a3;
   *(_DWORD *)v13 = 0;
   LOBYTE(a3) = 1;
-  if ( (int)InputProfileMobileDataHelper::GetMethodIDFromInputProfileTag(v5, v13, a3) >= 0 )
+  if ( (int)InputProfileMobileDataHelper::GetMethodIDFromInputProfileTag((const WCHAR *)v5, v13, a3) >= 0 )
   {
     if ( *(_DWORD *)a4 == 1 || *(_DWORD *)a4 == 3 )
     {

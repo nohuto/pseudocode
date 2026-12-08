@@ -27,7 +27,7 @@ __int64 __fastcall CLayoutManager::QueryService(
   }
   if ( v6 )
   {
-    v10 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)(this - 5), &v11);
+    v10 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this - 5, &v11);
     Service = IUnknown_QueryService(*v10, a2, a3, a4);
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v11);
   }

@@ -27,7 +27,7 @@
  *     RtlpWriteExtendedContext
  */
 
-int __fastcall PspGetContextThreadInternal(__int64 a1, __int64 a2, char a3, char a4, char a5)
+int __fastcall PspGetContextThreadInternal(struct _KTHREAD *a1, __int64 a2, char a3, char a4, char a5)
 {
   struct _KTHREAD *CurrentThread; // r15
   int result; // eax
@@ -100,12 +100,12 @@ int __fastcall PspGetContextThreadInternal(__int64 a1, __int64 a2, char a3, char
       *(_QWORD *)&v22[5].Header.Lock = a2;
       v11 = (PCONTEXT_EX)(a2 + 1232);
     }
-    if ( a4 && (*(_DWORD *)(a1 + 116) & 0x400) != 0 )
+    if ( a4 && (a1->MiscFlags & 0x400) != 0 )
     {
       return -1073741776;
     }
     LOBYTE(v22[3].Header.WaitListHead.Blink) = a4;
-    if ( (struct _KTHREAD *)a1 == CurrentThread )
+    if ( a1 == CurrentThread )
     {
       v22[2].Header.WaitListHead.Blink = 0LL;
       *(_QWORD *)&v22[3].Header.Lock = a1;
@@ -124,7 +124,7 @@ int __fastcall PspGetContextThreadInternal(__int64 a1, __int64 a2, char a3, char
       BYTE1(v22[3].Header.WaitListHead.Blink) = BYTE1(v22[3].Header.WaitListHead.Blink) & 0xFD | (2 * (a5 & 1)) | 1;
       KeInitializeEvent(&v22[4], NotificationEvent, 0);
       KeInitializeApc((__int64)v22, a1, 0, (__int64)PspGetSetContextSpecialApc, 0LL, 0LL, 0, 0LL);
-      if ( !(unsigned __int8)KeInsertQueueApc((__int64)v22, 0LL, a1, 2) )
+      if ( !(unsigned __int8)KeInsertQueueApc((__int64)v22, 0LL, (__int64)a1, 2) )
       {
         return -1073741823;
       }

@@ -16,11 +16,11 @@ char *__fastcall detail::vector_facade<CDrawListEntryBuilder::PrimitiveSubRect,d
 {
   char *v2; // rbx
   unsigned __int64 v3; // r14
-  __int64 v6; // rax
+  signed __int64 v6; // rax
   unsigned __int64 v7; // rdx
   __int64 v8; // r10
   __int64 v9; // r9
-  __int64 v10; // rcx
+  unsigned __int64 v10; // rcx
   unsigned __int64 v11; // r8
   __int64 v12; // rdi
   unsigned __int64 v14; // r14
@@ -34,7 +34,7 @@ char *__fastcall detail::vector_facade<CDrawListEntryBuilder::PrimitiveSubRect,d
   bool v22; // zf
   char *v23; // rcx
   __int128 v24; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v25; // [rsp+30h] [rbp-48h]
+  signed __int64 v25; // [rsp+30h] [rbp-48h]
   __int128 v26; // [rsp+40h] [rbp-38h] BYREF
   __int64 v27; // [rsp+50h] [rbp-28h]
 

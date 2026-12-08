@@ -48,7 +48,7 @@ __int64 __fastcall CMergedFolder::GetDetailsEx(
       if ( WhichFolderColumn >= 0
         && a3->pid == 100
         && IsEqualGUID(a3, &PKEY_ParsingBindContext)
-        && (int)QueryInterfaceVariant((__int64)a4, v9, &v13) >= 0 )
+        && (int)QueryInterfaceVariant(a4, v9, &v13) >= 0 )
       {
         if ( SHCreateItemWithParent(
                this[11],

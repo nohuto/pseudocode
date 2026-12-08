@@ -78,7 +78,7 @@ LABEL_12:
     if ( a1
       && (a1->MajorNdisVersion > 6u || a1->MajorNdisVersion == 6 && a1->MinorNdisVersion)
       && a1->DriverHandle->MiniportDriverCharacteristics.CancelDirectOidRequestHandler
-      && (!a1->SelectiveSuspend || ndisSetBusyAsync((__int64)a1, 1, 0x33u, (__int64)a3, 0)) )
+      && (!a1->SelectiveSuspend || ndisSetBusyAsync(a1, 1, 0x33u, (__int64)a3, 0)) )
     {
       ndisMInvokeCancelDirectOidRequest(a1, a3);
       if ( a1->SelectiveSuspend )

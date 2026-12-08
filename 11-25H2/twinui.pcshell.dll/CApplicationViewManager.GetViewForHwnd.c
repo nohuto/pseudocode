@@ -42,7 +42,7 @@ __int64 __fastcall CApplicationViewManager::GetViewForHwnd(RTL_SRWLOCK *this, HW
   CWin32ApplicationView **Ptr; // r15
   CWin32ApplicationView **v8; // r12
   CWin32ApplicationView *v9; // rbx
-  __int64 (__fastcall *v10)(__int64, int *, __int64 *); // rax
+  __int64 (__fastcall *v10)(__int64, struct _GUID *, __int64 *); // rax
   int v11; // eax
   __int64 (__fastcall *v12)(CWin32ApplicationView *, HWND *); // rax
   _QWORD **v13; // rcx
@@ -53,7 +53,7 @@ __int64 __fastcall CApplicationViewManager::GetViewForHwnd(RTL_SRWLOCK *this, HW
   CWin32ApplicationView *v18; // rbx
   __int64 (__fastcall *v19)(__int64); // rax
   struct Microsoft::WRL::Details::ModuleBase *v20; // rcx
-  __int64 (__fastcall *v21)(__int64, int *, __int64 *); // rsi
+  __int64 (__fastcall *v21)(__int64, struct _GUID *, __int64 *); // rsi
   __int64 v22; // rcx
   int v23; // eax
   _QWORD *v24; // rbx
@@ -64,15 +64,15 @@ __int64 __fastcall CApplicationViewManager::GetViewForHwnd(RTL_SRWLOCK *this, HW
   struct IApplicationView *v29; // r14
   unsigned int v30; // ebx
   CWin32ApplicationView *v32; // rbx
-  __int64 (__fastcall *v33)(CImmersiveApp *__hidden, HWND, int *); // rax
+  __int64 (__fastcall *v33)(CImmersiveApp *, HWND, int *); // rax
   _QWORD *v34; // rsi
-  __int64 (__fastcall *v35)(_QWORD *, CTaskWindowFinder *, __int64); // r14
+  bool (__fastcall *v35)(_QWORD *, __int64, __int64); // r14
   CTaskWindowFinder *v36; // rbx
   _QWORD *v37; // rcx
-  bool (__fastcall *v38)(CFrameApplicationPresentation *__hidden, HWND); // rax
+  bool (__fastcall *v38)(HWND *, HWND); // rax
   char v39; // al
-  char v40; // al
-  void *(__fastcall *v41)(CWin32ApplicationView *__hidden, unsigned int); // rax
+  bool v40; // al
+  CWin32ApplicationView *(__fastcall *v41)(CWin32ApplicationView *, char); // rax
   _QWORD *v42; // [rsp+20h] [rbp-40h] BYREF
   _QWORD *v43; // [rsp+28h] [rbp-38h] BYREF
   HWND v44; // [rsp+30h] [rbp-30h] BYREF
@@ -103,19 +103,19 @@ __int64 __fastcall CApplicationViewManager::GetViewForHwnd(RTL_SRWLOCK *this, HW
     v50 = 0;
     v52 = 0LL;
     v42 = 0LL;
-    v10 = **(__int64 (__fastcall ***)(__int64, int *, __int64 *))v9;
+    v10 = **(__int64 (__fastcall ***)(__int64, struct _GUID *, __int64 *))v9;
     if ( (char *)v10 != (char *)CWin32ApplicationView::QueryInterface )
     {
       if ( v10 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>::QueryInterface )
       {
         v11 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>>(
                 (__int64)v9,
-                (int *)&GUID_f3527610_c76d_4316_ac8e_28651acf3df3,
+                &GUID_f3527610_c76d_4316_ac8e_28651acf3df3,
                 (__int64 *)&v52);
       }
       else
       {
-        v11 = v10((__int64)v9, (int *)&GUID_f3527610_c76d_4316_ac8e_28651acf3df3, (__int64 *)&v52);
+        v11 = v10((__int64)v9, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, (__int64 *)&v52);
       }
 LABEL_6:
       if ( v11 >= 0 )
@@ -123,7 +123,7 @@ LABEL_6:
         v9 = v52;
         goto LABEL_8;
       }
-      v21 = **(__int64 (__fastcall ***)(__int64, int *, __int64 *))v9;
+      v21 = **(__int64 (__fastcall ***)(__int64, struct _GUID *, __int64 *))v9;
       v22 = (__int64)v42;
       if ( v42 )
       {
@@ -134,12 +134,12 @@ LABEL_6:
       {
         v23 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWinRTApplicationView,Microsoft::WRL::FtmBase>>(
                 (__int64)v9,
-                (int *)&GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b,
+                &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b,
                 (__int64 *)&v42);
       }
       else
       {
-        v23 = v21((__int64)v9, (int *)&GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, (__int64 *)&v42);
+        v23 = v21((__int64)v9, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, (__int64 *)&v42);
       }
       if ( v23 < 0 )
       {
@@ -178,14 +178,14 @@ LABEL_42:
 LABEL_38:
       if ( v27 >= 0 )
       {
-        v33 = *(__int64 (__fastcall **)(CImmersiveApp *__hidden, HWND, int *))(*v26 + 96LL);
+        v33 = *(__int64 (__fastcall **)(CImmersiveApp *, HWND, int *))(*v26 + 96LL);
         if ( v33 == CImmersiveApp::IsEqualByHwnd )
         {
           AcquireSRWLockShared(CApplicationManagerUtility::g_pIAMGlobals);
           v34 = v26 + 3;
-          v35 = *(__int64 (__fastcall **)(_QWORD *, CTaskWindowFinder *, __int64))(v26[3] + 296LL);
+          v35 = *(bool (__fastcall **)(_QWORD *, __int64, __int64))(v26[3] + 296LL);
           v36 = CTaskWindowFinder::CTaskWindowFinder((CTaskWindowFinder *)v47, a2);
-          if ( (char *)v35 == (char *)&CImmersiveApp::MatchByWindow )
+          if ( v35 == CImmersiveApp::MatchByWindow )
           {
             v40 = 1;
             if ( !CImmersiveApp::CImmersiveWindowCollection::ContainsWindow(
@@ -194,7 +194,7 @@ LABEL_38:
             {
               if ( !*(_QWORD *)v36
                 || ((v37 = (_QWORD *)v34[40],
-                     v38 = *(bool (__fastcall **)(CFrameApplicationPresentation *__hidden, HWND))(*v37 + 192LL),
+                     v38 = *(bool (__fastcall **)(HWND *, HWND))(*v37 + 192LL),
                      v38 != CFrameApplicationPresentation::IsPresentationLayerWindow)
                   ? (v39 = ((__int64 (*)(void))v38)())
                   : (v39 = *(_QWORD *)v36 == v37[16]),
@@ -206,9 +206,9 @@ LABEL_38:
           }
           else
           {
-            v40 = v35(v34, v36, 2LL);
+            v40 = v35(v34, (__int64)v36, 2LL);
           }
-          v50 = v40 != 0;
+          v50 = v40;
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v48);
           ReleaseSRWLockShared(CApplicationManagerUtility::g_pIAMGlobals);
         }
@@ -238,7 +238,7 @@ LABEL_38:
     {
       v11 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWin32ApplicationView,IAppSizeConstraintsCallback,Microsoft::WRL::FtmBase>>(
               (__int64)v9,
-              (int *)&GUID_f3527610_c76d_4316_ac8e_28651acf3df3,
+              &GUID_f3527610_c76d_4316_ac8e_28651acf3df3,
               (__int64 *)&v52);
       goto LABEL_6;
     }
@@ -292,7 +292,7 @@ LABEL_15:
       {
         if ( !(unsigned int)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CApplicationViewBase,IWin32ApplicationView,IAppSizeConstraintsCallback,Microsoft::WRL::FtmBase>::InternalRelease((__int64)v18) )
         {
-          v41 = *(void *(__fastcall **)(CWin32ApplicationView *__hidden, unsigned int))(*(_QWORD *)v18 + 528LL);
+          v41 = *(CWin32ApplicationView *(__fastcall **)(CWin32ApplicationView *, char))(*(_QWORD *)v18 + 528LL);
           if ( v41 == CWin32ApplicationView::`scalar deleting destructor' )
           {
             CWin32ApplicationView::~CWin32ApplicationView(v18);
@@ -300,7 +300,7 @@ LABEL_15:
           }
           else
           {
-            v41(v18, 1u);
+            v41(v18, 1);
           }
           v20 = Microsoft::WRL::Details::ModuleBase::module_;
           if ( Microsoft::WRL::Details::ModuleBase::module_ )
@@ -320,7 +320,7 @@ LABEL_68:
           goto LABEL_20;
         }
         v20 = v18;
-        if ( (char *)v19 != (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::ChainInterfaces<IApplicationViewCollectionManagement,IApplicationViewCollection,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IApplicationViewCollectionTestHook,IApplicationViewSwitcher,IApplicationViewFlashingNotification,IWindowManagementConstraintsEvents,IImmersiveApplicationNotification,IEnterpriseIdChangeNotification,IApplicationViewStateControl>>::Release )
+        if ( v19 != Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::ChainInterfaces<IApplicationViewCollectionManagement,IApplicationViewCollection,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IApplicationViewCollectionTestHook,IApplicationViewSwitcher,IApplicationViewFlashingNotification,IWindowManagementConstraintsEvents,IImmersiveApplicationNotification,IEnterpriseIdChangeNotification,IApplicationViewStateControl>>::Release )
         {
           goto LABEL_68;
         }

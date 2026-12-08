@@ -61,7 +61,7 @@ LABEL_21:
           v16 = *v14;
           v6 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IApplicationFrameProxy,IApplicationFrame,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>>(
                  v16,
-                 (__int64)&GUID_7342f6ea_5b75_4f66_8b08_e40f686d2b41,
+                 &GUID_7342f6ea_5b75_4f66_8b08_e40f686d2b41,
                  &v17);
           v4 = v16;
           goto LABEL_8;

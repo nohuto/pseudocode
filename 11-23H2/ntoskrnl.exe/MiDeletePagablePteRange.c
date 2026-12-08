@@ -123,7 +123,7 @@ void __fastcall MiDeletePagablePteRange(
     v59 = v15;
     v62 = v15;
     v63 = v15;
-    if ( (BYTE4(PerfGlobalGroupMask) & 1) != 0 )
+    if ( (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 )
     {
       BYTE4(v57[15]) = 1;
     }
@@ -172,11 +172,11 @@ void __fastcall MiDeletePagablePteRange(
     {
       if ( (v17 & 4) != 0 )
       {
-        v19 = MiLockWorkingSetShared(a1);
+        v19 = MiLockWorkingSetShared((_KPROCESS *)a1);
       }
       else
       {
-        SharedVm = (LONG *)MiGetSharedVm(a1);
+        SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
         v19 = ExAcquireSpinLockExclusive(SharedVm);
         SharedVm[1] = 0;
         v9 = a4;
@@ -201,7 +201,7 @@ void __fastcall MiDeletePagablePteRange(
         v20 = v20 & 0xFFFFEFFB | 0x1000;
       }
       LODWORD(v48) = v20 & 0xFFFFFFFD;
-      v35 = (LONG *)MiGetSharedVm(a1);
+      v35 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
       ExAcquireSpinLockExclusiveAtDpcLevel(v35 + 16);
     }
     if ( (a7 & 0x80) == 0 )
@@ -231,7 +231,7 @@ void __fastcall MiDeletePagablePteRange(
       MiUnlockPageTableInternal(a1, v23);
       v13 = a7 & 0x10;
 LABEL_40:
-      MiWalkPageTables(&v48);
+      MiWalkPageTables((__int64)&v48);
       goto LABEL_28;
     }
     i = v46;
@@ -268,7 +268,10 @@ LABEL_40:
     v18 = v41;
     v13 = a7 & 0x10;
 LABEL_28:
-    if ( !v12 || (v36 = (LONG *)MiGetSharedVm(a1), ExReleaseSpinLockExclusiveFromDpcLevel(v36 + 16), (a7 & 0x200) != 0) )
+    if ( !v12
+      || (v36 = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1),
+          ExReleaseSpinLockExclusiveFromDpcLevel(v36 + 16),
+          (a7 & 0x200) != 0) )
     {
       v29 = v48;
     }
@@ -285,7 +288,7 @@ LABEL_28:
       }
       else
       {
-        MiUnlockWorkingSetExclusive(a1, v14);
+        MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)a1, v14);
       }
     }
     v30 = a8[6];
@@ -302,7 +305,7 @@ LABEL_28:
     }
     if ( v13 )
     {
-      MiUnlockAweVadsShared((__int64)KeGetCurrentThread(), v45);
+      MiUnlockAweVadsShared(KeGetCurrentThread(), v45);
     }
     if ( v38 != 1 )
     {

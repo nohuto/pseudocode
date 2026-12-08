@@ -25,7 +25,7 @@ __int64 __fastcall PassThroughDropTarget::DragEnter(
   __int64 result; // rax
   unsigned int v10; // esi
   int v11; // ebx
-  int v12; // eax
+  unsigned int v12; // eax
   __int64 *v13; // [rsp+30h] [rbp-68h] BYREF
   __int64 v14[4]; // [rsp+38h] [rbp-60h] BYREF
   int v15; // [rsp+58h] [rbp-40h] BYREF

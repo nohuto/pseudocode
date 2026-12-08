@@ -40,23 +40,21 @@ __int64 __fastcall MmExtendSection(__int64 a1, LARGE_INTEGER *a2, int a3)
   struct _FILE_OBJECT *v17; // rsi
   NTSTATUS v18; // esi
   struct _KTHREAD *CurrentThread; // r14
-  __int64 v20; // rax
-  __int64 v21; // rsi
+  __int64 *v20; // rax
+  __int64 *v21; // rsi
   LARGE_INTEGER *v22; // rcx
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  bool v25; // zf
-  unsigned __int64 v26; // rax
-  PFILE_OBJECT v27; // r14
-  int v28; // eax
-  _OWORD v29[2]; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v30; // [rsp+50h] [rbp-10h]
+  bool v23; // zf
+  unsigned __int64 v24; // rax
+  PFILE_OBJECT v25; // r14
+  int v26; // eax
+  _OWORD v27[2]; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v28; // [rsp+50h] [rbp-10h]
   LARGE_INTEGER FileSize; // [rsp+A0h] [rbp+40h] BYREF
   PFILE_OBJECT FileObject; // [rsp+B8h] [rbp+58h] BYREF
 
   FileSize.QuadPart = 0LL;
-  memset(v29, 0, sizeof(v29));
-  v30 = 0LL;
+  memset(v27, 0, sizeof(v27));
+  v28 = 0LL;
   v6 = MiSectionControlArea(a1);
   v7 = v6;
   if ( (*(_DWORD *)(v6 + 56) & 0x420) != 0 || !*(_QWORD *)(v6 + 64) )
@@ -69,30 +67,30 @@ __int64 __fastcall MmExtendSection(__int64 a1, LARGE_INTEGER *a2, int a3)
   }
   v8 = *(_QWORD *)v6;
   v9 = a2->QuadPart + 4095;
-  DWORD2(v29[0]) = 16;
+  DWORD2(v27[0]) = 16;
   v10 = v9 >> 12;
-  MiLockControlAreaSectionExtend(v6, (__int64)v29);
+  MiLockControlAreaSectionExtend(v6, (__int64)v27);
   if ( (*(_DWORD *)(v7 + 56) & 0x8000) == 0 )
   {
-    v26 = *(_QWORD *)(a1 + 48);
-    if ( a2->QuadPart <= v26 )
+    v24 = *(_QWORD *)(a1 + 48);
+    if ( a2->QuadPart <= v24 )
     {
-      a2->QuadPart = v26;
-      MiUnlockControlAreaSectionExtend(v7, (__int64)v29);
+      a2->QuadPart = v24;
+      MiUnlockControlAreaSectionExtend(v7, (__int64)v27);
       return 0LL;
     }
   }
   if ( !a3 )
   {
-    MiUnlockControlAreaSectionExtend(v7, (__int64)v29);
+    MiUnlockControlAreaSectionExtend(v7, (__int64)v27);
     FileObject = (PFILE_OBJECT)MiReferenceControlAreaFile(v7);
-    DWORD2(v29[0]) = 32;
+    DWORD2(v27[0]) = 32;
     v17 = FileObject;
-    MiLockControlAreaSectionExtend(v7, (__int64)v29);
+    MiLockControlAreaSectionExtend(v7, (__int64)v27);
     v18 = FsRtlGetFileSize(v17, &FileSize);
     if ( v18 < 0 )
     {
-      v27 = FileObject;
+      v25 = FileObject;
     }
     else
     {
@@ -103,15 +101,15 @@ LABEL_20:
         {
           CurrentThread = KeGetCurrentThread();
           --CurrentThread->SpecialApcDisable;
-          v20 = KeAbPreAcquire(&qword_140C65610, 0LL, 0LL);
+          v20 = (__int64 *)KeAbPreAcquire((__int64)&qword_140C65610, 0LL);
           v21 = v20;
           if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140C65610, 0LL) )
           {
-            ExfAcquirePushLockExclusiveEx(&qword_140C65610, v20, &qword_140C65610);
+            ExfAcquirePushLockExclusiveEx(&qword_140C65610, v20, (__int64)&qword_140C65610);
           }
           if ( v21 )
           {
-            *(_BYTE *)(v21 + 18) = 1;
+            *((_BYTE *)v21 + 18) = 1;
           }
           v22 = *(LARGE_INTEGER **)(v8 + 32);
           if ( v22 )
@@ -120,40 +118,40 @@ LABEL_20:
           }
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C65610, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C65610);
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C65610);
           }
           KeAbPostRelease((ULONG_PTR)&qword_140C65610);
-          v25 = CurrentThread->SpecialApcDisable++ == -1;
-          if ( v25
+          v23 = CurrentThread->SpecialApcDisable++ == -1;
+          if ( v23
             && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
           {
-            KiCheckForKernelApcDelivery(v24, v23);
+            KiCheckForKernelApcDelivery();
           }
         }
-        MiUnlockControlAreaSectionExtend(v7, (__int64)v29);
+        MiUnlockControlAreaSectionExtend(v7, (__int64)v27);
         MiDereferenceControlAreaFile(v7, (unsigned __int64)FileObject);
-        DWORD2(v29[0]) = 16;
-        MiLockControlAreaSectionExtend(v7, (__int64)v29);
+        DWORD2(v27[0]) = 16;
+        MiLockControlAreaSectionExtend(v7, (__int64)v27);
         goto LABEL_6;
       }
-      v27 = FileObject;
+      v25 = FileObject;
       if ( (*(_DWORD *)(a1 + 60) & 0x44) != 0 )
       {
         FileSize = *a2;
-        v28 = FsRtlSetFileSize(FileObject, (__int64 *)&FileSize);
-        if ( v28 >= 0 )
+        v26 = FsRtlSetFileSize(FileObject, (__int64 *)&FileSize);
+        if ( v26 >= 0 )
         {
           goto LABEL_20;
         }
-        v18 = v28;
+        v18 = v26;
       }
       else
       {
         v18 = STATUS_SECTION_NOT_EXTENDED;
       }
     }
-    MiUnlockControlAreaSectionExtend(v7, (__int64)v29);
-    MiDereferenceControlAreaFile(v7, (unsigned __int64)v27);
+    MiUnlockControlAreaSectionExtend(v7, (__int64)v27);
+    MiDereferenceControlAreaFile(v7, (unsigned __int64)v25);
     return (unsigned int)v18;
   }
 LABEL_6:
@@ -199,7 +197,7 @@ LABEL_6:
       *(LARGE_INTEGER *)(a1 + 48) = *a2;
     }
   }
-  MiUnlockControlAreaSectionExtend(v7, (__int64)v29);
+  MiUnlockControlAreaSectionExtend(v7, (__int64)v27);
   if ( FileObject )
   {
     return (unsigned int)MiUpdateActiveSubsection(FileObject);

@@ -8,5 +8,5 @@
 
 BOOLEAN RtlBarrierForDelete(PRTL_BARRIER Barrier, ULONG Flags)
 {
-  return RtlPosixBarrier((__int64)Barrier, Flags | 0x10000);
+  return RtlPosixBarrier(Barrier, Flags | 0x10000);
 }

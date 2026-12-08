@@ -30,7 +30,7 @@ _QWORD *__fastcall PopEtGetNextEnergyTracker(_QWORD **Object)
       break;
     }
   }
-  PopReleaseRwLock((signed __int64 *)(PopEtGlobals + 16));
+  PopReleaseRwLock((UNICODE_STRING *)(PopEtGlobals + 16));
   if ( Object )
   {
     ObfDereferenceObjectWithTag(Object, 'tEoP');

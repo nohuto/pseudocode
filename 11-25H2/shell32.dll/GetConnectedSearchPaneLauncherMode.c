@@ -14,8 +14,8 @@ __int64 __fastcall GetConnectedSearchPaneLauncherMode(struct IUnknown *a1, HWND 
 {
   int v7; // edi
   __int64 v8; // rbx
-  struct IUnknown *v9; // rbx
-  struct IUnknown *v11; // [rsp+20h] [rbp-10h] BYREF
+  struct IShellItemVtbl *v9; // rbx
+  struct IShellItem v11; // [rsp+20h] [rbp-10h] BYREF
   __int64 v12; // [rsp+28h] [rbp-8h] BYREF
   struct IUnknown *v13; // [rsp+60h] [rbp+30h] BYREF
   int v14; // [rsp+78h] [rbp+48h] BYREF
@@ -27,7 +27,7 @@ __int64 __fastcall GetConnectedSearchPaneLauncherMode(struct IUnknown *a1, HWND 
   if ( v7 >= 0 )
   {
     v12 = 0LL;
-    LODWORD(v11) = 0;
+    LODWORD(v11.lpVtbl) = 0;
     v7 = Microsoft::WRL::Details::MakeAndInitialize<CLauncherUIModeWithDesktopSwitch,CLauncherUIModeWithDesktopSwitch,enum EC_HOST_UI_MODE &,enum LAUNCHER_SERVICES_OPTIONS,IUnknown * &>(
            &v12,
            &v14,
@@ -43,16 +43,16 @@ __int64 __fastcall GetConnectedSearchPaneLauncherMode(struct IUnknown *a1, HWND 
       *(_DWORD *)(v12 + 180) = 16;
       if ( v12 )
       {
-        v9 = (struct IUnknown *)(v12 + 40);
+        v9 = (struct IShellItemVtbl *)(v12 + 40);
       }
       else
       {
         v9 = 0LL;
       }
-      v11 = v9;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
-      v11 = 0LL;
-      *a4 = v9;
+      v11.lpVtbl = v9;
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
+      v11.lpVtbl = 0LL;
+      *a4 = (struct IUnknown *)v9;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
     }
     Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalRelease(&v12);

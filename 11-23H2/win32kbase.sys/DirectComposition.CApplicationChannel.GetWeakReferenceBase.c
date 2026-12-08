@@ -30,7 +30,7 @@ __int64 __fastcall DirectComposition::CApplicationChannel::GetWeakReferenceBase(
   int v12; // eax
   _QWORD *Pool2; // rax
   __int64 v14; // [rsp+20h] [rbp-99h] BYREF
-  __int64 *v15; // [rsp+30h] [rbp-89h] BYREF
+  struct DirectComposition::CResourceMarshaler *v15; // [rsp+30h] [rbp-89h] BYREF
   ULONG *p_Tag; // [rsp+38h] [rbp-81h]
   SIZE_T Buffer[2]; // [rsp+40h] [rbp-79h] BYREF
   __m128i BackTrace[10]; // [rsp+50h] [rbp-69h] BYREF
@@ -56,7 +56,7 @@ __int64 __fastcall DirectComposition::CApplicationChannel::GetWeakReferenceBase(
         v20 = 0LL;
         if ( !NSInstrumentation::CLeakTrackingAllocator::IsTagTracked(gpLeakTrackingAllocator, 1920418628, &v20) )
         {
-          v15 = &v14;
+          v15 = (struct DirectComposition::CResourceMarshaler *)&v14;
           p_Tag = &Tag;
           UntrackedAllocation__lambda_a6c9ad8a3ccccec93018e691c2ba1200__unsigned___int64 = (__int64)NSInstrumentation::CLeakTrackingAllocator::MakeUntrackedAllocation__lambda_a6c9ad8a3ccccec93018e691c2ba1200__unsigned___int64___((__int64)v11, (__int64)&v15, Buffer);
           goto LABEL_9;
@@ -130,7 +130,7 @@ LABEL_9:
 LABEL_10:
       *(_QWORD *)(UntrackedAllocation__lambda_a6c9ad8a3ccccec93018e691c2ba1200__unsigned___int64 + 16) = a2;
       *(_DWORD *)(UntrackedAllocation__lambda_a6c9ad8a3ccccec93018e691c2ba1200__unsigned___int64 + 8) = 1;
-      v15 = (__int64 *)a2;
+      v15 = a2;
       p_Tag = (ULONG *)UntrackedAllocation__lambda_a6c9ad8a3ccccec93018e691c2ba1200__unsigned___int64;
       if ( RtlInsertElementGenericTable((PRTL_GENERIC_TABLE)((char *)this + 264), &v15, 0x10u, 0LL) )
       {

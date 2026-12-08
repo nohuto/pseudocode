@@ -15,15 +15,16 @@ HANDLE __fastcall OpenEventInSession(unsigned int a1, PCWSTR SourceString)
   HANDLE v4; // rbx
   NTSTATUS v5; // eax
   __int64 v6; // r8
-  struct _GUID *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   _UNICODE_STRING DestinationString; // [rsp+30h] [rbp-40h] BYREF
   _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-30h] BYREF
   HANDLE EventHandle; // [rsp+98h] [rbp+28h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x14u,
       (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
       "PENSERVICE_OpenEventInSession");
@@ -41,15 +42,10 @@ HANDLE __fastcall OpenEventInSession(unsigned int a1, PCWSTR SourceString)
     v5 = NtOpenEvent(&EventHandle, 0x1F0003u, &ObjectAttributes);
     if ( v5 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
       {
-        WPP_SF_sSd(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
-          0x15u,
-          v6,
-          "PENSERVICE_OpenEventInSession",
-          SourceString,
-          v5);
+        WPP_SF_sSd(WPP_GLOBAL_Control->Logger, 0x15u, v6, "PENSERVICE_OpenEventInSession", SourceString, v5);
       }
       EventHandle = 0LL;
     }
@@ -60,24 +56,24 @@ HANDLE __fastcall OpenEventInSession(unsigned int a1, PCWSTR SourceString)
     goto LABEL_15;
   }
   v7 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (struct _GUID *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     return EventHandle;
   }
-  if ( (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x16u,
       (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
       "PENSERVICE_OpenEventInSession");
 LABEL_15:
     v7 = WPP_GLOBAL_Control;
   }
-  if ( v7 != (struct _GUID *)&WPP_GLOBAL_Control && (v7[1].Data4[4] & 0x10) != 0 )
+  if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v7[1].Data1,
+      v7->Logger,
       0x17u,
       (__int64)&WPP_5dcd8414c92c33ed143342dc983ec5b8_Traceguids,
       "PENSERVICE_OpenEventInSession");

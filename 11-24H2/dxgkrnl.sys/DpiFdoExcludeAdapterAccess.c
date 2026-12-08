@@ -117,7 +117,7 @@ LABEL_15:
       goto LABEL_15;
     }
   }
-  v12 = DpiRequestIoPowerState((__int64)IoObject, 5, v7, *((_DWORD *)Context + 4));
+  v12 = DpiRequestIoPowerState((struct _DEVICE_OBJECT *)IoObject, 5, v7, *((_DWORD *)Context + 4));
   LODWORD(v9) = v12;
   if ( v12 < 0 )
   {
@@ -125,7 +125,7 @@ LABEL_15:
     goto LABEL_15;
   }
   DpiDxgkDdiProtectedCallback(*(_QWORD *)(v3 + 48), *Context, (__int64)Context[1], v12);
-  LODWORD(v9) = DpiRequestIoPowerState((__int64)IoObject, 6, v13, *((_DWORD *)Context + 4));
+  LODWORD(v9) = DpiRequestIoPowerState((struct _DEVICE_OBJECT *)IoObject, 6, v13, *((_DWORD *)Context + 4));
   if ( (int)v9 < 0 )
   {
     LODWORD(v9) = 0;

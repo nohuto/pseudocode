@@ -13,18 +13,18 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall NtfsSetReparsePointEx(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsSetReparsePointEx(__int64 a1, PIRP a2)
 {
   char v4; // r15
-  __int64 v5; // rcx
-  __int64 v6; // rdx
-  __int64 v7; // r13
-  __int64 v8; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rcx
+  PFILE_OBJECT FileObject; // rdx
+  __int64 FsContext; // r13
+  __int64 FsContext2; // rdi
   __int64 v9; // r14
   __int64 v10; // r9
   int v11; // eax
   int v12; // eax
-  unsigned int v13; // r12d
+  unsigned int Options; // r12d
   unsigned int v14; // edi
   unsigned int v16; // r8d
   unsigned int v17; // r8d
@@ -35,30 +35,30 @@ __int64 __fastcall NtfsSetReparsePointEx(__int64 a1, _QWORD *a2)
   __int64 v22; // [rsp+C8h] [rbp+10h]
 
   v4 = 0;
-  v5 = a2[23];
-  v6 = *(_QWORD *)(v5 + 48);
-  v7 = *(_QWORD *)(v6 + 24);
-  if ( v7 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = (__int64)FileObject->FsContext;
+  if ( FsContext )
   {
-    v8 = *(_QWORD *)(v6 + 32);
-    v9 = *(_QWORD *)(v7 + 192);
-    v10 = *(_QWORD *)(v7 + 184);
+    FsContext2 = (__int64)FileObject->FsContext2;
+    v9 = *(_QWORD *)(FsContext + 192);
+    v10 = *(_QWORD *)(FsContext + 184);
     v22 = v10;
     v11 = *(_DWORD *)(v9 + 4);
-    if ( (v11 & 1) == 0 && (!v8 || *(_BYTE *)(v8 + 88) != 4 || (v11 & 2) == 0) )
+    if ( (v11 & 1) == 0 && (!FsContext2 || *(_BYTE *)(FsContext2 + 88) != 4 || (v11 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
     }
-    if ( !v8 )
+    if ( !FsContext2 )
     {
       goto LABEL_48;
     }
-    v12 = *(unsigned __int8 *)(v8 + 88);
+    v12 = *(unsigned __int8 *)(FsContext2 + 88);
   }
   else
   {
     v9 = 0LL;
-    v8 = 0LL;
+    FsContext2 = 0LL;
     v10 = 0LL;
     v22 = 0LL;
     v12 = 1;
@@ -77,7 +77,7 @@ LABEL_48:
     v16 = 4129269;
     goto LABEL_47;
   }
-  if ( v8 && (*(_DWORD *)(v8 + 4) & 0x2000) != 0 )
+  if ( FsContext2 && (*(_DWORD *)(FsContext2 + 4) & 0x2000) != 0 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -90,7 +90,7 @@ LABEL_48:
     }
     return 3221225485LL;
   }
-  if ( (*(_WORD *)(v8 + 104) & 0x102) == 0 && !*(_BYTE *)(v6 + 75) )
+  if ( (*(_WORD *)(FsContext2 + 104) & 0x102) == 0 && !FileObject->WriteAccess )
   {
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
@@ -101,7 +101,7 @@ LABEL_48:
       {
         v19 = 0;
       }
-      v21 = *(unsigned __int16 *)(v8 + 16) >> 1;
+      v21 = *(unsigned __int16 *)(FsContext2 + 16) >> 1;
       McTemplateU0ppwwpiwdd_EtwWriteTransfer(
         v21,
         &reparsup_c538,
@@ -114,8 +114,8 @@ LABEL_48:
         v10,
         *(_QWORD *)(v10 + 8),
         v21,
-        *(_QWORD *)(v8 + 24),
-        *(unsigned __int16 *)(v8 + 104),
+        *(_QWORD *)(FsContext2 + 24),
+        *(unsigned __int16 *)(FsContext2 + 104),
         0,
         0);
     }
@@ -147,28 +147,28 @@ LABEL_53:
     NtfsStatusTraceAndDebugInternal(a1, v14, v17);
     goto LABEL_45;
   }
-  v13 = *(_DWORD *)(v5 + 16);
-  if ( !*(_DWORD *)(v5 + 8) )
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  if ( !CurrentStackLocation->Parameters.Read.Length )
   {
-    if ( a2[3] )
+    if ( a2->AssociatedIrp.MasterIrp )
     {
-      if ( v13 >= 0x20 )
+      if ( Options >= 0x20 )
       {
-        a2[7] = 0LL;
-        if ( !*(_QWORD *)(v8 + 80) || (NtfsAcquireSharedVcb(a1, v9, 1), v4 = 1, (*(_DWORD *)(v9 + 4) & 1) != 0) )
+        a2->IoStatus.Information = 0LL;
+        if ( !*(_QWORD *)(FsContext2 + 80) || (NtfsAcquireSharedVcb(a1, v9, 1), v4 = 1, (*(_DWORD *)(v9 + 4) & 1) != 0) )
         {
           *(_DWORD *)(a1 + 4) |= 0x10000u;
-          NtfsAcquireFcbWithPaging(a1, v22, v7, 0);
+          NtfsAcquireFcbWithPaging(a1, v22, FsContext, 0);
           v14 = NtfsSetReparsePointInternal(
                   a1,
                   (__int64)a2,
-                  v7,
-                  v8,
-                  (int *)(a2[3] + 4LL),
-                  (_QWORD *)(a2[3] + 8LL),
-                  *(_DWORD *)a2[3],
-                  v13 - 32,
-                  (PREPARSE_DATA_BUFFER)(a2[3] + 32LL));
+                  FsContext,
+                  FsContext2,
+                  (int *)(&a2->AssociatedIrp.MasterIrp->Size + 1),
+                  &a2->AssociatedIrp.MasterIrp->MdlAddress,
+                  *(_DWORD *)a2->AssociatedIrp.MasterIrp,
+                  Options - 32,
+                  (PREPARSE_DATA_BUFFER)&a2->AssociatedIrp.MasterIrp->ThreadListEntry);
         }
         else
         {

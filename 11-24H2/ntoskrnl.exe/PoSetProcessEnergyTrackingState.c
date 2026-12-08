@@ -41,6 +41,6 @@ LABEL_12:
   {
     v6 = 0;
   }
-  PopReleaseRwLock((signed __int64 *)(v2 + 440));
+  PopReleaseRwLock((UNICODE_STRING *)(v2 + 440));
   return (unsigned int)v6;
 }

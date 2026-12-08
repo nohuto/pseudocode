@@ -9,46 +9,49 @@
 void __fastcall FxCacheBugCheckDriverInfo(_FX_DRIVER_GLOBALS *FxDriverGlobals)
 {
   KIRQL v2; // bp
-  int v3; // r14d
-  PVOID Pool2; // rax
-  void *v5; // rsi
-  PVOID v6; // rbx
-  char *v7; // rdx
+  unsigned int v3; // r14d
+  _FX_DUMP_DRIVER_INFO_ENTRY *Pool2; // rax
+  _FX_DUMP_DRIVER_INFO_ENTRY *v5; // rsi
+  _FX_DUMP_DRIVER_INFO_ENTRY *BugCheckDriverInfo; // rbx
+  _FX_DUMP_DRIVER_INFO_ENTRY *v7; // rdx
   _WDF_BIND_INFO *WdfBindInfo; // rax
 
   FxDriverGlobals->BugCheckDriverInfoIndex = 0;
-  if ( qword_1400C7FF0 )
+  if ( FxLibraryGlobals.BugCheckDriverInfo )
   {
-    v2 = KeAcquireSpinLockRaiseToDpc(&qword_1400C7FD0);
-    if ( dword_1400C7FE8 >= dword_1400C7FEC )
+    v2 = KeAcquireSpinLockRaiseToDpc(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock);
+    if ( FxLibraryGlobals.BugCheckDriverInfoIndex >= FxLibraryGlobals.BugCheckDriverInfoCount )
     {
-      if ( dword_1400C7FEC > 0x23F )
+      if ( FxLibraryGlobals.BugCheckDriverInfoCount > 0x23F )
       {
         goto $Done_43;
       }
-      v3 = dword_1400C7FEC + 10;
-      Pool2 = ExAllocatePool2(0x40uLL, 56LL * (dword_1400C7FEC + 10), 'rDxF');
+      v3 = FxLibraryGlobals.BugCheckDriverInfoCount + 10;
+      Pool2 = (_FX_DUMP_DRIVER_INFO_ENTRY *)ExAllocatePool2(
+                                              0x40uLL,
+                                              56LL * (FxLibraryGlobals.BugCheckDriverInfoCount + 10),
+                                              'rDxF');
       v5 = Pool2;
       if ( !Pool2 )
       {
         goto $Done_43;
       }
-      v6 = qword_1400C7FF0;
-      memmove(Pool2, qword_1400C7FF0, 56LL * dword_1400C7FEC);
-      qword_1400C7FF0 = v5;
-      dword_1400C7FEC = v3;
-      ExFreePoolWithTag(v6, 0);
+      BugCheckDriverInfo = FxLibraryGlobals.BugCheckDriverInfo;
+      memmove(Pool2, FxLibraryGlobals.BugCheckDriverInfo, 56LL * FxLibraryGlobals.BugCheckDriverInfoCount);
+      FxLibraryGlobals.BugCheckDriverInfo = v5;
+      FxLibraryGlobals.BugCheckDriverInfoCount = v3;
+      ExFreePoolWithTag(BugCheckDriverInfo, 0);
     }
-    v7 = (char *)qword_1400C7FF0 + 56 * dword_1400C7FE8;
-    *(_QWORD *)v7 = FxDriverGlobals;
+    v7 = &FxLibraryGlobals.BugCheckDriverInfo[FxLibraryGlobals.BugCheckDriverInfoIndex];
+    v7->FxDriverGlobals = FxDriverGlobals;
     WdfBindInfo = FxDriverGlobals->WdfBindInfo;
-    *((_QWORD *)v7 + 1) = *(_QWORD *)&WdfBindInfo->Version.Major;
-    *((_DWORD *)v7 + 4) = WdfBindInfo->Version.Build;
-    *(_OWORD *)(v7 + 20) = *(_OWORD *)FxDriverGlobals->Public.DriverName;
-    *(_OWORD *)(v7 + 36) = *(_OWORD *)&FxDriverGlobals->Public.DriverName[16];
-    v7[51] = 0;
-    FxDriverGlobals->BugCheckDriverInfoIndex = dword_1400C7FE8++;
+    *(_QWORD *)&v7->Version.Major = *(_QWORD *)&WdfBindInfo->Version.Major;
+    v7->Version.Build = WdfBindInfo->Version.Build;
+    *(_OWORD *)v7->DriverName = *(_OWORD *)FxDriverGlobals->Public.DriverName;
+    *(_OWORD *)&v7->DriverName[16] = *(_OWORD *)&FxDriverGlobals->Public.DriverName[16];
+    v7->DriverName[31] = 0;
+    FxDriverGlobals->BugCheckDriverInfoIndex = FxLibraryGlobals.BugCheckDriverInfoIndex++;
 $Done_43:
-    KeReleaseSpinLock(&qword_1400C7FD0, v2);
+    KeReleaseSpinLock(&FxLibraryGlobals.FxDriverGlobalsListLock.m_Lock, v2);
   }
 }

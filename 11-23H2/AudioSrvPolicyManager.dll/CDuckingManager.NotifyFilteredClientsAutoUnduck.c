@@ -32,11 +32,11 @@ __int64 __fastcall CDuckingManager::NotifyFilteredClientsAutoUnduck(CDuckingMana
   v15 = (char *)this + 72;
   if ( !CLockedList<CDuckingNotification,1,0>::IsListEmpty((__int64)this + 72) )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x8000000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x8000000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, a2);
+      WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x19u, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, a2);
     }
     v4 = -1LL;
     do
@@ -79,11 +79,11 @@ __int64 __fastcall CDuckingManager::NotifyFilteredClientsAutoUnduck(CDuckingMana
     operator delete(v8);
     if ( v3 < 0 )
     {
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x8000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x8000000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v3);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Au, &WPP_53f29f244fa932abd536e394721a76e7_Traceguids, v3);
       }
       AudPolicyLogError("CDuckingManager::NotifyFilteredClientsAutoUnduck", 743, v3);
     }

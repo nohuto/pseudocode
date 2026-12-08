@@ -212,7 +212,7 @@ LABEL_27:
       }
       if ( FsInformationClass != FileFsDriverPathInformation )
       {
-        IopResetEvent((__int64)v19);
+        IopResetEvent(v19);
         RelatedDeviceObject = IoGetRelatedDeviceObject(v19);
         if ( (*v20 & 2) != 0 )
         {
@@ -295,7 +295,7 @@ LABEL_60:
       v43 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_RAISE_ON_FAILURE|POOL_FLAG_NON_PAGED, Length, 'BSoI');
       v51 = v43;
       memmove(v43, FsInformation, Length);
-      DriverPathInformation = IopGetDriverPathInformation((__int64)v19, (__int64)v43, Length);
+      DriverPathInformation = IopGetDriverPathInformation(v19, (__int64)v43, Length);
       v26 = DriverPathInformation;
       v48 = DriverPathInformation;
       if ( DriverPathInformation < 0 )

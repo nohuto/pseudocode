@@ -52,14 +52,14 @@ __int64 __fastcall ExpSetTimerObject(
   _KPROCESS *Process; // r14
   char v14; // bl
   __int64 CurrentIrql; // rax
-  volatile signed __int32 *p_CpuPartitionList; // rcx
+  struct _LIST_ENTRY *p_CpuPartitionList; // rcx
   signed int v17; // r14d
   unsigned int v18; // r10d
   struct _KTHREAD *v19; // rbx
   volatile signed __int32 *p_StackLimit; // rsi
   struct _KTHREAD *v21; // rdx
   struct _KTHREAD **ThreadLock; // rcx
-  __int64 v23; // r11
+  ULONG_PTR v23; // r11
   char v24; // r9
   __int64 v25; // rbx
   char *v26; // rsi
@@ -77,11 +77,11 @@ __int64 __fastcall ExpSetTimerObject(
   __int64 v38; // r10
   _QWORD *v39; // rcx
   _QWORD *v40; // rax
-  unsigned __int64 v41; // r14
+  struct _KPRCB *v41; // r14
   _KPROCESS *v42; // rcx
   char v43; // al
   __int16 v44; // dx
-  __int64 v45; // rbx
+  PKDPC v45; // rbx
   __int64 v46; // rax
   _QWORD *v47; // rbx
   volatile signed __int64 *v48; // rcx
@@ -107,7 +107,7 @@ __int64 __fastcall ExpSetTimerObject(
   unsigned __int64 v69; // rax
   __int64 v70; // rax
   unsigned int v71; // ecx
-  int v72; // eax
+  unsigned int v72; // eax
   _QWORD *v73; // rax
   __int64 v74; // rdx
   _QWORD *v75; // rcx
@@ -117,7 +117,7 @@ __int64 __fastcall ExpSetTimerObject(
   unsigned __int8 v79; // bl
   __int64 v80; // rbx
   unsigned int v81; // edx
-  int v82; // eax
+  unsigned int v82; // eax
   unsigned int v83; // eax
   char v84; // [rsp+30h] [rbp-E8h]
   char v85; // [rsp+31h] [rbp-E7h]
@@ -134,7 +134,7 @@ __int64 __fastcall ExpSetTimerObject(
   __int64 v97; // [rsp+58h] [rbp-C0h]
   struct _KPRCB *CurrentPrcb; // [rsp+60h] [rbp-B8h]
   __int64 v99; // [rsp+68h] [rbp-B0h]
-  __int64 v100; // [rsp+70h] [rbp-A8h]
+  PKDPC v100; // [rsp+70h] [rbp-A8h]
   unsigned int v101; // [rsp+78h] [rbp-A0h]
   __int64 v102; // [rsp+80h] [rbp-98h]
   PVOID Object; // [rsp+88h] [rbp-90h]
@@ -204,17 +204,17 @@ __int64 __fastcall ExpSetTimerObject(
   }
   if ( a2 && (*(_DWORD *)&Process->0 & 0x10) != 0 )
   {
-    p_CpuPartitionList = (volatile signed __int32 *)&Process[3].CpuPartitionList;
+    p_CpuPartitionList = &Process[3].CpuPartitionList;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      if ( _interlockedbittestandset64(p_CpuPartitionList, 0LL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)p_CpuPartitionList, 0LL) )
       {
         KxWaitForSpinLockAndAcquire(p_CpuPartitionList);
       }
     }
     else
     {
-      KiAcquireSpinLockInstrumented(p_CpuPartitionList);
+      KiAcquireSpinLockInstrumented((volatile signed __int32 *)p_CpuPartitionList);
     }
     v14 = 1;
     v84 = 1;
@@ -223,7 +223,7 @@ __int64 __fastcall ExpSetTimerObject(
   {
     if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 + 64), 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)(BugCheckParameter2 + 64));
+      KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)(BugCheckParameter2 + 64));
     }
   }
   else
@@ -294,7 +294,7 @@ __int64 __fastcall ExpSetTimerObject(
     {
       if ( _interlockedbittestandset64(p_StackLimit, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&v19[1].StackLimit);
+        KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&v19[1].StackLimit);
       }
     }
     else
@@ -321,7 +321,7 @@ __int64 __fastcall ExpSetTimerObject(
       KiReleaseSpinLockInstrumented((volatile signed __int64 *)&v19[1].StackLimit, retaddr);
     }
     v23 = BugCheckParameter2 + 160;
-    v100 = BugCheckParameter2 + 160;
+    v100 = (PKDPC)(BugCheckParameter2 + 160);
     v88 = v17;
     v18 = 0;
     a8 = 0;
@@ -351,7 +351,7 @@ __int64 __fastcall ExpSetTimerObject(
         v24,
         (KSPIN_LOCK **)(BugCheckParameter2 + 280));
       v18 = a8;
-      v23 = v100;
+      v23 = (ULONG_PTR)v100;
     }
     _InterlockedIncrement((volatile signed __int32 *)Object + 446);
     if ( (*((_DWORD *)Object + 34) & 0x10) != 0 )
@@ -597,7 +597,7 @@ LABEL_52:
               v112[1] = 8LL;
               EtwTraceKernelEvent((int)v112, 1, 0x40020000u, 3925, 1538);
             }
-            v41 = (unsigned __int64)CurrentPrcb;
+            v41 = CurrentPrcb;
             v44 = 0;
             if ( !KiGlobalTimerResolutionRequests )
             {
@@ -617,11 +617,11 @@ LABEL_52:
             if ( (unsigned int)KiComputeDueTime((int *)BugCheckParameter2, v25, BYTE1(v110), &v96)
               && (*(_DWORD *)(BugCheckParameter2 + 4) = 0,
                   v45 = v100,
-                  KiInsertTimerTable(v41, BugCheckParameter2, v100, v96, 0LL)) )
+                  KiInsertTimerTable(v41, (PKTIMER)BugCheckParameter2, v100, v96, 0LL)) )
             {
               if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
               {
-                KiTraceSetTimer(BugCheckParameter2, v45, 0);
+                KiTraceSetTimer((PKTIMER)BugCheckParameter2, (__int64)v45, 0);
               }
               else
               {
@@ -630,7 +630,7 @@ LABEL_52:
             }
             else
             {
-              KiTimerWaitTest(v41, BugCheckParameter2, 0LL);
+              KiTimerWaitTest(v41, (PKTIMER)BugCheckParameter2, 0LL);
             }
             KiExitDispatcher(v41, 0, 1, 0, v108);
             v46 = a6;

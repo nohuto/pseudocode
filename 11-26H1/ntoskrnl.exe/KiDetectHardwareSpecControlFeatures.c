@@ -14,11 +14,11 @@
  *     KiIsTsaPresent
  */
 
-char *__fastcall KiDetectHardwareSpecControlFeatures(__int64 a1, signed __int64 a2, _OWORD *a3, char *a4)
+char *__fastcall KiDetectHardwareSpecControlFeatures(struct _KPRCB *a1, signed __int64 a2, _OWORD *a3, char *a4)
 {
   unsigned __int64 v4; // r14
-  char v5; // al
-  char v6; // r12
+  char CpuType; // al
+  unsigned __int8 CpuVendor; // r12
   __int64 v7; // rdi
   char v8; // si
   char v9; // r15
@@ -34,13 +34,13 @@ char *__fastcall KiDetectHardwareSpecControlFeatures(__int64 a1, signed __int64 
   __int64 v39; // rcx
   int v40; // edx
   __int64 v41; // rdx
-  _BYTE *v42; // r14
-  int v43; // ecx
+  struct _KPRCB *v42; // r14
+  unsigned int ProcessorFlags; // ecx
   char v44; // bl
   int v45; // eax
   __int64 v46; // rbx
   unsigned __int64 v47; // rax
-  char v48; // cl
+  unsigned __int8 v48; // cl
   __int64 v49; // rdi
   _OWORD *v50; // rax
   char *result; // rax
@@ -53,16 +53,16 @@ char *__fastcall KiDetectHardwareSpecControlFeatures(__int64 a1, signed __int64 
   __int128 v59; // [rsp+60h] [rbp-9h] BYREF
   __int128 v60; // [rsp+70h] [rbp+7h] BYREF
 
-  v5 = *(_BYTE *)(a1 + 64);
-  v6 = *(_BYTE *)(a1 + 141);
-  LOBYTE(v4) = *(_BYTE *)(a1 + 67);
+  CpuType = a1->CpuType;
+  CpuVendor = a1->CpuVendor;
+  LOBYTE(v4) = a1->CpuModel;
   v7 = 0LL;
   v8 = 0;
   *(_QWORD *)&v54 = 0LL;
   v59 = 0LL;
   v52 = 0;
   v60 = 0LL;
-  v53 = v5;
+  v53 = CpuType;
   v58 = a4;
   v57 = a3;
   v56 = a2;
@@ -154,7 +154,7 @@ LABEL_8:
       }
     }
   }
-  if ( v6 != 1 )
+  if ( CpuVendor != 1 )
   {
     if ( (v25 & 0x4000000) != 0 )
     {
@@ -246,7 +246,7 @@ LABEL_53:
     *(_QWORD *)&v54 = v7;
     v37 = v7;
   }
-  if ( v6 == 2 && v53 == 6 )
+  if ( CpuVendor == 2 && v53 == 6 )
   {
     if ( (_BYTE)v4 == 0x8E
       || (unsigned __int8)(v4 - 78) <= 0x19u && (v40 = 50397313, _bittest(&v40, v4 - 78))
@@ -271,23 +271,23 @@ LABEL_53:
   if ( (v37 & 0x14) != 0x14 )
   {
     v44 = v52;
-    v42 = (_BYTE *)a1;
+    v42 = a1;
     goto LABEL_86;
   }
   if ( v11 && (KiFeatureSettings & 0x8000) == 0 )
   {
-    v42 = (_BYTE *)a1;
+    v42 = a1;
   }
   else
   {
-    v42 = (_BYTE *)a1;
-    v43 = *(_DWORD *)(a1 + 1932);
-    if ( (v43 & 2) != 0 )
+    v42 = a1;
+    ProcessorFlags = a1->ProcessorFlags;
+    if ( (ProcessorFlags & 2) != 0 )
     {
       v7 |= 0x400uLL;
       *(_QWORD *)&v54 = v7;
     }
-    if ( (v43 & 4) != 0 )
+    if ( (ProcessorFlags & 4) != 0 )
     {
       v7 |= 0x800uLL;
       *(_QWORD *)&v54 = v7;
@@ -297,10 +297,10 @@ LABEL_53:
         *(_QWORD *)&v54 = v7;
       }
     }
-    if ( v6 == 2 )
+    if ( CpuVendor == 2 )
     {
       v44 = v52;
-      if ( !v11 && !v52 || (v43 & 1) != 0 || (*(_DWORD *)(a1 + 1932) & 2) != 0 )
+      if ( !v11 && !v52 || (ProcessorFlags & 1) != 0 || (a1->ProcessorFlags & 2) != 0 )
       {
         v7 |= 0x1000uLL;
 LABEL_80:
@@ -311,7 +311,7 @@ LABEL_80:
     }
   }
   v44 = v52;
-  if ( v6 == 1 )
+  if ( CpuVendor == 1 )
   {
     v7 |= 0x1000uLL;
     *(_QWORD *)&v54 = v7;
@@ -327,7 +327,7 @@ LABEL_86:
     v7 |= 0x2000uLL;
     *(_QWORD *)&v54 = v7;
   }
-  if ( KiIsBranchConfusionPresent((__int64)v42) )
+  if ( KiIsBranchConfusionPresent(v42) )
   {
     v7 |= 0x8000uLL;
     *(_QWORD *)&v54 = v7;
@@ -338,11 +338,11 @@ LABEL_86:
     v7 |= 0x8000000uLL;
     *(_QWORD *)&v54 = v7;
   }
-  if ( v6 != 1 || (KeFeatureBits2 & 0x2000000) != 0 )
+  if ( CpuVendor != 1 || (KeFeatureBits2 & 0x2000000) != 0 )
   {
     v7 |= 8uLL;
     *(_QWORD *)&v54 = v7;
-    if ( v6 == 2 )
+    if ( CpuVendor == 2 )
     {
       if ( (KeFeatureBits2 & 0x4000000) == 0 && (v11 || v44) )
       {
@@ -361,7 +361,7 @@ LABEL_86:
     v7 &= 0xFFFFFFFFFFFFF7FEuLL;
     *(_QWORD *)&v54 = v7;
   }
-  if ( v6 == 2 && (_bittest64(&v56, 0x33u) & ((KeFeatureBits2 & 0x100000000LL) == 0)) != 0 )
+  if ( CpuVendor == 2 && (_bittest64(&v56, 0x33u) & ((KeFeatureBits2 & 0x100000000LL) == 0)) != 0 )
   {
     v7 |= 0x40000uLL;
     *(_QWORD *)&v54 = v7;
@@ -378,13 +378,13 @@ LABEL_86:
       }
     }
   }
-  v48 = v42[141];
+  v48 = v42->CpuVendor;
   if ( v48 == 1 && !_bittest64((const signed __int64 *)&KeFeatureBits2, 0x22u) )
   {
     v7 |= 0x200000uLL;
     *(_QWORD *)&v54 = v7;
   }
-  if ( v6 == 1 )
+  if ( CpuVendor == 1 )
   {
     v7 |= 0x400000uLL;
     *(_QWORD *)&v54 = v7;

@@ -13,6 +13,6 @@ __int64 __fastcall CControlPanelTasks::_DestroyTaskCB(struct CONTROLPANELTASK *a
   CoTaskMemFree(*((LPVOID *)a1 + 6));
   CoTaskMemFree(*((LPVOID *)a1 + 5));
   CoTaskMemFree(*((LPVOID *)a1 + 11));
-  SafeRelease<IViewSettings>((__int64 *)a1 + 7);
+  SafeRelease<IViewSettings>((IUnknown *)a1 + 7);
   return 1LL;
 }

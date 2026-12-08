@@ -31,7 +31,7 @@ void __fastcall RtlFreeActivationContextStack(unsigned __int64 *BaseAddress)
         }
         if ( (*(_BYTE *)(v1 + 16) & 8) != 0 )
         {
-          RtlpFreeActivationContextStackFrame((__int64)BaseAddress, v1);
+          RtlpFreeActivationContextStackFrame((_ACTIVATION_CONTEXT_STACK *)BaseAddress, v1);
         }
         v1 = v6;
       }

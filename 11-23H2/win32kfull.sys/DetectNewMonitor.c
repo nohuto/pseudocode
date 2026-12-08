@@ -20,8 +20,8 @@ __int64 __fastcall DetectNewMonitor(struct tagWND **a1, struct tagRECT *a2)
   RECT v5; // xmm0
   struct tagWND *v6; // rax
   __int64 v7; // r9
-  __int64 v8; // rcx
-  __int64 v9; // rbx
+  struct tagWND *v8; // rcx
+  struct tagWND *v9; // rbx
   char v10; // dl
   char v11; // r8
   struct tagWND *v12; // rax
@@ -51,7 +51,7 @@ __int64 __fastcall DetectNewMonitor(struct tagWND **a1, struct tagRECT *a2)
   char v36; // dl
   char v37; // r8
   struct tagRECT *v39; // [rsp+20h] [rbp-99h]
-  __int64 v40; // [rsp+80h] [rbp-39h] BYREF
+  struct tagWND *v40; // [rsp+80h] [rbp-39h] BYREF
   struct tagWND *v41; // [rsp+88h] [rbp-31h] BYREF
   RECT rcSrc2; // [rsp+90h] [rbp-29h] BYREF
   LONG left; // [rsp+A0h] [rbp-19h] BYREF
@@ -63,7 +63,7 @@ __int64 __fastcall DetectNewMonitor(struct tagWND **a1, struct tagRECT *a2)
 
   InheritedMonitor = GetInheritedMonitor(a1[2]);
   v5 = *a2;
-  v40 = InheritedMonitor;
+  v40 = (struct tagWND *)InheritedMonitor;
   v41 = a1[26];
   v6 = a1[2];
   v48 = v5;
@@ -72,11 +72,11 @@ __int64 __fastcall DetectNewMonitor(struct tagWND **a1, struct tagRECT *a2)
   v8 = v40;
   if ( !v40 )
   {
-    v8 = MonitorFromRect(&v48, 0, 0x12u);
+    v8 = (struct tagWND *)MonitorFromRect(&v48, 0, 0x12u);
     v40 = v8;
   }
-  v9 = (__int64)v41;
-  if ( v41 && v8 && v41 != (struct tagWND *)v8 )
+  v9 = v41;
+  if ( v41 && v8 && v41 != v8 )
   {
     if ( (unsigned int)(*((_DWORD *)a1 + 44) - 9) <= 1 )
     {
@@ -103,10 +103,10 @@ __int64 __fastcall DetectNewMonitor(struct tagWND **a1, struct tagRECT *a2)
           0x13u,
           (LPGUID)&WPP_9ad731d3d3593c130ed182ea31b981ea_Traceguids);
         v8 = v40;
-        v9 = (__int64)v41;
+        v9 = v41;
       }
-      v27 = *(_QWORD *)(v8 + 40);
-      v28 = *(_QWORD *)(v9 + 40);
+      v27 = *((_QWORD *)v8 + 5);
+      v28 = *((_QWORD *)v9 + 5);
       rcSrc2 = 0LL;
       TransformRectAroundCursor(
         (struct MOVESIZEDATA *)a1,
@@ -115,10 +115,10 @@ __int64 __fastcall DetectNewMonitor(struct tagWND **a1, struct tagRECT *a2)
         0LL,
         &rcSrc2,
         *(_WORD *)(v27 + 60));
-      v9 = (__int64)v41;
+      v9 = v41;
       if ( IsNewMonitorRectMostOccupied(
              &rcSrc2,
-             (RECT *)(*(_QWORD *)(v40 + 40) + 28LL),
+             (RECT *)(*((_QWORD *)v40 + 5) + 28LL),
              (RECT *)(*((_QWORD *)v41 + 5) + 28LL)) )
       {
         left = rcSrc2.left;
@@ -143,7 +143,7 @@ __int64 __fastcall DetectNewMonitor(struct tagWND **a1, struct tagRECT *a2)
           rcSrc2.right = v46.right + rcSrc2.left - v46.left;
         }
         v24 = rcSrc2;
-        v9 = (__int64)v41;
+        v9 = v41;
         goto LABEL_56;
       }
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -168,7 +168,7 @@ __int64 __fastcall DetectNewMonitor(struct tagWND **a1, struct tagRECT *a2)
           1u,
           0x14u,
           (LPGUID)&WPP_9ad731d3d3593c130ed182ea31b981ea_Traceguids);
-        v9 = (__int64)v41;
+        v9 = v41;
       }
     }
     else
@@ -238,12 +238,12 @@ __int64 __fastcall DetectNewMonitor(struct tagWND **a1, struct tagRECT *a2)
         rcSrc1.top = v20 - EngMulDiv(HIDWORD(v45) - v48.top, v17, v18);
         rcSrc1.bottom = rcSrc1.top + v17;
       }
-      MonitorRectForWindow = (RECT *)GetMonitorRectForWindow((__m128i *)&v46, v40, a1[2]);
+      MonitorRectForWindow = (RECT *)GetMonitorRectForWindow((__m128i *)&v46, (__int64)v40, a1[2]);
       v22 = a1[2];
       rcSrc2 = *MonitorRectForWindow;
       v46 = (RECT)*GetMonitorRectForWindow((__m128i *)&v46, (__int64)v41, v22);
       v23 = IsNewMonitorRectMostOccupied(&rcSrc1, &rcSrc2, &v46);
-      v9 = (__int64)v41;
+      v9 = v41;
       if ( v23 )
       {
         v24 = rcSrc1;
@@ -257,12 +257,12 @@ LABEL_56:
     v40 = v9;
   }
 LABEL_57:
-  if ( (struct tagWND *)v8 == a1[26] || !v8 )
+  if ( v8 == a1[26] || !v8 )
   {
     return 0LL;
   }
   v34 = *((_DWORD *)a1 + 50);
-  a1[26] = (struct tagWND *)v8;
+  a1[26] = v8;
   if ( (v34 & 0x20) == 0 )
   {
     *((_DWORD *)a1 + 50) = v34 | 0x4000000;

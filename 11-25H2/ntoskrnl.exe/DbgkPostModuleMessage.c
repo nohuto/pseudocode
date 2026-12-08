@@ -37,7 +37,7 @@ NTSTATUS __fastcall DbgkPostModuleMessage(_KPROCESS *Object, char *a2, void *a3,
   v17 = 5;
   FileHandle[1] = a3;
   v19 = a4;
-  if ( (int)MmGetFileNameForAddress((__int64)a3, (__int64)P) >= 0 )
+  if ( (int)MmGetFileNameForAddress((__int64)a3, (UNICODE_STRING *)P) >= 0 )
   {
     ObjectAttributes.ObjectName = (PUNICODE_STRING)P;
     ObjectAttributes.Length = 48;

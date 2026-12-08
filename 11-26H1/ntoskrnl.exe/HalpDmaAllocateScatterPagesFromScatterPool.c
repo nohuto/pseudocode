@@ -26,7 +26,7 @@ __int64 __fastcall HalpDmaAllocateScatterPagesFromScatterPool(
   char v11; // r9
   __int64 v12; // r14
   unsigned __int8 CurrentIrql; // bp
-  _QWORD *v14; // rdx
+  struct _KLOCK_ENTRY *v14; // rdx
   unsigned int v15; // eax
   __int64 v16; // rsi
   unsigned int v17; // edx
@@ -55,7 +55,7 @@ __int64 __fastcall HalpDmaAllocateScatterPagesFromScatterPool(
     LockHandle.OldIrql = CurrentIrql;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v14 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(a2 + 128), (__int64)&LockHandle);
+      v14 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(a2 + 128), (__int64)&LockHandle);
       if ( v14 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v14);

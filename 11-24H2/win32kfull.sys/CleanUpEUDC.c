@@ -54,7 +54,7 @@ void __fastcall CleanUpEUDC(int a1, int a2)
     {
       if ( *(_DWORD *)(v11 - 124) && *(_WORD *)v11 && *(_QWORD *)(v11 + 524) )
       {
-        bUnloadEudcFont(v5 + 664LL * v10 + 10072);
+        bUnloadEudcFont((_LIST_ENTRY *)(v5 + 664LL * v10 + 10072));
       }
       ++v10;
       v11 += 664LL;

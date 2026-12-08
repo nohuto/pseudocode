@@ -15,23 +15,25 @@
 __int64 __fastcall CJumpViewExperienceManager::Close(CJumpViewExperienceManager *this)
 {
   __int64 v2; // rsi
-  int (__fastcall *v3)(__int64, GUID *, GUID *, __int64 *); // rbx
-  __int64 v5; // [rsp+40h] [rbp+8h] BYREF
+  int (__fastcall *v3)(__int64, GUID *, GUID *, struct IUnknown *); // rbx
+  struct IUnknown v5; // [rsp+40h] [rbp+8h] BYREF
 
   if ( *((_DWORD *)this + 100) )
   {
     v2 = *((_QWORD *)this + 44);
     if ( v2 )
     {
-      v5 = 0LL;
-      v3 = *(int (__fastcall **)(__int64, GUID *, GUID *, __int64 *))(*(_QWORD *)v2 + 24LL);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v5);
+      v5.lpVtbl = 0LL;
+      v3 = *(int (__fastcall **)(__int64, GUID *, GUID *, struct IUnknown *))(*(_QWORD *)v2 + 24LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v5);
       if ( v3(v2, &IID_IActiveZBandNotificationForMonitorService, &GUID_0f019ffe_0388_4dcf_a2e2_f059a60a5704, &v5) >= 0 )
       {
-        (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v5 + 32LL))(v5, *((unsigned int *)this + 100));
+        (*((void (__fastcall **)(IUnknownVtbl *, _QWORD))v5.lpVtbl->QueryInterface + 4))(
+          v5.lpVtbl,
+          *((unsigned int *)this + 100));
       }
       *((_DWORD *)this + 100) = 0;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v5);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v5);
     }
   }
   if ( *((_DWORD *)this + 98) )
@@ -49,8 +51,8 @@ __int64 __fastcall CJumpViewExperienceManager::Close(CJumpViewExperienceManager 
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 45);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 44);
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 110);
-  v5 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 109, &v5);
+  v5.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 109, &v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TaskbarJumplistOnHover>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TaskbarJumplistOnHover>::GetImpl'::`2'::impl) )
   {

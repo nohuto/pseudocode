@@ -40,7 +40,7 @@ __int64 __fastcall KeSetTracepoint(
   __int64 v24; // rsi
   char *v25; // r14
   __int64 *v26; // r8
-  unsigned __int64 v27; // r13
+  __int64 *v27; // r13
   char *v28; // rax
   char *v29; // rdx
   __int64 *v30; // rcx
@@ -62,7 +62,7 @@ __int64 __fastcall KeSetTracepoint(
   int v46; // [rsp+34h] [rbp-A4h]
   int v47; // [rsp+38h] [rbp-A0h]
   int v48; // [rsp+3Ch] [rbp-9Ch]
-  __int64 v49; // [rsp+40h] [rbp-98h]
+  unsigned __int64 v49; // [rsp+40h] [rbp-98h]
   PVOID BaseOfImage; // [rsp+48h] [rbp-90h] BYREF
   _KPROCESS *v51; // [rsp+50h] [rbp-88h]
   _BYTE *v52; // [rsp+58h] [rbp-80h]
@@ -206,7 +206,7 @@ LABEL_41:
   v25 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x20000uLL, 'prtF');
   if ( v25 )
   {
-    v27 = (unsigned int)KeNumberProcessors_0;
+    v27 = (__int64 *)(unsigned int)KeNumberProcessors_0;
     v28 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 8200LL * (unsigned int)KeNumberProcessors_0, 'prtF');
     v26 = 0LL;
     v29 = v28;
@@ -218,7 +218,7 @@ LABEL_41:
     if ( (_DWORD)v27 )
     {
       v30 = KiProcessorBlock;
-      v26 = (__int64 *)v27;
+      v26 = v27;
       do
       {
         v31 = *v30++;
@@ -406,7 +406,7 @@ LABEL_109:
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&KiTpStateLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&KiTpStateLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&KiTpStateLock);
   }
   KeAbPostRelease((ULONG_PTR)&KiTpStateLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

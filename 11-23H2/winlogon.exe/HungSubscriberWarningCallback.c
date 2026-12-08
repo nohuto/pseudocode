@@ -13,7 +13,7 @@
 void __fastcall HungSubscriberWarningCallback(PTP_CALLBACK_INSTANCE Instance, int *Context, PTP_TIMER Timer)
 {
   __int64 v4; // r8
-  CUser *v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   __int64 v6; // rax
   __int64 v7; // rcx
   int v8; // [rsp+28h] [rbp-20h]
@@ -23,23 +23,17 @@ void __fastcall HungSubscriberWarningCallback(PTP_CALLBACK_INSTANCE Instance, in
   Context[19] = GetTickCount() - 60000;
   RecordHungSubscribersIntoBlackbox((struct _NOTIFICATION_CLIENT_DEF *)Context, 1);
   v5 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_f7a3383c625735e892a0eb5d0db2fd2a_Traceguids);
       v5 = WPP_GLOBAL_Control;
     }
-    if ( v5 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v5 + 28) & 1) != 0 && *((_BYTE *)v5 + 25) >= 3u )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 1) != 0 && v5->Level >= 3u )
     {
       v8 = 60;
-      WPP_SF_SSl(
-        *((_QWORD *)v5 + 2),
-        0xBu,
-        v4,
-        *((const char **)Context + 7),
-        (const char *)off_1400B4050[Context[12]],
-        v8);
+      WPP_SF_SSl(v5->Logger, 0xBu, v4, *((const char **)Context + 7), (const char *)off_1400B4050[Context[12]], v8);
     }
   }
   v6 = Context[12];

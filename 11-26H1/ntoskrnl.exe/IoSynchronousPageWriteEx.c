@@ -186,7 +186,7 @@ LABEL_15:
         ExReleaseSpinLockSharedFromDpcLevel(&IopDiskIoAttributionLock);
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v33);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v33);
         }
         __writecr8(v33);
         if ( UserWaitTime )

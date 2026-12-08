@@ -17,7 +17,7 @@
 void __fastcall Isoch_Stage_MapIntoRing(__int64 a1)
 {
   __int64 v1; // r14
-  unsigned int *v2; // r13
+  __int64 v2; // r13
   __int64 v3; // r11
   __int64 v5; // rbx
   __int64 v6; // r9
@@ -205,7 +205,7 @@ void __fastcall Isoch_Stage_MapIntoRing(__int64 a1)
   char i; // [rsp+198h] [rbp+98h]
 
   v1 = *(_QWORD *)a1;
-  v2 = (unsigned int *)(a1 + 40);
+  v2 = a1 + 40;
   v3 = *(unsigned int *)(a1 + 40);
   v187 = 0;
   v173 = 0;
@@ -234,7 +234,7 @@ void __fastcall Isoch_Stage_MapIntoRing(__int64 a1)
   v165 = v11;
   v179 = v1;
   v182 = v9;
-  v178 = v2;
+  v178 = (unsigned int *)v2;
   v164 = v3;
   v171 = v12;
   if ( (_DWORD)v3 == (_DWORD)v13 )
@@ -295,7 +295,7 @@ void __fastcall Isoch_Stage_MapIntoRing(__int64 a1)
   }
   if ( (int)(v101 - v93) < 0 )
   {
-    v2 = (unsigned int *)(a1 + 40);
+    v2 = a1 + 40;
     v178 = (unsigned int *)(a1 + 40);
 LABEL_4:
     v18 = *(unsigned int *)(v5 + 192);
@@ -310,7 +310,7 @@ LABEL_4:
       v170 = v19;
       if ( v102 == (_QWORD *)(a1 + 8) )
       {
-        v178 = v2;
+        v178 = (unsigned int *)v2;
       }
       else
       {

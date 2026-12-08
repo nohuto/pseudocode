@@ -111,8 +111,8 @@ __int64 __fastcall KiDetachProcess(__int64 a1, char a2)
       {
         break;
       }
-      KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 0);
-      KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, &v44);
+      KiReleaseThreadLockLowerIrql(CurrentThread, 0);
+      KiAcquireThreadLockRaiseToDpc(CurrentThread, &v44);
       if ( !CurrentThread->ApcState.KernelApcPending )
       {
         break;
@@ -257,7 +257,7 @@ __int64 __fastcall KiDetachProcess(__int64 a1, char a2)
     v22 = v44;
     if ( KiIrqlFlags )
     {
-      result = KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v44);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v44);
     }
     __writecr8(v22);
   }

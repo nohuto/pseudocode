@@ -117,7 +117,7 @@ NTSTATUS NtQueryInformationJobObject(
   int v70; // edx
   _QWORD *v71; // rcx
   struct _JOB_NOTIFICATION_INFORMATION *v72; // rax
-  __int64 v73; // rbx
+  struct _KTHREAD *v73; // rbx
   struct _JOB_NOTIFICATION_INFORMATION *v74; // rcx
   int k; // edx
   _DWORD *v76; // rax
@@ -447,9 +447,9 @@ LABEL_53:
         if ( !v89 )
         {
           memset(v157, 0, 0x48uLL);
-          PspLockJobShared((__int64)v19, (__int64)v113);
-          JobIoAttribution = PspQueryJobIoAttribution((__int64)v19, (__int64)v157);
-          PspUnlockJob((__int64)v19, (__int64)v113);
+          PspLockJobShared(v19, v113);
+          JobIoAttribution = PspQueryJobIoAttribution(v19, (__int64)v157);
+          PspUnlockJob((__int64)v19, v113);
           p_ContainerTelemetryId = v157;
           goto LABEL_257;
         }
@@ -480,9 +480,9 @@ LABEL_53:
         v92 = v91 - 2;
         if ( !v92 )
         {
-          PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+          PspLockJobShared(v19, CurrentThread);
           v133.Value = (unsigned __int64)v19->EnergyTrackingState;
-          PspUnlockJob((__int64)v19, (__int64)v113);
+          PspUnlockJob((__int64)v19, v113);
           p_ContainerTelemetryId = (bool *)&v133;
           goto LABEL_256;
         }
@@ -496,7 +496,7 @@ LABEL_53:
         v94 = v93 - 1;
         if ( !v94 )
         {
-          PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+          PspLockJobShared(v19, CurrentThread);
           IoPriorityLimit = v19->IoPriorityLimit;
           v98 = v128;
           if ( IoPriorityLimit < 5 )
@@ -504,13 +504,13 @@ LABEL_53:
             v98 = 1;
           }
           v128 = __PAIR64__(IoPriorityLimit, v98);
-          PspUnlockJob((__int64)v19, (__int64)v113);
+          PspUnlockJob((__int64)v19, v113);
           p_ContainerTelemetryId = (bool *)&v128;
           goto LABEL_256;
         }
         if ( v94 == 1 )
         {
-          PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+          PspLockJobShared(v19, CurrentThread);
           PagePriorityLimit = v19->PagePriorityLimit;
           v96 = v127;
           if ( PagePriorityLimit < 8 )
@@ -518,7 +518,7 @@ LABEL_53:
             v96 = 1;
           }
           v127 = __PAIR64__(PagePriorityLimit, v96);
-          PspUnlockJob((__int64)v19, (__int64)v113);
+          PspUnlockJob((__int64)v19, v113);
           p_ContainerTelemetryId = (bool *)&v127;
           goto LABEL_256;
         }
@@ -552,7 +552,7 @@ LABEL_53:
       switch ( (_DWORD)v7 )
       {
         case 0x25:
-          JobSilo = (_EJOB *)PspGetJobSilo((__int64)v19);
+          JobSilo = (_EJOB *)PspGetJobSilo(v19);
           if ( JobSilo )
           {
             Destination.Buffer = 0LL;
@@ -604,12 +604,12 @@ LABEL_53:
           goto LABEL_73;
         case 0x1C:
           *(_OWORD *)&v149[24] = 0LL;
-          PspLockJobMemoryLimitsShared((__int64)v19, (__int64)CurrentThread);
+          PspLockJobMemoryLimitsShared(v19, CurrentThread);
           *(_QWORD *)&v149[8] = v19->PeakJobMemoryUsed << 12;
           *(_QWORD *)v149 = v19->CurrentJobMemoryUsed << 12;
           *(_QWORD *)&v149[16] = v19->SharedCommitCharge << 12;
           v19 = Job;
-          PspUnlockJobMemoryLimitsShared((__int64)Job, (__int64)v113);
+          PspUnlockJobMemoryLimitsShared(Job, v113);
           p_ContainerTelemetryId = v149;
           goto LABEL_256;
         case 0x1D:
@@ -630,7 +630,7 @@ LABEL_53:
           JobIoAttribution = STATUS_NOT_IMPLEMENTED;
           goto LABEL_257;
         case 0x20:
-          PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+          PspLockJobShared(v19, CurrentThread);
           NetRateControl = v19->NetRateControl;
           if ( NetRateControl )
           {
@@ -648,7 +648,7 @@ LABEL_53:
               BYTE12(v140) = *((_BYTE *)NetRateControl + 64);
             }
           }
-          PspUnlockJob((__int64)v19, (__int64)v113);
+          PspUnlockJob((__int64)v19, v113);
           p_ContainerTelemetryId = (bool *)&v140;
           goto LABEL_256;
         case 0x21:
@@ -700,7 +700,7 @@ LABEL_231:
           switch ( (_DWORD)v7 )
           {
             case 0xF:
-              PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+              PspLockJobShared(v19, CurrentThread);
               CpuRateControl = v19->CpuRateControl;
               if ( CpuRateControl )
               {
@@ -726,7 +726,7 @@ LABEL_231:
                   LODWORD(v130) = v36;
                 }
               }
-              PspUnlockJob((__int64)v19, (__int64)v113);
+              PspUnlockJob((__int64)v19, v113);
               p_ContainerTelemetryId = (bool *)&v130;
               goto LABEL_256;
             case 0x10:
@@ -739,19 +739,19 @@ LABEL_231:
               goto LABEL_256;
             case 0x12:
               WORD3(v138) = 0;
-              PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+              PspLockJobShared(v19, CurrentThread);
               JobFlags = v19->JobFlags;
               BYTE4(v138) = (JobFlags & 0x200) != 0;
               BYTE5(v138) = (JobFlags & 0x80000) != 0;
               LODWORD(v138) = ((unsigned __int8)~(unsigned __int8)v19->JobFlags2 ^ 7) & 8 ^ 7;
               *((_QWORD *)&v138 + 1) = v19->WakeFilter;
-              PspUnlockJob((__int64)v19, (__int64)v113);
+              PspUnlockJob((__int64)v19, v113);
               p_ContainerTelemetryId = (bool *)&v138;
               goto LABEL_256;
           }
           if ( (_DWORD)v7 != 19 )
           {
-            JobIoAttribution = PspAllocateAndQueryNotificationChannel((__int64)CurrentThread, (__int64)v19, v158);
+            JobIoAttribution = PspAllocateAndQueryNotificationChannel((__int64)CurrentThread, v19, v158);
             v23 = JobObjectInformation;
             v22 = ReturnLength;
             if ( JobIoAttribution >= 0 )
@@ -768,7 +768,7 @@ LABEL_231:
           v37 = v114;
           if ( (v114 & 0xF) == 0 )
           {
-            PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+            PspLockJobShared(v19, CurrentThread);
             v38 = 2LL;
             if ( (v19->LimitFlags & 0x10) != 0 )
             {
@@ -812,7 +812,7 @@ LABEL_231:
               while ( v38 );
               *(_QWORD *)v39 = *(_QWORD *)v40;
             }
-            PspUnlockJob((__int64)v19, (__int64)v113);
+            PspUnlockJob((__int64)v19, v113);
             v43 = v159[0];
             memset(v161, 0, 16LL * v159[0]);
             if ( (_WORD)v43 )
@@ -856,7 +856,7 @@ LABEL_149:
       v137[1] = v160[9];
       v137[3] = v160[10];
       v137[5] = v160[0];
-      PspLockJobExclusive((__int64)v19, (__int64)v113);
+      PspLockJobExclusive((__int64)v19, v113);
       if ( (v19->JobFlags & 0x4008) != 0x4008 )
       {
         _InterlockedAnd((volatile signed __int32 *)&v19->1536, 0xFFFFFFFB);
@@ -864,7 +864,7 @@ LABEL_149:
       }
       ExAcquirePushLockSharedEx((PULONG_PTR)&v19->MemoryLimitsLock, 0);
       v137[7] = v19->CurrentJobMemoryUsed << 12;
-      PspUnlockJobMemoryLimitsShared((__int64)v19, 0LL);
+      PspUnlockJobMemoryLimitsShared(v19, 0LL);
       NotificationInfo = v19->NotificationInfo;
       if ( NotificationInfo )
       {
@@ -943,7 +943,7 @@ LABEL_149:
           v70 = 1;
         }
         v115 = v70;
-        PspQueryRateControlHistory((__int64)v19, v70, *v66, &v125, v65);
+        PspQueryRateControlHistory(v19, v70, *v66, &v125, v65);
         if ( v65 )
         {
           if ( v65 == 1 )
@@ -966,7 +966,7 @@ LABEL_149:
       }
       while ( v65 < 3 );
       v72 = v19->NotificationInfo;
-      v73 = (__int64)v113;
+      v73 = v113;
       if ( v72 )
       {
         *((_DWORD *)v72 + 1) = 0;
@@ -1014,7 +1014,7 @@ LABEL_149:
       goto LABEL_257;
     }
 LABEL_190:
-    PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+    PspLockJobShared(v19, CurrentThread);
     v74 = v19->NotificationInfo;
     if ( v74 )
     {
@@ -1031,7 +1031,7 @@ LABEL_190:
         *v79 = *v80;
       }
     }
-    PspUnlockJob((__int64)v19, (__int64)v113);
+    PspUnlockJob((__int64)v19, v113);
     if ( v114 == 48 )
     {
       v142 = v141[0];
@@ -1063,7 +1063,7 @@ LABEL_190:
         v24 = v114;
         if ( (v114 & 1) == 0 )
         {
-          PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+          PspLockJobShared(v19, CurrentThread);
           v25 = 0;
           Count = v19->Affinity.Count;
           if ( Count )
@@ -1085,7 +1085,7 @@ LABEL_190:
             }
             while ( v28 < Count );
           }
-          PspUnlockJob((__int64)v19, (__int64)v113);
+          PspUnlockJob((__int64)v19, v113);
           v10 = 2 * v25;
           v116 = v10;
           v106 = 1;
@@ -1116,9 +1116,9 @@ LABEL_257:
     switch ( (_DWORD)v7 )
     {
       case 4:
-        PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+        PspLockJobShared(v19, CurrentThread);
         UIRestrictionsClass = v19->UIRestrictionsClass;
-        PspUnlockJob((__int64)v19, (__int64)v113);
+        PspUnlockJob((__int64)v19, v113);
         p_ContainerTelemetryId = (bool *)&UIRestrictionsClass;
         goto LABEL_256;
       case 5:
@@ -1144,7 +1144,7 @@ LABEL_258:
         {
           --CurrentThread->SpecialApcDisable;
           ExAcquirePushLockSharedEx(&PspJobListLock, 0);
-          PspUnlockJobListShared((__int64)v113);
+          PspUnlockJobListShared(v113);
           p_ContainerTelemetryId = (bool *)&v129;
 LABEL_256:
           JobIoAttribution = 0;
@@ -1153,7 +1153,7 @@ LABEL_256:
         goto LABEL_231;
       }
 LABEL_74:
-      PspLockJobShared((__int64)v19, (__int64)CurrentThread);
+      PspLockJobShared(v19, CurrentThread);
       v156[3] = v19->MinimumWorkingSetSize;
       v156[4] = v19->MaximumWorkingSetSize;
       LODWORD(v156[5]) = v19->ActiveProcessLimit;
@@ -1177,13 +1177,13 @@ LABEL_74:
         v156[15] = v19->JobMemoryLimit << 12;
         v156[17] = v19->PeakJobMemoryUsed << 12;
         v156[18] = v19->JobTotalMemoryLimit << 12;
-        PspUnlockJobMemoryLimitsShared((__int64)v19, 0LL);
-        PspUnlockJob((__int64)v19, (__int64)v113);
+        PspUnlockJobMemoryLimitsShared(v19, 0LL);
+        PspUnlockJob((__int64)v19, v113);
         v156[16] = v19->PeakProcessMemoryUsed << 12;
       }
       else
       {
-        PspUnlockJob((__int64)v19, (__int64)v113);
+        PspUnlockJob((__int64)v19, v113);
       }
       p_ContainerTelemetryId = (bool *)v156;
       goto LABEL_256;

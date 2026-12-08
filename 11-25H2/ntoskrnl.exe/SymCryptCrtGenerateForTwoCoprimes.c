@@ -34,12 +34,12 @@ __int64 __fastcall SymCryptCrtGenerateForTwoCoprimes(
   __int64 v18; // rbx
   __int64 v19; // rax
   char ValueLsbits32; // al
-  __int64 v21; // rcx
+  _KSEMAPHORE *v21; // rcx
   char v22; // di
-  __int64 v23; // rcx
+  _KSEMAPHORE *v23; // rcx
   _KSEMAPHORE *v24; // rdi
   void *v25; // r8
-  __int64 v26; // rdx
+  _KSEMAPHORE *v26; // rdx
   char v30; // [rsp+B8h] [rbp+30h]
   _KSEMAPHORE *v31; // [rsp+C0h] [rbp+38h]
 
@@ -59,20 +59,20 @@ __int64 __fastcall SymCryptCrtGenerateForTwoCoprimes(
   v18 = -2LL * v14 + a7;
   v19 = SymCryptIntFromModulus((__int64)a1);
   ValueLsbits32 = SymCryptIntGetValueLsbits32(v19);
-  v21 = (__int64)a2;
+  v21 = a2;
   v22 = ValueLsbits32 & 1;
   v30 = ValueLsbits32 & 1;
   if ( (ValueLsbits32 & 1) == 0 )
   {
-    v21 = (__int64)a1;
+    v21 = a1;
   }
-  v31 = (_KSEMAPHORE *)SymCryptIntFromModulus(v21);
-  v23 = (__int64)a1;
+  v31 = (_KSEMAPHORE *)SymCryptIntFromModulus((__int64)v21);
+  v23 = a1;
   if ( !v22 )
   {
-    v23 = (__int64)a2;
+    v23 = a2;
   }
-  v24 = (_KSEMAPHORE *)SymCryptIntFromModulus(v23);
+  v24 = (_KSEMAPHORE *)SymCryptIntFromModulus((__int64)v23);
   if ( (unsigned int)SymCryptIntIsEqualUint32((__int64)v31, 0) || (SymCryptIntGetValueLsbits32((__int64)v24) & 1) == 0 )
   {
     return 32782;
@@ -84,15 +84,15 @@ __int64 __fastcall SymCryptCrtGenerateForTwoCoprimes(
     {
       SymCryptIntToModElement((__int64)v16, (__int64)a2, a5, v17, v18);
       v25 = a4;
-      v26 = (__int64)a1;
+      v26 = a1;
     }
     else
     {
       SymCryptIntToModElement((__int64)v16, (__int64)a1, a4, v17, v18);
       v25 = a5;
-      v26 = (__int64)a2;
+      v26 = a2;
     }
-    SymCryptIntToModElement((__int64)v15, v26, v25, v17, v18);
+    SymCryptIntToModElement((__int64)v15, (__int64)v26, v25, v17, v18);
   }
   return v9;
 }

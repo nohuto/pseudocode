@@ -20,7 +20,7 @@
 __int64 __fastcall WbGetWarbirdThread(__int64 a1, __int64 a2, __int64 **a3)
 {
   struct _KTHREAD *CurrentThread; // r14
-  signed __int64 *v4; // rdi
+  _EX_RUNDOWN_REF *v4; // rdi
   __int64 *v7; // rbx
   __int64 v8; // rsi
   int v9; // esi
@@ -38,14 +38,14 @@ __int64 __fastcall WbGetWarbirdThread(__int64 a1, __int64 a2, __int64 **a3)
   __int64 *v22; // [rsp+78h] [rbp+10h] BYREF
 
   CurrentThread = KeGetCurrentThread();
-  v4 = (signed __int64 *)(a1 + 128);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 128);
   v7 = 0LL;
   v22 = 0LL;
   --CurrentThread->SpecialApcDisable;
   v8 = KeAbPreAcquire(a1 + 128, 0LL);
-  if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v4, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(v4, 0, (__int64 *)v8, (__int64)v4);
+    ExfAcquirePushLockSharedEx((signed __int64 *)v4, 0, (__int64 *)v8, (__int64)v4);
   }
   if ( v8 )
   {
@@ -63,9 +63,9 @@ __int64 __fastcall WbGetWarbirdThread(__int64 a1, __int64 a2, __int64 **a3)
     }
     v22 = v10;
   }
-  if ( _InterlockedCompareExchange64(v4, 0LL, 17LL) != 17 )
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)v4, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(v4);
+    ExfReleasePushLockShared((signed __int64 *)v4);
   }
   KeAbPostRelease((ULONG_PTR)v4);
   v11 = KeGetCurrentThread();
@@ -89,7 +89,7 @@ LABEL_32:
     v17 = v15;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v4, v15, (__int64)v4);
+      ExfAcquirePushLockExclusiveEx(&v4->Count, v15, (__int64)v4);
     }
     if ( v17 )
     {
@@ -101,7 +101,7 @@ LABEL_32:
     {
       _InterlockedAdd64(v18 + 1, 1uLL);
     }
-    v19 = _InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL);
+    v19 = _InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v19 & 2) != 0 && (v19 & 4) == 0 )
     {
       ExfTryToWakePushLock(v4);

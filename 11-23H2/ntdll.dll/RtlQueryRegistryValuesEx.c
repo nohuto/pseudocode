@@ -13,5 +13,5 @@ NTSTATUS RtlQueryRegistryValuesEx(
         PVOID Context,
         PVOID Environment)
 {
-  return RtlpQueryRegistryValues(RelativeTo, Path, (__int64)QueryTable, (__int64)Context, Environment, 1);
+  return RtlpQueryRegistryValues(RelativeTo, Path, QueryTable, (__int64)Context, Environment, 1);
 }

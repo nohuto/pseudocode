@@ -32,16 +32,11 @@ _QWORD *__fastcall xxxSendMenuSelect(struct tagWND *a1, struct tagWND *a2, __int
   __int64 v21[2]; // [rsp+58h] [rbp-21h] BYREF
   __int64 v22; // [rsp+68h] [rbp-11h]
   __int64 v23[3]; // [rsp+70h] [rbp-9h] BYREF
-  __int64 v24; // [rsp+88h] [rbp+Fh] BYREF
-  int v25; // [rsp+90h] [rbp+17h]
-  int v26; // [rsp+94h] [rbp+1Bh]
-  unsigned __int64 v27; // [rsp+98h] [rbp+1Fh]
-  __int64 v28; // [rsp+A0h] [rbp+27h]
-  __int128 v29; // [rsp+A8h] [rbp+2Fh]
+  struct tagMSG v24; // [rsp+88h] [rbp+Fh] BYREF
 
   v6 = a4;
-  v26 = 0;
-  v29 = 0LL;
+  *(&v24.message + 1) = 0;
+  *(_OWORD *)&v24.time = 0LL;
   SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v21, a3);
   if ( (int)v6 < 0 || *(_DWORD *)(*(_QWORD *)(**a3 + 40) + 44LL) <= (unsigned int)v6 )
   {
@@ -104,25 +99,25 @@ _QWORD *__fastcall xxxSendMenuSelect(struct tagWND *a1, struct tagWND *a2, __int
   }
   if ( a1 )
   {
-    v24 = *(_QWORD *)a1;
+    v24.hwnd = *(HWND *)a1;
   }
   else
   {
-    v24 = 0LL;
+    v24.hwnd = 0LL;
   }
-  v25 = 287;
-  v27 = (unsigned __int16)v14 | (unsigned __int64)(v13 << 16);
+  v24.message = 287;
+  v24.wParam = (unsigned __int16)v14 | (unsigned __int64)(v13 << 16);
   if ( v22 || *(_QWORD *)v21[0] )
   {
-    v28 = **(_QWORD **)v21[0];
+    v24.lParam = **(_QWORD **)v21[0];
   }
   else
   {
-    v28 = 0LL;
+    v24.lParam = 0LL;
   }
-  if ( !(unsigned int)xxxCallMsgFilter((__int64)&v24, 2LL) )
+  if ( !(unsigned int)xxxCallMsgFilter(&v24, 2LL) )
   {
-    xxxSendMessageCallback(a1, 0x11Fu, 0LL, 0, 0, 1, 0);
+    xxxSendMessageCallback((struct tagTHREADINFO **)a1, 0x11Fu, (HDC)v24.wParam, v24.lParam, 0LL, 0LL, 0, 1, 0);
   }
   if ( a2 )
   {

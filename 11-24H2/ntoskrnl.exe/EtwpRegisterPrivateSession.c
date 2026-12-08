@@ -20,14 +20,18 @@
  *     RtlRbRemoveNode
  */
 
-__int64 __fastcall EtwpRegisterPrivateSession(__int64 a1, unsigned __int16 a2, _WORD *a3, _DWORD *a4)
+__int64 __fastcall EtwpRegisterPrivateSession(
+        struct _ETW_SILODRIVERSTATE *a1,
+        unsigned __int16 a2,
+        _WORD *a3,
+        _DWORD *a4)
 {
-  __int64 v4; // r12
+  _ETW_PRIV_HANDLE_DEMUX_TABLE *p_PrivHandleDemuxTable; // r12
   bool v6; // zf
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v9; // rax
   __int64 *v10; // rdi
-  _RTL_BALANCED_NODE *v11; // rdi
+  _RTL_BALANCED_NODE *Root; // rdi
   BOOLEAN v12; // si
   int v13; // eax
   _RTL_BALANCED_NODE *v14; // rax
@@ -35,10 +39,10 @@ __int64 __fastcall EtwpRegisterPrivateSession(__int64 a1, unsigned __int16 a2, _
   _RTL_BALANCED_NODE *v16; // rbx
   unsigned int inserted; // edi
   _RTL_BALANCED_NODE *i; // rsi
-  _RTL_RB_TREE *v19; // r14
-  signed __int64 v20; // rax
+  struct _ETW_SILODRIVERSTATE *v19; // r14
+  signed __int64 Value; // rax
   signed __int64 v21; // rdx
-  __int64 v22; // rtt
+  unsigned __int64 v22; // rtt
   _WORD *v23; // r15
   _RTL_BALANCED_NODE *v24; // rcx
   _RTL_BALANCED_NODE *v25; // rax
@@ -51,7 +55,7 @@ __int64 __fastcall EtwpRegisterPrivateSession(__int64 a1, unsigned __int16 a2, _
   __int128 v32; // [rsp+88h] [rbp+7h]
   __int128 v33; // [rsp+98h] [rbp+17h]
 
-  v4 = a1 + 4352;
+  p_PrivHandleDemuxTable = &a1->PrivHandleDemuxTable;
   v29 = 0LL;
   v30 = 0LL;
   *(_QWORD *)&v33 = 0LL;
@@ -71,28 +75,31 @@ __int64 __fastcall EtwpRegisterPrivateSession(__int64 a1, unsigned __int16 a2, _
   CurrentThreadProcessId = PsGetCurrentThreadProcessId();
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire(v4 + 16, 0LL);
+  v9 = KeAbPreAcquire((__int64)&p_PrivHandleDemuxTable->Lock, 0LL);
   v10 = v9;
-  if ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 16), 0LL) )
+  if ( _interlockedbittestandset64((volatile signed __int32 *)&p_PrivHandleDemuxTable->Lock, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v4 + 16), (char *)v9, v4 + 16);
+    ExfAcquirePushLockExclusiveEx(
+      (unsigned __int64 *)&p_PrivHandleDemuxTable->Lock,
+      (char *)v9,
+      (__int64)&p_PrivHandleDemuxTable->Lock);
   }
   if ( v10 )
   {
     *((_BYTE *)v10 + 10) = 1;
   }
-  v11 = *(_RTL_BALANCED_NODE **)v4;
+  Root = p_PrivHandleDemuxTable->Tree.Root;
   v12 = 0;
-  if ( *(_QWORD *)v4 )
+  if ( p_PrivHandleDemuxTable->Tree.Root )
   {
     while ( 1 )
     {
-      v13 = PidNodeCompare(&CurrentThreadProcessId, (__int64)v11);
+      v13 = PidNodeCompare(&CurrentThreadProcessId, (__int64)Root);
       if ( v13 <= 0 )
       {
         if ( v13 >= 0 )
         {
-          v16 = v11;
+          v16 = Root;
 LABEL_19:
           for ( i = v16[1].Children[1]; i != (_RTL_BALANCED_NODE *)&v16[1].Right; i = i->Children[0] )
           {
@@ -100,7 +107,7 @@ LABEL_19:
             {
               inserted = -1073741811;
 LABEL_25:
-              v19 = (_RTL_RB_TREE *)a1;
+              v19 = a1;
               goto LABEL_26;
             }
             if ( *(_WORD *)&i->0 > a2 )
@@ -121,8 +128,8 @@ LABEL_25:
           v23 = Object;
           v24 = (_RTL_BALANCED_NODE *)Object;
           *((_WORD *)Object + 8) = a2;
-          v19 = (_RTL_RB_TREE *)a1;
-          WORD2(v24->ParentValue) = ++*(_WORD *)(a1 + 4376);
+          v19 = a1;
+          WORD2(v24->ParentValue) = ++a1->PrivHandleDemuxTable.SequenceNumber;
           v24[1].Children[0] = v16;
           v25 = i->Children[1];
           i->Children[1] = v24;
@@ -140,27 +147,27 @@ LABEL_25:
 LABEL_26:
           if ( v16[1].Children[1] == (_RTL_BALANCED_NODE *)&v16[1].Right )
           {
-            RtlRbRemoveNode(v19 + 272, v16);
+            RtlRbRemoveNode(&v19->PrivHandleDemuxTable.Tree, v16);
             ExFreePoolWithTag(v16, 0);
           }
           goto LABEL_28;
         }
-        v14 = v11->Children[0];
-        if ( !v11->Children[0] )
+        v14 = Root->Children[0];
+        if ( !Root->Children[0] )
         {
           break;
         }
       }
       else
       {
-        v14 = v11->Children[1];
+        v14 = Root->Children[1];
         if ( !v14 )
         {
           v12 = 1;
           break;
         }
       }
-      v11 = v14;
+      Root = v14;
     }
   }
   Pool2 = (_RTL_BALANCED_NODE *)ExAllocatePool2(POOL_FLAG_PAGED, 0x30uLL, 'HwtE');
@@ -170,24 +177,25 @@ LABEL_26:
     LODWORD(Pool2[1].Children[0]) = CurrentThreadProcessId;
     Pool2[1].ParentValue = (unsigned __int64)&Pool2[1].Children[1];
     Pool2[1].Children[1] = (_RTL_BALANCED_NODE *)((char *)Pool2 + 32);
-    RtlRbInsertNodeEx((PRTL_RB_TREE)v4, v11, v12, Pool2);
+    RtlRbInsertNodeEx(&p_PrivHandleDemuxTable->Tree, Root, v12, Pool2);
     goto LABEL_19;
   }
   inserted = -1073741801;
 LABEL_28:
-  _m_prefetchw((const void *)(v4 + 16));
-  v20 = *(_QWORD *)(v4 + 16);
-  v21 = v20 - 16;
-  if ( (v20 & 0xFFFFFFFFFFFFFFF0uLL) <= 0x10 )
+  _m_prefetchw(&p_PrivHandleDemuxTable->Lock);
+  Value = p_PrivHandleDemuxTable->Lock.Value;
+  v21 = Value - 16;
+  if ( (Value & 0xFFFFFFFFFFFFFFF0uLL) <= 0x10 )
   {
     v21 = 0LL;
   }
-  if ( (v20 & 2) != 0
-    || (v22 = *(_QWORD *)(v4 + 16), v22 != _InterlockedCompareExchange64((volatile signed __int64 *)(v4 + 16), v21, v20)) )
+  if ( (Value & 2) != 0
+    || (v22 = p_PrivHandleDemuxTable->Lock.Value,
+        v22 != _InterlockedCompareExchange64((volatile signed __int64 *)&p_PrivHandleDemuxTable->Lock, v21, Value)) )
   {
-    ExfReleasePushLock((_QWORD *)(v4 + 16));
+    ExfReleasePushLock(&p_PrivHandleDemuxTable->Lock.Value);
   }
-  KeAbPostRelease(v4 + 16);
+  KeAbPostRelease((ULONG_PTR)&p_PrivHandleDemuxTable->Lock);
   KeLeaveCriticalRegion();
   if ( Object )
   {

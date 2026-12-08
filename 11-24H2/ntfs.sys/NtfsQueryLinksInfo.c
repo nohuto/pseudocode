@@ -14,12 +14,12 @@
  *     TxfIsNameVisibleInParent
  */
 
-__int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsigned int *a4, __int64 a5)
+__int64 __fastcall NtfsQueryLinksInfo(__int64 a1, _IRP *a2, __int64 a3, unsigned int *a4, __int64 a5)
 {
   __int64 v9; // rcx
   char v10; // r14
-  _DWORD *v11; // rdi
-  unsigned int *v12; // r15
+  _IRP *MasterIrp; // rdi
+  PMDL *p_MdlAddress; // r15
   char v13; // al
   __int64 v14; // rcx
   __int64 v15; // rbx
@@ -37,13 +37,13 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
   char v28; // [rsp+60h] [rbp-C8h]
   char v29; // [rsp+61h] [rbp-C7h]
   int v30; // [rsp+64h] [rbp-C4h]
-  unsigned int *v31; // [rsp+70h] [rbp-B8h]
-  unsigned int *v32; // [rsp+80h] [rbp-A8h]
+  PMDL *v31; // [rsp+70h] [rbp-B8h]
+  PMDL *v32; // [rsp+80h] [rbp-A8h]
   _DWORD *v33; // [rsp+88h] [rbp-A0h]
-  _DWORD *v34; // [rsp+90h] [rbp-98h]
+  _IRP *v34; // [rsp+90h] [rbp-98h]
   _QWORD v35[12]; // [rsp+A0h] [rbp-88h] BYREF
   char v36; // [rsp+130h] [rbp+8h]
-  _DWORD *v37; // [rsp+150h] [rbp+28h]
+  _IRP *v37; // [rsp+150h] [rbp+28h]
 
   memset(v35, 0, 0x58uLL);
   v32 = 0LL;
@@ -69,9 +69,9 @@ __int64 __fastcall NtfsQueryLinksInfo(__int64 a1, __int64 a2, __int64 a3, unsign
     }
     return 3221225506LL;
   }
-  if ( *(_BYTE *)(a2 + 64) )
+  if ( a2->RequestorMode )
   {
-    ProbeForWrite(*(volatile void **)(a2 + 112), *a4, 1u);
+    ProbeForWrite(a2->UserBuffer, *a4, 1u);
   }
   if ( *a4 < 8 )
   {
@@ -101,14 +101,14 @@ LABEL_7:
 LABEL_8:
   v36 = v10;
   *a4 -= 8;
-  v11 = *(_DWORD **)(a2 + 24);
-  v37 = v11;
-  v34 = v11;
-  *v11 = 8;
-  v33 = v11 + 1;
-  v11[1] = 0;
-  v12 = v11 + 2;
-  v31 = v11 + 2;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  v37 = MasterIrp;
+  v34 = MasterIrp;
+  *(_DWORD *)&MasterIrp->Type = 8;
+  v33 = &MasterIrp->Size + 1;
+  *(_DWORD *)(&MasterIrp->Size + 1) = 0;
+  p_MdlAddress = &MasterIrp->MdlAddress;
+  v31 = &MasterIrp->MdlAddress;
   v13 = NtfsLookupInFileRecord((_LIST_ENTRY *)a1, a3, (_DWORD *)(a3 + 8), 48LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v35);
   v14 = 0LL;
   if ( v13 )
@@ -128,31 +128,31 @@ LABEL_8:
       if ( IsNameVisibleInParent )
       {
         v17 = (2 * *(unsigned __int8 *)(v15 + 64) + 27) & 0xFFFFFFF8;
-        *v37 += v17;
+        *(_DWORD *)&v37->Type += v17;
         if ( v28 )
         {
           goto LABEL_18;
         }
         if ( *a4 >= v17 )
         {
-          *((_QWORD *)v12 + 1) = *(_QWORD *)v15;
-          v12[4] = *(unsigned __int8 *)(v15 + 64);
-          memmove(v12 + 5, (const void *)(v15 + 66), 2LL * *(unsigned __int8 *)(v15 + 64));
+          p_MdlAddress[1] = *(PMDL *)v15;
+          *((_DWORD *)p_MdlAddress + 4) = *(unsigned __int8 *)(v15 + 64);
+          memmove((char *)p_MdlAddress + 20, (const void *)(v15 + 66), 2LL * *(unsigned __int8 *)(v15 + 64));
           ++*v33;
           *a4 -= v17;
-          v32 = v12;
-          *v12 = v17;
-          v12 = (unsigned int *)((char *)v12 + v17);
-          v31 = v12;
+          v32 = p_MdlAddress;
+          *(_DWORD *)p_MdlAddress = v17;
+          p_MdlAddress = (PMDL *)((char *)p_MdlAddress + v17);
+          v31 = p_MdlAddress;
 LABEL_18:
-          v11 = v37;
+          MasterIrp = v37;
           goto LABEL_19;
         }
         v30 = -2147483643;
         v28 = 1;
-        v11 = v34;
+        MasterIrp = v34;
         v37 = v34;
-        v12 = v31;
+        p_MdlAddress = v31;
         v10 = v36;
       }
     }
@@ -187,7 +187,7 @@ LABEL_19:
         while ( v23 != (_QWORD *)(*(_QWORD *)(*(_QWORD *)(a3 + 328) + 48LL) + 64LL) )
         {
           v24 = (*((unsigned __int16 *)v23 + 8) + 27) & 0xFFFFFFF8;
-          *v11 += v24;
+          *(_DWORD *)&MasterIrp->Type += v24;
           if ( v28 )
           {
 LABEL_47:
@@ -197,22 +197,22 @@ LABEL_47:
           {
             if ( *a4 >= v24 )
             {
-              *((_QWORD *)v12 + 1) = v23[4];
-              v12[4] = *((unsigned __int16 *)v23 + 8) >> 1;
-              memmove(v12 + 5, (const void *)v23[3], *((unsigned __int16 *)v23 + 8));
+              p_MdlAddress[1] = (PMDL)v23[4];
+              *((_DWORD *)p_MdlAddress + 4) = *((unsigned __int16 *)v23 + 8) >> 1;
+              memmove((char *)p_MdlAddress + 20, (const void *)v23[3], *((unsigned __int16 *)v23 + 8));
               ++*v33;
               *a4 -= v24;
-              v32 = v12;
-              *v12 = v24;
-              v12 = (unsigned int *)((char *)v12 + v24);
-              v31 = v12;
+              v32 = p_MdlAddress;
+              *(_DWORD *)p_MdlAddress = v24;
+              p_MdlAddress = (PMDL *)((char *)p_MdlAddress + v24);
+              v31 = p_MdlAddress;
               goto LABEL_47;
             }
             v19 = -2147483643;
             v30 = -2147483643;
             v28 = 1;
-            v11 = v34;
-            v12 = v31;
+            MasterIrp = v34;
+            p_MdlAddress = v31;
           }
           v23 = (_QWORD *)*v23;
           continue;
@@ -226,7 +226,7 @@ LABEL_47:
   }
   if ( v32 )
   {
-    *v32 = 0;
+    *(_DWORD *)v32 = 0;
   }
   if ( v35[2] )
   {

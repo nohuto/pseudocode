@@ -27,7 +27,7 @@ struct tagBWL *__fastcall xxxInternalEnumWindow(
   __int64 v11; // rax
   __int64 v12; // rbp
   __int64 v13; // rdx
-  ULONG_PTR BugCheckParameter3[5]; // [rsp+20h] [rbp-28h] BYREF
+  RECT BugCheckParameter3[2]; // [rsp+20h] [rbp-28h] BYREF
 
   result = BuildHwndList(a1, a4, 0LL, 1);
   v8 = result;

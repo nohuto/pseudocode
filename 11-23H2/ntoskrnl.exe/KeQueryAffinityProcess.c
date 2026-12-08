@@ -10,7 +10,7 @@
  *     KiRemoveSystemWorkPriorityKick
  */
 
-__int64 __fastcall KeQueryAffinityProcess(__int64 a1, __int64 a2, _DWORD *a3, _OWORD *a4, _WORD *a5)
+__int64 __fastcall KeQueryAffinityProcess(_KPROCESS *a1, __int64 a2, _DWORD *a3, _OWORD *a4, _WORD *a5)
 {
   unsigned __int8 CurrentIrql; // bl
   __int64 result; // rax
@@ -34,24 +34,24 @@ __int64 __fastcall KeQueryAffinityProcess(__int64 a1, __int64 a2, _DWORD *a3, _O
     }
     SchedulerAssist[5] |= v12;
   }
-  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
-  KiCopyAffinityEx(a2, *(_WORD *)(a2 + 2), (unsigned __int16 *)(a1 + 80));
+  ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
+  KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)a2, *(_WORD *)(a2 + 2), &a1->Affinity.Count);
   if ( a3 )
   {
-    *a3 = *(_DWORD *)(a1 + 636);
+    *a3 = a1->ActiveGroupsMask;
   }
   if ( a4 )
   {
-    *a4 = *(_OWORD *)(a1 + 772);
-    a4[1] = *(_OWORD *)(a1 + 788);
-    a4[2] = *(_OWORD *)(a1 + 804);
-    a4[3] = *(_OWORD *)(a1 + 820);
+    *a4 = *(_OWORD *)a1->IdealNode;
+    a4[1] = *(_OWORD *)&a1->IdealNode[8];
+    a4[2] = *(_OWORD *)&a1->IdealNode[16];
+    a4[3] = *(_OWORD *)&a1->IdealNode[24];
   }
   if ( a5 )
   {
-    *a5 = *(_WORD *)(a1 + 1040);
+    *a5 = a1->PrimaryGroup;
   }
-  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
+  ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)&a1->ProcessLock);
   if ( (_DWORD)KiIrqlFlags )
   {
     v13 = KeGetCurrentIrql();

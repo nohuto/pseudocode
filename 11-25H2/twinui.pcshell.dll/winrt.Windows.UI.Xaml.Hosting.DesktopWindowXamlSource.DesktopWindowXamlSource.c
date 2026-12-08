@@ -45,7 +45,7 @@ winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *__fastcall winrt::Wi
       &v3,
       v4);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, &v3);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this, &v3);
   if ( v3 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v3);

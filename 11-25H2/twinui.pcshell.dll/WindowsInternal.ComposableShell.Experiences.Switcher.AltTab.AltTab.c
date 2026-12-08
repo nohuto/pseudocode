@@ -18,18 +18,18 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::AltT
         __int64 a3,
         void **a4)
 {
-  CWin32ApplicationView *v4; // rbx
+  struct IUnknown *v4; // rbx
   int ActivationFactoryByPCWSTR; // eax
   CWin32ApplicationView *v6; // rax
   CWin32ApplicationView *v7; // rsi
-  CWin32ApplicationView *v8; // rdi
+  struct IUnknown *v8; // rdi
   __int64 v9; // rbx
   __int64 v11; // [rsp+20h] [rbp-18h] BYREF
   int v12; // [rsp+28h] [rbp-10h]
   int v13; // [rsp+2Ch] [rbp-Ch]
   CWin32ApplicationView *v14; // [rsp+60h] [rbp+28h] BYREF
-  CWin32ApplicationView *v15; // [rsp+68h] [rbp+30h] BYREF
-  CWin32ApplicationView *v16; // [rsp+70h] [rbp+38h]
+  struct IUnknown *v15; // [rsp+68h] [rbp+30h] BYREF
+  struct IUnknown *v16; // [rsp+70h] [rbp+38h]
   CWin32ApplicationView *v17; // [rsp+78h] [rbp+40h]
 
   v11 = 53LL;
@@ -48,7 +48,7 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::AltT
   v17 = v6;
   v15 = 0LL;
   if ( v6
-    && !(**(unsigned int (__fastcall ***)(CWin32ApplicationView *, void *, CWin32ApplicationView **))v6)(
+    && !(**(unsigned int (__fastcall ***)(CWin32ApplicationView *, void *, struct IUnknown **))v6)(
           v6,
           &_uuidof__AVAltTab_Switcher_Experiences_ComposableShell_WindowsInternal__,
           &v15) )
@@ -57,12 +57,12 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::AltT
     v4 = v15;
   }
   v16 = v4;
-  v8 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v4);
+  v8 = (struct IUnknown *)__abi_winrt_ptr_ctor(v4);
   v16 = v8;
-  __abi_winrt_ptr_dtor(v4);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v4);
   __abi_winrt_ptr_dtor(v7);
-  v9 = __abi_winrt_ptr_ctor((__int64)v8);
-  __abi_winrt_ptr_dtor(v8);
+  v9 = __abi_winrt_ptr_ctor(v8);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v8);
   __abi_winrt_ptr_dtor(v14);
   return v9;
 }

@@ -9,31 +9,31 @@
  *     PoGetFrequencyBucket
  */
 
-void __fastcall KiEndDebugAccumulation(__int64 a1)
+void __fastcall KiEndDebugAccumulation(struct _KPRCB *a1)
 {
   unsigned __int64 v2; // r11
   bool ProcessorEfficiencyClass; // al
   __int64 v4; // r9
   __int64 v5; // r10
-  __int64 v6; // rcx
+  _KTHREAD *CurrentThread; // rcx
 
-  if ( !*(_BYTE *)(a1 + 32) && !PoAllProcIntrDisabled )
+  if ( !a1->NestingLevel && !PoAllProcIntrDisabled )
   {
-    *(_BYTE *)(a1 + 32) = 1;
+    a1->NestingLevel = 1;
     v2 = __rdtsc();
-    *(_QWORD *)(a1 + 33400) += v2 - *(_QWORD *)(a1 + 33152);
-    if ( (*(_BYTE *)(*(_QWORD *)(a1 + 8) + 2LL) & 0x20) != 0 )
+    a1->CycleTime += v2 - a1->StartCycles;
+    if ( (a1->CurrentThread->Header.Size & 0x20) != 0 )
     {
       PoGetFrequencyBucket(a1);
       ProcessorEfficiencyClass = KiGetProcessorEfficiencyClass(a1);
-      *(_QWORD *)(a1 + 8 * (ProcessorEfficiencyClass + 2 * v4) + 33408) += v5;
+      a1->Cycles[v4][ProcessorEfficiencyClass] += v5;
     }
-    *(_QWORD *)(a1 + 33152) = v2;
-    v6 = *(_QWORD *)(a1 + 8);
-    if ( (*(_BYTE *)(v6 + 2) & 2) != 0 )
+    a1->StartCycles = v2;
+    CurrentThread = a1->CurrentThread;
+    if ( (CurrentThread->Header.Size & 2) != 0 )
     {
-      KiBeginCounterAccumulation(v6, 0);
+      KiBeginCounterAccumulation(CurrentThread, 0);
     }
-    *(_BYTE *)(a1 + 32) = 0;
+    a1->NestingLevel = 0;
   }
 }

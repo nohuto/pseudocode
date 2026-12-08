@@ -79,8 +79,8 @@ __int64 __fastcall CShellExperienceDispatcher::_FlushQueuedEvents(
         wil::details::in1diag3::Log_CaughtException(
           retaddr,
           (void *)0x415,
-          (unsigned int)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shel"
-                        "lexperiencedispatcher.cpp",
+          (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellexpe"
+                   "riencedispatcher.cpp",
           v9);
         v2 = v28;
         v3 = v15;

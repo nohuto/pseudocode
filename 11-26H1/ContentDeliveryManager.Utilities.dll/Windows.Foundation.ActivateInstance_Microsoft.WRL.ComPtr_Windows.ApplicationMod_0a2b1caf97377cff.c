@@ -15,7 +15,7 @@ __int64 __fastcall Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<
   int v4; // edi
   __int64 v6; // [rsp+38h] [rbp+10h] BYREF
 
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   *a2 = 0LL;
   v6 = 0LL;
   v4 = RoActivateInstance(a1, (__int64)&v6);

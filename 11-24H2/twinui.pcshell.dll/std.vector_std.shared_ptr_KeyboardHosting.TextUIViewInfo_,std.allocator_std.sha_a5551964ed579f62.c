@@ -14,7 +14,7 @@ char *__fastcall std::vector<std::shared_ptr<KeyboardHosting::TextUIViewInfo>>::
 {
   char *v3; // rcx
   __int64 v4; // r9
-  __int64 v5; // rcx
+  char *v5; // rcx
 
   v3 = (char *)a1[1];
   if ( v3 == (char *)a1[2] )
@@ -25,7 +25,7 @@ char *__fastcall std::vector<std::shared_ptr<KeyboardHosting::TextUIViewInfo>>::
              a2);
   }
   std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>(v3, a2);
-  v5 = *(_QWORD *)(v4 + 8);
+  v5 = *(char **)(v4 + 8);
   *(_QWORD *)(v4 + 8) = v5 + 16;
-  return (char *)v5;
+  return v5;
 }

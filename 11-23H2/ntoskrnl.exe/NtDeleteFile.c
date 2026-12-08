@@ -39,7 +39,7 @@ NTSTATUS NtDeleteFile(PCOBJECT_ATTRIBUTES ObjectAttributes)
   __incgsdword(0x2EE4u);
   v4 = ObOpenObjectByNameEx(
          (__int64)ObjectAttributes,
-         (__int64)IoFileObjectType,
+         (POBJECT_TYPE)IoFileObjectType,
          PreviousMode,
          0LL,
          0x10000,

@@ -70,7 +70,7 @@ __int64 __fastcall ParseObjName(__int64 a1, char **a2, __int64 a3, char a4)
   __int64 v54; // rax
   char *v55; // r8
   unsigned int v56; // ecx
-  unsigned __int64 v57; // rdx
+  char *v57; // rdx
   __int64 v58; // rcx
   _QWORD *v59; // rdx
   __int64 v60; // rdx
@@ -99,7 +99,7 @@ __int64 __fastcall ParseObjName(__int64 a1, char **a2, __int64 a3, char a4)
     AcpiDiagTraceAmlError(v6, -1072431103);
     v55 = *a2;
     v56 = 132;
-    v57 = (unsigned __int8)**a2;
+    v57 = (char *)(unsigned __int8)**a2;
     goto LABEL_86;
   }
   v11 = -1LL;
@@ -301,7 +301,7 @@ LABEL_31:
       LogError(-1073741562);
       AcpiDiagTraceAmlError(v6, -1073741562);
       v55 = 0LL;
-      v57 = (unsigned __int64)Src;
+      v57 = Src;
       v56 = 129;
       goto LABEL_86;
     }
@@ -425,10 +425,10 @@ LABEL_38:
           LogError(-1073741670);
           AcpiDiagTraceAmlError(v6, -1073741670);
           v55 = 0LL;
-          v57 = (unsigned __int64)Src;
+          v57 = Src;
           v56 = 131;
 LABEL_86:
-          PrintDebugMessage(v56, (const void *)v57, v55, 0LL, 0LL);
+          PrintDebugMessage(v56, v57, v55, 0LL, 0LL);
           return v18;
         }
       }

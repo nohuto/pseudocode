@@ -78,7 +78,11 @@ __int64 __fastcall SpatialAudioDevicePropertyReader::RuntimeClassInitialize(
   if ( v7 )
   {
     *((_QWORD *)this + 52) = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+    (*(void (__fastcall **)(__int64, unsigned __int16 *, struct IPropertyStore *, __int64))(*(_QWORD *)v7 + 16LL))(
+      v7,
+      a2,
+      a3,
+      a4);
   }
   SpatialAudioDeviceStateReader = Create_SpatialAudioDeviceStateReader(a2, a3, (_QWORD *)this + 52, a4);
   v9 = SpatialAudioDeviceStateReader;
@@ -109,7 +113,7 @@ __int64 __fastcall SpatialAudioDevicePropertyReader::RuntimeClassInitialize(
   }
   if ( a3 )
   {
-    Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)this + 51, (__int64)a3);
+    Microsoft::WRL::ComPtr<ISaDeviceProxy>::operator=((__int64 *)this + 51, a3);
     goto LABEL_56;
   }
   ppv = 0LL;

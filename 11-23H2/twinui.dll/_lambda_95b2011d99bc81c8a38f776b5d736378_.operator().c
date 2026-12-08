@@ -15,10 +15,10 @@ __int64 __fastcall _lambda_95b2011d99bc81c8a38f776b5d736378_::operator()(
 {
   HRESULT v3; // ebx
   LPVOID v4; // rbx
-  __int64 (__fastcall *v5)(LPVOID, SID *, GUID *, __int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD)); // rdi
-  __int64 (__fastcall ***v6)(_QWORD, _QWORD, _QWORD); // rbx
+  __int64 (__fastcall *v5)(LPVOID, SID *, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, IUnknown **)); // rdi
+  __int64 (__fastcall ***v6)(_QWORD, GUID *, IUnknown **); // rbx
   __int64 (__fastcall *v7)(_QWORD, GUID *, IUnknown **); // rdi
-  __int64 (__fastcall ***v8)(_QWORD, _QWORD, _QWORD); // rbx
+  __int64 (__fastcall ***v8)(_QWORD, GUID *, IUnknown **); // rbx
   __int64 (__fastcall *v9)(_QWORD, GUID *, IUnknown **); // rdi
   LPVOID ppv; // [rsp+50h] [rbp+20h] BYREF
   __int64 (__fastcall ***v12)(_QWORD, GUID *, IUnknown **); // [rsp+58h] [rbp+28h] BYREF
@@ -40,16 +40,12 @@ __int64 __fastcall _lambda_95b2011d99bc81c8a38f776b5d736378_::operator()(
   }
   v4 = ppv;
   v12 = 0LL;
-  v5 = *(__int64 (__fastcall **)(LPVOID, SID *, GUID *, __int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD)))(*(_QWORD *)ppv + 96LL);
+  v5 = *(__int64 (__fastcall **)(LPVOID, SID *, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, IUnknown **)))(*(_QWORD *)ppv + 96LL);
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v12);
-  v3 = v5(
-         v4,
-         &SID_DevicesFlow,
-         &GUID_f230b678_5fc3_49f4_94b4_afdc0ef9fa13,
-         (__int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD))&v12);
+  v3 = v5(v4, &SID_DevicesFlow, &GUID_f230b678_5fc3_49f4_94b4_afdc0ef9fa13, &v12);
   if ( v3 >= 0 )
   {
-    v6 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v12;
+    v6 = v12;
     pUnk = 0LL;
     v7 = **v12;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&pUnk);
@@ -65,7 +61,7 @@ __int64 __fastcall _lambda_95b2011d99bc81c8a38f776b5d736378_::operator()(
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&pUnk);
     if ( v3 >= 0 )
     {
-      v8 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v12;
+      v8 = v12;
       pUnk = 0LL;
       v9 = **v12;
       Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&pUnk);
@@ -85,15 +81,11 @@ __int64 __fastcall _lambda_95b2011d99bc81c8a38f776b5d736378_::operator()(
   if ( v3 < 0 )
   {
 LABEL_14:
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
-        0x30u,
-        (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids,
-        v3);
+      WPP_SF_d(WPP_GLOBAL_Control[2].Logger, 0x30u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids, v3);
     }
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);

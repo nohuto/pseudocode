@@ -22,14 +22,14 @@ __int64 SmartCookie::Register<IApplicationViewCollection,long (IApplicationViewC
   __int64 v8[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   __int64 v10; // [rsp+58h] [rbp+20h] BYREF
-  va_list va; // [rsp+58h] [rbp+20h]
-  __int64 v12; // [rsp+60h] [rbp+28h]
+  __int64 v11; // [rsp+60h] [rbp+28h]
   va_list va1; // [rsp+68h] [rbp+30h] BYREF
+  va_list va; // [rsp+58h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v10 = va_arg(va1, _QWORD);
-  v12 = va_arg(va1, _QWORD);
+  v11 = va_arg(va1, _QWORD);
   if ( *(_DWORD *)(a1 + 120) )
   {
     v5 = -2147019873;
@@ -38,7 +38,7 @@ LABEL_3:
     wil::details::in1diag3::Return_Hr(retaddr, v6, (__int64)"shell\\inc\\SmartCookie.h", (const char *)(unsigned int)v5);
     return (unsigned int)v5;
   }
-  v5 =  Windows::Foundation::IPropertyValue::`vcall'{96,{flat}}(a2, (v12 + 16) & -(__int64)(v12 != 0));
+  v5 =  Windows::Foundation::IPropertyValue::`vcall'{96,{flat}}(a2, (v11 + 16) & -(__int64)(v11 != 0));
   if ( v5 < 0 )
   {
     v6 = 42LL;

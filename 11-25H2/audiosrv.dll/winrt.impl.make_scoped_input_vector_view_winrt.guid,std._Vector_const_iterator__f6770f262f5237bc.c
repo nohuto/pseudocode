@@ -8,15 +8,15 @@
  */
 
 __int64 *__fastcall winrt::impl::make_scoped_input_vector_view<winrt::guid,std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<winrt::guid>>>>(
-        __int64 *a1,
+        PROPVARIANT *a1,
         __int64 a2,
         __int64 a3)
 {
   _BYTE *v6; // rax
   _BYTE *v7; // rsi
 
-  *a1 = 0LL;
-  a1[1] = 0LL;
+  *(_QWORD *)&a1->vt = 0LL;
+  a1->hVal.QuadPart = 0LL;
   v6 = operator new(0x38uLL);
   v7 = v6;
   if ( v6 )
@@ -34,11 +34,11 @@ __int64 *__fastcall winrt::impl::make_scoped_input_vector_view<winrt::guid,std::
   {
     v7 = 0LL;
   }
-  if ( *a1 )
+  if ( *(_QWORD *)&a1->vt )
   {
-    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(a1);
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)a1);
   }
-  *a1 = (unsigned __int64)(v7 + 16) & -(__int64)(v7 != 0LL);
-  a1[1] = (unsigned __int64)(v7 + 32) & -(__int64)(v7 != 0LL);
-  return a1;
+  *(_QWORD *)&a1->vt = (unsigned __int64)(v7 + 16) & -(__int64)(v7 != 0LL);
+  a1->hVal.QuadPart = (unsigned __int64)(v7 + 32) & -(__int64)(v7 != 0LL);
+  return (__int64 *)a1;
 }

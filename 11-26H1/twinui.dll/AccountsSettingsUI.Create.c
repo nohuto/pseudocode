@@ -26,9 +26,9 @@ __int64 __fastcall AccountsSettingsUI::Create(
   AccountsSettingsUI *v11; // rax
   AccountsSettingsUI *v12; // rsi
   char v13; // r9
-  struct IPopupWindow *v14; // rbx
+  ULONGLONG Ptr; // rbx
   unsigned __int16 *v15[4]; // [rsp+30h] [rbp-38h] BYREF
-  struct IPopupWindow *v16; // [rsp+70h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v16; // [rsp+70h] [rbp+8h] BYREF
 
   *a4 = 0LL;
   if ( !a1 )
@@ -38,11 +38,11 @@ __int64 __fastcall AccountsSettingsUI::Create(
   memset(v15, 0, 24);
   v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
          (__int64)v15,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          a3 != 0 ? 11408 : 11402);
   if ( v9 >= 0 )
   {
-    v16 = 0LL;
+    v16.Ptr = 0LL;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
     v10 = v15[0];
     v9 = CreateSettingsPopup((__int64)v15[0], (__int64)a2, &v16);
@@ -54,12 +54,10 @@ __int64 __fastcall AccountsSettingsUI::Create(
       {
         AccountsSettingsUI::AccountsSettingsUI(v11);
         v13 = a3;
-        v14 = v16;
-        v9 = AccountsSettingsUI::Initialize(v12, a1, v16, v13, v10);
+        Ptr = v16.Ptr;
+        v9 = AccountsSettingsUI::Initialize(v12, a1, (struct IPopupWindow *)v16.Ptr, v13, v10);
         if ( v9 < 0
-          || (v9 = (*(__int64 (__fastcall **)(struct IPopupWindow *, AccountsSettingsUI *))(*(_QWORD *)v14 + 352LL))(
-                     v14,
-                     v12),
+          || (v9 = (*(__int64 (__fastcall **)(ULONGLONG, AccountsSettingsUI *))(*(_QWORD *)Ptr + 352LL))(Ptr, v12),
               v9 < 0) )
         {
           DirectUI::Element::Destroy((__int64)v12, 0LL);

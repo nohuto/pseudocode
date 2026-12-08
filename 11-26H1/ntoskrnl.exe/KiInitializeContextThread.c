@@ -199,12 +199,12 @@ LABEL_18:
       {
         v29 = RtlLocateExtendedFeature((PCONTEXT_EX)(v9 + 1232), 0xBu, 0LL);
       }
-      *(_OWORD *)RtlpLocateExtendedOrSupervisorFeature((__m128i *)v6[32].m128i_i64, 0xBu, 0LL) = *v29;
+      *(_OWORD *)RtlpLocateExtendedOrSupervisorFeature((PXSAVE_AREA_HEADER)&v6[32], 0xBu, 0LL) = *v29;
     }
   }
   if ( v26 )
   {
-    *(_QWORD *)RtlpLocateExtendedOrSupervisorFeature((__m128i *)v6[32].m128i_i64, 0xAu, 0LL) = v22;
+    *(_QWORD *)RtlpLocateExtendedOrSupervisorFeature((PXSAVE_AREA_HEADER)&v6[32], 0xAu, 0LL) = v22;
   }
   result = v32;
   *(_QWORD *)(a1 + 88) = v32;

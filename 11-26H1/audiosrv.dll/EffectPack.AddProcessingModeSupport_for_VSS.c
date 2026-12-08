@@ -34,7 +34,7 @@ __int64 __fastcall EffectPack::AddProcessingModeSupport_for_VSS(EffectPack *this
   EffectPack *v16; // [rsp+58h] [rbp+1Fh]
   __int64 (__fastcall ***v17)(); // [rsp+88h] [rbp+4Fh]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+5Fh]
-  LPCRITICAL_SECTION v19; // [rsp+A0h] [rbp+67h] BYREF
+  EffectPack *v19; // [rsp+A0h] [rbp+67h] BYREF
 
   if ( !(*(unsigned int (__fastcall **)(_QWORD))(**((_QWORD **)this + 198) + 56LL))(*((_QWORD *)this + 198))
     && (!IsGetDefaultSpatialRenderingModePresent() || (unsigned int)IsVirtualSurroundAllowedOnCurrentPlatform())
@@ -42,11 +42,11 @@ __int64 __fastcall EffectPack::AddProcessingModeSupport_for_VSS(EffectPack *this
   {
     if ( *(_DWORD *)gsl::span<int,-1>::operator[]((unsigned __int64 *)this + 202, 0LL, v2, v3) )
     {
-      v19 = (LPCRITICAL_SECTION)this;
+      v19 = this;
       v15 = off_180182DF0;
       v16 = this;
       v17 = &v15;
-      v10 = lambda_37017b65805f6e5163fa8d3479b04443_::operator()(&v19, 0, (__int64)&v15, v4, 3);
+      v10 = lambda_37017b65805f6e5163fa8d3479b04443_::operator()((LPCRITICAL_SECTION *)&v19, 0, (__int64)&v15, v4, 3);
       if ( v10 < 0 )
       {
         v11 = 3012LL;
@@ -57,7 +57,7 @@ __int64 __fastcall EffectPack::AddProcessingModeSupport_for_VSS(EffectPack *this
         v16 = this;
         v15 = off_180188A60;
         v17 = &v15;
-        v10 = lambda_37017b65805f6e5163fa8d3479b04443_::operator()(&v19, 1, (__int64)&v15, v13, 4);
+        v10 = lambda_37017b65805f6e5163fa8d3479b04443_::operator()((LPCRITICAL_SECTION *)&v19, 1, (__int64)&v15, v13, 4);
         if ( v10 < 0 )
         {
           v11 = 3021LL;
@@ -68,7 +68,7 @@ __int64 __fastcall EffectPack::AddProcessingModeSupport_for_VSS(EffectPack *this
     else
     {
       v5 = (SystemEffectDescriptor *)gsl::span<SystemEffectDescriptor,-1>::operator[](
-                                       (unsigned __int64 *)this + 180,
+                                       (_RTL_CRITICAL_SECTION *)this + 36,
                                        0LL);
       v16 = this;
       v15 = off_180182DF0;

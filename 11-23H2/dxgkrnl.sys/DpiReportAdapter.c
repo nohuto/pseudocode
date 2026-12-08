@@ -12,9 +12,9 @@
  *     memset
  */
 
-void __fastcall DpiReportAdapter(__int64 a1, __int64 a2)
+void __fastcall DpiReportAdapter(PDEVICE_OBJECT a1, __int64 a2)
 {
-  __int64 v3; // rbx
+  unsigned int *DeviceExtension; // rbx
   unsigned int v4; // esi
   _QWORD *Pool2; // rdi
   _QWORD *v6; // r14
@@ -44,22 +44,22 @@ void __fastcall DpiReportAdapter(__int64 a1, __int64 a2)
   __int64 v30; // [rsp+70h] [rbp-90h]
   _DWORD v31[1028]; // [rsp+80h] [rbp-80h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (unsigned int *)a1->DeviceExtension;
   if ( bTracingEnabled )
   {
     v4 = 1;
-    if ( *(_DWORD *)(v3 + 2736) )
+    if ( DeviceExtension[684] )
     {
-      v4 = *(_DWORD *)(v3 + 2736);
+      v4 = DeviceExtension[684];
     }
     Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 8LL * v4, 'trpD');
     if ( Pool2 )
     {
-      if ( *(_DWORD *)(v3 + 2736) )
+      if ( DeviceExtension[684] )
       {
         v18 = Pool2;
-        v19 = *(_QWORD *)(v3 + 2728) - (_QWORD)Pool2;
-        v20 = *(unsigned int *)(v3 + 2736);
+        v19 = *((_QWORD *)DeviceExtension + 341) - (_QWORD)Pool2;
+        v20 = DeviceExtension[684];
         do
         {
           *v18 = *(_QWORD *)(*(_QWORD *)((char *)v18 + v19) + 64LL);
@@ -70,7 +70,7 @@ void __fastcall DpiReportAdapter(__int64 a1, __int64 a2)
       }
       else
       {
-        *Pool2 = v3;
+        *Pool2 = DeviceExtension;
       }
       v6 = Pool2;
       v7 = v4;

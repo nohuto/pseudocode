@@ -491,18 +491,14 @@ LABEL_78:
                   if ( PerMonitorComponents >= 0 )
                   {
 LABEL_95:
-                    if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-                      && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+                    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
                     {
-                      WPP_SF_(
-                        *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
-                        0xAu,
-                        &WPP_3678da6f3fbf3cadb1af9386d6969efa_Traceguids);
+                      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, &WPP_3678da6f3fbf3cadb1af9386d6969efa_Traceguids);
                     }
                     if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
                     {
                       McGenEventWrite_EventWriteTransfer(
-                        &MICROSOFT_TWINUI_PUBLISHER_Context,
+                        MICROSOFT_TWINUI_PUBLISHER_Context,
                         &ImmersiveShell_AppManager_Reconstitution_Start,
                         v39,
                         1u,
@@ -642,7 +638,7 @@ LABEL_127:
                     if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
                     {
                       McGenEventWrite_EventWriteTransfer(
-                        &MICROSOFT_TWINUI_PUBLISHER_Context,
+                        MICROSOFT_TWINUI_PUBLISHER_Context,
                         &ImmersiveShell_AppManager_Reconstitution_Stop,
                         v41,
                         1u,
@@ -965,11 +961,10 @@ LABEL_212:
                                 if ( PerMonitorComponents >= 0 )
                                 {
                                   CApplicationManager::_FinalizeApplicationRecovery((CApplicationManager *)((char *)this - 88));
-                                  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-                                    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+                                  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
                                   {
                                     WPP_SF_(
-                                      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+                                      WPP_GLOBAL_Control->Logger,
                                       0xBu,
                                       &WPP_3678da6f3fbf3cadb1af9386d6969efa_Traceguids);
                                   }

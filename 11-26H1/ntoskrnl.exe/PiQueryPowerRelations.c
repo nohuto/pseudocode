@@ -26,9 +26,9 @@
 __int64 __fastcall PiQueryPowerRelations(__int64 a1, char a2)
 {
   int v4; // edi
-  _QWORD *v5; // rdi
+  struct _DEVICE_OBJECT *v5; // rdi
   int v6; // ebx
-  _QWORD *v7; // r12
+  __int64 v7; // r12
   _QWORD *v8; // rbx
   _QWORD *v9; // rax
   _QWORD *v10; // rcx
@@ -40,9 +40,9 @@ __int64 __fastcall PiQueryPowerRelations(__int64 a1, char a2)
   unsigned int i; // r15d
   __int64 v17; // rax
   __int64 v18; // r14
-  _QWORD *Pool2; // rax
-  _QWORD *v20; // rbx
-  _QWORD *v21; // rax
+  __int64 *Pool2; // rax
+  __int64 *v20; // rbx
+  __int64 **v21; // rax
   _QWORD *v22; // rcx
   __int64 v23; // rcx
   SIZE_T v24; // r9
@@ -92,12 +92,12 @@ __int64 __fastcall PiQueryPowerRelations(__int64 a1, char a2)
   v4 = 0;
   if ( !a2 )
   {
-    v5 = *(_QWORD **)(a1 + 32);
+    v5 = *(struct _DEVICE_OBJECT **)(a1 + 32);
     memset_0(&v59, 0, 0x48uLL);
     v59 = 1819;
     v60 = 2;
     PreviousAffinity = 0LL;
-    v6 = PnpSetDeviceAffinityThread((__int64)v5, &PreviousAffinity);
+    v6 = PnpSetDeviceAffinityThread(v5, &PreviousAffinity);
     v4 = IopSynchronousCall(v5, (__int64)&v59, STATUS_NOT_SUPPORTED, 0LL, &P);
     if ( v6 )
     {
@@ -106,9 +106,9 @@ __int64 __fastcall PiQueryPowerRelations(__int64 a1, char a2)
     if ( v4 >= 0 )
     {
       PnpAcquirePowerRelationsQueueLock();
-      v7 = (_QWORD *)(a1 + 192);
+      v7 = a1 + 192;
       v8 = *(_QWORD **)(a1 + 192);
-      while ( v8 != v7 )
+      while ( v8 != (_QWORD *)v7 )
       {
         v9 = (_QWORD *)*v8;
         if ( *(_QWORD **)(*v8 + 8LL) != v8
@@ -307,7 +307,7 @@ LABEL_75:
           }
           if ( *(_QWORD *)(v18 + 16) )
           {
-            Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x38uLL, 'rwPD');
+            Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x38uLL, 'rwPD');
             v20 = Pool2;
             if ( !Pool2 )
             {
@@ -318,13 +318,13 @@ LABEL_75:
             Pool2[2] = a1 + 160;
             Pool2[5] = v18 + 160;
             PnpAcquirePowerRelationsQueueLock();
-            v21 = *(_QWORD **)(a1 + 200);
-            if ( (_QWORD *)*v21 != v7 )
+            v21 = *(__int64 ***)(a1 + 200);
+            if ( *v21 != (__int64 *)v7 )
             {
               goto LABEL_28;
             }
             *v20 = v7;
-            v20[1] = v21;
+            v20[1] = (__int64)v21;
             *v21 = v20;
             *(_QWORD *)(a1 + 200) = v20;
             v22 = *(_QWORD **)(v18 + 184);
@@ -332,7 +332,7 @@ LABEL_75:
             {
               goto LABEL_28;
             }
-            v20[4] = v22;
+            v20[4] = (__int64)v22;
             v20[3] = v18 + 176;
             *v22 = v20 + 3;
             *(_QWORD *)(v18 + 184) = v20 + 3;

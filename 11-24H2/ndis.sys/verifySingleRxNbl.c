@@ -8,8 +8,8 @@
  *     verifySingleNbl
  */
 
-void __fastcall verifySingleRxNbl(ULONG_PTR a1, ULONG_PTR a2)
+void __fastcall verifySingleRxNbl(const struct _NET_BUFFER_LIST *a1, ULONG_PTR a2)
 {
-  verifySingleNbl(a1, a2);
-  verifySingleNb(*(_QWORD *)(a1 + 8), a2);
+  verifySingleNbl((ULONG_PTR)a1, a2);
+  verifySingleNb(a1->Link.Region, a2);
 }

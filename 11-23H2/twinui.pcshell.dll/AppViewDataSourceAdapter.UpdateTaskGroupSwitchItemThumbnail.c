@@ -25,8 +25,8 @@ void __fastcall AppViewDataSourceAdapter::UpdateTaskGroupSwitchItemThumbnail(
   signed int v7; // eax
   int v8[4]; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
-  __int64 (__fastcall ***v10)(_QWORD, void *, __int64 *); // [rsp+50h] [rbp+20h] BYREF
-  __int64 v11; // [rsp+60h] [rbp+30h] BYREF
+  RTL_SRWLOCK v10; // [rsp+50h] [rbp+20h] BYREF
+  RTL_SRWLOCK v11; // [rsp+60h] [rbp+30h] BYREF
   __int64 (__fastcall ***v12)(_QWORD, void *, __int64 *); // [rsp+68h] [rbp+38h] BYREF
 
   if ( *((_QWORD *)this + 8) )
@@ -44,10 +44,10 @@ void __fastcall AppViewDataSourceAdapter::UpdateTaskGroupSwitchItemThumbnail(
     winrt::impl::as<Windows::Internal::Shell::TaskGroups::ITaskGroup,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
       &v11,
       v12);
-    v10 = 0LL;
-    v5 = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD))(**((_QWORD **)this + 8) + 96LL))(
+    v10.Ptr = 0LL;
+    v5 = (*(__int64 (__fastcall **)(_QWORD, PVOID, RTL_SRWLOCK *))(**((_QWORD **)this + 8) + 96LL))(
            *((_QWORD *)this + 8),
-           v11,
+           v11.Ptr,
            &v10);
     if ( v5 < 0 )
     {
@@ -60,7 +60,7 @@ void __fastcall AppViewDataSourceAdapter::UpdateTaskGroupSwitchItemThumbnail(
     }
     winrt::impl::as<winrt::Windows::Internal::ComposableShell::Multitasking::IThumbnailFactory,Windows::Internal::ComposableShell::Multitasking::IThumbnailFactory,0>(
       v8,
-      v10);
+      (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v10.Ptr);
     v6 = *(_QWORD *)v8;
     v7 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)a2 + 104LL))(*(_QWORD *)a2, *(_QWORD *)v8);
     if ( v7 < 0 )
@@ -71,11 +71,11 @@ void __fastcall AppViewDataSourceAdapter::UpdateTaskGroupSwitchItemThumbnail(
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)v8);
     }
-    if ( v10 )
+    if ( v10.Ptr )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v10);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
     }
-    if ( v11 )
+    if ( v11.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v11);
     }

@@ -136,7 +136,7 @@ winrt::Windows::Internal::Shell::implementation::WindowTabHost *__fastcall winrt
   v14 = 0;
   *(_QWORD *)&v10.Data1 = &v12;
   *(_DWORD *)v10.Data4 = 1;
-  winrt::immersive_shell_component::register_service_information((__int64)this + 48, (__int64)&v10);
+  winrt::immersive_shell_component::register_service_information((__int64)this + 48, &v10);
   `eh vector destructor iterator'(
     (char *)&v12,
     32LL,

@@ -21,7 +21,7 @@ char __fastcall NtfsIsRangeAllocated(__int64 a1, __int64 a2, LONGLONG a3, char a
   LONGLONG v14; // r8
   LONGLONG v15; // r10
   int v16; // edx
-  __int64 v17; // r10
+  LONGLONG v17; // r10
   LONGLONG v18; // rdx
   LONGLONG v19; // rdi
   __int64 v20; // rcx

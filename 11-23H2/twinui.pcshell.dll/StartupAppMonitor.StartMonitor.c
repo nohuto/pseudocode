@@ -79,14 +79,14 @@ void __fastcall StartupAppMonitor::StartMonitor(StartupAppMonitor *this)
   __int128 v48; // [rsp+90h] [rbp-208h] BYREF
   __int128 v49; // [rsp+A0h] [rbp-1F8h] BYREF
   __int128 v50; // [rsp+B0h] [rbp-1E8h] BYREF
-  _QWORD *v51; // [rsp+C0h] [rbp-1D8h]
+  __int64 *v51; // [rsp+C0h] [rbp-1D8h]
   __int64 v52; // [rsp+C8h] [rbp-1D0h] BYREF
   std::_Ref_count_base *v53; // [rsp+D0h] [rbp-1C8h]
   __int64 v54; // [rsp+D8h] [rbp-1C0h] BYREF
   std::_Ref_count_base *v55; // [rsp+E0h] [rbp-1B8h]
   _DWORD *v56; // [rsp+E8h] [rbp-1B0h]
   KNOWNFOLDERID v57; // [rsp+F0h] [rbp-1A8h] BYREF
-  _QWORD v58[4]; // [rsp+100h] [rbp-198h] BYREF
+  __int64 v58[4]; // [rsp+100h] [rbp-198h] BYREF
   __int64 v59[4]; // [rsp+120h] [rbp-178h] BYREF
   __int64 v60[4]; // [rsp+140h] [rbp-158h] BYREF
   char v61[8]; // [rsp+160h] [rbp-138h] BYREF

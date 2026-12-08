@@ -680,10 +680,10 @@ LABEL_119:
           v2[24] = (__int64)EventW;
           v75 = 0LL;
           if ( SHCreateThread(
-                 CMultitaskingViewServiceProvider::s_RunMTVThread,
+                 (LPTHREAD_START_ROUTINE)CMultitaskingViewServiceProvider::s_RunMTVThread,
                  v2,
                  8u,
-                 CMultitaskingViewServiceProvider::s_InitMTVThread) )
+                 (LPTHREAD_START_ROUTINE)CMultitaskingViewServiceProvider::s_InitMTVThread) )
           {
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v74);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v71);

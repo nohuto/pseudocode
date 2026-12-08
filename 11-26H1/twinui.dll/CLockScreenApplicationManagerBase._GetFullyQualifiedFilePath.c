@@ -30,7 +30,7 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_GetFullyQualifiedFilePath
   __int64 v10; // rdx
   __int64 v11; // rcx
   wchar_t *v12; // rdi
-  _QWORD *v13; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
   USHORT v14; // dx
   WCHAR *v15; // r9
   unsigned int *v17; // [rsp+20h] [rbp-E0h]
@@ -64,7 +64,8 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_GetFullyQualifiedFilePath
       if ( MRTFilePath < 0 )
       {
         v13 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == &WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0 )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 2) == 0 )
         {
           goto LABEL_21;
         }
@@ -86,12 +87,12 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_GetFullyQualifiedFilePath
           v12 = (wchar_t *)pv;
           MRTFilePath = CombinePaths((const unsigned __int16 *)pv, pszPath, a5);
           if ( MRTFilePath < 0
-            && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+            && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
           {
             v19 = MRTFilePath;
             WPP_SF_SSd(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x1Cu,
               &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
               v12,
@@ -102,28 +103,29 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_GetFullyQualifiedFilePath
           goto LABEL_21;
         }
         v13 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
         {
           v14 = 29;
           v15 = a2;
 LABEL_20:
           LODWORD(v17) = MRTFilePath;
-          WPP_SF_Sd(v13[2], v14, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, v15, v17);
+          WPP_SF_Sd(v13->Logger, v14, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, v15, v17);
         }
       }
       else
       {
-        MRTFilePath = _AllocString<CTCoAllocPolicy>(v11, v10, pszPath, a5);
+        MRTFilePath = _AllocString<CTCoAllocPolicy>(v11, v10, pszPath, (HSTRING_HEADER *)a5);
       }
     }
 LABEL_21:
     CoTaskMemFree_0(v20);
     goto LABEL_25;
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
   {
     v18 = MRTFilePath;
-    WPP_SF_Sd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Fu, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a2, v18);
+    WPP_SF_Sd(WPP_GLOBAL_Control->Logger, 0x1Fu, &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids, a2, v18);
   }
 LABEL_25:
   DirectUI::DuiPVLTrigger::~DuiPVLTrigger((DirectUI::DuiPVLTrigger *)&v21);

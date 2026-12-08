@@ -12,7 +12,7 @@
 __int64 __fastcall CmDeleteInterfaceClassMappedPropertyFromRegValue(__int64 a1, const WCHAR *a2, void *a3, __int64 a4)
 {
   bool v4; // zf
-  HANDLE v5; // r10
+  void *v5; // r10
   __int64 v7; // rax
   int v8; // ebx
   __int64 v9; // rax

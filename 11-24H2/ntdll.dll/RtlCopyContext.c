@@ -161,12 +161,12 @@ LABEL_36:
   }
   if ( (v14 & 0x10000) != 0 )
   {
-    RtlpCopyLegacyContextX86(v18, (__int64)v6, v14, (__int64)Source);
+    RtlpCopyLegacyContextX86(v18, (__int64)v6, v14, Source);
     goto LABEL_40;
   }
   if ( (v14 & 0x100000) != 0 )
   {
-    RtlpCopyLegacyContextAmd64(v18, (__int64)v6, v14, (__int64)Source);
+    RtlpCopyLegacyContextAmd64(v18, v6, v14, Source);
 LABEL_76:
     v6 = Context;
     v4 = Source;
@@ -178,10 +178,10 @@ LABEL_76:
     {
       goto LABEL_40;
     }
-    RtlpCopyLegacyContextArm64(v18, (__int64)v6, v14, (__int64)Source);
+    RtlpCopyLegacyContextArm64(v18, v6, v14, Source);
     goto LABEL_76;
   }
-  RtlpCopyLegacyContextArm(v18, (__int64)v6, v14, (__int64)Source);
+  RtlpCopyLegacyContextArm(v18, v6, v14, Source);
   v6 = Context;
   v4 = Source;
 LABEL_40:

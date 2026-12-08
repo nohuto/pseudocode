@@ -14,10 +14,12 @@ __int64 __fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::Ite
         __int64 a2,
         _OWORD *a3)
 {
-  __int64 WeakReference; // [rsp+38h] [rbp+10h]
+  struct IUnknown *WeakReference; // [rsp+38h] [rbp+10h]
 
   *(_QWORD *)a1 = &`WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::ItemCloseInvokedEventHandler'::`2'::__abi_PointerToMemberWeakRefCapture::`vftable';
-  WeakReference = Platform::Details::IWeakReferenceSource::GetWeakReference((a2 + 152) & -(__int64)(a2 != 0), -a2);
+  WeakReference = (struct IUnknown *)Platform::Details::IWeakReferenceSource::GetWeakReference(
+                                       (a2 + 152) & -(__int64)(a2 != 0),
+                                       -a2);
   *(_QWORD *)(a1 + 8) = __abi_winrt_ptr_ctor(WeakReference);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(WeakReference);
   *(_OWORD *)(a1 + 16) = *a3;

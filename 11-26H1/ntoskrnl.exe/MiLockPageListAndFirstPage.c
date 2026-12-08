@@ -18,7 +18,7 @@ __int64 __fastcall MiLockPageListAndFirstPage(__int64 a1, __int64 a2)
   __int64 v7; // rdx
   __int64 v8; // r8
   char v10; // al
-  unsigned int v11; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v11; // [rsp+50h] [rbp+8h] BYREF
 
   v4 = (LONG *)(a1 + 32);
   while ( 1 )
@@ -29,7 +29,7 @@ __int64 __fastcall MiLockPageListAndFirstPage(__int64 a1, __int64 a2)
       return -1LL;
     }
     v6 = 48 * v5 - 0x220000000000LL;
-    v11 = 0;
+    v11.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
     {
       do

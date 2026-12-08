@@ -37,23 +37,22 @@ void __fastcall KeGenericCallDpcEx(__int64 a1, __int64 a2)
 {
   char v4; // di
   unsigned __int8 CurrentIrql; // bl
-  __int64 v6; // rdx
   struct _KPRCB *CurrentPrcb; // rcx
-  _QWORD v8[2]; // [rsp+30h] [rbp-19h] BYREF
+  _QWORD v7[2]; // [rsp+30h] [rbp-19h] BYREF
   ULONG_PTR BugCheckParameter2[8]; // [rsp+40h] [rbp-9h] BYREF
-  __int16 v10; // [rsp+80h] [rbp+37h] BYREF
-  char v11; // [rsp+82h] [rbp+39h]
-  int v12; // [rsp+84h] [rbp+3Bh]
-  _QWORD v13[3]; // [rsp+88h] [rbp+3Fh] BYREF
+  __int16 v9; // [rsp+80h] [rbp+37h] BYREF
+  char v10; // [rsp+82h] [rbp+39h]
+  int v11; // [rsp+84h] [rbp+3Bh]
+  _QWORD v12[3]; // [rsp+88h] [rbp+3Fh] BYREF
 
-  memset_0(v8, 0, 0x68uLL);
+  memset_0(v7, 0, 0x68uLL);
   if ( (WORD2(xmmword_140FC1C10) & 0x200) != 0 )
   {
     KiCpuPartitionCheckGenericDpc(a1);
   }
   memset_0(BugCheckParameter2, 0, 0x58uLL);
-  v8[0] = a1;
-  v8[1] = a2;
+  v7[0] = a1;
+  v7[1] = a2;
   KiAcquireDpcCorralLock();
   if ( KeGetPcr()->Prcb.Number )
   {
@@ -61,7 +60,6 @@ void __fastcall KeGenericCallDpcEx(__int64 a1, __int64 a2)
   }
   v4 = 0;
   CurrentIrql = KeGetCurrentIrql();
-  v6 = 2LL;
   if ( CurrentIrql != 2 )
   {
     __writecr8(2uLL);
@@ -73,13 +71,12 @@ void __fastcall KeGenericCallDpcEx(__int64 a1, __int64 a2)
   CurrentPrcb = KeGetCurrentPrcb();
   if ( !CurrentPrcb->Number )
   {
-    KiInitiateGenericCallDpc((__int64)CurrentPrcb, v8);
+    KiInitiateGenericCallDpc(CurrentPrcb, v7);
     v4 = 1;
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v6) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   if ( !v4 )
@@ -87,16 +84,16 @@ void __fastcall KeGenericCallDpcEx(__int64 a1, __int64 a2)
 LABEL_4:
     BugCheckParameter2[7] = 0LL;
     BugCheckParameter2[3] = (ULONG_PTR)KiGenericCallDpcInitiatorDpc;
-    BugCheckParameter2[4] = (ULONG_PTR)v8;
+    BugCheckParameter2[4] = (ULONG_PTR)v7;
     LODWORD(BugCheckParameter2[0]) = 134218515;
     BugCheckParameter2[2] = 0LL;
-    v13[1] = v13;
-    v10 = 263;
-    v13[0] = v13;
-    v11 = 6;
-    v12 = 0;
+    v12[1] = v12;
+    v9 = 263;
+    v12[0] = v12;
+    v10 = 6;
+    v11 = 0;
     KiInsertQueueDpc((ULONG_PTR)BugCheckParameter2, 0LL, 0LL, 0LL, 0);
-    KeWaitForGate(&v10, 0LL);
+    KeWaitForGate((__int64)&v9, 0, 0);
   }
   KiReleaseDpcCorralLock();
 }

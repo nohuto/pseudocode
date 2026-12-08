@@ -279,7 +279,7 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorVoicesSetting::_RetrieveH
         std::wstring::wstring((__int64)v47, v30);
         std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::emplace<std::wstring>(
           v44,
-          (__int64)&hstringHeader,
+          &hstringHeader,
           (unsigned __int8 *)v47);
         std::wstring::_Tidy_deallocate((__int64)v47);
       }

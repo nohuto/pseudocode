@@ -22,7 +22,7 @@ void __fastcall winrt::Windows::Internal::Shell::Animations::implementation::She
         struct winrt::WindowsUdk::UI::Input::GestureAnimationData *a5,
         __int64 a6)
 {
-  __int64 *v9; // rax
+  struct IUnknown *v9; // rax
   struct IUnknown v10; // [rsp+30h] [rbp-10h] BYREF
   struct IUnknown v11; // [rsp+38h] [rbp-8h] BYREF
   __int64 v12; // [rsp+50h] [rbp+10h] BYREF
@@ -31,12 +31,12 @@ void __fastcall winrt::Windows::Internal::Shell::Animations::implementation::She
   LODWORD(v12) = 0;
   if ( (unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::Visibility((__int64 *)a3) )
   {
-    v9 = (__int64 *)winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator::CreateShowShellViewOptions(
-                      &v11,
-                      *a2,
-                      a4,
-                      a6,
-                      a5);
+    v9 = winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator::CreateShowShellViewOptions(
+           &v11,
+           *a2,
+           a4,
+           a6,
+           a5);
     winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewCoordinator<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::TryShowAsync(
       a3,
       &v12,

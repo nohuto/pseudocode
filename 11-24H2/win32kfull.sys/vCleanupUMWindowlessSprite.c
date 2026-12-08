@@ -19,75 +19,79 @@ __int64 __fastcall vCleanupUMWindowlessSprite(Gre::Base *a1)
 {
   int v1; // ebp
   __int64 result; // rax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // r8
+  __int64 v6; // r9
   __int64 CSRSSProcess; // rbx
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  Gre::Base *v8; // rcx
-  struct Gre::Base::SESSION_GLOBALS *v9; // rax
-  Gre::Base *v10; // rcx
-  struct Gre::Base::SESSION_GLOBALS *v11; // rsi
-  __int64 v12; // rdi
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // r9
+  Gre::Base *v12; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v13; // rax
+  Gre::Base *v14; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v15; // rsi
+  __int64 v16; // rdi
   Gre::Base *HDEV; // r14
-  struct PDEVOBJ *v14; // rdx
-  Gre::Base *v15; // rcx
-  _QWORD **v16; // rax
-  _QWORD *v17; // rbx
-  __int64 v18; // rax
-  unsigned __int64 v19; // rcx
-  __int64 v20; // rax
-  char v21[8]; // [rsp+28h] [rbp-30h] BYREF
-  __int64 v22; // [rsp+30h] [rbp-28h] BYREF
-  char v23; // [rsp+38h] [rbp-20h]
-  __int64 v24; // [rsp+68h] [rbp+10h] BYREF
+  struct PDEVOBJ *v18; // rdx
+  Gre::Base *v19; // rcx
+  _QWORD **v20; // rax
+  _QWORD *v21; // rbx
+  __int64 v22; // rax
+  unsigned __int64 v23; // rcx
+  __int64 v24; // rax
+  char v25[8]; // [rsp+28h] [rbp-30h] BYREF
+  __int64 v26; // [rsp+30h] [rbp-28h] BYREF
+  char v27; // [rsp+38h] [rbp-20h]
+  __int64 v28; // [rsp+68h] [rbp+10h] BYREF
 
   v1 = (int)a1;
   result = IsDwmActive(a1);
   if ( (_DWORD)result )
   {
-    CSRSSProcess = UserGetCSRSSProcess();
-    result = PsGetCurrentProcess(v5, v4, v6, v7);
+    CSRSSProcess = UserGetCSRSSProcess(v4, v3, v5, v6);
+    result = PsGetCurrentProcess(v9, v8, v10, v11);
     if ( result != CSRSSProcess )
     {
-      v9 = Gre::Base::Globals(v8);
-      SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v24, v9);
-      v11 = Gre::Base::Globals(v10);
-      v12 = *(_QWORD *)v11 + 1144LL;
-      GreAcquireSemaphoreInternal(v12);
+      v13 = Gre::Base::Globals(v12);
+      SEMOBJSHARED<1>::SEMOBJSHARED<1>(&v28, v13);
+      v15 = Gre::Base::Globals(v14);
+      v16 = *(_QWORD *)v15 + 1144LL;
+      GreAcquireSemaphoreInternal(v16);
       GrepAcquireLockValidate<2>();
       HDEV = (Gre::Base *)UserGetHDEV();
-      DWMSPRITELOCK::DWMSPRITELOCK((DWMSPRITELOCK *)v21, v14, 0, 1);
-      v22 = *(_QWORD *)v11 + 520LL;
-      v23 = 0;
+      DWMSPRITELOCK::DWMSPRITELOCK((DWMSPRITELOCK *)v25, v18, 0, 1);
+      v26 = *(_QWORD *)v15 + 520LL;
+      v27 = 0;
       GreAcquireSemaphoreCommon<7,void (*)(HSEMAPHORE__ *)>(
         (void (__fastcall *)(__int64))GreAcquireSemaphoreInternal,
-        v22);
-      if ( IsDwmActive(v15) )
+        v26);
+      if ( IsDwmActive(v19) )
       {
-        v16 = (_QWORD **)(*((_QWORD *)v11 + 17) + 80LL);
-        v17 = *v16;
-        while ( v17 != v16 )
+        v20 = (_QWORD **)(*((_QWORD *)v15 + 17) + 80LL);
+        v21 = *v20;
+        while ( v21 != v20 )
         {
-          v18 = (__int64)v17;
-          v19 = (unsigned __int64)(v17 - 3);
-          v17 = (_QWORD *)*v17;
-          v20 = -v18;
-          if ( (*(_DWORD *)((v19 & -(__int64)(v20 != 0)) + 0x48) & 0x400000) != 0
-            && *(_DWORD *)((v19 & -(__int64)(v20 != 0)) + 0x78) == v1 )
+          v22 = (__int64)v21;
+          v23 = (unsigned __int64)(v21 - 3);
+          v21 = (_QWORD *)*v21;
+          v24 = -v22;
+          if ( (*(_DWORD *)((v23 & -(__int64)(v24 != 0)) + 0x48) & 0x400000) != 0
+            && *(_DWORD *)((v23 & -(__int64)(v24 != 0)) + 0x78) == v1 )
           {
-            GreDeleteSprite(HDEV, 0LL, *(_QWORD **)(v19 & -(__int64)(v20 != 0)), 1);
+            GreDeleteSprite(HDEV, 0LL, *(_QWORD **)(v23 & -(__int64)(v24 != 0)), 1);
           }
-          v16 = (_QWORD **)(*((_QWORD *)v11 + 17) + 80LL);
+          v20 = (_QWORD **)(*((_QWORD *)v15 + 17) + 80LL);
         }
       }
-      SEMOBJEXORSHARED<7>::~SEMOBJEXORSHARED<7>((__int64)&v22);
-      DWMSPRITELOCK::~DWMSPRITELOCK((DWMSPRITELOCK *)v21);
-      if ( v12 )
+      SEMOBJEXORSHARED<7>::~SEMOBJEXORSHARED<7>((__int64)&v26);
+      DWMSPRITELOCK::~DWMSPRITELOCK((DWMSPRITELOCK *)v25);
+      if ( v16 )
       {
-        GreReleaseSemaphoreCommon<2,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v12);
+        GreReleaseSemaphoreCommon<2,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v16);
       }
-      return GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v24);
+      return GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v28);
     }
   }
   return result;

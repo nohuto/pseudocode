@@ -72,20 +72,20 @@ __int64 __fastcall IopLiveDumpCollectPages(__int64 a1)
       *(_QWORD *)(a1 + 16),
       *(_QWORD *)(a1 + 24),
       *(_QWORD *)(a1 + 32),
-      (__int64)KeGetCurrentThread());
+      KeGetCurrentThread());
   }
   if ( (*(_DWORD *)(a1 + 80) & 1) != 0 )
   {
     CurrentPrcb = KeGetCurrentPrcb();
     RtlCaptureContext(CurrentPrcb->Context);
-    KiSaveProcessorControlState((__int64)&CurrentPrcb->ProcessorState, v6);
+    KiSaveProcessorControlState(&CurrentPrcb->ProcessorState, v6);
   }
   else
   {
     v7 = KeGetCurrentPrcb();
     v8 = *(_QWORD *)(a1 + 560);
     RtlCaptureContext(v7->Context);
-    KiSaveProcessorControlState((__int64)&v7->ProcessorState, v9);
+    KiSaveProcessorControlState(&v7->ProcessorState, v9);
     v10 = (_OWORD *)(v8 + 840);
     if ( v10 )
     {

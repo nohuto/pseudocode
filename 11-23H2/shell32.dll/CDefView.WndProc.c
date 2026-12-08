@@ -70,7 +70,7 @@ LRESULT __fastcall CDefView::WndProc(CDefView *this, HWND a2, __int64 a3, unsign
   UINT v6; // r14d
   CDefView *v7; // rdi
   int v8; // ebx
-  __int64 v9; // r12
+  LRESULT v9; // r12
   int v10; // r13d
   HWND v11; // rcx
   __int64 SysColorBrush; // rax
@@ -396,9 +396,9 @@ LRESULT __fastcall CDefView::WndProc(CDefView *this, HWND a2, __int64 a3, unsign
             case 2:
               CDefView::_DestroyView(this, 0);
               IUnknown_SetSite(*((IUnknown **)v7 + 79), 0LL);
-              SafeRelease<IContextMenu>((__int64 *)v7 + 79);
+              SafeRelease<IContextMenu>((IUnknown *)v7 + 79);
               IUnknown_SetSite(*((IUnknown **)v7 + 179), 0LL);
-              SafeRelease<IContextMenu>((__int64 *)v7 + 179);
+              SafeRelease<IContextMenu>((IUnknown *)v7 + 179);
               if ( (*((_BYTE *)v7 + 864) & 8) != 0 )
               {
                 ChangeClipboardChain(hWndRemove, *((HWND *)v7 + 112));

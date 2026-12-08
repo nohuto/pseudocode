@@ -116,7 +116,7 @@ LABEL_12:
     v24 = 0LL;
     IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(SecurityContext + 336), &v26);
     IPSecGetDstIPsecIPAddrFromFilter(v19, &v24);
-    IpsecReportPacketDropToPktMon(a1, v11, 50, 0, 1, &v26, &v24, 0, 0, 0, -536838141);
+    IpsecReportPacketDropToPktMon((NET_BUFFER_LIST *)a1, v11, 50, 0, 1, &v26, &v24, 0, 0, 0, -536838141);
   }
   SpiFromSecurityOperationInfo = IPSecGetSpiFromSecurityOperationInfo((__int64)v6);
   IPSecFireDiagEvent((int *)(SecurityContext + 336), 0LL, 0LL, 1, SpiFromSecurityOperationInfo, v11, a1);

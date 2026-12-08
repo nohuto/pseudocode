@@ -9,7 +9,7 @@
  *     <none>
  */
 
-__int64 __fastcall UserGetRedirectedWindowOrigin(__int64 a1, __int64 a2)
+__int64 __fastcall UserGetRedirectedWindowOrigin(__int64 a1, struct _POINTL *a2)
 {
   unsigned int v4; // edi
   __int64 UserSessionState; // rax
@@ -40,7 +40,7 @@ __int64 __fastcall UserGetRedirectedWindowOrigin(__int64 a1, __int64 a2)
     }
     if ( v7 == v9 )
     {
-      *(_QWORD *)a2 = 0LL;
+      *a2 = 0LL;
 LABEL_10:
       v4 = 1;
     }
@@ -55,9 +55,9 @@ LABEL_10:
           v8 = *(_WORD *)(v10 + 42) & 0x2FFF;
           if ( v7 == v13 || (_DWORD)v8 != 669 )
           {
-            *(_DWORD *)a2 = *(_DWORD *)(v7[5] + 88LL);
+            a2->x = *(_DWORD *)(v7[5] + 88LL);
             v8 = *(unsigned int *)(v7[5] + 92LL);
-            *(_DWORD *)(a2 + 4) = v8;
+            a2->y = v8;
             goto LABEL_10;
           }
           break;

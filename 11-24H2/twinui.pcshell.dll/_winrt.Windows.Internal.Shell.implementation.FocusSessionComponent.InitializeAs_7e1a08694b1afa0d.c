@@ -23,8 +23,8 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::FocusSession
   v3 = *(_QWORD *)(a2 + 64);
   *(_QWORD *)(v3 + 48) = 0LL;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
-    (__int64 *)(*(_QWORD *)(v3 + 97) + 96LL),
-    (__int64 *)(v3 + 48));
+    (RTL_SRWLOCK *)(*(_QWORD *)(v3 + 97) + 96LL),
+    (struct IUnknown *)(v3 + 48));
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v3 + 48));
   wil::details::in1diag3::Log_CaughtException(
     *(wil::details::in1diag3 **)(a2 + 56),

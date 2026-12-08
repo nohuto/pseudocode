@@ -38,13 +38,11 @@ ULONG_PTR __stdcall KeIpiGenericCall(PKIPI_BROADCAST_WORKER BroadcastFunction, U
   unsigned int v6; // edi
   ULONG v7; // r14d
   unsigned __int8 v8; // cl
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  ULONG_PTR v11; // rdi
-  __int64 v12; // rdx
-  __int128 v14; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v9; // rcx
+  ULONG_PTR v10; // rdi
+  __int128 v12; // [rsp+30h] [rbp-38h] BYREF
   ULONG *p_ActiveProcessorCount; // [rsp+40h] [rbp-28h]
-  __int64 (__fastcall *v16)(); // [rsp+48h] [rbp-20h]
+  __int64 (__fastcall *v14)(__int64, __int64, __int64, volatile signed __int32 *); // [rsp+48h] [rbp-20h]
   ULONG ActiveProcessorCount; // [rsp+70h] [rbp+8h] BYREF
 
   v2 = Context;
@@ -66,10 +64,10 @@ ULONG_PTR __stdcall KeIpiGenericCall(PKIPI_BROADCAST_WORKER BroadcastFunction, U
   if ( v7 )
   {
     p_ActiveProcessorCount = &ActiveProcessorCount;
-    *(_QWORD *)&v14 = BroadcastFunction;
-    v16 = KiIpiGenericCallTarget;
-    *((_QWORD *)&v14 + 1) = v2;
-    KiIpiSendRequest((__int64)KeGetCurrentPrcb(), 1, 0LL, &v14, 5LL);
+    *(_QWORD *)&v12 = BroadcastFunction;
+    v14 = KiIpiGenericCallTarget;
+    *((_QWORD *)&v12 + 1) = v2;
+    KiIpiSendRequest(KeGetCurrentPrcb(), 1, 0LL, &v12, 5LL);
   }
   while ( ActiveProcessorCount != 1 )
   {
@@ -92,26 +90,24 @@ ULONG_PTR __stdcall KeIpiGenericCall(PKIPI_BROADCAST_WORKER BroadcastFunction, U
   }
   ActiveProcessorCount = 0;
   KeGetCurrentPrcb()->IpiFrame = 0LL;
-  v11 = guard_dispatch_icall_no_overrides(v2);
+  v10 = guard_dispatch_icall_no_overrides(v2);
   if ( v7 )
   {
     if ( CurrentIrql <= 0xCu )
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v9) = 12;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0xCu);
       }
       __writecr8(0xCuLL);
     }
-    KiIpiStallOnPacketTargets(v10);
+    KiIpiStallOnPacketTargets(v9);
   }
   KxReleaseSpinLock((volatile signed __int64 *)&KiReverseStallIpiLock);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v12) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v12);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
-  return v11;
+  return v10;
 }

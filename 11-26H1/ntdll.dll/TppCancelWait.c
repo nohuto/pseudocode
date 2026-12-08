@@ -10,37 +10,37 @@
  *     ZwCancelWaitCompletionPacket
  */
 
-__int64 __fastcall TppCancelWait(__int64 a1, _RTL_SRWLOCK *a2, char a3, _DWORD *a4)
+__int64 __fastcall TppCancelWait(PTP_WAIT a1, _RTL_SRWLOCK *a2, char a3, _DWORD *a4)
 {
-  _BYTE *v7; // rbx
+  $91BB9A24A94592E6A8964067210D7206 *p_WaitFlags; // rbx
   NTSTATUS v9; // eax
   char v10; // al
-  _BYTE *v11; // rbx
-  char v12; // al
+  $91BB9A24A94592E6A8964067210D7206 *v11; // rbx
+  unsigned __int8 AllFlags; // al
 
-  if ( !*(_QWORD *)(a1 + 360) )
+  if ( !a1->Handle )
   {
-    v7 = (_BYTE *)(a1 + 464);
+    p_WaitFlags = &a1->WaitFlags;
     *a4 = 0;
 LABEL_3:
-    *v7 &= 0xFCu;
+    p_WaitFlags->AllFlags &= 0xFCu;
     return 1LL;
   }
-  v9 = ZwCancelWaitCompletionPacket(*(HANDLE *)(a1 + 368), (a3 & 2) != 0);
+  v9 = ZwCancelWaitCompletionPacket(a1->WaitPkt, (a3 & 2) != 0);
   if ( !v9 )
   {
-    *(_QWORD *)(a1 + 360) = 0LL;
-    v10 = TppCancelTimer(a1, a2, 1);
+    a1->Handle = 0LL;
+    v10 = TppCancelTimer((__int64)a1, a2, 1);
     *a4 = -1;
     if ( v10 )
     {
       *a4 = -2;
     }
-    v7 = (_BYTE *)(a1 + 464);
-    if ( (*(_BYTE *)(a1 + 464) & 4) != 0 )
+    p_WaitFlags = &a1->WaitFlags;
+    if ( (a1->WaitFlags.AllFlags & 4) != 0 )
     {
-      TppBarrierAdjust((volatile signed __int64 *)(a1 + 56), -1, 0);
-      *v7 &= ~4u;
+      TppBarrierAdjust((volatile signed __int64 *)&a1->Timer.Work.CleanupGroupMember.CallbackBarrier, -1, 0);
+      p_WaitFlags->AllFlags &= ~4u;
     }
     goto LABEL_3;
   }
@@ -48,14 +48,14 @@ LABEL_3:
   {
     TppRaiseInvalidParameter();
   }
-  v11 = (_BYTE *)(a1 + 464);
-  v12 = *(_BYTE *)(a1 + 464);
-  if ( (v12 & 4) == 0 )
+  v11 = &a1->WaitFlags;
+  AllFlags = a1->WaitFlags.AllFlags;
+  if ( (AllFlags & 4) == 0 )
   {
-    *v11 = v12 | 4;
-    TppBarrierAdjust((volatile signed __int64 *)(a1 + 56), 1, 0);
+    v11->AllFlags = AllFlags | 4;
+    TppBarrierAdjust((volatile signed __int64 *)&a1->Timer.Work.CleanupGroupMember.CallbackBarrier, 1, 0);
   }
-  *v11 &= 0xFCu;
+  v11->AllFlags &= 0xFCu;
   *a4 = 0;
   return 0LL;
 }

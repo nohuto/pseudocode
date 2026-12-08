@@ -795,7 +795,11 @@ LABEL_87:
     {
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v15 + 152), 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem(*(PIO_WORKITEM *)(v15 + 144), IppCleanupInterfaceWorkerRoutine, DelayedWorkQueue, (PVOID)v15);
+        IoQueueWorkItem(
+          *(PIO_WORKITEM *)(v15 + 144),
+          (PIO_WORKITEM_ROUTINE)IppCleanupInterfaceWorkerRoutine,
+          DelayedWorkQueue,
+          (PVOID)v15);
       }
       goto LABEL_96;
     }

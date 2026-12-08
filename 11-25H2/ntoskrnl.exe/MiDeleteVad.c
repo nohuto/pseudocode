@@ -269,7 +269,7 @@ void __fastcall MiDeleteVad(ULONG_PTR BugCheckParameter2, __int64 a2)
   }
   *(_QWORD *)(BugCheckParameter2 + 8) = *((_QWORD *)&v39 + 1);
   *(_QWORD *)BugCheckParameter2 = v40;
-  if ( (v10 & 0x40) != 0 && (BYTE4(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (v10 & 0x40) != 0 && (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     inited = MiInitPerfMemoryFlags(0, 13);
     MiLogPerfMemoryRangeEvent(

@@ -409,7 +409,7 @@ LABEL_87:
         SchedulerAssist[5] &= 0xFFFF0007;
         if ( v50 )
         {
-          KiRemoveSystemWorkPriorityKick(v48);
+          KiRemoveSystemWorkPriorityKick((__int64)v48);
         }
       }
     }

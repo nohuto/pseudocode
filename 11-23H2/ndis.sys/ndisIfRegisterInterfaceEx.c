@@ -23,24 +23,24 @@ __int64 __fastcall ndisIfRegisterInterfaceEx(
         _QWORD *a1,
         unsigned __int64 a2,
         __int64 a3,
-        __int64 a4,
+        PNET_IF_INFORMATION a4,
         int a5,
         unsigned int a6,
         unsigned int *a7)
 {
   unsigned __int64 v7; // r12
-  __int64 v9; // rbp
+  unsigned __int64 v9; // rbp
   _WORD *Pool2; // rax
-  __int64 v14; // rdi
-  int v15; // eax
+  _WORD *v14; // rdi
+  unsigned int Flags; // eax
   __int64 RefCount; // rax
-  unsigned __int16 v17; // cx
+  unsigned __int16 FriendlyNameLength; // cx
   unsigned __int16 v18; // ax
   bool v19; // zf
-  __int128 v20; // xmm0
+  _GUID InterfaceGuid; // xmm0
   __int64 v21; // rcx
   _OWORD *v22; // rax
-  _OWORD *v23; // rsi
+  PNET_IF_INFORMATION v23; // rsi
   __int128 v24; // xmm1
   __int128 v25; // xmm0
   __int128 v26; // xmm1
@@ -70,10 +70,10 @@ __int64 __fastcall ndisIfRegisterInterfaceEx(
   __int64 v50; // rdx
   _QWORD *v51; // rax
   KIRQL v52; // bl
-  __int128 v54; // xmm0
-  unsigned int v55; // eax
+  _GUID NetworkGuid; // xmm0
+  unsigned int PhysAddressLength; // eax
   unsigned int v56; // ebp
-  __int64 v57; // rax
+  __int64 PermanentPhysAddressOffset; // rax
   struct _NDIS_IF_COMPARTMENT_BLOCK *CompartmentBlock; // rax
   int v59; // [rsp+20h] [rbp-68h]
   unsigned int v60; // [rsp+98h] [rbp+10h] BYREF
@@ -83,25 +83,25 @@ __int64 __fastcall ndisIfRegisterInterfaceEx(
   v60 = (a2 >> 24) & 0xFFFFFF;
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    WPP_RECORDER_SF_qllq(WPP_GLOBAL_Control->AutoLogContext, a2, a3, a4, v59);
+    WPP_RECORDER_SF_qllq(WPP_GLOBAL_Control->AutoLogContext, a2, a3, (__int64)a4, v59);
   }
   if ( !a4 )
   {
     goto LABEL_59;
   }
-  if ( *(_BYTE *)(a4 + 1) != 1 )
+  if ( a4->Header.Revision != 1 )
   {
     v42 = -1073741637;
     goto LABEL_36;
   }
-  if ( *(_WORD *)(a4 + 2) < 0x60u )
+  if ( a4->Header.Size < 0x60u )
   {
 LABEL_59:
     v42 = -1073741811;
     goto LABEL_36;
   }
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x5D8uLL, 'fiDN');
-  v14 = (__int64)Pool2;
+  v14 = Pool2;
   if ( !Pool2 )
   {
     v42 = -1073741670;
@@ -113,117 +113,117 @@ LABEL_59:
   {
     goto LABEL_44;
   }
-  v15 = *(_DWORD *)(a4 + 4);
-  *(_DWORD *)(v14 + 1336) = v15;
-  *(_DWORD *)(v14 + 560) = v15;
-  *(_DWORD *)(v14 + 1340) = *(_DWORD *)(a4 + 20);
-  *(_DWORD *)(v14 + 1344) = *(_DWORD *)(a4 + 24);
-  *(_DWORD *)(v14 + 1416) = *(_DWORD *)(a4 + 84);
-  *(_DWORD *)(v14 + 1400) = a5;
-  *(_QWORD *)(v14 + 1312) = a2;
-  *(_DWORD *)(v14 + 1304) = 1;
+  Flags = a4->Flags;
+  *((_DWORD *)v14 + 334) = Flags;
+  *((_DWORD *)v14 + 140) = Flags;
+  *((_DWORD *)v14 + 335) = a4->WanTunnelType;
+  *((_DWORD *)v14 + 336) = a4->PortNumber;
+  *((_DWORD *)v14 + 354) = a4->SupportedStatistics;
+  *((_DWORD *)v14 + 350) = a5;
+  *((_QWORD *)v14 + 164) = a2;
+  *((_DWORD *)v14 + 326) = 1;
   RefCount = NdisAllocateRefCount(0x12u, 2);
-  v17 = *(_WORD *)(a4 + 48);
-  *(_QWORD *)(v14 + 1432) = RefCount;
+  FriendlyNameLength = a4->FriendlyNameLength;
+  *((_QWORD *)v14 + 179) = RefCount;
   v18 = 512;
-  if ( v17 > 0x200u )
+  if ( FriendlyNameLength > 0x200u )
   {
-    *(_WORD *)(v14 + 8) = 512;
+    v14[4] = 512;
     goto LABEL_11;
   }
-  *(_WORD *)(v14 + 8) = v17;
-  v18 = v17;
-  if ( v17 )
+  v14[4] = FriendlyNameLength;
+  v18 = FriendlyNameLength;
+  if ( FriendlyNameLength )
   {
 LABEL_11:
-    memmove((void *)(v14 + 10), (const void *)(a4 + *(unsigned __int16 *)(a4 + 50)), v18);
+    memmove(v14 + 5, &a4->Header.Type + a4->FriendlyNameOffset, v18);
   }
   v19 = a1 == qword_1C00F7330;
-  v20 = *(_OWORD *)(a4 + 52);
-  *(_DWORD *)(v14 + 528) = *(_DWORD *)(a4 + 28);
-  *(_DWORD *)(v14 + 532) = *(_DWORD *)(a4 + 32);
-  *(_DWORD *)(v14 + 536) = *(_DWORD *)(a4 + 36);
-  *(_BYTE *)(v14 + 556) = *(_BYTE *)(a4 + 40);
-  *(_DWORD *)(v14 + 564) = *(_DWORD *)(a4 + 88);
-  *(_DWORD *)(v14 + 568) = *(_DWORD *)(a4 + 92);
-  *(_WORD *)(v14 + 524) = v7;
-  *(_OWORD *)(v14 + 540) = v20;
+  InterfaceGuid = a4->InterfaceGuid;
+  *((_DWORD *)v14 + 132) = a4->AccessType;
+  *((_DWORD *)v14 + 133) = a4->DirectionType;
+  *((_DWORD *)v14 + 134) = a4->ConnectionType;
+  *((_BYTE *)v14 + 556) = a4->ifConnectorPresent;
+  *((_DWORD *)v14 + 141) = a4->MediaType;
+  *((_DWORD *)v14 + 142) = a4->PhysicalMediumType;
+  v14[262] = v7;
+  *(_GUID *)(v14 + 270) = InterfaceGuid;
   if ( v19 || a1 == qword_1C00F7328 )
   {
     v21 = 5LL;
-    v22 = (_OWORD *)(v14 + 576);
-    v23 = (_OWORD *)(a4 + 96);
+    v22 = v14 + 288;
+    v23 = a4 + 1;
     do
     {
-      v24 = v23[1];
-      *v22 = *v23;
-      v25 = v23[2];
+      v24 = *(_OWORD *)&v23->PhysicalLocation.FunctionNumber;
+      *v22 = *(_OWORD *)&v23->Header.Type;
+      v25 = *(_OWORD *)&v23->DirectionType;
       v22[1] = v24;
-      v26 = v23[3];
+      v26 = *(_OWORD *)&v23->FriendlyNameLength;
       v22[2] = v25;
-      v27 = v23[4];
+      v27 = *(_OWORD *)&v23->InterfaceGuid.Data4[4];
       v22[3] = v26;
-      v28 = v23[5];
+      v28 = *(_OWORD *)&v23->NetworkGuid.Data4[4];
       v22[4] = v27;
-      v29 = v23[6];
+      v29 = *(_OWORD *)&v23[1].Header.Type;
       v22[5] = v28;
-      v30 = v23[7];
-      v23 += 8;
+      v30 = *(_OWORD *)&v23[1].PhysicalLocation.FunctionNumber;
+      v23 = (PNET_IF_INFORMATION)((char *)v23 + 128);
       v22[6] = v29;
       v22 += 8;
       *(v22 - 1) = v30;
       --v21;
     }
     while ( v21 );
-    *v22 = *v23;
-    *(_BYTE *)(v14 + 1393) = 1;
-    *(_QWORD *)(v14 + 1320) = v14;
+    *v22 = *(_OWORD *)&v23->Header.Type;
+    *((_BYTE *)v14 + 1393) = 1;
+    *((_QWORD *)v14 + 165) = v14;
     if ( a3 )
     {
       v31 = a3;
-      *(_QWORD *)(v14 + 1408) = a3;
-      *(_BYTE *)(v14 + 1394) = 1;
+      *((_QWORD *)v14 + 176) = a3;
+      *((_BYTE *)v14 + 1394) = 1;
       goto LABEL_17;
     }
     goto LABEL_39;
   }
-  v54 = *(_OWORD *)(a4 + 68);
-  v55 = *(unsigned __int16 *)(a4 + 42);
-  *(_QWORD *)(v14 + 1320) = a3;
-  *(_OWORD *)(v14 + 580) = v54;
-  if ( v55 > 0x20 )
+  NetworkGuid = a4->NetworkGuid;
+  PhysAddressLength = a4->PhysAddressLength;
+  *((_QWORD *)v14 + 165) = a3;
+  *(_GUID *)(v14 + 290) = NetworkGuid;
+  if ( PhysAddressLength > 0x20 )
   {
 LABEL_44:
     v42 = -1073741811;
 LABEL_56:
-    ExFreePoolWithTag((PVOID)v14, 0);
+    ExFreePoolWithTag(v14, 0);
     goto LABEL_36;
   }
-  *(_WORD *)(v14 + 1124) = v55;
-  *(_WORD *)(v14 + 1158) = v55;
-  if ( !(_WORD)v55 )
+  v14[562] = PhysAddressLength;
+  v14[579] = PhysAddressLength;
+  if ( !(_WORD)PhysAddressLength )
   {
 LABEL_39:
     v31 = 0LL;
     goto LABEL_17;
   }
-  v56 = v55;
-  memmove((void *)(v14 + 1126), (const void *)(a4 + *(unsigned __int16 *)(a4 + 44)), v55);
-  v57 = *(unsigned __int16 *)(a4 + 46);
-  if ( (_WORD)v57 )
+  v56 = PhysAddressLength;
+  memmove(v14 + 563, &a4->Header.Type + a4->PhysAddressOffset, PhysAddressLength);
+  PermanentPhysAddressOffset = a4->PermanentPhysAddressOffset;
+  if ( (_WORD)PermanentPhysAddressOffset )
   {
-    memmove((void *)(v14 + 1160), (const void *)(a4 + v57), v56);
+    memmove(v14 + 580, &a4->Header.Type + PermanentPhysAddressOffset, v56);
     goto LABEL_39;
   }
   v31 = 0LL;
 LABEL_17:
   v32 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
-  v33 = (struct _GUID *)(v14 + 580);
+  v33 = (struct _GUID *)(v14 + 290);
   v34 = v32;
-  v35 = *(_QWORD *)(v14 + 580) - *(_QWORD *)&ndisDefaultNetworkGuid.Data1;
+  v35 = *(_QWORD *)(v14 + 290) - *(_QWORD *)&ndisDefaultNetworkGuid.Data1;
   if ( !v35 )
   {
-    v35 = *(_QWORD *)(v14 + 588) - *(_QWORD *)ndisDefaultNetworkGuid.Data4;
+    v35 = *(_QWORD *)(v14 + 294) - *(_QWORD *)ndisDefaultNetworkGuid.Data4;
   }
   if ( !v35 )
   {
@@ -264,8 +264,8 @@ LABEL_55:
     }
     v39 = v60;
   }
-  *(_DWORD *)(v14 + 4) = v39;
-  v43 = (_LIST_ENTRY *)(v14 + 1232);
+  *((_DWORD *)v14 + 1) = v39;
+  v43 = (_LIST_ENTRY *)(v14 + 616);
   Blink = i->Blink;
   Flink = Blink->Flink;
   if ( Blink->Flink->Blink != Blink )
@@ -273,21 +273,21 @@ LABEL_55:
     goto LABEL_57;
   }
   v43->Flink = Flink;
-  *(_QWORD *)(v14 + 1240) = Blink;
+  *((_QWORD *)v14 + 155) = Blink;
   Flink->Blink = v43;
   Blink->Flink = v43;
   v46 = a1 + 3;
   v47 = a1[3];
-  v48 = (_QWORD *)(v14 + 1248);
-  *(_QWORD *)(v14 + 1328) = a1;
+  v48 = v14 + 624;
+  *((_QWORD *)v14 + 166) = a1;
   if ( *(_QWORD **)(v47 + 8) != a1 + 3
-    || (*(_QWORD *)(v14 + 1256) = v46,
+    || (*((_QWORD *)v14 + 157) = v46,
         *v48 = v47,
         *(_QWORD *)(v47 + 8) = v48,
         *v46 = v48,
         v49 = (_QWORD *)((char *)v37 + 56),
         v50 = *((_QWORD *)v37 + 7),
-        v51 = (_QWORD *)(v14 + 1264),
+        v51 = v14 + 632,
         *(struct _NDIS_IF_NETWORK_BLOCK **)(v50 + 8) != (struct _NDIS_IF_NETWORK_BLOCK *)((char *)v37 + 56)) )
   {
 LABEL_57:
@@ -295,22 +295,22 @@ LABEL_57:
   }
   *v51 = v50;
   ++ndisInterfaceCount;
-  *(_QWORD *)(v14 + 1272) = v49;
+  *((_QWORD *)v14 + 159) = v49;
   *(_QWORD *)(v50 + 8) = v51;
   *v49 = v51;
-  *(_DWORD *)(v14 + 576) = *(_DWORD *)(*((_QWORD *)v37 + 6) + 16LL);
-  *(_QWORD *)(v14 + 1368) = v37;
-  *(_QWORD *)(v14 + 1376) = *((_QWORD *)v37 + 6);
+  *((_DWORD *)v14 + 144) = *(_DWORD *)(*((_QWORD *)v37 + 6) + 16LL);
+  *((_QWORD *)v14 + 171) = v37;
+  *((_QWORD *)v14 + 172) = *((_QWORD *)v37 + 6);
   ++*((_DWORD *)v37 + 19);
   if ( v31 )
   {
     *(_QWORD *)(v31 + 688) = v14;
     *(_DWORD *)(v31 + 680) = v39;
   }
-  NdisReferenceWithTag(*(struct _NDIS_REFCOUNT_BLOCK **)(v14 + 1432), 0);
-  ++*(_DWORD *)(v14 + 1304);
+  NdisReferenceWithTag(*((struct _NDIS_REFCOUNT_BLOCK **)v14 + 179), 0);
+  ++*((_DWORD *)v14 + 326);
   KeReleaseSpinLock(&ndisIfListLock, v34);
-  ndisNsiNotifyClientInterfaceChange(v14, 1, 0LL, 1);
+  ndisNsiNotifyClientInterfaceChange((struct _NDIS_IF_BLOCK *)v14, 1, 0LL, 1);
   v52 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
   IFBLOCK_DECREMENT_REF((struct _NDIS_IF_BLOCK *)v14, 0);
   KeReleaseSpinLock(&ndisIfListLock, v52);
@@ -319,7 +319,7 @@ LABEL_57:
 LABEL_36:
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    WPP_RECORDER_SF_Llq(WPP_GLOBAL_Control->AutoLogContext, a2, a3, a4, v59);
+    WPP_RECORDER_SF_Llq(WPP_GLOBAL_Control->AutoLogContext, a2, a3, (__int64)a4, v59);
   }
   return v42;
 }

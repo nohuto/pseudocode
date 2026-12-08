@@ -17,7 +17,7 @@
  *     <none>
  */
 
-int __fastcall NtfsUpdateFileTimestampsForModification(__int64 a1, __int64 a2, __int64 a3)
+int __fastcall NtfsUpdateFileTimestampsForModification(PFILE_OBJECT a1, __int64 a2, __int64 a3)
 {
   __int16 v5; // dx
   __int16 v6; // cx
@@ -95,7 +95,7 @@ int __fastcall NtfsUpdateFileTimestampsForModification(__int64 a1, __int64 a2, _
       *(_QWORD *)(a2 + 192) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
     }
   }
-  result = *(_DWORD *)(a1 + 80) | 0x1000;
-  *(_DWORD *)(a1 + 80) = result;
+  result = a1->Flags | 0x1000;
+  a1->Flags = result;
   return result;
 }

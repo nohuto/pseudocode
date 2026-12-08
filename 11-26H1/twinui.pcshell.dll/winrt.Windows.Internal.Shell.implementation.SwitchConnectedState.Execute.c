@@ -25,10 +25,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnected
   __int64 *v6; // rax
   volatile signed __int32 *v7; // rcx
   __int64 *v8; // rax
-  volatile signed __int32 *v9; // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   __int64 v10; // rcx
-  volatile signed __int32 *v11; // [rsp+20h] [rbp-40h] BYREF
-  volatile signed __int32 *v12; // [rsp+28h] [rbp-38h] BYREF
+  struct IUnknown v11; // [rsp+20h] [rbp-40h] BYREF
+  struct IUnknown v12; // [rsp+28h] [rbp-38h] BYREF
   __int128 v13; // [rsp+30h] [rbp-30h] BYREF
   __int128 v14; // [rsp+40h] [rbp-20h] BYREF
 
@@ -45,13 +45,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnected
   else
   {
     v6 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-           *a2,
+           (RTL_SRWLOCK *)*a2,
            (__int64 *)&v13);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)v6,
       &v11);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
-    LODWORD(v12) = 3;
+    LODWORD(v12.lpVtbl) = 3;
     winrt::Windows::Internal::Shell::implementation::ConnectionStateBase::DismissTransitionScreen(
       v7,
       (volatile signed __int32 *)a2,
@@ -59,12 +59,12 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnected
     winrt::Windows::Internal::Shell::implementation::SwitchConnectStateBase::SetForegroundToLastRegistedProviderWindow(
       (RTL_SRWLOCK **)(a1 + 8),
       (const struct winrt::hstring *)&v11);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v11);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v11);
   }
   if ( *(_QWORD *)(a1 + 96) && a3 != 99 )
   {
     v8 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-           *a2,
+           (RTL_SRWLOCK *)*a2,
            (__int64 *)&v13);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)v8,
@@ -74,11 +74,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnected
       *(RTL_SRWLOCK **)(a1 + 16),
       (__int64 *)&v11,
       (__int64 *)&v12);
-    v9 = v11;
-    if ( v11 )
+    lpVtbl = v11.lpVtbl;
+    if ( v11.lpVtbl )
     {
       v13 = 0LL;
-      if ( (*(int (__fastcall **)(volatile signed __int32 *, __int128 *))(*(_QWORD *)v11 + 32LL))(v11, &v13) >= 0 )
+      if ( (*((int (__fastcall **)(IUnknownVtbl *, __int128 *))v11.lpVtbl->QueryInterface + 4))(v11.lpVtbl, &v13) >= 0 )
       {
         v14 = v13;
         v10 = *(_QWORD *)(a1 + 96);
@@ -90,10 +90,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnected
         (*(void (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v10 + 16LL))(v10, &v14);
       }
     }
-    if ( v9 )
+    if ( lpVtbl )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v11);
     }
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v12);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v12);
   }
 }

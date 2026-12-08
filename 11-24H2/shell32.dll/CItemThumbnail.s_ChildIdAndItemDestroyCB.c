@@ -8,7 +8,7 @@
 
 __int64 __fastcall CItemThumbnail::s_ChildIdAndItemDestroyCB(__int64 *p, void *pData)
 {
-  SafeRelease<IViewSettings>(p);
-  SafeRelease<IViewSettings>(p + 1);
+  SafeRelease<IViewSettings>((IUnknown *)p);
+  SafeRelease<IViewSettings>((IUnknown *)p + 1);
   return 1LL;
 }

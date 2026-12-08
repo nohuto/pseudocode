@@ -178,15 +178,15 @@ LABEL_12:
             winrt::param::hstring::hstring((winrt::param::hstring *)String1, L"Microsoft.Copilot_8wekyb3d8bbwe");
             *(_QWORD *)&lpString1 = 0LL;
             PackagesForUser = winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
-                                (__int64 *)&v32,
+                                &v32,
                                 &v34,
-                                &lpString1,
-                                String1);
+                                (RTL_SRWLOCK *)&lpString1,
+                                (RTL_SRWLOCK *)String1);
             winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::First(
               PackagesForUser,
               &v31);
             winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v34);
-            if ( winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::HasCurrent((__int64 *)&v31) )
+            if ( winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::HasCurrent(&v31) )
             {
               v11 = SHRegSetString(
                       HKEY_CURRENT_USER,
@@ -430,15 +430,15 @@ LABEL_69:
           winrt::param::hstring::hstring((winrt::param::hstring *)&v45, L"Microsoft.Copilot_8wekyb3d8bbwe");
           *(_QWORD *)&v43 = 0LL;
           v28 = winrt::impl::consume_Windows_Management_Deployment_IPackageManager<winrt::Windows::Management::Deployment::IPackageManager>::FindPackagesForUser(
-                  (__int64 *)&v31,
+                  &v31,
                   &v34,
-                  &v43,
-                  &v45);
+                  (RTL_SRWLOCK *)&v43,
+                  (RTL_SRWLOCK *)&v45);
           winrt::impl::consume_Windows_Foundation_Collections_IIterable<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::First(
             v28,
             &v32);
           winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v34);
-          if ( winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::HasCurrent((__int64 *)&v32) )
+          if ( winrt::impl::consume_Windows_Foundation_Collections_IIterator<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::ApplicationModel::Package>,winrt::Windows::ApplicationModel::Package>::HasCurrent(&v32) )
           {
             v29 = SHRegSetString(
                     HKEY_CURRENT_USER,

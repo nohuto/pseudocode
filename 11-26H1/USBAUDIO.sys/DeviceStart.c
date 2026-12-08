@@ -86,10 +86,10 @@ __int64 __fastcall DeviceStart(struct _KSDEVICE *a1, __int64 a2, __int64 a3)
                       a3);
     if ( FilterContext >= 0 )
     {
-      FilterContext = FilterCreateFilterContext((__int64)a1, (_QWORD *)Context + 16);
+      FilterContext = FilterCreateFilterContext(a1, (_QWORD *)Context + 16);
       if ( FilterContext >= 0 )
       {
-        FilterContext = IsSidebandSupported((__int64)a1, &v33);
+        FilterContext = IsSidebandSupported(a1, &v33);
         v7 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
           && WPP_GLOBAL_Control->Level >= 4u;
@@ -128,7 +128,7 @@ __int64 __fastcall DeviceStart(struct _KSDEVICE *a1, __int64 a2, __int64 a3)
           }
           else
           {
-            FilterContext = FilterCreateFilterFactory((__int64)a1);
+            FilterContext = FilterCreateFilterFactory(a1);
             if ( FilterContext >= 0 )
             {
               PhysicalDeviceObject = a1->PhysicalDeviceObject;
@@ -209,7 +209,11 @@ __int64 __fastcall DeviceStart(struct _KSDEVICE *a1, __int64 a2, __int64 a3)
                   if ( Pool2 )
                   {
                     KeInitializeEvent(Pool2, NotificationEvent, 0);
-                    IoQueueWorkItemEx(WorkItem, SidebandCapableDeferredFilterFactoryCreate, CriticalWorkQueue, a1);
+                    IoQueueWorkItemEx(
+                      WorkItem,
+                      (PIO_WORKITEM_ROUTINE_EX)SidebandCapableDeferredFilterFactoryCreate,
+                      CriticalWorkQueue,
+                      a1);
                     KeWaitForSingleObject(Context + 968, Executive, 0, 0, 0LL);
                     goto LABEL_94;
                   }

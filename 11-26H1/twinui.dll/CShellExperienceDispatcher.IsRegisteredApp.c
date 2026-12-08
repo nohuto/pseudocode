@@ -11,7 +11,7 @@
 __int64 __fastcall CShellExperienceDispatcher::IsRegisteredApp(RTL_SRWLOCK *this, HSTRING a2, bool *a3)
 {
   RTL_SRWLOCK *v3; // rsi
-  CShellExperienceDispatcher *v4; // rbx
+  RTL_SRWLOCK *v4; // rbx
   _QWORD *v6; // rcx
   __int64 *v7; // rax
   __int64 v8; // r8
@@ -23,9 +23,9 @@ __int64 __fastcall CShellExperienceDispatcher::IsRegisteredApp(RTL_SRWLOCK *this
 
   v12 = a2;
   v3 = this + 18;
-  v4 = (CShellExperienceDispatcher *)this;
+  v4 = this;
   AcquireSRWLockShared(this + 18);
-  v4 = (CShellExperienceDispatcher *)((char *)v4 + 56);
+  v4 += 7;
   std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
     (__int64)v4,
     &v13);

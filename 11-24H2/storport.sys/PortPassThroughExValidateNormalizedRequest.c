@@ -6,13 +6,13 @@
  *     Feature_3273633081__private_IsEnabledDeviceUsageNoInline
  */
 
-__int64 __fastcall PortPassThroughExValidateNormalizedRequest(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall PortPassThroughExValidateNormalizedRequest(__int64 a1, _IRP *a2, char a3)
 {
-  __int64 v5; // rax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int v6; // esi
   unsigned __int64 v7; // rdi
-  unsigned __int64 v8; // r15
-  unsigned __int64 v9; // r14
+  unsigned __int64 Options; // r15
+  unsigned __int64 Length; // r14
   __int64 result; // rax
   int IsEnabledDeviceUsageNoInline; // eax
   __int64 v12; // rcx
@@ -42,14 +42,14 @@ __int64 __fastcall PortPassThroughExValidateNormalizedRequest(__int64 a1, __int6
   HANDLE KeyHandle; // [rsp+90h] [rbp+30h] BYREF
 
   v19 = *(_BYTE *)(a1 + 56) == 72;
-  v5 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v6 = 0;
   KeyHandle = 0LL;
   v7 = 0LL;
   DestinationString = 0LL;
   memset(&ObjectAttributes, 0, 44);
-  v8 = *(unsigned int *)(v5 + 16);
-  v9 = *(unsigned int *)(v5 + 8);
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  Length = CurrentStackLocation->Parameters.Read.Length;
   if ( v19 )
   {
     RtlInitUnicodeString(&DestinationString, L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\MiniNT");
@@ -86,7 +86,7 @@ __int64 __fastcall PortPassThroughExValidateNormalizedRequest(__int64 a1, __int6
         return 3221225485LL;
       }
       v7 = v15 + *(unsigned __int8 *)(a1 + 17);
-      if ( v7 < v15 || v7 > v8 || v7 > v9 )
+      if ( v7 < v15 || v7 > Options || v7 > Length )
       {
         return 3221225485LL;
       }
@@ -98,7 +98,7 @@ __int64 __fastcall PortPassThroughExValidateNormalizedRequest(__int64 a1, __int6
         return 3221225485LL;
       }
       v6 = v15 + *(unsigned __int8 *)(a1 + 17);
-      if ( v6 > (unsigned int)v8 || v6 > (unsigned int)v9 || v6 < (unsigned int)v15 )
+      if ( v6 > (unsigned int)Options || v6 > (unsigned int)Length || v6 < (unsigned int)v15 )
       {
         return 3221225485LL;
       }
@@ -184,7 +184,7 @@ LABEL_32:
         {
           v22 = v21 + *(unsigned int *)(a1 + 32);
 LABEL_38:
-          v23 = v22 <= v8;
+          v23 = v22 <= Options;
           break;
         }
       }
@@ -216,7 +216,7 @@ LABEL_38:
         }
         v26 = v25 + *(unsigned int *)(a1 + 36);
       }
-      v23 = v26 <= v9;
+      v23 = v26 <= Length;
       break;
     case 3:
       if ( !*(_DWORD *)(a1 + 32) )
@@ -232,7 +232,7 @@ LABEL_38:
           return 3221225485LL;
         }
         v7 = v28 + *(unsigned int *)(a1 + 32);
-        if ( v7 < v28 || v7 > v8 || v7 > v9 )
+        if ( v7 < v28 || v7 > Options || v7 > Length )
         {
           return 3221225485LL;
         }
@@ -244,7 +244,7 @@ LABEL_38:
           return 3221225485LL;
         }
         v29 = *(unsigned int *)(a1 + 32);
-        if ( v29 + v28 > v8 || v29 + v28 > v9 )
+        if ( v29 + v28 > Options || v29 + v28 > Length )
         {
           return 3221225485LL;
         }
@@ -276,11 +276,11 @@ LABEL_38:
         }
         v32 = v31 + *(unsigned int *)(a1 + 36);
       }
-      if ( v32 > v9 )
+      if ( v32 > Length )
       {
         return 3221225485LL;
       }
-      v23 = v32 <= v8;
+      v23 = v32 <= Options;
       break;
     default:
       goto LABEL_79;

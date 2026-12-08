@@ -125,7 +125,7 @@ NTSTATUS __stdcall NtSetInformationThread(
   unsigned int v48; // esi
   int v49; // ebx
   int v50; // esi
-  PETHREAD v51; // r14
+  struct _KTHREAD *v51; // r14
   __int32 v52; // ebx
   __int32 v53; // ebx
   __int32 v54; // ebx
@@ -177,9 +177,9 @@ NTSTATUS __stdcall NtSetInformationThread(
   unsigned __int64 Count; // r8
   unsigned int v101; // r14d
   NTSTATUS v102; // r15d
-  PETHREAD v103; // r12
+  struct _KTHREAD *v103; // r12
   _KPROCESS *v104; // rsi
-  __int64 v105; // rbx
+  struct _KTHREAD *v105; // rbx
   __int64 v106; // r14
   unsigned __int16 j; // cx
   __int64 v108; // r11
@@ -222,7 +222,7 @@ NTSTATUS __stdcall NtSetInformationThread(
   char v145; // [rsp+58h] [rbp-440h]
   char v146; // [rsp+59h] [rbp-43Fh]
   int v147; // [rsp+5Ch] [rbp-43Ch]
-  struct _KTHREAD *v148; // [rsp+60h] [rbp-438h]
+  PETHREAD v148; // [rsp+60h] [rbp-438h]
   PVOID Object; // [rsp+68h] [rbp-430h] BYREF
   int v150; // [rsp+70h] [rbp-428h]
   PVOID P; // [rsp+78h] [rbp-420h]
@@ -1025,7 +1025,7 @@ LABEL_41:
           v83 = Thread->Process;
           if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)&v83[1].ProfileListHead.Blink) )
           {
-            v18 = KiSetLegacyAffinityThread((__int64)v51, v179) == 0 ? 0xC000000D : 0;
+            v18 = KiSetLegacyAffinityThread(v51, v179) == 0 ? 0xC000000D : 0;
             ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)&v83[1].ProfileListHead.Blink);
           }
           else
@@ -1132,7 +1132,7 @@ LABEL_258:
     v102 = 0;
     v103 = Thread;
     v104 = Thread->Process;
-    v105 = (__int64)v148;
+    v105 = v148;
     PspLockProcessShared((__int64)v104, (__int64)v148);
     v106 = v104[1].Padding[3];
     if ( v106 )
@@ -1143,8 +1143,8 @@ LABEL_258:
     }
     if ( v102 >= 0 )
     {
-      KeSetUserAffinityThread((__int64)v103, &v180);
-      KeQueryPrimaryGroupProcess((__int64)v104, &v153);
+      KeSetUserAffinityThread(v103, &v180);
+      KeQueryPrimaryGroupProcess(v104, &v153);
       for ( j = 0; j < v180.Count; ++j )
       {
         if ( v180.Bitmap[j] )
@@ -1161,7 +1161,7 @@ LABEL_258:
     {
       ExReleaseFastResourceShared(v106 + 56, (ULONG_PTR)v176);
     }
-    PspUnlockProcessShared((__int64)v104, v105);
+    PspUnlockProcessShared((__int64)v104, (__int64)v105);
     ObfDereferenceObjectWithTag(v103, 'yQsP');
     return v102;
   }
@@ -1246,7 +1246,7 @@ LABEL_258:
         {
           v138 = IoThreadToProcess(v131);
           ProcessSilo = PsGetProcessSilo((__int64)v138);
-          IsSiloInSilo = PspIsSiloInSilo((__int64)v136, ProcessSilo);
+          IsSiloInSilo = PspIsSiloInSilo(v136, ProcessSilo);
           v137 = v136;
           if ( IsSiloInSilo )
           {
@@ -1298,7 +1298,7 @@ LABEL_258:
         {
           return STATUS_INVALID_PARAMETER;
         }
-        KeSetCpuSetWorkloadClassThread((__int64)KeGetCurrentThread(), *(_DWORD *)ThreadInformation);
+        KeSetCpuSetWorkloadClassThread(KeGetCurrentThread(), *(_DWORD *)ThreadInformation);
         return 0;
       }
       v35 = v34 - 3;
@@ -1564,7 +1564,7 @@ LABEL_171:
               ObfDereferenceObjectWithTag((PVOID)Source[0], 'yQsP');
               return STATUS_INVALID_SESSION;
             }
-            if ( !KeSetThreadChargeOnlySchedulingGroup((__int64)v148, v134) )
+            if ( !KeSetThreadChargeOnlySchedulingGroup(v148, v134) )
             {
               ObfDereferenceObjectWithTag(v133, 'yQsP');
               return STATUS_THREAD_ALREADY_IN_SESSION;
@@ -1577,7 +1577,7 @@ LABEL_171:
             {
               return STATUS_THREAD_NOT_IN_SESSION;
             }
-            KeSetThreadChargeOnlySchedulingGroup((__int64)CurrentThread, 0LL);
+            KeSetThreadChargeOnlySchedulingGroup(CurrentThread, 0LL);
             ObfDereferenceObject(v148[1].ApcState.ApcListHead[1].Flink);
             v148[1].ApcState.ApcListHead[1].Flink = 0LL;
           }
@@ -1886,11 +1886,11 @@ LABEL_221:
       {
         if ( HIDWORD(v163) )
         {
-          v135 = KeEnableProfiling((__int64)Thread, SDWORD2(v163), v163, (__int64)Address);
+          v135 = KeEnableProfiling(Thread, SDWORD2(v163), v163, (__int64)Address);
         }
         else
         {
-          v135 = KeDisableProfiling((__int64)Thread, (__int64)Address);
+          v135 = KeDisableProfiling(Thread, (__int64)Address);
         }
         v37 = v135;
       }

@@ -12,15 +12,15 @@
 void __fastcall MiSetTrimWhileAgingState(__int64 a1, int a2)
 {
   __int64 v2; // rsi
-  __int64 v3; // rbp
+  _MMSUPPORT_FULL *v3; // rbp
   unsigned __int8 v4; // bl
   LONG *SharedVm; // rdi
   KIRQL v6; // r9
 
   v2 = *(_QWORD *)(a1 + 16920);
-  v3 = a1 + 17344;
+  v3 = (_MMSUPPORT_FULL *)(a1 + 17344);
   v4 = a2;
-  SharedVm = (LONG *)MiGetSharedVm(a1 + 17344);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)(a1 + 17344));
   v6 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   switch ( v4 )

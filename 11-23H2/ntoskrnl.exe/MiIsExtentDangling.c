@@ -15,7 +15,7 @@
 unsigned __int64 __fastcall MiIsExtentDangling(unsigned __int64 a1, __int64 a2, char a3)
 {
   unsigned __int64 v4; // rbp
-  unsigned __int64 v5; // r15
+  __int64 v5; // r15
   unsigned __int64 v6; // rbx
   unsigned __int64 v7; // rdi
   const signed __int64 *v8; // rsi
@@ -30,9 +30,7 @@ unsigned __int64 __fastcall MiIsExtentDangling(unsigned __int64 a1, __int64 a2, 
   _QWORD *v17; // r8
   __int64 i; // rcx
   struct _KTHREAD *v19; // rbx
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  bool v22; // zf
+  bool v20; // zf
 
   v4 = a1 + a2;
   v5 = a2;
@@ -59,10 +57,10 @@ LABEL_8:
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v11 = KeAbPreAcquire(&qword_140C65968, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)&qword_140C65968, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140C65968, 17LL, 0LL) )
     {
-      ExfAcquirePushLockSharedEx(&qword_140C65968, 0LL, v11, &qword_140C65968);
+      ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140C65968, 0, (__int64 *)v11, (__int64)&qword_140C65968);
     }
     if ( v11 )
     {
@@ -144,10 +142,10 @@ LABEL_8:
       ExfReleasePushLockShared((signed __int64 *)&qword_140C65968);
     }
     KeAbPostRelease((ULONG_PTR)&qword_140C65968);
-    v22 = v19->SpecialApcDisable++ == -1;
-    if ( v22 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v19->ApcState.ApcListHead[0].Flink != &v19->152 )
+    v20 = v19->SpecialApcDisable++ == -1;
+    if ( v20 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v19->ApcState.ApcListHead[0].Flink != &v19->152 )
     {
-      KiCheckForKernelApcDelivery(v21, v20);
+      KiCheckForKernelApcDelivery();
     }
   }
   return v4;

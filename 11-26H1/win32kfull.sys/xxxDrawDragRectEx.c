@@ -46,7 +46,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
   int v9; // r13d
   unsigned int v10; // r12d
   struct tagRECT *v11; // rbx
-  BOOL v12; // edi
+  _BOOL8 v12; // rdi
   char v13; // al
   __int64 UserSessionState; // rax
   const char *v15; // rcx
@@ -70,7 +70,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
   int IsEnabledDeviceUsageNoInline; // eax
   struct tagWND *v34; // rcx
   __int64 v35; // rdx
-  int ResizeLayoutSynchronizationType; // r12d
+  __int64 v36; // r12
   Gre::Base *v37; // rbx
   __int64 v38; // rax
   int v39; // eax
@@ -133,15 +133,16 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
   int v96; // [rsp+8Ch] [rbp-7Ch] BYREF
   BOOL v97; // [rsp+90h] [rbp-78h]
   int v98; // [rsp+94h] [rbp-74h]
-  int v99; // [rsp+98h] [rbp-70h]
+  BOOL v99; // [rsp+98h] [rbp-70h]
   struct tagRECT *v100; // [rsp+A0h] [rbp-68h] BYREF
   struct _RECTL v101; // [rsp+A8h] [rbp-60h] BYREF
   struct tagTHREADINFO *v102; // [rsp+B8h] [rbp-50h] BYREF
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+C0h] [rbp-48h] BYREF
+  struct tagRECT BugCheckParameter3; // [rsp+C0h] [rbp-48h] BYREF
+  __int64 v104; // [rsp+D0h] [rbp-38h]
   ULONG_PTR BugCheckParameter2[2]; // [rsp+D8h] [rbp-30h] BYREF
-  __int64 v105; // [rsp+E8h] [rbp-20h]
-  struct tagRECT v106; // [rsp+F8h] [rbp-10h] BYREF
-  struct tagRECT v107; // [rsp+108h] [rbp+0h] BYREF
+  __int64 v106; // [rsp+E8h] [rbp-20h]
+  struct tagRECT v107; // [rsp+F8h] [rbp-10h] BYREF
+  struct tagRECT v108; // [rsp+108h] [rbp+0h] BYREF
 
   v4 = a4;
   v100 = a4;
@@ -164,13 +165,13 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
   {
     v97 = 0;
     v11 = a2;
-    v12 = 0;
+    LODWORD(v12) = 0;
     if ( !a2 )
     {
       v11 = v4;
     }
     *(_QWORD *)&v101.left = v11;
-    v107 = *v11;
+    v108 = *v11;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
       || (LOBYTE(v8) = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -202,24 +203,24 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
         0x10u,
         (GUID *)&WPP_a5b1b879c6cc3918d091e22d02e385cd_Traceguids,
         v15,
-        v107.left,
-        v107.top,
-        v107.right,
-        v107.bottom,
-        v107.right - v107.left,
-        v107.bottom - v107.top);
+        v108.left,
+        v108.top,
+        v108.right,
+        v108.bottom,
+        v108.right - v108.left,
+        v108.bottom - v108.top);
       v11 = *(struct tagRECT **)&v101.left;
       v4 = v100;
-      v12 = v97;
+      LODWORD(v12) = v97;
     }
-    if ( v9 >= 0 && v10 == 3 && (unsigned int)xxxDetectNewMonitor(this, &v107) )
+    if ( v9 >= 0 && v10 == 3 && (unsigned int)xxxDetectNewMonitor(this, &v108) )
     {
-      v16 = v107;
+      v16 = v108;
       v17 = *(_QWORD *)(*((_QWORD *)this + 2) + 40LL);
       v18 = *(_DWORD *)(v17 + 288) & 0xF;
-      *v4 = v107;
+      *v4 = v108;
       v12 = v18 != 2;
-      v97 = v12;
+      v97 = v18 != 2;
       if ( a2 )
       {
         *a2 = v16;
@@ -236,8 +237,8 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
       v19 = (__int64 *)((char *)this + 16);
       v20 = *(_QWORD *)(*((_QWORD *)this + 2) + 16LL);
       v102 = PtiCurrent();
-      v105 = -1LL;
-      BugCheckParameter3[2] = 0LL;
+      v106 = -1LL;
+      v104 = 0LL;
       v101.left = 0;
       v98 = 0;
       v99 = 0;
@@ -255,7 +256,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
       v21 = *v19;
       v22 = *(__m128i *)v4;
       v23 = *(_QWORD *)(*v19 + 104);
-      v106 = *v4;
+      v107 = *v4;
       if ( !v23 || IsTopLevelWindow(v21) )
       {
         right = _mm_cvtsi128_si32(v22);
@@ -263,21 +264,21 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
       }
       else
       {
-        ScreenToClient(v24, &v106);
-        ScreenToClient(v25, &v106.right);
+        ScreenToClient(v24, &v107);
+        ScreenToClient(v25, &v107.right);
         if ( (*(_BYTE *)(*(_QWORD *)(v26 + 40) + 26LL) & 0x40) != 0 )
         {
-          left = v106.left;
-          right = v106.right;
-          v106.left = v106.right;
-          v106.right = left;
+          left = v107.left;
+          right = v107.right;
+          v107.left = v107.right;
+          v107.right = left;
         }
         else
         {
-          left = v106.right;
-          right = v106.left;
+          left = v107.right;
+          right = v107.left;
         }
-        v22 = (__m128i)v106;
+        v22 = (__m128i)v107;
       }
       RectRgnIndirect = GreCreateRectRgnIndirect(*(_QWORD *)(v21 + 40) + 88LL);
       v30 = (HRGN)RectRgnIndirect;
@@ -286,7 +287,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
       {
         GreCombineRgn(RectRgnIndirect, RectRgnIndirect, v31, 1LL);
       }
-      Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, *v19);
+      Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(&BugCheckParameter3, *v19);
       v32 = *(_DWORD **)(*v19 + 40);
       if ( v32[24] - v32[22] == left - right
         && v32[25] - v32[23] == _mm_cvtsi128_si32(_mm_srli_si128(v22, 12)) - _mm_cvtsi128_si32(_mm_srli_si128(v22, 4))
@@ -301,22 +302,18 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
         v34 = (struct tagWND *)*v19;
         if ( IsEnabledDeviceUsageNoInline )
         {
-          ResizeLayoutSynchronizationType = GetResizeLayoutSynchronizationType((__int64)v34);
+          LODWORD(v36) = GetResizeLayoutSynchronizationType((__int64)v34);
+          v99 = v36;
         }
         else
         {
           v98 = DoesRequireResizeLayoutSynchronization(v34);
-          ResizeLayoutSynchronizationType = v98 != 0;
+          v36 = v98 != 0;
+          v99 = v98 != 0;
         }
-        v99 = ResizeLayoutSynchronizationType;
         v37 = *(Gre::Base **)*v19;
         v38 = W32GetUserSessionState(*v19, v35);
-        v39 = GreWindowResizeStarted(
-                *(_QWORD *)(*(_QWORD *)(v38 + 58104) + 40LL),
-                v37,
-                ResizeLayoutSynchronizationType,
-                &v96,
-                &v101.left);
+        v39 = GreWindowResizeStarted(*(_QWORD *)(*(_QWORD *)(v38 + 58104) + 40LL), v37, v36, &v96, &v101.left);
         v40 = v96;
         if ( v39 && v96 )
         {
@@ -326,12 +323,12 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
       }
       if ( (unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline() )
       {
-        xxxMoveSizeSetWindowPos(this, &v106);
+        xxxMoveSizeSetWindowPos(this, &v107);
       }
       else
       {
-        v106 = (struct tagRECT)v22;
-        xxxMoveSizeSetWindowPosOld(this, &v106);
+        v107 = (struct tagRECT)v22;
+        xxxMoveSizeSetWindowPosOld(this, &v107);
         if ( (*((_DWORD *)this + 50) & 0x200000) != 0 )
         {
           v42 = ValidateHmonitor(*(_QWORD *)(*(_QWORD *)(*v19 + 40) + 256LL));
@@ -354,7 +351,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
           *((_DWORD *)this + 50) &= ~0x200000u;
         }
       }
-      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v41);
+      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&BugCheckParameter3.left, v41);
       if ( *(struct MOVESIZEDATA **)(v20 + 704) != this )
       {
         goto LABEL_84;
@@ -379,9 +376,9 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
         }
       }
       v48 = *(struct tagTHREADINFO ***)(GetDesktopWindow(*v19) + 112);
-      Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v48);
+      Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(&BugCheckParameter3, (__int64)v48);
       xxxUpdateThreadsWindows(v102, v48, v30);
-      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v49);
+      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)&BugCheckParameter3.left, v49);
       if ( v101.left )
       {
         v52 = *(Gre::Base **)*v19;
@@ -391,7 +388,7 @@ void __fastcall xxxDrawDragRectEx(struct MOVESIZEDATA *this, struct tagRECT *a2,
         {
           if ( v40 )
           {
-            v54 = v99 == 0;
+            v54 = !v99;
             goto LABEL_81;
           }
         }
@@ -413,8 +410,8 @@ LABEL_84:
       Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker((ULONG_PTR)BugCheckParameter2, v55);
       goto LABEL_108;
     }
-    v106 = *v11;
-    v56 = (struct _RECTL)*GetPhysicalScreenRect(BugCheckParameter3, v8);
+    v107 = *v11;
+    v56 = (struct _RECTL)*GetPhysicalScreenRect(&BugCheckParameter3, v8);
     v57 = (struct tagTHREADINFO **)((char *)this + 240);
     v101 = v56;
     if ( v9 >= 0 )
@@ -425,22 +422,22 @@ LABEL_84:
     v59 = (struct tagRECT *)*((_QWORD *)this + 2);
     v102 = *v57;
     v60 = *WindowMargins::ReduceRect(
-             (WindowMargins *)BugCheckParameter3,
+             (WindowMargins *)&BugCheckParameter3,
              v59,
-             (const struct tagWND *)&v106,
+             (const struct tagWND *)&v107,
              (const struct tagRECT *)*(unsigned __int16 *)(*((_QWORD *)v102 + 5) + 60LL));
     v61 = *((_QWORD *)this + 2);
-    v106 = v60;
+    v107 = v60;
     LogicalToPhysicalDPIRect(
-      (__int64)&v106,
-      (__int64)&v106,
+      (__int64)&v107,
+      (__int64)&v107,
       *(unsigned int *)(*(_QWORD *)(v61 + 40) + 288LL),
       (__int64)&v102);
     if ( v12 )
     {
       v64 = W32GetUserSessionState(v63, v62);
       v65 = v96;
-      bSetDevDragRect(*(Gre::Base **)(*(_QWORD *)(v64 + 58104) + 40LL), &v106.left, &v101, v96);
+      bSetDevDragRect(*(Gre::Base **)(*(_QWORD *)(v64 + 58104) + 40LL), &v107.left, &v101, v96);
     }
     else
     {
@@ -453,7 +450,7 @@ LABEL_84:
         v66 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v63, v62) + 21040) + 4960LL);
         v67 = **v58;
         v70 = W32GetUserSessionState(v69, v68);
-        bMoveDevPreviewRect(*(Gre::Base **)(*(_QWORD *)(v70 + 58104) + 40LL), (__int64)&v106, v96, v67, v66);
+        bMoveDevPreviewRect(*(Gre::Base **)(*(_QWORD *)(v70 + 58104) + 40LL), (__int64)&v107, v96, v67, v66);
       }
       else
       {
@@ -463,7 +460,7 @@ LABEL_84:
           v73 = 0;
         }
         v74 = W32GetUserSessionState(v72, v71);
-        bMoveDevDragRect(*(Gre::Base **)(*(_QWORD *)(v74 + 58104) + 40LL), &v106.left, &v101, v73);
+        bMoveDevDragRect(*(Gre::Base **)(*(_QWORD *)(v74 + 58104) + 40LL), &v107.left, &v101, v73);
       }
       *v100 = *a2;
       goto LABEL_107;
@@ -484,9 +481,9 @@ LABEL_108:
             (__int64)this + 260,
             *(unsigned int *)(*(_QWORD *)(v85 + 40) + 288LL),
             (__int64)&v102);
-          v87 = v107.left - (_DWORD)v100;
-          v88 = v107.top - HIDWORD(v100);
-          *((_DWORD *)this + 43) = v107.top - HIDWORD(v100);
+          v87 = v108.left - (_DWORD)v100;
+          v88 = v108.top - HIDWORD(v100);
+          *((_DWORD *)this + 43) = v108.top - HIDWORD(v100);
           *((_DWORD *)this + 42) = v87;
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
@@ -526,7 +523,7 @@ LABEL_108:
       v75 = W32GetUserSessionState(v63, v62);
       if ( v9 >= 0 )
       {
-        bSetDevDragRect(*(Gre::Base **)(*(_QWORD *)(v75 + 58104) + 40LL), &v106.left, &v101, v65);
+        bSetDevDragRect(*(Gre::Base **)(*(_QWORD *)(v75 + 58104) + 40LL), &v107.left, &v101, v65);
 LABEL_107:
         v19 = (__int64 *)((char *)this + 16);
         goto LABEL_108;
@@ -535,7 +532,7 @@ LABEL_107:
       v79 = **v58;
       v80 = W32GetUserSessionState(v77, v76);
       v81 = v96;
-      v82 = &v106;
+      v82 = &v107;
     }
     bSetDevPreviewRect(*(HDEV *)(*(_QWORD *)(v80 + 58104) + 40LL), (__int64)v82, v81, v79, v78);
     goto LABEL_107;

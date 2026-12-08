@@ -49,7 +49,7 @@ BOOL NtUserGetClipCursor(LPRECT lpRect)
     HIDWORD(v12) = (v16.top + v16.bottom) / 2;
     CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext();
     v14 = GuessMonitorOverrideForCoordinateConversions(v12, CurrentThreadDpiAwarenessContext, 1);
-    PhysicalToLogicalDPIRect((__int64)lpRect, &v16, CurrentThreadDpiAwarenessContext, &v14);
+    PhysicalToLogicalDPIRect(lpRect, &v16, CurrentThreadDpiAwarenessContext, &v14);
     v4 = 1;
   }
   else

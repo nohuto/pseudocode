@@ -17,7 +17,7 @@ __int64 __fastcall MiDecrementProtoShareCounts(__int64 a1, unsigned __int64 a2)
   unsigned __int8 CurrentIrql; // di
   __int64 v5; // rax
   __int64 result; // rax
-  unsigned int v7; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+50h] [rbp+8h] BYREF
 
   if ( a2 )
   {
@@ -34,7 +34,7 @@ __int64 __fastcall MiDecrementProtoShareCounts(__int64 a1, unsigned __int64 a2)
         LOBYTE(a2) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
       }
-      v7 = 0;
+      v7.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(i + 24), 0x3FuLL) )
       {
         do
@@ -47,7 +47,7 @@ __int64 __fastcall MiDecrementProtoShareCounts(__int64 a1, unsigned __int64 a2)
       {
         MiBadShareCount(i);
       }
-      a2 = 0xC000000000000000uLL;
+      LODWORD(a2) = 0;
       v5 = (*(_QWORD *)(i + 24) & 0x3FFFFFFFFFFFFFFFLL) - 1;
       *(_QWORD *)(i + 24) = v5 ^ (v5 ^ *(_QWORD *)(i + 24)) & 0xC000000000000000uLL;
       if ( !v5 )
@@ -60,8 +60,7 @@ __int64 __fastcall MiDecrementProtoShareCounts(__int64 a1, unsigned __int64 a2)
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(a2) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         result = CurrentIrql;
         __writecr8(CurrentIrql);

@@ -31,8 +31,8 @@ winrt::Windows::Internal::Shell::implementation::WindowTabHost *__fastcall winrt
   int v6; // eax
   _DWORD *v7; // rax
   winrt::Windows::Internal::Shell::implementation::WindowTabHost *v8; // rax
-  winrt::Windows::Internal::Shell::implementation::WindowTabHost *v10; // [rsp+20h] [rbp-49h] BYREF
-  _DWORD *v11; // [rsp+28h] [rbp-41h] BYREF
+  struct IUnknown v10; // [rsp+20h] [rbp-49h] BYREF
+  struct IUnknown v11; // [rsp+28h] [rbp-41h] BYREF
   __int64 v12; // [rsp+30h] [rbp-39h] BYREF
   __int128 v13; // [rsp+38h] [rbp-31h]
   __int64 v14; // [rsp+48h] [rbp-21h]
@@ -94,7 +94,7 @@ winrt::Windows::Internal::Shell::implementation::WindowTabHost *__fastcall winrt
     *((_QWORD *)this + 79));
   std::deque<tagRECT>::deque<tagRECT>((_QWORD *)this + 86);
   v12 = (__int64)this + 728;
-  LODWORD(v10) = 0;
+  LODWORD(v10.lpVtbl) = 0;
   std::_Hash<std::_Umap_traits<winrt::guid,unsigned __int64,std::_Uhash_compare<winrt::guid,std::hash<winrt::guid>,std::equal_to<winrt::guid>>,std::allocator<std::pair<winrt::guid const,unsigned __int64>>,0>>::_Hash<std::_Umap_traits<winrt::guid,unsigned __int64,std::_Uhash_compare<winrt::guid,std::hash<winrt::guid>,std::equal_to<winrt::guid>>,std::allocator<std::pair<winrt::guid const,unsigned __int64>>,0>>(
     (__int64)this + 728,
     &v10);
@@ -154,9 +154,9 @@ winrt::Windows::Internal::Shell::implementation::WindowTabHost *__fastcall winrt
   *((_QWORD *)v7 + 4) = v14;
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *(_QWORD *)v7 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelTabsChangedEventArgs>,_lambda_69f91e77421940a58b7abb1c2dc0e920_>::`vftable';
-  v11 = v7;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 107, (__int64 *)&v11);
-  if ( v11 )
+  v11.lpVtbl = (IUnknownVtbl *)v7;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 107, &v11);
+  if ( v11.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v11);
   }
@@ -171,9 +171,9 @@ winrt::Windows::Internal::Shell::implementation::WindowTabHost *__fastcall winrt
   *((_QWORD *)v8 + 4) = v14;
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *(_QWORD *)v8 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelActiveTabChangedEventArgs>,_lambda_bd0895ad6d8416644174f66c64660633_>::`vftable';
-  v10 = v8;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 108, (__int64 *)&v10);
-  if ( v10 )
+  v10.lpVtbl = (IUnknownVtbl *)v8;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 108, &v10);
+  if ( v10.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v10);
   }

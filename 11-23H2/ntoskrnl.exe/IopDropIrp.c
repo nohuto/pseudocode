@@ -47,7 +47,7 @@ void __fastcall IopDropIrp(PIRP Irp, ULONG_PTR BugCheckParameter2)
   Flags = Irp->Flags;
   if ( (Flags & 0x2000) != 0 )
   {
-    IopDequeueIrpFromFileObject((__int64)Irp, BugCheckParameter2);
+    IopDequeueIrpFromFileObject(Irp, BugCheckParameter2);
     Flags = Irp->Flags;
   }
   if ( BugCheckParameter2 && (Flags & 0x80u) == 0 )

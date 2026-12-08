@@ -28,7 +28,7 @@ __int64 __fastcall VmpAccessFaultBatch(
   _RTL_BALANCED_NODE *v15; // rcx
   _RTL_BALANCED_NODE *v16; // r14
   _RTL_BALANCED_NODE *v18; // rdx
-  _RTL_BALANCED_NODE *v19; // rcx
+  unsigned __int64 v19; // rcx
   __int64 v20; // rcx
 
   LODWORD(v9) = a3;
@@ -83,13 +83,13 @@ LABEL_13:
       {
         do
         {
-          v19 = v18[1].Children[1];
-          if ( (HIBYTE(v19) & 1) != 0 )
+          v19 = (unsigned __int64)v18[1].Children[1];
+          if ( (v19 & 0x100000000000000LL) != 0 )
           {
-            if ( ((unsigned __int64)v19 & 0x200000000000000LL) == 0 )
+            if ( (v19 & 0x200000000000000LL) == 0 )
             {
               v18[1].Children[0] = (_RTL_BALANCED_NODE *)((unsigned __int64)v18[1].Children[0] & ~0x10000000000000uLL);
-              v18[1].Children[1] = (_RTL_BALANCED_NODE *)((unsigned __int64)v19 & 0xFFFFFFFFFFFFFLL);
+              v18[1].Children[1] = (_RTL_BALANCED_NODE *)(v19 & 0xFFFFFFFFFFFFFLL);
               v20 = 2 * v9;
               v9 = (unsigned int)(v9 + 1);
               a2[v20].0 = v18->0;

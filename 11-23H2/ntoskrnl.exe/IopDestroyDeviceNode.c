@@ -18,7 +18,7 @@
 
 void __fastcall IopDestroyDeviceNode(_QWORD *P)
 {
-  __int64 v2; // r8
+  struct _DEVICE_OBJECT *v2; // r8
   void *v3; // rcx
   void *v4; // rcx
   void **v5; // rsi
@@ -54,8 +54,8 @@ void __fastcall IopDestroyDeviceNode(_QWORD *P)
       }
       KeBugCheckEx(0xCAu, 5uLL, P[4], P[90], 0x11uLL);
     }
-    v2 = P[4];
-    if ( (*(_DWORD *)(v2 + 48) & 0x1000) != 0 && P[2] )
+    v2 = (struct _DEVICE_OBJECT *)P[4];
+    if ( (v2->Flags & 0x1000) != 0 && P[2] )
     {
       v10 = (unsigned __int16 *)(P + 5);
       IoAddTriageDumpDataBlock((__int64)P, (PVOID)0x388);
@@ -79,7 +79,7 @@ void __fastcall IopDestroyDeviceNode(_QWORD *P)
     }
     if ( (*((_DWORD *)P + 99) & 0x20000) != 0 )
     {
-      IopLegacyResourceAllocation(-1, (_DWORD)PnpDriverObject, v2, 0, 0LL);
+      IopLegacyResourceAllocation(-1, PnpDriverObject, v2, 0LL, 0LL);
     }
     else
     {
@@ -100,7 +100,7 @@ void __fastcall IopDestroyDeviceNode(_QWORD *P)
         ExFreePoolWithTag(v4, 0);
       }
       ExReleaseFastMutex(&PiResourceListLock);
-      IopUncacheInterfaceInformation(P[4], 0);
+      IopUncacheInterfaceInformation((PDEVICE_OBJECT)P[4], 0);
       v5 = (void **)(P + 76);
       while ( 1 )
       {

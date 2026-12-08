@@ -40,7 +40,7 @@ __int64 __fastcall CmpDoFileWrite(void *a1, __int64 a2, __int64 a3, unsigned int
   char *v27; // [rsp+60h] [rbp-48h]
   PIO_STATUS_BLOCK IoStatusBlock; // [rsp+68h] [rbp-40h]
   char v30; // [rsp+B8h] [rbp+10h]
-  char v33; // [rsp+D8h] [rbp+30h]
+  char v32; // [rsp+D8h] [rbp+30h]
 
   ByteOffset.QuadPart = 0LL;
   v30 = 0;
@@ -56,7 +56,7 @@ __int64 __fastcall CmpDoFileWrite(void *a1, __int64 a2, __int64 a3, unsigned int
       v25 = CmpSetPriorityThread((ULONG_PTR)KeGetCurrentThread(), 4);
       v30 = 1;
     }
-    v33 = CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), 1);
+    v32 = CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), 1);
     v9 = 0;
     if ( a4 )
     {
@@ -167,7 +167,7 @@ LABEL_18:
       CmpSetIoPriorityThread((__int64)KeGetCurrentThread(), v24);
       CmpSetPriorityThread((ULONG_PTR)KeGetCurrentThread(), v25);
     }
-    CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), v33);
+    CmpSetRespectIoPriorityThread((__int64)KeGetCurrentThread(), v32);
     v19 = 0;
     v20 = (HANDLE *)Pool;
     do

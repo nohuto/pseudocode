@@ -21,7 +21,7 @@ __int64 __fastcall DxgkQueryDmmInterface(DXGADAPTER *this, __int64 a2, const str
 
   if ( !a3 )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2);
     WdLogGlobalForLineNumber = 7201;
   }
   *a3 = 0LL;

@@ -15,7 +15,7 @@ void __fastcall SnapLayoutProvider::Reset(SnapLayoutProvider *this)
 {
   __int64 v2; // rcx
   __int64 (__fastcall ***v3)(_QWORD, __int64); // rdx
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v4; // [rsp+30h] [rbp+8h] BYREF
 
   *((_DWORD *)this + 6) = 0;
   wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)this + 4);

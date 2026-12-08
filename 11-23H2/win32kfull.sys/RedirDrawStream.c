@@ -118,7 +118,7 @@ __int64 __fastcall RedirDrawStream(
       }
     }
   }
-  v21 = EngDrawStream(a1, (__int64)a2, (__int64)a3, (__int64)a4, (int)a5, (int *)a6, a7, a8, v13);
+  v21 = EngDrawStream(a1, (__int64)a2, (__int64)a3, (__int64)a4, (int)a5, a6, a7, a8, v13);
   if ( v24 )
   {
     bMakeOpaque(v24);

@@ -25,7 +25,7 @@ __int64 __fastcall ChangeToken(HANDLE TokenHandle, struct _SID_AND_ATTRIBUTES *a
   BOOL v16; // eax
   DWORD v17; // eax
   unsigned __int16 v18; // dx
-  CMachine *v19; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v19; // rcx
   NTSTATUS v20; // r9d
   HANDLE v21; // rax
   HANDLE v22; // rax
@@ -79,16 +79,12 @@ __int64 __fastcall ChangeToken(HANDLE TokenHandle, struct _SID_AND_ATTRIBUTES *a
   v9 = (unsigned int *)Src;
   if ( !TokenInformationWithAlloc )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       LastError = GetLastError();
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x10u,
-        (__int64)&WPP_8be5cbcfd434398dac5215b396888e3e_Traceguids,
-        LastError);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_8be5cbcfd434398dac5215b396888e3e_Traceguids, LastError);
     }
     goto LABEL_72;
   }
@@ -98,16 +94,12 @@ __int64 __fastcall ChangeToken(HANDLE TokenHandle, struct _SID_AND_ATTRIBUTES *a
   TokenGroups = v13;
   if ( !v13 )
   {
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v15 = GetLastError();
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x11u,
-        (__int64)&WPP_8be5cbcfd434398dac5215b396888e3e_Traceguids,
-        v15);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_8be5cbcfd434398dac5215b396888e3e_Traceguids, v15);
     }
     goto LABEL_68;
   }
@@ -119,9 +111,9 @@ __int64 __fastcall ChangeToken(HANDLE TokenHandle, struct _SID_AND_ATTRIBUTES *a
   TokenDefaultDacl = v40;
   if ( !v16 )
   {
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_67;
     }
@@ -131,9 +123,9 @@ __int64 __fastcall ChangeToken(HANDLE TokenHandle, struct _SID_AND_ATTRIBUTES *a
   }
   if ( !GetTokenInformationWithAlloc(TokenHandle, TokenUser, (void **)&TokenUser, &Size) )
   {
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_67;
     }
@@ -143,9 +135,9 @@ __int64 __fastcall ChangeToken(HANDLE TokenHandle, struct _SID_AND_ATTRIBUTES *a
   }
   if ( !GetTokenInformationWithAlloc(TokenHandle, TokenPrivileges, (void **)&TokenPrivileges, &Size) )
   {
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_67;
     }
@@ -155,9 +147,9 @@ __int64 __fastcall ChangeToken(HANDLE TokenHandle, struct _SID_AND_ATTRIBUTES *a
   }
   if ( !GetTokenInformationWithAlloc(TokenHandle, TokenPrimaryGroup, (void **)&TokenPrimaryGroup, &Size) )
   {
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_67;
     }
@@ -167,9 +159,9 @@ __int64 __fastcall ChangeToken(HANDLE TokenHandle, struct _SID_AND_ATTRIBUTES *a
   }
   if ( !GetTokenInformation(TokenHandle, TokenStatistics, &TokenInformation, 0x38u, &Size) )
   {
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_67;
     }
@@ -179,9 +171,9 @@ __int64 __fastcall ChangeToken(HANDLE TokenHandle, struct _SID_AND_ATTRIBUTES *a
   }
   if ( !GetTokenInformation(TokenHandle, TokenSource, &TokenSource, 0x10u, &Size) )
   {
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_67;
     }
@@ -191,7 +183,7 @@ LABEL_16:
     v19 = WPP_GLOBAL_Control;
     v20 = v17;
 LABEL_17:
-    WPP_SF_d(*((_QWORD *)v19 + 2), v18, (__int64)&WPP_8be5cbcfd434398dac5215b396888e3e_Traceguids, v20);
+    WPP_SF_d(v19->Logger, v18, (__int64)&WPP_8be5cbcfd434398dac5215b396888e3e_Traceguids, v20);
     goto LABEL_67;
   }
   memset(&ObjectAttributes.RootDirectory, 0, 20);
@@ -204,9 +196,9 @@ LABEL_17:
   if ( v20 < 0 )
   {
     v19 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_67;
     }
@@ -230,9 +222,9 @@ LABEL_17:
   if ( v20 < 0 )
   {
     v19 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_67;
     }
@@ -243,9 +235,9 @@ LABEL_17:
   if ( v20 < 0 )
   {
     v19 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+      || WPP_GLOBAL_Control->Level < 2u )
     {
       goto LABEL_67;
     }
@@ -259,18 +251,18 @@ LABEL_17:
     TokenHandlea = 0LL;
     v7 = 1;
     *a3 = v21;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+      && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Cu, (__int64)&WPP_8be5cbcfd434398dac5215b396888e3e_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Cu, (__int64)&WPP_8be5cbcfd434398dac5215b396888e3e_Traceguids);
     }
     goto LABEL_67;
   }
   v19 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     v18 = 27;
     goto LABEL_17;

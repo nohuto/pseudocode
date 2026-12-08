@@ -20,9 +20,9 @@ __int64 __fastcall CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::
   __int64 v4; // rsi
   __int64 *v5; // r15
   __int64 *DebugInfo; // r14
-  __int64 *v7; // rdi
+  _QWORD *v7; // rdi
   __int64 *v8; // r14
-  __int64 *i; // r15
+  struct IAudioEndpointVolumeCallback **i; // r15
   void (__fastcall *v11)(_QWORD, LPCRITICAL_SECTION *); // rbx
   __int64 *j; // rbx
   __int128 v13; // [rsp+20h] [rbp-48h] BYREF
@@ -36,7 +36,7 @@ __int64 __fastcall CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::
   v15 = lpCriticalSection;
   if ( &v13 == (__int128 *)&lpCriticalSection[1] )
   {
-    v7 = (__int64 *)*((_QWORD *)&v13 + 1);
+    v7 = (_QWORD *)*((_QWORD *)&v13 + 1);
   }
   else
   {
@@ -73,7 +73,7 @@ __int64 __fastcall CLockedList<ATL::CComPtr<IAudioEndpointVolumeCallback>,1,0>::
     LeaveCriticalSection(lpCriticalSection);
   }
   v8 = (__int64 *)v13;
-  for ( i = (__int64 *)v13; i != v7; i += 2 )
+  for ( i = (struct IAudioEndpointVolumeCallback **)v13; i != v7; i += 2 )
   {
     v11 = **a2;
     ATL::CComPtrBase<IAudioEndpointVolumeCallback>::CComPtrBase<IAudioEndpointVolumeCallback>(&v15, *i);

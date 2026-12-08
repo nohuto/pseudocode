@@ -23,14 +23,14 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                 a1,
-                a2,
+                (struct _GUID *)a2,
                 a3);
   if ( CanCastTo == -2147467262 )
   {
     CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(a1 + 104), v5, v6);
     if ( CanCastTo == v8 )
     {
-      IsEqualGUID = InlineIsEqualGUID(a2, &GUID_7ccad97f_82ef_4058_b847_a0c5b8a300f6);
+      IsEqualGUID = InlineIsEqualGUID((GUID *)a2, &GUID_7ccad97f_82ef_4058_b847_a0c5b8a300f6);
       CanCastTo = 0;
       if ( IsEqualGUID )
       {

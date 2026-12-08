@@ -30,7 +30,7 @@ __int64 __fastcall CActivationErrorPopup::_GetErrorMessage(__int64 a1, LPVOID *a
     {
       v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
              (__int64)a2,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              13643LL);
       if ( v5 < 0 )
       {
@@ -42,7 +42,7 @@ __int64 __fastcall CActivationErrorPopup::_GetErrorMessage(__int64 a1, LPVOID *a
     {
       v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
              (__int64)a2,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              v4);
       if ( v5 < 0 )
       {
@@ -64,7 +64,7 @@ LABEL_7:
     {
       v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
              (__int64)a2,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              v8,
              *(unsigned int *)(a1 + 116));
       if ( v5 < 0 )
@@ -78,7 +78,12 @@ LABEL_7:
       v11 = 0LL;
       v10 = 0;
       v5 = -2147467259;
-      if ( !Windows::Internal::ResourceString::FindAndSize(&_ImageBase, v8, v8, (const unsigned __int16 **)&v11, &v10)
+      if ( !Windows::Internal::ResourceString::FindAndSize(
+              (HINSTANCE)&_ImageBase,
+              v8,
+              v8,
+              (const unsigned __int16 **)&v11,
+              &v10)
         || (v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                    a2,
                    (__int64)v11,

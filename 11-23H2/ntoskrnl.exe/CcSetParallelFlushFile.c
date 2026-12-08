@@ -32,7 +32,7 @@ void __stdcall CcSetParallelFlushFile(PFILE_OBJECT FileObject, BOOLEAN EnablePar
   {
     *((_DWORD *)SharedCacheMap + 38) &= ~0x40000u;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

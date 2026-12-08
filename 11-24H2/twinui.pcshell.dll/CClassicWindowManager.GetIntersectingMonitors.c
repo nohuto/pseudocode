@@ -29,11 +29,11 @@ __int64 __fastcall CClassicWindowManager::GetIntersectingMonitors(__int64 a1, HW
   __int64 v7; // rdi
   DWORD CurrentThreadId; // ebx
   HRESULT ApartmentType; // r14d
-  __int64 (__fastcall *v10)(__int64, __int64, _QWORD *); // rdx
+  __int64 (__fastcall *v10)(__int64, GUID *, _QWORD *); // rdx
   int v11; // edi
   unsigned __int64 v12; // rdi
   _QWORD **v13; // rbx
-  __int64 (__fastcall *v14)(__int64, __int64, APTTYPEQUALIFIER *); // rax
+  __int64 (__fastcall *v14)(__int64, GUID *, APTTYPEQUALIFIER *); // rax
   int Interface; // eax
   bool (__fastcall *v16)(HWND *, HWND); // rax
   bool IsEqualByHWND; // al
@@ -101,8 +101,8 @@ __int64 __fastcall CClassicWindowManager::GetIntersectingMonitors(__int64 a1, HW
   CClassicWindow *v80; // rcx
   CClassicWindow **v81; // rax
   CClassicWindow *v82; // rdi
-  __int64 (__fastcall ***v83)(__int64, __int64, CClassicWindow **); // rcx
-  __int64 (__fastcall *v84)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v83)(__int64, GUID *, CClassicWindow **); // rcx
+  __int64 (__fastcall *v84)(__int64, GUID *, CClassicWindow **); // rax
   int v85; // eax
   CClassicWindow **v86; // rax
   CClassicWindow *v87; // rbx
@@ -210,22 +210,22 @@ LABEL_16:
       v100 = v13;
       if ( v13 )
       {
-        ((void (__fastcall *)(_QWORD **, __int64 (__fastcall *)(__int64, __int64, _QWORD *)))(*v13)[1])(
+        ((void (__fastcall *)(_QWORD **, __int64 (__fastcall *)(__int64, GUID *, _QWORD *)))(*v13)[1])(
           v13,
           Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface);
       }
       *(_QWORD *)pAptQualifier = 0LL;
-      v14 = (__int64 (__fastcall *)(__int64, __int64, APTTYPEQUALIFIER *))**v13;
+      v14 = (__int64 (__fastcall *)(__int64, GUID *, APTTYPEQUALIFIER *))**v13;
       if ( (char *)v14 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface )
       {
         Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
                       (__int64)v13,
-                      (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+                      &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
                       pAptQualifier);
       }
       else
       {
-        Interface = v14((__int64)v13, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, pAptQualifier);
+        Interface = v14((__int64)v13, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, pAptQualifier);
       }
       if ( Interface >= 0
         && ((v16 = *(bool (__fastcall **)(HWND *, HWND))(**(_QWORD **)pAptQualifier + 192LL),
@@ -263,18 +263,18 @@ LABEL_34:
     LODWORD(pAptType) = v11;
     if ( v11 >= 0 )
     {
-      v83 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(v4[15] + 8 * v5);
+      v83 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(v4[15] + 8 * v5);
       v84 = **v83;
       if ( (char *)v84 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface )
       {
         v85 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
                 (__int64)v83,
-                (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+                &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
                 &v92);
       }
       else
       {
-        v85 = v84((__int64)v83, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v92);
+        v85 = v84((__int64)v83, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v92);
       }
       v11 = v85;
       LODWORD(pAptType) = v85;
@@ -307,7 +307,7 @@ LABEL_34:
     p_pv = &pv;
     if ( v92 )
     {
-      (*(void (__fastcall **)(CClassicWindow *, __int64 (__fastcall *)(__int64, __int64, _QWORD *)))(*(_QWORD *)v92 + 8LL))(
+      (*(void (__fastcall **)(CClassicWindow *, __int64 (__fastcall *)(__int64, GUID *, _QWORD *)))(*(_QWORD *)v92 + 8LL))(
         v92,
         v10);
     }
@@ -318,7 +318,7 @@ LABEL_34:
     }
     else
     {
-      Owner = (CClassicWindow **)((__int64 (__fastcall *)(CClassicWindow *, __int64 (__fastcall *)(__int64, __int64, _QWORD *)))v24)(
+      Owner = (CClassicWindow **)((__int64 (__fastcall *)(CClassicWindow *, __int64 (__fastcall *)(__int64, GUID *, _QWORD *)))v24)(
                                    v23,
                                    v10);
     }

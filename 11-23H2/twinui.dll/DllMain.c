@@ -28,7 +28,7 @@ BOOL __stdcall DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
     {
       WPP_INIT_CONTROL_ARRAY();
       WPP_INIT_GUID_ARRAY();
-      WPP_GLOBAL_Control = &WPP_MAIN_CB;
+      WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_MAIN_CB;
       WppInitUm();
       McGenEventRegister_EventRegister(
         &MICROSOFT_TWINUI_PUBLISHER,

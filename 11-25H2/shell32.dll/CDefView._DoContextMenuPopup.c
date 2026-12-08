@@ -119,8 +119,8 @@ __int64 __fastcall CDefView::_DoContextMenuPopup(
   __int64 v46; // rdx
   char v47; // al
   __int64 v48; // rbx
-  __int64 v49; // rcx
-  void (__fastcall ***v50)(_QWORD, GUID *, __int64 *); // r9
+  struct IUnknownVtbl *lpVtbl; // rcx
+  void (__fastcall ***v50)(_QWORD, GUID *, IUnknown *); // r9
   unsigned int v51; // r12d
   char v52; // al
   HMENU v53; // rbx
@@ -143,7 +143,7 @@ __int64 __fastcall CDefView::_DoContextMenuPopup(
   __int64 v71; // [rsp+60h] [rbp-A8h]
   IUnknown *v72[4]; // [rsp+68h] [rbp-A0h] BYREF
   IUnknown *punk; // [rsp+88h] [rbp-80h] BYREF
-  __int64 v74; // [rsp+90h] [rbp-78h] BYREF
+  IUnknown v74; // [rsp+90h] [rbp-78h] BYREF
   struct IDataObject *v75[2]; // [rsp+98h] [rbp-70h] BYREF
   __int128 ppv; // [rsp+A8h] [rbp-60h] BYREF
   MENUITEMINFOW mii; // [rsp+B8h] [rbp-50h] BYREF
@@ -353,7 +353,7 @@ __int64 __fastcall CDefView::_DoContextMenuPopup(
       }
       else
       {
-        CLSID = GetCLSID((__int64)v83, (__int64 *)v81);
+        CLSID = GetCLSID((__int64)v83, (struct IShellItem *)v81);
         v34 = *(_EVENT_DATA_DESCRIPTOR *)CLSID;
         v32 = *(_DWORD *)(CLSID + 16);
       }
@@ -430,22 +430,22 @@ LABEL_62:
           }
           if ( v28 >= 0 )
           {
-            v49 = 0LL;
-            v74 = 0LL;
-            v50 = *(void (__fastcall ****)(_QWORD, GUID *, __int64 *))(a1 + 640);
+            lpVtbl = 0LL;
+            v74.lpVtbl = 0LL;
+            v50 = *(void (__fastcall ****)(_QWORD, GUID *, IUnknown *))(a1 + 640);
             if ( v50 )
             {
               (**v50)(*(_QWORD *)(a1 + 640), &GUID_10339516_2894_11d2_9039_00c04f8eeb3e, &v74);
-              v49 = v74;
+              lpVtbl = v74.lpVtbl;
             }
             v51 = 0;
             if ( *(_QWORD *)(a1 + 648) && (v40 & 0x80u) != 0 )
             {
               v52 = 0;
               v79 = 0;
-              if ( v49 )
+              if ( lpVtbl )
               {
-                (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v49 + 64LL))(v49, &v79);
+                (*((void (__fastcall **)(struct IUnknownVtbl *, int *))lpVtbl->QueryInterface + 8))(lpVtbl, &v79);
                 v52 = v79;
               }
               if ( (v52 & 8) == 0 )
@@ -453,9 +453,10 @@ LABEL_62:
                 v53 = SHLoadPopupMenu(g_hinst, 0x104u);
                 if ( v53 )
                 {
-                  if ( v74
-                    && !(*(unsigned int (__fastcall **)(__int64, __int64, _BYTE *, __int64))(*(_QWORD *)v74 + 56LL))(
-                          v74,
+                  if ( v74.lpVtbl
+                    && !(*((unsigned int (__fastcall **)(struct IUnknownVtbl *, __int64, _BYTE *, __int64))v74.lpVtbl->QueryInterface
+                         + 7))(
+                          v74.lpVtbl,
                           a1,
                           v93,
                           260LL) )
@@ -504,14 +505,17 @@ LABEL_62:
                 }
               }
               _SHPrettyMenu(PopupMenu);
-              if ( v74 )
+              if ( v74.lpVtbl )
               {
-                (*(void (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v74 + 48LL))(v74, a1, 2LL);
+                (*((void (__fastcall **)(struct IUnknownVtbl *, __int64, __int64))v74.lpVtbl->QueryInterface + 6))(
+                  v74.lpVtbl,
+                  a1,
+                  2LL);
               }
               IUnknown_SetSite(*(IUnknown **)(a1 + 656), 0LL);
-              SafeRelease<IViewSettings>((__int64 *)(a1 + 656));
+              SafeRelease<IViewSettings>((IUnknown *)(a1 + 656));
               IUnknown_SetSite(*(IUnknown **)(a1 + 664), 0LL);
-              SafeRelease<IViewSettings>((__int64 *)(a1 + 664));
+              SafeRelease<IViewSettings>((IUnknown *)(a1 + 664));
               v55 = punk;
               *(_QWORD *)(a1 + 664) = punk;
               ((void (__fastcall *)(IUnknown *))v55->lpVtbl->AddRef)(v55);

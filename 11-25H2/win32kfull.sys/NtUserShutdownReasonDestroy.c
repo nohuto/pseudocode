@@ -26,7 +26,7 @@ BOOL NtUserShutdownReasonDestroy(HWND WindowHandle)
   v6 = v2;
   if ( v2 )
   {
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v4);
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
     v8 = CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {

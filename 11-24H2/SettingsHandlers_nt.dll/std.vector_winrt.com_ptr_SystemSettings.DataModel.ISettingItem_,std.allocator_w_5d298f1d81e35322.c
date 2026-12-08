@@ -11,11 +11,11 @@ __int64 __fastcall std::vector<winrt::com_ptr<SystemSettings::DataModel::ISettin
         __int64 a1,
         __int64 *a2)
 {
-  __int64 *v3; // rcx
+  RTL_SRWLOCK *v3; // rcx
   __int64 result; // rax
 
-  v3 = *(__int64 **)(a1 + 8);
-  *v3 = *a2;
+  v3 = *(RTL_SRWLOCK **)(a1 + 8);
+  v3->Ptr = (PVOID)*a2;
   Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(v3);
   result = *(_QWORD *)(a1 + 8);
   *(_QWORD *)(a1 + 8) = result + 8;

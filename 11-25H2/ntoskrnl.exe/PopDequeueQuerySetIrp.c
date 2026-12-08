@@ -18,7 +18,7 @@
  *     PopEnableIrpWatchdog
  */
 
-void __fastcall PopDequeueQuerySetIrp(__int64 a1)
+void __fastcall PopDequeueQuerySetIrp(IRP *a1)
 {
   __int64 v2; // rsi
   __int64 v3; // rax
@@ -51,11 +51,11 @@ void __fastcall PopDequeueQuerySetIrp(__int64 a1)
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
-  PopDiagTraceIrpFinish(a1);
-  PopCompleteIrpWatchdog(a1);
+  PopDiagTraceIrpFinish((__int64)a1);
+  PopCompleteIrpWatchdog((__int64)a1);
   v29 = &v28;
   v28 = (__int64 *)&v28;
-  v2 = *(_QWORD *)(a1 + 72LL * *(char *)(a1 + 66) + 200);
+  v2 = *((_QWORD *)&a1->Tail.CompletionKey + 9 * a1->StackCount + 10);
   v3 = *(_QWORD *)(v2 + 24);
   if ( v3 )
   {
@@ -83,7 +83,7 @@ void __fastcall PopDequeueQuerySetIrp(__int64 a1)
     v6 = 280LL;
   }
   *(_QWORD *)(v6 + v4) = 0LL;
-  if ( a1 == PopInrushIrp )
+  if ( a1 == (IRP *)PopInrushIrp )
   {
     PopInrushIrp = 0LL;
     for ( i = (__int64 *)PopInrushIrpList; ; i = (__int64 *)*i )
@@ -190,8 +190,8 @@ LABEL_8:
     v18[1] = (__int64)&v28;
     v19 = (IRP *)(v7 - 15);
     DeviceObject = v19->Tail.Overlay.CurrentStackLocation[-1].DeviceObject;
-    PopDiagTraceIrpStart((__int64)&v28, (__int64)v19);
-    PopEnableIrpWatchdog((__int64)v19);
+    PopDiagTraceIrpStart((__int64)&v28, v19);
+    PopEnableIrpWatchdog(v19);
     IofCallDriver(DeviceObject, v19);
   }
   if ( *(_BYTE *)(v2 + 184) == 2 && *(_DWORD *)(v2 + 188) == 1 )

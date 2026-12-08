@@ -21,7 +21,7 @@
 
 __int64 __fastcall xxxDwmProcessStartup(void *a1, __int64 a2)
 {
-  bool v2; // r12
+  _BOOL8 v2; // r12
   void *v3; // r15
   __int64 v4; // rdx
   __int64 v5; // rcx
@@ -82,7 +82,7 @@ __int64 __fastcall xxxDwmProcessStartup(void *a1, __int64 a2)
   int v62; // [rsp+C0h] [rbp+18h]
   _QWORD *v63; // [rsp+C8h] [rbp+20h]
 
-  v2 = 0;
+  LOBYTE(v2) = 0;
   v59 = 0LL;
   v3 = 0LL;
   v8 = (void **)(W32GetUserSessionState(a1, a2) + 58040);
@@ -128,7 +128,7 @@ __int64 __fastcall xxxDwmProcessStartup(void *a1, __int64 a2)
 LABEL_12:
         v22 = 0;
       }
-      v2 = v9 >= 0;
+      LOBYTE(v2) = v9 >= 0;
       if ( v22 )
       {
         v23 = *(__int64 **)(UserSessionState + 20896);
@@ -150,7 +150,7 @@ LABEL_12:
         }
         DestroyDeferredUnlockObjectAssignmentList(v63 + 2616);
         DestroyDeferredUnlockObjectAssignmentList(v63 + 2614);
-        v2 = v9 >= 0;
+        LOBYTE(v2) = v9 >= 0;
       }
     }
   }

@@ -75,7 +75,7 @@ __int64 __fastcall PnpGetDeviceInstanceCsConfigFlags(unsigned __int16 *a1, __int
   }
 LABEL_12:
   v9 = CmOpenDeviceRegKey(*(_QWORD **)&PiPnpRtlCtx, v6, 528, 0, 131097, 0, (__int64)&Handle, 0LL);
-  PnpUnicodeStringToWstrFree(v6, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v6, (PUNICODE_STRING)a1);
   if ( v9 < 0 )
   {
     return (unsigned int)v9;

@@ -21,7 +21,7 @@ __int64 __fastcall CConnectedSearchShellService::GetCachedUrl(
   if ( *((_QWORD *)this + 77) )
   {
     v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-           (__int64 *)this + 77,
+           (RTL_SRWLOCK *)this + 77,
            a2);
   }
   Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v6);

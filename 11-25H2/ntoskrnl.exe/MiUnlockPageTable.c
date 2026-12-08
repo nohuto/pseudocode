@@ -144,7 +144,7 @@ char __fastcall MiUnlockPageTable(__int64 a1, unsigned __int64 a2)
 {
   signed __int64 v3; // rax
   unsigned __int64 v4; // rcx
-  __int64 v5; // rdx
+  unsigned __int64 v5; // rdx
   volatile signed __int32 *v6; // rcx
   struct _KPRCB *CurrentPrcb; // rcx
   char v8; // al
@@ -158,9 +158,8 @@ char __fastcall MiUnlockPageTable(__int64 a1, unsigned __int64 a2)
   struct _KPRCB *v16; // rcx
   _DWORD *SchedulerAssist; // r8
   char v18; // cl
-  __int64 v19; // rdx
-  int v20; // ett
-  signed __int32 v22[8]; // [rsp+0h] [rbp-38h] BYREF
+  int v19; // ett
+  signed __int32 v21[8]; // [rsp+0h] [rbp-38h] BYREF
   __int64 retaddr; // [rsp+38h] [rbp+0h]
 
   if ( a2 == 0xFFFFF6FB7DBEDF68uLL )
@@ -187,7 +186,7 @@ char __fastcall MiUnlockPageTable(__int64 a1, unsigned __int64 a2)
       v9 = 2LL;
     }
     v10 = (volatile signed __int64 **)&CurrentPrcb->SelfmapLockHandle[v9];
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
     {
       LOBYTE(v3) = KiReleaseQueuedSpinLockInstrumented(v10, retaddr);
       return v3;
@@ -208,7 +207,7 @@ char __fastcall MiUnlockPageTable(__int64 a1, unsigned __int64 a2)
     LOBYTE(v3) = v11 ^ _InterlockedExchange64((volatile __int64 *)(v3 + 8), v11);
     if ( (v3 & 4) != 0 )
     {
-      _InterlockedOr(v22, 0);
+      _InterlockedOr(v21, 0);
       v14 = KeDisableInterrupts();
       LOBYTE(v3) = (unsigned __int8)KiHaltOnAddressWakeEntireList(
                                       v15,
@@ -223,15 +222,13 @@ char __fastcall MiUnlockPageTable(__int64 a1, unsigned __int64 a2)
           LODWORD(v3) = *SchedulerAssist;
           do
           {
-            v19 = (unsigned int)v3;
-            LODWORD(v19) = v3 & 0xFFDFFFFF;
-            v20 = v3;
+            v19 = v3;
             LODWORD(v3) = _InterlockedCompareExchange(SchedulerAssist, v3 & 0xFFDFFFFF, v3);
           }
-          while ( v20 != (_DWORD)v3 );
+          while ( v19 != (_DWORD)v3 );
           if ( (v3 & 0x200000) != 0 )
           {
-            LOBYTE(v3) = KiRemoveSystemWorkPriorityKick(v16, v19, SchedulerAssist);
+            KiRemoveSystemWorkPriorityKick((__int64)v16);
           }
         }
         _enable();
@@ -262,7 +259,7 @@ char __fastcall MiUnlockPageTable(__int64 a1, unsigned __int64 a2)
     v6 = (volatile signed __int32 *)(v4 + 4 * v5);
     if ( (v3 & 0x3FFFFFFF) != 0 )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || (LOBYTE(v3) = PopHibernateInProgress, PopHibernateInProgress) )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || (LOBYTE(v3) = PopHibernateInProgress, PopHibernateInProgress) )
       {
         _InterlockedAnd(v6, 0xBFFFFFFF);
         _InterlockedDecrement(v6);
@@ -278,7 +275,7 @@ char __fastcall MiUnlockPageTable(__int64 a1, unsigned __int64 a2)
       {
         KeBugCheckEx(0x10u, (ULONG_PTR)v6, 0x100uLL, 0LL, 0LL);
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || (LOBYTE(v3) = PopHibernateInProgress, PopHibernateInProgress) )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || (LOBYTE(v3) = PopHibernateInProgress, PopHibernateInProgress) )
       {
         *v6 = 0;
       }

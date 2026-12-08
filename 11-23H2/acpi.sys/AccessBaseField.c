@@ -84,7 +84,7 @@ __int64 __fastcall AccessBaseField(__int64 a1, __int64 a2, unsigned int *a3, uns
             _m_prefetchw(&gDebugger);
             v24 = _InterlockedAnd(&gDebugger, 0xFFFFFFEF);
           }
-          v25 = (*(__int64 (__fastcall **)(_QWORD, __int64, unsigned __int64, _QWORD, unsigned int *, _QWORD, __int64 (__fastcall *)(), __int64))(RSAccess + 16))(
+          v25 = (*(__int64 (__fastcall **)(_QWORD, __int64, unsigned __int64, _QWORD, unsigned int *, _QWORD, __int64 (__fastcall *)(__int64), __int64))(RSAccess + 16))(
                   0LL,
                   a2 + 120,
                   v12,

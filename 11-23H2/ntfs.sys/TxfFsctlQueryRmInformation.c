@@ -15,7 +15,7 @@
  *     TxfReadRmRootFlags
  */
 
-__int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned int a3, _DWORD *a4, _DWORD *a5)
+__int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned int a3, _IRP *a4, _DWORD *a5)
 {
   unsigned __int64 v6; // rsi
   _DWORD *v9; // r12
@@ -45,7 +45,7 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
   unsigned int v33; // esi
   unsigned int *v34; // r12
   unsigned int v35; // ecx
-  void *v36; // rdi
+  _LIST_ENTRY **p_Blink; // rdi
   unsigned __int64 v37; // rbx
   unsigned int v38; // r8d
   unsigned int v39; // r8d
@@ -108,29 +108,29 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
         {
           if ( v13 == 1 )
           {
-            a4[19] = 3;
+            HIDWORD(a4->IoRingContext) = 3;
           }
         }
         else
         {
-          a4[19] = 2;
+          HIDWORD(a4->IoRingContext) = 2;
         }
       }
       else
       {
-        a4[19] = 1;
+        HIDWORD(a4->IoRingContext) = 1;
       }
     }
     else
     {
-      a4[19] = 0;
+      HIDWORD(a4->IoRingContext) = 0;
     }
     NtfsAcquireSharedVcbMounted((_LIST_ENTRY *)a1, *(_QWORD *)(a2 + 96));
     NtfsAcquireSharedFcb(a1, a2, 0LL, 0);
     TxfReadRmRootFlags((_LIST_ENTRY *)a1, a2, &v53);
     NtfsReleaseFcbEx(a1, a2, 0);
     NtfsReleaseVcb(a1, *(_QWORD *)(a2 + 96));
-    v14 = a4[17];
+    v14 = *(_DWORD *)&a4->Cancel;
     if ( (v53 & 0x200000) != 0 )
     {
       v15 = v14 | 0x4000;
@@ -139,7 +139,7 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
     {
       v15 = v14 | 0x8000;
     }
-    a4[17] = v15;
+    *(_DWORD *)&a4->Cancel = v15;
     if ( (*(_DWORD *)(v10 + 128) & 0x40000) != 0 )
     {
       v16 = v15 | 0x20000;
@@ -148,7 +148,7 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
     {
       v16 = v15 | 0x10000;
     }
-    a4[17] = v16;
+    *(_DWORD *)&a4->Cancel = v16;
     NtfsPurgeFileRecordCache(a1);
     *(_DWORD *)(a1 + 4) |= 0x200u;
     v41 = ClfsFlushBuffers(*(PVOID *)(v10 + 512));
@@ -176,13 +176,13 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
       if ( LogFileInformation >= 0 )
       {
         ExAcquireFastMutex(*(PFAST_MUTEX *)(v10 + 472));
-        *((_QWORD *)a4 + 2) = _InterlockedCompareExchange64(
-                                (volatile signed __int64 *)(v10 + 464),
-                                NtfsLarge0.QuadPart,
-                                NtfsLarge0.QuadPart);
+        *(_QWORD *)&a4->Flags = _InterlockedCompareExchange64(
+                                  (volatile signed __int64 *)(v10 + 464),
+                                  NtfsLarge0.QuadPart,
+                                  NtfsLarge0.QuadPart);
         ExReleaseFastMutex(*(PFAST_MUTEX *)(v10 + 472));
-        *((_QWORD *)a4 + 3) = pinfoBuffer.MinArchiveTailLsn.Internal;
-        *((_QWORD *)a4 + 1) = pinfoBuffer.BaseLsn.Internal;
+        a4->AssociatedIrp.MasterIrp = (_IRP *)pinfoBuffer.MinArchiveTailLsn.Internal;
+        a4->MdlAddress = (PMDL)pinfoBuffer.BaseLsn.Internal;
         if ( v10 == *(_QWORD *)(*(_QWORD *)(v10 + 16) + 6328LL) )
         {
           v17 = 0;
@@ -193,13 +193,13 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
         }
         if ( v17 )
         {
-          *((_WORD *)a4 + 36) = 2;
+          LOWORD(a4->UserIosb) = 2;
         }
         else
         {
-          *((_WORD *)a4 + 36) = 1;
+          LOWORD(a4->UserIosb) = 1;
         }
-        a4[12] = pinfoBuffer.TotalContainers;
+        a4->IoStatus.Status = pinfoBuffer.TotalContainers;
         LODWORD(Size) = 24;
         PoolWithTag = (_CLFS_MGMT_POLICY *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), 0x18uLL, '0ftN');
         P = PoolWithTag;
@@ -230,8 +230,8 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
         {
           if ( Policy == STATUS_LOG_POLICY_NOT_INSTALLED )
           {
-            a4[17] |= 0x80u;
-            a4[13] = 0;
+            *(_DWORD *)&a4->Cancel |= 0x80u;
+            HIDWORD(a4->IoStatus.Pointer) = 0;
             Policy = 0;
             v43 = 0;
           }
@@ -241,12 +241,12 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
           Containers = PoolWithTag->PolicyParameters.MaximumSize.Containers;
           if ( Containers == -1 )
           {
-            a4[17] |= 0x80u;
-            a4[13] = 0;
+            *(_DWORD *)&a4->Cancel |= 0x80u;
+            HIDWORD(a4->IoStatus.Pointer) = 0;
           }
           else
           {
-            a4[13] = Containers;
+            HIDWORD(a4->IoStatus.Pointer) = Containers;
           }
         }
         if ( Policy < 0 )
@@ -286,8 +286,8 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
           {
             if ( v22 == STATUS_LOG_POLICY_NOT_INSTALLED )
             {
-              a4[17] |= 0x100u;
-              a4[14] = 0;
+              *(_DWORD *)&a4->Cancel |= 0x100u;
+              LODWORD(a4->IoStatus.Information) = 0;
               v22 = 0;
               v44 = 0;
             }
@@ -297,12 +297,12 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
             v23 = v21->PolicyParameters.MaximumSize.Containers;
             if ( v23 == -1 )
             {
-              a4[17] |= 0x100u;
-              a4[14] = 0;
+              *(_DWORD *)&a4->Cancel |= 0x100u;
+              LODWORD(a4->IoStatus.Information) = 0;
             }
             else
             {
-              a4[14] = v23;
+              LODWORD(a4->IoStatus.Information) = v23;
             }
           }
           if ( v22 < 0 )
@@ -340,11 +340,11 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
             }
             if ( v25 >= 0 )
             {
-              a4[16] = v24->PolicyParameters.MaximumSize.Containers;
+              *(_DWORD *)&a4->RequestorMode = v24->PolicyParameters.MaximumSize.Containers;
             }
             else if ( v25 == STATUS_LOG_POLICY_NOT_INSTALLED )
             {
-              a4[16] = 0;
+              *(_DWORD *)&a4->RequestorMode = 0;
               v25 = 0;
               v45 = 0;
             }
@@ -366,7 +366,7 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
             {
               ExFreePoolWithTag(v24, 0);
               P = 0LL;
-              *((_QWORD *)a4 + 4) = pinfoBuffer.TotalAvailable / pinfoBuffer.TotalContainers;
+              a4->ThreadListEntry.Flink = (_LIST_ENTRY *)(pinfoBuffer.TotalAvailable / pinfoBuffer.TotalContainers);
               LODWORD(Size) = 24;
               v26 = (_CLFS_MGMT_POLICY *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), 0x18uLL, '0ftN');
               P = v26;
@@ -394,26 +394,26 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
                 v28 = v26->PolicyParameters.MaximumSize.Containers;
                 if ( v28 )
                 {
-                  a4[15] = v28;
-                  v29 = a4[17] | 0x10;
+                  HIDWORD(a4->IoStatus.Information) = v28;
+                  v29 = *(_DWORD *)&a4->Cancel | 0x10;
                 }
                 else
                 {
-                  a4[15] = v26->PolicyParameters.GrowthRate.RelativeGrowthPercentage;
-                  v29 = a4[17] | 0x20;
+                  HIDWORD(a4->IoStatus.Information) = v26->PolicyParameters.GrowthRate.RelativeGrowthPercentage;
+                  v29 = *(_DWORD *)&a4->Cancel | 0x20;
                 }
-                a4[17] = v29;
+                *(_DWORD *)&a4->Cancel = v29;
                 ExFreePoolWithTag(v26, 0);
                 P = 0LL;
-                *((_QWORD *)a4 + 10) = pinfoBuffer.TotalAvailable;
-                *((_QWORD *)a4 + 11) = pinfoBuffer.CurrentAvailable;
-                *(_OWORD *)(a4 + 38) = *(_OWORD *)(v10 + 672);
-                *((_QWORD *)a4 + 12) = (unsigned int)(*(_DWORD *)(v10 + 320) << 12);
-                *((_QWORD *)a4 + 13) = (unsigned int)((*(_DWORD *)(v10 + 320) - *(_DWORD *)(v10 + 300)) << 12);
-                *((_QWORD *)a4 + 14) = *(unsigned int *)(v10 + 236);
-                *((_QWORD *)a4 + 17) = *(_QWORD *)(v10 + 256);
-                *((_QWORD *)a4 + 15) = *(_QWORD *)(v10 + 264);
-                *((_QWORD *)a4 + 16) = *(_QWORD *)(v10 + 272);
+                a4->UserEvent = (PKEVENT)pinfoBuffer.TotalAvailable;
+                a4->Overlay.AllocationSize.QuadPart = pinfoBuffer.CurrentAvailable;
+                *((_OWORD *)&a4->Tail.CompletionKey + 2) = *(_OWORD *)(v10 + 672);
+                a4->Overlay.AsynchronousParameters.UserApcContext = (PVOID)(unsigned int)(*(_DWORD *)(v10 + 320) << 12);
+                a4->CancelRoutine = (PDRIVER_CANCEL)(unsigned int)((*(_DWORD *)(v10 + 320) - *(_DWORD *)(v10 + 300)) << 12);
+                a4->UserBuffer = (PVOID)*(unsigned int *)(v10 + 236);
+                a4->Tail.Overlay.DriverContext[2] = *(PVOID *)(v10 + 256);
+                a4->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink = *(_LIST_ENTRY **)(v10 + 264);
+                a4->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink = *(_LIST_ENTRY **)(v10 + 272);
                 ExAcquireResourceSharedLite(*(PERESOURCE *)(v10 + 160), 1u);
                 v51 = 1;
                 v30 = 0LL;
@@ -431,21 +431,22 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
                 if ( v30 )
                 {
                   v53 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-                  *((_QWORD *)a4 + 18) = (*(_QWORD *)&SharedUserData.SystemTime.LowPart - *(_QWORD *)(v56 + 376))
-                                       / 10000LL;
+                  a4->Tail.Overlay.DriverContext[3] = (PVOID)((*(_QWORD *)&SharedUserData.SystemTime.LowPart
+                                                             - *(_QWORD *)(v56 + 376))
+                                                            / 10000LL);
                 }
                 else
                 {
-                  *((_QWORD *)a4 + 18) = 0LL;
+                  a4->Tail.Overlay.DriverContext[3] = 0LL;
                 }
                 ExReleaseResourceLite(*(PERESOURCE *)(v10 + 160));
                 v51 = 0;
                 KeWaitForSingleObject(*(PVOID *)(v10 + 544), Executive, 0, 0, 0LL);
                 v50 = 1;
-                *((_QWORD *)a4 + 5) = *(_QWORD *)(v10 + 536);
+                a4->ThreadListEntry.Blink = *(_LIST_ENTRY **)(v10 + 536);
                 KeReleaseMutex(*(PRKMUTEX *)(v10 + 544), 0);
                 v50 = 0;
-                *a4 = 176;
+                *(_DWORD *)&a4->Type = 176;
                 v32 = ZwQueryInformationTransactionManager(
                         *(HANDLE *)(v10 + 664),
                         TransactionManagerLogPathInformation,
@@ -465,15 +466,15 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
                          0LL) < 0
                     || (v35 = HIDWORD(Size), v57 < (unsigned __int64)HIDWORD(Size) + 178) )
                   {
-                    a4[42] = 0;
-                    *a4 = HIDWORD(Size) + 178;
+                    *((_DWORD *)&a4->Tail.CompletionKey + 12) = 0;
+                    *(_DWORD *)&a4->Type = HIDWORD(Size) + 178;
                     HIDWORD(Size) = 0;
                     v34 = (unsigned int *)v52;
                   }
                   else
                   {
-                    v36 = a4 + 44;
-                    *a4 = HIDWORD(Size) + 176;
+                    p_Blink = &a4->Tail.Overlay.ListEntry.Blink;
+                    *(_DWORD *)&a4->Type = HIDWORD(Size) + 176;
                     v33 = 0;
                     if ( *v34 < v35 )
                     {
@@ -481,10 +482,10 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
                     }
                     v37 = v35;
                     HIDWORD(Size) = v35;
-                    memmove(v36, v34 + 1, v35);
-                    *((_WORD *)v36 + (v37 >> 1)) = 0;
+                    memmove(p_Blink, v34 + 1, v35);
+                    *((_WORD *)p_Blink + (v37 >> 1)) = 0;
                     HIDWORD(Size) += 2;
-                    a4[42] = 176;
+                    *((_DWORD *)&a4->Tail.CompletionKey + 12) = 176;
                   }
                   ExFreePoolWithTag(v34, 0);
                   v52 = 0LL;

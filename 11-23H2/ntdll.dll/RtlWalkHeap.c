@@ -8,5 +8,5 @@
 
 NTSTATUS RtlWalkHeap(HANDLE HeapHandle, PRTL_HEAP_WALK_ENTRY Entry)
 {
-  return RtlpWalkHeapInternal((__int64)HeapHandle, (__int64)Entry, 1);
+  return RtlpWalkHeapInternal((__int64)HeapHandle, Entry, 1);
 }

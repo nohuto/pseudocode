@@ -42,7 +42,7 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightWallpaperHelper(
   _BYTE v18[64]; // [rsp+68h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
   __int64 *v21; // [rsp+B8h] [rbp+10h] BYREF
-  __int64 *v22; // [rsp+C0h] [rbp+18h] BYREF
+  struct IUnknown v22; // [rsp+C0h] [rbp+18h] BYREF
   void (__fastcall ***v23)(_QWORD, void *, __int64 **); // [rsp+C8h] [rbp+20h] BYREF
 
   v1 = a1;
@@ -72,7 +72,7 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightWallpaperHelper(
         winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
           v15,
           &v22);
-        if ( v22 )
+        if ( v22.lpVtbl )
         {
           v5 = _lambda_95a7ded9384efa6b54b5506927790237_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::UI::Themes::ISystemVisualThemeStatics *)&v22);
           PersonalizeSettingsTelemetry::TraceLoggingInfo("SetSpotlightWallpaperHelper - Undocked imagesCount = %u", v5);
@@ -82,7 +82,7 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightWallpaperHelper(
             v7 = NetworkConnectivityLevel < v5 ? NetworkConnectivityLevel : 0;
             LODWORD(v16) = 0;
             v17 = 0LL;
-            v8 = (*(__int64 (__fastcall **)(__int64 *, _QWORD))(*v22 + 64))(v22, v7);
+            v8 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD))v22.lpVtbl->QueryInterface + 8))(v22.lpVtbl, v7);
             winrt::check_hresult((signed int *)&v21, v8, (unsigned int *)&v16);
             PersonalizeSettingsTelemetry::TraceLoggingInfo(
               "SetSpotlightWallpaperHelper - Undocked SetActiveWallpaperIndex(%u)",
@@ -97,7 +97,7 @@ __int64 __fastcall SystemSettings::Personalization::SetSpotlightWallpaperHelper(
             v9 = (*((__int64 (__fastcall **)(IUnknownVtbl *))v14.lpVtbl->QueryInterface + 10))(v14.lpVtbl);
             winrt::check_hresult((signed int *)&v21, v9, (unsigned int *)&v16);
             winrt::impl::consume_WindowsUdk_UI_Shell_DesktopSpotlight_IDesktopSpotlightExtension<winrt::WindowsUdk::UI::Shell::DesktopSpotlight::IDesktopSpotlightExtension>::RefreshAsync(
-              &v22,
+              (__int64 **)&v22,
               &v21);
             _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v21);
             _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v14);

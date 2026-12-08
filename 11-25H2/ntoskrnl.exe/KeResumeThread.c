@@ -46,6 +46,6 @@ __int64 __fastcall KeResumeThread(__int64 a1, unsigned int a2)
     }
   }
   _InterlockedAnd((volatile signed __int32 *)(a1 + 736), 0xFFFFFF7F);
-  KiExitDispatcher(CurrentPrcb, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 0, CurrentIrql);
   return v7;
 }

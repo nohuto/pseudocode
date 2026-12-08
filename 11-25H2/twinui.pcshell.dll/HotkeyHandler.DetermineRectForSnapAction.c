@@ -257,7 +257,7 @@ LABEL_58:
   }
   if ( a5 == 8 || a5 == 1 || a5 == 2 || a5 == 3 || a5 == 4 || a5 == 5 || (unsigned int)(a5 - 6) <= 1 )
   {
-    *(_OWORD *)a2 = *(_OWORD *)SnapLayoutHelpers::DetermineDefaultSnapRegionRect((__int64)v41, a5, (int *)a6);
+    *(_OWORD *)a2 = *(_OWORD *)SnapLayoutHelpers::DetermineDefaultSnapRegionRect((RECT *)v41, a5, (int *)a6);
     if ( SnapLayoutHelpers::IsSmartFillSettingEnabled(*(SnapLayoutHelpers **)(a1 + 64), v11) )
     {
       RectForRegion = (*(__int64 (__fastcall **)(_QWORD, SnapRectHelpers *, _QWORD *))(**(_QWORD **)(a1 + 32) + 24LL))(

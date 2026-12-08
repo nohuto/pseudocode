@@ -39,7 +39,7 @@ __int64 __fastcall NvmeProcessQueryProtocolSpecificProperty(__int64 a1, _QWORD *
       return 3221225485LL;
     }
   }
-  result = NvmeProtocolSpecificRequestGetData((__int64)a2, 0, &v10, &v9);
+  result = NvmeProtocolSpecificRequestGetData((PIRP)a2, 0, &v10, &v9);
   if ( (int)result < 0 )
   {
     return result;

@@ -33,7 +33,7 @@ void __fastcall CSFToolbar::~CSFToolbar(CSFToolbar *this)
   *((_QWORD *)this + 22) = &CSFToolbar::`vftable'{for `ISFToolbarTasksCallback'};
   v2 = (CSFToolbar *)((char *)this + 184);
   *((_QWORD *)this + 23) = &CSFToolbar::`vftable'{for `CNotifySubclassWndProc'};
-  SafeRelease<IContextMenu>((__int64 *)this + 38);
+  SafeRelease<IContextMenu>((IUnknown *)this + 38);
   SafeRelease<IImageList>((__int64 *)this + 40);
   SafeRelease<IShellTaskScheduler>((__int64 *)this + 28);
   v3 = (CTaskLock *)*((_QWORD *)this + 41);

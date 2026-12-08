@@ -22,11 +22,11 @@
 // Hidden C++ exception states: #wind=8
 void __fastcall CImageWithHistorySetting::UpdateHistory(CImageWithHistorySetting *this)
 {
-  int (__fastcall *v2)(CImageWithHistorySetting *, __int64 *); // rbx
-  __int64 v3; // rbx
+  int (__fastcall *v2)(CImageWithHistorySetting *, RTL_SRWLOCK *); // rbx
+  PVOID Ptr; // rbx
   __int64 v4; // rcx
   unsigned int v5; // r14d
-  __int64 v6; // rbx
+  PVOID v6; // rbx
   int v7; // ebx
   __int64 v8; // rbx
   __int64 (__fastcall *v9)(__int64, HSTRING *); // rdi
@@ -38,10 +38,10 @@ void __fastcall CImageWithHistorySetting::UpdateHistory(CImageWithHistorySetting
   int v15; // edi
   __int64 v16; // rbx
   unsigned int v17; // eax
-  __int64 v18; // rcx
+  volatile signed __int64 *v18; // rcx
   signed __int64 v19; // rax
   signed __int64 v20; // rtt
-  __int64 v21; // rcx
+  PVOID v21; // rcx
   HSTRING string; // [rsp+20h] [rbp-48h] BYREF
   HSTRING v23; // [rsp+28h] [rbp-40h] BYREF
   __int64 (__fastcall ***v24)(_QWORD, GUID *, __int64 *); // [rsp+30h] [rbp-38h] BYREF
@@ -49,24 +49,24 @@ void __fastcall CImageWithHistorySetting::UpdateHistory(CImageWithHistorySetting
   __int64 v26; // [rsp+40h] [rbp-28h] BYREF
   __int64 v27; // [rsp+48h] [rbp-20h] BYREF
   __int64 v28; // [rsp+50h] [rbp-18h] BYREF
-  __int64 v29; // [rsp+58h] [rbp-10h] BYREF
+  RTL_SRWLOCK v29; // [rsp+58h] [rbp-10h] BYREF
   int v30; // [rsp+A0h] [rbp+38h] BYREF
   unsigned int v31; // [rsp+A8h] [rbp+40h] BYREF
   int v32; // [rsp+B0h] [rbp+48h] BYREF
-  __int64 v33; // [rsp+B8h] [rbp+50h] BYREF
+  RTL_SRWLOCK v33; // [rsp+B8h] [rbp+50h] BYREF
 
-  v33 = 0LL;
-  v2 = *(int (__fastcall **)(CImageWithHistorySetting *, __int64 *))(*(_QWORD *)this + 264LL);
+  v33.Ptr = 0LL;
+  v2 = *(int (__fastcall **)(CImageWithHistorySetting *, RTL_SRWLOCK *))(*(_QWORD *)this + 264LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v33);
   if ( v2(this, &v33) < 0 )
   {
     goto LABEL_36;
   }
   v28 = 0LL;
-  v3 = v33;
+  Ptr = v33.Ptr;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
   if ( (int)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::GetAt(
-              v3,
+              (__int64)Ptr,
               0,
               &v28) < 0 )
   {
@@ -84,16 +84,16 @@ void __fastcall CImageWithHistorySetting::UpdateHistory(CImageWithHistorySetting
   }
   v31 = 0;
   Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::get_Size(
-    v33,
+    (__int64)v33.Ptr,
     &v31);
   v5 = 1;
   while ( v5 < v31 )
   {
     v25 = 0LL;
-    v6 = v33;
+    v6 = v33.Ptr;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
     v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::GetAt(
-           v6,
+           (__int64)v6,
            v5,
            (__int64 *)&v25);
     if ( v7 < 0 )
@@ -182,7 +182,7 @@ LABEL_19:
     *((_QWORD *)this + 27),
     &v30);
   Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::get_Size(
-    v33,
+    (__int64)v33.Ptr,
     &v32);
   v14 = (*(__int64 (__fastcall **)(CImageWithHistorySetting *))(*(_QWORD *)this + 272LL))(this);
   v15 = v30;
@@ -199,19 +199,19 @@ LABEL_19:
   if ( v15 != v32 )
   {
 LABEL_25:
-    v18 = v33;
-    if ( *((_QWORD *)this + 27) != v33 )
+    v18 = (volatile signed __int64 *)v33.Ptr;
+    if ( (PVOID)*((_QWORD *)this + 27) != v33.Ptr )
     {
-      v29 = v33;
-      if ( v33 )
+      v29.Ptr = v33.Ptr;
+      if ( v33.Ptr )
       {
-        v19 = *(_QWORD *)(v33 + 80);
+        v19 = *((_QWORD *)v33.Ptr + 10);
         while ( v19 >= 0 )
         {
           if ( (_DWORD)v19 != 0x7FFFFFFF )
           {
             v20 = v19;
-            v19 = _InterlockedCompareExchange64((volatile signed __int64 *)(v18 + 80), v19 + 1, v19);
+            v19 = _InterlockedCompareExchange64(v18 + 10, v19 + 1, v19);
             if ( v20 != v19 )
             {
               continue;
@@ -224,8 +224,8 @@ LABEL_25:
           (volatile int *)((unsigned __int64)v19 >> 63));
       }
 LABEL_33:
-      v21 = v29;
-      v29 = *((_QWORD *)this + 27);
+      v21 = v29.Ptr;
+      v29.Ptr = (PVOID)*((_QWORD *)this + 27);
       *((_QWORD *)this + 27) = v21;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v29);
     }

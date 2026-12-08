@@ -84,7 +84,7 @@ void __fastcall PopApplyLegacyPowerRequestFlags(_BYTE *Object, char a2, char a3)
       PopPowerRequestEvaluatePendingRequestStatus(Object, 0LL);
       PopQueueWorkItem((__int64)&PopPowerRequestUpdateWorkItem, CriticalWorkQueue);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

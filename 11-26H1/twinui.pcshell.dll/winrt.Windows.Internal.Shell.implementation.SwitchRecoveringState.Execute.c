@@ -20,7 +20,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchRecoverin
   __int64 *v4; // rax
   const struct winrt::hstring *v5; // rax
   __int64 v6[3]; // [rsp+20h] [rbp-18h] BYREF
-  volatile signed __int32 *v7; // [rsp+58h] [rbp+20h] BYREF
+  struct IUnknown v7; // [rsp+58h] [rbp+20h] BYREF
 
   if ( a3 != 100 )
   {
@@ -29,13 +29,15 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchRecoverin
       (volatile signed __int32 *)a3,
       0x63u);
   }
-  v4 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(*a2, v6);
+  v4 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
+         (RTL_SRWLOCK *)*a2,
+         v6);
   v5 = (const struct winrt::hstring *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                                         (__int64 **)v4,
                                         &v7);
   winrt::Windows::Internal::Shell::implementation::SwitchConnectStateBase::RecreateDesktopWithViewsAssociation(
     (RTL_SRWLOCK **)(a1 + 8),
     v5);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v7);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v7);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v6);
 }

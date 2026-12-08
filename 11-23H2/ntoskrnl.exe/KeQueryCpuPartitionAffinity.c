@@ -37,7 +37,7 @@ __int64 __fastcall KeQueryCpuPartitionAffinity(__int64 a1, void *a2, unsigned __
   v23[0] = 2097153;
   memset(&v23[1], 0, 0x104uLL);
   v8 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 264));
-  KiCopyAffinityEx((__int64)v23, 0x20u, (unsigned __int16 *)a1);
+  KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v23, 0x20u, (unsigned __int16 *)a1);
   KxReleaseSpinLock((volatile signed __int64 *)(a1 + 264));
   if ( (_DWORD)KiIrqlFlags )
   {

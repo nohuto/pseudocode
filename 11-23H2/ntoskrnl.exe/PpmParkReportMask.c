@@ -16,7 +16,7 @@ char PpmParkReportMask()
   if ( PpmIsParkingEnabled
     && !(unsigned int)KeIsEqualAffinityEx(PpmPerfCoreParkingMask, &PpmPerfReportedCoreParkingMask) )
   {
-    KiCopyAffinityEx((__int64)&PpmPerfReportedCoreParkingMask, word_140C0D6F2, PpmPerfCoreParkingMask);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)&PpmPerfReportedCoreParkingMask, word_140C0D6F2, PpmPerfCoreParkingMask);
     if ( KeGetCurrentPrcb()->PowerState.Hypervisor >= ProcHypervisorPower )
     {
       HvlParkedVirtualProcessors();

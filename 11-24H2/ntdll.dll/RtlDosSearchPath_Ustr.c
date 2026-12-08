@@ -75,7 +75,7 @@ NTSTATUS RtlDosSearchPath_Ustr(
   unsigned __int64 v55; // rcx
   wchar_t *v56; // r8
   __int64 i; // r9
-  unsigned __int16 *p_Length; // rbx
+  UNICODE_STRING *v58; // rbx
   __int64 v59; // r9
   __int64 v60; // r11
   __int16 v61; // r10
@@ -389,7 +389,7 @@ LABEL_24:
         }
       }
       FileNamea.Length = 0;
-      if ( (int)RtlUnicodeStringValidateWorker((__int64)&FileNamea) >= 0 )
+      if ( (int)RtlUnicodeStringValidateWorker(&FileNamea) >= 0 )
       {
         v46 = FileNamea.Buffer;
         v47 = (unsigned __int64)FileNamea.MaximumLength >> 1;
@@ -422,8 +422,8 @@ LABEL_24:
         FileNamea.Buffer[(unsigned __int64)v44 >> 1] = v45;
         FileNamea.Length += 2;
       }
-      if ( (int)RtlUnicodeStringValidateWorker((__int64)&FileNamea) >= 0
-        && (int)RtlUnicodeStringValidateWorker((__int64)FileName) >= 0 )
+      if ( (int)RtlUnicodeStringValidateWorker(&FileNamea) >= 0
+        && (int)RtlUnicodeStringValidateWorker((UNICODE_STRING *)FileName) >= 0 )
       {
         v53 = 0;
         v54 = FileName->Buffer;
@@ -442,14 +442,12 @@ LABEL_24:
         v50 = 2 * (v52 + v53);
         FileNamea.Length = v50;
       }
-      p_Length = &v91->Length;
-      if ( v91
-        && (int)RtlUnicodeStringValidateWorker((__int64)&FileNamea) >= 0
-        && (int)RtlUnicodeStringValidateWorker((__int64)p_Length) >= 0 )
+      v58 = (UNICODE_STRING *)v91;
+      if ( v91 && (int)RtlUnicodeStringValidateWorker(&FileNamea) >= 0 && (int)RtlUnicodeStringValidateWorker(v58) >= 0 )
       {
         v61 = 0;
-        v62 = (wchar_t *)*((_QWORD *)p_Length + 1);
-        v63 = (unsigned __int64)*p_Length >> 1;
+        v62 = v58->Buffer;
+        v63 = (unsigned __int64)v58->Length >> 1;
         v64 = &FileNamea.Buffer[v60];
         for ( j = v59 - v60; j; --j )
         {
@@ -483,7 +481,7 @@ LABEL_104:
                   (unsigned __int16 *)BaseAddress,
                   0LL,
                   0LL,
-                  (__int64)&RelativeName) >= 0 )
+                  &RelativeName) >= 0 )
       {
         v66 = BaseAddress[1];
         if ( RelativeName.RelativeName.Length )

@@ -57,7 +57,7 @@ void __fastcall MiCopyOnWriteCheckConditions(__int64 a1, int a2, __int64 a3)
   {
     if ( a3 )
     {
-      MiReplenishSlabAllocator(a3, 1LL, 0x20000LL);
+      MiReplenishSlabAllocator(a3, 1uLL, 0x20000);
     }
     else
     {

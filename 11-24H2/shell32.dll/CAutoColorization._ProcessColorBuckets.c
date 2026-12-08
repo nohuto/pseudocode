@@ -8,7 +8,7 @@
  *     __security_check_cookie
  */
 
-COLORREF __fastcall CAutoColorization::_ProcessColorBuckets(__int64 a1, _QWORD *a2)
+COLORREF __fastcall CAutoColorization::_ProcessColorBuckets(__int64 a1, _EVENT_DATA_DESCRIPTOR *a2)
 {
   unsigned int v4; // ebx
   unsigned int v5; // edi
@@ -39,11 +39,11 @@ COLORREF __fastcall CAutoColorization::_ProcessColorBuckets(__int64 a1, _QWORD *
   v6 = 0LL;
   do
   {
-    if ( (unsigned __int64)v5 >= a2[1] )
+    if ( (unsigned __int64)v5 >= *(_QWORD *)&a2->Size )
     {
       break;
     }
-    v7 = *(_QWORD *)(v6 + *a2);
+    v7 = *(_QWORD *)(v6 + a2->Ptr);
     v8 = (unsigned __int8)(int)(*(double *)v7 / (double)*(int *)(v7 + 24)) | ((unsigned __int8)(int)(*(double *)(v7 + 16) / (double)*(int *)(v7 + 24)) << 16) | ((unsigned __int8)(int)(*(double *)(v7 + 8) / (double)*(int *)(v7 + 24)) << 8);
     ColorRGBToHLS(v8, &pwHue, pwLuminance, pwSaturation);
     if ( (unsigned int)MulDiv(pwHue, 100, 240) >= 0x12

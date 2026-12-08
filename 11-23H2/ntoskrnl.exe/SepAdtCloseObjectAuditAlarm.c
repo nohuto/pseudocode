@@ -27,7 +27,7 @@ void __fastcall SepAdtCloseObjectAuditAlarm(
   _KPROCESS *CurrentThreadProcess; // rax
   struct _LIST_ENTRY *Flink; // rsi
   signed int AllocatedFullProcessImageName; // eax
-  const int *v11; // r8
+  const UNICODE_STRING *v11; // r8
   _QWORD **ClientToken; // rdx
   _QWORD **PrimaryToken; // rax
   _QWORD *v14; // rax
@@ -58,14 +58,14 @@ void __fastcall SepAdtCloseObjectAuditAlarm(
     else
     {
       memset(Src, 0, 0x418uLL);
-      v11 = &SeSubsystemName;
+      v11 = (const UNICODE_STRING *)&SeSubsystemName;
       ClientToken = (_QWORD **)a3->ClientToken;
       LOWORD(Src[2]) = v23;
       LODWORD(Src[0]) = 3;
       PrimaryToken = ClientToken;
       if ( a1 )
       {
-        v11 = (const int *)a1;
+        v11 = a1;
       }
       HIDWORD(Src[0]) = 4658;
       WORD1(Src[2]) = 8;
@@ -85,7 +85,7 @@ void __fastcall SepAdtCloseObjectAuditAlarm(
       Src[10] = v11;
       Src[11] = 0x800000005LL;
       Src[6] = *v15;
-      v16 = *(unsigned __int16 *)v11 + 16;
+      v16 = v11->Length + 16;
       HIDWORD(Src[7]) = v16;
       if ( !ClientToken )
       {

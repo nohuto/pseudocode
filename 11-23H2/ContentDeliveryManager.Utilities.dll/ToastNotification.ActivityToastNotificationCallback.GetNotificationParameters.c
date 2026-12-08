@@ -30,57 +30,53 @@ void __fastcall ToastNotification::ActivityToastNotificationCallback::GetNotific
         _WORD *a2,
         _QWORD *a3,
         CLSID *a4,
-        _DWORD *a5,
+        _FILETIME *a5,
         __int64 a6)
 {
   _BYTE *v9; // rax
   __int64 v10; // rax
   __int64 v11; // rbx
-  __int64 (__fastcall *v12)(__int64, PVOID, __int64 **); // rdi
-  const WCHAR *v13; // rax
+  __int64 (__fastcall *v12)(__int64, PVOID, HSTRING_HEADER *); // rdi
+  const void **v13; // rax
   HSTRING_HEADER *v14; // rax
   int v15; // eax
   __int64 v16; // rax
   int v17; // eax
-  __int64 v18; // rbx
-  __int64 (__fastcall *v19)(__int64, __int64, _QWORD *); // rdi
+  PVOID Reserved1; // rbx
+  __int64 (__fastcall *v19)(PVOID, __int64, _QWORD *); // rdi
   int v20; // eax
-  __int64 v21; // rbx
-  __int64 (__fastcall *v22)(__int64, __int64, HSTRING *); // rdi
+  PVOID v21; // rbx
+  __int64 (__fastcall *v22)(PVOID, __int64, HSTRING *); // rdi
   int v23; // eax
   const OLECHAR *StringRawBuffer; // rax
-  __int64 v25; // rbx
-  __int64 (__fastcall *v26)(__int64, __int64, HSTRING *); // rdi
+  PVOID v25; // rbx
+  __int64 (__fastcall *v26)(PVOID, __int64, HSTRING *); // rdi
   int v27; // eax
   WCHAR *v28; // rax
   char v29; // r8
-  __int64 v30; // rbx
-  __int64 (__fastcall *v31)(__int64, __int64, HSTRING *); // rdi
+  PVOID v30; // rbx
+  __int64 (__fastcall *v31)(PVOID, __int64, char *); // rdi
   int v32; // eax
   WCHAR *v33; // rax
   char *v34; // r8
   char *v35; // rdx
-  int v36[2]; // [rsp+20h] [rbp-E0h] BYREF
-  int v37; // [rsp+28h] [rbp-D8h] BYREF
-  HSTRING v38; // [rsp+30h] [rbp-D0h] BYREF
-  HSTRING v39; // [rsp+38h] [rbp-C8h] BYREF
+  HSTRING_HEADER v36; // [rsp+20h] [rbp-E0h] BYREF
+  HSTRING v37; // [rsp+38h] [rbp-C8h] BYREF
   HSTRING string; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 *v41; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v42; // [rsp+50h] [rbp-B0h] BYREF
-  const WCHAR *v43; // [rsp+58h] [rbp-A8h] BYREF
-  _QWORD v44[2]; // [rsp+60h] [rbp-A0h] BYREF
-  _BYTE v45[8]; // [rsp+70h] [rbp-90h] BYREF
-  _BYTE v46[232]; // [rsp+78h] [rbp-88h] BYREF
-  _QWORD v47[32]; // [rsp+160h] [rbp+60h] BYREF
+  HSTRING_HEADER v39; // [rsp+48h] [rbp-B8h] BYREF
+  _QWORD v40[2]; // [rsp+60h] [rbp-A0h] BYREF
+  _BYTE v41[8]; // [rsp+70h] [rbp-90h] BYREF
+  _BYTE v42[232]; // [rsp+78h] [rbp-88h] BYREF
+  _QWORD v43[32]; // [rsp+160h] [rbp+60h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+260h] [rbp+160h] BYREF
-  __int64 v49; // [rsp+278h] [rbp+178h]
-  const void *v50[4]; // [rsp+280h] [rbp+180h] BYREF
-  const void *v51[4]; // [rsp+2A0h] [rbp+1A0h] BYREF
+  __int64 v45; // [rsp+278h] [rbp+178h]
+  const void *v46[4]; // [rsp+280h] [rbp+180h] BYREF
+  const void *v47[4]; // [rsp+2A0h] [rbp+1A0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+308h] [rbp+208h]
 
   *a3 = 0LL;
   *a4 = 0LL;
-  *a5 = 0;
+  a5->dwLowDateTime = 0;
   if ( *(_QWORD *)(a6 + 24) < 0x10uLL )
   {
     v9 = (_BYTE *)a6;
@@ -92,25 +88,27 @@ void __fastcall ToastNotification::ActivityToastNotificationCallback::GetNotific
   *(_QWORD *)(a6 + 16) = 0LL;
   *v9 = 0;
   std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
-    v44,
+    v40,
     (__int64)a2,
     (char)a3);
-  v10 = std::operator<<<unsigned short,std::char_traits<unsigned short>>((__int64)v45, L"http://ignore?");
+  v10 = std::operator<<<unsigned short,std::char_traits<unsigned short>>((__int64)v41, L"http://ignore?");
   std::operator<<<unsigned short,std::char_traits<unsigned short>>(v10, a2);
-  std::basic_stringbuf<unsigned short>::str((__int64)v46, v51);
-  wil::GetActivationFactory<Windows::Foundation::IUriRuntimeClassFactory>((const WCHAR *)&v42);
-  v41 = 0LL;
-  v11 = v42;
-  v12 = *(__int64 (__fastcall **)(__int64, PVOID, __int64 **))(*(_QWORD *)v42 + 48LL);
-  v41 = 0LL;
-  v13 = (const WCHAR *)v51;
-  if ( v51[3] >= (const void *)8 )
+  std::basic_stringbuf<unsigned short>::str((__int64)v42, v47);
+  wil::GetActivationFactory<Windows::Foundation::IUriRuntimeClassFactory>((const WCHAR *)&v39.Reserved.Reserved2[8]);
+  v39.Reserved.Reserved1 = 0LL;
+  v11 = *(_QWORD *)&v39.Reserved.Reserved2[8];
+  v12 = *(__int64 (__fastcall **)(__int64, PVOID, HSTRING_HEADER *))(**(_QWORD **)&v39.Reserved.Reserved2[8] + 48LL);
+  v39.Reserved.Reserved1 = 0LL;
+  v13 = v47;
+  if ( v47[3] >= (const void *)8 )
   {
-    v13 = (const WCHAR *)v51[0];
+    v13 = (const void **)v47[0];
   }
-  v43 = v13;
-  v14 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, &v43);
-  v15 = v12(v11, v14[1].Reserved.Reserved1, &v41);
+  *(_QWORD *)&v39.Reserved.Reserved2[16] = v13;
+  v14 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(
+          &hstringHeader,
+          (const WCHAR **)&v39.Reserved.Reserved2[16]);
+  v15 = v12(v11, v14[1].Reserved.Reserved1, &v39);
   if ( v15 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -118,12 +116,12 @@ void __fastcall ToastNotification::ActivityToastNotificationCallback::GetNotific
       184LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\toastnotificationactivationcallback.cpp",
       (const char *)(unsigned int)v15,
-      v36[0]);
+      (int)v36.Reserved.Reserved1);
   }
-  *(_QWORD *)v36 = 0LL;
-  v16 = *v41;
-  *(_QWORD *)v36 = 0LL;
-  v17 = (*(__int64 (__fastcall **)(__int64 *, int *))(v16 + 120))(v41, v36);
+  v36.Reserved.Reserved1 = 0LL;
+  v16 = *(_QWORD *)v39.Reserved.Reserved1;
+  v36.Reserved.Reserved1 = 0LL;
+  v17 = (*(__int64 (__fastcall **)(PVOID, HSTRING_HEADER *))(v16 + 120))(v39.Reserved.Reserved1, &v36);
   if ( v17 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -131,13 +129,13 @@ void __fastcall ToastNotification::ActivityToastNotificationCallback::GetNotific
       188LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\toastnotificationactivationcallback.cpp",
       (const char *)(unsigned int)v17,
-      v36[0]);
+      (int)v36.Reserved.Reserved1);
   }
-  v18 = *(_QWORD *)v36;
-  v19 = *(__int64 (__fastcall **)(__int64, __int64, _QWORD *))(**(_QWORD **)v36 + 48LL);
-  v49 = 0LL;
+  Reserved1 = v36.Reserved.Reserved1;
+  v19 = *(__int64 (__fastcall **)(PVOID, __int64, _QWORD *))(*(_QWORD *)v36.Reserved.Reserved1 + 48LL);
+  v45 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"activityId", 0xBu, 0xAu);
-  v20 = v19(v18, v49, a3);
+  v20 = v19(Reserved1, v45, a3);
   if ( v20 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -145,16 +143,16 @@ void __fastcall ToastNotification::ActivityToastNotificationCallback::GetNotific
       190LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\toastnotificationactivationcallback.cpp",
       (const char *)(unsigned int)v20,
-      v36[0]);
+      (int)v36.Reserved.Reserved1);
   }
   string = 0LL;
-  v21 = *(_QWORD *)v36;
-  v22 = *(__int64 (__fastcall **)(__int64, __int64, HSTRING *))(**(_QWORD **)v36 + 48LL);
+  v21 = v36.Reserved.Reserved1;
+  v22 = *(__int64 (__fastcall **)(PVOID, __int64, HSTRING *))(*(_QWORD *)v36.Reserved.Reserved1 + 48LL);
   WindowsDeleteString(0LL);
   string = 0LL;
-  v49 = 0LL;
+  v45 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"activityGuid", 0xDu, 0xCu);
-  v23 = v22(v21, v49, &string);
+  v23 = v22(v21, v45, &string);
   if ( v23 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -162,18 +160,18 @@ void __fastcall ToastNotification::ActivityToastNotificationCallback::GetNotific
       193LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\toastnotificationactivationcallback.cpp",
       (const char *)(unsigned int)v23,
-      v36[0]);
+      (int)v36.Reserved.Reserved1);
   }
   StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
   CLSIDFromString(StringRawBuffer, a4);
-  v39 = 0LL;
-  v25 = *(_QWORD *)v36;
-  v26 = *(__int64 (__fastcall **)(__int64, __int64, HSTRING *))(**(_QWORD **)v36 + 48LL);
+  v37 = 0LL;
+  v25 = v36.Reserved.Reserved1;
+  v26 = *(__int64 (__fastcall **)(PVOID, __int64, HSTRING *))(*(_QWORD *)v36.Reserved.Reserved1 + 48LL);
   WindowsDeleteString(0LL);
-  v39 = 0LL;
-  v49 = 0LL;
+  v37 = 0LL;
+  v45 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"activityType", 0xDu, 0xCu);
-  v27 = v26(v25, v49, &v39);
+  v27 = v26(v25, v45, &v37);
   if ( v27 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -181,25 +179,25 @@ void __fastcall ToastNotification::ActivityToastNotificationCallback::GetNotific
       197LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\toastnotificationactivationcallback.cpp",
       (const char *)(unsigned int)v27,
-      v36[0]);
+      (int)v36.Reserved.Reserved1);
   }
-  v28 = (WCHAR *)WindowsGetStringRawBuffer(v39, 0LL);
+  v28 = (WCHAR *)WindowsGetStringRawBuffer(v37, 0LL);
   std::wstring::wstring((__int64)&hstringHeader, v28);
   std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
-    v47,
+    v43,
     &hstringHeader,
     v29);
   std::wstring::_Tidy((const void **)&hstringHeader.Reserved.Reserved1, 1, 0LL);
-  std::basic_istream<unsigned short>::operator>>((__int64)v47, (__int64)&v37);
-  *a5 = v37;
-  v38 = 0LL;
-  v30 = *(_QWORD *)v36;
-  v31 = *(__int64 (__fastcall **)(__int64, __int64, HSTRING *))(**(_QWORD **)v36 + 48LL);
+  std::basic_istream<unsigned short>::operator>>((__int64)v43, (__int64)&v36.Reserved.Reserved2[8]);
+  a5->dwLowDateTime = *(_DWORD *)&v36.Reserved.Reserved2[8];
+  *(_QWORD *)&v36.Reserved.Reserved2[16] = 0LL;
+  v30 = v36.Reserved.Reserved1;
+  v31 = *(__int64 (__fastcall **)(PVOID, __int64, char *))(*(_QWORD *)v36.Reserved.Reserved1 + 48LL);
   WindowsDeleteString(0LL);
-  v38 = 0LL;
-  v49 = 0LL;
+  *(_QWORD *)&v36.Reserved.Reserved2[16] = 0LL;
+  v45 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"cv", 3u, 2u);
-  v32 = v31(v30, v49, &v38);
+  v32 = v31(v30, v45, &v36.Reserved.Reserved2[16]);
   if ( v32 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -207,17 +205,17 @@ void __fastcall ToastNotification::ActivityToastNotificationCallback::GetNotific
       204LL,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\toastnotificationactivationcallback.cpp",
       (const char *)(unsigned int)v32,
-      v36[0]);
+      (int)v36.Reserved.Reserved1);
   }
-  v33 = (WCHAR *)WindowsGetStringRawBuffer(v38, 0LL);
-  std::wstring::wstring((__int64)v50, v33);
-  v34 = (char *)*std::wstring::end(v50, &v43);
-  v35 = (char *)v50;
-  if ( v50[3] >= (const void *)8 )
+  v33 = (WCHAR *)WindowsGetStringRawBuffer(*(HSTRING *)&v36.Reserved.Reserved2[16], 0LL);
+  std::wstring::wstring((__int64)v46, v33);
+  v34 = (char *)*std::wstring::end(v46, &v39.Reserved.Reserved2[16]);
+  v35 = (char *)v46;
+  if ( v46[3] >= (const void *)8 )
   {
-    v35 = (char *)v50[0];
+    v35 = (char *)v46[0];
   }
-  v49 = 15LL;
+  v45 = 15LL;
   *(_QWORD *)&hstringHeader.Reserved.Reserved2[16] = 0LL;
   hstringHeader.Reserved.Reserved2[0] = 0;
   std::string::_Construct<std::_String_iterator<std::_String_val<std::_Simple_types<wchar_t>>>>(
@@ -226,17 +224,17 @@ void __fastcall ToastNotification::ActivityToastNotificationCallback::GetNotific
     v34);
   std::string::operator=((const void **)a6, (const void **)&hstringHeader.Reserved.Reserved1);
   std::string::_Tidy((const void **)&hstringHeader.Reserved.Reserved1, 1, 0LL);
-  std::wstring::_Tidy(v50, 1, 0LL);
-  WindowsDeleteString(v38);
-  v38 = 0LL;
-  std::basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>::`vbase destructor'((__int64)v47);
-  WindowsDeleteString(v39);
-  v39 = 0LL;
+  std::wstring::_Tidy(v46, 1, 0LL);
+  WindowsDeleteString(*(HSTRING *)&v36.Reserved.Reserved2[16]);
+  *(_QWORD *)&v36.Reserved.Reserved2[16] = 0LL;
+  std::basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>::`vbase destructor'((__int64)v43);
+  WindowsDeleteString(v37);
+  v37 = 0LL;
   WindowsDeleteString(string);
   string = 0LL;
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)v36);
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v41);
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v42);
-  std::wstring::_Tidy(v51, 1, 0LL);
-  std::basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>::`vbase destructor'((__int64)v44);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v36);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v39);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v39.Reserved.Reserved2[8]);
+  std::wstring::_Tidy(v47, 1, 0LL);
+  std::basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>::`vbase destructor'((__int64)v40);
 }

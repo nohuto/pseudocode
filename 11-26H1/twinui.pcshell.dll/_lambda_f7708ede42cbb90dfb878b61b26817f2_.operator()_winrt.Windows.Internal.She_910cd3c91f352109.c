@@ -24,7 +24,7 @@ void __fastcall lambda_f7708ede42cbb90dfb878b61b26817f2_::operator()_winrt::Wind
   __int64 v8; // rax
   void (__fastcall *v9)(HRESULT (__cdecl *)(IUnknown *, const IID *const, void **), _QWORD *); // rdi
   _QWORD *v10; // rax
-  volatile signed __int32 *v11; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v11; // [rsp+40h] [rbp+8h] BYREF
   struct IUnknown v12; // [rsp+48h] [rbp+10h] BYREF
 
   v12.lpVtbl = a2;
@@ -48,7 +48,7 @@ void __fastcall lambda_f7708ede42cbb90dfb878b61b26817f2_::operator()_winrt::Wind
             (__int64 **)a3,
             &v11);
     v9(QueryInterface, v10);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v11);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v11);
   }
   if ( lpVtbl )
   {

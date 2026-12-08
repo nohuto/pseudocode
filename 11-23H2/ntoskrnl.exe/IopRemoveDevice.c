@@ -31,7 +31,7 @@ __int64 __fastcall IopRemoveDevice(PDEVICE_OBJECT DeviceObject, int a2)
 {
   int v2; // r15d
   PVOID DeviceNode; // rsi
-  PDEVICE_OBJECT v6; // rbp
+  _QWORD *p_Type; // rbp
   __int64 v7; // rcx
   int v8; // r14d
   void *v9; // rbp
@@ -55,21 +55,21 @@ __int64 __fastcall IopRemoveDevice(PDEVICE_OBJECT DeviceObject, int a2)
   PiPnpRtlBeginOperation((__int64 **)&P);
   if ( a2 == 2 )
   {
-    IopUncacheInterfaceInformation((__int64)DeviceObject, 1);
+    IopUncacheInterfaceInformation(DeviceObject, 1);
   }
   memset(v14, 0, 0x48uLL);
   v14[0] = 27;
   v14[1] = a2;
-  if ( PnpFindMountableDevice((__int64)DeviceObject) )
+  if ( PnpFindMountableDevice(DeviceObject) )
   {
     v2 = 1;
     PnpLockMountableDevice(DeviceObject);
-    v6 = (PDEVICE_OBJECT)PnpMarkDeviceForRemove((ULONG_PTR)DeviceObject, 1, (ULONG_PTR *)&v13);
+    p_Type = (_QWORD *)PnpMarkDeviceForRemove((ULONG_PTR)DeviceObject, 1, (ULONG_PTR *)&v13);
     PnpUnlockMountableDevice((__int64)DeviceObject);
   }
   else
   {
-    v6 = DeviceObject;
+    p_Type = &DeviceObject->Type;
   }
   if ( a2 == 2 || a2 == 23 )
   {
@@ -80,11 +80,11 @@ __int64 __fastcall IopRemoveDevice(PDEVICE_OBJECT DeviceObject, int a2)
     }
     if ( a2 == 2 )
     {
-      PiSwProcessParentRemoveIrp((__int64)DeviceObject);
+      PiSwProcessParentRemoveIrp(DeviceObject);
       PiSwStopDestroy(v7, *((const WCHAR **)DeviceNode + 6), *((_QWORD *)DeviceNode + 4));
     }
   }
-  v8 = IopSynchronousCall(v6, (__int64)v14, STATUS_NOT_SUPPORTED, 0LL, 0LL);
+  v8 = IopSynchronousCall(p_Type, (__int64)v14, STATUS_NOT_SUPPORTED, 0LL, 0LL);
   if ( v2 )
   {
     PnpLockMountableDevice(DeviceObject);

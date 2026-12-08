@@ -44,22 +44,22 @@ __int64 __fastcall PpmParkReportSoftParkChange(struct _KPRCB *a1)
   v6 = a1->Number;
   if ( v4 )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)&PpmParkSoftParkingMask, v6);
+    KeInterlockedSetProcessorAffinityEx(&PpmParkSoftParkingMask, v6);
   }
   else
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)&PpmParkSoftParkingMask, v6);
+    KeInterlockedClearProcessorAffinityEx(&PpmParkSoftParkingMask, v6);
   }
   v7 = a1->Number;
   if ( v3 )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)&PpmParkForceParkingMask, v7);
+    KeInterlockedSetProcessorAffinityEx(&PpmParkForceParkingMask, v7);
   }
   else
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)&PpmParkForceParkingMask, v7);
+    KeInterlockedClearProcessorAffinityEx(&PpmParkForceParkingMask, v7);
   }
   a1->PowerState.SoftParked = v4;
-  PpmEventCoreParkingSoftParkedStateChange((__int64)a1, v4);
+  PpmEventCoreParkingSoftParkedStateChange(a1, v4);
   return PpmIdleUpdateProcessorLatencyLimit(a1, 0LL);
 }

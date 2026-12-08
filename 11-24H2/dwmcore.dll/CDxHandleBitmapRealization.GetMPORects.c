@@ -29,6 +29,7 @@ float __fastcall CDxHandleBitmapRealization::GetMPORects(__int64 a1, float *a2, 
   float v19; // xmm3_4
   float v20; // xmm1_4
   __int128 v21; // xmm0
+  float result; // xmm0_4
   struct D2D_RECT_F v23; // [rsp+28h] [rbp-61h] BYREF
   struct D2D_RECT_F v24; // [rsp+38h] [rbp-51h] BYREF
   struct D2D_POINT_2F v25; // [rsp+48h] [rbp-41h] BYREF
@@ -92,7 +93,7 @@ float __fastcall CDxHandleBitmapRealization::GetMPORects(__int64 a1, float *a2, 
   if ( (*(_DWORD *)(v5 + 240) & 0xC000) == 0xC000 )
   {
     v23 = 0LL;
-    CBitmapRealization::GetScaledLetterboxingMargins(v5, (__int64)&v23);
+    CBitmapRealization::GetScaledLetterboxingMargins(v5, &v23);
     v24.top = 0.0 - v23.top;
     v24.bottom = v23.bottom + v14;
     v24.left = 0.0 - v23.left;
@@ -104,5 +105,6 @@ float __fastcall CDxHandleBitmapRealization::GetMPORects(__int64 a1, float *a2, 
     v21 = *(_OWORD *)a5;
     *(_OWORD *)a4 = *(_OWORD *)a5;
   }
-  return *(float *)&v21;
+  LODWORD(result) = v21;
+  return result;
 }

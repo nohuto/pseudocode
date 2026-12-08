@@ -55,7 +55,7 @@
 // Hidden C++ exception states: #wind=6
 __int64 __fastcall CDefView::_SetTextFilter(CDefView *a1, struct ICondition *a2, __int64 a3, int a4)
 {
-  struct ICondition *v5; // r12
+  unsigned __int16 *v5; // r12
   const WCHAR *v6; // r15
   CDefView *v7; // rsi
   const WCHAR *v8; // r13
@@ -95,7 +95,7 @@ __int64 __fastcall CDefView::_SetTextFilter(CDefView *a1, struct ICondition *a2,
   void **v42; // rax
   int v43; // eax
   struct ITravelEntry *v44; // rcx
-  struct ICondition *v46; // [rsp+30h] [rbp-158h] BYREF
+  unsigned __int16 *v46; // [rsp+30h] [rbp-158h] BYREF
   const WCHAR *v47; // [rsp+38h] [rbp-150h]
   IUnknown **v48; // [rsp+40h] [rbp-148h]
   CDefView *v49; // [rsp+48h] [rbp-140h]
@@ -128,11 +128,11 @@ __int64 __fastcall CDefView::_SetTextFilter(CDefView *a1, struct ICondition *a2,
   __int64 v76; // [rsp+130h] [rbp-58h]
   wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+0h]
 
-  v5 = (struct ICondition *)a3;
+  v5 = (unsigned __int16 *)a3;
   v6 = (const WCHAR *)a2;
   v56 = a2;
   v7 = a1;
-  v46 = (struct ICondition *)a3;
+  v46 = (unsigned __int16 *)a3;
   v50 = a2;
   v49 = a1;
   lpString1 = (LPCWCH)a2;
@@ -172,7 +172,7 @@ LABEL_13:
       v75 = 0LL;
       v76 = 7LL;
       LOWORD(v74) = 0;
-      SearchMetadata::SetSearchTerm((SearchMetadata *)&v62, (const unsigned __int16 *)v5);
+      SearchMetadata::SetSearchTerm((SearchMetadata *)&v62, v5);
       IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_FI45262758>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_FI45262758>::GetImpl'::`2'::impl);
       try
       {
@@ -193,7 +193,7 @@ LABEL_13:
         v21 = v50;
         v56 = v50;
         v5 = v46;
-        v8 = (const WCHAR *)v46;
+        v8 = v46;
       }
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_FI63790964>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_FI63790964>::GetImpl'::`2'::impl) )
       {
@@ -253,7 +253,7 @@ LABEL_13:
         (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DefView.cpp",
         (const char *)(unsigned int)v29);
 LABEL_31:
-      v33 = v5;
+      v33 = (struct ICondition *)v5;
       v8 = v47;
       if ( !*v47 )
       {
@@ -287,7 +287,7 @@ LABEL_31:
                       (__int64 *)&ppunk);
               if ( !v37 )
               {
-                v5 = v56;
+                v5 = (unsigned __int16 *)v56;
               }
               CDefView::TryAttachSemanticSearchCondition(v7, v38, (winrt::impl *)v5);
               v34 = lpString1;
@@ -360,7 +360,7 @@ LABEL_45:
         {
           *((_DWORD *)v7 + 242) = 6;
         }
-        SafeRelease<IViewSettings>((__int64 *)&ppunk);
+        SafeRelease<IViewSettings>((IUnknown *)&ppunk);
       }
       SearchMetadata::~SearchMetadata((void **)&v62);
       v6 = lpString1;
@@ -514,7 +514,7 @@ LABEL_82:
     goto LABEL_83;
   }
 LABEL_96:
-  SafeRelease<IViewSettings>((__int64 *)&v58);
+  SafeRelease<IViewSettings>((IUnknown *)&v58);
   v44 = v59;
   v59 = 0LL;
   if ( v44 )
@@ -522,6 +522,6 @@ LABEL_96:
     ((void (__fastcall *)(struct ITravelEntry *))v44->lpVtbl->Release)(v44);
   }
 LABEL_98:
-  SafeRelease<IViewSettings>((__int64 *)&punk);
+  SafeRelease<IViewSettings>((IUnknown *)&punk);
   return (unsigned int)v9;
 }

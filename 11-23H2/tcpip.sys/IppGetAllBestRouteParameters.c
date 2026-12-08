@@ -60,11 +60,11 @@ __int64 __fastcall IppGetAllBestRouteParameters(
   __int64 v28; // rsi
   int v29; // eax
   IN6_ADDR *v30; // rbx
-  __int64 v31; // rsi
+  _QWORD *v31; // rsi
   volatile signed __int32 *v32; // rbx
   __int64 v33; // r15
   IN6_ADDR *v34; // r14
-  char v35; // al
+  KIRQL v35; // al
   int NextHopAtDpcHelper; // eax
   _DWORD *v37; // rbx
   unsigned int v38; // esi
@@ -193,7 +193,7 @@ __int64 __fastcall IppGetAllBestRouteParameters(
   __int64 v162; // [rsp+90h] [rbp-70h] BYREF
   __int64 v163; // [rsp+98h] [rbp-68h]
   unsigned int v164; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v165; // [rsp+A8h] [rbp-58h] BYREF
+  _QWORD *v165; // [rsp+A8h] [rbp-58h] BYREF
   __int64 v166; // [rsp+B0h] [rbp-50h]
   __int64 v167; // [rsp+B8h] [rbp-48h]
   int v168[2]; // [rsp+C0h] [rbp-40h]
@@ -315,7 +315,11 @@ LABEL_18:
     }
     if ( _InterlockedExchangeAdd((volatile signed __int32 *)v23 + 8, 0xFFFFFFFF) == 1 )
     {
-      IoQueueWorkItem((PIO_WORKITEM)v23[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v23);
+      IoQueueWorkItem(
+        (PIO_WORKITEM)v23[16],
+        (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
+        DelayedWorkQueue,
+        v23);
     }
   }
   if ( HIDWORD(v194[0]) != *Context )
@@ -418,7 +422,7 @@ LABEL_288:
     v38 = -1073741811;
     goto LABEL_113;
   }
-  v31 = (__int64)a5;
+  v31 = a5;
   if ( !a5 )
   {
     goto LABEL_31;
@@ -603,9 +607,9 @@ LABEL_32:
   v33 = v158;
   v34 = (IN6_ADDR *)Buf1;
   v155 = KfRaiseIrql(2u);
-  v35 = v31;
-  v162 = v31;
-  v156 = v31;
+  v35 = (unsigned __int8)v31;
+  v162 = (__int64)v31;
+  v156 = (int)v31;
   v165 = v31;
   while ( 1 )
   {
@@ -1094,7 +1098,7 @@ LABEL_101:
     }
     if ( v165 )
     {
-      IppDereferenceRoute(v165);
+      IppDereferenceRoute((__int64)v165);
       v165 = 0LL;
     }
     v32 = Context;
@@ -1103,7 +1107,7 @@ LABEL_101:
   }
   if ( v10 )
   {
-    v13 = v165;
+    v13 = (__int64)v165;
     v12 = (__int64)v37;
     v38 = 0;
   }
@@ -1116,7 +1120,7 @@ LABEL_196:
     v13 = 0LL;
     if ( v165 )
     {
-      IppDereferenceRoute(v165);
+      IppDereferenceRoute((__int64)v165);
     }
     if ( v37 )
     {
@@ -1190,7 +1194,7 @@ LABEL_113:
   {
     IoQueueWorkItem(
       *((PIO_WORKITEM *)Context + 16),
-      IppCleanupCompartmentWorkerRoutine,
+      (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
       DelayedWorkQueue,
       (PVOID)Context);
   }
@@ -1204,7 +1208,11 @@ LABEL_113:
     {
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v11 + 152), 0xFFFFFFFF) == 1 )
       {
-        IoQueueWorkItem(*(PIO_WORKITEM *)(v11 + 144), IppCleanupInterfaceWorkerRoutine, DelayedWorkQueue, (PVOID)v11);
+        IoQueueWorkItem(
+          *(PIO_WORKITEM *)(v11 + 144),
+          (PIO_WORKITEM_ROUTINE)IppCleanupInterfaceWorkerRoutine,
+          DelayedWorkQueue,
+          (PVOID)v11);
       }
       goto LABEL_119;
     }

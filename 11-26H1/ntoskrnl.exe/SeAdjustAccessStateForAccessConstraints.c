@@ -69,7 +69,7 @@ void SeAdjustAccessStateForAccessConstraints(
     v13 = TrustLabelAce;
     if ( TrustLabelAce
       && ((v14 = (void *)(TrustLabelAce + 8), TrustLabelAce == -8)
-       || (TokenTrustLevel = SepLocateTokenTrustLevel((__int64 *)&AccessState->SubjectSecurityContext),
+       || (TokenTrustLevel = SepLocateTokenTrustLevel(&AccessState->SubjectSecurityContext),
            RtlSidDominatesForTrust(TokenTrustLevel, v14, &DominatesTrust),
            !DominatesTrust))
       && (v8 = *(_DWORD *)(v13 + 4), v8 != -1)

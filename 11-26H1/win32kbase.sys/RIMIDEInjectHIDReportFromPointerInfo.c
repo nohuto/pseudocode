@@ -44,7 +44,7 @@ __int64 __fastcall RIMIDEInjectHIDReportFromPointerInfo(
     }
   }
   v15 = 0;
-  if ( !(unsigned int)RIMIDEGetTimeStampDelta((__int64)a1, (__int64)&a2->pointerInfo, &v15) )
+  if ( !(unsigned int)RIMIDEGetTimeStampDelta((__int64)a1, &a2->pointerInfo, &v15) )
   {
     v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 1) != 0

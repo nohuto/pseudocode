@@ -10,7 +10,7 @@
 int LdrpCaptureCriticalThunks()
 {
   __int64 v0; // r8
-  __int64 (__fastcall **v1)(int, int, int, int, ULONG, ULONG); // rdx
+  __int64 *v1; // rdx
   _QWORD *v2; // rcx
   __int64 v3; // rax
   unsigned int v4; // ebx
@@ -19,11 +19,11 @@ int LdrpCaptureCriticalThunks()
   _BYTE MemoryInformation[80]; // [rsp+30h] [rbp-68h] BYREF
 
   v0 = 5LL;
-  v1 = &LdrpCriticalLoaderFunctions;
+  v1 = LdrpCriticalLoaderFunctions;
   v2 = MemoryInformation;
   do
   {
-    v3 = (__int64)*v1++;
+    v3 = *v1++;
     *v2 = v3;
     v2 += 2;
     --v0;
@@ -52,7 +52,7 @@ LABEL_8:
       {
         goto LABEL_8;
       }
-      v5 = *(&LdrpCriticalLoaderFunctions + v4);
+      v5 = (_OWORD *)LdrpCriticalLoaderFunctions[v4];
       *v6++ = *v5;
       ++v4;
     }

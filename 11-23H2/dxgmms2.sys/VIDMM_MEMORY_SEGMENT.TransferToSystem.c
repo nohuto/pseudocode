@@ -84,7 +84,7 @@ void __fastcall VIDMM_MEMORY_SEGMENT::TransferToSystem(
   void (__fastcall *v37)(__int64, struct _VIDMM_GLOBAL_ALLOC *, _QWORD, _QWORD, struct _MDL *, union _LARGE_INTEGER *, struct _MDL *, struct VIDMM_SEGMENT *); // rbx
   struct _MDL *MDLForRange; // rax
   __int64 v39; // r8
-  __int64 (__fastcall *v40)(struct _MDL *, struct _MDL *, void *); // r13
+  __int64 (__fastcall *v40)(struct _MDL *, struct _MDL *, char *); // r13
   int v41; // r9d
   int v42; // eax
   union _LARGE_INTEGER *v43; // rbx

@@ -12,7 +12,7 @@ void __fastcall IppIpsProviderNblCompletionRoutine(PNET_BUFFER_LIST CloneNetBuff
   void (__fastcall *v3)(PNET_BUFFER_LIST, _QWORD, __int64); // rbp
   PEX_RUNDOWN_REF_CACHE_AWARE *v4; // rsi
   PNET_BUFFER_LIST v7; // rbx
-  PNET_BUFFER_LIST Alignment; // rdi
+  _NET_BUFFER_LIST *Alignment; // rdi
   __int64 v9; // r8
   _NET_BUFFER_LIST *v10; // rdi
   NET_BUFFER *FirstNetBuffer; // rcx
@@ -25,8 +25,8 @@ void __fastcall IppIpsProviderNblCompletionRoutine(PNET_BUFFER_LIST CloneNetBuff
     Alignment = CloneNetBufferList;
     do
     {
-      NetioRestoreNetBufferList((__int64)Alignment);
-      Alignment = (PNET_BUFFER_LIST)Alignment->Link.Alignment;
+      NetioRestoreNetBufferList(Alignment);
+      Alignment = (_NET_BUFFER_LIST *)Alignment->Link.Alignment;
     }
     while ( Alignment );
     LOBYTE(v9) = a3;

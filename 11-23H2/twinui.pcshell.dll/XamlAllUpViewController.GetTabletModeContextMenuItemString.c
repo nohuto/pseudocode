@@ -44,7 +44,7 @@ void __fastcall XamlAllUpViewController::GetTabletModeContextMenuItemString(
   WCHAR Buffer[12]; // [rsp+68h] [rbp-1h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
-  LoadStringW(&_ImageBase, 0x5E7u, Buffer, 10);
+  LoadStringW((HINSTANCE)&_ImageBase, 0x5E7u, Buffer, 10);
   v7 = wcstol(Buffer, 0LL, 10);
   if ( !v7 )
   {
@@ -99,7 +99,7 @@ LABEL_11:
   v25 = 0LL;
   v13 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<wchar_t>>::InitializeResFormat(
           (__int64)&sourceString,
-          &_ImageBase,
+          (HINSTANCE)&_ImageBase,
           a3,
           v10,
           v10,

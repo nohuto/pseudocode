@@ -107,7 +107,7 @@ __int64 __fastcall VirtualDesktopSwitcherHost::Show(__int64 a1, __int64 a2, int 
     tip2::test_watcher<tip2::details::merged_data<SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest,SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest>>::~test_watcher<tip2::details::merged_data<SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest,SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest>>((__int64)&v21);
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)(a1 + 192),
-      a2);
+      (IUnknown *)a2);
     v14 = CMultitaskingViewHostBase<IVirtualDesktopSwitcherHost>::_RegisterForMonitorEvents(
             a1,
             *(IUnknown **)(a1 + 184));

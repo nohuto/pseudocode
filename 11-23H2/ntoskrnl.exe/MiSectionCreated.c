@@ -11,17 +11,17 @@
  *     MiInitializeNewImageSectionProtos
  */
 
-__int64 __fastcall MiSectionCreated(_DWORD *a1, __int64 a2, __int64 a3, __int64 *a4)
+__int64 __fastcall MiSectionCreated(_DWORD *a1, struct _FILE_OBJECT *a2, __int64 a3, __int64 *a4)
 {
   __int64 v7; // r12
   int v8; // r15d
   unsigned __int64 v9; // rbp
   _DWORD *v10; // rbx
-  __int64 *v11; // rsi
-  __int64 v12; // rsi
-  __int64 *v13; // r14
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rsi
+  PVOID ImageSectionObject; // rsi
+  PSECTION_OBJECT_POINTERS v13; // r14
   char v14; // dl
-  __int64 v16; // rcx
+  _DWORD *v16; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -36,26 +36,26 @@ __int64 __fastcall MiSectionCreated(_DWORD *a1, __int64 a2, __int64 a3, __int64 
   {
     *v10 |= 0x200u;
   }
-  v11 = *(__int64 **)(a2 + 40);
+  SectionObjectPointer = a2->SectionObjectPointer;
   if ( (*v10 & 0x20) != 0 )
   {
-    v12 = v11[2];
+    ImageSectionObject = SectionObjectPointer->ImageSectionObject;
     v8 = 1;
-    ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v12 + 72));
-    *(_QWORD *)(a3 + 80) = *(_QWORD *)(v12 + 80);
+    ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)ImageSectionObject + 18);
+    *(_QWORD *)(a3 + 80) = *((_QWORD *)ImageSectionObject + 10);
   }
   else
   {
-    v12 = *v11;
-    ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v12 + 72));
-    v7 = *(_QWORD *)(v12 + 80);
+    ImageSectionObject = SectionObjectPointer->DataSectionObject;
+    ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)ImageSectionObject + 18);
+    v7 = *((_QWORD *)ImageSectionObject + 10);
   }
-  *(_QWORD *)(a3 + 64) = *(_QWORD *)(v12 + 64);
+  *(_QWORD *)(a3 + 64) = *((_QWORD *)ImageSectionObject + 8);
   ExAcquireSpinLockExclusiveAtDpcLevel(&dword_140C65600);
-  v13 = *(__int64 **)(a2 + 40);
+  v13 = a2->SectionObjectPointer;
   if ( v8 )
   {
-    v13[2] = a3;
+    v13->ImageSectionObject = (PVOID)a3;
     v13 = 0LL;
   }
   else
@@ -63,20 +63,20 @@ __int64 __fastcall MiSectionCreated(_DWORD *a1, __int64 a2, __int64 a3, __int64 
     v14 = *(_BYTE *)(a3 + 62);
     if ( (v14 & 0xC) != 0 && (*a1 & 0x20000) == 0 )
     {
-      v16 = v13[2];
+      v16 = v13->ImageSectionObject;
       if ( v16 )
       {
-        if ( (*(_DWORD *)(v16 + 56) & 3) != 0 || (*(_BYTE *)(v16 + 62) & 0xC) == 4 )
+        if ( (v16[14] & 3) != 0 || (*((_BYTE *)v16 + 62) & 0xC) == 4 )
         {
           *(_BYTE *)(a3 + 62) = v14 & 0xF3 | 8;
         }
       }
     }
-    *v13 = a3;
+    v13->DataSectionObject = (PVOID)a3;
     *v10 &= ~2u;
   }
   ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140C65600);
-  ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v12 + 72));
+  ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)ImageSectionObject + 18);
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(a3 + 72));
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -93,7 +93,7 @@ __int64 __fastcall MiSectionCreated(_DWORD *a1, __int64 a2, __int64 a3, __int64 
       SchedulerAssist[5] &= v20;
       if ( v21 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

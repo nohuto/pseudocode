@@ -44,33 +44,32 @@ ULONG_PTR __fastcall SfnINLPUAHDRAWMENUITEM(
   HDC v23; // rdx
   ULONG_PTR v24; // rdi
   int v26; // [rsp+30h] [rbp-178h] BYREF
-  int v27; // [rsp+38h] [rbp-170h] BYREF
-  unsigned int v28; // [rsp+3Ch] [rbp-16Ch]
+  unsigned int v27[6]; // [rsp+38h] [rbp-170h] BYREF
   volatile void *Source; // [rsp+50h] [rbp-158h] BYREF
   ULONG_PTR Destination[2]; // [rsp+58h] [rbp-150h] BYREF
-  __int128 v31; // [rsp+68h] [rbp-140h]
-  __int64 v32; // [rsp+78h] [rbp-130h]
+  __int128 v30; // [rsp+68h] [rbp-140h]
+  __int64 v31; // [rsp+78h] [rbp-130h]
   ULONG_PTR BugCheckParameter3[6]; // [rsp+80h] [rbp-128h] BYREF
-  __int64 v34; // [rsp+B0h] [rbp-F8h] BYREF
-  int v35; // [rsp+B8h] [rbp-F0h]
-  __int64 v36; // [rsp+C0h] [rbp-E8h]
-  __int128 v37; // [rsp+C8h] [rbp-E0h]
-  __int128 v38; // [rsp+D8h] [rbp-D0h]
-  __int128 v39; // [rsp+E8h] [rbp-C0h]
-  __int128 v40; // [rsp+F8h] [rbp-B0h]
-  __int128 v41; // [rsp+108h] [rbp-A0h]
-  __int128 v42; // [rsp+118h] [rbp-90h]
-  __int128 v43; // [rsp+128h] [rbp-80h]
-  __int128 v44; // [rsp+138h] [rbp-70h]
-  __int128 v45; // [rsp+148h] [rbp-60h]
-  __int64 v46; // [rsp+158h] [rbp-50h]
-  __int64 v47; // [rsp+160h] [rbp-48h]
+  __int64 v33; // [rsp+B0h] [rbp-F8h] BYREF
+  unsigned int v34; // [rsp+B8h] [rbp-F0h]
+  __int64 v35; // [rsp+C0h] [rbp-E8h]
+  __int128 v36; // [rsp+C8h] [rbp-E0h]
+  __int128 v37; // [rsp+D8h] [rbp-D0h]
+  __int128 v38; // [rsp+E8h] [rbp-C0h]
+  __int128 v39; // [rsp+F8h] [rbp-B0h]
+  __int128 v40; // [rsp+108h] [rbp-A0h]
+  __int128 v41; // [rsp+118h] [rbp-90h]
+  __int128 v42; // [rsp+128h] [rbp-80h]
+  __int128 v43; // [rsp+138h] [rbp-70h]
+  __int128 v44; // [rsp+148h] [rbp-60h]
+  __int64 v45; // [rsp+158h] [rbp-50h]
+  __int64 v46; // [rsp+160h] [rbp-48h]
 
-  v27 = a2;
+  v27[0] = a2;
   Source = 0LL;
   v26 = 0;
+  v30 = 0LL;
   v31 = 0LL;
-  v32 = 0LL;
   v11 = PtiCurrent();
   v12 = v11;
   if ( a1 )
@@ -81,7 +80,7 @@ ULONG_PTR __fastcall SfnINLPUAHDRAWMENUITEM(
   {
     v13 = 0LL;
   }
-  memset_0(&v34, 0, 0xB8uLL);
+  memset_0(&v33, 0, 0xB8uLL);
   v14 = 0LL;
   v15 = ServerFixupMenuDC(*((_QWORD *)a4 + 4), *((_QWORD *)a4 + 8), *((_DWORD *)a4 + 22), 1);
   v16 = (HWND)v15;
@@ -91,26 +90,26 @@ ULONG_PTR __fastcall SfnINLPUAHDRAWMENUITEM(
     *((_QWORD *)a4 + 4) = v15;
     *((_QWORD *)a4 + 9) = v15;
   }
-  v34 = v13;
-  v35 = v27;
-  v36 = a3;
+  v33 = v13;
+  v34 = v27[0];
+  v35 = a3;
   *((_DWORD *)a4 + 5) = 0;
   *((_DWORD *)a4 + 21) = 0;
-  v37 = *a4;
-  v38 = a4[1];
-  v39 = a4[2];
-  v40 = a4[3];
-  v41 = a4[4];
-  v42 = a4[5];
-  v43 = a4[6];
-  v44 = a4[7];
-  v45 = a4[8];
-  v46 = a5;
-  v47 = a6;
+  v36 = *a4;
+  v37 = a4[1];
+  v38 = a4[2];
+  v39 = a4[3];
+  v40 = a4[4];
+  v41 = a4[5];
+  v42 = a4[6];
+  v43 = a4[7];
+  v44 = a4[8];
+  v45 = a5;
+  v46 = a6;
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)a1);
   v17 = *((_QWORD *)v12 + 66);
-  v31 = *(_OWORD *)(v17 + 64);
-  v32 = *(_QWORD *)(v17 + 80);
+  v30 = *(_OWORD *)(v17 + 64);
+  v31 = *(_QWORD *)(v17 + 80);
   *(_QWORD *)(*((_QWORD *)v12 + 66) + 72LL) = v13;
   if ( a1 )
   {
@@ -130,25 +129,25 @@ ULONG_PTR __fastcall SfnINLPUAHDRAWMENUITEM(
     v19 = 0LL;
   }
   *(_QWORD *)(*((_QWORD *)v12 + 66) + 80LL) = v19;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&v27);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v27);
   EtwTraceBeginCallback(107LL);
-  v20 = KeUserModeCallback(107LL, (__int64)&v34, 184LL, (__int64)&Source, (__int64)&v26);
+  v20 = KeUserModeCallback(107LL, (__int64)&v33, 184LL, (__int64)&Source, (__int64)&v26);
   EtwTraceEndCallback(107LL);
-  if ( v27 )
+  if ( v27[0] )
   {
-    if ( v27 == 1 )
+    if ( v27[0] == 1 )
     {
-      EnterSharedCrit(0LL, v28);
+      EnterSharedCrit(0LL, v27[1]);
     }
     else
     {
-      EnterCrit(0LL, v28);
+      EnterCrit(0LL, v27[1]);
     }
   }
   Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v21);
   v22 = *((_QWORD *)v12 + 66);
-  *(_OWORD *)(v22 + 64) = v31;
-  *(_QWORD *)(v22 + 80) = v32;
+  *(_OWORD *)(v22 + 64) = v30;
+  *(_QWORD *)(v22 + 80) = v31;
   if ( v20 < 0 || v26 != 24 )
   {
     return 0LL;

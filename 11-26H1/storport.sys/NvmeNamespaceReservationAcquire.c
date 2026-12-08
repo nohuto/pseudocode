@@ -78,7 +78,7 @@ __int64 __fastcall NvmeNamespaceReservationAcquire(__int64 a1, _BYTE *a2, char a
   {
     DmaBuffer = -1073741670;
   }
-  NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), ExtendedCommand);
   if ( (_QWORD)v19 )
   {
     NvmeFreeDmaBuffer(*(_QWORD *)(a1 + 16), v9, v16, v19, *((__int64 *)&v19 + 1));

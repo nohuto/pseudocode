@@ -36,8 +36,8 @@ NTSTATUS __fastcall EtwpTraceThreadRundownWithStack(struct _KTHREAD *a1, __int64
   *((_QWORD *)&Object + 1) = (char *)&Object + 8;
   LOWORD(Object) = 1;
   BYTE2(Object) = 6;
-  KeInitializeApc((__int64)v7, (__int64)a1, 0, (__int64)EtwpThreadRundownApc, 0LL, 0LL, 0, 0LL);
-  if ( !(unsigned __int8)KeInsertQueueApc(v7, &Object, a2, 0LL) )
+  KeInitializeApc((__int64)v7, a1, 0, (__int64)EtwpThreadRundownApc, 0LL, 0LL, 0, 0LL);
+  if ( !(unsigned __int8)KeInsertQueueApc((__int64)v7, (__int64)&Object, a2, 0) )
   {
     return (unsigned int)EtwpTraceThreadRundown((__int64)a1, a2);
   }

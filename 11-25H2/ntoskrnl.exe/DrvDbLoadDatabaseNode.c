@@ -43,7 +43,7 @@ __int64 __fastcall DrvDbLoadDatabaseNode(__int64 a1, __int64 a2)
   int DriverDatabaseMappedProperty; // eax
   int v25; // ecx
   unsigned int *v26; // rsi
-  unsigned int *v27; // rax
+  __int64 v27; // rax
   int v28; // ecx
   unsigned int v29; // ecx
   unsigned int v30; // eax
@@ -183,17 +183,17 @@ LABEL_47:
       }
       else
       {
-        v27 = (unsigned int *)(a2 + 72);
+        v27 = a2 + 72;
         if ( v32 == 7 )
         {
           if ( v33 == 4 )
           {
             goto LABEL_52;
           }
-          v27 = (unsigned int *)(a2 + 72);
+          v27 = a2 + 72;
         }
         *v26 = -1;
-        v26 = v27;
+        v26 = (unsigned int *)v27;
       }
 LABEL_52:
       v28 = *(_DWORD *)(a2 + 68);

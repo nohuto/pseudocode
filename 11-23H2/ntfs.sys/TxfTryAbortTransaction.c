@@ -34,17 +34,16 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
   _QWORD *v26; // rdx
   _KMUTANT *v27; // rcx
   void *v28; // rcx
-  __int64 v29; // rcx
+  _QWORD *Buffer; // rcx
   _QWORD *v30; // rax
   bool v31; // zf
   bool v32; // [rsp+40h] [rbp-20h]
   int v33; // [rsp+40h] [rbp-20h]
   __int128 v34; // [rsp+50h] [rbp-10h] BYREF
-  __int64 v35; // [rsp+B0h] [rbp+50h] BYREF
-  char v36; // [rsp+B8h] [rbp+58h]
+  CLFS_WRITE_ENTRY v35; // [rsp+B0h] [rbp+50h] BYREF
 
-  v35 = a3;
-  v36 = 0;
+  v35.Buffer = (PVOID)a3;
+  LOBYTE(v35.ByteLength) = 0;
   v32 = 0;
   v6 = a3;
   v9 = 0;
@@ -78,7 +77,7 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
       ;
     }
     v6 = (LONGLONG)(i - 52);
-    v35 = v6;
+    v35.Buffer = (PVOID)v6;
   }
   if ( !ExIsResourceAcquiredExclusiveLite((PERESOURCE)(*(_QWORD *)(v6 + 24) + 80LL)) )
   {
@@ -115,7 +114,7 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
   }
   else
   {
-    v36 = 1;
+    LOBYTE(v35.ByteLength) = 1;
     v20 = *(void **)(v6 + 240);
     ObfReferenceObject(v20);
     v19 = *(_DWORD *)(v6 + 16);
@@ -176,7 +175,7 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
     *(_DWORD *)(a1 + 4) |= 0x200u;
     v32 = (v33 & 0x200) != 0;
   }
-  if ( v36 )
+  if ( LOBYTE(v35.ByteLength) )
   {
     v10 = TmRollbackEnlistment((PKENLISTMENT)v20, 0LL);
     ObfDereferenceObject(v20);
@@ -227,11 +226,11 @@ __int64 __fastcall TxfTryAbortTransaction(__int64 a1, __int64 a2, __int64 a3, ch
     {
       ZwClose(v28);
     }
-    v29 = v35;
-    v30 = (_QWORD *)(v35 + 416);
-    *(_QWORD *)(v35 + 424) = v35 + 416;
+    Buffer = v35.Buffer;
+    v30 = (char *)v35.Buffer + 416;
+    *((_QWORD *)v35.Buffer + 53) = (char *)v35.Buffer + 416;
     *v30 = v30;
-    *(_QWORD *)(v29 + 440) = 0LL;
+    Buffer[55] = 0LL;
   }
   TxfDereferenceTransaction(&v35, 0);
 LABEL_66:

@@ -8,26 +8,26 @@
  *     KxReleaseSpinLock
  */
 
-__int64 __fastcall IopRemoveTimerFromTimerList(__int64 a1)
+__int64 __fastcall IopRemoveTimerFromTimerList(PIO_TIMER a1)
 {
   unsigned __int64 v2; // rbx
-  __int64 v3; // r8
-  _QWORD *v4; // rax
+  struct _LIST_ENTRY *Flink; // r8
+  struct _LIST_ENTRY *Blink; // rax
   __int64 result; // rax
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
   bool v8; // zf
 
   v2 = KeAcquireSpinLockRaiseToDpc(&IopTimerLock);
-  v3 = *(_QWORD *)(a1 + 8);
-  v4 = *(_QWORD **)(a1 + 16);
-  if ( *(_QWORD *)(v3 + 8) != a1 + 8 || *v4 != a1 + 8 )
+  Flink = a1->TimerList.Flink;
+  Blink = a1->TimerList.Blink;
+  if ( Flink->Blink != &a1->TimerList || Blink->Flink != &a1->TimerList )
   {
     __fastfail(3u);
   }
-  *v4 = v3;
-  *(_QWORD *)(v3 + 8) = v4;
-  if ( *(_WORD *)(a1 + 2) )
+  Blink->Flink = Flink;
+  Flink->Blink = Blink;
+  if ( a1->TimerFlag )
   {
     --IopTimerCount;
   }
@@ -47,7 +47,7 @@ __int64 __fastcall IopRemoveTimerFromTimerList(__int64 a1)
       SchedulerAssist[5] &= result;
       if ( v8 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

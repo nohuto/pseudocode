@@ -11,11 +11,11 @@
 
 void __fastcall std::swap<winrt::Windows::Internal::Shell::IRemoteSystemDataModelStatics,0>(__int64 *a1, __int64 *a2)
 {
-  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v3; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = *a1;
+  v3.lpVtbl = (IUnknownVtbl *)*a1;
   *a1 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, a2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, (struct IUnknown *)a2);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, &v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v3);
 }

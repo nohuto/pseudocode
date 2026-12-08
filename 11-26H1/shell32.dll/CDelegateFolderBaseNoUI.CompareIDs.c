@@ -132,7 +132,7 @@ LABEL_25:
                 }
                 else
                 {
-                  v14 = ILCompareRelIDs((__int64 *)v7, (unsigned __int16 *)a3, (unsigned __int16 *)a4, v9);
+                  v14 = ILCompareRelIDs(v7, (unsigned __int16 *)a3, (unsigned __int16 *)a4, v9);
                 }
                 PropertyStorageFromIDList = v14;
               }

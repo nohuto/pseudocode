@@ -12,7 +12,7 @@
 
 char __fastcall MmGetImageFileSignatureInformation(__int64 a1)
 {
-  __int64 *v1; // rcx
+  SECTION_OBJECT_POINTERS *v1; // rcx
   __int64 v2; // rax
   _QWORD *v3; // rbx
   LONG *v5; // rdi
@@ -21,7 +21,7 @@ char __fastcall MmGetImageFileSignatureInformation(__int64 a1)
   LONG *v8; // rcx
   KIRQL OldIrql; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *(__int64 **)(a1 + 40);
+  v1 = *(SECTION_OBJECT_POINTERS **)(a1 + 40);
   OldIrql = 0;
   if ( !v1 )
   {

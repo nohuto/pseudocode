@@ -108,52 +108,52 @@ LABEL_3:
     case 0x32C01Cu:
     case 0x32C040u:
     case 0x32C048u:
-      Status = ACPIIoctlAsyncEvalControlMethod((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlAsyncEvalControlMethod((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     case 0x32C004u:
     case 0x32C018u:
     case 0x32C03Cu:
     case 0x32C044u:
-      Status = ACPIIoctlEvalControlMethod((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlEvalControlMethod((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     case 0x32C008u:
-      Status = ACPIIoctlRegisterOpRegionHandler((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlRegisterOpRegionHandler((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     case 0x32C00Cu:
-      Status = ACPIIoctlUnRegisterOpRegionHandler((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlUnRegisterOpRegionHandler((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     case 0x32C010u:
-      Status = ACPIIoctlAcquireGlobalLock(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlAcquireGlobalLock(BugCheckParameter3, Irp, CurrentStackLocation);
       break;
     case 0x32C014u:
-      Status = ACPIIoctlReleaseGlobalLock(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlReleaseGlobalLock(BugCheckParameter3, Irp, CurrentStackLocation);
       break;
     case 0x32C020u:
-      Status = ACPIIoctlEnumChildren((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlEnumChildren((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     case 0x32C024u:
-      Status = ACPIIoctlQueryDeviceBiosName((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlQueryDeviceBiosName((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     case 0x32C028u:
-      Status = ACPIIoctlGetDeviceInformation((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlGetDeviceInformation((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     case 0x32C02Cu:
-      Status = ACPIIoctlTranslateBiosResources((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlTranslateBiosResources((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     case 0x32C030u:
-      Status = ACPIIoctlRegisterDeviceFirmwareLock(v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlRegisterDeviceFirmwareLock(v5, Irp, CurrentStackLocation);
       break;
     case 0x32C034u:
-      Status = ACPIIoctlUnregisterDeviceFirmwareLockHandler(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlUnregisterDeviceFirmwareLockHandler(BugCheckParameter3, Irp, CurrentStackLocation);
       break;
     case 0x32C038u:
-      Status = ACPIIoctlGetDeviceSpecificData((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlGetDeviceSpecificData((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     case 0x32C04Cu:
       Status = ACPIIoctlEvaluateUsb4Osc((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
       break;
     case 0x32C050u:
-      Status = ACPIIoctlQueryDeviceBiosNameEx((ULONG_PTR)v5, Irp, (__int64)CurrentStackLocation);
+      Status = ACPIIoctlQueryDeviceBiosNameEx((ULONG_PTR)v5, Irp, CurrentStackLocation);
       break;
     default:
       goto LABEL_3;

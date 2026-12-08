@@ -14,18 +14,18 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
         LPVOID *a1,
         __int64 *a2)
 {
-  unsigned __int64 v2; // r8
+  IRawElementProviderSimple *v2; // r8
 
-  v2 = a2[1];
-  if ( v2 == -1LL )
+  v2 = (IRawElementProviderSimple *)a2[1];
+  if ( v2 == (IRawElementProviderSimple *)-1LL )
   {
     if ( *a2 )
     {
       do
       {
-        ++v2;
+        v2 = (IRawElementProviderSimple *)((char *)v2 + 1);
       }
-      while ( *(_WORD *)(*a2 + 2 * v2) );
+      while ( *(_WORD *)(*a2 + 2LL * (_QWORD)v2) );
     }
     else
     {

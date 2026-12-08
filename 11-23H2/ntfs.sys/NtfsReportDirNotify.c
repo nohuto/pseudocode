@@ -26,7 +26,7 @@
 
 void __fastcall NtfsReportDirNotify(
         __int64 a1,
-        __int64 a2,
+        PFILE_OBJECT a2,
         __int64 a3,
         unsigned __int16 *a4,
         unsigned int a5,
@@ -39,16 +39,16 @@ void __fastcall NtfsReportDirNotify(
   __int64 v12; // rsi
   __int64 v13; // r8
   __int16 *v14; // rdi
-  __int64 v15; // r13
-  __int64 v16; // rax
-  __int64 v17; // r14
+  _QWORD *PrivateCacheMap; // r13
+  PFILE_OBJECT v16; // rax
+  _QWORD *p_Type; // r14
   char v18; // dl
   __int64 v19; // rax
   char v20; // r12
   __int64 v21; // rax
   int v22; // edx
   __int64 v23; // rcx
-  char v24; // al
+  int v24; // eax
   char **v25; // rcx
   char **v26; // rdx
   void *v27; // r10
@@ -67,7 +67,7 @@ void __fastcall NtfsReportDirNotify(
   __int64 v40; // [rsp+78h] [rbp-50h]
   __int64 v41; // [rsp+80h] [rbp-48h] BYREF
   __int64 v42; // [rsp+88h] [rbp-40h]
-  __int64 v43; // [rsp+90h] [rbp-38h]
+  PFILE_OBJECT v43; // [rsp+90h] [rbp-38h]
   __int64 v44; // [rsp+98h] [rbp-30h]
   char v46; // [rsp+D8h] [rbp+10h]
 
@@ -80,25 +80,25 @@ void __fastcall NtfsReportDirNotify(
   v38 = 0;
   v39 = 0;
   v36 = 0;
-  v15 = 0LL;
+  PrivateCacheMap = 0LL;
   v16 = 0LL;
   v41 = 0LL;
   LODWORD(v42) = 0;
   v43 = 0LL;
-  v17 = a2;
-  if ( a2 && *(_WORD *)a2 == 1803 )
+  p_Type = &a2->Type;
+  if ( a2 && a2->Type == 1803 )
   {
     v16 = a2;
     v43 = a2;
-    v17 = *(_QWORD *)(a2 + 24);
-    v15 = *(_QWORD *)(a2 + 48);
-    a10 = v15;
+    p_Type = a2->FsContext;
+    PrivateCacheMap = a2->PrivateCacheMap;
+    a10 = (__int64)PrivateCacheMap;
   }
-  if ( v17 )
+  if ( p_Type )
   {
     if ( v16 )
     {
-      v18 = *(_BYTE *)(*(_QWORD *)(v16 + 192) + 65LL);
+      v18 = BYTE1(v16->IrpList.Flink[4].Flink);
     }
     else
     {
@@ -125,11 +125,11 @@ void __fastcall NtfsReportDirNotify(
       v33 = *(_QWORD *)(v30 + 24);
       if ( v33 )
       {
-        v15 = *(_QWORD *)(v33 + 176);
+        PrivateCacheMap = *(_QWORD **)(v33 + 176);
       }
       else
       {
-        v15 = 0LL;
+        PrivateCacheMap = 0LL;
       }
     }
     v20 = a8;
@@ -137,7 +137,7 @@ void __fastcall NtfsReportDirNotify(
     {
       LOBYTE(v34) = 1;
       NtfsNotifyFilterReportChange(
-        v17,
+        (__int64)p_Type,
         a4,
         a5,
         v18,
@@ -159,9 +159,9 @@ void __fastcall NtfsReportDirNotify(
     {
       goto LABEL_54;
     }
-    if ( v15 )
+    if ( PrivateCacheMap )
     {
-      v21 = *(_QWORD *)(v15 + 328);
+      v21 = PrivateCacheMap[41];
       if ( v21 )
       {
         if ( !*(_QWORD *)(v21 + 24) )
@@ -170,7 +170,7 @@ void __fastcall NtfsReportDirNotify(
         }
       }
     }
-    v12 = *(_QWORD *)(v17 + 512);
+    v12 = p_Type[64];
     v44 = v12;
     if ( !v12 )
     {
@@ -216,7 +216,7 @@ LABEL_54:
       v27 = 0LL;
     }
     v28 = v46 == 2 ? 0LL : (void *)(*((_QWORD *)a4 + 1) + a5);
-    TxfInsertIsoNames(a1, v17, v28, (*a4 - a5) >> 1, v27, (*a4 - a5) >> 1, v35, v26, v25);
+    TxfInsertIsoNames(a1, (__int64)p_Type, v28, (*a4 - a5) >> 1, v27, (*a4 - a5) >> 1, v35, v26, v25);
     v29 = v40;
     v14 = v37;
     if ( v46 == 2 )
@@ -226,12 +226,12 @@ LABEL_54:
     else
     {
       *((_QWORD *)v37 + 3) = v40;
-      if ( v15 )
+      if ( PrivateCacheMap )
       {
-        *((_QWORD *)v14 + 2) = *(_QWORD *)(v15 + 8);
+        *((_QWORD *)v14 + 2) = PrivateCacheMap[1];
       }
     }
-    if ( TxfTransAddTxfScbToPendingList(v29, *(_QWORD *)(v17 + 512), 0) )
+    if ( TxfTransAddTxfScbToPendingList(v29, p_Type[64], 0) )
     {
 LABEL_18:
       v22 = v39;
@@ -239,7 +239,7 @@ LABEL_18:
     else
     {
       v22 = 1;
-      ++*(_DWORD *)(*(_QWORD *)(v17 + 512) + 28LL);
+      ++*(_DWORD *)(p_Type[64] + 28LL);
     }
     if ( a8 != 1 )
     {
@@ -254,8 +254,8 @@ LABEL_23:
           *((_BYTE *)v14 + 3) = v23;
           if ( !*(_QWORD *)(v12 + 48) )
           {
-            NtfsIncrementCloseCounts(v23, v17, 0, 0);
-            *(_QWORD *)(v12 + 48) = v17;
+            NtfsIncrementCloseCounts(v23, (__int64)p_Type, 0, 0);
+            *(_QWORD *)(v12 + 48) = p_Type;
           }
           goto LABEL_54;
         case 4:
@@ -264,7 +264,7 @@ LABEL_21:
           *((_BYTE *)v14 + 3) &= ~1u;
           if ( !v22 )
           {
-            TxfTransAddTxfScbToPendingList(v40, *(_QWORD *)(v17 + 512), 1);
+            TxfTransAddTxfScbToPendingList(v40, p_Type[64], 1);
           }
           goto LABEL_23;
       }
@@ -290,7 +290,7 @@ LABEL_21:
       }
       v20 = 1;
     }
-    v24 = *((_BYTE *)v14 + 3) & 0xFD;
+    LOBYTE(v24) = *((_BYTE *)v14 + 3) & 0xFD;
 LABEL_33:
     *((_BYTE *)v14 + 3) = v24;
     goto LABEL_23;

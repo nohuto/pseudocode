@@ -31,38 +31,36 @@ __int64 __fastcall EffectPack::SetDeviceFormatSwAudioEngine(EffectPack *this, __
   int v8; // eax
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 v13; // esi
-  CEndpointCharacteristics *v14; // r15
-  __int64 *v15; // rdx
-  struct _GUID v16; // xmm6
+  enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 v11; // esi
+  CEndpointCharacteristics *v12; // r15
+  __int64 *v13; // rdx
+  struct _GUID v14; // xmm6
   unsigned int SharedModeEnginePeriodicityForTranslatedProcessingMode; // edi
-  struct EffectPack *v18; // rdx
-  int v19; // eax
-  int v20; // eax
-  void *v21; // rcx
+  struct EffectPack *v16; // rdx
+  int v17; // eax
+  int v18; // eax
+  void *v19; // rcx
   int updated; // eax
-  __int128 *v23; // rax
+  __int128 *v21; // rax
+  int v22; // eax
+  int v23; // eax
   int v24; // eax
   int v25; // eax
-  int v26; // eax
-  int v27; // eax
-  struct _GUID v28; // [rsp+58h] [rbp-59h] BYREF
-  char v29; // [rsp+68h] [rbp-49h]
-  EffectPack *v30; // [rsp+78h] [rbp-39h]
-  char v31; // [rsp+80h] [rbp-31h]
-  _QWORD v32[3]; // [rsp+88h] [rbp-29h] BYREF
-  _BYTE v33[32]; // [rsp+A0h] [rbp-11h] BYREF
+  struct _GUID v26; // [rsp+58h] [rbp-59h] BYREF
+  char v27; // [rsp+68h] [rbp-49h]
+  EffectPack *v28; // [rsp+78h] [rbp-39h]
+  char v29; // [rsp+80h] [rbp-31h]
+  _QWORD v30[3]; // [rsp+88h] [rbp-29h] BYREF
+  _BYTE v31[32]; // [rsp+A0h] [rbp-11h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+110h] [rbp+5Fh]
-  int v35; // [rsp+118h] [rbp+67h] BYREF
-  enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 v36; // [rsp+120h] [rbp+6Fh] BYREF
+  int v33; // [rsp+118h] [rbp+67h] BYREF
+  enum __MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001 v34; // [rsp+120h] [rbp+6Fh] BYREF
   LPVOID pv; // [rsp+128h] [rbp+77h] BYREF
-  __int64 v38; // [rsp+130h] [rbp+7Fh] BYREF
+  __int64 v36; // [rsp+130h] [rbp+7Fh] BYREF
 
-  v36 = a2;
-  v30 = this;
-  v31 = 1;
+  v34 = a2;
+  v28 = this;
+  v29 = 1;
   if ( a3 )
   {
     v8 = ValidateUncompressedWaveFormatEx(a3);
@@ -77,34 +75,34 @@ __int64 __fastcall EffectPack::SetDeviceFormatSwAudioEngine(EffectPack *this, __
       CEndpointCharacteristics::ClearMixFormatCache(*((_QWORD *)this + 198), 0);
       return DeviceFormatAndSpatialSettings;
     }
-    v28 = 0LL;
-    EffectPack::GetDefaultConnectorProcessingModeConfiguration((_RTL_CRITICAL_SECTION *)this, v36, &v28, 0LL, 0LL);
-    v13 = v36;
-    v14 = (CEndpointCharacteristics *)*((_QWORD *)this + 198);
-    if ( (unsigned __int64)(int)v36 >= *((_QWORD *)this + 236) )
+    v26 = 0LL;
+    EffectPack::GetDefaultConnectorProcessingModeConfiguration((_RTL_CRITICAL_SECTION *)this, v34, &v26, 0LL, 0LL);
+    v11 = v34;
+    v12 = (CEndpointCharacteristics *)*((_QWORD *)this + 198);
+    if ( (unsigned __int64)(int)v34 >= *((_QWORD *)this + 236) )
     {
-      _o_terminate(v10, v9, v11, v12);
+      _o_terminate(v10, v9);
       __debugbreak();
       JUMPOUT(0x180042DECLL);
     }
-    v15 = (__int64 *)(*((_QWORD *)this + 237) + 24LL * (int)v36);
-    v35 = 0;
-    v16 = v28;
+    v13 = (__int64 *)(*((_QWORD *)this + 237) + 24LL * (int)v34);
+    v33 = 0;
+    v14 = v26;
     SharedModeEnginePeriodicityForTranslatedProcessingMode = CEndpointCharacteristics::GetSharedModeEnginePeriodicityForTranslatedProcessingMode(
-                                                               (__int64)v14,
-                                                               v36,
+                                                               (__int64)v12,
+                                                               v34,
                                                                &a3->wFormatTag,
-                                                               &v28,
-                                                               v15,
+                                                               &v26,
+                                                               v13,
                                                                0,
-                                                               &v35,
+                                                               &v33,
                                                                0LL,
                                                                0LL,
                                                                0LL);
     if ( SharedModeEnginePeriodicityForTranslatedProcessingMode == -2004287480 )
     {
-      v28 = v16;
-      if ( CEndpointCharacteristics::ConnectorProbablySupportsFormat(v14, v13, &v28, a3) )
+      v26 = v14;
+      if ( CEndpointCharacteristics::ConnectorProbablySupportsFormat(v12, v11, &v26, a3) )
       {
         SharedModeEnginePeriodicityForTranslatedProcessingMode = -2005139389;
       }
@@ -131,49 +129,49 @@ __int64 __fastcall EffectPack::SetDeviceFormatSwAudioEngine(EffectPack *this, __
         CEndpointCharacteristics::ClearMixFormatCache(*((_QWORD *)this + 198), 0);
         return DeviceFormatAndSpatialSettings;
       }
-      v19 = CEndpointCharacteristics::TryAddFormat(*((CEndpointCharacteristics **)this + 198), v18, a3);
-      DeviceFormatAndSpatialSettings = v19;
-      if ( v19 < 0 )
+      v17 = CEndpointCharacteristics::TryAddFormat(*((CEndpointCharacteristics **)this + 198), v16, a3);
+      DeviceFormatAndSpatialSettings = v17;
+      if ( v17 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           8590LL,
           (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-          (const char *)(unsigned int)v19);
+          (const char *)(unsigned int)v17);
         CEndpointCharacteristics::ClearMixFormatCache(*((_QWORD *)this + 198), 0);
         return DeviceFormatAndSpatialSettings;
       }
-      v28 = v16;
-      v20 = EffectPack::ConfirmDeviceFormat((CEndpointCharacteristics **)this, a3, &v28, (unsigned int)v36, 0);
-      DeviceFormatAndSpatialSettings = v20;
-      if ( v20 < 0 )
+      v26 = v14;
+      v18 = EffectPack::ConfirmDeviceFormat((CEndpointCharacteristics **)this, a3, &v26, (unsigned int)v34, 0);
+      DeviceFormatAndSpatialSettings = v18;
+      if ( v18 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           8593LL,
           (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-          (const char *)(unsigned int)v20);
+          (const char *)(unsigned int)v18);
         CEndpointCharacteristics::ClearMixFormatCache(*((_QWORD *)this + 198), 0);
         return DeviceFormatAndSpatialSettings;
       }
     }
     pv = 0LL;
-    *(_QWORD *)&v28.Data1 = &pv;
-    *(_QWORD *)v28.Data4 = 0LL;
-    v29 = 1;
+    *(_QWORD *)&v26.Data1 = &pv;
+    *(_QWORD *)v26.Data4 = 0LL;
+    v27 = 1;
     DeviceFormatAndSpatialSettings = EffectPack::GetDeviceFormatAndSpatialSettings(
                                        (CEndpointCharacteristics **)this,
                                        0,
                                        0,
-                                       (struct tWAVEFORMATEX **)v28.Data4,
+                                       (struct tWAVEFORMATEX **)v26.Data4,
                                        0LL,
                                        0LL,
                                        0LL);
-    if ( v29 )
+    if ( v27 )
     {
       wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
-        *(void ***)&v28.Data1,
-        *(void **)v28.Data4);
+        *(void ***)&v26.Data1,
+        *(void **)v26.Data4);
     }
     if ( (DeviceFormatAndSpatialSettings & 0x80000000) != 0 )
     {
@@ -182,11 +180,11 @@ __int64 __fastcall EffectPack::SetDeviceFormatSwAudioEngine(EffectPack *this, __
         8602LL,
         (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
         (const char *)DeviceFormatAndSpatialSettings);
-      v21 = pv;
+      v19 = pv;
       pv = 0LL;
-      if ( v21 )
+      if ( v19 )
       {
-        CoTaskMemFree(v21);
+        CoTaskMemFree(v19);
       }
       CEndpointCharacteristics::ClearMixFormatCache(*((_QWORD *)this + 198), 0);
       return DeviceFormatAndSpatialSettings;
@@ -194,7 +192,7 @@ __int64 __fastcall EffectPack::SetDeviceFormatSwAudioEngine(EffectPack *this, __
     updated = CEndpointCharacteristics::UpdateDeviceFormatEPProperty(
                 *((CEndpointCharacteristics **)this + 198),
                 0,
-                v36,
+                v34,
                 a3);
     DeviceFormatAndSpatialSettings = updated;
     if ( updated < 0 )
@@ -210,74 +208,74 @@ __int64 __fastcall EffectPack::SetDeviceFormatSwAudioEngine(EffectPack *this, __
       CEndpointCharacteristics::ClearMixFormatCache(*((_QWORD *)this + 198), 0);
       return DeviceFormatAndSpatialSettings;
     }
-    v23 = (__int128 *)lambda_adf2b657dbd6989f460a34e27240240f_::_lambda_adf2b657dbd6989f460a34e27240240f_(
-                        v32,
+    v21 = (__int128 *)lambda_adf2b657dbd6989f460a34e27240240f_::_lambda_adf2b657dbd6989f460a34e27240240f_(
+                        v30,
                         (__int64)this,
-                        (__int64)&v36,
+                        (__int64)&v34,
                         (__int64)&pv);
-    wil::scope_exit__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v33, v23);
-    v24 = EffectPack::DeriveAndCacheMixFormatsForConnector(this, eHostProcessConnector);
-    DeviceFormatAndSpatialSettings = v24;
-    if ( v24 < 0 )
+    wil::scope_exit__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v31, v21);
+    v22 = EffectPack::DeriveAndCacheMixFormatsForConnector(this, eHostProcessConnector);
+    DeviceFormatAndSpatialSettings = v22;
+    if ( v22 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         8614LL,
         (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-        (const char *)(unsigned int)v24);
-      wil::details::lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___::_lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v33);
+        (const char *)(unsigned int)v22);
+      wil::details::lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___::_lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v31);
       wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
         &pv,
         0LL);
       CEndpointCharacteristics::ClearMixFormatCache(*((_QWORD *)this + 198), 0);
       return DeviceFormatAndSpatialSettings;
     }
-    v25 = EffectPack::DeriveAndCacheMixFormatsForConnector(this, eKeywordDetectorConnector);
-    if ( v25 < 0 )
+    v23 = EffectPack::DeriveAndCacheMixFormatsForConnector(this, eKeywordDetectorConnector);
+    if ( v23 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         8618LL,
         (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-        (const char *)(unsigned int)v25);
+        (const char *)(unsigned int)v23);
     }
-    v38 = 0LL;
-    v26 = CEndpointCharacteristics::SetProcessingPeriod(*((CEndpointCharacteristics **)this + 198), (BYTE *)&v38);
-    DeviceFormatAndSpatialSettings = v26;
-    if ( v26 < 0 )
+    v36 = 0LL;
+    v24 = CEndpointCharacteristics::SetProcessingPeriod(*((CEndpointCharacteristics **)this + 198), (BYTE *)&v36);
+    DeviceFormatAndSpatialSettings = v24;
+    if ( v24 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         8627LL,
         (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-        (const char *)(unsigned int)v26);
-      wil::details::lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___::_lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v33);
+        (const char *)(unsigned int)v24);
+      wil::details::lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___::_lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v31);
       wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
         &pv,
         0LL);
       CEndpointCharacteristics::ClearMixFormatCache(*((_QWORD *)this + 198), 0);
       return DeviceFormatAndSpatialSettings;
     }
-    v28 = 0LL;
-    EffectPack::GetDefaultConnectorProcessingModeConfiguration((_RTL_CRITICAL_SECTION *)this, v36, &v28, 0LL, 0LL);
-    v27 = EffectPack::ConfirmDeviceFormat((CEndpointCharacteristics **)this, a3, &v28, (unsigned int)v36, 1);
-    DeviceFormatAndSpatialSettings = v27;
-    if ( v27 < 0 )
+    v26 = 0LL;
+    EffectPack::GetDefaultConnectorProcessingModeConfiguration((_RTL_CRITICAL_SECTION *)this, v34, &v26, 0LL, 0LL);
+    v25 = EffectPack::ConfirmDeviceFormat((CEndpointCharacteristics **)this, a3, &v26, (unsigned int)v34, 1);
+    DeviceFormatAndSpatialSettings = v25;
+    if ( v25 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         8639LL,
         (__int64)"avcore\\audiocore\\server\\lib\\audioserviceutil\\endpointcharacteristics.cpp",
-        (const char *)(unsigned int)v27);
-      wil::details::lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___::_lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v33);
+        (const char *)(unsigned int)v25);
+      wil::details::lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___::_lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v31);
       wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
         &pv,
         0LL);
       CEndpointCharacteristics::ClearMixFormatCache(*((_QWORD *)this + 198), 0);
       return DeviceFormatAndSpatialSettings;
     }
-    v33[24] = 0;
-    wil::details::lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___::_lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v33);
+    v31[24] = 0;
+    wil::details::lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___::_lambda_call__lambda_adf2b657dbd6989f460a34e27240240f___((__int64)v31);
     wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
       &pv,
       0LL);

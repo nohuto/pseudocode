@@ -70,7 +70,7 @@ __int64 __fastcall IPSecNsProcessOutboundSecurePacketIcmpError(int a1, int a2, _
             v17 = (unsigned __int16)(v20 + ~*(_WORD *)(v11 + 2));
             *(_WORD *)(v11 + 2) = ~(v17 + HIWORD(v16) + ((unsigned int)(v17 + HIWORD(v16)) >> 16));
           }
-          IPSecSetICMPErrorToNetBuffer((__int64)a4, v11, (__int64)&v22);
+          IPSecSetICMPErrorToNetBuffer(a4, v11, (__int64)&v22);
         }
         WfpReleaseFastWriteLock(&gNsConnDbLock, &v19);
       }

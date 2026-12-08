@@ -7,7 +7,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall _GetCachedProperty(__int64 a1, __int64 a2, int a3, int *a4, __int64 a5)
+__int64 __fastcall _GetCachedProperty(struct IShellItem2 *a1, __int64 a2, int a3, int *a4, __int64 a5)
 {
   int v9; // ebx
   __int64 result; // rax
@@ -19,7 +19,7 @@ __int64 __fastcall _GetCachedProperty(__int64 a1, __int64 a2, int a3, int *a4, _
   {
     goto LABEL_6;
   }
-  result = (*(__int64 (__fastcall **)(__int64, __int64, int *))(*(_QWORD *)a1 + 64LL))(a1, a2, &v11);
+  result = ((__int64 (__fastcall *)(struct IShellItem2 *, __int64, int *))a1->lpVtbl->GetPropertyStore)(a1, a2, &v11);
   if ( (int)result < 0 )
   {
     goto LABEL_7;
@@ -31,7 +31,7 @@ LABEL_6:
   }
   else
   {
-    result = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)a1 + 40LL))(a1, a2, a5);
+    result = ((__int64 (__fastcall *)(struct IShellItem2 *, __int64, __int64))a1->lpVtbl->GetDisplayName)(a1, a2, a5);
   }
 LABEL_7:
   if ( a4 )

@@ -37,7 +37,7 @@ void __fastcall TouchEdgeGestureManager::Initialize(TouchEdgeGestureManager *thi
     "TouchEdgeGestureManager::Initialize");
   if ( *((_QWORD *)this + 5) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 5);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 5);
   }
   Service = IUnknown_QueryService(
               v2,
@@ -59,7 +59,7 @@ void __fastcall TouchEdgeGestureManager::Initialize(TouchEdgeGestureManager *thi
   }
   if ( *((_QWORD *)this + 7) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 7);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 7);
   }
   v5 = IUnknown_QueryService(
          v2,
@@ -72,7 +72,7 @@ void __fastcall TouchEdgeGestureManager::Initialize(TouchEdgeGestureManager *thi
   }
   if ( *((_QWORD *)this + 8) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 8);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 8);
   }
   v6 = IUnknown_QueryService(
          v2,
@@ -85,7 +85,7 @@ void __fastcall TouchEdgeGestureManager::Initialize(TouchEdgeGestureManager *thi
   }
   if ( *((_QWORD *)this + 10) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 10);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 10);
   }
   v7 = IUnknown_QueryService(
          v2,

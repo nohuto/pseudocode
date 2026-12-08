@@ -40,7 +40,7 @@ void __fastcall CServiceModule::OnSystemTextInputProcessRequest(
   __int64 v19; // rdx
   __int64 v20; // r8
   int *v21; // r9
-  struct _GUID *v22; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v22; // rcx
   unsigned __int16 v23; // dx
   __int64 v24; // rdx
   const unsigned __int16 **v25; // rdx
@@ -63,11 +63,11 @@ void __fastcall CServiceModule::OnSystemTextInputProcessRequest(
          (__int64)a2,
          a3,
          a4)
-    && WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-    && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x71u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnSystemTextInputProcessRequest",
@@ -119,12 +119,12 @@ void __fastcall CServiceModule::OnSystemTextInputProcessRequest(
               v16,
               v14,
               v15)
-        && WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-        && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         LODWORD(v29) = *((_DWORD *)a2 + 1);
         WPP_SF_sl(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x72u,
           (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
           "PENSERVICE_CServiceModule::OnSystemTextInputProcessRequest",
@@ -148,12 +148,13 @@ void __fastcall CServiceModule::OnSystemTextInputProcessRequest(
               v21) )
       {
         v22 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
         {
           v23 = 115;
 LABEL_35:
           WPP_SF_s(
-            *(_QWORD *)&v22[1].Data1,
+            v22->Logger,
             v23,
             (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
             "PENSERVICE_CServiceModule::OnSystemTextInputProcessRequest");
@@ -163,11 +164,12 @@ LABEL_35:
   }
   else if ( *((_BYTE *)this + 64) || *((_BYTE *)a2 + 8) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       LODWORD(v29) = *((_DWORD *)a2 + 1);
       WPP_SF_sl(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x74u,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::OnSystemTextInputProcessRequest",
@@ -185,7 +187,8 @@ LABEL_35:
       a2,
       (const struct CPenProcessStartInfo *)&v30);
     v22 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       v23 = 117;
       goto LABEL_35;
@@ -207,11 +210,11 @@ LABEL_35:
          v26,
          v27,
          v28)
-    && WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-    && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x76u,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnSystemTextInputProcessRequest");

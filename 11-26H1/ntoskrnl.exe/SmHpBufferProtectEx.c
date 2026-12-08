@@ -77,7 +77,7 @@ __int64 __fastcall SmHpBufferProtectEx(__int64 a1, __int64 a2, char a3, unsigned
             memmove(v16 + 6, v12, 0x1000uLL);
             if ( !KeRegisterBugCheckReasonCallback(
                     v15,
-                    SmFatalHeapCorruptionDumpCallback,
+                    (PKBUGCHECK_REASON_CALLBACK_ROUTINE)SmFatalHeapCorruptionDumpCallback,
                     KbCallbackSecondaryDumpData,
                     (PUCHAR)"nt!store memory compression") )
             {

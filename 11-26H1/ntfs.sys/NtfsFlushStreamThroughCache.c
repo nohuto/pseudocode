@@ -41,8 +41,8 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   __int64 v15; // rdx
   int v16; // eax
   __int64 v17; // r12
-  __int64 QuadPart; // rdx
-  __int64 v19; // rsi
+  LONGLONG QuadPart; // rdx
+  LONGLONG v19; // rsi
   bool v20; // cc
   __int64 v21; // rcx
   __int64 v22; // rcx
@@ -51,8 +51,8 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   __int64 v26; // r13
   char IsRangeAllocated; // al
   int v28; // ecx
-  __int64 v29; // rdx
-  __int64 v30; // r8
+  LONGLONG v29; // rdx
+  LONGLONG v30; // r8
   LONGLONG v31; // r10
   LONGLONG v32; // rcx
   int v33; // r9d
@@ -66,7 +66,7 @@ __int64 __fastcall NtfsFlushStreamThroughCache(
   signed __int64 v41; // rcx
   _QWORD *v42; // rdx
   signed __int64 v43; // r11
-  __int64 v44; // rax
+  LONGLONG v44; // rax
   __int64 v45; // [rsp+30h] [rbp-78h] BYREF
   PMDL v46; // [rsp+38h] [rbp-70h] BYREF
   PMDL MdlChain; // [rsp+40h] [rbp-68h] BYREF

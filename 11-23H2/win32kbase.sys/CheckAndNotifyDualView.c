@@ -73,7 +73,7 @@ __int64 __fastcall CheckAndNotifyDualView(const UNICODE_STRING *a1, __int64 a2)
   v51 = 0;
   v42 = 0;
   v4 = 1;
-  v5 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v5 = *(_QWORD *)(SGDGetSessionState() + 24);
   v6 = *(_QWORD *)(v5 + 1264);
   if ( !v6 )
   {

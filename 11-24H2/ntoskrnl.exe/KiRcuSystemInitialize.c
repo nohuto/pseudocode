@@ -8,7 +8,7 @@
  *     KiSrcuProcessorInitialize
  */
 
-void __fastcall KiRcuSystemInitialize(__int64 a1)
+void __fastcall KiRcuSystemInitialize(struct _KPRCB *a1)
 {
   unsigned int v1; // r9d
   _QWORD *v2; // r10
@@ -69,9 +69,9 @@ void __fastcall KiRcuSystemInitialize(__int64 a1)
   Dpc.DeferredContext = 0LL;
   Dpc.DpcData = 0LL;
   Dpc.ProcessorHistory = 0LL;
-  v10 = (char *)&KiRcuData + 32 * *(unsigned int *)(a1 + 36);
-  v12 = *(_DWORD *)(a1 + 36) % (unsigned int)(unsigned __int8)byte_140F21DE1;
-  v11 = *(_DWORD *)(a1 + 36) / (unsigned int)(unsigned __int8)byte_140F21DE1;
+  v10 = (char *)&KiRcuData + 32 * a1->Number;
+  v12 = a1->Number % (unsigned __int8)byte_140F21DE1;
+  v11 = a1->Number / (unsigned __int8)byte_140F21DE1;
   *((_QWORD *)v10 + 2) = a1;
   v13 = qword_140F21DF0 + 72 * v11;
   *(_QWORD *)v10 = 1LL << v12;
@@ -100,5 +100,5 @@ void __fastcall KiRcuSystemInitialize(__int64 a1)
   *(_QWORD *)(v13 + 16) |= *(_QWORD *)v10;
   KeReleaseSpinLock((PKSPIN_LOCK)(v13 + 32), v18);
   *((_DWORD *)v10 + 6) |= 1u;
-  KiSrcuProcessorInitialize(a1, 1);
+  KiSrcuProcessorInitialize((__int64)a1, 1);
 }

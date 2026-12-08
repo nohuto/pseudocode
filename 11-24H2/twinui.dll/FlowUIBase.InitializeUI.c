@@ -52,8 +52,8 @@ __int64 __fastcall FlowUIBase::InitializeUI(
 
   v6 = (_QWORD *)((char *)this + 216);
   Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-    (__int64 *)this + 27,
-    (__int64)a5);
+    (RTL_SRWLOCK *)this + 27,
+    (struct IWICBitmapSource *)a5);
   if ( *v6 )
   {
     (*(void (__fastcall **)(_QWORD, char *))(*(_QWORD *)*v6 + 160LL))(*v6, (char *)this + 392);

@@ -40,7 +40,7 @@ NTSTATUS __fastcall SepRmCallLsa(__int64 a1)
   struct _LIST_ENTRY *Blink; // rbx
   signed int v14; // eax
   int v15; // eax
-  NTSTATUS v16; // ebx
+  int v16; // ebx
   _KEVENT *v17; // rcx
   _QWORD *v18; // rdx
   __int64 *v19; // rcx
@@ -142,7 +142,7 @@ LABEL_55:
         *v18 = v21;
         *(_QWORD *)(v21 + 8) = v18;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

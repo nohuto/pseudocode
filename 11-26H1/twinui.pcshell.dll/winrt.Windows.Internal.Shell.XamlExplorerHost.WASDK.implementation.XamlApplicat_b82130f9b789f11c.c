@@ -43,7 +43,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   signed int v12; // eax
   struct IUnknown v13; // [rsp+20h] [rbp-E0h] BYREF
   volatile signed __int32 *v14; // [rsp+28h] [rbp-D8h] BYREF
-  __int64 (__fastcall *v15)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+30h] [rbp-D0h] BYREF
+  struct IUnknown *(__fastcall *v15)(struct IUnknown *, __int64 *); // [rsp+30h] [rbp-D0h] BYREF
   __int64 *v16; // [rsp+38h] [rbp-C8h] BYREF
   RTL_SRWLOCK *v17; // [rsp+40h] [rbp-C0h] BYREF
   unsigned int v18; // [rsp+48h] [rbp-B8h] BYREF
@@ -65,7 +65,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
   wil::com_ptr_t<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_OnLaunchedTest_WASDK,XamlExplorerHostTipTests::_tip_OnLaunchedTest_WASDK>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_OnLaunchedTest_WASDK,XamlExplorerHostTipTests::_tip_OnLaunchedTest_WASDK>,wil::err_returncode_policy>(&v14);
   CurrentThreadId = GetCurrentThreadId();
   v5 = v23;
-  v15 = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v23;
+  v15 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))v23;
   if ( v23 )
   {
     _InterlockedIncrement((volatile signed __int32 *)(v23 + 280));
@@ -102,7 +102,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
       (__int64)&v13,
       (void (__fastcall **)(__int64, __int64 *))&v15);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v14, (__int64 *)&v13);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v14, &v13);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v21);
   v7 = winrt::impl::consume_Microsoft_UI_Xaml_IApplication<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK>::Resources(
@@ -124,7 +124,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implem
       &winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IResourceDictionary>,
       &v21);
     v11 = v21;
-    v15 = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v21;
+    v15 = (struct IUnknown *(__fastcall *)(struct IUnknown *, __int64 *))v21;
   }
   else
   {

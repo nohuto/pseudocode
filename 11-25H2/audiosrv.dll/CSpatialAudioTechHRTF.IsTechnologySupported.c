@@ -114,7 +114,7 @@ char __fastcall CSpatialAudioTechHRTF::IsTechnologySupported(
                         v18,
                         v39,
                         v40,
-                        (__int64)a8);
+                        a8);
     if ( SupportedFormat )
     {
       return SupportedFormat;

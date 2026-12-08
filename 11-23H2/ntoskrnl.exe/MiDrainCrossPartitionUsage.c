@@ -47,7 +47,7 @@ void __fastcall MiDrainCrossPartitionUsage(__int64 a1)
   *(_DWORD *)(a1 + 4) |= 1u;
   *(_QWORD *)(a1 + 2416) = &Object;
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(a1 + 1408));
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

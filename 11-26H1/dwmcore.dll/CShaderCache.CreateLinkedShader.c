@@ -30,10 +30,10 @@ __int64 __fastcall CShaderCache::CreateLinkedShader(
         __int64 a3,
         __int64 *a4,
         _EVENT_DATA_DESCRIPTOR *a5,
-        _QWORD *a6)
+        _EVENT_DATA_DESCRIPTOR *a6)
 {
   unsigned int v6; // edi
-  int LinkedShader; // eax
+  int v11; // eax
   int v12; // esi
   int v13; // ebx
   CLinkedShader *v14; // rax
@@ -56,14 +56,14 @@ __int64 __fastcall CShaderCache::CreateLinkedShader(
   struct ID3D10Blob *v32; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v33; // [rsp+38h] [rbp-C8h] BYREF
   volatile signed __int32 *v34[2]; // [rsp+40h] [rbp-C0h] BYREF
-  __int128 v35; // [rsp+50h] [rbp-B0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v35; // [rsp+50h] [rbp-B0h] BYREF
   _EVENT_DATA_DESCRIPTOR v36; // [rsp+60h] [rbp-A0h] BYREF
   _OWORD v37[8]; // [rsp+70h] [rbp-90h] BYREF
   __int128 v38; // [rsp+F0h] [rbp-10h]
   char v39[32]; // [rsp+100h] [rbp+0h] BYREF
 
   v6 = 0;
-  *(_QWORD *)&v35 = a5;
+  v35.Ptr = (ULONGLONG)a5;
   v34[0] = 0LL;
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
@@ -78,9 +78,9 @@ __int64 __fastcall CShaderCache::CreateLinkedShader(
   v32 = 0LL;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v32);
   v36 = *a5;
-  LinkedShader = LinkShader(a4, a3, &v36, (char *)&v33, &v32);
-  v12 = LinkedShader;
-  if ( LinkedShader >= 0 )
+  v11 = LinkShader(a4, a3, &v36, (char *)&v33, &v32);
+  v12 = v11;
+  if ( v11 >= 0 )
   {
     if ( HIDWORD(v33) == -1 )
     {
@@ -118,7 +118,7 @@ LABEL_24:
       goto LABEL_17;
     }
     CMILRefCountImpl::AddReference((CLinkedShader *)((char *)v15 + 8));
-    *(_QWORD *)&v35 = 0LL;
+    v35.Ptr = 0LL;
     v34[0] = v16;
     Microsoft::WRL::ComPtr<CDrawListCache>::InternalRelease((volatile signed __int32 **)&v35);
 LABEL_15:
@@ -127,7 +127,7 @@ LABEL_15:
                          v39,
                          (__int64 *)v34) )
     {
-      *a6 = v16;
+      a6->Ptr = (ULONGLONG)v16;
 LABEL_17:
       v17 = v32;
       if ( v32 )
@@ -167,16 +167,10 @@ LABEL_17:
   v36.Ptr = (ULONGLONG)v27;
   if ( !v27 )
   {
-    v35 = *(_OWORD *)v35;
-    LinkedShader = CShaderCache::CreateLinkedShader(
-                     (_DWORD)a1,
-                     a2,
-                     (unsigned int)v37,
-                     (_DWORD)a4,
-                     (__int64)&v35,
-                     (__int64)&v36);
-    v12 = LinkedShader;
-    if ( LinkedShader >= 0 )
+    v35 = *(_EVENT_DATA_DESCRIPTOR *)v35.Ptr;
+    v11 = CShaderCache::CreateLinkedShader(a1, a2, (__int64)v37, a4, &v35, &v36);
+    v12 = v11;
+    if ( v11 >= 0 )
     {
       Microsoft::WRL::ComPtr<CLinkedShader>::operator=(v34, (volatile signed __int32 *)v36.Ptr);
       v16 = v34[0];
@@ -184,11 +178,11 @@ LABEL_17:
     }
     v31 = 84;
 LABEL_30:
-    v19 = LinkedShader;
+    v19 = v11;
     goto LABEL_24;
   }
   v28 = v32;
-  *a6 = v27;
+  a6->Ptr = (ULONGLONG)v27;
   if ( v28 )
   {
     v32 = 0LL;

@@ -50,7 +50,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndFillPopup(CActivationErrorPop
         v9 = 0LL;
         v11 = 0;
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                *(_DWORD *)(v7 + 16),
                v5,
                (const unsigned __int16 **)&v9,

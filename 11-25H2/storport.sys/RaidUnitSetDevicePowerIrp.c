@@ -10,7 +10,7 @@
  *     WPP_SF_qq
  */
 
-__int64 __fastcall RaidUnitSetDevicePowerIrp(__int64 a1, __int64 a2)
+__int64 __fastcall RaidUnitSetDevicePowerIrp(__int64 a1, PIRP a2)
 {
   __int64 v2; // rdi
   int IsEnabledDeviceUsageNoInline; // eax
@@ -25,7 +25,7 @@ __int64 __fastcall RaidUnitSetDevicePowerIrp(__int64 a1, __int64 a2)
   {
     WPP_SF_qq(WPP_GLOBAL_Control->Logger, 0x33u, (__int64)&WPP_a72b83c4ac7d389d7fad6bf0a0766a47_Traceguids, a1, a2);
   }
-  if ( *(_DWORD *)(a1 + 548) == 4 && *(_DWORD *)(*(_QWORD *)(a2 + 184) + 24LL) == 1 )
+  if ( *(_DWORD *)(a1 + 548) == 4 && a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 1 )
   {
     if ( (*(_BYTE *)(v2 + 108) & 8) == 0
       && *(_QWORD *)(v2 + 4960)
@@ -49,12 +49,12 @@ LABEL_14:
       *(_BYTE *)(a1 + 2041) = 1;
       *(_QWORD *)(a1 + 2048) = a2;
       RaUnitAcquireRemoveLock(a1, a2, 1);
-      *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
+      a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
       ExpInterlockedPushEntrySList((PSLIST_HEADER)(v2 + 4944), (PSLIST_ENTRY)(a1 + 2064));
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       return 259LL;
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);
   }
-  return RaidUnitProcessSetDevicePowerIrp(a1, a2);
+  return RaidUnitProcessSetDevicePowerIrp(a1, (__int64)a2);
 }

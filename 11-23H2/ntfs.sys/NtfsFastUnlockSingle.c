@@ -22,7 +22,7 @@ char __fastcall NtfsFastUnlockSingle(
 {
   _BYTE *FsContext2; // rax
   char v8; // si
-  __int64 FsContext; // rbx
+  PVOID FsContext; // rbx
   __int64 v10; // r14
   char v11; // di
   __int64 v12; // rcx
@@ -52,7 +52,7 @@ char __fastcall NtfsFastUnlockSingle(
   v8 = 2;
   if ( FsContext2 && FsContext2[88] == 2 )
   {
-    FsContext = (__int64)a1->FsContext;
+    FsContext = a1->FsContext;
   }
   else
   {
@@ -60,7 +60,7 @@ char __fastcall NtfsFastUnlockSingle(
   }
   if ( FsContext )
   {
-    v25 = *(_QWORD *)(FsContext + 176);
+    v25 = *((_QWORD *)FsContext + 22);
     v10 = v25;
     KeEnterCriticalRegion();
     memset(v26, 0, sizeof(v26));
@@ -77,16 +77,16 @@ char __fastcall NtfsFastUnlockSingle(
     {
       *(_DWORD *)(v14 + 16) &= ~0x100000u;
     }
-    if ( !*(_QWORD *)(FsContext + 568) )
+    if ( !*((_QWORD *)FsContext + 71) )
     {
       NtfsAcquireResourceExclusive(v12, v10, 1u);
       v19 = 1;
     }
-    if ( (!*(_QWORD *)(FsContext + 88) || FsRtlOplockIsFastIoPossible((POPLOCK)(FsContext + 88)))
-      && (*(_QWORD *)(FsContext + 568) || NtfsCreateFileLock(FsContext, 0)) )
+    if ( (!*((_QWORD *)FsContext + 11) || FsRtlOplockIsFastIoPossible((POPLOCK)FsContext + 11))
+      && (*((_QWORD *)FsContext + 71) || NtfsCreateFileLock((__int64)FsContext, 0)) )
     {
       *(_DWORD *)a6 = FsRtlFastUnlockSingle(
-                        *(PFILE_LOCK *)(FsContext + 568),
+                        *((PFILE_LOCK *)FsContext + 71),
                         FileObject,
                         FileOffset,
                         Length,
@@ -94,22 +94,22 @@ char __fastcall NtfsFastUnlockSingle(
                         Key,
                         0LL,
                         0);
-      if ( !*(_BYTE *)(*(_QWORD *)(FsContext + 568) + 16LL) && *(_BYTE *)(FsContext + 5) != 1 )
+      if ( !*(_BYTE *)(*((_QWORD *)FsContext + 71) + 16LL) && *((_BYTE *)FsContext + 5) != 1 )
       {
-        FsRtlAcquireHeaderMutex(FsContext + 112, FsContext + 152);
-        if ( (*(_DWORD *)(*(_QWORD *)(FsContext + 184) + 4LL) & 0x4000005) == 1
+        FsRtlAcquireHeaderMutex((__int64)FsContext + 112, (__int64)FsContext + 152);
+        if ( (*(_DWORD *)(*((_QWORD *)FsContext + 23) + 4LL) & 0x4000005) == 1
           && *(_WORD *)FsContext == 1797
-          && FsRtlOplockIsFastIoPossible((POPLOCK)(FsContext + 88)) )
+          && FsRtlOplockIsFastIoPossible((POPLOCK)FsContext + 11) )
         {
-          if ( !*(_DWORD *)(FsContext + 436) )
+          if ( !*((_DWORD *)FsContext + 109) )
           {
-            v15 = *(_QWORD *)(FsContext + 568);
+            v15 = *((_QWORD *)FsContext + 71);
             if ( !v15 || !*(_BYTE *)(v15 + 16) )
             {
-              v16 = *(_QWORD *)(FsContext + 184);
+              v16 = *((_QWORD *)FsContext + 23);
               if ( (*(_DWORD *)(v16 + 4) & 0x2000000) == 0
-                && (*(_DWORD *)(FsContext + 496) & 0x4000000) == 0
-                && !*(_QWORD *)(FsContext + 512)
+                && (*((_DWORD *)FsContext + 124) & 0x4000000) == 0
+                && !*((_QWORD *)FsContext + 64)
                 && !*(_QWORD *)(v16 + 40) )
               {
                 v8 = 1;
@@ -121,8 +121,8 @@ char __fastcall NtfsFastUnlockSingle(
         {
           v8 = 0;
         }
-        *(_BYTE *)(FsContext + 5) = v8;
-        FsRtlReleaseHeaderMutex(FsContext + 112, FsContext + 152);
+        *((_BYTE *)FsContext + 5) = v8;
+        FsRtlReleaseHeaderMutex((__int64)FsContext + 112, (__int64)FsContext + 152);
       }
     }
     else

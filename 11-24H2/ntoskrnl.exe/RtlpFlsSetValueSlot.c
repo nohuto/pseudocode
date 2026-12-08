@@ -18,7 +18,7 @@ __int64 __fastcall RtlpFlsSetValueSlot(__int64 a1, __int64 a2, unsigned int a3, 
   unsigned __int64 *v10; // rbx
   int v11; // ecx
   __int64 v12; // r8
-  _QWORD *v13; // rsi
+  __int64 *v13; // rsi
   unsigned __int64 *v14; // rdi
   __int64 *v15; // rax
   __int64 *v16; // r14
@@ -51,7 +51,7 @@ __int64 __fastcall RtlpFlsSetValueSlot(__int64 a1, __int64 a2, unsigned int a3, 
   v12 = *(_QWORD *)(a2 + 8LL * (unsigned int)(v11 - 4));
   if ( v12 )
   {
-    v13 = (_QWORD *)(v12 + 8 * ((a3 ^ (1 << v11)) + 2LL * (a3 ^ (1 << v11)) + 1));
+    v13 = (__int64 *)(v12 + 8 * ((a3 ^ (1 << v11)) + 2LL * (a3 ^ (1 << v11)) + 1));
   }
   else
   {
@@ -68,16 +68,16 @@ __int64 __fastcall RtlpFlsSetValueSlot(__int64 a1, __int64 a2, unsigned int a3, 
     v20 = *(_QWORD *)(a2 + 8LL * (unsigned int)(v19 - 4));
     if ( v20 )
     {
-      v13 = (_QWORD *)(v20 + 8 * ((a3 ^ (1 << v19)) + 2LL * (a3 ^ (1 << v19)) + 1));
+      v13 = (__int64 *)(v20 + 8 * ((a3 ^ (1 << v19)) + 2LL * (a3 ^ (1 << v19)) + 1));
     }
     else
     {
       v13 = 0LL;
     }
-    v13[2] = v13 + 1;
-    v13[1] = v13 + 1;
+    v13[2] = (__int64)(v13 + 1);
+    v13[1] = (__int64)(v13 + 1);
   }
-  v14 = v13 + 1;
+  v14 = (unsigned __int64 *)(v13 + 1);
   if ( (unsigned __int64 *)*v14 == v14 )
   {
     if ( a4 )
@@ -98,7 +98,7 @@ __int64 __fastcall RtlpFlsSetValueSlot(__int64 a1, __int64 a2, unsigned int a3, 
         goto LABEL_12;
       }
       *v14 = (unsigned __int64)(v10 + 3);
-      v13[2] = v17;
+      v13[2] = (__int64)v17;
       *v17 = v14;
       v10[4] = (unsigned __int64)v14;
 LABEL_19:
@@ -131,7 +131,7 @@ LABEL_12:
     }
     *v24 = v23;
     *(_QWORD *)(v23 + 8) = v24;
-    v13[2] = v13 + 1;
+    v13[2] = (__int64)(v13 + 1);
     *v14 = (unsigned __int64)v14;
     goto LABEL_19;
   }

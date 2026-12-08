@@ -19,7 +19,7 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, int a2, struct tagSCROLLIN
 {
   int v4; // ebp
   int v5; // esi
-  BOOL v9; // r15d
+  _BOOL8 v9; // r15
   char v10; // r12
   __int64 inited; // rcx
   int v12; // ebp
@@ -130,7 +130,7 @@ LABEL_17:
         if ( !v20
           || a1 != *(struct tagWND **)(v20 + 8)
           || ((*(_DWORD *)v20 >> 1) & 1) != v9
-          || *(__int64 (__usercall **)@<rax>(HWND@<rcx>, struct tagSBCALC *))(v20 + 48) != xxxTrackThumb )
+          || *(void (__fastcall **)(HWND, int, __int64, int, struct tagSBCALC *))(v20 + 48) != xxxTrackThumb )
         {
           xxxDrawThumb(a1, v19, v9);
         }

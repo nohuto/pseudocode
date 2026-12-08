@@ -52,7 +52,7 @@ __int64 __fastcall CConnectedSearchTransport::GetCookieValue(
     {
       if ( dwCookieCount )
       {
-        Url = _AllocString<CTCoAllocPolicy>(v9, v8, ppCookies->pwszValue, a4);
+        Url = _AllocString<CTCoAllocPolicy>(v9, v8, ppCookies->pwszValue, (HSTRING_HEADER *)a4);
         InternetFreeCookies(ppCookies, dwCookieCount);
       }
       else

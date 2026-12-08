@@ -28,7 +28,7 @@ void __fastcall MiReferenceControlAreaPfn(__int64 a1, __int64 a2, unsigned int a
   {
     *(_DWORD *)(a2 + 104) += v4;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     *(_DWORD *)(a1 + 72) = 0;
   }

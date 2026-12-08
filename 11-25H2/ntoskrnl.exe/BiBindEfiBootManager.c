@@ -42,7 +42,7 @@ __int64 __fastcall BiBindEfiBootManager(void *a1, __int64 **a2)
   unsigned int v19; // [rsp+30h] [rbp-50h] BYREF
   HANDLE BcdObjectHandle; // [rsp+38h] [rbp-48h] BYREF
   ULONG v21; // [rsp+40h] [rbp-40h] BYREF
-  unsigned int v22[2]; // [rsp+48h] [rbp-38h] BYREF
+  _BCD_OBJECT_DESCRIPTION v22; // [rsp+48h] [rbp-38h] BYREF
   PVOID v23; // [rsp+50h] [rbp-30h] BYREF
   PVOID P; // [rsp+58h] [rbp-28h] BYREF
   __int64 Buffer; // [rsp+60h] [rbp-20h] BYREF
@@ -66,13 +66,13 @@ __int64 __fastcall BiBindEfiBootManager(void *a1, __int64 **a2)
   {
     v5 = BcdObjectHandle;
   }
-  v22[0] = 1;
-  v22[1] = 269484033;
+  v22.Version = 1;
+  v22.Type = 269484033;
   IsOfflineHandle = BiIsOfflineHandle((char)a1);
   v7 = BiAcquireBcdSyncMutant(IsOfflineHandle);
   if ( v7 >= 0 )
   {
-    v8 = BiCreateObject((__int64)a1, (__int64)&GUID_FIRMWARE_BOOTMGR, v22, 0LL, &BcdObjectHandle);
+    v8 = BiCreateObject((__int64)a1, (__int64)&GUID_FIRMWARE_BOOTMGR, &v22, 0LL, &BcdObjectHandle);
     v5 = BcdObjectHandle;
     v7 = v8;
     if ( v8 >= 0 && BiIsLinkedToFirmwareVariable((__int64)BcdObjectHandle, 0LL) )

@@ -23,33 +23,33 @@
 
 BOOLEAN ObReferenceObjectSafe(PVOID Object)
 {
-  signed __int64 *v1; // rcx
-  signed __int64 v2; // rax
+  _SINGLE_LIST_ENTRY *v1; // rcx
+  signed __int64 Next; // rax
   signed __int64 v3; // rtt
 
-  v1 = (signed __int64 *)((char *)Object - 48);
+  v1 = (_SINGLE_LIST_ENTRY *)((char *)Object - 48);
   _m_prefetchw(v1);
-  v2 = *v1;
-  if ( !*v1 )
+  Next = (signed __int64)v1->Next;
+  if ( !v1->Next )
   {
     return 0;
   }
   while ( 1 )
   {
-    v3 = v2;
-    v2 = _InterlockedCompareExchange64(v1, v2 + 1, v2);
-    if ( v3 == v2 )
+    v3 = Next;
+    Next = _InterlockedCompareExchange64((volatile signed __int64 *)v1, Next + 1, Next);
+    if ( v3 == Next )
     {
       break;
     }
-    if ( !v2 )
+    if ( !Next )
     {
       return 0;
     }
   }
   if ( ObpTraceFlags )
   {
-    ObpPushStackInfo((_DWORD)v1);
+    ObpPushStackInfo(v1, 1, 1, 1953261124);
   }
   return 1;
 }

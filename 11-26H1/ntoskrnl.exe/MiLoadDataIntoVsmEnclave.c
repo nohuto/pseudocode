@@ -41,8 +41,8 @@ __int64 __fastcall MiLoadDataIntoVsmEnclave(
   __int64 v17; // rsi
   int CurrentProcessorColor; // eax
   __int64 v19; // rdx
-  _WORD *PoolMm; // rax
-  __int64 v21; // r12
+  struct _MDL *PoolMm; // rax
+  struct _MDL *v21; // r12
   __int64 v22; // r14
   char v23; // al
   _WORD v24[2]; // [rsp+50h] [rbp-D8h] BYREF
@@ -52,7 +52,7 @@ __int64 __fastcall MiLoadDataIntoVsmEnclave(
   _QWORD *v28; // [rsp+70h] [rbp-B8h]
   unsigned int *v29; // [rsp+78h] [rbp-B0h]
   ULONG_PTR BugCheckParameter1; // [rsp+80h] [rbp-A8h]
-  _WORD *v31; // [rsp+88h] [rbp-A0h]
+  struct _MDL *v31; // [rsp+88h] [rbp-A0h]
   __int64 v32; // [rsp+98h] [rbp-90h]
   unsigned __int64 v33; // [rsp+A0h] [rbp-88h]
   __int64 v34; // [rsp+A8h] [rbp-80h]
@@ -129,8 +129,8 @@ LABEL_15:
     {
       MmSizeOfMdl((PVOID)Base, 0x1000uLL);
       CurrentProcessorColor = MmGetCurrentProcessorColor();
-      PoolMm = ExAllocatePoolMm(64LL, v19, 1818520909LL, CurrentProcessorColor | 0x80000000);
-      v21 = (__int64)PoolMm;
+      PoolMm = (struct _MDL *)ExAllocatePoolMm(64LL, v19, 1818520909LL, CurrentProcessorColor | 0x80000000);
+      v21 = PoolMm;
       v17 = (__int64)PoolMm;
       v31 = PoolMm;
       if ( !PoolMm )
@@ -139,12 +139,12 @@ LABEL_15:
         v22 = v26;
         goto LABEL_37;
       }
-      *(_QWORD *)PoolMm = 0LL;
-      PoolMm[4] = 8 * ((unsigned __int16)((Base & 0xFFF | 0x1000) + 4095) >> 12) + 48;
-      PoolMm[5] = 0;
-      *((_QWORD *)PoolMm + 4) = Base & 0xFFFFFFFFFFFFF000uLL;
-      *((_DWORD *)PoolMm + 11) = Base & 0xFFF;
-      *((_DWORD *)PoolMm + 10) = 4096;
+      PoolMm->Next = 0LL;
+      PoolMm->Size = 8 * ((unsigned __int16)((Base & 0xFFF | 0x1000) + 4095) >> 12) + 48;
+      PoolMm->MdlFlags = 0;
+      PoolMm->StartVa = (PVOID)(Base & 0xFFFFFFFFFFFFF000uLL);
+      PoolMm->ByteOffset = Base & 0xFFF;
+      PoolMm->ByteCount = 4096;
       KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v35);
       v23 = a3;
       if ( a3 == 1 )

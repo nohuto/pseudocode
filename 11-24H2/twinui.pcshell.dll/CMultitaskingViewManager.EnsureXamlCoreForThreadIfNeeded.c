@@ -17,8 +17,8 @@ __int64 __fastcall CMultitaskingViewManager::EnsureXamlCoreForThreadIfNeeded(
         __int64 a3,
         const char *a4)
 {
-  __int64 *v5; // rdi
-  __int64 *v6; // rax
+  RTL_SRWLOCK *v5; // rdi
+  struct IUnknown *v6; // rax
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   __int64 v9; // [rsp+40h] [rbp+8h] BYREF
@@ -26,12 +26,12 @@ __int64 __fastcall CMultitaskingViewManager::EnsureXamlCoreForThreadIfNeeded(
 
   try
   {
-    v5 = (__int64 *)((char *)this + 448);
+    v5 = (RTL_SRWLOCK *)((char *)this + 448);
     if ( !*((_QWORD *)this + 56) )
     {
       *((_BYTE *)this + 472) = 1;
       winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication::Current(&v10);
-      v6 = winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(&v9);
+      v6 = (struct IUnknown *)winrt::Windows::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread(&v9);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v5, v6);
       if ( v9 )
       {
@@ -50,7 +50,7 @@ __int64 __fastcall CMultitaskingViewManager::EnsureXamlCoreForThreadIfNeeded(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x3CB,
-                           (unsigned int)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
+                           (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
                            a4);
   }
   return result;

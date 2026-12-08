@@ -90,6 +90,6 @@ __int64 __fastcall PnpDeleteDeviceInterfaces(unsigned __int16 *a1)
   {
     ExFreePoolWithTag(Pool2, 0);
   }
-  PnpUnicodeStringToWstrFree(v11, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v11, (UNICODE_STRING *)a1);
   return (unsigned int)inited;
 }

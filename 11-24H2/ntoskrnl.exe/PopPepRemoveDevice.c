@@ -17,7 +17,7 @@ void __fastcall PopPepRemoveDevice(__int64 *a1)
   signed __int8 v4; // cf
   __int64 *v5; // rsi
   __int64 v6; // rdx
-  __int64 *v7; // rax
+  __int64 **v7; // rax
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
@@ -37,11 +37,11 @@ void __fastcall PopPepRemoveDevice(__int64 *a1)
     PopPepLastCheckedDevice = (__int64 *)*a1;
   }
   v6 = *a1;
-  if ( *(__int64 **)(*a1 + 8) != a1 || (v7 = (__int64 *)a1[1], (__int64 *)*v7 != a1) )
+  if ( *(__int64 **)(*a1 + 8) != a1 || (v7 = (__int64 **)a1[1], *v7 != a1) )
   {
     __fastfail(3u);
   }
-  *v7 = v6;
+  *v7 = (__int64 *)v6;
   *(_QWORD *)(v6 + 8) = v7;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopPepDeviceListLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {

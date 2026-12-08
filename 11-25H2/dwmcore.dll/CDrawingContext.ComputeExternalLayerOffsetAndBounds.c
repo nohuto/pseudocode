@@ -18,7 +18,7 @@ __int64 __fastcall CDrawingContext::ComputeExternalLayerOffsetAndBounds(
   float v6[6]; // [rsp+30h] [rbp-18h] BYREF
 
   *(_OWORD *)v6 = 0LL;
-  CDrawingContext::GetClipBoundsWorld((__int64)this, v6);
+  CDrawingContext::GetClipBoundsWorld((__int64)this, (_EVENT_DATA_DESCRIPTOR *)v6);
   v3 = AlignRectFToPointAndSizeL((__int64)v6, a2);
   v4 = v3;
   if ( v3 < 0 )

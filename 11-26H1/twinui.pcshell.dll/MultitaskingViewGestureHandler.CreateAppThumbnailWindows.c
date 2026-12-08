@@ -47,9 +47,9 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(Mul
   int v20; // [rsp+38h] [rbp-69h] BYREF
   struct IVirtualDesktop *v21; // [rsp+40h] [rbp-61h] BYREF
   __int64 v22; // [rsp+48h] [rbp-59h] BYREF
-  __int64 v23; // [rsp+50h] [rbp-51h] BYREF
+  struct IObjectArray *v23; // [rsp+50h] [rbp-51h] BYREF
   HMONITOR v24; // [rsp+58h] [rbp-49h] BYREF
-  __int64 v25[2]; // [rsp+60h] [rbp-41h] BYREF
+  struct tagRECT v25; // [rsp+60h] [rbp-41h] BYREF
   unsigned int v26; // [rsp+70h] [rbp-31h] BYREF
   __int64 v27[2]; // [rsp+78h] [rbp-29h] BYREF
   CAppThumbnailWindow *v28; // [rsp+88h] [rbp-19h] BYREF
@@ -70,7 +70,7 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(Mul
   v2 = (__int64 *)*((_QWORD *)this + 5);
   v3 = *v2;
   v23 = 0LL;
-  v4 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v3 + 112))(v2, &v23);
+  v4 = (*(__int64 (__fastcall **)(__int64 *, struct IObjectArray **))(v3 + 112))(v2, &v23);
   v5 = v4;
   if ( v4 >= 0 )
   {
@@ -80,13 +80,13 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(Mul
     v33 = v6;
     v34 = 1;
     details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-      (__int64)v25,
+      &v25,
       v23);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::begin(
-      (__int64)v25,
+      (__int64)&v25,
       (__int64)&v26);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::end(
-      (__int64)v25,
+      (__int64)&v25,
       (__int64)&v30);
     while ( 1 )
     {
@@ -94,8 +94,8 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(Mul
       {
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v31);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v27);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25.left);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v23);
         return 0LL;
       }
       details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::Iterator::operator*(
@@ -121,9 +121,9 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(Mul
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v31);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v27);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25.left);
             MultitaskingViewGestureHandler::AnimationComplete(v6, 0);
-            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);
+            wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v23);
             return v10;
           }
           v24 = 0LL;
@@ -139,7 +139,7 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(Mul
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v31);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v27);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25.left);
             MultitaskingViewGestureHandler::AnimationComplete(v6, 0);
             goto LABEL_30;
           }
@@ -163,7 +163,7 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(Mul
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v31);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v27);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25.left);
               MultitaskingViewGestureHandler::AnimationComplete(v6, 0);
               goto LABEL_30;
             }
@@ -189,7 +189,7 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(Mul
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v31);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v27);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25.left);
             MultitaskingViewGestureHandler::AnimationComplete(v6, 0);
             goto LABEL_30;
           }
@@ -232,6 +232,6 @@ __int64 __fastcall MultitaskingViewGestureHandler::CreateAppThumbnailWindows(Mul
     (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewgesturehandler.cpp",
     (const char *)(unsigned int)v4);
 LABEL_30:
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v23);
   return v5;
 }

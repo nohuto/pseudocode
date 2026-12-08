@@ -57,7 +57,7 @@ void __fastcall ndisRestoreFilterHandlersForMediaDisconnect(
       {
         p_InterfaceGuid = &a3->InterfaceGuid;
         IfBlock = a3->IfBlock;
-        v8 = (const EVENT_DESCRIPTOR *)&KeptFilterFakeHandlers;
+        v8 = &KeptFilterFakeHandlers;
         LODWORD(v13) = a3->XState;
         Value = IfBlock->NetLuid.Value;
         IfIndex = a3->IfIndex;
@@ -75,7 +75,7 @@ LABEL_9:
       }
       goto LABEL_10;
     }
-    a3->FilterSendNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int))ndisFilterSendNetBufferLists;
+    a3->FilterSendNetBufferListsHandler = ndisFilterSendNetBufferLists;
     a3->FilterCancelSendNetBufferListsHandler = ndisFilterCancelSendNetBufferLists;
   }
   else

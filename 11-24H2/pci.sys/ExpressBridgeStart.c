@@ -73,7 +73,9 @@ __int64 __fastcall ExpressBridgeStart(unsigned __int64 a1, __int64 a2, __int64 a
        || (TestOscOverride & 0x80u) != 0) )
     {
       v12 = 0LL;
-      PciGetDriverProxyEndpoint(&v12, (__int64)ExpressDownstreamSwitchPortInterruptRoutine);
+      PciGetDriverProxyEndpoint(
+        (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v12,
+        (__int64)ExpressDownstreamSwitchPortInterruptRoutine);
       v7 = ExpressBridgeConnectInterrupt(a1, a2, a3, v8, v12, (PKINTERRUPT *)(a1 + 2560), (ULONG *)(a1 + 2500));
       if ( v7 >= 0 )
       {

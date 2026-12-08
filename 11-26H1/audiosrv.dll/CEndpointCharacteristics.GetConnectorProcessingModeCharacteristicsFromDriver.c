@@ -58,7 +58,7 @@ __int64 __fastcall CEndpointCharacteristics::GetConnectorProcessingModeCharacter
   wil::unique_any_array_ptr<AudioEffectInternal,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter,unsigned __int64>::unique_any_array_ptr<AudioEffectInternal,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter,unsigned __int64>(v29);
   v28 = *v9;
   ConnectorProcessingModeDataFormatsFromDriver = GetConnectorProcessingModeDataFormatsFromDriver(
-                                                   (__int64)g_DeviceEnumerator,
+                                                   g_DeviceEnumerator,
                                                    *(_QWORD *)(a1 + 72),
                                                    &v28,
                                                    v10,

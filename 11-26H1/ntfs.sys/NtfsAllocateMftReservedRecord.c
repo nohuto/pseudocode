@@ -22,13 +22,13 @@ __int64 __fastcall NtfsAllocateMftReservedRecord(__int64 a1, __int64 a2, char a3
   unsigned int v10; // r13d
   __int64 v11; // rdx
   __int64 v12; // rax
-  __int64 v13; // r14
+  _CC_FILE_SIZES *v13; // r14
   unsigned int v14; // ecx
   unsigned int v15; // ebx
   __int64 v16; // rdi
   __int64 v17; // rax
   PVOID Bcb; // [rsp+70h] [rbp-58h] BYREF
-  __int64 v20; // [rsp+78h] [rbp-50h] BYREF
+  unsigned __int64 v20; // [rsp+78h] [rbp-50h] BYREF
   PULONG BitMapBuffer; // [rsp+80h] [rbp-48h] BYREF
   RTL_BITMAP BitMapHeader; // [rsp+88h] [rbp-40h] BYREF
 
@@ -75,7 +75,7 @@ __int64 __fastcall NtfsAllocateMftReservedRecord(__int64 a1, __int64 a2, char a3
         v11 + 592);
     }
     v12 = *(_QWORD *)(a2 + 48);
-    v13 = *(_QWORD *)(v12 + 600);
+    v13 = *(_CC_FILE_SIZES **)(v12 + 600);
     v10 = *(_DWORD *)(v12 + 704);
     v14 = (v10 >> 3) & 0x1FFFF000;
     v15 = (*(_DWORD *)(v12 + 608) >> 3) - v14;
@@ -84,24 +84,11 @@ __int64 __fastcall NtfsAllocateMftReservedRecord(__int64 a1, __int64 a2, char a3
       v15 = 4096;
     }
     v16 = v14;
-    NtfsPinStream(a1, v13, (LARGE_INTEGER)v14, v15, &Bcb, (PVOID *)&BitMapBuffer);
+    NtfsPinStream(a1, (__int64)v13, (LARGE_INTEGER)v14, v15, &Bcb, (PVOID *)&BitMapBuffer);
     RtlInitializeBitMap(&BitMapHeader, BitMapBuffer, 8 * v15);
     LODWORD(v20) = v10 & 0x7FFF;
     HIDWORD(v20) = 1;
-    NtfsWriteLog(
-      a1,
-      v13,
-      (_DWORD)Bcb,
-      21,
-      (__int64)&v20,
-      8,
-      22,
-      (__int64)&v20,
-      8,
-      v16,
-      0,
-      0,
-      BitMapHeader.SizeOfBitMap >> 3);
+    NtfsWriteLog(a1, v13, Bcb, 21, &v20, 8, 22, &v20, 8, v16, 0, 0, BitMapHeader.SizeOfBitMap >> 3);
     NtfsRestartSetBitsInBitMap(a1, &BitMapHeader, v10 & 0x7FFF, 1u);
     --*(_DWORD *)(*(_QWORD *)(a2 + 48) + 612LL);
     v17 = *(_QWORD *)(a2 + 48);

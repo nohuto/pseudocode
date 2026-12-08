@@ -34,8 +34,8 @@ __int64 __fastcall CAutoplayDialog::InitDirectAutoPlay(
   if ( a3 )
   {
     Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-      (__int64 *)this + 47,
-      (__int64)a2);
+      (RTL_SRWLOCK *)this + 47,
+      (struct IWICBitmapSource *)a2);
     *((_DWORD *)this + 82) = 66;
     *((_DWORD *)this + 96) = 1;
     *((_DWORD *)this + 97) = 1;
@@ -47,10 +47,10 @@ __int64 __fastcall CAutoplayDialog::InitDirectAutoPlay(
       *((_QWORD *)this + 46) = v8;
       if ( v8 || (Error = ResultFromLastError(), Error >= 0) )
       {
-        Error = _AllocString<CTCoAllocPolicy>(v10, v9, L"TapAndSend", (_QWORD *)this + 2);
+        Error = _AllocString<CTCoAllocPolicy>(v10, v9, L"TapAndSend", (HSTRING_HEADER *)((char *)this + 16));
         if ( Error >= 0 )
         {
-          Error = _AllocString<CTCoAllocPolicy>(v12, v11, a3, (_QWORD *)this + 42);
+          Error = _AllocString<CTCoAllocPolicy>(v12, v11, a3, (HSTRING_HEADER *)this + 14);
           if ( Error >= 0 )
           {
             *((_DWORD *)this + 88) = 0;
@@ -58,11 +58,11 @@ __int64 __fastcall CAutoplayDialog::InitDirectAutoPlay(
             if ( Error >= 0 )
             {
               v15 = 0LL;
-              Error = SHFormatResMessageArgAlloc(&_ImageBase, 0x26F8u, (WCHAR *)&v15);
+              Error = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26F8u, (WCHAR *)&v15);
               if ( Error >= 0 )
               {
                 hMem = 0LL;
-                Error = SHFormatResMessageArgAlloc(&_ImageBase, 0x26BEu, (WCHAR *)&hMem);
+                Error = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26BEu, (WCHAR *)&hMem);
                 if ( Error >= 0 )
                 {
                   Error = CAutoPlayHandlerChooser::Init(

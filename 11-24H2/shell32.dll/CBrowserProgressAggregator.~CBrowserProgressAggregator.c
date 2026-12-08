@@ -45,7 +45,7 @@ void __fastcall CBrowserProgressAggregator::~CBrowserProgressAggregator(CBrowser
     DSA_DeleteAllItems(v3);
   }
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 24));
-  SafeRelease<IViewSettings>((__int64 *)this + 8);
+  SafeRelease<IViewSettings>((IUnknown *)this + 8);
   v6 = (struct _DSA *)*((_QWORD *)this + 15);
   if ( v6 )
   {

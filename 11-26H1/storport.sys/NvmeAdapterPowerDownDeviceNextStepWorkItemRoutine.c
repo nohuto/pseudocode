@@ -15,11 +15,11 @@ void __fastcall NvmeAdapterPowerDownDeviceNextStepWorkItemRoutine(PDEVICE_OBJECT
 
   DeviceExtension = DeviceObject->DeviceExtension;
   Interval.QuadPart = 0LL;
-  if ( (unsigned int)NvmeAdapterSendPowerToMiniport((__int64)DeviceExtension, (__int64)Context) == -2147483631 )
+  if ( (unsigned int)NvmeAdapterSendPowerToMiniport((__int64)DeviceExtension, Context) == -2147483631 )
   {
     Interval.QuadPart = -1000000LL;
     KeDelayExecutionThread(0, 0, &Interval);
-    NvmeAdapterSendPowerToMiniport((__int64)DeviceExtension, (__int64)Context);
+    NvmeAdapterSendPowerToMiniport((__int64)DeviceExtension, Context);
   }
   NvmeAdapterStorMQPowerDownDeviceNextStep((__int64)DeviceExtension);
   NvmeAdapterDevicePowerStopAdapter((__int64)DeviceExtension, Context);

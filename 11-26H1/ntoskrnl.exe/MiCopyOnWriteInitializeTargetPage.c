@@ -23,8 +23,8 @@
 __int64 __fastcall MiCopyOnWriteInitializeTargetPage(unsigned int *a1, unsigned __int64 a2)
 {
   _QWORD *v2; // r12
-  __int64 v4; // r15
-  __int64 v6; // rbx
+  unsigned __int64 v4; // r15
+  unsigned __int64 v6; // rbx
   __int64 v7; // rsi
   unsigned __int64 v8; // r14
   __int64 v9; // rcx
@@ -40,7 +40,7 @@ __int64 __fastcall MiCopyOnWriteInitializeTargetPage(unsigned int *a1, unsigned 
   __int64 v19; // rax
   _DWORD *SubsectionFromPte; // rax
   __int64 v21; // rdx
-  unsigned int v22; // [rsp+30h] [rbp-40h] BYREF
+  _KSCHEDULING_GROUP_POLICY v22; // [rsp+30h] [rbp-40h] BYREF
   __int128 v23; // [rsp+38h] [rbp-38h] BYREF
   __int128 v24; // [rsp+48h] [rbp-28h]
   _QWORD v25[2]; // [rsp+58h] [rbp-18h] BYREF
@@ -85,11 +85,11 @@ __int64 __fastcall MiCopyOnWriteInitializeTargetPage(unsigned int *a1, unsigned 
     while ( v14 != v13 );
   }
   a1[30] = MiGetEffectivePagePriorityThread((__int64)KeGetCurrentThread());
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x8000001) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x8000001) != 0 )
   {
     *a1 |= 4u;
   }
-  v22 = 0;
+  v22.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
   {
     do
@@ -171,7 +171,7 @@ __int64 __fastcall MiCopyOnWriteInitializeTargetPage(unsigned int *a1, unsigned 
     *((_QWORD *)&v24 + 1) |= 8uLL;
     v25[0] = &v23;
     v25[1] = 32LL;
-    return EtwTraceKernelEvent((unsigned int)v25, 1, 671088641, 642, 290462468);
+    EtwTraceKernelEvent((__int64)v25, 1u, 0x28000001u, 642, 0x11501B04u);
   }
   return result;
 }

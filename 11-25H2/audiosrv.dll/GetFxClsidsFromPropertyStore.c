@@ -100,7 +100,7 @@ LABEL_44:
   vt = lpsz.vt;
   if ( !lpsz.vt )
   {
-    if ( (unsigned int)operator==((__int64)a3, (__int64)&unk_18018A070) )
+    if ( (unsigned int)operator==(a3, &stru_18018A070) )
     {
       goto LABEL_30;
     }

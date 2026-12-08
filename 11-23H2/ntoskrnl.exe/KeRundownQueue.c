@@ -8,5 +8,5 @@
 
 PLIST_ENTRY __stdcall KeRundownQueue(PRKQUEUE Queue)
 {
-  return (PLIST_ENTRY)KeRundownQueueEx((unsigned __int64)Queue, 1);
+  return (PLIST_ENTRY)KeRundownQueueEx(Queue, 1);
 }

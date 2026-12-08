@@ -8,39 +8,46 @@
  *     RtlpFcQueryFeatureConfigurationFromBuffers
  */
 
-__int64 __fastcall RtlQueryFeatureConfigurationFromBuffers(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)
+__int64 __fastcall RtlQueryFeatureConfigurationFromBuffers(
+        __int64 a1,
+        unsigned int a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7)
 {
   unsigned int FeatureConfigurationFromBuffers; // ebx
-  _QWORD *v8; // rcx
-  __int64 v9; // rdx
-  __int128 v11; // [rsp+30h] [rbp-48h] BYREF
-  _QWORD v12[3]; // [rsp+40h] [rbp-38h] BYREF
-  _QWORD v13[4]; // [rsp+58h] [rbp-20h] BYREF
+  _QWORD *v11; // rcx
+  __int64 v12; // rdx
+  __int128 v14; // [rsp+30h] [rbp-48h] BYREF
+  _QWORD v15[3]; // [rsp+40h] [rbp-38h] BYREF
+  _QWORD v16[4]; // [rsp+58h] [rbp-20h] BYREF
 
-  v11 = 0LL;
+  v14 = 0LL;
   if ( (unsigned int)a3 < 2 )
   {
-    v8 = *(_QWORD **)a1;
+    v11 = *(_QWORD **)a1;
     FeatureConfigurationFromBuffers = 0;
-    v9 = *(_QWORD *)(a1 + 8);
-    v13[0] = 0LL;
-    v12[0] = 0LL;
-    v13[1] = *v8;
-    v13[2] = v8[1];
-    v12[1] = v8[2];
-    v12[2] = v8[3];
-    if ( v9 )
+    v12 = *(_QWORD *)(a1 + 8);
+    v16[0] = 0LL;
+    v15[0] = 0LL;
+    v16[1] = *v11;
+    v16[2] = v11[1];
+    v15[1] = v11[2];
+    v15[2] = v11[3];
+    if ( v12 )
     {
-      v9 = *(_QWORD *)(v9 + 32);
+      v12 = *(_QWORD *)(v12 + 32);
     }
-    if ( RtlpFcHasEffectiveStateInGovernedFeatureInfoTable(a2, v9, a3, 0, (__int64)v12, (unsigned int *)&v11, v11)
+    if ( RtlpFcHasEffectiveStateInGovernedFeatureInfoTable(a2, v12, a3, 0, (__int64)v15, (unsigned int *)&v14, v14)
       || (FeatureConfigurationFromBuffers = RtlpFcQueryFeatureConfigurationFromBuffers(
                                               a2,
-                                              (__int64)v13,
-                                              (__int64)v12,
-                                              (__int64)&v11)) == 0 )
+                                              (__int64)v16,
+                                              (__int64)v15,
+                                              (__int64)&v14)) == 0 )
     {
-      RtlpFcConvertFeatureConfigurationsInternalToExternal((__int64)&v11, a4, 1uLL);
+      RtlpFcConvertFeatureConfigurationsInternalToExternal((__int64)&v14, a4, 1uLL);
     }
   }
   else

@@ -167,7 +167,7 @@ LABEL_62:
   }
   v45 = 0LL;
   v15 = (CCompositor *)*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v45);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v45);
   v16 = CCompositor::CreateRenderDataBuilder(v15, &v45);
   v7 = v16;
   if ( v16 < 0 )

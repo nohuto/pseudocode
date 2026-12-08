@@ -24,10 +24,8 @@ __int64 __fastcall NtDCompositionSetChildRootVisual(__int64 a1, void *a2, __int6
   __int64 v13; // rdi
   __int64 v14; // rdx
   __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 (__fastcall *v18)(__int64, __int64, PVOID); // rax
-  int v20; // [rsp+20h] [rbp-18h]
+  __int64 (__fastcall *v16)(__int64, __int64, PVOID); // rax
+  int v18; // [rsp+20h] [rbp-18h]
   PVOID Object; // [rsp+48h] [rbp+10h] BYREF
 
   v4 = 0LL;
@@ -55,18 +53,18 @@ LABEL_6:
     Object = 0LL;
     if ( v4 )
     {
-      v12 = OpenDwmHandle(v4, ExCompositionObjectType, 3u, v10, v20, &Object);
+      v12 = OpenDwmHandle(v4, ExCompositionObjectType, 3u, v10, v18, &Object);
       v11 = Object;
       v5 = v12;
     }
     if ( v5 >= 0 )
     {
       v13 = UserReferenceDwmApiPort(v8, v7, v9, v10);
-      v8 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v15, v14, v16, v17) + 24);
-      v18 = *(__int64 (__fastcall **)(__int64, __int64, PVOID))(v8 + 2712);
-      if ( v18 )
+      v8 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v15, v14) + 24);
+      v16 = *(__int64 (__fastcall **)(__int64, __int64, PVOID))(v8 + 2712);
+      if ( v16 )
       {
-        v5 = v18(v13, a1, v11);
+        v5 = v16(v13, a1, v11);
       }
       else
       {

@@ -41,7 +41,7 @@ __int64 __fastcall NvmeNamespaceQueryPnpDeviceStateIrp(__int64 a1, __int64 a2)
 
   *(_QWORD *)(a1 + 112) |= 0x400uLL;
   v2 = 0;
-  if ( *(_DWORD *)(a1 + 264) || *(_DWORD *)(a1 + 268) || *(_DWORD *)(a1 + 272) )
+  if ( *(_QWORD *)(a1 + 264) || *(_DWORD *)(a1 + 272) )
   {
     *(_DWORD *)(a2 + 56) |= 0x20u;
   }
@@ -50,7 +50,7 @@ __int64 __fastcall NvmeNamespaceQueryPnpDeviceStateIrp(__int64 a1, __int64 a2)
   *(_DWORD *)(a2 + 48) = 0;
   if ( v4 )
   {
-    goto LABEL_71;
+    goto LABEL_70;
   }
   Guid = 0LL;
   IoGetActivityIdIrp((PIRP)a2, &Guid);
@@ -59,16 +59,16 @@ __int64 __fastcall NvmeNamespaceQueryPnpDeviceStateIrp(__int64 a1, __int64 a2)
   {
     if ( (byte_1401784B2 & 8) == 0 )
     {
-      goto LABEL_71;
+      goto LABEL_70;
     }
     v8 = &EventNonReadWriteRequestComplete;
-    goto LABEL_70;
+    goto LABEL_69;
   }
   if ( *(_BYTE *)v6 != 15 )
   {
     if ( *(_BYTE *)v6 != 27 )
     {
-      goto LABEL_71;
+      goto LABEL_70;
     }
     if ( *(_BYTE *)(v6 + 1) == 7 && !*(_DWORD *)(v6 + 8) )
     {
@@ -81,20 +81,20 @@ __int64 __fastcall NvmeNamespaceQueryPnpDeviceStateIrp(__int64 a1, __int64 a2)
         }
         McTemplateK0pqd_EtwWriteTransfer(v5, v6, &Guid, a2, v2, *(_DWORD *)(a2 + 48));
       }
-      goto LABEL_71;
+      goto LABEL_70;
     }
     if ( (byte_1401784B2 & 0x20) == 0 )
     {
-      goto LABEL_71;
+      goto LABEL_70;
     }
     v8 = &EventPnpRequestComplete;
-LABEL_70:
+LABEL_69:
     McTemplateK0pd_EtwWriteTransfer(v5, v8, &Guid, a2, *(_DWORD *)(a2 + 48));
-    goto LABEL_71;
+    goto LABEL_70;
   }
   if ( byte_1401784B1 >= 0 )
   {
-    goto LABEL_71;
+    goto LABEL_70;
   }
   v9 = *(_QWORD *)(v6 + 8);
   v10 = 0;
@@ -112,18 +112,18 @@ LABEL_70:
     v10 = *(_BYTE *)(v9 + 4);
     if ( *(_BYTE *)(v9 + 2) )
     {
-      goto LABEL_71;
+      goto LABEL_70;
     }
-LABEL_45:
+LABEL_44:
     LOBYTE(v5) = v22 - 8;
     if ( (v5 & 0x5D) != 0 )
     {
-      goto LABEL_71;
+      goto LABEL_70;
     }
     v23 = *(_BYTE *)(v9 + 3);
     if ( v23 == 1 || !v11 || !v12 )
     {
-      goto LABEL_64;
+      goto LABEL_63;
     }
     v24 = *v11 & 0x7F;
     if ( v24 == 114 || v24 == 115 )
@@ -132,7 +132,7 @@ LABEL_45:
       LOBYTE(v9) = 0;
       if ( (unsigned __int64)(v11 + 8) > v5 )
       {
-        goto LABEL_62;
+        goto LABEL_61;
       }
       v14 = v11[2];
       v13 = v11[1] & 0xF;
@@ -144,7 +144,7 @@ LABEL_45:
       LOBYTE(v9) = 0;
       if ( (unsigned __int64)(v11 + 8) > v5 )
       {
-        goto LABEL_62;
+        goto LABEL_61;
       }
       v25 = v11 + 13;
       v13 = v11[2] & 0xF;
@@ -168,12 +168,12 @@ LABEL_45:
       }
     }
     LOBYTE(v9) = 1;
-LABEL_62:
+LABEL_61:
     if ( (_BYTE)v9 )
     {
       v16 = 1;
     }
-LABEL_64:
+LABEL_63:
     if ( byte_1401784B1 < 0 )
     {
       if ( !v16 )
@@ -184,19 +184,19 @@ LABEL_64:
       }
       McTemplateK0pduuuuup_EtwWriteTransfer(v5, v9, &Guid, a2, *(_DWORD *)(a2 + 48), v23, v10, v13, v14, v15, a2);
     }
-    goto LABEL_71;
+    goto LABEL_70;
   }
   v17 = 0LL;
   v28 = 0;
   if ( *(_DWORD *)(v9 + 20) )
   {
-    goto LABEL_71;
+    goto LABEL_70;
   }
   v18 = 0;
   v29 = *(_DWORD *)(v9 + 56);
   if ( !v29 )
   {
-    goto LABEL_71;
+    goto LABEL_70;
   }
   while ( 1 )
   {
@@ -209,10 +209,10 @@ LABEL_64:
         break;
       }
     }
-LABEL_36:
+LABEL_35:
     if ( ++v18 >= v29 )
     {
-      goto LABEL_42;
+      goto LABEL_41;
     }
   }
   v20 = (unsigned int)v5;
@@ -232,7 +232,7 @@ LABEL_36:
             v17 = (char *)(v20 + v9 + 32);
           }
           v11 = *(_BYTE **)(v20 + v9 + 24);
-          goto LABEL_41;
+          goto LABEL_40;
         }
       }
     }
@@ -251,34 +251,34 @@ LABEL_36:
         v12 = *(_BYTE *)(v20 + v9 + 9);
       }
     }
-    goto LABEL_35;
+    goto LABEL_34;
   }
   v5 = v20 + 40;
   if ( v20 + 40 > v19 )
   {
-LABEL_35:
+LABEL_34:
     if ( v28 )
     {
-      goto LABEL_42;
+      goto LABEL_41;
     }
-    goto LABEL_36;
+    goto LABEL_35;
   }
   if ( *(_BYTE *)(v20 + v9 + 10) )
   {
     v17 = (char *)(v20 + v9 + 24);
   }
   v11 = *(_BYTE **)(v20 + v9 + 16);
-LABEL_41:
+LABEL_40:
   v12 = *(_BYTE *)(v20 + v9 + 9);
   v10 = *(_BYTE *)(v20 + v9 + 8);
-LABEL_42:
+LABEL_41:
   if ( v17 )
   {
     v22 = *v17;
     v16 = 0;
-    goto LABEL_45;
+    goto LABEL_44;
   }
-LABEL_71:
+LABEL_70:
   IofCompleteRequest((PIRP)a2, 0);
   return 0LL;
 }

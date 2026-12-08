@@ -108,7 +108,7 @@ LABEL_10:
   {
 LABEL_24:
     DxgkSetPresenterViewMode(0, 0);
-    v14 = HandleMonitorArrival((__int64)&v22, (__int64 *)&v21, a2, a3, a4, v12);
+    v14 = HandleMonitorArrival((__int64)&v22, &v21, a2, a3, a4, v12);
 LABEL_25:
     v8 = v14;
 LABEL_26:

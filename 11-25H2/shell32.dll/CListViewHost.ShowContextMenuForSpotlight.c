@@ -63,7 +63,7 @@ __int64 __fastcall CListViewHost::ShowContextMenuForSpotlight(
         &v18.bottom,
         &v18.left,
         &v18.right,
-        (int *)&Points,
+        &Points,
         &Points.y,
         v14);
       MapWindowPoints(*((HWND *)this + 109), 0LL, &Points, 1u);
@@ -81,7 +81,7 @@ __int64 __fastcall CListViewHost::ShowContextMenuForSpotlight(
             *((_BYTE *)this + 1147) = 0;
             v8 = 0;
 LABEL_16:
-            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>(&v17);
+            wil::com_ptr_t<ICustomCollection3,wil::err_returncode_policy>::~com_ptr_t<ICustomCollection3,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&v17);
             return v8;
           }
           v12 = (unsigned int)v11;

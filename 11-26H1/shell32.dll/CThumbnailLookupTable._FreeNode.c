@@ -16,6 +16,6 @@ void __fastcall CThumbnailLookupTable::_FreeNode(CThumbnailLookupTable *this, in
   CThumbnailLookupTable::ClearOverlayExtraction(this, a2);
   *((_DWORD *)a3 + 1) = 2;
   *((_DWORD *)a3 + 2) = *((_DWORD *)this + 7);
-  SafeRelease<IUpdatableItemSet>((__int64 *)a3 + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)a3 + 13);
   *((_DWORD *)this + 7) = a2;
 }

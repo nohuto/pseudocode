@@ -14,11 +14,11 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   __int64 result; // rax
   _QWORD *v5; // r8
   unsigned int v6; // r10d
-  _DWORD *v7; // rcx
+  struct _GUID *v7; // rcx
   _QWORD *v8; // r8
   __int64 v9; // r9
-  _DWORD *v10; // rcx
-  _DWORD *v11; // rcx
+  struct _GUID *v10; // rcx
+  struct _GUID *v11; // rcx
   _QWORD *v12; // r8
   __int64 v13; // r9
   unsigned int v14; // r10d

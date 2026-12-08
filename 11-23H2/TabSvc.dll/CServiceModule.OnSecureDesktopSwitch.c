@@ -22,7 +22,7 @@ void __fastcall CServiceModule::OnSecureDesktopSwitch(
         int *a4)
 {
   __int64 v6; // rcx
-  unsigned int v7; // edx
+  int v7; // edx
   unsigned int v8; // edx
   __int64 v9; // rbx
   __int64 v10; // r8
@@ -36,11 +36,12 @@ void __fastcall CServiceModule::OnSecureDesktopSwitch(
   __int64 v18; // [rsp+20h] [rbp-38h]
   int v19; // [rsp+20h] [rbp-38h]
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     v19 = *((_DWORD *)a2 + 1);
     WPP_SF_sl(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x7Bu,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnSecureDesktopSwitch",
@@ -58,11 +59,12 @@ void __fastcall CServiceModule::OnSecureDesktopSwitch(
          a3,
          a4) )
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       LODWORD(v18) = *((_DWORD *)a2 + 1);
       WPP_SF_sl(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x7Cu,
         (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
         "PENSERVICE_CServiceModule::OnSecureDesktopSwitch",
@@ -71,7 +73,7 @@ void __fastcall CServiceModule::OnSecureDesktopSwitch(
     CServiceModule::_RemovePenProcessesWorker(this, 1LL, 36LL, *((unsigned int *)a2 + 1));
     v7 = *((_DWORD *)a2 + 1);
     *((_BYTE *)a2 + 9) = 0;
-    CServiceModule::_StartPenProcessesWorker(this, v7, WTSActive, 0, 1, 0, 0);
+    CServiceModule::_StartPenProcessesWorker((const unsigned __int16 ***)this, v7, 0LL, 0, 1, 0, 0);
   }
   else
   {
@@ -98,10 +100,11 @@ void __fastcall CServiceModule::OnSecureDesktopSwitch(
           goto LABEL_22;
         }
       }
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x7Du,
           (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
           "PENSERVICE_CServiceModule::OnSecureDesktopSwitch");
@@ -136,10 +139,11 @@ LABEL_22:
           goto LABEL_32;
         }
       }
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x7Eu,
           (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
           "PENSERVICE_CServiceModule::OnSecureDesktopSwitch");
@@ -148,10 +152,11 @@ LABEL_22:
     }
   }
 LABEL_32:
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x7Fu,
       (__int64)&WPP_275b4665d9cf38d4997f6035aae792c1_Traceguids,
       "PENSERVICE_CServiceModule::OnSecureDesktopSwitch");

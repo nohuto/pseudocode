@@ -62,7 +62,7 @@ NTSTATUS __fastcall CmpLoadHiveThread(unsigned int a1)
   wchar_t *v7; // r14
   int v8; // r15d
   __int64 v9; // r14
-  char *v10; // r12
+  _BYTE *v10; // r12
   int v11; // eax
   int FileSize; // ebx
   __int64 v13; // r14

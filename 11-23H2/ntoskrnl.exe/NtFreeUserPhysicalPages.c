@@ -243,7 +243,7 @@ LABEL_14:
           {
             v11->MdlFlags |= 2u;
             v11->ByteCount = v24 << 12;
-            MiPreparePhysicalPagesMdlForFree((__int64)v11, v45);
+            MiPreparePhysicalPagesMdlForFree(v11, v45);
             MiFreePagesFromMdl((ULONG_PTR)v11, 0);
             v25 = -ByteCount;
             _InterlockedExchangeAdd64((volatile signed __int64 *)(AweInfoPartition + 17832), -ByteCount);

@@ -103,7 +103,7 @@ LABEL_16:
     }
     else
     {
-      RtlpCopyBitMapTailToHead((__int64)Source, (__int64)Destination, TargetBit, SizeOfBitMap);
+      RtlpCopyBitMapTailToHead((__int64)Source, Destination, TargetBit, SizeOfBitMap);
     }
   }
 }

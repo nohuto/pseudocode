@@ -60,7 +60,7 @@ NTSTATUS __stdcall IoCreateDevice(
   ULONG v22; // edx
   __int64 v23; // rcx
   _QWORD *v24; // rax
-  PVOID v25; // rcx
+  _QWORD *v25; // rcx
   int inserted; // eax
   int v28; // [rsp+20h] [rbp-E0h]
   PVOID Object; // [rsp+50h] [rbp-B0h] BYREF
@@ -242,14 +242,14 @@ LABEL_20:
       *(_DWORD *)(*((_QWORD *)Object + 39) + 32LL) |= 0x800u;
       v25 = Object;
     }
-    inserted = ObInsertObjectEx(v25, 0LL, 0, (__int64)&Object, (__int64)&v35[4]);
+    inserted = ObInsertObjectEx(v25, 0LL, 3, 1, 0, (__int64)&Object, (__int64 *)&v35[4]);
     Vpb = inserted;
     if ( inserted >= 0 )
     {
       AstLogDeviceCreated((volatile signed __int64 *)Object, v7, DeviceCharacteristics);
       PsReferenceSiloContext(DriverObject);
       *((_QWORD *)Object + 1) = DriverObject;
-      IopInsertRemoveDevice((__int64)DriverObject, (__int64)Object, 1);
+      IopInsertRemoveDevice(DriverObject, (__int64)Object, 1);
       if ( *((_QWORD *)Object + 7) )
       {
         PoVolumeDevice((__int64)Object);
@@ -274,7 +274,7 @@ LABEL_20:
       P = 0LL;
     }
   }
-  Vpb = IopCreateVpb((__int64)Object);
+  Vpb = IopCreateVpb((PDEVICE_OBJECT)Object);
   if ( Vpb >= 0 )
   {
     KeInitializeEvent((PRKEVENT)((char *)Object + 280), SynchronizationEvent, 1u);

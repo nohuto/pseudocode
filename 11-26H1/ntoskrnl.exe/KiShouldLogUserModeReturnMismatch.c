@@ -11,7 +11,7 @@
  *     KeLeaveCriticalRegion
  */
 
-char __fastcall KiShouldLogUserModeReturnMismatch(__int64 a1, int a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
+char __fastcall KiShouldLogUserModeReturnMismatch(_KPROCESS *a1, int a2, __int64 a3, struct _KLOCK_ENTRIES *a4)
 {
   int v6; // edx
   int v7; // edx
@@ -19,7 +19,7 @@ char __fastcall KiShouldLogUserModeReturnMismatch(__int64 a1, int a2, __int64 a3
   __int64 v9; // rdi
   __int64 v10; // r14
   __int64 v11; // rcx
-  unsigned __int64 *v12; // rbx
+  unsigned __int64 *UserCetLogging; // rbx
   char v13; // r12
   unsigned int v14; // r8d
   int v15; // r13d
@@ -62,27 +62,27 @@ char __fastcall KiShouldLogUserModeReturnMismatch(__int64 a1, int a2, __int64 a3
     v10 = 1LL;
     v11 = 20LL;
   }
-  v12 = *(unsigned __int64 **)(a1 + 424);
+  UserCetLogging = (unsigned __int64 *)a1->UserCetLogging;
   v13 = 0;
-  _InterlockedIncrement((volatile signed __int32 *)&v12[v8]);
-  v14 = v12[v9];
-  v15 = *(_DWORD *)((char *)v12 + v11);
+  _InterlockedIncrement((volatile signed __int32 *)&UserCetLogging[v8]);
+  v14 = UserCetLogging[v9];
+  v15 = *(_DWORD *)((char *)UserCetLogging + v11);
   if ( v14 != v15 )
   {
     for ( i = 0LL; (unsigned int)i < v14; i = (unsigned int)(i + 1) )
     {
-      if ( *(_QWORD *)(v12[v10] + 8 * i) == a3 )
+      if ( *(_QWORD *)(UserCetLogging[v10] + 8 * i) == a3 )
       {
         return v13;
       }
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v19 = (AutoBoost *)KeAbPreAcquire((__int64)v12, 0LL, 0LL, a4);
+    v19 = (AutoBoost *)KeAbPreAcquire((__int64)UserCetLogging, 0LL, 0LL, a4);
     v21 = v19;
-    if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
+    if ( _interlockedbittestandset64((volatile signed __int32 *)UserCetLogging, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(v12, v19, (struct _KTHREAD *)v12);
+      ExfAcquirePushLockExclusiveEx(UserCetLogging, v19, (struct _KTHREAD *)UserCetLogging);
     }
     if ( v21 )
     {
@@ -95,10 +95,10 @@ char __fastcall KiShouldLogUserModeReturnMismatch(__int64 a1, int a2, __int64 a3
         *((_BYTE *)v21 + 10) = 1;
       }
     }
-    v22 = LODWORD(v12[v9]);
+    v22 = LODWORD(UserCetLogging[v9]);
     if ( (_DWORD)v22 != v15 )
     {
-      v23 = v12[v10];
+      v23 = UserCetLogging[v10];
       for ( j = 0LL; (unsigned int)j < (unsigned int)v22; j = (unsigned int)(j + 1) )
       {
         if ( *(_QWORD *)(v23 + 8 * j) == a3 )
@@ -108,14 +108,14 @@ char __fastcall KiShouldLogUserModeReturnMismatch(__int64 a1, int a2, __int64 a3
       }
       *(_QWORD *)(v23 + 8 * v22) = a3;
       v13 = 1;
-      ++LODWORD(v12[v9]);
+      ++LODWORD(UserCetLogging[v9]);
     }
 LABEL_21:
-    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)UserCetLogging, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v12);
+      ExfTryToWakePushLock((volatile signed __int64 *)UserCetLogging);
     }
-    KeAbPostRelease((ULONG_PTR)v12);
+    KeAbPostRelease((ULONG_PTR)UserCetLogging);
     KeLeaveCriticalRegion();
   }
   return v13;

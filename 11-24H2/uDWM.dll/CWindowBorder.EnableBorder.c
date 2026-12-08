@@ -43,8 +43,8 @@ __int64 __fastcall CWindowBorder::EnableBorder(CWindowBorder *this, char a2)
         }
       }
       Microsoft::WRL::ComPtr<CAtlasedImage>::InternalRelease((CBaseObject **)v2);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 28);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 29);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 28);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 29);
       Microsoft::WRL::ComPtr<CAtlasedImage>::InternalRelease((CBaseObject **)this + 27);
       *((_QWORD *)this + 30) = 0LL;
       v8 = (std::_Ref_count_base *)*((_QWORD *)this + 31);

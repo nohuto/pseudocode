@@ -15,16 +15,17 @@
 
 __int64 __fastcall MmRemoveSystemCacheFromDump(__int64 a1)
 {
-  char *AnyMultiplexedVm; // rbx
+  __int64 result; // rax
+  _KPROCESS *AnyMultiplexedVm; // rbx
   unsigned __int8 CurrentIrql; // cl
   __int64 v5; // rdx
   _QWORD v6[2]; // [rsp+20h] [rbp-79h] BYREF
   _DWORD v7[2]; // [rsp+30h] [rbp-69h] BYREF
   char v8; // [rsp+39h] [rbp-60h]
-  char *v9; // [rsp+50h] [rbp-49h]
+  _KPROCESS *v9; // [rsp+50h] [rbp-49h]
   unsigned __int64 v10; // [rsp+58h] [rbp-41h]
   __int64 v11; // [rsp+60h] [rbp-39h]
-  __int64 (__fastcall *v12)(); // [rsp+D8h] [rbp+3Fh]
+  __int64 (__fastcall *v12)(__int64, unsigned __int64 *, int); // [rsp+D8h] [rbp+3Fh]
   _QWORD *v13; // [rsp+E8h] [rbp+4Fh]
 
   memset_0(v7, 0, 0xC0uLL);
@@ -41,7 +42,7 @@ __int64 __fastcall MmRemoveSystemCacheFromDump(__int64 a1)
   }
   else
   {
-    AnyMultiplexedVm = MiGetAnyMultiplexedVm(0);
+    AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(0);
     v9 = AnyMultiplexedVm;
     v7[0] = 6;
     CurrentIrql = KeGetCurrentIrql();
@@ -52,10 +53,11 @@ __int64 __fastcall MmRemoveSystemCacheFromDump(__int64 a1)
     }
     else
     {
-      v8 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+      v8 = MiLockWorkingSetShared(AnyMultiplexedVm);
     }
     MiWalkPageTables((__int64)v7);
     LOBYTE(v5) = v8;
-    return MiUnlockWorkingSetShared(AnyMultiplexedVm, v5);
+    MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v5);
   }
+  return result;
 }

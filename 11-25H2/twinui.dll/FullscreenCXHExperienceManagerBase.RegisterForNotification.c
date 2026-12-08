@@ -13,7 +13,7 @@ __int64 __fastcall FullscreenCXHExperienceManagerBase::RegisterForNotification(
         RTL_SRWLOCK *this,
         struct IFullscreenCloudExperienceManagerNotification *a2)
 {
-  struct IFullscreenCloudExperienceManagerNotification *Ptr; // [rsp+30h] [rbp+8h] BYREF
+  void *Ptr; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v6; // [rsp+38h] [rbp+10h] BYREF
 
   wil::AcquireSRWLockExclusive(&v6, this + 8);
@@ -21,7 +21,7 @@ __int64 __fastcall FullscreenCXHExperienceManagerBase::RegisterForNotification(
   {
     Ptr = a2;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&Ptr);
-    Ptr = (struct IFullscreenCloudExperienceManagerNotification *)this[9].Ptr;
+    Ptr = this[9].Ptr;
     this[9].Ptr = a2;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&Ptr);
   }

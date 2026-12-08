@@ -27,7 +27,7 @@ __int64 __fastcall NtUserGetDpiForMonitor(__int64 a1, int a2, INT *a3, INT *a4)
   int v14; // r15d
   _DWORD *v15; // rdx
   ULONG64 v16; // rcx
-  __int64 v17; // r8
+  INT *v17; // r8
   _DWORD *v18; // rdx
   __int64 v20; // rcx
   __int64 v21; // rax
@@ -178,7 +178,7 @@ LABEL_7:
   }
   *v15 = *v15;
   v16 = MmUserProbeAddress;
-  v17 = (__int64)a4;
+  v17 = a4;
   v18 = a4;
   if ( (unsigned __int64)a4 >= MmUserProbeAddress )
   {
@@ -188,6 +188,6 @@ LABEL_7:
   *a3 = v7;
   *a4 = v8;
 LABEL_12:
-  UserSessionSwitchLeaveCritWithNonPaged(v16, (__int64)v18, v17);
+  UserSessionSwitchLeaveCritWithNonPaged(v16, (__int64)v18, (__int64)v17);
   return v14;
 }

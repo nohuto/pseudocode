@@ -28,7 +28,7 @@ void __fastcall LfsWriteRestartArea(__int64 a1, unsigned int a2, __int64 a3, int
   __int64 v10; // rdx
   __int16 v11; // ax
   __int64 v12; // rdi
-  unsigned __int64 *v13; // r13
+  __int64 *v13; // r13
   __int64 v14; // rax
   bool v15; // dl
   int v16; // edx
@@ -168,14 +168,14 @@ LABEL_30:
   }
 LABEL_7:
   v12 = *(_QWORD *)(v9 + 208) + *(unsigned int *)(v7 + 48);
-  v13 = (unsigned __int64 *)a5;
+  v13 = a5;
   if ( *a5 )
   {
     LfsSetBaseLsnPriv(v9, (_QWORD *)(*(_QWORD *)(v9 + 208) + *(unsigned int *)(v7 + 48)), *a5);
   }
   *(_QWORD *)&v70 = a3;
   DWORD2(v70) = a2;
-  LfsWriteLogRecordIntoLogPage(v9, v7, 1, (char **)&v70, 2, 0LL, LfsZeroLsn, LfsZeroLsn, 0, 1u, v13);
+  LfsWriteLogRecordIntoLogPage(v9, v7, 1, (char **)&v70, 2, 0LL, LfsZeroLsn, LfsZeroLsn, 0, 1u, (unsigned __int64 *)v13);
   *(_QWORD *)(v12 + 8) = *v13;
   if ( !v8 )
   {
@@ -349,7 +349,7 @@ LABEL_62:
     v37 = 0;
     v18 = v60;
     LOBYTE(v5) = v59;
-    v13 = (unsigned __int64 *)a5;
+    v13 = a5;
   }
   *(_QWORD *)(v9 + 176) = 0LL;
   *(_QWORD *)(v9 + 184) = 0LL;
@@ -449,7 +449,7 @@ LABEL_99:
     {
       ++*(_DWORD *)(v9 + 364);
     }
-    v51 = *v13 << *(_DWORD *)(v9 + 120) >> ((unsigned __int8)*(_DWORD *)(v9 + 120) - 3);
+    v51 = (unsigned __int64)(*v13 << *(_DWORD *)(v9 + 120)) >> ((unsigned __int8)*(_DWORD *)(v9 + 120) - 3);
     v52 = *(unsigned int *)(v9 + 40);
     v53 = ((unsigned int)v51 & ((_DWORD)v52 - 1)) + a2 + 48LL;
     if ( v53 > v52 )

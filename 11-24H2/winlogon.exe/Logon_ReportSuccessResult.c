@@ -48,22 +48,22 @@ __int64 __fastcall Logon_ReportSuccessResult(struct _StateMachineCallContext *a1
     v4 = *(struct CUser **)(v3 + 32);
   }
   s_xLockoutData = 0;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x4Eu, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x4Eu, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
   }
   v16 = 0LL;
   v13 = 0LL;
   v14 = 0LL;
   ToSetTimeout(120000, (__int64)&v13);
   ReportResult(v3, a2 != 0, a2, &lpMem, &v18);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x4Fu, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x4Fu, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
   }
   ToResetTimeout();
   ReleaseUIContext((struct _WLSM_GLOBAL_CONTEXT *)v3);

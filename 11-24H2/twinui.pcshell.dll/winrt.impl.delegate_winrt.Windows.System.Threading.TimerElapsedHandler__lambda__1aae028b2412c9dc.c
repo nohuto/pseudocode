@@ -13,12 +13,12 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::System::Threading::Time
 {
   __int64 v2; // rcx
   __int64 result; // rax
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v4; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)(a1 + 16);
   *(_BYTE *)(v2 + 176) = 0;
-  v4 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(v2 + 208), &v4);
+  v4.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(v2 + 208), &v4);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
   try
   {

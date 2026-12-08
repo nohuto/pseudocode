@@ -79,7 +79,7 @@ LABEL_12:
                      *(struct IImmersiveMonitor **)&v14,
                      (struct IUnknown *)a2,
                      4,
-                     (__int64)&v15);
+                     &v15);
     v7 = RectFromView;
     if ( RectFromView < 0 )
     {

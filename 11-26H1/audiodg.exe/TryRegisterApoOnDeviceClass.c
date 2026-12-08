@@ -12,7 +12,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall TryRegisterApoOnDeviceClass(const unsigned __int16 *a1, struct CO_DEVICE_CATALOG_COOKIE__ **a2)
 {
-  HRESULT v3; // ebx
+  int v3; // ebx
   PCWSTR *p_deviceInstanceId; // [rsp+20h] [rbp-28h] BYREF
   unsigned __int16 *v6; // [rsp+28h] [rbp-20h] BYREF
   char v7; // [rsp+30h] [rbp-18h]

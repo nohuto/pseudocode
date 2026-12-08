@@ -32,7 +32,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xD0,
-      (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
       v5);
   }
 }

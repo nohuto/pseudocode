@@ -59,7 +59,7 @@ __int64 __fastcall MiWriteAwePtes(
   unsigned __int64 **v37; // r12
   signed __int32 v39[8]; // [rsp+0h] [rbp-100h] BYREF
   unsigned __int64 v40; // [rsp+38h] [rbp-C8h]
-  unsigned int v41; // [rsp+40h] [rbp-C0h] BYREF
+  _KSCHEDULING_GROUP_POLICY v41; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v42; // [rsp+48h] [rbp-B8h]
   unsigned __int64 v43; // [rsp+50h] [rbp-B0h]
   unsigned __int64 v44; // [rsp+58h] [rbp-A8h]
@@ -90,7 +90,7 @@ __int64 __fastcall MiWriteAwePtes(
   unsigned __int64 v69; // [rsp+198h] [rbp+98h]
   int v70; // [rsp+1A0h] [rbp+A0h]
   __int64 v71; // [rsp+1A8h] [rbp+A8h]
-  __int64 v72; // [rsp+1B0h] [rbp+B0h]
+  unsigned __int64 v72; // [rsp+1B0h] [rbp+B0h]
 
   i = a5;
   v44 = a3;
@@ -250,7 +250,7 @@ LABEL_49:
                     {
                       break;
                     }
-                    v41 = 0;
+                    v41.Value = 0;
                     _InterlockedOr(v39, 0);
                     while ( _bittest(&KiTbFlushTimeStamp, 0) )
                     {

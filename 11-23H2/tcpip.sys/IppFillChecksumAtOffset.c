@@ -20,7 +20,7 @@ char *__fastcall IppFillChecksumAtOffset(__int16 a1, unsigned __int16 a2, __int6
 
   v7 = a1;
   v4 = a2;
-  result = NetioGetDataBufferIfSafe(a3, (unsigned int)a2 + 2, 2);
+  result = NetioGetDataBufferIfSafe((_NET_BUFFER *)a3, (unsigned int)a2 + 2, 2);
   if ( result )
   {
     *(_WORD *)&result[v4] = v7;

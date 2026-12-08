@@ -8,7 +8,11 @@
  *     memmove
  */
 
-__int64 __fastcall ndisAllocateSharedMemoryInternal(_QWORD *a1, __int64 a2, __int128 *a3, _QWORD *a4)
+__int64 __fastcall ndisAllocateSharedMemoryInternal(
+        _QWORD *a1,
+        __int64 a2,
+        PNDIS_SHARED_MEMORY_PARAMETERS a3,
+        _QWORD *a4)
 {
   KSPIN_LOCK *v4; // r15
   char v5; // bp
@@ -26,9 +30,9 @@ __int64 __fastcall ndisAllocateSharedMemoryInternal(_QWORD *a1, __int64 a2, __in
   USHORT HighestNodeNumber; // ax
   __int64 v19; // r9
   NODE_REQUIREMENT PreferredNode; // edx
-  __int64 (__fastcall *v21)(KSPIN_LOCK, __int128 *, char *); // rax
+  __int64 (__fastcall *v21)(KSPIN_LOCK, PNDIS_SHARED_MEMORY_PARAMETERS, char *); // rax
   __int64 v22; // rcx
-  __int64 v23; // rax
+  void *v23; // rax
   int v24; // edi
   KSPIN_LOCK v26; // rcx
   KIRQL v27; // r8
@@ -52,7 +56,7 @@ __int64 __fastcall ndisAllocateSharedMemoryInternal(_QWORD *a1, __int64 a2, __in
   v4 = (KSPIN_LOCK *)a1[1];
   v5 = 0;
   v6 = a1[2];
-  v7 = *((_DWORD *)a3 + 12) + 184;
+  v7 = a3->SGListBufferLength + 184;
   v8 = a1[3];
   v41 = a4;
   Affinity = 0LL;
@@ -69,18 +73,18 @@ __int64 __fastcall ndisAllocateSharedMemoryInternal(_QWORD *a1, __int64 a2, __in
     v24 = -1073741670;
     goto LABEL_36;
   }
-  v13 = *a3;
+  v13 = *(_OWORD *)&a3->Header.Type;
   *((_QWORD *)Pool2 + 7) = v4;
-  v14 = a3[1];
+  v14 = *(_OWORD *)&a3->SharedMemoryHandle;
   *((_QWORD *)Pool2 + 8) = v6;
   *((_OWORD *)Pool2 + 7) = v13;
-  v15 = a3[2];
-  v16 = *((_DWORD *)a3 + 6);
+  v15 = *(_OWORD *)&a3->Length;
+  v16 = a3->PreferredNode;
   *((_OWORD *)Pool2 + 8) = v14;
   *((_QWORD *)Pool2 + 9) = v8;
-  v17 = a3[3];
+  v17 = *(_OWORD *)&a3->SGListBufferLength;
   *((_OWORD *)Pool2 + 9) = v15;
-  *(_QWORD *)&v15 = *((_QWORD *)a3 + 8);
+  *(_QWORD *)&v15 = *(_QWORD *)&a3->VPortId;
   *((_OWORD *)Pool2 + 10) = v17;
   *((_QWORD *)Pool2 + 22) = v15;
   *((_QWORD *)Pool2 + 21) = Pool2 + 184;
@@ -103,9 +107,9 @@ LABEL_7:
       PreferredNode = v16;
     }
   }
-  if ( !*((_DWORD *)a3 + 2) || v6 || (v36 = *(_QWORD **)(v8 + 72)) == 0LL || !v36[97] )
+  if ( !a3->QueueId || v6 || (v36 = *(_QWORD **)(v8 + 72)) == 0LL || !v36[97] )
   {
-    v21 = (__int64 (__fastcall *)(KSPIN_LOCK, __int128 *, char *))v4[450];
+    v21 = (__int64 (__fastcall *)(KSPIN_LOCK, PNDIS_SHARED_MEMORY_PARAMETERS, char *))v4[450];
     if ( v21 )
     {
       *((_QWORD *)v12 + 10) = v4[451];
@@ -116,9 +120,9 @@ LABEL_7:
       {
         goto LABEL_16;
       }
-      if ( (*((_DWORD *)a3 + 1) & 1) == 0 || **((_DWORD **)a3 + 7) <= 1u )
+      if ( (a3->Flags & 1) == 0 || a3->SGListBuffer->NumberOfElements <= 1 )
       {
-        memmove(*((void **)v12 + 21), *((const void **)a3 + 7), *((unsigned int *)a3 + 12));
+        memmove(*((void **)v12 + 21), a3->SGListBuffer, a3->SGListBufferLength);
         *((_DWORD *)v12 + 12) |= 8u;
         goto LABEL_16;
       }
@@ -131,24 +135,24 @@ LABEL_7:
         v22 = *(_QWORD *)(v10 + 40);
         if ( ndisDmaUseNumaAwareAllocator && (*(_DWORD *)(v10 + 64) & 2) != 0 )
         {
-          v23 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, char *, char, _DWORD))(*(_QWORD *)(v22 + 8) + 152LL))(
-                  v22,
-                  0LL,
-                  *((unsigned int *)a3 + 8),
-                  v12 + 104,
-                  1,
-                  *((_DWORD *)a3 + 6));
+          v23 = (void *)(*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, char *, char, unsigned int))(*(_QWORD *)(v22 + 8) + 152LL))(
+                          v22,
+                          0LL,
+                          a3->Length,
+                          v12 + 104,
+                          1,
+                          a3->PreferredNode);
         }
         else
         {
           LOBYTE(v19) = 1;
-          v23 = (*(__int64 (__fastcall **)(__int64, _QWORD, char *, __int64))(*(_QWORD *)(v22 + 8) + 16LL))(
-                  v22,
-                  *((unsigned int *)a3 + 8),
-                  v12 + 104,
-                  v19);
+          v23 = (void *)(*(__int64 (__fastcall **)(__int64, _QWORD, char *, __int64))(*(_QWORD *)(v22 + 8) + 16LL))(
+                          v22,
+                          a3->Length,
+                          v12 + 104,
+                          v19);
         }
-        *((_QWORD *)a3 + 5) = v23;
+        a3->VirtualAddress = v23;
         if ( !v23 )
         {
           goto LABEL_39;
@@ -160,13 +164,13 @@ LABEL_15:
         goto LABEL_16;
       }
       ContiguousNodeMemory = MmAllocateContiguousNodeMemory(
-                               *((unsigned int *)a3 + 8),
+                               a3->Length,
                                0LL,
                                (PHYSICAL_ADDRESS)-1LL,
                                0LL,
                                4u,
                                PreferredNode);
-      *((_QWORD *)a3 + 5) = ContiguousNodeMemory;
+      a3->VirtualAddress = ContiguousNodeMemory;
       if ( ContiguousNodeMemory )
       {
         PhysicalAddress = MmGetPhysicalAddress(ContiguousNodeMemory);
@@ -182,15 +186,15 @@ LABEL_39:
   *((_QWORD *)v12 + 10) = v36[98];
   v37 = v36[99];
   *((_QWORD *)v12 + 11) = v37;
-  v24 = ((__int64 (__fastcall *)(__int64, __int128 *, char *))v36[97])(v37, a3, v12 + 96);
+  v24 = ((__int64 (__fastcall *)(__int64, PNDIS_SHARED_MEMORY_PARAMETERS, char *))v36[97])(v37, a3, v12 + 96);
   if ( v24 >= 0 )
   {
-    if ( (*((_DWORD *)a3 + 1) & 1) != 0 && **((_DWORD **)a3 + 7) > 1u )
+    if ( (a3->Flags & 1) != 0 && a3->SGListBuffer->NumberOfElements > 1 )
     {
       (*((void (__fastcall **)(_QWORD, _QWORD))v12 + 10))(*((_QWORD *)v12 + 11), *((_QWORD *)v12 + 12));
       goto LABEL_39;
     }
-    memmove(*((void **)v12 + 21), *((const void **)a3 + 7), *((unsigned int *)a3 + 12));
+    memmove(*((void **)v12 + 21), a3->SGListBuffer, a3->SGListBufferLength);
     *((_DWORD *)v12 + 12) |= 4u;
   }
 LABEL_16:
@@ -200,18 +204,18 @@ LABEL_16:
   }
   if ( v24 >= 0 )
   {
-    *((_QWORD *)v12 + 19) = *((_QWORD *)a3 + 5);
+    *((_QWORD *)v12 + 19) = a3->VirtualAddress;
     if ( (*((_DWORD *)v12 + 12) & 3) != 0 )
     {
-      if ( *((_DWORD *)a3 + 12) >= 0x28u )
+      if ( a3->SGListBufferLength >= 0x28 )
       {
-        **((_DWORD **)a3 + 7) = 1;
-        *(_QWORD *)(*((_QWORD *)a3 + 7) + 16LL) = *((_QWORD *)v12 + 13);
-        *(_DWORD *)(*((_QWORD *)a3 + 7) + 24LL) = *((_DWORD *)a3 + 8);
+        a3->SGListBuffer->NumberOfElements = 1;
+        a3->SGListBuffer->Elements[0].Address.QuadPart = *((_QWORD *)v12 + 13);
+        a3->SGListBuffer->Elements[0].Length = a3->Length;
       }
-      *((_QWORD *)a3 + 2) = 0LL;
+      a3->SharedMemoryHandle = 0LL;
     }
-    _InterlockedAdd64(&qword_140133188, *((unsigned int *)a3 + 8));
+    _InterlockedAdd64(&qword_140133188, a3->Length);
     v27 = KeAcquireSpinLockRaiseToDpc(v4 + 12);
     v4[65] = (KSPIN_LOCK)KeGetCurrentThread();
     v28 = v4 + 448;
@@ -258,7 +262,7 @@ LABEL_30:
   if ( v24 == -1073741670 )
   {
 LABEL_36:
-    _InterlockedAdd64(&qword_140133190, *((unsigned int *)a3 + 8));
+    _InterlockedAdd64(&qword_140133190, a3->Length);
   }
   return (unsigned int)v24;
 }

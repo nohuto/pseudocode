@@ -32,85 +32,83 @@ __int64 __fastcall DrvDisplayConfigGetDeviceInfoInternal(struct DISPLAYCONFIG_DE
   __int64 v7; // rcx
   __int64 v8; // r8
   DISPLAYCONFIG_DEVICE_INFO_TYPE v9; // edi
+  __int64 v10; // rcx
   UINT32 *p_id; // rsi
-  __int64 v11; // rax
-  int v12; // eax
-  unsigned int v13; // ebp
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  DISPLAYCONFIG_DEVICE_INFO_TYPE v17; // eax
-  __int64 v18; // rax
-  __int64 v19; // rcx
-  int v20; // eax
-  unsigned int v21; // esi
+  __int64 v12; // rax
+  int v13; // eax
+  unsigned int v14; // ebp
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // r9
+  DISPLAYCONFIG_DEVICE_INFO_TYPE v18; // eax
+  __int64 v19; // rax
+  __int64 v20; // rcx
+  int v21; // eax
+  unsigned int v22; // esi
   __int64 result; // rax
-  __int64 v23; // rdx
-  enum DISPLAYCONFIG_DEVICE_INFO_TYPE v24; // edx
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
+  __int64 v24; // rdx
+  enum DISPLAYCONFIG_DEVICE_INFO_TYPE v25; // edx
+  __int64 v26; // rcx
+  __int64 v27; // r8
+  __int64 v28; // r9
   __int64 DxgkWin32kInterface; // rax
-  __int64 v30; // rcx
-  int v31; // eax
-  __int64 v32; // rax
-  __int64 v33; // rcx
-  int v34; // eax
-  __int64 v35; // rax
+  __int64 v31; // rcx
+  int v32; // eax
+  __int64 v33; // rax
+  __int64 v34; // rcx
+  int v35; // eax
   __int64 v36; // rax
   __int64 v37; // rax
   __int64 v38; // rax
   __int64 v39; // rax
-  __int64 v40; // rcx
-  __int64 v41; // rdx
-  __int64 v42; // r8
-  __int64 v43; // rdx
-  __int64 v44; // rcx
-  __int64 v45; // r8
-  __int64 v46; // rdx
-  __int64 v47; // rcx
-  __int64 v48; // r8
-  __int64 v49; // rdx
-  __int64 v50; // rcx
-  __int64 v51; // r8
-  __int64 v52; // rdx
-  __int64 v53; // rcx
-  __int64 v54; // r8
-  __int64 v55; // rdx
-  __int64 v56; // rcx
-  __int64 v57; // r8
+  __int64 v40; // rax
+  __int64 v41; // rcx
+  __int64 v42; // rdx
+  __int64 v43; // r8
+  __int64 v44; // rdx
+  __int64 v45; // rcx
+  __int64 v46; // r8
+  __int64 v47; // rdx
+  __int64 v48; // rcx
+  __int64 v49; // r8
+  __int64 v50; // rdx
+  __int64 v51; // rcx
+  __int64 v52; // r8
+  __int64 v53; // rdx
+  __int64 v54; // rcx
+  __int64 v55; // r8
+  __int64 v56; // rdx
+  __int64 v57; // rcx
   __int64 v58; // rcx
   __int64 v59; // rdx
-  __int64 v60; // r8
   __int64 UserSessionState; // rax
-  __int64 v62; // rcx
-  __int64 v63; // rdx
-  __int64 v64; // r8
-  int v65; // eax
-  __int64 v66; // rcx
-  __int64 v67; // rdx
-  __int64 v68; // r8
-  int v69; // eax
-  __int64 v70; // rcx
-  __int64 v71; // rdx
-  __int64 v72; // r8
+  __int64 v61; // rcx
+  __int64 v62; // rdx
+  __int64 v63; // r8
+  int v64; // eax
+  __int64 v65; // rcx
+  __int64 v66; // rdx
+  __int64 v67; // r8
+  int v68; // eax
+  __int64 v69; // rcx
+  __int64 v70; // rdx
+  __int64 v71; // r8
   int IsWddmConnectedSession; // eax
-  __int64 v74; // rcx
-  __int64 v75; // rdx
-  __int64 v76; // r8
+  __int64 v73; // rcx
+  __int64 v74; // rdx
+  __int64 v75; // r8
   BOOL IsConsoleConnection; // eax
-  __int64 v78; // rcx
-  __int64 v79; // rdx
-  __int64 v80; // r8
+  __int64 v77; // rcx
+  __int64 v78; // rdx
+  __int64 v79; // r8
   BOOL IsDisconnectConnection; // eax
+  __int64 v81; // rcx
   __int64 UserGdiSessionState; // rax
   __int64 v83; // rcx
   __int64 v84; // rdx
-  __int64 v85; // r8
-  __int64 v86; // rcx
-  __int64 v87; // rdx
-  __int64 v88; // r8
-  DISPLAYCONFIG_DEVICE_INFO_TYPE v89; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v85; // rcx
+  __int64 v86; // rdx
+  DISPLAYCONFIG_DEVICE_INFO_TYPE v87; // [rsp+50h] [rbp+8h] BYREF
 
   WdLogSingleEntry1(4LL, a1->type);
   type = (DispConfigTypes *)(unsigned int)a1->type;
@@ -118,8 +116,8 @@ __int64 __fastcall DrvDisplayConfigGetDeviceInfoInternal(struct DISPLAYCONFIG_DE
   v9 = 0;
   if ( !DispConfigTypes::AllowInAnySession(type, v5)
     && (!(unsigned int)UserIsWddmConnectedSession(v7, v6, v8)
-     || DispConfigTypes::RequiresUserCritShared((DispConfigTypes *)(unsigned int)a1->type, v24)
-     && !(unsigned int)DrvIsWddmDriverPresent(v25, v6, v26, v27)) )
+     || DispConfigTypes::RequiresUserCritShared((DispConfigTypes *)(unsigned int)a1->type, v25)
+     && !(unsigned int)DrvIsWddmDriverPresent(v26, v6, v27, v28)) )
   {
     return 3221225659LL;
   }
@@ -131,52 +129,52 @@ __int64 __fastcall DrvDisplayConfigGetDeviceInfoInternal(struct DISPLAYCONFIG_DE
   }
   p_id = &a1->id;
   if ( a1->id == -1
-    || (v11 = DxDdGetDxgkWin32kInterface(),
-        v12 = (*(__int64 (__fastcall **)(LUID *, _QWORD, LUID *, UINT32 *))(v11 + 552))(
+    || (v12 = DxDdGetDxgkWin32kInterface(v10),
+        v13 = (*(__int64 (__fastcall **)(LUID *, _QWORD, LUID *, UINT32 *))(v12 + 552))(
                 &a1->adapterId,
                 *p_id,
                 &a1->adapterId,
                 &a1->id),
-        v13 = v12,
-        v12 >= 0) )
+        v14 = v13,
+        v13 >= 0) )
   {
     if ( (unsigned int)Feature_ScalarMultiplierForBrightness__private_IsEnabledDeviceUsageNoInline() && a1->type == -46 )
     {
-      DxgkWin32kInterface = DxDdGetDxgkWin32kInterface();
-      LOBYTE(v30) = 1;
-      v31 = (*(__int64 (__fastcall **)(__int64, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *))(DxgkWin32kInterface + 248))(
-              v30,
+      DxgkWin32kInterface = DxDdGetDxgkWin32kInterface(v15);
+      LOBYTE(v31) = 1;
+      v32 = (*(__int64 (__fastcall **)(__int64, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *))(DxgkWin32kInterface + 248))(
+              v31,
               a1);
-      v21 = v31;
-      if ( v31 < 0 )
+      v22 = v32;
+      if ( v32 < 0 )
       {
-        WdLogSingleEntry2(3LL, (__int64)a1, v31);
+        WdLogSingleEntry2(3LL, (__int64)a1, v32);
         WdLogGlobalForLineNumber = 17952;
       }
     }
     else
     {
-      v17 = a1->type;
+      v18 = a1->type;
       if ( a1->type > 100 )
       {
         return (unsigned int)-1073741811;
       }
-      else if ( v17 == 100 )
+      else if ( v18 == 100 )
       {
 LABEL_9:
-        v18 = DxDdGetDxgkWin32kInterface();
-        LOBYTE(v19) = 1;
-        v20 = (*(__int64 (__fastcall **)(__int64, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *))(v18 + 248))(v19, a1);
-        v21 = v20;
-        if ( v20 < 0 )
+        v19 = DxDdGetDxgkWin32kInterface(v15);
+        LOBYTE(v20) = 1;
+        v21 = (*(__int64 (__fastcall **)(__int64, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *))(v19 + 248))(v20, a1);
+        v22 = v21;
+        if ( v21 < 0 )
         {
-          WdLogSingleEntry2(3LL, (__int64)a1, v20);
+          WdLogSingleEntry2(3LL, (__int64)a1, v21);
           WdLogGlobalForLineNumber = 18038;
         }
       }
       else
       {
-        switch ( v17 )
+        switch ( v18 )
         {
           case -48:
           case -47:
@@ -204,42 +202,43 @@ LABEL_9:
           case 15:
             goto LABEL_9;
           case -44:
-            v32 = DxDdGetDxgkWin32kInterface();
-            LOBYTE(v33) = 1;
-            v34 = (*(__int64 (__fastcall **)(__int64, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *))(v32 + 248))(v33, a1);
-            v21 = v34;
-            if ( v34 < 0 )
+            v33 = DxDdGetDxgkWin32kInterface(v15);
+            LOBYTE(v34) = 1;
+            v35 = (*(__int64 (__fastcall **)(__int64, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *))(v33 + 248))(v34, a1);
+            v22 = v35;
+            if ( v35 < 0 )
             {
-              WdLogSingleEntry2(3LL, (__int64)a1, v34);
+              WdLogSingleEntry2(3LL, (__int64)a1, v35);
               WdLogGlobalForLineNumber = 18050;
             }
-            return v21;
+            return v22;
           case -39:
-            UserSessionState = W32GetUserSessionState(v14, 0x140000000uLL, v15);
-            v62 = *(unsigned int *)(UserSessionState + 56280);
-            a1[1].type = v62 ^ (a1[1].type ^ *(_DWORD *)(UserSessionState + 56280)) & 0xFFFFFFFE;
-            v65 = UserRemoteConnectedSessionUsingWddm(v62, v63, v64);
-            v66 = (2 * v65) ^ (a1[1].type ^ (2 * v65)) & 0xFFFFFFFD;
-            a1[1].type = v66;
-            v69 = UserRemoteConnectedSessionUsingXddm(v66, v67, v68);
-            v70 = (4 * v69) ^ (a1[1].type ^ (4 * v69)) & 0xFFFFFFFB;
-            a1[1].type = v70;
-            IsWddmConnectedSession = UserIsWddmConnectedSession(v70, v71, v72);
-            v74 = (8 * IsWddmConnectedSession) ^ (a1[1].type ^ (8 * IsWddmConnectedSession)) & 0xFFFFFFF7;
-            a1[1].type = v74;
-            IsConsoleConnection = UserIsConsoleConnection(v74, v75, v76);
-            v78 = (16 * IsConsoleConnection) ^ (a1[1].type ^ (16 * IsConsoleConnection)) & 0xFFFFFFEF;
-            a1[1].type = v78;
-            IsDisconnectConnection = UserIsDisconnectConnection(v78, v79, v80);
-            a1[1].type = (32 * IsDisconnectConnection) ^ (a1[1].type ^ (32 * IsDisconnectConnection)) & 0xFFFFFFDF;
-            UserGdiSessionState = W32GetUserGdiSessionState();
+            UserSessionState = W32GetUserSessionState(v15, 0x140000000uLL);
+            v61 = *(unsigned int *)(UserSessionState + 56280);
+            a1[1].type = v61 ^ (a1[1].type ^ *(_DWORD *)(UserSessionState + 56280)) & 0xFFFFFFFE;
+            v64 = UserRemoteConnectedSessionUsingWddm(v61, v62, v63);
+            v65 = (2 * v64) ^ (a1[1].type ^ (2 * v64)) & 0xFFFFFFFD;
+            a1[1].type = v65;
+            v68 = UserRemoteConnectedSessionUsingXddm(v65, v66, v67);
+            v69 = (4 * v68) ^ (a1[1].type ^ (4 * v68)) & 0xFFFFFFFB;
+            a1[1].type = v69;
+            IsWddmConnectedSession = UserIsWddmConnectedSession(v69, v70, v71);
+            v73 = (8 * IsWddmConnectedSession) ^ (a1[1].type ^ (8 * IsWddmConnectedSession)) & 0xFFFFFFF7;
+            a1[1].type = v73;
+            IsConsoleConnection = UserIsConsoleConnection(v73, v74, v75);
+            v77 = (16 * IsConsoleConnection) ^ (a1[1].type ^ (16 * IsConsoleConnection)) & 0xFFFFFFEF;
+            a1[1].type = v77;
+            IsDisconnectConnection = UserIsDisconnectConnection(v77, v78, v79);
+            v81 = (32 * IsDisconnectConnection) ^ (a1[1].type ^ (32 * IsDisconnectConnection)) & 0xFFFFFFDF;
+            a1[1].type = v81;
+            UserGdiSessionState = W32GetUserGdiSessionState(v81);
             a1[1].type = (*(_DWORD *)(UserGdiSessionState + 28) << 6) ^ (a1[1].type ^ (*(_DWORD *)(UserGdiSessionState
                                                                                                  + 28) << 6)) & 0xFFFFFFBF;
             v83 = a1[1].type & 0xFFFFFF7F | (UserGetIsSwitchInProgress() ? 0x80 : 0);
             a1[1].type = v83;
-            v86 = *(unsigned __int16 *)(W32GetUserSessionState(v83, v84, v85) + 56328);
-            LOWORD(a1[1].size) = v86;
-            a1[1].adapterId = *(LUID *)(W32GetUserSessionState(v86, v87, v88) + 56272);
+            v85 = *(unsigned __int16 *)(W32GetUserSessionState(v83, v84) + 56328);
+            LOWORD(a1[1].size) = v85;
+            a1[1].adapterId = *(LUID *)(W32GetUserSessionState(v85, v86) + 56272);
             goto LABEL_19;
           case -30:
           case -21:
@@ -251,64 +250,64 @@ LABEL_9:
             {
               return 3221225507LL;
             }
-            v35 = DxDdGetDxgkWin32kInterface();
-            return (unsigned int)(*(__int64 (__fastcall **)(_QWORD, _QWORD, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *))(v35 + 776))(
+            v36 = DxDdGetDxgkWin32kInterface(v15);
+            return (unsigned int)(*(__int64 (__fastcall **)(_QWORD, _QWORD, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *))(v36 + 776))(
                                    *(_QWORD *)&a1->adapterId,
                                    a1->id,
                                    a1);
           case -20:
-            v40 = *(unsigned int *)(W32GetUserSessionState(v14, 0x140000000uLL, v15) + 56280);
-            a1[1].type = v40;
-            a1[1].size = UserRemoteConnectedSessionUsingWddm(v40, v41, v42);
-            a1[1].adapterId.LowPart = UserRemoteConnectedSessionUsingXddm(v44, v43, v45);
-            a1[1].adapterId.HighPart = UserIsWddmConnectedSession(v47, v46, v48);
-            a1[1].id = UserIsConsoleConnection(v50, v49, v51);
-            a1[2].type = UserIsDisconnectConnection(v53, v52, v54);
-            v58 = *(unsigned __int16 *)(W32GetUserSessionState(v56, v55, v57) + 56328);
+            v41 = *(unsigned int *)(W32GetUserSessionState(v15, 0x140000000uLL) + 56280);
+            a1[1].type = v41;
+            a1[1].size = UserRemoteConnectedSessionUsingWddm(v41, v42, v43);
+            a1[1].adapterId.LowPart = UserRemoteConnectedSessionUsingXddm(v45, v44, v46);
+            a1[1].adapterId.HighPart = UserIsWddmConnectedSession(v48, v47, v49);
+            a1[1].id = UserIsConsoleConnection(v51, v50, v52);
+            a1[2].type = UserIsDisconnectConnection(v54, v53, v55);
+            v58 = *(unsigned __int16 *)(W32GetUserSessionState(v57, v56) + 56328);
             LOWORD(a1[2].size) = v58;
-            a1[2].adapterId = *(LUID *)(W32GetUserSessionState(v58, v59, v60) + 56272);
+            a1[2].adapterId = *(LUID *)(W32GetUserSessionState(v58, v59) + 56272);
             goto LABEL_19;
           case -15:
             if ( a1->size < 0x20 )
             {
               return 3221225507LL;
             }
-            v89 = 0;
-            v39 = DxDdGetDxgkWin32kInterface();
-            v21 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, DISPLAYCONFIG_DEVICE_INFO_TYPE *, _QWORD))(v39 + 704))(
+            v87 = 0;
+            v40 = DxDdGetDxgkWin32kInterface(v15);
+            v22 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, DISPLAYCONFIG_DEVICE_INFO_TYPE *, _QWORD))(v40 + 704))(
                     *(_QWORD *)&a1->adapterId,
                     a1->id,
                     (unsigned int)a1[1].type,
-                    &v89,
+                    &v87,
                     *(_QWORD *)&a1[1].size);
-            a1[1].type = v89;
-            return v21;
+            a1[1].type = v87;
+            return v22;
           case -9:
             if ( a1->size < 0x18 )
             {
               return 3221225507LL;
             }
-            v89 = 0;
-            v38 = DxDdGetDxgkWin32kInterface();
-            v21 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, DISPLAYCONFIG_DEVICE_INFO_TYPE *, _QWORD))(v38 + 264))(
+            v87 = 0;
+            v39 = DxDdGetDxgkWin32kInterface(v15);
+            v22 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, DISPLAYCONFIG_DEVICE_INFO_TYPE *, _QWORD))(v39 + 264))(
                     *(_QWORD *)&a1->adapterId,
                     a1->id,
                     0LL,
-                    &v89,
+                    &v87,
                     0LL);
-            if ( (v21 & 0x80000000) == 0 )
+            if ( (v22 & 0x80000000) == 0 )
             {
-              LOBYTE(v9) = v89 == DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME;
+              LOBYTE(v9) = v87 == DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME;
               a1[1].type = v9;
             }
-            return v21;
+            return v22;
           case -8:
             if ( a1->size < 0x518 )
             {
               return 3221225507LL;
             }
-            v37 = DxDdGetDxgkWin32kInterface();
-            return (unsigned int)(*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *, UINT32 *))(v37 + 672))(
+            v38 = DxDdGetDxgkWin32kInterface(v15);
+            return (unsigned int)(*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *, UINT32 *))(v38 + 672))(
                                    *(_QWORD *)&a1->adapterId,
                                    a1->id,
                                    1280LL,
@@ -319,8 +318,8 @@ LABEL_9:
             {
               return 3221225507LL;
             }
-            v36 = DxDdGetDxgkWin32kInterface();
-            v21 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *, _QWORD, _QWORD))(v36 + 264))(
+            v37 = DxDdGetDxgkWin32kInterface(v15);
+            v22 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, struct DISPLAYCONFIG_DEVICE_INFO_HEADER *, _QWORD, _QWORD))(v37 + 264))(
                     *(_QWORD *)&a1->adapterId,
                     a1->id,
                     a1,
@@ -330,35 +329,35 @@ LABEL_9:
             {
               GetMonitorBrightnessCaps((struct _DISPLAYCONFIG_GET_MONITOR_INTERNAL_INFO *)a1);
             }
-            return v21;
+            return v22;
           case -3:
             if ( a1->size != 32 )
             {
               return 3221225485LL;
             }
-            return (unsigned int)DrvDisplayConfigGetScaleFactorOverrides((__int64)a1, 0LL, v15, v16);
+            return (unsigned int)DrvDisplayConfigGetScaleFactorOverrides((__int64)a1, 0LL, v16, v17);
           case 1:
-            v23 = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(v14, 0x140000000uLL, v15, v16) + 88) + 1096LL);
+            v24 = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(v15, 0x140000000uLL, v16, v17) + 88) + 1096LL);
             if ( a1->size < 0x54 )
             {
               return 3221225507LL;
             }
-            if ( !v23 )
+            if ( !v24 )
             {
               goto LABEL_22;
             }
             do
             {
-              if ( a1->adapterId.LowPart == *(_DWORD *)(v23 + 240)
-                && a1->adapterId.HighPart == *(_DWORD *)(v23 + 244)
-                && *(_DWORD *)(v23 + 248) == a1->id )
+              if ( a1->adapterId.LowPart == *(_DWORD *)(v24 + 240)
+                && a1->adapterId.HighPart == *(_DWORD *)(v24 + 244)
+                && *(_DWORD *)(v24 + 248) == a1->id )
               {
                 break;
               }
-              v23 = *(_QWORD *)(v23 + 128);
+              v24 = *(_QWORD *)(v24 + 128);
             }
-            while ( v23 );
-            if ( !v23 )
+            while ( v24 );
+            if ( !v24 )
             {
 LABEL_22:
               WdLogSingleEntry0(3LL);
@@ -366,28 +365,28 @@ LABEL_22:
               WdLogGlobalForLineNumber = 17989;
               return result;
             }
-            *(_OWORD *)&a1[1].type = *(_OWORD *)(v23 + 64);
-            *(_OWORD *)&a1[1].id = *(_OWORD *)(v23 + 80);
-            *(_OWORD *)&a1[2].adapterId.HighPart = *(_OWORD *)(v23 + 96);
-            *(_OWORD *)&a1[3].adapterId.LowPart = *(_OWORD *)(v23 + 112);
+            *(_OWORD *)&a1[1].type = *(_OWORD *)(v24 + 64);
+            *(_OWORD *)&a1[1].id = *(_OWORD *)(v24 + 80);
+            *(_OWORD *)&a1[2].adapterId.HighPart = *(_OWORD *)(v24 + 96);
+            *(_OWORD *)&a1[3].adapterId.LowPart = *(_OWORD *)(v24 + 112);
 LABEL_19:
-            v21 = 0;
+            v22 = 0;
             break;
           default:
             return (unsigned int)-1073741811;
         }
       }
     }
-    return v21;
+    return v22;
   }
   else
   {
     if ( a1->type == -21 )
     {
       a1[101].size = 1144084231;
-      WdLogSingleEntry5(2LL, a1->adapterId.HighPart, a1->adapterId.LowPart, *p_id, v12, 1144084231LL);
+      WdLogSingleEntry5(2LL, a1->adapterId.HighPart, a1->adapterId.LowPart, *p_id, v13, 1144084231LL);
       WdLogGlobalForLineNumber = 17939;
     }
-    return v13;
+    return v14;
   }
 }

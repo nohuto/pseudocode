@@ -53,7 +53,7 @@ LABEL_13:
     goto LABEL_13;
   }
 LABEL_14:
-  PopReleaseRwLock(&PopPolicyDeviceLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
   if ( v4 )
   {
     PnpUnregisterPlugPlayNotification(Context[1].Buffer, 1);

@@ -27,7 +27,7 @@ __int64 __fastcall ApplicationViewManagement::ToolWindowGathererTemplated<Applic
   __int128 v8; // xmm6
   void *v9; // r8
   const char *v10; // r9
-  __int64 v11; // rdi
+  char *v11; // rdi
   unsigned __int64 v12; // rsi
   _BYTE *i; // rax
   _BYTE *j; // rbx
@@ -35,9 +35,9 @@ __int64 __fastcall ApplicationViewManagement::ToolWindowGathererTemplated<Applic
   int v16; // eax
   char *v17; // rax
   char *v18; // [rsp+38h] [rbp-D0h] BYREF
-  __int64 v19; // [rsp+40h] [rbp-C8h]
+  char *v19; // [rsp+40h] [rbp-C8h]
   char *v20; // [rsp+48h] [rbp-C0h]
-  unsigned __int64 v21; // [rsp+50h] [rbp-B8h]
+  char *v21; // [rsp+50h] [rbp-B8h]
   void *v22; // [rsp+58h] [rbp-B0h] BYREF
   LPARAM lParam[3]; // [rsp+60h] [rbp-A8h] BYREF
   _QWORD Rect[3]; // [rsp+78h] [rbp-90h] BYREF
@@ -109,7 +109,7 @@ LABEL_12:
     CCoSimpleArray<ENUMERATED_WINDOW,4294967294,CSimpleArrayStandardCompareHelper<ENUMERATED_WINDOW>>::~CCoSimpleArray<ENUMERATED_WINDOW,4294967294,CSimpleArrayStandardCompareHelper<ENUMERATED_WINDOW>>((__int64)&v18);
     return (unsigned int)v6;
   }
-  v21 = v12;
+  v21 = (char *)v12;
   v7 = (char *)v22;
   v18 = (char *)v22;
   v35 = 0;
@@ -135,7 +135,7 @@ LABEL_12:
   lParam[2] = (LPARAM)v25;
   ApplicationViewManagement::AssociatedWindowWin32Calls::EnumThreadWindows(
     WindowThreadProcessId,
-    EnumWindowsHelpers::LambdaEnumWindowsProc<_lambda_df7356024bf744f3615be68a3ea90a6d_>,
+    (WNDENUMPROC)EnumWindowsHelpers::LambdaEnumWindowsProc<_lambda_df7356024bf744f3615be68a3ea90a6d_>,
     (LPARAM)lParam);
   if ( !v35 && v41 == 15 )
   {
@@ -149,11 +149,11 @@ LABEL_12:
     for ( j = v39; j != v40; j += 8 )
     {
       v15 = *(_QWORD *)j;
-      if ( v11 == v12 )
+      if ( v11 == (char *)v12 )
       {
         v16 = CTSimpleArray<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>>>::_EnsureCapacity(
                 (__int64)&v18,
-                v11 + 1,
+                (unsigned __int64)(v11 + 1),
                 v9);
         if ( v16 < 0 )
         {
@@ -164,12 +164,12 @@ LABEL_12:
             (const char *)(unsigned int)v16);
           break;
         }
-        v12 = v21;
+        v12 = (unsigned __int64)v21;
         v11 = v19;
         v7 = v18;
       }
       v19 = ++v11;
-      v17 = &v7[8 * v11 - 8];
+      v17 = &v7[8 * (_QWORD)(v11 - 1)];
       if ( v17 )
       {
         *(_QWORD *)v17 = v15;
@@ -185,7 +185,7 @@ LABEL_5:
     &v18);
   *a1 = v18;
   a1[2] = v20;
-  a1[1] = (char *)v19;
-  a1[3] = (char *)v21;
+  a1[1] = v19;
+  a1[3] = v21;
   return 0LL;
 }

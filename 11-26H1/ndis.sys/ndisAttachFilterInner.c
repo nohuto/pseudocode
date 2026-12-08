@@ -134,8 +134,8 @@ __int64 __fastcall ndisAttachFilterInner(
   __int64 v65; // r8
   _NET_IF_MEDIA_CONNECT_STATE MediaConnectState; // ecx
   void (__stdcall *v67)(PVOID); // rax
-  void (__usercall *v68)(struct _NDIS_OBJECT_HEADER *@<rcx>, struct _NET_BUFFER_LIST *@<rdx>, unsigned int@<r8d>, unsigned int@<r9d>, unsigned int); // rcx
-  void (*v69)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int); // rdx
+  void *v68; // rcx
+  void *v69; // rdx
   _NDIS_MEDIUM MediaType; // eax
   const GUID *p_InterfaceGuid; // r9
   const GUID *v72; // r8
@@ -752,7 +752,7 @@ LABEL_92:
           if ( MediaConnectState == MediaConnectStateConnected )
           {
             v67 = (void (__stdcall *)(PVOID))ndisFilterCancelSendNetBufferLists;
-            v68 = (void (__usercall *)(struct _NDIS_OBJECT_HEADER *@<rcx>, struct _NET_BUFFER_LIST *@<rdx>, unsigned int@<r8d>, unsigned int@<r9d>, unsigned int))ndisFilterIndicateReceiveNetBufferLists;
+            v68 = ndisFilterIndicateReceiveNetBufferLists;
             v69 = ndisFilterSendNetBufferLists;
           }
           else
@@ -760,7 +760,7 @@ LABEL_92:
             ndisFilterXStateSetFlag((struct _NDIS_FILTER_BLOCK *)v26, 1);
             v67 = NdisQueryOffloadState;
             v68 = ndisFakeFilterReceiveHandler;
-            v69 = (void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int))ndisFakeFilterSendHandler;
+            v69 = ndisFakeFilterSendHandler;
           }
           *(_QWORD *)(v26 + 624) = v69;
           *(_QWORD *)(v26 + 632) = v68;

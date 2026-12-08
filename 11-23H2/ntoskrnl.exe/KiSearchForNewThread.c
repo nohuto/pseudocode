@@ -324,7 +324,7 @@ LABEL_46:
   v40 = 0;
   v41 = 1;
   v42 = 0;
-  if ( (WORD2(PerfGlobalGroupMask) & 0x200) != 0 )
+  if ( (WORD2(PerfGlobalGroupMask[0]) & 0x200) != 0 )
   {
     v41 = 3;
   }
@@ -352,11 +352,11 @@ LABEL_46:
     if ( v40 )
     {
       KiCompleteRescheduleContext(v95, a1);
-      KiFlushSoftwareInterruptBatch(a1 + 12760);
+      KiFlushSoftwareInterruptBatch((_KSOFTWARE_INTERRUPT_BATCH *)(a1 + 12760));
     }
     if ( v86 )
     {
-      KiReadyDeferredReadyList(a1, &v86);
+      KiReadyDeferredReadyList((struct _KPRCB *)a1, &v86);
     }
     KiAcquirePrcbLocksForIsolationUnit(a1, 0, v4);
     goto LABEL_75;

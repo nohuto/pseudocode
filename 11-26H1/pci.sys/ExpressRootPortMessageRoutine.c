@@ -25,7 +25,7 @@ char __fastcall ExpressRootPortMessageRoutine(__int64 a1, __int64 a2)
   char v10; // al
   __int64 **v12; // rsi
   __int64 v13; // rax
-  __int64 **v14; // rdx
+  __int64 v14; // rdx
   int *PcTriggeredDevice; // rdx
   char v16; // [rsp+30h] [rbp-10h] BYREF
   _BYTE v17[15]; // [rsp+31h] [rbp-Fh] BYREF
@@ -43,21 +43,21 @@ char __fastcall ExpressRootPortMessageRoutine(__int64 a1, __int64 a2)
   }
   v12 = (__int64 **)(a2 + 8);
   v13 = *(_QWORD *)(a2 + 8);
-  v14 = (__int64 **)(a2 + 8);
+  v14 = a2 + 8;
   if ( (*(_BYTE *)(*(_QWORD *)(*(_QWORD *)v13 + 168LL) + 72LL) & 8) == 0 && (PciSystemWideHackFlags & 0x80u) == 0LL )
   {
-    if ( (TestOscOverride & 8) == 0 )
+    if ( (TestOscOverride[0] & 8) == 0 )
     {
 LABEL_4:
       v6 = (__int64 **)(a2 + 8);
       goto LABEL_5;
     }
-    v14 = (__int64 **)(a2 + 8);
+    v14 = a2 + 8;
   }
   if ( *(_BYTE *)(*(_QWORD *)(**v12 + 168) + 72LL) >= 0 && (PciSystemWideHackFlags & 0x80u) == 0LL )
   {
-    v12 = v14;
-    if ( (TestOscOverride & 0x80) == 0 )
+    v12 = (__int64 **)v14;
+    if ( (TestOscOverride[0] & 0x80) == 0 )
     {
       goto LABEL_4;
     }
@@ -101,7 +101,7 @@ LABEL_5:
   v19 = 0;
   if ( ((*(_DWORD *)(*(_QWORD *)(*v7 + 168) + 72LL) & 4) != 0
      || (PciSystemWideHackFlags & 0x80u) != 0LL
-     || (TestOscOverride & 4) != 0)
+     || (TestOscOverride[0] & 4) != 0)
     && *(_QWORD *)(a2 + 3056) - *(_QWORD *)(a2 + 3048) < 0x20uLL )
   {
     PciReadSlotConfig(

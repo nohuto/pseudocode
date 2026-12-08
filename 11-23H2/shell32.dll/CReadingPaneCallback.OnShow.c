@@ -18,14 +18,14 @@ __int64 __fastcall CReadingPaneCallback::OnShow(CReadingPaneCallback *this, int 
   HRESULT v5; // ebx
   INT v6; // r8d
   const WCHAR *v7; // rdx
-  __int64 v9[2]; // [rsp+20h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v9; // [rsp+20h] [rbp-28h] BYREF
   void *ppvOut; // [rsp+30h] [rbp-18h] BYREF
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_54644138>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_54644138>::GetImpl'::`2'::impl) )
   {
-    v4 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)this + 6, v9);
+    v4 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)this + 6, &v9);
     *(_DWORD *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v4) + 8) = a2;
-    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(v9);
+    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v9);
     tip::tip_test<_tip_ContextMenuCreationTest>::complete((__int64 *)this + 6);
   }
   v5 = IUnknown_QueryService(

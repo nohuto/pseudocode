@@ -35,7 +35,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseBackground::
   bool v4; // r15
   __int64 v5; // r9
   HSTRING v6; // rax
-  __int64 v7; // rbx
+  void *v7; // rbx
   int v8; // ebx
   unsigned __int64 v9; // r9
   __int64 v10; // rdx
@@ -45,23 +45,21 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseBackground::
   int ResourceStringById; // esi
   __int64 v15; // r9
   int v16; // eax
-  char v18; // [rsp+20h] [rbp-E0h] BYREF
-  bool v19; // [rsp+21h] [rbp-DFh] BYREF
-  bool v20; // [rsp+22h] [rbp-DEh] BYREF
-  __int64 v21; // [rsp+28h] [rbp-D8h] BYREF
+  char v18[8]; // [rsp+20h] [rbp-E0h] BYREF
+  RTL_SRWLOCK v19; // [rsp+28h] [rbp-D8h] BYREF
   HSTRING string; // [rsp+30h] [rbp-D0h] BYREF
-  struct IInspectable *v23; // [rsp+38h] [rbp-C8h] BYREF
-  volatile signed __int32 *v24[40]; // [rsp+40h] [rbp-C0h] BYREF
+  struct IInspectable *v21; // [rsp+38h] [rbp-C8h] BYREF
+  volatile signed __int32 *v22[40]; // [rsp+40h] [rbp-C0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1B8h] [rbp+B8h]
 
   wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)v24,
+    (struct wil::details::IFailureCallback *)v22,
     (__int64)"BackgroundChooseBackgroundGetPossibleValues");
-  v24[0] = (volatile signed __int32 *)&PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues::`vftable';
-  PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues::StartActivity((PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues *)v24);
+  v22[0] = (volatile signed __int32 *)&PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues::`vftable';
+  PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues::StartActivity((PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues *)v22);
   *a2 = 0LL;
   v4 = !SystemSettings::Personalization::IsSpotlightAllowed(v3);
-  v20 = v4;
+  v18[2] = v4;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_DesktopSpotlightNotAvailableInBackgroundLogging>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DesktopSpotlightNotAvailableInBackgroundLogging>::GetImpl'::`2'::impl) )
   {
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_DesktopSpotlight>::ReportUsage(
@@ -69,29 +67,29 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseBackground::
       1u,
       3u,
       v5);
-    v18 = 1;
-    v19 = wil::details::FeatureImpl<__WilFeatureTraits_Feature_DesktopSpotlightUdk>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DesktopSpotlightUdk>::GetImpl'::`2'::impl) != 0;
+    v18[0] = 1;
+    v18[1] = wil::details::FeatureImpl<__WilFeatureTraits_Feature_DesktopSpotlightUdk>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DesktopSpotlightUdk>::GetImpl'::`2'::impl) != 0;
     PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues::WindowsSpotlightOptionHidden<bool const &,bool,bool>(
-      (__int64)v24,
-      (char *)&v20,
-      (char *)&v19,
-      &v18);
+      (__int64)v22,
+      &v18[2],
+      &v18[1],
+      v18);
   }
-  v21 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v21);
-  v21 = 0LL;
+  v19.Ptr = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v19);
+  v19.Ptr = 0LL;
   v6 = (HSTRING)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   string = v6;
   v7 = 0LL;
   if ( v6 )
   {
-    v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v6);
+    v7 = (void *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v6);
     string = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&string);
   if ( v7 )
   {
-    v21 = v7;
+    v19.Ptr = v7;
     v8 = 0;
   }
   else
@@ -104,7 +102,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseBackground::
     v12 = (WCHAR **)&off_180374400;
     do
     {
-      v23 = 0LL;
+      v21 = 0LL;
       WindowsDeleteString(0LL);
       string = 0LL;
       ResourceStringById = SystemSettings::DataModel::GetResourceStringById(*v12, &string, v13);
@@ -118,35 +116,35 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseBackground::
       {
         if ( ResourceStringById >= 0 )
         {
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
-          if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(string, &v23) >= 0 )
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+          if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(string, &v21) >= 0 )
           {
             Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-              v21,
+              (__int64)v19.Ptr,
               0,
-              (__int64)v23,
+              (__int64)v21,
               1);
             PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues::BackgroundTypeChoiceEvent<unsigned short const * &>(
-              (__int64)v24,
+              (__int64)v22,
               (__int64 *)&off_180374400 + v11);
           }
         }
       }
       WindowsDeleteString(string);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
       v11 = (unsigned int)(v11 + 1);
       ++v12;
     }
     while ( (int)v11 < 4 );
     v16 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-            v21,
+            (__int64)v19.Ptr,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-            a2);
+            (struct IInspectable *)a2);
     v8 = v16;
     if ( v16 >= 0 )
     {
       wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
-        (__int64 *)v24,
+        (__int64 *)v22,
         0);
       v8 = 0;
       goto LABEL_21;
@@ -165,7 +163,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseBackground::
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\background.cpp",
     (const char *)v9);
 LABEL_21:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v21);
-  PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues::~BackgroundChooseBackgroundGetPossibleValues(v24);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v19);
+  PersonalizeSettingsTelemetry::BackgroundChooseBackgroundGetPossibleValues::~BackgroundChooseBackgroundGetPossibleValues(v22);
   return (unsigned int)v8;
 }

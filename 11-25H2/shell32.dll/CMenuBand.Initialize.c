@@ -48,7 +48,7 @@ __int64 __fastcall CMenuBand::Initialize(CMenuBand *this, struct IUnknown *a2, i
         {
           IUnknown_SetSite(*v13, 0LL);
         }
-        SafeRelease<IViewSettings>((__int64 *)this + 22);
+        SafeRelease<IViewSettings>((IUnknown *)this + 22);
         *v13 = a2;
         ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
         v14 = (IUnknown *)*((_QWORD *)this - 13);

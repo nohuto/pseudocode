@@ -56,7 +56,7 @@ __int64 __fastcall ACPIBuildProcessDevicePhasePrw(__int64 a1, __int64 a2, void *
     if ( *(_QWORD *)(a1 + 56) )
     {
       dword_140089668 = 0;
-      pszDest = 0;
+      pszDest[0] = 0;
       FreeDataBuffs(a1 + 80, 1LL, a3);
     }
   }
@@ -200,7 +200,7 @@ __int64 __fastcall ACPIBuildProcessDevicePhasePrw(__int64 a1, __int64 a2, void *
       }
     }
     dword_140089668 = 0;
-    pszDest = 0;
+    pszDest[0] = 0;
     FreeDataBuffs(v4, 1LL, v10);
     v25 = *(__int64 **)(v3 + 456);
     if ( v25 )

@@ -39,7 +39,7 @@ __int64 __fastcall RaidAdapterStartDeviceIrp(PVOID Context, PIRP Irp)
     CurrentStackLocation[-1].FileObject = CurrentStackLocation->FileObject;
     CurrentStackLocation[-1].Control = 0;
     v10 = Irp->Tail.Overlay.CurrentStackLocation;
-    v10[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))&RaidPnPAsyncStartComplete;
+    v10[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))RaidPnPAsyncStartComplete;
     v10[-1].Context = v6;
     v10[-1].Control = -32;
     Irp->Tail.Overlay.CurrentStackLocation->Control |= 1u;

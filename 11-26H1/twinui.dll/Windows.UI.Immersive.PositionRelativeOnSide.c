@@ -17,7 +17,7 @@ tagRECT *__fastcall Windows::UI::Immersive::PositionRelativeOnSide(
         struct tagRECT *a5)
 {
   const struct tagRECT *v7; // r9
-  LPRECT v8; // rax
+  tagRECT *v8; // rax
   const struct tagRECT *v9; // r9
   LONG right; // edx
   char v11; // cl

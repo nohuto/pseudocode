@@ -85,7 +85,7 @@ __int64 __fastcall KeWaitForGate(__int64 a1, int a2, char a3)
     *(_QWORD *)(a1 + 16) = v7;
     _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
     CurrentThread->WaitBlockCount = 1;
-    v9 = KiCommitThreadWait((ULONG_PTR)CurrentThread, (__int64 *)&CurrentThread->320, 0, 0LL, 0, 0LL);
+    v9 = KiCommitThreadWait(CurrentThread, (__int64 *)&CurrentThread->320, 0, 0LL, 0, 0LL);
   }
   while ( v9 == 256 );
   return v9;

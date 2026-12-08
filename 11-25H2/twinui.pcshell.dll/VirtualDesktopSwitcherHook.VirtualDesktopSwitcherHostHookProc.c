@@ -34,7 +34,7 @@ LRESULT __fastcall VirtualDesktopSwitcherHook::VirtualDesktopSwitcherHostHookPro
       return CallNextHookEx(0LL, code, wParam, (LPARAM)lParam);
     }
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      (__int64 *)&v10,
+      (HSTRING_HEADER *)&v10,
       (__int64 *)VirtualDesktopSwitcherHook::s_vdsHookData);
     wil::com_ptr_t<IWeakReference,wil::err_failfast_policy>::try_query<IVirtualDesktopSwitcherHost>(&v10, &v11);
     v6 = v11;

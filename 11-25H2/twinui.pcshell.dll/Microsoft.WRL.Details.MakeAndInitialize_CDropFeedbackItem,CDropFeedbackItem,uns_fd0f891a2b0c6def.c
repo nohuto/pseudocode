@@ -26,7 +26,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDropFeedbackItem,
   int v14; // ebx
   CDropFeedbackItem *v15; // rsi
   void *v17; // [rsp+50h] [rbp-28h] BYREF
-  CDropFeedbackItem *v18; // [rsp+80h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v18; // [rsp+80h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v13 = operator new(256LL, (const struct std::nothrow_t *)&std::nothrow);
@@ -35,11 +35,11 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDropFeedbackItem,
   {
     v15 = CDropFeedbackItem::CDropFeedbackItem((CDropFeedbackItem *)v13);
     v17 = 0LL;
-    v18 = v15;
+    v18.Ptr = (ULONGLONG)v15;
     v14 = CDropFeedbackItem::RuntimeClassInitialize((__int64)v15, *a2, *a3, *a4, *a5, *a6, *a7, *a8, *a9);
     if ( v14 >= 0 )
     {
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v18);
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v18);
       *a1 = v15;
       Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v18);
       v14 = 0;

@@ -39,14 +39,14 @@ __int64 __fastcall RtlpHpFreeHeap(_DWORD *a1, unsigned __int64 a2, int a3, __int
   int v8; // r10d
   int v11; // ecx
   _WORD *v12; // r12
-  unsigned int v13; // esi
+  int v13; // esi
   unsigned __int64 v14; // r13
   int v15; // eax
   __int64 v16; // rdi
   __int64 v17; // r8
-  __int64 DescriptorValidateSafe; // rax
+  unsigned __int64 DescriptorValidateSafe; // rax
   char v19; // cl
-  __int64 v20; // rdx
+  unsigned __int64 v20; // rdx
   char v21; // cl
   unsigned __int64 v22; // r10
   unsigned int v23; // esi
@@ -181,7 +181,7 @@ __int64 __fastcall RtlpHpFreeHeap(_DWORD *a1, unsigned __int64 a2, int a3, __int
   }
   else
   {
-    v68 = RtlCSparseBitmapBitmaskRead((__int64)&BaseAddress, 2 * ((v6 - qword_180188A88) >> 20));
+    v68 = RtlCSparseBitmapBitmaskRead((__int64)BaseAddress, 2 * ((v6 - qword_180188A88) >> 20));
     if ( !v68 || (v15 = v68 - 1, v15 == 2) )
     {
       v69 = RtlpHpLargeFree((__int64)a1, v6, v13) != 0;
@@ -251,10 +251,10 @@ LABEL_174:
   }
 LABEL_22:
   v22 = (DescriptorValidateSafe & *(_QWORD *)v16)
-      + ((DescriptorValidateSafe - (DescriptorValidateSafe & *(_QWORD *)v16)) >> 5 << *(_BYTE *)(v16 + 8));
+      + ((__int64)(DescriptorValidateSafe - (DescriptorValidateSafe & *(_QWORD *)v16)) >> 5 << *(_BYTE *)(v16 + 8));
   if ( v6 <= v22 )
   {
-    RtlpHpSegPageRangeShrink(v16, DescriptorValidateSafe, 0LL, v13);
+    RtlpHpSegPageRangeShrink(v16, DescriptorValidateSafe, 0, v13);
     v23 = 1;
     if ( RtlGetCurrentServiceSessionId() )
     {

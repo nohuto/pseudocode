@@ -17,7 +17,7 @@ void __fastcall MiSetVadBits(__int64 a1)
   unsigned __int64 v6; // rbx
   unsigned __int64 v7; // r8
   unsigned __int64 v8; // rdx
-  __int64 v9; // rcx
+  _RTL_BITMAP_EX *v9; // rcx
 
   ActiveProcessors = KeGetCurrentThread()->ApcState.Process[2].ActiveProcessors;
   if ( ActiveProcessors[4].StaticBitmap[6] )
@@ -39,7 +39,7 @@ void __fastcall MiSetVadBits(__int64 a1)
           {
             v8 = (-524288 * qword_140E2E208 + (ActiveProcessors[3].StaticBitmap[9 * v5 + 13] << 19)) >> 16;
           }
-          v9 = (__int64)&ActiveProcessors[3].StaticBitmap[9 * v5 + 12];
+          v9 = (_RTL_BITMAP_EX *)&ActiveProcessors[3].StaticBitmap[9 * v5 + 12];
           if ( v4 < v7 )
           {
             RtlSetBitsEx(v9, v8 - v6, v4 - v8 + 1);

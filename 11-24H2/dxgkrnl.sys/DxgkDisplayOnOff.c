@@ -61,7 +61,7 @@ __int64 __fastcall DxgkDisplayOnOff(struct _LUID *a1, unsigned int a2, char a3, 
   __int64 v26; // r8
   int v28; // eax
   __int64 v29; // rdi
-  bool v30; // r12
+  _BOOL8 v30; // r12
   __int64 v31; // rcx
   __int64 v32; // r8
   DXGSESSIONDATA **SessionViewFromSource; // rax
@@ -163,7 +163,7 @@ __int64 __fastcall DxgkDisplayOnOff(struct _LUID *a1, unsigned int a2, char a3, 
     goto LABEL_35;
   }
   v22 = (_KPROCESS *)*((_QWORD *)SessionData + 2332);
-  if ( (_KPROCESS *)PsGetCurrentProcess(v12, v11) != v22 )
+  if ( (_KPROCESS *)PsGetCurrentProcess() != v22 )
   {
     KeStackAttachProcess(v22, &ApcState);
     v81 = 1;
@@ -449,7 +449,7 @@ LABEL_66:
     goto LABEL_74;
   }
 LABEL_75:
-  v30 = v73;
+  LOBYTE(v30) = v73;
 LABEL_76:
   if ( v30 )
   {

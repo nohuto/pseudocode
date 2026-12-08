@@ -45,7 +45,7 @@ __int64 __fastcall MiReturnPartitionPagesToParent(ULONG_PTR BugCheckParameter2)
   MiDrainZeroLookasides(BugCheckParameter2, 0LL, 0LL, 0);
   v17[0] = (unsigned __int16 *)v3;
   v17[1] = (unsigned __int16 *)BugCheckParameter2;
-  MiLockDynamicMemoryExclusive(BugCheckParameter2, (__int64)CurrentThread);
+  MiLockDynamicMemoryExclusive(BugCheckParameter2, CurrentThread);
   v4 = (unsigned __int64 *)(**(_QWORD **)(*(_QWORD *)(BugCheckParameter2 + 184) + 72LL) + 192LL);
   v5 = KeAbPreAcquire((__int64)v4, 0LL);
   v6 = v5;
@@ -90,7 +90,7 @@ __int64 __fastcall MiReturnPartitionPagesToParent(ULONG_PTR BugCheckParameter2)
       }
     }
     MiActOnPartitionNodePages((__int64)v10, 6u, 0, v17);
-    RtlAvlRemoveNode((unsigned __int64 *)(BugCheckParameter2 + 24), (__int64)v10);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)(BugCheckParameter2 + 24), (__int64)v10);
     if ( (ULONG *)v3 != &MiSystemPartition )
     {
       v13 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v3 + 200));
@@ -111,6 +111,6 @@ __int64 __fastcall MiReturnPartitionPagesToParent(ULONG_PTR BugCheckParameter2)
     ExfTryToWakePushLock((volatile signed __int64 *)(v15 + 192));
   }
   KeAbPostRelease(v15 + 192);
-  MiUnlockDynamicMemoryExclusive(BugCheckParameter2, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryExclusive(BugCheckParameter2, CurrentThread);
   return MiReleasePartitionHugeIoSpace(BugCheckParameter2);
 }

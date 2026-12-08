@@ -12,20 +12,20 @@
 
 signed __int32 __fastcall ExpWnfDeleteScopeInstances(__int64 a1, unsigned int a2)
 {
-  unsigned __int64 *v4; // rdi
+  _EX_RUNDOWN_REF *v4; // rdi
   __int64 v5; // rbx
   __int64 *v6; // rax
   __int64 *v7; // rsi
   _EX_RUNDOWN_REF *v8; // rax
   unsigned __int64 Count; // rcx
 
-  v4 = (unsigned __int64 *)(a1 + 32 + 24LL * a2);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 32 + 24LL * a2);
   v5 = a1 + 40 + 24LL * a2;
   v6 = (__int64 *)KeAbPreAcquire((__int64)v4, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v4, v6, (__int64)v4);
+    ExfAcquirePushLockExclusiveEx(&v4->Count, v6, (__int64)v4);
   }
   if ( v7 )
   {
@@ -53,7 +53,7 @@ signed __int32 __fastcall ExpWnfDeleteScopeInstances(__int64 a1, unsigned int a2
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v4);
+    ExfTryToWakePushLock(v4);
   }
   return KeAbPostRelease((ULONG_PTR)v4);
 }

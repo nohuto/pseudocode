@@ -46,7 +46,7 @@ LABEL_7:
     }
     return 3221225480LL;
   }
-  NtfsRepairGetVolumeId(0LL, a1, 0, (__int64)&DestinationString, &v18);
+  NtfsRepairGetVolumeId(0LL, a1, 0, &DestinationString, &v18);
   if ( !DestinationString.Length )
   {
     RtlInitUnicodeString(&DestinationString, L"??");

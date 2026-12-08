@@ -20,7 +20,7 @@
 _DWORD *__fastcall RtlpComputePath(_DWORD *a1, unsigned int a2, wchar_t *a3, char a4)
 {
   unsigned int v5; // edx
-  unsigned __int64 v6; // rdi
+  __int64 v6; // rdi
   char v7; // r10
   void *v8; // r9
   size_t v9; // r15
@@ -71,7 +71,7 @@ _DWORD *__fastcall RtlpComputePath(_DWORD *a1, unsigned int a2, wchar_t *a3, cha
   v51 = a1;
   v5 = 0;
   v45 = 0LL;
-  v6 = ((unsigned __int64)qword_18019C3B0 >> 60) & 3;
+  v6 = (unk_18019C3B0 >> 60) & 3LL;
   v50[0] = 0LL;
   Src = 0LL;
   v7 = a4;

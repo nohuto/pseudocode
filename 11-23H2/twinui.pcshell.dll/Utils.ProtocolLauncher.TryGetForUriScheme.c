@@ -33,9 +33,9 @@ _QWORD *__fastcall Utils::ProtocolLauncher::TryGetForUriScheme(_QWORD *a1, __int
   _QWORD *v4; // rax
   HRESULT v5; // eax
   LPVOID v6; // rbx
-  __int64 (__fastcall *v7)(LPVOID, __int64 *, __int64); // r14
+  __int64 (__fastcall *v7)(LPVOID, __int64, __int64); // r14
   unsigned int v8; // eax
-  __int64 *v9; // rdx
+  __int64 v9; // rdx
   int v10; // eax
   std::_Ref_count_base *v11; // rbx
   __int64 v12; // rax
@@ -100,12 +100,12 @@ _QWORD *__fastcall Utils::ProtocolLauncher::TryGetForUriScheme(_QWORD *a1, __int
   }
   String1 = 0LL;
   v6 = v23;
-  v7 = *(__int64 (__fastcall **)(LPVOID, __int64 *, __int64))(*(_QWORD *)v23 + 24LL);
+  v7 = *(__int64 (__fastcall **)(LPVOID, __int64, __int64))(*(_QWORD *)v23 + 24LL);
   v8 = (unsigned int)wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&String1);
-  v9 = a2;
+  v9 = (__int64)a2;
   if ( (unsigned __int64)a2[3] >= 8 )
   {
-    v9 = (__int64 *)*a2;
+    v9 = *a2;
   }
   ppva = v8;
   v10 = v7(v6, v9, 1LL);
@@ -140,7 +140,7 @@ LABEL_7:
     if ( v11 )
     {
       tip::details::test_common_data<0>::end_update((__int64)v11 + 8);
-      std::shared_ptr<PeoplePaneViewInfo>::reset(v22);
+      std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v22);
     }
     if ( v22[1] )
     {
@@ -164,7 +164,7 @@ LABEL_7:
     if ( v15 )
     {
       tip::details::test_common_data<0>::end_update((__int64)v15 + 8);
-      std::shared_ptr<PeoplePaneViewInfo>::reset(v22);
+      std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v22);
     }
     if ( v22[1] )
     {

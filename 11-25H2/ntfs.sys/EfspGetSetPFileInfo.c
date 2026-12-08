@@ -16,7 +16,7 @@
 
 __int64 __fastcall EfspGetSetPFileInfo(char *Src, size_t Size, int a3, char a4, _DWORD *a5, int a6)
 {
-  __int64 v6; // rdi
+  _DWORD *v6; // rdi
   __int64 v8; // rcx
   __int64 v10; // r9
   int v12; // r8d
@@ -34,7 +34,7 @@ __int64 __fastcall EfspGetSetPFileInfo(char *Src, size_t Size, int a3, char a4, 
   __int64 v25; // [rsp+48h] [rbp-30h] BYREF
   int v26; // [rsp+80h] [rbp+8h] BYREF
 
-  v6 = (__int64)a5;
+  v6 = a5;
   v8 = *(unsigned int *)(Src + 14);
   v10 = 0LL;
   v12 = 0;
@@ -147,11 +147,11 @@ LABEL_41:
         {
           if ( a4 )
           {
-            *(_DWORD *)v6 = *(_DWORD *)(v8 + 4);
+            *v6 = *(_DWORD *)(v8 + 4);
           }
           else
           {
-            *(_DWORD *)(v8 + 4) = *(_DWORD *)v6;
+            *(_DWORD *)(v8 + 4) = *v6;
           }
           return (unsigned int)SetEfsStreamTransitionMetadata;
         }
@@ -164,12 +164,12 @@ LABEL_41:
           if ( a4 )
           {
             *(_OWORD *)v6 = *(_OWORD *)v8;
-            *(_OWORD *)(v6 + 16) = *(_OWORD *)(v8 + 16);
+            *((_OWORD *)v6 + 1) = *(_OWORD *)(v8 + 16);
           }
           else
           {
             *(_OWORD *)v8 = *(_OWORD *)v6;
-            *(_OWORD *)(v8 + 16) = *(_OWORD *)(v6 + 16);
+            *(_OWORD *)(v8 + 16) = *((_OWORD *)v6 + 1);
           }
           return (unsigned int)SetEfsStreamTransitionMetadata;
         }
@@ -181,13 +181,13 @@ LABEL_41:
         {
           if ( a4 )
           {
-            *(_DWORD *)v6 = *(_DWORD *)(v8 + 4);
-            *(_BYTE *)(v6 + 4) = *(_BYTE *)(v8 + 14);
+            *v6 = *(_DWORD *)(v8 + 4);
+            *((_BYTE *)v6 + 4) = *(_BYTE *)(v8 + 14);
           }
           else
           {
-            *(_DWORD *)(v8 + 4) = *(_DWORD *)v6;
-            *(_BYTE *)(v8 + 14) = *(_BYTE *)(v6 + 4);
+            *(_DWORD *)(v8 + 4) = *v6;
+            *(_BYTE *)(v8 + 14) = *((_BYTE *)v6 + 4);
           }
           return (unsigned int)SetEfsStreamTransitionMetadata;
         }
@@ -232,18 +232,18 @@ LABEL_35:
     v21 = *((_DWORD *)v18 + 3);
     if ( v21 + 32 < v21 )
     {
-      *(_DWORD *)v6 = -1;
+      *v6 = -1;
     }
     else
     {
-      *(_DWORD *)v6 = v21 + 32;
+      *v6 = v21 + 32;
       v22 = *((_DWORD *)v18 + 8);
       if ( v22 + 32 >= v22 )
       {
-        *(_DWORD *)(v6 + 4) = v22 + 32;
+        v6[1] = v22 + 32;
         return 0;
       }
-      *(_DWORD *)(v6 + 4) = -1;
+      v6[1] = -1;
     }
     return (unsigned int)-1073741675;
   }
@@ -256,7 +256,7 @@ LABEL_35:
         SetEfsStreamTransitionMetadata = EfspValidatePFileHeaderLicense((__int64)&Src[v8 + 18], v13);
         if ( SetEfsStreamTransitionMetadata >= 0 )
         {
-          *(_DWORD *)(v6 + 8) = *((_DWORD *)v18 + 4);
+          v6[2] = *((_DWORD *)v18 + 4);
           *(_QWORD *)v6 = &Src[*((unsigned int *)v18 + 3)];
         }
         return (unsigned int)SetEfsStreamTransitionMetadata;
@@ -299,13 +299,13 @@ LABEL_35:
     v14 = v25;
     v12 = v26;
   }
-  SetEfsStreamTransitionMetadata = EfspGetSetEfsStreamTransitionMetadata(Src, v13, v17, v10, v14, v12, a4, v6);
+  SetEfsStreamTransitionMetadata = EfspGetSetEfsStreamTransitionMetadata(Src, v13, v17, v10, v14, v12, a4, (__int64)v6);
   if ( SetEfsStreamTransitionMetadata >= 0 )
   {
-    v23 = *(_QWORD *)(v6 + 32);
+    v23 = *((_QWORD *)v6 + 4);
     if ( v23 )
     {
-      *(_DWORD *)(*(unsigned int *)(Src + 14) + v23 + 38) = *(_DWORD *)(v6 + 40);
+      *(_DWORD *)(*(unsigned int *)(Src + 14) + v23 + 38) = v6[10];
     }
   }
   return (unsigned int)SetEfsStreamTransitionMetadata;

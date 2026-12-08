@@ -153,7 +153,7 @@ LABEL_10:
     {
       Lock = 0LL;
     }
-    KeAlertThreadByThreadIdEx((__int64)v4, (struct _KTHREAD *)Lock, v2);
+    KeAlertThreadByThreadIdEx(v4, (struct _KTHREAD *)Lock, v2);
     ObfDereferenceObject(v4);
     return 0;
   }

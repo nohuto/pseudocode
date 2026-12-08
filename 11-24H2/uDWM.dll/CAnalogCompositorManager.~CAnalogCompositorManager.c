@@ -12,7 +12,7 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall CAnalogCompositorManager::~CAnalogCompositorManager(CAnalogCompositorManager *this)
 {
-  __int64 *v2; // rdi
+  RTL_SRWLOCK *v2; // rdi
   __int64 v3; // rcx
   int v4; // eax
   int v5; // eax
@@ -26,7 +26,7 @@ void __fastcall CAnalogCompositorManager::~CAnalogCompositorManager(CAnalogCompo
   __int64 v13; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v2 = (__int64 *)((char *)this + 80);
+  v2 = (RTL_SRWLOCK *)((char *)this + 80);
   v3 = *((_QWORD *)this + 10);
   if ( v3 )
   {
@@ -41,7 +41,7 @@ void __fastcall CAnalogCompositorManager::~CAnalogCompositorManager(CAnalogCompo
     }
     if ( *((_QWORD *)this + 11) )
     {
-      v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*v2 + 160LL))(*v2);
+      v5 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v2->Ptr + 160LL))(v2->Ptr);
       if ( v5 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -54,7 +54,7 @@ void __fastcall CAnalogCompositorManager::~CAnalogCompositorManager(CAnalogCompo
     }
     if ( *((_QWORD *)this + 12) )
     {
-      v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*v2 + 128LL))(*v2);
+      v6 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v2->Ptr + 128LL))(v2->Ptr);
       if ( v6 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -67,7 +67,7 @@ void __fastcall CAnalogCompositorManager::~CAnalogCompositorManager(CAnalogCompo
     }
     if ( *((_QWORD *)this + 13) )
     {
-      v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*v2 + 144LL))(*v2);
+      v7 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v2->Ptr + 144LL))(v2->Ptr);
       if ( v7 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -80,7 +80,7 @@ void __fastcall CAnalogCompositorManager::~CAnalogCompositorManager(CAnalogCompo
     }
     if ( *((_QWORD *)this + 14) )
     {
-      v8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)*v2 + 176LL))(*v2);
+      v8 = (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)v2->Ptr + 176LL))(v2->Ptr);
       if ( v8 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
@@ -122,10 +122,10 @@ void __fastcall CAnalogCompositorManager::~CAnalogCompositorManager(CAnalogCompo
     }
     *((_QWORD *)this + 16) = 0LL;
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 15);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 15);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v2);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 7);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 6);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 7);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)this + 6);
   Windows::Mirage::HolographicDriverDetectedWatcher::~HolographicDriverDetectedWatcher(
     (CAnalogCompositorManager *)((char *)this + 8),
     v12);

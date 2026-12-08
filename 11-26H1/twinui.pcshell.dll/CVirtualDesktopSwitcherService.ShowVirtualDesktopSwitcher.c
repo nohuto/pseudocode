@@ -18,7 +18,7 @@ __int64 __fastcall CVirtualDesktopSwitcherService::ShowVirtualDesktopSwitcher(__
   BOOL v7; // eax
   __int64 result; // rax
   __int64 v9; // rdi
-  __int64 (__fastcall *v10)(__int64, __int64, GUID *, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v10)(__int64, __int64, GUID *, GUID *, struct IInspectable **); // rbx
   int v11; // eax
   unsigned int v12; // ebx
   const char *v13; // r9
@@ -29,7 +29,7 @@ __int64 __fastcall CVirtualDesktopSwitcherService::ShowVirtualDesktopSwitcher(__
   __int64 v18; // [rsp+38h] [rbp-30h] BYREF
   int v19; // [rsp+40h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  __int64 v21; // [rsp+88h] [rbp+20h] BYREF
+  struct IInspectable *v21; // [rsp+88h] [rbp+20h] BYREF
 
   v6 = *(_QWORD *)(a1 + 32);
   v7 = *(_QWORD *)(a1 + 24) == 0LL;
@@ -42,8 +42,8 @@ __int64 __fastcall CVirtualDesktopSwitcherService::ShowVirtualDesktopSwitcher(__
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 24LL))(v6);
     v21 = 0LL;
     v9 = *(_QWORD *)(a1 + 24);
-    v10 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, GUID *, __int64 *))(*(_QWORD *)v9 + 72LL);
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(&v21);
+    v10 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, GUID *, struct IInspectable **))(*(_QWORD *)v9 + 72LL);
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v21);
     v11 = v10(v9, a2, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &v21);
     v12 = v11;
     if ( v11 >= 0 )
@@ -73,7 +73,7 @@ __int64 __fastcall CVirtualDesktopSwitcherService::ShowVirtualDesktopSwitcher(__
             (const char *)(unsigned int)v15);
         }
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v17);
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v21);
         result = v16;
       }
       else
@@ -84,7 +84,7 @@ __int64 __fastcall CVirtualDesktopSwitcherService::ShowVirtualDesktopSwitcher(__
           (__int64)"pcshell\\twinui\\multitaskingview\\lib\\virtualdesktopswitcherservice.cpp",
           (const char *)(unsigned int)MultitaskingViewTaskCallback__lambda_43c960c255a41f4cca7711b37d19ef2b);
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v17);
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v21);
         result = (unsigned int)MultitaskingViewTaskCallback__lambda_43c960c255a41f4cca7711b37d19ef2b;
       }
     }
@@ -95,7 +95,7 @@ __int64 __fastcall CVirtualDesktopSwitcherService::ShowVirtualDesktopSwitcher(__
         56LL,
         (__int64)"pcshell\\twinui\\multitaskingview\\lib\\virtualdesktopswitcherservice.cpp",
         (const char *)(unsigned int)v11);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v21);
       result = v12;
     }
   }

@@ -15,8 +15,8 @@ NTSTATUS McTemplateK0pp_EtwWriteTransfer(__int64 a1, const EVENT_DESCRIPTOR *a2,
   va_list v7; // [rsp+50h] [rbp-28h]
   __int64 v8; // [rsp+58h] [rbp-20h]
   __int64 v9; // [rsp+98h] [rbp+20h] BYREF
-  va_list va; // [rsp+98h] [rbp+20h]
   va_list va1; // [rsp+A0h] [rbp+28h] BYREF
+  va_list va; // [rsp+98h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);

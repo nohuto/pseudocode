@@ -24,7 +24,7 @@ __int64 __fastcall MiInsertChildVads(_KPROCESS *a1, _QWORD **a2)
   __int64 v7; // rdx
   __int64 v8; // r8
   struct _KLOCK_ENTRIES *v9; // r9
-  ULONG_PTR v10; // rbp
+  _QWORD **v10; // rbp
   _QWORD **v11; // r14
   _QWORD *v12; // rcx
   _OWORD v14[3]; // [rsp+20h] [rbp-68h] BYREF
@@ -54,7 +54,7 @@ LABEL_16:
       MiDeletePartialCloneVads(a2);
       break;
     }
-    v10 = (ULONG_PTR)a2;
+    v10 = a2;
     v11 = a2;
     a2 = (_QWORD **)*a2;
     if ( !v6 )
@@ -64,13 +64,13 @@ LABEL_16:
       {
         ObfReferenceObjectWithTag(v12, 'cSmM');
       }
-      if ( *(__int64 *)(v10 + 128) < 0 )
+      if ( (__int64)v10[16] < 0 )
       {
-        MiReferenceExtendInfo(v10, v7, v8, v9);
+        MiReferenceExtendInfo((__int64)v10, v7, v8, v9);
       }
     }
     v11[2] = (_QWORD *)-2LL;
-    MiInsertVad(v10, (__int64)a1, 0);
+    MiInsertVad((ULONG_PTR)v10, (__int64)a1, 0);
   }
   KiUnstackDetachProcess((__int64)v14, 0);
   return (unsigned int)inserted;

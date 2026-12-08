@@ -14,7 +14,7 @@ __int64 __fastcall NvmeControllerSetInterruptCoalescing(_SLIST_HEADER *SystemArg
   char v5; // bl
   char v6; // bp
   PHYSICAL_ADDRESS *ExtendedCommand; // rax
-  __int64 v8; // rdi
+  _IRP *v8; // rdi
   unsigned int v9; // ebx
   _IRP *v10; // rdx
   _BYTE *QuadPart; // rax
@@ -35,7 +35,7 @@ __int64 __fastcall NvmeControllerSetInterruptCoalescing(_SLIST_HEADER *SystemArg
     }
   }
   ExtendedCommand = NvmeControllerGetExtendedCommand(SystemArgument2);
-  v8 = (__int64)ExtendedCommand;
+  v8 = (_IRP *)ExtendedCommand;
   if ( ExtendedCommand )
   {
     *(_DWORD *)(ExtendedCommand->QuadPart + 4256) |= 1u;

@@ -28,7 +28,7 @@ __int64 __fastcall StartProcessInJob(struct _PROCESS_INFORMATION *a1, ULONG a2, 
   _LUID *v11; // rax
   HANDLE JobObjectW; // rax
   DWORD v13; // eax
-  CMachine *v14; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v14; // rcx
   unsigned __int16 v15; // dx
   void *v16; // rcx
   _LIST_ENTRY *Flink; // rax
@@ -95,9 +95,9 @@ LABEL_7:
       v13 = GetLastError();
       LastError = v13;
       v14 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+        && WPP_GLOBAL_Control->Level >= 3u )
       {
         v15 = 28;
         goto LABEL_14;
@@ -109,13 +109,13 @@ LABEL_7:
     v13 = GetLastError();
     LastError = v13;
     v14 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v15 = 27;
 LABEL_14:
-      WPP_SF_d(*((_QWORD *)v14 + 2), v15, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, v13);
+      WPP_SF_d(v14->Logger, v15, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, v13);
     }
   }
 LABEL_22:
@@ -149,13 +149,13 @@ LABEL_22:
     v6[1] = (_LUID)&JobManagerList;
     Flink->Blink = (_LIST_ENTRY *)v6;
     JobManagerList.Flink = (_LIST_ENTRY *)v6;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       LODWORD(dwMilliseconds) = v6[2].HighPart;
       WPP_SF_DDqqD(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x1Du,
         v8,
         v6[2].LowPart,

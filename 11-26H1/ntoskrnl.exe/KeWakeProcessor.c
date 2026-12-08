@@ -22,7 +22,7 @@ unsigned __int64 KeWakeProcessor()
 
   CurrentPrcb = KeGetCurrentPrcb();
   CurrentPrcb->DeepSleep = 0;
-  KeInterlockedClearProcessorAffinityEx((__int64)KeSleepingProcessors, CurrentPrcb->Number);
+  KeInterlockedClearProcessorAffinityEx((struct _KAFFINITY_EX *)KeSleepingProcessors, CurrentPrcb->Number);
   v1 = __readcr4();
   if ( (v1 & 0x20080) != 0 )
   {

@@ -46,7 +46,7 @@ __int64 __fastcall TryToResetToRecommendedApp(
   int v10; // eax
   unsigned int v11; // ebx
   const QITAB *v12; // rbx
-  bool v13; // di
+  char v13; // di
   wil::filetime *v14; // rcx
   char v15; // bl
   HKEY v16; // rcx
@@ -194,7 +194,7 @@ LABEL_7:
             &lpString1a,
             &DWORD,
             (int *)&v34,
-            (int *)&v40,
+            &v40,
             (bool *)v38);
         }
         DefaultAssocTelemetry::ResetAppToRecommended::~ResetAppToRecommended(v45);
@@ -250,7 +250,7 @@ LABEL_27:
             v25,
             &lpString1a,
             &DWORD,
-            (int *)&v40,
+            &v40,
             (int *)&v34,
             (bool *)v38);
         }
@@ -293,7 +293,7 @@ LABEL_27:
           (RTL_SRWLOCK *)a5,
           &lpString1a,
           &DWORD,
-          (int *)&v40,
+          &v40,
           (int *)&v34,
           (bool *)v37);
       }

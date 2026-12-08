@@ -9,6 +9,6 @@
 
 int SystemSettings::Accessibility::_dynamic_initializer_for__c_brailleCursorRepresentationResourceIdPrefix2__()
 {
-  std::wstring::wstring((__int64)&unk_1803834A0, L"SystemSettings_Accessibility_Braille_Cursor_Representation2_");
-  return atexit((void (__cdecl *)())SystemSettings::Accessibility::_dynamic_atexit_destructor_for__c_brailleCursorRepresentationResourceIdPrefix2__);
+  std::wstring::wstring((__int64)qword_1803834A0, L"SystemSettings_Accessibility_Braille_Cursor_Representation2_");
+  return atexit(SystemSettings::Accessibility::_dynamic_atexit_destructor_for__c_brailleCursorRepresentationResourceIdPrefix2__);
 }

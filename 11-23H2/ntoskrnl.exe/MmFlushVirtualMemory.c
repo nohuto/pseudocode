@@ -121,7 +121,7 @@ __int64 __fastcall MmFlushVirtualMemory(_KPROCESS *a1, unsigned __int64 *a2, _QW
     }
     v27 = v17;
   }
-  MiFlushDirtyBitsToPfn(v8, v9, (__int64)CurrentThread);
+  MiFlushDirtyBitsToPfn(v8, v9, CurrentThread);
   MiGetProtoPteAddress((__int64)v12, v9 >> 12, 0, &v28);
   ProtoPteAddress = (struct _KTHREAD *)MiGetProtoPteAddress((__int64)v12, v8 >> 12, 0, &v31);
   LastSubsection = v28;

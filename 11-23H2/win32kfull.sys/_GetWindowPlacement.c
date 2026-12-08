@@ -73,7 +73,7 @@ __int64 __fastcall GetWindowPlacement(struct tagWND *a1, __int64 a2, int a3)
   else
   {
     rcSrc1 = 0LL;
-    GetRect(a1, (__int64)&rcSrc1, 66);
+    GetRect(a1, &rcSrc1, 66);
     si128 = _mm_load_si128((const __m128i *)&_xmm_ffffffffffffffffffffffffffffffff);
     v28 = 0;
     v25 = rcSrc1;

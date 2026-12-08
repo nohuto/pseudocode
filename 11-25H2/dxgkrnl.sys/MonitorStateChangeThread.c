@@ -33,7 +33,7 @@ void __fastcall MonitorStateChangeThread(_QWORD *a1, __int64 a2)
   v2 = a1[4];
   v4 = 0;
   v13 = (DXGADAPTERLISTLOCK *)(v2 + 672);
-  if ( (PEPROCESS)PsGetCurrentProcess(a1, a2) == PsInitialSystemProcess )
+  if ( (PEPROCESS)PsGetCurrentProcess() == PsInitialSystemProcess )
   {
     SessionData = 0LL;
   }

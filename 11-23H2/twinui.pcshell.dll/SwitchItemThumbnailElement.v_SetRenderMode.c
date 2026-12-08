@@ -19,7 +19,11 @@ __int64 __fastcall SwitchItemThumbnailElement::v_SetRenderMode(CShrinkButtonElem
 
   v4 = *((_QWORD *)a1 + 30);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v4);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v3, &v4, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v3,
+    &v4,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v4);
   CShrinkButtonElement::_SetShrink(a1);
   SwitchItemThumbnailElement::UpdateThumbnailBorder(a1);

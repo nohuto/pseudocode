@@ -42,7 +42,7 @@ __int64 __fastcall NtfsSetPurgeFailureMode(_LIST_ENTRY *a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v5 = NtfsDecodeFileObject(
          (__int64)a1,
-         (__int64)CurrentStackLocation->FileObject,
+         CurrentStackLocation->FileObject,
          (__int64)v21,
          &v23,
          (__int64)&v22,

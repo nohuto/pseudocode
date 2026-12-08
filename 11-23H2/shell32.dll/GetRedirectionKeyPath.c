@@ -19,7 +19,7 @@ __int64 __fastcall GetRedirectionKeyPath(const unsigned __int16 *a1, const unsig
   __int64 v6; // rdx
   __int64 v7; // rcx
   void *v8; // rax
-  unsigned __int16 *v9; // rbx
+  char *v9; // rbx
   unsigned __int64 v10; // r9
   int v11; // eax
   unsigned int v12; // ebx
@@ -34,12 +34,12 @@ __int64 __fastcall GetRedirectionKeyPath(const unsigned __int16 *a1, const unsig
   {
     v8 = CoTaskMemAlloc((unsigned int)cb);
     v16 = v8;
-    v9 = (unsigned __int16 *)v8;
+    v9 = (char *)v8;
     if ( v8
       && !(unsigned int)GetPersistedRegistryLocationW((__int64)a1, (__int64)a2, (__int64)v8, (unsigned int)cb, 0LL) )
     {
       v16 = 0LL;
-      *a3 = (char *)v9;
+      *a3 = v9;
     }
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&v16);
   }

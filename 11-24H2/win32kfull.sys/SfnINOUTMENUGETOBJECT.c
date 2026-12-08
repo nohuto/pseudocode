@@ -39,7 +39,7 @@ __int64 __fastcall SfnINOUTMENUGETOBJECT(
   int v19; // ebx
   __int64 v20; // rdx
   __int64 v21; // rcx
-  __int64 v22; // rdi
+  ULONG_PTR v22; // rdi
   _QWORD *v23; // rbx
   __int128 v25; // [rsp+58h] [rbp-100h]
   __int64 v26; // [rsp+68h] [rbp-F0h]
@@ -51,7 +51,7 @@ __int64 __fastcall SfnINOUTMENUGETOBJECT(
   __int64 v32; // [rsp+D0h] [rbp-88h]
   __int128 v33; // [rsp+D8h] [rbp-80h]
   __int128 v34; // [rsp+E8h] [rbp-70h]
-  __int64 v35; // [rsp+F8h] [rbp-60h]
+  ULONG_PTR v35; // [rsp+F8h] [rbp-60h]
   __int64 v36; // [rsp+100h] [rbp-58h]
   __m128i v37; // [rsp+110h] [rbp-48h]
   volatile void *v38; // [rsp+120h] [rbp-38h]

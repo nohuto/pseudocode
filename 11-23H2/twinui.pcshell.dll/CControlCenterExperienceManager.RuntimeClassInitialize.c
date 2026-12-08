@@ -356,7 +356,7 @@ __int64 __fastcall CControlCenterExperienceManager::RuntimeClassInitialize(
     CControlCenterExperienceManager::Close((CControlCenterExperienceManager *)((char *)this + 64), v66, v67, v68);
     return v6;
   }
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 61, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 61, (__int64)a2);
   v79 = this;
   v85.Reserved.Reserved1 = retaddr;
   *(_QWORD *)&v85.Reserved.Reserved2[8] = "pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp";
@@ -387,7 +387,7 @@ __int64 __fastcall CControlCenterExperienceManager::RuntimeClassInitialize(
     LODWORD(v79) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x168,
-                     (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp",
+                     (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp",
                      v72);
     CControlCenterExperienceManager::Close((CControlCenterExperienceManager *)((char *)v80 + 64), v74, v75, v76);
     return (unsigned int)v79;

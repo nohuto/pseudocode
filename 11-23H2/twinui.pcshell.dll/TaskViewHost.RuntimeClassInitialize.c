@@ -69,8 +69,8 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
   int v12; // r15d
   __int64 **v13; // r14
   __int64 v14; // rcx
-  __int64 (__fastcall ***v15)(_QWORD, __int64 *, void (__fastcall **)(__int64, __int64 *)); // rcx
-  void (__fastcall *v16)(__int64, __int64 *); // rsi
+  __int64 (__fastcall ***v15)(_QWORD, __int64 *, void **); // rcx
+  void *v16; // rsi
   signed int v17; // eax
   int Instance; // eax
   __int64 *v19; // rcx
@@ -101,7 +101,7 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
   __int64 v44; // [rsp+40h] [rbp-148h] BYREF
   __int64 v45; // [rsp+48h] [rbp-140h] BYREF
   __int64 v46; // [rsp+50h] [rbp-138h] BYREF
-  void (__fastcall *v47)(__int64, __int64 *); // [rsp+58h] [rbp-130h] BYREF
+  void *v47; // [rsp+58h] [rbp-130h] BYREF
   __int64 v48; // [rsp+60h] [rbp-128h] BYREF
   __int64 v49; // [rsp+68h] [rbp-120h] BYREF
   __int64 v50; // [rsp+70h] [rbp-118h] BYREF
@@ -120,8 +120,8 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
   _BYTE v63[24]; // [rsp+100h] [rbp-88h] BYREF
   _BYTE v64[112]; // [rsp+118h] [rbp-70h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+0h]
-  __int64 (__fastcall *v66)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+190h] [rbp+8h] BYREF
-  void (__fastcall ***v67)(_QWORD, void *, __int64 (__fastcall **)(const struct winrt::Windows::Foundation::IActivationFactory *)); // [rsp+1A0h] [rbp+18h] BYREF
+  RTL_SRWLOCK v66; // [rsp+190h] [rbp+8h] BYREF
+  void (__fastcall ***v67)(_QWORD, void *, RTL_SRWLOCK *); // [rsp+1A0h] [rbp+18h] BYREF
   __int64 (__fastcall ***v68)(_QWORD, void *, _QWORD *); // [rsp+1A8h] [rbp+20h] BYREF
 
   v4 = tip2::start_and_watch_errors<tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_TaskViewShowTest,SwitcherTip::_tip_TaskViewShowTest>>>((struct wil::details::IFailureCallback *)v64);
@@ -163,7 +163,7 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
                                                      &v66,
                                                      *((__int64 (__fastcall ****)(_QWORD, void *, _QWORD *))a2 + 10));
       winrt::Windows::Foundation::IUnknown::operator=((TaskViewHost *)((char *)this + 176), v8);
-      if ( v66 )
+      if ( v66.Ptr )
       {
         winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v66);
       }
@@ -188,13 +188,13 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
     else
     {
       _InterlockedDecrement64(&qword_18098EE08);
-      v66 = _lambda_daa8a7129eccaa5901c6a4f6d21d047a_::_lambda_invoker_cdecl_;
+      v66.Ptr = _lambda_daa8a7129eccaa5901c6a4f6d21d047a_::_lambda_invoker_cdecl_;
       winrt::impl::factory_cache_entry<winrt::Windows::Internal::Shell::Multitasking::Desktop::DesktopThumbnailDevice,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Internal::Shell::Multitasking::Desktop::DesktopThumbnailDevice (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
         v7,
         (__int64)&v67,
         (void (__fastcall **)(__int64, __int64 *))&v66);
     }
-    v66 = 0LL;
+    v66.Ptr = 0LL;
     if ( v67 )
     {
       (**v67)(
@@ -206,7 +206,7 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
     winrt::Windows::Foundation::IUnknown::operator=(
       (TaskViewHost *)((char *)this + 152),
       (winrt::Windows::Foundation::IUnknown *)&v66);
-    if ( v66 )
+    if ( v66.Ptr )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v66);
     }
@@ -231,7 +231,7 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
     }
-    v15 = *(__int64 (__fastcall ****)(_QWORD, __int64 *, void (__fastcall **)(__int64, __int64 *)))v10;
+    v15 = *(__int64 (__fastcall ****)(_QWORD, __int64 *, void **))v10;
     if ( *(_QWORD *)v10 )
     {
       v47 = 0LL;
@@ -241,11 +241,11 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
         winrt::throw_hresult(v17);
       }
       v16 = v47;
-      v66 = (__int64 (__fastcall *)(const struct winrt::Windows::Foundation::IActivationFactory *))v47;
+      v66.Ptr = v47;
     }
     else
     {
-      v66 = 0LL;
+      v66.Ptr = 0LL;
       v16 = 0LL;
     }
     Instance = AppViewDataSourceAdapter_CreateInstance(v12, *((_QWORD *)a2 + 2), 0LL, 0LL, v16, 0LL, (char *)this + 256);
@@ -260,7 +260,7 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
     }
     if ( v16 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v66);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v66);
     }
     v68 = 0LL;
     v19 = *v13;
@@ -432,12 +432,12 @@ __int64 __fastcall TaskViewHost::RuntimeClassInitialize(
   }
   catch ( ... )
   {
-    LODWORD(v66) = wil::details::in1diag3::Return_CaughtException(
-                     retaddr,
-                     (void *)0xFE,
-                     (unsigned int)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewhost.cpp",
-                     v41);
-    return (unsigned int)v66;
+    LODWORD(v66.Ptr) = wil::details::in1diag3::Return_CaughtException(
+                         retaddr,
+                         (void *)0xFE,
+                         (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewhost.cpp",
+                         v41);
+    return LODWORD(v66.Ptr);
   }
   return result;
 }

@@ -68,7 +68,7 @@ __int64 __fastcall MmOutSwapWorkingSet(PEPROCESS Process, int a2)
   _QWORD *v33; // rdi
   __int64 **v34; // r14
   _QWORD *v35; // r14
-  __int64 v37; // [rsp+40h] [rbp-C8h]
+  struct _KTHREAD *v37; // [rsp+40h] [rbp-C8h]
   __int64 v38; // [rsp+48h] [rbp-C0h] BYREF
   __int64 v39; // [rsp+50h] [rbp-B8h]
   PEX_SPIN_LOCK SpinLock; // [rsp+58h] [rbp-B0h]
@@ -88,7 +88,7 @@ __int64 __fastcall MmOutSwapWorkingSet(PEPROCESS Process, int a2)
   v49 = 0LL;
   v48 = 0LL;
   CurrentThread = KeGetCurrentThread();
-  v37 = (__int64)CurrentThread;
+  v37 = CurrentThread;
   v6 = 0;
   v7 = 0LL;
   memset_0(v41, 0, 0x98uLL);
@@ -216,15 +216,15 @@ LABEL_22:
             }
             v46 = v31;
           }
-          LOCK_ADDRESS_SPACE_SHARED(v37, (__int64)Process);
+          LOCK_ADDRESS_SPACE_SHARED((__int64)v37, (__int64)Process);
           if ( (Process[1].DirectoryTableBase & 0x2000000000LL) != 0 )
           {
-            UNLOCK_ADDRESS_SPACE_SHARED(v37, (__int64)Process);
+            UNLOCK_ADDRESS_SPACE_SHARED((__int64)v37, (__int64)Process);
             v12 = -1073741558;
           }
           else
           {
-            LOCK_PAGE_TABLE_COMMITMENT(v37, (__int64)Process);
+            LOCK_PAGE_TABLE_COMMITMENT((__int64)v37, (__int64)Process);
             for ( i = (__int64)MiGetFirstVad((__int64)Process); ; i = MiGetNextVad(v23) )
             {
               v23 = i;
@@ -242,8 +242,8 @@ LABEL_22:
                   (__int64)v41);
               }
             }
-            UNLOCK_PAGE_TABLE_COMMITMENT(v37, (__int64)Process);
-            UNLOCK_ADDRESS_SPACE_SHARED(v37, (__int64)Process);
+            UNLOCK_PAGE_TABLE_COMMITMENT((__int64)v37, (__int64)Process);
+            UNLOCK_ADDRESS_SPACE_SHARED((__int64)v37, (__int64)Process);
             if ( *(_QWORD *)(*Pool + 16) < v7 )
             {
               v32 = MiReAllocateWorkingSetSwapSupport(*Pool);
@@ -323,14 +323,14 @@ LABEL_33:
       v12 = -1073741670;
     }
 LABEL_8:
-    CurrentThread = (struct _KTHREAD *)v37;
+    CurrentThread = v37;
     goto LABEL_9;
   }
   v12 = -1073741497;
 LABEL_9:
   if ( (v6 & 1) != 0 )
   {
-    MiUnlockWsSwapExclusive((__int64)CurrentThread, v8);
+    MiUnlockWsSwapExclusive(CurrentThread, v8);
   }
   *((_QWORD *)&v47 + 1) = v44;
   v48 = v45;

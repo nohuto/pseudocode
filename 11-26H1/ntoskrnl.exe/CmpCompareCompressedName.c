@@ -17,9 +17,9 @@
  *     RtlUpcaseUnicodeChar
  */
 
-__int64 __fastcall CmpCompareCompressedName(__int64 a1, unsigned __int8 *a2, unsigned __int16 a3, char a4)
+__int64 __fastcall CmpCompareCompressedName(UNICODE_STRING *a1, unsigned __int8 *a2, unsigned __int16 a3, char a4)
 {
-  unsigned __int16 *v4; // r14
+  wchar_t *Buffer; // r14
   int v5; // r12d
   unsigned __int16 v6; // bx
   int v8; // r15d
@@ -28,9 +28,9 @@ __int64 __fastcall CmpCompareCompressedName(__int64 a1, unsigned __int8 *a2, uns
   unsigned __int16 v13; // dx
   __int64 v14; // r10
 
-  v4 = *(unsigned __int16 **)(a1 + 8);
+  Buffer = a1->Buffer;
   v5 = a4 & 1;
-  v6 = *(_WORD *)a1 >> 1;
+  v6 = a1->Length >> 1;
   v8 = a4 & 2;
   while ( 1 )
   {
@@ -38,7 +38,7 @@ __int64 __fastcall CmpCompareCompressedName(__int64 a1, unsigned __int8 *a2, uns
     {
       return v6 - (unsigned int)a3;
     }
-    v11 = *v4;
+    v11 = *Buffer;
     v12 = *a2;
     if ( (_WORD)v11 != v12 )
     {
@@ -80,7 +80,7 @@ __int64 __fastcall CmpCompareCompressedName(__int64 a1, unsigned __int8 *a2, uns
         break;
       }
     }
-    ++v4;
+    ++Buffer;
     ++a2;
     --v6;
     --a3;

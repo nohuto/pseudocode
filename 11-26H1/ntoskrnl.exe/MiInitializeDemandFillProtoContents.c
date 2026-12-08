@@ -21,13 +21,13 @@ __int64 __fastcall MiInitializeDemandFillProtoContents(__int64 a1, unsigned __in
   __int64 v11; // rcx
   _QWORD *v12; // rdx
   __int64 result; // rax
-  unsigned int v14; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v14; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = a2;
   if ( MiGetSubsectionFromPte(a2) )
   {
     v4 = 48 * a1 - 0x220000000000LL;
-    v14 = 0;
+    v14.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 24), 0x3FuLL) )
     {
       do
@@ -61,7 +61,7 @@ __int64 __fastcall MiInitializeDemandFillProtoContents(__int64 a1, unsigned __in
     v3 = 0LL;
   }
   v8 = v3 & 0xFBFFFFFFFFFFFFFFuLL;
-  v9 = (unsigned __int64 *)MiMapPageInHyperSpaceWorker(a1, 0LL, 0x80000000LL);
+  v9 = (unsigned __int64 *)MiMapPageInHyperSpaceWorker(a1, 0LL, 0x80000000);
   v10 = v9;
   v11 = 512LL;
   do

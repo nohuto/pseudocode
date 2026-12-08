@@ -22,7 +22,7 @@ __int64 __fastcall EfspPostCreate(
         __int64 a1,
         __int64 a2,
         _IRP *a3,
-        __int64 a4,
+        PIO_SECURITY_CONTEXT a4,
         void *a5,
         char a6,
         __int64 a7,
@@ -112,7 +112,7 @@ __int64 __fastcall EfspPostCreate(
   if ( *a8 && v17 && v16 )
   {
     v18 = EfsFindInCache(v16 + 2, *a8, v17, a10) != 0;
-    a4 = *(_QWORD *)&v31[1];
+    a4 = *(PIO_SECURITY_CONTEXT *)&v31[1];
   }
   if ( !v18 )
   {
@@ -120,7 +120,7 @@ LABEL_13:
     v20 = *(_DWORD *)a15 & 0xBFFFFFFF;
     *(_DWORD *)a15 = v20;
     v21 = v20;
-    if ( (*(_DWORD *)(*(_QWORD *)(a4 + 8) + 20LL) & 0x27) == 0 && v20 < 0 && (v20 & 3) == 0 )
+    if ( (a4->AccessState->PreviouslyGrantedAccess & 0x27) == 0 && v20 < 0 && (v20 & 3) == 0 )
     {
       if ( v16 )
       {

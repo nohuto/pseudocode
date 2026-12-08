@@ -42,7 +42,7 @@ __int64 __fastcall ndisIMInitializeDeviceInstanceInternal(struct _NDIS_MINIPORT_
   {
     a1->CurrentDevicePowerState = PowerDeviceUnspecified;
     a1->DriverPowerState = PowerDeviceUnspecified;
-    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release((__int64)&a1->MiniportOwner);
+    Rtl::KNeutralLock<enum NDIS_MINIPORT_POLICY_OWNER>::Release(&a1->MiniportOwner);
     Ndis::BindEngine::BeginPolicyUpdates(&a1->BindEngine);
     if ( Ndis::BindState::SetPause(&a1->Bindings.Miniport, DatapathRunning, PauseReason_LowPower) )
     {

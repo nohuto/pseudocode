@@ -77,10 +77,10 @@ LABEL_15:
   }
   Error = -2147024890;
 LABEL_16:
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 2u )
   {
     LOBYTE(v4) = a2 == 0;
     LODWORD(v12) = dwProcessId;
-    WPP_SF_lDqd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, v9, v4, v12, v7, Error);
+    WPP_SF_lDqd(WPP_GLOBAL_Control->Logger, 0x10u, v9, v4, v12, v7, Error);
   }
 }

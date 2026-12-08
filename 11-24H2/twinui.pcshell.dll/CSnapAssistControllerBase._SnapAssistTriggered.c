@@ -68,7 +68,7 @@ __int64 __fastcall CSnapAssistControllerBase::_SnapAssistTriggered(
   _QWORD *v30; // rax
   volatile signed __int32 *v31; // [rsp+30h] [rbp-98h] BYREF
   struct IObjectCollection *v32; // [rsp+38h] [rbp-90h] BYREF
-  __int64 v33; // [rsp+40h] [rbp-88h] BYREF
+  struct IUnknown v33; // [rsp+40h] [rbp-88h] BYREF
   unsigned int v34; // [rsp+48h] [rbp-80h] BYREF
   __int128 v35; // [rsp+50h] [rbp-78h] BYREF
   __int64 v36; // [rsp+60h] [rbp-68h]
@@ -76,7 +76,7 @@ __int64 __fastcall CSnapAssistControllerBase::_SnapAssistTriggered(
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
   v31 = (volatile signed __int32 *)a4;
-  v33 = a5;
+  v33.lpVtbl = (IUnknownVtbl *)a5;
   v11 = a8;
   v12 = (__int64)(*(_QWORD *)(a4 + 8) - *(_QWORD *)a4) >> 3;
   if ( CSnapComponentTelemetry::IsEnabled(a5) )
@@ -128,7 +128,7 @@ __int64 __fastcall CSnapAssistControllerBase::_SnapAssistTriggered(
           (CSnapAssistControllerBase *)a1,
           v19,
           (_QWORD **)v31,
-          v33,
+          (__int64)v33.lpVtbl,
           (void **)&v32);
   v22 = v20;
   if ( v20 < 0 )
@@ -148,7 +148,7 @@ LABEL_29:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
     return 0LL;
   }
-  v33 = 0LL;
+  v33.lpVtbl = 0LL;
   v23 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v33);
   Instance = ApplicationViewFilteredCollection_CreateInstance(
                *(struct IApplicationViewCollection **)(a1 + 72),
@@ -164,7 +164,7 @@ LABEL_29:
       886LL,
       (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
       (const char *)(unsigned int)Instance);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     goto LABEL_16;
   }
   std::make_shared<GuidedSnapAssistData,std::vector<Microsoft::WRL::ComPtr<ISnappedWindow>> const &,std::deque<tagRECT> &,Geometry::CRect const &,int &>(
@@ -189,7 +189,7 @@ LABEL_29:
     v29 = *(GuidedSnapAssistControl **)(a1 + 288);
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
       &v31,
-      v33);
+      (struct IInspectable *)v33.lpVtbl);
     v30 = std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>(&v35, v37);
     GuidedSnapAssistControl::Show(v29, v30, (__int64 *)&v31, v14);
     wil::com_ptr_t<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)(a1 + 240));
@@ -202,7 +202,7 @@ LABEL_29:
     {
       std::_Ref_count_base::_Decref(v37[1]);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     goto LABEL_29;
   }
   *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::operator->(
@@ -219,7 +219,7 @@ LABEL_29:
     {
       std::_Ref_count_base::_Decref(v37[1]);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
     result = 0LL;
   }
@@ -228,13 +228,13 @@ LABEL_29:
     v34 = wil::details::in1diag3::Return_CaughtException(
             retaddr,
             (void *)0x393,
-            (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
+            (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
             v28);
     if ( v37[1] )
     {
       std::_Ref_count_base::_Decref(v37[1]);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
     return v34;
   }

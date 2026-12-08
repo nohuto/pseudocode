@@ -28,10 +28,9 @@ void __fastcall PpmCheckCustomRun(int a1)
   __int64 CurrentThread; // rdx
   struct _KPRCB *v5; // rcx
   signed __int32 *SchedulerAssist; // r8
-  __int64 v7; // rdx
-  signed __int32 v8; // eax
-  signed __int32 v9; // ett
-  int v10; // [rsp+38h] [rbp+10h] BYREF
+  signed __int32 v7; // eax
+  signed __int32 v8; // ett
+  int v9; // [rsp+38h] [rbp+10h] BYREF
 
   PpmPerfPolicyLock = 0LL;
   CurrentIrql = KeGetCurrentIrql();
@@ -46,22 +45,22 @@ void __fastcall PpmCheckCustomRun(int a1)
   CurrentPrcb = KeGetCurrentPrcb();
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
   _disable();
-  KiEndThreadCycleAccumulation((__int64)CurrentPrcb, CurrentThread, 0LL, 0);
+  KiEndThreadCycleAccumulation(CurrentPrcb, CurrentThread, 0LL, 0);
   v5 = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)v5->SchedulerAssist;
   if ( SchedulerAssist )
   {
     _m_prefetchw(SchedulerAssist);
-    v8 = *SchedulerAssist;
+    v7 = *SchedulerAssist;
     do
     {
-      v9 = v8;
-      v8 = _InterlockedCompareExchange(SchedulerAssist, v8 & 0xFFDFFFFF, v8);
+      v8 = v7;
+      v7 = _InterlockedCompareExchange(SchedulerAssist, v7 & 0xFFDFFFFF, v7);
     }
-    while ( v9 != v8 );
-    if ( (v8 & 0x200000) != 0 )
+    while ( v8 != v7 );
+    if ( (v7 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v5);
+      KiRemoveSystemWorkPriorityKick((__int64)v5);
     }
   }
   _enable();
@@ -69,11 +68,10 @@ void __fastcall PpmCheckCustomRun(int a1)
   KeResumeThreadCycleAccumulation();
   if ( KiIrqlFlags )
   {
-    LOBYTE(v7) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v7);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
-  v10 = 22;
-  KiClearSystemPriority((ULONG_PTR)KeGetCurrentThread(), &v10);
+  v9 = 22;
+  KiClearSystemPriority((ULONG_PTR)KeGetCurrentThread(), &v9);
   KeLeaveCriticalRegion();
 }

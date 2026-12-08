@@ -28,7 +28,7 @@ __int64 __fastcall RegRtlCreateKeyTransacted(
         ULONG *Disposition,
         PUNICODE_STRING a9)
 {
-  HANDLE v12; // rdi
+  void *v12; // rdi
   __int64 v13; // rcx
   int inited; // ebx
   __int64 v15; // r9
@@ -39,7 +39,7 @@ __int64 __fastcall RegRtlCreateKeyTransacted(
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+58h] [rbp-39h] BYREF
 
   Handle = 0LL;
-  v12 = (HANDLE)a1;
+  v12 = (void *)a1;
   memset(&ObjectAttributes, 0, 44);
   DestinationString = 0LL;
   if ( !RegRtlIsPredefinedKey(a1) || (inited = RegRtlOpenPredefinedKey(v13, (__int64)&Handle), inited >= 0) )

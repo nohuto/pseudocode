@@ -14,14 +14,14 @@
 __int64 __fastcall CProperTreeHost::OnBeforeContextMenu(
         CProperTreeHost *this,
         struct IShellItem *a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   unsigned int v7; // ebx
   char *v8; // rbp
   volatile int **v9; // rax
   volatile int *v10; // rcx
-  _DWORD *v11; // rcx
+  GUID *v11; // rcx
   void *v12; // r8
   void *v13; // r8
   volatile int *v15[5]; // [rsp+20h] [rbp-28h] BYREF
@@ -58,7 +58,7 @@ __int64 __fastcall CProperTreeHost::OnBeforeContextMenu(
       {
 LABEL_7:
         *a4 = 0LL;
-        if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046) )
+        if ( InlineIsEqualGUID((GUID *)a3, &GUID_00000000_0000_0000_c000_000000000046) )
         {
           *a4 = v12;
           (*(void (__fastcall **)(void *))(*(_QWORD *)v12 + 8LL))(v12);

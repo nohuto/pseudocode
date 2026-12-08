@@ -38,7 +38,7 @@ void __fastcall IPSecNlSendTunnelDatagramBatched(__int64 *Entry)
           *((_BYTE *)v2 + 351) = 1;
         }
       }
-      (*(void (__fastcall **)(_QWORD, _BYTE *))(*(_QWORD *)(v2[2] + 8) + 16LL))(*(_QWORD *)v2[2], (_BYTE *)v2 + 160);
+      (*(void (__fastcall **)(_QWORD, __int64 *))(*(_QWORD *)(v2[2] + 8) + 16LL))(*(_QWORD *)v2[2], v2 + 20);
       IPSecDeRefSa(v6, &SaFromOutboundContext);
       v2 = (__int64 *)*v2;
       IPSecCleanupSendTunnelDatagramContext(v3, 1);

@@ -113,12 +113,12 @@ __int64 __fastcall GreGradientFill(
   __int128 v84; // [rsp+C0h] [rbp-40h] BYREF
   __int128 v85; // [rsp+E0h] [rbp-20h] BYREF
   char v86; // [rsp+100h] [rbp+0h]
-  unsigned int *v87; // [rsp+110h] [rbp+10h]
+  _DWORD *v87; // [rsp+110h] [rbp+10h]
   __m128i v88; // [rsp+120h] [rbp+20h] BYREF
   struct Gre::Base::SESSION_GLOBALS *v89; // [rsp+130h] [rbp+30h]
   _BYTE v90[352]; // [rsp+140h] [rbp+40h] BYREF
   struct _RECTL si128; // [rsp+2A0h] [rbp+1A0h] BYREF
-  _BYTE v92[4]; // [rsp+2B0h] [rbp+1B0h] BYREF
+  char v92[4]; // [rsp+2B0h] [rbp+1B0h] BYREF
   char v93[52]; // [rsp+2B4h] [rbp+1B4h] BYREF
   __int64 v94; // [rsp+2E8h] [rbp+1E8h]
   __int64 v95; // [rsp+300h] [rbp+200h]
@@ -209,8 +209,8 @@ LABEL_57:
           }
           for ( i = 0; i < a5; ++i )
           {
-            v53 = v87[2 * i];
-            v54 = v87[2 * i + 1];
+            v53 = (unsigned int)v87[2 * i];
+            v54 = (unsigned int)v87[2 * i + 1];
             if ( (unsigned int)v53 >= (unsigned int)v9 || (unsigned int)v54 >= (unsigned int)v9 )
             {
               EngSetLastError(0x57u);
@@ -441,7 +441,7 @@ LABEL_63:
       }
       if ( !v23
         || (v23 = 1,
-            !((unsigned int (__fastcall *)(__int64, _BYTE *, Gre::Base *, struct _TRIVERTEX *, _DWORD, _DWORD *, unsigned int, struct _RECTL *, __int64 *, unsigned int))v39)(
+            !((unsigned int (__fastcall *)(__int64, char *, Gre::Base *, struct _TRIVERTEX *, _DWORD, _DWORD *, unsigned int, struct _RECTL *, __int64 *, unsigned int))v39)(
                v34 + 24,
                v92,
                v36,

@@ -25,28 +25,28 @@ __int64 __fastcall ndisIfRegisterInterfaceEx(
         _QWORD *a1,
         unsigned __int64 a2,
         __int64 a3,
-        __int64 a4,
+        PNET_IF_INFORMATION a4,
         int a5,
         unsigned int a6,
         unsigned int *a7)
 {
-  __int64 v7; // rbp
+  unsigned __int64 v7; // rbp
   unsigned __int64 v8; // r14
   __int64 v9; // r13
   _QWORD *Pool2; // rax
-  __int64 v14; // rdi
+  _QWORD *v14; // rdi
   unsigned int v15; // ebx
-  int v16; // eax
-  unsigned __int16 v17; // cx
+  unsigned int Flags; // eax
+  unsigned __int16 FriendlyNameLength; // cx
   unsigned __int16 v18; // ax
-  __int128 v19; // xmm0
+  _GUID InterfaceGuid; // xmm0
   bool v20; // zf
-  __int128 v21; // xmm0
-  size_t v22; // rax
+  _GUID NetworkGuid; // xmm0
+  size_t PhysAddressLength; // rax
   size_t v23; // rbp
-  __int64 v24; // rax
-  __int128 *v25; // rax
-  __int128 *v26; // rsi
+  __int64 PermanentPhysAddressOffset; // rax
+  _OWORD *v25; // rax
+  PNET_IF_INFORMATION v26; // rsi
   __int64 v27; // rcx
   __int128 v28; // xmm0
   __int128 v29; // xmm1
@@ -86,25 +86,25 @@ __int64 __fastcall ndisIfRegisterInterfaceEx(
   v58 = 0;
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    WPP_RECORDER_SF_qllq(WPP_GLOBAL_Control->AutoLogContext, a2, a3, a4, v56);
+    WPP_RECORDER_SF_qllq(WPP_GLOBAL_Control->AutoLogContext, a2, a3, (__int64)a4, v56);
   }
   if ( !a4 )
   {
     goto LABEL_57;
   }
-  if ( *(_BYTE *)(a4 + 1) != 1 )
+  if ( a4->Header.Revision != 1 )
   {
     v15 = -1073741637;
     goto LABEL_58;
   }
-  if ( *(_WORD *)(a4 + 2) < 0x60u )
+  if ( a4->Header.Size < 0x60u )
   {
 LABEL_57:
     v15 = -1073741811;
     goto LABEL_58;
   }
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x5E0uLL, 'fiDN');
-  v14 = (__int64)Pool2;
+  v14 = Pool2;
   if ( !Pool2 )
   {
     v15 = -1073741670;
@@ -113,132 +113,132 @@ LABEL_57:
   *Pool2 = 98566419LL;
   if ( (unsigned int)Feature_NDPQualitySummer26__private_IsEnabledDeviceUsageNoInline() )
   {
-    *(_QWORD *)(v14 + 1496) = 0LL;
+    v14[187] = 0LL;
   }
-  *(_DWORD *)(v14 + 1304) = 1;
-  *(_QWORD *)(v14 + 1432) = NdisAllocateRefCount(0x12u, 2);
+  *((_DWORD *)v14 + 326) = 1;
+  v14[179] = NdisAllocateRefCount(0x12u, 2);
   if ( (unsigned int)(v7 - 32512) > 0x4100 && (unsigned int)ndisIfAllocateAndVerifyNetLuidIndex(v8, &v59, 0LL, 0) )
   {
     v15 = -1073741811;
 LABEL_44:
     v42 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
-    NdisDereferenceWithTag(*(_QWORD *)(v14 + 1432), 0xFFu);
-    v20 = (*(_DWORD *)(v14 + 1304))-- == 1;
+    NdisDereferenceWithTag(v14[179], 0xFFu);
+    v20 = (*((_DWORD *)v14 + 326))-- == 1;
     if ( v20 )
     {
-      v43 = *(_DWORD *)(v14 + 4);
+      v43 = *((_DWORD *)v14 + 1);
       if ( v43 )
       {
         ndisIfFreeIfIndex(v43);
       }
-      NdisFreeRefCount(*(struct NDIS_REFCOUNT_HANDLE__ **)(v14 + 1432));
-      *(_QWORD *)(v14 + 1432) = 0LL;
-      ExFreePoolWithTag((PVOID)v14, 'fiDN');
+      NdisFreeRefCount((struct NDIS_REFCOUNT_HANDLE__ *)v14[179]);
+      v14[179] = 0LL;
+      ExFreePoolWithTag(v14, 'fiDN');
     }
     KeReleaseSpinLock(&ndisIfListLock, v42);
     goto LABEL_58;
   }
-  v16 = *(_DWORD *)(a4 + 4);
-  v17 = *(_WORD *)(a4 + 48);
-  *(_DWORD *)(v14 + 1336) = v16;
-  *(_DWORD *)(v14 + 560) = v16;
-  *(_DWORD *)(v14 + 1340) = *(_DWORD *)(a4 + 20);
-  *(_DWORD *)(v14 + 1344) = *(_DWORD *)(a4 + 24);
-  *(_DWORD *)(v14 + 1416) = *(_DWORD *)(a4 + 84);
-  *(_DWORD *)(v14 + 1400) = a5;
+  Flags = a4->Flags;
+  FriendlyNameLength = a4->FriendlyNameLength;
+  *((_DWORD *)v14 + 334) = Flags;
+  *((_DWORD *)v14 + 140) = Flags;
+  *((_DWORD *)v14 + 335) = a4->WanTunnelType;
+  *((_DWORD *)v14 + 336) = a4->PortNumber;
+  *((_DWORD *)v14 + 354) = a4->SupportedStatistics;
+  *((_DWORD *)v14 + 350) = a5;
   v18 = 512;
-  *(_QWORD *)(v14 + 1312) = a2;
-  if ( v17 > 0x200u )
+  v14[164] = a2;
+  if ( FriendlyNameLength > 0x200u )
   {
-    *(_WORD *)(v14 + 8) = 512;
+    *((_WORD *)v14 + 4) = 512;
 LABEL_16:
-    memmove((void *)(v14 + 10), (const void *)(a4 + *(unsigned __int16 *)(a4 + 50)), v18);
+    memmove((char *)v14 + 10, &a4->Header.Type + a4->FriendlyNameOffset, v18);
     goto LABEL_17;
   }
-  *(_WORD *)(v14 + 8) = v17;
-  v18 = v17;
-  if ( v17 )
+  *((_WORD *)v14 + 4) = FriendlyNameLength;
+  v18 = FriendlyNameLength;
+  if ( FriendlyNameLength )
   {
     goto LABEL_16;
   }
 LABEL_17:
-  v19 = *(_OWORD *)(a4 + 52);
-  *(_DWORD *)(v14 + 528) = *(_DWORD *)(a4 + 28);
-  *(_DWORD *)(v14 + 532) = *(_DWORD *)(a4 + 32);
-  *(_DWORD *)(v14 + 536) = *(_DWORD *)(a4 + 36);
-  *(_BYTE *)(v14 + 556) = *(_BYTE *)(a4 + 40);
-  *(_DWORD *)(v14 + 564) = *(_DWORD *)(a4 + 88);
-  *(_DWORD *)(v14 + 568) = *(_DWORD *)(a4 + 92);
+  InterfaceGuid = a4->InterfaceGuid;
+  *((_DWORD *)v14 + 132) = a4->AccessType;
+  *((_DWORD *)v14 + 133) = a4->DirectionType;
+  *((_DWORD *)v14 + 134) = a4->ConnectionType;
+  *((_BYTE *)v14 + 556) = a4->ifConnectorPresent;
+  *((_DWORD *)v14 + 141) = a4->MediaType;
+  *((_DWORD *)v14 + 142) = a4->PhysicalMediumType;
   v20 = a1 == qword_1401225A0;
-  *(_WORD *)(v14 + 524) = v8;
-  *(_OWORD *)(v14 + 540) = v19;
+  *((_WORD *)v14 + 262) = v8;
+  *(_GUID *)((char *)v14 + 540) = InterfaceGuid;
   if ( v20 || a1 == qword_140122598 )
   {
-    v25 = (__int128 *)(v14 + 576);
-    v26 = (__int128 *)(a4 + 96);
+    v25 = v14 + 72;
+    v26 = a4 + 1;
     v27 = 5LL;
     do
     {
       v25 += 8;
-      v28 = *v26;
-      v29 = v26[1];
-      v26 += 8;
+      v28 = *(_OWORD *)&v26->Header.Type;
+      v29 = *(_OWORD *)&v26->PhysicalLocation.FunctionNumber;
+      v26 = (PNET_IF_INFORMATION)((char *)v26 + 128);
       *(v25 - 8) = v28;
-      v30 = *(v26 - 6);
+      v30 = *(_OWORD *)&v26[-1].Header.Type;
       *(v25 - 7) = v29;
-      v31 = *(v26 - 5);
+      v31 = *(_OWORD *)&v26[-1].PhysicalLocation.FunctionNumber;
       *(v25 - 6) = v30;
-      v32 = *(v26 - 4);
+      v32 = *(_OWORD *)&v26[-1].DirectionType;
       *(v25 - 5) = v31;
-      v33 = *(v26 - 3);
+      v33 = *(_OWORD *)&v26[-1].FriendlyNameLength;
       *(v25 - 4) = v32;
-      v34 = *(v26 - 2);
+      v34 = *(_OWORD *)&v26[-1].InterfaceGuid.Data4[4];
       *(v25 - 3) = v33;
-      v35 = *(v26 - 1);
+      v35 = *(_OWORD *)&v26[-1].NetworkGuid.Data4[4];
       *(v25 - 2) = v34;
       *(v25 - 1) = v35;
       --v27;
     }
     while ( v27 );
-    *v25 = *v26;
-    *(_BYTE *)(v14 + 1393) = 1;
-    *(_QWORD *)(v14 + 1320) = v14;
+    *v25 = *(_OWORD *)&v26->Header.Type;
+    *((_BYTE *)v14 + 1393) = 1;
+    v14[165] = v14;
     if ( a3 )
     {
       v9 = a3;
-      *(_QWORD *)(v14 + 1408) = a3;
-      *(_BYTE *)(v14 + 1394) = 1;
+      v14[176] = a3;
+      *((_BYTE *)v14 + 1394) = 1;
     }
   }
   else
   {
-    v21 = *(_OWORD *)(a4 + 68);
-    v22 = *(unsigned __int16 *)(a4 + 42);
-    *(_QWORD *)(v14 + 1320) = a3;
-    *(_OWORD *)(v14 + 580) = v21;
-    if ( (unsigned int)v22 > 0x20 )
+    NetworkGuid = a4->NetworkGuid;
+    PhysAddressLength = a4->PhysAddressLength;
+    v14[165] = a3;
+    *(_GUID *)((char *)v14 + 580) = NetworkGuid;
+    if ( (unsigned int)PhysAddressLength > 0x20 )
     {
       v15 = -1073741811;
       goto LABEL_44;
     }
-    *(_WORD *)(v14 + 1124) = v22;
-    *(_WORD *)(v14 + 1158) = v22;
-    if ( (_WORD)v22 )
+    *((_WORD *)v14 + 562) = PhysAddressLength;
+    *((_WORD *)v14 + 579) = PhysAddressLength;
+    if ( (_WORD)PhysAddressLength )
     {
-      v23 = v22;
-      memmove((void *)(v14 + 1126), (const void *)(a4 + *(unsigned __int16 *)(a4 + 44)), v22);
-      v24 = *(unsigned __int16 *)(a4 + 46);
-      if ( (_WORD)v24 )
+      v23 = PhysAddressLength;
+      memmove((char *)v14 + 1126, &a4->Header.Type + a4->PhysAddressOffset, PhysAddressLength);
+      PermanentPhysAddressOffset = a4->PermanentPhysAddressOffset;
+      if ( (_WORD)PermanentPhysAddressOffset )
       {
-        memmove((void *)(v14 + 1160), (const void *)(a4 + v24), v23);
+        memmove(v14 + 145, &a4->Header.Type + PermanentPhysAddressOffset, v23);
       }
     }
   }
   v36 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
-  v37 = *(_QWORD *)(v14 + 580) - *(_QWORD *)&ndisDefaultNetworkGuid.Data1;
+  v37 = *(_QWORD *)((char *)v14 + 580) - *(_QWORD *)&ndisDefaultNetworkGuid.Data1;
   if ( !v37 )
   {
-    v37 = *(_QWORD *)(v14 + 588) - *(_QWORD *)ndisDefaultNetworkGuid.Data4;
+    v37 = *(_QWORD *)((char *)v14 + 588) - *(_QWORD *)ndisDefaultNetworkGuid.Data4;
   }
   if ( !v37 )
   {
@@ -251,9 +251,9 @@ LABEL_43:
       KeReleaseSpinLock(&ndisIfListLock, v36);
       goto LABEL_44;
     }
-    *(_OWORD *)(v14 + 580) = *(_OWORD *)(*((_QWORD *)CompartmentBlock + 7) + 32LL);
+    *(_OWORD *)((char *)v14 + 580) = *(_OWORD *)(*((_QWORD *)CompartmentBlock + 7) + 32LL);
   }
-  NetworkBlock = ndisIfFindNetworkBlock((const struct _GUID *)(v14 + 580));
+  NetworkBlock = ndisIfFindNetworkBlock((const struct _GUID *)((char *)v14 + 580));
   v40 = NetworkBlock;
   if ( !NetworkBlock || (*((_DWORD *)NetworkBlock + 18) & 3) != 0 )
   {
@@ -277,8 +277,8 @@ LABEL_43:
     goto LABEL_43;
   }
   v44 = v58;
-  v45 = (_QWORD *)(v14 + 1232);
-  *(_DWORD *)(v14 + 4) = v58;
+  v45 = v14 + 154;
+  *((_DWORD *)v14 + 1) = v58;
   v46 = (__int64 *)i[1];
   v47 = *v46;
   if ( *(__int64 **)(*v46 + 8) != v46 )
@@ -286,21 +286,21 @@ LABEL_43:
     goto LABEL_55;
   }
   *v45 = v47;
-  *(_QWORD *)(v14 + 1240) = v46;
+  v14[155] = v46;
   *(_QWORD *)(v47 + 8) = v45;
   *v46 = (__int64)v45;
-  v48 = (_QWORD *)(v14 + 1248);
-  *(_QWORD *)(v14 + 1328) = a1;
+  v48 = v14 + 156;
+  v14[166] = a1;
   v49 = a1 + 3;
   v50 = a1[3];
   if ( *(_QWORD **)(*v49 + 8LL) != v49
-    || (*(_QWORD *)(v14 + 1256) = v49,
+    || (v14[157] = v49,
         *v48 = v50,
         *(_QWORD *)(v50 + 8) = v48,
         *v49 = v48,
         v51 = (_QWORD *)((char *)v40 + 56),
         v52 = *((_QWORD *)v40 + 7),
-        v53 = (_QWORD *)(v14 + 1264),
+        v53 = v14 + 158,
         *(struct _NDIS_IF_NETWORK_BLOCK **)(v52 + 8) != (struct _NDIS_IF_NETWORK_BLOCK *)((char *)v40 + 56)) )
   {
 LABEL_55:
@@ -308,22 +308,22 @@ LABEL_55:
   }
   ++ndisInterfaceCount;
   *v53 = v52;
-  *(_QWORD *)(v14 + 1272) = v51;
+  v14[159] = v51;
   *(_QWORD *)(v52 + 8) = v53;
   *v51 = v53;
-  *(_DWORD *)(v14 + 576) = *(_DWORD *)(*((_QWORD *)v40 + 6) + 16LL);
-  *(_QWORD *)(v14 + 1368) = v40;
-  *(_QWORD *)(v14 + 1376) = *((_QWORD *)v40 + 6);
+  *((_DWORD *)v14 + 144) = *(_DWORD *)(*((_QWORD *)v40 + 6) + 16LL);
+  v14[171] = v40;
+  v14[172] = *((_QWORD *)v40 + 6);
   ++*((_DWORD *)v40 + 19);
   if ( v9 )
   {
     *(_QWORD *)(v9 + 688) = v14;
     *(_DWORD *)(v9 + 680) = v44;
   }
-  NdisReferenceWithTag(*(struct _NDIS_REFCOUNT_BLOCK **)(v14 + 1432), 0);
-  ++*(_DWORD *)(v14 + 1304);
+  NdisReferenceWithTag((struct _NDIS_REFCOUNT_BLOCK *)v14[179], 0);
+  ++*((_DWORD *)v14 + 326);
   KeReleaseSpinLock(&ndisIfListLock, v36);
-  ndisNsiNotifyClientInterfaceChange(v14, 1, 0LL, 1);
+  ndisNsiNotifyClientInterfaceChange((struct _NDIS_IF_BLOCK *)v14, 1, 0LL, 1);
   v54 = KeAcquireSpinLockRaiseToDpc(&ndisIfListLock);
   IFBLOCK_DECREMENT_REF((struct _NDIS_IF_BLOCK *)v14, 0);
   KeReleaseSpinLock(&ndisIfListLock, v54);
@@ -332,7 +332,7 @@ LABEL_55:
 LABEL_58:
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    WPP_RECORDER_SF_Llq(WPP_GLOBAL_Control->AutoLogContext, a2, a3, a4, v56);
+    WPP_RECORDER_SF_Llq(WPP_GLOBAL_Control->AutoLogContext, a2, a3, (__int64)a4, v56);
   }
   return v15;
 }

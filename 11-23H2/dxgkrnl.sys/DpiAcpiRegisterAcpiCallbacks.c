@@ -7,9 +7,9 @@
  *     _guard_dispatch_icall_nop
  */
 
-__int64 __fastcall DpiAcpiRegisterAcpiCallbacks(__int64 a1)
+__int64 __fastcall DpiAcpiRegisterAcpiCallbacks(PDEVICE_OBJECT a1)
 {
-  __int64 v1; // rdi
+  PVOID DeviceExtension; // rdi
   __int64 v3; // rbx
   char v4; // si
   char v5; // r12
@@ -22,7 +22,7 @@ __int64 __fastcall DpiAcpiRegisterAcpiCallbacks(__int64 a1)
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+50h] [rbp-48h] BYREF
   PCALLBACK_OBJECT CallbackObject; // [rsp+A0h] [rbp+8h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   LODWORD(v3) = 0;
   v4 = 0;
   v5 = 0;
@@ -67,7 +67,7 @@ __int64 __fastcall DpiAcpiRegisterAcpiCallbacks(__int64 a1)
              0,
              0LL,
              g_pDriverObject,
-             DpiAcpiDockEventCallback,
+             (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)DpiAcpiDockEventCallback,
              g_pDeviceObject,
              &NotificationEntry);
       v3 = v8;
@@ -82,17 +82,20 @@ LABEL_14:
     goto LABEL_9;
   }
 LABEL_6:
-  v9 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64))(v1 + 928))(*(_QWORD *)(v1 + 864), DpiAcpiEventCallback, a1);
+  v9 = (*((__int64 (__fastcall **)(_QWORD, _QWORD, PDEVICE_OBJECT))DeviceExtension + 116))(
+         *((_QWORD *)DeviceExtension + 108),
+         DpiAcpiEventCallback,
+         a1);
   LODWORD(v3) = v9;
   if ( v9 < 0 )
   {
-    WdLogSingleEntry2(2LL, *(_QWORD *)(v1 + 928), v9);
+    WdLogSingleEntry2(2LL, *((_QWORD *)DeviceExtension + 116), v9);
   }
   else
   {
     v5 = 1;
     WdLogSingleEntry1(4LL, v9);
-    *(_BYTE *)(v1 + 1158) = 1;
+    *((_BYTE *)DeviceExtension + 1158) = 1;
     ++dword_1C0140610;
   }
   v6 = v4;
@@ -101,7 +104,7 @@ LABEL_9:
   KeReleaseMutex(Mutex, 0);
   if ( (int)v3 < 0 )
   {
-    *(_BYTE *)(v1 + 1158) = 0;
+    *((_BYTE *)DeviceExtension + 1158) = 0;
     if ( v6 == 1 )
     {
       IoUnregisterPlugPlayNotification(NotificationEntry);
@@ -114,8 +117,8 @@ LABEL_9:
     }
     if ( v5 == 1 )
     {
-      (*(void (__fastcall **)(_QWORD, void (__fastcall *)(PVOID, unsigned int, __int64)))(v1 + 936))(
-        *(_QWORD *)(v1 + 864),
+      (*((void (__fastcall **)(_QWORD, void (__fastcall *)(PVOID, unsigned int, __int64)))DeviceExtension + 117))(
+        *((_QWORD *)DeviceExtension + 108),
         DpiAcpiEventCallback);
     }
   }

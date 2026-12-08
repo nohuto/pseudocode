@@ -61,13 +61,7 @@ char __fastcall DynamicAudioEndpointManager::VerifyListIntegrityAndRefreshDepend
         if ( (unsigned int)v9 <= 4 )
         {
           ATL::CAtlList<IPolicyRule *,ATL::CElementTraits<IPolicyRule *>>::AddHead(a6, &v19, v15);
-          if ( !(unsigned __int8)DynamicAudioEndpointManager::VerifyListIntegrityAndRefreshDependencies(
-                                   a1,
-                                   a2,
-                                   a3,
-                                   v16,
-                                   a5,
-                                   (__int64)a6) )
+          if ( !DynamicAudioEndpointManager::VerifyListIntegrityAndRefreshDependencies(a1, a2, a3, v16, a5, a6) )
           {
             return 0;
           }

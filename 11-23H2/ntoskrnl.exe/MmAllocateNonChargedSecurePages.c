@@ -42,7 +42,7 @@ void __fastcall MmAllocateNonChargedSecurePages(void **a1, int a2, unsigned int 
   struct _KPRCB *v25; // r8
   __int64 CachedResidentAvailable; // rdx
   signed __int32 v27; // eax
-  __int128 v28; // [rsp+30h] [rbp-48h] BYREF
+  LIST_ENTRY v28; // [rsp+30h] [rbp-48h] BYREF
   char v29; // [rsp+88h] [rbp+10h] BYREF
   __int64 *v30; // [rsp+98h] [rbp+20h]
 
@@ -56,14 +56,14 @@ void __fastcall MmAllocateNonChargedSecurePages(void **a1, int a2, unsigned int 
     *a3 = 0;
   }
   v8 = 0;
-  MiInitializePageColorBase(0LL, 0, (__int64)&v28);
+  MiInitializePageColorBase(0LL, 0, &v28);
   if ( *a3 )
   {
     do
     {
       v9 = 9;
-      v10 = _InterlockedExchangeAdd((volatile signed __int32 *)v28, 1u);
-      v11 = DWORD2(v28) & v10 | HIDWORD(v28);
+      v10 = _InterlockedExchangeAdd((volatile signed __int32 *)v28.Flink, 1u);
+      v11 = (__int64)v28.Blink & v10 | HIDWORD(v28.Blink);
       if ( (*(_DWORD *)(v7 + 4) & 8) == 0
         || (SlabPage = MiGetSlabPage(v7, 2u, v11, 10, (__int64 *)0xFFFFFFFFFFFFFFFFLL, 0),
             Page = SlabPage,
@@ -110,7 +110,7 @@ void __fastcall MmAllocateNonChargedSecurePages(void **a1, int a2, unsigned int 
           SchedulerAssist[5] &= v20;
           if ( v21 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

@@ -39,7 +39,7 @@ __int64 __fastcall MiDeleteTopLevelPage(__int64 a1, __int64 a2)
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v8);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v8);
     }
     while ( *(__int64 *)(v2 + 24) < 0 );
   }

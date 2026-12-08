@@ -25,7 +25,7 @@ __int64 __fastcall MiEmptyWorkingSetInitiate(__int64 a1, int a2, __int64 a3, __i
   __int64 v15; // [rsp+70h] [rbp-51h]
   __int64 v16; // [rsp+78h] [rbp-49h]
   __int64 (__fastcall *v17)(__int64, ULONG_PTR, int); // [rsp+F0h] [rbp+2Fh]
-  __int64 (__fastcall *v18)(); // [rsp+F8h] [rbp+37h]
+  __int64 (__fastcall *v18)(__int64); // [rsp+F8h] [rbp+37h]
   _QWORD *v19; // [rsp+100h] [rbp+3Fh]
 
   *(_OWORD *)&v11[1] = 0LL;
@@ -56,7 +56,7 @@ __int64 __fastcall MiEmptyWorkingSetInitiate(__int64 a1, int a2, __int64 a3, __i
   }
   v15 = a3;
   v16 = a4;
-  v13 = MiLockWorkingSetShared(a1);
+  v13 = MiLockWorkingSetShared((_KPROCESS *)a1);
   if ( (*(_DWORD *)(a1 + 184) & 0xF) == 0
     && (KeGetCurrentThread()->ApcState.Process[1].DirectoryTableBase & 0x2000000000LL) != 0 )
   {

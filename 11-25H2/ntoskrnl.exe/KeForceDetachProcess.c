@@ -121,8 +121,8 @@ volatile _KAFFINITY_EX *__fastcall KeForceDetachProcess(volatile _KAFFINITY_EX *
           {
             break;
           }
-          KiReleaseThreadLockLowerIrql((__int64)CurrentThread, 0);
-          KiAcquireThreadLockRaiseToDpc((__int64)CurrentThread, v30);
+          KiReleaseThreadLockLowerIrql(CurrentThread, 0);
+          KiAcquireThreadLockRaiseToDpc(CurrentThread, v30);
           if ( !CurrentThread->ApcState.KernelApcPending )
           {
             break;
@@ -225,7 +225,7 @@ volatile _KAFFINITY_EX *__fastcall KeForceDetachProcess(volatile _KAFFINITY_EX *
         v21 = v30[0];
         if ( KiIrqlFlags )
         {
-          result = (volatile _KAFFINITY_EX *)KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v30[0]);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v30[0]);
         }
         __writecr8(v21);
       }

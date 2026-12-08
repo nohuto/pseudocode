@@ -710,7 +710,7 @@ LABEL_160:
     }
     if ( ExtendedCommand )
     {
-      NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)SystemArgument2, (__int64)ExtendedCommand);
+      NvmeControllerReclaimExtendedCommand((_SLIST_HEADER *)SystemArgument2, (_IRP *)ExtendedCommand);
     }
     if ( v9 && *(_QWORD *)(SystemArgument2 + 1288) && !**(_DWORD **)(SystemArgument2 + 1288) )
     {

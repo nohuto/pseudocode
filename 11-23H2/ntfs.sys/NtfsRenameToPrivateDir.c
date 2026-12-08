@@ -52,7 +52,7 @@ __int64 __fastcall NtfsRenameToPrivateDir(
   __int64 v11; // r14
   int v12; // r12d
   char v13; // al
-  USHORT v14; // bx
+  __int64 v14; // rbx
   PWCH Buffer; // rbx
   ULONG v16; // eax
   _BYTE *v17; // rbx
@@ -176,10 +176,11 @@ __int64 __fastcall NtfsRenameToPrivateDir(
     v13 = 89;
   }
   BYTE1(Bcb[1]) = v13;
-  v14 = *((_WORD *)&NtfsSystemFilesEx + 8 * *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v10 + 200) + 176LL) + 34LL))
-      + 50;
+  v14 = (unsigned __int16)(*((_WORD *)&NtfsSystemFilesEx
+                           + 8 * *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v10 + 200) + 176LL) + 34LL))
+                         + 50);
   LOWORD(v50) = v14;
-  Destination.Buffer = (PWCH)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), v14, '0ftN');
+  Destination.Buffer = (PWCH)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), (unsigned __int16)v14, '0ftN');
   Source.Buffer = (PWCH)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), 0x30uLL, '0ftN');
   do
   {
@@ -260,7 +261,7 @@ __int64 __fastcall NtfsRenameToPrivateDir(
       NtfsReleaseSharedResources(a1);
       NtfsReleaseExclusiveScbIfOwned(a1, *(_QWORD *)(v10 + 48));
     }
-    v14 = v50;
+    LOWORD(v14) = v50;
   }
   while ( (v20 & 0x20) != 0 );
   if ( (*(_BYTE *)(*(_QWORD *)(a6 + 192) + 65LL) & 3) == 2 )
@@ -452,7 +453,7 @@ LABEL_40:
     {
       NtfsReportDirNotify(
         a1,
-        v43,
+        (PFILE_OBJECT)v43,
         v10,
         (unsigned __int16 *)P,
         v49,

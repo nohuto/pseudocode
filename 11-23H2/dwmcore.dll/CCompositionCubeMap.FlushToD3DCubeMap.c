@@ -118,7 +118,7 @@ LABEL_13:
       (__int64)v9,
       v18,
       0,
-      (int *)(32LL * v8 + *((_QWORD *)this + 11) + 16LL),
+      (_EVENT_DATA_DESCRIPTOR *)(32LL * v8 + *((_QWORD *)this + 11) + 16LL),
       *((_QWORD *)this + 17),
       v8,
       0,

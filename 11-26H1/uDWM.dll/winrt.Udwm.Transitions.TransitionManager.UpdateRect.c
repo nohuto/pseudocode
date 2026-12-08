@@ -12,18 +12,18 @@
 __int64 __fastcall winrt::Udwm::Transitions::TransitionManager::UpdateRect(_QWORD *a1, __int128 *a2)
 {
   __int64 result; // rax
-  __int64 *v4; // [rsp+48h] [rbp+20h] BYREF
+  struct IUnknown v4; // [rsp+48h] [rbp+20h] BYREF
 
   result = (__int64)winrt::Udwm::Transitions::TransitionManager::GetHandler(a1, &v4, 6);
-  if ( v4 )
+  if ( v4.lpVtbl )
   {
     result = winrt::impl::consume_Udwm_Transitions_ITransition<winrt::Udwm::Transitions::ITransition>::UpdateRect(
-               &v4,
+               (__int64 **)&v4,
                a2);
   }
-  if ( v4 )
+  if ( v4.lpVtbl )
   {
-    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)&v4);
+    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v4);
   }
   return result;
 }

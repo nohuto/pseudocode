@@ -14,11 +14,11 @@ void __fastcall NvmeAdapterPowerUpDeviceLastStepWorkItemRoutine(PDEVICE_OBJECT D
 
   DeviceExtension = DeviceObject->DeviceExtension;
   Interval.QuadPart = 0LL;
-  if ( (unsigned int)NvmeAdapterSendPowerToMiniport((__int64)DeviceExtension, Context) == -2147483631 )
+  if ( (unsigned int)NvmeAdapterSendPowerToMiniport((__int64)DeviceExtension, (_IRP *)Context) == -2147483631 )
   {
     Interval.QuadPart = -1000000LL;
     KeDelayExecutionThread(0, 0, &Interval);
-    NvmeAdapterSendPowerToMiniport((__int64)DeviceExtension, Context);
+    NvmeAdapterSendPowerToMiniport((__int64)DeviceExtension, (_IRP *)Context);
   }
-  NvmeAdapterPowerUpDeviceCompletionLastStep((__int64)DeviceExtension, Context);
+  NvmeAdapterPowerUpDeviceCompletionLastStep((__int64)DeviceExtension, (_IRP *)Context);
 }

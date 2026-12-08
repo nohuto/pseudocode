@@ -47,7 +47,7 @@ SystemSettings::ShellMode::ShellModeToggle *__fastcall SystemSettings::ShellMode
     (PWNF_USER_SUBSCRIPTION *)this + 31,
     WNF_TMCN_ISTABLETMODE,
     0,
-    SystemSettings::ShellMode::ShellModeToggleWnfCallback,
+    (PWNF_USER_CALLBACK)SystemSettings::ShellMode::ShellModeToggleWnfCallback,
     this,
     0LL,
     0,

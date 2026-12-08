@@ -121,8 +121,8 @@ LABEL_7:
       else
       {
         InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                          (__int64 *)(a1 + 96),
-                          (_QWORD *)(a1 + 112));
+                          (RTL_SRWLOCK *)(a1 + 96),
+                          (RECT *)(a1 + 112));
         if ( *(_DWORD *)(a1 - 16) == 2 )
         {
           v10 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 256);
@@ -173,7 +173,7 @@ LABEL_14:
             v20);
         }
         v14 = wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-                (__int64 *)(a1 + 192),
+                (HSTRING_HEADER *)(a1 + 192),
                 (__int64 *)(a1 + 184));
         if ( winrt::Windows::Internal::Shell::implementation::TabProxyWindow::IsThumbnailValidSize(
                v15,

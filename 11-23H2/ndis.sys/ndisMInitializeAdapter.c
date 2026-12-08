@@ -314,11 +314,11 @@ __int64 __fastcall ndisMInitializeAdapter(
   v117 = v13 >= 0 || v13 == STATUS_OBJECT_NAME_COLLISION;
   v15 = AttachedDevice < 6u;
   a2->DeviceContext = a5;
-  a2->PacketIndicateHandler = ndisMDummyIndicatePacket;
-  a2->SavedPacketIndicateHandler = ndisMDummyIndicatePacket;
+  a2->PacketIndicateHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMDummyIndicatePacket;
+  a2->SavedPacketIndicateHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMDummyIndicatePacket;
   a2->TopIndicateNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int))ndisMDispatchReceiveNetBufferLists;
   a2->TopIndicateLoopbackNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int))ndisMDispatchReceiveNetBufferLists;
-  a2->EthRxIndicateHandler = (void (__fastcall *)(_X_FILTER *, void *, char *, void *, unsigned int, void *, unsigned int, unsigned int))&EthFilterDprIndicateReceive;
+  a2->EthRxIndicateHandler = (void (__fastcall *)(_X_FILTER *, void *, char *, void *, unsigned int, void *, unsigned int, unsigned int))EthFilterDprIndicateReceive;
   a2->EthRxCompleteHandler = (void (__fastcall *)(_X_FILTER *))EthFilterDprIndicateReceiveComplete;
   a2->SendCompleteHandler = (void (__fastcall *)(void *, _NDIS_PACKET *, int))NdisMSendComplete;
   a2->SendNetBufferListsCompleteHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int))NdisMSendNetBufferListsComplete;
@@ -330,7 +330,7 @@ __int64 __fastcall ndisMInitializeAdapter(
   a2->QueryCompleteHandler = (void (__fastcall *)(void *, int))NdisMQueryInformationComplete;
   a2->SetCompleteHandler = (void (__fastcall *)(void *, int))NdisMSetInformationComplete;
   a2->WanSendCompleteHandler = (void (__fastcall *)(void *, void *, int))ndisMWanSendCompleteInternal;
-  a2->WanRcvHandler = (void (__fastcall *)(int *, void *, void *, unsigned __int8 *, unsigned int))&NdisMWanIndicateReceive;
+  a2->WanRcvHandler = (void (__fastcall *)(int *, void *, void *, unsigned __int8 *, unsigned int))NdisMWanIndicateReceive;
   a2->WanRcvCompleteHandler = (void (__fastcall *)(void *, void *))NdisMWanIndicateReceiveComplete;
   a2->NoFilter.SendNetBufferListsCompleteTracker = (NDIS_NBL_TRACKER_HANDLE__ *)48;
   a2->Next.SendNetBufferListsCompleteTracker = (NDIS_NBL_TRACKER_HANDLE__ *)48;
@@ -354,7 +354,7 @@ __int64 __fastcall ndisMInitializeAdapter(
     ReturnNetBufferListsHandler = DriverHandle->MiniportDriverCharacteristics.ReturnNetBufferListsHandler;
     a2->NoFilter.ReturnNetBufferListsContext = a2->MiniportAdapterContext;
     a2->NoFilter.ReturnNetBufferListsTracker = a2->NblTracker;
-    a2->SynchronousReturnPacketHandler = ndisSynchReturnPacketsForTranslation;
+    a2->SynchronousReturnPacketHandler = (void (__fastcall *)(void *, _NDIS_PACKET *))ndisSynchReturnPacketsForTranslation;
     a2->NoFilter.ReturnNetBufferListsHandler = ReturnNetBufferListsHandler;
     a2->NoFilter.ReturnNetBufferListsObject = &a2->Header;
     a2->SynchronousReturnPacketContext = a2;
@@ -395,7 +395,7 @@ LABEL_334:
     if ( v7->Dpc.DeferredContext )
     {
       a2->SendFlags |= 1u;
-      a2->DeferredSendHandler = ndisMDeferredSendPackets;
+      a2->DeferredSendHandler = (unsigned __int8 (__fastcall *)(_NDIS_MINIPORT_BLOCK *))ndisMDeferredSendPackets;
       DeferredContext = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))v7->Dpc.DeferredContext;
       a2->InfoFlags |= 0x8000000u;
       a2->WSendPacketsHandler = DeferredContext;
@@ -922,7 +922,7 @@ LABEL_55:
           {
             DisableMagicPacketKeyword(a2);
           }
-          NdisInitializeTimer(&a2->MediaDisconnectTimer, ndisMediaDisconnectTimeout, a2);
+          NdisInitializeTimer(&a2->MediaDisconnectTimer, (PNDIS_TIMER_FUNCTION)ndisMediaDisconnectTimeout, a2);
           KeInitializeEvent(&a2->WaitWakeIrpCompleted, NotificationEvent, 1u);
           ndisUpdatePMCurrentCapabilities(a2);
           if ( (a2->PnPFlags & 1) != 0 )
@@ -981,7 +981,7 @@ LABEL_55:
                   if ( !a2->WaitWakeIrp )
                   {
                     a2->PnPFlags = v86 & 0xFFFFFBFF;
-                    DefaultNicSwitch = ndisRequestWaitWake(a2, ndisGenericWaitWakeCallback);
+                    DefaultNicSwitch = ndisRequestWaitWake(a2, (PREQUEST_POWER_COMPLETE)ndisGenericWaitWakeCallback);
                   }
                 }
                 else
@@ -1001,10 +1001,10 @@ LABEL_55:
           KeReleaseSpinLock(&a2->Lock, v45);
           a2->D0CompleteSignalWorkItem.WorkItem.Context = a2;
           a2->D0CompleteSignalWorkItem.WorkItem.Routine = (void (__fastcall *)(_NDIS_WORK_ITEM *, void *))ndisSignalD0CompleteWorkItem;
-          a2->DevicePowerOnWorkItem.Workitem.WorkerRoutine = ndisDevicePowerOn;
+          a2->DevicePowerOnWorkItem.Workitem.WorkerRoutine = (void (__fastcall *)(void *))ndisDevicePowerOn;
           a2->DevicePowerOnWorkItem.Workitem.Parameter = &a2->DevicePowerOnWorkItem;
           a2->DevicePowerOnWorkItem.Workitem.List.Flink = 0LL;
-          a2->DevicePowerDownWorkItem.Workitem.WorkerRoutine = ndisDevicePowerDown;
+          a2->DevicePowerDownWorkItem.Workitem.WorkerRoutine = (void (__fastcall *)(void *))ndisDevicePowerDown;
           a2->DevicePowerDownWorkItem.Workitem.Parameter = &a2->DevicePowerDownWorkItem;
           a2->DevicePowerDownWorkItem.Workitem.List.Flink = 0LL;
           if ( (a2->PMAdvertisedCapabilities.Flags & 6) != 0 )
@@ -1423,7 +1423,7 @@ LABEL_78:
                     a2->EthDB = v138[0];
                     if ( v15 )
                     {
-                      a2->SendPacketsHandler = ndisMSendPackets;
+                      a2->SendPacketsHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMSendPackets;
                       Flags = a2->Flags;
                       if ( (Flags & 0x40000) != 0 )
                       {
@@ -1450,8 +1450,8 @@ LABEL_78:
                     }
                     else
                     {
-                      a2->NextSendPacketsHandler = ndisMSendPacketsToNetBufferLists;
-                      a2->FinalSendPacketsHandler = ndisMSendPacketsToNetBufferLists;
+                      a2->NextSendPacketsHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMSendPacketsToNetBufferLists;
+                      a2->FinalSendPacketsHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMSendPacketsToNetBufferLists;
                     }
 LABEL_96:
                     NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(a2, &NewIrql);

@@ -20,7 +20,7 @@ CDxHandleBitmapRealization **__fastcall std::vector<wil::com_ptr_t<IDXGIResource
         __int64 *a3)
 {
   CDxHandleBitmapRealization **v3; // rbp
-  __int64 v6; // rax
+  signed __int64 v6; // rax
   __int64 v8; // r15
   __int64 v9; // r12
   SIZE_T size_of; // rax
@@ -44,7 +44,7 @@ CDxHandleBitmapRealization **__fastcall std::vector<wil::com_ptr_t<IDXGIResource
   v12 = &v11[a2 - v3];
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     v12,
-    *a3);
+    (struct ID3D11Texture2D *)*a3);
   v13 = a1[1];
   v14 = v11;
   v15 = *a1;

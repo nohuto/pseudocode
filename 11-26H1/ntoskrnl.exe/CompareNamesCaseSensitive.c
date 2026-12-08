@@ -9,19 +9,19 @@
  *     RtlpIsUtf8Process
  */
 
-__int64 __fastcall CompareNamesCaseSensitive(unsigned __int16 *a1, __int64 a2)
+__int64 __fastcall CompareNamesCaseSensitive(PPREFIX_TABLE_ENTRY a1, PSTRING a2)
 {
   _QWORD *CurrentServerSiloGlobals; // rax
   __int64 v5; // r12
   bool v6; // r15
-  __int64 v7; // rbx
-  unsigned __int16 v8; // di
+  __int64 NodeTypeCode; // rbx
+  unsigned __int16 Length; // di
   unsigned __int16 v10; // bp
   unsigned int v11; // eax
   unsigned int v12; // r9d
-  __int64 v13; // rsi
+  _PREFIX_TABLE_ENTRY *NextPrefixTree; // rsi
   unsigned __int8 v14; // r8
-  __int64 v15; // rbp
+  char *Buffer; // rbp
   unsigned __int8 v16; // dl
   unsigned __int8 v17; // al
   char v18; // r11
@@ -41,50 +41,51 @@ __int64 __fastcall CompareNamesCaseSensitive(unsigned __int16 *a1, __int64 a2)
     v5 = CurrentServerSiloGlobals[147];
     v6 = *((_WORD *)CurrentServerSiloGlobals + 522) != 0;
   }
-  v7 = *a1;
-  v8 = *(_WORD *)a2;
-  if ( (_WORD)v7 == 1 && **((_BYTE **)a1 + 1) == 92 )
+  NodeTypeCode = (unsigned __int16)a1->NodeTypeCode;
+  Length = a2->Length;
+  if ( (_WORD)NodeTypeCode == 1 && a1->NextPrefixTree->NodeTypeCode == 92 )
   {
-    if ( v8 > 1u )
+    if ( Length > 1u )
     {
-      if ( **(_BYTE **)(a2 + 8) == 92 )
+      if ( *a2->Buffer == 92 )
       {
         return 1LL;
       }
       goto LABEL_10;
     }
   }
-  else if ( (unsigned __int16)v7 < v8 )
+  else if ( (unsigned __int16)NodeTypeCode < Length )
   {
 LABEL_10:
-    v10 = *a1;
+    v10 = a1->NodeTypeCode;
     goto LABEL_12;
   }
-  v10 = *(_WORD *)a2;
+  v10 = a2->Length;
 LABEL_12:
-  v11 = RtlCompareMemory(*((const void **)a1 + 1), *(const void **)(a2 + 8), v10);
+  v11 = RtlCompareMemory(a1->NextPrefixTree, a2->Buffer, v10);
   v12 = v11;
   if ( v11 < v10 )
   {
-    v13 = *((_QWORD *)a1 + 1);
+    NextPrefixTree = a1->NextPrefixTree;
     v14 = 0;
-    v15 = *(_QWORD *)(a2 + 8);
+    Buffer = a2->Buffer;
     v16 = 0;
-    v17 = *(_BYTE *)(v13 + v11);
-    v18 = *(_BYTE *)(v12 + v15);
+    v17 = *((_BYTE *)&NextPrefixTree->NodeTypeCode + v11);
+    v18 = Buffer[v12];
     if ( v17 != 92 )
     {
       v14 = v17;
     }
     if ( v18 != 92 )
     {
-      v16 = *(_BYTE *)(v12 + v15);
+      v16 = Buffer[v12];
     }
     if ( v6 )
     {
       if ( v17 == 92 )
       {
-        for ( i = 0; i < v12; i += (*(_WORD *)(v5 + 2LL * *(unsigned __int8 *)(i + v13)) != 0) + 1 )
+        for ( i = 0; i < v12; i += (*(_WORD *)(v5 + 2LL * *((unsigned __int8 *)&NextPrefixTree->NodeTypeCode + i)) != 0)
+                                 + 1 )
         {
           ;
         }
@@ -95,7 +96,7 @@ LABEL_12:
       }
       if ( v18 == 92 )
       {
-        for ( j = 0; j < v12; j += (*(_WORD *)(v5 + 2LL * *(unsigned __int8 *)(j + v15)) != 0) + 1 )
+        for ( j = 0; j < v12; j += (*(_WORD *)(v5 + 2LL * (unsigned __int8)Buffer[j]) != 0) + 1 )
         {
           ;
         }
@@ -114,12 +115,12 @@ LABEL_12:
       return 3LL;
     }
   }
-  if ( v8 <= (unsigned __int16)v7 )
+  if ( Length <= (unsigned __int16)NodeTypeCode )
   {
-    return (unsigned int)(v8 < (unsigned __int16)v7) + 2;
+    return (unsigned int)(Length < (unsigned __int16)NodeTypeCode) + 2;
   }
   else
   {
-    return *(_BYTE *)(v7 + *(_QWORD *)(a2 + 8)) == 92;
+    return a2->Buffer[NodeTypeCode] == 92;
   }
 }

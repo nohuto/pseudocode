@@ -39,7 +39,7 @@ PVOID __fastcall MiAllocatePagesForMdl(
         void *a10)
 {
   LARGE_INTEGER PerformanceCounter; // r15
-  int v15; // r12d
+  signed int v15; // r12d
   __int64 v16; // r12
   _DWORD *v17; // r13
   unsigned int v18; // eax
@@ -137,7 +137,7 @@ LABEL_19:
         {
           MiInitializeMdlBatchPages((__int64)v28);
         }
-        if ( (BYTE4(PerfGlobalGroupMask) & 1) != 0 )
+        if ( (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 )
         {
           MiLogMdlRangeEvent(a9, (_QWORD *)v23 + 6, 0x278u, (unsigned __int64)*((unsigned int *)v23 + 10) >> 12, v30);
         }

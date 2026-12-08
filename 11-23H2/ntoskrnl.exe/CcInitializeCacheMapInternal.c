@@ -40,11 +40,11 @@
  */
 
 void __fastcall CcInitializeCacheMapInternal(
-        __int64 a1,
+        PFILE_OBJECT a1,
         __m128i *a2,
         char a3,
         _WORD *a4,
-        _WORD *a5,
+        PCACHE_MANAGER_CALLBACKS_EX a5,
         __int64 a6,
         int a7)
 {
@@ -63,10 +63,10 @@ void __fastcall CcInitializeCacheMapInternal(
   char *v21; // rcx
   __int64 v22; // rax
   __int64 v23; // rax
-  _WORD *v24; // rdx
+  PCACHE_MANAGER_CALLBACKS_EX v24; // rdx
   int v25; // eax
   unsigned int v26; // eax
-  __int64 v27; // rax
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
   unsigned __int64 v28; // rbx
   unsigned __int8 v29; // cl
   struct _KPRCB *v30; // r10
@@ -81,11 +81,11 @@ void __fastcall CcInitializeCacheMapInternal(
   __int64 *v39; // rcx
   __int64 v40; // rax
   __int64 **v41; // rdx
-  __int64 v42; // r15
+  PFILE_OBJECT v42; // r15
   char *v43; // rsi
-  __int64 v44; // rcx
+  __int64 SharedCacheMap; // rcx
   _BYTE *v45; // rbx
-  __int64 v46; // r9
+  PFILE_OBJECT v46; // r9
   _QWORD *FileObjectExtension; // rcx
   int v48; // eax
   unsigned __int64 v49; // rbx
@@ -112,7 +112,7 @@ void __fastcall CcInitializeCacheMapInternal(
   struct _KPRCB *v70; // r10
   _DWORD *v71; // r9
   int v72; // eax
-  __int64 v73; // rax
+  _BYTE *FsContext; // rax
   unsigned __int64 v74; // rbx
   unsigned __int8 v75; // al
   struct _KPRCB *v76; // r10
@@ -258,7 +258,7 @@ void __fastcall CcInitializeCacheMapInternal(
 LABEL_307:
     RtlRaiseStatus(STATUS_INVALID_PARAMETER);
   }
-  if ( a5 && (*a5 != 1 || a5[1] != 40) )
+  if ( a5 && (a5->Version != 1 || a5->Size != 40) )
   {
     goto LABEL_307;
   }
@@ -275,7 +275,7 @@ LABEL_5:
   v183.m128i_i32[0] = v16;
   v184 = v14;
   v181 = v17;
-  if ( *(_BYTE *)(a1 + 75) )
+  if ( a1->WriteAccess )
   {
     v183.m128i_i64[0] += 0xFFFFFLL;
     v18 = (v16 + 0xFFFFF) & 0xFFF00000;
@@ -286,7 +286,7 @@ LABEL_5:
     v18 = (v16 + 0x3FFFF) & 0xFFFC0000;
   }
   v183.m128i_i32[0] = v18;
-  if ( *(_QWORD *)(*(_QWORD *)(a1 + 40) + 8LL) )
+  if ( a1->SectionObjectPointer->SharedCacheMap )
   {
     goto LABEL_37;
   }
@@ -310,7 +310,7 @@ LABEL_5:
     {
       v10 |= 1u;
     }
-    v20 = MmCreateCacheManagerSection(&v180, v183.m128i_i64[0], v10, a1);
+    v20 = MmCreateCacheManagerSection(&v180, v183.m128i_i64[0], v10, (__int64)a1);
     PrivateVolumeCacheMap = v20;
     if ( v20 == STATUS_CROSS_PARTITION_VIOLATION )
     {
@@ -319,7 +319,7 @@ LABEL_5:
       {
         PrivateVolumeCacheMap = STATUS_CC_NEEDS_CALLBACK_SECTION_DRAIN;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -355,7 +355,8 @@ LABEL_5:
     }
     ObDeleteCapturedInsertInfo((__int64)v180);
     v175 = CcGetPartitionWithCreate(*(_QWORD *)(*(_QWORD *)(qword_140C67488
-                                                          + 8LL * (*(_WORD *)(**(_QWORD **)(a1 + 40) + 60LL) & 0x3FF))
+                                                          + 8LL
+                                                          * (*((_WORD *)a1->SectionObjectPointer->DataSectionObject + 30) & 0x3FF))
                                               + 200LL));
     v21 = v175;
     if ( !v175 )
@@ -375,7 +376,7 @@ LABEL_5:
     LODWORD(v23) = HIDWORD(Process[1].ActiveProcessors.StaticBitmap[8]);
     *((_QWORD *)PoolWithTag + 67) = v21;
     PoolWithTag[130] = v23;
-    PrivateVolumeCacheMap = CcInitializeVolumeCacheMap((_QWORD *)a1, (__int64 **)PoolWithTag + 64);
+    PrivateVolumeCacheMap = CcInitializeVolumeCacheMap(a1, (__int64 **)PoolWithTag + 64);
     if ( PrivateVolumeCacheMap < 0 )
     {
       goto LABEL_262;
@@ -404,7 +405,7 @@ LABEL_5:
     {
       PoolWithTag[38] |= 4u;
     }
-    if ( (*(_DWORD *)(a1 + 80) & 0x20) != 0 )
+    if ( (a1->Flags & 0x20) != 0 )
     {
       PoolWithTag[38] |= 0x40u;
     }
@@ -412,7 +413,7 @@ LABEL_5:
     {
       PoolWithTag[38] |= 0x200000u;
     }
-    v24 = a4;
+    v24 = (PCACHE_MANAGER_CALLBACKS_EX)a4;
     *((_QWORD *)PoolWithTag + 3) = PoolWithTag + 4;
     *((_QWORD *)PoolWithTag + 2) = PoolWithTag + 4;
     *((_QWORD *)PoolWithTag + 28) = a6;
@@ -432,18 +433,18 @@ LABEL_5:
     *((_QWORD *)PoolWithTag + 29) = PoolWithTag + 58;
 LABEL_37:
     KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
-    if ( *(_QWORD *)(a1 + 48) )
+    if ( a1->PrivateCacheMap )
     {
       break;
     }
-    v27 = *(_QWORD *)(a1 + 40);
-    PoolWithTag = *(_DWORD **)(v27 + 8);
+    SectionObjectPointer = a1->SectionObjectPointer;
+    PoolWithTag = SectionObjectPointer->SharedCacheMap;
     if ( PoolWithTag )
     {
       v43 = (char *)*((_QWORD *)PoolWithTag + 67);
-      v44 = *(_QWORD *)(v27 + 8);
+      SharedCacheMap = (__int64)SectionObjectPointer->SharedCacheMap;
       v175 = v43;
-      v45 = (_BYTE *)CcGetPrivateVolumeCacheMap(v44);
+      v45 = (_BYTE *)CcGetPrivateVolumeCacheMap(SharedCacheMap);
       FileObjectExtension = (_QWORD *)IopGetFileObjectExtension(v46, 8, 0LL);
       if ( FileObjectExtension && *FileObjectExtension != *((_QWORD *)v43 + 1) )
       {
@@ -459,8 +460,8 @@ LABEL_37:
         {
           PrivateVolumeCacheMap = STATUS_CROSS_PARTITION_VIOLATION;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&v177);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&v177);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v49 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -484,7 +485,7 @@ LABEL_37:
       }
       KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)v43 + 96, &v177);
       v42 = a1;
-      if ( (*(_DWORD *)(a1 + 80) & 0x20) == 0 )
+      if ( (a1->Flags & 0x20) == 0 )
       {
         PoolWithTag[38] &= ~0x40u;
       }
@@ -500,7 +501,7 @@ LABEL_37:
       }
       v35 = P;
 LABEL_75:
-      KxReleaseQueuedSpinLock((signed __int64)&v177);
+      KxReleaseQueuedSpinLock(&v177);
       v175 = (char *)*((_QWORD *)PoolWithTag + 67);
       v57 = (KSPIN_LOCK *)(v175 + 768);
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v175 + 96, &v177);
@@ -518,7 +519,7 @@ LABEL_75:
         if ( !v60 )
         {
           ++PoolWithTag[1];
-          KxReleaseQueuedSpinLock((signed __int64)&v177);
+          KxReleaseQueuedSpinLock(&v177);
           v110 = v177.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -554,7 +555,7 @@ LABEL_75:
           v62[1] = v62;
           *v62 = v62;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&v177);
+        KxReleaseQueuedSpinLock(&v177);
         v63 = v177.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -573,7 +574,7 @@ LABEL_75:
           }
         }
         __writecr8(v63);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v68 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -604,16 +605,16 @@ LABEL_75:
             KeBugCheckEx(0x34u, 0x7B8uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
           }
           *((_QWORD *)PoolWithTag + 22) = v180;
-          v73 = *(_QWORD *)(v42 + 24);
+          FsContext = v42->FsContext;
           v180 = 0LL;
-          if ( (*(_BYTE *)(v73 + 6) & 1) == 0 && !*(_QWORD *)(v42 + 32) )
+          if ( (FsContext[6] & 1) == 0 && !v42->FsContext2 )
           {
-            MmDisableModifiedWriteOfSection(*(_QWORD **)(v42 + 40));
+            MmDisableModifiedWriteOfSection(&v42->SectionObjectPointer->DataSectionObject);
             KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
             KeAcquireInStackQueuedSpinLockAtDpcLevel(v57, &v177);
             PoolWithTag[38] |= 0x200u;
-            KxReleaseQueuedSpinLock((signed __int64)&v177);
-            KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+            KxReleaseQueuedSpinLock(&v177);
+            KxReleaseQueuedSpinLock(&LockHandle);
             v74 = LockHandle.OldIrql;
             if ( (_DWORD)KiIrqlFlags )
             {
@@ -641,8 +642,8 @@ LABEL_75:
               KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
               KeAcquireInStackQueuedSpinLockAtDpcLevel(v57, &v177);
               PoolWithTag[38] |= 0x40000000u;
-              KxReleaseQueuedSpinLock((signed __int64)&v177);
-              KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+              KxReleaseQueuedSpinLock(&v177);
+              KxReleaseQueuedSpinLock(&LockHandle);
               v79 = LockHandle.OldIrql;
               if ( (_DWORD)KiIrqlFlags )
               {
@@ -670,9 +671,9 @@ LABEL_75:
             {
               KeSetEvent(v84, 0, 0);
             }
-            KxReleaseQueuedSpinLock((signed __int64)&v177);
+            KxReleaseQueuedSpinLock(&v177);
 LABEL_168:
-            KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+            KxReleaseQueuedSpinLock(&LockHandle);
             v115 = LockHandle.OldIrql;
             if ( (_DWORD)KiIrqlFlags )
             {
@@ -750,7 +751,7 @@ LABEL_295:
           }
           return;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&v177);
+        KxReleaseQueuedSpinLock(&v177);
         v135 = v177.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -769,7 +770,7 @@ LABEL_295:
           }
         }
         __writecr8(v135);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v140 = LockHandle.OldIrql;
         if ( !(_DWORD)KiIrqlFlags
           || (v141 = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & 1) == 0)
@@ -798,7 +799,7 @@ LABEL_292:
         *((_QWORD *)PoolWithTag + 23) = v85;
         if ( !v85 )
         {
-          KxReleaseQueuedSpinLock((signed __int64)&v177);
+          KxReleaseQueuedSpinLock(&v177);
           v86 = v177.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -817,7 +818,7 @@ LABEL_292:
             }
           }
           __writecr8(v86);
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           OldIrql = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -881,7 +882,7 @@ LABEL_267:
 LABEL_277:
             if ( v160 )
             {
-              KxReleaseQueuedSpinLock((signed __int64)&v177);
+              KxReleaseQueuedSpinLock(&v177);
               v164 = v177.OldIrql;
               if ( (_DWORD)KiIrqlFlags )
               {
@@ -905,7 +906,7 @@ LABEL_277:
             {
               goto LABEL_295;
             }
-            KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+            KxReleaseQueuedSpinLock(&LockHandle);
             v140 = LockHandle.OldIrql;
             if ( !(_DWORD)KiIrqlFlags )
             {
@@ -932,7 +933,7 @@ LABEL_266:
         *v96 = v96;
       }
       ++PoolWithTag[1];
-      KxReleaseQueuedSpinLock((signed __int64)&v177);
+      KxReleaseQueuedSpinLock(&v177);
       v97 = v177.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -951,7 +952,7 @@ LABEL_266:
         }
       }
       __writecr8(v97);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v102 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -994,7 +995,7 @@ LABEL_181:
               v121 = 1;
               KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
               KeAcquireInStackQueuedSpinLock(v57, &v177);
-              if ( *(_QWORD *)(a1 + 48) )
+              if ( a1->PrivateCacheMap )
               {
                 v148 = PoolWithTag[1];
                 if ( v148 <= 1 )
@@ -1014,7 +1015,7 @@ LABEL_181:
               {
                 break;
               }
-              KxReleaseQueuedSpinLock((signed __int64)&v177);
+              KxReleaseQueuedSpinLock(&v177);
               v122 = v177.OldIrql;
               if ( (_DWORD)KiIrqlFlags )
               {
@@ -1033,7 +1034,7 @@ LABEL_181:
                 }
               }
               __writecr8(v122);
-              KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+              KxReleaseQueuedSpinLock(&LockHandle);
               v127 = LockHandle.OldIrql;
               if ( (_DWORD)KiIrqlFlags )
               {
@@ -1154,11 +1155,11 @@ LABEL_230:
       }
       v42 = a1;
       v179 = 1;
-      *(_QWORD *)(*(_QWORD *)(a1 + 40) + 8LL) = v11;
-      ObfReferenceObjectWithTag((PVOID)a1, 'tlfD');
+      a1->SectionObjectPointer->SharedCacheMap = v11;
+      ObfReferenceObjectWithTag(a1, 'tlfD');
       goto LABEL_75;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v28 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -1179,7 +1180,7 @@ LABEL_230:
     __writecr8(v28);
     v17 = v181;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v149 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

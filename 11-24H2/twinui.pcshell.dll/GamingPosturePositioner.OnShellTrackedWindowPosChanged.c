@@ -194,7 +194,7 @@ void __fastcall GamingPosturePositioner::OnShellTrackedWindowPosChanged(
       std::_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>::~_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>((wil::ActivityThreadWatcher *)v34);
       return;
     }
-    GamingPosturePositioner::GetRootSwitchableView((__int64)v21, (__int64 *)&v32, (__int64)a3);
+    GamingPosturePositioner::GetRootSwitchableView((__int64)v21, (__int64 *)&v32, (struct IUnknown *)a3);
     v23 = (struct IUnknown *)*((_QWORD *)this + 25);
     if ( v23 && !(unsigned int)SHIsSameObject(v32, v23) )
     {

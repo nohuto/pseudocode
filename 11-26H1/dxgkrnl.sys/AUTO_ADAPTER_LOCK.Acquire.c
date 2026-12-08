@@ -14,7 +14,7 @@ __int64 __fastcall AUTO_ADAPTER_LOCK::Acquire(AUTO_ADAPTER_LOCK *this)
   {
     return 0LL;
   }
-  result = DpiAcquireCoreSyncAccessSafe(*(_QWORD *)this, *((_BYTE *)this + 8));
+  result = DpiAcquireCoreSyncAccessSafe(*(PDEVICE_OBJECT *)this, *((_BYTE *)this + 8));
   if ( (int)result >= 0 )
   {
     *((_BYTE *)this + 9) = 1;

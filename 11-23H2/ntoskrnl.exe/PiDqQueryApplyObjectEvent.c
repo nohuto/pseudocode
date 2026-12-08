@@ -72,7 +72,7 @@ char __fastcall PiDqQueryApplyObjectEvent(__int64 a1, __int64 a2)
   const wchar_t *v53; // rdi
   __int64 v54; // rdx
   int AddObjectToResultSet; // [rsp+34h] [rbp-1Ch]
-  __int64 *v57; // [rsp+40h] [rbp-10h]
+  __int64 v57; // [rsp+40h] [rbp-10h]
   __int64 *v58; // [rsp+48h] [rbp-8h] BYREF
   __int64 v59; // [rsp+98h] [rbp+48h] BYREF
   BOOLEAN v60; // [rsp+A0h] [rbp+50h] BYREF
@@ -87,7 +87,7 @@ char __fastcall PiDqQueryApplyObjectEvent(__int64 a1, __int64 a2)
   v7 = 0;
   v60 = 0;
   v8 = 0;
-  v57 = (__int64 *)(a2 + 8);
+  v57 = a2 + 8;
   v9 = 0;
   if ( (v2 & 1) != 0 )
   {
@@ -101,7 +101,7 @@ char __fastcall PiDqQueryApplyObjectEvent(__int64 a1, __int64 a2)
   }
   else
   {
-    v57 = (__int64 *)(a2 + 8);
+    v57 = a2 + 8;
   }
   LODWORD(v10) = *(_DWORD *)(a2 + 4);
   if ( (v10 & 1) != 0 && !v7 || (v10 & 2) != 0 || (v10 & 8) == 0 && !*(_DWORD *)(a2 + 76) )
@@ -221,7 +221,10 @@ LABEL_50:
       v10 = *(_QWORD *)(a1 + 24);
       if ( *(_QWORD *)(v10 + 88) )
       {
-        LODWORD(v10) = PiDqQueryEvaluateFilter(a1, *(_QWORD *)(*v4 + 16), (bool *)&v59);
+        LODWORD(v10) = PiDqQueryEvaluateFilter(
+                         (struct _SECURITY_SUBJECT_CONTEXT *)a1,
+                         *(_QWORD *)(*v4 + 16),
+                         (bool *)&v59);
         AddObjectToResultSet = v10;
         if ( (_DWORD)v10 == -1073741772 )
         {
@@ -569,7 +572,7 @@ LABEL_18:
   }
   if ( v8 || v9 )
   {
-    v4 = v57;
+    v4 = (__int64 *)v57;
     v3 = (unsigned __int64 *)(a1 + 64);
     goto LABEL_42;
   }

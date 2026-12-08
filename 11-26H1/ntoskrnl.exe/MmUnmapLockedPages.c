@@ -92,7 +92,7 @@ void __stdcall MmUnmapLockedPages(PVOID BaseAddress, PMDL MemoryDescriptorList)
   v3 = 0;
   if ( (MemoryDescriptorList->MdlFlags & 0x200) != 0 )
   {
-    v3 = MiRetardMdl((__int64)MemoryDescriptorList);
+    v3 = MiRetardMdl(MemoryDescriptorList);
   }
   ByteOffset = MemoryDescriptorList->ByteOffset;
   StartVa = (char *)MemoryDescriptorList->StartVa;

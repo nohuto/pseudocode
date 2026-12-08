@@ -19,14 +19,14 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<PublicShellFeedbac
   void *v2; // rax
   int CanCastTo; // ebx
   PublicShellFeedbackBroker *v4; // rsi
-  _DWORD *v5; // rcx
-  _DWORD *v6; // rcx
-  _DWORD *v7; // rcx
+  struct _GUID *v5; // rcx
+  struct _GUID *v6; // rcx
+  struct _GUID *v7; // rcx
   PublicShellFeedbackBroker *v8; // r8
   volatile int *v9; // rdx
-  _DWORD *v10; // rcx
+  struct _GUID *v10; // rcx
   PublicShellFeedbackBroker *v11; // r8
-  _DWORD *v12; // rcx
+  struct _GUID *v12; // rcx
   PublicShellFeedbackBroker *v13; // r8
   _DWORD *v14; // r9
   void *v16; // [rsp+30h] [rbp+8h] BYREF

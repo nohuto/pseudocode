@@ -91,7 +91,7 @@ __int64 __fastcall KeSetSystemServiceCallback(_BYTE *a1, char a2, __int64 a3, __
               (volatile signed __int64 *)&KiSystemServiceTraceCallbackLock,
               0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&KiSystemServiceTraceCallbackLock);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&KiSystemServiceTraceCallbackLock);
       }
       KeAbPostRelease((ULONG_PTR)&KiSystemServiceTraceCallbackLock);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

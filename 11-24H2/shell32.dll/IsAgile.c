@@ -37,7 +37,7 @@ bool __fastcall IsAgile(struct IUnknown *a1)
     {
       v3 = (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>>
          ? Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithGITSite,IServiceProvider,ITelemetryCorrelationVector,Microsoft::WRL::FtmBase>>(
-             (__int64)a1,
+             a1,
              &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
              (__int64 *)&v7)
          : ((__int64 (__fastcall *)(struct IUnknown *, GUID *, Microsoft::WRL::Details **))QueryInterface)(

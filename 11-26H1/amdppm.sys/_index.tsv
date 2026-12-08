@@ -24,7 +24,7 @@ ReadGenAddrMaybeHiddenEx	0x2120	.text	ReadGenAddrMaybeHiddenEx.c	ac6adfdcf4f07b8
 ReadGenAddrEx	0x2148	.text	ReadGenAddrEx.c	ed051b74c8e0a493
 ReadGenAddr	0x21A0	.text	ReadGenAddr.c	6ef1e57d2aec7544
 ReadIoMemRaw	0x2200	.text	ReadIoMemRaw.c	db49916e674c43a6
-SetPerformanceBoostMode	0x2270	.text	SetPerformanceBoostMode.c	f41f53656ff0efdd
+SetPerformanceBoostMode	0x2270	.text	SetPerformanceBoostMode.c	8765b78cab93c5fb
 InvokePTStateChange	0x2300	.text	InvokePTStateChange.c	f4fca857842a14ca
 ProcLibGetProcessorNumber	0x2340	.text	ProcLibGetProcessorNumber.c	4bbe8eb4891f87be
 WriteIoMemRaw	0x2360	.text	WriteIoMemRaw.c	a11c0863fcb8c9ef
@@ -60,7 +60,7 @@ WPP_RECORDER_SF_	0x3880	.text	WPP_RECORDER_SF_.c	7c05a651a7ae21bd
 ReadGenAddrHiddenEx	0x395C	.text	ReadGenAddrHiddenEx.c	5b2d7f1d38ddd6a2
 WriteGenAddrHiddenEx	0x3990	.text	WriteGenAddrHiddenEx.c	fbe6aa27347e928b
 WriteGenAddrHidden	0x39C4	.text	WriteGenAddrHidden.c	d38899a4e1c168a9
-WriteIoMemRawHidden	0x3A60	.text	WriteIoMemRawHidden.c	35fc01dfae43a6c6
+WriteIoMemRawHidden	0x3A60	.text	WriteIoMemRawHidden.c	4b7fe1865eb3bd31
 ReadGenAddrHidden	0x3AF0	.text	ReadGenAddrHidden.c	2eec3a678b9d6ca9
 WriteGenAddr	0x3B54	.text	WriteGenAddr.c	6d2c2b3696baf651
 __report_gsfailure	0x3BD0	.text	__report_gsfailure.c	d324f0a31ebf51b5
@@ -91,11 +91,11 @@ Feature_QosHysteresisExperiment__private_IsEnabledDeviceUsageNoInline	0x4878	.te
 Feature_QosHysteresisExperiment__private_IsEnabledFallback	0x48B4	.text	Feature_QosHysteresisExperiment__private_IsEnabledFallback.c	0ae24a6383caa7bb
 IsFastCppcSupported	0x48D0	.text	IsFastCppcSupported.c	c0ec21e3a5400795
 IsTargettedCpuForQosExperiment_AMD	0x494C	.text	IsTargettedCpuForQosExperiment_AMD.c	ebaafbd1801b7ce1
-PerfControlCppcRequestMsrHidden	0x49B0	.text	PerfControlCppcRequestMsrHidden.c	5c6a1840719a84bd
-PerfControlCppcRequestMsrHiddenHv	0x4A70	.text	PerfControlCppcRequestMsrHiddenHv.c	d39c795814874034
+PerfControlCppcRequestMsrHidden	0x49B0	.text	PerfControlCppcRequestMsrHidden.c	ed8fc6eb71d58fbe
+PerfControlCppcRequestMsrHiddenHv	0x4A70	.text	PerfControlCppcRequestMsrHiddenHv.c	3027a3f1855c6978
 PerfControlCppcRequestMsrLp	0x4B30	.text	PerfControlCppcRequestMsrLp.c	2ff6a913e0a87d2c
 PerfSelectionCppcRequestMsr	0x4B80	.text	PerfSelectionCppcRequestMsr.c	179b71769cff8142
-SetFFHPStateHidden	0x4C60	.text	SetFFHPStateHidden.c	a9b7c9097a5ae57c
+SetFFHPStateHidden	0x4C60	.text	SetFFHPStateHidden.c	1b98eda9282c0f51
 wil_details_FeatureReporting_ReportVariantUsageToService	0x4CA0	.text	wil_details_FeatureReporting_ReportVariantUsageToService.c	406c8544fecb5a28
 wil_details_FeatureStateCache_ReevaluateCachedVariantState	0x4D34	.text	wil_details_FeatureStateCache_ReevaluateCachedVariantState.c	1dc803367e64a9b3
 wil_details_GetCurrentVariantState	0x4E3C	.text	wil_details_GetCurrentVariantState.c	b5cb58f31dadc521
@@ -112,7 +112,7 @@ GetDevExtByAcpiId	0x54D4	.text	GetDevExtByAcpiId.c	19448a963226b995
 GetDevExtFromLpIndex	0x5500	.text	GetDevExtFromLpIndex.c	664f229f3f865de2
 InitializeSingleEnumerationContext	0x552C	.text	InitializeSingleEnumerationContext.c	2746c696f3f15636
 MapAdddressSpaceForGenAddr	0x5544	.text	MapAdddressSpaceForGenAddr.c	b1ed84811b6fe825
-ReadIoMemRawHidden	0x5588	.text	ReadIoMemRawHidden.c	710404fbb82b3430
+ReadIoMemRawHidden	0x5588	.text	ReadIoMemRawHidden.c	3539145aa0e148f0
 ProcLibTracePccCapChange	0x561C	.text	ProcLibTracePccCapChange.c	3c0b38dab9a421bd
 ProcLibTraceRegisterGroupEvents	0x5654	.text	ProcLibTraceRegisterGroupEvents.c	0f2875372940247d
 ProcLibTraceRegisterParameterEvents	0x58D4	.text	ProcLibTraceRegisterParameterEvents.c	4e7f580b06553583
@@ -259,7 +259,7 @@ PepPerfStateTargetHandler	0xD510	.text	PepPerfStateTargetHandler.c	0f5ecbc1ba0b4
 PepPerformanceFromPercentage	0xD628	.text	PepPerformanceFromPercentage.c	5e4ea6dcbd88a2a0
 PepSetTimeWindow	0xD690	.text	PepSetTimeWindow.c	2677c28ecbaaa785
 PepUpdatePerformanceConstraint	0xD69C	.text	PepUpdatePerformanceConstraint.c	5573d1f88b481da5
-PepDevicePowerControlCallback	0xD750	.text	PepDevicePowerControlCallback.c	8706ee4aac4862ee
+PepDevicePowerControlCallback	0xD750	.text	PepDevicePowerControlCallback.c	0222e3e7e5594585
 PepParkPreference	0xD960	.text	PepParkPreference.c	6d17aee3b1627972
 GetHvProcessorInfo	0xDC04	.text	GetHvProcessorInfo.c	44bce977f6e79e0c
 InitializeHvPhysicalCores	0xDC40	.text	InitializeHvPhysicalCores.c	956ee59994a9c8a2
@@ -318,7 +318,7 @@ AmdPctGetPlatformCtrInfo	0x24B60	PAGE	AmdPctGetPlatformCtrInfo.c	40aba67ec2f9842
 AmdPctProbePlatformCtr	0x24BA8	PAGE	AmdPctProbePlatformCtr.c	416d2a2f20a50ee6
 GetCppcPerfFeedbackHandler	0x24C50	PAGE	GetCppcPerfFeedbackHandler.c	eec46d9cde7ab9f2
 GetCppcRequestMsrPerfControlHandler	0x24CC0	PAGE	GetCppcRequestMsrPerfControlHandler.c	141777a3063279ce
-InitDriver	0x24F88	PAGE	InitDriver.c	f788a444065ba78e
+InitDriver	0x24F88	PAGE	InitDriver.c	d41c9c322900a215
 IsACountMCountSupported	0x25298	PAGE	IsACountMCountSupported.c	ebabd121c80d39d0
 ValidatePStateCapability	0x25310	PAGE	ValidatePStateCapability.c	3119dbd25e9aa724
 GetRegistryDwordValue	0x253B4	PAGE	GetRegistryDwordValue.c	f4f8086090040600
@@ -335,7 +335,7 @@ ProcLibTracePccErrata	0x25E84	PAGE	ProcLibTracePccErrata.c	cdc8ffbc1ef79986
 ProcLibTracePepPerfDomain	0x25EB0	PAGE	ProcLibTracePepPerfDomain.c	ca35298cbbf08583
 ProcLibTracePerfConstraintChange	0x25FE0	PAGE	ProcLibTracePerfConstraintChange.c	c4c1f79742265824
 ProcLibTracePerfStatesErrata	0x260C8	PAGE	ProcLibTracePerfStatesErrata.c	a5f6b866eae2be22
-ProcLibTraceQueryWpsCapabilities	0x260F4	PAGE	ProcLibTraceQueryWpsCapabilities.c	222e8c5c2b239907
+ProcLibTraceQueryWpsCapabilities	0x260F4	PAGE	ProcLibTraceQueryWpsCapabilities.c	8446f5713981d1fc
 ProcLibTraceThrottleStatesErrata	0x261B8	PAGE	ProcLibTraceThrottleStatesErrata.c	1453e6c4a078667c
 TraceLoggingRegisterEx_EtwRegister_EtwSetInformation	0x261E4	PAGE	TraceLoggingRegisterEx_EtwRegister_EtwSetInformation.c	575e02514c88341e
 EvtDevicePrepareHardware	0x262A0	PAGE	EvtDevicePrepareHardware.c	166d3d03de8d82ef
@@ -523,7 +523,7 @@ HwDebugSetKeyNotification	0x3BB54	PAGE	HwDebugSetKeyNotification.c	9df1b7b3ff910
 EmiInit	0x3BC90	PAGE	EmiInit.c	f3a8a342fabc0843
 PepAllocateRegisterWpsInterface	0x3BD54	PAGE	PepAllocateRegisterWpsInterface.c	00dacff9457ae24d
 PepNotifyQueryWpsCapabilities	0x3BEB0	PAGE	PepNotifyQueryWpsCapabilities.c	28eb762e1519cc29
-PepQueryUpdateWpsTable	0x3BF9C	PAGE	PepQueryUpdateWpsTable.c	f1036f4116d35eaa
+PepQueryUpdateWpsTable	0x3BF9C	PAGE	PepQueryUpdateWpsTable.c	9f5942ccfa1fdeaa
 PepQueryWpsTable	0x3C08C	PAGE	PepQueryWpsTable.c	2c5c3cf093d120aa
 PepRegisterWpsUpdateInterface	0x3C1B0	PAGE	PepRegisterWpsUpdateInterface.c	5b4202b52197f10c
 PepWpsUpdateWorker	0x3C260	PAGE	PepWpsUpdateWorker.c	f3b44a336cc4c461

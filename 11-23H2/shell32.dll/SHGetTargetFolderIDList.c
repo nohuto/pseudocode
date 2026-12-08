@@ -51,7 +51,9 @@ LABEL_13:
     return v7;
   }
   v13 = 0LL;
-  v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v13, &v16);
+  v8 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                     (__int64)&v13,
+                     (struct _GUID *)&v16);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v8);
   v9 = SHCreateItemFromIDList((LPCITEMIDLIST)pidl, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)v8);
   v7 = v9;

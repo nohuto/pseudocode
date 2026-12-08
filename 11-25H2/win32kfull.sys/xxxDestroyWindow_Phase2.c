@@ -23,7 +23,7 @@ void __fastcall xxxDestroyWindow_Phase2(struct tagWND *a1, struct tagTHREADINFO 
 {
   int v3; // esi
   char v6; // r15
-  unsigned int v7; // r13d
+  int v7; // r13d
   __int64 v8; // rax
   unsigned __int8 v9; // r14
   struct tagWND *v10; // rcx
@@ -109,7 +109,7 @@ LABEL_12:
               xxxEnableWindow(v11, 1);
             }
           }
-          v16 = xxxActivateWindowWithOptions(v11, (unsigned int)v9 + 2, v7, 1LL, 0);
+          v16 = xxxActivateWindowWithOptions(v11, v9 + 2, v7, 1, 0);
           if ( v9 )
           {
             Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(BugCheckParameter3, (__int64)a2);

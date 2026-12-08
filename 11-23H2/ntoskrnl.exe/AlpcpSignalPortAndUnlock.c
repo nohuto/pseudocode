@@ -15,9 +15,9 @@
 signed __int32 __fastcall AlpcpSignalPortAndUnlock(__int64 a1)
 {
   ULONG_PTR v3; // rdi
-  __int64 v4; // rcx
+  _KSEMAPHORE *v4; // rcx
   _QWORD **v5; // rdi
-  volatile signed __int64 *v6; // rsi
+  _EX_RUNDOWN_REF *v6; // rsi
   _QWORD *v7; // rax
   _QWORD *v8; // rdi
   __int64 v9; // rdx
@@ -35,13 +35,13 @@ signed __int32 __fastcall AlpcpSignalPortAndUnlock(__int64 a1)
       ExfReleasePushLockShared((signed __int64 *)(a1 + 352));
     }
     KeAbPostRelease(v3);
-    v4 = *(_QWORD *)(a1 + 248);
+    v4 = *(_KSEMAPHORE **)(a1 + 248);
     return KeReleaseSemaphoreEx(v4, 1, 1);
   }
   v5 = (_QWORD **)(a1 + 232);
   if ( *v5 != v5 )
   {
-    v6 = (volatile signed __int64 *)(a1 + 224);
+    v6 = (_EX_RUNDOWN_REF *)(a1 + 224);
     ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 224), 0);
     v7 = *v5;
     if ( *v5 == v5 )
@@ -61,7 +61,7 @@ signed __int32 __fastcall AlpcpSignalPortAndUnlock(__int64 a1)
       *(_QWORD *)(v9 + 8) = v10;
       *v7 = 0LL;
     }
-    if ( (_InterlockedExchangeAdd64(v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v6, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v6);
     }
@@ -73,7 +73,7 @@ signed __int32 __fastcall AlpcpSignalPortAndUnlock(__int64 a1)
         ExfReleasePushLockShared((signed __int64 *)(a1 + 352));
       }
       KeAbPostRelease(a1 + 352);
-      v4 = (__int64)(v8 + 155);
+      v4 = (_KSEMAPHORE *)(v8 + 155);
       return KeReleaseSemaphoreEx(v4, 1, 1);
     }
   }

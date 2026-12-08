@@ -65,7 +65,7 @@ __int64 __fastcall MiCreateHardwareEnclave(__int64 a1, __int64 a2, unsigned __in
   }
   if ( !a3 || (v13 = MiReserveEnclavePages(a2, VmPartition, (a3 >> 12) + ((a3 & 0xFFF) != 0)), v13 >= 0) )
   {
-    IdealNodeNumberThread = KeGetIdealNodeNumberThread((__int64)KeGetCurrentThread());
+    IdealNodeNumberThread = KeGetIdealNodeNumberThread(KeGetCurrentThread());
     EnclavePages = MiAllocateEnclavePages(VmPartition, IdealNodeNumberThread, 0, 1LL);
     v16 = EnclavePages;
     if ( !EnclavePages )
@@ -143,7 +143,7 @@ LABEL_13:
       qword_140C69978 = (__int64)v28;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C69980, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C69980);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&qword_140C69980);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140C69980);
       v21 = CurrentThread->SpecialApcDisable++ == -1;

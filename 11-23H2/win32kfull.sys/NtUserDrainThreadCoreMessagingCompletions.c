@@ -63,7 +63,7 @@ LOGICAL NtUserDrainThreadCoreMessagingCompletions(void)
       while ( 1 )
       {
         v13 = ZwRemoveIoCompletionEx(v11[184], &IoCompletionInformation, 1u, &NumEntriesRemoved, &Timeout, 0);
-        v14 = xxxHandleQueueCompletion((__int64)v11, v13, (__int64)&IoCompletionInformation, 0);
+        v14 = xxxHandleQueueCompletion((__int64)v11, v13, &IoCompletionInformation, 0);
         if ( v14 != 3 )
         {
           break;

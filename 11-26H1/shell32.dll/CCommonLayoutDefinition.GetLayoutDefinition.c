@@ -86,7 +86,7 @@ __int64 __fastcall CCommonLayoutDefinition::GetLayoutDefinition(CCommonLayoutDef
       v19 = (CStreamWithLayoutType *)CStreamWithLayoutType::CStreamWithLayoutType(
                                        (__int64)v18,
                                        *((_DWORD *)this + 5),
-                                       (__int64)v16);
+                                       v16);
       v20 = v19;
       if ( v19 )
       {

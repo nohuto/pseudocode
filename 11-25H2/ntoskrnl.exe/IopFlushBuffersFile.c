@@ -143,7 +143,7 @@ LABEL_32:
       }
       if ( !Object )
       {
-        IopResetEvent((__int64)v9);
+        IopResetEvent(v9);
       }
 LABEL_23:
       RelatedDeviceObject = IoGetRelatedDeviceObject(v9);

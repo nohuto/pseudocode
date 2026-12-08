@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   unsigned int v6; // edx
   __int64 v8; // r10
 
-  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_05088755_ef51_4684_8f7c_b07c8d5d5f39);
+  IsEqualGUID = InlineIsEqualGUID((GUID *)a2, &GUID_05088755_ef51_4684_8f7c_b07c8d5d5f39);
   v6 = 0;
   if ( IsEqualGUID )
   {

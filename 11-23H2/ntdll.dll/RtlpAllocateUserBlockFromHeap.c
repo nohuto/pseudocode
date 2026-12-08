@@ -104,7 +104,7 @@ __int64 __fastcall RtlpAllocateUserBlockFromHeap(_QWORD *HeapHandle, char a2, __
           }
           if ( (LockCount & 2) != 0 )
           {
-            RtlpUnWaitCriticalSectionEx((__int64)v19, LockSemaphore);
+            RtlpUnWaitCriticalSectionEx(v19, LockSemaphore);
           }
           v9 = v33;
         }
@@ -148,7 +148,7 @@ __int64 __fastcall RtlpAllocateUserBlockFromHeap(_QWORD *HeapHandle, char a2, __
           }
           if ( (v15 & 2) != 0 )
           {
-            RtlpUnWaitCriticalSectionEx((__int64)v13, DeferredCriticalSectionEvent);
+            RtlpUnWaitCriticalSectionEx(v13, DeferredCriticalSectionEvent);
           }
         }
         v9 = v33;
@@ -203,7 +203,7 @@ __int64 __fastcall RtlpAllocateUserBlockFromHeap(_QWORD *HeapHandle, char a2, __
         }
         if ( (v26 & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)v25, v27);
+          RtlpUnWaitCriticalSectionEx(v25, v27);
         }
       }
     }

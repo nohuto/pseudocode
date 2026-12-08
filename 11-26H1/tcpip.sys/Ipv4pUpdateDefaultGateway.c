@@ -12,7 +12,7 @@
 
 void __fastcall Ipv4pUpdateDefaultGateway(__int64 a1, __int64 a2, __int64 a3)
 {
-  KSPIN_LOCK v3; // rax
+  __int64 v3; // rax
   __int64 *v4; // rdi
   unsigned int v5; // r14d
   __int64 v8; // r13

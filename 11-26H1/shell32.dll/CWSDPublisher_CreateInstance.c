@@ -45,10 +45,11 @@ __int64 __fastcall CWSDPublisher_CreateInstance(__int64 a1, const IID *a2, void 
   else
   {
     v7 = -2147024882;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 4) != 0 )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 12),
+        WPP_GLOBAL_Control[2].Logger,
         0x1Cu,
         (__int64)&WPP_b28ef2afae7d36d1830ae90a39d67b17_Traceguids,
         -2147024882);

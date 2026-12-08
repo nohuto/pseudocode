@@ -22,11 +22,11 @@ unsigned __int64 __fastcall detail::buffer_impl<unsigned short,100,1,detail::lib
   unsigned __int64 v7; // rbp
   LPVOID v8; // rsi
   __int64 v9; // rbx
-  _QWORD *v10; // rdi
+  void *v10; // rdi
   __int64 v11; // rdx
   void *v12; // rax
   _QWORD *v13; // rcx
-  _QWORD *v14; // rcx
+  __int64 v14; // rcx
   __int128 v15; // [rsp+20h] [rbp-58h] BYREF
   __int64 v16; // [rsp+30h] [rbp-48h]
   __int128 v17; // [rsp+40h] [rbp-38h] BYREF
@@ -51,7 +51,7 @@ unsigned __int64 __fastcall detail::buffer_impl<unsigned short,100,1,detail::lib
     v8 = operator new[](saturated_mul(v7, 2uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v15, (__int64)v8, v6);
     v9 = a1[1];
-    v10 = (_QWORD *)*a1;
+    v10 = (void *)*a1;
     v11 = (v9 - *a1) >> 1;
     v17 = v15;
     v18 = v16;
@@ -64,9 +64,9 @@ unsigned __int64 __fastcall detail::buffer_impl<unsigned short,100,1,detail::lib
       v13 = 0LL;
     }
     operator delete(v13);
-    v14 = (_QWORD *)*a1;
+    v14 = *a1;
     a1[1] = *a1 + 2 * v6;
-    result = (unsigned __int64)v14 + 2 * v7;
+    result = v14 + 2 * v7;
     a1[2] = result;
   }
   return result;

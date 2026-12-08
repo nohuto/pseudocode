@@ -29,7 +29,7 @@ __int64 __fastcall CDesktopPositioner::GetPosition(
   int LastError; // edi
   volatile signed __int32 *v12; // rcx
   __int64 (__fastcall *v14)(__int64); // rax
-  __int64 (__fastcall *v15)(__int64, __int64, __int64 *); // rax
+  __int64 (__fastcall *v15)(__int64, const struct _GUID *, __int64 *); // rax
   int Interface; // eax
   unsigned int v17; // ebx
   volatile signed __int32 *v18; // rcx
@@ -79,17 +79,17 @@ LABEL_12:
         v14((__int64)v8);
       }
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CCommonApplicationViewArrangePositionImpl,Microsoft::WRL::FtmBase>::Release(v8);
-      v15 = **(__int64 (__fastcall ***)(__int64, __int64, __int64 *))v20;
+      v15 = **(__int64 (__fastcall ***)(__int64, const struct _GUID *, __int64 *))v20;
       if ( v15 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CCommonApplicationViewArrangePositionImpl,Microsoft::WRL::FtmBase>::QueryInterface )
       {
         Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CCommonApplicationViewArrangePositionImpl,Microsoft::WRL::FtmBase>::QueryInterface(
                       (__int64)v20,
-                      (__int64)a3,
+                      a3,
                       (__int64 *)a4);
       }
       else
       {
-        Interface = v15((__int64)v20, (__int64)a3, (__int64 *)a4);
+        Interface = v15((__int64)v20, a3, (__int64 *)a4);
       }
       v17 = Interface;
       if ( Interface < 0 )

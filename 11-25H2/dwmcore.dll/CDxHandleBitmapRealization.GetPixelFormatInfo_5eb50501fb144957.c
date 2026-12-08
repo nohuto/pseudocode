@@ -13,26 +13,26 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-_DWORD *__fastcall CDxHandleBitmapRealization::GetPixelFormatInfo(__int64 a1, _DWORD *a2)
+_DWORD *__fastcall CDxHandleBitmapRealization::GetPixelFormatInfo(__int64 a1, tagRECT *a2)
 {
   __int64 v2; // rax
-  int v6; // ecx
+  LONG v6; // ecx
 
   v2 = *(_QWORD *)(a1 + 296);
   if ( v2 )
   {
-    (*(void (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)(v2 + 80) + 24LL))(v2 + 80, a2);
+    (*(void (__fastcall **)(__int64, tagRECT *))(*(_QWORD *)(v2 + 80) + 24LL))(v2 + 80, a2);
   }
   else
   {
-    *a2 = 0;
+    a2->left = 0;
     v6 = 3;
     if ( *(_DWORD *)(a1 + 24) )
     {
       v6 = *(_DWORD *)(a1 + 24);
     }
-    a2[1] = v6;
-    a2[2] = *(_DWORD *)(a1 + 72);
+    a2->top = v6;
+    a2->right = *(_DWORD *)(a1 + 72);
   }
-  return a2;
+  return &a2->left;
 }

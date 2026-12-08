@@ -26,14 +26,14 @@ char *__fastcall EtwpAddGuidEntry(__int64 a1, unsigned int *a2, unsigned int a3)
   _QWORD *GuidEntryByGuid; // r13
   char *v7; // r15
   __int64 v8; // rbx
-  char **v9; // rsi
+  ULONG_PTR *v9; // rsi
   struct _KTHREAD *v10; // rax
   unsigned __int64 *v11; // rbp
   __int64 *v12; // rax
   __int64 *v13; // rbx
-  char *i; // rbx
+  ULONG_PTR i; // rbx
   __int64 v15; // rax
-  char *v16; // rax
+  ULONG_PTR v16; // rax
   __int64 v18; // rdx
   char **v19; // rcx
   signed __int64 v20; // rax
@@ -54,11 +54,11 @@ char *__fastcall EtwpAddGuidEntry(__int64 a1, unsigned int *a2, unsigned int a3)
     return 0LL;
   }
   if ( a1 == EtwpHostSiloState
-    || (GuidEntryByGuid = EtwpFindGuidEntryByGuid(EtwpHostSiloState, a2, v3)) != 0LL
-    || (GuidEntryByGuid = (_QWORD *)EtwpAddGuidEntry(EtwpHostSiloState, a2, (unsigned int)v3)) != 0LL )
+    || (GuidEntryByGuid = EtwpFindGuidEntryByGuid(EtwpHostSiloState, (GUID *)a2, v3)) != 0LL
+    || (GuidEntryByGuid = EtwpAddGuidEntry(EtwpHostSiloState, a2, v3)) != 0LL )
   {
     v8 = 56LL * (((unsigned __int8)*a2 ^ (unsigned __int8)(a2[1] ^ a2[2] ^ a2[3])) & 0x3F) + a1 + 720;
-    v9 = (char **)(v8 + 16 * v3);
+    v9 = (ULONG_PTR *)(v8 + 16 * v3);
     if ( GuidEntryByGuid )
     {
       CurrentThread = KeGetCurrentThread();
@@ -100,18 +100,18 @@ char *__fastcall EtwpAddGuidEntry(__int64 a1, unsigned int *a2, unsigned int a3)
     {
       *((_BYTE *)v13 + 10) = 1;
     }
-    for ( i = *v9; ; i = *(char **)i )
+    for ( i = *v9; ; i = *(_QWORD *)i )
     {
-      if ( i == (char *)v9 )
+      if ( (ULONG_PTR *)i == v9 )
       {
         goto LABEL_15;
       }
-      v15 = *(_QWORD *)a2 - *((_QWORD *)i + 5);
-      if ( *(_QWORD *)a2 == *((_QWORD *)i + 5) )
+      v15 = *(_QWORD *)a2 - *(_QWORD *)(i + 40);
+      if ( *(_QWORD *)a2 == *(_QWORD *)(i + 40) )
       {
-        v15 = *((_QWORD *)a2 + 1) - *((_QWORD *)i + 6);
+        v15 = *((_QWORD *)a2 + 1) - *(_QWORD *)(i + 48);
       }
-      if ( !v15 && EtwpReferenceGuidEntry((ULONG_PTR)i) )
+      if ( !v15 && EtwpReferenceGuidEntry(i) )
       {
         break;
       }
@@ -120,15 +120,15 @@ char *__fastcall EtwpAddGuidEntry(__int64 a1, unsigned int *a2, unsigned int a3)
     {
 LABEL_15:
       v16 = *v9;
-      if ( *((char ***)*v9 + 1) != v9 )
+      if ( *(ULONG_PTR **)(*v9 + 8) != v9 )
       {
         goto LABEL_16;
       }
       *(_QWORD *)v7 = v16;
-      i = v7;
+      i = (ULONG_PTR)v7;
       *((_QWORD *)v7 + 1) = v9;
-      *((_QWORD *)v16 + 1) = v7;
-      *v9 = v7;
+      *(_QWORD *)(v16 + 8) = v7;
+      *v9 = (ULONG_PTR)v7;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock((volatile signed __int64 *)v11);
@@ -138,7 +138,7 @@ LABEL_15:
       v7 = 0LL;
       if ( !GuidEntryByGuid )
       {
-        return i;
+        return (char *)i;
       }
       goto LABEL_33;
     }
@@ -153,7 +153,7 @@ LABEL_15:
 LABEL_38:
       --*((_QWORD *)v7 + 4);
       EtwpFreeGuidEntry(v7);
-      return i;
+      return (char *)i;
     }
     v18 = *((_QWORD *)v7 + 2);
     if ( *(char **)(v18 + 8) == v7 + 16 )
@@ -182,7 +182,7 @@ LABEL_33:
         KeLeaveCriticalRegionThread();
         if ( !v7 )
         {
-          return i;
+          return (char *)i;
         }
         EtwpUnreferenceGuidEntry(GuidEntryByGuid);
         goto LABEL_38;

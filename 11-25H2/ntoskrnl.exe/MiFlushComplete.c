@@ -24,7 +24,7 @@ signed __int32 __fastcall MiFlushComplete(__int64 a1, __int64 a2)
   v2 = *(struct _MDL **)(a1 + 72);
   if ( _bittest16(&v2->MdlFlags, 9u) )
   {
-    MiRetardMdl(*(_QWORD *)(a1 + 72));
+    MiRetardMdl(*(struct _MDL **)(a1 + 72));
   }
   if ( (v2->MdlFlags & 1) != 0 )
   {

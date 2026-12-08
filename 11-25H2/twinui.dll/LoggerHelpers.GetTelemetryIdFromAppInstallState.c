@@ -16,10 +16,8 @@ __int64 __fastcall LoggerHelpers::GetTelemetryIdFromAppInstallState(
   int v5; // edx
   int v6; // ebx
   const wchar_t *v7; // rdx
-  __int64 v8; // rcx
-  __int64 v10; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-20h]
-  __int64 v12; // [rsp+30h] [rbp-18h]
+  PVOID Reserved1; // rcx
+  HSTRING_HEADER v10; // [rsp+20h] [rbp-28h] BYREF
 
   *a3 = 0LL;
   if ( (_DWORD)a2 )
@@ -42,9 +40,7 @@ __int64 __fastcall LoggerHelpers::GetTelemetryIdFromAppInstallState(
   {
     v7 = L"%s,2.1";
   }
-  v10 = 0LL;
-  v11 = 0LL;
-  v12 = 0LL;
+  memset(&v10, 0, sizeof(v10));
   v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
          &v10,
          v7,
@@ -52,11 +48,9 @@ __int64 __fastcall LoggerHelpers::GetTelemetryIdFromAppInstallState(
          a4);
   if ( v6 >= 0 )
   {
-    v8 = v10;
-    v10 = 0LL;
-    v12 = 0LL;
-    v11 = 0LL;
-    *a3 = v8;
+    Reserved1 = v10.Reserved.Reserved1;
+    memset(&v10, 0, sizeof(v10));
+    *a3 = Reserved1;
   }
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v10);
   return (unsigned int)v6;

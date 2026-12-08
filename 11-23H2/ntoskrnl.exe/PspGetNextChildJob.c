@@ -18,7 +18,7 @@ _QWORD *__fastcall PspGetNextChildJob(__int64 a1, _QWORD *a2)
 
   CurrentThread = KeGetCurrentThread();
   v5 = 0LL;
-  PspLockJobShared(a1, (__int64)CurrentThread);
+  PspLockJobShared((_EJOB *)a1, CurrentThread);
   v6 = (_QWORD **)(a1 + 1272);
   if ( a2 )
   {
@@ -37,7 +37,7 @@ _QWORD *__fastcall PspGetNextChildJob(__int64 a1, _QWORD *a2)
     }
     v7 = (_QWORD *)*v7;
   }
-  PspUnlockJob(a1, (__int64)CurrentThread);
+  PspUnlockJob(a1, CurrentThread);
   if ( a2 )
   {
     ObfDereferenceObjectWithTag(a2, 'nEsP');

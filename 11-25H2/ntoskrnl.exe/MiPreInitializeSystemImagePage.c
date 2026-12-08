@@ -26,6 +26,6 @@ __int64 __fastcall MiPreInitializeSystemImagePage(__int64 a1)
   *(_QWORD *)(v1 + 24) &= 0xFFFFFF0000000000uLL;
   MiClearPfnReuseFields(v1);
   *(_QWORD *)(v1 + 16) = v2;
-  MiSetOriginalPtePfnFromFreeList((__int64 *)(v1 + 16));
+  MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v1 + 16));
   return MiUnlockPage(v1, v3);
 }

@@ -7,18 +7,18 @@
  *     <none>
  */
 
-__int64 __fastcall PpmCancelExitLatencyTrace(__int64 a1)
+__int64 __fastcall PpmCancelExitLatencyTrace(struct _KPRCB *a1)
 {
-  __int64 v1; // r8
+  _PPM_IDLE_STATES *IdleStates; // r8
   __int64 result; // rax
 
-  v1 = *(_QWORD *)(a1 + 33600);
-  if ( v1 )
+  IdleStates = a1->PowerState.IdleStates;
+  if ( IdleStates )
   {
-    if ( *(_BYTE *)(v1 + 3) )
+    if ( IdleStates->ExitLatencyTraceEnabled )
     {
-      *(_DWORD *)(v1 + 20) = PpmExitLatencySamplingPercentage != 0;
-      result = *(_QWORD *)(a1 + 33600);
+      IdleStates->ExitLatencyCountdown = PpmExitLatencySamplingPercentage != 0;
+      result = (__int64)a1->PowerState.IdleStates;
       *(_BYTE *)(result + 3) = 0;
       *(_QWORD *)(result + 64) = 0LL;
     }

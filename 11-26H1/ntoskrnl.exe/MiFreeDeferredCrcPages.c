@@ -16,7 +16,7 @@ __int64 __fastcall MiFreeDeferredCrcPages(_QWORD *a1)
   __int64 result; // rax
   unsigned __int64 v4; // rbx
   __int64 v5; // rax
-  unsigned int v6; // [rsp+30h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v6; // [rsp+30h] [rbp+8h] BYREF
 
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -35,7 +35,7 @@ __int64 __fastcall MiFreeDeferredCrcPages(_QWORD *a1)
       break;
     }
     v4 = a1[2];
-    v6 = 0;
+    v6.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 24), 0x3FuLL) )
     {
       do

@@ -32,7 +32,7 @@ void __fastcall SnapFlyoutHost::ShowSnapBarOnMonitor(__int64 a1, __int64 a2)
   _QWORD *v10; // r10
   __int64 v11; // r15
   _QWORD *v12; // r14
-  void (__fastcall ***v13)(_QWORD, void *, POINT *); // rcx
+  void (__fastcall ***v13)(_QWORD, _QWORD *, POINT *); // rcx
   POINT v14; // rbx
   __int64 v15; // [rsp+20h] [rbp-30h] BYREF
   RTL_SRWLOCK *v16; // [rsp+28h] [rbp-28h] BYREF
@@ -82,11 +82,11 @@ void __fastcall SnapFlyoutHost::ShowSnapBarOnMonitor(__int64 a1, __int64 a2)
       {
         v11 = *(_QWORD *)(a1 + 112);
         v12 = (_QWORD *)(v18 + 40);
-        v13 = *(void (__fastcall ****)(_QWORD, void *, POINT *))(v18 + 40);
+        v13 = *(void (__fastcall ****)(_QWORD, _QWORD *, POINT *))(v18 + 40);
         pt = 0LL;
         if ( v13 )
         {
-          (**v13)(v13, &winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>, &pt);
+          (**v13)(v13, winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IControlWindow>, &pt);
           v14 = pt;
         }
         else

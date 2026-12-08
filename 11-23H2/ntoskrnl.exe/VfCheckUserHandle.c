@@ -118,7 +118,7 @@ LABEL_9:
         goto LABEL_17;
       }
       v11 = 0;
-      if ( (int)ObQueryTypeName((__int64)Object, (__int64)&String1, 0x40u, &v14) >= 0
+      if ( (int)ObQueryTypeName((__int64)Object, &String1, 0x40u, &v14) >= 0
         && (RtlEqualUnicodeString(&String1, &ViDesktopTypeName, 0)
          || RtlEqualUnicodeString(&String1, &ViWindowStationTypeName, 0)) )
       {
@@ -136,7 +136,7 @@ LABEL_17:
                          0xF6uLL,
                          BugCheckParameter2,
                          (ULONG_PTR)Process,
-                         (ULONG_PTR)BackTrace[v5]);
+                         (__int64)BackTrace[v5]);
         }
       }
     }

@@ -25,7 +25,7 @@ __int64 __fastcall HolographicPositioner::_EnsureHolographicViewConfiguration(
   int v4; // eax
   unsigned int v5; // ebx
   __int64 v6; // rcx
-  BOOL v8; // edi
+  _BOOL8 v8; // rdi
   __int64 v9; // rbx
   __int64 v10; // rcx
   HolographicPositioner *v11; // rcx

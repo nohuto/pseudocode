@@ -33,13 +33,13 @@ __int64 __fastcall FileExplorerContextMenu::PrepareContextMenuInvokeVerbsForCont
   wchar_t *v15; // [rsp+20h] [rbp-30h] BYREF
   __int128 v16; // [rsp+28h] [rbp-28h] BYREF
   __int64 v17; // [rsp+38h] [rbp-18h]
-  __int64 v18; // [rsp+40h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v18; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+8h]
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_ContextMenu_FilterInvokeVerbs>::__private_IsEnabled(`wil::Feature<__WilFeatureTraits_Feature_ContextMenu_FilterInvokeVerbs>::GetImpl'::`2'::impl);
   v4 = *a1;
-  v18 = 0LL;
-  v5 = (*v4)(a1, &GUID_649e2263_dc09_466f_9d66_3eb133ee8f81, &v18);
+  v18.Ptr = 0LL;
+  v5 = (*v4)(a1, &GUID_649e2263_dc09_466f_9d66_3eb133ee8f81, (__int64 *)&v18);
   if ( v5 >= 0 )
   {
     v16 = 0LL;
@@ -116,7 +116,7 @@ __int64 __fastcall FileExplorerContextMenu::PrepareContextMenuInvokeVerbsForCont
     }
     v12 = v6;
     v13 = (char *)v16;
-    (*(void (__fastcall **)(__int64, _QWORD, __int64))(*(_QWORD *)v18 + 24LL))(v18, v16, v12);
+    (*(void (__fastcall **)(ULONGLONG, _QWORD, __int64))(*(_QWORD *)v18.Ptr + 24LL))(v18.Ptr, v16, v12);
     if ( v13 )
     {
       std::_Deallocate<16,0>(v13, (const struct std::nothrow_t *)((v17 - (_QWORD)v13) & 0xFFFFFFFFFFFFFFF8uLL));

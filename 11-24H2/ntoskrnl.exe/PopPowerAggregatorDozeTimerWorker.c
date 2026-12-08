@@ -38,7 +38,7 @@ void __fastcall PopPowerAggregatorDozeTimerWorker(int a1)
       if ( *((_DWORD *)v2 + 42) != v4 )
       {
 LABEL_14:
-        PopReleaseRwLock(&PopPowerAggregatorLock);
+        PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
         PopReleasePolicyLock();
         return;
       }

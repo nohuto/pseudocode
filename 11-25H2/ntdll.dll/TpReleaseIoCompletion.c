@@ -16,7 +16,7 @@ void TpReleaseIoCompletion(PTP_IO Io)
   void (__fastcall *Free)(_TPP_CLEANUP_GROUP_MEMBER *); // rax
   void *retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( (unsigned int)TppIopValidateIo((__int64)Io, 1, 0) )
+  if ( (unsigned int)TppIopValidateIo(Io, 1, 0) )
   {
     if ( TppCleanupGroupMemberRelease((__int64)Io, 1) )
     {

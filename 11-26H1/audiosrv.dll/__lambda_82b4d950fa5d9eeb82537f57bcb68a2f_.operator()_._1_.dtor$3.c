@@ -8,5 +8,5 @@
 
 __int64 __fastcall _lambda_82b4d950fa5d9eeb82537f57bcb68a2f_::operator()_::_1_::dtor_3(__int64 a1, __int64 a2)
 {
-  return winrt::param::vector_view<winrt::guid>::~vector_view<winrt::guid>((__int64 *)(a2 + 96));
+  return winrt::param::vector_view<winrt::guid>::~vector_view<winrt::guid>((PROPVARIANT *)(a2 + 96));
 }

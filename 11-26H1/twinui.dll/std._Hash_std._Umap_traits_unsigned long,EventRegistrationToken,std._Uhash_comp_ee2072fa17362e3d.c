@@ -17,7 +17,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationT
         float *a1,
         __int64 a2,
         unsigned __int8 *a3,
-        _QWORD *a4)
+        struct EventRegistrationToken *a4)
 {
   __int64 appended; // r15
   _DWORD *v9; // rbx
@@ -32,7 +32,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationT
   __int64 v18; // rax
   __int64 v19; // rcx
   __int64 v20; // r9
-  _QWORD *v22; // [rsp+20h] [rbp-48h] BYREF
+  float *v22; // [rsp+20h] [rbp-48h] BYREF
   _DWORD *v23; // [rsp+28h] [rbp-40h]
   __int128 v24; // [rsp+30h] [rbp-38h] BYREF
 
@@ -52,7 +52,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationT
     v9 = std::_Allocate<16,std::_Default_allocate_traits>(32LL);
     v23 = v9;
     v9[4] = *(_DWORD *)a3;
-    *((_QWORD *)v9 + 3) = *a4;
+    *((struct EventRegistrationToken *)v9 + 3) = (struct EventRegistrationToken)a4->value;
     v10 = *((_QWORD *)a1 + 2) + 1LL;
     if ( v10 < 0 )
     {

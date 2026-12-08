@@ -56,12 +56,10 @@ __int64 __fastcall IpEnumerateAllNeighbors(__int64 *a1)
   __int64 v40; // [rsp+58h] [rbp-A0h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+68h] [rbp-90h] BYREF
   _RTL_DYNAMIC_HASH_TABLE_ENUMERATOR Enumerator; // [rsp+80h] [rbp-78h] BYREF
-  __int128 v44; // [rsp+A8h] [rbp-50h] BYREF
-  __int64 v45; // [rsp+B8h] [rbp-40h]
+  _KLOCK_QUEUE_HANDLE v44; // [rsp+A8h] [rbp-50h] BYREF
 
-  v45 = 0LL;
   memset(&Enumerator, 0, sizeof(Enumerator));
-  v44 = 0LL;
+  memset(&v44, 0, sizeof(v44));
   memset(&LockHandle, 0, sizeof(LockHandle));
   v2 = *a1;
   v3 = 24;
@@ -88,7 +86,7 @@ __int64 __fastcall IpEnumerateAllNeighbors(__int64 *a1)
     v36 = v11;
     v34 = v8;
     v39 = a1[9];
-    IppGetThreadCompartmentInfo(v4, (__int64)&v44);
+    IppGetThreadCompartmentInfo(v4, &v44);
     Context = (int *)IppGetNextCompartment(v4, 0, &v44);
     v13 = Context;
     if ( Context )

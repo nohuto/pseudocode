@@ -13,11 +13,11 @@
  *     EtwpTiVadQueryEventWrite
  */
 
-void __fastcall EtwTiLogSetContextThread(char a1, __int64 a2, __int64 a3, int a4)
+void __fastcall EtwTiLogSetContextThread(char a1, PETHREAD a2, __int64 a3, int a4)
 {
   char v7; // bl
-  _KPROCESS *v8; // r15
-  _KPROCESS *Process; // rdi
+  _KPROCESS *Process; // r15
+  _KPROCESS *v9; // rdi
   const EVENT_DESCRIPTOR *v10; // r14
   int v11; // eax
   int v12; // eax
@@ -48,9 +48,9 @@ void __fastcall EtwTiLogSetContextThread(char a1, __int64 a2, __int64 a3, int a4
   v7 = 0;
   if ( EtwProviderEnabled(EtwThreatIntProvRegHandle, 0, 0xC000uLL) )
   {
-    v8 = *(_KPROCESS **)(a2 + 544);
-    Process = KeGetCurrentThread()->ApcState.Process;
-    if ( Process != v8 )
+    Process = a2->Process;
+    v9 = KeGetCurrentThread()->ApcState.Process;
+    if ( v9 != Process )
     {
       v10 = (const EVENT_DESCRIPTOR *)THREATINT_SETTHREADCONTEXT_REMOTE_KERNEL_CALLER;
       if ( a1 )
@@ -59,10 +59,10 @@ void __fastcall EtwTiLogSetContextThread(char a1, __int64 a2, __int64 a3, int a4
       }
       if ( EtwEventEnabled(EtwThreatIntProvRegHandle, v10) )
       {
-        v11 = EtwpTiFillProcessIdentity(v32, (__int64)Process, &v30);
+        v11 = EtwpTiFillProcessIdentity(v32, (__int64)v9, &v30);
         v12 = EtwpTiFillThreadIdentity((__int64)&v32[v11], (__int64)KeGetCurrentThread());
-        v14 = EtwpTiFillProcessIdentity(&v32[v12 + v13].Ptr, (__int64)v8, &v31);
-        v16 = EtwpTiFillThreadIdentity((__int64)&v32[v14 + v15], a2);
+        v14 = EtwpTiFillProcessIdentity(&v32[v12 + v13].Ptr, (__int64)Process, &v31);
+        v16 = EtwpTiFillThreadIdentity((__int64)&v32[v14 + v15], (__int64)a2);
         v18 = (unsigned int)(v16 + v17);
         v19 = v18 + 1;
         v20 = v18;
@@ -113,7 +113,7 @@ void __fastcall EtwTiLogSetContextThread(char a1, __int64 a2, __int64 a3, int a4
             v7 = 1;
           }
         }
-        EtwpTiVadQueryEventWrite(v32, 0x26u, v19, v8, v33, 1u, v10, v7);
+        EtwpTiVadQueryEventWrite(v32, 0x26u, v19, Process, v33, 1u, v10, v7);
       }
     }
   }

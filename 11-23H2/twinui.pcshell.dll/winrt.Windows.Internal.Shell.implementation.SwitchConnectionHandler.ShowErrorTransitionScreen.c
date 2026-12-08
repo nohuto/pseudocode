@@ -35,7 +35,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
   volatile signed __int32 *v14; // [rsp+68h] [rbp-1h] BYREF
   _BYTE v15[8]; // [rsp+70h] [rbp+7h] BYREF
   _QWORD v16[9]; // [rsp+78h] [rbp+Fh] BYREF
-  unsigned int v17; // [rsp+D8h] [rbp+6Fh] BYREF
+  POINT v17; // [rsp+D8h] [rbp+6Fh] BYREF
   POINT pt; // [rsp+E0h] [rbp+77h] BYREF
   __int64 v19; // [rsp+E8h] [rbp+7Fh] BYREF
 
@@ -45,7 +45,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
   {
     v12 = *(_QWORD *)(*a2 + 8);
     winrt::Windows::Foundation::IUnknown::add_ref((winrt::Windows::Foundation::IUnknown *)&v12);
-    v17 = 2;
+    v17.x = 2;
     pt = 0LL;
     v8 = MonitorFromPoint(0LL, 1u);
     v16[0] = *(_QWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)a1 + 128LL))(
@@ -91,7 +91,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
     v19 = *(_QWORD *)(*a2 + 8);
     winrt::Windows::Foundation::IUnknown::add_ref((winrt::Windows::Foundation::IUnknown *)&v19);
     v6 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)a1 + 120LL))(a1, &v14);
-    v17 = 1;
+    v17.x = 1;
     v7 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenId(*a2, &pt);
     winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
       &v19,

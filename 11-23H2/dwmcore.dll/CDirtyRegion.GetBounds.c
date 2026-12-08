@@ -8,23 +8,23 @@
  *     ?UnionUnsafe@?$TMilRect@MUMilRectF@@UMil3DRectF@@UNotNeeded@RectUniqueness@@@@QEAA_NAEBV1@@Z
  */
 
-__int64 __fastcall CDirtyRegion::GetBounds(__int64 a1, __int64 a2)
+__int64 __fastcall CDirtyRegion::GetBounds(__int64 a1, _EVENT_DATA_DESCRIPTOR *a2)
 {
-  float *v3; // rdx
-  float *v4; // r10
-  __int64 v5; // rdx
+  _EVENT_DATA_DESCRIPTOR *v3; // rdx
+  _EVENT_DATA_DESCRIPTOR *v4; // r10
+  _EVENT_DATA_DESCRIPTOR *v5; // rdx
   __int64 v7; // [rsp+20h] [rbp-18h] BYREF
-  float *v8; // [rsp+28h] [rbp-10h]
+  _EVENT_DATA_DESCRIPTOR *v8; // [rsp+28h] [rbp-10h]
 
-  *(_QWORD *)(a2 + 8) = 0LL;
-  *(_QWORD *)a2 = 0LL;
+  *(_QWORD *)&a2->Size = 0LL;
+  a2->Ptr = 0LL;
   CDirtyRegion::GetDirtyRects(a1, (gsl::details *)&v7);
   v3 = v8;
-  v4 = &v8[4 * v7];
+  v4 = &v8[v7];
   while ( v3 != v4 )
   {
-    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)a2, v3);
-    v3 = (float *)(v5 + 16);
+    TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a2, v3);
+    v3 = v5 + 1;
   }
-  return a2;
+  return (__int64)a2;
 }

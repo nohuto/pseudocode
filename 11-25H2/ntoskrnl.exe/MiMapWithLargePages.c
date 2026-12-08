@@ -33,7 +33,7 @@ void __fastcall MiMapWithLargePages(
   int v10; // ecx
   unsigned __int64 v11; // r12
   unsigned __int64 v12; // r10
-  __int64 v13; // r8
+  unsigned __int64 v13; // r8
   int v14; // ecx
   bool v15; // zf
   unsigned int v16; // edi
@@ -46,23 +46,22 @@ void __fastcall MiMapWithLargePages(
   unsigned __int64 v23; // r12
   unsigned __int8 CurrentIrql; // al
   unsigned __int8 v25; // bl
-  unsigned __int8 v26; // al
+  char v26; // al
   unsigned __int64 v27; // rbx
-  __int64 v28; // rdx
-  __int64 v29; // [rsp+20h] [rbp-20h] BYREF
-  ULONG_PTR v30; // [rsp+28h] [rbp-18h]
-  __int64 v31; // [rsp+30h] [rbp-10h]
-  int v32; // [rsp+38h] [rbp-8h]
-  int v33; // [rsp+3Ch] [rbp-4h]
-  __int64 v34; // [rsp+80h] [rbp+40h]
-  char v37[8]; // [rsp+A8h] [rbp+68h]
+  __int64 v28; // [rsp+20h] [rbp-20h] BYREF
+  ULONG_PTR v29; // [rsp+28h] [rbp-18h]
+  __int64 v30; // [rsp+30h] [rbp-10h]
+  int v31; // [rsp+38h] [rbp-8h]
+  int v32; // [rsp+3Ch] [rbp-4h]
+  __int64 v33; // [rsp+80h] [rbp+40h]
+  char v36; // [rsp+A8h] [rbp+68h]
 
   v7 = a3;
-  v33 = 0;
+  v32 = 0;
   v9 = a6 & 7;
   v10 = MiLargePageShifts[a5];
   v11 = a4 >> v10;
-  v34 = MiPageSizes[a5];
+  v33 = MiPageSizes[a5];
   v12 = a4 >> v10 << v10;
   v13 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   if ( v7 <= qword_140E2DE60 && ((*(_QWORD *)(48 * v7 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
@@ -110,13 +109,13 @@ LABEL_11:
       v7 = a3;
     }
   }
-  v31 = 0LL;
-  v32 = 0;
+  v30 = 0LL;
+  v31 = 0;
   LargePteAddress = MiGetLargePteAddress(a2, a5);
   v21 = 0LL;
   v22 = v16 | 0x4000000;
-  v29 = a1;
-  v30 = 0LL;
+  v28 = a1;
+  v29 = 0LL;
   v23 = LargePteAddress + 8 * MiPtesToSupportLargePageSizes[a5] * v11;
   CurrentIrql = KeGetCurrentIrql();
   if ( a5 )
@@ -124,24 +123,24 @@ LABEL_11:
     if ( CurrentIrql == 2 )
     {
       v25 = 17;
-      v37[0] = 17;
+      v36 = 17;
       MiLockWorkingSetSharedAtDpc(a1);
       goto LABEL_27;
     }
-    v26 = MiLockWorkingSetShared(a1);
+    v26 = MiLockWorkingSetShared((_KPROCESS *)a1);
   }
   else
   {
     if ( CurrentIrql == 2 )
     {
       v25 = 17;
-      v37[0] = 17;
+      v36 = 17;
       MiLockWorkingSetExclusiveAtDpc(a1);
       goto LABEL_27;
     }
-    v26 = MiLockWorkingSetExclusive(a1);
+    v26 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)a1);
   }
-  v37[0] = v26;
+  v36 = v26;
   v25 = v26;
 LABEL_27:
   if ( LargePteAddress < v23 )
@@ -153,38 +152,37 @@ LABEL_27:
       {
         if ( !v21 || (LargePteAddress & 0xFFF) == 0 )
         {
-          MiFinishPageTableForLargePage((__int64)&v29);
+          MiFinishPageTableForLargePage((__int64)&v28);
           v21 = ((LargePteAddress >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-          v30 = v21;
+          v29 = v21;
           MiLockNestedPageTable(a1, v21);
         }
       }
       else if ( (LargePteAddress & 0xFFF) == 0 )
       {
-        MiFinishPageTableForLargePage((__int64)&v29);
-        v21 = v30;
+        MiFinishPageTableForLargePage((__int64)&v28);
+        v21 = v29;
       }
-      ++v31;
+      ++v30;
       if ( !MI_READ_PTE_LOCK_FREE(LargePteAddress) )
       {
-        ++v32;
+        ++v31;
       }
       MiWriteLargePte(v27, v7, a5, v22);
-      v7 += v34;
-      v27 += v34 << 12;
+      v7 += v33;
+      v27 += v33 << 12;
       LargePteAddress += 8 * MiPtesToSupportLargePageSizes[a5];
     }
     while ( LargePteAddress < v23 );
-    v25 = v37[0];
+    v25 = v36;
   }
-  MiFinishPageTableForLargePage((__int64)&v29);
-  LOBYTE(v28) = v25;
+  MiFinishPageTableForLargePage((__int64)&v28);
   if ( a5 )
   {
-    MiUnlockWorkingSetShared(a1, v28);
+    MiUnlockWorkingSetShared(a1, v25);
   }
   else
   {
-    MiUnlockWorkingSetExclusive(a1, v25);
+    MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)a1, v25);
   }
 }

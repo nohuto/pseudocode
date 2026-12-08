@@ -448,7 +448,7 @@ LONG __stdcall KeSetEvent(PRKEVENT Event, KPRIORITY Increment, BOOLEAN Wait)
   char v19; // cl
   __int64 v20; // r8
   unsigned __int8 v21; // cl
-  _QWORD *v22; // r9
+  LIST_ENTRY *v22; // r9
   __int64 v23; // rcx
   char v24; // al
   int v25; // r10d
@@ -459,7 +459,7 @@ LONG __stdcall KeSetEvent(PRKEVENT Event, KPRIORITY Increment, BOOLEAN Wait)
   __int64 v30; // r9
   __int64 v31; // r10
   unsigned __int8 v32; // cl
-  _QWORD *v33; // r10
+  LIST_ENTRY *v33; // r10
   __int64 v34; // rcx
   char v35; // al
   int v36; // r9d
@@ -476,8 +476,8 @@ LONG __stdcall KeSetEvent(PRKEVENT Event, KPRIORITY Increment, BOOLEAN Wait)
   _KTHREAD *CurrentThread; // [rsp+48h] [rbp-40h]
   _KTHREAD *v48; // [rsp+48h] [rbp-40h]
   int v49; // [rsp+90h] [rbp+8h]
-  __int64 v50; // [rsp+90h] [rbp+8h]
-  __int64 v51; // [rsp+90h] [rbp+8h]
+  _KQUEUE *v50; // [rsp+90h] [rbp+8h]
+  _KQUEUE *v51; // [rsp+90h] [rbp+8h]
   struct _LIST_ENTRY *v52; // [rsp+A8h] [rbp+20h]
   struct _LIST_ENTRY *v53; // [rsp+A8h] [rbp+20h]
 
@@ -547,7 +547,7 @@ LABEL_3:
               break;
             case 2:
               *(_BYTE *)(v12 + 17) = 5;
-              v50 = *(_QWORD *)(v12 + 24);
+              v50 = *(_KQUEUE **)(v12 + 24);
               *(_QWORD *)v12 = 0LL;
               v21 = KeGetCurrentIrql();
               __writecr8(2uLL);
@@ -568,15 +568,15 @@ LABEL_3:
               CurrentThread = v46->CurrentThread;
               if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
               {
-                IsThreadRunning = KeIsThreadRunning((__int64)v46->CurrentThread);
+                IsThreadRunning = KeIsThreadRunning(v46->CurrentThread);
                 EtwTraceEnqueueWork(v30, v31, IsThreadRunning);
               }
-              KiAcquireKobjectLockSafe((volatile signed __int32 *)v50);
-              v22 = (_QWORD *)(v50 + 8);
-              v23 = v50;
-              if ( (_QWORD *)*v22 == v22
-                || *(_DWORD *)(v50 + 40) >= *(_DWORD *)(v50 + 44)
-                || CurrentThread->Queue == (_DISPATCHER_HEADER *volatile)v50 && CurrentThread->WaitReason == 15 )
+              KiAcquireKobjectLockSafe(&v50->Header.Lock);
+              v22 = &v50->Header.WaitListHead;
+              v23 = (__int64)v50;
+              if ( v22->Flink == v22
+                || v50->CurrentCount >= v50->MaximumCount
+                || (_KQUEUE *)CurrentThread->Queue == v50 && CurrentThread->WaitReason == 15 )
               {
 LABEL_45:
                 v25 = *(_DWORD *)(v23 + 4);
@@ -590,19 +590,19 @@ LABEL_45:
                 v52->Blink = v26;
                 v26->Flink = v52;
                 *(_QWORD *)(v23 + 32) = v52;
-                if ( !v25 && (_QWORD *)*v22 != v22 )
+                if ( !v25 && v22->Flink != v22 )
                 {
                   KiWakeOtherQueueWaiters((__int64)v46, v23);
-                  v23 = v50;
+                  v23 = (__int64)v50;
                 }
               }
               else
               {
-                v24 = KiWakeQueueWaiter((__int64)v46, v50, (__int64)v52);
-                v23 = v50;
+                v24 = KiWakeQueueWaiter(v46, v50, (__int64)v52);
+                v23 = (__int64)v50;
                 if ( !v24 )
                 {
-                  v22 = (_QWORD *)(v50 + 8);
+                  v22 = &v50->Header.WaitListHead;
                   goto LABEL_45;
                 }
                 v52->Flink = 0LL;
@@ -639,7 +639,7 @@ LABEL_10:
       p_WaitListHead->Flink = p_WaitListHead;
 LABEL_11:
       _InterlockedAnd(&Event->Header.Lock, 0xFFFFFF7F);
-      KiExitDispatcher((__int64)CurrentPrcb, Wait != 0 ? 3 : 0, (_PROCESSOR_NUMBER)1, Increment, CurrentIrql);
+      KiExitDispatcher(CurrentPrcb, Wait != 0 ? 3 : 0, (_PROCESSOR_NUMBER)1, Increment, CurrentIrql);
       return SignalState;
     }
     while ( 1 )
@@ -654,7 +654,7 @@ LABEL_11:
           break;
         case 2:
           BYTE1(Flink[1].Flink) = 5;
-          v51 = (__int64)Flink[1].Blink;
+          v51 = (_KQUEUE *)Flink[1].Blink;
           Flink->Flink = 0LL;
           v32 = KeGetCurrentIrql();
           __writecr8(2uLL);
@@ -675,15 +675,15 @@ LABEL_11:
           v48 = v45->CurrentThread;
           if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
           {
-            v38 = KeIsThreadRunning((__int64)v45->CurrentThread);
+            v38 = KeIsThreadRunning(v45->CurrentThread);
             EtwTraceEnqueueWork(v39, v40, v38);
           }
-          KiAcquireKobjectLockSafe((volatile signed __int32 *)v51);
-          v33 = (_QWORD *)(v51 + 8);
-          v34 = v51;
-          if ( (_QWORD *)*v33 == v33
-            || *(_DWORD *)(v51 + 40) >= *(_DWORD *)(v51 + 44)
-            || v48->Queue == (_DISPATCHER_HEADER *volatile)v51 && v48->WaitReason == 15 )
+          KiAcquireKobjectLockSafe(&v51->Header.Lock);
+          v33 = &v51->Header.WaitListHead;
+          v34 = (__int64)v51;
+          if ( v33->Flink == v33
+            || v51->CurrentCount >= v51->MaximumCount
+            || (_KQUEUE *)v48->Queue == v51 && v48->WaitReason == 15 )
           {
 LABEL_64:
             v36 = *(_DWORD *)(v34 + 4);
@@ -698,19 +698,19 @@ LABEL_8:
             v53->Blink = v37;
             v37->Flink = v53;
             *(_QWORD *)(v34 + 32) = v53;
-            if ( !v36 && (_QWORD *)*v33 != v33 )
+            if ( !v36 && v33->Flink != v33 )
             {
               KiWakeOtherQueueWaiters((__int64)v45, v34);
-              v34 = v51;
+              v34 = (__int64)v51;
             }
           }
           else
           {
-            v35 = KiWakeQueueWaiter((__int64)v45, v51, (__int64)v53);
-            v34 = v51;
+            v35 = KiWakeQueueWaiter(v45, v51, (__int64)v53);
+            v34 = (__int64)v51;
             if ( !v35 )
             {
-              v33 = (_QWORD *)(v51 + 8);
+              v33 = &v51->Header.WaitListHead;
               goto LABEL_64;
             }
             v53->Flink = 0LL;

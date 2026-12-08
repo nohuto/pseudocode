@@ -24,7 +24,7 @@ __int64 __fastcall IopUnloadSafeCompletion(__int64 a1, __int64 a2, __int64 a3)
   bool v8; // cc
   signed __int64 BugCheckParameter4; // rax
   BOOLEAN v11; // al
-  signed __int64 v12; // rcx
+  LIST_ENTRY *v12; // rcx
   __int64 v13; // rax
 
   v3 = 0;
@@ -62,14 +62,14 @@ LABEL_7:
         KeBugCheckEx(0x18u, 0LL, (ULONG_PTR)v6, 2uLL, BugCheckParameter4);
       }
       v11 = KeAreAllApcsDisabled();
-      v12 = (signed __int64)(v6 - 6);
+      v12 = (LIST_ENTRY *)(v6 - 6);
       if ( v11 )
       {
         ObpDeferObjectDeletion(v12);
       }
       else
       {
-        v13 = OBJECT_HEADER_TO_HANDLE_REVOCATION_INFO(v12);
+        v13 = OBJECT_HEADER_TO_HANDLE_REVOCATION_INFO((__int64)v12);
         if ( v13 )
         {
           ObpHandleRevocationBlockRemoveObject(v13);

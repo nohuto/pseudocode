@@ -150,7 +150,7 @@ void __fastcall GamingPosturePositioner::HandleViewRecovery(GamingPosturePositio
         GamingPosturePositioner::HandleApplicationView(
           this,
           (__int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **))v21);
-        GamingPosturePositioner::GetRootSwitchableView(v15, (__int64 *)&v24, (__int64)v21);
+        GamingPosturePositioner::GetRootSwitchableView(v15, (__int64 *)&v24, (struct IUnknown *)v21);
         if ( !(unsigned int)SHIsSameObject(v24, v22) )
         {
           GamingPosturePositioner::SetViewCloaking(v21, (__int64)v25, 1u);

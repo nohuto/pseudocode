@@ -103,11 +103,11 @@ __int64 __fastcall DpiFdoInitializeFdo(_QWORD *StartContext)
   ThreadHandle = 0LL;
   v3 = 0;
   *(_OWORD *)&Type[1] = 0LL;
-  *(_QWORD *)(v1 + 112) = &DpiFdoDispatchInternalIoctl;
+  *(_QWORD *)(v1 + 112) = DpiFdoDispatchInternalIoctl;
   *(_QWORD *)(v1 + 144) = DpiFdoDispatchSystemControl;
   v4 = 0;
   v5 = 0;
-  *(_QWORD *)(v1 + 352) = &DpiFdoHandleQueryInterface;
+  *(_QWORD *)(v1 + 352) = DpiFdoHandleQueryInterface;
   *(_QWORD *)(v1 + 344) = DpiFdoHandleQueryDeviceRelations;
   LODWORD(v43) = 0;
   QueryTable.QueryRoutine = 0LL;
@@ -228,7 +228,7 @@ __int64 __fastcall DpiFdoInitializeFdo(_QWORD *StartContext)
     if ( *(_BYTE *)(v1 + 480) )
     {
       MiniportInterface = DpiQueryMiniportInterface(
-                            (__int64)StartContext,
+                            (struct _DEVICE_OBJECT *)StartContext,
                             (__int128 *)&GUID_DEVINTERFACE_MSBDD_FALLBACK,
                             56,
                             1,
@@ -333,7 +333,14 @@ LABEL_16:
     *(_DWORD *)(v1 + 4048) = 64;
     KeInitializeTimer((PKTIMER)(v1 + 4176));
     KeInitializeDpc((PRKDPC)(v1 + 4240), (PKDEFERRED_ROUTINE)DpiSuspendAdapterDpc, (PVOID)v1);
-    v23 = PsCreateSystemThread(&ThreadHandle, 0x1FFFFFu, 0LL, 0LL, 0LL, DpiPowerArbiterThread, StartContext);
+    v23 = PsCreateSystemThread(
+            &ThreadHandle,
+            0x1FFFFFu,
+            0LL,
+            0LL,
+            0LL,
+            (PKSTART_ROUTINE)DpiPowerArbiterThread,
+            StartContext);
     v9 = v23;
     if ( v23 < 0 )
     {
@@ -404,14 +411,20 @@ LABEL_110:
     0x30u,
     1u,
     v1 + 2936);
-  DpiQueryMiniportInterface((__int64)StartContext, (__int128 *)&GUID_DEVINTERFACE_I2C, 48, 1, Environmentb, v1 + 2984);
+  DpiQueryMiniportInterface(
+    (struct _DEVICE_OBJECT *)StartContext,
+    (__int128 *)&GUID_DEVINTERFACE_I2C,
+    48,
+    1,
+    Environmentb,
+    v1 + 2984);
   v16 = *(_QWORD *)(v1 + 40);
   *(_DWORD *)(v1 + 3032) = 0;
   if ( !*(_BYTE *)(v16 + 133) || *(_BYTE *)(v1 + 1159) )
   {
     v17 = (_WORD *)(v1 + 3040);
     if ( (int)DpiQueryMiniportInterface(
-                (__int64)StartContext,
+                (struct _DEVICE_OBJECT *)StartContext,
                 (__int128 *)&GUID_DEVINTERFACE_OPM_3,
                 128,
                 4,
@@ -444,7 +457,7 @@ LABEL_110:
     {
       v18 = 3;
       if ( (int)DpiQueryMiniportInterface(
-                  (__int64)StartContext,
+                  (struct _DEVICE_OBJECT *)StartContext,
                   (__int128 *)&GUID_DEVINTERFACE_OPM_2,
                   112,
                   3,
@@ -453,7 +466,7 @@ LABEL_110:
       {
         v18 = 2;
         if ( (int)DpiQueryMiniportInterface(
-                    (__int64)StartContext,
+                    (struct _DEVICE_OBJECT *)StartContext,
                     (__int128 *)&GUID_DEVINTERFACE_OPM_2_JTP,
                     120,
                     2,
@@ -461,7 +474,7 @@ LABEL_110:
                     v1 + 3040) < 0 )
         {
           if ( (int)DpiQueryMiniportInterface(
-                      (__int64)StartContext,
+                      (struct _DEVICE_OBJECT *)StartContext,
                       (__int128 *)&GUID_DEVINTERFACE_OPM,
                       104,
                       1,
@@ -528,7 +541,7 @@ LABEL_25:
   }
   v17 = (_WORD *)(v1 + 3168);
   if ( (int)DpiQueryMiniportInterface(
-              (__int64)StartContext,
+              (struct _DEVICE_OBJECT *)StartContext,
               (__int128 *)&GUID_DEVINTERFACE_MIRACAST_DISPLAY,
               64,
               1,
@@ -576,7 +589,7 @@ LABEL_42:
 LABEL_111:
   if ( *(_QWORD *)(v1 + 3944) )
   {
-    DpiRequestIoPowerState((__int64)StartContext, 7, v20, 0);
+    DpiRequestIoPowerState((PDEVICE_OBJECT)StartContext, 7, v20, 0);
   }
   if ( v4 == 1 )
   {

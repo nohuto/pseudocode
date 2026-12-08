@@ -31,7 +31,7 @@ __int64 __fastcall CResultsFolder::GetUIObjectOf(
   struct IContextMenu v16; // rax
   void *v17; // rcx
   _QWORD *v18; // rcx
-  struct IContextMenu *v19; // rcx
+  int (__fastcall ***v19)(void *, GUID *, void **); // rcx
   IContextMenuCB v20; // rax
   _QWORD *v21; // rcx
   struct IDataObject *v22; // rax
@@ -129,12 +129,9 @@ __int64 __fastcall CResultsFolder::GetUIObjectOf(
             }
             goto LABEL_20;
           }
-          v19 = (struct IContextMenu *)*a7;
+          v19 = (int (__fastcall ***)(void *, GUID *, void **))*a7;
           ppv = 0LL;
-          if ( ((__int64 (__fastcall *)(struct IContextMenu *, GUID *, void **))v19->lpVtbl->QueryInterface)(
-                 v19,
-                 &GUID_d7d31033_ccb5_40e3_8efa_a668f231003f,
-                 &ppv) >= 0 )
+          if ( (**v19)(v19, &GUID_d7d31033_ccb5_40e3_8efa_a668f231003f, &ppv) >= 0 )
           {
             (*(void (__fastcall **)(void *, GUID *, const wchar_t *))(*(_QWORD *)ppv + 88LL))(
               ppv,

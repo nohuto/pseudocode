@@ -105,7 +105,7 @@ LABEL_20:
   {
     byte_140F0BE53 = 1;
   }
-  PopReleaseRwLock(&PopThermalStateTransitionContext);
+  PopReleaseRwLock((UNICODE_STRING *)&PopThermalStateTransitionContext);
   PopQueueWorkItem((__int64)&PopThermalStateTransitionWorkItem, DelayedWorkQueue);
 LABEL_4:
   v5 = *(_BYTE *)(a1 + 224) != 0;
@@ -152,7 +152,7 @@ LABEL_4:
       {
         PopThermalStandbyNotify(0);
         HIBYTE(word_140F0BEB0) = 0;
-        return PopReleaseRwLock(&PopSystemThermalInfo);
+        return PopReleaseRwLock((UNICODE_STRING *)&PopSystemThermalInfo);
       }
     }
     if ( !v4 && v13 && (_BYTE)word_140F0BEB0 && !HIBYTE(word_140F0BEB0) )
@@ -160,7 +160,7 @@ LABEL_4:
       PopThermalStandbyNotify(1);
       word_140F0BEB0 = 256;
     }
-    return PopReleaseRwLock(&PopSystemThermalInfo);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopSystemThermalInfo);
   }
   return result;
 }

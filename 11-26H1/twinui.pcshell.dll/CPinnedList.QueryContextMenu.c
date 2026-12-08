@@ -44,7 +44,7 @@ __int64 __fastcall CPinnedList::QueryContextMenu(
     uID[0] = 0;
     if ( (*(int (__fastcall **)(char *, UINT *))(v12 + 136))(v6, uID) >= 0 )
     {
-      if ( LoadStringW(&_ImageBase, uID[0], Buffer, 260) )
+      if ( LoadStringW((HINSTANCE)&_ImageBase, uID[0], Buffer, 260) )
       {
         InsertMenuW(a2, a3, 0x400u, (unsigned int)(a4 + *((_DWORD *)this + 22)), Buffer);
       }

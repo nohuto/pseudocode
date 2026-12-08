@@ -12,19 +12,19 @@ __int64 __fastcall GetDefaultItemScopes(
         __int64 *a1,
         unsigned int a2,
         unsigned int a3,
-        __int64 *a4,
+        struct IShellItem *a4,
         __int64 a5,
         _DWORD *a6)
 {
-  __int64 v6; // rax
+  struct IShellItemVtbl *lpVtbl; // rax
   int FolderWithSearchRootScopes; // ebx
   __int64 v12; // rax
   __int64 *v14; // [rsp+40h] [rbp-58h] BYREF
   __int64 v15; // [rsp+48h] [rbp-50h] BYREF
 
-  v6 = *a4;
+  lpVtbl = a4->lpVtbl;
   v14 = 0LL;
-  if ( (*(int (__fastcall **)(__int64 *, _QWORD, const GUID *, GUID *, __int64 **))(v6 + 24))(
+  if ( ((int (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 **))lpVtbl->BindToHandler)(
          a4,
          0LL,
          &BHID_SFViewObject,
@@ -33,7 +33,7 @@ __int64 __fastcall GetDefaultItemScopes(
   {
     v12 = *a1;
     v15 = 0LL;
-    FolderWithSearchRootScopes = (*(__int64 (__fastcall **)(__int64 *, __int64 *, __int64, _QWORD, unsigned int, GUID *, __int64 *))(v12 + 64))(
+    FolderWithSearchRootScopes = (*(__int64 (__fastcall **)(__int64 *, struct IShellItem *, __int64, _QWORD, unsigned int, GUID *, __int64 *))(v12 + 64))(
                                    a1,
                                    a4,
                                    1LL,

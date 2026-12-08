@@ -55,7 +55,7 @@ NTSTATUS NtAlpcImpersonateClientContainerOfPort(HANDLE PortHandle, PPORT_MESSAGE
   else
   {
     PreviousMode = KeGetCurrentThread()->PreviousMode;
-    AlpcpCaptureIdMessage((__int64)Message, &v17, &v23);
+    AlpcpCaptureIdMessage(Message, &v17, &v23);
     Object = 0LL;
     v6 = ObReferenceObjectByHandle(PortHandle, 0x20000u, AlpcPortObjectType, PreviousMode, &Object, 0LL);
     v5 = Object;

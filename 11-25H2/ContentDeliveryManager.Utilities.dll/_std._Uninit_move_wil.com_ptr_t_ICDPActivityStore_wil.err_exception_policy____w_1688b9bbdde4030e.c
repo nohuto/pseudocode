@@ -11,9 +11,9 @@ void __fastcall __noreturn std::_Uninit_move_wil::com_ptr_t_ICDPActivityStore_wi
         __int64 a1,
         __int64 a2)
 {
-  __int64 *i; // rbx
+  HSTRING_HEADER *i; // rbx
 
-  for ( i = *(__int64 **)(a2 + 72); i != *(__int64 **)(a2 + 64); ++i )
+  for ( i = *(HSTRING_HEADER **)(a2 + 72); i != *(HSTRING_HEADER **)(a2 + 64); i = (HSTRING_HEADER *)((char *)i + 8) )
   {
     wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(i);
   }

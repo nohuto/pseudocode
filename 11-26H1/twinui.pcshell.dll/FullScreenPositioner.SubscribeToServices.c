@@ -80,7 +80,7 @@ __int64 __fastcall FullScreenPositioner::SubscribeToServices(FullScreenPositione
               v13 >= 0) )
         {
           v15 = a2->lpVtbl->QueryService;
-          v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 21);
+          v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 21);
           v13 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))v15)(
                   a2,
                   &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,

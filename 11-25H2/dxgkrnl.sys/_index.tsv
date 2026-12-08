@@ -2962,7 +2962,7 @@ DpiFdoWaitWakePoCompletionRoutine	0x927E0	.text	DpiFdoWaitWakePoCompletionRoutin
 DpiDxgkDdiDisplayMuxGetDriverSupportLevel	0x92858	.text	DpiDxgkDdiDisplayMuxGetDriverSupportLevel.c	04262c9f19cb06b3
 DpiDxgkDdiDisplayMuxGetRuntimeStatus	0x929BC	.text	DpiDxgkDdiDisplayMuxGetRuntimeStatus.c	253a0954ed532492
 DpiDxgkDdiDisplayMuxPostSwitchAway	0x92B04	.text	DpiDxgkDdiDisplayMuxPostSwitchAway.c	15c2fb06d4e8f077
-DpiDxgkDdiDisplayMuxPostSwitchToPhase1	0x92B98	.text	DpiDxgkDdiDisplayMuxPostSwitchToPhase1.c	90c4808f24c0532f
+DpiDxgkDdiDisplayMuxPostSwitchToPhase1	0x92B98	.text	DpiDxgkDdiDisplayMuxPostSwitchToPhase1.c	619473a07c9ec664
 DpiDxgkDdiDisplayMuxPostSwitchToPhase2	0x92C58	.text	DpiDxgkDdiDisplayMuxPostSwitchToPhase2.c	388ccb7f69d8e9b4
 DpiDxgkDdiDisplayMuxPreSwitchAway	0x92D04	.text	DpiDxgkDdiDisplayMuxPreSwitchAway.c	2a038e1264d3a8ef
 DpiDxgkDdiDisplayMuxPreSwitchAwayGetPrivateData	0x92DB0	.text	DpiDxgkDdiDisplayMuxPreSwitchAwayGetPrivateData.c	19a8f400f5efb9fc
@@ -4370,7 +4370,7 @@ wil_details_RegisterFeatureUsageProvider	0x1EDCDC	PAGE	wil_details_RegisterFeatu
 wil_details_UpdateFeatureConfiguredStates	0x1EDD90	PAGE	wil_details_UpdateFeatureConfiguredStates.c	2fef53343294ae90
 ??1CDriverStoreCopy@@QEAA@XZ	0x1EDE44	PAGE	CDriverStoreCopy.~CDriverStoreCopy.c	47f91d27cc26a645
 ??1DXG_REGISTRY_KEY_LIST@@QEAA@XZ	0x1EDF08	PAGE	DXG_REGISTRY_KEY_LIST.~DXG_REGISTRY_KEY_LIST.c	c7d1940cd1459bfa
-?AppendSubKeys@DXG_REGISTRY_KEY_LIST@@QEAAJPEAXPEAU_KEY_FULL_INFORMATION@@PEAU_UNICODE_STRING@@@Z	0x1EDF4C	PAGE	DXG_REGISTRY_KEY_LIST.AppendSubKeys.c	1e17202257d096fe
+?AppendSubKeys@DXG_REGISTRY_KEY_LIST@@QEAAJPEAXPEAU_KEY_FULL_INFORMATION@@PEAU_UNICODE_STRING@@@Z	0x1EDF4C	PAGE	DXG_REGISTRY_KEY_LIST.AppendSubKeys.c	e7b16d6315dd727b
 ?CopyDriverStore@DXGADAPTER@@QEAAJXZ	0x1EE11C	PAGE	DXGADAPTER.CopyDriverStore.c	4c95f091393d6422
 ?DxgkpCopyAttributes@@YAJPEAX0@Z	0x1EE750	PAGE	DxgkpCopyAttributes.c	401f53b66165fe54
 ?DxgkpCopyFile@@YAJPEBG0@Z	0x1EE888	PAGE	DxgkpCopyFile.c	d8448ea167bfb324
@@ -5498,7 +5498,7 @@ DpiDoInterfaceReferenceGpuP	0x26D0A0	PAGE	DpiDoInterfaceReferenceGpuP.c	e0c869c6
 DpiFdoHandleQueryFlexibleIovInterface	0x26D0E0	PAGE	DpiFdoHandleQueryFlexibleIovInterface.c	a50e57805b411c61
 DpiFdoHandleQueryPartitioningDeviceInterface	0x26D310	PAGE	DpiFdoHandleQueryPartitioningDeviceInterface.c	618f42dcf3907b50
 DpiFdoHandleQuerySrIovInterface	0x26D4A0	PAGE	DpiFdoHandleQuerySrIovInterface.c	7b0bfa4d20461fad
-DpiFdoHandleQueryThermalInterface	0x26D660	PAGE	DpiFdoHandleQueryThermalInterface.c	297612cf106951fb
+DpiFdoHandleQueryThermalInterface	0x26D660	PAGE	DpiFdoHandleQueryThermalInterface.c	8e2136a6e1e1c42b
 DpiFdoThermalActiveCooling	0x26D930	PAGE	DpiFdoThermalActiveCooling.c	eb73f07d1973d59b
 DpiFdoThermalPassiveCooling	0x26DAB0	PAGE	DpiFdoThermalPassiveCooling.c	03cc9011de96fe82
 DpiGetPartitionedInterfaceContextPointer	0x26DC2C	PAGE	DpiGetPartitionedInterfaceContextPointer.c	1142b8d46f1fd8ce
@@ -5917,7 +5917,7 @@ _pVerifyDetailTiming	0x296400	PAGE	_pVerifyDetailTiming.c	331f12ae5422ce48
 ?_UpdateLinkInfo@DXGMONITOR@@QEAAJW4_D3DKMT_DISPLAY_TARGET_USAGE@@@Z	0x297C40	PAGE	DXGMONITOR._UpdateLinkInfo.c	f5152732c88af4e5
 ??0MonitorUsb4State@DxgMonitor@@QEAA@AEBVIMonitorComponentParent@1@PEAUDXGKMON_USB4_HOSTROUTER_INFO@@PEAUPOHANDLE__@@I@Z	0x298008	PAGE	DxgMonitor.MonitorUsb4State.MonitorUsb4State.c	a7906dd36475c316
 ??0USB4_POWERON_WORK_QUEUE@@QEAA@XZ	0x298078	PAGE	USB4_POWERON_WORK_QUEUE.USB4_POWERON_WORK_QUEUE.c	16483e70c5076edc
-??0Usb4HostRouterPoFxRefv2@DxgMonitor@@QEAA@PEAUPOHANDLE__@@IU_LUID@@I@Z	0x2980D0	PAGE	DxgMonitor.Usb4HostRouterPoFxRefv2.Usb4HostRouterPoFxRefv2.c	8cdbd395399f3177
+??0Usb4HostRouterPoFxRefv2@DxgMonitor@@QEAA@PEAUPOHANDLE__@@IU_LUID@@I@Z	0x2980D0	PAGE	DxgMonitor.Usb4HostRouterPoFxRefv2.Usb4HostRouterPoFxRefv2.c	4bb23ca19397e075
 ??1MonitorUsb4State@DxgMonitor@@QEAA@XZ	0x2981D8	PAGE	DxgMonitor.MonitorUsb4State.~MonitorUsb4State.c	7e98e48e365728fc
 ??1USB4_HOSTROUTER_MGR@@QEAA@XZ	0x298234	PAGE	USB4_HOSTROUTER_MGR.~USB4_HOSTROUTER_MGR.c	cd7cfef094b0ff4e
 ??1USB4_POWERON_WORK_QUEUE@@QEAA@XZ	0x29826C	PAGE	USB4_POWERON_WORK_QUEUE.~USB4_POWERON_WORK_QUEUE.c	939d07ee6a4f3989
@@ -8055,7 +8055,7 @@ DxgkIncreaseMonitorUniqueness	0x403DD8	PAGE	DxgkIncreaseMonitorUniqueness.c	4cef
 ?QueryWin32DpiValues@@YAJPEAIPEAU_DPI_SCALE_FACTOR_COLLECTION@@@Z	0x4047B0	PAGE	QueryWin32DpiValues.c	00954fab16be2384
 ?RecommendFunctionalVidPn@VIDPN_MGR@@QEAAJW4_DXGK_RECOMMENDFUNCTIONALVIDPN_REASON@@QEAXIQEAPEAVDMMVIDPN@@@Z	0x4048D4	PAGE	VIDPN_MGR.RecommendFunctionalVidPn.c	b2a7bb52160c96b4
 ?DxgCreateLiveDumpWithWdLogs@@YAJK_K000T_WD_LIVEREPORT_FLAGS@@@Z	0x404C80	PAGE	DxgCreateLiveDumpWithWdLogs.c	4ca90f0236897ffd
-?DxgCreateLiveDumpWithWdLogs2@@YAJK_K000UDXGK_LIVEREPORT_FLAGS@@@Z	0x404CB8	PAGE	DxgCreateLiveDumpWithWdLogs2.c	1e49f6d6612b1aa1
+?DxgCreateLiveDumpWithWdLogs2@@YAJK_K000UDXGK_LIVEREPORT_FLAGS@@@Z	0x404CB8	PAGE	DxgCreateLiveDumpWithWdLogs2.c	915c92329fa543a8
 ?DdiRecommendFunctionalVidPn@ADAPTER_DISPLAY@@QEAAJPEAU_DXGKARG_RECOMMENDFUNCTIONALVIDPN@@@Z	0x404F04	PAGE	ADAPTER_DISPLAY.DdiRecommendFunctionalVidPn.c	41b10ae45779a0ee
 ?AddMode@CCD_MODE_RESULT_SET@@QEAAJAEBUD3DKMT_PATHMODALITY_MODE_RESULT@@@Z	0x4051DC	PAGE	CCD_MODE_RESULT_SET.AddMode.c	439eeb6dd46b4c5d
 ?GetTopology@DXGDMM_VIDPN_INTERFACE_V1_IMPL@@YAJQEAUD3DKMDT_HVIDPN__@@PEAPEAUD3DKMDT_HVIDPNTOPOLOGY__@@PEAPEBU_DXGDMM_VIDPNTOPOLOGY_INTERFACE@@@Z	0x405370	PAGE	DXGDMM_VIDPN_INTERFACE_V1_IMPL.GetTopology.c	86742497d24e55b4

@@ -25,9 +25,9 @@ void __fastcall CFolder::~CFolder(CFolder *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 14);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 19);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 14);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 19);
   ILFree(*((LPITEMIDLIST *)this + 16));
   v3 = (IUnknown *)*((_QWORD *)this + 17);
   if ( v3 )
@@ -36,7 +36,7 @@ void __fastcall CFolder::~CFolder(CFolder *this)
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 17) + 16LL))(*((_QWORD *)this + 17));
   }
   *((_QWORD *)this + 10) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 11);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 11);
   *((_QWORD *)this + 5) = &CImpIDispatch::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 9);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 9);
 }

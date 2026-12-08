@@ -17,7 +17,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_CreateAndAddTile(
         __int64 *a4)
 {
   __int64 v5; // rdi
-  _UNKNOWN **v8; // rbx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rbx
   int IsExclusiveSelection; // edi
   int v10; // edi
   struct DirectUI::Element *v11; // rbx
@@ -29,16 +29,16 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_CreateAndAddTile(
   bool v18; // [rsp+80h] [rbp+18h] BYREF
 
   v5 = a3;
-  v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v8 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Eu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, a2);
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x2Eu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, a2);
+    v8 = WPP_GLOBAL_Control;
   }
   if ( a4 )
   {
     *a4 = 0LL;
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v8 = WPP_GLOBAL_Control;
   }
   v18 = 0;
   IsExclusiveSelection = GetIsExclusiveSelection(a2, (const struct CMappingData *)(a1 + 56 * v5 + 584), &v18);
@@ -81,11 +81,11 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_CreateAndAddTile(
   if ( IsExclusiveSelection < 0 )
   {
 LABEL_15:
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v8 = WPP_GLOBAL_Control;
 LABEL_16:
-    if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 2) != 0 )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d((__int64)v8[2], 0x2Fu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, a2);
+      WPP_SF_d(v8->Logger, 0x2Fu, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, a2);
     }
   }
   return (unsigned int)IsExclusiveSelection;

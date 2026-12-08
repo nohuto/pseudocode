@@ -15,7 +15,7 @@
  *     Feature_DisplayMux_ForceMuxFullSupport__private_IsEnabledDeviceUsageNoInline
  */
 
-__int64 __fastcall DISPLAY_MUX_DEVICE::Init(DISPLAY_MUX_DEVICE *this, struct _UNICODE_STRING *a2)
+__int64 __fastcall DISPLAY_MUX_DEVICE::Init(DISPLAY_MUX_DEVICE *this, const struct _UNICODE_STRING *a2)
 {
   wchar_t *Buffer; // rdx
   PVOID *v4; // rdi
@@ -29,7 +29,7 @@ __int64 __fastcall DISPLAY_MUX_DEVICE::Init(DISPLAY_MUX_DEVICE *this, struct _UN
   PUNICODE_STRING ObjectName; // [rsp+B8h] [rbp+38h] BYREF
   int DeviceObjectPointer; // [rsp+C0h] [rbp+40h] BYREF
 
-  ObjectName = a2;
+  ObjectName = (PUNICODE_STRING)a2;
   DeviceObjectPointer = 0;
   v10[0] = &DeviceObjectPointer;
   v12 = 0;

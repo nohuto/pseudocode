@@ -19,13 +19,13 @@ __int64 __fastcall CTransferConfirmation::_AddStatus(CTransferConfirmation *this
   HLOCAL v2; // rcx
   __int64 v3; // r8
   int v4; // esi
-  const unsigned __int16 **v5; // rdi
+  HSTRING_HEADER *v5; // rdi
   __int64 v6; // rax
   __int64 v7; // rbx
   __int64 v8; // rcx
   __int64 v9; // rdx
-  unsigned __int16 *v10; // rbx
-  const unsigned __int16 *v11; // r14
+  HLOCAL v10; // rbx
+  HLOCAL v11; // r14
   int v13; // [rsp+20h] [rbp-30h]
   HLOCAL v14; // [rsp+30h] [rbp-20h] BYREF
   HLOCAL hMem; // [rsp+38h] [rbp-18h] BYREF
@@ -56,7 +56,7 @@ LABEL_4:
     goto LABEL_4;
   }
 LABEL_5:
-  v5 = (const unsigned __int16 **)((char *)this + 248);
+  v5 = (HSTRING_HEADER *)((char *)this + 248);
   Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(v5);
   v6 = -1LL;
   do
@@ -64,32 +64,32 @@ LABEL_5:
     ++v6;
   }
   while ( *((_WORD *)hMem + v6) );
-  v7 = (__int64)v5[1] + v6;
+  v7 = v6 + *(_QWORD *)&v5->Reserved.Reserved2[8];
   v14 = 0LL;
   LocalFree(0LL);
   v4 = _AllocArray<unsigned short,CTLocalAllocPolicy>(v8, 64, v7 + 1, &v14);
   if ( v4 < 0 )
   {
-    v10 = (unsigned __int16 *)v14;
+    v10 = v14;
   }
   else
   {
     v9 = v7 + 1;
-    v10 = (unsigned __int16 *)v14;
-    v4 = StringCchPrintfW((unsigned __int16 *)v14, v9, *v5, hMem);
+    v10 = v14;
+    v4 = StringCchPrintfW((unsigned __int16 *)v14, v9, (const unsigned __int16 *)v5->Reserved.Reserved1, hMem);
     if ( v4 >= 0 )
     {
-      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v5);
+      Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(v5);
       v11 = v10;
       v10 = 0LL;
       v14 = 0LL;
-      if ( *v5 )
+      if ( v5->Reserved.Reserved1 )
       {
-        LocalFree((HLOCAL)*v5);
+        LocalFree(v5->Reserved.Reserved1);
       }
-      *v5 = v11;
-      v5[2] = (const unsigned __int16 *)-1LL;
-      v5[1] = (const unsigned __int16 *)-1LL;
+      v5->Reserved.Reserved1 = v11;
+      *(_QWORD *)&v5->Reserved.Reserved2[16] = -1LL;
+      *(_QWORD *)&v5->Reserved.Reserved2[8] = -1LL;
     }
   }
   LocalFree(v10);

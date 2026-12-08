@@ -17,7 +17,7 @@ void __fastcall PsEstablishWin32Callouts(__int64 a1)
   v2 = v1;
   if ( v1 )
   {
-    if ( ExCompareExchangeCallBack((signed __int64 *)&PsWin32CallBack, v1, 0LL) )
+    if ( ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PsWin32CallBack, v1, 0LL) )
     {
       PsWin32CalloutsEstablished = 1;
     }

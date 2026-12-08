@@ -33,9 +33,9 @@ _BOOL8 __fastcall CInsertDiscDialog::_IsValidMediaPresent(CInsertDiscDialog *thi
     memset_0(v7, 0, 0x268uLL);
     v3 = (*(__int64 (__fastcall **)(__int64, char *, _BYTE *))(*(_QWORD *)v6 + 32LL))(v6, (char *)this + 4, v7);
     v2 = v3 != -2147024875 && v3 != -2147024809 || !(unsigned int)PathIsRemovable((const unsigned __int16 *)this + 2);
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_23f6f9ce31a83e34616fa4acb5336746_Traceguids, v2);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_23f6f9ce31a83e34616fa4acb5336746_Traceguids, v2);
     }
   }
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v6);
@@ -46,9 +46,9 @@ LABEL_12:
     LODWORD(v6) = 0;
     CDBurn_MediaSupportedForBurn(*(unsigned int *)this, v5, (int *)&v6);
     v2 = v5[0] || (_DWORD)v6;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xCu, (__int64)&WPP_23f6f9ce31a83e34616fa4acb5336746_Traceguids, v2);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xCu, (__int64)&WPP_23f6f9ce31a83e34616fa4acb5336746_Traceguids, v2);
     }
   }
   return v2;

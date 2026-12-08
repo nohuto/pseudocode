@@ -28,7 +28,7 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
         char a5,
         char a6,
         char a7,
-        __int64 a8)
+        _WHEA_RECOVERY_CONTEXT *a8)
 {
   char v8; // r15
   unsigned __int64 v9; // rbx
@@ -39,12 +39,12 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
   char v15; // bl
   BOOLEAN NotifyAllOfflinesPolicy; // al
   BOOLEAN v17; // r15
-  char v18; // bl
+  _WHEA_IN_USE_PAGE_NOTIFY_FLAGS v18; // bl
   int v21; // [rsp+34h] [rbp-65h]
   __int64 v22; // [rsp+38h] [rbp-61h] BYREF
   __int64 v23; // [rsp+40h] [rbp-59h] BYREF
   LARGE_INTEGER StartAddress; // [rsp+48h] [rbp-51h] BYREF
-  struct _SINGLE_LIST_ENTRY *v25; // [rsp+50h] [rbp-49h]
+  unsigned __int64 v25; // [rsp+50h] [rbp-49h]
   __int128 *v26; // [rsp+58h] [rbp-41h]
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+60h] [rbp-39h] BYREF
   _TBYTE v28; // [rsp+80h] [rbp-19h]
@@ -55,7 +55,7 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
   v9 = a2 << 12;
   memset(&Entry, 0, sizeof(Entry));
   v28 = 0.0;
-  v25 = (struct _SINGLE_LIST_ENTRY *)(a2 << 12);
+  v25 = a2 << 12;
   v22 = a2 << 12;
   v23 = 4096LL;
   if ( a5 )
@@ -79,10 +79,10 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
       return v14;
     }
     v15 = 0;
-    *(_BYTE *)(a8 + 48) = 0;
+    a8->PageInfo[0].NotifyFlags.AsUCHAR = 0;
     if ( a4 )
     {
-      *(_BYTE *)(a8 + 48) = 1;
+      a8->PageInfo[0].NotifyFlags.AsUCHAR = 1;
       v15 = 1;
     }
     NotifyAllOfflinesPolicy = WheaGetNotifyAllOfflinesPolicy();
@@ -91,11 +91,11 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
     {
       if ( NotifyAllOfflinesPolicy )
       {
-        v18 = v15 | 0x40;
-        *(_BYTE *)(a8 + 48) = v18;
+        v18.AsUCHAR = v15 | 0x40;
+        a8->PageInfo[0].NotifyFlags = v18;
         if ( !v14 )
         {
-          *(_BYTE *)(a8 + 48) = v18 | 0x80;
+          a8->PageInfo[0].NotifyFlags.AsUCHAR = v18.AsUCHAR | 0x80;
         }
       }
       WheapCallInUsePageNotificationCallbacks(a2, a5, 1u, a8);
@@ -113,7 +113,7 @@ __int64 __fastcall WheapAttemptPhysicalPageOffline(
     *(_DWORD *)((char *)&v28 + 5) = a2;
     HIBYTE(v28) = v17;
     WheaLogInternalEvent(&Entry);
-    v9 = (unsigned __int64)v25;
+    v9 = v25;
     v8 = 0;
   }
   if ( *(_BYTE *)off_140E09648 )

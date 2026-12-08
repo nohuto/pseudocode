@@ -130,7 +130,12 @@ LABEL_36:
     }
     memset(&hstringHeader, 0, sizeof(hstringHeader));
     StringWithSourceTitle = -2147467259;
-    if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0xAB8u, v13, (const unsigned __int16 **)&v45, &v44) )
+    if ( Windows::Internal::ResourceString::FindAndSize(
+           (HINSTANCE)&_ImageBase,
+           0xAB8u,
+           v13,
+           (const unsigned __int16 **)&v45,
+           &v44) )
     {
       StringWithSourceTitle = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                                 (__int64)&hstringHeader,
@@ -167,7 +172,12 @@ LABEL_35:
           goto LABEL_26;
       }
       StringWithSourceTitle = -2147467259;
-      if ( !Windows::Internal::ResourceString::FindAndSize(&_ImageBase, v18, v17, (const unsigned __int16 **)&v45, &v44) )
+      if ( !Windows::Internal::ResourceString::FindAndSize(
+              (HINSTANCE)&_ImageBase,
+              v18,
+              v17,
+              (const unsigned __int16 **)&v45,
+              &v44) )
       {
 LABEL_24:
         if ( StringWithSourceTitle >= 0 )

@@ -33,10 +33,10 @@ SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice *__fast
   void **v11; // [rsp+40h] [rbp-40h] BYREF
   _BYTE v12[48]; // [rsp+48h] [rbp-38h] BYREF
   volatile signed __int32 *v13; // [rsp+78h] [rbp-8h]
-  volatile signed __int32 *v14; // [rsp+A0h] [rbp+20h] BYREF
+  SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice *v14; // [rsp+A0h] [rbp+20h] BYREF
   volatile signed __int32 *v15; // [rsp+A8h] [rbp+28h] BYREF
 
-  v14 = (volatile signed __int32 *)this;
+  v14 = this;
   SystemSettings::DataModel::CListSetting::CListSetting(this);
   SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::SpeechPrivacy::SpeechSettingState>::CCallback::CCallback((_QWORD *)this + 26);
   *(_QWORD *)this = &SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
@@ -83,14 +83,14 @@ SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice *__fast
   v5 = v4 >> 31;
   *((_BYTE *)this + 240) = (v4 & 0x80000000) == 0;
   v6 = v13;
-  v14 = v13;
+  v14 = (SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice *)v13;
   if ( v13 )
   {
     _InterlockedIncrement(v13 + 70);
   }
   tip2::details::shared_data<1,0,0>::begin_update((__int64)(v6 + 2));
   *((_BYTE *)v6 + 272) = v5;
-  tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInitializationTest,_tip_CopilotHardwareKeyInitializationTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInitializationTest,_tip_CopilotHardwareKeyInitializationTest>>(&v14);
+  tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInitializationTest,_tip_CopilotHardwareKeyInitializationTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInitializationTest,_tip_CopilotHardwareKeyInitializationTest>>((volatile signed __int32 **)&v14);
   tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)(v13 + 2));
   tip2::test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyInitializationTest,_tip_CopilotHardwareKeyInitializationTest>>::~test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyInitializationTest,_tip_CopilotHardwareKeyInitializationTest>>((__int64)&v11);
   return this;

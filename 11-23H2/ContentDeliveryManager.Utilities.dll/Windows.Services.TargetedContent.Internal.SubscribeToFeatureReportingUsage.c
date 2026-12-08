@@ -27,7 +27,7 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::SubscribeToFeat
   std::_Ref_count_base *v11; // rcx
   std::_Ref_count_base *v13; // rcx
   int v14; // [rsp+20h] [rbp-38h]
-  __int64 v15[3]; // [rsp+40h] [rbp-18h] BYREF
+  HSTRING_HEADER v15; // [rsp+40h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
   unsigned int v18; // [rsp+70h] [rbp+18h] BYREF
   unsigned int v19; // [rsp+78h] [rbp+20h] BYREF
@@ -49,10 +49,10 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::SubscribeToFeat
         v14);
     }
     v8.Value = Windows::Services::TargetedContent::Internal::GetWnfStateForTrigger(this, v7).Value;
-    v15[1] = v8.Value;
-    Windows::Services::TargetedContent::Internal::MakeFeatureUsageListener(v15);
-    v9 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v15[0] + 24LL))(
-           v15[0],
+    *(struct _WNF_STATE_NAME *)&v15.Reserved.Reserved2[8] = v8;
+    Windows::Services::TargetedContent::Internal::MakeFeatureUsageListener(&v15);
+    v9 = (*(__int64 (__fastcall **)(PVOID, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v15.Reserved.Reserved1 + 24LL))(
+           v15.Reserved.Reserved1,
            v19,
            (unsigned __int16)v18,
            0LL);
@@ -65,7 +65,7 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::SubscribeToFeat
         (const char *)(unsigned int)v9,
         v8.Data[0]);
     }
-    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(v15);
+    wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v15);
   }
   catch ( ... )
   {

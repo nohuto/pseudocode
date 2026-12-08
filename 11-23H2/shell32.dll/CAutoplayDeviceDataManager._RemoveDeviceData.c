@@ -49,7 +49,8 @@ __int64 __fastcall CAutoplayDeviceDataManager::_RemoveDeviceData(CAutoplayDevice
         CAutoplayDeviceData::Release((CAutoplayDeviceData *)Ptr);
         DPA_DeletePtr(*((HDPA *)this + 9), v8);
         v5 = 0;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           v10 = (int *)*((_QWORD *)this + 9);
           if ( v10 )
@@ -58,7 +59,7 @@ __int64 __fastcall CAutoplayDeviceDataManager::_RemoveDeviceData(CAutoplayDevice
           }
           v12 = v4;
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xDu,
             (__int64)&WPP_d5c129001d7e3d03ddfee87467b7878d_Traceguids,
             lpString2,

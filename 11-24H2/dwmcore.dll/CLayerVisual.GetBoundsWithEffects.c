@@ -26,7 +26,7 @@ __int64 __fastcall CLayerVisual::GetBoundsWithEffects(CDropShadow **this, const 
   signed __int32 v13; // eax
   float v14[2]; // [rsp+30h] [rbp-50h] BYREF
   float v15; // [rsp+38h] [rbp-48h] BYREF
-  float v16[4]; // [rsp+40h] [rbp-40h]
+  _QWORD v16[2]; // [rsp+40h] [rbp-40h]
   __m128i v17; // [rsp+50h] [rbp-30h] BYREF
 
   BoundsWithEffects = CVisual::GetBoundsWithEffects((CLayerVisual *)this, a2, a3);
@@ -41,7 +41,7 @@ __int64 __fastcall CLayerVisual::GetBoundsWithEffects(CDropShadow **this, const 
   {
     v17 = 0LL;
     Radius = CDropShadow::GetRadius(v7);
-    *(_QWORD *)v16 = *((_QWORD *)v9 + 12);
+    v16[0] = *((_QWORD *)v9 + 12);
     if ( CDropShadow::GetMaskForLayerVisualNoRef(v9) )
     {
       v14[0] = 0.0;
@@ -68,10 +68,10 @@ __int64 __fastcall CLayerVisual::GetBoundsWithEffects(CDropShadow **this, const 
       && *(float *)&v17.m128i_i32[3] > *(float *)&v17.m128i_i32[1] )
     {
       TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::Inflate((float *)v17.m128i_i32, Radius, Radius);
-      *(float *)&v17.m128i_i32[1] = *(float *)&v17.m128i_i32[1] + v16[1];
-      *(float *)v17.m128i_i32 = *(float *)v17.m128i_i32 + v16[0];
-      *(float *)&v17.m128i_i32[2] = *(float *)&v17.m128i_i32[2] + v16[0];
-      *(float *)&v17.m128i_i32[3] = *(float *)&v17.m128i_i32[3] + v16[1];
+      *(float *)&v17.m128i_i32[1] = *(float *)&v17.m128i_i32[1] + *((float *)v16 + 1);
+      *(float *)v17.m128i_i32 = *(float *)v17.m128i_i32 + *(float *)v16;
+      *(float *)&v17.m128i_i32[2] = *(float *)&v17.m128i_i32[2] + *(float *)v16;
+      *(float *)&v17.m128i_i32[3] = *(float *)&v17.m128i_i32[3] + *((float *)v16 + 1);
       TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(
         (float *)a3->m128i_i32,
         (float *)v17.m128i_i32);

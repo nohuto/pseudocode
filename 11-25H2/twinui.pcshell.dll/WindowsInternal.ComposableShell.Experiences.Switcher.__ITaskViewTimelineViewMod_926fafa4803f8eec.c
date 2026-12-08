@@ -17,16 +17,16 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::__IT
 {
   int v3; // eax
   __int64 v4; // rbx
-  CWin32ApplicationView *v6; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown *v6; // [rsp+40h] [rbp+8h] BYREF
 
   v6 = 0LL;
-  v3 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, CWin32ApplicationView **))(*(_QWORD *)a1 + 56LL))(
+  v3 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, struct IUnknown **))(*(_QWORD *)a1 + 56LL))(
          a1,
          a2,
          a3,
          &v6);
   __abi_ThrowIfFailed(v3);
-  v4 = __abi_winrt_ptr_ctor((__int64)v6);
-  __abi_winrt_ptr_dtor(v6);
+  v4 = __abi_winrt_ptr_ctor(v6);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v6);
   return v4;
 }

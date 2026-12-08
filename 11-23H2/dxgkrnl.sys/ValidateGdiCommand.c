@@ -29,9 +29,9 @@ unsigned __int8 __fastcall ValidateGdiCommand(
   unsigned __int64 v15; // rax
   unsigned int v17; // r9d
   __int64 v18; // rdi
-  const unsigned __int8 *v19; // rcx
+  unsigned __int8 *v19; // rcx
   unsigned __int8 *v20; // rsi
-  char v21; // bl
+  unsigned __int8 v21; // bl
   __int64 v22; // rdi
   const wchar_t *v23; // r9
   int v24; // edi

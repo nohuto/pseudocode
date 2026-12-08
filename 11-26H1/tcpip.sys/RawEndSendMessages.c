@@ -17,7 +17,7 @@ __int64 __fastcall RawEndSendMessages(__int64 a1, __int64 a2, char a3)
   __int64 v9; // rdx
 
   v3 = *(volatile signed __int32 **)(a1 + 8);
-  NetioRestoreNetBufferList(a2);
+  NetioRestoreNetBufferList((_NET_BUFFER_LIST *)a2);
   v7 = *(PMDL *)a1;
   if ( *(_QWORD *)a1 )
   {

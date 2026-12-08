@@ -45,7 +45,7 @@ BOOLEAN __stdcall KeSetTimerEx(PKTIMER Timer, LARGE_INTEGER DueTime, LONG Period
     SchedulerAssist[5] |= v17;
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v11 = KiCancelTimer((__int64)Timer, 0);
+  v11 = KiCancelTimer(Timer, 0);
   v12 = 1;
   if ( KiGlobalTimerResolutionRequests
     || !CurrentPrcb->NestingLevel && PsTimerResolutionActive((__int64)KeGetCurrentThread()->ApcState.Process) )
@@ -56,13 +56,11 @@ BOOLEAN __stdcall KeSetTimerEx(PKTIMER Timer, LARGE_INTEGER DueTime, LONG Period
   Timer->Dpc = v7;
   Timer->Period = Period;
   if ( (unsigned int)KiComputeDueTime(&Timer->Header.LockNV, DueTime.QuadPart, 0, &v18)
-    && (v14 = v18,
-        Timer->Header.SignalState = (int)v13,
-        KiInsertTimerTable((__int64)CurrentPrcb, (__int64)Timer, (__int64)Dpc, v14, v13)) )
+    && (v14 = v18, Timer->Header.SignalState = (int)v13, KiInsertTimerTable(CurrentPrcb, Timer, Dpc, v14, v13)) )
   {
     if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
     {
-      KiTraceSetTimer((__int64)Timer, (__int64)Dpc, 0);
+      KiTraceSetTimer(Timer, (__int64)Dpc, 0);
     }
     else
     {
@@ -71,8 +69,8 @@ BOOLEAN __stdcall KeSetTimerEx(PKTIMER Timer, LARGE_INTEGER DueTime, LONG Period
   }
   else
   {
-    KiTimerWaitTest((__int64)CurrentPrcb, (__int64)Timer, 0LL);
+    KiTimerWaitTest(CurrentPrcb, Timer, 0LL);
   }
-  KiExitDispatcher((__int64)CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 0, CurrentIrql);
   return v11;
 }

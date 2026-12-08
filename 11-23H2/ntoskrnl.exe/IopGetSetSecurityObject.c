@@ -233,7 +233,7 @@ __int64 __fastcall IopGetSetSecurityObject(
       CurrentStackLocation[-1].Parameters.QueryDirectory.FileName = (PUNICODE_STRING)a4;
     }
     CurrentStackLocation[-1].FileObject = v13;
-    IopQueueThreadIrp((__int64)v24);
+    IopQueueThreadIrp(v24);
     v29 = KeGetCurrentThread();
     ++v29->OtherOperationCount;
     __incgsdword(0x2EE4u);

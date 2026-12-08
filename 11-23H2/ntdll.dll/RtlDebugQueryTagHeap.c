@@ -29,7 +29,7 @@ PWSTR __fastcall RtlDebugQueryTagHeap(_DWORD *HeapHandle, ULONG a2, USHORT a3, B
   int v17; // eax
   signed __int32 v19[8]; // [rsp+30h] [rbp-78h] BYREF
   char v20; // [rsp+60h] [rbp-48h]
-  PWSTR TagHeap; // [rsp+70h] [rbp-38h]
+  WCHAR *TagHeap; // [rsp+70h] [rbp-38h]
   _DWORD *v22; // [rsp+B0h] [rbp+8h] BYREF
   ULONG v23; // [rsp+B8h] [rbp+10h]
 

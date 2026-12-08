@@ -18,25 +18,24 @@
 void __fastcall MiConvertAndFlushWsleVas(__int64 a1, __int64 a2)
 {
   unsigned __int64 v4; // rbx
-  __int64 v5; // rbp
+  ULONG_PTR v5; // rbp
   __int64 *ProcessorFlushList; // r15
-  char v7; // r13
+  unsigned __int8 v7; // r13
   __int64 v8; // rcx
   unsigned __int64 valid; // r12
   __int64 v10; // rbx
   unsigned __int64 v11; // r14
   unsigned __int64 v12; // r10
-  __int64 v13; // rdx
-  ULONG_PTR v14; // [rsp+80h] [rbp+18h] BYREF
+  ULONG_PTR v13; // [rsp+80h] [rbp+18h] BYREF
 
   if ( *(_DWORD *)(a2 + 28) )
   {
     v4 = *(_QWORD *)(a2 + 40);
     v5 = 0LL;
     ProcessorFlushList = 0LL;
-    v7 = MiLockWorkingSetShared(a1);
-    valid = MiLockLowestValidPageTableEx(a1, ((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, &v14, 0);
-    v14 = valid;
+    v7 = MiLockWorkingSetShared((_KPROCESS *)a1);
+    valid = MiLockLowestValidPageTableEx(a1, ((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, &v13, 0);
+    v13 = valid;
     if ( valid == ((v4 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL )
     {
       v10 = 0LL;
@@ -54,7 +53,7 @@ void __fastcall MiConvertAndFlushWsleVas(__int64 a1, __int64 a2)
               if ( !ProcessorFlushList )
               {
                 ProcessorFlushList = MiGetProcessorFlushList();
-                v5 = (__int64)(ProcessorFlushList + 517);
+                v5 = (ULONG_PTR)(ProcessorFlushList + 517);
                 MiInitializeTbFlushList(
                   (__int64)(ProcessorFlushList + 517),
                   a1,
@@ -68,17 +67,16 @@ void __fastcall MiConvertAndFlushWsleVas(__int64 a1, __int64 a2)
           v10 = (unsigned int)(v10 + 1);
         }
         while ( (unsigned int)v10 < *(_DWORD *)(a2 + 28) );
-        valid = v14;
+        valid = v13;
         if ( v5 )
         {
-          MiFreeWsleList(a1, v5, 0LL);
+          MiFreeWsleList(a1, v5, 0);
           MiReleaseProcessorFlushList();
         }
       }
     }
     MiUnlockPageTable(a1, valid);
-    LOBYTE(v13) = v7;
-    MiUnlockWorkingSetShared(a1, v13);
+    MiUnlockWorkingSetShared(a1, v7);
     *(_DWORD *)(a2 + 28) = 0;
   }
 }

@@ -23,6 +23,6 @@ CTimeZoneLogicSingleton *__fastcall CTimeZoneLogicSingleton::CTimeZoneLogicSingl
   InitializeCriticalSectionEx(&stru_1803A73B8, 0, 0);
   qword_1803A73E0 = 0LL;
   dword_1803A73E8 = 0;
-  word_1803A728A = 0;
+  word_1803A728A[0] = 0;
   return (CTimeZoneLogicSingleton *)g_TimeZoneLogicSingleton;
 }

@@ -93,7 +93,7 @@ __int64 __fastcall MiCopyOnWrite(ULONG_PTR BugCheckParameter2, unsigned __int64 
   int v30; // edx
   __int16 v31; // di
   unsigned __int64 v32; // rax
-  __int64 v33; // rbx
+  unsigned __int64 v33; // rbx
   unsigned __int64 v34; // rdx
   volatile __int64 *v35; // rdi
   ULONG_PTR v36; // rbx
@@ -133,7 +133,7 @@ __int64 __fastcall MiCopyOnWrite(ULONG_PTR BugCheckParameter2, unsigned __int64 
   unsigned __int64 v71; // [rsp+90h] [rbp-70h]
   __int64 v72; // [rsp+98h] [rbp-68h]
   ULONG_PTR v73; // [rsp+A0h] [rbp-60h]
-  __int128 v74; // [rsp+A8h] [rbp-58h] BYREF
+  LIST_ENTRY v74; // [rsp+A8h] [rbp-58h] BYREF
   __int128 v75; // [rsp+B8h] [rbp-48h] BYREF
   __int128 v76; // [rsp+C8h] [rbp-38h]
   _QWORD v77[18]; // [rsp+E0h] [rbp-20h] BYREF
@@ -430,7 +430,7 @@ LABEL_27:
     {
       PagePriorityThread = PsGetPagePriorityThread((__int64)CurrentThread);
     }
-    if ( (DWORD1(PerfGlobalGroupMask) & 0x8000001) != 0 )
+    if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x8000001) != 0 )
     {
       v15 |= 4u;
     }
@@ -473,7 +473,7 @@ LABEL_27:
       *((_QWORD *)&v76 + 1) |= 8uLL;
       v78[0] = &v75;
       v78[1] = 32LL;
-      EtwTraceKernelEvent((unsigned int)v78, 1, 671088641, 642, 289413892);
+      EtwTraceKernelEvent((__int64)v78, 1u, 0x28000001u, 642, 289413892);
     }
     else
     {
@@ -526,7 +526,7 @@ LABEL_54:
           if ( (v31 & 0x20) != 0 || (v33 & 0x42) == 0 )
           {
             MI_INTERLOCKED_EXCHANGE_PTE((volatile __int64 *)v62, v33);
-            MiFlushTbList(&v79);
+            MiFlushTbList((__int64)&v79);
             goto LABEL_66;
           }
           v34 = v33 & 0xFFFFFFFFFFFFFBFEuLL | 0x400;
@@ -538,7 +538,7 @@ LABEL_54:
               v52 = (volatile __int64 *)v62;
               *(_QWORD *)v62 = v34;
               MiWritePteShadow((__int64)v52);
-              MiFlushTbList(&v79);
+              MiFlushTbList((__int64)&v79);
 LABEL_174:
               if ( !MiPteHasShadow() )
               {
@@ -607,7 +607,7 @@ LABEL_66:
           }
           v35 = (volatile __int64 *)v62;
           *(_QWORD *)v62 = v34;
-          MiFlushTbList(&v79);
+          MiFlushTbList((__int64)&v79);
           if ( !v59 )
           {
 LABEL_65:
@@ -634,9 +634,9 @@ LABEL_52:
     }
     goto LABEL_52;
   }
-  MiInitializePageColorBase(SessionVm, v9, (__int64)&v74);
-  v22 = _InterlockedExchangeAdd((volatile signed __int32 *)v74, 1u);
-  Page = MiGetPage(v72, DWORD2(v74) & (unsigned int)v22 | HIDWORD(v74), 0);
+  MiInitializePageColorBase(SessionVm, v9, &v74);
+  v22 = _InterlockedExchangeAdd((volatile signed __int32 *)v74.Flink, 1u);
+  Page = MiGetPage(v72, (__int64)v74.Blink & v22 | HIDWORD(v74.Blink), 0);
   if ( Page != -1LL )
   {
     v21 = v55;

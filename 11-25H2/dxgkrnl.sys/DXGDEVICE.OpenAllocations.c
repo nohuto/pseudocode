@@ -31,7 +31,7 @@ __int64 __fastcall DXGDEVICE::OpenAllocations(
   UINT v18; // ebx
   int v19; // esi
   UINT NumAllocations; // edx
-  DXGK_OPENALLOCATIONINFO *pOpenAllocation; // rcx
+  struct _DXGK_OPENALLOCATIONINFO *pOpenAllocation; // rcx
   UINT v22; // r12d
   __int64 v23; // r9
   struct _D3DDDI_ALLOCATIONINFO2 *v24; // r8

@@ -106,11 +106,7 @@ LABEL_10:
     LODWORD(v11) = RESOURCE_HUB_STRING_PRINTF(v29, 0x22uLL, L"%0*I64x");
     if ( (int)v11 >= 0 )
     {
-      LODWORD(v11) = RESOURCE_HUB_UNICODE_STRING_PRINTF(
-                       (__int64)&Destination,
-                       L"%s%s",
-                       L"\\Device\\RESOURCE_HUB\\",
-                       v29);
+      LODWORD(v11) = RESOURCE_HUB_UNICODE_STRING_PRINTF(&Destination, L"%s%s", L"\\Device\\RESOURCE_HUB\\", v29);
     }
     if ( (int)v11 >= 0 )
     {

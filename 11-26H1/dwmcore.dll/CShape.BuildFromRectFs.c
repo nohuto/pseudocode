@@ -57,7 +57,7 @@ LABEL_10:
     16LL,
     4LL,
     (void (__fastcall *)(char *))TMilRect_<int,tagRECT,Mil3DRectL,D2D_POINTANDSIZE_L,RectUniqueness::_CMilRectL_>::TMilRect_<int,tagRECT,Mil3DRectL,D2D_POINTANDSIZE_L,RectUniqueness::_CMilRectL_>);
-  v15[0] = *(struct tagRECT *)CMilRectLFromD2D_RECT_F(v14, (__int64)a1);
+  v15[0] = *(struct tagRECT *)CMilRectLFromD2D_RECT_F(v14, a1);
   v11 = MIDL_user_allocate(0x60uLL);
   v10 = v11;
   if ( v11 )

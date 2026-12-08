@@ -177,7 +177,7 @@ LABEL_46:
         v22 = 1;
       }
     }
-    IopResetEvent((__int64)v19);
+    IopResetEvent(v19);
     RelatedDeviceObject = IoGetRelatedDeviceObject(v19);
     Object = RelatedDeviceObject;
     Irp = IopAllocateIrpExReturn((__int64)RelatedDeviceObject, RelatedDeviceObject->StackSize, v22);

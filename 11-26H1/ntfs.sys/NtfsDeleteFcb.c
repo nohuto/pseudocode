@@ -96,7 +96,7 @@ void __fastcall NtfsDeleteFcb(__int64 a1, __int64 *a2, char *a3)
   __int64 v70; // rcx
   _QWORD *v71; // rdx
   __int64 v72; // [rsp+20h] [rbp-58h]
-  unsigned __int64 v73; // [rsp+80h] [rbp+8h] BYREF
+  __int64 v73; // [rsp+80h] [rbp+8h] BYREF
   __int64 *v74; // [rsp+88h] [rbp+10h] BYREF
   char v75; // [rsp+90h] [rbp+18h] BYREF
   __int64 v76; // [rsp+98h] [rbp+20h]

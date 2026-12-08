@@ -14,31 +14,26 @@ __int64 __fastcall DxgkSubmitCommand(struct _D3DKMT_SUBMITCOMMAND *a1, __int64 a
 {
   __int64 CurrentProcess; // rax
   __int64 ProcessDxgProcess; // rax
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  struct DXGPROCESS *v7; // rdi
-  __int64 v8; // rcx
-  struct DXGPROCESS *v9; // rbx
-  unsigned int v10; // edi
-  __int64 v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // rax
+  __int64 v5; // r8
+  struct DXGPROCESS *v6; // rdi
+  struct DXGPROCESS *v7; // rbx
+  unsigned int v8; // edi
+  __int64 v10; // rax
+  __int64 v11; // rax
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
 
-  CurrentProcess = PsGetCurrentProcess(a1, a2);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
-  v7 = (struct DXGPROCESS *)ProcessDxgProcess;
-  if ( !ProcessDxgProcess
-    || (v8 = *(_DWORD *)(ProcessDxgProcess + 408) >> 7, (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) != 0) )
+  v6 = (struct DXGPROCESS *)ProcessDxgProcess;
+  if ( !ProcessDxgProcess || (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) != 0 )
   {
     Current = DXGTHREAD::GetCurrent();
     if ( Current )
     {
-      v9 = (struct DXGPROCESS *)*((_QWORD *)Current + 3);
-      if ( v9 )
+      v7 = (struct DXGPROCESS *)*((_QWORD *)Current + 3);
+      if ( v7 )
       {
         goto LABEL_4;
       }
@@ -47,8 +42,8 @@ __int64 __fastcall DxgkSubmitCommand(struct _D3DKMT_SUBMITCOMMAND *a1, __int64 a
     {
       CurrentThread = KeGetCurrentThread();
       Global = (KSPIN_LOCK *)DXGGLOBAL::GetGlobal();
-      v9 = DXGGLOBAL::SearchDxgThreadList(Global, CurrentThread);
-      if ( v9 )
+      v7 = DXGGLOBAL::SearchDxgThreadList(Global, CurrentThread);
+      if ( v7 )
       {
         goto LABEL_4;
       }
@@ -57,19 +52,19 @@ __int64 __fastcall DxgkSubmitCommand(struct _D3DKMT_SUBMITCOMMAND *a1, __int64 a
       DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"Failed to find DXGPROCESS", 3012LL, 0LL, 0LL, 0LL, 0LL);
     }
   }
-  v9 = v7;
-  if ( !v7 )
+  v7 = v6;
+  if ( !v6 )
   {
-    v12 = PsGetCurrentProcess(v8, v5);
-    WdLogSingleEntry2(2LL, v12, -1073741811LL);
+    v10 = PsGetCurrentProcess();
+    WdLogSingleEntry2(2LL, v10, -1073741811LL);
     WdLogGlobalForLineNumber = 2092;
-    v15 = PsGetCurrentProcess(v14, v13);
+    v11 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"unexpected process 0x%I64x returning 0x%I64x",
-      v15,
+      v11,
       -1073741811LL,
       0LL,
       0LL,
@@ -77,11 +72,11 @@ __int64 __fastcall DxgkSubmitCommand(struct _D3DKMT_SUBMITCOMMAND *a1, __int64 a
     return 3221225485LL;
   }
 LABEL_4:
-  v10 = DxgkSubmitCommandInternal(a1, v9, v6);
-  if ( (int)(v10 + 0x80000000) >= 0
-    && v10 != -1073741130
+  v8 = DxgkSubmitCommandInternal(a1, v7, v5);
+  if ( (int)(v8 + 0x80000000) >= 0
+    && v8 != -1073741130
     && !g_DwmRenderDebugMode
-    && (*((_DWORD *)v9 + 102) & 4) != 0
+    && (*((_DWORD *)v7 + 102) & 4) != 0
     && !KdRefreshDebuggerNotPresent() )
   {
     DbgPrintEx(
@@ -93,9 +88,9 @@ LABEL_4:
       "To disable debug breaks for DWM render failures, run \"?? dxgmms2!g_DwmRenderDebugMode=1\" command,\n"
       "or \"ed 0x%p 1\"\n"
       "\n",
-      v10,
+      v8,
       (const void *)&g_DwmRenderDebugMode);
     __debugbreak();
   }
-  return v10;
+  return v8;
 }

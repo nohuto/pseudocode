@@ -30,8 +30,8 @@ NTSTATUS NtQueueApcThreadEx2(
   PVOID v15; // rsi
   _KPROCESS *Process; // rcx
   _BYTE *Pool2; // rbx
-  void (__fastcall *v18)(void *); // r9
-  void (__stdcall *v19)(PVOID); // rbp
+  void *v18; // r9
+  void *v19; // rbp
   int v20; // ebx
   __int16 v21; // ax
   __int64 v22; // rax
@@ -87,9 +87,9 @@ LABEL_4:
           goto LABEL_16;
         }
         v12 = 1;
-        v18 = (void (__fastcall *)(void *))PspUserApcReserveKernelRoutine;
+        v18 = PspUserApcReserveKernelRoutine;
         Pool2 = v23 + 8;
-        v19 = (void (__stdcall *)(PVOID))PspUserApcReserveRundownRoutine;
+        v19 = PspUserApcReserveRundownRoutine;
       }
       else
       {
@@ -99,7 +99,7 @@ LABEL_4:
           v20 = -1073741801;
           goto LABEL_16;
         }
-        v18 = (void (__fastcall *)(void *))KeSpecialUserApcKernelRoutine;
+        v18 = KeSpecialUserApcKernelRoutine;
         if ( !v11 )
         {
           v18 = PspUserApcKernelRoutine;

@@ -24,24 +24,24 @@ void __fastcall ndisInvokeNextSendHandler(
   __int64 v6; // rax
   struct _NDIS_OBJECT_HEADER *v7; // rbx
   unsigned int v8; // esi
-  __int64 *v11; // r15
+  struct _NET_BUFFER_LIST **v11; // r15
   void *v12; // r10
   void (*v13)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int); // r13
-  __int64 v14; // rsi
+  struct _NET_BUFFER_LIST *v14; // rsi
   struct _NDIS_OBJECT_HEADER *v15; // r14
   __int64 v16; // rdi
-  __int64 v17; // rsi
-  unsigned int v18; // r14d
-  unsigned int v19; // ecx
-  __int64 v20; // rdi
-  __int64 v21; // rdi
+  struct _NET_BUFFER_LIST *v17; // rsi
+  unsigned int ChildRefCount; // r14d
+  unsigned int NdisReserved2; // ecx
+  struct _NET_BUFFER_LIST *Scratch; // rdi
+  struct _NET_BUFFER_LIST *v21; // rdi
   unsigned int v22; // r15d
   unsigned int v23; // ecx
-  __int64 v24; // r14
+  struct _NET_BUFFER_LIST *v24; // r14
   void *v25; // r14
   unsigned int v26; // ecx
   unsigned int v27; // edx
-  __int64 v28; // r15
+  struct _NET_BUFFER_LIST *v28; // r15
   unsigned __int64 v29; // r12
   __int64 v30; // rcx
   unsigned __int64 v31; // rdx
@@ -89,7 +89,7 @@ LABEL_2:
   if ( (a3 & 1) != 0 || KeGetCurrentIrql() == 2 )
   {
     LODWORD(v6) = KeGetPcr()->Prcb.Number;
-    v11 = v59;
+    v11 = (struct _NET_BUFFER_LIST **)v59;
     v12 = a5;
     v13 = a6;
     v50 = v6;
@@ -119,11 +119,11 @@ LABEL_2:
         *v11 = 0LL;
         do
         {
-          v18 = *(_DWORD *)(v14 + 132);
-          v19 = *(_DWORD *)(v14 + 140);
-          v20 = *(_QWORD *)(v14 + 112);
-          *(_DWORD *)(v14 + 132) = 0;
-          v61 = v19;
+          ChildRefCount = v14->ChildRefCount;
+          NdisReserved2 = v14->NdisReserved2;
+          Scratch = (struct _NET_BUFFER_LIST *)v14->Scratch;
+          v14->ChildRefCount = 0;
+          v61 = NdisReserved2;
           if ( byte_1401257C0 )
           {
             if ( v7->Type == 5 )
@@ -135,30 +135,34 @@ LABEL_2:
                 {
                   PktMonClientNblLogNdis((__int64)&v7[222], v14, a3, 2);
                   v12 = v47;
-                  v19 = v61;
+                  NdisReserved2 = v61;
                 }
               }
             }
           }
           if ( ndisVerifierNdisDispatch && v7->Type == 5 && (v45 = *(_QWORD *)&v7[194].Type) != 0 )
           {
-            (*((void (__fastcall **)(void *, __int64, _QWORD, _QWORD, __int64, void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int)))ndisVerifierNdisDispatch
+            (*((void (__fastcall **)(void *, struct _NET_BUFFER_LIST *, _QWORD, _QWORD, __int64, void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int)))ndisVerifierNdisDispatch
              + 10))(
               v12,
               v14,
-              v19,
-              v18,
+              NdisReserved2,
+              ChildRefCount,
               v45,
               v13);
           }
           else
           {
-            ((void (__fastcall *)(void *, __int64, _QWORD, _QWORD))v13)(v12, v14, v19, v18);
+            ((void (__fastcall *)(void *, struct _NET_BUFFER_LIST *, _QWORD, _QWORD))v13)(
+              v12,
+              v14,
+              NdisReserved2,
+              ChildRefCount);
           }
           v12 = v47;
-          v14 = v20;
+          v14 = Scratch;
         }
-        while ( v20 );
+        while ( Scratch );
         break;
       }
       *(_BYTE *)(v16 + 16) = 1;
@@ -169,10 +173,10 @@ LABEL_2:
         v25 = v12;
         do
         {
-          v26 = *(_DWORD *)(v17 + 132);
-          v27 = *(_DWORD *)(v17 + 140);
-          v28 = *(_QWORD *)(v17 + 112);
-          *(_DWORD *)(v17 + 132) = 0;
+          v26 = v17->ChildRefCount;
+          v27 = v17->NdisReserved2;
+          v28 = (struct _NET_BUFFER_LIST *)v17->Scratch;
+          v17->ChildRefCount = 0;
           v63 = v26;
           v49 = v27;
           if ( byte_1401257C0 )
@@ -185,7 +189,7 @@ LABEL_2:
                 if ( (*(_DWORD *)(v37 + 56) & 1) != 0 )
                 {
                   v48 = v7[230];
-                  v38 = (*(_DWORD *)(v17 + 128) & 0x8000) == 0;
+                  v38 = (v17->NblFlags & 0x8000) == 0;
                   Parameter = 0LL;
                   LODWORD(v55) = 0;
                   v54 = 0LL;
@@ -216,7 +220,7 @@ LABEL_2:
           }
           if ( ndisVerifierNdisDispatch && v7->Type == 5 && (v43 = *(_QWORD *)&v7[194].Type) != 0 )
           {
-            (*((void (__fastcall **)(void *, __int64, _QWORD, _QWORD, __int64, void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int)))ndisVerifierNdisDispatch
+            (*((void (__fastcall **)(void *, struct _NET_BUFFER_LIST *, _QWORD, _QWORD, __int64, void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int)))ndisVerifierNdisDispatch
              + 10))(
               v25,
               v17,
@@ -227,7 +231,7 @@ LABEL_2:
           }
           else
           {
-            ((void (__fastcall *)(void *, __int64, _QWORD, _QWORD))v13)(v25, v17, v27, v26);
+            ((void (__fastcall *)(void *, struct _NET_BUFFER_LIST *, _QWORD, _QWORD))v13)(v25, v17, v27, v26);
           }
           v17 = v28;
         }
@@ -236,7 +240,7 @@ LABEL_2:
         v15 = v7;
       }
       v6 = v50;
-      v11 = (__int64 *)v16;
+      v11 = (struct _NET_BUFFER_LIST **)v16;
       *(_BYTE *)(v16 + 16) = 0;
       v7 = *(struct _NDIS_OBJECT_HEADER **)&v7[114].Type;
       v13 = *(void (**)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int))&v15[108].Type;
@@ -248,10 +252,10 @@ LABEL_2:
       *v11 = 0LL;
       do
       {
-        v22 = *(_DWORD *)(v21 + 132);
-        v23 = *(_DWORD *)(v21 + 140);
-        v24 = *(_QWORD *)(v21 + 112);
-        *(_DWORD *)(v21 + 132) = 0;
+        v22 = v21->ChildRefCount;
+        v23 = v21->NdisReserved2;
+        v24 = (struct _NET_BUFFER_LIST *)v21->Scratch;
+        v21->ChildRefCount = 0;
         v62 = v23;
         if ( byte_1401257C0 )
         {
@@ -270,7 +274,7 @@ LABEL_2:
         }
         if ( ndisVerifierNdisDispatch && v7->Type == 5 && (v44 = *(_QWORD *)&v7[194].Type) != 0 )
         {
-          (*((void (__fastcall **)(void *, __int64, _QWORD, _QWORD, __int64, void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int)))ndisVerifierNdisDispatch
+          (*((void (__fastcall **)(void *, struct _NET_BUFFER_LIST *, _QWORD, _QWORD, __int64, void (*)(void *, struct _NET_BUFFER_LIST *, unsigned int, unsigned int)))ndisVerifierNdisDispatch
            + 10))(
             v47,
             v21,
@@ -281,7 +285,7 @@ LABEL_2:
         }
         else
         {
-          ((void (__fastcall *)(void *, __int64, _QWORD, _QWORD))v13)(v47, v21, v23, v22);
+          ((void (__fastcall *)(void *, struct _NET_BUFFER_LIST *, _QWORD, _QWORD))v13)(v47, v21, v23, v22);
         }
         v21 = v24;
       }
@@ -312,7 +316,7 @@ LABEL_2:
           {
             if ( (*(_DWORD *)(v41 + 56) & 1) != 0 )
             {
-              PktMonClientNblLogNdis((__int64)&v7[222], (__int64)a1, v32, 2);
+              PktMonClientNblLogNdis((__int64)&v7[222], a1, v32, 2);
             }
           }
         }
@@ -352,7 +356,7 @@ LABEL_2:
       v35 = Size;
     }
     if ( KeExpandKernelStackAndCalloutEx(
-           ndisDataPathExpandStackCallback<0,void (void *,_NET_BUFFER_LIST *,unsigned long,unsigned long)>,
+           (PEXPAND_STACK_CALLOUT)ndisDataPathExpandStackCallback<0,void (void *,_NET_BUFFER_LIST *,unsigned long,unsigned long)>,
            &Parameter,
            v35,
            0,

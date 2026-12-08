@@ -88,14 +88,14 @@ __int64 __fastcall IsLockScreenSlideshowAutoLockDisabled(
   }
   v11 = 1;
 LABEL_19:
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     LODWORD(lpcbData) = v7;
     LODWORD(phkResult) = v10;
     WPP_SF_lllll(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x68u,
       (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
       v11,

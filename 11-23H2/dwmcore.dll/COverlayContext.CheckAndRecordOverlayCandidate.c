@@ -105,9 +105,9 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   __int64 *v61; // rax
   __int64 (__fastcall ***v62)(_QWORD, struct tagRECT *); // rcx
   int v63; // r13d
-  struct ISwapChainRealization *v64; // rcx
+  __int64 (__fastcall ***v64)(_QWORD, char *); // rcx
   int v65; // r12d
-  struct ISwapChainRealization *v66; // rcx
+  __int64 (__fastcall ***v66)(_QWORD, char *); // rcx
   int v67; // r15d
   char v68; // al
   struct ISwapChainRealization *v69; // rbx
@@ -150,7 +150,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   int v106; // esi
   struct ISwapChainRealization *v107; // rcx
   int v108; // edi
-  struct ISwapChainRealization *v109; // rcx
+  __int64 (__fastcall ***v109)(_QWORD, char *); // rcx
   int v110; // ebx
   _QWORD *v111; // rax
   __int64 v112; // rdx
@@ -341,10 +341,10 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
                                                                      + *(int *)(*((_QWORD *)v14 + 1) + 12LL)
                                                                      + 8);
             v63 = *(_DWORD *)(**v62)(v62, &v131);
-            v64 = (struct ISwapChainRealization *)((char *)v14 + *(int *)(*((_QWORD *)v14 + 1) + 16LL) + 8);
-            v65 = *(_DWORD *)((**(__int64 (__fastcall ***)(struct ISwapChainRealization *, char *))v64)(v64, v129) + 4);
-            v66 = (struct ISwapChainRealization *)((char *)v14 + *(int *)(*((_QWORD *)v14 + 1) + 16LL) + 8);
-            v67 = *(_DWORD *)(**(__int64 (__fastcall ***)(struct ISwapChainRealization *, char *))v66)(v66, v130);
+            v64 = (__int64 (__fastcall ***)(_QWORD, char *))((char *)v14 + *(int *)(*((_QWORD *)v14 + 1) + 16LL) + 8);
+            v65 = *(_DWORD *)((**v64)(v64, v129) + 4);
+            v66 = (__int64 (__fastcall ***)(_QWORD, char *))((char *)v14 + *(int *)(*((_QWORD *)v14 + 1) + 16LL) + 8);
+            v67 = *(_DWORD *)(**v66)(v66, v130);
             v68 = (*(__int64 (__fastcall **)(struct ISwapChainRealization *))(*(_QWORD *)v14 + 72LL))(v14);
             v69 = v122;
             v70 = v68;
@@ -470,7 +470,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
                   v139 = *(_DWORD *)((**v98)(v98, &v131) + 8);
                   v99 = std::make_shared<CRegion,>(&v131);
                   std::shared_ptr<CRegion>::operator=(v124, v99);
-                  std::shared_ptr<unsigned char [0]>::~shared_ptr<unsigned char [0]>((__int64)&v131);
+                  std::shared_ptr<unsigned char [0]>::~shared_ptr<unsigned char [0]>(&v131);
                   v100 = FastRegion::CRegion::Copy((void **)v124[0], v47);
                   if ( v100 < 0 )
                   {
@@ -512,10 +512,10 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
                                          v107,
                                          v132)
                                      + 4);
-                    v109 = (struct ISwapChainRealization *)((char *)v14 + *(int *)(*((_QWORD *)v14 + 1) + 16LL) + 8);
-                    v110 = *(_DWORD *)(**(__int64 (__fastcall ***)(struct ISwapChainRealization *, char *))v109)(
-                                        v109,
-                                        v130);
+                    v109 = (__int64 (__fastcall ***)(_QWORD, char *))((char *)v14
+                                                                    + *(int *)(*((_QWORD *)v14 + 1) + 16LL)
+                                                                    + 8);
+                    v110 = *(_DWORD *)(**v109)(v109, v130);
                     v111 = (_QWORD *)(*(__int64 (__fastcall **)(struct ISwapChainRealization *, char *))(*(_QWORD *)v14 + 40LL))(
                                        v14,
                                        v129);
@@ -659,6 +659,6 @@ LABEL_64:
     }
   }
 LABEL_66:
-  std::shared_ptr<unsigned char [0]>::~shared_ptr<unsigned char [0]>((__int64)v124);
+  std::shared_ptr<unsigned char [0]>::~shared_ptr<unsigned char [0]>((struct tagRECT *)v124);
   return 0LL;
 }

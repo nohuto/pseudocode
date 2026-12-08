@@ -32,7 +32,7 @@ void __fastcall TouchEdgeGestureProcessor::Initialize(__int64 a1, __int64 a2, __
   __int64 (__fastcall ***v8)(_QWORD, _BYTE *); // rcx
   _BYTE *v9; // rdx
   _QWORD *v10; // rax
-  __int64 *v11; // rax
+  struct IUnknown *v11; // rax
   __int64 *v12; // rax
   __int64 v13; // rcx
   wil::details **wnf; // rax
@@ -91,9 +91,9 @@ void __fastcall TouchEdgeGestureProcessor::Initialize(__int64 a1, __int64 a2, __
       (*(void (__fastcall **)(_BYTE *, _BYTE *))(*(_QWORD *)v25 + 32LL))(v25, v9);
     }
     v10 = winrt::Windows::UI::Internal::Input::InputSite::GetForCurrentProcess(&v17);
-    v11 = (__int64 *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
-                       (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v16,
-                       v10);
+    v11 = (struct IUnknown *)winrt::Windows::UI::Internal::Input::InputGestureManager::GetForInputSite(
+                               (const struct winrt::Windows::UI::Internal::Input::InputSite *)&v16,
+                               v10);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 104), v11);
     if ( v16 )
     {

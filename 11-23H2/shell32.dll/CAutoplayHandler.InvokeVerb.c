@@ -27,7 +27,7 @@ __int64 __fastcall CAutoplayHandler::InvokeVerb(CAutoplayHandler *this, WCHAR *p
   __int64 v8; // rdx
   __int64 v9; // rax
   int v10; // eax
-  _QWORD *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned __int16 v12; // dx
   signed int LastError; // eax
   LPITEMIDLIST ppidl; // [rsp+38h] [rbp-40h] BYREF
@@ -91,18 +91,20 @@ LABEL_25:
       {
         v10 = (*(__int64 (**)(void))(v9 + 24))();
         v11 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           v12 = 14;
 LABEL_20:
-          WPP_SF_D(v11[2], v12, (__int64)&WPP_5cfb007e7f5b31fb6b150d56335d977a_Traceguids, v10);
+          WPP_SF_D(v11->Logger, v12, (__int64)&WPP_5cfb007e7f5b31fb6b150d56335d977a_Traceguids, v10);
         }
       }
       else
       {
         v10 = (*(__int64 (**)(void))(v9 + 32))();
         v11 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           v12 = 15;
           goto LABEL_20;

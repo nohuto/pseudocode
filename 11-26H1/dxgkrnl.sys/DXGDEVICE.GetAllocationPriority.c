@@ -122,7 +122,7 @@ LABEL_24:
         return 0LL;
       }
       v13 = j;
-      v14 = a3 ? RtlReadULongFromUser((unsigned int *)&a2->phAllocationList[v13]) : a2->phAllocationList[v13];
+      v14 = a3 ? RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)&a2->phAllocationList[v13]) : a2->phAllocationList[v13];
       DXGPROCESS::GetAllocationSafe(*((_QWORD *)this + 5), (DXGALLOCATIONREFERENCE *)&v17, v14);
       if ( !v17 )
       {

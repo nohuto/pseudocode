@@ -82,10 +82,10 @@ void __fastcall PnpDeviceEventWorker(PVOID P)
     *v4 = v4;
     KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v2 + 64));
     Pa = v4;
-    v7 = NullGuid - v4[11];
-    if ( (_QWORD)NullGuid == v4[11] )
+    v7 = *(_QWORD *)&NullGuid.Data1 - v4[11];
+    if ( *(_QWORD *)&NullGuid.Data1 == v4[11] )
     {
-      v7 = *((_QWORD *)&NullGuid + 1) - v4[12];
+      v7 = *(_QWORD *)NullGuid.Data4 - v4[12];
     }
     if ( v7 )
     {

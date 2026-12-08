@@ -17,7 +17,7 @@ void AMLIResumeInterpreter()
   __int64 v2; // rax
 
   dword_1C006F938 = 0;
-  pszDest = 0;
+  pszDest[0] = 0;
   NewIrql = KeAcquireSpinLockRaiseToDpc(&SpinLock);
   if ( (gReadyQueue & 0xC) != 0 && !--dword_1C0070078 )
   {

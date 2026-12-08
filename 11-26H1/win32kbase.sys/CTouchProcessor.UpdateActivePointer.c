@@ -35,8 +35,8 @@ __int64 __fastcall CTouchProcessor::UpdateActivePointer(
   char v15; // dl
   char v16; // r8
   __int64 v17; // rdx
-  CTouchProcessor *i; // rax
-  struct CInputPointerNode *Node; // rdi
+  PERESOURCE i; // rax
+  struct CInputPointerNode *p_Address; // rdi
   char v20; // di
   char v21; // si
   __int64 UserSessionState; // rax
@@ -107,18 +107,18 @@ __int64 __fastcall CTouchProcessor::UpdateActivePointer(
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 8624);
   }
-  for ( i = (CTouchProcessor *)this[10]; i != (CTouchProcessor *)(this + 10); i = *(CTouchProcessor **)i )
+  for ( i = this[10]; i != (PERESOURCE)(this + 10); i = (PERESOURCE)i->SystemResourcesList.Flink )
   {
-    Node = (CTouchProcessor *)((char *)i - 16);
-    if ( *((_WORD *)i + 9) == v9 )
+    p_Address = (struct CInputPointerNode *)&i[-1].Address;
+    if ( *((_WORD *)&i[-1].Address + 17) == v9 )
     {
       goto LABEL_20;
     }
   }
-  Node = CTouchProcessor::CreateNode(this, v9, v11, v47, a8);
+  p_Address = CTouchProcessor::CreateNode(this, v9, v11, v47, a8);
   v12 = 1;
 LABEL_20:
-  if ( !Node )
+  if ( !p_Address )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -129,7 +129,7 @@ LABEL_20:
     v21 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v20 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17, 0LL);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v20,
@@ -173,7 +173,7 @@ LABEL_39:
   }
   else
   {
-    if ( *((_DWORD *)Node + 15) != v11 )
+    if ( *((_DWORD *)p_Address + 15) != v11 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -184,7 +184,7 @@ LABEL_39:
       v27 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v26 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v28 = W32GetUserSessionState(WPP_GLOBAL_Control, v17, 0LL);
+        v28 = W32GetUserSessionState(WPP_GLOBAL_Control, v17);
         WPP_RECORDER_AND_TRACE_SF_LL(WPP_GLOBAL_Control->Logger, v26, v27, *(void **)(v28 + 70512), 2u, v45, 0x34u, v46);
       }
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -214,7 +214,7 @@ LABEL_39:
       goto LABEL_39;
     }
     v30 = v47;
-    if ( !CTouchProcessor::SetNewValidState(this, v47, Node) )
+    if ( !CTouchProcessor::SetNewValidState(this, v47, p_Address) )
     {
       if ( !gbIgnoreStressedOutStuff )
       {
@@ -229,7 +229,7 @@ LABEL_39:
       v33 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v32 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v34 = W32GetUserSessionState(WPP_GLOBAL_Control, v31, 0LL);
+        v34 = W32GetUserSessionState(WPP_GLOBAL_Control, v31);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v32,
@@ -267,27 +267,27 @@ LABEL_39:
       goto LABEL_39;
     }
   }
-  v36 = *((_QWORD *)Node + 5);
+  v36 = *((_QWORD *)p_Address + 5);
   if ( !v36 )
   {
-    v36 = *((_QWORD *)Node + 6);
+    v36 = *((_QWORD *)p_Address + 6);
   }
   if ( !v36 )
   {
-    *(_OWORD *)((char *)Node + 40) = *((_OWORD *)v8 + 10);
+    *(_OWORD *)((char *)p_Address + 40) = *((_OWORD *)v8 + 10);
   }
   v37 = *((_QWORD *)a3 + 31);
   *((_DWORD *)v8 + 45) = -__CFSHR__(*((_DWORD *)a2 + 57), 9);
-  v38 = *((unsigned __int16 *)Node + 16);
+  v38 = *((unsigned __int16 *)p_Address + 16);
   *((_DWORD *)a3 + 45) &= ~0x4000000u;
   *((_DWORD *)a3 + 43) = v38;
-  CTouchProcessor::UpdateStateIndicator(this, Node, v30, v37, *(POINT *)((char *)a3 + 208));
+  CTouchProcessor::UpdateStateIndicator(this, p_Address, v30, v37, *(POINT *)((char *)a3 + 208));
   Target = (CInputDest *)CTouchProcessor::UpdateInputCaptureAndGetTarget(
                            (CSpatialProcessor *)this,
                            v50,
                            (__int64)a2,
                            (__int64)v8,
-                           (__int64)Node,
+                           (__int64)p_Address,
                            v30,
                            a6,
                            a7);
@@ -296,16 +296,16 @@ LABEL_39:
   {
     HMAssignmentUnlock(&v51, v40, 0LL);
   }
-  *((_DWORD *)a3 + 119) = *((_DWORD *)Node + 58);
+  *((_DWORD *)a3 + 119) = *((_DWORD *)p_Address + 58);
   v41 = *a6 | v12;
   *a6 = v41;
-  v42 = v41 | (2 * (*((_DWORD *)Node + 75) & 4));
+  v42 = v41 | (2 * (*((_DWORD *)p_Address + 75) & 4));
   *a6 = v42;
-  v43 = v42 | (2 * (*((_WORD *)Node + 150) & 1));
+  v43 = v42 | (2 * (*((_WORD *)p_Address + 150) & 1));
   *a6 = v43;
-  *a6 = v43 | (2 * (*((_DWORD *)Node + 75) & 2));
-  *a5 = *((_DWORD *)Node + 16) & 0x1F0;
-  *((_DWORD *)Node + 16) = v30;
+  *a6 = v43 | (2 * (*((_DWORD *)p_Address + 75) & 2));
+  *a5 = *((_DWORD *)p_Address + 16) & 0x1F0;
+  *((_DWORD *)p_Address + 16) = v30;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
     || (v44 = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -328,5 +328,5 @@ LABEL_39:
       0x38u,
       (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
   }
-  return *((unsigned __int16 *)Node + 16);
+  return *((unsigned __int16 *)p_Address + 16);
 }

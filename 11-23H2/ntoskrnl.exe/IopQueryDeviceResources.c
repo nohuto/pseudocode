@@ -38,7 +38,7 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, PV
   PVOID v19; // rbx
   int v20; // r12d
   PVOID Data; // [rsp+20h] [rbp-79h]
-  ULONG DataSize; // [rsp+28h] [rbp-71h]
+  unsigned int DataSize; // [rsp+28h] [rbp-71h]
   UNICODE_STRING ValueName; // [rsp+40h] [rbp-59h] BYREF
   PVOID P; // [rsp+50h] [rbp-49h] BYREF
   unsigned int *v25; // [rsp+58h] [rbp-41h] BYREF
@@ -63,7 +63,7 @@ __int64 __fastcall IopQueryDeviceResources(struct _DEVICE_OBJECT *a1, int a2, PV
   *(_QWORD *)&ValueName.Length = DeviceNode;
   if ( a2 )
   {
-    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry((__int64)a1, 0, 2, a3, &v29) != -1073741772 )
+    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry(a1, 0, 2, a3, &v29) != -1073741772 )
     {
       if ( *a3 )
       {
@@ -132,14 +132,14 @@ LABEL_28:
       ExFreePoolWithTag(v16, 0);
       return 3221225626LL;
     }
-    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry((__int64)a1, 1, 1, &KeyHandle, &v29) != -1073741772 )
+    if ( (unsigned int)PnpGetDeviceResourcesFromRegistry(a1, 1, 1, &KeyHandle, &v29) != -1073741772 )
     {
       v8 = (unsigned int *)KeyHandle;
       goto LABEL_17;
     }
     if ( (*((_DWORD *)DeviceNode + 99) & 1) != 0 )
     {
-      result = PnpGetDeviceResourcesFromRegistry((__int64)a1, 1, 2, &KeyHandle, &v29);
+      result = PnpGetDeviceResourcesFromRegistry(a1, 1, 2, &KeyHandle, &v29);
       if ( (_DWORD)result == -1073741772 )
       {
         result = 0LL;
@@ -174,7 +174,7 @@ LABEL_16:
       return result;
     }
 LABEL_17:
-    if ( (int)PnpGetDeviceResourcesFromRegistry((__int64)a1, 0, 4, &P, &v29) >= 0 )
+    if ( (int)PnpGetDeviceResourcesFromRegistry(a1, 0, 4, &P, &v29) >= 0 )
     {
       v19 = P;
       if ( !P || !*(_DWORD *)P || *((_DWORD *)P + 1) != 5 )
@@ -236,10 +236,10 @@ LABEL_17:
     {
       return v11;
     }
-    *a4 = PnpDetermineResourceListSize(*a3);
+    *a4 = PnpDetermineResourceListSize((PCM_RESOURCE_LIST)*a3);
     return v11;
   }
-  result = PnpGetDeviceResourcesFromRegistry((__int64)a1, 0, 7, a3, a4);
+  result = PnpGetDeviceResourcesFromRegistry(a1, 0, 7, a3, a4);
   if ( (_DWORD)result == -1073741772 )
   {
     return 0LL;

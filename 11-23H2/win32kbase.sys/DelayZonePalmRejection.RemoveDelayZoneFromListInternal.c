@@ -17,9 +17,9 @@ char __fastcall DelayZonePalmRejection::RemoveDelayZoneFromListInternal(
 {
   void *v4; // rcx
   void *v5; // rcx
-  char *v6; // rdx
-  __int64 v7; // rcx
-  char **v8; // rax
+  struct CPalmRejectZoneInfo *v6; // rdx
+  struct CPalmRejectZoneInfo **v7; // rcx
+  struct CPalmRejectZoneInfo **v8; // rax
   int v9; // r9d
   char v10; // bl
   char v11; // dl
@@ -41,17 +41,17 @@ char __fastcall DelayZonePalmRejection::RemoveDelayZoneFromListInternal(
     {
       ObfDereferenceObject(v5);
     }
-    v6 = (char *)*a2;
-    v7 = *(_QWORD *)*a2;
-    if ( *(struct CPalmRejectZoneInfo **)(v7 + 8) != *a2 || (v8 = (char **)*((_QWORD *)v6 + 1), *v8 != v6) )
+    v6 = *a2;
+    v7 = *(struct CPalmRejectZoneInfo ***)*a2;
+    if ( v7[1] != *a2 || (v8 = (struct CPalmRejectZoneInfo **)*((_QWORD *)v6 + 1), *v8 != v6) )
     {
       __fastfail(3u);
     }
-    *v8 = (char *)v7;
-    *(_QWORD *)(v7 + 8) = v8;
+    *v8 = (struct CPalmRejectZoneInfo *)v7;
+    v7[1] = (struct CPalmRejectZoneInfo *)v8;
     if ( v6 )
     {
-      NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, v6);
+      NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, (char *)v6);
     }
     v9 = *((_DWORD *)this + 23) - 1;
     *((_DWORD *)this + 23) = v9;

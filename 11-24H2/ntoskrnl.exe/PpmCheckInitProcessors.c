@@ -45,7 +45,7 @@ char __fastcall PpmCheckInitProcessors(int a1, int a2)
   memset_0(&v15.8, 0, sizeof(v15.8));
   if ( a1
     || (PpmAcquireLock((struct _KTHREAD **)&PpmPerfPolicyLock, v4, v5),
-        KeQueryActiveProcessorAffinity2((__int64)&v15),
+        KeQueryActiveProcessorAffinity2(&v15),
         (unsigned __int8)KiSubtractAffinityEx(&v15, &PpmCheckRegistered, &v15, v15.Size)) )
   {
     KiOrAffinityEx(&PpmCheckRegistered, &v15, &PpmCheckRegistered, PpmCheckRegistered.Size);
@@ -61,7 +61,7 @@ char __fastcall PpmCheckInitProcessors(int a1, int a2)
           Prcb = KeGetPrcb(v12);
           PpmAllocatePerfCheck(Prcb + 35248);
         }
-        PopExecuteOnTargetProcessors((__int64)&v15, (__int64)PpmCheckProcessorInit, 0LL, 0LL);
+        PopExecuteOnTargetProcessors(&v15, (__int64)PpmCheckProcessorInit, 0LL, 0LL);
         Count = v15.Count;
         break;
       }

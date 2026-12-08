@@ -32,7 +32,7 @@ __int64 __fastcall InputGlobalToolHandler::FindPerAppCustomActionFromSettingsDat
   __int64 v14; // r8
   const WCHAR *v15; // rbx
   int v16; // eax
-  __int64 v18; // [rsp+68h] [rbp+10h] BYREF
+  HSTRING_HEADER v18; // [rsp+68h] [rbp+10h] BYREF
 
   *a3 = 0;
   std::list<std::pair<int const,Microsoft::WRL::ComPtr<ShellHotkeyRegistrationImpl>>>::_Unchecked_begin(a2, &v18);

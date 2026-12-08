@@ -35,22 +35,18 @@ void __fastcall NotifyUserPresenceOnDesktopForDMAProtection(int a1, struct _WLSM
     v5 = NtPowerInformation(SessionAllowExternalDmaDevices, &InputBuffer, 1u, 0LL, 0);
     if ( v5 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x96u,
-          (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
-          v5);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x96u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids, v5);
       }
     }
     else
     {
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         v6 = L" present On Desktop ";
         if ( !a1 )
@@ -58,7 +54,7 @@ void __fastcall NotifyUserPresenceOnDesktopForDMAProtection(int a1, struct _WLSM
           v6 = L" not on Desktop";
         }
         WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x97u,
           (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids,
           (const char *)v6);
@@ -66,10 +62,10 @@ void __fastcall NotifyUserPresenceOnDesktopForDMAProtection(int a1, struct _WLSM
       WinlogonProvider::NotifyKernelOnUserPresenceOnDesktopForDMAProtection<int &>(&v7);
     }
   }
-  else if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-         && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+         && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+         && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x95u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x95u, (__int64)&WPP_3b1d871aa478334b34922e6f932732a1_Traceguids);
   }
 }

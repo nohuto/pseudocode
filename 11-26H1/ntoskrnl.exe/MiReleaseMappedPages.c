@@ -20,7 +20,7 @@ void __fastcall MiReleaseMappedPages(__int64 a1, __int64 a2)
   unsigned __int64 v7; // r14
   ULONG_PTR v8; // rbx
   unsigned __int8 CurrentIrql; // si
-  unsigned int v11; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v11; // [rsp+58h] [rbp+10h] BYREF
 
   v2 = *(_DWORD *)(a2 + 40);
   v3 = a2;
@@ -45,7 +45,7 @@ void __fastcall MiReleaseMappedPages(__int64 a1, __int64 a2)
           LOBYTE(a2) = 2;
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
         }
-        v11 = 0;
+        v11.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
         {
           do

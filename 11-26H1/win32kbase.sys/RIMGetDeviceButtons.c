@@ -49,17 +49,17 @@ __int64 RIMGetDeviceButtons(__int64 a1, __int64 a2, _HIDP_PREPARSED_DATA *a3, ..
   unsigned int ButtonCapsLength; // [rsp+A8h] [rbp+50h] BYREF
   PHIDP_PREPARSED_DATA v38; // [rsp+B0h] [rbp+58h]
   __int64 v39; // [rsp+B8h] [rbp+60h]
-  va_list va; // [rsp+B8h] [rbp+60h]
-  __int64 v41; // [rsp+C0h] [rbp+68h] BYREF
-  va_list va1; // [rsp+C0h] [rbp+68h]
+  __int64 v40; // [rsp+C0h] [rbp+68h] BYREF
   va_list va2; // [rsp+C8h] [rbp+70h] BYREF
+  va_list va; // [rsp+B8h] [rbp+60h]
+  va_list va1; // [rsp+C0h] [rbp+68h]
 
   va_start(va2, a3);
   va_start(va1, a3);
   va_start(va, a3);
   v39 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v41 = va_arg(va2, _QWORD);
+  v40 = va_arg(va2, _QWORD);
   v38 = a3;
   v3 = *(unsigned __int16 *)(v39 + 46);
   PreparsedData = a3;
@@ -70,7 +70,7 @@ __int64 RIMGetDeviceButtons(__int64 a1, __int64 a2, _HIDP_PREPARSED_DATA *a3, ..
   v34 = 0;
   if ( *(_DWORD *)(a2 + 1056) )
   {
-    LODWORD(v41) = 0x20000;
+    LODWORD(v40) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2959);
     v3 = ButtonCapsLength;
   }
@@ -90,7 +90,7 @@ __int64 RIMGetDeviceButtons(__int64 a1, __int64 a2, _HIDP_PREPARSED_DATA *a3, ..
     {
       if ( !ButtonCapsLength )
       {
-        LODWORD(v41) = 0x20000;
+        LODWORD(v40) = 0x20000;
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2978);
       }
       if ( (unsigned int)RIMIsPenPointerDevice(a2) )
@@ -126,7 +126,7 @@ __int64 RIMGetDeviceButtons(__int64 a1, __int64 a2, _HIDP_PREPARSED_DATA *a3, ..
           }
           if ( *(_DWORD *)(a2 + 1052) > ButtonCapsLength )
           {
-            LODWORD(v41) = 0x20000;
+            LODWORD(v40) = 0x20000;
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3018);
           }
           if ( v34 )
@@ -198,11 +198,11 @@ __int64 RIMGetDeviceButtons(__int64 a1, __int64 a2, _HIDP_PREPARSED_DATA *a3, ..
         }
         if ( *(_DWORD *)(a2 + 24) == 7 )
         {
-          LOWORD(v41) = *(_WORD *)(v39 + 46);
+          LOWORD(v40) = *(_WORD *)(v39 + 46);
           v10 = HidP_GetSpecificButtonCaps(HidP_Input, 0, 0, 0, i, (PUSHORT)va1, PreparsedData);
           if ( v10 >= 0 )
           {
-            v10 = RIMValidatePTPButtons((__int64)i, (unsigned __int16)v41);
+            v10 = RIMValidatePTPButtons(i, (unsigned __int16)v40);
           }
         }
       }

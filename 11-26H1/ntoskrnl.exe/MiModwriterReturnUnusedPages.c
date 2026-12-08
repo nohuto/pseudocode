@@ -19,7 +19,7 @@ unsigned __int64 __fastcall MiModwriterReturnUnusedPages(__int64 a1)
   ULONG_PTR v6; // rbx
   unsigned __int8 CurrentIrql; // si
   unsigned __int64 v8; // rdx
-  unsigned int v10; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v10; // [rsp+50h] [rbp+8h] BYREF
 
   v1 = *(_QWORD *)(a1 + 24);
   v3 = v1 + 8 * (*(unsigned int *)(a1 + 12) + 19LL);
@@ -38,7 +38,7 @@ unsigned __int64 __fastcall MiModwriterReturnUnusedPages(__int64 a1)
       LOBYTE(v1) = 2;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v1);
     }
-    v10 = 0;
+    v10.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
     {
       do

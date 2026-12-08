@@ -18,14 +18,14 @@ __int64 __fastcall CSubmixImpl::ConnectPipesToRightSubmix(
         struct ISubmixInternal *a2,
         struct CPipeInstance *a3)
 {
-  const struct CPipeInstance **v3; // r14
-  const struct CPipeInstance *v7; // r14
+  struct CPipeInstance **v3; // r14
+  struct CPipeInstance *v7; // r14
   CPipeInstance *v8; // rcx
   int v9; // ebx
   __int64 v10; // rcx
   __int64 *Next; // rax
   __int64 v13; // rbx
-  __int64 (__fastcall *v14)(__int64, struct ISubmixInternal *, const struct CPipeInstance *, __int64); // rdi
+  __int64 (__fastcall *v14)(__int64, struct ISubmixInternal *, struct CPipeInstance *, __int64); // rdi
   __int64 v15; // rax
   int v16; // eax
   _QWORD *v17; // rax
@@ -35,7 +35,7 @@ __int64 __fastcall CSubmixImpl::ConnectPipesToRightSubmix(
   _QWORD *v21; // [rsp+60h] [rbp+8h] BYREF
   __int64 v22; // [rsp+78h] [rbp+20h] BYREF
 
-  v3 = (const struct CPipeInstance **)((char *)this + 272);
+  v3 = (struct CPipeInstance **)((char *)this + 272);
   if ( *((_QWORD *)this + 34) )
   {
     v9 = CFormatConverterPipe::ConnectToRightSubmix((CPipeInstance **)this + 34, a2, a3, *((_DWORD *)this + 64) == 2);
@@ -102,7 +102,7 @@ LABEL_22:
         &v22,
         *Next);
       v13 = v22;
-      v14 = *(__int64 (__fastcall **)(__int64, struct ISubmixInternal *, const struct CPipeInstance *, __int64))(*(_QWORD *)v22 + 56LL);
+      v14 = *(__int64 (__fastcall **)(__int64, struct ISubmixInternal *, struct CPipeInstance *, __int64))(*(_QWORD *)v22 + 56LL);
       v15 = (*(__int64 (__fastcall **)(CSubmixImpl *))(*(_QWORD *)this + 64LL))(this);
       v16 = v14(v13, a2, v7, v15);
       v9 = v16;
@@ -131,7 +131,8 @@ LABEL_9:
     while ( 1 )
     {
       v17 = ATL::CAtlList<CChildSubmixInstance *,ATL::CElementTraits<CChildSubmixInstance *>>::GetNext(v10, &v21);
-      v18 = (*(__int64 (__fastcall **)(_QWORD, struct ISubmixInternal *, const struct CPipeInstance *))(**(_QWORD **)*v17 + 144LL))(
+      v18 = (*(__int64 (__fastcall **)(_QWORD, struct ISubmixInternal *, struct CPipeInstance *))(**(_QWORD **)*v17
+                                                                                                + 144LL))(
               *(_QWORD *)*v17,
               a2,
               v7);

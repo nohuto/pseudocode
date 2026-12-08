@@ -30,7 +30,7 @@
  *     MiLockPageInline
  */
 
-__int64 __fastcall MiLockAndDecrementShareCount(ULONG_PTR a1, char a2)
+__int64 __fastcall MiLockAndDecrementShareCount(struct _KTHREAD *a1, char a2)
 {
   unsigned __int64 v4; // rsi
   unsigned int v5; // ebx
@@ -40,13 +40,13 @@ __int64 __fastcall MiLockAndDecrementShareCount(ULONG_PTR a1, char a2)
   int v10; // eax
   bool v11; // zf
 
-  v4 = (unsigned __int8)MiLockPageInline(a1);
+  v4 = (unsigned __int8)MiLockPageInline((__int64)a1);
   if ( (a2 & 1) != 0 )
   {
-    *(_QWORD *)(a1 + 24) |= 0x4000000000000000uLL;
+    a1->SListFaultAddress = (void *)((unsigned __int64)a1->SListFaultAddress | 0x4000000000000000LL);
   }
-  v5 = MiDecrementShareCount(a1);
-  _InterlockedAnd64((volatile signed __int64 *)(a1 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+  v5 = MiDecrementShareCount((ULONG_PTR)a1);
+  _InterlockedAnd64((volatile signed __int64 *)&a1->SListFaultAddress, 0x7FFFFFFFFFFFFFFFuLL);
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
@@ -62,7 +62,7 @@ __int64 __fastcall MiLockAndDecrementShareCount(ULONG_PTR a1, char a2)
       SchedulerAssist[5] &= v10;
       if ( v11 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

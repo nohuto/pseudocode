@@ -185,7 +185,7 @@ LABEL_17:
 LABEL_18:
   if ( (v9 & 1) != 0 )
   {
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
 LABEL_20:
   if ( v7 )

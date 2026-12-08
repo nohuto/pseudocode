@@ -44,7 +44,7 @@ __int64 __fastcall ModalWindowExperienceManager::_WrapEventArgsIfNecessary(
   _BYTE v24[8]; // [rsp+28h] [rbp-29h] BYREF
   __int64 (__fastcall ***v25)(_QWORD, GUID *, Windows::Services::Store::PurchaseEventArgsRedstoneBroker **); // [rsp+30h] [rbp-21h] BYREF
   Windows::Services::Store::PurchaseEventArgsRedstoneBroker *v26; // [rsp+38h] [rbp-19h] BYREF
-  __int64 (__fastcall ***v27)(_QWORD, _QWORD, _QWORD); // [rsp+40h] [rbp-11h] BYREF
+  __int64 (__fastcall ***v27)(_QWORD, GUID *, _QWORD); // [rsp+40h] [rbp-11h] BYREF
   __int64 (__fastcall ***v28)(_QWORD, GUID *, __int64 *); // [rsp+48h] [rbp-9h] BYREF
   Windows::Services::Store::PurchaseEventArgsRedstoneBroker *v29; // [rsp+50h] [rbp-1h] BYREF
   __int64 v30; // [rsp+58h] [rbp+7h] BYREF
@@ -85,7 +85,7 @@ __int64 __fastcall ModalWindowExperienceManager::_WrapEventArgsIfNecessary(
   }
   if ( v9 )
   {
-    v27 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))a2;
+    v27 = a2;
     Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v27);
     v25 = 0LL;
     v10 = **a2;

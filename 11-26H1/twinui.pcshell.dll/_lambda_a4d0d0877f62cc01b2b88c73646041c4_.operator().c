@@ -10,11 +10,11 @@
 __int64 __fastcall _lambda_a4d0d0877f62cc01b2b88c73646041c4_::operator()(_QWORD *a1)
 {
   __int64 v1; // rdi
-  __int64 v3; // [rsp+30h] [rbp+8h]
+  struct IUnknown *v3; // [rsp+30h] [rbp+8h]
 
-  v3 = Platform::Details::ResolveWeakReference(
-         (__int64)&_uuidof__AVTaskViewTimeline_Switcher_Experiences_ComposableShell_WindowsInternal__,
-         *a1 + 8LL);
+  v3 = (struct IUnknown *)Platform::Details::ResolveWeakReference(
+                            (__int64)&_uuidof__AVTaskViewTimeline_Switcher_Experiences_ComposableShell_WindowsInternal__,
+                            *a1 + 8LL);
   v1 = __abi_winrt_ptr_ctor(v3);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);
   return v1;

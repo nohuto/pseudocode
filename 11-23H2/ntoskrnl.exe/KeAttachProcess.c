@@ -55,6 +55,6 @@ void __stdcall KeAttachProcess(PRKPROCESS Process)
       }
       while ( CurrentThread->ThreadLock );
     }
-    KiAttachProcess((ULONG_PTR)CurrentThread, (__int64)Process, CurrentIrql, 0, (__int64)&CurrentThread->600);
+    KiAttachProcess(CurrentThread, Process, CurrentIrql, 0, (__int64)&CurrentThread->600);
   }
 }

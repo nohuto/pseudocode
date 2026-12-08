@@ -8,9 +8,9 @@
  *     __security_check_cookie
  */
 
-int __fastcall lambda_99c57be34c25fdf58a78ee26a509c597_::operator()(__int64 a1, __int64 a2)
+int __fastcall lambda_99c57be34c25fdf58a78ee26a509c597_::operator()(__int64 a1, _WIN32_FIND_DATAW *a2)
 {
-  const WCHAR *v2; // rdi
+  WCHAR *cFileName; // rdi
   PWSTR v4; // rax
   PWSTR v5; // rsi
   void *v6; // rdx
@@ -20,12 +20,12 @@ int __fastcall lambda_99c57be34c25fdf58a78ee26a509c597_::operator()(__int64 a1, 
   WCHAR pszPathOut[264]; // [rsp+240h] [rbp-228h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+468h] [rbp+0h]
 
-  v2 = (const WCHAR *)(a2 + 44);
-  v4 = StrStrIW((PCWSTR)(a2 + 44), L"_HDR_");
+  cFileName = a2->cFileName;
+  v4 = StrStrIW(a2->cFileName, L"_HDR_");
   v5 = v4;
   if ( v4 )
   {
-    LODWORD(v4) = PathCchCombine(pszPathOut, 0x104uLL, **(PCWSTR **)a1, v2);
+    LODWORD(v4) = PathCchCombine(pszPathOut, 0x104uLL, **(PCWSTR **)a1, cFileName);
     if ( (int)v4 >= 0 )
     {
       LODWORD(v4) = StringCchPrintfW(NewFileName, 260LL, L"%s%s", **(_QWORD **)(a1 + 8), v5);

@@ -78,7 +78,7 @@ char __fastcall MiDeleteVaDirect(__int64 a1)
   int v45; // ecx
   unsigned __int64 v46; // rsi
   unsigned __int64 v47; // rdi
-  __int64 v48; // rcx
+  _KPROCESS *v48; // rcx
   unsigned __int64 k; // rcx
   char result; // al
   char v51; // al
@@ -119,7 +119,7 @@ char __fastcall MiDeleteVaDirect(__int64 a1)
   unsigned __int64 v86; // rax
   unsigned __int32 v87; // r10d
   char v88; // cl
-  __int64 v89; // rcx
+  _MMSUPPORT_FULL *v89; // rcx
   unsigned __int32 v90; // eax
   unsigned __int32 v91; // ett
   unsigned __int64 v92; // rcx
@@ -535,7 +535,7 @@ LABEL_124:
               while ( v91 != v90 );
               if ( (v90 & 0x200000) != 0 )
               {
-                KiRemoveSystemWorkPriorityKick(v53, Process, j);
+                KiRemoveSystemWorkPriorityKick((__int64)v53);
               }
             }
             _enable();
@@ -567,7 +567,7 @@ LABEL_66:
           v25 = 6;
         }
 LABEL_84:
-        if ( (DWORD1(PerfGlobalGroupMask) & 0x4000000) != 0 )
+        if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x4000000) != 0 )
         {
           EtwTraceShouldYieldProcessor(v25, DpcWatchdogCount, DpcTimeCount);
         }
@@ -650,14 +650,14 @@ LABEL_95:
         v125 = -1LL;
         *(_DWORD *)(a1 + 4) = v44 & 0xFFFFFFFE;
         v3 = (v45 & 4) == 0;
-        v89 = *(_QWORD *)(a1 + 32);
+        v89 = *(_MMSUPPORT_FULL **)(a1 + 32);
         if ( v3 )
         {
           MiLockWorkingSetExclusive(v89);
         }
         else
         {
-          MiLockWorkingSetShared(v89);
+          MiLockWorkingSetShared((_KPROCESS *)v89);
         }
         v10 = v108;
         v9 = v106;
@@ -762,7 +762,7 @@ LABEL_104:
         MiReleaseWalkLocks(a1);
         *(_DWORD *)(a1 + 4) &= ~1u;
         v47 = v125;
-        v48 = *(_QWORD *)(a1 + 32);
+        v48 = *(_KPROCESS **)(a1 + 32);
         v125 = -1LL;
         if ( (*(_DWORD *)a1 & 4) != 0 )
         {
@@ -770,7 +770,7 @@ LABEL_104:
         }
         else
         {
-          MiLockWorkingSetExclusive(v48);
+          MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)v48);
         }
       }
       else
@@ -948,7 +948,7 @@ LABEL_180:
           v74 = (volatile signed __int32 *)(v73 + 4 * ((v46 >> 3) & 0x1FF));
           if ( (*v74 & 0x3FFFFFFF) != 0 )
           {
-            if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+            if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
             {
               _InterlockedAnd(v74, 0xBFFFFFFF);
               _InterlockedDecrement(v74);
@@ -964,7 +964,7 @@ LABEL_180:
             {
               KeBugCheckEx(0x10u, (ULONG_PTR)v74, 0x100uLL, 0LL, 0LL);
             }
-            if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+            if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
             {
               *v74 = 0;
             }
@@ -998,7 +998,7 @@ LABEL_180:
         v76 = 48LL;
       }
       v77 = (volatile signed __int64 **)(v76 + Process + 40000);
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
       {
         KiReleaseQueuedSpinLockInstrumented(v77, retaddr);
         goto LABEL_184;
@@ -1046,7 +1046,7 @@ LABEL_184:
             while ( v97 != v96 );
             if ( (v96 & 0x200000) != 0 )
             {
-              KiRemoveSystemWorkPriorityKick(v83, Process, j);
+              KiRemoveSystemWorkPriorityKick((__int64)v83);
             }
           }
           _enable();

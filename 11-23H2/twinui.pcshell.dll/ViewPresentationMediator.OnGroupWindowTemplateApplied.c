@@ -45,7 +45,7 @@ void __fastcall ViewPresentationMediator::OnGroupWindowTemplateApplied(
   {
     details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>(
       (__int64)&v17,
-      (__int64)v25);
+      v25);
     details::ObjectArrayAdapterImpl<IWindowManagementWindowGroupingEvents,Microsoft::WRL::ComPtr<IWindowManagementWindowGroupingEvents>>::Iterator::Iterator(
       (__int64)&v21,
       (__int64)&v17,

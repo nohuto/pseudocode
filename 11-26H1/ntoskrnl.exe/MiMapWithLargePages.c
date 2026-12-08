@@ -39,11 +39,11 @@ void __fastcall MiMapWithLargePages(
   unsigned __int64 v20; // r12
   unsigned __int8 CurrentIrql; // al
   KIRQL v22; // si
-  __int64 v23; // rsi
+  unsigned __int64 v23; // rsi
   __int64 PteShadow; // rax
   __int64 v25; // rdx
-  KIRQL v26; // al
-  __int64 v27; // rcx
+  char v26; // al
+  unsigned __int64 v27; // rcx
   unsigned __int64 *v28; // rdi
   unsigned __int64 v29; // r14
   unsigned __int64 ValidPte; // rax
@@ -54,7 +54,7 @@ void __fastcall MiMapWithLargePages(
   int v35; // [rsp+3Ch] [rbp-Ch]
   __int64 v36; // [rsp+90h] [rbp+48h]
   unsigned __int64 v37; // [rsp+98h] [rbp+50h]
-  char v39[8]; // [rsp+B8h] [rbp+70h]
+  char v39; // [rsp+B8h] [rbp+70h]
 
   v37 = a2;
   v35 = 0;
@@ -114,23 +114,23 @@ LABEL_7:
     if ( CurrentIrql == 2 )
     {
       v22 = 17;
-      v39[0] = 17;
+      v39 = 17;
       MiLockWorkingSetSharedAtDpc(a1);
       goto LABEL_11;
     }
-    v26 = MiLockWorkingSetShared(a1);
+    v26 = MiLockWorkingSetShared((_KPROCESS *)a1);
     goto LABEL_26;
   }
   if ( CurrentIrql != 2 )
   {
-    v26 = MiLockWorkingSetExclusive(a1);
+    v26 = MiLockWorkingSetExclusive((_MMSUPPORT_FULL *)a1);
 LABEL_26:
-    v39[0] = v26;
+    v39 = v26;
     v22 = v26;
     goto LABEL_11;
   }
   v22 = 17;
-  v39[0] = 17;
+  v39 = 17;
   MiLockWorkingSetExclusiveAtDpc(a1);
 LABEL_11:
   if ( v19 < v20 )
@@ -169,7 +169,7 @@ LABEL_11:
       v19 += 8 * MiPtesToSupportLargePageSizes[a5];
     }
     while ( v19 < v20 );
-    v22 = v39[0];
+    v22 = v39;
   }
   MiFinishPageTableForLargePage((__int64)&v31);
   LOBYTE(v25) = v22;
@@ -179,6 +179,6 @@ LABEL_11:
   }
   else
   {
-    MiUnlockWorkingSetExclusive(a1, v22);
+    MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)a1, v22);
   }
 }

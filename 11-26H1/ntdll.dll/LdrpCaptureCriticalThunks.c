@@ -19,7 +19,7 @@ int LdrpCaptureCriticalThunks()
 
   for ( i = 0LL; i != 5; ++i )
   {
-    v1 = (__int64)*(&LdrpCriticalLoaderFunctions + i);
+    v1 = LdrpCriticalLoaderFunctions[i];
     v2 = 2 * i;
     MemoryInformation[v2] = v1;
   }
@@ -45,7 +45,7 @@ LABEL_8:
       {
         goto LABEL_8;
       }
-      v3 = *(&LdrpCriticalLoaderFunctions + j);
+      v3 = (_OWORD *)LdrpCriticalLoaderFunctions[j];
       *v4++ = *v3;
     }
   }

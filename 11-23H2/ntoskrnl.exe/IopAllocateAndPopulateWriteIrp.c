@@ -57,7 +57,7 @@ __int64 __fastcall IopAllocateAndPopulateWriteIrp(__int64 a1, IRP **a2)
   IRP *v35; // [rsp+80h] [rbp+8h] BYREF
   IRP **v36; // [rsp+88h] [rbp+10h]
   __int64 v37; // [rsp+90h] [rbp+18h]
-  PVOID *v38; // [rsp+98h] [rbp+20h]
+  __int64 v38; // [rsp+98h] [rbp+20h]
 
   v36 = a2;
   v3 = 0;
@@ -127,7 +127,7 @@ __int64 __fastcall IopAllocateAndPopulateWriteIrp(__int64 a1, IRP **a2)
     Irp->Cancel = 0;
     Irp->CancelRoutine = 0LL;
     Irp->Flags = 0;
-    v38 = (PVOID *)(a1 + 32);
+    v38 = a1 + 32;
     Irp->UserEvent = *(PKEVENT *)(a1 + 32);
     v19 = *(void **)(a1 + 96);
     if ( v19 )
@@ -185,7 +185,7 @@ __int64 __fastcall IopAllocateAndPopulateWriteIrp(__int64 a1, IRP **a2)
       v24 = *(_DWORD *)(a1 + 72);
       if ( v24 )
       {
-        Mdl = IopAllocateMdl(*(_QWORD *)(a1 + 64), v24, 0, v15, (__int64)v16, 0);
+        Mdl = IopAllocateMdl(*(_QWORD *)(a1 + 64), v24, 0, v15, v16, 0);
         if ( !Mdl )
         {
           RtlRaiseStatus(STATUS_INSUFFICIENT_RESOURCES);
@@ -271,7 +271,7 @@ __int64 __fastcall IopAllocateAndPopulateWriteIrp(__int64 a1, IRP **a2)
         CurrentStackLocation[-1].Parameters.Read.Flags = *(_DWORD *)(*(_QWORD *)(a1 + 56) + 8LL);
       }
     }
-    v18 = v38;
+    v18 = (PVOID *)v38;
     if ( v3 >= 0 )
     {
       *v36 = v16;

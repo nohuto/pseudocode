@@ -17,7 +17,7 @@ __int64 __fastcall lambda_545816354afdfcb0efb7a4f85f5e27cb_::__lambda_545816354a
 
   if ( *a1 )
   {
-    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(a1);
+    return winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)a1);
   }
   return result;
 }

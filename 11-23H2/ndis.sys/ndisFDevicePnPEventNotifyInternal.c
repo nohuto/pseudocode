@@ -54,7 +54,7 @@ void __fastcall ndisFDevicePnPEventNotifyInternal(_QWORD *Parameter)
         }
         else
         {
-          ndisWdfSetBusySync((__int64)Miniport, 0x25u, 0);
+          ndisWdfSetBusySync(Miniport, 0x25u, 0);
         }
       }
       ndisMInvokeDevicePnPEventNotifyHandler(Miniport, v2);

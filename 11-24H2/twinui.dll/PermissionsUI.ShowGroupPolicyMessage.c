@@ -24,7 +24,7 @@ __int64 __fastcall PermissionsUI::ShowGroupPolicyMessage(PermissionsUI *this)
     v5 = 0;
     if ( !(unsigned __int8)DirectUI::Element::GetVisible(Descendent) )
     {
-      LoadStringW(&_ImageBase, 0x1596u, Buffer, 128);
+      LoadStringW((HINSTANCE)&_ImageBase, 0x1596u, Buffer, 128);
       v5 = DUI_SetElementTextAndAccName(v4, Buffer, 0LL);
       if ( v5 >= 0 )
       {

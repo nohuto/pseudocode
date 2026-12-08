@@ -24,7 +24,7 @@ NTSTATUS __stdcall WmiQueryTraceInformation(
   __int64 v9; // rdx
   _DWORD *v10; // r9
   int v11; // r10d
-  __int64 v12; // r12
+  struct _ETW_SILODRIVERSTATE *v12; // r12
   int v13; // r10d
   int v14; // r10d
   int v15; // r10d
@@ -68,7 +68,7 @@ NTSTATUS __stdcall WmiQueryTraceInformation(
   v6 = TraceInformationLength;
   v8 = 0LL;
   v47 = 0;
-  v12 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
+  v12 = (struct _ETW_SILODRIVERSTATE *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
   if ( v10 )
   {
     *v10 = 0;
@@ -306,7 +306,7 @@ NTSTATUS __stdcall WmiQueryTraceInformation(
           return STATUS_INVALID_PARAMETER_MIX;
         }
         v29 = *(_DWORD *)Buffer;
-        if ( *(_DWORD *)Buffer >= *(_DWORD *)(v12 + 16) )
+        if ( *(_DWORD *)Buffer >= v12->MaxLoggers )
         {
           return STATUS_INVALID_HANDLE;
         }
@@ -346,7 +346,7 @@ NTSTATUS __stdcall WmiQueryTraceInformation(
                   return STATUS_INFO_LENGTH_MISMATCH;
                 }
                 v18 = 0;
-                for ( j = 1; j < *(_DWORD *)(v12 + 16); ++j )
+                for ( j = 1; j < v12->MaxLoggers; ++j )
                 {
                   v20 = EtwpAcquireLoggerContextByLoggerId(v12, j, 0);
                   if ( v20 )
@@ -457,7 +457,7 @@ LABEL_74:
         return STATUS_INVALID_HANDLE;
       }
       LODWORD(v28) = (unsigned __int16)v28;
-      if ( (unsigned int)(unsigned __int16)v28 >= *(_DWORD *)(v12 + 16) )
+      if ( (unsigned __int16)v28 >= v12->MaxLoggers )
       {
         return STATUS_INVALID_HANDLE;
       }
@@ -477,7 +477,7 @@ LABEL_74:
     return STATUS_INFO_LENGTH_MISMATCH;
   }
   v48 = 0LL;
-  result = EtwQueryTraceHandleByLoggerName((__int64)Buffer, &v48);
+  result = EtwQueryTraceHandleByLoggerName((UNICODE_STRING *)Buffer, &v48);
   v47 = result;
   if ( result >= 0 )
   {

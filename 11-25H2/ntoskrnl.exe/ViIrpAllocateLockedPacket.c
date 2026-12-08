@@ -31,15 +31,7 @@ _DWORD *__fastcall ViIrpAllocateLockedPacket(CCHAR a1, int a2, __int64 a3)
   v9 = v8;
   if ( (VfRuleClasses & 1) != 0 )
   {
-    Pool2 = (IRP *)VfHandlePoolAlloc(
-                     NonPagedPool,
-                     POOL_FLAG_NON_PAGED|POOL_FLAG_TAGGED_VA,
-                     v8,
-                     '+prI',
-                     LowPoolPriority,
-                     &VfExtendedParameters,
-                     1u,
-                     a3);
+    Pool2 = (IRP *)VfHandlePoolAlloc(NonPagedPool, 576LL, v8, '+prI', LowPoolPriority, &VfExtendedParameters, 1u, a3);
   }
   else
   {
@@ -58,7 +50,7 @@ _DWORD *__fastcall ViIrpAllocateLockedPacket(CCHAR a1, int a2, __int64 a3)
     else
     {
       IoInitializeIrp(v11, v9, a1);
-      v12 = VfPacketCreateAndLock((unsigned __int64)v11);
+      v12 = VfPacketCreateAndLock(v11);
       v4 = v12;
       if ( v12 )
       {

@@ -62,7 +62,7 @@ __int64 __fastcall ExpWorkerFactoryCreateThread(__int64 a1)
     {
       ++*(_DWORD *)(a1 + 392);
       v7 = *(_DWORD *)(a1 + 408);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -104,7 +104,7 @@ __int64 __fastcall ExpWorkerFactoryCreateThread(__int64 a1)
         {
           KeAcquireInStackQueuedSpinLock(*(PKSPIN_LOCK *)(a1 + 16), &LockHandle);
           *(_DWORD *)(a1 + 408) |= 0x8000u;
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           v11 = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -145,7 +145,7 @@ LABEL_11:
       KeAcquireInStackQueuedSpinLock(*(PKSPIN_LOCK *)(a1 + 16), &LockHandle);
       --*(_DWORD *)(a1 + 392);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v12 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

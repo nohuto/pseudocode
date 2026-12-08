@@ -18,7 +18,7 @@
  *     <none>
  */
 
-bool __fastcall KiIsPrcbThread(__int64 a1)
+bool __fastcall KiIsPrcbThread(_KTHREAD *a1)
 {
-  return a1 && *(_UNKNOWN **)(a1 + 544) == &unk_140FCAF40;
+  return a1 && a1->Process == (_KPROCESS *)&unk_140FCAF40;
 }

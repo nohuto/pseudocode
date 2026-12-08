@@ -283,7 +283,7 @@ LABEL_49:
                   if ( (unsigned __int8)ndisReferenceMiniport(a1, 0x12u) )
                   {
                     v28->Parameter = v28;
-                    v28->WorkerRoutine = ndisPMPDCTaskClient;
+                    v28->WorkerRoutine = (void (__fastcall *)(void *))ndisPMPDCTaskClient;
                     v28->List.Flink = 0LL;
                     ExQueueWorkItem(v28, (WORK_QUEUE_TYPE)40);
                   }

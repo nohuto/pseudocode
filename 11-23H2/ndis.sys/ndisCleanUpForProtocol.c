@@ -57,7 +57,7 @@ void __fastcall ndisCleanUpForProtocol(struct _NDIS_OPEN_BLOCK *a1, __int64 a2)
   }
   while ( a1->AoAcReferences )
   {
-    NdisReleaseNicActive((__int64)a1, 8);
+    NdisReleaseNicActive(a1, 8);
   }
   if ( MiniportHandle->CurrentDevicePowerState != PowerDeviceD0 || (MiniportHandle->PnPFlags & 0x110) != 0 )
   {

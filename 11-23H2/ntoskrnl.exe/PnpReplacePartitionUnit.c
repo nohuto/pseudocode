@@ -537,7 +537,7 @@ LABEL_139:
     *((_DWORD *)v9 + 44) = v2;
     v86[0] = 2097153;
     memset(&v86[1], 0, 0x104uLL);
-    KiCopyAffinityEx((__int64)v86, 0x20u, (unsigned __int16 *)KeActiveProcessors);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v86, 0x20u, (unsigned __int16 *)KeActiveProcessors);
     v63 = *((_QWORD *)v9 + 2);
     v64 = *(_DWORD *)(v63 + 8);
     if ( v64 )

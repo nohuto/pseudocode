@@ -25,16 +25,11 @@ __int64 __fastcall CMonitor::MuteInputLineControls(struct IMMDevice *a1, struct 
   v10 = 0LL;
   v8 = 0LL;
   v7 = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_qq(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x33u,
-      (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
-      a1,
-      a2);
+    WPP_SF_qq(WPP_GLOBAL_Control->Logger, 0x33u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids, a1, a2);
   }
   TopologyPartForDevice = CMonitor::GetTopologyPartForDevice(a1, &v10);
   if ( TopologyPartForDevice < 0 )
@@ -63,11 +58,11 @@ __int64 __fastcall CMonitor::MuteInputLineControls(struct IMMDevice *a1, struct 
     }
     else if ( v5 == -2147023728 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x34u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x34u, (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids);
       }
       TopologyPartForDevice = 0;
     }
@@ -76,12 +71,12 @@ __int64 __fastcall CMonitor::MuteInputLineControls(struct IMMDevice *a1, struct 
   if ( TopologyPartForDevice < 0 )
   {
 LABEL_19:
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x35u,
         (__int64)&WPP_755387bd23fa3df5d8dd9259737f5712_Traceguids,
         TopologyPartForDevice);

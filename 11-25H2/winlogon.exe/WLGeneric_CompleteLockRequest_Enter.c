@@ -10,35 +10,31 @@
 void __fastcall WLGeneric_CompleteLockRequest_Enter(struct _StateMachineCallContext *a1)
 {
   _RPC_ASYNC_STATE *v1; // rbx
-  CUser *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   RPC_STATUS v3; // eax
 
   v1 = (_RPC_ASYNC_STATE *)*((_QWORD *)a1 + 5);
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Du, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Du, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
     v2 = WPP_GLOBAL_Control;
   }
   if ( v1 )
   {
-    if ( v2 != (CUser *)&WPP_GLOBAL_Control && (*((_BYTE *)v2 + 28) & 0x40) != 0 && *((_BYTE *)v2 + 25) >= 4u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 0x40) != 0 && v2->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)v2 + 2), 0x2Eu, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
+      WPP_SF_(v2->Logger, 0x2Eu, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids);
     }
     v3 = RpcAsyncCompleteCall(v1, 0LL);
     if ( v3
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x2Fu,
-        (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids,
-        v3);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x2Fu, (__int64)&WPP_8a5ca60ab72130586c1b0e6cd3081372_Traceguids, v3);
     }
   }
 }

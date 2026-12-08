@@ -16,16 +16,16 @@ __int64 __fastcall PsAttachSession(_KPROCESS *BugCheckParameter1, __int64 a2)
 
   CurrentThread = KeGetCurrentThread();
   CycleTime = BugCheckParameter1[1].CycleTime;
-  PspLockProcessListExclusive((__int64)CurrentThread);
+  PspLockProcessListExclusive(CurrentThread);
   if ( (*(_DWORD *)(CycleTime + 4) & 2) != 0 )
   {
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     return 3221225738LL;
   }
   else
   {
     ++*(_DWORD *)(CycleTime + 52);
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     ObfReferenceObjectWithTag(BugCheckParameter1, 'sSmM');
     KiStackAttachProcess(BugCheckParameter1, 0, a2);
     return 0LL;

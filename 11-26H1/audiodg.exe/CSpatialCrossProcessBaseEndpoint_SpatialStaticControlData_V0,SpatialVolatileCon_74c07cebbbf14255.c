@@ -65,7 +65,7 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
   int v34; // eax
   SpatialBlock *v35; // rax
   DWORD v36; // [rsp+40h] [rbp-78h] BYREF
-  __int64 v37; // [rsp+48h] [rbp-70h] BYREF
+  struct IAudioProcessingObject *v37; // [rsp+48h] [rbp-70h] BYREF
   SpatialBlock *v38; // [rsp+50h] [rbp-68h] BYREF
   PVOID pvAddress; // [rsp+58h] [rbp-60h] BYREF
   std::_Ref_count_base *v40[2]; // [rsp+60h] [rbp-58h] BYREF
@@ -73,27 +73,27 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
   std::_Ref_count_base *v42; // [rsp+78h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
   __int64 v47; // [rsp+E8h] [rbp+30h] BYREF
-  va_list va; // [rsp+E8h] [rbp+30h]
-  __int64 v49; // [rsp+F0h] [rbp+38h] BYREF
-  va_list va1; // [rsp+F0h] [rbp+38h]
-  __int64 v51; // [rsp+F8h] [rbp+40h]
-  __int64 v52; // [rsp+100h] [rbp+48h]
-  _QWORD *v53; // [rsp+108h] [rbp+50h]
+  __int64 v48; // [rsp+F0h] [rbp+38h] BYREF
+  __int64 v49; // [rsp+F8h] [rbp+40h]
+  __int64 v50; // [rsp+100h] [rbp+48h]
+  _QWORD *v51; // [rsp+108h] [rbp+50h]
   va_list va2; // [rsp+110h] [rbp+58h] BYREF
+  va_list va; // [rsp+E8h] [rbp+30h]
+  va_list va1; // [rsp+F0h] [rbp+38h]
 
   va_start(va2, a5);
   va_start(va1, a5);
   va_start(va, a5);
   v47 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
+  v48 = va_arg(va2, _QWORD);
   v49 = va_arg(va2, _QWORD);
-  v51 = va_arg(va2, _QWORD);
-  v52 = va_arg(va2, _QWORD);
-  v53 = va_arg(va2, _QWORD *);
+  v50 = va_arg(va2, _QWORD);
+  v51 = va_arg(va2, _QWORD *);
   v6 = v47;
-  v7 = v49;
-  v8 = v47 + v49;
-  if ( (int)v47 + (int)v49 < (unsigned int)v47 )
+  v7 = v48;
+  v8 = v47 + v48;
+  if ( (int)v47 + (int)v48 < (unsigned int)v47 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
@@ -114,8 +114,8 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
       (const char *)(unsigned int)v10);
     return v11;
   }
-  LODWORD(v49) = 0;
-  MemoryRequirement = SpatialBlock::GetMemoryRequirement(v47, v51, v52, v8, (unsigned int *)va1);
+  LODWORD(v48) = 0;
+  MemoryRequirement = SpatialBlock::GetMemoryRequirement(v47, v49, v50, v8, (unsigned int *)va1);
   v13 = MemoryRequirement;
   if ( MemoryRequirement < 0 )
   {
@@ -126,9 +126,9 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
       (const char *)(unsigned int)MemoryRequirement);
     return v13;
   }
-  v14 = v49;
-  v15 = v49 + 832;
-  if ( (unsigned int)v49 >= 0xFFFFFCC0 )
+  v14 = v48;
+  v15 = v48 + 832;
+  if ( (unsigned int)v48 >= 0xFFFFFCC0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
@@ -139,7 +139,7 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
   }
   v37 = 0LL;
   v16 = *(__int64 (**)(void))(*(_QWORD *)a2 + 32LL);
-  wil::com_ptr_t<Windows::Foundation::Collections::IVector<Windows::Media::Devices::AudioDeviceModule *>,wil::err_returncode_policy>::reset(&v37);
+  wil::com_ptr_t<Windows::Foundation::Collections::IVector<Windows::Media::Devices::AudioDeviceModule *>,wil::err_returncode_policy>::reset((__int64 *)&v37);
   try
   {
     v17 = v16();
@@ -151,12 +151,15 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
         70LL,
         (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\spatialcrossprocess\\spatialcpbaseendpoint.cpp",
         (const char *)(unsigned int)v17);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
       return v18;
     }
     v36 = 0;
     pvAddress = 0LL;
-    v20 = (*(__int64 (__fastcall **)(__int64, DWORD *, PVOID *))(*(_QWORD *)v37 + 32LL))(v37, &v36, &pvAddress);
+    v20 = ((__int64 (__fastcall *)(struct IAudioProcessingObject *, DWORD *, PVOID *))v37->lpVtbl->GetLatency)(
+            v37,
+            &v36,
+            &pvAddress);
     v21 = v20;
     if ( v20 < 0 )
     {
@@ -165,7 +168,7 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
         75LL,
         (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\spatialcrossprocess\\spatialcpbaseendpoint.cpp",
         (const char *)(unsigned int)v20);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
       return v21;
     }
     if ( v36 < v15 )
@@ -175,7 +178,7 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
         76LL,
         (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\spatialcrossprocess\\spatialcpbaseendpoint.cpp",
         (const char *)0x8007000ELL);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
       return 2147942414LL;
     }
     std::make_unique<SpatialBlock,,0>(&v38);
@@ -187,10 +190,10 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
         (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\spatialcrossprocess\\spatialcpbaseendpoint.cpp",
         (const char *)0x8007000ELL);
       std::unique_ptr<SpatialBlock>::~unique_ptr<SpatialBlock>(&v38);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
       return 2147942414LL;
     }
-    v22 = SpatialBlock::Create(v38, (unsigned __int8 *)pvAddress + 832, v14, v47, v51, v52, v8);
+    v22 = SpatialBlock::Create(v38, (unsigned __int8 *)pvAddress + 832, v14, v47, v49, v50, v8);
     v23 = v22;
     if ( v22 < 0 )
     {
@@ -200,7 +203,7 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
         (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\spatialcrossprocess\\spatialcpbaseendpoint.cpp",
         (const char *)(unsigned int)v22);
       std::unique_ptr<SpatialBlock>::~unique_ptr<SpatialBlock>(&v38);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
       return v23;
     }
     v24 = pvAddress;
@@ -220,7 +223,7 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
         (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\spatialcrossprocess\\spatialcpbaseendpoint.cpp",
         (const char *)(unsigned int)v25);
       std::unique_ptr<SpatialBlock>::~unique_ptr<SpatialBlock>(&v38);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
       return v26;
     }
     *(_OWORD *)v40 = 0LL;
@@ -244,7 +247,7 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
         std::_Ref_count_base::_Decref(v40[1]);
       }
       std::unique_ptr<SpatialBlock>::~unique_ptr<SpatialBlock>(&v38);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
       return 2147942414LL;
     }
     if ( a3[8] > 0x100u )
@@ -259,7 +262,7 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
         std::_Ref_count_base::_Decref(v40[1]);
       }
       std::unique_ptr<SpatialBlock>::~unique_ptr<SpatialBlock>(&v38);
-      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
       return 2147942487LL;
     }
     memcpy_0((void *)(a1 + 300), a3, (unsigned __int16)a3[8] + 18LL);
@@ -278,7 +281,7 @@ __int64 CSpatialCrossProcessBaseEndpoint<SpatialStaticControlData_V0,SpatialVola
       {
 LABEL_36:
         std::unique_ptr<SpatialBlock>::~unique_ptr<SpatialBlock>(&v38);
-        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
         return v30;
       }
     }
@@ -321,13 +324,13 @@ LABEL_36:
         std::shared_ptr<util::AtomicObj<ClockingSection,util::NoSerializationPolicy>>::operator=(
           (__int64 *)(a1 + 728),
           v40);
-        wil::com_ptr_t<ICrossProcessEvent,wil::err_returncode_policy>::copy_to<ICrossProcessEvent>(&v37, v53);
+        wil::com_ptr_t<ICrossProcessEvent,wil::err_returncode_policy>::copy_to<ICrossProcessEvent>((__int64 *)&v37, v51);
         if ( v40[1] )
         {
           std::_Ref_count_base::_Decref(v40[1]);
         }
         std::unique_ptr<SpatialBlock>::~unique_ptr<SpatialBlock>(&v38);
-        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v37);
+        ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v37);
         return 0LL;
       }
       wil::details::in1diag3::Return_Hr(

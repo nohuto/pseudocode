@@ -109,7 +109,7 @@ __int64 __fastcall MiInitializeDriverImages(__int64 a1)
       {
         return 0LL;
       }
-      RtlClearBitsEx((__int64)&qword_140C66EA8, i, 0x8000uLL);
+      RtlClearBitsEx((_RTL_BITMAP_EX *)&qword_140C66EA8, i, 0x8000uLL);
     }
     v7 += 4096LL;
     v8 += 2;

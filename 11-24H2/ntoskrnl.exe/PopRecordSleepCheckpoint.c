@@ -14,5 +14,5 @@ __int64 __fastcall PopRecordSleepCheckpoint(char a1)
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopBsdUpdateLock);
   BYTE2(PopBsdPowerTransitionExtension) = a1;
   PopBsdHandleRequest(10);
-  return PopReleaseRwLock(&PopBsdUpdateLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
 }

@@ -93,7 +93,7 @@ NTSTATUS NtQueryOpenSubKeysEx(POBJECT_ATTRIBUTES TargetKey, ULONG BufferLength, 
          (__int64)TargetKey,
          0LL,
          131097,
-         (__int64)CmKeyObjectType,
+         (POBJECT_TYPE)CmKeyObjectType,
          PreviousMode,
          (__int64)&v25[0].StaticBitmap[8],
          (PADAPTER_OBJECT *)&Object);

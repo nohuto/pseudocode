@@ -86,10 +86,10 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierModifierKeyO
   v3[6] = *((_OWORD *)&_ImageBase + 226812);
   v3[7] = *((_OWORD *)&_ImageBase + 226813);
   v3[8] = *((_OWORD *)&_ImageBase + 226814);
-  v3[9] = *((_OWORD *)&word_180000010 + 226814);
-  *((_QWORD *)v3 + 20) = *(_QWORD *)&word_18000001C[1814514];
-  *((_DWORD *)v3 + 42) = *(_DWORD *)&word_180000028[1814512];
-  *((_WORD *)v3 + 86) = word_180000028[1814514];
+  v3[9] = *((_OWORD *)&_ImageBase + 226815);
+  *((_QWORD *)v3 + 20) = *((_QWORD *)&_ImageBase + 453632);
+  *((_DWORD *)v3 + 42) = *((_DWORD *)&_ImageBase + 907266);
+  *((_WORD *)v3 + 86) = *((_WORD *)&_ImageBase + 1814534);
   *((_WORD *)v3 + 87) = 0;
   dword_18042AA98 = 6;
   byte_18042AA9C = 0;

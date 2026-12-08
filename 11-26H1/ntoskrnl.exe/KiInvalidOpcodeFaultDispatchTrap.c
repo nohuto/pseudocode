@@ -30,7 +30,11 @@ void __fastcall KiInvalidOpcodeFaultDispatchTrap(__int64 a1, __int64 a2, __int64
   {
     _enable();
   }
-  ((void (__fastcall *)(__int64, _QWORD, _QWORD))KiExceptionDispatch)(268435458LL, 0LL, *(_QWORD *)(v5 + 232));
+  ((void (__fastcall *)(__int64, _QWORD, _QWORD, __int64))KiExceptionDispatch)(
+    268435458LL,
+    0LL,
+    *(_QWORD *)(v5 + 232),
+    a4);
   _disable();
   if ( (KiTrapFeatures & 2) != 0 )
   {
@@ -84,7 +88,7 @@ void __fastcall KiInvalidOpcodeFaultDispatchTrap(__int64 a1, __int64 a2, __int64
     v7 = KeGetCurrentThread();
     if ( (v7->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v7);
+      KiCopyCounters(v7);
     }
     if ( *(_WORD *)(v5 + 128) )
     {

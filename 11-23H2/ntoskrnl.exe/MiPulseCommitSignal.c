@@ -30,7 +30,7 @@ __int64 __fastcall MiPulseCommitSignal(__int64 a1)
   {
     KePulseEvent(*(PRKEVENT *)(a1 + 336), 0, 0);
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -47,7 +47,7 @@ __int64 __fastcall MiPulseCommitSignal(__int64 a1)
       SchedulerAssist[5] &= result;
       if ( v7 )
       {
-        result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

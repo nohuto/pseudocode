@@ -18,21 +18,23 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CConnectedSearchSh
   int v3; // ebx
   CConnectedSearchShellService *v4; // rdi
   char v5; // r8
-  void *v7; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v6; // rcx
+  __int64 v7; // rcx
+  void *v9; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v2 = operator new(816LL, (const struct std::nothrow_t *)&std::nothrow);
-  v7 = v2;
+  v9 = v2;
   if ( v2 )
   {
     v4 = CConnectedSearchShellService::CConnectedSearchShellService((CConnectedSearchShellService *)v2);
-    v7 = 0LL;
+    v9 = 0LL;
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_KeepWin8SearchPane>::ReportUsage(
       `wil::Feature<__WilFeatureTraits_Feature_KeepWin8SearchPane>::GetImpl'::`2'::impl,
       1u,
       v5);
-    *((_DWORD *)v4 + 68) = SHTaskPoolGetUniqueContext();
-    *((_DWORD *)v4 + 69) = SHTaskPoolGetUniqueContext();
+    *((_DWORD *)v4 + 68) = SHTaskPoolGetUniqueContext(v6);
+    *((_DWORD *)v4 + 69) = SHTaskPoolGetUniqueContext(v7);
     v3 = CImmersiveShellComponent::RegisterServiceInformation(
            (CConnectedSearchShellService *)((char *)v4 + 40),
            &IID_IConnectedSearchSettingsManager);
@@ -51,6 +53,6 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CConnectedSearchSh
   {
     v3 = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>::~MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>(&v7);
+  Microsoft::WRL::Details::MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>::~MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>(&v9);
   return (unsigned int)v3;
 }

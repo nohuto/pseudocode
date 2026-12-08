@@ -68,7 +68,7 @@ char __fastcall AdvancedWindowPos::xxxExpandOwnerTreeAction(__int64 *a1, __int12
   __int64 v47; // r14
   __int64 v48; // rax
   __int64 v49; // rbx
-  _OWORD *v50; // rdx
+  __int128 *v50; // rdx
   char v51; // bl
   __int64 v52; // rdx
   struct tagRECT v54; // [rsp+60h] [rbp-A0h] BYREF
@@ -264,7 +264,7 @@ LABEL_30:
           v69 = v67;
           v50 = v68;
         }
-        v51 = AdvancedWindowPos::xxxApplyWindowAction(v49, v50, a3);
+        v51 = AdvancedWindowPos::xxxApplyWindowAction(v49, (__int64)v50, a3);
         Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v52);
         v37 &= -(v51 != 0);
       }

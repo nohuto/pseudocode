@@ -39,7 +39,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CTemplateDownloade
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
            (LPVOID *)(v10 + 16),
            v8,
-           0xFFFFFFFFFFFFFFFFuLL);
+           (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
     if ( v5 >= 0 )
     {
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v10);

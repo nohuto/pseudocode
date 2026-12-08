@@ -110,7 +110,7 @@ __int64 __fastcall NvmeNamespacePnpIrp(PEX_RUNDOWN_REF_CACHE_AWARE *StartContext
     {
       if ( MinorFunction == 12 )
       {
-        DeviceTextIrp = NvmeNamespaceQueryDeviceTextIrp((__int64)StartContext, (__int64)Irp);
+        DeviceTextIrp = NvmeNamespaceQueryDeviceTextIrp((__int64)StartContext, Irp);
         goto LABEL_127;
       }
       if ( MinorFunction > 6 )
@@ -124,18 +124,18 @@ __int64 __fastcall NvmeNamespacePnpIrp(PEX_RUNDOWN_REF_CACHE_AWARE *StartContext
               LODWORD(v42) = 7;
               McTemplateK0pddp_EtwWriteTransfer(v47, v5, &Guid, Irp, v42, v43, StartContext[1]);
             }
-            DeviceTextIrp = NvmeNamespaceQueryDeviceRelationsIrp((__int64)StartContext, (__int64)Irp);
+            DeviceTextIrp = NvmeNamespaceQueryDeviceRelationsIrp((__int64)StartContext, Irp);
             goto LABEL_127;
           case 8u:
-            DeviceTextIrp = NvmeNamespaceQueryInterfaceIrp((__int64)StartContext, (__int64)Irp);
+            DeviceTextIrp = NvmeNamespaceQueryInterfaceIrp((__int64)StartContext, Irp);
             goto LABEL_127;
           case 9u:
-            DeviceTextIrp = NvmeNamespaceQueryCapabilitiesIrp((__int64)StartContext, (__int64)Irp);
+            DeviceTextIrp = NvmeNamespaceQueryCapabilitiesIrp((__int64)StartContext, Irp);
             goto LABEL_127;
         }
         if ( MinorFunction - 10 <= 1 )
         {
-          DeviceTextIrp = RaUnitSucceedPnpIrp(v47, (__int64)Irp);
+          DeviceTextIrp = RaUnitSucceedPnpIrp(v47, Irp);
           goto LABEL_127;
         }
       }
@@ -153,14 +153,14 @@ __int64 __fastcall NvmeNamespacePnpIrp(PEX_RUNDOWN_REF_CACHE_AWARE *StartContext
         v36 = MinorFunction - 1;
         if ( !v36 )
         {
-          DeviceTextIrp = NvmeNamespaceQueryRemoveDeviceIrp((__int64)StartContext, (__int64)Irp);
+          DeviceTextIrp = NvmeNamespaceQueryRemoveDeviceIrp((__int64)StartContext, Irp);
           goto LABEL_127;
         }
         v37 = v36 - 1;
         if ( !v37 )
         {
 LABEL_92:
-          DeviceTextIrp = NvmeNamespaceRemoveDeviceIrp((_KEVENT *)StartContext, (__int64)Irp, &v45);
+          DeviceTextIrp = NvmeNamespaceRemoveDeviceIrp((_KEVENT *)StartContext, Irp, &v45);
           v35 = v45;
           goto LABEL_127;
         }
@@ -168,18 +168,18 @@ LABEL_92:
         if ( !v38 )
         {
 LABEL_91:
-          DeviceTextIrp = NvmeNamespaceCancelStopDeviceIrp((__int64)StartContext, (__int64)Irp);
+          DeviceTextIrp = NvmeNamespaceCancelStopDeviceIrp((__int64)StartContext, Irp);
           goto LABEL_127;
         }
         v39 = v38 - 1;
         if ( !v39 )
         {
-          DeviceTextIrp = NvmeNamespaceStopDeviceIrp((__int64)StartContext, (__int64)Irp);
+          DeviceTextIrp = NvmeNamespaceStopDeviceIrp((__int64)StartContext, Irp);
           goto LABEL_127;
         }
         if ( v39 == 1 )
         {
-          DeviceTextIrp = NvmeNamespaceQueryStopDeviceIrp((__int64)StartContext, (__int64)Irp);
+          DeviceTextIrp = NvmeNamespaceQueryStopDeviceIrp((__int64)StartContext, Irp);
           goto LABEL_127;
         }
       }
@@ -195,7 +195,7 @@ LABEL_91:
           LODWORD(v42) = 19;
           McTemplateK0pddp_EtwWriteTransfer(v47, v5, &Guid, Irp, v42, v43, StartContext[1]);
         }
-        DeviceTextIrp = NvmeNamespaceQueryIdIrp((__int64)StartContext, (__int64)Irp);
+        DeviceTextIrp = NvmeNamespaceQueryIdIrp((__int64)StartContext, Irp);
         goto LABEL_127;
       }
       goto LABEL_110;
@@ -203,7 +203,7 @@ LABEL_91:
     switch ( MinorFunction )
     {
       case 0x14u:
-        DeviceTextIrp = NvmeNamespaceQueryPnpDeviceStateIrp((__int64)StartContext, (__int64)Irp);
+        DeviceTextIrp = NvmeNamespaceQueryPnpDeviceStateIrp((__int64)StartContext, Irp);
         break;
       case 0x15u:
         goto LABEL_110;
@@ -214,16 +214,16 @@ LABEL_91:
           LODWORD(v42) = MinorFunction;
           McTemplateK0pddp_EtwWriteTransfer(v47, v5, &Guid, Irp, v42, v43, StartContext[1]);
         }
-        DeviceTextIrp = NvmeNamespaceDeviceUsageNotificationIrp((__int64)StartContext, (__int64)Irp);
+        DeviceTextIrp = NvmeNamespaceDeviceUsageNotificationIrp((__int64)StartContext, Irp);
         break;
       case 0x17u:
-        return (unsigned int)NvmeNamespaceSurpriseRemovalIrp((__int64)StartContext, (__int64)Irp);
+        return (unsigned int)NvmeNamespaceSurpriseRemovalIrp((__int64)StartContext, Irp);
       case 0x19u:
-        DeviceTextIrp = NvmeNamespaceDeviceEnumeratedIrp((__int64)StartContext, (__int64)Irp);
+        DeviceTextIrp = NvmeNamespaceDeviceEnumeratedIrp((__int64)StartContext, Irp);
         break;
       default:
 LABEL_110:
-        DeviceTextIrp = RaUnitIgnorePnpIrp(v47, (__int64)Irp);
+        DeviceTextIrp = RaUnitIgnorePnpIrp(v47, Irp);
         break;
     }
 LABEL_127:

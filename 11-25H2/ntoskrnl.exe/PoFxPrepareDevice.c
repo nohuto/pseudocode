@@ -93,7 +93,7 @@ LABEL_22:
 LABEL_14:
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxPluginLock, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(&PopFxPluginLock);
+      ExfReleasePushLockShared((signed __int64 *)&PopFxPluginLock);
     }
     KeAbPostRelease((ULONG_PTR)&PopFxPluginLock);
     KeLeaveCriticalRegion();

@@ -35,7 +35,7 @@ void __fastcall UwpAppStateManager::TerminateApp(__int64 a1, __int64 a2)
   v11 = 0LL;
   Microsoft::WRL::Wrappers::SRWLock::LockShared(&v15, (RTL_SRWLOCK *)(a1 + 48));
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::find<unsigned short const *,std::less<void>,0>(
-    (__int64 *)(a1 + 56),
+    (RTL_SRWLOCK *)(a1 + 56),
     &v13,
     &v14);
   if ( v13 == *(_QWORD *)(a1 + 56) )

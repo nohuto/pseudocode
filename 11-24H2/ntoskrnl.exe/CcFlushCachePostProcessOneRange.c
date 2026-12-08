@@ -26,12 +26,12 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
 {
   __int64 v1; // r12
   _DWORD *v2; // rsi
-  __int64 v3; // r13
+  struct _IO_STATUS_BLOCK *v3; // r13
   bool v4; // zf
   __int64 v5; // rbp
   char v7; // r14
   __int64 *v8; // r15
-  NTSTATUS v9; // edx
+  NTSTATUS Status; // edx
   unsigned __int8 CurrentIrql; // si
   _QWORD *v11; // rdx
   char v12; // r12
@@ -57,7 +57,7 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
   bool v33; // al
   int v34; // ecx
   __int64 v35; // [rsp+30h] [rbp-88h] BYREF
-  __int64 v36; // [rsp+38h] [rbp-80h]
+  struct _IO_STATUS_BLOCK *v36; // [rsp+38h] [rbp-80h]
   __int64 v37; // [rsp+40h] [rbp-78h]
   __int64 v38; // [rsp+48h] [rbp-70h]
   __int64 *v39; // [rsp+50h] [rbp-68h]
@@ -69,7 +69,7 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
 
   v1 = *(_QWORD *)a1;
   v2 = (_DWORD *)(a1 + 60);
-  v3 = *(_QWORD *)(a1 + 112);
+  v3 = *(struct _IO_STATUS_BLOCK **)(a1 + 112);
   v4 = *(_DWORD *)(a1 + 60) == 0;
   v5 = *(_QWORD *)(a1 + 16);
   v7 = *(_BYTE *)(a1 + 132);
@@ -85,14 +85,14 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
   {
     goto LABEL_34;
   }
-  v9 = *(_DWORD *)v3;
-  if ( *(int *)v3 < 0 )
+  Status = v3->Status;
+  if ( v3->Status < 0 )
   {
     v28 = *(_QWORD *)(a1 + 40);
     v29 = *(_DWORD *)(a1 + 48);
     v35 = v28;
     LODWORD(v42) = v29;
-    if ( !CcIsFatalWriteError(v5, v9) )
+    if ( !CcIsFatalWriteError(v5, Status) )
     {
       *(_DWORD *)(a1 + 64) = 1;
       goto LABEL_13;
@@ -105,11 +105,11 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
       {
         CcPerfLogFlushSection(*(_QWORD *)(a1 + 176), v5, &v35, 4096, *(_DWORD *)(a1 + 56));
       }
-      *(_DWORD *)v3 = v43;
-      v31 = MmFlushSection(v8, (unsigned __int64 *)&v35, 4096LL, 0LL, (_DWORD *)v3, *(_DWORD *)(a1 + 56));
+      v3->Status = v43;
+      v31 = MmFlushSection(v8, (unsigned __int64 *)&v35, 4096LL, 0LL, v3, *(_DWORD *)(a1 + 56));
       if ( v31 < 0 )
       {
-        v32 = *(_DWORD *)v3;
+        v32 = v3->Status;
         if ( v7 )
         {
           if ( v32 != STATUS_VERIFY_REQUIRED )
@@ -121,17 +121,17 @@ bool __fastcall CcFlushCachePostProcessOneRange(__int64 a1)
         {
           goto LABEL_62;
         }
-        *(_DWORD *)v3 = v31;
+        v3->Status = v31;
       }
 LABEL_62:
-      if ( *(int *)v3 >= 0 )
+      if ( v3->Status >= 0 )
       {
         KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v1 + 768), &LockHandle);
         *(_DWORD *)(v5 + 152) |= 0x400u;
         KeReleaseInStackQueuedSpinLock(&LockHandle);
         goto LABEL_66;
       }
-      v33 = CcIsFatalWriteError(v5, *(_DWORD *)v3);
+      v33 = CcIsFatalWriteError(v5, v3->Status);
       v34 = *(_DWORD *)(a1 + 128);
       if ( !v33 )
       {
@@ -141,7 +141,7 @@ LABEL_62:
           goto LABEL_66;
         }
 LABEL_65:
-        *(_DWORD *)(a1 + 128) = *(_DWORD *)v3;
+        *(_DWORD *)(a1 + 128) = v3->Status;
         goto LABEL_66;
       }
       if ( !v34 )
@@ -170,7 +170,7 @@ LABEL_66:
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
     LockHandle.OldIrql = CurrentIrql;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       v11 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v1 + 768), (__int64)&LockHandle);
       if ( v11 )
@@ -274,7 +274,7 @@ LABEL_16:
     *(_QWORD *)(a1 + 160) = *(_QWORD *)(a1 + 152) + v22;
     if ( (__int64)SharedUserData.TickCountQuad > *(_QWORD *)(a1 + 160) )
     {
-      *(_QWORD *)(v3 + 8) = 35422LL;
+      v3->Information = 35422LL;
       return 0;
     }
   }

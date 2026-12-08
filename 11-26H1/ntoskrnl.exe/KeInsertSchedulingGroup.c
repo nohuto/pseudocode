@@ -26,12 +26,12 @@ void __fastcall KeInsertSchedulingGroup(
   LARGE_INTEGER v6; // rdx
   $EA1E4809C2BC3973ADB1820031EB0D44 *v7; // r14
   unsigned int v8; // ebp
-  struct _LIST_ENTRY *p_ChildList; // r15
+  _LIST_ENTRY *p_ChildList; // r15
   struct _LIST_ENTRY *v10; // rax
   struct _LIST_ENTRY *v11; // rcx
   struct _LIST_ENTRY *Blink; // rax
   unsigned int v13; // r13d
-  int v14; // r12d
+  unsigned int v14; // r12d
   __int64 v15; // r14
   __int64 v16; // rbp
   volatile unsigned int *p_OwnerShareRank; // rcx
@@ -128,7 +128,7 @@ void __fastcall KeInsertSchedulingGroup(
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v28);
+          KeYieldProcessorEx(&v28);
         }
         while ( *(_QWORD *)(v16 + 48) );
       }
@@ -170,7 +170,7 @@ LABEL_24:
       if ( !ChildMinRate || (Weight = a2.Weight, a2.Weight < ChildMinRate) )
       {
         a3->ChildMinRate = a2.Weight;
-        KiAssignSchedulingGroupWeights(1, 0, (__int64)a3);
+        KiAssignSchedulingGroupWeights(1, 0, a3);
 LABEL_31:
         KiUpdateCpuTargetByRate(a1, 0);
         goto LABEL_32;
@@ -243,6 +243,6 @@ LABEL_32:
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( (WORD2(xmmword_140FC1C10) & 0x4000) != 0 )
   {
-    EtwTraceSchedulingGroup((__int64 *)a1, 1378);
+    EtwTraceSchedulingGroup(a1, 1378);
   }
 }

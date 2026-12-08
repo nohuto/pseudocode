@@ -32,7 +32,7 @@ __int64 __fastcall CShellSnapComponent::RuntimeClassInitialize(CShellSnapCompone
   int v11; // eax
   unsigned int v12; // ebx
   const char *v13; // r9
-  __int64 *v14; // rax
+  struct IUnknown *v14; // rax
   int v15; // eax
   unsigned int v16; // ebx
   int v17[4]; // [rsp+20h] [rbp-E8h] BYREF
@@ -65,7 +65,7 @@ __int64 __fastcall CShellSnapComponent::RuntimeClassInitialize(CShellSnapCompone
       try
       {
         v10 = winrt::make<winrt::Windows::Internal::Shell::SnapComponent::implementation::ImmersiveShellThreadDispatcher,>(&v31);
-        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 48, v10);
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 48, (struct IUnknown *)v10);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
         v20[0] = GUID_4128efbd_072b_4d9c_ad0f_37a7e12dd9ab;
         v20[1] = 0LL;
@@ -90,9 +90,9 @@ __int64 __fastcall CShellSnapComponent::RuntimeClassInitialize(CShellSnapCompone
           *(_QWORD *)v17 = L"Windows.Internal.Shell.SnapComponent.DesktopSnapLayoutManager";
           *(_QWORD *)&v17[2] = 61LL;
           winrt::param::hstring::hstring((__int64)v29, (__int64 *)v17);
-          v14 = winrt::get_activation_factory<winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>(
-                  &v31,
-                  v29);
+          v14 = (struct IUnknown *)winrt::get_activation_factory<winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>(
+                                     &v31,
+                                     v29);
           winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 228, v14);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
           *(_OWORD *)v17 = *(_OWORD *)&winrt::impl::guid_v<winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>;

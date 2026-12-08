@@ -19,12 +19,12 @@
 void __fastcall xxxDoScroll(struct tagWND *a1, struct tagWND *a2, unsigned __int16 a3, unsigned __int16 a4, int a5)
 {
   unsigned __int16 v5; // r12
-  __int64 v9; // rbx
+  void **v9; // rbx
   char v10; // si
   char v11; // r15
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 UserSessionState; // rax
+  void *v14; // r9
   __int64 v15; // rdx
   __int64 v16; // [rsp+20h] [rbp-A8h]
   __int64 v17; // [rsp+28h] [rbp-A0h]
@@ -44,24 +44,16 @@ void __fastcall xxxDoScroll(struct tagWND *a1, struct tagWND *a2, unsigned __int
   if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
     GetScrollRequestCodeString(a3, a5);
-    UserSessionState = W32GetUserSessionState(v13, v12);
-    WPP_RECORDER_AND_TRACE_SF_qqsdl(
-      WPP_GLOBAL_Control->Logger,
-      v10,
-      v11,
-      *(void **)(UserSessionState + 70528),
-      v16,
-      v17,
-      v18,
-      v19);
+    v14 = *(void **)(W32GetUserSessionState(v13, v12) + 70528);
+    WPP_RECORDER_AND_TRACE_SF_qqsdl(WPP_GLOBAL_Control->Logger, v10, v11, v14, v16, v17, v18, v19);
     v5 = a4;
   }
   Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)a2);
   if ( a1 )
   {
-    v9 = *(_QWORD *)a1;
+    v9 = *(void ***)a1;
   }
-  xxxSendMessage(a2, (unsigned int)(a5 != 0) + 276, a3 | (v5 << 16), v9);
+  xxxSendMessage((_SLIST_HEADER **)a2, (unsigned int)(a5 != 0) + 276, a3 | (v5 << 16), v9);
   xxxWindowEvent(0x800Eu, (__int64 *)a2, (a5 != 0) - 6, 0, 1);
   Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v15);
 }

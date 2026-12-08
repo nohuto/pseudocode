@@ -51,7 +51,7 @@ __int64 __fastcall IopConnectMessageBasedInterrupt(
   PVOID P; // [rsp+68h] [rbp-98h] BYREF
   __int64 v38; // [rsp+70h] [rbp-90h] BYREF
   __int64 v39; // [rsp+78h] [rbp-88h]
-  struct _DEVICE_OBJECT *v40; // [rsp+80h] [rbp-80h]
+  PDEVICE_OBJECT v40; // [rsp+80h] [rbp-80h]
   _QWORD *v41; // [rsp+88h] [rbp-78h]
   __int128 v42; // [rsp+90h] [rbp-70h] BYREF
   __int128 v43; // [rsp+A0h] [rbp-60h]
@@ -163,18 +163,7 @@ LABEL_17:
             *(_QWORD *)&v28 = *((_QWORD *)v23 + 10);
             v46[4] = v29;
             v47 = v28;
-            MessageRoutingInfo = IopConnectInterrupt(
-                                   &v38,
-                                   (ULONG_PTR)v40,
-                                   0LL,
-                                   v39,
-                                   a5,
-                                   v26,
-                                   a6,
-                                   v34,
-                                   1,
-                                   v35,
-                                   (__int64)&v45);
+            MessageRoutingInfo = IopConnectInterrupt(&v38, v40, 0LL, v39, a5, v26, a6, v34, 1, v35, (__int64)&v45);
             if ( MessageRoutingInfo < 0 )
             {
               goto LABEL_8;

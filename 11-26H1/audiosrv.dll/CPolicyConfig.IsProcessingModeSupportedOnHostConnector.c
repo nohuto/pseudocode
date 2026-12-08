@@ -16,7 +16,7 @@ __int64 __fastcall CPolicyConfig::IsProcessingModeSupportedOnHostConnector(
         __m128i *a3)
 {
   unsigned int v4; // ebx
-  GUID v6; // [rsp+20h] [rbp-30h] BYREF
+  __m128i v6; // [rsp+20h] [rbp-30h] BYREF
   __int128 v7; // [rsp+30h] [rbp-20h] BYREF
   __int64 v8; // [rsp+40h] [rbp-10h]
 
@@ -25,13 +25,13 @@ __int64 __fastcall CPolicyConfig::IsProcessingModeSupportedOnHostConnector(
   v8 = 0LL;
   if ( (int)GetEndpointCharacteristicsDescriptor(a2, 0, (struct EndpointCharacteristicsDescriptor *)&v7) >= 0 )
   {
-    v6 = (GUID)*a3;
+    v6 = *a3;
     if ( (unsigned int)EffectPack::IsConnectorModeSupported(*((_QWORD **)&v7 + 1), 0LL, 0LL, &v6)
-      || (v6 = GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf,
+      || (v6 = (__m128i)GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf,
           (unsigned int)EffectPack::IsConnectorModeSupported(*((_QWORD **)&v7 + 1), 0LL, 0LL, &v6)) )
     {
-      v6 = (GUID)*a3;
-      if ( (unsigned int)EffectPack::IsAPOModeSupported(*((_QWORD **)&v7 + 1), 0LL, (__m128i *)&v6, 0LL) )
+      v6 = *a3;
+      if ( (unsigned int)EffectPack::IsAPOModeSupported(*((_QWORD **)&v7 + 1), 0LL, &v6, 0LL) )
       {
         v4 = 1;
       }

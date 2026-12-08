@@ -7,12 +7,12 @@
  *     PropVariantClear_0
  */
 
-__int64 __fastcall IPropertyStore_GetFileTime(__int64 a1, __int64 a2, __int64 a3, FILETIME *a4)
+__int64 __fastcall IPropertyStore_GetFileTime(struct IPropertyStore *a1, __int64 a2, __int64 a3, FILETIME *a4)
 {
   HRESULT v5; // ebx
   PROPVARIANT propvar; // [rsp+20h] [rbp-28h] BYREF
 
-  v5 = (*(__int64 (__fastcall **)(__int64, const PROPERTYKEY *, PROPVARIANT *))(*(_QWORD *)a1 + 40LL))(
+  v5 = ((__int64 (__fastcall *)(struct IPropertyStore *, const PROPERTYKEY *, PROPVARIANT *))a1->lpVtbl->GetValue)(
          a1,
          &PKEY_DateModified,
          &propvar);

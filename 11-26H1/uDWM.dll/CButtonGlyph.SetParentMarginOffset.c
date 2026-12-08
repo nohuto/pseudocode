@@ -11,7 +11,7 @@ void __fastcall CButtonGlyph::SetParentMarginOffset(struct tagPOINT *this, const
 {
   _DWORD *v2; // rax
   __int64 v3; // r9
-  int v4; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v4; // [rsp+30h] [rbp+8h] BYREF
 
   if ( this[30].x != a2->x || this[30].y != a2->y )
   {

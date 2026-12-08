@@ -61,7 +61,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::SnapComponent::implementati
   v8 = 0LL;
 LABEL_8:
   v20 = v8;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, &v20);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, &v20);
   if ( v20 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v20);
@@ -93,7 +93,7 @@ LABEL_8:
                 v10,
                 j) )
         {
-          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(i++, j);
+          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)i++, j);
         }
       }
       if ( i != v12 )
@@ -101,7 +101,7 @@ LABEL_8:
         v15 = *(__int64 **)(a1 + 16);
         while ( v12 != v15 )
         {
-          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(i++, v12++);
+          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)i++, v12++);
         }
         std::_Destroy_range<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,winrt::Windows::Internal::UI::Themes::SharedDesktopBackgroundVisualLoadedArgs> *,winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,winrt::Windows::Internal::UI::Themes::SharedDesktopBackgroundVisualLoadedArgs> *>(
           i,
@@ -114,7 +114,7 @@ LABEL_8:
             &v20,
             v11,
             a3);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, v16);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, v16);
     if ( v20 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v20);

@@ -97,7 +97,7 @@ void MiComputeMemoryNodeProcessorAssignments()
           {
             do
             {
-              FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity((__int64)&v23);
+              FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity(&v23);
               EngineType = (int)MiGetEngineType(KiProcessorBlock[FirstSetRightGroupAffinity]);
               ++*(_WORD *)(v2 + 2 * EngineType + 10);
               v12 = *(_QWORD *)(v11 + 200);

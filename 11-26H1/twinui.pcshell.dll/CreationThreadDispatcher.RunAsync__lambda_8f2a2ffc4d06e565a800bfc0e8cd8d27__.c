@@ -19,7 +19,7 @@ __int64 __fastcall CreationThreadDispatcher::RunAsync<_lambda_8f2a2ffc4d06e565a8
         unsigned int a3)
 {
   __int64 v4; // r9
-  __int64 v5; // rdi
+  tagRECT *v5; // rdi
   __int64 v6; // r10
   volatile int *v7; // rdx
   int v8; // r8d
@@ -36,7 +36,7 @@ __int64 __fastcall CreationThreadDispatcher::RunAsync<_lambda_8f2a2ffc4d06e565a8
   v18 = a1;
   Microsoft::WRL::ComPtr<ScreenManager>::InternalAddRef((__int64 *)&v18, a2);
   LODWORD(v15[0]) = *(_DWORD *)v4;
-  v5 = v4 + 8;
+  v5 = (tagRECT *)(v4 + 8);
   v15[1] = *(volatile int **)(v4 + 8);
   v15[2] = *(volatile int **)(v4 + 16);
   *(_QWORD *)(v4 + 8) = 0LL;

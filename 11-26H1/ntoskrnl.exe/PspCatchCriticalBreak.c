@@ -42,7 +42,7 @@ void __fastcall PspCatchCriticalBreak(int a1, _KPROCESS *a2, const char *a3, _EJ
   memset(&ApcState, 0, sizeof(ApcState));
   memset_0(BugCheckParameter4, 0, 0x88uLL);
   memset_0(v21, 0, sizeof(v21));
-  if ( (int)PsGetServerSiloState((__int64)a4) >= 2 )
+  if ( (int)PsGetServerSiloState(a4) >= 2 )
   {
     return;
   }
@@ -129,7 +129,7 @@ LABEL_29:
     v17 = IoThreadToProcess(v16);
     goto LABEL_29;
   }
-  ServerSiloGlobals = PsGetServerSiloGlobals((__int64)a4);
+  ServerSiloGlobals = PsGetServerSiloGlobals(a4);
   if ( !_InterlockedCompareExchange((volatile signed __int32 *)ServerSiloGlobals + 335, 1, 0) )
   {
     strncpy_s((char *)ServerSiloGlobals + 1348, 0xFuLL, a3, 0xFFFFFFFFFFFFFFFFuLL);

@@ -42,7 +42,7 @@ __int64 __fastcall DpiBrightnessIfSetState(_QWORD *a1, struct _DXGK_BRIGHTNESS_S
   }
   if ( *(_QWORD *)v9 )
   {
-    v8 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+    v8 = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
     if ( v8 >= 0 )
     {
       v10 = 8LL;
@@ -51,7 +51,7 @@ __int64 __fastcall DpiBrightnessIfSetState(_QWORD *a1, struct _DXGK_BRIGHTNESS_S
         v10 = v2 + 4824;
       }
       v8 = (*(__int64 (__fastcall **)(_QWORD, struct _DXGK_BRIGHTNESS_STATE *))v9)(*(_QWORD *)v10, a2);
-      DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v11);
+      DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v11);
     }
   }
   KeReleaseMutex((PRKMUTEX)(v2 + 4544), 0);

@@ -58,7 +58,7 @@ __int64 __fastcall CExternalLayer::RestoreState(__m128 *this, __m128 *a2, __int6
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_LAYEREVENT_EndExternalLayer_Start,
       a3,
       1u,
@@ -71,7 +71,7 @@ __int64 __fastcall CExternalLayer::RestoreState(__m128 *this, __m128 *a2, __int6
   }
   else
   {
-    v6 = v5((COffScreenRenderingLayer *)this, (struct CDrawingContext *)a2);
+    v6 = ((__int64 (__fastcall *)(__m128 *, __m128 *, __int64))v5)(this, a2, a3);
   }
   v8 = v6;
   if ( v6 < 0 )
@@ -193,7 +193,7 @@ LABEL_31:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_LAYEREVENT_EndExternalLayer_Stop,
       v28,
       1u,

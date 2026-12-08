@@ -39,9 +39,9 @@ __int64 __fastcall SpGradientFill(
   struct _CLIPOBJ *v23; // [rsp+68h] [rbp-98h] BYREF
   PVOID *v24; // [rsp+70h] [rbp-90h] BYREF
   struct _POINTL v25; // [rsp+78h] [rbp-88h] BYREF
-  __int64 *v26; // [rsp+80h] [rbp-80h]
+  POINTL *v26; // [rsp+80h] [rbp-80h]
   struct _RECTL *v27; // [rsp+88h] [rbp-78h]
-  __int64 v28; // [rsp+90h] [rbp-70h]
+  void *v28; // [rsp+90h] [rbp-70h]
   struct _TRIVERTEX *v29; // [rsp+98h] [rbp-68h]
   struct _XLATEOBJ *v30; // [rsp+A0h] [rbp-60h]
   __int64 *v31[114]; // [rsp+B0h] [rbp-50h] BYREF
@@ -49,8 +49,8 @@ __int64 __fastcall SpGradientFill(
   v10 = 1;
   v25 = 0LL;
   v30 = a3;
-  v26 = (__int64 *)a9;
-  v28 = (__int64)a6;
+  v26 = a9;
+  v28 = a6;
   v23 = a2;
   v29 = a4;
   v22 = a1;
@@ -127,13 +127,13 @@ LABEL_25:
 LABEL_26:
     v10 &= OffGradientFill(
              (__int64 (__fastcall *)(__int64, struct _CLIPOBJ *, __int64, _DWORD *, unsigned int, __int64, int, __int128 *, __int64 *, int))v20,
-             (int *)&v25,
+             &v25,
              (__int64)v12,
              v17,
              (__int64)v30,
              v29,
              a5,
-             v28,
+             (__int64)v28,
              a7,
              (__int128 *)&v27->left,
              v26,

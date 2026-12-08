@@ -8,24 +8,24 @@
 
 ULONG WppCleanupUm()
 {
-  _QWORD *v0; // rbx
-  TRACEHANDLE v1; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v0; // rbx
+  TRACEHANDLE UmRegistrationHandle; // rcx
   ULONG result; // eax
 
   v0 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
     while ( v0 )
     {
-      v1 = v0[1];
-      if ( v1 )
+      UmRegistrationHandle = v0->UmRegistrationHandle;
+      if ( UmRegistrationHandle )
       {
-        result = UnregisterTraceGuids(v1);
-        v0[1] = 0LL;
+        result = UnregisterTraceGuids(UmRegistrationHandle);
+        v0->UmRegistrationHandle = 0LL;
       }
-      v0 = (_QWORD *)*v0;
+      v0 = v0->Next;
     }
-    WPP_GLOBAL_Control = &WPP_GLOBAL_Control;
+    WPP_GLOBAL_Control = (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control;
   }
   return result;
 }

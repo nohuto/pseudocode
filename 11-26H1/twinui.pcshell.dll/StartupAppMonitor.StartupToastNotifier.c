@@ -109,8 +109,8 @@ void __fastcall StartupAppMonitor::StartupToastNotifier(HKEY *a1)
   HKEY hKey; // [rsp+78h] [rbp-2D0h] BYREF
   HANDLE *lpHandles[2]; // [rsp+80h] [rbp-2C8h] BYREF
   HANDLE *v72; // [rsp+90h] [rbp-2B8h]
-  HANDLE *v73; // [rsp+98h] [rbp-2B0h]
-  __int64 v74; // [rsp+A0h] [rbp-2A8h] BYREF
+  HKEY *v73; // [rsp+98h] [rbp-2B0h]
+  RTL_SRWLOCK v74; // [rsp+A0h] [rbp-2A8h] BYREF
   char v75[8]; // [rsp+A8h] [rbp-2A0h] BYREF
   void *v76; // [rsp+B0h] [rbp-298h]
   __int64 v77[3]; // [rsp+B8h] [rbp-290h] BYREF
@@ -186,7 +186,7 @@ void __fastcall StartupAppMonitor::StartupToastNotifier(HKEY *a1)
     *(_OWORD *)lpHandles = 0LL;
     v72 = 0LL;
     v5 = (HANDLE *)(a1 + 22);
-    v73 = (HANDLE *)(a1 + 22);
+    v73 = a1 + 22;
     v98[0] = a1[22];
     std::vector<void *>::_Emplace_reallocate<void *>((void **)lpHandles, 0LL, (__int64 *)v98);
     v98[0] = (HKEY)StartupAppMonitor::s_showNotificationMapUpdateEvent;
@@ -339,7 +339,7 @@ void __fastcall StartupAppMonitor::StartupToastNotifier(HKEY *a1)
           v23 = (__int128 *)v119;
         }
         std::wstring::_Construct<2,unsigned short const *>(v93, v23, v120);
-        if ( v74 - v92 >= 10000000000LL )
+        if ( (__int64)v74.Ptr - v92 >= 10000000000LL )
         {
           v24 = (const WCHAR *)lpValueName;
           if ( v87 > 7 )
@@ -621,7 +621,7 @@ void __fastcall StartupAppMonitor::StartupToastNotifier(HKEY *a1)
       }
       std::_Deallocate<16>((void *)v68, (struct std::nothrow_t *)0x30);
       _Mtx_unlock((_Mtx_t)&StartupAppMonitor::s_showNotificationMapMutex);
-      v5 = v73;
+      v5 = (HANDLE *)v73;
     }
     if ( lpHandles[0] )
     {
@@ -641,7 +641,7 @@ void __fastcall StartupAppMonitor::StartupToastNotifier(HKEY *a1)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x147,
-      (unsigned int)"pcshell\\twinui\\startupappmonitor\\lib\\startupappmonitorimpl.cpp",
+      (__int64)"pcshell\\twinui\\startupappmonitor\\lib\\startupappmonitorimpl.cpp",
       v10);
   }
 }

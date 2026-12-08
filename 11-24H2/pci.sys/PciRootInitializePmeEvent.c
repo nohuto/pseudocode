@@ -10,8 +10,8 @@ void __fastcall PciRootInitializePmeEvent(__int64 a1, int a2)
 {
   __int64 v4; // rdi
   _QWORD *v5; // rax
-  _QWORD *v6; // rcx
-  _QWORD *v7; // r8
+  _DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *v6; // rcx
+  _DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *v7; // r8
   int v8; // ebx
   int v9; // ebx
   int v10; // ebx
@@ -26,11 +26,11 @@ void __fastcall PciRootInitializePmeEvent(__int64 a1, int a2)
   *v5 = v5;
   KeInitializeSpinLock((PKSPIN_LOCK)(a1 + 8));
   KeInitializeEvent((PRKEVENT)(v4 + a1 + 16), SynchronizationEvent, 0);
-  v6 = (_QWORD *)(v4 + a1 + 64);
+  v6 = (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v4 + a1 + 64);
   *(_QWORD *)(v4 + a1 + 56) = 0LL;
-  v7 = (_QWORD *)(v4 + a1 + 72);
-  *v6 = 0LL;
-  *v7 = 0LL;
+  v7 = (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(v4 + a1 + 72);
+  v6->WorkerRoutine = 0LL;
+  v7->WorkerRoutine = 0LL;
   if ( a2 > 5 )
   {
     v12 = a2 - 7;

@@ -72,9 +72,9 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   const struct std::filesystem::path *v32; // rdx
   __int64 v33; // r8
   __int64 v34; // rcx
-  __int64 v35; // rax
+  _DWORD *v35; // rax
   __int64 v36; // rcx
-  __int64 v37; // rax
+  _DWORD *v37; // rax
   __int64 v38; // rcx
   unsigned __int64 v39; // [rsp+30h] [rbp-298h] BYREF
   _QWORD *v40; // [rsp+38h] [rbp-290h] BYREF
@@ -166,7 +166,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       CAppBackupListenerTelemetry::CompatInfoBackup_Error<unsigned short const (&)[46],winrt::hresult,unsigned short const *>(
         v36,
         v35,
-        &v40);
+        (__int64 *)&v40);
     }
     v17 = v53;
   }
@@ -278,7 +278,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         CAppBackupListenerTelemetry::CompatInfoBackup_Error<unsigned short const (&)[42],winrt::hresult,unsigned short const *>(
           v38,
           v37,
-          &v42);
+          (__int64 *)&v42);
       }
     }
     v17 = v57;

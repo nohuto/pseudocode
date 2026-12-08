@@ -46,7 +46,7 @@ _BOOL8 __fastcall _PathAppendNoStomp(char *a1, __int64 a2, void **a3)
       (const char *)(unsigned int)v5);
     v14 = 0LL;
     wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-      &v12,
+      (CLSID *)&v12,
       a1,
       0xFFFFFFFFFFFFFFFFuLL,
       v7);

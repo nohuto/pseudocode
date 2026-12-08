@@ -50,6 +50,6 @@ NTSTATUS __fastcall LdrpTraceLoadMUIDll(unsigned __int16 *a1, unsigned int a2)
   v8[v5] = 0;
   BYTE4(Fields[0]) = 0;
   LOWORD(Fields[0]) = 2 * (v5 + 25);
-  *(_OWORD *)((char *)&Fields[1] + 8) = LoadMUIDllGuid;
+  *(GUID *)((char *)&Fields[1] + 8) = LoadMUIDllGuid;
   return NtTraceEvent((HANDLE)v2, 0x100u, 0x30u, Fields);
 }

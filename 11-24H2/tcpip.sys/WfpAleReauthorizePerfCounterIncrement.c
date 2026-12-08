@@ -8,121 +8,126 @@
  *     InsertEventEntryInLookUpTable
  */
 
-volatile signed __int64 *__fastcall WfpAleReauthorizePerfCounterIncrement(char a1, __int16 a2, int a3, int a4)
+volatile signed __int64 *__fastcall WfpAleReauthorizePerfCounterIncrement(
+        char a1,
+        __int16 a2,
+        int a3,
+        int a4,
+        __int64 a5)
 {
-  __int16 v4; // bx
-  volatile signed __int64 *v8; // rax
+  __int16 v5; // bx
   volatile signed __int64 *v9; // rax
+  volatile signed __int64 *v10; // rax
   volatile signed __int64 *result; // rax
-  int v11; // edi
   int v12; // edi
   int v13; // edi
   int v14; // edi
-  unsigned __int8 v16; // r9
-  char *v17; // rax
-  char v18; // cl
-  char v21; // cl
-  char v22; // dl
-  char v23; // r8
-  __int64 v24; // rcx
-  __int16 v25; // [rsp+30h] [rbp-49h] BYREF
-  __int16 v26; // [rsp+34h] [rbp-45h] BYREF
-  _DWORD v27[2]; // [rsp+38h] [rbp-41h] BYREF
+  int v15; // edi
+  unsigned __int8 v17; // r9
+  char *v18; // rax
+  char v19; // cl
+  char v22; // cl
+  char v23; // dl
+  char v24; // r8
+  __int64 v25; // rcx
+  __int16 v26; // [rsp+30h] [rbp-49h] BYREF
+  __int16 v27; // [rsp+34h] [rbp-45h] BYREF
+  _DWORD v28[2]; // [rsp+38h] [rbp-41h] BYREF
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+40h] [rbp-39h] BYREF
-  __int64 v29; // [rsp+50h] [rbp-29h] BYREF
+  __int64 v30; // [rsp+50h] [rbp-29h] BYREF
   _EVENT_DATA_DESCRIPTOR UserData; // [rsp+60h] [rbp-19h] BYREF
-  void *v31; // [rsp+70h] [rbp-9h]
-  int v32; // [rsp+78h] [rbp-1h]
-  int v33; // [rsp+7Ch] [rbp+3h]
-  __int64 *v34; // [rsp+80h] [rbp+7h]
-  _QWORD v35[7]; // [rsp+88h] [rbp+Fh]
+  void *v32; // [rsp+70h] [rbp-9h]
+  int v33; // [rsp+78h] [rbp-1h]
+  int v34; // [rsp+7Ch] [rbp+3h]
+  __int64 *v35; // [rsp+80h] [rbp+7h]
+  _QWORD v36[7]; // [rsp+88h] [rbp+Fh]
 
-  v4 = a4;
+  v5 = a4;
   if ( (unsigned int)dword_140229580 > 5
     && (qword_140229590 & 0x400000000000LL) != 0
     && (qword_140229598 & 0x400000000000LL) == qword_140229598 )
   {
-    v29 = 1LL;
-    v35[0] = 8LL;
-    v34 = &v29;
-    v25 = a2;
-    v35[1] = &v25;
-    v35[2] = 2LL;
-    v26 = a1 == 0;
-    v35[4] = 2LL;
-    v35[3] = &v26;
-    v35[5] = v27;
+    v30 = 1LL;
+    v36[0] = 8LL;
+    v35 = &v30;
+    v26 = a2;
+    v36[1] = &v26;
+    v36[2] = 2LL;
+    v27 = a1 == 0;
+    v36[4] = 2LL;
+    v36[3] = &v27;
+    v36[5] = v28;
     *(_DWORD *)&EventDescriptor.Level = 5;
     UserData.Ptr = (ULONGLONG)off_140229588;
-    v27[0] = a4;
-    v35[6] = 4LL;
+    v28[0] = a4;
+    v36[6] = 4LL;
     *(_DWORD *)&EventDescriptor.Id = 184549376;
     EventDescriptor.Keyword = 0x400000000000LL;
     UserData.Size = *(unsigned __int16 *)off_140229588;
-    v31 = &unk_1401F94D3;
+    v32 = &unk_1401F94D3;
     UserData.Reserved = 2;
-    v32 = 86;
-    v33 = 1;
-    v27[1] = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
-    if ( (void (__fastcall *)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))qword_1402295A8 == TlgAggregateInternalRegisteredProviderEtwCallback )
+    v33 = 86;
+    v34 = 1;
+    v28[1] = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
+    if ( (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_1402295A8 == TlgAggregateInternalRegisteredProviderEtwCallback )
     {
-      v16 = 0;
-      v17 = (char *)&unk_1401F94D5;
+      v17 = 0;
+      v18 = (char *)&unk_1401F94D5;
       do
       {
-        v18 = *v17++;
+        v19 = *v18++;
       }
-      while ( v18 < 0 );
-      while ( *v17++ )
+      while ( v19 < 0 );
+      while ( *v18++ )
       {
         ;
       }
-      while ( v17 < byte_1401F9529 )
+      while ( v18 < byte_1401F9529 )
       {
-        while ( *v17++ )
+        while ( *v18++ )
         {
           ;
         }
-        if ( *v17 >= 0 )
+        if ( *v18 >= 0 )
         {
           break;
         }
-        v21 = v17[1];
-        v22 = *v17 & 0x7F;
-        v17 += 2;
-        if ( v21 >= 0 )
+        v22 = v18[1];
+        v23 = *v18 & 0x7F;
+        v18 += 2;
+        if ( v22 >= 0 )
         {
           break;
         }
         while ( 1 )
         {
-          v23 = *v17;
-          if ( *v17 >= 0 )
+          v24 = *v18;
+          if ( *v18 >= 0 )
           {
             break;
           }
-          if ( v23 != (char)0x80 )
+          if ( v24 != (char)0x80 )
           {
             goto LABEL_51;
           }
-          ++v17;
+          ++v18;
         }
-        if ( v22 != 9 || (unsigned __int8)(v23 - 113) > 2u )
+        if ( v23 != 9 || (unsigned __int8)(v24 - 113) > 2u )
         {
           break;
         }
-        v24 = 2LL * v16++;
-        BYTE5(v35[v24]) = v23;
+        v25 = 2LL * v17++;
+        BYTE5(v36[v25]) = v24;
       }
 LABEL_51:
-      if ( v16 )
+      if ( v17 )
       {
         InsertEventEntryInLookUpTable(
           (__int64)&dword_140229580,
           (__int128 *)&EventDescriptor,
           6u,
           (unsigned __int8 *)&UserData,
-          v16);
+          v17);
       }
       else
       {
@@ -130,37 +135,37 @@ LABEL_51:
       }
     }
   }
-  v8 = (volatile signed __int64 *)&unk_14022C4C0;
+  v9 = (volatile signed __int64 *)&unk_14022C4C0;
   if ( !a1 )
   {
-    v8 = (volatile signed __int64 *)&unk_14022C4B8;
-  }
-  _InterlockedIncrement64(v8);
-  v9 = (volatile signed __int64 *)&unk_14022C4C8;
-  if ( a2 != 2 )
-  {
-    v9 = (volatile signed __int64 *)&unk_14022C4D0;
+    v9 = (volatile signed __int64 *)&unk_14022C4B8;
   }
   _InterlockedIncrement64(v9);
+  v10 = (volatile signed __int64 *)&unk_14022C4C8;
+  if ( a2 != 2 )
+  {
+    v10 = (volatile signed __int64 *)&unk_14022C4D0;
+  }
+  _InterlockedIncrement64(v10);
   if ( a3 == 17 )
   {
     result = (volatile signed __int64 *)&unk_14022C500;
   }
   else
   {
-    v11 = a3 - 1;
-    if ( v11 )
+    v12 = a3 - 1;
+    if ( v12 )
     {
-      v12 = v11 - 3;
-      if ( v12 )
+      v13 = v12 - 3;
+      if ( v13 )
       {
-        v13 = v12 - 2;
-        if ( v13 )
+        v14 = v13 - 2;
+        if ( v14 )
         {
-          v14 = v13 - 35;
-          if ( v14 )
+          v15 = v14 - 35;
+          if ( v15 )
           {
-            if ( v14 == 17 )
+            if ( v15 == 17 )
             {
               result = (volatile signed __int64 *)&unk_14022C4F8;
             }
@@ -190,47 +195,47 @@ LABEL_51:
     }
   }
   _InterlockedIncrement64(result);
-  if ( (v4 & 1) != 0 )
+  if ( (v5 & 1) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C510);
   }
-  if ( (v4 & 2) != 0 )
+  if ( (v5 & 2) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C518);
   }
-  if ( (v4 & 4) != 0 )
+  if ( (v5 & 4) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C520);
   }
-  if ( (v4 & 8) != 0 )
+  if ( (v5 & 8) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C528);
   }
-  if ( (v4 & 0x10) != 0 )
+  if ( (v5 & 0x10) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C530);
   }
-  if ( (v4 & 0x20) != 0 )
+  if ( (v5 & 0x20) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C538);
   }
-  if ( (v4 & 0x40) != 0 )
+  if ( (v5 & 0x40) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C540);
   }
-  if ( (v4 & 0x80u) != 0 )
+  if ( (v5 & 0x80u) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C548);
   }
-  if ( (v4 & 0x100) != 0 )
+  if ( (v5 & 0x100) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C550);
   }
-  if ( (v4 & 0x200) != 0 )
+  if ( (v5 & 0x200) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C558);
   }
-  if ( (v4 & 0x4000) != 0 )
+  if ( (v5 & 0x4000) != 0 )
   {
     _InterlockedIncrement64(&qword_14022C560);
   }

@@ -15,5 +15,5 @@ __int64 __fastcall CSimpleQueryWithLinguisticAlternatives::GetAlternative(
            (__int64)this,
            a2,
            *(const WCHAR **)(*((_QWORD *)this + 6) + 8LL * (unsigned int)a2),
-           a3);
+           (HSTRING_HEADER *)a3);
 }

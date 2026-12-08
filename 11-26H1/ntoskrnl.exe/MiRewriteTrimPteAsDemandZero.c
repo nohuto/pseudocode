@@ -27,7 +27,7 @@ __int64 __fastcall MiRewriteTrimPteAsDemandZero(__int64 a1, _QWORD *a2)
   __int64 result; // rax
   __int64 v15; // rcx
   __int64 v16; // rdi
-  __int64 v17; // rdx
+  unsigned __int64 v17; // rdx
   _QWORD *v18; // rdx
   __int64 v19; // rax
   _KPROCESS *Process; // rdx
@@ -100,9 +100,9 @@ __int64 __fastcall MiRewriteTrimPteAsDemandZero(__int64 a1, _QWORD *a2)
   {
     v15 = a2[5] & 0xFFFFFFFFFFLL;
     v16 = 48 * v15 - 0x220000000000LL;
-    v17 = MiMapPageInHyperSpaceWorker(v15, 0LL, 0x80000000LL) + 8 * ((v8 >> 3) & 0x1FF);
+    v17 = MiMapPageInHyperSpaceWorker(v15, 0LL, 0x80000000) + 8 * ((v8 >> 3) & 0x1FF);
     *(_QWORD *)v17 = v7;
-    v18 = (_QWORD *)((((v17 & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
+    v18 = (_QWORD *)((((v17 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL);
     v19 = 1LL;
     *(_QWORD *)KeGetCurrentPrcb()->MmInternal = 0LL;
     do
@@ -116,7 +116,7 @@ __int64 __fastcall MiRewriteTrimPteAsDemandZero(__int64 a1, _QWORD *a2)
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v29);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v29);
       }
       while ( *(__int64 *)(v16 + 24) < 0 );
     }

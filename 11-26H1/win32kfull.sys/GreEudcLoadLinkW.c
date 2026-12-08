@@ -31,7 +31,7 @@ __int64 __fastcall GreEudcLoadLinkW(wchar_t *a1, __int64 a2, wchar_t *a3, unsign
   __int64 v8; // rcx
   __int64 v10; // rsi
   WCHAR *v11; // rbx
-  unsigned int appended; // edi
+  __int64 v12; // rdi
   __int64 v13; // rcx
   __int64 v14; // rdi
   __int64 v15; // r14
@@ -39,7 +39,7 @@ __int64 __fastcall GreEudcLoadLinkW(wchar_t *a1, __int64 a2, wchar_t *a3, unsign
   __int64 v17; // rdx
   __int64 v18; // rdx
   struct PFE *v19; // rdx
-  int v20; // r8d
+  unsigned int v20; // r8d
   __int64 v21; // rdx
   __int64 v22; // rcx
   wchar_t *Src; // [rsp+48h] [rbp-39h] BYREF
@@ -69,8 +69,8 @@ __int64 __fastcall GreEudcLoadLinkW(wchar_t *a1, __int64 a2, wchar_t *a3, unsign
     {
       v20 = 1;
     }
-    appended = bAddFlEntry(a1, (__int64)a3, v20, a5, &Src);
-    if ( appended && Src )
+    LODWORD(v12) = bAddFlEntry(a1, (__int64)a3, v20, a5, &Src);
+    if ( (_DWORD)v12 && Src )
     {
       vLinkEudcPFEs((__int64)Src, v21);
     }
@@ -80,11 +80,11 @@ __int64 __fastcall GreEudcLoadLinkW(wchar_t *a1, __int64 a2, wchar_t *a3, unsign
     MALLOCOBJ::MALLOCOBJ((MALLOCOBJ *)&Src, 0x20Au);
     v11 = Src;
     *(_OWORD *)v27 = 0LL;
-    appended = Src != 0LL;
+    v12 = Src != 0LL;
     if ( Src )
     {
-      appended = bAppendSysDirectory(Src, a3);
-      if ( appended )
+      LODWORD(v12) = bAppendSysDirectory(Src, a3);
+      if ( (_DWORD)v12 )
       {
         v14 = *(_QWORD *)(W32GetSessionState(v13) + 96);
         SEMOBJ<17>::SEMOBJ<17>(&v25, v14 + 4864);
@@ -99,7 +99,7 @@ __int64 __fastcall GreEudcLoadLinkW(wchar_t *a1, __int64 a2, wchar_t *a3, unsign
         while ( v11[v16] );
         if ( PUBLIC_PFTOBJ::pPFFGet((PUBLIC_PFTOBJ *)v30, v11, (int)v16 + 1, 1, 0LL, 0, &v31, 1) )
         {
-          appended = 0;
+          LODWORD(v12) = 0;
         }
         else
         {
@@ -107,15 +107,22 @@ __int64 __fastcall GreEudcLoadLinkW(wchar_t *a1, __int64 a2, wchar_t *a3, unsign
           v28[1] = 0LL;
           v31 = 0;
           v24 = 0LL;
-          appended = PUBLIC_PFTOBJ::bLoadAFont((PUBLIC_PFTOBJ *)v30, v11, &v31, 8u, &v24, (struct _EUDCLOAD *)v28, 0);
+          LODWORD(v12) = PUBLIC_PFTOBJ::bLoadAFont(
+                           (PUBLIC_PFTOBJ *)v30,
+                           v11,
+                           &v31,
+                           8u,
+                           &v24,
+                           (struct _EUDCLOAD *)v28,
+                           0);
         }
         SEMOBJ<17>::vUnlock(&v25, v17);
-        if ( appended )
+        if ( (_DWORD)v12 )
         {
           if ( *(_QWORD *)(v10 + 8656) || *(_QWORD *)(v10 + 8664) )
           {
             vUnlinkAllEudcRFONTsAndPFEs(0LL, v18);
-            bUnloadEudcFont(v10 + 8656);
+            bUnloadEudcFont((_LIST_ENTRY *)(v10 + 8656));
           }
           *(_OWORD *)(v10 + 8656) = *(_OWORD *)v27;
           wcscpy_s((wchar_t *)(v10 + 8672), 0x105uLL, v11);
@@ -146,5 +153,5 @@ __int64 __fastcall GreEudcLoadLinkW(wchar_t *a1, __int64 a2, wchar_t *a3, unsign
   }
   GreReleasePushLockExclusive2<16,1>(v10);
   GrepReleasePushLockCommon<0,1,void (*)(W32_PUSH_LOCK *,unsigned long)>(v22, v26);
-  return appended;
+  return (unsigned int)v12;
 }

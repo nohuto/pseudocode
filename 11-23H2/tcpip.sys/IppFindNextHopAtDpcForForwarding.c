@@ -28,7 +28,7 @@ __int64 __fastcall IppFindNextHopAtDpcForForwarding(
         __int64 *a13)
 {
   int v16; // esi
-  unsigned int v17; // r14d
+  int v17; // r14d
   unsigned int NextHopAtDpc; // eax
   unsigned int v19; // edi
   volatile signed __int32 *v20; // rcx

@@ -13,7 +13,7 @@ void *__fastcall ATL::CAtlBaseModule::CAtlBaseModule(ATL::CAtlBaseModule *this)
   qword_1804CF330 = 0LL;
   qword_1804CF338 = 0LL;
   qword_1804CF2F0 = (__int64)&_ImageBase;
-  qword_1804CF2E8 = &_ImageBase;
+  qword_1804CF2E8 = (HINSTANCE)&_ImageBase;
   qword_1804CF300 = (__int64)&GUID_ATLVer70;
   xmmword_1804CF308 = 0LL;
   byte_1804CF2F8 = 1;

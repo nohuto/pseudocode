@@ -36,8 +36,8 @@ __int64 CInputDialExperienceManager::SetApplicationController(
   unsigned __int8 v19; // [rsp+D8h] [rbp+6Fh] BYREF
   __int64 v20; // [rsp+E0h] [rbp+77h] BYREF
   __int64 v21; // [rsp+E8h] [rbp+7Fh] BYREF
-  va_list va; // [rsp+E8h] [rbp+7Fh]
   va_list va1; // [rsp+F0h] [rbp+87h] BYREF
+  va_list va; // [rsp+E8h] [rbp+7Fh]
 
   va_start(va1, a4);
   va_start(va, a4);

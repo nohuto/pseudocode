@@ -16,13 +16,13 @@
  *     RtlSetVolatileMemory
  */
 
-void __fastcall NtfsFillIrpBuffer(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4, unsigned __int8 a5)
+void __fastcall NtfsFillIrpBuffer(__int64 a1, _IRP *a2, unsigned int a3, unsigned int a4, unsigned __int8 a5)
 {
   __int64 v5; // rsi
   SIZE_T v6; // r14
   char *v9; // rax
   char *v10; // rdx
-  char v11; // al
+  KPROCESSOR_MODE RequestorMode; // al
   char *v12; // rcx
 
   v5 = a4;
@@ -37,16 +37,16 @@ void __fastcall NtfsFillIrpBuffer(__int64 a1, __int64 a2, unsigned int a3, unsig
     }
     else
     {
-      if ( *(_QWORD *)(a2 + 8) )
+      if ( a2->MdlAddress )
       {
-        v11 = 0;
+        RequestorMode = 0;
       }
       else
       {
-        v11 = *(_BYTE *)(a2 + 64);
+        RequestorMode = a2->RequestorMode;
       }
       v12 = &v10[v5];
-      if ( v11 )
+      if ( RequestorMode )
       {
         RtlSetUserMemory(v12, a5, v6);
       }
@@ -58,6 +58,6 @@ void __fastcall NtfsFillIrpBuffer(__int64 a1, __int64 a2, unsigned int a3, unsig
   }
   else
   {
-    NtfsFillMdl(a1, *(_QWORD *)(a2 + 8), v6, v5, a5);
+    NtfsFillMdl(a1, a2->MdlAddress, v6, v5, a5);
   }
 }

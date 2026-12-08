@@ -87,7 +87,7 @@ LABEL_17:
         }
         if ( Balance == v17 )
         {
-          RebalanceNode((__int64)v13);
+          RebalanceNode(v13);
         }
         else
         {

@@ -7,7 +7,7 @@
  *     <none>
  */
 
-_BOOL8 __fastcall KiShouldScanLocalReadyQueue(__int64 a1)
+_BOOL8 __fastcall KiShouldScanLocalReadyQueue(struct _KPRCB *a1)
 {
-  return !KiForceParkingConfiguration || (*(_BYTE *)(a1 + 35) & 0x20) == 0;
+  return !KiForceParkingConfiguration || (a1->IdleState & 0x20) == 0;
 }

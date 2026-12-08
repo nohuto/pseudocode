@@ -56,7 +56,7 @@ __int64 __fastcall KeThawMultiProcess(__int64 a1, char a2, unsigned int a3)
     }
 LABEL_22:
     LOBYTE(InterruptTimeBias) = CurrentIrql;
-    KiReleaseProcessLockExclusive(a1, InterruptTimeBias);
+    KiReleaseProcessLockExclusive((struct _KPROCESS *)a1, InterruptTimeBias);
     return v11;
   }
   v12 = _interlockedbittestandreset((volatile signed __int32 *)(a1 + 136), 3u);
@@ -92,6 +92,6 @@ LABEL_11:
     _InterlockedAnd(i - 6, 0xFFFFFF7F);
   }
   ExReleaseSpinLockExclusiveFromDpcLevel(v9);
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 0, CurrentIrql);
+  KiExitDispatcher(CurrentPrcb, 0LL, 1, 0, CurrentIrql);
   return v11;
 }

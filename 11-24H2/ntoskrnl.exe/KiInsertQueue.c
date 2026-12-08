@@ -41,7 +41,7 @@ __int64 __fastcall KiInsertQueue(__int64 a1, __int64 *a2, int a3, unsigned int a
   int v26; // ecx
   __int64 v27; // rax
   __int64 **v28; // rdx
-  unsigned __int64 v29; // rbx
+  struct _KPRCB *v29; // rbx
   __int64 v31; // rax
   char IsThreadRunning; // al
   __int64 v33; // rdx
@@ -67,7 +67,7 @@ __int64 __fastcall KiInsertQueue(__int64 a1, __int64 *a2, int a3, unsigned int a
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)v7, IsThreadRunning);
   }
   if ( v6 )
@@ -253,12 +253,12 @@ LABEL_51:
   }
   else if ( (v4 & 4) != 0 )
   {
-    v29 = (unsigned __int64)v34;
+    v29 = v34;
     KiCompleteDirectSwitchThread(v34, (__int64)v34->CurrentThread);
     v12 = ~(unsigned __int8)(v4 >> 2) & 2 | 4;
     goto LABEL_54;
   }
-  v29 = (unsigned __int64)v34;
+  v29 = v34;
 LABEL_54:
   KiExitDispatcher(v29, v12, 1, v38, v35);
   return v36;

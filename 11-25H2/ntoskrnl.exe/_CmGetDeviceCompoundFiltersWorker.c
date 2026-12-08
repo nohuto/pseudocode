@@ -26,31 +26,27 @@ __int64 __fastcall CmGetDeviceCompoundFiltersWorker(
         unsigned int a9,
         unsigned int *a10)
 {
-  int v10; // r12d
-  int v11; // r13d
   wchar_t *v13; // rsi
   wchar_t *v14; // rdi
   wchar_t *v15; // r14
   __int64 *v16; // rcx
   const wchar_t *v17; // rax
   __int64 *v18; // rbx
-  wchar_t *Pool2; // rax
+  GUID *Pool2; // rax
   int ObjectProperty; // ebx
   int DeviceMappedPropertyFromRegProp; // eax
   int v22; // eax
-  wchar_t *v23; // rax
-  PVOID v24; // rax
+  GUID *v23; // rax
+  GUID *v24; // rax
   const wchar_t *v25; // rax
   int DeclarativeFilterList; // eax
   SIZE_T NumberOfBytes; // [rsp+68h] [rbp-29h] BYREF
   int v29[2]; // [rsp+70h] [rbp-21h] BYREF
   PVOID P; // [rsp+78h] [rbp-19h]
   __int64 v31; // [rsp+80h] [rbp-11h]
-  __int64 *v32; // [rsp+88h] [rbp-9h]
+  const DEVPROPKEY *v32; // [rsp+88h] [rbp-9h]
   __int64 *v33; // [rsp+90h] [rbp-1h]
 
-  v10 = a3;
-  v11 = a2;
   v29[0] = 0;
   P = 0LL;
   v13 = 0LL;
@@ -78,37 +74,37 @@ __int64 __fastcall CmGetDeviceCompoundFiltersWorker(
     v18 = DEVPKEY_Device_LowerFilterDefaultLevel;
   }
   *(_QWORD *)v29 = v17;
-  v32 = v16;
+  v32 = (const DEVPROPKEY *)v16;
   v33 = v18;
   if ( (unsigned int)PnpGetObjectProperty(
-                       a1,
-                       v11,
-                       1,
-                       v10,
+                       (_QWORD *)a1,
+                       (unsigned __int16 *)a2,
+                       1u,
+                       (void *)a3,
                        0LL,
                        (__int64)v16,
-                       (__int64)&NumberOfBytes + 4,
+                       (_DWORD *)&NumberOfBytes + 1,
                        0LL,
                        0,
                        (__int64)&NumberOfBytes,
                        0) == -1073741789
     && HIDWORD(NumberOfBytes) == 8210 )
   {
-    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)NumberOfBytes, 'RPNP');
-    v14 = Pool2;
+    Pool2 = (GUID *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)NumberOfBytes, 'RPNP');
+    v14 = (wchar_t *)Pool2;
     if ( !Pool2 )
     {
       return (unsigned int)-1073741801;
     }
     ObjectProperty = PnpGetObjectProperty(
-                       a1,
-                       a2,
-                       1,
-                       a3,
+                       (_QWORD *)a1,
+                       (unsigned __int16 *)a2,
+                       1u,
+                       (void *)a3,
                        0LL,
                        (__int64)v32,
-                       (__int64)&NumberOfBytes + 4,
-                       (__int64)Pool2,
+                       (_DWORD *)&NumberOfBytes + 1,
+                       Pool2,
                        NumberOfBytes,
                        (__int64)&NumberOfBytes,
                        0);
@@ -119,13 +115,13 @@ __int64 __fastcall CmGetDeviceCompoundFiltersWorker(
     goto LABEL_13;
   }
   v22 = PnpGetObjectProperty(
-          a1,
-          v11,
-          1,
-          v10,
+          (_QWORD *)a1,
+          (unsigned __int16 *)a2,
+          1u,
+          (void *)a3,
           0LL,
           (__int64)v18,
-          (__int64)&NumberOfBytes + 4,
+          (_DWORD *)&NumberOfBytes + 1,
           0LL,
           0,
           (__int64)&NumberOfBytes,
@@ -150,21 +146,21 @@ LABEL_54:
     }
     return (unsigned int)-1073741275;
   }
-  v23 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)NumberOfBytes, 'RPNP');
-  v13 = v23;
+  v23 = (GUID *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)NumberOfBytes, 'RPNP');
+  v13 = (wchar_t *)v23;
   if ( !v23 )
   {
     return (unsigned int)-1073741801;
   }
   ObjectProperty = PnpGetObjectProperty(
-                     a1,
-                     a2,
-                     1,
-                     a3,
+                     (_QWORD *)a1,
+                     (unsigned __int16 *)a2,
+                     1u,
+                     (void *)a3,
                      0LL,
                      (__int64)v33,
-                     (__int64)&NumberOfBytes + 4,
-                     (__int64)v23,
+                     (_DWORD *)&NumberOfBytes + 1,
+                     v23,
                      NumberOfBytes,
                      (__int64)&NumberOfBytes,
                      0);
@@ -173,13 +169,13 @@ LABEL_54:
     goto LABEL_46;
   }
   if ( (unsigned int)PnpGetObjectProperty(
-                       a1,
-                       a2,
-                       1,
-                       a3,
+                       (_QWORD *)a1,
+                       (unsigned __int16 *)a2,
+                       1u,
+                       (void *)a3,
                        0LL,
                        v31,
-                       (__int64)&NumberOfBytes + 4,
+                       (_DWORD *)&NumberOfBytes + 1,
                        0LL,
                        0,
                        (__int64)&NumberOfBytes,
@@ -188,7 +184,7 @@ LABEL_54:
     ObjectProperty = -1073741275;
     goto LABEL_46;
   }
-  v24 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)NumberOfBytes, 'RPNP');
+  v24 = (GUID *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)NumberOfBytes, 'RPNP');
   P = v24;
   if ( !v24 )
   {
@@ -196,14 +192,14 @@ LABEL_54:
     goto LABEL_46;
   }
   ObjectProperty = PnpGetObjectProperty(
-                     a1,
-                     a2,
-                     1,
-                     a3,
+                     (_QWORD *)a1,
+                     (unsigned __int16 *)a2,
+                     1u,
+                     (void *)a3,
                      0LL,
                      v31,
-                     (__int64)&NumberOfBytes + 4,
-                     (__int64)v24,
+                     (_DWORD *)&NumberOfBytes + 1,
+                     v24,
                      NumberOfBytes,
                      (__int64)&NumberOfBytes,
                      0);
@@ -253,13 +249,13 @@ LABEL_45:
     {
       goto LABEL_45;
     }
-    PnpSetObjectProperty(a1, a2, 1, 0LL, (__int64)v32, 8210, (__int64)v14, NumberOfBytes, 0);
+    PnpSetObjectProperty((_QWORD *)a1, (unsigned __int16 *)a2, 1u, a3, 0LL, v32, 8210, (__int64)v14, NumberOfBytes, 0);
 LABEL_13:
     DeviceMappedPropertyFromRegProp = CmGetDeviceMappedPropertyFromRegProp(
                                         a1,
                                         a2,
                                         a3,
-                                        a6,
+                                        (const DEVPROPKEY *)a6,
                                         (_DWORD *)&NumberOfBytes + 1,
                                         0LL,
                                         0,
@@ -291,7 +287,7 @@ LABEL_37:
                            a1,
                            a2,
                            a3,
-                           a6,
+                           (const DEVPROPKEY *)a6,
                            (_DWORD *)&NumberOfBytes + 1,
                            v15,
                            NumberOfBytes,

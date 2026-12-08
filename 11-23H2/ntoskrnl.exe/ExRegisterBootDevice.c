@@ -44,7 +44,14 @@ __int64 __fastcall ExRegisterBootDevice(__int64 a1, _QWORD *a2)
     ObjectAttributes.Attributes = OBJ_KERNEL_HANDLE;
     ObjectAttributes.ObjectName = 0LL;
     *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
-    v4 = PsCreateSystemThread(&ThreadHandle, 0, &ObjectAttributes, 0LL, 0LL, ExpWaitForBootDevices, 0LL);
+    v4 = PsCreateSystemThread(
+           &ThreadHandle,
+           0,
+           &ObjectAttributes,
+           0LL,
+           0LL,
+           (PKSTART_ROUTINE)ExpWaitForBootDevices,
+           0LL);
     if ( v4 >= 0 )
     {
       Object = 0LL;

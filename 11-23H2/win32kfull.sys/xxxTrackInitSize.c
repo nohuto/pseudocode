@@ -91,7 +91,16 @@ __int64 __fastcall xxxTrackInitSize(
   pt.y = SHIWORD(a4);
   ClientToScreen((__int64)BugCheckParameter2, &pt);
   _InterlockedIncrement(&glSendMessage);
-  v11 = xxxSendTransformableMessageTimeout((ULONG_PTR)BugCheckParameter2, 0, 0, 0LL, 1, 0);
+  v11 = xxxSendTransformableMessageTimeout(
+          BugCheckParameter2,
+          0x84u,
+          0LL,
+          (__int128 *)(LOWORD(pt.x) | (LOWORD(pt.y) << 16)),
+          0,
+          0,
+          0LL,
+          1,
+          0);
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
     || (v13 = 1, WPP_GLOBAL_Control->Level < 5u) )
@@ -119,7 +128,7 @@ __int64 __fastcall xxxTrackInitSize(
         {
           v34 = *BugCheckParameter2;
         }
-        xxxSendMessage(BugCheckParameter2, 32LL, v34);
+        xxxSendMessage(BugCheckParameter2, 0x20u, v34, (__int128 *)0x2000000);
       }
       if ( a3 <= 0x28
         && ((_DWORD)a3 == 13 || (_DWORD)a3 == 27 || (_DWORD)a3 == 37 || (_DWORD)a3 == 38 || (unsigned int)(a3 - 39) <= 1) )
@@ -158,7 +167,11 @@ __int64 __fastcall xxxTrackInitSize(
         rc = *(RECT *)(BugCheckParameter2[5] + 88LL);
         if ( PtInRect(&rc, pt) && (unsigned int)(v11 - 10) <= 7 )
         {
-          xxxSendMessage(BugCheckParameter2, 32LL, *BugCheckParameter2);
+          xxxSendMessage(
+            BugCheckParameter2,
+            0x20u,
+            *BugCheckParameter2,
+            (__int128 *)((unsigned __int16)v11 | 0x2000000LL));
         }
         else
         {
@@ -183,7 +196,7 @@ LABEL_44:
           {
             v21 = *BugCheckParameter2;
           }
-          xxxSendMessage(BugCheckParameter2, 32LL, v21);
+          xxxSendMessage(BugCheckParameter2, 0x20u, v21, (__int128 *)0x2000000);
           v22 = *((_DWORD *)a5 + 30) - x;
           v23 = *((_DWORD *)a5 + 31) - y;
           *((_DWORD *)a5 + 42) = v22;
@@ -224,7 +237,7 @@ LABEL_44:
         {
           v26 = *BugCheckParameter2;
         }
-        xxxSendMessage(BugCheckParameter2, 32LL, v26);
+        xxxSendMessage(BugCheckParameter2, 0x20u, v26, (__int128 *)((unsigned __int16)v11 | 0x2000000LL));
         *((_DWORD *)a5 + 50) &= ~1u;
         v27 = dword_1C0326524[v11];
         v28 = *(_DWORD *)&aFromStateWithC[4 * v11 + 12];

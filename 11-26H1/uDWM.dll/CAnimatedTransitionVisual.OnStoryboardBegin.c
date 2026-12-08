@@ -14,7 +14,7 @@ __int64 __fastcall CAnimatedTransitionVisual::OnStoryboardBegin(CAnimatedTransit
 {
   signed __int32 v4; // edi
   int *v5; // rax
-  int v7; // [rsp+50h] [rbp+18h] BYREF
+  struct tagPOINT v7; // [rsp+50h] [rbp+18h] BYREF
 
   v4 = CAnimatedTransitionVisual::EnsureResources(this);
   if ( v4 < 0 )

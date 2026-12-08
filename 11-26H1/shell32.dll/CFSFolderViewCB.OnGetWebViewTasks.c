@@ -92,7 +92,7 @@ LABEL_15:
         v6 = EnumCommonTasks(*((struct IUnknown **)this + 6), (void **)a3 + 1);
         if ( v6 < 0 )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)a3);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)a3);
         }
       }
       *((_DWORD *)a3 + 4) = *((_DWORD *)&(&off_1805ECF70)[v14] + 3);

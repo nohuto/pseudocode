@@ -377,36 +377,39 @@
  *     KxWaitForLockChainValid
  */
 
-void *__fastcall KxReleaseQueuedSpinLock(signed __int64 a1)
+void *__fastcall KxReleaseQueuedSpinLock(_KLOCK_QUEUE_HANDLE *a1)
 {
-  __int64 v2; // rcx
+  __int64 Next; // rcx
   void *result; // rax
   signed __int32 v4[10]; // [rsp+0h] [rbp-28h] BYREF
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
-    return (void *)KiReleaseQueuedSpinLockInstrumented((__int64 *)a1, retaddr);
+    return (void *)KiReleaseQueuedSpinLockInstrumented(a1, retaddr);
   }
-  _m_prefetchw((const void *)a1);
-  v2 = *(_QWORD *)a1;
-  if ( !v2 )
+  _m_prefetchw(a1);
+  Next = (__int64)a1->LockQueue.Next;
+  if ( !Next )
   {
-    result = (void *)_InterlockedCompareExchange64(*(volatile signed __int64 **)(a1 + 8), 0LL, a1);
-    if ( (void *)a1 == result )
+    result = (void *)_InterlockedCompareExchange64(
+                       (volatile signed __int64 *)a1->LockQueue.Lock,
+                       0LL,
+                       (signed __int64)a1);
+    if ( a1 == result )
     {
       return result;
     }
-    v2 = KxWaitForLockChainValid((__int64 *)a1);
+    Next = KxWaitForLockChainValid(a1);
   }
-  *(_QWORD *)a1 = 0LL;
-  result = *(void **)(a1 + 8);
+  a1->LockQueue.Next = 0LL;
+  result = a1->LockQueue.Lock;
   if ( (((unsigned __int8)result ^ (unsigned __int8)_InterlockedExchange64(
-                                                      (volatile __int64 *)(v2 + 8),
+                                                      (volatile __int64 *)(Next + 8),
                                                       (__int64)result)) & 4) != 0 )
   {
     _InterlockedOr(v4, 0);
-    return KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v2 + 8) >> 5) & 0x7F], 0LL));
+    return KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(Next + 8) >> 5) & 0x7F], 0LL));
   }
   return result;
 }

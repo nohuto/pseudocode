@@ -10,7 +10,7 @@
 
 __int64 __fastcall CallerIdentity::GetCoreWindowHandleForCurrentThread(CallerIdentity *this, HWND *a2)
 {
-  HRESULT CoreWindowForCurrentThread; // ebx
+  int CoreWindowForCurrentThread; // ebx
   CallerIdentity *v4; // rcx
   void **v5; // r8
   struct _GUID ppv; // [rsp+40h] [rbp+10h] BYREF

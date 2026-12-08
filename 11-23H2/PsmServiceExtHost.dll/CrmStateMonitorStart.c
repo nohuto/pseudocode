@@ -67,8 +67,8 @@ __int64 __fastcall CrmStateMonitorStart(_RTL_SRWLOCK *CallerContext, __int64 a2)
   int v33; // ecx
   int v34; // ecx
   unsigned int v35; // ebx
-  _QWORD *v36; // rcx
-  PVOID *v37; // rdx
+  _RTL_SRWLOCK *v36; // rcx
+  _RTL_SRWLOCK **v37; // rdx
   int v38; // r8d
   __int64 v39; // r9
   unsigned __int16 v40; // ax
@@ -391,13 +391,13 @@ LABEL_91:
 LABEL_92:
   RtlAcquireSRWLockExclusive(CallerContext + 1);
   LODWORD(CallerContext[2].Ptr) = GetCurrentThreadId();
-  v36 = (_QWORD *)(a2 + 8);
-  v37 = (PVOID *)CallerContext[4].Ptr;
+  v36 = (_RTL_SRWLOCK *)(a2 + 8);
+  v37 = (_RTL_SRWLOCK **)CallerContext[4].Ptr;
   if ( *v37 != &CallerContext[3] )
   {
     __fastfail(3u);
   }
-  *v36 = CallerContext + 3;
+  v36->Ptr = &CallerContext[3];
   *(_QWORD *)(a2 + 16) = v37;
   *v37 = v36;
   CallerContext[4].Ptr = v36;

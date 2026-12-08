@@ -273,7 +273,7 @@ LABEL_29:
           }
           if ( (Object[180] & 1) != 0 )
           {
-            KeForceResumeThread((__int64)Object);
+            KeForceResumeThread((struct _KTHREAD *)Object);
           }
         }
         if ( (*(_DWORD *)(BugCheckParameter1 + 2008) & 1) != 0 )
@@ -338,7 +338,7 @@ LABEL_29:
           KeAbPostRelease((ULONG_PTR)v29);
           if ( (*a4 & 1) != 0 )
           {
-            KeForceResumeThread((__int64)Object);
+            KeForceResumeThread((struct _KTHREAD *)Object);
           }
           if ( a6 && *a6 )
           {
@@ -373,7 +373,7 @@ LABEL_29:
           if ( (unsigned int)Feature_Servicing_PlatformAssignedAppIdentity__private_IsEnabledDeviceUsageNoInline()
             && (unsigned int)Feature_AgentId2__private_IsEnabledDeviceUsageNoInline() )
           {
-            PspLockProcessExclusive(BugCheckParameter1, (__int64)CurrentThread);
+            PspLockProcessExclusive(BugCheckParameter1, CurrentThread);
             v31 = (void *)ObFastReferenceObjectLocked((_QWORD *)(BugCheckParameter1 + 584), 0x74726853u);
             SeFinalizeTokenAgentId((__int64)v31);
             PspUnlockProcessExclusive(BugCheckParameter1, (__int64)CurrentThread);
@@ -434,7 +434,7 @@ LABEL_29:
           {
             if ( (*a4 & 1) != 0 )
             {
-              KeForceResumeThread((__int64)Object);
+              KeForceResumeThread((struct _KTHREAD *)Object);
             }
           }
           else

@@ -48,28 +48,28 @@ void __fastcall DUI_WalkIUnknownElements(
   __int64 v13; // rbx
   const WCHAR *v14; // rdi
   const WCHAR *v15; // rax
-  __int64 (__fastcall ***v16)(CInfoBarHostModuleInner *__hidden, IID *, void **); // rbx
-  __int64 (__fastcall **v17)(CInfoBarHostModuleInner *__hidden, IID *, void **); // rax
-  __int64 (__fastcall *v18)(CInfoBarHostModuleInner *__hidden, IID *, void **); // rax
+  int (__fastcall ***v16)(CInfoBarHostModuleInner *, IID *, void **); // rbx
+  int (__fastcall **v17)(CInfoBarHostModuleInner *, IID *, void **); // rax
+  int (__fastcall *v18)(CInfoBarHostModuleInner *, IID *, void **); // rax
   void *v19; // rcx
   HRESULT v20; // eax
-  __int64 (__fastcall **v21)(CInfoBarHostModuleInner *__hidden, IID *, void **); // rax
-  __int64 (__fastcall *v22)(CInfoBarHostModuleInner *__hidden, IID *, void **); // rax
+  int (__fastcall **v21)(CInfoBarHostModuleInner *, IID *, void **); // rax
+  int (__fastcall *v22)(CInfoBarHostModuleInner *, IID *, void **); // rax
   int v23; // eax
-  __int64 (__fastcall **v24)(CInfoBarHostModuleInner *__hidden, IID *, void **); // rax
-  __int64 (__fastcall *v25)(CInfoBarHostModuleInner *__hidden, IID *, void **); // rax
+  int (__fastcall **v24)(CInfoBarHostModuleInner *, IID *, void **); // rax
+  int (__fastcall *v25)(CInfoBarHostModuleInner *, IID *, void **); // rax
   int v26; // eax
-  __int64 v27; // r8
+  TRACEHANDLE v27; // r8
   void (*v28)(void); // rax
-  __int64 v29; // r8
-  __int64 v30; // r8
+  TRACEHANDLE v29; // r8
+  TRACEHANDLE v30; // r8
   void (__fastcall *v31)(void *, const unsigned __int16 *); // rax
-  __int64 v32; // r8
-  __int64 v33; // r8
+  TRACEHANDLE v32; // r8
+  TRACEHANDLE Logger; // r8
   void (*v34)(void); // rax
   __int64 v35; // rcx
   CTemplateBackground *v36; // rcx
-  __int64 v37; // r8
+  TRACEHANDLE v37; // r8
   void *ppv; // [rsp+70h] [rbp+20h] BYREF
   __int64 v39; // [rsp+88h] [rbp+38h] BYREF
 
@@ -113,7 +113,7 @@ void __fastcall DUI_WalkIUnknownElements(
               break;
             }
           }
-          v16 = (__int64 (__fastcall ***)(CInfoBarHostModuleInner *__hidden, IID *, void **))((char *)v11 + 200);
+          v16 = (int (__fastcall ***)(CInfoBarHostModuleInner *, IID *, void **))((char *)v11 + 200);
           if ( v11 == (struct DirectUI::Element *)-200LL )
           {
             goto LABEL_22;
@@ -130,7 +130,7 @@ void __fastcall DUI_WalkIUnknownElements(
                       &GUID_6b353825_c58b_4f03_aec4_8de179122661,
                       &ppv);
             }
-            else if ( (char *)v22 == (char *)CStatusBarModuleInner::QueryInterface )
+            else if ( v22 == CStatusBarModuleInner::QueryInterface )
             {
               v23 = CStatusBarModuleInner::QueryInterface(
                       (struct DirectUI::Element *)((char *)v11 + 200),
@@ -154,10 +154,10 @@ void __fastcall DUI_WalkIUnknownElements(
             }
             if ( v23 >= 0 )
             {
-              v33 = *((_QWORD *)WPP_GLOBAL_Control + 7);
-              if ( v33 )
+              Logger = WPP_GLOBAL_Control[1].Logger;
+              if ( Logger )
               {
-                ShellPrivateTraceEvent(&ShellDuiTraceGuid, 3, v33, 1);
+                ShellPrivateTraceEvent(&ShellDuiTraceGuid, 3, Logger, 1);
               }
               v34 = *(void (**)(void))(*(_QWORD *)ppv + 40LL);
               if ( (char *)v34 == (char *)CStatusBarModuleInner::OnContentsChanged )
@@ -177,7 +177,7 @@ void __fastcall DUI_WalkIUnknownElements(
                 v34();
               }
               (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
-              v37 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+              v37 = WPP_GLOBAL_Control[1].Logger;
               if ( v37 )
               {
                 ShellPrivateTraceEvent(&ShellDuiTraceGuid, 3, v37, 2);
@@ -191,7 +191,7 @@ void __fastcall DUI_WalkIUnknownElements(
               v17 = *v16;
               ppv = 0LL;
               v18 = *v17;
-              if ( (char *)v18 == (char *)CTemplateBackground::QueryInterface )
+              if ( v18 == CTemplateBackground::QueryInterface )
               {
                 if ( QISearch((char *)v11 + 200, &stru_180614510, &GUID_1d3293bc_ec01_400f_8179_8de5d53abeb7, &ppv) >= 0 )
                 {
@@ -221,7 +221,7 @@ LABEL_18:
                     goto LABEL_18;
                   }
 LABEL_41:
-                  v30 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+                  v30 = WPP_GLOBAL_Control[1].Logger;
                   if ( v30 )
                   {
                     ShellPrivateTraceEvent(&ShellDuiTraceGuid, 5, v30, 1);
@@ -244,7 +244,7 @@ LABEL_41:
                     v31(ppv, a3);
                   }
                   (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
-                  v32 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+                  v32 = WPP_GLOBAL_Control[1].Logger;
                   if ( v32 )
                   {
                     ShellPrivateTraceEvent(&ShellDuiTraceGuid, 5, v32, 2);
@@ -281,7 +281,7 @@ LABEL_41:
               else
               {
                 v36 = (struct DirectUI::Element *)((char *)v11 + 200);
-                if ( (char *)v25 == (char *)CTemplateBackground::QueryInterface )
+                if ( v25 == CTemplateBackground::QueryInterface )
                 {
                   v26 = CTemplateBackground::QueryInterface(v36, &GUID_6b353825_c58b_4f03_aec4_8de179122661, &ppv);
                 }
@@ -292,7 +292,7 @@ LABEL_41:
               }
               if ( v26 >= 0 )
               {
-                v27 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+                v27 = WPP_GLOBAL_Control[1].Logger;
                 if ( v27 )
                 {
                   ShellPrivateTraceEvent(&ShellDuiTraceGuid, 2, v27, 1);
@@ -314,7 +314,7 @@ LABEL_41:
                   v28();
                 }
                 (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
-                v29 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+                v29 = WPP_GLOBAL_Control[1].Logger;
                 if ( v29 )
                 {
                   ShellPrivateTraceEvent(&ShellDuiTraceGuid, 2, v29, 2);
@@ -327,7 +327,7 @@ LABEL_41:
             }
           }
 LABEL_22:
-          DUI_WalkIUnknownElements(v11, (void (*)(struct IUnknown *, __int64))a2, (__int64)a3);
+          DUI_WalkIUnknownElements(v11, a2, a3);
           v7 = *v6;
           v8 = (unsigned int)(v8 + 1);
           v9 = v6 + 2;

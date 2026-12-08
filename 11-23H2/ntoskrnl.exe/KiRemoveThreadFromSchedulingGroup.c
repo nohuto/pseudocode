@@ -59,7 +59,7 @@ char __fastcall KiRemoveThreadFromSchedulingGroup(__int64 a1)
       while ( v14 != v13 );
       if ( (v13 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v3);
+        KiRemoveSystemWorkPriorityKick((__int64)v3);
       }
     }
     _enable();
@@ -201,7 +201,7 @@ LABEL_15:
   result = KiUpdateThreadSchedulingProperties(a1, (__int64)v8, (__int64)v10);
   if ( v7 )
   {
-    result = KiAddThreadToPrcbQueue((_DWORD)v10, a1, *(char *)(a1 + 195), 0, 0);
+    result = KiAddThreadToPrcbQueue((__int64)v10, a1, *(char *)(a1 + 195), 0, 0);
   }
   if ( v10 )
   {

@@ -55,7 +55,7 @@ LABEL_8:
     {
       PopPropogateCoolingChange((__int64)Context, 0);
     }
-    PopReleaseRwLock((signed __int64 *)Context + 4);
+    PopReleaseRwLock((UNICODE_STRING *)Context + 2);
   }
   return 0LL;
 }

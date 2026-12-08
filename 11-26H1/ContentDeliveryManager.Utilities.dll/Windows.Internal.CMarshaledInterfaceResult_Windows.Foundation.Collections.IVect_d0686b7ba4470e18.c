@@ -12,39 +12,38 @@ __int64 __fastcall Windows::Internal::CMarshaledInterfaceResult<Windows::Foundat
         __int64 a1)
 {
   RTL_SRWLOCK *v2; // rdi
-  __int64 *v3; // rax
-  __int64 v4; // rdx
-  char *v5; // rax
-  __int64 v6; // rbx
+  void **v3; // rax
+  void *v4; // rdx
+  HSTRING_HEADER *v5; // rax
+  PVOID Reserved1; // rbx
   __int64 result; // rax
-  __int64 v8; // [rsp+20h] [rbp-18h] BYREF
-  char v9; // [rsp+28h] [rbp-10h] BYREF
-  __int64 v10; // [rsp+40h] [rbp+8h] BYREF
+  HSTRING_HEADER v8; // [rsp+20h] [rbp-18h] BYREF
+  HSTRING_HEADER v9; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = (RTL_SRWLOCK *)(a1 + 32);
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 32));
-  v3 = (__int64 *)(a1 + 16);
+  v3 = (void **)(a1 + 16);
   v4 = 0LL;
-  if ( &v8 != (__int64 *)(a1 + 16) )
+  if ( &v8 != (HSTRING_HEADER *)(a1 + 16) )
   {
     v4 = *v3;
     *v3 = 0LL;
   }
-  v8 = 0LL;
-  v10 = v4;
+  v8.Reserved.Reserved1 = 0LL;
+  v9.Reserved.Reserved1 = v4;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v8);
-  v5 = (char *)(a1 + 24);
-  v6 = 0LL;
-  if ( &v9 != v5 )
+  v5 = (HSTRING_HEADER *)(a1 + 24);
+  Reserved1 = 0LL;
+  if ( &v8.Reserved.Reserved2[8] != (char *)v5 )
   {
-    v6 = *(_QWORD *)v5;
-    *(_QWORD *)v5 = 0LL;
+    Reserved1 = v5->Reserved.Reserved1;
+    v5->Reserved.Reserved1 = 0LL;
   }
   ReleaseSRWLockExclusive(v2);
-  result = Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v10);
-  if ( v6 )
+  result = Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v9);
+  if ( Reserved1 )
   {
-    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+    return (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)Reserved1 + 16LL))(Reserved1);
   }
   return result;
 }

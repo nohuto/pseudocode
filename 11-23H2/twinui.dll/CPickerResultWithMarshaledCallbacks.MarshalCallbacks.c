@@ -22,7 +22,7 @@ __int64 __fastcall CPickerResultWithMarshaledCallbacks::MarshalCallbacks(
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 *v11; // rdx
-  int v13; // [rsp+40h] [rbp+8h] BYREF
+  _FILETIME v13; // [rsp+40h] [rbp+8h] BYREF
   __int64 v14; // [rsp+48h] [rbp+10h] BYREF
   IUnknown *v15; // [rsp+50h] [rbp+18h] BYREF
 
@@ -41,7 +41,7 @@ __int64 __fastcall CPickerResultWithMarshaledCallbacks::MarshalCallbacks(
     v8 = *(IUnknown **)(*((_QWORD *)a2 + 2) + 8 * i);
     if ( v8 )
     {
-      v13 = 1;
+      v13.dwLowDateTime = 1;
       v15 = v8;
       Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v14);
       v5 = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(

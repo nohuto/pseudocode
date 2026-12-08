@@ -51,7 +51,7 @@ __int64 __fastcall CVisual::ValidateVisual(CVisual *this)
   int updated; // edi
   __int64 v19; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+8h]
-  int v21; // [rsp+30h] [rbp+10h] BYREF
+  struct tagPOINT v21; // [rsp+30h] [rbp+10h] BYREF
 
   v2 = ___ConvertDirtyEnumToFlag__MW4SWRDirtyFlags_CSecondaryWindowRepresentation__00_00__YA_AVDirtyFlags__XZ(&v21);
   if ( (v3 & *v2) != 0 )

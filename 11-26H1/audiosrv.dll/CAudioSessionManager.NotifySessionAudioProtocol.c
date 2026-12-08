@@ -44,11 +44,11 @@ __int64 __fastcall CAudioSessionManager::NotifySessionAudioProtocol(CAudioSessio
   __int64 v30; // [rsp+88h] [rbp+27h]
   __int64 v31; // [rsp+90h] [rbp+2Fh]
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x24u, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x24u, (__int64)&WPP_7554109bf71434e4a34207b297485606_Traceguids, a2);
   }
   if ( *((_DWORD *)this + 68) != a3 )
   {

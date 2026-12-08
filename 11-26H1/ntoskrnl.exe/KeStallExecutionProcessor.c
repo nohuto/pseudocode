@@ -91,8 +91,8 @@ void __stdcall KeStallExecutionProcessor(ULONG MicroSeconds)
   bool v44; // [rsp+30h] [rbp-98h]
   char v45; // [rsp+31h] [rbp-97h]
   _GROUP_AFFINITY v46; // [rsp+40h] [rbp-88h] BYREF
-  unsigned int v47; // [rsp+50h] [rbp-78h] BYREF
-  __int128 v48; // [rsp+58h] [rbp-70h] BYREF
+  _KSCHEDULING_GROUP_POLICY v47; // [rsp+50h] [rbp-78h] BYREF
+  _GROUP_AFFINITY v48; // [rsp+58h] [rbp-70h] BYREF
   _GROUP_AFFINITY PreviousAffinity; // [rsp+70h] [rbp-58h] BYREF
   int v50; // [rsp+C0h] [rbp-8h]
 
@@ -160,14 +160,14 @@ void __stdcall KeStallExecutionProcessor(ULONG MicroSeconds)
     v46.Mask = 0LL;
     v7 = *((_DWORD *)KiGlobalState + Number);
     v8 = 1LL << v7;
-    *((_QWORD *)&v48 + 1) = (unsigned __int16)(v7 >> 6);
-    *(_QWORD *)&v48 = 1LL << v7;
+    *(_QWORD *)&v48.Group = (unsigned __int16)(v7 >> 6);
+    v48.Mask = 1LL << v7;
     if ( (unsigned __int16)(v7 >> 6) < KeActiveProcessors.Count
       && (v9 = (unsigned __int16)(v7 >> 6), (KeActiveProcessors.Bitmap[v9] & v8) != 0) )
     {
       v10 = 1;
       v8 &= KeActiveProcessors.Bitmap[v9];
-      *(_QWORD *)&v48 = v8;
+      v48.Mask = v8;
     }
     else
     {
@@ -184,7 +184,7 @@ void __stdcall KeStallExecutionProcessor(ULONG MicroSeconds)
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v8);
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    v47 = 0;
+    v47.Value = 0;
     CurrentThread = (__int64)CurrentPrcb->CurrentThread;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(CurrentThread + 64), 0LL) )
     {
@@ -252,7 +252,7 @@ LABEL_20:
       goto LABEL_22;
     }
 LABEL_21:
-    KiSetSystemAffinityThread(CurrentThread, CurrentPrcb, 0LL, (__int64)&v48, 0x800u, (__int64 *)&v46);
+    KiSetSystemAffinityThread((struct _KTHREAD *)CurrentThread, CurrentPrcb, 0LL, &v48, 0x800u, (__int64 *)&v46);
 LABEL_22:
     KiProcessDeferredReadyList(CurrentPrcb, &v46, CurrentIrql);
     PreviousAffinity = v6;
@@ -260,7 +260,7 @@ LABEL_22:
     if ( v10 && (WORD2(xmmword_140FC1C10) & 0x200) != 0 )
     {
       KiCpuPartitionCheckAffinitization(
-        *(_QWORD *)(CurrentThread + 544),
+        *(_KPROCESS **)(CurrentThread + 544),
         CurrentThread,
         *(struct _KAFFINITY_EX **)(CurrentThread + 576),
         1u);

@@ -12,7 +12,7 @@
  *     ?ndisBindReadFilterDriverConfiguration@@YA_NPEAUNDIS_BIND_FILTER_DRIVER@@@Z
  */
 
-_QWORD *__fastcall ndisBindGetFilterDriver(_QWORD *a1, _QWORD *a2, char a3)
+_QWORD *__fastcall ndisBindGetFilterDriver(_QWORD *a1, GUID *a2, char a3)
 {
   __int64 v6; // r15
   unsigned __int64 v7; // r14
@@ -50,10 +50,10 @@ _QWORD *__fastcall ndisBindGetFilterDriver(_QWORD *a1, _QWORD *a2, char a3)
     {
       _InterlockedIncrement(v10);
     }
-    v11 = *(_QWORD *)(v9 + 24) - *a2;
+    v11 = *(_QWORD *)(v9 + 24) - *(_QWORD *)&a2->Data1;
     if ( !v11 )
     {
-      v11 = *(_QWORD *)(v9 + 32) - a2[1];
+      v11 = *(_QWORD *)(v9 + 32) - *(_QWORD *)a2->Data4;
     }
     if ( !v11 )
     {
@@ -89,7 +89,7 @@ LABEL_32:
   {
     v13 = (volatile signed __int32 *)P;
     v14 = (struct NDIS_BIND_FILTER_DRIVER *)P;
-    *(_OWORD *)((char *)P + 24) = *(_OWORD *)a2;
+    *(GUID *)((char *)P + 24) = *a2;
     if ( ndisBindReadFilterDriverConfiguration(v14) )
     {
       v15 = qword_1C00F5728;

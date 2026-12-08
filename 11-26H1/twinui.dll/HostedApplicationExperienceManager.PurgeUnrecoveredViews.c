@@ -22,7 +22,7 @@ __int64 __fastcall HostedApplicationExperienceManager::PurgeUnrecoveredViews(Hos
   int v3; // eax
   void *v5[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v7; // [rsp+40h] [rbp+8h] BYREF
+  HSTRING_HEADER v7; // [rsp+40h] [rbp+8h] BYREF
 
   std::map<unsigned long,Microsoft::WRL::ComPtr<IHostedApplication>>::map<unsigned long,Microsoft::WRL::ComPtr<IHostedApplication>>(v5);
   AcquireSRWLockExclusive((PSRWLOCK)this + 14);

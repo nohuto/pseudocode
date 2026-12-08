@@ -70,7 +70,7 @@ __int64 __fastcall HvcallFastExtended(__int64 a1, __int64 a2, unsigned int a3, _
   if ( (BYTE4(xmmword_140D1EAD0) & 0x10) != 0 )
   {
     v9 = 1;
-    EtwGetKernelTraceTimestampSilo(v17, 2684354576LL, 0LL);
+    EtwGetKernelTraceTimestampSilo((LARGE_INTEGER *)v17, 0xA0000010, 0LL);
   }
   else
   {

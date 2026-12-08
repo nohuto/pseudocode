@@ -15,7 +15,7 @@ PVOID __stdcall RtlLookupElementGenericTableFull(
 {
   TABLE_SEARCH_RESULT v7; // eax
 
-  v7 = (unsigned int)FindNodeOrParent((__int64 *)Table, (__int64)Buffer, NodeOrParent);
+  v7 = (unsigned int)FindNodeOrParent(Table, (__int64)Buffer, NodeOrParent);
   *SearchResult = v7;
   if ( v7 != TableFoundNode )
   {

@@ -62,13 +62,10 @@ __int64 __fastcall HandleUnrecognizedFileSystem(HWND hwnd, struct IUnknown *a2, 
       pszRoot[1] = 0;
       if ( pnButton )
       {
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
-          WPP_SF_S(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0xAu,
-            (__int64)&WPP_22d01fdd27ed342bec6890448d6fac5a_Traceguids,
-            v22);
+          WPP_SF_S(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_22d01fdd27ed342bec6890448d6fac5a_Traceguids, v22);
         }
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID56287097>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID56287097>::GetImpl'::`2'::impl) )
         {

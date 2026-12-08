@@ -66,7 +66,7 @@ void PspInitializeThunkContext()
       memset(&Context[208], 0, 0x4D0uLL);
       --CurrentThread->SpecialApcDisable;
       PspCallThreadNotifyRoutines(CurrentThread, 1u, 1);
-      ExtendedContextLength2 = PspGetContextThreadInternal((__int64)CurrentThread, (__int64)Context, 0, 1, 0);
+      ExtendedContextLength2 = PspGetContextThreadInternal(CurrentThread, (__int64)Context, 0, 1, 0);
       *(_DWORD *)Context = ExtendedContextLength2;
       if ( ExtendedContextLength2 >= 0 )
       {

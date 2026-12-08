@@ -8,13 +8,13 @@
 
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall wil::details::lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___::_lambda_call__lambda_9ea61389800d10a92a31feda1ef8f987___(
-        __int64 a1)
+        struct _GUID *a1)
 {
   __int64 result; // rax
 
-  if ( *(_BYTE *)(a1 + 8) )
+  if ( a1->Data4[0] )
   {
-    *(_BYTE *)(a1 + 8) = 0;
+    a1->Data4[0] = 0;
     return lambda_9ea61389800d10a92a31feda1ef8f987_::operator()((__int64 *)a1);
   }
   return result;

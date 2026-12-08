@@ -13,11 +13,11 @@
  *     RtlpSysVolFree
  */
 
-__int64 __fastcall RtlpEnsureBufferSize(int a1, __int64 a2, SIZE_T a3)
+__int64 __fastcall RtlpEnsureBufferSize(int a1, RTL_BUFFER *a2, SIZE_T a3)
 {
   char v5; // bp
-  PVOID Atom; // rax
-  PVOID v7; // rsi
+  UCHAR *Atom; // rax
+  UCHAR *v7; // rsi
   __int64 result; // rax
 
   v5 = a1;
@@ -25,16 +25,16 @@ __int64 __fastcall RtlpEnsureBufferSize(int a1, __int64 a2, SIZE_T a3)
   {
     return 3221225485LL;
   }
-  if ( a3 <= *(_QWORD *)(a2 + 16) )
+  if ( a3 <= a2->Size )
   {
     return 0LL;
   }
-  if ( *(_QWORD *)a2 == *(_QWORD *)(a2 + 8) && a3 <= *(_QWORD *)(a2 + 24) )
+  if ( a2->Buffer == a2->StaticBuffer && a3 <= a2->StaticSize )
   {
-    *(_QWORD *)(a2 + 16) = a3;
+    a2->Size = a3;
     return 0LL;
   }
-  Atom = RtlpAllocateAtom(a3);
+  Atom = (UCHAR *)RtlpAllocateAtom(a3);
   v7 = Atom;
   if ( !Atom )
   {
@@ -42,14 +42,14 @@ __int64 __fastcall RtlpEnsureBufferSize(int a1, __int64 a2, SIZE_T a3)
   }
   if ( (v5 & 1) == 0 )
   {
-    memmove(Atom, *(const void **)a2, *(_QWORD *)(a2 + 16));
+    memmove(Atom, a2->Buffer, a2->Size);
   }
-  if ( *(_QWORD *)a2 != *(_QWORD *)(a2 + 8) )
+  if ( a2->Buffer != a2->StaticBuffer )
   {
-    RtlpSysVolFree(*(void **)a2);
+    RtlpSysVolFree(a2->Buffer);
   }
-  *(_QWORD *)a2 = v7;
+  a2->Buffer = v7;
   result = 0LL;
-  *(_QWORD *)(a2 + 16) = a3;
+  a2->Size = a3;
   return result;
 }

@@ -56,7 +56,7 @@ __int64 __fastcall XamlLauncher::PerformDelayedInitialization(XamlLauncher *this
   *((_BYTE *)this + 299) = IsBootToCloudPCSession();
   if ( !PerSessionState::HasLoginCompleted(v2) )
   {
-    SetWinEventHook(0x20u, 0x20u, 0LL, XamlLauncher::s_LauncherDesktopSwitchEventProc, 0, 0, 0);
+    SetWinEventHook(0x20u, 0x20u, 0LL, (WINEVENTPROC)XamlLauncher::s_LauncherDesktopSwitchEventProc, 0, 0, 0);
   }
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);

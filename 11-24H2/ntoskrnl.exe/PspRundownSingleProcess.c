@@ -72,7 +72,7 @@ bool __fastcall PspRundownSingleProcess(char *SystemArgument1, bool a2)
   {
     goto LABEL_2;
   }
-  PspLockProcessExclusive((__int64)SystemArgument1, (__int64)CurrentThread);
+  PspLockProcessExclusive((__int64)SystemArgument1, CurrentThread);
   if ( !*((_DWORD *)SystemArgument1 + 224) )
   {
     _m_prefetchw(SystemArgument1 + 500);
@@ -203,7 +203,7 @@ LABEL_24:
       v18 = *((_QWORD *)SystemArgument1 + 58);
       if ( v18 )
       {
-        PspClearProcessThreadCidRefs((__int64)CurrentThread, v18, (ULONG_PTR)SystemArgument1);
+        PspClearProcessThreadCidRefs(CurrentThread, v18, (ULONG_PTR)SystemArgument1);
       }
       return v2;
     }

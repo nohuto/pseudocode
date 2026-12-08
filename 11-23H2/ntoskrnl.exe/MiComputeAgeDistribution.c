@@ -56,7 +56,7 @@ __int16 __fastcall MiComputeAgeDistribution(__int64 a1, int a2)
     }
     while ( v9 );
     v4[301] = v7;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

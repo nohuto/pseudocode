@@ -16,7 +16,7 @@
 __int64 __fastcall CTempAppVisualArray::CreateInstance(const struct _GUID *a1, struct IProfferService *a2)
 {
   CTempAppVisualArray *v3; // rax
-  CTempAppVisualArray *v4; // rbx
+  struct IProfferServiceVtbl *v4; // rbx
   struct IServiceProvider *v5; // rcx
   volatile int *v6; // rdx
   int CanCastTo; // edi
@@ -27,19 +27,19 @@ __int64 __fastcall CTempAppVisualArray::CreateInstance(const struct _GUID *a1, s
     && (*(_OWORD *)v3 = 0LL,
         *((_OWORD *)v3 + 1) = 0LL,
         *((_OWORD *)v3 + 2) = 0LL,
-        (v4 = CTempAppVisualArray::CTempAppVisualArray(v3)) != 0LL) )
+        (v4 = (struct IProfferServiceVtbl *)CTempAppVisualArray::CTempAppVisualArray(v3)) != 0LL) )
   {
     a2->lpVtbl = 0LL;
     if ( InlineIsEqualGUID(&GUID_c8b22b16_aa16_4dc8_8a95_5affc3bc78bd, &GUID_00000000_0000_0000_c000_000000000046) )
     {
-      a2->lpVtbl = (struct IProfferServiceVtbl *)v4;
-      (*(void (__fastcall **)(CTempAppVisualArray *))(*(_QWORD *)v4 + 8LL))(v4);
+      a2->lpVtbl = v4;
+      (*((void (__fastcall **)(struct IProfferServiceVtbl *))v4->QueryInterface + 1))(v4);
       CanCastTo = 0;
     }
     else
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::ChainInterfaces<ITemporaryAppVisualArray,IObjectArray,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>::CanCastTo(
-                    v4,
+                    (winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager *)v4,
                     v5,
                     a2);
       if ( CanCastTo >= 0 )

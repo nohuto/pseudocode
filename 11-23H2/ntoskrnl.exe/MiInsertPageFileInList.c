@@ -84,7 +84,7 @@ __int64 __fastcall MiInsertPageFileInList(__int64 a1)
   {
     if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 1080));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 1080));
     }
     KeAbPostRelease(v6 + 1080);
     v22 = CurrentThread->SpecialApcDisable++ == -1;
@@ -100,7 +100,7 @@ __int64 __fastcall MiInsertPageFileInList(__int64 a1)
     {
       if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 1080));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 1080));
       }
       KeAbPostRelease(v6 + 1080);
       v22 = CurrentThread->SpecialApcDisable++ == -1;
@@ -128,7 +128,7 @@ __int64 __fastcall MiInsertPageFileInList(__int64 a1)
     {
       if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 1080));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 1080));
       }
       KeAbPostRelease(v6 + 1080);
       v22 = CurrentThread->SpecialApcDisable++ == -1;
@@ -148,7 +148,7 @@ __int64 __fastcall MiInsertPageFileInList(__int64 a1)
 LABEL_65:
     if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 1080));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 1080));
     }
     KeAbPostRelease(v6 + 1080);
     v22 = CurrentThread->SpecialApcDisable++ == -1;
@@ -185,7 +185,7 @@ LABEL_65:
       {
         if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
         {
-          ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 1080));
+          ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 1080));
         }
         KeAbPostRelease(v6 + 1080);
         v22 = CurrentThread->SpecialApcDisable++ == -1;
@@ -211,7 +211,7 @@ LABEL_23:
       v21 = _InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v21 & 2) != 0 && (v21 & 4) == 0 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 1080));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 1080));
       }
       KeAbPostRelease(v6 + 1080);
       v22 = CurrentThread->SpecialApcDisable++ == -1;
@@ -236,7 +236,7 @@ LABEL_23:
   }
   if ( (_InterlockedExchangeAdd64(v8, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 1080));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 1080));
   }
   KeAbPostRelease(v6 + 1080);
   v22 = CurrentThread->SpecialApcDisable++ == -1;

@@ -54,15 +54,11 @@ void __fastcall CGlobalStore::~CGlobalStore(CGlobalStore *this)
   v7 = (const char *)*((_QWORD *)this + 15);
   if ( v7 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x18u,
-        (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids,
-        v7);
+      WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids, v7);
     }
     UHHeapFree(v6);
     *v6 = 0LL;
@@ -70,15 +66,11 @@ void __fastcall CGlobalStore::~CGlobalStore(CGlobalStore *this)
   v8 = (const char *)*((_QWORD *)this + 16);
   if ( v8 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_S(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x19u,
-        (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids,
-        v8);
+      WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)&WPP_64707e219b8c3f4f5ae4096d9706c116_Traceguids, v8);
     }
     UHHeapFree((void **)this + 16);
     *((_QWORD *)this + 16) = 0LL;

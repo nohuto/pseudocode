@@ -11,19 +11,19 @@
  *     <none>
  */
 
-char __fastcall KiComputePriorityFloor(__int64 a1, char a2)
+char __fastcall KiComputePriorityFloor(struct _KTHREAD *a1, char a2)
 {
-  unsigned int v2; // eax
+  unsigned int PriorityFloorSummary; // eax
   char v3; // r9
 
-  v2 = *(_DWORD *)(a1 + 856);
+  PriorityFloorSummary = a1->PriorityFloorSummary;
   v3 = a2;
-  if ( v2 )
+  if ( PriorityFloorSummary )
   {
-    _BitScanReverse(&v2, v2);
-    if ( a2 < (char)v2 )
+    _BitScanReverse(&PriorityFloorSummary, PriorityFloorSummary);
+    if ( a2 < (char)PriorityFloorSummary )
     {
-      return v2;
+      return PriorityFloorSummary;
     }
   }
   return v3;

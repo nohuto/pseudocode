@@ -14,7 +14,7 @@
 
 __int64 __fastcall DragViewTracker::UpdateOperationStates(RTL_SRWLOCK *a1, _QWORD *a2, int a3, int a4)
 {
-  __int64 v5; // rbx
+  RTL_SRWLOCK *v5; // rbx
   _QWORD *v8; // rcx
   _QWORD *v9; // rax
   _QWORD *v10; // r8
@@ -29,10 +29,12 @@ __int64 __fastcall DragViewTracker::UpdateOperationStates(RTL_SRWLOCK *a1, _QWOR
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   __int64 v21; // [rsp+50h] [rbp+8h] BYREF
 
-  v5 = (__int64)a1;
+  v5 = a1;
   wil::AcquireSRWLockExclusive(&v17, a1 + 9);
-  v5 += 48LL;
-  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(v5, &v18);
+  v5 += 6;
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    (__int64)v5,
+    &v18);
   v9 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
          v8,
          v19);
@@ -42,7 +44,7 @@ __int64 __fastcall DragViewTracker::UpdateOperationStates(RTL_SRWLOCK *a1, _QWOR
     v10,
     a2);
   v11 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-          v5,
+          (__int64)v5,
           v19);
   v13 = v21;
   if ( v21 == *v11 )

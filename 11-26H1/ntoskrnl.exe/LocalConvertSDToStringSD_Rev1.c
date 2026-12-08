@@ -31,14 +31,14 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
   void *v11; // rsi
   __int64 v12; // rax
   void *v13; // r15
-  __int64 v14; // r14
+  ACL *v14; // r14
   __int64 v15; // rax
   int v16; // r12d
   __int16 v17; // ax
   char v18; // cl
-  PVOID v19; // rax
+  ACL *v19; // rax
   unsigned __int16 v20; // bx
-  int StringForSid; // r12d
+  ULONG StringForSid; // r12d
   wchar_t *v22; // rsi
   ULONG v24; // ebx
   __int64 v25; // rax
@@ -70,12 +70,12 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
   wchar_t *Src; // [rsp+78h] [rbp-19h] BYREF
   PACL Dacl; // [rsp+80h] [rbp-11h] BYREF
   BOOLEAN DaclDefaulted; // [rsp+E0h] [rbp+4Fh] BYREF
-  void *DaclPresent; // [rsp+E8h] [rbp+57h] BYREF
+  ACL *DaclPresent; // [rsp+E8h] [rbp+57h] BYREF
   char v55; // [rsp+F0h] [rbp+5Fh]
   size_t Size; // [rsp+F8h] [rbp+67h] BYREF
 
   v55 = a3;
-  DaclPresent = a2;
+  DaclPresent = (ACL *)a2;
   LODWORD(Size) = 0;
   v8 = 0;
   Dacl = 0LL;
@@ -172,14 +172,14 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
       v55 = 1;
       if ( v17 >= 0 )
       {
-        v14 = *(_QWORD *)(a4 + 24);
+        v14 = *(ACL **)(a4 + 24);
       }
       else
       {
         v25 = *(unsigned int *)(a4 + 12);
         if ( (_DWORD)v25 )
         {
-          v14 = a4 + v25;
+          v14 = (ACL *)(a4 + v25);
         }
         else
         {
@@ -195,13 +195,13 @@ ULONG __fastcall LocalConvertSDToStringSD_Rev1(
     DaclSecurityDescriptor = 0;
     if ( v18 && v14 )
     {
-      SddlFilterSacl(v14, 0LL, (unsigned int *)&Size, v16);
-      v19 = SddlpAlloc((unsigned int)Size);
+      SddlFilterSacl((__int64)v14, 0LL, (unsigned int *)&Size, v16);
+      v19 = (ACL *)SddlpAlloc((unsigned int)Size);
       DaclPresent = v19;
       if ( v19 )
       {
-        SddlFilterSacl(v14, (__int64)v19, (unsigned int *)&Size, v16);
-        v14 = (__int64)DaclPresent;
+        SddlFilterSacl((__int64)v14, (__int64)v19, (unsigned int *)&Size, v16);
+        v14 = DaclPresent;
 LABEL_27:
         if ( *(_BYTE *)a4 == 1 )
         {
@@ -249,16 +249,7 @@ LABEL_27:
           }
           if ( v8 )
           {
-            StringForSid = LocalConvertAclToString(
-                             (__int64)Dacl,
-                             v8,
-                             1,
-                             (void **)&Src,
-                             (unsigned int *)&Size,
-                             0LL,
-                             0LL,
-                             0,
-                             1);
+            StringForSid = LocalConvertAclToString(Dacl, v8, 1, (void **)&Src, (unsigned int *)&Size, 0LL, 0LL, 0, 1);
             if ( StringForSid )
             {
               goto LABEL_30;

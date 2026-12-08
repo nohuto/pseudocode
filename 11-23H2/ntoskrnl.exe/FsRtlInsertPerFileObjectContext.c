@@ -32,7 +32,7 @@ NTSTATUS __stdcall FsRtlInsertPerFileObjectContext(PFILE_OBJECT FileObject, PFSR
   {
     return STATUS_INVALID_PARAMETER;
   }
-  result = IoGetFileObjectFilterContext((__int64)FileObject, &BugCheckParameter2, 1);
+  result = IoGetFileObjectFilterContext(FileObject, &BugCheckParameter2, 1);
   if ( result >= 0 )
   {
     if ( BugCheckParameter2 )
@@ -53,10 +53,8 @@ NTSTATUS __stdcall FsRtlInsertPerFileObjectContext(PFILE_OBJECT FileObject, PFSR
     v9 = Pool2 + 1;
     v9[1] = v9;
     *v9 = v9;
-    if ( (int)IoChangeFileObjectFilterContext((__int64)FileObject, v8, v6) >= 0
-      || (ExFreePoolWithTag(v7, 0),
-          IoGetFileObjectFilterContext((__int64)FileObject, &BugCheckParameter2, 0),
-          BugCheckParameter2) )
+    if ( (int)IoChangeFileObjectFilterContext(FileObject, v8, v6) >= 0
+      || (ExFreePoolWithTag(v7, 0), IoGetFileObjectFilterContext(FileObject, &BugCheckParameter2, 0), BugCheckParameter2) )
     {
 LABEL_6:
       CurrentThread = KeGetCurrentThread();

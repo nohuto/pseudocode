@@ -14,7 +14,7 @@
  */
 
 char __fastcall KiGetNextTimerExpirationDueTime(
-        unsigned __int64 a1,
+        struct _KPRCB *a1,
         char a2,
         unsigned __int64 a3,
         char a4,
@@ -29,13 +29,13 @@ char __fastcall KiGetNextTimerExpirationDueTime(
   unsigned __int64 v11; // rdi
   int v12; // r12d
   char v13; // r14
-  unsigned __int64 v15; // r13
+  struct _KPRCB *v15; // r13
   __int64 NextTimerDueTime; // rax
   __int64 *v17; // r14
   unsigned __int64 TimerDueTime; // rdx
   unsigned __int64 v19; // r8
-  unsigned __int64 v20; // rax
-  unsigned __int64 v21; // r9
+  struct _KPRCB *v20; // rax
+  struct _KPRCB *v21; // r9
   unsigned __int64 v22; // rax
   __int64 v23; // rcx
   char result; // al
@@ -43,7 +43,7 @@ char __fastcall KiGetNextTimerExpirationDueTime(
   _BYTE v26[7]; // [rsp+31h] [rbp-1Fh] BYREF
   unsigned __int64 v27; // [rsp+38h] [rbp-18h] BYREF
   unsigned __int64 v28; // [rsp+40h] [rbp-10h] BYREF
-  unsigned __int64 v29; // [rsp+48h] [rbp-8h] BYREF
+  struct _KPRCB *v29; // [rsp+48h] [rbp-8h] BYREF
   char v30; // [rsp+90h] [rbp+40h] BYREF
   char v31; // [rsp+98h] [rbp+48h]
   char v32; // [rsp+A8h] [rbp+58h]
@@ -62,12 +62,12 @@ char __fastcall KiGetNextTimerExpirationDueTime(
   v15 = a1;
   v25 = 0;
   v26[0] = 0;
-  if ( *(_QWORD *)(a1 + 16) )
+  if ( a1->NextThread )
   {
     v9 = 1;
     goto LABEL_52;
   }
-  if ( !*(_BYTE *)(a1 + 33) && !KiSerializeTimerExpiration && PoSkipTickMode == 2 )
+  if ( !a1->ClockOwner && !KiSerializeTimerExpiration && PoSkipTickMode == 2 )
   {
     v9 = 2;
     goto LABEL_52;
@@ -80,13 +80,13 @@ char __fastcall KiGetNextTimerExpirationDueTime(
     TimerDueTime = -1LL;
     while ( v17 != &ExpWakeTimerList )
     {
-      a1 = (unsigned __int64)(v17 - 33);
+      a1 = (struct _KPRCB *)(v17 - 33);
       v17 = (__int64 *)*v17;
-      if ( (*(_BYTE *)(a1 + 304) & 4) != 0 )
+      if ( (a1->ProcessorState.SpecialRegisters.KernelDr2 & 4) != 0 )
       {
-        if ( *(_QWORD *)(a1 + 256) )
+        if ( a1->ProcessorState.SpecialRegisters.Cr0 )
         {
-          TimerDueTime = KeQueryTimerDueTime(a1);
+          TimerDueTime = KeQueryTimerDueTime((__int64)a1);
         }
         if ( TimerDueTime && TimerDueTime < v10 )
         {
@@ -100,7 +100,7 @@ char __fastcall KiGetNextTimerExpirationDueTime(
   else
   {
     v9 = 4;
-    NextTimerDueTime = KiFindNextTimerDueTime(a1, a3, a2, &v27);
+    NextTimerDueTime = KiFindNextTimerDueTime((__int64)a1, a3, a2, &v27);
     v10 = v27;
     v11 = NextTimerDueTime;
   }
@@ -119,28 +119,28 @@ LABEL_23:
         }
       }
     }
-    else if ( (unsigned int)KeCheckProcessorAffinityEx(KiGroupSchedulingOverQuotaMask, *(_DWORD *)(v15 + 36)) )
+    else if ( (unsigned int)KeCheckProcessorAffinityEx(KiGroupSchedulingOverQuotaMask, v15->Number) )
     {
       goto LABEL_23;
     }
   }
-  if ( *(_BYTE *)(v15 + 33) )
+  if ( v15->ClockOwner )
   {
-    KiGetNextTimer2ExpirationDueTime(v13, a6, &v28, &v29, &v30);
+    KiGetNextTimer2ExpirationDueTime(v13, a6, &v28, (unsigned __int64 *)&v29, &v30);
     if ( v28 < v11 )
     {
       v11 = v28;
       v9 = 6;
     }
     a1 = v29;
-    if ( v29 < v10 )
+    if ( (unsigned __int64)v29 < v10 )
     {
-      v10 = v29;
-      v27 = v29;
+      v10 = (unsigned __int64)v29;
+      v27 = (unsigned __int64)v29;
       if ( v30 )
       {
         v12 = 7;
-        KiGetPastDueIRTimerInfo(v29, a6, &v25, v26);
+        KiGetPastDueIRTimerInfo((unsigned __int64)v29, a6, &v25, v26);
       }
       else
       {
@@ -151,7 +151,7 @@ LABEL_23:
   if ( !KiGlobalTimerResolutionRequests )
   {
     v10 = v27;
-    a1 = (unsigned int)KeNonHrTimeIncrement;
+    a1 = (struct _KPRCB *)(unsigned int)KeNonHrTimeIncrement;
     v19 = (unsigned int)KeNonHrTimeIncrement
         - (unsigned __int64)(unsigned int)(KeMinimumIncrement - 1)
         + KiLastNonHrTimerExpiration;
@@ -160,20 +160,20 @@ LABEL_23:
       v10 = (unsigned int)KePseudoHrTimeIncrement + a3;
       if ( v10 < v19 )
       {
-        v20 = (unsigned int)KePseudoHrTimeIncrement + a3;
+        v20 = (struct _KPRCB *)((unsigned int)KePseudoHrTimeIncrement + a3);
         v21 = v20;
         do
         {
-          a1 = (unsigned int)KePseudoHrTimeIncrement + v21;
+          a1 = (struct _KPRCB *)((char *)v21 + (unsigned int)KePseudoHrTimeIncrement);
           v21 = a1;
-          if ( (unsigned int)KePseudoHrTimeIncrement + v20 > v27 + (unsigned int)KeNonHrTimeIncrement )
+          if ( (unsigned __int64)v20 + (unsigned int)KePseudoHrTimeIncrement > v27 + (unsigned int)KeNonHrTimeIncrement )
           {
             break;
           }
-          v10 = a1;
+          v10 = (unsigned __int64)a1;
           v20 = a1;
         }
-        while ( a1 < v19 );
+        while ( (unsigned __int64)a1 < v19 );
       }
     }
   }
@@ -190,17 +190,17 @@ LABEL_23:
       {
         if ( a3 < v11 )
         {
-          a1 = (unsigned int)(10000 * KiDebugPollInterval);
-          if ( v11 - a3 > a1 )
+          a1 = (struct _KPRCB *)(unsigned int)(10000 * KiDebugPollInterval);
+          if ( v11 - a3 > (unsigned __int64)a1 )
           {
-            v11 = a1 + a3;
+            v11 = (unsigned __int64)a1 + a3;
             v9 = 8;
           }
         }
       }
     }
   }
-  if ( *(_BYTE *)(v15 + 33) )
+  if ( v15->ClockOwner )
   {
     LOBYTE(a1) = a5;
     v22 = guard_dispatch_icall_no_overrides(a1);

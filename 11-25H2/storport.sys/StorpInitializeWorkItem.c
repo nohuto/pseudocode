@@ -8,7 +8,7 @@
  *     WPP_SF_qq
  */
 
-__int64 __fastcall StorpInitializeWorkItem(__int64 a1, _QWORD *a2)
+__int64 __fastcall StorpInitializeWorkItem(__int64 a1, _MDL *a2)
 {
   unsigned int v2; // ebx
   void ***v5; // rax
@@ -16,7 +16,7 @@ __int64 __fastcall StorpInitializeWorkItem(__int64 a1, _QWORD *a2)
   void **v7; // rbp
   void **v8; // r9
   int v9; // ecx
-  _QWORD *Pool; // rsi
+  _MDL *Pool; // rsi
   _DEVICE_OBJECT *v11; // rcx
   PIO_WORKITEM WorkItem; // rax
   volatile signed __int32 *v13; // rdx
@@ -49,7 +49,7 @@ __int64 __fastcall StorpInitializeWorkItem(__int64 a1, _QWORD *a2)
           {
             v7 = *v5;
 LABEL_9:
-            Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x20uLL, 0x49576152u, v8[1]);
+            Pool = (_MDL *)RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x20uLL, 0x49576152u, v8[1]);
             if ( Pool )
             {
               if ( v6 )
@@ -61,7 +61,7 @@ LABEL_9:
                 v11 = (_DEVICE_OBJECT *)v7[1];
               }
               WorkItem = IoAllocateWorkItem(v11);
-              *Pool = WorkItem;
+              Pool->Next = (_MDL *)WorkItem;
               if ( WorkItem )
               {
                 v13 = (volatile signed __int32 *)(v6 + 611);
@@ -70,7 +70,7 @@ LABEL_9:
                   v13 = (volatile signed __int32 *)(v7 + 135);
                 }
                 _InterlockedIncrement(v13);
-                *a2 = Pool;
+                a2->Next = Pool;
                 return v2;
               }
               ExFreePoolWithTag(Pool, 'IWaR');

@@ -20,7 +20,7 @@ LONG __fastcall PopBsdFlush(char a1)
   if ( !PopBsdFlushInactiveEvent.Header.SignalState
     || KeWaitForSingleObject(&PopBsdFlushInactiveEvent, Executive, 0, 0, &Timeout) < 0 )
   {
-    PopReleaseRwLock(&PopBsdUpdateLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
     KeWaitForSingleObject(&PopBsdFlushInactiveEvent, Executive, 0, 0, 0LL);
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopBsdUpdateLock);
   }

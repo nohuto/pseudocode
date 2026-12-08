@@ -10,7 +10,7 @@
  *     RtlCreateHeap
  */
 
-HANDLE __fastcall LdrpInitializeProcessHeap(__int64 a1, __int64 a2, __int64 a3)
+HANDLE __fastcall LdrpInitializeProcessHeap(__int64 a1, PIMAGE_NT_HEADERS a2, PRTL_USER_PROCESS_PARAMETERS a3)
 {
   ULONG v6; // ebx
   int v7; // eax
@@ -19,10 +19,10 @@ HANDLE __fastcall LdrpInitializeProcessHeap(__int64 a1, __int64 a2, __int64 a3)
   __int64 v10; // rax
   __int64 v11; // rax
   __int64 v12; // rax
-  SIZE_T v13; // r8
-  SIZE_T v14; // r9
+  SIZE_T SizeOfHeapReserve; // r8
+  SIZE_T SizeOfHeapCommit; // r9
   int *Parameters; // rcx
-  int v17; // edi
+  unsigned int v17; // edi
   HANDLE PartitionHandle; // [rsp+30h] [rbp-D0h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+38h] [rbp-C8h] BYREF
   _DWORD v20[6]; // [rsp+70h] [rbp-90h] BYREF
@@ -92,16 +92,16 @@ LABEL_7:
     v27 = v12;
   }
 LABEL_22:
-  v13 = 0LL;
-  v14 = 0LL;
+  SizeOfHeapReserve = 0LL;
+  SizeOfHeapCommit = 0LL;
   if ( a2 )
   {
-    v13 = *(_QWORD *)(a2 + 112);
-    v14 = *(_QWORD *)(a2 + 120);
+    SizeOfHeapReserve = a2->OptionalHeader.SizeOfHeapReserve;
+    SizeOfHeapCommit = a2->OptionalHeader.SizeOfHeapCommit;
   }
   Parameters = &v22;
   if ( qword_180187418
-    || (LdrpHeapPartitionName = *(_OWORD *)(a3 + 1056), _mm_srli_si128(LdrpHeapPartitionName, 8).m128i_u64[0]) )
+    || (LdrpHeapPartitionName = a3->HeapPartitionName, _mm_srli_si128(LdrpHeapPartitionName, 8).m128i_u64[0]) )
   {
     ObjectAttributes.RootDirectory = 0LL;
     ObjectAttributes.Attributes = 0;
@@ -118,9 +118,9 @@ LABEL_22:
         "Cannot open partition.");
       return 0LL;
     }
-    if ( *(_DWORD *)(a3 + 1088) )
+    if ( a3->HeapMemoryTypeMask )
     {
-      v17 = *(_DWORD *)(a3 + 1088) & 0x1C;
+      v17 = a3->HeapMemoryTypeMask & 0x1C;
       if ( !v17 )
       {
         LdrpLogInternal(
@@ -140,20 +140,20 @@ LABEL_22:
     memset_thunk_772440563353939046(v20, 0, 0x50uLL);
     Parameters = v20;
     v20[4] = -1;
-    v13 = 0LL;
+    SizeOfHeapReserve = 0LL;
     v21 = PartitionHandle;
-    v14 = 0LL;
+    SizeOfHeapCommit = 0LL;
     v20[0] = 5242883;
     v20[3] = v17;
   }
-  if ( UseWOW64 || *(_WORD *)(a2 + 24) == 267 )
+  if ( UseWOW64 || a2->OptionalHeader.Magic == 267 )
   {
-    v13 = 0LL;
-    v14 = 0LL;
+    SizeOfHeapReserve = 0LL;
+    SizeOfHeapCommit = 0LL;
   }
-  else if ( *(_WORD *)(a2 + 72) <= 3u && *(_WORD *)(a2 + 74) < 0x33u )
+  else if ( a2->OptionalHeader.MajorSubsystemVersion <= 3u && a2->OptionalHeader.MinorSubsystemVersion < 0x33u )
   {
     v6 |= 0x10000u;
   }
-  return RtlCreateHeap(v6, 0LL, v13, v14, 0LL, Parameters);
+  return RtlCreateHeap(v6, 0LL, SizeOfHeapReserve, SizeOfHeapCommit, 0LL, Parameters);
 }

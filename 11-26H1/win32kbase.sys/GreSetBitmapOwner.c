@@ -23,7 +23,7 @@ __int64 __fastcall GreSetBitmapOwner(HSURF a1, __int64 a2)
   __int64 v12; // [rsp+20h] [rbp-30h] BYREF
   __int64 *v13; // [rsp+28h] [rbp-28h]
   __int64 *v14; // [rsp+30h] [rbp-20h]
-  __int64 (__fastcall *v15)(); // [rsp+38h] [rbp-18h]
+  void (__fastcall *v15)(__int64); // [rsp+38h] [rbp-18h]
   int *v16; // [rsp+40h] [rbp-10h]
 
   v2 = a2;

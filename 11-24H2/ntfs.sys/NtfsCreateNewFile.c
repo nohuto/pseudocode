@@ -90,7 +90,7 @@ __int64 __fastcall NtfsCreateNewFile(
         LONGLONG a10,
         struct _KTHREAD *a11)
 {
-  __int64 v13; // rdi
+  LONGLONG v13; // rdi
   __int64 v14; // r12
   __int64 result; // rax
   int v16; // eax
@@ -157,7 +157,7 @@ __int64 __fastcall NtfsCreateNewFile(
   signed int v77; // ebx
   __int64 v78; // rcx
   __int16 v79; // ax
-  unsigned __int16 v80; // ax
+  __int64 v80; // rax
   int v81; // eax
   __int64 v82; // rcx
   int v83; // r11d
@@ -518,7 +518,7 @@ LABEL_37:
     if ( ((*(_DWORD *)(v31 + 4) & 0x100) != 0 && a3 != *(_QWORD *)(v14 + 32) || ((a8 - 128) & 0xFFFFFFDF) != 0)
       && (*(int *)(v31 + 176) >= 0
        || _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(v31 + 320) + 132LL), 4, 4)
-       || (int)TxfConvertMungedNameToTxfFileId(0LL, (__int64)Name, 0LL) < 0) )
+       || (int)TxfConvertMungedNameToTxfFileId(0LL, Name, 0LL) < 0) )
     {
       if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
         && (Microsoft_Windows_NtfsLog_d96b2cd0aac43352b4764fab0b846be5EnableBits & 0x20) != 0 )
@@ -584,7 +584,7 @@ LABEL_37:
       v38 = 0;
       v219 = 0;
     }
-    NtfsAccessCheck(a1, v13, *(__int64 **)(a3 + 184), 0LL, (__int64)Irp, v38, 1, 1, 0);
+    NtfsAccessCheck(a1, v13, *(__int64 **)(a3 + 184), 0LL, Irp, v38, 1, 1, 0);
     v41 = v37[4] | v37[5];
     v37[5] = v41;
     if ( (v41 & 0x2000000) != 0 )
@@ -1447,18 +1447,7 @@ LABEL_243:
           {
             v117 = *v198 - Name->Length;
           }
-          v116 = NtfsOpenNewAttr(
-                   a1,
-                   (__int64)Irp,
-                   (__int64)Lcb,
-                   v65,
-                   v117,
-                   v230,
-                   a8,
-                   1,
-                   v112,
-                   (unsigned __int8 *)&v187,
-                   v13);
+          v116 = NtfsOpenNewAttr(a1, Irp, (__int64)Lcb, v65, v117, v230, a8, 1, v112, (unsigned __int8 *)&v187, v13);
         }
         OwnerSecurityDescriptor = v116;
         v36 = v116;
@@ -1500,7 +1489,7 @@ LABEL_243:
         }
         if ( *(int *)(*(_QWORD *)(a3 + 184) + 176LL) < 0 )
         {
-          v122 = TxfConvertMungedNameToTxfFileId(0LL, (__int64)Name, 0LL);
+          v122 = TxfConvertMungedNameToTxfFileId(0LL, Name, 0LL);
           v118 = 0;
           if ( v122 < 0 )
           {
@@ -1629,7 +1618,7 @@ LABEL_292:
         NtfsAssignSecurity(
           (_LIST_ENTRY *)a1,
           *(_QWORD *)(a3 + 184),
-          (__int64)Irp,
+          Irp,
           *(__int64 *)v193,
           (LARGE_INTEGER *)v212,
           Bcb,
@@ -1736,7 +1725,7 @@ LABEL_292:
           *(_QWORD *)(v13 + 96) = v65;
           NtfsEncryptionCreateCallback(
             a1,
-            (__int64)Irp,
+            Irp,
             *(_QWORD *)(v13 + 104),
             *(_QWORD *)(v13 + 112),
             *(_QWORD *)(a3 + 184),

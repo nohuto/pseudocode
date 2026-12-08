@@ -90,7 +90,7 @@ LABEL_12:
     {
       KeBugCheckEx(0x1Au, 0x5231uLL, v16, BugCheckParameter3, BugCheckParameter4);
     }
-    RtlAvlRemoveNode(qword_140E2CBF8, v16);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)qword_140E2CBF8, v16);
     goto LABEL_31;
   }
   v13 = (_QWORD *)qword_140E2CBF8[0];

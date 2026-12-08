@@ -85,8 +85,8 @@ __int64 __fastcall PpmParkApplyForcedMask(__int64 a1, __int64 *a2)
     }
     if ( (unsigned __int16)v6 < *(_WORD *)(v12 + 48) && *(_QWORD *)(v12 + 48 + 8 * v6 + 8) )
     {
-      KeAndAffinityEx2((struct _KAFFINITY_EX *)(v12 + 48), &v16, v12 + 312);
-      KeAndAffinityEx2((struct _KAFFINITY_EX *)(v12 + 48), &v17, v12 + 840);
+      KeAndAffinityEx2((struct _KAFFINITY_EX *)(v12 + 48), &v16, (struct _KAFFINITY_EX *)(v12 + 312));
+      KeAndAffinityEx2((struct _KAFFINITY_EX *)(v12 + 48), &v17, (struct _KAFFINITY_EX *)(v12 + 840));
 LABEL_19:
       v10 = 1;
       *(_BYTE *)(v12 + 1184) |= 1u;

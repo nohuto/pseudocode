@@ -36,7 +36,7 @@ __int64 PopDiagInitialize()
   __int64 *v14; // [rsp+A0h] [rbp+17h]
   __int64 v15; // [rsp+A8h] [rbp+1Fh]
 
-  if ( EtwRegister(&POP_ETW_PROVIDER, PopDiagTraceControlCallback, &PopDiagHandle, &PopDiagHandle) >= 0 )
+  if ( EtwRegister(&POP_ETW_PROVIDER, (PETWENABLECALLBACK)PopDiagTraceControlCallback, &PopDiagHandle, &PopDiagHandle) >= 0 )
   {
     PopDiagHandleRegistered = 1;
     EtwSetInformation(

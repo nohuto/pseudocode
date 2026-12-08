@@ -87,7 +87,7 @@ __int64 __fastcall GreSetDIBitsToDeviceInternalImpl(
   unsigned int v39; // eax
   unsigned int v40; // ecx
   unsigned int v41; // edi
-  int v42; // r8d
+  unsigned int v42; // r8d
   unsigned int v43; // r15d
   unsigned int v44; // ebx
   unsigned __int64 v45; // rdx
@@ -258,9 +258,9 @@ __int64 __fastcall GreSetDIBitsToDeviceInternalImpl(
   int v212; // [rsp+A0h] [rbp-60h]
   int v213; // [rsp+A4h] [rbp-5Ch]
   int v214; // [rsp+A8h] [rbp-58h]
-  int v215; // [rsp+ACh] [rbp-54h]
-  int v216; // [rsp+B0h] [rbp-50h]
-  LONG v217; // [rsp+C0h] [rbp-40h]
+  unsigned int v215; // [rsp+ACh] [rbp-54h]
+  unsigned int v216; // [rsp+B0h] [rbp-50h]
+  int v217; // [rsp+C0h] [rbp-40h]
   __int64 v218; // [rsp+D0h] [rbp-30h] BYREF
   __int64 v219; // [rsp+D8h] [rbp-28h]
   __int64 v220; // [rsp+E0h] [rbp-20h]

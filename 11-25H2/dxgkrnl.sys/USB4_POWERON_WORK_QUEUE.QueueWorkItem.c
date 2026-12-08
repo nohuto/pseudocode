@@ -28,18 +28,18 @@ __int64 __fastcall USB4_POWERON_WORK_QUEUE::QueueWorkItem(
         unsigned int *Src,
         struct _DXGK_DISPLAY_SCENARIO_CONTEXT *a6)
 {
-  _QWORD *v8; // rax
-  _QWORD *v9; // rbx
+  USB4_POWERON_WORK_QUEUE **v8; // rax
+  USB4_POWERON_WORK_QUEUE **v9; // rbx
   SIZE_T v10; // rax
-  PVOID v11; // rax
-  void *v12; // rcx
-  void *v13; // rcx
+  USB4_POWERON_WORK_QUEUE *v11; // rax
+  USB4_POWERON_WORK_QUEUE *v12; // rcx
+  USB4_POWERON_WORK_QUEUE *v13; // rcx
   __int64 v14; // rax
   const wchar_t *v15; // r9
   unsigned int v16; // edi
   SIZE_T v17; // rax
-  PVOID v18; // rax
-  void *v19; // rcx
+  USB4_POWERON_WORK_QUEUE *v18; // rax
+  USB4_POWERON_WORK_QUEUE *v19; // rcx
   _IO_WORKITEM *WorkItem; // rsi
   unsigned int v21; // ebx
   int v23; // [rsp+58h] [rbp-39h] BYREF
@@ -81,7 +81,7 @@ LABEL_35:
     WdLogGlobalForLineNumber = 200;
     goto LABEL_35;
   }
-  v8 = operator new(0x38uLL, 0x4D677844u, POOL_FLAG_PAGED);
+  v8 = (USB4_POWERON_WORK_QUEUE **)operator new(0x38uLL, 0x4D677844u, POOL_FLAG_PAGED);
   v9 = v8;
   if ( !v8 )
   {
@@ -112,8 +112,8 @@ LABEL_36:
     {
       v17 = -1LL;
     }
-    v18 = operator new[](v17, 0x4D677844u, POOL_FLAG_PAGED);
-    v19 = (void *)v9[5];
+    v18 = (USB4_POWERON_WORK_QUEUE *)operator new[](v17, 0x4D677844u, POOL_FLAG_PAGED);
+    v19 = v9[5];
     v9[5] = v18;
     if ( v19 )
     {
@@ -127,7 +127,7 @@ LABEL_36:
     }
 LABEL_21:
     *v9 = this;
-    v9[3] = *(_QWORD *)((char *)v29 + 412);
+    v9[3] = *(USB4_POWERON_WORK_QUEUE **)((char *)v29 + 412);
     *((_DWORD *)v9 + 8) = v30;
     if ( (unsigned int)Feature_DisableRecalcOverMonitorSleep2__private_IsEnabledDeviceUsageNoInline() )
     {
@@ -136,7 +136,7 @@ LABEL_21:
     }
     else
     {
-      memmove((void *)v9[5], Src, 4LL * v30);
+      memmove(v9[5], Src, 4LL * v30);
     }
     CDisplayScenarioContextCarrier::operator=((CDisplayScenarioContextCarrier *)(v9 + 1), (__int64)a6);
     WorkItem = IoAllocateWorkItem(*((PDEVICE_OBJECT *)v29 + 27));
@@ -146,7 +146,11 @@ LABEL_21:
       ++*(_DWORD *)this;
       KeClearEvent((PRKEVENT)((char *)this + 56));
       MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)v24);
-      IoQueueWorkItemEx(WorkItem, USB4_POWERON_WORK_QUEUE::_HandlePowerOn, DelayedWorkQueue, v9);
+      IoQueueWorkItemEx(
+        WorkItem,
+        (PIO_WORKITEM_ROUTINE_EX)USB4_POWERON_WORK_QUEUE::_HandlePowerOn,
+        DelayedWorkQueue,
+        v9);
       v21 = v23;
       DXGKCALLONEXIT__lambda_530414ae578fda0524dac7b39ec16cce____::_2_::DXGKCALLONEXIT::_DXGKCALLONEXIT((__int64)v28);
       return v21;
@@ -165,14 +169,14 @@ LABEL_21:
   {
     v10 = -1LL;
   }
-  v11 = operator new[](v10, 0x4D677844u, POOL_FLAG_PAGED);
-  v12 = (void *)v9[5];
+  v11 = (USB4_POWERON_WORK_QUEUE *)operator new[](v10, 0x4D677844u, POOL_FLAG_PAGED);
+  v12 = v9[5];
   v9[5] = v11;
   if ( v12 )
   {
     DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v12);
   }
-  v13 = (void *)v9[5];
+  v13 = v9[5];
   if ( v13 )
   {
     memmove(v13, Src, 4LL * v30);

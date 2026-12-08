@@ -20,7 +20,7 @@ __int64 __fastcall CSharedStreamGroupProxy::UpdatePMPOnStreamGroup(
         unsigned __int64 this,
         const struct CProcessingModeParameters *a2)
 {
-  char *v2; // rsi
+  __int64 v2; // rsi
   _DWORD *v6; // rcx
   __int64 v7; // r8
   __int64 v8; // r9
@@ -35,7 +35,7 @@ __int64 __fastcall CSharedStreamGroupProxy::UpdatePMPOnStreamGroup(
   wchar_t *v17; // [rsp+80h] [rbp+40h] BYREF
   unsigned __int64 *v18; // [rsp+88h] [rbp+48h] BYREF
 
-  v2 = (char *)(this + 288);
+  v2 = this + 288;
   if ( *(_QWORD *)(this + 296) == *(_QWORD *)(this + 288) )
   {
     v6 = (_DWORD *)*((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
@@ -59,7 +59,7 @@ __int64 __fastcall CSharedStreamGroupProxy::UpdatePMPOnStreamGroup(
     v13 = v10;
     if ( v10 >= 0 )
     {
-      CProcessingModeParameters::operator=((__int64)v2, (char **)a2, v11, v12);
+      CProcessingModeParameters::operator=(v2, (char **)a2, v11, v12);
       if ( (_DWORD)v16 != 1 )
       {
         Microsoft::WRL::ComPtr<IStreamGroupProxy>::ComPtr<IStreamGroupProxy>((__int64 *)&v17, (__int64)v9);

@@ -99,7 +99,7 @@ __int64 __fastcall VirtualDesktopGestureContext::Commit(
   int v78; // [rsp+90h] [rbp-19h] BYREF
   int v79; // [rsp+94h] [rbp-15h] BYREF
   int v80; // [rsp+98h] [rbp-11h] BYREF
-  __int64 v81[2]; // [rsp+A0h] [rbp-9h] BYREF
+  _EVENT_DATA_DESCRIPTOR v81; // [rsp+A0h] [rbp-9h] BYREF
   __int128 v82; // [rsp+B0h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
 
@@ -472,7 +472,7 @@ LABEL_15:
 LABEL_79:
   *(_QWORD *)&v77 = *((_QWORD *)this + 1);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v77);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v81, (__int64 *)&v77, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v81, (__int64 *)&v77, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v77);
   v62 = (VirtualDesktopGestureWindow **)*((_QWORD *)this + 10);
   v63 = &v62[*((_QWORD *)this + 11)];
@@ -493,6 +493,6 @@ LABEL_79:
   }
   v65 = 0;
 LABEL_91:
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v81);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v81);
   return v65;
 }

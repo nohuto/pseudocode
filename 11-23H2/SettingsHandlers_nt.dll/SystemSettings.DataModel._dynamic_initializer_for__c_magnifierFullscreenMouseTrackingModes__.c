@@ -11,7 +11,7 @@
 int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierFullscreenMouseTrackingModes__()
 {
   std::wstring::wstring(
-    (__int64)&unk_180384B80,
+    (__int64)byte_180384B80,
     L"SystemSettings_Accessibility_Magnifier_FullScreenTrackingMode_EdgeScrolling");
   dword_180384BA0 = 0;
   byte_180384BA4 = 1;
@@ -20,5 +20,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierFullscreenMo
     L"SystemSettings_Accessibility_Magnifier_FullScreenTrackingMode_Centered");
   dword_180384BC8 = 1;
   byte_180384BCC = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierFullscreenMouseTrackingModes__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierFullscreenMouseTrackingModes__);
 }

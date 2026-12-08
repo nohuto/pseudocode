@@ -26,7 +26,7 @@ GamingPosturePositioner *__fastcall GamingPosturePositioner::GamingPosturePositi
 {
   __int64 *v2; // r14
   wil::ActivityThreadWatcher *v3; // rax
-  GamingFallbackWindow *v4; // rbx
+  IUnknownVtbl *v4; // rbx
   volatile int *v5; // rdx
   __int64 v6; // rcx
   int v7; // eax
@@ -37,7 +37,7 @@ GamingPosturePositioner *__fastcall GamingPosturePositioner::GamingPosturePositi
   char v13; // [rsp+70h] [rbp-29h]
   _BYTE v14[112]; // [rsp+80h] [rbp-19h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+5Fh]
-  GamingFallbackWindow *v16; // [rsp+108h] [rbp+6Fh] BYREF
+  struct IUnknown v16; // [rsp+108h] [rbp+6Fh] BYREF
 
   winrt::implements<GamingPosturePositioner,winrt::immersive_shell_component,IGamingPosturePositioner,IBasicPositioner,IShellPositionerViewHandoff,IImmersiveMonitorNotification,IPositionerApplicationClosePolicy,IApplicationViewChangeListener,IInternalFullScreenHandler,IWindowManagementShowMoveSizeEvents,IWindowManagementWindowGroupingEvents,winrt::non_agile>::implements<GamingPosturePositioner,winrt::immersive_shell_component,IGamingPosturePositioner,IBasicPositioner,IShellPositionerViewHandoff,IImmersiveMonitorNotification,IPositionerApplicationClosePolicy,IApplicationViewChangeListener,IInternalFullScreenHandler,IWindowManagementShowMoveSizeEvents,IWindowManagementWindowGroupingEvents,winrt::non_agile>(this);
   *(_QWORD *)this = &winrt::impl::heap_implements<wil::details::module_count_wrapper<GamingPosturePositioner>>::`vftable'{for `winrt::impl::producer_convert<GamingPosturePositioner,IGamingPosturePositioner,void>'};
@@ -113,14 +113,14 @@ GamingPosturePositioner *__fastcall GamingPosturePositioner::GamingPosturePositi
   winrt::immersive_shell_component::register_service_information<_GUID const>(
     (__int64)this + 72,
     (__int128 *)&GUID_e0e78cc4_82f7_4d70_bd5c_217e39804a26);
-  v4 = (GamingFallbackWindow *)operator new(40LL);
-  v16 = v4;
-  GamingFallbackWindow::GamingFallbackWindow(v4, this);
-  *(_QWORD *)v4 = &winrt::impl::heap_implements<GamingFallbackWindow>::`vftable'{for `winrt::impl::producers_base<GamingFallbackWindow,std::tuple<IInspectable>>'};
-  *((_QWORD *)v4 + 1) = &winrt::impl::heap_implements<GamingFallbackWindow>::`vftable'{for `winrt::impl::root_implements<GamingFallbackWindow,IInspectable>'};
-  v16 = v4;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 113, (__int64 *)&v16);
-  if ( v16 )
+  v4 = (IUnknownVtbl *)operator new(40LL);
+  v16.lpVtbl = v4;
+  GamingFallbackWindow::GamingFallbackWindow((GamingFallbackWindow *)v4, this);
+  v4->QueryInterface = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))&winrt::impl::heap_implements<GamingFallbackWindow>::`vftable'{for `winrt::impl::producers_base<GamingFallbackWindow,std::tuple<IInspectable>>'};
+  v4->AddRef = (ULONG (__cdecl *)(IUnknown *))&winrt::impl::heap_implements<GamingFallbackWindow>::`vftable'{for `winrt::impl::root_implements<GamingFallbackWindow,IInspectable>'};
+  v16.lpVtbl = v4;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 113, &v16);
+  if ( v16.lpVtbl )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
   }

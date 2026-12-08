@@ -72,7 +72,7 @@ __int64 __fastcall MiTrimOrAgeWorkingSet(__int64 a1, __int64 a2, int a3)
   {
     MiEmptyWorkingSetInitiate(a1, 0, 0LL, -1LL);
   }
-  v7 = MiLockWorkingSetShared(a1);
+  v7 = MiLockWorkingSetShared((_KPROCESS *)a1);
   v29 = v7;
   v8 = v7;
   if ( (a3 & 0x300) != 0 )
@@ -176,7 +176,7 @@ LABEL_16:
     v30 = *(_DWORD *)(a1 + 184);
     BYTE1(v30) = BYTE1(v30) & 0xF9 | 4;
     *(_WORD *)(a1 + 184) = v30;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

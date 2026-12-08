@@ -24,15 +24,21 @@
  *     ObFastDereferenceObjectDeferDelete
  */
 
-__int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3, _KEVENT *a4, _DWORD *a5, int a6)
+__int64 __fastcall MmFlushSection(
+        __int64 *a1,
+        unsigned __int64 *a2,
+        __int64 a3,
+        _KEVENT *a4,
+        PIO_STATUS_BLOCK a5,
+        int a6)
 {
-  int v6; // r12d
+  unsigned int v6; // r12d
   unsigned int v7; // ebp
   unsigned __int64 *v10; // rsi
   __int64 *v11; // rax
   int v12; // edi
   PVOID Pool; // r14
-  __int64 v14; // rbx
+  PIO_STATUS_BLOCK v14; // rbx
   struct _KTHREAD *CurrentThread; // rsi
   __int64 v16; // r15
   char v17; // r13
@@ -41,10 +47,10 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
   int v20; // edi
   __int64 result; // rax
   unsigned __int64 v22; // rax
-  int v23; // r15d
+  __int64 v23; // r15
   struct _FILE_OBJECT *v24; // rsi
-  int v25; // r13d
-  int v26; // [rsp+28h] [rbp-A0h]
+  __int64 *v25; // r13
+  unsigned int v26; // [rsp+28h] [rbp-A0h]
   struct _KTHREAD *v27; // [rsp+40h] [rbp-88h]
   __int128 v28; // [rsp+48h] [rbp-80h] BYREF
   __int128 v29; // [rsp+58h] [rbp-70h]
@@ -72,14 +78,14 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
     if ( (a6 & 1) != 0 )
     {
       result = 3221225716LL;
-      *a5 = -1073741580;
+      a5->Status = STATUS_INVALID_PARAMETER_6;
       return result;
     }
     Pool = MiAllocatePool(64LL, 0x30uLL, 0x6C4F6D4Du);
     if ( !Pool )
     {
       result = 3221225626LL;
-      *a5 = -1073741670;
+      a5->Status = STATUS_INSUFFICIENT_RESOURCES;
       return result;
     }
     v11 = a1;
@@ -89,9 +95,9 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
   {
     Pool = 0LL;
   }
-  v14 = (__int64)a5;
-  *a5 = 0;
-  *(_QWORD *)(v14 + 8) = a3;
+  v14 = a5;
+  a5->Status = 0;
+  v14->Information = a3;
   if ( (unsigned int)MiComputeFlushRange(v11, v10, a3, 0, (__int64)&v28) )
   {
     if ( Pool )
@@ -113,7 +119,7 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
       v22 = MiReferenceControlAreaFileWithTag(v16, 0x63536D4Du);
       v23 = v30;
       v24 = (struct _FILE_OBJECT *)v22;
-      v25 = DWORD2(v29);
+      v25 = (__int64 *)*((_QWORD *)&v29 + 1);
       do
       {
         v20 = FsRtlAcquireFileForCcFlushEx(v24);
@@ -121,7 +127,7 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
         {
           break;
         }
-        v20 = MiFlushSectionInternal(DWORD2(v28), v29, v25, v23, (__int64)Pool, v6, v14);
+        v20 = MiFlushSectionInternal(*((struct _KTHREAD **)&v28 + 1), v29, v25, v23, (__int64)Pool, v6, v14);
         FsRtlReleaseFileForCcFlush(v24);
         if ( v20 != -1073741740 )
         {
@@ -143,15 +149,22 @@ __int64 __fastcall MmFlushSection(__int64 *a1, unsigned __int64 *a2, __int64 a3,
       v18 = v30;
       v26 = v6;
       v19 = *((_QWORD *)&v29 + 1);
-      v20 = MiFlushSectionInternal(DWORD2(v28), v29, DWORD2(v29), v30, (__int64)Pool, v26, v14);
+      v20 = MiFlushSectionInternal(
+              *((struct _KTHREAD **)&v28 + 1),
+              v29,
+              *((__int64 **)&v29 + 1),
+              v30,
+              (__int64)Pool,
+              v26,
+              v14);
     }
-    if ( v20 < 0 || *(_QWORD *)(v14 + 8) )
+    if ( v20 < 0 || v14->Information )
     {
-      *(_QWORD *)(v14 + 8) += (unsigned int)(DWORD2(v30) << 12);
+      v14->Information += (unsigned int)(DWORD2(v30) << 12);
     }
     else
     {
-      *(_QWORD *)(v14 + 8) = a3;
+      v14->Information = a3;
     }
     BYTE4(CurrentThread[1].Queue) = v17;
     if ( Pool )

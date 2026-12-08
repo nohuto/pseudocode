@@ -112,7 +112,7 @@ __int64 __fastcall IPsecPacketStateCloneInbound(__int64 a1, __int64 a2)
   *((_OWORD *)v4 + 16) = 0LL;
   *((_QWORD *)v4 + 34) = 0LL;
   memset(v4 + 8, 0, 0xD8uLL);
-  v7 = IpSecSetSecurityContext(a2, (__int64)v6);
+  v7 = IpSecSetSecurityContext((NET_BUFFER_LIST *)a2, (__int64)v6);
   if ( v7 )
   {
 LABEL_22:

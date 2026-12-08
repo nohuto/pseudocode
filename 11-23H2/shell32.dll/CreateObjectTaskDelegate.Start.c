@@ -18,7 +18,7 @@ __int64 __fastcall CreateObjectTaskDelegate::Start(
         struct IUnknown *a2,
         unsigned __int16 *a3)
 {
-  __int64 *ppv; // rdi
+  IUnknown *ppv; // rdi
   HRESULT Instance; // eax
   unsigned int v8; // ebx
   __int64 v9; // rdx
@@ -31,19 +31,20 @@ __int64 __fastcall CreateObjectTaskDelegate::Start(
     (__int64)"TaskServerDelegateStart");
   v12[0] = (volatile signed __int32 *)&CoCreateInstanceAsSystemTelemetry::TaskServerDelegateStart::`vftable';
   CoCreateInstanceAsSystemTelemetry::TaskServerDelegateStart::StartActivity((CoCreateInstanceAsSystemTelemetry::TaskServerDelegateStart *)v12);
-  ppv = (__int64 *)((char *)this + 16);
+  ppv = (IUnknown *)((char *)this + 16);
   wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset(ppv);
   Instance = CoCreateInstance(
                &CLSID_CreateObjectTaskServer,
                0LL,
                4u,
                &GUID_839d7762_5121_4009_9234_4f0d19394f04,
-               (LPVOID *)ppv);
+               (LPVOID *)&ppv->lpVtbl);
   v8 = Instance;
   if ( Instance >= 0 )
   {
-    Instance = (*(__int64 (__fastcall **)(__int64, struct IUnknown *, unsigned __int16 *))(*(_QWORD *)*ppv + 24LL))(
-                 *ppv,
+    Instance = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, struct IUnknown *, unsigned __int16 *))ppv->lpVtbl->QueryInterface
+                + 3))(
+                 ppv->lpVtbl,
                  a2,
                  a3);
     v8 = Instance;

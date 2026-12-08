@@ -23,7 +23,7 @@ void __fastcall RaidAdapterDeferredRoutine(__int64 a1, LARGE_INTEGER *a2, char a
 {
   __int64 v3; // rbx
   LARGE_INTEGER *v5; // rdi
-  int LowPart; // ecx
+  signed int LowPart; // ecx
   int v7; // ecx
   int v8; // ecx
   int v9; // ecx

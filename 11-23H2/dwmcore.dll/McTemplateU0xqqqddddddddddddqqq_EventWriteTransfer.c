@@ -113,7 +113,7 @@ ULONG __fastcall McTemplateU0xqqqddddddddddddqqq_EventWriteTransfer(
   v58 = 4LL;
   v60 = 4LL;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_OVERLAY_PRESENT,
            a3,
            0x14u,

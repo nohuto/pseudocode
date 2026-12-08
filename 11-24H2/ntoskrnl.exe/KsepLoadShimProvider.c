@@ -28,11 +28,7 @@ __int64 __fastcall KsepLoadShimProvider(__int64 a1)
   {
     return 3221225473LL;
   }
-  v3 = KsepStringConcatenate(
-         (__int64)&DriverServiceName,
-         L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\",
-         v2,
-         0);
+  v3 = KsepStringConcatenate(&DriverServiceName, L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\", v2, 0);
   if ( v3 >= 0 )
   {
     v3 = ZwLoadDriver(&DriverServiceName);
@@ -41,6 +37,6 @@ __int64 __fastcall KsepLoadShimProvider(__int64 a1)
       v3 = 0;
     }
   }
-  KsepStringFree((__int64)&DriverServiceName);
+  KsepStringFree(&DriverServiceName);
   return (unsigned int)v3;
 }

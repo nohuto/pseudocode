@@ -223,10 +223,10 @@ __int64 __fastcall MiStoreWriteModifiedPages(__int64 a1, int a2)
     if ( v133 )
     {
       CurrentThread = KeGetCurrentThread();
-      KeSetUserAffinityThread((__int64)CurrentThread, (struct _KAFFINITY_EX *)(v6 + 1432));
+      KeSetUserAffinityThread(CurrentThread, (struct _KAFFINITY_EX *)(v6 + 1432));
       memset_0((void *)(v6 + 1440), 0, 8LL * (unsigned __int16)*v104);
       *v104 = 1;
-      KeSetUserAffinityThread((__int64)CurrentThread, (struct _KAFFINITY_EX *)(v6 + 1432));
+      KeSetUserAffinityThread(CurrentThread, (struct _KAFFINITY_EX *)(v6 + 1432));
     }
     v9 = (int *)v113;
   }

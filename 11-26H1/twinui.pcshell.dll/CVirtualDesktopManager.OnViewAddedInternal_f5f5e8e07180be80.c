@@ -17,7 +17,7 @@ __int64 __fastcall CVirtualDesktopManager::OnViewAddedInternal(
   CVirtualDesktopManager *v3; // rbx
   unsigned int v4; // ebx
   __int64 v6; // rdx
-  _QWORD *v7[5]; // [rsp+20h] [rbp-28h] BYREF
+  HSTRING_HEADER v7; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   struct IApplicationView *v9; // [rsp+58h] [rbp+10h] BYREF
   struct IVirtualDesktop *v10; // [rsp+60h] [rbp+18h] BYREF
@@ -40,11 +40,11 @@ LABEL_6:
     return v4;
   }
   _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-    v7,
+    &v7,
     (__int64)v3,
     (__int64)&v9,
     (__int64)&v10);
-  v4 = CVirtualDesktopManager::_OnViewAdded__lambda_058dc74540245a9114b8bdb39be5b82d___(v3, v9, v7);
+  v4 = CVirtualDesktopManager::_OnViewAdded__lambda_058dc74540245a9114b8bdb39be5b82d___(v3, v9, &v7);
   if ( (v4 & 0x80000000) != 0 )
   {
     v6 = 1389LL;

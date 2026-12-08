@@ -20,9 +20,9 @@ __int64 __fastcall PiControlGetDeviceStack(__int64 a1, unsigned int a2, _WORD *a
   int v7; // ebx
   PVOID v8; // rsi
   _QWORD *DeviceAttachmentBaseRefWithTag; // rax
-  void *AttachedDeviceReferenceWithTag; // rax
+  struct _DEVICE_OBJECT *AttachedDeviceReferenceWithTag; // rax
   int v11; // r14d
-  void *v12; // rdi
+  struct _DEVICE_OBJECT *v12; // rdi
   PVOID *Pool2; // rax
   PVOID *v14; // rcx
   void *v15; // rcx
@@ -65,7 +65,9 @@ __int64 __fastcall PiControlGetDeviceStack(__int64 a1, unsigned int a2, _WORD *a
     v7 = -1073741808;
     goto LABEL_16;
   }
-  AttachedDeviceReferenceWithTag = IoGetAttachedDeviceReferenceWithTag(DeviceAttachmentBaseRefWithTag, 'CpnP');
+  AttachedDeviceReferenceWithTag = (struct _DEVICE_OBJECT *)IoGetAttachedDeviceReferenceWithTag(
+                                                              DeviceAttachmentBaseRefWithTag,
+                                                              'CpnP');
   v11 = 0;
   while ( 1 )
   {
@@ -92,7 +94,7 @@ LABEL_6:
     *Pool2 = &P;
     *v14 = Pool2;
     p_P = Pool2;
-    AttachedDeviceReferenceWithTag = IoGetLowerDeviceObjectWithTag((__int64)v12, 0x43706E50u);
+    AttachedDeviceReferenceWithTag = (struct _DEVICE_OBJECT *)IoGetLowerDeviceObjectWithTag(v12, 0x43706E50u);
   }
   v20 = a2;
   v21 = a3;

@@ -120,7 +120,7 @@ LABEL_15:
   }
   if ( v8 )
   {
-    PnpUnicodeStringToWstrFree(v8, (__int64)a2);
+    PnpUnicodeStringToWstrFree(v8, (UNICODE_STRING *)a2);
   }
   return v6;
 }

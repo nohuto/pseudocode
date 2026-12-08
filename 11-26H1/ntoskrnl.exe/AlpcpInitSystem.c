@@ -30,9 +30,9 @@ __int64 AlpcpInitSystem()
   int v9; // [rsp+6Ch] [rbp-94h]
   __int64 v10; // [rsp+74h] [rbp-8Ch]
   int v11; // [rsp+7Ch] [rbp-84h]
-  __int64 (__fastcall *v12)(int, int, int, int, __int64); // [rsp+88h] [rbp-78h]
-  __int64 (__fastcall *v13)(); // [rsp+90h] [rbp-70h]
-  __int64 (__fastcall *v14)(); // [rsp+98h] [rbp-68h]
+  __int64 (__fastcall *v12)(int, __int64, __int64, __int64, _DWORD *); // [rsp+88h] [rbp-78h]
+  void (__fastcall *v13)(__int64, __int64, __int64, struct _KLOCK_ENTRIES *); // [rsp+90h] [rbp-70h]
+  void (__fastcall *v14)(__int64, __int64, __int64, struct _KLOCK_ENTRIES *); // [rsp+98h] [rbp-68h]
   _BYTE SystemInformation[8]; // [rsp+D0h] [rbp-30h] BYREF
   int v16; // [rsp+D8h] [rbp-28h]
   int v17; // [rsp+E8h] [rbp-18h]
@@ -66,7 +66,7 @@ __int64 AlpcpInitSystem()
     {
       AlpcMessageTable = (ULONG_PTR)ExCreateHandleTable(0LL, 0);
       ExInitializePagedLookasideListInternal(
-        (unsigned __int64)&AlpcpLookasides,
+        &AlpcpLookasides,
         (PVOID (*)(POOL_TYPE, SIZE_T, ULONG))AlpcpAllocateMessageFunction,
         (void (__stdcall *)(PVOID))AlpcpFreeMessageFunction,
         0,
@@ -75,7 +75,7 @@ __int64 AlpcpInitSystem()
         32,
         0);
       ExInitializePagedLookasideListInternal(
-        (unsigned __int64)&unk_140E266C0,
+        &stru_140E266C0,
         (PVOID (*)(POOL_TYPE, SIZE_T, ULONG))AlpcpAllocateBuffer,
         (void (__stdcall *)(PVOID))PspUserApcKernelRoutine,
         0,
@@ -83,7 +83,7 @@ __int64 AlpcpInitSystem()
         1229155393,
         32,
         0);
-      ExInitializePagedLookasideListInternal((unsigned __int64)&stru_140E26740, 0LL, 0LL, 0, 128, 1632136257, 32, 0);
+      ExInitializePagedLookasideListInternal(&stru_140E26740, 0LL, 0LL, 0, 128, 1632136257, 32, 0);
       ExInitializeNPagedLookasideList(&AlpcpNPLookasides, 0LL, 0LL, 0x200u, 0x20uLL, 'eSlA', 0x20u);
       v2 = NtQuerySystemInformation(SystemBasicInformation, SystemInformation, 0x40u, 0LL);
       if ( v2 >= 0 )

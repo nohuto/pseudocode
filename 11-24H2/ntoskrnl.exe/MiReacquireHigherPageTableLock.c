@@ -24,7 +24,7 @@ __int64 __fastcall MiReacquireHigherPageTableLock(__int64 a1, unsigned __int64 a
   unsigned __int64 v7; // rbx
   __int64 result; // rax
   unsigned __int64 v9; // rcx
-  __int64 v10; // rsi
+  unsigned __int64 v10; // rsi
   int v11; // eax
   volatile signed __int32 *v12; // rcx
   struct _KPRCB *v13; // rdx
@@ -48,7 +48,7 @@ __int64 __fastcall MiReacquireHigherPageTableLock(__int64 a1, unsigned __int64 a
   signed __int64 v31; // rdx
   int *v32; // rbx
   int v33; // eax
-  __int64 (__fastcall *v34)(); // rax
+  __int64 (__fastcall *v34)(__int64); // rax
   __int64 v35; // rsi
   int v36; // esi
   unsigned int v37; // eax
@@ -133,7 +133,7 @@ LABEL_3:
         v12 = (volatile signed __int32 *)(v9 + 4 * v10);
         if ( (v11 & 0x3FFFFFFF) != 0 )
         {
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
           {
             _InterlockedAnd(v12, 0xBFFFFFFF);
             _InterlockedDecrement(v12);
@@ -149,7 +149,7 @@ LABEL_3:
           {
             KeBugCheckEx(0x10u, (ULONG_PTR)v12, 0x100uLL, 0LL, 0LL);
           }
-          if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+          if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
           {
             *v12 = 0;
           }
@@ -183,7 +183,7 @@ LABEL_3:
       v15 = 2LL;
     }
     v16 = (volatile signed __int64 **)&v13->SelfmapLockHandle[v15];
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
     {
       KiReleaseQueuedSpinLockInstrumented(v16, retaddr);
       goto LABEL_7;
@@ -296,7 +296,7 @@ LABEL_55:
     *(_QWORD *)(a1 + 72) = a2;
     *v32 = v33 ^ ((unsigned __int8)v33 ^ (unsigned __int8)(4 * a3)) & 0x1C;
   }
-  v34 = *(__int64 (__fastcall **)())(a1 + 176);
+  v34 = *(__int64 (__fastcall **)(__int64))(a1 + 176);
   *v32 |= 0x20u;
   if ( !v34 )
   {
@@ -305,7 +305,8 @@ LABEL_55:
   if ( v34 == MiAgeWorkingSetTail )
   {
     v35 = *(_QWORD *)(a1 + 184);
-    if ( (*(_DWORD *)v35 & 3) == 0 && *(__int64 (__fastcall **)())(a1 + 168) != MiSimpleAgePte )
+    if ( (*(_DWORD *)v35 & 3) == 0
+      && *(__int64 (__fastcall **)(__int64, unsigned __int64, int))(a1 + 168) != MiSimpleAgePte )
     {
       v25 = 0;
     }
@@ -324,7 +325,7 @@ LABEL_63:
     v36 = 0;
     goto LABEL_64;
   }
-  if ( (char *)v34 == (char *)MiDeleteVaTail )
+  if ( v34 == MiDeleteVaTail )
   {
     v36 = MiDeleteVaTail(a1);
   }

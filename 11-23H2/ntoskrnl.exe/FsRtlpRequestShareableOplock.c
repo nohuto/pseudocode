@@ -35,7 +35,7 @@
 __int64 __fastcall FsRtlpRequestShareableOplock(
         _QWORD **a1,
         __int64 a2,
-        __int64 a3,
+        PIRP a3,
         int a4,
         __int64 a5,
         char a6,
@@ -57,7 +57,7 @@ __int64 __fastcall FsRtlpRequestShareableOplock(
   __int64 v23; // rcx
   _QWORD *v24; // rax
   SECTION_OBJECT_POINTERS *v25; // rcx
-  __int64 v26; // rcx
+  struct _IRP *MasterIrp; // rcx
   __int64 v27; // r8
   int v28; // ecx
   int v29; // eax
@@ -66,7 +66,7 @@ __int64 __fastcall FsRtlpRequestShareableOplock(
   __int64 **j; // rbx
   __int64 **v33; // rbx
   _QWORD **v34; // r13
-  int v35; // eax
+  NTSTATUS v35; // eax
   _QWORD *v36; // rax
   _QWORD *v37; // rcx
   __int64 v38; // rdx
@@ -81,9 +81,9 @@ __int64 __fastcall FsRtlpRequestShareableOplock(
   __int64 **m; // rbx
   __int64 *v48; // rax
   struct _FILE_OBJECT **v49; // rdx
-  _QWORD *v50; // rax
-  _QWORD *v51; // rcx
-  __int64 v52; // rdx
+  struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *p_ListEntry; // rax
+  struct _LIST_ENTRY *v51; // rcx
+  struct _LIST_ENTRY *v52; // rdx
   char v54; // [rsp+44h] [rbp-164h]
   char v55; // [rsp+45h] [rbp-163h] BYREF
   PVOID P; // [rsp+48h] [rbp-160h] BYREF
@@ -160,9 +160,9 @@ LABEL_31:
             v12 = -1073741598;
             goto LABEL_150;
           }
-          v26 = *(_QWORD *)(a3 + 24);
-          *(_DWORD *)(v26 + 8) = 0;
-          *(_DWORD *)(v26 + 12) |= 4u;
+          MasterIrp = a3->AssociatedIrp.MasterIrp;
+          LODWORD(MasterIrp->MdlAddress) = 0;
+          HIDWORD(MasterIrp->MdlAddress) |= 4u;
           if ( (unsigned int)dword_140C03768 > 5 && tlgKeywordOn((__int64)&dword_140C03768, 0x400000000000LL) )
           {
             v64 = 1LL;
@@ -293,8 +293,8 @@ LABEL_44:
         {
           if ( a4 != 0x10000 )
           {
-            *(_DWORD *)(a3 + 48) = v35;
-            IofCompleteRequest((PIRP)a3, 1);
+            a3->IoStatus.Status = v35;
+            IofCompleteRequest(a3, 1);
           }
           goto LABEL_150;
         }
@@ -319,30 +319,30 @@ LABEL_44:
           (*v34)[5] = CurrentThread;
           ObfReferenceObjectWithTag((PVOID)(*v34)[5], 'tlfD');
           (*v34)[2] = a3;
-          *(_BYTE *)(*(_QWORD *)(a3 + 184) + 3LL) |= 1u;
+          a3->Tail.Overlay.CurrentStackLocation->Control |= 1u;
           v12 = 259;
-          *(_DWORD *)(a3 + 48) = 0;
-          *(_QWORD *)(a3 + 56) = Oplock;
+          a3->IoStatus.Status = 0;
+          a3->IoStatus.Information = (ULONG_PTR)Oplock;
           if ( a6 )
           {
             ObfReferenceObjectWithTag((PVOID)(*v34)[3], 'tlfD');
           }
-          *(_BYTE *)(a3 + 69) = KeAcquireQueuedSpinLock(7uLL);
-          if ( *(_BYTE *)(a3 + 68) )
+          a3->CancelIrql = KeAcquireQueuedSpinLock(7uLL);
+          if ( a3->Cancel )
           {
             v39 = a7;
             if ( a6 && a7 )
             {
-              FsRtlpCancelOplockRHIrp(a3, 1, 0);
+              FsRtlpCancelOplockRHIrp((__int64)a3, 1, 0);
             }
             else
             {
-              FsRtlpCancelOplockRHIrp(a3, 1, 1);
+              FsRtlpCancelOplockRHIrp((__int64)a3, 1, 1);
             }
             goto LABEL_100;
           }
-          _InterlockedExchange64((volatile __int64 *)(a3 + 104), (__int64)FsRtlpOplockRHIrpCancelRoutine);
-          KeReleaseQueuedSpinLock(7uLL, *(_BYTE *)(a3 + 69));
+          _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, (__int64)FsRtlpOplockRHIrpCancelRoutine);
+          KeReleaseQueuedSpinLock(7uLL, a3->CancelIrql);
           v12 = 259;
         }
         v39 = a7;
@@ -442,34 +442,34 @@ LABEL_122:
         }
       }
     }
-    *(_BYTE *)(*(_QWORD *)(a3 + 184) + 3LL) |= 1u;
-    *(_DWORD *)(a3 + 48) = 0;
-    v50 = (_QWORD *)(a3 + 168);
-    v51 = Oplock + 5;
-    v52 = Oplock[5];
-    if ( *(_QWORD **)(v52 + 8) != Oplock + 5 )
+    a3->Tail.Overlay.CurrentStackLocation->Control |= 1u;
+    a3->IoStatus.Status = 0;
+    p_ListEntry = (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)&a3->Tail.Overlay.ListEntry;
+    v51 = (struct _LIST_ENTRY *)(Oplock + 5);
+    v52 = (struct _LIST_ENTRY *)Oplock[5];
+    if ( v52->Blink != (struct _LIST_ENTRY *)(Oplock + 5) )
     {
       __fastfail(3u);
     }
-    *v50 = v52;
-    *(_QWORD *)(a3 + 176) = v51;
-    *(_QWORD *)(v52 + 8) = v50;
-    *v51 = v50;
-    *(_QWORD *)(a3 + 56) = Oplock;
+    p_ListEntry->ListEntry.Flink = v52;
+    a3->Tail.Overlay.ListEntry.Blink = v51;
+    v52->Blink = &p_ListEntry->ListEntry;
+    v51->Flink = &p_ListEntry->ListEntry;
+    a3->IoStatus.Information = (ULONG_PTR)Oplock;
     FsRtlpComputeShareableOplockState(Oplock);
     if ( a6 )
     {
       ObfReferenceObjectWithTag(*(PVOID *)(v10 + 48), 'tlfD');
     }
-    *(_BYTE *)(a3 + 69) = KeAcquireQueuedSpinLock(7uLL);
-    if ( *(_BYTE *)(a3 + 68) )
+    a3->CancelIrql = KeAcquireQueuedSpinLock(7uLL);
+    if ( a3->Cancel )
     {
-      FsRtlpCancelReadOnlyOplockIrp(a3, 1);
+      FsRtlpCancelReadOnlyOplockIrp((__int64)a3, 1);
     }
     else
     {
-      _InterlockedExchange64((volatile __int64 *)(a3 + 104), (__int64)FsRtlpReadOnlyOplockIrpCancelRoutine);
-      KeReleaseQueuedSpinLock(7uLL, *(_BYTE *)(a3 + 69));
+      _InterlockedExchange64((volatile __int64 *)&a3->CancelRoutine, (__int64)FsRtlpReadOnlyOplockIrpCancelRoutine);
+      KeReleaseQueuedSpinLock(7uLL, a3->CancelIrql);
     }
     v13 = 1;
     v12 = 259;
@@ -535,8 +535,8 @@ LABEL_122:
 LABEL_148:
   v12 = -1073741598;
 LABEL_149:
-  *(_DWORD *)(a3 + 48) = -1073741598;
-  IofCompleteRequest((PIRP)a3, 1);
+  a3->IoStatus.Status = STATUS_OPLOCK_NOT_GRANTED;
+  IofCompleteRequest(a3, 1);
 LABEL_150:
   if ( v54 && a4 != 0x10000 )
   {

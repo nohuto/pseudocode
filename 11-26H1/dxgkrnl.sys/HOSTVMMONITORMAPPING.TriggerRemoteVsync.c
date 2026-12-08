@@ -17,7 +17,7 @@ void HOSTVMMONITORMAPPING::TriggerRemoteVsync(KSPIN_LOCK *this, struct _LUID a2,
   _OWORD v8[2]; // [rsp+38h] [rbp-21h] BYREF
   _QWORD v9[4]; // [rsp+58h] [rbp-1h] BYREF
   _BYTE v10[8]; // [rsp+78h] [rbp+1Fh] BYREF
-  char *v11; // [rsp+80h] [rbp+27h]
+  KSPIN_LOCK *v11; // [rsp+80h] [rbp+27h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+88h] [rbp+2Fh] BYREF
   char v13; // [rsp+A0h] [rbp+47h]
   struct _LUID v14; // [rsp+C0h] [rbp+67h] BYREF
@@ -30,7 +30,7 @@ void HOSTVMMONITORMAPPING::TriggerRemoteVsync(KSPIN_LOCK *this, struct _LUID a2,
   v15 = a3;
   v14 = a2;
   v13 = 0;
-  v11 = (char *)(this + 2);
+  v11 = this + 2;
   KeAcquireInStackQueuedSpinLock(this + 2, &LockHandle);
   this[3] = (KSPIN_LOCK)KeGetCurrentThread();
   v5 = *((_BYTE *)this + 32) == 0;
@@ -50,7 +50,7 @@ void HOSTVMMONITORMAPPING::TriggerRemoteVsync(KSPIN_LOCK *this, struct _LUID a2,
     if ( v13 )
     {
       v13 = 0;
-      *((_QWORD *)v11 + 1) = 0LL;
+      v11[1] = 0LL;
       KeReleaseInStackQueuedSpinLock(&LockHandle);
     }
   }

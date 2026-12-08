@@ -41,16 +41,7 @@ BOOLEAN __stdcall CcMapData(
   else
   {
     v12 = (__int64 *)Buffer;
-    result = CcPinFileData(
-               (__int64)FileObject,
-               (__int64 *)FileOffset,
-               Length,
-               1,
-               0,
-               Flags,
-               &v15,
-               (__int64 *)Buffer,
-               v16);
+    result = CcPinFileData(FileObject, (__int64 *)FileOffset, Length, 1, 0, Flags, &v15, (__int64 *)Buffer, v16);
     if ( !result )
     {
       __incgsdword(0x898Cu);

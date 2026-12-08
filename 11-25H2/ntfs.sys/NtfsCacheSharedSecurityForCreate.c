@@ -32,18 +32,18 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityForCreate(_LIST_ENTRY
   __int64 v20; // r8
   __int64 v21; // rdx
   _DWORD *v22; // rcx
-  GENERIC_MAPPING *GenericMapping; // rax
-  ULONG v24; // eax
-  _LIST_ENTRY *v25; // r14
-  _LIST_ENTRY *v26; // rdi
-  unsigned int *v27; // rbx
-  _LIST_ENTRY *v28; // rcx
+  ULONG v23; // eax
+  _LIST_ENTRY *v24; // r14
+  _LIST_ENTRY *v25; // rdi
+  unsigned int *v26; // rbx
+  _LIST_ENTRY *v27; // rcx
+  unsigned int v28; // eax
   unsigned int v29; // eax
-  unsigned int v30; // eax
-  int v32; // r8d
-  unsigned __int64 v33; // rax
-  __int64 v34; // r9
-  bool v35; // zf
+  int v31; // r8d
+  unsigned __int64 v32; // rax
+  __int64 v33; // r9
+  bool v34; // zf
+  GENERIC_MAPPING *GenericMapping; // [rsp+38h] [rbp-70h]
   char v36; // [rsp+52h] [rbp-56h]
   BOOLEAN IsDirectoryObject; // [rsp+B8h] [rbp+10h]
   NTSTATUS v38; // [rsp+B8h] [rbp+10h]
@@ -83,18 +83,18 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityForCreate(_LIST_ENTRY
   {
     if ( Flink == 6 )
     {
-      v32 = (int)v11[1].Flink;
-      v33 = (unsigned int)(v32 - 10);
-      if ( (unsigned int)v33 <= 0x3E )
+      v31 = (int)v11[1].Flink;
+      v32 = (unsigned int)(v31 - 10);
+      if ( (unsigned int)v32 <= 0x3E )
       {
-        v34 = 0x4080000000000003LL;
-        if ( _bittest64(&v34, v33) )
+        v33 = 0x4080000000000003LL;
+        if ( _bittest64(&v33, v32) )
         {
           PreviousMode = (BYTE2(v11->Flink) & 1) == 0;
           goto LABEL_7;
         }
       }
-      v35 = v32 == 71;
+      v34 = v31 == 71;
     }
     else
     {
@@ -102,9 +102,9 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityForCreate(_LIST_ENTRY
       {
         goto LABEL_6;
       }
-      v35 = LODWORD(v11[1].Flink) == 71;
+      v34 = LODWORD(v11[1].Flink) == 71;
     }
-    if ( v35 )
+    if ( v34 )
     {
 LABEL_5:
       if ( (BYTE2(v11->Flink) & 1) != 0 )
@@ -187,8 +187,8 @@ LABEL_9:
       }
       NtfsRaiseStatusInternal((__int64)a1, v38, 0LL, 0LL, 2038535LL);
     }
-    v24 = RtlLengthSecurityDescriptor(NewDescriptor);
-    if ( !v24 )
+    v23 = RtlLengthSecurityDescriptor(NewDescriptor);
+    if ( !v23 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -196,7 +196,7 @@ LABEL_9:
       }
       NtfsRaiseStatusInternal((__int64)a1, 0xC000000D, 0LL, 0LL, 2038571LL);
     }
-    v19 = NtfsCacheSharedSecurityByDescriptor(a1, NewDescriptor, v24, 1, 1);
+    v19 = NtfsCacheSharedSecurityByDescriptor(a1, NewDescriptor, v23, 1, 1);
   }
   if ( v19 )
   {
@@ -222,8 +222,8 @@ LABEL_9:
           ++*(_DWORD *)v5;
           if ( v22 )
           {
-            v35 = (*v22)-- == 1;
-            if ( v35 )
+            v34 = (*v22)-- == 1;
+            if ( v34 )
             {
               ExFreePoolWithTag(v22, 0);
             }
@@ -239,8 +239,8 @@ LABEL_9:
       KeAcquireGuardedMutex((PKGUARDED_MUTEX)&a1[6].Flink[41].Blink);
       v6 = 1;
     }
-    v35 = (*(_DWORD *)v5)-- == 1;
-    if ( v35 )
+    v34 = (*(_DWORD *)v5)-- == 1;
+    if ( v34 )
     {
       ExFreePoolWithTag(v5, 0);
     }
@@ -249,28 +249,28 @@ LABEL_9:
   {
     KeReleaseGuardedMutex((PKGUARDED_MUTEX)&a1[6].Flink[41].Blink);
   }
-  v25 = (_LIST_ENTRY *)NewDescriptor;
-  v26 = v8[4].Blink;
-  v27 = (unsigned int *)&v8->Blink + 1;
+  v24 = (_LIST_ENTRY *)NewDescriptor;
+  v25 = v8[4].Blink;
+  v26 = (unsigned int *)&v8->Blink + 1;
   if ( (HIDWORD(v8->Blink) & 0x4000000) == 0 )
   {
-    v28 = v26[3].Flink;
-    if ( v28 )
+    v27 = v25[3].Flink;
+    if ( v27 )
     {
-      ExFreePoolWithTag(v28, 0);
+      ExFreePoolWithTag(v27, 0);
     }
   }
-  v29 = *v27;
+  v28 = *v26;
   if ( v36 )
   {
-    v30 = v29 & 0xFBFFFFFF;
+    v29 = v28 & 0xFBFFFFFF;
   }
   else
   {
-    v30 = v29 | 0x4000000;
+    v29 = v28 | 0x4000000;
   }
-  *v27 = v30;
-  v26[3].Flink = v25;
+  *v26 = v29;
+  v25[3].Flink = v24;
   if ( SecurityDescriptor )
   {
     SeDeassignSecurity(&SecurityDescriptor);

@@ -8,7 +8,7 @@
  *     memmove
  */
 
-__int64 __fastcall ObQueryTypeName(__int64 a1, __int64 a2, unsigned int a3, _DWORD *a4)
+__int64 __fastcall ObQueryTypeName(__int64 a1, UNICODE_STRING *a2, unsigned int a3, _DWORD *a4)
 {
   __int64 v5; // rdx
   int v6; // esi
@@ -23,13 +23,13 @@ __int64 __fastcall ObQueryTypeName(__int64 a1, __int64 a2, unsigned int a3, _DWO
   {
     return 3221225476LL;
   }
-  v8 = (_WORD *)(a2 + (unsigned int)(v6 + 18) - 2);
+  v8 = (_WORD *)((char *)a2 + (unsigned int)(v6 + 18) - 2);
   *v8 = 0;
   v9 = *(unsigned __int16 *)(v5 + 16);
   v10 = (char *)v8 - v9;
   memmove(v10, *(const void **)(v5 + 24), v9);
-  *(_WORD *)a2 = v6;
-  *(_WORD *)(a2 + 2) = v6 + 2;
-  *(_QWORD *)(a2 + 8) = v10;
+  a2->Length = v6;
+  a2->MaximumLength = v6 + 2;
+  a2->Buffer = (wchar_t *)v10;
   return 0LL;
 }

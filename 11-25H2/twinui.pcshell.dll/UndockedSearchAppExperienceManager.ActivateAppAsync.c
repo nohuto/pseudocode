@@ -82,7 +82,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
         int a5,
         unsigned __int16 *a6)
 {
-  __int64 *v6; // r15
+  volatile signed __int32 *v6; // r15
   unsigned __int16 *v10; // rbx
   volatile signed __int32 **v11; // rax
   __int64 *v12; // rax
@@ -142,7 +142,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
   __int64 v66; // [rsp+40h] [rbp-C0h] BYREF
   char v67; // [rsp+48h] [rbp-B8h]
   __int128 v68; // [rsp+50h] [rbp-B0h] BYREF
-  const WCHAR *v69; // [rsp+60h] [rbp-A0h] BYREF
+  RTL_SRWLOCK v69; // [rsp+60h] [rbp-A0h] BYREF
   volatile signed __int32 *v70; // [rsp+68h] [rbp-98h] BYREF
   winrt::impl::implements_delegate_base *v71; // [rsp+70h] [rbp-90h] BYREF
   volatile signed __int32 *v72; // [rsp+78h] [rbp-88h] BYREF
@@ -157,16 +157,16 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
   __int128 v81; // [rsp+120h] [rbp+20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+88h]
 
-  v6 = (__int64 *)a4;
+  v6 = a4;
   v70 = a4;
   LODWORD(v77) = a3;
   LOBYTE(v66) = a2;
   LODWORD(v74[0]) = a3;
   v10 = a6;
-  v69 = winrt::hstring::c_str((winrt::hstring *)a4);
+  v69.Ptr = (PVOID)winrt::hstring::c_str((winrt::hstring *)a4);
   SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_ActivateAppAsync<bool &,unsigned short const *,enum winrt::WindowsUdk::UI::Shell::SearchAppActivationMode &,enum Windows::Internal::Shell::Experience::ShellExperienceViewFocusOptions &>(
     (unsigned __int8 *)&v66,
-    &v69,
+    (const WCHAR **)&v69,
     (unsigned int *)&a5,
     (unsigned int *)v74);
   tip2::tip_test<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>::watch_errors(
@@ -234,7 +234,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
   UndockedSearchAppExperienceManager::CancelSearchAppHideRequestedTimer((UndockedSearchAppExperienceManager *)a1);
   UndockedSearchAppExperienceManager::CancelVisibilityChangedTimeoutTimer((UndockedSearchAppExperienceManager *)a1);
   UndockedSearchAppExperienceManager::CancelPrelaunchDeferralTimer((UndockedSearchAppExperienceManager *)a1);
-  v20 = winrt::operator==(v6, (char *)L"StartSearchBox");
+  v20 = winrt::operator==((__int64 *)v6, (char *)L"StartSearchBox");
   if ( v20 )
   {
     v21 = 8;
@@ -260,7 +260,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
     v23 = 1;
   }
   *(_BYTE *)(a1 + 880) = v23;
-  v69 = 0LL;
+  v69.Ptr = 0LL;
   v24 = (__int64 *)(a1 + 792);
   v25 = *(_QWORD **)(a1 + 792);
   if ( v25 )
@@ -303,7 +303,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
     winrt::Windows::Foundation::DeferralCompletedHandler::DeferralCompletedHandler__lambda_9d170651a1f723b56553d02bf917429f___(
       &v68,
       &v75);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v69, (__int64 *)&v68);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v69, (__int64 *)&v68);
     if ( (_QWORD)v68 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v68);
@@ -332,7 +332,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
   if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 168), &v68) )
   {
     v35 = (__int64 *)winrt::make<winrt::WindowsUdk::UI::Shell::implementation::SearchAppHost,>((unsigned __int64 *)&v68);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 168), v35);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 168), v35);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v68);
     v73[0] = 0LL;
     LODWORD(v75) = 0;
@@ -393,13 +393,13 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v68);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v73);
-    v6 = (__int64 *)v70;
+    v6 = v70;
   }
   v70 = 0LL;
   if ( winrt::Windows::Foundation::operator==((void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 168), &v70) )
   {
     v43 = (__int64 *)winrt::make<winrt::WindowsUdk::UI::Shell::implementation::SearchAppHost,>((unsigned __int64 *)&v70);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 168), v43);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 168), v43);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v70);
   }
   v44 = winrt::impl::create_and_initialize<winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs,winrt::hstring const &,enum winrt::WindowsUdk::UI::Shell::SearchAppActivationMode &,winrt::Windows::Foundation::Rect &,winrt::Windows::Foundation::DeferralCompletedHandler &,bool &,winrt::hstring &,winrt::WindowsUdk::UI::Shell::SearchAppHost &>(
@@ -562,7 +562,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
   }
   UndockedSearchAppExperienceManager::DisableActivationTimeoutPolicy((char *)a1);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v78);
-  if ( v69 )
+  if ( v69.Ptr )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v69);
   }

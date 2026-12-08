@@ -49,7 +49,7 @@ void __fastcall EtwShutdown(char a1)
   v10 = 0x20000;
   while ( (--v5 & 0x8000u) == 0 )
   {
-    v6 = EtwpAcquireLoggerContextByLoggerId(v2, v5, 0);
+    v6 = EtwpAcquireLoggerContextByLoggerId((struct _ETW_SILODRIVERSTATE *)v2, v5, 0);
     if ( v6 )
     {
       if ( v4 )
@@ -77,7 +77,7 @@ LABEL_12:
         {
           ++EtwpStopTraceCount;
         }
-        EtwpStopTrace(v2, &v7, 1);
+        EtwpStopTrace((struct _ETW_SILODRIVERSTATE *)v2, &v7, 1);
       }
       else
       {

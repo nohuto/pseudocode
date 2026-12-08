@@ -63,7 +63,7 @@ LABEL_8:
     v6 = *(_QWORD *)(a1 + 16);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v6 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v6 - 16));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 - 16));
     }
     KeAbPostRelease(v6 - 16);
     AlpcpDereferenceBlobEx(*(_QWORD *)(a1 + 16), 1);

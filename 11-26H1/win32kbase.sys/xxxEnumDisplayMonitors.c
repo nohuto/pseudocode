@@ -45,103 +45,100 @@ __int64 __fastcall xxxEnumDisplayMonitors(
   __int64 v12; // r8
   __int64 y; // rdx
   __int64 bottom; // rcx
-  __int64 v15; // r8
-  unsigned int v16; // r12d
-  __int64 v17; // rcx
-  __int64 v18; // rsi
+  unsigned int v15; // r12d
+  __int64 v16; // rcx
+  __int64 v17; // rsi
   unsigned int CurrentThreadCompositedDpiContext; // eax
-  int v20; // eax
-  unsigned __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // r15
-  struct tagTHREADINFO *v24; // rcx
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // r8
-  int (*v28)(void); // rax
-  __int64 v29; // r12
-  __int64 (__fastcall *v30)(__int64, __int64, struct tagRECT *, __int64, __int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD)); // rax
-  unsigned int v31; // eax
+  int v19; // eax
+  unsigned __int64 v20; // rdx
+  __int64 v21; // r8
+  __int64 v22; // r15
+  struct tagTHREADINFO *v23; // rcx
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  int (*v26)(void); // rax
+  __int64 v27; // r12
+  __int64 (__fastcall *v28)(__int64, __int64, struct tagRECT *, __int64, __int64 (__fastcall *)(__int64, __int64, struct tagRECT *, __int64)); // rax
+  unsigned int v29; // eax
   __int64 UserSessionState; // rax
-  __int64 v33; // rdx
-  __int64 v34; // rcx
+  __int64 v31; // rdx
+  __int64 v32; // rcx
+  __int64 v33; // rax
+  __int64 v34; // rdx
   __int64 v35; // r8
-  __int64 v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // r8
-  char v39; // r13
-  struct tagTHREADINFO *v40; // rax
-  __int64 v41; // rax
-  __int64 v42; // rdx
-  __int64 v43; // rcx
-  __int64 v45; // rax
-  __int64 v46; // rdx
-  __int64 v47; // r8
+  char v36; // r13
+  struct tagTHREADINFO *v37; // rax
+  __int64 v38; // rax
+  __int64 v39; // rdx
+  __int64 v40; // rcx
+  __int64 v42; // rax
+  __int64 v43; // rdx
+  __int64 v44; // r8
   LONG right; // ecx
   LONG left; // edx
-  LONG v50; // eax
+  LONG v47; // eax
   LONG top; // eax
-  LONG v52; // eax
-  __int64 v53; // rax
-  __int64 v54; // rdx
-  __int64 v55; // r8
-  struct tagMONITOR *v56; // rax
+  LONG v49; // eax
+  __int64 v50; // rax
+  __int64 v51; // rdx
+  __int64 v52; // r8
+  struct tagMONITOR *v53; // rax
   HDC MonitorDC; // rax
-  __int64 v58; // rcx
+  __int64 v55; // rcx
   __int64 SessionState; // rax
-  __int64 v60; // rdx
-  __int64 v61; // r8
-  __int64 v62; // r8
-  __int64 *v63; // rax
-  __int64 v64; // rcx
-  bool v65; // zf
-  __int64 v66; // rcx
-  __int64 v67; // rax
-  __int64 v68; // rdx
-  __int64 v69; // r8
-  __int64 v70; // r8
-  __int64 *v71; // rax
-  __int64 v72; // rcx
+  __int64 v57; // rdx
+  __int64 v58; // r8
+  __int64 v59; // r8
+  __int64 *v60; // rax
+  __int64 v61; // rcx
+  bool v62; // zf
+  __int64 v63; // rcx
+  __int64 v64; // rax
+  __int64 v65; // rdx
+  __int64 v66; // r8
+  __int64 v67; // r8
+  __int64 *v68; // rax
+  __int64 v69; // rcx
+  __int64 v70; // rax
+  __int64 v71; // rdx
+  __int64 v72; // r8
   __int64 v73; // rax
   __int64 v74; // rdx
   __int64 v75; // r8
   __int64 v76; // rax
-  __int64 v77; // rdx
-  __int64 v78; // r8
-  __int64 v79; // rax
-  __int64 v80; // rax
-  __int64 v81; // rdx
-  __int64 v82; // r8
-  struct _POINTL v83; // [rsp+30h] [rbp-A1h] BYREF
+  __int64 v77; // rax
+  __int64 v78; // rdx
+  __int64 v79; // r8
+  struct _POINTL v80; // [rsp+30h] [rbp-A1h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+40h] [rbp-91h] BYREF
-  __int64 *v85; // [rsp+50h] [rbp-81h]
-  __int64 (__fastcall *v86)(__int64, __int64, struct tagRECT *, __int64); // [rsp+58h] [rbp-79h]
-  __int64 v87; // [rsp+60h] [rbp-71h]
-  __int64 v88; // [rsp+68h] [rbp-69h]
-  struct tagTHREADINFO *v89; // [rsp+70h] [rbp-61h]
-  PERESOURCE *v90; // [rsp+78h] [rbp-59h] BYREF
-  char v91; // [rsp+80h] [rbp-51h]
-  __int64 v92; // [rsp+88h] [rbp-49h]
-  char v93; // [rsp+90h] [rbp-41h]
-  __int64 v94; // [rsp+98h] [rbp-39h]
-  char v95; // [rsp+A0h] [rbp-31h]
-  char v96; // [rsp+A8h] [rbp-29h]
-  unsigned __int64 v97; // [rsp+B0h] [rbp-21h] BYREF
-  unsigned __int64 v98; // [rsp+B8h] [rbp-19h]
+  __int64 *v82; // [rsp+50h] [rbp-81h]
+  __int64 (__fastcall *v83)(__int64, __int64, struct tagRECT *, __int64); // [rsp+58h] [rbp-79h]
+  __int64 v84; // [rsp+60h] [rbp-71h]
+  __int64 v85; // [rsp+68h] [rbp-69h]
+  struct tagTHREADINFO *v86; // [rsp+70h] [rbp-61h]
+  PERESOURCE *v87; // [rsp+78h] [rbp-59h] BYREF
+  char v88; // [rsp+80h] [rbp-51h]
+  __int64 v89; // [rsp+88h] [rbp-49h]
+  char v90; // [rsp+90h] [rbp-41h]
+  __int64 v91; // [rsp+98h] [rbp-39h]
+  char v92; // [rsp+A0h] [rbp-31h]
+  char v93; // [rsp+A8h] [rbp-29h]
+  unsigned __int64 v94; // [rsp+B0h] [rbp-21h] BYREF
+  unsigned __int64 v95; // [rsp+B8h] [rbp-19h]
   tagRECT rcDst; // [rsp+C0h] [rbp-11h] BYREF
-  struct tagRECT v100; // [rsp+D0h] [rbp-1h] BYREF
+  struct tagRECT v97; // [rsp+D0h] [rbp-1h] BYREF
 
-  v87 = a4;
+  v84 = a4;
   v5 = 0;
-  v86 = a3;
+  v83 = a3;
   rcDst = 0LL;
-  v83 = 0LL;
-  v100 = 0LL;
-  v89 = PtiCurrent();
+  v80 = 0LL;
+  v97 = 0LL;
+  v86 = PtiCurrent();
   v9 = 0LL;
-  v85 = 0LL;
+  v82 = 0LL;
   StyleWindow = 0LL;
-  v88 = 0LL;
+  v85 = 0LL;
   if ( !a1 )
   {
     CurrentThreadCompositedDpi = GetCurrentThreadCompositedDpi();
@@ -155,11 +152,11 @@ __int64 __fastcall xxxEnumDisplayMonitors(
       {
         left = lprcSrc2->left;
       }
-      v50 = lprcSrc2->right;
+      v47 = lprcSrc2->right;
       rcDst.left = left;
-      if ( rcDst.right >= v50 )
+      if ( rcDst.right >= v47 )
       {
-        right = v50;
+        right = v47;
       }
       rcDst.right = right;
       if ( left >= right )
@@ -173,11 +170,11 @@ __int64 __fastcall xxxEnumDisplayMonitors(
       {
         y = (unsigned int)top;
       }
-      v52 = lprcSrc2->bottom;
+      v49 = lprcSrc2->bottom;
       rcDst.top = y;
-      if ( rcDst.bottom >= v52 )
+      if ( rcDst.bottom >= v49 )
       {
-        bottom = (unsigned int)v52;
+        bottom = (unsigned int)v49;
       }
       rcDst.bottom = bottom;
       if ( (int)y >= (int)bottom )
@@ -188,23 +185,23 @@ __int64 __fastcall xxxEnumDisplayMonitors(
     goto LABEL_3;
   }
   SessionState = W32GetSessionState(v8);
-  GrepLockVisRgn(*(_ERESOURCE ***)(SessionState + 88), v60, v61);
-  v63 = LookupDC((__int64)a1, 1LL, v62);
-  v85 = v63;
-  v9 = (__int64)v63;
-  if ( !v63 )
+  GrepLockVisRgn(*(_ERESOURCE ***)(SessionState + 88), v57, v58);
+  v60 = LookupDC((__int64)a1, 1LL, v59);
+  v82 = v60;
+  v9 = (__int64)v60;
+  if ( !v60 )
   {
 LABEL_79:
-    v76 = W32GetSessionState(v64);
-    GrepUnlockVisRgn(*(_ERESOURCE ***)(v76 + 88), v77, v78);
+    v73 = W32GetSessionState(v61);
+    GrepUnlockVisRgn(*(_ERESOURCE ***)(v73 + 88), v74, v75);
     return v5;
   }
-  v65 = (v63[6] & 0x4000) == 0;
-  v66 = v63[10];
-  v88 = v66;
-  if ( !v65 )
+  v62 = (v60[6] & 0x4000) == 0;
+  v63 = v60[10];
+  v85 = v63;
+  if ( !v62 )
   {
-    StyleWindow = GetStyleWindow(v66);
+    StyleWindow = GetStyleWindow(v63);
   }
   if ( (unsigned int)GreGetClipBox(a1, (__int64)&rcDst, 0) == 1 )
   {
@@ -226,187 +223,187 @@ LABEL_78:
   {
     if ( (*(_WORD *)(*((_QWORD *)StyleWindow + 5) + 42LL) & 0x2FFF) != 0x29D )
     {
-      GreGetDCPoint(a1, 32, &v83);
-      bottom = (unsigned int)(*(_DWORD *)(*((_QWORD *)StyleWindow + 5) + 88LL) + v83.x);
-      v83.x += *(_DWORD *)(*((_QWORD *)StyleWindow + 5) + 88LL);
-      v79 = *((_QWORD *)StyleWindow + 5);
-      y = (unsigned int)(*(_DWORD *)(v79 + 92) + v83.y);
-      v83.y += *(_DWORD *)(v79 + 92);
+      GreGetDCPoint(a1, 32, &v80);
+      bottom = (unsigned int)(*(_DWORD *)(*((_QWORD *)StyleWindow + 5) + 88LL) + v80.x);
+      v80.x += *(_DWORD *)(*((_QWORD *)StyleWindow + 5) + 88LL);
+      v76 = *((_QWORD *)StyleWindow + 5);
+      y = (unsigned int)(*(_DWORD *)(v76 + 92) + v80.y);
+      v80.y += *(_DWORD *)(v76 + 92);
       goto LABEL_72;
     }
   }
   else
   {
-    GreGetDCPoint(a1, 32, &v83);
+    GreGetDCPoint(a1, 32, &v80);
   }
-  bottom = (unsigned int)v83.x;
-  y = (unsigned int)v83.y;
+  bottom = (unsigned int)v80.x;
+  y = (unsigned int)v80.y;
 LABEL_72:
   rcDst.left += bottom;
   rcDst.right += bottom;
   rcDst.bottom += y;
   rcDst.top += y;
 LABEL_3:
-  v16 = 1;
-  v17 = *(_QWORD *)(W32GetUserSessionState(bottom, y, v15) + 58104);
-  v18 = *(_QWORD *)(v17 + 104);
-  while ( v18 )
+  v15 = 1;
+  v16 = *(_QWORD *)(W32GetUserSessionState(bottom, y) + 58104);
+  v17 = *(_QWORD *)(v16 + 104);
+  while ( v17 )
   {
-    v17 = *(unsigned int *)(*(_QWORD *)(v18 + 40) + 24LL);
-    if ( (v17 & 1) == 0 )
+    v16 = *(unsigned int *)(*(_QWORD *)(v17 + 40) + 24LL);
+    if ( (v16 & 1) == 0 )
     {
       goto LABEL_17;
     }
     CurrentThreadCompositedDpiContext = GetCurrentThreadCompositedDpiContext();
-    GetMonitorRectForDpi(&v97, v18, (CurrentThreadCompositedDpiContext >> 8) & 0x1FF);
-    v17 = (unsigned int)v97;
-    if ( rcDst.left > (int)v97 )
+    GetMonitorRectForDpi(&v94, v17, (CurrentThreadCompositedDpiContext >> 8) & 0x1FF);
+    v16 = (unsigned int)v94;
+    if ( rcDst.left > (int)v94 )
     {
-      v17 = (unsigned int)rcDst.left;
+      v16 = (unsigned int)rcDst.left;
     }
-    v20 = v98;
-    v100.left = v17;
-    if ( rcDst.right < (int)v98 )
+    v19 = v95;
+    v97.left = v16;
+    if ( rcDst.right < (int)v95 )
     {
-      v20 = rcDst.right;
+      v19 = rcDst.right;
     }
-    v100.right = v20;
-    if ( (int)v17 >= v20 )
+    v97.right = v19;
+    if ( (int)v16 >= v19 )
     {
       goto LABEL_16;
     }
-    v21 = HIDWORD(v97);
-    if ( rcDst.top > SHIDWORD(v97) )
+    v20 = HIDWORD(v94);
+    if ( rcDst.top > SHIDWORD(v94) )
     {
-      LODWORD(v21) = rcDst.top;
+      LODWORD(v20) = rcDst.top;
     }
-    v22 = HIDWORD(v98);
-    v100.top = v21;
-    if ( rcDst.bottom < SHIDWORD(v98) )
+    v21 = HIDWORD(v95);
+    v97.top = v20;
+    if ( rcDst.bottom < SHIDWORD(v95) )
     {
-      v22 = (unsigned int)rcDst.bottom;
+      v21 = (unsigned int)rcDst.bottom;
     }
-    v100.bottom = v22;
-    if ( (int)v21 >= (int)v22 )
+    v97.bottom = v21;
+    if ( (int)v20 >= (int)v21 )
     {
 LABEL_16:
-      v100 = 0LL;
+      v97 = 0LL;
       goto LABEL_17;
     }
     if ( a1 )
     {
-      v56 = AdjustDisplayMonitor((struct tagMONITOR *)v18, &v100, v22);
-      MonitorDC = (HDC)GetMonitorDC(v9, v56, v56 != (struct tagMONITOR *)v18);
-      v23 = (__int64)MonitorDC;
+      v53 = AdjustDisplayMonitor((struct tagMONITOR *)v17, &v97, v21);
+      MonitorDC = (HDC)GetMonitorDC(v9, v53, v53 != (struct tagMONITOR *)v17);
+      v22 = (__int64)MonitorDC;
       if ( !MonitorDC )
       {
-        v80 = W32GetSessionState(v58);
-        GrepUnlockVisRgn(*(_ERESOURCE ***)(v80 + 88), v81, v82);
+        v77 = W32GetSessionState(v55);
+        GrepUnlockVisRgn(*(_ERESOURCE ***)(v77 + 88), v78, v79);
         return 0LL;
       }
-      v100.left -= v83.x;
-      v100.right -= v83.x;
-      v100.bottom -= v83.y;
-      v100.top -= v83.y;
-      GreIntersectClipRect(MonitorDC, v100.left, v100.top, v100.right, v100.bottom);
+      v97.left -= v80.x;
+      v97.right -= v80.x;
+      v97.bottom -= v80.y;
+      v97.top -= v80.y;
+      GreIntersectClipRect(MonitorDC, v97.left, v97.top, v97.right, v97.bottom);
     }
     else
     {
-      v23 = 0LL;
+      v22 = 0LL;
     }
-    v24 = v89;
-    BugCheckParameter3[1] = v18;
-    BugCheckParameter3[0] = *((_QWORD *)v89 + 56);
-    *((_QWORD *)v89 + 56) = BugCheckParameter3;
-    _InterlockedAdd((volatile signed __int32 *)(v18 + 8), 1u);
+    v23 = v86;
+    BugCheckParameter3[1] = v17;
+    BugCheckParameter3[0] = *((_QWORD *)v86 + 56);
+    *((_QWORD *)v86 + 56) = BugCheckParameter3;
+    _InterlockedAdd((volatile signed __int32 *)(v17 + 8), 1u);
     if ( a1 )
     {
-      v45 = W32GetSessionState(v24);
-      GrepUnlockVisRgn(*(_ERESOURCE ***)(v45 + 88), v46, v47);
+      v42 = W32GetSessionState(v23);
+      GrepUnlockVisRgn(*(_ERESOURCE ***)(v42 + 88), v43, v44);
     }
     if ( a5 )
     {
-      v31 = v86(v18, v23, &v100, v87);
+      v29 = v83(v17, v22, &v97, v84);
     }
     else
     {
-      v26 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v24) + 48);
-      v28 = *(int (**)(void))(v26 + 2304);
-      if ( !v28 || v28() < 0 )
+      v25 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48);
+      v26 = *(int (**)(void))(v25 + 2304);
+      if ( !v26 || v26() < 0 )
       {
         goto LABEL_28;
       }
-      v29 = *(_QWORD *)v18;
-      v25 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v26) + 48);
-      v30 = *(__int64 (__fastcall **)(__int64, __int64, struct tagRECT *, __int64, __int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD)))(v25 + 2312);
-      if ( !v30 )
+      v27 = *(_QWORD *)v17;
+      v24 = *(_QWORD *)(W32GetWin32kBaseApiSetTable() + 48);
+      v28 = *(__int64 (__fastcall **)(__int64, __int64, struct tagRECT *, __int64, __int64 (__fastcall *)(__int64, __int64, struct tagRECT *, __int64)))(v24 + 2312);
+      if ( !v28 )
       {
-        v16 = 0;
+        v15 = 0;
         goto LABEL_28;
       }
-      v31 = v30(v29, v23, &v100, v87, (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))v86);
+      v29 = v28(v27, v22, &v97, v84, v83);
     }
-    v16 = v31;
+    v15 = v29;
 LABEL_28:
-    UserSessionState = W32GetUserSessionState(v26, v25, v27);
-    v91 = 0;
-    v90 = (PERESOURCE *)(UserSessionState + 43504);
-    v36 = W32GetUserSessionState(v34, v33, v35);
+    UserSessionState = W32GetUserSessionState(v25, v24);
+    v88 = 0;
+    v87 = (PERESOURCE *)(UserSessionState + 43504);
+    v33 = W32GetUserSessionState(v32, v31);
+    v90 = 0;
+    v89 = v33 + 43528;
+    v91 = 0LL;
+    v92 = 0;
     v93 = 0;
-    v92 = v36 + 43528;
-    v94 = 0LL;
-    v95 = 0;
-    v96 = 0;
     if ( IS_USERCRIT_OWNED_SHAREDONLY() )
     {
-      v96 = 1;
-      DomainSharedBase<DLT_HANDLEMANAGER>::DomainExclusiveBase<>::ObjectLockBase<>::lock((__int64)&v90);
+      v93 = 1;
+      DomainSharedBase<DLT_HANDLEMANAGER>::DomainExclusiveBase<>::ObjectLockBase<>::lock((__int64)&v87);
     }
-    v39 = *(_BYTE *)(HMPheFromObject((_DWORD *)v18, v37, v38) + 25) & 1;
-    if ( v95 && v96 && v90 )
+    v36 = *(_BYTE *)(HMPheFromObject((_DWORD *)v17, v34, v35) + 25) & 1;
+    if ( v92 && v93 && v87 )
     {
-      ExReleaseResourceAndLeaveCriticalRegion(*v90);
+      ExReleaseResourceAndLeaveCriticalRegion(*v87);
     }
-    v40 = PtiCurrent();
-    v41 = Win32HM_UnlockFromThread<0>((ULONG_PTR)v40, BugCheckParameter3);
+    v37 = PtiCurrent();
+    v38 = Win32HM_UnlockFromThread<0>((ULONG_PTR)v37, BugCheckParameter3);
     BugCheckParameter3[1] = 0LL;
     BugCheckParameter3[0] = -1LL;
-    if ( !v41 || v39 )
+    if ( !v38 || v36 )
     {
-      v16 = 0;
+      v15 = 0;
     }
-    if ( v23 )
+    if ( v22 )
     {
-      ReleaseCacheDC(v23, 0);
+      ReleaseCacheDC(v22, 0);
     }
-    if ( !v16 )
+    if ( !v15 )
     {
       goto LABEL_39;
     }
     if ( a1 )
     {
-      v67 = W32GetSessionState(v43);
-      GrepLockVisRgn(*(_ERESOURCE ***)(v67 + 88), v68, v69);
-      v71 = LookupDC((__int64)a1, 1LL, v70);
-      v85 = v71;
-      if ( !v71 || (v72 = v88, v71[10] != v88) )
+      v64 = W32GetSessionState(v40);
+      GrepLockVisRgn(*(_ERESOURCE ***)(v64 + 88), v65, v66);
+      v68 = LookupDC((__int64)a1, 1LL, v67);
+      v82 = v68;
+      if ( !v68 || (v69 = v85, v68[10] != v85) )
       {
-        v73 = W32GetSessionState(v72);
-        GrepUnlockVisRgn(*(_ERESOURCE ***)(v73 + 88), v74, v75);
+        v70 = W32GetSessionState(v69);
+        GrepUnlockVisRgn(*(_ERESOURCE ***)(v70 + 88), v71, v72);
 LABEL_39:
-        Win32HMThreadLockBase<tagMONITOR,0,1>::~Win32HMThreadLockBase<tagMONITOR,0,1>(BugCheckParameter3, v42);
+        Win32HMThreadLockBase<tagMONITOR,0,1>::~Win32HMThreadLockBase<tagMONITOR,0,1>(BugCheckParameter3, v39);
         return 0LL;
       }
     }
-    Win32HMThreadLockBase<tagMONITOR,0,1>::~Win32HMThreadLockBase<tagMONITOR,0,1>(BugCheckParameter3, v42);
+    Win32HMThreadLockBase<tagMONITOR,0,1>::~Win32HMThreadLockBase<tagMONITOR,0,1>(BugCheckParameter3, v39);
 LABEL_17:
-    v18 = *(_QWORD *)(v18 + 56);
-    v9 = (__int64)v85;
+    v17 = *(_QWORD *)(v17 + 56);
+    v9 = (__int64)v82;
   }
   if ( a1 )
   {
-    v53 = W32GetSessionState(v17);
-    GrepUnlockVisRgn(*(_ERESOURCE ***)(v53 + 88), v54, v55);
+    v50 = W32GetSessionState(v16);
+    GrepUnlockVisRgn(*(_ERESOURCE ***)(v50 + 88), v51, v52);
   }
-  return v16;
+  return v15;
 }

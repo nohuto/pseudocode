@@ -26,11 +26,11 @@ __int64 __fastcall CAudioSession::SetGroupingParamInternal(
   }
   if ( v7 )
   {
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF__guid_(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)a2, (__int64)a3, (__int64)a2);
+      WPP_SF__guid_(WPP_GLOBAL_Control->Logger, (__int64)a2, (__int64)a3, (__int64)a2);
     }
     v8 = *((_QWORD *)this - 1);
     *(struct _GUID *)v3 = *a2;

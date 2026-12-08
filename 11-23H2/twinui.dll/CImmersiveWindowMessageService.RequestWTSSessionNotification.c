@@ -22,10 +22,10 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestWTSSessionNotification
   int Error; // edi
   void *v9; // r8
   _QWORD *v10; // rsi
-  int v11; // ebx
+  unsigned int v11; // ebx
   __int64 v12; // rdx
   __int64 v13; // rdx
-  _DWORD *v14; // rcx
+  unsigned int *v14; // rcx
   LPCRITICAL_SECTION v16; // [rsp+30h] [rbp-28h] BYREF
   int v17; // [rsp+38h] [rbp-20h]
 
@@ -59,7 +59,7 @@ __int64 __fastcall CImmersiveWindowMessageService::RequestWTSSessionNotification
         {
           v13 = v10[1];
           v10[1] = v13 + 1;
-          v14 = (_DWORD *)(*v10 + 4 * v13);
+          v14 = (unsigned int *)(*v10 + 4 * v13);
           if ( v14 )
           {
             *v14 = v11;

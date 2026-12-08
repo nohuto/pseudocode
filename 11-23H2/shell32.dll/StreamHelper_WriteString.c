@@ -9,7 +9,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall StreamHelper_WriteString(_QWORD *a1, _WORD *a2, __int64 a3, __int64 a4)
+__int64 __fastcall StreamHelper_WriteString(_QWORD *a1, _WORD *a2, struct IStream *a3, __int64 a4)
 {
   int v8; // ebx
   _WORD *v9; // rax
@@ -74,7 +74,7 @@ __int64 __fastcall StreamHelper_WriteString(_QWORD *a1, _WORD *a2, __int64 a3, _
     }
     else
     {
-      v8 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, char *))(*(_QWORD *)a3 + 32LL))(
+      v8 = ((__int64 (__fastcall *)(struct IStream *, _QWORD, _QWORD, char *))a3->lpVtbl->Write)(
              a3,
              *a1,
              (unsigned int)v35,

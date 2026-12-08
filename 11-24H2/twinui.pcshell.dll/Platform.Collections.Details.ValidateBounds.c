@@ -20,12 +20,12 @@
 void __fastcall Platform::Collections::Details::ValidateBounds(Platform::Collections::Details *this)
 {
   __int64 pExceptionObject; // [rsp+38h] [rbp+10h] BYREF
-  __int64 Exception; // [rsp+40h] [rbp+18h]
+  struct IUnknown *Exception; // [rsp+40h] [rbp+18h]
 
   if ( !(_BYTE)this )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::OutOfBoundsException::OutOfBoundsException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::OutOfBoundsException::OutOfBoundsException((__int64)Exception);
     pExceptionObject = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::OutOfBoundsException **)&pExceptionObject;
   }

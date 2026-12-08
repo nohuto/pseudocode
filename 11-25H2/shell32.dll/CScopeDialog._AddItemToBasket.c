@@ -51,7 +51,7 @@ __int64 __fastcall CScopeDialog::_AddItemToBasket(CScopeDialog *this, struct ISh
                   (__int64)pidl,
                   v7,
                   (__int64)&GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
-                  &v13);
+                  (_EVENT_DATA_DESCRIPTOR *)&v13);
       (*(void (__fastcall **)(LPITEMIDLIST))(*(_QWORD *)&v8->mkid.cb + 16LL))(v8);
       if ( Related < 0 )
       {

@@ -200,7 +200,7 @@ LABEL_37:
           goto LABEL_54;
         }
         v29 = 1;
-        NtfsAcquireSharedFcb(a1, v24, 0LL, 0);
+        NtfsAcquireSharedFcb((GUID *)a1, v24, 0LL, 0);
         v25 = 0LL;
         while ( 1 )
         {

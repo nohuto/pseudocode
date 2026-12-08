@@ -16,8 +16,8 @@
 void __fastcall HalpIommuDereferenceHardwareDomain(__int64 a1, _QWORD *a2)
 {
   unsigned __int64 v4; // rsi
-  __int64 v5; // rcx
-  _QWORD *v6; // rax
+  _QWORD *v5; // rcx
+  _QWORD **v6; // rax
   __int64 v7; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -32,14 +32,14 @@ void __fastcall HalpIommuDereferenceHardwareDomain(__int64 a1, _QWORD *a2)
   }
   if ( !a2[2] )
   {
-    v5 = *a2;
-    v6 = (_QWORD *)a2[1];
-    if ( *(_QWORD **)(*a2 + 8LL) != a2 || (_QWORD *)*v6 != a2 )
+    v5 = (_QWORD *)*a2;
+    v6 = (_QWORD **)a2[1];
+    if ( *(_QWORD **)(*a2 + 8LL) != a2 || *v6 != a2 )
     {
       __fastfail(3u);
     }
     *v6 = v5;
-    *(_QWORD *)(v5 + 8) = v6;
+    v5[1] = v6;
     HalpIommuFreeDomain(a2[3], (__int64)(a2 + 4));
     HalpMmAllocCtxFree(v7, (__int64)a2);
   }

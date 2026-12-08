@@ -167,7 +167,7 @@ __int64 __fastcall NtfsChangeVolumeSize(__int64 a1, PIRP Irp, char a3)
   int v102; // r13d
   __int128 v103; // rax
   int v104; // ecx
-  char v105; // r12
+  _BOOL8 v105; // r12
   int v106; // r13d
   int v107; // r15d
   __int128 v108; // rax
@@ -333,7 +333,7 @@ LABEL_404:
     }
     v139 = *(_QWORD *)Irp->AssociatedIrp.MasterIrp;
   }
-  if ( (unsigned int)NtfsDecodeFileObject(v5, (__int64)CurrentStackLocation->FileObject, v120, &v159, &v132, &v142, 1) != 4 )
+  if ( (unsigned int)NtfsDecodeFileObject(v5, CurrentStackLocation->FileObject, v120, &v159, &v132, &v142, 1) != 4 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -1113,7 +1113,7 @@ LABEL_322:
                 v115,
                 (__int64)&v166);
             }
-            NtfsRepairGetVolumeId(v5, v14, 1, (__int64)&UnicodeString, v118);
+            NtfsRepairGetVolumeId(v5, v14, 1, &UnicodeString, v118);
             if ( v119 < 0 )
             {
               if ( (Microsoft_Windows_NtfsEnableBits & 0x10000000) == 0 )

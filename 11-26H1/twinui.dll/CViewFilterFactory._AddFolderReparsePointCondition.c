@@ -15,7 +15,10 @@
  */
 
 // Hidden C++ exception states: #wind=10
-__int64 __fastcall CViewFilterFactory::_AddFolderReparsePointCondition(LPVOID *a1, __int16 a2, __int64 a3)
+__int64 __fastcall CViewFilterFactory::_AddFolderReparsePointCondition(
+        LPVOID *a1,
+        __int16 a2,
+        struct IObjectCollection *a3)
 {
   __int64 *v6; // rax
   const struct _GUID *v7; // rdx
@@ -247,7 +250,7 @@ LABEL_22:
                              v26);
                 if ( Instance >= 0 )
                 {
-                  Instance = CViewFilterFactory::_AddLinkSystemHiddenCondition(a1, a2 | 8u, (__int64)v30);
+                  Instance = CViewFilterFactory::_AddLinkSystemHiddenCondition(a1, a2 | 8u, v30);
                   if ( Instance >= 0 )
                   {
                     v27 = 0LL;
@@ -260,7 +263,7 @@ LABEL_22:
                                  (void **)&v27);
                     if ( Instance >= 0 )
                     {
-                      Instance = (*(__int64 (__fastcall **)(__int64, struct ICondition *))(*(_QWORD *)a3 + 40LL))(
+                      Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, struct ICondition *))a3->lpVtbl->AddObject)(
                                    a3,
                                    v27);
                     }

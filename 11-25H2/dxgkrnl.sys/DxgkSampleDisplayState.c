@@ -16,15 +16,11 @@ __int64 __fastcall DxgkSampleDisplayState(__int64 a1)
 {
   struct DXGPROCESS *Current; // rax
   int v4; // eax
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // rdi
+  __int64 v5; // rdi
   __int64 CurrentProcess; // rax
   unsigned int ProcessSessionId; // eax
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // rax
-  unsigned int v13; // eax
+  __int64 v8; // rax
+  unsigned int v9; // eax
 
   if ( !a1 )
   {
@@ -32,25 +28,25 @@ __int64 __fastcall DxgkSampleDisplayState(__int64 a1)
   }
   Current = DXGPROCESS::GetCurrent();
   v4 = (*(__int64 (__fastcall **)(__int64))(*((_QWORD *)Current + 11) + 408LL))(a1);
-  v7 = v4;
+  v5 = v4;
   if ( v4 < 0 )
   {
-    CurrentProcess = PsGetCurrentProcess(v6, v5);
+    CurrentProcess = PsGetCurrentProcess();
     ProcessSessionId = PsGetProcessSessionId(CurrentProcess);
-    WdLogSingleEntry2(2LL, ProcessSessionId, v7);
+    WdLogSingleEntry2(2LL, ProcessSessionId, v5);
     WdLogGlobalForLineNumber = 606;
-    v12 = PsGetCurrentProcess(v11, v10);
-    v13 = PsGetProcessSessionId(v12);
+    v8 = PsGetCurrentProcess();
+    v9 = PsGetProcessSessionId(v8);
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"Failed to sample display state in session 0x%I64x, (Status = 0x%I64x).",
-      v13,
-      v7,
+      v9,
+      v5,
       0LL,
       0LL,
       0LL);
   }
-  return (unsigned int)v7;
+  return (unsigned int)v5;
 }

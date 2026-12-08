@@ -30,7 +30,7 @@ char __fastcall RtlpInitializeHeapSegment(
   char *v13; // r8
   signed __int64 v14; // r14
   unsigned __int64 v15; // rsi
-  unsigned __int64 v16; // rcx
+  ULONG_PTR v16; // rcx
   __int64 v17; // r15
   __int64 v18; // rcx
   __int64 v19; // rdx

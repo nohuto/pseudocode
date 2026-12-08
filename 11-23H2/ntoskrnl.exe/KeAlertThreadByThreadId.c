@@ -11,9 +11,9 @@
  *     KiSignalThread
  */
 
-char __fastcall KeAlertThreadByThreadId(__int64 a1)
+char __fastcall KeAlertThreadByThreadId(PETHREAD a1)
 {
-  char CurrentIrql; // si
+  unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // rbp
   char v4; // di
   char v5; // al
@@ -24,7 +24,7 @@ char __fastcall KeAlertThreadByThreadId(__int64 a1)
 
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
-  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)CurrentIrql <= 0xFu )
+  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
   {
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
     if ( CurrentIrql == 2 )
@@ -39,31 +39,31 @@ char __fastcall KeAlertThreadByThreadId(__int64 a1)
   }
   CurrentPrcb = KeGetCurrentPrcb();
   v10 = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 64), 0LL) )
+  while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
     {
       KeYieldProcessorEx(&v10);
     }
-    while ( *(_QWORD *)(a1 + 64) );
+    while ( a1->ThreadLock );
   }
-  if ( (*(_DWORD *)(a1 + 120) & 0x10) != 0 )
+  if ( (*((_DWORD *)&a1->0 + 1) & 0x10) != 0 )
   {
     v4 = 0;
   }
   else
   {
     v4 = 1;
-    if ( *(_BYTE *)(a1 + 388) != 5
-      || (v5 = *(_BYTE *)(a1 + 112) & 7, v5 == 4)
+    if ( a1->WaitBlockFill6[68] != 5
+      || (v5 = a1->WaitRegister.Flags & 7, v5 == 4)
       || v5 == 3
-      || *(_BYTE *)(a1 + 643) != 37
-      || (v6 = KiSignalThread((__int64)CurrentPrcb, a1, 257LL, 0LL), *(_BYTE *)(a1 + 112) |= 0x80u, !v6) )
+      || a1->WaitReason != 37
+      || (v6 = KiSignalThread(CurrentPrcb, (__int64)a1, 257LL, 0LL), a1->WaitRegister.Flags |= 0x80u, !v6) )
     {
-      _interlockedbittestandset((volatile signed __int32 *)(a1 + 120), 4u);
+      _interlockedbittestandset((volatile signed __int32 *)&a1->116 + 1, 4u);
     }
   }
-  *(_QWORD *)(a1 + 64) = 0LL;
-  KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 1, CurrentIrql);
+  a1->ThreadLock = 0LL;
+  KiExitDispatcher(CurrentPrcb, 0, (_PROCESSOR_NUMBER)1, 1u, CurrentIrql);
   return v4;
 }

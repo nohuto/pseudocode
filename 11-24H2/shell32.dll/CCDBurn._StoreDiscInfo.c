@@ -46,9 +46,9 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
   wchar_t v30[264]; // [rsp+80h] [rbp-80h] BYREF
 
   v5 = a3;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_SSD(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)lpData, a3, a1, lpData, a3);
+    WPP_SF_SSD(WPP_GLOBAL_Control->Logger, (__int64)lpData, a3, a1, lpData, a3);
   }
   *(_DWORD *)v24 = 0;
   *(_DWORD *)v23 = 0;
@@ -71,9 +71,10 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
     v11 = hKey;
     if ( DiscInfoUsingFilesystem < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x48u, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x48u, (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids);
       }
     }
     else
@@ -82,22 +83,24 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
       if ( *(_QWORD *)Data && !*(_DWORD *)v23 )
       {
         RegSetValueExW(hKey, L"TotalBytes", 0, 3u, Data, 8u);
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           LODWORD(lpDataa) = *(_DWORD *)Data;
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x44u,
             (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
             L"TotalBytes",
             lpDataa);
         }
         RegSetValueExW(v11, L"FreeBytes", 0, 3u, v29, 8u);
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           LODWORD(lpDatab) = *(_DWORD *)v29;
           WPP_SF_Sd(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x45u,
             (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
             L"FreeBytes",
@@ -105,11 +108,12 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
         }
       }
       RegSetValueExW(v11, L"Blank Disc", 0, 4u, v24, 4u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(lpDatac) = *(_DWORD *)v24;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x46u,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"Blank Disc",
@@ -117,11 +121,12 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
       }
       *(_DWORD *)v23 = *(_DWORD *)v26;
       RegSetValueExW(v11, L"Can Close", 0, 4u, v23, 4u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(lpDatad) = *(_DWORD *)v23;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x47u,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"Can Close",
@@ -151,11 +156,12 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
     {
       *(_DWORD *)v26 = v10;
       RegSetValueExW(v11, L"Live FS", 0, 4u, v26, 4u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(lpDatae) = *(_DWORD *)v26;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x49u,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"Live FS",
@@ -172,10 +178,11 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
           }
           while ( lpData[v12] );
           RegSetValueExW(v11, L"Disc Label", 0, 1u, (const BYTE *)lpData, 2 * v12 + 2);
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
           {
             WPP_SF_SS(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x4Au,
               (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
               L"Disc Label",
@@ -183,11 +190,12 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
           }
           *(_DWORD *)v23 = v5;
           RegSetValueExW(v11, L"Mastered", 0, 4u, v23, 4u);
-          if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
           {
             LODWORD(lpDataf) = *(_DWORD *)v23;
             WPP_SF_Sd(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x4Bu,
               (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
               L"Mastered",
@@ -204,10 +212,11 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
         }
         while ( v30[v13] );
         RegSetValueExW(v11, L"Disc Label", 0, 1u, (const BYTE *)v30, 2 * v13 + 2);
-        if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
         {
           WPP_SF_SS(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0x4Cu,
             (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
             L"Disc Label",
@@ -216,11 +225,12 @@ __int64 __fastcall CCDBurn::_StoreDiscInfo(wchar_t *a1, const wchar_t *lpData, _
       }
       LODWORD(hKey) = 1;
       RegSetValueExW(v11, L"Set", 0, 4u, (const BYTE *)&hKey, 4u);
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
       {
         LODWORD(lpDatag) = (_DWORD)hKey;
         WPP_SF_Sd(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x4Du,
           (__int64)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
           L"Set",

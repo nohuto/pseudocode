@@ -17,15 +17,15 @@
  *     ?unconditional_release_ref@?$com_ptr@Utype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@winrt@@@winrt@@AEAAXXZ
  */
 
-__int64 *__fastcall winrt::Windows::Foundation::IUnknown::operator=(__int64 *a1, __int64 *a2)
+__int64 *__fastcall winrt::Windows::Foundation::IUnknown::operator=(__int64 *a1, struct MenuItem *a2)
 {
-  if ( a1 != a2 )
+  if ( a1 != (__int64 *)a2 )
   {
     if ( *a1 )
     {
       winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(a1);
     }
-    *a1 = *a2;
+    *a1 = (__int64)a2->lpVtbl;
     Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef(a1);
   }
   return a1;

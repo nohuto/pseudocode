@@ -18,7 +18,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::l
   __int64 v8; // [rsp+30h] [rbp-18h]
 
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-    a1,
+    (RTL_SRWLOCK *)a1,
     &v7,
     a2);
   v5 = !std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Win32AppInfo>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>,0>>::_Lower_bound_duplicate<std::wstring>(

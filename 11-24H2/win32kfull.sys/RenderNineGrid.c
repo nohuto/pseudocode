@@ -96,7 +96,7 @@ int __fastcall RenderNineGrid(
   __int64 v85; // [rsp+80h] [rbp-C8h]
   __int64 v86; // [rsp+88h] [rbp-C0h]
   __int64 *v87; // [rsp+90h] [rbp-B8h]
-  __int64 v88; // [rsp+98h] [rbp-B0h]
+  int *v88; // [rsp+98h] [rbp-B0h]
   struct _SURFOBJ *v89; // [rsp+A0h] [rbp-A8h]
   SURFOBJ *v90; // [rsp+A8h] [rbp-A0h]
   CLIPOBJ *v91; // [rsp+B0h] [rbp-98h]
@@ -118,7 +118,7 @@ int __fastcall RenderNineGrid(
   v14 = a7;
   v87 = a7;
   v15 = a8;
-  v88 = (__int64)a8;
+  v88 = a8;
   v93 = a9;
   v94 = a10;
   v16 = a11 && (*a9 & 0x10) != 0;
@@ -138,9 +138,9 @@ int __fastcall RenderNineGrid(
     v99 = v23 + *(_DWORD *)a7 - left;
     LODWORD(v98) = v23 + v24 - right;
     v14 = v87;
-    v15 = (int *)v88;
+    v15 = v88;
   }
-  RenderNineGridInternal((__int64)a3, *(__int64 *)&prclSrc.left, &v98, v14, v15, a9, (int)a10, v16);
+  RenderNineGridInternal(a3, *(__int64 *)&prclSrc.left, &v98, v14, v15, a9, (int)a10, v16);
   *(_QWORD *)&prclSrc.left = 0LL;
   prclSrc.right = *(_DWORD *)pptlSrc.x - prclDest->left;
   prclSrc.bottom = *p_bottom - *p_top;

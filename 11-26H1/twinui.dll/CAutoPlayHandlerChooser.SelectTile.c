@@ -20,8 +20,8 @@ void __fastcall CAutoPlayHandlerChooser::SelectTile(CAutoPlayHandlerChooser *thi
   if ( v4 )
   {
     Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-      (__int64 *)this + 30,
-      (__int64)v4);
+      (RTL_SRWLOCK *)this + 30,
+      (struct IWICBitmapSource *)v4);
     (*(void (__fastcall **)(struct IAutoplayHandler *))(*(_QWORD *)v3 + 16LL))(v3);
     (*(void (__fastcall **)(CAutoPlayHandlerChooser *, _QWORD))(*(_QWORD *)this + 96LL))(this, 0LL);
   }

@@ -53,7 +53,7 @@ __int64 __fastcall CrmRpcSrvActivityAllocate(
   __int64 v38; // [rsp+C0h] [rbp-40h]
   int v39; // [rsp+C8h] [rbp-38h]
   int v40; // [rsp+CCh] [rbp-34h]
-  _QWORD *v41; // [rsp+D0h] [rbp-30h]
+  _QWORD **v41; // [rsp+D0h] [rbp-30h]
   __int64 v42; // [rsp+D8h] [rbp-28h]
   unsigned __int64 *v43; // [rsp+E0h] [rbp-20h]
   __int64 v44; // [rsp+E8h] [rbp-18h]
@@ -76,7 +76,12 @@ __int64 __fastcall CrmRpcSrvActivityAllocate(
   v28 = 0;
   Key[0] = v12;
   Key[1] = a3;
-  v13 = (unsigned __int64 *)bsearch(Key, &CrmActivityToPolicyTable, 0x5DuLL, 0xCuLL, CrmActivityPolicyTableCompare);
+  v13 = (unsigned __int64 *)bsearch(
+                              Key,
+                              &CrmActivityToPolicyTable,
+                              0x5DuLL,
+                              0xCuLL,
+                              (_CoreCrtNonSecureSearchSortCompareFunction)CrmActivityPolicyTableCompare);
   if ( !v13 )
   {
     if ( (unsigned int)(v12 - 9) > 0x7C || a3 - 301 > 0x7C )

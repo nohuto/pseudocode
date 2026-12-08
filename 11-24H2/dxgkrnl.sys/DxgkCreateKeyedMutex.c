@@ -25,9 +25,9 @@ __int64 __fastcall DxgkCreateKeyedMutex(DXGKEYEDMUTEX *a1, __int64 a2, __int64 a
   const volatile void *v8; // rdx
   DXGGLOBAL *Global; // rax
   int v10; // r14d
-  volatile void *v11; // rcx
+  char *v11; // rcx
   DXGKEYEDMUTEX *v12; // r15
-  volatile void *v13; // rcx
+  char *v13; // rcx
   unsigned __int64 v14; // rdi
   __int64 v15; // rax
   __int64 v16; // r8
@@ -79,7 +79,7 @@ __int64 __fastcall DxgkCreateKeyedMutex(DXGKEYEDMUTEX *a1, __int64 a2, __int64 a
       v11 = (char *)a1 + 12;
       if ( (unsigned __int64)a1 + 12 >= MmUserProbeAddress )
       {
-        v11 = (volatile void *)MmUserProbeAddress;
+        v11 = (char *)MmUserProbeAddress;
       }
       RtlCopyVolatileMemory(v11, &Source, 4uLL);
       v12 = v25[0];
@@ -87,7 +87,7 @@ __int64 __fastcall DxgkCreateKeyedMutex(DXGKEYEDMUTEX *a1, __int64 a2, __int64 a
       v13 = (char *)a1 + 8;
       if ( (unsigned __int64)a1 + 8 >= MmUserProbeAddress )
       {
-        v13 = (volatile void *)MmUserProbeAddress;
+        v13 = (char *)MmUserProbeAddress;
       }
       RtlCopyVolatileMemory(v13, &v24, 4uLL);
       DXGKEYEDMUTEX::ReleaseReference(v12);

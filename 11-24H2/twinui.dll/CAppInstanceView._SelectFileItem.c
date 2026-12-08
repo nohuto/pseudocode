@@ -56,7 +56,7 @@ __int64 __fastcall CAppInstanceView::_SelectFileItem(
       {
         v20 = 0LL;
         v21 = 0LL;
-        Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)&v21 + 1, (__int64)a3);
+        Microsoft::WRL::ComPtr<IShellItem>::operator=((__int64 *)&v21 + 1, a3);
         SelectionMode = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                           (LPVOID *)&v20,
                           (__int64)a2,
@@ -122,7 +122,7 @@ __int64 __fastcall CAppInstanceView::_SelectFileItem(
           v10[1] = 0LL;
           v10[2] = 0LL;
           v10[3] = 0LL;
-          Microsoft::WRL::ComPtr<IShellItem>::operator=(v10 + 3, (__int64)a3);
+          Microsoft::WRL::ComPtr<IShellItem>::operator=(v10 + 3, a3);
           SelectionMode = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                             v11,
                             (__int64)a2,

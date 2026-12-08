@@ -20,28 +20,14 @@ BOOLEAN RtlDosPathNameToRelativeNtPathName_U(
   v9.m128i_i64[0] = 0LL;
   if ( !DosFileName )
   {
-    return (int)RtlpDosPathNameToRelativeNtPathName(
-                  2,
-                  &v9,
-                  0LL,
-                  &NtFileName->Length,
-                  0LL,
-                  FilePart,
-                  (__int64)RelativeName) >= 0;
+    return (int)RtlpDosPathNameToRelativeNtPathName(2, &v9, 0LL, &NtFileName->Length, 0LL, FilePart, RelativeName) >= 0;
   }
   v7 = wcslen(DosFileName);
   if ( v7 <= 0x7FFE )
   {
     v9.m128i_i16[0] = 2 * v7;
     v9.m128i_i16[1] = 2 * v7 + 2;
-    return (int)RtlpDosPathNameToRelativeNtPathName(
-                  2,
-                  &v9,
-                  0LL,
-                  &NtFileName->Length,
-                  0LL,
-                  FilePart,
-                  (__int64)RelativeName) >= 0;
+    return (int)RtlpDosPathNameToRelativeNtPathName(2, &v9, 0LL, &NtFileName->Length, 0LL, FilePart, RelativeName) >= 0;
   }
   return 0;
 }

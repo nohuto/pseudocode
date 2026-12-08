@@ -48,7 +48,7 @@ __int64 __fastcall MiSwapHardFaultPage(__int64 *a1, const __m128i *a2, __int64 a
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v12);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v12);
     }
     while ( *(__int64 *)(a3 + 24) < 0 );
   }

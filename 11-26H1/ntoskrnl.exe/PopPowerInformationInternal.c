@@ -201,7 +201,7 @@ __int64 __fastcall PopPowerInformationInternal(
   _QWORD *v96; // rax
   int VmCppcConfig; // eax
   PVOID v98; // rax
-  PVOID v99; // rdi
+  void *v99; // rdi
   int v100; // r15d
   SIZE_T v101; // rdx
   PVOID v102; // rax
@@ -232,7 +232,7 @@ __int64 __fastcall PopPowerInformationInternal(
   int v127; // edi
   _QWORD *v128; // rax
   PVOID v129; // rax
-  PVOID v130; // rdi
+  void *v130; // rdi
   _DWORD *v131; // rax
   void *v132; // r11
   _BYTE *v133; // rax

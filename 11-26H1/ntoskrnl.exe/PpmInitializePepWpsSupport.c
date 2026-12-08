@@ -34,7 +34,7 @@ __int64 __fastcall PpmInitializePepWpsSupport(char a1, char a2)
   PpmHeteroHgsUpdateWorkItem.Parameter = 0LL;
   PpmHeteroHgsUpdateWorkItem.List.Flink = 0LL;
   PpmAcquireLock((struct _KTHREAD **)&PpmPerfPolicyLock);
-  PopExecuteOnTargetProcessors((__int64)&PpmCheckRegistered, (__int64)PpmWpsPepProcessorInit, 0LL, 0LL);
+  PopExecuteOnTargetProcessors(&PpmCheckRegistered, (__int64)PpmWpsPepProcessorInit, 0LL, 0LL);
   PpmReinitializeHeteroEngine(1, 1, 0);
   return 0LL;
 }

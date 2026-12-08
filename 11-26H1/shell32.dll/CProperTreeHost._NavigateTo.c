@@ -65,9 +65,9 @@ __int64 __fastcall CProperTreeHost::_NavigateTo(CProperTreeHost *this, IUnknown 
   __int64 v20; // rcx
   __int64 v21; // rcx
   __int64 v22; // rcx
-  BOOL v23; // ebx
-  BOOL v24; // r14d
-  BOOL v25; // r15d
+  _BOOL8 v23; // rbx
+  _BOOL8 v24; // r14
+  _BOOL8 v25; // r15
   char v26; // r12
   __int64 v27; // rcx
   __int64 v28; // rcx
@@ -232,7 +232,7 @@ LABEL_40:
   if ( SHGetIDListFromObject(a2, &ppidl) >= 0 )
   {
     v23 = ShouldNavPaneContextMenuShowAllFoldersOption();
-    v24 = ShouldNavPaneContextMenuShowLibrariesOption() != 0;
+    v24 = (unsigned int)ShouldNavPaneContextMenuShowLibrariesOption() != 0;
     v25 = ShouldNavPaneContextMenuShowExpandToCurrentFolderOption();
     v26 = (unsigned int)IsDelegateRegId((__int64)ppidl) != 0;
     if ( FileExplorerTelemetry::IsEnabled(v27) )

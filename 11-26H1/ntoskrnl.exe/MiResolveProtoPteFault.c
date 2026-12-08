@@ -151,7 +151,7 @@ LABEL_20:
         }
         if ( (PteShadow & 8) != 0 )
         {
-          return (unsigned int)MiResolvePageFileFault((unsigned __int64 *)a1, (__int64 *)v9, v41, a3);
+          return (unsigned int)MiResolvePageFileFault((unsigned __int64 *)a1, (_SLIST_ENTRY *)v9, v41, a3);
         }
         if ( (v6 & 1) != 0 )
         {

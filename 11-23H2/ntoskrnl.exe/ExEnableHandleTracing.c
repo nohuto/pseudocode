@@ -114,7 +114,7 @@ LABEL_26:
   *(_BYTE *)(a1 + 44) |= 2u;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 56), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 56));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 56));
   }
   KeAbPostRelease(a1 + 56);
   KeLeaveCriticalRegionThread((__int64)CurrentThread);

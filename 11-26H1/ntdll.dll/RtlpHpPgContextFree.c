@@ -66,17 +66,17 @@ __int64 __fastcall RtlpHpPgContextFree(__int64 a1, unsigned __int64 a2, __int64 
   unsigned __int64 v51; // rcx
   unsigned int v52; // ecx
   unsigned __int64 v53; // r11
-  void *v54; // rdi
+  unsigned __int64 v54; // rdi
   unsigned __int64 v56; // [rsp+30h] [rbp-58h]
   unsigned __int64 v57; // [rsp+38h] [rbp-50h]
   PVOID BaseAddress; // [rsp+40h] [rbp-48h] BYREF
   ULONG_PTR RegionSize[8]; // [rsp+48h] [rbp-40h] BYREF
   unsigned __int64 OldProtection; // [rsp+90h] [rbp+8h] BYREF
-  void *v61; // [rsp+98h] [rbp+10h]
+  unsigned __int64 v61; // [rsp+98h] [rbp+10h]
   __int64 v62; // [rsp+A0h] [rbp+18h]
 
   v62 = a3;
-  v61 = (void *)a2;
+  v61 = a2;
   RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 96));
   BusyDescriptor = (_RTL_BALANCED_NODE *)RtlpHpPgFindBusyDescriptor(a1, a2);
   v8 = 0LL;
@@ -380,7 +380,7 @@ LABEL_65:
   else
   {
     v54 = v61;
-    ((void (__fastcall *)(_QWORD, void *, _QWORD, __int64))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 32)))(
+    ((void (__fastcall *)(_QWORD, unsigned __int64, _QWORD, __int64))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 32)))(
       *(_QWORD *)a1,
       v61,
       (unsigned int)v62,
@@ -388,18 +388,18 @@ LABEL_65:
   }
   if ( *(_WORD *)(a1 + 92) )
   {
-    if ( ((int (__fastcall *)(_QWORD, void *, __int64, _QWORD))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 24)))(
+    if ( ((int (__fastcall *)(_QWORD, unsigned __int64, __int64, _QWORD))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 24)))(
            *(_QWORD *)a1,
            v54,
            4096LL,
            0LL) >= 0 )
     {
       *(_QWORD *)v54 = v9;
-      *((_WORD *)v54 + 4) = RtlCaptureStackBackTrace(0, 0x1FEu, (PVOID *)v54 + 2, 0LL);
+      *(_WORD *)(v54 + 8) = RtlCaptureStackBackTrace(0, 0x1FEu, (PVOID *)(v54 + 16), 0LL);
       if ( (*(_BYTE *)(v9 + 25) & 2) == 0 )
       {
         RegionSize[0] = 4096LL;
-        BaseAddress = v54;
+        BaseAddress = (PVOID)v54;
         LODWORD(OldProtection) = 0;
         ZwProtectVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, RegionSize, 2u, (PULONG)&OldProtection);
       }

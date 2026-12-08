@@ -32,7 +32,7 @@ __int64 __fastcall PciBusAttemptPowerResetChildDevice(__int64 a1)
   __int64 v12; // r9
   _LIST_ENTRY *v13; // rdx
   _LIST_ENTRY *v14; // rdx
-  ULONG RemlockSize[2]; // [rsp+20h] [rbp-18h]
+  __int64 RemlockSize; // [rsp+20h] [rbp-18h]
   char v16; // [rsp+80h] [rbp+48h]
   __int16 v17; // [rsp+90h] [rbp+58h] BYREF
   __int64 v18; // [rsp+98h] [rbp+60h] BYREF
@@ -158,13 +158,8 @@ __int64 __fastcall PciBusAttemptPowerResetChildDevice(__int64 a1)
   {
     IoReleaseRemoveLockEx(v1 + 1, (PVOID)0x20747352, 0x20u);
   }
-  RemlockSize[0] = v6;
-  PciEtwLogWriteEx(
-    0,
-    5,
-    (int *)a1,
-    (const wchar_t *)L"End Power Controller Reset (PCR) with status 0x%x",
-    *(_QWORD *)RemlockSize);
+  LODWORD(RemlockSize) = v6;
+  PciEtwLogWriteEx(0, 5, (int *)a1, (const wchar_t *)L"End Power Controller Reset (PCR) with status 0x%x", RemlockSize);
   if ( Flink )
   {
     *(_QWORD *)(Flink + 184) = v4;

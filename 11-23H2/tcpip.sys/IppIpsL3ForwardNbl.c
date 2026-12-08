@@ -83,18 +83,7 @@ void __fastcall IppIpsL3ForwardNbl(NET_BUFFER_LIST *Nbl, char a2, __int64 a3)
       v16 = (unsigned int *)(v13 + 12);
       v17 = (unsigned __int8)v13[9];
 LABEL_7:
-      IppLogPacketDiscard(
-        *(_WORD *)(v10 + 28),
-        v17,
-        v16,
-        v15,
-        128,
-        1,
-        0,
-        (__int64)v8,
-        *(_DWORD **)(v5 + 8),
-        3,
-        -536854194);
+      IppLogPacketDiscard(*(_WORD *)(v10 + 28), v17, v16, v15, 128, 1, 0, v8, *(_DWORD **)(v5 + 8), 3, -536854194);
       v8->Status = -1073700846;
 LABEL_8:
       LOBYTE(v18) = 1;
@@ -183,7 +172,7 @@ LABEL_8:
         278,
         v32,
         0,
-        (__int64)v8,
+        v8,
         *(_DWORD **)(v5 + 8),
         3,
         -536854194);

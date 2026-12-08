@@ -54,7 +54,7 @@ __int64 __fastcall DrvAddMirrorDriversToRemoteList(__int64 a1)
   __m128i BackTrace[10]; // [rsp+108h] [rbp+0h] BYREF
   WCHAR SourceString[40]; // [rsp+1A8h] [rbp+A0h] BYREF
 
-  v1 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  v1 = *(_QWORD *)(SGDGetSessionState() + 24);
   v14 = *(_DWORD *)(v1 + 1416);
   DeviceObject = 0LL;
   FileObject = 0LL;

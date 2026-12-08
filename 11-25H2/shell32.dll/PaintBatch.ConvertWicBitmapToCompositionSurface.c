@@ -31,7 +31,7 @@ __int64 (__fastcall ***__fastcall PaintBatch::ConvertWicBitmapToCompositionSurfa
   int v9; // ecx
   float QualityDownscaleFactor; // xmm1_4
   __int64 **v11; // rcx
-  __int64 (__fastcall ***v12)(_QWORD, void *, _QWORD **); // rdi
+  __int64 (__fastcall **v12)(_QWORD, void *, _QWORD **); // rdi
   __int64 v13; // rbx
   int v14; // eax
   int v15; // eax
@@ -134,7 +134,7 @@ __int64 (__fastcall ***__fastcall PaintBatch::ConvertWicBitmapToCompositionSurfa
       (__int64 *)&v24,
       (unsigned int *)&v20,
       (unsigned int *)&v19);
-    v12 = v21;
+    v12 = (__int64 (__fastcall **)(_QWORD, void *, _QWORD **))v21;
     winrt::impl::as<Windows::UI::Composition::ICompositionDrawingSurfaceInterop,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
       &v20,
       v21);
@@ -170,7 +170,7 @@ __int64 (__fastcall ***__fastcall PaintBatch::ConvertWicBitmapToCompositionSurfa
         (const char *)(unsigned int)v15,
         1);
     }
-    *a2 = (__int64 (__fastcall **)(_QWORD, void *, _QWORD **))v12;
+    *a2 = v12;
     if ( v26 )
     {
       winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v26);

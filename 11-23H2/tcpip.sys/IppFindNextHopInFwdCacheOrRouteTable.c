@@ -42,7 +42,7 @@ volatile signed __int32 *__fastcall IppFindNextHopInFwdCacheOrRouteTable(
   v21 = 0LL;
   v23 = 0;
   v7 = (void *)a4;
-  ScopeId = IppGetScopeId((unsigned int *)a2, (__int64)a4);
+  ScopeId = IppGetScopeId((_LIST_ENTRY *)a2, (__int64)a4);
   v9 = *(_BYTE *)(a2 + 408);
   v10 = ScopeId;
   v11 = 1;

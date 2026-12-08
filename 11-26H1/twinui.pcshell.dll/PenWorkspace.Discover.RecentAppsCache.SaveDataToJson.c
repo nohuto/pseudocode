@@ -101,8 +101,8 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::SaveDataToJson(
   __int64 v77; // rdx
   __int64 v78; // rdx
   __int64 v79; // rdx
-  __int64 *v80; // rsi
-  __int64 v81; // rsi
+  struct Windows::Data::Json::IJsonObject **v80; // rsi
+  struct Windows::Data::Json::IJsonObject *v81; // rsi
   __int64 v82; // rdi
   HSTRING_HEADER *v83; // rax
   __int64 v84; // [rsp+20h] [rbp-69h] BYREF
@@ -117,12 +117,12 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::SaveDataToJson(
   int v93; // [rsp+70h] [rbp-19h]
   int v94; // [rsp+74h] [rbp-15h]
   __int64 (__fastcall ***v95)(_QWORD, GUID *, _QWORD); // [rsp+78h] [rbp-11h] BYREF
-  __int64 *v96; // [rsp+80h] [rbp-9h]
+  struct Windows::Data::Json::IJsonObject **v96; // [rsp+80h] [rbp-9h]
   HSTRING_HEADER hstringHeader; // [rsp+88h] [rbp-1h] BYREF
   HSTRING string; // [rsp+A0h] [rbp+17h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
 
-  v96 = (__int64 *)a2;
+  v96 = a2;
   *a2 = 0LL;
   v85 = 0LL;
   v86 = 0LL;
@@ -249,7 +249,10 @@ LABEL_148:
           v83 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(
                   &hstringHeader,
                   (const WCHAR **)&off_180753380);
-          LODWORD(v3) = ((__int64 (__fastcall *)(__int64, PVOID, __int64))v3)(v81, v83[1].Reserved.Reserved1, v82);
+          LODWORD(v3) = ((__int64 (__fastcall *)(struct Windows::Data::Json::IJsonObject *, PVOID, __int64))v3)(
+                          v81,
+                          v83[1].Reserved.Reserved1,
+                          v82);
           if ( (int)v3 >= 0 )
           {
             Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease(&v92);

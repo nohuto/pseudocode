@@ -52,7 +52,10 @@ __int64 __fastcall WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::
   v6 = v5;
   if ( v5 >= 0 )
   {
-    v7 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v22, a1, a3);
+    v7 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+           (struct tagRECT *)v22,
+           a1,
+           a3);
     v25 = 0LL;
     v23 = off_1807A2288;
     v24 = *(_OWORD *)v7;
@@ -140,7 +143,10 @@ __int64 __fastcall WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::
       *(_BYTE *)(a3 + 92) = v19[0];
       *(_BYTE *)(a3 + 2) = 1;
     }
-    v16 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v22, a1, a3);
+    v16 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+            (struct tagRECT *)v22,
+            a1,
+            a3);
     v28 = 0LL;
     v26 = off_1807A2258;
     v27 = *(_OWORD *)v16;

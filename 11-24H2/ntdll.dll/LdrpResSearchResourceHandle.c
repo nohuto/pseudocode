@@ -39,7 +39,7 @@ NTSTATUS __fastcall LdrpResSearchResourceHandle(
   unsigned int v17; // r12d
   ULONG v18; // edi
   PVOID Heap; // rax
-  int File; // edi
+  NTSTATUS File; // edi
   _DWORD *v21; // rbx
   int v22; // edx
   unsigned int v23; // ecx
@@ -130,7 +130,7 @@ NTSTATUS __fastcall LdrpResSearchResourceHandle(
   }
   if ( (unsigned __int64)(FileHandle - 1) > 0xFFFFFFFFFFFFFFFDuLL )
   {
-    File = -1073741811;
+    File = STATUS_INVALID_PARAMETER;
     v30 = -1073741811;
     Heap = 0LL;
     goto LABEL_54;
@@ -209,14 +209,14 @@ NTSTATUS __fastcall LdrpResSearchResourceHandle(
         goto LABEL_19;
       }
 LABEL_69:
-      File = -1073741701;
+      File = STATUS_INVALID_IMAGE_FORMAT;
 LABEL_70:
       v30 = File;
       Heap = 0LL;
       goto LABEL_54;
     }
 LABEL_86:
-    File = -1073741687;
+    File = STATUS_RESOURCE_DATA_NOT_FOUND;
     goto LABEL_70;
   }
   if ( v50 != 523 || v47 != 0xAA64 && v47 != 0x8664 )
@@ -251,7 +251,7 @@ LABEL_19:
   BaseAddress[0] = Heap;
   if ( !Heap )
   {
-    File = -1073741801;
+    File = STATUS_NO_MEMORY;
     v30 = -1073741801;
     goto LABEL_54;
   }
@@ -347,7 +347,7 @@ LABEL_49:
               else
               {
                 *v26 = v27 + 1;
-                File = -1073741789;
+                File = STATUS_BUFFER_TOO_SMALL;
                 v30 = -1073741789;
                 Heap = BaseAddress[0];
               }
@@ -359,7 +359,7 @@ LABEL_49:
     }
     else
     {
-      File = -1073741701;
+      File = STATUS_INVALID_IMAGE_FORMAT;
       v30 = -1073741701;
     }
   }

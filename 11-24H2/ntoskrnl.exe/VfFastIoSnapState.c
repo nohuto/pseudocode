@@ -18,7 +18,7 @@
  *     ViIoCallbackSnapState
  */
 
-_DWORD *__fastcall VfFastIoSnapState(__int64 a1)
+_DWORD *__fastcall VfFastIoSnapState(struct _DRIVER_OBJECT *a1)
 {
   if ( !ViIoCallbacksInitialized || (MmVerifierData & 0x10) == 0 )
   {
@@ -26,7 +26,7 @@ _DWORD *__fastcall VfFastIoSnapState(__int64 a1)
   }
   if ( !KeAreInterruptsEnabled() )
   {
-    CarReportRuleViolationFromNt(0xC9u, 0xC2uLL, 0LL, 0LL, 0LL, 4, *(_QWORD *)(a1 + 24));
+    CarReportRuleViolationFromNt(201, 194LL, 0LL, 0LL, 0LL, 4u, (unsigned __int64)a1->DriverStart);
   }
   return ViIoCallbackSnapState();
 }

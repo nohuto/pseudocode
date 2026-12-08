@@ -30,7 +30,11 @@ void __fastcall CVirtualDesktopContainerElement::ItemAdded(
 
   v7 = *((_QWORD *)this + 4);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v7);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v8, &v7, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v8,
+    &v7,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v7);
   v11 = 0LL;
   ElementHelpers::GetAncestorElementOfType(&v10, (__int64)this - 208);

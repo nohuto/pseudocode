@@ -57,7 +57,7 @@ __int64 __fastcall EmpParseInfDatabase(_BYTE *a1, unsigned int a2)
   v7 = _InterlockedExchangeAdd64((volatile signed __int64 *)&EmpParseLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v7 & 2) != 0 && (v7 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&EmpParseLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EmpParseLock);
   }
   KeAbPostRelease((ULONG_PTR)&EmpParseLock);
   return (unsigned int)v6;

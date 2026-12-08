@@ -331,7 +331,11 @@ LABEL_4:
     *((_QWORD *)&v120[1] + 1) = v135.m128i_i64[0];
     DWORD1(v120[1]) = v133.m128i_i32[3];
     v121 = v135.m128i_i32[3];
-    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v120, (float *)&v113 + 1, (float *)&v113 + 2, 0LL);
+    Matrix3x3::Get2DScaleDimensionsWithPerspective(
+      (__int64)v120,
+      (struct D2D_SIZE_F *)((char *)&v113 + 4),
+      (float *)&v113 + 2,
+      0LL);
     v12 = HIDWORD(v113);
     v103 = HIDWORD(v113);
   }

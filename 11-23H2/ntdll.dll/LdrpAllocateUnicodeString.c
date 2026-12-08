@@ -10,16 +10,16 @@
  *     NtdllpAllocateStringRoutine
  */
 
-__int64 __fastcall LdrpAllocateUnicodeString(__int64 a1, int a2)
+__int64 __fastcall LdrpAllocateUnicodeString(_UNICODE_STRING *a1, int a2)
 {
   unsigned int v2; // ebx
   unsigned int v3; // edi
-  PVOID StringRoutine; // rax
+  wchar_t *StringRoutine; // rax
 
   v2 = 0;
   v3 = a2 + 2;
-  *(_DWORD *)a1 = 0;
-  *(_QWORD *)(a1 + 8) = 0LL;
+  *(_DWORD *)&a1->Length = 0;
+  a1->Buffer = 0LL;
   if ( (unsigned int)(a2 + 2) > 0xFFFE )
   {
     return (unsigned int)-1073741562;
@@ -30,11 +30,11 @@ __int64 __fastcall LdrpAllocateUnicodeString(__int64 a1, int a2)
   }
   else
   {
-    StringRoutine = NtdllpAllocateStringRoutine(v3);
-    *(_QWORD *)(a1 + 8) = StringRoutine;
+    StringRoutine = (wchar_t *)NtdllpAllocateStringRoutine(v3);
+    a1->Buffer = StringRoutine;
     if ( StringRoutine )
     {
-      *(_WORD *)(a1 + 2) = v3;
+      a1->MaximumLength = v3;
     }
     else
     {

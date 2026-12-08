@@ -59,7 +59,7 @@ __int64 __fastcall CDecodeStream::FilterAccess(CDecodeStream *this)
                  0LL);
           if ( v7 < 0 )
           {
-            SafeRelease<IViewSettings>((__int64 *)this + 1);
+            SafeRelease<IViewSettings>((IUnknown *)this + 1);
           }
           else if ( !*v4 )
           {

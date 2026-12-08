@@ -25,10 +25,10 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::EventHandle
   __int64 result; // rax
   volatile signed __int32 *v9[5]; // [rsp+20h] [rbp-28h] BYREF
   struct IUnknown v10; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+60h] [rbp+18h] BYREF
+  RTL_SRWLOCK v11; // [rsp+60h] [rbp+18h] BYREF
   volatile signed __int32 *v12; // [rsp+68h] [rbp+20h] BYREF
 
-  v11 = a3;
+  v11.Ptr = (PVOID)a3;
   winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(
     (__int64 *)(a1 + 16),
     &v10);
@@ -44,7 +44,7 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::EventHandle
              v9);
       v7 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
              &v11,
-             &v12);
+             (RECT *)&v12);
       v5(Release, v7, v6);
       winrt::handle_type<winrt::impl::hstring_traits>::close(&v12);
       winrt::handle_type<winrt::impl::hstring_traits>::close(v9);

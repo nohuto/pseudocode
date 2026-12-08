@@ -33,7 +33,7 @@ void __fastcall MiRemovePendingBadPageNode(unsigned __int64 a1)
   }
   if ( v2 )
   {
-    RtlAvlRemoveNode((unsigned __int64 *)&qword_140E30040, (__int64)v2);
+    RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E30040, (__int64)v2);
     v3 = (_QWORD *)qword_140E30068;
     if ( *(PVOID **)qword_140E30068 != &qword_140E30060 )
     {

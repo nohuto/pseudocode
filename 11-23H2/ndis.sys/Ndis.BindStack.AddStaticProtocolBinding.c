@@ -27,7 +27,7 @@ __int64 __fastcall Ndis::BindStack::AddStaticProtocolBinding(Ndis::BindStack *th
   Ndis::BindStack::BuildProtocolLink(v3, &v7, &DestinationString);
   if ( v7
     && Rtl::KArray<wistd::unique_ptr<NDIS_BIND_PROTOCOL_LINK,wistd::default_delete<NDIS_BIND_PROTOCOL_LINK>>,1>::insertSortedUnique(
-         (__int64)this,
+         this,
          (__int64 *)&v7) )
   {
     v4 = v7;

@@ -63,7 +63,7 @@ LABEL_7:
   }
   wil::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>(
     &v17,
-    (__int64)*v11);
+    *v11);
   v15 = v17;
   if ( v17 )
   {

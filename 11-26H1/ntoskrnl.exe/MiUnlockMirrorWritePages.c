@@ -18,7 +18,7 @@ __int64 __fastcall MiUnlockMirrorWritePages(__int64 a1, __int64 a2)
   int v6; // edx
   unsigned __int8 v7; // cl
   __int64 result; // rax
-  unsigned int v9; // [rsp+40h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = 0LL;
   v3 = 48 * a1 - 0x220000000000LL;
@@ -35,7 +35,7 @@ __int64 __fastcall MiUnlockMirrorWritePages(__int64 a1, __int64 a2)
   }
   do
   {
-    v9 = 0;
+    v9.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
     {
       do

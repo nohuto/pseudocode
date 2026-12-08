@@ -272,7 +272,9 @@ __int64 __fastcall BluetoothControls::BluetoothVolumeAndMute::RuntimeClassInitia
       &v31,
       v25);
     wistd::function<void (enum Microsoft::Bluetooth::Audio::Internal::BluetoothLEAudioSupportedState const &)>::~function<void (enum Microsoft::Bluetooth::Audio::Internal::BluetoothLEAudioSupportedState const &)>((__int64)v40);
-    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)this + 13, (__int64)v38);
+    wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
+      (struct IControlChangeNotifyVtbl *)((char *)this + 104),
+      v38);
     PropVariantClear(&pvar);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v32);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v33);
@@ -284,7 +286,7 @@ __int64 __fastcall BluetoothControls::BluetoothVolumeAndMute::RuntimeClassInitia
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x5A9,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
                            v26);
   }
   return result;

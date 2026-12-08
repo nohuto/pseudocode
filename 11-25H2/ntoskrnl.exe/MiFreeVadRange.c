@@ -86,7 +86,7 @@ LABEL_35:
         }
         MiDeleteVad(a1, v17);
 LABEL_11:
-        if ( (WORD2(PerfGlobalGroupMask) & 0x8000) != 0 )
+        if ( (WORD2(PerfGlobalGroupMask[0]) & 0x8000) != 0 )
         {
           PerfInfoLogVirtualFree(v14, v13 - v14 + 1, v18, 0x8000);
         }

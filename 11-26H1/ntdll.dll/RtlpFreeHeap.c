@@ -28,7 +28,7 @@
 
 __int64 __fastcall RtlpFreeHeap(__int64 a1, int a2, unsigned __int64 a3, char *a4)
 {
-  __int64 v5; // rsi
+  unsigned __int64 v5; // rsi
   int v7; // edi
   unsigned int v8; // r13d
   int v9; // r15d
@@ -84,7 +84,7 @@ __int64 __fastcall RtlpFreeHeap(__int64 a1, int a2, unsigned __int64 a3, char *a
   unsigned __int64 v60; // [rsp+60h] [rbp-68h]
   unsigned __int64 v61; // [rsp+68h] [rbp-60h]
   unsigned __int64 v62; // [rsp+70h] [rbp-58h]
-  __int64 v63; // [rsp+78h] [rbp-50h]
+  unsigned __int64 v63; // [rsp+78h] [rbp-50h]
   int v64; // [rsp+88h] [rbp-40h]
   int v65; // [rsp+98h] [rbp-30h]
 

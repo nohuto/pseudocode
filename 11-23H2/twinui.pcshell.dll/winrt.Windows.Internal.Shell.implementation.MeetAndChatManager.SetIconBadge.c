@@ -49,7 +49,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatMana
   LPCWCH lpString2[2]; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v29; // [rsp+68h] [rbp-98h]
   unsigned __int64 v30; // [rsp+70h] [rbp-90h]
-  _WORD v31[7]; // [rsp+A2h] [rbp-5Eh] BYREF
+  WCHAR v31[7]; // [rsp+A2h] [rbp-5Eh] BYREF
   WCHAR String1[128]; // [rsp+B0h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1D8h] [rbp+D8h]
 

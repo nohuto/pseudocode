@@ -8,27 +8,29 @@
  *     memset
  */
 
-__int64 __fastcall DpiFdoStopDeviceAndReleasePostDisplayOwnership(__int64 a1)
+__int64 __fastcall DpiFdoStopDeviceAndReleasePostDisplayOwnership(struct _DEVICE_OBJECT *a1)
 {
-  __int64 v1; // rbx
+  PVOID DeviceExtension; // rbx
   unsigned int v2; // esi
   char v3; // al
   __int64 v4; // rdi
   int v5; // eax
   __int64 result; // rax
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   v2 = -1073741637;
-  v3 = *(_BYTE *)(v1 + 3920);
-  v4 = *(_QWORD *)(v1 + 40);
-  if ( (v3 & 4) == 0 || (*(_BYTE *)(v1 + 3920) = v3 & 0xFB, *(_DWORD *)(v4 + 136) < 0x3003u) || !*(_QWORD *)(v4 + 736) )
+  v3 = *((_BYTE *)DeviceExtension + 3920);
+  v4 = *((_QWORD *)DeviceExtension + 5);
+  if ( (v3 & 4) == 0
+    || (*((_BYTE *)DeviceExtension + 3920) = v3 & 0xFB, *(_DWORD *)(v4 + 136) < 0x3003u)
+    || !*(_QWORD *)(v4 + 736) )
   {
 LABEL_6:
     xmmword_1C0140760 = 0LL;
     DWORD2(xmmword_1C0140760) = -1;
     xmmword_1C0140750 = 0LL;
     memset(&xmmword_1C0140770, 0, 0x80uLL);
-    if ( !*(_BYTE *)(v1 + 1154) )
+    if ( !*((_BYTE *)DeviceExtension + 1154) )
     {
 LABEL_7:
       dword_1C014083C = 0;
@@ -39,7 +41,7 @@ LABEL_7:
   HIDWORD(xmmword_1C0140760) = 0;
   v5 = DpiDxgkDdiStopDeviceAndReleasePostDisplayOwnership(
          v4,
-         *(_QWORD *)(v1 + 48),
+         *((_QWORD *)DeviceExtension + 6),
          (unsigned int)dword_1C01407F4,
          (unsigned int *)&xmmword_1C0140750);
   v2 = v5;
@@ -54,7 +56,7 @@ LABEL_7:
     DWORD2(xmmword_1C0140760) = -3;
     goto LABEL_7;
   }
-  if ( !*(_BYTE *)(v1 + 1154) )
+  if ( !*((_BYTE *)DeviceExtension + 1154) )
   {
     dword_1C014083C = 2;
   }

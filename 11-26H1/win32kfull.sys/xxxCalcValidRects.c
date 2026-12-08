@@ -81,7 +81,7 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1)
   __int64 v44; // rax
   __int64 v45; // r14
   __int16 v46; // r15
-  int v47; // edx
+  LONG v47; // edx
   int v48; // ecx
   __int64 NewMonitor; // rax
   unsigned __int16 v50; // dx
@@ -132,13 +132,13 @@ __int64 __fastcall xxxCalcValidRects(struct tagSMWP *a1)
   int v95; // [rsp+80h] [rbp-88h]
   unsigned int v96; // [rsp+84h] [rbp-84h]
   __int128 v97; // [rsp+88h] [rbp-80h] BYREF
-  _DWORD v98[4]; // [rsp+98h] [rbp-70h] BYREF
+  RECT v98; // [rsp+98h] [rbp-70h] BYREF
   ULONG_PTR v99[2]; // [rsp+A8h] [rbp-60h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+B8h] [rbp-50h] BYREF
   __int128 v101; // [rsp+C8h] [rbp-40h] BYREF
   __int128 v102; // [rsp+D8h] [rbp-30h]
   __int64 v103; // [rsp+E8h] [rbp-20h]
-  __int128 v104; // [rsp+F0h] [rbp-18h]
+  __int128 v104; // [rsp+F0h] [rbp-18h] BYREF
   __int128 v105; // [rsp+100h] [rbp-8h] BYREF
   __int128 v106; // [rsp+110h] [rbp+8h] BYREF
   __int128 *v107; // [rsp+120h] [rbp+18h]
@@ -411,12 +411,12 @@ LABEL_65:
     v45 = v44;
     v46 = v44 ? *(_WORD *)(*(_QWORD *)(v44 + 40) + 60LL) : 0;
     v47 = *((_DWORD *)v7 + 5);
-    v98[0] = *((_DWORD *)v7 + 4);
-    v98[2] = *((_DWORD *)v7 + 6) + v98[0];
+    v98.left = *((_DWORD *)v7 + 4);
+    v98.right = *((_DWORD *)v7 + 6) + v98.left;
     v48 = *((_DWORD *)v7 + 7);
-    v98[1] = v47;
-    v98[3] = v47 + v48;
-    NewMonitor = GetNewMonitor(v9, v98, 0LL);
+    v98.top = v47;
+    v98.bottom = v47 + v48;
+    NewMonitor = GetNewMonitor(v9, &v98, 0LL);
     if ( NewMonitor )
     {
       if ( v45 != NewMonitor )
@@ -424,7 +424,7 @@ LABEL_65:
         v50 = *(_WORD *)(*(_QWORD *)(NewMonitor + 40) + 60LL);
         if ( v46 != v50 )
         {
-          *((_DWORD *)v7 + 39) ^= ((unsigned __int8)*((_DWORD *)v7 + 39) ^ (unsigned __int8)((unsigned __int8)xxxAppAdjustDpiCandidateRect(v9, v50, v98, (_DWORD *)v7 + 34) << 7)) & 0x80;
+          *((_DWORD *)v7 + 39) ^= ((unsigned __int8)*((_DWORD *)v7 + 39) ^ (unsigned __int8)((unsigned __int8)xxxAppAdjustDpiCandidateRect(v9, v50, &v98, (RECT *)((char *)v7 + 136)) << 7)) & 0x80;
         }
       }
     }
@@ -461,7 +461,7 @@ LABEL_65:
   v57 = v106;
   v58 = DWORD2(v106) - v106;
   v95 = HIDWORD(v106) - DWORD1(v106);
-  v59 = xxxSendTransformableMessageTimeout(v9, 0x83u, 0, 0, 0LL, 1, 0);
+  v59 = xxxSendTransformableMessageTimeout((_SLIST_HEADER **)v9, 131LL, 1uLL, (void **)&v104, 0, 0, 0LL, 1, 0);
   if ( (unsigned int)IsStillWindowC(*((HWND *)v7 + 1), v60) )
   {
     if ( v59 - 16 > 0x3F0 )

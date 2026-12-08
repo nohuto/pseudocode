@@ -14,7 +14,7 @@
 
 __int64 __fastcall MiLockPageTableRange(unsigned __int64 a1, unsigned __int64 a2)
 {
-  unsigned __int64 *v3; // r14
+  _KPROCESS *v3; // r14
   unsigned __int64 v4; // r12
   ULONG_PTR v5; // rsi
   unsigned __int64 v6; // rbp
@@ -22,11 +22,11 @@ __int64 __fastcall MiLockPageTableRange(unsigned __int64 a1, unsigned __int64 a2
   unsigned __int64 v8; // rax
   int v9; // ebx
 
-  v3 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+  v3 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
   v4 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v5 = v4;
   v6 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v7 = MiLockWorkingSetShared((__int64)v3);
+  v7 = MiLockWorkingSetShared(v3);
   if ( v4 > v6 )
   {
 LABEL_4:

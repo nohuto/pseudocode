@@ -58,7 +58,7 @@ void __fastcall EtwpInitialize(int a1, int a2, __int64 a3)
   __int64 v12; // rcx
   _WORD *v13; // rdi
   unsigned int j; // edi
-  __int64 Prcb; // rax
+  struct _KPRCB *Prcb; // rax
   __int64 v16; // rsi
   int v17; // eax
   int v18; // eax
@@ -75,8 +75,8 @@ void __fastcall EtwpInitialize(int a1, int a2, __int64 a3)
   }
   if ( !a1 )
   {
-    KiInitializeMutant((__int64)&EtwpGroupMaskMutex, 0, 1, 0);
-    KiInitializeMutant((__int64)&EtwpCrimsonMaskMutex, 0, 1, 0);
+    KiInitializeMutant(&EtwpGroupMaskMutex, 0, 1, 0);
+    KiInitializeMutant(&EtwpCrimsonMaskMutex, 0, 1, 0);
     EtwpSecurityLock = 0LL;
     EtwpInitializeStackLookasideList();
     dword_140D1F3CC |= 0x880000u;
@@ -99,7 +99,7 @@ void __fastcall EtwpInitialize(int a1, int a2, __int64 a3)
     }
     CurrentPrcb = KeGetCurrentPrcb();
     EtwpHostSiloState = qword_140D49D20;
-    EtwInitializeProcessor((__int64)CurrentPrcb);
+    EtwInitializeProcessor(CurrentPrcb);
     qword_140C0B4C8 = *(_QWORD *)(EtwpHostSiloState + 456);
     qword_140C0B4D0 = EtwpHostSiloState;
     if ( a3 )
@@ -143,9 +143,9 @@ LABEL_16:
   }
   for ( j = 0; j < v10; ++j )
   {
-    Prcb = KeGetPrcb(j);
-    v16 = Prcb;
-    if ( !*(_QWORD *)(Prcb + 34472) )
+    Prcb = (struct _KPRCB *)KeGetPrcb(j);
+    v16 = (__int64)Prcb;
+    if ( !Prcb->EtwSupport )
     {
       v17 = EtwInitializeProcessor(Prcb);
       if ( v17 < 0 )
@@ -177,7 +177,7 @@ LABEL_16:
   word_140C324C2 = 0;
   KiInitializeTimer2((unsigned __int64)&EtwpMemInfoTimer, (__int64)EtwpLogMemInfoTimerCallback, 0LL, 8);
   EtwpInitializeProviderTraits();
-  if ( !ExRegisterCallback((PCALLBACK_OBJECT)ExCbPowerState, EtwpPowerStateCallback, 0LL) )
+  if ( !ExRegisterCallback((PCALLBACK_OBJECT)ExCbPowerState, (PCALLBACK_FUNCTION)EtwpPowerStateCallback, 0LL) )
   {
     goto LABEL_43;
   }
@@ -195,7 +195,7 @@ LABEL_16:
     *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
     if ( ExCreateCallback(&EtwpKsrCallbackObject, &ObjectAttributes, 0, 1u) >= 0 )
     {
-      ExRegisterCallback(EtwpKsrCallbackObject, EtwpKsrCallback, 0LL);
+      ExRegisterCallback(EtwpKsrCallbackObject, (PCALLBACK_FUNCTION)EtwpKsrCallback, 0LL);
     }
   }
   EtwpLoadMicroarchitecturalPmcs();
@@ -215,12 +215,16 @@ LABEL_43:
     (PKBUGCHECK_REASON_CALLBACK_ROUTINE)EtwpBugCheckMultiPartCallback,
     KbCallbackSecondaryMultiPartDumpData,
     (PUCHAR)"Etw");
-  EtwRegister(&EventTracingProvGuid, EtwpTracingProvEnableCallback, 0LL, &EtwpEventTracingProvRegHandle);
+  EtwRegister(
+    &EventTracingProvGuid,
+    (PETWENABLECALLBACK)EtwpTracingProvEnableCallback,
+    0LL,
+    &EtwpEventTracingProvRegHandle);
   WdipSemInitialize();
   PerfDiagInitialize();
   EtwpInitializeCoverage();
   EtwpInitializeCoverageSampler();
-  EtwRegister(&KernelProvGuid, EtwpKernelProvEnableCallback, 0LL, &EtwKernelProvRegHandle);
+  EtwRegister(&KernelProvGuid, (PETWENABLECALLBACK)EtwpKernelProvEnableCallback, 0LL, &EtwKernelProvRegHandle);
   TlgRegisterAggregateProvider((char *)&dword_140C066C0);
   EtwRegister(&PsProvGuid, (PETWENABLECALLBACK)EtwpCrimsonProvEnableCallback, (PVOID)1, &EtwpPsProvRegHandle);
   TlgRegisterAggregateProviderEx(
@@ -235,7 +239,7 @@ LABEL_43:
     (PETWENABLECALLBACK)EtwpCrimsonProvEnableCallback,
     (PVOID)0x2000000,
     &EtwpFileProvRegHandle);
-  EtwRegister(&RegistryProvGuid, EtwpRegTraceEnableCallback, 0LL, &EtwpRegTraceHandle);
+  EtwRegister(&RegistryProvGuid, (PETWENABLECALLBACK)EtwpRegTraceEnableCallback, 0LL, &EtwpRegTraceHandle);
   EtwRegister(
     &MemoryProvGuid,
     (PETWENABLECALLBACK)EtwpCrimsonProvEnableCallback,

@@ -41,7 +41,7 @@ int __fastcall NtfsRepairLogGetMsg(
   bool v28; // zf
   __int16 v29; // ax
   int v30; // eax
-  va_list v31; // rdi
+  wchar_t *v31; // rdi
   __int16 v32; // cx
   PMESSAGE_RESOURCE_ENTRY *v33; // rax
   unsigned __int16 v34; // cx
@@ -156,7 +156,7 @@ LABEL_52:
                 {
                   goto LABEL_59;
                 }
-                v31 = (va_list)a5;
+                v31 = a5;
                 goto LABEL_70;
               }
             }
@@ -221,7 +221,7 @@ LABEL_59:
                 v21 += 4;
                 MessageResourceEntry = v33;
 LABEL_68:
-                v31 = (va_list)a5;
+                v31 = a5;
                 v9 = _snwprintf_s(a5, SizeInWords, 0xFFFFFFFFFFFFFFFFuLL, v22, MessageResourceEntry);
 LABEL_69:
                 v27 = v40;
@@ -242,10 +242,10 @@ LABEL_70:
                   if ( SizeInWords_6 < 0xAu )
                   {
                     ++v9;
-                    Arguments[SizeInWords_6] = v31;
+                    Arguments[SizeInWords_6] = (va_list)v31;
                     SizeInWords -= v9;
                     ++SizeInWords_6;
-                    a5 = (wchar_t *)&v31[2 * v9];
+                    a5 = &v31[v9];
 LABEL_76:
                     v23[1] = v27;
 LABEL_77:
@@ -280,7 +280,7 @@ LABEL_77:
             }
           }
           v21 = (unsigned __int16 *)((char *)v21 + v26);
-          v31 = (va_list)a5;
+          v31 = a5;
           goto LABEL_69;
         }
 LABEL_79:

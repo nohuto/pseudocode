@@ -9,10 +9,10 @@
  *     WPP_RECORDER_SF_d
  */
 
-__int64 __fastcall VmProxyClearPath(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall VmProxyClearPath(__int64 a1, _IRP *a2, char a3)
 {
   const wchar_t *v6; // rsi
-  unsigned int *v7; // rdx
+  unsigned int *MasterIrp; // rdx
   __int64 result; // rax
   int v9; // ebx
   _WORD *v10; // rax
@@ -26,13 +26,13 @@ __int64 __fastcall VmProxyClearPath(__int64 a1, __int64 a2, char a3)
   {
     goto LABEL_5;
   }
-  v7 = *(unsigned int **)(a2 + 24);
-  if ( !v7 || *(_DWORD *)(*(_QWORD *)(a2 + 184) + 16LL) < 0x10u )
+  MasterIrp = (unsigned int *)a2->AssociatedIrp.MasterIrp;
+  if ( !MasterIrp || a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options < 0x10 )
   {
     return 3221225485LL;
   }
-  v6 = (const wchar_t *)(v7 + 1);
-  result = VmProxyValidatePrefix((__int64)(v7 + 1), *v7);
+  v6 = (const wchar_t *)(MasterIrp + 1);
+  result = VmProxyValidatePrefix((__int64)(MasterIrp + 1), *MasterIrp);
   if ( (int)result >= 0 )
   {
 LABEL_5:

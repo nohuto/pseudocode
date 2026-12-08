@@ -25,9 +25,9 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(int SessionInformation, __int64
 {
   int v4; // r12d
   int v5; // r15d
-  __int64 v6; // rbx
+  NET_BUFFER_LIST *v6; // rbx
   __int64 v7; // r13
-  __int64 PacketFromRequestContext; // rsi
+  NET_BUFFER_LIST *PacketFromRequestContext; // rsi
   __int64 SecurityContext; // rax
   _DWORD *v10; // rbx
   int v11; // ecx
@@ -56,13 +56,13 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(int SessionInformation, __int64
   v4 = 0;
   memset(v29, 0, sizeof(v29));
   v5 = 0;
-  v6 = *(_QWORD *)(a2 + 24);
+  v6 = *(NET_BUFFER_LIST **)(a2 + 24);
   v27 = 0LL;
   v7 = 0LL;
   if ( *(_DWORD *)(a2 + 16) )
   {
-    PacketFromRequestContext = IpGetPacketFromRequestContext(v6);
-    SecurityContext = IpSecGetSecurityContext(PacketFromRequestContext);
+    PacketFromRequestContext = (NET_BUFFER_LIST *)IpGetPacketFromRequestContext((__int64)v6);
+    SecurityContext = IpSecGetSecurityContext((__int64)PacketFromRequestContext);
     v10 = (_DWORD *)SecurityContext;
     v11 = *(_DWORD *)SecurityContext;
     *(_BYTE *)(SecurityContext + 516) = 1;
@@ -71,7 +71,7 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(int SessionInformation, __int64
       v4 = 1;
       v13 = *(_OWORD *)(SecurityContext + 24);
       v29[0] = *(_OWORD *)(SecurityContext + 8);
-      v7 = PacketFromRequestContext;
+      v7 = (__int64)PacketFromRequestContext;
       v14 = *(_OWORD *)(SecurityContext + 40);
       v29[1] = v13;
       v15 = *(_OWORD *)(SecurityContext + 56);
@@ -116,12 +116,12 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(int SessionInformation, __int64
     v28 = 0;
     v32 = 0LL;
     v33 = 0LL;
-    v18 = IpSecGetSecurityContext(v6);
+    v18 = IpSecGetSecurityContext((__int64)v6);
     if ( SessionInformation )
     {
       v21 = *(_OWORD *)(v18 + 24);
       v4 = 1;
-      v7 = v6;
+      v7 = (__int64)v6;
       v29[0] = *(_OWORD *)(v18 + 8);
       v22 = *(_OWORD *)(v18 + 40);
       v29[1] = v21;
@@ -145,7 +145,7 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(int SessionInformation, __int64
     {
       v19 = *(_DWORD *)(v18 + 8) != 4 ? 0x29 : 0;
       SessionInformation = IpSecGetSessionInformation(
-                             v6,
+                             (__int64)v6,
                              0LL,
                              v19,
                              0,
@@ -158,12 +158,12 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(int SessionInformation, __int64
                              (__int64)&v30);
       if ( !SessionInformation )
       {
-        DontFragmentSettingOnFwdPath = IPsecGetDontFragmentSettingOnFwdPath(v19, v6);
+        DontFragmentSettingOnFwdPath = IPsecGetDontFragmentSettingOnFwdPath(v19, (__int64)v6);
         IpSecOutboundPktTunnelProcessingCommon(v19, DontFragmentSettingOnFwdPath, v6, 0);
       }
     }
-    *(_DWORD *)(v6 + 140) = SessionInformation;
-    NetioDereferenceNetBufferList(v6, 0LL);
+    v6->Status = SessionInformation;
+    NetioDereferenceNetBufferList((__int64)v6, 0LL);
   }
   if ( v4 )
   {

@@ -8,7 +8,7 @@
  *     KeFindNextSetRightGroupMask
  */
 
-__int64 __fastcall KiSelectGroupFromNodeForAffinity(__int64 a1, _WORD *a2)
+__int64 __fastcall KiSelectGroupFromNodeForAffinity(__int64 a1, struct _KAFFINITY_EX *a2)
 {
   unsigned __int16 v4; // ax
   __int16 v5; // cx
@@ -39,7 +39,7 @@ __int64 __fastcall KiSelectGroupFromNodeForAffinity(__int64 a1, _WORD *a2)
         *(_BYTE *)(a1 + 11) = v11;
         v9 = 1;
       }
-      if ( (unsigned __int16)v6 < *a2 && *(_QWORD *)&a2[4 * v6 + 4] )
+      if ( (unsigned __int16)v6 < a2->Count && a2->Bitmap[v6] )
       {
         break;
       }

@@ -16,8 +16,8 @@ void __fastcall DXGSWAPCHAIN::GetClientSurfaceInfo(
         struct DXGSWAPCHAIN::SWAPCHAIN_CLIENT_SURF_INFO **a5)
 {
   __int64 v6; // rbx
-  struct DXGSWAPCHAIN::SWAPCHAIN_SURF_INFO *v9; // rdx
-  __int64 v10; // rcx
+  __int64 v9; // rax
+  struct DXGSWAPCHAIN::SWAPCHAIN_SURF_INFO *v10; // rdx
 
   v6 = a3;
   if ( a3 >= *((_DWORD *)this + 14) )
@@ -35,8 +35,8 @@ void __fastcall DXGSWAPCHAIN::GetClientSurfaceInfo(
       0LL,
       0LL);
   }
-  v9 = (struct DXGSWAPCHAIN::SWAPCHAIN_SURF_INFO *)(*((_QWORD *)this + 8) + 160 * v6);
-  v10 = 3LL * *((int *)a2 + 7);
-  *a4 = v9;
-  *a5 = (struct DXGSWAPCHAIN::SWAPCHAIN_SURF_INFO *)((char *)v9 + 16 * v10 + 64);
+  v9 = *((int *)a2 + 7);
+  v10 = (struct DXGSWAPCHAIN::SWAPCHAIN_SURF_INFO *)(*((_QWORD *)this + 8) + 160 * v6);
+  *a4 = v10;
+  *a5 = (struct DXGSWAPCHAIN::SWAPCHAIN_SURF_INFO *)((char *)v10 + 48 * v9 + 64);
 }

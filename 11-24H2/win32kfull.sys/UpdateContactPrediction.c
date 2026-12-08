@@ -116,7 +116,7 @@ void __fastcall UpdateContactPrediction(
   __int64 v103; // rdx
   __int64 v104; // rcx
   __int64 v105; // [rsp+38h] [rbp-99h] BYREF
-  int v106; // [rsp+40h] [rbp-91h] BYREF
+  struct tagPOINT v106; // [rsp+40h] [rbp-91h] BYREF
   __int64 v107; // [rsp+48h] [rbp-89h] BYREF
   __int64 v108; // [rsp+50h] [rbp-81h] BYREF
   char v109; // [rsp+58h] [rbp-79h] BYREF
@@ -158,7 +158,7 @@ void __fastcall UpdateContactPrediction(
   v14 = 0LL;
   UserSessionState = W32GetUserSessionState(v9);
   v16 = a4;
-  v106 = 0;
+  v106.x = 0;
   v108 = (__int64)*(int *)(UserSessionState + 20104) << 32;
   v111 = (__int64)a3.x << 32;
   v112 = (__int64)y << 32;
@@ -301,7 +301,7 @@ void __fastcall UpdateContactPrediction(
     }
     v105 = v10;
     v100 = (char *)Prediction::tagExpoSmoother::Smooth((__int64)a4 + 1856, &v107, &v105);
-    if ( v106 )
+    if ( v106.x )
     {
       if ( &v109 != v100 )
       {
@@ -369,7 +369,7 @@ void __fastcall UpdateContactPrediction(
     v81 = (char *)a4 + 1888;
     v105 = v10;
     v82 = (char *)Prediction::tagExpoSmoother::Smooth((__int64)a4 + 1888, &v107, &v105);
-    if ( v106 )
+    if ( v106.x )
     {
       if ( &v109 != v82 )
       {
@@ -447,7 +447,7 @@ void __fastcall UpdateContactPrediction(
   v62 = (char *)a4 + 1872;
   v105 = v10;
   v63 = (char *)Prediction::tagExpoSmoother::Smooth((__int64)a4 + 1872, &v107, &v105);
-  if ( v106 )
+  if ( v106.x )
   {
     if ( &v109 != v63 )
     {
@@ -523,7 +523,7 @@ LABEL_11:
   v38 = (char *)a4 + 1904;
   v105 = v10;
   v39 = (char *)Prediction::tagExpoSmoother::Smooth((__int64)a4 + 1904, &v107, &v105);
-  if ( v106 )
+  if ( v106.x )
   {
     if ( &v109 != v39 )
     {

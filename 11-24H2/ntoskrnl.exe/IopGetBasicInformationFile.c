@@ -14,22 +14,22 @@
 __int64 __fastcall IopGetBasicInformationFile(struct _FILE_OBJECT *Object, struct _IRP *a2)
 {
   PDEVICE_OBJECT RelatedDeviceObject; // rax
-  __int64 DriverObject; // rbx
-  __int64 v6; // rdi
-  ULONG_PTR v7; // rdi
+  struct _DRIVER_OBJECT *DriverObject; // rbx
+  PFAST_IO_DISPATCH FastIoDispatch; // rdi
+  ULONG_PTR FastIoQueryBasicInfo; // rdi
   unsigned int *v8; // rbx
   char v9; // bp
   __int64 v11; // [rsp+70h] [rbp+18h] BYREF
 
   RelatedDeviceObject = IoGetRelatedDeviceObject(Object);
-  DriverObject = (__int64)RelatedDeviceObject->DriverObject;
-  v6 = *(_QWORD *)(DriverObject + 80);
-  if ( !v6 )
+  DriverObject = RelatedDeviceObject->DriverObject;
+  FastIoDispatch = DriverObject->FastIoDispatch;
+  if ( !FastIoDispatch )
   {
     return IopGetFileInformation(Object, 40, 4, a2, &v11);
   }
-  v7 = *(_QWORD *)(v6 + 32);
-  if ( !v7 )
+  FastIoQueryBasicInfo = (ULONG_PTR)FastIoDispatch->FastIoQueryBasicInfo;
+  if ( !FastIoQueryBasicInfo )
   {
     return IopGetFileInformation(Object, 40, 4, a2, &v11);
   }
@@ -39,7 +39,7 @@ __int64 __fastcall IopGetBasicInformationFile(struct _FILE_OBJECT *Object, struc
   v9 = guard_dispatch_icall_no_overrides(Object);
   if ( v8 )
   {
-    VfFastIoCheckState(v8, v7);
+    VfFastIoCheckState(v8, FastIoQueryBasicInfo);
   }
   if ( v9 )
   {

@@ -17,7 +17,7 @@ void __fastcall EmitterShapes::CPathEmitterEdge::Figure::CalculateFigureLength(
   float *v6; // rcx
   float *v7; // rax
   float v8; // xmm0_4
-  float v9; // [rsp+38h] [rbp+10h] BYREF
+  struct D2D_POINT_2F v9; // [rsp+38h] [rbp+10h] BYREF
 
   if ( a2 )
   {
@@ -27,7 +27,7 @@ void __fastcall EmitterShapes::CPathEmitterEdge::Figure::CalculateFigureLength(
                  * (float)(*(float *)(v3 - 4) - *(float *)(*(_QWORD *)this + 4LL)))
          + (float)((float)(*(float *)(v3 - 8) - **(float **)this) * (float)(*(float *)(v3 - 8) - **(float **)this)));
     v5 = (float *)*((_QWORD *)this + 4);
-    v9 = v4;
+    v9.x = v4;
     if ( v5 == *((float **)this + 5) )
     {
       std::vector<float>::_Emplace_reallocate<float>((_QWORD *)this + 3, v5, &v9);

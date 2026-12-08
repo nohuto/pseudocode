@@ -8,54 +8,54 @@
  *     NtfsReleasePagingResourcePriv
  */
 
-__int64 __fastcall NtfsBypassIoStreamPause(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsBypassIoStreamPause(__int64 a1, _IRP *a2)
 {
-  __int64 v2; // rdi
-  _DWORD *v4; // rbx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rdi
+  _IRP *MasterIrp; // rbx
   __int64 v6; // rsi
   __int64 v7; // r14
-  __int64 v8; // rdi
-  __int64 v9; // rax
-  __int64 v10; // rdi
+  PFILE_OBJECT FileObject; // rdi
+  _BYTE *FsContext2; // rax
+  __int64 FsContext; // rdi
   __int64 v11; // rcx
   __int64 result; // rax
 
-  v2 = a2[23];
-  v4 = (_DWORD *)a2[3];
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v6 = *(_QWORD *)(a1 + 96);
-  memset(v4, 0, *(unsigned int *)(v2 + 8));
-  *v4 = 6;
+  memset(MasterIrp, 0, CurrentStackLocation->Parameters.Read.Length);
+  *(_DWORD *)&MasterIrp->Type = 6;
   v7 = *(_QWORD *)(v6 + 11784);
   if ( v7 )
   {
-    v8 = *(_QWORD *)(v2 + 48);
+    FileObject = CurrentStackLocation->FileObject;
     ExAcquirePushLockExclusiveEx((PULONG_PTR)(v7 + 24), 0);
-    v9 = *(_QWORD *)(v8 + 32);
-    if ( v9 )
+    FsContext2 = FileObject->FsContext2;
+    if ( FsContext2 )
     {
-      if ( *(_BYTE *)(v9 + 88) == 2 )
+      if ( FsContext2[88] == 2 )
       {
-        v10 = *(_QWORD *)(v8 + 24);
-        if ( v10 )
+        FsContext = (__int64)FileObject->FsContext;
+        if ( FsContext )
         {
-          *(_BYTE *)(v10 + 6) |= 0x20u;
-          v4[1] |= 2u;
-          NtfsAcquirePagingResourceExclusive(a1, v10, 1u);
-          NtfsReleasePagingResourcePriv(v11, v10);
+          *(_BYTE *)(FsContext + 6) |= 0x20u;
+          *(_DWORD *)(&MasterIrp->Size + 1) |= 2u;
+          NtfsAcquirePagingResourceExclusive(a1, FsContext, 1u);
+          NtfsReleasePagingResourcePriv(v11, FsContext);
         }
       }
     }
     if ( (*(_DWORD *)(v6 + 28) & 1) != 0 )
     {
-      v4[1] |= 1u;
+      *(_DWORD *)(&MasterIrp->Size + 1) |= 1u;
     }
     if ( (*(_BYTE *)(*(_QWORD *)(v6 + 248) + 4LL) & 0x40) != 0 )
     {
-      v4[1] |= 4u;
+      *(_DWORD *)(&MasterIrp->Size + 1) |= 4u;
     }
     ExReleasePushLockEx(v7 + 24, 0LL);
   }
   result = 0LL;
-  a2[7] = 24LL;
+  a2->IoStatus.Information = 24LL;
   return result;
 }

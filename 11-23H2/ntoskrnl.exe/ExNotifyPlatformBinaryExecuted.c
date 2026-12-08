@@ -24,7 +24,7 @@ void ExNotifyPlatformBinaryExecuted()
   v2 = _InterlockedExchangeAdd64((volatile signed __int64 *)&ExpPlatformBinaryLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v2 & 2) != 0 && (v2 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&ExpPlatformBinaryLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&ExpPlatformBinaryLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpPlatformBinaryLock);
   KeLeaveCriticalRegionThread((__int64)CurrentThread);

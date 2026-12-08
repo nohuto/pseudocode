@@ -10,5 +10,5 @@ void __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementati
         winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *this,
         struct IServiceProvider *a2)
 {
-  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 12, (__int64)a2);
+  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 12, a2);
 }

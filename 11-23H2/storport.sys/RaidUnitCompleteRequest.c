@@ -1067,7 +1067,7 @@ LABEL_243:
         {
           Pool[1] = (PIO_WORKITEM)Irp;
           _InterlockedIncrement((volatile signed __int32 *)(v8 + 968));
-          IoQueueWorkItem(*Pool, RaidUpdateUnitIdentityWorkRoutine, CriticalWorkQueue, Pool);
+          IoQueueWorkItem(*Pool, (PIO_WORKITEM_ROUTINE)RaidUpdateUnitIdentityWorkRoutine, CriticalWorkQueue, Pool);
           v131 = 1;
           goto LABEL_354;
         }
@@ -1389,7 +1389,7 @@ LABEL_341:
         }
         if ( (qword_1C0093468 & 0x10) != 0 )
         {
-          RaidLogRequestComplete(*(_QWORD *)(v8 + 24), (__int64)v165, v5);
+          RaidLogRequestComplete(*(_QWORD *)(v8 + 24), v165, v5);
         }
         RaidCompleteRequestEx(v165, 1, v165->IoStatus.Status);
         v131 = 1;

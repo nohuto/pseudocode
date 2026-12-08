@@ -78,19 +78,25 @@ __int64 __fastcall CImmersiveMonitorManager::_HandleDisplayChangeNotificationInt
   v26 = &MonitorManagerTelemetry::ReconcileMonitors::`vftable';
   MonitorManagerTelemetry::ReconcileMonitors::StartActivity((MonitorManagerTelemetry::ReconcileMonitors *)&v26);
   CImmersiveMonitorManager::_ReconcileMonitors((CImmersiveMonitorManager *)a1);
-  DPA_EnumCallback(*(HDPA *)(a1 + 232), CImmersiveMonitorManager::s_ReconcileDisconnectedMonitors, (void *)a1);
-  EnumDisplayMonitors(0LL, 0LL, CImmersiveMonitorManager::s_EnumMonitorsProc, a1);
+  DPA_EnumCallback(
+    *(HDPA *)(a1 + 232),
+    (PFNDAENUMCALLBACK)CImmersiveMonitorManager::s_ReconcileDisconnectedMonitors,
+    (void *)a1);
+  EnumDisplayMonitors(0LL, 0LL, (MONITORENUMPROC)CImmersiveMonitorManager::s_EnumMonitorsProc, a1);
   v5 = *(struct _DPA **)(a1 + 232);
   if ( v5 )
   {
-    g_pfn_DPA_Sort(v5, CImmersiveMonitorManager::s_SortMonitorCallback, 0LL);
+    g_pfn_DPA_Sort(v5, (PFNDACOMPARE)CImmersiveMonitorManager::s_SortMonitorCallback, 0LL);
   }
   if ( *(_BYTE *)(a1 + 376) )
   {
     pData.Ptr = a1;
     pData.Size = a2;
     pData.Reserved = 0;
-    DPA_EnumCallback(*(HDPA *)(a1 + 232), CImmersiveMonitorManager::s_SendEventsToMonitorConnectedObjects, &pData);
+    DPA_EnumCallback(
+      *(HDPA *)(a1 + 232),
+      (PFNDAENUMCALLBACK)CImmersiveMonitorManager::s_SendEventsToMonitorConnectedObjects,
+      &pData);
     DPA_EnumCallback(
       *(HDPA *)(a1 + 232),
       (PFNDAENUMCALLBACK)CImmersiveMonitorManager::s_SendEventsToExternalListeners,
@@ -135,7 +141,10 @@ __int64 __fastcall CImmersiveMonitorManager::_HandleDisplayChangeNotificationInt
       }
     }
   }
-  DPA_EnumCallback(*(HDPA *)(a1 + 232), CImmersiveMonitorManager::s_SetupMonitorsForReconciliation, (void *)a1);
+  DPA_EnumCallback(
+    *(HDPA *)(a1 + 232),
+    (PFNDAENUMCALLBACK)CImmersiveMonitorManager::s_SetupMonitorsForReconciliation,
+    (void *)a1);
   CImmersiveMonitorManager::_UpdateProxyHost(a1, a2);
   if ( *(_QWORD *)(a1 + 264) )
   {

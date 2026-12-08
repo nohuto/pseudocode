@@ -55,7 +55,7 @@ __int64 __fastcall PopAdaptiveStandbyWnfCallback(__int64 a1, __int64 *a2, __int6
   struct _EVENT_DATA_DESCRIPTOR v41[2]; // [rsp+F0h] [rbp-10h] BYREF
   __int64 *v42; // [rsp+110h] [rbp+10h]
   __int64 v43; // [rsp+118h] [rbp+18h]
-  __int64 *v44; // [rsp+120h] [rbp+20h]
+  int *v44; // [rsp+120h] [rbp+20h]
   __int64 v45; // [rsp+128h] [rbp+28h]
   int *v46; // [rsp+130h] [rbp+30h]
   __int64 v47; // [rsp+138h] [rbp+38h]
@@ -98,7 +98,7 @@ __int64 __fastcall PopAdaptiveStandbyWnfCallback(__int64 a1, __int64 *a2, __int6
   if ( (unsigned int)dword_140E08348 > 5 )
   {
     v42 = a2;
-    v44 = (__int64 *)&v24;
+    v44 = &v24;
     v43 = 8LL;
     v24 = a4;
     v45 = 4LL;
@@ -290,7 +290,7 @@ LABEL_33:
     {
       v30 = v35;
       v42 = &v30;
-      v44 = &v25;
+      v44 = (int *)&v25;
       v26 = HIDWORD(v35);
       v46 = &v26;
       v43 = 8LL;

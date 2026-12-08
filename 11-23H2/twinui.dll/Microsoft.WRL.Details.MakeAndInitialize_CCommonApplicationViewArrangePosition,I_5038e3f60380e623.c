@@ -27,7 +27,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CCommonApplication
   int v14; // edx
   int v15; // eax
   struct _GUID *v16; // rcx
-  __int64 v17; // r9
+  void *v17; // r9
   int CanCastTo; // edi
   volatile int *v19; // [rsp+30h] [rbp+8h] BYREF
 
@@ -50,14 +50,14 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CCommonApplication
     *a1 = 0LL;
     if ( InlineIsEqualGUID(&GUID_f9b8d4b3_64da_447c_b1ba_68861510eed6, &GUID_00000000_0000_0000_c000_000000000046) )
     {
-      *a1 = (void *)v17;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v17 + 8LL))(v17);
+      *a1 = v17;
+      (*(void (__fastcall **)(void *))(*(_QWORD *)v17 + 8LL))(v17);
       CanCastTo = 0;
     }
     else
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CCommonApplicationViewArrangePositionImpl>,Microsoft::WRL::FtmBase>::CanCastTo(
-                    v17,
+                    (__int64)v17,
                     v16,
                     a1);
       if ( CanCastTo >= 0 )

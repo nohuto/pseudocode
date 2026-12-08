@@ -35,7 +35,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
         struct CMILMatrix *a6,
         CShape *a7)
 {
-  __m128 *v7; // rsi
+  struct CMILMatrix *v7; // rsi
   unsigned __int32 v8; // r12d
   CGlobalCompositionSurfaceInfo *v9; // rdi
   __int64 v11; // rbx
@@ -82,7 +82,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
   LONG v52; // ecx
   signed __int32 v53; // eax
   __int64 v55; // rax
-  __int64 (__fastcall *v56)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v56)(__int64, struct D2D_RECT_F *, __int64); // rax
   signed __int32 TightBounds; // eax
   float v58; // xmm3_4
   float v59; // xmm2_4
@@ -124,7 +124,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
   int v95; // [rsp+1D8h] [rbp+D0h]
   __int64 v96[2]; // [rsp+1E8h] [rbp+E0h] BYREF
 
-  v7 = (__m128 *)a6;
+  v7 = a6;
   v8 = 0;
   v9 = a4;
   v11 = a1;
@@ -137,7 +137,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
     v84 = 0;
     v61 = *((_QWORD *)a5 + 1);
     v86 = 0LL;
-    (*(void (__fastcall **)(__int64, __m128 *, __int128 *))(v61 + 40))((__int64)a5 + 8, v83, &v86);
+    (*(void (__fastcall **)(char *, __m128 *, __int128 *))(v61 + 40))((char *)a5 + 8, v83, &v86);
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
     {
       v62 = *(__int64 (__fastcall **)(CDxHandleBitmapRealization *))(*(_QWORD *)a5 + 152LL);
@@ -166,7 +166,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
         v74 << 10 >> 11);
       v11 = v88[0];
       v9 = *(CGlobalCompositionSurfaceInfo **)&v87.left;
-      v7 = (__m128 *)v85;
+      v7 = (struct CMILMatrix *)v85;
     }
   }
   v12 = *(bool (__fastcall **)(CGlobalCompositionSurfaceInfo *))(*(_QWORD *)v9 + 184LL);
@@ -182,9 +182,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
   {
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
     {
-      v70 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*((_QWORD *)a5 + 2) + 24LL))(
-                        (__int64)a5 + 16,
-                        &v75);
+      v70 = (_QWORD *)(*(__int64 (__fastcall **)(char *, __int64 *))(*((_QWORD *)a5 + 2) + 24LL))((char *)a5 + 16, &v75);
       v71 = 8;
       goto LABEL_90;
     }
@@ -213,7 +211,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
       LOBYTE(v82) = -86;
     }
     v84 = 0;
-    CMILMatrix::Multiply(v7, (__m128 *)v78, (struct CMILMatrix *)v83);
+    CMILMatrix::Multiply((__m128 *)v7, (__m128 *)v78, (struct CMILMatrix *)v83);
     v95 = 0;
     DeviceTransform = (__m128 *)COverlayContext::GetDeviceTransform(a2);
     CMILMatrix::Multiply(v83, DeviceTransform, (struct CMILMatrix *)v91);
@@ -265,15 +263,15 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
         {
           v55 = *(_QWORD *)a7;
           v89 = 0LL;
-          v56 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(v55 + 48);
+          v56 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(v55 + 48);
           v86 = 0LL;
           if ( v56 == CRegionShape::GetTightBounds )
           {
-            TightBounds = CRegionShape::GetTightBounds((__int64)a7, (__int64)&v89, 0LL);
+            TightBounds = CRegionShape::GetTightBounds((__int64)a7, &v89, 0LL);
           }
           else
           {
-            TightBounds = v56((__int64)a7, (__int64)&v89, 0LL);
+            TightBounds = v56((__int64)a7, &v89, 0LL);
           }
           v8 = TightBounds;
           if ( TightBounds < 0 )
@@ -485,7 +483,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
                 v93 = *(_OWORD *)(TopByReference + 32);
                 v94 = *(_OWORD *)(TopByReference + 48);
                 LOBYTE(v95) = *(_BYTE *)(TopByReference + 64);
-                CCornerRects::Intersect((__int64)v91, (__int64)&v85);
+                CCornerRects::Intersect((__int64)v91, (struct D2D_RECT_F *)&v85);
               }
               v51 = (*(__int64 (__fastcall **)(CDxHandleBitmapRealization *))(*(_QWORD *)a5 + 200LL))(a5);
               v52 = v73;
@@ -522,16 +520,16 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
         {
           return v8;
         }
-        v70 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*((_QWORD *)a5 + 2) + 24LL))(
-                          (__int64)a5 + 16,
+        v70 = (_QWORD *)(*(__int64 (__fastcall **)(char *, __int64 *))(*((_QWORD *)a5 + 2) + 24LL))(
+                          (char *)a5 + 16,
                           &v75);
         v71 = 3;
         goto LABEL_90;
       }
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
       {
-        v70 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*((_QWORD *)a5 + 2) + 24LL))(
-                          (__int64)a5 + 16,
+        v70 = (_QWORD *)(*(__int64 (__fastcall **)(char *, __int64 *))(*((_QWORD *)a5 + 2) + 24LL))(
+                          (char *)a5 + 16,
                           &v75);
         v71 = 2;
 LABEL_90:
@@ -544,9 +542,7 @@ LABEL_90:
     }
     else if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
     {
-      v70 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*((_QWORD *)a5 + 2) + 24LL))(
-                        (__int64)a5 + 16,
-                        &v75);
+      v70 = (_QWORD *)(*(__int64 (__fastcall **)(char *, __int64 *))(*((_QWORD *)a5 + 2) + 24LL))((char *)a5 + 16, &v75);
       v71 = 1;
       goto LABEL_90;
     }

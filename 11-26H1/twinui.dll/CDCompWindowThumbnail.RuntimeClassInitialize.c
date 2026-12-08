@@ -14,7 +14,7 @@ __int64 __fastcall CDCompWindowThumbnail::RuntimeClassInitialize(
         __int64 a1,
         __int64 a2,
         struct tagSIZE *a3,
-        _DWORD *a4,
+        struct tagRECT *a4,
         struct IDCompThumbnailParent *a5,
         struct ISwitchThumbnailDeviceManager *a6,
         struct ISwitchThumbnailFactory *a7)
@@ -34,7 +34,7 @@ __int64 __fastcall CDCompWindowThumbnail::RuntimeClassInitialize(
   int v23; // [rsp+58h] [rbp-29h]
   __int64 v24; // [rsp+5Ch] [rbp-25h]
   struct tagSIZE v25; // [rsp+64h] [rbp-1Dh]
-  __int128 v26; // [rsp+6Ch] [rbp-15h]
+  struct tagRECT v26; // [rsp+6Ch] [rbp-15h]
   char v27; // [rsp+7Ch] [rbp-5h]
   int v28; // [rsp+7Dh] [rbp-4h]
   BOOL v29; // [rsp+81h] [rbp+0h]
@@ -70,8 +70,8 @@ __int64 __fastcall CDCompWindowThumbnail::RuntimeClassInitialize(
     }
     else if ( a4 )
     {
-      v20.cx = a4[2] - *a4;
-      v20.cy = a4[3] - a4[1];
+      v20.cx = a4->right - a4->left;
+      v20.cy = a4->bottom - a4->top;
     }
     else
     {
@@ -103,7 +103,7 @@ __int64 __fastcall CDCompWindowThumbnail::RuntimeClassInitialize(
     if ( a4 )
     {
       v23 = v18 | 0xB;
-      v26 = *(_OWORD *)a4;
+      v26 = *a4;
     }
     v29 = (v18 & 0x10) != 0;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 632));

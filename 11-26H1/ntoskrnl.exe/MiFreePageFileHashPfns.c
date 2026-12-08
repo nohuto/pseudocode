@@ -22,7 +22,7 @@ void __fastcall MiFreePageFileHashPfns(_SLIST_HEADER *a1)
   __int64 v6; // r12
   int v7; // edx
   unsigned __int8 v8; // cl
-  unsigned int v9; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v9; // [rsp+50h] [rbp+8h] BYREF
   unsigned __int64 Alignment; // [rsp+58h] [rbp+10h]
 
   Alignment = a1[14].Alignment;
@@ -45,7 +45,7 @@ void __fastcall MiFreePageFileHashPfns(_SLIST_HEADER *a1)
       {
         Next = v1->Next;
         v5 = v2;
-        v9 = 0;
+        v9.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)&v1[1].Next + 2, 0x3FuLL) )
         {
           do

@@ -161,8 +161,8 @@ LABEL_30:
         {
           ILFree((LPITEMIDLIST)v11[j]);
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v39);
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v38);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&v39);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&v38);
         CZeroInitNew::operator delete(v11);
         goto LABEL_35;
       }

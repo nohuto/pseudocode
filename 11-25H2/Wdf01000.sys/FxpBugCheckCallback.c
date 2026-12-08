@@ -13,14 +13,14 @@ void __fastcall FxpBugCheckCallback(
         unsigned int ReasonSpecificLength)
 {
   unsigned int v4; // eax
-  unsigned __int8 **p_Component; // rbx
+  _FX_DRIVER_GLOBALS *p_Component; // rbx
   unsigned __int64 Checksum; // rsi
   unsigned int v8; // esi
 
   v4 = *(_DWORD *)&ReasonSpecificData->Data4[4];
   if ( v4 >= 0x1000 )
   {
-    p_Component = &Record[-8].Component;
+    p_Component = (_FX_DRIVER_GLOBALS *)&Record[-8].Component;
     Checksum = Record[-6].Checksum;
     if ( Checksum )
     {
@@ -29,16 +29,17 @@ void __fastcall FxpBugCheckCallback(
       {
         if ( FxpBugCheckCallbackFilter((_FX_DRIVER_GLOBALS *)&Record[-8].Component) )
         {
-          unk_1400C8048 = p_Component;
+          FxLibraryGlobals.BestDriverForDumpLog = p_Component;
 LABEL_9:
-          *(_QWORD *)&ReasonSpecificData[2].Data1 = p_Component[13];
+          *(_QWORD *)&ReasonSpecificData[2].Data1 = p_Component->WdfLogHeader;
           *(_DWORD *)ReasonSpecificData[2].Data4 = v8;
           ReasonSpecificData[1] = WdfDumpGuid;
           return;
         }
-        if ( !unk_1400C8048
-          && *((_BYTE *)p_Component + 348)
-          && *(unsigned __int8 ***)((unsigned int)(unk_1400C8040 * HIDWORD(KeGetPcr()[1].LockArray)) + unk_1400C8030) == p_Component )
+        if ( !FxLibraryGlobals.BestDriverForDumpLog
+          && p_Component->FxTrackDriverForMiniDumpLog
+          && *(_FX_DRIVER_GLOBALS **)((char *)&FxLibraryGlobals.DriverTracker.m_DriverUsage->FxDriverGlobals
+                                    + FxLibraryGlobals.DriverTracker.m_EntrySize * HIDWORD(KeGetPcr()[1].LockArray)) == p_Component )
         {
           goto LABEL_9;
         }

@@ -12,7 +12,7 @@
 
 __int64 __fastcall RtlpHpVsContextGrowInPlace(__int64 a1, _WORD *a2, unsigned __int64 a3, __int64 a4)
 {
-  __int64 v5; // rbx
+  unsigned __int64 v5; // rbx
   _DWORD *v8; // r15
   int v9; // eax
   int v10; // r9d
@@ -34,7 +34,7 @@ __int64 __fastcall RtlpHpVsContextGrowInPlace(__int64 a1, _WORD *a2, unsigned __
   __int64 v27; // [rsp+40h] [rbp-38h]
   unsigned int v28; // [rsp+80h] [rbp+8h]
   __int64 v29; // [rsp+80h] [rbp+8h]
-  __int64 v30; // [rsp+90h] [rbp+18h]
+  unsigned __int64 v30; // [rsp+90h] [rbp+18h]
 
   v5 = a3;
   *(_OWORD *)SRWLock = 0LL;

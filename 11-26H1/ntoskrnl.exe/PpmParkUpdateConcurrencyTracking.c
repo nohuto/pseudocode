@@ -15,7 +15,7 @@ void __fastcall PpmParkUpdateConcurrencyTracking(char a1)
   unsigned __int8 v6; // bp
   __int64 v7; // r9
   __int64 v8; // rax
-  __int64 v9; // rcx
+  struct _KAFFINITY_EX *v9; // rcx
 
   for ( i = 0; i < (unsigned int)PpmParkNumNodes; ++i )
   {
@@ -34,8 +34,8 @@ void __fastcall PpmParkUpdateConcurrencyTracking(char a1)
           if ( *(_WORD *)(v7 + v8) )
           {
             PopExecuteOnTargetProcessors(
-              v7 + v8 + 24,
-              (__int64)&PpmIdleInstallConcurrency,
+              (struct _KAFFINITY_EX *)(v7 + v8 + 24),
+              (__int64)PpmIdleInstallConcurrency,
               *(_QWORD *)(v4 + v3 + 1072),
               *(_QWORD *)(v7 + v8 + 552));
           }
@@ -44,7 +44,7 @@ void __fastcall PpmParkUpdateConcurrencyTracking(char a1)
     }
     else if ( (v5 & 8) != 0 )
     {
-      v9 = v4 + PpmParkNodes + 16;
+      v9 = (struct _KAFFINITY_EX *)(v4 + PpmParkNodes + 16);
       *(_BYTE *)(v4 + PpmParkNodes + 1152) = v5 & 0xF7;
       PopExecuteOnTargetProcessors(v9, (__int64)PpmIdleRemoveConcurrency, 0LL, 0LL);
     }

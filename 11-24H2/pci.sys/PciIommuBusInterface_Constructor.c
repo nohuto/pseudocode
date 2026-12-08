@@ -19,11 +19,11 @@ __int64 __fastcall PciIommuBusInterface_Constructor(
   size_t v6; // r12
   unsigned int v9; // ebx
   unsigned __int16 v10; // bp
-  PDEVICE_OBJECT DeviceAttachmentBaseRef; // rax
-  PDEVICE_OBJECT v12; // rsi
+  _DEVICE_OBJECT *DeviceAttachmentBaseRef; // rax
+  _DEVICE_OBJECT *v12; // rsi
   _DWORD *Pool2; // rax
   _DWORD *v14; // r14
-  _QWORD *v15; // rcx
+  _DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *v15; // rcx
   __int64 v17; // [rsp+20h] [rbp-28h] BYREF
   int v18; // [rsp+28h] [rbp-20h]
 
@@ -67,26 +67,40 @@ __int64 __fastcall PciIommuBusInterface_Constructor(
           *(_WORD *)a5 = v10;
           *((_WORD *)a5 + 1) = v5;
           *((_QWORD *)a5 + 1) = v14;
-          PciGetDriverProxyEndpoint((_QWORD *)a5 + 2, (__int64)PciIommuBusInterface_Reference);
-          PciGetDriverProxyEndpoint((_QWORD *)a5 + 3, (__int64)PciIommuBusInterface_Dereference);
-          v15 = a5 + 32;
+          PciGetDriverProxyEndpoint(
+            (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 16),
+            (__int64)PciIommuBusInterface_Reference);
+          PciGetDriverProxyEndpoint(
+            (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 24),
+            (__int64)PciIommuBusInterface_Dereference);
+          v15 = (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 32);
           if ( *(_QWORD *)(a1 + 216) )
           {
             PciGetDriverProxyEndpoint(v15, (__int64)PciIommuBusInterface_GetSvmCapabilities);
-            PciGetDriverProxyEndpoint((_QWORD *)a5 + 5, (__int64)PciIommuBusInterface_EnableSvmCapabilities);
-            PciGetDriverProxyEndpoint((_QWORD *)a5 + 6, (__int64)PciIommuBusInterface_DisableSvmCapabilities);
+            PciGetDriverProxyEndpoint(
+              (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 40),
+              (__int64)PciIommuBusInterface_EnableSvmCapabilities);
+            PciGetDriverProxyEndpoint(
+              (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 48),
+              (__int64)PciIommuBusInterface_DisableSvmCapabilities);
           }
           else
           {
-            *v15 = 0LL;
+            v15->WorkerRoutine = 0LL;
             *((_QWORD *)a5 + 5) = 0LL;
             *((_QWORD *)a5 + 6) = 0LL;
           }
-          PciGetDriverProxyEndpoint((_QWORD *)a5 + 7, (__int64)PciIommuBusInterface_GetDeviceProperties);
-          PciGetDriverProxyEndpoint((_QWORD *)a5 + 8, (__int64)PciIommuBusInterface_GetDeviceId);
+          PciGetDriverProxyEndpoint(
+            (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)a5 + 1,
+            (__int64)PciIommuBusInterface_GetDeviceProperties);
+          PciGetDriverProxyEndpoint(
+            (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 64),
+            (__int64)PciIommuBusInterface_GetDeviceId);
           if ( v5 >= 2 )
           {
-            PciGetDriverProxyEndpoint((_QWORD *)a5 + 9, (__int64)PciIommuBusInterface_GetRootDevice);
+            PciGetDriverProxyEndpoint(
+              (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)(a5 + 72),
+              (__int64)PciIommuBusInterface_GetRootDevice);
           }
           v9 = 0;
         }

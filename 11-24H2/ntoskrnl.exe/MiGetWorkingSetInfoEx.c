@@ -28,10 +28,10 @@ __int64 __fastcall MiGetWorkingSetInfoEx(__int64 a1, int a2, _QWORD *a3, unsigne
   __int128 v18; // [rsp+30h] [rbp-D0h]
   __int64 v19; // [rsp+40h] [rbp-C0h]
   _DWORD v20[2]; // [rsp+50h] [rbp-B0h] BYREF
-  char v21; // [rsp+59h] [rbp-A7h]
+  unsigned __int8 v21; // [rsp+59h] [rbp-A7h]
   __int64 v22; // [rsp+70h] [rbp-90h]
   __int64 v23; // [rsp+80h] [rbp-80h]
-  __int64 (__fastcall *v24)(); // [rsp+F8h] [rbp-8h]
+  __int64 (__fastcall *v24)(__int64, _QWORD *, int); // [rsp+F8h] [rbp-8h]
   __int128 *v25; // [rsp+108h] [rbp+8h]
   _KAPC_STATE ApcState; // [rsp+110h] [rbp+10h] BYREF
 
@@ -58,7 +58,7 @@ LABEL_9:
     v24 = MiQueryLeafPte;
     v20[0] = 65542;
     v25 = &v17;
-    v21 = MiLockWorkingSetShared(a1);
+    v21 = MiLockWorkingSetShared((_KPROCESS *)a1);
     if ( v8 && (*(_DWORD *)(v8 + 500) & 0x20) != 0 )
     {
       v14 = -1073741558;
@@ -86,8 +86,7 @@ LABEL_25:
           *a3 = v16;
         }
 LABEL_22:
-        LOBYTE(v11) = v21;
-        MiUnlockWorkingSetShared(a1, v11);
+        MiUnlockWorkingSetShared(a1, v21);
         if ( v9 )
         {
           KiUnstackDetachProcess((__int64)&ApcState, 0);
@@ -124,7 +123,7 @@ LABEL_21:
       *((_QWORD *)&v18 + 1) = v13 + 1;
       *((_QWORD *)&v17 + 1) = &a3[v12];
       v19 = v8;
-      if ( (unsigned int)MiWalkPageTables(v20) != 5 )
+      if ( (unsigned int)MiWalkPageTables((__int64)v20) != 5 )
       {
         if ( a2 < 0 )
         {

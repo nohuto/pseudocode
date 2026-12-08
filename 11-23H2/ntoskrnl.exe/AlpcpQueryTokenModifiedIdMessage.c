@@ -13,7 +13,7 @@ __int64 __fastcall AlpcpQueryTokenModifiedIdMessage(__int64 a1, __int64 a2, _QWO
 {
   int v9; // ebx
   __int64 result; // rax
-  __int64 v11; // [rsp+30h] [rbp-88h] BYREF
+  _EJOB *v11; // [rsp+30h] [rbp-88h] BYREF
   _BYTE v12[16]; // [rsp+38h] [rbp-80h] BYREF
   __int128 v13; // [rsp+48h] [rbp-70h]
   _SECURITY_CLIENT_CONTEXT ClientContext; // [rsp+60h] [rbp-58h] BYREF
@@ -25,7 +25,7 @@ __int64 __fastcall AlpcpQueryTokenModifiedIdMessage(__int64 a1, __int64 a2, _QWO
   v13 = 0LL;
   if ( a4 >= 8 )
   {
-    result = AlpcpGetEffectiveTokenMessage(a1, a2, &v11, (__int64)&ClientContext, &v15);
+    result = AlpcpGetEffectiveTokenMessage(a1, a2, &v11, &ClientContext, &v15);
     v9 = result;
     if ( (int)result < 0 )
     {

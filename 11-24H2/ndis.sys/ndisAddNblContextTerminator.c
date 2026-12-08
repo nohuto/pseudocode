@@ -15,15 +15,15 @@ struct _NET_BUFFER_LIST *__fastcall ndisAddNblContextTerminator(
         struct _NDIS_OBJECT_HEADER *a3)
 {
   unsigned int v6; // ebp
-  __int64 v7; // rdi
-  _NET_BUFFER_LIST *Alignment; // rbx
+  struct _NET_BUFFER_LIST *v7; // rdi
+  struct _NET_BUFFER_LIST *Alignment; // rbx
   _SLIST_HEADER *v9; // r15
   _SLIST_HEADER *v10; // rax
-  __int64 v12; // [rsp+20h] [rbp-1A8h] BYREF
-  __int64 *v13; // [rsp+28h] [rbp-1A0h]
+  struct _NET_BUFFER_LIST *v12; // [rsp+20h] [rbp-1A8h] BYREF
+  _QWORD *p_Alignment; // [rsp+28h] [rbp-1A0h]
   _QWORD v14[48]; // [rsp+30h] [rbp-198h] BYREF
 
-  v13 = &v12;
+  p_Alignment = &v12;
   v6 = 0;
   v12 = 0LL;
   v7 = 0LL;
@@ -40,20 +40,20 @@ struct _NET_BUFFER_LIST *__fastcall ndisAddNblContextTerminator(
         TrackNblContextVerifierFailure((__int64)Alignment, (__int64)a3);
         v9->Alignment = Alignment->Link.Alignment;
         Alignment->Link.Alignment = 0LL;
-        *v13 = (__int64)Alignment;
-        v13 = (__int64 *)Alignment;
-        Alignment = (_NET_BUFFER_LIST *)v9->Alignment;
+        *p_Alignment = Alignment;
+        p_Alignment = &Alignment->Link.Alignment;
+        Alignment = (struct _NET_BUFFER_LIST *)v9->Alignment;
       }
       else
       {
         v9 = (_SLIST_HEADER *)Alignment;
         *(_QWORD *)&Alignment->Context->ContextData[Alignment->Context->Offset] = a3;
-        Alignment = (_NET_BUFFER_LIST *)Alignment->Link.Alignment;
+        Alignment = (struct _NET_BUFFER_LIST *)Alignment->Link.Alignment;
       }
     }
     while ( Alignment );
     v7 = v12;
-    Alignment = (_NET_BUFFER_LIST *)v14[0];
+    Alignment = (struct _NET_BUFFER_LIST *)v14[0];
   }
   if ( a2 )
   {
@@ -70,5 +70,5 @@ struct _NET_BUFFER_LIST *__fastcall ndisAddNblContextTerminator(
     *a2 = v6;
   }
   *a1 = Alignment;
-  return (struct _NET_BUFFER_LIST *)v7;
+  return v7;
 }

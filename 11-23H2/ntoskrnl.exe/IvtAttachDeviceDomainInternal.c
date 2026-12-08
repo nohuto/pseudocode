@@ -117,7 +117,7 @@ __int64 __fastcall IvtAttachDeviceDomainInternal(__int64 a1, __int64 a2, __int64
       v9 = 1;
       *(_QWORD *)(a2 + 24) = (unsigned int)v7[12];
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     if ( (_DWORD)KiIrqlFlags )
     {
       v18 = KeGetCurrentIrql();

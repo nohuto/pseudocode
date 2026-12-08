@@ -40,11 +40,8 @@ void __fastcall CDragVisual::Hide(__int64 a1, char a2, __int64 a3)
   }
   v5 = (CDragVisual *)(a1 - 24);
   pvAttribute.Ptr = a1 - 24;
-  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&pvAttribute);
-  lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_::_lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e__0(
-    v16,
-    (__int64 *)&pvAttribute,
-    &v18);
+  Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&pvAttribute);
+  lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_::_lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e__0(v16, &pvAttribute, &v18);
   if ( !*(_QWORD *)(a1 + 88) && (a2 & 2) != 0 )
   {
     a2 = a2 & 0xF9 | 4;
@@ -67,9 +64,7 @@ void __fastcall CDragVisual::Hide(__int64 a1, char a2, __int64 a3)
       v8 = *(_QWORD *)(a1 + 80);
       *(_BYTE *)(a1 + 255) = 1;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 168LL))(v8);
-      v9 = lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_::_lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_(
-             (__int64 *)&pvAttribute,
-             v16);
+      v9 = lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_::_lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e_(&pvAttribute, v16);
       v12 = DCompThumbnailHelpers::DCompThumbnail_SetOpacityWithCallback__lambda_463a6bcddb8d29db7a6c6eba5e2a6f7e___(
               *(_QWORD *)(a1 + 88),
               v10,

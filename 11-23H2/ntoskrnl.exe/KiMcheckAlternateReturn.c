@@ -86,10 +86,10 @@ void __fastcall KiMcheckAlternateReturn(int *a1)
       v14 = 0;
       while ( 1 )
       {
-        v15 = *((_QWORD *)v9 + 2) - RECOVERY_INFO_SECTION_GUID;
+        v15 = *((_QWORD *)v9 + 2) - *(_QWORD *)&RECOVERY_INFO_SECTION_GUID.Data1;
         if ( !v15 )
         {
-          v15 = *((_QWORD *)v9 + 3) - *((_QWORD *)&RECOVERY_INFO_SECTION_GUID + 1);
+          v15 = *((_QWORD *)v9 + 3) - *(_QWORD *)RECOVERY_INFO_SECTION_GUID.Data4;
         }
         if ( !v15 )
         {

@@ -105,7 +105,7 @@ __int64 __fastcall ObInsertObjectEx(
   ULONG_PTR v17; // rax
   _BYTE *v18; // r13
   char *v19; // rax
-  __int64 v20; // rdx
+  PSECURITY_DESCRIPTOR v20; // rdx
   int v21; // r13d
   PVOID v22; // r12
   void *v23; // rcx
@@ -116,7 +116,7 @@ __int64 __fastcall ObInsertObjectEx(
   void *v28; // rcx
   struct _KPRCB *v29; // rdx
   _GENERAL_LOOKASIDE *L; // rcx
-  unsigned __int64 v31; // r8
+  PACCESS_TOKEN v31; // r8
   _KPROCESS *v32; // rdx
   signed __int64 v33; // rax
   signed __int64 v34; // rtt
@@ -133,7 +133,7 @@ __int64 __fastcall ObInsertObjectEx(
   ULONG_PTR v46; // rcx
   _QWORD *ClientToken; // rax
   _QWORD *v48; // rax
-  struct _SECURITY_SUBJECT_CONTEXT *p_SubjectSecurityContext; // rbx
+  SECURITY_SUBJECT_CONTEXT *p_SubjectSecurityContext; // rbx
   _QWORD *PrimaryToken; // rax
   int v51; // [rsp+40h] [rbp-C0h]
   PVOID *v52; // [rsp+48h] [rbp-B8h]
@@ -321,12 +321,12 @@ __int64 __fastcall ObInsertObjectEx(
   v19 = v58;
   if ( !v58 && ((v13->TypeInfo.ObjectTypeFlags & 8) != 0 || *(_QWORD *)(v9 + 32)) )
   {
-    v20 = (__int64)a2->SecurityDescriptor;
+    v20 = a2->SecurityDescriptor;
     Index[1] = 0;
     v54 = 0;
     SecurityDescriptor = 0LL;
     Index[0] = 8;
-    v21 = SeComputeAutoInheritByObjectTypeEx((__int64)v13, v20, 0LL, &v54, Index);
+    v21 = SeComputeAutoInheritByObjectTypeEx((__int64)v13, (__int64)v20, 0LL, &v54, Index);
     if ( v21 < 0 )
     {
       v22 = Objecta;
@@ -477,14 +477,14 @@ LABEL_24:
         }
       }
     }
-    v31 = (unsigned __int64)a2->SubjectSecurityContext.PrimaryToken;
+    v31 = a2->SubjectSecurityContext.PrimaryToken;
     v32 = KeGetCurrentThread()->ApcState.Process;
     _m_prefetchw(&v32[1].Affinity.StaticBitmap[5]);
     v33 = v32[1].Affinity.StaticBitmap[5];
-    if ( (v31 ^ v33) >= 0xF )
+    if ( ((unsigned __int64)v31 ^ v33) >= 0xF )
     {
 LABEL_69:
-      ObfDereferenceObjectWithTag((PVOID)v31, 'uSeS');
+      ObfDereferenceObjectWithTag(v31, 'uSeS');
     }
     else
     {
@@ -496,14 +496,14 @@ LABEL_69:
         {
           break;
         }
-        if ( (v31 ^ v33) >= 0xF )
+        if ( ((unsigned __int64)v31 ^ v33) >= 0xF )
         {
           goto LABEL_69;
         }
       }
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v31 - 48);
+        ObpPushStackInfo((_SINGLE_LIST_ENTRY *)v31 - 6, 0, 1, 1968399699);
       }
     }
     v35 = a2->SubjectSecurityContext.ClientToken;

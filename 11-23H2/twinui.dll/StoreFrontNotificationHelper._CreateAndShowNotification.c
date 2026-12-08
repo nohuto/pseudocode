@@ -66,7 +66,7 @@ __int64 __fastcall StoreFrontNotificationHelper::_CreateAndShowNotification(__in
     }
     else
     {
-      if ( (unsigned int)(LoadStringW(&_ImageBase, 0x345Bu, Buffer, 256) - 1) > 0xFF )
+      if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x345Bu, Buffer, 256) - 1) > 0xFF )
       {
         v5 = -2147024774;
         wil::details::in1diag3::Return_Hr(

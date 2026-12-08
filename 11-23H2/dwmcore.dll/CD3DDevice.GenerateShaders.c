@@ -76,7 +76,7 @@ __int64 __fastcall CD3DDevice::GenerateShaders(CD3DDevice *this)
   char *v53; // r15
   __int64 v54; // rcx
   __int64 v55; // rax
-  __int64 (__fastcall *v56)(__int64 *, __int16 *, char *); // r13
+  __int64 (__fastcall *v56)(__int64 *, char *, char *); // r13
   __int64 v57; // rcx
   __int64 v58; // rdx
   int v59; // r14d
@@ -351,14 +351,14 @@ LABEL_64:
     v54 = *((_QWORD *)v53 + 277);
     v55 = *v52;
     *((_QWORD *)v53 + 277) = 0LL;
-    v56 = *(__int64 (__fastcall **)(__int64 *, __int16 *, char *))(v55 + 176);
+    v56 = *(__int64 (__fastcall **)(__int64 *, char *, char *))(v55 + 176);
     if ( v54 )
     {
       (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v54 + 16LL))(v54, v48);
       LODWORD(v48) = v49;
       v50 = v51;
     }
-    CommonOrCubeMapRenderingShader = v56(v52, &_ImageBase[20 * (int)v48 + 1972676], v53 + 2216);
+    CommonOrCubeMapRenderingShader = v56(v52, (char *)&_ImageBase + 40 * (int)v48 + 3945352, v53 + 2216);
     v14 = CommonOrCubeMapRenderingShader;
     if ( CommonOrCubeMapRenderingShader < 0 )
     {

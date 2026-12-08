@@ -14,7 +14,7 @@
 
 void __fastcall NtfsRemoveCachedRun(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  _QWORD *v4; // rdi
+  __int64 v4; // rdi
   _QWORD *i; // rbx
   bool v9; // r15
   __int64 v10; // [rsp+40h] [rbp-38h] BYREF
@@ -24,9 +24,9 @@ void __fastcall NtfsRemoveCachedRun(_LIST_ENTRY *a1, __int64 a2, __int64 a3, __i
   if ( a4 )
   {
     v12 = 0LL;
-    v4 = (_QWORD *)(a2 + 512);
+    v4 = a2 + 512;
     v10 = 0LL;
-    for ( i = *(_QWORD **)(a2 + 512); i != v4; i = (_QWORD *)*i )
+    for ( i = *(_QWORD **)(a2 + 512); i != (_QWORD *)v4; i = (_QWORD *)*i )
     {
       v11 = 0LL;
       do

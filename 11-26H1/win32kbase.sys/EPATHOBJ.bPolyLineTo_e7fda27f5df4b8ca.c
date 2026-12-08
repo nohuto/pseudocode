@@ -79,7 +79,7 @@ LABEL_17:
                 EXFORMOBJR::bXformRound(
                   (__int64)v6,
                   &v23,
-                  (unsigned int *)(v11 + 8 * (*(unsigned int *)(v11 + 20) + 3LL)),
+                  (struct _POINTFIX *)(v11 + 8 * (*(unsigned int *)(v11 + 20) + 3LL)),
                   (unsigned int)v15);
               }
               else

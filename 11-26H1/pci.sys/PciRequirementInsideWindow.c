@@ -6,7 +6,7 @@
  *     <none>
  */
 
-bool __fastcall PciRequirementInsideWindow(_CM_PARTIAL_RESOURCE_DESCRIPTOR *a1, __int64 a2)
+bool __fastcall PciRequirementInsideWindow(_CM_PARTIAL_RESOURCE_DESCRIPTOR *a1, _IO_RESOURCE_DESCRIPTOR *a2)
 {
   int Type; // r8d
   int v4; // r8d
@@ -19,6 +19,6 @@ bool __fastcall PciRequirementInsideWindow(_CM_PARTIAL_RESOURCE_DESCRIPTOR *a1, 
   v4 = Type - 1;
   return (!v4 || (v5 = v4 - 2) == 0 || v5 == 4)
       && (v6 = RtlCmDecodeMemIoResource(a1, &Start)) != 0
-      && Start <= *(_QWORD *)(a2 + 16)
-      && Start + v6 - 1 >= *(_QWORD *)(a2 + 24);
+      && Start <= a2->u.Port.MinimumAddress.QuadPart
+      && Start + v6 - 1 >= a2->u.Port.MaximumAddress.QuadPart;
 }

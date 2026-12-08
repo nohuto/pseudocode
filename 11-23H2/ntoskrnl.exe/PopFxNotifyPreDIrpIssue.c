@@ -10,9 +10,9 @@
  *     PopFxNextParentRelationSafe
  */
 
-bool __fastcall PopFxNotifyPreDIrpIssue(__int64 a1, __int64 a2)
+bool __fastcall PopFxNotifyPreDIrpIssue(__int64 a1, IRP *a2)
 {
-  __int64 v2; // rbp
+  IRP *v2; // rbp
   volatile signed __int64 *v5; // r14
   KIRQL v6; // al
   __int64 v7; // rcx
@@ -32,7 +32,7 @@ bool __fastcall PopFxNotifyPreDIrpIssue(__int64 a1, __int64 a2)
   __int64 v21; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = a2;
-  if ( *(_DWORD *)(*(_QWORD *)(a2 + 72LL * *(char *)(a2 + 66) + 200) + 192LL) == 1 )
+  if ( *(_DWORD *)(*((_QWORD *)&a2->Tail.CompletionKey + 9 * a2->StackCount + 10) + 192LL) == 1 )
   {
     v5 = (volatile signed __int64 *)(a1 + 1240);
     v6 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 1240));
@@ -114,5 +114,5 @@ bool __fastcall PopFxNotifyPreDIrpIssue(__int64 a1, __int64 a2)
       __writecr8(v16);
     }
   }
-  return v2 != 0;
+  return v2 != 0LL;
 }

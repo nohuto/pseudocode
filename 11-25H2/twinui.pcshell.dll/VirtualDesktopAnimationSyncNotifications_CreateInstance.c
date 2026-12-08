@@ -36,7 +36,7 @@ __int64 __fastcall VirtualDesktopAnimationSyncNotifications_CreateInstance(int a
                   a3);
     if ( CanCastTo >= 0 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
       goto LABEL_7;
     }
     v5 = 150LL;

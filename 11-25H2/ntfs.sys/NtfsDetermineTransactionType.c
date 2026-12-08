@@ -32,7 +32,7 @@ __int64 __fastcall NtfsDetermineTransactionType(
     || !a4
     || (v11 = *(_QWORD *)(a4 + 80)) == 0
     || !*(_QWORD *)(v11 + 56)
-    || (result = TxfSetupTransactionContextFromCcb(a1, a2, 0, 0, 0LL), v7 = result, (int)result >= 0) )
+    || (result = TxfSetupTransactionContextFromCcb(a1, (PFILE_OBJECT)a2, 0, 0, 0LL), v7 = result, (int)result >= 0) )
   {
     if ( *(_QWORD *)(a2 + 40) == *(_QWORD *)(a3 + 288) + 16LL )
     {

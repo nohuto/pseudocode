@@ -21,7 +21,7 @@ __int64 __fastcall BadgeWindowController::UpdateBadgeState(BadgeWindowController
   int v5; // eax
   unsigned int v6; // ebx
   __int64 v7; // rdx
-  _QWORD v9[2]; // [rsp+20h] [rbp-40h] BYREF
+  _EVENT_DATA_DESCRIPTOR v9; // [rsp+20h] [rbp-40h] BYREF
   __int128 v10; // [rsp+30h] [rbp-30h] BYREF
   __int64 v11; // [rsp+40h] [rbp-20h]
   char v12; // [rsp+48h] [rbp-18h]
@@ -30,12 +30,12 @@ __int64 __fastcall BadgeWindowController::UpdateBadgeState(BadgeWindowController
 
   wil::locked_struct<BadgeWindowController::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
     (__int64)a1 + 400,
-    v9);
+    &v9);
   v10 = 0LL;
   v11 = 0LL;
   v12 = 0;
   v13 = 100;
-  v4 = *(struct IApplicationView **)v9[0];
+  v4 = *(struct IApplicationView **)v9.Ptr;
   if ( a2 == 1 )
   {
     v5 = BadgeWindowController::ComputeExpandedBadgePositionForView(a1, v4, (struct BadgePosition *)&v10);
@@ -56,7 +56,7 @@ __int64 __fastcall BadgeWindowController::UpdateBadgeState(BadgeWindowController
       goto LABEL_6;
     }
   }
-  v5 = (*(__int64 (__fastcall **)(_QWORD *, __int128 *))(**((_QWORD **)a1 + 3) + 96LL))(*((_QWORD **)a1 + 3), &v10);
+  v5 = (*(__int64 (__fastcall **)(_QWORD, __int128 *))(**((_QWORD **)a1 + 3) + 96LL))(*((_QWORD *)a1 + 3), &v10);
   v6 = v5;
   if ( v5 >= 0 )
   {
@@ -71,6 +71,6 @@ LABEL_6:
     (__int64)"shell\\twinui\\enterprisechrome\\lib\\badgewindowcontroller.cpp",
     (const char *)(unsigned int)v5);
 LABEL_10:
-  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v9);
+  wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v9);
   return v6;
 }

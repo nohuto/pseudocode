@@ -8,7 +8,7 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall IsAvoidAsDefault(__int64 a1, int a2, int a3)
+__int64 __fastcall IsAvoidAsDefault(struct IUnknown *a1, int a2, int a3)
 {
   int v4; // esi
   unsigned int v5; // ebx
@@ -28,7 +28,7 @@ __int64 __fastcall IsAvoidAsDefault(__int64 a1, int a2, int a3)
     {
       v6 = a3;
     }
-    v7 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)a1 + 32LL))(a1, 0LL, &v10);
+    v7 = ((__int64 (__fastcall *)(struct IUnknown *, _QWORD, __int64 *))a1->lpVtbl[1].AddRef)(a1, 0LL, &v10);
     if ( v7 >= 0 )
     {
       v7 = (*(__int64 (__fastcall **)(__int64, __int64 *, PROPVARIANT *))(*(_QWORD *)v10 + 40LL))(

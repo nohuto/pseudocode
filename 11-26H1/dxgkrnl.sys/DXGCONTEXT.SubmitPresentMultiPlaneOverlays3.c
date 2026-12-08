@@ -74,7 +74,7 @@ __int64 __fastcall DXGCONTEXT::SubmitPresentMultiPlaneOverlays3(
   int *v34; // r10
   __int64 v35; // r9
   UINT v36; // r8d
-  unsigned __int8 *v37; // rdx
+  __int64 v37; // rdx
   __int64 v38; // r8
   struct CRefCountedBuffer *pDirtyRects; // rcx
   UINT v40; // eax
@@ -93,7 +93,7 @@ __int64 __fastcall DXGCONTEXT::SubmitPresentMultiPlaneOverlays3(
   __int64 v53; // rcx
   __int64 v54; // rdx
   __int64 v55; // r8
-  struct DXGTHREAD *v56; // rbx
+  const struct DXGALLOCATIONREFERENCE *v56; // rbx
   __int64 v57; // r12
   __int64 v58; // rdx
   __int64 v59; // rcx
@@ -229,34 +229,33 @@ __int64 __fastcall DXGCONTEXT::SubmitPresentMultiPlaneOverlays3(
   int v193; // [rsp+8Ch] [rbp-74h]
   unsigned int v194; // [rsp+90h] [rbp-70h]
   struct _DXGKARG_PRESENT *v195; // [rsp+98h] [rbp-68h]
-  struct DXGTHREAD *DxgThread; // [rsp+A0h] [rbp-60h] BYREF
-  bool v197[8]; // [rsp+A8h] [rbp-58h] BYREF
-  __int64 v198; // [rsp+B0h] [rbp-50h]
-  char v199; // [rsp+B8h] [rbp-48h]
-  unsigned int *v200; // [rsp+C0h] [rbp-40h]
-  struct CRefCountedBuffer *v201; // [rsp+C8h] [rbp-38h] BYREF
-  const struct _D3DKMT_MULTIPLANE_OVERLAY3 *v202; // [rsp+D0h] [rbp-30h]
-  __int64 v203; // [rsp+D8h] [rbp-28h] BYREF
-  struct DXGCONTEXT **v204; // [rsp+E0h] [rbp-20h]
+  const struct DXGALLOCATIONREFERENCE *DxgThread; // [rsp+A0h] [rbp-60h] BYREF
+  GUID v197; // [rsp+A8h] [rbp-58h] BYREF
+  char v198; // [rsp+B8h] [rbp-48h]
+  unsigned int *v199; // [rsp+C0h] [rbp-40h]
+  struct CRefCountedBuffer *v200; // [rsp+C8h] [rbp-38h] BYREF
+  const struct _D3DKMT_MULTIPLANE_OVERLAY3 *v201; // [rsp+D0h] [rbp-30h]
+  __int64 v202; // [rsp+D8h] [rbp-28h] BYREF
+  struct DXGCONTEXT **v203; // [rsp+E0h] [rbp-20h]
   PVOID Entry; // [rsp+E8h] [rbp-18h]
-  _OWORD v206[6]; // [rsp+F0h] [rbp-10h] BYREF
+  _OWORD v205[6]; // [rsp+F0h] [rbp-10h] BYREF
   void *n; // [rsp+150h] [rbp+50h] BYREF
-  _BYTE v208[64]; // [rsp+158h] [rbp+58h] BYREF
-  unsigned int v209; // [rsp+198h] [rbp+98h]
-  void *v210; // [rsp+1A0h] [rbp+A0h] BYREF
-  _BYTE v211[64]; // [rsp+1A8h] [rbp+A8h] BYREF
-  unsigned int v212; // [rsp+1E8h] [rbp+E8h]
+  _BYTE v207[64]; // [rsp+158h] [rbp+58h] BYREF
+  unsigned int v208; // [rsp+198h] [rbp+98h]
+  void *v209; // [rsp+1A0h] [rbp+A0h] BYREF
+  _BYTE v210[64]; // [rsp+1A8h] [rbp+A8h] BYREF
+  unsigned int v211; // [rsp+1E8h] [rbp+E8h]
   PVOID P; // [rsp+1F0h] [rbp+F0h] BYREF
-  _BYTE v214[128]; // [rsp+1F8h] [rbp+F8h] BYREF
-  int v215; // [rsp+278h] [rbp+178h]
-  char v216[8]; // [rsp+280h] [rbp+180h] BYREF
+  _BYTE v213[128]; // [rsp+1F8h] [rbp+F8h] BYREF
+  int v214; // [rsp+278h] [rbp+178h]
+  char v215[8]; // [rsp+280h] [rbp+180h] BYREF
   _KAPC_STATE ApcState; // [rsp+288h] [rbp+188h] BYREF
-  _DWORD v218[2]; // [rsp+2C0h] [rbp+1C0h] BYREF
-  __int64 v219; // [rsp+2C8h] [rbp+1C8h]
-  _BYTE v220[8]; // [rsp+2D0h] [rbp+1D0h]
-  _QWORD v221[37]; // [rsp+2D8h] [rbp+1D8h]
-  _QWORD v222[10]; // [rsp+400h] [rbp+300h] BYREF
-  char v223; // [rsp+450h] [rbp+350h] BYREF
+  _DWORD v217[2]; // [rsp+2C0h] [rbp+1C0h] BYREF
+  __int64 v218; // [rsp+2C8h] [rbp+1C8h]
+  _BYTE v219[8]; // [rsp+2D0h] [rbp+1D0h]
+  _QWORD v220[37]; // [rsp+2D8h] [rbp+1D8h]
+  _QWORD v221[10]; // [rsp+400h] [rbp+300h] BYREF
+  char v222; // [rsp+450h] [rbp+350h] BYREF
 
   v11 = a9;
   v195 = a8;
@@ -264,7 +263,7 @@ __int64 __fastcall DXGCONTEXT::SubmitPresentMultiPlaneOverlays3(
   v14 = a3;
   DxgThread = a6;
   v191 = a2;
-  v204 = a10;
+  v203 = a10;
   if ( !a3 && !a4 && !a5 )
   {
     WdLogSingleEntry0(1LL);
@@ -337,7 +336,7 @@ __int64 __fastcall DXGCONTEXT::SubmitPresentMultiPlaneOverlays3(
   v18 = *((_DWORD *)*a10 + 96);
   while ( v17 < (unsigned int)ContextCount )
   {
-    v164 = *((_DWORD *)v204[v17] + 96);
+    v164 = *((_DWORD *)v203[v17] + 96);
     if ( (v164 & v18) != 0 )
     {
       LODWORD(v68) = -1073741811;
@@ -454,9 +453,9 @@ LABEL_214:
     LOBYTE(v13) = a4;
     LODWORD(ContextCount) = v183;
   }
-  v22 = v222;
+  v22 = v221;
   v23 = *(_DWORD *)v11 & 0xFFFFFBFF;
-  v200 = 0LL;
+  v199 = 0LL;
   *((_DWORD *)v11 + 35) = ContextCount;
   v24 = 2048;
   *((_DWORD *)v11 + 34) = v18;
@@ -543,7 +542,7 @@ LABEL_214:
   v186 = 0;
   v34 = (int *)((char *)v11 + v33);
   v35 = 0LL;
-  *(_QWORD *)v197 = v34;
+  *(_QWORD *)&v197.Data1 = v34;
   v36 = 0;
   if ( v191->PresentPlaneCount )
   {
@@ -571,8 +570,8 @@ LABEL_135:
     }
     while ( v36 < v32->PresentPlaneCount );
   }
-  v37 = (unsigned __int8 *)(unsigned int)*v34;
-  v38 = (__int64)v37;
+  v37 = (unsigned int)*v34;
+  v38 = v37;
   pDirtyRects = *(struct CRefCountedBuffer **)(*((_QWORD *)this + 2) + 16LL);
   if ( *(_BYTE *)(*((_QWORD *)pDirtyRects + 2) + 3161LL) )
   {
@@ -590,15 +589,15 @@ LABEL_135:
     v72 = v40;
     v73 = 32LL * (unsigned int)v35;
     v74 = v32->ppPresentPlanes[v40];
-    v202 = v74;
+    v201 = v74;
     pDirtyRects = (struct CRefCountedBuffer *)v74->LayerIndex;
-    v218[v73 / 4] = (_DWORD)pDirtyRects;
+    v217[v73 / 4] = (_DWORD)pDirtyRects;
     v75 = v74->InputFlags.Value & 1;
     v194 = (unsigned int)pDirtyRects;
-    v218[v73 / 4 + 1] = v75;
+    v217[v73 / 4 + 1] = v75;
     if ( (v74->InputFlags.Value & 1) == 0 )
     {
-      v37 = a7;
+      v37 = (__int64)a7;
       if ( !*((_BYTE *)pDirtyRects + (_QWORD)a7) )
       {
 LABEL_155:
@@ -648,13 +647,13 @@ LABEL_155:
         0LL,
         0LL);
     }
-    v37 = (unsigned __int8 *)this;
+    v37 = (__int64)this;
     pDirtyRects = *(struct CRefCountedBuffer **)(*(_QWORD *)(*((_QWORD *)this + 2) + 16LL) + 16LL);
     if ( *((int *)pDirtyRects + 712) >= 0x2000 || *((_BYTE *)pDirtyRects + 3148) )
     {
-      v201 = 0LL;
+      v200 = 0LL;
       v79 = *((_DWORD *)a9 + 152);
-      v80 = ReadPresentPrivateDriverData(pDirtyRects, v74, &v201);
+      v80 = ReadPresentPrivateDriverData(pDirtyRects, v74, &v200);
       v68 = v80;
       if ( v80 < 0 )
       {
@@ -675,11 +674,11 @@ LABEL_209:
         v137 = this;
         goto LABEL_207;
       }
-      pDirtyRects = v201;
-      v74 = v202;
-      if ( v201 )
+      pDirtyRects = v200;
+      v74 = v201;
+      if ( v200 )
       {
-        v222[v72] = v201;
+        v221[v72] = v200;
         if ( !v74->LayerIndex )
         {
           v147 = v195;
@@ -693,8 +692,8 @@ LABEL_209:
       {
         v81 = a9;
       }
-      v37 = (unsigned __int8 *)this;
-      v200 = (unsigned int *)((char *)v81 + 616);
+      v37 = (__int64)this;
+      v199 = (unsigned int *)((char *)v81 + 616);
     }
     else
     {
@@ -721,7 +720,7 @@ LABEL_209:
           WdLogGlobalForLineNumber = 1909;
           DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pDxgAlloc", 1909LL, 0LL, 0LL, 0LL, 0LL);
           v81 = a9;
-          v37 = (unsigned __int8 *)this;
+          v37 = (__int64)this;
           v83 = v78;
         }
         if ( *((_BYTE *)v81 + 356) )
@@ -729,7 +728,7 @@ LABEL_209:
           v84 = ((unsigned __int64)(v78 + *((_DWORD *)v81 + 151) * (_DWORD)v82) << 6)
               + 632
               + (unsigned int)(*((_DWORD *)v81 + 151) * (8 * *((_DWORD *)v81 + 152) + 224));
-          v37 = (unsigned __int8 *)this;
+          v37 = (__int64)this;
         }
         else
         {
@@ -737,7 +736,7 @@ LABEL_209:
         }
         v85 = 80 * v83;
         *(_QWORD *)((char *)v81 + v84) = *(_QWORD *)(*(_QWORD *)(v65 + 48) + 16LL);
-        if ( *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v37 + 2) + 16LL) + 16LL) + 3169LL) )
+        if ( *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v37 + 16) + 16LL) + 16LL) + 3169LL) )
         {
           v92 = (char *)v81 + v85;
         }
@@ -750,7 +749,7 @@ LABEL_209:
             v88 = v86 * ((8 * *((_DWORD *)v81 + 152) + 231) & 0xFFFFFFF8);
             v89 = (__int64)v81;
             v90 = v88 + 624 + ((unsigned __int64)(v78 + v87) << 6);
-            v37 = (unsigned __int8 *)this;
+            v37 = (__int64)this;
             v91 = (_QWORD *)((char *)v81 + v90);
           }
           else
@@ -759,7 +758,7 @@ LABEL_209:
             v91 = (_QWORD *)((char *)v81 + v85 + 568);
             v85 = (__int64)v81;
           }
-          *v91 = *((_QWORD *)v204[v82] + 23);
+          *v91 = *((_QWORD *)v203[v82] + 23);
           v92 = (char *)(v89 + v85);
         }
         v93 = *((_BYTE *)v81 + 356)
@@ -768,25 +767,25 @@ LABEL_209:
             + (unsigned int)((8 * *((_DWORD *)v81 + 152) + 224) * *((_DWORD *)v81 + 151))
             + 656
             : (unsigned __int64)(v92 + 504);
-        v94 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, unsigned __int64, unsigned int *))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v37 + 2) + 16LL) + 760LL) + 8LL)
+        v94 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, unsigned __int64, unsigned int *))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v37 + 16) + 16LL) + 760LL) + 8LL)
                                                                                           + 392LL))(
-                *(_QWORD *)(*((_QWORD *)v37 + 2) + 792LL),
+                *(_QWORD *)(*(_QWORD *)(v37 + 16) + 792LL),
                 *(_QWORD *)(v65 + 24),
                 v93,
-                v200);
+                v199);
         v68 = v94;
         if ( v94 < 0 )
         {
           break;
         }
         v190 = 0;
-        v203 = 0LL;
+        v202 = 0LL;
         v96 = *(_QWORD **)(*((_QWORD *)this + 2) + 16LL);
         v97 = v96[2];
         if ( *(int *)(v97 + 2848) >= 0x2000 || *(_BYTE *)(v97 + 3148) )
         {
           v98 = 0xFFFF;
-          v203 = -1LL;
+          v202 = -1LL;
           v190 = 0xFFFF;
         }
         else
@@ -796,7 +795,7 @@ LABEL_209:
             v96[96],
             *(_QWORD *)(*(_QWORD *)(v65 + 48) + 8LL),
             &v190,
-            &v203);
+            &v202);
           v98 = v190;
         }
         v81 = a9;
@@ -827,7 +826,7 @@ LABEL_209:
         {
           v100 = (char *)a9 + v99 + 520;
         }
-        *(_QWORD *)v100 = v203;
+        *(_QWORD *)v100 = v202;
         pDirtyRects = *(struct CRefCountedBuffer **)(v65 + 40);
         if ( pDirtyRects && (*((_DWORD *)pDirtyRects + 1) & 8) != 0 )
         {
@@ -851,9 +850,9 @@ LABEL_209:
         }
         if ( !(_DWORD)v82 )
         {
-          v102 = v202;
+          v102 = v201;
           if ( *((_BYTE *)a9 + 356)
-            && (*(_DWORD *)((char *)a9 + 8 * v78 * (*((_DWORD *)a9 + 152) + 28) + 648) = v202->MaxImmediateFlipLine,
+            && (*(_DWORD *)((char *)a9 + 8 * v78 * (*((_DWORD *)a9 + 152) + 28) + 648) = v201->MaxImmediateFlipLine,
                 *((_BYTE *)a9 + 356)) )
           {
             v103 = (struct VIDSCH_SUBMIT_DATA_BASE *)((char *)a9 + v78 * (8 * *((_DWORD *)a9 + 152) + 224) + 768);
@@ -897,15 +896,15 @@ LABEL_209:
           v81 = a9;
           v105 = 32LL * v186;
           v83 = v78;
-          v106 = *(_DWORD *)&v220[v105];
-          *(_QWORD *)&v220[v105 - 8] = *(_QWORD *)(v65 + 32);
+          v106 = *(_DWORD *)&v219[v105];
+          *(_QWORD *)&v219[v105 - 8] = *(_QWORD *)(v65 + 32);
           pDirtyRects = (struct CRefCountedBuffer *)(v190 & 0x1F | v106 & 0xFFFFFFE0);
-          v107 = v203;
-          *(_DWORD *)&v220[v105] = (_DWORD)pDirtyRects;
+          v107 = v202;
+          *(_DWORD *)&v219[v105] = (_DWORD)pDirtyRects;
           ++v186;
-          v221[v105 / 8] = v107;
+          v220[v105 / 8] = v107;
         }
-        v37 = (unsigned __int8 *)this;
+        v37 = (__int64)this;
         v82 = (unsigned int)(v82 + 1);
       }
       v137 = this;
@@ -926,7 +925,7 @@ LABEL_207:
       v136 = a9;
       goto LABEL_241;
     }
-    if ( (v76 & (**(_DWORD **)v197 >> 10) & 0x3FF) != 0 )
+    if ( (v76 & (**(_DWORD **)&v197.Data1 >> 10) & 0x3FF) != 0 )
     {
       v31 = 0;
     }
@@ -959,18 +958,18 @@ LABEL_156:
     }
     else
     {
-      *(_DWORD *)&v220[v73] &= 0xFFFFFFE0;
+      *(_DWORD *)&v219[v73] &= 0xFFFFFFE0;
       v35 = v186 + 1;
       LOBYTE(v30) = v193;
       v40 = v188 + 1;
       ++v186;
-      *(_QWORD *)&v220[v73 - 8] = 0LL;
-      v221[v73 / 8] = 0LL;
+      *(_QWORD *)&v219[v73 - 8] = 0LL;
+      v220[v73 / 8] = 0LL;
     }
   }
-  memset(v206, 0, sizeof(v206));
+  memset(v205, 0, sizeof(v205));
   P = 0LL;
-  v215 = 0;
+  v214 = 0;
   if ( v192 < 2 )
   {
     _mm_lfence();
@@ -997,14 +996,14 @@ LABEL_156:
       if ( !v42 )
       {
         LODWORD(v68) = -1073741801;
-        if ( P != v214 && P )
+        if ( P != v213 && P )
         {
           ExFreePoolWithTag(P, 0);
         }
         v137 = this;
         LODWORD(v65) = 0;
         P = 0LL;
-        v215 = 0;
+        v214 = 0;
         goto LABEL_207;
       }
       for ( k = 0; ; ++k )
@@ -1017,9 +1016,9 @@ LABEL_156:
           v195->NumSrcAllocations = v183;
           goto LABEL_33;
         }
-        v168 = v204;
+        v168 = v203;
         v169 = *((_QWORD *)DxgThread + v192 * k);
-        if ( ((*(_DWORD *)(v169 + 72) >> 12) & 0x3F) != *((_DWORD *)v204[k] + 97) )
+        if ( ((*(_DWORD *)(v169 + 72) >> 12) & 0x3F) != *((_DWORD *)v203[k] + 97) )
         {
           break;
         }
@@ -1072,7 +1071,7 @@ LABEL_156:
         0LL,
         0LL);
       LODWORD(v68) = -1073741811;
-      if ( P != v214 && P )
+      if ( P != v213 && P )
       {
         ExFreePoolWithTag(P, 0);
       }
@@ -1080,7 +1079,7 @@ LABEL_156:
       v136 = a9;
       v137 = this;
       P = 0LL;
-      v215 = 0;
+      v214 = 0;
 LABEL_241:
       v155 = 0;
       v156 = (unsigned __int8)v193;
@@ -1092,7 +1091,7 @@ LABEL_241:
         {
           if ( v157 )
           {
-            v158 = v200;
+            v158 = v199;
             do
             {
               if ( *((_BYTE *)v136 + 356) )
@@ -1143,53 +1142,53 @@ LABEL_241:
     }
     if ( *((_BYTE *)v28 + 434) )
     {
-      memset(v206, 0, sizeof(v206));
+      memset(v205, 0, sizeof(v205));
       v149 = *((unsigned int *)v28 + 97);
       LOBYTE(v150) = *((_BYTE *)v28 + 435) != 0;
-      *(_QWORD *)&v206[2] = v219;
-      *((_QWORD *)&v206[2] + 1) = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v28 + 2) + 16LL) + 760LL)
+      *(_QWORD *)&v205[2] = v218;
+      *((_QWORD *)&v205[2] + 1) = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v28 + 2) + 16LL) + 760LL)
                                                                                                   + 8LL)
                                                                                       + 232LL))(
                                     *(_QWORD *)(*(_QWORD *)DxgThread + 24LL),
                                     v150,
                                     v149);
-      *(_QWORD *)&v206[3] = v221[0];
-      WORD4(v206[3]) = v220[0] & 0x1F;
+      *(_QWORD *)&v205[3] = v220[0];
+      WORD4(v205[3]) = v219[0] & 0x1F;
     }
     else
     {
-      *((_QWORD *)&v206[1] + 1) = v219;
-      memset(v206, 0, 24);
-      *(_QWORD *)&v206[2] = 2 * (v220[0] & 0x1Fu);
-      *((_QWORD *)&v206[2] + 1) = v221[0];
-      memset(&v206[3], 0, 24);
+      *((_QWORD *)&v205[1] + 1) = v218;
+      memset(v205, 0, 24);
+      *(_QWORD *)&v205[2] = 2 * (v219[0] & 0x1Fu);
+      *((_QWORD *)&v205[2] + 1) = v220[0];
+      memset(&v205[3], 0, 24);
     }
   }
   else
   {
     v41 = v195;
-    LODWORD(v206[0]) = v32->VidPnSourceId;
-    *((_QWORD *)&v206[0] + 1) = v218;
-    DWORD1(v206[0]) = v35;
+    LODWORD(v205[0]) = v32->VidPnSourceId;
+    *((_QWORD *)&v205[0] + 1) = v217;
+    DWORD1(v205[0]) = v35;
   }
-  v42 = (DXGK_ALLOCATIONLIST *)v206;
+  v42 = (DXGK_ALLOCATIONLIST *)v205;
 LABEL_33:
   v41->pAllocationList = v42;
   v43 = 0LL;
   v44 = *((_QWORD *)v28 + 2);
-  v201 = 0LL;
+  v200 = 0LL;
   v45 = *(_QWORD *)(v44 + 16);
   if ( !*(_BYTE *)(*(_QWORD *)(v45 + 16) + 3169LL) )
   {
     v43 = (struct CRefCountedBuffer *)*((_QWORD *)v28 + 23);
-    v201 = v43;
+    v200 = v43;
   }
-  *(_DWORD *)v197 = -1;
-  v198 = 0LL;
+  v197.Data1 = -1;
+  *(_QWORD *)v197.Data4 = 0LL;
   if ( (qword_1401684C0 & 2) != 0 )
   {
-    v199 = 1;
-    *(_DWORD *)v197 = 5031;
+    v198 = 1;
+    v197.Data1 = 5031;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer((__int64)pDirtyRects, &EventProfilerEnter, v38, 5031);
@@ -1197,9 +1196,9 @@ LABEL_33:
   }
   else
   {
-    v199 = 0;
+    v198 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)v197, 5031);
+  DXGETWPROFILER_BASE_PushProfilerEntry(&v197, 5031);
   CurrentProcess = PsGetCurrentProcess(v47, v46);
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v50 = (struct DXGPROCESS *)ProcessDxgProcess;
@@ -1299,12 +1298,12 @@ LABEL_41:
     }
   }
   DXGVALIDATIONPROCESSATTACH::DXGVALIDATIONPROCESSATTACH(
-    (DXGVALIDATIONPROCESSATTACH *)v216,
+    (DXGVALIDATIONPROCESSATTACH *)v215,
     *(struct DXGADAPTER **)(v45 + 16));
   v57 = (*(int (__fastcall **)(struct CRefCountedBuffer *, struct _DXGKARG_PRESENT *))(*(_QWORD *)(v45 + 16) + 744LL))(
           v43,
           v195);
-  if ( v216[0] )
+  if ( v215[0] )
   {
     KeUnstackDetachProcess(&ApcState);
   }
@@ -1326,7 +1325,7 @@ LABEL_41:
   _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v45 + 16) + 4916LL));
   v61 = (_QWORD *)WdLogNewEntry5_WdTrace(v59, v58, v60);
   v62 = v195;
-  v63 = v201;
+  v63 = v200;
   v61[3] = v57;
   v61[4] = v63;
   v61[5] = v62->SubRectCnt;
@@ -1381,21 +1380,21 @@ LABEL_65:
   {
     v65 = 0LL;
   }
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)v197);
-  if ( v199 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v197);
+  if ( v198 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v66, &EventProfilerExit, v67, *(int *)v197);
+    McTemplateK0q_EtwWriteTransfer(v66, &EventProfilerExit, v67, v197.Data1);
   }
   LODWORD(v68) = v57;
   if ( (int)v57 < 0 )
   {
 LABEL_73:
-    if ( P != v214 && P )
+    if ( P != v213 && P )
     {
       ExFreePoolWithTag(P, 0);
     }
     P = 0LL;
-    v215 = 0;
+    v214 = 0;
     if ( (int)v68 < 0 )
     {
       goto LABEL_209;
@@ -1403,14 +1402,14 @@ LABEL_73:
     goto LABEL_77;
   }
   v127 = DXGGLOBAL::GetGlobal();
-  *(_QWORD *)v197 = v127;
-  LOBYTE(v198) = 0;
+  *(_QWORD *)&v197.Data1 = v127;
+  v197.Data4[0] = 0;
   if ( !v127 )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 3094;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_pGlobal != NULL", 3094LL, 0LL, 0LL, 0LL, 0LL);
-    v127 = *(struct DXGGLOBAL **)v197;
+    v127 = *(struct DXGGLOBAL **)&v197.Data1;
   }
   if ( ExIsResourceAcquiredSharedLite(*((PERESOURCE *)v127 + 76)) )
   {
@@ -1428,16 +1427,16 @@ LABEL_73:
       0LL);
   }
   v128 = v191;
-  v210 = 0LL;
-  v212 = 0;
+  v209 = 0LL;
+  v211 = 0;
   n = 0LL;
   v129 = v191->PresentPlaneCount;
-  v209 = 0;
+  v208 = 0;
   if ( (unsigned int)v129 <= 4 )
   {
-    v65 = (__int64)v211;
-    v210 = v211;
-    for ( m = 0; m < (unsigned int)v129; v65 = (__int64)v210 )
+    v65 = (__int64)v210;
+    v209 = v210;
+    for ( m = 0; m < (unsigned int)v129; v65 = (__int64)v209 )
     {
       v131 = m++;
       v131 *= 2LL;
@@ -1471,16 +1470,16 @@ LABEL_73:
         (void (__fastcall *)(char *))DXGSYNCOBJECTMUTEX::DXGSYNCOBJECTMUTEX);
     }
     v128 = v191;
-    v210 = (void *)v65;
+    v209 = (void *)v65;
 LABEL_164:
-    v212 = v129;
+    v211 = v129;
   }
   v132 = v128->PresentPlaneCount;
   if ( (unsigned int)v132 <= 4 )
   {
-    v133 = v208;
+    v133 = v207;
     v134 = 0;
-    for ( n = v208; v134 < (unsigned int)v132; v133 = n )
+    for ( n = v207; v134 < (unsigned int)v132; v133 = n )
     {
       v135 = v134++;
       v135 *= 2LL;
@@ -1522,7 +1521,7 @@ LABEL_164:
       n = 0LL;
     }
 LABEL_168:
-    v209 = v132;
+    v208 = v132;
   }
   else
   {
@@ -1537,30 +1536,30 @@ LABEL_168:
                      v128,
                      v187 & 0x3FF,
                      a9,
-                     (struct DXGSYNCOBJECTLOCK *)v197,
+                     (struct DXGSYNCOBJECTLOCK *)&v197,
                      (struct DXGSYNCOBJECTMUTEX *)v65,
                      (struct DXGSYNCOBJECTMUTEX *)v133);
     if ( (int)v68 < 0 )
     {
       PagedPoolArray<DXGSYNCOBJECTMUTEX,4>::~PagedPoolArray<DXGSYNCOBJECTMUTEX,4>((__int64)&n);
-      PagedPoolArray<DXGSYNCOBJECTMUTEX,4>::~PagedPoolArray<DXGSYNCOBJECTMUTEX,4>((__int64)&v210);
-      if ( (_BYTE)v198 )
+      PagedPoolArray<DXGSYNCOBJECTMUTEX,4>::~PagedPoolArray<DXGSYNCOBJECTMUTEX,4>((__int64)&v209);
+      if ( v197.Data4[0] )
       {
-        DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v197);
+        DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)&v197);
       }
-      if ( P != v214 && P )
+      if ( P != v213 && P )
       {
         ExFreePoolWithTag(P, 0);
       }
       LODWORD(v65) = 0;
       P = 0LL;
-      v215 = 0;
+      v214 = 0;
       goto LABEL_241;
     }
     v138 = 0LL;
     if ( v183 )
     {
-      v139 = v204;
+      v139 = v203;
       do
       {
         if ( *((struct _KTHREAD **)v139[v138] + 56) != KeGetCurrentThread() )
@@ -1611,16 +1610,16 @@ LABEL_168:
       while ( (unsigned int)v138 < v183 );
     }
     v143 = (char *)n;
-    if ( n == v208 )
+    if ( n == v207 )
     {
       LODWORD(v65) = 0;
       v144 = 0;
-      if ( v209 )
+      if ( v208 )
       {
         while ( 1 )
         {
           DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v143[16 * v144++]);
-          if ( v144 >= v209 )
+          if ( v144 >= v208 )
           {
             break;
           }
@@ -1642,37 +1641,37 @@ LABEL_168:
       }
       LODWORD(v65) = 0;
     }
-    v145 = (char *)v210;
-    if ( v210 == v211 )
+    v145 = (char *)v209;
+    if ( v209 == v210 )
     {
       v146 = 0;
-      if ( v212 )
+      if ( v211 )
       {
         while ( 1 )
         {
           DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)&v145[16 * v146++]);
-          if ( v146 >= v212 )
+          if ( v146 >= v211 )
           {
             break;
           }
-          v145 = (char *)v210;
+          v145 = (char *)v209;
         }
       }
     }
-    else if ( v210 )
+    else if ( v209 )
     {
-      v179 = (char *)v210 - 8;
+      v179 = (char *)v209 - 8;
       `vector destructor iterator'(
-        (char *)v210,
+        (char *)v209,
         16LL,
-        *((_QWORD *)v210 - 1),
+        *((_QWORD *)v209 - 1),
         (void (__fastcall *)(char *))DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX);
       DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v179);
     }
-    if ( (_BYTE)v198 )
+    if ( v197.Data4[0] )
     {
-      LOBYTE(v198) = 0;
-      ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)v197 + 608LL));
+      v197.Data4[0] = 0;
+      ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)&v197.Data1 + 608LL));
       KeLeaveCriticalRegion();
     }
     goto LABEL_73;
@@ -1690,19 +1689,19 @@ LABEL_168:
     0LL,
     0LL);
   PagedPoolArray<DXGSYNCOBJECTMUTEX,4>::~PagedPoolArray<DXGSYNCOBJECTMUTEX,4>((__int64)&n);
-  PagedPoolArray<DXGSYNCOBJECTMUTEX,4>::~PagedPoolArray<DXGSYNCOBJECTMUTEX,4>((__int64)&v210);
-  if ( (_BYTE)v198 )
+  PagedPoolArray<DXGSYNCOBJECTMUTEX,4>::~PagedPoolArray<DXGSYNCOBJECTMUTEX,4>((__int64)&v209);
+  if ( v197.Data4[0] )
   {
-    DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)v197);
+    DXGSYNCOBJECTLOCK::Release((DXGSYNCOBJECTLOCK *)&v197);
   }
-  if ( P != v214 && P )
+  if ( P != v213 && P )
   {
     ExFreePoolWithTag(P, 0);
   }
   P = 0LL;
-  v215 = 0;
+  v214 = 0;
 LABEL_77:
-  v69 = (CAutoRefCountedBuffer *)&v223;
+  v69 = (CAutoRefCountedBuffer *)&v222;
   do
   {
     v69 = (CAutoRefCountedBuffer *)((char *)v69 - 8);

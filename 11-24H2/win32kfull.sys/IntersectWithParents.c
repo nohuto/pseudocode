@@ -16,10 +16,10 @@ __int64 __fastcall IntersectWithParents(__int64 a1, signed int *a2)
   char v5; // al
   signed int v6; // edx
   signed int v7; // ecx
-  int v8; // eax
+  signed int v8; // eax
   signed int v9; // edx
   signed int v10; // ecx
-  int v11; // eax
+  signed int v11; // eax
   unsigned int v13[6]; // [rsp+20h] [rbp-18h] BYREF
 
   v3 = a1;
@@ -39,7 +39,7 @@ __int64 __fastcall IntersectWithParents(__int64 a1, signed int *a2)
         return 0LL;
       }
       *(_OWORD *)v13 = *(_OWORD *)(v4 + 104);
-      PhysicalToLogicalInPlaceRect(a1, v13);
+      PhysicalToLogicalInPlaceRect(a1, (struct tagRECT *)v13);
       v6 = v13[0];
       v7 = v13[2];
       if ( *a2 > (int)v13[0] )

@@ -21,27 +21,27 @@
  *     memmove
  */
 
-__int64 __fastcall DxgkHandleIndirectEscape(unsigned int a1, unsigned int *a2)
+__int64 __fastcall DxgkHandleIndirectEscape(unsigned int a1, struct _D3DKMT_DISPLAYMODELIST *a2)
 {
   __int64 v3; // rdx
   int v5; // eax
-  _DWORD *v6; // r12
+  UINT *p_DisplayFixedOutput; // r12
   struct _LUID *v7; // rbx
   unsigned __int8 *Pool2; // rdi
-  unsigned int v9; // eax
-  unsigned int v10; // eax
+  UINT Height; // eax
+  UINT Numerator; // eax
   __int64 v11; // rdx
   __int64 v12; // rcx
   unsigned int v13; // ebx
   __int64 v14; // rax
   unsigned __int64 v15; // rdx
-  unsigned int v16; // eax
-  unsigned int v17; // ecx
-  unsigned int v18; // ecx
-  unsigned int v19; // ecx
-  unsigned int v20; // ecx
-  unsigned int v21; // ecx
-  unsigned int v22; // ecx
+  UINT v16; // eax
+  UINT ModeCount; // ecx
+  UINT v18; // ecx
+  UINT v19; // ecx
+  UINT v20; // ecx
+  UINT v21; // ecx
+  UINT v22; // ecx
   __int64 v23; // rax
   int AdapterSessionDiagnostics; // eax
   PVOID v25; // r15
@@ -64,7 +64,7 @@ LABEL_3:
     WdLogSingleEntry1(2LL, v3);
     return (unsigned int)DeviceObjectFromAdapter;
   }
-  if ( a2[1] != 5 )
+  if ( a2->ModeCount != 5 )
   {
     v5 = DpiIndirectEscapeAccessCheck();
     DeviceObjectFromAdapter = v5;
@@ -74,53 +74,53 @@ LABEL_3:
       goto LABEL_3;
     }
   }
-  v6 = a2 + 10;
-  a2[10] = 0;
+  p_DisplayFixedOutput = &a2->pModeList[0].DisplayFixedOutput;
+  a2->pModeList[0].DisplayFixedOutput = 0;
   v7 = 0LL;
   v34 = 0LL;
   Pool2 = 0LL;
   v33 = 0LL;
-  v9 = a2[3];
-  if ( !v9
-    || (v7 = (struct _LUID *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v9, 'trpD'),
+  Height = a2->pModeList[0].Height;
+  if ( !Height
+    || (v7 = (struct _LUID *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, Height, 'trpD'),
         AUTO_FREE_POOL<IDD_COMPLETION_CONTEXT *>::Free((void **)&v34),
         v34 = v7,
         Object = 0LL,
         AUTO_FREE_POOL<IDD_COMPLETION_CONTEXT *>::Free(&Object),
         v7) )
   {
-    v10 = a2[6];
-    if ( !v10
-      || (Pool2 = (unsigned __int8 *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v10, 'trpD'),
+    Numerator = a2->pModeList[0].RefreshRate.Numerator;
+    if ( !Numerator
+      || (Pool2 = (unsigned __int8 *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, Numerator, 'trpD'),
           AUTO_FREE_POOL<IDD_COMPLETION_CONTEXT *>::Free((void **)&v33),
           v33 = Pool2,
           *(_QWORD *)&DestinationString.Length = 0LL,
           AUTO_FREE_POOL<IDD_COMPLETION_CONTEXT *>::Free((void **)&DestinationString),
           Pool2) )
     {
-      v14 = a2[3];
+      v14 = a2->pModeList[0].Height;
       if ( (_DWORD)v14 )
       {
-        v15 = *((_QWORD *)a2 + 2);
+        v15 = *(_QWORD *)&a2->pModeList[0].Format;
         if ( v15 + v14 > MmUserProbeAddress || v15 + v14 < v15 )
         {
           *(_BYTE *)MmUserProbeAddress = 0;
         }
-        memmove(v7, *((const void **)a2 + 2), a2[3]);
+        memmove(v7, *(const void **)&a2->pModeList[0].Format, a2->pModeList[0].Height);
       }
-      v16 = a2[6];
+      v16 = a2->pModeList[0].RefreshRate.Numerator;
       if ( v16 )
       {
-        ProbeForWrite(*((volatile void **)a2 + 4), v16, 1u);
+        ProbeForWrite(*(volatile void **)&a2->pModeList[0].ScanLineOrdering, v16, 1u);
       }
-      v17 = a2[1];
-      if ( v17 )
+      ModeCount = a2->ModeCount;
+      if ( ModeCount )
       {
-        v18 = v17 - 1;
+        v18 = ModeCount - 1;
         if ( !v18 )
         {
           Object = 0LL;
-          DeviceObjectFromAdapter = DxgkGetDeviceObjectFromAdapter(*a2, (__int64)a2, &Object);
+          DeviceObjectFromAdapter = DxgkGetDeviceObjectFromAdapter(a2->VidPnSourceId, (__int64)a2, &Object);
           if ( DeviceObjectFromAdapter >= 0 )
           {
             v25 = Object;
@@ -160,7 +160,11 @@ LABEL_3:
               {
                 if ( v22 == 1 )
                 {
-                  DxgkIddHandleSetDisplayConfig2(*a2, a2[3], (unsigned int *)v7, &DeviceObjectFromAdapter);
+                  DxgkIddHandleSetDisplayConfig2(
+                    a2->VidPnSourceId,
+                    a2->pModeList[0].Height,
+                    (unsigned int *)v7,
+                    &DeviceObjectFromAdapter);
                 }
                 else
                 {
@@ -169,13 +173,16 @@ LABEL_3:
                 }
                 goto LABEL_50;
               }
-              v23 = a2[6];
+              v23 = a2->pModeList[0].RefreshRate.Numerator;
               if ( (unsigned int)v23 >= 0x10 )
               {
-                DeviceObjectFromAdapter = DxgkGetIndirectDisplayRenderAdapterByHandle(*a2, Pool2, (_QWORD *)Pool2 + 1);
+                DeviceObjectFromAdapter = DxgkGetIndirectDisplayRenderAdapterByHandle(
+                                            a2->VidPnSourceId,
+                                            Pool2,
+                                            (_QWORD *)Pool2 + 1);
                 if ( DeviceObjectFromAdapter >= 0 )
                 {
-                  *v6 = 16;
+                  *p_DisplayFixedOutput = 16;
                 }
                 goto LABEL_50;
               }
@@ -186,33 +193,41 @@ LABEL_47:
               v12 = 2LL;
               goto LABEL_12;
             }
-            AdapterSessionDiagnostics = DxgkIddGetAdapterSessionDiagnostics(*a2, a2[6], Pool2, a2 + 10);
+            AdapterSessionDiagnostics = DxgkIddGetAdapterSessionDiagnostics(
+                                          a2->VidPnSourceId,
+                                          a2->pModeList[0].RefreshRate.Numerator,
+                                          Pool2,
+                                          &a2->pModeList[0].DisplayFixedOutput);
           }
           else
           {
-            v23 = a2[3];
+            v23 = a2->pModeList[0].Height;
             if ( (unsigned int)v23 < 8 )
             {
               goto LABEL_46;
             }
-            AdapterSessionDiagnostics = DxgkSetIndirectDisplayRenderAdapterByHandle(*a2, v7);
+            AdapterSessionDiagnostics = DxgkSetIndirectDisplayRenderAdapterByHandle(a2->VidPnSourceId, v7);
           }
           DeviceObjectFromAdapter = AdapterSessionDiagnostics;
         }
         else
         {
-          DxgkIddHandleSetDisplayConfig(*a2, a2[3], (unsigned int *)v7, &DeviceObjectFromAdapter);
+          DxgkIddHandleSetDisplayConfig(
+            a2->VidPnSourceId,
+            a2->pModeList[0].Height,
+            (unsigned int *)v7,
+            &DeviceObjectFromAdapter);
         }
 LABEL_50:
         if ( DeviceObjectFromAdapter < 0 )
         {
           goto LABEL_13;
         }
-        if ( a2[6] >= *v6 )
+        if ( a2->pModeList[0].RefreshRate.Numerator >= *p_DisplayFixedOutput )
         {
-          if ( *v6 )
+          if ( *p_DisplayFixedOutput )
           {
-            memmove(*((void **)a2 + 4), Pool2, (unsigned int)*v6);
+            memmove(*(void **)&a2->pModeList[0].ScanLineOrdering, Pool2, *p_DisplayFixedOutput);
           }
           goto LABEL_13;
         }
@@ -220,13 +235,13 @@ LABEL_50:
         v11 = -1073741811LL;
         goto LABEL_47;
       }
-      v23 = a2[3];
+      v23 = a2->pModeList[0].Height;
       if ( (unsigned int)v23 >= 0x250 )
       {
         DestinationString = 0LL;
         HIWORD(v7[64].HighPart) = 0;
         RtlInitUnicodeString(&DestinationString, (PCWSTR)v7);
-        DeviceObjectFromAdapter = DpiIndirectStartAdapter(&DestinationString, v7, a2[3]);
+        DeviceObjectFromAdapter = DpiIndirectStartAdapter(&DestinationString, v7, a2->pModeList[0].Height);
         if ( DeviceObjectFromAdapter >= 0 )
         {
           DxgkSetIndirectDisplayHostProcess(v28, v27);

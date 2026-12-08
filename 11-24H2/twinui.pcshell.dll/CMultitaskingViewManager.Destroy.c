@@ -27,7 +27,7 @@ __int64 __fastcall CMultitaskingViewManager::Destroy(CMultitaskingViewManager *t
   unsigned __int64 i; // rdi
   signed __int64 v7; // [rsp+20h] [rbp-10h] BYREF
   int v8; // [rsp+28h] [rbp-8h]
-  __int64 v9; // [rsp+40h] [rbp+10h] BYREF
+  struct IUnknown v9; // [rsp+40h] [rbp+10h] BYREF
 
   v7 = ((unsigned __int64)this + 40) & -(__int64)(this != 0LL);
   v8 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(v7, 1);
@@ -47,31 +47,31 @@ __int64 __fastcall CMultitaskingViewManager::Destroy(CMultitaskingViewManager *t
   }
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 44);
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 46);
-  v9 = 0LL;
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 48, &v9);
-  if ( v9 )
+  v9.lpVtbl = 0LL;
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 48, (__int64 *)&v9);
+  if ( v9.lpVtbl )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v9);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v9);
   }
-  v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 43, &v9);
+  v9.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 43, &v9);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
-  v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 55, &v9);
+  v9.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 55, &v9);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 50);
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 52);
-  v9 = 0LL;
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 54, &v9);
-  if ( v9 )
+  v9.lpVtbl = 0LL;
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 54, (__int64 *)&v9);
+  if ( v9.lpVtbl )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v9);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v9);
   }
-  v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 49, &v9);
+  v9.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 49, &v9);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
-  v9 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 56, &v9);
+  v9.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 56, &v9);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 11);
   for ( i = *((_QWORD *)this + 37); i; CMultitaskingViewManager::_DestroyMTVHost(this, i) )

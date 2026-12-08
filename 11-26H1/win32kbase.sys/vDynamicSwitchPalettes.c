@@ -18,7 +18,7 @@ void __fastcall vDynamicSwitchPalettes(HPALETTE *a1, struct PDEV *a2, struct PDE
   struct PDEV *v3; // rdi
   __int64 SessionState; // rax
   HPALETTE v7; // r15
-  struct OBJECT **v8; // r14
+  HPALETTE *v8; // r14
   __int64 v9; // r13
   HPALETTE v10; // rax
   HPALETTE v11; // rdx
@@ -27,7 +27,7 @@ void __fastcall vDynamicSwitchPalettes(HPALETTE *a1, struct PDEV *a2, struct PDE
   const unsigned int *v14; // r9
   struct OBJECT *v15; // rbx
   struct OBJECT *v16; // rdx
-  _QWORD *v17; // rbx
+  HPALETTE *v17; // rbx
   int v18; // eax
   struct OBJECT *v19; // [rsp+50h] [rbp-18h] BYREF
   int v20; // [rsp+58h] [rbp-10h]
@@ -40,7 +40,7 @@ void __fastcall vDynamicSwitchPalettes(HPALETTE *a1, struct PDEV *a2, struct PDE
   v3 = a3;
   SessionState = W32GetSessionState(a1);
   v7 = (HPALETTE)*((_QWORD *)a2 + 224);
-  v8 = (struct OBJECT **)(a1 + 16);
+  v8 = a1 + 16;
   v9 = *(_QWORD *)(SessionState + 88);
   v10 = a1[16];
   if ( v10 )
@@ -80,7 +80,7 @@ void __fastcall vDynamicSwitchPalettes(HPALETTE *a1, struct PDEV *a2, struct PDE
           v12 = 1;
           *(_DWORD *)((HPALETTE__ *)v19 + 15) = v7[15];
           vMatchAPal(0LL, v16, v13, &v22, &v21);
-          *v8 = v15;
+          *v8 = (HPALETTE)v15;
           v19 = 0LL;
           v20 = 1;
         }
@@ -91,7 +91,7 @@ void __fastcall vDynamicSwitchPalettes(HPALETTE *a1, struct PDEV *a2, struct PDE
       {
 LABEL_12:
         HmgIncrementShareReferenceCount(v9, *(int **)(v9 + 3888));
-        *v8 = *(struct OBJECT **)(v9 + 3888);
+        *v8 = *(HPALETTE *)(v9 + 3888);
       }
       v3 = v23;
       v17 = a1 + 16;
@@ -99,13 +99,13 @@ LABEL_12:
     else
     {
       HmgIncrementShareReferenceCount(v9, (int *)v7);
-      *v8 = (struct OBJECT *)v7;
+      *v8 = v7;
       v17 = a1 + 16;
     }
   }
   if ( (*((_DWORD *)v3 + 539) & 0x100) != 0 && ((_DWORD)a1[14] & 0x20000000) != 0 )
   {
-    v23 = *v8;
+    v23 = (struct PDEV *)*v8;
     XEPALOBJ::vUnrefPalette((XEPALOBJ *)&v23);
     *((_DWORD *)a1 + 28) &= ~0x20000000u;
     *v17 = 0LL;

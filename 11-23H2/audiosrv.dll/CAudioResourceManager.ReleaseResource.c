@@ -48,11 +48,11 @@ __int64 __fastcall CAudioResourceManager::ReleaseResource(
   struct CEndpointStore *v23; // [rsp+90h] [rbp+30h] BYREF
   unsigned __int64 v24; // [rsp+98h] [rbp+38h] BYREF
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_i(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, a3, a2);
+    WPP_SF_i(WPP_GLOBAL_Control->Logger, 0x19u, a3, a2);
   }
   v24 = 0LL;
   wil::com_ptr_t<IVolumeStrip,wil::err_returncode_policy>::reset((__int64 *)&v24);
@@ -80,11 +80,11 @@ __int64 __fastcall CAudioResourceManager::ReleaseResource(
       v15 = v12;
       if ( v12 >= 0 )
       {
-        if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+          && WPP_GLOBAL_Control->Level >= 4u )
         {
-          WPP_SF_Pi(*((_QWORD *)WPP_GLOBAL_Control + 2), v13, v14, (__int64)(*((_QWORD *)&v20 + 1) - v20) >> 3, a2);
+          WPP_SF_Pi(WPP_GLOBAL_Control->Logger, v13, v14, (__int64)(*((_QWORD *)&v20 + 1) - v20) >> 3, a2);
         }
         if ( !(*(unsigned __int8 (__fastcall **)(unsigned __int64))(*(_QWORD *)v24 + 88LL))(v24) )
         {
@@ -97,11 +97,11 @@ __int64 __fastcall CAudioResourceManager::ReleaseResource(
             *((_QWORD **)&v20 + 1),
             (__int64 *)&v23);
           ATL::CComPtr<IKsGetProposedFormat>::~CComPtr<IKsGetProposedFormat>(&v19);
-          if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
-            WPP_SF_i(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Cu, v16, a2);
+            WPP_SF_i(WPP_GLOBAL_Control->Logger, 0x1Cu, v16, a2);
           }
           wil::com_ptr_t<IVolumeStrip,wil::err_returncode_policy>::reset((__int64 *)&v24);
         }
@@ -123,7 +123,7 @@ __int64 __fastcall CAudioResourceManager::ReleaseResource(
           v21 = 0LL;
           v20 = 0LL;
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v11);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v11);
         v6 = 0;
       }
       else

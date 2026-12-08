@@ -70,7 +70,11 @@ __int64 __fastcall CLayoutFolder::CompareIDs(unsigned __int64 this, __int64 a2, 
               if ( !v8 )
               {
 LABEL_16:
-                v8 = ILCompareRelIDs(this & -(__int64)(this != 40), &a3->mkid.cb, &a4->mkid.cb, a2);
+                v8 = ILCompareRelIDs(
+                       (struct IShellFolder2 *)(this & -(__int64)(this != 40)),
+                       &a3->mkid.cb,
+                       &a4->mkid.cb,
+                       a2);
               }
             }
           }

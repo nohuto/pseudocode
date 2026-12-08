@@ -86,7 +86,7 @@ void __fastcall VidMmWorkerThreadProc(__int64 *StartContext)
   VIDMM_DEVICE *v22; // r14
   struct VIDMM_PAGING_QUEUE *v23; // r13
   VIDMM_PAGING_QUEUE_PACKET *v24; // rbx
-  char *v25; // r12
+  __int64 *v25; // r12
   char *v26; // rdx
   __int64 v27; // rcx
   char *v28; // r15
@@ -426,16 +426,16 @@ LABEL_12:
       }
       *((_DWORD *)v2 + 68) = v45;
     }
-    v25 = (char *)(v2 + 27);
+    v25 = v2 + 27;
 LABEL_20:
     while ( 2 )
     {
       while ( 2 )
       {
-        *((_QWORD *)v25 + 1) = 0LL;
-        *((_QWORD *)v25 + 2) = 0LL;
-        *(_QWORD *)v25 = 0LL;
-        v25[24] = 0;
+        v25[1] = 0LL;
+        v25[2] = 0LL;
+        *v25 = 0LL;
+        *((_BYTE *)v25 + 24) = 0;
         ++*((_DWORD *)v2 + 88);
         v97 = 0LL;
         v118 = 0;
@@ -534,7 +534,7 @@ LABEL_94:
               {
                 goto LABEL_94;
               }
-              v25 = (char *)(v2 + 27);
+              v25 = v2 + 27;
               goto LABEL_31;
             }
             v29 = 0;
@@ -543,20 +543,20 @@ LABEL_94:
           {
             SystemTime = VidMmiQuerySystemTime();
             *((_QWORD *)v24 + 19) = SystemTime;
-            v25 = (char *)(v2 + 27);
+            v25 = v2 + 27;
             if ( (__int64)(SystemTime - *((_QWORD *)v24 + 17)) > 1000000 )
             {
               if ( !*((_BYTE *)v2 + 240) && v22 )
               {
                 v2[28] = (__int64)v22;
                 v2[29] = 0LL;
-                *(_QWORD *)v25 = v1;
+                *v25 = v1;
                 *((_BYTE *)v2 + 240) = 1;
               }
               VIDMM_COMMIT_TELEMETRY::LogLongPagingPacket((VIDMM_COMMIT_TELEMETRY *)(v2 + 27), v24);
               v2[28] = 0LL;
               v2[29] = 0LL;
-              *(_QWORD *)v25 = 0LL;
+              *v25 = 0LL;
               *((_BYTE *)v2 + 240) = 0;
             }
 LABEL_102:
@@ -575,7 +575,7 @@ LABEL_102:
             goto LABEL_31;
           }
 LABEL_101:
-          v25 = (char *)(v2 + 27);
+          v25 = v2 + 27;
           goto LABEL_102;
         }
         break;
@@ -646,12 +646,12 @@ LABEL_31:
           WdLogGlobalForLineNumber = 2529;
         }
         v51 = (__int64 **)v97;
-        if ( !v25[24] && v22 )
+        if ( !*((_BYTE *)v25 + 24) && v22 )
         {
-          *((_QWORD *)v25 + 1) = v22;
-          *((_QWORD *)v25 + 2) = v51;
-          *(_QWORD *)v25 = v1;
-          v25[24] = 1;
+          v25[1] = (__int64)v22;
+          v25[2] = (__int64)v51;
+          *v25 = v1;
+          *((_BYTE *)v25 + 24) = 1;
         }
         if ( !v84 )
         {
@@ -693,7 +693,7 @@ LABEL_31:
           if ( v75 == v22 )
           {
             v14 = v94;
-            v25 = (char *)(v2 + 27);
+            v25 = v2 + 27;
             v23 = v101;
             goto LABEL_131;
           }

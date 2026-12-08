@@ -29,7 +29,7 @@ void __fastcall RIMHandleAnySignalledReadsOnDestroyed(__int64 a1, __int64 a2, __
   v6 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v5 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(a1, WPP_GLOBAL_Control, a3);
+    UserSessionState = W32GetUserSessionState(a1, WPP_GLOBAL_Control);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v5,
@@ -60,7 +60,7 @@ void __fastcall RIMHandleAnySignalledReadsOnDestroyed(__int64 a1, __int64 a2, __
     {
       if ( RtlReadULong64FromUser(*(volatile void **)(v12 + 864)) == v13 )
       {
-        RtlWriteULong64ToUser(*(_QWORD **)(v12 + 864), -1LL);
+        RtlWriteULong64ToUser(*(WPP_TRACE_CONTROL_BLOCK **)(v12 + 864), -1LL);
       }
     }
     else
@@ -78,7 +78,7 @@ void __fastcall RIMHandleAnySignalledReadsOnDestroyed(__int64 a1, __int64 a2, __
   v10 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v11 = W32GetUserSessionState(WPP_GLOBAL_Control, v4, a3);
+    v11 = W32GetUserSessionState(WPP_GLOBAL_Control, v4);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v9,

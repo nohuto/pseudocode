@@ -26,50 +26,58 @@
  *     ZwClose
  */
 
-__int64 __fastcall PipCallDriverAddDeviceQueryRoutine(int a1, const WCHAR *a2, unsigned int a3, __int64 *a4, int a5)
+__int64 __fastcall PipCallDriverAddDeviceQueryRoutine(
+        int a1,
+        const WCHAR *a2,
+        unsigned int a3,
+        __int64 *a4,
+        int a5,
+        __int64 a6)
 {
-  char v5; // r15
-  const WCHAR *v6; // rbx
-  _DWORD *v8; // rsi
-  int v9; // r13d
-  char v10; // r12
-  HANDLE v11; // r14
-  __int16 v12; // r8
-  int v13; // ecx
-  int v14; // eax
-  int v15; // ebx
+  char v6; // r15
+  const WCHAR *v7; // rbx
+  _DWORD *v9; // rsi
+  int v10; // r13d
+  char v11; // r12
+  HANDLE v12; // r14
+  __int16 v13; // r8
+  int v14; // ecx
+  int v15; // eax
+  int v16; // ebx
   int DriverNameFromKeyNode; // eax
   int ServiceStartType; // eax
-  unsigned int v18; // r15d
-  __int64 v19; // rax
-  SIZE_T v21; // rdx
-  _QWORD *v22; // rdi
+  unsigned int v19; // r15d
+  __int64 v20; // rax
+  SIZE_T v22; // rdx
+  _QWORD *v23; // rdi
   _QWORD *Pool2; // rax
-  int Driver; // eax
+  int v25; // eax
   unsigned __int16 GroupOrderIndex; // ax
-  int v26; // eax
-  void *v27; // rcx
-  unsigned __int64 v28; // rax
-  __int64 v29; // rcx
-  int v30; // ecx
-  __int64 v31; // rcx
-  int v32; // r8d
-  int v33; // edx
-  unsigned int v34; // [rsp+34h] [rbp-2Ch] BYREF
+  int v27; // eax
+  void *v28; // rcx
+  unsigned __int64 v29; // rax
+  __int64 v30; // rcx
+  int v31; // ecx
+  __int64 v32; // rcx
+  int v33; // r8d
+  int v34; // edx
+  int v35; // [rsp+30h] [rbp-30h] BYREF
+  unsigned int v36; // [rsp+34h] [rbp-2Ch] BYREF
   HANDLE Handle; // [rsp+38h] [rbp-28h] BYREF
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-20h] BYREF
   UNICODE_STRING UnicodeString; // [rsp+50h] [rbp-10h] BYREF
-  char v38; // [rsp+90h] [rbp+30h]
+  char v40; // [rsp+90h] [rbp+30h]
 
-  v5 = 0;
-  v6 = L"\\Driver\\";
-  v34 = 0;
-  v38 = 0;
+  v6 = 0;
+  v7 = L"\\Driver\\";
+  v36 = 0;
+  v35 = 0;
+  v40 = 0;
   Handle = 0LL;
-  v8 = 0LL;
-  v9 = 0;
+  v9 = 0LL;
   v10 = 0;
-  v11 = 0LL;
+  v11 = 0;
+  v12 = 0LL;
   DestinationString = 0LL;
   UnicodeString = 0LL;
   if ( a1 != 1 || a3 <= 2 )
@@ -77,164 +85,174 @@ __int64 __fastcall PipCallDriverAddDeviceQueryRoutine(int a1, const WCHAR *a2, u
     return 0LL;
   }
   RtlInitUnicodeString(&DestinationString, a2);
-  v12 = 92;
-  v13 = 0;
-  while ( DestinationString.Buffer[v13] == v12 )
+  v13 = 92;
+  v14 = 0;
+  while ( DestinationString.Buffer[v14] == v13 )
   {
-    ++v6;
-    ++v13;
-    v12 = *v6;
-    if ( !*v6 )
+    ++v7;
+    ++v14;
+    v13 = *v7;
+    if ( !*v7 )
     {
       RtlInitUnicodeString(&UnicodeString, DestinationString.Buffer);
-      v5 = 1;
+      v6 = 1;
 LABEL_9:
-      v8 = IopReferenceDriverObjectByName(&UnicodeString);
-      Handle = v8;
-      if ( v8 )
+      v9 = IopReferenceDriverObjectByName(&UnicodeString);
+      Handle = v9;
+      if ( v9 )
       {
         goto LABEL_26;
       }
-      if ( !v5 )
+      if ( !v6 )
       {
-        ServiceStartType = PnpGetServiceStartType(DestinationString.Buffer, v11, &v34);
-        v18 = v34;
+        ServiceStartType = PnpGetServiceStartType(DestinationString.Buffer, v12, &v36);
+        v19 = v36;
         if ( ServiceStartType < 0 )
         {
-          v18 = 4;
+          v19 = 4;
         }
         if ( a5 != 3 && !PnPBootDriversInitialized )
         {
-          GroupOrderIndex = PpInitGetGroupOrderIndex(v11);
-          v26 = PnpLoadBootFilterDriver(v11, &UnicodeString, GroupOrderIndex, &Handle);
-          v15 = v26;
-          if ( v26 >= 0 )
+          GroupOrderIndex = PpInitGetGroupOrderIndex(v12);
+          v27 = PnpLoadBootFilterDriver(v12, &UnicodeString, GroupOrderIndex, &Handle);
+          v16 = v27;
+          if ( v27 >= 0 )
           {
-            v8 = Handle;
+            v9 = Handle;
             if ( Handle )
             {
               ObfReferenceObject(Handle);
               goto LABEL_47;
             }
-LABEL_81:
+LABEL_83:
             PnpDiagnosticTraceDeviceOperation(
               &KMPnPEvt_DriverLoad_Fail,
               (unsigned __int16 *)(*a4 + 40),
-              v15,
+              v16,
               (__int64)&UnicodeString,
               0);
-            v31 = *a4;
+            v32 = *a4;
             if ( (*(_DWORD *)(*a4 + 396) & 0x6000) != 0 )
             {
               goto LABEL_18;
             }
-            if ( v15 <= -1073740961 )
+            if ( v16 <= -1073740961 )
             {
-              switch ( v15 )
+              switch ( v16 )
               {
                 case -1073740961:
-                  goto LABEL_103;
+                  goto LABEL_105;
                 case -1073741670:
-                  v33 = 3;
+                  v34 = 3;
                   break;
                 case -1073741472:
-                  v33 = 40;
+                  v34 = 40;
                   break;
                 case -1073741411:
-                  goto LABEL_89;
+                  goto LABEL_91;
                 case -1073741218:
-                  v33 = 41;
+                  v34 = 41;
                   break;
                 case -1073741204:
-LABEL_89:
-                  v32 = v9;
-                  v33 = 39;
-                  goto LABEL_94;
+LABEL_91:
+                  v33 = v10;
+                  v34 = 39;
+                  goto LABEL_96;
                 default:
-LABEL_103:
-                  v33 = 31;
+LABEL_105:
+                  v34 = 31;
                   break;
               }
-              goto LABEL_92;
-            }
-            if ( v15 == -1073740955 )
-            {
-              v32 = 0;
-              v33 = 37;
               goto LABEL_94;
             }
-            if ( v15 == -1073740949 )
+            if ( v16 == -1073740955 )
             {
-              PipSetDevNodeProblem(v31, 48, -1073740949);
+              v33 = v35;
+              v34 = 37;
+              goto LABEL_96;
+            }
+            if ( v16 == -1073740949 )
+            {
+              PipSetDevNodeProblem(v32, 48, -1073740949);
               PipSetDevNodeFlags(*a4, 0x100000);
               goto LABEL_18;
             }
-            if ( v15 != -1073740948 )
+            if ( v16 != -1073740948 )
             {
-              if ( v15 == -1073740914 )
+              if ( v16 == -1073740914 )
               {
-                v33 = 38;
+                v34 = 38;
               }
               else
               {
-                if ( v15 != -1073740760 )
+                if ( v16 != -1073740760 )
                 {
-                  goto LABEL_103;
+                  goto LABEL_105;
                 }
-                v33 = 52;
+                v34 = 52;
               }
-LABEL_92:
-              v32 = v15;
 LABEL_94:
-              PipSetDevNodeProblem(v31, v33, v32);
+              v33 = v16;
+LABEL_96:
+              PipSetDevNodeProblem(v32, v34, v33);
 LABEL_18:
-              v10 = v38;
+              v11 = v40;
               goto LABEL_19;
             }
-            PipSetDevNodeFlags(v31, 0x100000);
-LABEL_105:
-            v15 = 0;
+            PipSetDevNodeFlags(v32, 0x100000);
+LABEL_107:
+            v16 = 0;
             goto LABEL_18;
           }
-          if ( (unsigned int)(v26 + 1073740949) > 1 )
+          if ( (unsigned int)(v27 + 1073740949) > 1 )
           {
-            if ( v18 && !*(_BYTE *)(a4[1] + 4) && !PnpCheckPossibleBootStartDriver(v11) )
+            if ( v19 && !*(_BYTE *)(a4[1] + 4) && !PnpCheckPossibleBootStartDriver(v12) )
             {
               *(_BYTE *)(*a4 + 688) = 1;
             }
-            v8 = Handle;
+            v9 = Handle;
             goto LABEL_18;
           }
-          v8 = Handle;
+          v9 = Handle;
 LABEL_47:
-          if ( !v8 )
+          if ( !v9 )
           {
-            goto LABEL_81;
+            goto LABEL_83;
           }
           goto LABEL_26;
         }
-        v19 = a4[1];
-        if ( v18 > *(_DWORD *)v19 )
+        v20 = a4[1];
+        if ( v19 > *(_DWORD *)v20 )
         {
-          if ( v18 == 4 && (*(_DWORD *)(*a4 + 396) & 0x6000) == 0 )
+          if ( v19 == 4 && (*(_DWORD *)(*a4 + 396) & 0x6000) == 0 )
           {
             PipSetDevNodeProblem(*a4, 32, 0);
           }
         }
-        else if ( *(_BYTE *)(v19 + 4) )
+        else if ( *(_BYTE *)(v20 + 4) )
         {
-          Driver = IopLoadDriver(v11);
-          v15 = Driver;
-          v11 = 0LL;
-          v9 = Driver;
-          if ( Driver < 0 && Driver != -1073740955 )
+          v25 = IopLoadDriver(v12, a6, a5 != 3, &v35);
+          v16 = v25;
+          v12 = 0LL;
+          v10 = v25;
+          if ( v25 < 0 )
           {
-            v28 = (unsigned int)(Driver + 1073740961);
-            if ( (unsigned int)v28 > 0x2F || (v29 = 0x800000003001LL, !_bittest64(&v29, v28)) )
+            if ( v25 == -1073740955 )
             {
-              if ( v15 != -1073741218 && v15 != -1073741670 && v15 != -1073740760 )
+              if ( v35 == -1073741670 )
               {
-                v15 = -1073741204;
+                v16 = -1073741670;
+              }
+            }
+            else
+            {
+              v29 = (unsigned int)(v25 + 1073740961);
+              if ( (unsigned int)v29 > 0x2F || (v30 = 0x800000003001LL, !_bittest64(&v30, v29)) )
+              {
+                if ( v16 != -1073741218 && v16 != -1073741670 && v16 != -1073740760 )
+                {
+                  v16 = -1073741204;
+                }
               }
             }
           }
@@ -242,70 +260,70 @@ LABEL_47:
           {
             IopCallDriverReinitializationRoutines(0);
           }
-          v8 = IopReferenceDriverObjectByName(&UnicodeString);
-          if ( !v8 )
+          v9 = IopReferenceDriverObjectByName(&UnicodeString);
+          if ( !v9 )
           {
             if ( !PnpBootMode )
             {
-              goto LABEL_81;
+              goto LABEL_83;
             }
-            if ( (unsigned int)(v15 + 1073740961) <= 0xD )
+            if ( (unsigned int)(v16 + 1073740961) <= 0xD )
             {
-              v30 = 12353;
-              if ( _bittest(&v30, v15 + 1073740961) )
+              v31 = 12353;
+              if ( _bittest(&v31, v16 + 1073740961) )
               {
-                goto LABEL_81;
+                goto LABEL_83;
               }
             }
-            if ( v15 == -1073740760 )
+            if ( v16 == -1073740760 )
             {
-              goto LABEL_81;
+              goto LABEL_83;
             }
-            v15 = -1073741204;
+            v16 = -1073741204;
             goto LABEL_47;
           }
 LABEL_26:
-          if ( (v8[4] & 0x10) != 0 )
+          if ( (v9[4] & 0x10) != 0 )
           {
-            if ( (unsigned int)PnpIsLegacyDriver((__int64)v8) )
+            if ( (unsigned int)PnpIsLegacyDriver((__int64)v9) )
             {
               if ( a5 != 3 )
               {
-                goto LABEL_105;
+                goto LABEL_107;
               }
               PipSetDevNodeFlags(*a4, 4096);
               PipSetDevNodeState(*a4, 778);
             }
             else if ( (unsigned int)(*(_DWORD *)(*a4 + 300) - 771) <= 2 )
             {
-              v22 = (__int64 *)((char *)&a4[a5] + v21);
-              v15 = 0;
-              Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v21, 'nepP');
+              v23 = (__int64 *)((char *)&a4[a5] + v22);
+              v16 = 0;
+              Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v22, 'nepP');
               if ( Pool2 )
               {
-                *Pool2 = v8;
-                v8 = 0LL;
+                *Pool2 = v9;
+                v9 = 0LL;
                 Pool2[1] = 0LL;
-                while ( *v22 )
+                while ( *v23 )
                 {
-                  v22 = (_QWORD *)(*v22 + 8LL);
+                  v23 = (_QWORD *)(*v23 + 8LL);
                 }
-                *v22 = Pool2;
+                *v23 = Pool2;
               }
               else
               {
-                v15 = -1073741670;
+                v16 = -1073741670;
               }
               goto LABEL_18;
             }
           }
         }
-        else if ( v18 && !PnpCheckPossibleBootStartDriver(v11) )
+        else if ( v19 && !PnpCheckPossibleBootStartDriver(v12) )
         {
           *(_BYTE *)(*a4 + 688) = 1;
         }
       }
-      v15 = -1073741823;
+      v16 = -1073741823;
       goto LABEL_18;
     }
   }
@@ -313,55 +331,55 @@ LABEL_26:
   {
     *(UNICODE_STRING *)(*a4 + 56) = DestinationString;
     *(_QWORD *)(*a4 + 64) = ExAllocatePool2(POOL_FLAG_PAGED, DestinationString.MaximumLength, 'HpnP');
-    v27 = *(void **)(*a4 + 64);
-    if ( !v27 )
+    v28 = *(void **)(*a4 + 64);
+    if ( !v28 )
     {
       *(_WORD *)(*a4 + 58) = 0;
-      v15 = -1073741823;
+      v16 = -1073741823;
       *(_WORD *)(*a4 + 56) = 0;
       *(_QWORD *)(*a4 + 64) = 0LL;
-      return (unsigned int)v15;
+      return (unsigned int)v16;
     }
-    memmove(v27, DestinationString.Buffer, DestinationString.MaximumLength);
+    memmove(v28, DestinationString.Buffer, DestinationString.MaximumLength);
   }
-  v14 = PipOpenServiceEnumKeys(&DestinationString, 0x20019u, &Handle, 0LL, 0);
-  v15 = v14;
-  if ( v14 < 0 )
+  v15 = PipOpenServiceEnumKeys(&DestinationString, 0x20019u, &Handle, 0LL, 0);
+  v16 = v15;
+  if ( v15 < 0 )
   {
-    if ( v14 != -1073741772 || a5 )
+    if ( v15 != -1073741772 || a5 )
     {
-      PipSetDevNodeProblem(*a4, 19, v14);
+      PipSetDevNodeProblem(*a4, 19, v15);
     }
     else
     {
-      v15 = 0;
+      v16 = 0;
     }
-    v11 = Handle;
+    v12 = Handle;
   }
   else
   {
-    v11 = Handle;
+    v12 = Handle;
     DriverNameFromKeyNode = IopGetDriverNameFromKeyNode(Handle, &UnicodeString);
-    v15 = DriverNameFromKeyNode;
+    v16 = DriverNameFromKeyNode;
     if ( DriverNameFromKeyNode >= 0 )
     {
-      v38 = 1;
+      v40 = 1;
       goto LABEL_9;
     }
     PipSetDevNodeProblem(*a4, 19, DriverNameFromKeyNode);
   }
 LABEL_19:
-  if ( v11 )
+  if ( v12 )
   {
-    ZwClose(v11);
+    ZwClose(v12);
   }
-  if ( v10 )
+  if ( v11 )
   {
     RtlFreeUnicodeString(&UnicodeString);
   }
-  if ( v8 )
+  if ( v9 )
   {
-    ObfDereferenceObject(v8);
+    ObfDereferenceObject(v9);
   }
-  return (unsigned int)v15;
+  return (unsigned int)v16;
 }

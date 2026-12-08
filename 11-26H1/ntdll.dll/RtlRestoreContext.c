@@ -118,10 +118,10 @@ void __cdecl RtlRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD 
       JUMPOUT(0x1801273C1LL);
     }
   }
-  if ( (*(&qword_1801E04F0 + 1) & 0x1000000000000000LL) == 0
+  if ( (LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] & 0x1000000000000000LL) == 0
     && ((ContextRecord->ContextFlags & 0x100040) != 0x100040
      || (*(DWORD64 *)((_BYTE *)&ContextRecord[1].P2Home + SLODWORD(ContextRecord[1].P3Home)) & 0x800) == 0)
-    && (*(&qword_1801E04F0 + 1) & 0x1000) == 0
+    && (LdrSystemDllInitBlock.MitigationOptionsMap.Map[1] & 0x1000) == 0
     && (ContextRecord->ContextFlags & 0xFFFFFF3F) == 0x10000F )
   {
     if ( (ContextRecord->ContextFlags & 0x100040) == 0x100040 )

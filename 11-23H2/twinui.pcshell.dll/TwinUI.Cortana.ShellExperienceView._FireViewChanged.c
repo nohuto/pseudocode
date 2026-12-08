@@ -55,7 +55,7 @@ __int64 __fastcall TwinUI::Cortana::ShellExperienceView::_FireViewChanged(__int6
     v5 = 0;
     v9[0] = 0LL;
     Microsoft::WRL::Wrappers::SRWLock::LockExclusive(v10, (RTL_SRWLOCK *)(a1 + 264));
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(v9, (volatile int *)(a1 + 256));
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(v9, (RTL_SRWLOCK *)(a1 + 256));
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v10);
     if ( v9[0] )
     {

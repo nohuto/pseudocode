@@ -6,9 +6,9 @@
  *     AlpcpReferenceBlob
  */
 
-__int64 __fastcall AlpcpViewSearchCallbackFunction(ULONG_PTR a1, _QWORD *a2)
+__int64 __fastcall AlpcpViewSearchCallbackFunction(ULONG_PTR a1, struct _KLOCK_ENTRIES *a2)
 {
-  if ( *(_QWORD *)(a1 + 40) != *a2 )
+  if ( *(_KTHREAD **)(a1 + 40) != a2->Thread )
   {
     return 0LL;
   }
@@ -16,6 +16,6 @@ __int64 __fastcall AlpcpViewSearchCallbackFunction(ULONG_PTR a1, _QWORD *a2)
   {
     return 3221226029LL;
   }
-  a2[1] = a1;
+  *(_QWORD *)&a2->AvailableEntryBitmap = a1;
   return 3221225473LL;
 }

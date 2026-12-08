@@ -76,12 +76,12 @@ __int64 __fastcall PspAssignProcessQuotaBlock(__int64 a1, __int64 a2, __int64 a3
       if ( v19 )
       {
         CurrentThread = KeGetCurrentThread();
-        v12 = &PspDefaultResourceLimits;
+        v12 = PspDefaultResourceLimits;
         v13 = (signed __int64 *)PspQuotaBlockTable;
         v7 = 0LL;
         DestinationSidLength = 0;
         v6 = 1;
-        PspLockQuotaListShared((__int64)CurrentThread, (volatile signed __int64 *)PspQuotaBlockTable);
+        PspLockQuotaListShared(CurrentThread, (volatile signed __int64 *)PspQuotaBlockTable);
         v9 = PspDefaultQuotaBlock;
         if ( PspDefaultQuotaBlock && (unsigned int)PspSafeReferenceQuotaBlock(PspDefaultQuotaBlock) )
         {

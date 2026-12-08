@@ -49,7 +49,7 @@ __int64 __fastcall MiGetPerfectColorHeadPage(__int64 a1)
   unsigned __int64 v30; // rcx
   __int64 v31; // rax
   unsigned __int8 v32; // [rsp+30h] [rbp-108h]
-  unsigned int v33; // [rsp+38h] [rbp-100h] BYREF
+  _KSCHEDULING_GROUP_POLICY v33; // [rsp+38h] [rbp-100h] BYREF
   PEX_SPIN_LOCK SpinLock; // [rsp+40h] [rbp-F8h]
   __int128 v35; // [rsp+50h] [rbp-E8h] BYREF
   _OWORD v36[8]; // [rsp+60h] [rbp-D8h] BYREF
@@ -135,7 +135,7 @@ __int64 __fastcall MiGetPerfectColorHeadPage(__int64 a1)
         }
         if ( v15 )
         {
-          v33 = 0;
+          v33.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v19 + 24), 0x3FuLL) )
           {
             do
@@ -294,7 +294,7 @@ LABEL_34:
         }
       }
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *(_DWORD *)(v14 + 32) = 0;
     }

@@ -68,17 +68,17 @@ void __fastcall PiSwCompleteCreate(_QWORD *Object)
   __int64 v37; // [rsp+70h] [rbp-98h] BYREF
   size_t pcbLength[3]; // [rsp+78h] [rbp-90h] BYREF
   UNICODE_STRING UnicodeString; // [rsp+90h] [rbp-78h] BYREF
-  __int128 v40; // [rsp+A0h] [rbp-68h] BYREF
-  __int128 v41; // [rsp+B0h] [rbp-58h]
+  _GUID fmtid; // [rsp+A0h] [rbp-68h] BYREF
+  __int128 pid; // [rsp+B0h] [rbp-58h]
   __int128 v42; // [rsp+C0h] [rbp-48h]
   GUID InterfaceClassGuid; // [rsp+D0h] [rbp-38h] BYREF
   WCHAR v44[264]; // [rsp+E8h] [rbp-20h] BYREF
 
   v32 = (_QWORD ***)&v31;
-  v40 = 0LL;
+  fmtid = 0LL;
   v31 = &v31;
   InterfaceClassGuid = 0LL;
-  v41 = 0LL;
+  pid = 0LL;
   v2 = 0LL;
   v42 = 0LL;
   CurrentThread = KeGetCurrentThread();
@@ -138,9 +138,9 @@ void __fastcall PiSwCompleteCreate(_QWORD *Object)
               PWSTR >= 0) )
         {
           HIDWORD(v30) = *(_DWORD *)(v8 + 164);
-          v41 = 0x19uLL;
+          pid = DEVPKEY_Device_CreatorProcessId.pid;
           *((_QWORD *)&v42 + 1) = (char *)&v30 + 4;
-          v40 = DEVPKEY_Device_CreatorProcessId;
+          fmtid = DEVPKEY_Device_CreatorProcessId.fmtid;
           *(_QWORD *)&v42 = 0x400000007LL;
           PWSTR = PnpCopyDevPropertyArray(*(unsigned int *)(v8 + 176), *(_QWORD *)(v8 + 168), v14, &v30, (PVOID *)&v37);
           if ( PWSTR >= 0 )
@@ -181,7 +181,7 @@ LABEL_13:
   if ( PWSTR >= 0 )
   {
     if ( !*((_QWORD *)&v42 + 1)
-      || (PWSTR = PiSwPropertySet(*((const WCHAR **)v4 + 1), 1u, (__int64)&v40, 1u), PWSTR >= 0) )
+      || (PWSTR = PiSwPropertySet(*((const WCHAR **)v4 + 1), 1u, (__int64)&fmtid, 1u), PWSTR >= 0) )
     {
       if ( !v18 || (PWSTR = PiSwPropertySet(*((const WCHAR **)v4 + 1), 1u, (__int64)v18, v30), PWSTR >= 0) )
       {

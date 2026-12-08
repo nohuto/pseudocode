@@ -60,7 +60,7 @@ LABEL_5:
       (const char *)v14);
     goto LABEL_6;
   }
-  v16 = (*(__int64 (__fastcall **)(_QWORD, struct IApplicationView *, _QWORD, _QWORD, unsigned int, __int64))(**((_QWORD **)this + 5) + 24LL))(
+  v16 = (*(__int64 (__fastcall **)(_QWORD, struct IApplicationView *, const struct tagSIZE, const struct tagSIZE, unsigned int, __int64))(**((_QWORD **)this + 5) + 24LL))(
           *((_QWORD *)this + 5),
           a2,
           *a3,

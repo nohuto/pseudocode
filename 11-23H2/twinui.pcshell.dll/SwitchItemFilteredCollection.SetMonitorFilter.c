@@ -39,7 +39,7 @@ LABEL_8:
       (const char *)v6);
     return v6;
   }
-  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((__int64 *)this + 4, (__int64)a3);
+  Microsoft::WRL::ComPtr<IImmersiveMonitor>::operator=((RTL_SRWLOCK *)this + 4, (__int64)a3);
   v6 = SwitchItemFilteredCollection::_ApplyFilterToAllItems((RTL_SRWLOCK *)this - 21);
   if ( (v6 & 0x80000000) != 0 )
   {

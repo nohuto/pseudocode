@@ -21,11 +21,13 @@ __int64 __fastcall ContentManagement::LaunchManager::PositionAppOnScreen(
   unsigned int v9; // ebx
   __int64 v10; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  struct ContentManagement::IWindowExperienceManager *v13; // [rsp+40h] [rbp+8h] BYREF
+  HSTRING_HEADER v13; // [rsp+40h] [rbp+8h] BYREF
 
-  v13 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v13);
-  WindowExperienceManager = ContentManagement::LaunchManager::GetWindowExperienceManager(v7, &v13);
+  v13.Reserved.Reserved1 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v13);
+  WindowExperienceManager = ContentManagement::LaunchManager::GetWindowExperienceManager(
+                              v7,
+                              (struct ContentManagement::IWindowExperienceManager **)&v13);
   v9 = WindowExperienceManager;
   if ( WindowExperienceManager < 0 )
   {
@@ -38,8 +40,9 @@ LABEL_5:
       (const char *)(unsigned int)WindowExperienceManager);
     goto LABEL_6;
   }
-  WindowExperienceManager = (*(__int64 (__fastcall **)(struct ContentManagement::IWindowExperienceManager *, __int64, __int64, _QWORD))(*(_QWORD *)v13 + 48LL))(
-                              v13,
+  WindowExperienceManager = (*(__int64 (__fastcall **)(PVOID, __int64, __int64, _QWORD))(*(_QWORD *)v13.Reserved.Reserved1
+                                                                                       + 48LL))(
+                              v13.Reserved.Reserved1,
                               a2,
                               a3,
                               a4);
@@ -50,6 +53,6 @@ LABEL_5:
     goto LABEL_5;
   }
 LABEL_6:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v13);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v13);
   return v9;
 }

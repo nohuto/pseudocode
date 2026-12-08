@@ -14,22 +14,22 @@ bool __fastcall _scrt_is_nonwritable_in_current_image(__int64 a1)
   _DWORD *v5; // r8
   unsigned __int64 v6; // rcx
 
-  if ( LOWORD(_ImageBase.unused) != 23117 )
+  if ( _ImageBase.e_magic != 23117 )
   {
     return 0;
   }
-  if ( *(int *)((char *)&_ImageBase.unused + (int)off_14000003C) != 17744 )
+  if ( *(_DWORD *)((char *)&_ImageBase.e_magic + _ImageBase.e_lfanew) != 17744 )
   {
     return 0;
   }
-  v2 = (__int16 *)((char *)&word_140000018 + (int)off_14000003C);
+  v2 = (WORD *)((char *)&_ImageBase.e_lfarlc + _ImageBase.e_lfanew);
   if ( *v2 != 523 )
   {
     return 0;
   }
   v3 = a1 - (_QWORD)&_ImageBase;
-  v4 = (_DWORD *)((char *)v2 + *(unsigned __int16 *)((char *)&word_140000014 + (int)off_14000003C));
-  v5 = &v4[10 * *(unsigned __int16 *)((char *)&word_140000006 + (int)off_14000003C)];
+  v4 = (_DWORD *)((char *)v2 + *(unsigned __int16 *)((char *)&_ImageBase.e_ip + _ImageBase.e_lfanew));
+  v5 = &v4[10 * *(unsigned __int16 *)((char *)&_ImageBase.e_crlc + _ImageBase.e_lfanew)];
   while ( v4 != v5 )
   {
     v6 = (unsigned int)v4[3];

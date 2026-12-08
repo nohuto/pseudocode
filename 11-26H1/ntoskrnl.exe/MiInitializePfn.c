@@ -63,7 +63,7 @@ void __fastcall MiInitializePfn(ULONG_PTR BugCheckParameter2, ULONG_PTR BugCheck
   __int128 v42; // [rsp+38h] [rbp-50h] BYREF
   unsigned __int64 v43; // [rsp+48h] [rbp-40h]
   unsigned __int8 v44; // [rsp+90h] [rbp+8h]
-  unsigned int v45; // [rsp+A0h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v45; // [rsp+A0h] [rbp+18h] BYREF
   BOOL v46; // [rsp+A8h] [rbp+20h]
 
   DemandZeroPte = *(_QWORD *)BugCheckParameter4;
@@ -290,7 +290,7 @@ void __fastcall MiInitializePfn(ULONG_PTR BugCheckParameter2, ULONG_PTR BugCheck
       {
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
       }
-      v45 = 0;
+      v45.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 + 24), 0x3FuLL) )
       {
         do

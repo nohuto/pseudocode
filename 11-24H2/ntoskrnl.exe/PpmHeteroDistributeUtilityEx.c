@@ -126,7 +126,7 @@ LABEL_53:
           do
           {
             v16 = *(_QWORD *)(v3 + 1288) + 640LL * v15;
-            KeAndAffinityEx2((struct _KAFFINITY_EX *)(v3 + 312), (struct _KAFFINITY_EX *)(v16 + 40), (__int64)&v42);
+            KeAndAffinityEx2((struct _KAFFINITY_EX *)(v3 + 312), (struct _KAFFINITY_EX *)(v16 + 40), &v42);
             PpmParkDistributeUtilityEx((struct _KAFFINITY_EX *)(v16 + 40), &v42, *(_WORD *)(v16 + 632), v1, 0, 0LL);
             ++v15;
           }
@@ -146,7 +146,7 @@ LABEL_53:
               while ( 1 )
               {
                 v12 = *(_QWORD *)(v3 + 1288) + 640LL * v11;
-                KeAndAffinityEx2((struct _KAFFINITY_EX *)(v3 + 312), (struct _KAFFINITY_EX *)(v12 + 40), (__int64)&v42);
+                KeAndAffinityEx2((struct _KAFFINITY_EX *)(v3 + 312), (struct _KAFFINITY_EX *)(v12 + 40), &v42);
                 PpmParkDistributeUtilityEx(
                   (struct _KAFFINITY_EX *)(v12 + 40),
                   &v42,
@@ -171,7 +171,7 @@ LABEL_53:
           {
             v5 = (unsigned int)(v5 - 1);
             v14 = *(_QWORD *)(v3 + 1288) + 640 * v5;
-            KeAndAffinityEx2((struct _KAFFINITY_EX *)(v3 + 312), (struct _KAFFINITY_EX *)(v14 + 40), (__int64)&v42);
+            KeAndAffinityEx2((struct _KAFFINITY_EX *)(v3 + 312), (struct _KAFFINITY_EX *)(v14 + 40), &v42);
             PpmParkDistributeUtilityEx(
               (struct _KAFFINITY_EX *)(v14 + 40),
               &v42,
@@ -202,7 +202,7 @@ LABEL_25:
               {
                 v18 = 0;
                 v19 = 1;
-                KeAndAffinityEx2(&v41, (struct _KAFFINITY_EX *)(v3 + 576), (__int64)&v41);
+                KeAndAffinityEx2(&v41, (struct _KAFFINITY_EX *)(v3 + 576), &v41);
                 i = 0;
                 LOWORD(v36) = 0;
                 *((_QWORD *)&v35 + 1) = v41.Bitmap[0];

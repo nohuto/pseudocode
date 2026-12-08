@@ -16,7 +16,7 @@ struct _GUID *__fastcall CAudioSignalProcessingModeMap::Lookup(
         struct _GUID *a3)
 {
   int Key; // eax
-  GUID *v5; // r11
+  struct _GUID *v5; // r11
   GUID v6; // xmm0
 
   Key = ATL::CSimpleMap<_GUID,_GUID,ATL::CSimpleMapEqualHelper<_GUID,_GUID>>::FindKey((__int64 *)this, a3);

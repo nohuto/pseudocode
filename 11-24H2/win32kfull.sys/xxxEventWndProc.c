@@ -67,5 +67,5 @@ __int64 __fastcall xxxEventWndProc(struct tagTHREADINFO **a1, __int64 a2, __int6
       }
     }
   }
-  return xxxDefWindowProc((struct tagWND *)a1, v6, a3, a4);
+  return xxxDefWindowProc(a1, v6, a3, a4);
 }

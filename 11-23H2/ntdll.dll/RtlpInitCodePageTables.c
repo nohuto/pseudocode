@@ -9,7 +9,7 @@
 
 __int64 __fastcall RtlpInitCodePageTables(unsigned __int16 a1, unsigned __int16 a2)
 {
-  bool v3; // bl
+  BOOLEAN v3; // bl
   ULONG v4; // edi
   unsigned __int16 *v5; // rdx
   unsigned __int16 *DBCSOffsets; // rax

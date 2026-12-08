@@ -371,7 +371,7 @@ LABEL_23:
 LABEL_56:
     if ( (unsigned int)ACPIGet(a1, v32, 546308096, v31, 4, (__int64)ACPIThermalComplete, a1, 0LL, 0LL) != 259 )
     {
-      ACPIThermalLoop(a1, 0x40000000LL);
+      ACPIThermalLoop(a1, 0x40000000);
     }
     goto LABEL_4;
   }

@@ -17,7 +17,7 @@ void __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring co
         __int64 *a3)
 {
   __int64 *v3; // rbx
-  _QWORD *v6; // rdi
+  __int64 *v6; // rdi
   unsigned __int64 v7; // rdx
   void *v8; // rcx
   unsigned __int64 v9; // [rsp+50h] [rbp+18h] BYREF
@@ -29,7 +29,7 @@ void __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring co
     std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>(
       a1,
       a2,
-      v3[2]);
+      (__int64 *)v3[2]);
     v6 = v3;
     v3 = (__int64 *)*v3;
     v7 = v6[7];

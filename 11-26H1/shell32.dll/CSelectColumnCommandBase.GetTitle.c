@@ -165,8 +165,8 @@ LABEL_2:
   else
   {
     *a3 = 0LL;
-    Resource = FindResourceExW(&_ImageBase, (LPCWSTR)6, (LPCWSTR)0x10B, 0);
-    if ( Resource && (v20 = LoadResource(&_ImageBase, Resource)) != 0LL )
+    Resource = FindResourceExW((HMODULE)&_ImageBase, (LPCWSTR)6, (LPCWSTR)0x10B, 0);
+    if ( Resource && (v20 = LoadResource((HMODULE)&_ImageBase, Resource)) != 0LL )
     {
       v21 = (unsigned __int16 *)LockResource(v20);
       if ( !v21 )

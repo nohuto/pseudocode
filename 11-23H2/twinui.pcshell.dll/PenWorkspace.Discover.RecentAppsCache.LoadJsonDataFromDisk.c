@@ -237,7 +237,7 @@ LABEL_28:
     Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v48, this + 21);
     std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<PenWorkspace::Discover::AppUsageData>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<PenWorkspace::Discover::AppUsageData>>>,0>>::emplace<std::wstring &,std::shared_ptr<PenWorkspace::Discover::AppUsageData> &>(
       &this[2].Ptr,
-      (__int64)&v54,
+      &v54,
       v45,
       &v45);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v48);

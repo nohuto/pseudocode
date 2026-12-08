@@ -15,7 +15,7 @@ void __fastcall UwpWindowEventDispatcher::WindowIdChangedEventHelper::CompareNew
         UwpWindowEventDispatcher::WindowIdChangedEventHelper *this,
         struct IUwpWindowWrapperInternal *a2)
 {
-  __int64 *v4; // rax
+  HSTRING_HEADER *v4; // rax
   _BYTE v5[8]; // [rsp+20h] [rbp-18h] BYREF
   std::_Ref_count_base *v6; // [rsp+28h] [rbp-10h]
 
@@ -30,10 +30,10 @@ void __fastcall UwpWindowEventDispatcher::WindowIdChangedEventHelper::CompareNew
     *((_BYTE *)this + 44) = *((_DWORD *)this + 10) != (*(unsigned int (__fastcall **)(struct IUwpWindowWrapperInternal *))(*(_QWORD *)a2 + 432LL))(a2);
     *((_BYTE *)this + 52) = *((_DWORD *)this + 12) != (*(unsigned int (__fastcall **)(struct IUwpWindowWrapperInternal *))(*(_QWORD *)a2 + 440LL))(a2);
     *((_BYTE *)this + 60) = *((_DWORD *)this + 14) != (*(unsigned int (__fastcall **)(struct IUwpWindowWrapperInternal *))(*(_QWORD *)a2 + 448LL))(a2);
-    v4 = (__int64 *)(*(__int64 (__fastcall **)(struct IUwpWindowWrapperInternal *, _BYTE *))(*(_QWORD *)a2 + 264LL))(
-                      a2,
-                      v5);
-    std::shared_ptr<ViewEventRegistration>::operator=((_QWORD *)this + 1, v4);
+    v4 = (HSTRING_HEADER *)(*(__int64 (__fastcall **)(struct IUwpWindowWrapperInternal *, _BYTE *))(*(_QWORD *)a2 + 264LL))(
+                             a2,
+                             v5);
+    std::shared_ptr<ViewEventRegistration>::operator=((HSTRING_HEADER *)((char *)this + 8), v4);
     if ( v6 )
     {
       std::_Ref_count_base::_Decref(v6);

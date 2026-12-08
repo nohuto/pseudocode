@@ -18,15 +18,15 @@
  */
 
 __int64 __fastcall ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-        __int64 a1,
+        struct _GUID *a1,
         _RTL_CRITICAL_SECTION *a2)
 {
   __int64 result; // rax
 
-  *(_QWORD *)a1 = a2;
-  *(_BYTE *)(a1 + 8) = 0;
+  *(_QWORD *)&a1->Data1 = a2;
+  a1->Data4[0] = 0;
   EnterCriticalSection(a2);
-  result = a1;
-  *(_BYTE *)(a1 + 8) = 1;
+  result = (__int64)a1;
+  a1->Data4[0] = 1;
   return result;
 }

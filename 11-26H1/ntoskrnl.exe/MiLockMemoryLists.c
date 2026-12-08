@@ -25,7 +25,7 @@ __int64 __fastcall MiLockMemoryLists(__int64 a1, __int64 a2)
   __int64 result; // rax
   unsigned int v15; // ebx
   __int64 ii; // rsi
-  unsigned int v17; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v17; // [rsp+80h] [rbp+8h] BYREF
 
   MiAcquireReleaseLock(a2, (LONG *)(a1 + 7456));
   MiWalkAllFreeZeroLists(a1, (__int64)MiLockMemoryListsCallback, a2);
@@ -43,7 +43,7 @@ __int64 __fastcall MiLockMemoryLists(__int64 a1, __int64 a2)
         {
           if ( a2 )
           {
-            v17 = 0;
+            v17.Value = 0;
             while ( _interlockedbittestandset64(ColorHeadHugeRangeBase, 3uLL) )
             {
               do

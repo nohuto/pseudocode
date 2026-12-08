@@ -100,6 +100,6 @@ LABEL_25:
   }
   v9 = 0;
 LABEL_27:
-  RtlAvlInsertNodeEx((__int64 *)&xmmword_140E36900 + 1, (unsigned __int64)v8, v9, (_QWORD *)a1);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)((char *)&xmmword_140E36900 + 8), (unsigned __int64)v8, v9, (_QWORD *)a1);
   return v7;
 }

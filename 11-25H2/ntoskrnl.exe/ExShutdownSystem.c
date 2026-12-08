@@ -15,54 +15,54 @@
  *     PsGetServerSiloGlobals
  */
 
-void ExShutdownSystem()
+void ExShutdownSystem(__int64 a1)
 {
-  int v0; // edx
-  BOOLEAN v1; // cl
+  int v1; // edx
+  BOOLEAN v2; // cl
   _QWORD *ServerSiloGlobals; // rbx
-  void *v3; // rcx
   void *v4; // rcx
-  __int64 *v5; // rax
-  signed __int8 v6; // cf
-  __int64 *v7; // rbx
-  signed __int64 v8; // rdx
-  ULONG_PTR v9; // rtt
+  void *v5; // rcx
+  __int64 *v6; // rax
+  signed __int8 v7; // cf
+  __int64 *v8; // rbx
+  signed __int64 v9; // rdx
+  ULONG_PTR v10; // rtt
 
   ServerSiloGlobals = PsGetServerSiloGlobals(0LL);
-  if ( v0 )
+  if ( v1 )
   {
-    if ( v0 == 1 && (PopShutdownCleanly & 2) != 0 )
+    if ( v1 == 1 && (PopShutdownCleanly & 2) != 0 )
     {
-      ExSwapinWorkerThreads(v1);
+      ExSwapinWorkerThreads(v2);
     }
   }
   else
   {
     ExpRecordShutdownTime();
-    v3 = (void *)ServerSiloGlobals[107];
+    v4 = (void *)ServerSiloGlobals[107];
     ExpTooLateForErrors = 1;
     ExpShuttingDown = 1;
-    if ( v3 )
-    {
-      ObfDereferenceObject(v3);
-      ServerSiloGlobals[107] = 0LL;
-    }
-    v4 = (void *)ServerSiloGlobals[106];
     if ( v4 )
     {
-      ObfDereferenceObjectWithTag(v4, 'eHxE');
+      ObfDereferenceObject(v4);
+      ServerSiloGlobals[107] = 0LL;
+    }
+    v5 = (void *)ServerSiloGlobals[106];
+    if ( v5 )
+    {
+      ObfDereferenceObjectWithTag(v5, 'eHxE');
       ServerSiloGlobals[106] = 0LL;
     }
-    v5 = KeAbPreAcquire((__int64)&ExpKeyManipLock, 0LL);
-    v6 = _interlockedbittestandset64((volatile signed __int32 *)&ExpKeyManipLock, 0LL);
-    v7 = v5;
-    if ( v6 )
-    {
-      ExfAcquirePushLockExclusiveEx(&ExpKeyManipLock, (char *)v5, (__int64)&ExpKeyManipLock);
-    }
+    v6 = KeAbPreAcquire((__int64)&ExpKeyManipLock, 0LL);
+    v7 = _interlockedbittestandset64((volatile signed __int32 *)&ExpKeyManipLock, 0LL);
+    v8 = v6;
     if ( v7 )
     {
-      *((_BYTE *)v7 + 10) = 1;
+      ExfAcquirePushLockExclusiveEx(&ExpKeyManipLock, (char *)v6, (__int64)&ExpKeyManipLock);
+    }
+    if ( v8 )
+    {
+      *((_BYTE *)v8 + 10) = 1;
     }
     if ( ExpControlKey )
     {
@@ -85,14 +85,14 @@ void ExShutdownSystem()
       ExpSetupKey = 0LL;
     }
     _m_prefetchw(&ExpKeyManipLock);
-    v8 = ExpKeyManipLock - 16;
+    v9 = ExpKeyManipLock - 16;
     if ( (ExpKeyManipLock & 0xFFFFFFFFFFFFFFF0uLL) <= 0x10 )
     {
-      v8 = 0LL;
+      v9 = 0LL;
     }
     if ( (ExpKeyManipLock & 2) != 0
-      || (v9 = ExpKeyManipLock,
-          v9 != _InterlockedCompareExchange64((volatile signed __int64 *)&ExpKeyManipLock, v8, ExpKeyManipLock)) )
+      || (v10 = ExpKeyManipLock,
+          v10 != _InterlockedCompareExchange64((volatile signed __int64 *)&ExpKeyManipLock, v9, ExpKeyManipLock)) )
     {
       ExfReleasePushLock(&ExpKeyManipLock);
     }

@@ -56,7 +56,7 @@ __int64 __fastcall COffScreenRenderTarget::RenderCursors(
   int v35; // [rsp+B8h] [rbp+7h]
   wil::details::in1diag3 *retaddr; // [rsp+110h] [rbp+5Fh]
   CExcludeVisualReference *v37; // [rsp+118h] [rbp+67h] BYREF
-  const struct _D3DCOLORVALUE *v38; // [rsp+130h] [rbp+7Fh]
+  struct _D3DCOLORVALUE *v38; // [rsp+130h] [rbp+7Fh]
 
   v38 = a4;
   v4 = a4;
@@ -188,7 +188,7 @@ LABEL_28:
     {
       goto LABEL_28;
     }
-    v4 = (struct _D3DCOLORVALUE *)v38;
+    v4 = v38;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,

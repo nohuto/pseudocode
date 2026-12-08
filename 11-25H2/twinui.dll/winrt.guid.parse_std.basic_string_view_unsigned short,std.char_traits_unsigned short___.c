@@ -8,7 +8,7 @@
  *     _CxxThrowException_0
  */
 
-__int64 __fastcall winrt::guid::parse<std::basic_string_view<unsigned short>>(__int64 a1, unsigned __int16 **a2)
+__int64 __fastcall winrt::guid::parse<std::basic_string_view<unsigned short>>(IID *a1, unsigned __int16 **a2)
 {
   unsigned __int16 *v2; // rcx
   unsigned __int16 *v3; // rax
@@ -16,7 +16,7 @@ __int64 __fastcall winrt::guid::parse<std::basic_string_view<unsigned short>>(__
   unsigned __int16 *v5; // rdi
   __int16 v6; // bx
   __int16 v7; // bx
-  __int16 v8; // r13
+  __int64 v8; // r13
   char v9; // r12
   char v10; // r15
   char v11; // r14
@@ -29,7 +29,7 @@ __int64 __fastcall winrt::guid::parse<std::basic_string_view<unsigned short>>(__
   unsigned __int8 v18; // [rsp+21h] [rbp-67h]
   unsigned __int8 v19; // [rsp+22h] [rbp-66h]
   unsigned __int8 v20; // [rsp+23h] [rbp-65h]
-  __int16 v21; // [rsp+24h] [rbp-64h]
+  unsigned __int16 v21; // [rsp+24h] [rbp-64h]
   _BYTE pExceptionObject[80]; // [rsp+38h] [rbp-50h] BYREF
 
   v2 = a2[1];
@@ -77,7 +77,7 @@ LABEL_4:
   v6 = (unsigned __int8)winrt::impl::hex_to_uint8<unsigned short>(v5[11], v5[12]);
   v21 = v6 | ((unsigned __int8)winrt::impl::hex_to_uint8<unsigned short>(v5[9], v5[10]) << 8);
   v7 = (unsigned __int8)winrt::impl::hex_to_uint8<unsigned short>(v5[16], v5[17]);
-  v8 = v7 | ((unsigned __int8)winrt::impl::hex_to_uint8<unsigned short>(v5[14], v5[15]) << 8);
+  v8 = (unsigned __int16)(v7 | ((unsigned __int8)winrt::impl::hex_to_uint8<unsigned short>(v5[14], v5[15]) << 8));
   v9 = winrt::impl::hex_to_uint8<unsigned short>(v5[19], v5[20]);
   v10 = winrt::impl::hex_to_uint8<unsigned short>(v5[21], v5[22]);
   v11 = winrt::impl::hex_to_uint8<unsigned short>(v5[24], v5[25]);
@@ -86,17 +86,17 @@ LABEL_4:
   v14 = winrt::impl::hex_to_uint8<unsigned short>(v5[30], v5[31]);
   LOBYTE(v7) = winrt::impl::hex_to_uint8<unsigned short>((*a2)[32], (*a2)[33]);
   v15 = winrt::impl::hex_to_uint8<unsigned short>((*a2)[34], (*a2)[35]);
-  result = a1;
-  *(_BYTE *)(a1 + 14) = v7;
-  *(_DWORD *)a1 = v20 | ((v19 | ((v18 | (v17 << 8)) << 8)) << 8);
-  *(_WORD *)(a1 + 4) = v21;
-  *(_WORD *)(a1 + 6) = v8;
-  *(_BYTE *)(a1 + 8) = v9;
-  *(_BYTE *)(a1 + 9) = v10;
-  *(_BYTE *)(a1 + 10) = v11;
-  *(_BYTE *)(a1 + 11) = v12;
-  *(_BYTE *)(a1 + 12) = v13;
-  *(_BYTE *)(a1 + 13) = v14;
-  *(_BYTE *)(a1 + 15) = v15;
+  result = (__int64)a1;
+  a1->Data4[6] = v7;
+  a1->Data1 = v20 | ((v19 | ((v18 | (v17 << 8)) << 8)) << 8);
+  a1->Data2 = v21;
+  a1->Data3 = v8;
+  a1->Data4[0] = v9;
+  a1->Data4[1] = v10;
+  a1->Data4[2] = v11;
+  a1->Data4[3] = v12;
+  a1->Data4[4] = v13;
+  a1->Data4[5] = v14;
+  a1->Data4[7] = v15;
   return result;
 }

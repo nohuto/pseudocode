@@ -31,7 +31,7 @@ __int64 __fastcall CDefView::SelectAndPositionItems(
   struct IItemCollection *v12; // rax
   int v13; // r13d
   __int64 v14; // rsi
-  char v15; // r12
+  char lpVtbl; // r12
   struct IItemCollection *v16; // r14
   int (__fastcall *v17)(struct IItemCollection *, GUID *, struct IListViewHost **); // rbx
   struct IListViewHost *v18; // rcx
@@ -41,7 +41,7 @@ __int64 __fastcall CDefView::SelectAndPositionItems(
   struct tagPOINT *v22; // r9
   struct tagPOINT *v23; // rcx
   CDefView *v27; // [rsp+40h] [rbp-38h]
-  __int64 v28; // [rsp+48h] [rbp-30h] BYREF
+  IUnknown v28; // [rsp+48h] [rbp-30h] BYREF
   int v29[2]; // [rsp+50h] [rbp-28h] BYREF
   struct IListViewHost *v30[2]; // [rsp+58h] [rbp-20h] BYREF
 
@@ -66,22 +66,22 @@ __int64 __fastcall CDefView::SelectAndPositionItems(
               {
                 if ( LODWORD(v30[1]) != -1 )
                 {
-                  v28 = 0LL;
+                  v28.lpVtbl = 0LL;
                   v29[0] = -1;
                   v29[1] = 0;
-                  (*(void (__fastcall **)(struct IItemCollection *, struct tagPOINT *, __int64 *))(*(_QWORD *)this[161]
-                                                                                                 + 136LL))(
+                  (*(void (__fastcall **)(struct IItemCollection *, struct tagPOINT *, IUnknown *))(*(_QWORD *)this[161]
+                                                                                                  + 136LL))(
                     this[161],
                     a4,
                     &v28);
-                  if ( v28 && v29[0] != LODWORD(v30[1]) && v29[0] != -1 && v29[0] < ItemCountCached )
+                  if ( v28.lpVtbl && v29[0] != LODWORD(v30[1]) && v29[0] != -1 && v29[0] < ItemCountCached )
                   {
                     a5 |= 0x20000000u;
                     CDefView::MoveObjects(this + 3, a3, v7, v29[0]);
                   }
                   SafeRelease<IUpdatableItemSet>(&v28);
                 }
-                SafeRelease<IUpdatableItemSet>((__int64 *)v30);
+                SafeRelease<IUpdatableItemSet>((IUnknown *)v30);
               }
             }
           }
@@ -97,10 +97,10 @@ __int64 __fastcall CDefView::SelectAndPositionItems(
     {
       v13 = 0;
     }
-    LOWORD(v28) = 0;
+    LOWORD(v28.lpVtbl) = 0;
     v14 = 0LL;
     *(_QWORD *)v29 = 0LL;
-    v15 = 0;
+    lpVtbl = 0;
     if ( ((_DWORD)this[110] & 0x10000000) != 0 )
     {
       v30[0] = 0LL;
@@ -113,7 +113,7 @@ __int64 __fastcall CDefView::SelectAndPositionItems(
         {
           BatchPositionChangesHelper::SetListViewHost((BatchPositionChangesHelper *)&v28, v30[0], 0);
           v14 = *(_QWORD *)v29;
-          v15 = v28;
+          lpVtbl = (char)v28.lpVtbl;
         }
       }
       v18 = v30[0];
@@ -165,12 +165,12 @@ __int64 __fastcall CDefView::SelectAndPositionItems(
       }
       while ( (unsigned int)v19 < v7 );
       v14 = *(_QWORD *)v29;
-      v15 = v28;
+      lpVtbl = (char)v28.lpVtbl;
     }
 LABEL_42:
     if ( v14 )
     {
-      LOBYTE(v10) = v15;
+      LOBYTE(v10) = lpVtbl;
       (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v14 + 48LL))(v14, v10);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v29);

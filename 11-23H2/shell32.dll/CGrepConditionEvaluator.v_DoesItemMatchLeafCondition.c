@@ -33,12 +33,11 @@ __int64 __fastcall CGrepConditionEvaluator::v_DoesItemMatchLeafCondition(
   HDSA *v14; // rcx
   int v15; // eax
   int v16; // ecx
-  __int16 v20; // [rsp+58h] [rbp-31h] BYREF
-  int v21; // [rsp+60h] [rbp-29h]
-  int v22; // [rsp+70h] [rbp-19h] BYREF
+  PROPVARIANT v20; // [rsp+58h] [rbp-31h] BYREF
+  LONG v21; // [rsp+70h] [rbp-19h] BYREF
   ULONG pulRet; // [rsp+74h] [rbp-15h] BYREF
   struct ICondition *pitem; // [rsp+78h] [rbp-11h] BYREF
-  int v25[2]; // [rsp+80h] [rbp-9h] BYREF
+  int v24[2]; // [rsp+80h] [rbp-9h] BYREF
 
   appended = 0;
   v12 = 1;
@@ -87,13 +86,13 @@ LABEL_16:
           v14 = (HDSA *)*((_QWORD *)this + 26);
           if ( v14 )
           {
-            v25[1] = 0;
-            v25[0] = 0;
+            v24[1] = 0;
+            v24[0] = 0;
             pitem = a5;
             v15 = CDSA_Base<CONDITIONBITSSETCACHE>::Search(v14, (const struct CONDITIONBITSSETCACHE *)&pitem);
             if ( v15 == -1 )
             {
-              appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)v25);
+              appended = IsConditionBitwiseOperation(a5, COP_APPLICATION_SPECIFIC, (enum BITSSET *)v24);
               if ( appended < 0 )
               {
                 goto LABEL_30;
@@ -103,27 +102,27 @@ LABEL_16:
               {
                 goto LABEL_30;
               }
-              v16 = v25[0];
+              v16 = v24[0];
             }
             else
             {
               v16 = *((_DWORD *)DSA_GetItemPtr(**((HDSA **)this + 26), v15) + 2);
-              v25[0] = v16;
+              v24[0] = v16;
             }
             if ( v16 )
             {
-              appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, int *))(**((_QWORD **)this + 5) + 48LL))(
+              appended = (*(__int64 (__fastcall **)(_QWORD, _QWORD, LONG *))(**((_QWORD **)this + 5) + 48LL))(
                            *((_QWORD *)this + 5),
                            pulRet,
-                           &v22);
+                           &v21);
               if ( appended >= 0 )
               {
-                v20 = 19;
-                v21 = v22;
-                appended = BitwiseCompareValues((__int64)a2, (__int64)&v20, v25[0], a6, &v22);
+                v20.vt = 19;
+                v20.lVal = v21;
+                appended = BitwiseCompareValues(a2, &v20, v24[0], a6, &v21);
                 if ( appended >= 0 )
                 {
-                  *(_DWORD *)a7 = 2 - (v22 != 0);
+                  *(_DWORD *)a7 = 2 - (v21 != 0);
                   goto LABEL_31;
                 }
               }

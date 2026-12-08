@@ -23,7 +23,7 @@
 
 __int64 __fastcall Interrupter_PrepareInterrupter(PHYSICAL_ADDRESS *a1, __int64 a2, unsigned __int8 a3)
 {
-  _QWORD *v3; // r12
+  __int64 v3; // r12
   __int64 v5; // rcx
   __int64 v7; // rdi
   _KEVENT *v8; // r14
@@ -89,7 +89,7 @@ __int64 __fastcall Interrupter_PrepareInterrupter(PHYSICAL_ADDRESS *a1, __int64 
   __int64 v69; // [rsp+58h] [rbp-21h]
   RECORDER_LOG_CREATE_PARAMS CreateParams; // [rsp+60h] [rbp-19h] BYREF
 
-  v3 = (_QWORD *)(a2 + 176);
+  v3 = a2 + 176;
   v68 = a1;
   *(_QWORD *)(a2 + 184) = a2 + 176;
   *(_QWORD *)(a2 + 176) = a2 + 176;
@@ -286,7 +286,7 @@ LABEL_63:
     v52 = 0LL;
     v53 = *(_QWORD **)(a2 + 176);
     v54 = *(_QWORD *)(*(_QWORD *)(a2 + 168) + 16LL);
-    while ( v3 != v53 )
+    while ( (_QWORD *)v3 != v53 )
     {
       v55 = 2LL * (unsigned int)v52;
       v52 = (unsigned int)(v52 + 1);
@@ -374,7 +374,7 @@ LABEL_78:
     v66 = v23;
     if ( v23 >= *(_DWORD *)(a2 + 124) )
     {
-      v3 = (_QWORD *)(a2 + 176);
+      v3 = a2 + 176;
       goto LABEL_30;
     }
   }

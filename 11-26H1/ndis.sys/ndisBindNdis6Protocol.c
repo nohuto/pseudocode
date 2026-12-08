@@ -164,7 +164,7 @@ LABEL_41:
       RELEASE_PROT_MUTEX(a2);
       if ( v5 )
       {
-        ndisMDereferenceOpenUnlocked(v47[0], 2u);
+        ndisMDereferenceOpenUnlocked((struct _NDIS_OPEN_BLOCK *)v47[0], 2u);
         v47[0] = 0LL;
       }
       if ( v8 && v4 )

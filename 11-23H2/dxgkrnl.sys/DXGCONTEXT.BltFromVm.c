@@ -83,7 +83,7 @@ __int64 __fastcall DXGCONTEXT::BltFromVm(
   int v61; // eax
   __int64 v62; // rbx
   const wchar_t *v63; // r9
-  struct DXGALLOCATION *v65; // [rsp+28h] [rbp-D8h]
+  DXGCONTEXT *v65; // [rsp+28h] [rbp-D8h]
   __int64 v66; // [rsp+30h] [rbp-D0h]
   struct DXGALLOCATION *v67; // [rsp+38h] [rbp-C8h]
   __int64 v68; // [rsp+40h] [rbp-C0h]

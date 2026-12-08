@@ -14,7 +14,7 @@ void __fastcall CTouchDragVisual::OnGraphicsDeviceLost(CTouchDragVisual *this)
   int v2; // eax
   int *v3; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v5; // [rsp+30h] [rbp+8h] BYREF
+  struct tagPOINT v5; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 23) + 104LL))(*((_QWORD *)this + 23), 0LL);
   if ( v2 < 0 )

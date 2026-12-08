@@ -47,7 +47,7 @@ __int64 __fastcall MiReleasePageListLock(__int64 a1, __int64 a2)
       *(_BYTE *)(a2 + 96) = 0;
     }
     v3 = (volatile signed __int32 *)(a1 + 32);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       _InterlockedAnd(v3, 0xBFFFFFFF);
@@ -61,7 +61,7 @@ __int64 __fastcall MiReleasePageListLock(__int64 a1, __int64 a2)
   else
   {
     v4 = (_DWORD *)(a1 + 32);
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0
       || (result = (unsigned int)PopHibernateInProgress, PopHibernateInProgress) )
     {
       *v4 = 0;

@@ -15,7 +15,7 @@ __int64 __fastcall PiPnpRtlGatherDeviceDeleteInfo(PCWSTR SourceString, __int64 *
   __int64 result; // rax
   _DWORD *v6; // rdi
   _DWORD *v7; // rax
-  _DWORD *v8; // rcx
+  __int64 v8; // rcx
   NTSTATUS v9; // edx
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-40h] BYREF
   UNICODE_STRING PnPControlData; // [rsp+50h] [rbp-30h] BYREF
@@ -49,7 +49,7 @@ __int64 __fastcall PiPnpRtlGatherDeviceDeleteInfo(PCWSTR SourceString, __int64 *
       *v6 = v13;
     }
     v7 = (_DWORD *)*a2;
-    v8 = (_DWORD *)*a2;
+    v8 = *a2;
     if ( v9 >= 0 )
     {
       goto LABEL_9;
@@ -63,7 +63,7 @@ __int64 __fastcall PiPnpRtlGatherDeviceDeleteInfo(PCWSTR SourceString, __int64 *
   *v7 = 45;
 LABEL_9:
   v16 = 78;
-  result = CmGetDeviceRegProp(*(size_t *)&PiPnpRtlCtx, SourceString, 0LL, 9, &v15, v8 + 1, &v16, 0);
+  result = CmGetDeviceRegProp(*(size_t *)&PiPnpRtlCtx, SourceString, 0LL, 9, &v15, (void *)(v8 + 4), &v16, 0);
   if ( (int)result >= 0 && v15 == 1 && v16 > 2 )
   {
     *(_WORD *)(*a2 + 80) = 0;

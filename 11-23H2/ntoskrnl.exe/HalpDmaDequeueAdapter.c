@@ -39,7 +39,7 @@ __int64 *__fastcall HalpDmaDequeueAdapter(__int64 a1, char a2)
   v5 = *v4;
   if ( *v4 == (__int64 *)v4 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -73,7 +73,7 @@ __int64 *__fastcall HalpDmaDequeueAdapter(__int64 a1, char a2)
     *v4 = (__int64 *)v13;
     v14 = v5 - 21;
     *(_QWORD *)(v13 + 8) = v4;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v15 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

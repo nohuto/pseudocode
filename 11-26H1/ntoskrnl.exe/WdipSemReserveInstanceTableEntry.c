@@ -81,7 +81,7 @@ PSLIST_ENTRY __fastcall WdipSemReserveInstanceTableEntry(ULONGLONG a1, GUID *a2,
   if ( (qword_140F04BB8 & 2) != 0
     || v12 != _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140F04BB8, v13, qword_140F04BB8) )
   {
-    ExfReleasePushLock(&qword_140F04BB8);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&qword_140F04BB8);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140F04BB8);
   KeLeaveCriticalRegion();

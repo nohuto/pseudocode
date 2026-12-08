@@ -20,7 +20,7 @@
 
 __int64 __fastcall MiCopySinglePage(void *a1, unsigned __int64 a2, __int64 a3, size_t a4, unsigned __int64 a5, char a6)
 {
-  __int64 v7; // r15
+  unsigned __int64 v7; // r15
   __int64 v8; // r14
   unsigned __int8 v9; // di
   int v10; // r13d

@@ -51,7 +51,7 @@ void *__fastcall AlpcpReferenceConnectedPort(__int64 a1)
 LABEL_13:
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v3 - 16), 0LL, 17LL) != 17 )
         {
-          ExfReleasePushLockShared(v3 - 16);
+          ExfReleasePushLockShared((signed __int64 *)(v3 - 16));
         }
         KeAbPostRelease(v3 - 16);
         return v2;

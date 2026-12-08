@@ -17,12 +17,12 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeyboardExperienceManager *this)
 {
-  char v2; // al
+  __int64 v2; // rax
   KeyboardHosting::TabTipAdapter **v3; // rsi
   int *v4; // r14
   __int64 v5; // rdx
   int v6; // eax
-  char v7; // al
+  __int64 v7; // rax
   __int64 v8; // [rsp+20h] [rbp-30h] BYREF
   std::_Ref_count_base *v9[2]; // [rsp+28h] [rbp-28h] BYREF
   struct tagRECT v10; // [rsp+40h] [rbp-10h] BYREF
@@ -32,9 +32,9 @@ void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeybo
   char v14; // [rsp+90h] [rbp+40h] BYREF
   char v15; // [rsp+98h] [rbp+48h] BYREF
 
-  v2 = *((_BYTE *)this + 744);
+  v2 = *((unsigned __int8 *)this + 744);
   *((_BYTE *)this + 744) = 0;
-  if ( v2 )
+  if ( (_BYTE)v2 )
   {
     *(_OWORD *)v9 = 0LL;
     v3 = (KeyboardHosting::TabTipAdapter **)((char *)this - 184);
@@ -50,10 +50,10 @@ void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeybo
     if ( *((_QWORD *)this + 80) )
     {
       winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-        (__int64 *)this + 80,
+        (struct IUnknown *)this + 80,
         v5);
       v8 = 0LL;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 80, &v8);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 80, &v8);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
     }
     v10 = *(struct tagRECT *)((char *)v9[0] + 120);
@@ -83,9 +83,9 @@ void __fastcall TouchKeyboardExperienceManager::OnStoryboardCompleted(TouchKeybo
       std::_Ref_count_base::_Decref(v9[1]);
     }
   }
-  v7 = *((_BYTE *)this + 745);
+  v7 = *((unsigned __int8 *)this + 745);
   *((_BYTE *)this + 745) = 0;
-  if ( v7 )
+  if ( (_BYTE)v7 )
   {
     v14 = 0;
     v15 = 0;

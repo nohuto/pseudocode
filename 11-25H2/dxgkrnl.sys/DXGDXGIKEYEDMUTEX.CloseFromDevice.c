@@ -21,42 +21,37 @@
 void __fastcall DXGDXGIKEYEDMUTEX::CloseFromDevice(DXGDXGIKEYEDMUTEX *this, __int64 a2)
 {
   _QWORD *v3; // rax
-  __int64 v4; // rcx
-  __int64 v5; // rdx
-  __int64 v6; // rdx
-  __int64 v7; // rcx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   struct DXGPROCESS *Current; // rsi
-  unsigned int v9; // eax
-  __int64 v10; // r8
-  int v11; // ecx
-  struct DXGRESOURCE *v12; // rbx
-  unsigned int v13; // r8d
-  __int64 v14; // rax
-  __int64 v15; // r9
-  int v16; // edx
+  unsigned int v7; // eax
+  __int64 v8; // r8
+  int v9; // ecx
+  struct DXGRESOURCE *v10; // rbx
+  unsigned int v11; // r8d
+  __int64 v12; // rax
+  __int64 v13; // r9
+  int v14; // edx
   PERESOURCE *Global; // rax
-  _QWORD *v18; // rbx
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  _BYTE v21[32]; // [rsp+50h] [rbp-38h] BYREF
+  _QWORD *v16; // rbx
+  _BYTE v17[32]; // [rsp+50h] [rbp-38h] BYREF
 
   v3 = (_QWORD *)WdLogNewEntry5_WdTrace(this, a2);
   v3[3] = this;
   v3[4] = *((_QWORD *)this + 1);
-  v5 = *((_QWORD *)this + 4);
-  v3[5] = v5;
+  v3[5] = *((_QWORD *)this + 4);
   WdLogGlobalForLineNumber = 547;
   if ( !*((_QWORD *)this + 1) )
   {
     return;
   }
-  if ( *((_QWORD *)this + 4) != PsGetCurrentProcess(v4, v5)
+  if ( *((_QWORD *)this + 4) != PsGetCurrentProcess()
     || !ADAPTER_RENDER::IsCoreResourceSharedOwner(*(ADAPTER_RENDER **)(*((_QWORD *)this + 1) + 16LL)) )
   {
-    v18 = (_QWORD *)WdLogNewEntry5_WdTrace(v7, v6);
-    v18[3] = PsGetCurrentProcess(v20, v19);
-    v18[4] = *((_QWORD *)this + 4);
-    v18[5] = *((_QWORD *)this + 1);
+    v16 = (_QWORD *)WdLogNewEntry5_WdTrace(v5, v4);
+    v16[3] = PsGetCurrentProcess();
+    v16[4] = *((_QWORD *)this + 4);
+    v16[5] = *((_QWORD *)this + 1);
     WdLogGlobalForLineNumber = 564;
     return;
   }
@@ -70,43 +65,43 @@ void __fastcall DXGDXGIKEYEDMUTEX::CloseFromDevice(DXGDXGIKEYEDMUTEX *this, __in
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"pProcess != NULL", 581LL, 0LL, 0LL, 0LL, 0LL);
     }
     DXGHANDLETABLELOCKEXCLUSIVE::DXGHANDLETABLELOCKEXCLUSIVE(
-      (DXGHANDLETABLELOCKEXCLUSIVE *)v21,
+      (DXGHANDLETABLELOCKEXCLUSIVE *)v17,
       (struct _KTHREAD **)Current);
-    v9 = (*((_DWORD *)this + 22) >> 6) & 0xFFFFFF;
-    if ( v9 < *((_DWORD *)Current + 74) )
+    v7 = (*((_DWORD *)this + 22) >> 6) & 0xFFFFFF;
+    if ( v7 < *((_DWORD *)Current + 74) )
     {
-      v10 = *((_QWORD *)Current + 35);
-      if ( ((*((_DWORD *)this + 22) >> 25) & 0x60) == (*(_BYTE *)(v10 + 16LL * v9 + 8) & 0x60)
-        && (*(_DWORD *)(v10 + 16LL * v9 + 8) & 0x2000) == 0 )
+      v8 = *((_QWORD *)Current + 35);
+      if ( ((*((_DWORD *)this + 22) >> 25) & 0x60) == (*(_BYTE *)(v8 + 16LL * v7 + 8) & 0x60)
+        && (*(_DWORD *)(v8 + 16LL * v7 + 8) & 0x2000) == 0 )
       {
-        v11 = *(_DWORD *)(v10 + 16LL * v9 + 8) & 0x1F;
-        if ( v11 )
+        v9 = *(_DWORD *)(v8 + 16LL * v7 + 8) & 0x1F;
+        if ( v9 )
         {
-          if ( v11 == 4 )
+          if ( v9 == 4 )
           {
-            v12 = *(struct DXGRESOURCE **)(v10 + 16LL * v9);
-            if ( v12 )
+            v10 = *(struct DXGRESOURCE **)(v8 + 16LL * v7);
+            if ( v10 )
             {
 LABEL_15:
-              v13 = *((_DWORD *)this + 22);
-              v14 = (v13 >> 6) & 0xFFFFFF;
-              if ( (unsigned int)v14 < *((_DWORD *)Current + 74) )
+              v11 = *((_DWORD *)this + 22);
+              v12 = (v11 >> 6) & 0xFFFFFF;
+              if ( (unsigned int)v12 < *((_DWORD *)Current + 74) )
               {
-                v15 = *((_QWORD *)Current + 35);
-                v16 = *(_DWORD *)(v15 + 16 * v14 + 8);
-                if ( ((v13 >> 25) & 0x60) == (*(_BYTE *)(v15 + 16 * v14 + 8) & 0x60)
-                  && (v16 & 0x2000) == 0
-                  && (v16 & 0x1F) != 0 )
+                v13 = *((_QWORD *)Current + 35);
+                v14 = *(_DWORD *)(v13 + 16 * v12 + 8);
+                if ( ((v11 >> 25) & 0x60) == (*(_BYTE *)(v13 + 16 * v12 + 8) & 0x60)
+                  && (v14 & 0x2000) == 0
+                  && (v14 & 0x1F) != 0 )
                 {
-                  *(_DWORD *)(v15 + 16LL * ((v13 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
+                  *(_DWORD *)(v13 + 16LL * ((v11 >> 6) & 0xFFFFFF) + 8) |= 0x2000u;
                 }
               }
-              DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v21);
+              DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v17);
               DXGDEVICE::DestroyAllocationInternal(
                 *((DXGDEVICE **)this + 1),
                 0,
                 0LL,
-                v12,
+                v10,
                 0LL,
                 DXGDEVICE::DestroyFlagsDefault);
               *((_QWORD *)this + 11) = 0LL;
@@ -124,7 +119,7 @@ LABEL_14:
         }
       }
     }
-    v12 = 0LL;
+    v10 = 0LL;
     goto LABEL_14;
   }
 LABEL_21:

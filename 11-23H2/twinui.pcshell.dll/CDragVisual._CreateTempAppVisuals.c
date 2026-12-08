@@ -149,7 +149,7 @@ LABEL_11:
                              v5);
     if ( SingleViewFromLayout >= 0 )
     {
-      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v24);
+      Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&v24);
       SingleViewFromLayout = 0;
       *a2 = v5;
     }

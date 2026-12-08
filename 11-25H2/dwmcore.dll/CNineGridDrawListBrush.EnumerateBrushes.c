@@ -193,11 +193,11 @@ __int64 __fastcall CNineGridDrawListBrush::EnumerateBrushes(
   __m128 v154; // xmm15
   __m128 v155; // xmm15
   __m128 v156; // xmm15
-  __m128 v157; // xmm3
+  __m128 height_low; // xmm3
   __m128 v158; // xmm3
   float v159; // xmm2_4
   float v160; // xmm11_4
-  unsigned int v161; // xmm0_4
+  FLOAT v161; // xmm0_4
   float v162; // xmm1_4
   float v163; // xmm7_4
   struct D2D_RECT_F v164; // xmm0
@@ -270,58 +270,57 @@ __int64 __fastcall CNineGridDrawListBrush::EnumerateBrushes(
   __int64 v232; // [rsp+28h] [rbp-E0h]
   char v233; // [rsp+48h] [rbp-C0h]
   float v234; // [rsp+4Ch] [rbp-BCh] BYREF
-  float v235; // [rsp+50h] [rbp-B8h] BYREF
-  unsigned int v236; // [rsp+54h] [rbp-B4h]
-  CSurfaceDrawListBrush *v237; // [rsp+58h] [rbp-B0h] BYREF
-  unsigned __int64 v238; // [rsp+60h] [rbp-A8h]
-  __int128 v239; // [rsp+68h] [rbp-A0h] BYREF
-  __int64 v240; // [rsp+78h] [rbp-90h]
-  float v241; // [rsp+80h] [rbp-88h]
-  struct D2D_RECT_F v242; // [rsp+88h] [rbp-80h] BYREF
-  _BYTE v243[48]; // [rsp+98h] [rbp-70h] BYREF
-  _BYTE v244[20]; // [rsp+C8h] [rbp-40h]
-  __int64 v245; // [rsp+E8h] [rbp-20h]
-  void *v246; // [rsp+F0h] [rbp-18h]
-  __int128 v247; // [rsp+F8h] [rbp-10h] BYREF
-  __int128 v248; // [rsp+108h] [rbp+0h]
-  __int128 v249; // [rsp+118h] [rbp+10h]
-  __int128 v250; // [rsp+128h] [rbp+20h]
-  int v251; // [rsp+138h] [rbp+30h]
-  struct D2D_RECT_F v252; // [rsp+148h] [rbp+40h] BYREF
-  int (*v253)(const struct CDrawListBrush *, void *); // [rsp+158h] [rbp+50h]
-  __m128i v254; // [rsp+168h] [rbp+60h] BYREF
-  _QWORD v255[2]; // [rsp+178h] [rbp+70h] BYREF
-  __int128 v256; // [rsp+188h] [rbp+80h] BYREF
-  __int128 v257; // [rsp+198h] [rbp+90h]
-  __int128 v258; // [rsp+1A8h] [rbp+A0h]
-  __int128 v259; // [rsp+1B8h] [rbp+B0h]
-  int v260; // [rsp+1C8h] [rbp+C0h]
-  struct D2D_RECT_F v261; // [rsp+1D8h] [rbp+D0h] BYREF
-  __int64 v262; // [rsp+1E8h] [rbp+E0h]
-  char *v263; // [rsp+1F8h] [rbp+F0h] BYREF
-  char *v264; // [rsp+200h] [rbp+F8h]
-  void **v265; // [rsp+208h] [rbp+100h]
-  _BYTE v266[24]; // [rsp+210h] [rbp+108h] BYREF
-  float *v267; // [rsp+228h] [rbp+120h] BYREF
-  char *v268; // [rsp+230h] [rbp+128h]
-  void **v269; // [rsp+238h] [rbp+130h]
-  float v270; // [rsp+240h] [rbp+138h] BYREF
-  _BYTE v271[20]; // [rsp+244h] [rbp+13Ch] BYREF
-  float *v272; // [rsp+258h] [rbp+150h] BYREF
-  _BYTE *v273; // [rsp+260h] [rbp+158h]
-  void **v274; // [rsp+268h] [rbp+160h]
-  _BYTE v275[24]; // [rsp+270h] [rbp+168h] BYREF
-  float *v276; // [rsp+288h] [rbp+180h] BYREF
-  _BYTE *v277; // [rsp+290h] [rbp+188h]
-  __int64 *v278; // [rsp+298h] [rbp+190h]
-  _BYTE v279[24]; // [rsp+2A0h] [rbp+198h] BYREF
-  __int64 v280; // [rsp+2B8h] [rbp+1B0h] BYREF
+  struct D2D_SIZE_F v235; // [rsp+50h] [rbp-B8h] BYREF
+  CSurfaceDrawListBrush *v236; // [rsp+58h] [rbp-B0h] BYREF
+  unsigned __int64 v237; // [rsp+60h] [rbp-A8h]
+  __int128 v238; // [rsp+68h] [rbp-A0h] BYREF
+  __int64 v239; // [rsp+78h] [rbp-90h]
+  float v240; // [rsp+80h] [rbp-88h]
+  struct D2D_RECT_F v241; // [rsp+88h] [rbp-80h] BYREF
+  _BYTE v242[48]; // [rsp+98h] [rbp-70h] BYREF
+  _BYTE v243[20]; // [rsp+C8h] [rbp-40h]
+  __int64 v244; // [rsp+E8h] [rbp-20h]
+  void *v245; // [rsp+F0h] [rbp-18h]
+  __int128 v246; // [rsp+F8h] [rbp-10h] BYREF
+  __int128 v247; // [rsp+108h] [rbp+0h]
+  __int128 v248; // [rsp+118h] [rbp+10h]
+  __int128 v249; // [rsp+128h] [rbp+20h]
+  int v250; // [rsp+138h] [rbp+30h]
+  struct D2D_RECT_F v251; // [rsp+148h] [rbp+40h] BYREF
+  int (*v252)(const struct CDrawListBrush *, void *); // [rsp+158h] [rbp+50h]
+  __m128i v253; // [rsp+168h] [rbp+60h] BYREF
+  _QWORD v254[2]; // [rsp+178h] [rbp+70h] BYREF
+  __int128 v255; // [rsp+188h] [rbp+80h] BYREF
+  __int128 v256; // [rsp+198h] [rbp+90h]
+  __int128 v257; // [rsp+1A8h] [rbp+A0h]
+  __int128 v258; // [rsp+1B8h] [rbp+B0h]
+  int v259; // [rsp+1C8h] [rbp+C0h]
+  struct D2D_RECT_F v260; // [rsp+1D8h] [rbp+D0h] BYREF
+  __int64 v261; // [rsp+1E8h] [rbp+E0h]
+  char *v262; // [rsp+1F8h] [rbp+F0h] BYREF
+  char *v263; // [rsp+200h] [rbp+F8h]
+  void **v264; // [rsp+208h] [rbp+100h]
+  _BYTE v265[24]; // [rsp+210h] [rbp+108h] BYREF
+  float *v266; // [rsp+228h] [rbp+120h] BYREF
+  char *v267; // [rsp+230h] [rbp+128h]
+  void **v268; // [rsp+238h] [rbp+130h]
+  float v269; // [rsp+240h] [rbp+138h] BYREF
+  _BYTE v270[20]; // [rsp+244h] [rbp+13Ch] BYREF
+  float *v271; // [rsp+258h] [rbp+150h] BYREF
+  _BYTE *v272; // [rsp+260h] [rbp+158h]
+  void **v273; // [rsp+268h] [rbp+160h]
+  _BYTE v274[24]; // [rsp+270h] [rbp+168h] BYREF
+  float *v275; // [rsp+288h] [rbp+180h] BYREF
+  _BYTE *v276; // [rsp+290h] [rbp+188h]
+  __int64 *v277; // [rsp+298h] [rbp+190h]
+  _BYTE v278[24]; // [rsp+2A0h] [rbp+198h] BYREF
+  __int64 v279; // [rsp+2B8h] [rbp+1B0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+3B0h] [rbp+2A8h]
 
   v5 = *((_QWORD *)this + 14);
   v6 = 0LL;
-  v246 = a4;
-  v253 = a3;
+  v245 = a4;
+  v252 = a3;
   v9 = 0;
   if ( *((_QWORD *)this + 15) == v5
     && *((_QWORD *)this + 38) == *((_QWORD *)this + 37)
@@ -339,9 +338,9 @@ __int64 __fastcall CNineGridDrawListBrush::EnumerateBrushes(
     return v9;
   }
   v10 = (__int64 *)*((_QWORD *)this + 9);
+  v236 = 0LL;
   v237 = 0LL;
-  v238 = 0LL;
-  v235 = 0.0;
+  v235.width = 0.0;
   v11 = 0LL;
   v12 = *v10;
   v234 = 0.0;
@@ -389,7 +388,7 @@ __int64 __fastcall CNineGridDrawListBrush::EnumerateBrushes(
               (__int64)"onecoreuap\\windows\\dwm\\common\\shared\\refcountbase.cpp",
               (const char *)0x8007029CLL);
           }
-          v238 = __PAIR64__(LODWORD(v234), LODWORD(v235));
+          v237 = __PAIR64__(LODWORD(v234), LODWORD(v235.width));
         }
         else
         {
@@ -429,138 +428,138 @@ __int64 __fastcall CNineGridDrawListBrush::EnumerateBrushes(
       v23 = 0LL;
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x8007000E, 0x3Au, 0LL);
     }
-    v28 = v237;
-    v237 = v23;
+    v28 = v236;
+    v236 = v23;
     if ( v28 )
     {
       CSurfaceDrawListBrush::`vector deleting destructor'(v28, 1);
-      v23 = v237;
+      v23 = v236;
     }
     if ( (v9 & 0x80000000) != 0 )
     {
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v9, 0xA2u, 0LL);
-      std::unique_ptr<CSurfaceDrawListBrush>::~unique_ptr<CSurfaceDrawListBrush>(&v237);
+      std::unique_ptr<CSurfaceDrawListBrush>::~unique_ptr<CSurfaceDrawListBrush>(&v236);
       return v9;
     }
     if ( !CSurfaceDrawListBrush::IsBoundless((CSurfaceDrawListBrush *)v17) )
     {
       *(_OWORD *)((char *)v23 + 120) = *(_OWORD *)(v17 + 120);
-      v23 = v237;
+      v23 = v236;
     }
     *(_OWORD *)((char *)v23 + 8) = *(_OWORD *)((char *)this + 8);
     *((_QWORD *)v23 + 3) = *((_QWORD *)this + 3);
     if ( *((_BYTE *)this + 64) )
     {
-      CSurfaceDrawListBrush::SetSnapToPixelsReference(v237, (const struct D2D_VECTOR_2F *)this + 7);
+      CSurfaceDrawListBrush::SetSnapToPixelsReference(v236, (const struct D2D_VECTOR_2F *)this + 7);
     }
     if ( *(_BYTE *)(v17 + 144) )
     {
       v29 = *((_DWORD *)a2 + 74);
       v233 = 1;
-      v251 = 0;
+      v250 = 0;
       if ( v29 )
       {
         v30 = (unsigned int)(v29 - 1);
         v31 = *((_QWORD *)a2 + 36);
         v32 = *(_OWORD *)(68 * v30 + v31 + 16);
-        v247 = *(_OWORD *)(68 * v30 + v31);
+        v246 = *(_OWORD *)(68 * v30 + v31);
         v33 = *(_OWORD *)(68 * v30 + v31 + 32);
-        v248 = v32;
+        v247 = v32;
         v34 = *(_OWORD *)(68 * v30 + v31 + 48);
-        v251 = *(_DWORD *)(68 * v30 + v31 + 64);
+        v250 = *(_DWORD *)(68 * v30 + v31 + 64);
       }
       else
       {
-        v247 = _xmm;
+        v246 = _xmm;
         v33 = _xmm;
-        v248 = _xmm;
+        v247 = _xmm;
         v34 = *(__int128 *)&_xmm.r;
-        BYTE1(v251) = BYTE1(v251) & 0xC0 | 0x29;
-        LOBYTE(v251) = -86;
+        BYTE1(v250) = BYTE1(v250) & 0xC0 | 0x29;
+        LOBYTE(v250) = -86;
       }
       v35 = *((float *)this + 4);
       v36 = *((float *)this + 5);
       v37 = *((float *)this + 3);
       v38 = *((float *)this + 6);
       v39 = *((float *)this + 7);
-      v250 = v34;
+      v249 = v34;
       v40 = *((float *)this + 2);
-      v249 = v33;
-      *(_OWORD *)&v243[24] = 0LL;
-      *(_QWORD *)&v244[12] = 0x28083F800000LL;
-      v41 = (__m128)*(unsigned __int64 *)v243;
-      *(_DWORD *)&v244[8] = 0;
+      v248 = v33;
+      *(_OWORD *)&v242[24] = 0LL;
+      *(_QWORD *)&v243[12] = 0x28083F800000LL;
+      v41 = (__m128)*(unsigned __int64 *)v242;
+      *(_DWORD *)&v243[8] = 0;
       v41.m128_f32[0] = v40;
-      *(_QWORD *)&v243[40] = 1065353216LL;
-      v42 = *(__m128 *)&v243[16];
+      *(_QWORD *)&v242[40] = 1065353216LL;
+      v42 = *(__m128 *)&v242[16];
       v42.m128_f32[0] = v35;
       v43 = _mm_shuffle_ps(v41, v41, 225);
       v44 = _mm_shuffle_ps(v42, v42, 225);
       v43.m128_f32[0] = v37;
       v44.m128_f32[0] = v36;
-      *(__m128 *)&v243[16] = _mm_shuffle_ps(v44, v44, 225);
-      v260 = 10248;
-      v257 = *(_OWORD *)&v243[16];
-      v45 = *(__m128 *)v244;
-      *(__m128 *)v243 = _mm_shuffle_ps(v43, v43, 225);
+      *(__m128 *)&v242[16] = _mm_shuffle_ps(v44, v44, 225);
+      v259 = 10248;
+      v256 = *(_OWORD *)&v242[16];
+      v45 = *(__m128 *)v243;
+      *(__m128 *)v242 = _mm_shuffle_ps(v43, v43, 225);
       v45.m128_f32[0] = v38;
       v46 = _mm_shuffle_ps(v45, v45, 225);
-      v256 = *(_OWORD *)v243;
+      v255 = *(_OWORD *)v242;
       v46.m128_f32[0] = v39;
-      *(__m128 *)v244 = _mm_shuffle_ps(v46, v46, 225);
-      v259 = *(_OWORD *)v244;
-      v258 = *(_OWORD *)&v243[32];
-      CMILMatrix::Multiply((__m128 *)&v256, (__m128 *)&v247);
-      v251 = v260;
+      *(__m128 *)v243 = _mm_shuffle_ps(v46, v46, 225);
+      v258 = *(_OWORD *)v243;
+      v257 = *(_OWORD *)&v242[32];
+      CMILMatrix::Multiply((__m128 *)&v255, (__m128 *)&v246);
+      v250 = v259;
+      v246 = v255;
       v247 = v256;
       v248 = v257;
-      v249 = v258;
       v47 = *((_OWORD *)this + 2);
-      v250 = v259;
-      v239 = v47;
-      if ( CMILMatrix::Is2DAffineOrNaN((CMILMatrix *)&v247) )
+      v249 = v258;
+      v238 = v47;
+      if ( CMILMatrix::Is2DAffineOrNaN((CMILMatrix *)&v246) )
       {
-        LODWORD(v238) = sqrtf_0(
+        LODWORD(v237) = sqrtf_0(
+                          (float)(*(float *)&v246 * *(float *)&v246)
+                        + (float)(*((float *)&v246 + 1) * *((float *)&v246 + 1)));
+        HIDWORD(v237) = sqrtf_0(
                           (float)(*(float *)&v247 * *(float *)&v247)
                         + (float)(*((float *)&v247 + 1) * *((float *)&v247 + 1)));
-        HIDWORD(v238) = sqrtf_0(
-                          (float)(*(float *)&v248 * *(float *)&v248)
-                        + (float)(*((float *)&v248 + 1) * *((float *)&v248 + 1)));
       }
       else
       {
-        *(_QWORD *)v243 = v247;
-        *(_DWORD *)&v243[8] = HIDWORD(v247);
-        *(_QWORD *)&v243[12] = v248;
-        *(_QWORD *)&v243[24] = v250;
-        *(_DWORD *)&v243[20] = HIDWORD(v248);
-        *(_DWORD *)&v243[32] = HIDWORD(v250);
-        Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v243, &v235, &v234, (float *)&v239);
-        v238 = __PAIR64__(LODWORD(v234), LODWORD(v235));
+        *(_QWORD *)v242 = v246;
+        *(_DWORD *)&v242[8] = HIDWORD(v246);
+        *(_QWORD *)&v242[12] = v247;
+        *(_QWORD *)&v242[24] = v249;
+        *(_DWORD *)&v242[20] = HIDWORD(v247);
+        *(_DWORD *)&v242[32] = HIDWORD(v249);
+        Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)v242, &v235, &v234, (float *)&v238);
+        v237 = __PAIR64__(LODWORD(v234), LODWORD(v235.width));
       }
-      *((_BYTE *)v237 + 146) = 1;
+      *((_BYTE *)v236 + 146) = 1;
     }
     v16 = 1LL;
   }
   v48 = *((_QWORD *)this + 14);
   v49 = *((_QWORD *)this + 15);
-  v50 = (unsigned __int64)&v270;
+  v50 = (unsigned __int64)&v269;
   v51 = *((float *)this + 10);
-  v52 = (void **)&v272;
+  v52 = (void **)&v271;
   v53 = *((float *)this + 8);
-  v54 = v266;
-  v55 = v266;
+  v54 = v265;
+  v55 = v265;
   v56 = _xmm;
-  v57 = (void **)&v267;
-  v268 = (char *)&v270;
-  v267 = &v270;
-  v269 = (void **)&v272;
-  v263 = v266;
-  v264 = v266;
-  v265 = (void **)&v267;
+  v57 = (void **)&v266;
+  v267 = (char *)&v269;
+  v266 = &v269;
+  v268 = (void **)&v271;
+  v262 = v265;
+  v263 = v265;
+  v264 = (void **)&v266;
   v58 = fmaxf(v53, *(float *)v48);
   v59 = fminf(v51, *(float *)(((v49 - v48) & 0xFFFFFFFFFFFFFFF0uLL) + v48 - 16));
-  *(_QWORD *)&v239 = v49;
+  *(_QWORD *)&v238 = v49;
   if ( (float)(v59 - v58) <= 0.00000011920929 )
   {
 LABEL_55:
@@ -570,7 +569,7 @@ LABEL_55:
     if ( v78 )
     {
       v55 -= 4 * v78;
-      v264 = v55;
+      v263 = v55;
     }
     v79 = (float *)*((_QWORD *)this + 37);
     v80 = fmaxf(v77, *v79);
@@ -599,32 +598,32 @@ LABEL_55:
       {
         v220 = v218;
       }
-      *(_QWORD *)&v261.left = operator new[](v220);
-      v222 = *(char **)&v261.left;
-      *(_QWORD *)&v261.right = v50;
-      v262 = 0LL;
-      *(struct D2D_RECT_F *)v243 = v261;
-      *(_QWORD *)&v243[16] = 0LL;
+      *(_QWORD *)&v260.left = operator new[](v220);
+      v222 = *(char **)&v260.left;
+      *(_QWORD *)&v260.right = v50;
+      v261 = 0LL;
+      *(struct D2D_RECT_F *)v242 = v260;
+      *(_QWORD *)&v242[16] = 0LL;
       std::move<std::move_iterator<enum IRenderTarget::Type *>,stdext::checked_array_iterator<enum IRenderTarget::Type *>>(
-        (__int64)&v261,
-        v263,
-        (__int64)v264,
-        v243,
+        (__int64)&v260,
+        v262,
+        (__int64)v263,
+        v242,
         v232);
-      v223 = v263;
-      v122 = v263 == v266;
-      *(_QWORD *)&v239 = 0LL;
-      v263 = v222;
+      v223 = v262;
+      v122 = v262 == v265;
+      *(_QWORD *)&v238 = 0LL;
+      v262 = v222;
       if ( v122 )
       {
         v223 = 0LL;
       }
       operator delete(v223);
-      v264 = &v263[4 * v50];
-      v265 = (void **)&v263[4 * v219];
-      std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v239);
-      v55 = v264;
-      v54 = v263;
+      v263 = &v262[4 * v50];
+      v264 = (void **)&v262[4 * v219];
+      std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v238);
+      v55 = v263;
+      v54 = v262;
     }
     v81 = (v55 - v54) >> 2;
     v82 = v81 - v50;
@@ -656,38 +655,38 @@ LABEL_55:
           *v83 = v86;
         }
         while ( v55 != v87 );
-        v55 = v264;
+        v55 = v263;
       }
       if ( v82 > 1 )
       {
-        *(_QWORD *)&v239 = v54;
-        *((_QWORD *)&v239 + 1) = v81;
-        v240 = 0LL;
-        stdext::checked_array_iterator<float *>::operator+=(&v239, v81);
-        *(_OWORD *)v243 = v239;
-        *(_QWORD *)&v243[16] = v240;
+        *(_QWORD *)&v238 = v54;
+        *((_QWORD *)&v238 + 1) = v81;
+        v239 = 0LL;
+        stdext::checked_array_iterator<float *>::operator+=(&v238, v81);
+        *(_OWORD *)v242 = v238;
+        *(_QWORD *)&v242[16] = v239;
         v196 = 4 * v81 - 4 * v50 - 4;
         v197 = std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(
-                 v243,
+                 v242,
                  -(v196 >> 2));
         memmove_0((void *)(v197 - v196), &v54[4 * v50], v196);
-        v55 = v264;
+        v55 = v263;
       }
-      v264 = v55 + 4;
+      v263 = v55 + 4;
       LOBYTE(v86) = 0;
       *(float *)&v54[4 * v50] = v80;
       v88 = *((_QWORD *)this + 38);
       v48 = *((_QWORD *)this + 37);
-      v89 = v264;
-      v50 = (unsigned __int64)v263;
-      v245 = v88;
+      v89 = v263;
+      v50 = (unsigned __int64)v262;
+      v244 = v88;
       goto LABEL_66;
     }
     goto LABEL_38;
   }
-  v270 = v58;
-  v60 = v271;
-  v268 = v271;
+  v269 = v58;
+  v60 = v270;
+  v267 = v270;
   v61 = v59 - 0.00000011920929;
   v62 = 0;
   while ( 1 )
@@ -717,32 +716,32 @@ LABEL_47:
         {
           v213 = v212;
         }
-        *(_QWORD *)&v261.left = operator new[](v213);
+        *(_QWORD *)&v260.left = operator new[](v213);
         v6 = 0LL;
-        *(_QWORD *)&v261.right = v70;
-        v215 = *(float **)&v261.left;
-        v262 = 0LL;
-        *(struct D2D_RECT_F *)v243 = v261;
-        *(_QWORD *)&v243[16] = 0LL;
+        *(_QWORD *)&v260.right = v70;
+        v215 = *(float **)&v260.left;
+        v261 = 0LL;
+        *(struct D2D_RECT_F *)v242 = v260;
+        *(_QWORD *)&v242[16] = 0LL;
         std::move<std::move_iterator<enum IRenderTarget::Type *>,stdext::checked_array_iterator<enum IRenderTarget::Type *>>(
-          (__int64)&v261,
-          v267,
-          (__int64)v268,
-          v243,
+          (__int64)&v260,
+          v266,
+          (__int64)v267,
+          v242,
           v232);
-        v216 = v267;
-        v122 = v267 == &v270;
-        v267 = v215;
+        v216 = v266;
+        v122 = v266 == &v269;
+        v266 = v215;
         if ( v122 )
         {
           v216 = 0LL;
         }
         operator delete(v216);
-        v50 = (unsigned __int64)v267;
+        v50 = (unsigned __int64)v266;
         v16 = 1LL;
-        v60 = (char *)&v267[v70];
-        v268 = v60;
-        v269 = (void **)&v267[v48];
+        v60 = (char *)&v266[v70];
+        v267 = v60;
+        v268 = (void **)&v266[v48];
       }
       v71 = (__int64)&v60[-v50] >> 2;
       v72 = v71 - v70;
@@ -773,7 +772,7 @@ LABEL_47:
           *v73 = *(_DWORD *)v60;
         }
         while ( v60 != v75 );
-        v60 = v268;
+        v60 = v267;
       }
       if ( v72 > 1 )
       {
@@ -781,22 +780,22 @@ LABEL_47:
         {
           goto LABEL_38;
         }
-        *(_QWORD *)&v261.right = v71;
-        v262 = v71;
-        *(_QWORD *)&v261.left = v50;
+        *(_QWORD *)&v260.right = v71;
+        v261 = v71;
+        *(_QWORD *)&v260.left = v50;
         v48 = 4 * v71 - 4 * v70 - 4;
         v195 = std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(
-                 &v261,
+                 &v260,
                  -(v48 >> 2));
         memmove_0((void *)(v195 - v48), (const void *)(v50 + 4 * v70), v48);
-        v60 = v268;
+        v60 = v267;
       }
-      v268 = v60 + 4;
+      v267 = v60 + 4;
       *(float *)(v50 + 4 * v70) = v59;
-      v50 = (unsigned __int64)v267;
-      v57 = v265;
-      v55 = v264;
-      v54 = v263;
+      v50 = (unsigned __int64)v266;
+      v57 = v264;
+      v55 = v263;
+      v54 = v262;
       goto LABEL_55;
     }
     v63 = *(float *)v48;
@@ -817,15 +816,15 @@ LABEL_44:
     if ( !v62 && *(float *)(v48 + 4) != *(float *)(v48 + 8) && (unsigned __int64)((__int64)&v60[-v50] >> 2) > 1 )
     {
       detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::push_back(
-        (detail::liberal_expansion_policy *)&v267,
+        (detail::liberal_expansion_policy *)&v266,
         (unsigned int *)v48);
-      v52 = v269;
+      v52 = v268;
       v62 = 1;
-      v60 = v268;
-      v50 = (unsigned __int64)v267;
+      v60 = v267;
+      v50 = (unsigned __int64)v266;
     }
 LABEL_46:
-    v49 = v239;
+    v49 = v238;
     v16 = 1LL;
     v48 += 16LL;
   }
@@ -863,7 +862,7 @@ LABEL_37:
         *v66 = *(_DWORD *)v60;
       }
       while ( v60 != v69 );
-      v60 = v268;
+      v60 = v267;
     }
     if ( v65 > 1 )
     {
@@ -871,22 +870,22 @@ LABEL_37:
       {
         goto LABEL_38;
       }
-      *(_QWORD *)&v261.right = v64;
-      v262 = v64;
-      *(_QWORD *)&v261.left = v50;
+      *(_QWORD *)&v260.right = v64;
+      v261 = v64;
+      *(_QWORD *)&v260.left = v50;
       v191 = 4 * v64 - 4 * v6 - 4;
       v192 = std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(
-               &v261,
+               &v260,
                -(v191 >> 2));
       memmove_0((void *)(v192 - v191), (const void *)(v50 + 4 * v6), v191);
-      v60 = v268;
+      v60 = v267;
     }
-    v268 = v60 + 4;
+    v267 = v60 + 4;
     v62 = 0;
     *(_DWORD *)(v50 + 4 * v6) = *(_DWORD *)v48;
-    v52 = v269;
-    v60 = v268;
-    v50 = (unsigned __int64)v267;
+    v52 = v268;
+    v60 = v267;
+    v50 = (unsigned __int64)v266;
     goto LABEL_44;
   }
   if ( v6 + 1 >= (unsigned __int64)v6 )
@@ -900,31 +899,31 @@ LABEL_37:
     {
       v208 = v207;
     }
-    *(_QWORD *)&v261.left = operator new[](v208);
-    *(_QWORD *)&v261.right = v6;
-    v209 = *(float **)&v261.left;
-    v262 = 0LL;
-    *(struct D2D_RECT_F *)v243 = v261;
-    *(_QWORD *)&v243[16] = 0LL;
+    *(_QWORD *)&v260.left = operator new[](v208);
+    *(_QWORD *)&v260.right = v6;
+    v209 = *(float **)&v260.left;
+    v261 = 0LL;
+    *(struct D2D_RECT_F *)v242 = v260;
+    *(_QWORD *)&v242[16] = 0LL;
     std::move<std::move_iterator<enum IRenderTarget::Type *>,stdext::checked_array_iterator<enum IRenderTarget::Type *>>(
-      (__int64)&v261,
-      v267,
-      (__int64)v268,
-      v243,
+      (__int64)&v260,
+      v266,
+      (__int64)v267,
+      v242,
       v232);
-    v210 = v267;
-    v122 = v267 == &v270;
-    v267 = v209;
+    v210 = v266;
+    v122 = v266 == &v269;
+    v266 = v209;
     if ( v122 )
     {
       v210 = 0LL;
     }
     operator delete(v210);
-    v50 = (unsigned __int64)v267;
+    v50 = (unsigned __int64)v266;
     v16 = 1LL;
-    v60 = (char *)&v267[v6];
-    v268 = v60;
-    v269 = (void **)&v267[v206];
+    v60 = (char *)&v266[v6];
+    v267 = v60;
+    v268 = (void **)&v266[v206];
     goto LABEL_37;
   }
   while ( 1 )
@@ -943,32 +942,32 @@ LABEL_216:
              (__int64)((__int64)v91 - v50) >> 2,
              v6 + 1);
     v225 = v224;
-    *(_QWORD *)&v261.left = operator new[](saturated_mul(v224, 4uLL));
-    *(_QWORD *)&v261.right = v6;
-    v226 = *(char **)&v261.left;
-    v262 = 0LL;
-    *(struct D2D_RECT_F *)v243 = v261;
-    *(_QWORD *)&v243[16] = 0LL;
+    *(_QWORD *)&v260.left = operator new[](saturated_mul(v224, 4uLL));
+    *(_QWORD *)&v260.right = v6;
+    v226 = *(char **)&v260.left;
+    v261 = 0LL;
+    *(struct D2D_RECT_F *)v242 = v260;
+    *(_QWORD *)&v242[16] = 0LL;
     std::move<std::move_iterator<enum IRenderTarget::Type *>,stdext::checked_array_iterator<enum IRenderTarget::Type *>>(
-      (__int64)&v261,
-      v263,
-      (__int64)v264,
-      v243,
+      (__int64)&v260,
+      v262,
+      (__int64)v263,
+      v242,
       v232);
-    v227 = v263;
-    v122 = v263 == v266;
-    *(_QWORD *)&v239 = 0LL;
-    v263 = v226;
+    v227 = v262;
+    v122 = v262 == v265;
+    *(_QWORD *)&v238 = 0LL;
+    v262 = v226;
     if ( v122 )
     {
       v227 = 0LL;
     }
     operator delete(v227);
-    v264 = &v263[4 * v6];
-    v265 = (void **)&v263[4 * v225];
-    std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v239);
-    v89 = v264;
-    v50 = (unsigned __int64)v263;
+    v263 = &v262[4 * v6];
+    v264 = (void **)&v262[4 * v225];
+    std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v238);
+    v89 = v263;
+    v50 = (unsigned __int64)v262;
 LABEL_72:
     v92 = (__int64)&v89[-v50] >> 2;
     v93 = v92 - v6;
@@ -1002,42 +1001,42 @@ LABEL_72:
         *v94 = v86;
       }
       while ( v89 != v97 );
-      v89 = v264;
+      v89 = v263;
     }
     if ( v93 > 1 )
     {
-      *(_QWORD *)&v239 = v50;
-      v240 = 0LL;
-      *((_QWORD *)&v239 + 1) = v92;
-      stdext::checked_array_iterator<float *>::operator+=(&v239, v92);
-      *(_OWORD *)v243 = v239;
-      *(_QWORD *)&v243[16] = v240;
+      *(_QWORD *)&v238 = v50;
+      v239 = 0LL;
+      *((_QWORD *)&v238 + 1) = v92;
+      stdext::checked_array_iterator<float *>::operator+=(&v238, v92);
+      *(_OWORD *)v242 = v238;
+      *(_QWORD *)&v242[16] = v239;
       v193 = 4 * v92 - 4 * v6 - 4;
       v194 = std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(
-               v243,
+               v242,
                -(v193 >> 2));
       memmove_0((void *)(v194 - v193), (const void *)(v50 + 4 * v6), v193);
-      v89 = v264;
+      v89 = v263;
     }
-    v264 = v89 + 4;
+    v263 = v89 + 4;
     LOBYTE(v86) = 0;
     *(_DWORD *)(v50 + 4 * v6) = *(_DWORD *)v48;
-    v89 = v264;
-    v50 = (unsigned __int64)v263;
+    v89 = v263;
+    v50 = (unsigned __int64)v262;
     while ( 1 )
     {
       if ( !(_BYTE)v86 && *(float *)(v48 + 4) != *(float *)(v48 + 8) && (unsigned __int64)((__int64)&v89[-v50] >> 2) > 1 )
       {
         detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::push_back(
-          (detail::liberal_expansion_policy *)&v263,
+          (detail::liberal_expansion_policy *)&v262,
           (unsigned int *)v48);
-        v89 = v264;
+        v89 = v263;
         LOBYTE(v86) = 1;
-        v50 = (unsigned __int64)v263;
+        v50 = (unsigned __int64)v262;
       }
       do
       {
-        v88 = v245;
+        v88 = v244;
         v48 += 16LL;
 LABEL_66:
         if ( v48 == v88 )
@@ -1054,9 +1053,9 @@ LABEL_66:
       v6 = (__int64)&v89[-v50];
       if ( v89 == (char *)v50 || COERCE_FLOAT(COERCE_UNSIGNED_INT(v90 - *((float *)v89 - 1)) & _xmm) > 0.00000011920929 )
       {
-        v91 = v265;
+        v91 = v264;
         v6 >>= 2;
-        if ( ((char *)v265 - v89) >> 2 )
+        if ( ((char *)v264 - v89) >> 2 )
         {
           goto LABEL_72;
         }
@@ -1065,7 +1064,7 @@ LABEL_66:
     }
 LABEL_82:
     v98 = (__int64)&v89[-v50] >> 2;
-    if ( ((char *)v265 - v89) >> 2 )
+    if ( ((char *)v264 - v89) >> 2 )
     {
       break;
     }
@@ -1073,35 +1072,35 @@ LABEL_82:
     {
       v228 = detail::liberal_expansion_policy::expand(
                (detail::liberal_expansion_policy *)v86,
-               (__int64)((__int64)v265 - v50) >> 2,
+               (__int64)((__int64)v264 - v50) >> 2,
                v98 + 1);
       v229 = v228;
-      *(_QWORD *)&v261.left = operator new[](saturated_mul(v228, 4uLL));
-      *(_QWORD *)&v261.right = v98;
-      v230 = *(char **)&v261.left;
-      v262 = 0LL;
-      *(struct D2D_RECT_F *)v243 = v261;
-      *(_QWORD *)&v243[16] = 0LL;
+      *(_QWORD *)&v260.left = operator new[](saturated_mul(v228, 4uLL));
+      *(_QWORD *)&v260.right = v98;
+      v230 = *(char **)&v260.left;
+      v261 = 0LL;
+      *(struct D2D_RECT_F *)v242 = v260;
+      *(_QWORD *)&v242[16] = 0LL;
       std::move<std::move_iterator<enum IRenderTarget::Type *>,stdext::checked_array_iterator<enum IRenderTarget::Type *>>(
-        (__int64)&v261,
-        v263,
-        (__int64)v264,
-        v243,
+        (__int64)&v260,
+        v262,
+        (__int64)v263,
+        v242,
         v232);
-      v231 = v263;
-      v122 = v263 == v266;
-      *(_QWORD *)&v239 = 0LL;
-      v263 = v230;
+      v231 = v262;
+      v122 = v262 == v265;
+      *(_QWORD *)&v238 = 0LL;
+      v262 = v230;
       if ( v122 )
       {
         v231 = 0LL;
       }
       operator delete(v231);
-      v264 = &v263[4 * v98];
-      v265 = (void **)&v263[4 * v229];
-      std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v239);
-      v89 = v264;
-      v50 = (unsigned __int64)v263;
+      v263 = &v262[4 * v98];
+      v264 = (void **)&v262[4 * v229];
+      std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v238);
+      v89 = v263;
+      v50 = (unsigned __int64)v262;
       break;
     }
   }
@@ -1136,43 +1135,43 @@ LABEL_38:
       *v101 = *(_DWORD *)v89;
     }
     while ( v89 != v104 );
-    v89 = v264;
+    v89 = v263;
   }
   if ( v100 > 1 )
   {
-    *(_QWORD *)&v239 = v50;
-    *((_QWORD *)&v239 + 1) = v99;
-    v240 = 0LL;
-    stdext::checked_array_iterator<float *>::operator+=(&v239, v99);
-    *(_OWORD *)v243 = v239;
-    *(_QWORD *)&v243[16] = v240;
+    *(_QWORD *)&v238 = v50;
+    *((_QWORD *)&v238 + 1) = v99;
+    v239 = 0LL;
+    stdext::checked_array_iterator<float *>::operator+=(&v238, v99);
+    *(_OWORD *)v242 = v238;
+    *(_QWORD *)&v242[16] = v239;
     v198 = 4 * v99 - 4 * v98 - 4;
     v199 = std::_Get_unwrapped_n<stdext::checked_array_iterator<enum IRenderTarget::Type *> &,__int64>(
-             v243,
+             v242,
              -(v198 >> 2));
     memmove_0((void *)(v199 - v198), (const void *)(v50 + 4 * v98), v198);
-    v89 = v264;
+    v89 = v263;
   }
-  v264 = v89 + 4;
+  v263 = v89 + 4;
   *(float *)(v50 + 4 * v98) = v4;
-  v50 = (unsigned __int64)v267;
-  v55 = v264;
-  v54 = v263;
+  v50 = (unsigned __int64)v266;
+  v55 = v263;
+  v54 = v262;
 LABEL_90:
-  v276 = (float *)v279;
+  v275 = (float *)v278;
   v105 = (CNineGridDrawListBrush *)((char *)this + 112);
   v106 = (v55 - v54) >> 2;
-  v277 = v279;
-  v278 = &v280;
-  v272 = (float *)v275;
-  v273 = v275;
-  v274 = (void **)&v276;
+  v276 = v278;
+  v277 = &v279;
+  v271 = (float *)v274;
+  v272 = v274;
+  v273 = (void **)&v275;
   if ( v106 == -1
     || !v54 && v106
-    || (v254.m128i_i64[0] = v106, (v254.m128i_i64[1] = (__int64)v54) == 0) && v106
-    || (v107 = (__int64)&v268[-v50] >> 2, v107 == -1)
+    || (v253.m128i_i64[0] = v106, (v253.m128i_i64[1] = (__int64)v54) == 0) && v106
+    || (v107 = (__int64)&v267[-v50] >> 2, v107 == -1)
     || !v50 && v107
-    || (v255[0] = (__int64)&v268[-v50] >> 2, (v255[1] = v50) == 0LL) && v107 )
+    || (v254[0] = (__int64)&v267[-v50] >> 2, (v254[1] = v50) == 0LL) && v107 )
   {
     `gsl::details::get_terminate_handler'::`2'::handler(v105);
     __debugbreak();
@@ -1180,52 +1179,52 @@ LABEL_90:
   CoordMap::ComputeTexPositions<detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>,detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>>(
     v105,
     v106,
-    (unsigned int *)v255,
-    &v254,
-    (detail::liberal_expansion_policy *)&v276,
-    (detail::liberal_expansion_policy *)&v272,
+    (unsigned int *)v254,
+    &v253,
+    (detail::liberal_expansion_policy *)&v275,
+    (detail::liberal_expansion_policy *)&v271,
     0.00000011920929);
   v108 = _xmm;
   v109 = 1;
   v110 = FLOAT_0_5;
   v111 = 1;
-  v112 = (__int64)v268;
-  v113 = v267;
-  v114 = (__int64)v264;
-  v115 = (float *)v263;
-  v116 = v276;
-  v117 = v272;
+  v112 = (__int64)v267;
+  v113 = v266;
+  v114 = (__int64)v263;
+  v115 = (float *)v262;
+  v116 = v275;
+  v117 = v271;
   v118 = FLOAT_0_0000011920929;
   while ( 1 )
   {
     if ( v111 >= (unsigned __int64)((v114 - (__int64)v115) >> 2) )
     {
-      v185 = (v273 - (_BYTE *)v117) >> 2;
+      v185 = (v272 - (_BYTE *)v117) >> 2;
       if ( v185 )
       {
-        v273 -= 4 * v185;
+        v272 -= 4 * v185;
       }
-      detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v272);
-      v186 = (v277 - (_BYTE *)v276) >> 2;
+      detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v271);
+      v186 = (v276 - (_BYTE *)v275) >> 2;
       if ( v186 )
       {
-        v277 -= 4 * v186;
+        v276 -= 4 * v186;
       }
-      detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v276);
-      v187 = (v264 - v263) >> 2;
+      detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v275);
+      v187 = (v263 - v262) >> 2;
       if ( v187 )
       {
-        v264 -= 4 * v187;
+        v263 -= 4 * v187;
       }
-      detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v263);
-      v188 = (v268 - (char *)v267) >> 2;
+      detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v262);
+      v188 = (v267 - (char *)v266) >> 2;
       if ( v188 )
       {
-        v268 -= 4 * v188;
+        v267 -= 4 * v188;
       }
-      detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v267);
-      v189 = v237;
-      if ( v237 )
+      detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v266);
+      v189 = v236;
+      if ( v236 )
       {
         goto LABEL_182;
       }
@@ -1254,21 +1253,21 @@ LABEL_153:
     }
     v122 = *((_BYTE *)this + 569) == 0;
     v123 = v115[v111 - 1];
-    v117 = v272;
+    v117 = v271;
     v124 = v115[v111];
     v125 = v116[v120];
     v126 = LODWORD(v116[v109]);
-    v127 = v272[v111 - 1];
-    v128 = v272[v111];
-    v113 = v267;
-    v242.top = v127;
-    v242.bottom = v128;
-    v252.left = v121;
-    v252.top = v123;
-    v252.right = v119;
-    v252.bottom = v124;
-    v242.left = v125;
-    LODWORD(v242.right) = v126;
+    v127 = v271[v111 - 1];
+    v128 = v271[v111];
+    v113 = v266;
+    v241.top = v127;
+    v241.bottom = v128;
+    v251.left = v121;
+    v251.top = v123;
+    v251.right = v119;
+    v251.bottom = v124;
+    v241.left = v125;
+    LODWORD(v241.right) = v126;
     if ( !v122
       && (float)(*((float *)this + 138) - v121) <= v118
       && (float)(*((float *)this + 139) - v123) <= v118
@@ -1294,7 +1293,7 @@ LABEL_153:
       v130 = 0;
     }
     v131 = v129 | v130;
-    if ( v109 == ((v112 - (__int64)v267) >> 2) - 1 )
+    if ( v109 == ((v112 - (__int64)v266) >> 2) - 1 )
     {
       v132 = *((_DWORD *)this + 12) & 0x300;
     }
@@ -1338,58 +1337,58 @@ LABEL_153:
         }
       }
     }
-    v136 = v237;
-    if ( !v237 )
+    v136 = v236;
+    if ( !v236 )
     {
       if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(v125 - *(float *)&v126) & v56) <= 0.0009765625 )
       {
         v170 = (float)(*(float *)&v126 + v125) * v110;
-        v242.left = v170 - 0.00048828125;
-        v242.right = v170 + 0.00048828125;
+        v241.left = v170 - 0.00048828125;
+        v241.right = v170 + 0.00048828125;
       }
       if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(v127 - v128) & v56) <= 0.0009765625 )
       {
         v171 = (float)(v127 + v128) * v110;
-        v242.top = v171 - 0.00048828125;
-        v242.bottom = v171 + 0.00048828125;
+        v241.top = v171 - 0.00048828125;
+        v241.bottom = v171 + 0.00048828125;
       }
-      v262 = 0LL;
       v261 = 0LL;
-      D2DMatrixHelper::ComputeRectangleTransform((D2DMatrixHelper *)&v242, &v252, &v261, v135);
+      v260 = 0LL;
+      D2DMatrixHelper::ComputeRectangleTransform((D2DMatrixHelper *)&v241, &v251, &v260, v135);
       v172 = *((_QWORD *)this + 9);
-      v173 = v242;
+      v173 = v241;
       *(_BYTE *)(v172 + 52) = 1;
       *(struct D2D_RECT_F *)(v172 + 32) = v173;
       *(_DWORD *)(v172 + 48) = v174;
       D2D1::Matrix3x2F::SetProduct(
-        (D2D1::Matrix3x2F *)v243,
-        (const struct D2D1::Matrix3x2F *)&v261,
+        (D2D1::Matrix3x2F *)v242,
+        (const struct D2D1::Matrix3x2F *)&v260,
         (CNineGridDrawListBrush *)((char *)this + 8));
       v176 = *((_QWORD *)this + 9);
-      *(_QWORD *)&v173.left = *(_QWORD *)&v243[16];
-      *(_OWORD *)(v176 + 8) = *(_OWORD *)v243;
+      *(_QWORD *)&v173.left = *(_QWORD *)&v242[16];
+      *(_OWORD *)(v176 + 8) = *(_OWORD *)v242;
       *(_QWORD *)(v176 + 24) = *(_QWORD *)&v173.left;
       if ( *((_BYTE *)this + 64) )
       {
-        v262 = 0LL;
         v261 = 0LL;
-        D2DMatrixHelper::ComputeRectangleTransform((D2DMatrixHelper *)&v252, &v242, &v261, v175);
+        v260 = 0LL;
+        D2DMatrixHelper::ComputeRectangleTransform((D2DMatrixHelper *)&v251, &v241, &v260, v175);
         v204 = D2DVectorHelper::Transform(
                  (CNineGridDrawListBrush *)((char *)this + 56),
-                 (const struct D2D_VECTOR_2F *)&v261,
+                 (const struct D2D_VECTOR_2F *)&v260,
                  v203);
         v205 = *((_QWORD *)this + 9);
         *(_BYTE *)(v205 + 64) = 1;
         *(struct D2D_VECTOR_2F *)(v205 + 56) = v204;
       }
       v177 = (const struct CDrawListBrush *)*((_QWORD *)this + 9);
-      if ( (char *)v253 == (char *)lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::_lambda_invoker_cdecl_ )
+      if ( (char *)v252 == (char *)lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::_lambda_invoker_cdecl_ )
       {
-        v178 = lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::_lambda_invoker_cdecl_(v177, (unsigned int *)v246);
+        v178 = lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::_lambda_invoker_cdecl_(v177, (unsigned int *)v245);
       }
       else
       {
-        v178 = ((__int64 (__fastcall *)(const struct CDrawListBrush *, void *))v253)(v177, v246);
+        v178 = ((__int64 (__fastcall *)(const struct CDrawListBrush *, void *))v252)(v177, v245);
       }
       v9 = v178;
       if ( v178 < 0 )
@@ -1398,12 +1397,12 @@ LABEL_153:
         goto LABEL_193;
       }
 LABEL_127:
-      v112 = (__int64)v268;
-      v113 = v267;
-      v114 = (__int64)v264;
-      v115 = (float *)v263;
-      v116 = v276;
-      v117 = v272;
+      v112 = (__int64)v267;
+      v113 = v266;
+      v114 = (__int64)v263;
+      v115 = (float *)v262;
+      v116 = v275;
+      v117 = v271;
 LABEL_128:
       v118 = FLOAT_0_0000011920929;
       ++v109;
@@ -1416,15 +1415,15 @@ LABEL_128:
   {
     if ( (float)(*(float *)&v126 - v125) > v110 )
     {
-      v242.left = v125;
-      LODWORD(v242.right) = v126;
+      v241.left = v125;
+      LODWORD(v241.right) = v126;
       if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(
-                          (float)((float)((float)(v119 - v121) / (float)(*(float *)&v126 - v125)) * *(float *)&v238)
+                          (float)((float)((float)(v119 - v121) / (float)(*(float *)&v126 - v125)) * *(float *)&v237)
                         - v15) & v56) >= 0.000081380211 )
       {
         v179 = v125 <= v137[8];
-        v242.left = v125;
-        LODWORD(v242.right) = v126;
+        v241.left = v125;
+        LODWORD(v241.right) = v126;
         if ( v179 )
         {
           v182 = *(float *)&v11;
@@ -1447,14 +1446,14 @@ LABEL_128:
     }
     if ( (float)(v128 - v127) > v110 )
     {
-      v242.top = v127;
-      v242.bottom = v128;
+      v241.top = v127;
+      v241.bottom = v128;
       if ( COERCE_FLOAT(COERCE_UNSIGNED_INT((float)((float)((float)(v124 - v123) / (float)(v128 - v127))
-                                                  * *((float *)&v238 + 1)) - v15) & v56) >= 0.000081380211 )
+                                                  * *((float *)&v237 + 1)) - v15) & v56) >= 0.000081380211 )
       {
         v179 = v127 <= v137[9];
-        v242.top = v127;
-        v242.bottom = v128;
+        v241.top = v127;
+        v241.bottom = v128;
         if ( v179 )
         {
           v180 = *(float *)&v11;
@@ -1476,24 +1475,24 @@ LABEL_128:
       }
     }
   }
-  LODWORD(v235) = v11;
+  LODWORD(v235.width) = v11;
   v138 = (__m128)v11;
-  v241 = *(float *)&v11;
+  v240 = *(float *)&v11;
   v139 = *(float *)&v11;
-  v236 = v11;
+  LODWORD(v235.height) = v11;
   LODWORD(v234) = v11;
-  LODWORD(v239) = v11;
-  LODWORD(v245) = v11;
+  LODWORD(v238) = v11;
+  LODWORD(v244) = v11;
   if ( v121 == v125 && v123 == v127 && v119 == *(float *)&v126 && v124 == v128 )
   {
     v139 = *(float *)&v11;
-    LODWORD(v235) = (_DWORD)`CVisual::SetOpacityInternal'::`2'::sc_defaultValue;
+    LODWORD(v235.width) = (_DWORD)`CVisual::SetOpacityInternal'::`2'::sc_defaultValue;
     v138 = (__m128)(unsigned int)`CVisual::SetOpacityInternal'::`2'::sc_defaultValue;
     LODWORD(v234) = (_DWORD)`CVisual::SetOpacityInternal'::`2'::sc_defaultValue;
-    v241 = *(float *)&v11;
-    v236 = v11;
-    LODWORD(v239) = v11;
-    LODWORD(v245) = v11;
+    v240 = *(float *)&v11;
+    LODWORD(v235.height) = v11;
+    LODWORD(v238) = v11;
+    LODWORD(v244) = v11;
   }
   else
   {
@@ -1506,14 +1505,14 @@ LABEL_128:
       v138 = (__m128)v126;
       v138.m128_f32[0] = *(float *)&v126 + *(float *)&v11;
       v139 = (float)(v143 * *(float *)&v11) + *(float *)&v11;
-      *(float *)&v236 = (float)(*(float *)&v126 * *(float *)&v11) + *(float *)&v11;
-      v235 = *(float *)&v126 + *(float *)&v11;
-      v241 = v139;
+      v235.height = (float)(*(float *)&v126 * *(float *)&v11) + *(float *)&v11;
+      v235.width = *(float *)&v126 + *(float *)&v11;
+      v240 = v139;
       v234 = v143 + *(float *)&v11;
-      *(float *)&v245 = (float)((float)(COERCE_FLOAT(LODWORD(v123) ^ v108) * v143)
+      *(float *)&v244 = (float)((float)(COERCE_FLOAT(LODWORD(v123) ^ v108) * v143)
                               + (float)(COERCE_FLOAT(LODWORD(v121) ^ v108) * *(float *)&v11))
                       + v127;
-      *(float *)&v239 = (float)((float)(COERCE_FLOAT(LODWORD(v121) ^ v108) * *(float *)&v126)
+      *(float *)&v238 = (float)((float)(COERCE_FLOAT(LODWORD(v121) ^ v108) * *(float *)&v126)
                               + (float)(COERCE_FLOAT(LODWORD(v123) ^ v108) * *(float *)&v11))
                       + v125;
     }
@@ -1531,25 +1530,25 @@ LABEL_128:
   v153 = v137[28];
   v145.m128_f32[0] = v145.m128_f32[0] + (float)(v151 * *(float *)&v11);
   v154 = _mm_shuffle_ps(v145, v145, 225);
-  v154.m128_f32[0] = (float)((float)(v138.m128_f32[0] * v146) + (float)(v241 * v148)) + (float)(v153 * *(float *)&v11);
+  v154.m128_f32[0] = (float)((float)(v138.m128_f32[0] * v146) + (float)(v240 * v148)) + (float)(v153 * *(float *)&v11);
   v155 = _mm_shuffle_ps(v154, v154, 198);
-  v235 = (float)((float)(v235 * v150) + (float)(v241 * v149)) + (float)(v152 * *(float *)&v11);
-  v155.m128_f32[0] = v235;
+  v235.width = (float)((float)(v235.width * v150) + (float)(v240 * v149)) + (float)(v152 * *(float *)&v11);
+  v155.m128_f32[0] = v235.width;
   v156 = _mm_shuffle_ps(v155, v155, 39);
-  v157 = (__m128)v236;
-  v156.m128_f32[0] = (float)((float)(*(float *)&v236 * v147) + (float)(v234 * v144)) + (float)(v151 * *(float *)&v11);
-  v157.m128_f32[0] = (float)((float)(*(float *)&v236 * v146) + (float)(v234 * v148)) + (float)(v153 * *(float *)&v11);
-  *(__m128 *)v243 = _mm_shuffle_ps(v156, v156, 57);
-  v158 = _mm_shuffle_ps(v157, v157, 225);
-  v159 = *(float *)&v245 * v144;
-  v160 = *(float *)&v239;
-  *(float *)&v161 = (float)((float)(*(float *)&v236 * v150) + (float)(v234 * v149)) + (float)(v152 * *(float *)&v11);
-  v162 = *(float *)&v239 * v146;
-  v163 = *(float *)&v245;
-  *(_OWORD *)((char *)v237 + 84) = *(_OWORD *)v243;
-  v236 = v161;
-  v158.m128_f32[0] = *(float *)&v161;
-  v164 = v252;
+  height_low = (__m128)LODWORD(v235.height);
+  v156.m128_f32[0] = (float)((float)(v235.height * v147) + (float)(v234 * v144)) + (float)(v151 * *(float *)&v11);
+  height_low.m128_f32[0] = (float)((float)(v235.height * v146) + (float)(v234 * v148)) + (float)(v153 * *(float *)&v11);
+  *(__m128 *)v242 = _mm_shuffle_ps(v156, v156, 57);
+  v158 = _mm_shuffle_ps(height_low, height_low, 225);
+  v159 = *(float *)&v244 * v144;
+  v160 = *(float *)&v238;
+  v161 = (float)((float)(v235.height * v150) + (float)(v234 * v149)) + (float)(v152 * *(float *)&v11);
+  v162 = *(float *)&v238 * v146;
+  v163 = *(float *)&v244;
+  *(_OWORD *)((char *)v236 + 84) = *(_OWORD *)v242;
+  v235.height = v161;
+  v158.m128_f32[0] = v161;
+  v164 = v251;
   v165 = _mm_shuffle_ps(v158, v158, 198);
   v165.m128_f32[0] = (float)(v159 + (float)(v160 * v147)) + v151;
   v166 = _mm_shuffle_ps(v165, v165, 39);
@@ -1557,18 +1556,18 @@ LABEL_128:
   v167 = _mm_shuffle_ps(v166, v166, 57);
   *(__m128 *)((char *)v136 + 100) = v167;
   *((float *)v136 + 29) = (float)((float)(v160 * v150) + (float)(v163 * v149)) + v152;
-  v168 = v237;
-  *(__m128 *)&v243[16] = v167;
-  *((_BYTE *)v237 + 52) = 1;
+  v168 = v236;
+  *(__m128 *)&v242[16] = v167;
+  *((_BYTE *)v236 + 52) = 1;
   *((struct D2D_RECT_F *)v168 + 2) = v164;
   *((_DWORD *)v168 + 12) = (_DWORD)v135;
-  if ( (char *)v253 == (char *)lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::_lambda_invoker_cdecl_ )
+  if ( (char *)v252 == (char *)lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::_lambda_invoker_cdecl_ )
   {
-    v169 = lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::operator()(0LL, (__int64)v237, (__int64)v246);
+    v169 = lambda_6f49ef1c5e266dfff6ad3ca7d4dec8df_::operator()(0LL, (__int64)v236, (__int64)v245);
   }
   else
   {
-    v169 = ((__int64 (__fastcall *)(CSurfaceDrawListBrush *, void *))v253)(v237, v246);
+    v169 = ((__int64 (__fastcall *)(CSurfaceDrawListBrush *, void *))v252)(v236, v245);
   }
   v9 = v169;
   if ( v169 >= 0 )
@@ -1582,12 +1581,12 @@ LABEL_128:
   }
   MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v169, 0x18Eu, 0LL);
 LABEL_193:
-  detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::~vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>((__int64)&v272);
-  detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::~vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>((__int64)&v276);
-  detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::~vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>((__int64)&v263);
-  detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::~vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>((__int64)&v267);
-  v189 = v237;
-  if ( v237 )
+  detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::~vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>((__int64)&v271);
+  detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::~vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>((__int64)&v275);
+  detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::~vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>((__int64)&v262);
+  detail::vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>::~vector_facade<float,detail::buffer_impl<float,6,1,detail::liberal_expansion_policy>>((__int64)&v266);
+  v189 = v236;
+  if ( v236 )
   {
 LABEL_182:
     CSurfaceDrawListBrush::`vector deleting destructor'(v189, 1);

@@ -47,12 +47,12 @@
 // Hidden C++ exception states: #wind=19
 __int64 __fastcall XamlAllUpViewController::HandleMoveToCommand(__int64 a1, struct IUnknown *a2, unsigned int a3)
 {
-  const void *v6; // r13
-  __int64 Instance; // rax
-  __int64 v8; // r14
+  struct IUnknown *v6; // r13
+  struct IUnknown *Instance; // rax
+  struct IUnknown *v8; // r14
   int v9; // ebx
-  __int64 v10; // r15
-  __int64 v11; // r12
+  struct IUnknown *v10; // r15
+  struct IUnknown *v11; // r12
   __int64 v12; // rcx
   struct IUnknown *v13; // rdi
   int v14; // eax
@@ -71,22 +71,22 @@ __int64 __fastcall XamlAllUpViewController::HandleMoveToCommand(__int64 a1, stru
   winrt *v27; // rax
   char IsVisibleOnDesktop; // bl
   struct winrt::impl::shared_hstring_header *v30; // [rsp+20h] [rbp-89h] BYREF
-  __int64 v31; // [rsp+28h] [rbp-81h] BYREF
+  struct IUnknown *v31; // [rsp+28h] [rbp-81h] BYREF
   volatile signed __int32 *v32; // [rsp+30h] [rbp-79h] BYREF
   volatile signed __int32 *v33; // [rsp+38h] [rbp-71h] BYREF
-  __int64 VirtualDesktopCollectionForSwitchItem; // [rsp+40h] [rbp-69h] BYREF
+  struct IUnknown *VirtualDesktopCollectionForSwitchItem; // [rsp+40h] [rbp-69h] BYREF
   struct IUnknown *v35; // [rsp+48h] [rbp-61h]
   __int64 *v36; // [rsp+50h] [rbp-59h] BYREF
   const void *v37[3]; // [rsp+58h] [rbp-51h] BYREF
   void **v38; // [rsp+70h] [rbp-39h] BYREF
   _BYTE v39[48]; // [rsp+78h] [rbp-31h] BYREF
   volatile signed __int32 *v40; // [rsp+A8h] [rbp-1h]
-  __int128 v41; // [rsp+B0h] [rbp+7h] BYREF
+  struct tagRECT v41; // [rsp+B0h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
 
   LODWORD(v30) = 0;
-  VirtualDesktopCollectionForSwitchItem = XamlAllUpViewController::GetVirtualDesktopCollectionForSwitchItem(a1);
-  v6 = (const void *)__abi_winrt_ptr_ctor(VirtualDesktopCollectionForSwitchItem);
+  VirtualDesktopCollectionForSwitchItem = (struct IUnknown *)XamlAllUpViewController::GetVirtualDesktopCollectionForSwitchItem(a1);
+  v6 = (struct IUnknown *)__abi_winrt_ptr_ctor(VirtualDesktopCollectionForSwitchItem);
   v37[2] = v6;
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(VirtualDesktopCollectionForSwitchItem);
   if ( !v6 )
@@ -98,11 +98,11 @@ __int64 __fastcall XamlAllUpViewController::HandleMoveToCommand(__int64 a1, stru
       (const char *)0x8000FFFFLL,
       (int)v30);
   }
-  VirtualDesktopCollectionForSwitchItem = __abi_winrt_ptr_ctor((__int64)v6);
+  VirtualDesktopCollectionForSwitchItem = (struct IUnknown *)__abi_winrt_ptr_ctor(v6);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(VirtualDesktopCollectionForSwitchItem);
   if ( a3 == 1504 )
   {
-    Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(*(_QWORD *)(a1 + 200));
+    Instance = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(*(_QWORD *)(a1 + 200));
     v8 = Instance;
     v31 = Instance;
     v9 = 1;
@@ -111,12 +111,12 @@ __int64 __fastcall XamlAllUpViewController::HandleMoveToCommand(__int64 a1, stru
   }
   else
   {
-    v11 = Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread((__int64)v6);
+    v11 = (struct IUnknown *)Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread((__int64)v6);
     VirtualDesktopCollectionForSwitchItem = v11;
     LODWORD(v30) = 2;
-    Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
-                 v11,
-                 a3);
+    Instance = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
+                                    (__int64)v11,
+                                    a3);
     v10 = Instance;
     v31 = Instance;
     v9 = 6;
@@ -207,7 +207,7 @@ LABEL_32:
   }
   v33 = 0LL;
   v21 = (unsigned int *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
-                          &v31,
+                          (__int64 *)&v31,
                           &v41);
   v22 = (__int64 *)winrt::to_hstring(&v30, v21);
   tip2::tip_test<tip2::details::merged_data<winrt::Windows::Internal::Shell::TaskGroups::TIP::_tip_TaskGroupMoveToVirtualDesktopTest,winrt::Windows::Internal::Shell::TaskGroups::TIP::_tip_TaskGroupMoveToVirtualDesktopTest>>::operator->(
@@ -244,7 +244,7 @@ LABEL_32:
   LODWORD(v30) = 6;
   LODWORD(v32) = 3;
   v26 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroup<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroup>::Id(
-          &v31,
+          (__int64 *)&v31,
           &v41);
   TaskGroupsTraceLoggingProvider::TaskGroupInteracted<winrt::guid,enum TaskGroupSwitcherSurface,enum TaskGroupInteractionKind>(
     v26,
@@ -270,7 +270,7 @@ LABEL_32:
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v36);
 LABEL_33:
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&VirtualDesktopCollectionForSwitchItem);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v13);
-  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v6);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&VirtualDesktopCollectionForSwitchItem);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v13);
+  return __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v6);
 }

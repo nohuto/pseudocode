@@ -96,7 +96,7 @@ LABEL_23:
   v28 = 0;
   v26[0] = 0;
   v14 = (DXGMONITOR **)v29;
-  MonitorGetUsageClass((__int64)v29, &v28, v26);
+  MonitorGetUsageClass((__int64)v29, (struct _LUID *)&v28, v26);
   if ( !v28 )
   {
     LODWORD(v11) = MonitorGetCCDMonitorID(v14, v27, v30);

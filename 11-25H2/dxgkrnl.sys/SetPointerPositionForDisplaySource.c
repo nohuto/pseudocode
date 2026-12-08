@@ -35,15 +35,15 @@ __int64 __fastcall SetPointerPositionForDisplaySource(
         int a4,
         int a5)
 {
-  struct DISPLAY_SOURCE *v5; // rsi
+  __m128i *v5; // rsi
   const struct _DXGKARG_SETPOINTERPOSITION *v7; // r12
   struct SESSION_VIEW *v8; // r13
   __int64 v10; // rdi
   _DXGKARG_SETPOINTERPOSITION v11; // xmm0
   int v12; // eax
   __int64 v13; // rbx
-  int Y; // r15d
-  int X; // ebx
+  __int32 Y; // r15d
+  __int32 X; // ebx
   __int64 v17; // rax
   const wchar_t *v18; // r9
   __int64 Height; // rcx
@@ -62,22 +62,22 @@ __int64 __fastcall SetPointerPositionForDisplaySource(
   struct _DXGKARG_SETPOINTERSHAPE *SavedCursor; // rax
   struct _DXGKARG_SETPOINTERSHAPE *v33; // r15
   __int64 pPixels; // r9
-  int v35; // r10d
+  __int32 v35; // r10d
   int v36; // r9d
-  int v37; // r11d
-  int v38; // r8d
+  __int32 v37; // r11d
+  __int32 v38; // r8d
   int v39; // ecx
-  int v40; // edx
+  __int32 v40; // edx
   signed int v41; // r12d
   signed int v42; // ebx
   bool v43; // r12
   int v44; // r8d
   int v45; // r9d
-  int v46; // eax
+  __int32 v46; // eax
   int v47; // eax
   __int64 v48; // rdx
   INT v49; // eax
-  int v50; // r13d
+  __int32 v50; // r13d
   INT v51; // r8d
   INT v52; // edx
   struct _DXGKARG_SETPOINTERSHAPE *ClippedCursor; // rax
@@ -107,12 +107,12 @@ __int64 __fastcall SetPointerPositionForDisplaySource(
   __int64 v77; // [rsp+30h] [rbp-D0h]
   __int64 v78; // [rsp+30h] [rbp-D0h]
   __int64 v79; // [rsp+38h] [rbp-C8h]
-  int v80; // [rsp+50h] [rbp-B0h]
+  __int32 v80; // [rsp+50h] [rbp-B0h]
   int v81; // [rsp+54h] [rbp-ACh]
   int CurrentOrientation; // [rsp+58h] [rbp-A8h]
   int v83; // [rsp+58h] [rbp-A8h]
   UINT v86; // [rsp+70h] [rbp-90h]
-  int v87; // [rsp+74h] [rbp-8Ch]
+  __int32 v87; // [rsp+74h] [rbp-8Ch]
   unsigned __int64 v88; // [rsp+78h] [rbp-88h]
   _BYTE v89[16]; // [rsp+80h] [rbp-80h] BYREF
   __int64 v90; // [rsp+90h] [rbp-70h] BYREF
@@ -569,9 +569,9 @@ LABEL_97:
   v63 = (struct SESSION_VIEW *)*((_QWORD *)v8 + 6);
   if ( v63 != (struct SESSION_VIEW *)((char *)v8 + 48) )
   {
-    v5 = (struct SESSION_VIEW *)((char *)v63 - 56);
+    v5 = (__m128i *)((char *)v63 - 56);
   }
-  if ( this == (__m128i *)v5 && !(unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
+  if ( this == v5 && !(unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
   {
     DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v89);
     COREADAPTERACCESS::Release((COREADAPTERACCESS *)v96);

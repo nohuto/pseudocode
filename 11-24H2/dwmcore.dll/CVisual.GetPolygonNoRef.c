@@ -23,10 +23,10 @@ __int64 __fastcall CVisual::GetPolygonNoRef(
         char a8,
         char a9,
         char a10,
-        _QWORD *a11)
+        _EVENT_DATA_DESCRIPTOR *a11)
 {
   DWORD v13; // edi
-  __int64 v14; // r14
+  ULONGLONG v14; // r14
   int v15; // eax
   DWORD v16; // r9d
   unsigned int v17; // r8d
@@ -53,7 +53,7 @@ __int64 __fastcall CVisual::GetPolygonNoRef(
   __int128 v39; // [rsp+70h] [rbp-90h]
   __int128 v40; // [rsp+70h] [rbp-90h]
   __int128 v41; // [rsp+70h] [rbp-90h]
-  __int64 v43; // [rsp+88h] [rbp-78h] BYREF
+  ULONGLONG v43; // [rsp+88h] [rbp-78h] BYREF
   __int128 v44; // [rsp+90h] [rbp-70h] BYREF
   __int128 v45; // [rsp+A0h] [rbp-60h] BYREF
   __int128 v46; // [rsp+B0h] [rbp-50h] BYREF
@@ -208,7 +208,7 @@ LABEL_19:
                     DynArrayImpl<0>::~DynArrayImpl<0>((__int64)v48);
                     v14 = v43;
 LABEL_44:
-                    *a11 = v14;
+                    a11->Ptr = v14;
                     return v13;
                   }
                   v14 = v43;
@@ -258,7 +258,7 @@ LABEL_21:
   DynArrayImpl<0>::~DynArrayImpl<0>((__int64)v48);
   if ( v14 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 8LL))(v14);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v14 + 8LL))(v14);
   }
   return v13;
 }

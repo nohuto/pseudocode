@@ -22,7 +22,7 @@ void __fastcall OrderList_Merge(
 {
   int v6; // esi
   void *v7; // r14
-  __int64 *v11; // r12
+  IUnknown *v11; // r12
   int v12; // ebp
   __int64 v13; // rbx
   __int64 v14; // rdx
@@ -35,18 +35,18 @@ void __fastcall OrderList_Merge(
     v6 = 1;
   }
   DPA_Sort(a1, (PFNDACOMPARE)OrderItem_Compare, a4);
-  v11 = (__int64 *)(a4 + 16);
-  (***(void (__fastcall ****)(_QWORD, GUID *, __int64))(a4 + 8))(
+  v11 = (IUnknown *)(a4 + 16);
+  (***(void (__fastcall ****)(_QWORD, GUID *, LPARAM))(a4 + 8))(
     *(_QWORD *)(a4 + 8),
     &GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1,
     a4 + 16);
   if ( hdpaSrc )
   {
     v12 = 0;
-    DPA_Merge(a1, hdpaSrc, 3u, (PFNDACOMPARE)OrderItem_Compare, OrderItem_Merge, a4);
+    DPA_Merge(a1, hdpaSrc, 3u, (PFNDACOMPARE)OrderItem_Compare, (PFNDPAMERGE)OrderItem_Merge, a4);
     if ( (_DWORD)v7 != -1 )
     {
-      DPA_EnumCallback(a1, OrderItem_UpdatePos, v7);
+      DPA_EnumCallback(a1, (PFNDAENUMCALLBACK)OrderItem_UpdatePos, v7);
     }
     if ( *(_DWORD *)a4 != 1 && !v6 )
     {

@@ -12,5 +12,5 @@ void __fastcall MultitaskingViewGestureHandler::SetApplicationViewCollection(
 {
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 7,
-    (__int64)a2);
+    (IUnknown *)a2);
 }

@@ -88,7 +88,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
       started = winrt::Windows::Internal::Shell::implementation::DashboardManager::StartWidgetsOverwatchAsync(
                   (__int64)v1,
                   (__int64 *)&v11);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1 + 15, started);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v1 + 15, (struct IUnknown *)started);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
     }
   }

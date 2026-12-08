@@ -16,7 +16,7 @@ __int64 __fastcall CDefView::GetSelectedObjects(CDefView *this, const struct _IT
   __int64 v6; // rcx
   int ChildIdArrayFromItemArray; // ebx
   __int64 v8; // rcx
-  __int64 v10; // [rsp+30h] [rbp-38h] BYREF
+  struct IObjectCollection *v10; // [rsp+30h] [rbp-38h] BYREF
 
   *a2 = 0LL;
   *a3 = 0;
@@ -24,7 +24,7 @@ __int64 __fastcall CDefView::GetSelectedObjects(CDefView *this, const struct _IT
   v6 = *((_QWORD *)this + 155);
   if ( v6 )
   {
-    ChildIdArrayFromItemArray = (*(__int64 (__fastcall **)(__int64, __int64, __int64, GUID *, __int64 *))(*(_QWORD *)v6 + 240LL))(
+    ChildIdArrayFromItemArray = (*(__int64 (__fastcall **)(__int64, __int64, __int64, GUID *, struct IObjectCollection **))(*(_QWORD *)v6 + 240LL))(
                                   v6,
                                   1LL,
                                   1LL,
@@ -47,6 +47,6 @@ __int64 __fastcall CDefView::GetSelectedObjects(CDefView *this, const struct _IT
   {
     ChildIdArrayFromItemArray = -2147467259;
   }
-  ATL::CComPtr<IFrameWorkItem>::~CComPtr<IFrameWorkItem>(&v10);
+  ATL::CComPtr<IFrameWorkItem>::~CComPtr<IFrameWorkItem>((__int64 *)&v10);
   return (unsigned int)ChildIdArrayFromItemArray;
 }

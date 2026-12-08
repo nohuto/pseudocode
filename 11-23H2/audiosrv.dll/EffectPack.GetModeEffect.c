@@ -28,9 +28,9 @@ __int64 __fastcall EffectPack::GetModeEffect(
 {
   unsigned int v7; // edi
   unsigned __int64 v8; // rbp
-  BOOL v12; // ebx
+  _BOOL8 v12; // rbx
   __int64 v13; // rax
-  __int128 v15; // [rsp+60h] [rbp-38h] BYREF
+  struct _GUID v15; // [rsp+60h] [rbp-38h] BYREF
 
   v7 = 0;
   v8 = a4;
@@ -48,18 +48,18 @@ __int64 __fastcall EffectPack::GetModeEffect(
   }
   if ( (unsigned int)EffectPack::EndpointConnectorSupportsProcessingModes(this, a4) )
   {
-    if ( a3 || (v15 = (__int128)*a2, EffectPack::IsAPOModeSupported((__int64)this, 0, &v15, v8)) )
+    if ( a3 || (v15 = *a2, EffectPack::IsAPOModeSupported((__int64)this, 0, (__int128 *)&v15, v8)) )
     {
-      v15 = (__int128)*a2;
-      v12 = EffectPack::IsConnectorModeSupported((__int64 *)this, v8, 0, &v15) != 0;
+      v15 = *a2;
+      v12 = (unsigned int)EffectPack::IsConnectorModeSupported((__int64 *)this, v8, 0, &v15) != 0;
       v13 = gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)this + 146, v8);
-      v15 = (__int128)*a2;
+      v15 = *a2;
       return (unsigned int)EffectPack::GetInitializedSystemEffectInterface(
                              (__int64)this,
                              v13,
                              2,
                              v12,
-                             &v15,
+                             (__int128 *)&v15,
                              a3,
                              0,
                              v8,

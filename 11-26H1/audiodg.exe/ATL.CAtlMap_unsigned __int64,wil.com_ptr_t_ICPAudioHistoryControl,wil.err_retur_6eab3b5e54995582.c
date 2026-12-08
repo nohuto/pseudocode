@@ -24,19 +24,19 @@ char __fastcall ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryCont
         char a3)
 {
   unsigned __int64 v4; // rdi
-  __int64 v5; // rbx
+  void **v5; // rbx
   void *v6; // rcx
   unsigned __int64 v7; // rsi
   __int64 v8; // rax
   unsigned __int64 v12; // [rsp+58h] [rbp+20h]
 
   v4 = a2;
-  v5 = (__int64)a1;
+  v5 = a1;
   v6 = *a1;
   if ( v6 )
   {
     operator delete(v6);
-    *(_QWORD *)v5 = 0LL;
+    *v5 = 0LL;
   }
   if ( a3 )
   {
@@ -49,21 +49,21 @@ char __fastcall ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryCont
     }
     try
     {
-      *(_QWORD *)v5 = operator new[](v8);
+      *v5 = operator new[](v8);
     }
     catch ( ... )
     {
-      v5 = (__int64)a1;
+      v5 = a1;
       LODWORD(v4) = a2;
       v7 = v12;
     }
-    if ( !*(_QWORD *)v5 )
+    if ( !*v5 )
     {
       return 0;
     }
-    memset_0(*(void **)v5, 0, 8 * v7);
+    memset_0(*v5, 0, 8 * v7);
   }
-  *(_DWORD *)(v5 + 16) = v4;
-  ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::UpdateRehashThresholds(v5);
+  *((_DWORD *)v5 + 4) = v4;
+  ATL::CAtlMap<unsigned __int64,wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>,ATL::CElementTraits<unsigned __int64>,ATL::CElementTraits<wil::com_ptr_t<ICPAudioHistoryControl,wil::err_returncode_policy>>>::UpdateRehashThresholds((__int64)v5);
   return 1;
 }

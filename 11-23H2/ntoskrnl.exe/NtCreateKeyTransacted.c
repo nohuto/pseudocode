@@ -63,7 +63,7 @@ LABEL_6:
     Key = CmCreateKey(
             KeyHandle,
             DesiredAccess,
-            (ULONG_PTR)ObjectAttributes,
+            ObjectAttributes,
             v13,
             (__m128i *)Class,
             CreateOptions,

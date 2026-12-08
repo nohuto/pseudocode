@@ -130,7 +130,7 @@ LABEL_17:
 LABEL_18:
     if ( v41 )
     {
-      FlpReceiveNonPreValidatedNetBufferListChain(v4, (__int64)v46, v52, v1, v5);
+      FlpReceiveNonPreValidatedNetBufferListChain(v4, v46, v52, v1, v5);
     }
     return;
   }

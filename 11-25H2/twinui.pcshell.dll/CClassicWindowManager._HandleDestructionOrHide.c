@@ -29,9 +29,9 @@ char __fastcall CClassicWindowManager::_HandleDestructionOrHide(CClassicWindowMa
   __int64 v8; // r9
   unsigned __int64 v9; // r15
   unsigned __int64 v10; // r14
-  __int64 (__fastcall *v11)(__int64, __int64, _QWORD *); // rdx
+  __int64 (__fastcall *v11)(__int64, GUID *, _QWORD *); // rdx
   _QWORD **v12; // rbx
-  __int64 (__fastcall *v13)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall *v13)(__int64, GUID *, CClassicWindow **); // rax
   int v14; // eax
   bool (__fastcall *v15)(HWND *, HWND); // rax
   bool IsEqualByHWND; // al
@@ -43,7 +43,7 @@ char __fastcall CClassicWindowManager::_HandleDestructionOrHide(CClassicWindowMa
   unsigned __int64 v22; // r15
   unsigned __int64 i; // rdi
   _QWORD **v24; // rbx
-  __int64 (__fastcall *v25)(__int64, __int64, HWND *); // rax
+  __int64 (__fastcall *v25)(__int64, GUID *, HWND *); // rax
   int v26; // eax
   bool (__fastcall *v27)(HWND *, HWND); // rax
   bool v28; // al
@@ -55,7 +55,7 @@ char __fastcall CClassicWindowManager::_HandleDestructionOrHide(CClassicWindowMa
   __int64 v35; // rcx
   __int64 v36; // rax
   unsigned __int64 v37; // rdx
-  _QWORD *v38; // rcx
+  char *v38; // rcx
   HWND *v39; // r8
   unsigned __int64 v40; // rdi
   __int64 v41; // rcx
@@ -64,8 +64,8 @@ char __fastcall CClassicWindowManager::_HandleDestructionOrHide(CClassicWindowMa
   unsigned int v44; // eax
   __int64 v45; // rcx
   __int64 v46; // rcx
-  __int64 (__fastcall ***v47)(__int64, __int64, CClassicWindow **); // rcx
-  __int64 (__fastcall *v48)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v47)(__int64, GUID *, CClassicWindow **); // rcx
+  __int64 (__fastcall *v48)(__int64, GUID *, CClassicWindow **); // rax
   int v49; // eax
   __int64 v50; // r8
   __int64 (*v51)(void); // rax
@@ -121,22 +121,22 @@ char __fastcall CClassicWindowManager::_HandleDestructionOrHide(CClassicWindowMa
     v62 = v12;
     if ( v12 )
     {
-      ((void (__fastcall *)(_QWORD **, __int64 (__fastcall *)(__int64, __int64, _QWORD *)))(*v12)[1])(
+      ((void (__fastcall *)(_QWORD **, __int64 (__fastcall *)(__int64, GUID *, _QWORD *)))(*v12)[1])(
         v12,
         Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface);
     }
     v58 = 0LL;
-    v13 = (__int64 (__fastcall *)(__int64, __int64, CClassicWindow **))**v12;
+    v13 = (__int64 (__fastcall *)(__int64, GUID *, CClassicWindow **))**v12;
     if ( (char *)v13 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface )
     {
       v14 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
               (__int64)v12,
-              (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+              &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
               &v58);
     }
     else
     {
-      v14 = v13((__int64)v12, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v58);
+      v14 = v13((__int64)v12, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v58);
     }
     if ( v14 >= 0
       && ((v15 = *(bool (__fastcall **)(HWND *, HWND))(*(_QWORD *)v58 + 192LL), v15 != CClassicWindow::IsEqualByHWND)
@@ -171,13 +171,13 @@ char __fastcall CClassicWindowManager::_HandleDestructionOrHide(CClassicWindowMa
   v20 = -2147319765;
 LABEL_22:
   if ( v20 < 0
-    || ((v47 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*((_QWORD *)a1 + 24) + 8 * v9),
+    || ((v47 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*((_QWORD *)a1 + 24) + 8 * v9),
          v48 = **v47,
          (char *)v48 != (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface)
-      ? (v49 = v48((__int64)v47, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v64))
+      ? (v49 = v48((__int64)v47, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v64))
       : (v49 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
                  (__int64)v47,
-                 (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+                 &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
                  &v64)),
         v59 = v9,
         v49 < 0) )
@@ -194,20 +194,20 @@ LABEL_22:
         v60 = v24;
         if ( v24 )
         {
-          ((void (__fastcall *)(_QWORD **, __int64 (__fastcall *)(__int64, __int64, _QWORD *)))(*v24)[1])(v24, v11);
+          ((void (__fastcall *)(_QWORD **, __int64 (__fastcall *)(__int64, GUID *, _QWORD *)))(*v24)[1])(v24, v11);
         }
         v65 = 0LL;
-        v25 = (__int64 (__fastcall *)(__int64, __int64, HWND *))**v24;
+        v25 = (__int64 (__fastcall *)(__int64, GUID *, HWND *))**v24;
         if ( (char *)v25 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface )
         {
           v26 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
                   (__int64)v24,
-                  (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+                  &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
                   &v65);
         }
         else
         {
-          v26 = v25((__int64)v24, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v65);
+          v26 = v25((__int64)v24, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v65);
         }
         if ( v26 >= 0
           && ((v27 = *(bool (__fastcall **)(HWND *, HWND))(*(_QWORD *)v65 + 192LL), v27 != CClassicWindow::IsEqualByHWND)
@@ -259,7 +259,7 @@ LABEL_42:
       }
       v36 = *((_QWORD *)a1 + 28);
       v37 = v22;
-      v38 = (_QWORD *)((char *)a1 + 224);
+      v38 = (char *)a1 + 224;
     }
     else
     {
@@ -295,9 +295,9 @@ LABEL_42:
       CClassicWindowManager::RemoveApplicationView(v46, *(_QWORD *)(*((_QWORD *)a1 + 29) + 8 * v40), 0);
       v36 = *((_QWORD *)a1 + 28);
       v37 = v40;
-      v38 = (_QWORD *)((char *)a1 + 224);
+      v38 = (char *)a1 + 224;
     }
-    (*(void (__fastcall **)(_QWORD *, unsigned __int64))(v36 + 16))(v38, v37);
+    (*(void (__fastcall **)(char *, unsigned __int64))(v36 + 16))(v38, v37);
     goto LABEL_44;
   }
   v21 = 1;
@@ -331,15 +331,14 @@ LABEL_42:
   {
     CClassicWindowManager::_HandleOwnerBecameDestroyed(a1, v64);
   }
-  if ( v5
-    || (*(int (__fastcall **)(_QWORD *, CClassicWindow **))(*((_QWORD *)a1 + 28) + 8LL))((_QWORD *)a1 + 28, &v64) < 0 )
+  if ( v5 || (*(int (__fastcall **)(char *, CClassicWindow **))(*((_QWORD *)a1 + 28) + 8LL))((char *)a1 + 224, &v64) < 0 )
   {
-    (*(void (__fastcall **)(_QWORD *, unsigned __int64))(*((_QWORD *)a1 + 23) + 16LL))((_QWORD *)a1 + 23, v9);
+    (*(void (__fastcall **)(char *, unsigned __int64))(*((_QWORD *)a1 + 23) + 16LL))((char *)a1 + 184, v9);
     v54 = 0;
   }
   else
   {
-    (*(void (__fastcall **)(_QWORD *, unsigned __int64))(*((_QWORD *)a1 + 23) + 16LL))((_QWORD *)a1 + 23, v9);
+    (*(void (__fastcall **)(char *, unsigned __int64))(*((_QWORD *)a1 + 23) + 16LL))((char *)a1 + 184, v9);
     v54 = 1;
   }
   CClassicWindowManager::RemoveApplicationView(v53, (__int64)v64, v54);

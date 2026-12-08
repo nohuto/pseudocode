@@ -44,7 +44,7 @@ char __fastcall DXG_HOST_VIRTUALGPU_VMBUS::VmBusSetExistingSysMemStore(struct DX
   int v19; // [rsp+50h] [rbp-B0h] BYREF
   _EX_RUNDOWN_REF *v20; // [rsp+58h] [rbp-A8h] BYREF
   struct DXGDEVICE *v21; // [rsp+60h] [rbp-A0h] BYREF
-  _BYTE v22[16]; // [rsp+68h] [rbp-98h] BYREF
+  char v22[16]; // [rsp+68h] [rbp-98h] BYREF
   char v23[8]; // [rsp+78h] [rbp-88h] BYREF
   _BYTE v24[32]; // [rsp+80h] [rbp-80h] BYREF
   _BYTE v25[160]; // [rsp+A0h] [rbp-60h] BYREF

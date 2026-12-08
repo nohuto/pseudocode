@@ -48,7 +48,7 @@ void __fastcall RaidUpdateUnitIdentityWorkRoutine(PDEVICE_OBJECT DeviceObject, P
     {
       RaidLogRequestComplete(
         *((_QWORD *)DeviceExtension + 3),
-        (__int64)Context[1],
+        (_IRP *)Context[1],
         *(_QWORD *)(*((_QWORD *)Context[1] + 23) + 8LL));
     }
     v4 = 1;

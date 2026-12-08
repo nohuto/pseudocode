@@ -15,13 +15,13 @@
  */
 
 _QWORD *__fastcall lambda_bf3a05332e284c078092dab55d26056a_::_lambda_bf3a05332e284c078092dab55d26056a_(
-        _QWORD *a1,
+        HSTRING_HEADER *a1,
         __int64 a2,
         __int64 *a3)
 {
-  *a1 = a2;
+  a1->Reserved.Reserved1 = (PVOID)a2;
   wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-    a1 + 1,
+    (HSTRING_HEADER *)&a1->Reserved.Reserved2[8],
     a3);
-  return a1;
+  return &a1->Reserved.Reserved1;
 }

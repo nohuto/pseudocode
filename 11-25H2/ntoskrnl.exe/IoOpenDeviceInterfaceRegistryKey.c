@@ -60,6 +60,6 @@ NTSTATUS __stdcall IoOpenDeviceInterfaceRegistryKey(
   {
     v7 = STATUS_INVALID_PARAMETER;
   }
-  PnpUnicodeStringToWstrFree(v6, (__int64)SymbolicLinkName);
+  PnpUnicodeStringToWstrFree(v6, SymbolicLinkName);
   return v7;
 }

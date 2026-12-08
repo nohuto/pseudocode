@@ -25,7 +25,7 @@ __int64 __fastcall CImmersiveMonitorManager::Register(RTL_SRWLOCK *this, struct 
   PVOID v11; // rdx
   _QWORD *v12; // rdx
   __int64 v13; // rcx
-  LPVOID v15; // rbx
+  void *v15; // rbx
   LPVOID v16; // [rsp+70h] [rbp+40h] BYREF
   LPVOID ppv; // [rsp+78h] [rbp+48h] BYREF
   struct IUnknown *v18; // [rsp+80h] [rbp+50h] BYREF

@@ -51,7 +51,7 @@ __int64 __fastcall RtlRemoveDynamicEnforcedAddressRange(__int64 *a1, __int64 a2,
   {
     return 3221225496LL;
   }
-  RtlAvlRemoveNode(a1, (__int64)v3);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)a1, (__int64)v3);
   ExFreePoolWithTag(v3, 0);
   return 0LL;
 }

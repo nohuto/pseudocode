@@ -26,13 +26,13 @@
 
 void __fastcall DevicesUI::_SyncUIToState(DevicesUI *this)
 {
-  PVOID *v2; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
   unsigned int v3; // edi
   int v4; // esi
   __int64 v5; // rdx
   __int64 v6; // r8
   unsigned __int8 v7; // bp
-  PVOID *v8; // r11
+  WPP_TRACE_CONTROL_BLOCK *v8; // r11
   int ActionableStatus; // eax
   __int64 v10; // r11
   __int64 v11; // r8
@@ -43,24 +43,24 @@ void __fastcall DevicesUI::_SyncUIToState(DevicesUI *this)
   const EVENT_DESCRIPTOR *v16; // rdx
   __int64 v17; // [rsp+20h] [rbp-38h]
 
-  v2 = (PVOID *)WPP_GLOBAL_Control;
+  v2 = WPP_GLOBAL_Control;
   v3 = 4;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xEu, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
-    v2 = (PVOID *)WPP_GLOBAL_Control;
+    WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0xEu, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
+    v2 = WPP_GLOBAL_Control;
   }
   if ( !*(_BYTE *)(*((_QWORD *)this + 86) + 12LL) && !*((_BYTE *)this + 552) )
   {
     return;
   }
   v4 = *((unsigned __int8 *)this + 552);
-  if ( v2 != &WPP_GLOBAL_Control && (*((_BYTE *)v2 + 108) & 1) != 0 && *((_BYTE *)v2 + 105) >= 4u )
+  if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2[2].Flags[0] & 1) != 0 && v2[2].Level >= 4u )
   {
     WPP_SF_d(
-      (__int64)v2[12],
+      v2[2].Logger,
       0xFu,
       (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids,
       *((unsigned __int8 *)this + 552));
@@ -68,11 +68,11 @@ void __fastcall DevicesUI::_SyncUIToState(DevicesUI *this)
   TimerInfo::Kill((UINT_PTR *)this + 68, *((HWND *)this + 67));
   if ( *(_BYTE *)(*((_QWORD *)this + 86) + 12LL) )
   {
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control[2].Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x10u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x10u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
     }
     TimerInfo::Kill((UINT_PTR *)this + 74, *((HWND *)this + 67));
   }
@@ -80,14 +80,14 @@ void __fastcall DevicesUI::_SyncUIToState(DevicesUI *this)
   v7 = *(_BYTE *)(v6 + 12)
     && (unsigned int)DevicesUI::_GetActionableStatus((__int64)this) == 1
     && (!*(_BYTE *)(v6 + 1) || !*(_DWORD *)(v6 + 8));
-  v8 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  v8 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     ActionableStatus = DevicesUI::_GetActionableStatus((__int64)this);
     WPP_SF_lllll(*(_QWORD *)(v10 + 96), ActionableStatus == 1, v11, v7, v12, ActionableStatus == 1, v11, v13);
-    v8 = (PVOID *)WPP_GLOBAL_Control;
+    v8 = WPP_GLOBAL_Control;
   }
   switch ( *((_DWORD *)this + 114) )
   {
@@ -100,24 +100,24 @@ void __fastcall DevicesUI::_SyncUIToState(DevicesUI *this)
     case 8:
       DevicesUI::_ProjectSyncUIToState(this, v4, v7);
 LABEL_33:
-      v8 = (PVOID *)WPP_GLOBAL_Control;
+      v8 = WPP_GLOBAL_Control;
       break;
   }
   if ( *(_BYTE *)(*((_QWORD *)this + 86) + 12LL) && !*((_BYTE *)this + 465) )
   {
-    if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 108) & 1) != 0 && *((_BYTE *)v8 + 105) >= 4u )
+    if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8[2].Flags[0] & 1) != 0 && v8[2].Level >= 4u )
     {
-      WPP_SF_((__int64)v8[12], 0x12u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
+      WPP_SF_(v8[2].Logger, 0x12u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
     }
     LOBYTE(v5) = v7;
     DevicesUI::_UpdateErrorDisplay(this, v5, v6);
-    v8 = (PVOID *)WPP_GLOBAL_Control;
+    v8 = WPP_GLOBAL_Control;
   }
-  if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 108) & 1) != 0 && *((_BYTE *)v8 + 105) >= 4u )
+  if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8[2].Flags[0] & 1) != 0 && v8[2].Level >= 4u )
   {
     LODWORD(v17) = v4;
     WPP_SF_dd(
-      (TRACEHANDLE)v8[12],
+      v8[2].Logger,
       0x13u,
       &WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids,
       *(unsigned __int8 *)(*((_QWORD *)this + 86) + 1LL),
@@ -135,11 +135,11 @@ LABEL_33:
     }
     *((_BYTE *)this + 462) = 1;
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x14u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x14u, (__int64)&WPP_b146514184c137c8b4d3bfdb7fae97ce_Traceguids);
   }
   FlowUIBase::_SetFocusOnFirstItem(this, this);
   v14 = *((_QWORD *)this + 86);

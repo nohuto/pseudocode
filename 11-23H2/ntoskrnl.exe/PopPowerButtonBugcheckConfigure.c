@@ -45,7 +45,7 @@ NTSTATUS __fastcall PopPowerButtonBugcheckConfigure(HANDLE KeyHandle, char a2, _
   v7 = _InterlockedExchangeAdd64((volatile signed __int64 *)&PopPowerButtonBugcheckLock, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v7 & 2) != 0 && (v7 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PopPowerButtonBugcheckLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopPowerButtonBugcheckLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopPowerButtonBugcheckLock);
   result = (unsigned int)KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

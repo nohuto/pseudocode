@@ -153,7 +153,7 @@ __int64 __fastcall NtfsDeallocateRecord(__int64 a1, __int64 a2, ULONG FromIndex,
     }
     if ( !*(_QWORD *)(v15 + 280) )
     {
-      NtfsCreateInternalAttributeStream(a1, (__int64)L"$&", 0LL);
+      NtfsCreateInternalAttributeStream(a1, (_CC_FILE_SIZES *)v15, 0, 0, (__int64)L"$&", 0LL);
     }
     v16 = ((unsigned int)v5 >> 3) & 0x1FFFF000;
     v53 = v16;
@@ -220,7 +220,7 @@ __int64 __fastcall NtfsDeallocateRecord(__int64 a1, __int64 a2, ULONG FromIndex,
     }
     LODWORD(v58) = v5 & 0x7FFF;
     HIDWORD(v58) = 1;
-    NtfsWriteLog(a1, v15, (_DWORD)v54, 22, (__int64)&v58, 8, 21, (__int64)&v58, 8, v53, 0, 0, v17);
+    NtfsWriteLog(a1, (_CC_FILE_SIZES *)v15, v54, 22, &v58, 8, 21, &v58, 8, v53, 0, 0, v17);
   }
   else
   {
@@ -391,7 +391,17 @@ LABEL_40:
   else
   {
     LODWORD(Bcb) = 1;
-    NtfsChangeAttributeValue(a1, *(_QWORD *)(v9 + 184), (unsigned int)v5 >> 3, (int)&v66, (SIZE_T)Bcb, 0, 0, 0, 0, v67);
+    NtfsChangeAttributeValue(
+      (_DWORD *)a1,
+      *(LARGE_INTEGER **)(v9 + 184),
+      (unsigned int)v5 >> 3,
+      &v66,
+      (SIZE_T)Bcb,
+      0,
+      0,
+      0,
+      0,
+      (PVOID *)v67);
     if ( (_DWORD)v5 == *(_DWORD *)(a2 + 24) )
     {
       RtlFindLastBackwardRunClear(&BitMapHeader, v5, &StartingRunIndex);

@@ -55,7 +55,7 @@ void __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssistVie
   __int64 v19; // r8
   __int64 *v20; // rax
   __int64 (__fastcall ***v21)(_QWORD, void *, winrt::impl::implements_delegate_base **); // rcx
-  CWin32ApplicationView *v22; // rbx
+  struct IUnknown *v22; // rbx
   int v23; // eax
   CWin32ApplicationView *v24; // rsi
   CWin32ApplicationView *v25; // rbx
@@ -154,11 +154,11 @@ void __fastcall _RegisterForEvents__QXamlBaseViewController__GuidedSnapAssistVie
   {
     v23 = (**v21)(v21, &_uuidof__AVSnapAssistViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__, &v36);
     __abi_ThrowIfFailed(v23);
-    v22 = v36;
+    v22 = (struct IUnknown *)v36;
   }
-  v24 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v22);
+  v24 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v22);
   v28[1] = v24;
-  __abi_winrt_ptr_dtor(v22);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v22);
   v36 = (winrt::impl::implements_delegate_base *)Platform::Details::Heap::Allocate(24LL, 304LL);
   *(_QWORD *)&v29 = GuidedSnapAssistViewController::OnRegionInvoked;
   DWORD2(v29) = 0;

@@ -305,7 +305,7 @@ LABEL_36:
   if ( v11 )
   {
     memmove(v11, a3, 16LL * v7);
-    qsort((void *)v12, v7, 0x10uLL, EtwpCompareGuid);
+    qsort((void *)v12, v7, 0x10uLL, (int (__cdecl *)(const void *, const void *))EtwpCompareGuid);
     for ( i = 0; ; ++i )
     {
       if ( i >= v7 - 1 )

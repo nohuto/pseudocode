@@ -184,7 +184,7 @@ LABEL_63:
         }
         else
         {
-          v19 = MmMapLockedPagesSpecifyCache((PMDL)v18, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010u);
+          v19 = MmMapLockedPagesSpecifyCache((PMDL)v18, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010);
         }
       }
       else

@@ -54,7 +54,7 @@ NTSTATUS __fastcall IopRegistryCallback(unsigned int a1)
     v6 = (ULONG *)((char *)&IopRegistryRegisteredCallbacks + v2 * 8 + 8);
     IoStatusBlock = (struct _IO_STATUS_BLOCK *)&(&IopRegistryRegisteredCallbacks)[v2 + 6];
   }
-  if ( (int)IopRegistryOpenDeepestPath((__int128 *)v10, &v12, &v11) < 0 )
+  if ( (int)IopRegistryOpenDeepestPath(v10, &v12, &v11) < 0 )
   {
     goto LABEL_8;
   }

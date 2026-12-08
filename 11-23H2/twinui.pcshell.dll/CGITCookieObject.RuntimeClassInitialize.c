@@ -17,13 +17,13 @@ __int64 __fastcall CGITCookieObject::RuntimeClassInitialize(
   int v6; // eax
   unsigned int v7; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  struct IGlobalInterfaceTable *v10; // [rsp+40h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+40h] [rbp+8h] BYREF
 
   if ( *((struct IGlobalInterfaceTable **)this + 7) != a2 )
   {
-    v10 = a2;
-    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef((__int64 *)&v10);
-    v10 = (struct IGlobalInterfaceTable *)*((_QWORD *)this + 7);
+    v10.Ptr = (ULONGLONG)a2;
+    Microsoft::WRL::ComPtr<IGlobalInterfaceTable>::InternalAddRef(&v10);
+    v10.Ptr = *((_QWORD *)this + 7);
     *((_QWORD *)this + 7) = a2;
     Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v10);
   }

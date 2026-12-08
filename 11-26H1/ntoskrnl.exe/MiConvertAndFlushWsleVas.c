@@ -34,7 +34,7 @@ void __fastcall MiConvertAndFlushWsleVas(__int64 a1, __int64 a2)
   if ( *(_DWORD *)(a2 + 28) )
   {
     v4 = *(_QWORD *)(a2 + 40);
-    v5 = MiLockWorkingSetShared(a1);
+    v5 = MiLockWorkingSetShared((_KPROCESS *)a1);
     v7 = MiLockLowestValidPageTableEx(a1, ((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, (unsigned __int64 *)&v16, 0);
     v16 = v7;
     if ( v7 == (volatile signed __int64 *)(((v4 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL) )

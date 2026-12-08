@@ -98,13 +98,13 @@ struct _KTHREAD *__fastcall IopProcessWorkItem(PIO_WORKITEM IoWorkItem, __int64 
       while ( v25 != v24 );
       if ( (v24 & 0x1000000) != 0 )
       {
-        KeSetThreadChargeOnlySchedulingGroup((__int64)CurrentThread, 0LL);
+        KeSetThreadChargeOnlySchedulingGroup(CurrentThread, 0LL);
       }
     }
     v19 = ExAcquireSpinLockExclusive(&PspThreadWorkOnBehalfLock);
     CurrentThread[1].WaitBlock[1].Object = WorkOnBehalfThread;
     KeAdjustWobPriority(CurrentThread, WorkOnBehalfThread->Tcb.Priority);
-    KeApplyWobBamQos((__int64)KeGetCurrentPrcb(), (__int64)CurrentThread, (__int64)WorkOnBehalfThread);
+    KeApplyWobBamQos(KeGetCurrentPrcb(), CurrentThread, WorkOnBehalfThread);
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       PspThreadWorkOnBehalfLock = 0;
@@ -124,13 +124,13 @@ struct _KTHREAD *__fastcall IopProcessWorkItem(PIO_WORKITEM IoWorkItem, __int64 
       v21 = *(_QWORD *)(v20 + 1248);
       if ( v21 )
       {
-        if ( KeSetThreadChargeOnlySchedulingGroup((__int64)CurrentThread, v21) )
+        if ( KeSetThreadChargeOnlySchedulingGroup(CurrentThread, v21) )
         {
           _InterlockedOr((volatile signed __int32 *)&CurrentThread[1].SwapListEntry + 2, 0x1000000u);
         }
       }
     }
-    EtwTraceThreadWorkOnBehalfUpdate(Object, (__int64)WorkOnBehalfThread);
+    EtwTraceThreadWorkOnBehalfUpdate(Object, WorkOnBehalfThread);
     if ( Object )
     {
       if ( ObpTraceFlags )
@@ -155,7 +155,7 @@ struct _KTHREAD *__fastcall IopProcessWorkItem(PIO_WORKITEM IoWorkItem, __int64 
         {
           KeBugCheckEx(0x18u, 0LL, Object, 4uLL, v23);
         }
-        ObpDeferObjectDeletion(Object - 48);
+        ObpDeferObjectDeletion((LIST_ENTRY *)(Object - 48));
       }
     }
     WorkOnBehalfThread = IoWorkItem->WorkOnBehalfThread;
@@ -239,7 +239,7 @@ LABEL_11:
     }
     if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
     {
-      ObpDeferObjectDeletion((signed __int64)&IoObject[-2].Common.RemoveEvent.Header.WaitListHead);
+      ObpDeferObjectDeletion(&IoObject[-2].Common.RemoveEvent.Header.WaitListHead);
     }
     else
     {
@@ -292,7 +292,7 @@ LABEL_11:
       }
       if ( KeGetCurrentThread()->SpecialApcDisable || !KeAreInterruptsEnabled() || KeGetCurrentIrql() )
       {
-        ObpDeferObjectDeletion((signed __int64)&WorkOnBehalfThread[-1].UpdateTebApc.SystemArgument2);
+        ObpDeferObjectDeletion((LIST_ENTRY *)&WorkOnBehalfThread[-1].UpdateTebApcFill5[72]);
       }
       else
       {

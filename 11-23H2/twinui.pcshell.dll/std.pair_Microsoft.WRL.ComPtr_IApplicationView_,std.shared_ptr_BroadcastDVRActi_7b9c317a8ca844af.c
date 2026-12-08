@@ -14,6 +14,6 @@ __int64 *__fastcall std::pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shar
         __int64 *a2)
 {
   Microsoft::WRL::ComPtr<IApplicationView>::operator=(a1, a2);
-  std::shared_ptr<KBViewInfo>::operator=(a1 + 1, a2 + 1);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)(a1 + 1), a2 + 1);
   return a1;
 }

@@ -32,7 +32,7 @@ __int64 __fastcall NtfsGetRetrievalPointers(__int64 a1, _IRP *a2, char a3)
   PFILE_OBJECT FileObject; // rdx
   __int64 FsContext; // r15
   unsigned __int8 *FsContext2; // rdx
-  __int64 v12; // rcx
+  ULONG_PTR v12; // rcx
   unsigned int v14; // ebx
   int v15; // r9d
   __int64 v16; // rdx
@@ -83,7 +83,7 @@ __int64 __fastcall NtfsGetRetrievalPointers(__int64 a1, _IRP *a2, char a3)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   Length = CurrentStackLocation->Parameters.Create.Options;
   LODWORD(v46) = CurrentStackLocation->Parameters.Read.Length;
-  v8 = NtfsMapUserBuffer((__int64)a2, 16);
+  v8 = NtfsMapUserBuffer(a2, 16);
   FileObject = CurrentStackLocation->FileObject;
   FsContext = (__int64)FileObject->FsContext;
   v33 = FsContext;

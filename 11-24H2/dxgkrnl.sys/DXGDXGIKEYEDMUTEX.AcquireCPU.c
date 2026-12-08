@@ -37,7 +37,7 @@ __int64 __fastcall DXGDXGIKEYEDMUTEX::AcquireCPU(
   }
   if ( !*(_DWORD *)(a1 + 24LL * a6 + 16) )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, a2, a3);
     WdLogGlobalForLineNumber = 683;
     DxgkLogInternalTriageEvent(
       0LL,
@@ -50,7 +50,7 @@ __int64 __fastcall DXGDXGIKEYEDMUTEX::AcquireCPU(
       0LL,
       0LL);
   }
-  if ( *(_QWORD *)(a1 + 24LL * a6 + 32) != PsGetCurrentProcess(a1, a2) )
+  if ( *(_QWORD *)(a1 + 24LL * a6 + 32) != PsGetCurrentProcess() )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 684;

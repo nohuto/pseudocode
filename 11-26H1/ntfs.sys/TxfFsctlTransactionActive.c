@@ -57,7 +57,7 @@ LABEL_27:
     {
       goto LABEL_15;
     }
-    NtfsAcquireExclusiveVcb(a1, v9, 1);
+    NtfsAcquireExclusiveVcb((GUID *)a1, v9, 1);
     v10 = 1;
     if ( *(_BYTE *)(v9 + 778) >= 3u )
     {

@@ -15,7 +15,7 @@ __int64 __fastcall CEdgeUiManager::InputObserveStart(
         CEdgeUiManager *this,
         __int64 (__fastcall ***a2)(__int64 a1, GUID *a2, __int64 *a3))
 {
-  struct IUnknown *v2; // rbx
+  __int64 (__fastcall ***v2)(__int64, GUID *, __int64 *); // rbx
   unsigned int v4; // edi
   char *v5; // r14
   void *v6; // r8
@@ -24,10 +24,10 @@ __int64 __fastcall CEdgeUiManager::InputObserveStart(
   unsigned __int64 i; // rbp
   __int64 v11; // rdx
   __int64 v12; // rcx
-  struct IUnknown **v13; // rdx
-  struct IUnknown *v14; // [rsp+20h] [rbp-28h] BYREF
+  __int64 (__fastcall ****v13)(__int64, GUID *, __int64 *); // rdx
+  __int64 (__fastcall ***v14)(__int64, GUID *, __int64 *); // [rsp+20h] [rbp-28h] BYREF
 
-  v2 = (struct IUnknown *)a2;
+  v2 = a2;
   v4 = -2147024809;
   v5 = (char *)this - 160;
   if ( (unsigned int)CEdgeUiManager::_IndexFromEdgeInput((__int64)this - 160, a2) - 2 <= 5 )
@@ -36,20 +36,22 @@ __int64 __fastcall CEdgeUiManager::InputObserveStart(
     v4 = 0;
     if ( v2 )
     {
-      ((void (__fastcall *)(struct IUnknown *))v2->lpVtbl->AddRef)(v2);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *)))(*v2)[1])(v2);
     }
-    for ( i = 0LL; i < v9[1] && !(unsigned int)SHIsSameObject(*(struct IUnknown **)(*v9 + 8 * i), v2); ++i )
+    for ( i = 0LL;
+          i < v9[1] && !(unsigned int)SHIsSameObject(*(struct IUnknown **)(*v9 + 8 * i), (struct IUnknown *)v2);
+          ++i )
     {
       ;
     }
     if ( v2 )
     {
-      ((void (__fastcall *)(struct IUnknown *))v2->lpVtbl->Release)(v2);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *)))(*v2)[2])(v2);
     }
     v14 = v2;
     if ( v2 )
     {
-      ((void (__fastcall *)(struct IUnknown *))v2->lpVtbl->AddRef)(v2);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *)))(*v2)[1])(v2);
     }
     v11 = v9[1];
     if ( v11 != v9[3]
@@ -60,7 +62,7 @@ __int64 __fastcall CEdgeUiManager::InputObserveStart(
     {
       v12 = v9[1];
       v9[1] = v12 + 1;
-      v13 = (struct IUnknown **)(*v9 + 8 * v12);
+      v13 = (__int64 (__fastcall ****)(__int64, GUID *, __int64 *))(*v9 + 8 * v12);
       if ( v13 )
       {
         *v13 = 0LL;
@@ -73,7 +75,7 @@ __int64 __fastcall CEdgeUiManager::InputObserveStart(
     }
     if ( v2 )
     {
-      ((void (__fastcall *)(struct IUnknown *))v2->lpVtbl->Release)(v2);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *)))(*v2)[2])(v2);
     }
     CEdgeUiManager::_LayoutEdgeUiInputs((__int64)v5, 5u, (__int64)v6, v7);
   }

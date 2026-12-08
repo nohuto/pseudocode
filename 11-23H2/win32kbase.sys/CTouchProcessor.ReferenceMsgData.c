@@ -33,7 +33,7 @@ void __fastcall CTouchProcessor::ReferenceMsgData(struct _KTHREAD **a1, __int64 
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 11182);
   }
   v7 = 1;
-  if ( !_InterlockedIncrement((volatile signed __int32 *)NonConstMsgData + 6) )
+  if ( _InterlockedExchangeAdd((volatile signed __int32 *)NonConstMsgData + 6, 1u) == -1 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 11189);
   }

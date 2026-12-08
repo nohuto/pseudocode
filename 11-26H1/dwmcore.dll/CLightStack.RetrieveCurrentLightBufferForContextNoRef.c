@@ -99,7 +99,7 @@ __int64 __fastcall CLightStack::RetrieveCurrentLightBufferForContextNoRef(
         v21 = *((_QWORD *)this + 1);
         if ( *(_DWORD *)(v18 + 16LL * j + 8) == 1 && *(_QWORD *)(v18 + 16LL * v17) == *(_QWORD *)(v18 + 16LL * j) )
         {
-          goto LABEL_27;
+          goto LABEL_26;
         }
       }
       if ( v19 )
@@ -120,19 +120,19 @@ __int64 __fastcall CLightStack::RetrieveCurrentLightBufferForContextNoRef(
           {
             v23 = -2147024362;
             v24 = 183;
-            goto LABEL_52;
+            goto LABEL_51;
           }
           if ( v12 <= (unsigned int)v31 )
           {
             *((_QWORD *)Buf2[0] + HIDWORD(v31)) = v26;
             HIDWORD(v31) = v12;
-            goto LABEL_27;
+            goto LABEL_26;
           }
           v23 = DynArrayImpl<0>::AddMultipleAndSet((__int64)Buf2, 8u, 1, &v26);
           if ( v23 < 0 )
           {
             v24 = 194;
-LABEL_52:
+LABEL_51:
             MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v23, v24, 0LL);
             MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v23, 0x11Au, 0LL);
             MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v23, 0x8Bu, 0LL);
@@ -143,7 +143,7 @@ LABEL_52:
         v12 = HIDWORD(v31);
       }
     }
-LABEL_27:
+LABEL_26:
     ++v17;
   }
   if ( v12 )
@@ -182,7 +182,7 @@ LABEL_11:
       if ( v13 < 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v13, 0xA0u, 0LL);
-LABEL_26:
+LABEL_25:
         DynArrayImpl<1>::~DynArrayImpl<1>((__int64)v33);
         DynArrayImpl<1>::~DynArrayImpl<1>((__int64)Buf2);
         return (unsigned int)v13;
@@ -191,7 +191,7 @@ LABEL_26:
       if ( v13 < 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v13, 0xA2u, 0LL);
-        goto LABEL_26;
+        goto LABEL_25;
       }
       v12 = HIDWORD(v31);
       v11 = (unsigned int)(v11 + 1);

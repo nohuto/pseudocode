@@ -18,7 +18,7 @@ __int64 __fastcall EjectDiscImage(__int64 a1, int a2)
   _VIRTUAL_STORAGE_TYPE VirtualStorageType; // [rsp+38h] [rbp-30h] BYREF
 
   memset(&VirtualStorageType, 0, sizeof(VirtualStorageType));
-  StorageTypeForOpenVirtualDisk = _GetStorageTypeForOpenVirtualDisk(a2, (__int64)&VirtualStorageType);
+  StorageTypeForOpenVirtualDisk = _GetStorageTypeForOpenVirtualDisk(a2, &VirtualStorageType);
   if ( StorageTypeForOpenVirtualDisk >= 0 )
   {
     VirtualDiskHandle = 0LL;

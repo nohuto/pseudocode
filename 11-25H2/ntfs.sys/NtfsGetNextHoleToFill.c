@@ -20,7 +20,7 @@ __int64 __fastcall NtfsGetNextHoleToFill(
   __int64 v7; // rdi
   LONGLONG v10; // rbx
   unsigned __int8 v12; // r12
-  __int64 v13; // r13
+  LONGLONG v13; // r13
   int v14; // eax
   LONGLONG *v15; // rcx
   __int64 *v16; // r13

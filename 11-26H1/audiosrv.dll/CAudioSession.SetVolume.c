@@ -19,11 +19,11 @@ __int64 __fastcall CAudioSession::SetVolume(CAudioSession *this, float a2, const
   int v11; // [rsp+20h] [rbp-58h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_Sg(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x11u, (__int64)a3, *((const wchar_t **)this + 82), a2);
+    WPP_SF_Sg(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)a3, *((const wchar_t **)this + 82), a2);
   }
   v7 = 0;
   if ( ValidateAudioLevel(a2) )

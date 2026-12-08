@@ -352,9 +352,9 @@ LABEL_40:
     v4 = v53;
     ++v45;
   }
-  if ( qword_1801E0508 )
+  if ( LdrSystemDllInitBlock.CfgBitMap )
   {
-    if ( (byte_1801E04EC & 1) != 0 )
+    if ( (LdrSystemDllInitBlock.Flags & 1) != 0 )
     {
       appended = 0;
     }

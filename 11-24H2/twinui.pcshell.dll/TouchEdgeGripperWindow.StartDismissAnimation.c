@@ -32,7 +32,7 @@ void __fastcall TouchEdgeGripperWindow::StartDismissAnimation(
   void (__fastcall ***v5)(_QWORD, void *, __int64 *); // rcx
   const struct winrt::Windows::UI::Xaml::UIElement *ElementVisual; // rax
   __int64 v7; // r8
-  __int64 *v8; // rax
+  struct IUnknown *v8; // rax
   TouchEdgeGripperWindow *v9; // rax
   TouchEdgeGripperWindow **v10; // rax
   TouchEdgeGripperWindow *v11; // rcx
@@ -74,11 +74,11 @@ void __fastcall TouchEdgeGripperWindow::StartDismissAnimation(
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v20);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
   LODWORD(v15) = 1;
-  v8 = winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateScopedBatch(
-         &v19,
-         &v18,
-         (unsigned int *)&v15);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, v8);
+  v8 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateScopedBatch(
+                            &v19,
+                            &v18,
+                            (unsigned int *)&v15);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 19, v8);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
   v17 = 0LL;
   v9 = 0LL;

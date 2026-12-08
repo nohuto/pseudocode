@@ -66,7 +66,7 @@ __int64 __fastcall bCaptureLINEATTRS(struct _LINEATTRS **a1, struct _LINEATTRS *
       }
     }
     *a1 = a2;
-    if ( (unsigned int)Feature_1789289787__private_IsEnabledDeviceUsage() && v4 && !bFixCosmeticStyle((__int64)*a1) )
+    if ( (unsigned int)Feature_1789289787__private_IsEnabledDeviceUsage() && v4 && !bFixCosmeticStyle(*a1) )
     {
       v12 = (*a1)->pstyle;
       if ( v12 )

@@ -90,7 +90,7 @@ char __fastcall CopilotHotkeyManager::InvokeCopilotOrCustomOption(
   __int64 v38; // rdx
   DWORD pcbData[2]; // [rsp+48h] [rbp-C0h] BYREF
   const WCHAR *v40; // [rsp+50h] [rbp-B8h] BYREF
-  __int64 v41; // [rsp+58h] [rbp-B0h] BYREF
+  struct IUnknown v41; // [rsp+58h] [rbp-B0h] BYREF
   int v42; // [rsp+60h] [rbp-A8h] BYREF
   struct IUnknown v43; // [rsp+68h] [rbp-A0h] BYREF
   LPVOID ppv; // [rsp+70h] [rbp-98h] BYREF
@@ -138,7 +138,7 @@ char __fastcall CopilotHotkeyManager::InvokeCopilotOrCustomOption(
           {
             goto LABEL_10;
           }
-          LODWORD(v41) = 1;
+          LODWORD(v41.lpVtbl) = 1;
           pcbData[0] = *((_DWORD *)this + 167);
           v7 = (const WCHAR *)((char *)this + 208);
           if ( *((_QWORD *)this + 29) > 7uLL )
@@ -149,7 +149,7 @@ char __fastcall CopilotHotkeyManager::InvokeCopilotOrCustomOption(
           CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID &,unsigned short const *,unsigned int,unsigned int,_GUID &>(
             &v42,
             &v40,
-            (int *)pcbData,
+            (struct IUnknown *)pcbData,
             (int *)&v41,
             (__int128 *)((char *)this + 180));
         }
@@ -187,7 +187,7 @@ LABEL_10:
     }
     if ( !wcscmp_0(String1, L"App") || !wcscmp_0(String1, L"AppEnforcedByPolicy") )
     {
-      LODWORD(v41) = 520;
+      LODWORD(v41.lpVtbl) = 520;
       if ( !RegGetValueW(hkey, 0LL, L"AppAumid", 2u, 0LL, Src, (LPDWORD)&v41) )
       {
         if ( Src[0] )
@@ -239,7 +239,7 @@ LABEL_10:
                     (volatile signed __int32 **)&v40)
       + 276) = 1;
       tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&v40);
-      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)a3);
+      tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((IUnknown *)a3);
       wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hkey);
       std::wstring::_Tidy_deallocate((__int64)&v58);
       std::wstring::_Tidy_deallocate((__int64)v55);
@@ -275,7 +275,7 @@ LABEL_10:
       if ( v6 )
       {
         pcbData[0] = 1;
-        LODWORD(v41) = *((_DWORD *)this + 167);
+        LODWORD(v41.lpVtbl) = *((_DWORD *)this + 167);
         v25 = (const WCHAR *)v55;
         if ( v56 > 7 )
         {
@@ -285,7 +285,7 @@ LABEL_10:
         CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID &,unsigned short const *,unsigned int,unsigned int,_GUID &>(
           &v42,
           &v40,
-          (int *)&v41,
+          &v41,
           (int *)pcbData,
           (__int128 *)((char *)this + 180));
         goto LABEL_64;
@@ -347,14 +347,14 @@ LABEL_43:
             v54 = v34;
             v48 = 0LL;
             winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::System::LaunchUriResult>::AsyncOperationCompletedHandler<winrt::Windows::System::LaunchUriResult>(
-              &v41,
+              (__int64 *)&v41,
               &v50);
             winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::TileCollection>,winrt::WindowsUdk::UI::StartScreen::TileCollection>::Completed(
               &v49,
-              &v41);
-            if ( v41 )
+              (__int64 *)&v41);
+            if ( v41.lpVtbl )
             {
-              winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v41);
+              winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v41);
             }
             winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v49);
             wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>(&v48);
@@ -388,7 +388,7 @@ LABEL_43:
           tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>((volatile signed __int32 **)&v46);
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID57832725>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID57832725>::GetImpl'::`2'::impl) )
           {
-            LODWORD(v41) = 1;
+            LODWORD(v41.lpVtbl) = 1;
             LODWORD(v43.lpVtbl) = *((_DWORD *)this + 167);
             v37 = (const WCHAR *)v55;
             if ( v56 > 7 )
@@ -399,7 +399,7 @@ LABEL_43:
             CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID &,unsigned short const *,unsigned int,unsigned int,_GUID &>(
               &v42,
               &v46,
-              (int *)&v43,
+              &v43,
               (int *)&v41,
               (__int128 *)((char *)this + 180));
           }
@@ -441,7 +441,7 @@ LABEL_66:
       &v42,
       v38,
       (int *)pcbData,
-      (int *)&v43,
+      &v43,
       (__int128 *)((char *)this + 180));
   }
   return v6;

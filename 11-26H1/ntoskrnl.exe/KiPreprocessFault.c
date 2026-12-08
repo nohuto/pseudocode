@@ -15,8 +15,8 @@ char __fastcall KiPreprocessFault(ULONG_PTR a1, ULONG_PTR a2, char a3)
   char v3; // si
   __int64 v7; // r14
   __int16 v8; // ax
-  __int64 (__fastcall *v9)(); // rcx
-  __int64 (*v10)(void); // rdx
+  __int64 (__fastcall *v9)(__int64, __int64, signed __int64 *); // rcx
+  __int64 (__fastcall *v10)(); // rdx
   bool v11; // cf
   int v12; // ebp
   int v13; // eax
@@ -89,7 +89,7 @@ char __fastcall KiPreprocessFault(ULONG_PTR a1, ULONG_PTR a2, char a3)
         v12 = 0x4000000;
         goto LABEL_8;
       case 0x10000010:
-        if ( (int)KiEnableOptionalXStateFeatures((__int64)KeGetCurrentThread(), *(_QWORD *)(a1 + 32)) >= 0 )
+        if ( (int)KiEnableOptionalXStateFeatures(KeGetCurrentThread(), *(_QWORD *)(a1 + 32)) >= 0 )
         {
           return 1;
         }
@@ -169,10 +169,10 @@ LABEL_2:
     {
       goto LABEL_6;
     }
-    v9 = (__int64 (__fastcall *)())qword_140FC25B0;
-    v10 = (__int64 (*)(void))qword_140FC25B8;
+    v9 = (__int64 (__fastcall *)(__int64, __int64, signed __int64 *))qword_140FC25B0;
+    v10 = (__int64 (__fastcall *)())qword_140FC25B8;
   }
-  if ( *(__int64 (__fastcall **)())(a2 + 248) == v9 )
+  if ( *(__int64 (__fastcall **)(__int64, __int64, signed __int64 *))(a2 + 248) == v9 )
   {
     if ( v8 == 16 )
     {

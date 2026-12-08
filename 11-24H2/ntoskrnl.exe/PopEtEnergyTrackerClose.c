@@ -15,7 +15,7 @@ __int64 __fastcall PopEtEnergyTrackerClose(__int64 a1, __int64 a2, __int64 a3, _
   {
     PopAcquireRwLockExclusive((unsigned __int64 *)(a2 + 16));
     *(_DWORD *)(a2 + 644) |= 2u;
-    return PopReleaseRwLock((signed __int64 *)(a2 + 16));
+    return PopReleaseRwLock((UNICODE_STRING *)(a2 + 16));
   }
   return result;
 }

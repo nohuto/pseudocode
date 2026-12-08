@@ -112,7 +112,7 @@ __int64 __fastcall IppPacketizeDatagrams(__int64 a1, char a2)
   ULONG CurrentMdlOffset; // ecx
   __int64 v72; // rax
   int v73; // eax
-  void *v74; // rsi
+  _NET_BUFFER_LIST *v74; // rsi
   int v75; // r12d
   _DWORD *IPHeaderFromNetBufferList; // rax
   unsigned int v77; // r15d
@@ -452,10 +452,10 @@ LABEL_13:
                   }
                   if ( v61 > v121 && (v109 & 4) != 0 )
                   {
-                    v74 = v122;
-                    IPSecCleanupOutboundPacketState(v122);
+                    v74 = (_NET_BUFFER_LIST *)v122;
+                    IPSecCleanupOutboundPacketState((__int64)v122);
                     v75 = v115;
-                    IPHeaderFromNetBufferList = IPSecGetIPHeaderFromNetBufferList((__int64)v74, v133, v115);
+                    IPHeaderFromNetBufferList = IPSecGetIPHeaderFromNetBufferList(v74, v133, v115);
                     v126 = IPHeaderFromNetBufferList;
                     if ( IPHeaderFromNetBufferList )
                     {
@@ -630,7 +630,7 @@ LABEL_16:
           v108 = v25;
           if ( v11 && LODWORD(v132[0]) )
           {
-            IppTruncateTrailer(*(_QWORD *)(a1 + 8), (__int64)Alignment, (__int64)&v131);
+            IppTruncateTrailer(*(_QWORD *)(a1 + 8), Alignment, (__int64)&v131);
             v26 = v23;
           }
           v27 = 0LL;

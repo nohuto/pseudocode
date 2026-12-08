@@ -8,7 +8,7 @@
  *     ?AcquireMonitorShared@MONITOR_MGR@@SA?AV?$RESOURCE_LOCK_ACCESSOR@$$CBVDXGMONITOR@@@@PEAUHDXGMONITOR__@@@Z
  */
 
-__int64 __fastcall MonitorGetUsageClass(__int64 a1, _DWORD *a2, _BYTE *a3)
+__int64 __fastcall MonitorGetUsageClass(__int64 a1, struct _LUID *a2, _BYTE *a3)
 {
   __int64 v5; // rbx
   __int64 v6; // rcx
@@ -28,7 +28,7 @@ __int64 __fastcall MonitorGetUsageClass(__int64 a1, _DWORD *a2, _BYTE *a3)
       WdLogSingleEntry0(1LL);
     }
     v6 = *(_QWORD *)(v5 + 240);
-    *a2 = *(_DWORD *)(v6 + 16);
+    a2->LowPart = *(_DWORD *)(v6 + 16);
     *a3 = *(_BYTE *)(v6 + 20);
     v7 = 0;
   }

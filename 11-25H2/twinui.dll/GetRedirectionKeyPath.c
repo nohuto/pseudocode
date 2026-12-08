@@ -45,7 +45,7 @@ __int64 __fastcall GetRedirectionKeyPath(const unsigned __int16 *a1, const unsig
   {
     return 0LL;
   }
-  v10 = _AllocString<CTCoAllocPolicy>(v7, v6, a2, a3);
+  v10 = _AllocString<CTCoAllocPolicy>(v7, v6, a2, (HSTRING_HEADER *)a3);
   v11 = v10;
   if ( v10 >= 0 )
   {

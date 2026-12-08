@@ -32,8 +32,8 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
   __int64 v5; // rdx
   VIDPN_MGR *v6; // rdi
   __int64 v7; // rax
-  __int64 v8; // rbx
-  int v9; // eax
+  _LIST_ENTRY *Blink; // rbx
+  int ClientVidPn; // eax
   __int64 v10; // r14
   __int64 v11; // rbx
   __int64 v12; // r15
@@ -69,14 +69,13 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
   int v43; // [rsp+54h] [rbp-35h] BYREF
   DMMVIDPNTOPOLOGY *v44; // [rsp+58h] [rbp-31h]
   int AdapterPreference; // [rsp+60h] [rbp-29h]
-  __int64 v46; // [rsp+68h] [rbp-21h] BYREF
-  __int64 v47; // [rsp+70h] [rbp-19h] BYREF
-  DMMVIDPNTOPOLOGY *v48; // [rsp+78h] [rbp-11h]
-  __int64 v49; // [rsp+80h] [rbp-9h]
-  VIDPN_MGR *v50; // [rsp+88h] [rbp-1h]
-  __int64 v51; // [rsp+90h] [rbp+7h] BYREF
-  _BYTE v52[72]; // [rsp+98h] [rbp+Fh] BYREF
-  char v54; // [rsp+108h] [rbp+7Fh] BYREF
+  _LIST_ENTRY v46; // [rsp+68h] [rbp-21h] BYREF
+  DMMVIDPNTOPOLOGY *v47; // [rsp+78h] [rbp-11h]
+  __int64 v48; // [rsp+80h] [rbp-9h]
+  VIDPN_MGR *v49; // [rsp+88h] [rbp-1h]
+  __int64 v50; // [rsp+90h] [rbp+7h] BYREF
+  _BYTE v51[72]; // [rsp+98h] [rbp+Fh] BYREF
+  char v53; // [rsp+108h] [rbp+7Fh] BYREF
 
   v2 = a2;
   AdapterPreference = BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_GetAdapterPreference((__int64)a1);
@@ -85,32 +84,33 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
     return 0LL;
   }
   v6 = *(VIDPN_MGR **)(*(_QWORD *)(v4 + 2920) + 104LL);
-  v50 = v6;
-  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v51, (__int64)v6);
+  v49 = v6;
+  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v50, (__int64)v6);
   v7 = *((_QWORD *)a1 + 365);
+  v46.Blink = 0LL;
   v47 = 0LL;
-  v48 = 0LL;
-  if ( *(_BYTE *)(v7 + 290) && (int)VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(v6, &v47) >= 0 )
+  if ( *(_BYTE *)(v7 + 290)
+    && (int)VIDPN_MGR::CreateClientVidPnFromLastClientCommitedVidPn(v6, (__int64 *)&v46.Blink) >= 0 )
   {
-    v8 = v47;
-    if ( !v47 )
+    Blink = v46.Blink;
+    if ( !v46.Blink )
     {
       WdLogSingleEntry0(1LL);
     }
-    v48 = (DMMVIDPNTOPOLOGY *)(v8 + 96);
+    v47 = (DMMVIDPNTOPOLOGY *)&Blink[6];
   }
-  v46 = 0LL;
-  v9 = VIDPN_MGR::CreateClientVidPn(v6, &v46);
-  LODWORD(v10) = v9;
-  if ( v9 < 0 || (v44 = (DMMVIDPNTOPOLOGY *)(v46 + 96), v46 == -96) )
+  v46.Flink = 0LL;
+  ClientVidPn = VIDPN_MGR::CreateClientVidPn(v6, (__int64 *)&v46);
+  LODWORD(v10) = ClientVidPn;
+  if ( ClientVidPn < 0 || (v44 = (DMMVIDPNTOPOLOGY *)&v46.Flink[6], v46.Flink == (_LIST_ENTRY *)-96LL) )
   {
-    WdLogSingleEntry5(2LL, v9, (__int64)a1, *((int *)a1 + 102), *((unsigned int *)a1 + 101), (__int64)v2);
+    WdLogSingleEntry5(2LL, ClientVidPn, (__int64)a1, *((int *)a1 + 102), *((unsigned int *)a1 + 101), (__int64)v2);
     goto LABEL_33;
   }
   _InterlockedIncrement((volatile signed __int32 *)(*((_QWORD *)v6 + 15) + 72LL));
   v11 = *((_QWORD *)v6 + 15);
   LODWORD(v10) = 0;
-  v49 = v11;
+  v48 = v11;
   v42 = 0;
   v41 = 0;
   v12 = *(_QWORD *)(v11 + 24);
@@ -191,8 +191,8 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
       goto LABEL_28;
     }
 LABEL_14:
-    if ( !v48
-      || (PathSourceFromTarget = DMMVIDPNTOPOLOGY::GetPathSourceFromTarget(v48, *(_DWORD *)(v13 + 24)),
+    if ( !v47
+      || (PathSourceFromTarget = DMMVIDPNTOPOLOGY::GetPathSourceFromTarget(v47, *(_DWORD *)(v13 + 24)),
           PathSourceFromTarget == -1) )
     {
       v15 = v44;
@@ -233,7 +233,7 @@ LABEL_14:
         ++PathSourceFromTarget;
       }
       while ( PathSourceFromTarget < *(_DWORD *)(*((_QWORD *)a1 + 365) + 96LL) );
-      v11 = v49;
+      v11 = v48;
       v2 = a2;
     }
 LABEL_17:
@@ -247,8 +247,8 @@ LABEL_17:
     {
       break;
     }
-    v54 = 0;
-    IsMonitorVirtualModeDisabled = MonitorIsMonitorVirtualModeDisabled((__int64)a1, v16, &v54);
+    v53 = 0;
+    IsMonitorVirtualModeDisabled = MonitorIsMonitorVirtualModeDisabled((__int64)a1, v16, &v53);
     v10 = IsMonitorVirtualModeDisabled;
     if ( IsMonitorVirtualModeDisabled == -1073741632 )
     {
@@ -269,7 +269,7 @@ LABEL_22:
     }
     if ( IsMonitorVirtualModeDisabled >= 0 )
     {
-      v19 = v54;
+      v19 = v53;
       goto LABEL_22;
     }
     WdLogSingleEntry1(1LL, IsMonitorVirtualModeDisabled);
@@ -310,15 +310,15 @@ LABEL_24:
     *((_BYTE *)v2 + 48) = (_BYTE)v23 == 0;
     *((_BYTE *)v2 + 42) = v25;
     *((_BYTE *)v2 + 49) = *(_BYTE *)(v13 + 412);
-    ApplyPermissionWithinThisScope::ApplyPermissionWithinThisScope((__int64)v52, (__int64)v26 + 56, 2u, v23, v40, 255LL);
+    ApplyPermissionWithinThisScope::ApplyPermissionWithinThisScope((__int64)v51, (__int64)v26 + 56, 2u, v23, v40, 255LL);
     v27 = PathSourceFromTarget;
     v28 = v44;
     if ( (int)DMMVIDPNTOPOLOGY::RemovePath(v44, v27, *(_DWORD *)(v13 + 24), 0LL) < 0 || *((_QWORD *)v28 + 5) )
     {
       WdLogSingleEntry0(1LL);
     }
-    ApplyPermissionWithinThisScope::~ApplyPermissionWithinThisScope((ApplyPermissionWithinThisScope *)v52);
-    v6 = v50;
+    ApplyPermissionWithinThisScope::~ApplyPermissionWithinThisScope((ApplyPermissionWithinThisScope *)v51);
+    v6 = v49;
 LABEL_28:
     v29 = *(_QWORD *)(v13 + 8);
     v13 = v29 - 8;
@@ -353,7 +353,7 @@ LABEL_31:
   }
 LABEL_33:
   auto_rc<DMMVIDPN>::reset(&v46, 0LL);
-  auto_rc<DMMVIDPN>::reset(&v47, 0LL);
-  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v51 + 40));
+  auto_rc<DMMVIDPN>::reset((_LIST_ENTRY *)&v46.Blink, 0LL);
+  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v50 + 40));
   return (unsigned int)v10;
 }

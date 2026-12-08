@@ -197,7 +197,7 @@ __int64 __fastcall DmmGetMultisamplingMethodSetFromClientVidPnSource(
     {
       WdLogSingleEntry1(7LL, ClientVidPnFromLastClientCommitedVidPn);
     }
-    auto_rc<DMMVIDPN>::reset((__int64 *)&a8, 0LL);
+    auto_rc<DMMVIDPN>::reset((_LIST_ENTRY *)&a8, 0LL);
     DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v30[0] + 40LL));
     return v15;
   }

@@ -38,7 +38,7 @@ __int64 __fastcall MmStealTopLevelPage(__int64 a1)
   MiReplacePageTablePage(a1);
   if ( *(int *)(a1 + 56) < 0 )
   {
-    MiUnlockWorkingSetExclusive((__int64)&Process[2].ReadyListHead.Blink, 0x11u);
+    MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[2].ReadyListHead.Blink, 0x11u);
     return 0LL;
   }
   v5 = *(_QWORD *)(a1 + 32);
@@ -90,6 +90,6 @@ __int64 __fastcall MmStealTopLevelPage(__int64 a1)
     }
     Process->DirectoryTableBase = v12;
   }
-  MiUnlockWorkingSetExclusive((__int64)&Process[2].ReadyListHead.Blink, 0x11u);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[2].ReadyListHead.Blink, 0x11u);
   return 1LL;
 }

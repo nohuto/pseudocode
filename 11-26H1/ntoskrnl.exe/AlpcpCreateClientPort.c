@@ -112,8 +112,8 @@ __int64 __fastcall AlpcpCreateClientPort(
   __int64 v62; // [rsp+90h] [rbp-70h] BYREF
   PVOID Object; // [rsp+98h] [rbp-68h] BYREF
   __int128 v64; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v65; // [rsp+B0h] [rbp-50h]
-  __int64 v66; // [rsp+B8h] [rbp-48h]
+  void *v65; // [rsp+B0h] [rbp-50h]
+  void *v66; // [rsp+B8h] [rbp-48h]
   volatile void *v67; // [rsp+C0h] [rbp-40h]
   __int64 *v68; // [rsp+C8h] [rbp-38h]
   _QWORD *v69; // [rsp+D0h] [rbp-30h]
@@ -141,13 +141,13 @@ __int64 __fastcall AlpcpCreateClientPort(
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   v69 = a2;
   v61 = a7;
-  v66 = (__int64)a8;
-  v65 = (__int64)a9;
+  v66 = a8;
+  v65 = a9;
   Object = 0LL;
   v59 = 0LL;
   if ( a5 )
   {
-    result = ObReferenceObjectByNameEx(a5, 0LL, 1, (__int64)AlpcPortObjectType, PreviousMode, 0LL, &v59);
+    result = ObReferenceObjectByNameEx(a5, 0LL, 1, AlpcPortObjectType, PreviousMode, 0LL, &v59);
     v15 = (char *)v59;
   }
   else
@@ -187,7 +187,7 @@ __int64 __fastcall AlpcpCreateClientPort(
               DWORD2(v70) = *((_DWORD *)&CurrentThread[1].0 + 1) & 3;
             }
             PspUnlockThreadSecurityShared((__int64)CurrentThread, (__int64)v23);
-            v16 = (void *)v65;
+            v16 = v65;
           }
           *(_QWORD *)&v70 = v11;
           v24 = PsReferencePrimaryTokenWithTag(Process, 0x75536553u);
@@ -211,7 +211,12 @@ __int64 __fastcall AlpcpCreateClientPort(
               }
             }
           }
-          v58 = SepCreateAccessStateFromSubjectContext(&v70, &v79, v80, 1, &v19->TypeInfo.GenericMapping.GenericRead);
+          v58 = SepCreateAccessStateFromSubjectContext(
+                  &v70,
+                  &v79,
+                  (struct _KLOCK_ENTRIES *)v80,
+                  1,
+                  &v19->TypeInfo.GenericMapping.GenericRead);
           if ( v58 >= 0 )
           {
             Silo = PsGetCurrentSilo();
@@ -241,7 +246,7 @@ __int64 __fastcall AlpcpCreateClientPort(
                 *(_QWORD *)&v76 = v55 + 16;
                 SeSetLearningModeObjectInformation((__int64)&v75);
               }
-              if ( ObpCheckObjectReference((volatile signed __int64 *)v59, (__int64)&v79, v26, PreviousMode, &v58) )
+              if ( ObpCheckObjectReference((volatile signed __int64 *)v59, &v79, v26, PreviousMode, &v58) )
               {
                 v15 = (char *)v59;
               }
@@ -255,7 +260,7 @@ __int64 __fastcall AlpcpCreateClientPort(
           }
           ObpFreeObjectNameBuffer((__int64)&v64);
           result = (unsigned int)v58;
-          v14 = (void *)v66;
+          v14 = v66;
         }
         else
         {

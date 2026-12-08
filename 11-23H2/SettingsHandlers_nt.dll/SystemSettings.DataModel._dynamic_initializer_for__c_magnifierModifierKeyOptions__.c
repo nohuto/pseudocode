@@ -10,7 +10,7 @@
 // Hidden C++ exception states: #wind=3
 int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierModifierKeyOptions__()
 {
-  std::wstring::wstring((__int64)&unk_180384C20, L"SystemSettings_Accessibility_Magnifier_ModifierKey_CtrlAlt");
+  std::wstring::wstring((__int64)byte_180384C20, L"SystemSettings_Accessibility_Magnifier_ModifierKey_CtrlAlt");
   dword_180384C40 = 1;
   byte_180384C44 = 1;
   std::wstring::wstring((__int64)&unk_180384C48, L"SystemSettings_Accessibility_Magnifier_ModifierKey_Caps");
@@ -22,5 +22,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierModifierKeyO
   std::wstring::wstring((__int64)&unk_180384C98, L"SystemSettings_Accessibility_Magnifier_ModifierKey_CapsInsert");
   dword_180384CB8 = 6;
   byte_180384CBC = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierModifierKeyOptions__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierModifierKeyOptions__);
 }

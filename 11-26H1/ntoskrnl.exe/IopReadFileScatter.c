@@ -74,12 +74,12 @@ __int64 __fastcall IopReadFileScatter(
   char v44; // [rsp+41h] [rbp-87h]
   char v45; // [rsp+42h] [rbp-86h]
   _SLIST_ENTRY *v46; // [rsp+48h] [rbp-80h]
-  unsigned int v47; // [rsp+54h] [rbp-74h]
+  ULONG v47; // [rsp+54h] [rbp-74h]
   PVOID Object; // [rsp+58h] [rbp-70h] BYREF
   __int64 ULong64FromUser; // [rsp+60h] [rbp-68h]
   _FILE_SEGMENT_ELEMENT *v50; // [rsp+68h] [rbp-60h]
   PDEVICE_OBJECT DeviceObject; // [rsp+70h] [rbp-58h]
-  unsigned int v52; // [rsp+78h] [rbp-50h]
+  ULONG v52; // [rsp+78h] [rbp-50h]
   struct _KTHREAD *CurrentThread; // [rsp+80h] [rbp-48h]
   __int64 v55; // [rsp+E0h] [rbp+18h] BYREF
   void *v56; // [rsp+E8h] [rbp+20h]
@@ -244,7 +244,7 @@ LABEL_73:
   v27 = a11;
   if ( !a11 )
   {
-    IopResetEvent((__int64)BugCheckParameter2);
+    IopResetEvent(BugCheckParameter2);
   }
   v28 = IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, v44);
   Irp = (IRP *)v28;

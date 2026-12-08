@@ -63,7 +63,7 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *a1, struct tagWND *a2,
   __int64 UserSessionState; // rax
   __int64 v35; // rax
   struct tagTHREADINFO *v36; // rax
-  _DWORD *v37; // r8
+  RECT *v37; // r8
   __int64 v38; // rbx
   ULONG_PTR BugCheckParameter3; // [rsp+30h] [rbp-30h] BYREF
   __int64 v40; // [rsp+38h] [rbp-28h]
@@ -116,7 +116,7 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *a1, struct tagWND *a2,
     v16 = *(unsigned __int16 *)(*(_QWORD *)(NewMonitor + 40) + 60LL);
     if ( (_WORD)v16 != v12 )
     {
-      xxxAppAdjustDpiCandidateRect(a1, v16, (_DWORD *)(*((_QWORD *)a1 + 5) + 88LL), &v41);
+      xxxAppAdjustDpiCandidateRect(a1, v16, (RECT *)(*((_QWORD *)a1 + 5) + 88LL), &v41);
     }
   }
   else
@@ -130,7 +130,7 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *a1, struct tagWND *a2,
       {
         if ( v8 )
         {
-          v37 = (_DWORD *)(v16 + 88);
+          v37 = (RECT *)(v16 + 88);
           v38 = *(_QWORD *)(v16 + 88);
           v16 = *(unsigned __int16 *)(*(_QWORD *)(NewMonitor + 40) + 60LL);
           if ( (_WORD)v16 != v12 && !(unsigned int)xxxAppAdjustDpiCandidateRect(a1, v16, v37, &v41) )

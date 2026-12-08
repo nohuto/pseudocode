@@ -23,46 +23,42 @@ __int64 __fastcall RtlpHpStackTraceHeapSerialize(_DWORD *HeapHandle, __int64 a2)
   int v8; // esi
   __int64 Mapping; // rax
   _RTL_SRWLOCK *v11; // [rsp+20h] [rbp-59h] BYREF
-  __int64 v12; // [rsp+28h] [rbp-51h] BYREF
+  __int64 DataAddress; // [rsp+28h] [rbp-51h] BYREF
   __int64 v13; // [rsp+30h] [rbp-49h]
-  __int64 v14; // [rsp+38h] [rbp-41h]
-  __int128 v15; // [rsp+40h] [rbp-39h] BYREF
-  __int128 v16; // [rsp+50h] [rbp-29h]
-  __int128 v17; // [rsp+60h] [rbp-19h]
-  _QWORD v18[2]; // [rsp+70h] [rbp-9h] BYREF
-  __int64 v19; // [rsp+80h] [rbp+7h]
-  __int64 v20; // [rsp+88h] [rbp+Fh]
+  SIZE_T DataSize; // [rsp+38h] [rbp-41h]
+  _RTL_HEAP_WALK_ENTRY v15; // [rsp+40h] [rbp-39h] BYREF
+  _QWORD v16[2]; // [rsp+70h] [rbp-9h] BYREF
+  __int64 v17; // [rsp+80h] [rbp+7h]
+  __int64 v18; // [rsp+88h] [rbp+Fh]
 
   v3 = 0;
   Context = RtlpHpStackTraceHeapGetContext((__int64)HeapHandle, 0, (PVOID *)&v11);
   v6 = v11;
-  v18[0] = 524290LL;
+  v16[0] = 524290LL;
   if ( Context < 0 )
   {
     v6 = 0LL;
   }
-  v18[1] = HeapHandle;
+  v16[1] = HeapHandle;
   v7 = HeapHandle[4] == -571548178;
   v11 = v6;
   if ( v7 )
   {
-    v20 = *((_QWORD *)HeapHandle + 16) << 12;
-    v20 += *((_QWORD *)HeapHandle + 11) << 12;
-    v19 = *((_QWORD *)HeapHandle + 17) << 12;
+    v18 = *((_QWORD *)HeapHandle + 16) << 12;
+    v18 += *((_QWORD *)HeapHandle + 11) << 12;
+    v17 = *((_QWORD *)HeapHandle + 17) << 12;
     v6 = v11;
-    v19 += *((_QWORD *)HeapHandle + 12) << 12;
+    v17 += *((_QWORD *)HeapHandle + 12) << 12;
   }
   else
   {
-    v19 = *((_QWORD *)HeapHandle + 72) - *((_QWORD *)HeapHandle + 83);
-    v20 = *((_QWORD *)HeapHandle + 71);
+    v17 = *((_QWORD *)HeapHandle + 72) - *((_QWORD *)HeapHandle + 83);
+    v18 = *((_QWORD *)HeapHandle + 71);
   }
-  v8 = (*(__int64 (__fastcall **)(_QWORD *, __int64, _QWORD))(a2 + 16))(v18, 32LL, *(_QWORD *)(a2 + 24));
+  v8 = (*(__int64 (__fastcall **)(_QWORD *, __int64, _QWORD))(a2 + 16))(v16, 32LL, *(_QWORD *)(a2 + 24));
   if ( v8 >= 0 )
   {
-    v15 = 0LL;
-    v16 = 0LL;
-    v17 = 0LL;
+    memset(&v15, 0, sizeof(v15));
     if ( v6 )
     {
       v3 = 1;
@@ -70,32 +66,32 @@ __int64 __fastcall RtlpHpStackTraceHeapSerialize(_DWORD *HeapHandle, __int64 a2)
       ++*(_DWORD *)&v6->0;
     }
     RtlLockHeap(HeapHandle);
-    while ( (int)RtlpWalkHeapInternal((__int64)HeapHandle, (__int64)&v15, 1) >= 0 )
+    while ( (int)RtlpWalkHeapInternal((__int64)HeapHandle, &v15, 1) >= 0 )
     {
-      if ( (BYTE2(v16) & 1) != 0 )
+      if ( (v15.Flags & 1) != 0 )
       {
-        v14 = *((_QWORD *)&v15 + 1);
-        v12 = v15;
+        DataSize = v15.DataSize;
+        DataAddress = (__int64)v15.DataAddress;
         v13 = 0LL;
         if ( v6 )
         {
-          Mapping = RtlpHpStackTraceAllocFindMapping((__int64)v6, v15);
+          Mapping = RtlpHpStackTraceAllocFindMapping((__int64)v6, (__int64)v15.DataAddress);
           if ( Mapping )
           {
             v13 = *(_QWORD *)(Mapping + 16);
           }
         }
-        v8 = (*(__int64 (__fastcall **)(__int64 *, __int64, _QWORD))(a2 + 16))(&v12, 24LL, *(_QWORD *)(a2 + 24));
+        v8 = (*(__int64 (__fastcall **)(__int64 *, __int64, _QWORD))(a2 + 16))(&DataAddress, 24LL, *(_QWORD *)(a2 + 24));
         if ( v8 < 0 )
         {
           goto LABEL_19;
         }
       }
     }
-    v12 = 305450479LL;
-    v14 = 0xFFFFFFFFLL;
+    DataAddress = 305450479LL;
+    DataSize = 0xFFFFFFFFLL;
     v13 = 0LL;
-    v8 = (*(__int64 (__fastcall **)(__int64 *, __int64, _QWORD))(a2 + 16))(&v12, 24LL, *(_QWORD *)(a2 + 24));
+    v8 = (*(__int64 (__fastcall **)(__int64 *, __int64, _QWORD))(a2 + 16))(&DataAddress, 24LL, *(_QWORD *)(a2 + 24));
     if ( v8 >= 0 )
     {
       v8 = 0;

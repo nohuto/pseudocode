@@ -18,9 +18,9 @@
 
 char __fastcall IppGroupFragments(__int64 a1, __int128 **a2, __int64 *a3)
 {
-  __int64 v4; // r9
+  __int128 *v4; // r9
   __int64 v5; // rbx
-  __int64 v6; // r8
+  __int128 *v6; // r8
   __int128 **v7; // rdi
   __int64 *v8; // r12
   __int128 *v9; // rax
@@ -45,7 +45,7 @@ char __fastcall IppGroupFragments(__int64 a1, __int128 **a2, __int64 *a3)
   __int64 v29; // rdx
   _QWORD *v30; // r12
   __int64 v31; // [rsp+28h] [rbp-B9h]
-  bool v32; // [rsp+30h] [rbp-B1h]
+  char v32; // [rsp+30h] [rbp-B1h]
   __int64 v33; // [rsp+30h] [rbp-B1h]
   __int64 v34; // [rsp+68h] [rbp-79h] BYREF
   __int64 v35; // [rsp+70h] [rbp-71h] BYREF
@@ -56,9 +56,9 @@ char __fastcall IppGroupFragments(__int64 a1, __int128 **a2, __int64 *a3)
   _QWORD v40[20]; // [rsp+98h] [rbp-49h] BYREF
   __int64 v44; // [rsp+160h] [rbp+7Fh] BYREF
 
-  v4 = (__int64)a2[34];
+  v4 = a2[34];
   v5 = 0LL;
-  v6 = (__int64)a2[1];
+  v6 = a2[1];
   v7 = a2;
   v39 = a2[27];
   v8 = (__int64 *)*((_QWORD *)v39 + 1);
@@ -69,7 +69,19 @@ char __fastcall IppGroupFragments(__int64 a1, __int128 **a2, __int64 *a3)
   v32 = (v9[4] & 0x20) != 0;
   v38 = v8;
   LOWORD(v34) = 0;
-  v10 = IppAddFragmentToGroup(a1, v8, v6, v4, 0, v32, 1, &v34, &v37, (_BYTE *)&v34 + 1, (KIRQL *)&v44, &v35);
+  v10 = IppAddFragmentToGroup(
+          a1,
+          v8,
+          (__int64)v6,
+          (__int64)v4,
+          0,
+          v32,
+          1,
+          &v34,
+          &v37,
+          (_BYTE *)&v34 + 1,
+          (KIRQL *)&v44,
+          &v35);
   if ( v10 < 0 )
   {
     IppTraceReassemblyDrop(v35, a1, *((_DWORD *)v8 + 2));
@@ -86,7 +98,7 @@ char __fastcall IppGroupFragments(__int64 a1, __int128 **a2, __int64 *a3)
       v12 = v7[26];
       if ( *(_DWORD *)v12 == 1701736521 )
       {
-        IppResolveNeighbor(v12, 0LL, 0LL, 0LL);
+        IppResolveNeighbor((__int64)v12, 0LL, 0, 0);
       }
       v13 = (_BYTE)v44 == 2;
       *((_DWORD *)v7[1] + 35) = 0;

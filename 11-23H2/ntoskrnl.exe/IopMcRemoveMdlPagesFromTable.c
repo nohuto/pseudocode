@@ -12,10 +12,10 @@
  *     RtlAvlRemoveNode
  */
 
-_DWORD *__fastcall IopMcRemoveMdlPagesFromTable(__int64 a1, __int64 a2)
+_DWORD *__fastcall IopMcRemoveMdlPagesFromTable(__int64 a1, PMDL a2)
 {
-  int v2; // r8d
-  __int64 v4; // rdi
+  ULONG ByteOffset; // r8d
+  __int64 ByteCount; // rdi
   unsigned __int64 v5; // rdi
   unsigned int v6; // esi
   KIRQL v7; // bl
@@ -33,10 +33,10 @@ _DWORD *__fastcall IopMcRemoveMdlPagesFromTable(__int64 a1, __int64 a2)
   __int64 v19; // rcx
   int v20; // [rsp+40h] [rbp+8h] BYREF
 
-  v2 = *(_DWORD *)(a2 + 44);
-  v4 = *(unsigned int *)(a2 + 40);
+  ByteOffset = a2->ByteOffset;
+  ByteCount = a2->ByteCount;
   v20 = 0;
-  v5 = ((unsigned __int64)(v2 & 0xFFF) + v4 + 4095) >> 12;
+  v5 = ((unsigned __int64)(ByteOffset & 0xFFF) + ByteCount + 4095) >> 12;
   v6 = 0;
   v7 = ExAcquireSpinLockExclusive(&dword_140C5D744);
   if ( (_DWORD)v5 )
@@ -59,7 +59,7 @@ _DWORD *__fastcall IopMcRemoveMdlPagesFromTable(__int64 a1, __int64 a2)
             SchedulerAssist[5] &= v12;
             if ( v13 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -86,7 +86,7 @@ _DWORD *__fastcall IopMcRemoveMdlPagesFromTable(__int64 a1, __int64 a2)
       v16[5] &= v17;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(v15);
+        KiRemoveSystemWorkPriorityKick((__int64)v15);
       }
     }
   }

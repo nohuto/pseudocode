@@ -12,7 +12,7 @@
 
 void __fastcall DXGPROCESS::AcquireDeviceLockForAllDevices(struct _KTHREAD **this, struct DXGADAPTER *a2)
 {
-  char *v4; // rdi
+  struct _KTHREAD **v4; // rdi
   struct _KTHREAD *i; // rbx
   __int64 v6; // rcx
   __int64 v7; // r8
@@ -32,7 +32,7 @@ void __fastcall DXGPROCESS::AcquireDeviceLockForAllDevices(struct _KTHREAD **thi
       0LL,
       0LL);
   }
-  v4 = (char *)(this + 40);
+  v4 = this + 40;
   for ( i = this[40]; i != (struct _KTHREAD *)v4 && i && i != (struct _KTHREAD *)24; i = *(struct _KTHREAD **)i )
   {
     if ( *(struct DXGADAPTER **)(*((_QWORD *)i - 1) + 16LL) == a2

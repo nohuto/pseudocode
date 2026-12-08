@@ -49,9 +49,9 @@ __int64 __fastcall IppCommitSetAllMfeParameters(
   _QWORD *v23; // rcx
   SCOPE_ID *inserted; // rdi
   int *v25; // r14
-  ULONG v26; // eax
-  unsigned int *InterfaceByIndexUnderLock; // rax
-  unsigned int *v28; // r15
+  int v26; // eax
+  volatile signed __int32 *InterfaceByIndexUnderLock; // rax
+  volatile signed __int32 *v28; // r15
   __int64 v29; // rax
   volatile signed __int32 *SubInterfaceByIndexUnderLock; // rax
   _LIST_ENTRY *v31; // r15
@@ -128,7 +128,7 @@ LABEL_41:
     }
     if ( v25[2] )
     {
-      InterfaceByIndexUnderLock = (unsigned int *)IppFindInterfaceByIndexUnderLock(v13, *v25);
+      InterfaceByIndexUnderLock = IppFindInterfaceByIndexUnderLock(v13, *v25);
       v28 = InterfaceByIndexUnderLock;
       if ( !InterfaceByIndexUnderLock )
       {
@@ -138,9 +138,9 @@ LABEL_38:
         IppRemoveMfeUnderLock((__int64)inserted);
         goto LABEL_41;
       }
-      inserted[10].Value = InterfaceByIndexUnderLock[2];
-      inserted[14].Value = IppGetScopeId(InterfaceByIndexUnderLock, (__int64)a4);
-      IppDereferenceInterface(v28);
+      inserted[10].0 = (struct $::$38AB66A4EA7C49F20D686D738A108FEA::$013671E5920392F7B68C675C97F9F7D8)InterfaceByIndexUnderLock[2];
+      inserted[14].Value = IppGetScopeId((_LIST_ENTRY *)InterfaceByIndexUnderLock, (__int64)a4);
+      IppDereferenceInterface((PVOID)v28);
       v29 = 0LL;
       a8 = 0;
       if ( v25[2] )

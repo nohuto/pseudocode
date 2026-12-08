@@ -43,7 +43,7 @@ void __fastcall MiDecrementProtoShareCounts(__int64 a1, __int64 a2)
           SchedulerAssist[5] &= v8;
           if ( v9 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

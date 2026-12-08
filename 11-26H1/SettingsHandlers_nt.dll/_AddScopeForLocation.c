@@ -26,10 +26,11 @@ __int64 __fastcall _AddScopeForLocation(
 
   v6 = *a1;
   v15 = 0LL;
-  if ( (*(int (__fastcall **)(__int64 *, GUID *, struct IShellItem **))(v6 + 160))(
+  if ( (*(int (__fastcall **)(__int64 *, GUID *, struct IShellItem **, __int64))(v6 + 160))(
          a1,
          &GUID_655d1685_2bfd_4f7f_ad22_5ab61c8d8798,
-         &v15) >= 0 )
+         &v15,
+         a4) >= 0 )
   {
     pv = 0LL;
     v10 = ((__int64 (__fastcall *)(struct IShellItem *, _QWORD, GUID *, LPVOID *))v15->lpVtbl[1].QueryInterface)(

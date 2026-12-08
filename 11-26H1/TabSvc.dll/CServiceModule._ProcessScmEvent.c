@@ -36,7 +36,7 @@ __int64 __fastcall CServiceModule::_ProcessScmEvent(
         __int64 a3)
 {
   struct _GUID *v4; // rsi
-  struct _GUID *v5; // r10
+  WPP_TRACE_CONTROL_BLOCK *v5; // r10
   int v6; // r12d
   __int64 v7; // rbx
   ULONG v8; // r14d
@@ -64,11 +64,11 @@ __int64 __fastcall CServiceModule::_ProcessScmEvent(
   int v30; // ebx
   int v31; // ebx
   __int64 v32; // rcx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  __int64 v35; // rcx
-  __int64 v36; // r8
-  __int64 v37; // r9
+  __int64 v33; // r9
+  __int64 v34; // rcx
+  __int64 v35; // r8
+  __int64 v36; // r9
+  __int64 v37; // r8
   __int64 v38; // rcx
   __int64 v39; // r8
   __int64 v40; // r9
@@ -81,9 +81,9 @@ __int64 __fastcall CServiceModule::_ProcessScmEvent(
   __int64 v47; // r8
   __int64 v48; // r8
   __int64 v49; // r9
-  __int64 v50; // r8
+  TRACEHANDLE v50; // r8
   int v51; // edx
-  __int64 v52; // r8
+  __int64 Logger; // r8
   int v53; // r14d
   int v54; // r15d
   int v55; // ebx
@@ -108,10 +108,11 @@ __int64 __fastcall CServiceModule::_ProcessScmEvent(
 
   v4 = (struct _GUID *)this;
   v5 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x44u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::_ProcessScmEvent");
@@ -122,16 +123,16 @@ __int64 __fastcall CServiceModule::_ProcessScmEvent(
   v8 = *((_DWORD *)a2 + 6);
   if ( v6 == 11 )
   {
-    v52 = *(_QWORD *)v5[3].Data4;
-    if ( v52 )
+    Logger = v5[1].Logger;
+    if ( Logger )
     {
-      PrivateTraceEvent(this, 1555, v52, 1);
+      PrivateTraceEvent(this, 1555, Logger, 1);
       v5 = WPP_GLOBAL_Control;
     }
-    if ( v5 != (struct _GUID *)&WPP_GLOBAL_Control && (v5[1].Data4[4] & 0x10) != 0 )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&v5[1].Data1,
+        v5->Logger,
         0x45u,
         (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
         "PENSERVICE_CServiceModule::_ProcessScmEvent");
@@ -162,7 +163,7 @@ __int64 __fastcall CServiceModule::_ProcessScmEvent(
           {
 LABEL_141:
             v5 = WPP_GLOBAL_Control;
-            v50 = *(_QWORD *)WPP_GLOBAL_Control[3].Data4;
+            v50 = WPP_GLOBAL_Control[1].Logger;
             if ( !v50 )
             {
               goto LABEL_145;
@@ -170,10 +171,11 @@ LABEL_141:
             v51 = 1555;
             goto LABEL_143;
           }
-          if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
           {
             WPP_SF_s(
-              *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+              WPP_GLOBAL_Control->Logger,
               0x48u,
               (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
               "PENSERVICE_CServiceModule::_ProcessScmEvent");
@@ -198,10 +200,11 @@ LABEL_141:
           goto LABEL_139;
         }
 LABEL_122:
-        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
         {
           WPP_SF_s(
-            *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+            WPP_GLOBAL_Control->Logger,
             0x47u,
             (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
             "PENSERVICE_CServiceModule::_ProcessScmEvent");
@@ -229,10 +232,11 @@ LABEL_122:
         goto LABEL_140;
       }
     }
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_s(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x46u,
         (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
         "PENSERVICE_CServiceModule::_ProcessScmEvent");
@@ -261,7 +265,7 @@ LABEL_140:
   }
   if ( *((_DWORD *)a2 + 4) == 13 )
   {
-    v47 = *(_QWORD *)v5[3].Data4;
+    v47 = v5[1].Logger;
     if ( v47 )
     {
       PrivateTraceEvent(this, 1564, v47, 1);
@@ -289,7 +293,7 @@ LABEL_140:
         v5 = WPP_GLOBAL_Control;
       }
     }
-    v50 = *(_QWORD *)v5[3].Data4;
+    v50 = v5[1].Logger;
     if ( !v50 )
     {
       goto LABEL_145;
@@ -397,10 +401,10 @@ LABEL_143:
         CPenProcess::EnsureRunning(PenProcess, 0LL, 0, 1);
         break;
       default:
-        if ( v5 != (struct _GUID *)&WPP_GLOBAL_Control && (v5[1].Data4[4] & 4) != 0 )
+        if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 4) != 0 )
         {
           WPP_SF_sll(
-            *(_QWORD *)&v5[1].Data1,
+            v5->Logger,
             0x50u,
             a3,
             "PENSERVICE_CServiceModule::_ProcessScmEvent",
@@ -423,10 +427,10 @@ LABEL_143:
     }
     goto LABEL_144;
   }
-  if ( v5 != (struct _GUID *)&WPP_GLOBAL_Control && (v5[1].Data4[4] & 0x10) != 0 )
+  if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v5[1].Data1,
+      v5->Logger,
       0x49u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::_ProcessScmEvent");
@@ -435,10 +439,10 @@ LABEL_143:
   v27 = v7 - 1;
   if ( !v27 )
   {
-    if ( v5 != (struct _GUID *)&WPP_GLOBAL_Control && (v5[1].Data4[4] & 0x10) != 0 )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_sd(
-        *(_QWORD *)&v5[1].Data1,
+        v5->Logger,
         0x4Au,
         (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
         "PENSERVICE_CServiceModule::_ProcessScmEvent",
@@ -459,10 +463,10 @@ LABEL_143:
   v28 = v27 - 1;
   if ( !v28 )
   {
-    if ( v5 != (struct _GUID *)&WPP_GLOBAL_Control && (v5[1].Data4[4] & 0x10) != 0 )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_sd(
-        *(_QWORD *)&v5[1].Data1,
+        v5->Logger,
         0x4Bu,
         (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
         "PENSERVICE_CServiceModule::_ProcessScmEvent",
@@ -485,10 +489,10 @@ LABEL_143:
   v29 = v28 - 1;
   if ( !v29 )
   {
-    if ( v5 != (struct _GUID *)&WPP_GLOBAL_Control && (v5[1].Data4[4] & 0x10) != 0 )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_sd(
-        *(_QWORD *)&v5[1].Data1,
+        v5->Logger,
         0x4Eu,
         (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
         "PENSERVICE_CServiceModule::_ProcessScmEvent",
@@ -516,16 +520,16 @@ LABEL_88:
   v30 = v29 - 1;
   if ( !v30 )
   {
-    if ( v5 == (struct _GUID *)&WPP_GLOBAL_Control )
+    if ( v5 == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
       return 0LL;
     }
-    if ( (v5[1].Data4[4] & 0x10) == 0 )
+    if ( (v5->Flags[0] & 0x10) == 0 )
     {
       goto LABEL_145;
     }
     WPP_SF_sd(
-      *(_QWORD *)&v5[1].Data1,
+      v5->Logger,
       0x4Fu,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::_ProcessScmEvent",
@@ -537,10 +541,10 @@ LABEL_144:
   v31 = v30 - 1;
   if ( !v31 )
   {
-    if ( v5 != (struct _GUID *)&WPP_GLOBAL_Control && (v5[1].Data4[4] & 0x10) != 0 )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_sd(
-        *(_QWORD *)&v5[1].Data1,
+        v5->Logger,
         0x4Cu,
         (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
         "PENSERVICE_CServiceModule::_ProcessScmEvent",
@@ -552,17 +556,17 @@ LABEL_144:
       v71[0] = v4[5].Data1;
       ppv = "Session logon.";
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>>(
-        v35,
+        v34,
         byte_180041B8C,
+        v35,
         v36,
-        v37,
         (const unsigned __int16 **)&ppv,
         (__int64)v71,
         (__int64)&Data1);
     }
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl) )
     {
-      (*(void (__fastcall **)(struct _GUID *, _QWORD))(*(_QWORD *)&v4->Data1 + 32LL))(v4, v8);
+      (*(void (__fastcall **)(struct _GUID *, _QWORD, __int64))(*(_QWORD *)&v4->Data1 + 32LL))(v4, v8, v37);
     }
     else
     {
@@ -572,10 +576,10 @@ LABEL_144:
   }
   if ( v31 == 1 )
   {
-    if ( v5 != (struct _GUID *)&WPP_GLOBAL_Control && (v5[1].Data4[4] & 0x10) != 0 )
+    if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10) != 0 )
     {
       WPP_SF_sd(
-        *(_QWORD *)&v5[1].Data1,
+        v5->Logger,
         0x4Du,
         (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
         "PENSERVICE_CServiceModule::_ProcessScmEvent",
@@ -587,18 +591,18 @@ LABEL_144:
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>>(
         v32,
         byte_180040D42,
+        a3,
         v33,
-        v34,
         (const unsigned __int16 **)&ppv);
     }
-    (*(void (__fastcall **)(struct _GUID *, _QWORD))(*(_QWORD *)&v4->Data1 + 40LL))(v4, v8);
+    (*(void (__fastcall **)(struct _GUID *, _QWORD, __int64))(*(_QWORD *)&v4->Data1 + 40LL))(v4, v8, a3);
     goto LABEL_144;
   }
 LABEL_145:
-  if ( v5 != (struct _GUID *)&WPP_GLOBAL_Control && (v5[1].Data4[4] & 0x10) != 0 )
+  if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&v5[1].Data1,
+      v5->Logger,
       0x51u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::_ProcessScmEvent");

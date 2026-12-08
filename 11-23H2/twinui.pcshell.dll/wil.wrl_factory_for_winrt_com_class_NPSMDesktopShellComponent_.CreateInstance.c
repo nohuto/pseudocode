@@ -22,7 +22,7 @@ __int64 __fastcall wil::wrl_factory_for_winrt_com_class<NPSMDesktopShellComponen
   __int16 v9; // dx
   unsigned int v10; // ebx
   int v12; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v13; // [rsp+28h] [rbp-30h] BYREF
+  RTL_SRWLOCK v13; // [rsp+28h] [rbp-30h] BYREF
   int v14; // [rsp+30h] [rbp-28h] BYREF
   __int16 v15; // [rsp+34h] [rbp-24h]
   __int16 v16; // [rsp+36h] [rbp-22h]
@@ -64,7 +64,7 @@ __int64 __fastcall wil::wrl_factory_for_winrt_com_class<NPSMDesktopShellComponen
     v23 = *((_BYTE *)a3 + 14);
     v24 = *((_BYTE *)a3 + 15);
     v10 = *winrt::com_ptr<IObjectWithSite>::as(v6, &v12, (__int64)&v14, (__int64)a4);
-    if ( v13 )
+    if ( v13.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v13);
     }

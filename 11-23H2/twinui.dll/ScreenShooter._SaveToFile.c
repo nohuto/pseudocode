@@ -34,7 +34,7 @@ __int64 __fastcall ScreenShooter::_SaveToFile(ScreenShooter *this, HBITMAP a2, c
   }
   else
   {
-    if ( (unsigned int)(LoadStringW(&_ImageBase, 0x1BD2u, Buffer, 260) - 1) > 0x103 )
+    if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0x1BD2u, Buffer, 260) - 1) > 0x103 )
     {
       return (unsigned int)-2147024774;
     }

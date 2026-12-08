@@ -37,7 +37,7 @@ __int64 __fastcall QuickLinkTile::_InitUI(QuickLinkTile *this, PCWSTR *a2, struc
         v7 = DUI_SetDescendentElementText(this, L"eDescription", a2[1], 0LL);
         if ( v7 >= 0 )
         {
-          if ( (unsigned int)(LoadStringW(&_ImageBase, 0xAA0u, Buffer, 260) - 1) <= 0x103 )
+          if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, 0xAA0u, Buffer, 260) - 1) <= 0x103 )
           {
             v8 = *a2;
             v9 = a2[1];

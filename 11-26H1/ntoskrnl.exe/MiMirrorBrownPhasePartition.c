@@ -60,7 +60,7 @@ __int64 __fastcall MiMirrorBrownPhasePartition(__int64 a1, __int64 a2)
     v14 = 0;
     v15 = 0LL;
     v16 = 0LL;
-    result = MiWalkAllBitmapRanges(&qword_140E2F0B8, (__int64)MiWriteBrownPages, (__int64)&v12);
+    result = MiWalkAllBitmapRanges(qword_140E2F0B8, (__int64)MiWriteBrownPages, (__int64)&v12);
     if ( (int)result < 0 || (*(_DWORD *)(a1 + 64) & 1) != 0 || v15 < 0x400 )
     {
       break;

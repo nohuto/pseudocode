@@ -51,7 +51,7 @@ __int64 __fastcall DpiPdoDispatchPower(PDEVICE_OBJECT DeviceObject, PIRP Irp)
   if ( LowPart > *((_DWORD *)DeviceExtension + 71) )
   {
     PoSetPowerState(DeviceObject, DevicePowerState, (POWER_STATE)LowPart);
-    v9 = DpiPdoSetDevicePower((__int64)DeviceObject, LowPart, CurrentStackLocation->Parameters.Create.EaLength);
+    v9 = DpiPdoSetDevicePower(DeviceObject, LowPart, CurrentStackLocation->Parameters.Create.EaLength);
   }
   else if ( LowPart >= *((_DWORD *)DeviceExtension + 71) )
   {
@@ -78,7 +78,7 @@ __int64 __fastcall DpiPdoDispatchPower(PDEVICE_OBJECT DeviceObject, PIRP Irp)
         WdLogSingleEntry1(2LL, (__int64)DeviceObject);
       }
     }
-    v9 = DpiPdoSetDevicePower((__int64)DeviceObject, LowPart, EaLength);
+    v9 = DpiPdoSetDevicePower(DeviceObject, LowPart, EaLength);
     PoSetPowerState(DeviceObject, DevicePowerState, (POWER_STATE)LowPart);
   }
   if ( *((_BYTE *)DeviceExtension + 484) )

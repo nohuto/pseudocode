@@ -57,7 +57,7 @@ __int64 __fastcall GetStreamFromParsingName(const unsigned __int16 *a1, __int64 
     }
     else
     {
-      SafeRelease<IViewSettings>((__int64 *)&ppbc);
+      SafeRelease<IViewSettings>((IUnknown *)&ppbc);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppbc);
   }

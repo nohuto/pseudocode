@@ -19,9 +19,8 @@ __int64 KeChangeMemoryAttributes()
   unsigned __int8 CurrentIrql; // di
   struct _KPRCB *CurrentPrcb; // rsi
   struct _KAFFINITY_EX *ActiveProcessors; // rbx
-  __int64 v3; // rdx
   __int64 result; // rax
-  __int64 v5; // rcx
+  __int64 v4; // rcx
 
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 12 )
@@ -52,12 +51,11 @@ __int64 KeChangeMemoryAttributes()
       0LL,
       0LL,
       0LL);
-    KiIpiStallOnPacketTargetsPrcb(v5, (__int64)CurrentPrcb);
+    KiIpiStallOnPacketTargetsPrcb(v4, CurrentPrcb);
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v3) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

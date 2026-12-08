@@ -55,6 +55,6 @@ void __fastcall MiActivateCombineBlock(__int64 a1, _QWORD *a2)
       v10 = v11;
     }
   }
-  RtlAvlInsertNodeEx((__int64 *)(a1 + 16 * (v8 + 6)), v10, v9, a2);
+  RtlAvlInsertNodeEx((LIST_ENTRY *)(a1 + 16 * (v8 + 6)), v10, v9, a2);
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v7 + a1 + 104));
 }

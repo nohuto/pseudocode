@@ -70,7 +70,7 @@
  *     <none>
  */
 
-_QWORD *__fastcall Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(_QWORD *a1, __int64 a2)
+_QWORD *__fastcall Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(RECT *a1, __int64 a2)
 {
   __int64 *CurrentThreadWin32Thread; // rax
   __int64 v5; // r8
@@ -81,9 +81,9 @@ _QWORD *__fastcall Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagW
   {
     v5 = *CurrentThreadWin32Thread;
   }
-  *a1 = *(_QWORD *)(v5 + 456);
+  *(_QWORD *)&a1->left = *(_QWORD *)(v5 + 456);
   *(_QWORD *)(v5 + 456) = a1;
-  a1[1] = a2;
+  *(_QWORD *)&a1->right = a2;
   HMLockObject(a2);
-  return a1;
+  return &a1->left;
 }

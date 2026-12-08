@@ -27,7 +27,7 @@ char __fastcall CInertiaManager::EndInertia(CInertiaManager *this, __int64 a2, _
   _BYTE v15[16]; // [rsp+60h] [rbp-2F8h] BYREF
   _OWORD v16[45]; // [rsp+70h] [rbp-2E8h] BYREF
 
-  v4 = *(_QWORD *)(W32GetUserSessionState(this, a2, a3) + 20368);
+  v4 = *(_QWORD *)(W32GetUserSessionState(this, a2) + 20368);
   Inertia = (__int64 *)CInertiaManager::QueryInertia((__int64)this, v4, 15);
   if ( Inertia
     && (v12 = 0LL,

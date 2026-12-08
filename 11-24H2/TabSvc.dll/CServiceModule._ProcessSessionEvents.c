@@ -158,11 +158,11 @@ LABEL_31:
                 {
                   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl) )
                   {
-                    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                      && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+                    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                      && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
                     {
                       WPP_SF_s(
-                        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                        WPP_GLOBAL_Control->Logger,
                         0x9Du,
                         (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
                         "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -186,11 +186,11 @@ LABEL_31:
                         {
                           if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl) )
                           {
-                            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+                            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
                             {
                               WPP_SF_s(
-                                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                                WPP_GLOBAL_Control->Logger,
                                 0x9Cu,
                                 (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
                                 "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -201,11 +201,11 @@ LABEL_31:
                         }
                         return;
                       }
-                      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                        && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+                      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
                       {
                         WPP_SF_s(
-                          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                          WPP_GLOBAL_Control->Logger,
                           0x9Bu,
                           (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
                           "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -219,11 +219,11 @@ LABEL_31:
                     }
                     else
                     {
-                      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                        && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+                      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
                       {
                         WPP_SF_s(
-                          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                          WPP_GLOBAL_Control->Logger,
                           0x9Au,
                           (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
                           "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -241,11 +241,11 @@ LABEL_31:
                 }
                 else
                 {
-                  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-                    && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+                  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
                   {
                     WPP_SF_s(
-                      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                      WPP_GLOBAL_Control->Logger,
                       0x99u,
                       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
                       "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -292,11 +292,11 @@ LABEL_31:
         {
           if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl) )
           {
-            if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control
-              && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+            if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+              && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
             {
               WPP_SF_s(
-                *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+                WPP_GLOBAL_Control->Logger,
                 0x9Eu,
                 (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
                 "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -312,10 +312,11 @@ LABEL_31:
       {
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl) )
         {
-          if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
           {
             WPP_SF_s(
-              *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+              WPP_GLOBAL_Control->Logger,
               0x9Fu,
               (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
               "PENSERVICE_CServiceModule::_ProcessSessionEvents");
@@ -337,10 +338,11 @@ LABEL_31:
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TSR61092462>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_TSR61092462>::GetImpl'::`2'::impl) )
       {
-        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
         {
           WPP_SF_s(
-            *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+            WPP_GLOBAL_Control->Logger,
             0xA0u,
             (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
             "PENSERVICE_CServiceModule::_ProcessSessionEvents");

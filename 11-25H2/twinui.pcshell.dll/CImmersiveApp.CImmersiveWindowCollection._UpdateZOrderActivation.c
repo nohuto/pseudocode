@@ -45,10 +45,10 @@ __int64 __fastcall CImmersiveApp::CImmersiveWindowCollection::_UpdateZOrderActiv
     v7 = *(_QWORD *)(*(_QWORD *)v5 + 8LL);
     v10 = (struct ITaskWindow *)v7;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v10);
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       v8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v7 + 32LL))(v7);
-      WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Eu, &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids, v8);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x1Eu, &WPP_f26637f711bb32cbd25b0bd5f8e98646_Traceguids, v8);
     }
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v7 + 160LL))(v7, 0LL);
     (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v7 + 248LL))(v7, 0LL);

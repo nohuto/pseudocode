@@ -40,7 +40,7 @@
 // Hidden C++ exception states: #wind=6
 _BOOL8 __fastcall CRunDlg::OKPushed(CRunDlg *this)
 {
-  TraceLoggingCorrelationVector *v1; // r15
+  CRunDlg *v1; // r15
   MaliciousTextScanning **v3; // r12
   unsigned __int8 Variant; // di
   bool DoesUserTrustTextPrompt; // bl
@@ -68,7 +68,7 @@ _BOOL8 __fastcall CRunDlg::OKPushed(CRunDlg *this)
   char v27; // [rsp+40h] [rbp-688h]
   bool v28; // [rsp+41h] [rbp-687h]
   unsigned __int16 *v29; // [rsp+48h] [rbp-680h] BYREF
-  TraceLoggingCorrelationVector *v30; // [rsp+50h] [rbp-678h] BYREF
+  CRunDlg *v30; // [rsp+50h] [rbp-678h] BYREF
   char v31; // [rsp+58h] [rbp-670h]
   TraceLoggingCorrelationVector *v32; // [rsp+60h] [rbp-668h] BYREF
   LPARAM lParam[2]; // [rsp+68h] [rbp-660h] BYREF
@@ -105,7 +105,7 @@ _BOOL8 __fastcall CRunDlg::OKPushed(CRunDlg *this)
     try
     {
       if ( MaliciousTextScanning::Scanner::TryDoesTextContainMaliciousContent(
-             (TraceLoggingCorrelationVector *)((char *)v1 + 280),
+             (CRunDlg *)((char *)v1 + 280),
              (const unsigned __int16 *)String,
              L"Microsoft Win32 Run Dialog")
         && (Variant == 3 || Variant == 2 && !*((_BYTE *)v1 + 336)) )
@@ -188,7 +188,7 @@ _BOOL8 __fastcall CRunDlg::OKPushed(CRunDlg *this)
   {
     v28 = 1;
   }
-  TelemetryCorrelationVector::Increment(&v40, (TraceLoggingCorrelationVector *)((char *)v1 + 120));
+  TelemetryCorrelationVector::Increment(&v40, (CRunDlg *)((char *)v1 + 120));
   TelemetryCorrelationVector::Make(&v32, v40);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v40);
   Microsoft::WRL::Details::Make<TelemetryCorrelationVectorServiceProvider,wistd::unique_ptr<TraceLoggingCorrelationVector,wistd::default_delete<TraceLoggingCorrelationVector>>>(

@@ -193,7 +193,8 @@ LABEL_27:
     {
       LOWORD(v27) = 12;
     }
-    if ( (unsigned int)IsInboundTransportClassifyNeeded(v27, a9, v41) || !(unsigned int)KfdIsLayerEmpty(78LL) )
+    if ( (unsigned int)IsInboundTransportClassifyNeeded(v27, (NET_BUFFER_LIST *)a9, v41)
+      || !(unsigned int)KfdIsLayerEmpty(78LL) )
     {
       LOWORD(v11) = v38;
       goto LABEL_13;

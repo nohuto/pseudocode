@@ -22,7 +22,7 @@ __int64 __fastcall TxfAllocateTopsRange(
 {
   __int64 v9; // r13
   __int64 v10; // rbx
-  ULONG v11; // r14d
+  unsigned int v11; // r14d
   __int64 v12; // rcx
   ULONG ClearBits; // eax
   __int64 v14; // rsi

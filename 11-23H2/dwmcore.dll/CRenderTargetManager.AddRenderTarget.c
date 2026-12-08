@@ -21,9 +21,9 @@ void __fastcall CRenderTargetManager::AddRenderTarget(CRenderTargetManager *this
   _BYTE *v4; // rdx
   _BYTE *v5; // rdx
   __int64 v6; // [rsp+30h] [rbp+8h] BYREF
-  struct CRenderTarget *v7; // [rsp+38h] [rbp+10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v7; // [rsp+38h] [rbp+10h] BYREF
 
-  v7 = a2;
+  v7.Ptr = (ULONGLONG)a2;
   if ( *((_BYTE *)this + 576) || *((_QWORD *)this + 71) == GetCurrentFrameId() )
   {
     v5 = (_BYTE *)*((_QWORD *)this + 5);

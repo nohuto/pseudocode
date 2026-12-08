@@ -15,7 +15,7 @@ __int64 PopInitializeWin32kActivator()
   __int64 v3; // [rsp+30h] [rbp-18h]
 
   qword_140F0EC68 = 0LL;
-  PopWin32kPowerRequestStatus = 0LL;
+  PopWin32kPowerRequestStatus[0] = 0LL;
   PopInitializeWorkItem((__int64)&unk_140F0EE18, (__int64)PopWin32kActivatorWorker, 0LL);
   DWORD1(v2) &= v0;
   v3 &= v0;

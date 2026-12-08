@@ -10,16 +10,16 @@
 void KeResumeThreadCycleAccumulation()
 {
   struct _KPRCB *CurrentPrcb; // rcx
-  __int64 CurrentThread; // rdx
+  _KTHREAD *CurrentThread; // rdx
   struct _KPRCB *v2; // rcx
   signed __int32 *SchedulerAssist; // r8
   signed __int32 v4; // eax
   signed __int32 v5; // ett
 
   CurrentPrcb = KeGetCurrentPrcb();
-  CurrentThread = (__int64)CurrentPrcb->CurrentThread;
+  CurrentThread = CurrentPrcb->CurrentThread;
   _disable();
-  KiStartThreadCycleAccumulation((__int64)CurrentPrcb, CurrentThread, 0LL);
+  KiStartThreadCycleAccumulation(CurrentPrcb, CurrentThread, 0LL);
   v2 = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)v2->SchedulerAssist;
   if ( SchedulerAssist )
@@ -34,7 +34,7 @@ void KeResumeThreadCycleAccumulation()
     while ( v5 != v4 );
     if ( (v4 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(v2);
+      KiRemoveSystemWorkPriorityKick((__int64)v2);
     }
   }
   _enable();

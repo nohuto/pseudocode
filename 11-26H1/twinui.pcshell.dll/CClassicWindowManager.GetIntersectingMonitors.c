@@ -359,7 +359,7 @@ LABEL_61:
           v71 = v18;
           p_p_pv = &p_pv;
           v33 = _lambda_8310241115156db3d8926b31d9f5a4c3_::_lambda_8310241115156db3d8926b31d9f5a4c3_(
-                  v84,
+                  (HSTRING_HEADER *)v84,
                   v78,
                   (__int64)&v71,
                   (__int64)&p_p_pv);
@@ -506,7 +506,7 @@ LABEL_83:
     {
       v86 = 0LL;
       v65 = v4[25];
-      v66 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v65 + 88LL);
+      v66 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, GUID *, _QWORD **))(*(_QWORD *)v65 + 88LL);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v86);
       v9 = v66(v65, a2, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &v86);
       if ( v9 >= 0 )

@@ -54,7 +54,7 @@ __int64 __fastcall SMKM_STORE<SM_TRAITS>::SmStHelperSendCommand(__int64 a1, int 
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 6024), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 6024));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 6024));
       }
       KeAbPostRelease(a1 + 6024);
       CurrentThread = KeGetCurrentThread();

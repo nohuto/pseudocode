@@ -55,7 +55,7 @@ LARGE_INTEGER __stdcall CcGetFlushedValidData(PSECTION_OBJECT_POINTERS SectionOb
     SharedCacheMap = (char *)SectionObjectPointer->SharedCacheMap;
 LABEL_3:
     v5 = *((_QWORD *)SharedCacheMap + 67);
-    if ( *(_QWORD *)(MmGetControlAreaPartition((__int64)SectionObjectPointer) + 8) != v5 )
+    if ( *(_QWORD *)(MmGetControlAreaPartition(SectionObjectPointer) + 8) != v5 )
     {
       KeBugCheckEx(0x34u, 0x2416uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
     }
@@ -86,7 +86,7 @@ LABEL_3:
       ExReleaseFastMutex((PFAST_MUTEX)(SharedCacheMap + 288));
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v5 + 768), &v34);
       CcDecrementOpenCount((__int64)SharedCacheMap);
-      KxReleaseQueuedSpinLock((signed __int64)&v34);
+      KxReleaseQueuedSpinLock(&v34);
       OldIrql = v34.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -100,7 +100,7 @@ LABEL_3:
           SchedulerAssist[5] &= v33;
           if ( v18 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -115,7 +115,7 @@ LABEL_3:
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*((_QWORD *)SharedCacheMap + 67) + 768LL), &v34);
     ++*((_DWORD *)SharedCacheMap + 1);
     ++*((_DWORD *)SharedCacheMap + 136);
-    KxReleaseQueuedSpinLock((signed __int64)&v34);
+    KxReleaseQueuedSpinLock(&v34);
     v19 = v34.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -129,12 +129,12 @@ LABEL_3:
         v22[5] &= v23;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(v21);
+          KiRemoveSystemWorkPriorityKick((__int64)v21);
         }
       }
     }
     __writecr8(v19);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v24 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -148,7 +148,7 @@ LABEL_3:
         v27[5] &= v28;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(v26);
+          KiRemoveSystemWorkPriorityKick((__int64)v26);
         }
       }
     }
@@ -156,7 +156,7 @@ LABEL_3:
     ExAcquireFastMutex((PFAST_MUTEX)(SharedCacheMap + 288));
     goto LABEL_3;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v13 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -170,7 +170,7 @@ LABEL_3:
       v16[5] &= v17;
       if ( v18 )
       {
-        KiRemoveSystemWorkPriorityKick(v15);
+        KiRemoveSystemWorkPriorityKick((__int64)v15);
       }
     }
   }

@@ -50,7 +50,7 @@ void __fastcall EtwpUnlockBufferList(__int64 a1, unsigned __int8 *a2)
         SchedulerAssist[5] &= v8;
         if ( v2 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

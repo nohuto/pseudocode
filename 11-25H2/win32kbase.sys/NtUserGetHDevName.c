@@ -75,7 +75,7 @@ _BOOL8 __fastcall NtUserGetHDevName(int a1, ULONG64 a2, __int64 a3)
     LOWORD(a1) = HIWORD(a1) & 0x7FFF;
     if ( ((HIWORD(a1) & 0x7FFF) == *(_WORD *)(v14 + 26)
        || (_WORD)a1 == 0x7FFF
-       || !(_WORD)a1 && PsGetCurrentProcessWow64Process())
+       || !(_WORD)a1 && PsGetCurrentProcessWow64Process(v17))
       && (*(_BYTE *)(v14 + 25) & 1) == 0
       && *(_BYTE *)(v14 + 24) == 12 )
     {

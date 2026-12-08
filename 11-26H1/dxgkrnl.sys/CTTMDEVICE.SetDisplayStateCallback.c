@@ -57,7 +57,7 @@ __int64 __fastcall CTTMDEVICE::SetDisplayStateCallback(_EX_RUNDOWN_REF *a1, int 
   unsigned int v41; // edi
   int v42; // eax
   __int64 v43; // rbx
-  CDisplayScenarioContextScope *v44; // rcx
+  char *v44; // rcx
   unsigned __int64 *i; // rax
   int v46; // eax
   __int64 v47; // rbx
@@ -380,7 +380,7 @@ LABEL_42:
       v72[0] = 0;
       CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v72, 0LL, 0x36u, 0);
       v67 = 4;
-      v48 = DxgkPowerOnOffMonitor((__int64)Count, v56, v61, &v67, 0, v73);
+      v48 = DxgkPowerOnOffMonitor(Count, v56, v61, &v67, 0, v73);
       v57 = v48;
       if ( v48 < 0 )
       {
@@ -398,7 +398,7 @@ LABEL_42:
           0LL,
           0LL);
       }
-      v44 = (CDisplayScenarioContextScope *)v72;
+      v44 = v72;
       goto LABEL_75;
     }
     if ( (_DWORD)v3 != 2 )
@@ -425,7 +425,7 @@ LABEL_76:
       v70[0] = 0;
       CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v70, 0LL, 0x37u, 0);
       v66 = 1;
-      v42 = DxgkPowerOnOffMonitor((__int64)Count, v56, v61, &v66, 0, v71);
+      v42 = DxgkPowerOnOffMonitor(Count, v56, v61, &v66, 0, v71);
       v57 = v42;
       if ( v42 < 0 )
       {
@@ -443,9 +443,9 @@ LABEL_76:
           0LL,
           0LL);
       }
-      v44 = (CDisplayScenarioContextScope *)v70;
+      v44 = v70;
 LABEL_75:
-      CDisplayScenarioContextScope::~CDisplayScenarioContextScope(v44);
+      CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v44);
       goto LABEL_76;
     }
     for ( i = 0LL; ; i = (unsigned __int64 *)(unsigned int)(v63 + 1) )

@@ -23,7 +23,7 @@ __int64 __fastcall CBackupLocationManager::_CreateNewShortcut(
 {
   int NewFile; // ebx
   struct IShellLinkW *ppv; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 *v14; // [rsp+38h] [rbp-C8h] BYREF
+  struct IPropertyStore *v14; // [rsp+38h] [rbp-C8h] BYREF
   WCHAR v15[264]; // [rsp+40h] [rbp-C0h] BYREF
   WCHAR pszPath[264]; // [rsp+250h] [rbp+150h] BYREF
 
@@ -47,7 +47,7 @@ __int64 __fastcall CBackupLocationManager::_CreateNewShortcut(
             goto LABEL_20;
           }
           v14 = 0LL;
-          NewFile = ((__int64 (__fastcall *)(struct IShellLinkW *, GUID *, __int64 **))ppv->lpVtbl->QueryInterface)(
+          NewFile = ((__int64 (__fastcall *)(struct IShellLinkW *, GUID *, struct IPropertyStore **))ppv->lpVtbl->QueryInterface)(
                       ppv,
                       &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
                       &v14);
@@ -56,9 +56,9 @@ __int64 __fastcall CBackupLocationManager::_CreateNewShortcut(
             NewFile = IPropertyStore_SetString(v14, (__int64)&PKEY_AppUserModel_ID, (__int64)a6);
             if ( NewFile >= 0 )
             {
-              NewFile = (*(__int64 (__fastcall **)(__int64 *))(*v14 + 56))(v14);
+              NewFile = ((__int64 (__fastcall *)(struct IPropertyStore *))v14->lpVtbl->Commit)(v14);
             }
-            (*(void (__fastcall **)(__int64 *))(*v14 + 16))(v14);
+            ((void (__fastcall *)(struct IPropertyStore *))v14->lpVtbl->Release)(v14);
             if ( NewFile >= 0 )
             {
 LABEL_20:

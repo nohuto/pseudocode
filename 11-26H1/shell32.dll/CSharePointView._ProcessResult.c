@@ -24,9 +24,10 @@ __int64 __fastcall CSharePointView::_ProcessResult(
   PCSTR psz2; // [rsp+38h] [rbp-C8h] BYREF
   unsigned __int16 v13[2048]; // [rsp+40h] [rbp-C0h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids);
   }
   *a3 = 0;
   *a5 = 0;
@@ -71,9 +72,10 @@ LABEL_15:
   }
   v9 = StrCmpNA("</body>\n</html>", psz2, 15) != 0 ? 0x80004005 : 0;
 LABEL_20:
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0 )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids, v9);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xBu, (__int64)&WPP_d1a5e9b6dfd335a295f555487fd2aa35_Traceguids, v9);
   }
   return (unsigned int)v9;
 }

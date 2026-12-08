@@ -45,7 +45,7 @@ __int64 __fastcall PopUpdateConsoleDisplayState(__int64 a1)
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopSystemIdleLock);
     PopUpdateLastUserInputTime();
     dword_140E0B6C4 = v1;
-    return PopReleaseRwLock(&PopSystemIdleLock);
+    return PopReleaseRwLock((UNICODE_STRING *)&PopSystemIdleLock);
   }
   return result;
 }

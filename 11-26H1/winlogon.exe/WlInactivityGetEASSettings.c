@@ -14,7 +14,7 @@ void __fastcall WlInactivityGetEASSettings(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
 {
   unsigned int v3; // ebp
   int Policies; // eax
-  CMachine *v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   unsigned int v6; // ebx
   char *v7; // rdi
   unsigned int v8; // ecx
@@ -44,9 +44,9 @@ void __fastcall WlInactivityGetEASSettings(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
     if ( Policies == -1073283051 )
     {
       v5 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 3u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
+        || WPP_GLOBAL_Control->Level < 3u )
       {
         goto LABEL_4;
       }
@@ -56,16 +56,16 @@ void __fastcall WlInactivityGetEASSettings(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
     else
     {
       v5 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-        || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x20000) == 0
-        || *((_BYTE *)WPP_GLOBAL_Control + 25) < 3u )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
+        || WPP_GLOBAL_Control->Level < 3u )
       {
         goto LABEL_4;
       }
       v11 = 15;
       v12 = Policies;
     }
-    WPP_SF_d(*((_QWORD *)v5 + 2), v11, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v12);
+    WPP_SF_d(v5->Logger, v11, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v12);
     CMachine::RegQueryDWORD(
       v13,
       L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
@@ -86,9 +86,9 @@ void __fastcall WlInactivityGetEASSettings(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
       if ( *(_DWORD *)&v7[v15] == 7 && *(_WORD *)&v7[v15 + 8] == 19 )
       {
         v3 = *(_DWORD *)&v7[v15 + 16];
-        if ( v5 != (CMachine *)&WPP_GLOBAL_Control && (*((_DWORD *)v5 + 7) & 0x20000) != 0 && *((_BYTE *)v5 + 25) >= 4u )
+        if ( v5 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v5->Flags[0] & 0x20000) != 0 && v5->Level >= 4u )
         {
-          WPP_SF_d(*((_QWORD *)v5 + 2), 0x10u, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v3);
+          WPP_SF_d(v5->Logger, 0x10u, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids, v3);
           v5 = WPP_GLOBAL_Control;
         }
       }
@@ -114,7 +114,7 @@ void __fastcall WlInactivityGetEASSettings(struct _WLSM_GLOBAL_CONTEXT *a1, unsi
   }
 LABEL_4:
   CMachine::RegQueryDWORD(
-    v5,
+    (CMachine *)v5,
     L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
     L"InactivityTimeoutSecs",
     0,

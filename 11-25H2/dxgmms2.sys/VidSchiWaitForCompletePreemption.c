@@ -24,7 +24,7 @@ __int64 __fastcall VidSchiWaitForCompletePreemption(__int64 a1)
   v5[5] = 1;
   v5[12] = v3;
   VidSchiProfilePerformanceTick(18LL, v1, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL);
-  LODWORD(v2) = VidSchWaitForCompletionEvent(v1, v5, 0xFFFFFFFFLL);
+  LODWORD(v2) = VidSchWaitForCompletionEvent(v1, (__int64)v5, 0xFFFFFFFFLL);
   VidSchiProfilePerformanceTick(19LL, v1, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL);
   return (unsigned int)v2;
 }

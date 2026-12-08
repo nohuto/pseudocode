@@ -9,15 +9,19 @@
  *     memset_0
  */
 
-int __fastcall AuthzBasepQueryClaimAttributesToken(unsigned int *a1, _OWORD *a2, unsigned int a3, _DWORD *a4)
+int __fastcall AuthzBasepQueryClaimAttributesToken(
+        unsigned int *a1,
+        _OWORD *a2,
+        unsigned int a3,
+        _RTL_ELEVATION_FLAGS *a4)
 {
   bool v5; // zf
   size_t v7; // rbp
   int result; // eax
-  int v10; // ebx
+  ULONG v10; // ebx
   size_t v11; // [rsp+40h] [rbp+8h] BYREF
 
-  *a4 = 0;
+  a4->Flags = 0;
   v5 = *a1 == 0;
   v7 = a3;
   v11 = 0LL;
@@ -33,7 +37,7 @@ int __fastcall AuthzBasepQueryClaimAttributesToken(unsigned int *a1, _OWORD *a2,
       *a2 = 0LL;
       *(_WORD *)a2 = 1;
     }
-    *a4 = 16;
+    a4->Flags = 16;
   }
   else
   {
@@ -52,7 +56,7 @@ int __fastcall AuthzBasepQueryClaimAttributesToken(unsigned int *a1, _OWORD *a2,
         {
           result = -1073741789;
         }
-        *a4 = v10;
+        a4->Flags = v10;
       }
       else
       {

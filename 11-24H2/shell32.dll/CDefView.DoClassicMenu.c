@@ -40,7 +40,7 @@ void __fastcall CDefView::DoClassicMenu(
   volatile signed __int32 *v17; // [rsp+38h] [rbp-69h] BYREF
   volatile signed __int32 *v18; // [rsp+40h] [rbp-61h] BYREF
   volatile signed __int32 *v19; // [rsp+48h] [rbp-59h] BYREF
-  __int128 v20; // [rsp+50h] [rbp-51h] BYREF
+  _EVENT_DATA_DESCRIPTOR v20; // [rsp+50h] [rbp-51h] BYREF
   void **v21; // [rsp+60h] [rbp-41h] BYREF
   char v22[48]; // [rsp+68h] [rbp-39h] BYREF
   volatile signed __int32 *v23; // [rsp+98h] [rbp-9h]

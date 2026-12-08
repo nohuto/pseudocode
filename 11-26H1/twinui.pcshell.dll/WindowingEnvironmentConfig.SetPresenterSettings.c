@@ -39,7 +39,7 @@ __int64 __fastcall WindowingEnvironmentConfig::SetPresenterSettings(__int64 a1, 
     if ( v12 != *(_DWORD *)(a1 + 64) )
     {
       v4 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-             v9,
+             (struct tagRECT *)v9,
              a1 - 32,
              (__int64)&v12);
       CurrentThreadId = GetCurrentThreadId();

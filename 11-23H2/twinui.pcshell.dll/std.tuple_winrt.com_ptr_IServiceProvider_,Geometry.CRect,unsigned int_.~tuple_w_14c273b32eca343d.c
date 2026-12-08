@@ -9,11 +9,11 @@
 __int64 __fastcall std::tuple<winrt::com_ptr<IServiceProvider>,Geometry::CRect,unsigned int>::~tuple<winrt::com_ptr<IServiceProvider>,Geometry::CRect,unsigned int>(
         __int64 a1)
 {
-  __int64 *v1; // rcx
+  RTL_SRWLOCK *v1; // rcx
   __int64 result; // rax
 
-  v1 = (__int64 *)(a1 + 24);
-  if ( *v1 )
+  v1 = (RTL_SRWLOCK *)(a1 + 24);
+  if ( v1->Ptr )
   {
     return winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v1);
   }

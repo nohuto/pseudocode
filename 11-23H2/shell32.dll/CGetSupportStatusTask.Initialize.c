@@ -23,7 +23,7 @@ int __fastcall CGetSupportStatusTask::Initialize(
   v8 = a3;
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 2);
   result = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-             (__int64 *)this + 2,
+             (struct IUnknown *)this + 2,
              &GUID_1af3a467_214f_4298_908e_06b03e0b39f9,
              &v8,
              &v9);

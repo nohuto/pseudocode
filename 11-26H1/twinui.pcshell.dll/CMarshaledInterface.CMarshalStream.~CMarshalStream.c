@@ -15,7 +15,7 @@ void __fastcall CMarshaledInterface::CMarshalStream::~CMarshalStream(CMarshaledI
   bool v3; // zf
   __int64 *v4; // rax
   IStream *v5; // rcx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v6; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = (LPSTREAM *)((char *)this + 16);
   v3 = *((_QWORD *)this + 2) == 0LL;
@@ -29,12 +29,12 @@ void __fastcall CMarshaledInterface::CMarshalStream::~CMarshalStream(CMarshaledI
     }
     else
     {
-      v6 = 0LL;
+      v6.lpVtbl = 0LL;
       v4 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v6);
       v5 = *v1;
       *v1 = 0LL;
       CoGetInterfaceAndReleaseStream(v5, &GUID_00000000_0000_0000_c000_000000000046, (LPVOID *)v4);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v6);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v6);
     }
   }
   Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackage>::~ComPtr<Windows::Internal::StateRepository::IPackage>((__int64 *)this + 4);

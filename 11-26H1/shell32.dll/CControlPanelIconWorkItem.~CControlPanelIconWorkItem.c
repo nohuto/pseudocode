@@ -26,7 +26,7 @@ void __fastcall CControlPanelIconWorkItem::~CControlPanelIconWorkItem(CControlPa
   CControlPanelItem::Release(*((CControlPanelItem **)this + 10));
   DestroyIcon(*((HICON *)this + 11));
   *((_QWORD *)this + 11) = 0LL;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
   *(_QWORD *)this = &CFrameWorkItem::`vftable';
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 24));
 }

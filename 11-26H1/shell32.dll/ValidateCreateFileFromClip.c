@@ -191,8 +191,8 @@ LABEL_29:
       if ( (unsigned int)((_DWORD)pidl - 2) >= 2 )
       {
 LABEL_44:
-        SafeRelease<IUpdatableItemSet>((__int64 *)&v24);
-        SafeRelease<IUpdatableItemSet>((__int64 *)&ppv);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&v24);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)&ppv);
         v16 = v18;
         goto LABEL_45;
       }

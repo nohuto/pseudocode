@@ -68,7 +68,7 @@ __int64 __fastcall CPreComputeContext::ProcessPostSubgraphWindowBackdropInput(
   FLOAT v36; // xmm5_4
   __m128 v37; // xmm1
   CPolygonShape *v38; // rsi
-  __int64 (__fastcall *v39)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v39)(__int64, struct D2D_RECT_F *, __int64); // rax
   _OWORD *v40; // rcx
   unsigned __int64 v41; // r14
   __int64 v42; // rcx
@@ -371,8 +371,8 @@ LABEL_31:
         *(_OWORD *)&v95[0].x = 0LL;
         if ( v91[0] )
         {
-          v39 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v91[0] + 48LL);
-          if ( (char *)v39 == (char *)CRectanglesShape::GetTightBounds )
+          v39 = *(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *, __int64))(*(_QWORD *)v91[0] + 48LL);
+          if ( v39 == CRectanglesShape::GetTightBounds )
           {
             v40 = (_OWORD *)*((_QWORD *)v91[0] + 2);
             if ( *((_OWORD **)v91[0] + 3) != v40 )
@@ -469,7 +469,7 @@ LABEL_59:
             }
             else
             {
-              TightBounds = v39((__int64)v91[0], (__int64)v95, (__int64)v88);
+              TightBounds = v39((__int64)v91[0], (struct D2D_RECT_F *)v95, (__int64)v88);
             }
             if ( TightBounds >= 0 )
             {

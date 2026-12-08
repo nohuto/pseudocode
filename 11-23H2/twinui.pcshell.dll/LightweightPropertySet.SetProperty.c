@@ -22,7 +22,7 @@ __int64 __fastcall LightweightPropertySet::SetProperty(
         unsigned int a3,
         HWND a4)
 {
-  unsigned __int64 v5; // r15
+  void *v5; // r15
   __int64 v8; // rdi
   int *v9; // rax
   __int64 v10; // rbx
@@ -42,7 +42,7 @@ __int64 __fastcall LightweightPropertySet::SetProperty(
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   __int64 v26; // [rsp+50h] [rbp+8h] BYREF
 
-  v5 = a3;
+  v5 = (void *)a3;
   v8 = 0LL;
   if ( !*((_QWORD *)this + 1) )
   {
@@ -140,11 +140,11 @@ LABEL_30:
   v26 = *(_QWORD *)(*(_QWORD *)this + 8 * v8);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v26);
 LABEL_18:
-  *(_DWORD *)(v10 + 16) = v5;
+  *(_DWORD *)(v10 + 16) = (_DWORD)v5;
   if ( a4 )
   {
     StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)(v10 + 8), 0LL);
-    SetPropW(a4, StringRawBuffer, (HANDLE)v5);
+    SetPropW(a4, StringRawBuffer, v5);
   }
   v13 = 0;
 LABEL_21:

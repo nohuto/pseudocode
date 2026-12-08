@@ -86,11 +86,11 @@ __int64 __fastcall ExGenRandom(int a1)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpLFGRngLock, 0LL) )
     {
-      KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&ExpLFGRngLock);
+      KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&ExpLFGRngLock);
     }
   }
   else
@@ -125,7 +125,7 @@ __int64 __fastcall ExGenRandom(int a1)
     *((_DWORD *)v4 + 55) = v7;
     *((_DWORD *)v4 + 56) = v8;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd64(&ExpLFGRngLock, 0LL);
   }

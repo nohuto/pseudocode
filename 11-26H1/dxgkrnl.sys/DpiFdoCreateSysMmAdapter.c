@@ -25,8 +25,8 @@ __int64 __fastcall DpiFdoCreateSysMmAdapter(struct _DEVICE_OBJECT *a1, __int64 a
   int SysMmAdapterCaps; // r15d
   __int64 v10; // r12
   char *v11; // rdi
-  __int64 v12; // r13
-  __int64 v13; // rax
+  struct _DEVICE_OBJECT *v12; // r13
+  __int64 DeviceExtension; // rax
   __int64 v14; // r13
   __int64 v15; // rcx
   __int64 (__fastcall *v16)(__int64, _QWORD *); // rax
@@ -85,15 +85,15 @@ LABEL_49:
     *(_QWORD *)v11 = 0x7FFFFFFFFFFFFFFFLL;
     if ( (_DWORD)v5 == 1 )
     {
-      v12 = (__int64)a1;
-      v13 = a2;
+      v12 = a1;
+      DeviceExtension = a2;
     }
     else
     {
-      v12 = *(_QWORD *)(*(_QWORD *)(a2 + 2832) + 8 * v10);
-      v13 = *(_QWORD *)(v12 + 64);
+      v12 = *(struct _DEVICE_OBJECT **)(*(_QWORD *)(a2 + 2832) + 8 * v10);
+      DeviceExtension = (__int64)v12->DeviceExtension;
     }
-    *((_DWORD *)v11 + 2) = *(_DWORD *)(v13 + 1120);
+    *((_DWORD *)v11 + 2) = *(_DWORD *)(DeviceExtension + 1120);
     if ( *(_BYTE *)(a2 + 480) || *(_BYTE *)(a2 + 481) || *(_BYTE *)(a2 + 1158) || *(_BYTE *)(a2 + 2718) )
     {
       *((_DWORD *)v11 + 3) |= 1u;
@@ -107,7 +107,13 @@ LABEL_49:
     }
     if ( (unsigned int)Feature_631TieGpuVaIommuBrBugFixes__private_IsEnabledDeviceUsageNoInline() )
     {
-      SysMmAdapterCaps = DpiFdoQuerySysMmAdapterCaps(a2, v12, v10, v26, *(_QWORD *)(a2 + 48), (__int64)&Pool2[24 * v10]);
+      SysMmAdapterCaps = DpiFdoQuerySysMmAdapterCaps(
+                           a2,
+                           (__int64)v12,
+                           v10,
+                           v26,
+                           *(_QWORD *)(a2 + 48),
+                           (__int64)&Pool2[24 * v10]);
     }
     if ( !*(_BYTE *)(a2 + 2716) )
     {

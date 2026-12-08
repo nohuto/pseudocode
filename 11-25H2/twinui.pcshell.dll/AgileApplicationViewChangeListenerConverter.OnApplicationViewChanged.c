@@ -39,14 +39,14 @@ __int64 __fastcall AgileApplicationViewChangeListenerConverter::OnApplicationVie
   int v15; // ecx
   BOOL v16; // eax
   RTL_SRWLOCK *v17; // r15
-  __int64 (__fastcall *v18)(RTL_SRWLOCK *, CWin32ApplicationView *, int, const char *); // rax
+  __int64 (__fastcall *v18)(RTL_SRWLOCK *, __int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **), int); // rax
   unsigned int v19; // eax
   HWND WindowForView; // rdi
   HWND Ptr; // rbx
   int v23; // eax
   int v24; // ebx
   __int64 v25; // rcx
-  __int64 (__fastcall *v26)(); // rax
+  __int64 (__fastcall *v26)(__int64, GUID *, APTTYPEQUALIFIER *); // rax
   int Interface; // eax
   unsigned int v28; // ebx
   __int64 (__fastcall *v29)(RTL_SRWLOCK *, struct Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem *, unsigned int, __int64); // rax
@@ -143,8 +143,8 @@ LABEL_21:
   if ( ApartmentType >= 0 )
   {
     v17 = *(RTL_SRWLOCK **)(a1 + 104);
-    v18 = (__int64 (__fastcall *)(RTL_SRWLOCK *, CWin32ApplicationView *, int, const char *))*((_QWORD *)v17->Ptr + 3);
-    if ( (char *)v18 == (char *)&CopilotHotkeyManager::OnApplicationViewChanged )
+    v18 = (__int64 (__fastcall *)(RTL_SRWLOCK *, __int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **), int))*((_QWORD *)v17->Ptr + 3);
+    if ( v18 == CopilotHotkeyManager::OnApplicationViewChanged )
     {
       if ( a3 == 1 )
       {
@@ -159,13 +159,13 @@ LABEL_21:
       }
       goto LABEL_26;
     }
-    if ( v18 == SnapInteraction::InteractionTracker::OnApplicationViewChanged )
+    if ( (char *)v18 == (char *)SnapInteraction::InteractionTracker::OnApplicationViewChanged )
     {
       v19 = SnapInteraction::InteractionTracker::OnApplicationViewChanged(v17, (CWin32ApplicationView *)a2, a3, a4);
     }
     else
     {
-      if ( (char *)v18 == (char *)&VoiceAssistantPositioner::OnApplicationViewChanged )
+      if ( (char *)v18 == (char *)VoiceAssistantPositioner::OnApplicationViewChanged )
       {
         v34[0] = (struct IUnknown *)a2;
         if ( a3 == 1
@@ -187,7 +187,11 @@ LABEL_21:
         }
         goto LABEL_26;
       }
-      v19 = v18(v17, (CWin32ApplicationView *)a2, a3, a4);
+      v19 = ((__int64 (__fastcall *)(RTL_SRWLOCK *, __int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **), _QWORD, const char *))v18)(
+              v17,
+              a2,
+              a3,
+              a4);
     }
     v9 = v19;
 LABEL_26:
@@ -196,7 +200,7 @@ LABEL_26:
   }
   *(_QWORD *)pAptQualifier = 0LL;
   v25 = *(_QWORD *)(a1 + 96);
-  v26 = *(__int64 (__fastcall **)())(*(_QWORD *)v25 + 24LL);
+  v26 = *(__int64 (__fastcall **)(__int64, GUID *, APTTYPEQUALIFIER *))(*(_QWORD *)v25 + 24LL);
   if ( (char *)v26 == (char *)winrt::implements<winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent,winrt::immersive_shell_component,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelSingleton,winrt::Windows::Internal::Shell::DesktopTaskGroups::ITaskGroupsComponent,IApplicationViewChangeListener,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>::QueryInterface )
   {
     Interface = winrt::implements<winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent,winrt::immersive_shell_component,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelSingleton,winrt::Windows::Internal::Shell::DesktopTaskGroups::ITaskGroupsComponent,IApplicationViewChangeListener,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>::QueryInterface(
@@ -204,11 +208,11 @@ LABEL_26:
                   &GUID_727f9e97_76ee_497b_a942_b6371328485c,
                   (__int64 *)pAptQualifier);
   }
-  else if ( v26 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>::QueryInterface )
+  else if ( (char *)v26 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IApplicationViewChangeListener,Microsoft::WRL::FtmBase>>(
                   v25,
-                  (int *)&GUID_727f9e97_76ee_497b_a942_b6371328485c,
+                  &GUID_727f9e97_76ee_497b_a942_b6371328485c,
                   pAptQualifier);
   }
   else if ( (char *)v26 == (char *)winrt::implements<winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent,winrt::immersive_shell_component,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelSingleton,winrt::Windows::Internal::Shell::DesktopTaskGroups::ITaskGroupsComponent,IApplicationViewChangeListener,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>::QueryInterface )
@@ -220,10 +224,7 @@ LABEL_26:
   }
   else
   {
-    Interface = ((__int64 (__fastcall *)(__int64, GUID *, APTTYPEQUALIFIER *))v26)(
-                  v25,
-                  &GUID_727f9e97_76ee_497b_a942_b6371328485c,
-                  pAptQualifier);
+    Interface = v26(v25, &GUID_727f9e97_76ee_497b_a942_b6371328485c, pAptQualifier);
   }
   v28 = Interface;
   if ( Interface < 0 )

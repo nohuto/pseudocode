@@ -18,7 +18,7 @@
 void __fastcall SepAdtDeleteObjectAuditAlarm(
         unsigned __int16 *a1,
         unsigned __int64 a2,
-        __int64 *a3,
+        struct _SECURITY_SUBJECT_CONTEXT *a3,
         __int64 a4,
         __int128 *a5,
         char a6)
@@ -26,13 +26,13 @@ void __fastcall SepAdtDeleteObjectAuditAlarm(
   _KPROCESS *CurrentThreadProcess; // rax
   signed int AllocatedFullProcessImageName; // eax
   __int128 *v11; // rdi
-  const int *v12; // r8
-  __int64 v13; // rdx
-  __int64 v14; // rax
-  __int64 v15; // rax
+  unsigned __int16 *v12; // r8
+  _QWORD **ClientToken; // rdx
+  _QWORD **PrimaryToken; // rax
+  _QWORD *v15; // rax
   __int64 *v16; // rax
   int v17; // ecx
-  __int64 v18; // rax
+  _QWORD *v18; // rax
   int v19; // r9d
   _KPROCESS *v20; // rax
   unsigned __int16 v21; // [rsp+40h] [rbp-C0h] BYREF
@@ -45,13 +45,13 @@ void __fastcall SepAdtDeleteObjectAuditAlarm(
   __int64 v28; // [rsp+80h] [rbp-80h]
   int v29; // [rsp+88h] [rbp-78h]
   int v30; // [rsp+8Ch] [rbp-74h]
-  const int *v31; // [rsp+A0h] [rbp-60h]
+  unsigned __int16 *v31; // [rsp+A0h] [rbp-60h]
   int v32; // [rsp+A8h] [rbp-58h]
   int v33; // [rsp+ACh] [rbp-54h]
-  __int64 v34; // [rsp+B0h] [rbp-50h]
+  _QWORD *v34; // [rsp+B0h] [rbp-50h]
   int v35; // [rsp+C8h] [rbp-38h]
   int v36; // [rsp+CCh] [rbp-34h]
-  const int *v37; // [rsp+E0h] [rbp-20h]
+  unsigned __int16 *v37; // [rsp+E0h] [rbp-20h]
   int v38; // [rsp+E8h] [rbp-18h]
   int v39; // [rsp+ECh] [rbp-14h]
   unsigned __int64 v40; // [rsp+F0h] [rbp-10h]
@@ -85,41 +85,41 @@ void __fastcall SepAdtDeleteObjectAuditAlarm(
         v11 = a5;
       }
       memset_0(Src, 0, 0x418uLL);
-      v12 = &SeSubsystemName;
-      v13 = *a3;
+      v12 = (unsigned __int16 *)&SeSubsystemName;
+      ClientToken = (_QWORD **)a3->ClientToken;
       v24 = v21;
       Src[0] = 3;
-      v14 = v13;
+      PrimaryToken = ClientToken;
       if ( a1 )
       {
-        v12 = (const int *)a1;
+        v12 = a1;
       }
       Src[1] = 4660;
       v25 = 8;
       v26 = 4;
-      if ( !v13 )
+      if ( !ClientToken )
       {
-        v14 = a3[2];
+        PrimaryToken = (_QWORD **)a3->PrimaryToken;
       }
-      v27 = 4 * *(unsigned __int8 *)(**(_QWORD **)(v14 + 152) + 1LL) + 8;
-      v15 = v13;
-      if ( !v13 )
+      v27 = 4 * *(unsigned __int8 *)(*PrimaryToken[19] + 1LL) + 8;
+      v15 = ClientToken;
+      if ( !ClientToken )
       {
-        v15 = a3[2];
+        v15 = a3->PrimaryToken;
       }
-      v16 = *(__int64 **)(v15 + 152);
+      v16 = (__int64 *)v15[19];
       v29 = 1;
       v31 = v12;
       v32 = 5;
       v28 = *v16;
-      v17 = *(unsigned __int16 *)v12 + 16;
+      v17 = *v12 + 16;
       v33 = 8;
       v30 = v17;
-      if ( !v13 )
+      if ( !ClientToken )
       {
-        v13 = a3[2];
+        ClientToken = (_QWORD **)a3->PrimaryToken;
       }
-      v18 = *(_QWORD *)(v13 + 24);
+      v18 = ClientToken[3];
       v36 = v17;
       v34 = v18;
       v38 = 11;

@@ -15,7 +15,7 @@ __int64 __fastcall FxRegKey::OpenWithDvIsolation(
         ACCESS_MASK DesiredAccess,
         _FX_DRIVER_GLOBALS *pFxDriverGlobals)
 {
-  char v6; // di
+  unsigned __int8 v6; // di
   unsigned int v10; // ebx
 
   v6 = 0;

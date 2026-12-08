@@ -30,9 +30,9 @@ void __fastcall CSFToolbar::~CSFToolbar(CSFToolbar *this)
   *((_QWORD *)this + 22) = &CSFToolbar::`vftable'{for `ISFToolbarTasksCallback'};
   v2 = (struct _DSA **)((char *)this + 184);
   *((_QWORD *)this + 23) = &CSFToolbar::`vftable'{for `CNotifySubclassWndProc'};
-  SafeRelease<IViewSettings>((__int64 *)this + 38);
-  SafeRelease<IViewSettings>((__int64 *)this + 40);
-  SafeRelease<IViewSettings>((__int64 *)this + 28);
+  SafeRelease<IViewSettings>((IUnknown *)this + 38);
+  SafeRelease<IViewSettings>((IUnknown *)this + 40);
+  SafeRelease<IViewSettings>((IUnknown *)this + 28);
   v3 = (CTaskLock *)*((_QWORD *)this + 41);
   *((_QWORD *)this + 41) = 0LL;
   if ( v3 )
@@ -49,7 +49,7 @@ void __fastcall CSFToolbar::~CSFToolbar(CSFToolbar *this)
   if ( v5 )
   {
     IUnknown_SetOwner(v5, 0LL);
-    SafeRelease<IViewSettings>((__int64 *)this + 27);
+    SafeRelease<IViewSettings>((IUnknown *)this + 27);
   }
   ILFree(*((LPITEMIDLIST *)this + 26));
   OrderList_Destroy((struct _DPA **)this + 35);

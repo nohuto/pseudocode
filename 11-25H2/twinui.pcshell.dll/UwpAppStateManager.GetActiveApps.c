@@ -20,9 +20,9 @@
 char **__fastcall UwpAppStateManager::GetActiveApps(__int64 a1, char **a2)
 {
   char *v4; // rbx
-  __int64 v5; // rbx
+  _RTL_CRITICAL_SECTION *v5; // rbx
   char *v6; // rax
-  __int64 v7; // r8
+  _RTL_CRITICAL_SECTION *v7; // r8
   char *v8; // rbx
   __int64 *v9; // rax
   char *v11; // [rsp+50h] [rbp+20h] BYREF
@@ -42,11 +42,11 @@ char **__fastcall UwpAppStateManager::GetActiveApps(__int64 a1, char **a2)
     {
       if ( UwpAppEngagementPackageInfo::IsAppActive(*((UwpAppEngagementPackageInfo **)v4 + 8)) )
       {
-        v5 = *((_QWORD *)v4 + 8);
+        v5 = (_RTL_CRITICAL_SECTION *)*((_QWORD *)v4 + 8);
         wil::details::FeatureImpl<__WilFeatureTraits_Feature_61731871>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61731871>::GetImpl'::`2'::impl);
         if ( a2[1] == a2[2] )
         {
-          std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(a2, a2[1], v5);
+          std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(a2, a2[1], (__int64)v5);
         }
         else
         {
@@ -64,10 +64,10 @@ char **__fastcall UwpAppStateManager::GetActiveApps(__int64 a1, char **a2)
     v11 = v6;
     while ( !v6[25] )
     {
-      v7 = *((_QWORD *)v6 + 8);
+      v7 = (_RTL_CRITICAL_SECTION *)*((_QWORD *)v6 + 8);
       if ( a2[1] == a2[2] )
       {
-        std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(a2, a2[1], v7);
+        std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(a2, a2[1], (__int64)v7);
       }
       else
       {

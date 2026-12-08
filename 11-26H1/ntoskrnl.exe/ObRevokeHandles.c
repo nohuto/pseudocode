@@ -71,7 +71,7 @@ void __fastcall ObRevokeHandles(signed __int64 a1)
                                                v10,
                                                v9)) )
     {
-      ExfReleasePushLock((_QWORD *)(a1 + 16));
+      ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 16));
     }
     KeAbPostRelease(a1 + 16);
     KeLeaveCriticalRegion();

@@ -19,7 +19,7 @@
 
 __int64 __fastcall CUserAssist::QueryEntry(
         CUserAssist *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         const unsigned __int16 *a3,
         struct tagUEMINFO *a4)
 {
@@ -50,7 +50,7 @@ __int64 __fastcall CUserAssist::QueryEntry(
       while ( v10 < 4 )
       {
         ppszPath = 0LL;
-        rguid = (GUID *)((char *)&unk_180743000 + 16 * v10);
+        rguid = (GUID *)&qword_180743000[2 * v10];
         if ( SHGetKnownFolderPath(rguid, 0x5000u, 0LL, &ppszPath) >= 0 )
         {
           v12 = PathCommonPrefixW_0(ppszPath, a3, 0LL);

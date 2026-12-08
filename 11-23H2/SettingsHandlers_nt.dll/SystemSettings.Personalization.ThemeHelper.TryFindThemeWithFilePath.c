@@ -23,13 +23,13 @@ char __fastcall SystemSettings::Personalization::ThemeHelper::TryFindThemeWithFi
   WCHAR *v10; // rdx
   OLECHAR *v12; // [rsp+20h] [rbp-10h] BYREF
   __int64 *v13; // [rsp+28h] [rbp-8h] BYREF
-  int v14; // [rsp+60h] [rbp+30h] BYREF
+  signed int v14; // [rsp+60h] [rbp+30h] BYREF
   int v15; // [rsp+68h] [rbp+38h] BYREF
 
   *a3 = 0;
   v14 = 0;
   if ( (int)SystemSettings::Personalization::ThemeHelper::GetCustomThemeId(a1, &v15) >= 0
-    && (*(int (__fastcall **)(_QWORD, int *))(**((_QWORD **)a1 + 26) + 64LL))(*((_QWORD *)a1 + 26), &v14) >= 0 )
+    && (*(int (__fastcall **)(_QWORD, signed int *))(**((_QWORD **)a1 + 26) + 64LL))(*((_QWORD *)a1 + 26), &v14) >= 0 )
   {
     for ( i = 0; (int)i < v14; ++i )
     {

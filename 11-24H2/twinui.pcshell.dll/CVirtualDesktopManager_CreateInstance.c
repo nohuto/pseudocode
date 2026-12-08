@@ -24,7 +24,7 @@ __int64 __fastcall CVirtualDesktopManager_CreateInstance(
 {
   void **v9; // rdi
   int v10; // ebx
-  volatile signed __int64 *v11; // rcx
+  void **v11; // rcx
   __int64 v13; // rdx
   volatile signed __int64 *v14; // [rsp+30h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
@@ -72,11 +72,11 @@ __int64 __fastcall CVirtualDesktopManager_CreateInstance(
     (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopmanager.cpp",
     (const char *)(unsigned int)v10);
 LABEL_3:
-  v11 = (volatile signed __int64 *)a9;
+  v11 = a9;
   if ( a9 )
   {
     a9 = 0LL;
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktopManagerPrivate,IVirtualDesktopManagerInternal,IVirtualDesktopManagerInternal2,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopManagerInternal,IVirtualDesktopManagerInternal2,ISuspendableVirtualDesktopManager,IImmersiveWindowMessageNotification,Microsoft::WRL::FtmBase>::Release(v11);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::ChainInterfaces<IVirtualDesktopManagerPrivate,IVirtualDesktopManagerInternal,IVirtualDesktopManagerInternal2,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IVirtualDesktopManagerInternal,IVirtualDesktopManagerInternal2,ISuspendableVirtualDesktopManager,IImmersiveWindowMessageNotification,Microsoft::WRL::FtmBase>::Release((volatile signed __int64 *)v11);
   }
   return (unsigned int)v10;
 }

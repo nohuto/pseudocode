@@ -16,12 +16,12 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall OverlayModeTelemetry::EnterCompactOverlayModeForView::StartActivity(
         __int64 a1,
-        __int64 a2,
+        struct IUnknown *a2,
         __int64 a3,
         int a4)
 {
   int v5; // ebx
-  int (__fastcall *v8)(__int64, __int64 *); // rdi
+  ULONG (__cdecl *Release)(IUnknown *); // rdi
   __int64 v9; // rcx
   __int64 *v10; // rax
   _DWORD *v11; // rdi
@@ -43,11 +43,11 @@ void __fastcall OverlayModeTelemetry::EnterCompactOverlayModeForView::StartActiv
   v19 = 0LL;
   v20 = 0LL;
   v21 = 0LL;
-  v8 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a2 + 136LL);
+  Release = a2->lpVtbl[5].Release;
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
   v20 = -1LL;
   v21 = -1LL;
-  if ( v8(a2, &v19) >= 0 )
+  if ( ((int (__fastcall *)(struct IUnknown *, __int64 *))Release)(a2, &v19) >= 0 )
   {
     wil::ActivityBase<WindowManagementLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStart(a1);
     v10 = wil::details::static_lazy<WindowManagementLogging>::get(
@@ -56,7 +56,7 @@ void __fastcall OverlayModeTelemetry::EnterCompactOverlayModeForView::StartActiv
     v11 = (_DWORD *)v10[1];
     if ( *v11 > 5u && tlgKeywordOn(v10[1], 0x400000000000LL) )
     {
-      v16 = a2;
+      v16 = (__int64)a2;
       LODWORD(v22) = a4;
       v13 = HIDWORD(v23);
       v14 = v5;

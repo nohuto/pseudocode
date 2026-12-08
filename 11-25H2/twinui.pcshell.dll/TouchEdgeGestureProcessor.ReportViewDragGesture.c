@@ -22,14 +22,14 @@ void __fastcall TouchEdgeGestureProcessor::ReportViewDragGesture(
   __int64 v6; // rcx
   signed int v7; // eax
   unsigned int TaskbarEdgeLocation; // edi
-  __int64 *InstanceAsync; // rbx
+  __int64 *v9; // rbx
   __int64 v10; // rcx
   signed int v11; // eax
   _QWORD *v12; // rax
   __int64 v13; // rcx
   __int64 (__fastcall *v14)(__int64, _QWORD, _QWORD, unsigned int *, __int64); // r10
   signed int v15; // eax
-  _QWORD v16[2]; // [rsp+30h] [rbp-29h] BYREF
+  RECT v16; // [rsp+30h] [rbp-29h] BYREF
   unsigned int v17[8]; // [rsp+40h] [rbp-19h] BYREF
   __int64 v18; // [rsp+60h] [rbp+7h] BYREF
   __int128 v19; // [rsp+68h] [rbp+Fh]
@@ -57,9 +57,9 @@ void __fastcall TouchEdgeGestureProcessor::ReportViewDragGesture(
                              (const struct winrt::Windows::Foundation::Point *)&v23)
                         + 3;
   }
-  InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                    (__int64 *)this + 14,
-                    v16);
+  v9 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+         (RTL_SRWLOCK *)this + 14,
+         &v16);
   v24 = 0LL;
   v10 = *(_QWORD *)a3;
   v17[0] = 0;
@@ -70,7 +70,7 @@ void __fastcall TouchEdgeGestureProcessor::ReportViewDragGesture(
   v12 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::AnimationData(
           &v25,
           &v18);
-  v13 = *InstanceAsync;
+  v13 = *v9;
   v20 = 0;
   v21 = 0LL;
   v14 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, unsigned int *, __int64))(*(_QWORD *)v13 + 56LL);
@@ -78,5 +78,5 @@ void __fastcall TouchEdgeGestureProcessor::ReportViewDragGesture(
   v15 = v14(v13, TaskbarEdgeLocation, *(unsigned int *)a2, v17, v23);
   winrt::check_hresult(&v22, v15, &v20);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v16);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v16);
 }

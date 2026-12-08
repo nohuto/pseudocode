@@ -148,7 +148,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBrush(
       v48 = &Ptr;
       v49 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT_Start,
         v28,
         3u,
@@ -173,7 +173,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBrush(
     }
     v43 = v45;
     v44 = v46;
-    v24 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_DRAWEVENT);
+    v24 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_DRAWEVENT);
     v25 = v37;
     if ( v24 )
     {
@@ -207,7 +207,7 @@ LABEL_32:
         v51 = 4LL;
         v53 = 4LL;
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_ETWGUID_DRAWEVENT,
           v31,
           5u,
@@ -228,7 +228,7 @@ LABEL_32:
       v48 = (int *)&v40;
       v49 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT_Stop,
         v32,
         3u,

@@ -16,8 +16,8 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CVisualTree,wil::err_returncode_p
         __int64 *a3)
 {
   unsigned __int64 v3; // rbx
-  __int64 v5; // r14
-  __int64 v7; // rax
+  signed __int64 v5; // r14
+  signed __int64 v7; // rax
   unsigned __int64 v9; // rbp
   unsigned __int64 v10; // rcx
   unsigned __int64 v11; // rdx
@@ -51,7 +51,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<CVisualTree,wil::err_returncode_p
   v14 = &v13[v5];
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     v14,
-    *a3);
+    (struct ID3D11Texture2D *)*a3);
   v15 = a1[1];
   v16 = v13;
   v17 = *a1;

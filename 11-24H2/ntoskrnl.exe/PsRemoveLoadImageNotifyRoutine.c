@@ -27,7 +27,7 @@ NTSTATUS __stdcall PsRemoveLoadImageNotifyRoutine(PLOAD_IMAGE_NOTIFY_ROUTINE Not
     if ( v4 )
     {
       if ( (PLOAD_IMAGE_NOTIFY_ROUTINE)v4[1].Count == NotifyRoutine
-        && ExCompareExchangeCallBack((signed __int64 *)&PspLoadImageNotifyRoutine.Ptr + i, 0LL, (__int64)v4) )
+        && ExCompareExchangeCallBack((_EX_RUNDOWN_REF *)&PspLoadImageNotifyRoutine.Ptr + i, 0LL, (__int64)v4) )
       {
         _InterlockedAdd(&PspLoadImageNotifyRoutineCount, 0xFFFFFFFF);
         ExDereferenceCallBackBlock((signed __int64 *)&PspLoadImageNotifyRoutine.Ptr + i, v5);

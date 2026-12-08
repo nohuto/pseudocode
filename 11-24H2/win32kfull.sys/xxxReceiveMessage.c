@@ -752,10 +752,12 @@ LABEL_44:
               BugCheckParameter3,
               *(_QWORD *)(v4 + 112));
             xxxInterSendMsgEx(
-              *(struct tagWND **)(v4 + 112),
+              *(_SLIST_HEADER ***)(v4 + 112),
               *(_DWORD *)(v4 + 104),
+              0LL,
+              0LL,
               0,
-              *(struct tagTHREADINFO **)(v4 + 64),
+              *(_SLIST_HEADER **)(v4 + 64),
               (__int64)v138,
               1,
               *(_DWORD *)(v4 + 84) & 0x10000);

@@ -45,9 +45,7 @@ LABEL_7:
     UnicodeString = -1073741515;
     goto LABEL_5;
   }
-  UnicodeString = LdrpAllocateUnicodeString(
-                    (__int64)Destination,
-                    Source->Length + (unsigned int)LdrpKnownDllPath.Length + 2);
+  UnicodeString = LdrpAllocateUnicodeString(Destination, Source->Length + (unsigned int)LdrpKnownDllPath.Length + 2);
   if ( UnicodeString < 0 )
   {
     NtClose(*SectionHandle);

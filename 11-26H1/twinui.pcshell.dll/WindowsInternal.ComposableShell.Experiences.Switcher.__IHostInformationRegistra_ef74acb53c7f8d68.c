@@ -18,10 +18,10 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::__IH
 {
   int v2; // eax
   __int64 v3; // rbx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *v5; // [rsp+30h] [rbp+8h] BYREF
 
   v5 = 0LL;
-  v2 = (*(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)a1 + 64LL))(a1, a2, &v5);
+  v2 = (*(__int64 (__fastcall **)(__int64, __int64, struct IUnknown **))(*(_QWORD *)a1 + 64LL))(a1, a2, &v5);
   __abi_ThrowIfFailed(v2);
   v3 = __abi_winrt_ptr_ctor(v5);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v5);

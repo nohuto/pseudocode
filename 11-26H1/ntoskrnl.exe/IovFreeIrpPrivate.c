@@ -22,11 +22,11 @@ void __fastcall IovFreeIrpPrivate(ULONG_PTR BugCheckParameter2)
   {
     if ( *(_WORD *)BugCheckParameter2 != 6 )
     {
-      CarReportRuleViolationFromNt(0xC9u, 1uLL, BugCheckParameter2, 0LL, 0LL, 4, 0LL);
+      CarReportRuleViolationFromNt(201, 1LL, BugCheckParameter2, 0LL, 0LL, 4u, 0LL);
     }
     if ( *(_QWORD *)(BugCheckParameter2 + 32) != BugCheckParameter2 + 32 )
     {
-      CarReportRuleViolationFromNt(0xC9u, 2uLL, BugCheckParameter2, 0LL, 0LL, 4, 0LL);
+      CarReportRuleViolationFromNt(201, 2LL, BugCheckParameter2, 0LL, 0LL, 4u, 0LL);
     }
   }
   if ( (VfRuleClasses & 0x20000000000000LL) != 0 && VfEnabledOnKernel() )

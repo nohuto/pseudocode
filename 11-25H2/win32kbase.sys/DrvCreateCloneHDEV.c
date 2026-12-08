@@ -91,13 +91,13 @@ __int64 __fastcall DrvCreateCloneHDEV(char *a1)
     v15 = PALLOCMEM(0x850uLL, 1886221383LL, v11);
     if ( v15 )
     {
-      v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, v13, v16, v17) + 24);
+      v14 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, v13) + 24);
       v18 = *(int (**)(void))(v14 + 912);
       if ( v18 )
       {
         if ( v18() >= 0 && (unsigned int)bSpEnableSprites((__int64)v12, v13, v16, v17) )
         {
-          v19 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, v13, v16, v17) + 24) + 928LL);
+          v19 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, v13) + 24) + 928LL);
           if ( v19 && v19() >= 0 )
           {
             vEnableSynchronize((__int64)v12, v20, v21, v22);

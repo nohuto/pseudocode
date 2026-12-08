@@ -20,7 +20,7 @@ __int64 *__fastcall __4__event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUd
   __int64 *v6; // rax
   __int64 v8; // [rsp+20h] [rbp-18h] BYREF
   __int64 v9; // [rsp+28h] [rbp-10h]
-  __int64 v10; // [rsp+40h] [rbp+8h] BYREF
+  HSTRING_HEADER v10; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = *a2;
   *a2 = 0LL;

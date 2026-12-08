@@ -10,7 +10,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall anonymous_namespace_::GetTargetItem(__int64 a1, IBindCtx *a2, _QWORD *a3)
+__int64 __fastcall anonymous_namespace_::GetTargetItem(struct IShellItem *a1, IBindCtx *a2, _QWORD *a3)
 {
   int v5; // ebx
   LPBC v7; // [rsp+48h] [rbp+10h] BYREF
@@ -21,7 +21,7 @@ __int64 __fastcall anonymous_namespace_::GetTargetItem(__int64 a1, IBindCtx *a2,
   v5 = wil::ShellBindContextHelper::SetNamedBoolean((wil::ShellBindContextHelper *)&v7, L"Don't Resolve Link");
   if ( v5 >= 0 )
   {
-    v5 = (*(__int64 (__fastcall **)(__int64, LPBC, const GUID *, GUID *, _QWORD *))(*(_QWORD *)a1 + 24LL))(
+    v5 = ((__int64 (__fastcall *)(struct IShellItem *, LPBC, const GUID *, GUID *, _QWORD *))a1->lpVtbl->BindToHandler)(
            a1,
            v7,
            &BHID_LinkTargetItem,

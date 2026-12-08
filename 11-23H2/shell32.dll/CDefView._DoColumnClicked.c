@@ -27,7 +27,7 @@
 void __fastcall CDefView::_DoColumnClicked(CDefView *this, const struct _tagpropertykey *a2)
 {
   __int64 *v4; // rcx
-  unsigned int ArrangeMode; // esi
+  int ArrangeMode; // esi
   __int64 v6; // rcx
   __int64 v7; // r8
   __int64 v8; // rdi
@@ -111,7 +111,7 @@ LABEL_9:
         ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(v4);
         return;
       }
-      CDefView::_ArrangeByMode(this, 0LL, a2, ArrangeMode);
+      CDefView::_ArrangeByMode((__int64)this, 0LL, (struct _tagpropertykey *)a2, ArrangeMode);
     }
     else if ( (int)CDefView::OnGetSortColumn((__int64)this + 328, 0, (__int64)&v16) >= 0
            && !(unsigned int)operator==((__int64)a2, (__int64)&v16)

@@ -17,7 +17,7 @@ __int64 __fastcall DpiDxgkDdiUnload(__int64 a1, __int64 a2, __int64 a3)
   {
     McTemplateK0_EtwWriteTransfer(a1, &EventEnterDdiUnload, a3);
   }
-  (*(void (**)(void))(a1 + 248))();
+  (*(void (__fastcall **)(__int64, __int64, __int64))(a1 + 248))(a1, a2, a3);
   if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )
   {
     McTemplateK0_EtwWriteTransfer(v4, &EventExitDdiUnload, v5);

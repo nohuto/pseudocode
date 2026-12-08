@@ -129,7 +129,7 @@ NTSTATUS RtlQueryProcessDebugInformation(HANDLE UniqueProcessId, ULONG Flags, PR
   Buffer->OffsetFree = 208LL;
   if ( Flags == -2147481600 )
   {
-    return RtlpQueryCriticalSectionOwner(UniqueProcessId, (__int64)Buffer);
+    return RtlpQueryCriticalSectionOwner(UniqueProcessId, Buffer);
   }
   v11 = 0;
   if ( !v9 )
@@ -177,7 +177,7 @@ NTSTATUS RtlQueryProcessDebugInformation(HANDLE UniqueProcessId, ULONG Flags, PR
     if ( ((Flags & 0x41) == 0 || (ProcessModuleInformation = RtlQueryProcessModuleInformation(v12, Flags, Buffer)) == 0)
       && ((Flags & 2) == 0 || (ProcessModuleInformation = RtlQueryProcessBackTraceInformation(Buffer)) == 0)
       && ((Flags & 0x20) == 0 || (ProcessModuleInformation = RtlQueryProcessLockInformation(Buffer)) == 0)
-      && ((Flags & 0x21C) == 0 || (ProcessModuleInformation = RtlQueryProcessHeapInformation((__int64)Buffer)) == 0)
+      && ((Flags & 0x21C) == 0 || (ProcessModuleInformation = RtlQueryProcessHeapInformation(Buffer)) == 0)
       && ((Flags & 0x80u) == 0 || (ProcessModuleInformation = AVrfpQueryProcessVerifierOptions(Buffer)) == 0)
       && (Flags & 0xC00) != 0 )
     {
@@ -320,7 +320,7 @@ LABEL_95:
 LABEL_40:
   v18 = (int)OutputBuffer;
   ThreadHandle = 0LL;
-  result = RtlpChangeQueryDebugBufferTarget((__int64)Buffer, UniqueProcessId, (int)OutputBuffer, &ThreadHandle);
+  result = RtlpChangeQueryDebugBufferTarget(Buffer, UniqueProcessId, (int)OutputBuffer, &ThreadHandle);
   if ( result < 0 )
   {
     return result;
@@ -479,11 +479,7 @@ LABEL_111:
   }
   if ( ProcessModuleInformation >= 0 )
   {
-    return RtlpValidateRemoteDebugInformation(
-             (unsigned __int64 *)Buffer,
-             Flags,
-             (unsigned __int64)&Buffer[1],
-             Buffer->OffsetFree - 208);
+    return RtlpValidateRemoteDebugInformation(Buffer, Flags, (unsigned __int64)&Buffer[1], Buffer->OffsetFree - 208);
   }
   return ProcessModuleInformation;
 }

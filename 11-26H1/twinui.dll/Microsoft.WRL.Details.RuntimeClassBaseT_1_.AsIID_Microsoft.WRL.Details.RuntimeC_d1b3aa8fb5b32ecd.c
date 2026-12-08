@@ -11,10 +11,10 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::Feedback::IFeedbackBroker,Windows::Internal::Feedback::IStepsRecorder,Microsoft::WRL::FtmBase>>(
         __int64 a1,
-        _DWORD *a2,
+        GUID *a2,
         _QWORD *a3)
 {
-  _DWORD *v3; // rcx
+  struct _GUID *v3; // rcx
   __int64 v4; // r10
   int v5; // eax
   int CanCastTo; // ebx
@@ -22,37 +22,37 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
   __int64 v9; // r10
 
   *a3 = 0LL;
-  if ( !*a2 )
+  if ( !a2->Data1 )
   {
-    if ( a2[1] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
-      || a2[2] != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
+    if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+      || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4 )
     {
       goto LABEL_4;
     }
     v5 = *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4];
     goto LABEL_9;
   }
-  if ( *a2 == -1350114592 )
+  if ( a2->Data1 == -1350114592 )
   {
-    if ( a2[1] != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
-      || a2[2] != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
+    if ( *(_DWORD *)&a2->Data2 != *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data2
+      || *(_DWORD *)a2->Data4 != *(_DWORD *)GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4 )
     {
       goto LABEL_4;
     }
     v5 = *(_DWORD *)&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90.Data4[4];
 LABEL_9:
-    if ( a2[3] == v5 )
+    if ( *(_DWORD *)&a2->Data4[4] == v5 )
     {
       *a3 = a1;
-      (*(void (__fastcall **)(__int64, _DWORD *, _QWORD *, _DWORD *))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a2);
+      (*(void (__fastcall **)(__int64, GUID *, _QWORD *, GUID *))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a2);
       return 0LL;
     }
     goto LABEL_4;
   }
-  if ( *a2 == -392087909
-    && a2[1] == *(_DWORD *)&GUID_e8a1369b_088f_4245_92d5_757cfa385e82.Data2
-    && a2[2] == *(_DWORD *)GUID_e8a1369b_088f_4245_92d5_757cfa385e82.Data4
-    && a2[3] == *(_DWORD *)&GUID_e8a1369b_088f_4245_92d5_757cfa385e82.Data4[4] )
+  if ( a2->Data1 == -392087909
+    && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_e8a1369b_088f_4245_92d5_757cfa385e82.Data2
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_e8a1369b_088f_4245_92d5_757cfa385e82.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_e8a1369b_088f_4245_92d5_757cfa385e82.Data4[4] )
   {
     *a3 = a1;
     goto LABEL_18;

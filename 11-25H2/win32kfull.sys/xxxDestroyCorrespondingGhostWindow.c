@@ -21,7 +21,7 @@ __int64 __fastcall xxxDestroyCorrespondingGhostWindow(struct tagWND *a1, __int64
   __int64 v7; // rax
   struct tagWND *v8; // rdi
   __int64 v9; // rdx
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+20h] [rbp-18h] BYREF
 
   v3 = 0;
   v4 = 0;
@@ -50,7 +50,7 @@ LABEL_5:
     v8 = (struct tagWND *)v7;
     if ( v7 )
     {
-      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v7);
+      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, v7);
       if ( (*(_WORD *)(*((_QWORD *)v8 + 5) + 42LL) & 0x2FFF) == 0x2AA )
       {
         if ( v4 )
@@ -67,7 +67,7 @@ LABEL_5:
       {
         v3 = 0;
       }
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v9);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v9);
     }
   }
   return v3;

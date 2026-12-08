@@ -23,7 +23,7 @@ NTSTATUS WheaConfigureErrorSource(WHEA_ERROR_SOURCE_TYPE SourceType, PWHEA_ERROR
   __int64 *v7; // r14
   __int64 *v8; // rax
   __int64 *v9; // r14
-  WHEA_ERROR_SOURCE_RECOVER Recover; // rax
+  void *Recover; // rax
   signed __int32 v12[18]; // [rsp+0h] [rbp-48h] BYREF
 
   v2 = SourceType;
@@ -82,7 +82,7 @@ NTSTATUS WheaConfigureErrorSource(WHEA_ERROR_SOURCE_TYPE SourceType, PWHEA_ERROR
       {
         goto LABEL_23;
       }
-      Recover = (WHEA_ERROR_SOURCE_RECOVER)WheapGenericErrSrcRecover;
+      Recover = WheapGenericErrSrcRecover;
     }
     *((_QWORD *)v4 + 5) = Recover;
 LABEL_23:

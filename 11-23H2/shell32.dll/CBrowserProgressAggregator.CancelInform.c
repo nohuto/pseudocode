@@ -14,7 +14,7 @@
  *     IsEqualGUID
  */
 
-__int64 __fastcall CBrowserProgressAggregator::CancelInform(CBrowserProgressAggregator *this, struct _GUID *a2)
+__int64 __fastcall CBrowserProgressAggregator::CancelInform(CBrowserProgressAggregator *this, const struct _GUID *a2)
 {
   int appended; // ebx
   int *v5; // rax

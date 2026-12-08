@@ -51,7 +51,7 @@ __int64 __fastcall DXGHWQUEUE::SubmitCommand(
   int v34; // eax
   PVOID v35; // rax
   unsigned __int64 v37; // rdx
-  char *Pool2; // rcx
+  void *Pool2; // rcx
   const D3DKMT_HANDLE *v39; // rdx
   ULONG64 v40; // rax
   void *WrittenPrimaries; // rax
@@ -151,7 +151,7 @@ LABEL_52:
       {
         goto LABEL_46;
       }
-      Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 4 * NumPrimaries, 'KgxD');
+      Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 4 * NumPrimaries, 'KgxD');
       P = Pool2;
     }
     else

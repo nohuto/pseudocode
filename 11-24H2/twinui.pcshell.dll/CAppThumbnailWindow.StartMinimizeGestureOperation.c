@@ -59,7 +59,7 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
   const struct winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection *v7; // r8
   __int64 v8; // r9
   _QWORD *v9; // rax
-  __int64 *InputAnimationObject; // rax
+  struct IUnknown *InputAnimationObject; // rax
   __int64 v11; // r9
   void (__fastcall ****v12)(_QWORD, void *, __int64 *); // r12
   __int64 v13; // r8
@@ -79,14 +79,14 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
   __int64 **v27; // rbx
   void (__fastcall ***v28)(_QWORD, void *, __int64 *); // rcx
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v29; // rbx
-  __int64 *v30; // rax
+  struct IUnknown *v30; // rax
   __int64 v31; // rbx
   _QWORD *v32; // rax
-  const unsigned __int16 *v33; // rdx
+  PRTL_CRITICAL_SECTION_DEBUG p_Src; // rdx
   void (__fastcall ***v34)(_QWORD, void *, __int64 *); // rcx
   const unsigned __int16 *v35; // rdx
   void (__fastcall ***v36)(_QWORD, void *, __int64 *); // rcx
-  const unsigned __int16 *v37; // rdx
+  const unsigned __int16 *p_SpinCount; // rdx
   void (__fastcall ***v38)(_QWORD, void *, winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **); // rcx
   __int64 v39; // r9
   void (__fastcall ***v40)(__int64 (__fastcall ***)(_QWORD, void *, __int64 *), void *, winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **); // rbx
@@ -96,7 +96,7 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
   __int64 v44; // [rsp+60h] [rbp-A8h] BYREF
   __int64 (__fastcall ***v45)(_QWORD, void *, __int64 *); // [rsp+68h] [rbp-A0h] BYREF
   void (__fastcall ***v46)(__int64 (__fastcall ***)(_QWORD, void *, __int64 *), void *, winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **); // [rsp+70h] [rbp-98h] BYREF
-  __int64 (__fastcall ***v47)(_QWORD, void *, __int64 *); // [rsp+78h] [rbp-90h] BYREF
+  struct IUnknown v47; // [rsp+78h] [rbp-90h] BYREF
   __int64 v48[4]; // [rsp+80h] [rbp-88h] BYREF
   void (__fastcall ***v49)(__int64 (__fastcall ***)(_QWORD, void *, __int64 *), void *, winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension **); // [rsp+A0h] [rbp-68h] BYREF
   __int64 *v50; // [rsp+A8h] [rbp-60h] BYREF
@@ -112,8 +112,8 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
   __int64 *v60; // [rsp+128h] [rbp+20h]
   __int128 v61; // [rsp+130h] [rbp+28h] BYREF
   __int128 v62; // [rsp+140h] [rbp+38h] BYREF
-  unsigned __int16 *Src[4]; // [rsp+150h] [rbp+48h] BYREF
-  unsigned __int16 *v64[4]; // [rsp+170h] [rbp+68h] BYREF
+  _RTL_CRITICAL_SECTION Src; // [rsp+150h] [rbp+48h] BYREF
+  unsigned __int64 v64; // [rsp+188h] [rbp+80h]
   unsigned __int16 *v65[4]; // [rsp+190h] [rbp+88h] BYREF
 
   v60 = a2;
@@ -133,11 +133,11 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
     v9 = winrt::impl::consume_Windows_UI_Internal_Input_IInputGestureOperation<winrt::Windows::UI::Internal::Input::IInputGestureOperation>::AnimationData(
            a2,
            v41);
-    InputAnimationObject = (__int64 *)winrt::Windows::UI::Internal::Input::InputAnimationTarget::GetInputAnimationObject(
-                                        (const struct winrt::Windows::UI::Composition::Compositor *)&v44,
-                                        (const struct winrt::Windows::UI::Internal::Input::GestureAnimationData *)(a1 + 384),
-                                        (__int64)v9);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 464), InputAnimationObject);
+    InputAnimationObject = (struct IUnknown *)winrt::Windows::UI::Internal::Input::InputAnimationTarget::GetInputAnimationObject(
+                                                (const struct winrt::Windows::UI::Composition::Compositor *)&v44,
+                                                (const struct winrt::Windows::UI::Internal::Input::GestureAnimationData *)(a1 + 384),
+                                                (__int64)v9);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 464), InputAnimationObject);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v44);
     v61 = 0LL;
     v62 = 0LL;
@@ -256,7 +256,7 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
       v41,
       v23);
     winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-      (__int64 *)&v47,
+      &v47,
       v24);
     v44 = 120000LL;
     winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostChildWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindow>::XamlContent(
@@ -320,10 +320,13 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
     winrt::Windows::Foundation::IUnknown::as<winrt::Windows::UI::Composition::Internal::ICompositorInternal>(
       (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 384),
       &v52);
-    if ( v47 )
+    if ( v47.lpVtbl )
     {
       v49 = 0LL;
-      (**v47)(v47, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionAnimationBase>, (__int64 *)&v49);
+      (*(void (__fastcall **)(IUnknownVtbl *, void *, _QWORD))v47.lpVtbl->QueryInterface)(
+        v47.lpVtbl,
+        &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionAnimationBase>,
+        &v49);
       v46 = v49;
     }
     else
@@ -367,12 +370,12 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
     winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>(
       (__int64)v48,
       (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))&v49);
-    v30 = winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
-            &v52,
-            v41,
-            &v53,
-            v48);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 480), v30);
+    v30 = (struct IUnknown *)winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerPartner(
+                               &v52,
+                               v41,
+                               &v53,
+                               v48);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 480), v30);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v41);
     winrt::param::iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>::~iterable<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerValuePartner>((__int64)v48);
     v31 = winrt::impl::consume_Windows_UI_Internal_Input_IInputGestureOperation<winrt::Windows::UI::Internal::Input::IInputGestureOperation>::AnimationData(
@@ -387,17 +390,17 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
       v31);
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)&v50);
     std::wstring::wstring(
-      (char **)Src,
+      (char **)&Src,
       L"Multiply(operation.Ended ?    Matrix4x4.CreateFromScale(Vector3(1.0f, 1.0f, 1.0f)) :    Matrix4x4.CreateFromScale("
        "Vector3(m_dragScalePropertySet.ThumbnailScale, m_dragScalePropertySet.ThumbnailScale, 0.0f)),     Multiply(      "
        "   Matrix4x4.CreateFromScale(            Vector3(                (1.0f - (operation.Ended ? Clamp(m_dragScaleProp"
        "ertySet.flickProgress, 0.0f, 1.0f) : m_dragScalePropertySet.dragProgress)),                (1.0f - (operation.End"
        "ed ? Clamp(m_dragScalePropertySet.flickProgress, 0.0f, 1.0f) : m_dragScalePropertySet.dragProgress)),            "
        "     0.0f)),          Matrix4x4.CreateFromTranslation(             Vector3(");
-    std::wstring::wstring((__int64)v65, (__int64)Src);
-    std::wstring::wstring((__int64)v64, (__int64)Src);
+    std::wstring::wstring((__int64)v65, &Src);
+    std::wstring::wstring((__int64)&Src.SpinCount, &Src);
     std::wstring::append(
-      Src,
+      &Src,
       L"0.0f,m_dragScalePropertySet.translateDistance * Max(0.0f, operation.Ended ? m_dragScalePropertySet.flickProgress :"
        " m_dragScalePropertySet.dragProgress),0.0f))))",
       0xA0uLL);
@@ -408,17 +411,17 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
        "t.flickProgress : m_dragScalePropertySet.dragProgress),0.0f))))",
       0x122uLL);
     std::wstring::append(
-      v64,
+      &Src.SpinCount,
       L"m_dragScalePropertySet.app2X * Max(0.0f, operation.Ended ? m_dragScalePropertySet.flickProgress : m_dragScalePrope"
        "rtySet.dragProgress),m_dragScalePropertySet.translateDistance * Max(0.0f, operation.Ended ? m_dragScalePropertySe"
        "t.flickProgress : m_dragScalePropertySet.dragProgress),0.0f))))",
       0x122uLL);
-    v33 = (const unsigned __int16 *)Src;
-    if ( Src[3] > (unsigned __int16 *)7 )
+    p_Src = (PRTL_CRITICAL_SECTION_DEBUG)&Src;
+    if ( Src.LockSemaphore > HANDLE_FLAG_PROTECT_FROM_CLOSE|HANDLE_FLAG_INHERIT|0x4 )
     {
-      v33 = Src[0];
+      p_Src = Src.DebugInfo;
     }
-    winrt::param::hstring::hstring((winrt::param::hstring *)v41, v33);
+    winrt::param::hstring::hstring((winrt::param::hstring *)v41, &p_Src->Type);
     winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateExpressionAnimation(
       (__int64 **)(a1 + 384),
       &v43,
@@ -477,12 +480,12 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
       (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v46,
       v41,
       (_QWORD *)(a1 + 464));
-    v37 = (const unsigned __int16 *)v64;
-    if ( v64[3] > (unsigned __int16 *)7 )
+    p_SpinCount = (const unsigned __int16 *)&Src.SpinCount;
+    if ( v64 > 7 )
     {
-      v37 = v64[0];
+      p_SpinCount = (const unsigned __int16 *)Src.SpinCount;
     }
-    winrt::param::hstring::hstring((winrt::param::hstring *)v57, v37);
+    winrt::param::hstring::hstring((winrt::param::hstring *)v57, p_SpinCount);
     winrt::impl::consume_Windows_UI_Composition_ICompositor<winrt::Windows::UI::Composition::ICompositor>::CreateExpressionAnimation(
       (__int64 **)(a1 + 384),
       &v45,
@@ -607,9 +610,9 @@ void __fastcall CAppThumbnailWindow::StartMinimizeGestureOperation(__int64 a1, _
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v45);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v46);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v43);
-    std::wstring::_Tidy_deallocate((void **)v64);
+    std::wstring::_Tidy_deallocate((void **)&Src.SpinCount);
     std::wstring::_Tidy_deallocate((void **)v65);
-    std::wstring::_Tidy_deallocate((void **)Src);
+    std::wstring::_Tidy_deallocate((void **)&Src.DebugInfo);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v49);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v44);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v52);

@@ -8,7 +8,7 @@
  *     MmDeleteKernelStack
  */
 
-__int64 __fastcall KiEnableOptionalXStateFeatures(__int64 a1, __int64 a2)
+__int64 __fastcall KiEnableOptionalXStateFeatures(struct _KTHREAD *a1, __int64 a2)
 {
   void *v2; // r8
   __int64 v3; // rbx
@@ -23,13 +23,13 @@ __int64 __fastcall KiEnableOptionalXStateFeatures(__int64 a1, __int64 a2)
   v12 = 0;
   v2 = 0LL;
   v3 = 0LL;
-  v4 = (*(_DWORD *)(a1 + 116) & 0x800000) == 0;
+  v4 = (a1->MiscFlags & 0x800000) == 0;
   v9 = 0LL;
   v10 = 0LL;
   v11 = 0LL;
   if ( v4 )
   {
-    DWORD2(v9) = *(unsigned __int16 *)(*(_QWORD *)(KiProcessorBlock[*(unsigned int *)(a1 + 588)] + 192) + 138LL);
+    DWORD2(v9) = *(unsigned __int16 *)(*(_QWORD *)(KiProcessorBlock[a1->IdealProcessor] + 192) + 138LL);
     *(_QWORD *)&v9 = 0x500000020LL;
     *(_QWORD *)&v10 = a1;
     result = MmCreateKernelStack((int *)&v9);
@@ -40,7 +40,7 @@ __int64 __fastcall KiEnableOptionalXStateFeatures(__int64 a1, __int64 a2)
     v3 = *((_QWORD *)&v10 + 1);
     v2 = (void *)(*((_QWORD *)&v10 + 1) - (unsigned int)KeDecoupledStateSaveAreaLength);
   }
-  v8 = KxEnableOptionalXStateFeatures(a1, a2, v2, &v12);
+  v8 = KxEnableOptionalXStateFeatures((__int64)a1, a2, v2, &v12);
   if ( v8 < 0 || !v12 )
   {
     if ( v3 )

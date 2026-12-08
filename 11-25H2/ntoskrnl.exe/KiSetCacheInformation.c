@@ -39,7 +39,7 @@ char KiSetCacheInformation()
     v2->CacheCount = 0;
     if ( Type <= 0x7FFFFFFC )
     {
-      LOBYTE(Type) = KiSetStandardizedCacheInformation((__int64)v2, 4u);
+      LOBYTE(Type) = KiSetStandardizedCacheInformation(v2, 4u);
     }
   }
   v9 = 0;

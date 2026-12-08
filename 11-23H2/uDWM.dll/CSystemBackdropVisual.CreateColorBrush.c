@@ -13,23 +13,23 @@
 __int64 __fastcall CSystemBackdropVisual::CreateColorBrush(__int64 a1, unsigned int a2, __int64 *a3)
 {
   __int64 v5; // rsi
-  __int64 (__fastcall *v6)(__int64, _QWORD, _QWORD); // rdi
+  __int64 (__fastcall *v6)(__int64, _QWORD, RTL_SRWLOCK *); // rdi
   int v7; // eax
   unsigned int v8; // ebx
-  __int64 (__fastcall ***v9)(_QWORD, _QWORD, _QWORD); // rbx
-  __int64 (__fastcall *v10)(_QWORD, GUID *, __int64 *); // rdi
+  PVOID Ptr; // rbx
+  __int64 (__fastcall *v10)(PVOID, GUID *, __int64 *); // rdi
   int v11; // eax
   __int64 v12; // rax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]
   __int64 v15; // [rsp+40h] [rbp+20h] BYREF
-  __int64 (__fastcall ***v16)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+30h] BYREF
+  RTL_SRWLOCK v16; // [rsp+50h] [rbp+30h] BYREF
 
   v15 = a1;
   *a3 = 0LL;
-  v16 = 0LL;
+  v16.Ptr = 0LL;
   v5 = *(_QWORD *)(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6) + 40LL);
-  v6 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v5 + 64LL);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v16);
+  v6 = *(__int64 (__fastcall **)(__int64, _QWORD, RTL_SRWLOCK *))(*(_QWORD *)v5 + 64LL);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
   v7 = v6(v5, a2, &v16);
   v8 = v7;
   if ( v7 < 0 )
@@ -43,10 +43,10 @@ __int64 __fastcall CSystemBackdropVisual::CreateColorBrush(__int64 a1, unsigned 
   else
   {
     v15 = 0LL;
-    v9 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v16;
-    v10 = **v16;
+    Ptr = v16.Ptr;
+    v10 = **(__int64 (__fastcall ***)(PVOID, GUID *, __int64 *))v16.Ptr;
     Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v15);
-    v11 = v10(v9, &GUID_ab0d7608_30c0_40e9_b568_b60a6bd1fb46, &v15);
+    v11 = v10(Ptr, &GUID_ab0d7608_30c0_40e9_b568_b60a6bd1fb46, &v15);
     v8 = v11;
     if ( v11 < 0 )
     {
@@ -66,6 +66,6 @@ __int64 __fastcall CSystemBackdropVisual::CreateColorBrush(__int64 a1, unsigned 
       v8 = 0;
     }
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v16);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
   return v8;
 }

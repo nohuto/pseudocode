@@ -23,7 +23,7 @@ char __fastcall NtfsLookupPrimaryLink(_LIST_ENTRY *a1, __int64 a2, unsigned __in
   _LIST_ENTRY *v8; // rsi
   int *v9; // r8
   char result; // al
-  unsigned int *v11; // rcx
+  __int64 v11; // rcx
   __int64 v12; // rdx
   int *v13; // r8
   __int64 v14; // rdx
@@ -43,7 +43,7 @@ LABEL_2:
         result;
         result = NtfsLookupExternalAttribute(v8, v7, 0x30u, 0LL, 0LL, 0, 0LL, v18, (unsigned int **)a3) )
   {
-    v11 = *(unsigned int **)a3;
+    v11 = *(_QWORD *)a3;
     v12 = *(_QWORD *)a3 + *(unsigned __int16 *)(*(_QWORD *)a3 + 20LL);
     *a4 = v12;
     if ( (*(_BYTE *)(v12 + 65) & 1) != 0 )
@@ -62,7 +62,7 @@ LABEL_2:
   }
   if ( !*a4 )
   {
-    NtfsCleanupAttributeContext((__int64)v11, (_QWORD *)a3);
+    NtfsCleanupAttributeContext(v11, (_QWORD *)a3);
     memset((void *)a3, 0, 0x58uLL);
     v13 = v4;
     v14 = v7;

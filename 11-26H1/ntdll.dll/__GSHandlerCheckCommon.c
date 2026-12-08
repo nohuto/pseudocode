@@ -8,18 +8,18 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall _GSHandlerCheckCommon(__int64 a1, __int64 a2)
+__int64 __fastcall _GSHandlerCheckCommon(__int64 a1, struct _DISPATCHER_CONTEXT *a2, __int64 a3)
 {
-  _BYTE *v2; // rcx
+  _BYTE *v3; // rcx
 
-  v2 = (_BYTE *)(*(_QWORD *)(a2 + 8) + *(unsigned int *)(*(_QWORD *)(a2 + 16) + 8LL));
-  if ( (*v2 & 7u) >= 3 )
+  v3 = (_BYTE *)(a2->ImageBase + a2->FunctionEntry->UnwindInfoAddress);
+  if ( (*v3 & 7u) >= 3 )
   {
-    return __GetV3FrameOffset<__gshandler_internal::_GsFailureOnError>(v2);
+    return __GetV3FrameOffset<__gshandler_internal::_GsFailureOnError>(v3);
   }
-  if ( (v2[3] & 0xF) != 0 )
+  if ( (v3[3] & 0xF) != 0 )
   {
-    return v2[3] & 0xF0;
+    return v3[3] & 0xF0;
   }
   return 0LL;
 }

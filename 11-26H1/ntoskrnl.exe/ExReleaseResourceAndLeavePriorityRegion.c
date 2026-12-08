@@ -17,5 +17,5 @@ _QWORD *__fastcall ExReleaseResourceAndLeavePriorityRegion(_ERESOURCE *a1)
   ExReleaseResourceLite(a1);
   CurrentThread = (LegacyAutoBoost *)KeGetCurrentThread();
   PsBoostThreadIo(CurrentThread, 1, v2, v3);
-  return KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  return KiLeaveCriticalRegionUnsafe((struct _KTHREAD *)CurrentThread);
 }

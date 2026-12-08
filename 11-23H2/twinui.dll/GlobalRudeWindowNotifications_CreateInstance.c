@@ -21,7 +21,7 @@ __int64 __fastcall GlobalRudeWindowNotifications_CreateInstance(int a1, struct _
   GlobalRudeWindowNotifications *v7; // rax
   volatile int *v8; // rdx
   volatile signed __int32 *v9; // r8
-  _DWORD *v10; // rcx
+  GUID *v10; // rcx
   int CanCastTo; // ebx
   __int64 v13; // rdx
   __int64 v14; // r8
@@ -71,7 +71,7 @@ LABEL_18:
 LABEL_5:
       CanCastTo = 0;
 LABEL_6:
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
       goto LABEL_7;
     }
     if ( InlineIsEqualGUID(a2, &GUID_22ba7cc0_8e75_484f_844e_0b6d74105413) )

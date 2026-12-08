@@ -15,8 +15,8 @@ __int64 __fastcall Windows::Internal::UI::StartScreen::JumpListBrokeredStatics::
 {
   Windows::Internal::UI::StartScreen::JumpListBrokeredStatics *v3; // r11
   unsigned int v4; // ebx
-  _DWORD *v5; // rcx
-  _DWORD *v6; // rcx
+  GUID *v5; // rcx
+  GUID *v6; // rcx
 
   v3 = this;
   v4 = 0;

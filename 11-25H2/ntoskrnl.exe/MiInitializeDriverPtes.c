@@ -15,40 +15,40 @@
 
 __int64 __fastcall MiInitializeDriverPtes(__int64 a1)
 {
-  _QWORD *v1; // rdi
-  __int64 *v2; // rsi
+  struct _LIST_ENTRY *v1; // rdi
+  __int64 v2; // rsi
   __int64 *v3; // rbx
   PVOID v4; // rdx
   PVOID v5; // rt1
   volatile signed __int32 *v6; // rax
   _QWORD *Pool; // rax
   _QWORD *v8; // r9
-  _QWORD *v9; // rdx
+  struct _LIST_ENTRY *Flink; // rdx
   bool v10; // r8
   unsigned __int64 v11; // r10
-  __int64 v12; // rcx
-  unsigned __int64 v13; // r8
-  _QWORD *v14; // rax
-  _QWORD *j; // rbx
-  _QWORD *i; // rax
+  struct _LIST_ENTRY *Blink; // rcx
+  struct _LIST_ENTRY *v13; // r8
+  struct _LIST_ENTRY *v14; // rax
+  _QWORD *p_Flink; // rbx
+  struct _LIST_ENTRY *i; // rax
   __int64 v17; // rdx
   ULONG_PTR v18; // r9
   _QWORD **v19; // rax
   _QWORD *v20; // rcx
   _QWORD *v21; // rcx
+  _QWORD *j; // rbx
   _QWORD *k; // rbx
-  _QWORD *m; // rbx
   _QWORD **v25; // rax
   void *v26; // rdi
   _QWORD *v27; // rcx
   _QWORD *v28; // rcx
-  _QWORD *v29; // [rsp+40h] [rbp+8h] BYREF
+  struct _LIST_ENTRY v29; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = 0LL;
-  v2 = (__int64 *)(a1 + 16);
+  v2 = a1 + 16;
   v3 = *(__int64 **)(a1 + 16);
-  v29 = 0LL;
-  while ( v3 != v2 )
+  v29.Flink = 0LL;
+  while ( v3 != (__int64 *)v2 )
   {
     v4 = (PVOID)v3[6];
     if ( v4 == PsNtosImageBase
@@ -67,51 +67,51 @@ __int64 __fastcall MiInitializeDriverPtes(__int64 a1)
     {
       return 0LL;
     }
-    v9 = v29;
+    Flink = v29.Flink;
     v10 = 0;
     Pool[3] = v3;
     v11 = v3[6];
-    if ( !v9 )
+    if ( !Flink )
     {
       goto LABEL_16;
     }
     while ( 1 )
     {
-      v12 = v9[3];
-      v13 = *(_QWORD *)(v12 + 48);
-      if ( v11 > v13 + (unsigned int)(*(_DWORD *)(v12 + 64) - 1) || v11 >= v13 )
+      Blink = Flink[1].Blink;
+      v13 = Blink[3].Flink;
+      if ( v11 > (unsigned __int64)v13 + (unsigned int)(LODWORD(Blink[4].Flink) - 1) || v11 >= (unsigned __int64)v13 )
       {
         break;
       }
-      v14 = (_QWORD *)*v9;
-      if ( !*v9 )
+      v14 = Flink->Flink;
+      if ( !Flink->Flink )
       {
         v10 = 0;
         goto LABEL_16;
       }
 LABEL_14:
-      v9 = v14;
+      Flink = v14;
     }
-    v14 = (_QWORD *)v9[1];
+    v14 = Flink->Blink;
     if ( v14 )
     {
       goto LABEL_14;
     }
     v10 = 1;
 LABEL_16:
-    RtlAvlInsertNodeEx((unsigned __int64 *)&v29, (unsigned __int64)v9, v10, v8);
+    RtlAvlInsertNodeEx((unsigned __int64 *)&v29, (unsigned __int64)Flink, v10, v8);
 LABEL_17:
     v3 = (__int64 *)*v3;
-    v1 = v29;
+    v1 = v29.Flink;
   }
-  j = 0LL;
-  for ( i = v1; i; i = (_QWORD *)*i )
+  p_Flink = 0LL;
+  for ( i = v1; i; i = i->Flink )
   {
-    j = i;
+    p_Flink = &i->Flink;
   }
-  while ( j )
+  while ( p_Flink )
   {
-    v17 = j[3];
+    v17 = p_Flink[3];
     v18 = *(unsigned int *)(v17 + 64);
     if ( ((*(_QWORD *)(v17 + 48) >> 9) & 0xFFF8) << 9 )
     {
@@ -128,32 +128,32 @@ LABEL_17:
     {
       return 0LL;
     }
-    v19 = (_QWORD **)j[1];
-    v20 = j;
+    v19 = (_QWORD **)p_Flink[1];
+    v20 = p_Flink;
     if ( v19 )
     {
       v21 = *v19;
-      for ( j = (_QWORD *)j[1]; v21; v21 = (_QWORD *)*v21 )
+      for ( p_Flink = (_QWORD *)p_Flink[1]; v21; v21 = (_QWORD *)*v21 )
       {
-        j = v21;
+        p_Flink = v21;
       }
     }
     else
     {
       while ( 1 )
       {
-        j = (_QWORD *)(j[2] & 0xFFFFFFFFFFFFFFFCuLL);
-        if ( !j || (_QWORD *)*j == v20 )
+        p_Flink = (_QWORD *)(p_Flink[2] & 0xFFFFFFFFFFFFFFFCuLL);
+        if ( !p_Flink || (_QWORD *)*p_Flink == v20 )
         {
           break;
         }
-        v20 = j;
+        v20 = p_Flink;
       }
     }
   }
-  for ( k = qword_140E2DAE0; k; k = (_QWORD *)*k )
+  for ( j = qword_140E2DAE0; j; j = (_QWORD *)*j )
   {
-    MiCheckForBootMappingsBetweenDrivers((__int64)k);
+    MiCheckForBootMappingsBetweenDrivers((__int64)j);
   }
   if ( (KiFeatureSettings & 0x20000) == 0 )
   {
@@ -163,38 +163,38 @@ LABEL_17:
                                                                                                 + 16LL)) << 28)) >> 16)
                                        - qword_140E2F190) >> 21;
   }
-  m = 0LL;
+  k = 0LL;
   while ( v1 )
   {
-    m = v1;
-    v1 = (_QWORD *)*v1;
+    k = &v1->Flink;
+    v1 = v1->Flink;
   }
-  while ( m )
+  while ( k )
   {
-    v25 = (_QWORD **)m[1];
-    v26 = m;
-    v27 = m;
+    v25 = (_QWORD **)k[1];
+    v26 = k;
+    v27 = k;
     if ( v25 )
     {
       v28 = *v25;
-      for ( m = (_QWORD *)m[1]; v28; v28 = (_QWORD *)*v28 )
+      for ( k = (_QWORD *)k[1]; v28; v28 = (_QWORD *)*v28 )
       {
-        m = v28;
+        k = v28;
       }
     }
     else
     {
       while ( 1 )
       {
-        m = (_QWORD *)(m[2] & 0xFFFFFFFFFFFFFFFCuLL);
-        if ( !m || (_QWORD *)*m == v27 )
+        k = (_QWORD *)(k[2] & 0xFFFFFFFFFFFFFFFCuLL);
+        if ( !k || (_QWORD *)*k == v27 )
         {
           break;
         }
-        v27 = m;
+        v27 = k;
       }
     }
-    RtlAvlRemoveNode((unsigned __int64 *)&v29, (__int64)v26);
+    RtlAvlRemoveNode(&v29, (__int64)v26);
     ExFreePoolWithTag(v26, 0);
   }
   return 1LL;

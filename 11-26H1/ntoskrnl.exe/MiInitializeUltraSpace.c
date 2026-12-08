@@ -36,7 +36,7 @@ __int64 __fastcall MiInitializeUltraSpace(__int64 a1, __int64 a2, unsigned __int
     RtlSetAllBitsEx((_QWORD *)(a1 + 24));
     if ( v4 != v6 )
     {
-      RtlClearBitsEx(a1 + 24, v4, v6 - v4);
+      RtlClearBitsEx((_RTL_BITMAP_EX *)(a1 + 24), v4, v6 - v4);
     }
     v9 = __rdtsc();
     v10 = ((unsigned int)v9 | ((unsigned __int64)HIDWORD(v9) << 32)) >> 4;

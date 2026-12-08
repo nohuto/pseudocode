@@ -48,7 +48,7 @@ void __fastcall TxfShutdownVolumeNoRaise(__int64 a1, __int64 a2, char a3, __int6
         *(_QWORD *)(a1 + 16LL * *(unsigned int *)(a1 + 296) + 312) = 0LL;
       }
     }
-    NtfsAcquireCheckpointSynchronization(a1, a2, 18LL);
+    NtfsAcquireCheckpointSynchronization(a1, a2, 18);
     while ( 1 )
     {
       v10 = *(_DWORD *)(a1 + 296);

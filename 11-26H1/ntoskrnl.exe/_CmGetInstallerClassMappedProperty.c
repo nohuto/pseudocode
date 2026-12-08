@@ -26,7 +26,7 @@ __int64 __fastcall CmGetInstallerClassMappedProperty(
   __int64 v14; // rdx
   __int64 v15; // rcx
   unsigned int v16; // edx
-  _DWORD *v17; // r9
+  __int64 v17; // r9
   _DWORD *v18; // rsi
   __int64 v19; // r8
   __int64 v20; // rcx
@@ -57,7 +57,7 @@ __int64 __fastcall CmGetInstallerClassMappedProperty(
                                                       a1,
                                                       (__int64)a2,
                                                       v9,
-                                                      a5,
+                                                      (DEVPROPKEY *)a5,
                                                       a6,
                                                       a7,
                                                       a8,
@@ -74,15 +74,15 @@ __int64 __fastcall CmGetInstallerClassMappedProperty(
       a4 = (unsigned int)(a4 + 1);
     }
     v16 = 0;
-    v17 = (_DWORD *)(a5 + 16);
+    v17 = a5 + 16;
     while ( 1 )
     {
-      v18 = v17;
+      v18 = (_DWORD *)v17;
       if ( v16 >= 0xD )
       {
         break;
       }
-      v17 = (_DWORD *)(a5 + 16);
+      v17 = a5 + 16;
       v19 = (__int64)*(&off_140BE74A0 + 4 * v16);
       if ( *(_DWORD *)(a5 + 16) == *(_DWORD *)(v19 + 16) )
       {
@@ -97,7 +97,7 @@ __int64 __fastcall CmGetInstallerClassMappedProperty(
                                                       a1,
                                                       a2,
                                                       v9,
-                                                      a5,
+                                                      (DEVPROPKEY *)a5,
                                                       a6,
                                                       a7,
                                                       a8,
@@ -145,7 +145,15 @@ LABEL_21:
           }
           if ( !v23 )
           {
-            return (unsigned int)CmGetInstallerClassMappedPropertyFromComposite(a1, a2, a3, a5, a6, a7, a8, a9);
+            return (unsigned int)CmGetInstallerClassMappedPropertyFromComposite(
+                                   a1,
+                                   a2,
+                                   a3,
+                                   (DEVPROPKEY *)a5,
+                                   a6,
+                                   a7,
+                                   a8,
+                                   a9);
           }
         }
       }

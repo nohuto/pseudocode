@@ -21,13 +21,13 @@ _DWORD *__fastcall Platform::Collections::Details::ValidateCounter(_QWORD *a1, i
 {
   _DWORD *result; // rax
   __int64 pExceptionObject; // [rsp+30h] [rbp+8h] BYREF
-  __int64 Exception; // [rsp+40h] [rbp+18h]
+  struct IUnknown *Exception; // [rsp+40h] [rbp+18h]
 
   result = (_DWORD *)*a1;
   if ( *(_DWORD *)*a1 != a2 )
   {
-    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
-    Exception = Platform::ChangedStateException::ChangedStateException(Exception);
+    Exception = (struct IUnknown *)Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = (struct IUnknown *)Platform::ChangedStateException::ChangedStateException((__int64)Exception);
     pExceptionObject = __abi_winrt_ptr_ctor(Exception);
     throw (Platform::ChangedStateException **)&pExceptionObject;
   }

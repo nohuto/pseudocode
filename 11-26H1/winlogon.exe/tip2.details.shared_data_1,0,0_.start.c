@@ -12,14 +12,14 @@
  *     TestCreate
  */
 
-_OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _OWORD *a2)
+_OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, IID *a2)
 {
   __int64 v4; // rdx
   __int64 v5; // r8
   __int64 v6; // rcx
   bool v7; // zf
   __int64 v8; // rax
-  __int128 v9; // xmm0
+  IID v9; // xmm0
   _RTL_CRITICAL_SECTION *v11[2]; // [rsp+30h] [rbp-D0h] BYREF
   void *v12; // [rsp+40h] [rbp-C0h] BYREF
   char v13; // [rsp+48h] [rbp-B8h]
@@ -50,10 +50,10 @@ _OWORD *__fastcall tip2::details::shared_data<1,0,0>::start(__int64 a1, _OWORD *
   wil::details::unique_storage<wil::details::resource_policy<HTIPTEST__ *,void (*)(HTIPTEST__ *),&void TestClose(HTIPTEST__ *),wistd::integral_constant<unsigned __int64,0>,HTIPTEST__ *,HTIPTEST__ *,0,std::nullptr_t>>::reset(
     (__int64 *)(a1 + 240),
     v8);
-  v9 = *(_OWORD *)(a1 + 144);
+  v9 = *(IID *)(a1 + 144);
   *(_DWORD *)(a1 + 184) = 1;
   *a2 = v9;
   wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>(&v12);
   wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>(v11);
-  return a2;
+  return &a2->Data1;
 }

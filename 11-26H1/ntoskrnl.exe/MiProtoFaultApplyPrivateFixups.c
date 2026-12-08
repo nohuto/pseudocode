@@ -44,7 +44,7 @@ __int64 __fastcall MiProtoFaultApplyPrivateFixups(__int64 a1)
   unsigned __int64 TransitionPteValid; // rax
   __int64 v28; // rdx
   __int64 v29; // r8
-  void *retaddr; // [rsp+68h] [rbp+0h]
+  __int64 retaddr; // [rsp+68h] [rbp+0h]
   unsigned __int64 v31; // [rsp+70h] [rbp+8h] BYREF
   _SLIST_ENTRY *v32; // [rsp+78h] [rbp+10h] BYREF
 
@@ -103,7 +103,7 @@ __int64 __fastcall MiProtoFaultApplyPrivateFixups(__int64 a1)
     return 0LL;
   }
   v7 = (_DWORD *)&KeGetCurrentThread()->ApcState.Process[2].ActiveProcessors[4].StaticBitmap[8] + 1;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     _m_prefetchw(v7);
     v8 = *v7 & 0x7FFFFFFF;
@@ -180,7 +180,7 @@ LABEL_21:
   {
     return 0LL;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     _m_prefetchw(&Flink[4]);
     v14 = (__int64)Flink[4].Flink & 0x7FFFFFFF;
@@ -210,14 +210,14 @@ LABEL_21:
       break;
     }
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     _InterlockedAnd((volatile signed __int32 *)&Flink[4], 0xBFFFFFFF);
     _InterlockedDecrement((volatile signed __int32 *)&Flink[4]);
   }
   else
   {
-    ExpReleaseSpinLockSharedFromDpcLevelInstrumented(&Flink[4], retaddr);
+    ExpReleaseSpinLockSharedFromDpcLevelInstrumented((volatile signed __int32 *)&Flink[4], retaddr);
   }
   v17 = (__int64 *)Flink[5].Flink;
   v18 = (v4 >> 12)

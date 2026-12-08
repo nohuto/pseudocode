@@ -19,20 +19,25 @@ __int64 **__fastcall CreativeFramework::NotificationManager::ToastHelpers::GetMa
 {
   __int64 v4; // r10
   __int64 v5; // rax
-  __int64 *v6; // rcx
-  char *i; // rbp
-  char *v8; // rax
-  char *v9; // rax
+  __int64 v6; // rcx
+  _WORD *i; // rbp
+  __int64 v8; // rax
+  __int64 v9; // rax
   unsigned __int64 v10; // rbp
   const char *v11; // rdx
   unsigned __int64 v12; // rsi
-  __int64 *v13; // rcx
-  unsigned __int64 v14; // rsi
-  size_t v15; // rax
-  unsigned __int64 v16; // rbx
-  __int64 *v17; // rax
-  _BYTE v19[16]; // [rsp+60h] [rbp-68h] BYREF
-  const void *v20[4]; // [rsp+70h] [rbp-58h] BYREF
+  __int64 v13; // rcx
+  const char *v14; // rdx
+  __int64 v15; // rcx
+  unsigned __int64 v16; // rsi
+  size_t v17; // rax
+  unsigned __int64 v18; // rbx
+  const char *v19; // rdx
+  __int64 v20; // rcx
+  const char *v21; // rdx
+  __int64 v22; // rax
+  _BYTE v24[16]; // [rsp+60h] [rbp-68h] BYREF
+  const void *v25[4]; // [rsp+70h] [rbp-58h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
   std::unordered_set<std::wstring>::unordered_set<std::wstring>((__int64)a2);
@@ -41,36 +46,36 @@ __int64 **__fastcall CreativeFramework::NotificationManager::ToastHelpers::GetMa
   {
     if ( (unsigned __int64)a1[3] < 8 )
     {
-      v6 = a1;
+      v6 = (__int64)a1;
     }
     else
     {
-      v6 = (__int64 *)*a1;
+      v6 = *a1;
     }
-    for ( i = (char *)v6 + 2 * v5 - 2; !std::char_traits<unsigned short>::find(L"}", v4, i); i -= 2 )
+    for ( i = (_WORD *)(v6 + 2 * (v5 - 1)); !std::char_traits<unsigned short>::find(L"}", v4, i); --i )
     {
       if ( (unsigned __int64)a1[3] < 8 )
       {
-        v8 = (char *)a1;
+        v8 = (__int64)a1;
       }
       else
       {
-        v8 = (char *)*a1;
+        v8 = *a1;
       }
-      if ( i == v8 )
+      if ( i == (_WORD *)v8 )
       {
         goto LABEL_17;
       }
     }
     if ( (unsigned __int64)a1[3] < 8 )
     {
-      v9 = (char *)a1;
+      v9 = (__int64)a1;
     }
     else
     {
-      v9 = (char *)*a1;
+      v9 = *a1;
     }
-    v10 = (i - v9) >> 1;
+    v10 = ((__int64)i - v9) >> 1;
   }
   else
   {
@@ -98,103 +103,89 @@ LABEL_17:
   {
     if ( (unsigned __int64)a1[3] < 8 )
     {
-      wil::details::in1diag3::Throw_HrIfMsg(
-        retaddr,
-        (void *)0xF6,
-        (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\toasthelpers.cpp",
-        (const char *)0x80070057LL,
-        *((_WORD *)a1 + v12) == asc_180160690[0],
-        (__int64)"%ls",
-        (const char *)a1);
+      v13 = (__int64)a1;
+      v14 = (const char *)a1;
     }
     else
     {
-      wil::details::in1diag3::Throw_HrIfMsg(
-        retaddr,
-        (void *)0xF6,
-        (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\toasthelpers.cpp",
-        (const char *)0x80070057LL,
-        *(_WORD *)(*a1 + 2 * v12) == asc_180160690[0],
-        (__int64)"%ls",
-        (const char *)*a1);
+      v13 = *a1;
+      v14 = (const char *)*a1;
     }
+    wil::details::in1diag3::Throw_HrIfMsg(
+      retaddr,
+      (void *)0xF6,
+      (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\toasthelpers.cpp",
+      (const char *)0x80070057LL,
+      *(_WORD *)(v13 + 2 * v12) == asc_180160690[0],
+      (__int64)"%ls",
+      v14);
     if ( (unsigned __int64)a1[3] < 8 )
     {
-      v13 = a1;
+      v15 = (__int64)a1;
     }
     else
     {
-      v13 = (__int64 *)*a1;
+      v15 = *a1;
     }
-    if ( *((_WORD *)v13 + v12) == asc_180160694[0] )
+    if ( *(_WORD *)(v15 + 2 * v12) == asc_180160694[0] )
     {
-      v14 = v12 + 1;
-      v15 = std::char_traits<wchar_t>::length(L"}");
-      v16 = std::wstring::find(a1, L"}", v14, v15);
+      v16 = v12 + 1;
+      v17 = std::char_traits<wchar_t>::length(L"}");
+      v18 = std::wstring::find(a1, L"}", v16, v17);
       if ( (unsigned __int64)a1[3] < 8 )
       {
-        wil::details::in1diag3::Throw_HrIfMsg(
-          retaddr,
-          (void *)0xFB,
-          (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\toasthelpers.cpp",
-          (const char *)0x80070057LL,
-          v16 == -1LL,
-          (__int64)"%ls",
-          (const char *)a1);
+        v19 = (const char *)a1;
       }
       else
       {
-        wil::details::in1diag3::Throw_HrIfMsg(
-          retaddr,
-          (void *)0xFB,
-          (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\toasthelpers.cpp",
-          (const char *)0x80070057LL,
-          v16 == -1LL,
-          (__int64)"%ls",
-          (const char *)*a1);
+        v19 = (const char *)*a1;
       }
-      v20[3] = (const void *)7;
-      v20[2] = 0LL;
-      for ( LOWORD(v20[0]) = 0; v14 < v16; ++v14 )
+      wil::details::in1diag3::Throw_HrIfMsg(
+        retaddr,
+        (void *)0xFB,
+        (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\toasthelpers.cpp",
+        (const char *)0x80070057LL,
+        v18 == -1LL,
+        (__int64)"%ls",
+        v19);
+      v25[3] = (const void *)7;
+      v25[2] = 0LL;
+      for ( LOWORD(v25[0]) = 0; v16 < v18; ++v16 )
       {
         if ( (unsigned __int64)a1[3] < 8 )
         {
-          wil::details::in1diag3::Throw_HrIfMsg(
-            retaddr,
-            (void *)0x101,
-            (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\toasthelpers.cpp",
-            (const char *)0x80070057LL,
-            *((_WORD *)a1 + v14) == asc_180160694[0],
-            (__int64)"%ls",
-            (const char *)a1);
+          v20 = (__int64)a1;
+          v21 = (const char *)a1;
         }
         else
         {
-          wil::details::in1diag3::Throw_HrIfMsg(
-            retaddr,
-            (void *)0x101,
-            (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\toasthelpers.cpp",
-            (const char *)0x80070057LL,
-            *(_WORD *)(*a1 + 2 * v14) == asc_180160694[0],
-            (__int64)"%ls",
-            (const char *)*a1);
+          v20 = *a1;
+          v21 = (const char *)*a1;
         }
+        wil::details::in1diag3::Throw_HrIfMsg(
+          retaddr,
+          (void *)0x101,
+          (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\actionhelpers\\toasthelpers.cpp",
+          (const char *)0x80070057LL,
+          *(_WORD *)(v20 + 2 * v16) == asc_180160694[0],
+          (__int64)"%ls",
+          v21);
         if ( (unsigned __int64)a1[3] < 8 )
         {
-          v17 = a1;
+          v22 = (__int64)a1;
         }
         else
         {
-          v17 = (__int64 *)*a1;
+          v22 = *a1;
         }
-        std::wstring::append(v20, (_BYTE *)v17 + 2 * v14, 1uLL);
+        std::wstring::append(v25, (_BYTE *)(v22 + 2 * v16), 1uLL);
       }
       std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Insert<std::wstring const &,std::_Nil>(
         a2,
-        (__int64)v19,
-        (unsigned __int8 *)v20);
-      v12 = v14 + 1;
-      std::wstring::_Tidy(v20, 1, 0LL);
+        (__int64)v24,
+        (unsigned __int8 *)v25);
+      v12 = v16 + 1;
+      std::wstring::_Tidy(v25, 1, 0LL);
     }
     ++v12;
   }

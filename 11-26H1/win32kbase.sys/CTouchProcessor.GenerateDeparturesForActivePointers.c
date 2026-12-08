@@ -26,7 +26,7 @@ char __fastcall CTouchProcessor::GenerateDeparturesForActivePointers(PERESOURCE 
   char v4; // r12
   __int64 v5; // rdx
   __int64 v6; // rcx
-  PERESOURCE *v7; // rsi
+  PERESOURCE Flink; // rsi
   __int64 *v8; // r13
   __int16 v9; // bx
   unsigned int v10; // r10d
@@ -53,15 +53,15 @@ char __fastcall CTouchProcessor::GenerateDeparturesForActivePointers(PERESOURCE 
   }
   CInpLockGuardExclusive::CInpLockGuardExclusive((CInpLockGuardExclusive *)v22, this + 4, 0LL);
   v23 = 0;
-  v7 = (PERESOURCE *)this[10];
-  if ( v7 != this + 10 )
+  Flink = this[10];
+  if ( Flink != (PERESOURCE)(this + 10) )
   {
     v8 = (__int64 *)(this + 6);
     do
     {
-      v9 = *((_WORD *)v7 + 9);
+      v9 = WORD1(Flink->OwnerTable);
       v5 = *v8;
-      LOWORD(v25) = *((_WORD *)v7 + 8);
+      LOWORD(v25) = Flink->OwnerTable;
       while ( 1 )
       {
         if ( (__int64 *)v5 == v8 )
@@ -141,12 +141,12 @@ LABEL_12:
       if ( v4 )
       {
         v23 = 1;
-        v7 = this + 10;
+        Flink = (PERESOURCE)(this + 10);
       }
-      v7 = (PERESOURCE *)*v7;
+      Flink = (PERESOURCE)Flink->SystemResourcesList.Flink;
       v4 = 0;
     }
-    while ( v7 != this + 10 );
+    while ( Flink != (PERESOURCE)(this + 10) );
   }
   CInpLockGuardExclusive::~CInpLockGuardExclusive(v22, v5);
   return v23;

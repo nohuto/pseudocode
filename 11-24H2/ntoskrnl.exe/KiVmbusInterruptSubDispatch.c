@@ -29,7 +29,7 @@ void __fastcall KiVmbusInterruptSubDispatch()
     __writecr8(3uLL);
   }
   *(_BYTE *)(v0 - 87) = CurrentIrql;
-  KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 1);
+  KiStartInterruptCycleAccumulation(KeGetCurrentPrcb(), 1);
   _enable();
   v2 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
   *(_BYTE *)(v0 + 243) = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) != 0;

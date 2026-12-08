@@ -48,7 +48,7 @@ __int64 __fastcall CProximityParams::PromptUser(CProximityParams *this, const un
   unsigned int v24; // [rsp+30h] [rbp-2C8h] BYREF
   __int128 v25; // [rsp+38h] [rbp-2C0h]
   __int64 *v26; // [rsp+48h] [rbp-2B0h]
-  _QWORD v27[4]; // [rsp+50h] [rbp-2A8h] BYREF
+  HWND v27[4]; // [rsp+50h] [rbp-2A8h] BYREF
   HWND hWnd; // [rsp+70h] [rbp-288h] BYREF
   DWORD pcbData; // [rsp+78h] [rbp-280h] BYREF
   DWORD pdwType; // [rsp+7Ch] [rbp-27Ch] BYREF
@@ -59,9 +59,9 @@ __int64 __fastcall CProximityParams::PromptUser(CProximityParams *this, const un
   WCHAR psz[264]; // [rsp+C0h] [rbp-238h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+2F8h] [rbp+0h]
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
   }
   v4 = -2147418113;
   if ( a2 )
@@ -98,7 +98,7 @@ __int64 __fastcall CProximityParams::PromptUser(CProximityParams *this, const un
           winrt::param::hstring::hstring((winrt::param::hstring *)v27, a2);
           v24 = 0;
           v25 = 0LL;
-          v8 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, _QWORD))v31.lpVtbl->QueryInterface + 7))(
+          v8 = (*((__int64 (__fastcall **)(struct IUnknownVtbl *, HWND))v31.lpVtbl->QueryInterface + 7))(
                  v31.lpVtbl,
                  v27[0]);
           winrt::check_hresult((signed int *)&pdwType, v8, &v24);

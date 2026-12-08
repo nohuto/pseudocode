@@ -91,7 +91,7 @@ __int64 __fastcall CAudioSession::DisconnectStreamList(CAudioSession *this)
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x1361,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
                            v4);
   }
   return result;

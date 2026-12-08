@@ -158,7 +158,7 @@ struct _MDEV *__fastcall DrvCreateMDEV(
   int v93; // eax
   int dmPelsHeight; // r9d
   int dmPelsWidth; // r8d
-  int v96; // edx
+  __int64 v96; // rdx
   __int64 v97; // rdx
   __int64 v98; // r8
   __int64 v99; // r9
@@ -811,7 +811,7 @@ LABEL_170:
                 else
                 {
                   dmPelsHeight = v89->dmPelsHeight;
-                  v96 = 2;
+                  LODWORD(v96) = 2;
                   dmPelsWidth = v89->dmPelsWidth;
                 }
                 DrvDxgkLogCodePointPacket(26LL, v96, dmPelsWidth, dmPelsHeight);

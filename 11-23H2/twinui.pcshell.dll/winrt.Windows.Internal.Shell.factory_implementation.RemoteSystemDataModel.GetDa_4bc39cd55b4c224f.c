@@ -92,7 +92,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::factory_implementation::Remo
   if ( v7 )
   {
     tip::details::test_common_data<1>::end_update((__int64)v7 + 8);
-    std::shared_ptr<PeoplePaneViewInfo>::reset(v32);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v32);
   }
   if ( v32[1] )
   {
@@ -159,7 +159,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::factory_implementation::Remo
     if ( v22 )
     {
       tip::details::test_common_data<1>::end_update((__int64)v22 + 8);
-      std::shared_ptr<PeoplePaneViewInfo>::reset(v32);
+      std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v32);
     }
     if ( v32[1] )
     {
@@ -180,7 +180,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::factory_implementation::Remo
     if ( v24 )
     {
       tip::details::test_common_data<1>::end_update((__int64)v24 + 8);
-      std::shared_ptr<PeoplePaneViewInfo>::reset(v32);
+      std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v32);
     }
     if ( v32[1] )
     {
@@ -201,7 +201,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::factory_implementation::Remo
     if ( v27 )
     {
       tip::details::test_common_data<1>::end_update((__int64)v27 + 8);
-      std::shared_ptr<PeoplePaneViewInfo>::reset(v32);
+      std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)v32);
     }
     if ( v32[1] )
     {

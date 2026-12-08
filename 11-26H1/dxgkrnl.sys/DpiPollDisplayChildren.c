@@ -44,7 +44,7 @@ __int64 __fastcall DpiPollDisplayChildren(__int64 a1, unsigned int a2, __int128 
       }
       else
       {
-        v8 = DpiFdoInvalidateChildRelations(a1, a2, a3);
+        v8 = DpiFdoInvalidateChildRelations((PDEVICE_OBJECT)a1, a2, a3);
       }
     }
     else

@@ -20,7 +20,7 @@ __int64 __fastcall ACPIBuildFlushQueue(__int64 a1, char a2)
   KeInitializeEvent(&Event, SynchronizationEvent, 0);
   v4 = ACPIBuildSpecialSynchronizationRequest(
          a1,
-         (__int64)&ACPIInitPowerRequestCompletion,
+         (__int64)ACPIInitPowerRequestCompletion,
          (__int64)&Event,
          a2 != 0 ? 255 : 127,
          1);

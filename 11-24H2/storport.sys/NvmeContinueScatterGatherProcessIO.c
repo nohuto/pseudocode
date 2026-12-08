@@ -137,7 +137,7 @@ LABEL_16:
         QuadPart = v8->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
         v23 = *(_DWORD *)(QuadPart + 112);
         FreeAllSglAndContextInChainedSplitIoContext(v10, QuadPart);
-        FreeNVMeChainedIoSplitContext((__int64)v10, v9, QuadPart, (__int64)v8);
+        FreeNVMeChainedIoSplitContext((__int64)v10, v9, QuadPart, v8);
         v24 = FeatureFixFUAForReadIoPerf == 0;
         v8->IoStatus.Information = 0LL;
         if ( !v24 && IoGetIoPriorityHint(v8) > IoPriorityLow )

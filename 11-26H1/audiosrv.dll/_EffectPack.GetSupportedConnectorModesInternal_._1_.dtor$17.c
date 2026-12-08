@@ -8,5 +8,5 @@
 
 void __fastcall EffectPack::GetSupportedConnectorModesInternal_::_1_::dtor_17(__int64 a1, __int64 a2)
 {
-  ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll(a2 + 56);
+  ATL::CSimpleArray<std::shared_ptr<SystemEffectChainDescriptor>,ATL::CSimpleArrayEqualHelper<std::shared_ptr<SystemEffectChainDescriptor>>>::RemoveAll((PROPVARIANT *)(a2 + 56));
 }

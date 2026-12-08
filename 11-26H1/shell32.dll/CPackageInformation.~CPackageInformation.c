@@ -23,7 +23,7 @@ void __fastcall CPackageInformation::~CPackageInformation(CPackageInformation *t
   for ( i = 0; i < *((_DWORD *)this + 52); ++i )
   {
     CoTaskMemFree(*(LPVOID *)(*((_QWORD *)this + 25) + 24LL * i));
-    SafeRelease<IUpdatableItemSet>((__int64 *)(*((_QWORD *)this + 25) + 8LL + 24LL * i));
+    SafeRelease<IUpdatableItemSet>((IUnknown *)(*((_QWORD *)this + 25) + 8LL + 24LL * i));
   }
   FreeLibrary(*((HMODULE *)this + 38));
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 37);

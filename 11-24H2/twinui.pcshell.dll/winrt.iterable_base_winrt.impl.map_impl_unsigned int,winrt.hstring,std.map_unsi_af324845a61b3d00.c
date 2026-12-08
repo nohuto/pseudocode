@@ -14,21 +14,21 @@ __int64 __fastcall winrt::iterable_base<winrt::impl::map_impl<unsigned int,winrt
         _QWORD *a1,
         __m128i *a2)
 {
-  __int64 *v4; // rbp
-  __m128i v5; // xmm0
-  __int64 *v6; // rbx
+  unsigned __int64 v4; // rbp
+  unsigned int v5; // eax
+  RTL_SRWLOCK *v6; // rbx
   unsigned __int64 v7; // r14
-  __int64 *v8; // rax
+  unsigned __int64 *v8; // rax
   unsigned __int64 v10; // [rsp+40h] [rbp+8h] BYREF
 
   winrt::impl::collection_version::iterator_type::check_version(
     (winrt::impl::collection_version::iterator_type *)(a1 + 3),
     (const struct winrt::impl::collection_version *)(a1[4] + 40LL));
-  v4 = (__int64 *)a2->m128i_i64[0];
-  v5 = _mm_srli_si128(*a2, 8);
-  v6 = v4;
-  v7 = (unsigned __int64)&v4[_mm_cvtsi128_si32(v5)];
-  if ( (unsigned __int64)v4 < v7 )
+  v4 = a2->m128i_i64[0];
+  v5 = _mm_cvtsi128_si32(_mm_srli_si128(*a2, 8));
+  v6 = (RTL_SRWLOCK *)v4;
+  v7 = v4 + 8LL * v5;
+  if ( v4 < v7 )
   {
     do
     {
@@ -36,15 +36,15 @@ __int64 __fastcall winrt::iterable_base<winrt::impl::map_impl<unsigned int,winrt
       {
         break;
       }
-      v8 = (__int64 *)winrt::iterable_base<winrt::impl::map_impl<unsigned int,winrt::hstring,std::map<unsigned int,winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>,winrt::impl::collection_version>::iterator::current_value_withlock(
-                        (__int64)a1,
-                        &v10);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v6, v8);
+      v8 = winrt::iterable_base<winrt::impl::map_impl<unsigned int,winrt::hstring,std::map<unsigned int,winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>,winrt::impl::collection_version>::iterator::current_value_withlock(
+             (__int64)a1,
+             &v10);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v6, (struct IUnknown *)v8);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
       ++v6;
       std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(a1 + 5);
     }
     while ( (unsigned __int64)v6 < v7 );
   }
-  return (unsigned int)(v6 - v4);
+  return (unsigned int)((__int64)((__int64)v6 - v4) >> 3);
 }

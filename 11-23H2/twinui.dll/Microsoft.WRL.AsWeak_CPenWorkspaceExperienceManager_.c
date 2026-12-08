@@ -15,8 +15,8 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall Microsoft::WRL::AsWeak<CPenWorkspaceExperienceManager>(__int64 a1, __int64 *a2)
 {
-  _DWORD *v4; // rcx
-  _DWORD *v5; // rcx
+  GUID *v4; // rcx
+  GUID *v5; // rcx
   _DWORD *v6; // r9
   int CanCastTo; // edi
   __int64 v9; // rdi

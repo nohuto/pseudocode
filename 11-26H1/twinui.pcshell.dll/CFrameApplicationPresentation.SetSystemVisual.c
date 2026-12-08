@@ -36,11 +36,10 @@ __int64 __fastcall CFrameApplicationPresentation::SetSystemVisual(__int64 a1, in
   _BYTE v17[48]; // [rsp+2D0h] [rbp+1D0h] BYREF
 
   v12[0] = a2;
-  if ( (*(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 28LL) & 1) != 0
-    && *(_BYTE *)(*(_QWORD *)&WPP_GLOBAL_Control + 25LL) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_Ld(
-      *(_QWORD *)(*(_QWORD *)&WPP_GLOBAL_Control + 16LL),
+      WPP_GLOBAL_Control->Logger,
       0xFu,
       &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids,
       a2,

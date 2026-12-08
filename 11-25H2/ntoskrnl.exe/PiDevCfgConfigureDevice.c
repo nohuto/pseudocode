@@ -155,7 +155,7 @@ __int64 __fastcall PiDevCfgConfigureDevice(__int64 a1, __int64 a2, __int64 a3, i
   __int128 Source2; // [rsp+238h] [rbp+138h] BYREF
   const DEVPROPKEY *v115; // [rsp+250h] [rbp+150h] BYREF
   int v116; // [rsp+258h] [rbp+158h]
-  UNICODE_STRING *p_Source2; // [rsp+260h] [rbp+160h]
+  char *p_Source2; // [rsp+260h] [rbp+160h]
   int v118; // [rsp+268h] [rbp+168h]
   int v119; // [rsp+26Ch] [rbp+16Ch]
   int v120; // [rsp+270h] [rbp+170h]
@@ -251,7 +251,7 @@ __int64 __fastcall PiDevCfgConfigureDevice(__int64 a1, __int64 a2, __int64 a3, i
   *(_QWORD *)&String1.Length = 0LL;
   String1.Buffer = 0LL;
   v70 = 0;
-  *(_DWORD *)v74 = 0;
+  v74[0] = 0;
   v69 = 0;
   v73 = 0;
   P = 0LL;
@@ -267,6 +267,9 @@ __int64 __fastcall PiDevCfgConfigureDevice(__int64 a1, __int64 a2, __int64 a3, i
   *(_QWORD *)&v111.Length = 0LL;
   v111.Buffer = 0LL;
   v107 = 0LL;
+  v74[1] = 0;
+  v74[2] = 0;
+  v74[3] = 0;
   v89 = 0;
   v90 = 0;
   v9 = *(void **)(a2 + 16);
@@ -285,11 +288,11 @@ __int64 __fastcall PiDevCfgConfigureDevice(__int64 a1, __int64 a2, __int64 a3, i
       goto LABEL_382;
     }
     *(_QWORD *)v94 = *(_QWORD *)(a3 + 248);
-    if ( !*(_QWORD *)(a3 + 280) || PnpDuplicateUnicodeString((__int64)&v97, a3 + 272) )
+    if ( !*(_QWORD *)(a3 + 280) || PnpDuplicateUnicodeString(&v97, (UNICODE_STRING *)(a3 + 272)) )
     {
       if ( *(_QWORD *)(a3 + 296) )
       {
-        if ( !PnpDuplicateUnicodeString((__int64)&v85, a3 + 288) )
+        if ( !PnpDuplicateUnicodeString(&v85, (UNICODE_STRING *)(a3 + 288)) )
         {
           goto LABEL_2;
         }
@@ -299,14 +302,14 @@ __int64 __fastcall PiDevCfgConfigureDevice(__int64 a1, __int64 a2, __int64 a3, i
       {
         goto LABEL_13;
       }
-      if ( PnpDuplicateUnicodeString((__int64)&v87, a3 + 304) )
+      if ( PnpDuplicateUnicodeString(&v87, (UNICODE_STRING *)(a3 + 304)) )
       {
         Buffer = v87.Buffer;
 LABEL_13:
-        if ( *(_QWORD *)(a3 + 328) && !PnpDuplicateUnicodeString((__int64)&v101, a3 + 320)
-          || *(_QWORD *)(a3 + 344) && !PnpDuplicateUnicodeString((__int64)&v102, a3 + 336)
-          || *(_QWORD *)(a3 + 360) && !PnpDuplicateUnicodeString((__int64)&v103, a3 + 352)
-          || *(_QWORD *)(a3 + 392) && !PnpDuplicateUnicodeString((__int64)&v104, a3 + 384) )
+        if ( *(_QWORD *)(a3 + 328) && !PnpDuplicateUnicodeString(&v101, (UNICODE_STRING *)(a3 + 320))
+          || *(_QWORD *)(a3 + 344) && !PnpDuplicateUnicodeString(&v102, (UNICODE_STRING *)(a3 + 336))
+          || *(_QWORD *)(a3 + 360) && !PnpDuplicateUnicodeString(&v103, (UNICODE_STRING *)(a3 + 352))
+          || *(_QWORD *)(a3 + 392) && !PnpDuplicateUnicodeString(&v104, (UNICODE_STRING *)(a3 + 384)) )
         {
           goto LABEL_2;
         }
@@ -491,7 +494,7 @@ LABEL_13:
           memset_0(&v115, 0, 0x118uLL);
           v115 = (const DEVPROPKEY *)&DEVPKEY_DeviceClass_Configurable;
           v116 = 17;
-          p_Source2 = (UNICODE_STRING *)&v70;
+          p_Source2 = &v70;
           v122 = 17;
           v121 = DEVPKEY_DeviceClass_PolicyExempt;
           v123 = &v69;
@@ -602,7 +605,7 @@ LABEL_98:
       v116 = 13;
       v118 = 16;
       v115 = &DEVPKEY_Device_ClassGuid;
-      p_Source2 = (UNICODE_STRING *)&Source2;
+      p_Source2 = (char *)&Source2;
       v121 = DEVPKEY_Device_InstallFlags;
       v127 = 18;
       v132 = 16;
@@ -671,7 +674,7 @@ LABEL_98:
       memset_0(&v115, 0, 0x118uLL);
       v22 = *(unsigned __int16 **)(v10 + 8);
       v115 = &DEVPKEY_Device_ClassGuid;
-      p_Source2 = (UNICODE_STRING *)&Source2;
+      p_Source2 = (char *)&Source2;
       v116 = 13;
       v121 = DEVPKEY_Device_InstallFlags;
       v123 = (char *)&v75;
@@ -718,7 +721,7 @@ LABEL_98:
     memset_0(&v115, 0, 0x118uLL);
     v24 = *(unsigned __int16 **)(v10 + 8);
     v115 = &DEVPKEY_Device_DriverInfPath;
-    p_Source2 = &String1;
+    p_Source2 = (char *)&String1;
     v116 = 18;
     v119 = 6;
     DriverConfiguration = PiDevCfgQueryObjectProperties(v25, v24, 1u, v9, (__int64)&v115, 1u);
@@ -1048,7 +1051,7 @@ LABEL_192:
   }
   if ( a3 && UnicodeString.Buffer )
   {
-    DriverConfiguration = PiDevCfgBuildIndirectString(a3, &UnicodeString.Length, (__int64)&v96, &v113);
+    DriverConfiguration = PiDevCfgBuildIndirectString(a3, &UnicodeString.Length, &v96, &v113);
     if ( DriverConfiguration < 0 )
     {
       goto LABEL_382;
@@ -1134,7 +1137,7 @@ LABEL_192:
       memset_0(&v115, 0, 0x118uLL);
       v34 = *(unsigned __int16 **)(v10 + 8);
       v115 = &DEVPKEY_Device_BusReportedDeviceDesc;
-      p_Source2 = &UnicodeString;
+      p_Source2 = (char *)&UnicodeString;
       v116 = 18;
       v119 = 6;
       if ( (int)PiDevCfgQueryObjectProperties(v35, v34, 1u, v9, (__int64)&v115, 1u) >= 0
@@ -1196,7 +1199,7 @@ LABEL_225:
     }
     goto LABEL_227;
   }
-  DriverConfiguration = PiDevCfgBuildIndirectString(a3, &v86.Length, (__int64)&v96, 0LL);
+  DriverConfiguration = PiDevCfgBuildIndirectString(a3, &v86.Length, &v96, 0LL);
   if ( DriverConfiguration < 0 )
   {
     goto LABEL_382;

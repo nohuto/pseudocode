@@ -59,20 +59,20 @@ void __fastcall ndisOpenAdapterLegacyProtocol(
         int *a12)
 {
   struct _NDIS_OPEN_BLOCK *OpenBlock; // rdi
-  struct _STRING *v14; // rbx
+  struct _NDIS_MINIPORT_BLOCK *v14; // rbx
   char *Pool2; // r12
-  UNICODE_STRING *v17; // r15
+  struct _UNICODE_STRING *v17; // r15
   __int64 v18; // r14
   bool v19; // al
   __int64 v20; // r9
-  __int64 v21; // r8
+  __int64 MediaType; // r8
   char v22; // r15
   bool v23; // cl
   struct _NDIS_MINIPORT_BLOCK *v24; // rdx
   struct NDIS_BIND_PROTOCOL_LINK *DynamicBinding; // r15
   __int64 v26; // r8
   __int64 v27; // r9
-  int Buffer; // eax
+  unsigned int Flags; // eax
   KIRQL v29; // al
   unsigned int v30; // eax
   enum _NDIS_MEDIUM *v31; // rdx
@@ -85,7 +85,7 @@ void __fastcall ndisOpenAdapterLegacyProtocol(
   struct NDIS_BIND_LINK_BASE *CurrentLink; // rax
   struct _NDIS_MINIPORT_BLOCK *v39; // rdx
   int v40; // edx
-  __int64 v41; // rcx
+  void (__fastcall **BusInterface)(_QWORD); // rcx
   __int64 v42; // rdx
   struct _NDIS_MINIPORT_BLOCK *v43; // rcx
   _NDIS_STATUS_UNBIND_WORKITEM *StatusUnbindWorkItem; // rcx
@@ -103,7 +103,7 @@ void __fastcall ndisOpenAdapterLegacyProtocol(
   int v56; // [rsp+A4h] [rbp-5Ch]
   __int64 v57; // [rsp+A8h] [rbp-58h]
   void *v58; // [rsp+B0h] [rbp-50h]
-  UNICODE_STRING *v59; // [rsp+B8h] [rbp-48h]
+  struct _UNICODE_STRING *v59; // [rsp+B8h] [rbp-48h]
   char v60[208]; // [rsp+C0h] [rbp-40h] BYREF
   char v61; // [rsp+1A0h] [rbp+A0h]
   char v62; // [rsp+1A8h] [rbp+A8h]
@@ -135,7 +135,7 @@ void __fastcall ndisOpenAdapterLegacyProtocol(
   ndisReferencePackage((struct _PKG_REF *)&ndisPkgs);
   *a3 = 0LL;
   v19 = ndisReferenceProtocol((struct _NDIS_PROTOCOL_BLOCK *)v18, 9u);
-  v21 = 1LL;
+  MediaType = 1LL;
   if ( !v19 )
   {
     *a1 = -1073676286;
@@ -155,15 +155,15 @@ void __fastcall ndisOpenAdapterLegacyProtocol(
       NewIrql,
       3,
       (__int64)&Feature_CheckProtocolMutexOwner__private_descriptor);
-    v21 = 1LL;
+    MediaType = 1LL;
   }
   v23 = *(_QWORD *)(v18 + 416) != (_QWORD)KeGetCurrentThread();
   v49 = *(struct _UNICODE_STRING **)(v18 + 432);
   if ( v49 && !v23 )
   {
-    v14 = *(struct _STRING **)(v18 + 456);
+    v14 = *(struct _NDIS_MINIPORT_BLOCK **)(v18 + 456);
     v48 = *(struct _UNICODE_STRING **)(v18 + 440);
-    a11 = (struct _NDIS_MINIPORT_BLOCK *)v14;
+    a11 = v14;
     goto LABEL_22;
   }
   ndisFindRootDevice(
@@ -173,14 +173,14 @@ void __fastcall ndisOpenAdapterLegacyProtocol(
     (const struct _UNICODE_STRING **)&v48,
     &a11,
     44);
-  v14 = (struct _STRING *)a11;
+  v14 = a11;
   if ( !a11 )
   {
-    v21 = 1LL;
+    MediaType = 1LL;
     v62 = 1;
 LABEL_22:
     *(_QWORD *)(v18 + 432) = 0LL;
-    if ( v14 && (Buffer = (int)v14[7].Buffer, v14 = (struct _STRING *)a11, (Buffer & 0x10000) != 0) )
+    if ( v14 && (Flags = v14->Flags, v14 = a11, (Flags & 0x10000) != 0) )
     {
       if ( RtlPrefixUnicodeString(&String1, &a11->SymbolicLinkName, 1u) )
       {
@@ -188,7 +188,7 @@ LABEL_22:
       }
       else
       {
-        OpenBlock = ndisAllocateOpenBlock((struct _NDIS_MINIPORT_BLOCK *)v14, (struct _NDIS_PROTOCOL_BLOCK *)v18, 0);
+        OpenBlock = ndisAllocateOpenBlock(v14, (struct _NDIS_PROTOCOL_BLOCK *)v18, 0);
         if ( OpenBlock )
         {
           v29 = KeAcquireSpinLockRaiseToDpc(&ndisGlobalOpenListLock);
@@ -200,11 +200,11 @@ LABEL_22:
           OpenBlock->BindDeviceName = v49;
           OpenBlock->RootDeviceName = v48;
           OpenBlock->ProtocolBindingContext = a8;
-          OpenBlock->MiniportHandle = (_NDIS_MINIPORT_BLOCK *)v14;
+          OpenBlock->MiniportHandle = v14;
           OpenBlock->ProtocolHandle = (_NDIS_PROTOCOL_BLOCK *)v18;
           *a3 = OpenBlock;
           v30 = 0;
-          if ( ((__int64)v14[35].Buffer & 0x80000001) == 0x80000001 )
+          if ( (v14->MacOptions & 0x80000001) == 0x80000001 )
           {
             if ( a6 )
             {
@@ -223,11 +223,11 @@ LABEL_22:
           }
           else if ( a6 )
           {
-            v21 = *(unsigned int *)&v14[29].Length;
+            MediaType = (unsigned int)v14->MediaType;
             v32 = a5;
             do
             {
-              if ( *v32 == (_DWORD)v21 )
+              if ( *v32 == (_DWORD)MediaType )
               {
                 break;
               }
@@ -243,16 +243,15 @@ LABEL_22:
           else
           {
             *a4 = v30;
-            if ( (HIDWORD(v14[7].Buffer) & 0x40000000) != 0
-              && (v47 = 0x100080180LL,
-                  (unsigned int)ndisMDoMiniportOp((struct _NDIS_MINIPORT_BLOCK *)v14, 0, 0x1021Eu, &v47, 8u, 1u, 1u)) )
+            if ( (v14->PnPFlags & 0x40000000) != 0
+              && (v47 = 0x100080180LL, (unsigned int)ndisMDoMiniportOp(v14, 0, 0x1021Eu, &v47, 8u, 1u, 1u)) )
             {
               *a1 = -1073741823;
             }
             else
             {
-              NDIS_ACQUIRE_MINIPORT_SPIN_LOCK((struct _NDIS_MINIPORT_BLOCK *)v14, (unsigned __int8 *)&NewIrql);
-              if ( ((__int64)v14[7].Buffer & 0x40000) == 0 )
+              NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(v14, (unsigned __int8 *)&NewIrql);
+              if ( (v14->Flags & 0x40000) == 0 )
               {
                 for ( i = a11; i->LockAcquired; NDIS_ACQUIRE_MINIPORT_SPIN_LOCK_DPC(i) )
                 {
@@ -321,34 +320,34 @@ LABEL_22:
                   }
                 }
               }
-              v14 = (struct _STRING *)a11;
+              v14 = a11;
               if ( (a11->Flags & 0x40000) == 0 )
               {
                 a11->LockAcquired = 0;
-                v14[116].Buffer = 0LL;
+                v14->LockThread = 0LL;
               }
               v37 = NewIrql;
-              v14[32].Buffer = 0LL;
-              KeReleaseSpinLock((PKSPIN_LOCK)&v14[6].Length, v37);
+              v14->MiniportThread = 0LL;
+              KeReleaseSpinLock(&v14->Lock, v37);
               if ( !*a1 )
               {
-                Ndis::BindEngine::BeginPolicyUpdates((Ndis::BindEngine *)&v14[320]);
-                CurrentLink = Ndis::BindEngine::GetCurrentLink((Ndis::BindEngine *)&v14[320]);
+                Ndis::BindEngine::BeginPolicyUpdates(&v14->BindEngine);
+                CurrentLink = Ndis::BindEngine::GetCurrentLink(&v14->BindEngine);
                 OpenBlock->Bind = (NDIS_BIND_PROTOCOL_LINK *)CurrentLink;
                 if ( !Ndis::BindState::AddBindContext(&CurrentLink->BindState, OpenBlock) )
                 {
                   *a1 = -1073741670;
                 }
-                Ndis::BindEngine::EndPolicyUpdates((Ndis::BindEngine *)&v14[320], v39);
+                Ndis::BindEngine::EndPolicyUpdates(&v14->BindEngine, v39);
                 v40 = *a1;
                 if ( !*a1 )
                 {
-                  if ( (HIDWORD(v14[7].Buffer) & 0x2000) != 0 )
+                  if ( (v14->PnPFlags & 0x2000) != 0 )
                   {
-                    v41 = *(_QWORD *)&v14[249].Length;
-                    if ( v41 )
+                    BusInterface = (void (__fastcall **)(_QWORD))v14->BusInterface;
+                    if ( BusInterface )
                     {
-                      (*(void (__fastcall **)(_QWORD))(v41 + 32))(*(_QWORD *)(v41 + 8));
+                      BusInterface[4](BusInterface[1]);
                       v40 = *a1;
                     }
                   }
@@ -360,10 +359,7 @@ LABEL_22:
                   ndisPktMonOpenRegister((__int64)OpenBlock);
                   if ( (unsigned int)Feature_NdisTelemetrySummer26__private_IsEnabledDeviceUsageNoInline() )
                   {
-                    NdisTraceLoggingProtocolBindGeneration(
-                      OpenBlock,
-                      (struct _NDIS_MINIPORT_BLOCK *)v14,
-                      (struct _NDIS_PROTOCOL_BLOCK *)v18);
+                    NdisTraceLoggingProtocolBindGeneration(OpenBlock, v14, (struct _NDIS_PROTOCOL_BLOCK *)v18);
                   }
                   if ( Pool2 )
                   {
@@ -376,7 +372,7 @@ LABEL_22:
                     {
                       ndisInvokeOpenAdapterComplete(OpenBlock, v42);
                     }
-                    ndisUpdateCheckForLoopbackFlag((struct _NDIS_MINIPORT_BLOCK *)v14);
+                    ndisUpdateCheckForLoopbackFlag(v14);
                     if ( v35 )
                     {
                       ndisNotifyWmiBindUnbind(v43, (struct _NDIS_PROTOCOL_BLOCK *)v18, 1u);
@@ -414,7 +410,7 @@ LABEL_22:
   v59 = v17;
   Ndis::BindEngine::BeginPolicyUpdates(&a11->BindEngine);
   DynamicBinding = (struct NDIS_BIND_PROTOCOL_LINK *)Ndis::BindStack::CreateDynamicBinding(
-                                                       (__int64)&v14[313].Buffer,
+                                                       (__int64)&v14->Bindings,
                                                        (__int64 *)(v18 + 824),
                                                        (__int64)v14,
                                                        UnsolicitedOpen);
@@ -448,8 +444,8 @@ LABEL_22:
   {
     *a1 = -1073741670;
   }
-  Ndis::BindEngine::EndPolicyUpdates((Ndis::BindEngine *)&v14[320], v24);
-  Ndis::BindEngine::ApplyBindChanges((Ndis::BindEngine *)&v14[320], RunSynchronous, 0);
+  Ndis::BindEngine::EndPolicyUpdates(&v14->BindEngine, v24);
+  Ndis::BindEngine::ApplyBindChanges(&v14->BindEngine, RunSynchronous, 0);
   if ( !*v52 && !*a1 )
   {
     *a1 = -1073676271;
@@ -457,7 +453,7 @@ LABEL_22:
   LOBYTE(v26) = 9;
   v22 = 0;
   ndisDereferenceProtocol((_NDIS_PROTOCOL_BLOCK *)v18, 0LL, v26, v27);
-  ndisDereferenceMiniport((struct _NDIS_MINIPORT_BLOCK *)v14, 0x2Cu);
+  ndisDereferenceMiniport(v14, 0x2Cu);
 LABEL_85:
   if ( a12 )
   {
@@ -469,8 +465,8 @@ LABEL_85:
     {
       if ( v22 )
       {
-        LOBYTE(v21) = 9;
-        ndisDereferenceProtocol((_NDIS_PROTOCOL_BLOCK *)v18, 0LL, v21, v20);
+        LOBYTE(MediaType) = 9;
+        ndisDereferenceProtocol((_NDIS_PROTOCOL_BLOCK *)v18, 0LL, MediaType, v20);
       }
       if ( v61 )
       {
@@ -491,7 +487,7 @@ LABEL_85:
   }
   else if ( v62 && v14 )
   {
-    ndisNotifyWmiBindUnbind((struct _NDIS_MINIPORT_BLOCK *)v14, (struct _NDIS_PROTOCOL_BLOCK *)v18, 1u);
+    ndisNotifyWmiBindUnbind(v14, (struct _NDIS_PROTOCOL_BLOCK *)v18, 1u);
   }
   ndisDereferencePackage((PVOID *)&ndisPkgs);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

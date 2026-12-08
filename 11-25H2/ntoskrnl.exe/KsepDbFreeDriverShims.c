@@ -15,7 +15,7 @@ void __fastcall KsepDbFreeDriverShims(_QWORD *a1, unsigned int a2)
 {
   _QWORD *v3; // rbx
   __int64 v4; // rbp
-  __int64 v5; // rdi
+  UNICODE_STRING *v5; // rdi
 
   if ( a1 )
   {
@@ -23,12 +23,12 @@ void __fastcall KsepDbFreeDriverShims(_QWORD *a1, unsigned int a2)
     {
       v3 = a1 + 3;
       v4 = a2;
-      v5 = (__int64)(a1 + 2);
+      v5 = (UNICODE_STRING *)(a1 + 2);
       do
       {
         if ( v3[2] )
         {
-          KsepStringFree(v5 + 16);
+          KsepStringFree(v5 + 1);
         }
         if ( *v3 )
         {
@@ -36,9 +36,9 @@ void __fastcall KsepDbFreeDriverShims(_QWORD *a1, unsigned int a2)
         }
         if ( v3[4] )
         {
-          KsepStringFree(v5 + 32);
+          KsepStringFree(v5 + 2);
         }
-        v5 += 80LL;
+        v5 += 5;
         v3 += 10;
         --v4;
       }

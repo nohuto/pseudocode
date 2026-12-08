@@ -20,7 +20,7 @@ void __fastcall TxfTransCleanupTxfWriterInformation(__int64 a1, __int64 a2, int 
   char v6; // r8
   int v7; // ecx
   bool v8; // dl
-  _QWORD *v9; // rcx
+  __int64 v9; // rcx
   _QWORD *v10; // rax
   __int64 v11; // rbx
   _QWORD *v12; // rax
@@ -37,7 +37,7 @@ void __fastcall TxfTransCleanupTxfWriterInformation(__int64 a1, __int64 a2, int 
   __int64 v23; // [rsp+28h] [rbp-C0h]
   __int64 v24; // [rsp+30h] [rbp-B8h]
   _QWORD *v25; // [rsp+38h] [rbp-B0h]
-  _QWORD *v26; // [rsp+40h] [rbp-A8h]
+  __int64 v26; // [rsp+40h] [rbp-A8h]
   _QWORD *v27; // [rsp+48h] [rbp-A0h]
   PVOID P[2]; // [rsp+58h] [rbp-90h] BYREF
   _QWORD *v29; // [rsp+68h] [rbp-80h]
@@ -67,12 +67,12 @@ void __fastcall TxfTransCleanupTxfWriterInformation(__int64 a1, __int64 a2, int 
       NtfsAcquireSharedVcb(a1, *(_QWORD *)(a1 + 96), 0);
       v22 = 1;
     }
-    v9 = (_QWORD *)(a2 + 192);
-    v26 = (_QWORD *)(a2 + 192);
+    v9 = a2 + 192;
+    v26 = a2 + 192;
     v10 = *(_QWORD **)(a2 + 192);
     v25 = v10;
     v27 = v10;
-    while ( v10 != v9 )
+    while ( v10 != (_QWORD *)v9 )
     {
       v11 = (__int64)(v10 - 9);
       v24 = (__int64)(v10 - 9);

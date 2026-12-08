@@ -19,18 +19,18 @@ __int64 __fastcall XamlAltTabViewHost_CreateInstance(
   volatile int *v7; // rcx
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  volatile int *v10; // [rsp+38h] [rbp+10h] BYREF
+  const struct _GUID *v10; // [rsp+38h] [rbp+10h] BYREF
 
-  v10 = (volatile int *)a2;
+  v10 = a2;
   *a3 = 0LL;
   try
   {
-    wil::MakeAndInitializeOrThrow<XamlAltTabViewHost,XamlViewHostInitializeArgs const &>(&v10, a1);
+    wil::MakeAndInitializeOrThrow<XamlAltTabViewHost,XamlViewHostInitializeArgs const &>((volatile int **)&v10, a1);
     v5 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CMultitaskingViewHostBase<IAltTabViewHost>,IXamlAltTabViewHostInternal>>(
            (__int64)v10,
            &GUID_49484dfc_13ca_4d28_aa1b_981c61ed37c9,
            a3);
-    v7 = v10;
+    v7 = (volatile int *)v10;
     if ( v10 )
     {
       v10 = 0LL;

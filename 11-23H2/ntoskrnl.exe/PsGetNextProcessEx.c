@@ -36,7 +36,7 @@ unsigned __int64 __fastcall PsGetNextProcessEx(_QWORD *Object)
     }
     v5 = (__int64 *)*v5;
   }
-  PspUnlockProcessListShared((__int64)CurrentThread);
+  PspUnlockProcessListShared(CurrentThread);
   if ( Object )
   {
     ObfDereferenceObjectWithTag(Object, 'tlfD');

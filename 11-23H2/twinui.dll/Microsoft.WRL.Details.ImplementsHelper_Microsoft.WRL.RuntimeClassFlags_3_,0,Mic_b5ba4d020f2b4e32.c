@@ -11,24 +11,24 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v2; // rcx
+  GUID *v2; // rcx
   _QWORD *v3; // r8
   __int64 v4; // r10
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   _QWORD *v6; // r8
   __int64 v7; // r10
   __int64 result; // rax
-  _DWORD *v9; // rcx
+  GUID *v9; // rcx
   _QWORD *v10; // r8
   __int64 v11; // r11
-  _DWORD *v12; // rcx
+  GUID *v12; // rcx
   _QWORD *v13; // r8
   __int64 v14; // r11
-  _DWORD *v15; // rcx
+  GUID *v15; // rcx
   _QWORD *v16; // r8
   __int64 v17; // r10
 
-  if ( InlineIsEqualGUID(a2, &GUID_7c925755_3e48_42b4_8677_76372267033f) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_7c925755_3e48_42b4_8677_76372267033f) )
   {
     goto LABEL_13;
   }

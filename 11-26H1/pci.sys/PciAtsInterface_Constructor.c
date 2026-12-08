@@ -15,7 +15,7 @@ __int64 __fastcall PciAtsInterface_Constructor(
         _OWORD *a5)
 {
   __int64 v5; // rax
-  __int64 v6; // rbx
+  _OWORD *v6; // rbx
   __int64 v7; // rdx
   __int64 v8; // r10
   __int16 v10; // [rsp+40h] [rbp+18h] BYREF
@@ -30,20 +30,20 @@ __int64 __fastcall PciAtsInterface_Constructor(
   {
     return 3221225659LL;
   }
-  v6 = (__int64)a5;
+  v6 = a5;
   *a5 = 0LL;
-  *(_OWORD *)(v6 + 16) = 0LL;
-  *(_OWORD *)(v6 + 32) = 0LL;
+  v6[1] = 0LL;
+  v6[2] = 0LL;
   *(_WORD *)v6 = 48;
-  *(_QWORD *)(v6 + 8) = a1;
-  PciGetDriverProxyWrappedEndpoint((_QWORD *)(v6 + 16), (__int64)PciInterface_Noop);
-  PciGetDriverProxyWrappedEndpoint((_QWORD *)(v6 + 24), v7);
-  PciGetDriverProxyWrappedEndpoint((_QWORD *)(v6 + 32), (__int64)PciAtsInterface_SetAts);
+  *((_QWORD *)v6 + 1) = a1;
+  PciGetDriverProxyWrappedEndpoint((_QWORD *)v6 + 2, (__int64)PciInterface_Noop);
+  PciGetDriverProxyWrappedEndpoint((_QWORD *)v6 + 3, v7);
+  PciGetDriverProxyWrappedEndpoint((_QWORD *)v6 + 4, (__int64)PciAtsInterface_SetAts);
   PciReadDeviceConfig(
     *(_QWORD *)(*(_QWORD *)(v8 + 216) + 8LL),
     (unsigned __int8 *)&v10,
     *(unsigned __int16 *)(*(_QWORD *)(v8 + 216) + 274LL) + 4,
     2u);
-  *(_BYTE *)(v6 + 40) = v10 & 0x1F;
+  *((_BYTE *)v6 + 40) = v10 & 0x1F;
   return 0LL;
 }

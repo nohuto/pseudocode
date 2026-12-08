@@ -22,14 +22,14 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::__IF
   int v4; // eax
   __int64 v5; // rbx
   __int128 v7; // [rsp+30h] [rbp-18h] BYREF
-  CWin32ApplicationView *v8; // [rsp+50h] [rbp+8h] BYREF
+  struct IUnknown *v8; // [rsp+50h] [rbp+8h] BYREF
 
   v8 = 0LL;
   v3 = *a1;
   v7 = *a3;
-  v4 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int128 *, CWin32ApplicationView **))(v3 + 48))(a1, a2, &v7, &v8);
+  v4 = (*(__int64 (__fastcall **)(__int64 *, __int64, __int128 *, struct IUnknown **))(v3 + 48))(a1, a2, &v7, &v8);
   __abi_ThrowIfFailed(v4);
-  v5 = __abi_winrt_ptr_ctor((__int64)v8);
-  __abi_winrt_ptr_dtor(v8);
+  v5 = __abi_winrt_ptr_ctor(v8);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v8);
   return v5;
 }

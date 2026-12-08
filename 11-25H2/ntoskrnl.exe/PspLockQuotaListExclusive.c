@@ -8,12 +8,12 @@
  *     KeAbPreAcquire
  */
 
-char *__fastcall PspLockQuotaListExclusive(__int64 a1, unsigned __int64 *a2)
+char *__fastcall PspLockQuotaListExclusive(struct _KTHREAD *a1, unsigned __int64 *a2)
 {
   char *result; // rax
   char *v4; // rbx
 
-  --*(_WORD *)(a1 + 484);
+  --a1->KernelApcDisable;
   result = (char *)KeAbPreAcquire((__int64)a2, 0LL);
   v4 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a2, 0LL) )

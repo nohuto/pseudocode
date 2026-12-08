@@ -19,7 +19,7 @@ unsigned __int64 __fastcall ExpGetNextCallback(_QWORD *Object, __int64 a2, __int
   CurrentThread = KeGetCurrentThread();
   v6 = 0;
   v7 = 0LL;
-  ExpLockCallbackListShared((__int64)CurrentThread, a2, a3, a4);
+  ExpLockCallbackListShared(CurrentThread, a2, a3, a4);
   v8 = (__int64 *)ExpCallbackListHead;
   if ( Object )
   {
@@ -35,7 +35,7 @@ unsigned __int64 __fastcall ExpGetNextCallback(_QWORD *Object, __int64 a2, __int
     }
     v8 = (__int64 *)*v8;
   }
-  ExpUnlockCallbackListExclusive((__int64)CurrentThread);
+  ExpUnlockCallbackListExclusive(CurrentThread);
   if ( Object )
   {
     ObfDereferenceObjectWithTag(Object, 'nExE');

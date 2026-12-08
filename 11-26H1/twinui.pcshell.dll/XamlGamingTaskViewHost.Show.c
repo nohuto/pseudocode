@@ -60,7 +60,7 @@ __int64 __fastcall XamlGamingTaskViewHost::Show(__int64 a1, IUnknown *a2, __int6
   int NetworkConnectivityLevel; // ebx
   int v9; // eax
   unsigned int v10; // ebx
-  __int64 *v12; // rax
+  struct IUnknown *v12; // rax
   volatile signed __int32 *v13; // rbx
   __int64 (__fastcall ****v14)(_QWORD, __int64, __int64 *); // rdi
   const char *v15; // r9
@@ -73,24 +73,24 @@ __int64 __fastcall XamlGamingTaskViewHost::Show(__int64 a1, IUnknown *a2, __int6
   __int64 v22; // r8
   void **v23; // r9
   volatile signed __int32 *v24; // rbx
-  __int64 v25; // r13
-  volatile signed __int32 *v26; // rdi
+  struct IUnknown *v25; // r13
+  IUnknownVtbl *v26; // rdi
   volatile signed __int32 *QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ; // rbx
-  volatile signed __int32 *v28; // rdi
-  volatile signed __int32 *Instance; // rbx
-  __int64 HostInformationForRoot; // rbx
+  struct IUnknown *v28; // rdi
+  IUnknownVtbl *Instance; // rbx
+  struct IUnknown *HostInformationForRoot; // rbx
   int v31; // eax
   struct IUnknown *v32; // rbx
   const char *v33; // r9
   XamlSwitcherTelemetry::ShowGamingTaskView *v34; // rbx
-  volatile signed __int32 *v35; // [rsp+50h] [rbp-568h] BYREF
-  volatile signed __int32 *v36; // [rsp+58h] [rbp-560h] BYREF
+  struct IUnknown v35; // [rsp+50h] [rbp-568h] BYREF
+  struct IUnknown *v36; // [rsp+58h] [rbp-560h] BYREF
   __int64 v37; // [rsp+60h] [rbp-558h] BYREF
   int v38; // [rsp+68h] [rbp-550h]
   XamlSwitcherTelemetry::ShowGamingTaskView *v39[2]; // [rsp+70h] [rbp-548h] BYREF
   char v40; // [rsp+80h] [rbp-538h]
   __int64 v41[4]; // [rsp+88h] [rbp-530h] BYREF
-  __int64 v42; // [rsp+A8h] [rbp-510h]
+  struct IUnknown *v42; // [rsp+A8h] [rbp-510h]
   volatile signed __int32 *v43[42]; // [rsp+B0h] [rbp-508h] BYREF
   volatile signed __int32 *v44[42]; // [rsp+200h] [rbp-3B8h] BYREF
   WCHAR Buffer[264]; // [rsp+350h] [rbp-268h] BYREF
@@ -120,9 +120,9 @@ __int64 __fastcall XamlGamingTaskViewHost::Show(__int64 a1, IUnknown *a2, __int6
     NetworkConnectivityLevel);
   *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>::operator->(
                  (volatile signed __int32 **)(a1 + 1912),
-                 &v35)
+                 (volatile signed __int32 **)&v35)
   + 69) = NetworkConnectivityLevel;
-  tip2::test_data_control<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>::~test_data_control<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>(&v35);
+  tip2::test_data_control<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>::~test_data_control<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>((volatile signed __int32 **)&v35);
   v39[0] = (XamlSwitcherTelemetry::ShowGamingTaskView *)a1;
   v39[1] = (XamlSwitcherTelemetry::ShowGamingTaskView *)v43;
   v40 = 1;
@@ -143,17 +143,17 @@ __int64 __fastcall XamlGamingTaskViewHost::Show(__int64 a1, IUnknown *a2, __int6
   }
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)(a1 + 200),
-    (__int64)a3);
+    (struct IUnknown *)a3);
   *(_OWORD *)v41 = *(_OWORD *)GetWorkArea((float *)v41, a3);
-  v12 = (__int64 *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
-                     (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)&v35,
-                     5,
-                     (const struct winrt::Windows::Foundation::Rect *)v41);
+  v12 = (struct IUnknown *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
+                             (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)&v35,
+                             5,
+                             (const struct winrt::Windows::Foundation::Rect *)v41);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 240), v12);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);
   try
   {
-    v36 = (volatile signed __int32 *)Platform::Details::Heap::Allocate(128LL, 232LL);
+    v36 = (struct IUnknown *)Platform::Details::Heap::Allocate(128LL, 232LL);
     v13 = (volatile signed __int32 *)XamlAllUpViewController::XamlAllUpViewController(
                                        (__int64)v36,
                                        a1,
@@ -165,42 +165,42 @@ __int64 __fastcall XamlGamingTaskViewHost::Show(__int64 a1, IUnknown *a2, __int6
                                        0LL,
                                        0LL,
                                        0LL);
-    v36 = v13;
+    v36 = (struct IUnknown *)v13;
     v14 = (__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 152);
     __abi_winrt_ptr_assign((_QWORD *)(a1 + 152), (unsigned __int64)(v13 + 4) & -(__int64)(v13 != 0LL));
-    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v13);
+    __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v13);
   }
   catch ( ... )
   {
-    LODWORD(v35) = wil::details::in1diag3::Return_CaughtException(
-                     retaddr,
-                     (void *)0x244,
-                     (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlgamingtaskviewhost.cpp",
-                     v15);
+    LODWORD(v35.lpVtbl) = wil::details::in1diag3::Return_CaughtException(
+                            retaddr,
+                            (void *)0x244,
+                            (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\xamlgamingtaskviewhost.cpp",
+                            v15);
     v34 = v39[0];
     wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)v39[0] + 24);
     XamlSwitcherTelemetry::ShowGamingTaskView::Stop((XamlSwitcherTelemetry::ShowGamingTaskView *)v43, 0);
     *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>::operator->(
                   (volatile signed __int32 **)v34 + 239,
-                  &v36)
+                  (volatile signed __int32 **)&v36)
     + 273) = 1;
-    tip2::test_data_control<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>::~test_data_control<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>(&v36);
+    tip2::test_data_control<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>::~test_data_control<tip2::details::merged_data<SwitcherTip::_tip_GamingTaskViewShowTest,SwitcherTip::_tip_GamingTaskViewShowTest>>((volatile signed __int32 **)&v36);
     CMultitaskingViewHostBase<IAllUpViewHost>::DismissView((__int64)v34);
     XamlSwitcherTelemetry::ShowGamingTaskView::~ShowGamingTaskView(v43);
     CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v37);
-    return (unsigned int)v35;
+    return LODWORD(v35.lpVtbl);
   }
   v16 = (volatile signed __int32 *)__abi_winrt_cast_to(
                                      0,
                                      *v14,
                                      (__int64)&_uuidof__AUIXamlSwitcherWindowInteractionEvents__);
-  v36 = v16;
+  v36 = (struct IUnknown *)v16;
   __abi_winrt_ptr_assign((_QWORD *)(a1 + 256), (__int64)v16);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v16);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v16);
   GamingTaskViewControl = (volatile signed __int32 *)XamlGamingTaskViewHost::CreateGamingTaskViewControl(a1);
-  v36 = GamingTaskViewControl;
+  v36 = (struct IUnknown *)GamingTaskViewControl;
   __abi_winrt_ptr_assign((_QWORD *)(a1 + 216), (__int64)GamingTaskViewControl);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)GamingTaskViewControl);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)GamingTaskViewControl);
   v18 = (__int64 *)from_cx<winrt::Windows::UI::Xaml::UIElement>((winrt *)&v35, *(struct IUnknown **)(a1 + 216));
   winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnSearchActivated(
     (__int64 *)(a1 + 240),
@@ -213,39 +213,39 @@ __int64 __fastcall XamlGamingTaskViewHost::Show(__int64 a1, IUnknown *a2, __int6
                                      v20,
                                      v22,
                                      v23);
-  v36 = v24;
-  v25 = __abi_winrt_ptr_ctor((__int64)v24);
+  v36 = (struct IUnknown *)v24;
+  v25 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)v24);
   v42 = v25;
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v24);
-  v26 = (volatile signed __int32 *)__abi_winrt_cast_to(
-                                     0,
-                                     *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 216),
-                                     (__int64)&_uuidof__AUIUIElement10_Xaml_UI_Windows__);
-  v35 = v26;
-  QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ = (volatile signed __int32 *)_get__QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ((__int64 (__fastcall ***)(_QWORD, void *, __int64 *))v26);
-  v36 = QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ;
-  v36 = (volatile signed __int32 *)__abi_winrt_ptr_ctor((__int64)QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v26);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v24);
+  v26 = (IUnknownVtbl *)__abi_winrt_cast_to(
+                          0,
+                          *(__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))(a1 + 216),
+                          (__int64)&_uuidof__AUIUIElement10_Xaml_UI_Windows__);
+  v35.lpVtbl = v26;
+  QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ = (volatile signed __int32 *)_get__QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ(v26);
+  v36 = (struct IUnknown *)QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ;
+  v36 = (struct IUnknown *)__abi_winrt_ptr_ctor((struct IUnknown *)QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)QIUIElement10_Xaml_UI_Windows__XamlRoot_UIElement_234_UE_AAAPE_AAV5234_XZ);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v26);
   v28 = v36;
-  Instance = (volatile signed __int32 *)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
-                                          v25,
-                                          (__int64)v36);
-  v35 = Instance;
+  Instance = (IUnknownVtbl *)WindowsInternal::ComposableShell::Experiences::Switcher::__IAltTabViewModelFactory::CreateInstance(
+                               (__int64)v25,
+                               (__int64)v36);
+  v35.lpVtbl = Instance;
   __abi_winrt_ptr_assign((_QWORD *)(a1 + 248), (__int64)Instance);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)Instance);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)Instance);
   GetWorkAreaSize((float *)&v35, a3);
   Windows::Foundation::Size::Size(
     (Windows::Foundation::Size *)&v35,
-    *(float *)&v35 / RawPixelsPerViewPixelForMonitor,
-    *((float *)&v35 + 1) / RawPixelsPerViewPixelForMonitor);
-  HostInformationForRoot = WindowsInternal::ComposableShell::Experiences::Switcher::__IHostInformationRegistrarPublicNonVirtuals::GetHostInformationForRoot(
-                             v25,
-                             (__int64)v28);
-  v41[0] = HostInformationForRoot;
-  v31 = (*(__int64 (__fastcall **)(__int64, volatile signed __int32 *))(*(_QWORD *)HostInformationForRoot + 56LL))(
+    *(float *)&v35.lpVtbl / RawPixelsPerViewPixelForMonitor,
+    *((float *)&v35.lpVtbl + 1) / RawPixelsPerViewPixelForMonitor);
+  HostInformationForRoot = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__IHostInformationRegistrarPublicNonVirtuals::GetHostInformationForRoot(
+                                                (__int64)v25,
+                                                (__int64)v28);
+  v41[0] = (__int64)HostInformationForRoot;
+  v31 = ((__int64 (__fastcall *)(struct IUnknown *, IUnknownVtbl *))HostInformationForRoot->lpVtbl[2].AddRef)(
           HostInformationForRoot,
-          v35);
+          v35.lpVtbl);
   __abi_ThrowIfFailed(v31);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(HostInformationForRoot);
   v32 = (struct IUnknown *)__abi_winrt_cast_to(
@@ -254,9 +254,9 @@ __int64 __fastcall XamlGamingTaskViewHost::Show(__int64 a1, IUnknown *a2, __int6
                              (__int64)&_uuidof__AVUIElement_Xaml_UI_Windows__);
   v41[0] = (__int64)v32;
   ApplyTheme(v32);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v32);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v32);
   XamlGamingTaskViewHost::RegisterForEvents((XamlGamingTaskViewHost *)a1);
-  if ( !LoadStringW(&_ImageBase, 0x5E8u, Buffer, 260) )
+  if ( !LoadStringW((HINSTANCE)&_ImageBase, 0x5E8u, Buffer, 260) )
   {
     wil::details::in1diag3::_Throw_GetLastError(
       retaddr,
@@ -280,7 +280,7 @@ __int64 __fastcall XamlGamingTaskViewHost::Show(__int64 a1, IUnknown *a2, __int6
   XamlSwitcherTelemetry::ShowGamingTaskView::operator=(a1 + 544, (__int64)v44);
   XamlSwitcherTelemetry::ShowGamingTaskView::~ShowGamingTaskView(v44);
   v40 = 0;
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v28);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v28);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v25);
   XamlSwitcherTelemetry::ShowGamingTaskView::~ShowGamingTaskView(v43);
   CThreadUseDetector::~CThreadUseDetector((LPCRITICAL_SECTION *)&v37);

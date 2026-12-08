@@ -22,7 +22,7 @@ __int64 __fastcall RaidAdapterStorageTcgSetSpAuthorityKey(__int64 a1, PIRP Irp)
   unsigned int v10; // eax
   int TcgProperties; // edi
   const wchar_t *v12; // r9
-  __int128 v14; // [rsp+B8h] [rbp-70h] BYREF
+  UNICODE_STRING v14; // [rsp+B8h] [rbp-70h] BYREF
   __int128 v15; // [rsp+C8h] [rbp-60h] BYREF
   _OWORD pszDest[2]; // [rsp+D8h] [rbp-50h] BYREF
 
@@ -96,7 +96,7 @@ LABEL_15:
   {
     if ( v5 )
     {
-      RaidDriverGetName(*(_QWORD *)(a1 + 16), (__int64)&v14);
+      RaidDriverGetName(*(_QWORD *)(a1 + 16), &v14);
       if ( (byte_1C0093A07 & 4) != 0 )
       {
         v12 = (const wchar_t *)&unk_1C0082788;
@@ -114,7 +114,7 @@ LABEL_15:
           SBYTE2(RaidNullAddress),
           (__int64)&v15,
           a1 + 5000,
-          *((const wchar_t **)&v14 + 1),
+          v14.Buffer,
           byte_1C0082FE6,
           byte_1C0082FE6,
           byte_1C0082FE6,

@@ -97,7 +97,7 @@ LABEL_14:
                 v24 = 0LL;
                 v22 = 0;
                 if ( Windows::Internal::ResourceString::FindAndSize(
-                       &_ImageBase,
+                       (HINSTANCE)&_ImageBase,
                        v14,
                        v13,
                        (const unsigned __int16 **)&v24,
@@ -106,7 +106,7 @@ LABEL_14:
                   inited = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                              (LPVOID *)&v18,
                              (__int64)v24,
-                             v22);
+                             (IRawElementProviderSimple *)v22);
                   v15 = v18;
                 }
                 if ( inited >= 0 )

@@ -78,7 +78,7 @@ __int64 __fastcall CImmersiveApp::SetMonitorInternal(_QWORD *a1, struct IUnknown
         {
           v18 = 0LL;
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
-          v14 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)(a1 - 8), &v22);
+          v14 = (struct IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)a1 - 8, &v22);
           IAMPrivate_QueryObject(
             *v14,
             (const struct _GUID *)&SID_ImmersiveApplicationManagerPriv,

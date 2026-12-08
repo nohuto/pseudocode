@@ -100,7 +100,7 @@ LABEL_21:
   {
     if ( a4 )
     {
-      ERECTL::operator*=((int *)&v16, &a4->left);
+      ERECTL::operator*=((int *)&v16, (XLATEOBJ *)a4);
     }
     RGNOBJ::vSet((__int64)v4, (__int64)&v16);
     XCLIPOBJ::vSetup((__int64)this, *v4, (__int64)&v16, 1LL);

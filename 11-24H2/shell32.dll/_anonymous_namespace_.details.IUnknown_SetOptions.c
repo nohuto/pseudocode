@@ -17,13 +17,13 @@ __int64 __fastcall anonymous_namespace_::details::IUnknown_SetOptions(
   int (__fastcall **v3)(_QWORD, GUID *, __int64 *); // rax
   int v4; // eax
   unsigned int v5; // ebx
-  __int64 v7; // [rsp+20h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v7; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v3 = *a1;
-  v7 = 0LL;
-  if ( (*v3)(a1, &GUID_470141a0_5186_11d2_bbb6_0060977b464c, &v7) < 0
-    || (v4 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v7 + 32LL))(v7, a2), v5 = v4, v4 >= 0) )
+  v7.Ptr = 0LL;
+  if ( (*v3)(a1, &GUID_470141a0_5186_11d2_bbb6_0060977b464c, (__int64 *)&v7) < 0
+    || (v4 = (*(__int64 (__fastcall **)(ULONGLONG, _QWORD))(*(_QWORD *)v7.Ptr + 32LL))(v7.Ptr, a2), v5 = v4, v4 >= 0) )
   {
     v5 = 0;
   }

@@ -17,10 +17,10 @@ __int64 __fastcall WlAccessibilityStartShortcutToolDuringSetup(CSession **a1)
 {
   unsigned int v2; // ebx
   unsigned int v3; // r14d
-  CUser *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   unsigned __int16 v5; // dx
   DWORD LastError; // eax
-  CUser *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   unsigned __int16 v8; // dx
   void *AccessibilityJobObject; // rax
   void *v10; // r14
@@ -38,11 +38,11 @@ __int64 __fastcall WlAccessibilityStartShortcutToolDuringSetup(CSession **a1)
   memset_0(&StartupInfo, 0, sizeof(StartupInfo));
   memset(&ProcessInformation, 0, sizeof(ProcessInformation));
   v3 = *((_DWORD *)*a1 + 44);
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x7Du, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids, v3);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x7Du, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids, v3);
   }
   switch ( v3 )
   {
@@ -56,9 +56,9 @@ __int64 __fastcall WlAccessibilityStartShortcutToolDuringSetup(CSession **a1)
                   L"/hardwarebuttonlaunch") < 0 )
       {
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_28;
         }
@@ -70,9 +70,9 @@ __int64 __fastcall WlAccessibilityStartShortcutToolDuringSetup(CSession **a1)
       if ( (int)StringCchPrintfW(CommandLine, 64LL, L"%s %s", L"atbroker.exe", L"/start magnifierpane") < 0 )
       {
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_28;
         }
@@ -84,9 +84,9 @@ __int64 __fastcall WlAccessibilityStartShortcutToolDuringSetup(CSession **a1)
       if ( (int)StringCchPrintfW(CommandLine, 64LL, L"%s %s", L"atbroker.exe", L"/hardwarebuttonlaunch") < 0 )
       {
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_28;
         }
@@ -98,9 +98,9 @@ __int64 __fastcall WlAccessibilityStartShortcutToolDuringSetup(CSession **a1)
       if ( (int)StringCchPrintfW(CommandLine, 64LL, L"osk.exe -s") < 0 )
       {
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_28;
         }
@@ -112,9 +112,9 @@ __int64 __fastcall WlAccessibilityStartShortcutToolDuringSetup(CSession **a1)
       if ( (int)StringCchPrintfW(CommandLine, 64LL, L"utilman.exe /debug") < 0 )
       {
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_28;
         }
@@ -144,15 +144,15 @@ __int64 __fastcall WlAccessibilityStartShortcutToolDuringSetup(CSession **a1)
       if ( (int)StringCchPrintfW(CommandLine, 64LL, L"sethc.exe %ld", v3) < 0 )
       {
         v4 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-          || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) == 0
-          || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x40000) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
         {
           goto LABEL_28;
         }
         v5 = 131;
 LABEL_27:
-        WPP_SF_(*((_QWORD *)v4 + 2), v5, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids);
+        WPP_SF_(v4->Logger, v5, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids);
 LABEL_28:
         v2 = 87;
         goto LABEL_77;
@@ -176,9 +176,9 @@ LABEL_28:
           LastError = GetLastError();
           v2 = LastError;
           v7 = WPP_GLOBAL_Control;
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+            && WPP_GLOBAL_Control->Level >= 2u )
           {
             v8 = 135;
             goto LABEL_54;
@@ -186,12 +186,12 @@ LABEL_28:
         }
         else if ( dword_1400E4CA0 )
         {
-          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+          if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+            && WPP_GLOBAL_Control->Level >= 4u )
           {
             WPP_SF_S(
-              *((_QWORD *)WPP_GLOBAL_Control + 2),
+              WPP_GLOBAL_Control->Logger,
               0x88u,
               (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids,
               (const char *)CommandLine);
@@ -208,9 +208,9 @@ LABEL_28:
         LastError = GetLastError();
         v2 = LastError;
         v7 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v8 = 134;
           goto LABEL_54;
@@ -222,9 +222,9 @@ LABEL_28:
       LastError = GetLastError();
       v2 = LastError;
       v7 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v8 = 133;
         goto LABEL_54;
@@ -236,13 +236,13 @@ LABEL_28:
     LastError = GetLastError();
     v2 = LastError;
     v7 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v8 = 132;
 LABEL_54:
-      WPP_SF_l(*((_QWORD *)v7 + 2), v8, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids, LastError);
+      WPP_SF_l(v7->Logger, v8, (__int64)&WPP_7e06573edc953be3877e713b1fe3d5c2_Traceguids, LastError);
     }
   }
 LABEL_77:

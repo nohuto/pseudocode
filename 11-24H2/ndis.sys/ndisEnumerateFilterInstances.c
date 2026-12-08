@@ -8,52 +8,52 @@
  *     memset
  */
 
-char __fastcall ndisEnumerateFilterInstances(__int64 a1, __int64 a2)
+char __fastcall ndisEnumerateFilterInstances(struct _NDIS_MINIPORT_BLOCK *a1, Rtl::KArray<unsigned char,1> *a2)
 {
-  __int64 v2; // rax
+  _NDIS_FILTER_BLOCK *LowestFilter; // rax
   unsigned __int64 v3; // rbx
-  unsigned __int16 *v6; // r8
-  unsigned __int64 v7; // rcx
-  __int64 v8; // rbx
-  _WORD *i; // rdi
-  unsigned __int16 *v10; // rax
+  Rtl::KString *value; // r8
+  unsigned __int64 m_numElements; // rcx
+  _NDIS_FILTER_BLOCK *v8; // rbx
+  unsigned __int8 *i; // rdi
+  Rtl::KString *v10; // rax
 
-  v2 = *(_QWORD *)(a1 + 2040);
+  LowestFilter = a1->LowestFilter;
   v3 = 0LL;
-  if ( !v2 )
+  if ( !LowestFilter )
   {
     return 1;
   }
   do
   {
-    v6 = *(unsigned __int16 **)(v2 + 40);
-    v2 = *(_QWORD *)(v2 + 120);
-    v3 += *v6 + 2LL;
+    value = LowestFilter->FilterInstanceName.__ptr_.__value_;
+    LowestFilter = LowestFilter->HigherFilter;
+    v3 += value->Length + 2LL;
   }
-  while ( v2 );
+  while ( LowestFilter );
   if ( !v3 )
   {
     return 1;
   }
-  if ( Rtl::KArray<unsigned char,1>::reserve((unsigned int *)a2, v3) )
+  if ( Rtl::KArray<unsigned char,1>::reserve(&a2->m_bufferSize, v3) )
   {
-    v7 = *(unsigned int *)(a2 + 4);
-    if ( v3 > v7 )
+    m_numElements = a2->m_numElements;
+    if ( v3 > m_numElements )
     {
-      memset((void *)(*(_QWORD *)(a2 + 8) + v7), 0, v3 - v7);
+      memset(&a2->_p[m_numElements], 0, v3 - m_numElements);
     }
-    *(_DWORD *)(a2 + 4) = v3;
+    a2->m_numElements = v3;
     if ( !(_DWORD)v3 )
     {
       __fastfail(5u);
     }
-    v8 = *(_QWORD *)(a1 + 2040);
-    for ( i = *(_WORD **)(a2 + 8); v8; i = (_WORD *)((char *)i + *v10 + 2) )
+    v8 = a1->LowestFilter;
+    for ( i = a2->_p; v8; i += v10->Length + 2 )
     {
-      *i = **(_WORD **)(v8 + 40);
-      memmove(i + 1, *(const void **)(*(_QWORD *)(v8 + 40) + 8LL), **(unsigned __int16 **)(v8 + 40));
-      v10 = *(unsigned __int16 **)(v8 + 40);
-      v8 = *(_QWORD *)(v8 + 120);
+      *(_WORD *)i = v8->FilterInstanceName.__ptr_.__value_->Length;
+      memmove(i + 2, v8->FilterInstanceName.__ptr_.__value_->Buffer, v8->FilterInstanceName.__ptr_.__value_->Length);
+      v10 = v8->FilterInstanceName.__ptr_.__value_;
+      v8 = v8->HigherFilter;
     }
     return 1;
   }

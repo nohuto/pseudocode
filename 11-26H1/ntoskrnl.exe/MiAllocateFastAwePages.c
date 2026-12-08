@@ -26,7 +26,7 @@ __int64 __fastcall MiAllocateFastAwePages(
 {
   unsigned __int64 v9; // r14
   unsigned __int64 v10; // rbp
-  __int64 v11; // rcx
+  _KPROCESS *v11; // rcx
   __int64 AweInfoPartition; // rsi
   int v14; // edx
   int v15; // r10d
@@ -38,7 +38,7 @@ __int64 __fastcall MiAllocateFastAwePages(
   memset_0(v19, 0, sizeof(v19));
   v18 = 0LL;
   v17 = 0LL;
-  v9 = MiPageChainCount(a2);
+  v9 = MiPageChainCount((_KPROCESS *)a2);
   v10 = v9 * ((unsigned __int64)*(unsigned int *)(a1 + 40) >> 12);
   AweInfoPartition = MiGetAweInfoPartition(v11);
   if ( (int)MiAcquireNonPagedResources((ULONG_PTR *)AweInfoPartition, v10, 0LL, 2LL) < 0 )

@@ -81,10 +81,10 @@ __int64 __fastcall WindowEventDispatcher::AppViewSwitchRequested(
         v22);
     }
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      (__int64 *)&v29,
+      (HSTRING_HEADER *)&v29,
       (__int64 *)&v24);
     wil::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>::com_ptr_t<ITaskViewFrame,wil::err_exception_policy>(
-      v30,
+      (HSTRING_HEADER *)v30,
       &v26);
     v9 = Microsoft::WRL::Details::Make_Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IAsyncCallback::___long__::DelegateInvokeHelper_IAsyncCallback__lambda_f04da0b356692eef46584adcd240f2b1___1_long___lambda_f04da0b356692eef46584adcd240f2b1___(
            &v28,

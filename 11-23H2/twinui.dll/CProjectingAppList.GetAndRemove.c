@@ -24,7 +24,7 @@ __int64 __fastcall CProjectingAppList::GetAndRemove(
   int v8; // ebx
   CImmersiveAppFinderByAppId *v9; // rax
   __int64 v10; // r8
-  RTL_SRWLOCK v11; // rax
+  __int64 (__fastcall ****Ptr)(_QWORD, GUID *, __int64 *); // rax
   unsigned __int64 v12; // r13
   __int64 v13; // rbx
   __int64 (__fastcall *v14)(__int64, struct IImmersiveApplication **); // rsi
@@ -48,13 +48,10 @@ __int64 __fastcall CProjectingAppList::GetAndRemove(
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v18);
     if ( v8 >= 0 )
     {
-      v11.Ptr = this->Ptr;
+      Ptr = (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this->Ptr;
       v12 = (unsigned __int64)v19;
       v20 = 0LL;
-      v8 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v11.Ptr + (_QWORD)v19))(
-             *((_QWORD *)v11.Ptr + (_QWORD)v19),
-             &GUID_d0dbbfe2_3d27_4669_8d17_966787361ffb,
-             &v20);
+      v8 = (**Ptr[(_QWORD)v19])(Ptr[(_QWORD)v19], &GUID_d0dbbfe2_3d27_4669_8d17_966787361ffb, &v20);
       if ( v8 >= 0 )
       {
         v13 = v20;

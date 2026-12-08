@@ -58,7 +58,7 @@ __int64 __fastcall TcpTcbReassemblyRetrieveSegments(__int64 a1, __int64 *a2, _QW
   _DWORD *v49; // r14
   int v50; // eax
   __int64 v51; // rdx
-  int v52; // r11d
+  unsigned int v52; // r11d
   __int64 v53; // rcx
   unsigned int v54; // eax
   int v55; // ebx
@@ -124,7 +124,7 @@ __int64 __fastcall TcpTcbReassemblyRetrieveSegments(__int64 a1, __int64 *a2, _QW
             RtlCopyBufferToMdl(
               *((_QWORD *)v49 + 2) + v53,
               *(_QWORD *)(v51 + 8),
-              (unsigned int)(v52 + *(_DWORD *)(v51 + 16)),
+              v52 + *(_DWORD *)(v51 + 16),
               v54,
               (__int64)v71);
             TcpTcbReassemblySetDsack(a1, *(_DWORD *)(v10 + 20), v55);

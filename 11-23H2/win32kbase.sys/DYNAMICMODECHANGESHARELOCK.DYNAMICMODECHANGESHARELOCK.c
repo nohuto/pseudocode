@@ -25,11 +25,13 @@ DYNAMICMODECHANGESHARELOCK *__fastcall DYNAMICMODECHANGESHARELOCK::DYNAMICMODECH
         DYNAMICMODECHANGESHARELOCK *this)
 {
   __int64 v2; // rbx
+  __int64 v3; // rcx
 
-  v2 = *(_QWORD *)(SGDGetSessionState(this) + 24);
-  if ( *(_QWORD *)(v2 + 80) )
+  v2 = *(_QWORD *)(SGDGetSessionState() + 24);
+  v3 = *(_QWORD *)(v2 + 80);
+  if ( v3 )
   {
-    ExEnterPriorityRegionAndAcquireResourceShared();
+    ExEnterPriorityRegionAndAcquireResourceShared(v3);
   }
   EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDynamicModeChange", *(_QWORD *)(v2 + 80));
   return this;

@@ -39,7 +39,7 @@ __int64 __fastcall NtfsFsdFlushBuffers(__int64 a1, __int64 a2)
   v15 = 0LL;
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
   KeEnterCriticalRegion();
-  VcbFromIrp = NtfsGetVcbFromIrp(a2);
+  VcbFromIrp = NtfsGetVcbFromIrp((PIRP)a2);
   v7 = NtfsInitializeTopLevelIrp((__int64)v13, 0, VcbFromIrp);
   v16 = v7;
   do

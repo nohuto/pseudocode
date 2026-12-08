@@ -51,11 +51,11 @@ __int64 __fastcall CAutoplayDialog::_PopulateUIFromContentHandler(
         && (*(int (__fastcall **)(struct IAutoplayHandlerList *, _QWORD))(*(_QWORD *)v14[0] + 56LL))(
              v14[0],
              (unsigned int)hMem) >= 0
-        && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+        && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[1].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[1].Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 7), 0x14u, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control[1].Logger, 0x14u, (__int64)&WPP_bf112af7d5a23a7747b35a59f6a32cad_Traceguids);
       }
     }
     if ( *((_QWORD *)this + 3) )
@@ -71,7 +71,7 @@ __int64 __fastcall CAutoplayDialog::_PopulateUIFromContentHandler(
       {
         *((_DWORD *)this + 82) |= 8u;
         CAutoPlayHandlerChooser::ShowOtherChoicesHeader(this);
-        v8 = SHFormatResMessageArgAlloc(&_ImageBase, (unsigned int)(a3 != 0) + 9926, (WCHAR *)&hMem);
+        v8 = SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, (unsigned int)(a3 != 0) + 9926, (WCHAR *)&hMem);
         v10 = 3;
         if ( v8 < 0 )
         {

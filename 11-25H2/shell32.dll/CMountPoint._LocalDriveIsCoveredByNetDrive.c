@@ -14,16 +14,16 @@
 
 bool __fastcall CMountPoint::_LocalDriveIsCoveredByNetDrive(WCHAR *a1, int a2)
 {
-  char v2; // di
+  bool v2; // di
   int v3; // ebx
-  CMountPoint *v5; // [rsp+20h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = 0;
-  v5 = 0LL;
+  v5.Ptr = 0LL;
   if ( (int)CMountPoint::GetMountPoint(a1, a2, &v5) >= 0 )
   {
-    v3 = (*(__int64 (__fastcall **)(CMountPoint *))(*(_QWORD *)v5 + 360LL))(v5);
-    CMountPoint::Release(v5);
+    v3 = (*(__int64 (__fastcall **)(ULONGLONG))(*(_QWORD *)v5.Ptr + 360LL))(v5.Ptr);
+    CMountPoint::Release((CMountPoint *)v5.Ptr);
     return v3 != 0;
   }
   return v2;

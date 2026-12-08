@@ -190,7 +190,7 @@ LABEL_47:
   }
   else
   {
-    v22 = MmMapLockedPagesSpecifyCache((PMDL)v21, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010u);
+    v22 = MmMapLockedPagesSpecifyCache((PMDL)v21, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010);
   }
   *(_QWORD *)(v10 + 80) = v22;
   if ( !v22 )

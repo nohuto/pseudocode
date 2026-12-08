@@ -8,7 +8,7 @@
 
 __int64 __fastcall PciRootInitializePmeDispatcherLegacy(_QWORD *StartContext)
 {
-  char *v1; // rdi
+  _QWORD *v1; // rdi
   __int64 v3; // r14
   _KEVENT *v4; // rbx
   __int64 v5; // r15
@@ -23,7 +23,7 @@ __int64 __fastcall PciRootInitializePmeDispatcherLegacy(_QWORD *StartContext)
   PVOID Object; // [rsp+A8h] [rbp+38h] BYREF
 
   StartContext[139] = StartContext + 138;
-  v1 = (char *)(StartContext + 158);
+  v1 = StartContext + 158;
   StartContext[138] = StartContext + 138;
   *(&ObjectAttributes.Length + 1) = 0;
   StartContext[141] = StartContext + 140;
@@ -90,7 +90,7 @@ __int64 __fastcall PciRootInitializePmeDispatcherLegacy(_QWORD *StartContext)
     do
     {
       *v10 = v1;
-      v1 += 24;
+      v1 += 3;
       ++v10;
       --v3;
     }

@@ -19,7 +19,7 @@
 
 char __fastcall MiWriteEnclavePte(ULONG_PTR BugCheckParameter1, __int64 a2, __int64 a3, int a4, int a5)
 {
-  unsigned __int64 *v9; // r14
+  _KPROCESS *v9; // r14
   unsigned __int64 v10; // rbp
   unsigned __int8 v11; // r12
   char result; // al
@@ -29,13 +29,12 @@ char __fastcall MiWriteEnclavePte(ULONG_PTR BugCheckParameter1, __int64 a2, __in
   __int64 v16; // rdx
   __int64 v17; // r11
   unsigned int v18; // r8d
-  __int64 v19; // rdx
 
-  v9 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+  v9 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
   v10 = ((BugCheckParameter1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   if ( a5 )
   {
-    v11 = MiLockWorkingSetShared((__int64)v9);
+    v11 = MiLockWorkingSetShared(v9);
     MiMakeSystemAddressValid(BugCheckParameter1, 0LL, (*(_DWORD *)(a3 + 48) >> 12) & 0x7F, v11, 0);
   }
   else
@@ -102,8 +101,7 @@ LABEL_22:
   if ( a5 != (_DWORD)v16 )
   {
     MiUnlockPageTableInternal((__int64)v9, v10);
-    LOBYTE(v19) = v11;
-    return MiUnlockWorkingSetShared(v9, v19);
+    return MiUnlockWorkingSetShared((__int64)v9, v11);
   }
   return result;
 }

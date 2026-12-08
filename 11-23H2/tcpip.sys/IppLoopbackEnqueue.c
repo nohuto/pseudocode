@@ -28,7 +28,7 @@
 
 void __fastcall IppLoopbackEnqueue(_QWORD *a1, int *a2, char a3)
 {
-  __int64 v3; // r14
+  int *v3; // r14
   int v4; // r13d
   char v5; // r9
   _QWORD *v6; // rdx
@@ -42,7 +42,7 @@ void __fastcall IppLoopbackEnqueue(_QWORD *a1, int *a2, char a3)
   __int64 v14; // r13
   int v15; // edi
   bool v16; // r14
-  __int64 v17; // rsi
+  NET_BUFFER_LIST *v17; // rsi
   int **v18; // rax
   int *v19; // rdi
   int v20; // ecx
@@ -104,7 +104,7 @@ void __fastcall IppLoopbackEnqueue(_QWORD *a1, int *a2, char a3)
   sockaddr a[8]; // [rsp+190h] [rbp+90h] BYREF
 
   v65 = a2;
-  v3 = (__int64)a2;
+  v3 = a2;
   v60 = 0;
   v4 = 0;
   v5 = a3;
@@ -121,7 +121,7 @@ void __fastcall IppLoopbackEnqueue(_QWORD *a1, int *a2, char a3)
     *((_QWORD *)&v68 + 1) = &v68;
     v8 = *(_DWORD *)(v7[1] + 208LL);
     v64 = v8;
-    while ( !*(_DWORD *)(v3 + 19732) || *(_DWORD *)(v7[1] + 208LL) == v8 )
+    while ( !v3[4933] || *(_DWORD *)(v7[1] + 208LL) == v8 )
     {
       v9 = *(_QWORD *)(v7[26] + 8LL);
       *((_BYTE *)v7 + 177) &= ~0x40u;
@@ -183,14 +183,14 @@ LABEL_31:
       }
       v11 = *((_DWORD *)v7 + 47);
       v12 = *((unsigned __int16 *)v7 + 30);
-      v13 = (int *)v3;
+      v13 = v3;
       v14 = v7[27];
       v59 = 0;
-      v15 = *(_BYTE *)(v3 + 19729) != 0 ? 0xFFFF : 1500;
+      v15 = *((_BYTE *)v3 + 19729) != 0 ? 0xFFFF : 1500;
       v61 = v15;
       v16 = (v7[11] & 4) != 0;
       v63 = &Ipv4Global != v13 ? 0x29 : 0;
-      v17 = v7[1];
+      v17 = (NET_BUFFER_LIST *)v7[1];
       v70 = v7 + 1;
       addr = v7 + 28;
       if ( KeGetCurrentIrql() == 2 )
@@ -246,14 +246,14 @@ LABEL_12:
       v9 = v69;
       if ( v65 == &Ipv4Global )
       {
-        v23 = ShimIpPacketOutV4(v14, (unsigned int *)addr, v69, 0, Context, v11, v15, 1, v17);
+        v23 = ShimIpPacketOutV4(v14, (unsigned int *)addr, v69, 0, Context, v11, v15, 1, (__int64)v17);
       }
       else
       {
-        v23 = ShimIpPacketOutV6(v14, (__int64)addr, v69, 0, Context, v11, v15, 1, v17);
+        v23 = ShimIpPacketOutV6(v14, (__int64)addr, v69, 0, Context, v11, v15, 1, (__int64)v17);
       }
       v24 = v23;
-      v25 = (_QWORD *)WfpNblInfoGet(v17);
+      v25 = (_QWORD *)WfpNblInfoGet((__int64)v17);
       if ( v25 )
       {
         if ( v25 != MmBadPointer )
@@ -263,18 +263,18 @@ LABEL_12:
           {
             if ( !(unsigned int)IPSecIsPacketContextOutbound((_DWORD *)v25[3]) )
             {
-              IPSecCleanupInboundPacketState(v17);
+              IPSecCleanupInboundPacketState((__int64)v17);
               goto LABEL_19;
             }
             v39 = *(_QWORD *)(v26 + 504);
             if ( v39 )
             {
-              IPSecUnPendPacket(0LL, v39, 0LL);
+              IPSecUnPendPacket(0, v39, 0LL);
               *(_QWORD *)(v26 + 504) = 0LL;
             }
             if ( !(unsigned int)IPSecIsInboundContextTunnel((_DWORD *)v26) || v24 )
             {
-              v43 = v17;
+              v43 = (__int64)v17;
 LABEL_70:
               IPSecCleanupOutboundPacketState(v43);
               goto LABEL_19;
@@ -282,17 +282,17 @@ LABEL_70:
             if ( (unsigned int)IPSecIsOutboundTunnelContextBypassIPsecEnabled(v40)
               && (unsigned int)IPsecTunnelIsInnerPktIPsecRelated(v41, 0LL, 0LL) )
             {
-              IPSecCleanupOutboundPacketState(v17);
+              IPSecCleanupOutboundPacketState((__int64)v17);
               _InterlockedIncrement64(&qword_1C021E630);
               goto LABEL_19;
             }
             IsOutboundTunnelContextAllowOutboundClear = IPSecIsOutboundTunnelContextAllowOutboundClear((_DWORD *)v26);
-            v43 = v17;
+            v43 = (__int64)v17;
             if ( IsOutboundTunnelContextAllowOutboundClear )
             {
               goto LABEL_70;
             }
-            if ( !(unsigned int)IPsecIsOutPktGoingToBeFragmented(v17, v61, v16) )
+            if ( !(unsigned int)IPsecIsOutPktGoingToBeFragmented((__int64)v17, v61, v16) )
             {
               v24 = IpSecOutboundPktTunnelProcessingCommon(v63, v16, v17, 0);
             }
@@ -302,7 +302,7 @@ LABEL_70:
 LABEL_19:
       if ( v17 )
       {
-        *(_DWORD *)(v17 + 136) &= ~0x800000u;
+        v17->Flags &= ~0x800000u;
       }
       if ( v59 )
       {
@@ -340,7 +340,7 @@ LABEL_19:
 LABEL_29:
       if ( v24 < 1 )
       {
-        v3 = (__int64)v65;
+        v3 = v65;
         v32 = v70;
         v33 = addr;
         v4 = v60;
@@ -355,7 +355,7 @@ LABEL_29:
       {
         v44 = 257;
       }
-      v3 = (__int64)v65;
+      v3 = v65;
       IppLbLogAndDropPackets((int)v65, v7, v44, -536854211, (__int64)Contexta);
       v4 = v60;
 LABEL_33:
@@ -370,10 +370,10 @@ LABEL_33:
     }
     if ( (_QWORD)v68 )
     {
-      if ( *(_DWORD *)(v3 + 19732) )
+      if ( v3[4933] )
       {
         v73 = v68;
-        IppLbEnqueueAdaptiveOrWorkerMode(v3, (__int64)&v73, v4, v8);
+        IppLbEnqueueAdaptiveOrWorkerMode((__int64)v3, (__int64)&v73, v4, v8);
         v6 = v67;
         v5 = a3;
       }
@@ -391,7 +391,7 @@ LABEL_33:
             break;
           }
           v34 = KfRaiseIrql(2u);
-          v35 = *(_QWORD *)(*(_QWORD *)(v3 + 20160) + 8LL * HIDWORD(KeGetPcr()[1].LockArray));
+          v35 = *(_QWORD *)(*((_QWORD *)v3 + 2520) + 8LL * HIDWORD(KeGetPcr()[1].LockArray));
           KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)v35);
           v36 = (_QWORD *)(v35 + 8);
           if ( (_QWORD)v62 )
@@ -406,7 +406,12 @@ LABEL_33:
             *(_BYTE *)(v35 + 28) = 1;
             Parameter = v35;
             LOBYTE(v72) = v34;
-            KeExpandKernelStackAndCalloutEx(IppLbTransmitStackCallout, &Parameter, 0x4800uLL, 0, *(PVOID *)(v35 + 32));
+            KeExpandKernelStackAndCalloutEx(
+              (PEXPAND_STACK_CALLOUT)IppLbTransmitStackCallout,
+              &Parameter,
+              0x4800uLL,
+              0,
+              *(PVOID *)(v35 + 32));
             if ( *v36 )
             {
               **((_QWORD **)&v62 + 1) = *v36;

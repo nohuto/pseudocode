@@ -32,7 +32,7 @@
 
 __int64 __fastcall KiRemoveBoostThread(struct _KPRCB *a1, __int64 a2)
 {
-  struct _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r13
+  _KI_RESCHEDULE_CONTEXT *StaticRescheduleContext; // r13
   int v5; // r14d
   int v6; // eax
   int v7; // esi
@@ -110,14 +110,14 @@ __int64 __fastcall KiRemoveBoostThread(struct _KPRCB *a1, __int64 a2)
       {
         CurrentPrcb = KeGetCurrentPrcb();
       }
-      KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 1, (unsigned __int64 *)&v22);
+      KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 1, (unsigned __int64 *)&v22);
       v11 = 0;
       NextThread = CurrentPrcb->NextThread;
       v23 = KeGetCurrentPrcb();
       v27 = *(char *)(a2 + 195);
       v26 = 0;
       v25 = 0;
-      KiUpdateThreadPriority((__int64)CurrentPrcb, v13, a2, v5, NextThread == 0LL);
+      KiUpdateThreadPriority(CurrentPrcb, v13, (struct _KTHREAD *)a2, v5, NextThread == 0LL);
       if ( !NextThread )
       {
         if ( v5 >= v27 )
@@ -136,12 +136,12 @@ __int64 __fastcall KiRemoveBoostThread(struct _KPRCB *a1, __int64 a2)
           *(_BYTE *)(a2 + 112) |= 0x10u;
         }
       }
-      KiUpdateSharedReadyQueueAffinityThread(0LL, a2);
+      KiUpdateSharedReadyQueueAffinityThread(0LL, (struct _KTHREAD *)a2);
       v15 = v23;
       if ( v25 )
       {
         StaticRescheduleContext = v23->StaticRescheduleContext;
-        KiStartRescheduleContext((__int64)StaticRescheduleContext, &v22, 0LL);
+        KiStartRescheduleContext(StaticRescheduleContext, &v22, 0LL);
         RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(StaticRescheduleContext, CurrentPrcb);
         RescheduleContextEntryForPrcb->___u5[0] |= 2u;
         KiSearchForNewThreadsForRescheduleContext(v17, (__int64 *)&v21);
@@ -160,11 +160,11 @@ __int64 __fastcall KiRemoveBoostThread(struct _KPRCB *a1, __int64 a2)
             0LL,
             0LL);
         }
-        KiFlushSoftwareInterruptBatch((char *)&v15->DeferredDispatchInterrupts);
+        KiFlushSoftwareInterruptBatch(&v15->DeferredDispatchInterrupts);
       }
       if ( v11 > 0 )
       {
-        KiHvEnlightenedGuestPriorityKick((__int64)v15, (__int64)CurrentPrcb, v11);
+        KiHvEnlightenedGuestPriorityKick(v15, CurrentPrcb, v11);
       }
       a1 = CurrentPrcb;
     }

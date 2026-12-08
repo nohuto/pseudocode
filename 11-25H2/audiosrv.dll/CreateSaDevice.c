@@ -62,8 +62,8 @@ __int64 __fastcall CreateSaDevice(
   struct ICompositeSystemEffect *v17; // rbx
   unsigned int v18; // esi
   int v19; // r15d
-  int v20; // r9d
-  int v21; // r9d
+  __int32 v20; // r9d
+  __int32 v21; // r9d
   struct IVolumeProvider *v22; // r14
   __int64 (__fastcall *v23)(struct IVolumeProvider *, _QWORD, __int64 *); // rsi
   int v24; // eax

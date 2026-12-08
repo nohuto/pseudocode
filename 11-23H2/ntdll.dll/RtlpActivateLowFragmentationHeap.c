@@ -107,7 +107,7 @@ __int64 __fastcall RtlpActivateLowFragmentationHeap(__int64 HeapHandle)
             }
             if ( (LockCount & 2) != 0 )
             {
-              RtlpUnWaitCriticalSectionEx((__int64)v4, LockSemaphore);
+              RtlpUnWaitCriticalSectionEx(v4, LockSemaphore);
             }
           }
         }
@@ -161,7 +161,7 @@ __int64 __fastcall RtlpActivateLowFragmentationHeap(__int64 HeapHandle)
             }
             if ( (v10 & 2) != 0 )
             {
-              RtlpUnWaitCriticalSectionEx((__int64)v8, DeferredCriticalSectionEvent);
+              RtlpUnWaitCriticalSectionEx(v8, DeferredCriticalSectionEvent);
             }
           }
         }
@@ -204,7 +204,7 @@ __int64 __fastcall RtlpActivateLowFragmentationHeap(__int64 HeapHandle)
         }
         if ( (v18 & 2) != 0 )
         {
-          RtlpUnWaitCriticalSectionEx((__int64)v16, v19);
+          RtlpUnWaitCriticalSectionEx(v16, v19);
         }
       }
     }

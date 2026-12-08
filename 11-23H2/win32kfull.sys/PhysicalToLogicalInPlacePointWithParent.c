@@ -9,7 +9,7 @@
  *     FixedPointSubPixel
  */
 
-__int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *a1, int *a2, int *a3)
+__int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *a1, struct tagPOINT *a2, int *a3)
 {
   __int64 result; // rax
   __int64 v6; // rdi
@@ -20,7 +20,7 @@ __int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *
   __int64 v11; // rdx
   float v12; // xmm0_4
   __int64 v13; // rdx
-  float v14; // xmm1_4
+  float y; // xmm1_4
 
   result = (__int64)GetTopLevelOrDpiBoundaryWindow(a1);
   v6 = result;
@@ -37,17 +37,17 @@ __int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *
         if ( a3 )
         {
           v10 = FixedPointSubPixel(*a3);
-          *a2 = (int)(float)((float)((float)(v10 + (float)*a2) - *(float *)(v11 + 48)) * v8);
+          a2->x = (int)(float)((float)((float)(v10 + (float)a2->x) - *(float *)(v11 + 48)) * v8);
           v12 = FixedPointSubPixel(a3[1]);
-          result = (unsigned int)(int)(float)((float)((float)(v12 + (float)a2[1]) - *(float *)(v13 + 52)) * v9);
+          result = (unsigned int)(int)(float)((float)((float)(v12 + (float)a2->y) - *(float *)(v13 + 52)) * v9);
         }
         else
         {
-          v14 = (float)a2[1];
-          *a2 = (int)(float)((float)((float)*a2 - v7[12]) * v8);
-          result = (unsigned int)(int)(float)((float)(v14 - v7[13]) * v9);
+          y = (float)a2->y;
+          a2->x = (int)(float)((float)((float)a2->x - v7[12]) * v8);
+          result = (unsigned int)(int)(float)((float)(y - v7[13]) * v9);
         }
-        a2[1] = result;
+        a2->y = result;
       }
     }
   }

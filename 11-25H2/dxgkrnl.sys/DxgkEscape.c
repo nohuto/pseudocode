@@ -94,7 +94,7 @@ __int64 __fastcall DxgkEscape(__int64 a1, __int64 a2, __int64 a3)
 {
   struct _D3DKMT_ESCAPE *v3; // rbx
   __int64 v4; // r13
-  DXGPROCESS *Current; // rsi
+  struct DXGPROCESS *Current; // rsi
   int *v6; // r15
   char CurrentThreadPreviousMode; // al
   __int64 v8; // rsi

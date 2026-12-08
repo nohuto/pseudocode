@@ -8,38 +8,38 @@
  *     KiAbQueueAutoBoostDpc
  */
 
-__int64 __fastcall KiSetBasePriorityAndClearDecrement(__int64 a1, _DWORD *a2)
+__int64 __fastcall KiSetBasePriorityAndClearDecrement(PKTHREAD a1, _DWORD *a2)
 {
   _KDPC *CurrentPrcb; // rcx
-  PVOID *v5; // rdx
-  PVOID *p_SystemArgument2; // r8
+  _SINGLE_LIST_ENTRY *p_IoSelfBoostsEntry; // rdx
+  struct _SINGLE_LIST_ENTRY **p_SystemArgument2; // r8
   __int64 result; // rax
 
   if ( a2 )
   {
     CurrentPrcb = (_KDPC *)KeGetCurrentPrcb();
-    if ( (char)*a2 < *(char *)(a1 + 563) )
+    if ( (char)*a2 < a1->BasePriority )
     {
-      if ( *(_BYTE *)(a1 + 793) )
+      if ( a1->AbOwnedEntryCount )
       {
-        v5 = (PVOID *)(a1 + 816);
-        if ( *(_QWORD *)(a1 + 816) == 1LL )
+        p_IoSelfBoostsEntry = &a1->IoSelfBoostsEntry;
+        if ( a1->IoSelfBoostsEntry.Next == (struct _SINGLE_LIST_ENTRY *)1 )
         {
-          p_SystemArgument2 = &CurrentPrcb[581].SystemArgument2;
+          p_SystemArgument2 = (struct _SINGLE_LIST_ENTRY **)&CurrentPrcb[581].SystemArgument2;
           if ( CurrentPrcb != (_KDPC *)-37232LL )
           {
-            *v5 = *p_SystemArgument2;
-            *p_SystemArgument2 = v5;
-            _InterlockedAdd16((volatile signed __int16 *)(a1 + 868), 1u);
+            p_IoSelfBoostsEntry->Next = *p_SystemArgument2;
+            *p_SystemArgument2 = p_IoSelfBoostsEntry;
+            _InterlockedAdd16(&a1->KeReferenceCount, 1u);
             KiAbQueueAutoBoostDpc(CurrentPrcb);
           }
         }
       }
     }
-    *(_BYTE *)(a1 + 563) = *(_BYTE *)a2;
+    a1->BasePriority = *(_BYTE *)a2;
   }
   result = 61455LL;
-  *(_BYTE *)(a1 + 870) = 0;
-  *(_WORD *)(a1 + 518) &= 0xF00Fu;
+  a1->DecayBoost = 0;
+  a1->PriorityDecrement &= 0xF00Fu;
   return result;
 }

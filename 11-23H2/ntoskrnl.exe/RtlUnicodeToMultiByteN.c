@@ -23,7 +23,7 @@ NTSTATUS __stdcall RtlUnicodeToMultiByteN(
   ULONG *v11; // r8
   ULONG v12; // r9d
   PCHAR v13; // rdx
-  __int128 *v14; // rax
+  __m512 *v14; // rax
   ULONG v15; // ecx
   __int64 v16; // r8
   __int64 v17; // rdx
@@ -51,7 +51,7 @@ NTSTATUS __stdcall RtlUnicodeToMultiByteN(
     v11 = BytesInMultiByteString;
     v12 = MaxBytesInMultiByteString;
     v13 = MultiByteString;
-    v14 = (__int128 *)(CurrentServerSiloGlobals + 1064);
+    v14 = (__m512 *)(CurrentServerSiloGlobals + 1064);
     if ( !v14 )
     {
 LABEL_14:
@@ -70,14 +70,14 @@ LABEL_14:
       return 0;
     }
   }
-  if ( *(_WORD *)v14 == 0xFDE9 )
+  if ( LOWORD(v14->m512_f32[0]) == 0xFDE9 )
   {
     goto LABEL_14;
   }
   v15 = BytesInUnicodeString >> 1;
-  if ( *((_WORD *)v14 + 6) )
+  if ( LOWORD(v14->m512_f32[3]) )
   {
-    for ( i = *((_QWORD *)v14 + 5); v15; --v15 )
+    for ( i = *(_QWORD *)&v14->m512_f32[10]; v15; --v15 )
     {
       if ( !v12 )
       {
@@ -113,7 +113,7 @@ LABEL_14:
     {
       *BytesInMultiByteString = MaxBytesInMultiByteString;
     }
-    v16 = *((_QWORD *)v14 + 5);
+    v16 = *(_QWORD *)&v14->m512_f32[10];
     if ( MaxBytesInMultiByteString )
     {
       v17 = MaxBytesInMultiByteString;

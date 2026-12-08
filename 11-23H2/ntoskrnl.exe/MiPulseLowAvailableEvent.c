@@ -31,7 +31,7 @@ void __fastcall MiPulseLowAvailableEvent(__int64 a1)
     {
       KePulseEvent(v3, 0, 0);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

@@ -12,7 +12,7 @@ void __fastcall ExpWnfSpecializeSecurityDescriptor(_BYTE *a1)
 {
   __int16 v2; // ax
   __int64 v3; // rax
-  __int64 v4; // rcx
+  _BYTE *v4; // rcx
   BOOLEAN v5; // [rsp+30h] [rbp+8h] BYREF
   BOOLEAN v6; // [rsp+38h] [rbp+10h] BYREF
   __int64 v7; // [rsp+40h] [rbp+18h] BYREF
@@ -30,14 +30,14 @@ void __fastcall ExpWnfSpecializeSecurityDescriptor(_BYTE *a1)
     {
       if ( v2 >= 0 )
       {
-        v4 = *((_QWORD *)a1 + 3);
+        v4 = (_BYTE *)*((_QWORD *)a1 + 3);
       }
       else
       {
         v3 = *((unsigned int *)a1 + 3);
         if ( (_DWORD)v3 )
         {
-          v4 = (__int64)&a1[v3];
+          v4 = &a1[v3];
         }
         else
         {
@@ -46,7 +46,7 @@ void __fastcall ExpWnfSpecializeSecurityDescriptor(_BYTE *a1)
       }
       if ( v4 )
       {
-        RtlpApplyAclToObject(v4, &ExpWnfNotificationMapping);
+        RtlpApplyAclToObject((__int64)v4, &ExpWnfNotificationMapping);
       }
     }
   }

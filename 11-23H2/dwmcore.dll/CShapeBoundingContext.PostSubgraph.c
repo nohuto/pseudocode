@@ -15,16 +15,16 @@ __int64 __fastcall CShapeBoundingContext::PostSubgraph(CShapeBoundingContext *th
   bool v4; // zf
   __int64 v5; // rbx
   __int64 *v6; // rcx
-  unsigned __int64 v7; // xmm0_8
+  ULONGLONG v7; // xmm0_8
   __int64 v8; // rax
   __int128 v9; // xmm0
-  __int128 v11; // [rsp+20h] [rbp-30h] BYREF
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+20h] [rbp-30h] BYREF
   struct D2D_MATRIX_3X2_F v12; // [rsp+30h] [rbp-20h] BYREF
 
   *a2 = 1;
   v3 = *((_QWORD *)this + 1);
   v4 = *(_BYTE *)(v3 + 97) == 0;
-  v11 = *(_OWORD *)(v3 + 80);
+  v11 = *(_EVENT_DATA_DESCRIPTOR *)(v3 + 80);
   if ( !v4 )
   {
     v5 = *((_QWORD *)this + 2);
@@ -40,10 +40,13 @@ __int64 __fastcall CShapeBoundingContext::PostSubgraph(CShapeBoundingContext *th
         v7 = *((_QWORD *)this + 8);
       }
       v8 = *v6;
-      *(_QWORD *)&v11 = v7;
-      (*(void (__fastcall **)(__int64 *, __int128 *, struct D2D_MATRIX_3X2_F *))(v8 + 208))(v6, &v11, &v12);
+      v11.Ptr = v7;
+      (*(void (__fastcall **)(__int64 *, _EVENT_DATA_DESCRIPTOR *, struct D2D_MATRIX_3X2_F *))(v8 + 208))(
+        v6,
+        &v11,
+        &v12);
       CVectorShape::ConvertInnerToOuterBounds((CVectorShape *)v3, &v12);
-      v11 = *(_OWORD *)(v3 + 80);
+      v11 = *(_EVENT_DATA_DESCRIPTOR *)(v3 + 80);
     }
     if ( v5 )
     {
@@ -51,11 +54,11 @@ __int64 __fastcall CShapeBoundingContext::PostSubgraph(CShapeBoundingContext *th
       *(_OWORD *)&v12.m11 = *(_OWORD *)(v5 + 80);
       if ( v4 )
       {
-        *(_OWORD *)&v12.m11 = v11;
+        *(_EVENT_DATA_DESCRIPTOR *)&v12.m11 = v11;
       }
       else
       {
-        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(&v12.m11, (float *)&v11);
+        TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((_EVENT_DATA_DESCRIPTOR *)&v12, &v11);
       }
       v9 = *(_OWORD *)&v12.m11;
       *(_WORD *)(v5 + 96) = 256;

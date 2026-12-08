@@ -17,7 +17,7 @@ void __fastcall HalpDmaReturnPageToOwner(__int64 a1, __int64 a2, _QWORD *a3)
   __int64 v4; // rcx
   unsigned __int8 CurrentIrql; // r14
   unsigned __int8 v7; // bp
-  _QWORD *v8; // rdx
+  struct _KLOCK_ENTRY *v8; // rdx
   __int64 v9; // rcx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
 
@@ -68,7 +68,7 @@ LABEL_15:
     LockHandle.OldIrql = v7;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v8 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(a1 + 128), (__int64)&LockHandle);
+      v8 = (struct _KLOCK_ENTRY *)_InterlockedExchange64((volatile __int64 *)(a1 + 128), (__int64)&LockHandle);
       if ( v8 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v8);

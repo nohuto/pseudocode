@@ -6,45 +6,45 @@
  *     <none>
  */
 
-__int64 __fastcall PoGetFrequencyBucket(__int64 a1)
+__int64 __fastcall PoGetFrequencyBucket(struct _KPRCB *a1)
 {
-  __int64 v1; // rax
-  __int64 v2; // r8
-  unsigned int v3; // r8d
+  _PROC_PERF_DOMAIN *Domain; // rax
+  _PROC_PERF_CONSTRAINT *Constraint; // r8
+  unsigned int LatestFrequencyPercent; // r8d
   __int64 result; // rax
-  unsigned __int16 *v5; // rcx
+  unsigned __int16 *FrequencyBucketThresholds; // rcx
 
-  v1 = *(_QWORD *)(a1 + 35248);
-  v2 = *(_QWORD *)(a1 + 35256);
-  if ( v1 && v2 )
+  Domain = a1->PowerState.CheckContext.Domain;
+  Constraint = a1->PowerState.CheckContext.Constraint;
+  if ( Domain && Constraint )
   {
-    if ( *(_BYTE *)(v2 + 112) )
+    if ( Constraint->Selection.Autonomous )
     {
-      v3 = *(_DWORD *)(v2 + 132);
+      LatestFrequencyPercent = Constraint->LatestFrequencyPercent;
     }
     else
     {
-      v3 = *(_DWORD *)(v2 + 80);
-      if ( v3 >= *(_DWORD *)(v1 + 528) )
+      LatestFrequencyPercent = Constraint->Selection.SelectedPercent;
+      if ( LatestFrequencyPercent >= Domain->GuaranteedPercent )
       {
-        v3 = *(_DWORD *)(v1 + 528);
+        LatestFrequencyPercent = Domain->GuaranteedPercent;
       }
     }
   }
   else
   {
-    v3 = 100;
+    LatestFrequencyPercent = 100;
   }
   result = 0LL;
-  v5 = (unsigned __int16 *)(a1 + 35434);
+  FrequencyBucketThresholds = a1->PowerState.FrequencyBucketThresholds;
   do
   {
-    if ( v3 <= *v5 )
+    if ( LatestFrequencyPercent <= *FrequencyBucketThresholds )
     {
       break;
     }
     result = (unsigned int)(result + 1);
-    ++v5;
+    ++FrequencyBucketThresholds;
   }
   while ( (unsigned int)result < 3 );
   return result;

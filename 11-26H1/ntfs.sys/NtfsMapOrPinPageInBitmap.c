@@ -29,7 +29,7 @@ void __fastcall NtfsMapOrPinPageInBitmap(
   __int64 v11; // r8
   ULONG v12; // ecx
   __int64 v13; // rax
-  __int64 v14; // rdx
+  signed __int64 v14; // rdx
   PVOID Buffer; // [rsp+58h] [rbp+10h] BYREF
   LARGE_INTEGER FileOffset; // [rsp+60h] [rbp+18h] BYREF
 

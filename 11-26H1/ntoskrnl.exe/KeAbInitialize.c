@@ -50,5 +50,5 @@ __int64 KeAbInitialize()
     }
     while ( v6 != 1024 );
   }
-  return KeAbInitializeDpc((__int64)KeGetCurrentPrcb(), 0);
+  return KeAbInitializeDpc(KeGetCurrentPrcb(), 0);
 }

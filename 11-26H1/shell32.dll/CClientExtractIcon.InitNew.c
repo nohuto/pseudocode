@@ -15,8 +15,8 @@ __int64 __fastcall CClientExtractIcon::InitNew(CClientExtractIcon *this)
   OLECHAR *v5; // rcx
   __int64 result; // rax
 
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
   ILFree(*((LPITEMIDLIST *)this + 7));
   v2 = (HKEY)*((_QWORD *)this + 12);
   if ( v2 )

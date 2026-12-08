@@ -23,7 +23,7 @@ __int64 __fastcall VslLoadEnclaveData(__int64 a1, __int64 a2, unsigned int a3, u
   v9 = a4;
   memset(v13, 0, 0x68uLL);
   memset(v12, 0, 0x48uLL);
-  if ( !a5 || (result = VslpLockMdlForTransfer((__int64)v12, a5, 0), (int)result >= 0) )
+  if ( !a5 || (result = VslpLockMdlForTransfer((__int64)v12, (struct _MDL *)a5, 0), (int)result >= 0) )
   {
     v13[6] = v12[7];
     v13[1] = a1;

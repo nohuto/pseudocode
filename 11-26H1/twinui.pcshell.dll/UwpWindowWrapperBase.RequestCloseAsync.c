@@ -24,7 +24,7 @@
 __int64 __fastcall UwpWindowWrapperBase::RequestCloseAsync(__int64 a1, _QWORD *a2, __int64 a3)
 {
   int v5; // eax
-  __int64 v6; // rdx
+  struct IInspectable *v6; // rdx
   _QWORD *v7; // rax
   __int64 *v8; // rax
   volatile int *v9; // rdx
@@ -40,7 +40,7 @@ __int64 __fastcall UwpWindowWrapperBase::RequestCloseAsync(__int64 a1, _QWORD *a
   __int64 v19; // [rsp+20h] [rbp-68h] BYREF
   RTL_SRWLOCK *v20[2]; // [rsp+28h] [rbp-60h] BYREF
   char v21; // [rsp+38h] [rbp-50h]
-  __int64 v22; // [rsp+40h] [rbp-48h] BYREF
+  struct tagRECT v22; // [rsp+40h] [rbp-48h] BYREF
   _QWORD v23[7]; // [rsp+50h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
   volatile __int32 *v25; // [rsp+98h] [rbp+10h] BYREF

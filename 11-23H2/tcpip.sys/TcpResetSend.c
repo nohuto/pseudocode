@@ -43,8 +43,8 @@ int TcpResetSend(__int64 a1, __int64 a2, __int64 a3, __int64 a4, const IN_ADDR *
   int v31; // [rsp+68h] [rbp-50h]
   __int64 v32; // [rsp+80h] [rbp-38h]
   __int64 v34; // [rsp+F0h] [rbp+38h] BYREF
-  va_list va; // [rsp+F0h] [rbp+38h]
   va_list va1; // [rsp+F8h] [rbp+40h] BYREF
+  va_list va; // [rsp+F0h] [rbp+38h]
 
   va_start(va1, a6);
   va_start(va, a6);

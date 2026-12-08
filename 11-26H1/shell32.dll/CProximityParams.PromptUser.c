@@ -55,9 +55,9 @@ __int64 __fastcall CProximityParams::PromptUser(CProximityParams *this, const un
   WCHAR psz[264]; // [rsp+A0h] [rbp-238h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+2D8h] [rbp+0h]
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x18u, (__int64)&WPP_33560c048e893e2348e3017840807e30_Traceguids);
   }
   v4 = -2147418113;
   if ( a2 )

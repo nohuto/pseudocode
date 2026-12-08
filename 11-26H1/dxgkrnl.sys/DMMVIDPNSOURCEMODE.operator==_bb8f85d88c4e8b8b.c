@@ -9,7 +9,7 @@
  *     ?Initialize@DMMVIDPNSOURCEMODE@@QEAAJAEBU_D3DKMDT_GRAPHICS_RENDERING_FORMAT@@W4_D3DKMDT_VIDPN_SOURCE_MODE_TYPE@@@Z
  */
 
-bool __fastcall DMMVIDPNSOURCEMODE::operator==(_DWORD *a1, __int64 a2)
+bool __fastcall DMMVIDPNSOURCEMODE::operator==(_DWORD *a1, _D3DKMDT_VIDPN_SOURCE_MODE *a2)
 {
   int v5; // eax
   __int64 v6; // rdx
@@ -19,15 +19,12 @@ bool __fastcall DMMVIDPNSOURCEMODE::operator==(_DWORD *a1, __int64 a2)
   __int64 v10; // rax
   _DWORD v11[28]; // [rsp+20h] [rbp-78h] BYREF
 
-  if ( a1[18] != *(_DWORD *)(a2 + 4) )
+  if ( a1[18] != a2->Type )
   {
     return 0;
   }
   DMMVIDPNSOURCEMODE::DMMVIDPNSOURCEMODE((DMMVIDPNSOURCEMODE *)v11, 0);
-  v5 = DMMVIDPNSOURCEMODE::Initialize(
-         (DMMVIDPNSOURCEMODE *)v11,
-         (const struct _D3DKMDT_GRAPHICS_RENDERING_FORMAT *)(a2 + 8),
-         (enum _D3DKMDT_VIDPN_SOURCE_MODE_TYPE)*(_DWORD *)(a2 + 4));
+  v5 = DMMVIDPNSOURCEMODE::Initialize((DMMVIDPNSOURCEMODE *)v11, &a2->Format.Graphics, a2->Type);
   v9 = v5;
   if ( v5 < 0 )
   {

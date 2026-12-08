@@ -92,7 +92,7 @@ __int64 __fastcall CSurfaceShaderComposer::Create(struct CD3DDevice *a1, struct 
   v30 = 0LL;
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
-    McTemplateU0t_EventWriteTransfer(&Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Start, 0LL);
+    McTemplateU0t_EventWriteTransfer(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_D3DSHADER_CREATE_Start, 0LL);
   }
   v6 = *(__int64 (__fastcall **)(__int64, void *, __int64, _QWORD, struct ID3D11VertexShader **))(*(_QWORD *)v2 + 96LL);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v26);
@@ -109,7 +109,7 @@ __int64 __fastcall CSurfaceShaderComposer::Create(struct CD3DDevice *a1, struct 
     v49 = &v28;
     v50 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_D3DSHADER_CREATE_Stop,
       v8,
       2u,
@@ -127,7 +127,7 @@ LABEL_8:
     goto LABEL_9;
   }
   *(_QWORD *)&v31 = 0x200000090LL;
-  *(_QWORD *)&v30 = &unk_1802FACA0;
+  *(_QWORD *)&v30 = xmmword_1802FACA0;
   *((_QWORD *)&v31 + 1) = 0x1000000000001LL;
   v17 = *(__int64 (__fastcall **)(__int64, __int128 *, __int128 *, struct ID3D11Buffer **))(*(_QWORD *)v2 + 24LL);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v24);

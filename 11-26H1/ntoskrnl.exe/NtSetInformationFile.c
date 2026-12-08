@@ -346,7 +346,7 @@ NTSTATUS __stdcall NtSetInformationFile(
     v81 = 0;
     v82 = 1;
   }
-  IopResetEvent((__int64)v18);
+  IopResetEvent(v18);
   if ( v9 != FileTrackingInformation )
   {
     Irp = IopAllocateIrpExReturn((__int64)DeviceObject, DeviceObject->StackSize, v82);
@@ -474,7 +474,7 @@ LABEL_104:
           {
             goto LABEL_70;
           }
-          v67 = IopOpenLinkOrRenameTarget(Handle, (__int64)v33, v64, v18);
+          v67 = IopOpenLinkOrRenameTarget(Handle, v33, v64, v18);
           FileObjectExtension = v67;
           v83 = v67;
           v45 = v81;
@@ -588,7 +588,7 @@ LABEL_114:
                 }
                 if ( FileObjectExtension >= 0 )
                 {
-                  FileObjectExtension = IopReplaceCompletionPort((__int64)v18, v74, *(_QWORD *)(v73 + 8));
+                  FileObjectExtension = IopReplaceCompletionPort(v18, v74, *(_QWORD *)(v73 + 8));
                   v83 = FileObjectExtension;
                   if ( v74 )
                   {
@@ -629,7 +629,7 @@ LABEL_114:
               }
               if ( (*p_Flags & 2) == 0 )
               {
-                v79 = IopSetFileObjectIosbRange((__int64)v18, (__int64)v33);
+                v79 = IopSetFileObjectIosbRange(v18, v33);
                 goto LABEL_226;
               }
               break;
@@ -638,7 +638,7 @@ LABEL_114:
               if ( v72 <= 2 )
               {
                 Object = 0LL;
-                FileObjectExtension = IopAllocateFileObjectExtension((__int64)v18, (__int64 **)&Object, 0);
+                FileObjectExtension = IopAllocateFileObjectExtension(v18, (__int64 **)&Object, 0);
                 v83 = FileObjectExtension;
                 if ( FileObjectExtension < 0 )
                 {
@@ -670,7 +670,7 @@ LABEL_72:
                     v51 = v86;
                     goto LABEL_85;
                   }
-                  v50 = IopWaitForSynchronousIo(v33, (unsigned int *)v18, PreviousMode);
+                  v50 = IopWaitForSynchronousIo(v33, v18, PreviousMode);
                   IopReleaseFileObjectLock((ULONG_PTR)v18, v53, v54);
                 }
                 else

@@ -46,7 +46,9 @@ void __fastcall TouchEdgeGripperHost::HideGripperAsync__ResumeCoro_1(__int64 a1)
         TouchEdgeGripperHost::StopDismissTimer(v3, v4);
         *(_DWORD *)(v3 + 28) = 0;
         *(_QWORD *)(a1 + 40) = 0LL;
-        winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)(v3 + 48), (__int64 *)(a1 + 40));
+        winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(
+          (IUnknownVtbl *)(v3 + 48),
+          (__int64 *)(a1 + 40));
         if ( *(_QWORD *)(a1 + 40) )
         {
           winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)(a1 + 40));

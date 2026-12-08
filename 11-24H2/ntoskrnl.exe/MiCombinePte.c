@@ -17,7 +17,7 @@ __int64 __fastcall MiCombinePte(__int64 a1, __int64 *a2, int a3)
   _QWORD *v7; // r14
   _QWORD *v8; // r9
   __int64 v9; // rbx
-  __int64 v10; // r15
+  unsigned __int64 v10; // r15
   _QWORD *v11; // r8
   __int64 v12; // rax
   struct _KTHREAD *CurrentThread; // rcx

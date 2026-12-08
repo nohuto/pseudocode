@@ -27,8 +27,8 @@ __int64 __fastcall MiCompleteSecureProcessFault(ULONG_PTR *a1, __int64 *a2, __in
   unsigned __int64 v8; // r15
   unsigned __int64 v9; // rsi
   unsigned __int64 v10; // rax
-  int v12; // eax
-  _QWORD *v13; // r14
+  unsigned int v12; // eax
+  __int64 *v13; // r14
   __int64 SlabPage; // rax
   unsigned int v15; // edi
   __int64 v16; // rdi
@@ -85,15 +85,15 @@ LABEL_6:
     }
     _InterlockedAnd64((volatile signed __int64 *)(v3 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     v12 = MI_PAGE_TO_FULL_COLOR(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v3 + 0x220000000000LL) >> 4));
-    v13 = (_QWORD *)(a3 + 48);
-    SlabPage = MiGetSlabPage(v7, 2, v12, 16, (__int64)v13, 0);
+    v13 = (__int64 *)(a3 + 48);
+    SlabPage = MiGetSlabPage(v7, 2, v12, 0x10u, v13, 0);
     if ( SlabPage != -1 )
     {
       v16 = 48 * SlabPage - 0x220000000000LL;
       if ( (unsigned int)MiTradeActivePage(v3, v16, v9, 0, 0) )
       {
         *(_QWORD *)(v3 + 16) = CLFS_LSN_NULL_EXT;
-        MiSetOriginalPtePfnFromFreeList((__int64 *)(v3 + 16));
+        MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v3 + 16));
         MiReleaseFreshPageAtDpc(v3);
         v3 = v16;
         *a2 = MI_READ_PTE_LOCK_FREE(v8);

@@ -40,23 +40,22 @@ __int64 __fastcall NtMITSynthesizeKeyboardInput(__int64 a1, volatile void *a2, v
   int v20; // eax
   int v21; // r14d
   __int64 v22; // rax
-  __int64 v23; // r8
-  unsigned __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 *v26; // rax
-  int v28; // [rsp+70h] [rbp-F8h] BYREF
+  unsigned __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 *v25; // rax
+  int v27; // [rsp+70h] [rbp-F8h] BYREF
   int i; // [rsp+74h] [rbp-F4h]
-  int v30; // [rsp+78h] [rbp-F0h]
-  int v31; // [rsp+8Ch] [rbp-DCh]
-  unsigned __int64 v32; // [rsp+A0h] [rbp-C8h]
+  int v29; // [rsp+78h] [rbp-F0h]
+  int v30; // [rsp+8Ch] [rbp-DCh]
+  unsigned __int64 v31; // [rsp+A0h] [rbp-C8h]
   _OWORD Destination[4]; // [rsp+A8h] [rbp-C0h] BYREF
-  _OWORD v34[4]; // [rsp+F0h] [rbp-78h] BYREF
+  _OWORD v33[4]; // [rsp+F0h] [rbp-78h] BYREF
 
   v5 = a1;
   v6 = 0;
   v7 = 0;
-  v31 = 0;
-  UserSessionState = (_QWORD *)W32GetUserSessionState(a1, a2, a3);
+  v30 = 0;
+  UserSessionState = (_QWORD *)W32GetUserSessionState(a1, a2);
   v9 = UserCritInternal::_anonymous_namespace_::EnterCritInternal(
          UserSessionState,
          0,
@@ -69,7 +68,7 @@ __int64 __fastcall NtMITSynthesizeKeyboardInput(__int64 a1, volatile void *a2, v
     DestroyDeferredUnlockObjectAssignmentList(UserSessionState + 2614);
     DestroyDeferredUnlockObjectAssignmentList(UserSessionState + 2612);
   }
-  memset(v34, 0, sizeof(v34));
+  memset(v33, 0, sizeof(v33));
   if ( !IsInputThread(v13, v12, v14) )
   {
     v15 = 5;
@@ -79,26 +78,26 @@ LABEL_5:
   }
   memset(Destination, 0, sizeof(Destination));
   RtlCopyFromUser(Destination, a2, 0x40uLL);
-  v34[0] = Destination[0];
-  v34[1] = Destination[1];
-  v34[2] = Destination[2];
-  v34[3] = Destination[3];
+  v33[0] = Destination[0];
+  v33[1] = Destination[1];
+  v33[2] = Destination[2];
+  v33[3] = Destination[3];
   if ( (v5 & 3) != 0 )
   {
-    v28 = 0;
+    v27 = 0;
     if ( DWORD1(Destination[1]) == 2 )
     {
-      ResolveContainerId((__int64)&v34[1] + 8, (__int64)&v28, v18);
+      ResolveContainerId((__int64)&v33[1] + 8, (__int64)&v27, v18);
     }
     else
     {
-      v28 = DWORD2(Destination[1]);
+      v27 = DWORD2(Destination[1]);
     }
     v7 = IVRootDeliver::Keyboard::VirtualizeKeyboardInput(
            v5,
-           (IVRootDeliver::Keyboard::Detail *)&v28,
-           (__int64)v34,
-           *((const struct _KEYBOARD_INPUT_DATA **)&v34[2] + 1));
+           (IVRootDeliver::Keyboard::Detail *)&v27,
+           (__int64)v33,
+           *((const struct _KEYBOARD_INPUT_DATA **)&v33[2] + 1));
   }
   else
   {
@@ -108,10 +107,10 @@ LABEL_5:
       {
         goto LABEL_26;
       }
-      v26 = (__int64 *)HMValidateHandleWithDescriptor(*((__int64 *)&Destination[2] + 1), 0x13u, 0);
-      if ( !*((_QWORD *)&v34[2] + 1) || v26 )
+      v25 = (__int64 *)HMValidateHandleWithDescriptor(*((__int64 *)&Destination[2] + 1), 0x13u, 0);
+      if ( !*((_QWORD *)&v33[2] + 1) || v25 )
       {
-        ProcessKeyboardInjectedInput((__int64)v34, v26, (__int64)&v34[3]);
+        ProcessKeyboardInjectedInput((__int64)v33, v25, (__int64)&v33[3]);
         v7 = 1;
         goto LABEL_26;
       }
@@ -131,7 +130,7 @@ LABEL_5:
       0,
       0LL,
       0LL,
-      (__int64)&v34[3],
+      (__int64)&v33[3],
       -1LL);
     v7 = 1;
     if ( a3 )
@@ -139,7 +138,7 @@ LABEL_5:
       CurrentProcessWow64Process = PsGetCurrentProcessWow64Process(v17, v16);
       ProbeForWrite(a3, 0x100uLL, CurrentProcessWow64Process != 0 ? 1 : 4);
       v20 = 0;
-      v30 = 0;
+      v29 = 0;
       for ( i = 0; ; i = v6 )
       {
         v21 = v6;
@@ -147,27 +146,27 @@ LABEL_5:
         {
           break;
         }
-        v28 = v6 & 3;
-        v32 = (unsigned __int64)(unsigned __int8)v6 >> 2;
-        v22 = W32GetUserSessionState(v17, v16, v18);
-        v24 = v32;
-        LOBYTE(v24) = *(_BYTE *)(v22 + v32 + 15344);
-        v25 = (unsigned int)(2 * v28);
-        if ( ((unsigned __int8)v24 & (unsigned __int8)(1 << (2 * v28))) != 0 )
+        v27 = v6 & 3;
+        v31 = (unsigned __int64)(unsigned __int8)v6 >> 2;
+        v22 = W32GetUserSessionState(v17, v16);
+        v23 = v31;
+        LOBYTE(v23) = *(_BYTE *)(v22 + v31 + 15344);
+        v24 = (unsigned int)(2 * v27);
+        if ( ((unsigned __int8)v23 & (unsigned __int8)(1 << (2 * v27))) != 0 )
         {
-          LOBYTE(v25) = *((_BYTE *)a3 + v6) | 0x80;
-          *((_BYTE *)a3 + v30) = v25;
+          LOBYTE(v24) = *((_BYTE *)a3 + v6) | 0x80;
+          *((_BYTE *)a3 + v29) = v24;
           v21 = i;
         }
-        LOBYTE(v16) = *(_BYTE *)(W32GetUserSessionState(v25, v24, v23) + v32 + 15344);
-        v17 = (unsigned int)(2 * v28 + 1);
-        if ( ((unsigned __int8)v16 & (unsigned __int8)(1 << (2 * v28 + 1))) != 0 )
+        LOBYTE(v16) = *(_BYTE *)(W32GetUserSessionState(v24, v23) + v31 + 15344);
+        v17 = (unsigned int)(2 * v27 + 1);
+        if ( ((unsigned __int8)v16 & (unsigned __int8)(1 << (2 * v27 + 1))) != 0 )
         {
           LOBYTE(v17) = *((_BYTE *)a3 + v6) | 1;
           *((_BYTE *)a3 + v21) = v17;
         }
         v20 = ++v6;
-        v30 = v6;
+        v29 = v6;
       }
     }
   }

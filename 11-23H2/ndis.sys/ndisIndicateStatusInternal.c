@@ -67,7 +67,7 @@ void __fastcall ndisIndicateStatusInternal(struct _NDIS_MINIPORT_BLOCK *a1, stru
   __int128 v14; // xmm1
   __int128 v15; // xmm1
   int v16; // r14d
-  _NDIS_MINIPORT_BLOCK *BaseMiniport; // rbx
+  struct _NDIS_MINIPORT_BLOCK *BaseMiniport; // rbx
   char v18; // r12
   int v19; // r8d
   struct _NDIS_MINIPORT_BLOCK *v20; // rax
@@ -372,9 +372,9 @@ LABEL_13:
           v21 = v20;
           if ( !v20
             || (v20 != a1
-              ? (_NDIS_MINIPORT_BLOCK *)(v18 = v71, v16 = -1073741823)
+              ? (struct _NDIS_MINIPORT_BLOCK *)(v18 = v71, v16 = -1073741823)
               : !ndisReferenceMiniportByHandle(a1->BaseMiniport, 0, 0x38u)
-              ? (_NDIS_MINIPORT_BLOCK *)(v18 = 0)
+              ? (struct _NDIS_MINIPORT_BLOCK *)(v18 = 0)
               : (BaseMiniport = a1->BaseMiniport),
                 v71 = v18,
                 ndisDereferenceMiniportForNsi(v21, 1u, 0x39u),
@@ -735,7 +735,7 @@ LABEL_65:
                       a1->PnPFlags = PnPFlags | 0x10000000;
                       ndisMSwapOpenHandlers(a1, 2u);
                       a1->ReceivePathEnabled = 0;
-                      a1->PacketIndicateHandler = ndisMDummyIndicatePacket;
+                      a1->PacketIndicateHandler = (void (__fastcall *)(void *, _NDIS_PACKET **, unsigned int))ndisMDummyIndicatePacket;
                     }
                   }
                 }

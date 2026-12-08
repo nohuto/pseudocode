@@ -23,8 +23,8 @@ void __fastcall lambda_923aa8ecc56be0e8a63daaa295f97817_::operator()(
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *a2,
         __int64 *a3)
 {
-  __int64 *v6; // rax
-  __int64 *v7; // rax
+  RTL_SRWLOCK *v6; // rax
+  __int64 *InstanceAsync; // rax
   __int64 v8; // rbx
   volatile signed __int32 **v9; // rax
   __int64 v10; // rdi
@@ -38,14 +38,14 @@ void __fastcall lambda_923aa8ecc56be0e8a63daaa295f97817_::operator()(
 
   if ( _lambda_eb21f5065b31fe54e3e22ffca6c3b9a9_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics *)a3) )
   {
-    v6 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-           a3,
-           &v14);
-    v7 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-           v6,
-           &v17);
+    v6 = (RTL_SRWLOCK *)winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
+                          (RTL_SRWLOCK *)a3,
+                          &v14);
+    InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+                      v6,
+                      (RECT *)&v17);
     winrt::impl::consume_Windows_ApplicationModel_IPackageId<winrt::Windows::ApplicationModel::IPackageId>::FamilyName(
-      v7,
+      InstanceAsync,
       &v15);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
@@ -53,9 +53,9 @@ void __fastcall lambda_923aa8ecc56be0e8a63daaa295f97817_::operator()(
     {
       v8 = *a1;
       v17 = v8;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v17);
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&v17);
       v17 = v8;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v17);
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&v17);
       v9 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_c67ea327729698759a171a3f06b6a64f_____lambda_c67ea327729698759a171a3f06b6a64f___(
              &v14,
              (volatile signed __int32 *)&v17);

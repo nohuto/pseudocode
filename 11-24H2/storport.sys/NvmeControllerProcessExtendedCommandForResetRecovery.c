@@ -76,7 +76,7 @@ __int64 __fastcall NvmeControllerProcessExtendedCommandForResetRecovery(__int64 
             }
           }
           v9 = *(_DWORD *)(*(_QWORD *)a2 + 4256LL) & 1;
-          StorPushRequestToDeviceQueue(*(_QWORD *)(a1 + 1024), a3, (signed __int64)a2);
+          StorPushRequestToDeviceQueue(*(_QWORD *)(a1 + 1024), a3, (_IRP *)a2);
           _InterlockedOr(v14, 0);
           result = (unsigned int)_InterlockedCompareExchange(
                                    *(volatile signed __int32 **)(*(_QWORD *)(a1 + 1024) + 8 * v3 + 64),

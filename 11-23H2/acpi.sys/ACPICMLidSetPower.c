@@ -22,7 +22,7 @@ __int64 __fastcall ACPICMLidSetPower(ULONG_PTR a1, _IRP *a2)
   p_Options = &CurrentStackLocation->Parameters.Create.Options;
   if ( *p_Options == 1 )
   {
-    ACPIDockIrpSetDevicePower(a1, (__int64)a2);
+    ACPIDockIrpSetDevicePower(a1, a2);
   }
   else
   {

@@ -70,7 +70,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::PerformDelayedInitialization(
   __int64 result; // rax
   HWND Window; // rax
   TouchKeyboardExperienceManager *v4; // rsi
-  __int64 *v5; // rax
+  struct IUnknown *v5; // rax
   __int64 (__fastcall ***v6)(_QWORD, __int64 *, KeyboardHosting::TabTipAdapter **); // rcx
   signed int v7; // eax
   int v8; // eax
@@ -80,7 +80,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::PerformDelayedInitialization(
   unsigned int v12; // ebx
   int v13; // eax
   unsigned int v14; // ebx
-  __int64 *v15; // rax
+  KeyboardHosting::TabTipAdapter **v15; // rax
   int v16; // eax
   unsigned int v17; // ebx
   int v18; // eax
@@ -136,8 +136,8 @@ __int64 __fastcall TouchKeyboardExperienceManager::PerformDelayedInitialization(
     v37 = (TouchKeyboardExperienceManager *)((char *)v1 - 48);
     SetWindowLongPtrW(Window, -21, (LONG_PTR)v1 - 48);
     v34 = 0LL;
-    v5 = winrt::make<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,>(&v33);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v1 + 266, v5);
+    v5 = (struct IUnknown *)winrt::make<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,>(&v33);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v1 + 266, v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v33);
     v6 = (__int64 (__fastcall ***)(_QWORD, __int64 *, KeyboardHosting::TabTipAdapter **))*((_QWORD *)v1 + 266);
     if ( v6 )
@@ -180,13 +180,13 @@ __int64 __fastcall TouchKeyboardExperienceManager::PerformDelayedInitialization(
           v40 = v36;
           v41 = v35;
           v38 = (TouchKeyboardExperienceManager *)((char *)v1 - 48);
-          v15 = (__int64 *)winrt::make_self<KeyboardHosting::TabTipAdapter,TouchKeyboardExperienceManager *,Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy *,Windows::Internal::Shell::KeyboardHosting::IDesktopKeyboardHostingPolicy *,std::nullptr_t>(
-                             &v33,
-                             &v38,
-                             &v41,
-                             &v40,
-                             (__int64 *)v39);
-          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v1 + 66, v15);
+          v15 = winrt::make_self<KeyboardHosting::TabTipAdapter,TouchKeyboardExperienceManager *,Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy *,Windows::Internal::Shell::KeyboardHosting::IDesktopKeyboardHostingPolicy *,std::nullptr_t>(
+                  &v33,
+                  &v38,
+                  &v41,
+                  &v40,
+                  (__int64 *)v39);
+          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v1 + 66, (struct IUnknown *)v15);
           if ( v33 )
           {
             winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v33);

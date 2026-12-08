@@ -37,10 +37,10 @@ __int64 __fastcall VrpPreOpenOrCreate(UNICODE_STRING ***a1, signed __int64 *a2)
   UNICODE_STRING *v17; // rsi
   int v18; // eax
   int v19; // ebx
-  _OWORD *Pool2; // rax
-  _OWORD *v21; // rsi
+  UNICODE_STRING *Pool2; // rax
+  UNICODE_STRING *v21; // rsi
   UNICODE_STRING v22; // xmm1
-  __int128 v23; // xmm0
+  UNICODE_STRING v23; // xmm0
   int v24; // eax
   UNICODE_STRING v25; // xmm0
   UNICODE_STRING *v26; // rax
@@ -54,7 +54,7 @@ __int64 __fastcall VrpPreOpenOrCreate(UNICODE_STRING ***a1, signed __int64 *a2)
   PCUNICODE_STRING v35; // rdx
   int v36; // ecx
   wchar_t *v37; // rax
-  __int64 *v38; // rdx
+  unsigned __int8 *v38; // rdx
   __int64 v39; // rcx
   wchar_t *v40; // rcx
   PCUNICODE_STRING v41; // rdx
@@ -202,26 +202,26 @@ __int64 __fastcall VrpPreOpenOrCreate(UNICODE_STRING ***a1, signed __int64 *a2)
       if ( (v44 & 4) == 0 )
       {
         *((_WORD *)Object + 25) = v17[3].MaximumLength;
-        Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x48uLL, 'geRV');
+        Pool2 = (UNICODE_STRING *)ExAllocatePool2(POOL_FLAG_PAGED, 0x48uLL, 'geRV');
         v21 = Pool2;
         if ( Pool2 )
         {
           v22 = DestinationString;
-          *(_QWORD *)Pool2 = v2[1];
+          *(_QWORD *)&Pool2->Length = v2[1];
           Pool2[1] = **v2;
-          v23 = (__int128)*v2[14];
+          v23 = *v2[14];
           Pool2[3] = v22;
           Pool2[2] = v23;
           RtlInitUnicodeString(&DestinationString, 0LL);
           v24 = v42;
           v25 = v47;
-          *((_DWORD *)v21 + 16) = v19;
+          *(_DWORD *)&v21[4].Length = v19;
           *((_DWORD *)v48 + 2) = v24;
           v26 = (UNICODE_STRING *)Object;
-          *((_QWORD *)v21 + 1) = a2;
+          v21->Buffer = (wchar_t *)a2;
           v2[1] = v26;
           v27 = *v2;
-          v2[10] = (UNICODE_STRING *)v21;
+          v2[10] = v21;
           Object = 0LL;
           *v27 = v25;
           RtlInitUnicodeString(&v47, 0LL);
@@ -301,7 +301,7 @@ LABEL_62:
     v36 = v41->Length;
     v37 = v41->Buffer;
     v53 = v56;
-    v38 = (__int64 *)byte_14005ACE9;
+    v38 = (unsigned __int8 *)byte_14005ACE9;
     v54 = 2LL;
     LODWORD(v42) = -1073740541;
     goto LABEL_73;
@@ -319,7 +319,7 @@ LABEL_50:
   v36 = v35->Length;
   v37 = v35->Buffer;
   v53 = v56;
-  v38 = qword_14005AD28;
+  v38 = (unsigned __int8 *)qword_14005AD28;
   v54 = 2LL;
   LODWORD(v42) = v8;
 LABEL_73:
@@ -328,7 +328,7 @@ LABEL_73:
   v57 = &v42;
   v56[1] = 0;
   v58 = 4LL;
-  tlgWriteTransfer_EtwWriteTransfer(&dword_140E0A6B0, v38, &ActivityId, 0LL, 5, v52);
+  tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E0A6B0, v38, &ActivityId, 0LL, 5u, (PEVENT_DATA_DESCRIPTOR)v52);
 LABEL_29:
   if ( v47.Buffer )
   {

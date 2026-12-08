@@ -15,12 +15,12 @@
 // Hidden C++ exception states: #wind=1
 _BOOL8 __fastcall CRegistryVerbsContextMenu::_SupportsType(HDSA *this, int i)
 {
-  BOOL v4; // edi
+  _BOOL8 v4; // rdi
   const unsigned __int16 *ItemPtr; // rax
   struct IQuerySource *v7[2]; // [rsp+20h] [rbp-238h] BYREF
   unsigned __int16 v8[264]; // [rsp+30h] [rbp-228h] BYREF
 
-  v4 = 1;
+  LODWORD(v4) = 1;
   if ( CRegistryVerbsContextMenu::_IsValuePresent(this, i, L"CheckSupportedTypes")
     && (int)CRegistryVerbsContextMenu::_GetTypeOfItem((CRegistryVerbsContextMenu *)this, 0, v8) >= 0 )
   {

@@ -48,9 +48,9 @@ __int64 __fastcall CConditionEvaluator::v_DoesItemMatchLeafCondition(
 
   v29 = a4;
   appended = 0;
-  if ( (unsigned int)operator==((__int64)a3, (__int64)&PKEY_FullText)
-    || (unsigned int)operator==(v12, (__int64)&PKEY_ForceFullText)
-    || (unsigned int)operator==(v14, (__int64)&PKEY_Generic_String) )
+  if ( (unsigned int)operator==((__int64)a3, &PKEY_FullText)
+    || (unsigned int)operator==(v12, &PKEY_ForceFullText)
+    || (unsigned int)operator==(v14, &PKEY_Generic_String) )
   {
     v21 = 2;
     v28 = 2;
@@ -129,7 +129,7 @@ __int64 __fastcall CConditionEvaluator::v_DoesItemMatchLeafCondition(
   }
   else
   {
-    if ( !(unsigned int)operator==(v15, (__int64)&PKEY_SFGAOFlags)
+    if ( !(unsigned int)operator==(v15, &PKEY_SFGAOFlags)
       || a2->vt != v16 + 19
       || (ulVal = a2->ulVal, !(_DWORD)ulVal)
       || (v18 = *((_QWORD *)this + 5)) == 0 )

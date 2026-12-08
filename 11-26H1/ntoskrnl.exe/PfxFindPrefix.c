@@ -38,7 +38,7 @@ LABEL_4:
         i = (PREFIX_TABLE *)i->NextPrefixTree;
         goto LABEL_4;
       }
-      v7 = CompareNamesCaseSensitive((unsigned __int16 *)j[1].NextPrefixTree, (__int64)FullName);
+      v7 = CompareNamesCaseSensitive(j[1].NextPrefixTree, FullName);
       if ( v7 != 3 )
       {
         break;

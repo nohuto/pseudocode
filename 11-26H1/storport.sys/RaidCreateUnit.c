@@ -30,7 +30,7 @@ NTSTATUS __fastcall RaidCreateUnit(__int64 a1, _QWORD *a2)
   char *v13; // rdi
   void *v14; // rcx
   char v15; // al
-  int Resources; // esi
+  NTSTATUS Resources; // esi
   KIRQL v17; // r14
   __int64 v18; // rax
   __int16 v19; // cx

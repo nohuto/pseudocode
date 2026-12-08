@@ -18,109 +18,108 @@
 __int64 __fastcall MiCountSharedPages(__int64 a1, unsigned __int64 a2, unsigned __int64 a3)
 {
   __int64 v4; // rdi
-  struct _LIST_ENTRY **p_Blink; // r15
-  __int64 v8; // rdx
-  char v9; // r14
+  _KPROCESS *v7; // r15
+  char v8; // r14
   unsigned __int64 NextPageTable; // rax
-  unsigned __int64 v11; // rbx
-  unsigned __int64 v12; // rbp
-  int v13; // ecx
-  unsigned __int64 v14; // r14
-  unsigned __int64 v15; // rax
+  unsigned __int64 v10; // rbx
+  unsigned __int64 v11; // rbp
+  int v12; // ecx
+  unsigned __int64 v13; // r14
+  unsigned __int64 v14; // rax
+  __int64 v15; // rbx
   __int64 v16; // rbx
-  __int64 v17; // rbx
-  int v19; // eax
-  __int64 v20; // rcx
-  __int64 v21; // rbx
-  bool v22; // zf
-  int v23; // eax
-  __int64 v24; // rcx
-  char v25; // [rsp+78h] [rbp+10h]
-  __int64 v26; // [rsp+80h] [rbp+18h] BYREF
+  int v18; // eax
+  __int64 v19; // rcx
+  __int64 v20; // rbx
+  bool v21; // zf
+  int v22; // eax
+  __int64 v23; // rcx
+  char v24; // [rsp+78h] [rbp+10h]
+  __int64 v25; // [rsp+80h] [rbp+18h] BYREF
 
   v4 = 0LL;
-  p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-  v9 = MiLockWorkingSetShared((__int64)p_Blink);
-  v25 = v9;
+  v7 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+  v8 = MiLockWorkingSetShared(v7);
+  v24 = v8;
 LABEL_2:
   if ( a2 <= a3 )
   {
-    NextPageTable = MiGetNextPageTable(a2, a3, v9, 0, &v26);
-    v11 = NextPageTable;
+    NextPageTable = MiGetNextPageTable(a2, a3, v8, 0, &v25);
+    v10 = NextPageTable;
     if ( NextPageTable )
     {
-      v12 = ((NextPageTable >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+      v11 = ((NextPageTable >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     }
     else
     {
-      v12 = 0LL;
-      v11 = a3 + 8;
+      v11 = 0LL;
+      v10 = a3 + 8;
     }
-    v13 = *(_DWORD *)(a1 + 48) >> 7;
-    if ( (*(_DWORD *)(a1 + 48) & 0x70) != 0x20 || (v13 & 0x1F) == 1 )
+    v12 = *(_DWORD *)(a1 + 48) >> 7;
+    if ( (*(_DWORD *)(a1 + 48) & 0x70) != 0x20 || (v12 & 0x1F) == 1 )
     {
-      if ( (v13 & 5) != 5 )
+      if ( (v12 & 5) != 5 )
       {
-        v4 += (__int64)(v11 - a2) >> 3;
+        v4 += (__int64)(v10 - a2) >> 3;
       }
-      a2 = v11;
+      a2 = v10;
     }
     else
     {
-      while ( a2 < v11 )
+      while ( a2 < v10 )
       {
-        v23 = MiPteNeedsCommitCharge(a1, a2);
-        v24 = v4 + 1;
-        if ( !v23 )
+        v22 = MiPteNeedsCommitCharge(a1, a2);
+        v23 = v4 + 1;
+        if ( !v22 )
         {
-          v24 = v4;
+          v23 = v4;
         }
         a2 += 8LL;
-        v4 = v24;
+        v4 = v23;
       }
     }
     if ( a2 != a3 + 8 )
     {
-      v14 = (__int64)(a2 << 25) >> 16;
+      v13 = (__int64)(a2 << 25) >> 16;
       while ( 1 )
       {
-        v15 = MI_READ_PTE_LOCK_FREE(a2);
-        v16 = v15;
-        if ( !v15 )
+        v14 = MI_READ_PTE_LOCK_FREE(a2);
+        v15 = v14;
+        if ( !v14 )
         {
-          v19 = MiPteNeedsCommitCharge(a1, a2);
-          v20 = v4 + 1;
-          if ( !v19 )
+          v18 = MiPteNeedsCommitCharge(a1, a2);
+          v19 = v4 + 1;
+          if ( !v18 )
           {
-            v20 = v4;
+            v19 = v4;
           }
-          v4 = v20;
+          v4 = v19;
           goto LABEL_14;
         }
-        if ( (v15 & 1) != 0 )
+        if ( (v14 & 1) != 0 )
         {
           break;
         }
-        if ( (v15 & 0x400) != 0 )
+        if ( (v14 & 0x400) != 0 )
         {
-          if ( MiIsPrototypePteVadLookup(v15) )
+          if ( MiIsPrototypePteVadLookup(v14) )
           {
-            v22 = (v16 & 0xA0) == 0xA0;
+            v21 = (v15 & 0xA0) == 0xA0;
           }
           else
           {
             if ( qword_140E2DE00 )
             {
-              if ( (v16 & 0x10) != 0 )
+              if ( (v15 & 0x10) != 0 )
               {
-                v16 &= ~0x10uLL;
+                v15 &= ~0x10uLL;
               }
               else
               {
-                v16 &= ~qword_140E2DE00;
+                v15 &= ~qword_140E2DE00;
               }
             }
-            if ( v16 >> 16 != MiGetProtoPteAddress(a1, v14 >> 12, 0, &v26) )
+            if ( v15 >> 16 != MiGetProtoPteAddress(a1, v13 >> 12, 0, &v25) )
             {
               goto LABEL_14;
             }
@@ -128,34 +127,34 @@ LABEL_2:
             {
               goto LABEL_27;
             }
-            v22 = (unsigned int)MiPteNeedsCommitCharge(a1, a2) == 0;
+            v21 = (unsigned int)MiPteNeedsCommitCharge(a1, a2) == 0;
           }
-          if ( !v22 )
+          if ( !v21 )
           {
             goto LABEL_27;
           }
         }
 LABEL_14:
         a2 += 8LL;
-        v14 += 4096LL;
+        v13 += 4096LL;
         if ( (a2 & 0xFFF) == 0 || a2 > a3 )
         {
-          MiUnlockPageTable((__int64)p_Blink, v12);
-          v9 = v25;
+          MiUnlockPageTable((__int64)v7, v11);
+          v8 = v24;
           goto LABEL_2;
         }
       }
-      if ( (v15 & 0x200) != 0 )
+      if ( (v14 & 0x200) != 0 )
       {
         goto LABEL_14;
       }
-      v17 = 48 * ((v15 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-      if ( *(__int64 *)(v17 + 40) >= 0 )
+      v16 = 48 * ((v14 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
+      if ( *(__int64 *)(v16 + 40) >= 0 )
       {
         goto LABEL_14;
       }
-      v21 = *(_QWORD *)(v17 + 8);
-      if ( (v21 | 0x8000000000000000uLL) != MiGetProtoPteAddress(a1, v14 >> 12, 0, &v26) )
+      v20 = *(_QWORD *)(v16 + 8);
+      if ( (v20 | 0x8000000000000000uLL) != MiGetProtoPteAddress(a1, v13 >> 12, 0, &v25) )
       {
         goto LABEL_14;
       }
@@ -163,12 +162,11 @@ LABEL_27:
       ++v4;
       goto LABEL_14;
     }
-    if ( v12 )
+    if ( v11 )
     {
-      MiUnlockPageTable((__int64)p_Blink, v12);
+      MiUnlockPageTable((__int64)v7, v11);
     }
   }
-  LOBYTE(v8) = v9;
-  MiUnlockWorkingSetShared(p_Blink, v8);
+  MiUnlockWorkingSetShared((__int64)v7, v8);
   return v4;
 }

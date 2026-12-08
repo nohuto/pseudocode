@@ -18,7 +18,7 @@ void __fastcall CPackageInstallStateStore::_LogUninstallStateChange(
   __int64 v7; // rcx
   WCHAR Buffer[264]; // [rsp+30h] [rbp-228h] BYREF
 
-  if ( (unsigned int)(LoadStringW(&_ImageBase, a4 + 51258, Buffer, 260) - 1) <= 0x103
+  if ( (unsigned int)(LoadStringW((HINSTANCE)&_ImageBase, a4 + 51258, Buffer, 260) - 1) <= 0x103
     && (Microsoft_Windows_Shell_CoreEnableBits & 0x40000) != 0 )
   {
     McTemplateU0zzq_EtwEventWriteTransfer(v7, v6, a2, Buffer, a3);

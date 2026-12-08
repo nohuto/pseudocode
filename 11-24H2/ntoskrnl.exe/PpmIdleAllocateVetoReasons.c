@@ -105,6 +105,6 @@ LABEL_8:
   {
     v2 = -1073741637;
   }
-  PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PpmIdlePolicyLock);
   return v2;
 }

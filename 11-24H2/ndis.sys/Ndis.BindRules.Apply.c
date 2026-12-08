@@ -42,9 +42,7 @@ void __fastcall Ndis::BindRules::Apply(struct _NDIS_MINIPORT_BLOCK *this, struct
 
   if ( ndisMDoesMiniportNeedCoNdisNdProxy(this) )
   {
-    ndisBindEnumerateProtocolDrivers(
-      (void (__fastcall *)(__int64, __int64 *))lambda_1b37a015b038c0fb9460a3d4ca11395f_::_lambda_invoker_cdecl_,
-      (__int64)this);
+    ndisBindEnumerateProtocolDrivers(lambda_1b37a015b038c0fb9460a3d4ca11395f_::_lambda_invoker_cdecl_, (__int64)this);
   }
   Ndis::BindRules::ReEnableTemporaryUnbind((Ndis::BindRules *)&this->Bindings, v3);
   Ndis::BindRules::ReStartTemporaryPause(this, v4);

@@ -20,55 +20,54 @@ __int64 __fastcall GreHLsurfSetUpdateId(Gre::Base *a1, __int64 a2, __int64 a3)
   Gre::Base *v6; // rcx
   struct Gre::Base::SESSION_GLOBALS *v7; // rax
   Gre::Base *v8; // rcx
-  __int64 v9; // rdx
-  SFMLOGICALSURFACE *v10; // rbx
-  char *v11; // rcx
-  __int64 v13; // [rsp+20h] [rbp-38h] BYREF
-  _BYTE v14[32]; // [rsp+28h] [rbp-30h] BYREF
-  SFMLOGICALSURFACE *v15; // [rsp+48h] [rbp-10h]
-  Gre::Base *v16; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v17; // [rsp+78h] [rbp+20h] BYREF
+  SFMLOGICALSURFACE *v9; // rbx
+  char *v10; // rcx
+  __int64 v12; // [rsp+20h] [rbp-38h] BYREF
+  _BYTE v13[32]; // [rsp+28h] [rbp-30h] BYREF
+  SFMLOGICALSURFACE *v14; // [rsp+48h] [rbp-10h]
+  Gre::Base *v15; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v16; // [rsp+78h] [rbp+20h] BYREF
 
-  v16 = a1;
+  v15 = a1;
   v5 = -1071775733;
   if ( IsDwmActive(a1) )
   {
-    SEMOBJSHARED<1>::SEMOBJSHARED<1>((Gre::Base *)&v13);
+    SEMOBJSHARED<1>::SEMOBJSHARED<1>((Gre::Base *)&v12);
     v7 = Gre::Base::Globals(v6);
-    SEMOBJSHARED<7>::SEMOBJSHARED<7>(&v17, v7);
+    SEMOBJSHARED<7>::SEMOBJSHARED<7>(&v16, v7);
     if ( IsDwmActive(v8) )
     {
       if ( (unsigned int)UserIsCurrentProcessDwm() )
       {
         v5 = -1073741811;
-        SFMALTLOGICALSURFACEREF::SFMALTLOGICALSURFACEREF((SFMALTLOGICALSURFACEREF *)v14, a2);
-        v10 = v15;
-        if ( v15 )
+        SFMALTLOGICALSURFACEREF::SFMALTLOGICALSURFACEREF((SFMALTLOGICALSURFACEREF *)v13, a2);
+        v9 = v14;
+        if ( v14 )
         {
-          v11 = (char *)v15 + 256;
-          v16 = (SFMLOGICALSURFACE *)((char *)v15 + 256);
-          if ( v15 != (SFMLOGICALSURFACE *)-256LL )
+          v10 = (char *)v14 + 256;
+          v15 = (SFMLOGICALSURFACE *)((char *)v14 + 256);
+          if ( v14 != (SFMLOGICALSURFACE *)-256LL )
           {
-            GreAcquirePushLockExclusive((__int64)v11);
+            GreAcquirePushLockExclusive((__int64)v10);
           }
-          if ( *(_DWORD *)(*(_QWORD *)(W32GetSessionState(v11, v9) + 96) + 92LL)
-            && *((_QWORD *)v10 + 23)
-            && (unsigned int)SFMLOGICALSURFACE::bDeviceBitmap(v10) )
+          if ( *(_DWORD *)(*(_QWORD *)(W32GetSessionState(v10) + 96) + 92LL)
+            && *((_QWORD *)v9 + 23)
+            && (unsigned int)SFMLOGICALSURFACE::bDeviceBitmap(v9) )
           {
-            *((_QWORD *)v10 + 35) = a3;
+            *((_QWORD *)v9 + 35) = a3;
             v5 = 0;
           }
-          Gre::PUSHLOCKEX::vUnlock((Gre::PUSHLOCKEX *)&v16, 0);
+          Gre::PUSHLOCKEX::vUnlock((Gre::PUSHLOCKEX *)&v15, 0);
         }
-        SFMALTLOGICALSURFACEREF::~SFMALTLOGICALSURFACEREF((SFMALTLOGICALSURFACEREF *)v14);
+        SFMALTLOGICALSURFACEREF::~SFMALTLOGICALSURFACEREF((SFMALTLOGICALSURFACEREF *)v13);
       }
       else
       {
         v5 = -1073741790;
       }
     }
-    GreReleaseSemaphoreCommon<7,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v17);
-    GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v13);
+    GreReleaseSemaphoreCommon<7,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v16);
+    GreReleaseSemaphoreCommon<1,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v12);
   }
   return v5;
 }

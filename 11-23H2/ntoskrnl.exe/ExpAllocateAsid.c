@@ -67,7 +67,7 @@ _QWORD *__fastcall ExpAllocateAsid(__int64 a1, __int64 a2)
       }
       *v19 = a2;
       ++dword_140C2D428;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -95,7 +95,7 @@ _QWORD *__fastcall ExpAllocateAsid(__int64 a1, __int64 a2)
     {
       break;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v3 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -155,7 +155,7 @@ _QWORD *__fastcall ExpAllocateAsid(__int64 a1, __int64 a2)
         continue;
       }
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v13 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -177,7 +177,7 @@ _QWORD *__fastcall ExpAllocateAsid(__int64 a1, __int64 a2)
     ExFreePoolWithTag(v11, 0);
     KeAcquireInStackQueuedSpinLock(&qword_140C2D438, &LockHandle);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -15,37 +15,38 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::ExpressionAnimation>::SetScalarParameter(
         __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
-        _QWORD *a2)
+        _QWORD *a2,
+        __int64 a3)
 {
-  __int64 (__fastcall ***v3)(_QWORD, void *, __int64 *); // rcx
-  signed int v4; // eax
-  __int64 v5; // rbx
-  signed int v6; // eax
-  unsigned int v7; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v8; // [rsp+28h] [rbp-28h]
-  __int64 v9; // [rsp+60h] [rbp+10h] BYREF
-  __int64 v10; // [rsp+78h] [rbp+28h] BYREF
+  __int64 (__fastcall ***v4)(_QWORD, void *, __int64 *); // rcx
+  signed int v5; // eax
+  __int64 v6; // rbx
+  signed int v7; // eax
+  unsigned int v8; // [rsp+20h] [rbp-30h] BYREF
+  __int128 v9; // [rsp+28h] [rbp-28h]
+  __int64 v10; // [rsp+60h] [rbp+10h] BYREF
+  __int64 v11; // [rsp+78h] [rbp+28h] BYREF
 
-  v3 = *a1;
-  if ( v3 )
+  v4 = *a1;
+  if ( v4 )
   {
-    v9 = 0LL;
-    v4 = (**v3)(v3, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionAnimation>, &v9);
-    v5 = v9;
-    v10 = v9;
+    v10 = 0LL;
+    v5 = (**v4)(v4, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionAnimation>, &v10);
+    v6 = v10;
+    v11 = v10;
   }
   else
   {
-    v4 = 0;
-    v10 = 0LL;
-    v5 = 0LL;
+    v5 = 0;
+    v11 = 0LL;
+    v6 = 0LL;
   }
-  v7 = 0;
-  v8 = 0LL;
-  winrt::check_hresult((signed int *)&v9, v4, &v7);
-  v7 = 0;
-  v8 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v5 + 104LL))(v5, *a2);
-  winrt::check_hresult((signed int *)&v9, v6, &v7);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
+  v8 = 0;
+  v9 = 0LL;
+  winrt::check_hresult((signed int *)&v10, v5, &v8);
+  v8 = 0;
+  v9 = 0LL;
+  v7 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v6 + 104LL))(v6, *a2);
+  winrt::check_hresult((signed int *)&v10, v7, &v8);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
 }

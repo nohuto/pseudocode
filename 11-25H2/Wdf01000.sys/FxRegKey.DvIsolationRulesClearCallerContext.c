@@ -9,14 +9,14 @@
 
 void FxRegKey::DvIsolationRulesClearCallerContext(void)
 {
-  void (*v0)(void); // rax
+  void (*VfClearCallerContext)(void); // rax
 
-  if ( unk_1400C7EA0 )
+  if ( FxLibraryGlobals.VfDomainTable )
   {
-    v0 = *(void (**)(void))(unk_1400C7EA0 + 16LL);
-    if ( v0 )
+    VfClearCallerContext = FxLibraryGlobals.VfDomainTable->VfClearCallerContext;
+    if ( VfClearCallerContext )
     {
-      v0();
+      VfClearCallerContext();
     }
   }
 }

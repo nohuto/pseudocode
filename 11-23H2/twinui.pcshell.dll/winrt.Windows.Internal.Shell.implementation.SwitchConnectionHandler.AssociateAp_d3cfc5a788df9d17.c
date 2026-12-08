@@ -18,11 +18,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
   int v5; // eax
   int v6; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+48h] [rbp+20h] BYREF
+  RTL_SRWLOCK v8; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v9; // [rsp+48h] [rbp+20h] BYREF
 
-  winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(this[17], &v9, (__int64 *)a2);
-  if ( !v9 )
+  winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(this[17], (__int64 *)&v9, (__int64 *)a2);
+  if ( !v9.Ptr )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
@@ -31,10 +31,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
       (const char *)0x80004005LL,
       v6);
   }
-  v8 = 0LL;
-  if ( !(*((unsigned int (__fastcall **)(PSRWLOCK, __int64, __int64 *))this[21]->Ptr + 6))(this[21], a3, &v8) )
+  v8.Ptr = 0LL;
+  if ( !(*((unsigned int (__fastcall **)(PSRWLOCK, __int64, RTL_SRWLOCK *))this[21]->Ptr + 6))(this[21], a3, &v8) )
   {
-    v5 = (*((__int64 (__fastcall **)(PSRWLOCK, __int64, __int64))this[19]->Ptr + 4))(this[19], v8, v9);
+    v5 = (*((__int64 (__fastcall **)(PSRWLOCK, PVOID, PVOID))this[19]->Ptr + 4))(this[19], v8.Ptr, v9.Ptr);
     if ( v5 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -45,7 +45,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
         v6);
     }
   }
-  if ( v8 )
+  if ( v8.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v8);
   }

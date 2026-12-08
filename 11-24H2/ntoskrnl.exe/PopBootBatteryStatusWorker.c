@@ -22,7 +22,7 @@ __int64 PopBootBatteryStatusWorker()
 
   PopAcquireRwLockShared((volatile signed __int64 *)&xmmword_140F0C738);
   v4 = xmmword_140F0C748;
-  PopReleaseRwLock((signed __int64 *)&xmmword_140F0C738);
+  PopReleaseRwLock((UNICODE_STRING *)&xmmword_140F0C738);
   v0 = (__m128i)v4;
   v7 = 0;
   *(_QWORD *)&v4 = &v2;

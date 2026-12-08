@@ -494,7 +494,7 @@ LABEL_69:
               v62 = 0;
               LOBYTE(v50) = 1;
               LOBYTE(Timeout) = 1;
-              v26 = NtfsFlushStreamThroughCache(a1, (__int64)a2, FsContext, &v53, (__int64)Timeout, v50, &v62);
+              v26 = NtfsFlushStreamThroughCache(a1, a2, FsContext, &v53, (__int64)Timeout, v50, &v62);
               LODWORD(v63) = v26;
               NtfsAcquireExclusiveScbEx((_QWORD *)a1, FsContext, 0);
               if ( v26 >= 0 )

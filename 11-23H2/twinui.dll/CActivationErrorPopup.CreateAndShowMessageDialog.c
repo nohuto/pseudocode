@@ -70,7 +70,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndShowMessageDialog(CActivation
     v5 = -2147467259;
     v4 = -2147467259;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             *(_DWORD *)(*((_QWORD *)this + 3) + 16LL),
             v3,
             (const unsigned __int16 **)&v32,
@@ -127,7 +127,7 @@ LABEL_42:
     memset(v26, 0, sizeof(v26));
     v4 = -2147467259;
     if ( !Windows::Internal::ResourceString::FindAndSize(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             0x3550u,
             v11,
             (const unsigned __int16 **)&v32,
@@ -161,7 +161,7 @@ LABEL_18:
     memset(v27, 0, sizeof(v27));
     v4 = -2147467259;
     if ( Windows::Internal::ResourceString::FindAndSize(
-           &_ImageBase,
+           (HINSTANCE)&_ImageBase,
            0x2979u,
            v13,
            (const unsigned __int16 **)&v32,
@@ -181,7 +181,7 @@ LABEL_18:
         {
           memset(v28, 0, sizeof(v28));
           if ( !Windows::Internal::ResourceString::FindAndSize(
-                  &_ImageBase,
+                  (HINSTANCE)&_ImageBase,
                   v20,
                   v17,
                   (const unsigned __int16 **)&v32,

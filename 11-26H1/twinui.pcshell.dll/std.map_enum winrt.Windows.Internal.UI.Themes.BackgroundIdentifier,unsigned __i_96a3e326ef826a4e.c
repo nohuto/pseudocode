@@ -39,7 +39,7 @@ __int64 __fastcall std::map<enum winrt::Windows::Internal::UI::Themes::Backgroun
       std::_Throw_tree_length_error();
     }
     v7 = *a1;
-    *(_QWORD *)&v12 = a1;
+    v12 = (unsigned __int64)a1;
     size_of = std::_Get_size_of_n<48>(1uLL);
     v9 = std::_Allocate<16,std::_Default_allocate_traits>(size_of);
     v15 = a3;

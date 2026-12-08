@@ -30,7 +30,7 @@
 
 unsigned __int64 __fastcall MiMakeOutswappedPageResident(__int64 a1, LONG *a2, __int64 a3)
 {
-  PEX_SPIN_LOCK v3; // r13
+  LONG *v3; // r13
   int v4; // edx
   unsigned int v5; // r12d
   unsigned __int16 v6; // r14
@@ -92,7 +92,7 @@ unsigned __int64 __fastcall MiMakeOutswappedPageResident(__int64 a1, LONG *a2, _
   v54 = 0LL;
   v4 = a1;
   v5 = a1 + 808;
-  if ( v3 != (PEX_SPIN_LOCK)0xFFFFF6FB7DBEDF68LL )
+  if ( v3 != (LONG *)0xFFFFF6FB7DBEDF68LL )
   {
     v5 = (unsigned int)v3;
   }
@@ -115,7 +115,7 @@ unsigned __int64 __fastcall MiMakeOutswappedPageResident(__int64 a1, LONG *a2, _
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v4);
     }
     v58 = CurrentIrql;
-    if ( v3 != (PEX_SPIN_LOCK)0xFFFFF6FB7DBEDF68LL )
+    if ( v3 != (LONG *)0xFFFFF6FB7DBEDF68LL )
     {
       break;
     }
@@ -254,7 +254,7 @@ LABEL_24:
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&SpinLock);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&SpinLock);
     }
     while ( *(__int64 *)(v25 + 24) < 0 );
   }
@@ -300,7 +300,7 @@ LABEL_24:
     *(_QWORD *)(v25 + 16) &= ~8uLL;
   }
   *(_DWORD *)(v25 + 32) = v37 | 0x100000;
-  if ( v3 != (PEX_SPIN_LOCK)0xFFFFF6FB7DBEDF68LL )
+  if ( v3 != (LONG *)0xFFFFF6FB7DBEDF68LL )
   {
     MiInitializeUsedPtesCount(v25, 1u);
     if ( (*(_DWORD *)(a1 + 1208) & 0xF) == 1 )
@@ -329,12 +329,12 @@ LABEL_79:
     MiReleasePageFileInfo(v53, v12, 0);
   }
   v43 = -1744830460;
-  if ( v3 == (PEX_SPIN_LOCK)0xFFFFF6FB7DBEDF68LL )
+  if ( v3 == (LONG *)0xFFFFF6FB7DBEDF68LL )
   {
     v43 = -2147483644;
   }
   ValidPte = MiMakeValidPte((unsigned __int64)v3, Page, v43);
-  if ( v3 == (PEX_SPIN_LOCK)0xFFFFF6FB7DBEDF68LL )
+  if ( v3 == (LONG *)0xFFFFF6FB7DBEDF68LL )
   {
     v9 = 493;
     *(_QWORD *)(a1 + 808) = ValidPte;

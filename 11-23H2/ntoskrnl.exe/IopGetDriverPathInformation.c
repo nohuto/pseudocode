@@ -30,7 +30,7 @@ __int64 __fastcall IopGetDriverPathInformation(__int64 a1, __int64 a2, int a3)
   v11 = a2 + 8;
   v9[0] = *(_WORD *)(a2 + 4);
   v9[1] = v9[0];
-  result = ObReferenceObjectByName((unsigned __int64)v9, 64LL, 0LL, 0, (__int64)IoDriverObjectType, 0, 0LL, &Object);
+  result = ObReferenceObjectByName((unsigned __int64)v9, 64LL, 0LL, 0, IoDriverObjectType, 0, 0LL, &Object);
   if ( (int)result >= 0 )
   {
     KeAcquireQueuedSpinLock(0xAuLL);

@@ -14,7 +14,7 @@
  *     SepLogTokenSidManagement
  */
 
-__int64 __fastcall SepSetTokenUserAndGroups(__int64 a1, __int64 a2, unsigned int a3, __int64 a4, int a5)
+__int64 __fastcall SepSetTokenUserAndGroups(__int64 a1, PSID_AND_ATTRIBUTES a2, unsigned int a3, __int64 a4, int a5)
 {
   int v5; // eax
   unsigned int v6; // ebx
@@ -22,7 +22,7 @@ __int64 __fastcall SepSetTokenUserAndGroups(__int64 a1, __int64 a2, unsigned int
   __int64 result; // rax
   int v13; // r14d
   struct _KTHREAD *CurrentThread; // rcx
-  __int64 v15; // rsi
+  _EX_RUNDOWN_REF *v15; // rsi
   PVOID v16; // rbx
   char v17; // al
   __int64 v18; // r8
@@ -32,7 +32,7 @@ __int64 __fastcall SepSetTokenUserAndGroups(__int64 a1, __int64 a2, unsigned int
   unsigned int v22; // edx
   __int64 v23; // rcx
   __int64 v24; // r8
-  int v25; // eax
+  ULONG Attributes; // eax
   __int64 v26; // [rsp+30h] [rbp-38h] BYREF
   PVOID P; // [rsp+70h] [rbp+8h] BYREF
 
@@ -51,7 +51,7 @@ __int64 __fastcall SepSetTokenUserAndGroups(__int64 a1, __int64 a2, unsigned int
     }
     *(_QWORD *)(a1 + 1120) = v26;
   }
-  v13 = SepCreateSidValuesBlock(&P, (PSID *)a2, a3, a4, a5, v6);
+  v13 = SepCreateSidValuesBlock(&P, &a2->Sid, a3, a4, a5, v6);
   if ( v13 >= 0 )
   {
     if ( *(_QWORD *)(*(_QWORD *)(a1 + 216) + 120LL) )
@@ -70,12 +70,12 @@ __int64 __fastcall SepSetTokenUserAndGroups(__int64 a1, __int64 a2, unsigned int
       v11 = 1;
       *(_QWORD *)(*(_QWORD *)(a1 + 216) + 120LL) = P;
     }
-    v15 = *(_QWORD *)(a1 + 216);
-    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v15 + 104), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    v15 = *(_EX_RUNDOWN_REF **)(a1 + 216);
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&v15[13], 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v15 + 104));
+      ExfTryToWakePushLock(v15 + 13);
     }
-    KeAbPostRelease(v15 + 104);
+    KeAbPostRelease((ULONG_PTR)&v15[13]);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
     if ( !v11 )
     {
@@ -127,14 +127,14 @@ LABEL_22:
         }
         if ( v22 )
         {
-          v25 = *(_DWORD *)(a4 + 16LL * (v22 - 1) + 8);
+          Attributes = *(_DWORD *)(a4 + 16LL * (v22 - 1) + 8);
         }
         else
         {
-          v25 = *(_DWORD *)(a2 + 8);
+          Attributes = a2->Attributes;
         }
         ++v22;
-        *(_DWORD *)(*(_QWORD *)(a1 + 152) + 8 * v24 + 8) = v25;
+        *(_DWORD *)(*(_QWORD *)(a1 + 152) + 8 * v24 + 8) = Attributes;
       }
       while ( v22 < *(_DWORD *)(a1 + 124) );
     }

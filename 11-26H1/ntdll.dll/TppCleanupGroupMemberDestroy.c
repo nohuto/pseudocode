@@ -28,48 +28,48 @@
  *     TppPoolpFree
  */
 
-void __fastcall TppCleanupGroupMemberDestroy(_QWORD *a1)
+void __fastcall TppCleanupGroupMemberDestroy(_TP_IO *a1)
 {
-  void *v2; // r8
-  _ACTIVATION_CONTEXT *v3; // rcx
-  __int64 v4; // rdx
-  volatile signed __int64 *v5; // rdx
+  _TP_CLEANUP_GROUP *CleanupGroup; // r8
+  _ACTIVATION_CONTEXT *ActivationContext; // rcx
+  _TP_POOL *Pool; // rdx
+  volatile signed __int64 *p_Lock; // rdx
   volatile signed __int64 **v6; // r8
   _QWORD *SchedulerSharedDataSlot; // r10
   __int64 i; // rcx
-  _QWORD *v9; // rax
-  __int64 v10; // rcx
-  _QWORD *v11; // rdx
+  _LIST_ENTRY *p_PoolObjectLinks; // rax
+  _LIST_ENTRY *Flink; // rcx
+  _LIST_ENTRY *Blink; // rdx
   char *v12; // rcx
-  void (__fastcall *v13)(_QWORD, _QWORD); // rdi
-  __int64 v14; // r11
-  _QWORD *v15; // rax
-  __int64 v16; // rdx
-  _QWORD *v17; // r8
+  void (__fastcall *FinalizationCallback)(_TP_CALLBACK_INSTANCE *, void *); // rdi
+  void *v14; // r11
+  _LIST_ENTRY *v15; // rax
+  _LIST_ENTRY *v16; // rdx
+  _LIST_ENTRY *v17; // r8
   _BYTE v18[88]; // [rsp+30h] [rbp-118h] BYREF
-  void (__fastcall *v19)(_QWORD, _QWORD); // [rsp+88h] [rbp-C0h]
-  __int64 v20; // [rsp+90h] [rbp-B8h]
+  void (__fastcall *v19)(_TP_CALLBACK_INSTANCE *, void *); // [rsp+88h] [rbp-C0h]
+  void *Context; // [rsp+90h] [rbp-B8h]
   _BYTE v21[152]; // [rsp+98h] [rbp-B0h] BYREF
 
   memset_thunk_772440563353939046(v18, 0, 0x100uLL);
-  if ( a1[2] )
+  if ( a1->CleanupGroupMember.CleanupGroup )
   {
     TppCleanupGroupRemoveMember(a1);
-    v2 = (void *)a1[2];
-    if ( _InterlockedExchangeAdd((volatile signed __int32 *)v2, 0xFFFFFFFF) == 1 )
+    CleanupGroup = a1->CleanupGroupMember.CleanupGroup;
+    if ( _InterlockedExchangeAdd(&CleanupGroup->Refcount.Refcount, 0xFFFFFFFF) == 1 )
     {
-      RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, TppHeapTag, v2);
+      RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, TppHeapTag, CleanupGroup);
     }
   }
-  v3 = (_ACTIVATION_CONTEXT *)a1[12];
-  if ( v3 != (_ACTIVATION_CONTEXT *)-1LL )
+  ActivationContext = a1->CleanupGroupMember.ActivationContext;
+  if ( ActivationContext != (_ACTIVATION_CONTEXT *)-1LL )
   {
-    RtlReleaseActivationContext(v3);
+    RtlReleaseActivationContext(ActivationContext);
   }
-  v4 = a1[18];
-  if ( v4 )
+  Pool = a1->CleanupGroupMember.Pool;
+  if ( Pool )
   {
-    v5 = (volatile signed __int64 *)(v4 + 72);
+    p_Lock = (volatile signed __int64 *)&Pool->Lock;
     v6 = 0LL;
     SchedulerSharedDataSlot = NtCurrentTeb()->SchedulerSharedDataSlot;
     if ( SchedulerSharedDataSlot )
@@ -85,24 +85,25 @@ void __fastcall TppCleanupGroupMemberDestroy(_QWORD *a1)
     }
     if ( v6 )
     {
-      *v6 = v5;
+      *v6 = p_Lock;
     }
-    if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
+    if ( _interlockedbittestandset64((volatile signed __int32 *)p_Lock, 0LL) )
     {
-      RtlpAcquireSRWLockExclusiveContended(v5, (__int64)v5);
+      RtlpAcquireSRWLockExclusiveContended(p_Lock, (__int64)p_Lock);
     }
-    v9 = a1 + 19;
-    v10 = a1[19];
-    if ( *(_QWORD **)(v10 + 8) != a1 + 19 || (v11 = (_QWORD *)a1[20], (_QWORD *)*v11 != v9) )
+    p_PoolObjectLinks = &a1->CleanupGroupMember.PoolObjectLinks;
+    Flink = a1->CleanupGroupMember.PoolObjectLinks.Flink;
+    if ( Flink->Blink != &a1->CleanupGroupMember.PoolObjectLinks
+      || (Blink = a1->CleanupGroupMember.PoolObjectLinks.Blink, Blink->Flink != p_PoolObjectLinks) )
     {
       __fastfail(3u);
     }
-    *v11 = v10;
-    *(_QWORD *)(v10 + 8) = v11;
-    a1[20] = v9;
-    *v9 = v9;
-    RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1[18] + 72LL));
-    v12 = (char *)a1[18];
+    Blink->Flink = Flink;
+    Flink->Blink = Blink;
+    a1->CleanupGroupMember.PoolObjectLinks.Blink = p_PoolObjectLinks;
+    p_PoolObjectLinks->Flink = p_PoolObjectLinks;
+    RtlReleaseSRWLockExclusive(&a1->CleanupGroupMember.Pool->Lock);
+    v12 = (char *)a1->CleanupGroupMember.Pool;
     if ( v12 == (char *)TppPoolpGlobalPool )
     {
       TppPoolpDereferenceGlobalPool((const void **)&TppPoolpGlobalPool, &TppPoolpGlobalPoolLock);
@@ -119,27 +120,28 @@ void __fastcall TppCleanupGroupMemberDestroy(_QWORD *a1)
   else
   {
     RtlAcquireSRWLockExclusive(&TppCleanupGroupMemberpNoPoolListLock);
-    v15 = a1 + 19;
-    v16 = a1[19];
-    if ( *(_QWORD **)(v16 + 8) != a1 + 19 || (v17 = (_QWORD *)a1[20], (_QWORD *)*v17 != v15) )
+    v15 = &a1->CleanupGroupMember.PoolObjectLinks;
+    v16 = a1->CleanupGroupMember.PoolObjectLinks.Flink;
+    if ( v16->Blink != &a1->CleanupGroupMember.PoolObjectLinks
+      || (v17 = a1->CleanupGroupMember.PoolObjectLinks.Blink, v17->Flink != v15) )
     {
       __fastfail(3u);
     }
-    *v17 = v16;
-    *(_QWORD *)(v16 + 8) = v17;
-    a1[20] = v15;
-    *v15 = v15;
+    v17->Flink = v16;
+    v16->Blink = v17;
+    a1->CleanupGroupMember.PoolObjectLinks.Blink = v15;
+    v15->Flink = v15;
     RtlReleaseSRWLockExclusive(&TppCleanupGroupMemberpNoPoolListLock);
   }
-  v13 = (void (__fastcall *)(_QWORD, _QWORD))a1[4];
-  if ( v13 )
+  FinalizationCallback = a1->CleanupGroupMember.FinalizationCallback;
+  if ( FinalizationCallback )
   {
     memset_thunk_772440563353939046(v18, 0, 0x58uLL);
     memset_thunk_772440563353939046(v21, 0, 0x98uLL);
-    v19 = v13;
-    v20 = a1[11];
+    v19 = FinalizationCallback;
+    Context = a1->CleanupGroupMember.Context;
     TppCallbackCheckThreadBeforeCallback((__int64)v18);
-    v13(v18, v14);
+    FinalizationCallback((_TP_CALLBACK_INSTANCE *)v18, v14);
     TppCallbackEpilog((__int64)v18);
   }
 }

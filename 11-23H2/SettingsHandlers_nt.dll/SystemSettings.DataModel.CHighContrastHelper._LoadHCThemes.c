@@ -26,12 +26,12 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::_LoadHCThemes
 {
   int Instance; // r14d
   struct ITheme **v4; // r15
-  unsigned int i; // r12d
+  int i; // r12d
   struct ITheme *v6; // rdi
   int (__fastcall *v7)(struct ITheme *, _QWORD, struct ITheme **); // rbx
   void *v8; // rdx
   struct SystemSettings::DataModel::SHCTheme *ThemeItemById; // rdi
-  PVOID **v10; // rdi
+  RTL_SRWLOCK **v10; // rdi
   char v12[8]; // [rsp+48h] [rbp-C0h] BYREF
   RTL_SRWLOCK *v13; // [rsp+50h] [rbp-B8h] BYREF
   struct ITheme *v14; // [rsp+58h] [rbp-B0h] BYREF
@@ -48,7 +48,7 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::_LoadHCThemes
     if ( this[37].Ptr )
     {
       v14 = 0LL;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v14);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)&v14);
       v14 = *v4;
       *v4 = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
@@ -77,7 +77,7 @@ LABEL_6:
           Instance = (*(__int64 (__fastcall **)(struct ITheme *, int *))(*(_QWORD *)*v4 + 64LL))(*v4, v17);
           for ( i = 0; Instance >= 0; ++i )
           {
-            if ( (int)i >= v17[0] )
+            if ( i >= v17[0] )
             {
               break;
             }
@@ -86,7 +86,7 @@ LABEL_6:
             v6 = *v4;
             v7 = *(int (__fastcall **)(struct ITheme *, _QWORD, struct ITheme **))(*(_QWORD *)*v4 + 72LL);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
-            if ( v7(v6, i, &v14) >= 0
+            if ( v7(v6, (unsigned int)i, &v14) >= 0
               && (*(int (__fastcall **)(struct ITheme *, DWORD *))(*(_QWORD *)v14 + 456LL))(v14, &pcbData) >= 0
               && (int)pcbData > 0 )
             {
@@ -133,11 +133,11 @@ LABEL_6:
           {
             Instance = SystemSettings::DataModel::CHighContrastHelper::_AddHCTheme(this, 0LL, 0);
           }
-          v10 = (PVOID **)&this[29];
+          v10 = (RTL_SRWLOCK **)&this[29];
           if ( !this[26].Ptr )
           {
             Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v13, this + 38);
-            this[26].Ptr = (*v10)[2];
+            this[26].Ptr = (*v10)[2].Ptr;
             Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v13);
             Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v13);
           }
@@ -148,7 +148,7 @@ LABEL_6:
           if ( !HIBYTE(word_180383FFC) )
           {
             Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v13, this + 38);
-            this[26].Ptr = **v10;
+            this[26].Ptr = (*v10)->Ptr;
             Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v13);
             Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v13);
           }

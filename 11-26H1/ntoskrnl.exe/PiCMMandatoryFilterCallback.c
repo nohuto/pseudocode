@@ -15,7 +15,7 @@
 
 BOOLEAN __fastcall PiCMMandatoryFilterCallback(__int64 a1, __int64 a2, int a3, struct _SECURITY_SUBJECT_CONTEXT *a4)
 {
-  char v4; // di
+  BOOLEAN v4; // di
   PACCESS_TOKEN ClientToken; // rbx
   struct _KTHREAD *CurrentThread; // rax
   unsigned int v10; // ebp

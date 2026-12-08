@@ -28,7 +28,7 @@ void __fastcall PciConnectDevice(__int64 a1)
   __int64 v13; // rbx
   ULONG64 v14; // rax
   __int64 v15; // rbx
-  unsigned int v16; // edx
+  __int64 v16; // rdx
   __int64 v17; // rdi
   ULONG64 v18; // rax
   unsigned __int8 *v19; // rdx
@@ -44,7 +44,7 @@ void __fastcall PciConnectDevice(__int64 a1)
   __int64 v29; // rbx
   ULONG64 v30; // rax
   __int64 v31; // rbx
-  unsigned int v32; // edx
+  __int64 v32; // rdx
   __int64 v33; // rdi
   ULONG64 v34; // rax
   char v35; // al
@@ -124,7 +124,7 @@ void __fastcall PciConnectDevice(__int64 a1)
       v15 = *(_QWORD *)(v8 + 56);
       v16 = v10 % PciCfgAccessLogSize;
       *(_DWORD *)(v8 + 36) = v10 + 1;
-      v17 = 48LL * v16;
+      v17 = 48LL * (unsigned int)v16;
       *(_DWORD *)(v17 + v15) = 2;
       *(_DWORD *)(v17 + v15 + 10) = 131076;
       *(_QWORD *)(v17 + v15 + 40) = retaddr;
@@ -195,7 +195,7 @@ void __fastcall PciConnectDevice(__int64 a1)
       v31 = *(_QWORD *)(v24 + 56);
       v32 = v26 % PciCfgAccessLogSize;
       *(_DWORD *)(v24 + 36) = v26 + 1;
-      v33 = 48LL * v32;
+      v33 = 48LL * (unsigned int)v32;
       *(_DWORD *)(v33 + v31) = 2;
       *(_DWORD *)(v33 + v31 + 10) = 131078;
       *(_QWORD *)(v33 + v31 + 40) = retaddr;

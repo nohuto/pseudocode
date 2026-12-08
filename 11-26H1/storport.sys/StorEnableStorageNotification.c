@@ -23,7 +23,7 @@ __int64 __fastcall StorEnableStorageNotification(PDEVICE_OBJECT DeviceObject, __
   __int128 v12; // xmm1
 
   v3 = 0;
-  EventNotificationContext = StorGetEventNotificationContext((__int64)DeviceObject);
+  EventNotificationContext = StorGetEventNotificationContext(DeviceObject);
   if ( !EventNotificationContext )
   {
     result = StorInitializeEventNotificationResources(DeviceObject);
@@ -32,7 +32,7 @@ __int64 __fastcall StorEnableStorageNotification(PDEVICE_OBJECT DeviceObject, __
     {
       return result;
     }
-    EventNotificationContext = StorGetEventNotificationContext((__int64)DeviceObject);
+    EventNotificationContext = StorGetEventNotificationContext(DeviceObject);
     if ( !EventNotificationContext )
     {
       return 3221225860LL;
@@ -66,12 +66,12 @@ __int64 __fastcall StorEnableStorageNotification(PDEVICE_OBJECT DeviceObject, __
       v8[19] = (KSPIN_LOCK)(v8 + 19);
       IoCsqInitialize(
         (PIO_CSQ)(v8 + 10),
-        StorNotificationCsqInsertIrp,
-        StorNotificationCsqRemoveIrp,
-        StorNotificationCsqPeekNextIrp,
-        StorNotificationCsqAcquireLock,
-        StorNotificationCsqReleaseLock,
-        StorNotificationCsqCompleteCanceledIrp);
+        (PIO_CSQ_INSERT_IRP)StorNotificationCsqInsertIrp,
+        (PIO_CSQ_REMOVE_IRP)StorNotificationCsqRemoveIrp,
+        (PIO_CSQ_PEEK_NEXT_IRP)StorNotificationCsqPeekNextIrp,
+        (PIO_CSQ_ACQUIRE_LOCK)StorNotificationCsqAcquireLock,
+        (PIO_CSQ_RELEASE_LOCK)StorNotificationCsqReleaseLock,
+        (PIO_CSQ_COMPLETE_CANCELED_IRP)StorNotificationCsqCompleteCanceledIrp);
       v10 = *(KSPIN_LOCK ***)(EventNotificationContext + 16);
       if ( *v10 != (KSPIN_LOCK *)(EventNotificationContext + 8) )
       {

@@ -230,5 +230,5 @@
 void __fastcall Microsoft::WRL::ComPtr<Windows::System::ILauncherOptions2>::~ComPtr<Windows::System::ILauncherOptions2>(
         __int64 *a1)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a1);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a1);
 }

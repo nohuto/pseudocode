@@ -7,20 +7,20 @@
  *     ndisTracePeriodicRcvOnOff
  */
 
-NTSTATUS __fastcall ndisReceiveQueueingOn(__int64 a1)
+NTSTATUS __fastcall ndisReceiveQueueingOn(struct _NDIS_MINIPORT_BLOCK *a1)
 {
   NTSTATUS result; // eax
 
-  *(_BYTE *)(a1 + 2665) = 0;
-  *(_QWORD *)(a1 + 2136) = ndisMIndicateReceiveNblsWithThrottling;
-  *(_QWORD *)(a1 + 3160) = qword_1401204D8;
+  a1->NormalTopReceive = 0;
+  a1->TopIndicateNetBufferListsHandler = (void (__fastcall *)(void *, _NET_BUFFER_LIST *, unsigned int, unsigned int, unsigned int))ndisMIndicateReceiveNblsWithThrottling;
+  a1->PeriodicReceiveQueue.NextMiniportBlock = (_NDIS_MINIPORT_BLOCK *)qword_1401204D8;
   ++dword_1401204E0;
-  qword_1401204D8 = (void *)a1;
-  result = (*(_BYTE *)(a1 + 3220) == 1) + 1;
-  *(_DWORD *)(a1 + 3168) = result;
+  qword_1401204D8 = a1;
+  result = (a1->PeriodicReceiveQueue.Paused == 1) + 1;
+  a1->PeriodicReceiveQueue.State = result;
   if ( BYTE2(dword_1401220D8) )
   {
-    return ndisTracePeriodicRcvOnOff(a1, 1, dword_1401204C4, DueTime.QuadPart);
+    return ndisTracePeriodicRcvOnOff((__int64)a1, 1, dword_1401204C4, DueTime.QuadPart);
   }
   return result;
 }

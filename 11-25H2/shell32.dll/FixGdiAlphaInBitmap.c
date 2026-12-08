@@ -11,7 +11,7 @@
 
 __int64 __fastcall FixGdiAlphaInBitmap(HANDLE h)
 {
-  _BYTE *v3; // rbx
+  struct tagRGBQUAD *v3; // rbx
   __int64 v4; // rdi
   __int128 pv; // [rsp+20h] [rbp-38h] BYREF
   __int128 v6; // [rsp+30h] [rbp-28h]
@@ -24,16 +24,15 @@ __int64 __fastcall FixGdiAlphaInBitmap(HANDLE h)
   {
     if ( WORD1(v6) == 32 )
     {
-      v3 = (_BYTE *)*((_QWORD *)&v6 + 1);
+      v3 = (struct tagRGBQUAD *)*((_QWORD *)&v6 + 1);
       if ( *((_QWORD *)&v6 + 1) )
       {
         if ( SDWORD1(pv) > 0 && SDWORD2(pv) > 0 )
         {
           v4 = *((_QWORD *)&v6 + 1) + 4 * SDWORD1(pv) * (__int64)SDWORD2(pv);
-          while ( v3 != (_BYTE *)v4 )
+          while ( v3 != (struct tagRGBQUAD *)v4 )
           {
-            FixGdiPixelAlpha(v3);
-            v3 += 4;
+            FixGdiPixelAlpha(v3++);
           }
         }
       }

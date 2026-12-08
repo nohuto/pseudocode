@@ -21,7 +21,7 @@ BOOLEAN __stdcall CcCopyWriteWontFlush(PFILE_OBJECT FileObject, PLARGE_INTEGER F
          && (struct _KTHREAD *)v5 == KeGetCurrentThread()
          && *(_DWORD *)(v5 + 1504)
          || BaseIoPriorityThread > 0)
-        && !(unsigned __int8)CcForceWriteThrough((__int64)FileObject, v6, 0LL, 0)
-        || CcIsFileObjectDirectMapped((__int64)FileObject);
+        && !(unsigned __int8)CcForceWriteThrough(FileObject, v6, 0LL, 0)
+        || CcIsFileObjectDirectMapped(FileObject);
   return result;
 }

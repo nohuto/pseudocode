@@ -42,7 +42,7 @@ __int64 __fastcall VirtualDesktopCollection::Initialize(
   struct _GUID *v18; // [rsp+20h] [rbp-C8h]
   struct IVirtualDesktop *v19; // [rsp+30h] [rbp-B8h] BYREF
   RTL_SRWLOCK *v20; // [rsp+38h] [rbp-B0h] BYREF
-  __int64 v21[2]; // [rsp+40h] [rbp-A8h] BYREF
+  struct tagRECT v21; // [rsp+40h] [rbp-A8h] BYREF
   unsigned int v22; // [rsp+50h] [rbp-98h] BYREF
   __int64 v23[2]; // [rsp+58h] [rbp-90h] BYREF
   int v24; // [rsp+68h] [rbp-80h] BYREF
@@ -53,18 +53,18 @@ __int64 __fastcall VirtualDesktopCollection::Initialize(
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+0h]
   unsigned int v30; // [rsp+F0h] [rbp+8h]
   void *v31; // [rsp+100h] [rbp+18h] BYREF
-  __int64 v32; // [rsp+108h] [rbp+20h] BYREF
+  struct IObjectArray *v32; // [rsp+108h] [rbp+20h] BYREF
 
   wil::AcquireSRWLockExclusive(&v20, (RTL_SRWLOCK *)this + 38);
   v6 = *(_OWORD *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                    v21,
+                    &v21,
                     (__int64)this - 24,
                     (__int64)&v20);
   *(_OWORD *)v26 = v6;
   v27 = 1;
   wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
     (__int64 *)this + 11,
-    (__int64)a2);
+    (struct IUnknown *)a2);
   v8 = *((_QWORD *)this + 12);
   *((_QWORD *)this + 12) = a3;
   if ( a3 )
@@ -95,7 +95,9 @@ LABEL_16:
   }
   v12 = *(_QWORD *)a2;
   v32 = 0LL;
-  v13 = (*(__int64 (__fastcall **)(struct IVirtualDesktopManagerInternal *, __int64 *))(v12 + 56))(a2, &v32);
+  v13 = (*(__int64 (__fastcall **)(struct IVirtualDesktopManagerInternal *, struct IObjectArray **))(v12 + 56))(
+          a2,
+          &v32);
   v10 = v13;
   if ( v13 < 0 )
   {
@@ -105,26 +107,24 @@ LABEL_16:
       (__int64)"pcshell\\twinui\\virtualdesktopdatasource\\lib\\virtualdesktopcollection.cpp",
       (const char *)(unsigned int)v13);
 LABEL_15:
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v32);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v32);
     goto LABEL_16;
   }
   details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-    (__int64)v21,
+    &v21,
     v32);
   details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::begin(
-    (__int64)v21,
+    (__int64)&v21,
     (__int64)&v22);
-  details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(
-    (__int64)v21,
-    (__int64)&v24);
+  details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(&v21, (__int64)&v24);
   while ( 1 )
   {
     if ( v22 == v24 && v23[1] == v25[1] )
     {
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v23);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v21);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v32);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21.left);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v32);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v20);
       return 0LL;
     }
@@ -146,7 +146,7 @@ LABEL_15:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v23);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v21);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21.left);
       goto LABEL_15;
     }
     try
@@ -171,8 +171,8 @@ LABEL_15:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v25);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v23);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v21);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v32);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21.left);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v32);
       VirtualDesktopCollection::UninitializeInternal(v26[0], v17);
       Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v20);
       return v30;

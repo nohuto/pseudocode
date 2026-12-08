@@ -94,12 +94,12 @@ __int64 __fastcall RtlpFreeNTHeapInternal(__int64 a1, unsigned __int64 a2, int a
   _OWORD v71[2]; // [rsp+38h] [rbp-80h] BYREF
   __int128 v72; // [rsp+58h] [rbp-60h]
   ULONG OldProtection; // [rsp+C0h] [rbp+8h] BYREF
-  char *v74; // [rsp+C8h] [rbp+10h]
+  unsigned __int64 v74; // [rsp+C8h] [rbp+10h]
   int v75; // [rsp+D0h] [rbp+18h]
   ULONG_PTR RegionSize; // [rsp+D8h] [rbp+20h] BYREF
 
   v75 = a3;
-  v74 = (char *)a2;
+  v74 = a2;
   v3 = a3;
   v4 = (char *)a2;
   v6 = 0LL;
@@ -497,7 +497,7 @@ LABEL_73:
                 RtlpInterlockedPushEntrySList(v53, v12 + 6);
               }
 LABEL_15:
-              v4 = v74;
+              v4 = (char *)v74;
               v9 = 1;
               v3 = v75;
               goto LABEL_16;

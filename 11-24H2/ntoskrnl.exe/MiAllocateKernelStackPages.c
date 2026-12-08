@@ -55,7 +55,7 @@ __int64 __fastcall MiAllocateKernelStackPages(__int64 a1)
   __int64 DemandZeroPte; // rdi
   unsigned int v17; // r13d
   unsigned __int64 v18; // r14
-  char *v19; // rcx
+  _KPROCESS *v19; // rcx
   __int64 v20; // rsi
   unsigned __int64 v21; // rbx
   ULONG_PTR v22; // rcx
@@ -201,7 +201,7 @@ LABEL_11:
   v50 = 0LL;
   v17 = 0;
   v18 = 0LL;
-  v19 = MiVaToFlushVm(v4);
+  v19 = (_KPROCESS *)MiVaToFlushVm(v4);
   v52 = (__int64)v19;
   if ( v47 == 2 )
   {
@@ -210,7 +210,7 @@ LABEL_11:
   }
   else
   {
-    v48 = MiLockWorkingSetShared((__int64)v19);
+    v48 = MiLockWorkingSetShared(v19);
   }
   v20 = v52;
   do

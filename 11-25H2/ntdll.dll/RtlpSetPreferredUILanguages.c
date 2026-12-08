@@ -37,15 +37,15 @@
 __int64 __fastcall RtlpSetPreferredUILanguages(int a1, WCHAR *a2, _DWORD *a3)
 {
   WCHAR *v3; // r13
-  unsigned int v4; // edi
+  __int16 v4; // di
   unsigned int v5; // r14d
   unsigned int v6; // r12d
   int v7; // r15d
   int InstallUILanguage; // ebx
   int v9; // eax
-  int v10; // edx
-  int v11; // ecx
-  int v12; // esi
+  __int16 v10; // dx
+  __int16 v11; // cx
+  __int16 v12; // si
   int v13; // eax
   __int64 Buffer; // rdx
   __int64 v15; // rdx
@@ -284,7 +284,7 @@ LABEL_91:
         goto LABEL_86;
       }
       v3 = (WCHAR *)CultureNames;
-      v4 = v12 & 0xFFFFFFF3 | 8;
+      v4 = v12 & 0xFFF3 | 8;
     }
     InstallUILanguage = RtlpGetMultiStringLength(v3, &v56, 0LL);
     if ( InstallUILanguage < 0 )
@@ -548,7 +548,7 @@ LABEL_83:
               if ( (v4 & 0x8800) == 0x8800 )
               {
                 DestinationString = *(_UNICODE_STRING *)Data;
-                v46 = RtlpSetMachineUILanguagesImmediate((__int64)&DestinationString);
+                v46 = RtlpSetMachineUILanguagesImmediate(&DestinationString);
                 v47 = v21;
                 InstallUILanguage = v46;
                 v51 = v21;

@@ -10,7 +10,7 @@
 // Hidden C++ exception states: #wind=7
 int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierZoomIncrementItems__()
 {
-  std::wstring::wstring((__int64)&unk_1803849A0, L"SystemSettings_Accessibility_Magnifier_ZoomIncrement5");
+  std::wstring::wstring((__int64)byte_1803849A0, L"SystemSettings_Accessibility_Magnifier_ZoomIncrement5");
   dword_1803849C0 = 5;
   byte_1803849C4 = 0;
   std::wstring::wstring((__int64)&unk_1803849C8, L"SystemSettings_Accessibility_Magnifier_ZoomIncrement10");
@@ -34,5 +34,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_magnifierZoomIncremen
   std::wstring::wstring((__int64)&unk_180384AB8, L"SystemSettings_Accessibility_Magnifier_ZoomIncrement400");
   dword_180384AD8 = 400;
   byte_180384ADC = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierZoomIncrementItems__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_magnifierZoomIncrementItems__);
 }

@@ -113,7 +113,7 @@ LABEL_12:
                                         8,
                                         1,
                                         (const WCHAR *)pv,
-                                        v12,
+                                        (IUnknown *)v12,
                                         0LL,
                                         (ITEMIDLIST **)&v11);
         if ( ScopeFromLibraryDescription >= 0 )

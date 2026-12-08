@@ -43,7 +43,11 @@ void __fastcall CSwitchItemGrid::ItemRemoved(
   v5 = (char *)this - 216;
   v19 = (struct IObservableItem *)*((_QWORD *)this + 80);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v19);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v17, (__int64 *)&v19, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v17,
+    (__int64 *)&v19,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
   v21 = 0LL;
   v20 = 0LL;

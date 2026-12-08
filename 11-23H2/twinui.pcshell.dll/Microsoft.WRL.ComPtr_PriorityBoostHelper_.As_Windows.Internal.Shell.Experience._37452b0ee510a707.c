@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::ComPtr<PriorityBoostHelper>::As<Windows::Inte
   __int64 v3; // rdi
   _DWORD *v4; // rcx
   _DWORD *v5; // rcx
-  _DWORD *v6; // r9
+  GUID *v6; // r9
   _DWORD *v7; // rdx
   int CanCastTo; // edi
 

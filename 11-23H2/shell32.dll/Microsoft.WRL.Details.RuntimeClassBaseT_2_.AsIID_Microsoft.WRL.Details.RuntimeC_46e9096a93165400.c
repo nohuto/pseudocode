@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   _QWORD *v7; // r8
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v5 = a1;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
@@ -37,7 +37,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
                     a2);
       if ( CanCastTo < 0 )
       {
-        if ( InlineIsEqualGUID(a2, &GUID_3409e930_5a39_11d1_83fa_00a0c90dc849) )
+        if ( InlineIsEqualGUID((GUID *)a2, &GUID_3409e930_5a39_11d1_83fa_00a0c90dc849) )
         {
           *v7 = a1 + 16;
           CanCastTo = 0;

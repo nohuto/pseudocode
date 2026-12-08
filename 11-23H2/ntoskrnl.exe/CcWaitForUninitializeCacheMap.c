@@ -115,7 +115,7 @@ void __fastcall CcWaitForUninitializeCacheMap(__int64 a1)
                 *(_QWORD *)(v5 + 504) = 0LL;
                 v41 = 1;
               }
-              KxReleaseQueuedSpinLock((signed __int64)&v39);
+              KxReleaseQueuedSpinLock(&v39);
             }
           }
           else
@@ -128,9 +128,9 @@ void __fastcall CcWaitForUninitializeCacheMap(__int64 a1)
     }
     if ( v4 )
     {
-      KxReleaseQueuedSpinLock((signed __int64)&v36);
+      KxReleaseQueuedSpinLock(&v36);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -147,7 +147,7 @@ void __fastcall CcWaitForUninitializeCacheMap(__int64 a1)
         SchedulerAssist[5] &= v15;
         if ( v16 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -190,7 +190,7 @@ void __fastcall CcWaitForUninitializeCacheMap(__int64 a1)
           }
 LABEL_38:
           *(_DWORD *)(v17 + 152) &= ~0x10000u;
-          KxReleaseQueuedSpinLock((signed __int64)&v36);
+          KxReleaseQueuedSpinLock(&v36);
           v20 = v36.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -204,7 +204,7 @@ LABEL_38:
               v23[5] &= v24;
               if ( v16 )
               {
-                KiRemoveSystemWorkPriorityKick(v22);
+                KiRemoveSystemWorkPriorityKick((__int64)v22);
               }
             }
           }
@@ -212,7 +212,7 @@ LABEL_38:
         }
         else
         {
-          KxReleaseQueuedSpinLock((signed __int64)&v36);
+          KxReleaseQueuedSpinLock(&v36);
           v25 = v36.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -226,7 +226,7 @@ LABEL_38:
               v28[5] &= v29;
               if ( v16 )
               {
-                KiRemoveSystemWorkPriorityKick(v27);
+                KiRemoveSystemWorkPriorityKick((__int64)v27);
               }
             }
           }

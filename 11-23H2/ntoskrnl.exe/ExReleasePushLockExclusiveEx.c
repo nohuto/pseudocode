@@ -19,7 +19,7 @@ void ExReleasePushLockExclusiveEx(PULONG_PTR PushLock, ULONG Flags)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)PushLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)PushLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)PushLock);
   }
   if ( (v2 & 2) == 0 )
   {

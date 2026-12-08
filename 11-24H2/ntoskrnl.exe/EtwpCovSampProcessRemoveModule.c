@@ -18,7 +18,7 @@ __int64 __fastcall EtwpCovSampProcessRemoveModule(__int64 a1, unsigned __int64 a
   __int64 v11; // r9
   unsigned int v12; // edx
 
-  v6 = EtwpCovSampProcessUpperBoundModule(a1, a2);
+  v6 = EtwpCovSampProcessUpperBoundModule((_KAFFINITY_EX *)a1, a2);
   if ( v6 < *(_DWORD *)(a1 + 32) )
   {
     v7 = a2 + a3;

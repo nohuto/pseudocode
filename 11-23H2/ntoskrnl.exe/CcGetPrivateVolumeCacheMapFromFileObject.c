@@ -8,12 +8,12 @@
  *     <none>
  */
 
-__int64 *__fastcall CcGetPrivateVolumeCacheMapFromFileObject(_QWORD *a1, __int64 a2)
+__int64 *__fastcall CcGetPrivateVolumeCacheMapFromFileObject(PFILE_OBJECT a1, __int64 a2)
 {
-  __int64 v2; // rax
-  __int64 v3; // rax
-  __int64 v5; // rax
-  __int64 v6; // rcx
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
+  PVOID SharedCacheMap; // rax
+  PVPB Vpb; // rax
+  PDEVICE_OBJECT v6; // rcx
   __int64 *v7; // rax
   __int64 *v8; // rcx
   __int64 *v9; // rax
@@ -22,23 +22,23 @@ __int64 *__fastcall CcGetPrivateVolumeCacheMapFromFileObject(_QWORD *a1, __int64
   {
     return 0LL;
   }
-  v2 = a1[5];
-  if ( v2 )
+  SectionObjectPointer = a1->SectionObjectPointer;
+  if ( SectionObjectPointer )
   {
-    v3 = *(_QWORD *)(v2 + 8);
-    if ( v3 )
+    SharedCacheMap = SectionObjectPointer->SharedCacheMap;
+    if ( SharedCacheMap )
     {
-      return *(__int64 **)(v3 + 600);
+      return (__int64 *)*((_QWORD *)SharedCacheMap + 75);
     }
   }
-  v5 = a1[2];
-  v6 = v5 ? *(_QWORD *)(v5 + 8) : a1[1];
+  Vpb = a1->Vpb;
+  v6 = Vpb ? Vpb->DeviceObject : a1->DeviceObject;
   v7 = (__int64 *)CcVolumeCacheMapList;
   if ( (__int64 *)CcVolumeCacheMapList == &CcVolumeCacheMapList )
   {
     return 0LL;
   }
-  while ( *(v7 - 1) != v6 )
+  while ( (PDEVICE_OBJECT)*(v7 - 1) != v6 )
   {
     v7 = (__int64 *)*v7;
     if ( v7 == &CcVolumeCacheMapList )

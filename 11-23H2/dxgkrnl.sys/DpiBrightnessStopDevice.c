@@ -21,7 +21,7 @@ __int64 __fastcall DpiBrightnessStopDevice(struct _DEVICE_OBJECT *a1)
   if ( *((_WORD *)DeviceExtension + 2340) )
   {
     KeWaitForSingleObject(DeviceExtension + 4408, Executive, 0, 0, 0LL);
-    v3 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 1);
+    v3 = DpiAcquireCoreSyncAccessSafe(a1, 1);
     if ( v3 >= 0 || !DeviceExtension[1162] )
     {
       v4 = *((_WORD *)DeviceExtension + 2341);
@@ -37,7 +37,7 @@ __int64 __fastcall DpiBrightnessStopDevice(struct _DEVICE_OBJECT *a1)
     memset(DeviceExtension + 4680, 0, 0x58uLL);
     if ( v3 >= 0 )
     {
-      DpiReleaseCoreSyncAccessSafe((__int64)a1, 1, v6);
+      DpiReleaseCoreSyncAccessSafe(a1, 1, v6);
     }
     KeReleaseMutex((PRKMUTEX)(DeviceExtension + 4408), 0);
   }

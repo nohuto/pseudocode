@@ -51,7 +51,7 @@ __int64 __fastcall CDecodeStream::Read(CDecodeStream *this, void *a2, unsigned i
                     0LL);
           if ( Error < 0 )
           {
-            SafeRelease<IViewSettings>((__int64 *)this + 1);
+            SafeRelease<IViewSettings>((IUnknown *)this + 1);
           }
           else if ( !*v9 )
           {

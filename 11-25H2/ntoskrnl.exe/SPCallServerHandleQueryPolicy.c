@@ -239,7 +239,7 @@ __int64 __fastcall SPCallServerHandleQueryPolicy(__int64 a1, void *a2, unsigned 
   v21 = v18;
   if ( !v20 )
   {
-    goto LABEL_240;
+    goto LABEL_241;
   }
   do
   {
@@ -257,7 +257,7 @@ __int64 __fastcall SPCallServerHandleQueryPolicy(__int64 a1, void *a2, unsigned 
   }
   else
   {
-LABEL_240:
+LABEL_241:
     v22 = 0LL;
   }
   if ( !v20 || 2 * v22 + 2 != v17 || 2 * (unsigned int)((2 * v22) >> 1) == -2 )
@@ -598,7 +598,7 @@ LABEL_126:
       }
       if ( v102 < 0 )
       {
-LABEL_234:
+LABEL_235:
         v103 = 1;
         NumberOfBytes[1] = 1;
 LABEL_221:
@@ -621,19 +621,19 @@ LABEL_221:
         v52 = v15;
         v51 = NumberOfBytes[0] + 48;
         v25 = v114;
-        if ( v104 >= 0 && *(_QWORD *)&NumberOfBytes[1] == 0x30000000CLL )
+        if ( v104 >= 0 && NumberOfBytes[2] == 3 && NumberOfBytes[1] == 12 )
         {
           for ( n = 0LL; (unsigned int)n < 3; n = (unsigned int)(n + 1) )
           {
             v106 = *((_DWORD *)&v120 + n);
             if ( (v106 & 0xF) == v103 )
             {
-              goto LABEL_232;
+              goto LABEL_233;
             }
           }
         }
         v106 = dword_140FD9058 & 0xFFFF0000 | 0x3211;
-LABEL_232:
+LABEL_233:
         dword_140FD9058 = v106;
         if ( v110 )
         {
@@ -651,7 +651,7 @@ LABEL_232:
     {
       goto LABEL_221;
     }
-    goto LABEL_234;
+    goto LABEL_235;
   }
 LABEL_103:
   *(_DWORD *)(a4 + 4) = v51;

@@ -25,12 +25,12 @@ void *__fastcall KiRundownMutants(ULONG_PTR BugCheckParameter1)
   unsigned int v5; // r14d
   __int64 CurrentIrql; // rax
   struct _KPRCB *CurrentPrcb; // r13
-  char v8; // di
+  unsigned __int8 v8; // di
   int v9; // eax
   __int64 v10; // rax
-  _QWORD *v11; // rax
-  _QWORD *v12; // rbp
-  _QWORD *v13; // rcx
+  LIST_ENTRY *v11; // rax
+  struct _LIST_ENTRY *Flink; // rbp
+  struct _LIST_ENTRY *Blink; // rcx
   char v14; // cl
   __int64 v15; // rcx
   _QWORD *v16; // rax
@@ -42,7 +42,7 @@ void *__fastcall KiRundownMutants(ULONG_PTR BugCheckParameter1)
   unsigned int i; // ebx
   unsigned int j; // ebx
   int v24; // [rsp+30h] [rbp-178h]
-  __int64 v25; // [rsp+38h] [rbp-170h] BYREF
+  _KSCHEDULING_GROUP_POLICY v25; // [rsp+38h] [rbp-170h] BYREF
   __int64 v26; // [rsp+40h] [rbp-168h]
   ULONG_PTR BugCheckParameter2[32]; // [rsp+50h] [rbp-158h] BYREF
 
@@ -68,12 +68,12 @@ void *__fastcall KiRundownMutants(ULONG_PTR BugCheckParameter1)
     {
       v8 = v26;
 LABEL_8:
-      LODWORD(v25) = 0;
+      v25.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 64), 0LL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v25);
+          KeYieldProcessorEx(&v25);
         }
         while ( *(_QWORD *)(BugCheckParameter1 + 64) );
       }
@@ -99,11 +99,11 @@ LABEL_20:
           *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
           *((_DWORD *)v19 - 5) = 1;
           *((_BYTE *)v19 + 24) |= 1u;
-          v11 = (_QWORD *)*(v19 - 2);
+          v11 = (LIST_ENTRY *)*(v19 - 2);
           v19[2] = 0LL;
           while ( 1 )
           {
-            if ( v11 == v19 - 2 )
+            if ( v11 == (LIST_ENTRY *)(v19 - 2) )
             {
 LABEL_14:
               if ( (v19[3] & 2) != 0 )
@@ -115,7 +115,7 @@ LABEL_14:
               v8 = v26;
               if ( v24 == 31 )
               {
-                KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 1, v26);
+                KiExitDispatcher(CurrentPrcb, 0LL, 1, 1u, v26);
                 for ( i = 0; i < v5; ++i )
                 {
                   KeAbPostRelease(BugCheckParameter2[i]);
@@ -140,22 +140,22 @@ LABEL_14:
               }
               goto LABEL_8;
             }
-            v12 = (_QWORD *)*v11;
-            if ( *(_QWORD **)(*v11 + 8LL) != v11 )
+            Flink = v11->Flink;
+            if ( v11->Flink->Blink != v11 )
             {
               goto LABEL_20;
             }
-            v13 = (_QWORD *)v11[1];
-            if ( (_QWORD *)*v13 != v11 )
+            Blink = v11->Blink;
+            if ( Blink->Flink != v11 )
             {
               goto LABEL_20;
             }
-            *v13 = v12;
-            v12[1] = v13;
-            v14 = *((_BYTE *)v11 + 16);
+            Blink->Flink = Flink;
+            Flink->Blink = Blink;
+            v14 = (char)v11[1].Flink;
             if ( v14 == 1 )
             {
-              if ( !KiTryUnwaitThread((__int64)CurrentPrcb, (__int64)v11, *((unsigned __int16 *)v11 + 9), &v25) )
+              if ( !KiTryUnwaitThread((__int64)CurrentPrcb, (__int64)v11, WORD1(v11[1].Flink), (__int64 *)&v25) )
               {
                 goto LABEL_17;
               }
@@ -166,9 +166,9 @@ LABEL_14:
               {
                 if ( v14 == 4 )
                 {
-                  *((_BYTE *)v11 + 17) = 5;
+                  BYTE1(v11[1].Flink) = 5;
                   *((_DWORD *)v19 - 5) = 0;
-                  KiInsertQueueDpc(v11[3], (__int64)(v19 - 3), (__int64)v11, 0LL, 0);
+                  KiInsertQueueDpc((ULONG_PTR)v11[1].Blink, (__int64)(v19 - 3), (__int64)v11, 0LL, 0);
                 }
                 else
                 {
@@ -176,8 +176,8 @@ LABEL_14:
                 }
                 goto LABEL_17;
               }
-              *((_BYTE *)v11 + 17) = 5;
-              KiInsertQueueInternal(v11[3], v11);
+              BYTE1(v11[1].Flink) = 5;
+              KiInsertQueueInternal((__int64)v11[1].Blink, v11);
             }
             v9 = *((_DWORD *)v19 - 5) - 1;
             *((_DWORD *)v19 - 5) = v9;
@@ -186,7 +186,7 @@ LABEL_14:
               goto LABEL_14;
             }
 LABEL_17:
-            v11 = v12;
+            v11 = Flink;
           }
         }
         *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
@@ -203,12 +203,12 @@ LABEL_48:
             {
               continue;
             }
-            LODWORD(v25) = 0;
+            v25.Value = 0;
             while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 64), 0LL) )
             {
               do
               {
-                KeYieldProcessorEx((unsigned int *)&v25);
+                KeYieldProcessorEx(&v25);
               }
               while ( *(_QWORD *)(BugCheckParameter1 + 64) );
             }
@@ -222,10 +222,10 @@ LABEL_48:
       break;
     }
     *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
-    result = (void *)KiExitDispatcher((_DWORD)CurrentPrcb, 0, 1, 1, v8);
+    KiExitDispatcher(CurrentPrcb, 0LL, 1, 1u, v8);
     for ( j = 0; j < v5; ++j )
     {
-      result = (void *)KeAbPostRelease(BugCheckParameter2[j]);
+      KeAbPostRelease(BugCheckParameter2[j]);
     }
   }
   return result;

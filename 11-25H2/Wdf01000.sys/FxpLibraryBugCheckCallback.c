@@ -14,14 +14,14 @@ void __fastcall FxpLibraryBugCheckCallback(
 {
   unsigned int v4; // edx
 
-  v4 = 56 * dword_1400C7FE8;
-  if ( *(_DWORD *)&ReasonSpecificData->Data4[4] < 56 * dword_1400C7FE8 )
+  v4 = 56 * FxLibraryGlobals.BugCheckDriverInfoIndex;
+  if ( *(_DWORD *)&ReasonSpecificData->Data4[4] < 56 * FxLibraryGlobals.BugCheckDriverInfoIndex )
   {
     v4 = 56 * (*(_DWORD *)&ReasonSpecificData->Data4[4] / 0x38u);
   }
   if ( v4 )
   {
-    *(_QWORD *)&ReasonSpecificData[2].Data1 = qword_1400C7FF0;
+    *(_QWORD *)&ReasonSpecificData[2].Data1 = FxLibraryGlobals.BugCheckDriverInfo;
     *(_DWORD *)ReasonSpecificData[2].Data4 = v4;
     ReasonSpecificData[1] = WdfDumpGuid2;
   }

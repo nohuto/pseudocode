@@ -13,7 +13,7 @@ __int64 __fastcall PropertySetMixerLevels(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
   unsigned int v6; // edi
   PKSFILTER FilterFromIrp; // rcx
   ULONG Length; // edx
-  __int64 Context; // r13
+  struct _KSDEVICE *Context; // r13
   const GUID *Type; // rbp
   unsigned int v11; // ecx
 
@@ -24,10 +24,10 @@ __int64 __fastcall PropertySetMixerLevels(PIRP Irp, __int64 a2, _LIST_ENTRY *a3)
   {
     return v6;
   }
-  Context = (__int64)FilterFromIrp->Context;
+  Context = (struct _KSDEVICE *)FilterFromIrp->Context;
   Type = FilterFromIrp->Descriptor->NodeDescriptors[7 * *(unsigned int *)(a2 + 24) + 5].Type;
   v11 = 16 * *(_DWORD *)&Type->Data4[4] * *(_DWORD *)Type->Data4;
-  if ( *(_DWORD *)(*(_QWORD *)(Context + 16) + 536LL) == 1 )
+  if ( *((_DWORD *)Context->Context + 134) == 1 )
   {
     Irp->IoStatus.Information = v11;
     if ( Length != v11 )

@@ -11,6 +11,6 @@ __int64 __fastcall Windows::Foundation::GetActivationFactory<Microsoft::WRL::Com
         __int64 a1,
         __int64 *a2)
 {
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(a2);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)a2);
   return RoGetActivationFactory(a1, (__int64)&GUID_629bdbc8_d932_4ff4_96b9_8d96c5c1e858, (__int64)a2);
 }

@@ -55,9 +55,9 @@ __int64 __fastcall MiHandleForkValidPrivatePte(__int64 a1, unsigned __int64 a2)
   __int64 v26; // rdi
   __int64 *v28; // [rsp+30h] [rbp-68h]
   __int64 v29; // [rsp+38h] [rbp-60h]
-  __int64 v30; // [rsp+40h] [rbp-58h]
+  unsigned __int64 v30; // [rsp+40h] [rbp-58h]
   unsigned __int64 v31; // [rsp+48h] [rbp-50h]
-  unsigned int v32; // [rsp+A0h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v32; // [rsp+A0h] [rbp+8h] BYREF
   ULONG_PTR v33; // [rsp+A8h] [rbp+10h]
   __int64 v34; // [rsp+B0h] [rbp+18h]
   __int64 v35; // [rsp+B8h] [rbp+20h]
@@ -101,7 +101,7 @@ __int64 __fastcall MiHandleForkValidPrivatePte(__int64 a1, unsigned __int64 a2)
   v13 = 48 * ContainingPageTable - 0x220000000000LL;
   if ( (v8 & 0xF) != 8 || (unsigned int)MiLockPageTablePage(48 * ContainingPageTable - 0x220000000000LL, 3) )
   {
-    v32 = 0;
+    v32.Value = 0;
     v34 = v29 + 1024;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 24), 0x3FuLL) )
     {
@@ -121,7 +121,7 @@ __int64 __fastcall MiHandleForkValidPrivatePte(__int64 a1, unsigned __int64 a2)
       {
         MiCaptureWriteWatchDirtyBit(v29, v35, *(struct _LIST_ENTRY **)(a1 + 264));
       }
-      v32 = 0;
+      v32.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
       {
         do
@@ -136,7 +136,7 @@ __int64 __fastcall MiHandleForkValidPrivatePte(__int64 a1, unsigned __int64 a2)
     else
     {
       v14 = 0LL;
-      v32 = 0;
+      v32.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
       {
         do
@@ -206,7 +206,7 @@ __int64 __fastcall MiHandleForkValidPrivatePte(__int64 a1, unsigned __int64 a2)
       v24 = v24 & 0xF00000000000001FuLL | 0x20;
       v25 = PrototypePteDirect | 8;
     }
-    v32 = 0;
+    v32.Value = 0;
     v7[2] = (unsigned int)v18 ^ (v24 ^ (unsigned int)v18) & 0xFFFFFFFFFFFFFFE0uLL;
     *(_QWORD *)(a1 + 320) += 32LL;
     v7[3] = 2LL;

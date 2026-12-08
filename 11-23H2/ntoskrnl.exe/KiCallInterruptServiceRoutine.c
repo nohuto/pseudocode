@@ -59,7 +59,7 @@ char __fastcall KiCallInterruptServiceRoutine(__int64 a1, char a2)
     && (v18 = KiProcessorIndexToNumberMappingTable[KeGetPcr()->Prcb.Number],
         ((v18 >> 6 == *(unsigned __int16 *)(v5 + 8)) & (unsigned int)(*(_QWORD *)v5 >> (v18 & 0x3F))) == 0) )
   {
-    FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity(*(_QWORD *)(a1 + 272));
+    FirstSetRightGroupAffinity = KeFindFirstSetRightGroupAffinity(*(_GROUP_AFFINITY **)(a1 + 272));
     KiIntRedirectQueueRequestOnProcessor(FirstSetRightGroupAffinity, *(_DWORD *)(a1 + 88));
     return 2;
   }

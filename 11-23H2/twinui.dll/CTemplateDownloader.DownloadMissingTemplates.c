@@ -39,13 +39,13 @@ __int64 __fastcall CTemplateDownloader::DownloadMissingTemplates(
   __int64 v15; // rdx
   const unsigned __int16 *v16; // r8
   size_t v17; // rbx
-  unsigned __int64 v18; // rax
+  size_t v18; // rax
   bool *v19; // rbx
   __int64 *v20; // r15
   __int64 v21; // rdx
   size_t v22; // rax
   size_t v23; // r15
-  const unsigned __int16 *const *v24; // rbx
+  const unsigned __int16 **v24; // rbx
   CTemplateDownloadTask *v25; // rbx
   void *v26; // r8
   int v27; // eax

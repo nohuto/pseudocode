@@ -62,7 +62,7 @@ __int64 __fastcall AnimatedTouchButton::_SetThemedIcon(AnimatedTouchButton *this
     LocalWidth = DUI_GetLocalWidth(Descendent);
     LocalHeight = DUI_GetLocalHeight(v10);
     v13 = LoadIconWithScaleDown(
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             (PCWSTR)*((unsigned __int16 *)this + 2 * v2 + 188),
             LocalWidth,
             LocalHeight,

@@ -24,7 +24,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_ToggleAllUpView(CImmersiveHotk
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v10);
+  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v10);
   v3 = IUnknown_QueryService(
          *v2,
          (const GUID *const)&SID_AllUpView,

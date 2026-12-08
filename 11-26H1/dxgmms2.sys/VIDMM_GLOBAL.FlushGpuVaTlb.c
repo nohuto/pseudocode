@@ -31,7 +31,7 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
   __int64 v11; // rdx
   __int64 v12; // rax
   void *v13; // rax
-  LARGE_INTEGER v14; // r15
+  unsigned __int64 v14; // r15
   struct _D3DGPU_PHYSICAL_ADDRESS v15; // xmm0
   LARGE_INTEGER *v16; // rax
   int v17; // ebx
@@ -63,7 +63,7 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
     {
       v13 = *(void **)(*(_QWORD *)(*(_QWORD *)(v11 + (*((_BYTE *)this + 41087) != 0 ? 0x18 : 0) + 328) + 8 * v7) + 64LL);
     }
-    v14.QuadPart = a7;
+    v14 = a7;
     v26.hSystemContext = v13;
     v26.MultipassOffset = 0;
     do
@@ -73,7 +73,7 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
       *(_OWORD *)&v26.NotifyResidency.PhysicalAddress.SegmentOffset = __PAIR128__(a6, (unsigned __int64)a5);
       v26.Operation = DXGK_OPERATION_FLUSH_TLB;
       v26.FlushTlb.RootPageTableAddress = v15;
-      v26.Transfer.Source.SegmentAddress = v14;
+      v26.Transfer.Source.SegmentAddress.QuadPart = v14;
       KeEnterCriticalRegion();
       ExAcquirePushLockExclusiveEx((PULONG_PTR)this + 5145, 0);
       *((_QWORD *)this + 5146) = KeGetCurrentThread();

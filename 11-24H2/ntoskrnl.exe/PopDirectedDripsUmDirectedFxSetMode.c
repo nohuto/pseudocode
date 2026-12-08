@@ -16,7 +16,7 @@ __int64 __fastcall PopDirectedDripsUmDirectedFxSetMode(unsigned int a1, __int64 
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopDirectedDripsUmLock);
     v3 = 0;
     PopDirectedDripsUmTestPermissive = *(_BYTE *)(a2 + 8) != 0;
-    PopReleaseRwLock(&PopDirectedDripsUmLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopDirectedDripsUmLock);
   }
   else
   {

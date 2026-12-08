@@ -13,7 +13,7 @@
 char __fastcall StorPortResumeDevice(__int64 a1, __int64 a2, int *a3, unsigned __int8 a4)
 {
   __int64 v4; // rax
-  __int64 v5; // rsi
+  int *v5; // rsi
   int *v6; // rdi
   __int64 v7; // rbp
   int v8; // r14d
@@ -51,14 +51,14 @@ char __fastcall StorPortResumeDevice(__int64 a1, __int64 a2, int *a3, unsigned _
       }
       else if ( v11 == 1094997074 )
       {
-        v5 = *(_QWORD *)v4;
+        v5 = *(int **)v4;
       }
     }
   }
   if ( (qword_140177448 & 0x200) != 0 )
   {
-    v15 = v5;
-    v16 = v5;
+    v15 = (__int64)v5;
+    v16 = (__int64)v5;
     if ( !v5 )
     {
       v15 = (__int64)v6;
@@ -68,7 +68,7 @@ char __fastcall StorPortResumeDevice(__int64 a1, __int64 a2, int *a3, unsigned _
   }
   if ( v5 )
   {
-    v12 = *(unsigned int *)(v5 + 56);
+    v12 = (unsigned int)v5[14];
   }
   else if ( v6 )
   {
@@ -106,7 +106,7 @@ char __fastcall StorPortResumeDevice(__int64 a1, __int64 a2, int *a3, unsigned _
       v17,
       v18);
   }
-  Unit = RaidAdapterFindUnit(v5, v21);
+  Unit = RaidAdapterFindUnit((__int64)v5, v21);
   if ( !Unit )
   {
     return 0;
@@ -117,12 +117,12 @@ char __fastcall StorPortResumeDevice(__int64 a1, __int64 a2, int *a3, unsigned _
     _InterlockedIncrement(&RaidUnloggedErrors);
     if ( (qword_140177448 & 0x800) != 0 )
     {
-      DbgLogRequest(v5, 22, retaddr, 711LL, 0LL, 0LL, 0LL);
+      DbgLogRequest((__int64)v5, 22, retaddr, 711LL, 0LL, 0LL, 0LL);
     }
     return 0;
   }
   *((_DWORD *)Unit + 384) = 6;
   *((_DWORD *)Unit + 385) = v21;
-  RaidQueueDeferredItem((char *)(v5 + 1072), (_SLIST_ENTRY *)Unit + 94);
+  RaidQueueDeferredItem((char *)v5 + 1072, (_SLIST_ENTRY *)Unit + 94);
   return 1;
 }

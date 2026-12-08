@@ -11,19 +11,19 @@
  */
 
 __int64 __fastcall std::_Tree<std::_Tmap_traits<HWND__ *,ExeData,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,ExeData>>,0>>::_Find_lower_bound<HWND__ *>(
-        __int64 *a1,
+        RTL_SRWLOCK *a1,
         __int64 a2,
         unsigned __int64 *a3)
 {
-  __int64 v3; // rax
+  _QWORD *Ptr; // rax
   __int64 *v4; // rcx
   unsigned __int64 v5; // r8
   int v6; // eax
 
-  v3 = *a1;
+  Ptr = a1->Ptr;
   *(_DWORD *)(a2 + 8) = 0;
-  *(_QWORD *)(a2 + 16) = v3;
-  v4 = *(__int64 **)(v3 + 8);
+  *(_QWORD *)(a2 + 16) = Ptr;
+  v4 = (__int64 *)Ptr[1];
   *(_QWORD *)a2 = v4;
   if ( !*((_BYTE *)v4 + 25) )
   {

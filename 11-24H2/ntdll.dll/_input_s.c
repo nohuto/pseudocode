@@ -14,7 +14,7 @@ __int64 __fastcall input_s(FILE *a1, unsigned __int8 *a2, _BYTE **a3)
 {
   int v4; // ebx
   int v5; // edx
-  __int64 v6; // r11
+  FILE *v6; // r11
   unsigned __int8 v7; // cl
   unsigned int v8; // r13d
   __int64 result; // rax
@@ -87,7 +87,7 @@ __int64 __fastcall input_s(FILE *a1, unsigned __int8 *a2, _BYTE **a3)
   v57 = 0;
   v5 = 0;
   v61 = 0;
-  v6 = (__int64)a1;
+  v6 = a1;
   v65 = 0LL;
   if ( !a2 || !a1 )
   {
@@ -115,7 +115,7 @@ __int64 __fastcall input_s(FILE *a1, unsigned __int8 *a2, _BYTE **a3)
       {
         break;
       }
-      v6 = (__int64)a1;
+      v6 = a1;
       if ( (pctype[(unsigned __int8)v11] & 8) == 0 )
       {
         ungetc_nolock(v11, a1);
@@ -136,7 +136,7 @@ LABEL_211:
       v5 = 0;
       goto LABEL_198;
     }
-    v6 = (__int64)a1;
+    v6 = a1;
   }
   if ( v7 != 37 )
   {
@@ -441,19 +441,19 @@ LABEL_79:
             else
             {
               HIDWORD(v56) = ++v10;
-              v4 = inc_0((__int64)v24);
+              v4 = inc_0(v24);
               v57 = v4;
             }
 LABEL_99:
             if ( v4 == 48 )
             {
               HIDWORD(v56) = ++v10;
-              v4 = inc_0((__int64)a1);
+              v4 = inc_0(a1);
               v57 = v4;
               if ( (((_BYTE)v4 - 88) & 0xDF) == 0 )
               {
                 HIDWORD(v56) = ++v10;
-                v34 = inc_0((__int64)a1);
+                v34 = inc_0(a1);
                 v29 = v60;
                 v33 = v58;
                 v4 = v34;
@@ -576,7 +576,7 @@ LABEL_138:
                     }
                   }
                   HIDWORD(v56) = ++v10;
-                  v39 = inc_0((__int64)a1);
+                  v39 = inc_0(a1);
                   v29 = v60;
                   v4 = v39;
                   v57 = v39;
@@ -678,14 +678,14 @@ LABEL_161:
                 }
               }
               HIDWORD(v56) = ++v10;
-              v45 = inc_0((__int64)a1);
+              v45 = inc_0(a1);
               v29 = v60;
               v4 = v45;
               v57 = v45;
             }
           }
           HIDWORD(v56) = ++v10;
-          v4 = inc_0((__int64)v24);
+          v4 = inc_0(v24);
           v57 = v4;
 LABEL_109:
           v29 = v60;
@@ -744,7 +744,7 @@ LABEL_196:
   if ( v28 == 99 || v28 == 123 )
   {
     HIDWORD(v56) = ++v10;
-    v4 = inc_0((__int64)a1);
+    v4 = inc_0(a1);
     v57 = v4;
   }
   else
@@ -752,7 +752,7 @@ LABEL_196:
     do
     {
       ++v10;
-      v4 = inc_0((__int64)v24);
+      v4 = inc_0(v24);
       if ( v4 == -1 )
       {
         break;

@@ -32,7 +32,7 @@ __int64 __fastcall MiComputeFlushRange(__int64 *a1, unsigned __int64 *a2, __int6
     }
     if ( ExTryAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v10 + 72)) )
     {
-      if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         dword_140E2CE80 = 0;
       }
@@ -56,7 +56,7 @@ __int64 __fastcall MiComputeFlushRange(__int64 *a1, unsigned __int64 *a2, __int6
   {
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v11);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
     }
     __writecr8(v11);
   }

@@ -196,7 +196,7 @@ __int64 __fastcall CControlCenterExperienceManager::PositionView(CControlCenterE
     *(float *)&v33 = (float)rcMonitor.top;
     *(float *)&pt.x = (float)left;
     ControlCenterUITelemetry::ControlCenterTelemetry::EM_PositionViewActivity::ViewExperienceRect<float,float,float,float>(
-      (int *)&pt,
+      &pt,
       (int *)&v33,
       (int *)&v32 + 1,
       (int *)&v32,
@@ -233,7 +233,7 @@ __int64 __fastcall CControlCenterExperienceManager::PositionView(CControlCenterE
       (int *)&v32,
       (int *)&v32 + 1,
       (int *)&v33,
-      (int *)&pt,
+      &pt,
       *(_QWORD *)&pt,
       v32,
       v33,
@@ -245,7 +245,7 @@ __int64 __fastcall CControlCenterExperienceManager::PositionView(CControlCenterE
       (int *)&v32,
       (int *)&v32 + 1,
       (int *)&v33,
-      (int *)&pt,
+      &pt,
       *(_QWORD *)&pt,
       *((_QWORD *)this + 84),
       v33);

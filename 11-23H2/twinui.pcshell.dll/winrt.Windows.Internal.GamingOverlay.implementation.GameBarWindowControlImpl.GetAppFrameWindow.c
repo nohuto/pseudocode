@@ -18,7 +18,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
   __int64 v4; // rbx
   int v6; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK v8; // [rsp+30h] [rbp+8h] BYREF
   __int64 v9; // [rsp+40h] [rbp+18h] BYREF
 
   v1 = *(_QWORD *)(a1 + 40);
@@ -26,8 +26,8 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
   {
     return 0LL;
   }
-  v8 = 0LL;
-  v2 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v1 + 32LL))(v1, &v8);
+  v8.Ptr = 0LL;
+  v2 = (*(__int64 (__fastcall **)(__int64, RTL_SRWLOCK *))(*(_QWORD *)v1 + 32LL))(v1, &v8);
   if ( v2 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -37,7 +37,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
       (const char *)(unsigned int)v2,
       v6);
   }
-  v3 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v8 + 24LL))(v8, &v9);
+  v3 = (*(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)v8.Ptr + 24LL))(v8.Ptr, &v9);
   if ( v3 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -48,7 +48,7 @@ __int64 __fastcall winrt::Windows::Internal::GamingOverlay::implementation::Game
       v6);
   }
   v4 = v9;
-  if ( v8 )
+  if ( v8.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v8);
   }

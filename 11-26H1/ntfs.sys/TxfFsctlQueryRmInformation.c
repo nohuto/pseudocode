@@ -41,7 +41,7 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
   NTSTATUS v29; // eax
   ULONG *v30; // r12
   ULONG v31; // ecx
-  void *v32; // rdi
+  _DWORD *v32; // rdi
   unsigned __int64 v33; // rbx
   ULONG *v34; // rbx
   size_t Size; // [rsp+30h] [rbp-158h] BYREF
@@ -112,7 +112,7 @@ __int64 __fastcall TxfFsctlQueryRmInformation(__int64 a1, __int64 a2, unsigned i
         }
 LABEL_15:
         NtfsAcquireSharedVcbMounted(a1, *(_QWORD *)(a2 + 96));
-        NtfsAcquireSharedFcb(a1, a2, 0LL, 0);
+        NtfsAcquireSharedFcb((GUID *)a1, a2, 0LL, 0);
         memset(v48, 0, sizeof(v48));
         v49 = 0LL;
         if ( TxfReadTxfDataAttribute(a1, a2, (__int64)v48) )

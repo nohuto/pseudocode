@@ -33,7 +33,7 @@ _QWORD *__fastcall GetDisplayMonitorInfoForMonitors(_QWORD *a1, __int64 a2)
   __int64 (__fastcall ***v14[3])(_QWORD, __int64 *, __int64 *); // [rsp+20h] [rbp-50h] BYREF
   __int64 v15; // [rsp+38h] [rbp-38h] BYREF
   __int64 *v16; // [rsp+40h] [rbp-30h] BYREF
-  __int64 (__fastcall *v17)(const struct winrt::Windows::System::IDispatcherQueueControllerStatics *); // [rsp+48h] [rbp-28h] BYREF
+  const struct winrt::Windows::System::IDispatcherQueueControllerStatics *(__fastcall *v17)(const struct winrt::Windows::System::IDispatcherQueueControllerStatics *, __int64 *); // [rsp+48h] [rbp-28h] BYREF
   __int128 v18; // [rsp+50h] [rbp-20h] BYREF
   __int64 *v19; // [rsp+60h] [rbp-10h]
 
@@ -75,7 +75,7 @@ _QWORD *__fastcall GetDisplayMonitorInfoForMonitors(_QWORD *a1, __int64 a2)
   v8 = 0LL;
   v19 = 0LL;
   v9 = *(void (__fastcall **)(__int64, __int64 *))(a2 + 16);
-  v17 = (__int64 (__fastcall *)(const struct winrt::Windows::System::IDispatcherQueueControllerStatics *))v9;
+  v17 = (const struct winrt::Windows::System::IDispatcherQueueControllerStatics *(__fastcall *)(const struct winrt::Windows::System::IDispatcherQueueControllerStatics *, __int64 *))v9;
   if ( v9 )
   {
     if ( (unsigned __int64)v9 > 0x1FFFFFFFFFFFFFFFLL )

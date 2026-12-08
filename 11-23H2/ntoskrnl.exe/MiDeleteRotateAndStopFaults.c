@@ -21,11 +21,11 @@ signed __int64 __fastcall MiDeleteRotateAndStopFaults(unsigned __int64 a1, __int
   memset(v10, 0, sizeof(v10));
   v11 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
-  SharedVm = (LONG *)MiGetSharedVm((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26]);
   v8 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
   *a3 = Process[1].Affinity.StaticBitmap[9];
   Process[1].Affinity.StaticBitmap[9] = (unsigned __int64)a3;
-  MiUnlockWorkingSetExclusive((__int64)&Process[1].ActiveProcessors.StaticBitmap[26], v8);
+  MiUnlockWorkingSetExclusive((_MMSUPPORT_FULL *)&Process[1].ActiveProcessors.StaticBitmap[26], v8);
   return MiDeleteVirtualAddresses(0LL, a1, a2, 0, v10);
 }

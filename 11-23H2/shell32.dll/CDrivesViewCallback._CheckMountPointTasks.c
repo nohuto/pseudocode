@@ -11,7 +11,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CDrivesViewCallback::_CheckMountPointTasks(__int64 a1, int a2, _DWORD *a3)
+__int64 __fastcall CDrivesViewCallback::_CheckMountPointTasks(struct IShellItemArray *a1, int a2, _DWORD *a3)
 {
   int v3; // ebx
   CMountPoint *v6; // rdi
@@ -20,7 +20,8 @@ __int64 __fastcall CDrivesViewCallback::_CheckMountPointTasks(__int64 a1, int a2
 
   v3 = 0;
   *a3 = 2;
-  if ( a1 && (*(int (__fastcall **)(__int64, _QWORD, struct IShellItem **))(*(_QWORD *)a1 + 64LL))(a1, 0LL, &v9) >= 0 )
+  if ( a1
+    && ((int (__fastcall *)(struct IShellItemArray *, _QWORD, struct IShellItem **))a1->lpVtbl->GetItemAt)(a1, 0LL, &v9) >= 0 )
   {
     if ( (int)CMountPoint::GetMountPoint(v9, &v8) < 0 )
     {

@@ -206,7 +206,7 @@ __int64 __fastcall MiIssueHardFault(unsigned __int64 *a1, ULONG_PTR a2)
   v17 = (unsigned __int8)v72;
   if ( KiIrqlFlags )
   {
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v72);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v72);
   }
   __writecr8(v17);
   if ( (v4 & 0x40000) != 0 )
@@ -231,7 +231,7 @@ LABEL_32:
     goto LABEL_33;
   }
   v72 = v3;
-  if ( (PerfGlobalGroupMask & 0x2000) == 0 && (BYTE4(xmmword_140F14668) & 1) == 0 || (v4 & 0x20) != 0 )
+  if ( (PerfGlobalGroupMask[0] & 0x2000) == 0 && (BYTE4(xmmword_140F14668) & 1) == 0 || (v4 & 0x20) != 0 )
   {
     goto LABEL_121;
   }
@@ -267,7 +267,7 @@ LABEL_32:
     v23 = 0LL;
   }
   *((_QWORD *)v21 + 6) = v23;
-  if ( (PerfGlobalGroupMask & 0x2000) != 0 )
+  if ( (PerfGlobalGroupMask[0] & 0x2000) != 0 )
   {
     v54 = *(_QWORD *)(*(_QWORD *)(v5 + 544) + 1520LL);
     if ( v54 )

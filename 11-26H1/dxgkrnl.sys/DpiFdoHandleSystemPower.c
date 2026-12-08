@@ -41,7 +41,7 @@ NTSTATUS __fastcall DpiFdoHandleSystemPower(PDEVICE_OBJECT DeviceObject, _IRP *T
   _IO_WORKITEM *WorkItem; // rcx
   bool v24; // cl
   __int64 v25; // r8
-  int v26; // ebx
+  NTSTATUS v26; // ebx
   int v27; // eax
   NTSTATUS v28; // eax
   LARGE_INTEGER Timeout; // [rsp+38h] [rbp-48h] BYREF
@@ -66,7 +66,7 @@ LABEL_3:
     if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart != 1 )
     {
       Timeout.QuadPart = -300000000LL;
-      DpiFdoStopMiracastSession((__int64)DeviceObject, 1, &Timeout, 0x83u);
+      DpiFdoStopMiracastSession(DeviceObject, 1, &Timeout, 0x83u);
       goto LABEL_6;
     }
     goto LABEL_5;
@@ -264,7 +264,7 @@ LABEL_6:
                 0LL,
                 (__int64)&v30,
                 (__int64)&Timeout);
-              DpiFdoInvalidateChildRelations((__int64)DeviceObject, 6u, v30);
+              DpiFdoInvalidateChildRelations(DeviceObject, 6u, v30);
               if ( LOBYTE(Timeout.LowPart) )
               {
                 DisplayScenarioContextDissociate((__int64)&v30);
@@ -336,8 +336,8 @@ LABEL_68:
     }
     goto LABEL_5;
   }
-  v26 = DpiKsrStopAdapter((__int64)DeviceObject, Tag);
-  if ( v26 == -1073741637 )
+  v26 = DpiKsrStopAdapter(DeviceObject, Tag);
+  if ( v26 == STATUS_NOT_SUPPORTED )
   {
     goto LABEL_6;
   }

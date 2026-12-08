@@ -30,7 +30,11 @@ __int64 __fastcall CEdgeUiManager::OverrideInvocation(
     *((_QWORD *)this + 57) = a2;
     if ( v6 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+      (*(void (__fastcall **)(__int64, struct IEdgeUiInvocationProvider *, __int64, __int64))(*(_QWORD *)v6 + 16LL))(
+        v6,
+        a2,
+        a3,
+        a4);
     }
   }
   LOBYTE(a3) = 3;

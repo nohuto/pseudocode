@@ -11,7 +11,7 @@
 
 __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
         int a1,
-        __int64 a2,
+        tagMENUITEMINFOW *a2,
         __int64 a3,
         POINT *a4,
         _QWORD *a5,
@@ -23,10 +23,10 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
   _QWORD *v13; // rbx
   struct tagPOINT *v14; // rdx
   int v15; // esi
-  void *v16; // rcx
-  __int64 v17; // rax
+  HBITMAP hbmpItem; // rcx
+  HBITMAP v17; // rax
   int DpiForMonitorFromPoint; // eax
-  int v19; // edx
+  UINT fType; // edx
   int *v20; // rax
   int v21; // ecx
 
@@ -57,18 +57,18 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
     {
       if ( a1 == 1 )
       {
-        v16 = *(void **)(a2 + 72);
-        *((_DWORD *)v13 + 7) = v16 != 0LL ? 77 : -1;
-        DeleteObject(v16);
+        hbmpItem = a2->hbmpItem;
+        *((_DWORD *)v13 + 7) = hbmpItem != 0LL ? 77 : -1;
+        DeleteObject(hbmpItem);
       }
       else
       {
-        v17 = *(_QWORD *)(a2 + 72);
+        v17 = a2->hbmpItem;
         *((_DWORD *)v13 + 7) = -1;
         v13[4] = v17;
       }
-      v13[5] = *(_QWORD *)(a2 + 32);
-      v13[6] = *(_QWORD *)(a2 + 40);
+      v13[5] = a2->hbmpChecked;
+      v13[6] = a2->hbmpUnchecked;
       if ( a6 )
       {
         DpiForMonitorFromPoint = *(_DWORD *)(a6 + 64);
@@ -82,14 +82,14 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
         DpiForMonitorFromPoint = ImmersiveContextMenuHelper::_GetDpiForMonitorFromPoint(a4, v14);
       }
       *((_DWORD *)v13 + 16) = DpiForMonitorFromPoint;
-      v19 = *(_DWORD *)(a2 + 8);
+      fType = a2->fType;
       v20 = (int *)(v13 + 3);
-      if ( (v19 & 0x800) != 0 )
+      if ( (fType & 0x800) != 0 )
       {
         *v20 = 2048;
         v21 = 2560;
       }
-      else if ( *(_QWORD *)(a2 + 24) )
+      else if ( a2->hSubMenu )
       {
         *v20 = 16;
         v21 = 528;
@@ -99,7 +99,7 @@ __int64 __fastcall ImmersiveContextMenuHelper::_GetRenderingDataForMenuItem(
         *v20 = 0;
         v21 = 512;
       }
-      if ( (v19 & 0x200) != 0 )
+      if ( (fType & 0x200) != 0 )
       {
         *v20 = v21;
       }

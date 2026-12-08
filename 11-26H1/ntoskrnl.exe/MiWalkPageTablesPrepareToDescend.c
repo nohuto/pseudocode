@@ -29,7 +29,7 @@ __int64 __fastcall MiWalkPageTablesPrepareToDescend(__int64 a1, unsigned __int64
   volatile __int64 *v15; // rdx
   __int64 v16; // r14
   _KLOCK_QUEUE_HANDLE *v17; // r8
-  _QWORD *v18; // rax
+  struct _KLOCK_ENTRY *v18; // rax
   __int64 v19; // rcx
   struct _KPRCB *v20; // r9
   char v21; // cl
@@ -44,7 +44,7 @@ __int64 __fastcall MiWalkPageTablesPrepareToDescend(__int64 a1, unsigned __int64
   signed __int32 v30; // eax
   int v31; // ecx
   signed __int32 v32; // eax
-  unsigned int v33; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v33; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)(a1 + 176);
   *(_DWORD *)(a1 + 4) |= 0x20u;
@@ -108,9 +108,9 @@ __int64 __fastcall MiWalkPageTablesPrepareToDescend(__int64 a1, unsigned __int64
     CurrentPrcb->SelfmapLockHandle[v16].LockQueue.Lock = (unsigned __int64 *volatile)v15;
     v17 = &CurrentPrcb->SelfmapLockHandle[v16];
     v17->LockQueue.Next = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v18 = (_QWORD *)_InterlockedExchange64(v15, (__int64)v17);
+      v18 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v15, (__int64)v17);
       if ( v18 )
       {
         KxWaitForLockOwnerShip((__int64)&CurrentPrcb->SelfmapLockHandle[v16], v18);
@@ -128,7 +128,7 @@ __int64 __fastcall MiWalkPageTablesPrepareToDescend(__int64 a1, unsigned __int64
   {
     if ( (*(_DWORD *)(v8 + 184) & 0xF) != 0 && a2 >= 0xFFFFF6FB7DBED000uLL && a2 <= 0xFFFFF6FB7DBEDFFFuLL )
     {
-      v33 = 0;
+      v33.Value = 0;
       v24 = (unsigned __int64)(2 * (unsigned int)((__int64)(a2 + 0x90482413000LL) >> 3)) >> 5;
       v25 = (2 * ((__int64)(a2 + 0x90482413000LL) >> 3)) & 0x1F;
       v26 = *(&MiState + v24 + 1467);

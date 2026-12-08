@@ -106,7 +106,7 @@ char __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, char a2, char a3, cha
     while ( v9 != v10 );
     *(_BYTE *)(v8 + 566) = a2;
     *(_BYTE *)(v8 + 567) = a3;
-    if ( (WORD2(PerfGlobalGroupMask) & 0x200) != 0 )
+    if ( (WORD2(PerfGlobalGroupMask[0]) & 0x200) != 0 )
     {
       EtwTraceReadyThread(v8, a2, a3, a4);
     }
@@ -133,7 +133,7 @@ char __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, char a2, char a3, cha
         }
         if ( (v13 & 0xF) == 0 )
         {
-          KiFlushSoftwareInterruptBatch((char *)&a1->DeferredDispatchInterrupts);
+          KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
         }
       }
       while ( v12 );

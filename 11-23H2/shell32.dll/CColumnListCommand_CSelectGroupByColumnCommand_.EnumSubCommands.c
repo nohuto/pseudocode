@@ -133,7 +133,7 @@ LABEL_16:
         {
           DPA_DestroyCallback(
             hdpa,
-            CDPA_Base<IExplorerCommand,CTContainer_PolicyRelease<IExplorerCommand>>::_StandardDestroyCB,
+            (PFNDAENUMCALLBACK)CDPA_Base<IExplorerCommand,CTContainer_PolicyRelease<IExplorerCommand>>::_StandardDestroyCB,
             0LL);
           hdpa = 0LL;
           DPA_Destroy(0LL);

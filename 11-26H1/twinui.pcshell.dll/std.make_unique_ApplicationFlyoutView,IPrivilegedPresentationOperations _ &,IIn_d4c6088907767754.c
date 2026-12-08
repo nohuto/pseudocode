@@ -20,13 +20,13 @@ _QWORD *__fastcall std::make_unique<ApplicationFlyoutView,IPrivilegedPresentatio
   char *v9; // rsi
   __int64 v10; // rbp
   __int64 v11; // rbx
-  __int64 v12; // rdx
+  struct IInspectable *v12; // rdx
   __int64 v13; // rax
 
   v9 = (char *)operator new(104LL);
   v10 = *a5;
   v11 = *a3;
-  v12 = *a2;
+  v12 = (struct IInspectable *)*a2;
   *(_QWORD *)v9 = &ApplicationFlyoutView::`vftable';
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     (_QWORD *)v9 + 1,

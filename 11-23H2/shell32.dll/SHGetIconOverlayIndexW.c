@@ -14,8 +14,8 @@ int __stdcall SHGetIconOverlayIndexW(LPCWSTR pszIconPath, int iIconIndex)
 {
   int v2; // esi
   int CachedImageIndexW; // edi
-  __int64 v4; // rbx
-  __int64 v6; // [rsp+30h] [rbp-28h] BYREF
+  struct IUnknownVtbl *lpVtbl; // rbx
+  struct IUnknown v6; // [rsp+30h] [rbp-28h] BYREF
   int v7; // [rsp+38h] [rbp-20h] BYREF
 
   v2 = -1;
@@ -48,17 +48,17 @@ int __stdcall SHGetIconOverlayIndexW(LPCWSTR pszIconPath, int iIconIndex)
     LOBYTE(pszIconPath) = 1;
     if ( (int)GetIconOverlayManagerImpl((struct IUnknown *)pszIconPath, &v6) >= 0 )
     {
-      v4 = v6;
+      lpVtbl = v6.lpVtbl;
       v7 = -1;
-      if ( (*(int (__fastcall **)(__int64, _QWORD, int *, __int64))(*(_QWORD *)v6 + 56LL))(
-             v6,
+      if ( (*((int (__fastcall **)(struct IUnknownVtbl *, _QWORD, int *, __int64))v6.lpVtbl->QueryInterface + 7))(
+             v6.lpVtbl,
              (unsigned int)CachedImageIndexW,
              &v7,
              1LL) >= 0 )
       {
         v2 = v7;
       }
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+      (*((void (__fastcall **)(struct IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
     }
   }
   return v2;

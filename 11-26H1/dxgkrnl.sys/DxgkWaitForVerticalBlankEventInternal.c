@@ -170,7 +170,7 @@ __int64 __fastcall DxgkWaitForVerticalBlankEventInternal(
   unsigned int v118; // [rsp+A8h] [rbp-78h]
   int v119; // [rsp+ACh] [rbp-74h] BYREF
   char v120; // [rsp+B0h] [rbp-70h]
-  unsigned __int32 v121; // [rsp+B4h] [rbp-6Ch] BYREF
+  unsigned int v121; // [rsp+B4h] [rbp-6Ch] BYREF
   struct DXGADAPTER *v122; // [rsp+B8h] [rbp-68h] BYREF
   __int64 v123; // [rsp+C0h] [rbp-60h]
   int v124; // [rsp+C8h] [rbp-58h] BYREF

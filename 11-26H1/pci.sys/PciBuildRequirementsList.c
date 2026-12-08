@@ -46,7 +46,7 @@ __int64 __fastcall PciBuildRequirementsList(__int64 a1, _QWORD *a2)
   int v23; // edx
   unsigned __int8 v24; // r8
   unsigned __int8 v25; // r14
-  const signed __int16 *v26; // rcx
+  __int64 v26; // rcx
   __int64 v27; // r11
   unsigned int v28; // r10d
   int v29; // esi
@@ -195,7 +195,7 @@ LABEL_13:
     goto LABEL_42;
   }
   v25 = v51;
-  v26 = (const signed __int16 *)(a1 + 764);
+  v26 = a1 + 764;
   v27 = 32LL;
   v28 = 1;
   do
@@ -203,7 +203,7 @@ LABEL_13:
     v12 = (__int64)(v22 + 2);
     *v22 = 65537;
     v29 = 0;
-    v30 = v26;
+    v30 = (const signed __int16 *)v26;
     v31 = a1 + 760;
     v51 = a1 + 760;
     do
@@ -213,7 +213,7 @@ LABEL_13:
       {
         if ( v48 && v32 == (_BYTE)v28 )
         {
-          NullResourceRequirement((_WORD *)v12);
+          NullResourceRequirement((_IO_RESOURCE_DESCRIPTOR *)v12);
           v12 += v27;
           v29 += v28;
         }
@@ -347,7 +347,7 @@ LABEL_37:
     {
       v27 = 32LL;
     }
-    v26 = (const signed __int16 *)(a1 + 764);
+    v26 = a1 + 764;
     v23 = v29 + v53;
     v24 = v28 + v46;
     v53 += v29;

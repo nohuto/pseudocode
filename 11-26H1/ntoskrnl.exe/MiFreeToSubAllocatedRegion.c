@@ -50,7 +50,10 @@ void __fastcall MiFreeToSubAllocatedRegion(ULONG_PTR BugCheckParameter2, __int64
   v10 = *(unsigned __int8 *)(BugCheckParameter2 + 32);
   v11 = (unsigned __int64)(v8 + 4095) >> 12;
   LOCK_PAGE_TABLE_COMMITMENT(v7, Process);
-  RtlClearBitsEx(LockedVadEvent + 24, (a3 - ((v9 | ((unsigned __int64)v10 << 32)) << 12)) >> 12, v11);
+  RtlClearBitsEx(
+    (_RTL_BITMAP_EX *)(LockedVadEvent + 24),
+    (a3 - ((v9 | ((unsigned __int64)v10 << 32)) << 12)) >> 12,
+    v11);
   *(_DWORD *)(LockedVadEvent + 64) -= v11;
   v12 = *(unsigned int *)(LockedVadEvent + 64);
   v13 = *(unsigned int *)(LockedVadEvent + 68);

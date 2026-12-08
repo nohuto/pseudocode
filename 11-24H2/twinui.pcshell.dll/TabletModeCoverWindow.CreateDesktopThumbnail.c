@@ -35,13 +35,14 @@ __int64 __fastcall TabletModeCoverWindow::CreateDesktopThumbnail(TabletModeCover
   DWORD SysColor; // eax
   __int64 v17; // rdx
   __int64 v19; // [rsp+40h] [rbp-40h] BYREF
-  __int64 v20[3]; // [rsp+48h] [rbp-38h] BYREF
-  char v21; // [rsp+60h] [rbp-20h]
-  _DWORD v22[4]; // [rsp+68h] [rbp-18h] BYREF
+  _EVENT_DATA_DESCRIPTOR v20; // [rsp+48h] [rbp-38h] BYREF
+  TabletModeCoverWindow *v21; // [rsp+58h] [rbp-28h]
+  char v22; // [rsp+60h] [rbp-20h]
+  _DWORD v23[4]; // [rsp+68h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
 
-  v20[2] = (__int64)this;
-  v21 = 1;
+  v21 = this;
+  v22 = 1;
   ppv = (LPVOID *)((char *)this + 168);
   if ( !*((_QWORD *)this + 21) )
   {
@@ -84,7 +85,7 @@ LABEL_20:
   }
   v19 = (__int64)*v6;
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v19);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v20, &v19, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v20, &v19, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
   TabletModeCoverWindow::DestroyDesktopThumbnail(this);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 15);
@@ -104,19 +105,19 @@ LABEL_19:
       v10,
       (__int64)"pcshell\\twinui\\tabletmode\\lib\\tabletmodecoverwindow.cpp",
       (const char *)(unsigned int)DesktopBackgroundThumbnail);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v20);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v20);
     goto LABEL_20;
   }
   v11 = *((_DWORD *)this + 54) - *((_DWORD *)this + 52);
   v12 = *((_DWORD *)this + 53) - *((_DWORD *)this + 51);
-  v22[0] = 0;
-  v22[1] = 0;
-  v22[2] = v12;
-  v22[3] = v11;
+  v23[0] = 0;
+  v23[1] = 0;
+  v23[2] = v12;
+  v23[3] = v11;
   DesktopBackgroundThumbnail = (*(__int64 (__fastcall **)(_QWORD, _DWORD *, _QWORD, _QWORD))(**((_QWORD **)this + 15)
                                                                                            + 24LL))(
                                  *((_QWORD *)this + 15),
-                                 v22,
+                                 v23,
                                  0LL,
                                  0LL);
   v4 = DesktopBackgroundThumbnail;
@@ -157,7 +158,7 @@ LABEL_19:
   }
   DesktopBackgroundThumbnail = (*(__int64 (__fastcall **)(_QWORD, _DWORD *, _QWORD, _QWORD))(*(_QWORD *)*v15 + 24LL))(
                                  *v15,
-                                 v22,
+                                 v23,
                                  0LL,
                                  0LL);
   v4 = DesktopBackgroundThumbnail;
@@ -166,6 +167,6 @@ LABEL_19:
     v10 = 332LL;
     goto LABEL_19;
   }
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v20);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v20);
   return 0LL;
 }

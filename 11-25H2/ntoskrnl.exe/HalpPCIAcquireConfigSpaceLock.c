@@ -31,7 +31,7 @@ void __fastcall HalpPCIAcquireConfigSpaceLock(unsigned __int8 *a1)
     {
       if ( _interlockedbittestandset64((volatile signed __int32 *)&HalpPCIConfigLock, 0LL) )
       {
-        KxWaitForSpinLockAndAcquire((volatile signed __int32 *)&HalpPCIConfigLock);
+        KxWaitForSpinLockAndAcquire((struct _LIST_ENTRY *)&HalpPCIConfigLock);
       }
     }
     else

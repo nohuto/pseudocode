@@ -488,7 +488,7 @@ LABEL_117:
       }
       if ( v50 >= 0 )
       {
-        RtlWriteULong64ToUser(a2, (__int64)v70);
+        RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a2, (__int64)v70);
 LABEL_154:
         if ( v14 )
         {

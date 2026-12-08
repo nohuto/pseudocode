@@ -37,7 +37,7 @@ ULONG __fastcall EtwpStartUmLogger(__int64 a1, _DWORD *a2, _DWORD *a3, __int64 a
   NTSTATUS v17; // eax
   __int64 v18; // rdx
   int v19; // ecx
-  int TraceBufferPool; // esi
+  ULONG TraceBufferPool; // esi
   __int16 v21; // ax
   __int64 v22; // rdi
   char *v23; // r14

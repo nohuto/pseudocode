@@ -20,7 +20,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   __int64 *v5; // rax
   __int128 v6; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v8; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v8; // [rsp+40h] [rbp+8h] BYREF
 
   if ( *((_DWORD *)this + 93) != 2 )
   {

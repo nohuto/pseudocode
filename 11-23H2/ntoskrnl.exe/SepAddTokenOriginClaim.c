@@ -39,7 +39,7 @@ __int64 __fastcall SepAddTokenOriginClaim(_DWORD *a1, int a2, __int64 a3, char a
   UNICODE_STRING v27; // [rsp+88h] [rbp+Fh]
   UNICODE_STRING SourceString; // [rsp+98h] [rbp+1Fh] BYREF
   USHORT pusResult; // [rsp+E8h] [rbp+6Fh] BYREF
-  int v30; // [rsp+F0h] [rbp+77h] BYREF
+  _PS_PKG_CLAIM v30; // [rsp+F0h] [rbp+77h] BYREF
 
   *(_QWORD *)&SourceString.Length = 1966108LL;
   *(_QWORD *)&v27.Length = 4849736LL;
@@ -88,7 +88,7 @@ LABEL_4:
   v21 = v7;
   v24 = 1;
   v23 = 65;
-  v30 = 4;
+  v30.Flags = 4;
   appended = AuthzBasepSetSecurityAttributesToken(v8, &v30, (__int64)&v17);
   if ( appended >= 0 )
   {
@@ -142,7 +142,7 @@ LABEL_8:
         v22 = 3;
         v24 = 1;
         v23 = 65;
-        v30 = 4;
+        v30.Flags = 4;
         appended = AuthzBasepSetSecurityAttributesToken(v15, &v30, (__int64)&v17);
         if ( appended < 0 )
         {

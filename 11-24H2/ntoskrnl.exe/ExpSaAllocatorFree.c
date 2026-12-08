@@ -27,7 +27,7 @@ __int64 __fastcall ExpSaAllocatorFree(
   __int64 *v13; // r14
   __int64 v14; // rax
   _QWORD *v15; // rcx
-  __int64 *v16; // rcx
+  unsigned __int64 **v16; // rcx
 
   if ( *(_DWORD *)(a2 + 40) == 1 )
   {
@@ -48,14 +48,14 @@ __int64 __fastcall ExpSaAllocatorFree(
       || (v15 = *(_QWORD **)(a2 + 8), *v15 != a2)
       || (*v15 = v14,
           *(_QWORD *)(v14 + 8) = v15,
-          v16 = (__int64 *)BugCheckParameter2[2],
-          (unsigned __int64 *)*v16 != BugCheckParameter2 + 1) )
+          v16 = (unsigned __int64 **)BugCheckParameter2[2],
+          *v16 != BugCheckParameter2 + 1) )
     {
       __fastfail(3u);
     }
     *(_QWORD *)a2 = BugCheckParameter2 + 1;
     *(_QWORD *)(a2 + 8) = v16;
-    *v16 = a2;
+    *v16 = (unsigned __int64 *)a2;
     BugCheckParameter2[2] = a2;
   }
   else
@@ -87,7 +87,7 @@ __int64 __fastcall ExpSaAllocatorFree(
 LABEL_10:
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(BugCheckParameter2);
+        ExfReleasePushLockShared((signed __int64 *)BugCheckParameter2);
       }
       return KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
     }

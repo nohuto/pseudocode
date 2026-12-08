@@ -32,11 +32,11 @@ void __fastcall KBViewInfo::BoostPriority(__int64 (__fastcall ****this)(__int64 
                   (int *)&GUID_35f1648c_265f_402c_b575_c9a325451df5,
                   (__int64)&v7);
   }
-  else if ( v2 == Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
+  else if ( (char *)v2 == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface )
   {
     Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
                   (__int64)v1,
-                  (int *)&GUID_35f1648c_265f_402c_b575_c9a325451df5,
+                  &GUID_35f1648c_265f_402c_b575_c9a325451df5,
                   (__int64)&v7);
   }
   else

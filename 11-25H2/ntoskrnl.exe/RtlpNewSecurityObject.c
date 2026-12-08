@@ -43,7 +43,7 @@ __int64 __fastcall RtlpNewSecurityObject(
         unsigned int a5,
         char a6,
         unsigned int a7,
-        __int64 a8,
+        PSECURITY_SUBJECT_CONTEXT a8,
         GENERIC_MAPPING *a9,
         __int64 a10,
         unsigned __int8 *a11)
@@ -60,8 +60,8 @@ __int64 __fastcall RtlpNewSecurityObject(
   int v20; // ebx
   struct _KTHREAD *CurrentThread; // rax
   struct _KTHREAD *v22; // rax
-  __int64 v23; // r8
-  __int64 v24; // rdx
+  unsigned int *ClientToken; // r8
+  unsigned int *PrimaryToken; // rdx
   unsigned __int8 *v25; // rbx
   unsigned __int16 *v26; // rsi
   unsigned __int8 *v27; // rdi
@@ -315,7 +315,7 @@ __int64 __fastcall RtlpNewSecurityObject(
   v15 = 0LL;
   v222 = 0;
   v209 = 0;
-  *(_WORD *)AccessMode = 256;
+  AccessMode[0] = 0;
   v226[0] = 0;
   v217 = 0;
   LOBYTE(v239) = 0;
@@ -326,7 +326,7 @@ __int64 __fastcall RtlpNewSecurityObject(
   v17 = 0LL;
   p_Acl = &Acl;
   v229 = a2;
-  SubjectSecurityContext = (PSECURITY_SUBJECT_CONTEXT)a8;
+  SubjectSecurityContext = a8;
   v225 = 0LL;
   v234 = 0;
   *(_QWORD *)&AccessMode[7] = 0LL;
@@ -338,6 +338,7 @@ __int64 __fastcall RtlpNewSecurityObject(
   v242 = 0LL;
   v247 = 0LL;
   v215 = 0LL;
+  AccessMode[1] = 1;
   LODWORD(v224) = 0;
   AccessStatus = 0;
   v240 = 0LL;
@@ -373,19 +374,19 @@ __int64 __fastcall RtlpNewSecurityObject(
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)(a8 + 16) + 48LL), 1u);
-    if ( *(_QWORD *)a8 )
+    ExAcquireResourceSharedLite(*((PERESOURCE *)a8->PrimaryToken + 6), 1u);
+    if ( a8->ClientToken )
     {
       v22 = KeGetCurrentThread();
       --v22->KernelApcDisable;
-      ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)a8 + 48LL), 1u);
+      ExAcquireResourceSharedLite(*((PERESOURCE *)a8->ClientToken + 6), 1u);
     }
-    v23 = *(_QWORD *)a8;
+    ClientToken = (unsigned int *)a8->ClientToken;
     LOBYTE(v227) = v20;
-    if ( v23 )
+    if ( ClientToken )
     {
       v20 = (unsigned __int8)v20;
-      if ( *(_DWORD *)(a8 + 8) == 1 )
+      if ( a8->ImpersonationLevel == SecurityIdentification )
       {
         v20 = 1;
       }
@@ -393,15 +394,15 @@ __int64 __fastcall RtlpNewSecurityObject(
     }
     else
     {
-      v23 = *(_QWORD *)(a8 + 16);
+      ClientToken = (unsigned int *)a8->PrimaryToken;
     }
-    v24 = *(_QWORD *)(a8 + 16);
-    v25 = *(unsigned __int8 **)(v23 + 168);
-    v26 = *(unsigned __int16 **)(v23 + 184);
-    v27 = *(unsigned __int8 **)(v24 + 168);
-    v28 = *(unsigned __int8 **)(*(_QWORD *)(v23 + 152) + 16LL * *(unsigned int *)(v23 + 144));
-    v29 = *(unsigned __int8 **)(*(_QWORD *)(v24 + 152) + 16LL * *(unsigned int *)(v24 + 144));
-    TokenIntegrity = (unsigned __int8 **)SepLocateTokenIntegrity(v23);
+    PrimaryToken = (unsigned int *)a8->PrimaryToken;
+    v25 = (unsigned __int8 *)*((_QWORD *)ClientToken + 21);
+    v26 = (unsigned __int16 *)*((_QWORD *)ClientToken + 23);
+    v27 = (unsigned __int8 *)*((_QWORD *)PrimaryToken + 21);
+    v28 = *(unsigned __int8 **)(*((_QWORD *)ClientToken + 19) + 16LL * ClientToken[36]);
+    v29 = *(unsigned __int8 **)(*((_QWORD *)PrimaryToken + 19) + 16LL * PrimaryToken[36]);
+    TokenIntegrity = (unsigned __int8 **)SepLocateTokenIntegrity((__int64)ClientToken);
     if ( TokenIntegrity )
     {
       v31 = *TokenIntegrity;
@@ -1785,14 +1786,14 @@ LABEL_251:
                 AccessStatus = 0;
                 v57 = RtlpNewSecurityObject(
                         v137,
-                        0,
-                        (unsigned int)&SecurityDescriptor,
+                        0LL,
+                        &SecurityDescriptor,
                         v243,
                         a5,
                         a6,
                         v128 | 1,
-                        (__int64)SubjectSecurityContext,
-                        (__int64)v233,
+                        SubjectSecurityContext,
+                        v233,
                         v253,
                         0LL);
                 if ( v57 < 0 )
@@ -1899,7 +1900,7 @@ LABEL_398:
                 }
 LABEL_263:
                 v149 = v227;
-                if ( HIBYTE(v217) && (a7 & 0x10) == 0 && !SepValidOwnerSubjectContext((__int64 *)v146, Src, v227) )
+                if ( HIBYTE(v217) && (a7 & 0x10) == 0 && !SepValidOwnerSubjectContext(v146, Src, v227) )
                 {
                   v57 = -1073741734;
                   goto LABEL_398;

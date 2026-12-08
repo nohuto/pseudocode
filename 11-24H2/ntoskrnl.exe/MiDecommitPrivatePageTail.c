@@ -21,7 +21,7 @@
 
 void __fastcall MiDecommitPrivatePageTail(__int64 a1, ULONG_PTR a2, ULONG_PTR a3)
 {
-  unsigned __int64 v3; // r15
+  ULONG_PTR v3; // r15
   __int64 v6; // rdi
   int v7; // r12d
   unsigned __int64 v8; // rbx
@@ -92,7 +92,7 @@ void __fastcall MiDecommitPrivatePageTail(__int64 a1, ULONG_PTR a2, ULONG_PTR a3
       {
         *(_DWORD *)(a1 + 128) = 1;
       }
-      if ( (BYTE4(PerfGlobalGroupMask) & 1) != 0 )
+      if ( (BYTE4(PerfGlobalGroupMask[0]) & 1) != 0 )
       {
         MiIdentifyPfn(v3, (__int64 *)&v16);
         v12 = 1;
@@ -158,7 +158,7 @@ LABEL_7:
     v20 = 0;
     v18 = &v16;
     v19 = 24;
-    EtwTraceKernelEvent((unsigned int)&v18, 1, 536870913, 631, 290462468);
+    EtwTraceKernelEvent((char *)&v18, 1u, 0x20000001u, 631, 290462468);
   }
   if ( v8 )
   {

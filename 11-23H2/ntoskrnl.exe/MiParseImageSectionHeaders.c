@@ -13,7 +13,7 @@
 __int64 __fastcall MiParseImageSectionHeaders(int a1, __int64 *a2, __int64 a3, int a4, __int64 a5, unsigned int a6)
 {
   __int64 v6; // r11
-  __int64 v7; // r10
+  __int64 *v7; // r10
   int v8; // ebp
   int v9; // ebx
   __int64 *v10; // r9
@@ -70,7 +70,7 @@ __int64 __fastcall MiParseImageSectionHeaders(int a1, __int64 *a2, __int64 a3, i
 
   v63 = a4;
   v6 = *a2;
-  v7 = (__int64)(a2 + 16);
+  v7 = a2 + 16;
   v8 = a1;
   v9 = a4;
   v10 = a2;
@@ -121,7 +121,7 @@ LABEL_61:
     v13 = *(_QWORD *)(v6 + 56);
     v14 = *(_DWORD *)(a5 + 12);
     v15 = *(_DWORD *)(v13 + 56) + 1;
-    v16 = *(_QWORD *)(v6 + 32) + (unsigned int)(*(_DWORD *)(v7 + 44) << 12);
+    v16 = *(_QWORD *)(v6 + 32) + (unsigned int)(*((_DWORD *)v7 + 11) << 12);
     v55 = v14;
     v58 = v13;
     if ( v9 )
@@ -153,9 +153,9 @@ LABEL_61:
         {
           break;
         }
-        *(_QWORD *)(v7 + 56) = v10;
-        *(_QWORD *)(v7 + 16) = v7 + 56;
-        v22 = v7 + 56;
+        v7[7] = (__int64)v10;
+        v7[2] = (__int64)(v7 + 7);
+        v22 = (__int64)(v7 + 7);
         v60 = v22;
         if ( v16 != *(_QWORD *)v12 + *(v17 - 2) || !v19 )
         {
@@ -236,7 +236,7 @@ LABEL_61:
           }
           else
           {
-            *(_WORD *)(v7 + 34) |= 2u;
+            *((_WORD *)v7 + 17) |= 2u;
             v39 = 1;
             *((_DWORD *)v10 + 14) |= 0x20000u;
             v50 = 1;
@@ -246,7 +246,7 @@ LABEL_61:
         v41 = 0;
         v42 = 0;
         v52 = *v20;
-        if ( *(_DWORD *)(v7 + 44) )
+        if ( *((_DWORD *)v7 + 11) )
         {
           while ( 1 )
           {
@@ -298,7 +298,7 @@ LABEL_61:
             }
             *v11 = v46;
 LABEL_49:
-            v7 = v60;
+            v7 = (__int64 *)v60;
             v10 = a2;
             v36 = v53;
             v38 = v51;
@@ -309,7 +309,7 @@ LABEL_33:
             v41 += 4096;
             ++v11;
             v16 += 4096LL;
-            if ( (unsigned int)++v42 >= *(_DWORD *)(v7 + 44) )
+            if ( (unsigned int)++v42 >= *((_DWORD *)v7 + 11) )
             {
               v8 = a1;
               break;

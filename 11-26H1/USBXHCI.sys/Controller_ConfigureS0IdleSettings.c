@@ -34,7 +34,7 @@ void __fastcall Controller_ConfigureS0IdleSettings(_QWORD *a1)
   v14 = 0;
   memset(v12, 0, 0x54uLL);
   memset(v13, 0, 0x48uLL);
-  if ( (a1[92] & 0x100000LL) != 0 )
+  if ( (a1[92] & 0x100000) != 0 )
   {
     v2 = a1 + 108;
     *((_DWORD *)a1 + 216) = 1;

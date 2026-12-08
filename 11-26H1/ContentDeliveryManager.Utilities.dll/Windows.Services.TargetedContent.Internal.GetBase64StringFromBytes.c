@@ -18,8 +18,8 @@ _QWORD *__fastcall Windows::Services::TargetedContent::Internal::GetBase64String
 {
   __int64 v6; // rax
   int v7; // eax
-  __int64 v8; // rbx
-  __int64 (__fastcall *v9)(__int64, __int64, _QWORD *); // rdi
+  __int64 *v8; // rbx
+  __int64 (__fastcall *v9)(__int64 *, __int64, _QWORD *); // rdi
   int v10; // eax
   int v12; // [rsp+20h] [rbp-20h]
   __int64 *v13; // [rsp+38h] [rbp-8h] BYREF
@@ -41,8 +41,8 @@ _QWORD *__fastcall Windows::Services::TargetedContent::Internal::GetBase64String
       v12);
   }
   *a1 = 0LL;
-  v8 = (__int64)v13;
-  v9 = *(__int64 (__fastcall **)(__int64, __int64, _QWORD *))(*v13 + 112);
+  v8 = v13;
+  v9 = *(__int64 (__fastcall **)(__int64 *, __int64, _QWORD *))(*v13 + 112);
   WindowsDeleteString(0LL);
   *a1 = 0LL;
   v10 = v9(v8, v15, a1);
@@ -55,7 +55,7 @@ _QWORD *__fastcall Windows::Services::TargetedContent::Internal::GetBase64String
       (const char *)(unsigned int)v10,
       v12);
   }
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v15);
-  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v13);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v15);
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((HSTRING_HEADER *)&v13);
   return a1;
 }

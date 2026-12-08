@@ -32,7 +32,7 @@ __int64 __fastcall WindowArrangementOperation::QueryReplaceView(
   __int64 v18; // rdx
   __int64 v20[2]; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
-  __int64 v22; // [rsp+70h] [rbp+30h] BYREF
+  struct IUnknown v22; // [rsp+70h] [rbp+30h] BYREF
   unsigned int v23; // [rsp+80h] [rbp+40h] BYREF
 
   v20[0] = 0LL;
@@ -60,7 +60,7 @@ LABEL_5:
     v13 = 233LL;
     goto LABEL_5;
   }
-  v22 = 0LL;
+  v22.lpVtbl = 0LL;
   v14 = v20[0];
   v15 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v20[0] + 48LL);
   v16 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v22);
@@ -68,17 +68,18 @@ LABEL_5:
   v12 = v17;
   if ( v17 >= 0 )
   {
-    v17 = (*(__int64 (__fastcall **)(_QWORD, __int64, struct IApplicationView *, _QWORD))(**(_QWORD **)(a1 + 64) + 248LL))(
+    v17 = (*(__int64 (__fastcall **)(_QWORD, IUnknownVtbl *, struct IApplicationView *, _QWORD))(**(_QWORD **)(a1 + 64)
+                                                                                               + 248LL))(
             *(_QWORD *)(a1 + 64),
-            v22,
+            v22.lpVtbl,
             a2,
             v23);
     v12 = v17;
     if ( v17 >= 0 )
     {
-      CAppLayoutOperation::_AddAnimationData((_QWORD *)(a1 + 24), v22, 1);
+      CAppLayoutOperation::_AddAnimationData((_QWORD *)(a1 + 24), (__int64)v22.lpVtbl, 1);
       *a4 |= 4u;
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v22);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v22);
       v12 = 0;
       goto LABEL_12;
     }
@@ -93,7 +94,7 @@ LABEL_5:
     v18,
     (__int64)"pcshell\\twinui\\tabletmode\\lib\\windowarrangementoperation.cpp",
     (const char *)(unsigned int)v17);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v22);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v22);
 LABEL_12:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v20);
   return v12;

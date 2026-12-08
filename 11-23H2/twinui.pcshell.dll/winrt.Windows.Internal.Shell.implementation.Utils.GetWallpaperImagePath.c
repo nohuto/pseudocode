@@ -164,7 +164,7 @@ LABEL_18:
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&pv);
   if ( ppv )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&ppv);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&ppv);
   }
   if ( v24 )
   {

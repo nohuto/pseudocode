@@ -22,7 +22,7 @@ __int64 __fastcall SHUserGetPasswordHint(unsigned __int16 *a1, PWSTR *a2)
     AccountProps = _GetAccountProps(a1, &v8, v5);
     if ( AccountProps >= 0 )
     {
-      AccountProps = IPropertyStore_GetString((__int64)v8, (__int64)&PKEY_SAM_PasswordHint, a2);
+      AccountProps = IPropertyStore_GetString(v8, (__int64)&PKEY_SAM_PasswordHint, a2);
       if ( AccountProps < 0 )
       {
         AccountProps = -2147024894;

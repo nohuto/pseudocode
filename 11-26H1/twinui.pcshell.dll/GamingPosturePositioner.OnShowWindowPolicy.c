@@ -186,7 +186,7 @@ LABEL_60:
       return 0LL;
     }
   }
-  GamingPosturePositioner::GetRootSwitchableView(v11, (__int64 *)&v52, (__int64)v49);
+  GamingPosturePositioner::GetRootSwitchableView(v11, (__int64 *)&v52, v49);
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_60149300>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60149300>::GetImpl'::`2'::impl) )
   {
     v24 = GamingPosturePositionerTelemetryProvider::Provider(v23);

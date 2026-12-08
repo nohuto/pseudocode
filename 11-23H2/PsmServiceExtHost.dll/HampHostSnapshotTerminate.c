@@ -33,10 +33,10 @@ struct _HAM_TERMINATION_HOST_BLOCK *__fastcall HampHostSnapshotTerminate(
   __int64 v18; // rdx
   PVOID *v19; // r13
   __int64 v20; // rax
-  BOOL v21; // edi
+  _BOOL8 v21; // rdi
   LARGE_INTEGER InterruptTime; // [rsp+40h] [rbp-38h] BYREF
   __int64 v23; // [rsp+48h] [rbp-30h] BYREF
-  int v25; // [rsp+A0h] [rbp+28h]
+  unsigned int v25; // [rsp+A0h] [rbp+28h]
 
   if ( *(_DWORD *)(a1 + 8) )
   {
@@ -81,7 +81,7 @@ struct _HAM_TERMINATION_HOST_BLOCK *__fastcall HampHostSnapshotTerminate(
         RtlReleaseSRWLockShared(v17);
         if ( v13 )
         {
-          v20 = (unsigned int)(v25 - v15);
+          v20 = v25 - (unsigned int)v15;
           if ( (unsigned int)v20 >= a5 )
           {
             v23 = 0LL;
@@ -94,13 +94,13 @@ struct _HAM_TERMINATION_HOST_BLOCK *__fastcall HampHostSnapshotTerminate(
         RtlWaitOnAddress(&v17[102], v19, 8uLL, v13);
         if ( a5 == -1 )
         {
-          v21 = 0;
+          LODWORD(v21) = 0;
         }
         else
         {
           RtlQueryUnbiasedInterruptTime(&InterruptTime);
           LODWORD(v15) = InterruptTime.QuadPart / 0x2710uLL;
-          v21 = v25 - (int)v15 > a5;
+          v21 = v25 - (unsigned int)v15 > a5;
         }
         HampHostAcquireLockSharedEx(v17, 0LL);
       }

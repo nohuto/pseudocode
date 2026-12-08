@@ -23,7 +23,7 @@ float *__fastcall CSecondaryD2DBitmap::GetPrefilteredRect(__int64 a1, float *a2,
   float v12; // [rsp+74h] [rbp+2Bh]
   float v13; // [rsp+78h] [rbp+2Fh]
   float v14; // [rsp+7Ch] [rbp+33h]
-  __int128 v15; // [rsp+80h] [rbp+37h] BYREF
+  _EVENT_DATA_DESCRIPTOR v15; // [rsp+80h] [rbp+37h] BYREF
 
   v4 = (float)a3[1];
   v5 = a3[2];
@@ -37,7 +37,7 @@ float *__fastcall CSecondaryD2DBitmap::GetPrefilteredRect(__int64 a1, float *a2,
   CMILMatrix::Scale((CMILMatrix *)v10, *(float *)(v8 + 208) / 96.0, *(float *)(v8 + 212) / 96.0, 1.0);
   v15 = 0LL;
   CMILMatrix::Transform2DBoundsHelper<0>((CMILMatrix *)v10, (struct MilRectF *)&v11, (float *)&v15);
-  PixelAlign((int *)&v11, (float *)&v15);
+  PixelAlign((int *)&v11, &v15);
   result = a2;
   *a2 = v11;
   a2[1] = v12;

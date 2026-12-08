@@ -13,7 +13,7 @@ char __fastcall KiInitializePriorityState(_BYTE *a1, struct _KPRCB *a2, __int64 
   char v6; // r9
   char result; // al
 
-  EffectivePriorityThread = KiQueryEffectivePriorityThread(a3, a2);
+  EffectivePriorityThread = KiQueryEffectivePriorityThread((_KTHREAD *)a3, a2);
   v6 = EffectivePriorityThread ^ *a1;
   result = EffectivePriorityThread & 0x7F;
   *a1 ^= v6 & 0x7F;

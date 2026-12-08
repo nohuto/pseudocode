@@ -39,52 +39,50 @@ void __fastcall CTouchProcessor::ProcessInput(
   char v15; // di
   char v16; // dl
   char v17; // r8
-  char *v18; // r12
+  LARGE_INTEGER *v18; // r12
   bool i; // cc
   bool *v20; // rdx
   LARGE_INTEGER *v21; // r14
-  __int64 v22; // rcx
+  LARGE_INTEGER *v22; // rcx
   LARGE_INTEGER *v23; // rbp
   __int64 v24; // rdx
-  __int64 v25; // r8
   LARGE_INTEGER PerformanceCounter; // rbx
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  bool v30; // al
-  __int64 v31; // r8
-  __int64 v32; // rcx
-  LARGE_INTEGER *v33; // rdx
-  LONGLONG v34; // rbx
-  bool v35; // zf
-  __int64 v36; // rdx
-  __int64 v37; // r8
-  LARGE_INTEGER *v38; // rax
-  struct CPointerInputFrame *v39; // rax
-  __int64 v40; // rcx
-  __int64 v41; // r8
-  const struct CPointerInputFrame *v42; // rbx
-  CTouchProcessor *v43; // rcx
-  __int64 v44; // r8
-  char v45; // bl
-  char v46; // si
-  __int64 v47; // rax
-  char v48; // bl
-  char v49; // si
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  __int64 v28; // r8
+  bool v29; // al
+  __int64 v30; // r8
+  __int64 v31; // rcx
+  LARGE_INTEGER *v32; // rdx
+  LONGLONG v33; // rbx
+  bool v34; // zf
+  __int64 v35; // rdx
+  __int64 v36; // r8
+  LARGE_INTEGER *v37; // rax
+  struct CPointerInputFrame *v38; // rax
+  __int64 v39; // rcx
+  const struct CPointerInputFrame *v40; // rbx
+  CTouchProcessor *v41; // rcx
+  __int64 v42; // r8
+  char v43; // bl
+  char v44; // si
+  __int64 v45; // rax
+  char v46; // bl
+  char v47; // si
   __int64 UserSessionState; // rax
-  _QWORD v51[4]; // [rsp+40h] [rbp-68h] BYREF
-  char v52; // [rsp+60h] [rbp-48h]
-  PERESOURCE *v53; // [rsp+68h] [rbp-40h]
-  __int64 v54; // [rsp+B0h] [rbp+8h]
-  void **v55; // [rsp+C0h] [rbp+18h] BYREF
-  int v56; // [rsp+C8h] [rbp+20h]
+  _QWORD v49[4]; // [rsp+40h] [rbp-68h] BYREF
+  char v50; // [rsp+60h] [rbp-48h]
+  PERESOURCE *v51; // [rsp+68h] [rbp-40h]
+  __int64 v52; // [rsp+B0h] [rbp+8h]
+  void **v53; // [rsp+C0h] [rbp+18h] BYREF
+  int v54; // [rsp+C8h] [rbp+20h]
 
   v8 = a4;
-  v51[0] = 0LL;
-  v52 = 0;
-  v53 = this + 4;
+  v49[0] = 0LL;
+  v50 = 0;
+  v51 = this + 4;
   ExEnterCriticalRegionAndAcquireResourceExclusive(this[4]);
-  CRefUnRefPointerMsgId::ReferenceAndThreadLock((CRefUnRefPointerMsgId *)v51, v11, v12);
+  CRefUnRefPointerMsgId::ReferenceAndThreadLock((CRefUnRefPointerMsgId *)v49, v11, v12);
   v14 = a7;
   *((_BYTE *)this + 40) = 0;
   *v14 = 0;
@@ -113,75 +111,75 @@ void __fastcall CTouchProcessor::ProcessInput(
       (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
   }
   LOBYTE(v13) = 19;
-  v54 = HMValidateHandleNoSecure(a2, v13);
-  v18 = (char *)a3 + v8;
-  for ( i = &a3[30] <= (LARGE_INTEGER *)((char *)a3 + v8); i; i = &a3[30] <= (LARGE_INTEGER *)v18 )
+  v52 = HMValidateHandleNoSecure(a2, v13);
+  v18 = (LARGE_INTEGER *)((char *)a3 + v8);
+  for ( i = &a3[30] <= (LARGE_INTEGER *)((char *)a3 + v8); i; i = &a3[30] <= v18 )
   {
-    InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v55, "ProcessTouchOrPenInput", 0LL);
+    InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v53, "ProcessTouchOrPenInput", 0LL);
     v21 = a3;
-    v22 = (__int64)a3;
+    v22 = a3;
     v23 = a3;
     a3 = (LARGE_INTEGER *)((char *)a3 + a3->LowPart);
-    if ( ApiSetSanitizeRIMCOMPLETEFRAME(v22) )
+    if ( ApiSetSanitizeRIMCOMPLETEFRAME((__int64)v22) )
     {
       PerformanceCounter = KeQueryPerformanceCounter(0LL);
-      v30 = isChildPartition(v28, v27, v29);
-      v32 = (__int64)&v21[18];
-      v33 = v21 + 9;
-      if ( v30 )
+      v29 = isChildPartition(v27, v26, v28);
+      v31 = (__int64)&v21[18];
+      v32 = v21 + 9;
+      if ( v29 )
       {
-        v33 = v21 + 18;
+        v32 = v21 + 18;
       }
-      *v33 = PerformanceCounter;
-      if ( !v54 )
+      *v32 = PerformanceCounter;
+      if ( !v52 )
       {
-        v56 = 0x20000;
+        v54 = 0x20000;
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 814);
       }
-      v34 = *(_QWORD *)(v54 + 2288);
-      v35 = !isChildPartition(v32, (__int64)v33, v31);
-      v38 = v23 + 8;
-      if ( !v35 )
+      v33 = *(_QWORD *)(v52 + 2288);
+      v34 = !isChildPartition(v31, (__int64)v32, v30);
+      v37 = v23 + 8;
+      if ( !v34 )
       {
-        v38 = v23 + 17;
+        v37 = v23 + 17;
       }
-      v38->QuadPart = v34;
+      v37->QuadPart = v33;
       InputTraceLogging::TelemetryDebug::Pointer::ProcessInput(
         (const struct TELEMETRY_POINTER_FRAME_TIMES *)&v23[6],
-        v36,
-        v37);
-      v39 = CTouchProcessor::CommitRimCompleteFrame(this, (struct RIMCOMPLETEFRAME *)v23, 0, 0);
-      v42 = v39;
-      if ( v39 )
+        v35,
+        v36);
+      v38 = CTouchProcessor::CommitRimCompleteFrame(this, (struct RIMCOMPLETEFRAME *)v23, 0, 0);
+      v40 = v38;
+      if ( v38 )
       {
-        CTouchProcessor::ReferenceFrameInt(v40, (__int64)v39);
-        CTouchProcessor::AddUndispatchedFrameToThreadFrameList(v43, v42);
-        CTouchProcessor::CheckAndSendFindMyPenWnf((LARGE_INTEGER *)this, v42);
-        if ( CTouchProcessor::ProcessDelayZonePalmRejection((CTouchProcessor *)this, v42, v44) )
+        CTouchProcessor::ReferenceFrameInt(v39, (__int64)v38);
+        CTouchProcessor::AddUndispatchedFrameToThreadFrameList(v41, v40);
+        CTouchProcessor::CheckAndSendFindMyPenWnf((LARGE_INTEGER *)this, v40);
+        if ( CTouchProcessor::ProcessDelayZonePalmRejection((CTouchProcessor *)this, v40, v42) )
         {
-          CTouchProcessor::ProcessInputPostDelayZonePalmRejection(this, v42, (struct RIMCOMPLETEFRAME *)v23);
+          CTouchProcessor::ProcessInputPostDelayZonePalmRejection(this, v40, (struct RIMCOMPLETEFRAME *)v23);
         }
         else
         {
-          InputTraceLogging::Pointer::BufferInDelayZone(v42);
+          InputTraceLogging::Pointer::BufferInDelayZone(v40);
         }
       }
       else
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-          || (v48 = 1, WPP_GLOBAL_Control->Level < 2u) )
+          || (v46 = 1, WPP_GLOBAL_Control->Level < 2u) )
         {
-          v48 = 0;
+          v46 = 0;
         }
-        v49 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-        if ( v48 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        v47 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+        if ( v46 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v24, v41);
+          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v24);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
-            v48,
-            v49,
+            v46,
+            v47,
             *(void **)(UserSessionState + 70512),
             2u,
             4u,
@@ -192,31 +190,31 @@ void __fastcall CTouchProcessor::ProcessInput(
     }
     else
     {
-      v45 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      v43 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
          && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
          && WPP_GLOBAL_Control->Level >= 2u;
-      v46 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-      if ( v45 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      v44 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      if ( v43 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v47 = W32GetUserSessionState(WPP_GLOBAL_Control, v24, v25);
+        v45 = W32GetUserSessionState(WPP_GLOBAL_Control, v24);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v45,
-          v46,
-          *(void **)(v47 + 70512),
+          v43,
+          v44,
+          *(void **)(v45 + 70512),
           2u,
           4u,
           0xBu,
           (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
       }
     }
-    InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v55, v24);
+    InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v53, v24);
   }
   v20 = a7;
   *a7 = *((_BYTE *)this + 40);
-  if ( a3 != (LARGE_INTEGER *)v18 )
+  if ( a3 != v18 )
   {
-    v56 = 0x20000;
+    v54 = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 864);
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -241,6 +239,6 @@ void __fastcall CTouchProcessor::ProcessInput(
       0xDu,
       (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
   }
-  CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((CRefUnRefPointerMsgId *)v51, (__int64)v20);
-  ExReleaseResourceAndLeaveCriticalRegion(*v53);
+  CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((CRefUnRefPointerMsgId *)v49, (__int64)v20);
+  ExReleaseResourceAndLeaveCriticalRegion(*v51);
 }

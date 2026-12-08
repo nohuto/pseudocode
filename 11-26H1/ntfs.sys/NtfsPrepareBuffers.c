@@ -113,7 +113,7 @@ __int64 __fastcall NtfsPrepareBuffers(
   if ( v19 )
   {
 LABEL_19:
-    v16 = NtfsPlanComplexIoRuns(a1, (__int64)a2, v10, v29, v15, a6, (unsigned int *)a7, a8);
+    v16 = NtfsPlanComplexIoRuns(a1, a2, v10, v29, v15, a6, (unsigned int *)a7, a8);
   }
   else
   {

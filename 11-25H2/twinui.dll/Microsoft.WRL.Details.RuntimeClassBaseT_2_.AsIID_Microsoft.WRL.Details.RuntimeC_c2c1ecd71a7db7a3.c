@@ -14,14 +14,13 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
         _QWORD *a3)
 {
   _QWORD *v4; // r8
-  _DWORD *v5; // r9
+  struct _GUID *v5; // r9
   __int64 v6; // r10
   unsigned int v7; // ebx
   int CanCastTo; // eax
 
   *a3 = 0LL;
-  if ( !*(_DWORD *)a2
-    && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+  if ( *(_QWORD *)a2 == __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
     && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
     && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {

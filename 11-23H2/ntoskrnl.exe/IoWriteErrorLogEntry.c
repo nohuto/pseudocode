@@ -86,7 +86,7 @@ void __stdcall IoWriteErrorLogEntry(PVOID ElEntry)
         SchedulerAssist[5] &= v11;
         if ( v5 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

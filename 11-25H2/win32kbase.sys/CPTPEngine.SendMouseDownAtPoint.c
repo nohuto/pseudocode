@@ -13,11 +13,11 @@
 
 void __fastcall CPTPEngine::SendMouseDownAtPoint(struct tagPOINT *this, int a2, struct tagPOINT a3, __int64 a4)
 {
-  int v4; // esi
+  LONG v4; // esi
   char v5; // r15
   LONG x; // eax
-  CPTPEngine *v10; // rcx
-  int v11; // eax
+  struct tagPOINT *v10; // rcx
+  LONG v11; // eax
   int v12; // edx
   LONG v13; // eax
   __int128 v14; // [rsp+20h] [rbp-40h]
@@ -33,7 +33,7 @@ void __fastcall CPTPEngine::SendMouseDownAtPoint(struct tagPOINT *this, int a2, 
   if ( a2 == 2 )
   {
     x = this[421].x;
-    v10 = (CPTPEngine *)this;
+    v10 = this;
     if ( (x & 8) == 0 )
     {
       v4 = 4;
@@ -52,7 +52,7 @@ LABEL_6:
       goto LABEL_7;
     }
     v13 = this[421].x;
-    v10 = (CPTPEngine *)this;
+    v10 = this;
     if ( (v13 & 0x10) == 0 )
     {
       v4 = 16;

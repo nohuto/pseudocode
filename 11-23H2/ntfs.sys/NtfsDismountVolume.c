@@ -138,7 +138,7 @@ __int64 __fastcall NtfsDismountVolume(PVOID Context1, _IRP *a2)
   v66 = 0;
   v4 = a2->Tail.Overlay.CurrentStackLocation->FileObject;
   FileObject = v4;
-  NtfsDecodeFileObject((__int64)Context1, (__int64)v4, (__int64)P, &v70, (__int64)&v72, (__int64)&v67, 1);
+  NtfsDecodeFileObject((__int64)Context1, v4, (__int64)P, &v70, (__int64)&v72, (__int64)&v67, 1);
   if ( Context1 && (ActivityIdThread = (LPCGUID)*((_QWORD *)Context1 + 14)) != 0LL
     || (ActivityIdThread = IoGetActivityIdThread()) != 0LL )
   {
@@ -472,7 +472,7 @@ LABEL_89:
       *(_QWORD *)v68 = v38 + 32;
     }
     NtfsFillVcbVolumeGuid(v37);
-    NtfsRepairGetVolumeId(v37, *(_QWORD *)(v37 + 96), 1, (__int64)P, &v61);
+    NtfsRepairGetVolumeId(v37, *(_QWORD *)(v37 + 96), 1, (UNICODE_STRING *)P, &v61);
     if ( (Microsoft_Windows_NtfsEnableBits & 0x1000000) != 0 )
     {
       v40 = *((_DWORD *)v35 + 1685);

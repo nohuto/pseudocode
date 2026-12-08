@@ -22,7 +22,7 @@
 __int64 __fastcall MagnifierSpeech::VoiceList::GetLegacyDisplayName(__int64 a1, _QWORD *a2, __int64 a3)
 {
   __int64 v6; // r8
-  _WORD *v7; // rcx
+  _QWORD *v7; // rcx
   unsigned __int64 v8; // rax
   unsigned __int64 v9; // r15
   __int64 v10; // r14
@@ -46,7 +46,7 @@ __int64 __fastcall MagnifierSpeech::VoiceList::GetLegacyDisplayName(__int64 a1, 
   v7 = a2;
   if ( a2[3] > 7uLL )
   {
-    v7 = (_WORD *)*a2;
+    v7 = (_QWORD *)*a2;
   }
   v8 = std::_Traits_find_ch<std::char_traits<unsigned short>>(v7, a2[2], v6, 92);
   v9 = v8;

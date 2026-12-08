@@ -22,7 +22,7 @@ __int64 __fastcall CVirtualDesktopManager::UpdateWallpaperPathForAllDesktops(CVi
   int Desktops; // eax
   unsigned int v5; // ebx
   int v6; // eax
-  __int64 v8[2]; // [rsp+20h] [rbp-40h] BYREF
+  struct tagRECT v8; // [rsp+20h] [rbp-40h] BYREF
   unsigned int v9; // [rsp+30h] [rbp-30h] BYREF
   __int64 v10[2]; // [rsp+38h] [rbp-28h] BYREF
   int v11; // [rsp+48h] [rbp-18h] BYREF
@@ -37,21 +37,19 @@ __int64 __fastcall CVirtualDesktopManager::UpdateWallpaperPathForAllDesktops(CVi
   if ( Desktops >= 0 )
   {
     details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-      (__int64)v8,
-      (__int64)v14);
+      &v8,
+      v14);
     details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::begin(
-      (__int64)v8,
+      (__int64)&v8,
       (__int64)&v9);
-    details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(
-      (__int64)v8,
-      (__int64)&v11);
+    details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(&v8, (__int64)&v11);
     while ( 1 )
     {
       if ( v9 == v11 && v10[1] == v12[1] )
       {
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v12);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v10);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v8);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v8.left);
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v14);
         return 0LL;
       }
@@ -79,7 +77,7 @@ __int64 __fastcall CVirtualDesktopManager::UpdateWallpaperPathForAllDesktops(CVi
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v15);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v12);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v10);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v8);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v8.left);
   }
   else
   {

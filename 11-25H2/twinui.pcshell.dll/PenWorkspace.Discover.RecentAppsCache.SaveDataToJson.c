@@ -116,9 +116,9 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::SaveDataToJson(
   __int64 v92; // rdx
   __int64 v93; // rdx
   __int64 v94; // rdx
-  __int64 *v95; // rsi
-  __int64 v96; // rsi
-  __int64 (__fastcall *v97)(__int64, PVOID, __int64); // rbx
+  struct Windows::Data::Json::IJsonObject **v95; // rsi
+  struct Windows::Data::Json::IJsonObject *v96; // rsi
+  __int64 (__fastcall *v97)(struct Windows::Data::Json::IJsonObject *, PVOID, __int64); // rbx
   __int64 v98; // rdi
   HSTRING_HEADER *v99; // rax
   HSTRING v100; // [rsp+20h] [rbp-79h] BYREF
@@ -135,12 +135,12 @@ __int64 __fastcall PenWorkspace::Discover::RecentAppsCache::SaveDataToJson(
   int v111; // [rsp+7Ch] [rbp-1Dh]
   __int64 (__fastcall ***v112)(_QWORD, GUID *, _QWORD); // [rsp+80h] [rbp-19h] BYREF
   __int64 v113; // [rsp+88h] [rbp-11h]
-  __int64 *v114; // [rsp+90h] [rbp-9h]
+  struct Windows::Data::Json::IJsonObject **v114; // [rsp+90h] [rbp-9h]
   HSTRING_HEADER hstringHeader; // [rsp+98h] [rbp-1h] BYREF
   HSTRING string; // [rsp+B0h] [rbp+17h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+5Fh]
 
-  v114 = (__int64 *)a2;
+  v114 = a2;
   v2 = 0LL;
   *a2 = 0LL;
   v105 = 0LL;
@@ -247,7 +247,7 @@ LABEL_8:
       if ( v18 >= 0 )
       {
         v96 = *v95;
-        v97 = *(__int64 (__fastcall **)(__int64, PVOID, __int64))(*(_QWORD *)v96 + 56LL);
+        v97 = *(__int64 (__fastcall **)(struct Windows::Data::Json::IJsonObject *, PVOID, __int64))(*(_QWORD *)v96 + 56LL);
         v98 = v109;
         v99 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(
                 &hstringHeader,

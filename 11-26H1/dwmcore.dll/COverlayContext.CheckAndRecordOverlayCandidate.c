@@ -85,7 +85,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   int v49; // r15d
   char v50; // r14
   char v51; // di
-  char v52; // si
+  _BOOL8 v52; // rsi
   int v53; // ebx
   _QWORD *v54; // rax
   __int64 v55; // rdx
@@ -163,7 +163,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
   __int128 v128; // [rsp+318h] [rbp+1B0h]
   __int128 v129; // [rsp+328h] [rbp+1C0h]
   __int128 v130; // [rsp+338h] [rbp+1D0h]
-  __int128 v131[2]; // [rsp+348h] [rbp+1E0h] BYREF
+  struct D2D_RECT_F v131[2]; // [rsp+348h] [rbp+1E0h] BYREF
 
   v14 = this;
   v15 = a5;
@@ -273,7 +273,7 @@ __int64 __fastcall COverlayContext::CheckAndRecordOverlayCandidate(
                           v106.m128i_i32,
                           v13);
       v106 = v42;
-      v131[0] = (__int128)v42;
+      v131[0] = (struct D2D_RECT_F)v42;
       IsEmpty = TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IsEmpty(v131);
       v43 = (_QWORD *)(*(__int64 (__fastcall **)(struct ISwapChainRealization *, float **))(*(_QWORD *)a5 + 64LL))(
                         a5,
@@ -478,9 +478,8 @@ LABEL_50:
               goto LABEL_77;
             }
 LABEL_58:
-            v68 = (RenderTargetInfo *)(*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)(*((_QWORD *)v14 + 7)
-                                                                                                 + 8LL)
-                                                                                     + 24LL))(
+            v68 = (RenderTargetInfo *)(*(__int64 (__fastcall **)(__int64, struct D2D_RECT_F *))(*(_QWORD *)(*((_QWORD *)v14 + 7) + 8LL)
+                                                                                              + 24LL))(
                                         *((_QWORD *)v14 + 7) + 8LL,
                                         v131);
             if ( !RenderTargetInfo::IsHDR(v68)
@@ -512,7 +511,7 @@ LABEL_58:
                     v122.m128i_i64[1] = __PAIR64__(v126.left, v125.bottom);
                     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)v14 + 7) + 256LL))(*((_QWORD *)v14 + 7));
                     v69 = COverlayContext::AnyDesktopPlaneScaling(v14);
-                    CMonitorTransform::GetClipBox(v70, (__int64)v131, v69);
+                    CMonitorTransform::GetClipBox(v70, v131, v69);
                     v56 = TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(
                             (unsigned int *)v131,
                             (unsigned int *)&v122)
@@ -586,7 +585,7 @@ LABEL_58:
                     (__int64)v119,
                     (__int64)v117,
                     (__int128 *)v106.m128i_i8,
-                    v131,
+                    (__int128 *)v131,
                     v74,
                     v56,
                     v98);

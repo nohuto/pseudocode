@@ -73,7 +73,7 @@ __int64 __fastcall CDefView::_ReInitialize(CDefView *this)
             {
               v3 = 0;
               CDefView::_ClearCachedSelection(this);
-              SafeRelease<IViewSettings>((__int64 *)this + 146);
+              SafeRelease<IViewSettings>((IUnknown *)this + 146);
               v6 = (void *)*((_QWORD *)this + 147);
               *((_DWORD *)this + 245) = 0;
               *((_DWORD *)this + 302) = 0;

@@ -25,25 +25,25 @@ __int64 __fastcall CReadingPaneCallback::OnError(CReadingPaneCallback *this, con
   _WORD *v7; // rbx
   __int64 *v8; // rax
   __int64 v9; // rax
-  __int64 v11[2]; // [rsp+20h] [rbp-38h] BYREF
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+20h] [rbp-38h] BYREF
   _WORD *v12; // [rsp+30h] [rbp-28h] BYREF
 
   CReadingPaneCallback::OnUnload((IUnknown **)this, *(_DWORD *)a2);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_54644138>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_54644138>::GetImpl'::`2'::impl) )
   {
     v4 = *(_DWORD *)a2;
-    v5 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)this + 6, v11);
+    v5 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)this + 6, &v11);
     *(_DWORD *)(tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v5) + 20) = v4;
-    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(v11);
+    tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v11);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&v12);
     v6 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::operator&((void **)&v12);
     if ( StringFromCLSID((const IID *const)((char *)a2 + 4), (LPOLESTR *)v6) >= 0 )
     {
       v7 = v12;
-      v8 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)this + 6, v11);
+      v8 = tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::operator->((_QWORD *)this + 6, &v11);
       v9 = tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::operator->(v8);
       std::wstring::operator=((char *)(v9 + 24), v7);
-      tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(v11);
+      tip::test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>::~test_data_control<PreviewPaneTip::_tip_PreviewPaneTest>(&v11);
     }
     tip::tip_test<_tip_ContextMenuCreationTest>::complete((__int64 *)this + 6);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v12);

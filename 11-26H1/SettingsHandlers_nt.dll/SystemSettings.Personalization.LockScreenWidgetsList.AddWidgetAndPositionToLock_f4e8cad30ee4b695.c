@@ -57,18 +57,18 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
   volatile signed __int32 **v4; // rax
   int v5; // eax
   struct SystemSettings::Personalization::LockScreenWidgetSetting *v6; // r14
-  __int64 *v7; // rsi
-  volatile signed __int32 *v8; // rax
+  PVOID Ptr; // rsi
+  PVOID v8; // rax
   int Size; // eax
   volatile signed __int32 **v10; // rax
-  __int64 *v11; // rdi
-  __int64 *v12; // rbx
+  void *v11; // rdi
+  void *v12; // rbx
   int v13; // eax
   __int64 v14; // rbx
   unsigned int i; // r15d
   int v16; // eax
   int v17; // eax
-  __int64 v18; // rdi
+  _BYTE *v18; // rdi
   SystemSettings::Personalization::LockScreenWidgetsSingleton *Instance; // rax
   int v20; // eax
   unsigned int j; // ebx
@@ -81,22 +81,22 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
   unsigned int v28; // eax
   unsigned int v29; // r15d
   int v30; // eax
-  __int64 *v31; // rdi
+  _BYTE *v31; // rdi
   int v32; // eax
   SystemSettings::Personalization::LockScreenWidgetsSingleton *v33; // rax
   unsigned int v34; // ebx
   unsigned int v35; // r15d
   int v36; // eax
-  volatile signed __int32 *v37; // rax
+  PVOID v37; // rax
   signed int v38; // ebx
   __int64 v39; // rax
   __int64 v40; // rdx
   __int64 *v41; // rdi
-  __int64 *v42; // rbx
+  void *v42; // rbx
   int v43; // eax
   winrt::hstring *ConnectionCost; // rax
   unsigned int v45; // r15d
-  __int64 *v46; // r15
+  void *v46; // r15
   wil *v47; // rcx
   __int64 v48; // rbx
   __int64 v49; // rdi
@@ -105,12 +105,12 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
   int v52; // [rsp+20h] [rbp-178h]
   int v53; // [rsp+20h] [rbp-178h]
   char v54[8]; // [rsp+30h] [rbp-168h] BYREF
-  volatile signed __int32 *v55; // [rsp+38h] [rbp-160h] BYREF
+  RTL_SRWLOCK v55; // [rsp+38h] [rbp-160h] BYREF
   char v56; // [rsp+40h] [rbp-158h]
   char v57; // [rsp+41h] [rbp-157h]
-  __int64 *v58; // [rsp+48h] [rbp-150h] BYREF
+  RTL_SRWLOCK v58; // [rsp+48h] [rbp-150h] BYREF
   WCHAR *v59; // [rsp+50h] [rbp-148h] BYREF
-  __int64 v60; // [rsp+58h] [rbp-140h] BYREF
+  _BYTE *v60; // [rsp+58h] [rbp-140h] BYREF
   volatile signed __int32 *v61; // [rsp+60h] [rbp-138h] BYREF
   unsigned int v62; // [rsp+68h] [rbp-130h] BYREF
   volatile signed __int32 *v63; // [rsp+70h] [rbp-128h] BYREF
@@ -163,18 +163,18 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
         v6 = v65;
         if ( v65 )
         {
-          v55 = 0LL;
-          (**(void (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetSetting *, void *, volatile signed __int32 **))v65)(
+          v55.Ptr = 0LL;
+          (**(void (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetSetting *, void *, RTL_SRWLOCK *))v65)(
             v65,
             &winrt::impl::guid_v<SystemSettings::DataModel::ISettingItem>,
             &v55);
-          v7 = (__int64 *)v55;
-          v64 = v55;
-          v8 = v55;
+          Ptr = v55.Ptr;
+          v64 = (volatile signed __int32 *)v55.Ptr;
+          v8 = v55.Ptr;
         }
         else
         {
-          v7 = 0LL;
+          Ptr = 0LL;
           v64 = 0LL;
           v8 = 0LL;
         }
@@ -202,28 +202,28 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
         }
         v10 = tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::operator->(
                 &v61,
-                &v55);
-        v11 = (__int64 *)v62;
+                (volatile signed __int32 **)&v55);
+        v11 = (void *)v62;
         *((_DWORD *)*v10 + 68) = v62;
-        tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>(&v55);
-        v12 = (__int64 *)*((_QWORD *)SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance() + 33);
-        v55 = (volatile signed __int32 *)v12;
+        tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>((volatile signed __int32 **)&v55);
+        v12 = (void *)*((_QWORD *)SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance() + 33);
+        v55.Ptr = v12;
         if ( (unsigned __int64)v12 < 4 )
         {
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_58146768>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_58146768>::GetImpl'::`2'::impl) )
           {
             if ( (unsigned int)v11 >= 4 )
             {
-              v14 = (__int64)v7;
-              v58 = v7;
-              Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v58);
+              v14 = (__int64)Ptr;
+              v58.Ptr = Ptr;
+              Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v58);
               for ( i = (_DWORD)v11 - 1; ; --i )
               {
                 v60 = 0LL;
                 v16 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
                         *((_QWORD *)v3 + 26),
                         i,
-                        &v60);
+                        (__int64 *)&v60);
                 if ( v16 < 0 )
                 {
                   wil::details::in1diag3::Throw_Hr(
@@ -247,30 +247,30 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                     v53);
                 }
                 v18 = v60;
-                if ( v14 != v60 )
+                if ( (_BYTE *)v14 != v60 )
                 {
                   if ( v14 )
                   {
                     winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v58);
                   }
-                  v14 = v18;
-                  v58 = (__int64 *)v18;
-                  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v58);
+                  v14 = (__int64)v18;
+                  v58.Ptr = v18;
+                  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v58);
                   v18 = v60;
                 }
-                if ( v18 && (*(_BYTE *)(v18 + 414) || *(_BYTE *)(v18 + 415)) )
+                if ( v18 && (v18[414] || v18[415]) )
                 {
                   break;
                 }
                 if ( v18 )
                 {
-                  winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref(&v60);
+                  winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v60);
                 }
               }
-              if ( *(_BYTE *)(v18 + 415) )
+              if ( v18[415] )
               {
                 SystemSettings::Personalization::LockScreenWidgetSetting::DeleteWidgetInstanceAndClearProperties(
-                  v18,
+                  (__int64)v18,
                   v54);
               }
               *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::operator->(
@@ -282,10 +282,10 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
               Instance = SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance();
               SystemSettings::Personalization::LockScreenWidgetsSingleton::WidgetCountWithoutRec(
                 Instance,
-                (__int64)v55 + 1);
+                (__int64)v55.Ptr + 1);
               if ( v60 )
               {
-                winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref(&v60);
+                winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v60);
               }
               if ( v14 )
               {
@@ -297,7 +297,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
               v13 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
                       *((_QWORD *)v3 + 26),
                       0,
-                      (__int64)v7,
+                      (__int64)Ptr,
                       1);
               if ( v13 < 0 )
               {
@@ -310,9 +310,9 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
               }
               *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::operator->(
                             &v61,
-                            &v55)
+                            (volatile signed __int32 **)&v55)
               + 278) = 1;
-              tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>(&v55);
+              tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>((volatile signed __int32 **)&v55);
               v56 = 1;
             }
             LODWORD(v60) = 0;
@@ -330,7 +330,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
             }
             for ( j = 0; j < (unsigned int)v60; ++j )
             {
-              v55 = 0LL;
+              v55.Ptr = 0LL;
               v22 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
                       *((_QWORD *)v3 + 26),
                       j,
@@ -344,8 +344,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                   (const char *)(unsigned int)v22,
                   v53);
               }
-              v58 = (__int64 *)v55;
-              Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v58);
+              v58.Ptr = v55.Ptr;
+              Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v58);
               if ( SystemSettings::Personalization::SetPositionPropertyForWidget((__int64 *)&v58, j) )
               {
                 *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::operator->(
@@ -354,7 +354,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                 + 280) = 1;
                 tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>(&v63);
               }
-              if ( v55 )
+              if ( v55.Ptr )
               {
                 winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v55);
               }
@@ -365,7 +365,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
             v23 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
                     *((_QWORD *)v3 + 26),
                     0,
-                    (__int64)v7,
+                    (__int64)Ptr,
                     1);
             if ( v23 < 0 )
             {
@@ -378,9 +378,9 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
             }
             *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::operator->(
                           &v61,
-                          &v55)
+                          (volatile signed __int32 **)&v55)
             + 278) = 1;
-            tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>(&v55);
+            tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>((volatile signed __int32 **)&v55);
             v56 = 1;
             LODWORD(v60) = 0;
             v24 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::get_Size(
@@ -397,7 +397,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
             }
             for ( k = 0; k < (unsigned int)v60; ++k )
             {
-              v55 = 0LL;
+              v55.Ptr = 0LL;
               v26 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
                       *((_QWORD *)v3 + 26),
                       k,
@@ -411,8 +411,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                   (const char *)(unsigned int)v26,
                   v53);
               }
-              v58 = (__int64 *)v55;
-              Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v58);
+              v58.Ptr = v55.Ptr;
+              Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v58);
               if ( SystemSettings::Personalization::SetPositionPropertyForWidget((__int64 *)&v58, k) )
               {
                 *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::operator->(
@@ -421,7 +421,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                 + 280) = 1;
                 tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>(&v63);
               }
-              if ( v55 )
+              if ( v55.Ptr )
               {
                 winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v55);
               }
@@ -442,7 +442,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
               {
                 break;
               }
-              v58 = 0LL;
+              v58.Ptr = 0LL;
               v30 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
                       *((_QWORD *)v3 + 26),
                       v27,
@@ -456,15 +456,15 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                   (const char *)(unsigned int)v30,
                   v53);
               }
-              v31 = v58;
-              if ( v58 )
+              v31 = v58.Ptr;
+              if ( v58.Ptr )
               {
-                if ( *((_BYTE *)v58 + 414) || (LODWORD(v60) = v29, *((_BYTE *)v58 + 415)) )
+                if ( *((_BYTE *)v58.Ptr + 414) || (LODWORD(v60) = v29, *((_BYTE *)v58.Ptr + 415)) )
                 {
                   v32 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::SetAt(
                           *((_QWORD *)v3 + 26),
                           v27,
-                          (__int64)v7);
+                          (__int64)Ptr);
                   if ( v32 < 0 )
                   {
                     wil::details::in1diag3::Throw_Hr(
@@ -483,8 +483,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                   v33 = SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance();
                   SystemSettings::Personalization::LockScreenWidgetsSingleton::WidgetCountWithoutRec(
                     v33,
-                    (__int64)v55 + 1);
-                  if ( !*((_BYTE *)v31 + 415)
+                    (__int64)v55.Ptr + 1);
+                  if ( !v31[415]
                     && *((_BYTE *)SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance() + 237) )
                   {
                     v35 = v62;
@@ -506,7 +506,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                       {
                         break;
                       }
-                      v55 = 0LL;
+                      v55.Ptr = 0LL;
                       v36 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
                               *((_QWORD *)v3 + 26),
                               v34,
@@ -520,8 +520,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                           (const char *)(unsigned int)v36,
                           v53);
                       }
-                      v37 = v55;
-                      if ( v55 && (*((_BYTE *)v55 + 415) || *((_BYTE *)v55 + 414)) )
+                      v37 = v55.Ptr;
+                      if ( v55.Ptr && (*((_BYTE *)v55.Ptr + 415) || *((_BYTE *)v55.Ptr + 414)) )
                       {
                         std::unordered_map<unsigned int,winrt::com_ptr<SystemSettings::DataModel::ISettingItem>>::_Insert_or_assign<unsigned int const &,winrt::com_ptr<SystemSettings::DataModel::ISettingItem> &>(
                           &v69,
@@ -529,7 +529,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                           (unsigned __int8 *)&v63,
                           (__int64 *)&v55);
                         v34 = (unsigned int)v63;
-                        v37 = v55;
+                        v37 = v55.Ptr;
                       }
                       if ( v37 )
                       {
@@ -537,15 +537,15 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                       }
                     }
                   }
-                  if ( v58 )
+                  if ( v58.Ptr )
                   {
                     winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v58);
                   }
-                  v38 = v60;
+                  v38 = (int)v60;
                   if ( (int)v60 >= 0 )
                   {
                     SystemSettings::Personalization::LockScreenHelper::GetWidgetCanvasExtensionForLock((const wchar_t **)&v55);
-                    if ( v55 )
+                    if ( v55.Ptr )
                     {
                       *(_QWORD *)&v67[0] = *(_QWORD *)v59;
                       winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetCanvasExtension<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetCanvasExtension>::GetProperties(
@@ -558,7 +558,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                       v72[0] = *(_QWORD *)winrt::hstring::hstring((winrt::hstring *)&v59, (__int64)v67);
                       winrt::param::hstring::hstring((winrt::param::hstring *)v73, L"position");
                       winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::hstring>,winrt::hstring,winrt::hstring>::Insert(
-                        &v58,
+                        (__int64 **)&v58,
                         v73,
                         v72);
                       winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v59);
@@ -574,9 +574,9 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                     if ( v54[0] && v71 )
                     {
                       v41 = (__int64 *)*v70;
-                      v42 = *(__int64 **)(*v70 + 24);
-                      v55 = (volatile signed __int32 *)v42;
-                      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v55);
+                      v42 = *(void **)(*v70 + 24);
+                      v55.Ptr = v42;
+                      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v55);
                       while ( 1 )
                       {
                         v41 = (__int64 *)*v41;
@@ -589,8 +589,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                           *((_DWORD *)v41 + 4),
                           (__int64)v42);
                         v45 = *((_DWORD *)v41 + 4);
-                        v58 = v42;
-                        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v58);
+                        v58.Ptr = v42;
+                        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v58);
                         if ( SystemSettings::Personalization::SetPositionPropertyForWidget((__int64 *)&v58, v45) )
                         {
                           *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::operator->(
@@ -599,7 +599,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                           + 280) = 1;
                           tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>((volatile signed __int32 **)&v59);
                         }
-                        v46 = (__int64 *)v41[3];
+                        v46 = (void *)v41[3];
                         if ( v42 != v46 )
                         {
                           if ( v42 )
@@ -607,8 +607,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                             winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v55);
                           }
                           v42 = v46;
-                          v55 = (volatile signed __int32 *)v46;
-                          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v55);
+                          v55.Ptr = v46;
+                          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v55);
                         }
                         v35 = v62;
                       }
@@ -628,8 +628,8 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                             (const char *)(unsigned int)v43,
                             v53);
                         }
-                        v58 = v42;
-                        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v58);
+                        v58.Ptr = v42;
+                        Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v58);
                         if ( SystemSettings::Personalization::SetPositionPropertyForWidget((__int64 *)&v58, v35 + 1) )
                         {
                           *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsListAddWidgetTest,_tip_LockScreenSettingsListAddWidgetTest>>::operator->(
@@ -648,7 +648,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
                   break;
                 }
               }
-              if ( v58 )
+              if ( v58.Ptr )
               {
                 winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v58);
               }
@@ -666,7 +666,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::AddWidge
         v59 = (WCHAR *)winrt::hstring::c_str(ConnectionCost);
         PersonalizeSettingsTelemetry::LockScreenSettingsListNewWidgetAdded<unsigned short const *>((const WCHAR **)&v59);
         winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v67);
-        if ( v7 )
+        if ( Ptr )
         {
           winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v64);
         }

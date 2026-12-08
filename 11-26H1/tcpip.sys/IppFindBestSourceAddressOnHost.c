@@ -12,19 +12,19 @@
  *     memmove
  */
 
-__int64 __fastcall IppFindBestSourceAddressOnHost(__int64 *a1, int *a2, int *a3, char a4)
+__int64 __fastcall IppFindBestSourceAddressOnHost(__int64 *a1, IN6_ADDR *a2, int *a3, char a4)
 {
   __int64 v4; // r15
   __int64 v6; // rax
   __int64 v7; // r8
-  __int64 (__fastcall *v8)(int *); // rax
+  __int64 (__fastcall *v8)(IN6_ADDR *); // rax
   int v9; // edi
   char *v10; // rsi
   int v11; // ecx
-  __int128 *v12; // rdi
+  IN6_ADDR *v12; // rdi
   KIRQL v13; // r14
   unsigned int v14; // r10d
-  __int128 *v15; // rdx
+  IN6_ADDR *v15; // rdx
   char *v16; // r11
   _BYTE *v17; // r9
   unsigned int i; // eax
@@ -90,7 +90,7 @@ __int64 __fastcall IppFindBestSourceAddressOnHost(__int64 *a1, int *a2, int *a3,
   v69 = v4;
   *(_QWORD *)v60 = 0LL;
   v7 = *(_QWORD *)(v6 + 16);
-  v8 = *(__int64 (__fastcall **)(int *))(v6 + 168);
+  v8 = *(__int64 (__fastcall **)(IN6_ADDR *))(v6 + 168);
   v68 = 0;
   v67 = 0;
   v9 = *(unsigned __int16 *)(v7 + 6);
@@ -100,13 +100,13 @@ __int64 __fastcall IppFindBestSourceAddressOnHost(__int64 *a1, int *a2, int *a3,
   v70 = 0LL;
   if ( v9 == 16 )
   {
-    v12 = (__int128 *)a2;
+    v12 = a2;
   }
   else
   {
-    v11 = *a2;
-    v12 = &v70;
-    BYTE13(v70) = BYTE1(*a2);
+    v11 = *(_DWORD *)a2->u.Byte;
+    v12 = (IN6_ADDR *)&v70;
+    BYTE13(v70) = BYTE1(*(_DWORD *)a2->u.Byte);
     BYTE12(v70) = v11;
     HIBYTE(v70) = HIBYTE(v11);
     *(_QWORD *)&v70 = *(_QWORD *)in6addr_v4mappedprefix.u.Byte;
@@ -135,14 +135,14 @@ __int64 __fastcall IppFindBestSourceAddressOnHost(__int64 *a1, int *a2, int *a3,
     v17 = v16;
     for ( i = *((_DWORD *)v16 + 4); i > 8; i -= 8 )
     {
-      if ( *(_BYTE *)v15 != *v17 )
+      if ( v15->u.Byte[0] != *v17 )
       {
         goto LABEL_14;
       }
       ++v17;
-      v15 = (__int128 *)((char *)v15 + 1);
+      v15 = (IN6_ADDR *)((char *)v15 + 1);
     }
-    if ( (!i || *(_BYTE *)v15 >> (8 - i) == *v17 >> (8 - i)) && (!v10 || *((_DWORD *)v10 + 4) < *((_DWORD *)v16 + 4)) )
+    if ( (!i || v15->u.Byte[0] >> (8 - i) == *v17 >> (8 - i)) && (!v10 || *((_DWORD *)v10 + 4) < *((_DWORD *)v16 + 4)) )
     {
       v10 = (char *)Src + 28 * v14;
     }

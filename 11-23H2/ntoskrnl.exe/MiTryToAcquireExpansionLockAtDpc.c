@@ -9,5 +9,5 @@
 
 _BOOL8 __fastcall MiTryToAcquireExpansionLockAtDpc(_QWORD *a1)
 {
-  return (unsigned int)KeTryToAcquireInStackQueuedSpinLockAtDpcLevel(&qword_140C69880, a1) != 0;
+  return (unsigned int)KeTryToAcquireInStackQueuedSpinLockAtDpcLevel(&qword_140C69880, (_KLOCK_QUEUE_HANDLE *)a1) != 0;
 }

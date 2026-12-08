@@ -15,6 +15,6 @@ __int64 __fastcall Windows::Media::Devices::Internal::AudioDeviceBrokerDevice::Q
 {
   return Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Media::Devices::Internal::IAudioDeviceBrokerDevice,Microsoft::WRL::FtmBase>>(
            this,
-           a2,
+           (GUID *)a2,
            a3);
 }

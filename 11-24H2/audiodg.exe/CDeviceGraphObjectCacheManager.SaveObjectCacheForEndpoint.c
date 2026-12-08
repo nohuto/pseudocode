@@ -31,7 +31,7 @@ __int64 __fastcall CDeviceGraphObjectCacheManager::SaveObjectCacheForEndpoint(
 
   v17.lpVtbl = 0LL;
   v5 = (char *)a3 + 16;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v17);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
   WeakReference = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IDeviceGraphObjectCache,IDeviceGraphObjectCacheInternal>::GetWeakReference(
                     (__int64)v5,
                     &v17);

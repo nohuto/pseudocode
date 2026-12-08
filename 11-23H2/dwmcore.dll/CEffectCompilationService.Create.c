@@ -61,7 +61,7 @@ LABEL_15:
       goto LABEL_6;
     }
   }
-  v9 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64 (__fastcall *)(), CEffectCompilationService *))(**((_QWORD **)v7 + 2) + 272LL))(
+  v9 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64 (__fastcall *)(CEffectCompilationService *), CEffectCompilationService *))(**((_QWORD **)v7 + 2) + 272LL))(
          *((_QWORD *)v7 + 2),
          *((_QWORD *)v7 + 3),
          lambda_85e973520dc2ca0a0fec8750a81f8fb9_::_lambda_invoker_cdecl_,

@@ -17,7 +17,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
         PSRWLOCK *this,
         const struct winrt::hstring *a2)
 {
-  __int64 v4; // rbx
+  PVOID Ptr; // rbx
   int v5; // eax
   int v6; // eax
   int v7; // [rsp+20h] [rbp-40h] BYREF
@@ -25,13 +25,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
   int v9; // [rsp+40h] [rbp-20h]
   std::_Ref_count_base *v10; // [rsp+58h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+8h]
-  __int64 v12; // [rsp+70h] [rbp+10h] BYREF
-  __int64 v13; // [rsp+80h] [rbp+20h] BYREF
+  RTL_SRWLOCK v12; // [rsp+70h] [rbp+10h] BYREF
+  RTL_SRWLOCK v13; // [rsp+80h] [rbp+20h] BYREF
 
   tip::open_and_watch_errors<tip::tip_test<_tip_RemoteSessionOnStateChangedTipTest>>((__int64)&v7);
-  winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(this[1], &v13, (__int64 *)a2);
-  v4 = v13;
-  if ( !v13 )
+  winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(this[1], (__int64 *)&v13, (__int64 *)a2);
+  Ptr = v13.Ptr;
+  if ( !v13.Ptr )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
@@ -40,8 +40,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
       (const char *)0x80004005LL,
       v7);
   }
-  v12 = 0LL;
-  v5 = (*(__int64 (__fastcall **)(PSRWLOCK, GUID *, __int64 *))(*this)->Ptr)(
+  v12.Ptr = 0LL;
+  v5 = (*(__int64 (__fastcall **)(PSRWLOCK, GUID *, RTL_SRWLOCK *))(*this)->Ptr)(
          *this,
          &GUID_53f5ca0b_158f_4124_900c_057158060b27,
          &v12);
@@ -54,7 +54,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
       (const char *)(unsigned int)v5,
       v7);
   }
-  v6 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v12 + 160LL))(v12, v4, 1LL);
+  v6 = (*(__int64 (__fastcall **)(PVOID, PVOID, __int64))(*(_QWORD *)v12.Ptr + 160LL))(v12.Ptr, Ptr, 1LL);
   if ( v6 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -64,7 +64,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectSt
       (const char *)(unsigned int)v6,
       v7);
   }
-  if ( v12 )
+  if ( v12.Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v12);
   }

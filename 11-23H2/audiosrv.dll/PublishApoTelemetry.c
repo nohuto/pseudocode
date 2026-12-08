@@ -38,7 +38,7 @@ __int64 __fastcall PublishApoTelemetry(CEndpointStoreCache *a1, struct _GUID *a2
   std::_Ref_count_base *v18; // [rsp+48h] [rbp-31h]
   std::_Ref_count_base *v19[2]; // [rsp+50h] [rbp-29h] BYREF
   _QWORD v20[2]; // [rsp+60h] [rbp-19h] BYREF
-  __int128 v21; // [rsp+70h] [rbp-9h]
+  struct _GUID v21; // [rsp+70h] [rbp-9h]
   _BYTE v22[64]; // [rsp+80h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
   struct CEndpointStore *v24; // [rsp+F0h] [rbp+77h] BYREF
@@ -114,7 +114,7 @@ LABEL_17:
     }
     v13 = (*(__int64 (__fastcall **)(struct IAudioService *))(*(_QWORD *)g_AudioService + 128LL))(g_AudioService);
     std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(v20, v16);
-    v21 = (__int128)*a2;
+    v21 = *a2;
     v14 = std::function_void___cdecl_void__::function_void___cdecl_void____lambda_712966666638945b78fb28c344e489ab__0_(
             (__int64)v22,
             (__int64)v20);
@@ -126,7 +126,7 @@ LABEL_17:
   }
   if ( v24 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v24);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v24);
   }
   return 0LL;
 }

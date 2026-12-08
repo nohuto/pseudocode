@@ -44,6 +44,6 @@ _OWORD *__fastcall tip2::tip_test<tip2::details::merged_data<_tip_HostingDetails
     }
     wil::com_ptr_t<tip2::details::merged_data<_tip_HostingDetailsPaneXamlIslandTest,_tip_HostingDetailsPaneXamlIslandTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_HostingDetailsPaneXamlIslandTest,_tip_HostingDetailsPaneXamlIslandTest>,wil::err_returncode_policy>(&v10);
   }
-  tip2::details::shared_data<1,0,0>::start(*a1 + 8, a2);
+  tip2::details::shared_data<1,0,0>::start(*a1 + 8, (_EVENT_DATA_DESCRIPTOR *)a2);
   return a2;
 }

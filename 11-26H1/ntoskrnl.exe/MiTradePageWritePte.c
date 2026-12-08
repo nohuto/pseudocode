@@ -28,9 +28,9 @@ __int64 __fastcall MiTradePageWritePte(__int64 a1)
   int v13; // eax
   unsigned __int64 *v14; // r8
   unsigned __int64 v15; // r9
-  unsigned __int64 v16; // rdx
+  _KSCHEDULING_GROUP_POLICY v16; // rdx
   int v17; // ecx
-  unsigned __int64 *v18; // r10
+  _KSCHEDULING_GROUP_POLICY *v18; // r10
   __int64 v19; // rdi
   signed __int64 v20; // rax
   char v21; // cl
@@ -52,7 +52,7 @@ __int64 __fastcall MiTradePageWritePte(__int64 a1)
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)&v26);
+        KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v26);
       }
       while ( *(__int64 *)(v19 + 24) < 0 );
     }
@@ -126,7 +126,7 @@ __int64 __fastcall MiTradePageWritePte(__int64 a1)
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)&v26);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v26);
             }
             while ( *(__int64 *)(v25 + 24) < 0 );
           }
@@ -137,7 +137,12 @@ __int64 __fastcall MiTradePageWritePte(__int64 a1)
           v13 = *(_DWORD *)(a1 + 16);
           if ( (v13 & 0x100) != 0 )
           {
-            MiTransformValidPteInPlace(*(_QWORD *)(a1 + 192), 0);
+            MiTransformValidPteInPlace(
+              *(volatile __int64 **)(a1 + 192),
+              *(_QWORD *)(a1 + 192),
+              *(_QWORD *)(a1 + 280),
+              64,
+              0);
           }
           else
           {
@@ -149,17 +154,17 @@ __int64 __fastcall MiTradePageWritePte(__int64 a1)
             }
             else
             {
-              MiRewritePteWithLockBit(*(_QWORD *)(a1 + 200), *(_BYTE *)(a1 + 45) & 1, v14, v15);
+              MiRewritePteWithLockBit(*(_QWORD *)(a1 + 200), *(_BYTE *)(a1 + 45) & 1, (unsigned __int64)v14, v15);
             }
             MiFlushSingleTbEntry(*(_QWORD *)(a1 + 176), *(_DWORD *)(a1 + 208), 1);
-            v16 = *(_QWORD *)(a1 + 280);
+            v16 = *(_KSCHEDULING_GROUP_POLICY *)(a1 + 280);
             v17 = 0;
-            v18 = *(unsigned __int64 **)(a1 + 192);
-            v26 = v16;
+            v18 = *(_KSCHEDULING_GROUP_POLICY **)(a1 + 192);
+            v26 = (unsigned __int64)v16;
             if ( (unsigned __int64)v18 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v18 <= 0xFFFFF6FB7DBED7F8uLL )
             {
               v24 = MiSanitizeShadowPxe();
-              v16 = v26;
+              v16 = (_KSCHEDULING_GROUP_POLICY)v26;
               v17 = v24;
             }
             *v18 = v16;

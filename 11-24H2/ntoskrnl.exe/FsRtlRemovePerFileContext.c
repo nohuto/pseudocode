@@ -12,25 +12,25 @@ PFSRTL_PER_FILE_CONTEXT __stdcall FsRtlRemovePerFileContext(
         PVOID OwnerId,
         PVOID InstanceId)
 {
-  _DWORD *v3; // rbp
-  _FSRTL_PER_FILE_CONTEXT **v6; // rdi
+  struct _LIST_ENTRY *v3; // rbp
+  struct _LIST_ENTRY *v6; // rdi
   _FSRTL_PER_FILE_CONTEXT *Flink; // rax
   _FSRTL_PER_FILE_CONTEXT *v8; // rbx
   _FSRTL_PER_FILE_CONTEXT *v9; // rcx
   _FSRTL_PER_FILE_CONTEXT **Blink; // rax
 
-  v3 = *PerFileContextPointer;
+  v3 = (struct _LIST_ENTRY *)*PerFileContextPointer;
   if ( !*PerFileContextPointer )
   {
     return 0LL;
   }
-  v6 = (_FSRTL_PER_FILE_CONTEXT **)(v3 + 4);
-  if ( *v6 == (_FSRTL_PER_FILE_CONTEXT *)v6 )
+  v6 = v3 + 1;
+  if ( v6->Flink == v6 )
   {
     return 0LL;
   }
   FsRtlAcquireAutoExpandPushLockExclusive((__int64)*PerFileContextPointer);
-  Flink = *v6;
+  Flink = (_FSRTL_PER_FILE_CONTEXT *)v6->Flink;
   v8 = 0LL;
   if ( InstanceId )
   {

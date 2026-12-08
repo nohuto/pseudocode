@@ -70,7 +70,7 @@ LABEL_8:
   }
   else if ( a1 )
   {
-    ActiveRenderEndpointWithFallbackToDefault = _AllocString<CTCoAllocPolicy>(v7, v6, a1, a2);
+    ActiveRenderEndpointWithFallbackToDefault = _AllocString<CTCoAllocPolicy>(v7, v6, a1, (IMMDevice *)a2);
     if ( ActiveRenderEndpointWithFallbackToDefault < 0 )
     {
       v12 = 1758LL;

@@ -28,7 +28,7 @@ void __fastcall xxxEndScroll(HWND hWnd, __int64 a2)
   __int64 UserSessionState; // rax
   __int64 v7; // rdi
   int v8; // ebx
-  void (__fastcall *v9)(struct tagWND *, unsigned int, unsigned __int64, __int64, struct tagSBCALC *); // rax
+  void (__fastcall *v9)(struct tagWND *, __int64, __int64, unsigned __int64); // rax
   struct tagSBCALC *v10; // rdx
   int MessagePos; // eax
   __int64 v12; // r8
@@ -79,7 +79,7 @@ void __fastcall xxxEndScroll(HWND hWnd, __int64 a2)
         xxxReleaseCapture();
         if ( v7 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 760LL) )
         {
-          v9 = *(void (__fastcall **)(struct tagWND *, unsigned int, unsigned __int64, __int64, struct tagSBCALC *))(v7 + 48);
+          v9 = *(void (__fastcall **)(struct tagWND *, __int64, __int64, unsigned __int64))(v7 + 48);
           if ( (char *)v9 != (char *)xxxTrackThumb )
           {
             if ( v9 == xxxTrackBox )

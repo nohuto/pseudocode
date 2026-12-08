@@ -28,49 +28,45 @@ __int64 __fastcall DxgkInvalidateActiveVidPn(const volatile void *a1)
   __int64 v2; // rcx
   __int64 v3; // r8
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v4; // r14
-  __int64 v5; // rdx
-  __int64 v6; // rcx
   struct DXGADAPTER *Current; // rdi
   __int64 CurrentProcess; // rax
+  __int64 v7; // rax
+  int *v8; // rsi
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // rax
-  int *v12; // rsi
-  __int64 v13; // rdx
+  int v11; // edi
+  struct DXGADAPTER *v12; // rdi
+  UINT v13; // r9d
   __int64 v14; // rcx
-  int v15; // edi
-  struct DXGADAPTER *v16; // rdi
-  UINT v17; // r9d
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // rcx
-  __int64 v21; // r8
-  size_t v23; // r8
-  const void *v24; // rdx
-  ULONG64 v25; // rcx
+  __int64 v15; // r8
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  size_t v19; // r8
+  const void *v20; // rdx
+  ULONG64 v21; // rcx
   unsigned int active; // esi
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  int v29; // [rsp+50h] [rbp-128h] BYREF
-  __int64 v30; // [rsp+58h] [rbp-120h]
-  char v31; // [rsp+60h] [rbp-118h]
-  DXGADAPTER *v32[2]; // [rsp+68h] [rbp-110h] BYREF
+  __int64 v23; // rcx
+  __int64 v24; // r8
+  int v25; // [rsp+50h] [rbp-128h] BYREF
+  __int64 v26; // [rsp+58h] [rbp-120h]
+  char v27; // [rsp+60h] [rbp-118h]
+  DXGADAPTER *v28[2]; // [rsp+68h] [rbp-110h] BYREF
   __int128 Destination; // [rsp+78h] [rbp-100h] BYREF
   size_t Size; // [rsp+88h] [rbp-F0h]
-  _BYTE v35[8]; // [rsp+90h] [rbp-E8h] BYREF
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v36; // [rsp+98h] [rbp-E0h]
-  struct DXGADAPTER *v37[4]; // [rsp+A0h] [rbp-D8h] BYREF
-  _BYTE v38[144]; // [rsp+C0h] [rbp-B8h] BYREF
+  _BYTE v31[8]; // [rsp+90h] [rbp-E8h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v32; // [rsp+98h] [rbp-E0h]
+  struct DXGADAPTER *v33[4]; // [rsp+A0h] [rbp-D8h] BYREF
+  _BYTE v34[144]; // [rsp+C0h] [rbp-B8h] BYREF
 
-  v35[0] = 0;
-  CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v35, 0LL, 0x2Cu, 0);
-  v4 = v36;
-  v29 = -1;
-  v30 = 0LL;
+  v31[0] = 0;
+  CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v31, 0LL, 0x2Cu, 0);
+  v4 = v32;
+  v25 = -1;
+  v26 = 0LL;
   if ( (qword_1401694D0 & 2) != 0 )
   {
-    v31 = 1;
-    v29 = 2037;
+    v27 = 1;
+    v25 = 2037;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(v2, &EventProfilerEnter, v3, 2037);
@@ -78,40 +74,40 @@ __int64 __fastcall DxgkInvalidateActiveVidPn(const volatile void *a1)
   }
   else
   {
-    v31 = 0;
+    v27 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v29, 2037);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v25, 2037);
   Current = DXGPROCESS::GetCurrent();
-  v37[1] = Current;
+  v33[1] = Current;
   if ( !Current )
   {
-    CurrentProcess = PsGetCurrentProcess(v6, v5);
+    CurrentProcess = PsGetCurrentProcess();
     WdLogSingleEntry2(2LL, -1073741811LL, CurrentProcess);
     WdLogGlobalForLineNumber = 6820;
-    v11 = PsGetCurrentProcess(v10, v9);
+    v7 = PsGetCurrentProcess();
     DxgkLogInternalTriageEvent(
       0LL,
       0x40000LL,
       0xFFFFFFFFLL,
       L"0x%I64x 0x%I64x encountered exception",
       -1073741811LL,
-      v11,
+      v7,
       0LL,
       0LL,
       0LL);
 LABEL_19:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v29);
-    if ( v31 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v25);
+    if ( v27 )
     {
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v18, &EventProfilerExit, v19, v29);
+        McTemplateK0q_EtwWriteTransfer(v14, &EventProfilerExit, v15, v25);
       }
     }
-    v15 = -1073741811;
+    v11 = -1073741811;
 LABEL_28:
-    CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v35);
-    return (unsigned int)v15;
+    CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v31);
+    return (unsigned int)v11;
   }
   Destination = 0LL;
   Size = 0LL;
@@ -120,10 +116,10 @@ LABEL_28:
     a1 = (const volatile void *)MmUserProbeAddress;
   }
   RtlCopyVolatileMemory(&Destination, a1, 0x18uLL);
-  v37[0] = 0LL;
-  DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v32, Destination, (struct _KTHREAD **)Current, v37, 1);
-  v12 = (int *)v37[0];
-  if ( !v37[0] )
+  v33[0] = 0LL;
+  DXGADAPTERBYHANDLE::DXGADAPTERBYHANDLE((DXGADAPTERBYHANDLE *)v28, Destination, (struct _KTHREAD **)Current, v33, 1);
+  v8 = (int *)v33[0];
+  if ( !v33[0] )
   {
     WdLogSingleEntry3(2LL, -1073741811LL, (__int64)Current, (unsigned int)Destination);
     WdLogGlobalForLineNumber = 6845;
@@ -138,33 +134,33 @@ LABEL_28:
       0LL,
       0LL);
 LABEL_18:
-    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v32);
+    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v28);
     goto LABEL_19;
   }
-  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v38, v37[0], 0LL);
-  v15 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v38, 0LL);
-  if ( v15 < 0 )
+  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v34, v33[0], 0LL);
+  v11 = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v34, 0LL);
+  if ( v11 < 0 )
   {
 LABEL_25:
-    COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v38);
-    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v32);
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v29);
-    if ( v31 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v34);
+    DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v28);
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v25);
+    if ( v27 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v20, &EventProfilerExit, v21, v29);
+      McTemplateK0q_EtwWriteTransfer(v16, &EventProfilerExit, v17, v25);
     }
     goto LABEL_28;
   }
-  if ( v12[763] > 1000 )
+  if ( v8[763] > 1000 )
   {
-    *(_QWORD *)(WdLogNewEntry5_WdTrace(v14, v13) + 24) = v12;
+    *(_QWORD *)(WdLogNewEntry5_WdTrace(v10, v9) + 24) = v8;
     WdLogGlobalForLineNumber = 6866;
 LABEL_17:
-    COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v38);
+    COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v34);
     goto LABEL_18;
   }
-  v16 = 0LL;
-  v17 = Size;
+  v12 = 0LL;
+  v13 = Size;
   if ( (_DWORD)Size )
   {
     if ( !*((_QWORD *)&Destination + 1) )
@@ -183,34 +179,34 @@ LABEL_17:
         0LL);
       goto LABEL_17;
     }
-    v16 = (struct DXGADAPTER *)operator new[]((unsigned int)Size, 0x4B677844u, POOL_FLAG_PAGED);
-    v37[2] = v16;
-    if ( !v16 )
+    v12 = (struct DXGADAPTER *)operator new[]((unsigned int)Size, 0x4B677844u, POOL_FLAG_PAGED);
+    v33[2] = v12;
+    if ( !v12 )
     {
-      v15 = -1073741801;
+      v11 = -1073741801;
       WdLogSingleEntry1(3LL, -1073741801LL);
       WdLogGlobalForLineNumber = 6892;
       goto LABEL_25;
     }
-    v23 = (unsigned int)Size;
-    v24 = (const void *)*((_QWORD *)&Destination + 1);
-    v25 = *((_QWORD *)&Destination + 1) + (unsigned int)Size;
-    if ( v25 < *((_QWORD *)&Destination + 1) || v25 > MmUserProbeAddress )
+    v19 = (unsigned int)Size;
+    v20 = (const void *)*((_QWORD *)&Destination + 1);
+    v21 = *((_QWORD *)&Destination + 1) + (unsigned int)Size;
+    if ( v21 < *((_QWORD *)&Destination + 1) || v21 > MmUserProbeAddress )
     {
       *(_BYTE *)MmUserProbeAddress = 0;
     }
-    memmove(v16, v24, v23);
-    v17 = Size;
+    memmove(v12, v20, v19);
+    v13 = Size;
   }
-  active = DmmInvalidateActiveVidPn((DXGADAPTER *)v12, 2LL, v16, v17, v4);
-  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v16);
-  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v38);
-  DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v32);
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v29);
-  if ( v31 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  active = DmmInvalidateActiveVidPn((DXGADAPTER *)v8, 2LL, v12, v13, v4);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v12);
+  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v34);
+  DXGADAPTERBYHANDLE::~DXGADAPTERBYHANDLE(v28);
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v25);
+  if ( v27 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v27, &EventProfilerExit, v28, v29);
+    McTemplateK0q_EtwWriteTransfer(v23, &EventProfilerExit, v24, v25);
   }
-  CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v35);
+  CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v31);
   return active;
 }

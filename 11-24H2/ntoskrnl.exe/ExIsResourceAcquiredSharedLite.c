@@ -69,7 +69,7 @@ ULONG __stdcall ExIsResourceAcquiredSharedLite(PERESOURCE Resource)
           KiRaiseIrqlProcessIrqlFlags(v7, 2);
         }
         LockHandle.OldIrql = v7;
-        if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+        if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
         {
           v8 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&Resource->SpinLock, (__int64)&LockHandle);
           if ( v8 )

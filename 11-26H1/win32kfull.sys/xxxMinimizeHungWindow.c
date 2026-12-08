@@ -38,11 +38,11 @@ __int64 __fastcall xxxMinimizeHungWindow(struct tagWND *a1, __int64 a2)
         xxxDrawAnimatedRects(v3, 3, (struct tagRECT *)(*((_QWORD *)v3 + 5) + 88LL), &v6);
       }
     }
-    SetVisible(v3, 0LL);
+    SetVisible((__int64)v3, 0);
     RectRgnIndirect = GreCreateRectRgnIndirect(*((_QWORD *)v3 + 5) + 88LL);
     xxxShowOwnedWindows((__int64)v3, 1, RectRgnIndirect);
     zzzLockDisplayAreaAndInvalidateDCCache(v3, 1LL, 0LL);
-    xxxRedrawWindow(0LL, 0LL, RectRgnIndirect, 133LL);
+    xxxRedrawWindow(0LL, 0LL, RectRgnIndirect, 133);
     GreDeleteObject(RectRgnIndirect);
     if ( *((_QWORD *)v3 + 13) == GetDesktopWindow((__int64)v3) )
     {

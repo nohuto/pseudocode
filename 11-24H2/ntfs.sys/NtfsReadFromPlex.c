@@ -323,7 +323,7 @@ LABEL_73:
             DWORD2(v49) = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v47[10] + 16LL * v23 + 8) + 184LL) - 64LL);
             HIDWORD(v49) = HIDWORD(v43->MdlAddress);
             v41 = 0LL;
-            v26 = (char *)NtfsMapUserBuffer((__int64)a2, 16);
+            v26 = (char *)NtfsMapUserBuffer(a2, 16);
             v16 = NtfsDeviceIoControl(
                     a1,
                     *(_DEVICE_OBJECT **)(v37 + 224),
@@ -386,7 +386,7 @@ LABEL_84:
   *(_QWORD *)&v49 = v14;
   DWORD2(v49) = MdlAddress_low;
   HIDWORD(v49) = HIDWORD(MasterIrp->MdlAddress);
-  v18 = NtfsMapUserBuffer((__int64)a2, 16);
+  v18 = NtfsMapUserBuffer(a2, 16);
   p_Information = &a2->IoStatus.Information;
   v16 = NtfsDeviceIoControl(
           a1,
@@ -414,7 +414,7 @@ LABEL_85:
     }
     else
     {
-      v29 = (char *)NtfsMapUserBuffer((__int64)a2, 16);
+      v29 = (char *)NtfsMapUserBuffer(a2, 16);
       memset(&v29[v33], 0, v32 - v33);
       *p_Information = v33;
     }

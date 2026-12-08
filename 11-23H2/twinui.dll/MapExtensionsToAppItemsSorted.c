@@ -41,7 +41,7 @@ __int64 __fastcall MapExtensionsToAppItemsSorted(
   {
     if ( a2 )
     {
-      if ( a3 != 1 || !(unsigned int)operator==((__int64)a2, (__int64)&PKEY_ItemNameDisplay) )
+      if ( a3 != 1 || !(unsigned int)operator==((__int64)a2, &PKEY_ItemNameDisplay) )
       {
         v8 = -2147024809;
         goto LABEL_14;

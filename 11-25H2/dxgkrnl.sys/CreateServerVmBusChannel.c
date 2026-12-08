@@ -35,8 +35,8 @@ __int64 __fastcall CreateServerVmBusChannel(
   __int64 v21; // rcx
   __int64 v22; // r8
   struct VMBCHANNEL__ *v23; // [rsp+58h] [rbp-49h] BYREF
-  __int128 v24; // [rsp+68h] [rbp-39h] BYREF
-  __int128 v25; // [rsp+78h] [rbp-29h] BYREF
+  struct _GUID v24; // [rsp+68h] [rbp-39h] BYREF
+  struct _GUID v25; // [rsp+78h] [rbp-29h] BYREF
   int v26; // [rsp+88h] [rbp-19h] BYREF
   __int64 v27; // [rsp+90h] [rbp-11h]
   char v28; // [rsp+98h] [rbp-9h]
@@ -92,9 +92,9 @@ LABEL_20:
     goto LABEL_19;
   }
   ((void (__fastcall *)(struct VMBCHANNEL__ *, void *))qword_14016C568)(v23, a2);
-  v25 = (__int128)*a4;
-  v24 = (__int128)*a5;
-  LODWORD(v12) = ((__int64 (__fastcall *)(struct VMBCHANNEL__ *, __int128 *, __int128 *))qword_14016C718)(
+  v25 = *a4;
+  v24 = *a5;
+  LODWORD(v12) = ((__int64 (__fastcall *)(struct VMBCHANNEL__ *, struct _GUID *, struct _GUID *))qword_14016C718)(
                    v23,
                    &v25,
                    &v24);

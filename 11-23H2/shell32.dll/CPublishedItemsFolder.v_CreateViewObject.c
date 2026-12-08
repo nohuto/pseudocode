@@ -20,7 +20,7 @@
 __int64 __fastcall CPublishedItemsFolder::v_CreateViewObject(
         CPublishedItemsFolder *this,
         HWND a2,
-        struct _GUID *a3,
+        const struct _GUID *a3,
         void **a4)
 {
   HRESULT v7; // edi
@@ -54,7 +54,7 @@ __int64 __fastcall CPublishedItemsFolder::v_CreateViewObject(
         return (unsigned int)v7;
       }
     }
-    return (unsigned int)(***((__int64 (__fastcall ****)(_QWORD, struct _GUID *, void **))this - 3))(
+    return (unsigned int)(***((__int64 (__fastcall ****)(_QWORD, const struct _GUID *, void **))this - 3))(
                            *((_QWORD *)this - 3),
                            a3,
                            a4);
@@ -78,7 +78,10 @@ __int64 __fastcall CPublishedItemsFolder::v_CreateViewObject(
   v7 = SHCreateShellFolderView(&pcsfv, &ppsv);
   if ( v7 >= 0 )
   {
-    v7 = ((__int64 (__fastcall *)(IShellView *, struct _GUID *, void **))ppsv->lpVtbl->QueryInterface)(ppsv, a3, a4);
+    v7 = ((__int64 (__fastcall *)(IShellView *, const struct _GUID *, void **))ppsv->lpVtbl->QueryInterface)(
+           ppsv,
+           a3,
+           a4);
   }
   SafeRelease<IShellFolder>((__int64 *)&pcsfv.pshf);
   SafeRelease<IShellFolderViewCB>((__int64 *)&pcsfv.psfvcb);

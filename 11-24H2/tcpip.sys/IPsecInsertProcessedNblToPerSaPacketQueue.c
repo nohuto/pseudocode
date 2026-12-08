@@ -13,16 +13,16 @@
 
 __int64 __fastcall IPsecInsertProcessedNblToPerSaPacketQueue(
         __int64 a1,
-        _QWORD *a2,
+        PNET_BUFFER_LIST a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
         _OWORD *a6,
         __int64 a7)
 {
-  __int64 v8; // r8
+  NET_BUFFER_LIST_CONTEXT *Context; // r8
   __int16 v10; // bp
-  __int64 v11; // r10
+  __int64 Offset; // r10
   __int64 v12; // rdi
   __int64 v13; // r8
   __int64 v14; // r10
@@ -31,14 +31,14 @@ __int64 __fastcall IPsecInsertProcessedNblToPerSaPacketQueue(
   _QWORD **v17; // rcx
   _KLOCK_QUEUE_HANDLE v19; // [rsp+20h] [rbp-28h] BYREF
 
-  v8 = a2[2];
+  Context = a2->Context;
   memset(&v19, 0, sizeof(v19));
   v10 = a1;
-  v11 = *(unsigned __int16 *)(v8 + 10);
+  Offset = Context->Offset;
   v12 = 0LL;
-  *(_OWORD *)(v11 + v8 + 16) = 0LL;
-  *(_OWORD *)(v11 + v8 + 32) = 0LL;
-  *(_OWORD *)(v11 + v8 + 48) = 0LL;
+  *(NET_BUFFER_LIST_CONTEXT *)((char *)&Context[1] + Offset) = 0LL;
+  *(NET_BUFFER_LIST_CONTEXT *)((char *)&Context[2] + Offset) = 0LL;
+  *(NET_BUFFER_LIST_CONTEXT *)((char *)&Context[3] + Offset) = 0LL;
   IPSecRefOffloadParams(a1, (volatile signed __int32 *)a3);
   *(_QWORD *)(v14 + v13 + 32) = a5;
   *(_QWORD *)(v14 + v13 + 16) = a3;

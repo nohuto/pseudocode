@@ -53,7 +53,7 @@ __int64 __fastcall GrepMaskBltDevLocked(
   __int64 v18; // rdx
   __int64 v19; // r8
   __int64 v20; // rax
-  __int64 v21; // r8
+  struct Gre::Base::SESSION_GLOBALS *v21; // r8
   struct Gre::Base::SESSION_GLOBALS *v22; // rdx
   int v23; // ecx
   __int64 v24; // rax
@@ -319,11 +319,11 @@ LABEL_47:
     v52 = v20;
     UnexpectedThreadTerminationHandler<DCOBJ>::UnexpectedThreadTerminationHandler<DCOBJ>(v55);
     UnexpectedThreadTerminationHandler<APIDCOBJ>::UnexpectedThreadTerminationHandler<APIDCOBJ>(v56);
-    v21 = *(_QWORD *)a6;
+    v21 = *(struct Gre::Base::SESSION_GLOBALS **)a6;
     v22 = 0LL;
     v57 = 0;
-    v50 = (struct Gre::Base::SESSION_GLOBALS *)v21;
-    if ( v21 && *(_QWORD *)(v21 + 496) && !DC::bInFullScreen((DC *)v21) )
+    v50 = v21;
+    if ( v21 && *((_QWORD *)v21 + 62) && !DC::bInFullScreen(v21) )
     {
       v23 = *((_DWORD *)a13 + 28);
       if ( (v23 & 0x800000) != 0 )
@@ -356,7 +356,7 @@ LABEL_47:
       goto LABEL_34;
     }
 LABEL_7:
-    if ( (*(_DWORD *)(v21 + 36) & 1) == 0 )
+    if ( (*((_DWORD *)v21 + 9) & 1) == 0 )
     {
       v50 = v22;
       goto LABEL_44;
@@ -370,8 +370,8 @@ LABEL_11:
     }
     *((_QWORD *)a14 + 7) = a15;
     *((_QWORD *)a14 + 4) = *((_QWORD *)a15 + 16);
-    *((_QWORD *)a14 + 5) = *(_QWORD *)(v21 + 88);
-    v24 = DC::InitXform(v21, 516LL);
+    *((_QWORD *)a14 + 5) = *((_QWORD *)v21 + 11);
+    v24 = DC::InitXform((__int64)v21, 516LL);
     *((_QWORD *)a14 + 1) = v24;
     if ( (*(_BYTE *)(v24 + 32) & 1) != 0 && (unsigned int)BLTRECORD::Src(a14, a7, a8, a4, a5) )
     {

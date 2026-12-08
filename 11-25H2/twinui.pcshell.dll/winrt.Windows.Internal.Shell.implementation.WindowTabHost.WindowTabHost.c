@@ -173,7 +173,7 @@ winrt::Windows::Internal::Shell::implementation::WindowTabHost *__fastcall winrt
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *(_QWORD *)v9 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelTabsChangedEventArgs>,_lambda_69f91e77421940a58b7abb1c2dc0e920_>::`vftable';
   v13 = v9;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 112, (__int64 *)&v13);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 112, (__int64 *)&v13);
   if ( v13 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v13);
@@ -190,7 +190,7 @@ winrt::Windows::Internal::Shell::implementation::WindowTabHost *__fastcall winrt
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *(_QWORD *)v10 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::WindowTabDataModel,winrt::Windows::Internal::UI::Shell::WindowTabDataModelActiveTabChangedEventArgs>,_lambda_bd0895ad6d8416644174f66c64660633_>::`vftable';
   v12 = v10;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 113, (__int64 *)&v12);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 113, (__int64 *)&v12);
   if ( v12 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v12);

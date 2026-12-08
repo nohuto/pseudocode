@@ -45,7 +45,7 @@ char __fastcall KeyboardHosting::TabTipAdapterPolicy::IgnoreRelativeToFocusedEle
       wil::details::in1diag3::Log_CaughtException(
         retaddr,
         (void *)0x4A2,
-        (unsigned int)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\tabtipadapterpolicy.cpp",
+        (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\tabtipadapterpolicy.cpp",
         v5);
       v3 = 0;
       v2 = this;

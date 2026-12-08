@@ -31,7 +31,7 @@ __int64 __fastcall MiCopyFileOnlyGlobalSubsectionPage(
         __int64 a6,
         __int64 a7)
 {
-  __int64 v7; // rbx
+  ULONG_PTR v7; // rbx
   ULONG_PTR v12; // r14
   unsigned __int64 v13; // r15
   __int64 v14; // r15

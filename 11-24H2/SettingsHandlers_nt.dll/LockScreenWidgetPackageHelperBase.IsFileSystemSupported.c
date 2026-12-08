@@ -20,7 +20,7 @@
 // Hidden C++ exception states: #wind=3
 bool __fastcall LockScreenWidgetPackageHelperBase::IsFileSystemSupported(__int64 a1, volatile signed __int32 *a2)
 {
-  unsigned __int64 v3; // rdi
+  ULONG_PTR v3; // rdi
   unsigned __int64 size_of; // rax
   _QWORD *v5; // rdx
   bool v6; // bl
@@ -31,18 +31,17 @@ bool __fastcall LockScreenWidgetPackageHelperBase::IsFileSystemSupported(__int64
   LPWSTR lpFileSystemNameBuffer; // rdx
   struct winrt::impl::shared_hstring_header *v13; // [rsp+40h] [rbp-40h] BYREF
   volatile signed __int32 *v14[2]; // [rsp+48h] [rbp-38h] BYREF
-  __int128 v15; // [rsp+58h] [rbp-28h] BYREF
-  DWORD nFileSystemNameSize[4]; // [rsp+68h] [rbp-18h]
+  struct _SP_DEVINFO_DATA nFileSystemNameSize; // [rsp+58h] [rbp-28h] BYREF
 
   v14[1] = a2;
-  v15 = 0LL;
-  *(__m128i *)nFileSystemNameSize = _mm_load_si128((const __m128i *)&_xmm);
-  v3 = std::wstring::_Calculate_growth((__int64)&v15, 260LL);
+  *(_OWORD *)&nFileSystemNameSize.cbSize = 0LL;
+  *(__m128i *)&nFileSystemNameSize.ClassGuid.Data4[4] = _mm_load_si128((const __m128i *)&_xmm);
+  v3 = std::wstring::_Calculate_growth((__int64)&nFileSystemNameSize, 260LL);
   size_of = std::_Get_size_of_n<2>(v3 + 1);
   v5 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-  *(_QWORD *)&v15 = v5;
-  *(_QWORD *)nFileSystemNameSize = 260LL;
-  *(_QWORD *)&nFileSystemNameSize[2] = v3;
+  *(_QWORD *)&nFileSystemNameSize.cbSize = v5;
+  *(_QWORD *)&nFileSystemNameSize.ClassGuid.Data4[4] = 260LL;
+  nFileSystemNameSize.Reserved = v3;
   v6 = 0;
   v7 = v5;
   for ( i = 260LL; i; --i )
@@ -54,12 +53,20 @@ bool __fastcall LockScreenWidgetPackageHelperBase::IsFileSystemSupported(__int64
   winrt::operator+(&v13, v9, (__int64)L"\\");
   winrt::handle_type<winrt::impl::hstring_traits>::close(v14);
   v10 = winrt::hstring::c_str((winrt::hstring *)&v13);
-  if ( GetVolumeInformationW(v10, 0LL, 0, 0LL, 0LL, 0LL, lpFileSystemNameBuffer, nFileSystemNameSize[0]) )
+  if ( GetVolumeInformationW(
+         v10,
+         0LL,
+         0,
+         0LL,
+         0LL,
+         0LL,
+         lpFileSystemNameBuffer,
+         *(DWORD *)&nFileSystemNameSize.ClassGuid.Data4[4]) )
   {
-    v6 = std::wstring::find(&v15, L"NTFS") != -1;
+    v6 = std::wstring::find(&nFileSystemNameSize, L"NTFS") != -1;
   }
   winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v13);
-  std::wstring::_Tidy_deallocate((void **)&v15);
+  std::wstring::_Tidy_deallocate((void **)&nFileSystemNameSize);
   winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)a2);
   return v6;
 }

@@ -28,21 +28,20 @@ __int64 *__fastcall MiFlushTbAsNeeded(__int64 a1, ULONG_PTR a2, unsigned __int64
   int v19; // eax
   BOOL v20; // ecx
   signed __int32 v21[8]; // [rsp+0h] [rbp-158h] BYREF
-  unsigned int v22; // [rsp+30h] [rbp-128h] BYREF
-  int v23; // [rsp+34h] [rbp-124h]
-  __int64 v24; // [rsp+40h] [rbp-118h] BYREF
-  BOOL v25; // [rsp+48h] [rbp-110h]
-  int v26; // [rsp+4Ch] [rbp-10Ch]
-  unsigned int v27; // [rsp+50h] [rbp-108h]
-  int v28; // [rsp+54h] [rbp-104h]
-  bool v29; // [rsp+58h] [rbp-100h]
-  __int16 v30; // [rsp+59h] [rbp-FFh]
-  int v31; // [rsp+5Ch] [rbp-FCh]
-  __int64 v32; // [rsp+60h] [rbp-F8h]
-  __int64 v33; // [rsp+68h] [rbp-F0h]
+  _KSCHEDULING_GROUP_POLICY v22; // [rsp+30h] [rbp-128h] BYREF
+  __int64 v23; // [rsp+40h] [rbp-118h] BYREF
+  BOOL v24; // [rsp+48h] [rbp-110h]
+  int v25; // [rsp+4Ch] [rbp-10Ch]
+  unsigned int v26; // [rsp+50h] [rbp-108h]
+  int v27; // [rsp+54h] [rbp-104h]
+  bool v28; // [rsp+58h] [rbp-100h]
+  __int16 v29; // [rsp+59h] [rbp-FFh]
+  int v30; // [rsp+5Ch] [rbp-FCh]
+  __int64 v31; // [rsp+60h] [rbp-F8h]
+  __int64 v32; // [rsp+68h] [rbp-F0h]
 
-  v23 = a4;
-  memset_0(&v24, 0, 0xC8uLL);
+  v22.AllFlags = a4;
+  memset_0(&v23, 0, 0xC8uLL);
   v8 = 0;
   v9 = 0;
   if ( a4 )
@@ -72,30 +71,30 @@ __int64 *__fastcall MiFlushTbAsNeeded(__int64 a1, ULONG_PTR a2, unsigned __int64
   }
   else
   {
-    v11 = &v24;
+    v11 = &v23;
     v17 = (*(_DWORD *)(a1 + 184) & 0x40) != 0;
-    v26 = 20;
-    v29 = v17;
+    v25 = 20;
+    v28 = v17;
     v18 = *(_DWORD *)(a1 + 184);
-    v27 = 8;
-    v28 = 1;
-    v24 = a1;
+    v26 = 8;
+    v27 = 1;
+    v23 = a1;
     if ( (v18 & 0xF) != 0 || (struct _LIST_ENTRY **)a1 == &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink )
     {
-      v19 = v27;
+      v19 = v26;
       v20 = (*(_DWORD *)(a1 + 184) & 0xF) == 0;
     }
     else
     {
       v20 = 0;
-      v19 = v27 | 9;
+      v19 = v26 | 9;
     }
-    v25 = v20;
-    v27 = v19 & 0xFFFFFFDB;
+    v24 = v20;
+    v26 = v19 & 0xFFFFFFDB;
+    v29 = 0;
     v30 = 0;
-    v31 = 0;
+    v31 = 0LL;
     v32 = 0LL;
-    v33 = 0LL;
   }
   v13 = 0LL;
 LABEL_7:
@@ -104,7 +103,7 @@ LABEL_7:
     BugCheckParameter4 = *(_QWORD *)a2;
     if ( (*(_QWORD *)a2 & 0xFE1LL) != 0 )
     {
-      if ( !v23 )
+      if ( !v22.AllFlags )
       {
         KeBugCheckEx(0x1Au, 0x5100uLL, a2, a3 - v13, BugCheckParameter4);
       }
@@ -162,7 +161,7 @@ LABEL_31:
           {
             break;
           }
-          v22 = 0;
+          v22.Value = 0;
           _InterlockedOr(v21, 0);
           while ( _bittest(&KiTbFlushTimeStamp, 0) )
           {
@@ -182,8 +181,8 @@ LABEL_31:
     }
   }
   MiFlushTbList((__int64)v11);
-  result = &v24;
-  if ( v11 != &v24 )
+  result = &v23;
+  if ( v11 != &v23 )
   {
     return (__int64 *)MiReleaseProcessorFlushList();
   }

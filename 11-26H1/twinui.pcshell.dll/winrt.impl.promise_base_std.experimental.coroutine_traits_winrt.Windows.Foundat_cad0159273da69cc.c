@@ -54,7 +54,7 @@ bool __fastcall winrt::impl::promise_base<std::experimental::coroutine_traits<wi
     LODWORD(v8) = 1;
     std::_Atomic_storage<enum winrt::Windows::Foundation::AsyncStatus,4>::store(v4, 1);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v7, (__int64 *)(v2 + 80));
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v7, (struct IUnknown *)(v2 + 80));
   ReleaseSRWLockExclusive_0((PSRWLOCK)(v2 + 72));
   if ( v7 )
   {

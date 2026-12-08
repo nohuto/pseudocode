@@ -85,10 +85,10 @@ char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSett
   void (__fastcall ***v46)(_QWORD, __int64 *, __int64 *); // [rsp+70h] [rbp-C8h] BYREF
   struct IUnknown v47; // [rsp+78h] [rbp-C0h] BYREF
   DWORD pcbData; // [rsp+80h] [rbp-B8h] BYREF
-  volatile signed __int32 *v49; // [rsp+88h] [rbp-B0h] BYREF
+  struct IUnknown v49; // [rsp+88h] [rbp-B0h] BYREF
   volatile signed __int32 *v50; // [rsp+90h] [rbp-A8h] BYREF
   __int64 v51; // [rsp+98h] [rbp-A0h] BYREF
-  __int64 (__fastcall ***v52)(_QWORD, void *, __int64 *); // [rsp+A0h] [rbp-98h] BYREF
+  struct IUnknown v52; // [rsp+A0h] [rbp-98h] BYREF
   __int64 v53; // [rsp+A8h] [rbp-90h] BYREF
   __int64 (__fastcall ***v54)(_QWORD, void *, _QWORD **); // [rsp+B0h] [rbp-88h] BYREF
   __int64 *v55; // [rsp+B8h] [rbp-80h] BYREF
@@ -213,7 +213,7 @@ char __fastcall SystemSettings::Personalization::LockScreenHelper::ApplyUserSett
                   v40 = 2;
                   wil::reg::set_value<unsigned long>(v23, v22, v24, &v40);
                 }
-                winrt::handle_type<winrt::impl::hstring_traits>::close(&v49);
+                winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v49);
                 _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v52);
               }
             }

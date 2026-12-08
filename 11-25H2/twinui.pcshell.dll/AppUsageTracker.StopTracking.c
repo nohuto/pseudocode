@@ -34,8 +34,8 @@ void __fastcall AppUsageTracker::StopTracking(AppUsageTracker *this)
     *(_OWORD *)v5 = 0LL;
     wil::AcquireSRWLockExclusive(&v8, (RTL_SRWLOCK *)this + 9);
     *((_WORD *)this + 44) = 1;
-    std::shared_ptr<KBViewInfo>::operator=(v6, (__int64 *)this + 14);
-    std::shared_ptr<KBViewInfo>::operator=(v5, (__int64 *)this + 12);
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)v6, (HSTRING_HEADER *)((char *)this + 112));
+    std::shared_ptr<KBViewInfo>::operator=((HSTRING_HEADER *)v5, (HSTRING_HEADER *)this + 4);
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v8);
     if ( v6[0] )
     {

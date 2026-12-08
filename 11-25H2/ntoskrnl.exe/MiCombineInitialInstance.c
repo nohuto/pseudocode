@@ -66,7 +66,7 @@ __int64 __fastcall MiCombineInitialInstance(__int64 a1, ULONG_PTR a2, __int64 a3
   __int64 v20; // r10
   int v21; // edx
   __int64 v22; // rax
-  BOOL v23; // r12d
+  _BOOL8 v23; // r12
   __int64 v24; // rdx
   __int64 v25; // rdx
   unsigned __int64 v26; // r14
@@ -208,7 +208,7 @@ __int64 __fastcall MiCombineInitialInstance(__int64 a1, ULONG_PTR a2, __int64 a3
   *(_OWORD *)(v54 + 32) = 0LL;
   *(_OWORD *)(v54 + 48) = 0LL;
   v97 = (__int64 *)(v3 + 16);
-  MiSetOriginalPtePfnFromFreeList((__int64 *)(v3 + 16));
+  MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v3 + 16));
   v69 = v12 * (v10 >> 4);
   v73 = (int *)(v5 + 32);
   v13 = (unsigned __int8)BYTE2(*(_DWORD *)(v5 + 32)) >> 6;

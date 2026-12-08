@@ -164,35 +164,34 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateDrawList(
   __int128 v123; // [rsp+21Ch] [rbp+114h]
   int v124; // [rsp+22Ch] [rbp+124h]
   BOOL v125; // [rsp+230h] [rbp+128h]
-  float v126; // [rsp+234h] [rbp+12Ch] BYREF
-  float v127; // [rsp+238h] [rbp+130h] BYREF
-  char v128; // [rsp+23Ch] [rbp+134h]
-  char v129; // [rsp+23Dh] [rbp+135h]
-  int v130; // [rsp+328h] [rbp+220h]
-  int v131; // [rsp+330h] [rbp+228h]
-  __int64 v132; // [rsp+338h] [rbp+230h]
-  void **v133; // [rsp+340h] [rbp+238h] BYREF
+  struct D2D_SIZE_F v126; // [rsp+234h] [rbp+12Ch] BYREF
+  char v127; // [rsp+23Ch] [rbp+134h]
+  char v128; // [rsp+23Dh] [rbp+135h]
+  int v129; // [rsp+328h] [rbp+220h]
+  int v130; // [rsp+330h] [rbp+228h]
+  __int64 v131; // [rsp+338h] [rbp+230h]
+  void **v132; // [rsp+340h] [rbp+238h] BYREF
 
   v3 = (float *)&CMILMatrix::Identity;
   v4 = 0LL;
   v6 = a3;
   LOBYTE(a3) = 0;
   v8 = 0LL;
-  v133 = &CCommonRenderingEffectFactory::`vftable';
+  v132 = &CCommonRenderingEffectFactory::`vftable';
   *(_QWORD *)&v112[60] = 1065353216LL;
   v9 = 0LL;
   v106[0] = this;
   v10 = (void ***)*((_QWORD *)a2 + 1);
   *(struct _D3DCOLORVALUE *)&v112[8] = *(const struct _D3DCOLORVALUE *)&_xmm.r;
   v112[65] = 41;
-  v11 = &v133;
+  v11 = &v132;
   if ( v10 )
   {
     v11 = v10;
   }
   v110 = 0LL;
   v107 = v11;
-  v129 = *((_BYTE *)a2 + 96);
+  v128 = *((_BYTE *)a2 + 96);
   v111 = 0;
   v114 = 0;
   v108 = 0LL;
@@ -205,7 +204,7 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateDrawList(
   v112[64] = -86;
   v117 = 0LL;
   v118 = 0LL;
-  v128 = 0;
+  v127 = 0;
   v106[1] = v6;
   if ( *((_BYTE *)a2 + 92) )
   {
@@ -216,10 +215,10 @@ __int64 __fastcall CBrushDrawListGenerator::GenerateDrawList(
     if ( *(_BYTE *)(v13 - 8) )
     {
       v14 = 0LL;
-      v132 = 0LL;
+      v131 = 0LL;
       v101 = 0;
-      v130 = 1;
-      v131 = 4;
+      v129 = 1;
+      v130 = 4;
       if ( v13 == *(_QWORD *)(v12 + 744) || !*(_QWORD *)(v13 - 176) )
       {
 LABEL_20:
@@ -250,8 +249,8 @@ LABEL_20:
           }
         }
         v3 = (float *)&CMILMatrix::Identity;
-        v108 = v132;
-        v113 = __PAIR64__(v131, v130);
+        v108 = v131;
+        v113 = __PAIR64__(v130, v129);
         v110 = 0LL;
         v111 = 0;
         v114 = 0;
@@ -420,7 +419,7 @@ LABEL_147:
                 v92 = v96;
                 v101 = 10248;
                 v97 = _mm_shuffle_ps(v90, v90, 225);
-                v131 = 36;
+                v130 = 36;
                 v92.m128_f32[0] = v100.m128_f32[0];
                 v93 = _mm_shuffle_ps(v92, v92, 225);
                 v93.m128_f32[0] = v100.m128_f32[1];
@@ -434,13 +433,13 @@ LABEL_16:
                 v19 = *(_QWORD *)(v12 + 752);
                 if ( v19 == *(_QWORD *)(v12 + 744) || !*(_QWORD *)(v19 - 176) )
                 {
-                  v132 = 0LL;
+                  v131 = 0LL;
                 }
                 else
                 {
                   v20 = *(_QWORD *)(v12 + 2696);
-                  v130 = *(_DWORD *)(v20 - 8);
-                  v132 = *(_QWORD *)(v20 - 40);
+                  v129 = *(_DWORD *)(v20 - 8);
+                  v131 = *(_QWORD *)(v20 - 40);
                 }
                 a3 = (struct CDrawListEntryBuilder *)v111;
                 v8 = v110;
@@ -510,7 +509,7 @@ LABEL_26:
     v103.m256i_i64[0] = __PAIR64__(v32, LODWORD(v33));
     v103.m256i_i64[1] = __PAIR64__(v31, v28.m128_u32[0]);
     v103.m256i_i32[4] = v30;
-    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v102, &v126, &v127, 0LL);
+    Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v102, &v126, &v126.height, 0LL);
   }
   else
   {
@@ -532,8 +531,8 @@ LABEL_26:
     {
       v40 = fsqrt(v39);
     }
-    v126 = v38;
-    v127 = v40;
+    v126.width = v38;
+    v126.height = v40;
   }
   v41 = *((unsigned int *)this + 10);
   LODWORD(v117) = v41;
@@ -634,7 +633,7 @@ LABEL_104:
   if ( !CMILMatrix::Is90Or270RotationWithTranslateAndScaleIgnoreZ<1>((__int64)v3) )
   {
 LABEL_47:
-    v128 = 0;
+    v127 = 0;
     goto LABEL_48;
   }
 LABEL_91:
@@ -647,7 +646,7 @@ LABEL_91:
   {
     goto LABEL_47;
   }
-  v128 = 1;
+  v127 = 1;
 LABEL_48:
   DrawListWorker = CBrushDrawListGenerator::GenerateDrawListWorker((struct CBrushDrawListGenerator::GenerateDrawListParameters *)v106);
   v45 = DrawListWorker;

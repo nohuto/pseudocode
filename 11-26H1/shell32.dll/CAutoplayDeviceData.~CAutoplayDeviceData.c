@@ -13,7 +13,7 @@ void __fastcall CAutoplayDeviceData::~CAutoplayDeviceData(CAutoplayDeviceData *t
   unsigned int v2; // ecx
 
   *(_QWORD *)this = &CAutoplayDeviceData::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 67);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 67);
   v2 = *((_DWORD *)this + 133);
   if ( v2 != -1 )
   {

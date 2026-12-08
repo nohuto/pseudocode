@@ -60,7 +60,7 @@ __int64 __fastcall PipEnumerateDevice(__int64 a1, int a2, int a3)
     PoFxActivateDevice(*(_QWORD *)(a1 + 32));
     v7 = *(_QWORD **)(a1 + 32);
     *(_DWORD *)(a1 + 704) |= 0x80u;
-    v8 = PnpQueryDeviceRelations(v7, 0, (IO_COMPLETION_ROUTINE *)&PnpDeviceCompletionRoutine, v5);
+    v8 = PnpQueryDeviceRelations(v7, 0, (IO_COMPLETION_ROUTINE *)PnpDeviceCompletionRoutine, v5);
     v10 = v8;
     if ( v8 == 259 )
     {

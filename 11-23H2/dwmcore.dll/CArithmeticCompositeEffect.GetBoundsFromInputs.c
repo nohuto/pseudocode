@@ -23,7 +23,7 @@ char __fastcall CArithmeticCompositeEffect::GetBoundsFromInputs(_DWORD *a1, _DWO
   float v14; // xmm4_4
   float v15; // xmm0_4
   float v16; // xmm3_4
-  float *v17; // rdx
+  _EVENT_DATA_DESCRIPTOR *v17; // rdx
 
   if ( a2[6] != 2 )
   {
@@ -42,15 +42,19 @@ char __fastcall CArithmeticCompositeEffect::GetBoundsFromInputs(_DWORD *a1, _DWO
         && COERCE_FLOAT(a1[46] & _xmm) < 0.0000099999997
         && COERCE_FLOAT(a1[47] & _xmm) < 0.0000099999997 )
       {
-        v17 = (float *)(*(_QWORD *)a2 + 4LL);
-        return TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a3, v17);
+        v17 = (_EVENT_DATA_DESCRIPTOR *)(*(_QWORD *)a2 + 4LL);
+        return TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+                 (_EVENT_DATA_DESCRIPTOR *)a3,
+                 v17);
       }
       if ( v16 < 0.0000099999997 )
       {
         if ( COERCE_FLOAT(a1[46] & _xmm) > 0.0000099999997 && COERCE_FLOAT(a1[47] & _xmm) < 0.0000099999997 )
         {
-          v17 = (float *)(*(_QWORD *)a2 + 24LL);
-          return TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(a3, v17);
+          v17 = (_EVENT_DATA_DESCRIPTOR *)(*(_QWORD *)a2 + 24LL);
+          return TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+                   (_EVENT_DATA_DESCRIPTOR *)a3,
+                   v17);
         }
         if ( v16 < 0.0000099999997
           && COERCE_FLOAT(a1[46] & _xmm) < 0.0000099999997
@@ -63,8 +67,8 @@ char __fastcall CArithmeticCompositeEffect::GetBoundsFromInputs(_DWORD *a1, _DWO
     return CFilterEffect::GetBoundsFromInputs((__int64)a1, (__int64)a2, a3);
   }
   result = TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
-             a3,
-             (float *)(*(_QWORD *)a2 + 4LL));
+             (_EVENT_DATA_DESCRIPTOR *)a3,
+             (_EVENT_DATA_DESCRIPTOR *)(*(_QWORD *)a2 + 4LL));
   v7 = *v6;
   v8 = *v5;
   v9 = (*v6)[6];

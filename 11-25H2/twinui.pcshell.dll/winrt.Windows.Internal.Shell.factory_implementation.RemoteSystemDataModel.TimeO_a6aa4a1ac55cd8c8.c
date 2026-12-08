@@ -19,6 +19,6 @@ void __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     0,
     a4);
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::SnapLayoutEventArgs>>::remove(
-    (__int64)this + 232,
+    (RTL_SRWLOCK *)this + 29,
     *a2);
 }

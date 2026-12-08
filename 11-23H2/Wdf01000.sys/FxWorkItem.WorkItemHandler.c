@@ -17,12 +17,12 @@ void __fastcall FxWorkItem::WorkItemHandler(FxWorkItem *this)
   unsigned __int8 v4; // r8
   FxCallbackLock *m_CallbackLock; // rcx
   void (__fastcall **p_m_Callback)(WDFWORKITEM__ *); // rdi
-  void (__fastcall *v7)(void (__fastcall **)(WDFWORKITEM__ *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *v7)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   unsigned __int64 v8; // rax
   unsigned __int8 v9; // r8
   unsigned __int8 v10; // r8
   bool v11; // zf
-  void (__fastcall *v12)(void (__fastcall **)(WDFWORKITEM__ *), __int64, __int64, __int64, char); // rax
+  void (__fastcall *WorkItemNotifyRoutine)(void *, unsigned int, unsigned int, unsigned __int16, unsigned __int8); // rax
   unsigned __int64 ObjectHandleUnchecked; // rax
   __int64 v14; // rdx
   unsigned __int8 irql; // [rsp+40h] [rbp+8h] BYREF
@@ -39,10 +39,10 @@ void __fastcall FxWorkItem::WorkItemHandler(FxWorkItem *this)
   if ( m_CallbackLock )
   {
     m_CallbackLock->Lock(m_CallbackLock, &irql);
-    v12 = *(void (__fastcall **)(void (__fastcall **)(WDFWORKITEM__ *), __int64, __int64, __int64, char))(unk_1C009FF30 + 24LL);
-    if ( v12 )
+    WorkItemNotifyRoutine = FxLibraryGlobals.PerfTraceRoutines->WorkItemNotifyRoutine;
+    if ( WorkItemNotifyRoutine )
     {
-      v12(&this->m_Callback, 8LL, 1207959552LL, 3943LL, 2);
+      WorkItemNotifyRoutine(&this->m_Callback, 8u, 1207959552u, 3943u, 2u);
     }
     ObjectHandleUnchecked = FxObject::GetObjectHandleUnchecked(this);
     (*p_m_Callback)((WDFWORKITEM__ *)ObjectHandleUnchecked);
@@ -51,10 +51,10 @@ void __fastcall FxWorkItem::WorkItemHandler(FxWorkItem *this)
   }
   else
   {
-    v7 = *(void (__fastcall **)(void (__fastcall **)(WDFWORKITEM__ *), __int64, __int64, __int64, char))(unk_1C009FF30 + 24LL);
+    v7 = FxLibraryGlobals.PerfTraceRoutines->WorkItemNotifyRoutine;
     if ( v7 )
     {
-      v7(&this->m_Callback, 8LL, 1207959552LL, 3943LL, 2);
+      v7(&this->m_Callback, 8u, 1207959552u, 3943u, 2u);
     }
     v8 = FxObject::GetObjectHandleUnchecked(this);
     (*p_m_Callback)((WDFWORKITEM__ *)v8);

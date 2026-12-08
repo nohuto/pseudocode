@@ -27,6 +27,7 @@ __int64 __fastcall MiAddMappedPtesPadding(
   unsigned __int64 v14; // r12
   __int64 v15; // rdx
   __int64 v16; // rdx
+  __int64 result; // rax
 
   v7 = a4;
   v10 = ((a4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -53,7 +54,7 @@ __int64 __fastcall MiAddMappedPtesPadding(
       LOBYTE(v15) = a3;
       MiUnlockWorkingSetShared(a2, v15);
       v10 = ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-      a3 = MiLockWorkingSetShared(a2);
+      a3 = MiLockWorkingSetShared((_KPROCESS *)a2);
       MiLockPageTableInternal(a2, v10, 0);
     }
     v12 += 8LL;
@@ -64,5 +65,6 @@ __int64 __fastcall MiAddMappedPtesPadding(
   }
   MiUnlockPageTableInternal(a2, v10);
   LOBYTE(v16) = a3;
-  return MiUnlockWorkingSetShared(a2, v16);
+  MiUnlockWorkingSetShared(a2, v16);
+  return result;
 }

@@ -71,7 +71,7 @@ LABEL_4:
 LABEL_5:
   if ( *(_QWORD *)(a1 + 24) )
   {
-    RtlClearBitsEx((__int64)xmmword_140E30210, v6, v5);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)xmmword_140E30210, v6, v5);
   }
   result = *(unsigned int *)(a1 + 32);
   if ( (result & 0x20) != 0 )

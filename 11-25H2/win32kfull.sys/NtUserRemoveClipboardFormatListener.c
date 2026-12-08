@@ -25,7 +25,7 @@ __int64 __fastcall NtUserRemoveClipboardFormatListener(__int64 a1)
   v6 = v2;
   if ( v2 )
   {
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v4);
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
     v8 = CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {

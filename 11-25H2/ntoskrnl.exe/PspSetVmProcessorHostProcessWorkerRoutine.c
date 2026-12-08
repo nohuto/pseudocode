@@ -10,7 +10,7 @@
 LONG __fastcall PspSetVmProcessorHostProcessWorkerRoutine(PRKEVENT Event)
 {
   KeGenericProcessorCallback(
-    (__int64 *)&KeActiveProcessors,
+    (struct _KAFFINITY_EX *)&KeActiveProcessors,
     (char (__fastcall *)(__int64, __int64))xHalTimerWatchdogStop,
     0LL,
     2);

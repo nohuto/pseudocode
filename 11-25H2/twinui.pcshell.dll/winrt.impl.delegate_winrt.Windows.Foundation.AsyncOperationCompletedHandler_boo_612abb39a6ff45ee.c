@@ -26,11 +26,11 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::AsyncOperat
   __int64 result; // rax
   _BYTE v7[56]; // [rsp+20h] [rbp-48h] BYREF
   __int64 v8; // [rsp+58h] [rbp-10h] BYREF
-  volatile signed __int32 *v9; // [rsp+70h] [rbp+8h] BYREF
+  RTL_SRWLOCK v9; // [rsp+70h] [rbp+8h] BYREF
   __int64 (__fastcall ***v10)(_QWORD, __int64 *, __int64 *); // [rsp+78h] [rbp+10h] BYREF
 
   v10 = a2;
-  v9 = a1;
+  v9.Ptr = (PVOID)a1;
   tip2::open_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>>((struct wil::details::IFailureCallback *)v7);
   try
   {
@@ -46,10 +46,10 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::AsyncOperat
     if ( !winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<bool>,bool>::GetResults((__int64 *)&v10) )
     {
       tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(
-        (__int64 *)&v9,
+        &v9,
         &v8);
-      *((_BYTE *)v9 + 336) = 1;
-      tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::~test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>(&v9);
+      *((_BYTE *)v9.Ptr + 336) = 1;
+      tip2::test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::~test_data_control<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>((volatile signed __int32 **)&v9);
     }
     tip2::details::shared_data<1,0,0>::complete_without_lock(v8 + 8);
     tip2::test_watcher<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>::~test_watcher<tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>>((__int64)v7);
@@ -57,8 +57,8 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::AsyncOperat
   }
   catch ( ... )
   {
-    LODWORD(v9) = *winrt::to_hresult(&v9);
-    return (unsigned int)v9;
+    LODWORD(v9.Ptr) = *winrt::to_hresult(&v9);
+    return LODWORD(v9.Ptr);
   }
   return result;
 }

@@ -22,7 +22,7 @@ int __fastcall HUBDESC_InternalValidateSuperSpeedPlusDeviceCapabilityDescriptor(
 {
   int *v5; // rsi
   PVOID v8; // r12
-  void (__fastcall **v9)(_QWORD, __int64); // r14
+  __int64 (__fastcall **v9)(_QWORD, __int64); // r14
   int v10; // r13d
   unsigned int v11; // r15d
   int result; // eax
@@ -32,7 +32,7 @@ int __fastcall HUBDESC_InternalValidateSuperSpeedPlusDeviceCapabilityDescriptor(
   unsigned int v16; // edx
   _QWORD *v17; // r15
   __int64 v18; // rdx
-  void (__fastcall **v19)(_QWORD, __int64); // r13
+  __int64 v19; // r13
   int v20; // r15d
   int v21; // r13d
   unsigned int v22; // r14d
@@ -51,7 +51,7 @@ int __fastcall HUBDESC_InternalValidateSuperSpeedPlusDeviceCapabilityDescriptor(
   __int64 v35; // [rsp+30h] [rbp-88h]
   __int64 v36; // [rsp+38h] [rbp-80h]
   unsigned int v37; // [rsp+C0h] [rbp+8h]
-  _QWORD *v38; // [rsp+C0h] [rbp+8h]
+  __int64 v38; // [rsp+C0h] [rbp+8h]
   char v39; // [rsp+C0h] [rbp+8h]
   int v40; // [rsp+C8h] [rbp+10h] BYREF
   unsigned int *v41; // [rsp+D0h] [rbp+18h]
@@ -72,7 +72,7 @@ int __fastcall HUBDESC_InternalValidateSuperSpeedPlusDeviceCapabilityDescriptor(
     v5 = &v40;
   }
   v8 = AutoLogContext;
-  v9 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
+  v9 = (__int64 (__fastcall **)(_QWORD, __int64))(a2 + 24);
   v10 = (_DWORD)a1 - *(_DWORD *)(a2 + 56);
   v11 = *(_DWORD *)(a2 + 72) - v10;
   v37 = v11;
@@ -99,7 +99,7 @@ LABEL_9:
         LODWORD(v34) = v10;
         WPP_RECORDER_SF_DDD(v8, 2u, 0LL, 0xBBu, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids, v34, v35, v36);
       }
-      v9 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
+      v9 = (__int64 (__fastcall **)(_QWORD, __int64))(a2 + 24);
       v17 = (_QWORD *)(a2 + 40);
       (*(void (__fastcall **)(_QWORD, __int64))(a2 + 24))(*(_QWORD *)(a2 + 40), 213LL);
     }
@@ -110,20 +110,20 @@ LABEL_9:
         if ( *(_BYTE *)(a2 + 15) )
         {
           *v5 = 2;
-          v38 = (_QWORD *)(a2 + 40);
-          v19 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
+          v38 = a2 + 40;
+          v19 = a2 + 24;
         }
         else
         {
-          v19 = v9;
-          v38 = v17;
+          v19 = (__int64)v9;
+          v38 = (__int64)v17;
         }
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
           LODWORD(v34) = *((_DWORD *)a1 + 1);
           WPP_RECORDER_SF_d(v8, 2u, 5u, 0xBDu, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids, v34);
-          v17 = v38;
-          v9 = v19;
+          v17 = (_QWORD *)v38;
+          v9 = (__int64 (__fastcall **)(_QWORD, __int64))v19;
         }
         (*v9)(*v17, 215LL);
       }
@@ -139,7 +139,7 @@ LABEL_9:
           WPP_RECORDER_SF_d(v8, 2u, 5u, 0xBEu, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids, v34);
         }
         (*v9)(*v17, 216LL);
-        v9 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
+        v9 = (__int64 (__fastcall **)(_QWORD, __int64))(a2 + 24);
         v17 = (_QWORD *)(a2 + 40);
       }
       if ( a1[3] )
@@ -153,7 +153,7 @@ LABEL_9:
           LODWORD(v34) = a1[3];
           WPP_RECORDER_SF_d(v8, 2u, 5u, 0xBFu, &WPP_217391fd10f630c6cddebdfb4f852f5f_Traceguids, v34);
         }
-        v9 = (void (__fastcall **)(_QWORD, __int64))(a2 + 24);
+        v9 = (__int64 (__fastcall **)(_QWORD, __int64))(a2 + 24);
         v17 = (_QWORD *)(a2 + 40);
         (*(void (__fastcall **)(_QWORD, __int64))(a2 + 24))(*(_QWORD *)(a2 + 40), 218LL);
       }
@@ -365,7 +365,7 @@ LABEL_99:
     }
     goto LABEL_100;
   }
-  result = ((__int64 (__fastcall *)(_QWORD, __int64))*v9)(*(_QWORD *)(a2 + 40), 214LL);
+  result = (*v9)(*(_QWORD *)(a2 + 40), 214LL);
   if ( v11 >= 0x10 )
   {
     v14 = v41;

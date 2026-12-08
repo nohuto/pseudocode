@@ -44,7 +44,7 @@ __int64 __fastcall HDXA_QueryContextMenu(
   int MenuPosFromID; // r14d
   int v15; // r15d
   __int64 v16; // r12
-  int v17; // edi
+  unsigned int v17; // edi
   struct _GUID *v18; // rax
   __int64 v19; // rcx
   __int64 v20; // rax
@@ -58,7 +58,7 @@ __int64 __fastcall HDXA_QueryContextMenu(
   __int64 v29; // rdi
   __int64 v30; // rsi
   int inited; // ebx
-  int v32; // esi
+  unsigned int v32; // esi
   LSTATUS ValueW; // eax
   bool v34; // sf
   __int64 v35; // rbx
@@ -98,7 +98,7 @@ __int64 __fastcall HDXA_QueryContextMenu(
   UINT id; // [rsp+68h] [rbp-98h]
   unsigned int v70; // [rsp+6Ch] [rbp-94h]
   unsigned int v71; // [rsp+70h] [rbp-90h]
-  int v72; // [rsp+74h] [rbp-8Ch]
+  unsigned int v72; // [rsp+74h] [rbp-8Ch]
   __int64 v73; // [rsp+78h] [rbp-88h]
   HKEY hKey; // [rsp+80h] [rbp-80h] BYREF
   HKEY v75; // [rsp+88h] [rbp-78h] BYREF

@@ -469,7 +469,7 @@ LABEL_61:
     LODWORD(IopInitFailCode) = 39;
     return result;
   }
-  PnpBootDeviceWait(a1, 1, (__int64)&IopMarkBootPartition, 0LL);
+  PnpBootDeviceWait(a1, 1, (__int64)IopMarkBootPartition, 0LL);
   v38 = *(_QWORD *)(a1 + 240);
   PnPBootDriversInitialized = 1;
   if ( (*(_DWORD *)(v38 + 132) & 0x400) != 0 )
@@ -585,7 +585,7 @@ LABEL_61:
                   {
                     McTemplateK0dzd_EtwWriteTransfer(v52, v51, v53, SHIDWORD(v62), (const wchar_t *)Object, v62);
                   }
-                  PnpUnicodeStringToWstrFree(v54, *(_QWORD *)(v44 + 48) + 24LL);
+                  PnpUnicodeStringToWstrFree(v54, (UNICODE_STRING *)(*(_QWORD *)(v44 + 48) + 24LL));
                 }
               }
             }

@@ -427,7 +427,7 @@ LABEL_70:
                   {
                     *(_QWORD *)(v45 + 16) = v9;
                     *(_DWORD *)(v45 + 24) = v68;
-                    if ( SHCreateThread(DeleteItemsThreadProc, (void *)v45, 8u, 0LL) )
+                    if ( SHCreateThread((LPTHREAD_START_ROUTINE)DeleteItemsThreadProc, (void *)v45, 8u, 0LL) )
                     {
                       goto LABEL_134;
                     }

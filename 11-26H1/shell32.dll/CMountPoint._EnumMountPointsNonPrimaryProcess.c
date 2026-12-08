@@ -19,19 +19,19 @@ __int64 __fastcall CMountPoint::_EnumMountPointsNonPrimaryProcess(_RTL_RUN_ONCE 
   int v2; // r13d
   HANDLE ProcessHeap; // rbx
   struct _DPA *v4; // rax
-  struct _DPA *v5; // r14
+  __int64 v5; // rcx
+  struct _DPA *v6; // r14
   int i; // esi
-  _DWORD *v7; // rax
-  __int64 v8; // rcx
-  int v9; // eax
-  __int64 v10; // rax
+  _DWORD *v8; // rax
+  __int64 v9; // rcx
+  int v10; // eax
+  __int64 v11; // rax
   volatile signed __int32 *Ptr; // rax
-  volatile signed __int32 *v12; // rbx
-  int v13; // ebx
+  volatile signed __int32 *v13; // rbx
+  int v14; // ebx
   unsigned int j; // esi
-  LPCWSTR *v15; // rax
-  LPCWSTR *v16; // r15
-  __int64 v17; // rcx
+  LPCWSTR *v16; // rax
+  LPCWSTR *v17; // r15
   LPWCH v18; // r12
   WCHAR *k; // rbx
   __int64 v20; // r8
@@ -44,7 +44,7 @@ __int64 __fastcall CMountPoint::_EnumMountPointsNonPrimaryProcess(_RTL_RUN_ONCE 
   v2 = -2147024882;
   ProcessHeap = GetProcessHeap();
   v4 = (struct _DPA *)HeapAlloc(ProcessHeap, 8u, 0x20uLL);
-  v5 = v4;
+  v6 = v4;
   if ( v4 )
   {
     *((_DWORD *)v4 + 7) = 8;
@@ -56,20 +56,20 @@ __int64 __fastcall CMountPoint::_EnumMountPointsNonPrimaryProcess(_RTL_RUN_ONCE 
     }
     for ( i = 0; ; ++i )
     {
-      v7 = *(_DWORD **)(((__int64 (*)(void))Global_WindowsStorage_Untyped_MountPoint)() + 224);
-      v9 = v7 ? *v7 : 0;
-      if ( i >= v9 )
+      v8 = *(_DWORD **)(Global_WindowsStorage_Untyped_MountPoint(v5) + 224);
+      v10 = v8 ? *v8 : 0;
+      if ( i >= v10 )
       {
         break;
       }
-      v10 = Global_WindowsStorage_Untyped_MountPoint(v8);
-      Ptr = (volatile signed __int32 *)DPA_GetPtr(*(HDPA *)(v10 + 224), i);
-      v12 = Ptr;
+      v11 = Global_WindowsStorage_Untyped_MountPoint(v9);
+      Ptr = (volatile signed __int32 *)DPA_GetPtr(*(HDPA *)(v11 + 224), i);
+      v13 = Ptr;
       if ( Ptr )
       {
         if ( (int)CDPA_Base<ICondition,CTContainer_PolicyRelease<ICondition>>::AppendPtr((__int64 *)&v24, (__int64)Ptr) >= 0 )
         {
-          _InterlockedIncrement(v12 + 46);
+          _InterlockedIncrement(v13 + 46);
         }
       }
     }
@@ -77,29 +77,29 @@ __int64 __fastcall CMountPoint::_EnumMountPointsNonPrimaryProcess(_RTL_RUN_ONCE 
     {
       LeaveCriticalSection((LPCRITICAL_SECTION)Parameter);
     }
-    v13 = *(_DWORD *)v5;
-    v23 = *(_DWORD *)v5;
-    for ( j = 0; (int)j < v13; ++j )
+    v14 = *(_DWORD *)v6;
+    v23 = *(_DWORD *)v6;
+    for ( j = 0; (int)j < v14; ++j )
     {
-      if ( *(_DWORD *)(((__int64 (*)(void))Global_WindowsStorage_Untyped_MountPoint)() + 1140) )
+      if ( *(_DWORD *)(Global_WindowsStorage_Untyped_MountPoint(v9) + 1140) )
       {
         break;
       }
-      v15 = (LPCWSTR *)DPA_GetPtr(v5, j);
-      v16 = v15;
-      if ( v15 )
+      v16 = (LPCWSTR *)DPA_GetPtr(v6, j);
+      v17 = v16;
+      if ( v16 )
       {
         cchReturnLength = 0;
-        if ( !GetVolumePathNamesForVolumeNameW(v15[1], 0LL, 0, &cchReturnLength) )
+        if ( !GetVolumePathNamesForVolumeNameW(v16[1], 0LL, 0, &cchReturnLength) )
         {
           if ( GetLastError() == 234 )
           {
             lpszVolumePathNames = 0LL;
-            v2 = _AllocArray<unsigned short,CTLocalAllocPolicy>(v17, 64, cchReturnLength, &lpszVolumePathNames);
+            v2 = _AllocArray<unsigned short,CTLocalAllocPolicy>(v9, 64, cchReturnLength, &lpszVolumePathNames);
             if ( v2 >= 0 )
             {
               v18 = lpszVolumePathNames;
-              if ( GetVolumePathNamesForVolumeNameW(v16[1], lpszVolumePathNames, cchReturnLength, &cchReturnLength) )
+              if ( GetVolumePathNamesForVolumeNameW(v17[1], lpszVolumePathNames, cchReturnLength, &cchReturnLength) )
               {
                 for ( k = v18; *k; k += v21 + 1 )
                 {
@@ -111,7 +111,7 @@ __int64 __fastcall CMountPoint::_EnumMountPointsNonPrimaryProcess(_RTL_RUN_ONCE 
                   {
                     CCritSecDelayInitBase::Enter(Parameter);
                   }
-                  CMtPtLocal::_CreateMtPtLocalWithVolume(k, (struct CVolume *)v16, v20);
+                  CMtPtLocal::_CreateMtPtLocalWithVolume(k, (struct CVolume *)v17, v20);
                   if ( Parameter )
                   {
                     LeaveCriticalSection((LPCRITICAL_SECTION)Parameter);
@@ -123,7 +123,7 @@ __int64 __fastcall CMountPoint::_EnumMountPointsNonPrimaryProcess(_RTL_RUN_ONCE 
                   }
                   while ( k[v21] );
                 }
-                v13 = v23;
+                v14 = v23;
               }
               LocalFree(v18);
             }
@@ -135,7 +135,7 @@ __int64 __fastcall CMountPoint::_EnumMountPointsNonPrimaryProcess(_RTL_RUN_ONCE 
         }
       }
     }
-    DPA_DestroyCallback(v5, DPA_ReleaseCB<CVolume>, 0LL);
+    DPA_DestroyCallback(v6, (PFNDAENUMCALLBACK)DPA_ReleaseCB<CVolume>, 0LL);
   }
   return (unsigned int)v2;
 }

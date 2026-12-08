@@ -83,9 +83,9 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::DoGetVal
   __int64 v33; // [rsp+30h] [rbp-1D8h] BYREF
   const WCHAR *v34; // [rsp+38h] [rbp-1D0h] BYREF
   __int64 (__fastcall ***v35)(_QWORD, void *, __int64 *); // [rsp+40h] [rbp-1C8h] BYREF
-  __int64 *v36; // [rsp+48h] [rbp-1C0h] BYREF
+  struct IUnknown v36; // [rsp+48h] [rbp-1C0h] BYREF
   ULONGLONG v37; // [rsp+50h] [rbp-1B8h]
-  __int64 v38; // [rsp+58h] [rbp-1B0h] BYREF
+  struct IUnknown v38; // [rsp+58h] [rbp-1B0h] BYREF
   SystemSettings::Personalization::LockScreenWidgetsList *v39; // [rsp+60h] [rbp-1A8h]
   _BYTE v40[16]; // [rsp+70h] [rbp-198h] BYREF
   _BYTE v41[8]; // [rsp+80h] [rbp-188h] BYREF
@@ -132,7 +132,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::DoGetVal
         &v36);
       winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)v31);
       v5 = winrt::impl::consume_WindowsInternal_Shell_UnifiedTile_IPackagedUnifiedTileIdentifier<winrt::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier>::AppUserModelId(
-             &v36,
+             (__int64 **)&v36,
              &v38);
       winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>,winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>::get(
         v5,

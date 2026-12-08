@@ -43,7 +43,7 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
   int v22; // [rsp+5Ch] [rbp-14h]
   struct CD3DDevice *v23; // [rsp+90h] [rbp+20h] BYREF
   struct IRenderTargetBitmap *v24; // [rsp+98h] [rbp+28h] BYREF
-  __int64 *v25; // [rsp+A0h] [rbp+30h] BYREF
+  struct ID3D11Texture2D *v25; // [rsp+A0h] [rbp+30h] BYREF
 
   v1 = (__int64 *)*((_QWORD *)this + 298);
   v25 = 0LL;
@@ -71,7 +71,7 @@ __int64 __fastcall CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquired
     }
     goto LABEL_18;
   }
-  v6 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 **))this + 306))(
+  v6 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, struct ID3D11Texture2D **))this + 306))(
          *((_QWORD *)this + 306),
          &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c,
          &v25);
@@ -163,7 +163,7 @@ LABEL_21:
 LABEL_11:
   if ( v25 )
   {
-    (*(void (__fastcall **)(__int64 *))(*v25 + 16))(v25);
+    ((void (__fastcall *)(struct ID3D11Texture2D *))v25->lpVtbl->Release)(v25);
   }
   return v7;
 }

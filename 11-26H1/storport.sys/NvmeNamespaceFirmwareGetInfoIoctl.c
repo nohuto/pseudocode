@@ -16,11 +16,11 @@ NTSTATUS __fastcall NvmeNamespaceFirmwareGetInfoIoctl(__int64 a1, _IRP *a2, _BYT
   *a3 = 1;
   if ( (*(_BYTE *)(v4 + 136) & 2) != 0 )
   {
-    return NvmeControllerFabricFirmwareGetInfoIoctl(v4, (__int64)a2);
+    return NvmeControllerFabricFirmwareGetInfoIoctl(v4, a2);
   }
   if ( *(_BYTE *)(v4 + 1728) == 1 )
   {
-    return NvmeNamespaceStorMQFirmwareGetInfoIoctl(a1, (__int64)a2, a3);
+    return NvmeNamespaceStorMQFirmwareGetInfoIoctl(a1, a2, a3);
   }
   ++a2->CurrentLocation;
   ++a2->Tail.Overlay.CurrentStackLocation;

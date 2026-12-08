@@ -6,31 +6,34 @@
  *     RtlControlStackTraceDataBase
  */
 
-__int64 __fastcall RtlpSetProcessBacktraces(__int64 a1)
+__int64 __fastcall RtlpSetProcessBacktraces(PRTL_DEBUG_INFORMATION a1)
 {
-  __int64 v1; // rax
-  __int64 v3; // r8
+  PRTL_PROCESS_BACKTRACES BackTraces; // rax
+  __int64 p_ReservedMemory; // r8
 
-  v1 = *(_QWORD *)(a1 + 104);
-  if ( !v1 )
+  BackTraces = a1->BackTraces;
+  if ( !BackTraces )
   {
     return 3221225495LL;
   }
-  if ( *(_DWORD *)v1 )
+  if ( LODWORD(BackTraces->CommittedMemory) )
   {
-    v3 = v1 + 8;
+    p_ReservedMemory = (__int64)&BackTraces->ReservedMemory;
   }
   else
   {
-    if ( *(_DWORD *)(v1 + 4) < 0x18u )
+    if ( HIDWORD(BackTraces->CommittedMemory) < 0x18 )
     {
       return 3221225485LL;
     }
-    v3 = v1 + 8;
-    if ( *(_QWORD *)(v1 + 8) || *(_QWORD *)(v1 + 16) )
+    p_ReservedMemory = (__int64)&BackTraces->ReservedMemory;
+    if ( BackTraces->ReservedMemory || *(_QWORD *)&BackTraces->NumberOfBackTraceLookups )
     {
       return 3221225485LL;
     }
   }
-  return RtlControlStackTraceDataBase(*(_DWORD *)v1, *(_DWORD *)(v1 + 4), v3);
+  return RtlControlStackTraceDataBase(
+           BackTraces->CommittedMemory,
+           HIDWORD(BackTraces->CommittedMemory),
+           p_ReservedMemory);
 }

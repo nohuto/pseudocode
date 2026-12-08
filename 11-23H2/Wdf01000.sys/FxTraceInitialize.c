@@ -8,15 +8,16 @@
 
 __int64 __fastcall FxTraceInitialize()
 {
-  unk_1C009FD10 = 0LL;
-  unk_1C009FD08 = &WdfTraceGuid;
-  unk_1C009FD38 = 257;
-  unk_1C009FD20 = L"KmdfTraceGuid";
-  unk_1C009FD28 = L" TRACINGFULL TRACINGERROR TRACINGDBGPRINT TRACINGFRAMEWORKS TRACINGAPI TRACINGAPIERROR TRACINGRESOURCE"
-                   "S TRACINGLOCKING TRACINGCONTEXT TRACINGPOOL TRACINGHANDLE TRACINGPNP TRACINGIO TRACINGIOTARGET TRACIN"
-                   "GDMA TRACINGREQUEST TRACINGDRIVER TRACINGDEVICE TRACINGUSEROBJECT TRACINGOBJECT TRACINGPNPPOWERSTATES"
-                   " TRACINGIFRCAPTURE";
-  *(_QWORD *)&WPP_GLOBAL_WDF_Control.Type = WppTraceCallbackWdf;
-  IoWMIRegistrationControl(&WPP_GLOBAL_WDF_Control, 0x80000001);
+  WPP_GLOBAL_WDF_Control[0].Registration.Next = 0LL;
+  WPP_GLOBAL_WDF_Control[0].Registration.ControlGuid = &WdfTraceGuid;
+  *(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[56] = 257;
+  WPP_GLOBAL_WDF_Control[0].Control.Logger = (unsigned __int64)L"KmdfTraceGuid";
+  WPP_GLOBAL_WDF_Control[0].Registration.BitNames = L" TRACINGFULL TRACINGERROR TRACINGDBGPRINT TRACINGFRAMEWORKS TRACINGA"
+                                                     "PI TRACINGAPIERROR TRACINGRESOURCES TRACINGLOCKING TRACINGCONTEXT T"
+                                                     "RACINGPOOL TRACINGHANDLE TRACINGPNP TRACINGIO TRACINGIOTARGET TRACI"
+                                                     "NGDMA TRACINGREQUEST TRACINGDRIVER TRACINGDEVICE TRACINGUSEROBJECT "
+                                                     "TRACINGOBJECT TRACINGPNPPOWERSTATES TRACINGIFRCAPTURE";
+  WPP_GLOBAL_WDF_Control[0].Registration.Callback = WppTraceCallbackWdf;
+  IoWMIRegistrationControl((PDEVICE_OBJECT)WPP_GLOBAL_WDF_Control, 0x80000001);
   return 0LL;
 }

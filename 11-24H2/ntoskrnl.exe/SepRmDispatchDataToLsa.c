@@ -17,7 +17,7 @@
 
 __int64 __fastcall SepRmDispatchDataToLsa(__int64 a1)
 {
-  __int64 v2; // rcx
+  _EJOB *v2; // rcx
   void *ServerSiloGlobals; // r14
   NTSTATUS v5; // eax
   unsigned int v6; // ebx
@@ -44,7 +44,7 @@ __int64 __fastcall SepRmDispatchDataToLsa(__int64 a1)
 
   memset_0(&v22, 0, 0x1D4uLL);
   memset_0(&v24, 0, 0x200uLL);
-  v2 = *(_QWORD *)(a1 + 56);
+  v2 = *(_EJOB **)(a1 + 56);
   RegionSize = 0LL;
   v18 = 0LL;
   ServerSiloGlobals = PsGetServerSiloGlobals(v2);

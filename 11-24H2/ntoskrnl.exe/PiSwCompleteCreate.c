@@ -75,8 +75,8 @@ void __fastcall PiSwCompleteCreate(_QWORD *SiloContext)
   PVOID **v44; // [rsp+80h] [rbp-88h] BYREF
   PVOID P[2]; // [rsp+88h] [rbp-80h] BYREF
   UNICODE_STRING DestinationString; // [rsp+98h] [rbp-70h] BYREF
-  __int128 v47; // [rsp+A8h] [rbp-60h] BYREF
-  __int128 v48; // [rsp+B8h] [rbp-50h]
+  _GUID fmtid; // [rsp+A8h] [rbp-60h] BYREF
+  __int128 pid; // [rsp+B8h] [rbp-50h]
   __int128 v49; // [rsp+C8h] [rbp-40h]
   GUID InterfaceClassGuid; // [rsp+D8h] [rbp-30h] BYREF
   WCHAR v51[264]; // [rsp+E8h] [rbp-20h] BYREF
@@ -96,8 +96,8 @@ void __fastcall PiSwCompleteCreate(_QWORD *SiloContext)
   DestinationString = 0LL;
   LODWORD(v38) = 0;
   *(_OWORD *)P = 0LL;
-  v47 = 0LL;
-  v48 = 0LL;
+  fmtid = 0LL;
+  pid = 0LL;
   v49 = 0LL;
   PiSwLock();
   v7 = (__int64 *)SiloContext[8];
@@ -193,9 +193,9 @@ LABEL_16:
       }
 LABEL_10:
       LODWORD(v38) = *(_DWORD *)(v8 + 164);
-      v48 = 0x19uLL;
+      pid = DEVPKEY_Device_CreatorProcessId.pid;
       *((_QWORD *)&v49 + 1) = &v38;
-      v47 = DEVPKEY_Device_CreatorProcessId;
+      fmtid = DEVPKEY_Device_CreatorProcessId.fmtid;
       *(_QWORD *)&v49 = 0x400000007LL;
       PWSTR = PnpCopyDevPropertyArray(*(_DWORD *)(v8 + 176), *(_QWORD *)(v8 + 168), v14, &v35, (PVOID *)&v39);
       if ( PWSTR >= 0 )
@@ -231,7 +231,7 @@ LABEL_17:
   if ( PWSTR >= 0 )
   {
     v22 = (unsigned __int16 **)(v3 + 4);
-    if ( !*((_QWORD *)&v49 + 1) || (PWSTR = PiSwPropertySet(*v22, 1, (__int64)&v47, 1u), PWSTR >= 0) )
+    if ( !*((_QWORD *)&v49 + 1) || (PWSTR = PiSwPropertySet(*v22, 1, (__int64)&fmtid, 1u), PWSTR >= 0) )
     {
       if ( !v4 || (PWSTR = PiSwPropertySet(*v22, 1, (__int64)v4, v35), PWSTR >= 0) )
       {

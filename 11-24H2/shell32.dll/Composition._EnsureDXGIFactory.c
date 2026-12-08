@@ -30,8 +30,8 @@ __int64 __fastcall Composition::_EnsureDXGIFactory(__int64 a1, __int64 *a2)
   {
     goto LABEL_3;
   }
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)(a1 + 72));
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)(a1 + 72));
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)(a1 + 72));
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)(a1 + 72));
   DXGIFactory1 = CreateDXGIFactory1(&GUID_770aae78_f26f_4dba_a829_253c83d1b387, (void **)(a1 + 72));
   v10 = DXGIFactory1;
   if ( DXGIFactory1 >= 0 )

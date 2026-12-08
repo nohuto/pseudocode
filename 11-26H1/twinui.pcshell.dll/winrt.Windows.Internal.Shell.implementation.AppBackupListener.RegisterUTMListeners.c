@@ -67,26 +67,26 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   char *v27; // [rsp+90h] [rbp-68h]
   _BYTE v28[88]; // [rsp+A0h] [rbp-58h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+0h]
-  __int64 (__fastcall ***v30)(_QWORD, __int64 *, __int64 *); // [rsp+108h] [rbp+10h] BYREF
+  winrt::Windows::Internal::Shell::implementation::AppBackupListener *v30; // [rsp+108h] [rbp+10h] BYREF
   struct IUnknown v31; // [rsp+110h] [rbp+18h] BYREF
-  winrt::Windows::Internal::Shell::implementation::AppBackupListener *v32; // [rsp+118h] [rbp+20h] BYREF
+  struct IUnknown v32; // [rsp+118h] [rbp+20h] BYREF
 
   try
   {
     winrt::WindowsUdk::UI::StartScreen::TileCollectionCreateOptions::TileCollectionCreateOptions(&v31);
     LODWORD(v30) = 1;
     winrt::impl::consume_WindowsUdk_UI_StartScreen_ITileCollectionCreateOptions<winrt::WindowsUdk::UI::StartScreen::ITileCollectionCreateOptions>::TileOptionalFeatures(
-      (__int64 *)&v31,
+      &v31,
       (unsigned int *)&v30);
     LODWORD(v30) = 3;
     winrt::impl::consume_WindowsUdk_UI_StartScreen_ITileCollectionCreateOptions<winrt::WindowsUdk::UI::StartScreen::ITileCollectionCreateOptions>::TileKindsSelector(
-      (__int64 *)&v31,
+      &v31,
       (unsigned int *)&v30);
     v21 = &v31;
     winrt::impl::call_factory<winrt::WindowsUdk::UI::StartScreen::TileCollection,winrt::WindowsUdk::UI::StartScreen::ITileCollectionStatics,_lambda_16971566875aad41a6f0fa0e27bb06ca_>(
       &v30,
       (_QWORD **)&v21);
-    v2 = winrt::impl::consume_Windows_Foundation_IAsyncInfo<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Internal::UI::Shell::WindowTabDataModel>>::Status(&v30);
+    v2 = winrt::impl::consume_Windows_Foundation_IAsyncInfo<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Internal::UI::Shell::WindowTabDataModel>>::Status((__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))&v30);
     if ( !v2 )
     {
       v2 = winrt::impl::wait_for_completed<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::TileCollection>>((__int64 *)&v30);
@@ -95,8 +95,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
     winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::TileCollection>,winrt::WindowsUdk::UI::StartScreen::TileCollection>::GetResults(
       (__int64 *)&v30,
       (winrt *)&v32);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, (__int64 *)&v32);
-    if ( v32 )
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 19, &v32);
+    if ( v32.lpVtbl )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v32);
     }
@@ -107,10 +107,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
     v30 = 0LL;
     if ( this )
     {
-      v30 = (__int64 (__fastcall ***)(_QWORD, __int64 *, __int64 *))this;
+      v30 = this;
       (*(void (__fastcall **)(winrt::Windows::Internal::Shell::implementation::AppBackupListener *))(*(_QWORD *)this + 8LL))(this);
     }
-    *(_QWORD *)&v23 = &winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileAdded;
+    *(_QWORD *)&v23 = winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileAdded;
     DWORD2(v23) = 0;
     v25 = v23;
     v4 = _lambda_75456b8a2c5d34b3c7a4799327b9064c_::_lambda_75456b8a2c5d34b3c7a4799327b9064c_(
@@ -139,7 +139,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v22);
       }
     }
-    if ( v32 )
+    if ( v32.lpVtbl )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v32);
     }
@@ -150,10 +150,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
     v30 = 0LL;
     if ( this )
     {
-      v30 = (__int64 (__fastcall ***)(_QWORD, __int64 *, __int64 *))this;
+      v30 = this;
       (*(void (__fastcall **)(winrt::Windows::Internal::Shell::implementation::AppBackupListener *))(*(_QWORD *)this + 8LL))(this);
     }
-    *(_QWORD *)&v23 = &winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileRemoved;
+    *(_QWORD *)&v23 = winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileRemoved;
     DWORD2(v23) = 0;
     v25 = v23;
     v7 = _lambda_75456b8a2c5d34b3c7a4799327b9064c_::_lambda_75456b8a2c5d34b3c7a4799327b9064c_(
@@ -182,7 +182,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v22);
       }
     }
-    if ( v32 )
+    if ( v32.lpVtbl )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v32);
     }
@@ -203,13 +203,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         v10);
       v27 = (char *)this + 328;
       std::_Mutex_base::lock((winrt::Windows::Internal::Shell::implementation::AppBackupListener *)((char *)this + 328));
-      v32 = 0LL;
+      v32.lpVtbl = 0LL;
       if ( this )
       {
-        v32 = this;
+        v32.lpVtbl = (IUnknownVtbl *)this;
         (*(void (__fastcall **)(winrt::Windows::Internal::Shell::implementation::AppBackupListener *))(*(_QWORD *)this + 8LL))(this);
       }
-      *(_QWORD *)&v25 = &winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileChanged;
+      *(_QWORD *)&v25 = winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileChanged;
       DWORD2(v25) = 0;
       v26[0] = v25;
       v13 = _lambda_75456b8a2c5d34b3c7a4799327b9064c_::_lambda_75456b8a2c5d34b3c7a4799327b9064c_(
@@ -255,7 +255,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v24);
       }
-      if ( v32 )
+      if ( v32.lpVtbl )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v32);
       }
@@ -280,7 +280,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x427,
-      (unsigned int)"pcshell\\twinui\\appbackuplistener\\lib\\appbackuplistener.cpp",
+      (__int64)"pcshell\\twinui\\appbackuplistener\\lib\\appbackuplistener.cpp",
       v11);
   }
 }

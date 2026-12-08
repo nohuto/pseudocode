@@ -114,7 +114,7 @@ void __fastcall MiLogPageAccess(__int64 a1, unsigned __int64 a2)
   {
     v10 = (int *)(a1 + 256);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
     ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented(v10, 0xFFu);
   }
@@ -161,7 +161,7 @@ void __fastcall MiLogPageAccess(__int64 a1, unsigned __int64 a2)
       if ( !v21 && (*(_DWORD *)(v22 + 56) & 0x8000000) != 0 )
       {
 LABEL_58:
-        SharedVm = (LONG *)MiGetSharedVm(a1);
+        SharedVm = (LONG *)MiGetSharedVm((_MMSUPPORT_FULL *)a1);
         ExReleaseSpinLockExclusiveFromDpcLevel(SharedVm + 16);
         return;
       }
@@ -194,7 +194,7 @@ LABEL_46:
         }
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(v25 - 48);
+          ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(v25 - 48), 0, 1, 1666411853);
         }
       }
       v29 = MiStartingOffset(v15, v14, 0xFFFFFFFF);
@@ -239,7 +239,7 @@ LABEL_24:
   {
     v9 = (LONG *)(a1 + 256);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
     ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(v9, retaddr);
   }

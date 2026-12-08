@@ -28,7 +28,7 @@ ComponentCreator *__fastcall ComponentCreator::ComponentCreator(ComponentCreator
   wil::CoCreateInstance<IImmersiveComponentCreator,wil::err_exception_policy>(
     &v7,
     &GUID_65a04334_9dd4_4fa2_94db_a62922b8ba24);
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)this, (__int64 *)&v7);
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)this, (__int64 *)&v7);
   if ( v7 )
   {
     (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v7 + 16LL))(v7);
@@ -36,7 +36,7 @@ ComponentCreator *__fastcall ComponentCreator::ComponentCreator(ComponentCreator
   wil::CoCreateInstance<IImmersiveComponentCreator,wil::err_exception_policy>(
     &v7,
     &GUID_1e35b0d0_49f2_4acb_a9a5_4d2da8331b02);
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)this + 2, (__int64 *)&v7);
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)this + 2, (__int64 *)&v7);
   if ( v7 )
   {
     (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v7 + 16LL))(v7);
@@ -44,7 +44,7 @@ ComponentCreator *__fastcall ComponentCreator::ComponentCreator(ComponentCreator
   wil::CoCreateInstance<IImmersiveComponentCreator,wil::err_exception_policy>(
     &v7,
     &GUID_d2d94e72_dcdd_420a_b779_197ef796cc85);
-  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((__int64 *)this + 1, (__int64 *)&v7);
+  wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::operator=((RTL_SRWLOCK *)this + 1, (__int64 *)&v7);
   if ( v7 )
   {
     (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v7 + 16LL))(v7);

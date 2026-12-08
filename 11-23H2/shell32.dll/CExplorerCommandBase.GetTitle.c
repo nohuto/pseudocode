@@ -19,7 +19,7 @@ __int64 __fastcall CExplorerCommandBase::GetTitle(
   if ( v3 )
   {
     return TResourceStringAllocCopyEx<unsigned short *>(
-             &_ImageBase,
+             (HMODULE)&_ImageBase,
              v3,
              (__int64)a3,
              (__int64 (__fastcall *)(_QWORD, size_t, char **))ResourceStringAllocCopyExCoAlloc,

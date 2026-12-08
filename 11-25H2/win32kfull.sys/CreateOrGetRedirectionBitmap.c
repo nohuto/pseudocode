@@ -56,7 +56,7 @@ __int64 __fastcall CreateOrGetRedirectionBitmap(struct tagWND *a1, int a2, int a
   Gre::Base *v31; // r13
   int v32; // r12d
   __int64 UserSessionState; // rax
-  BOOL v34; // r15d
+  _BOOL8 v34; // r15
   Gre::Base *v35; // rcx
   struct Gre::Base::SESSION_GLOBALS *v36; // rbx
   Gre::Base *v37; // rcx
@@ -112,7 +112,7 @@ LABEL_4:
     v31 = *(Gre::Base **)a1;
     LOBYTE(v32) = 0;
     UserSessionState = W32GetUserSessionState(v30, v29);
-    v34 = 0;
+    LODWORD(v34) = 0;
     LODWORD(v54) = 1;
     v35 = *(Gre::Base **)(UserSessionState + 44480);
     v45 = *((_QWORD *)v35 + 6);
@@ -127,7 +127,7 @@ LABEL_4:
         if ( v50 )
         {
           v32 = *((_DWORD *)v50 + 18);
-          v34 = 1;
+          LODWORD(v34) = 1;
           OBJECT::InterlockedDecrementExclusiveLockCount(v50);
         }
         v50 = 0LL;

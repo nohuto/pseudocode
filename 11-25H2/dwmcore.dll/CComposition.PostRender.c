@@ -116,7 +116,7 @@ __int64 __fastcall CComposition::PostRender(_RTL_CRITICAL_SECTION *this, char a2
   int (__fastcall **v75)(__int64, GUID *, __int64 *); // rax
   unsigned int v76; // ebx
   __int64 i; // rax
-  __int64 v78; // rax
+  struct ID3D11Texture2D *v78; // rax
   int (__fastcall ***v79)(_QWORD, GUID *, __int64 *); // rbx
   __int64 v80; // r8
   void *v81; // [rsp+30h] [rbp-D8h]
@@ -237,7 +237,7 @@ LABEL_96:
   else if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_DXGI_STATUS_OCCLUDED,
       v7,
       1u,
@@ -270,7 +270,7 @@ LABEL_96:
   *((_BYTE *)Ptr + 745) = 0;
   if ( *((int *)v31 + 1576) >= 5 && *Ptr )
   {
-    v78 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*Ptr + 224LL))(*Ptr);
+    v78 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*Ptr + 224LL))(*Ptr);
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       &v82,
       v78);
@@ -287,7 +287,7 @@ LABEL_96:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
         {
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_DETECT_DESKTOP_ENDOFUPDATES,
             v80,
             1u,
@@ -374,7 +374,7 @@ LABEL_96:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_PRESENT_Stop,
       v48,
       1u,
@@ -393,7 +393,7 @@ LABEL_96:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_PROCESS_FRAME_Stop,
       v50,
       1u,
@@ -412,7 +412,7 @@ LABEL_96:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_VBLANK_LOOP_Stop,
       v53,
       1u,

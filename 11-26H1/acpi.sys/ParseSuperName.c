@@ -32,19 +32,19 @@ __int64 __fastcall ParseSuperName(__int64 a1, __int64 a2, char a3, __int64 a4)
   __int64 v18; // rcx
   const char *v19; // rdx
   __int64 v20; // r9
-  char *v21; // r8
+  CHAR *v21; // r8
   __int64 v22; // rcx
   char v23; // al
   __int64 v24; // r9
   int v25; // r11d
-  char *v26; // r9
+  CHAR *v26; // r9
   unsigned int v27; // edx
-  char *v28; // rax
+  CHAR *v28; // rax
   __int64 v29; // r8
   unsigned __int64 v30; // r10
   int v31; // r10d
   unsigned __int64 v32; // r9
-  char *v33; // rcx
+  CHAR *v33; // rcx
   __int64 v34; // rdx
   const char *v35; // r8
   __int64 v36; // rcx
@@ -55,7 +55,7 @@ __int64 __fastcall ParseSuperName(__int64 a1, __int64 a2, char a3, __int64 a4)
   int v41; // ecx
   unsigned __int8 *v42; // rbx
   const void *v43; // rsi
-  char *v44; // rax
+  CHAR *v44; // rax
   int v45; // r11d
   _BYTE *Pool2; // rsi
   KIRQL v47; // bl
@@ -69,7 +69,7 @@ __int64 __fastcall ParseSuperName(__int64 a1, __int64 a2, char a3, __int64 a4)
   int v55; // ecx
   __int64 v56; // rdx
   unsigned int v57; // ecx
-  char *v58; // r9
+  CHAR *v58; // r9
   __int64 v59; // r8
   unsigned __int64 v60; // r10
   unsigned int v61; // eax
@@ -81,7 +81,7 @@ __int64 __fastcall ParseSuperName(__int64 a1, __int64 a2, char a3, __int64 a4)
   __int64 v67; // rax
   int v68; // eax
   unsigned __int64 v69; // r9
-  char *v70; // rcx
+  CHAR *v70; // rcx
   __int64 v71; // rdx
   const char *v72; // r8
   __int64 v73; // [rsp+40h] [rbp-C0h] BYREF
@@ -245,7 +245,7 @@ LABEL_49:
         v24 = 1LL;
         v25 = 1;
       }
-      v26 = (char *)&v4[v24];
+      v26 = (CHAR *)&v4[v24];
       while ( (unsigned __int64)(unsigned int)v22 + 4 < 0x100 )
       {
         v27 = 256 - v22;
@@ -271,12 +271,12 @@ LABEL_49:
               --v30;
             }
             while ( v30 );
-            v28 = (char *)((__PAIR128__((unsigned __int64)v28, v30) - 1) >> 64);
+            v28 = (CHAR *)((__PAIR128__((unsigned __int64)v28, v30) - 1) >> 64);
           }
           *v28 = 0;
         }
         *(_QWORD *)(a1 + 120) += 4LL;
-        v26 = *(char **)(a1 + 120);
+        v26 = *(CHAR **)(a1 + 120);
         if ( !--v25 )
         {
           goto LABEL_53;
@@ -311,11 +311,11 @@ LABEL_49:
                 --v32;
               }
               while ( v32 );
-              v33 = (char *)((__PAIR128__((unsigned __int64)v33, v32) - 1) >> 64);
+              v33 = (CHAR *)((__PAIR128__((unsigned __int64)v33, v32) - 1) >> 64);
             }
             *v33 = 0;
           }
-          v26 = *(char **)(a1 + 120);
+          v26 = *(CHAR **)(a1 + 120);
           LODWORD(v22) = v31;
         }
       }
@@ -381,7 +381,7 @@ LABEL_82:
             v44 = &pszDest[(unsigned int)v56];
             if ( v57 <= 0x7FFFFFFF )
             {
-              v58 = *(char **)(a1 + 120);
+              v58 = *(CHAR **)(a1 + 120);
               v59 = 4LL;
               v60 = v57;
               do
@@ -399,7 +399,7 @@ LABEL_82:
                 --v60;
               }
               while ( v60 );
-              v44 = (char *)((__PAIR128__((unsigned __int64)v44, v60) - 1) >> 64);
+              v44 = (CHAR *)((__PAIR128__((unsigned __int64)v44, v60) - 1) >> 64);
             }
             *v44 = 0;
           }
@@ -435,7 +435,7 @@ LABEL_82:
                   --v69;
                 }
                 while ( v69 );
-                v70 = (char *)((__PAIR128__((unsigned __int64)v70, v69) - 1) >> 64);
+                v70 = (CHAR *)((__PAIR128__((unsigned __int64)v70, v69) - 1) >> 64);
               }
               *v70 = 0;
             }

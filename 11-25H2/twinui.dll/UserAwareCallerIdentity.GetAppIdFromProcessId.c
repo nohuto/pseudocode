@@ -90,7 +90,13 @@ LABEL_10:
     v18 = &v15;
     v19 = 0LL;
     v20 = 1;
-    v7 = _AllocStringWorker<CTCoAllocPolicy>(v10, v9, applicationUserModelId, applicationUserModelIdLength, v14, &v19);
+    v7 = _AllocStringWorker<CTCoAllocPolicy>(
+           v10,
+           v9,
+           applicationUserModelId,
+           (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)applicationUserModelIdLength,
+           v14,
+           &v19);
     wil::details::out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::~out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>((__int64)&v18);
     if ( v7 < 0 )
     {

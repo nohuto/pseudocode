@@ -187,8 +187,9 @@ __int64 __fastcall EtwpStartLogger(ULONGLONG a1, __int64 a2)
      || !*(_DWORD *)(a2 + 60)
      || (*(_DWORD *)(a2 + 112) & 2) != 0
      || (v4 & 0x2000000) != 0
-     || *(_QWORD *)(a2 + 24) == SystemTraceControlGuid && *(_QWORD *)(a2 + 32) == 0x3969A8086000829ALL
-     || *(_QWORD *)(a2 + 24) == CKCLGuid && *(_QWORD *)(a2 + 32) == 0x74F156D0633E71AFLL
+     || *(_QWORD *)(a2 + 24) == *(_QWORD *)&SystemTraceControlGuid.Data1
+     && *(_QWORD *)(a2 + 32) == *(_QWORD *)SystemTraceControlGuid.Data4
+     || *(_QWORD *)(a2 + 24) == *(_QWORD *)&CKCLGuid.Data1 && *(_QWORD *)(a2 + 32) == *(_QWORD *)CKCLGuid.Data4
      || (v6 & 4) != 0)
     || (v4 & 0x3000000) == 0x3000000
     || (v4 & 0x4000000) != 0 && (v4 & 0x106) != 0
@@ -272,11 +273,12 @@ LABEL_54:
   v15 = *(_QWORD *)(a1 + 456);
   v16 = *(_QWORD *)Uuid.Data4;
   v67 = v15;
-  if ( *(_QWORD *)&Uuid.Data1 == SystemTraceControlGuid && *(_QWORD *)Uuid.Data4 == 0x3969A8086000829ALL
-    || *(_QWORD *)&Uuid.Data1 == CKCLGuid && *(_QWORD *)Uuid.Data4 == 0x74F156D0633E71AFLL )
+  if ( *(_QWORD *)&Uuid.Data1 == *(_QWORD *)&SystemTraceControlGuid.Data1
+    && *(_QWORD *)Uuid.Data4 == *(_QWORD *)SystemTraceControlGuid.Data4
+    || *(_QWORD *)&Uuid.Data1 == *(_QWORD *)&CKCLGuid.Data1 && *(_QWORD *)Uuid.Data4 == *(_QWORD *)CKCLGuid.Data4 )
   {
     RtlFreeUnicodeString(&DestinationString);
-    if ( v14 == SystemTraceControlGuid && v16 == 0x3969A8086000829ALL )
+    if ( v14 == *(_QWORD *)&SystemTraceControlGuid.Data1 && v16 == *(_QWORD *)SystemTraceControlGuid.Data4 )
     {
       v17 = L"NT Kernel Logger";
       v18 = 0;
@@ -326,7 +328,8 @@ LABEL_94:
     FileName = -1073741801;
     goto LABEL_55;
   }
-  if ( *(_QWORD *)&Uuid.Data1 == AuditLoggerGuid && *(_QWORD *)Uuid.Data4 == 0x95D20E9D19317292uLL )
+  if ( *(_QWORD *)&Uuid.Data1 == *(_QWORD *)&AuditLoggerGuid.Data1
+    && *(_QWORD *)Uuid.Data4 == *(_QWORD *)AuditLoggerGuid.Data4 )
   {
     v59 = 3;
     if ( (v6 & 0x1000000) != 0 )
@@ -352,7 +355,7 @@ LABEL_74:
     goto LABEL_94;
   }
   if ( !wcsicmp(DestinationString.Buffer, L"Eventlog-Security")
-    && (v14 != AuditLoggerGuid || v16 != 0x95D20E9D19317292uLL) )
+    && (v14 != *(_QWORD *)&AuditLoggerGuid.Data1 || v16 != *(_QWORD *)AuditLoggerGuid.Data4) )
   {
     goto LABEL_74;
   }
@@ -429,7 +432,7 @@ LABEL_192:
       v16 = *(_QWORD *)Uuid.Data4;
       v14 = *(_QWORD *)&Uuid.Data1;
     }
-    if ( HeapGuid == v14 && v16 == 0x4AA2F2756B3425A8LL )
+    if ( *(_QWORD *)&HeapGuid.Data1 == v14 && *(_QWORD *)HeapGuid.Data4 == v16 )
     {
       v60 = 0;
     }
@@ -441,7 +444,7 @@ LABEL_192:
     {
       if ( *(int *)(a2 + 112) >= 0 )
       {
-        FileName = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL);
+        FileName = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL);
         if ( FileName < 0 )
         {
           goto LABEL_192;

@@ -88,7 +88,7 @@ void __fastcall xxxSendMessageToClient(
         int a6,
         __int64 *a7)
 {
-  __int64 v7; // r12
+  HWND v7; // r12
   unsigned int v8; // edi
   __int64 v10; // rcx
   unsigned int v11; // r14d
@@ -113,53 +113,54 @@ void __fastcall xxxSendMessageToClient(
   __int64 (__fastcall *v30)(int, int, int, int, __int64, __int64); // rbx
   __int64 v31; // rax
   __int64 v32; // r8
-  __int64 v33; // rdx
+  __int64 v33; // rax
   __int64 v34; // rdx
-  __int64 v35; // rcx
+  __int64 v35; // rdx
   __int64 v36; // rcx
-  __int64 v37; // rdx
-  __int64 v38; // r8
-  signed __int32 v39[8]; // [rsp+0h] [rbp-B8h] BYREF
+  __int64 v37; // rcx
+  __int64 v38; // rdx
+  __int64 v39; // r8
+  signed __int32 v40[8]; // [rsp+0h] [rbp-B8h] BYREF
   __int64 Destination; // [rsp+20h] [rbp-98h]
-  __int64 v41; // [rsp+28h] [rbp-90h]
-  unsigned int v42; // [rsp+30h] [rbp-88h]
-  struct tagSMS *v43; // [rsp+38h] [rbp-80h]
-  unsigned int v44; // [rsp+50h] [rbp-68h]
-  char *v45; // [rsp+58h] [rbp-60h]
+  __int64 v42; // [rsp+28h] [rbp-90h]
+  unsigned int v43; // [rsp+30h] [rbp-88h]
+  struct tagSMS *v44; // [rsp+38h] [rbp-80h]
+  unsigned int v45; // [rsp+50h] [rbp-68h]
+  char *v46; // [rsp+58h] [rbp-60h]
   volatile void *Address[11]; // [rsp+60h] [rbp-58h] BYREF
-  unsigned int v47; // [rsp+C8h] [rbp+10h] BYREF
-  __int64 v48; // [rsp+D0h] [rbp+18h] BYREF
-  __int64 v49; // [rsp+D8h] [rbp+20h] BYREF
+  unsigned int v48; // [rsp+C8h] [rbp+10h] BYREF
+  __int64 v49; // [rsp+D0h] [rbp+18h] BYREF
+  __int64 v50; // [rsp+D8h] [rbp+20h] BYREF
 
-  v49 = a4;
-  v48 = a3;
-  v47 = a2;
-  v7 = a3;
+  v50 = a4;
+  v49 = a3;
+  v48 = a2;
+  v7 = (HWND)a3;
   v8 = a2;
   if ( (((unsigned int)(a2 - 577) <= 3 || (unsigned int)(a2 - 581) <= 0x12 && (_DWORD)a2 != 589) && (_DWORD)a2 != 595
      || (_DWORD)a2 == 528 && (_WORD)a3 == 582)
     && (_WORD)a3 != 1 )
   {
-    if ( !(unsigned int)PrepareSentPointerMessageForClient(&v47, (void **)&v48, &v49, 0) )
+    if ( !(unsigned int)PrepareSentPointerMessageForClient(&v48, (void **)&v49, &v50, 0) )
     {
       v10 = 0LL;
 LABEL_49:
       *a7 = v10;
       return;
     }
-    v7 = v48;
-    v8 = v47;
+    v7 = (HWND)v49;
+    v8 = v48;
   }
-  v45 = (char *)a1 + 40;
+  v46 = (char *)a1 + 40;
   v11 = (*(unsigned __int8 *)(*((_QWORD *)a1 + 5) + 18LL) >> 3) & 1;
-  v44 = v11;
+  v45 = v11;
   if ( (unsigned int)PsGetWin32KFilterSet(a1, a2) == 5 )
   {
     CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v13, v12);
     v13 = CurrentThreadWin32Thread ? *CurrentThreadWin32Thread : 0LL;
     v15 = *(_QWORD *)(v13 + 512);
     Address[0] = *(volatile void **)(v15 + 248);
-    _InterlockedOr(v39, 0);
+    _InterlockedOr(v40, 0);
     if ( Address[0] )
     {
       CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
@@ -175,26 +176,26 @@ LABEL_49:
 LABEL_44:
         if ( (v8 & 0x1FFFF) >= 0x400 )
         {
-          v34 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v13, v12) + 21040) + 752LL);
-          v35 = *(_QWORD *)v45;
-          v43 = a5;
-          v42 = v11;
-          v41 = v34;
-          Destination = *(_QWORD *)(v35 + 120);
+          v35 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v13, v12) + 21040) + 752LL);
+          v36 = *(_QWORD *)v46;
+          v44 = a5;
+          v43 = v11;
+          v42 = v35;
+          Destination = *(_QWORD *)(v36 + 120);
 LABEL_36:
-          v28 = SfnDWORD((__int64 *)a1, v8, v7, v49, Destination, v41);
+          v28 = SfnDWORD((__int64 *)a1, v8, (__int64)v7, v50, Destination, v42);
 LABEL_48:
           v10 = v28;
           goto LABEL_49;
         }
-        v36 = (unsigned __int8)MessageTable[(unsigned __int16)v8];
-        v30 = gapfnScSendMessage[v36];
-        v37 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v36, v12) + 21040) + 752LL);
-        v38 = *(_QWORD *)v45;
-        v43 = a5;
-        v42 = v11;
-        v41 = v37;
-        Destination = *(_QWORD *)(v38 + 120);
+        v37 = (unsigned __int8)MessageTable[(unsigned __int16)v8];
+        v30 = gapfnScSendMessage[v37];
+        v38 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v37, v12) + 21040) + 752LL);
+        v39 = *(_QWORD *)v46;
+        v44 = a5;
+        v43 = v11;
+        v42 = v38;
+        Destination = *(_QWORD *)(v39 + 120);
         goto LABEL_47;
       }
     }
@@ -205,7 +206,7 @@ LABEL_48:
   }
   v18 = *((_QWORD *)a1 + 5);
   v19 = *(_WORD *)(v18 + 42) & 0x2FFF;
-  LOWORD(v47) = v19;
+  LOWORD(v48) = v19;
   if ( (v19 < 0x2A1u || v19 > 0x2AAu) && v19 != 666 )
   {
     goto LABEL_44;
@@ -215,7 +216,7 @@ LABEL_48:
   v13 = *(_QWORD *)(W32GetUserSessionState(v13, v12) + 21040);
   if ( v20 != *(_QWORD *)(v13 + 8 * (__int64)Address[0] - 4744) )
   {
-    v21 = *(_QWORD *)(*(_QWORD *)v45 + 120LL);
+    v21 = *(_QWORD *)(*(_QWORD *)v46 + 120LL);
     v13 = *(_QWORD *)(W32GetUserSessionState(v13, v12) + 21040);
     if ( v21 != *(_QWORD *)(v13 + 8 * (__int64)Address[0] - 4936) )
     {
@@ -230,7 +231,7 @@ LABEL_48:
     && (v24 = v8 & 7,
         v23 = (unsigned int)(1 << v24),
         ((unsigned __int8)v23 & *(_BYTE *)(((unsigned __int64)v8 >> 3) + v25)) != 0)
-    || (*(_BYTE *)(*(_QWORD *)v45 + 18LL) & 1) != 0 )
+    || (*(_BYTE *)(*(_QWORD *)v46 + 18LL) & 1) != 0 )
   {
     if ( (v8 & 0x1FFFF) >= 0x400 )
     {
@@ -241,11 +242,11 @@ LABEL_48:
       else
       {
         v26 = W32GetUserSessionState(v24, v23);
-        v27 = *(_QWORD *)(*(_QWORD *)(v26 + 21040) + 8LL * (unsigned __int16)v47 - 4608);
+        v27 = *(_QWORD *)(*(_QWORD *)(v26 + 21040) + 8LL * (unsigned __int16)v48 - 4608);
       }
-      v43 = a5;
-      v42 = v11;
-      v41 = v27;
+      v44 = a5;
+      v43 = v11;
+      v42 = v27;
       Destination = v11;
       goto LABEL_36;
     }
@@ -258,22 +259,22 @@ LABEL_48:
     else
     {
       v31 = W32GetUserSessionState(v29, v23);
-      v32 = *(_QWORD *)(*(_QWORD *)(v31 + 21040) + 8LL * (unsigned __int16)v47 - 4608);
+      v32 = *(_QWORD *)(*(_QWORD *)(v31 + 21040) + 8LL * (unsigned __int16)v48 - 4608);
     }
-    v43 = a5;
-    v42 = v11;
-    v41 = v32;
+    v44 = a5;
+    v43 = v11;
+    v42 = v32;
     Destination = v11;
 LABEL_47:
-    v28 = ((__int64 (__fastcall *)(struct tagWND *, _QWORD, __int64, __int64, __int64, __int64, unsigned int, struct tagSMS *))v30)(
+    v28 = ((__int64 (__fastcall *)(struct tagWND *, _QWORD, HWND, __int64, __int64, __int64, unsigned int, struct tagSMS *))v30)(
             a1,
             v8,
             v7,
-            v49,
+            v50,
             Destination,
-            v41,
             v42,
-            v43);
+            v43,
+            v44);
     goto LABEL_48;
   }
   Win32HMOptionalThreadLockAlways<tagMENU>::Win32HMOptionalThreadLockAlways<tagMENU>(Address);
@@ -281,6 +282,7 @@ LABEL_47:
   {
     Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)Address, (__int64)a1);
   }
-  *a7 = xxxDefWindowProc((int)a1, v8, v7, v49);
-  Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(Address, v33);
+  v33 = xxxDefWindowProc((HWND)a1, v8, v7, v50);
+  *a7 = v33;
+  Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(Address, v34);
 }

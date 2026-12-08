@@ -18,6 +18,6 @@ void __fastcall SystemSettings::DataModel::CAppsFolderNotificationSingleton::OnS
     *((_DWORD *)this + 50) = 0;
   }
   SystemSettings::DataModel::CSingletonHelper<SystemSettings::StorageSenseHandlers::AppEnumNotification *>::Unregister(
-    (__int64)&SystemSettings::DataModel::g_WorkerWindowSingletonMta,
+    (__int64)SystemSettings::DataModel::g_WorkerWindowSingletonMta,
     (RTL_SRWLOCK *)(((unsigned __int64)this + 168) & -(__int64)(this != 0LL)));
 }

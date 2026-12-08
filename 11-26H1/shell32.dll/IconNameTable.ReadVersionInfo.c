@@ -16,7 +16,7 @@ __int64 __fastcall IconNameTable::ReadVersionInfo(IconNameTable *this, struct IS
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v5 = 0;
-  v2 = StreamHelper_Read<int>((__int64)&v5, (__int64 *)a2);
+  v2 = StreamHelper_Read<int>((__int64)&v5, a2);
   v3 = v2;
   if ( v2 < 0 )
   {

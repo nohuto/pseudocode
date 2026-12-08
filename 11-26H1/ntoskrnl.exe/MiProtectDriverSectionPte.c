@@ -32,7 +32,7 @@ __int64 __fastcall MiProtectDriverSectionPte(__int64 *a1, volatile signed __int6
 {
   __int64 v6; // rbx
   __int64 v7; // r15
-  __int64 v8; // rcx
+  volatile signed __int64 v8; // rcx
   char *v9; // r9
   int v10; // r12d
   __int64 v11; // r12

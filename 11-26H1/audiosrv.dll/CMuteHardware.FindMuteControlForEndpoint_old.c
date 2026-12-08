@@ -20,7 +20,7 @@ __int64 __fastcall CMuteHardware::FindMuteControlForEndpoint_old(
         struct IPartsList *a3)
 {
   int v6; // ebx
-  _UNKNOWN **v7; // r10
+  WPP_TRACE_CONTROL_BLOCK *v7; // r10
   struct IUnknown *v8; // rcx
   int v9; // eax
   __int64 v11; // [rsp+30h] [rbp-20h] BYREF
@@ -32,11 +32,11 @@ __int64 __fastcall CMuteHardware::FindMuteControlForEndpoint_old(
 
   v13 = 0LL;
   v16 = 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids, this);
+    WPP_SF_q(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids, this);
   }
   if ( !a2 )
   {
@@ -55,23 +55,23 @@ __int64 __fastcall CMuteHardware::FindMuteControlForEndpoint_old(
     v6 = ((__int64 (__fastcall *)(struct IUnknown *, LPVOID *))a2->lpVtbl[1].Release)(a2, &pv);
     if ( v6 >= 0 )
     {
-      v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control )
+      v7 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
       {
-        if ( (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        if ( (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0 && WPP_GLOBAL_Control->Level >= 4u )
         {
           WPP_SF_qS(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            WPP_GLOBAL_Control->Logger,
             0xFu,
             (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids,
             this,
             pv);
-          v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+          v7 = WPP_GLOBAL_Control;
         }
-        if ( v7 != &WPP_GLOBAL_Control && (*((_DWORD *)v7 + 7) & 0x10000) != 0 && *((_BYTE *)v7 + 25) >= 4u )
+        if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x10000) != 0 && v7->Level >= 4u )
         {
-          WPP_SF_q((__int64)v7[2], 0x10u, (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids, this);
-          v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+          WPP_SF_q(v7->Logger, 0x10u, (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids, this);
+          v7 = WPP_GLOBAL_Control;
         }
       }
       v8 = v13;
@@ -79,7 +79,7 @@ __int64 __fastcall CMuteHardware::FindMuteControlForEndpoint_old(
       {
         ATL::AtlComQIPtrAssign(&v13, a2, &GUID_4ad09240_33fe_47f1_b228_2ab7e800e564);
         v8 = v13;
-        v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+        v7 = WPP_GLOBAL_Control;
       }
       if ( v8 )
       {
@@ -88,7 +88,7 @@ __int64 __fastcall CMuteHardware::FindMuteControlForEndpoint_old(
         {
           goto LABEL_39;
         }
-        v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+        v7 = WPP_GLOBAL_Control;
       }
       if ( v16 )
       {
@@ -124,7 +124,7 @@ __int64 __fastcall CMuteHardware::FindMuteControlForEndpoint_old(
             goto LABEL_39;
           }
         }
-        v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+        v7 = WPP_GLOBAL_Control;
       }
       if ( *((_QWORD *)this + 6) )
       {
@@ -137,11 +137,11 @@ __int64 __fastcall CMuteHardware::FindMuteControlForEndpoint_old(
              (char *)this + 48);
       if ( v6 >= 0 )
       {
-        v7 = (_UNKNOWN **)WPP_GLOBAL_Control;
+        v7 = WPP_GLOBAL_Control;
 LABEL_33:
-        if ( v7 != &WPP_GLOBAL_Control && (*((_DWORD *)v7 + 7) & 0x10000) != 0 && *((_BYTE *)v7 + 25) >= 4u )
+        if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7->Flags[0] & 0x10000) != 0 && v7->Level >= 4u )
         {
-          WPP_SF_q((__int64)v7[2], 0x11u, (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids, this);
+          WPP_SF_q(v7->Logger, 0x11u, (__int64)&WPP_7f672c8107043d7bc81576871ecf25df_Traceguids, this);
         }
         v6 = (*(__int64 (__fastcall **)(_QWORD, __int64, GUID *, char *))(**((_QWORD **)this + 6) + 104LL))(
                *((_QWORD *)this + 6),

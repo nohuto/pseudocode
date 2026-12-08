@@ -9,7 +9,7 @@
  *     RtlStringCbCopyNW
  */
 
-char __fastcall PopDiagTraceDIrpAfterSx(__int64 a1)
+char __fastcall PopDiagTraceDIrpAfterSx(PIRP a1)
 {
   __int64 v1; // r11
   __int64 v2; // rax
@@ -30,7 +30,7 @@ char __fastcall PopDiagTraceDIrpAfterSx(__int64 a1)
   __int64 v18; // [rsp+98h] [rbp-68h]
   wchar_t pszDest[64]; // [rsp+A0h] [rbp-60h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 72LL * *(char *)(a1 + 66) + 200);
+  v1 = *((_QWORD *)&a1->Tail.CompletionKey + 9 * a1->StackCount + 10);
   v2 = *(_QWORD *)(v1 + 232);
   if ( v2 && (v3 = *(_QWORD *)(v2 + 8), (v4 = *(const wchar_t **)(v3 + 64)) != 0LL) && *(_WORD *)(v3 + 56) )
   {

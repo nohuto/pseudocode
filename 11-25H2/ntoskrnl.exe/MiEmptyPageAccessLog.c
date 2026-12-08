@@ -180,7 +180,7 @@ LABEL_28:
     v23 = _InterlockedCompareExchange64((volatile signed __int64 *)(v4 - 48), v23 + 1, v23);
     if ( v24 == v23 )
     {
-      ObpTraceObjectReferenceIfActive(v4 - 48, 1LL, 1279356237LL);
+      ObpTraceObjectReferenceIfActive(v4 - 48, 1u, 0x4C416D4Du);
       v3 = v38;
       v9 = P;
       goto LABEL_28;

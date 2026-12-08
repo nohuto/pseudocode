@@ -10,13 +10,13 @@ __int64 __fastcall lambda_b5a07c3f9b28d5bd3cf20ccc5c0b3ce2_::_lambda_b5a07c3f9b2
         __int64 a1,
         volatile int *a2,
         __int64 a3,
-        __int64 *a4,
+        _EVENT_DATA_DESCRIPTOR *a4,
         _DWORD *a5)
 {
   __int64 v5; // r10
   __int64 v6; // r11
   __int64 v7; // rcx
-  __int64 v8; // rax
+  ULONGLONG Ptr; // rax
   __int64 result; // rax
 
   v5 = a1;
@@ -30,9 +30,9 @@ __int64 __fastcall lambda_b5a07c3f9b28d5bd3cf20ccc5c0b3ce2_::_lambda_b5a07c3f9b2
   *(_QWORD *)(v5 + 16) = *(_QWORD *)(a3 + 8);
   *(_QWORD *)(v5 + 24) = *(_QWORD *)(a3 + 16);
   *(_QWORD *)(v5 + 8) = *(_QWORD *)a3;
-  v8 = *a4;
+  Ptr = a4->Ptr;
   *(_BYTE *)(v5 + 32) = v6;
-  *(_QWORD *)(v5 + 40) = v8;
+  *(_QWORD *)(v5 + 40) = Ptr;
   *(_QWORD *)a3 = v6;
   *(_QWORD *)(a3 + 16) = v6;
   *(_QWORD *)(a3 + 8) = v6;

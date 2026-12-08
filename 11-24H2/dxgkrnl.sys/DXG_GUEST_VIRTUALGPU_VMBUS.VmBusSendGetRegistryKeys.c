@@ -130,7 +130,7 @@ LABEL_6:
         ObfDereferenceObject(DeviceAttachmentBaseRef);
         if ( (int)RegistryPathFromPDO >= 0 )
         {
-          v28 = *(_DWORD *)L"\\";
+          wcscpy((wchar_t *)&v28, L"\\");
           *(_QWORD *)&v32.Length = 262146LL;
           v32.Buffer = (wchar_t *)&v28;
           v12 = RtlUnicodeStringCat(&SourceString, &v32);

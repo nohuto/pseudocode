@@ -16,7 +16,7 @@ PESILO PsGetParentSilo(PEJOB Job)
 {
   if ( Job )
   {
-    return (PESILO)PspGetJobSilo((__int64)Job->ParentJob);
+    return (PESILO)PspGetJobSilo(Job->ParentJob);
   }
   else
   {

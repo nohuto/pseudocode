@@ -107,7 +107,7 @@ LABEL_20:
             goto LABEL_21;
           }
         }
-        v20 = _AllocString<CTCoAllocPolicy>(v17, v16, v29, a2);
+        v20 = _AllocString<CTCoAllocPolicy>(v17, v16, v29, (IMMDevice *)a2);
         v11 = v20;
         if ( v20 >= 0 )
         {
@@ -132,7 +132,7 @@ LABEL_21:
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&lpString1);
       return v11;
     }
-    v13 = _AllocString<CTCoAllocPolicy>(v7, v6, v29, a2);
+    v13 = _AllocString<CTCoAllocPolicy>(v7, v6, v29, (IMMDevice *)a2);
     v11 = v13;
     if ( v13 < 0 )
     {

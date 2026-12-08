@@ -17,7 +17,7 @@ __int64 __fastcall AltEscHotkeyHandler::RuntimeClassInitialize(AltEscHotkeyHandl
   __int64 v7; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)this + 9, (__int64)a2);
+  Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)this + 9, a2);
   v3 = (HWND)SHCreateWorkerWindowW((__int64)CImpWorkerWndProc::s_WndProc, -3LL, 0LL, 0LL, 0LL, (__int64)this + 48);
   *((_QWORD *)this + 7) = v3;
   wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::reset(

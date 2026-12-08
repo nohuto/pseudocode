@@ -173,7 +173,7 @@ LABEL_10:
     if ( (v2 & 0x42) == 0 && v13 == 2 && !MiOkToSetPteDirtyForNotValidFault(v2, v8) )
     {
       MiUnlockProbePacketWorkingSet(a1);
-      v28 = MmAccessFault(2, v8);
+      v28 = MmAccessFault(2uLL, v8, 0, 0LL);
       MiLockProbePacketWorkingSet(a1);
       if ( v28 >= 0 )
       {

@@ -58,7 +58,7 @@ __int64 __fastcall CAppInstanceFolder::_ParseWithStorageItem(
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
       if ( (int)GetObjectFromBindCtx(a3, L"ParseWithStorageItem", &GUID_d75c13bb_3883_4bd2_9b7a_334ff6d83066, &v23) < 0 )
       {
-        Service = IPropertyStore_SetBool((__int64)ppv, (__int64)&PKEY_IsSimpleItem, 1);
+        Service = IPropertyStore_SetBool((struct IPropertyStore *)ppv, (__int64)&PKEY_IsSimpleItem, 1);
       }
       else
       {

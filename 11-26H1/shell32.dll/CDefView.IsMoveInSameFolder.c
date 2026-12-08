@@ -22,10 +22,10 @@ __int64 __fastcall CDefView::IsMoveInSameFolder(CDefView *this)
 
   v2 = 1;
   if ( (*((_DWORD *)this + 220) & 0x104) == 0x104
-    && !(unsigned int)IListControl_GetItemCount(*((_QWORD *)this + 161), 1LL) )
+    && !(unsigned int)IListControl_GetItemCount(*((struct IUnknownVtbl **)this + 161), 1LL) )
   {
     memset(&v5, 0, sizeof(v5));
-    if ( (int)CDefView::GetGroupBy(this, &v5, 0LL) < 0 || !operator==((__int64)&v5, (__int64)&PKEY_ItemSearchLocation) )
+    if ( (int)CDefView::GetGroupBy(this, &v5, 0LL) < 0 || !operator==((__int64)&v5, (__int64)PKEY_ItemSearchLocation) )
     {
       v2 = 0;
     }

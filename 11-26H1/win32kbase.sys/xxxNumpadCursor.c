@@ -34,7 +34,7 @@ __int64 __fastcall xxxNumpadCursor(struct tagKE *a1, __int64 a2)
   __int64 v26; // rdx
   void *v27; // rsi
   unsigned int v28; // ebp
-  __int16 v29; // di
+  __int64 v29; // rdi
   __int64 v30; // rdx
   __int64 v31; // rcx
   __int64 UserSessionState; // rax
@@ -51,7 +51,7 @@ __int64 __fastcall xxxNumpadCursor(struct tagKE *a1, __int64 a2)
   __int64 v43; // rdx
   void *v44; // rsi
   unsigned int v45; // ebp
-  __int16 v46; // di
+  __int64 v46; // rdi
   __int64 v47; // rdx
   __int64 v48; // rcx
   __int64 v49; // rax
@@ -86,7 +86,7 @@ __int64 __fastcall xxxNumpadCursor(struct tagKE *a1, __int64 a2)
     }
     v27 = (void *)*((_QWORD *)a1 + 1);
     v28 = *((_DWORD *)a1 + 1);
-    v29 = *(unsigned __int8 *)(W32GetUserSessionState(v20, v19) + 15066) | 0x200;
+    v29 = (unsigned __int16)*(unsigned __int8 *)(W32GetUserSessionState(v20, v19) + 15066) | 0x200u;
     UserSessionState = W32GetUserSessionState(v31, v30);
     xxxKeyEventEx(*(_WORD *)(UserSessionState + 15064), v29, v28, 0LL, v27, (__int64)a1 + 16, 0, 0, 0LL, 0LL, -1LL);
     *(_BYTE *)(W32GetUserSessionState(v34, v33) + 15062) = 0;
@@ -127,7 +127,7 @@ __int64 __fastcall xxxNumpadCursor(struct tagKE *a1, __int64 a2)
         }
         v44 = (void *)*((_QWORD *)a1 + 1);
         v45 = *((_DWORD *)a1 + 1);
-        v46 = *(unsigned __int8 *)(W32GetUserSessionState(v42, v41) + 15066) | 0x200;
+        v46 = (unsigned __int16)*(unsigned __int8 *)(W32GetUserSessionState(v42, v41) + 15066) | 0x200u;
         v49 = W32GetUserSessionState(v48, v47);
         xxxKeyEventEx(*(_WORD *)(v49 + 15064) | 0x8000, v46, v45, 0LL, v44, (__int64)a1 + 16, 0, 0, 0LL, 0LL, -1LL);
       }

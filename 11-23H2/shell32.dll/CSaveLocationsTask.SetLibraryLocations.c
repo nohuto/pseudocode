@@ -23,7 +23,7 @@ __int64 __fastcall CSaveLocationsTask::SetLibraryLocations(
   v8 = a2;
   Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease((__int64 *)this + 6);
   result = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
-             (__int64 *)this + 6,
+             (struct IUnknown *)this + 6,
              &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
              &v8,
              &v9);

@@ -18,14 +18,14 @@ __int64 __fastcall xxxGetDummyDibV5(struct tagWINDOWSTATION *a1, struct tagGETCL
 {
   __int64 v2; // rdi
   struct tagCLIP *ClipFormat; // rax
-  __int64 ClipboardData; // rax
+  void *ClipboardData; // rax
   __int64 v7; // rax
   struct tagBITMAPINFOHEADER *v8; // rbx
   struct tagCLIP *v9; // rax
   __int64 v10; // rdx
   __int64 v11; // rcx
   Gre::Base *v12; // rbp
-  __int64 v13; // rbx
+  void *v13; // rbx
   unsigned int v15; // edi
   __int64 v16; // r8
   struct tagCLIP *v17; // rax
@@ -38,10 +38,10 @@ __int64 __fastcall xxxGetDummyDibV5(struct tagWINDOWSTATION *a1, struct tagGETCL
   {
     if ( *((_QWORD *)ClipFormat + 1) != 2LL )
     {
-      ClipboardData = xxxGetClipboardData(a1, 8u);
+      ClipboardData = xxxGetClipboardData((struct tagTHREADINFO **)a1, 8u, (__int64)a2);
       if ( ClipboardData )
       {
-        v7 = HMValidateHandleNoRip(ClipboardData, 6);
+        v7 = HMValidateHandleNoRip((__int64)ClipboardData, 6);
         if ( v7 )
         {
           v8 = (struct tagBITMAPINFOHEADER *)DIBtoDIBV5(
@@ -60,19 +60,19 @@ __int64 __fastcall xxxGetDummyDibV5(struct tagWINDOWSTATION *a1, struct tagGETCL
   {
     if ( *((_QWORD *)v9 + 1) != 2LL )
     {
-      v12 = (Gre::Base *)xxxGetClipboardData(a1, 2u);
+      v12 = (Gre::Base *)xxxGetClipboardData((struct tagTHREADINFO **)a1, 2u, (__int64)a2);
       if ( v12 )
       {
         v13 = 0LL;
         if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v11, v10) + 21040) + 7004LL) & 1) != 0 )
         {
-          v13 = xxxGetClipboardData(a1, 9u);
+          v13 = xxxGetClipboardData((struct tagTHREADINFO **)a1, 9u, (__int64)a2);
           if ( !v13 )
           {
             return 0LL;
           }
         }
-        v8 = xxxBMPtoDIBV5(v12, v13);
+        v8 = xxxBMPtoDIBV5(v12, (__int64)v13);
         if ( v8 )
         {
 LABEL_13:

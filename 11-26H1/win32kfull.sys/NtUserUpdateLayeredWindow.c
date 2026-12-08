@@ -133,7 +133,7 @@ __int64 __fastcall NtUserUpdateLayeredWindow(
       }
       if ( a10 )
       {
-        v53 = *UmpDetail::ReadFromUser<tagRECT>(BugCheckParameter3, a10);
+        v53 = *UmpDetail::ReadFromUser<tagRECT>((struct tagRECT *)BugCheckParameter3, a10);
         v15 = (struct tagRECT *)&v53;
         v52 = &v53;
       }
@@ -213,7 +213,7 @@ __int64 __fastcall NtUserUpdateLayeredWindow(
                 v34 = *(unsigned __int16 *)(*(_QWORD *)(NewMonitor + 40) + 60LL);
                 if ( (_WORD)v34 != v33 )
                 {
-                  xxxAppAdjustDpiCandidateRect(v20, v34, (_DWORD *)(*((_QWORD *)v20 + 5) + 88LL), &v46);
+                  xxxAppAdjustDpiCandidateRect(v20, v34, (RECT *)(*((_QWORD *)v20 + 5) + 88LL), &v46);
                 }
                 if ( Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(BugCheckParameter3, v34)
                   && (unsigned int)UpdateMonitorForWindowAndChildren(

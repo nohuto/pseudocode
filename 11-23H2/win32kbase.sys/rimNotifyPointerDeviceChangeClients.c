@@ -10,7 +10,7 @@
 
 unsigned int __fastcall rimNotifyPointerDeviceChangeClients(_DWORD *a1, __int64 a2, unsigned int *a3, int a4)
 {
-  int v8; // ebx
+  unsigned int v8; // ebx
   __int64 v9; // rdx
   unsigned int v10; // ecx
   unsigned int v11; // ecx

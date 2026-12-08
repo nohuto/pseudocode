@@ -48,7 +48,7 @@ LABEL_10:
     goto LABEL_20;
   }
 LABEL_5:
-  if ( InlineIsEqualGUID(a2, &GUID_04b0f1a7_9490_44bc_96e1_4296a31252e2) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_04b0f1a7_9490_44bc_96e1_4296a31252e2) )
   {
     v5 = v4 + 16;
 LABEL_20:

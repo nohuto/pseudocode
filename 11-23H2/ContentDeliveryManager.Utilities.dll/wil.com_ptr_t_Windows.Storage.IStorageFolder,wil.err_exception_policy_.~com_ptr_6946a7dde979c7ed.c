@@ -447,15 +447,15 @@
  */
 
 __int64 __fastcall wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(
-        __int64 *a1)
+        HSTRING_HEADER *a1)
 {
-  __int64 v1; // rcx
+  PVOID Reserved1; // rcx
   __int64 result; // rax
 
-  v1 = *a1;
-  if ( v1 )
+  Reserved1 = a1->Reserved.Reserved1;
+  if ( Reserved1 )
   {
-    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+    return (*(__int64 (__fastcall **)(PVOID))(*(_QWORD *)Reserved1 + 16LL))(Reserved1);
   }
   return result;
 }

@@ -15,7 +15,7 @@ void __fastcall SystemSettings::DataModel::CDirectAccessListener::_HandleNCAEven
         _RTL_CRITICAL_SECTION *this,
         const struct NCA_STATUS_EVENT_ *a2)
 {
-  __int64 SpinCount; // rcx
+  ULONG_PTR SpinCount; // rcx
   unsigned __int64 v5; // rdx
   bool v6; // al
   int v7; // [rsp+30h] [rbp+8h] BYREF

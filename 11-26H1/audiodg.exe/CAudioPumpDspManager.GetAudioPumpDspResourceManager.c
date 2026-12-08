@@ -144,7 +144,7 @@ __int64 __fastcall CAudioPumpDspManager::GetAudioPumpDspResourceManager(
         std::wstring::wstring(v30, (__int64)a2);
         v22 = std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,wil::com_ptr_t<IWeakReference,wil::err_returncode_policy>>>,0>>::_Try_emplace<std::wstring,>(
                 v7,
-                (__int64)&v27,
+                &v27,
                 (unsigned __int8 *)v30);
         wil::com_ptr_t<IAudioDgDriver,wil::err_returncode_policy>::operator=(
           (__int64 *)(*(_QWORD *)v22 + 48LL),

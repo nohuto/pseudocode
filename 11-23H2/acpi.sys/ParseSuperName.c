@@ -50,7 +50,7 @@ __int64 __fastcall ParseSuperName(__int64 *a1, __int64 a2, char a3, __int64 a4)
     *(_WORD *)(a2 + 2) = 16;
     if ( (gDebugger & 0xD0) != 0 )
     {
-      ConPrintf("Debug");
+      ConPrintf("Debug", a2, a3);
     }
     return NameSpaceObject;
   }

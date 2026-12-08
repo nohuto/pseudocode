@@ -6,15 +6,15 @@
  *     NtfsStatusTraceAndDebugInternal
  */
 
-__int64 __fastcall TxfFsctlListTransactions(__int64 a1, __int64 a2, unsigned int a3, _QWORD *a4, _DWORD *a5)
+__int64 __fastcall TxfFsctlListTransactions(__int64 a1, __int64 a2, unsigned int a3, _IRP *a4, _DWORD *a5)
 {
   unsigned __int64 v6; // rbx
   __int64 v7; // r15
   __int64 v8; // rsi
   __int64 i; // rax
-  unsigned __int64 v10; // r12
+  _MDL *v10; // r12
   unsigned int v11; // ebx
-  _QWORD *v12; // r14
+  ULONG *p_Flags; // r14
   __int64 j; // rbx
   int v14; // eax
   int v15; // eax
@@ -31,8 +31,8 @@ __int64 __fastcall TxfFsctlListTransactions(__int64 a1, __int64 a2, unsigned int
   }
   if ( a4 && (unsigned int)v6 >= 0x10 )
   {
-    *a4 = 0LL;
-    a4[1] = 0LL;
+    *(_QWORD *)&a4->Type = 0LL;
+    a4->MdlAddress = 0LL;
     ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)(v7 + 24) + 912LL), 1u);
     v18 = 1;
     ExAcquireResourceSharedLite(*(PERESOURCE *)(v7 + 160), 1u);
@@ -45,16 +45,16 @@ __int64 __fastcall TxfFsctlListTransactions(__int64 a1, __int64 a2, unsigned int
         ++v8;
       }
     }
-    v10 = 40 * v8 + 16;
-    if ( v6 >= v10 )
+    v10 = (_MDL *)(40 * v8 + 16);
+    if ( v6 >= (unsigned __int64)v10 )
     {
-      v12 = a4 + 2;
+      p_Flags = &a4->Flags;
       for ( j = *(_QWORD *)(v7 + 152); j; j = *(_QWORD *)(j + 104) )
       {
         if ( *(_QWORD *)(j + 232) )
         {
-          *(_QWORD *)((char *)v12 + 20) = 0LL;
-          v12[4] = 0LL;
+          *(_QWORD *)(p_Flags + 5) = 0LL;
+          *((_QWORD *)p_Flags + 4) = 0LL;
           ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)(j + 24) + 80LL), 1u);
           v14 = *(_DWORD *)(j + 16);
           if ( (v14 & 2) != 0 )
@@ -65,21 +65,21 @@ __int64 __fastcall TxfFsctlListTransactions(__int64 a1, __int64 a2, unsigned int
           {
             v15 = ((v14 & 1) != 0) + 1;
           }
-          *((_DWORD *)v12 + 4) = v15;
-          *(_OWORD *)v12 = *(_OWORD *)(j + 256);
+          p_Flags[4] = v15;
+          *(_OWORD *)p_Flags = *(_OWORD *)(j + 256);
           ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(j + 24) + 80LL));
-          v12 += 5;
+          p_Flags += 10;
         }
       }
-      *a4 = v8;
-      a4[1] = v10;
+      *(_QWORD *)&a4->Type = v8;
+      a4->MdlAddress = v10;
       v11 = 0;
-      *a5 = v10;
+      *a5 = (_DWORD)v10;
     }
     else
     {
-      *a4 = v8;
-      a4[1] = v10;
+      *(_QWORD *)&a4->Type = v8;
+      a4->MdlAddress = v10;
       *a5 = 16;
       v11 = -2147483643;
     }

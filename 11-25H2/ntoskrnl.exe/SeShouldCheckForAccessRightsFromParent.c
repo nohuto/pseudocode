@@ -33,7 +33,7 @@ BOOLEAN SeShouldCheckForAccessRightsFromParent(
   if ( v7 )
   {
     DominatesTrust = 0;
-    TokenTrustLevel = SepLocateTokenTrustLevel(&AccessState->SubjectSecurityContext.ClientToken);
+    TokenTrustLevel = SepLocateTokenTrustLevel(&AccessState->SubjectSecurityContext);
     RtlSidDominatesForTrust(TokenTrustLevel, v7, &DominatesTrust);
     v5 = DominatesTrust;
   }

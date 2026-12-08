@@ -25,7 +25,7 @@
 __int64 VfGetScatterGatherList(ULONG_PTR a1, __int64 a2, ...)
 {
   PMDL v2; // r14
-  __int64 v4; // rdi
+  _QWORD *v4; // rdi
   _SLIST_ENTRY *v5; // r13
   struct _LIST_ENTRY *AdapterInformationInternal; // rax
   unsigned int v7; // r12d
@@ -56,31 +56,31 @@ __int64 VfGetScatterGatherList(ULONG_PTR a1, __int64 a2, ...)
   char *v33; // [rsp+50h] [rbp-10h] BYREF
   __int64 RealDmaAdapter; // [rsp+58h] [rbp-8h]
   PMDL MemoryDescriptorList; // [rsp+B0h] [rbp+50h] BYREF
-  va_list MemoryDescriptorLista; // [rsp+B0h] [rbp+50h]
-  unsigned __int64 v37; // [rsp+B8h] [rbp+58h] BYREF
-  va_list va1; // [rsp+B8h] [rbp+58h]
-  __int64 v39; // [rsp+C0h] [rbp+60h]
-  __int64 (__fastcall *v40)(); // [rsp+C8h] [rbp+68h]
-  __int64 v41; // [rsp+D0h] [rbp+70h]
-  __int64 v42; // [rsp+D8h] [rbp+78h]
+  unsigned __int64 v36; // [rsp+B8h] [rbp+58h] BYREF
+  __int64 v37; // [rsp+C0h] [rbp+60h]
+  __int64 (__fastcall *v38)(__int64, __int64, unsigned int *, __int64); // [rsp+C8h] [rbp+68h]
+  _QWORD *v39; // [rsp+D0h] [rbp+70h]
+  __int64 v40; // [rsp+D8h] [rbp+78h]
   va_list va2; // [rsp+E0h] [rbp+80h] BYREF
+  va_list MemoryDescriptorLista; // [rsp+B0h] [rbp+50h]
+  va_list va1; // [rsp+B8h] [rbp+58h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(MemoryDescriptorLista, a2);
   MemoryDescriptorList = va_arg(va1, PMDL);
   va_copy(va2, va1);
+  v36 = va_arg(va2, _QWORD);
   v37 = va_arg(va2, _QWORD);
-  v39 = va_arg(va2, _QWORD);
-  v40 = va_arg(va2, __int64 (__fastcall *)());
-  v41 = va_arg(va2, _QWORD);
-  v42 = va_arg(va2, _QWORD);
+  v38 = va_arg(va2, __int64 (__fastcall *)(__int64 a1, __int64 a2, unsigned int *a3, __int64 a4));
+  v39 = va_arg(va2, _QWORD *);
+  v40 = va_arg(va2, _QWORD);
   v2 = MemoryDescriptorList;
   v4 = 0LL;
   v5 = 0LL;
   RealDmaAdapter = ViGetRealDmaAdapter(a1);
   AdapterInformationInternal = ViGetAdapterInformationInternal(a1, 1);
-  v7 = v39;
+  v7 = v37;
   v8 = (__int64)AdapterInformationInternal;
   if ( !AdapterInformationInternal )
   {
@@ -97,7 +97,7 @@ __int64 VfGetScatterGatherList(ULONG_PTR a1, __int64 a2, ...)
   VERIFY_BUFFER_LOCKED((ULONG_PTR)MemoryDescriptorList);
   if ( *(_DWORD *)(v8 + 224) == 3 )
   {
-    v11 = ViCheckMdlLength((__int64 *)v10, 0LL, v7);
+    v11 = ViCheckMdlLength(v10, 0LL, v7);
     if ( v11 )
     {
       v12 = v11;
@@ -116,17 +116,17 @@ __int64 VfGetScatterGatherList(ULONG_PTR a1, __int64 a2, ...)
     goto LABEL_19;
   }
   v13 = ExAllocateFromNPagedLookasideList(&ViHalWaitBlockLookaside);
-  v14 = v37;
-  v4 = (__int64)v13;
+  v14 = v36;
+  v4 = v13;
   if ( !v13 )
   {
     goto LABEL_19;
   }
   v13[8] = 0LL;
   ByteOffset = v14 & 0xFFF;
-  *v13 = v41;
+  *v13 = v39;
   v16 = v10;
-  v13[1] = v40;
+  v13[1] = v38;
   v13[10] = v13 + 9;
   v13[9] = v13 + 9;
   v17 = LODWORD(v10->StartVa) + v10->ByteCount + v10->ByteOffset - v14;
@@ -149,12 +149,12 @@ __int64 VfGetScatterGatherList(ULONG_PTR a1, __int64 a2, ...)
   if ( v17 + 4096 < ByteOffset + v7 )
   {
     DECREMENT_SCATTER_GATHER_LISTS(v8);
-    ExFreeToNPagedLookasideList(&ViHalWaitBlockLookaside, (PVOID)v4);
+    ExFreeToNPagedLookasideList(&ViHalWaitBlockLookaside, v4);
     return 3221225507LL;
   }
-  *(_QWORD *)(v4 + 56) = v8;
+  v4[7] = v8;
   v22 = v19 + ((v7 + ByteOffset + ByteCount - v17 + 4095) >> 12);
-  *(_DWORD *)(v4 + 48) = v22;
+  *((_DWORD *)v4 + 12) = v22;
   MapRegisterFile = ViAllocateMapRegisterFile(v8, v22);
   v33 = MapRegisterFile;
   v24 = (_SLIST_ENTRY *)MapRegisterFile;
@@ -163,23 +163,23 @@ __int64 VfGetScatterGatherList(ULONG_PTR a1, __int64 a2, ...)
     goto LABEL_16;
   }
   MapRegisterFile[25] = 1;
-  *(_QWORD *)(v4 + 96) = MapRegisterFile;
-  *(_QWORD *)(v4 + 16) = v4 + 104;
-  v32 = v42;
-  *(_QWORD *)(v4 + 24) = v14;
-  *(_DWORD *)(v4 + 32) = v7;
+  v4[12] = MapRegisterFile;
+  v4[2] = v4 + 13;
+  v32 = v40;
+  v4[3] = v14;
+  *((_DWORD *)v4 + 8) = v7;
   if ( !(unsigned int)ViMapDoubleBuffer((__int64)MapRegisterFile, v10, v14, v7, v32) )
   {
     ViFreeMapRegisterFile(v8, v24);
 LABEL_16:
-    ExFreeToNPagedLookasideList(&ViHalWaitBlockLookaside, (PVOID)v4);
+    ExFreeToNPagedLookasideList(&ViHalWaitBlockLookaside, v4);
     v4 = 0LL;
     goto LABEL_19;
   }
   v25 = *(_OWORD *)&v10->Next;
-  v41 = v4;
-  v40 = ViScatterGatherCallback;
-  v26 = *(_OWORD **)(v4 + 16);
+  v39 = v4;
+  v38 = ViScatterGatherCallback;
+  v26 = (_OWORD *)v4[2];
   *v26 = v25;
   v26[1] = *(_OWORD *)&v10->Process;
   v26[2] = *(_OWORD *)&v10->StartVa;
@@ -198,15 +198,15 @@ LABEL_19:
     if ( v4 )
     {
       v29 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v8 + 104));
-      v30 = *(_QWORD *)(v4 + 72);
-      if ( *(_QWORD *)(v30 + 8) != v4 + 72 || (v31 = *(_QWORD **)(v4 + 80), *v31 != v4 + 72) )
+      v30 = v4[9];
+      if ( *(_QWORD **)(v30 + 8) != v4 + 9 || (v31 = (_QWORD *)v4[10], (_QWORD *)*v31 != v4 + 9) )
       {
         __fastfail(3u);
       }
       *v31 = v30;
       *(_QWORD *)(v30 + 8) = v31;
       KeReleaseSpinLock((PKSPIN_LOCK)(v8 + 104), v29);
-      ExFreeToNPagedLookasideList(&ViHalWaitBlockLookaside, (PVOID)v4);
+      ExFreeToNPagedLookasideList(&ViHalWaitBlockLookaside, v4);
     }
   }
   return v28;

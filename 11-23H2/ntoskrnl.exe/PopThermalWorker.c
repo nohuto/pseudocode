@@ -41,7 +41,7 @@ void __fastcall PopThermalWorker(__int64 a1)
   char v13; // al
   char v14; // cl
   __int64 v15; // rcx
-  __int128 *v16; // r9
+  _EXT_SET_PARAMETERS_V0 *v16; // r9
   ULONG v17; // edx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
   char v19; // al
@@ -390,12 +390,12 @@ LABEL_59:
     if ( !PopThermalPollingWakesAllowed )
     {
       *((_QWORD *)&v51 + 1) = -1LL;
-      v16 = &v51;
+      v16 = (_EXT_SET_PARAMETERS_V0 *)&v51;
     }
   }
   if ( v15 )
   {
-    KeSetTimer2(a1 + 296, *(_QWORD *)&SharedUserData.InterruptTime.LowPart - v15, 0LL, (__int64)v16);
+    KeSetTimer2(a1 + 296, *(_QWORD *)&SharedUserData.InterruptTime.LowPart - v15, 0LL, v16);
   }
 LABEL_23:
   v1 = 92;

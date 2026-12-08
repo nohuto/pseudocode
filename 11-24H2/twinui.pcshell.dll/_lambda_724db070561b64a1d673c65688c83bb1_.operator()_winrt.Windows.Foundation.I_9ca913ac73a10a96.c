@@ -50,11 +50,11 @@ void __fastcall lambda_724db070561b64a1d673c65688c83bb1_::operator()_winrt::Wind
   int v26; // [rsp+48h] [rbp-B8h] BYREF
   int v27; // [rsp+4Ch] [rbp-B4h] BYREF
   int v28; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v29; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v30; // [rsp+60h] [rbp-A0h] BYREF
+  struct IUnknown v29; // [rsp+58h] [rbp-A8h] BYREF
+  struct IUnknown v30; // [rsp+60h] [rbp-A0h] BYREF
   unsigned int v31; // [rsp+68h] [rbp-98h] BYREF
   __int128 v32; // [rsp+70h] [rbp-90h]
-  __int64 v33; // [rsp+80h] [rbp-80h] BYREF
+  IUnknownVtbl *v33; // [rsp+80h] [rbp-80h] BYREF
   RTL_SRWLOCK *v34; // [rsp+88h] [rbp-78h] BYREF
   _BYTE v35[80]; // [rsp+90h] [rbp-70h] BYREF
   volatile signed __int32 *v36[42]; // [rsp+E0h] [rbp-20h] BYREF
@@ -71,7 +71,7 @@ void __fastcall lambda_724db070561b64a1d673c65688c83bb1_::operator()_winrt::Wind
   wil::AcquireSRWLockExclusive(&v34, *a1 + 14);
   if ( a3 == 1 )
   {
-    v30 = 0LL;
+    v30.lpVtbl = 0LL;
     v27 = 1;
     v8 = *a2;
     v31 = 0;
@@ -81,19 +81,19 @@ void __fastcall lambda_724db070561b64a1d673c65688c83bb1_::operator()_winrt::Wind
     v11 = v9(v8, v10);
     winrt::check_hresult(&v25, v11, &v31);
     v12 = v6 + 32;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v6[32], &v30);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v6 + 32, &v30);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v30);
     v33 = 0LL;
     Ptr = v6[32].Ptr;
     v31 = 0;
     v32 = 0LL;
-    v14 = (*(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)Ptr + 56LL))(Ptr, &v33);
+    v14 = (*(__int64 (__fastcall **)(PVOID, IUnknownVtbl **))(*(_QWORD *)Ptr + 56LL))(Ptr, &v33);
     winrt::check_hresult(&v25, v14, &v31);
-    v29 = v33;
+    v29.lpVtbl = v33;
     if ( v33 )
     {
       v15 = winrt::impl::consume_Windows_Management_Deployment_IDeploymentResult<winrt::Windows::Management::Deployment::IDeploymentResult>::ExtendedErrorCode(
-              &v29,
+              (__int64 *)&v29,
               &v30);
     }
     else
@@ -119,7 +119,7 @@ void __fastcall lambda_724db070561b64a1d673c65688c83bb1_::operator()_winrt::Wind
     v32 = 0LL;
     v21 = (*(__int64 (__fastcall **)(PVOID, int *))(*(_QWORD *)v20 + 64LL))(v20, &v26);
     winrt::check_hresult(&v25, v21, &v31);
-    v24[0] = winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete((__int64 *)&v6[32]);
+    v24[0] = winrt::impl::consume_Windows_ApplicationModel_IPackageUpdatingEventArgs<winrt::Windows::ApplicationModel::IPackageUpdatingEventArgs>::IsComplete(v6 + 32);
     v25 = 1;
     MeetAndChatTelemetry::UserInitiatedInstall::InstallSucceeded<int,bool,int,bool,winrt::hresult,winrt::hresult>(
       (__int64)v36,
@@ -133,8 +133,8 @@ void __fastcall lambda_724db070561b64a1d673c65688c83bb1_::operator()_winrt::Wind
   }
   else
   {
-    v29 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v6[32], &v29);
+    v29.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v6 + 32, &v29);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v29);
     v25 = 0;
     v28 = 0;

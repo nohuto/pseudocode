@@ -42,7 +42,7 @@ struct _KTHREAD *__fastcall PopPowerAggregatorEngageModernStandby(__int64 a1)
   memset(v9, 0, 32);
   LODWORD(v9[0]) = 1;
   PopPowerAggregatorSetCurrentState(v2, (__int64)v9);
-  PopReleaseRwLock(&PopPowerAggregatorLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerAggregatorLock);
   PopSleepstudyStartNextSession(2, v5);
   ZwUpdateWnfStateData(&WNF_PO_STANDBY_AUDIO_POLICY, &Buffer, 4u, 0LL, 0LL, 0, 0);
   PopPowerRequestRevokeRequestsForSleep();

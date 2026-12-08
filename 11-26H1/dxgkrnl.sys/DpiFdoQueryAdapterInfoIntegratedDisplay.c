@@ -59,7 +59,7 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay(__int64 a1, __int64 a
   if ( Pool2 )
   {
     memset(Pool2, 0, *(unsigned __int16 *)(a2 + 92));
-    v12 = DpiAcquireCoreSyncAccessSafe(a1, 0);
+    v12 = DpiAcquireCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0);
     LODWORD(v11) = v12;
     if ( v12 >= 0 )
     {
@@ -73,7 +73,7 @@ __int64 __fastcall DpiFdoQueryAdapterInfoIntegratedDisplay(__int64 a1, __int64 a
       v19.InputDataSize = 4;
       v19.pOutputData = v10;
       v11 = (int)DXGADAPTER::DdiQueryAdapterInfo(*(DXGADAPTER **)(v6 + 4032), &v19, v13);
-      DpiReleaseCoreSyncAccessSafe(a1, 0, v15);
+      DpiReleaseCoreSyncAccessSafe((PDEVICE_OBJECT)a1, 0, v15);
       if ( (int)v11 >= 0 )
       {
         **(_DWORD **)(a2 + 104) = *v10;

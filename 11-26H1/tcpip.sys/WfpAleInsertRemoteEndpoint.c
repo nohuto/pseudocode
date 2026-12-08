@@ -105,7 +105,7 @@ __int64 __fastcall WfpAleInsertRemoteEndpoint(
   __int128 v62; // xmm0
   void *v63; // rbx
   char *v64; // r9
-  __int64 v65; // rax
+  NET_BUFFER_LIST *v65; // rax
   int v66; // r15d
   int *v67; // rbx
   int ProfileIdFromInterface; // eax
@@ -706,7 +706,7 @@ LABEL_53:
       }
       else
       {
-        v65 = a15;
+        v65 = (NET_BUFFER_LIST *)a15;
         v64 = 0LL;
         v66 = 1;
       }

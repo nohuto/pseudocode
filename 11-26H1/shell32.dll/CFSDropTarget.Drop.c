@@ -118,7 +118,7 @@ __int64 __fastcall CFSDropTarget::Drop(
     EnterpriseId = 0;
     *a5 = 0;
 LABEL_63:
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 6);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 6);
     goto LABEL_64;
   }
   v35 = 0;
@@ -293,7 +293,7 @@ LABEL_39:
       }
     }
     v44 = 0LL;
-    if ( DataObj_CanGoAsyncAndStartOpIfSo(v16) || DataObj_GoAsyncForCompat((__int64 *)v16) )
+    if ( DataObj_CanGoAsyncAndStartOpIfSo(v16) || DataObj_GoAsyncForCompat(v16) )
     {
       goto LABEL_50;
     }

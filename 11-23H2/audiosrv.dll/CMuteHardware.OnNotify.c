@@ -31,12 +31,12 @@ __int64 __fastcall CMuteHardware::OnNotify(CMuteHardware *this, unsigned int a2,
   __int64 v21; // [rsp+70h] [rbp+8h] BYREF
   __int64 v22; // [rsp+88h] [rbp+20h] BYREF
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x10000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_q_guid_(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x14u,
       (__int64)&WPP_b59e46f8e1d3357e5cf7fea32cbfdd1a_Traceguids,
       this,

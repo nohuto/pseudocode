@@ -80,7 +80,7 @@ LABEL_16:
   }
   if ( *(int *)(a3 + 536) >= 0 )
   {
-    KiRemoveThreadFromReadyQueue((__int64)a1, a3 + 216, a4);
+    KiRemoveThreadFromReadyQueue(a1, a3 + 216, a4);
   }
   else
   {

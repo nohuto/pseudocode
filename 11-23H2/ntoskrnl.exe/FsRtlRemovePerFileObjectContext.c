@@ -28,7 +28,7 @@ PFSRTL_PER_FILEOBJECT_CONTEXT __stdcall FsRtlRemovePerFileObjectContext(
   {
     return 0LL;
   }
-  IoGetFileObjectFilterContext((__int64)FileObject, &BugCheckParameter2, 0);
+  IoGetFileObjectFilterContext(FileObject, &BugCheckParameter2, 0);
   if ( !BugCheckParameter2 )
   {
     return 0LL;

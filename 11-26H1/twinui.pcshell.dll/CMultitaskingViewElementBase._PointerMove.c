@@ -34,13 +34,13 @@ void __fastcall CMultitaskingViewElementBase::_PointerMove(CMultitaskingViewElem
   struct IMultitaskingViewElement *v11; // r8
   ElementHelpers *v12; // rbx
   ElementHelpers **v13; // rdx
-  __int64 v14; // rbx
+  struct tagPOINT v14; // rbx
   struct tagPOINT v15; // rbx
   int SystemMetrics; // edi
   int v17; // eax
-  void (__fastcall *v18)(__int64, __int64); // rdi
+  void (__fastcall *v18)(struct tagPOINT, __int64); // rdi
   __int64 v19; // rax
-  __int64 v20; // [rsp+20h] [rbp-99h] BYREF
+  struct tagPOINT v20; // [rsp+20h] [rbp-99h] BYREF
   struct tagPOINT v21; // [rsp+28h] [rbp-91h] BYREF
   _DWORD v22[2]; // [rsp+30h] [rbp-89h] BYREF
   __int128 v23; // [rsp+38h] [rbp-81h]
@@ -69,16 +69,18 @@ void __fastcall CMultitaskingViewElementBase::_PointerMove(CMultitaskingViewElem
   v5 = v31;
   v24 = v31;
   Microsoft::WRL::ComPtr<IApplicationView>::operator=((__int64 *)v25, &v32);
-  v20 = (__int64)*a2;
-  v6 = (*(__int64 (__fastcall **)(CMultitaskingViewElementBase *, __int64 *))(*(_QWORD *)this + 112LL))(this, &v20);
+  v20 = *a2;
+  v6 = (*(__int64 (__fastcall **)(CMultitaskingViewElementBase *, struct tagPOINT *))(*(_QWORD *)this + 112LL))(
+         this,
+         &v20);
   v7 = v22[0];
   if ( v6 )
   {
     v7 = 1;
   }
   v22[0] = v7;
-  v20 = (__int64)*a2;
-  v8 = CMultitaskingViewElementBase::_HitTestChildren(this, (__int64 *)&v21, &v20);
+  v20 = *a2;
+  v8 = CMultitaskingViewElementBase::_HitTestChildren(this, (__int64 *)&v21, (__int64 *)&v20);
   Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)&v25[1], (char *)v8);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
   v10 = v25[0];
@@ -99,13 +101,13 @@ void __fastcall CMultitaskingViewElementBase::_PointerMove(CMultitaskingViewElem
   {
     v13 = v25;
   }
-  Microsoft::WRL::ComPtr<IApplicationView>::operator=(&v20, v13);
+  Microsoft::WRL::ComPtr<IApplicationView>::operator=((__int64 *)&v20, v13);
   v14 = v20;
   if ( v20 )
   {
-    v18 = *(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v20 + 200LL);
+    v18 = *(void (__fastcall **)(struct tagPOINT, __int64))(**(_QWORD **)&v20 + 200LL);
     v19 = CMultitaskingViewElementBase::_MapArgumentsToChild((__int64)this, (__int64)&rc, (__int64 *)a2);
-    v18(v14, v19);
+    ((void (__fastcall *)(_QWORD, _QWORD))v18)(v14, v19);
   }
   else if ( v4 )
   {
@@ -132,7 +134,7 @@ void __fastcall CMultitaskingViewElementBase::_PointerMove(CMultitaskingViewElem
     }
   }
   (*(void (__fastcall **)(CMultitaskingViewElementBase *, struct tagPOINT *))(*(_QWORD *)this + 560LL))(this, a2);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
   CMultitaskingViewElementBase::PointerTracking::~PointerTracking((CMultitaskingViewElementBase::PointerTracking *)v22);
   CMultitaskingViewElementBase::PointerTracking::~PointerTracking((CMultitaskingViewElementBase::PointerTracking *)v28);
 }

@@ -23,7 +23,7 @@ CRedirectedVisualContent *__fastcall CRedirectedVisualContent::CRedirectedVisual
   *(_QWORD *)this = &CRedirectedVisualContent::`vftable';
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     (_QWORD *)this + 9,
-    (__int64)a2);
+    (struct ID3D11Texture2D *)a2);
   *((_QWORD *)this + 10) = 0LL;
   result = this;
   *((_DWORD *)this + 22) = 0;

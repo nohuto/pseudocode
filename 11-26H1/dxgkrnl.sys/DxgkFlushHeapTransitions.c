@@ -28,7 +28,7 @@ __int64 __fastcall DxgkFlushHeapTransitions(unsigned int *a1)
   unsigned int ULongFromUser; // [rsp+78h] [rbp+10h]
   struct DXGADAPTER *v12; // [rsp+80h] [rbp+18h] BYREF
 
-  ULongFromUser = RtlReadULongFromUser(a1);
+  ULongFromUser = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)a1);
   v12 = 0LL;
   Current = DXGPROCESS::GetCurrent(v2, v1);
   if ( !Current )

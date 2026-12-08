@@ -18,14 +18,14 @@ void __fastcall CMenuSite::_CacheSubActiveBand(CMenuSite *this, struct IUnknown 
   if ( !(unsigned int)SHIsSameObject(a2, *((struct IUnknown **)this + 10)) )
   {
     IUnknown_SetSite(*v3, 0LL);
-    SafeRelease<IViewSettings>((__int64 *)v3);
+    SafeRelease<IViewSettings>((IUnknown *)v3);
     v5 = *((_QWORD *)this + 11);
     *((_QWORD *)this + 11) = 0LL;
     if ( v5 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
     }
-    SafeRelease<IViewSettings>((__int64 *)this + 12);
+    SafeRelease<IViewSettings>((IUnknown *)this + 12);
     *((_QWORD *)this + 13) = 0LL;
     if ( a2 )
     {

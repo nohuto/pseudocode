@@ -40,8 +40,8 @@ __int64 __fastcall CTransferConfirmation::_FreeDialogSettings(CTransferConfirmat
   }
   LocalFree(*((HLOCAL *)this + 34));
   *((_QWORD *)this + 34) = 0LL;
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 248);
-  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 280);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 248));
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 280));
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)this + 38);
   result = 0LL;
   *((_DWORD *)this + 56) = 0;

@@ -17,7 +17,7 @@ __int64 __fastcall IconNameTable::Deserialize(IconNameTable *this, struct IStrea
   int v8; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  v4 = StreamHelper_Read<int>((__int64)&v8, (__int64)a2);
+  v4 = StreamHelper_Read<int>((__int64)&v8, a2);
   Icons = v4;
   if ( v4 < 0 )
   {

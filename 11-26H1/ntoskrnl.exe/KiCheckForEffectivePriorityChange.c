@@ -55,7 +55,7 @@ LABEL_5:
   AllFields = PriorityState->AllFields;
   if ( (NextThread->Header.Size & 4) != 0 )
   {
-    EffectivePriorityThread = KiQueryEffectivePriorityThread((__int64)NextThread, a1);
+    EffectivePriorityThread = KiQueryEffectivePriorityThread(NextThread, a1);
   }
   else
   {

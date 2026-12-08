@@ -17,7 +17,7 @@ void __fastcall BroadcastCoreMessagingApcContextError(const struct tagTHREADINFO
   __int64 *v2; // rbx
   char v4; // bp
   __int64 v5; // rdi
-  __int64 v6; // rsi
+  _SLIST_HEADER **v6; // rsi
   __int64 v7; // rdx
   ULONG_PTR BugCheckParameter3[7]; // [rsp+20h] [rbp-38h] BYREF
 
@@ -26,12 +26,12 @@ void __fastcall BroadcastCoreMessagingApcContextError(const struct tagTHREADINFO
   v5 = 2LL;
   do
   {
-    v6 = *v2;
+    v6 = (_SLIST_HEADER **)*v2;
     if ( *v2 )
     {
       v4 = 1;
       Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, *v2);
-      xxxSendMessage(v6, 96LL, 8LL, a2);
+      xxxSendMessage(v6, 96LL, 8uLL, (void **)a2);
       Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v7);
     }
     ++v2;

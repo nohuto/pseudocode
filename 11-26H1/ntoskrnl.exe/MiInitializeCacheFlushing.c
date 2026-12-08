@@ -83,7 +83,7 @@ __int64 MiInitializeCacheFlushing()
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&PerformanceFrequency);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&PerformanceFrequency);
         }
         while ( *(__int64 *)(v3 + 24) < 0 );
       }
@@ -95,7 +95,7 @@ __int64 MiInitializeCacheFlushing()
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&PerformanceFrequency);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&PerformanceFrequency);
         }
         while ( *(__int64 *)(v3 + 24) < 0 );
       }

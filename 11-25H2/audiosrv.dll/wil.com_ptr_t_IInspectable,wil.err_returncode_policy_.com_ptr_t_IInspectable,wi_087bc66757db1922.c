@@ -11,7 +11,7 @@ _QWORD *__fastcall wil::com_ptr_t<IInspectable,wil::err_returncode_policy>::com_
         __int64 *a2)
 {
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    a1,
+    (struct _GUID *)a1,
     *a2);
   return a1;
 }

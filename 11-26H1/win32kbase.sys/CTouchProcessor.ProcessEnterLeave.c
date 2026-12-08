@@ -167,7 +167,7 @@ __int64 __fastcall CTouchProcessor::ProcessEnterLeave(
       if ( v39 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         v41 = *((unsigned __int16 *)a3 + 86);
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v18, &WPP_RECORDER_INITIALIZED);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v18);
         WPP_RECORDER_AND_TRACE_SF_d(
           WPP_GLOBAL_Control->Logger,
           v39,
@@ -223,7 +223,7 @@ __int64 __fastcall CTouchProcessor::ProcessEnterLeave(
       v44 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v43 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v45 = W32GetUserSessionState(WPP_GLOBAL_Control, v18, v13);
+        v45 = W32GetUserSessionState(WPP_GLOBAL_Control, v18);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v43,
@@ -285,7 +285,7 @@ __int64 __fastcall CTouchProcessor::ProcessEnterLeave(
     v20 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v19 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v21 = W32GetUserSessionState(WPP_GLOBAL_Control, v18, &WPP_RECORDER_INITIALIZED);
+      v21 = W32GetUserSessionState(WPP_GLOBAL_Control, v18);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v19,
@@ -342,7 +342,7 @@ LABEL_38:
   v30 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
   if ( v28 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    v38 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, &WPP_GLOBAL_Control);
+    v38 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v28,
@@ -373,7 +373,7 @@ LABEL_38:
     v35 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v3 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v36 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, &WPP_GLOBAL_Control);
+      v36 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
       WPP_RECORDER_AND_TRACE_SF_qdqd(WPP_GLOBAL_Control->Logger, v3, v35, *(void **)(v36 + 70512), v46, v47, 0xB3u, v48);
     }
   }
@@ -393,7 +393,7 @@ LABEL_38:
     v31 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v3 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v37 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, &WPP_GLOBAL_Control);
+      v37 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
       WPP_RECORDER_AND_TRACE_SF_qdqd(WPP_GLOBAL_Control->Logger, v3, v31, *(void **)(v37 + 70512), v46, v47, 0xB2u, v48);
     }
   }

@@ -54,7 +54,7 @@ __int64 __fastcall MiCombineWorkingSet(__int64 a1)
     v6 = 0LL;
   }
   v24 = CurrentThread;
-  v18 = MiLockWorkingSetShared(v2);
+  v18 = MiLockWorkingSetShared((_KPROCESS *)v2);
   if ( !v6 || MiProcessSuitableForCombining(v6) )
   {
     v9 = *(_QWORD *)(v2 + 152);

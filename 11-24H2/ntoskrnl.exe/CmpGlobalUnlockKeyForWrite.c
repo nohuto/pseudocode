@@ -18,8 +18,8 @@ void __fastcall CmpGlobalUnlockKeyForWrite(ULONG_PTR BugCheckParameter2, _QWORD 
   signed __int64 v6; // rax
   bool v7; // cc
   signed __int64 v8; // rax
-  __int64 v9; // rcx
-  _QWORD *v10; // rax
+  _QWORD *v9; // rcx
+  _QWORD **v10; // rax
 
   _m_prefetchw(a2 + 2);
   v4 = a2[2];
@@ -47,13 +47,13 @@ void __fastcall CmpGlobalUnlockKeyForWrite(ULONG_PTR BugCheckParameter2, _QWORD 
     {
       __fastfail(0xEu);
     }
-    v9 = *a2;
-    if ( *(_QWORD **)(*a2 + 8LL) != a2 || (v10 = (_QWORD *)a2[1], (_QWORD *)*v10 != a2) )
+    v9 = (_QWORD *)*a2;
+    if ( *(_QWORD **)(*a2 + 8LL) != a2 || (v10 = (_QWORD **)a2[1], *v10 != a2) )
     {
       __fastfail(3u);
     }
     *v10 = v9;
-    *(_QWORD *)(v9 + 8) = v10;
+    v9[1] = v10;
     CmpUnlockGlobalKeyLockTracker();
     *(_WORD *)(BugCheckParameter2 + 8) &= ~0x80u;
     CmpUnlockKcb(BugCheckParameter2);

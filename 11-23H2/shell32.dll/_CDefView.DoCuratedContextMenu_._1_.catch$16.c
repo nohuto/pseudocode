@@ -29,7 +29,7 @@ __int64 __fastcall CDefView::DoCuratedContextMenu_::_1_::catch_16(__int64 a1, __
     a4);
   v5 = *(_QWORD *)(a2 + 128);
   v6 = tip::tip_test<_tip_ContextMenuCreationTest>::ensure_data((_QWORD *)(v5 + 1528));
-  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)(a2 + 128), v6);
+  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((tagRECT *)(a2 + 128), v6);
   v7 = *(_QWORD *)(a2 + 128);
   tip::details::test_common_data<1>::begin_update(v7 + 8);
   if ( v7 )
@@ -44,7 +44,7 @@ __int64 __fastcall CDefView::DoCuratedContextMenu_::_1_::catch_16(__int64 a1, __
   if ( v7 )
   {
     tip::details::test_common_data<1>::end_update(v7 + 8);
-    std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset((_QWORD *)(a2 + 128));
+    std::shared_ptr<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::reset((tagRECT *)(a2 + 128));
   }
   v9 = *(std::_Ref_count_base **)(a2 + 136);
   if ( v9 )

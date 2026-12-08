@@ -13,16 +13,16 @@ AssistantAppExtension *__fastcall AssistantAppExtension::AssistantAppExtension(
         AssistantAppExtension *this,
         const struct AssistantAppExtension *a2)
 {
-  std::wstring::wstring((__int64)this, (__int64)a2);
-  std::wstring::wstring((__int64)this + 32, (__int64)a2 + 32);
-  std::wstring::wstring((__int64)this + 64, (__int64)a2 + 64);
-  std::wstring::wstring((__int64)this + 96, (__int64)a2 + 96);
-  std::wstring::wstring((__int64)this + 128, (__int64)a2 + 128);
-  std::wstring::wstring((__int64)this + 160, (__int64)a2 + 160);
-  std::wstring::wstring((__int64)this + 192, (__int64)a2 + 192);
-  std::wstring::wstring((__int64)this + 224, (__int64)a2 + 224);
-  std::wstring::wstring((__int64)this + 256, (__int64)a2 + 256);
-  std::wstring::wstring((__int64)this + 288, (__int64)a2 + 288);
+  std::wstring::wstring((__int64)this, (_RTL_CRITICAL_SECTION *)a2);
+  std::wstring::wstring((__int64)this + 32, (_RTL_CRITICAL_SECTION *)((char *)a2 + 32));
+  std::wstring::wstring((__int64)this + 64, (_RTL_CRITICAL_SECTION *)((char *)a2 + 64));
+  std::wstring::wstring((__int64)this + 96, (_RTL_CRITICAL_SECTION *)((char *)a2 + 96));
+  std::wstring::wstring((__int64)this + 128, (_RTL_CRITICAL_SECTION *)((char *)a2 + 128));
+  std::wstring::wstring((__int64)this + 160, (_RTL_CRITICAL_SECTION *)a2 + 4);
+  std::wstring::wstring((__int64)this + 192, (_RTL_CRITICAL_SECTION *)((char *)a2 + 192));
+  std::wstring::wstring((__int64)this + 224, (_RTL_CRITICAL_SECTION *)((char *)a2 + 224));
+  std::wstring::wstring((__int64)this + 256, (_RTL_CRITICAL_SECTION *)((char *)a2 + 256));
+  std::wstring::wstring((__int64)this + 288, (_RTL_CRITICAL_SECTION *)((char *)a2 + 288));
   std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>(
     (__int64 *)this + 40,
     (_QWORD *)a2 + 40);
@@ -31,8 +31,8 @@ AssistantAppExtension *__fastcall AssistantAppExtension::AssistantAppExtension(
     (_QWORD *)a2 + 42);
   *((_QWORD *)this + 44) = *((_QWORD *)a2 + 44);
   winrt::Windows::Foundation::IUnknown::add_ref((winrt::impl::implements_delegate_base **)this + 44);
-  std::wstring::wstring((__int64)this + 360, (__int64)a2 + 360);
-  std::wstring::wstring((__int64)this + 392, (__int64)a2 + 392);
+  std::wstring::wstring((__int64)this + 360, (_RTL_CRITICAL_SECTION *)a2 + 9);
+  std::wstring::wstring((__int64)this + 392, (_RTL_CRITICAL_SECTION *)((char *)a2 + 392));
   std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>(
     (__int64 *)this + 53,
     (_QWORD *)a2 + 53);

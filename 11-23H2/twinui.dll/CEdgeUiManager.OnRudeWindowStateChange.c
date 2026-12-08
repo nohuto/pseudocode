@@ -17,7 +17,7 @@ __int64 __fastcall CEdgeUiManager::OnRudeWindowStateChange(__int64 a1, char a2, 
   __int64 v10; // r14
   char v11; // r15
   char ShouldDisableTouchWhenFullscreen; // bl
-  char v13; // r14
+  __int64 v13; // r14
   bool v14; // zf
   char v15; // al
 
@@ -39,7 +39,7 @@ __int64 __fastcall CEdgeUiManager::OnRudeWindowStateChange(__int64 a1, char a2, 
   while ( v10 );
   v11 = *(_BYTE *)(a1 + 124);
   ShouldDisableTouchWhenFullscreen = 0;
-  v13 = *(_BYTE *)(a1 + 127);
+  v13 = *(unsigned __int8 *)(a1 + 127);
   if ( !a3 || (v14 = (unsigned int)IsShellManagedWindow((__int64)a3) == 0, v15 = 0, v14) )
   {
     v15 = 1;
@@ -54,7 +54,7 @@ __int64 __fastcall CEdgeUiManager::OnRudeWindowStateChange(__int64 a1, char a2, 
     *(_BYTE *)(a1 + 124) = 0;
   }
   *(_BYTE *)(a1 + 127) = ShouldDisableTouchWhenFullscreen;
-  if ( *(_BYTE *)(a1 + 124) != v11 || ShouldDisableTouchWhenFullscreen != v13 )
+  if ( *(_BYTE *)(a1 + 124) != v11 || ShouldDisableTouchWhenFullscreen != (_BYTE)v13 )
   {
     CEdgeUiManager::_LayoutEdgeUiInputs(a1 - 128, 1u);
   }

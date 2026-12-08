@@ -30,13 +30,13 @@ __int64 __fastcall CSettingsManager::DownloadSettingsStrings(
   void *ppvObject; // [rsp+48h] [rbp-38h] BYREF
   LPCWCH lpString1; // [rsp+50h] [rbp-30h] BYREF
   struct IStream *v17; // [rsp+58h] [rbp-28h] BYREF
-  char *v18[4]; // [rsp+60h] [rbp-20h] BYREF
+  HSTRING_HEADER v18; // [rsp+60h] [rbp-20h] BYREF
   int v19; // [rsp+C8h] [rbp+48h] BYREF
 
   v17 = 0LL;
-  memset(v18, 0, 24);
+  memset(&v18, 0, sizeof(v18));
   v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-         v18,
+         &v18,
          L"?setlang=%s&cc=%s",
          a2,
          a3);
@@ -46,7 +46,7 @@ __int64 __fastcall CSettingsManager::DownloadSettingsStrings(
   }
   v5 = (RTL_SRWLOCK *)*((_QWORD *)this + 2);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
-  v4 = CConnectedSearchTransport::_HttpRequest(v5, 7u, L"GET", v18[0], 0LL, 0, 0LL, &v17);
+  v4 = CConnectedSearchTransport::_HttpRequest(v5, 7u, L"GET", (char *)v18.Reserved.Reserved1, 0LL, 0, 0LL, &v17);
   if ( v4 < 0 )
   {
     goto LABEL_31;
@@ -161,7 +161,7 @@ LABEL_23:
 LABEL_30:
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvObject);
 LABEL_31:
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v18);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v18);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
   return (unsigned int)v4;
 }

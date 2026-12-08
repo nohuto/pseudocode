@@ -11,7 +11,7 @@
 
 __int64 __fastcall MiValidateSectionSigningPolicy(
         unsigned int a1,
-        ULONG_PTR a2,
+        PFILE_OBJECT a2,
         ULONG_PTR a3,
         unsigned int a4,
         __int64 a5,
@@ -52,7 +52,7 @@ __int64 __fastcall MiValidateSectionSigningPolicy(
     {
       v15 = v13;
     }
-    v18 = MiValidateSectionCreate(a2, a3, a4, a5, v15, v23, v24);
+    v18 = MiValidateSectionCreate((ULONG_PTR)a2, a3, a4, a5, v15, v23, v24);
     if ( v18 < 0 )
     {
       v17 = (unsigned int)(a1 != 1) + 1;
@@ -89,7 +89,7 @@ __int64 __fastcall MiValidateSectionSigningPolicy(
       v20 = a9;
       v22 = 1;
     }
-    EtwTimLogProhibitNonMicrosoftBinaries(v22, (__int64)Process, v20, v21, (unsigned __int16 *)(a2 + 88));
+    EtwTimLogProhibitNonMicrosoftBinaries(v22, (__int64)Process, v20, v21, &a2->FileName.Length);
     return (unsigned int)v18;
   }
   return 3221225485LL;

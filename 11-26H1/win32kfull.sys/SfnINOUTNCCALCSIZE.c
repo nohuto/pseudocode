@@ -47,7 +47,7 @@ __int64 __fastcall SfnINOUTNCCALCSIZE(
   __int64 v24; // rdx
   __int64 v25; // rcx
   __int64 v26; // rsi
-  _OWORD *v27; // rbx
+  __int128 *v27; // rbx
   bool v28; // zf
   __int64 v29; // rax
   __int128 v30; // xmm2
@@ -160,7 +160,7 @@ __int64 __fastcall SfnINOUTNCCALCSIZE(
     RtlCopyFromUser(BugCheckParameter3, Source, 0x18uLL);
     v41 = *(_OWORD *)BugCheckParameter3;
     v42 = Address;
-    v27 = Address;
+    v27 = (__int128 *)Address;
     ProbeForRead(Address, 0x60uLL, 4u);
     if ( a3 )
     {
@@ -172,8 +172,8 @@ __int64 __fastcall SfnINOUTNCCALCSIZE(
         a4[1] = v27[1];
         a4[2] = v27[2];
         *((_QWORD *)a4 + 6) = *((_QWORD *)v27 + 6);
-        *(_OWORD *)v29 = *(_OWORD *)((char *)v27 + 56);
-        *(_OWORD *)(v29 + 16) = *(_OWORD *)((char *)v27 + 72);
+        *(_OWORD *)v29 = *(__int128 *)((char *)v27 + 56);
+        *(_OWORD *)(v29 + 16) = *(__int128 *)((char *)v27 + 72);
         *(_QWORD *)(v29 + 32) = *((_QWORD *)v27 + 11);
       }
       else

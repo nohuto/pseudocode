@@ -18,13 +18,13 @@ unsigned __int16 *__fastcall MyFormatMessage(DWORD dwMessageId)
 
   v4 = 0LL;
   if ( !FormatMessageW(0x1300u, 0LL, dwMessageId, 0x400u, (LPWSTR)&v4, 0, 0LL)
-    && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
     LODWORD(lpBuffer) = GetLastError();
     WPP_SF_DD(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x17u,
       (__int64)&WPP_cccf92d34bf336bb671346a456ebcb5e_Traceguids,
       dwMessageId,

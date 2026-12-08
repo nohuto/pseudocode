@@ -183,7 +183,7 @@ LABEL_33:
               a1,
               (struct _DEVICE_OBJECT *const *)Pool2,
               v13,
-              (struct _DXGK_PHYSICAL_MEMORY_RANGE *)P,
+              (const struct _DXGK_PHYSICAL_MEMORY_RANGE *)P,
               v35,
               *(_DWORD *)(v2 + 28),
               (const struct SYSMM_ADAPTER_CREATE_PARAMS *)&v21,

@@ -62,7 +62,7 @@ char __fastcall CRecalcProp::xxxProcessPendingRecalcState(
   char v30; // si
   char v31; // bl
   __int64 v32; // rax
-  int left; // ebx
+  LONG left; // ebx
   int v34; // ecx
   int v35; // r9d
   __int128 v36; // xmm0

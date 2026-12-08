@@ -35,7 +35,7 @@ void RtlCopyBitMap(PRTL_BITMAP Source, PRTL_BITMAP Destination, ULONG TargetBit)
     v9 = &Buffer[(unsigned __int64)TargetBit >> 5];
     if ( v8 <= v9 && v9 <= &v8[(SizeOfBitMap - 1) >> 5] )
     {
-      RtlpCopyBitMapTailToHead((__int64)Source, (__int64)Destination, TargetBit, SizeOfBitMap);
+      RtlpCopyBitMapTailToHead(Source, Destination, TargetBit, SizeOfBitMap);
       return;
     }
     if ( (TargetBit & 7) != 0 )

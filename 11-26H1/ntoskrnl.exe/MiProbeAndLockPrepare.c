@@ -13,12 +13,7 @@
  *     MiVadPureReserve
  */
 
-__int64 __fastcall MiProbeAndLockPrepare(
-        __int64 a1,
-        __int64 a2,
-        unsigned __int64 a3,
-        unsigned __int64 a4,
-        __int128 *a5)
+__int64 __fastcall MiProbeAndLockPrepare(__int64 a1, PMDL a2, unsigned __int64 a3, unsigned __int64 a4, __int128 *a5)
 {
   __int128 *v5; // rbp
   unsigned __int64 v8; // rdi
@@ -28,19 +23,19 @@ __int64 __fastcall MiProbeAndLockPrepare(
   unsigned __int64 v13; // r14
   BOOL v14; // edx
   unsigned __int64 v15; // rdi
-  __int64 v16; // rcx
+  PMDL v16; // rcx
   __int64 v17; // rbp
-  __int16 v18; // cx
+  CSHORT MdlFlags; // cx
   unsigned __int64 v19; // rdx
-  __int16 v20; // ax
+  CSHORT v20; // ax
   __int16 v21; // cx
   __int16 v22; // ax
-  __int64 v24; // rcx
-  __int64 v25; // rax
+  struct _EPROCESS *v24; // rcx
+  ULONG_PTR v25; // rax
   ULONG_PTR v26; // r15
   int v27; // r8d
   int v28; // eax
-  int v29; // [rsp+40h] [rbp+8h] BYREF
+  unsigned int v29; // [rsp+40h] [rbp+8h] BYREF
 
   v5 = a5;
   *(_QWORD *)(a1 + 64) = a2;
@@ -63,10 +58,10 @@ __int64 __fastcall MiProbeAndLockPrepare(
   v14 = (v10 & 0x200000000000000LL) != 0;
   if ( !v14 )
   {
-    v8 = (a3 & 0xFFF) + *(unsigned int *)(a2 + 40) + 4095LL;
+    v8 = (a3 & 0xFFF) + a2->ByteCount + 4095LL;
   }
   v15 = v8 >> 12;
-  v16 = a2 + 48;
+  v16 = a2 + 1;
   if ( v14 )
   {
     v16 = 0LL;
@@ -75,12 +70,12 @@ __int64 __fastcall MiProbeAndLockPrepare(
   *(_QWORD *)(a1 + 24) = ((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v17 = *(_QWORD *)v5;
   *(_QWORD *)(a1 + 32) = ((v13 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v18 = *(_WORD *)(a2 + 10);
+  MdlFlags = a2->MdlFlags;
   *(_QWORD *)(a1 + 152) = 0x3FFFFFFFFFLL;
   v19 = v17 & 6;
-  v20 = v18;
+  v20 = MdlFlags;
   *(_QWORD *)(a1 + 136) = 0LL;
-  v21 = v18 | 0x80;
+  v21 = MdlFlags | 0x80;
   *(_QWORD *)(a1 + 120) = 0LL;
   *(_QWORD *)(a1 + 128) = 0LL;
   v22 = v20 & 0xFF7F;
@@ -88,56 +83,60 @@ __int64 __fastcall MiProbeAndLockPrepare(
   {
     v21 = v22;
   }
-  *(_WORD *)(a2 + 10) = v21 | 2;
-  if ( a3 < 0x7FFFFFFF0000LL )
+  a2->MdlFlags = v21 | 2;
+  if ( a3 >= 0x7FFFFFFF0000LL )
   {
-    v24 = *(_QWORD *)(*(_QWORD *)(a1 + 80) + 184LL);
-    *(_QWORD *)(a1 + 88) = v24;
-    *(_QWORD *)(a2 + 16) = v24;
-    if ( v19 != 6 )
+    *(_QWORD *)(a1 + 88) = 0LL;
+    a2->Process = 0LL;
+    return MiInitializeProbePacketVm(a1);
+  }
+  v24 = *(struct _EPROCESS **)(*(_QWORD *)(a1 + 80) + 184LL);
+  *(_QWORD *)(a1 + 88) = v24;
+  a2->Process = v24;
+  if ( v19 != 6 )
+  {
+LABEL_14:
+    if ( (v17 & 0x100000000000000LL) != 0 )
     {
-      goto LABEL_14;
+      LODWORD(v19) = KeGetPcr()->Prcb.Number;
+      _InterlockedAdd64(
+        (volatile signed __int64 *)(*(_QWORD *)(*(_QWORD *)(a1 + 88) + 1040LL) + (((v19 >> 1) & 3) << 6) + 576),
+        v15);
     }
-    v25 = MiObtainReferencedVadEx(a3, 0LL, &v29);
-    v26 = v25;
-    if ( v25 )
+    return MiInitializeProbePacketVm(a1);
+  }
+  v25 = MiObtainReferencedVadEx(a3, 0, (int *)&v29);
+  v26 = v25;
+  if ( !v25 )
+  {
+    return v29;
+  }
+  if ( MiVadPureReserve(v25)
+    || (*(unsigned int *)(v26 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 34) << 32)) >= 0x7FFFFFFFDLL
+    || (v28 = v27 & 0x1C, v28 == 4)
+    || (v27 & 0x80000) == 0 && v28 != 8 )
+  {
+    MiUnlockAndDereferenceVad(v26);
+    return 3221225477LL;
+  }
+  else
+  {
+    if ( a3 >= (*(unsigned int *)(v26 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 32) << 32)) << 12
+      && a3 <= (((*(unsigned int *)(v26 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 33) << 32)) << 12) | 0xFFF)
+      && v13 >= (*(unsigned int *)(v26 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 32) << 32)) << 12
+      && v13 <= (((*(unsigned int *)(v26 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 33) << 32)) << 12) | 0xFFF) )
     {
-      if ( MiVadPureReserve(v25)
-        || (*(unsigned int *)(v26 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 34) << 32)) >= 0x7FFFFFFFDLL
-        || (v28 = v27 & 0x1C, v28 == 4)
-        || (v27 & 0x80000) == 0 && v28 != 8 )
-      {
-        MiUnlockAndDereferenceVad(v26);
-        return 3221225477LL;
-      }
-      if ( a3 < (*(unsigned int *)(v26 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 32) << 32)) << 12
-        || a3 > (((*(unsigned int *)(v26 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 33) << 32)) << 12) | 0xFFF)
-        || v13 < (*(unsigned int *)(v26 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 32) << 32)) << 12
-        || v13 > (((*(unsigned int *)(v26 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v26 + 33) << 32)) << 12) | 0xFFF) )
-      {
-        MiUnlockAndDereferenceVad(v26);
-        return 3221225496LL;
-      }
       v29 = MiChargeFullProcessCommitment(*(_QWORD *)(a1 + 88), v15);
-      if ( v29 >= 0 )
+      if ( (v29 & 0x80000000) == 0 )
       {
         *(_QWORD *)(a1 + 136) = v26;
         *(_QWORD *)(a1 + 128) = v15;
-LABEL_14:
-        if ( (v17 & 0x100000000000000LL) != 0 )
-        {
-          LODWORD(v19) = KeGetPcr()->Prcb.Number;
-          _InterlockedAdd64(
-            (volatile signed __int64 *)(*(_QWORD *)(*(_QWORD *)(a1 + 88) + 1040LL) + (((v19 >> 1) & 3) << 6) + 576),
-            v15);
-        }
-        return MiInitializeProbePacketVm(a1);
+        goto LABEL_14;
       }
       MiUnlockAndDereferenceVad(v26);
+      return v29;
     }
-    return (unsigned int)v29;
+    MiUnlockAndDereferenceVad(v26);
+    return 3221225496LL;
   }
-  *(_QWORD *)(a1 + 88) = 0LL;
-  *(_QWORD *)(a2 + 16) = 0LL;
-  return MiInitializeProbePacketVm(a1);
 }

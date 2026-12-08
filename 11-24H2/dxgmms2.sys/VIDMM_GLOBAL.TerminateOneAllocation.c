@@ -40,7 +40,7 @@ void __fastcall VIDMM_GLOBAL::TerminateOneAllocation(
   __int64 v18; // r8
   unsigned __int64 v19; // r8
   char *v20; // rcx
-  __int64 v21; // rbx
+  __int64 *v21; // rbx
   int v22; // eax
   _DWORD *v23; // rax
   __int64 v24; // rcx
@@ -141,16 +141,16 @@ void __fastcall VIDMM_GLOBAL::TerminateOneAllocation(
   {
     LODWORD(v29[0]) = 1;
   }
-  v21 = (__int64)a2[1][4];
-  v22 = VidSchSubmitDeviceCommand(v21, (__int64)v29);
+  v21 = a2[1][4];
+  v22 = VidSchSubmitDeviceCommand((__int64)v21, (__int64)v29);
   if ( v22 < 0 )
   {
     WdLogSingleEntry1(3LL, v22);
     WdLogGlobalForLineNumber = 4898;
     *(_OWORD *)v28 = 0LL;
     v28[0] = 5;
-    VidSchFlushDevice(v21, v28, 0xFFFFFFFD, 0LL);
+    VidSchFlushDevice((__int64)v21, v28, 0xFFFFFFFD, 0LL);
     LODWORD(v29[0]) = 0;
-    VidSchSubmitDeviceCommand(v21, (__int64)v29);
+    VidSchSubmitDeviceCommand((__int64)v21, (__int64)v29);
   }
 }

@@ -12,7 +12,7 @@ __int64 __fastcall WfpAleFindTupleStateEntry(const void *a1, int a2, _QWORD *a3,
 {
   ULONG_PTR v8; // rax
   PRTL_DYNAMIC_HASH_TABLE_ENTRY i; // rax
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v10; // rdi
+  _RTL_DYNAMIC_HASH_TABLE_ENTRY *v10; // rdi
   int v11; // eax
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v12; // r8
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v13; // rdx

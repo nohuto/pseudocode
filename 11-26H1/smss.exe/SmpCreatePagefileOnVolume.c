@@ -74,7 +74,7 @@ __int64 __fastcall SmpCreatePagefileOnVolume(__int64 a1, __int64 a2, int a3)
     {
       v4 = v34 != 0;
     }
-    SmpTrimPagingFileExtents(FileHandle, a1 + 16);
+    SmpTrimPagingFileExtents(FileHandle, (_UNICODE_STRING *)(a1 + 16));
     NtClose(FileHandle);
   }
   v10 = *(_QWORD *)(a2 + 32) + v3;

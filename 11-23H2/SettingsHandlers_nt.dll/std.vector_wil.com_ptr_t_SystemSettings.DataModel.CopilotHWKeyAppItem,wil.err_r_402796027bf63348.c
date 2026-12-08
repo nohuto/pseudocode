@@ -19,7 +19,7 @@ void __fastcall std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWK
 {
   unsigned __int64 size_of; // rax
   __int64 *v9; // rax
-  __int64 *v10; // rbx
+  RTL_SRWLOCK *v10; // rbx
   __int64 *v11; // rbp
   __int64 *i; // rdi
   __int64 v13; // [rsp+40h] [rbp+8h] BYREF
@@ -33,7 +33,7 @@ void __fastcall std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWK
     size_of = std::_Get_size_of_n<8>(a2);
     v9 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
     *a1 = v9;
-    v10 = v9;
+    v10 = (RTL_SRWLOCK *)v9;
     a1[1] = v9;
     a1[2] = &v9[a2];
     v11 = *a4;
@@ -41,13 +41,13 @@ void __fastcall std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWK
     {
       wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>(
         v10++,
-        *i);
+        (RTL_SRWLOCK *)*i);
     }
     std::_Destroy_range<std::allocator<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>>(
-      v10,
-      v10);
+      (__int64 *)v10,
+      (__int64 *)v10);
     v13 = 0LL;
-    a1[1] = v10;
+    a1[1] = (__int64 *)v10;
     std::_Tidy_guard<std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>>::~_Tidy_guard<std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>>(&v13);
   }
 }

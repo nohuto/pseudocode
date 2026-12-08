@@ -11,7 +11,7 @@
 
 void __fastcall ADAPTER_DISPLAY::OpmReset(DXGADAPTER **this)
 {
-  DXGADAPTER **i; // rax
+  DXGADAPTER *i; // rax
   _BYTE v3[24]; // [rsp+50h] [rbp-18h] BYREF
 
   if ( !DXGADAPTER::IsCoreResourceSharedOwner(this[2]) )
@@ -20,7 +20,7 @@ void __fastcall ADAPTER_DISPLAY::OpmReset(DXGADAPTER **this)
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"IsCoreResourceSharedOwner()", 6817LL, 0LL, 0LL, 0LL, 0LL);
   }
   DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v3, (struct DXGFASTMUTEX *const)(this + 46), 0);
-  for ( i = (DXGADAPTER **)this[44]; i != this + 44; i = (DXGADAPTER **)*i )
+  for ( i = this[44]; i != (DXGADAPTER *)(this + 44); i = *(DXGADAPTER **)i )
   {
     *((_BYTE *)i + 24) = 1;
   }

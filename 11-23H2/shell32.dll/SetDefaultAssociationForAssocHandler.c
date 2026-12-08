@@ -43,7 +43,9 @@ __int64 __fastcall SetDefaultAssociationForAssocHandler(
   v20 = a2;
   v18[0] = 0LL;
   v5 = **a3;
-  v6 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)v18, &v22);
+  v6 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                     (__int64)v18,
+                     (struct _GUID *)&v22);
   Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v6);
   v7 = v5(a3, &GUID_d5c0cdac_7a15_4f0a_87ba_2e7aaf19e0ec, v6);
   v8 = v7;

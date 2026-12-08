@@ -42,13 +42,13 @@ __int64 __fastcall MmFreeVirtualMemory(
   unsigned __int64 v16; // r15
   unsigned __int64 v17; // rdi
   PRKPROCESS v18; // r13
-  ULONG_PTR v19; // rax
+  struct _LIST_ENTRY *v19; // rax
   unsigned __int64 v20; // rax
   volatile signed __int32 *v21; // rbx
   __int64 result; // rax
   __int64 v23; // rcx
   volatile signed __int32 **v24; // rax
-  int v25; // [rsp+60h] [rbp-79h] BYREF
+  unsigned int v25; // [rsp+60h] [rbp-79h] BYREF
   PRKPROCESS PROCESS; // [rsp+68h] [rbp-71h] BYREF
   unsigned __int64 v27; // [rsp+70h] [rbp-69h] BYREF
   unsigned __int64 v28; // [rsp+78h] [rbp-61h] BYREF
@@ -141,7 +141,15 @@ LABEL_10:
   }
   else
   {
-    result = ObpReferenceObjectByHandleWithTag(BugCheckParameter1, 'mVmM', (__int64)&PROCESS, 0LL, 0LL);
+    result = ObpReferenceObjectByHandleWithTag(
+               BugCheckParameter1,
+               8,
+               (__int64)PsProcessType,
+               a5,
+               'mVmM',
+               &PROCESS,
+               0LL,
+               0LL);
     v25 = result;
     if ( (int)result < 0 )
     {
@@ -164,11 +172,11 @@ LABEL_10:
   }
   else
   {
-    v19 = MiObtainReferencedVadEx(v17, (v6 >> 15) & 1, &v25);
+    v19 = MiObtainReferencedVadEx(v17, (v6 & 0x8000) != 0, (int *)&v25);
     if ( v19 )
     {
-      v25 = MiFreeVirtualMemory((__int64)v18, v19, &v28, &v27, v8, v6, v14, (v6 & 0x8000) != 0, a5, v29, 0LL);
-      if ( v25 >= 0 )
+      v25 = MiFreeVirtualMemory((__int64)v18, (ULONG_PTR)v19, &v28, &v27, v8, v6, v14, (v6 & 0x8000) != 0, a5, v29, 0LL);
+      if ( (v25 & 0x80000000) == 0 )
       {
         v20 = v28;
         *v31 = v27 - v28 + 1;
@@ -205,5 +213,5 @@ LABEL_10:
   {
     ObfDereferenceObjectWithTag(v18, 'mVmM');
   }
-  return (unsigned int)v25;
+  return v25;
 }

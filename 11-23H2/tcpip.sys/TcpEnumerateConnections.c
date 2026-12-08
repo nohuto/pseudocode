@@ -52,7 +52,7 @@ __int64 __fastcall TcpEnumerateConnections(unsigned __int16 a1, __int64 a2, __in
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeQuerySystemTimePrecise(&CurrentTime);
   ThreadObjectCompartmentId = NdisGetThreadObjectCompartmentId((__int64)KeGetCurrentThread());
-  result = InetFindAndReferenceAf((__int64)&TcpInetTransport, a1);
+  result = InetFindAndReferenceAf((__int64)TcpInetTransport, a1);
   v10 = result;
   if ( result )
   {

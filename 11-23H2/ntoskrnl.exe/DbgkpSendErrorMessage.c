@@ -46,7 +46,7 @@ __int64 __fastcall DbgkpSendErrorMessage(__int64 a1, int a2, __int64 a3)
   LARGE_INTEGER *Timeout; // rax
   NTSTATUS v13; // eax
   void *v14; // rax
-  __int64 v15; // rdx
+  EXCEPTION_RECORD *v15; // rdx
   __int128 v16; // xmm1
   __int128 v17; // xmm0
   __int128 v18; // xmm1
@@ -57,24 +57,23 @@ __int64 __fastcall DbgkpSendErrorMessage(__int64 a1, int a2, __int64 a3)
   _DWORD *MessageAttribute; // rax
   char v24; // si
   NTSTATUS v25; // eax
-  __int64 v26; // rdx
-  char v28; // [rsp+40h] [rbp-C0h]
+  char v27; // [rsp+40h] [rbp-C0h]
   ULONG_PTR RequiredBufferSize; // [rsp+48h] [rbp-B8h] BYREF
   PVOID Object; // [rsp+50h] [rbp-B0h]
-  int v31; // [rsp+58h] [rbp-A8h]
-  LARGE_INTEGER v32; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v33; // [rsp+68h] [rbp-98h]
+  int v30; // [rsp+58h] [rbp-A8h]
+  LARGE_INTEGER v31; // [rsp+60h] [rbp-A0h] BYREF
+  EXCEPTION_RECORD *v32; // [rsp+68h] [rbp-98h]
   _ALPC_MESSAGE_ATTRIBUTES Buffer[20]; // [rsp+70h] [rbp-90h] BYREF
 
   v3 = a2;
-  v31 = a2;
-  v33 = a1;
+  v30 = a2;
+  v32 = (EXCEPTION_RECORD *)a1;
   memset(&Buffer[8], 0, 0x60uLL);
   v5 = 0LL;
   RequiredBufferSize = 0LL;
   CurrentThread = KeGetCurrentThread();
-  v32.QuadPart = 0LL;
-  v28 = 0;
+  v31.QuadPart = 0LL;
+  v27 = 0;
   Process = (__int64)CurrentThread->Process;
   ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo(Process);
   v9 = (char *)PsGetServerSiloGlobals((__int64)ProcessServerSilo) + 968;
@@ -89,7 +88,7 @@ __int64 __fastcall DbgkpSendErrorMessage(__int64 a1, int a2, __int64 a3)
     && Buffer[4].AllocatedAttributes != 1
     && (v3 & 2) != 0 )
   {
-    v28 = DbgkpSuspendProcess(Process);
+    v27 = DbgkpSuspendProcess(Process);
   }
   started = DbgkpStartSystemErrorHandler();
   if ( started >= 0 )
@@ -100,8 +99,8 @@ __int64 __fastcall DbgkpSendErrorMessage(__int64 a1, int a2, __int64 a3)
     }
     else
     {
-      Timeout = &v32;
-      v32.QuadPart = -10000LL * DbgkErrorPortStartTimeout;
+      Timeout = &v31;
+      v31.QuadPart = -10000LL * DbgkErrorPortStartTimeout;
     }
     v13 = KeWaitForSingleObject(*((PVOID *)v9 + 3), Executive, 1, 0, Timeout);
     if ( v13 == STATUS_TIMEOUT || !*((_QWORD *)v9 + 1) )
@@ -131,7 +130,7 @@ __int64 __fastcall DbgkpSendErrorMessage(__int64 a1, int a2, __int64 a3)
           Object = (PVOID)*((_QWORD *)v9 + 2);
           ObfReferenceObjectWithTag(v14, 'PgbD');
           _InterlockedIncrement((volatile signed __int32 *)v5);
-          v3 = v31;
+          v3 = v30;
         }
         else
         {
@@ -146,7 +145,7 @@ __int64 __fastcall DbgkpSendErrorMessage(__int64 a1, int a2, __int64 a3)
       KeLeaveCriticalRegionThread((__int64)CurrentThread);
       if ( started >= 0 )
       {
-        v15 = v33;
+        v15 = v32;
         *(_QWORD *)(a3 + 8) = 0LL;
         *(_QWORD *)(a3 + 16) = 0LL;
         *(_QWORD *)(a3 + 24) = 0LL;
@@ -208,7 +207,7 @@ __int64 __fastcall DbgkpSendErrorMessage(__int64 a1, int a2, __int64 a3)
         MessageAttribute[4] = 4;
         *((_QWORD *)MessageAttribute + 1) = -2LL;
         RequiredBufferSize = 272LL;
-        KeTestAlertThread(0LL);
+        KeTestAlertThread(0);
         if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 1) != 0 )
         {
           goto LABEL_36;
@@ -222,13 +221,12 @@ __int64 __fastcall DbgkpSendErrorMessage(__int64 a1, int a2, __int64 a3)
                 &RequiredBufferSize,
                 0LL,
                 0LL);
-        v26 = 0LL;
         started = v25;
         if ( v25 < 0 )
         {
           if ( v25 == STATUS_PORT_DISCONNECTED )
           {
-            DbgkpRemoveErrorPort((__int64)CurrentThread, (ULONG_PTR)v9, v5);
+            DbgkpRemoveErrorPort(CurrentThread, (ULONG_PTR)v9, v5);
           }
           goto LABEL_37;
         }
@@ -246,20 +244,19 @@ LABEL_36:
           started = *(_DWORD *)(a3 + 44);
           if ( started >= 0 && !v21 && started == 65538 )
           {
-            v24 = v28;
-            if ( v28 )
+            v24 = v27;
+            if ( v27 )
             {
               PsThawMultiProcess(Process, 0, 1u);
               KeLeaveCriticalRegion();
               v24 = 0;
             }
-            LOBYTE(v26) = 1;
-            started = (unsigned __int8)DbgkForwardException(v33, v26) == 0 ? 0xC0000144 : 0;
+            started = !DbgkForwardException((__int64)v32, 1, 1) ? 0xC0000144 : 0;
             goto LABEL_38;
           }
         }
 LABEL_37:
-        v24 = v28;
+        v24 = v27;
 LABEL_38:
         ObfDereferenceObjectWithTag(Object, 'PgbD');
         if ( _InterlockedExchangeAdd((volatile signed __int32 *)v5, 0xFFFFFFFF) == 1 )
@@ -270,7 +267,7 @@ LABEL_38:
       }
     }
   }
-  v24 = v28;
+  v24 = v27;
 LABEL_55:
   if ( v24 )
   {

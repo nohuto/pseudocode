@@ -21,7 +21,7 @@ char __fastcall PpDevNodeRemoveFromTree(_QWORD *a1)
   _QWORD *v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // rdx
-  _QWORD *v10; // rcx
+  _QWORD **v10; // rcx
   _QWORD *v11; // rdi
   _QWORD *v12; // rdi
   char result; // al
@@ -88,19 +88,19 @@ char __fastcall PpDevNodeRemoveFromTree(_QWORD *a1)
         SchedulerAssist[5] &= v28;
         if ( v29 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
     __writecr8(v3);
     v9 = a1[78];
-    v10 = (_QWORD *)a1[79];
-    if ( *(_QWORD **)(v9 + 8) != a1 + 78 || (_QWORD *)*v10 != a1 + 78 )
+    v10 = (_QWORD **)a1[79];
+    if ( *(_QWORD **)(v9 + 8) != a1 + 78 || *v10 != a1 + 78 )
     {
 LABEL_28:
       __fastfail(3u);
     }
-    *v10 = v9;
+    *v10 = (_QWORD *)v9;
     *(_QWORD *)(v9 + 8) = v10;
     PnpOrphanNotification((__int64)a1);
     v2 = 1;
@@ -120,7 +120,7 @@ LABEL_28:
         v32[5] &= v33;
         if ( v29 )
         {
-          KiRemoveSystemWorkPriorityKick(v31);
+          KiRemoveSystemWorkPriorityKick((__int64)v31);
         }
       }
     }

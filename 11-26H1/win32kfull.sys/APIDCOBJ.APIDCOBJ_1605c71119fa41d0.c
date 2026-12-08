@@ -182,21 +182,22 @@ APIDCOBJ *__fastcall APIDCOBJ::APIDCOBJ(APIDCOBJ *this, __int64 a2)
   APIDCOBJ *v5; // rdx
   __int64 v6; // r8
   __int64 v7; // rax
+  __int64 v8; // rcx
   unsigned int CurrentProcessId; // eax
-  __int64 v9; // rsi
-  unsigned int v10; // edi
-  __int64 v11; // rbp
+  __int64 v10; // rsi
+  unsigned int v11; // edi
+  __int64 v12; // rbp
   __int64 UserAttr; // rax
-  __int64 v13; // rcx
-  int v14; // eax
-  APIDCOBJ *v15; // rdx
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // rax
-  unsigned int v20; // eax
-  __int64 v21; // rdx
-  int v22; // ecx
+  __int64 v14; // rcx
+  int v15; // eax
+  APIDCOBJ *v16; // rdx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  __int64 v19; // rax
+  unsigned int v21; // eax
+  __int64 v22; // rdx
   int v23; // ecx
+  int v24; // ecx
 
   *(_QWORD *)this = 0LL;
   *((_DWORD *)this + 2) = 0;
@@ -227,7 +228,7 @@ APIDCOBJ *__fastcall APIDCOBJ::APIDCOBJ(APIDCOBJ *this, __int64 a2)
       *(_QWORD *)this = 0LL;
     }
   }
-  else if ( (unsigned int)GrepGetCurrentProcessBehaviorRestriction() != 1 )
+  else if ( (unsigned int)GrepGetCurrentProcessBehaviorRestriction(v8) != 1 )
   {
     GrepAuditBehaviorRestrictionViolations(1LL);
   }
@@ -236,21 +237,21 @@ APIDCOBJ *__fastcall APIDCOBJ::APIDCOBJ(APIDCOBJ *this, __int64 a2)
     if ( (*(_DWORD *)(*(_QWORD *)this + 44LL) & 2) == 0 )
     {
       CurrentProcessId = (unsigned int)PsGetCurrentProcessId();
-      v9 = *(_QWORD *)this;
-      v10 = CurrentProcessId & 0xFFFFFFFC;
+      v10 = *(_QWORD *)this;
+      v11 = CurrentProcessId & 0xFFFFFFFC;
       if ( **(_QWORD **)this )
       {
-        v11 = HmgPentryFromPobj(*((_QWORD *)this + 2), *(_QWORD *)this);
+        v12 = HmgPentryFromPobj(*((_QWORD *)this + 2), *(_QWORD *)this);
       }
       else
       {
-        v11 = v9 + 2152;
-        *(_OWORD *)(v9 + 2152) = 0LL;
-        *(_QWORD *)(v9 + 2168) = 0LL;
-        *(_DWORD *)(v9 + 2160) = -2147483630;
-        *(_QWORD *)(v9 + 2168) = GreEncodeUserModePointer(0LL);
+        v12 = v10 + 2152;
+        *(_OWORD *)(v10 + 2152) = 0LL;
+        *(_QWORD *)(v10 + 2168) = 0LL;
+        *(_DWORD *)(v10 + 2160) = -2147483630;
+        *(_QWORD *)(v10 + 2168) = GreEncodeUserModePointer(0LL);
       }
-      if ( v10 == (*(_DWORD *)(v11 + 8) & 0xFFFFFFFE) )
+      if ( v11 == (*(_DWORD *)(v12 + 8) & 0xFFFFFFFE) )
       {
         UserAttr = DCOBJ::GetUserAttr((__int64)this);
         if ( UserAttr )
@@ -266,44 +267,44 @@ APIDCOBJ *__fastcall APIDCOBJ::APIDCOBJ(APIDCOBJ *this, __int64 a2)
       *(_DWORD *)(*(_QWORD *)this + 44LL) |= 2u;
       *((_DWORD *)this + 2) = 1;
     }
-    v13 = *(_QWORD *)this;
-    v14 = *(_DWORD *)(*(_QWORD *)this + 520LL);
-    if ( (v14 & 4) != 0 )
+    v14 = *(_QWORD *)this;
+    v15 = *(_DWORD *)(*(_QWORD *)this + 520LL);
+    if ( (v15 & 4) != 0 )
     {
-      v20 = v14 & 0xFFFFFFFB;
-      *(_DWORD *)(v13 + 520) = v20;
-      v21 = *(_QWORD *)(v13 + 976);
-      v22 = *(_DWORD *)(v21 + 340);
-      if ( (v20 & 1) != 0 )
+      v21 = v15 & 0xFFFFFFFB;
+      *(_DWORD *)(v14 + 520) = v21;
+      v22 = *(_QWORD *)(v14 + 976);
+      v23 = *(_DWORD *)(v22 + 340);
+      if ( (v21 & 1) != 0 )
       {
-        v23 = v22 | 0x16090;
+        v24 = v23 | 0x16090;
       }
       else
       {
-        v23 = v22 | 0x6090;
+        v24 = v23 | 0x6090;
       }
-      *(_DWORD *)(v21 + 340) = v23;
+      *(_DWORD *)(v22 + 340) = v24;
     }
   }
 LABEL_15:
   *((_OWORD *)this + 4) = 0LL;
-  v15 = this;
+  v16 = this;
   if ( this == (APIDCOBJ *)-64LL )
   {
-    v15 = 0LL;
+    v16 = 0LL;
   }
   *((_OWORD *)this + 5) = 0LL;
   PushThreadGuardedObject(
     (__int64)this + 64,
-    (__int64)v15,
+    (__int64)v16,
     (__int64)UnexpectedThreadTerminationHandler<APIDCOBJ>::OnUnexpectedThreadTerminationStatic);
-  v18 = *(_QWORD *)this;
+  v19 = *(_QWORD *)this;
   *((_BYTE *)this + 96) = 1;
-  if ( v18 )
+  if ( v19 )
   {
-    if ( *(_WORD *)(v18 + 12) != 1 )
+    if ( *(_WORD *)(v19 + 12) != 1 )
     {
-      MicrosoftTelemetryAssertTriggeredNoArgsKM(v17, v16);
+      MicrosoftTelemetryAssertTriggeredNoArgsKM(v18, v17);
     }
     if ( *(_WORD *)(*(_QWORD *)this + 12LL) != 1 )
     {

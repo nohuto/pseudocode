@@ -20,7 +20,7 @@ __int64 __fastcall NtfsGetSizeForMappingPairs(__int64 a1, unsigned int a2, __int
   __int64 v9; // r15
   __int64 v10; // rsi
   char NextNtfsMcbEntry; // al
-  LONGLONG v12; // r14
+  __int64 v12; // r14
   ULONG v13; // r8d
   __int64 v14; // r10
   __int64 v15; // rdi

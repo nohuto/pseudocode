@@ -25,10 +25,10 @@ __int64 __fastcall xxxFlashWindow(unsigned __int64 *BugCheckParameter2, unsigned
   unsigned int Prop; // eax
   unsigned int v8; // ebx
   unsigned int v9; // edi
-  BOOL v10; // r14d
+  _BOOL8 v10; // r14
   unsigned __int64 v11; // rcx
-  __int64 v12; // r12
-  unsigned int v13; // r15d
+  unsigned __int64 v12; // r12
+  BOOL v13; // r15d
   unsigned int v14; // edx
   unsigned int v15; // ebx
   unsigned int v16; // ebx
@@ -44,7 +44,7 @@ __int64 __fastcall xxxFlashWindow(unsigned __int64 *BugCheckParameter2, unsigned
 LABEL_3:
     v9 = 0;
 LABEL_4:
-    v10 = gpqForeground && *(unsigned __int64 **)(gpqForeground + 128LL) == BugCheckParameter2;
+    LODWORD(v10) = gpqForeground && *(unsigned __int64 **)(gpqForeground + 128LL) == BugCheckParameter2;
     goto LABEL_21;
   }
   if ( Prop )
@@ -132,7 +132,7 @@ LABEL_39:
     goto LABEL_23;
   }
 LABEL_21:
-  xxxSendTransformableMessageTimeout((ULONG_PTR)BugCheckParameter2, 0, 100, (__int64)v18, 1, 0);
+  xxxSendTransformableMessageTimeout(BugCheckParameter2, 0x86u, v10, 0LL, 0, 0x64u, (unsigned __int64 *)v18, 1, 0);
   if ( v9 )
   {
     goto LABEL_22;
@@ -150,7 +150,7 @@ LABEL_23:
       v13 = v9 != 0 && v10;
     }
     xxxCallHook(6, *BugCheckParameter2, (unsigned int *)v13, 10);
-    PostShellHookMessagesEx(v13 != 0 ? 32774 : 6, v12, 0LL);
+    PostShellHookMessagesEx(v13 ? 32774 : 6, v12, 0LL);
   }
   if ( v9 )
   {

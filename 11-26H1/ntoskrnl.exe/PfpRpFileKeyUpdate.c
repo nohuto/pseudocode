@@ -32,8 +32,8 @@ __int64 __fastcall PfpRpFileKeyUpdate(__int64 a1, __int64 a2, int a3)
   __int64 v18; // r11
   unsigned __int64 v19; // r9
   __int64 v20; // rdx
-  unsigned __int64 v21; // r8
-  unsigned __int64 v22; // r9
+  __int64 v21; // r8
+  __int64 v22; // r9
   __int64 v23; // rcx
   void *v24; // r13
   unsigned int v25; // ebp

@@ -63,7 +63,7 @@ LABEL_16:
     v9 = RaidUnitLogSenseTemperatureSrb(a1, (__int64)a2);
     goto LABEL_17;
   }
-  v9 = RaBuildQueryTemperaturePropertyBufferForMiniport(*(_QWORD **)(a1 + 8), (__int64)a2, &P, &v14);
+  v9 = RaBuildQueryTemperaturePropertyBufferForMiniport(*(_QWORD **)(a1 + 8), a2, &P, &v14);
   if ( v9 < 0 )
   {
     v3 = P;

@@ -16,9 +16,9 @@
 // Hidden C++ exception states: #wind=7
 __int64 __fastcall CPipeInstance::FixupStreamPipe(__int64 **this)
 {
-  CPipeInstance *v1; // r14
+  __int64 **v1; // r14
   int v2; // edi
-  _DWORD *v3; // r15
+  __int64 **v3; // r15
   __int64 *v5; // rax
   __int64 v6; // r13
   int *v7; // r12
@@ -30,20 +30,20 @@ __int64 __fastcall CPipeInstance::FixupStreamPipe(__int64 **this)
   ATL::CAtlException *v13; // rbx
   ATL::CAtlException *v14; // rbx
   __int64 v15; // [rsp+40h] [rbp-68h] BYREF
-  char *v16; // [rsp+48h] [rbp-60h]
+  __int64 **v16; // [rsp+48h] [rbp-60h]
   ATL::CAtlException *v17; // [rsp+50h] [rbp-58h] BYREF
   ATL::CAtlException *v18; // [rsp+58h] [rbp-50h] BYREF
   _OWORD v19[4]; // [rsp+60h] [rbp-48h] BYREF
-  CPipeInstance *v20; // [rsp+B0h] [rbp+8h] BYREF
+  __int64 **v20; // [rsp+B0h] [rbp+8h] BYREF
   __int64 v21; // [rsp+B8h] [rbp+10h] BYREF
   __int64 v22; // [rsp+C0h] [rbp+18h] BYREF
   __int64 v23; // [rsp+C8h] [rbp+20h] BYREF
 
-  v20 = (CPipeInstance *)this;
-  v1 = (CPipeInstance *)this;
+  v20 = this;
+  v1 = this;
   v2 = 0;
   v3 = this + 14;
-  v16 = (char *)(this + 14);
+  v16 = this + 14;
   if ( *((_DWORD *)this + 28) == 2 && (unsigned __int64)this[4] > 1 )
   {
     v5 = this[2];
@@ -84,11 +84,11 @@ __int64 __fastcall CPipeInstance::FixupStreamPipe(__int64 **this)
         goto LABEL_20;
       }
       v11 = v23;
-      v2 = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, _QWORD, _QWORD, __int64))(**((_QWORD **)v1 + 30) + 24LL))(
-             *((_QWORD *)v1 + 30),
+      v2 = (*(__int64 (__fastcall **)(__int64 *, __int64, _QWORD, __int64 *, _QWORD, __int64))(*v1[30] + 24))(
+             v1[30],
              *(_QWORD *)(v23 + 32) + 8LL,
              *(unsigned int *)(*(_QWORD *)(v23 + 32) + 4LL),
-             *((_QWORD *)v1 + 24),
+             v1[24],
              *(_QWORD *)(*(_QWORD *)(v23 + 32) + 56LL),
              *(_QWORD *)(v23 + 32) + 40LL);
       if ( v2 < 0 || (v2 = (*(__int64 (__fastcall **)(int *, __int64 *))(*(_QWORD *)v7 + 16LL))(v7, &v22), v2 < 0) )
@@ -154,13 +154,13 @@ LABEL_27:
       }
     }
   }
-  if ( *v3 != 5 || *((_QWORD *)v1 + 4) != 1LL )
+  if ( *(_DWORD *)v3 != 5 || v1[4] != (__int64 *)1 )
   {
     goto LABEL_3;
   }
   v22 = 0LL;
   v20 = 0LL;
-  v12 = *(int **)ATL::CAtlList<CAPONode *,CAPONodeTraits>::GetHead((_QWORD *)v1 + 2);
+  v12 = *(int **)ATL::CAtlList<CAPONode *,CAPONodeTraits>::GetHead(v1 + 2);
   v19[0] = GUID_c18e2f7e_933d_4965_b7d1_1eef228d2af3;
   v2 = CAPOProcessNode::CreateAPOProcessNode(&GUID_e916b6b2_22bd_4afc_b337_d3d9fb27670e, 0LL, v12[6], 1, 0, v19, &v22);
   if ( v2 < 0 )
@@ -174,20 +174,20 @@ LABEL_27:
     goto LABEL_27;
   }
   v11 = v22;
-  v2 = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, _QWORD, _QWORD, __int64))(**((_QWORD **)v1 + 30) + 24LL))(
-         *((_QWORD *)v1 + 30),
+  v2 = (*(__int64 (__fastcall **)(__int64 *, __int64, _QWORD, __int64 *, _QWORD, __int64))(*v1[30] + 24))(
+         v1[30],
          *(_QWORD *)(v22 + 32) + 8LL,
          *(unsigned int *)(*(_QWORD *)(v22 + 32) + 4LL),
-         *((_QWORD *)v1 + 24),
+         v1[24],
          *(_QWORD *)(*(_QWORD *)(v22 + 32) + 56LL),
          *(_QWORD *)(v22 + 32) + 40LL);
-  if ( v2 < 0 || (v2 = (*(__int64 (__fastcall **)(int *, CPipeInstance **))(*(_QWORD *)v12 + 16LL))(v12, &v20), v2 < 0) )
+  if ( v2 < 0 || (v2 = (*(__int64 (__fastcall **)(int *, __int64 ***))(*(_QWORD *)v12 + 16LL))(v12, &v20), v2 < 0) )
   {
     ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v20);
     goto LABEL_18;
   }
   v23 = 0LL;
-  if ( (*(unsigned int (__fastcall **)(__int64, CPipeInstance *, __int64 *, CPipeInstance *))(*(_QWORD *)v11 + 40LL))(
+  if ( (*(unsigned int (__fastcall **)(__int64, __int64 **, __int64 *, __int64 **))(*(_QWORD *)v11 + 40LL))(
          v11,
          v20,
          &v23,
@@ -197,13 +197,13 @@ LABEL_27:
   }
   else
   {
-    (*(void (__fastcall **)(__int64, CPipeInstance *))(*(_QWORD *)v11 + 24LL))(v11, v20);
-    (*(void (__fastcall **)(__int64, CPipeInstance *))(*(_QWORD *)v11 + 32LL))(v11, v20);
+    (*(void (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v11 + 24LL))(v11, v20);
+    (*(void (__fastcall **)(__int64, __int64 **))(*(_QWORD *)v11 + 32LL))(v11, v20);
     v2 = 0;
     try
     {
       v21 = v11;
-      ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::AddTail((__int64)v1 + 16, &v21);
+      ATL::CAtlList<CProcessNode *,ATL::CElementTraits<CProcessNode *>>::AddTail((__int64)(v1 + 2), &v21);
     }
     catch ( ATL::CAtlException *v18 )
     {

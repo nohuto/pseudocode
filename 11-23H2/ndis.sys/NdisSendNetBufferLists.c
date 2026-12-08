@@ -297,7 +297,11 @@ LABEL_6:
     {
       if ( (*(_DWORD *)(v39 + 56) & 1) != 0 )
       {
-        PktMonClientNblLogNdis((__int64)NdisBindingHandle + 984, (__int64)v11, *(__int64 *)&PortNumber, 2LL);
+        PktMonClientNblLogNdis(
+          (_PKTMON_EDGE_CONTEXT *)((char *)NdisBindingHandle + 984),
+          (__int64)v11,
+          *(__int64 *)&PortNumber,
+          2LL);
         v7 = 2;
         v12 = 1LL;
       }

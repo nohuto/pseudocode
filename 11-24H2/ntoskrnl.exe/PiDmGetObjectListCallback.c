@@ -8,14 +8,14 @@
  *     PiDmCmObjectMatchCallback
  */
 
-__int64 __fastcall PiDmGetObjectListCallback(__int64 a1, __int64 a2, _BYTE *a3)
+__int64 __fastcall PiDmGetObjectListCallback(__int64 a1, struct _SECURITY_SUBJECT_CONTEXT *a2, _BYTE *a3)
 {
   unsigned int v4; // esi
-  __int64 (__fastcall *v6)(__int64, __int64, BOOLEAN *); // rax
+  __int64 (__fastcall *ClientToken)(__int64, __int64, BOOLEAN *); // rax
   __int64 v7; // r10
-  unsigned int v8; // eax
+  unsigned int ProcessAuditId; // eax
   unsigned int v9; // r10d
-  char *v10; // r11
+  char *PrimaryToken; // r11
   __int64 v11; // rdx
   const WCHAR *v12; // r8
   _WORD *v13; // rax
@@ -29,10 +29,10 @@ __int64 __fastcall PiDmGetObjectListCallback(__int64 a1, __int64 a2, _BYTE *a3)
 
   v4 = 0;
   *a3 = 0;
-  v6 = *(__int64 (__fastcall **)(__int64, __int64, BOOLEAN *))a2;
+  ClientToken = (__int64 (__fastcall *)(__int64, __int64, BOOLEAN *))a2->ClientToken;
   v21 = 0;
-  if ( !v6
-    || ((v19 = *(_QWORD *)(a2 + 8), v6 != PiDmCmObjectMatchCallback)
+  if ( !ClientToken
+    || ((v19 = *(_QWORD *)&a2->ImpersonationLevel, ClientToken != PiDmCmObjectMatchCallback)
       ? (matched = guard_dispatch_icall_no_overrides(a1))
       : (matched = PiDmCmObjectMatchCallback(a1, v19, &v21)),
         (v4 = matched, matched >= 0) && v21) )
@@ -43,15 +43,15 @@ __int64 __fastcall PiDmGetObjectListCallback(__int64 a1, __int64 a2, _BYTE *a3)
       ++v7;
     }
     while ( *(_WORD *)(*(_QWORD *)(a1 + 16) + 2 * v7) );
-    v8 = *(_DWORD *)(a2 + 24);
+    ProcessAuditId = (unsigned int)a2->ProcessAuditId;
     v9 = v7 + 1;
-    *(_DWORD *)(a2 + 28) += v9;
-    if ( v8 > v9 )
+    HIDWORD(a2->ProcessAuditId) += v9;
+    if ( ProcessAuditId > v9 )
     {
-      v10 = *(char **)(a2 + 16);
-      v11 = v8;
+      PrimaryToken = (char *)a2->PrimaryToken;
+      v11 = ProcessAuditId;
       v12 = *(const WCHAR **)(a1 + 16);
-      if ( !v10 && v8 || v8 > 0x7FFFFFFFuLL )
+      if ( !PrimaryToken && ProcessAuditId || ProcessAuditId > 0x7FFFFFFFuLL )
       {
         goto LABEL_25;
       }
@@ -59,11 +59,11 @@ __int64 __fastcall PiDmGetObjectListCallback(__int64 a1, __int64 a2, _BYTE *a3)
       {
         v12 = &Str;
       }
-      if ( v8 )
+      if ( ProcessAuditId )
       {
-        v13 = *(_WORD **)(a2 + 16);
+        v13 = a2->PrimaryToken;
         v14 = 2147483646 - v11;
-        v15 = (char *)v12 - v10;
+        v15 = (char *)v12 - PrimaryToken;
         do
         {
           if ( !(v14 + v11) )
@@ -88,11 +88,11 @@ __int64 __fastcall PiDmGetObjectListCallback(__int64 a1, __int64 a2, _BYTE *a3)
         if ( !v11 )
         {
 LABEL_25:
-          *(_WORD *)v10 = 0;
+          *(_WORD *)PrimaryToken = 0;
         }
       }
-      *(_QWORD *)(a2 + 16) += 2LL * v9;
-      *(_DWORD *)(a2 + 24) -= v9;
+      a2->PrimaryToken = (char *)a2->PrimaryToken + 2 * v9;
+      LODWORD(a2->ProcessAuditId) -= v9;
     }
   }
   return v4;

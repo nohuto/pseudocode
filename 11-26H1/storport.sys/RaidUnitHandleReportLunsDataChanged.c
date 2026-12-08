@@ -25,7 +25,7 @@ void __fastcall RaidUnitHandleReportLunsDataChanged(__int64 a1, __int64 a2)
   __int64 v17; // [rsp+38h] [rbp-40h]
   __int64 v18; // [rsp+40h] [rbp-38h]
   __int64 v19; // [rsp+48h] [rbp-30h]
-  void *v20; // [rsp+50h] [rbp-28h]
+  void (__fastcall *v20)(__int64, __int64, __int64, void *); // [rsp+50h] [rbp-28h]
   void *v21; // [rsp+58h] [rbp-20h]
 
   if ( *(_QWORD *)(a2 + 216) )
@@ -69,7 +69,7 @@ void __fastcall RaidUnitHandleReportLunsDataChanged(__int64 a1, __int64 a2)
           v10 = *(_BYTE *)(a1 + 106);
           v11 = *(_QWORD *)(a1 + 24);
           v21 = v8;
-          v20 = &RaidUnitHandleReportLunsDataChangedCompletion;
+          v20 = RaidUnitHandleReportLunsDataChangedCompletion;
           LODWORD(v19) = 0;
           LOBYTE(v18) = v10;
           LOBYTE(v17) = *(_BYTE *)(a1 + 105);
@@ -88,7 +88,7 @@ void __fastcall RaidUnitHandleReportLunsDataChanged(__int64 a1, __int64 a2)
             v17,
             v18,
             v19,
-            &RaidUnitHandleReportLunsDataChangedCompletion,
+            RaidUnitHandleReportLunsDataChangedCompletion,
             v8);
         }
         if ( !_InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(a1 + 24) + 4888LL), 1, 0) )
@@ -97,7 +97,7 @@ void __fastcall RaidUnitHandleReportLunsDataChanged(__int64 a1, __int64 a2)
           *(_DWORD *)(*(_QWORD *)(a2 + 216) + 4892LL) = 2;
           *(_QWORD *)(*(_QWORD *)(a2 + 216) + 4904LL) = v8;
           *(_DWORD *)(*(_QWORD *)(a2 + 216) + 4896LL) = 0;
-          *(_QWORD *)(*(_QWORD *)(a2 + 216) + 4912LL) = &RaidUnitHandleReportLunsDataChangedCompletion;
+          *(_QWORD *)(*(_QWORD *)(a2 + 216) + 4912LL) = RaidUnitHandleReportLunsDataChangedCompletion;
           *(_QWORD *)(*(_QWORD *)(a2 + 216) + 4920LL) = 0LL;
           _InterlockedOr(v13, 0);
           *(_BYTE *)(*(_QWORD *)(a2 + 216) + 104LL) |= 0x40u;

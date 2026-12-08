@@ -15,6 +15,6 @@ char PopIsDetailedSleepReliabilityDiagEnabled()
 
   PopAcquireRwLockShared(&PopSleepReliabilityDiagLock);
   v0 = PopSleepReliabilityDetailedDiagEnabled;
-  PopReleaseRwLock(&PopSleepReliabilityDiagLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopSleepReliabilityDiagLock);
   return v0;
 }

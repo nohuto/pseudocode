@@ -38,7 +38,7 @@ __int64 __fastcall PopSetPowerSettingValue(GUID *a1, int a2, int a3, unsigned in
   bool v6; // bp
   __int64 v9; // r14
   void *v10; // r12
-  PVOID *v11; // rbx
+  _QWORD *p_Data1; // rbx
   __int64 v12; // rax
   _DWORD *v13; // rbp
   unsigned int v14; // edi
@@ -50,7 +50,7 @@ __int64 __fastcall PopSetPowerSettingValue(GUID *a1, int a2, int a3, unsigned in
   _DWORD *v21; // rax
   signed __int32 v22; // eax
   PVOID *j; // rax
-  PVOID *v24; // rax
+  GUID *v24; // rax
   PVOID *ListHead; // rax
   __int64 *v26; // r8
   PVOID *v27; // r10
@@ -84,24 +84,24 @@ __int64 __fastcall PopSetPowerSettingValue(GUID *a1, int a2, int a3, unsigned in
   IsSessionSpecific = PopStateIsSessionSpecific(a1);
   ExAcquireFastMutex(&PopSettingLock);
   PowerSettingConfiguration = PopFindPowerSettingConfiguration(a1, a2);
-  v11 = PowerSettingConfiguration;
+  p_Data1 = PowerSettingConfiguration;
   if ( !PowerSettingConfiguration )
   {
-    v24 = (PVOID *)ExAllocatePool2(POOL_FLAG_PAGED, 0x58uLL, 'teSP');
-    PowerSettingConfiguration = v24;
-    v11 = v24;
+    v24 = (GUID *)ExAllocatePool2(POOL_FLAG_PAGED, 0x58uLL, 'teSP');
+    PowerSettingConfiguration = (PVOID *)v24;
+    p_Data1 = &v24->Data1;
     if ( !v24 )
     {
       v14 = -1073741670;
       v15 = 0;
       goto LABEL_7;
     }
-    *((GUID *)v24 + 2) = *a1;
+    v24[2] = *a1;
     ListHead = PopGetListHead(a1);
-    v26 = (__int64 *)(v11 + 2);
+    v26 = p_Data1 + 2;
     v27 = ListHead;
-    v11[3] = v11 + 2;
-    v11[2] = v11 + 2;
+    p_Data1[3] = p_Data1 + 2;
+    p_Data1[2] = p_Data1 + 2;
     if ( !IsSessionSpecific )
     {
       v28 = (__int64 *)PopRegisteredPowerSettingCallbacks;
@@ -128,7 +128,7 @@ __int64 __fastcall PopSetPowerSettingValue(GUID *a1, int a2, int a3, unsigned in
           }
           v28[1] = (__int64)v32;
           *v32 = v28;
-          v33 = (__int64 *)v11[3];
+          v33 = (__int64 *)p_Data1[3];
           if ( (__int64 *)*v33 != v26 )
           {
             goto LABEL_62;
@@ -136,22 +136,22 @@ __int64 __fastcall PopSetPowerSettingValue(GUID *a1, int a2, int a3, unsigned in
           *v31 = v26;
           v31[1] = v33;
           *v33 = (__int64)v31;
-          v11[3] = v31;
+          p_Data1[3] = v31;
         }
       }
       a2 = -1;
     }
-    *((_DWORD *)v11 + 12) = a2;
+    *((_DWORD *)p_Data1 + 12) = a2;
     v34 = (PVOID **)v27[1];
     if ( *v34 != v27 )
     {
 LABEL_62:
       __fastfail(3u);
     }
-    *v11 = v27;
-    v11[1] = v34;
-    *v34 = v11;
-    v27[1] = v11;
+    *p_Data1 = v27;
+    p_Data1[1] = v34;
+    *v34 = (PVOID *)p_Data1;
+    v27[1] = p_Data1;
     v36 = 1;
     if ( PopPopPowerSettingSetChangeNotification.Data[0] || PopPopPowerSettingSetChangeNotification.Data[1] )
     {
@@ -159,11 +159,11 @@ LABEL_62:
     }
   }
   v12 = a3;
-  v13 = v11[a3 + 8];
+  v13 = (_DWORD *)p_Data1[a3 + 8];
   if ( !v13 || v13[1] != (_DWORD)v5 )
   {
 LABEL_19:
-    v17 = (__int64 *)(v11 + 8);
+    v17 = p_Data1 + 8;
     v18 = 0;
     for ( i = 0LL; i < 3; ++i )
     {
@@ -256,7 +256,7 @@ LABEL_7:
   KeReleaseGuardedMutex(&PopSettingLock);
   if ( v36 )
   {
-    PoRegisterPowerSettingCallback(0LL, a1, PopTracePowerSettingChange, 0LL, 0LL);
+    PoRegisterPowerSettingCallback(0LL, a1, (PPOWER_SETTING_CALLBACK)PopTracePowerSettingChange, 0LL, 0LL);
   }
   ExFreePoolWithTag(v10, 'teSP');
   if ( (unsigned int)PopOsInitPhase >= 3 )

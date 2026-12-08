@@ -46,7 +46,7 @@ signed __int32 __fastcall HalpIommuInvokeInterfaceStateChangeCallbacks(__int64 a
           (volatile signed __int64 *)&IommuInterfaceStateChangeCallbackPushLock,
           0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&IommuInterfaceStateChangeCallbackPushLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&IommuInterfaceStateChangeCallbackPushLock);
   }
   return KeAbPostRelease((ULONG_PTR)&IommuInterfaceStateChangeCallbackPushLock);
 }

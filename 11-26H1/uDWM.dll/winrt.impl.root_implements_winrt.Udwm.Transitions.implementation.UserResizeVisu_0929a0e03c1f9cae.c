@@ -19,13 +19,13 @@ _QWORD *__fastcall winrt::impl::root_implements<winrt::Udwm::Transitions::implem
         _QWORD *a2)
 {
   __int64 weak_ref; // rax
-  __int64 v4; // rbx
+  IUnknownVtbl *lpVtbl; // rbx
   signed int v5; // eax
   void **pExceptionObject; // [rsp+28h] [rbp-18h] BYREF
   const char *v8; // [rsp+30h] [rbp-10h]
   __int64 v9; // [rsp+38h] [rbp-8h]
   signed int v10; // [rsp+70h] [rbp+30h] BYREF
-  __int64 v11; // [rsp+78h] [rbp+38h] BYREF
+  struct IUnknown v11; // [rsp+78h] [rbp+38h] BYREF
 
   weak_ref = winrt::impl::root_implements<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition,winrt::Udwm::Transitions::Private::WindowJointResizeTransition,IBitmapManager>::make_weak_ref(a1);
   if ( !weak_ref )
@@ -34,16 +34,16 @@ _QWORD *__fastcall winrt::impl::root_implements<winrt::Udwm::Transitions::implem
     pExceptionObject = &stdext::bad_alloc::`vftable';
     throw (stdext::bad_alloc *)&pExceptionObject;
   }
-  v11 = 0LL;
-  winrt::attach_abi<winrt::impl::IWeakReferenceSource>(&v11, weak_ref);
+  v11.lpVtbl = 0LL;
+  winrt::attach_abi<winrt::impl::IWeakReferenceSource>((__int64 *)&v11, weak_ref);
   *a2 = 0LL;
   LODWORD(pExceptionObject) = 7752;
   v8 = "OneCoreUap\\Internal\\BuildMetadata\\internal\\cppwinrt\\winrt\\base.h";
   v9 = 0LL;
-  v4 = v11;
-  v5 = (*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v11 + 24LL))(v11, a2);
+  lpVtbl = v11.lpVtbl;
+  v5 = (*((__int64 (__fastcall **)(IUnknownVtbl *, _QWORD *))v11.lpVtbl->QueryInterface + 3))(v11.lpVtbl, a2);
   winrt::check_hresult(&v10, v5, (unsigned int *)&pExceptionObject);
-  if ( v4 )
+  if ( lpVtbl )
   {
     winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref(&v11);
   }

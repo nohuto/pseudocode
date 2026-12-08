@@ -101,7 +101,7 @@ __int64 __fastcall CcNotifyOfMappedWrite(__int64 a1, signed __int64 a2, unsigned
   if ( !v5 || (v6 = (_DWORD *)(v5 + 152), (*(_DWORD *)(v5 + 152) & 0x100) != 0) )
   {
     v14 = 1;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -147,7 +147,7 @@ __int64 __fastcall CcNotifyOfMappedWrite(__int64 a1, signed __int64 a2, unsigned
   v12 = (_DWORD *)(v5 + 544);
   ++*(_DWORD *)(v5 + 544);
   v62 = (_DWORD *)(v5 + 4);
-  KxReleaseQueuedSpinLock((signed __int64)&v61);
+  KxReleaseQueuedSpinLock(&v61);
   v13 = v61.OldIrql;
   v14 = 2;
   v72 = v61.OldIrql;
@@ -169,7 +169,7 @@ __int64 __fastcall CcNotifyOfMappedWrite(__int64 a1, signed __int64 a2, unsigned
     }
   }
   __writecr8(v13);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v15 = LockHandle.OldIrql;
   v73 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
@@ -222,7 +222,7 @@ LABEL_30:
     *(_DWORD *)(v60 + 1072) += *(_DWORD *)(v5 + 200);
     *v6 |= 0x20u;
     ++*(_DWORD *)(v5 + 112);
-    KxReleaseQueuedSpinLock((signed __int64)&v61);
+    KxReleaseQueuedSpinLock(&v61);
     v20 = v61.OldIrql;
     v74 = v61.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
@@ -285,7 +285,7 @@ LABEL_17:
     ++*v16;
     ++*v12;
     ++*(_DWORD *)(v5 + 524);
-    KxReleaseQueuedSpinLock((signed __int64)&v61);
+    KxReleaseQueuedSpinLock(&v61);
     v26 = v61.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -327,7 +327,7 @@ LABEL_17:
       KeBugCheckEx(0x34u, 0x146AuLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
     }
     *v6 &= ~0x400000u;
-    KxReleaseQueuedSpinLock((signed __int64)&v61);
+    KxReleaseQueuedSpinLock(&v61);
     v17 = v61.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -364,7 +364,7 @@ LABEL_17:
   }
   if ( v60 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&v61);
+    KxReleaseQueuedSpinLock(&v61);
     v17 = v61.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {

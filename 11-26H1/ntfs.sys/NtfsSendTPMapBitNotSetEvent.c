@@ -39,19 +39,19 @@ __int64 NtfsSendTPMapBitNotSetEvent(__int64 a1, __int64 a2, ...)
   va_list v29; // [rsp+C0h] [rbp-48h]
   __int64 v30; // [rsp+C8h] [rbp-40h]
   __int64 v31; // [rsp+120h] [rbp+18h] BYREF
-  va_list va; // [rsp+120h] [rbp+18h]
-  __int64 v33; // [rsp+128h] [rbp+20h] BYREF
-  va_list va1; // [rsp+128h] [rbp+20h]
-  __int64 v35; // [rsp+130h] [rbp+28h]
+  __int64 v32; // [rsp+128h] [rbp+20h] BYREF
+  __int64 v33; // [rsp+130h] [rbp+28h]
   va_list va2; // [rsp+138h] [rbp+30h] BYREF
+  va_list va; // [rsp+120h] [rbp+18h]
+  va_list va1; // [rsp+128h] [rbp+20h]
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
   v31 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
+  v32 = va_arg(va2, _QWORD);
   v33 = va_arg(va2, _QWORD);
-  v35 = va_arg(va2, _QWORD);
   v17 = a1;
   v16 = a2;
   v4 = 0;
@@ -71,7 +71,7 @@ __int64 NtfsSendTPMapBitNotSetEvent(__int64 a1, __int64 a2, ...)
     }
     if ( (*(_DWORD *)(a2 + 4) & 0x8000823) == 1 )
     {
-      if ( (_BYTE)v35 )
+      if ( (_BYTE)v33 )
       {
         v7 = (EVENT_DESCRIPTOR)NTFS_TPMAP_BIT_NOT_SET_REPAIRED;
       }
@@ -80,7 +80,7 @@ __int64 NtfsSendTPMapBitNotSetEvent(__int64 a1, __int64 a2, ...)
         v7 = (EVENT_DESCRIPTOR)NTFS_TPMAP_BIT_NOT_SET;
       }
       EventDescriptor = v7;
-      NtfsRepairGetVolumeId(a1, a2, 0, (__int64)&DestinationString, &v11);
+      NtfsRepairGetVolumeId(a1, a2, 0, &DestinationString, &v11);
       Length = DestinationString.Length;
       if ( !DestinationString.Length )
       {

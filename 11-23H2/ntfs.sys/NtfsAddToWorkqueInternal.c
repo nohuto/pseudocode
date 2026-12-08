@@ -134,7 +134,7 @@ LABEL_14:
     }
     goto LABEL_38;
   }
-  if ( NtfsSetCancelRoutine((__int64)a2, (__int64)NtfsCancelOverflowRequest, a1, 1) )
+  if ( NtfsSetCancelRoutine(a2, (__int64)NtfsCancelOverflowRequest, a1, 1) )
   {
     v19 = (__int64 *)(a1 + 144);
     *(_OWORD *)(a1 + 144) = 0LL;

@@ -17,11 +17,5 @@ PIRP __stdcall IoBuildAsynchronousFsdRequest(
         PLARGE_INTEGER StartingOffset,
         PIO_STATUS_BLOCK IoStatusBlock)
 {
-  return IopBuildAsynchronousFsdRequest(
-           MajorFunction,
-           (__int64)DeviceObject,
-           Buffer,
-           Length,
-           StartingOffset,
-           IoStatusBlock);
+  return IopBuildAsynchronousFsdRequest(MajorFunction, DeviceObject, Buffer, Length, StartingOffset, IoStatusBlock);
 }

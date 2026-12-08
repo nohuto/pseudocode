@@ -9,24 +9,24 @@
 
 __int64 __fastcall CPropertyStoreHelperBase<IPropertyStore>::GetAsUInt32WithDefault<_tagpropertykey>(
         __int64 *a1,
-        __int128 *a2,
+        PROPERTYKEY *a2,
         ULONG a3,
         ULONG *a4)
 {
-  int v5; // eax
+  DWORD pid; // eax
   __int64 v7; // rcx
   HRESULT v8; // ebx
-  __int128 v10; // [rsp+20h] [rbp-48h] BYREF
-  int v11; // [rsp+30h] [rbp-38h]
+  GUID fmtid; // [rsp+20h] [rbp-48h] BYREF
+  DWORD v11; // [rsp+30h] [rbp-38h]
   PROPVARIANT pvar; // [rsp+40h] [rbp-28h] BYREF
 
-  v10 = *a2;
+  fmtid = a2->fmtid;
   pvar.vt = 0;
-  v5 = *((_DWORD *)a2 + 4);
+  pid = a2->pid;
   *a4 = 0;
   v7 = *a1;
-  v11 = v5;
-  v8 = (*(__int64 (__fastcall **)(__int64, __int128 *, PROPVARIANT *))(*(_QWORD *)v7 + 40LL))(v7, &v10, &pvar);
+  v11 = pid;
+  v8 = (*(__int64 (__fastcall **)(__int64, GUID *, PROPVARIANT *))(*(_QWORD *)v7 + 40LL))(v7, &fmtid, &pvar);
   if ( v8 >= 0 )
   {
     if ( pvar.vt )

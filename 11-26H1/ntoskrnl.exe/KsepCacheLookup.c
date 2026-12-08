@@ -10,42 +10,45 @@
  *     _guard_dispatch_icall_no_overrides
  */
 
-_QWORD *__fastcall KsepCacheLookup(__int64 a1, __int64 a2)
+_QWORD *__fastcall KsepCacheLookup(struct _KTHREAD *a1, __int64 a2)
 {
   unsigned int v4; // ebp
-  _QWORD *i; // rdi
+  struct _LIST_ENTRY *i; // rdi
   _QWORD *result; // rax
-  _QWORD *v7; // rcx
-  __int64 v8; // rdx
-  _QWORD *v9; // r8
-  _QWORD *v10; // rdx
+  struct _KTHREAD *v7; // rcx
+  struct _LIST_ENTRY *Flink; // rdx
+  struct _LIST_ENTRY *Blink; // r8
+  struct _KTHREAD **InitialStack; // rdx
 
   v4 = guard_dispatch_icall_no_overrides(a2);
-  for ( i = *(_QWORD **)(*(_QWORD *)(a1 + 16) + 16LL * (v4 % *(_DWORD *)(a1 + 12))); ; i = (_QWORD *)*i )
+  for ( i = a1->Header.WaitListHead.Blink[v4 % HIDWORD(a1->Header.WaitListHead.Flink)].Flink; ; i = i->Flink )
   {
-    if ( i == (_QWORD *)(*(_QWORD *)(a1 + 16) + 16LL * (v4 % *(_DWORD *)(a1 + 12))) )
+    if ( i == &a1->Header.WaitListHead.Blink[v4 % HIDWORD(a1->Header.WaitListHead.Flink)] )
     {
-      ++*(_DWORD *)(a1 + 52);
+      ++HIDWORD(a1->StackLimit);
       return 0LL;
     }
-    if ( v4 == *((_DWORD *)i - 2) && (unsigned int)guard_dispatch_icall_no_overrides(a2, i - 1) )
+    if ( v4 == LODWORD(i[-1].Blink) && (unsigned int)guard_dispatch_icall_no_overrides(a2, &i[-1].Blink) )
     {
       break;
     }
   }
-  v7 = i + 2;
-  v8 = i[2];
-  if ( *(_QWORD **)(v8 + 8) != i + 2
-    || (v9 = (_QWORD *)i[3], (_QWORD *)*v9 != v7)
-    || (*v9 = v8, *(_QWORD *)(v8 + 8) = v9, v10 = *(_QWORD **)(a1 + 40), *v10 != a1 + 32) )
+  v7 = (struct _KTHREAD *)&i[1];
+  Flink = i[1].Flink;
+  if ( Flink->Blink != &i[1]
+    || (Blink = i[1].Blink, (struct _KTHREAD *)Blink->Flink != v7)
+    || (Blink->Flink = Flink,
+        Flink->Blink = Blink,
+        InitialStack = (struct _KTHREAD **)a1->InitialStack,
+        *InitialStack != (struct _KTHREAD *)&a1->QuantumTarget) )
   {
     __fastfail(3u);
   }
-  *v7 = a1 + 32;
-  result = i - 1;
-  i[3] = v10;
-  *v10 = v7;
-  *(_QWORD *)(a1 + 40) = v7;
-  ++*(_DWORD *)(a1 + 48);
+  *(_QWORD *)&v7->Header.Lock = &a1->QuantumTarget;
+  result = &i[-1].Blink;
+  i[1].Blink = (struct _LIST_ENTRY *)InitialStack;
+  *InitialStack = v7;
+  a1->InitialStack = v7;
+  ++LODWORD(a1->StackLimit);
   return result;
 }

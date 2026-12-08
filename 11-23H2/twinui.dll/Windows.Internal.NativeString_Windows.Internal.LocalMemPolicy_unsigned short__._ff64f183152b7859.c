@@ -20,8 +20,8 @@ __int64 Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsign
   unsigned __int16 *v9; // rdi
   unsigned __int64 v10; // rax
   __int64 Value; // [rsp+58h] [rbp+20h] BYREF
-  va_list Valuea; // [rsp+58h] [rbp+20h]
   va_list va1; // [rsp+60h] [rbp+28h] BYREF
+  va_list Valuea; // [rsp+58h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(Valuea, a3);
@@ -62,7 +62,7 @@ LABEL_10:
   if ( v7 < 0 )
   {
 LABEL_7:
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(a1);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)a1);
     return (unsigned int)v7;
   }
   *(_QWORD *)(a1 + 8) = -1LL;

@@ -11,7 +11,7 @@
 __int64 __fastcall SmProcessRegistrationRequest(unsigned __int64 a1, int a2, _DWORD *a3, char a4)
 {
   __int64 result; // rax
-  __int64 v7; // rcx
+  unsigned __int64 v7; // rcx
   __int64 ProcessPartition; // rax
   KPROCESSOR_MODE v9; // r9
   __int128 v10; // [rsp+20h] [rbp-18h] BYREF

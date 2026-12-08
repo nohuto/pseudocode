@@ -83,7 +83,7 @@ __int64 __fastcall AutoPlayTile::CreateAndInitInProgress(
       goto LABEL_24;
     }
     inited = CDUIResourceManager::CreateElement(
-               (CDUIResourceManager *)&g_AutoPlayDUILifetimeManager,
+               (CDUIResourceManager *)g_AutoPlayDUILifetimeManager,
                L"AutoPlayTile",
                (struct DirectUI::Element *)v16,
                a3,

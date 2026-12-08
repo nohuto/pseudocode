@@ -58,7 +58,7 @@ __int64 __fastcall NtfsUpdateStandardInformation(__int64 a1, __int64 a2, __int64
   _DWORD *v12; // rax
   int v13; // r8d
   SIZE_T Length; // [rsp+20h] [rbp-118h]
-  __int64 v15[12]; // [rsp+50h] [rbp-E8h] BYREF
+  PVOID v15[12]; // [rsp+50h] [rbp-E8h] BYREF
   int v16[20]; // [rsp+B0h] [rbp-88h] BYREF
 
   memset(v15, 0, 0x58uLL);
@@ -66,7 +66,7 @@ __int64 __fastcall NtfsUpdateStandardInformation(__int64 a1, __int64 a2, __int64
   result = *(_QWORD *)(a2 + 96);
   if ( (*(_DWORD *)(result + 4) & 0x2000000) == 0 )
   {
-    if ( !(unsigned __int8)NtfsLookupInFileRecord(a1, a2, 0LL, 0LL, 0, 0LL, 0, (__int64)v15) )
+    if ( !NtfsLookupInFileRecord(a1, (CLFS_LSN *)a2, (_DWORD *)(a2 + 8), 16LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v15) )
     {
       NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0x2D00030AF8LL, v7, (_DWORD *)(a2 + 8), a2, 0);
       NtfsAttachRepairInfoPriv(a1, 256, 0LL, 0x2D00030AF8LL);
@@ -76,14 +76,14 @@ __int64 __fastcall NtfsUpdateStandardInformation(__int64 a1, __int64 a2, __int64
       }
       NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 199416LL);
     }
-    v8 = *(_DWORD *)(v15[0] + 16);
+    v8 = *((_DWORD *)v15[0] + 4);
     v9 = v8 <= 0x48;
     if ( v8 != 72 )
     {
       if ( v8 != 48 )
       {
         NtfsAttachCorruption_BadOrOrphanFRS(a1, 2, 0xF800030B08LL, v7, (_DWORD *)(a2 + 8), a2, 0);
-        NtfsAttachRepairInfoPriv(a1, 256, v15[0], 0xF800030B08LL);
+        NtfsAttachRepairInfoPriv(a1, 256, (__int64)v15[0], 0xF800030B08LL);
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x30B08u);
@@ -96,7 +96,7 @@ __int64 __fastcall NtfsUpdateStandardInformation(__int64 a1, __int64 a2, __int64
     {
       v8 = 72;
     }
-    memmove(v16, (const void *)(v15[0] + *(unsigned __int16 *)(v15[0] + 20)), v8);
+    memmove(v16, (char *)v15[0] + *((unsigned __int16 *)v15[0] + 10), v8);
     if ( v8 < 0x48 )
     {
       memset((char *)v16 + v8, 0, 72LL - v8);
@@ -132,20 +132,20 @@ __int64 __fastcall NtfsUpdateStandardInformation(__int64 a1, __int64 a2, __int64
       *(_QWORD *)&v16[16] = *(_QWORD *)(a2 + 288);
     }
     LODWORD(Length) = v8;
-    NtfsChangeAttributeValue(a1, a2, 0, (int)v16, Length, 0, 0, 0, 0, v15);
+    NtfsChangeAttributeValue((_DWORD *)a1, (LARGE_INTEGER *)a2, 0, v16, Length, 0, 0, 0, 0, v15);
     if ( v15[2] )
     {
-      CcUnpinData((PVOID)v15[2]);
+      CcUnpinData(v15[2]);
       v15[2] = 0LL;
     }
     if ( v15[5] )
     {
-      CcUnpinData((PVOID)v15[5]);
+      CcUnpinData(v15[5]);
       v15[5] = 0LL;
     }
     if ( v15[9] )
     {
-      CcUnpinData((PVOID)v15[9]);
+      CcUnpinData(v15[9]);
       v15[9] = 0LL;
     }
     v12 = NtfsAddStructToRollbackList(a1, 1827, a2, 1);

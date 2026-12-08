@@ -27,7 +27,7 @@ __int64 PopDetermineBucketFrequencies()
   _DWORD *v14; // r10
   __int64 v15; // rax
   unsigned int v16; // r8d
-  BOOL v17; // ecx
+  _BOOL8 v17; // rcx
   int v18; // ebx
   unsigned int v19; // r8d
   int *v20; // rdi
@@ -145,7 +145,7 @@ LABEL_55:
         if ( v16 >= 0x2710 )
         {
           v16 = 10000;
-          v17 = 1;
+          LODWORD(v17) = 1;
           if ( v40[v13 + 2] < 0x2710u )
           {
             v16 = v40[v13 + 2];

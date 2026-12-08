@@ -17,9 +17,9 @@ __int64 __fastcall Platform::Collections::Details::Unwrap<WindowsInternal::Compo
         __int64 a1)
 {
   __int64 v1; // rbx
-  __int64 v3; // [rsp+38h] [rbp+10h]
+  struct IUnknown *v3; // [rsp+38h] [rbp+10h]
 
-  v3 = Platform::Agile<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,1>::Get(a1);
+  v3 = (struct IUnknown *)Platform::Agile<WindowsInternal::ComposableShell::Experiences::Switcher::ISwitchItemContextMenuMetadata __gc *,1>::Get(a1);
   v1 = __abi_winrt_ptr_ctor(v3);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v3);
   return v1;

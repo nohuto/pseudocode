@@ -49,7 +49,7 @@ __int64 __fastcall NtfsOpenExistingPrefixFcb(
 {
   __int64 v7; // rsi
   _WORD *v10; // rcx
-  __int64 v11; // rbx
+  LONGLONG v11; // rbx
   __int64 v12; // r13
   __int64 v13; // rdx
   __int64 result; // rax
@@ -216,7 +216,7 @@ LABEL_40:
   v21 = *(_QWORD *)(v11 + 96);
   if ( (*(_DWORD *)(v21 + 4) & 0x20100) != 0 && *(_DWORD *)(v21 + 8) != 3 )
   {
-    v22 = NtfsEffectiveMode((__int64)a2);
+    v22 = NtfsEffectiveMode(a2);
     if ( !NtfsCheckValidSystemFileAccess(*(_QWORD *)(v11 + 96), *(_QWORD *)(v11 + 176), v22, &v54) )
     {
       if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
@@ -269,7 +269,7 @@ LABEL_40:
       *(_QWORD *)(v11 + 120) = v7;
     }
   }
-  v29 = NtfsHandlePagingFile(a1, (__int64)a2, *(_QWORD *)(v11 + 96));
+  v29 = NtfsHandlePagingFile(a1, a2, *(_QWORD *)(v11 + 96));
   v55 = v29;
   if ( v29 >= 0 )
   {
@@ -409,7 +409,7 @@ LABEL_59:
               v53 = 1;
               v43 = *(_QWORD *)(v12 + 184);
             }
-            NtfsEncryptionCreateCallback(a1, (__int64)v40, *(_QWORD *)(v11 + 104), *(_QWORD *)(v11 + 112), v43, v11, 0);
+            NtfsEncryptionCreateCallback(a1, v40, *(_QWORD *)(v11 + 104), *(_QWORD *)(v11 + 112), v43, v11, 0);
             if ( v41 )
             {
               NtfsReleaseFcbEx(a1, *(_QWORD *)(v12 + 184), 0);

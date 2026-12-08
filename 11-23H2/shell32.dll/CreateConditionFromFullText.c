@@ -16,7 +16,7 @@ __int64 __fastcall CreateConditionFromFullText(const struct _GUID *a1, __int64 a
 
   *a3 = 0LL;
   v4 = SHCreateFilterFromFullText(
-         (__int64)&PKEY_FullText,
+         &PKEY_FullText,
          a1,
          (const unsigned __int16 *)a1,
          &GUID_fca2857d_1760_4ad3_8c63_c9b602fcbaea,

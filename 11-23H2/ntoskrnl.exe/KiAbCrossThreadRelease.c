@@ -19,7 +19,7 @@ unsigned __int8 __fastcall KiAbCrossThreadRelease(__int64 a1, __int64 a2, ULONG_
   *(_BYTE *)(a2 + 18) = 0;
   if ( v6 )
   {
-    KiAbThreadRemoveBoostsSlow(a3, a1, v6);
+    KiAbThreadRemoveBoostsSlow((struct _KTHREAD *)a3, a1, v6);
   }
   *(_QWORD *)a2 = 0LL;
   result = 1 << *(_BYTE *)(a2 + 16);

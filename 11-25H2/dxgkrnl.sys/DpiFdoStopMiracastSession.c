@@ -14,54 +14,54 @@
  *     DpiMiracastStopMiracastSessionSync
  */
 
-void __fastcall DpiFdoStopMiracastSession(__int64 a1, char a2, LARGE_INTEGER *a3, unsigned int a4)
+void __fastcall DpiFdoStopMiracastSession(PDEVICE_OBJECT a1, char a2, LARGE_INTEGER *a3, unsigned int a4)
 {
-  __int64 v4; // rbx
+  PVOID DeviceExtension; // rbx
   int *v5; // rdi
   __int64 v9; // rcx
   __int64 v10; // rbx
 
-  v4 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = a1->DeviceExtension;
   v5 = 0LL;
-  if ( v4 && *(_DWORD *)(v4 + 16) == 1953656900 )
+  if ( DeviceExtension && *((_DWORD *)DeviceExtension + 4) == 1953656900 )
   {
-    if ( *(_DWORD *)(v4 + 20) == 3 )
+    if ( *((_DWORD *)DeviceExtension + 5) == 3 )
     {
-      v10 = *(_QWORD *)(v4 + 2832);
+      v10 = *((_QWORD *)DeviceExtension + 354);
       if ( !v10 )
       {
         return;
       }
-      v4 = *(_QWORD *)(v10 + 64);
+      DeviceExtension = *(PVOID *)(v10 + 64);
     }
-    else if ( *(_DWORD *)(v4 + 20) != 2 )
+    else if ( *((_DWORD *)DeviceExtension + 5) != 2 )
     {
       return;
     }
     AcquireMiniportListMutex();
     KeEnterCriticalRegion();
-    if ( *(_BYTE *)(v4 + 484) )
+    if ( *((_BYTE *)DeviceExtension + 484) )
     {
-      DpiCheckForOutstandingD3Requests(v4);
+      DpiCheckForOutstandingD3Requests((__int64)DeviceExtension);
     }
-    ExAcquireResourceSharedLite(*(PERESOURCE *)(v4 + 168), 1u);
-    v9 = *(_QWORD *)(v4 + 3368);
-    if ( v9 && *(_DWORD *)(v4 + 4120) != 1 && *(_DWORD *)(v4 + 284) == 1 )
+    ExAcquireResourceSharedLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
+    v9 = *((_QWORD *)DeviceExtension + 421);
+    if ( v9 && *((_DWORD *)DeviceExtension + 1030) != 1 && *((_DWORD *)DeviceExtension + 71) == 1 )
     {
-      DpiMiracastAddRefMiracastDeviceContext(v9, (unsigned int)&DpiFdoStopMiracastSession);
-      v5 = *(int **)(v4 + 3368);
+      DpiMiracastAddRefMiracastDeviceContext(v9, (unsigned int)DpiFdoStopMiracastSession);
+      v5 = (int *)*((_QWORD *)DeviceExtension + 421);
     }
-    if ( *(_BYTE *)(v4 + 484) )
+    if ( *((_BYTE *)DeviceExtension + 484) )
     {
-      DpiEnableD3Requests(*(_QWORD *)(v4 + 24));
+      DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
     }
-    ExReleaseResourceLite(*(PERESOURCE *)(v4 + 168));
+    ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
     KeLeaveCriticalRegion();
     ReleaseMiniportListMutex();
     if ( v5 )
     {
       DpiMiracastStopMiracastSessionSync(v5, a2, a3, 0LL, a4, 0);
-      DpiMiracastReleaseMiracastDeviceContext(v5, (unsigned int)&DpiFdoStopMiracastSession);
+      DpiMiracastReleaseMiracastDeviceContext(v5, (unsigned int)DpiFdoStopMiracastSession);
     }
   }
 }

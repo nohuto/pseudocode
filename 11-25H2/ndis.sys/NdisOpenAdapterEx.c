@@ -191,7 +191,7 @@ LABEL_24:
     OpenBlock->MiniportHandle = v14;
     OpenBlock->ProtocolHandle = (_NDIS_PROTOCOL_BLOCK *)NdisProtocolHandle;
     OpenBlock->ProtocolBindingContext = v48;
-    v21 = ndisRegisterCommonOpenTriageData((__int64)OpenBlock, v20, v10);
+    v21 = ndisRegisterCommonOpenTriageData(OpenBlock, v20, v10);
     v41 = v21;
     v13 = v21;
     if ( v21 )

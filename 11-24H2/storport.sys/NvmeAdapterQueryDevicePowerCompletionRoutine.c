@@ -50,7 +50,7 @@ void __fastcall NvmeAdapterQueryDevicePowerCompletionRoutine(
   unsigned int v36; // [rsp+70h] [rbp-58h]
   GUID Guid; // [rsp+78h] [rbp-50h] BYREF
 
-  NvmeAdapter = (PEX_RUNDOWN_REF_CACHE_AWARE *)GetNvmeAdapter(DeviceObject);
+  NvmeAdapter = (PEX_RUNDOWN_REF_CACHE_AWARE *)GetNvmeAdapter((_DEVICE_OBJECT *)DeviceObject);
   v8 = 0;
   v9 = StorEtwLoggingEnabled == 0;
   v10 = NvmeAdapter;

@@ -25,8 +25,7 @@ _QWORD *__fastcall IoGetAttachedDeviceReferenceWithTag(_QWORD *Object, ULONG Tag
   void *ArbitraryUserPointer; // rax
   __int64 v6; // rcx
   volatile __int64 *v7; // r8
-  _QWORD *v8; // rdx
-  __int64 v9; // rdx
+  struct _KLOCK_ENTRY *v8; // rdx
 
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
@@ -40,9 +39,9 @@ _QWORD *__fastcall IoGetAttachedDeviceReferenceWithTag(_QWORD *Object, ULONG Tag
   ArbitraryUserPointer = KeGetPcr()->NtTib.ArbitraryUserPointer;
   v6 = (__int64)ArbitraryUserPointer + 160;
   v7 = (volatile __int64 *)*((_QWORD *)ArbitraryUserPointer + 21);
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
-    v8 = (_QWORD *)_InterlockedExchange64(v7, v6);
+    v8 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v7, v6);
     if ( v8 )
     {
       KxWaitForLockOwnerShip(v6, v8);
@@ -60,8 +59,7 @@ _QWORD *__fastcall IoGetAttachedDeviceReferenceWithTag(_QWORD *Object, ULONG Tag
   KeReleaseInStackQueuedSpinLockFromDpcLevel((PKLOCK_QUEUE_HANDLE)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160));
   if ( KiIrqlFlags )
   {
-    LOBYTE(v9) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v9);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
   return Object;

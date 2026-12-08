@@ -12,7 +12,7 @@ __int64 __fastcall CConflictDialogData::UpdateConflictItemState(__int64 a1, __in
 {
   int v5; // esi
   unsigned int v6; // ebx
-  _UNKNOWN **v8; // r10
+  WPP_TRACE_CONTROL_BLOCK *v8; // r10
   unsigned int v9; // edi
   bool v10; // zf
   const char *v11; // rdx
@@ -25,9 +25,9 @@ __int64 __fastcall CConflictDialogData::UpdateConflictItemState(__int64 a1, __in
   v17 = HIDWORD(a2);
   v5 = a3;
   v6 = a2;
-  v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+  v8 = WPP_GLOBAL_Control;
   v9 = 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v10 = HIDWORD(a2) == 0;
     v11 = "true";
@@ -35,8 +35,8 @@ __int64 __fastcall CConflictDialogData::UpdateConflictItemState(__int64 a1, __in
     {
       v11 = "false";
     }
-    WPP_SF_DsDD(*((_QWORD *)WPP_GLOBAL_Control + 2), (__int64)v11, a3, v6, v11, a3, a4);
-    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_DsDD(WPP_GLOBAL_Control->Logger, (__int64)v11, a3, v6, v11, a3, a4);
+    v8 = WPP_GLOBAL_Control;
   }
   if ( *(_BYTE *)(a1 + 44) )
   {
@@ -55,10 +55,10 @@ __int64 __fastcall CConflictDialogData::UpdateConflictItemState(__int64 a1, __in
   {
     v9 = -2147483634;
   }
-  if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 8) != 0 )
+  if ( v8 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v8->Flags[0] & 8) != 0 )
   {
     LODWORD(v16) = v5;
-    WPP_SF_Dd((__int64)v8[2], 0x65u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v6, v16);
+    WPP_SF_Dd(v8->Logger, 0x65u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, v6, v16);
   }
   return v9;
 }

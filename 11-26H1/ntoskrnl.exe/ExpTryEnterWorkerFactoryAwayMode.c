@@ -69,9 +69,9 @@ char __fastcall ExpTryEnterWorkerFactoryAwayMode(_DWORD *Object)
   {
     KiWaitSatisfyOther(v6);
     *((_BYTE *)Object + 633) = 5;
-    KiInsertQueueInternal((__int64)&ExpWorkerFactoryManagerQueue, (_QWORD *)Object + 77);
+    KiInsertQueueInternal((__int64)&ExpWorkerFactoryManagerQueue, (LIST_ENTRY *)(Object + 154));
     _InterlockedAnd((volatile signed __int32 *)v6, 0xFFFFFF7F);
-    KiExitDispatcher((__int64)KeGetCurrentPrcb(), 0LL, 1, 0, CurrentIrql);
+    KiExitDispatcher(KeGetCurrentPrcb(), 0LL, 1, 0, CurrentIrql);
     return 0;
   }
   else

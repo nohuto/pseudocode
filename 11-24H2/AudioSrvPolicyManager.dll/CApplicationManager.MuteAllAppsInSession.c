@@ -10,17 +10,17 @@
 
 void __fastcall CApplicationManager::MuteAllAppsInSession(CApplicationManager *this, int a2)
 {
-  void *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   struct CApplication **Next; // rax
   struct CApplication *v6; // rdx
   _QWORD *v7; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x25u, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x25u, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, a2);
   }
   v7 = (_QWORD *)*((_QWORD *)this + 9);
   while ( v7 )

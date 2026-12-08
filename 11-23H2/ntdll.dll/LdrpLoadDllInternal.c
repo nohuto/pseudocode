@@ -92,7 +92,7 @@ struct _TEB *__fastcall LdrpLoadDllInternal(
 LABEL_51:
     if ( a1->Buffer )
     {
-      LdrpFreeUnicodeString((__int64)a1);
+      LdrpFreeUnicodeString(a1);
     }
     v15 = a8;
     *a8 = LoadedDllByHandle;
@@ -104,7 +104,7 @@ LABEL_51:
     goto LABEL_51;
   }
   v13 = a5;
-  LoadedDllByHandle = LdrpQueryCurrentPatch(a5[72], a5[32], (__int64)a1);
+  LoadedDllByHandle = LdrpQueryCurrentPatch(a5[72], a5[32], a1);
   if ( LoadedDllByHandle < 0 )
   {
     goto LABEL_51;
@@ -185,7 +185,7 @@ LABEL_10:
         *v15 = v21;
         if ( v21 >= 0 && !LdrInitState )
         {
-          LdrpPinModule((__int64)BaseAddress);
+          LdrpPinModule((PLDR_DATA_TABLE_ENTRY)BaseAddress);
         }
       }
       if ( a4 == 9 && *((_QWORD *)a5 + 37) != *((_QWORD *)BaseAddress + 6) )

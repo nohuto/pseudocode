@@ -24,13 +24,13 @@
  *     PsGetCurrentSilo
  */
 
-__int64 __fastcall CmOpenKey(unsigned __int64 a1, int a2, __int64 a3, int a4, __int64 a5, char a6)
+__int64 __fastcall CmOpenKey(unsigned __int64 a1, int a2, POBJECT_ATTRIBUTES a3, int a4, __int64 a5, char a6)
 {
   int v10; // r12d
   unsigned int v11; // esi
   __int64 v12; // rcx
-  __int64 v13; // rax
-  unsigned __int64 v14; // rcx
+  unsigned __int64 v13; // rax
+  unsigned __int64 ObjectName; // rcx
   void *v15; // rdx
   char *ParseContext; // rdi
   POBJECT_TYPE *v17; // rbx
@@ -47,16 +47,16 @@ __int64 __fastcall CmOpenKey(unsigned __int64 a1, int a2, __int64 a3, int a4, __
   unsigned int v29; // [rsp+68h] [rbp-B0h]
   HANDLE v30; // [rsp+70h] [rbp-A8h]
   HANDLE Handle; // [rsp+78h] [rbp-A0h] BYREF
-  char *v32; // [rsp+80h] [rbp-98h]
+  POBJECT_ATTRIBUTES v32; // [rsp+80h] [rbp-98h]
   _QWORD *v33; // [rsp+88h] [rbp-90h]
   __int64 v34; // [rsp+90h] [rbp-88h]
-  __int128 v35; // [rsp+A0h] [rbp-78h]
+  UNICODE_STRING v35; // [rsp+A0h] [rbp-78h]
   unsigned __int64 v36; // [rsp+B0h] [rbp-68h]
-  _BYTE v37[32]; // [rsp+B8h] [rbp-60h] BYREF
+  LARGE_INTEGER v37[4]; // [rsp+B8h] [rbp-60h] BYREF
 
   v33 = (_QWORD *)a1;
   v36 = a1;
-  v32 = (char *)a3;
+  v32 = a3;
   Handle = 0LL;
   v35 = 0LL;
   v30 = 0LL;
@@ -65,7 +65,7 @@ __int64 __fastcall CmOpenKey(unsigned __int64 a1, int a2, __int64 a3, int a4, __
   v34 = 0LL;
   if ( CmpTraceRoutine )
   {
-    EtwGetKernelTraceTimestamp(v37, 0x20000LL);
+    EtwGetKernelTraceTimestamp(v37, 0x20000u);
   }
   v10 = a2 & 0x300;
   v28 = v10;
@@ -83,20 +83,20 @@ __int64 __fastcall CmOpenKey(unsigned __int64 a1, int a2, __int64 a3, int a4, __
           v13 = a1;
         }
         *(_QWORD *)v13 = 0LL;
-        if ( (a3 & 3) != 0 )
+        if ( ((unsigned __int8)a3 & 3) != 0 )
         {
           ExRaiseDatatypeMisalignment();
         }
-        v14 = *(_QWORD *)(a3 + 16);
+        ObjectName = (unsigned __int64)a3->ObjectName;
         *(_OWORD *)Object = 0LL;
-        if ( v14 >= 0x7FFFFFFF0000LL )
+        if ( ObjectName >= 0x7FFFFFFF0000LL )
         {
-          v14 = 0x7FFFFFFF0000LL;
+          ObjectName = 0x7FFFFFFF0000LL;
         }
-        LODWORD(Object[0]) = *(_DWORD *)v14;
-        v15 = *(void **)(v14 + 8);
+        LODWORD(Object[0]) = *(_DWORD *)ObjectName;
+        v15 = *(void **)(ObjectName + 8);
         Object[1] = v15;
-        v35 = *(_OWORD *)Object;
+        v35 = *(UNICODE_STRING *)Object;
         if ( (unsigned __int16)_mm_cvtsi128_si32(*(__m128i *)Object) && ((unsigned __int8)v15 & 1) != 0 )
         {
           ExRaiseDatatypeMisalignment();
@@ -104,12 +104,12 @@ __int64 __fastcall CmOpenKey(unsigned __int64 a1, int a2, __int64 a3, int a4, __
       }
       else
       {
-        v35 = *(_OWORD *)*(_QWORD *)(a3 + 16);
+        v35 = *a3->ObjectName;
       }
-      Object[0] = *(PVOID *)(a3 + 8);
+      Object[0] = a3->RootDirectory;
       v30 = Object[0];
       ParseContext = (char *)CmpAllocateParseContext();
-      v32 = ParseContext;
+      v32 = (POBJECT_ATTRIBUTES)ParseContext;
       if ( ParseContext )
       {
         if ( CmpTraceRoutine )
@@ -131,7 +131,7 @@ __int64 __fastcall CmOpenKey(unsigned __int64 a1, int a2, __int64 a3, int a4, __
         v17 = CmKeyObjectType;
         CurrentSilo = PsGetCurrentSilo();
         v19 = ObOpenObjectByNameEx(
-                a3,
+                (__int64)a3,
                 (struct _OBJECT_TYPE *)v17,
                 a6,
                 0LL,

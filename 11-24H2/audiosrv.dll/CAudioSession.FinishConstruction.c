@@ -333,7 +333,7 @@ LABEL_50:
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x8FC,
-                           (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiosession.cpp",
                            v34);
   }
   return result;

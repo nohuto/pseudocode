@@ -28,7 +28,7 @@ __int64 __fastcall ViAdapterCallback(__int64 a1, __int64 a2, __int64 a3, _DWORD 
   volatile signed __int64 *v16; // rbp
   unsigned __int64 v17; // rbx
   __int64 v18; // r8
-  _QWORD *v19; // rax
+  _DWORD **v19; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r8
@@ -87,12 +87,12 @@ __int64 __fastcall ViAdapterCallback(__int64 a1, __int64 a2, __int64 a3, _DWORD 
     v16 = (volatile signed __int64 *)(v4 + 176);
     v17 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v4 + 176));
     v18 = *((_QWORD *)a4 + 9);
-    v19 = (_QWORD *)*((_QWORD *)a4 + 10);
-    if ( *(_DWORD **)(v18 + 8) != a4 + 18 || (_DWORD *)*v19 != a4 + 18 )
+    v19 = (_DWORD **)*((_QWORD *)a4 + 10);
+    if ( *(_DWORD **)(v18 + 8) != a4 + 18 || *v19 != a4 + 18 )
     {
       __fastfail(3u);
     }
-    *v19 = v18;
+    *v19 = (_DWORD *)v18;
     *(_QWORD *)(v18 + 8) = v19;
     KxReleaseSpinLock(v16);
     if ( (_DWORD)KiIrqlFlags )

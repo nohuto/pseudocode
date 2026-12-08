@@ -34,18 +34,18 @@ __int64 __fastcall MiCopyToCfgBitMap(
         __int64 a10)
 {
   size_t v10; // r8
-  ULONG_PTR v11; // r14
+  unsigned __int64 v11; // r14
   unsigned int v12; // r10d
   unsigned int v13; // r13d
   unsigned __int64 v14; // r11
   char *PoolMm; // rdi
-  unsigned __int64 v16; // r15
+  char *v16; // r15
   char *v17; // r12
   int v18; // ebx
-  unsigned __int64 v19; // r15
+  size_t v19; // r15
   unsigned int v20; // ecx
   unsigned int ImageExtensionRva; // eax
-  int *v22; // r15
+  unsigned int *v22; // r15
   unsigned int v23; // r8d
   unsigned __int64 v24; // rcx
   unsigned __int64 v25; // rcx
@@ -108,7 +108,7 @@ __int64 __fastcall MiCopyToCfgBitMap(
   size_t v83; // [rsp+180h] [rbp+80h]
   __int64 v84; // [rsp+188h] [rbp+88h]
   unsigned __int64 v85; // [rsp+190h] [rbp+90h]
-  unsigned __int64 v86; // [rsp+198h] [rbp+98h]
+  size_t v86; // [rsp+198h] [rbp+98h]
 
   v67 = a4;
   v73 = a2;
@@ -173,7 +173,7 @@ __int64 __fastcall MiCopyToCfgBitMap(
   v77 = PoolMm;
   P = PoolMm;
 LABEL_7:
-  v16 = (unsigned __int64)Source;
+  v16 = Source;
   v17 = Source;
   v69 = v10;
   v78 = v10;
@@ -235,7 +235,7 @@ LABEL_7:
           }
           else
           {
-            RtlClearBitsEx((__int64)&BitMapHeader, v62, 2uLL);
+            RtlClearBitsEx(&BitMapHeader, v62, 2uLL);
           }
           v57 = v66 + 1;
           v66 = v57;
@@ -255,7 +255,7 @@ LABEL_7:
           ImageExtensionRva = MiImageCfgEnumRvaListFirst(v11, a8, v74);
           v20 = (unsigned int)v72;
         }
-        v22 = (int *)(a8 + 1);
+        v22 = a8 + 1;
         while ( ImageExtensionRva )
         {
           if ( ImageExtensionRva >= v13 )
@@ -290,7 +290,7 @@ LABEL_7:
               }
               else
               {
-                RtlSetBitsEx((__int64)&BitMapHeader, v24, 2uLL);
+                RtlSetBitsEx(&BitMapHeader, v24, 2uLL);
               }
             }
           }
@@ -398,7 +398,7 @@ LABEL_51:
     {
       PoolMm = v48;
 LABEL_59:
-      v16 = (unsigned __int64)Source;
+      v16 = Source;
       break;
     }
     v12 = v66;
@@ -432,7 +432,7 @@ LABEL_57:
     Length -= v46;
     PoolMm = (char *)P;
     a4 = v67;
-    v16 = (unsigned __int64)Source;
+    v16 = Source;
   }
   v49 = v79;
   v50 = v69;
@@ -444,17 +444,17 @@ LABEL_57:
   {
     if ( v18 < 0 )
     {
-      if ( v17 == (char *)v16 || v18 == -1073741818 )
+      if ( v17 == v16 || v18 == -1073741818 )
       {
         return (unsigned int)v18;
       }
-      v53 = v16 & 0xFFFFFFFFFFFFF000uLL;
-      v54 = (unsigned __int64)&v17[-(v16 & 0xFFFFFFFFFFFFF000uLL)] & 0xFFFFFFFFFFFFF000uLL;
+      v53 = (unsigned __int64)v16 & 0xFFFFFFFFFFFFF000uLL;
+      v54 = (unsigned __int64)&v17[-((unsigned __int64)v16 & 0xFFFFFFFFFFFFF000uLL)] & 0xFFFFFFFFFFFFF000uLL;
     }
     else
     {
-      v53 = v16 & 0xFFFFFFFFFFFFF000uLL;
-      v54 = (v49 & 0xFFFFFFFFFFFFF000uLL) + (((v16 & 0xFFF) + (v50 & 0xFFFu) + 4095) & 0xFFFFF000);
+      v53 = (unsigned __int64)v16 & 0xFFFFFFFFFFFFF000uLL;
+      v54 = (v49 & 0xFFFFFFFFFFFFF000uLL) + ((((unsigned __int16)v16 & 0xFFF) + (v50 & 0xFFF) + 4095) & 0xFFFFF000);
     }
     MiEliminateZeroPages((__int64)&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink, v53, v54, 1);
   }

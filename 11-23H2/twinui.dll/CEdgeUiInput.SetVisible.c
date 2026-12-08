@@ -183,7 +183,7 @@ LABEL_58:
   v19 = RtlQueryWnfStateData(
           (PWNF_CHANGE_STAMP)&ppvOut,
           WNF_TMCN_ISTABLETMODE,
-          TabletModeHelpers::QueryTabletModeCallback,
+          (PWNF_USER_CALLBACK)TabletModeHelpers::QueryTabletModeCallback,
           &CallbackContext,
           0LL);
   v20 = RtlNtStatusToDosError(v19);

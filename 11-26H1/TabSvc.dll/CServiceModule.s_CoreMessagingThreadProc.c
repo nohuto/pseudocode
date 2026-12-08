@@ -67,7 +67,7 @@ __int64 __fastcall CServiceModule::s_CoreMessagingThreadProc(
   qword_18004A330 = 0LL;
   if ( v5 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+    (*(void (__fastcall **)(__int64, __int64, __int64, const char *))(*(_QWORD *)v5 + 16LL))(v5, a2, a3, a4);
   }
   v6 = CoreUICreate((__int64)&qword_18004A330);
   if ( v6 < 0 )
@@ -183,10 +183,11 @@ __int64 __fastcall CServiceModule::s_CoreMessagingThreadProc(
     }
     wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>((_RTL_CRITICAL_SECTION **)v28);
   }
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0xA2u,
       (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
       "PENSERVICE_CServiceModule::s_CoreMessagingThreadProc");

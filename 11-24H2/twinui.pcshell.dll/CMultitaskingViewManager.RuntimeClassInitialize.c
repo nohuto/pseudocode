@@ -54,7 +54,7 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
   unsigned __int32 v12; // ebx
   __int64 v13; // rbx
   __int64 v14; // rcx
-  __int64 *v15; // rax
+  struct IUnknown *v15; // rax
   volatile int *v16; // rdx
   __int64 v17; // r8
   _DWORD *v18; // rax
@@ -75,8 +75,8 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
   CMultitaskingViewManager *v33; // rbx
   __int64 *v34; // rax
   volatile int *v35; // rdx
-  __int64 *v36; // rax
-  __int64 *v37; // rax
+  struct IUnknown *v36; // rax
+  struct IUnknown *v37; // rax
   volatile int *v38; // rdx
   __int64 v39; // r8
   __int64 *v40; // rax
@@ -177,12 +177,12 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
           }
           wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
             (__int64 *)this + 34,
-            *((_QWORD *)a2 + 23));
+            *((IUnknown **)a2 + 23));
           LODWORD(v76) = 3;
-          v15 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                             (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v52,
-                             (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v76);
-          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 43, v15);
+          v15 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                                     (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v52,
+                                     (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v76);
+          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 43, v15);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v52);
           v17 = 0LL;
           v78 = 0LL;
@@ -274,7 +274,7 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
                   &v52,
                   (__int64 *)&v76,
                   &v60);
-          winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 48, v34);
+          winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((RTL_SRWLOCK *)this + 48, v34);
           if ( v52 )
           {
             winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v52);
@@ -284,18 +284,18 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
             winrt::com_ptr<CMultitaskingViewManager>::unconditional_release_ref((__int64 *)&v61, v35);
           }
           LODWORD(v76) = 2;
-          v36 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                             (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v68,
-                             (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v76);
-          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 55, v36);
+          v36 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                                     (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v68,
+                                     (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v76);
+          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 55, v36);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v68);
           if ( AreVirtualDesktopsEnabled() )
           {
             LODWORD(v76) = 7;
-            v37 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
-                               (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v69,
-                               (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v76);
-            winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 49, v37);
+            v37 = (struct IUnknown *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
+                                       (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)v69,
+                                       (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v76);
+            winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 49, v37);
             winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v69);
             v64 = this;
             v65 = v33;
@@ -342,7 +342,9 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
             v76 = (const wchar_t *)winrt::impl::create_and_initialize_VirtualDestopSwitcherViewChangeNotificationProxy_IMultitaskingViewVisibilityService____lambda_4947cc5562530a5e119976c0de6f80d3___(
                                      (__int64 *)&v76,
                                      &v62);
-            winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 54, (__int64 *)&v76);
+            winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=(
+              (RTL_SRWLOCK *)this + 54,
+              (__int64 *)&v76);
             if ( v76 )
             {
               winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v76);
@@ -412,7 +414,7 @@ __int64 __fastcall CMultitaskingViewManager::RuntimeClassInitialize(
     LODWORD(v76) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x1BF,
-                     (unsigned int)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
+                     (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
                      v7);
     return (unsigned int)v76;
   }

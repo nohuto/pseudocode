@@ -23,9 +23,9 @@
 __int64 __fastcall MmMapHotPatchTablePage(unsigned __int64 a1, __int64 a2, __int64 a3, int a4)
 {
   unsigned __int64 v4; // rbp
-  char *AnyMultiplexedVm; // r12
+  _KPROCESS *AnyMultiplexedVm; // r12
   int v8; // r15d
-  __int64 v9; // rdi
+  unsigned __int64 v9; // rdi
   int v10; // r13d
   _QWORD *v11; // r14
   __int64 v12; // rsi
@@ -62,18 +62,19 @@ __int64 __fastcall MmMapHotPatchTablePage(unsigned __int64 a1, __int64 a2, __int
     v10 = 1;
     v11 = (_QWORD *)(*(_QWORD *)(a3 + 288)
                    + 8
-                   * ((v9
-                     - 8LL * ((*(_DWORD *)(a3 + 64) >> 12) + (unsigned int)((*(_DWORD *)(a3 + 64) & 0xFFF) != 0))
-                     - ((*(_QWORD *)(a3 + 48) >> 9) & 0x7FFFFFFFF8LL)) >> 3));
+                   * ((__int64)(v9
+                              - 8LL
+                              * ((*(_DWORD *)(a3 + 64) >> 12) + (unsigned int)((*(_DWORD *)(a3 + 64) & 0xFFF) != 0))
+                              - ((*(_QWORD *)(a3 + 48) >> 9) & 0x7FFFFFFFF8LL)) >> 3));
     v27 = MiLockProtoPoolPage((unsigned __int64)v11, &v28);
   }
   else
   {
     v10 = 0;
-    AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
+    AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
     v11 = (_QWORD *)(v9 - 0x98000000000LL);
-    v4 = (((unsigned __int64)(v9 - 0x98000000000LL) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v28 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+    v4 = (((v9 - 0x98000000000LL) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+    v28 = MiLockWorkingSetShared(AnyMultiplexedVm);
     MiLockPageTableInternal((__int64)AnyMultiplexedVm, v4, 0);
   }
   v12 = 48 * a2 - 0x220000000000LL;

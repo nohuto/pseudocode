@@ -17,51 +17,51 @@
 
 // Hidden C++ exception states: #wind=3
 void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>::remove(
-        __int64 a1,
+        RTL_SRWLOCK *a1,
         PVOID a2)
 {
   __int64 v4; // rsi
   RTL_SRWLOCK *v5; // rdi
-  __int64 v6; // rcx
+  PVOID Ptr; // rcx
   unsigned int v7; // r15d
   __int64 v8; // rbx
   char v9; // al
   __int64 *v10; // rax
-  __int64 v11; // rcx
+  PVOID v11; // rcx
   PVOID *v12; // r12
   winrt::Windows::Foundation::IUnknown *v13; // rdi
   __int64 *v14; // rax
   PVOID *v15; // [rsp+20h] [rbp-10h] BYREF
-  PVOID v16; // [rsp+28h] [rbp-8h] BYREF
+  RTL_SRWLOCK *v16; // [rsp+28h] [rbp-8h] BYREF
   __int64 v17; // [rsp+70h] [rbp+40h] BYREF
   __int64 v18; // [rsp+80h] [rbp+50h] BYREF
   __int64 v19; // [rsp+88h] [rbp+58h] BYREF
 
   v4 = 0LL;
   v19 = 0LL;
-  v5 = (RTL_SRWLOCK *)(a1 + 16);
-  v16 = (PVOID)(a1 + 16);
-  _Platform_AcquireSRWLockExclusive((PSRWLOCK)(a1 + 16));
-  v6 = *(_QWORD *)a1;
-  if ( !*(_QWORD *)a1 )
+  v5 = a1 + 2;
+  v16 = a1 + 2;
+  _Platform_AcquireSRWLockExclusive(a1 + 2);
+  Ptr = a1->Ptr;
+  if ( !a1->Ptr )
   {
     ReleaseSRWLockExclusive_0(v5);
     return;
   }
-  v7 = *(_DWORD *)(v6 + 4) - 1;
+  v7 = *((_DWORD *)Ptr + 1) - 1;
   v8 = 0LL;
   v18 = 0LL;
   LOBYTE(v17) = 0;
   if ( !v7 )
   {
-    v9 = WINRT_IMPL_EncodePointer(*(PVOID *)(v6 + 8)) == a2;
+    v9 = WINRT_IMPL_EncodePointer(*((PVOID *)Ptr + 1)) == a2;
 LABEL_6:
     if ( v9 )
     {
-      _Platform_AcquireSRWLockExclusive((PSRWLOCK)(a1 + 8));
+      _Platform_AcquireSRWLockExclusive(a1 + 1);
       v14 = std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>>(
               &v17,
-              (__int64 *)a1,
+              a1,
               &v18);
       winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::WindowStateChangedEventArgs>>>::operator=(
         &v19,
@@ -70,7 +70,7 @@ LABEL_6:
       {
         winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>::unconditional_release_ref(&v17);
       }
-      ReleaseSRWLockExclusive_0((PSRWLOCK)(a1 + 8));
+      ReleaseSRWLockExclusive_0(a1 + 1);
       v4 = v19;
       v8 = v18;
     }
@@ -87,9 +87,9 @@ LABEL_6:
     winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>>::unconditional_release_ref((__int64 *)&v15);
   }
   v8 = v18;
-  v11 = *(_QWORD *)a1;
-  v12 = (PVOID *)(*(_QWORD *)a1 + 8LL);
-  v15 = (PVOID *)(*(_QWORD *)a1 + 8 * (*(unsigned int *)(*(_QWORD *)a1 + 4LL) + 1LL));
+  v11 = a1->Ptr;
+  v12 = (PVOID *)((char *)a1->Ptr + 8);
+  v15 = (PVOID *)((char *)a1->Ptr + 8 * *((unsigned int *)a1->Ptr + 1) + 8);
   if ( v12 != v15 )
   {
     v9 = v17;
@@ -101,8 +101,8 @@ LABEL_6:
         goto LABEL_19;
       }
       if ( a2 != *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
-                    v11,
-                    &v16,
+                    (__int64)v11,
+                    (PVOID *)&v16,
                     v12) )
       {
         break;
@@ -113,7 +113,7 @@ LABEL_21:
       if ( ++v12 == v15 )
       {
 LABEL_22:
-        v5 = (RTL_SRWLOCK *)(a1 + 16);
+        v5 = a1 + 2;
         goto LABEL_6;
       }
     }

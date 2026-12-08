@@ -35,7 +35,7 @@ __int64 __fastcall CBitmapSource::Create(__int64 a1, unsigned int a2, struct CBi
   struct IWICBitmap *v22; // [rsp+68h] [rbp+28h] BYREF
 
   v22 = 0LL;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v22);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)&v22);
   CompressedSourceBitmap = CreateCompressedSourceBitmap(
                              *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 30),
                              a1,

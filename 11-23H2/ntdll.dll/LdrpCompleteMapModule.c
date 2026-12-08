@@ -13,7 +13,7 @@
  *     RtlpImageDirectoryEntryToDataEx
  */
 
-__int64 __fastcall LdrpCompleteMapModule(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall LdrpCompleteMapModule(__int64 a1, PIMAGE_NT_HEADERS a2, int a3)
 {
   __int64 v3; // rbx
   NTSTATUS v7; // edi
@@ -58,9 +58,9 @@ __int64 __fastcall LdrpCompleteMapModule(__int64 a1, __int64 a2, int a3)
      && ((*(_DWORD *)(a1 + 32) & 0x200000) == 0 || (v7 = LdrpCorFixupImage(*(void **)(v3 + 48)), v7 >= 0))) )
   {
 LABEL_4:
-    if ( (*(_WORD *)(a2 + 22) & 0x2000) != 0 )
+    if ( (a2->FileHeader.Characteristics & 0x2000) != 0 )
     {
-      if ( *(char *)(a1 + 32) >= 0 || *(char *)(a2 + 94) < 0 )
+      if ( *(char *)(a1 + 32) >= 0 || SLOBYTE(a2->OptionalHeader.DllCharacteristics) < 0 )
       {
         if ( (*(_DWORD *)(v3 + 104) & 0x1000000) == 0 && (a3 == 1073741827 || a3 == 1073741878) )
         {
@@ -86,7 +86,11 @@ LABEL_4:
             }
           }
           if ( a3 == 1073741827
-            && (v16 = LdrpRelocateImage(*(PVOID *)(v3 + 48), *(void **)(a1 + 168), a2, (const void **)(v3 + 72)),
+            && (v16 = LdrpRelocateImage(
+                        *(PVOID *)(v3 + 48),
+                        *(void **)(a1 + 168),
+                        (__int64)a2,
+                        (const void **)(v3 + 72)),
                 v7 = v16,
                 v16 < 0) )
           {

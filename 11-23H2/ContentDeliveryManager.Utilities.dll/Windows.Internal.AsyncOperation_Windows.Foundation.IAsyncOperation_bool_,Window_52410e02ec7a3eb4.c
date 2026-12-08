@@ -13,11 +13,11 @@ __int64 __fastcall Windows::Internal::AsyncOperation<Windows::Foundation::IAsync
         IUnknown *a2)
 {
   __int64 v2; // rbx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  HSTRING_HEADER v5; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = a1 - 168;
-  v5 = a1 - 168;
-  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v5);
+  v5.Reserved.Reserved1 = (PVOID)(a1 - 168);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v5);
   LODWORD(v2) = Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOperationCompletedHandler<bool>,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::PutOnComplete(
                   v2,
                   a2);

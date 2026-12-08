@@ -24,7 +24,7 @@ __int64 __fastcall CD2DBitmap::EnsureShaderResourceView(CD2DBitmap *this)
   bool v4; // cc
   CD3DDevice *v5; // rbx
   const struct D3D11_SHADER_RESOURCE_VIEW_DESC *v6; // r8
-  unsigned __int32 v7; // ebx
+  unsigned int v7; // ebx
   CComposition *v8; // rcx
   struct IBitmapResource *StockBlackBitmap; // rdi
   __int64 (__fastcall *v10)(struct IBitmapResource *, __int64 **); // rbx

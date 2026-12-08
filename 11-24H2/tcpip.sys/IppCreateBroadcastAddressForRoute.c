@@ -50,7 +50,7 @@ __int64 __fastcall IppCreateBroadcastAddressForRoute(__int64 a1, __int64 a2, __i
   {
     return 0LL;
   }
-  CreateBroadcastAddress(v8, v10, 4u, *((_BYTE *)v3 + 393) >> 7, (__int64)&v11);
+  CreateBroadcastAddress(v8, v10, 4u, *((_BYTE *)v3 + 393) >> 7, &v11);
   v7 = IppFindOrCreateLocalAddress(
          *(_QWORD *)(*v3 + 40),
          &v11,

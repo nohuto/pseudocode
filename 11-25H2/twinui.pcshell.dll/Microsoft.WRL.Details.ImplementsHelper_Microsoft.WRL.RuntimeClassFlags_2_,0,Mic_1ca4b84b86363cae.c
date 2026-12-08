@@ -9,7 +9,7 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>,ITabletModeChromeManager>::CanCastTo(
         __int64 a1,
-        __int64 a2,
+        GUID *a2,
         _QWORD *a3)
 {
   unsigned int v3; // ecx
@@ -17,17 +17,17 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _QWORD *v5; // r8
   __int64 v6; // r10
 
-  if ( *(_DWORD *)a2 == -62389853
-    && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
-    && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
-    && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
+  if ( a2->Data1 == -62389853
+    && *(_DWORD *)&a2->Data2 == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
+    && *(_DWORD *)a2->Data4 == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
+    && *(_DWORD *)&a2->Data4[4] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
   {
     *a3 = a1;
     return 0;
   }
   else
   {
-    IsEqualGUID = InlineIsEqualGUID((const struct _GUID *)a2, &GUID_d9a46771_b4e4_4a04_a1ed_d397de86726f);
+    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_d9a46771_b4e4_4a04_a1ed_d397de86726f);
     v3 = 0;
     if ( IsEqualGUID )
     {

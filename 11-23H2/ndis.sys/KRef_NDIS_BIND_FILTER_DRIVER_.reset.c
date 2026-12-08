@@ -7,19 +7,19 @@
  *     ??1NDIS_BIND_FILTER_DRIVER@@QEAA@XZ
  */
 
-void __fastcall KRef<NDIS_BIND_FILTER_DRIVER>::reset(__int64 *a1, __int64 a2)
+void __fastcall KRef<NDIS_BIND_FILTER_DRIVER>::reset(KRef<NDIS_BIND_FILTER_DRIVER> *a1, __int64 a2)
 {
-  __int64 v2; // rdi
+  KRef<NDIS_BIND_FILTER_DRIVER>::KRefHolder *p; // rdi
 
-  v2 = *a1;
-  if ( a2 != *a1 )
+  p = a1->_p;
+  if ( (KRef<NDIS_BIND_FILTER_DRIVER>::KRefHolder *)a2 != a1->_p )
   {
-    if ( v2 && _InterlockedExchangeAdd((volatile signed __int32 *)(v2 + 64), 0xFFFFFFFF) == 1 )
+    if ( p && _InterlockedExchangeAdd((volatile signed __int32 *)&p->RefCount, 0xFFFFFFFF) == 1 )
     {
-      NDIS_BIND_FILTER_DRIVER::~NDIS_BIND_FILTER_DRIVER((NDIS_BIND_FILTER_DRIVER *)v2);
-      ExFreePoolWithTag((PVOID)v2, 'DlFB');
+      NDIS_BIND_FILTER_DRIVER::~NDIS_BIND_FILTER_DRIVER(&p->_t);
+      ExFreePoolWithTag(p, 'DlFB');
     }
-    *a1 = a2;
+    a1->_p = (KRef<NDIS_BIND_FILTER_DRIVER>::KRefHolder *)a2;
     if ( a2 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(a2 + 64));

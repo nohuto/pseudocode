@@ -180,7 +180,7 @@ LABEL_33:
     }
     if ( v4 )
     {
-      ObFastDereferenceObjectDeferDelete((signed __int64 *)(v8 + 64), (ULONG_PTR)v4, 0x63536D4Du);
+      ObFastDereferenceObjectDeferDelete((_SLIST_ENTRY *)(v8 + 64), (ULONG_PTR)v4, 0x63536D4Du);
       v4 = 0LL;
       FileObject = 0LL;
     }

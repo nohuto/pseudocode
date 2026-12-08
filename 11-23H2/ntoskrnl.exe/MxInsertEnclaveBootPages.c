@@ -22,9 +22,9 @@ __m128i *__fastcall MxInsertEnclaveBootPages(unsigned __int64 a1, unsigned __int
   __m128i v14; // xmm1
   __m128i v15; // xmm2
   unsigned __int64 v16; // r14
-  __int64 v17; // rdx
+  unsigned __int64 v17; // rdx
   unsigned __int64 v18; // rcx
-  __int64 v19; // rax
+  unsigned __int64 v19; // rax
   ULONG_PTR v20; // rdi
   _QWORD *m128i_i64; // r15
   __m128i *v22; // rbx

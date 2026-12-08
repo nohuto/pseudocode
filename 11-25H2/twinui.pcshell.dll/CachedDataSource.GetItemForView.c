@@ -15,10 +15,10 @@ __int64 __fastcall CachedDataSource::GetItemForView(__int64 **a1, __int64 a2)
 {
   __int64 *v2; // rcx
   __int64 v3; // rax
-  CWin32ApplicationView *v4; // rbx
+  struct IUnknown *v4; // rbx
   __int64 v5; // rdi
-  CWin32ApplicationView *v7; // [rsp+48h] [rbp+10h] BYREF
-  CWin32ApplicationView *v8; // [rsp+50h] [rbp+18h] BYREF
+  struct IUnknown *v7; // [rsp+48h] [rbp+10h] BYREF
+  struct IUnknown *v8; // [rsp+50h] [rbp+18h] BYREF
 
   if ( !a2 )
   {
@@ -28,7 +28,7 @@ __int64 __fastcall CachedDataSource::GetItemForView(__int64 **a1, __int64 a2)
   v2 = *a1;
   v3 = *v2;
   v7 = 0LL;
-  if ( (*(int (__fastcall **)(__int64 *, __int64, GUID *, CWin32ApplicationView **))(v3 + 32))(
+  if ( (*(int (__fastcall **)(__int64 *, __int64, GUID *, struct IUnknown **))(v3 + 32))(
          v2,
          a2,
          &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
@@ -38,13 +38,13 @@ __int64 __fastcall CachedDataSource::GetItemForView(__int64 **a1, __int64 a2)
     return 0LL;
   }
   v8 = v7;
-  v4 = (CWin32ApplicationView *)wil::cx_safe_cast<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,IInspectable *>((__int64 *)&v8);
+  v4 = (struct IUnknown *)wil::cx_safe_cast<Windows::Internal::ComposableShell::Multitasking::ISwitchItem,IInspectable *>((__int64 *)&v8);
   v8 = v4;
-  v5 = __abi_winrt_ptr_ctor((__int64)v4);
-  __abi_winrt_ptr_dtor(v4);
+  v5 = __abi_winrt_ptr_ctor(v4);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v4);
   if ( v7 )
   {
-    (*(void (__fastcall **)(CWin32ApplicationView *))(*(_QWORD *)v7 + 16LL))(v7);
+    ((void (__fastcall *)(struct IUnknown *))v7->lpVtbl->Release)(v7);
   }
   return v5;
 }

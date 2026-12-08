@@ -17,7 +17,7 @@ __int64 __fastcall CSplashScreenEvents::NotifySplashScreenDismissed(CSplashScree
   __int64 v5; // [rsp+20h] [rbp-20h] BYREF
   __int64 v6; // [rsp+28h] [rbp-18h]
   __int64 v7[2]; // [rsp+30h] [rbp-10h] BYREF
-  int v8; // [rsp+50h] [rbp+10h] BYREF
+  _FILETIME v8; // [rsp+50h] [rbp+10h] BYREF
   IUnknown *v9; // [rsp+58h] [rbp+18h] BYREF
 
   v1 = 0LL;
@@ -27,7 +27,7 @@ __int64 __fastcall CSplashScreenEvents::NotifySplashScreenDismissed(CSplashScree
     *((_BYTE *)this + 41) = 1;
     v9 = (IUnknown *)((char *)this - 16);
     v5 = 0LL;
-    v8 = 2;
+    v8.dwLowDateTime = 2;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v5);
     Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
       &v5,

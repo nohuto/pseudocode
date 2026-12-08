@@ -12,7 +12,7 @@ void __fastcall CBandProxy::~CBandProxy(CBandProxy *this)
   *(_QWORD *)this = &CBandProxy::`vftable'{for `IShellBandProxy'};
   *((_QWORD *)this + 1) = &CBandProxy::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 3) = &CBandProxy::`vftable'{for `IServiceProvider'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 5);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 5);
   *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 2);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 2);
 }

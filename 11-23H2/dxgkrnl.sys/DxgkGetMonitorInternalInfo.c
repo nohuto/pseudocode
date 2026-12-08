@@ -119,7 +119,7 @@ __int64 __fastcall DxgkGetMonitorInternalInfo(__int64 a1, unsigned int a2, __int
   _D3DKMDT_MONITOR_SOURCE_MODE v85; // [rsp+D0h] [rbp-30h] BYREF
   __int64 v86; // [rsp+130h] [rbp+30h] BYREF
   int v87; // [rsp+138h] [rbp+38h]
-  _BYTE v88[8]; // [rsp+140h] [rbp+40h] BYREF
+  char v88[8]; // [rsp+140h] [rbp+40h] BYREF
   char v89[64]; // [rsp+148h] [rbp+48h] BYREF
   char v90[72]; // [rsp+188h] [rbp+88h] BYREF
 
@@ -317,7 +317,7 @@ LABEL_19:
             v72 = 0;
             v73 = 0;
             memset(&v85, 0, 48);
-            AdvancedColorParams = MonitorGetAdvancedColorParams((__int64)v25, &v70, (__int64)&v85, (__int64)&v72);
+            AdvancedColorParams = MonitorGetAdvancedColorParams((__int64)v25, &v70, &v85, (__int64)&v72);
             if ( AdvancedColorParams < 0 )
             {
               v58 = (unsigned int)v6;
@@ -430,7 +430,7 @@ LABEL_40:
               *v37 = (v68 == 0 ? 0x10 : 0) | *v37 & 0xFFFFFFEF;
             }
             v75.LowPart = 0;
-            DisplayIDFromMonitor = MonitorGetDisplayIDFromMonitor((__int64)v25, 0, (unsigned int *)&v75, 0LL);
+            DisplayIDFromMonitor = MonitorGetDisplayIDFromMonitor((__int64)v25, 0, &v75, 0LL);
             v46 = v71;
             *(_DWORD *)(a3 + 924) = 0;
             v47 = DisplayIDFromMonitor != -1071841279;

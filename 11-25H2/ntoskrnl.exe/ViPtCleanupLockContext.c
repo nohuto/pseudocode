@@ -24,8 +24,7 @@ void __fastcall ViPtCleanupLockContext(__int64 a1, __int64 a2)
     v3 = *(unsigned __int8 *)(a1 + 8);
     if ( KiIrqlFlags )
     {
-      LOBYTE(a2) = *(_BYTE *)(a1 + 8);
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), *(_BYTE *)(a1 + 8));
     }
     __writecr8(v3);
     *(_BYTE *)(a1 + 9) &= ~1u;

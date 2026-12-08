@@ -19,7 +19,7 @@ __int64 __fastcall _swap___factory_event_revoker_UICompositionTargetStatics3_Med
   v2 = *a1;
   v7[0] = *a1;
   *a1 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, a2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, (struct IUnknown *)a2);
   if ( a2 == v7 )
   {
     if ( v2 )

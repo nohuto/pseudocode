@@ -82,8 +82,8 @@ void __fastcall CAudioProcessor::~CAudioProcessor(CAudioProcessor *this, __int64
   ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)this + 98);
   CRealTimeSafeStruct<CProcessingData,1>::~CRealTimeSafeStruct<CProcessingData,1>((char *)this + 384);
   CRealTimeSafeList<CConnectionNode,ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>>::~CRealTimeSafeList<CConnectionNode,ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>>((_RTL_CRITICAL_SECTION *)((char *)this + 224));
-  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)this + 176);
-  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((__int64)this + 128);
+  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((LPCRITICAL_SECTION)((char *)this + 176));
+  ATL::CAtlList<CAPONode *,CAPONodeTraits>::RemoveAll((LPCRITICAL_SECTION)((char *)this + 128));
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 88));
   ATL::CComSafeDeleteCriticalSection::~CComSafeDeleteCriticalSection((CAudioProcessor *)((char *)this + 32));
 }

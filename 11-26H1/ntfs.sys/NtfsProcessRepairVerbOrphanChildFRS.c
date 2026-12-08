@@ -171,7 +171,7 @@ LABEL_79:
       goto LABEL_80;
     }
     v16 = (unsigned __int64)(unsigned int)v14 << *(_BYTE *)(*(_QWORD *)v47 + 492LL);
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v47 + 48LL) + 184LL), 0LL, 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v47 + 48LL) + 184LL), 0LL, 0);
     v37 = 1;
     v18 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v47 + 48LL) + 32LL);
     v19 = v16 == v18;

@@ -10,9 +10,9 @@
  *     ResultFromKnownLastError
  */
 
-__int64 __fastcall CheckElevatedPermissionToShellItem(__int64 *a1)
+__int64 __fastcall CheckElevatedPermissionToShellItem(struct IShellItem *a1)
 {
-  __int64 v1; // rax
+  struct IShellItemVtbl *lpVtbl; // rax
   int Error; // ebx
   void *v3; // rcx
   void *v4; // rcx
@@ -32,9 +32,12 @@ __int64 __fastcall CheckElevatedPermissionToShellItem(__int64 *a1)
   DWORD GrantedAccess; // [rsp+A0h] [rbp+27h] BYREF
   _PRIVILEGE_SET PrivilegeSet; // [rsp+A8h] [rbp+2Fh] BYREF
 
-  v1 = *a1;
+  lpVtbl = a1->lpVtbl;
   AccessMask = 1179926;
-  Error = (*(__int64 (__fastcall **)(__int64 *, __int64, LPCWSTR *))(v1 + 40))(a1, 2147844096LL, &lpFileName);
+  Error = ((__int64 (__fastcall *)(struct IShellItem *, __int64, LPCWSTR *))lpVtbl->GetDisplayName)(
+            a1,
+            2147844096LL,
+            &lpFileName);
   if ( Error >= 0 )
   {
     Error = SHOpenEffectiveToken(8u, 0, &TokenHandle);

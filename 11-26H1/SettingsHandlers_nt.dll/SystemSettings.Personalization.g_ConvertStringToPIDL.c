@@ -18,7 +18,7 @@ __int64 __fastcall SystemSettings::Personalization::g_ConvertStringToPIDL(
 
   *(_QWORD *)a2 = 0LL;
   memset(&pstm, 0, sizeof(pstm));
-  inited = InitPropVariantFromStringEx((__int16 *)this, (__int64)a2, (__int64)&pstm);
+  inited = InitPropVariantFromStringEx((__int16 *)this, (__int64)a2, &pstm);
   if ( inited >= 0 )
   {
     pidl = 0LL;

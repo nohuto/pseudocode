@@ -55,7 +55,7 @@ __int64 __fastcall AlepCreateRedirectRecord(
   __int64 v33; // rax
   KSPIN_LOCK v34; // rax
   KSPIN_LOCK v35; // rax
-  unsigned __int8 *v36; // rcx
+  SOCKADDR *v36; // rcx
   PKSPIN_LOCK *v37; // rcx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
   PKSPIN_LOCK SpinLocka; // [rsp+90h] [rbp+40h] BYREF
@@ -189,7 +189,7 @@ LABEL_6:
   }
   if ( SpinLock[10] != 6 || (SpinLock[12] & 0x10) != 0 )
   {
-    v36 = (unsigned __int8 *)Src;
+    v36 = (SOCKADDR *)Src;
     *((_BYTE *)v15 + 41) = 0;
     v15[4] = AlepComputeRedirectRecordSignature(v36);
     AleAcquireEndpointLockEx((PKSPIN_LOCK)SpinLock, &LockHandle, (__int64)"AlepCreateRedirectRecord");

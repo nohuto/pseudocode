@@ -15,7 +15,7 @@ __int64 __fastcall TaskCondEval_SkuEquals(struct INamedPropertyStore *a1, int *a
 
   *a2 = 0;
   pv = 0LL;
-  String = INamedPropertyStore_GetString((__int64 *)a1, (__int64)L"Sku", (PWSTR *)&pv);
+  String = INamedPropertyStore_GetString(a1, (__int64)L"Sku", (PWSTR *)&pv);
   if ( String >= 0 )
   {
     String = SkuEquals((LPCWSTR)pv, a2);

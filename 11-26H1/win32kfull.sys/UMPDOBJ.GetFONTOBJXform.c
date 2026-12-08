@@ -14,7 +14,7 @@ struct _XFORMOBJ *__fastcall UMPDOBJ::GetFONTOBJXform(UMPDOBJ *this, struct _FON
 {
   struct _XFORMOBJ *result; // rax
   struct _XFORMOBJ *v4; // rsi
-  void *v5; // rbx
+  struct _XFORMOBJ *v5; // rbx
   struct _XFORMOBJ *v6; // [rsp+58h] [rbp+10h] BYREF
   void *v7; // [rsp+60h] [rbp+18h] BYREF
 
@@ -22,7 +22,7 @@ struct _XFORMOBJ *__fastcall UMPDOBJ::GetFONTOBJXform(UMPDOBJ *this, struct _FON
   v4 = result;
   if ( result )
   {
-    v5 = (void *)*((_QWORD *)this + 37);
+    v5 = (struct _XFORMOBJ *)*((_QWORD *)this + 37);
     if ( !v5 )
     {
       v6 = result;
@@ -35,13 +35,13 @@ struct _XFORMOBJ *__fastcall UMPDOBJ::GetFONTOBJXform(UMPDOBJ *this, struct _FON
       }
       else
       {
-        v5 = v7;
+        v5 = (struct _XFORMOBJ *)v7;
       }
       UMPDReleaseRFONTSem((struct RFONTOBJ *)&v6, this, 0LL, 0LL, 0LL);
       v6 = 0LL;
       RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v6);
     }
-    return (struct _XFORMOBJ *)v5;
+    return v5;
   }
   return result;
 }

@@ -15,7 +15,7 @@ __int64 *__fastcall winrt::com_ptr<IApplicationView>::operator=(__int64 *a1, __i
 
   if ( a1 != a2 )
   {
-    winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>(a1);
+    winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((RTL_SRWLOCK *)a1);
     v4 = *a2;
     *a2 = 0LL;
     *a1 = v4;

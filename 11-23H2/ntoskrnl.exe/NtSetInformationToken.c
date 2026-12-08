@@ -127,7 +127,7 @@ NTSTATUS __stdcall NtSetInformationToken(
   bool v76; // si
   struct _KTHREAD *v77; // rax
   PERESOURCE *v78; // r13
-  int *v79; // rdx
+  _PS_PKG_CLAIM *v79; // rdx
   _DWORD *v80; // rbx
   struct _KTHREAD *v81; // rax
   int v82; // eax
@@ -460,7 +460,7 @@ LABEL_91:
                   v51 = (ACL *)v111;
                   if ( v111 )
                   {
-                    SepAppendDefaultDacl((__int64)v45, (unsigned __int16 *)v111);
+                    SepAppendDefaultDacl((__int64)v45, (ACL *)v111);
                   }
                   SeTokenDefaultDaclChangedAuditAlarm(v50, (__int64)v45, (unsigned __int64)TokenHandle, (ACL *)P, v51);
                   *((_QWORD *)v45 + 7) = ExpLuidIncrement + _InterlockedExchangeAdd64(&ExpLuid, ExpLuidIncrement);
@@ -728,7 +728,7 @@ LABEL_152:
               v78 = (PERESOURCE *)Token;
               ExAcquireResourceExclusiveLite(*((PERESOURCE *)Token + 6), 1u);
               _InterlockedOr(v101, 0);
-              v79 = (int *)*((_QWORD *)v75 + 1);
+              v79 = (_PS_PKG_CLAIM *)*((_QWORD *)v75 + 1);
               v80 = Token;
               v106 = AuthzBasepSetSecurityAttributesToken(*((_QWORD **)Token + 97), v79, *(_QWORD *)v114);
               if ( v106 >= 0 && v76 )

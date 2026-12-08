@@ -18,8 +18,8 @@
 char __fastcall HalpTimerAlwaysOnClockInterrupt(__int64 a1)
 {
   __int64 v1; // rsi
-  __int64 v2; // rdi
-  unsigned __int8 v3; // si
+  _KTRAP_FRAME *v2; // rdi
+  unsigned __int8 PreviousIrql; // si
   __int64 InternalData; // rax
   __int64 v5; // rbx
   unsigned int Number; // eax
@@ -29,8 +29,8 @@ char __fastcall HalpTimerAlwaysOnClockInterrupt(__int64 a1)
   __int64 QuadPart; // rbx
   LARGE_INTEGER PerformanceCounter; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = *(_QWORD *)(a1 + 136);
-  v3 = *(_BYTE *)(v2 + 41);
+  v2 = *(_KTRAP_FRAME **)(a1 + 136);
+  PreviousIrql = v2->PreviousIrql;
   InternalData = HalpTimerGetInternalData(HalpAlwaysOnTimer);
   guard_dispatch_icall_no_overrides(InternalData);
   v5 = 3LL * (((unsigned __int8)_InterlockedExchangeAdd(&HalpClockTickLogIndex, 1u) + 1) & 0xF);
@@ -51,7 +51,7 @@ char __fastcall HalpTimerAlwaysOnClockInterrupt(__int64 a1)
   if ( (KeGetCurrentPrcb()->PendingTickFlags & 2) != 0 )
   {
     HalpTimerSwitchToNormalClock(1);
-    KeClockInterruptNotify(v2, v3, 1u);
+    KeClockInterruptNotify(v2, PreviousIrql, 1u);
     if ( KeGetCurrentPrcb()->ClockOwner )
     {
       if ( *(_DWORD *)(HalpClockTimer + 60) - SharedUserData.InterruptTime.LowPart > 0x47868C00 )

@@ -37,7 +37,7 @@ unsigned __int64 __fastcall MiComputeAgingAmount(__int64 a1, unsigned __int64 a2
     v9 = (int *)(a1 + 256);
   }
   v10 = 0LL;
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
   {
     v11 = 0;
     if ( _interlockedbittestandset(v9, 0x1Fu) )
@@ -80,7 +80,7 @@ unsigned __int64 __fastcall MiComputeAgingAmount(__int64 a1, unsigned __int64 a2
   {
     v4 = (_DWORD *)(a1 + 256);
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
   {
     *v4 = 0;
   }

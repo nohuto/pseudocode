@@ -55,22 +55,22 @@
  *     RtlGetSystemTimePrecise
  */
 
-__int64 __fastcall KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, PEXT_SET_PARAMETERS a4, ...)
 {
   __int64 v5; // r14
-  signed __int64 v6; // rsi
+  __int64 v6; // rsi
   char v8; // r12
   __int64 CurrentIrql; // rcx
   char v10; // r13
   ULONGLONG InterruptTimePrecise; // rax
   unsigned __int64 v12; // rdi
   __int64 v13; // rsi
-  __int64 v14; // rax
+  __int64 NoWakeTolerance; // rax
   unsigned __int8 v15; // r15
   int v16; // ebp
   char v17; // al
   char v18; // dl
-  volatile signed __int32 v19; // edx
+  signed __int32 v19; // edx
   signed __int32 v20; // eax
   unsigned __int8 v21; // bl
   _DWORD *SchedulerAssist; // r8
@@ -78,7 +78,7 @@ __int64 __fastcall KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   char v25; // r8
   char v26; // dl
   signed __int64 SystemTimePrecise; // rdx
-  signed __int64 v28; // rax
+  __int64 v28; // rax
   signed __int32 v29; // r8d
   unsigned __int8 v30; // cl
   struct _KPRCB *CurrentPrcb; // rax
@@ -149,15 +149,15 @@ __int64 __fastcall KeSetTimer2(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   v13 = v12;
   if ( a4 && *(_BYTE *)(a1 + 130) != 21 )
   {
-    v14 = *(_QWORD *)(a4 + 8);
-    if ( v14 == -1 )
+    NoWakeTolerance = a4->NoWakeTolerance;
+    if ( NoWakeTolerance == -1 )
     {
       v13 = -1LL;
     }
     else
     {
-      v13 = v14 + v12;
-      if ( v14 + v12 < v12 || v13 == -1 )
+      v13 = NoWakeTolerance + v12;
+      if ( NoWakeTolerance + v12 < v12 || v13 == -1 )
       {
         v13 = -2LL;
       }
@@ -200,7 +200,7 @@ LABEL_19:
           KxAcquireSpinLock(&KiTimer2CollectionLock);
           KiInsertTimer2WithCollectionLockHeld(a1, 1, &v36, &v35);
         }
-        if ( (DWORD2(PerfGlobalGroupMask) & 0x20000) != 0 )
+        if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x20000) != 0 )
         {
           KiTraceSetTimer2(a1, v15, v16);
         }
@@ -228,7 +228,7 @@ LABEL_19:
         if ( v35 )
         {
           KiHvEnlightenedGuestPriorityKick(
-            (__int64)KeGetCurrentPrcb(),
+            KeGetCurrentPrcb(),
             KiProcessorBlock[(unsigned int)KiClockTimerOwner],
             KiVpThreadSystemWorkPriority);
         }
@@ -287,7 +287,7 @@ LABEL_30:
       v32[5] &= v33;
       if ( v34 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

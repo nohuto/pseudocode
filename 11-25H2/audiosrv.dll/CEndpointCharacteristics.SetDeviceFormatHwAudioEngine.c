@@ -17,7 +17,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall CEndpointCharacteristics::SetDeviceFormatHwAudioEngine(
         CEndpointCharacteristics *this,
-        struct tWAVEFORMATEX *a2)
+        const struct tWAVEFORMATEX *a2)
 {
   int updated; // ebx
   __int64 v5; // rdx
@@ -55,7 +55,7 @@ LABEL_8:
       (const char *)(unsigned int)v7);
     return (unsigned int)v7;
   }
-  v7 = CEndpointCharacteristics::UpdateDeviceFormatEPProperty(this, 1, 0, a2);
+  v7 = CEndpointCharacteristics::UpdateDeviceFormatEPProperty(this, 1, 0, (struct tWAVEFORMATEX *)a2);
   if ( v7 < 0 )
   {
     v8 = 8810LL;

@@ -9,9 +9,9 @@
  *     MonitorGetMonitorDescriptorIDs
  */
 
-__int64 __fastcall DpiPdoGetDeviceIdFromDescriptor(__int64 a1, __int64 a2)
+__int64 __fastcall DpiPdoGetDeviceIdFromDescriptor(PDEVICE_OBJECT a1, __int64 a2)
 {
-  __int64 v2; // rbx
+  char *DeviceExtension; // rbx
   unsigned int MonitorDescriptorIDs; // esi
   __int64 v5; // r14
   __int64 v6; // rcx
@@ -25,42 +25,42 @@ __int64 __fastcall DpiPdoGetDeviceIdFromDescriptor(__int64 a1, __int64 a2)
   _OWORD *v15; // rbx
   __int128 v16; // xmm1
 
-  v2 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   MonitorDescriptorIDs = 0;
-  v5 = *(_QWORD *)(*(_QWORD *)(v2 + 32) + 64LL);
-  if ( *(_DWORD *)(v2 + 496) != 1
+  v5 = *(_QWORD *)(*((_QWORD *)DeviceExtension + 4) + 64LL);
+  if ( *((_DWORD *)DeviceExtension + 124) != 1
     || *(_QWORD *)(a2 + 8)
     || (MonitorDescriptorIDs = MonitorGetMonitorDescriptorIDs(
                                  *(_QWORD *)(v5 + 3912),
-                                 *(_DWORD *)(v2 + 504),
-                                 (struct _DXGK_GENERIC_DESCRIPTOR *)(v2 + 512)),
+                                 *((_DWORD *)DeviceExtension + 126),
+                                 (struct _DXGK_GENERIC_DESCRIPTOR *)(DeviceExtension + 512)),
         (MonitorDescriptorIDs & 0x80000000) != 0) )
   {
     v6 = *(_QWORD *)(a2 + 8);
-    if ( v6 && (*(_DWORD *)(v2 + 496) != 1 || DpiIsValidEdid(v6)) )
+    if ( v6 && (*((_DWORD *)DeviceExtension + 124) != 1 || DpiIsValidEdid(v6)) )
     {
       v7 = *(unsigned int *)(a2 + 4);
-      *(_DWORD *)(v2 + 924) = v7;
+      *((_DWORD *)DeviceExtension + 231) = v7;
       Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v7, 'trpD');
-      *(_QWORD *)(v2 + 928) = Pool2;
+      *((_QWORD *)DeviceExtension + 116) = Pool2;
       if ( Pool2 )
       {
         v9 = *(_OWORD **)(a2 + 8);
         memmove(Pool2, v9, *(unsigned int *)(a2 + 4));
-        v10 = *(_DWORD *)(v2 + 496);
+        v10 = *((_DWORD *)DeviceExtension + 124);
         if ( v10 == 1 )
         {
           MonitorGetMonitorDescriptorIDs(
             *(_QWORD *)(v5 + 3912),
-            *(_DWORD *)(v2 + 504),
-            (struct _DXGK_GENERIC_DESCRIPTOR *)(v2 + 512));
+            *((_DWORD *)DeviceExtension + 126),
+            (struct _DXGK_GENERIC_DESCRIPTOR *)(DeviceExtension + 512));
           return MonitorDescriptorIDs;
         }
         v13 = 2LL;
         if ( v10 == 2 )
         {
           v14 = 3LL;
-          v15 = (_OWORD *)(v2 + 512);
+          v15 = DeviceExtension + 512;
           do
           {
             *v15 = *v9;
@@ -93,7 +93,7 @@ __int64 __fastcall DpiPdoGetDeviceIdFromDescriptor(__int64 a1, __int64 a2)
     }
     else
     {
-      memset((void *)(v2 + 512), 0, 0x198uLL);
+      memset(DeviceExtension + 512, 0, 0x198uLL);
       v12 = -1073741823LL;
       MonitorDescriptorIDs = -1073741823;
       v13 = 4LL;

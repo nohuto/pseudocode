@@ -31,7 +31,7 @@
 __int64 __fastcall xxxDesktopWndProcWorker(AtomicExecutionCheck **a1, unsigned int a2, __int64 a3, __int64 a4)
 {
   __int64 v8; // rcx
-  __int64 v10; // r8
+  unsigned __int64 v10; // r8
   AtomicExecutionCheck *i; // rbx
   __int64 v12; // rax
   __int64 v13; // rcx
@@ -67,7 +67,7 @@ __int64 __fastcall xxxDesktopWndProcWorker(AtomicExecutionCheck **a1, unsigned i
     {
 LABEL_5:
       v10 = a3;
-      return xxxDefWindowProc((struct tagWND *)a1, a2, v10, a4);
+      return xxxDefWindowProc(a1, a2, v10, a4);
     }
     return 0LL;
   }
@@ -81,7 +81,7 @@ LABEL_5:
           v10 = 61760LL;
           if ( a3 == 61760 )
           {
-            return xxxDefWindowProc((struct tagWND *)a1, a2, v10, a4);
+            return xxxDefWindowProc(a1, a2, v10, a4);
           }
           break;
         case 0x128u:
@@ -129,7 +129,7 @@ LABEL_48:
       {
         PopAndFreeAlwaysW32ThreadLock((__int64)&v29, v20);
       }
-      xxxSendNotifyMessage(a1, 21LL, 0LL, 0LL, 1);
+      xxxSendNotifyMessage(a1, 0x15u, 0LL, 0LL, 1);
       xxxRealizeDesktop((HWND)a1);
       CurrentProcessId = (unsigned int)PsGetCurrentProcessId();
       xxxSetWindowLong((struct tagWND *)a1, 0LL, CurrentProcessId, 0, 0);
@@ -167,7 +167,7 @@ LABEL_48:
           }
           if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v15) + 20328) + 48LL) & 1) != 0 )
           {
-            xxxSendNotifyMessage(-1LL, 785LL, *a1, 0LL, 1);
+            xxxSendNotifyMessage((struct tagTHREADINFO **)0xFFFFFFFFFFFFFFFFLL, 0x311u, (HDC)*a1, 0LL, 1);
             v18 = W32GetUserSessionState(v17);
             *(_DWORD *)(*(_QWORD *)(v18 + 20328) + 48LL) &= ~1u;
           }

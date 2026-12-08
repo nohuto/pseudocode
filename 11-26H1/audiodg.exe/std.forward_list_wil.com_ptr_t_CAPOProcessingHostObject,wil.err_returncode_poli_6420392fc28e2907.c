@@ -27,7 +27,7 @@ __int64 __fastcall std::forward_list<wil::com_ptr_t<CAPOProcessingHostObject,wil
   v4 = std::_Allocate<16,std::_Default_allocate_traits>(0x10uLL);
   wil::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>::com_ptr_t<IStreamInstanceInternal,wil::err_returncode_policy>(
     v4 + 1,
-    *a2);
+    (struct IPropertyStore *)*a2);
   *v4 = *a1;
   v7 = 0LL;
   *a1 = v4;

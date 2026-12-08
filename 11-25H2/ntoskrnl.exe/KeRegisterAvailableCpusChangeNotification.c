@@ -30,9 +30,9 @@ __int64 __fastcall KeRegisterAvailableCpusChangeNotification(
   unsigned __int64 *v13; // rbp
   __int64 *v14; // rax
   __int64 *v15; // r15
-  __int64 *v16; // rcx
-  __int64 v17; // rax
-  __int64 **v18; // rdx
+  ULONGLONG **v16; // rcx
+  ULONGLONG *v17; // rax
+  ULONGLONG **v18; // rdx
   ULONGLONG *v19; // rbp
   __int64 *v20; // rax
   signed __int8 v21; // cf
@@ -67,18 +67,18 @@ __int64 __fastcall KeRegisterAvailableCpusChangeNotification(
       *((_BYTE *)v15 + 10) = 1;
     }
     *v11 = Object;
-    v16 = (__int64 *)(v11 + 1);
-    v17 = (__int64)(Object[56] + 5);
-    v18 = (__int64 **)Object[56][6];
-    if ( *v18 != (__int64 *)v17 )
+    v16 = (ULONGLONG **)(v11 + 1);
+    v17 = Object[56] + 5;
+    v18 = (ULONGLONG **)Object[56][6];
+    if ( *v18 != v17 )
     {
 LABEL_17:
       __fastfail(3u);
     }
     *v16 = v17;
-    v11[2] = (ULONGLONG **)v18;
-    *v18 = v16;
-    *(_QWORD *)(v17 + 8) = v16;
+    v11[2] = v18;
+    *v18 = (ULONGLONG *)v16;
+    v17[1] = (ULONGLONG)v16;
     v19 = Object[56];
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v19 + 4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
@@ -123,7 +123,7 @@ LABEL_17:
     {
       if ( Object[56][1] != KiCpuSetSequence || Object[56][2] != KiForceParkingSequence )
       {
-        KiUpdateProcessAvailableCpuState((__int64)Object, 0);
+        KiUpdateProcessAvailableCpuState((struct _KPROCESS *)Object, 0);
       }
       v25 = *Object[56];
     }

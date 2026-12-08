@@ -68,7 +68,7 @@ __int64 __fastcall PfpFileBuildReadSupport(_QWORD *a1, _DWORD *a2, unsigned int 
   }
   else
   {
-    PfpFileSetupObjectAttributes((__int64)a1, (__int64)a2, a3, (__int64)&v29, (__int64)&ObjectAttributes, &v34);
+    PfpFileSetupObjectAttributes((__int64)a1, (__int64)a2, a3, (__int64)&v29, &ObjectAttributes, &v34);
     v16 = PfpOpenHandleCreate(
             (__int64)&v30,
             a1[5],

@@ -73,7 +73,7 @@ __int64 __fastcall WfpAleAuthorizeConnect(
   unsigned __int64 v40; // r10
   volatile signed __int32 *v41; // rax
   __int16 v42; // dx
-  __int64 v43; // rcx
+  unsigned int *v43; // rcx
   __int64 OriginalRedirectRecordInList; // rax
   __int64 v45; // rcx
   __int64 v46; // rax
@@ -322,14 +322,14 @@ LABEL_62:
     {
       v45 = 76LL;
     }
-    v43 = OriginalRedirectRecordInList + v45;
+    v43 = (unsigned int *)(OriginalRedirectRecordInList + v45);
   }
   else
   {
     v42 = *((_WORD *)SpinLock + 30);
-    v43 = (__int64)a4;
+    v43 = a4;
   }
-  v46 = WfpAleValidateRemoteAddressAndProxyInRecord(v43, v42, a11);
+  v46 = WfpAleValidateRemoteAddressAndProxyInRecord((__int64)v43, v42, a11);
   LODWORD(v20) = v46;
   if ( !v46 )
   {

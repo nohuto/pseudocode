@@ -12,7 +12,7 @@
 __int64 __fastcall CLockScreenCallBroker::EndCall(HWND *this, const struct _GUID *a2, struct _FILETIME a3)
 {
   unsigned int v6; // esi
-  __int64 v7; // rcx
+  HWND v7; // rcx
   DWORD dwHighDateTime; // [rsp+64h] [rbp+1Ch]
 
   dwHighDateTime = a3.dwHighDateTime;
@@ -29,11 +29,11 @@ __int64 __fastcall CLockScreenCallBroker::EndCall(HWND *this, const struct _GUID
   if ( CLockScreenCallBroker::_ValidateConnectionGuid((CLockScreenCallBroker *)(this - 3), a2) )
   {
     CLockScreenCallBroker::_SetDeferralTimer(this - 3, a3);
-    v7 = (__int64)this[38];
+    v7 = this[38];
     if ( v7 )
     {
       *((_BYTE *)this + 200) = 1;
-      v6 = (*(__int64 (__fastcall **)(__int64, unsigned __int64))(*(_QWORD *)v7 + 48LL))(
+      v6 = (*(__int64 (__fastcall **)(HWND, unsigned __int64))(*(_QWORD *)v7 + 48LL))(
              v7,
              a3.dwLowDateTime + ((unsigned __int64)dwHighDateTime << 32));
     }
@@ -41,7 +41,7 @@ __int64 __fastcall CLockScreenCallBroker::EndCall(HWND *this, const struct _GUID
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 0x1000000) != 0 )
   {
     McTemplateU0jqq_EventWriteTransfer(
-      v7,
+      (__int64)v7,
       &LockScreenCallBroker_EndCall_Stop,
       (__int64)a2,
       dwHighDateTime,

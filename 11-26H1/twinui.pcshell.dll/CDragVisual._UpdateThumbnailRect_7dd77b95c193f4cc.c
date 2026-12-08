@@ -38,7 +38,7 @@ char __fastcall CDragVisual::_UpdateThumbnailRect(__int64 a1, int a2)
   LONG v24; // eax
   int v25; // r8d
   const struct Geometry::CRect *v26; // rdx
-  struct tagSIZE *v27; // rax
+  tagPOINT *v27; // rax
   BOOL v28; // r8d
   LONG *v29; // rax
   HWND v30; // rdx
@@ -89,13 +89,13 @@ LABEL_7:
       v11,
       (int *)&v57,
       (const struct tagSIZE *)&nNumber);
-    ScaledPoint = (LONG *)CDragVisual::_GetScaledPoint(a1, (__int64)&v58, 0);
+    ScaledPoint = (LONG *)CDragVisual::_GetScaledPoint(a1, &v58, 0);
     v14 = *(HWND *)(a1 + 152);
     v15 = *ScaledPoint;
     LODWORD(ScaledPoint) = ScaledPoint[1];
     v57.x = v15;
     v57.y = (int)ScaledPoint;
-    v16 = Geometry::CPoint::ScreenToClient(&v58, v14, (LONG *)&v57);
+    v16 = Geometry::CPoint::ScreenToClient(&v58, v14, &v57);
     x = nNumber.x;
     v17 = v16->x;
     v18 = MulDiv(nNumber.x, *(_DWORD *)(a1 + 332), 100);
@@ -158,13 +158,13 @@ LABEL_20:
       (int *)&v57,
       (const struct tagSIZE *)&nNumber);
     nNumber = *(tagPOINT *)Geometry::CSize::MulDiv((int *)&v57, (int *)&nNumber, 60, 100);
-    v39 = (LONG *)CDragVisual::_GetScaledPoint(a1, (__int64)&v58, 0);
+    v39 = (LONG *)CDragVisual::_GetScaledPoint(a1, &v58, 0);
     v40 = *(HWND *)(a1 + 152);
     v41 = *v39;
     LODWORD(v39) = v39[1];
     v57.x = v41;
     v57.y = (int)v39;
-    v42 = Geometry::CPoint::ScreenToClient(&v58, v40, (LONG *)&v57);
+    v42 = Geometry::CPoint::ScreenToClient(&v58, v40, &v57);
     x = nNumber.x;
     v43 = v42->x;
     v44 = MulDiv(nNumber.x, *(_DWORD *)(a1 + 332), 100);
@@ -176,7 +176,7 @@ LABEL_20:
     v57.y = v46 - nNumber.y / 2;
     v47 = &nNumber;
 LABEL_21:
-    v36 = Geometry::CPoint::ScreenToClient(v47, *(HWND *)(a1 + 152), (LONG *)p_nNumber);
+    v36 = Geometry::CPoint::ScreenToClient(v47, *(HWND *)(a1 + 152), p_nNumber);
     goto LABEL_22;
   }
   v9 = v8 - 1;
@@ -192,16 +192,16 @@ LABEL_21:
       v25,
       (int *)&v57,
       (const struct tagSIZE *)&nNumber);
-    v27 = (struct tagSIZE *)Geometry::CSize::MulDiv((int *)&v57, (int *)&nNumber, 125, 100);
+    v27 = (tagPOINT *)Geometry::CSize::MulDiv((int *)&v57, (int *)&nNumber, 125, 100);
     v28 = *(_DWORD *)(a1 + 148) == 6;
-    nNumber = (tagPOINT)*v27;
-    v29 = (LONG *)CDragVisual::_GetScaledPoint(a1, (__int64)&v58, v28);
+    nNumber = *v27;
+    v29 = (LONG *)CDragVisual::_GetScaledPoint(a1, &v58, v28);
     v30 = *(HWND *)(a1 + 152);
     v31 = *v29;
     LODWORD(v29) = v29[1];
     v57.x = v31;
     v57.y = (int)v29;
-    v32 = Geometry::CPoint::ScreenToClient(&v58, v30, (LONG *)&v57);
+    v32 = Geometry::CPoint::ScreenToClient(&v58, v30, &v57);
     x = nNumber.x;
     v33 = v32->x;
     v34 = MulDiv(nNumber.x, *(_DWORD *)(a1 + 332), 100);
@@ -209,7 +209,7 @@ LABEL_21:
     v4 = v33 - v34;
     v57.x = 0;
     v57.y = *(_DWORD *)(a1 + 196);
-    v36 = Geometry::CPoint::ScreenToClient(&v58, v35, (LONG *)&v57);
+    v36 = Geometry::CPoint::ScreenToClient(&v58, v35, &v57);
     y = nNumber.y;
 LABEL_22:
     v2 = v36->y;
@@ -228,7 +228,7 @@ LABEL_22:
 LABEL_13:
     v49 = *(HWND *)(a1 + 152);
     nNumber.y = v24;
-    nNumber = *Geometry::CPoint::ScreenToClient(&v57, v49, (LONG *)&nNumber);
+    nNumber = *Geometry::CPoint::ScreenToClient(&v57, v49, &nNumber);
     v4 = nNumber.x;
     v2 = nNumber.y;
     goto LABEL_23;

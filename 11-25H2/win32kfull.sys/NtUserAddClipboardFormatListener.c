@@ -30,7 +30,7 @@ __int64 __fastcall NtUserAddClipboardFormatListener(__int64 a1)
   {
     goto LABEL_11;
   }
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v4);
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
   v8 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {

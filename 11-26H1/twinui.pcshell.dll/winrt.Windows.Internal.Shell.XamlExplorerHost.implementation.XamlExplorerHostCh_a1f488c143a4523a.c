@@ -21,9 +21,9 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
         __int64 a1,
         __int64 a2)
 {
-  __int64 *v4; // rax
+  struct IUnknown *v4; // rax
   __int64 *v5; // rbx
-  _QWORD *v6; // rdi
+  __int64 v6; // rdi
   __int64 v7; // rcx
   __int64 v8; // rax
   _QWORD *v9; // r14
@@ -37,14 +37,14 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   __int64 v17; // [rsp+90h] [rbp+30h] BYREF
   __int64 v18; // [rsp+98h] [rbp+38h] BYREF
 
-  v4 = (__int64 *)winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource((winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *)&v17);
+  v4 = (struct IUnknown *)winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource::DesktopWindowXamlSource((winrt::Windows::UI::Xaml::Hosting::DesktopWindowXamlSource *)&v17);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 32), v4);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
   winrt::impl::as<IDesktopWindowXamlSourceNative2,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
     &v14,
     *(__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))(a1 + 32));
   v5 = (__int64 *)(a1 + 56);
-  v6 = (_QWORD *)(a1 + 56);
+  v6 = a1 + 56;
   if ( (__int64 *)(a1 + 56) == &v14 )
   {
     v8 = v14;
@@ -54,7 +54,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
     if ( *v5 )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)(a1 + 56));
-      v6 = (_QWORD *)(a1 + 56);
+      v6 = a1 + 56;
     }
     v7 = v14;
     v8 = 0LL;
@@ -65,7 +65,7 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   if ( v8 )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v14);
-    v9 = v6;
+    v9 = (_QWORD *)v6;
   }
   v15 = 0;
   v16 = 0LL;

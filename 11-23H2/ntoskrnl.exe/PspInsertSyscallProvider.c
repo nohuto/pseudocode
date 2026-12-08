@@ -14,7 +14,7 @@
 __int64 __fastcall PspInsertSyscallProvider(__int64 a1)
 {
   struct _KTHREAD *CurrentThread; // rax
-  _QWORD *v3; // rax
+  __int64 *v3; // rax
   unsigned int v4; // edi
   volatile signed __int64 *v6; // [rsp+30h] [rbp+8h] BYREF
 
@@ -24,7 +24,7 @@ __int64 __fastcall PspInsertSyscallProvider(__int64 a1)
   ExAcquirePushLockExclusiveEx(&PspSyscallProviderRegistrationLock, 0);
   if ( (unsigned int)PspLookupSyscallProviderByIdNoLock((_QWORD *)(a1 + 16), &v6) == -1073741275 )
   {
-    v3 = off_140D53328;
+    v3 = (__int64 *)off_140D53328;
     if ( *off_140D53328 != (_UNKNOWN *)&PspSyscallProviders )
     {
       __fastfail(3u);
@@ -41,7 +41,7 @@ __int64 __fastcall PspInsertSyscallProvider(__int64 a1)
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PspSyscallProviderRegistrationLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PspSyscallProviderRegistrationLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PspSyscallProviderRegistrationLock);
   }
   KeAbPostRelease((ULONG_PTR)&PspSyscallProviderRegistrationLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

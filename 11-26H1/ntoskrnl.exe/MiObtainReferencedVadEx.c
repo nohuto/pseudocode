@@ -77,11 +77,12 @@ ULONG_PTR __fastcall MiObtainReferencedVadEx(unsigned __int64 a1, char a2, int *
   LONG *v16; // rcx
   bool v17; // zf
   LONG *v19; // rcx
-  int v20; // r15d
-  unsigned __int64 v21; // r14
-  AutoBoost *v22; // rax
-  AutoBoost *v23; // rdi
-  int v24; // eax
+  struct _KLOCK_ENTRIES *v20; // r9
+  int v21; // r15d
+  unsigned __int64 v22; // r14
+  AutoBoost *v23; // rax
+  AutoBoost *v24; // rdi
+  int v25; // eax
 
   *a3 = 0;
   CurrentThread = KeGetCurrentThread();
@@ -217,29 +218,29 @@ LABEL_30:
   {
     return Flink;
   }
-  v20 = a2 & 2;
-  if ( v20 )
+  v21 = a2 & 2;
+  if ( v21 )
   {
     MiLockVadShared((__int64)CurrentThread, Flink);
   }
   else
   {
     --CurrentThread->SpecialApcDisable;
-    v22 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(Flink + 40), 0LL);
-    v23 = v22;
+    v23 = (AutoBoost *)KeAbPreAcquire(Flink + 40, 0LL, 0LL, v20);
+    v24 = v23;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(Flink + 40), 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(Flink + 40), v22, (struct _KTHREAD *)(Flink + 40));
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(Flink + 40), v23, (struct _KTHREAD *)(Flink + 40));
     }
-    if ( v23 )
+    if ( v24 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
-        *((_BYTE *)v23 + 33) |= 2u;
+        *((_BYTE *)v24 + 33) |= 2u;
       }
       else
       {
-        *((_BYTE *)v23 + 10) = 1;
+        *((_BYTE *)v24 + 10) = 1;
       }
     }
     LODWORD(CurrentThread[1].Queue) |= 0x80u;
@@ -251,30 +252,30 @@ LABEL_30:
   }
   if ( (*(_DWORD *)(Flink + 48) & 1) != 0 )
   {
-    if ( v20 )
+    if ( v21 )
     {
       MiUnlockVadShared((__int64)CurrentThread, Flink);
       MiLockVad((__int64)CurrentThread, Flink);
     }
     MiWaitForVadDeletion(Flink);
     MiUnlockAndDereferenceVad(Flink);
-    v24 = -1073741558;
+    v25 = -1073741558;
     if ( (Process[1].DirectoryTableBase & 0x2000000000LL) == 0 )
     {
-      v24 = -1073741664;
+      v25 = -1073741664;
     }
-    *a3 = v24;
+    *a3 = v25;
     return 0LL;
   }
   else
   {
-    v21 = a1 >> 12;
-    if ( v21 >= (*(unsigned int *)(Flink + 24) | ((unsigned __int64)*(unsigned __int8 *)(Flink + 32) << 32))
-      && v21 <= (*(unsigned int *)(Flink + 28) | ((unsigned __int64)*(unsigned __int8 *)(Flink + 33) << 32)) )
+    v22 = a1 >> 12;
+    if ( v22 >= (*(unsigned int *)(Flink + 24) | ((unsigned __int64)*(unsigned __int8 *)(Flink + 32) << 32))
+      && v22 <= (*(unsigned int *)(Flink + 28) | ((unsigned __int64)*(unsigned __int8 *)(Flink + 33) << 32)) )
     {
       return Flink;
     }
-    if ( v20 )
+    if ( v21 )
     {
       MiUnlockAndDereferenceVadShared(Flink);
     }

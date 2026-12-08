@@ -20,8 +20,8 @@ __int64 __fastcall KeQueryEffectivePriorityThread(struct _KTHREAD *a1)
 {
   unsigned int EffectivePriorityThreadWithStateLock; // edi
   unsigned int Priority; // eax
-  unsigned __int8 State; // r15
-  __int64 v6; // rsi
+  volatile unsigned __int8 State; // r15
+  struct _KPRCB *v6; // rsi
   volatile __int64 *v7; // r12
   unsigned __int64 v8; // rcx
   __int64 v9; // r14
@@ -43,7 +43,7 @@ __int64 __fastcall KeQueryEffectivePriorityThread(struct _KTHREAD *a1)
   }
   if ( (KiVelocityFlags & 0x2000000) == 0 )
   {
-    return (unsigned int)KiQueryEffectivePriorityThread((__int64)a1, 0LL);
+    return (unsigned int)KiQueryEffectivePriorityThread(a1, 0LL);
   }
   if ( (unsigned int)KiVelocityEffectivePriorityNotAlwaysRankBiasedVariant > 1 )
   {
@@ -51,7 +51,7 @@ __int64 __fastcall KeQueryEffectivePriorityThread(struct _KTHREAD *a1)
     {
       return (unsigned __int8)a1->Priority;
     }
-    return (unsigned int)KiQueryEffectivePriorityThread((__int64)a1, 0LL);
+    return (unsigned int)KiQueryEffectivePriorityThread(a1, 0LL);
   }
   Priority = (unsigned __int8)a1->Priority;
   v19 = 0;
@@ -62,7 +62,7 @@ __int64 __fastcall KeQueryEffectivePriorityThread(struct _KTHREAD *a1)
     return EffectivePriorityThreadWithStateLock;
   }
   v20 = 0LL;
-  KiAcquireThreadLockRaiseToDpc((__int64)a1, &v19);
+  KiAcquireThreadLockRaiseToDpc(a1, &v19);
   while ( 1 )
   {
     while ( 1 )
@@ -83,9 +83,9 @@ LABEL_25:
           NextProcessor = a1->NextProcessor;
           if ( (int)NextProcessor >= 0 )
           {
-            v6 = *((_QWORD *)&KiProcessorBlock + NextProcessor);
+            v6 = (struct _KPRCB *)*((_QWORD *)&KiProcessorBlock + NextProcessor);
             KiAcquirePrcbLocksForIsolationUnit(v6, 0, (unsigned __int64 *)&v20);
-            if ( a1 == *(struct _KTHREAD **)(v6 + 8) )
+            if ( a1 == v6->CurrentThread )
             {
               goto LABEL_20;
             }
@@ -116,9 +116,9 @@ LABEL_25:
           v9 = a1->NextProcessor;
           if ( (int)v9 >= 0 )
           {
-            v6 = *((_QWORD *)&KiProcessorBlock + v9);
+            v6 = (struct _KPRCB *)*((_QWORD *)&KiProcessorBlock + v9);
             KiAcquirePrcbLocksForIsolationUnit(v6, 0, (unsigned __int64 *)&v20);
-            if ( a1 == *(struct _KTHREAD **)(v6 + 16) )
+            if ( a1 == v6->NextThread )
             {
               goto LABEL_20;
             }
@@ -135,7 +135,7 @@ LABEL_25:
       {
         break;
       }
-      v6 = *((_QWORD *)&KiProcessorBlock + v12);
+      v6 = (struct _KPRCB *)*((_QWORD *)&KiProcessorBlock + v12);
       KiAcquirePrcbLocksForIsolationUnit(v6, 0, (unsigned __int64 *)&v20);
       if ( a1->WaitBlockFill6[68] == 1 && a1->NextProcessor == (_DWORD)v12 )
       {
@@ -201,10 +201,10 @@ LABEL_49:
       goto LABEL_49;
     }
 LABEL_50:
-    EffectivePriorityThreadWithStateLock = KiQueryEffectivePriorityThreadWithStateLock((__int64)a1);
+    EffectivePriorityThreadWithStateLock = KiQueryEffectivePriorityThreadWithStateLock(a1);
   }
 LABEL_22:
-  KiReleaseThreadStateLock(v8, v6, &v20, (__int64)v7, (volatile signed __int64 **)&v18);
-  KiReleaseThreadLockLowerIrql((__int64)a1, v19);
+  KiReleaseThreadStateLock(v8, (__int64)v6, &v20, (__int64)v7, (volatile signed __int64 **)&v18);
+  KiReleaseThreadLockLowerIrql(a1, v19);
   return EffectivePriorityThreadWithStateLock;
 }

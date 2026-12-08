@@ -18,10 +18,10 @@ void __fastcall IppGarbageCollectPaths(__int64 a1)
   _LIST_ENTRY *v5; // rax
   _LIST_ENTRY *Blink; // rax
   __int64 v7; // r9
-  __int64 *v8; // rsi
+  __int64 v8; // rsi
   __int64 *v9; // rbx
   _RTL_DYNAMIC_HASH_TABLE *v10; // r14
-  __int64 *v11; // rbp
+  __int64 v11; // rbp
   __int64 *v12; // rdi
   __int64 v13; // rdx
   __int64 **v14; // rax
@@ -61,16 +61,16 @@ LABEL_23:
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   RtlAcquireScalableWriteLock(a1 + 1280, &LockHandle);
-  v8 = (__int64 *)(a1 + 1664);
+  v8 = a1 + 1664;
   v9 = *(__int64 **)(a1 + 1664);
   if ( v9 != (__int64 *)(a1 + 1664) )
   {
     v10 = (_RTL_DYNAMIC_HASH_TABLE *)(a1 + 1624);
-    v11 = (__int64 *)(a1 + 1680);
+    v11 = a1 + 1680;
     do
     {
       v12 = (__int64 *)*v9;
-      if ( v9 != v11 )
+      if ( v9 != (__int64 *)v11 )
       {
         v13 = v9[9];
         if ( (*(_BYTE *)(*(_QWORD *)(v13 + 8) + 392LL) & 1) != 0
@@ -95,7 +95,7 @@ LABEL_23:
       }
       v9 = v12;
     }
-    while ( v12 != v8 );
+    while ( v12 != (__int64 *)v8 );
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
 }

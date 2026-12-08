@@ -37,16 +37,16 @@ void __fastcall KiGroupSchedulingQuantumEnd(struct _KPRCB *a1, __int64 *a2, _QWO
   _KSCHEDULING_GROUP *volatile SchedulingGroup; // rsi
   char v14; // al
   char v15; // r14
-  __int64 v16; // r12
+  struct _KTHREAD *v16; // r12
   __int64 v17; // rdi
   int v18; // r13d
   char v19; // si
   __int64 v20; // rcx
   char v21; // r11
-  _QWORD *v22; // rdi
+  struct _KTHREAD **v22; // rdi
   __int64 *v23; // r15
   char v24; // r11
-  __int64 p_DeferredDispatchInterrupts; // r14
+  _KSOFTWARE_INTERRUPT_BATCH *p_DeferredDispatchInterrupts; // r14
   __int64 v26; // rcx
   _QWORD *v27; // r10
   char v28; // dl
@@ -64,12 +64,12 @@ void __fastcall KiGroupSchedulingQuantumEnd(struct _KPRCB *a1, __int64 *a2, _QWO
   char v40; // r15
   char v41; // [rsp+20h] [rbp-E0h]
   char v42; // [rsp+21h] [rbp-DFh]
-  _QWORD *v44; // [rsp+28h] [rbp-D8h] BYREF
+  struct _KTHREAD *v44; // [rsp+28h] [rbp-D8h] BYREF
   __int64 *v45; // [rsp+30h] [rbp-D0h]
   _KTHREAD *v46; // [rsp+38h] [rbp-C8h]
   _DWORD v47[84]; // [rsp+40h] [rbp-C0h] BYREF
 
-  v44 = a3;
+  v44 = (struct _KTHREAD *)a3;
   v45 = a2;
   memset(v47, 0, sizeof(v47));
   v41 = 0;
@@ -78,7 +78,7 @@ void __fastcall KiGroupSchedulingQuantumEnd(struct _KPRCB *a1, __int64 *a2, _QWO
   KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, a2);
   if ( SharedUserData.TickCountQuad > a1->GenerationTarget )
   {
-    KiGroupSchedulingGenerationEnd((__int64)a1, a2, SharedUserData.TickCountQuad);
+    KiGroupSchedulingGenerationEnd(a1, a2, SharedUserData.TickCountQuad);
     return;
   }
   v9 = (volatile signed __int64 *)a3[13];
@@ -157,8 +157,8 @@ LABEL_10:
         v11 = *(_QWORD *)(v11 + 408);
         if ( !v11 )
         {
-          v16 = (__int64)v44;
-          v17 = v44[13];
+          v16 = v44;
+          v17 = (__int64)v44->SchedulingGroup;
           if ( v17 )
           {
             v17 += a1->ScbOffset;
@@ -253,13 +253,13 @@ LABEL_38:
             if ( KiShouldPreemptionBeDeferred(v20) )
             {
               v19 = 0;
-              if ( (*(_DWORD *)(v16 + 120) & 0xC00) == 0 )
+              if ( (*((_DWORD *)&v16->0 + 1) & 0xC00) == 0 )
               {
                 v19 = v18;
               }
             }
           }
-          v22 = v44;
+          v22 = (struct _KTHREAD **)v44;
           if ( v21 || v44 || v19 )
           {
             v23 = v45;
@@ -267,25 +267,25 @@ LABEL_38:
             if ( v24 )
             {
               KiCompleteRescheduleContext(v47, (__int64)a1);
-              p_DeferredDispatchInterrupts = (__int64)&a1->DeferredDispatchInterrupts;
-              KiFlushSoftwareInterruptBatch((__int64)&a1->DeferredDispatchInterrupts);
+              p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
+              KiFlushSoftwareInterruptBatch(&a1->DeferredDispatchInterrupts);
             }
             else
             {
-              p_DeferredDispatchInterrupts = (__int64)&a1->DeferredDispatchInterrupts;
+              p_DeferredDispatchInterrupts = &a1->DeferredDispatchInterrupts;
             }
             if ( v22 )
             {
               v40 = 0;
-              v44 = (_QWORD *)*v22;
+              v44 = *v22;
               do
               {
                 KiDeferredReadySingleThread(a1, (__int64)(v22 - 27), (__int64)&v44);
-                v22 = v44;
+                v22 = (struct _KTHREAD **)v44;
                 v40 += v18;
                 if ( v44 )
                 {
-                  v44 = (_QWORD *)*v44;
+                  v44 = *(struct _KTHREAD **)&v44->Header.Lock;
                 }
                 if ( (v40 & 0xF) == 0 )
                 {

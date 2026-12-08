@@ -14,7 +14,7 @@
 __int64 __fastcall SendRemotingMetaData(__int64 a1)
 {
   unsigned int v2; // ebx
-  __int64 v3; // rax
+  struct ID3D11Texture2D *v3; // rax
   __int64 (__fastcall ***v4)(_QWORD, GUID *, __int64 *); // rbx
   int v5; // eax
   __int64 v6; // rdx
@@ -25,10 +25,10 @@ __int64 __fastcall SendRemotingMetaData(__int64 a1)
 
   wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
     &v11,
-    **((_QWORD **)g_pComposition + 82));
+    **((struct ID3D11Texture2D ***)g_pComposition + 82));
   if ( v11 )
   {
-    v3 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 224LL))(v11);
+    v3 = (struct ID3D11Texture2D *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 224LL))(v11);
     wil::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>::com_ptr_t<IMonitorTarget,wil::err_returncode_policy>(
       &v10,
       v3);

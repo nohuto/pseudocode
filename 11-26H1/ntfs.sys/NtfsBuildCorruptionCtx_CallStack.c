@@ -57,7 +57,7 @@ __int64 __fastcall NtfsBuildCorruptionCtx_CallStack(__int64 *a1, __int64 a2, int
   __int64 v39; // [rsp+90h] [rbp-38h]
   char *v40; // [rsp+98h] [rbp-30h]
   USHORT v41; // [rsp+E8h] [rbp+20h]
-  int v43; // [rsp+F0h] [rbp+28h]
+  int v42; // [rsp+F0h] [rbp+28h]
 
   v38 = 0LL;
   v32 = 0;
@@ -67,7 +67,7 @@ __int64 __fastcall NtfsBuildCorruptionCtx_CallStack(__int64 *a1, __int64 a2, int
   v7 = v34;
   RtlInitAnsiString(&v38, 0LL);
   v8 = *(_DWORD *)(v34 + 4);
-  v43 = v8;
+  v42 = v8;
   v33 = v8;
   PoolWithTag = (PVOID *)ExAllocatePoolWithTag(PoolType, 0x200uLL, 'cFtN');
   v10 = PoolWithTag;
@@ -189,7 +189,7 @@ __int64 __fastcall NtfsBuildCorruptionCtx_CallStack(__int64 *a1, __int64 a2, int
           }
         }
       }
-      v8 = v43;
+      v8 = v42;
       v6 = 1;
     }
     v10 = v31;

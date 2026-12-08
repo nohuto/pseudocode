@@ -13,11 +13,11 @@
 void __fastcall _PrepareDismissAnimation__Q__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__SwitcherControlBase_2345_UE_AAAXXZ(
         __int64 (__fastcall ***a1)(_QWORD, void *, __int64 *))
 {
-  __int64 v1; // rdi
+  struct IUnknown *v1; // rdi
   int v2; // eax
   int v3; // ebx
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v5; // [rsp+38h] [rbp+10h]
+  struct IUnknown *v4; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown *v5; // [rsp+38h] [rbp+10h]
 
   v1 = 0LL;
   v4 = 0LL;
@@ -26,12 +26,12 @@ void __fastcall _PrepareDismissAnimation__Q__ISwitcherControlBasePublicNonVirtua
     v2 = (**a1)(
            a1,
            &_uuidof__AU__ISwitcherControlBasePublicNonVirtuals_Switcher_Experiences_ComposableShell_WindowsInternal__,
-           &v4);
+           (__int64 *)&v4);
     __abi_ThrowIfFailed(v2);
     v1 = v4;
   }
   v5 = v1;
-  v3 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 336LL))(v1);
+  v3 = ((__int64 (__fastcall *)(struct IUnknown *))v1->lpVtbl[14].QueryInterface)(v1);
   __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v1);
   __abi_ThrowIfFailed(v3);
 }

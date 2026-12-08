@@ -6,31 +6,31 @@
  *     RtlGUIDFromString
  */
 
-bool __fastcall PiDevCfgParseInterfaceKeyName(__int64 a1, GUID *a2, __int64 *a3)
+bool __fastcall PiDevCfgParseInterfaceKeyName(UNICODE_STRING *a1, GUID *a2, __int64 *a3)
 {
-  unsigned __int16 v5; // ax
+  unsigned __int16 MaximumLength; // ax
   NTSTATUS v6; // eax
-  __int64 v7; // r8
-  __int16 v8; // cx
+  wchar_t *Buffer; // r8
+  wchar_t v8; // cx
   UNICODE_STRING v10; // [rsp+20h] [rbp-18h] BYREF
 
   *(_DWORD *)(&v10.MaximumLength + 1) = 0;
-  if ( *(_WORD *)a1 < 0x4Cu )
+  if ( a1->Length < 0x4Cu )
   {
     goto LABEL_7;
   }
-  v10.Buffer = *(wchar_t **)(a1 + 8);
-  v5 = *(_WORD *)(a1 + 2);
+  v10.Buffer = a1->Buffer;
+  MaximumLength = a1->MaximumLength;
   v10.Length = 76;
-  v10.MaximumLength = v5;
+  v10.MaximumLength = MaximumLength;
   v6 = RtlGUIDFromString(&v10, a2);
   if ( v6 >= 0 )
   {
-    v7 = *(_QWORD *)(a1 + 8);
-    v8 = *(_WORD *)(v7 + 76);
+    Buffer = a1->Buffer;
+    v8 = Buffer[38];
     if ( v8 == 35 )
     {
-      *a3 = (v7 + 78) & -(__int64)(*(_WORD *)(v7 + 78) != 0);
+      *a3 = (unsigned __int64)(Buffer + 39) & -(__int64)(Buffer[39] != 0);
       return v6 >= 0;
     }
     if ( !v8 )

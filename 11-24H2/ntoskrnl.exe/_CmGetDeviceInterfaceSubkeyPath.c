@@ -22,10 +22,10 @@ __int64 __fastcall CmGetDeviceInterfaceSubkeyPath(
 {
   wchar_t *v6; // r14
   int v7; // edi
-  _WORD *v8; // rbx
+  const WCHAR *v8; // rbx
   unsigned __int64 Length; // r8
   _QWORD *v12; // rdx
-  _WORD *i; // rax
+  const WCHAR *i; // rax
   unsigned __int64 v14; // rbx
   unsigned int inited; // edi
   WCHAR *v17; // rcx
@@ -51,7 +51,7 @@ __int64 __fastcall CmGetDeviceInterfaceSubkeyPath(
   char v37; // al
   STRSAFE_LPWSTR v38; // r15
   __int64 v39; // rcx
-  signed __int64 v40; // r12
+  char *v40; // r12
   STRSAFE_LPWSTR v41; // rdx
   wchar_t v42; // ax
   STRSAFE_LPWSTR v43; // rax
@@ -325,7 +325,7 @@ __int64 __fastcall CmGetDeviceInterfaceSubkeyPath(
   else
   {
     v39 = a6;
-    v40 = (char *)a2 - (char *)v38;
+    v40 = (char *)((char *)a2 - (char *)v38);
     v41 = v38;
     v26 = 0LL;
     do
@@ -334,7 +334,7 @@ __int64 __fastcall CmGetDeviceInterfaceSubkeyPath(
       {
         break;
       }
-      v42 = *(STRSAFE_LPWSTR)((char *)v41 + v40);
+      v42 = *(STRSAFE_LPWSTR)((char *)v41 + (_QWORD)v40);
       if ( !v42 )
       {
         break;

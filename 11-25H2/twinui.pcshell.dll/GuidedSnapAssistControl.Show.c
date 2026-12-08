@@ -95,7 +95,9 @@ void __fastcall GuidedSnapAssistControl::Show(GuidedSnapAssistControl *this, _QW
     (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v12 + 8LL))(v12);
   }
   v19 = v4;
-  wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(&v20, *a3);
+  wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
+    &v20,
+    (struct IInspectable *)*a3);
   v21 = ppAgileReference;
   if ( ppAgileReference )
   {

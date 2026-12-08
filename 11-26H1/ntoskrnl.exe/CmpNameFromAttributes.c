@@ -62,7 +62,7 @@ __int64 __fastcall CmpNameFromAttributes(volatile void *Source, char a2, UNICODE
   {
     RtlCopyVolatileMemory(Destination, Source, 0x30uLL);
   }
-  appended = CmpCaptureUnicodeString((__int64)Sourcea, *(unsigned int **)&Destination[1], a2);
+  appended = CmpCaptureUnicodeString((UNICODE_STRING *)Sourcea, *(unsigned int **)&Destination[1], a2);
   ReturnLength[4] = appended;
   if ( appended < 0 )
   {

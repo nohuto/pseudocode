@@ -38,7 +38,7 @@ void __fastcall KiDeliverApc(char a1, __int64 (__fastcall *Flink)(int, int, int,
   __int64 (__fastcall **v11)(int, int, int, int, __int64); // r14
   unsigned __int8 CurrentIrql; // cl
   unsigned int v13; // esi
-  __int64 v14; // rsi
+  char *v14; // rsi
   __int64 v15; // rcx
   __int64 (__fastcall **v16)(int, int, int, int, __int64); // rax
   unsigned __int8 v17; // cl
@@ -53,25 +53,26 @@ void __fastcall KiDeliverApc(char a1, __int64 (__fastcall *Flink)(int, int, int,
   char v26; // r15
   _LIST_ENTRY *i; // rcx
   __int64 v28; // rsi
-  struct _LIST_ENTRY *v29; // rax
-  struct _LIST_ENTRY *v30; // r8
-  unsigned __int8 v31; // al
+  __int64 (__fastcall *v29)(__int64, __int64 *, __int64 *, __int64 *, __int64 *); // rdx
+  struct _LIST_ENTRY *v30; // rax
+  struct _LIST_ENTRY *v31; // r8
   unsigned __int8 v32; // al
+  unsigned __int8 v33; // al
   struct _LIST_ENTRY *j; // rcx
-  signed __int32 v34[8]; // [rsp+0h] [rbp-70h] BYREF
-  struct _LIST_ENTRY *v35; // [rsp+40h] [rbp-30h] BYREF
+  signed __int32 v35[8]; // [rsp+0h] [rbp-70h] BYREF
+  struct _LIST_ENTRY *v36; // [rsp+40h] [rbp-30h] BYREF
   struct _LIST_ENTRY *Blink; // [rsp+48h] [rbp-28h] BYREF
-  _KTRAP_FRAME *v37; // [rsp+50h] [rbp-20h]
+  _KTRAP_FRAME *v38; // [rsp+50h] [rbp-20h]
   ULONG_PTR BugCheckParameter1; // [rsp+58h] [rbp-18h]
-  __int64 v39; // [rsp+A8h] [rbp+38h]
-  struct _LIST_ENTRY *v40; // [rsp+B0h] [rbp+40h] BYREF
-  struct _LIST_ENTRY *v41; // [rsp+B8h] [rbp+48h] BYREF
+  __int64 (__fastcall *v40)(int, int, int, int, __int64); // [rsp+A8h] [rbp+38h]
+  struct _LIST_ENTRY *v41; // [rsp+B0h] [rbp+40h] BYREF
+  struct _LIST_ENTRY *v42; // [rsp+B8h] [rbp+48h] BYREF
 
-  v39 = (__int64)Flink;
+  v40 = Flink;
   Blink = 0LL;
-  v40 = 0LL;
-  v35 = 0LL;
   v41 = 0LL;
+  v36 = 0LL;
+  v42 = 0LL;
   if ( a3 )
   {
     v5 = *(_WORD *)(a3 + 368);
@@ -94,13 +95,13 @@ void __fastcall KiDeliverApc(char a1, __int64 (__fastcall *Flink)(int, int, int,
   v8 = CurrentThread->SpecialApcDisable == 0;
   TrapFrame = CurrentThread->TrapFrame;
   Process = (ULONG_PTR)CurrentThread->ApcState.Process;
-  v37 = TrapFrame;
+  v38 = TrapFrame;
   BugCheckParameter1 = Process;
   CurrentThread->TrapFrame = (_KTRAP_FRAME *)a3;
   CurrentThread->ApcState.KernelApcPending = 0;
   if ( v8 )
   {
-    _InterlockedOr(v34, 0);
+    _InterlockedOr(v35, 0);
     v11 = (__int64 (__fastcall **)(int, int, int, int, __int64))&CurrentThread->152;
     while ( 1 )
     {
@@ -142,20 +143,20 @@ void __fastcall KiDeliverApc(char a1, __int64 (__fastcall *Flink)(int, int, int,
         break;
       }
       CurrentThread->ApcState.KernelApcPending = 0;
-      v14 = (__int64)Flink - 16;
+      v14 = (char *)Flink - 16;
       _m_prefetchw((char *)Flink - 16);
-      v40 = (struct _LIST_ENTRY *)*((_QWORD *)Flink + 4);
+      v41 = (struct _LIST_ENTRY *)*((_QWORD *)Flink + 4);
       Blink = (struct _LIST_ENTRY *)*((_QWORD *)Flink + 5);
-      v35 = (struct _LIST_ENTRY *)*((_QWORD *)Flink + 6);
-      v41 = (struct _LIST_ENTRY *)*((_QWORD *)Flink + 7);
-      if ( v40 )
+      v36 = (struct _LIST_ENTRY *)*((_QWORD *)Flink + 6);
+      v42 = (struct _LIST_ENTRY *)*((_QWORD *)Flink + 7);
+      if ( v41 )
       {
         if ( CurrentThread->ApcState.InProgressFlags || CurrentThread->KernelApcDisable )
         {
           CurrentThread->ThreadLock = 0LL;
           if ( KiIrqlFlags )
           {
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1LL);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
           }
           __writecr8(1uLL);
           goto LABEL_37;
@@ -176,19 +177,19 @@ void __fastcall KiDeliverApc(char a1, __int64 (__fastcall *Flink)(int, int, int,
         CurrentThread->ThreadLock = 0LL;
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1LL);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
         }
         __writecr8(1uLL);
         CurrentThread->ApcState.InProgressFlags = 1;
-        guard_dispatch_icall_no_overrides(v14, &v40, &Blink, &v35, &v41);
-        if ( v40 )
+        guard_dispatch_icall_no_overrides((__int64)v14, &v41, &Blink, &v36, &v42);
+        if ( v41 )
         {
           if ( KiIrqlFlags )
           {
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0LL);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 0);
           }
           __writecr8(0LL);
-          guard_dispatch_icall_no_overrides((__int64)Blink, v35, v41);
+          guard_dispatch_icall_no_overrides((__int64)Blink, v36, v42);
           v17 = KeGetCurrentIrql();
           if ( v17 != 1 )
           {
@@ -219,18 +220,18 @@ void __fastcall KiDeliverApc(char a1, __int64 (__fastcall *Flink)(int, int, int,
         CurrentThread->ThreadLock = 0LL;
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1LL);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
         }
         __writecr8(1uLL);
         CurrentThread->ApcState.InProgressFlags |= 2u;
-        guard_dispatch_icall_no_overrides(v14, &v40, &Blink, &v35, &v41);
+        guard_dispatch_icall_no_overrides((__int64)v14, &v41, &Blink, &v36, &v42);
         CurrentThread->ApcState.InProgressFlags &= ~2u;
       }
     }
     CurrentThread->ThreadLock = 0LL;
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1LL);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
     }
     __writecr8(1uLL);
 LABEL_36:
@@ -239,11 +240,11 @@ LABEL_36:
       v21 = &CurrentThread->ApcState.ApcListHead[1];
       if ( v21->Flink != v21 )
       {
-        v40 = 0LL;
+        v41 = 0LL;
         Blink = 0LL;
         v22 = 0;
-        v35 = 0LL;
-        v41 = 0LL;
+        v36 = 0LL;
+        v42 = 0LL;
         v23 = KeGetCurrentIrql();
         if ( v23 != 2 )
         {
@@ -284,50 +285,50 @@ LABEL_36:
           }
           v28 = (__int64)&i[-1];
           _m_prefetchw(&i[-1]);
-          Flink = (__int64 (__fastcall *)(int, int, int, int, __int64))i[1].Flink;
-          if ( Flink == KeSpecialUserApcKernelRoutine || v26 )
+          v29 = (__int64 (__fastcall *)(__int64, __int64 *, __int64 *, __int64 *, __int64 *))i[1].Flink;
+          if ( v29 == KeSpecialUserApcKernelRoutine || v26 )
           {
             break;
           }
         }
         v22 = 2;
-        if ( Flink != KeSpecialUserApcKernelRoutine )
+        if ( v29 != KeSpecialUserApcKernelRoutine )
         {
           v22 = 0;
         }
         if ( (BYTE1(i[-1].Flink) & 1) != 0 )
         {
           v22 = 6;
-          if ( Flink != KeSpecialUserApcKernelRoutine )
+          if ( v29 != KeSpecialUserApcKernelRoutine )
           {
             v22 = 4;
           }
         }
-        v40 = i[2].Flink;
+        v41 = i[2].Flink;
         Blink = i[2].Blink;
-        v35 = i[3].Flink;
-        v41 = i[3].Blink;
-        v29 = i->Flink;
-        if ( i->Flink->Blink != i || (v30 = i->Blink, v30->Flink != i) )
+        v36 = i[3].Flink;
+        v42 = i[3].Blink;
+        v30 = i->Flink;
+        if ( i->Flink->Blink != i || (v31 = i->Blink, v31->Flink != i) )
         {
 LABEL_52:
           __fastfail(3u);
         }
-        v30->Flink = v29;
-        v29->Blink = v30;
+        v31->Flink = v30;
+        v30->Blink = v31;
         BYTE2(i[4].Flink) = 0;
         if ( i != (_LIST_ENTRY *)16 )
         {
-          v31 = CurrentThread->ApcState.UserApcPendingAll;
-          if ( (v31 & 1) != 0 )
+          v32 = CurrentThread->ApcState.UserApcPendingAll;
+          if ( (v32 & 1) != 0 )
           {
-            v32 = v31 & 0xFE;
-            CurrentThread->ApcState.UserApcPendingAll = v32;
+            v33 = v32 & 0xFE;
+            CurrentThread->ApcState.UserApcPendingAll = v33;
             for ( j = v21->Flink; j != v21; j = j->Flink )
             {
-              if ( (__int64 (__fastcall *)(int, int, int, int, __int64))j[1].Flink == KeSpecialUserApcKernelRoutine )
+              if ( (__int64 (__fastcall *)(__int64, __int64 *, __int64 *, __int64 *, __int64 *))j[1].Flink == KeSpecialUserApcKernelRoutine )
               {
-                CurrentThread->ApcState.UserApcPendingAll = v32 | 1;
+                CurrentThread->ApcState.UserApcPendingAll = v33 | 1;
                 break;
               }
             }
@@ -337,28 +338,27 @@ LABEL_75:
         CurrentThread->ThreadLock = 0LL;
         if ( KiIrqlFlags )
         {
-          LOBYTE(Flink) = 1;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), Flink);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), 1u);
         }
         __writecr8(1uLL);
         if ( v28 )
         {
-          guard_dispatch_icall_no_overrides(v28, &v40, &Blink, &v35, &v41);
+          guard_dispatch_icall_no_overrides(v28, &v41, &Blink, &v36, &v42);
           if ( v26 )
           {
-            if ( !v40 )
+            if ( !v41 )
             {
               KeTestAlertThread(1);
               goto LABEL_37;
             }
             v22 |= 1u;
           }
-          KiInitializeUserApc(v39, a3, (__int64)v40, (__int64)Blink, (__int64)v35, (__int64)v41, v22);
+          KiInitializeUserApc((__int64)v40, a3, (__int64)v41, (__int64)Blink, (__int64)v36, (__int64)v42, v22);
         }
       }
     }
 LABEL_37:
-    TrapFrame = v37;
+    TrapFrame = v38;
   }
   v18 = (ULONG_PTR)CurrentThread->ApcState.Process;
   if ( v18 != BugCheckParameter1 )

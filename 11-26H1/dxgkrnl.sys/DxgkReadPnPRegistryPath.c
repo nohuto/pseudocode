@@ -37,7 +37,7 @@ __int64 __fastcall DxgkReadPnPRegistryPath(
     WdLogGlobalForLineNumber = 2569;
     return 3221225485LL;
   }
-  ULongFromUser = (unsigned int)RtlReadULongFromUser(a5);
+  ULongFromUser = (unsigned int)RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)a5);
   v17 = 0LL;
   PnpRegistryKeyName = DpiGetPnpRegistryKeyName(*(_QWORD *)(352 * v7 + *((_QWORD *)a1 + 388) + 8), v6, (__int64 *)&v17);
   v14 = PnpRegistryKeyName;

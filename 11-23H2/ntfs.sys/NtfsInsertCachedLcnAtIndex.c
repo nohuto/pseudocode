@@ -28,7 +28,7 @@ char __fastcall NtfsInsertCachedLcnAtIndex(_LIST_ENTRY *a1, __int64 a2, __int64 
   unsigned __int16 *v17; // rax
   unsigned __int16 v18; // r12
   unsigned int v19; // r9d
-  unsigned int v20; // edx
+  __int64 v20; // rdx
   unsigned __int16 v21; // r14
   int v22; // r8d
   __int16 *v23; // rbx
@@ -36,8 +36,8 @@ char __fastcall NtfsInsertCachedLcnAtIndex(_LIST_ENTRY *a1, __int64 a2, __int64 
   __int64 v25; // rcx
   unsigned __int16 v26; // r9
   unsigned __int16 v27; // r14
-  unsigned __int16 v28; // bx
-  unsigned __int16 v29; // r12
+  __int64 v28; // rbx
+  __int64 v29; // r12
   unsigned __int16 v30; // r8
   unsigned int v31; // r13d
   __int64 v32; // rcx
@@ -212,26 +212,26 @@ LABEL_9:
   }
   else
   {
-    LOWORD(v20) = v19 - v18;
-    v21 = v19 - v18 + 1;
+    v20 = (unsigned __int16)(v19 - v18);
+    v21 = v20 + 1;
     if ( v19 + 1 < (unsigned int)v8 )
     {
       if ( v21 > 4u )
       {
-        v20 = ((unsigned int)v21 + 1) / 3;
+        LODWORD(v20) = ((unsigned int)v21 + 1) / 3;
       }
       v26 = v19 + 1;
       v27 = v21 - v20;
-      v28 = v26 - v27;
-      v29 = v8 - v26;
+      v28 = (unsigned __int16)(v26 - v27);
+      v29 = (unsigned __int16)(v8 - v26);
       LOWORD(v8) = v8 - 1;
       memmove(
-        (void *)(*(_QWORD *)(a2 + 16) + 2LL * (unsigned __int16)(v26 - v27)),
+        (void *)(*(_QWORD *)(a2 + 16) + 2LL * (unsigned __int16)v28),
         (const void *)(*(_QWORD *)(a2 + 16) + 2LL * v26),
-        2LL * v29);
+        2LL * (unsigned __int16)v29);
       v30 = v28;
-      v31 = v28 + v29;
-      if ( v28 < v31 )
+      v31 = (unsigned __int16)v28 + (unsigned __int16)v29;
+      if ( (unsigned __int16)v28 < v31 )
       {
         do
         {

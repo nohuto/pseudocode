@@ -106,7 +106,7 @@ char __fastcall LockScreenWidgetPackageHelperBase::IsNetworkAvailableAndNotConst
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x1F7,
-      (unsigned int)"shellcommon\\internal\\shell\\inc\\LockScreenWidgetPackageHelper.h",
+      (__int64)"shellcommon\\internal\\shell\\inc\\LockScreenWidgetPackageHelper.h",
       v9);
     v2 = 1;
     v1 = v18;

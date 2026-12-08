@@ -51,7 +51,7 @@ char __fastcall KiIntSteerLogStatus(char a1)
     v19 = 4LL;
     v18 = &KiIntTrackRootCount;
     v9 = KeCountSetBitsAffinityEx((unsigned __int16 *)&KiIntSteerMask);
-    v24 = &qword_140C41688;
+    v24 = qword_140C41688;
     v20 = &v9;
     v25 = 8 * (unsigned __int16)KiIntSteerMask;
     v21 = 4LL;

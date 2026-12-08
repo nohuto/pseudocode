@@ -92,7 +92,7 @@ char __fastcall PpmHeteroComputeMultiClassUnparkCount(
     v17 = 624LL * v15;
     v13 += *(unsigned __int16 *)(v17 + *v16 + 8);
     v14 += *(unsigned __int16 *)(v17 + *v16);
-    RtlOrAffinityEx(&v43, (struct _KAFFINITY_EX *)(*v16 + 24 + v17), (__int64)&v43);
+    RtlOrAffinityEx(&v43, (struct _KAFFINITY_EX *)(*v16 + 24 + v17), &v43);
     v18 = *(unsigned __int8 *)(a1 + 10);
     ++v15;
   }
@@ -128,7 +128,7 @@ LABEL_26:
       }
       else
       {
-        PpmHeteroComputeCoreParkingUtilities(v9, (__int64)&v43, v39, v38, &v41, &v37[4]);
+        PpmHeteroComputeCoreParkingUtilities(v9, &v43, v39, v38, &v41, &v37[4]);
         v25 = PpmHeteroComputeUnparkCount(
                 v9,
                 v42,
@@ -161,7 +161,7 @@ LABEL_26:
       *(_QWORD *)(v21 + v20 + 16) += v8 * v26;
       a5 = v22 - v26;
       PpmEventTraceMultiClassHeteroResponse(v9, &v43.Count, (ULONGLONG)v28, v27, v37[4], v13, v23, v26, v35, v8);
-      RtlSubtractAffinityEx(&v43, (struct _KAFFINITY_EX *)(v21 + v40 + 24), (__int64)&v43);
+      RtlSubtractAffinityEx(&v43, (struct _KAFFINITY_EX *)(v21 + v40 + 24), &v43);
       v12 = *(unsigned __int8 *)(a1 + 10);
       v19 = (_QWORD *)(a1 + 1256);
       v9 = *(_DWORD *)v37;

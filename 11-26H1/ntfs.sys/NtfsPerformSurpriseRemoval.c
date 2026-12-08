@@ -77,7 +77,7 @@ void __fastcall NtfsPerformSurpriseRemoval(__int64 a1, __int64 a2)
       }
     }
     NtfsFillVcbVolumeGuid(a1);
-    NtfsRepairGetVolumeId(a1, a2, 0, (__int64)&UnicodeString, v23);
+    NtfsRepairGetVolumeId(a1, a2, 0, &UnicodeString, v23);
     if ( (Microsoft_Windows_NtfsEnableBits & 8) != 0 )
     {
       v9 = &word_140066E08;

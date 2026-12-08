@@ -74,7 +74,7 @@ bool __fastcall KiIsThreadRankNonZero(__int64 a1, struct _KPRCB *a2)
     {
       if ( a2 )
       {
-        if ( KiIsThreadConstrainedBySchedulingGroup(a1) )
+        if ( KiIsThreadConstrainedBySchedulingGroup((struct _KTHREAD *)a1) )
         {
           if ( KiCheckForMaxOverQuotaScb(v9) )
           {
@@ -124,7 +124,7 @@ bool __fastcall KiIsThreadRankNonZero(__int64 a1, struct _KPRCB *a2)
         v16[5] &= v17;
         if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(v15);
+          KiRemoveSystemWorkPriorityKick((__int64)v15);
         }
       }
     }

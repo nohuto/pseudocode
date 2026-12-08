@@ -6,9 +6,9 @@
  *     RaidAllocatePool
  */
 
-__int64 __fastcall RaBuildHwFirmwareActivateBufferForMiniport(_QWORD *a1, __int64 a2, _QWORD *a3, int *a4)
+__int64 __fastcall RaBuildHwFirmwareActivateBufferForMiniport(_QWORD *a1, _IRP *a2, _QWORD *a3, int *a4)
 {
-  __int64 v4; // r14
+  _IRP *MasterIrp; // r14
   unsigned int v5; // ebx
   char *v8; // r10
   int v9; // ebp
@@ -16,14 +16,14 @@ __int64 __fastcall RaBuildHwFirmwareActivateBufferForMiniport(_QWORD *a1, __int6
   __int64 v11; // rsi
   char *Pool; // rax
   int v13; // eax
-  int v14; // eax
+  int MdlAddress; // eax
   __int64 result; // rax
 
-  v4 = *(_QWORD *)(a2 + 24);
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v5 = 0;
   v8 = 0LL;
   v9 = 0;
-  if ( (*(_DWORD *)(v4 + 8) & 0xC0000000) == 0xC0000000 )
+  if ( ((__int64)MasterIrp->MdlAddress & 0xC0000000) == 0xC0000000 )
   {
     v5 = -1073741811;
   }
@@ -68,11 +68,11 @@ __int64 __fastcall RaBuildHwFirmwareActivateBufferForMiniport(_QWORD *a1, __int6
       *((_DWORD *)v8 + 11) = 56;
       *((_DWORD *)v8 + 14) = 1;
       *((_DWORD *)v8 + 15) = 12;
-      v8[64] = *(_BYTE *)(v4 + 12);
-      v14 = *(_DWORD *)(v4 + 8);
-      if ( v14 >= 0 )
+      v8[64] = BYTE4(MasterIrp->MdlAddress);
+      MdlAddress = (int)MasterIrp->MdlAddress;
+      if ( MdlAddress >= 0 )
       {
-        if ( (v14 & 0x40000000) != 0 )
+        if ( (MdlAddress & 0x40000000) != 0 )
         {
           *((_DWORD *)v8 + 10) |= 0x40000000u;
         }

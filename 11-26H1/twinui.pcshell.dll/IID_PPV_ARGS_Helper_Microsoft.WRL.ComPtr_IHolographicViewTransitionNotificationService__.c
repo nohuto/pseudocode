@@ -172,15 +172,15 @@
 
 // Hidden C++ exception states: #wind=1
 __int64 *__fastcall IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(
-        __int64 *a1)
+        struct IUnknown *a1)
 {
-  __int64 v2; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
 
-  v2 = *a1;
-  if ( v2 )
+  lpVtbl = a1->lpVtbl;
+  if ( lpVtbl )
   {
-    *a1 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+    a1->lpVtbl = 0LL;
+    (*((void (__fastcall **)(IUnknownVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
   }
-  return a1;
+  return (__int64 *)a1;
 }

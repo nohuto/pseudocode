@@ -21,7 +21,7 @@
 
 void __fastcall WLGeneric_AppLauncher_Enter(struct _StateMachineCallContext *a1)
 {
-  CMachine *v2; // rbx
+  WPP_TRACE_CONTROL_BLOCK *v2; // rbx
   int v3; // esi
   __int64 v4; // r15
   int v5; // ecx
@@ -44,11 +44,11 @@ void __fastcall WLGeneric_AppLauncher_Enter(struct _StateMachineCallContext *a1)
 
   v18 = a1;
   v2 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10Cu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x10Cu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
     v2 = WPP_GLOBAL_Control;
   }
   v3 = 0;
@@ -63,9 +63,9 @@ void __fastcall WLGeneric_AppLauncher_Enter(struct _StateMachineCallContext *a1)
   {
     if ( v5 == 1 )
     {
-      if ( v2 != (CMachine *)&WPP_GLOBAL_Control && (*((_BYTE *)v2 + 28) & 1) != 0 && *((_BYTE *)v2 + 25) >= 5u )
+      if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 1) != 0 && v2->Level >= 5u )
       {
-        WPP_SF_(*((_QWORD *)v2 + 2), 0x110u, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
+        WPP_SF_(v2->Logger, 0x110u, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
       }
       PwdResetInfo = CUser::GetPwdResetInfo(*(CUser **)(v4 + 32), &v16, &v12);
       if ( PwdResetInfo >= 0 )
@@ -76,45 +76,37 @@ void __fastcall WLGeneric_AppLauncher_Enter(struct _StateMachineCallContext *a1)
       {
         v7 = RtlNtStatusToDosError(PwdResetInfo);
         v3 = v7;
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
-          WPP_SF_d(
-            *((_QWORD *)WPP_GLOBAL_Control + 2),
-            0x111u,
-            (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids,
-            v7);
+          WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x111u, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids, v7);
         }
       }
     }
   }
   else
   {
-    if ( v2 != (CMachine *)&WPP_GLOBAL_Control && (*((_BYTE *)v2 + 28) & 1) != 0 && *((_BYTE *)v2 + 25) >= 5u )
+    if ( v2 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v2->Flags[0] & 1) != 0 && v2->Level >= 5u )
     {
-      WPP_SF_d(
-        *((_QWORD *)v2 + 2),
-        0x10Du,
-        (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids,
-        *((_DWORD *)a1 + 13));
+      WPP_SF_d(v2->Logger, 0x10Du, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids, *((_DWORD *)a1 + 13));
     }
     if ( CUser::IsTaskMgrDisabled(*(HKEY **)(v4 + 32)) )
     {
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10Eu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x10Eu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
       }
     }
     else
     {
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 5u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10Fu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control->Logger, 0x10Fu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
       }
       v19.cb = 104;
       v19.dwFlags = 1;

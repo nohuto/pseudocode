@@ -26,7 +26,7 @@ NTSTATUS __fastcall NtfsInitializeDevice(__int64 a1, __int64 a2, _DEVICE_OBJECT 
   PDEVICE_OBJECT v14; // rax
   int v15; // ecx
   signed int v16; // eax
-  unsigned int v17; // edi
+  unsigned __int32 v17; // edi
   __int64 v18; // rcx
   __int128 v19; // rax
   unsigned int v20; // ecx

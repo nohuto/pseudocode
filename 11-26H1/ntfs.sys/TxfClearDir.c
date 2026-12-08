@@ -95,12 +95,12 @@ int __fastcall TxfClearDir(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4)
   *a4 = 0LL;
   while ( !v35 )
   {
-    if ( !NtfsAcquireSharedFcb(a1, *(_QWORD *)(a3 + 184), a3, 4) )
+    if ( !NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a3 + 184), a3, 4) )
     {
       NtfsCheckpointCurrentTransaction(a1);
       _InterlockedIncrement((volatile signed __int32 *)(v6 + 208));
       NtfsReleaseFcbEx(a1, *(_QWORD *)(v6 + 184), 0);
-      NtfsAcquireSharedFcb(a1, *(_QWORD *)(a3 + 184), a3, 0);
+      NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(a3 + 184), a3, 0);
       NtfsAcquireExclusiveScbEx((_QWORD *)a1, v6, 0);
       _InterlockedDecrement((volatile signed __int32 *)(v6 + 208));
     }

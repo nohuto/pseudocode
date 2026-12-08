@@ -6,11 +6,11 @@
  *     memmove
  */
 
-__int64 __fastcall ACPIEcConnectHandler(__int64 a1, __int64 a2)
+__int64 __fastcall ACPIEcConnectHandler(__int64 a1, _IRP *a2)
 {
-  __int64 v2; // r14
-  unsigned __int8 *v5; // r14
-  unsigned __int8 v6; // bl
+  _IO_STACK_LOCATION *CurrentStackLocation; // r14
+  _NAMED_PIPE_CREATE_PARAMETERS *Parameters; // r14
+  unsigned __int8 NamedPipeType; // bl
   int v7; // ebp
   unsigned __int8 v8; // bl
   unsigned int v9; // esi
@@ -25,21 +25,21 @@ __int64 __fastcall ACPIEcConnectHandler(__int64 a1, __int64 a2)
   __int64 v18; // rax
   __int64 v19; // r8
   unsigned __int8 v20; // al
-  __int64 v21; // rcx
+  __int64 NamedPipeType_low; // rcx
   __int64 v22; // r10
   KIRQL NewIrql; // [rsp+68h] [rbp+10h]
   PVOID ImageSectionHandle; // [rsp+70h] [rbp+18h]
 
-  v2 = *(_QWORD *)(a2 + 184);
-  if ( *(_DWORD *)(v2 + 16) < 0x20u )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->Parameters.Create.Options < 0x20 )
   {
     return 3221225507LL;
   }
-  v5 = *(unsigned __int8 **)(v2 + 32);
-  v6 = *v5;
-  v7 = 1 << *v5;
+  Parameters = CurrentStackLocation->Parameters.CreatePipe.Parameters;
+  NamedPipeType = Parameters->NamedPipeType;
+  v7 = 1 << LOBYTE(Parameters->NamedPipeType);
   ImageSectionHandle = MmLockPagableDataSection(ACPIEcConnectHandler);
-  v8 = v6 >> 5;
+  v8 = NamedPipeType >> 5;
   v9 = -1073741823;
   v10 = v8;
   NewIrql = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 88));
@@ -78,29 +78,29 @@ __int64 __fastcall ACPIEcConnectHandler(__int64 a1, __int64 a2)
     }
     v19 = *(_QWORD *)(a1 + 456);
     *(_BYTE *)(a1 + 447) = *(_BYTE *)(v19 + 24LL * v12);
-    if ( *(_BYTE *)(*v5 + a1 + 188) )
+    if ( *(_BYTE *)(LOBYTE(Parameters->NamedPipeType) + a1 + 188) )
     {
       *(_DWORD *)(a1 + 4 * v10 + 124) &= ~v7;
       v20 = *(_BYTE *)(a1 + 444);
       while ( v20 )
       {
-        v21 = *v5;
+        NamedPipeType_low = LOBYTE(Parameters->NamedPipeType);
         v22 = v20;
         v20 = *(_BYTE *)(a1 + v20 + 188);
-        if ( v20 == (_BYTE)v21 )
+        if ( v20 == (_BYTE)NamedPipeType_low )
         {
-          *(_BYTE *)(v22 + a1 + 188) = *(_BYTE *)(v21 + a1 + 188);
+          *(_BYTE *)(v22 + a1 + 188) = *(_BYTE *)(NamedPipeType_low + a1 + 188);
           break;
         }
       }
     }
     v9 = 0;
-    *(_BYTE *)(*v5 + a1 + 188) = v12;
+    *(_BYTE *)(LOBYTE(Parameters->NamedPipeType) + a1 + 188) = v12;
     *(_BYTE *)(v19 + 24LL * v12) = 0;
-    *(_BYTE *)(v19 + 24LL * v12 + 1) = *v5;
-    *(_QWORD *)(v19 + 24LL * v12 + 8) = *((_QWORD *)v5 + 1);
-    *(_QWORD *)(v19 + 24LL * v12 + 16) = *((_QWORD *)v5 + 2);
-    *((_QWORD *)v5 + 3) = v12;
+    *(_BYTE *)(v19 + 24LL * v12 + 1) = Parameters->NamedPipeType;
+    *(_QWORD *)(v19 + 24LL * v12 + 8) = *(_QWORD *)&Parameters->CompletionMode;
+    *(_QWORD *)(v19 + 24LL * v12 + 16) = *(_QWORD *)&Parameters->InboundQuota;
+    Parameters->DefaultTimeout.QuadPart = v12;
   }
 LABEL_17:
   KeReleaseSpinLock((PKSPIN_LOCK)(a1 + 88), NewIrql);

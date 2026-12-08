@@ -130,7 +130,7 @@ LABEL_15:
         {
           break;
         }
-        if ( (unsigned int)RtlInterlockedSetClearRun((__int64)&stru_140C12EA0, v6, 1u) )
+        if ( (unsigned int)RtlInterlockedSetClearRun(&stru_140C12EA0, v6, 1u) )
         {
           if ( v6 >= 0x800 )
           {
@@ -233,7 +233,7 @@ LABEL_38:
           v30[5] &= v31;
           if ( v32 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

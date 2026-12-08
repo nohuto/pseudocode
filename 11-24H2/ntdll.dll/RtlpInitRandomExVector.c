@@ -23,7 +23,7 @@ __int64 RtlpInitRandomExVector()
     RtlRaiseStatus(v0);
   }
   v1 = &RtlpRandomExConstantVector;
-  LODWORD(v2) = dword_1801EF4E8 ^ ProcessInformation;
+  LODWORD(v2) = LdrSystemDllInitBlock.RngData ^ ProcessInformation;
   v3 = 128LL;
   do
   {

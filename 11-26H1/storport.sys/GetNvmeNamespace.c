@@ -13,7 +13,7 @@
  *     <none>
  */
 
-_DWORD *__fastcall GetNvmeNamespace(__int64 a1)
+_DWORD *__fastcall GetNvmeNamespace(_DEVICE_OBJECT *a1)
 {
   _DWORD *result; // rax
 
@@ -21,7 +21,7 @@ _DWORD *__fastcall GetNvmeNamespace(__int64 a1)
   {
     return 0LL;
   }
-  result = *(_DWORD **)(a1 + 64);
+  result = a1->DeviceExtension;
   if ( *result != 1314278989 )
   {
     return 0LL;

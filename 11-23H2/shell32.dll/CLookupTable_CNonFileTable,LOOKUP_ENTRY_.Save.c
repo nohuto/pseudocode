@@ -26,7 +26,7 @@ int __fastcall CLookupTable<CNonFileTable,LOOKUP_ENTRY>::Save(HDSA *a1, IStream 
   for ( i = 0; result >= 0 && i < pv; ++i )
   {
     ItemPtr = (__int64 *)DSA_GetItemPtr(*a1, i);
-    result = Stream_WriteStringW((__int64)a2, ItemPtr[2]);
+    result = Stream_WriteStringW(a2, ItemPtr[2]);
     if ( result >= 0 )
     {
       result = IStream_Write(a2, ItemPtr, 0xCu);

@@ -25,8 +25,8 @@ _DWORD *__fastcall IopCombineCmResourceList(_DWORD *Src, _DWORD *a2)
     return Src;
   }
   v5 = 0LL;
-  v6 = (unsigned int)PnpDetermineResourceListSize(Src);
-  v7 = PnpDetermineResourceListSize(a2);
+  v6 = (unsigned int)PnpDetermineResourceListSize((PCM_RESOURCE_LIST)Src);
+  v7 = PnpDetermineResourceListSize((PCM_RESOURCE_LIST)a2);
   if ( (_DWORD)v6 && v7 )
   {
     v8 = v7 - 4;

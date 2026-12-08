@@ -27,7 +27,7 @@ __int64 __fastcall MiMakeHyperRangeAccessible(unsigned __int64 a1, unsigned __in
   int v5; // edx
   ULONG_PTR Process; // rdi
   __int64 *v8; // r15
-  __int64 v9; // rbx
+  _KPROCESS *v9; // rbx
   unsigned __int8 v10; // al
   int v11; // r13d
   __int64 *v12; // rcx
@@ -82,7 +82,7 @@ __int64 __fastcall MiMakeHyperRangeAccessible(unsigned __int64 a1, unsigned __in
     || (int)MiFastReadLeafPte(a1, &v46) < 0
     || !v46 )
   {
-    v9 = Process + 1024;
+    v9 = (_KPROCESS *)(Process + 1024);
     v10 = *(_DWORD *)(Process + 1208) & 0xF;
     v44 = 0;
     v11 = 0;
@@ -123,7 +123,7 @@ __int64 __fastcall MiMakeHyperRangeAccessible(unsigned __int64 a1, unsigned __in
         LOBYTE(v5) = 2;
         KiRaiseIrqlProcessIrqlFlags(v16, v5);
       }
-      if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+      if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
       {
         _m_prefetchw(v14);
         v17 = *v14 & 0x7FFFFFFF;
@@ -150,7 +150,7 @@ LABEL_14:
         MmInternal[81] = v15;
       }
       CurrentIrql = v16;
-      v9 = Process + 1024;
+      v9 = (_KPROCESS *)(Process + 1024);
       v39 = v16;
     }
     v21 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -204,7 +204,7 @@ LABEL_25:
         }
         return 0LL;
       }
-      MiUnlockWorkingSetShared(v9, CurrentIrql);
+      MiUnlockWorkingSetShared((__int64)v9, CurrentIrql);
       result = MiChargeFullProcessCommitment(Process, v25 + v24);
       if ( (int)result < 0 )
       {
@@ -260,13 +260,13 @@ LABEL_25:
           while ( (v28 & 0xFFF) != 0 );
           Process = v41;
           *(_QWORD *)((char *)v45 + 4) = v25;
-          v9 = v41 + 1024;
+          v9 = (_KPROCESS *)(v41 + 1024);
           MiUnlockPageTableInternal(v41 + 1024, v40);
           CurrentIrql = v39;
           v27 = v49;
           goto LABEL_23;
         }
-        MiUnlockPageTableInternal(v9, ((NextPageTable >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+        MiUnlockPageTableInternal((__int64)v9, ((NextPageTable >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
         v29 = NextPageTable - 8;
       }
       else

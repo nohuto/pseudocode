@@ -167,7 +167,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBrush(
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
         {
           McTemplateU0qq_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_ETWGUID_DRAWEVENT_Start,
             16,
             0);
@@ -176,7 +176,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBrush(
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
         {
           McTemplateU0qq_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_ETWGUID_DRAWEVENT_Stop,
             16,
             0);
@@ -206,7 +206,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBrush(
       {
         v35 = (*(__int64 (__fastcall **)(char *))(*(_QWORD *)v15 + 24LL))(v15);
         McTemplateU0qq_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_ETWGUID_DRAWEVENT_Start,
           3,
           v35);
@@ -225,7 +225,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBrush(
       }
       v48 = v46;
       v49 = v47;
-      v17 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_DRAWEVENT);
+      v17 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_DRAWEVENT);
       v18 = v43;
       if ( v17 )
       {
@@ -242,7 +242,7 @@ LABEL_52:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
         {
           McTemplateU0ffff_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_ETWGUID_DRAWEVENT,
             v38,
             *((float *)&v45 + 1),
@@ -259,7 +259,7 @@ LABEL_52:
       {
         v39 = (*(__int64 (__fastcall **)(char *))(*(_QWORD *)v15 + 24LL))(v15);
         McTemplateU0qq_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_ETWGUID_DRAWEVENT_Stop,
           3,
           v39);

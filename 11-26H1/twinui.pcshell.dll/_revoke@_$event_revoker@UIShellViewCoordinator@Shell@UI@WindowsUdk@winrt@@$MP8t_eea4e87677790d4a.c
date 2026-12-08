@@ -27,12 +27,12 @@ void __fastcall _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsU
   __int64 v1; // rax
   __int64 *v3; // rdi
   __int64 v4; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v5; // [rsp+28h] [rbp-10h] BYREF
+  __int128 v5; // [rsp+28h] [rbp-10h] BYREF
 
   v1 = *a1;
   *a1 = 0LL;
   v4 = v1;
-  v3 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(&v4, &v5);
+  v3 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator>::get(&v4, (HSTRING_HEADER *)&v5);
   if ( *v3 )
   {
      winrt::impl::abi<winrt::WindowsUdk::UI::Shell::IShellViewCoordinator,void>::type::`vcall'{72,{flat}}(*v3, a1[1]);

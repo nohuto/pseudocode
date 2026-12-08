@@ -378,7 +378,7 @@ LABEL_44:
           v45 = STATUS_INVALID_IMAGE_FORMAT;
           goto LABEL_47;
         }
-        v45 = LdrpParseForwarderDescription(v44, (__int64)&v77, &v63, &v53);
+        v45 = LdrpParseForwarderDescription(v44, &v77, &v63, &v53);
         v46 = v52;
         if ( v45 < 0 )
         {

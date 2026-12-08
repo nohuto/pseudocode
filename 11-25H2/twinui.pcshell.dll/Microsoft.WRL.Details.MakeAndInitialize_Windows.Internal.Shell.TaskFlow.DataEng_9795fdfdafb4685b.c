@@ -28,7 +28,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
   {
     v6 = (__int64 *)Windows::Internal::Shell::TaskFlow::DataEngine::AppViewTitleChangeListener::AppViewTitleChangeListener((Windows::Internal::Shell::TaskFlow::DataEngine::AppViewTitleChangeListener *)v5);
     v8 = 0LL;
-    wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(v6 + 10, *a2);
+    wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
+      v6 + 10,
+      (IUnknown *)*a2);
     if ( v6 )
     {
       (*(void (__fastcall **)(__int64 *))(*v6 + 8))(v6);

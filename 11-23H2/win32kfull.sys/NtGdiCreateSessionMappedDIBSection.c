@@ -58,7 +58,7 @@ LABEL_21:
   QuadPart = (unsigned int *)SectionOffset.QuadPart;
   if ( SectionOffset.QuadPart )
   {
-    BitmapBitsSize = GreGetBitmapBitsSize(SectionOffset.QuadPart);
+    BitmapBitsSize = GreGetBitmapBitsSize((struct tagBITMAPINFO *)SectionOffset.QuadPart);
     v24 = BitmapBitsSize;
     ViewSize = BitmapBitsSize;
     if ( BitmapBitsSize )

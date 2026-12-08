@@ -59,8 +59,7 @@ _MDL *__fastcall NtfsLockFileRange(_LIST_ENTRY *a1, __int64 a2, LARGE_INTEGER a3
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC000009A, 0xC2266u);
       }
-      NtfsRaiseStatusInternal((_DWORD)a1, -1073741670, 0, 0, 795238LL);
-      break;
+      NtfsRaiseStatusInternal(a1, 0xC000009A, 0LL, 0LL, 795238LL);
     }
     MmProbeAndLockPages(Mdl, 0, IoReadAccess);
     if ( v8 )

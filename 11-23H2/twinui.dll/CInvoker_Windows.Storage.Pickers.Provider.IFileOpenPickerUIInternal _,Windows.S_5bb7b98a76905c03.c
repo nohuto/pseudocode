@@ -15,15 +15,15 @@ __int64 __fastcall CInvoker<Windows::Storage::Pickers::Provider::IFileOpenPicker
         int (__fastcall ***a2)(_QWORD, GUID *, IUnknown **),
         int a3)
 {
-  int (__fastcall ***v5)(_QWORD, _QWORD, _QWORD); // rsi
+  int (__fastcall ***v5)(_QWORD, GUID *, IUnknown **); // rsi
   int (__fastcall *v6)(_QWORD, GUID *, IUnknown **); // rbx
   __int64 v8; // [rsp+20h] [rbp-10h] BYREF
-  int (__fastcall ***v9)(_QWORD, _QWORD, _QWORD); // [rsp+28h] [rbp-8h]
+  int (__fastcall ***v9)(_QWORD, GUID *, IUnknown **); // [rsp+28h] [rbp-8h]
   IUnknown *v10; // [rsp+60h] [rbp+30h] BYREF
   IUnknown *v11; // [rsp+68h] [rbp+38h] BYREF
-  int v12; // [rsp+70h] [rbp+40h] BYREF
+  _FILETIME v12; // [rsp+70h] [rbp+40h] BYREF
 
-  v12 = a3;
+  v12.dwLowDateTime = a3;
   v10 = (IUnknown *)a1;
   v5 = 0LL;
   *(_QWORD *)a1 = 0LL;
@@ -35,7 +35,7 @@ __int64 __fastcall CInvoker<Windows::Storage::Pickers::Provider::IFileOpenPicker
   if ( v6(a2, &GUID_6968c9cf_54cb_47e1_b986_e2080af8647c, &v11) >= 0 )
   {
     v8 = 0LL;
-    v12 = 2;
+    v12.dwLowDateTime = 2;
     v10 = v11;
     Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v8);
     Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
@@ -45,7 +45,7 @@ __int64 __fastcall CInvoker<Windows::Storage::Pickers::Provider::IFileOpenPicker
       &v12);
     if ( v8 )
     {
-      v5 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))a2;
+      v5 = a2;
     }
     v9 = v5;
     Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::operator=((__int64 *)a1, &v8);

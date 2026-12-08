@@ -13,7 +13,7 @@ void __fastcall SnapInteraction::InteractionRecord::IsActive(RTL_SRWLOCK *this, 
 {
   RTL_SRWLOCK *v4; // rbx
   __int64 v5; // rdx
-  __int64 v6; // rcx
+  void *v6; // rcx
   RTL_SRWLOCK *v7; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = this + 5;
@@ -30,12 +30,12 @@ void __fastcall SnapInteraction::InteractionRecord::IsActive(RTL_SRWLOCK *this, 
     {
       if ( a2 )
       {
-        v6 = *std::chrono::steady_clock::now((__int64 *)&v7);
+        v6 = (void *)*std::chrono::steady_clock::now((__int64 *)&v7);
         if ( !LOBYTE(this[3].Ptr) )
         {
           LOBYTE(this[3].Ptr) = 1;
         }
-        this[2].Ptr = (PVOID)v6;
+        this[2].Ptr = v6;
       }
       else
       {

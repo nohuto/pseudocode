@@ -6,23 +6,23 @@
  *     memmove
  */
 
-char *__fastcall ndisMoveUnicodeStringToNdisVarDataDesc(__int64 a1, __int64 a2, void **a3, __int64 a4)
+char *__fastcall ndisMoveUnicodeStringToNdisVarDataDesc(struct _UNICODE_STRING *a1, __int64 a2, void **a3, __int64 a4)
 {
   char *v5; // rbx
-  __int64 v6; // rdi
+  __int64 MaximumLength; // rdi
   char *v7; // rax
-  const void *v8; // rdx
+  wchar_t *Buffer; // rdx
   char *result; // rax
 
   v5 = (char *)*a3;
-  v6 = *(unsigned __int16 *)(a1 + 2);
-  *(_WORD *)a4 = *(_WORD *)a1;
-  *(_WORD *)(a4 + 2) = v6;
+  MaximumLength = a1->MaximumLength;
+  *(_WORD *)a4 = a1->Length;
+  *(_WORD *)(a4 + 2) = MaximumLength;
   v7 = &v5[-a2];
-  v8 = *(const void **)(a1 + 8);
+  Buffer = a1->Buffer;
   *(_QWORD *)(a4 + 8) = v7;
-  memmove(v5, v8, (unsigned int)v6);
-  result = &v5[v6];
-  *a3 = &v5[v6];
+  memmove(v5, Buffer, (unsigned int)MaximumLength);
+  result = &v5[MaximumLength];
+  *a3 = &v5[MaximumLength];
   return result;
 }

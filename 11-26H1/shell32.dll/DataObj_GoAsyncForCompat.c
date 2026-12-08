@@ -7,10 +7,10 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-_BOOL8 __fastcall DataObj_GoAsyncForCompat(__int64 *a1)
+_BOOL8 __fastcall DataObj_GoAsyncForCompat(struct IDataObject *a1)
 {
   BOOL v1; // ebx
-  __int64 v2; // rax
+  struct IDataObjectVtbl *lpVtbl; // rax
   __int16 v4; // [rsp+20h] [rbp-E0h] BYREF
   int v5; // [rsp+22h] [rbp-DEh]
   __int16 v6; // [rsp+26h] [rbp-DAh]
@@ -29,9 +29,9 @@ _BOOL8 __fastcall DataObj_GoAsyncForCompat(__int64 *a1)
   v5 = 0;
   v6 = 0;
   v7 = 0LL;
-  v2 = *a1;
+  lpVtbl = a1->lpVtbl;
   v10 = 1LL;
-  if ( (*(int (__fastcall **)(__int64 *, __int16 *, STGMEDIUM *))(v2 + 24))(a1, &v4, &hDrop) >= 0
+  if ( ((int (__fastcall *)(struct IDataObject *, __int16 *, STGMEDIUM *))lpVtbl->GetData)(a1, &v4, &hDrop) >= 0
     && DragQueryFileW((HDROP)hDrop.hBitmap, 0xFFFFFFFF, 0LL, 0) == 1
     && DragQueryFileW((HDROP)hDrop.hBitmap, 0, szFile, 0x104u) )
   {

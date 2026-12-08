@@ -33,7 +33,7 @@ __int64 __fastcall xxxMinimizeHungWindow(struct tagWND *a1)
   {
     if ( (*(_DWORD *)(W32GetUserSessionState(a1) + 54352) & 0x10000) != 0 )
     {
-      xxxSendMinRectMessages(v2, &v6);
+      xxxSendMinRectMessages((unsigned __int64 *)v2, (ULONG_PTR *)&v6);
       if ( !IsRectEmptyInl(&v6) )
       {
         xxxDrawAnimatedRects(v2, 3, (struct tagRECT *)(*((_QWORD *)v2 + 5) + 88LL), &v6);

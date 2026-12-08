@@ -58,7 +58,7 @@ bool __fastcall PspRundownSingleProcess(ULONG_PTR BugCheckParameter1, bool a2)
   void *v17; // rcx
   __int64 v18; // rdx
   __int64 v20; // r11
-  volatile signed __int64 *v21; // rdi
+  _EX_RUNDOWN_REF *v21; // rdi
   unsigned __int64 v22; // rax
   _OWORD v23[3]; // [rsp+20h] [rbp-68h] BYREF
 
@@ -70,14 +70,14 @@ bool __fastcall PspRundownSingleProcess(ULONG_PTR BugCheckParameter1, bool a2)
     goto LABEL_2;
   }
   --CurrentThread->KernelApcDisable;
-  v21 = (volatile signed __int64 *)(BugCheckParameter1 + 1080);
+  v21 = (_EX_RUNDOWN_REF *)(BugCheckParameter1 + 1080);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(BugCheckParameter1 + 1080), 0);
   if ( !*(_DWORD *)(BugCheckParameter1 + 1520) )
   {
     _m_prefetchw((const void *)(BugCheckParameter1 + 1124));
     v2 = (_InterlockedOr((volatile signed __int32 *)(BugCheckParameter1 + 1124), 0x2000008u) & 0x2000000) == 0;
   }
-  if ( (_InterlockedExchangeAdd64(v21, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v21, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v21);
   }
@@ -116,7 +116,7 @@ LABEL_2:
       *(_QWORD *)(BugCheckParameter1 + 2248) = 0LL;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter1 + 2264), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter1 + 2264));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter1 + 2264));
       }
       KeAbPostRelease(BugCheckParameter1 + 2264);
       KeLeaveCriticalRegionThread((__int64)CurrentThread);
@@ -196,7 +196,7 @@ LABEL_24:
       v18 = *(_QWORD *)(BugCheckParameter1 + 1088);
       if ( v18 )
       {
-        PspClearProcessThreadCidRefs((__int64)CurrentThread, v18, BugCheckParameter1);
+        PspClearProcessThreadCidRefs(CurrentThread, v18, BugCheckParameter1);
       }
       return v2;
     }

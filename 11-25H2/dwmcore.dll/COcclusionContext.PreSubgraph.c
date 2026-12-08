@@ -126,7 +126,7 @@ __int64 __fastcall COcclusionContext::PreSubgraph(COcclusionContext *this, const
   __int64 ***v52; // rcx
   __int64 **j; // rax
   __int64 v54; // rcx
-  __int64 (__fastcall *v55)(); // rax
+  _QWORD *(__fastcall *v55)(__int64, CRoundedRectangleShape **, int); // rax
   CRoundedRectangleShape **v56; // rax
   CRoundedRectangleShape *v57; // rcx
   CWindowOcclusionInfo *(__fastcall *v58)(CWindowOcclusionInfo *, char); // rax
@@ -149,7 +149,7 @@ __int64 __fastcall COcclusionContext::PreSubgraph(COcclusionContext *this, const
   _QWORD **v75; // rdx
   _QWORD *v76; // rcx
   _QWORD *mm; // rax
-  __int64 (__fastcall *v78)(); // rax
+  bool (__fastcall *v78)(__int64, int); // rax
   float v79; // edx
   float *v80; // rcx
   struct TransformParentData *TransformParentDataInternal; // rax
@@ -165,14 +165,14 @@ __int64 __fastcall COcclusionContext::PreSubgraph(COcclusionContext *this, const
   __int64 v91; // rax
   __int64 *v92; // r8
   __int64 v93; // rsi
-  __int64 (__fastcall *v94)(); // rax
+  bool (__fastcall *v94)(__int64, int); // rax
   unsigned int v95; // r8d
   _BYTE *v96; // rcx
   unsigned int ii; // eax
   __int64 v98; // rcx
   __int64 *v99; // r8
   __int64 v100; // rcx
-  __int64 (__fastcall *v101)(); // rax
+  bool (__fastcall *v101)(__int64, int); // rax
   _QWORD *v102; // rcx
   __int64 v103; // rdx
   __int64 v104; // rax
@@ -193,13 +193,13 @@ __int64 __fastcall COcclusionContext::PreSubgraph(COcclusionContext *this, const
   __int64 v119; // r9
   CGeometry *v120; // rcx
   CContent *v121; // rcx
-  void (__fastcall *v122)(CContent *__hidden, bool *, bool *); // rax
+  void (__fastcall *v122)(CContent *, bool *, bool *); // rax
   CRectanglesShape *v123; // rcx
   __int64 (*v124)(void); // rax
   char IsAxisAlignedRectangle; // al
   CPolygonShape *(__fastcall *v126)(CPolygonShape *, char); // rax
   CGeometry *v127; // rcx
-  __int64 (__fastcall *v128)(__int64, __int64, __int64); // rdx
+  __int64 (__fastcall *v128)(__int64, struct D2D_RECT_F *, __int64); // rdx
   signed __int32 v129; // eax
   __int64 (__fastcall *v130)(__int64, struct D2D_RECT_F *, __int64); // rax
   struct D2D_RECT_F *v131; // rcx
@@ -422,8 +422,8 @@ __int64 __fastcall COcclusionContext::PreSubgraph(COcclusionContext *this, const
     }
   }
   v54 = v9[31];
-  v55 = *(__int64 (__fastcall **)())(*(_QWORD *)v54 + 360LL);
-  if ( v55 == CVisual::AllocateOcclusionInfo )
+  v55 = *(_QWORD *(__fastcall **)(__int64, CRoundedRectangleShape **, int))(*(_QWORD *)v54 + 360LL);
+  if ( (char *)v55 == (char *)CVisual::AllocateOcclusionInfo )
   {
     LODWORD(lpMem) = *((_DWORD *)this + 374);
     *(_QWORD *)&v278.left = v54;
@@ -442,7 +442,7 @@ __int64 __fastcall COcclusionContext::PreSubgraph(COcclusionContext *this, const
   }
   else
   {
-    ((void (__fastcall *)(__int64, CRoundedRectangleShape **, __int64))v55)(v54, &v274, v10);
+    v55(v54, &v274, v10);
   }
   v12 = v274;
   detail::vector_facade<std::unique_ptr<COcclusionInfo>,detail::buffer_impl<std::unique_ptr<COcclusionInfo>,1,1,detail::liberal_expansion_policy>>::push_back(
@@ -578,18 +578,18 @@ LABEL_21:
             v92 = (__int64 *)((char *)v34 + v91 + 8 * n - (((_BYTE)v91 + 15) & 7) + 15);
           }
           v93 = *v92;
-          v94 = *(__int64 (__fastcall **)())(*(_QWORD *)*v92 + 64LL);
+          v94 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)*v92 + 64LL);
           if ( v94 != CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
           {
             v111 = *v92;
-            if ( (char *)v94 == (char *)&CMatrixTransform3D::IsOfType )
+            if ( v94 == CMatrixTransform3D::IsOfType )
             {
               if ( !CTransform3DGeneratedT<CTransform3D,CEffect>::IsOfType(v111, 56) )
               {
                 goto LABEL_31;
               }
             }
-            else if ( !((unsigned __int8 (__fastcall *)(__int64, __int64))v94)(v111, 56LL) )
+            else if ( !v94(v111, 56) )
             {
               goto LABEL_31;
             }
@@ -683,7 +683,7 @@ LABEL_38:
           }
           v100 = *v99;
           *(_QWORD *)&v277.left = v100;
-          v101 = *(__int64 (__fastcall **)())(*(_QWORD *)v100 + 64LL);
+          v101 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v100 + 64LL);
           if ( v101 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
           {
             if ( !CEffectGeneratedT<CEffect,CPropertyChangeResource>::IsOfType(v100, 59) )
@@ -691,7 +691,7 @@ LABEL_38:
               goto LABEL_48;
             }
           }
-          else if ( !((unsigned __int8 (__fastcall *)(__int64, __int64))v101)(v100, 59LL) )
+          else if ( !v101(v100, 59) )
           {
             goto LABEL_48;
           }
@@ -1212,7 +1212,7 @@ LABEL_209:
                 v269 = 0;
                 if ( !v121
                   || (v118 = (__int64)CContent::ComputeBackgroundBlendInfo,
-                      v122 = *(void (__fastcall **)(CContent *__hidden, bool *, bool *))(*(_QWORD *)v121 + 296LL),
+                      v122 = *(void (__fastcall **)(CContent *, bool *, bool *))(*(_QWORD *)v121 + 296LL),
                       v122 == CContent::ComputeBackgroundBlendInfo)
                   || (v122(v121, (bool *)&v268, &v269), v268) )
                 {
@@ -1464,7 +1464,7 @@ LABEL_285:
                       }
                       goto LABEL_252;
                     }
-                    if ( (char *)v130 == (char *)CRegionShape::GetTightBounds )
+                    if ( v130 == CRegionShape::GetTightBounds )
                     {
                       v277 = 0LL;
                       if ( FastRegion::CRegion::GetBoundingRect((LONG **)v274 + 2, &v277) )
@@ -1650,9 +1650,9 @@ LABEL_256:
                               }
                               goto LABEL_318;
                             }
-                            if ( (char *)v181 == (char *)CRegionShape::GetTightBounds )
+                            if ( v181 == CRegionShape::GetTightBounds )
                             {
-                              TightBounds = CRegionShape::GetTightBounds((__int64)v178, (__int64)&v279, 0LL);
+                              TightBounds = CRegionShape::GetTightBounds((__int64)v178, &v279, 0LL);
                             }
                             else
                             {
@@ -1717,7 +1717,7 @@ LABEL_318:
                                   v282 = v201;
                                   v283 = v202;
                                   v284 = v203;
-                                  if ( CCornerRects::Intersect((__int64)&v280, (__int64)&v278) )
+                                  if ( CCornerRects::Intersect((__int64)&v280, &v278) )
                                   {
                                     TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(
                                       &v287.left,
@@ -1933,7 +1933,7 @@ LABEL_52:
       }
       goto LABEL_507;
     }
-    v78 = *(__int64 (__fastcall **)())(*(_QWORD *)v24 + 64LL);
+    v78 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v24 + 64LL);
     if ( v78 == CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
     {
       if ( !CEffectGeneratedT<CEffect,CPropertyChangeResource>::IsOfType(v24, 59) )
@@ -1941,7 +1941,7 @@ LABEL_52:
         goto LABEL_19;
       }
     }
-    else if ( !((unsigned __int8 (__fastcall *)(__int64, __int64))v78)(v24, 59LL) )
+    else if ( !v78(v24, 59) )
     {
       goto LABEL_19;
     }

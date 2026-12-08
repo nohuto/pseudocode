@@ -14,7 +14,7 @@ winrt::Windows::UI::Xaml::Media::ThemeShadow *__fastcall winrt::Windows::UI::Xam
         winrt::Windows::UI::Xaml::Media::ThemeShadow *this)
 {
   _QWORD *v3[4]; // [rsp+28h] [rbp-20h] BYREF
-  __int64 v4; // [rsp+68h] [rbp+20h] BYREF
+  struct IUnknown v4; // [rsp+68h] [rbp+20h] BYREF
   __int64 v5; // [rsp+70h] [rbp+28h] BYREF
   __int64 v6; // [rsp+78h] [rbp+30h] BYREF
 
@@ -28,7 +28,7 @@ winrt::Windows::UI::Xaml::Media::ThemeShadow *__fastcall winrt::Windows::UI::Xam
   {
     _lambda_9385b473f465738bc2d277d457f6f118_::operator()(
       v3,
-      &v4,
+      (__int64 *)&v4,
       (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::ThemeShadow,winrt::Windows::UI::Xaml::Media::IThemeShadowFactory>);
     _InterlockedDecrement64(&qword_18092FDD8);
   }
@@ -37,7 +37,7 @@ winrt::Windows::UI::Xaml::Media::ThemeShadow *__fastcall winrt::Windows::UI::Xam
     _InterlockedDecrement64(&qword_18092FDD8);
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Media::ThemeShadow,winrt::Windows::UI::Xaml::Media::IThemeShadowFactory>::call<_lambda_3eb1c366f484925012f35460561e6472_ &>(
       (__int64 *)this,
-      &v4,
+      (__int64 *)&v4,
       v3);
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, &v4);

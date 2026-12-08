@@ -14,7 +14,7 @@
  *     ObfReferenceObjectWithTag
  */
 
-__int64 __fastcall CcChangeBackingFileObject(_QWORD *a1, _QWORD *a2)
+__int64 __fastcall CcChangeBackingFileObject(PFILE_OBJECT a1, PFILE_OBJECT a2)
 {
   unsigned int v4; // edi
   unsigned __int64 OldIrql; // rsi
@@ -23,14 +23,14 @@ __int64 __fastcall CcChangeBackingFileObject(_QWORD *a1, _QWORD *a2)
   _DWORD *SchedulerAssist; // r9
   int v9; // eax
   bool v10; // zf
-  __int64 v11; // rcx
+  char *SharedCacheMap; // rcx
   unsigned __int64 v12; // rsi
   unsigned __int8 v13; // al
   struct _KPRCB *v14; // r10
   _DWORD *v15; // r9
   int v16; // eax
   volatile __int64 *v17; // rcx
-  _QWORD *v18; // rsi
+  struct _FILE_OBJECT *v18; // rsi
   unsigned __int64 v19; // rsi
   unsigned __int8 v20; // cl
   struct _KPRCB *v21; // r10
@@ -47,9 +47,9 @@ __int64 __fastcall CcChangeBackingFileObject(_QWORD *a1, _QWORD *a2)
   ExAcquirePushLockExclusiveEx(&CcChangeSharedCacheMapFileLock, 0);
   KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
   v4 = 0;
-  if ( a1 && a1[5] != a2[5] )
+  if ( a1 && a1->SectionObjectPointer != a2->SectionObjectPointer )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -73,21 +73,21 @@ __int64 __fastcall CcChangeBackingFileObject(_QWORD *a1, _QWORD *a2)
     __writecr8(OldIrql);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&CcChangeSharedCacheMapFileLock);
     }
     v4 = -1073741584;
 LABEL_36:
     KeAbPostRelease((ULONG_PTR)&CcChangeSharedCacheMapFileLock);
     return v4;
   }
-  v11 = *(_QWORD *)(a2[5] + 8LL);
-  if ( !v11 )
+  SharedCacheMap = (char *)a2->SectionObjectPointer->SharedCacheMap;
+  if ( !SharedCacheMap )
   {
     goto LABEL_27;
   }
-  if ( (*(_DWORD *)(v11 + 152) & 0x100000) != 0 )
+  if ( (*((_DWORD *)SharedCacheMap + 38) & 0x100000) != 0 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v12 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -108,19 +108,19 @@ LABEL_36:
     __writecr8(v12);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&CcChangeSharedCacheMapFileLock);
     }
     v4 = -1073741637;
     goto LABEL_36;
   }
-  v17 = (volatile __int64 *)(v11 + 96);
-  v18 = (_QWORD *)(*v17 & 0xFFFFFFFFFFFFFFF0uLL);
+  v17 = (volatile __int64 *)(SharedCacheMap + 96);
+  v18 = (struct _FILE_OBJECT *)(*v17 & 0xFFFFFFFFFFFFFFF0uLL);
   if ( a1 )
   {
     if ( v18 != a1 )
     {
 LABEL_27:
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       v19 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -141,13 +141,13 @@ LABEL_27:
       __writecr8(v19);
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&CcChangeSharedCacheMapFileLock);
       }
       goto LABEL_36;
     }
   }
   ObFastReplaceObject(v17, (__int64)a2);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v25 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -168,7 +168,7 @@ LABEL_27:
   __writecr8(v25);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&CcChangeSharedCacheMapFileLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&CcChangeSharedCacheMapFileLock);
   }
   KeAbPostRelease((ULONG_PTR)&CcChangeSharedCacheMapFileLock);
   ObfReferenceObjectWithTag(a2, 'tlfD');

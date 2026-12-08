@@ -172,7 +172,7 @@ LABEL_29:
         if ( v19 < 0 )
         {
           Wait->Handle = 0LL;
-          TppRaiseHandleStatus(v19, (unsigned __int64)v5, (unsigned __int64)Wait);
+          TppRaiseHandleStatus(v19, (unsigned __int64)v5, Wait);
         }
         else
         {

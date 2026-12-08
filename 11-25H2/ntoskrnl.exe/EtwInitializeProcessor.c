@@ -12,7 +12,7 @@
  *     ExFreePoolWithTag
  */
 
-__int64 __fastcall EtwInitializeProcessor(__int64 a1)
+__int64 __fastcall EtwInitializeProcessor(struct _KPRCB *a1)
 {
   _SLIST_HEADER *Pool2; // rax
   _SLIST_HEADER *v4; // rdi
@@ -52,7 +52,7 @@ __int64 __fastcall EtwInitializeProcessor(__int64 a1)
       }
       ++p_Region;
     }
-    v5 = EtwpStackInitializeProcessor(v4, *(_DWORD *)(a1 + 36));
+    v5 = EtwpStackInitializeProcessor(v4, a1->Number);
     if ( v5 >= 0 )
     {
       v12 = ExAllocatePool2(
@@ -76,7 +76,7 @@ __int64 __fastcall EtwInitializeProcessor(__int64 a1)
           v4[21].Alignment = (unsigned __int64)v14;
           if ( v14 )
           {
-            *(_QWORD *)(a1 + 35752) = v4;
+            a1->EtwSupport = v4;
             return (unsigned int)v5;
           }
         }
@@ -102,7 +102,7 @@ LABEL_11:
     EtwpStackDeleteProcessor(v4);
     EtwpCCSwapDeleteProcessor((__int64)v4);
     ExFreePoolWithTag(v4, 0);
-    *(_QWORD *)(a1 + 35752) = 0LL;
+    a1->EtwSupport = 0LL;
   }
   else
   {

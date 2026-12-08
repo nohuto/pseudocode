@@ -21,6 +21,6 @@ void __fastcall CRTFPreviewHandler::~CRTFPreviewHandler(CRTFPreviewHandler *this
   {
     FreeLibrary(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 11);
-  SafeRelease<IViewSettings>((__int64 *)this + 13);
+  SafeRelease<IViewSettings>((IUnknown *)this + 11);
+  SafeRelease<IViewSettings>((IUnknown *)this + 13);
 }

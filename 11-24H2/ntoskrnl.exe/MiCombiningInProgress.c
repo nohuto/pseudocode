@@ -37,7 +37,7 @@ __int64 __fastcall MiCombiningInProgress(__int64 *a1, _QWORD *a2, int a3)
       {
         *v15 = v14;
         *(_QWORD *)(v14 + 8) = v15;
-        RtlAvlRemoveNode((unsigned __int64 *)&qword_140E2FF88, (__int64)(a2 + 2));
+        RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E2FF88, (__int64)(a2 + 2));
         --*((_DWORD *)a1 + 16);
         if ( dword_140E2FF84 == 1 )
         {

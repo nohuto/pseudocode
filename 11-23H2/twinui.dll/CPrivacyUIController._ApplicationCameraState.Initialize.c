@@ -16,12 +16,12 @@ __int64 __fastcall CPrivacyUIController::_ApplicationCameraState::Initialize(
   __int64 result; // rax
   ULONG ProcessId; // [rsp+28h] [rbp-10h]
 
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     ProcessId = a3->ProcessId;
-    WPP_SF_dSL(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)a3, a3->StreamState, a2, ProcessId);
+    WPP_SF_dSL(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)a3, a3->StreamState, a2, ProcessId);
   }
   result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
              (__int64)this + 32,

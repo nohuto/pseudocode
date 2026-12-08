@@ -22,7 +22,7 @@ void __fastcall detail::buffer_impl<CExpressionValue,1,1,detail::liberal_expansi
   unsigned __int64 v6; // rdi
   LPVOID v7; // rbx
   int *v8; // r8
-  int *v9; // rdx
+  CExpressionValue *v9; // rdx
   CExpressionValue *v10; // rcx
   CExpressionValue *v11; // rdx
   __int128 v12; // [rsp+20h] [rbp-48h] BYREF
@@ -49,12 +49,12 @@ void __fastcall detail::buffer_impl<CExpressionValue,1,1,detail::liberal_expansi
     v7 = operator new[](saturated_mul(v6, 0x48uLL));
     stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v12, (__int64)v7, v5);
     v8 = *(int **)(a1 + 8);
-    v9 = *(int **)a1;
+    v9 = *(CExpressionValue **)a1;
     v14 = v12;
     v15 = v13;
     std::uninitialized_move<std::move_iterator<CExpressionValue *>,stdext::checked_array_iterator<CExpressionValue *>>(
       (__int64)&v12,
-      v9,
+      (int *)v9,
       v8,
       &v14);
     detail::destruct_range<CExpressionValue>(*(CExpressionValue **)a1, *(CExpressionValue **)(a1 + 8));

@@ -76,7 +76,7 @@ __int64 __fastcall CShellSnapComponent::SubscribeToServices(CShellSnapComponent 
   int v55; // eax
   __int64 v56; // r8
   unsigned int v57; // ebx
-  __int64 *v58; // rax
+  struct IUnknown *v58; // rax
   int v59; // eax
   unsigned int v60; // ebx
   HRESULT (__cdecl *v61)(IServiceProvider *, const GUID *const, const IID *const, void **); // rdi
@@ -110,7 +110,7 @@ __int64 __fastcall CShellSnapComponent::SubscribeToServices(CShellSnapComponent 
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
 
   QueryService = (__int64 (*)(void))a2->lpVtbl->QueryService;
-  IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 22);
+  IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 22);
   try
   {
     v5 = QueryService();
@@ -295,10 +295,10 @@ __int64 __fastcall CShellSnapComponent::SubscribeToServices(CShellSnapComponent 
                                   v56);
                                 v87 = (struct IImmersiveMonitorManager *)*((_QWORD *)this + 21);
                                 v88 = (struct IWindowManagementEvents *)*v26;
-                                v58 = winrt::make<SnapMigrationHandler,IWindowManagementEvents *,IImmersiveMonitorManager *>(
-                                        &v86,
-                                        &v88,
-                                        &v87);
+                                v58 = (struct IUnknown *)winrt::make<SnapMigrationHandler,IWindowManagementEvents *,IImmersiveMonitorManager *>(
+                                                           &v86,
+                                                           &v88,
+                                                           &v87);
                                 winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
                                   (__int64 *)this + 110,
                                   v58);

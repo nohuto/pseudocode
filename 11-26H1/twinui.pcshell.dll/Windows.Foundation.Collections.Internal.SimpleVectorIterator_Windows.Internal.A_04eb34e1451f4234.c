@@ -20,7 +20,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorItera
   v6 = a2;
   *a2 = 0;
   v7 = &v6;
-  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v5, (__int64)&v6, a1);
+  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+         (struct tagRECT *)v5,
+         (__int64)&v6,
+         a1);
   return Windows::Foundation::Collections::Internal::SimpleVectorIterator<Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionId,Windows::Foundation::Collections::Internal::Vector<Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionId,Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionIdEqualityPredicate,Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionIdLifetimeTraits,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionId,1,1,0>>,Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionIdLifetimeTraits,XWinRT::IntVersionTag,1>::_DoWithInvalidationCheck<_lambda_4565e79e37c1906fdd100280137f20b3_,_lambda_511c6a8fb556a1e6ad7fa7c7a862627b_>(
            v3,
            (__int64)v2,

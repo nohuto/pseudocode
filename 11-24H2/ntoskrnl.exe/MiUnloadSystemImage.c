@@ -229,7 +229,7 @@ void __fastcall MiUnloadSystemImage(unsigned int *P)
     if ( (*(_DWORD *)(BaseLoaderPortion + 184) & 0x400) != 0 )
     {
       MiRemoveLoaderEntry(P);
-      if ( (PerfGlobalGroupMask & 4) != 0 )
+      if ( (PerfGlobalGroupMask[0] & 4) != 0 )
       {
         PerfLogImageUnload(
           (unsigned __int16 *)P + 36,

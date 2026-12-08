@@ -34,14 +34,14 @@ void JobManagerUninitialize(void)
         break;
       }
       v7 = JobManagerList.Flink;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         LODWORD(v6) = JobManagerList.Flink[3].Flink;
         LODWORD(v5) = HIDWORD(JobManagerList.Flink[1].Flink);
         WPP_SF_DDqqD(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0xCu,
           v0,
           (int)JobManagerList.Flink[1].Flink,
@@ -74,11 +74,11 @@ void JobManagerUninitialize(void)
     *(_OWORD *)&JobManagerLock.DebugInfo = 0LL;
     JobManagerLock.SpinCount = 0LL;
     *(_OWORD *)&JobManagerLock.OwningThread = 0LL;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids);
     }
   }
 }

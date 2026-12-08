@@ -17,7 +17,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
         __int64 a3)
 {
   __int64 (__fastcall ****v3)(_QWORD, __int64 *, __int64 *); // rbx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))((char *)this + 96);
   if ( *((_QWORD *)this + 12)
@@ -30,7 +30,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   }
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 18);
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 20);
-  v5 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 17, &v5);
+  v5.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 17, &v5);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
 }

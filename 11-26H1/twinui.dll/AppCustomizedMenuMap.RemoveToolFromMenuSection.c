@@ -51,7 +51,7 @@ __int64 __fastcall AppCustomizedMenuMap::RemoveToolFromMenuSection(
     (_DWORD)a2);
   SRWExclusiveLock::SRWExclusiveLock((SRWExclusiveLock *)&v16, (RTL_SRWLOCK *)this);
   std::_Tree<std::_Tmap_traits<HWND__ *,InputDialCustomizedAppToolsInfo,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,InputDialCustomizedAppToolsInfo>>,0>>::find(
-    (__int64 *)this + 1,
+    (RTL_SRWLOCK *)this + 1,
     (__int64)&v19,
     &v20);
   if ( v19 == *((_QWORD *)this + 1) )

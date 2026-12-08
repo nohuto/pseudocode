@@ -37,14 +37,13 @@ unsigned __int64 __fastcall MiIssueAsynchronousFlush(
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   struct _KTHREAD *CurrentThread; // rdx
   NTSTATUS v19; // eax
-  __int64 v20; // rdx
+  int v20; // edx
   int v21; // edi
   int v22; // esi
   unsigned __int8 v23; // di
   LARGE_INTEGER v25; // rcx
   IRP *ReserveIrp; // rax
   unsigned __int8 v27; // si
-  __int64 v28; // rdx
   unsigned __int8 CurrentIrql; // di
 
   *(_BYTE *)(a2 + 50) = 6;
@@ -135,8 +134,7 @@ unsigned __int64 __fastcall MiIssueAsynchronousFlush(
     MiFlushComplete(v11, v11);
     if ( KiIrqlFlags )
     {
-      LOBYTE(v20) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v20);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
     v21 = 259;
@@ -156,8 +154,7 @@ LABEL_25:
     MiFlushComplete(v11, v11);
     if ( KiIrqlFlags )
     {
-      LOBYTE(v28) = v27;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v28);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v27);
     }
     __writecr8(v27);
     if ( a4 )
@@ -193,8 +190,7 @@ LABEL_15:
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(v20) = v23;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v20);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v23);
       }
       __writecr8(v23);
       KeWaitForMultipleObjects(8u, (PVOID *)(a3 + 2112), WaitAny, WrPageOut, 0, 0, 0LL, (PKWAIT_BLOCK)(a3 + 2176));
@@ -220,8 +216,7 @@ LABEL_15:
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v20) = v23;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v20);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v23);
   }
   __writecr8(v23);
   return v11;

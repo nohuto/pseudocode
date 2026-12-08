@@ -22,18 +22,18 @@
 
 __int64 __fastcall CPinList::Load(HDSA *this, struct CPinnedList *a2)
 {
-  HDSA v4; // rax
+  struct _DSA *v4; // rax
   int v5; // ebx
   HRESULT (__stdcall *Next)(IEnumFullIDList *, ULONG, LPITEMIDLIST *, ULONG *); // rax
-  __int64 v9; // rax
+  struct _DSA *v9; // rax
   int i; // ebx
-  struct _DSA *v11; // rcx
+  HDSA v11; // rcx
   int v12; // eax
   _DWORD *ItemPtr; // rax
   IStream *v14; // rcx
   _DWORD *v15; // rsi
   int j; // ebx
-  struct _DSA *v17; // rcx
+  HDSA v17; // rcx
   int v18; // eax
   PVOID v19; // rax
   struct IEnumFullIDList *v20; // [rsp+30h] [rbp-20h] BYREF
@@ -66,8 +66,8 @@ __int64 __fastcall CPinList::Load(HDSA *this, struct CPinnedList *a2)
       ((void (__fastcall *)(struct IEnumFullIDList *))v20->lpVtbl->Release)(v20);
       if ( v5 >= 0 )
       {
-        v9 = (*(__int64 (__fastcall **)(struct CPinnedList *, _QWORD))(*(_QWORD *)a2 + 48LL))(a2, 0LL);
-        this[1] = (HDSA)v9;
+        v9 = (struct _DSA *)(*(__int64 (__fastcall **)(struct CPinnedList *, _QWORD))(*(_QWORD *)a2 + 48LL))(a2, 0LL);
+        this[1] = v9;
         if ( v9 )
         {
           for ( i = 0; ; ++i )
@@ -108,7 +108,7 @@ LABEL_23:
             }
             v19 = DSA_GetItemPtr(v17, j);
             *((_DWORD *)v19 + 6) = 0;
-            SafeRelease<IViewSettings>((__int64 *)v19 + 1);
+            SafeRelease<IViewSettings>((IUnknown *)v19 + 1);
           }
         }
         return 0;

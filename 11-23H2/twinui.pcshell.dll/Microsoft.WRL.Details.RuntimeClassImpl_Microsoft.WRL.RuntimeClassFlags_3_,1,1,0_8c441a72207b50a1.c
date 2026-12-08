@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   _DWORD *v3; // rcx
   _QWORD *v4; // r8
   __int64 v5; // r9
-  _DWORD *v6; // rdx
+  GUID *v6; // rdx
   _DWORD *v7; // rcx
   _QWORD *v8; // r8
   __int64 v9; // r9

@@ -90,7 +90,7 @@ void __fastcall KxMcheckAlternateReturnDispatchTrap(__int64 a1, __int64 a2, __in
     v9 = KeGetCurrentThread();
     if ( (v9->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v9);
+      KiCopyCounters(v9);
     }
     if ( *(_WORD *)(v5 + 128) )
     {

@@ -13,15 +13,15 @@
  *     PiSwProcessRemove
  */
 
-void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
+void __fastcall PiSwProcessParentRemoveIrp(PDEVICE_OBJECT a1)
 {
   char *v1; // rbp
-  __int64 v3; // rdx
+  PVOID DeviceNode; // rdx
   __int64 v4; // rbx
   __int64 *v5; // rdi
   struct _DEVICE_OBJECT *v6; // r14
   __int64 *DeviceExtension; // r15
-  char *DeviceNode; // rcx
+  char *v8; // rcx
   __int64 v9; // rdx
   __int64 *v10; // rax
   char *v11; // r8
@@ -36,13 +36,13 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
   v1 = 0LL;
   if ( a1 )
   {
-    v3 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL);
+    DeviceNode = a1->DeviceObjectExtension->DeviceNode;
   }
   else
   {
-    v3 = 0LL;
+    DeviceNode = 0LL;
   }
-  v4 = (v3 + 40) & -(__int64)(v3 != 0);
+  v4 = ((unsigned __int64)DeviceNode + 40) & -(__int64)(DeviceNode != 0LL);
   PiSwLock();
   v5 = (__int64 *)PiSwGlobalPdoAssociationList;
   while ( v5 != &PiSwGlobalPdoAssociationList )
@@ -50,14 +50,14 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
     v10 = v5;
     v11 = v1;
     v5 = (__int64 *)*v5;
-    if ( v10[2] == a1 )
+    if ( (PDEVICE_OBJECT)v10[2] == a1 )
     {
       v6 = (struct _DEVICE_OBJECT *)v10[3];
       DeviceExtension = (__int64 *)v6->DeviceExtension;
-      DeviceNode = (char *)v6->DeviceObjectExtension->DeviceNode;
+      v8 = (char *)v6->DeviceObjectExtension->DeviceNode;
       v9 = *DeviceExtension;
-      v1 = DeviceNode + 40;
-      if ( !DeviceNode )
+      v1 = v8 + 40;
+      if ( !v8 )
       {
         v1 = v11;
       }
@@ -110,7 +110,7 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
       }
       if ( (DeviceExtension[1] & 0x20) == 0 )
       {
-        PiSwProcessRemove((__int64)v6, 0);
+        PiSwProcessRemove(v6, 0);
       }
       PiSwDestroyDeviceObject(v6);
     }

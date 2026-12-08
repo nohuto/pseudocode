@@ -11,28 +11,28 @@
  */
 
 void __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry,std::allocator<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndpointVolumeCallback>,0>::LockedListEntry>>::_Tidy(
-        __int64 a1)
+        _RTL_CRITICAL_SECTION *a1)
 {
-  __int64 *v1; // rbx
+  __int64 *DebugInfo; // rbx
   __int64 *v3; // rsi
   void *v4; // rcx
-  __int64 v5; // rdx
+  signed __int64 v5; // rdx
   const struct std::nothrow_t *v6; // rdx
   void *v7; // [rsp+30h] [rbp+8h] BYREF
   unsigned __int64 v8; // [rsp+38h] [rbp+10h] BYREF
 
-  v1 = *(__int64 **)a1;
-  if ( *(_QWORD *)a1 )
+  DebugInfo = (__int64 *)a1->DebugInfo;
+  if ( a1->DebugInfo )
   {
-    v3 = *(__int64 **)(a1 + 8);
-    while ( v1 != v3 )
+    v3 = *(__int64 **)&a1->LockCount;
+    while ( DebugInfo != v3 )
     {
-      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(v1);
-      v1 += 2;
+      wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(DebugInfo);
+      DebugInfo += 2;
     }
-    v4 = *(void **)a1;
-    v5 = *(_QWORD *)(a1 + 16) - *(_QWORD *)a1;
-    v7 = *(void **)a1;
+    v4 = a1->DebugInfo;
+    v5 = (PRTL_CRITICAL_SECTION_DEBUG)a1->OwningThread - a1->DebugInfo;
+    v7 = a1->DebugInfo;
     v6 = (const struct std::nothrow_t *)(v5 & 0xFFFFFFFFFFFFFFF0uLL);
     v8 = (unsigned __int64)v6;
     if ( (unsigned __int64)v6 >= 0x1000 )
@@ -42,8 +42,8 @@ void __fastcall std::vector<CLockedList_UniqueValuesOnly<ATL::CComPtr<IAudioEndp
       v6 = (const struct std::nothrow_t *)v8;
     }
     operator delete(v4, v6);
-    *(_QWORD *)a1 = 0LL;
-    *(_QWORD *)(a1 + 8) = 0LL;
-    *(_QWORD *)(a1 + 16) = 0LL;
+    a1->DebugInfo = 0LL;
+    *(_QWORD *)&a1->LockCount = 0LL;
+    a1->OwningThread = 0LL;
   }
 }

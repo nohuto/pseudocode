@@ -11,12 +11,12 @@ __int64 __fastcall Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IDat
         __int64 a1)
 {
   CSafeElementProxy::InvokeAsync__lambda_374094020595449f119ac3ad801d117f___(*(_QWORD *)(a1 + 16));
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     WPP_SF_q(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x18u,
       &WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids,
       *(_QWORD *)(a1 + 16));

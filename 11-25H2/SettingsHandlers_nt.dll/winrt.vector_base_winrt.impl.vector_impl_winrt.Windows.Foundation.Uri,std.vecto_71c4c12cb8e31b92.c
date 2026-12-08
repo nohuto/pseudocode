@@ -47,6 +47,6 @@ void __fastcall winrt::vector_base<winrt::impl::vector_impl<winrt::Windows::Foun
   winrt::impl::removed_value<winrt::Windows::Foundation::Uri,void>::assign<winrt::Windows::Foundation::Uri &>(
     (winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)v7,
     v6);
-  winrt::Windows::Foundation::IUnknown::operator=(v6, a3);
+  winrt::Windows::Foundation::IUnknown::operator=(v6, (struct MenuItem *)a3);
   std::_Optional_destruct_base<winrt::Windows::Foundation::Uri,0>::~_Optional_destruct_base<winrt::Windows::Foundation::Uri,0>((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)v7);
 }

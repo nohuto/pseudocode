@@ -26,7 +26,7 @@ __int64 __fastcall MiProtectLargeKernelHalRange(unsigned __int64 a1, unsigned __
   int v6; // r14d
   unsigned __int64 PteAddress; // rdi
   unsigned __int64 PdeAddress; // r13
-  char *AnyMultiplexedVm; // rsi
+  _KPROCESS *AnyMultiplexedVm; // rsi
   unsigned __int8 v10; // r12
   unsigned __int64 v11; // rbx
   unsigned int v12; // r14d
@@ -40,8 +40,8 @@ __int64 __fastcall MiProtectLargeKernelHalRange(unsigned __int64 a1, unsigned __
   v6 = MiComputeDriverProtection(0, a3);
   PteAddress = 0LL;
   PdeAddress = MiGetPdeAddress(a2);
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-  v10 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
+  v10 = MiLockWorkingSetShared(AnyMultiplexedVm);
   v11 = MiGetPdeAddress(a1);
   if ( v11 < PdeAddress )
   {

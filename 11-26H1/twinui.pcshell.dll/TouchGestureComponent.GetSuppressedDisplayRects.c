@@ -20,18 +20,18 @@
 _QWORD *__fastcall TouchGestureComponent::GetSuppressedDisplayRects(__int64 a1, _QWORD *a2)
 {
   __int64 v3; // rdi
-  __int64 (__fastcall *v4)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v4)(__int64, struct IObjectArray **); // rbx
   int v5; // eax
   struct IImmersiveMonitor *v6; // rbx
   int v7; // eax
   int v9; // [rsp+20h] [rbp-49h] BYREF
-  __int64 v10; // [rsp+28h] [rbp-41h] BYREF
+  struct IObjectArray *v10; // [rsp+28h] [rbp-41h] BYREF
   int v11; // [rsp+30h] [rbp-39h]
   struct IImmersiveMonitor *v12; // [rsp+38h] [rbp-31h] BYREF
   unsigned int v13; // [rsp+40h] [rbp-29h] BYREF
   __int64 v14[2]; // [rsp+48h] [rbp-21h] BYREF
   __int128 v15; // [rsp+58h] [rbp-11h] BYREF
-  __int64 v16[2]; // [rsp+68h] [rbp-1h] BYREF
+  struct tagRECT v16; // [rsp+68h] [rbp-1h] BYREF
   int v17; // [rsp+78h] [rbp+Fh] BYREF
   __int64 v18[3]; // [rsp+80h] [rbp+17h] BYREF
   __int128 v19; // [rsp+98h] [rbp+2Fh] BYREF
@@ -44,19 +44,19 @@ _QWORD *__fastcall TouchGestureComponent::GetSuppressedDisplayRects(__int64 a1, 
   v11 = 1;
   v10 = 0LL;
   v3 = *(_QWORD *)(a1 + 128);
-  v4 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v3 + 112LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+  v4 = *(__int64 (__fastcall **)(__int64, struct IObjectArray **))(*(_QWORD *)v3 + 112LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
   v5 = v4(v3, &v10);
   if ( v5 >= 0 )
   {
     details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-      (__int64)v16,
+      &v16,
       v10);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::begin(
-      (__int64)v16,
+      (__int64)&v16,
       (__int64)&v13);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::end(
-      (__int64)v16,
+      (__int64)&v16,
       (__int64)&v17);
     while ( v13 != v17 || v14[1] != v18[1] )
     {
@@ -99,7 +99,7 @@ LABEL_13:
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v18);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v14);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v16);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16.left);
   }
   else
   {
@@ -109,6 +109,6 @@ LABEL_13:
       (__int64)"pcshell\\twinui\\touchgestures\\lib\\touchgesturecomponent.cpp",
       (const char *)(unsigned int)v5);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
   return a2;
 }

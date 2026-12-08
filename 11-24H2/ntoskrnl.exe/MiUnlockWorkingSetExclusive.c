@@ -60,38 +60,38 @@
  *     RtlpInterlockedFlushSList
  */
 
-void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
+void __fastcall MiUnlockWorkingSetExclusive(_MMSUPPORT_FULL *a1, unsigned __int8 a2)
 {
   unsigned __int64 v3; // r12
-  int v4; // ecx
+  unsigned int EntireFlags; // ecx
   _SLIST_ENTRY *v5; // r15
-  _DWORD **v6; // r14
+  _MMSUPPORT_SHARED *p_Shared; // r14
   _KPROCESS *Process; // rbx
   _SLIST_HEADER *v8; // rcx
   PSLIST_ENTRY v9; // rdi
   int v10; // ebp
-  _DWORD *v11; // r14
+  _DWORD *WorkingSetLockArray; // r14
   __int64 v12; // rdi
   _DWORD *v13; // rbx
   _SLIST_ENTRY *Next; // rbx
-  unsigned __int64 *p_IdealProcessorAssignmentBlock; // rbp
+  struct _LIST_ENTRY *p_IdealProcessorAssignmentBlock; // rbp
   _SLIST_ENTRY *v16; // rbx
   __int64 retaddr; // [rsp+48h] [rbp+0h]
 
   v3 = a2;
-  v4 = *(_DWORD *)(a1 + 184);
+  EntireFlags = a1->Instance.Flags.EntireFlags;
   v5 = 0LL;
-  if ( (*(_DWORD *)(a1 + 184) & 0xF) == 1 )
+  if ( (a1->Instance.Flags.EntireFlags & 0xF) == 1 )
   {
-    v6 = (_DWORD **)&unk_140E388C0;
+    p_Shared = (_MMSUPPORT_SHARED *)&unk_140E388C0;
   }
   else
   {
-    v6 = (_DWORD **)(a1 + 192);
+    p_Shared = &a1->Shared;
   }
-  if ( (v4 & 0xF) == 0 )
+  if ( (EntireFlags & 0xF) == 0 )
   {
-    if ( *(_QWORD *)(a1 + 16) )
+    if ( a1->Instance.VmWorkingSetList )
     {
       Process = KeGetCurrentThread()->ApcState.Process;
       v8 = (_SLIST_HEADER *)&Process[2].ActiveProcessors[4].StaticBitmap[1];
@@ -100,7 +100,7 @@ void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
         v9 = RtlpInterlockedFlushSList(v8);
         if ( v9 )
         {
-          p_IdealProcessorAssignmentBlock = (unsigned __int64 *)&Process[1].IdealProcessorAssignmentBlock;
+          p_IdealProcessorAssignmentBlock = (struct _LIST_ENTRY *)&Process[1].IdealProcessorAssignmentBlock;
           do
           {
             v16 = v9 - 5;
@@ -115,13 +115,13 @@ void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
     }
   }
   v10 = *(_DWORD *)(&KeGetCurrentThread()[1].SwapListEntry + 1) & 0x400000;
-  MiCheckProcessShadow(a1, 2LL);
-  v11 = *v6;
+  MiCheckProcessShadow((__int64)a1, 2);
+  WorkingSetLockArray = p_Shared->WorkingSetLockArray;
   v12 = 3LL;
-  v13 = v11 + 16;
+  v13 = WorkingSetLockArray + 16;
   do
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
       *v13 = 0;
     }
@@ -135,28 +135,28 @@ void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
   while ( v12 );
   if ( (_BYTE)v3 == 17 )
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
-      *v11 = 0;
+      *WorkingSetLockArray = 0;
     }
     else
     {
-      ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(v11, retaddr);
+      ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(WorkingSetLockArray, retaddr);
     }
   }
   else
   {
-    if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
     {
-      *v11 = 0;
+      *WorkingSetLockArray = 0;
     }
     else
     {
-      ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(v11, retaddr);
+      ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(WorkingSetLockArray, retaddr);
     }
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v3);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v3);
     }
     __writecr8(v3);
   }
@@ -170,17 +170,17 @@ void __fastcall MiUnlockWorkingSetExclusive(__int64 a1, unsigned __int8 a2)
     }
     while ( Next );
   }
-  if ( !v10 && (*(_DWORD *)(a1 + 188) & 3) != 0 )
+  if ( !v10 && (a1->Instance.InterlockedFlags & 3) != 0 )
   {
     if ( (_BYTE)v3 == 17 )
     {
-      MiLockWorkingSetSharedAtDpc(a1);
-      MiUnlockWorkingSetShared(a1, 17LL);
+      MiLockWorkingSetSharedAtDpc((__int64)a1);
+      MiUnlockWorkingSetShared((__int64)a1, 0x11u);
     }
     else
     {
-      MiLockWorkingSetShared(a1);
-      MiUnlockWorkingSetShared(a1, (unsigned __int8)v3);
+      MiLockWorkingSetShared((_KPROCESS *)a1);
+      MiUnlockWorkingSetShared((__int64)a1, v3);
     }
   }
 }

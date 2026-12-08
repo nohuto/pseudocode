@@ -49,7 +49,7 @@ __int64 __fastcall VirtualDesktopSwitchAnimator::AnimateOperation2(
   CMultitaskingViewServiceProvider *v5; // rcx
   int AdjacentDesktop; // ebx
   __int64 v7; // rdi
-  __int64 (__fastcall *v8)(__int64, __int64 *); // rbx
+  __int64 (__fastcall *v8)(__int64, struct IObjectArray **); // rbx
   int v9; // eax
   int v10; // eax
   __int64 v11; // rcx
@@ -107,7 +107,7 @@ __int64 __fastcall VirtualDesktopSwitchAnimator::AnimateOperation2(
   VirtualDesktopHotKeyWindow *v64; // rcx
   char *v65; // rcx
   VirtualDesktopHotKeyWindow *v66; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v67; // [rsp+48h] [rbp-B8h] BYREF
+  struct IObjectArray *v67; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v68; // [rsp+50h] [rbp-B0h] BYREF
   struct IVirtualDesktop *v69; // [rsp+58h] [rbp-A8h] BYREF
   __int128 v70; // [rsp+60h] [rbp-A0h] BYREF
@@ -118,7 +118,7 @@ __int64 __fastcall VirtualDesktopSwitchAnimator::AnimateOperation2(
   int v75; // [rsp+88h] [rbp-78h] BYREF
   volatile signed __int32 *v76; // [rsp+90h] [rbp-70h] BYREF
   HMONITOR v77; // [rsp+98h] [rbp-68h] BYREF
-  __int64 v78[2]; // [rsp+A0h] [rbp-60h] BYREF
+  struct tagRECT v78; // [rsp+A0h] [rbp-60h] BYREF
   unsigned int v79; // [rsp+B0h] [rbp-50h] BYREF
   __int64 v80[2]; // [rsp+B8h] [rbp-48h] BYREF
   int v81; // [rsp+C8h] [rbp-38h] BYREF
@@ -131,7 +131,7 @@ __int64 __fastcall VirtualDesktopSwitchAnimator::AnimateOperation2(
   struct ISwitchThumbnailDeviceManager *v88; // [rsp+140h] [rbp+40h] BYREF
   struct IVirtualDesktopManagerInternal *v89; // [rsp+148h] [rbp+48h] BYREF
   volatile signed __int32 *v90; // [rsp+150h] [rbp+50h] BYREF
-  __int64 v91[2]; // [rsp+158h] [rbp+58h] BYREF
+  _EVENT_DATA_DESCRIPTOR v91; // [rsp+158h] [rbp+58h] BYREF
   struct tagRECT v92; // [rsp+168h] [rbp+68h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1B8h] [rbp+B8h]
 
@@ -152,8 +152,8 @@ __int64 __fastcall VirtualDesktopSwitchAnimator::AnimateOperation2(
   CMultitaskingViewServiceProvider::_DismissContextMenuIfPresent(v5);
   v67 = 0LL;
   v7 = *(_QWORD *)(a1 + 72);
-  v8 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v7 + 112LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v67);
+  v8 = *(__int64 (__fastcall **)(__int64, struct IObjectArray **))(*(_QWORD *)v7 + 112LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v67);
   v9 = v8(v7, &v67);
   AdjacentDesktop = v9;
   if ( v9 >= 0 )
@@ -181,13 +181,13 @@ __int64 __fastcall VirtualDesktopSwitchAnimator::AnimateOperation2(
       VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSwitchPhase_(v13, L"MonitorLoop_Begin");
     }
     details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-      (__int64)v78,
+      &v78,
       v67);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::begin(
-      (__int64)v78,
+      (__int64)&v78,
       (__int64)&v79);
     details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::end(
-      (__int64)v78,
+      (__int64)&v78,
       (__int64)&v81);
     while ( v79 != v81 || v80[1] != v82[1] )
     {
@@ -214,8 +214,8 @@ __int64 __fastcall VirtualDesktopSwitchAnimator::AnimateOperation2(
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v71);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v82);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v80);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v78);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v67);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78.left);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v67);
             tip2::test_watcher<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>::~test_watcher<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>((__int64)v84);
             return v17;
           }
@@ -234,7 +234,7 @@ LABEL_95:
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v71);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v82);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v80);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v78);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78.left);
             goto LABEL_96;
           }
           *(struct tagRECT *)(a1 + 128) = v92;
@@ -337,8 +337,8 @@ LABEL_91:
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v71);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v82);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v80);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v78);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v67);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78.left);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v67);
             AdjacentDesktop = -2147024882;
             goto LABEL_97;
           }
@@ -363,7 +363,7 @@ LABEL_91:
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v82);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v80);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v78);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78.left);
     *(_BYTE *)(a1 + 153) = 0;
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_VirtualDesktopFixPerfAndBugs>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_VirtualDesktopFixPerfAndBugs>::GetImpl'::`2'::impl) )
     {
@@ -471,7 +471,7 @@ LABEL_38:
             v69 = *(struct IVirtualDesktop **)(a1 + 48);
             Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v69);
             DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
-              v91,
+              &v91,
               (__int64 *)&v69,
               (__int64)&GUID_NULL,
               0LL);
@@ -496,10 +496,10 @@ LABEL_38:
             {
               if ( v58 == v59 )
               {
-                DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v91);
+                DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v91);
                 wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v68);
                 std::shared_ptr<UwpAppEngagementPackageInfo>::~shared_ptr<UwpAppEngagementPackageInfo>((__int64)&v70);
-                Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v67);
+                Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v67);
                 tip2::test_watcher<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>::~test_watcher<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>((__int64)v84);
                 return 0LL;
               }
@@ -526,7 +526,7 @@ LABEL_38:
               tip2::test_data_control<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>::~test_data_control<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>(&v90);
               tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)(v85 + 2));
             }
-            DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v91);
+            DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v91);
           }
           else if ( tip2::details::shared_data<1,0,0>::is_running((__int64)(v85 + 2)) )
           {
@@ -576,7 +576,7 @@ LABEL_40:
     (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopswitchanimator.cpp",
     (const char *)(unsigned int)v9);
 LABEL_96:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v67);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v67);
 LABEL_97:
   tip2::test_watcher<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>::~test_watcher<tip2::details::merged_data<_tip_VDSlideAnimationPerfTest,_tip_VDSlideAnimationPerfTest>>((__int64)v84);
   return (unsigned int)AdjacentDesktop;

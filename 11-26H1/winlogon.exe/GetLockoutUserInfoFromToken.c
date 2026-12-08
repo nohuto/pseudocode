@@ -14,7 +14,7 @@
 __int64 __fastcall GetLockoutUserInfoFromToken(HANDLE hExistingToken, int a2, _DWORD *a3, __int64 a4, void *a5)
 {
   ULONG LastError; // edi
-  CMachine *v9; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v9; // rcx
   unsigned __int16 v10; // dx
   SIZE_T v11; // rbx
   HANDLE ProcessHeap; // rax
@@ -56,9 +56,9 @@ __int64 __fastcall GetLockoutUserInfoFromToken(HANDLE hExistingToken, int a2, _D
             {
               LastError = RtlNtStatusToDosError(v15);
               v9 = WPP_GLOBAL_Control;
-              if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+              if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+                && WPP_GLOBAL_Control->Level >= 2u )
               {
                 v10 = 44;
                 goto LABEL_19;
@@ -74,9 +74,9 @@ __int64 __fastcall GetLockoutUserInfoFromToken(HANDLE hExistingToken, int a2, _D
           goto LABEL_33;
         }
         v9 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v10 = 43;
           goto LABEL_19;
@@ -86,9 +86,9 @@ __int64 __fastcall GetLockoutUserInfoFromToken(HANDLE hExistingToken, int a2, _D
       {
         LastError = GetLastError();
         v9 = WPP_GLOBAL_Control;
-        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+          && WPP_GLOBAL_Control->Level >= 2u )
         {
           v10 = 42;
           goto LABEL_19;
@@ -98,9 +98,9 @@ __int64 __fastcall GetLockoutUserInfoFromToken(HANDLE hExistingToken, int a2, _D
     else
     {
       v9 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
         v10 = 41;
         goto LABEL_19;
@@ -110,13 +110,13 @@ __int64 __fastcall GetLockoutUserInfoFromToken(HANDLE hExistingToken, int a2, _D
   else
   {
     v9 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
       v10 = 40;
 LABEL_19:
-      WPP_SF_d(*((_QWORD *)v9 + 2), v10, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, LastError);
+      WPP_SF_d(v9->Logger, v10, (__int64)&WPP_8d12472ee3e0397472f1167aeb1d1409_Traceguids, LastError);
     }
   }
 LABEL_33:

@@ -17,10 +17,10 @@ int __fastcall RECOVERY_ENTRY::Save(RECOVERY_ENTRY *this, IStream *pstm)
   {
     if ( (*(_WORD *)this & 3) == 1 )
     {
-      result = Stream_WriteStringW((__int64)pstm, *((_QWORD *)this + 1));
+      result = Stream_WriteStringW(pstm, *((_QWORD *)this + 1));
       if ( result >= 0 )
       {
-        result = Stream_WriteStringW((__int64)pstm, *((_QWORD *)this + 3));
+        result = Stream_WriteStringW(pstm, *((_QWORD *)this + 3));
         if ( result >= 0 )
         {
           v5 = (char *)this + 16;

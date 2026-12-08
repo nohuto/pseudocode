@@ -14,7 +14,7 @@
 __int64 __fastcall HalpLeaveDmaDomain(__int64 a1)
 {
   __int64 v1; // rbp
-  volatile signed __int64 *v3; // rbx
+  _EX_RUNDOWN_REF *v3; // rbx
   int v4; // esi
 
   v1 = *(_QWORD *)(a1 + 512);
@@ -25,11 +25,11 @@ LABEL_12:
     *(_QWORD *)(a1 + 512) = 0LL;
     return 0;
   }
-  v3 = (volatile signed __int64 *)(a1 + 320);
+  v3 = (_EX_RUNDOWN_REF *)(a1 + 320);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 320), 0);
   if ( *(_BYTE *)(a1 + 346) )
   {
-    if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v3);
     }
@@ -37,7 +37,7 @@ LABEL_12:
     goto LABEL_10;
   }
   v4 = (*(__int64 (__fastcall **)(_QWORD))(HalpDmaIommuInterfaceFcnTable + 24))(*(_QWORD *)(a1 + 544));
-  if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v3);
   }

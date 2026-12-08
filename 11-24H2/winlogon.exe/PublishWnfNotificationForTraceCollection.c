@@ -28,11 +28,11 @@ __int64 __fastcall PublishWnfNotificationForTraceCollection(int a1, char *a2)
   {
     v6 = RtlPublishWnfStateData(WNF_SHEL_LOCK_SCREEN_TRACE_COLLECTION, 0LL, Buffer, 0x208u, ExplicitScope);
     if ( v6
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x200000) != 0
+      && WPP_GLOBAL_Control->Level >= 3u )
     {
-      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, (__int64)&WPP_477295a357623bbe75406941493e5137_Traceguids, v6);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_477295a357623bbe75406941493e5137_Traceguids, v6);
     }
     return 0LL;
   }

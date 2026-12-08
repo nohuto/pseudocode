@@ -19,7 +19,7 @@ void __fastcall TouchEdgeGripperWindow::DestroyXamlWindow(TouchEdgeGripperWindow
 {
   __int64 *v2; // rbx
   __int64 v3; // rdx
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v4; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (__int64 *)((char *)this + 96);
   if ( *((_QWORD *)this + 12) )
@@ -31,14 +31,14 @@ void __fastcall TouchEdgeGripperWindow::DestroyXamlWindow(TouchEdgeGripperWindow
     winrt::impl::consume_Windows_Internal_UI_StartScreen_ISecondaryTilePrivate<winrt::Windows::Internal::UI::StartScreen::ISecondaryTilePrivate>::CreateInTileStore(
       v2,
       v3);
-    v4 = 0LL;
+    v4.lpVtbl = 0LL;
     winrt::impl::consume_Windows_UI_Xaml_IApplicationOverrides<winrt::Windows::UI::Xaml::IApplicationOverrides>::OnSearchActivated(
       v2,
-      &v4);
-    v4 = 0LL;
+      (__int64 *)&v4);
+    v4.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v2, &v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
-    v4 = 0LL;
+    v4.lpVtbl = 0LL;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 15, &v4);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
   }

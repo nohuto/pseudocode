@@ -120,7 +120,7 @@ __int64 __fastcall CImmersiveWindowMessageService::RegisterDevicePosture(CImmers
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x281,
-                           (unsigned int)"shell\\twinui\\windowmessageservice\\lib\\windowmessageservice.cpp",
+                           (__int64)"shell\\twinui\\windowmessageservice\\lib\\windowmessageservice.cpp",
                            v12);
   }
   return result;

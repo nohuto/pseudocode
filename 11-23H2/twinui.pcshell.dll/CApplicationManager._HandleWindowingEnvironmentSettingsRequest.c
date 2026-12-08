@@ -38,7 +38,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
   __int64 v8; // rbx
   int i; // eax
   __int64 *v10; // rsi
-  __int64 (__fastcall *v11)(struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs *, __int64, struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings **); // rdi
+  __int64 (__fastcall *v11)(struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs *, __int64, RTL_SRWLOCK *); // rdi
   int v12; // eax
   _QWORD *v13; // rax
   bool v14; // di
@@ -83,7 +83,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
   const char *v53; // r9
   __int64 result; // rax
   IUnknown *punk; // [rsp+20h] [rbp-158h] BYREF
-  struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *v56; // [rsp+28h] [rbp-150h] BYREF
+  RTL_SRWLOCK v56; // [rsp+28h] [rbp-150h] BYREF
   int v57; // [rsp+30h] [rbp-148h] BYREF
   _QWORD *v58; // [rsp+38h] [rbp-140h] BYREF
   struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *v59; // [rsp+40h] [rbp-138h] BYREF
@@ -162,9 +162,9 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
     {
       v10 = wil::vector_range<Windows::Foundation::Collections::IVectorView<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *>,wil::err_exception_policy>::vector_iterator::operator*(&v79);
       v84 = v10;
-      v56 = 0LL;
-      v11 = *(__int64 (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs *, __int64, struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings **))(*(_QWORD *)v2 + 80LL);
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v56);
+      v56.Ptr = 0LL;
+      v11 = *(__int64 (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs *, __int64, RTL_SRWLOCK *))(*(_QWORD *)v2 + 80LL);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(&v56);
       try
       {
         v12 = v11(v2, *v10, &v56);
@@ -209,9 +209,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
           ReleaseSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
           if ( First >= 0 )
           {
-            v19 = (*(__int64 (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *, __int64 *))(*(_QWORD *)v56 + 56LL))(
-                    v56,
-                    &v95);
+            v19 = (*(__int64 (__fastcall **)(PVOID, __int64 *))(*(_QWORD *)v56.Ptr + 56LL))(v56.Ptr, &v95);
             if ( v19 < 0 )
             {
               wil::details::in1diag3::Throw_Hr(
@@ -318,10 +316,10 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
             Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&punk);
             v62 = 0LL;
             v60 = 0LL;
-            v31 = *(_QWORD *)v56;
+            v31 = *(_QWORD *)v56.Ptr;
             v62 = 0LL;
-            if ( (*(int (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *, __int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *)))(v31 + 88))(
-                   v56,
+            if ( (*(int (__fastcall **)(PVOID, __int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *)))(v31 + 88))(
+                   v56.Ptr,
                    &v62) >= 0 )
             {
               v32 = wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>::query<Windows::Internal::Shell::ViewManagerInterop::IClientWindowState>(
@@ -370,7 +368,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
               }
             }
             punk = v60;
-            v59 = v56;
+            v59 = (struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *)v56.Ptr;
             if ( (_BYTE)v95 )
             {
               v39 = wil::MakeOrThrow<PresentationRequestedArgs,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *,IApplicationView *,unsigned int &>(
@@ -449,9 +447,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
                 (const char *)(unsigned int)v46,
                 (int)punk);
             }
-            if ( (*(int (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings *, unsigned int *))(*(_QWORD *)v56 + 48LL))(
-                   v56,
-                   &v67) >= 0 )
+            if ( (*(int (__fastcall **)(PVOID, unsigned int *))(*(_QWORD *)v56.Ptr + 48LL))(v56.Ptr, &v67) >= 0 )
             {
               v47 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v61 + 112LL))(v61, v67);
               if ( v47 < 0 )
@@ -499,7 +495,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
         wil::details::in1diag3::Log_CaughtException(
           retaddr,
           (void *)0x686,
-          (unsigned int)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
+          (__int64)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
           v15);
         v3 = this;
         v2 = a2;
@@ -557,7 +553,7 @@ __int64 __fastcall CApplicationManager::_HandleWindowingEnvironmentSettingsReque
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x690,
-                           (unsigned int)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
+                           (__int64)"pcshell\\twinui\\appmanager\\lib\\appmanager.cpp",
                            v53);
   }
   return result;

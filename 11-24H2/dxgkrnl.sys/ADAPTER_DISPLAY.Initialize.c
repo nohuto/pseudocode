@@ -50,7 +50,7 @@ NTSTATUS __fastcall ADAPTER_DISPLAY::Initialize(ADAPTER_DISPLAY *this, __int64 a
   USB4_POWERON_WORK_QUEUE **v21; // rax
   __int64 v22; // rdx
   MONITOR_MGR *v23; // rdi
-  int v24; // ebx
+  NTSTATUS v24; // ebx
   NTSTATUS result; // eax
   int v26; // ebx
   OUTPUTDUPL_MGR ***v27; // r14
@@ -62,7 +62,7 @@ NTSTATUS __fastcall ADAPTER_DISPLAY::Initialize(ADAPTER_DISPLAY *this, __int64 a
   __int64 v33; // r8
   unsigned int *v34; // r15
   NTSTATUS RegistryValues; // eax
-  int v36; // r12d
+  NTSTATUS v36; // r12d
   int v37; // eax
   unsigned int v38; // eax
   int v39; // ecx
@@ -80,8 +80,8 @@ NTSTATUS __fastcall ADAPTER_DISPLAY::Initialize(ADAPTER_DISPLAY *this, __int64 a
   bool v51; // sf
   bool v52; // of
   __int64 v53; // rcx
-  int v54; // r15d
-  int v55; // edi
+  __int64 v54; // r15
+  unsigned int v55; // edi
   struct DXGGLOBAL *v56; // rax
   int v57; // eax
   __int64 v58; // rdx
@@ -232,7 +232,7 @@ NTSTATUS __fastcall ADAPTER_DISPLAY::Initialize(ADAPTER_DISPLAY *this, __int64 a
   *((_QWORD *)this + 16) = v16;
   if ( !v16 )
   {
-    v24 = -1073741801;
+    v24 = STATUS_NO_MEMORY;
     WdLogSingleEntry3(6LL, *((unsigned int *)this + 24), *((_QWORD *)this + 2), -1073741801LL);
     v87 = *((_QWORD *)this + 2);
     Environmentb = *((unsigned int *)this + 24);
@@ -434,7 +434,7 @@ LABEL_26:
   {
     WdLogSingleEntry1(4LL, RegistryValues);
     WdLogGlobalForLineNumber = 5038;
-    if ( v36 != -1073741772 )
+    if ( v36 != STATUS_OBJECT_NAME_NOT_FOUND )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 5041;
@@ -508,7 +508,7 @@ LABEL_26:
     v65 = *((_QWORD *)this + 2);
     if ( !*(_QWORD *)(v65 + 656) )
     {
-      v24 = -1073741735;
+      v24 = STATUS_REVISION_MISMATCH;
       WdLogSingleEntry3(2LL, *(int *)(v65 + 416), *(unsigned int *)(v65 + 412), -1073741735LL);
       v66 = *((_QWORD *)this + 2);
       v46 = L"Miniport driver wants t fallback to use DdiCommitVidPn but it does not supply pfnCommitVidPn on adapter (0x%"
@@ -567,7 +567,7 @@ LABEL_26:
     v44 = *(int *)(v42 + 416);
     if ( (*((_DWORD *)this + 6) & 2) != 0 )
     {
-      v24 = -1073741735;
+      v24 = STATUS_REVISION_MISMATCH;
       WdLogSingleEntry3(2LL, v44, (unsigned int)v43, -1073741735LL);
       v45 = *((_QWORD *)this + 2);
       v46 = L"Force to stop DWM clone supported adapter (0x%I64x%08I64x) due to target ID does not support DWM clone, returning 0x%I64x.";
@@ -596,7 +596,7 @@ LABEL_37:
         v69 = (_DWORD *)*((_QWORD *)this + 2);
         if ( (v69[111] & 0x800) == 0 )
         {
-          v24 = -1073741735;
+          v24 = STATUS_REVISION_MISMATCH;
           WdLogSingleEntry3(2LL, (int)v69[104], (unsigned int)v69[103], -1073741735LL);
           v70 = *((_QWORD *)this + 2);
           v46 = L"Force to stop adapter (0x%I64x%08I64x) due to target ID does not support reduced hash size and registry "
@@ -620,7 +620,7 @@ LABEL_37:
     *((_QWORD *)this + 58) = DodPresent;
     if ( !DodPresent )
     {
-      v36 = -1073741801;
+      v36 = STATUS_NO_MEMORY;
     }
     v99 = 0LL;
     v98 = 0LL;
@@ -663,12 +663,12 @@ LABEL_37:
   v52 = __OFSUB__(*(_DWORD *)(v50 + 2784), 8704);
   v51 = *(_DWORD *)(v50 + 2784) - 8704 < 0;
   v53 = *(_QWORD *)(v50 + 216);
-  v54 = v51 ^ v52;
-  v92 = v54;
+  v54 = v51 ^ (unsigned __int8)v52;
+  v92 = v51 ^ v52;
   if ( (int)DpiReadPnpRegistryValue(v53, L"NeedToSuspendVidSchBeforeSetGammaRamp", (char *)&v92, 4u, 2) >= 0 )
   {
     v55 = v92;
-    if ( v92 != v54 )
+    if ( v92 != (_DWORD)v54 )
     {
       WdLogSingleEntry2(3LL, v92, *((_QWORD *)this + 2));
       WdLogGlobalForLineNumber = 5300;

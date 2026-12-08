@@ -66,7 +66,7 @@ void __fastcall _ProcessDetach(__int64 a1, __int64 a2)
     v4 = _InterlockedExchange64(&qword_180828360, 0LL);
     if ( v4 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v4 + 16LL))(v4, a2);
     }
     v5 = g_pdiDragImages;
     if ( g_pdiDragImages )
@@ -102,7 +102,7 @@ void __fastcall _ProcessDetach(__int64 a1, __int64 a2)
     {
       if ( *(_QWORD *)g_pdpaProfilePaths )
       {
-        DPA_DestroyCallback(*(HDPA *)g_pdpaProfilePaths, DPA_LocalFreeCB<_tagDPAProfilePaths>, 0LL);
+        DPA_DestroyCallback(*(HDPA *)g_pdpaProfilePaths, (PFNDAENUMCALLBACK)DPA_LocalFreeCB<_tagDPAProfilePaths>, 0LL);
         *v9 = 0LL;
         v9 = (HDPA *)g_pdpaProfilePaths;
       }
@@ -112,7 +112,7 @@ void __fastcall _ProcessDetach(__int64 a1, __int64 a2)
         {
           DPA_DestroyCallback(
             *v9,
-            CDPA_Base<_tagDPAProfilePaths,CTContainer_PolicyUnOwned<_tagDPAProfilePaths>>::_StandardDestroyCB,
+            (PFNDAENUMCALLBACK)CDPA_Base<_tagDPAProfilePaths,CTContainer_PolicyUnOwned<_tagDPAProfilePaths>>::_StandardDestroyCB,
             0LL);
           *v9 = 0LL;
           DPA_Destroy(0LL);
@@ -129,7 +129,7 @@ void __fastcall _ProcessDetach(__int64 a1, __int64 a2)
       CByteHashTable::_RemoveCallback(
         g_pftdCache,
         v7,
-        CStructHashTable<_GUID,IFolderTypeDescription *>::s_DestroyCallback,
+        (void (*)(unsigned __int8 *, unsigned int, void *))CStructHashTable<_GUID,IFolderTypeDescription *>::s_DestroyCallback,
         v15);
       if ( g_pftdCache )
       {
@@ -149,7 +149,7 @@ void __fastcall _ProcessDetach(__int64 a1, __int64 a2)
         CByteHashTable::_RemoveCallback(
           DebugInfo,
           v11,
-          CHashTable<AssocCapabilityEntry,unsigned short>::s_DestroyCallback,
+          (void (*)(unsigned __int8 *, unsigned int, void *))CHashTable<AssocCapabilityEntry,unsigned short>::s_DestroyCallback,
           v16);
       }
       v13 = v10[1].DebugInfo;

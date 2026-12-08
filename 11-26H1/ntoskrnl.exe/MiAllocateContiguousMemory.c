@@ -49,7 +49,7 @@ void *__fastcall MiAllocateContiguousMemory(
   unsigned __int64 v21; // r8
   unsigned __int64 v22; // r9
   int v23; // r10d
-  int v24; // r11d
+  unsigned int AllFlags; // r11d
   unsigned int v25; // edx
   unsigned int v26; // ebx
   _DWORD *v27; // r14
@@ -76,60 +76,59 @@ void *__fastcall MiAllocateContiguousMemory(
   __int64 v49; // [rsp+20h] [rbp-E0h]
   int v50[2]; // [rsp+28h] [rbp-D8h]
   int v51; // [rsp+58h] [rbp-A8h]
-  int v52; // [rsp+74h] [rbp-8Ch]
+  unsigned int v52; // [rsp+74h] [rbp-8Ch]
   int v53; // [rsp+78h] [rbp-88h]
-  BOOL v54; // [rsp+7Ch] [rbp-84h] BYREF
-  int v55; // [rsp+80h] [rbp-80h]
+  _KSCHEDULING_GROUP_POLICY v54; // [rsp+7Ch] [rbp-84h] BYREF
   unsigned __int64 ContiguousHeapPool; // [rsp+88h] [rbp-78h]
-  unsigned __int64 v57; // [rsp+90h] [rbp-70h]
-  unsigned __int64 v58; // [rsp+98h] [rbp-68h]
-  int *v59; // [rsp+A0h] [rbp-60h]
-  ULONG_PTR v60; // [rsp+A8h] [rbp-58h] BYREF
-  volatile signed __int64 *v61; // [rsp+B0h] [rbp-50h]
-  __int64 v62; // [rsp+B8h] [rbp-48h]
-  unsigned __int64 v63; // [rsp+C0h] [rbp-40h]
-  __int64 *v64; // [rsp+C8h] [rbp-38h]
-  unsigned __int64 v65; // [rsp+D0h] [rbp-30h]
-  LARGE_INTEGER v66; // [rsp+D8h] [rbp-28h]
-  int v67; // [rsp+E0h] [rbp-20h] BYREF
-  __int64 v68; // [rsp+E4h] [rbp-1Ch]
-  int v69; // [rsp+ECh] [rbp-14h]
-  __int64 v70; // [rsp+F0h] [rbp-10h]
+  unsigned __int64 v56; // [rsp+90h] [rbp-70h]
+  unsigned __int64 v57; // [rsp+98h] [rbp-68h]
+  int *v58; // [rsp+A0h] [rbp-60h]
+  ULONG_PTR v59; // [rsp+A8h] [rbp-58h] BYREF
+  ULONG_PTR *v60; // [rsp+B0h] [rbp-50h]
+  __int64 v61; // [rsp+B8h] [rbp-48h]
+  unsigned __int64 v62; // [rsp+C0h] [rbp-40h]
+  __int64 *v63; // [rsp+C8h] [rbp-38h]
+  unsigned __int64 v64; // [rsp+D0h] [rbp-30h]
+  LARGE_INTEGER v65; // [rsp+D8h] [rbp-28h]
+  int v66; // [rsp+E0h] [rbp-20h] BYREF
+  __int64 v67; // [rsp+E4h] [rbp-1Ch]
+  int v68; // [rsp+ECh] [rbp-14h]
+  __int64 v69; // [rsp+F0h] [rbp-10h]
 
   v10 = a5;
-  v63 = a2;
-  v57 = a3;
-  v64 = a1;
-  v62 = a4;
+  v62 = a2;
+  v56 = a3;
+  v63 = a1;
+  v61 = a4;
   v53 = a5;
-  v61 = (volatile signed __int64 *)a7;
-  memset_0(&v67, 0, 0x58uLL);
+  v60 = a7;
+  memset_0(&v66, 0, 0x58uLL);
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
   v14 = *a1;
   v15 = 0LL;
-  v66 = PerformanceCounter;
+  v65 = PerformanceCounter;
   v16 = v14;
   QuadPart = PerformanceCounter.QuadPart;
-  v60 = -1LL;
+  v59 = -1LL;
   v18 = v14 >> 12;
   ContiguousHeapPool = 0LL;
   v19 = v16 & 0xFFF;
-  v54 = MmProtectFreedNonPagedPool != 0;
-  v58 = v19;
-  v65 = v18;
+  v54.Value = MmProtectFreedNonPagedPool != 0;
+  v57 = v19;
+  v64 = v18;
   v20 = v18 + (v19 != 0);
   if ( (a5 & 2) != 0 && (MiFlags & 0x20000) != 0 )
   {
     v10 = a5 & 0xFFFFFFFD;
     v53 = a5 & 0xFFFFFFFD;
   }
-  if ( a4 && v20 > a4 || a2 > v57 || a2 + v20 <= a2 || a2 + v18 + (v19 != 0) - 1LL > v57 )
+  if ( a4 && v20 > a4 || a2 > v56 || a2 + v20 <= a2 || a2 + v18 + (v19 != 0) - 1LL > v56 )
   {
     v52 = a6;
     goto LABEL_24;
   }
-  v55 = MiProtectionToCacheAttribute(v10);
-  v24 = v55;
+  v54.AllFlags = MiProtectionToCacheAttribute(v10);
+  AllFlags = v54.AllFlags;
   if ( (unsigned __int16)KeNumberNodes > 1u )
   {
     v25 = a6;
@@ -157,8 +156,8 @@ LABEL_10:
   {
     v28 = v27 + 1;
   }
-  v59 = v28;
-  if ( (v10 & 2) == 0 && a7 == &MiSystemPartition && !v23 && v55 == 1 && v20 <= 0x200 )
+  v58 = v28;
+  if ( (v10 & 2) == 0 && a7 == &MiSystemPartition && !v23 && v54.AllFlags == 1 && v20 <= 0x200 )
   {
     v29 = 1953394499;
     if ( a8 != 1416523587 )
@@ -170,17 +169,17 @@ LABEL_10:
     {
       v50[0] = v29;
       LODWORD(v49) = *v27;
-      ContiguousHeapPool = ExAllocateContiguousHeapPool(v63, v57, v62, v30, v49, *(_QWORD *)v50);
+      ContiguousHeapPool = ExAllocateContiguousHeapPool(v62, v56, v61, v30, v49, *(_QWORD *)v50);
       v15 = (void *)ContiguousHeapPool;
       if ( ContiguousHeapPool )
       {
         break;
       }
-      if ( ++v27 == v59 )
+      if ( ++v27 == v58 )
       {
-        v21 = v58;
-        v22 = v65;
-        v24 = v55;
+        v21 = v57;
+        v22 = v64;
+        AllFlags = v54.AllFlags;
         goto LABEL_23;
       }
     }
@@ -191,42 +190,42 @@ LABEL_23:
   if ( (a9 & 1) != 0 )
   {
 LABEL_24:
-    v31 = v64;
+    v31 = v63;
     v32 = 0;
-    v30 = *v64;
+    v30 = *v63;
     goto LABEL_31;
   }
   v34 = 135266304;
-  v58 = 0LL;
+  v57 = 0LL;
   v35 = (int *)(qword_140E2DA50 + 4LL * v26 * (unsigned __int16)KeNumberNodes);
   v36 = ~(v22 + (v21 != 0) - 1LL);
   while ( 1 )
   {
     v37 = 0LL;
-    if ( v62 == v20 && (v20 == 16 || v20 == 512 || v20 == 0x40000) )
+    if ( v61 == v20 && (v20 == 16 || v20 == 512 || v20 == 0x40000) )
     {
-      v68 = 0LL;
-      v37 = &v67;
-      v70 = qword_140E2DB60 & v36;
-      v69 = 0;
-      v67 = 8;
+      v67 = 0LL;
+      v37 = &v66;
+      v69 = qword_140E2DB60 & v36;
+      v68 = 0;
+      v66 = 8;
     }
     ContiguousPages = MiFindContiguousPagesEx(
-                        (__int64)v61,
-                        v63,
-                        v57,
+                        (__int64)v60,
                         v62,
+                        v56,
+                        v61,
                         v49,
                         v20,
-                        v24,
+                        AllFlags,
                         *v35,
                         255,
                         v34,
                         2,
                         0LL,
                         (__int64)v37,
-                        (__int64 *)&v60);
-    if ( v37 && v37 != &v67 )
+                        (__int64 *)&v59);
+    if ( v37 && v37 != &v66 )
     {
       ExFreePoolWithTag(v37, 0);
     }
@@ -234,29 +233,29 @@ LABEL_24:
     {
       break;
     }
-    if ( ++v35 == v59 )
+    if ( ++v35 == v58 )
     {
       v15 = (void *)ContiguousHeapPool;
 LABEL_68:
-      if ( v60 != -1LL )
+      if ( v59 != -1LL )
       {
-        MiFreeContiguousPages(v60, v58, 0);
+        MiFreeContiguousPages(v59, v57, 0);
       }
       goto LABEL_24;
     }
-    v24 = v55;
+    AllFlags = v54.AllFlags;
     v34 &= ~0x8000000u;
   }
-  v39 = v60;
+  v39 = v59;
   v30 = v20 << 12;
-  v58 = v20;
-  v40 = MiMapContiguousMemory(v60 << 12, v20 << 12, v20 << 12, v53, v54);
+  v57 = v20;
+  v40 = MiMapContiguousMemory(v59 << 12, v20 << 12, v20 << 12, v53, v54.Value);
   ContiguousHeapPool = v40;
   v43 = v40;
-  if ( v40 && !(unsigned int)ExInsertPoolTag(a8, v40, v20 << 12, v42, v54) )
+  if ( v40 && !(unsigned int)ExInsertPoolTag(a8, v40, v20 << 12, v42, v54.Value) )
   {
     v48 = v30 + 4096;
-    if ( !v54 )
+    if ( !v54.Value )
     {
       v48 = v20 << 12;
     }
@@ -284,12 +283,12 @@ LABEL_68:
   {
     do
     {
-      v54 = 0;
+      v54.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v44 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v54);
+          KeYieldProcessorEx(&v54);
         }
         while ( *(__int64 *)(v44 + 24) < 0 );
       }
@@ -320,7 +319,7 @@ LABEL_68:
       }
     }
     while ( v46 < v20 );
-    QuadPart = v66.QuadPart;
+    QuadPart = v65.QuadPart;
   }
   if ( KiIrqlFlags )
   {
@@ -340,15 +339,15 @@ LABEL_68:
 LABEL_28:
   if ( !v32 )
   {
-    _InterlockedAdd64(v61 + 2937, v20);
+    _InterlockedAdd64((volatile signed __int64 *)v60 + 2937, v20);
   }
-  v31 = v64;
-  *v64 = v30;
+  v31 = v63;
+  *v63 = v30;
 LABEL_31:
   if ( VfPtIsAptEnabledOnKernel() )
   {
     VfPtMiscPoolNotification((__int64)v15, v30, a8, 0);
   }
-  EtwTraceContAllocationEvent(v15, *v31, v63, v57, v62, v53, v52, *(unsigned __int16 *)v61, a8, a9, v32, v51, QuadPart);
+  EtwTraceContAllocationEvent(v15, *v31, v62, v56, v61, v53, v52, *(unsigned __int16 *)v60, a8, a9, v32, v51, QuadPart);
   return v15;
 }

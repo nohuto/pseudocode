@@ -27,7 +27,7 @@ void __fastcall CServiceModule::StartPenProcessCore(
   __int64 v8; // r8
   __int64 v9; // r9
   bool v10; // zf
-  struct _GUID *v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   int v12; // r14d
   unsigned int v13; // edx
   unsigned int v14; // ecx
@@ -71,10 +71,11 @@ void __fastcall CServiceModule::StartPenProcessCore(
     if ( !*((_DWORD *)a2 + 3) && !*((_DWORD *)a5 + 2) && !*((_BYTE *)a3 + 17) )
     {
       v11 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
       {
         WPP_SF_s(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x21u,
           (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
           "PENSERVICE_CServiceModule::StartPenProcessCore");
@@ -111,10 +112,11 @@ LABEL_24:
             goto LABEL_31;
           }
         }
-        if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+        if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
         {
           WPP_SF_s(
-            *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+            WPP_GLOBAL_Control->Logger,
             0x22u,
             (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
             "PENSERVICE_CServiceModule::StartPenProcessCore");
@@ -281,10 +283,11 @@ LABEL_64:
     goto LABEL_24;
   }
   v11 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x20u,
       (__int64)&WPP_1e9b6d6580353d9af3ec450f45ad3a40_Traceguids,
       "PENSERVICE_CServiceModule::StartPenProcessCore");

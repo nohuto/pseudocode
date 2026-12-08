@@ -598,7 +598,7 @@ LABEL_130:
     NtfsAcquireExclusiveVcb(v53, v2, 0);
     _InterlockedDecrement((volatile signed __int32 *)(v2 + 268));
     _InterlockedDecrement((volatile signed __int32 *)(v2 + 260));
-    NtfsReleaseVcbCheckDelete(*(_QWORD *)v60, v2);
+    NtfsReleaseVcbCheckDelete(*(__int64 *)v60, v2);
   }
   if ( a2 )
   {
@@ -611,7 +611,7 @@ LABEL_130:
     NtfsAcquireExclusiveVcb(*(__int64 *)v60, v2, 0);
     _InterlockedDecrement((volatile signed __int32 *)(v2 + 268));
     _InterlockedDecrement((volatile signed __int32 *)(v2 + 260));
-    NtfsReleaseVcbCheckDelete(*(_QWORD *)v60, v2);
+    NtfsReleaseVcbCheckDelete(*(__int64 *)v60, v2);
   }
   v55 = *(_QWORD *)v60;
   *(_DWORD *)(*(_QWORD *)v60 + 12LL) &= ~0x10000u;

@@ -37,7 +37,7 @@ __int64 __fastcall Win81::SatisfyMinResolutionBarForScaleIdx(
   {
     v4 = HIDWORD(a2);
   }
-  v6 = &unk_1C009F8A0;
+  v6 = dword_1C009F8A0;
   if ( (int)this >= 0 )
   {
     v7 = 4;

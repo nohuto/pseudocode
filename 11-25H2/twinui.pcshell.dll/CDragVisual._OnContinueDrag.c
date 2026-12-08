@@ -36,7 +36,7 @@ __int64 __fastcall CDragVisual::_OnContinueDrag(CDragVisual *this, unsigned int 
          &v11);
   if ( v6 >= 0 )
   {
-    Geometry::CPoint::ClientToScreen(v8, *((HWND *)this + 19), (LONG *)&v10);
+    Geometry::CPoint::ClientToScreen(v8, *((HWND *)this + 19), &v10);
     v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, tagPOINT *))(*(_QWORD *)v11 + 32LL))(v11, a2, v8);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);

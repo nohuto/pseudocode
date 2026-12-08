@@ -187,7 +187,7 @@ LABEL_6:
         if ( v22 > 0 || v20 )
         {
           KiRemoveThreadFromSharedReadyQueue(v5, v19, v16);
-          KiInsertDeferredReadyList(v54, v19);
+          KiInsertDeferredReadyList((struct _SINGLE_LIST_ENTRY *)v54, v19);
           if ( v22 > 0 )
           {
             --v8;

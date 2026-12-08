@@ -19,7 +19,7 @@ void __fastcall DxgkCddLogEvent(__int64 a1, char a2, struct _DXGKETW_PARAMS *a3)
   {
     if ( !*(_QWORD *)a3 )
     {
-      WdLogSingleEntry0(1LL);
+      WdLogSingleEntry0(1LL, a2);
       WdLogGlobalForLineNumber = 2753;
       DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"params->Adapter != NULL", 2753LL, 0LL, 0LL, 0LL, 0LL);
     }

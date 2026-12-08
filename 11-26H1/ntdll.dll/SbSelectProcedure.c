@@ -290,7 +290,7 @@ LABEL_16:
           LOWORD(v52) = v44;
           *((_QWORD *)&v60 + 1) = 2LL;
           *((_QWORD *)&v61 + 1) = v44;
-          EtwpEventWriteFull(v35, (__int64)&AeSbCallEvent, 0LL, 0, 0, 0LL, 0LL, 5u, (__int64)&v57);
+          EtwpEventWriteFull(v35, &AeSbCallEvent, 0LL, 0, 0, 0LL, 0LL, 5u, (__int64)&v57);
         }
       }
     }
@@ -374,7 +374,7 @@ LABEL_40:
     v51[0] = 2 * v24 + 2;
     *((_QWORD *)&v60 + 1) = 2LL;
     *((_QWORD *)&v61 + 1) = v51[0];
-    EtwpEventWriteFull(v31, (__int64)&AeSbImplEvent, 0LL, 0, 0, 0LL, 0LL, 5u, (__int64)&v57);
+    EtwpEventWriteFull(v31, &AeSbImplEvent, 0LL, 0, 0, 0LL, 0LL, 5u, (__int64)&v57);
     return v28[1];
   }
   return 0LL;

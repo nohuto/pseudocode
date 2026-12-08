@@ -15,7 +15,7 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall CreateItemFromPathFindData(char *pszPath, struct IShellItem2 **ppv, __int64 a3, const char *a4)
 {
-  const WCHAR *v5; // rdi
+  char *v5; // rdi
   PWSTR v6; // rbx
   __int64 v7; // rsi
   char *FirstFileW; // rsi
@@ -24,7 +24,7 @@ __int64 __fastcall CreateItemFromPathFindData(char *pszPath, struct IShellItem2 
   PWSTR pszPatha; // [rsp+28h] [rbp-D8h] BYREF
   _WIN32_FIND_DATAW FindFileData; // [rsp+30h] [rbp-D0h] BYREF
 
-  v5 = (const WCHAR *)pszPath;
+  v5 = pszPath;
   *ppv = 0LL;
   v6 = 0LL;
   pszPatha = 0LL;
@@ -56,18 +56,18 @@ __int64 __fastcall CreateItemFromPathFindData(char *pszPath, struct IShellItem2 
     {
       goto LABEL_9;
     }
-    v5 = v6;
+    v5 = (char *)v6;
   }
   memset_0(&FindFileData, 0, sizeof(FindFileData));
   ppbc = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppbc);
   CreateBindCtx(0, &ppbc);
-  FirstFileW = (char *)FindFirstFileW(v5, &FindFileData);
+  FirstFileW = (char *)FindFirstFileW((LPCWSTR)v5, &FindFileData);
   if ( FirstFileW != (char *)-1LL )
   {
     wil::ShellBindContextHelper::SetFindData((wil::ShellBindContextHelper *)&ppbc, &FindFileData);
   }
-  v9 = SHCreateItemFromParsingName(v5, ppbc, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, (void **)ppv);
+  v9 = SHCreateItemFromParsingName((PCWSTR)v5, ppbc, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, (void **)ppv);
   if ( (unsigned __int64)(FirstFileW - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
   {
     FindClose(FirstFileW);

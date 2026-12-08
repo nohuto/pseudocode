@@ -32,7 +32,7 @@ __int64 __fastcall CDrawingContext::StrokeShapeWithBrush(
   __int64 v11; // r8
   __int64 v12; // rsi
   unsigned int v13; // r12d
-  unsigned int v14; // r15d
+  _BOOL8 v14; // r15
   unsigned __int64 v15; // r14
   __int64 v16; // r8
   signed __int32 v17; // edi
@@ -121,7 +121,7 @@ LABEL_3:
     v41 = (int *)v32;
     v42 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_DRAWEVENT_Start,
       v25,
       3u,
@@ -141,12 +141,12 @@ LABEL_3:
   }
   if ( v14 != *(_DWORD *)(v12 + 400) )
   {
-    (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(v12 + 216) + 256LL))(*(_QWORD *)(v12 + 216), v14);
+    (*(void (__fastcall **)(_QWORD, _BOOL8))(**(_QWORD **)(v12 + 216) + 256LL))(*(_QWORD *)(v12 + 216), v14);
     *(_DWORD *)(v12 + 400) = v14;
   }
   v36 = v38;
   v37 = v39;
-  v21 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_DRAWEVENT);
+  v21 = EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_DRAWEVENT);
   v23 = v32[1];
   if ( v21 )
   {
@@ -171,7 +171,7 @@ LABEL_26:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McTemplateU0ffff_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT,
         v28,
         *((float *)&v38.Ptr + 1),
@@ -192,7 +192,7 @@ LABEL_26:
     v41 = &v31;
     v42 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_ETWGUID_DRAWEVENT_Stop,
       v29,
       3u,

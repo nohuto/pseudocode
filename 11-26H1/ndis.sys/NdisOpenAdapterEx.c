@@ -196,7 +196,7 @@ LABEL_23:
     OpenBlock->ProtocolBindingContext = v48;
     if ( (unsigned int)Feature_NdisTriageData__private_IsEnabledDeviceUsageNoInline() )
     {
-      v21 = ndisRegisterCommonOpenTriageData((__int64)v8, v20, (TriageData *)MediumArray);
+      v21 = ndisRegisterCommonOpenTriageData(v8, v20, (TriageData *)MediumArray);
       v41 = v21;
       v6 = v21;
       if ( v21 )

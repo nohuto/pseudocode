@@ -22,7 +22,7 @@ __int64 __fastcall CQuickLinks::Load(CQuickLinks *this, struct IStream *a2)
   v3 = CISFBand::Load(this, a2);
   *((_DWORD *)this + 130) &= ~1u;
   v4 = v3;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 36);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 36);
   CQuickLinks::_InternalInit((CQuickLinks *)((char *)this - 32));
   if ( SHGetValueW(
          HKEY_CURRENT_USER,

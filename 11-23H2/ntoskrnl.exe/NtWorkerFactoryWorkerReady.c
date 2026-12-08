@@ -58,7 +58,7 @@ NTSTATUS NtWorkerFactoryWorkerReady(HANDLE WorkerFactoryHandle)
     {
       v1 = -1073741823;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {

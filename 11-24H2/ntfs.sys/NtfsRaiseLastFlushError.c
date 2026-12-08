@@ -34,6 +34,5 @@ void __fastcall __noreturn NtfsRaiseLastFlushError(_LIST_ENTRY *a1)
   {
     NtfsStatusTraceAndDebugInternal(a1, v5[17], 0x16120Fu);
   }
-  NtfsRaiseStatusInternal((_DWORD)a1, v3, 0, 0, 1446415LL);
-  JUMPOUT(0x14004BCA5LL);
+  NtfsRaiseStatusInternal(a1, v3, 0LL, 0LL, 1446415LL);
 }

@@ -9,20 +9,20 @@
  *     MiUnlockDriverPages
  */
 
-void __fastcall MiUnlockEntireDriver(_RTL_BITMAP_EX *a1, __int64 a2)
+void __fastcall MiUnlockEntireDriver(_RTL_BITMAP_EX *a1, PMDL a2)
 {
   unsigned __int64 PteAddress; // rax
   unsigned int v5; // r8d
 
   if ( a2 )
   {
-    if ( (*(_BYTE *)(a2 + 10) & 1) != 0 )
+    if ( (a2->MdlFlags & 1) != 0 )
     {
-      PteAddress = MiGetPteAddress(*(_QWORD *)(a2 + 24));
+      PteAddress = MiGetPteAddress((unsigned __int64)a2->MappedSystemVa);
       MiReleasePtes((__int64)&qword_140E377E8, PteAddress, v5);
-      *(_WORD *)(a2 + 10) &= ~1u;
+      a2->MdlFlags &= ~1u;
     }
-    IoFreeMdl((PMDL)a2);
+    IoFreeMdl(a2);
   }
   MiUnlockDriverPages(a1);
 }

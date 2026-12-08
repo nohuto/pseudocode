@@ -24,6 +24,7 @@ __int64 __fastcall MiFlushTbAsNeeded(ULONG_PTR BugCheckParameter2, unsigned __in
   unsigned __int64 v12; // rdi
   ULONG_PTR v13; // rbx
   int v14; // edx
+  __int64 result; // rax
   struct _LIST_ENTRY *Flink; // rdx
   __int64 v17; // rax
   __int64 v18; // rdx
@@ -86,7 +87,7 @@ LABEL_13:
       BugCheckParameter2 += 8LL;
       if ( v10 >= a2 )
       {
-        return MiFlushTbList(&v19);
+        goto LABEL_14;
       }
     }
     if ( qword_140C65C00 && (BugCheckParameter4 & 0x10) == 0 )
@@ -145,5 +146,7 @@ LABEL_11:
     }
     goto LABEL_13;
   }
-  return MiFlushTbList(&v19);
+LABEL_14:
+  MiFlushTbList((__int64)&v19);
+  return result;
 }

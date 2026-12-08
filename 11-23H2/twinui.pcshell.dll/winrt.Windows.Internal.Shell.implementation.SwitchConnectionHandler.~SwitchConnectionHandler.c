@@ -13,7 +13,7 @@
 void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectionHandler::~SwitchConnectionHandler(
         winrt::Windows::Internal::Shell::implementation::SwitchConnectionHandler *this)
 {
-  __int64 *v2; // rcx
+  RTL_SRWLOCK *v2; // rcx
   std::_Ref_count_base *v3; // rcx
   std::_Ref_count_base *v4; // rcx
   std::_Ref_count_base *v5; // rcx
@@ -21,14 +21,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
   std::_Ref_count_base *v7; // rcx
   __int64 v8; // rcx
 
-  v2 = (__int64 *)((char *)this + 168);
-  if ( *v2 )
+  v2 = (RTL_SRWLOCK *)((char *)this + 168);
+  if ( v2->Ptr )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v2);
   }
   if ( *((_QWORD *)this + 19) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 19);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 19);
   }
   v3 = (std::_Ref_count_base *)*((_QWORD *)this + 18);
   if ( v3 )

@@ -79,7 +79,7 @@ LABEL_12:
       v5,
       (__int64)"clientcore\\windows\\dwm\\udwm\\projectedshadowscene.cpp",
       (const char *)(unsigned int)v3);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v9);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v9);
     return (unsigned int)v4;
   }
   v3 = CProjectedShadowScene::CProjectedShadowSceneInstance::SetReceiver(this[3], v9);
@@ -104,6 +104,6 @@ LABEL_12:
     v5 = 195LL;
     goto LABEL_12;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v9);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v9);
   return 0LL;
 }

@@ -85,20 +85,20 @@
 
 struct winrt::impl::shared_hstring_header **__fastcall winrt::hstring::hstring(
         struct winrt::impl::shared_hstring_header **a1,
-        __int64 a2)
+        HSTRING_HEADER *a2)
 {
   unsigned int v2; // esi
   struct winrt::impl::shared_hstring_header *v3; // rdi
-  const void *v4; // rbp
+  PVOID Reserved1; // rbp
   struct winrt::impl::shared_hstring_header **result; // rax
 
-  v2 = *(_DWORD *)(a2 + 8);
+  v2 = *(_DWORD *)&a2->Reserved.Reserved2[8];
   v3 = 0LL;
-  v4 = *(const void **)a2;
+  Reserved1 = a2->Reserved.Reserved1;
   if ( v2 )
   {
     v3 = winrt::impl::precreate_hstring_on_heap((winrt::impl *)v2);
-    memcpy_s_3((char *)v3 + 28, 2LL * v2, v4, 2LL * v2);
+    memcpy_s_3((char *)v3 + 28, 2LL * v2, Reserved1, 2LL * v2);
   }
   result = a1;
   *a1 = v3;

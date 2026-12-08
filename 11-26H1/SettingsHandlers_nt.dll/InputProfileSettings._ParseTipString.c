@@ -19,7 +19,7 @@ __int64 __fastcall InputProfileSettings::_ParseTipString(
         __int64 a3,
         struct KeyboardInputProfile **a4)
 {
-  PCNZWCH v5; // rax
+  __int64 v5; // rax
   unsigned int v7; // edi
   struct KeyboardInputProfile *v8; // rsi
   __int64 v9; // r9
@@ -40,7 +40,7 @@ __int64 __fastcall InputProfileSettings::_ParseTipString(
   _BYTE v25[24]; // [rsp+88h] [rbp-11h] BYREF
   struct _GUID v26; // [rsp+A0h] [rbp+7h] BYREF
 
-  v5 = (PCNZWCH)sourceString;
+  v5 = sourceString;
   v7 = 0;
   v8 = 0LL;
   if ( !sourceString )
@@ -76,7 +76,7 @@ LABEL_26:
   for ( i = sourceString;
         v5
      && (int)input_profile_settings::ParseTipString(
-               (__int64)v5,
+               v5,
                v20,
                (unsigned __int16 *)&v21,
                &v26.Data1,
@@ -87,7 +87,7 @@ LABEL_26:
                (unsigned int *)&v24,
                (const unsigned __int16 **)&v22,
                (unsigned int *)&i) >= 0;
-        v5 = (PCNZWCH)i )
+        v5 = i )
   {
     v19[2] = 0;
     if ( v24 )

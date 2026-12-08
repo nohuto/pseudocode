@@ -47,7 +47,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   _BYTE v12[56]; // [rsp+70h] [rbp-58h] BYREF
   __int64 v13[4]; // [rsp+A8h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
-  volatile signed __int32 *v15; // [rsp+D0h] [rbp+8h] BYREF
+  struct IUnknown v15; // [rsp+D0h] [rbp+8h] BYREF
   RTL_SRWLOCK *v16; // [rsp+E0h] [rbp+18h] BYREF
   int v17; // [rsp+E8h] [rbp+20h] BYREF
 
@@ -64,7 +64,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
       (_QWORD *)this + 9,
       v10,
       v4);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v15);
     if ( v10[0] == *((_QWORD *)this + 10) )
     {
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v16);
@@ -74,7 +74,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
         &v17,
         &v7,
         a2);
-      LOBYTE(v15) = 1;
+      LOBYTE(v15.lpVtbl) = 1;
       LODWORD(v16) = 0;
       std::make_shared<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo &,winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::TransitionScreen &,winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::TransitionScreenId,enum winrt::Windows::Internal::Shell::CloudPCState,bool>(
         &v8,
@@ -96,7 +96,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
         (__int64)v10,
         v11);
       std::pair<winrt::hstring const,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>::~pair<winrt::hstring const,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>((__int64)v11);
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v15);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v15);
       CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v16);
       winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::SubsribeToTransitionScreenDismissEvent(
         (volatile signed __int64 *)this,
@@ -125,8 +125,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
         tip2::test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>::test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>(
           (__int64 *)&v15,
           v13);
-        *((_BYTE *)v15 + 272) = 1;
-        tip2::test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>(&v15);
+        LOBYTE(v15.lpVtbl[11].AddRef) = 1;
+        tip2::test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RemoteSessionActivationTipTest,_tip_RemoteSessionActivationTipTest>>((volatile signed __int32 **)&v15);
         tip2::details::shared_data<1,0,0>::complete_without_lock(v13[0] + 8);
       }
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v16);

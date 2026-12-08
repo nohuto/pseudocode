@@ -12,7 +12,7 @@
 char __fastcall CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSIVE_HOT_KEY_ID &,unsigned short const (&)[9],unsigned int,unsigned int,_GUID &>(
         int *a1,
         __int64 a2,
-        int *a3,
+        struct IUnknown *a3,
         int *a4,
         __int128 *a5)
 {
@@ -22,7 +22,7 @@ char __fastcall CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSI
   __int64 v11; // r10
   __int128 v12; // xmm0
   int v14; // [rsp+58h] [rbp+Fh] BYREF
-  int v15; // [rsp+5Ch] [rbp+13h] BYREF
+  int lpVtbl; // [rsp+5Ch] [rbp+13h] BYREF
   int v16; // [rsp+60h] [rbp+17h] BYREF
   __int64 v17; // [rsp+68h] [rbp+1Fh] BYREF
   __int128 *v18; // [rsp+70h] [rbp+27h] BYREF
@@ -38,7 +38,7 @@ char __fastcall CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSI
       v18 = &v20;
       v14 = *a4;
       v12 = *a5;
-      v15 = *a3;
+      lpVtbl = (int)a3->lpVtbl;
       v17 = 0x2000000LL;
       v19 = L"SearchUI";
       v16 = *a1;
@@ -50,7 +50,7 @@ char __fastcall CopilotHotkeyManagerTelemetry::CopilotHotkeyInvoked<enum IMMERSI
                      v10,
                      (__int64)&v16,
                      &v19,
-                     (__int64)&v15,
+                     (__int64)&lpVtbl,
                      (__int64)&v14,
                      (__int64 *)&v18,
                      (__int64)&v17);

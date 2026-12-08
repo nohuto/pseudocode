@@ -8,12 +8,12 @@
  *     KiIsBranchConfusionPresent
  */
 
-_BOOL8 __fastcall KiIsSrsoMitigationDesired(__int64 a1)
+_BOOL8 __fastcall KiIsSrsoMitigationDesired(struct _KPRCB *a1)
 {
   __int64 v2; // rcx
 
   if ( (KiFeatureSettings & 5) != 0
-    || *(_BYTE *)(a1 + 141) == 1 && (KiSpeculationFeatures & 0x10) == 0 && (KiFeatureSettings & 0x40) == 0 )
+    || a1->CpuVendor == 1 && (KiSpeculationFeatures & 0x10) == 0 && (KiFeatureSettings & 0x40) == 0 )
   {
     return 0LL;
   }

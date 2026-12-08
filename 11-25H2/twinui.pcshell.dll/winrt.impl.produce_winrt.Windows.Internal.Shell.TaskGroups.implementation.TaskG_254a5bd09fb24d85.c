@@ -28,7 +28,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::TaskGro
     v5 = 472LL;
   }
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::SnapLayoutEventArgs>>::remove(
-    v5,
+    (RTL_SRWLOCK *)v5,
     a2);
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v7);
   return 0LL;

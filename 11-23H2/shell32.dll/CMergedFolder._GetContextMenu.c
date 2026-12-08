@@ -169,8 +169,8 @@ LABEL_30:
           }
           while ( v24 );
         }
-        SafeRelease<IContextMenu>((__int64 *)&v36);
-        SafeRelease<IContextMenu>((__int64 *)&v37);
+        SafeRelease<IContextMenu>((IUnknown *)&v36);
+        SafeRelease<IContextMenu>((IUnknown *)&v37);
         CZeroInitNew::operator delete(v12);
         goto LABEL_37;
       }

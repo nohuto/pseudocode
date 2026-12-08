@@ -14,19 +14,22 @@
  *     NdisReleaseRWLock
  */
 
-bool __fastcall ndisMIsLoopbackPacket(__int64 a1, struct _NDIS_PACKET *a2, struct _NDIS_PACKET **a3)
+bool __fastcall ndisMIsLoopbackPacket(
+        struct _NDIS_MINIPORT_BLOCK *a1,
+        struct _NDIS_PACKET *a2,
+        struct _NDIS_PACKET **a3)
 {
   _MDL *Head; // rcx
-  char v5; // si
+  bool v5; // si
   __int64 v7; // rdx
   struct _NDIS_PACKET **v8; // r12
   char *MappedSystemVa; // rbx
-  __int64 v11; // rcx
+  _X_FILTER *EthDB; // rcx
   char v12; // bl
-  __int64 v13; // r14
+  _X_FILTER *v13; // r14
   char v14; // r15
   char v15; // cl
-  int v16; // r13d
+  unsigned int MiniportPacketFilter; // r13d
   bool v17; // zf
   unsigned __int8 Multicast; // al
   char v19; // dl
@@ -74,15 +77,15 @@ bool __fastcall ndisMIsLoopbackPacket(__int64 a1, struct _NDIS_PACKET *a2, struc
   }
   if ( MappedSystemVa )
   {
-    if ( *(_DWORD *)(a1 + 464) )
+    if ( a1->MediaType )
     {
       return (a2->Private.Flags & 0x200) != 0;
     }
-    if ( (*(_DWORD *)(a1 + 120) & 0x800000) != 0 )
+    if ( (a1->Flags & 0x800000) != 0 )
     {
       if ( (*MappedSystemVa & 1) == 0
-        && (v11 = *(_QWORD *)(a1 + 400), *(_DWORD *)(MappedSystemVa + 2) == *(_DWORD *)(v11 + 338))
-        && *(_WORD *)MappedSystemVa == *(_WORD *)(v11 + 336) )
+        && (EthDB = a1->EthDB, *(_DWORD *)(MappedSystemVa + 2) == *(_DWORD *)&EthDB->AdapterAddress[2])
+        && *(_WORD *)MappedSystemVa == *(_WORD *)EthDB->AdapterAddress )
       {
         v12 = 1;
         v5 = 1;
@@ -93,15 +96,15 @@ bool __fastcall ndisMIsLoopbackPacket(__int64 a1, struct _NDIS_PACKET *a2, struc
       }
       goto LABEL_36;
     }
-    NdisAcquireRWLockRead(*(PNDIS_RW_LOCK_EX *)(*(_QWORD *)(a1 + 400) + 288LL), (PLOCK_STATE_EX)&LockState, 0);
-    v13 = *(_QWORD *)(a1 + 400);
+    NdisAcquireRWLockRead(a1->EthDB->BindListLock, (PLOCK_STATE_EX)&LockState, 0);
+    v13 = a1->EthDB;
     v14 = 0;
     v15 = 1;
-    v16 = *(_DWORD *)(v13 + 312);
+    MiniportPacketFilter = v13->MiniportPacketFilter;
     if ( (*MappedSystemVa & 1) == 0 )
     {
-      if ( *(_DWORD *)(MappedSystemVa + 2) != *(_DWORD *)(v13 + 338)
-        || *(_WORD *)MappedSystemVa != *(_WORD *)(v13 + 336) )
+      if ( *(_DWORD *)(MappedSystemVa + 2) != *(_DWORD *)&v13->AdapterAddress[2]
+        || *(_WORD *)MappedSystemVa != *(_WORD *)v13->AdapterAddress )
       {
         goto LABEL_32;
       }
@@ -115,25 +118,25 @@ bool __fastcall ndisMIsLoopbackPacket(__int64 a1, struct _NDIS_PACKET *a2, struc
       && MappedSystemVa[4] == -1
       && MappedSystemVa[5] == -1 )
     {
-      v17 = (v16 & 8) == 0;
+      v17 = (MiniportPacketFilter & 8) == 0;
     }
     else
     {
-      if ( (v16 & 4) != 0 )
+      if ( (MiniportPacketFilter & 4) != 0 )
       {
 LABEL_31:
         v14 = v15;
         goto LABEL_32;
       }
-      if ( (v16 & 2) == 0 )
+      if ( (MiniportPacketFilter & 2) == 0 )
       {
 LABEL_32:
         v12 = v14;
-        if ( (v16 & 0xA0) != 0 )
+        if ( (MiniportPacketFilter & 0xA0) != 0 )
         {
           v12 = v15;
         }
-        NdisReleaseRWLock(*(PNDIS_RW_LOCK_EX *)(v13 + 288), (PLOCK_STATE_EX)&LockState);
+        NdisReleaseRWLock(v13->BindListLock, (PLOCK_STATE_EX)&LockState);
         if ( !v12 )
         {
           goto LABEL_38;
@@ -229,9 +232,9 @@ LABEL_38:
         goto LABEL_39;
       }
       Multicast = ethFindMulticast(
-                    *(_DWORD *)(v13 + 368),
+                    v13->NextNumAddresses,
                     0LL,
-                    *(unsigned __int8 (**)[6])(v13 + 352),
+                    v13->NextMCastAddressBuf,
                     (unsigned __int8 *const)MappedSystemVa);
       v15 = v19 + 1;
       v17 = Multicast == 0;

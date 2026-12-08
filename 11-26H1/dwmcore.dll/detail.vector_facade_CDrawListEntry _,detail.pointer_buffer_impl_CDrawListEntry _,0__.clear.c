@@ -15,7 +15,7 @@ unsigned __int64 __fastcall detail::vector_facade<CDrawListEntry *,detail::point
         __int64 *a1)
 {
   unsigned __int64 result; // rax
-  unsigned __int64 v3; // rdi
+  __int64 v3; // rdi
   unsigned __int64 v4; // rsi
   unsigned __int64 v5; // r14
   unsigned __int64 v6; // rax
@@ -55,7 +55,7 @@ unsigned __int64 __fastcall detail::vector_facade<CDrawListEntry *,detail::point
       ModuleFailFastForHRESULT(0x8000FFFF, retaddr);
     }
   }
-  v3 = (unsigned __int64)a1;
+  v3 = (__int64)a1;
 LABEL_9:
   stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v9, v3, v5);
   if ( v4 != v5 )

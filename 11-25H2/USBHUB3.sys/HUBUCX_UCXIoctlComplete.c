@@ -18,12 +18,12 @@
 
 char __fastcall HUBUCX_UCXIoctlComplete(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  unsigned __int64 i; // rax
+  __int64 i; // rax
   int v5; // esi
   const GUID *v6; // r8
   int v8; // r15d
   unsigned int *v9; // rbx
-  unsigned __int64 **v10; // r14
+  __int64 **v10; // r14
   __int64 v11; // rdx
   __int64 v12; // rcx
   __int64 v13; // rcx
@@ -53,32 +53,32 @@ char __fastcall HUBUCX_UCXIoctlComplete(__int64 a1, __int64 a2, __int64 a3, __in
   __int64 v37; // rcx
   __int64 v38; // r9
   unsigned int jj; // edx
-  unsigned __int64 v40; // rcx
+  __int64 v40; // rcx
   __int64 v41; // rdx
   __int64 v42; // rbp
   __int64 v43; // rbx
   __int64 v44; // rax
   __int64 v45; // rax
   __int64 v46; // rcx
-  unsigned __int64 v47; // rbx
+  __int64 v47; // rbx
   unsigned __int8 v48; // cf
-  unsigned __int64 v49; // r9
+  __int64 v49; // r9
   unsigned int j; // edx
-  unsigned __int64 v51; // rcx
+  __int64 v51; // rcx
   __int64 v52; // rdx
   LPGUID MessageGuid; // [rsp+20h] [rbp-48h]
   char v55[8]; // [rsp+28h] [rbp-40h]
   __int64 v56; // [rsp+30h] [rbp-38h]
   _UNKNOWN *retaddr; // [rsp+68h] [rbp+0h] BYREF
 
-  i = (unsigned __int64)&retaddr;
+  i = (__int64)&retaddr;
   v5 = *(_DWORD *)(a3 + 8);
   v6 = &WPP_036ace0f9b2d345c91a8bb02840d6ef8_Traceguids;
   v8 = 0;
   if ( v5 < 0 )
   {
     v9 = (unsigned int *)(a4 + 448);
-    v10 = (unsigned __int64 **)(a4 + 8);
+    v10 = (__int64 **)(a4 + 8);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_Ld((PVOID)(*v10)[179], a2, 5u, 0xBu, &WPP_036ace0f9b2d345c91a8bb02840d6ef8_Traceguids, *v9, v5);

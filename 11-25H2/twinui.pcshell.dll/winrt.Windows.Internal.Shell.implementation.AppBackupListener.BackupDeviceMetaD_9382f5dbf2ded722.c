@@ -27,7 +27,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
   __int64 v4; // rcx
   __int64 v5; // rbx
   __int64 v6; // rax
-  __int64 *v7; // rcx
+  RTL_SRWLOCK *v7; // rcx
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v8; // rbx
   __int64 v9; // rcx
   const winrt::hresult_error *v10; // [rsp+28h] [rbp-40h] BYREF
@@ -84,13 +84,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         }
         if ( v4 )
         {
-          v7 = (__int64 *)(v1 + 120);
+          v7 = (RTL_SRWLOCK *)(v1 + 120);
           if ( *(_BYTE *)(v1 + 169) )
           {
             v8 = (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(v1 + 128);
             winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
               v7,
-              (_QWORD *)(v1 + 128));
+              (RECT *)(v1 + 128));
           }
           else
           {

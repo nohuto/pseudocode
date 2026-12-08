@@ -42,7 +42,7 @@ __int64 __fastcall NtUserSetDisplayConfig(unsigned int a1, __int64 *a2, unsigned
   __int64 v14; // rcx
   __int64 v15; // r8
   int v16; // ebx
-  int v17; // r15d
+  unsigned int v17; // r15d
   __int64 v18; // rax
   struct tagTHREADINFO *v19; // r14
   int IsEnabledDeviceUsageNoInline; // eax

@@ -58,7 +58,7 @@ __int64 __fastcall ExQuerySystemLockInformation(int a1, _DWORD *a2, unsigned int
           v17 = v13;
         }
         *(_QWORD *)v10 = v17;
-        v18 = ExpOwnerEntryToThread((_DWORD *)(v13 + 48));
+        v18 = ExpOwnerEntryToThread((POWNER_ENTRY)(v13 + 48));
         if ( v18 )
         {
           v19 = *(_QWORD *)(v18 + 1296);

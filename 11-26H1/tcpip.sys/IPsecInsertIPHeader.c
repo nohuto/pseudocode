@@ -11,7 +11,14 @@
  *     WfpReportSysErrorAsNtStatus
  */
 
-__int64 __fastcall IPsecInsertIPHeader(__int64 a1, __int64 a2, ULONG a3, __int128 *a4, __int128 *a5, int a6, char a7)
+__int64 __fastcall IPsecInsertIPHeader(
+        __int64 a1,
+        _NET_BUFFER *a2,
+        ULONG a3,
+        __int128 *a4,
+        __int128 *a5,
+        int a6,
+        char a7)
 {
   size_t v8; // rdi
   ULONG v9; // r15d
@@ -39,7 +46,7 @@ __int64 __fastcall IPsecInsertIPHeader(__int64 a1, __int64 a2, ULONG a3, __int12
   }
   Src = 0LL;
   memset(v23, 0, 32);
-  v11 = NetioRetreatNetBuffer((_NET_BUFFER *)a2, v9, a3);
+  v11 = NetioRetreatNetBuffer(a2, v9, a3);
   v13 = v11;
   if ( v11 )
   {
@@ -55,7 +62,7 @@ __int64 __fastcall IPsecInsertIPHeader(__int64 a1, __int64 a2, ULONG a3, __int12
       *(_OWORD *)&v23[8] = v15;
       *(_DWORD *)v23 = 96;
       v16 = *a5;
-      *(_WORD *)&v23[4] = __ROR2__(*(_WORD *)(a2 + 24) - 40, 8);
+      *(_WORD *)&v23[4] = __ROR2__(*((_WORD *)&a2->NetBufferHeader.Link + 12) - 40, 8);
       *(_OWORD *)&v23[24] = v16;
     }
     else
@@ -67,7 +74,7 @@ __int64 __fastcall IPsecInsertIPHeader(__int64 a1, __int64 a2, ULONG a3, __int12
       v22 = *(_DWORD *)a5;
       BYTE1(Src) &= 3u;
       WORD2(Src) = __ROR2__(_InterlockedExchangeAdd(&g_FragmentId, 1u), 8);
-      WORD1(Src) = __ROR2__(*(_WORD *)(a2 + 24), 8);
+      WORD1(Src) = __ROR2__(*((_WORD *)&a2->NetBufferHeader.Link + 12), 8);
       WORD5(Src) = 0;
       v14 = tcpxsum(0, (const char *)&Src, v9);
       WORD5(Src) = ~(v14 + HIWORD(v14) + ((unsigned int)((unsigned __int16)v14 + HIWORD(v14)) >> 16));
@@ -88,7 +95,7 @@ __int64 __fastcall IPsecInsertIPHeader(__int64 a1, __int64 a2, ULONG a3, __int12
     }
     else
     {
-      RtlCopyBufferToMdl((__int64)p_Src, *(_QWORD *)(a2 + 8), *(unsigned int *)(a2 + 16), v8, (__int64)&v20);
+      RtlCopyBufferToMdl((__int64)p_Src, (__int64)a2->CurrentMdl, a2->CurrentMdlOffset, v8, (__int64)&v20);
     }
   }
   return v13;

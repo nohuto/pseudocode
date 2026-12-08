@@ -10,7 +10,7 @@
  *     VfPtMiscPoolNotification
  */
 
-PVOID __fastcall IopAllocateMdl(__int64 a1, unsigned int a2, char a3, __int64 a4, __int64 a5, int a6)
+PVOID __fastcall IopAllocateMdl(__int64 a1, unsigned int a2, char a3, __int64 a4, IRP *a5, int a6)
 {
   unsigned int v6; // edi
   __int16 v7; // r15
@@ -26,8 +26,8 @@ PVOID __fastcall IopAllocateMdl(__int64 a1, unsigned int a2, char a3, __int64 a4
   __int64 v18; // rcx
   unsigned int Number; // eax
   PVOID result; // rax
-  __int64 *v21; // rcx
-  __int64 *v22; // rax
+  PMDL MdlAddress; // rcx
+  struct _MDL *i; // rax
   _GENERAL_LOOKASIDE *P; // rbp
   _GENERAL_LOOKASIDE *L; // rbp
   __int64 Size; // rdx
@@ -132,22 +132,16 @@ LABEL_9:
   {
     if ( a3 )
     {
-      v21 = *(__int64 **)(a5 + 8);
-      v22 = (__int64 *)*v21;
-      if ( *v21 )
+      MdlAddress = a5->MdlAddress;
+      for ( i = MdlAddress->Next; i; i = i->Next )
       {
-        do
-        {
-          v21 = v22;
-          v22 = (__int64 *)*v22;
-        }
-        while ( v22 );
+        MdlAddress = i;
       }
-      *v21 = v14;
+      MdlAddress->Next = (struct _MDL *)v14;
     }
     else
     {
-      *(_QWORD *)(a5 + 8) = v14;
+      a5->MdlAddress = (PMDL)v14;
     }
   }
   return (PVOID)v14;

@@ -49,7 +49,7 @@ void __fastcall NvmeNamespaceSetDevicePowerDownCompletion(
   unsigned int v35; // [rsp+70h] [rbp-58h]
   GUID Guid; // [rsp+78h] [rbp-50h] BYREF
 
-  NvmeNamespace = GetNvmeNamespace(DeviceObject);
+  NvmeNamespace = GetNvmeNamespace((_DEVICE_OBJECT *)DeviceObject);
   v7 = 0;
   v34 = NvmeNamespace;
   v8 = NvmeNamespace;

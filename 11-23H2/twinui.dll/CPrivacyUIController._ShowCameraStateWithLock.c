@@ -24,12 +24,12 @@ __int64 __fastcall CPrivacyUIController::_ShowCameraStateWithLock(CPrivacyUICont
   {
     v2 = *((_BYTE *)this + 104) != 0;
   }
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x1Eu,
       (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
       `CPrivacyUIController::_s_CameraPrivacyUIEventToString'::`2'::rgCameraStreamState[v2]);
@@ -43,15 +43,11 @@ __int64 __fastcall CPrivacyUIController::_ShowCameraStateWithLock(CPrivacyUICont
     Error = ResultFromKnownLastError();
     v3 = Error;
     if ( Error < 0
-      && WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x1Fu,
-        (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids,
-        Error);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Fu, (__int64)&WPP_14bd3bd03c9239ed867c60ab4a309f9d_Traceguids, Error);
     }
   }
   return v3;

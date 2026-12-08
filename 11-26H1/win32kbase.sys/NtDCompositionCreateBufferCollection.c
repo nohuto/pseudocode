@@ -86,7 +86,7 @@ __int64 __fastcall NtDCompositionCreateBufferCollection(unsigned int a1, volatil
           ObfDereferenceObject(Object);
           if ( v8 >= 0 )
           {
-            RtlWriteULong64ToUser(a4, (__int64)v14);
+            RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a4, (__int64)v14);
           }
         }
       }

@@ -11,31 +11,31 @@
 
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall std::vector<Microsoft::WRL::ComPtr<SttInternal::IInternalMessageReceivedListener>>::_Tidy(
-        __int64 *a1)
+        HSTRING_HEADER *a1)
 {
-  __int64 *v2; // rbx
+  __int64 *Reserved1; // rbx
   __int64 *v3; // rsi
   __int64 v4; // rcx
   __int64 result; // rax
 
-  v2 = (__int64 *)*a1;
-  if ( *a1 )
+  Reserved1 = (__int64 *)a1->Reserved.Reserved1;
+  if ( a1->Reserved.Reserved1 )
   {
-    v3 = (__int64 *)a1[1];
-    while ( v2 != v3 )
+    v3 = *(__int64 **)&a1->Reserved.Reserved2[8];
+    while ( Reserved1 != v3 )
     {
-      v4 = *v2;
-      if ( *v2 )
+      v4 = *Reserved1;
+      if ( *Reserved1 )
       {
-        *v2 = 0LL;
+        *Reserved1 = 0LL;
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
       }
-      ++v2;
+      ++Reserved1;
     }
-    result = operator delete(*a1);
-    *a1 = 0LL;
-    a1[1] = 0LL;
-    a1[2] = 0LL;
+    result = operator delete((__int64)a1->Reserved.Reserved1);
+    a1->Reserved.Reserved1 = 0LL;
+    *(_QWORD *)&a1->Reserved.Reserved2[8] = 0LL;
+    *(_QWORD *)&a1->Reserved.Reserved2[16] = 0LL;
   }
   return result;
 }

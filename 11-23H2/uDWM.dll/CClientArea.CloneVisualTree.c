@@ -116,7 +116,7 @@ __int64 __fastcall CClientArea::CloneVisualTree(__int64 a1, struct CClientArea *
           {
             v31 = 0LL;
             v9 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6);
-            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v31);
+            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v31);
             v10 = (*(__int64 (__fastcall **)(_QWORD, struct IRenderDataBuilder **))(**(_QWORD **)(v9 + 24) + 120LL))(
                     *(_QWORD *)(v9 + 24),
                     &v31);
@@ -179,7 +179,7 @@ __int64 __fastcall CClientArea::CloneVisualTree(__int64 a1, struct CClientArea *
                           CBaseObject::Release(v16);
                         }
                         Microsoft::WRL::ComPtr<CAtlasedImage>::InternalRelease(&v33);
-                        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v31);
+                        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v31);
                         Microsoft::WRL::ComPtr<CAtlasedImage>::InternalRelease(&v35);
                         goto LABEL_15;
                       }
@@ -216,7 +216,7 @@ LABEL_38:
               (__int64)"clientcore\\windows\\dwm\\udwm\\clientarea.cpp",
               (const char *)(unsigned int)v10);
 LABEL_39:
-            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v31);
+            Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((RTL_SRWLOCK *)&v31);
             goto LABEL_40;
           }
           v25 = 113LL;

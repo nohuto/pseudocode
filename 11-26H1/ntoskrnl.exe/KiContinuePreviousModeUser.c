@@ -125,7 +125,7 @@ int __fastcall KiContinuePreviousModeUser(
       if ( result >= 0 )
       {
         ContextEx = 0LL;
-        result = KeVerifyContextXStateCetU((__int64)CurrentThread, (__int64)&ContextEx, &ContextEx);
+        result = KeVerifyContextXStateCetU(CurrentThread, (__int64)&ContextEx, &ContextEx);
         if ( result >= 0 )
         {
           Process = CurrentThread->Process;

@@ -106,11 +106,11 @@ __int64 __fastcall SettingsController::Initialize(SettingsController *this, stru
                 v24 = *((_QWORD *)a3 + 3),
                 shell::TaskScheduler::AddTask__lambda_3f6808404816212a0597dc6a88e0d3a5___(v17, &v24),
                 (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                       (_QWORD *)this + 17,
+                       (HSTRING_HEADER *)((char *)this + 136),
                        L"ms-windows-store:Review?PFN=%s",
                        *(_QWORD *)(*(_QWORD *)v3 + 152LL)) >= 0)
             && (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                      (_QWORD *)this + 20,
+                      (HSTRING_HEADER *)((char *)this + 160),
                       L"ms-windows-store:PDP?PFN=%s&anchor=Details",
                       *(_QWORD *)(*(_QWORD *)v3 + 152LL)) >= 0 )
           {

@@ -25,16 +25,16 @@
  *     PpmSetPlatformIdleDurationHint
  */
 
-__int64 __fastcall PoIdle(__int64 BugCheckParameter4)
+__int64 __fastcall PoIdle(struct _KPRCB *BugCheckParameter4)
 {
   unsigned __int16 v1; // bx
-  __int64 v3; // r9
+  char *v3; // r9
   __int64 result; // rax
-  __int64 v5; // rsi
-  unsigned int *v6; // r12
-  __int64 v7; // r10
-  unsigned __int64 v8; // r8
-  __int64 v9; // rax
+  _PPM_IDLE_STATES *IdleStates; // rsi
+  _PROC_IDLE_ACCOUNTING *IdleAccounting; // r12
+  _PPM_IDLE_STATES *v7; // r10
+  unsigned __int64 IdleTimeLast; // r8
+  __int64 ActualState; // rax
   unsigned __int64 *v10; // rax
   unsigned int v11; // ecx
   __int64 v12; // rax
@@ -42,25 +42,25 @@ __int64 __fastcall PoIdle(__int64 BugCheckParameter4)
   char v14; // r15
   bool v15; // r14
   bool v16; // zf
-  __int64 v17; // rdi
+  _PROC_PERF_CONSTRAINT *Constraint; // rdi
   __int16 v18; // r14
   volatile signed __int32 *SchedulerAssist; // rcx
   unsigned __int64 v20; // rdx
   unsigned __int64 v21; // rcx
-  unsigned __int64 v22; // rax
-  int v23; // eax
+  unsigned __int64 QosTransitionHysteresis; // rax
+  _KPRCBFLAG v23; // eax
   unsigned int v24; // eax
-  int v25; // eax
+  _KPRCBFLAG v25; // eax
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *v27; // r8
   signed __int32 v28; // eax
   signed __int32 v29; // ett
   unsigned int v30; // edi
-  unsigned int v31; // ecx
-  int v32; // edx
+  unsigned int PlatformIdleStateIndex; // ecx
+  int TargetState; // edx
   unsigned __int16 v33; // dx
-  __int64 v34; // r13
-  char v35; // si
+  _PPM_IDLE_STATES *v34; // r13
+  unsigned __int8 InterruptsEnabled; // si
   unsigned __int16 v36; // cx
   int v37; // r12d
   struct _KPRCB *v38; // rdi
@@ -100,13 +100,13 @@ __int64 __fastcall PoIdle(__int64 BugCheckParameter4)
   {
     return result;
   }
-  v5 = *(_QWORD *)(BugCheckParameter4 + 33600);
-  v6 = *(unsigned int **)(BugCheckParameter4 + 33608);
+  IdleStates = BugCheckParameter4->PowerState.IdleStates;
+  IdleAccounting = BugCheckParameter4->PowerState.IdleAccounting;
   v56 = 0LL;
-  if ( !v5 )
+  if ( !IdleStates )
   {
     v51 = 0;
-    KeIdleSpecCtrl(BugCheckParameter4, 1, &v51, 0);
+    KeIdleSpecCtrl((__int64)BugCheckParameter4, 1, &v51, 0);
     if ( (_WORD)v51 )
     {
       __writemsr(0x48u, 0LL);
@@ -117,30 +117,30 @@ __int64 __fastcall PoIdle(__int64 BugCheckParameter4)
     }
     HalProcessorIdle();
   }
-  *(_DWORD *)(v5 + 1092) = 0;
-  v7 = *(_QWORD *)(BugCheckParameter4 + 33600);
-  if ( *(_BYTE *)(v7 + 5) )
+  IdleStates->CoordinatedSelection.SelectedStates = 0;
+  v7 = BugCheckParameter4->PowerState.IdleStates;
+  if ( v7->UnaccountedTransition )
   {
-    v8 = *(_QWORD *)(BugCheckParameter4 + 33616);
-    *(_QWORD *)(BugCheckParameter4 + 33616) = 0LL;
-    v9 = *(unsigned int *)(v7 + 28);
-    *(_QWORD *)(BugCheckParameter4 + 33624) += v8;
-    v3 = *(_QWORD *)(BugCheckParameter4 + 33608) + 1008 * v9;
-    *(_QWORD *)(v3 + 40) += v8;
-    if ( *(_DWORD *)(v7 + 76) == 3 )
+    IdleTimeLast = BugCheckParameter4->PowerState.IdleTimeLast;
+    BugCheckParameter4->PowerState.IdleTimeLast = 0LL;
+    ActualState = v7->ActualState;
+    BugCheckParameter4->PowerState.IdleTimeTotal += IdleTimeLast;
+    v3 = (char *)BugCheckParameter4->PowerState.IdleAccounting + 1008 * ActualState;
+    *((_QWORD *)v3 + 5) += IdleTimeLast;
+    if ( v7->PreviousCancelReason == 3 )
     {
-      if ( *(int *)(v7 + 72) >= 0 )
+      if ( v7->PreviousStatus >= 0 )
       {
-        ++*(_DWORD *)(v3 + 56);
+        ++*((_DWORD *)v3 + 14);
         v10 = (unsigned __int64 *)&PpmIdleIntervalLimits;
         v11 = 0;
-        while ( v8 >= *v10 )
+        while ( IdleTimeLast >= *v10 )
         {
-          if ( v8 < v10[3] )
+          if ( IdleTimeLast < v10[3] )
           {
             if ( ++v11 >= 0x1A )
             {
-              ++*(_DWORD *)(v3 + 60);
+              ++*((_DWORD *)v3 + 15);
               goto LABEL_24;
             }
             break;
@@ -149,55 +149,55 @@ __int64 __fastcall PoIdle(__int64 BugCheckParameter4)
           v11 += 2;
           if ( v11 >= 0x1A )
           {
-            ++*(_DWORD *)(v3 + 60);
+            ++*((_DWORD *)v3 + 15);
             goto LABEL_24;
           }
         }
         v12 = 32LL * v11;
-        *(_QWORD *)(v12 + v3 + 216) += v8;
-        ++*(_DWORD *)(v12 + v3 + 240);
-        if ( v8 < *(_QWORD *)(v12 + v3 + 224) )
+        *(_QWORD *)&v3[v12 + 216] += IdleTimeLast;
+        ++*(_DWORD *)&v3[v12 + 240];
+        if ( IdleTimeLast < *(_QWORD *)&v3[v12 + 224] )
         {
-          *(_QWORD *)(v12 + v3 + 224) = v8;
+          *(_QWORD *)&v3[v12 + 224] = IdleTimeLast;
         }
-        if ( v8 > *(_QWORD *)(v12 + v3 + 232) )
+        if ( IdleTimeLast > *(_QWORD *)&v3[v12 + 232] )
         {
-          *(_QWORD *)(v12 + v3 + 232) = v8;
+          *(_QWORD *)&v3[v12 + 232] = IdleTimeLast;
         }
 LABEL_24:
-        if ( v8 < *(_QWORD *)(v3 + 64) )
+        if ( IdleTimeLast < *((_QWORD *)v3 + 8) )
         {
-          *(_QWORD *)(v3 + 64) = v8;
+          *((_QWORD *)v3 + 8) = IdleTimeLast;
         }
-        if ( v8 > *(_QWORD *)(v3 + 72) )
+        if ( IdleTimeLast > *((_QWORD *)v3 + 9) )
         {
-          *(_QWORD *)(v3 + 72) = v8;
+          *((_QWORD *)v3 + 9) = IdleTimeLast;
         }
       }
       else
       {
-        ++*(_DWORD *)(v3 + 52);
+        ++*((_DWORD *)v3 + 13);
       }
     }
     else
     {
-      ++*(_DWORD *)(v3 + 48);
+      ++*((_DWORD *)v3 + 12);
     }
   }
   v13 = 0;
-  *(_DWORD *)(v7 + 72) = 0;
+  v7->PreviousStatus = 0;
   v14 = 0;
-  *(_DWORD *)(v7 + 76) = 3;
+  v7->PreviousCancelReason = 3;
   v15 = 0;
-  *(_BYTE *)(v7 + 5) = 0;
+  v7->UnaccountedTransition = 0;
   v16 = PpmPerfQosEnabled == 0;
-  v17 = 0LL;
-  *(_BYTE *)(v5 + 5) = 1;
+  Constraint = 0LL;
+  IdleStates->UnaccountedTransition = 1;
   v50 = 0;
-  if ( !v16 && PpmPerfQosManageIdleProcessors && *(_DWORD *)(BugCheckParameter4 + 34112) != 5 )
+  if ( !v16 && PpmPerfQosManageIdleProcessors && BugCheckParameter4->PowerState.RequestedQosClass != KHeteroCpuQosEco )
   {
-    v17 = *(_QWORD *)(BugCheckParameter4 + 33976);
-    if ( v17 && *(_BYTE *)(v17 + 125) )
+    Constraint = BugCheckParameter4->PowerState.CheckContext.Constraint;
+    if ( Constraint && Constraint->UseQosUpdateLock )
     {
       v18 = v59;
       v14 = 1;
@@ -208,45 +208,45 @@ LABEL_24:
         _InterlockedOr(SchedulerAssist, 0x200000u);
       }
       v15 = (v18 & 0x200) != 0;
-      KxAcquireSpinLock((PKSPIN_LOCK)(v17 + 128));
+      KxAcquireSpinLock(&Constraint->QosUpdateLock);
     }
-    if ( (*(_BYTE *)(BugCheckParameter4 + 34120) & 0x20) == 0 )
+    if ( (BugCheckParameter4->PowerState.QosEquivalencyMask & 0x20) == 0 )
     {
       v20 = __rdtsc();
-      v21 = v20 - *(_QWORD *)(BugCheckParameter4 + 34096);
-      v22 = *(_QWORD *)(BugCheckParameter4 + 34104);
-      if ( v21 < v22 && !*(_BYTE *)(BugCheckParameter4 + 34061) )
+      v21 = v20 - BugCheckParameter4->PowerState.LastQosTranstionTsc;
+      QosTransitionHysteresis = BugCheckParameter4->PowerState.QosTransitionHysteresis;
+      if ( v21 < QosTransitionHysteresis && !BugCheckParameter4->PowerState.LongPriorQosPeriod )
       {
-        v23 = *(_DWORD *)(BugCheckParameter4 + 236);
+        v23.PrcbFlags = (volatile int)BugCheckParameter4->PrcbFlags;
         v13 = 1;
         v50 = 1;
-        if ( (v23 & 0x300) != 0 )
+        if ( (v23.PrcbFlags & 0x300) != 0 )
         {
           goto LABEL_46;
         }
-        v24 = v23 & 0xFFFFFCFF | 0x100;
+        v24 = v23.PrcbFlags & 0xFFFFFCFF | 0x100;
         goto LABEL_45;
       }
-      *(_QWORD *)(BugCheckParameter4 + 34096) = v20;
-      *(_BYTE *)(BugCheckParameter4 + 34061) = v21 >= 2 * v22;
+      BugCheckParameter4->PowerState.LastQosTranstionTsc = v20;
+      BugCheckParameter4->PowerState.LongPriorQosPeriod = v21 >= 2 * QosTransitionHysteresis;
     }
-    *(_DWORD *)(BugCheckParameter4 + 34112) = 5;
-    PpmPerfArbitratorApplyProcessorState(BugCheckParameter4, 1u, 0LL, v3);
-    *(_BYTE *)(BugCheckParameter4 + 236) = 5;
+    BugCheckParameter4->PowerState.RequestedQosClass = KHeteroCpuQosEco;
+    PpmPerfArbitratorApplyProcessorState(BugCheckParameter4, 1u, 0LL, (__int64)v3);
+    LOBYTE(BugCheckParameter4->PrcbFlags.PrcbFlags) = 5;
   }
-  v25 = *(_DWORD *)(BugCheckParameter4 + 236);
-  if ( (v25 & 0x300) == 0 )
+  v25.PrcbFlags = (volatile int)BugCheckParameter4->PrcbFlags;
+  if ( (v25.PrcbFlags & 0x300) == 0 )
   {
     goto LABEL_46;
   }
-  v24 = v25 & 0xFFFFFCFF;
+  v24 = v25.PrcbFlags & 0xFFFFFCFF;
 LABEL_45:
-  *(_DWORD *)(BugCheckParameter4 + 236) = v24;
+  BugCheckParameter4->PrcbFlags.PrcbFlags = v24;
   KeUpdatePendingQosRequest(BugCheckParameter4);
 LABEL_46:
   if ( v14 )
   {
-    KxReleaseSpinLock((volatile signed __int64 *)(v17 + 128));
+    KxReleaseSpinLock((volatile signed __int64 *)&Constraint->QosUpdateLock);
     if ( v15 )
     {
       CurrentPrcb = KeGetCurrentPrcb();
@@ -271,15 +271,15 @@ LABEL_46:
   }
   v58[0] = 2097153;
   memset(&v58[1], 0, 0x104uLL);
-  *(_WORD *)(v5 + 56) = 0;
-  if ( *(_BYTE *)v5 )
+  IdleStates->ReasonFlags = 0;
+  if ( IdleStates->InterfaceVersion )
   {
-    if ( PpmIdleVetoBias && *(_BYTE *)(v5 + 16) )
+    if ( PpmIdleVetoBias && IdleStates->StrictVetoBias )
     {
       HalProcessorIdle();
     }
     PpmIdleSelectStates(
-      BugCheckParameter4,
+      (__int64)BugCheckParameter4,
       v13,
       &v54,
       (unsigned __int64 *)&v55,
@@ -293,7 +293,7 @@ LABEL_46:
   else
   {
     result = PpmIdlePrepare(
-               BugCheckParameter4,
+               (__int64)BugCheckParameter4,
                v13,
                &v49,
                (LARGE_INTEGER *)&v54,
@@ -305,7 +305,7 @@ LABEL_46:
     if ( (_DWORD)result == -2 )
     {
       v51 = 0;
-      KeIdleSpecCtrl(BugCheckParameter4, 1, &v51, 0);
+      KeIdleSpecCtrl((__int64)BugCheckParameter4, 1, &v51, 0);
       if ( (_WORD)v51 )
       {
         __writemsr(0x48u, 0LL);
@@ -318,33 +318,33 @@ LABEL_46:
     }
     if ( (_DWORD)result == -1 )
     {
-      ++v6[3];
+      ++IdleAccounting->AbortCount;
       return result;
     }
-    v31 = *(_DWORD *)(v5 + 760);
-    v53 = v31;
-    if ( v31 != -1 )
+    PlatformIdleStateIndex = IdleStates->PrepareInfo.PlatformIdleStateIndex;
+    v53 = PlatformIdleStateIndex;
+    if ( PlatformIdleStateIndex != -1 )
     {
-      **(_DWORD **)(v5 + 1104) = v31;
-      *(_DWORD *)(v5 + 1092) = 1;
+      *IdleStates->CoordinatedSelection.Selection = PlatformIdleStateIndex;
+      IdleStates->CoordinatedSelection.SelectedStates = 1;
     }
-    v48 = *(_BYTE *)(344LL * (unsigned int)result + v5 + 1450) == 0;
+    v48 = IdleStates->State[(unsigned int)result].Interruptible == 0;
   }
-  v32 = *(_DWORD *)(v5 + 24);
-  if ( v30 != v32 )
+  TargetState = IdleStates->TargetState;
+  if ( v30 != TargetState )
   {
-    *(_DWORD *)(v5 + 32) = v32;
-    *(_DWORD *)(v5 + 24) = v30;
-    PpmEventIdleStateChange(v30, v32);
+    IdleStates->OldState = TargetState;
+    IdleStates->TargetState = v30;
+    PpmEventIdleStateChange(v30, TargetState);
   }
-  v16 = v6[1]++ == -1;
+  v16 = IdleAccounting->TotalTransitions++ == -1;
   if ( v16 )
   {
-    PpmResetProcessorIdleAccounting(v6, v54);
+    PpmResetProcessorIdleAccounting(&IdleAccounting->StateCount, v54);
   }
   v33 = v58[0];
-  v34 = *(_QWORD *)(BugCheckParameter4 + 33600);
-  v35 = *(_BYTE *)(344LL * v30 + v5 + 1449);
+  v34 = BugCheckParameter4->PowerState.IdleStates;
+  InterruptsEnabled = IdleStates->State[v30].InterruptsEnabled;
   v36 = 0;
   if ( LOWORD(v58[0]) )
   {
@@ -355,7 +355,7 @@ LABEL_46:
         goto LABEL_82;
       }
     }
-    *(_WORD *)(v34 + 56) |= 0x400u;
+    v34->ReasonFlags |= 0x400u;
     if ( KiSerializeTimerExpiration && v56 )
     {
       PpmSetPlatformIdleDurationHint(v56);
@@ -366,9 +366,9 @@ LABEL_82:
   v37 = KiClockTimerOwner;
   if ( !(_BYTE)KiDynamicTickDisableReason
     && !PpmIpiLastClockOwnerDisable
-    && !*(_BYTE *)(BugCheckParameter4 + 33)
+    && !BugCheckParameter4->ClockOwner
     && *(_BYTE *)(KiProcessorBlock[(unsigned int)KiClockTimerOwner] + 33)
-    && !v35 )
+    && !InterruptsEnabled )
   {
     v38 = KeGetCurrentPrcb();
     v51 = 0;
@@ -405,7 +405,7 @@ LABEL_82:
     if ( !(unsigned int)KeCheckProcessorAffinityEx((unsigned __int16 *)v58, v37) )
     {
       KeAddProcessorAffinityEx((unsigned __int16 *)v58, v37);
-      *(_WORD *)(v34 + 56) |= 0x800u;
+      v34->ReasonFlags |= 0x800u;
     }
 LABEL_98:
     v33 = v58[0];
@@ -417,10 +417,10 @@ LABEL_98:
     {
       if ( ++v1 >= v33 )
       {
-        return PpmIdleExecuteTransition(BugCheckParameter4, v30, v53, v57[0], v49, v54, v55, v48, v50);
+        return PpmIdleExecuteTransition((__int64)BugCheckParameter4, v30, v53, v57[0], v49, v54, v55, v48, v50);
       }
     }
     HalRequestIpi(0, v58);
   }
-  return PpmIdleExecuteTransition(BugCheckParameter4, v30, v53, v57[0], v49, v54, v55, v48, v50);
+  return PpmIdleExecuteTransition((__int64)BugCheckParameter4, v30, v53, v57[0], v49, v54, v55, v48, v50);
 }

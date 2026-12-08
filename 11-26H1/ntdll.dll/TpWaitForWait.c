@@ -39,7 +39,7 @@ void TpWaitForWait(PTP_WAIT Wait, LOGICAL CancelPendingCallbacks)
       Pool = Wait->Timer.Work.CleanupGroupMember.Pool;
       RtlAcquireSRWLockExclusive(&Wait->Timer.Lock);
       ++Wait->Timer.BlockInsert;
-      TppCancelWait((__int64)Wait, &Pool->TimerQueue.Lock, 2, &v8);
+      TppCancelWait(Wait, &Pool->TimerQueue.Lock, 2, &v8);
       if ( Wait->Timer.Work.CleanupGroupMember.CallbackBarrier.Ptr.0 )
       {
         v7 = 1;

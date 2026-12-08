@@ -30,13 +30,13 @@ __int64 __fastcall CLibraryPropSheetItemContextMenu::_OnQueryContextMenu(
   else
   {
     v4 = (__int64 *)((char *)this + 64);
-    if ( !(unsigned int)IsValidSaveLocation((__int64)v6)
-      || (unsigned int)CManageLibraryLocationBase::IsCurrentSaveLocation(*v4, (__int64)v6, 0) )
+    if ( !(unsigned int)IsValidSaveLocation((struct IShellItem *)v6)
+      || (unsigned int)CManageLibraryLocationBase::IsCurrentSaveLocation(*v4, (struct IShellItem *)v6, 0) )
     {
       DeleteMenu(a2, 0, 0);
     }
-    if ( !(unsigned int)IsValidSaveLocation((__int64)v6)
-      || (unsigned int)CManageLibraryLocationBase::IsCurrentSaveLocation(*v4, (__int64)v6, 1) )
+    if ( !(unsigned int)IsValidSaveLocation((struct IShellItem *)v6)
+      || (unsigned int)CManageLibraryLocationBase::IsCurrentSaveLocation(*v4, (struct IShellItem *)v6, 1) )
     {
       DeleteMenu(a2, 4u, 0);
     }

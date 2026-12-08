@@ -16,7 +16,7 @@ void __fastcall CGlobalTimeTrackVisual::ReleaseTransitionHandler(CGlobalTimeTrac
   {
     if ( *v1 )
     {
-      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((__int64 *)this + 30);
+      winrt::com_ptr<winrt::Udwm::Transitions::Private::implementation::WindowJointResizeTransition>::unconditional_release_ref((struct IUnknown *)this + 30);
     }
     *v1 = 0LL;
   }

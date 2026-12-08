@@ -101,7 +101,7 @@ char __fastcall NtfsFindInFileRecord(
         }
         Buffer = ConstantNameA.Buffer;
         Length = ConstantNameA.Length;
-LABEL_41:
+LABEL_40:
         v14 = v35;
       }
       else if ( Length == ConstantNameB->Length )
@@ -110,7 +110,7 @@ LABEL_41:
         {
           return 1;
         }
-        goto LABEL_41;
+        goto LABEL_40;
       }
       v20 = ConstantNameB->Length;
       v21 = ConstantNameB->Length;

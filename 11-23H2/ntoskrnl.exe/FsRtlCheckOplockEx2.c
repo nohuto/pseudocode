@@ -85,7 +85,7 @@ NTSTATUS FsRtlCheckOplockEx2(
   bool v45; // r15
   char v46; // r14
   int v47; // ebx
-  struct _FILE_OBJECT **v48; // r13
+  struct _IO_STACK_LOCATION *v48; // r13
   char *v49; // rdx
   char v50; // al
   int v51; // esi
@@ -159,7 +159,7 @@ NTSTATUS FsRtlCheckOplockEx2(
     if ( (Flags & 0x10000000) != 0 )
     {
 LABEL_45:
-      FsRtlpOplockStoreKeyForDeleteOperation(Oplock, (__int64)Irp, v10);
+      FsRtlpOplockStoreKeyForDeleteOperation(Oplock, Irp, v10);
       if ( v14 != *Oplock )
       {
         v14 = *Oplock;
@@ -241,8 +241,7 @@ LABEL_147:
         v85 = 0LL;
         _disable();
         AbEntrySummary = CurrentThread->AbEntrySummary;
-        if ( CurrentThread->AbEntrySummary
-          || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v28, (__int64)CurrentThread)) != 0 )
+        if ( CurrentThread->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(v28, CurrentThread)) != 0 )
         {
           _BitScanForward(&v38, AbEntrySummary);
           v70 = v38;
@@ -282,11 +281,11 @@ LABEL_147:
         v86[3] = v78;
         if ( (_DWORD)v78 )
         {
-          KiAbThreadRemoveBoostsSlow((ULONG_PTR)CurrentThread, v34, v78);
+          KiAbThreadRemoveBoostsSlow(CurrentThread, v34, v78);
         }
         if ( !_interlockedbittestandreset((volatile signed __int32 *)v34, 0) )
         {
-          ExpAcquireFastMutexContended(v34, (__int64 *)v36);
+          ExpAcquireFastMutexContended((_FAST_MUTEX *)v34, (__int64 *)v36);
         }
         if ( v36 )
         {
@@ -310,11 +309,11 @@ LABEL_147:
       {
         v47 = 20480;
         v65 = 20480;
-        v48 = (struct _FILE_OBJECT **)P;
+        v48 = (struct _IO_STACK_LOCATION *)P;
       }
       else
       {
-        v48 = (struct _FILE_OBJECT **)P;
+        v48 = (struct _IO_STACK_LOCATION *)P;
         switch ( *(_BYTE *)P )
         {
           case 0:
@@ -435,7 +434,7 @@ LABEL_135:
                   if ( v45 )
                   {
                     if ( (v14[18] & 0x1F0FFDF) != 0x10
-                      && !FsRtlpOplockKeysEqual(v48[6], (struct _FILE_OBJECT *)v14[1], 0) )
+                      && !FsRtlpOplockKeysEqual(v48->FileObject, (struct _FILE_OBJECT *)v14[1], 0) )
                     {
                       v54 = Timeout;
                       v55 = v68;
@@ -480,13 +479,13 @@ LABEL_144:
                   }
                   else if ( v46
                          && ((v14[18] & 0x1F0FFDF) == 0x10
-                          || !FsRtlpOplockKeysEqual(v48[6], (struct _FILE_OBJECT *)v14[1], 0)) )
+                          || !FsRtlpOplockKeysEqual(v48->FileObject, (struct _FILE_OBJECT *)v14[1], 0)) )
                   {
                     v54 = Timeout;
                     v55 = v68;
                     v66 = FsRtlpOplockBreakToNone(
                             (__int64)v14,
-                            (__int64)v48,
+                            v48,
                             (__int64)v68,
                             v51,
                             v58,
@@ -522,7 +521,7 @@ LABEL_144:
 LABEL_104:
             FsRtlpOplockCleanup((__int64)v14, (__int64)P);
             v51 = v60;
-            if ( *(_BYTE *)v48 == 18 && (v60 & 0x20) != 0 )
+            if ( v48->MajorFunction == 18 && (v60 & 0x20) != 0 )
             {
               v47 = 0x2000;
               v65 = 0x2000;
@@ -580,7 +579,7 @@ LABEL_134:
             v26 = 2;
 LABEL_38:
             v27 = EcpContext;
-            v22 = IoSetOplockKeyContext(*((_QWORD *)P + 6), (__int128 *)EcpContext, v26);
+            v22 = IoSetOplockKeyContext(*((PFILE_OBJECT *)P + 6), (__int128 *)EcpContext, v26);
             if ( v26 == 1 )
             {
               FsRtlFreeExtraCreateParameter(v27);

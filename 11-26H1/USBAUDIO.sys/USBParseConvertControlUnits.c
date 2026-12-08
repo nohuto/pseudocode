@@ -32,7 +32,7 @@ __int64 __fastcall USBParseConvertControlUnits(__int64 a1, __int64 a2, __int64 a
   {
     v8 = 0;
     Descriptor = USBParseFindDescriptor(
-                   (__int64)v5,
+                   v5,
                    AudioSpecificInterface,
                    *(unsigned __int16 *)&AudioSpecificInterface[2].bDescriptorType,
                    &AudioSpecificInterface->bLength + AudioSpecificInterface->bLength);
@@ -49,7 +49,7 @@ __int64 __fastcall USBParseConvertControlUnits(__int64 a1, __int64 a2, __int64 a
         if ( v8 >= 0 )
         {
           Descriptor = USBParseFindDescriptor(
-                         (__int64)v5,
+                         v5,
                          v7,
                          *(unsigned __int16 *)&v7[2].bDescriptorType,
                          &Descriptor->bLength + Descriptor->bLength);

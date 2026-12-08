@@ -88,7 +88,7 @@ __int64 __fastcall NtUserLockCursor(struct tagRECT *a1)
       v16.top = (v17.bottom + v17.top) / 2;
       CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext();
       v14 = GuessMonitorOverrideForCoordinateConversions(*(__int64 *)&v16.left, CurrentThreadDpiAwarenessContext, 0);
-      LogicalToPhysicalDPIRect((__int64)&v17, &v17, CurrentThreadDpiAwarenessContext, &v16, v14);
+      LogicalToPhysicalDPIRect(&v17, &v17, CurrentThreadDpiAwarenessContext, &v16, v14);
       v16 = v17;
       CCursorClip::LockCursor(v15, &v16);
     }

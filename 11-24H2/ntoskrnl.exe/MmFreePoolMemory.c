@@ -26,9 +26,9 @@ __int64 __fastcall MmFreePoolMemory(unsigned __int64 *a1, ULONG_PTR *a2)
   unsigned int v5; // r8d
   __int64 v6; // r10
   __int64 v7; // r15
-  BOOL v8; // r12d
+  _BOOL8 v8; // r12
   int v9; // edi
-  unsigned int v10; // ebx
+  int v10; // ebx
   int v11; // eax
   __int64 v12; // rbp
   unsigned __int64 v13; // rbp
@@ -62,7 +62,7 @@ __int64 __fastcall MmFreePoolMemory(unsigned __int64 *a1, ULONG_PTR *a2)
       {
         v10 = v9 | 0x40000000;
       }
-      v12 = MiClearNonPagedPtes(v3, v6, v10, 1LL);
+      v12 = MiClearNonPagedPtes(v3, v6, v10, 1);
     }
     else
     {
@@ -95,7 +95,7 @@ __int64 __fastcall MmFreePoolMemory(unsigned __int64 *a1, ULONG_PTR *a2)
   }
   if ( (v10 & 0x8000) != 0 )
   {
-    MiReturnSystemVa(v3, v2 + v3, (unsigned int)(v8 + 4));
+    MiReturnSystemVa(v3, v2 + v3, v8 + 4);
   }
   return 0LL;
 }

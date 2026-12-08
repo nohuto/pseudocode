@@ -27,7 +27,7 @@ __int64 __fastcall AccountsSettingsButton::_InitItem(
         __int64 a11,
         volatile signed __int32 *a12)
 {
-  const WCHAR *v12; // r14
+  unsigned __int16 *v12; // r14
   int v17; // ebx
   HINSTANCE v18; // r9
   __int64 v19; // xmm1_8
@@ -106,7 +106,7 @@ __int64 __fastcall AccountsSettingsButton::_InitItem(
         }
         if ( !a5 )
         {
-          v12 = &pszDefault;
+          v12 = (unsigned __int16 *)&pszDefault;
         }
         if ( !a3 )
         {
@@ -114,7 +114,7 @@ __int64 __fastcall AccountsSettingsButton::_InitItem(
         }
         v23 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
                 (__int64)&v30,
-                &_ImageBase,
+                (HINSTANCE)&_ImageBase,
                 11417LL,
                 a3,
                 v12);
@@ -170,7 +170,7 @@ __int64 __fastcall AccountsSettingsButton::_InitItem(
     }
     v23 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
             (__int64)&v30,
-            &_ImageBase,
+            (HINSTANCE)&_ImageBase,
             v26,
             a3);
 LABEL_29:

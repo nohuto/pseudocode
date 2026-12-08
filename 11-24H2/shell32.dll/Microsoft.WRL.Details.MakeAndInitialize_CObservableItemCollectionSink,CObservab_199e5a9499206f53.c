@@ -18,20 +18,20 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CObservableItemCol
         __int64 *a2,
         int *a3)
 {
-  void *v6; // rax
+  struct IShellItemVtbl *v6; // rax
   __int64 v7; // rbx
   int v8; // edi
   int v9; // edx
   __int64 v10; // rax
-  __int64 v11; // rbx
-  _DWORD *v13; // [rsp+40h] [rbp+8h] BYREF
-  void *v14; // [rsp+58h] [rbp+20h] BYREF
+  struct IShellItemVtbl *lpVtbl; // rbx
+  struct IShellItem v13; // [rsp+40h] [rbp+8h] BYREF
+  struct IShellItemVtbl *v14; // [rsp+58h] [rbp+20h] BYREF
 
   *a1 = 0LL;
-  v6 = operator new(0x78uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v6 = (struct IShellItemVtbl *)operator new(0x78uLL, (const struct std::nothrow_t *)&std::nothrow);
   v7 = (__int64)v6;
   v14 = v6;
-  v13 = v6;
+  v13.lpVtbl = v6;
   if ( v6 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,ICollectionEventSink,Microsoft::WRL::FtmBase>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,ICollectionEventSink,Microsoft::WRL::FtmBase>((__int64)v6);
@@ -45,21 +45,21 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CObservableItemCol
     InitializeSRWLock((PSRWLOCK)(v7 + 96));
     *(_WORD *)(v7 + 108) = 0;
     *(_BYTE *)(v7 + 110) = 0;
-    v13 = 0LL;
+    v13.lpVtbl = 0LL;
     Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::Attach((__int64 *)&v13, v7);
     v14 = 0LL;
     v9 = *a3;
     v10 = *a2;
-    v11 = (__int64)v13;
-    v13[28] = *a3;
-    *(_QWORD *)(v11 + 48) = (v10 + 80) & -(__int64)(v10 != 0);
-    *(_BYTE *)(v11 + 109) = (v9 & 1) == 0;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(v11 + 56));
-    v8 = CNotificationDispatcher::GetForCurrentThread((struct INotificationDispatcher **)(v11 + 56));
+    lpVtbl = v13.lpVtbl;
+    LODWORD(v13.lpVtbl[1].GetAttributes) = *a3;
+    lpVtbl->GetAttributes = (HRESULT (__stdcall *)(IShellItem *, SFGAOF, SFGAOF *))((v10 + 80) & -(__int64)(v10 != 0));
+    BYTE5(lpVtbl[1].GetDisplayName) = (v9 & 1) == 0;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&lpVtbl->Compare);
+    v8 = CNotificationDispatcher::GetForCurrentThread((struct INotificationDispatcher **)&lpVtbl->Compare);
     if ( v8 >= 0 )
     {
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v13);
-      *a1 = v11;
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v13);
+      *a1 = (__int64)lpVtbl;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
       v8 = 0;
     }
@@ -72,6 +72,6 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CObservableItemCol
   {
     v8 = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>(&v14);
+  Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>((void **)&v14);
   return (unsigned int)v8;
 }

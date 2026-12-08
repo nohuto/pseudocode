@@ -18,7 +18,7 @@ __int64 __fastcall ComponentUIHostedActivationManager_CreateInstance(struct ICom
 {
   void *v2; // rax
   struct IComponentUIHostedActivationManager *v3; // rbx
-  _DWORD *v5; // rcx
+  struct _GUID *v5; // rcx
   _DWORD *v6; // rcx
   int CanCastTo; // esi
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
@@ -51,7 +51,7 @@ __int64 __fastcall ComponentUIHostedActivationManager_CreateInstance(struct ICom
                     v6);
       if ( CanCastTo >= 0 )
       {
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+        (*(void (__fastcall **)(struct IComponentUIHostedActivationManager *))(*(_QWORD *)*a1 + 8LL))(*a1);
       }
     }
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<3>,IInspectable,CWRLObjectWithSite,IComponentUIHostedActivationManager,ICoreWindowFactoryPriv,ISplashScreen,IServiceProvider,IComponentUIHostedActivationManagerTest,IObjectWithWindow>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<3>,ISplashScreenUI,IComponentUIEventHandler>>::Release((__int64)v3);

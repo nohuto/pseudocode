@@ -15,7 +15,7 @@
 __int64 __fastcall InetQueryInterfacePropertyAf(__int64 a1, __int64 a2, int a3, int a4, int a5, int *a6, int *a7)
 {
   __int64 v7; // rax
-  __int64 (__fastcall *v8)(); // rax
+  __int64 (__fastcall *v8)(__int64, __int64); // rax
   volatile signed __int64 *InterfaceByRequest; // rax
   volatile signed __int64 *v10; // rdi
   unsigned int InterfaceProperty; // ebx
@@ -40,7 +40,7 @@ __int64 __fastcall InetQueryInterfacePropertyAf(__int64 a1, __int64 a2, int a3, 
   v19 = a2;
   v21 = a3;
   v13 = a4;
-  v8 = *(__int64 (__fastcall **)())(v7 + 184);
+  v8 = *(__int64 (__fastcall **)(__int64, __int64))(v7 + 184);
   if ( v8 == IpNlpQueryInterfaceProperty )
   {
     InterfaceByRequest = IppFindInterfaceByRequest((__int64)&v17);
@@ -57,7 +57,7 @@ __int64 __fastcall InetQueryInterfacePropertyAf(__int64 a1, __int64 a2, int a3, 
   }
   else
   {
-    InterfaceProperty = ((__int64 (__fastcall *)(__int64 *, int *))v8)(&v17, &v13);
+    InterfaceProperty = v8((__int64)&v17, (__int64)&v13);
   }
   *a7 = v16[0];
   return InterfaceProperty;

@@ -14,7 +14,7 @@ __int64 __fastcall NtfsFlushCompletionRoutine(__int64 a1, _IRP *a2, unsigned __i
   PVOID *v3; // r15
   char v4; // r12
   NTSTATUS v7; // r14d
-  __int64 v8; // rsi
+  unsigned __int64 v8; // rsi
   __int64 v9; // rcx
   _QWORD *v10; // rbx
   KIRQL v11; // al
@@ -26,7 +26,7 @@ __int64 __fastcall NtfsFlushCompletionRoutine(__int64 a1, _IRP *a2, unsigned __i
   const GUID *v17; // r8
   unsigned __int64 *v18; // rax
   __int64 v19; // rcx
-  int Status; // eax
+  NTSTATUS Status; // eax
   PVOID v22; // rax
   __int64 v23; // rax
   __int64 v24; // [rsp+20h] [rbp-38h]
@@ -143,7 +143,7 @@ LABEL_35:
     }
   }
   Status = a2->IoStatus.Status;
-  if ( Status == -1073741808 )
+  if ( Status == STATUS_INVALID_DEVICE_REQUEST )
   {
     a2->IoStatus.Status = 0;
   }

@@ -56,7 +56,7 @@ unsigned __int8 *__fastcall SfnINCNTOUTSTRINGNULL(
   int v30; // edi
   __int64 v31; // rdx
   __int64 v32; // rcx
-  __int64 v33; // rdi
+  unsigned __int8 *v33; // rdi
   __int64 v34; // rdx
   __int64 v35; // rcx
   __int64 v36; // rcx
@@ -67,7 +67,7 @@ unsigned __int8 *__fastcall SfnINCNTOUTSTRINGNULL(
   ULONG_PTR RegionSize[3]; // [rsp+40h] [rbp-378h] BYREF
   volatile void *Source; // [rsp+58h] [rbp-360h] BYREF
   unsigned int Destination[2]; // [rsp+60h] [rbp-358h] BYREF
-  __int64 v44; // [rsp+68h] [rbp-350h]
+  unsigned __int8 *v44; // [rsp+68h] [rbp-350h]
   __int128 v45; // [rsp+70h] [rbp-348h] BYREF
   void (*v46)(void *); // [rsp+80h] [rbp-338h]
   _BYTE v47[8]; // [rsp+90h] [rbp-328h] BYREF
@@ -172,8 +172,8 @@ unsigned __int8 *__fastcall SfnINCNTOUTSTRINGNULL(
   }
   *(_QWORD *)Destination = 0LL;
   RtlCopyFromUser(Destination, Source, 8uLL);
-  v33 = *(_QWORD *)Destination;
-  v44 = *(_QWORD *)Destination;
+  v33 = *(unsigned __int8 **)Destination;
+  v44 = *(unsigned __int8 **)Destination;
   if ( a8 && (*(_DWORD *)(a8 + 84) & 5) != 0 )
   {
     goto LABEL_32;
@@ -199,7 +199,11 @@ LABEL_31:
   }
   else
   {
-    v33 = (unsigned int)CalcOutputStringSize((struct _CALLBACKSTATUS *)&v53, v33, *(_DWORD *)(a4 + 4) >> 31, v39);
+    v33 = (unsigned __int8 *)(unsigned int)CalcOutputStringSize(
+                                             (struct _CALLBACKSTATUS *)&v53,
+                                             (unsigned int)v33,
+                                             *(_DWORD *)(a4 + 4) >> 31,
+                                             v39);
     v44 = v33;
     CopyOutputString((volatile void **)&v53, (struct _LARGE_STRING *)a4, RegionSize[0], v39);
   }
@@ -214,5 +218,5 @@ LABEL_32:
     }
     PopAndFreeAlwaysW32ThreadLock((__int64)&v45, (__int64)v37);
   }
-  return (unsigned __int8 *)v33;
+  return v33;
 }

@@ -29,7 +29,7 @@ winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskG
   __int64 v11; // rcx
   void (__fastcall *v12)(__int64, SID *, GUID *, __int64 *); // rdi
   __int64 v13; // rcx
-  __int64 v15; // [rsp+30h] [rbp-50h] BYREF
+  struct IUnknown v15; // [rsp+30h] [rbp-50h] BYREF
   __int64 (__fastcall ***v16)(_QWORD, __int64 *, GUID *); // [rsp+38h] [rbp-48h] BYREF
   __int64 v17; // [rsp+40h] [rbp-40h] BYREF
   unsigned int v18; // [rsp+48h] [rbp-38h] BYREF
@@ -77,11 +77,11 @@ winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskG
            &winrt::impl::guid_v<winrt::Windows::Internal::Shell::DesktopTaskGroups::ITaskGroupsComponent>,
            &v21);
     winrt::check_hresult((signed int *)&v15, v9, &v18);
-    v15 = *(_QWORD *)&v21.Data1;
+    v15.lpVtbl = *(IUnknownVtbl **)&v21.Data1;
   }
   else
   {
-    v15 = 0LL;
+    v15.lpVtbl = 0LL;
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 6, &v15);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v15);

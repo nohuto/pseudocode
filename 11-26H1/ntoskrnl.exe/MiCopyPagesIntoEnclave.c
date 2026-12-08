@@ -172,7 +172,7 @@ __int64 __fastcall MiCopyPagesIntoEnclave(
           MemoryDescriptorList.ByteOffset = v11 & 0xFFF;
           MemoryDescriptorList.ByteCount = v26 << 12;
           v42 = 0LL;
-          v18 = MiProbeAndLockPages((__int64)&MemoryDescriptorList, &v42);
+          v18 = MiProbeAndLockPages(&MemoryDescriptorList, &v42);
           if ( v18 < 0 )
           {
             break;

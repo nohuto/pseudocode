@@ -51,7 +51,7 @@ NTSTATUS IoSetIoCompletionEx(
   PVOID *v29; // rcx
   __int64 v31; // rax
   char IsThreadRunning; // al
-  char v33; // [rsp+30h] [rbp-38h]
+  unsigned __int8 v33; // [rsp+30h] [rbp-38h]
   PIO_MINI_COMPLETION_PACKET_USER MiniPacketa; // [rsp+A0h] [rbp+38h]
 
   p_Flink = &MiniPacket->ListEntry.Flink;
@@ -78,9 +78,9 @@ NTSTATUS IoSetIoCompletionEx(
   CurrentPrcb = KeGetCurrentPrcb();
   MiniPacketa = (PIO_MINI_COMPLETION_PACKET_USER)CurrentPrcb;
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
-  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+  if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning(CurrentPrcb->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)p_Flink, IsThreadRunning);
   }
   KiAcquireKobjectLockSafe((volatile signed __int32 *)IoCompletion);
@@ -228,6 +228,6 @@ LABEL_13:
   }
 LABEL_43:
   _InterlockedAnd((volatile signed __int32 *)IoCompletion, 0xFFFFFF7F);
-  KiExitDispatcher(CurrentPrcb, v33);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 0, v33);
   return v17;
 }

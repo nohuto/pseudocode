@@ -20,15 +20,21 @@
  *     KxWaitForSpinLockAndAcquire
  */
 
-__int64 __fastcall IopCancelIrpsInFileObjectList(__int64 a1, __int64 a2, __int64 a3, __int64 a4, char a5, char a6)
+__int64 __fastcall IopCancelIrpsInFileObjectList(
+        struct _FILE_OBJECT *a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        char a5,
+        char a6)
 {
   __int64 result; // rax
-  struct _LIST_ENTRY *v7; // rsi
+  LIST_ENTRY *p_IrpList; // rsi
   __int64 v8; // r10
   __int64 v9; // r11
-  struct _LIST_ENTRY *Flink; // r13
+  LIST_ENTRY *Flink; // r13
   unsigned int v12; // r14d
-  volatile signed __int32 *v13; // rbx
+  KSPIN_LOCK *p_IrpListLock; // rbx
   KIRQL CurrentIrql; // bp
   _DWORD *SchedulerAssist; // r8
   __int64 v16; // r9
@@ -52,24 +58,24 @@ __int64 __fastcall IopCancelIrpsInFileObjectList(__int64 a1, __int64 a2, __int64
   int v34; // edx
   PIRP Irp; // [rsp+30h] [rbp-68h] BYREF
   LARGE_INTEGER Interval; // [rsp+38h] [rbp-60h] BYREF
-  __int64 v37; // [rsp+40h] [rbp-58h]
+  PDRIVER_INITIALIZE DriverInit; // [rsp+40h] [rbp-58h]
   __int64 retaddr; // [rsp+98h] [rbp+0h]
   int v39; // [rsp+A0h] [rbp+8h]
 
   result = 0LL;
   v39 = 1;
-  v7 = (struct _LIST_ENTRY *)(a1 + 192);
+  p_IrpList = &a1->IrpList;
   Irp = 0LL;
   v8 = a4;
-  v37 = 0LL;
+  DriverInit = 0LL;
   v9 = a3;
   Flink = 0LL;
   v12 = 0;
-  if ( !*(_QWORD *)(a1 + 192) )
+  if ( !a1->IrpList.Flink )
   {
     return result;
   }
-  v13 = (volatile signed __int32 *)(a1 + 184);
+  p_IrpListLock = &a1->IrpListLock;
   Interval.QuadPart = -10000LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -86,28 +92,28 @@ __int64 __fastcall IopCancelIrpsInFileObjectList(__int64 a1, __int64 a2, __int64
     }
     SchedulerAssist[5] |= v16;
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
-    KiAcquireSpinLockInstrumented(v13);
+    KiAcquireSpinLockInstrumented((volatile signed __int32 *)p_IrpListLock);
 LABEL_36:
     v9 = a3;
     v8 = a4;
     goto LABEL_5;
   }
-  if ( _interlockedbittestandset64(v13, 0LL) )
+  if ( _interlockedbittestandset64((volatile signed __int32 *)p_IrpListLock, 0LL) )
   {
-    KxWaitForSpinLockAndAcquire(v13);
+    KxWaitForSpinLockAndAcquire((volatile signed __int32 *)p_IrpListLock);
     goto LABEL_36;
   }
 LABEL_5:
   if ( a6 )
   {
-    *(_DWORD *)(a1 + 80) |= 0x400u;
+    a1->Flags |= 0x400u;
   }
-  while ( v7->Flink != v7 )
+  while ( p_IrpList->Flink != p_IrpList )
   {
     v17 = Flink != 0LL;
-    v18 = IopCheckListForCancelableIrp(v7, a2, v9, v8, Flink, &Irp);
+    v18 = IopCheckListForCancelableIrp(p_IrpList, a2, v9, v8, Flink, &Irp);
     v19 = Irp;
     Flink = 0LL;
     if ( Irp )
@@ -116,7 +122,7 @@ LABEL_5:
       {
         v12 = 1;
         Irp->Cancel = 1;
-        KxReleaseSpinLock((volatile signed __int64 *)v13);
+        KxReleaseSpinLock((volatile signed __int64 *)p_IrpListLock);
         if ( (_DWORD)KiIrqlFlags )
         {
           v20 = KeGetCurrentIrql();
@@ -129,14 +135,14 @@ LABEL_5:
             v22[5] &= v23;
             if ( v24 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
             v19 = Irp;
           }
         }
         __writecr8(CurrentIrql);
         IoCancelIrp(v19);
-        CurrentIrql = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v13);
+        CurrentIrql = KeAcquireSpinLockRaiseToDpc(p_IrpListLock);
       }
       if ( (v19->Flags & 0x2000) != 0 )
       {
@@ -148,7 +154,7 @@ LABEL_5:
       }
       v8 = a4;
       v9 = a3;
-      if ( Flink == v7 )
+      if ( Flink == p_IrpList )
       {
         if ( !a5 )
         {
@@ -176,8 +182,8 @@ LABEL_5:
       }
       else
       {
-        v37 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL) + 88LL);
-        KxReleaseSpinLock((volatile signed __int64 *)v13);
+        DriverInit = a1->DeviceObject->DriverObject->DriverInit;
+        KxReleaseSpinLock((volatile signed __int64 *)p_IrpListLock);
         if ( (_DWORD)KiIrqlFlags )
         {
           v25 = KeGetCurrentIrql();
@@ -190,7 +196,7 @@ LABEL_5:
             v27[5] &= v28;
             if ( v24 )
             {
-              KiRemoveSystemWorkPriorityKick(v26);
+              KiRemoveSystemWorkPriorityKick((__int64)v26);
             }
           }
         }
@@ -202,20 +208,20 @@ LABEL_5:
           v39 *= 2;
           Interval.QuadPart = -20000 * v29;
         }
-        v30 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v13);
+        v30 = KeAcquireSpinLockRaiseToDpc(p_IrpListLock);
         v8 = a4;
         CurrentIrql = v30;
         v9 = a3;
       }
     }
   }
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
-    KiReleaseSpinLockInstrumented((volatile signed __int64 *)v13, retaddr);
+    KiReleaseSpinLockInstrumented((volatile signed __int64 *)p_IrpListLock, retaddr);
   }
   else
   {
-    _InterlockedAnd64((volatile signed __int64 *)v13, 0LL);
+    _InterlockedAnd64((volatile signed __int64 *)p_IrpListLock, 0LL);
   }
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -229,7 +235,7 @@ LABEL_5:
       v33[5] &= v34;
       if ( v24 )
       {
-        KiRemoveSystemWorkPriorityKick(v32);
+        KiRemoveSystemWorkPriorityKick((__int64)v32);
       }
     }
   }

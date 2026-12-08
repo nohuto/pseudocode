@@ -29,7 +29,7 @@ void __fastcall FxIFRStart(
   size = 0;
   LOBYTE(useTimeStamp) = 0;
   LOBYTE(preciseTimeStamp) = 0;
-  if ( !unk_1C009FF60 )
+  if ( !FxLibraryGlobals.IfrDisabled )
   {
     if ( FxDriverGlobals )
     {

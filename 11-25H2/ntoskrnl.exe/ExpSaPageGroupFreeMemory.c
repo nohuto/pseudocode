@@ -30,7 +30,7 @@ bool __fastcall ExpSaPageGroupFreeMemory(__int64 a1, unsigned __int64 a2, unsign
   {
     *((_BYTE *)v8 + 10) = 1;
   }
-  RtlClearBitsEx(a1 + 48, (a2 >> 4) & 0x1FF, v4);
+  RtlClearBitsEx((_RTL_BITMAP_EX *)(a1 + 48), (a2 >> 4) & 0x1FF, v4);
   *(_DWORD *)(a1 + 36) += v4;
   v9 = *(_DWORD *)(a1 + 36) == 512;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )

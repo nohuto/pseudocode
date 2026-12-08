@@ -14,7 +14,7 @@ void __fastcall TxfPostDeletedLinks(__int64 a1, const CLFS_LSN **a2)
   const CLFS_LSN *v4; // rdi
   CLFS_LSN *v5; // rbp
   const CLFS_LSN **Internal; // rax
-  void *v7; // rcx
+  CLFS_LSN *v7; // rcx
   const CLFS_LSN *v8; // rcx
   CLFS_LSN *v9; // rdi
   const CLFS_LSN *v10; // rdx
@@ -90,10 +90,10 @@ LABEL_22:
     }
     *Internal = v4;
     v4[1].Internal = (ULONGLONG)Internal;
-    v7 = (void *)v5[4].Internal;
+    v7 = (CLFS_LSN *)v5[4].Internal;
     if ( v7 )
     {
-      TxfDereferenceTxfFcb(v7);
+      TxfDereferenceTxfFcb(v7, 0);
     }
     ExFreeToLookasideListEx(&TxfDeletedLinkLookasideList, v5);
   }

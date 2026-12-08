@@ -12,7 +12,7 @@
  *     DxgkWriteDiagEntry
  */
 
-void __fastcall DmmLogCommitVidPnFailedPacket(__int64 a1, int a2, int a3)
+void __fastcall DmmLogCommitVidPnFailedPacket(_DXGKARG_COMMITVIDPN *a1, int a2, int a3)
 {
   __int64 v6; // rax
   const struct DMMVIDPNTOPOLOGY *v7; // rbp
@@ -25,7 +25,7 @@ void __fastcall DmmLogCommitVidPnFailedPacket(__int64 a1, int a2, int a3)
   int v14; // eax
   signed int v15; // eax
 
-  v6 = ExposedViaHandle<DMMVIDPN,D3DKMDT_HVIDPN__ *>::GetFromHandle(*(_QWORD *)a1);
+  v6 = ExposedViaHandle<DMMVIDPN,D3DKMDT_HVIDPN__ *>::GetFromHandle((__int64)a1->hFunctionalVidPn);
   if ( v6 )
   {
     v7 = (const struct DMMVIDPNTOPOLOGY *)(v6 + 96);
@@ -44,11 +44,11 @@ void __fastcall DmmLogCommitVidPnFailedPacket(__int64 a1, int a2, int a3)
       *((_OWORD *)v11 + 1) = 0LL;
       *((_DWORD *)v11 + 12) = a2;
       *(_QWORD *)(v11 + 52) = v10;
-      *((_DWORD *)v11 + 15) = *(_DWORD *)(a1 + 8);
-      *((_DWORD *)v11 + 16) = *(_DWORD *)(a1 + 12);
-      v13 = *((_DWORD *)v11 + 17) ^ (*(_DWORD *)(a1 + 24) ^ *((_DWORD *)v11 + 17)) & 1;
+      *((_DWORD *)v11 + 15) = a1->AffectedVidPnSourceId;
+      *((_DWORD *)v11 + 16) = a1->MonitorConnectivityChecks;
+      v13 = *((_DWORD *)v11 + 17) ^ (*(_DWORD *)&a1->Flags ^ *((_DWORD *)v11 + 17)) & 1;
       *((_DWORD *)v11 + 17) = v13;
-      v14 = (*(_DWORD *)(a1 + 24) ^ v13) & 2;
+      v14 = (*(_DWORD *)&a1->Flags ^ v13) & 2;
       *((_DWORD *)v12 + 18) = a3;
       *((_DWORD *)v12 + 19) = v9;
       *((_DWORD *)v12 + 17) = v13 ^ v14;

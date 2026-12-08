@@ -49,11 +49,11 @@ __int64 __fastcall MiRelocateImageAgain(__int64 a1, int a2, int a3)
   CurrentThread = KeGetCurrentThread();
   updated = 0;
   v18 = 0LL;
-  MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v11);
+  MI_LOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v11);
   if ( (*(_DWORD *)(a1 + 92) & 0x400000) == 0 )
   {
     v20 = *(_QWORD *)(v10 + 32);
-    v12 = MiReservePtes(&qword_140E376E8, 1LL);
+    v12 = MiReservePtes((__int64)&qword_140E376E8, 1u);
     if ( !v12 )
     {
       *(_DWORD *)(a1 + 92) |= 0x400000u;
@@ -91,7 +91,7 @@ LABEL_8:
     }
   }
 LABEL_9:
-  MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v8);
+  MI_UNLOCK_RELOCATIONS_EXCLUSIVE(CurrentThread, v8);
   if ( v12 )
   {
     MiReleasePtes((__int64)&qword_140E376E8, v12, 1u);

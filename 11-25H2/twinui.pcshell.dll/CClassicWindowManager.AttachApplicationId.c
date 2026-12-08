@@ -23,8 +23,8 @@ void __fastcall CClassicWindowManager::AttachApplicationId(
   HRESULT ApartmentId; // edi
   unsigned __int64 v7; // r12
   unsigned __int64 i; // r14
-  __int64 (__fastcall ***v9)(__int64, __int64, CClassicWindow **); // rbx
-  __int64 (__fastcall *v10)(__int64, __int64, CClassicWindow **); // rax
+  __int64 (__fastcall ***v9)(__int64, GUID *, CClassicWindow **); // rbx
+  __int64 (__fastcall *v10)(__int64, GUID *, CClassicWindow **); // rax
   int v11; // eax
   bool (__fastcall *v12)(HWND *, HWND); // rax
   bool IsEqualByHWND; // al
@@ -71,10 +71,10 @@ LABEL_8:
   v7 = 0LL;
   for ( i = 0LL; i < *((_QWORD *)this + 14); ++i )
   {
-    v9 = *(__int64 (__fastcall ****)(__int64, __int64, CClassicWindow **))(*((_QWORD *)this + 13) + 8 * i);
+    v9 = *(__int64 (__fastcall ****)(__int64, GUID *, CClassicWindow **))(*((_QWORD *)this + 13) + 8 * i);
     if ( v9 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v9)[1])(v9);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v9)[1])(v9);
     }
     v21 = 0LL;
     v10 = **v9;
@@ -82,12 +82,12 @@ LABEL_8:
     {
       v11 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IClassicWindow>::QueryInterface(
               (__int64)v9,
-              (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
+              &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee,
               &v21);
     }
     else
     {
-      v11 = v10((__int64)v9, (__int64)&GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v21);
+      v11 = v10((__int64)v9, &GUID_71dafe9a_4f1f_4a1b_b6ed_fd273bc0ffee, &v21);
     }
     if ( v11 >= 0
       && ((v12 = *(bool (__fastcall **)(HWND *, HWND))(*(_QWORD *)v21 + 192LL), v12 != CClassicWindow::IsEqualByHWND)
@@ -107,7 +107,7 @@ LABEL_8:
       v21 = 0LL;
       (*(void (__fastcall **)(CClassicWindow *))(*(_QWORD *)v15 + 16LL))(v15);
     }
-    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, __int64, CClassicWindow **)))(*v9)[2])(v9);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, CClassicWindow **)))(*v9)[2])(v9);
     v16 = v14 == 0;
     v3 = v22;
     if ( v16 )

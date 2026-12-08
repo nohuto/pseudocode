@@ -75,7 +75,7 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
   struct _KPRCB *v52; // r9
   _DWORD *v53; // r8
   int v54; // eax
-  __int128 v55; // [rsp+30h] [rbp-40h] BYREF
+  struct _IO_STATUS_BLOCK v55; // [rsp+30h] [rbp-40h] BYREF
   _KLOCK_QUEUE_HANDLE v56; // [rsp+40h] [rbp-30h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+58h] [rbp-18h] BYREF
   LARGE_INTEGER FileOffset; // [rsp+B0h] [rbp+40h] BYREF
@@ -105,7 +105,7 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
     }
     ++*(_DWORD *)(SharedCacheMap + 4);
     ++*(_DWORD *)(SharedCacheMap + 544);
-    KxReleaseQueuedSpinLock((signed __int64)&v56);
+    KxReleaseQueuedSpinLock(&v56);
     OldIrql = v56.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -124,7 +124,7 @@ NTSTATUS __stdcall CcSetFileSizesEx(PFILE_OBJECT FileObject, PCC_FILE_SIZES File
       }
     }
     __writecr8(OldIrql);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v16 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -175,7 +175,7 @@ LABEL_4:
       ++*(_DWORD *)(SharedCacheMap + 544);
       if ( v6 )
       {
-        KxReleaseQueuedSpinLock((signed __int64)&v56);
+        KxReleaseQueuedSpinLock(&v56);
         v7 = v56.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -194,7 +194,7 @@ LABEL_4:
           }
         }
         __writecr8(v7);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v8 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -232,7 +232,7 @@ LABEL_4:
       v11 = 0;
       if ( FileOffset.QuadPart < *(_QWORD *)(SharedCacheMap + 8) && (*(_DWORD *)(SharedCacheMap + 152) & 4) == 0 )
       {
-        KxReleaseQueuedSpinLock((signed __int64)&v56);
+        KxReleaseQueuedSpinLock(&v56);
         v14 = v56.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -271,7 +271,7 @@ LABEL_4:
       }
       *(LARGE_INTEGER *)(SharedCacheMap + 8) = FileOffset;
       CcDecrementOpenCount(SharedCacheMap);
-      KxReleaseQueuedSpinLock((signed __int64)&v56);
+      KxReleaseQueuedSpinLock(&v56);
       v12 = v56.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -294,7 +294,7 @@ LABEL_4:
     }
     else
     {
-      KxReleaseQueuedSpinLock((signed __int64)&v56);
+      KxReleaseQueuedSpinLock(&v56);
       v30 = v56.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -318,7 +318,7 @@ LABEL_4:
   }
   else
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v20 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -346,8 +346,8 @@ LABEL_4:
       return CcPurgeCacheSection(SectionObjectPointer, &FileOffset, 0, 0) == 0 ? 0xC0000435 : 0;
     }
     MmFlushSection((__int64 *)SectionObjectPointer, (unsigned __int64 *)&FileOffset.QuadPart, 1LL, 0LL, &v55, 0);
-    result = v55;
-    if ( (int)v55 >= 0 )
+    result = v55.Status;
+    if ( v55.Status >= 0 )
     {
       return CcPurgeCacheSection(SectionObjectPointer, &FileOffset, 0, 0) == 0 ? 0xC0000435 : 0;
     }

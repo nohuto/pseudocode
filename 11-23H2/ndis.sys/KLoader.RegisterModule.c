@@ -86,7 +86,7 @@ LABEL_11:
     v14 = DriverService::Open((void **)&v13[5], a2, (struct _UNICODE_STRING *)((char *)a5 + 24));
     if ( v14 )
     {
-      wil::details::lambda_call__lambda_93aa6df5f885dc390f79e7d69480c1e9___::_lambda_call__lambda_93aa6df5f885dc390f79e7d69480c1e9___((__int64)&v15);
+      wil::details::lambda_call__lambda_93aa6df5f885dc390f79e7d69480c1e9___::_lambda_call__lambda_93aa6df5f885dc390f79e7d69480c1e9___(&v15);
       return v14;
     }
     else

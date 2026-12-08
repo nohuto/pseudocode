@@ -18,5 +18,5 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<IInspectab
   return Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
            a1,
            a2,
-           a3);
+           (struct IInspectable *)a3);
 }

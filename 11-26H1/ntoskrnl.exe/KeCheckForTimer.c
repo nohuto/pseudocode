@@ -24,11 +24,11 @@ ULONG __fastcall KeCheckForTimer(ULONG_PTR BugCheckParameter3, __int64 a2)
   volatile signed __int32 *v13; // rbx
   _QWORD *v14; // rax
   _QWORD *v15; // r9
-  unsigned __int64 v16; // r10
+  ULONG_PTR v16; // r10
   ULONG_PTR v17; // r8
   ULONG_PTR v18; // r8
   unsigned __int64 v19; // [rsp+30h] [rbp-48h]
-  unsigned int v20; // [rsp+90h] [rbp+18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v20; // [rsp+90h] [rbp+18h] BYREF
   ULONG v21; // [rsp+98h] [rbp+20h]
 
   result = KeTimerCheckFlags;
@@ -60,7 +60,7 @@ ULONG __fastcall KeCheckForTimer(ULONG_PTR BugCheckParameter3, __int64 a2)
             KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v5);
           }
           v13 = (volatile signed __int32 *)(v19 + 32LL * v9);
-          v20 = 0;
+          v20.Value = 0;
           while ( _interlockedbittestandset64(v13, 0LL) )
           {
             do
@@ -98,8 +98,7 @@ ULONG __fastcall KeCheckForTimer(ULONG_PTR BugCheckParameter3, __int64 a2)
           _InterlockedAnd64((volatile signed __int64 *)v13, 0LL);
           if ( KiIrqlFlags )
           {
-            LOBYTE(v5) = CurrentIrql;
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
           }
           __writecr8(CurrentIrql);
           v11 += 32LL;

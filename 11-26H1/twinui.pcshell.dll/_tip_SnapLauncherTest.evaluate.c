@@ -33,8 +33,11 @@ void __fastcall _tip_SnapLauncherTest::evaluate(_tip_SnapLauncherTest *this, con
   {
     if ( *((_BYTE *)this + 19) )
     {
-      SnapLayoutHelpers::GetSnapRegionAnchorLocations((_DWORD *)this + 9, (_DWORD *)this + 13, *((_DWORD *)this + 17));
-      SnapRegionAnchorLocations = SnapLayoutHelpers::GetSnapRegionAnchorLocations((_DWORD *)this + 5, v5, v6);
+      SnapLayoutHelpers::GetSnapRegionAnchorLocations(
+        (RECT *)((char *)this + 36),
+        (_DWORD *)this + 13,
+        *((_DWORD *)this + 17));
+      SnapRegionAnchorLocations = SnapLayoutHelpers::GetSnapRegionAnchorLocations((RECT *)((char *)this + 20), v5, v6);
       if ( SnapRegionAnchorLocations == v9 )
       {
         v10 = *((_QWORD *)this + 1);

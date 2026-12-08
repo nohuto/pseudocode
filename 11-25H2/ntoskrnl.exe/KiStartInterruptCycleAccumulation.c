@@ -15,23 +15,23 @@
  *     KiEndThreadCycleAccumulation
  */
 
-char __fastcall KiStartInterruptCycleAccumulation(__int64 a1, char a2)
+char __fastcall KiStartInterruptCycleAccumulation(struct _KPRCB *a1, char a2)
 {
-  char v2; // al
+  unsigned __int8 NestingLevel; // al
   char result; // al
 
-  v2 = *(_BYTE *)(a1 + 32);
-  if ( v2 )
+  NestingLevel = a1->NestingLevel;
+  if ( NestingLevel )
   {
-    result = v2 + 1;
-    *(_BYTE *)(a1 + 32) = result;
+    result = NestingLevel + 1;
+    a1->NestingLevel = result;
   }
   else
   {
-    result = KiEndThreadCycleAccumulation((struct _KPRCB *)a1, *(_QWORD *)(a1 + 8), 0LL, 0);
+    result = KiEndThreadCycleAccumulation(a1, (__int64)a1->CurrentThread, 0LL, 0);
     if ( a2 )
     {
-      return SymCryptEntropyAccumulatorAccumulateSample(a1 + 37312);
+      return SymCryptEntropyAccumulatorAccumulateSample((__int64)&a1->SymCryptEntropyAccumulatorState);
     }
   }
   return result;

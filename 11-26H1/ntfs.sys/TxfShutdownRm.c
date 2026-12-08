@@ -550,7 +550,7 @@ LABEL_6:
   *(_DWORD *)(a1 + 4) &= ~0x200u;
   TxfFreeAllTopsVersionsOnShutdown(a2);
   TxfFreeQueuedTopsVersionsAfterCheckpoint(a2, 0LL);
-  NtfsAcquireExclusiveVcb(a1, *(_QWORD *)(a2 + 16), 0);
+  NtfsAcquireExclusiveVcb((GUID *)a1, *(_QWORD *)(a2 + 16), 0);
   v25 = 1;
   v66 = 1;
   if ( *(_QWORD *)(a2 + 80) )

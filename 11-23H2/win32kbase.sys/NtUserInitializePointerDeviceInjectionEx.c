@@ -35,7 +35,7 @@ _BOOL8 __fastcall NtUserInitializePointerDeviceInjectionEx(
   USHORT v14; // r9
   int v15; // ecx
   ULONG64 v16; // rcx
-  BOOL v17; // esi
+  _BOOL8 v17; // rsi
   int v18; // eax
   _QWORD *v19; // rdx
   unsigned int Count; // eax
@@ -78,7 +78,7 @@ LABEL_9:
 LABEL_10:
     v15 = 5;
 LABEL_36:
-    v17 = 0;
+    LODWORD(v17) = 0;
     UserSetLastError(v15);
     goto LABEL_37;
   }
@@ -139,7 +139,7 @@ LABEL_35:
   }
   else
   {
-    v17 = 0;
+    LODWORD(v17) = 0;
   }
 LABEL_37:
   if ( qword_1C028E058 )

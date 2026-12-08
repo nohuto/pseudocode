@@ -544,7 +544,7 @@ LABEL_30:
     *(_QWORD *)(*(_QWORD *)a2 + 4160LL),
     *(_QWORD *)(*(_QWORD *)a2 + 4168LL));
   _interlockedbittestandreset((volatile signed __int32 *)(*(_QWORD *)a2 + 4256LL), 3u);
-  NvmeControllerReclaimExtendedCommand(a1, a2);
+  NvmeControllerReclaimExtendedCommand(a1, (_IRP *)a2);
   v17 = StorEtwLoggingEnabled == 0;
   *(_BYTE *)(v8 + 141) = -84;
   if ( v17 )

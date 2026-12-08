@@ -16,7 +16,7 @@ __int64 __fastcall TdrTimedOperationDelay(
 {
   unsigned __int32 v5; // ebp
   union _LARGE_INTEGER v9; // rbx
-  __int64 QuadPart; // rcx
+  LONGLONG QuadPart; // rcx
   LARGE_INTEGER v11; // rax
   union _LARGE_INTEGER v13; // [rsp+20h] [rbp-28h] BYREF
   LARGE_INTEGER Interval; // [rsp+28h] [rbp-20h] BYREF

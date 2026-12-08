@@ -40,7 +40,7 @@ __int64 __fastcall CPublishedItemsFolderViewCB::RealMessage(
     v6 = EnumCommonTasks(*((struct IUnknown **)this + 6), (void **)(a4 + 8));
     if ( v6 < 0 )
     {
-      SafeRelease<IUpdatableItemSet>((__int64 *)a4);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)a4);
     }
   }
   return (unsigned int)v6;

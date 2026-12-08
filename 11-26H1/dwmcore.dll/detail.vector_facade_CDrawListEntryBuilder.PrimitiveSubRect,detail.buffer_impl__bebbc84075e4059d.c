@@ -24,7 +24,7 @@ __int64 __fastcall detail::vector_facade<CDrawListEntryBuilder::PrimitiveSubRect
   __int64 *v4; // r14
   __m128i v5; // xmm6
   unsigned __int64 v7; // rsi
-  _QWORD *v8; // r12
+  __int64 *v8; // r12
   __int64 v9; // rbx
   __int64 v10; // rdi
   __int64 v11; // r14

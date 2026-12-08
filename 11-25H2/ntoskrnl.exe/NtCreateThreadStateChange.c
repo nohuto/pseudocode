@@ -58,7 +58,7 @@ NTSTATUS NtCreateThreadStateChange(
     {
       inserted = ObCreateObjectEx(
                    PreviousMode,
-                   (_DWORD *)PspThreadStateChangeType,
+                   (POBJECT_TYPE)PspThreadStateChangeType,
                    (__int64)ObjectAttributes,
                    PreviousMode,
                    Tag,

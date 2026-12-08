@@ -25,7 +25,7 @@
  */
 
 __int64 __fastcall KiCpuPartitionCheckAffinitization(
-        __int64 a1,
+        _KPROCESS *a1,
         __int64 a2,
         struct _KAFFINITY_EX *a3,
         unsigned __int8 a4)
@@ -34,16 +34,15 @@ __int64 __fastcall KiCpuPartitionCheckAffinitization(
   int v6; // r13d
   __int64 v7; // r14
   unsigned __int8 CurrentIrql; // si
-  __int64 v10; // rdx
-  unsigned int v11; // edx
-  unsigned int v12; // ecx
-  struct _KAFFINITY_EX **v13; // r12
-  struct _KAFFINITY_EX *v14; // rdi
-  $B38C3B1372D6E954799962D5DD404846 *v15; // rcx
-  __int64 v16; // rbx
-  struct _KAFFINITY_EX *v17; // r14
-  unsigned __int16 v18; // cx
-  __int64 v19; // r8
+  unsigned int v10; // edx
+  unsigned int v11; // ecx
+  struct _KAFFINITY_EX **v12; // r12
+  struct _KAFFINITY_EX *v13; // rdi
+  $B38C3B1372D6E954799962D5DD404846 *v14; // rcx
+  __int64 v15; // rbx
+  struct _KAFFINITY_EX *v16; // r14
+  unsigned __int16 v17; // cx
+  __int64 v18; // r8
   __int64 result; // rax
 
   v4 = (unsigned __int16)KiMaximumGroups;
@@ -66,68 +65,67 @@ LABEL_18:
       ExReleaseRundownProtection_0(&KiCpuPartitionLogPerProcessorBufferRundown);
       goto LABEL_19;
     }
-    v11 = ((unsigned int)KiCpuPartitionLogPerProcessorBuffer >> 13) & 0x3FFFF;
-    _BitScanReverse(&v12, v11);
-    v13 = (struct _KAFFINITY_EX **)(*(_QWORD *)(*((_QWORD *)KeGetCurrentPrcb()->ExSaPageArray + v12 - 2)
-                                              + 8LL * (v11 ^ (1 << v12))
+    v10 = ((unsigned int)KiCpuPartitionLogPerProcessorBuffer >> 13) & 0x3FFFF;
+    _BitScanReverse(&v11, v10);
+    v12 = (struct _KAFFINITY_EX **)(*(_QWORD *)(*((_QWORD *)KeGetCurrentPrcb()->ExSaPageArray + v11 - 2)
+                                              + 8LL * (v10 ^ (1 << v11))
                                               + 8)
                                   + 8 * (((unsigned __int64)KiCpuPartitionLogPerProcessorBuffer >> 4) & 0x1FF));
-    v14 = *v13;
-    v15 = &(*v13)->8;
-    v14->Count = 1;
-    v14->Size = v4;
-    v14->Reserved = 0;
-    memset_0(v15, 0, 8 * v4);
-    if ( *(_QWORD *)(a1 + 432) == a1 + 432 )
+    v13 = *v12;
+    v14 = &(*v12)->8;
+    v13->Count = 1;
+    v13->Size = v4;
+    v13->Reserved = 0;
+    memset_0(v14, 0, 8 * v4);
+    if ( a1->CpuPartitionList.Flink == &a1->CpuPartitionList )
     {
       KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(KiSystemCpuPartition + 8));
-      v16 = KiSystemCpuPartition;
-      RtlpCopyAffinityEx(v14, v14->Size, *(struct _KAFFINITY_EX **)KiSystemCpuPartition);
-      KxReleaseSpinLock((PKSPIN_LOCK)(v16 + 8));
+      v15 = KiSystemCpuPartition;
+      RtlpCopyAffinityEx(v13, v13->Size, *(struct _KAFFINITY_EX **)KiSystemCpuPartition);
+      KxReleaseSpinLock((PKSPIN_LOCK)(v15 + 8));
       goto LABEL_16;
     }
-    v17 = v13[1];
-    memset_0(v17, 0, 8 * v4);
-    KeQueryCpuSetsProcess(a1, (__int64)v17, v4, 1);
-    v18 = 0;
+    v16 = v12[1];
+    memset_0(v16, 0, 8 * v4);
+    KeQueryCpuSetsProcess((__int64)a1, (__int64)v16, v4, 1);
+    v17 = 0;
     if ( !(_WORD)v4 )
     {
 LABEL_15:
       v7 = a2;
 LABEL_16:
-      if ( !(unsigned int)RtlpAndAffinityExNoResult(v14, a3) )
+      if ( !(unsigned int)RtlpAndAffinityExNoResult(v13, a3) )
       {
-        EtwTraceCpuPartitionAffinityViolation(v6, a1, v7, &a3->Count, (__int64)v13);
+        EtwTraceCpuPartitionAffinityViolation(v6, (__int64)a1, v7, &a3->Count, (__int64)v12);
       }
       goto LABEL_18;
     }
     while ( 1 )
     {
-      v19 = *((_QWORD *)&v17->Count + v18);
-      if ( v14->Count > v18 )
+      v18 = *((_QWORD *)&v16->Count + v17);
+      if ( v13->Count > v17 )
       {
         goto LABEL_13;
       }
-      if ( v14->Size > v18 )
+      if ( v13->Size > v17 )
       {
         break;
       }
 LABEL_14:
-      if ( ++v18 >= (unsigned __int16)v4 )
+      if ( ++v17 >= (unsigned __int16)v4 )
       {
         goto LABEL_15;
       }
     }
-    v14->Count = v18 + 1;
+    v13->Count = v17 + 1;
 LABEL_13:
-    v14->Bitmap[v18] |= v19;
+    v13->Bitmap[v17] |= v18;
     goto LABEL_14;
   }
 LABEL_19:
   if ( KiIrqlFlags )
   {
-    LOBYTE(v10) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

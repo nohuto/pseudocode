@@ -20,7 +20,7 @@ __int64 __fastcall CControlPanelTasks::_GetAppletEnum(
         _DWORD *a6,
         HDSA **a7)
 {
-  __int64 v10; // rax
+  _WORD *v10; // rax
   __int64 v11; // rdi
   unsigned int v13; // ebx
   __int64 v14; // rdx
@@ -31,16 +31,16 @@ __int64 __fastcall CControlPanelTasks::_GetAppletEnum(
   __int64 v19; // rax
   __int128 v21; // [rsp+30h] [rbp-68h] BYREF
 
-  v10 = (__int64)a2;
+  v10 = a2;
   v11 = a3;
   *a7 = 0LL;
   v13 = 1;
   if ( a2 && *a2 == 58 && a2[1] == 58 )
   {
-    v10 = (__int64)(a2 + 2);
+    v10 = a2 + 2;
   }
   v21 = 0LL;
-  if ( (unsigned int)GUIDFromStringW(v10, (__int64)&v21) )
+  if ( (unsigned int)GUIDFromStringW((__int64)v10, (__int64)&v21) )
   {
     v17 = CDSA_Base<CONTROLPANELTASK>::Search((HDSA *)(a1 + 104), v14, v15, v16, &v21);
     if ( v17 != -1 )

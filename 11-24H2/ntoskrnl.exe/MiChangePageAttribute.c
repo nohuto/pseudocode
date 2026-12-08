@@ -96,7 +96,7 @@ void __fastcall MiChangePageAttribute(unsigned __int64 a1, int a2)
     v9 = 0;
     if ( v8 && (*(_QWORD *)(v3 + 16) & 0x3E0LL) == 0 )
     {
-      MiSetOriginalPtePfnFromFreeList((__int64 *)(v3 + 16));
+      MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v3 + 16));
     }
   }
   else

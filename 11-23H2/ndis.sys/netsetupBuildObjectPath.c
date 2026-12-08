@@ -16,7 +16,7 @@
  *     netsetupGetPathForObjectType
  */
 
-int __fastcall netsetupBuildObjectPath(int a1, __int64 a2, int a3, int a4, wchar_t *Dst)
+int __fastcall netsetupBuildObjectPath(int a1, struct _GUID *a2, int a3, int a4, wchar_t *Dst)
 {
   int v6; // r9d
   const wchar_t *v7; // rbp
@@ -85,37 +85,37 @@ LABEL_5:
       return (int)PathForObjectType;
     }
     v21 = v7;
-    v20 = *(unsigned __int8 *)(a2 + 15);
-    v19 = *(unsigned __int8 *)(a2 + 14);
-    v18 = *(unsigned __int8 *)(a2 + 13);
+    v20 = a2->Data4[7];
+    v19 = a2->Data4[6];
+    v18 = a2->Data4[5];
     v10 = L"\\Registry\\Machine\\DEVICES\\Networking\\%ws\\{%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x}%ws";
-    v17 = *(unsigned __int8 *)(a2 + 12);
-    v16 = *(unsigned __int8 *)(a2 + 11);
-    v15 = *(unsigned __int8 *)(a2 + 10);
-    v14 = *(unsigned __int8 *)(a2 + 9);
+    v17 = a2->Data4[4];
+    v16 = a2->Data4[3];
+    v15 = a2->Data4[2];
+    v14 = a2->Data4[1];
   }
   else
   {
     v21 = v7;
-    v20 = *(unsigned __int8 *)(a2 + 15);
-    v19 = *(unsigned __int8 *)(a2 + 14);
-    v18 = *(unsigned __int8 *)(a2 + 13);
-    v17 = *(unsigned __int8 *)(a2 + 12);
+    v20 = a2->Data4[7];
+    v19 = a2->Data4[6];
+    v18 = a2->Data4[5];
+    v17 = a2->Data4[4];
     v10 = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\NetworkSetup2\\%ws\\{%08x-%04x-%04x-%02x%02x-%02x%02x"
            "%02x%02x%02x%02x}%ws";
-    v16 = *(unsigned __int8 *)(a2 + 11);
-    v15 = *(unsigned __int8 *)(a2 + 10);
-    v14 = *(unsigned __int8 *)(a2 + 9);
+    v16 = a2->Data4[3];
+    v15 = a2->Data4[2];
+    v14 = a2->Data4[1];
   }
   LODWORD(PathForObjectType) = swprintf_s(
                                  Dst,
                                  0x100uLL,
                                  v10,
                                  PathForObjectType,
-                                 *(_DWORD *)a2,
-                                 *(unsigned __int16 *)(a2 + 4),
-                                 *(unsigned __int16 *)(a2 + 6),
-                                 *(unsigned __int8 *)(a2 + 8),
+                                 a2->Data1,
+                                 a2->Data2,
+                                 a2->Data3,
+                                 a2->Data4[0],
                                  v14,
                                  v15,
                                  v16,

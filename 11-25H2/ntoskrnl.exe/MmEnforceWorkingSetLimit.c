@@ -17,18 +17,18 @@
 
 __int64 __fastcall MmEnforceWorkingSetLimit(_KPROCESS *a1, char a2)
 {
-  __int64 p_Blink; // rsi
+  _MMSUPPORT_FULL *p_Blink; // rsi
   char v3; // di
   int v4; // ebp
   char v5; // bl
   unsigned __int8 v6; // r14
-  int v7; // ecx
-  BOOL v8; // edx
+  unsigned int EntireFlags; // ecx
+  _BOOL8 v8; // rdx
   unsigned int v9; // edi
-  __int16 v11; // [rsp+20h] [rbp-58h]
+  unsigned __int16 v11; // [rsp+20h] [rbp-58h]
   _OWORD v12[3]; // [rsp+28h] [rbp-50h] BYREF
 
-  p_Blink = (__int64)&a1[2].ReadyListHead.Blink;
+  p_Blink = (_MMSUPPORT_FULL *)&a1[2].ReadyListHead.Blink;
   v3 = 0;
   v4 = 0;
   if ( (a2 & 4) != 0 )
@@ -54,29 +54,31 @@ __int64 __fastcall MmEnforceWorkingSetLimit(_KPROCESS *a1, char a2)
   }
   v6 = MiLockWorkingSetExclusive(p_Blink);
   ExAcquireSpinLockExclusiveAtDpcLevel(&SpinLock);
-  v7 = *(_DWORD *)(p_Blink + 184);
-  v11 = v7;
+  EntireFlags = p_Blink->Instance.Flags.EntireFlags;
+  v11 = EntireFlags;
   if ( (v5 & 8) != 0 )
   {
-    LOBYTE(v7) = v7 & 0x7F;
-    LOBYTE(v11) = v7;
+    LOBYTE(EntireFlags) = EntireFlags & 0x7F;
+    LOBYTE(v11) = EntireFlags;
   }
   v8 = (v5 & 8) != 0;
   if ( (v5 & 2) != 0 )
   {
-    LOBYTE(v7) = v7 & 0xBF;
-    v8 = 1;
-    LOBYTE(v11) = v7;
+    LOBYTE(EntireFlags) = EntireFlags & 0xBF;
+    LODWORD(v8) = 1;
+    LOBYTE(v11) = EntireFlags;
   }
-  if ( (v7 & 0x80) != 0 )
+  if ( (EntireFlags & 0x80) != 0 )
   {
     v3 |= 0x80u;
   }
-  if ( (v7 & 0x40) != 0 )
+  if ( (EntireFlags & 0x40) != 0 )
   {
     v3 |= 0x40u;
   }
-  if ( v3 < 0 && (v3 & 0x40) != 0 && (unsigned __int64)(*(_QWORD *)(p_Blink + 112) + 6LL) >= *(_QWORD *)(p_Blink + 120) )
+  if ( v3 < 0
+    && (v3 & 0x40) != 0
+    && p_Blink->Instance.MinimumWorkingSetSize + 6 >= p_Blink->Instance.MaximumWorkingSetSize )
   {
     v9 = -1073741748;
     goto LABEL_21;
@@ -84,9 +86,9 @@ __int64 __fastcall MmEnforceWorkingSetLimit(_KPROCESS *a1, char a2)
   v9 = 0;
   if ( (v5 & 4) != 0 )
   {
-    LOBYTE(v7) = v7 | 0x80;
-    v8 = 1;
-    LOBYTE(v11) = v7;
+    LOBYTE(EntireFlags) = EntireFlags | 0x80;
+    LODWORD(v8) = 1;
+    LOBYTE(v11) = EntireFlags;
   }
   if ( (v5 & 1) == 0 )
   {
@@ -97,9 +99,9 @@ LABEL_21:
     }
     goto LABEL_22;
   }
-  LOBYTE(v11) = v7 | 0x40;
+  LOBYTE(v11) = EntireFlags | 0x40;
 LABEL_22:
-  *(_WORD *)(p_Blink + 184) = v11;
+  p_Blink->Instance.Flags.u1 = v11;
 LABEL_23:
   ExReleaseSpinLockExclusiveFromDpcLevel(&SpinLock);
   MiUnlockWorkingSetExclusive(p_Blink, v6);

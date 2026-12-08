@@ -83,7 +83,7 @@ LABEL_6:
   }
 LABEL_7:
   a8->dmDisplayOrientation = v12;
-  ConvertDMMScalingToGdiScaling(a7, &a8->dmDisplayFixedOutput);
+  ConvertDMMScalingToGdiScaling(a7, (struct _D3DDDI_RATIONAL *)&a8->dmDisplayFixedOutput);
   a8->dmDisplayFrequency = a4;
   if ( a5 == D3DDDI_VSSLO_PROGRESSIVE )
   {

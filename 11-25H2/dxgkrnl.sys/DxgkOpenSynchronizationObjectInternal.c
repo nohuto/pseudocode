@@ -39,7 +39,7 @@ __int64 __fastcall DxgkOpenSynchronizationObjectInternal(
   __int64 v17; // rdi
   __int64 v18; // rcx
   __int64 v19; // r8
-  struct _D3DKMT_OPENSYNCHRONIZATIONOBJECT *v21; // rdx
+  const volatile void *v21; // rdx
   volatile void *p_hSyncObject; // rcx
   __int64 v23; // rcx
   __int64 v24; // r8
@@ -79,7 +79,7 @@ __int64 __fastcall DxgkOpenSynchronizationObjectInternal(
       v21 = a1;
       if ( (unsigned __int64)a1 >= MmUserProbeAddress )
       {
-        v21 = (struct _D3DKMT_OPENSYNCHRONIZATIONOBJECT *)MmUserProbeAddress;
+        v21 = (const volatile void *)MmUserProbeAddress;
       }
       RtlCopyVolatileMemory(&Destination, v21, 4uLL);
     }

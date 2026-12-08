@@ -30,7 +30,7 @@ __int64 __fastcall CPenWorkspaceExperienceManager::LaunchHome(CPenWorkspaceExper
   int v12; // [rsp+40h] [rbp-158h] BYREF
   __int16 v13; // [rsp+44h] [rbp-154h]
   __int64 v14; // [rsp+48h] [rbp-150h]
-  __int64 v15; // [rsp+50h] [rbp-148h] BYREF
+  struct tagRECT v15; // [rsp+50h] [rbp-148h] BYREF
   _BYTE v16[16]; // [rsp+60h] [rbp-138h] BYREF
   _BYTE v17[8]; // [rsp+70h] [rbp-128h] BYREF
   _BYTE v18[128]; // [rsp+78h] [rbp-120h] BYREF

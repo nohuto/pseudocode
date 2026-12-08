@@ -22,7 +22,7 @@ __int64 __fastcall WindowSizeConverter::EnsureEntry(WindowSizeConverter *this, s
 
   v8 = a2;
   v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-         v6,
+         (struct tagRECT *)v6,
          (__int64)&v8,
          (__int64)this);
   v3 = wil::ResultFromException__lambda_c8a2fb21ce249544899dca467e4f9e40___(v2);

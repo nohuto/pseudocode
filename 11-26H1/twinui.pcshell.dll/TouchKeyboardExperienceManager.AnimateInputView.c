@@ -45,7 +45,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::AnimateInputView(
   tagRECT *p_Rect; // rcx
   int v19; // ebx
   __int64 v20; // rdx
-  char v21; // al
+  __int64 v21; // rax
   unsigned int v22; // eax
   __int64 v23; // rcx
   __int64 (__fastcall *v24)(__int64, __int64); // rax
@@ -171,9 +171,9 @@ LABEL_21:
   }
   if ( !a4 )
   {
-    v21 = *((_BYTE *)this + 929);
+    v21 = *((unsigned __int8 *)this + 929);
     *((_BYTE *)this + 929) = 0;
-    if ( v21 )
+    if ( (_BYTE)v21 )
     {
       v32[0] = 1;
       v33[0] = 0;
@@ -199,7 +199,7 @@ LABEL_21:
     *((_BYTE *)this + 928) = 1;
     FirstViewType = KBViewInfo::GetFirstViewType(a2);
     started = KeyboardHosting::_anonymous_namespace_::StartAnimationTelemetryForInputViewKeyMoment(v34, FirstViewType);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 103, started);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 103, (struct IUnknown *)started);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v34);
   }
   else

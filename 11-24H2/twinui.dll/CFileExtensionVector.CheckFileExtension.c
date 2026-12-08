@@ -71,7 +71,12 @@ LABEL_12:
   v19 = 0LL;
   v18 = 0;
   v13 = -2147024809;
-  if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, v11, v10, (const unsigned __int16 **)&v19, &v18)
+  if ( Windows::Internal::ResourceString::FindAndSize(
+         (HINSTANCE)&_ImageBase,
+         v11,
+         v10,
+         (const unsigned __int16 **)&v19,
+         &v18)
     && (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
               &v20,
               (__int64)v19,

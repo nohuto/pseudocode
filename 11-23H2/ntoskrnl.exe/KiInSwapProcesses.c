@@ -28,7 +28,7 @@
 
 void __fastcall KiInSwapProcesses(_QWORD *a1, _QWORD *a2, __int64 a3, __int64 a4)
 {
-  __int64 v5; // rdi
+  _QWORD *v5; // rdi
   int v6; // eax
   unsigned __int8 v7; // bl
   _QWORD *v8; // rax
@@ -62,18 +62,23 @@ void __fastcall KiInSwapProcesses(_QWORD *a1, _QWORD *a2, __int64 a3, __int64 a4
 
   do
   {
-    v5 = (__int64)(a1 - 45);
+    v5 = a1 - 45;
     a1 = (_QWORD *)*a1;
-    _InterlockedXor((volatile signed __int32 *)(v5 + 840), 6u);
+    _InterlockedXor((volatile signed __int32 *)v5 + 210, 6u);
     OutswappedPageResident = 0LL;
-    v6 = *(_DWORD *)(v5 + 1124);
+    v6 = *((_DWORD *)v5 + 281);
     v33 = 0;
     memset(&LockHandle, 0, sizeof(LockHandle));
     if ( (v6 & 0x80u) == 0 )
     {
       goto LABEL_2;
     }
-    OutswappedPageResident = MiMakeOutswappedPageResident(v5, (__int64)a2, a3, a4, *(unsigned __int16 *)(v5 + 836));
+    OutswappedPageResident = MiMakeOutswappedPageResident(
+                               (__int64)v5,
+                               (__int64)a2,
+                               a3,
+                               a4,
+                               *((unsigned __int16 *)v5 + 418));
     v12 = OutswappedPageResident;
     v13 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&OutswappedPageResident) >> 12) & 0xFFFFFFFFFFLL;
     v35 = MiMapPageInHyperSpaceWorker(v13, &v33, 0x80000000);
@@ -110,7 +115,7 @@ LABEL_25:
     v18 = (unsigned __int8)MiLockPageInline(v17);
     *(_QWORD *)(v17 + 24) ^= ((*(_QWORD *)(v17 + 24) + 1LL) ^ *(_QWORD *)(v17 + 24)) & 0x3FFFFFFFFFFFFFFFLL;
     MiSetPfnPteFrame(v17, v13);
-    MiSetPageTablePfnBuddy(v19, v5, 1);
+    MiSetPageTablePfnBuddy(v19, (__int64)v5, 1);
     *(_QWORD *)(v17 + 8) = 0xFFFFF6FB7DBEDF68uLL;
     if ( (*(_BYTE *)v17 & 1) == 0 )
     {
@@ -137,18 +142,18 @@ LABEL_25:
       }
     }
     __writecr8(v18);
-    *(_QWORD *)(v5 + 1808) = 1LL;
-    *(_QWORD *)(v5 + 1816) = 1LL;
-    *(_QWORD *)(v5 + 40) = KeMakeKernelDirectoryTableBase(v13 << 12);
+    v5[226] = 1LL;
+    v5[227] = 1LL;
+    v5[5] = KeMakeKernelDirectoryTableBase(v13 << 12);
     KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
-    if ( (*(_DWORD *)(v5 + 1124) & 0x800000) != 0 )
+    if ( (*((_DWORD *)v5 + 281) & 0x800000) != 0 )
     {
-      _InterlockedAnd((volatile signed __int32 *)(v5 + 1124), 0xFF7FFFFF);
-      MiUpdateSystemPdes(v5);
+      _InterlockedAnd((volatile signed __int32 *)v5 + 281, 0xFF7FFFFF);
+      MiUpdateSystemPdes((__int64)v5);
     }
-    MiReturnWsToExpansionList(v5 + 1664, 0);
-    _InterlockedAnd((volatile signed __int32 *)(v5 + 1124), 0xFFFFFF7F);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    MiReturnWsToExpansionList((__int64)(v5 + 208), 0);
+    _InterlockedAnd((volatile signed __int32 *)v5 + 281, 0xFFFFFF7F);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -169,11 +174,11 @@ LABEL_25:
     __writecr8(OldIrql);
     if ( (WORD2(PerfGlobalGroupMask[0]) & 0x800) != 0 )
     {
-      EtwTraceInswapProcess(v5);
+      EtwTraceInswapProcess((__int64)v5);
     }
 LABEL_2:
-    _InterlockedAnd((volatile signed __int32 *)(v5 + 1124), 0xFFFFFFBF);
-    if ( (*(_BYTE *)(v5 + 1851) & 0x60) == 0x40 )
+    _InterlockedAnd((volatile signed __int32 *)v5 + 281, 0xFFFFFFBF);
+    if ( (*((_BYTE *)v5 + 1851) & 0x60) == 0x40 )
     {
       MiReAcquireOutSwappedProcessCommit((char *)v5);
     }
@@ -193,25 +198,25 @@ LABEL_2:
       v10[5] |= v11;
     }
     KiAcquireKobjectLockSafe((volatile signed __int32 *)v5);
-    v8 = (_QWORD *)(v5 + 344);
-    v9 = *(_QWORD **)(v5 + 344);
-    if ( v9 == (_QWORD *)(v5 + 344) )
+    v8 = v5 + 43;
+    v9 = (_QWORD *)v5[43];
+    if ( v9 == v5 + 43 )
     {
       v9 = 0LL;
     }
     else
     {
-      a2 = *(_QWORD **)(v5 + 352);
+      a2 = (_QWORD *)v5[44];
       if ( (_QWORD *)v9[1] != v8 || (_QWORD *)*a2 != v8 )
       {
         __fastfail(3u);
       }
       *a2 = v9;
       v9[1] = a2;
-      *(_QWORD *)(v5 + 352) = v5 + 344;
+      v5[44] = v5 + 43;
       *v8 = v8;
     }
-    _InterlockedXor((volatile signed __int32 *)(v5 + 840), 4u);
+    _InterlockedXor((volatile signed __int32 *)v5 + 210, 4u);
     _InterlockedAnd((volatile signed __int32 *)v5, 0xFFFFFF7F);
     if ( v9 )
     {

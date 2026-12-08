@@ -118,23 +118,23 @@
 
 __int64 __fastcall NtfsDecodeFileObject(
         __int64 a1,
-        __int64 a2,
+        PFILE_OBJECT a2,
         __int64 a3,
         _QWORD *a4,
         __int64 a5,
         __int64 a6,
         char a7)
 {
-  __int64 v7; // rax
+  _QWORD *FsContext; // rax
   __int64 result; // rax
   int v10; // ecx
 
-  v7 = *(_QWORD *)(a2 + 24);
-  *(_QWORD *)a5 = v7;
-  if ( v7 )
+  FsContext = a2->FsContext;
+  *(_QWORD *)a5 = FsContext;
+  if ( FsContext )
   {
-    *(_QWORD *)a3 = *(_QWORD *)(v7 + 184);
-    *(_QWORD *)a6 = *(_QWORD *)(a2 + 32);
+    *(_QWORD *)a3 = FsContext[23];
+    *(_QWORD *)a6 = a2->FsContext2;
     *a4 = *(_QWORD *)(*(_QWORD *)a5 + 176LL);
     if ( a7 )
     {

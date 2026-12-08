@@ -15,5 +15,5 @@ __int64 __fastcall `wil::details::WaitForCompletion<Windows::Foundation::IAsyncO
     (wil::details **)(a1 + 56),
     a2);
   *(_DWORD *)(a1 + 44) = -1073741823;
-  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)(a1 + 32));
+  return Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)(a1 + 32));
 }

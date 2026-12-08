@@ -24,13 +24,19 @@
  *     Feature_Usb4PerAdapterPowerQueue__private_IsEnabledDeviceUsageNoInline
  */
 
-__int64 __fastcall DxgkPowerOnOffMonitor(__int64 a1, unsigned int a2, unsigned int *a3, int *a4, char a5, GUID *a6)
+__int64 __fastcall DxgkPowerOnOffMonitor(
+        struct _DEVICE_OBJECT *a1,
+        unsigned int a2,
+        unsigned int *a3,
+        PNAMED_PIPE_CREATE_PARAMETERS a4,
+        char a5,
+        GUID *a6)
 {
-  __int64 v6; // rdi
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v7; // r13
-  int *v8; // r12
+  char *DeviceExtension; // rdi
+  GUID *v7; // r13
+  PNAMED_PIPE_CREATE_PARAMETERS v8; // r12
   bool v9; // zf
-  __int64 v11; // rbx
+  struct _DEVICE_OBJECT *v11; // rbx
   __int64 v12; // rsi
   unsigned int v13; // r15d
   __int64 v14; // r8
@@ -38,13 +44,13 @@ __int64 __fastcall DxgkPowerOnOffMonitor(__int64 a1, unsigned int a2, unsigned i
   PVOID v17; // rbx
   int v18; // ecx
   __int64 v19; // rax
-  _QWORD *v20; // r8
-  _QWORD *v21; // r14
+  char *v20; // r8
+  char *v21; // r14
   unsigned int v22; // r13d
-  _QWORD *v23; // r15
+  char *v23; // r15
   __int64 v24; // rcx
   _DEVICE_OBJECT *v25; // rcx
-  __int64 DeviceExtension; // rbx
+  __int64 v26; // rbx
   _DEVICE_OBJECT *AttachedDeviceReference; // r12
   PIRP v28; // rax
   __int64 v29; // rbx
@@ -56,7 +62,7 @@ __int64 __fastcall DxgkPowerOnOffMonitor(__int64 a1, unsigned int a2, unsigned i
   ULONG v35; // r15d
   NTSTATUS v36; // eax
   int v37; // eax
-  enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *v38; // rbx
+  char *v38; // rbx
   enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *v39; // r14
   _QWORD *v40; // rcx
   __int64 v41; // rax
@@ -69,7 +75,7 @@ __int64 __fastcall DxgkPowerOnOffMonitor(__int64 a1, unsigned int a2, unsigned i
   unsigned int v49; // [rsp+50h] [rbp-99h]
   _QWORD *P; // [rsp+68h] [rbp-81h]
   LARGE_INTEGER v54; // [rsp+78h] [rbp-71h]
-  int InputBuffer; // [rsp+80h] [rbp-69h] BYREF
+  ULONG InputBuffer; // [rsp+80h] [rbp-69h] BYREF
   PVOID Object; // [rsp+88h] [rbp-61h] BYREF
   unsigned int *v57; // [rsp+90h] [rbp-59h]
   PKWAIT_BLOCK WaitBlockArray; // [rsp+98h] [rbp-51h]
@@ -78,11 +84,11 @@ __int64 __fastcall DxgkPowerOnOffMonitor(__int64 a1, unsigned int a2, unsigned i
   _IO_STATUS_BLOCK IoStatusBlock; // [rsp+C0h] [rbp-29h] BYREF
   __int128 v62; // [rsp+D0h] [rbp-19h] BYREF
 
-  v6 = *(_QWORD *)(a1 + 64);
-  v7 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)a6;
+  DeviceExtension = (char *)a1->DeviceExtension;
+  v7 = a6;
   v62 = 0LL;
   v8 = a4;
-  v9 = *(_DWORD *)(v6 + 3620) == -1;
+  v9 = *((_DWORD *)DeviceExtension + 905) == -1;
   v57 = a3;
   v11 = a1;
   LODWORD(v12) = 0;
@@ -94,7 +100,7 @@ __int64 __fastcall DxgkPowerOnOffMonitor(__int64 a1, unsigned int a2, unsigned i
   {
     KeWaitForSingleObject(&::Event, Executive, 0, 0, 0LL);
   }
-  if ( *v8 <= 1 )
+  if ( (int)v8->NamedPipeType <= 1 )
   {
     if ( !(unsigned int)Feature_Usb4PerAdapterPowerQueue__private_IsEnabledDeviceUsageNoInline() )
     {
@@ -110,27 +116,34 @@ __int64 __fastcall DxgkPowerOnOffMonitor(__int64 a1, unsigned int a2, unsigned i
     {
       if ( !(unsigned int)Feature_DisableRecalcOverMonitorSleep__private_IsEnabledDeviceUsageNoInline() )
       {
-        DxgkReportMonitorPowerRapidHpdTriggerEvent(*(_QWORD *)(v6 + 4032), 1u);
+        DxgkReportMonitorPowerRapidHpdTriggerEvent(*((_QWORD *)DeviceExtension + 504), 1u);
       }
-      MonitorEnableDisableMonitor(*(_QWORD *)(v6 + 4032), a2, v57, 0, (__int64)Timeout, (unsigned int *)1, a6);
+      MonitorEnableDisableMonitor(
+        *((_QWORD *)DeviceExtension + 504),
+        a2,
+        v57,
+        0,
+        (__int64)Timeout,
+        (unsigned int *)1,
+        a6);
       DpiReleaseCoreSyncAccessSafe(v11, 1, v14);
     }
     DisplayLogSetMonitorPowerStage((__int64)a6, 2147483649LL, (unsigned int)v12, (__int64)&v62);
   }
   KeEnterCriticalRegion();
-  if ( *(_BYTE *)(v6 + 484) )
+  if ( DeviceExtension[484] )
   {
-    DpiCheckForOutstandingD3Requests(v6);
+    DpiCheckForOutstandingD3Requests((__int64)DeviceExtension);
   }
-  ExAcquireResourceSharedLite(*(PERESOURCE *)(v6 + 168), 1u);
-  v16 = *(_DWORD *)(v6 + 236);
-  if ( v16 != 2 && (*(_DWORD *)(v6 + 240) != 2 || ((v16 - 3) & 0xFFFFFFFC) != 0 || v16 == 4) )
+  ExAcquireResourceSharedLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
+  v16 = *((_DWORD *)DeviceExtension + 59);
+  if ( v16 != 2 && (*((_DWORD *)DeviceExtension + 60) != 2 || ((v16 - 3) & 0xFFFFFFFC) != 0 || v16 == 4) )
   {
-    if ( *(_BYTE *)(v6 + 484) )
+    if ( DeviceExtension[484] )
     {
-      DpiEnableD3Requests(*(_QWORD *)(v6 + 24));
+      DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
     }
-    ExReleaseResourceLite(*(PERESOURCE *)(v6 + 168));
+    ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
     KeLeaveCriticalRegion();
     goto LABEL_92;
   }
@@ -138,33 +151,33 @@ __int64 __fastcall DxgkPowerOnOffMonitor(__int64 a1, unsigned int a2, unsigned i
   {
     goto LABEL_35;
   }
-  MonitorGetUsb4PowerFlushEvent((DxgkCompositionObject **)&Object, *(_QWORD *)(v6 + 4032));
+  MonitorGetUsb4PowerFlushEvent((DxgkCompositionObject **)&Object, *((_QWORD *)DeviceExtension + 504));
   v17 = Object;
   if ( !Object )
   {
     goto LABEL_34;
   }
-  if ( *(_BYTE *)(v6 + 484) )
+  if ( DeviceExtension[484] )
   {
-    DpiEnableD3Requests(*(_QWORD *)(v6 + 24));
+    DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
   }
-  ExReleaseResourceLite(*(PERESOURCE *)(v6 + 168));
+  ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
   KeLeaveCriticalRegion();
   KeWaitForSingleObject(v17, Executive, 0, 0, 0LL);
   KeEnterCriticalRegion();
-  if ( *(_BYTE *)(v6 + 484) )
+  if ( DeviceExtension[484] )
   {
-    DpiCheckForOutstandingD3Requests(v6);
+    DpiCheckForOutstandingD3Requests((__int64)DeviceExtension);
   }
-  ExAcquireResourceSharedLite(*(PERESOURCE *)(v6 + 168), 1u);
-  v18 = *(_DWORD *)(v6 + 236);
-  if ( v18 == 2 || *(_DWORD *)(v6 + 240) == 2 && ((v18 - 3) & 0xFFFFFFFC) == 0 && v18 != 4 )
+  ExAcquireResourceSharedLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
+  v18 = *((_DWORD *)DeviceExtension + 59);
+  if ( v18 == 2 || *((_DWORD *)DeviceExtension + 60) == 2 && ((v18 - 3) & 0xFFFFFFFC) == 0 && v18 != 4 )
   {
 LABEL_34:
     wil::details::unique_storage<wil::details::resource_policy<_DEVICE_OBJECT *,void (void *),&void widxg::details::DereferenceObject(void *),wistd::integral_constant<unsigned __int64,0>,_DEVICE_OBJECT *,_DEVICE_OBJECT *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_DEVICE_OBJECT *,void (void *),&void widxg::details::DereferenceObject(void *),wistd::integral_constant<unsigned __int64,0>,_DEVICE_OBJECT *,_DEVICE_OBJECT *,0,std::nullptr_t>>((DxgkCompositionObject **)&Object);
     v11 = a1;
 LABEL_35:
-    if ( *(_BYTE *)(v6 + 3649) && *v8 == 1 )
+    if ( DeviceExtension[3649] && v8->NamedPipeType == 1 )
     {
       DisplayLogSetMonitorPowerStage((__int64)a6, 2LL, 0LL, (__int64)&v62);
       DpiFdoInvalidateChildRelations(v11, 6u, (__int128 *)a6);
@@ -172,10 +185,10 @@ LABEL_35:
     }
     DisplayLogSetMonitorPowerStage((__int64)a6, 4LL, 0LL, (__int64)&v62);
     KeEnterCriticalRegion();
-    ExAcquireResourceSharedLite((PERESOURCE)(v6 + 3440), 1u);
+    ExAcquireResourceSharedLite((PERESOURCE)(DeviceExtension + 3440), 1u);
     if ( a5 )
     {
-      v19 = *(unsigned int *)(v6 + 3800);
+      v19 = *((unsigned int *)DeviceExtension + 950);
       if ( (_DWORD)v19 )
       {
         P = ExAllocatePool2(POOL_FLAG_NON_PAGED, 56 * v19, 'trpD');
@@ -184,18 +197,18 @@ LABEL_35:
           WdLogSingleEntry1(6LL, 0LL);
           WdLogGlobalForLineNumber = 12126;
         }
-        WaitBlockArray = (PKWAIT_BLOCK)&P[*(unsigned int *)(v6 + 3800)];
+        WaitBlockArray = (PKWAIT_BLOCK)&P[*((unsigned int *)DeviceExtension + 950)];
       }
     }
-    v20 = (_QWORD *)(v6 + 3600);
-    v21 = *(_QWORD **)(v6 + 3600);
-    if ( v21 != (_QWORD *)(v6 + 3600) )
+    v20 = DeviceExtension + 3600;
+    v21 = (char *)*((_QWORD *)DeviceExtension + 450);
+    if ( v21 != DeviceExtension + 3600 )
     {
       v22 = 0;
       do
       {
-        v23 = v21 - 4;
-        v21 = (_QWORD *)*v21;
+        v23 = v21 - 32;
+        v21 = *(char **)v21;
         if ( *(_DWORD *)v23 == 1 )
         {
           if ( *v57 == -1 )
@@ -217,17 +230,17 @@ LABEL_35:
             if ( (unsigned int)v24 < a2 )
             {
 LABEL_51:
-              v25 = (_DEVICE_OBJECT *)v23[6];
+              v25 = (_DEVICE_OBJECT *)*((_QWORD *)v23 + 6);
               if ( v25 )
               {
-                DeviceExtension = (__int64)v25->DeviceExtension;
+                v26 = (__int64)v25->DeviceExtension;
                 AttachedDeviceReference = IoGetAttachedDeviceReference(v25);
                 if ( AttachedDeviceReference )
                 {
                   memset(&Event, 0, sizeof(Event));
                   IoStatusBlock = 0LL;
                   KeInitializeEvent(&Event, NotificationEvent, 0);
-                  InputBuffer = *a4;
+                  InputBuffer = a4->NamedPipeType;
                   v28 = IoBuildDeviceIoControlRequest(
                           0x23242Fu,
                           AttachedDeviceReference,
@@ -250,29 +263,29 @@ LABEL_51:
                     if ( (int)v12 < 0 )
                     {
                       KeEnterCriticalRegion();
-                      if ( *(_BYTE *)(DeviceExtension + 484) )
+                      if ( *(_BYTE *)(v26 + 484) )
                       {
-                        DpiCheckForOutstandingD3Requests(DeviceExtension);
+                        DpiCheckForOutstandingD3Requests(v26);
                       }
-                      ExAcquireResourceExclusiveLite(*(PERESOURCE *)(DeviceExtension + 168), 1u);
-                      LODWORD(v12) = DpiPdoSetDevicePower(v23[6], *a4, 0);
-                      if ( *(_BYTE *)(DeviceExtension + 484) )
+                      ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v26 + 168), 1u);
+                      LODWORD(v12) = DpiPdoSetDevicePower(*((PDEVICE_OBJECT *)v23 + 6), a4->NamedPipeType, 0);
+                      if ( *(_BYTE *)(v26 + 484) )
                       {
-                        DpiEnableD3Requests(*(_QWORD *)(DeviceExtension + 24));
+                        DpiEnableD3Requests(*(_QWORD *)(v26 + 24));
                       }
-                      ExReleaseResourceLite(*(PERESOURCE *)(DeviceExtension + 168));
+                      ExReleaseResourceLite(*(PERESOURCE *)(v26 + 168));
                       KeLeaveCriticalRegion();
                     }
                     else if ( P )
                     {
-                      ObfReferenceObject(*(PVOID *)(DeviceExtension + 24));
-                      if ( *a4 == 1 )
+                      ObfReferenceObject(*(PVOID *)(v26 + 24));
+                      if ( a4->NamedPipeType == 1 )
                       {
-                        v29 = DeviceExtension + 1008;
+                        v29 = v26 + 1008;
                       }
                       else
                       {
-                        v29 = DeviceExtension + 984;
+                        v29 = v26 + 984;
                       }
                       v30 = v22++;
                       P[v30] = v29;
@@ -293,9 +306,9 @@ LABEL_51:
                   WdLogGlobalForLineNumber = 12298;
                 }
                 v8 = a4;
-                v20 = (_QWORD *)(v6 + 3600);
+                v20 = DeviceExtension + 3600;
               }
-              *((_DWORD *)v23 + 17) = *v8;
+              *((_DWORD *)v23 + 17) = v8->NamedPipeType;
             }
           }
         }
@@ -303,15 +316,15 @@ LABEL_51:
       while ( v21 != v20 );
       v49 = v22;
       v13 = v22;
-      v7 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)a6;
+      v7 = a6;
     }
-    ExReleaseResourceLite((PERESOURCE)(v6 + 3440));
+    ExReleaseResourceLite((PERESOURCE)(DeviceExtension + 3440));
     KeLeaveCriticalRegion();
-    if ( *(_BYTE *)(v6 + 484) )
+    if ( DeviceExtension[484] )
     {
-      DpiEnableD3Requests(*(_QWORD *)(v6 + 24));
+      DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
     }
-    ExReleaseResourceLite(*(PERESOURCE *)(v6 + 168));
+    ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
     KeLeaveCriticalRegion();
     if ( v13 )
     {
@@ -370,27 +383,27 @@ LABEL_78:
     DisplayLogSetMonitorPowerStage((__int64)v7, 2147483652LL, (unsigned int)v12, (__int64)&v62);
     goto LABEL_91;
   }
-  if ( *(_BYTE *)(v6 + 484) )
+  if ( DeviceExtension[484] )
   {
-    DpiEnableD3Requests(*(_QWORD *)(v6 + 24));
+    DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
   }
-  ExReleaseResourceLite(*(PERESOURCE *)(v6 + 168));
+  ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
   KeLeaveCriticalRegion();
   wil::details::unique_storage<wil::details::resource_policy<_DEVICE_OBJECT *,void (void *),&void widxg::details::DereferenceObject(void *),wistd::integral_constant<unsigned __int64,0>,_DEVICE_OBJECT *,_DEVICE_OBJECT *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_DEVICE_OBJECT *,void (void *),&void widxg::details::DereferenceObject(void *),wistd::integral_constant<unsigned __int64,0>,_DEVICE_OBJECT *,_DEVICE_OBJECT *,0,std::nullptr_t>>((DxgkCompositionObject **)&Object);
 LABEL_91:
   v11 = a1;
 LABEL_92:
-  if ( *v8 == 1 )
+  if ( v8->NamedPipeType == 1 )
   {
     DisplayLogSetMonitorPowerStage((__int64)v7, 8LL, 0LL, (__int64)&v62);
     KeEnterCriticalRegion();
-    if ( *(_BYTE *)(v6 + 484) )
+    if ( DeviceExtension[484] )
     {
-      DpiCheckForOutstandingD3Requests(v6);
+      DpiCheckForOutstandingD3Requests((__int64)DeviceExtension);
     }
-    ExAcquireResourceSharedLite(*(PERESOURCE *)(v6 + 168), 1u);
+    ExAcquireResourceSharedLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
     KeEnterCriticalRegion();
-    ExAcquireResourceSharedLite((PERESOURCE)(v6 + 3440), 1u);
+    ExAcquireResourceSharedLite((PERESOURCE)(DeviceExtension + 3440), 1u);
     v37 = DpiAcquireCoreSyncAccessSafe(v11, 1);
     LODWORD(v12) = v37;
     if ( v37 < 0 )
@@ -400,14 +413,19 @@ LABEL_92:
     }
     else
     {
-      v38 = *(enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY **)(v6 + 3600);
-      while ( v38 != (enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)(v6 + 3600) )
+      v38 = (char *)*((_QWORD *)DeviceExtension + 450);
+      while ( v38 != DeviceExtension + 3600 )
       {
-        v39 = v38;
-        v38 = *(enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY **)v38;
+        v39 = (enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)v38;
+        v38 = *(char **)v38;
         if ( IsInternalVideoOutput(*(v39 - 7)) && !*((_BYTE *)v39 + 34) )
         {
-          MonitorRemovePhysicalMonitor(*(DXGADAPTER **)(v6 + 4032), *((unsigned int *)v39 - 2), 0, 0LL, v7);
+          MonitorRemovePhysicalMonitor(
+            *((DXGADAPTER **)DeviceExtension + 504),
+            *((unsigned int *)v39 - 2),
+            0,
+            0LL,
+            (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)v7);
           v40 = (_QWORD *)*((_QWORD *)v39 + 2);
           if ( v40 )
           {
@@ -430,19 +448,19 @@ LABEL_92:
       }
       if ( !(unsigned int)Feature_DisableRecalcOverMonitorSleep__private_IsEnabledDeviceUsageNoInline() )
       {
-        DxgkReportMonitorPowerRapidHpdTriggerEvent(*(_QWORD *)(v6 + 4032), 0);
+        DxgkReportMonitorPowerRapidHpdTriggerEvent(*((_QWORD *)DeviceExtension + 504), 0);
       }
-      MonitorEnableDisableMonitor(*(_QWORD *)(v6 + 4032), a2, v57, 1, (__int64)Timeout, 0LL, (GUID *)v7);
+      MonitorEnableDisableMonitor(*((_QWORD *)DeviceExtension + 504), a2, v57, 1, (__int64)Timeout, 0LL, v7);
       DpiReleaseCoreSyncAccessSafe(a1, 1, v43);
     }
     DisplayLogSetMonitorPowerStage((__int64)v7, 2147483656LL, (unsigned int)v12, (__int64)&v62);
-    ExReleaseResourceLite((PERESOURCE)(v6 + 3440));
+    ExReleaseResourceLite((PERESOURCE)(DeviceExtension + 3440));
     KeLeaveCriticalRegion();
-    if ( *(_BYTE *)(v6 + 484) )
+    if ( DeviceExtension[484] )
     {
-      DpiEnableD3Requests(*(_QWORD *)(v6 + 24));
+      DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
     }
-    ExReleaseResourceLite(*(PERESOURCE *)(v6 + 168));
+    ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
     KeLeaveCriticalRegion();
   }
 LABEL_113:
@@ -455,7 +473,7 @@ LABEL_113:
       do
       {
         v46 = (PVOID *)(*--v45 - 984LL);
-        if ( *v8 != 1 )
+        if ( v8->NamedPipeType != 1 )
         {
           v46 = (PVOID *)(*v45 - 960LL);
         }

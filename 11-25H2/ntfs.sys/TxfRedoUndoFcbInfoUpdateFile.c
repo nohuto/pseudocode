@@ -47,6 +47,7 @@ void __fastcall TxfRedoUndoFcbInfoUpdateFile(__int64 a1, __int64 a2, _BYTE *a3, 
   char v19; // r13
   _QWORD *v20; // rbx
   int v21; // edx
+  _BOOL8 v22; // rcx
   __int64 v23; // r8
   __int16 *Scb; // rax
   int v25; // eax
@@ -68,7 +69,7 @@ void __fastcall TxfRedoUndoFcbInfoUpdateFile(__int64 a1, __int64 a2, _BYTE *a3, 
   unsigned int v41; // r8d
   __int64 v42; // rcx
   __int64 v43; // rdx
-  __int16 v44; // ax
+  __int64 v44; // rax
   int v45; // ecx
   const char *v46; // rax
   __int64 v47; // rcx
@@ -84,7 +85,7 @@ void __fastcall TxfRedoUndoFcbInfoUpdateFile(__int64 a1, __int64 a2, _BYTE *a3, 
   __int64 v57; // [rsp+A8h] [rbp-140h] BYREF
   __int64 v58; // [rsp+B0h] [rbp-138h] BYREF
   CLFS_LSN *plsn1; // [rsp+B8h] [rbp-130h]
-  ULONGLONG v60; // [rsp+C0h] [rbp-128h] BYREF
+  CLFS_LSN v60; // [rsp+C0h] [rbp-128h] BYREF
   _QWORD *v61; // [rsp+C8h] [rbp-120h]
   __int64 v62; // [rsp+D0h] [rbp-118h]
   __int16 *v63; // [rsp+D8h] [rbp-110h]
@@ -229,7 +230,7 @@ LABEL_65:
         {
           Internal = *(_QWORD *)(a2 + 296);
         }
-        v60 = Internal;
+        v60.Internal = Internal;
         v12 = *(_QWORD *)(v9 + 152);
         v13 = *(_DWORD *)(v9 + 176);
         *(_OWORD *)(v9 + 128) = *((_OWORD *)a3 + 6);
@@ -281,7 +282,15 @@ LABEL_65:
             else
             {
               v21 = *(_DWORD *)(v9 + 8);
-              if ( v21 == 5 || *(_DWORD *)(*(_QWORD *)(v9 + 320) + 88LL) == v21 )
+              if ( v21 == 5 )
+              {
+                LODWORD(v22) = 1;
+              }
+              else
+              {
+                v22 = *(_DWORD *)(*(_QWORD *)(v9 + 320) + 88LL) == v21;
+              }
+              if ( v22 )
               {
                 v23 = *(_QWORD *)(*(_QWORD *)(v9 + 96) + 6248LL);
               }

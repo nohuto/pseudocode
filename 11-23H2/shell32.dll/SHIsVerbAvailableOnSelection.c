@@ -19,7 +19,7 @@ __int64 __fastcall SHIsVerbAvailableOnSelection(
         unsigned int a4,
         int a5,
         const CHAR *psz,
-        _DWORD *a7)
+        struct tagRECT *a7)
 {
   int v9; // ebx
   HMENU PopupMenu; // rdi
@@ -29,7 +29,7 @@ __int64 __fastcall SHIsVerbAvailableOnSelection(
   LPWSTR ppwsz; // [rsp+48h] [rbp-18h] BYREF
   __int64 v16; // [rsp+50h] [rbp-10h] BYREF
 
-  *a7 = 0;
+  a7->left = 0;
   v9 = SHGetContextMenuOfSelection(a1, a2, 0, &punk);
   if ( v9 >= 0 )
   {
@@ -69,7 +69,7 @@ __int64 __fastcall SHIsVerbAvailableOnSelection(
       {
         if ( a5 )
         {
-          *a7 = 1;
+          a7->left = 1;
         }
         else
         {
@@ -80,7 +80,7 @@ __int64 __fastcall SHIsVerbAvailableOnSelection(
             if ( MenuIndexForCanonicalVerb != -1
               && (GetMenuState(PopupMenu, MenuIndexForCanonicalVerb, 0x400u) & 3) == 0 )
             {
-              *a7 = 1;
+              a7->left = 1;
             }
             CoTaskMemFree(ppwsz);
           }

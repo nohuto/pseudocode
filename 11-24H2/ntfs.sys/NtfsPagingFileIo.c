@@ -357,7 +357,7 @@ LABEL_57:
       if ( *(_QWORD *)(a2 + 504) && *v39 >= 0 )
       {
         v40 = Irp->Tail.Overlay.CurrentStackLocation;
-        v40[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSyncPagingFileCompletionRoutine;
+        v40[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSyncPagingFileCompletionRoutine;
         v40[-1].Context = &Event;
         v40[-1].Control = -32;
       }
@@ -372,7 +372,7 @@ LABEL_57:
         }
         v43 = *(_DWORD *)(v5 + 4);
         v44 = Irp->Tail.Overlay.CurrentStackLocation;
-        v44[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsPagingFileCompletionRoutine;
+        v44[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsPagingFileCompletionRoutine;
         v44[-1].Context = (PVOID)v42;
         v45 = 0;
         if ( (v43 & 0x40) == 0 )
@@ -462,7 +462,7 @@ LABEL_80:
         else
         {
           v56 = MdlAddress;
-          NtfsDecryptPagingFileBuffer(v5, a2, (__int64)MdlAddress, ByteOffset.QuadPart, Length);
+          NtfsDecryptPagingFileBuffer(v5, a2, MdlAddress, ByteOffset.QuadPart, Length);
         }
         Irp->MdlAddress = v56;
         IofCompleteRequest(Irp, 1);
@@ -494,7 +494,7 @@ LABEL_55:
   v58[-1].FileObject = v58->FileObject;
   v58[-1].Control = 0;
   v59 = Irp->Tail.Overlay.CurrentStackLocation;
-  v59[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+  v59[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
   v59[-1].Context = &Event;
   v59[-1].Control = 0;
   v59[-1].Control = 64;
@@ -577,7 +577,7 @@ LABEL_111:
       v69 = 1;
     }
     v70 = v62->Tail.Overlay.CurrentStackLocation;
-    v70[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsPagingFileCompletionRoutine;
+    v70[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsPagingFileCompletionRoutine;
     v70[-1].Context = (PVOID)v68;
     v70[-1].Control = 0;
     v71 = 0;
@@ -716,7 +716,7 @@ LABEL_135:
     }
     else
     {
-      NtfsDecryptPagingFileBuffer(v5, a2, (__int64)MdlAddress, ByteOffset.QuadPart, Length);
+      NtfsDecryptPagingFileBuffer(v5, a2, MdlAddress, ByteOffset.QuadPart, Length);
     }
     Status = Irp->IoStatus.Status;
     if ( (Status <= -1 || (unsigned int)(Status - 1073741834) <= 1) && !FsRtlIsTotalDeviceFailure(Status) )

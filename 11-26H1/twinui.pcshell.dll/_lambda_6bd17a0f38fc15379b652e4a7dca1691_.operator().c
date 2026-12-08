@@ -112,7 +112,9 @@ __int64 __fastcall lambda_6bd17a0f38fc15379b652e4a7dca1691_::operator()(__int64 
       lambda_663ef704f9ce02801a8eb52a4a423678_::__lambda_663ef704f9ce02801a8eb52a4a423678_((__int64)&v22);
       v21 = 5000000LL;
       v7 = winrt::Windows::System::Threading::ThreadPoolTimer::CreateTimer((__int64 *)&v18, &v16, &v21);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)(a1 + 16) + 376LL), v7);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(
+        (__int64 *)(*(_QWORD *)(a1 + 16) + 376LL),
+        (struct IUnknown *)v7);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
       if ( v16 )
       {

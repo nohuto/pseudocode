@@ -45,14 +45,18 @@
 
 __int64 __fastcall DxgkWriteDiagEntry(struct _DXGK_DIAG_HEADER *a1, __int64 a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
   struct DXGGLOBAL *Global; // rbp
   __int64 CurrentProcess; // rax
-  _DWORD *v8; // rsi
-  int v9; // eax
-  int v10; // ebx
-  DXGDIAGNOSTICS *v11; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // r8
+  __int64 v9; // r9
+  _DWORD *v10; // rsi
+  int v11; // eax
+  int v12; // ebx
+  DXGDIAGNOSTICS *v13; // rcx
+  __int64 v15; // [rsp+20h] [rbp-48h]
+  __int64 v16; // [rsp+28h] [rbp-40h]
 
   if ( !a1 || !*((_DWORD *)a1 + 1) )
   {
@@ -74,35 +78,36 @@ __int64 __fastcall DxgkWriteDiagEntry(struct _DXGK_DIAG_HEADER *a1, __int64 a2)
     Global = DXGGLOBAL::GetGlobal();
     if ( Global )
     {
-      CurrentProcess = PsGetCurrentProcess(v5, v4);
+      CurrentProcess = PsGetCurrentProcess();
       *((_OWORD *)a1 + 1) = *(_OWORD *)PsGetProcessImageFileName(CurrentProcess);
       if ( a2 == 0x200000000LL )
       {
-        a2 = *(unsigned int *)(*((_QWORD *)DXGGLOBAL::GetGlobal() + 122) + 144LL);
+        v7 = *((_QWORD *)DXGGLOBAL::GetGlobal() + 122);
+        a2 = *(unsigned int *)(v7 + 144);
         if ( a2 == 0xFFFFFFFFLL )
         {
           a2 = 0x100000000LL;
         }
       }
-      v8 = (_DWORD *)((char *)a1 + 36);
-      v9 = *((_DWORD *)a1 + 9);
+      v10 = (_DWORD *)((char *)a1 + 36);
+      v11 = *((_DWORD *)a1 + 9);
       if ( a2 == 0x100000000LL )
       {
-        *v8 = v9 | 0x80000000;
-        v10 = *v8 ^ (PsGetCurrentProcessSessionId() ^ *v8) & 0x7FFFFFFF;
+        *v10 = v11 | 0x80000000;
+        v12 = *v10 ^ (PsGetCurrentProcessSessionId(v7, v6, v8, v9, v15, v16) ^ *v10) & 0x7FFFFFFF;
       }
       else
       {
-        *v8 = v9 & 0x7FFFFFFF;
-        v10 = a2 & 0x7FFFFFFF;
+        *v10 = v11 & 0x7FFFFFFF;
+        v12 = a2 & 0x7FFFFFFF;
       }
-      *v8 = v10;
+      *v10 = v12;
       *((_DWORD *)a1 + 8) = (unsigned int)PsGetCurrentThreadId();
       *((_QWORD *)a1 + 1) = SharedUserData.TickCountQuad * KeQueryTimeIncrement();
-      v11 = (DXGDIAGNOSTICS *)*((_QWORD *)Global + 120);
-      if ( v11 )
+      v13 = (DXGDIAGNOSTICS *)*((_QWORD *)Global + 120);
+      if ( v13 )
       {
-        return DXGDIAGNOSTICS::WriteDiagnosticEntry(v11, a1);
+        return DXGDIAGNOSTICS::WriteDiagnosticEntry(v13, a1);
       }
       WdLogSingleEntry2(2LL, (__int64)a1, (__int64)Global);
       WdLogGlobalForLineNumber = 8908;

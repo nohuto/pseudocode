@@ -35,7 +35,7 @@ __int64 __fastcall SystemSettings::DataModel::CTextSizeSetting::GetValue(
     v5 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(*((_DWORD *)this + 52), &v7);
     if ( v5 >= 0 )
     {
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v7);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((RTL_SRWLOCK *)&v7);
       v5 = 0;
       *a2 = v7;
     }

@@ -19,7 +19,7 @@
 __int64 __fastcall NtfsWalkAndUpdateSecurityStream(_QWORD *a1, __int64 a2, __int64 a3)
 {
   __int64 v4; // r13
-  __int64 v5; // rbx
+  _QWORD *v5; // rbx
   signed int updated; // edi
   PVOID v7; // r8
   PVOID v8; // rcx
@@ -53,7 +53,7 @@ __int64 __fastcall NtfsWalkAndUpdateSecurityStream(_QWORD *a1, __int64 a2, __int
 
   v34 = &v23;
   v4 = a2;
-  v5 = (__int64)a1;
+  v5 = a1;
   updated = 0;
   v26 = 0;
   Source1 = 0LL;
@@ -106,8 +106,8 @@ LABEL_4:
   {
     v13 = v12 - v10 - 0x40000;
 LABEL_11:
-    NtfsMapStream(v5, v11, (LARGE_INTEGER)v10, v13, &Bcb, &Source1);
-    NtfsMapStream(v5, *(_QWORD *)(v4 + 104), (LARGE_INTEGER)(v10 + 0x40000), v13, &v28, &Source2);
+    NtfsMapStream((__int64)v5, v11, (LARGE_INTEGER)v10, v13, &Bcb, &Source1);
+    NtfsMapStream((__int64)v5, *(_QWORD *)(v4 + 104), (LARGE_INTEGER)(v10 + 0x40000), v13, &v28, &Source2);
     v14 = 0;
     v32 = 0;
     while ( 1 )
@@ -142,11 +142,11 @@ LABEL_11:
         v17 = *((unsigned int *)Source1 + 4);
         if ( RtlCompareMemory(Source1, Source2, v17) != v17 )
         {
-          v5 = (__int64)a1;
+          v5 = a1;
 LABEL_73:
           v4 = a2;
           NtfsPostVcbIsCorrupt(
-            v5,
+            (__int64)v5,
             3221225888LL,
             (__int64 *)(*(_QWORD *)(*(_QWORD *)(a2 + 104) + 184LL) + 8LL),
             *(_QWORD *)(*(_QWORD *)(a2 + 104) + 184LL),
@@ -192,7 +192,7 @@ LABEL_31:
             }
             v37 = 1;
             v24 = 1;
-            v5 = (__int64)a1;
+            v5 = a1;
 LABEL_30:
             v4 = a2;
             goto LABEL_31;
@@ -212,7 +212,7 @@ LABEL_30:
             {
               ++*(_QWORD *)(a3 + 72);
 LABEL_51:
-              v5 = (__int64)a1;
+              v5 = a1;
               goto LABEL_52;
             }
             if ( !NumChanges )
@@ -221,7 +221,7 @@ LABEL_51:
             }
             *v21 = NtfsHashSecurityDescriptor(v21 + 5, v31);
             v22 = (__int64)v21;
-            v5 = (__int64)a1;
+            v5 = a1;
             updated = NtfsUpdateSecurityIndexes(a1, a2, (__int64)Source1, v22);
             v26 = updated;
             if ( updated >= 0 )
@@ -244,7 +244,7 @@ LABEL_43:
             ++*(_QWORD *)(a3 + 72);
             goto LABEL_52;
           }
-          v5 = (__int64)a1;
+          v5 = a1;
           if ( *(_DWORD *)(*(_QWORD *)(a3 + 8) + 4LL) != 0x20000 )
           {
             goto LABEL_52;
@@ -252,7 +252,7 @@ LABEL_43:
         }
         else
         {
-          v5 = (__int64)a1;
+          v5 = a1;
           NtfsPostVcbIsCorrupt(
             (__int64)a1,
             3221225593LL,

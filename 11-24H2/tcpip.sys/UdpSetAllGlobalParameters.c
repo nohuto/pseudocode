@@ -46,7 +46,7 @@ __int64 __fastcall UdpSetAllGlobalParameters(__int64 a1)
   {
     return 3221225485LL;
   }
-  v7 = InetFindAndReferenceAf((__int64)&UdpInetTransport, v6);
+  v7 = InetFindAndReferenceAf((__int64)UdpInetTransport, v6);
   v9 = v7;
   if ( !v7 )
   {

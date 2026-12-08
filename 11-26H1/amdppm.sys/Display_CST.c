@@ -13,7 +13,7 @@ int __fastcall Display_CST(unsigned int *a1, __int64 a2, __int64 a3, __int64 a4)
   _UNKNOWN **v4; // rax
   unsigned int i; // edi
   __int64 v8; // [rsp+28h] [rbp-30h]
-  char v9[4]; // [rsp+28h] [rbp-30h]
+  unsigned int v9; // [rsp+28h] [rbp-30h]
   _UNKNOWN *retaddr; // [rsp+58h] [rbp+0h] BYREF
 
   if ( a1 )
@@ -45,14 +45,14 @@ int __fastcall Display_CST(unsigned int *a1, __int64 a2, __int64 a3, __int64 a4)
         {
           if ( WPP_GLOBAL_Control->AutoLogVerboseEnabled )
           {
-            *(_DWORD *)v9 = *a1;
+            v9 = *a1;
             LODWORD(v4) = WPP_RECORDER_SF_d(
                             WPP_GLOBAL_Control->AutoLogContext,
                             5u,
                             (ULONG)2,
                             0x85u,
                             (LPGUID)&WPP_ad03f161c8953f077410ebe7707aa7e8_Traceguids,
-                            *(_DWORD *)v9);
+                            v9);
           }
           if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
             && WPP_GLOBAL_Control->AutoLogVerboseEnabled )

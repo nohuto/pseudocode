@@ -27,17 +27,17 @@
  *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ
  */
 
-__int64 *__fastcall Microsoft::WRL::ComPtr<IServiceProvider>::operator=(__int64 *a1, __int64 a2)
+__int64 *__fastcall Microsoft::WRL::ComPtr<IServiceProvider>::operator=(IUnknown *a1, __int64 a2)
 {
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  __int64 lpVtbl; // [rsp+30h] [rbp+8h] BYREF
 
-  if ( *a1 != a2 )
+  if ( a1->lpVtbl != (IUnknownVtbl *)a2 )
   {
-    v5 = a2;
-    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v5);
-    v5 = *a1;
-    *a1 = a2;
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v5);
+    lpVtbl = a2;
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&lpVtbl);
+    lpVtbl = (__int64)a1->lpVtbl;
+    a1->lpVtbl = (IUnknownVtbl *)a2;
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&lpVtbl);
   }
-  return a1;
+  return (__int64 *)a1;
 }

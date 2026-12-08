@@ -10,18 +10,18 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v2; // rcx
+  GUID *v2; // rcx
   _QWORD *v3; // r8
   __int64 v4; // r10
   unsigned int v5; // eax
   unsigned int v6; // r8d
-  _DWORD *v8; // rcx
+  GUID *v8; // rcx
   _QWORD *v9; // r8
   __int64 v10; // r10
   BOOL IsEqualGUID; // eax
   _QWORD *v12; // r9
   __int64 v13; // r10
-  _DWORD *v14; // r11
+  GUID *v14; // r11
   int v15; // r8d
   __int64 v16; // rcx
   __int64 v17; // rbx
@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _QWORD *v19; // r9
   __int64 v20; // r10
 
-  if ( InlineIsEqualGUID(a2, &GUID_0000010c_0000_0000_c000_000000000046) )
+  if ( InlineIsEqualGUID((GUID *)a2, &GUID_0000010c_0000_0000_c000_000000000046) )
   {
     *v3 = v4;
     return 0;

@@ -24,7 +24,12 @@
  *     memset_0
  */
 
-_QWORD *__fastcall Prediction::tagRlsFilter::Filter(_QWORD *a1, _QWORD *a2, __int64 a3, __int64 a4, _DWORD *a5)
+_QWORD *__fastcall Prediction::tagRlsFilter::Filter(
+        _QWORD *a1,
+        _QWORD *a2,
+        __int64 a3,
+        __int64 a4,
+        struct tagPOINT *a5)
 {
   _QWORD *v6; // r11
   _QWORD *v7; // rcx
@@ -94,7 +99,7 @@ _QWORD *__fastcall Prediction::tagRlsFilter::Filter(_QWORD *a1, _QWORD *a2, __in
   __int64 v71; // [rsp+20h] [rbp-E0h] BYREF
   __int64 v72; // [rsp+28h] [rbp-D8h] BYREF
   __int64 v73; // [rsp+30h] [rbp-D0h] BYREF
-  _DWORD *i; // [rsp+38h] [rbp-C8h] BYREF
+  struct tagPOINT *i; // [rsp+38h] [rbp-C8h] BYREF
   __int64 v75; // [rsp+40h] [rbp-C0h]
   _QWORD *v76; // [rsp+48h] [rbp-B8h]
   char v77; // [rsp+50h] [rbp-B0h] BYREF
@@ -131,8 +136,8 @@ _QWORD *__fastcall Prediction::tagRlsFilter::Filter(_QWORD *a1, _QWORD *a2, __in
   v71 = a3;
   v76 = a2;
   v7 = a1 + 2;
-  *a5 = 0;
-  for ( i = a5; ; *i = 1 )
+  a5->x = 0;
+  for ( i = a5; ; i->x = 1 )
   {
     v8 = (char *)(a1 + 3);
     v9 = a1 + 1;

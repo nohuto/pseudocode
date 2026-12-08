@@ -91,7 +91,7 @@ __int64 __fastcall MiHandleTransitionFault(
     a1[15] = (unsigned __int64)TransitionHeatBatch;
     if ( TransitionHeatBatch )
     {
-      goto LABEL_48;
+      goto LABEL_47;
     }
   }
   v19 = v18;
@@ -108,7 +108,7 @@ LABEL_15:
     if ( (MiUnlinkPageFromListEx((ULONG_PTR)v11, 0) & 3) != 0 )
     {
       MiDiscardTransitionPteEx((ULONG_PTR)v11, 0LL);
-LABEL_48:
+LABEL_47:
       _InterlockedAnd64((volatile signed __int64 *)v11 + 3, 0x7FFFFFFFFFFFFFFFuLL);
       if ( Buf2 )
       {
@@ -222,7 +222,7 @@ LABEL_32:
   {
     if ( (MiFlags & 0x8000) != 0 && (v11[4] & 0x40) != 0 )
     {
-      goto LABEL_54;
+      goto LABEL_53;
     }
 LABEL_13:
     v14 = a5;
@@ -230,18 +230,18 @@ LABEL_13:
   }
   if ( Address )
   {
-    goto LABEL_55;
+    goto LABEL_54;
   }
   MiLockVadTree(1);
   v30 = MiLocateAddress(a5);
   MiUnlockVadTree(1, 0x11u);
   v19 = v30;
-LABEL_54:
+LABEL_53:
   if ( !v19 )
   {
-    goto LABEL_60;
+    goto LABEL_59;
   }
-LABEL_55:
+LABEL_54:
   Flink = (int)v19[3].Flink;
   if ( (Flink & 0x70) == 0x20
     && ((Flink & 0xF80) == 0x80
@@ -250,7 +250,7 @@ LABEL_55:
   {
     goto LABEL_13;
   }
-LABEL_60:
+LABEL_59:
   _InterlockedAnd64((volatile signed __int64 *)v11 + 3, 0x7FFFFFFFFFFFFFFFuLL);
   if ( Buf2 )
   {

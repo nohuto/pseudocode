@@ -18,7 +18,7 @@
 char *__fastcall WmipDereferenceEvent(__int64 a1)
 {
   int v1; // ebp
-  char *v3; // rdi
+  __int64 v3; // rdi
   ULONG_PTR i; // rbx
   int v5; // r14d
   int v6; // r14d
@@ -30,7 +30,7 @@ char *__fastcall WmipDereferenceEvent(__int64 a1)
   unsigned int v12; // r15d
   unsigned int v13; // eax
   unsigned int j; // ecx
-  char *Pool2; // rax
+  PVOID Pool2; // rax
   int v16; // r13d
   int v17; // edx
   unsigned int v19; // [rsp+80h] [rbp+8h] BYREF
@@ -68,7 +68,7 @@ LABEL_7:
       {
 LABEL_28:
         WmipUnreferenceEntry((__int64)&WmipDSChunkInfo, (volatile signed __int64 *)i);
-        return v3;
+        return (char *)v3;
       }
       v19 += v7 + 2;
     }
@@ -90,42 +90,42 @@ LABEL_28:
           {
             break;
           }
-          Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, j, 'pimW');
-          v3 = Pool2;
+          Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, j, 'pimW');
+          v3 = (__int64)Pool2;
           if ( !Pool2 )
           {
             break;
           }
           memset_0(Pool2, 0, (unsigned int)Size);
           *(_DWORD *)v3 = v11;
-          *((_DWORD *)v3 + 1) = *(_DWORD *)(a1 + 4);
+          *(_DWORD *)(v3 + 4) = *(_DWORD *)(a1 + 4);
           *(_OWORD *)(v3 + 24) = *(_OWORD *)(a1 + 48);
-          *((_DWORD *)v3 + 2) = *(_DWORD *)(a1 + 8);
-          *((_DWORD *)v3 + 11) = v22;
-          *((_DWORD *)v3 + 14) = v19;
+          *(_DWORD *)(v3 + 8) = *(_DWORD *)(a1 + 8);
+          *(_DWORD *)(v3 + 44) = v22;
+          *(_DWORD *)(v3 + 56) = v19;
           if ( v6 )
           {
-            *((_DWORD *)v3 + 13) = *(_DWORD *)(a1 + 68);
+            *(_DWORD *)(v3 + 52) = *(_DWORD *)(a1 + 68);
           }
           else
           {
             v9 -= 2;
-            *((_DWORD *)v3 + 12) = v8;
-            *(_WORD *)&v3[v8] = v9;
-            memmove(&v3[v8 + 2], (const void *)(a1 + 70), v9);
+            *(_DWORD *)(v3 + 48) = v8;
+            *(_WORD *)(v8 + v3) = v9;
+            memmove((void *)(v3 + v8 + 2LL), (const void *)(a1 + 70), v9);
           }
-          v16 = WmipDeliverWnodeToDS(1u, i, (__int64)v3, v11);
+          v16 = WmipDeliverWnodeToDS(1u, i, v3, v11);
           if ( v16 >= 0 )
           {
-            v17 = *((_DWORD *)v3 + 11);
+            v17 = *(_DWORD *)(v3 + 44);
             if ( (v17 & 0x20) == 0 )
             {
-              *((_DWORD *)v3 + 11) = v17 | *(_DWORD *)(a1 + 44) & 0xFF000008 | 8;
+              *(_DWORD *)(v3 + 44) = v17 | *(_DWORD *)(a1 + 44) & 0xFF000008 | 8;
               goto LABEL_28;
             }
-            v12 = *((_DWORD *)v3 + 12);
+            v12 = *(_DWORD *)(v3 + 48);
           }
-          ExFreePoolWithTag(v3, 0);
+          ExFreePoolWithTag((PVOID)v3, 0);
           v3 = 0LL;
           if ( v16 < 0 || v12 <= (unsigned int)Size )
           {
@@ -138,5 +138,5 @@ LABEL_28:
     }
     goto LABEL_28;
   }
-  return v3;
+  return (char *)v3;
 }

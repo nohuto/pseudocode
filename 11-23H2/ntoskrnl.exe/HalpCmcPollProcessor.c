@@ -202,9 +202,9 @@ LABEL_25:
       memset(&WatchdogInformation, 0, sizeof(WatchdogInformation));
       if ( !KeQueryDpcWatchdogInformation(&WatchdogInformation) )
       {
-        if ( HalpCmcIsDpcTimeRunningLow((int *)&WatchdogInformation) )
+        if ( HalpCmcIsDpcTimeRunningLow(&WatchdogInformation) )
         {
-          HalpCmcLogPollingTimeoutEvent((__int128 *)&WatchdogInformation, v7);
+          HalpCmcLogPollingTimeoutEvent(&WatchdogInformation, v7);
           break;
         }
       }

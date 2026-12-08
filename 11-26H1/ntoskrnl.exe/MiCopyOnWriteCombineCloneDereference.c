@@ -17,7 +17,6 @@ ULONG_PTR __fastcall MiCopyOnWriteCombineCloneDereference(
 {
   ULONG_PTR result; // rax
   __int64 v7; // rdi
-  __int64 v8; // r9
 
   if ( (a2 & 1) != 0 )
   {
@@ -35,7 +34,7 @@ ULONG_PTR __fastcall MiCopyOnWriteCombineCloneDereference(
 LABEL_6:
       if ( (_DWORD)result == 3 )
       {
-        return MiChargeCommit(a3, 1LL, 4LL, v8);
+        return MiChargeCommit((ULONG_PTR *)a3, 1uLL, 4);
       }
     }
   }

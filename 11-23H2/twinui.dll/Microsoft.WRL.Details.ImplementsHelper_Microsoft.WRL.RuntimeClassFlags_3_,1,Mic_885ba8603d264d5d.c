@@ -15,11 +15,11 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         void **a3)
 {
   unsigned int CanCastTo; // r9d
-  _DWORD *v4; // r11
+  GUID *v4; // r11
   BOOL IsEqualGUID; // eax
   _QWORD *v6; // r8
   __int64 v7; // r10
-  _DWORD *v8; // r11
+  struct _GUID *v8; // r11
   __int64 v9; // rbx
   _DWORD *v10; // rdx
   _QWORD *v11; // r8

@@ -55,7 +55,7 @@ __int64 __fastcall WfpAleFindRemoteEndpoint(
   __int64 v45; // r11
   __int64 v46; // rax
   char v47; // r9
-  unsigned __int32 v48; // r8d
+  volatile unsigned __int32 v48; // r8d
   __int64 v49; // rbx
   _DWORD *v50; // rdx
   char StateEvent; // si

@@ -11,7 +11,7 @@
  *     memset$thunk$772440563353939046
  */
 
-char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
+char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, PGENERIC_MAPPING a3)
 {
   __int64 v3; // rsi
   unsigned int v4; // edx
@@ -25,7 +25,7 @@ char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
   unsigned __int64 v14; // rbx
   int v15; // ebx
   int v16; // ecx
-  int v17; // ebx
+  unsigned int v17; // ebx
   __int64 v18; // rbp
   unsigned int v19; // ecx
   unsigned int v20; // r12d
@@ -40,7 +40,7 @@ char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
   int v30; // [rsp+28h] [rbp-80h]
   unsigned int Size; // [rsp+2Ch] [rbp-7Ch]
   int Size_4; // [rsp+30h] [rbp-78h]
-  char *v33; // [rsp+38h] [rbp-70h]
+  __int64 v33; // [rsp+38h] [rbp-70h]
   unsigned int v34; // [rsp+40h] [rbp-68h]
   __int64 v35; // [rsp+48h] [rbp-60h]
   __int64 v37; // [rsp+58h] [rbp-50h]
@@ -54,7 +54,7 @@ char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
   v8 = v3 + 8;
   v30 = 8;
   v9 = (char *)(a1 + 8);
-  v33 = (char *)(a1 + 8);
+  v33 = a1 + 8;
   v10 = 8;
   v34 = *(unsigned __int16 *)(v3 + 4);
   v11 = (char *)(v3 + 8);
@@ -81,28 +81,28 @@ char __fastcall RtlpNormalizeAcl(__int64 a1, __int64 a2, _DWORD *a3)
         v14 = HIDWORD(v38);
         if ( (v38 & 0x8000000000000000uLL) != 0LL )
         {
-          LODWORD(v14) = *a3 | HIDWORD(v38);
+          LODWORD(v14) = a3->GenericRead | HIDWORD(v38);
         }
         if ( (v14 & 0x40000000) != 0 )
         {
-          LODWORD(v14) = a3[1] | v14;
+          LODWORD(v14) = a3->GenericWrite | v14;
         }
         if ( (v14 & 0x20000000) != 0 )
         {
-          LODWORD(v14) = a3[2] | v14;
+          LODWORD(v14) = a3->GenericExecute | v14;
         }
         if ( (v14 & 0x10000000) != 0 )
         {
-          LODWORD(v14) = a3[3] | v14;
+          LODWORD(v14) = a3->GenericAll | v14;
         }
         v15 = v14 & 0xFFFFFFF;
         if ( (unsigned __int8)v38 <= 0xAu && (v16 = 1651, _bittest(&v16, (unsigned __int8)v38)) )
         {
-          v17 = a3[3] & v15;
+          v17 = a3->GenericAll & v15;
         }
         else
         {
-          v17 = (a3[3] | 0x1000000) & v15;
+          v17 = (a3->GenericAll | 0x1000000) & v15;
         }
         HIDWORD(v38) = v17;
         v12 = v38;
@@ -127,7 +127,7 @@ LABEL_33:
     if ( !v4 )
     {
 LABEL_32:
-      v9 = v33;
+      v9 = (char *)v33;
       goto LABEL_33;
     }
     while ( 1 )
@@ -152,7 +152,7 @@ LABEL_30:
         goto LABEL_32;
       }
     }
-    v9 = v33;
+    v9 = (char *)v33;
     v23 = 1;
     v10 = v30;
 LABEL_34:
@@ -180,7 +180,7 @@ LABEL_34:
         }
         v4 = v29;
         v9 += *((unsigned __int16 *)v9 + 1);
-        v33 = v9;
+        v33 = (__int64)v9;
       }
       v29 = ++v4;
     }

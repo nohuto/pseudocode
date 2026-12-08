@@ -118,7 +118,11 @@ void __fastcall CBrushRenderingGraph::ConfigureIntermediateFromBackdropInput(
   v59 = (float)((float)(v22 * (float)SHIDWORD(v9)) + (float)(v20 * 0.0))
       + (float)((float)(0.0 - (float)((float)SHIDWORD(v9) * 0.0)) * v21);
   v58 = (float)((float)(v20 * v12) + (float)(v22 * 0.0)) + (float)((float)(0.0 - (float)(v12 * 0.0)) * v21);
-  Matrix3x3::Get2DScaleDimensionsWithPerspective((__int64)&v55, (float *)a2 + 6, (float *)a2 + 7, (float *)v61);
+  Matrix3x3::Get2DScaleDimensionsWithPerspective(
+    (__int64)&v55,
+    (struct D2D_SIZE_F *)a2 + 3,
+    (float *)a2 + 7,
+    (float *)v61);
   v23 = *(float *)a1;
   v24 = *((float *)a1 + 1);
   v25 = *(float *)(v3 + 84);

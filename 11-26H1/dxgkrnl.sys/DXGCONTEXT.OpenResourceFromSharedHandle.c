@@ -28,18 +28,18 @@ __int64 __fastcall DXGCONTEXT::OpenResourceFromSharedHandle(
         unsigned int *a7,
         unsigned int *a8)
 {
-  unsigned int v8; // r13d
+  D3DKMT_HANDLE v8; // r13d
   __int64 v10; // rcx
   int v11; // edi
   SIZE_T v12; // rax
   __int64 v13; // rdx
   __int64 v14; // rcx
   _DWORD *v15; // r12
-  int v16; // r15d
-  int v17; // r14d
-  int v18; // edi
+  UINT TotalPrivateDriverDataSize; // r15d
+  UINT ResourcePrivateDriverDataSize; // r14d
+  UINT PrivateRuntimeDataSize; // edi
   __int64 v19; // rbx
-  unsigned int v20; // r13d
+  UINT NumAllocations; // r13d
   struct _EPROCESS *CurrentProcess; // rax
   int v22; // eax
   __int64 v23; // rdx
@@ -78,32 +78,30 @@ __int64 __fastcall DXGCONTEXT::OpenResourceFromSharedHandle(
   void *v57; // [rsp+80h] [rbp-80h]
   __int64 v58; // [rsp+88h] [rbp-78h] BYREF
   __int64 v59; // [rsp+90h] [rbp-70h] BYREF
-  __int128 v60; // [rsp+98h] [rbp-68h] BYREF
-  __int128 v61; // [rsp+A8h] [rbp-58h]
-  __int64 v62; // [rsp+B8h] [rbp-48h] BYREF
-  __int64 v63; // [rsp+C0h] [rbp-40h]
-  unsigned int *v64; // [rsp+C8h] [rbp-38h]
-  unsigned int *v65; // [rsp+D0h] [rbp-30h]
-  struct DXGPROCESS *v66; // [rsp+D8h] [rbp-28h]
+  struct _D3DKMT_QUERYRESOURCEINFO v60; // [rsp+98h] [rbp-68h] BYREF
+  __int64 v61; // [rsp+B8h] [rbp-48h] BYREF
+  __int64 v62; // [rsp+C0h] [rbp-40h]
+  unsigned int *v63; // [rsp+C8h] [rbp-38h]
+  unsigned int *v64; // [rsp+D0h] [rbp-30h]
+  struct DXGPROCESS *v65; // [rsp+D8h] [rbp-28h]
   unsigned __int64 *i; // [rsp+E0h] [rbp-20h]
-  unsigned int *v68; // [rsp+E8h] [rbp-18h]
-  _QWORD v69[10]; // [rsp+F0h] [rbp-10h] BYREF
-  _QWORD v70[14]; // [rsp+140h] [rbp+40h] BYREF
+  unsigned int *v67; // [rsp+E8h] [rbp-18h]
+  _QWORD v68[10]; // [rsp+F0h] [rbp-10h] BYREF
+  _QWORD v69[14]; // [rsp+140h] [rbp+40h] BYREF
 
-  v65 = a7;
+  v64 = a7;
   v8 = (unsigned int)a2;
   v53 = a3;
-  v64 = a4;
-  v68 = a8;
+  v63 = a4;
+  v67 = a8;
   v55 = 0LL;
   v56 = 0LL;
   v57 = 0LL;
-  v60 = 0LL;
-  v61 = 0LL;
-  memset(v69, 0, 0x48uLL);
+  memset(&v60, 0, sizeof(v60));
+  memset(v68, 0, 0x48uLL);
   v10 = *((_QWORD *)this + 2);
-  DWORD1(v60) = v8;
-  LODWORD(v60) = *(_DWORD *)(v10 + 468);
+  v60.hGlobalShare = v8;
+  v60.hDevice = *(_DWORD *)(v10 + 468);
   v11 = DXGDEVICE::QueryResourceInfo<_D3DKMT_QUERYRESOURCEINFO>(v10, &v60, v8);
   if ( v11 < 0 )
   {
@@ -112,8 +110,8 @@ __int64 __fastcall DXGCONTEXT::OpenResourceFromSharedHandle(
     WdLogGlobalForLineNumber = 6751;
     goto LABEL_27;
   }
-  v12 = 80LL * HIDWORD(v61);
-  if ( !is_mul_ok(HIDWORD(v61), 0x50uLL) )
+  v12 = 80LL * v60.NumAllocations;
+  if ( !is_mul_ok(v60.NumAllocations, 0x50uLL) )
   {
     v12 = -1LL;
   }
@@ -122,10 +120,10 @@ __int64 __fastcall DXGCONTEXT::OpenResourceFromSharedHandle(
   {
     goto LABEL_43;
   }
-  v16 = DWORD1(v61);
-  if ( DWORD1(v61) )
+  TotalPrivateDriverDataSize = v60.TotalPrivateDriverDataSize;
+  if ( v60.TotalPrivateDriverDataSize )
   {
-    v55 = operator new[](DWORD1(v61), 0x4B677844u, POOL_FLAG_PAGED);
+    v55 = operator new[](v60.TotalPrivateDriverDataSize, 0x4B677844u, POOL_FLAG_PAGED);
     if ( !v55 )
     {
       WdLogSingleEntry1(6LL, *((_QWORD *)this + 2));
@@ -145,10 +143,10 @@ LABEL_43:
       goto LABEL_27;
     }
   }
-  v17 = DWORD2(v61);
-  if ( DWORD2(v61) )
+  ResourcePrivateDriverDataSize = v60.ResourcePrivateDriverDataSize;
+  if ( v60.ResourcePrivateDriverDataSize )
   {
-    v56 = operator new[](DWORD2(v61), 0x4B677844u, POOL_FLAG_PAGED);
+    v56 = operator new[](v60.ResourcePrivateDriverDataSize, 0x4B677844u, POOL_FLAG_PAGED);
     if ( !v56 )
     {
       WdLogSingleEntry1(6LL, *((_QWORD *)this + 2));
@@ -167,10 +165,10 @@ LABEL_53:
       goto LABEL_43;
     }
   }
-  v18 = v61;
-  if ( (_DWORD)v61 )
+  PrivateRuntimeDataSize = v60.PrivateRuntimeDataSize;
+  if ( v60.PrivateRuntimeDataSize )
   {
-    v57 = operator new[]((unsigned int)v61, 0x4B677844u, POOL_FLAG_PAGED);
+    v57 = operator new[](v60.PrivateRuntimeDataSize, 0x4B677844u, POOL_FLAG_PAGED);
     if ( !v57 )
     {
       WdLogSingleEntry1(6LL, *((_QWORD *)this + 2));
@@ -179,22 +177,22 @@ LABEL_53:
     }
   }
   v19 = *((_QWORD *)this + 2);
-  LODWORD(v69[0]) = *(_DWORD *)(v19 + 468);
-  v69[7] = v55;
-  v69[5] = v56;
-  HIDWORD(v69[0]) = v8;
-  v20 = HIDWORD(v61);
-  v69[3] = v57;
-  LODWORD(v69[1]) = HIDWORD(v61);
-  v69[2] = v15;
-  LODWORD(v69[8]) = v16;
-  LODWORD(v69[6]) = v17;
-  LODWORD(v69[4]) = v18;
+  LODWORD(v68[0]) = *(_DWORD *)(v19 + 468);
+  v68[7] = v55;
+  v68[5] = v56;
+  HIDWORD(v68[0]) = v8;
+  NumAllocations = v60.NumAllocations;
+  v68[3] = v57;
+  LODWORD(v68[1]) = v60.NumAllocations;
+  v68[2] = v15;
+  LODWORD(v68[8]) = TotalPrivateDriverDataSize;
+  LODWORD(v68[6]) = ResourcePrivateDriverDataSize;
+  LODWORD(v68[4]) = PrivateRuntimeDataSize;
   CurrentProcess = (struct _EPROCESS *)PsGetCurrentProcess(v14, v13);
   v22 = DXGDEVICE::OpenResource<_D3DKMT_OPENRESOURCE>(
           (ADAPTER_RENDER **)v19,
-          (__int64)v69,
-          HIDWORD(v69[0]),
+          (__int64)v68,
+          HIDWORD(v68[0]),
           0LL,
           0,
           v53,
@@ -212,7 +210,7 @@ LABEL_53:
   Current = DXGPROCESS::GetCurrent(v24, v23);
   v26 = *((_QWORD *)this + 2);
   v27 = Current;
-  v66 = Current;
+  v65 = Current;
   v11 = -1073741275;
   v28 = *(_QWORD *)(v26 + 16);
   v29 = (unsigned __int64 *)((char *)v27 + 248);
@@ -221,11 +219,11 @@ LABEL_53:
   for ( i = (unsigned __int64 *)((char *)v27 + 248); ; v29 = i )
   {
     v52 = v30;
-    if ( (unsigned int)v30 >= v20 )
+    if ( (unsigned int)v30 >= NumAllocations )
     {
       break;
     }
-    v63 = v30;
+    v62 = v30;
     v31 = v15[20 * v30];
     DXGPUSHLOCK::AcquireShared(v29);
     v32 = (v31 >> 6) & 0xFFFFFF;
@@ -279,8 +277,8 @@ LABEL_19:
 LABEL_29:
       if ( *((_BYTE *)this + 436) || (v11 = 0, *((_BYTE *)this + 437)) )
       {
-        memset(v70, 0, 0x68uLL);
-        v70[7] = 1LL;
+        memset(v69, 0, 0x68uLL);
+        v69[7] = 1LL;
         Count = v38[3].Count;
         v42 = v54;
         LOBYTE(v49) = 0;
@@ -289,7 +287,7 @@ LABEL_29:
                 *(_QWORD *)(v54 + 768),
                 0LL,
                 Count,
-                v70,
+                v69,
                 v49,
                 v39);
         v11 = v43;
@@ -318,7 +316,7 @@ LABEL_32:
           &v53);
         v46 = *(_QWORD *)(v42 + 760);
         v59 = 0LL;
-        v62 = 0LL;
+        v61 = 0LL;
         v47 = (*(__int64 (__fastcall **)(_QWORD, __int64, _EX_RUNDOWN_REF *, __int64, int, __int64 *, __int64 *))(*(_QWORD *)(v46 + 8) + 728LL))(
                 *(_QWORD *)(v42 + 768),
                 v58,
@@ -326,7 +324,7 @@ LABEL_32:
                 1LL,
                 3,
                 &v59,
-                &v62);
+                &v61);
         v11 = v47;
         if ( v47 < 0 )
         {
@@ -345,14 +343,14 @@ LABEL_32:
           v11 = 0;
         }
       }
-      v48 = v15[20 * v63];
+      v48 = v15[20 * v62];
       if ( v51 )
       {
-        *v64 = v48;
+        *v63 = v48;
       }
       else
       {
-        v65[v37] = v48;
+        v64[v37] = v48;
       }
     }
     else
@@ -368,13 +366,13 @@ LABEL_32:
       }
     }
     DXGALLOCATIONREFERENCE::~DXGALLOCATIONREFERENCE(&v50);
-    v20 = HIDWORD(v61);
+    NumAllocations = v60.NumAllocations;
     v30 = (unsigned int)(v52 + 1);
-    v27 = v66;
+    v27 = v65;
   }
   if ( v11 >= 0 )
   {
-    *v68 = v20;
+    *v67 = NumAllocations;
   }
 LABEL_27:
   DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v15);

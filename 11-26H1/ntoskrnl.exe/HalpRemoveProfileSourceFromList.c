@@ -26,7 +26,10 @@ char __fastcall HalpRemoveProfileSourceFromList(int *a1, __int64 a2, _QWORD *a3)
   }
   v5 = v9;
   *v3 = v9;
-  if ( (unsigned int)RtlSubtractAffinityEx((struct _KAFFINITY_EX *)(v5 + 32), (struct _KAFFINITY_EX *)(v4 + 8), v5 + 32) )
+  if ( (unsigned int)RtlSubtractAffinityEx(
+                       (struct _KAFFINITY_EX *)(v5 + 32),
+                       (struct _KAFFINITY_EX *)(v4 + 8),
+                       (struct _KAFFINITY_EX *)(v5 + 32)) )
   {
     return 0;
   }

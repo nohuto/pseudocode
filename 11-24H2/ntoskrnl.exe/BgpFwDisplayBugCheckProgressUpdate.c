@@ -26,24 +26,23 @@ __int64 __fastcall BgpFwDisplayBugCheckProgressUpdate(unsigned int a1, UNICODE_S
   __int64 v13; // r8
   int v14; // r11d
   LARGE_INTEGER v15; // rax
-  LARGE_INTEGER v16; // r8
+  UNICODE_STRING *v16; // rax
   UNICODE_STRING *v17; // rax
   UNICODE_STRING *v18; // rax
-  UNICODE_STRING *v19; // rax
-  _DWORD v21[14]; // [rsp+20h] [rbp-38h] BYREF
-  LARGE_INTEGER v22; // [rsp+78h] [rbp+20h] BYREF
+  _DWORD v20[14]; // [rsp+20h] [rbp-38h] BYREF
+  LARGE_INTEGER v21; // [rsp+78h] [rbp+20h] BYREF
 
   v3 = 0;
-  v22.QuadPart = 0LL;
+  v21.QuadPart = 0LL;
   if ( (dword_140EF05F0 & 0x400000) != 0 || (dword_140EF05F0 & 0x10) == 0 )
   {
     return 0LL;
   }
-  v7 = KeQueryPerformanceCounter(&v22);
-  v8 = v22;
+  v7 = KeQueryPerformanceCounter(&v21);
+  v8 = v21;
   v9 = v7.QuadPart - BcpLastProgressUpdateTicks;
   v10 = v7.QuadPart - BcpStartTicks;
-  v11.QuadPart = 2 * v22.QuadPart;
+  v11.QuadPart = 2 * v21.QuadPart;
   if ( a3 && v10 < v11.QuadPart )
   {
     v12 = 100 * v10 / v11.QuadPart;
@@ -62,10 +61,10 @@ __int64 __fastcall BgpFwDisplayBugCheckProgressUpdate(unsigned int a1, UNICODE_S
   }
   else
   {
-    v21[0] = DWORD2(BgInternal);
-    v21[1] = DWORD1(BgInternal);
-    v21[2] = HIDWORD(BgInternal);
-    BcpGetDisplayType(v21);
+    v20[0] = DWORD2(BgInternal);
+    v20[1] = DWORD1(BgInternal);
+    v20[2] = HIDWORD(BgInternal);
+    BcpGetDisplayType(v20);
     BcpSetCursorPosition(BcpProgressOffset, dword_140EF04E4, dword_140EF04E8);
     if ( FeatureEnabledBsodRejuvenation )
     {
@@ -80,25 +79,25 @@ __int64 __fastcall BgpFwDisplayBugCheckProgressUpdate(unsigned int a1, UNICODE_S
   }
   if ( a1 != 100 || (_DWORD)v12 == 100 )
   {
-    v17 = &stru_140E3EB20;
+    v16 = &stru_140E3EB20;
     if ( !a3 )
     {
-      v17 = &stru_140E3EB30;
+      v16 = &stru_140E3EB30;
     }
-    *a2 = v17;
-    BcpConvertProgressToString(v12, (__int64)(a2 + 3));
-    v18 = &stru_140E3EB60;
+    *a2 = v16;
+    BcpConvertProgressToString(v12, (UNICODE_STRING *)(a2 + 3));
+    v17 = &stru_140E3EB60;
     if ( a1 != 1 )
     {
-      v18 = &stru_140E3EB80;
+      v17 = &stru_140E3EB80;
     }
-    a2[1] = v18;
-    v19 = &stru_140E3EB70;
+    a2[1] = v17;
+    v18 = &stru_140E3EB70;
     if ( a1 != 1 )
     {
-      v19 = &stru_140E3EB90;
+      v18 = &stru_140E3EB90;
     }
-    a2[2] = v19;
+    a2[2] = v18;
   }
   else
   {
@@ -107,11 +106,7 @@ __int64 __fastcall BgpFwDisplayBugCheckProgressUpdate(unsigned int a1, UNICODE_S
     {
       KeStallExecutionProcessor(1000000 * (v11.QuadPart - v15.QuadPart) / v8.QuadPart);
     }
-    LOBYTE(v16.LowPart) = a3;
-    return (unsigned int)((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))BgpFwDisplayBugCheckProgressUpdate)(
-                           100LL,
-                           a2,
-                           (LARGE_INTEGER)v16.QuadPart);
+    return (unsigned int)BgpFwDisplayBugCheckProgressUpdate(0x64u, a2, a3);
   }
   return v3;
 }

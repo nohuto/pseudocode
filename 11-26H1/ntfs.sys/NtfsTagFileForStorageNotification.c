@@ -57,7 +57,7 @@ __int64 __fastcall NtfsTagFileForStorageNotification(__int64 a1, _IRP *a2, __int
     return result;
   }
   KeInitializeEvent(&Event, SynchronizationEvent, 0);
-  NtfsAcquireSharedFcb(a1, a3[23], (__int64)a3, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, a3[23], (__int64)a3, 0);
   v11 = (_IRP *)ExAllocateFromLookasideListEx(&NtfsDeviceManageDataSetAttributesLookasideList);
   v30 = v11;
   memset(v11, 0, 0x400uLL);
@@ -102,7 +102,7 @@ LABEL_8:
       CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
       CurrentStackLocation[-1].MajorFunction = 14;
       v18 = a2->Tail.Overlay.CurrentStackLocation;
-      v18[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)&NtfsSimpleCompletionRoutine;
+      v18[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)NtfsSimpleCompletionRoutine;
       v18[-1].Context = &Event;
       v18[-1].Control = 0;
       v18[-1].Control = 64;

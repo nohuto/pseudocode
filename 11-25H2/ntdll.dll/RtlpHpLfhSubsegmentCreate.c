@@ -32,7 +32,7 @@ unsigned __int64 __fastcall RtlpHpLfhSubsegmentCreate(__int64 a1, unsigned __int
   unsigned int v19; // r8d
   int v20; // r9d
   unsigned int v21; // r14d
-  __int64 (__fastcall *v22)(); // rax
+  __int64 (__fastcall *v22)(__int64, _QWORD, int *, int *); // rax
   __int64 v23; // rax
   unsigned __int64 v24; // r15
   unsigned int v26; // edx
@@ -130,8 +130,8 @@ unsigned __int64 __fastcall RtlpHpLfhSubsegmentCreate(__int64 a1, unsigned __int
       v21 = v42;
     }
   }
-  v22 = (__int64 (__fastcall *)())(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 8));
-  if ( v22 == RtlpHpSegLfhAllocate )
+  v22 = (__int64 (__fastcall *)(__int64, _QWORD, int *, int *))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 8));
+  if ( (char *)v22 == (char *)RtlpHpSegLfhAllocate )
   {
     v23 = RtlpHpSegSubAllocate(*(_QWORD *)a1, v21, 0x8000000, &v55, &v53);
   }
@@ -144,7 +144,7 @@ unsigned __int64 __fastcall RtlpHpLfhSubsegmentCreate(__int64 a1, unsigned __int
     }
     else
     {
-      v23 = ((__int64 (__fastcall *)(__int64, _QWORD, int *, int *))v22)(v43, v21, &v55, &v53);
+      v23 = v22(v43, v21, &v55, &v53);
     }
   }
   v24 = v23;

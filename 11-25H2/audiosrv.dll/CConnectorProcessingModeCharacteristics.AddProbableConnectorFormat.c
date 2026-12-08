@@ -51,7 +51,7 @@ __int64 __fastcall CConnectorProcessingModeCharacteristics::AddProbableConnector
         LODWORD(v12) = wil::details::in1diag3::Return_CaughtException(
                          retaddr,
                          (void *)0x107,
-                         (unsigned int)"avcore\\audiocore\\server\\lib\\audioengineutil\\endpointutil.cpp",
+                         (__int64)"avcore\\audiocore\\server\\lib\\audioengineutil\\endpointutil.cpp",
                          v7);
         return (unsigned int)v12;
       }

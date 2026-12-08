@@ -834,7 +834,7 @@ LABEL_17:
             }
             goto LABEL_37;
           }
-          KeQueryValuesThread((__int64)Object, &v123);
+          KeQueryValuesThread((PETHREAD)Object, &v123);
           if ( BYTE8(v123) == 4 )
           {
             v91 = v23 - v103;

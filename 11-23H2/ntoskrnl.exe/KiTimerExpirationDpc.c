@@ -80,7 +80,7 @@ void __fastcall KiTimerExpirationDpc(
     }
   }
   _enable();
-  KiTimerExpiration((__int64)CurrentPrcb, v4, *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart, 1, v15);
+  KiTimerExpiration(CurrentPrcb, v4, *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart, 1, v15);
   CurrentPrcb->DpcData[0].ActiveDpc = 0LL;
   if ( CurrentPrcb->ClockOwner )
   {

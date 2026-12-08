@@ -64,7 +64,7 @@ NTSTATUS NtReplyWaitReceivePortEx(
     }
     else
     {
-      v11 = AlpcpReceiveLegacyMessage(v16, (unsigned __int64)ReceiveMessage, (unsigned __int64)Timeout, PortContext);
+      v11 = AlpcpReceiveLegacyMessage(v16, ReceiveMessage, (unsigned __int64)Timeout, PortContext);
       AlpcpCompleteDeferSignalRequest((__int64)v16);
       ObfDereferenceObject(v12);
     }

@@ -40,7 +40,7 @@ void __fastcall MiRemoveBasedSection(__int64 a1, __int64 a2, __int64 a3, struct 
       *((_BYTE *)v9 + 10) = 1;
     }
   }
-  RtlAvlRemoveNode(&qword_140E2CB88, a1);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)&qword_140E2CB88, a1);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2CB90, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2CB90);

@@ -594,13 +594,13 @@ LABEL_14:
               }
               if ( v53 <= 1 )
               {
-                goto LABEL_58;
+                goto LABEL_57;
               }
             }
           }
           else
           {
-LABEL_58:
+LABEL_57:
             if ( v88 < v86 )
             {
               if ( !v49 )
@@ -647,7 +647,7 @@ LABEL_58:
     v3 = v124;
   }
   v78 = _mm_unpacklo_ps((__m128)*(unsigned int *)*v29, (__m128)*((unsigned int *)*v29 + 1)).m128_u64[0];
-  if ( *(void (__fastcall **)(CPolygonBuilder *__hidden, struct D2D_POINT_2F, enum D2D1_FIGURE_BEGIN))(*(_QWORD *)v3 + 40LL) == CPolygonBuilder::BeginFigure )
+  if ( *(void (__fastcall **)(CPolygonBuilder *, struct D2D_POINT_2F, enum D2D1_FIGURE_BEGIN))(*(_QWORD *)v3 + 40LL) == CPolygonBuilder::BeginFigure )
   {
     v121 = v78;
     detail::vector_facade<CResponseItemBase *,detail::buffer_impl<CResponseItemBase *,2,1,detail::liberal_expansion_policy>>::clear((_QWORD *)v3 + 2);
@@ -662,7 +662,7 @@ LABEL_58:
   v79 = *(_QWORD *)(v2 + 80);
   v80 = (unsigned int)((*(_QWORD *)(v2 + 88) - v79) >> 3) - 1;
   v81 = (_QWORD *)(v79 + 8);
-  if ( *(void (__fastcall **)(CPolygonBuilder *__hidden, const struct D2D_POINT_2F *, unsigned int))(*(_QWORD *)v3 + 48LL) == CPolygonBuilder::AddLines )
+  if ( *(void (__fastcall **)(CPolygonBuilder *, const struct D2D_POINT_2F *, unsigned int))(*(_QWORD *)v3 + 48LL) == CPolygonBuilder::AddLines )
   {
     v121 = *((_QWORD *)v3 + 3);
     detail::vector_facade<D2D_POINT_2F,detail::buffer_impl<D2D_POINT_2F,40,1,detail::liberal_expansion_policy>>::insert<D2D_POINT_2F const *,void>(

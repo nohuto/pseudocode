@@ -67,7 +67,7 @@ void __fastcall NtfsInitializeStorageReserve(_LIST_ENTRY *a1, __int64 a2)
   unsigned int v51; // [rsp+68h] [rbp-130h]
   unsigned int v52; // [rsp+6Ch] [rbp-12Ch]
   unsigned int v53; // [rsp+70h] [rbp-128h]
-  _ERESOURCE *v54; // [rsp+78h] [rbp-120h]
+  __int64 v54; // [rsp+78h] [rbp-120h]
   UCHAR *v55; // [rsp+80h] [rbp-118h]
   int v56; // [rsp+88h] [rbp-110h]
   void *v57; // [rsp+90h] [rbp-108h]
@@ -97,7 +97,7 @@ void __fastcall NtfsInitializeStorageReserve(_LIST_ENTRY *a1, __int64 a2)
   v7 = v68;
   memset(v69, 0, 0x58uLL);
   v8 = (_ERESOURCE *)(a2 + 10688);
-  v54 = (_ERESOURCE *)(a2 + 10688);
+  v54 = a2 + 10688;
   ExAcquireResourceExclusiveLite((PERESOURCE)(a2 + 10688), 0);
   NtfsAcquireExclusiveFcb((__int64)a1, v68, 0LL, 0);
   Resource = (PERESOURCE)(a2 + 10792);
@@ -380,7 +380,7 @@ LABEL_9:
                   a1,
                   v7,
                   0x80u,
-                  (__int64)&NtfsStorageReserveAreaTableName,
+                  (const UNICODE_STRING *)&NtfsStorageReserveAreaTableName,
                   0LL,
                   0,
                   0LL,
@@ -409,7 +409,7 @@ LABEL_9:
       NtfsDeleteAttributeRecord((__int64)a1, v7, 7, (__int64)v69);
     }
   }
-  v8 = v54;
+  v8 = (_ERESOURCE *)v54;
 LABEL_94:
   ExReleaseResourceLite(Resource);
   NtfsReleaseFcbEx((__int64)a1, v7, 0);

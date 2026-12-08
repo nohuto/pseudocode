@@ -57,7 +57,7 @@ __int64 __fastcall wil::cloud_store::buffer_to_blob(__int64 a1, _QWORD *a2)
   }
   std::shared_ptr<char const>::shared_ptr<char const>(v9, v8, &v13);
   bond::blob::blob(a1, (unsigned __int64 *)v9, v11);
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v9);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((HSTRING_HEADER *)v9);
   wil::com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>::~com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>(&v12);
   return a1;
 }

@@ -8,16 +8,16 @@
  *     <none>
  */
 
-char __fastcall ExpTryAcquireResourceShared(__int64 a1)
+char __fastcall ExpTryAcquireResourceShared(PERESOURCE a1)
 {
-  int v1; // edx
+  ULONG ActiveEntries; // edx
 
-  v1 = *(_DWORD *)(a1 + 64);
-  if ( v1 && (*(char *)(a1 + 26) < 0 || *(_DWORD *)(a1 + 76)) )
+  ActiveEntries = a1->ActiveEntries;
+  if ( ActiveEntries && ((a1->ReservedLowFlags & 0x80u) != 0 || a1->NumberOfExclusiveWaiters) )
   {
     return 0;
   }
-  *(_WORD *)(a1 + 24) = 1;
-  *(_DWORD *)(a1 + 64) = v1 + 1;
+  a1->ActiveCount = 1;
+  a1->ActiveEntries = ActiveEntries + 1;
   return 1;
 }

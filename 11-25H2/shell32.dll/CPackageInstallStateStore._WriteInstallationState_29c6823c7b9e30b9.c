@@ -70,7 +70,7 @@ LABEL_55:
     memset(v31, 0, sizeof(v31));
     if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
                 (__int64)v31,
-                &_ImageBase,
+                (HMODULE)&_ImageBase,
                 v28) >= 0
       && (Microsoft_Windows_Shell_CoreEnableBits & 0x40000) != 0 )
     {

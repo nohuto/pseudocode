@@ -23,24 +23,20 @@ __int64 __fastcall RestoreConnections(void **lpThreadParameter)
   WNetRestoreAllConnectionsW(0LL, 0LL, (__int64)&v5);
   if ( v5 )
   {
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAFu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAFu, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids);
     }
     v3 = WlRemindersDisplay(1, 0LL, 0LL, 1);
     v2 = v3;
     if ( v3
-      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 2u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xB0u,
-        (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids,
-        v3);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xB0u, (__int64)&WPP_c0b5f1dd5d67302ba1cf040cf571bbbc_Traceguids, v3);
     }
   }
   WLEventWrite(&WLEvt_RestoringNetConnections_Stop);

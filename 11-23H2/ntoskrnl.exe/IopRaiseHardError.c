@@ -58,7 +58,7 @@ LABEL_36:
   }
   if ( a2 && (*(_BYTE *)(a2 + 4) & 1) != 0 )
   {
-    HIWORD(NumberOfBytes[1]) = 64;
+    strcpy((char *)&NumberOfBytes[1] + 2, "@");
     *(_QWORD *)&NumberOfBytes[3] = a2 + 32;
     LOWORD(NumberOfBytes[1]) = *(_WORD *)(a2 + 6);
   }

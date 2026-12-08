@@ -17,7 +17,7 @@
 __int64 __fastcall AppCustomizedMenuMap::RemoveEntryForView(RTL_SRWLOCK *this, HWND a2)
 {
   int v2; // edi
-  __int64 *v4; // rsi
+  RTL_SRWLOCK *v4; // rsi
   RTL_SRWLOCK *v5; // rbx
   RTL_SRWLOCK *v6; // rdi
   int Ptr; // eax
@@ -34,7 +34,7 @@ __int64 __fastcall AppCustomizedMenuMap::RemoveEntryForView(RTL_SRWLOCK *this, H
 
   v2 = (int)a2;
   v14 = a2;
-  v4 = (__int64 *)&this[1];
+  v4 = this + 1;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_InputDialDeadlockFix>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_InputDialDeadlockFix>::GetImpl'::`2'::impl) )
   {
     InputDialCustomizedAppToolsInfo::InputDialCustomizedAppToolsInfo((InputDialCustomizedAppToolsInfo *)v15);
@@ -44,7 +44,7 @@ __int64 __fastcall AppCustomizedMenuMap::RemoveEntryForView(RTL_SRWLOCK *this, H
       (__int64)&v12,
       &v14);
     v5 = v12;
-    if ( v12 != (RTL_SRWLOCK *)*v4 )
+    if ( v12 != v4->Ptr )
     {
       InputDial::InputDialTraceProvider::Info(
         "shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
@@ -86,7 +86,7 @@ __int64 __fastcall AppCustomizedMenuMap::RemoveEntryForView(RTL_SRWLOCK *this, H
       (__int64)&v13,
       &v14);
     v10 = v13;
-    if ( v13 != (RTL_SRWLOCK *)*v4 )
+    if ( v13 != v4->Ptr )
     {
       InputDial::InputDialTraceProvider::Info(
         "shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",

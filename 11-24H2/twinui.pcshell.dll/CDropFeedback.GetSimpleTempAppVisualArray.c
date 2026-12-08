@@ -84,7 +84,7 @@ LABEL_12:
         (*(void (__fastcall **)(struct ITemporaryAppVisualArray *, unsigned int *))(*(_QWORD *)v8 + 24LL))(v8, &v15);
         if ( v15 )
         {
-          Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&v17);
+          Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)&v17);
           *a2 = v8;
           Instance = 0;
         }

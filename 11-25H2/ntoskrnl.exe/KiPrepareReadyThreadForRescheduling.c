@@ -9,10 +9,10 @@
  *     KiSetPriorityBoost
  */
 
-__int64 __fastcall KiPrepareReadyThreadForRescheduling(__int64 a1, int a2, __int64 *a3)
+__int64 __fastcall KiPrepareReadyThreadForRescheduling(__int64 a1, int a2, struct _SINGLE_LIST_ENTRY *a3)
 {
   int v5; // r8d
-  int v6; // ecx
+  unsigned int v6; // ecx
   __int64 result; // rax
 
   v5 = 15;
@@ -44,12 +44,12 @@ LABEL_4:
   if ( SharedUserData.TickCount.LowPart - KiPriorityBoostReadyTimeTicks >= *(_DWORD *)(a1 + 436) )
   {
 LABEL_5:
-    KiSetPriorityBoost(0, a1, v5, *(_QWORD *)(a1 + 72), v6);
+    KiSetPriorityBoost(0LL, a1, v5, *(_QWORD *)(a1 + 72), v6);
   }
 LABEL_6:
   KiEnterDeferredReadyState(a1);
-  result = *a3;
-  *(_QWORD *)(a1 + 216) = *a3;
-  *a3 = a1 + 216;
+  result = (__int64)a3->Next;
+  *(struct _SINGLE_LIST_ENTRY *)(a1 + 216) = (struct _SINGLE_LIST_ENTRY)a3->Next;
+  a3->Next = (struct _SINGLE_LIST_ENTRY *)(a1 + 216);
   return result;
 }

@@ -7,24 +7,24 @@
  *     <none>
  */
 
-__int64 __fastcall NdisTraceLoggingDiscoverOperationalStatus(__int64 a1)
+__int64 __fastcall NdisTraceLoggingDiscoverOperationalStatus(struct _NDIS_MINIPORT_BLOCK *a1)
 {
-  int v1; // edx
-  int v2; // edx
-  int v3; // edx
-  int v4; // edx
+  _NET_IF_OPER_STATUS OperStatus; // edx
+  __int32 v2; // edx
+  __int32 v3; // edx
+  __int32 v4; // edx
   int v5; // edx
-  int v7; // eax
-  int v8; // edx
-  int v9; // edx
+  unsigned int v7; // eax
+  unsigned int OperStatusFlags; // edx
+  unsigned int v9; // edx
 
-  v1 = *(_DWORD *)(a1 + 4064);
-  if ( v1 == 2 )
+  OperStatus = a1->OperStatus;
+  if ( OperStatus == NET_IF_OPER_STATUS_DOWN )
   {
-    v8 = *(_DWORD *)(a1 + 4068);
-    if ( v8 )
+    OperStatusFlags = a1->OperStatusFlags;
+    if ( OperStatusFlags )
     {
-      v9 = v8 - 1;
+      v9 = OperStatusFlags - 1;
       if ( !v9 )
       {
         return 3LL;
@@ -38,11 +38,11 @@ __int64 __fastcall NdisTraceLoggingDiscoverOperationalStatus(__int64 a1)
   }
   else
   {
-    if ( v1 == 4 )
+    if ( OperStatus == NET_IF_OPER_STATUS_UNKNOWN )
     {
       return 6LL;
     }
-    v2 = v1 - 1;
+    v2 = OperStatus - 1;
     if ( !v2 )
     {
       return 1LL;
@@ -66,7 +66,7 @@ __int64 __fastcall NdisTraceLoggingDiscoverOperationalStatus(__int64 a1)
       }
       return 6LL;
     }
-    v7 = *(_DWORD *)(a1 + 4068);
+    v7 = a1->OperStatusFlags;
     if ( v7 )
     {
       if ( v7 == 4 )

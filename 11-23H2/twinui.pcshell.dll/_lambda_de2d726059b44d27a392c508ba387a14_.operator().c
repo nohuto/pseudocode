@@ -49,7 +49,7 @@ _DWORD *__fastcall _lambda_de2d726059b44d27a392c508ba387a14_::operator()(__int64
   }
   if ( v6 )
   {
-    return (_DWORD *)winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v6);
+    return (_DWORD *)winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)&v6);
   }
   return result;
 }

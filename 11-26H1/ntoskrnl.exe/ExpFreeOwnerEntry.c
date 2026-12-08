@@ -11,76 +11,78 @@
  *     PsBoostThreadIo
  */
 
-__int64 __fastcall ExpFreeOwnerEntry(__int64 a1)
+__int64 __fastcall ExpFreeOwnerEntry(OWNER_ENTRY *a1)
 {
-  unsigned int v2; // ebx
-  unsigned __int64 v3; // rdi
+  __int64 v1; // r8
+  struct _SINGLE_LIST_ENTRY *v2; // r9
+  unsigned int v4; // ebx
+  ERESOURCE_THREAD OwnerThread; // rdi
   __int64 result; // rax
-  volatile signed __int64 *v5; // r14
-  signed __int64 v6; // rbp
-  bool v7; // cc
+  volatile signed __int64 *v7; // r14
+  signed __int64 v8; // rbp
+  bool v9; // cc
   signed __int64 BugCheckParameter4; // rbp
-  unsigned int v9; // [rsp+50h] [rbp+8h]
+  ULONG TableSize; // [rsp+50h] [rbp+8h]
 
-  v9 = *(_DWORD *)(a1 + 8);
-  v2 = v9;
-  v3 = *(_QWORD *)a1;
-  result = v9 >> 1;
-  if ( (v9 & 2) != 0 )
+  TableSize = a1->TableSize;
+  v4 = TableSize;
+  OwnerThread = a1->OwnerThread;
+  result = TableSize >> 1;
+  if ( (TableSize & 2) != 0 )
   {
-    v3 &= 0xFFFFFFFFFFFFFFFCuLL;
+    OwnerThread &= 0xFFFFFFFFFFFFFFFCuLL;
   }
-  else if ( (v3 & 3) != 0 )
+  else if ( (OwnerThread & 3) != 0 )
   {
     goto LABEL_16;
   }
-  if ( v3 )
+  if ( OwnerThread )
   {
-    if ( (v9 & 1) != 0 )
+    if ( (TableSize & 1) != 0 )
     {
-      PsBoostThreadIo((LegacyAutoBoost *)v3);
-      v2 = v9 & 0xFFFFFFFE;
-      v9 &= ~1u;
+      PsBoostThreadIo((LegacyAutoBoost *)OwnerThread, 1, v1, v2);
+      v4 = TableSize & 0xFFFFFFFE;
+      TableSize &= ~1u;
     }
-    if ( (v2 & 4) != 0 )
+    if ( (v4 & 4) != 0 )
     {
-      _InterlockedDecrement((volatile signed __int32 *)(v3 + 1508));
-      v2 &= ~4u;
-      v9 = v2;
+      _InterlockedDecrement((volatile signed __int32 *)(OwnerThread + 1508));
+      v4 &= ~4u;
+      TableSize = v4;
     }
-    if ( (v2 & 2) != 0 )
+    if ( (v4 & 2) != 0 )
     {
-      v5 = (volatile signed __int64 *)(v3 - 48);
+      v7 = (volatile signed __int64 *)(OwnerThread - 48);
       if ( ObpTraceFlags )
       {
-        ObpPushStackInfo(v3 - 48, 0xFFFFFFFFLL, 1953261124LL);
+        ObpPushStackInfo(OwnerThread - 48, -1, 0x746C6644u);
       }
-      v6 = _InterlockedExchangeAdd64(v5, 0xFFFFFFFFFFFFFFFFuLL);
-      v7 = v6 <= 1;
-      BugCheckParameter4 = v6 - 1;
-      if ( v7 )
+      v8 = _InterlockedExchangeAdd64(v7, 0xFFFFFFFFFFFFFFFFuLL);
+      v9 = v8 <= 1;
+      BugCheckParameter4 = v8 - 1;
+      if ( v9 )
       {
-        if ( *(_QWORD *)(v3 - 40) )
+        if ( *(_QWORD *)(OwnerThread - 40) )
         {
           KeBugCheckEx(
             0x18u,
-            ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *(_BYTE *)(v3 - 24) ^ BYTE1(v5))],
-            v3,
+            ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *(_BYTE *)(OwnerThread - 24) ^ BYTE1(v7))],
+            OwnerThread,
             3uLL,
-            *(_QWORD *)(v3 - 40));
+            *(_QWORD *)(OwnerThread - 40));
         }
         if ( BugCheckParameter4 < 0 )
         {
-          KeBugCheckEx(0x18u, 0LL, v3, 4uLL, BugCheckParameter4);
+          KeBugCheckEx(0x18u, 0LL, OwnerThread, 4uLL, BugCheckParameter4);
         }
-        ObpDeferObjectDeletion(v3 - 48);
+        ObpDeferObjectDeletion(OwnerThread - 48);
       }
-      v9 = v2 & 0xFFFFFFFD;
+      TableSize = v4 & 0xFFFFFFFD;
     }
-    result = v9;
-    *(_DWORD *)(a1 + 8) = v9;
+    result = TableSize;
+    a1->TableSize = TableSize;
   }
 LABEL_16:
-  *(_QWORD *)a1 = 0LL;
+  a1->OwnerThread = 0LL;
   return result;
 }

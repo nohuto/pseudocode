@@ -62,7 +62,7 @@ void __fastcall RtlGetVersionResource(void *a1, __int64 a2, __int64 a3, struct _
   if ( a4 )
   {
     memset_0(a4, 0, 0xE8uLL);
-    if ( &_ImageBase != (HINSTANCE__ *)-1LL )
+    if ( &_ImageBase != (IMAGE_DOS_HEADER *)-1LL )
     {
       VersionResource = RtlpFindVersionResource(v5, ~(unsigned __int64)&_ImageBase);
       v7 = (unsigned __int16 *)VersionResource;

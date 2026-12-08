@@ -94,7 +94,7 @@ __int64 __fastcall ScanForInstalledSpatialAudioSubtypeAppServices(
   unsigned __int64 v42; // rax
   char v43; // cl
   int v44; // esi
-  unsigned int v45; // r12d
+  int v45; // r12d
   int v46; // r13d
   HMODULE *v47; // rbx
   __int64 v48; // rdi
@@ -1394,116 +1394,115 @@ __int64 __fastcall ScanForInstalledSpatialAudioSubtypeAppServices(
   __int64 v1343; // [rsp+2A8h] [rbp+1A0h] BYREF
   __int64 v1344; // [rsp+2B0h] [rbp+1A8h] BYREF
   __int64 v1345; // [rsp+2B8h] [rbp+1B0h] BYREF
-  __int64 v1346; // [rsp+2C0h] [rbp+1B8h] BYREF
-  __int64 v1347; // [rsp+2C8h] [rbp+1C0h] BYREF
+  struct _GUID v1346; // [rsp+2C0h] [rbp+1B8h] BYREF
   LPVOID lpMem[2]; // [rsp+2D0h] [rbp+1C8h] BYREF
-  __int128 v1349; // [rsp+2E0h] [rbp+1D8h]
-  __int128 v1350; // [rsp+2F0h] [rbp+1E8h] BYREF
-  __int64 v1351[2]; // [rsp+300h] [rbp+1F8h] BYREF
-  UINT v1352[4]; // [rsp+310h] [rbp+208h] BYREF
-  _QWORD v1353[2]; // [rsp+320h] [rbp+218h] BYREF
-  __int128 v1354; // [rsp+330h] [rbp+228h] BYREF
-  __int128 v1355; // [rsp+340h] [rbp+238h]
-  __int128 v1356; // [rsp+350h] [rbp+248h] BYREF
-  __int128 v1357; // [rsp+360h] [rbp+258h]
-  _OWORD v1358[3]; // [rsp+370h] [rbp+268h] BYREF
-  __int64 v1359; // [rsp+3A8h] [rbp+2A0h] BYREF
-  char v1360[152]; // [rsp+3B0h] [rbp+2A8h] BYREF
-  int v1361; // [rsp+448h] [rbp+340h] BYREF
-  _DWORD v1362[5]; // [rsp+44Ch] [rbp+344h] BYREF
-  ULONGLONG v1363; // [rsp+460h] [rbp+358h]
-  int v1364; // [rsp+4B8h] [rbp+3B0h] BYREF
-  char v1365[20]; // [rsp+4BCh] [rbp+3B4h] BYREF
-  ULONGLONG v1366; // [rsp+4D0h] [rbp+3C8h]
-  int v1367; // [rsp+528h] [rbp+420h] BYREF
-  _DWORD v1368[5]; // [rsp+52Ch] [rbp+424h] BYREF
-  const WCHAR *v1369; // [rsp+540h] [rbp+438h]
-  int v1370; // [rsp+598h] [rbp+490h] BYREF
-  char v1371[20]; // [rsp+59Ch] [rbp+494h] BYREF
-  SIZE_T v1372; // [rsp+5B0h] [rbp+4A8h]
-  int v1373; // [rsp+608h] [rbp+500h] BYREF
-  _DWORD v1374[3]; // [rsp+60Ch] [rbp+504h] BYREF
-  __int16 v1375; // [rsp+61Ah] [rbp+512h]
-  __int64 v1376; // [rsp+620h] [rbp+518h]
-  int v1377; // [rsp+678h] [rbp+570h] BYREF
-  _DWORD v1378[5]; // [rsp+67Ch] [rbp+574h] BYREF
-  ULONGLONG v1379; // [rsp+690h] [rbp+588h]
-  int v1380; // [rsp+6E8h] [rbp+5E0h] BYREF
-  char v1381[20]; // [rsp+6ECh] [rbp+5E4h] BYREF
-  void *v1382; // [rsp+700h] [rbp+5F8h]
-  int v1383; // [rsp+758h] [rbp+650h] BYREF
-  _DWORD v1384[5]; // [rsp+75Ch] [rbp+654h] BYREF
-  ULONGLONG v1385; // [rsp+770h] [rbp+668h]
-  int v1386; // [rsp+7C8h] [rbp+6C0h] BYREF
-  char v1387[20]; // [rsp+7CCh] [rbp+6C4h] BYREF
-  void *v1388; // [rsp+7E0h] [rbp+6D8h]
-  UINT v1389; // [rsp+838h] [rbp+730h] BYREF
-  int v1390; // [rsp+83Ch] [rbp+734h]
-  void *v1391; // [rsp+840h] [rbp+738h]
-  void *v1392; // [rsp+848h] [rbp+740h]
-  void *v1393; // [rsp+850h] [rbp+748h]
-  const WCHAR *v1394; // [rsp+858h] [rbp+750h]
-  const WCHAR *v1395; // [rsp+860h] [rbp+758h]
-  ULONGLONG v1396; // [rsp+868h] [rbp+760h]
-  int v1397; // [rsp+870h] [rbp+768h]
-  __m128i v1398; // [rsp+874h] [rbp+76Ch] BYREF
-  __m128i v1399; // [rsp+884h] [rbp+77Ch] BYREF
-  unsigned int v1400; // [rsp+894h] [rbp+78Ch] BYREF
-  unsigned int v1401; // [rsp+898h] [rbp+790h]
-  unsigned __int32 v1402; // [rsp+89Ch] [rbp+794h]
-  unsigned int v1403; // [rsp+8A0h] [rbp+798h]
-  __int128 v1404; // [rsp+8A8h] [rbp+7A0h] BYREF
-  __int128 v1405; // [rsp+8B8h] [rbp+7B0h] BYREF
-  __int128 v1406; // [rsp+8C8h] [rbp+7C0h] BYREF
-  __int128 v1407; // [rsp+8D8h] [rbp+7D0h] BYREF
-  __int64 v1408; // [rsp+8E8h] [rbp+7E0h] BYREF
-  unsigned __int32 v1409; // [rsp+8F0h] [rbp+7E8h]
-  __int32 v1410; // [rsp+8F4h] [rbp+7ECh]
+  __int128 v1348; // [rsp+2E0h] [rbp+1D8h]
+  __int128 v1349; // [rsp+2F0h] [rbp+1E8h] BYREF
+  __int64 v1350[2]; // [rsp+300h] [rbp+1F8h] BYREF
+  UINT v1351[4]; // [rsp+310h] [rbp+208h] BYREF
+  _QWORD v1352[2]; // [rsp+320h] [rbp+218h] BYREF
+  __int128 v1353; // [rsp+330h] [rbp+228h] BYREF
+  __int128 v1354; // [rsp+340h] [rbp+238h]
+  __int128 v1355; // [rsp+350h] [rbp+248h] BYREF
+  __int128 v1356; // [rsp+360h] [rbp+258h]
+  _OWORD v1357[3]; // [rsp+370h] [rbp+268h] BYREF
+  __int64 v1358; // [rsp+3A8h] [rbp+2A0h] BYREF
+  char v1359[152]; // [rsp+3B0h] [rbp+2A8h] BYREF
+  int v1360; // [rsp+448h] [rbp+340h] BYREF
+  _DWORD v1361[5]; // [rsp+44Ch] [rbp+344h] BYREF
+  ULONGLONG v1362; // [rsp+460h] [rbp+358h]
+  int v1363; // [rsp+4B8h] [rbp+3B0h] BYREF
+  char v1364[20]; // [rsp+4BCh] [rbp+3B4h] BYREF
+  ULONGLONG v1365; // [rsp+4D0h] [rbp+3C8h]
+  int v1366; // [rsp+528h] [rbp+420h] BYREF
+  _DWORD v1367[5]; // [rsp+52Ch] [rbp+424h] BYREF
+  const WCHAR *v1368; // [rsp+540h] [rbp+438h]
+  int v1369; // [rsp+598h] [rbp+490h] BYREF
+  char v1370[20]; // [rsp+59Ch] [rbp+494h] BYREF
+  SIZE_T v1371; // [rsp+5B0h] [rbp+4A8h]
+  int v1372; // [rsp+608h] [rbp+500h] BYREF
+  _DWORD v1373[3]; // [rsp+60Ch] [rbp+504h] BYREF
+  __int16 v1374; // [rsp+61Ah] [rbp+512h]
+  __int64 v1375; // [rsp+620h] [rbp+518h]
+  int v1376; // [rsp+678h] [rbp+570h] BYREF
+  _DWORD v1377[5]; // [rsp+67Ch] [rbp+574h] BYREF
+  ULONGLONG v1378; // [rsp+690h] [rbp+588h]
+  int v1379; // [rsp+6E8h] [rbp+5E0h] BYREF
+  char v1380[20]; // [rsp+6ECh] [rbp+5E4h] BYREF
+  void *v1381; // [rsp+700h] [rbp+5F8h]
+  int v1382; // [rsp+758h] [rbp+650h] BYREF
+  _DWORD v1383[5]; // [rsp+75Ch] [rbp+654h] BYREF
+  ULONGLONG v1384; // [rsp+770h] [rbp+668h]
+  int v1385; // [rsp+7C8h] [rbp+6C0h] BYREF
+  char v1386[20]; // [rsp+7CCh] [rbp+6C4h] BYREF
+  void *v1387; // [rsp+7E0h] [rbp+6D8h]
+  UINT v1388; // [rsp+838h] [rbp+730h] BYREF
+  int v1389; // [rsp+83Ch] [rbp+734h]
+  void *v1390; // [rsp+840h] [rbp+738h]
+  void *v1391; // [rsp+848h] [rbp+740h]
+  void *v1392; // [rsp+850h] [rbp+748h]
+  const WCHAR *v1393; // [rsp+858h] [rbp+750h]
+  const WCHAR *v1394; // [rsp+860h] [rbp+758h]
+  ULONGLONG v1395; // [rsp+868h] [rbp+760h]
+  int v1396; // [rsp+870h] [rbp+768h]
+  __m128i v1397; // [rsp+874h] [rbp+76Ch] BYREF
+  __m128i v1398; // [rsp+884h] [rbp+77Ch] BYREF
+  unsigned int v1399; // [rsp+894h] [rbp+78Ch] BYREF
+  unsigned int v1400; // [rsp+898h] [rbp+790h]
+  unsigned __int32 v1401; // [rsp+89Ch] [rbp+794h]
+  unsigned int v1402; // [rsp+8A0h] [rbp+798h]
+  __int128 v1403; // [rsp+8A8h] [rbp+7A0h] BYREF
+  __int128 v1404; // [rsp+8B8h] [rbp+7B0h] BYREF
+  __int128 v1405; // [rsp+8C8h] [rbp+7C0h] BYREF
+  __int128 v1406; // [rsp+8D8h] [rbp+7D0h] BYREF
+  __int64 v1407; // [rsp+8E8h] [rbp+7E0h] BYREF
+  unsigned __int32 v1408; // [rsp+8F0h] [rbp+7E8h]
+  __int32 v1409; // [rsp+8F4h] [rbp+7ECh]
   HSTRING string; // [rsp+8F8h] [rbp+7F0h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+900h] [rbp+7F8h] BYREF
-  _OWORD v1413[2]; // [rsp+918h] [rbp+810h] BYREF
-  HSTRING v1414; // [rsp+938h] [rbp+830h] BYREF
-  HSTRING v1415; // [rsp+958h] [rbp+850h] BYREF
-  HSTRING v1416; // [rsp+978h] [rbp+870h] BYREF
-  __int128 v1417; // [rsp+998h] [rbp+890h] BYREF
-  __int128 v1418; // [rsp+9A8h] [rbp+8A0h] BYREF
-  __int64 v1419; // [rsp+9B8h] [rbp+8B0h]
-  __int128 v1420; // [rsp+9C0h] [rbp+8B8h] BYREF
-  __int128 v1421; // [rsp+9D0h] [rbp+8C8h] BYREF
-  __int64 v1422; // [rsp+9E0h] [rbp+8D8h]
-  _OWORD v1423[2]; // [rsp+9E8h] [rbp+8E0h] BYREF
-  __int64 v1424; // [rsp+A08h] [rbp+900h]
-  int v1425; // [rsp+A10h] [rbp+908h]
-  _OWORD v1426[2]; // [rsp+A18h] [rbp+910h] BYREF
-  __int64 v1427; // [rsp+A38h] [rbp+930h]
-  int v1428; // [rsp+A40h] [rbp+938h]
-  _OWORD v1429[2]; // [rsp+A48h] [rbp+940h] BYREF
-  __int64 v1430; // [rsp+A68h] [rbp+960h]
-  int v1431; // [rsp+A70h] [rbp+968h]
-  _OWORD v1432[2]; // [rsp+A78h] [rbp+970h] BYREF
-  __int64 v1433; // [rsp+A98h] [rbp+990h]
-  int v1434; // [rsp+AA0h] [rbp+998h]
-  _DWORD v1435[12]; // [rsp+AA8h] [rbp+9A0h] BYREF
-  _DWORD v1436[6]; // [rsp+AD8h] [rbp+9D0h] BYREF
-  char v1437; // [rsp+AF2h] [rbp+9EAh]
-  unsigned __int16 v1438[34]; // [rsp+AF4h] [rbp+9ECh] BYREF
-  _DWORD v1439[6]; // [rsp+B38h] [rbp+A30h] BYREF
-  char v1440; // [rsp+B52h] [rbp+A4Ah]
-  unsigned __int16 v1441[34]; // [rsp+B54h] [rbp+A4Ch] BYREF
-  _DWORD v1442[6]; // [rsp+B98h] [rbp+A90h] BYREF
-  char v1443; // [rsp+BB2h] [rbp+AAAh]
-  unsigned __int16 v1444[34]; // [rsp+BB4h] [rbp+AACh] BYREF
-  _BYTE v1445[68]; // [rsp+BF8h] [rbp+AF0h] BYREF
-  __int16 v1446; // [rsp+C3Ch] [rbp+B34h]
-  unsigned __int16 v1447; // [rsp+C9Eh] [rbp+B96h]
-  __int32 v1448; // [rsp+CA4h] [rbp+B9Ch]
-  int v1449; // [rsp+CA8h] [rbp+BA0h]
-  int v1450; // [rsp+CD8h] [rbp+BD0h] BYREF
-  __int128 v1451; // [rsp+CE0h] [rbp+BD8h]
-  __int128 v1452; // [rsp+CF0h] [rbp+BE8h]
-  __int128 v1453; // [rsp+D00h] [rbp+BF8h]
-  __int64 v1454; // [rsp+D10h] [rbp+C08h]
-  _BYTE v1455[176]; // [rsp+D18h] [rbp+C10h] BYREF
+  _OWORD v1412[2]; // [rsp+918h] [rbp+810h] BYREF
+  HSTRING v1413; // [rsp+938h] [rbp+830h] BYREF
+  HSTRING v1414; // [rsp+958h] [rbp+850h] BYREF
+  HSTRING v1415; // [rsp+978h] [rbp+870h] BYREF
+  __int128 v1416; // [rsp+998h] [rbp+890h] BYREF
+  __int128 v1417; // [rsp+9A8h] [rbp+8A0h] BYREF
+  __int64 v1418; // [rsp+9B8h] [rbp+8B0h]
+  __int128 v1419; // [rsp+9C0h] [rbp+8B8h] BYREF
+  __int128 v1420; // [rsp+9D0h] [rbp+8C8h] BYREF
+  __int64 v1421; // [rsp+9E0h] [rbp+8D8h]
+  _OWORD v1422[2]; // [rsp+9E8h] [rbp+8E0h] BYREF
+  __int64 v1423; // [rsp+A08h] [rbp+900h]
+  int v1424; // [rsp+A10h] [rbp+908h]
+  _OWORD v1425[2]; // [rsp+A18h] [rbp+910h] BYREF
+  __int64 v1426; // [rsp+A38h] [rbp+930h]
+  int v1427; // [rsp+A40h] [rbp+938h]
+  _OWORD v1428[2]; // [rsp+A48h] [rbp+940h] BYREF
+  __int64 v1429; // [rsp+A68h] [rbp+960h]
+  int v1430; // [rsp+A70h] [rbp+968h]
+  _OWORD v1431[2]; // [rsp+A78h] [rbp+970h] BYREF
+  __int64 v1432; // [rsp+A98h] [rbp+990h]
+  int v1433; // [rsp+AA0h] [rbp+998h]
+  _DWORD v1434[12]; // [rsp+AA8h] [rbp+9A0h] BYREF
+  _DWORD v1435[6]; // [rsp+AD8h] [rbp+9D0h] BYREF
+  char v1436; // [rsp+AF2h] [rbp+9EAh]
+  unsigned __int16 v1437[34]; // [rsp+AF4h] [rbp+9ECh] BYREF
+  _DWORD v1438[6]; // [rsp+B38h] [rbp+A30h] BYREF
+  char v1439; // [rsp+B52h] [rbp+A4Ah]
+  unsigned __int16 v1440[34]; // [rsp+B54h] [rbp+A4Ch] BYREF
+  _DWORD v1441[6]; // [rsp+B98h] [rbp+A90h] BYREF
+  char v1442; // [rsp+BB2h] [rbp+AAAh]
+  unsigned __int16 v1443[34]; // [rsp+BB4h] [rbp+AACh] BYREF
+  _BYTE v1444[68]; // [rsp+BF8h] [rbp+AF0h] BYREF
+  __int16 v1445; // [rsp+C3Ch] [rbp+B34h]
+  unsigned __int16 v1446; // [rsp+C9Eh] [rbp+B96h]
+  __int32 v1447; // [rsp+CA4h] [rbp+B9Ch]
+  int v1448; // [rsp+CA8h] [rbp+BA0h]
+  int v1449; // [rsp+CD8h] [rbp+BD0h] BYREF
+  __int128 v1450; // [rsp+CE0h] [rbp+BD8h]
+  __int128 v1451; // [rsp+CF0h] [rbp+BE8h]
+  __int128 v1452; // [rsp+D00h] [rbp+BF8h]
+  __int64 v1453; // [rsp+D10h] [rbp+C08h]
+  _BYTE v1454[176]; // [rsp+D18h] [rbp+C10h] BYREF
   WCHAR Filename[264]; // [rsp+DC8h] [rbp+CC0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1010h] [rbp+F08h]
 
@@ -3155,8 +3154,8 @@ LABEL_390:
               v316 = v1282;
               goto LABEL_394;
             }
+            v1355 = 0LL;
             v1356 = 0LL;
-            v1357 = 0LL;
             phModule = 0LL;
             v316 = v1282;
             if ( !v1282 )
@@ -3170,20 +3169,20 @@ LABEL_395:
               v1299 = (ULONGLONG)v316;
               goto LABEL_337;
             }
-            *(_QWORD *)&v1356 = v1282;
-            LODWORD(v1357) = puResult[1];
-            *((_QWORD *)&v1356 + 1) = v315;
-            *(_QWORD *)((char *)&v1357 + 4) = v313;
+            *(_QWORD *)&v1355 = v1282;
+            LODWORD(v1356) = puResult[1];
+            *((_QWORD *)&v1355 + 1) = v315;
+            *(_QWORD *)((char *)&v1356 + 4) = v313;
             if ( GetModuleHandleExW(1u, L"ntdll.dll", &phModule)
               && (v318 = GetProcAddress(phModule, "NtQuerySystemInformation")) != 0LL )
             {
-              v319 = v318(134LL, &v1356);
+              v319 = v318(134LL, &v1355);
               v89 = v319 | 0x10000000;
               v1285 = v319 | 0x10000000;
               v1274[0] = v313;
               if ( v319 >= 0 )
               {
-                v320 = DWORD1(v1357);
+                v320 = DWORD1(v1356);
                 v321 = v1282;
                 v322 = v178;
                 v323 = dwBytes;
@@ -4237,7 +4236,7 @@ LABEL_144:
   {
     ii = 0LL;
     dword_1801E9368 = v1284;
-    ModuleFileNameW = GetModuleFileNameW(&_ImageBase, Filename, 0x104u);
+    ModuleFileNameW = GetModuleFileNameW((HMODULE)&_ImageBase, Filename, 0x104u);
     if ( !ModuleFileNameW || ModuleFileNameW == 260 && GetLastError() == 122 )
     {
       goto LABEL_1200;
@@ -4251,11 +4250,11 @@ LABEL_144:
     qword_1801EAC88 = off_1801E60E8[0]();
     v464 = dword_1801E9368;
     v1274[0] = dword_1801E9368;
-    memset_0(&v1389, 0, 0x70uLL);
-    v1349 = 0LL;
+    memset_0(&v1388, 0, 0x70uLL);
+    v1348 = 0LL;
     v1279 = 0LL;
     Src = 0LL;
-    memset(v1435, 0, 44);
+    memset(v1434, 0, 44);
     dwBytes = 0LL;
     while ( _InterlockedCompareExchange(&dword_1801EAC94, 1, 0) )
     {
@@ -4466,8 +4465,8 @@ LABEL_657:
 LABEL_691:
             v128 = 0LL;
             _InterlockedExchange(&dword_1801EAC94, 0);
-            memset_0(&v1389, 0, 0x70uLL);
-            v1349 = 0LL;
+            memset_0(&v1388, 0, 0x70uLL);
+            v1348 = 0LL;
             v571 = v464 & 0xF;
             LODWORD(v1290) = v571;
             LOWORD(Ptr) = (v464 >> 4) & 0xF;
@@ -4521,47 +4520,47 @@ LABEL_808:
               if ( v573 < 0 )
               {
 LABEL_999:
-                if ( v1391 )
+                if ( v1390 )
                 {
                   v762 = -1LL;
                   do
                   {
                     ++v762;
                   }
-                  while ( *((_WORD *)v1391 + v762) != (_WORD)v128 );
+                  while ( *((_WORD *)v1390 + v762) != (_WORD)v128 );
                   v763 = 2 * v762 + 2;
-                  for ( kk = v1391; v763; --v763 )
+                  for ( kk = v1390; v763; --v763 )
                   {
                     *kk++ = v128;
                   }
-                  operator delete(v1391);
-                  v1391 = (void *)v128;
+                  operator delete(v1390);
+                  v1390 = (void *)v128;
                 }
-                if ( v1392 )
+                if ( v1391 )
                 {
                   v765 = -1LL;
                   do
                   {
                     ++v765;
                   }
-                  while ( *((_WORD *)v1392 + v765) != (_WORD)v128 );
+                  while ( *((_WORD *)v1391 + v765) != (_WORD)v128 );
                   v766 = 2 * v765 + 2;
-                  for ( mm = v1392; v766; --v766 )
+                  for ( mm = v1391; v766; --v766 )
                   {
                     *mm++ = v128;
                   }
-                  operator delete(v1392);
-                  v1392 = (void *)v128;
+                  operator delete(v1391);
+                  v1391 = (void *)v128;
                 }
-                v768 = v1393;
-                if ( v1393 )
+                v768 = v1392;
+                if ( v1392 )
                 {
                   v769 = -1LL;
                   do
                   {
                     ++v769;
                   }
-                  while ( *((_WORD *)v1393 + v769) != (_WORD)v128 );
+                  while ( *((_WORD *)v1392 + v769) != (_WORD)v128 );
                   v770 = 2 * v769 + 2;
                   if ( v770 )
                   {
@@ -4571,10 +4570,15 @@ LABEL_999:
                       --v770;
                     }
                     while ( v770 );
-                    v768 = v1393;
+                    v768 = v1392;
                   }
                   operator delete(v768);
-                  v1393 = (void *)v128;
+                  v1392 = (void *)v128;
+                }
+                if ( v1393 )
+                {
+                  off_1801E6088();
+                  v1393 = (const WCHAR *)v128;
                 }
                 if ( v1394 )
                 {
@@ -4584,12 +4588,7 @@ LABEL_999:
                 if ( v1395 )
                 {
                   off_1801E6088();
-                  v1395 = (const WCHAR *)v128;
-                }
-                if ( v1396 )
-                {
-                  off_1801E6088();
-                  v1396 = v128;
+                  v1395 = v128;
                 }
                 while ( _InterlockedCompareExchange(&dword_1801EAC94, 1, 0) )
                 {
@@ -4622,11 +4621,11 @@ LABEL_999:
                 v774 = qword_1801EAC88;
                 v775 = (unsigned int)off_1801E60E8[0]() - v774;
                 i2 = v775;
-                v1450 = v128;
+                v1449 = v128;
+                v1450 = 0LL;
                 v1451 = 0LL;
                 v1452 = 0LL;
                 v1453 = 0LL;
-                v1454 = 0LL;
                 while ( _InterlockedCompareExchange(&dword_1801EAC94, 1, 0) )
                 {
                   ;
@@ -4813,16 +4812,16 @@ LABEL_1185:
                 dword_1801EAC90 = v841 + 1;
 LABEL_1190:
                 _InterlockedExchange(&dword_1801EAC94, v128);
-                LODWORD(v1451) = v775;
-                v1450 = 1;
-                LODWORD(v1452) = -1721306479;
+                LODWORD(v1450) = v775;
+                v1449 = 1;
+                LODWORD(v1451) = -1721306479;
+                DWORD2(v1450) = 1;
+                LODWORD(v1452) = 1;
                 DWORD2(v1451) = 1;
-                LODWORD(v1453) = 1;
+                LODWORD(v1453) = (_DWORD)Ptr;
                 DWORD2(v1452) = 1;
-                LODWORD(v1454) = (_DWORD)Ptr;
-                DWORD2(v1453) = 1;
                 v894 = 4LL;
-                ((void (__fastcall *)(_QWORD, __int64, __int64, int *))qword_1801E6120)(0LL, 8225LL, 4LL, &v1450);
+                ((void (__fastcall *)(_QWORD, __int64, __int64, int *))qword_1801E6120)(0LL, 8225LL, 4LL, &v1449);
                 while ( _InterlockedCompareExchange(&dword_1801EAC94, 1, 0) )
                 {
                   ;
@@ -4852,7 +4851,7 @@ LABEL_1190:
                 ((void (__fastcall *)(_QWORD, LPVOID))off_1801E61B0[0])(0LL, v1282);
 LABEL_1200:
                 ATL::CHandle::~CHandle((void **)&ii);
-                *(_OWORD *)v1352 = 0LL;
+                *(_OWORD *)v1351 = 0LL;
                 LODWORD(Ptr) = 0;
                 i2 = 0LL;
                 v897 = GetProcessHeap();
@@ -4926,7 +4925,7 @@ LABEL_1200:
                 {
                   goto LABEL_1551;
                 }
-                v1352[1] = ullAddend;
+                v1351[1] = ullAddend;
                 v914 = ullAddend;
                 v915 = GetProcessHeap();
                 v916 = HeapAlloc(v915, 8u, v914);
@@ -4934,8 +4933,8 @@ LABEL_1200:
                 {
                   goto LABEL_1551;
                 }
-                *(_QWORD *)&v1352[2] = v916;
-                v1352[0] = 0;
+                *(_QWORD *)&v1351[2] = v916;
+                v1351[0] = 0;
                 LODWORD(v1297) = 0;
                 Src = 0LL;
                 v1279 = (ULONGLONG)v916;
@@ -4944,13 +4943,13 @@ LABEL_1200:
                 v917 = 0LL;
                 LODWORD(ullAddend) = 0;
                 if ( RtlULongLongAdd((ULONGLONG)v916, 4uLL, &v1297) < 0
-                  || (unsigned __int64)(v919 + 2) > *(_QWORD *)&v1352[2] + (unsigned __int64)v1352[1] )
+                  || (unsigned __int64)(v919 + 2) > *(_QWORD *)&v1351[2] + (unsigned __int64)v1351[1] )
                 {
                   goto LABEL_1551;
                 }
                 *v919 = v918;
                 *(_DWORD *)v1297 = v918;
-                v921 = ++v1352[0];
+                v921 = ++v1351[0];
                 LODWORD(v1297) = 0;
                 Src = 0LL;
                 if ( v904 )
@@ -4964,10 +4963,10 @@ LABEL_1200:
                 {
                   goto LABEL_1551;
                 }
-                if ( *(_QWORD *)&v1352[2] )
+                if ( *(_QWORD *)&v1351[2] )
                 {
-                  v923 = *(UINT **)&v1352[2];
-                  v1279 = *(_QWORD *)&v1352[2];
+                  v923 = *(UINT **)&v1351[2];
+                  v1279 = *(_QWORD *)&v1351[2];
                   while ( (unsigned int)v917 < v921 )
                   {
                     LODWORD(ullAddend) = 0;
@@ -4981,7 +4980,7 @@ LABEL_1200:
                   }
                   v917 = 0LL;
                   if ( RtlULongLongAdd((ULONGLONG)v923, 4uLL, &v1297) < 0
-                    || (unsigned __int64)v925 + v926 + 4 > *(_QWORD *)&v1352[2] + (unsigned __int64)v1352[1] )
+                    || (unsigned __int64)v925 + v926 + 4 > *(_QWORD *)&v1351[2] + (unsigned __int64)v1351[1] )
                   {
                     goto LABEL_1551;
                   }
@@ -4995,22 +4994,22 @@ LABEL_1200:
                 else
                 {
                   LODWORD(ullAddend) = 0;
-                  if ( RtlUIntAdd(4u, v920, (UINT *)&ullAddend) < 0 || RtlUIntAdd(v1352[1], ullAddend, &v1352[1]) < 0 )
+                  if ( RtlUIntAdd(4u, v920, (UINT *)&ullAddend) < 0 || RtlUIntAdd(v1351[1], ullAddend, &v1351[1]) < 0 )
                   {
                     goto LABEL_1551;
                   }
                 }
-                v927 = ++v1352[0];
+                v927 = ++v1351[0];
                 LODWORD(v1297) = 0;
                 Src = 0LL;
                 if ( !v128 )
                 {
                   goto LABEL_1551;
                 }
-                if ( *(_QWORD *)&v1352[2] )
+                if ( *(_QWORD *)&v1351[2] )
                 {
-                  v930 = *(UINT **)&v1352[2];
-                  v1279 = *(_QWORD *)&v1352[2];
+                  v930 = *(UINT **)&v1351[2];
+                  v1279 = *(_QWORD *)&v1351[2];
                   v931 = 0;
                   while ( v931 < v927 )
                   {
@@ -5024,7 +5023,7 @@ LABEL_1200:
                     v930 = (UINT *)v1279;
                   }
                   if ( RtlULongLongAdd((ULONGLONG)v930, 4uLL, &v1297) < 0
-                    || (unsigned __int64)(v934 + 3) > *(_QWORD *)&v1352[2] + (unsigned __int64)v1352[1] )
+                    || (unsigned __int64)(v934 + 3) > *(_QWORD *)&v1351[2] + (unsigned __int64)v1351[1] )
                   {
                     goto LABEL_1551;
                   }
@@ -5036,19 +5035,19 @@ LABEL_1200:
                 else
                 {
                   LODWORD(ullAddend) = 0;
-                  if ( RtlUIntAdd(v922, 8u, (UINT *)&ullAddend) < 0 || RtlUIntAdd(v1352[1], ullAddend, &v1352[1]) < 0 )
+                  if ( RtlUIntAdd(v922, 8u, (UINT *)&ullAddend) < 0 || RtlUIntAdd(v1351[1], ullAddend, &v1351[1]) < 0 )
                   {
                     goto LABEL_1551;
                   }
                 }
-                v935 = v929 + v1352[0];
-                v1352[0] += v929;
+                v935 = v929 + v1351[0];
+                v1351[0] += v929;
                 LODWORD(v1297) = 0;
                 Src = 0LL;
-                if ( *(_QWORD *)&v1352[2] )
+                if ( *(_QWORD *)&v1351[2] )
                 {
-                  v938 = *(UINT **)&v1352[2];
-                  v1279 = *(_QWORD *)&v1352[2];
+                  v938 = *(UINT **)&v1351[2];
+                  v1279 = *(_QWORD *)&v1351[2];
                   v939 = 0;
                   while ( v939 < v935 )
                   {
@@ -5062,23 +5061,23 @@ LABEL_1200:
                     v938 = (UINT *)v1279;
                   }
                   if ( RtlULongLongAdd((ULONGLONG)v938, 4uLL, &v1297) < 0
-                    || (unsigned __int64)(v942 + 3) > *(_QWORD *)&v1352[2] + (unsigned __int64)v1352[1] )
+                    || (unsigned __int64)(v942 + 3) > *(_QWORD *)&v1351[2] + (unsigned __int64)v1351[1] )
                   {
                     goto LABEL_1551;
                   }
                   *v942 = 8;
                   *(_QWORD *)v1297 = ii;
-                  ++v1352[0];
+                  ++v1351[0];
                   v936 = 4;
                 }
                 else
                 {
                   LODWORD(ullAddend) = 0;
-                  if ( RtlUIntAdd(v928, 8u, (UINT *)&ullAddend) < 0 || RtlUIntAdd(v1352[1], ullAddend, &v1352[1]) < 0 )
+                  if ( RtlUIntAdd(v928, 8u, (UINT *)&ullAddend) < 0 || RtlUIntAdd(v1351[1], ullAddend, &v1351[1]) < 0 )
                   {
                     goto LABEL_1551;
                   }
-                  v1352[0] += v937;
+                  v1351[0] += v937;
                 }
                 LODWORD(ullAddend) = 0;
                 if ( RtlUIntAdd(v936, v936, (UINT *)&ullAddend) < 0
@@ -5088,13 +5087,13 @@ LABEL_1200:
 LABEL_1551:
                   v1199 = (void *)i2;
 LABEL_1552:
-                  *(_QWORD *)v1352 = 0LL;
-                  v1206 = *(void **)&v1352[2];
-                  if ( *(_QWORD *)&v1352[2] )
+                  *(_QWORD *)v1351 = 0LL;
+                  v1206 = *(void **)&v1351[2];
+                  if ( *(_QWORD *)&v1351[2] )
                   {
                     v1207 = GetProcessHeap();
                     HeapFree(v1207, 0, v1206);
-                    *(_QWORD *)&v1352[2] = 0LL;
+                    *(_QWORD *)&v1351[2] = 0LL;
                   }
                   if ( v1199 )
                   {
@@ -5123,7 +5122,7 @@ LABEL_1552:
                 v1283 = 0LL;
                 v1288 = __rdtsc();
                 v1309 = 8;
-                v945 = RtlUIntAdd(8u, v1352[1], &v1309);
+                v945 = RtlUIntAdd(8u, v1351[1], &v1309);
                 if ( v945 >= 0 )
                 {
                   v947 = (v1309 + 7) & 0xFFFFFFF8;
@@ -5142,12 +5141,12 @@ LABEL_1552:
                     goto LABEL_1535;
                   }
                   pcchLength = (size_t)v950;
-                  *v950 = v1352[0];
+                  *v950 = v1351[0];
                   v945 = RtlULongLongAdd((ULONGLONG)v950, 4uLL, &pcchLength);
                   pullResult = v952;
                   if ( v945 < 0
                     || (v953 = pcchLength,
-                        *(_DWORD *)pcchLength = v1352[1],
+                        *(_DWORD *)pcchLength = v1351[1],
                         v945 = RtlULongLongAdd(v953, v951, &pcchLength),
                         pullResult = v954,
                         v945 < 0) )
@@ -5159,7 +5158,7 @@ LABEL_1552:
                   else
                   {
                     *(_QWORD *)(v1309 + v954 - 8) = v1288;
-                    memcpy_0((void *)pcchLength, *(const void **)&v1352[2], v1352[1]);
+                    memcpy_0((void *)pcchLength, *(const void **)&v1351[2], v1351[1]);
                     ii = v1287;
                     v946 = v1309;
                     LODWORD(Size) = v1309;
@@ -5548,10 +5547,10 @@ LABEL_1329:
                       v955 = RtlUIntAdd(v1044, 8u, &v1311);
                       if ( v955 >= 0 )
                       {
-                        if ( *(_QWORD *)&v1352[2] && v1352[0] > 1 )
+                        if ( *(_QWORD *)&v1351[2] && v1351[0] > 1 )
                         {
-                          v1045 = *(LPCWSTR *)&v1352[2];
-                          v1281 = *(LPCWSTR *)&v1352[2];
+                          v1045 = *(LPCWSTR *)&v1351[2];
+                          v1281 = *(LPCWSTR *)&v1351[2];
                           v1046 = 0;
                           v1031 = (void *)ii;
                           v1047 = 4LL;
@@ -5579,13 +5578,13 @@ LABEL_1329:
                           v955 = RtlULongLongAdd((ULONGLONG)v1045, 4uLL, (ULONGLONG *)&v1281);
                           if ( v955 >= 0 )
                           {
-                            if ( v1352[0] <= 2 )
+                            if ( v1351[0] <= 2 )
                             {
                               v955 = -1073741811;
                               goto LABEL_1511;
                             }
-                            v1050 = *(LPCWSTR *)&v1352[2];
-                            v1281 = *(LPCWSTR *)&v1352[2];
+                            v1050 = *(LPCWSTR *)&v1351[2];
+                            v1281 = *(LPCWSTR *)&v1351[2];
                             v1051 = 0;
                             while ( 1 )
                             {
@@ -5646,8 +5645,8 @@ LABEL_1329:
                                           v1061 = (void *)ii;
                                           goto LABEL_1364;
                                         }
+                                        v1353 = 0LL;
                                         v1354 = 0LL;
-                                        v1355 = 0LL;
                                         hModule = 0LL;
                                         v1061 = (void *)ii;
                                         if ( !ii )
@@ -5659,19 +5658,19 @@ LABEL_1364:
                                           Src = v1061;
                                           goto LABEL_1511;
                                         }
-                                        *(_QWORD *)&v1354 = ii;
-                                        LODWORD(v1355) = (_DWORD)psz;
-                                        *((_QWORD *)&v1354 + 1) = v1060;
-                                        *(_QWORD *)((char *)&v1355 + 4) = v1058;
+                                        *(_QWORD *)&v1353 = ii;
+                                        LODWORD(v1354) = (_DWORD)psz;
+                                        *((_QWORD *)&v1353 + 1) = v1060;
+                                        *(_QWORD *)((char *)&v1354 + 4) = v1058;
                                         if ( GetModuleHandleExW(1u, L"ntdll.dll", &hModule)
                                           && (v1063 = GetProcAddress(hModule, "NtQuerySystemInformation")) != 0LL )
                                         {
-                                          v1064 = v1063(134LL, &v1354);
+                                          v1064 = v1063(134LL, &v1353);
                                           v955 = v1064 | 0x10000000;
                                           LODWORD(ullAddend) = v1058;
                                           if ( v1064 >= 0 )
                                           {
-                                            v1065 = DWORD1(v1355);
+                                            v1065 = DWORD1(v1354);
                                             v1066 = (void *)ii;
                                             v1067 = v1287;
                                             v1068 = v1288;
@@ -6500,52 +6499,52 @@ LABEL_1512:
                 HeapFree(v1176, 0, v1031);
                 goto LABEL_1513;
               }
-              v667 = v1349;
-              lpModuleName = (LPCWSTR)v1349;
-              v1373 = v128;
-              memset_0(v1374, 0, 0x64uLL);
+              v667 = v1348;
+              lpModuleName = (LPCWSTR)v1348;
+              v1372 = v128;
+              memset_0(v1373, 0, 0x64uLL);
               v668 = ((__int64 (__fastcall *)(LPVOID, __int64))off_1801E60A0[0])(v1282, 7LL);
               v128 = 0LL;
-              if ( v668 && ((unsigned int (__fastcall *)(__int64, __int64, int *))off_1801E60B8[0])(v668, 104LL, &v1373) )
+              if ( v668 && ((unsigned int (__fastcall *)(__int64, __int64, int *))off_1801E60B8[0])(v668, 104LL, &v1372) )
               {
-                if ( v1375 != 32 || !v1376 || v1374[0] <= 0 || v1374[1] <= 0 )
+                if ( v1374 != 32 || !v1375 || v1373[0] <= 0 || v1373[1] <= 0 )
                 {
                   v664 = 0;
                 }
                 if ( v664 )
                 {
 LABEL_908:
+                  ((void (__fastcall *)(__m128i *, _QWORD, _QWORD))off_1801E61A0)(&v1397, v667, HIDWORD(lpModuleName));
                   ((void (__fastcall *)(__m128i *, _QWORD, _QWORD))off_1801E61A0)(&v1398, v667, HIDWORD(lpModuleName));
-                  ((void (__fastcall *)(__m128i *, _QWORD, _QWORD))off_1801E61A0)(&v1399, v667, HIDWORD(lpModuleName));
                   if ( v571 == 1 )
                   {
-                    dwBytes = ((__int64 (__fastcall *)(_QWORD))off_1801E6078[0])(v1390 == 0 ? 0xB26720 : 0);
+                    dwBytes = ((__int64 (__fastcall *)(_QWORD))off_1801E6078[0])(v1389 == 0 ? 0xB26720 : 0);
                   }
 LABEL_910:
                   v703 = v1282;
                   LODWORD(v1289) = ((__int64 (__fastcall *)(LPVOID, __int64))off_1801E60D0)(v1282, 1LL);
                   v704 = 2064;
-                  if ( v1389 )
+                  if ( v1388 )
                   {
                     v704 = 133138;
                   }
                   v1274[0] = v704;
                   if ( v664 )
                   {
-                    LODWORD(ullAugend) = v1390;
-                    lpModuleName = v1394;
-                    v705 = v1391;
-                    v1377 = 0;
-                    memset_0(v1378, 0, 0x64uLL);
-                    v1380 = 0;
-                    memset_0(v1381, 0, 0x64uLL);
+                    LODWORD(ullAugend) = v1389;
+                    lpModuleName = v1393;
+                    v705 = v1390;
+                    v1376 = 0;
+                    memset_0(v1377, 0, 0x64uLL);
+                    v1379 = 0;
+                    memset_0(v1380, 0, 0x64uLL);
                     v1283 = 0LL;
                     puResult[1] = 0;
                     uAugend[0] = 0;
-                    memset(v1426, 0, sizeof(v1426));
-                    v1427 = 0LL;
-                    v1428 = 0;
-                    v1404 = 0LL;
+                    memset(v1425, 0, sizeof(v1425));
+                    v1426 = 0LL;
+                    v1427 = 0;
+                    v1403 = 0LL;
                     if ( !v705 )
                     {
                       goto LABEL_997;
@@ -6553,11 +6552,11 @@ LABEL_910:
                     v706 = ((__int64 (__fastcall *)(LPVOID, __int64))off_1801E60A0[0])(v703, 7LL);
                     if ( v706 )
                     {
-                      if ( ((unsigned int (__fastcall *)(__int64, __int64, int *))off_1801E60B8[0])(v706, 104LL, &v1377) )
+                      if ( ((unsigned int (__fastcall *)(__int64, __int64, int *))off_1801E60B8[0])(v706, 104LL, &v1376) )
                       {
-                        v1283 = v1379;
-                        puResult[1] = v1378[0];
-                        uAugend[0] = v1378[1];
+                        v1283 = v1378;
+                        puResult[1] = v1377[0];
+                        uAugend[0] = v1377[1];
                       }
                       v707 = ((__int64 (__fastcall *)(LPVOID))off_1801E6060[0])(v703);
                       v708 = v707;
@@ -6565,13 +6564,13 @@ LABEL_910:
                       if ( v707 )
                       {
                         v1328 = 0LL;
-                        LODWORD(v1426[0]) = 40;
-                        DWORD1(v1426[0]) = v1398.m128i_i32[2] - v1398.m128i_i32[0];
-                        DWORD2(v1426[0]) = v1398.m128i_i32[1] - v1398.m128i_i32[3];
-                        HIDWORD(v1426[0]) = 2097153;
+                        LODWORD(v1425[0]) = 40;
+                        DWORD1(v1425[0]) = v1397.m128i_i32[2] - v1397.m128i_i32[0];
+                        DWORD2(v1425[0]) = v1397.m128i_i32[1] - v1397.m128i_i32[3];
+                        HIDWORD(v1425[0]) = 2097153;
                         v709 = ((__int64 (__fastcall *)(ULONGLONG, _OWORD *, _QWORD, __int64 *, _QWORD, _DWORD))off_1801E6068[0])(
                                  v707,
-                                 v1426,
+                                 v1425,
                                  0LL,
                                  &v1328,
                                  0LL,
@@ -6580,15 +6579,15 @@ LABEL_910:
                         v1287 = v709;
                         if ( v709 )
                         {
-                          v713 = ((__int64 (__fastcall *)(SIZE_T, __int64, int *))off_1801E60B8[0])(v709, 104LL, &v1380);
+                          v713 = ((__int64 (__fastcall *)(SIZE_T, __int64, int *))off_1801E60B8[0])(v709, 104LL, &v1379);
                           v714 = 0LL;
                           if ( v713 )
                           {
-                            v714 = v1382;
+                            v714 = v1381;
                           }
                           Ptr = v714;
-                          DWORD2(v1404) = v1398.m128i_i32[2] - v1398.m128i_i32[0];
-                          HIDWORD(v1404) = v1398.m128i_i32[3] - v1398.m128i_i32[1];
+                          DWORD2(v1403) = v1397.m128i_i32[2] - v1397.m128i_i32[0];
+                          HIDWORD(v1403) = v1397.m128i_i32[3] - v1397.m128i_i32[1];
                           ((void (__fastcall *)(ULONGLONG, SIZE_T))off_1801E60C8)(v708, v710);
                           ((void (__fastcall *)(ULONGLONG, __int64))off_1801E60D0)(v708, 1LL);
                           lpModuleName = (LPCWSTR)((__int64 (__fastcall *)(ULONGLONG, LPCWSTR))off_1801E60C8)(
@@ -6596,13 +6595,13 @@ LABEL_910:
                                                     lpModuleName);
                           v715 = off_1801E6138[0];
                           v716 = ((__int64 (__fastcall *)(_QWORD))off_1801E60C0[0])(0LL);
-                          ((void (__fastcall *)(ULONGLONG, __int128 *, __int64))v715)(v708, &v1404, v716);
+                          ((void (__fastcall *)(ULONGLONG, __int128 *, __int64))v715)(v708, &v1403, v716);
                           v717 = 0;
                           ((void (__fastcall *)(ULONGLONG, void *, __int64, __int128 *, UINT, _QWORD))off_1801E6128)(
                             v708,
                             v705,
                             0xFFFFFFFFLL,
-                            &v1404,
+                            &v1403,
                             v1274[0],
                             0LL);
                           if ( (_DWORD)v1290 == 1 )
@@ -6620,42 +6619,42 @@ LABEL_910:
                           {
                             LODWORD(ullAugend) = -5723992;
                           }
-                          v718 = -v1398.m128i_i32[0];
-                          if ( v1398.m128i_i32[0] >= 0 )
+                          v718 = -v1397.m128i_i32[0];
+                          if ( v1397.m128i_i32[0] >= 0 )
                           {
                             v718 = 0;
                           }
                           v719 = 0;
-                          if ( v1398.m128i_i32[0] >= 0 )
+                          if ( v1397.m128i_i32[0] >= 0 )
                           {
-                            v719 = v1398.m128i_i32[0];
+                            v719 = v1397.m128i_i32[0];
                           }
-                          v720 = -v1398.m128i_i32[1];
-                          if ( v1398.m128i_i32[1] >= 0 )
+                          v720 = -v1397.m128i_i32[1];
+                          if ( v1397.m128i_i32[1] >= 0 )
                           {
                             v720 = 0;
-                            v717 = v1398.m128i_i32[1];
+                            v717 = v1397.m128i_i32[1];
                           }
                           v1284 = v717;
                           v721 = (int)puResult[1];
-                          v722 = DWORD2(v1404) - v718;
-                          if ( DWORD2(v1404) - v718 >= (signed __int32)(puResult[1] - v719) )
+                          v722 = DWORD2(v1403) - v718;
+                          if ( DWORD2(v1403) - v718 >= (signed __int32)(puResult[1] - v719) )
                           {
                             v722 = puResult[1] - v719;
                           }
                           puResult[1] = v722;
-                          v723 = HIDWORD(v1404) - v720;
-                          if ( HIDWORD(v1404) - v720 >= (signed __int32)(uAugend[0] - v717) )
+                          v723 = HIDWORD(v1403) - v720;
+                          if ( HIDWORD(v1403) - v720 >= (signed __int32)(uAugend[0] - v717) )
                           {
                             v723 = uAugend[0] - v717;
                           }
                           v711 = 0;
                           if ( v722 > 0 && v723 > 0 )
                           {
-                            ullAddend = 4LL * SDWORD2(v1404);
+                            ullAddend = 4LL * SDWORD2(v1403);
                             Size = v721;
                             psz = (STRSAFE_PCNZWCH)(unsigned int)v723;
-                            v724 = (unsigned __int8 *)Ptr + 4 * v718 + 4 * (__int64)(v720 * DWORD2(v1404));
+                            v724 = (unsigned __int8 *)Ptr + 4 * v718 + 4 * (__int64)(v720 * DWORD2(v1403));
                             Ptr = v724;
                             v725 = v1283 + 4 * (v719 + (__int64)(v1284 * (int)v721));
                             v1283 = v725;
@@ -6737,20 +6736,20 @@ LABEL_910:
                         {
                           goto LABEL_996;
                         }
-                        LODWORD(ullAugend) = v1390;
-                        lpModuleName = v1395;
-                        v733 = v1392;
-                        v1383 = 0;
-                        memset_0(v1384, 0, 0x64uLL);
-                        v1386 = 0;
-                        memset_0(v1387, 0, 0x64uLL);
+                        LODWORD(ullAugend) = v1389;
+                        lpModuleName = v1394;
+                        v733 = v1391;
+                        v1382 = 0;
+                        memset_0(v1383, 0, 0x64uLL);
+                        v1385 = 0;
+                        memset_0(v1386, 0, 0x64uLL);
                         v1283 = 0LL;
                         puResult[1] = 0;
                         uAugend[0] = 0;
-                        memset(v1432, 0, sizeof(v1432));
-                        v1433 = 0LL;
-                        v1434 = 0;
-                        v1405 = 0LL;
+                        memset(v1431, 0, sizeof(v1431));
+                        v1432 = 0LL;
+                        v1433 = 0;
+                        v1404 = 0LL;
                         if ( !v733 )
                         {
                           goto LABEL_996;
@@ -6762,24 +6761,24 @@ LABEL_910:
                           if ( ((unsigned int (__fastcall *)(__int64, __int64, int *))off_1801E60B8[0])(
                                  v735,
                                  104LL,
-                                 &v1383) )
+                                 &v1382) )
                           {
-                            v1283 = v1385;
-                            puResult[1] = v1384[0];
-                            uAugend[0] = v1384[1];
+                            v1283 = v1384;
+                            puResult[1] = v1383[0];
+                            uAugend[0] = v1383[1];
                           }
                           v736 = ((__int64 (__fastcall *)(LPVOID))off_1801E6060[0])(v734);
                           v1288 = v736;
                           if ( v736 )
                           {
                             v1329 = 0LL;
-                            LODWORD(v1432[0]) = 40;
-                            DWORD1(v1432[0]) = v1399.m128i_i32[2] - v1399.m128i_i32[0];
-                            DWORD2(v1432[0]) = v1399.m128i_i32[1] - v1399.m128i_i32[3];
-                            HIDWORD(v1432[0]) = 2097153;
+                            LODWORD(v1431[0]) = 40;
+                            DWORD1(v1431[0]) = v1398.m128i_i32[2] - v1398.m128i_i32[0];
+                            DWORD2(v1431[0]) = v1398.m128i_i32[1] - v1398.m128i_i32[3];
+                            HIDWORD(v1431[0]) = 2097153;
                             v737 = ((__int64 (__fastcall *)(__int64, _OWORD *, _QWORD, __int64 *, _QWORD, _DWORD))off_1801E6068[0])(
                                      v736,
-                                     v1432,
+                                     v1431,
                                      0LL,
                                      &v1329,
                                      0LL,
@@ -6827,15 +6826,15 @@ LABEL_1056:
                             v741 = ((__int64 (__fastcall *)(SIZE_T, __int64, int *))off_1801E60B8[0])(
                                      v737,
                                      104LL,
-                                     &v1386);
+                                     &v1385);
                             v742 = 0LL;
                             if ( v741 )
                             {
-                              v742 = v1388;
+                              v742 = v1387;
                             }
                             Ptr = v742;
-                            DWORD2(v1405) = v1399.m128i_i32[2] - v1399.m128i_i32[0];
-                            HIDWORD(v1405) = v1399.m128i_i32[3] - v1399.m128i_i32[1];
+                            DWORD2(v1404) = v1398.m128i_i32[2] - v1398.m128i_i32[0];
+                            HIDWORD(v1404) = v1398.m128i_i32[3] - v1398.m128i_i32[1];
                             ((void (__fastcall *)(__int64, SIZE_T))off_1801E60C8)(v736, v738);
                             ((void (__fastcall *)(__int64, __int64))off_1801E60D0)(v736, 1LL);
                             lpModuleName = (LPCWSTR)((__int64 (__fastcall *)(__int64, LPCWSTR))off_1801E60C8)(
@@ -6843,13 +6842,13 @@ LABEL_1056:
                                                       lpModuleName);
                             v743 = off_1801E6138[0];
                             v744 = ((__int64 (__fastcall *)(_QWORD))off_1801E60C0[0])(0LL);
-                            ((void (__fastcall *)(__int64, __int128 *, __int64))v743)(v736, &v1405, v744);
+                            ((void (__fastcall *)(__int64, __int128 *, __int64))v743)(v736, &v1404, v744);
                             v745 = 0;
                             ((void (__fastcall *)(__int64, void *, __int64, __int128 *, UINT, _QWORD))off_1801E6128)(
                               v736,
                               v733,
                               0xFFFFFFFFLL,
-                              &v1405,
+                              &v1404,
                               v1274[0],
                               0LL);
                             if ( (_DWORD)v1290 == 1 )
@@ -6858,41 +6857,41 @@ LABEL_1056:
                               {
                                 LODWORD(v1290) = 0xFFFFFF;
 LABEL_972:
-                                v747 = -v1399.m128i_i32[0];
-                                if ( v1399.m128i_i32[0] >= 0 )
+                                v747 = -v1398.m128i_i32[0];
+                                if ( v1398.m128i_i32[0] >= 0 )
                                 {
                                   v747 = 0;
                                 }
                                 v748 = 0;
-                                if ( v1399.m128i_i32[0] >= 0 )
+                                if ( v1398.m128i_i32[0] >= 0 )
                                 {
-                                  v748 = v1399.m128i_i32[0];
+                                  v748 = v1398.m128i_i32[0];
                                 }
-                                v749 = -v1399.m128i_i32[1];
-                                if ( v1399.m128i_i32[1] >= 0 )
+                                v749 = -v1398.m128i_i32[1];
+                                if ( v1398.m128i_i32[1] >= 0 )
                                 {
                                   v749 = 0;
-                                  v745 = v1399.m128i_i32[1];
+                                  v745 = v1398.m128i_i32[1];
                                 }
                                 v1274[0] = v745;
-                                v750 = DWORD2(v1405) - v747;
-                                if ( DWORD2(v1405) - v747 >= (signed __int32)(puResult[1] - v748) )
+                                v750 = DWORD2(v1404) - v747;
+                                if ( DWORD2(v1404) - v747 >= (signed __int32)(puResult[1] - v748) )
                                 {
                                   v750 = puResult[1] - v748;
                                 }
                                 LODWORD(ullAugend) = v750;
-                                v751 = HIDWORD(v1405) - v749;
-                                if ( HIDWORD(v1405) - v749 >= (signed __int32)(uAugend[0] - v745) )
+                                v751 = HIDWORD(v1404) - v749;
+                                if ( HIDWORD(v1404) - v749 >= (signed __int32)(uAugend[0] - v745) )
                                 {
                                   v751 = uAugend[0] - v745;
                                 }
                                 v740 = 0;
                                 if ( v750 > 0 && v751 > 0 )
                                 {
-                                  ullAddend = 4LL * SDWORD2(v1405);
+                                  ullAddend = 4LL * SDWORD2(v1404);
                                   Size = (int)puResult[1];
                                   psz = (STRSAFE_PCNZWCH)(unsigned int)v751;
-                                  v752 = (unsigned __int8 *)Ptr + 4 * v747 + 4 * (__int64)(v749 * DWORD2(v1405));
+                                  v752 = (unsigned __int8 *)Ptr + 4 * v747 + 4 * (__int64)(v749 * DWORD2(v1404));
                                   Ptr = v752;
                                   v753 = v1283 + 4 * (v748 + (__int64)(v1274[0] * puResult[1]));
                                   v1283 = v753;
@@ -6977,7 +6976,7 @@ LABEL_996:
                     v128 = 0LL;
                     goto LABEL_997;
                   }
-                  if ( v1390 || (v776 = -64, v571 == 1) )
+                  if ( v1389 || (v776 = -64, v571 == 1) )
                   {
                     v776 = -1;
                   }
@@ -6996,55 +6995,55 @@ LABEL_996:
                   }
                   if ( (_DWORD)v1290 == 1 )
                   {
-                    v778 = v1399.m128i_i32[2] - v1399.m128i_i32[0];
-                    if ( v1399.m128i_i32[2] - v1399.m128i_i32[0] <= v1398.m128i_i32[2] - v1398.m128i_i32[0] )
+                    v778 = v1398.m128i_i32[2] - v1398.m128i_i32[0];
+                    if ( v1398.m128i_i32[2] - v1398.m128i_i32[0] <= v1397.m128i_i32[2] - v1397.m128i_i32[0] )
                     {
-                      v778 = v1398.m128i_i32[2] - v1398.m128i_i32[0];
+                      v778 = v1397.m128i_i32[2] - v1397.m128i_i32[0];
                     }
                     uAddend = v778;
-                    v779 = v1399.m128i_i32[3] - v1398.m128i_i32[1];
-                    v1294 = v1399.m128i_i32[3] - v1398.m128i_i32[1];
+                    v779 = v1398.m128i_i32[3] - v1397.m128i_i32[1];
+                    v1294 = v1398.m128i_i32[3] - v1397.m128i_i32[1];
                     v780 = 0;
-                    if ( v1389 )
+                    if ( v1388 )
                     {
-                      v777 = v1398.m128i_i32[0] + v778 - v1398.m128i_i32[2];
+                      v777 = v1397.m128i_i32[0] + v778 - v1397.m128i_i32[2];
                       puResult[1] = v777;
-                      v1284 = v1399.m128i_i32[0] + v778 - v1399.m128i_i32[2];
+                      v1284 = v1398.m128i_i32[0] + v778 - v1398.m128i_i32[2];
                       v780 = v777;
                       LODWORD(v128) = v1284;
                     }
-                    v781 = v1398.m128i_i32[2] + v780 - v1398.m128i_i32[0];
-                    LODWORD(v1302) = v1398.m128i_i32[3] - v1398.m128i_i32[1];
-                    v782 = v1399.m128i_i32[2] + v128 - v1399.m128i_i32[0];
-                    LODWORD(pcchLength) = v1399.m128i_i32[1] - v1398.m128i_i32[1];
-                    LODWORD(psz) = v1399.m128i_i32[3] - v1398.m128i_i32[1];
+                    v781 = v1397.m128i_i32[2] + v780 - v1397.m128i_i32[0];
+                    LODWORD(v1302) = v1397.m128i_i32[3] - v1397.m128i_i32[1];
+                    v782 = v1398.m128i_i32[2] + v128 - v1398.m128i_i32[0];
+                    LODWORD(pcchLength) = v1398.m128i_i32[1] - v1397.m128i_i32[1];
+                    LODWORD(psz) = v1398.m128i_i32[3] - v1397.m128i_i32[1];
                   }
                   else
                   {
-                    v778 = DWORD2(v1349);
-                    uAddend = DWORD2(v1349);
-                    v779 = HIDWORD(v1349);
-                    v1294 = HIDWORD(v1349);
-                    LODWORD(v1302) = _mm_cvtsi128_si32(_mm_srli_si128(v1398, 12));
-                    v781 = _mm_cvtsi128_si32(_mm_srli_si128(v1398, 8));
-                    uAugend[0] = _mm_cvtsi128_si32(_mm_srli_si128(v1398, 4));
-                    v777 = _mm_cvtsi128_si32(v1398);
+                    v778 = DWORD2(v1348);
+                    uAddend = DWORD2(v1348);
+                    v779 = HIDWORD(v1348);
+                    v1294 = HIDWORD(v1348);
+                    LODWORD(v1302) = _mm_cvtsi128_si32(_mm_srli_si128(v1397, 12));
+                    v781 = _mm_cvtsi128_si32(_mm_srli_si128(v1397, 8));
+                    uAugend[0] = _mm_cvtsi128_si32(_mm_srli_si128(v1397, 4));
+                    v777 = _mm_cvtsi128_si32(v1397);
                     puResult[1] = v777;
-                    LODWORD(psz) = _mm_cvtsi128_si32(_mm_srli_si128(v1399, 12));
-                    v782 = _mm_cvtsi128_si32(_mm_srli_si128(v1399, 8));
-                    LODWORD(pcchLength) = _mm_cvtsi128_si32(_mm_srli_si128(v1399, 4));
-                    v1284 = _mm_cvtsi128_si32(v1399);
+                    LODWORD(psz) = _mm_cvtsi128_si32(_mm_srli_si128(v1398, 12));
+                    v782 = _mm_cvtsi128_si32(_mm_srli_si128(v1398, 8));
+                    LODWORD(pcchLength) = _mm_cvtsi128_si32(_mm_srli_si128(v1398, 4));
+                    v1284 = _mm_cvtsi128_si32(v1398);
                   }
                   LODWORD(pullResult) = v782;
                   v1330 = 0LL;
-                  memset(&v1435[4], 0, 28);
-                  v1435[0] = 40;
-                  v1435[1] = v778;
-                  v1435[2] = -v779;
-                  v1435[3] = 2097153;
+                  memset(&v1434[4], 0, 28);
+                  v1434[0] = 40;
+                  v1434[1] = v778;
+                  v1434[2] = -v779;
+                  v1434[3] = 2097153;
                   v783 = (void *)((__int64 (__fastcall *)(ULONGLONG, _DWORD *, _QWORD, __int64 *, _QWORD, _DWORD))off_1801E6068[0])(
                                    v1279,
-                                   v1435,
+                                   v1434,
                                    0LL,
                                    &v1330,
                                    0LL,
@@ -7067,25 +7066,25 @@ LABEL_997:
                   ((void (__fastcall *)(ULONGLONG, void *))off_1801E60C8)(v1279, v783);
                   if ( (_DWORD)v1290 == 1 && dwBytes )
                   {
-                    v1408 = 0LL;
-                    v1409 = v778;
-                    v1410 = v1294;
-                    ((void (__fastcall *)(ULONGLONG, __int64 *))off_1801E6138[0])(v1279, &v1408);
+                    v1407 = 0LL;
+                    v1408 = v778;
+                    v1409 = v1294;
+                    ((void (__fastcall *)(ULONGLONG, __int64 *))off_1801E6138[0])(v1279, &v1407);
                   }
-                  LODWORD(Size) = v1390;
-                  lpModuleName = v1394;
-                  v1283 = (ULONGLONG)v1391;
-                  v1361 = 0;
-                  memset_0(v1362, 0, 0x64uLL);
-                  v1364 = 0;
-                  memset_0(v1365, 0, 0x64uLL);
+                  LODWORD(Size) = v1389;
+                  lpModuleName = v1393;
+                  v1283 = (ULONGLONG)v1390;
+                  v1360 = 0;
+                  memset_0(v1361, 0, 0x64uLL);
+                  v1363 = 0;
+                  memset_0(v1364, 0, 0x64uLL);
                   v1288 = 0LL;
                   LODWORD(ullAddend) = 0;
                   LODWORD(Ptr) = 0;
-                  memset(v1429, 0, sizeof(v1429));
-                  v1430 = 0LL;
-                  v1431 = 0;
-                  v1406 = 0LL;
+                  memset(v1428, 0, sizeof(v1428));
+                  v1429 = 0LL;
+                  v1430 = 0;
+                  v1405 = 0LL;
                   if ( v1283 )
                   {
                     v784 = ((__int64 (__fastcall *)(ULONGLONG, __int64))off_1801E60A0[0])(v1279, 7LL);
@@ -7093,11 +7092,11 @@ LABEL_997:
                     {
                       goto LABEL_1052;
                     }
-                    if ( ((unsigned int (__fastcall *)(__int64, __int64, int *))off_1801E60B8[0])(v784, 104LL, &v1361) )
+                    if ( ((unsigned int (__fastcall *)(__int64, __int64, int *))off_1801E60B8[0])(v784, 104LL, &v1360) )
                     {
-                      v1288 = v1363;
-                      LODWORD(ullAddend) = v1362[0];
-                      LODWORD(Ptr) = v1362[1];
+                      v1288 = v1362;
+                      LODWORD(ullAddend) = v1361[0];
+                      LODWORD(Ptr) = v1361[1];
                     }
                     v786 = ((__int64 (__fastcall *)(ULONGLONG))off_1801E6060[0])(v1279);
                     v1287 = v786;
@@ -7106,13 +7105,13 @@ LABEL_997:
                       LODWORD(v1302) = v1302 - uAugend[0];
                       v787 = v781 - v777;
                       v1331 = 0LL;
-                      LODWORD(v1429[0]) = 40;
-                      DWORD1(v1429[0]) = v787;
-                      DWORD2(v1429[0]) = -(int)v1302;
-                      HIDWORD(v1429[0]) = 2097153;
+                      LODWORD(v1428[0]) = 40;
+                      DWORD1(v1428[0]) = v787;
+                      DWORD2(v1428[0]) = -(int)v1302;
+                      HIDWORD(v1428[0]) = 2097153;
                       v788 = (const WCHAR *)((__int64 (__fastcall *)(SIZE_T, _OWORD *, _QWORD, __int64 *, _QWORD, _DWORD))off_1801E6068[0])(
                                               v786,
-                                              v1429,
+                                              v1428,
                                               0LL,
                                               &v1331,
                                               0LL,
@@ -7123,14 +7122,14 @@ LABEL_997:
                         v791 = ((__int64 (__fastcall *)(const WCHAR *, __int64, int *))off_1801E60B8[0])(
                                  v788,
                                  104LL,
-                                 &v1364);
+                                 &v1363);
                         v792 = 0LL;
                         if ( v791 )
                         {
-                          v792 = v1366;
+                          v792 = v1365;
                         }
                         i2 = v792;
-                        *((_QWORD *)&v1406 + 1) = __PAIR64__(v1302, v787);
+                        *((_QWORD *)&v1405 + 1) = __PAIR64__(v1302, v787);
                         v793 = v1287;
                         ((void (__fastcall *)(SIZE_T, LPCWSTR))off_1801E60C8)(v1287, v1281);
                         ((void (__fastcall *)(SIZE_T, __int64))off_1801E60D0)(v793, 1LL);
@@ -7139,13 +7138,13 @@ LABEL_997:
                                                   lpModuleName);
                         v794 = off_1801E6138[0];
                         v795 = ((__int64 (__fastcall *)(_QWORD))off_1801E60C0[0])(0LL);
-                        ((void (__fastcall *)(SIZE_T, __int128 *, __int64))v794)(v1287, &v1406, v795);
+                        ((void (__fastcall *)(SIZE_T, __int128 *, __int64))v794)(v1287, &v1405, v795);
                         v790 = 0;
                         ((void (__fastcall *)(SIZE_T, ULONGLONG, __int64, __int128 *, UINT, _QWORD))off_1801E6128)(
                           v1287,
                           v1283,
                           0xFFFFFFFFLL,
-                          &v1406,
+                          &v1405,
                           v1274[0],
                           0LL);
                         if ( (_DWORD)v1290 == 1 )
@@ -7183,23 +7182,23 @@ LABEL_997:
                         {
                           v799 = uAugend[0];
                         }
-                        v800 = DWORD2(v1406) - v796;
-                        if ( DWORD2(v1406) - v796 >= (int)ullAddend - v797 )
+                        v800 = DWORD2(v1405) - v796;
+                        if ( DWORD2(v1405) - v796 >= (int)ullAddend - v797 )
                         {
                           v800 = ullAddend - v797;
                         }
                         puResult[1] = v800;
-                        v801 = HIDWORD(v1406) - v798;
-                        if ( (int)(HIDWORD(v1406) - v798) >= (int)((_DWORD)Ptr - v799) )
+                        v801 = HIDWORD(v1405) - v798;
+                        if ( (int)(HIDWORD(v1405) - v798) >= (int)((_DWORD)Ptr - v799) )
                         {
                           v801 = (_DWORD)Ptr - v799;
                         }
                         if ( v800 > 0 && v801 > 0 )
                         {
-                          v1283 = 4LL * SDWORD2(v1406);
+                          v1283 = 4LL * SDWORD2(v1405);
                           ullAddend = (int)ullAddend;
                           *(_QWORD *)uAugend = (unsigned int)v801;
-                          v802 = i2 + 4 * (v796 + (__int64)(int)(DWORD2(v1406) * v798));
+                          v802 = i2 + 4 * (v796 + (__int64)(int)(DWORD2(v1405) * v798));
                           i2 = v802;
                           v803 = v1288 + 4 * (v797 + (__int64)(int)(ullAddend * v799));
                           v1288 = v803;
@@ -7277,21 +7276,21 @@ LABEL_997:
                       ((void (__fastcall *)(SIZE_T))off_1801E6080[0])(v1287);
                       if ( v790 >= 0 )
                       {
-                        LODWORD(Ptr) = v1390;
-                        i2 = (ULONGLONG)v1395;
-                        v811 = v1392;
-                        v1281 = (LPCWSTR)v1392;
-                        v1367 = 0;
-                        memset_0(v1368, 0, 0x64uLL);
-                        v1370 = 0;
-                        memset_0(v1371, 0, 0x64uLL);
+                        LODWORD(Ptr) = v1389;
+                        i2 = (ULONGLONG)v1394;
+                        v811 = v1391;
+                        v1281 = (LPCWSTR)v1391;
+                        v1366 = 0;
+                        memset_0(v1367, 0, 0x64uLL);
+                        v1369 = 0;
+                        memset_0(v1370, 0, 0x64uLL);
                         lpModuleName = 0LL;
                         LODWORD(ullAddend) = 0;
                         LODWORD(Size) = 0;
-                        memset(v1423, 0, sizeof(v1423));
-                        v1424 = 0LL;
-                        v1425 = 0;
-                        v1407 = 0LL;
+                        memset(v1422, 0, sizeof(v1422));
+                        v1423 = 0LL;
+                        v1424 = 0;
+                        v1406 = 0LL;
                         if ( v811 )
                         {
                           v760 = v1279;
@@ -7301,11 +7300,11 @@ LABEL_997:
                             if ( ((unsigned int (__fastcall *)(__int64, __int64, int *))off_1801E60B8[0])(
                                    v812,
                                    104LL,
-                                   &v1367) )
+                                   &v1366) )
                             {
-                              lpModuleName = v1369;
-                              LODWORD(ullAddend) = v1368[0];
-                              LODWORD(Size) = v1368[1];
+                              lpModuleName = v1368;
+                              LODWORD(ullAddend) = v1367[0];
+                              LODWORD(Size) = v1367[1];
                             }
                             v813 = ((__int64 (__fastcall *)(ULONGLONG))off_1801E6060[0])(v760);
                             v814 = v813;
@@ -7315,13 +7314,13 @@ LABEL_997:
                               v815 = (_DWORD)psz - pcchLength;
                               v816 = v782 - v1284;
                               v1334 = 0LL;
-                              LODWORD(v1423[0]) = 40;
-                              DWORD1(v1423[0]) = v816;
-                              DWORD2(v1423[0]) = pcchLength - (_DWORD)psz;
-                              HIDWORD(v1423[0]) = 2097153;
+                              LODWORD(v1422[0]) = 40;
+                              DWORD1(v1422[0]) = v816;
+                              DWORD2(v1422[0]) = pcchLength - (_DWORD)psz;
+                              HIDWORD(v1422[0]) = 2097153;
                               v817 = ((__int64 (__fastcall *)(ULONGLONG, _OWORD *, _QWORD, __int64 *, _QWORD, _DWORD))off_1801E6068[0])(
                                        v813,
-                                       v1423,
+                                       v1422,
                                        0LL,
                                        &v1334,
                                        0LL,
@@ -7345,26 +7344,26 @@ LABEL_997:
                               v820 = ((__int64 (__fastcall *)(ULONGLONG, __int64, int *))off_1801E60B8[0])(
                                        v817,
                                        104LL,
-                                       &v1370);
+                                       &v1369);
                               v821 = 0LL;
                               if ( v820 )
                               {
-                                v821 = v1372;
+                                v821 = v1371;
                               }
                               v1287 = v821;
-                              *((_QWORD *)&v1407 + 1) = __PAIR64__(v815, v816);
+                              *((_QWORD *)&v1406 + 1) = __PAIR64__(v815, v816);
                               ((void (__fastcall *)(ULONGLONG, ULONGLONG))off_1801E60C8)(v814, v1288);
                               ((void (__fastcall *)(ULONGLONG, __int64))off_1801E60D0)(v814, 1LL);
                               i2 = ((__int64 (__fastcall *)(ULONGLONG, ULONGLONG))off_1801E60C8)(v814, i2);
                               v822 = off_1801E6138[0];
                               v823 = ((__int64 (__fastcall *)(_QWORD))off_1801E60C0[0])(0LL);
-                              ((void (__fastcall *)(ULONGLONG, __int128 *, __int64))v822)(v814, &v1407, v823);
+                              ((void (__fastcall *)(ULONGLONG, __int128 *, __int64))v822)(v814, &v1406, v823);
                               v824 = 0;
                               ((void (__fastcall *)(ULONGLONG, LPCWSTR, __int64, __int128 *, UINT, _QWORD))off_1801E6128)(
                                 v814,
                                 v1281,
                                 0xFFFFFFFFLL,
-                                &v1407,
+                                &v1406,
                                 v1274[0],
                                 0LL);
                               if ( (_DWORD)v1290 == 1 )
@@ -7391,24 +7390,24 @@ LABEL_1119:
                                   }
                                   LODWORD(psz) = v824;
                                   v829 = (int)ullAddend;
-                                  v830 = DWORD2(v1407) - v826;
-                                  if ( DWORD2(v1407) - v826 >= (int)ullAddend - v827 )
+                                  v830 = DWORD2(v1406) - v826;
+                                  if ( DWORD2(v1406) - v826 >= (int)ullAddend - v827 )
                                   {
                                     v830 = ullAddend - v827;
                                   }
                                   LODWORD(ullAddend) = v830;
-                                  v831 = HIDWORD(v1407) - v828;
-                                  if ( HIDWORD(v1407) - v828 >= (int)Size - v824 )
+                                  v831 = HIDWORD(v1406) - v828;
+                                  if ( HIDWORD(v1406) - v828 >= (int)Size - v824 )
                                   {
                                     v831 = Size - v824;
                                   }
                                   v819 = 0;
                                   if ( v830 > 0 && v831 > 0 )
                                   {
-                                    v1281 = (LPCWSTR)(4LL * SDWORD2(v1407));
+                                    v1281 = (LPCWSTR)(4LL * SDWORD2(v1406));
                                     pcchLength = v829;
                                     pullResult = (unsigned int)v831;
-                                    v832 = (char *)(v1287 + 4 * (v826 + (__int64)(v828 * DWORD2(v1407))));
+                                    v832 = (char *)(v1287 + 4 * (v826 + (__int64)(v828 * DWORD2(v1406))));
                                     v1287 = (SIZE_T)v832;
                                     v833 = &lpModuleName[2 * v827 + 2 * (__int64)((int)psz * (int)v829)];
                                     lpModuleName = v833;
@@ -7486,8 +7485,8 @@ LABEL_1140:
                                     {
                                       ((void (__fastcall *)(LPVOID, _QWORD, _QWORD, _QWORD, __int32, ULONGLONG, _DWORD, _DWORD, int))off_1801E6050[0])(
                                         v1282,
-                                        v1398.m128i_u32[0],
-                                        v1398.m128i_u32[1],
+                                        v1397.m128i_u32[0],
+                                        v1397.m128i_u32[1],
                                         v778,
                                         v1294,
                                         v1279,
@@ -7499,8 +7498,8 @@ LABEL_1140:
                                     {
                                       ((void (__fastcall *)(LPVOID, _QWORD, _QWORD, _QWORD, __int32, ULONGLONG, _DWORD, _DWORD, unsigned __int32, __int32, _DWORD))off_1801E6090[0])(
                                         v1282,
-                                        (unsigned int)v1349,
-                                        DWORD1(v1349),
+                                        (unsigned int)v1348,
+                                        DWORD1(v1348),
                                         v778,
                                         v1294,
                                         v1279,
@@ -7559,7 +7558,7 @@ LABEL_1052:
             v1326 = 0LL;
             v1327 = 0LL;
             psz = 0LL;
-            memset(v1358, 0, sizeof(v1358));
+            memset(v1357, 0, sizeof(v1357));
             pcchLength = 0LL;
             v1320 = 0;
             pullResult = 0LL;
@@ -7651,19 +7650,19 @@ LABEL_713:
                   }
 LABEL_722:
                   v588 = v581;
-                  memset(v1413, 0, sizeof(v1413));
+                  memset(v1412, 0, sizeof(v1412));
                   v1274[0] = 0;
                   if ( ((unsigned int (__fastcall *)(_QWORD, _BYTE *, __int64))off_1801E60F8[0])(
                          (unsigned int)dword_1801AFC90[v581],
-                         v1455,
+                         v1454,
                          85LL)
-                    && ((int (__fastcall *)(_BYTE *, __int64, _OWORD *))off_1801E60E0[0])(v1455, 88LL, v1413) > 0 )
+                    && ((int (__fastcall *)(_BYTE *, __int64, _OWORD *))off_1801E60E0[0])(v1454, 88LL, v1412) > 0 )
                   {
-                    v1274[0] = (HIDWORD(v1413[0]) >> 27) & 1;
+                    v1274[0] = (HIDWORD(v1412[0]) >> 27) & 1;
                   }
-                  memset_0(v1360, 0, 0x90uLL);
+                  memset_0(v1359, 0, 0x90uLL);
                   v589 = L"Segoe UI Light";
-                  v590 = (const wchar_t **)&v1359;
+                  v590 = (const wchar_t **)&v1358;
                   v591 = 19LL;
                   do
                   {
@@ -7679,9 +7678,9 @@ LABEL_722:
                     --v591;
                   }
                   while ( v591 );
-                  v1283 = *(_QWORD *)&v1360[8 * byte_1801AFD30[3 * v588] - 8];
-                  v1288 = *(_QWORD *)&v1360[8 * byte_1801AFD30[3 * v588 + 1] - 8];
-                  v1287 = *(_QWORD *)&v1360[8 * byte_1801AFD30[3 * v588 + 2] - 8];
+                  v1283 = *(_QWORD *)&v1359[8 * byte_1801AFD30[3 * v588] - 8];
+                  v1288 = *(_QWORD *)&v1359[8 * byte_1801AFD30[3 * v588 + 1] - 8];
+                  v1287 = *(_QWORD *)&v1359[8 * byte_1801AFD30[3 * v588 + 2] - 8];
                   v593 = (char *)operator new(0x1C90uLL);
                   v594 = v593;
                   if ( !v593 )
@@ -7767,7 +7766,7 @@ LABEL_722:
                   v1327 = 7312LL;
                   v573 = 0;
                   v633 = SP<unsigned short *,SP_MEM<unsigned short *>>::GetPtrAs<unsigned short *>((__int64 *)&v1326);
-                  v635 = (__int64 *)v1358;
+                  v635 = (__int64 *)v1357;
                   v636 = 6LL;
                   v637 = v1289;
                   do
@@ -7806,7 +7805,7 @@ LABEL_722:
                         v128 = 0LL;
                         psz = 0LL;
                         lpModuleName = v650;
-                        v1389 = v1274[0];
+                        v1388 = v1274[0];
                       }
                       else
                       {
@@ -7821,7 +7820,7 @@ LABEL_722:
                             break;
                           }
                         }
-                        v644 = *((_QWORD *)v1358 + i5);
+                        v644 = *((_QWORD *)v1357 + i5);
                         v645 = -1LL;
                         do
                         {
@@ -7920,15 +7919,15 @@ LABEL_768:
                             goto LABEL_787;
                           }
                           v657 = (void **)SP<unsigned short *,SP_MEM<unsigned short *>>::GetPtrAs<unsigned short *>((__int64 *)&lpModuleName);
-                          v1391 = *v657;
-                          v1392 = v657[1];
-                          v1393 = v657[2];
-                          v1350 = 0LL;
-                          LODWORD(v1350) = 16;
+                          v1390 = *v657;
+                          v1391 = v657[1];
+                          v1392 = v657[2];
+                          v1349 = 0LL;
+                          LODWORD(v1349) = 16;
                           if ( !(unsigned int)((__int64 (__fastcall *)(__int64, _QWORD, __int128 *, _QWORD))off_1801E61B8)(
                                                 66LL,
                                                 0LL,
-                                                &v1350,
+                                                &v1349,
                                                 0LL) )
                           {
                             v658 = GetLastError();
@@ -7941,14 +7940,14 @@ LABEL_768:
                             {
                               v573 = -2147467259;
                             }
-                            v1390 = v128;
+                            v1389 = v128;
 LABEL_787:
                             v571 = v1290;
 LABEL_807:
                             ((void (__fastcall *)(_QWORD, ULONGLONG))off_1801E61B0[0])(0LL, ullAddend);
                             goto LABEL_808;
                           }
-                          v1390 = BYTE4(v1350) & 1;
+                          v1389 = BYTE4(v1349) & 1;
                           v659 = v1290;
                           if ( (_DWORD)v1290 == 1 )
                           {
@@ -7965,17 +7964,17 @@ LABEL_807:
                               }
 LABEL_795:
                               v660 = 96;
-                              memset_0(v1445, 0, 0xDCuLL);
-                              v1446 = 220;
+                              memset_0(v1444, 0, 0xDCuLL);
+                              v1445 = 220;
                               if ( ((unsigned int (__fastcall *)(_QWORD, __int64, _BYTE *))off_1801E6130[0])(
                                      0LL,
                                      0xFFFFFFFFLL,
-                                     v1445) )
+                                     v1444) )
                               {
-                                v660 = v1447;
-                                v1294 = v1448;
-                                LODWORD(v1302) = v1449;
-                                if ( v1447 < 0x60u )
+                                v660 = v1446;
+                                v1294 = v1447;
+                                LODWORD(v1302) = v1448;
+                                if ( v1446 < 0x60u )
                                 {
                                   v660 = 96;
                                 }
@@ -7985,7 +7984,7 @@ LABEL_795:
                               {
                                 v661 = (char *)v1283;
                               }
-                              memset_0(v1436, 0, 0x5CuLL);
+                              memset_0(v1435, 0, 0x5CuLL);
                               v573 = 0;
                               v662 = ((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6148[0])(
                                        0LL,
@@ -8005,17 +8004,17 @@ LABEL_795:
                                 }
                                 goto LABEL_804;
                               }
-                              v1436[0] = -(int)((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6108)(
+                              v1435[0] = -(int)((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6108)(
                                                  (unsigned int)ullAugend,
                                                  v660,
                                                  72LL);
-                              v1436[4] = 400;
-                              v1437 = 5;
-                              StringCchCopyW((char *)v1438, 32LL, v661);
-                              v669 = ((__int64 (__fastcall *)(_DWORD *))off_1801E6070[0])(v1436);
+                              v1435[4] = 400;
+                              v1436 = 5;
+                              StringCchCopyW((char *)v1437, 32LL, v661);
+                              v669 = ((__int64 (__fastcall *)(_DWORD *))off_1801E6070[0])(v1435);
                               if ( v669 )
                               {
-                                v1394 = (const WCHAR *)v669;
+                                v1393 = (const WCHAR *)v669;
                               }
                               else
                               {
@@ -8042,7 +8041,7 @@ LABEL_795:
                                 v671 = v1283;
                               }
                               v1287 = v671;
-                              memset_0(v1439, 0, 0x5CuLL);
+                              memset_0(v1438, 0, 0x5CuLL);
                               v573 = 0;
                               v672 = ((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6148[0])(
                                        0LL,
@@ -8062,17 +8061,17 @@ LABEL_795:
                                 }
                                 goto LABEL_806;
                               }
-                              v1439[0] = -(int)((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6108)(
+                              v1438[0] = -(int)((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6108)(
                                                  puResult[1],
                                                  v660,
                                                  72LL);
-                              v1439[4] = 400;
-                              v1440 = 5;
-                              StringCchCopyW((char *)v1441, 32LL, (char *)v1287);
-                              v674 = ((__int64 (__fastcall *)(_DWORD *))off_1801E6070[0])(v1439);
+                              v1438[4] = 400;
+                              v1439 = 5;
+                              StringCchCopyW((char *)v1440, 32LL, (char *)v1287);
+                              v674 = ((__int64 (__fastcall *)(_DWORD *))off_1801E6070[0])(v1438);
                               if ( v674 )
                               {
-                                v1395 = (const WCHAR *)v674;
+                                v1394 = (const WCHAR *)v674;
                               }
                               else
                               {
@@ -8102,7 +8101,7 @@ LABEL_795:
                                   v676 = v1294 / 4;
                                   v677 = 0;
 LABEL_852:
-                                  *((_QWORD *)&v1349 + 1) = __PAIR64__(v677, v676);
+                                  *((_QWORD *)&v1348 + 1) = __PAIR64__(v677, v676);
                                   if ( v571 == 1 )
                                   {
                                     v678 = 150;
@@ -8122,18 +8121,18 @@ LABEL_852:
                                     uAddend = 0;
                                   }
                                   v679 = v676 - v678;
-                                  v1399.m128i_i32[2] = v679;
                                   v1398.m128i_i32[2] = v679;
-                                  v680 = v1391;
+                                  v1397.m128i_i32[2] = v679;
+                                  v680 = v1390;
                                   v681 = ((__int64 (__fastcall *)(ULONGLONG, const WCHAR *, _QWORD))off_1801E60C8)(
                                            ullAddend,
-                                           v1394,
+                                           v1393,
                                            0LL);
                                   v682 = ((__int64 (__fastcall *)(ULONGLONG, void *, __int64, __m128i *, int, _QWORD))off_1801E6128)(
                                            ullAddend,
                                            v680,
                                            0xFFFFFFFFLL,
-                                           &v1398,
+                                           &v1397,
                                            3152,
                                            0LL);
                                   LODWORD(v1289) = v682;
@@ -8153,13 +8152,13 @@ LABEL_852:
                                   {
                                     goto LABEL_805;
                                   }
-                                  v685 = v1392;
-                                  v686 = ((__int64 (__fastcall *)(ULONGLONG, const WCHAR *))off_1801E60C8)(v684, v1395);
+                                  v685 = v1391;
+                                  v686 = ((__int64 (__fastcall *)(ULONGLONG, const WCHAR *))off_1801E60C8)(v684, v1394);
                                   v687 = ((__int64 (__fastcall *)(ULONGLONG, void *, __int64, __m128i *, int, _QWORD))off_1801E6128)(
                                            ullAddend,
                                            v685,
                                            0xFFFFFFFFLL,
-                                           &v1399,
+                                           &v1398,
                                            3152,
                                            0LL);
                                   LODWORD(v1289) = v687;
@@ -8176,35 +8175,35 @@ LABEL_852:
                                   }
                                   if ( (unsigned int)(v1290 - 2) <= 1 )
                                   {
-                                    v679 = v1399.m128i_i32[2];
-                                    if ( v1398.m128i_i32[2] > v1399.m128i_i32[2] )
+                                    v679 = v1398.m128i_i32[2];
+                                    if ( v1397.m128i_i32[2] > v1398.m128i_i32[2] )
                                     {
-                                      v679 = v1398.m128i_i32[2];
+                                      v679 = v1397.m128i_i32[2];
                                     }
                                   }
-                                  if ( v1389 )
+                                  if ( v1388 )
                                   {
-                                    off_1801E61A0((CPolicyConfig *)&v1398);
-                                    v688 = (unsigned int)(v679 - v1399.m128i_i32[2]);
+                                    off_1801E61A0((CPolicyConfig *)&v1397);
+                                    v688 = (unsigned int)(v679 - v1398.m128i_i32[2]);
                                   }
                                   else
                                   {
-                                    off_1801E61A0((CPolicyConfig *)&v1398);
+                                    off_1801E61A0((CPolicyConfig *)&v1397);
                                     v688 = uAugend[0];
                                   }
                                   ((void (__fastcall *)(__m128i *, __int64, _QWORD))off_1801E61A0)(
-                                    &v1399,
+                                    &v1398,
                                     v688,
-                                    uAddend + v1398.m128i_i32[3]);
+                                    uAddend + v1397.m128i_i32[3]);
                                   if ( (unsigned int)(v571 - 2) <= 1 )
                                   {
-                                    *((_QWORD *)&v1349 + 1) = __PAIR64__(v1399.m128i_u32[3], v679);
-                                    v1397 = -5723992;
+                                    *((_QWORD *)&v1348 + 1) = __PAIR64__(v1398.m128i_u32[3], v679);
+                                    v1396 = -5723992;
                                   }
                                   else if ( v571 == 1 )
                                   {
-                                    v1397 = 0xFFFFFF;
-                                    memset_0(v1442, 0, 0x5CuLL);
+                                    v1396 = 0xFFFFFF;
+                                    memset_0(v1441, 0, 0x5CuLL);
                                     v573 = 0;
                                     v689 = ((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6148[0])(
                                              0LL,
@@ -8212,16 +8211,16 @@ LABEL_852:
                                              1027LL);
                                     if ( v689 )
                                     {
-                                      v1442[0] = -(int)((__int64 (__fastcall *)(__int64, _QWORD))off_1801E6108)(
+                                      v1441[0] = -(int)((__int64 (__fastcall *)(__int64, _QWORD))off_1801E6108)(
                                                          11LL,
                                                          v660);
-                                      v1442[4] = 400;
-                                      v1443 = 5;
-                                      StringCchCopyW((char *)v1444, 32LL, (char *)v1288);
-                                      v691 = ((__int64 (__fastcall *)(_DWORD *))off_1801E6070[0])(v1442);
+                                      v1441[4] = 400;
+                                      v1442 = 5;
+                                      StringCchCopyW((char *)v1443, 32LL, (char *)v1288);
+                                      v691 = ((__int64 (__fastcall *)(_DWORD *))off_1801E6070[0])(v1441);
                                       if ( v691 )
                                       {
-                                        v1396 = v691;
+                                        v1395 = v691;
                                       }
                                       else
                                       {
@@ -8263,16 +8262,16 @@ LABEL_806:
                                     {
                                       goto LABEL_805;
                                     }
-                                    v1402 = v679;
-                                    v693 = v1393;
+                                    v1401 = v679;
+                                    v693 = v1392;
                                     v694 = ((__int64 (__fastcall *)(ULONGLONG, ULONGLONG))off_1801E60C8)(
                                              ullAddend,
-                                             v1396);
+                                             v1395);
                                     v695 = ((__int64 (__fastcall *)(ULONGLONG, void *, __int64, unsigned int *, int, _QWORD))off_1801E6128)(
                                              ullAddend,
                                              v693,
                                              0xFFFFFFFFLL,
-                                             &v1400,
+                                             &v1399,
                                              1120,
                                              0LL);
                                     v573 = v695 == 0 ? 0x80004005 : 0;
@@ -8284,13 +8283,17 @@ LABEL_806:
                                     {
                                       goto LABEL_805;
                                     }
-                                    v696 = v1402 + 24;
-                                    if ( (int)(v1402 + 24) < 90 )
+                                    v696 = v1401 + 24;
+                                    if ( (int)(v1401 + 24) < 90 )
                                     {
                                       v696 = 90;
                                     }
-                                    v1402 = v696;
-                                    v1403 = 32;
+                                    v1401 = v696;
+                                    v1402 = 32;
+                                    v1399 = ((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6108)(
+                                              v1399,
+                                              v660,
+                                              96LL);
                                     v1400 = ((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6108)(
                                               v1400,
                                               v660,
@@ -8303,65 +8306,61 @@ LABEL_806:
                                               v1402,
                                               v660,
                                               96LL);
-                                    v1403 = ((__int64 (__fastcall *)(_QWORD, _QWORD, __int64))off_1801E6108)(
-                                              v1403,
-                                              v660,
-                                              96LL);
-                                    off_1801E61A0((CPolicyConfig *)&v1400);
+                                    off_1801E61A0((CPolicyConfig *)&v1399);
                                     v571 = v1290;
                                   }
-                                  v697 = v1389;
-                                  v698 = HIDWORD(v1349);
-                                  v699 = DWORD2(v1349);
+                                  v697 = v1388;
+                                  v698 = HIDWORD(v1348);
+                                  v699 = DWORD2(v1348);
                                   switch ( v571 )
                                   {
                                     case 1:
                                       v128 = 0LL;
-                                      *(_QWORD *)&v1349 = 0LL;
+                                      *(_QWORD *)&v1348 = 0LL;
                                       break;
                                     case 2:
+                                      v1419 = 0LL;
                                       v1420 = 0LL;
                                       v1421 = 0LL;
-                                      v1422 = 0LL;
                                       v701 = off_1801E6198[0](0LL);
-                                      LODWORD(v1420) = 40;
+                                      LODWORD(v1419) = 40;
                                       if ( (unsigned int)((__int64 (__fastcall *)(__int64, __int128 *))off_1801E6158)(
                                                            v701,
-                                                           &v1420) )
+                                                           &v1419) )
                                       {
-                                        ((void (__fastcall *)(_QWORD, char *))off_1801E6190[0])(0LL, (char *)&v1421 + 4);
+                                        ((void (__fastcall *)(_QWORD, char *))off_1801E6190[0])(0LL, (char *)&v1420 + 4);
                                         ((void (__fastcall *)(_QWORD, char *))off_1801E6190[0])(
                                           0LL,
-                                          (char *)&v1421 + 12);
+                                          (char *)&v1420 + 12);
                                         if ( v697 )
                                         {
-                                          v702 = DWORD1(v1421) + 5 * HIDWORD(v1421) / 100;
+                                          v702 = DWORD1(v1420) + 5 * HIDWORD(v1420) / 100;
                                         }
                                         else
                                         {
-                                          v702 = 95 * (HIDWORD(v1421) - v699) / 100;
+                                          v702 = 95 * (HIDWORD(v1420) - v699) / 100;
                                         }
-                                        LODWORD(v1349) = v702;
-                                        DWORD1(v1349) = 95 * ((int)v1422 - v698) / 100;
+                                        LODWORD(v1348) = v702;
+                                        DWORD1(v1348) = 95 * ((int)v1421 - v698) / 100;
                                       }
                                       break;
                                     case 3:
+                                      v1416 = 0LL;
                                       v1417 = 0LL;
                                       v1418 = 0LL;
-                                      v1419 = 0LL;
                                       v700 = off_1801E6198[0](0LL);
-                                      LODWORD(v1417) = 40;
+                                      LODWORD(v1416) = 40;
                                       v128 = 0LL;
                                       if ( (unsigned int)((__int64 (__fastcall *)(__int64, __int128 *))off_1801E6158)(
                                                            v700,
-                                                           &v1417) )
+                                                           &v1416) )
                                       {
-                                        ((void (__fastcall *)(_QWORD, char *))off_1801E6190[0])(0LL, (char *)&v1418 + 4);
+                                        ((void (__fastcall *)(_QWORD, char *))off_1801E6190[0])(0LL, (char *)&v1417 + 4);
                                         ((void (__fastcall *)(_QWORD, char *))off_1801E6190[0])(
                                           0LL,
-                                          (char *)&v1418 + 12);
-                                        LODWORD(v1349) = 50 * (HIDWORD(v1418) - v699) / 100;
-                                        DWORD1(v1349) = 50 * ((int)v1419 - v698) / 100;
+                                          (char *)&v1417 + 12);
+                                        LODWORD(v1348) = 50 * (HIDWORD(v1417) - v699) / 100;
+                                        DWORD1(v1348) = 50 * ((int)v1418 - v698) / 100;
                                       }
                                       break;
                                     default:
@@ -8714,7 +8713,7 @@ LABEL_1572:
       v1221 = v1337;
       v1222 = *(__int64 (__fastcall **)(__int64, HSTRING, __int64 *))(*(_QWORD *)v1337 + 48LL);
       wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset(&v1338);
-      v1224 = Windows::Internal::StringReference::StringReference(&v1414, v1223);
+      v1224 = Windows::Internal::StringReference::StringReference(&v1413, v1223);
       v1225 = v1222(v1221, *v1224, &v1338);
       MediaComponentPackageInfo = v1225;
       if ( v1225 < 0 )
@@ -8816,7 +8815,7 @@ LABEL_1629:
         v1239 = v1337;
         v1240 = *(__int64 (__fastcall **)(__int64, HSTRING, __int64 *))(*(_QWORD *)v1337 + 48LL);
         wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset(&v1342);
-        v1242 = Windows::Internal::StringReference::StringReference(&v1415, v1241);
+        v1242 = Windows::Internal::StringReference::StringReference(&v1414, v1241);
         v1243 = v1240(v1239, *v1242, &v1342);
         MediaComponentPackageInfo = v1243;
         if ( v1243 < 0 )
@@ -8847,7 +8846,7 @@ LABEL_1629:
         v1245 = v1343;
         v1246 = *(__int64 (__fastcall **)(__int64, HSTRING, __int64 *))(*(_QWORD *)v1343 + 48LL);
         wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset(&v1344);
-        v1247 = Windows::Internal::StringReference::StringReference(&v1416, L"Codec");
+        v1247 = Windows::Internal::StringReference::StringReference(&v1415, L"Codec");
         v1248 = v1246(v1245, *v1247, &v1344);
         MediaComponentPackageInfo = v1248;
         if ( v1248 < 0 )
@@ -8867,7 +8866,7 @@ LABEL_1629:
         {
           v1260 = packageFamilyName;
           v1261 = wil::com_ptr_t<IInspectable,wil::err_returncode_policy>::com_ptr_t<IInspectable,wil::err_returncode_policy>(
-                    &v1347,
+                    v1346.Data4,
                     &v1344);
           v1249 = ProcessSpatialAudioFormatElement(v1261, v1260, v1216, v1262, v1215);
           MediaComponentPackageInfo = v1249;
@@ -8916,15 +8915,15 @@ LABEL_1640:
           }
           if ( v1314 == 1037 )
           {
-            wil::unique_any_array_ptr<AudioEffectInternal,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter,unsigned __int64>::unique_any_array_ptr<AudioEffectInternal,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter,unsigned __int64>(v1353);
+            wil::unique_any_array_ptr<AudioEffectInternal,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter,unsigned __int64>::unique_any_array_ptr<AudioEffectInternal,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter,unsigned __int64>(v1352);
             v1250 = v1345;
             v1251 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v1345 + 304LL);
-            wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::operator&((__int64)v1353);
+            wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::operator&((__int64)v1352);
             v1252 = wil::unique_any_array_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter,unsigned __int64>::size_address<unsigned int>(
-                      (__int64)v1353,
-                      (__int64)v1351);
+                      (__int64)v1352,
+                      (__int64)v1350);
             MediaComponentPackageInfo = v1251(v1250, v1252 + 8);
-            wil::unique_any_array_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter,unsigned __int64>::size_address_ptr<unsigned int>::~size_address_ptr<unsigned int>(v1351);
+            wil::unique_any_array_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter,unsigned __int64>::size_address_ptr<unsigned int>::~size_address_ptr<unsigned int>(v1350);
             if ( MediaComponentPackageInfo < 0 )
             {
               v1263 = (unsigned int)MediaComponentPackageInfo;
@@ -8934,15 +8933,15 @@ LABEL_1640:
             {
               for ( i10 = 0; ; ++i10 )
               {
-                if ( (unsigned __int64)i10 >= v1353[1] )
+                if ( (unsigned __int64)i10 >= v1352[1] )
                 {
-                  wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::~unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>((__int64)v1353);
+                  wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::~unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>((__int64)v1352);
                   goto LABEL_1611;
                 }
                 LOBYTE(puResult[0]) = 0;
                 v1254 = packageFamilyName;
                 v1255 = (__int64 *)wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::operator[](
-                                     v1353,
+                                     v1352,
                                      i10);
                 v1256 = wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
                           &v1346,
@@ -8964,7 +8963,7 @@ LABEL_1640:
               v1264,
               (__int64)"OneCoreUap\\Private\\AVCore\\inc\\SpatialAudioLicenseBrokerUtil.h",
               (const char *)v1263);
-            wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::~unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>((__int64)v1353);
+            wil::unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>::~unique_any_array_ptr<IInspectable *,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::details::com_unknown_deleter,unsigned __int64>((__int64)v1352);
             goto LABEL_1619;
           }
         }

@@ -54,7 +54,7 @@ void __fastcall prfntKillList(_QWORD *a1, int **a2)
 
   v2 = 0;
   LODWORD(v39) = 0;
-  v40 = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(a1, a2) + 96) + 20328LL);
+  v40 = *(_QWORD *)(*(_QWORD *)(W32GetSessionState(a1) + 96) + 20328LL);
   GreAcquireSemaphoreCommon<18,void (*)(HSEMAPHORE__ *)>((void (__fastcall *)(__int64))GreAcquireSemaphoreInternal, v40);
   v6 = (__int64 *)Gre::Base::Globals(v5);
   v7 = *v6;

@@ -19,23 +19,24 @@ _QWORD *__fastcall wil::details::CreateCloudStoreDefaultWithWaitTime(
         int a2,
         __int64 a3,
         const char *a4,
-        const WCHAR *a5)
+        const WCHAR *a5,
+        __int64 a6)
 {
-  __int64 v9; // rdi
-  __int64 (__fastcall *v10)(__int64, _QWORD, __int64, const char *); // rsi
-  int v11; // eax
+  __int64 v10; // rdi
+  __int64 (__fastcall *v11)(__int64, _QWORD, __int64, const char *); // rsi
+  int v12; // eax
   PVOID Reserved1; // [rsp+20h] [rbp-79h]
-  __int64 v14; // [rsp+48h] [rbp-51h] BYREF
-  const WCHAR *v15; // [rsp+50h] [rbp-49h] BYREF
-  _QWORD v16[2]; // [rsp+58h] [rbp-41h] BYREF
-  char v17; // [rsp+68h] [rbp-31h]
-  _QWORD *v18; // [rsp+70h] [rbp-29h]
-  HSTRING_HEADER v19; // [rsp+78h] [rbp-21h] BYREF
-  __int64 v20; // [rsp+90h] [rbp-9h]
+  __int64 v15; // [rsp+48h] [rbp-51h] BYREF
+  const WCHAR *v16; // [rsp+50h] [rbp-49h] BYREF
+  _QWORD v17[2]; // [rsp+58h] [rbp-41h] BYREF
+  char v18; // [rsp+68h] [rbp-31h]
+  _QWORD *v19; // [rsp+70h] [rbp-29h]
+  HSTRING_HEADER v20; // [rsp+78h] [rbp-21h] BYREF
+  __int64 v21; // [rsp+90h] [rbp-9h]
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+4Fh]
 
-  v18 = a1;
-  v15 = a5;
+  v19 = a1;
+  v16 = a5;
   if ( (a2 & 1) != 0 )
   {
     wil::details::in1diag3::_FailFast_Unexpected(
@@ -52,26 +53,26 @@ _QWORD *__fastcall wil::details::CreateCloudStoreDefaultWithWaitTime(
       (__int64)"onecoreuap\\internal\\sdk\\inc\\wil\\clouddata.h",
       a4);
   }
-  wil::details::GetActivationFactory<Windows::Internal::Storage::Cloud::ICloudStoreFactory>((HSTRING)&v14);
+  wil::details::GetActivationFactory<Windows::Internal::Storage::Cloud::ICloudStoreFactory>((HSTRING)&v15);
   *a1 = 0LL;
-  v9 = v14;
-  v10 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, const char *))(*(_QWORD *)v14 + 56LL);
-  v16[0] = a1;
-  v16[1] = 0LL;
-  v17 = 1;
-  Reserved1 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v19, &v15)[1].Reserved.Reserved1;
-  v11 = v10(v9, a2 | (a3 == 0) | (unsigned int)(a4 == 0LL ? 2 : 0), a3, a4);
-  if ( v11 < 0 )
+  v10 = v15;
+  v11 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64, const char *))(*(_QWORD *)v15 + 56LL);
+  v17[0] = a1;
+  v17[1] = 0LL;
+  v18 = 1;
+  Reserved1 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v20, &v16)[1].Reserved.Reserved1;
+  v12 = v11(v10, a2 | (a3 == 0) | (unsigned int)(a4 == 0LL ? 2 : 0), a3, a4);
+  if ( v12 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       199LL,
       (__int64)"onecoreuap\\internal\\sdk\\inc\\wil\\clouddata.h",
-      (const char *)(unsigned int)v11,
+      (const char *)(unsigned int)v12,
       (int)Reserved1);
   }
-  v20 = 0LL;
-  wil::details::out_param_t<wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStore,wil::err_exception_policy>>::~out_param_t<wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStore,wil::err_exception_policy>>((__int64)v16);
-  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v14);
+  v21 = 0LL;
+  wil::details::out_param_t<wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStore,wil::err_exception_policy>>::~out_param_t<wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStore,wil::err_exception_policy>>((__int64)v17);
+  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v15);
   return a1;
 }

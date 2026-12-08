@@ -7,7 +7,11 @@
  *     Ndis::BindRegistry::UpdateFiltersInner
  */
 
-bool __fastcall Ndis::BindRegistry::UpdateFilters(_NDIS_MINIPORT_BLOCK *a1, unsigned int *a2, __int64 a3, int a4)
+bool __fastcall Ndis::BindRegistry::UpdateFilters(
+        _NDIS_MINIPORT_BLOCK *a1,
+        unsigned int *a2,
+        Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK> >,1> *a3,
+        int a4)
 {
   __int64 v8; // rax
   __int64 v10[4]; // [rsp+30h] [rbp-48h] BYREF
@@ -16,17 +20,17 @@ bool __fastcall Ndis::BindRegistry::UpdateFilters(_NDIS_MINIPORT_BLOCK *a1, unsi
 
   if ( !Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>,1>::reserve(
           a2,
-          *(unsigned int *)(a3 + 4)) )
+          a3->m_numElements) )
   {
     return 0;
   }
-  v10[2] = *(unsigned int *)(a3 + 4);
+  v10[2] = a3->m_numElements;
   v8 = a2[1];
   v12 = 0LL;
   v10[1] = 0LL;
   v11[1] = 0LL;
   v11[2] = v8;
-  v10[0] = a3;
+  v10[0] = (__int64)a3;
   v11[0] = a2;
   return Ndis::BindRegistry::UpdateFiltersInner(a1, (__int64)v11, v10, &v12, 1, a4);
 }

@@ -7,7 +7,7 @@
  *     <none>
  */
 
-bool __fastcall anonymous_namespace_::IsAppRectCrossScreenRectOnSide(_DWORD *a1, _DWORD *a2)
+bool __fastcall anonymous_namespace_::IsAppRectCrossScreenRectOnSide(RECT *a1, RECT *a2)
 {
-  return a1[2] > a2[2] || *a1 < *a2;
+  return a1->right > a2->right || a1->left < a2->left;
 }

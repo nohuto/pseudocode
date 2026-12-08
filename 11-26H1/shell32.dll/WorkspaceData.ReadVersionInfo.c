@@ -19,7 +19,7 @@ __int64 __fastcall WorkspaceData::ReadVersionInfo(WorkspaceData *this, struct IS
 
   *a3 = 0;
   LODWORD(v8) = 0;
-  v4 = StreamHelper_Read<int>((__int64)&v8, (__int64 *)a2);
+  v4 = StreamHelper_Read<int>((__int64)&v8, a2);
   v5 = v4;
   if ( v4 < 0 )
   {

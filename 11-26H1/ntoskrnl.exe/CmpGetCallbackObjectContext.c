@@ -13,14 +13,15 @@
 
 __int64 __fastcall CmpGetCallbackObjectContext(_DWORD *a1, _QWORD *a2)
 {
-  _QWORD *v3; // rbx
+  struct _KLOCK_ENTRIES *v2; // r9
+  _QWORD *v4; // rbx
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v5; // rbp
-  void *v6; // rdx
-  AutoBoost *v7; // rsi
+  __int64 v6; // rbp
+  void *v7; // rdx
+  AutoBoost *v8; // rsi
   _QWORD *i; // rax
-  ULONG_PTR v9; // rdx
-  signed __int64 v10; // r8
+  ULONG_PTR v10; // rdx
+  signed __int64 v11; // r8
 
   if ( !a1 )
   {
@@ -30,35 +31,35 @@ __int64 __fastcall CmpGetCallbackObjectContext(_DWORD *a1, _QWORD *a2)
   {
     return 0LL;
   }
-  v3 = a1 + 18;
-  if ( (_QWORD *)*v3 == v3 )
+  v4 = a1 + 18;
+  if ( (_QWORD *)*v4 == v4 )
   {
     return 0LL;
   }
   CurrentThread = KeGetCurrentThread();
-  v5 = 0LL;
+  v6 = 0LL;
   --CurrentThread->KernelApcDisable;
-  v7 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)&CmpContextListLock, 0LL);
+  v8 = (AutoBoost *)KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL, v2);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
   {
-    ExfAcquirePushLockSharedEx(&CmpContextListLock, 0LL, v7, &CmpContextListLock);
+    ExfAcquirePushLockSharedEx(&CmpContextListLock, 0, v8, (struct _KLOCK_ENTRIES *)&CmpContextListLock);
   }
-  if ( v7 )
+  if ( v8 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v7, v6);
+      AutoBoost::KiAbpPostAcquire(v8, v7);
     }
     else
     {
-      *((_BYTE *)v7 + 10) = 1;
+      *((_BYTE *)v8 + 10) = 1;
     }
   }
-  for ( i = (_QWORD *)*v3; i != v3; i = (_QWORD *)*i )
+  for ( i = (_QWORD *)*v4; i != v4; i = (_QWORD *)*i )
   {
     if ( i[4] == *a2 )
     {
-      v5 = i[7];
+      v6 = i[7];
       break;
     }
     if ( i[4] < *a2 )
@@ -67,18 +68,18 @@ __int64 __fastcall CmpGetCallbackObjectContext(_DWORD *a1, _QWORD *a2)
     }
   }
   _m_prefetchw(&CmpContextListLock);
-  v9 = CmpContextListLock;
-  v10 = CmpContextListLock - 16;
+  v10 = CmpContextListLock;
+  v11 = CmpContextListLock - 16;
   if ( CmpContextListLock >> 4 <= 1 )
   {
-    v10 = 0LL;
+    v11 = 0LL;
   }
   if ( (CmpContextListLock & 2) != 0
-    || v9 != _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, v10, CmpContextListLock) )
+    || v10 != _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, v11, CmpContextListLock) )
   {
-    ExfReleasePushLock(&CmpContextListLock);
+    ExfReleasePushLock((struct _LIST_ENTRY *)&CmpContextListLock);
   }
   KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-  return v5;
+  return v6;
 }

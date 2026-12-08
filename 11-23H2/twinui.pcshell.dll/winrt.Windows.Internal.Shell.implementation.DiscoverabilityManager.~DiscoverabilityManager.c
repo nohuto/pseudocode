@@ -40,11 +40,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::Discoverability
   wistd::function<long (unsigned long)>::~function<long (unsigned long)>((__int64)this + 128);
   if ( *((_QWORD *)this + 15) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 15);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 15);
   }
   if ( *((_QWORD *)this + 14) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 14);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 14);
   }
   winrt::immersive_shell_component::~immersive_shell_component((winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager *)((char *)this + 24));
 }

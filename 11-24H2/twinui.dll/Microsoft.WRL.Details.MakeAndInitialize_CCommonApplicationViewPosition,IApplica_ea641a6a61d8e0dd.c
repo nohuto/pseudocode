@@ -22,7 +22,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CCommonApplication
   const struct _GUID *v6; // rcx
   __int64 v7; // r8
   const struct _GUID *v8; // r9
-  _DWORD *v9; // rdx
+  struct _GUID *v9; // rdx
   __int64 v10; // r8
   int CanCastTo; // ebx
   volatile int *v12; // [rsp+50h] [rbp+18h] BYREF

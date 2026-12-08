@@ -101,7 +101,7 @@ LABEL_14:
       v13[16] = 0LL;
       v13[18] = FsRtlpOplockAckTimeoutWorker;
       v13[19] = v13;
-      KeInitializeDpc((PRKDPC)*a5 + 1, PfSnTracingStateDpcRoutine, *a5);
+      KeInitializeDpc((PRKDPC)*a5 + 1, (PKDEFERRED_ROUTINE)PfSnTracingStateDpcRoutine, *a5);
       KeInitializeTimerEx((PKTIMER)*a5, NotificationTimer);
       *((_DWORD *)*a5 + 44) = v14[0];
     }

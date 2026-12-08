@@ -42,7 +42,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::AddOcclusionInformation(
   __int128 v23; // [rsp+A0h] [rbp+7h] BYREF
 
   *(_OWORD *)v22 = 0LL;
-  Bounds = CCompositionSurfaceBitmap::GetBounds((__int64)this, (__int64)a3, (__int64)v22);
+  Bounds = CCompositionSurfaceBitmap::GetBounds((__int64)this, a3, (__int64)v22);
   v8 = Bounds;
   if ( Bounds < 0 )
   {

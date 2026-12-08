@@ -18,8 +18,8 @@ signed __int32 __fastcall AlpcpFlushQueue(__int64 a1, ULONG_PTR *a2, int a3)
   ULONG_PTR v7; // r15
   int v8; // edi
   int v9; // edi
-  volatile signed __int64 *v10; // rdi
-  volatile signed __int64 *v12; // r14
+  _EX_RUNDOWN_REF *v10; // rdi
+  _EX_RUNDOWN_REF *v12; // r14
   __int64 v13; // rax
 
   if ( a3 == 1 || a3 == 2 )
@@ -45,17 +45,17 @@ signed __int32 __fastcall AlpcpFlushQueue(__int64 a1, ULONG_PTR *a2, int a3)
     AlpcpReferenceBlob(*a2);
     if ( a3 == 1 || a3 == 2 )
     {
-      v12 = (volatile signed __int64 *)(a1 + 136);
+      v12 = (_EX_RUNDOWN_REF *)(a1 + 136);
     }
     else if ( a3 == 3 )
     {
-      v12 = (volatile signed __int64 *)(a1 + 176);
+      v12 = (_EX_RUNDOWN_REF *)(a1 + 176);
     }
     else
     {
-      v12 = (volatile signed __int64 *)(a1 + 200);
+      v12 = (_EX_RUNDOWN_REF *)(a1 + 200);
     }
-    if ( (_InterlockedExchangeAdd64(v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v12, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v12);
     }
@@ -89,18 +89,18 @@ signed __int32 __fastcall AlpcpFlushQueue(__int64 a1, ULONG_PTR *a2, int a3)
   {
     if ( v9 == 1 )
     {
-      v10 = (volatile signed __int64 *)(a1 + 176);
+      v10 = (_EX_RUNDOWN_REF *)(a1 + 176);
     }
     else
     {
-      v10 = (volatile signed __int64 *)(a1 + 200);
+      v10 = (_EX_RUNDOWN_REF *)(a1 + 200);
     }
   }
   else
   {
-    v10 = (volatile signed __int64 *)(a1 + 136);
+    v10 = (_EX_RUNDOWN_REF *)(a1 + 136);
   }
-  if ( (_InterlockedExchangeAdd64(v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v10);
   }

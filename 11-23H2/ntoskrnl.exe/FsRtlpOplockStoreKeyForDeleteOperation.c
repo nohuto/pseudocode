@@ -11,23 +11,24 @@
  *     IoGetOplockKeyContextEx
  */
 
-void __fastcall FsRtlpOplockStoreKeyForDeleteOperation(_QWORD *a1, __int64 a2, int a3)
+void __fastcall FsRtlpOplockStoreKeyForDeleteOperation(_QWORD *a1, PIRP a2, int a3)
 {
-  __int64 v5; // r9
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // r9
   _QWORD *Oplock; // rsi
   char v7; // bl
-  int v8; // ecx
+  ULONG Options; // ecx
   POPLOCK_KEY_CONTEXT OplockKeyContext; // rax
   POPLOCK_KEY_CONTEXT v10; // r15
 
-  v5 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   Oplock = (_QWORD *)*a1;
   v7 = 0;
-  if ( !*(_BYTE *)v5 && (*(_DWORD *)(v5 + 16) & 0x1000) != 0
-    || *(_BYTE *)v5 == 6
-    && ((v8 = *(_DWORD *)(v5 + 16), v8 == 13) && **(_BYTE **)(a2 + 24) || v8 == 64 && (**(_DWORD **)(a2 + 24) & 1) != 0) )
+  if ( !CurrentStackLocation->MajorFunction && (CurrentStackLocation->Parameters.Create.Options & 0x1000) != 0
+    || CurrentStackLocation->MajorFunction == 6
+    && ((Options = CurrentStackLocation->Parameters.Create.Options, Options == 13) && a2->AssociatedIrp.MasterIrp->Type
+     || Options == 64 && (*(_DWORD *)a2->AssociatedIrp.MasterIrp & 1) != 0) )
   {
-    OplockKeyContext = IoGetOplockKeyContextEx(*(PFILE_OBJECT *)(v5 + 48));
+    OplockKeyContext = IoGetOplockKeyContextEx(CurrentStackLocation->FileObject);
     v10 = OplockKeyContext;
     if ( OplockKeyContext )
     {

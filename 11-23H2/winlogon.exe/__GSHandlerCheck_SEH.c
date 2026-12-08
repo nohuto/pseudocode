@@ -16,7 +16,7 @@ EXCEPTION_DISPOSITION __fastcall _GSHandlerCheck_SEH(
   EXCEPTION_DISPOSITION result; // eax
 
   v8 = (char *)DispatcherContext->HandlerData + 16 * *(unsigned int *)DispatcherContext->HandlerData;
-  _GSHandlerCheckCommon((__int64)EstablisherFrame, (__int64)DispatcherContext, (__int64)(v8 + 4));
+  _GSHandlerCheckCommon((__int64)EstablisherFrame, DispatcherContext, (__int64)(v8 + 4));
   result = ExceptionContinueSearch;
   if ( ((((ExceptionRecord->ExceptionFlags & 0x66) != 0) + 1) & *((_DWORD *)v8 + 1)) != 0 )
   {

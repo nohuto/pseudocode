@@ -37,47 +37,38 @@ void __fastcall MiFreeSlabEntry(__int64 a1, __int64 a2)
   __int64 LinkedListPte; // rax
   __int64 v17; // rdx
   __int64 v18; // r9
-  __int64 v19; // r8
-  signed __int32 v20[22]; // [rsp+0h] [rbp-58h] BYREF
+  signed __int32 v19[22]; // [rsp+0h] [rbp-58h] BYREF
+  int v20; // [rsp+60h] [rbp+8h]
   int v21; // [rsp+60h] [rbp+8h]
-  int v22; // [rsp+60h] [rbp+8h]
-  __int64 v24; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v23; // [rsp+78h] [rbp+20h] BYREF
 
   v3 = a2;
   v4 = 0LL;
   v5 = MiPageSizes[(*(_DWORD *)(a1 + 136) >> 4) & 3];
   v6 = 0x7FFFFFFFFFLL;
-  v24 = 0x7FFFFFFFFFLL;
+  v23 = 0x7FFFFFFFFFLL;
   v7 = 48LL * *(_QWORD *)(a2 + 40) - 0x220000000000LL;
   v8 = 48LL * *(_QWORD *)(a2 + 48) - 0x220000000000LL;
   if ( v7 <= v8 )
   {
-    while ( 1 )
+    do
     {
       v9 = (unsigned __int8)BYTE2(*(_DWORD *)(v7 + 32)) >> 6;
-      if ( v9 == 1 )
+      if ( v9 != 1 )
       {
-        goto LABEL_3;
-      }
-      if ( v9 == 3 )
-      {
-        v19 = 16LL;
-      }
-      else
-      {
-        v15 = (*(_QWORD *)(v7 + 24) >> 59) & 7LL;
-        if ( ((*(_QWORD *)(v7 + 24) >> 59) & 7) == 0
-          || (_InterlockedOr(v20, 0), MiTbFlushTimeStampMayNeedFlush(v15, KiTbFlushTimeStamp, 7)) )
+        if ( v9 == 3
+          || (v15 = (*(_QWORD *)(v7 + 24) >> 59) & 7LL, ((*(_QWORD *)(v7 + 24) >> 59) & 7) != 0)
+          && (_InterlockedOr(v19, 0), !MiTbFlushTimeStampMayNeedFlush(v15, KiTbFlushTimeStamp, 7)) )
         {
-          LinkedListPte = MiMakeLinkedListPte(v24);
-          *(_QWORD *)(v17 + v18) = LinkedListPte;
-          v24 = 0xAAAAAAAAAAAAAAABuLL * (v17 >> 4);
-          goto LABEL_3;
+          MiChangePageAttribute(v7, 1);
         }
-        v19 = 20LL;
+        else
+        {
+          LinkedListPte = MiMakeLinkedListPte(v23);
+          *(_QWORD *)(v17 + v18) = LinkedListPte;
+          v23 = 0xAAAAAAAAAAAAAAABuLL * (v17 >> 4);
+        }
       }
-      MiChangePageAttribute(v7, 1LL, v19);
-LABEL_3:
       v10 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
       {
@@ -105,27 +96,24 @@ LABEL_3:
       {
         MiSetPfnIdentity(v7, 0);
       }
-      HIWORD(v21) = HIWORD(*(_DWORD *)(v7 + 32));
-      LOWORD(v21) = 2;
-      *(_DWORD *)(v7 + 32) = v21;
+      HIWORD(v20) = HIWORD(*(_DWORD *)(v7 + 32));
+      LOWORD(v20) = 2;
+      *(_DWORD *)(v7 + 32) = v20;
       *(_QWORD *)(v7 + 24) = *(_QWORD *)(v7 + 24) & 0xC000000000000000uLL | 1;
-      v22 = *(_DWORD *)(v7 + 32);
-      BYTE2(v22) = BYTE2(v22) & 0xF8 | 6;
-      *(_DWORD *)(v7 + 32) = v22;
+      v21 = *(_DWORD *)(v7 + 32);
+      BYTE2(v21) = BYTE2(v21) & 0xF8 | 6;
+      *(_DWORD *)(v7 + 32) = v21;
       _InterlockedAnd64((volatile signed __int64 *)(v7 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       v7 += 48LL;
-      if ( v7 > v8 )
-      {
-        v6 = v24;
-        v3 = a2;
-        break;
-      }
     }
+    while ( v7 <= v8 );
+    v6 = v23;
+    v3 = a2;
   }
   MiUpdateSlabPagePlaceholderState(*(_DWORD *)(a1 + 128), *(_QWORD *)(v3 + 40), v5, 0);
   if ( v6 != 0x7FFFFFFFFFLL )
   {
-    MiChangePageAttributeBatch((unsigned __int64 *)&v24, 1, CLFS_LSN_NULL_EXT, 1);
+    MiChangePageAttributeBatch((unsigned __int64 *)&v23, 1, CLFS_LSN_NULL_EXT, 1);
   }
   v12 = *(_QWORD *)(v3 + 40);
   v13 = qword_140E3D2C0 + 2 * ((v5 + v12 - 1) >> 9);

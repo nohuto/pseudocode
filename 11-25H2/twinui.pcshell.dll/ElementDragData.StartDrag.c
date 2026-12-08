@@ -48,7 +48,11 @@ __int64 __fastcall ElementDragData::StartDrag(__int64 a1, int a2, __int64 *a3)
   MultitaskingViewTelemetry::DragSwitchItem::StartActivity((MultitaskingViewTelemetry::DragSwitchItem *)v20);
   v17.m128i_i64[0] = *(_QWORD *)(a1 + 16);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v17.m128i_i64);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v19, v17.m128i_i64, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
+    (_EVENT_DATA_DESCRIPTOR *)v19,
+    v17.m128i_i64,
+    (__int64)&GUID_NULL,
+    0LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v17.m128i_i64);
   *(_DWORD *)(a1 + 88) = a2;
   *(_OWORD *)(a1 + 92) = *(_OWORD *)a3;

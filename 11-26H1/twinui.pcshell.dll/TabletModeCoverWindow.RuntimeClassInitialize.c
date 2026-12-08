@@ -37,7 +37,7 @@ __int64 __fastcall TabletModeCoverWindow::RuntimeClassInitialize(TabletModeCover
     v7 = 180LL;
     goto LABEL_11;
   }
-  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)this + 19);
+  v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)this + 19);
   v6 = IUnknown_QueryService(
          a2,
          &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,

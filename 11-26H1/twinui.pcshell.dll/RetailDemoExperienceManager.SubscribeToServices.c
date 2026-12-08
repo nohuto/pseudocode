@@ -53,7 +53,7 @@ __int64 __fastcall RetailDemoExperienceManager::SubscribeToServices(
   v4 = (_RTL_CRITICAL_SECTION *)((char *)this + 416);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 416));
   v30 = v4;
-  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 22, (__int64)a2);
+  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 22, a2);
   try
   {
     v5 = *((_QWORD *)this + 22);

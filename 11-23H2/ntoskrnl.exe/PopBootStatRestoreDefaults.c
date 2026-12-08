@@ -39,7 +39,7 @@ __int64 PopBootStatRestoreDefaults()
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&PopBootStatLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&PopBootStatLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&PopBootStatLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopBootStatLock);
   KeLeaveCriticalRegion();

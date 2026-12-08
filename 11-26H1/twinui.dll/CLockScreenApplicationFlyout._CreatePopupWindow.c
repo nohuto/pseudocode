@@ -114,8 +114,8 @@ __int64 __fastcall CLockScreenApplicationFlyout::_CreatePopupWindow(
               v16 = *(__int64 (__fastcall **)(struct IPopupWindow *, _QWORD))(v15 + 168);
               *(_QWORD *)&v20 = this;
               v17 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(
-                      (__int64)v22,
-                      &v20,
+                      (HSTRING_HEADER *)v22,
+                      (HSTRING_HEADER *)&v20,
                       &v21);
               Microsoft::WRL::Callback<IPopupEventHandler,_lambda_f2555c64143496026443b692bcc58417_>(
                 (volatile int **)&v20,

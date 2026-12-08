@@ -25,7 +25,7 @@ _BOOL8 __fastcall MiIsUserQueryVmCallerTrusted(PETHREAD Thread)
   struct _KPROCESS *v6; // rdx
   PACCESS_TOKEN ClientToken; // rcx
   char v8; // r14
-  BOOL v9; // esi
+  _BOOL8 v9; // rsi
   struct _KTHREAD *v11; // r14
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+30h] [rbp-40h] BYREF
   int v13; // [rsp+50h] [rbp-20h]
@@ -96,7 +96,7 @@ LABEL_9:
     v9 = v8 != 0;
     goto LABEL_10;
   }
-  v9 = 1;
+  LODWORD(v9) = 1;
 LABEL_10:
   if ( v5 == 1 )
   {

@@ -23,13 +23,13 @@ void __fastcall LogCheckMutiplaneOverlaySupport(
   int v10; // r15d
   float v11; // xmm2_4
   __int64 v12; // r9
-  unsigned int v13; // ebx
+  unsigned __int32 v13; // ebx
   char v14; // di
   __int64 v15; // r8
   char v16; // r10
   float i; // xmm3_4
-  int v18; // r11d
-  int v19; // eax
+  LONG v18; // r11d
+  LONG v19; // eax
   float v20; // xmm1_4
   __int64 j; // rbx
   __int64 k; // rdi

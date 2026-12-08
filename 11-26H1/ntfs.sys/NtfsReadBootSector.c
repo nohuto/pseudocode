@@ -23,7 +23,7 @@ __int64 __fastcall NtfsReadBootSector(__int64 a1, _IRP *a2, __int64 a3, void *a4
   int i; // esi
   _IO_STACK_LOCATION *CurrentStackLocation; // rcx
   char v14; // dl
-  int Status; // eax
+  NTSTATUS Status; // eax
   signed int v16; // eax
   int v17; // ebx
   __int64 v18; // rcx
@@ -76,7 +76,7 @@ __int64 __fastcall NtfsReadBootSector(__int64 a1, _IRP *a2, __int64 a3, void *a4
       }
       BytesRead = *(_DWORD *)(a3 + 364);
       v22 = *(_DEVICE_OBJECT **)(a3 + 224);
-      NtfsPreProcessIo(a1, (__int64)a2, 0);
+      NtfsPreProcessIo(a1, a2, 0);
       CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
       CurrentStackLocation[-1].MajorFunction = 3;
       CurrentStackLocation[-1].Parameters.Read.Length = BytesRead;
@@ -101,7 +101,7 @@ __int64 __fastcall NtfsReadBootSector(__int64 a1, _IRP *a2, __int64 a3, void *a4
       NtfsWaitOnIo(a1, a2, 0LL);
       a2->IoStatus.Information = 0LL;
       Status = a2->IoStatus.Status;
-      if ( Status == -2147483626 )
+      if ( Status == STATUS_VERIFY_REQUIRED )
       {
         LODWORD(Irp) = *(_DWORD *)(a3 + 364);
         v16 = NtfsPerformVerifyDiskRead(a1, a3, a4, v9, Irp);
@@ -123,7 +123,7 @@ __int64 __fastcall NtfsReadBootSector(__int64 a1, _IRP *a2, __int64 a3, void *a4
         a2->IoStatus.Status = 0;
         break;
       }
-      if ( Status == -1071579096 || Status == -1071579136 || Status >= 0 || a5 != 3 )
+      if ( Status == STATUS_FVE_CONV_RECOVERY_FAILED || Status == STATUS_FVE_LOCKED_VOLUME || Status >= 0 || a5 != 3 )
       {
         break;
       }

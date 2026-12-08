@@ -62,7 +62,7 @@ __int64 __fastcall CShape::CopyShape(CShape *this, const struct CMILMatrix *a2, 
   double v3; // xmm2_8
   unsigned __int64 v4; // r12
   struct CShape **v5; // r13
-  const struct CMILMatrix *v6; // r14
+  detail::liberal_expansion_policy *v6; // r14
   unsigned __int64 v7; // r15
   int v8; // eax
   __int64 v9; // rdi
@@ -70,7 +70,7 @@ __int64 __fastcall CShape::CopyShape(CShape *this, const struct CMILMatrix *a2, 
   _QWORD *v11; // r9
   HANDLE v12; // rax
   detail::liberal_expansion_policy *v13; // rcx
-  const struct CMILMatrix *v14; // rdx
+  detail::liberal_expansion_policy *v14; // rdx
   __int64 v15; // rax
   __int64 v16; // rsi
   __int64 v17; // rdx
@@ -95,8 +95,8 @@ __int64 __fastcall CShape::CopyShape(CShape *this, const struct CMILMatrix *a2, 
   float v37; // xmm9_4
   char v38; // al
   char v39; // al
-  detail::liberal_expansion_policy *v40; // rcx
-  bool (__fastcall *v41)(CRectanglesShape *__hidden, unsigned int *); // rax
+  char (__fastcall *v40)(CRectanglesShape *, unsigned int *); // rcx
+  char (__fastcall *v41)(CRectanglesShape *, unsigned int *); // rax
   __int64 v42; // rdi
   unsigned __int64 v43; // rbx
   _OWORD *v44; // rsi
@@ -112,7 +112,7 @@ __int64 __fastcall CShape::CopyShape(CShape *this, const struct CMILMatrix *a2, 
   __int64 v54; // rcx
   _BYTE *v55; // rax
   CMILMatrix *v56; // r14
-  __int64 (__fastcall *v57)(); // rax
+  char (__fastcall *v57)(__int64, struct D2D_RECT_F *, int); // rax
   int v58; // eax
   unsigned int v59; // r10d
   _OWORD *v60; // r11
@@ -126,7 +126,7 @@ __int64 __fastcall CShape::CopyShape(CShape *this, const struct CMILMatrix *a2, 
   _QWORD *v68; // r9
   HANDLE ProcessHeap; // rax
   detail::liberal_expansion_policy *v70; // rcx
-  const struct CMILMatrix *v71; // rdx
+  detail::liberal_expansion_policy *v71; // rdx
   unsigned __int64 v72; // rsi
   __int64 v73; // rax
   __int64 v74; // rdx
@@ -212,9 +212,9 @@ __int64 __fastcall CShape::CopyShape(CShape *this, const struct CMILMatrix *a2, 
   __int64 v154; // rax
   HANDLE v155; // rax
   _OWORD *v156; // rdx
-  unsigned __int64 v157; // rcx
+  detail::liberal_expansion_policy *v157; // rcx
   _OWORD *v158; // rdx
-  unsigned __int64 v159; // rcx
+  detail::liberal_expansion_policy *v159; // rcx
   _OWORD *v160; // r8
   unsigned __int64 v161; // rcx
   float v162; // xmm1_4
@@ -236,9 +236,9 @@ __int64 __fastcall CShape::CopyShape(CShape *this, const struct CMILMatrix *a2, 
   __int64 v178; // [rsp+38h] [rbp-D0h] BYREF
   _QWORD *v179; // [rsp+40h] [rbp-C8h]
   __int128 v180; // [rsp+48h] [rbp-C0h] BYREF
-  unsigned __int64 v181; // [rsp+58h] [rbp-B0h]
+  detail::liberal_expansion_policy *v181; // [rsp+58h] [rbp-B0h]
   __int128 v182; // [rsp+68h] [rbp-A0h] BYREF
-  unsigned __int64 v183; // [rsp+78h] [rbp-90h]
+  detail::liberal_expansion_policy *v183; // [rsp+78h] [rbp-90h]
   unsigned int v184; // [rsp+88h] [rbp-80h]
   struct ID2D1Geometry *v185; // [rsp+90h] [rbp-78h] BYREF
   CMILMatrix *v186; // [rsp+98h] [rbp-70h]
@@ -417,8 +417,8 @@ LABEL_227:
         }
       }
 LABEL_46:
-      v40 = (detail::liberal_expansion_policy *)CRectanglesShape::IsRectangles;
-      v41 = *(bool (__fastcall **)(CRectanglesShape *__hidden, unsigned int *))(*(_QWORD *)v7 + 64LL);
+      v40 = CRectanglesShape::IsRectangles;
+      v41 = *(char (__fastcall **)(CRectanglesShape *, unsigned int *))(*(_QWORD *)v7 + 64LL);
       if ( v41 == CRectanglesShape::IsRectangles )
       {
         v42 = (__int64)(*(_QWORD *)(v7 + 24) - *(_QWORD *)(v7 + 16)) >> 4;
@@ -465,7 +465,7 @@ LABEL_46:
         goto LABEL_50;
       }
       v116 = *((_BYTE *)v6 + 65);
-      v40 = (detail::liberal_expansion_policy *)v116;
+      v40 = (char (__fastcall *)(CRectanglesShape *, unsigned int *))v116;
       LOBYTE(v40) = (char)(4 * v116) >> 6;
       if ( (_BYTE)v40 != 1 )
       {
@@ -528,7 +528,10 @@ LABEL_50:
       v46 = Src;
       if ( v43 > 0xA )
       {
-        v48 = detail::liberal_expansion_policy::expand(v40, 0xAuLL, (unsigned int)v43);
+        v48 = detail::liberal_expansion_policy::expand(
+                (detail::liberal_expansion_policy *)v40,
+                0xAuLL,
+                (unsigned int)v43);
         v49 = 16 * v48;
         if ( !is_mul_ok(v48, 0x10uLL) )
         {
@@ -539,7 +542,7 @@ LABEL_50:
         *((_QWORD *)&v189 + 1) = v4;
         v190 = v4;
         v180 = v189;
-        v181 = v4;
+        v181 = (detail::liberal_expansion_policy *)v4;
         std::move<std::move_iterator<TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POINTANDSIZE_F,RectUniqueness::NotNeeded> *>,stdext::checked_array_iterator<TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POINTANDSIZE_F,RectUniqueness::NotNeeded> *>>(
           (__int64)v191,
           lpMem,
@@ -561,13 +564,13 @@ LABEL_50:
       v190 = v4;
       v52 = (v46 - (_BYTE *)v44) >> 4;
       *((_QWORD *)&v189 + 1) = v43;
-      v181 = v4;
+      v181 = (detail::liberal_expansion_policy *)v4;
       *(_QWORD *)&v189 = &v44[v52];
       if ( !(_QWORD)v189 )
       {
         goto LABEL_96;
       }
-      v181 = v43;
+      v181 = (detail::liberal_expansion_policy *)v43;
       v53 = v52;
       if ( v43 < v52 )
       {
@@ -629,10 +632,10 @@ LABEL_50:
       v56 = v186;
       *v44 = 0LL;
       qmemcpy(v44 + 1, v44, 8 * ((16 * v43 - 9) >> 3));
-      v57 = *(__int64 (__fastcall **)())(*(_QWORD *)v7 + 80LL);
+      v57 = *(char (__fastcall **)(__int64, struct D2D_RECT_F *, int))(*(_QWORD *)v7 + 80LL);
       if ( v57 != CRectanglesShape::GetRectangles )
       {
-        ((void (__fastcall *)(unsigned __int64, LPVOID, _QWORD))v57)(v7, lpMem, (unsigned int)v178);
+        v57(v7, (struct D2D_RECT_F *)lpMem, v178);
 LABEL_152:
         v58 = v178;
         goto LABEL_70;
@@ -771,7 +774,7 @@ LABEL_74:
         LODWORD(v191[1].x) = v4;
         while ( v170 < (unsigned int)v178 )
         {
-          CMilRectLFromD2D_RECT_F(&v187.left, (__int64)lpMem + 16 * v170);
+          CMilRectLFromD2D_RECT_F(&v187.left, (const struct D2D_RECT_F *)lpMem + v170);
           v171 = CRegion::TryAddRectangle((const struct FastRegion::Internal::CRgnData **)v191, &v187);
           v184 = v171;
           v30 = v171;
@@ -842,20 +845,20 @@ LABEL_74:
       v68[2] = v68 + 5;
       v68[3] = v68 + 5;
       v68[7] = v4;
-      v71 = (const struct CMILMatrix *)v68[3];
+      v71 = (detail::liberal_expansion_policy *)v68[3];
       v72 = (unsigned int)v178;
-      v6 = (const struct CMILMatrix *)lpMem;
-      v73 = (v71 - (const struct CMILMatrix *)(v68 + 5)) >> 4;
+      v6 = (detail::liberal_expansion_policy *)lpMem;
+      v73 = (v71 - (detail::liberal_expansion_policy *)(v68 + 5)) >> 4;
       if ( v73 )
       {
-        v71 = (const struct CMILMatrix *)((char *)v71 - 16 * v73);
+        v71 = (detail::liberal_expansion_policy *)((char *)v71 - 16 * v73);
         v68[3] = v71;
       }
       v4 = v72;
       if ( !v6 && (_DWORD)v72 )
       {
 LABEL_124:
-        ((void (__fastcall *)(detail::liberal_expansion_policy *, const struct CMILMatrix *))`gsl::details::get_terminate_handler'::`2'::handler)(
+        ((void (__fastcall *)(detail::liberal_expansion_policy *, detail::liberal_expansion_policy *))`gsl::details::get_terminate_handler'::`2'::handler)(
           v70,
           v71);
         __debugbreak();
@@ -863,11 +866,11 @@ LABEL_124:
       v74 = v68[4];
       v5 = (struct CShape **)v68[2];
       v75 = (char *)v68[3];
-      v19 = (const struct CMILMatrix *)((char *)v6 + 16 * v72);
+      v19 = (detail::liberal_expansion_policy *)((char *)v6 + 16 * v72);
       v20 = (v75 - (char *)v5) >> 4;
       *(_QWORD *)&v180 = v6;
       *((_QWORD *)&v180 + 1) = (char *)v6 + 16 * v4;
-      v181 = (unsigned __int64)v6;
+      v181 = v6;
       if ( (v74 - (__int64)v75) >> 4 >= v4 )
       {
         goto LABEL_85;
@@ -921,7 +924,7 @@ LABEL_85:
           }
           v78 = 16 * v77;
           v79 = &v75[-v78];
-          v183 = v4;
+          v183 = (detail::liberal_expansion_policy *)v4;
           if ( v75 == &v75[-v78] )
           {
 LABEL_90:
@@ -945,12 +948,12 @@ LABEL_113:
                 v68 = v179;
 LABEL_114:
                 v88 = v180;
-                v89 = (detail::liberal_expansion_policy *)v181;
+                v89 = v181;
                 v68[3] += 16 * v4;
                 v182 = v88;
                 v70 = (detail::liberal_expansion_policy *)*((_QWORD *)&v88 + 1);
-                v71 = (const struct CMILMatrix *)v88;
-                v183 = (unsigned __int64)v89;
+                v71 = (detail::liberal_expansion_policy *)v88;
+                v183 = v89;
                 v90 = &v5[2 * v20];
                 for ( i = v89; ; i = (detail::liberal_expansion_policy *)((char *)i + 16) )
                 {
@@ -1010,9 +1013,9 @@ LABEL_134:
               {
                 break;
               }
-              --v159;
+              v159 = (detail::liberal_expansion_policy *)((char *)v159 - 1);
               --v158;
-              if ( v159 >= *((_QWORD *)&v182 + 1) )
+              if ( (unsigned __int64)v159 >= *((_QWORD *)&v182 + 1) )
               {
                 break;
               }
@@ -1213,20 +1216,20 @@ LABEL_239:
   v11[2] = v11 + 5;
   v11[3] = v11 + 5;
   v11[7] = v4;
-  v14 = (const struct CMILMatrix *)v11[3];
-  v6 = *(const struct CMILMatrix **)(v7 + 16);
-  v15 = (v14 - (const struct CMILMatrix *)(v11 + 5)) >> 4;
+  v14 = (detail::liberal_expansion_policy *)v11[3];
+  v6 = *(detail::liberal_expansion_policy **)(v7 + 16);
+  v15 = (v14 - (detail::liberal_expansion_policy *)(v11 + 5)) >> 4;
   v16 = (__int64)(*(_QWORD *)(v7 + 24) - (_QWORD)v6) >> 4;
   if ( v15 )
   {
-    v14 = (const struct CMILMatrix *)((char *)v14 - 16 * v15);
+    v14 = (detail::liberal_expansion_policy *)((char *)v14 - 16 * v15);
     v11[3] = v14;
   }
   v4 = (unsigned int)v16;
   if ( !v6 && (_DWORD)v16 )
   {
 LABEL_110:
-    ((void (__fastcall *)(detail::liberal_expansion_policy *, const struct CMILMatrix *))`gsl::details::get_terminate_handler'::`2'::handler)(
+    ((void (__fastcall *)(detail::liberal_expansion_policy *, detail::liberal_expansion_policy *))`gsl::details::get_terminate_handler'::`2'::handler)(
       v13,
       v14);
     __debugbreak();
@@ -1234,11 +1237,11 @@ LABEL_110:
   v17 = v11[4];
   v5 = (struct CShape **)v11[2];
   v18 = (char *)v11[3];
-  v19 = (const struct CMILMatrix *)((char *)v6 + 16 * (unsigned int)v16);
+  v19 = (detail::liberal_expansion_policy *)((char *)v6 + 16 * (unsigned int)v16);
   v20 = (v18 - (char *)v5) >> 4;
   *(_QWORD *)&v182 = v6;
   *((_QWORD *)&v182 + 1) = (char *)v6 + 16 * v4;
-  v183 = (unsigned __int64)v6;
+  v183 = v6;
   if ( (v17 - (__int64)v18) >> 4 < v4 )
   {
     v96 = (v18 - (char *)v5) >> 4;
@@ -1298,7 +1301,7 @@ LABEL_12:
   }
   v24 = 16 * v23;
   v25 = &v18[-v24];
-  v181 = v4;
+  v181 = (detail::liberal_expansion_policy *)v4;
   if ( v18 != &v18[-v24] )
   {
     v156 = (_OWORD *)(v180 + 16 * v4);
@@ -1314,9 +1317,9 @@ LABEL_12:
       {
         goto LABEL_23;
       }
-      --v157;
+      v157 = (detail::liberal_expansion_policy *)((char *)v157 - 1);
       --v156;
-      if ( v157 >= *((_QWORD *)&v180 + 1) )
+      if ( (unsigned __int64)v157 >= *((_QWORD *)&v180 + 1) )
       {
         goto LABEL_23;
       }
@@ -1350,12 +1353,12 @@ LABEL_99:
   v11 = v179;
 LABEL_100:
   v83 = v182;
-  v84 = (detail::liberal_expansion_policy *)v183;
+  v84 = v183;
   v11[3] += 16 * v4;
   v180 = v83;
   v13 = (detail::liberal_expansion_policy *)*((_QWORD *)&v83 + 1);
-  v14 = (const struct CMILMatrix *)v83;
-  v181 = (unsigned __int64)v84;
+  v14 = (detail::liberal_expansion_policy *)v83;
+  v181 = v84;
   v85 = &v5[2 * v20];
   for ( j = v84; ; j = (detail::liberal_expansion_policy *)((char *)j + 16) )
   {

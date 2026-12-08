@@ -60,7 +60,7 @@ NTSTATUS __fastcall xxxDrainQueueCompletions(int a1)
       {
         break;
       }
-      xxxHandleCoreMessagingQueueCompletion(v3, (ULONG64 *)&IoCompletionInformation, a1);
+      xxxHandleCoreMessagingQueueCompletion(v3, &IoCompletionInformation, a1);
     }
   }
   if ( v5 )

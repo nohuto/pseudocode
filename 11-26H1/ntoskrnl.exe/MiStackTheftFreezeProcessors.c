@@ -15,14 +15,14 @@ __int64 __fastcall MiStackTheftFreezeProcessors(_QWORD *a1)
   __int64 v3; // rbx
   unsigned __int64 v4; // rbp
   _QWORD *v5; // rsi
-  unsigned int v7; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v7; // [rsp+50h] [rbp+8h] BYREF
 
   v1 = a1[1];
   v3 = 48 * v1 - 0x220000000000LL;
   v4 = MiMapPageInHyperSpaceWorker(v1, 0LL, 0x80000000);
   a1[2] = ((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v5 = (_QWORD *)(*(_QWORD *)(48LL * *a1 - 0x21FFFFFFFFF8LL) | 0x8000000000000000uLL);
-  v7 = 0;
+  v7.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
   {
     do

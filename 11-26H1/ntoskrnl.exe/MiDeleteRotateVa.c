@@ -19,7 +19,7 @@ __int64 __fastcall MiDeleteRotateVa(__int64 a1, ULONG_PTR a2, unsigned int a3)
   __int64 v7; // rsi
   __int64 v9; // rbx
   __int64 v10; // rbx
-  unsigned int v11; // [rsp+50h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v11; // [rsp+50h] [rbp+8h] BYREF
 
   v3 = *(__int64 **)(a1 + 184);
   v6 = *v3;
@@ -30,7 +30,7 @@ __int64 __fastcall MiDeleteRotateVa(__int64 a1, ULONG_PTR a2, unsigned int a3)
     MiUnmapFrameBuffer(v7, a2, 3);
     MiInsertTbFlushEntry(v9, (__int64)(a2 << 25) >> 16, 1LL, a3);
     v10 = 48 * MiGetContainingPageTable(a2) - 0x220000000000LL;
-    v11 = 0;
+    v11.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
     {
       do

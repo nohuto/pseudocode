@@ -50,7 +50,7 @@ __int64 __fastcall CAssocShellVerbElement::WantsSkipCloudDownload(CAssocShellVer
 
   v2 = 0;
   v21 = 0LL;
-  if ( (int)CAssocShellVerbElement::QueryString((char *)this + 8, 33619975LL, 0LL, &v21) >= 0 )
+  if ( (int)CAssocShellVerbElement::QueryString((__int64)this + 8, 33619975, 0LL, (LPWSTR *)&v21) >= 0 )
   {
     v23 = 0LL;
     v5 = -1LL;

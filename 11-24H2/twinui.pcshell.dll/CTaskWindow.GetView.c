@@ -8,12 +8,12 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CTaskWindow::GetView(CTaskWindow *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CTaskWindow::GetView(CTaskWindow *this, const struct _GUID *a2, void **a3)
 {
-  __int64 (__fastcall ***v3)(__int64, int *, __int64); // rcx
-  __int64 (__fastcall *v4)(__int64, int *, __int64); // rax
+  __int64 (__fastcall ***v3)(__int64, GUID *, __int64); // rcx
+  __int64 (__fastcall *v4)(__int64, GUID *, __int64); // rax
 
-  v3 = (__int64 (__fastcall ***)(__int64, int *, __int64))*((_QWORD *)this + 6);
+  v3 = (__int64 (__fastcall ***)(__int64, GUID *, __int64))*((_QWORD *)this + 6);
   if ( !v3 )
   {
     return 2147943568LL;
@@ -23,11 +23,11 @@ __int64 __fastcall CTaskWindow::GetView(CTaskWindow *this, struct _GUID *a2, voi
   {
     return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,UwpWindowWrapperBase,IUAPViewWrapper,IUwpWindowWrapperUniversalInternal,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::QueryInterface(
              (__int64)v3,
-             (int *)a2,
+             (GUID *)a2,
              (__int64)a3);
   }
   else
   {
-    return v4((__int64)v3, (int *)a2, (__int64)a3);
+    return v4((__int64)v3, (GUID *)a2, (__int64)a3);
   }
 }

@@ -17,9 +17,9 @@
  *     FreeDataBuffs
  */
 
-__int64 __fastcall ACPIIoctlAsyncEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int64 a3, __int64 a4)
+__int64 __fastcall ACPIIoctlAsyncEvalControlMethod(ULONG_PTR a1, _IRP *a2, _IO_STACK_LOCATION *a3, __int64 a4)
 {
-  int v4; // r14d
+  unsigned int LowPart; // r14d
   __int64 *v5; // r13
   void *v6; // r15
   PVOID v7; // rdi
@@ -27,18 +27,18 @@ __int64 __fastcall ACPIIoctlAsyncEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int
   int v10; // eax
   int v11; // ebx
   __int64 result; // rax
-  int v13; // r14d
+  unsigned int v13; // r14d
   char v14; // r8
   int v15; // eax
-  int v16; // r14d
-  int v17; // r14d
+  unsigned int v16; // r14d
+  unsigned int v17; // r14d
   char v18; // r8
   __int64 v19; // [rsp+40h] [rbp-10h] BYREF
   __int64 v20; // [rsp+48h] [rbp-8h] BYREF
   __int64 v21; // [rsp+A0h] [rbp+50h] BYREF
   PVOID P; // [rsp+A8h] [rbp+58h] BYREF
 
-  v4 = *(_DWORD *)(a3 + 24);
+  LowPart = a3->Parameters.Read.ByteOffset.LowPart;
   v5 = 0LL;
   v6 = 0LL;
   v19 = 0LL;
@@ -47,35 +47,35 @@ __int64 __fastcall ACPIIoctlAsyncEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int
   v8 = 0;
   P = 0LL;
   LODWORD(v21) = 0;
-  switch ( v4 )
+  switch ( LowPart )
   {
-    case 3325952:
+    case 0x32C000u:
       v10 = ACPIIoctlEvalPreProcessingV1(
               a1,
               (__int64)a2,
-              a3,
+              (__int64)a3,
               a4,
               (volatile signed __int32 **)&v19,
               (__int64)&P,
               &v20,
               (unsigned int *)&v21);
       break;
-    case 3325980:
-      v10 = ACPIIoctlEvalPreProcessingV1Ex(a1, (__int64)a2, a3);
+    case 0x32C01Cu:
+      v10 = ACPIIoctlEvalPreProcessingV1Ex(a1, a2, (__int64)a3, a4, &v19, &P, &v20, &v21);
       break;
-    case 3326016:
+    case 0x32C040u:
       v10 = ACPIIoctlEvalPreProcessingV2(
               a1,
               (__int64)a2,
-              a3,
+              (__int64)a3,
               a4,
               (volatile signed __int32 **)&v19,
               (__int64)&P,
               &v20,
               (unsigned int *)&v21);
       break;
-    case 3326024:
-      v10 = ACPIIoctlEvalPreProcessingV2Ex(a1, (__int64)a2, a3);
+    case 0x32C048u:
+      v10 = ACPIIoctlEvalPreProcessingV2Ex(a1, a2, (__int64)a3, a4, &v19, &P, &v20, &v21);
       break;
     default:
       goto LABEL_9;
@@ -90,7 +90,7 @@ __int64 __fastcall ACPIIoctlAsyncEvalControlMethod(ULONG_PTR a1, _IRP *a2, __int
   v6 = (void *)v20;
   v8 = v21;
 LABEL_9:
-  v11 = AMLIAsyncEvalObject(v5, (__int64)v7, v8, (__int64)v6, &ACPIIoctlAsyncEvalControlMethodCompletion, (__int64)a2);
+  v11 = AMLIAsyncEvalObject(v5, (__int64)v7, v8, (__int64)v6, ACPIIoctlAsyncEvalControlMethodCompletion, (__int64)a2);
   AMLIDereferenceHandleEx((volatile signed __int32 *)v5);
   if ( v6 )
   {
@@ -102,7 +102,7 @@ LABEL_9:
   {
     if ( v11 >= 0 )
     {
-      v13 = v4 - 3325952;
+      v13 = LowPart - 3325952;
       if ( v13 )
       {
         v16 = v13 - 28;
@@ -126,7 +126,7 @@ LABEL_16:
           v11 = v15;
 LABEL_17:
           dword_14008BD48 = 0;
-          pszDest = 0;
+          pszDest[0] = 0;
           FreeDataBuffs((__int64)v7, 1uLL);
           goto LABEL_18;
         }

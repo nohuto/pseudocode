@@ -60,7 +60,7 @@ LABEL_8:
     {
       if ( *(_QWORD *)(a1 + 8) != *(_QWORD *)(a1 + 24) )
       {
-        KiAcquirePrcbLocksForIsolationUnit(a1, 0, a2);
+        KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)a1, 0, a2);
         v10 = *(_QWORD *)(a1 + 16);
         if ( v10 == *(_QWORD *)(a1 + 24) )
         {
@@ -84,7 +84,7 @@ LABEL_8:
         while ( v28 != v27 );
         if ( (v27 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();

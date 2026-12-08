@@ -92,7 +92,7 @@ __int64 __fastcall Amd64AddProfileSource(__int64 a1, _DWORD *a2)
   *(_DWORD *)(v15 + 312) = *(unsigned __int8 *)(a1 + 7);
   *(_QWORD *)(v15 + 32) = 2097153LL;
   memset((void *)(v15 + 40), 0, 0x100uLL);
-  KiCopyAffinityEx(v15 + 32, *(_WORD *)(v15 + 34), (unsigned __int16 *)(a1 + 16));
+  KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)(v15 + 32), *(_WORD *)(v15 + 34), (unsigned __int16 *)(a1 + 16));
   *(_QWORD *)(v15 + 296) = v11;
   v18 = HalpAcquireHighLevelLock(&HalpProfileSourceDescriptorListLock);
   if ( HalpInsertProfileSource(v15, v19, 34, &v33) )

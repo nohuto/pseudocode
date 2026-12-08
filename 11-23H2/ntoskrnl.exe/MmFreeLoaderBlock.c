@@ -42,7 +42,7 @@ void MmFreeLoaderBlock()
   _QWORD *v10; // rdx
   _QWORD *Pool; // rax
   signed __int64 v12; // rbx
-  char *v13; // rdi
+  _KPROCESS *v13; // rdi
   unsigned __int8 v14; // al
   __int64 v15; // rcx
   unsigned __int64 j; // r14
@@ -92,7 +92,7 @@ void MmFreeLoaderBlock()
   _QWORD *v60; // [rsp+50h] [rbp-128h]
   unsigned __int64 *v61; // [rsp+58h] [rbp-120h]
   __int64 v62; // [rsp+60h] [rbp-118h] BYREF
-  char *AnyMultiplexedVm; // [rsp+68h] [rbp-110h]
+  _KPROCESS *AnyMultiplexedVm; // [rsp+68h] [rbp-110h]
   __int64 v64; // [rsp+70h] [rbp-108h]
   __int64 v65; // [rsp+78h] [rbp-100h]
   _QWORD v66[24]; // [rsp+80h] [rbp-F8h] BYREF
@@ -171,9 +171,9 @@ void MmFreeLoaderBlock()
         v66[3] = 0LL;
         v61 = Pool + 1;
         LODWORD(v66[1]) = 20;
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
+        AnyMultiplexedVm = (_KPROCESS *)MiGetAnyMultiplexedVm(1);
         v13 = AnyMultiplexedVm;
-        v14 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+        v14 = MiLockWorkingSetShared(AnyMultiplexedVm);
         v15 = *(_QWORD *)(v0 + 8);
         v55 = v14;
         if ( (v15 & 1) != 0 )

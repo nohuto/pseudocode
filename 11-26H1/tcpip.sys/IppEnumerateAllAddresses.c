@@ -35,16 +35,14 @@ __int64 __fastcall IppEnumerateAllAddresses(int a1, __int64 a2)
   int v20; // [rsp+34h] [rbp-3Ch]
   int v21; // [rsp+38h] [rbp-38h]
   __int64 v22; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v23; // [rsp+48h] [rbp-28h] BYREF
-  __int64 v24; // [rsp+58h] [rbp-18h]
+  _KLOCK_QUEUE_HANDLE v23; // [rsp+48h] [rbp-28h] BYREF
 
   v2 = 0;
   v20 = a1;
   v19 = 0;
   v3 = a1;
-  v24 = 0LL;
   v4 = *(_DWORD *)(a2 + 32);
-  v23 = 0LL;
+  memset(&v23, 0, sizeof(v23));
   if ( !v4 )
   {
     return 3221225474LL;
@@ -63,8 +61,8 @@ __int64 __fastcall IppEnumerateAllAddresses(int a1, __int64 a2)
   v10 = *(_DWORD *)(a2 + 88);
   v21 = v10;
   v11 = *(_QWORD *)(v8 + 32);
-  IppGetThreadCompartmentInfo(v11, (__int64)&v23);
-  if ( (_QWORD)v23 != 0x1FFFFFFFFLL )
+  IppGetThreadCompartmentInfo(v11, &v23);
+  if ( v23.LockQueue.Next != (_KSPIN_LOCK_QUEUE *)0x1FFFFFFFFLL )
   {
     v14 = 0LL;
     goto LABEL_18;
@@ -109,7 +107,7 @@ LABEL_7:
       v3 = v20;
       v10 = v21;
     }
-    if ( (_QWORD)v23 == 0x1FFFFFFFFLL )
+    if ( v23.LockQueue.Next == (_KSPIN_LOCK_QUEUE *)0x1FFFFFFFFLL )
     {
       v12 = &v22;
       goto LABEL_7;

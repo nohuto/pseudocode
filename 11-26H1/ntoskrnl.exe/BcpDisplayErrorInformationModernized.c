@@ -97,7 +97,7 @@ LABEL_16:
       if ( !a4
         || (*(_DWORD *)&v31.Length = 0x800000,
             v31.Buffer = (wchar_t *)&v35,
-            BcpSanitizeDriverName(a4, (__int64)&v31),
+            BcpSanitizeDriverName(a4, &v31),
             *(_QWORD *)&v29.Length = 0LL,
             v29.MaximumLength = word_140E3EE48,
             v29.Buffer = (wchar_t *)qword_140E3EE40,
@@ -129,7 +129,7 @@ LABEL_16:
         v22 = v33;
         do
         {
-          BcpConvertBugDataToString(*(_QWORD *)(v22 + 8 * v21), (__int64)&a5[v21 + 2]);
+          BcpConvertBugDataToString(*(_QWORD *)(v22 + 8 * v21), &a5[v21 + 2]);
           if ( BcpDisplayParameters || (a6 & 8) != 0 && a2 == 317 )
           {
             BcpDisplayCriticalString(

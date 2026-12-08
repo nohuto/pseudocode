@@ -52,7 +52,7 @@ __int64 __fastcall WindowArrangementView::EndDrag(WindowArrangementView *this, c
     }
     v14 = v4;
     v5 = *(__m128i *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                       &v16,
+                       (struct tagRECT *)&v16,
                        (__int64)this,
                        (__int64)&v14);
     v16 = v5;

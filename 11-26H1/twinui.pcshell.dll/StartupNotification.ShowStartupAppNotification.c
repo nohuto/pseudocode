@@ -118,7 +118,7 @@ void __fastcall StartupNotification::ShowStartupAppNotification(unsigned int *a1
   memset(v17, 0, 24);
   v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
          (__int64)v13,
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          0x89Au,
          a1);
   if ( v7 < 0 )
@@ -132,7 +132,7 @@ void __fastcall StartupNotification::ShowStartupAppNotification(unsigned int *a1
   }
   v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
          (__int64)v17,
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          0x89Bu);
   if ( v8 < 0 )
   {

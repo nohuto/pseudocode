@@ -61,8 +61,8 @@ __int64 ExpWorkerFactoryInitialization()
   ExpWorkerFactoryThreadCreationTimer.Period = 0;
   ExpWorkerFactoryThreadCreationTimer.Processor = 0;
   KeRegisterObjectNotification(
-    (__int64)&ExpWorkerFactoryThreadCreationTimer,
-    (__int64)&ExpWorkerFactoryManagerQueue,
+    &ExpWorkerFactoryThreadCreationTimer,
+    &ExpWorkerFactoryManagerQueue,
     (__int64)&ExpWorkerFactoryThreadCreationBlock);
   ExpWorkerFactoryThreadCreationState = 0;
   memset(v3, 0, 0x78uLL);

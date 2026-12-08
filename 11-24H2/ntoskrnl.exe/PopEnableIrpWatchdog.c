@@ -11,7 +11,7 @@
  *     PopComputeWatchdogTimeout
  */
 
-void __fastcall PopEnableIrpWatchdog(__int64 a1)
+void __fastcall PopEnableIrpWatchdog(IRP *a1)
 {
   __int64 v1; // rbx
   KIRQL v2; // si
@@ -20,7 +20,7 @@ void __fastcall PopEnableIrpWatchdog(__int64 a1)
   unsigned int v5; // eax
   __int64 v6; // r9
 
-  v1 = *(_QWORD *)(a1 + 72LL * *(char *)(a1 + 66) + 200);
+  v1 = *((_QWORD *)&a1->Tail.CompletionKey + 9 * a1->StackCount + 10);
   v2 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v1 + 288));
   if ( !*(_DWORD *)(v1 + 296) )
   {
@@ -36,7 +36,7 @@ void __fastcall PopEnableIrpWatchdog(__int64 a1)
       {
         *(_DWORD *)(v1 + 120) = 275;
         *(_QWORD *)(v1 + 152) = v1;
-        *(_QWORD *)(v1 + 144) = &PopIrpWatchdog;
+        *(_QWORD *)(v1 + 144) = PopIrpWatchdog;
         *(_QWORD *)(v1 + 176) = v6;
         *(_QWORD *)(v1 + 136) = v6;
         *(_QWORD *)(v1 + 56) = v6;

@@ -86,7 +86,7 @@ __int64 __fastcall PopPowerRequestCreateCommon(_DWORD *a1, char a2, _QWORD *a3)
   v18[0] = 48;
   v21 = 32;
   v23 = 0LL;
-  v12 = ObCreateObject(0, (_DWORD *)PopPowerRequestObjectType, (__int64)v18, v5, 0, 168, v11, 0, &v26);
+  v12 = ObCreateObject(0, (POBJECT_TYPE)PopPowerRequestObjectType, (__int64)v18, v5, 0, 168, v11, 0, &v26);
   if ( v12 < 0 )
   {
     if ( inserted )

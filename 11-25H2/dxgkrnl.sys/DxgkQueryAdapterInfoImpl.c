@@ -121,7 +121,7 @@ __int64 __fastcall DxgkQueryAdapterInfoImpl(const struct _D3DKMT_QUERYADAPTERINF
   __int64 v46; // r8
   const struct _DXGK_DISPLAYMODE_INFO *DisplayModeInfo; // rax
   bool v48; // zf
-  int v49; // ecx
+  __int64 v49; // rcx
   DXGPROCESS *v50; // rdi
   int v51; // eax
   __int64 v52; // rbx
@@ -143,7 +143,7 @@ __int64 __fastcall DxgkQueryAdapterInfoImpl(const struct _D3DKMT_QUERYADAPTERINF
   DXGADAPTER *v68; // rax
   DXGADAPTER *v69; // r10
   char v70; // cl
-  int v71; // eax
+  _BOOL8 v71; // rax
   DXGADAPTER *v72; // rax
   __int64 v73; // rdx
   int v74; // eax
@@ -734,7 +734,7 @@ LABEL_90:
                         WdLogGlobalForLineNumber = 4865;
                         goto LABEL_125;
                       }
-                      v49 = 2 - (BYTE8(v167) != 0);
+                      LODWORD(v49) = 2 - (BYTE8(v167) != 0);
                       goto LABEL_185;
                     }
                     goto LABEL_487;
@@ -790,7 +790,7 @@ LABEL_90:
                       WdLogGlobalForLineNumber = 4953;
                       goto LABEL_125;
                     }
-                    v49 = *((_DWORD *)DXGGLOBAL::GetGlobal() + 364);
+                    LODWORD(v49) = *((_DWORD *)DXGGLOBAL::GetGlobal() + 364);
                     goto LABEL_185;
                   case '%':
                     if ( (_DWORD)Size != 4 )
@@ -943,7 +943,7 @@ LABEL_127:
                   WdLogGlobalForLineNumber = 4701;
                   goto LABEL_125;
                 }
-                v49 = (*((_DWORD *)v149 + 111) >> 9) & 1;
+                LODWORD(v49) = (*((_DWORD *)v149 + 111) >> 9) & 1;
                 goto LABEL_185;
               }
               if ( DWORD1(Destination) != 28 )
@@ -1026,7 +1026,7 @@ LABEL_223:
               }
               v105 = *(_DWORD *)(*(_QWORD *)(*((_QWORD *)v144 + 397) + 16LL) + 2508LL) >> 4;
 LABEL_408:
-              v71 = v105 & 1;
+              LODWORD(v71) = v105 & 1;
               goto LABEL_274;
             }
             if ( DWORD1(Destination) == 22 )

@@ -49,7 +49,7 @@ __int64 __fastcall LoadShaderBody(
   }
   if ( !*(_QWORD *)(a2 + 16) )
   {
-    Microsoft::WRL::ComPtr<ID3D11Module>::operator=((__int64 *)&ppModule, (__int64)v24);
+    Microsoft::WRL::ComPtr<ID3D11Module>::operator=((__int64 *)&ppModule, v24);
     goto LABEL_9;
   }
   v24 = 0LL;

@@ -7,9 +7,9 @@
  *     memset
  */
 
-__int64 __fastcall DpiFdoDetectVgaDeviceInCapabilities(__int64 a1)
+__int64 __fastcall DpiFdoDetectVgaDeviceInCapabilities(PDEVICE_OBJECT a1)
 {
-  __int64 v1; // rdi
+  PDEVICE_OBJECT *DeviceExtension; // rdi
   PIRP v2; // rbx
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   NTSTATUS Status; // eax
@@ -18,11 +18,11 @@ __int64 __fastcall DpiFdoDetectVgaDeviceInCapabilities(__int64 a1)
   _IO_STATUS_BLOCK IoStatusBlock; // [rsp+58h] [rbp-21h] BYREF
   _DWORD v9[16]; // [rsp+70h] [rbp-9h] BYREF
 
-  v1 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (PDEVICE_OBJECT *)a1->DeviceExtension;
   memset(&Event, 0, sizeof(Event));
   IoStatusBlock = 0LL;
   KeInitializeEvent(&Event, SynchronizationEvent, 0);
-  v2 = IoBuildSynchronousFsdRequest(0x1Bu, *(PDEVICE_OBJECT *)(v1 + 152), 0LL, 0, 0LL, &Event, &IoStatusBlock);
+  v2 = IoBuildSynchronousFsdRequest(0x1Bu, DeviceExtension[19], 0LL, 0, 0LL, &Event, &IoStatusBlock);
   if ( !v2 )
   {
     WdLogSingleEntry1(6LL, -1073741670LL);
@@ -38,7 +38,7 @@ __int64 __fastcall DpiFdoDetectVgaDeviceInCapabilities(__int64 a1)
   v9[0] = 65600;
   CurrentStackLocation[-1].MinorFunction = 9;
   CurrentStackLocation[-1].Parameters.WMI.ProviderId = (ULONG_PTR)v9;
-  Status = IofCallDriver(*(PDEVICE_OBJECT *)(v1 + 152), v2);
+  Status = IofCallDriver(DeviceExtension[19], v2);
   if ( Status == STATUS_PENDING )
   {
     v6 = KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);

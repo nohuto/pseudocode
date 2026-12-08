@@ -20,8 +20,8 @@
 __int64 __fastcall CalcVisRgn(HRGN *a1, _QWORD *a2, struct tagWND *a3, int a4)
 {
   int v4; // r13d
-  __int64 v5; // r15
-  __int64 v6; // rsi
+  _QWORD *v5; // r15
+  HRGN *v6; // rsi
   __int64 v7; // r8
   __int64 v8; // rcx
   char v9; // al
@@ -35,10 +35,10 @@ __int64 __fastcall CalcVisRgn(HRGN *a1, _QWORD *a2, struct tagWND *a3, int a4)
   int v17; // esi
   tagObjLock **v18; // rdi
   _QWORD *Prop; // rbx
-  __int64 v21; // rbx
+  _QWORD *v21; // rbx
   int v22; // ecx
   __int64 v23; // rax
-  __int64 v24; // rdx
+  _QWORD *v24; // rdx
   __int64 v25; // rcx
   __int64 v26; // rdi
   __int64 v27; // rsi
@@ -52,14 +52,14 @@ __int64 __fastcall CalcVisRgn(HRGN *a1, _QWORD *a2, struct tagWND *a3, int a4)
   char v38; // [rsp+80h] [rbp-1h]
 
   v4 = a4;
-  v5 = (__int64)a2;
-  v6 = (__int64)a1;
+  v5 = a2;
+  v6 = a1;
   v7 = a2[3];
   do
   {
     v8 = a2[5];
     v9 = *(_BYTE *)(v8 + 31);
-    if ( (v9 & 0x10) == 0 || (v9 & 0x20) != 0 && a2 != (_QWORD *)v5 )
+    if ( (v9 & 0x10) == 0 || (v9 & 0x20) != 0 && a2 != v5 )
     {
       goto LABEL_42;
     }
@@ -72,7 +72,8 @@ __int64 __fastcall CalcVisRgn(HRGN *a1, _QWORD *a2, struct tagWND *a3, int a4)
   while ( a2 );
   if ( v7 != grpdeskRitInput
     && (a4 & 0x4000) == 0
-    && (!GetStyleWindow(v5, 2568) || (v4 & 0x8000000) != 0 && !(unsigned int)IsWindowDesktopComposed(v5)) )
+    && (!GetStyleWindow((__int64)v5, 2568)
+     || (v4 & 0x8000000) != 0 && !(unsigned int)IsWindowDesktopComposed((__int64)v5)) )
   {
     goto LABEL_42;
   }
@@ -80,7 +81,7 @@ __int64 __fastcall CalcVisRgn(HRGN *a1, _QWORD *a2, struct tagWND *a3, int a4)
   v11 = v4 & 0x4000;
   if ( (v4 & 0x4000) != 0 )
   {
-    v12 = (_QWORD *)v5;
+    v12 = v5;
     while ( 1 )
     {
       v13 = v12[5];
@@ -94,7 +95,7 @@ __int64 __fastcall CalcVisRgn(HRGN *a1, _QWORD *a2, struct tagWND *a3, int a4)
         goto LABEL_37;
       }
     }
-    if ( ((*(_WORD *)(v13 + 42) & 0x2FFF) != 0x29D || v12 == (_QWORD *)v5) && v12 )
+    if ( ((*(_WORD *)(v13 + 42) & 0x2FFF) != 0x29D || v12 == v5) && v12 )
     {
       v14 = v12[18];
       v15 = (unsigned __int16)atomLayer;
@@ -122,7 +123,7 @@ __int64 __fastcall CalcVisRgn(HRGN *a1, _QWORD *a2, struct tagWND *a3, int a4)
           ++v18;
         }
         while ( !v17 );
-        v6 = (__int64)a1;
+        v6 = a1;
         v37 = 1;
       }
       Prop = (_QWORD *)RealGetProp(v12[18], v15, 1LL);
@@ -142,10 +143,10 @@ __int64 __fastcall CalcVisRgn(HRGN *a1, _QWORD *a2, struct tagWND *a3, int a4)
     }
   }
 LABEL_37:
-  if ( gspwndLockUpdate && (v4 & 0x400) == 0 && (unsigned int)IsDescendant(gspwndLockUpdate, v5) )
+  if ( gspwndLockUpdate && (v4 & 0x400) == 0 && (unsigned int)IsDescendant(gspwndLockUpdate, (__int64)v5) )
   {
 LABEL_42:
-    SetOrCreateRectRgnIndirectPublic(v6, (__int64)gZero);
+    SetOrCreateRectRgnIndirectPublic((__int64)v6, (__int64)gZero);
     return 0LL;
   }
   if ( (unsigned int)UpdatesLockedForDwm() )
@@ -162,12 +163,12 @@ LABEL_44:
     v21 = v5;
     while ( 1 )
     {
-      v22 = *(_DWORD *)(*(_QWORD *)(v21 + 40) + 24LL);
+      v22 = *(_DWORD *)(v21[5] + 24LL);
       if ( (v22 & 0x80000) != 0 || (v22 & 0x20000000) != 0 )
       {
         break;
       }
-      v21 = *(_QWORD *)(v21 + 104);
+      v21 = (_QWORD *)v21[13];
       if ( !v21 )
       {
         goto LABEL_55;
@@ -175,14 +176,14 @@ LABEL_44:
     }
     if ( v21 != v5 )
     {
-      v23 = *(_QWORD *)(v21 + 24);
+      v23 = v21[3];
       v24 = 0LL;
       if ( v23 )
       {
         v25 = *(_QWORD *)(v23 + 8);
         if ( v25 )
         {
-          v24 = *(_QWORD *)(v25 + 24);
+          v24 = *(_QWORD **)(v25 + 24);
         }
       }
       if ( v21 == v24 )
@@ -191,8 +192,8 @@ LABEL_44:
       }
     }
 LABEL_55:
-    v26 = *(_QWORD *)(v21 + 144);
-    v27 = *(_QWORD *)(v21 + 40);
+    v26 = v21[18];
+    v27 = v21[5];
     v28 = (unsigned __int16)atomLayer;
     v36 = 0LL;
     v37 = 0;
@@ -222,7 +223,7 @@ LABEL_55:
         v37 = 1;
       }
     }
-    v31 = (_QWORD *)RealGetProp(*(_QWORD *)(v21 + 144), v28, 1LL);
+    v31 = (_QWORD *)RealGetProp(v21[18], v28, 1LL);
     if ( v38 && v37 )
     {
       if ( (_QWORD)v36 )
@@ -238,7 +239,7 @@ LABEL_55:
         if ( (*(_DWORD *)(v27 + 24) & 0x20000000) != 0 )
         {
           v32 = *(_DWORD *)(v27 + 232);
-          if ( (v32 & 2) != 0 && (v32 & 1) == 0 && (*(_DWORD *)(v21 + 320) & 0x20000000) == 0 )
+          if ( (v32 & 2) != 0 && (v32 & 1) == 0 && (v21[40] & 0x20000000) == 0 )
           {
             v4 &= ~0x4000u;
           }

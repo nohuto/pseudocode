@@ -17,14 +17,14 @@ __int64 __fastcall MiOkToDeleteProtos(ULONG_PTR BugCheckParameter4, __int64 a2, 
   ULONG_PTR v6; // r15
   ULONG_PTR i; // rbp
   __int64 v9; // rbx
-  unsigned __int64 v10; // rdx
+  int v10; // edx
   __int16 v11; // r14
   unsigned __int8 CurrentIrql; // di
   BOOL v13; // r14d
   ULONG_PTR v14; // [rsp+30h] [rbp-48h]
   __int128 v15; // [rsp+38h] [rbp-40h] BYREF
   unsigned __int64 v16; // [rsp+48h] [rbp-30h]
-  unsigned int v17; // [rsp+98h] [rbp+20h] BYREF
+  _KSCHEDULING_GROUP_POLICY v17; // [rsp+98h] [rbp+20h] BYREF
 
   v5 = BugCheckParameter4;
   if ( (unsigned int)MiGetSystemRegionType(BugCheckParameter4) == 4 )
@@ -40,7 +40,7 @@ __int64 __fastcall MiOkToDeleteProtos(ULONG_PTR BugCheckParameter4, __int64 a2, 
         KeBugCheckEx(0x1Au, 0x530BuLL, v5 - (i << 12), v6, v5);
       }
       v9 = 48 * (v16 >> 12);
-      v10 = 0xFFFFDE0000000000uLL;
+      v10 = 0;
       v11 = ((*(_QWORD *)(v9 - 0x220000000000LL + 40) & 0x10000000000LL) != 0) + 1;
       if ( (unsigned __int16)*(_DWORD *)(v9 - 0x220000000000LL + 32) != v11 )
       {
@@ -57,7 +57,7 @@ __int64 __fastcall MiOkToDeleteProtos(ULONG_PTR BugCheckParameter4, __int64 a2, 
       else if ( KeGetCurrentIrql() == 2 )
       {
         CurrentIrql = 2;
-        v17 = 0;
+        v17.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 - 0x220000000000LL + 24), 0x3FuLL) )
         {
           do
@@ -66,7 +66,6 @@ __int64 __fastcall MiOkToDeleteProtos(ULONG_PTR BugCheckParameter4, __int64 a2, 
           }
           while ( *(__int64 *)(v9 - 0x220000000000LL + 24) < 0 );
           v6 = v14;
-          v10 = 0xFFFFDE0000000000uLL;
         }
       }
       else
@@ -81,7 +80,7 @@ __int64 __fastcall MiOkToDeleteProtos(ULONG_PTR BugCheckParameter4, __int64 a2, 
           LOBYTE(v10) = 2;
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v10);
         }
-        v17 = 0;
+        v17.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 - 0x220000000000LL + 24), 0x3FuLL) )
         {
           do
@@ -91,7 +90,6 @@ __int64 __fastcall MiOkToDeleteProtos(ULONG_PTR BugCheckParameter4, __int64 a2, 
           while ( *(__int64 *)(v9 - 0x220000000000LL + 24) < 0 );
         }
         v6 = v14;
-        v10 = 0xFFFFDE0000000000uLL;
       }
       v13 = (unsigned __int16)*(_DWORD *)(v9 - 0x220000000000LL + 32) == v11
          && (*(_BYTE *)(v9 - 0x220000000000LL + 34) & 0x20) == 0;
@@ -100,8 +98,7 @@ __int64 __fastcall MiOkToDeleteProtos(ULONG_PTR BugCheckParameter4, __int64 a2, 
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v10) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
       }

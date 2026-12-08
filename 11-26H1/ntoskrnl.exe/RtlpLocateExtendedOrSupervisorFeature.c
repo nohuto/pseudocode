@@ -10,12 +10,12 @@
  *     <none>
  */
 
-char *__fastcall RtlpLocateExtendedOrSupervisorFeature(_QWORD *a1, unsigned int a2, _DWORD *a3)
+char *__fastcall RtlpLocateExtendedOrSupervisorFeature(PXSAVE_AREA_HEADER a1, unsigned int a2, _DWORD *a3)
 {
   __int64 v3; // r9
   unsigned int v6; // ecx
-  __int64 v7; // r8
-  __int64 v8; // rax
+  signed __int64 CompactionMask; // r8
+  unsigned __int64 v8; // rax
   unsigned int v9; // edx
 
   v3 = a2;
@@ -32,13 +32,13 @@ char *__fastcall RtlpLocateExtendedOrSupervisorFeature(_QWORD *a1, unsigned int 
   {
     return 0LL;
   }
-  v7 = a1[1];
-  if ( v7 >= 0 )
+  CompactionMask = a1->CompactionMask;
+  if ( CompactionMask >= 0 )
   {
     return 0LL;
   }
-  v8 = v7 & *a1;
-  if ( !_bittest64(&v8, a2) )
+  v8 = CompactionMask & a1->Mask;
+  if ( !_bittest64((const __int64 *)&v8, a2) )
   {
     return 0LL;
   }
@@ -47,7 +47,7 @@ char *__fastcall RtlpLocateExtendedOrSupervisorFeature(_QWORD *a1, unsigned int 
   {
     do
     {
-      if ( (v7 & (1LL << v6)) != 0 )
+      if ( (CompactionMask & (1LL << v6)) != 0 )
       {
         if ( ((1LL << v6) & SharedUserData.XState.AlignedFeatures) != 0 )
         {

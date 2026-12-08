@@ -60,7 +60,7 @@ void __fastcall USBCaptureResetWorker(PDEVICE_OBJECT DeviceObject, struct _KSPIN
   if ( *(_BYTE *)(v4 + 96) )
   {
     KeReleaseSpinLock(v9, v5);
-    PinWaitForStarvationTimeout((__int64)Context, 0LL);
+    PinWaitForStarvationTimeout(Context, 0LL);
     *(_QWORD *)(v4 + 128) = v4 + 120;
     v10 = (_QWORD **)(v4 + 136);
     *(_QWORD *)(v4 + 120) = v4 + 120;
@@ -100,7 +100,7 @@ void __fastcall USBCaptureResetWorker(PDEVICE_OBJECT DeviceObject, struct _KSPIN
     KeReleaseSpinLock(v9, v5);
   }
   KsPinReleaseProcessingMutex(Context);
-  if ( *(_BYTE *)(v4 + 96) && (int)USBCaptureStartTransfers((__int64)Context, 1) < 0 )
+  if ( *(_BYTE *)(v4 + 96) && (int)USBCaptureStartTransfers(Context, 1) < 0 )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0

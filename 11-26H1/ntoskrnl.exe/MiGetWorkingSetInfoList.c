@@ -29,9 +29,9 @@ __int64 __fastcall MiGetWorkingSetInfoList(__int64 a1, int a2)
   __int64 v3; // rbx
   __int64 result; // rax
   unsigned int v5; // edi
-  __int64 v6; // r10
-  unsigned __int64 *v7; // r15
-  __int64 v8; // r11
+  _KPROCESS *v6; // r10
+  _KPROCESS *v7; // r15
+  unsigned __int64 *Padding; // r11
   unsigned __int64 v9; // r14
   unsigned __int64 v10; // rsi
   ULONG_PTR v11; // rax
@@ -54,8 +54,8 @@ __int64 __fastcall MiGetWorkingSetInfoList(__int64 a1, int a2)
   __int64 v28; // rax
   __int64 v29; // rax
   unsigned __int64 v30; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 v31; // [rsp+38h] [rbp-C8h]
-  __int64 v32; // [rsp+40h] [rbp-C0h]
+  _KPROCESS *v31; // [rsp+38h] [rbp-C8h]
+  unsigned __int64 *v32; // [rsp+40h] [rbp-C0h]
   int v33; // [rsp+48h] [rbp-B8h]
   int v34; // [rsp+4Ch] [rbp-B4h]
   __int64 v35; // [rsp+50h] [rbp-B0h]
@@ -63,9 +63,9 @@ __int64 __fastcall MiGetWorkingSetInfoList(__int64 a1, int a2)
   unsigned __int64 v37; // [rsp+60h] [rbp-A0h]
   __int128 v38; // [rsp+68h] [rbp-98h]
   __int64 v39; // [rsp+78h] [rbp-88h]
-  __int64 *v40; // [rsp+80h] [rbp-80h]
+  _KPROCESS **v40; // [rsp+80h] [rbp-80h]
   unsigned __int64 v41; // [rsp+88h] [rbp-78h]
-  __int64 v42[4]; // [rsp+90h] [rbp-70h] BYREF
+  _KPROCESS *v42[4]; // [rsp+90h] [rbp-70h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+B0h] [rbp-50h]
   volatile signed __int64 *v44; // [rsp+B8h] [rbp-48h]
   KIRQL v45; // [rsp+C0h] [rbp-40h]
@@ -85,15 +85,15 @@ __int64 __fastcall MiGetWorkingSetInfoList(__int64 a1, int a2)
   if ( (int)result >= 0 )
   {
     v6 = v42[0];
-    v7 = (unsigned __int64 *)v42[1];
-    v8 = v42[0] + 192;
+    v7 = v42[1];
+    Padding = v42[0]->Padding;
     v40 = v42;
-    v32 = v42[0] + 192;
+    v32 = v42[0]->Padding;
     v31 = v42[0];
     v34 = a2 & 0x40000000;
     while ( 1 )
     {
-      v9 = *v7;
+      v9 = *(_QWORD *)&v7->Header.Lock;
       v10 = 0LL;
       v41 = v9;
       if ( v9 < 0x7FFFFFFF0000LL )
@@ -115,9 +115,9 @@ LABEL_27:
           v10 &= 0xFFFFFFFFF03FFFFFuLL;
         }
       }
-      v7[1] = v10;
-      v7 += 2;
-      if ( v7 == (unsigned __int64 *)v42[2] )
+      v7->Header.WaitListHead.Flink = (struct _LIST_ENTRY *)v10;
+      v7 = (_KPROCESS *)((char *)v7 + 16);
+      if ( v7 == v42[2] )
       {
         return MiQueryPteCleanup(v3, (__int64)v42, (__int64)v7, v5);
       }
@@ -139,12 +139,12 @@ LABEL_27:
       }
       if ( v44 )
       {
-        MiUnlockPageTableInternal(v42[0], (unsigned __int64)v44);
+        MiUnlockPageTableInternal((__int64)v42[0], (unsigned __int64)v44);
         v44 = 0LL;
       }
       if ( v45 != 17 )
       {
-        MiUnlockWorkingSetShared(v42[0], v45);
+        MiUnlockWorkingSetShared((__int64)v42[0], v45);
         v45 = 17;
       }
       if ( BugCheckParameter2 )
@@ -185,15 +185,17 @@ LABEL_27:
 LABEL_10:
       v5 = 0;
 LABEL_12:
-      v8 = v32;
+      Padding = v32;
       v6 = v31;
 LABEL_13:
       v14 = (((v9 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL;
       if ( v45 != 17 )
       {
         if ( (((((v9 & 0xFFFFFFFFFFFFLL) >> 9) & 0xF8) + 8) & 0x78) == 0
-          && (*(_DWORD *)(v6 + 184) & 0xFu) <= 5
-          && ((*(_DWORD *)(v6 + 184) & 0xF) != 1 ? (v25 = (__int64 *)v8) : (v25 = &qword_140E37BC0),
+          && (unsigned __int64)((__int64)v6->IdealProcessorAssignmentBlock & 0xF) <= 5
+          && (((__int64)v6->IdealProcessorAssignmentBlock & 0xF) != 1
+            ? (v25 = (__int64 *)Padding)
+            : (v25 = &qword_140E37BC0),
               (v26 = *v25, (MmInternal = (unsigned int *)KeGetCurrentPrcb()->MmInternal) == 0LL)
             ? (v28 = 0LL)
             : (v28 = MmInternal[81]),
@@ -208,12 +210,12 @@ LABEL_13:
           }
           if ( v44 )
           {
-            MiUnlockPageTableInternal(v42[0], (unsigned __int64)v44);
+            MiUnlockPageTableInternal((__int64)v42[0], (unsigned __int64)v44);
             v44 = 0LL;
           }
           if ( v45 != 17 )
           {
-            MiUnlockWorkingSetShared(v42[0], v45);
+            MiUnlockWorkingSetShared((__int64)v42[0], v45);
             v45 = 17;
           }
         }
@@ -244,9 +246,9 @@ LABEL_13:
           }
           if ( v44 )
           {
-            MiUnlockPageTableInternal(v42[0], (unsigned __int64)v44);
+            MiUnlockPageTableInternal((__int64)v42[0], (unsigned __int64)v44);
           }
-          v23 = MiLockLowestValidPageTableEx(v42[0], v14, &v30, 0);
+          v23 = MiLockLowestValidPageTableEx((__int64)v42[0], v14, &v30, 0);
           v18 = v30;
           v44 = v23;
         }
@@ -295,7 +297,7 @@ LABEL_13:
         }
         else
         {
-          if ( !(unsigned int)MiWorkingSetInfoCheckPageTable(v31, v18, (__int64)&v36, v33, v45) )
+          if ( !(unsigned int)MiWorkingSetInfoCheckPageTable((__int64)v31, v18, (__int64)&v36, v33, v45) )
           {
             goto LABEL_24;
           }
@@ -309,7 +311,7 @@ LABEL_24:
 LABEL_25:
       v3 = v35;
 LABEL_26:
-      v8 = v32;
+      Padding = v32;
       v6 = v31;
       goto LABEL_27;
     }

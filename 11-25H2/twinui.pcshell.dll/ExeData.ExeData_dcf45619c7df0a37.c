@@ -12,7 +12,7 @@
 _DWORD *__fastcall ExeData::ExeData(_DWORD *a1, int a2, __int64 a3, __int64 a4)
 {
   *a1 = a2;
-  std::wstring::wstring((__int64)(a1 + 2), a3);
-  std::wstring::wstring((__int64)(a1 + 10), a4);
+  std::wstring::wstring((__int64)(a1 + 2), (_RTL_CRITICAL_SECTION *)a3);
+  std::wstring::wstring((__int64)(a1 + 10), (_RTL_CRITICAL_SECTION *)a4);
   return a1;
 }

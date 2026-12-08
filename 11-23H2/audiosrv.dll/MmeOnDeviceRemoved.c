@@ -8,11 +8,11 @@
 
 __int64 __fastcall MmeOnDeviceRemoved(const unsigned __int16 *a1)
 {
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x20) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Bu, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids, a1);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x1Bu, (__int64)&WPP_ea4dc79131a5388790567eb319c308bd_Traceguids, a1);
   }
   RtlAcquireResourceExclusive(&PnpInfoResource, 1u);
   _InterlockedIncrement((volatile signed __int32 *)g_pPnpInfoShared + 1);

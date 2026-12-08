@@ -20,9 +20,9 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, int 
   __int64 *v5; // r14
   __int64 v6; // rbx
   unsigned __int64 v7; // r12
-  unsigned __int64 *v8; // r15
-  unsigned __int64 v9; // r13
-  unsigned __int64 v10; // r15
+  _RTL_BITMAP_EX *v8; // r15
+  unsigned __int64 SizeOfBitMap; // r13
+  unsigned __int64 *Buffer; // r15
   unsigned __int64 v11; // rdx
   unsigned __int64 v12; // r10
   unsigned __int64 v13; // r14
@@ -33,7 +33,7 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, int 
   unsigned __int64 NextAlignedForwardRunClear; // rdx
   unsigned __int64 v19; // r13
   unsigned __int64 v20; // rcx
-  unsigned __int64 v21; // r12
+  unsigned __int64 *v21; // r12
   unsigned __int64 v22; // r10
   unsigned __int64 v23; // rbx
   unsigned __int64 v24; // r15
@@ -104,7 +104,7 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, int 
   int v90; // eax
   unsigned __int64 v91; // [rsp+38h] [rbp-69h]
   unsigned __int64 v92; // [rsp+38h] [rbp-69h]
-  __int64 *v93; // [rsp+80h] [rbp-21h]
+  _RTL_BITMAP_EX *v93; // [rsp+80h] [rbp-21h]
   __int64 v94; // [rsp+88h] [rbp-19h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+90h] [rbp-11h] BYREF
   _OWORD v96[5]; // [rsp+A8h] [rbp+7h] BYREF
@@ -121,12 +121,12 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, int 
     while ( 1 )
     {
       v7 = v5[3];
-      v93 = v5;
-      v8 = (unsigned __int64 *)v5;
+      v93 = (_RTL_BITMAP_EX *)v5;
+      v8 = (_RTL_BITMAP_EX *)v5;
       if ( v4 == 13 )
       {
-        v8 = (unsigned __int64 *)v96;
-        v93 = (__int64 *)v96;
+        v8 = (_RTL_BITMAP_EX *)v96;
+        v93 = (_RTL_BITMAP_EX *)v96;
         v34 = v5[1] + 8 * ((unsigned __int64)v5[2] >> 6);
         v7 = v5[6];
         v35 = -(__int64)((unsigned __int64)v5[5] >> 6);
@@ -141,14 +141,14 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, int 
           v94 = v6;
         }
       }
-      if ( *v8 )
+      if ( v8->SizeOfBitMap )
       {
         if ( v6 == 1 )
         {
-          v9 = *v8;
-          v10 = v8[1];
-          v11 = v7 & -(__int64)(v7 < v9);
-          v12 = v9 - 1;
+          SizeOfBitMap = v8->SizeOfBitMap;
+          Buffer = v8->Buffer;
+          v11 = v7 & -(__int64)(v7 < SizeOfBitMap);
+          v12 = SizeOfBitMap - 1;
           v91 = v11;
           if ( v3 )
           {
@@ -159,15 +159,15 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, int 
                 goto LABEL_46;
               }
               v13 = v12 - v3 + 1;
-              v14 = (unsigned __int64 *)(v10 + 8 * (v11 >> 6));
+              v14 = &Buffer[v11 >> 6];
               v15 = ((1LL << (v11 & 0x3F)) - 1) | *v14;
-              v16 = v10 + 8 * (v13 >> 6);
+              v16 = (unsigned __int64)&Buffer[v13 >> 6];
               if ( v3 > 0x7F )
               {
                 v55 = v16 + 8;
                 if ( (v13 & 0x3F) == 0 )
                 {
-                  v55 = v10 + 8 * (v13 >> 6);
+                  v55 = (unsigned __int64)&Buffer[v13 >> 6];
                 }
                 if ( v15 )
                 {
@@ -190,7 +190,7 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, int 
                   v57 = 0;
                 }
 LABEL_104:
-                NextAlignedForwardRunClear = ((__int64)((__int64)v14 - v10) >> 3 << 6) - v57;
+                NextAlignedForwardRunClear = ((v14 - Buffer) << 6) - v57;
                 if ( NextAlignedForwardRunClear > v13 )
                 {
                   goto LABEL_46;
@@ -264,7 +264,7 @@ LABEL_132:
                     {
                       v73 = 63 - v72;
                     }
-                    NextAlignedForwardRunClear = ((((__int64)((__int64)v14 - v10) >> 3) + 1) << 6) - v73;
+                    NextAlignedForwardRunClear = ((v14 - Buffer + 1) << 6) - v73;
                     if ( NextAlignedForwardRunClear > v13 )
                     {
                       goto LABEL_46;
@@ -302,7 +302,7 @@ LABEL_141:
                 if ( v3 > 1 )
                 {
                   v38 = 0LL;
-                  v39 = (unsigned __int64 *)(v10 + 8 * (v12 >> 6));
+                  v39 = &Buffer[v12 >> 6];
                   while ( v15 != -1 )
                   {
 LABEL_53:
@@ -315,7 +315,7 @@ LABEL_53:
                     {
                       v45 = -v38;
 LABEL_60:
-                      NextAlignedForwardRunClear = ((__int64)((__int64)v14 - v10) >> 3 << 6) + v45;
+                      NextAlignedForwardRunClear = ((v14 - Buffer) << 6) + v45;
                       goto LABEL_14;
                     }
                     v42 = v3;
@@ -372,7 +372,7 @@ LABEL_46:
                   v15 = *v14;
                 }
                 _BitScanForward64(&v17, ~v15);
-                NextAlignedForwardRunClear = v17 + ((__int64)((__int64)v14 - v10) >> 3 << 6);
+                NextAlignedForwardRunClear = v17 + ((v14 - Buffer) << 6);
 LABEL_14:
                 if ( NextAlignedForwardRunClear > v13 )
                 {
@@ -393,9 +393,9 @@ LABEL_16:
                 goto LABEL_17;
               }
               v37 = v3 + v7;
-              if ( v3 + v7 > v9 )
+              if ( v3 + v7 > SizeOfBitMap )
               {
-                v37 = v9;
+                v37 = SizeOfBitMap;
               }
               v12 = v37 - 1;
               v11 = 0LL;
@@ -404,7 +404,7 @@ LABEL_16:
           }
           NextAlignedForwardRunClear = v11 & 0xFFFFFFFFFFFFFFF8uLL;
 LABEL_17:
-          v8 = (unsigned __int64 *)v93;
+          v8 = v93;
           v4 = a3;
           v92 = NextAlignedForwardRunClear;
         }
@@ -418,7 +418,7 @@ LABEL_17:
           break;
         }
       }
-      if ( !(unsigned int)MiExtendDynamicBitMap(v5, v8, 0LL, v4, 0) )
+      if ( !(unsigned int)MiExtendDynamicBitMap(v5, &v8->SizeOfBitMap, 0LL, v4, 0) )
       {
         return 0LL;
       }
@@ -426,11 +426,11 @@ LABEL_17:
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v5 + 8, &LockHandle);
     if ( v6 == 1 )
     {
-      v19 = *v8;
+      v19 = v8->SizeOfBitMap;
       v20 = v92;
-      v21 = v8[1];
-      v22 = *v8 - 1;
-      v23 = v92 & -(__int64)(v92 < *v8);
+      v21 = v8->Buffer;
+      v22 = v8->SizeOfBitMap - 1;
+      v23 = v92 & -(__int64)(v92 < v8->SizeOfBitMap);
       if ( v3 )
       {
         while ( v22 - v23 + 1 < v3 )
@@ -442,7 +442,7 @@ LABEL_175:
 LABEL_31:
             v5 = a1;
             v30 = v29;
-            v8 = (unsigned __int64 *)v93;
+            v8 = v93;
             goto LABEL_32;
           }
           v81 = v3 + v20;
@@ -454,15 +454,15 @@ LABEL_31:
           v23 = 0LL;
         }
         v24 = v22 - v3 + 1;
-        v25 = (unsigned __int64 *)(v21 + 8 * (v23 >> 6));
+        v25 = &v21[v23 >> 6];
         v26 = ((1LL << (v23 & 0x3F)) - 1) | *v25;
-        v27 = v21 + 8 * (v24 >> 6);
+        v27 = (unsigned __int64)&v21[v24 >> 6];
         if ( v3 > 0x7F )
         {
           v63 = v27 + 8;
           if ( (v24 & 0x3F) == 0 )
           {
-            v63 = v21 + 8 * (v24 >> 6);
+            v63 = (unsigned __int64)&v21[v24 >> 6];
           }
           if ( v26 )
           {
@@ -485,7 +485,7 @@ LABEL_31:
             v65 = 0;
           }
 LABEL_124:
-          v29 = ((__int64)((__int64)v25 - v21) >> 3 << 6) - v65;
+          v29 = ((v25 - v21) << 6) - v65;
           if ( v29 > v24 )
           {
             goto LABEL_72;
@@ -540,7 +540,7 @@ LABEL_119:
             if ( v3 > 1 )
             {
               v46 = 0LL;
-              v47 = (unsigned __int64 *)(v21 + 8 * (v22 >> 6));
+              v47 = &v21[v22 >> 6];
               while ( v26 != -1 )
               {
 LABEL_63:
@@ -553,7 +553,7 @@ LABEL_63:
                 {
                   v52 = -v46;
 LABEL_70:
-                  v29 = ((__int64)((__int64)v25 - v21) >> 3 << 6) + v52;
+                  v29 = ((v25 - v21) << 6) + v52;
                   goto LABEL_29;
                 }
                 v49 = v3;
@@ -609,7 +609,7 @@ LABEL_70:
                 v26 = *v25;
               }
               _BitScanForward64(&v28, ~v26);
-              v29 = v28 + ((__int64)((__int64)v25 - v21) >> 3 << 6);
+              v29 = v28 + ((v25 - v21) << 6);
 LABEL_29:
               if ( v29 <= v24 )
               {
@@ -646,7 +646,7 @@ LABEL_148:
               {
                 v78 = 63 - v77;
               }
-              v29 = ((((__int64)((__int64)v25 - v21) >> 3) + 1) << 6) - v78;
+              v29 = ((v25 - v21 + 1) << 6) - v78;
               if ( v29 > v24 )
               {
                 goto LABEL_72;
@@ -697,7 +697,7 @@ LABEL_32:
     {
       break;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -714,23 +714,23 @@ LABEL_32:
         SchedulerAssist[5] &= v86;
         if ( v40 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
     __writecr8(OldIrql);
     v4 = a3;
-    if ( !(unsigned int)MiExtendDynamicBitMap(v5, v8, 0LL, a3, 0) )
+    if ( !(unsigned int)MiExtendDynamicBitMap(v5, &v8->SizeOfBitMap, 0LL, a3, 0) )
     {
       return 0LL;
     }
     v6 = v94;
   }
-  RtlSetBitsEx((__int64)v8, v30, v3);
+  RtlSetBitsEx(v8, v30, v3);
   v31 = a3;
   if ( a3 == 13 )
   {
-    v36 = 8 * (v8[1] - v5[1]);
+    v36 = 8 * ((__int64)v8->Buffer - v5[1]);
     if ( a2 == 1 )
     {
       v5[6] = v30 + 1;
@@ -748,7 +748,7 @@ LABEL_32:
     MiReclaimSystemVa(0);
   }
   _InterlockedExchangeAdd64(&qword_140C6A408[v31], v3);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v32 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -762,7 +762,7 @@ LABEL_32:
       v89[5] &= v90;
       if ( v40 )
       {
-        KiRemoveSystemWorkPriorityKick(v88);
+        KiRemoveSystemWorkPriorityKick((__int64)v88);
       }
     }
   }

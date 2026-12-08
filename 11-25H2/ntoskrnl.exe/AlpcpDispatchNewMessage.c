@@ -169,7 +169,7 @@ __int64 __fastcall AlpcpDispatchNewMessage(__int64 a1)
         {
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v9 + 352), 0LL, 17LL) != 17 )
           {
-            ExfReleasePushLockShared(v9 + 352);
+            ExfReleasePushLockShared((signed __int64 *)(v9 + 352));
           }
           KeAbPostRelease(v9 + 352);
         }

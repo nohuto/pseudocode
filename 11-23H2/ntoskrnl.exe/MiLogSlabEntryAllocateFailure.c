@@ -161,7 +161,7 @@ LABEL_5:
       v40 = 212;
       v41 = 1;
       v34 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
-      if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(v15 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
+      if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(v15 + 40) == TlgAggregateInternalRegisteredProviderEtwCallback )
       {
         AggregateFieldTypes = ExtractAggregateFieldTypes((__int64)&TraceLoggingMetadata, (__int64)&UserData);
         if ( AggregateFieldTypes )
@@ -192,7 +192,7 @@ LABEL_5:
       v22[5] &= v23;
       if ( v24 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

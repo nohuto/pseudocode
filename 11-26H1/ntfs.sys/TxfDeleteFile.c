@@ -96,9 +96,9 @@ void __fastcall TxfDeleteFile(_QWORD *a1, __int64 a2, __int64 a3, int a4, char *
   unsigned __int16 *v68; // [rsp+D8h] [rbp-220h]
   __int64 v69; // [rsp+E0h] [rbp-218h]
   char *v70; // [rsp+E8h] [rbp-210h]
-  __int64 v71; // [rsp+F0h] [rbp-208h]
+  unsigned __int16 *v71; // [rsp+F0h] [rbp-208h]
   _QWORD *v72; // [rsp+F8h] [rbp-200h]
-  __int64 v73; // [rsp+100h] [rbp-1F8h]
+  unsigned __int16 *v73; // [rsp+100h] [rbp-1F8h]
   _QWORD v74[14]; // [rsp+110h] [rbp-1E8h] BYREF
   _QWORD v75[14]; // [rsp+180h] [rbp-178h] BYREF
   _QWORD v76[14]; // [rsp+1F0h] [rbp-108h] BYREF
@@ -107,8 +107,8 @@ void __fastcall TxfDeleteFile(_QWORD *a1, __int64 a2, __int64 a3, int a4, char *
   v56 = a4;
   v63 = a1;
   v67 = a2;
-  v71 = (__int64)a6;
-  v73 = (__int64)a6;
+  v71 = a6;
+  v73 = a6;
   v57 = a7;
   v59 = *(_QWORD **)(a3 + 24);
   v72 = v59;

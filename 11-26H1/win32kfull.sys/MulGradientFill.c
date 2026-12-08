@@ -53,7 +53,7 @@ __int64 __fastcall MulGradientFill(
   __int64 v36; // [rsp+B8h] [rbp-48h]
   __int64 v37; // [rsp+C0h] [rbp-40h]
   struct _CLIPOBJ *v38; // [rsp+C8h] [rbp-38h]
-  int *v39; // [rsp+D0h] [rbp-30h]
+  struct _POINTL *v39; // [rsp+D0h] [rbp-30h]
   _BYTE v40[88]; // [rsp+E0h] [rbp-20h] BYREF
   SURFOBJ *psoDest; // [rsp+138h] [rbp+38h]
   RECTL *prclExtents; // [rsp+140h] [rbp+40h]
@@ -153,7 +153,7 @@ __int64 __fastcall MulGradientFill(
              (__int64)pMesh,
              nMesh,
              (__int128 *)&a8->left,
-             (__int64 *)pptlDitherOrg,
+             pptlDitherOrg,
              ulMode);
     EXLATEOBJ::vAltUnlock((Gre::Base **)&v31);
   }

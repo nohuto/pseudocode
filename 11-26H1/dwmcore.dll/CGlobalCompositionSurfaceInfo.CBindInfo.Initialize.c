@@ -48,7 +48,7 @@ __int64 __fastcall CGlobalCompositionSurfaceInfo::CBindInfo::Initialize(
   __int64 v23; // [rsp+38h] [rbp-C8h] BYREF
   HANDLE v24; // [rsp+40h] [rbp-C0h] BYREF
   _DWORD v25[4]; // [rsp+50h] [rbp-B0h] BYREF
-  _BYTE v26[144]; // [rsp+60h] [rbp-A0h] BYREF
+  char v26[144]; // [rsp+60h] [rbp-A0h] BYREF
   char v27[4]; // [rsp+F0h] [rbp-10h] BYREF
   unsigned int v28; // [rsp+F4h] [rbp-Ch]
   HANDLE hObject; // [rsp+4D8h] [rbp+3D8h]

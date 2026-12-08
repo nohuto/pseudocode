@@ -324,7 +324,7 @@ LABEL_54:
 LABEL_31:
       v23 = v78;
       v24 = v79;
-      v25 = MmAccessFault(0LL, v19);
+      v25 = MmAccessFault(0LL, v19, 0, (ULONG_PTR)&v75 + 1);
       if ( BYTE1(v75) == 2 )
       {
         if ( (v84 & 0x80u) == 0 )

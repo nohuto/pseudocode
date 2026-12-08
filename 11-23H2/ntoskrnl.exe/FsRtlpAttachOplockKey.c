@@ -49,7 +49,7 @@ __int64 __fastcall FsRtlpAttachOplockKey(PIRP Irp)
       {
         v7 = 2;
       }
-      v3 = IoSetOplockKeyContext((__int64)CurrentStackLocation->FileObject, (__int128 *)EcpContext, v7);
+      v3 = IoSetOplockKeyContext(CurrentStackLocation->FileObject, (__int128 *)EcpContext, v7);
       if ( v7 == 1 )
       {
         FsRtlFreeExtraCreateParameter(EcpContext);

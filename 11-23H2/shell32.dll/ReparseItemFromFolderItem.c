@@ -36,7 +36,7 @@ __int64 __fastcall ReparseItemFromFolderItem(
            &pv);
     if ( v6 >= 0 )
     {
-      v6 = ReparseRelativeIDListFromFolder(v10, pv, (__int64)a2, 1, v8, a5);
+      v6 = ReparseRelativeIDListFromFolder(v10, pv, a2, 1, v8, a5);
       CoTaskMemFree(pv);
       ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, IUnknown **)))(*v10)[2])(v10);
     }

@@ -6,17 +6,17 @@
  *     <none>
  */
 
-struct _TEB *__fastcall _except_validate_context_record(__int64 a1)
+struct _TEB *__fastcall _except_validate_context_record(struct _CONTEXT *a1)
 {
   struct _TEB *result; // rax
-  void *v2; // rcx
+  void *Rsp; // rcx
 
   result = (struct _TEB *)_guard_check_icall_fptr;
   if ( _guard_check_icall_fptr != guard_check_icall_nop )
   {
     result = NtCurrentTeb();
-    v2 = *(void **)(a1 + 152);
-    if ( v2 < result->NtTib.StackLimit || v2 > result->NtTib.StackBase )
+    Rsp = (void *)a1->Rsp;
+    if ( Rsp < result->NtTib.StackLimit || Rsp > result->NtTib.StackBase )
     {
       __fastfail(0xDu);
     }

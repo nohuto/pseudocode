@@ -24,7 +24,7 @@ PFSRTL_PER_STREAM_CONTEXT __stdcall FsRtlRemovePerStreamContext(
   struct _LIST_ENTRY *v11; // rcx
   struct _LIST_ENTRY *Blink; // rax
   unsigned __int8 v13; // al
-  _DWORD *AePushLock; // rcx
+  struct _LIST_ENTRY *AePushLock; // rcx
 
   if ( StreamContext && (StreamContext->Flags2 & 2) != 0 )
   {
@@ -86,7 +86,7 @@ LABEL_10:
         }
         else
         {
-          AePushLock = StreamContext->AePushLock;
+          AePushLock = (struct _LIST_ENTRY *)StreamContext->AePushLock;
           if ( AePushLock )
           {
             FsRtlReleaseAutoExpandPushLockExclusive(AePushLock);

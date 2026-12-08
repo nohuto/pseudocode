@@ -19,8 +19,8 @@ __int64 __fastcall _swap___event_revoker_UIXamlExplorerHostWindow_XamlExplorerHo
   v2 = *a1;
   *a1 = 0LL;
   v6 = v2;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, a2);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a2, &v6);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, a2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a2, &v6);
   if ( v6 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v6);

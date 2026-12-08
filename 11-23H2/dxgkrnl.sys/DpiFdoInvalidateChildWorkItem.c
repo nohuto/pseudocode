@@ -54,7 +54,7 @@ void __fastcall DpiFdoInvalidateChildWorkItem(_QWORD *IoObject, PVOID Context, P
         && *(_DWORD *)(v5 + 4000) != 1
         && *(_DWORD *)(v5 + 284) == 1 )
       {
-        DpiFdoInvalidateChildRelations((__int64)IoObject, 6u, (__int64)v8);
+        DpiFdoInvalidateChildRelations((PDEVICE_OBJECT)IoObject, 6u, (__int64)v8);
       }
     }
     if ( *(_BYTE *)(v5 + 484) )

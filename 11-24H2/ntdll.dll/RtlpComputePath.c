@@ -19,7 +19,7 @@
 
 _DWORD *__fastcall RtlpComputePath(__int64 a1, unsigned int a2, __int64 a3, char a4)
 {
-  unsigned __int64 v4; // r14
+  ULONG64 v4; // r14
   WCHAR *Heap; // r12
   SIZE_T v7; // rsi
   _DWORD *v8; // rbx
@@ -51,7 +51,7 @@ _DWORD *__fastcall RtlpComputePath(__int64 a1, unsigned int a2, __int64 a3, char
 
   v34 = a4;
   v33 = a1;
-  v4 = ((unsigned __int64)xmmword_1801EF4F0 >> 60) & 3;
+  v4 = (LdrSystemDllInitBlock.MitigationOptionsMap.Map[0] >> 60) & 3;
   Src = 0LL;
   Size[0] = 0LL;
   Size[1] = 0LL;

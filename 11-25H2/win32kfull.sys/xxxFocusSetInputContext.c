@@ -21,7 +21,8 @@ void __fastcall xxxFocusSetInputContext(struct tagWND *a1, __int64 a2, int a3)
   __int16 v8; // bx
   struct tagWND *v9; // rbx
   struct tagTHREADINFO *v10; // rax
-  __int64 v11; // rdx
+  ULONG_PTR *v11; // r9
+  __int64 v12; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-28h] BYREF
 
   v4 = *((_QWORD *)a1 + 2);
@@ -39,15 +40,25 @@ void __fastcall xxxFocusSetInputContext(struct tagWND *a1, __int64 a2, int a3)
         {
           v10 = PtiCurrent();
           Win32HM_LockIntoThread<0>((__int64)v10, (__int64)v9, BugCheckParameter3);
+          v11 = *(ULONG_PTR **)a1;
           if ( a3 )
           {
-            SendNotifyMessageAlways(v9, 0x287u, 24LL - (v5 != 0), *(_QWORD *)a1, 0);
+            SendNotifyMessageAlways(v9, 0x287u, 24LL - (v5 != 0), (__int64)v11, 0);
           }
           else
           {
-            xxxSendTransformableMessageTimeout(v9, 0x287u, 0, 0, 0LL, 1, 1);
+            xxxSendTransformableMessageTimeout(
+              (const struct tagTHREADINFO **)v9,
+              647LL,
+              24LL - (v5 != 0),
+              v11,
+              0,
+              0,
+              0LL,
+              1,
+              1);
           }
-          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v11);
+          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v12);
         }
       }
     }

@@ -128,7 +128,7 @@ __int64 __fastcall CShellSnapComponent::RuntimeClassInitialize(CShellSnapCompone
             v21 = *(_QWORD *)v19;
             if ( *(_QWORD *)v19 )
             {
-              winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v19);
+              winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)v19);
             }
           }
           else
@@ -170,7 +170,7 @@ __int64 __fastcall CShellSnapComponent::RuntimeClassInitialize(CShellSnapCompone
         return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                                retaddr,
                                (void *)0x13C,
-                               (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapshellcomponent.cpp",
+                               (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapshellcomponent.cpp",
                                v13);
       }
     }

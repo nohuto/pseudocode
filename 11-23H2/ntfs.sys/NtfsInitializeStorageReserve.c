@@ -67,7 +67,7 @@ void __fastcall NtfsInitializeStorageReserve(_LIST_ENTRY *a1, __int64 a2)
   _BYTE *v51; // [rsp+60h] [rbp-118h] BYREF
   unsigned int v52; // [rsp+68h] [rbp-110h]
   unsigned int v53; // [rsp+6Ch] [rbp-10Ch]
-  _ERESOURCE *v54; // [rsp+70h] [rbp-108h]
+  __int64 v54; // [rsp+70h] [rbp-108h]
   UCHAR *v55; // [rsp+78h] [rbp-100h]
   int v56; // [rsp+80h] [rbp-F8h]
   unsigned int v57; // [rsp+84h] [rbp-F4h]
@@ -97,7 +97,7 @@ void __fastcall NtfsInitializeStorageReserve(_LIST_ENTRY *a1, __int64 a2)
   v7 = v68;
   memset(v69, 0, 0x58uLL);
   v8 = (_ERESOURCE *)(a2 + 10768);
-  v54 = (_ERESOURCE *)(a2 + 10768);
+  v54 = a2 + 10768;
   ExAcquireResourceExclusiveLite((PERESOURCE)(a2 + 10768), 0);
   NtfsAcquireExclusiveFcb((__int64)a1, v68, 0LL, 0);
   Resource = (PERESOURCE)(a2 + 10872);
@@ -134,7 +134,7 @@ void __fastcall NtfsInitializeStorageReserve(_LIST_ENTRY *a1, __int64 a2)
     {
       if ( v51[6] != 1 )
       {
-        v8 = v54;
+        v8 = (_ERESOURCE *)v54;
         goto LABEL_90;
       }
       v11 = (unsigned __int8)v51[7];
@@ -402,7 +402,7 @@ LABEL_35:
       NtfsDeleteAttributeRecord((__int64)a1, v7, 7, (__int64)v69);
     }
   }
-  v8 = v54;
+  v8 = (_ERESOURCE *)v54;
 LABEL_90:
   ExReleaseResourceLite(Resource);
   NtfsReleaseFcbEx((__int64)a1, v7, 0);

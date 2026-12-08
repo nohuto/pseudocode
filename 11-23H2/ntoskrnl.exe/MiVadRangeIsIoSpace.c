@@ -21,7 +21,7 @@ __int64 __fastcall MiVadRangeIsIoSpace(__int64 a1, unsigned __int64 a2, __int64 
   ULONG_PTR v6; // rdi
   unsigned __int64 v7; // r14
   unsigned __int64 v8; // rsi
-  unsigned __int64 *v9; // rbp
+  _KPROCESS *v9; // rbp
   unsigned __int8 v10; // r13
   unsigned __int64 v11; // rax
   unsigned __int64 v12; // rdi
@@ -38,8 +38,8 @@ __int64 __fastcall MiVadRangeIsIoSpace(__int64 a1, unsigned __int64 a2, __int64 
   v6 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v7 = (((a2 + a3 - 1) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v8 = 0LL;
-  v9 = &KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
-  v10 = MiLockWorkingSetShared((__int64)v9);
+  v9 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1664);
+  v10 = MiLockWorkingSetShared(v9);
   if ( v6 > v7 )
   {
     goto LABEL_16;
@@ -72,7 +72,7 @@ LABEL_6:
       MiUnlockPageTableInternal((__int64)v9, v8);
       MiUnlockWorkingSetShared((__int64)v9, v10);
       v8 = 0LL;
-      MiLockWorkingSetShared((__int64)v9);
+      MiLockWorkingSetShared(v9);
     }
   }
   while ( v6 <= v7 );

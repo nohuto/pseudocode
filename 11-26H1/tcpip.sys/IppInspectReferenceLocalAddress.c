@@ -41,7 +41,7 @@ void __fastcall IppInspectReferenceLocalAddress(int a1, int a2, __int64 *a3)
     v8 = CompartmentById;
     if ( CompartmentById )
     {
-      LocalAddress = IppFindLocalAddress((__int64)CompartmentById, a3);
+      LocalAddress = IppFindLocalAddress((__int64)CompartmentById, (_KLOCK_QUEUE_HANDLE *)a3);
       IppDereferenceCompartment(v8);
       if ( LocalAddress )
       {

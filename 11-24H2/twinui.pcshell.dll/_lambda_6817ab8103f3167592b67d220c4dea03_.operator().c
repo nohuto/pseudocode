@@ -10,12 +10,12 @@
 __int64 __fastcall _lambda_6817ab8103f3167592b67d220c4dea03_::operator()(_QWORD *a1)
 {
   __int64 v1; // rdi
-  CWin32ApplicationView *v3; // [rsp+30h] [rbp+8h]
+  struct IUnknown *v3; // [rsp+30h] [rbp+8h]
 
-  v3 = (CWin32ApplicationView *)Platform::Details::ResolveWeakReference(
-                                  (__int64)&_uuidof__AVVirtualDesktopBarElementViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__,
-                                  *a1 + 8LL);
-  v1 = __abi_winrt_ptr_ctor((__int64)v3);
-  __abi_winrt_ptr_dtor(v3);
+  v3 = (struct IUnknown *)Platform::Details::ResolveWeakReference(
+                            (__int64)&_uuidof__AVVirtualDesktopBarElementViewModel_Switcher_Experiences_ComposableShell_WindowsInternal__,
+                            *a1 + 8LL);
+  v1 = __abi_winrt_ptr_ctor(v3);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v3);
   return v1;
 }

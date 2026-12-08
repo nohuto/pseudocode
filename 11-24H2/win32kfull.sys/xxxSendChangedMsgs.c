@@ -44,7 +44,7 @@ void __fastcall xxxSendChangedMsgs(struct tagSMWP *a1, __int64 a2)
   __int64 v16; // rax
   unsigned __int16 v17; // r9
   struct tagRECT v18; // [rsp+30h] [rbp-28h] BYREF
-  ULONG_PTR BugCheckParameter3[3]; // [rsp+40h] [rbp-18h] BYREF
+  RECT BugCheckParameter3; // [rsp+40h] [rbp-18h] BYREF
 
   v2 = *((_QWORD *)a1 + 5);
   v3 = a1;
@@ -62,7 +62,7 @@ void __fastcall xxxSendChangedMsgs(struct tagSMWP *a1, __int64 a2)
           && (*(_DWORD *)(v2 + 32) & 0x40000) == 0
           && (*(_DWORD *)(v2 + 32) & 0x18E7) != 0x1807 )
         {
-          Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v5);
+          Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(&BugCheckParameter3, (__int64)v5);
           if ( (*(_DWORD *)(v2 + 32) & 0x80u) != 0 )
           {
             xxxRemoveShadow((__int64)v5);
@@ -134,7 +134,7 @@ void __fastcall xxxSendChangedMsgs(struct tagSMWP *a1, __int64 a2)
           {
             xxxWindowEvent(0x800Bu, v5, 0, 0, 1);
           }
-          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v9);
+          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v9);
         }
       }
       else

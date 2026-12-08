@@ -51,7 +51,7 @@ __int64 __fastcall PsPicoWalkUserStack(__int64 a1, unsigned int a2)
     if ( v10->SpecialApcDisable++ == -1
       && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v10->ApcState.ApcListHead[0].Flink != &v10->152 )
     {
-      KiCheckForKernelApcDelivery(BaseTrapFrame, 0LL);
+      KiCheckForKernelApcDelivery();
     }
     return ((__int64 (__fastcall *)(_BYTE *, __int64, _QWORD))xmmword_140C381D0)(v12, a1, a2);
   }

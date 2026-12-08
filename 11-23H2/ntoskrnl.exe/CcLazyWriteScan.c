@@ -156,7 +156,7 @@ void __fastcall CcLazyWriteScan(__int64 a1, __int64 a2, __int64 a3, int a4)
     if ( *(_QWORD *)(a1 + 1168) == a1 + 1168 )
     {
       *(_BYTE *)(a1 + 1049) = 0;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -181,7 +181,7 @@ void __fastcall CcLazyWriteScan(__int64 a1, __int64 a2, __int64 a3, int a4)
       return;
     }
     CcRescheduleLazyWriteScan(a1, 0LL);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    KxReleaseQueuedSpinLock(&LockHandle);
     v24 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -361,7 +361,7 @@ LABEL_104:
         }
         *(_DWORD *)(v39 + 152) |= 0x20u;
         ++*(_DWORD *)(v39 + 112);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         v55 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -429,7 +429,7 @@ LABEL_104:
         {
           ++*(_DWORD *)(v39 + 112);
           *(_DWORD *)(v39 + 152) = v66 | 0x20;
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          KxReleaseQueuedSpinLock(&LockHandle);
           v67 = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -518,7 +518,7 @@ LABEL_104:
     *(_BYTE *)(a1 + 1049) = 0;
     *(_BYTE *)(a1 + 780) = 1;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  KxReleaseQueuedSpinLock(&LockHandle);
   v78 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

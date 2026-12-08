@@ -88,7 +88,7 @@ NTSTATUS __stdcall IoReportDetectedDevice(
   __int16 v25; // cx
   _QWORD *v26; // rax
   struct _DEVICE_OBJECT *v27; // r15
-  PVOID v28; // rcx
+  struct _DEVICE_OBJECT *v28; // rcx
   int v29; // eax
   PVOID Pool2; // rax
   int v31; // r8d
@@ -235,7 +235,7 @@ LABEL_13:
             goto LABEL_52;
           }
           v61 = 0;
-          if ( IopIsReportedAlready((__int64)&Destination, *(void **)&v60[7], p_ServiceKeyName, ResourceList, &v61) )
+          if ( IopIsReportedAlready(&Destination, *(void **)&v60[7], p_ServiceKeyName, ResourceList, &v61) )
           {
             break;
           }
@@ -263,9 +263,9 @@ LABEL_52:
             goto LABEL_32;
           }
           v27 = (struct _DEVICE_OBJECT *)SiloContext;
-          v28 = SiloContext;
+          v28 = (struct _DEVICE_OBJECT *)SiloContext;
           *((_DWORD *)SiloContext + 12) |= 0x1000u;
-          v29 = PipAllocateDeviceNode((__int64)v28, (__int64)&v64);
+          v29 = PipAllocateDeviceNode(v28, (__int64)&v64);
           DeviceNode = v64;
           if ( v29 == -1073740946 || !v64 )
           {
@@ -344,7 +344,7 @@ LABEL_52:
           appended = RtlStringCbLengthW(psz, *(unsigned int *)&v60[3], &pcbLength);
           if ( appended < 0 )
           {
-            PnpUnicodeStringToWstrFree(v36, (__int64)p_ServiceKeyName);
+            PnpUnicodeStringToWstrFree(v36, p_ServiceKeyName);
 LABEL_73:
             v31 = appended;
             goto LABEL_68;
@@ -358,7 +358,7 @@ LABEL_73:
                        v36,
                        (int)pcbLength + 2,
                        0);
-          PnpUnicodeStringToWstrFree(v36, (__int64)p_ServiceKeyName);
+          PnpUnicodeStringToWstrFree(v36, p_ServiceKeyName);
           if ( appended < 0 )
           {
             goto LABEL_73;
@@ -406,7 +406,7 @@ LABEL_73:
             LOWORD(v76) = *(_WORD *)&v60[3] - 2;
             v40 = (UNICODE_STRING *)&v76;
           }
-          LegacyDeviceIds = IopCreateLegacyDeviceIds((__int64)v27, &v40->Length, (__int64)ResourceList);
+          LegacyDeviceIds = IopCreateLegacyDeviceIds(v27, &v40->Length, ResourceList);
           appended = LegacyDeviceIds;
           v33 = DeviceNode;
           if ( LegacyDeviceIds < 0 )
@@ -450,7 +450,7 @@ LABEL_99:
               || (v45 = KeyHandle,
                   DestinationString = 0LL,
                   RtlInitUnicodeString(&DestinationString, L"BootConfig"),
-                  v46 = PnpDetermineResourceListSize((int *)ResourceList),
+                  v46 = PnpDetermineResourceListSize(ResourceList),
                   v35 = ZwSetValueKey(v45, &DestinationString, 0, 8u, ResourceList, v46),
                   appended = v35,
                   v35 >= 0) )
@@ -468,14 +468,14 @@ LABEL_106:
                 {
                   PipSetDevNodeFlags(DeviceNode, 0x100u);
                   PnpSetRegistryDword(*(HANDLE *)&v60[7], L"NoResourceAtInitTime");
-                  v48 = PnpDetermineResourceListSize((int *)ResourceList);
+                  v48 = PnpDetermineResourceListSize(ResourceList);
                   IopWriteAllocatedResourcesToRegistry(DeviceNode, ResourceList, v48);
                 }
                 else
                 {
                   if ( ResourceList && ResourceList->Count && ResourceList->List[0].PartialResourceList.Count )
                   {
-                    v49 = PnpDetermineResourceListSize((int *)ResourceList);
+                    v49 = PnpDetermineResourceListSize(ResourceList);
                     v50 = (unsigned int *)ExAllocatePool2(POOL_FLAG_PAGED, v49, 'GpnP');
                     v51 = v50;
                     if ( !v50 )

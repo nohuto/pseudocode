@@ -55,5 +55,5 @@ __int64 __fastcall MiIssueFlowThroughFault(
   }
   _InterlockedAnd64((volatile signed __int64 *)(a5 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   *a7 = 1;
-  return MiResolvePageFileFault((unsigned __int64 *)a1, (__int64 *)a2, a3, a6);
+  return MiResolvePageFileFault((unsigned __int64 *)a1, a2, a3, a6);
 }

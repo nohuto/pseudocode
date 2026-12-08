@@ -48,7 +48,7 @@ __int64 __fastcall CGlobalSurfaceManager::ProcessLegacyTokens(
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSPRESENTHISTORY_Start,
       (__int64)a3,
       1u,
@@ -78,7 +78,7 @@ __int64 __fastcall CGlobalSurfaceManager::ProcessLegacyTokens(
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
     {
       McTemplateU0qq_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSPRESENTHISTORY_GetPresentHistory,
         v10,
         v21);
@@ -147,7 +147,7 @@ LABEL_13:
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x10) != 0 )
   {
     McTemplateU0qq_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSPRESENTHISTORY_Stop,
       v5,
       v6);

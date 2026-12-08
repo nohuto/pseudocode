@@ -57,7 +57,7 @@ void __fastcall RtlpHpAcquireReleaseLockExclusive(LONG *BugCheckParameter2, int 
     v4 = _InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v4 & 2) != 0 && (v4 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
     }
     KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
     v5 = KeGetCurrentThread();

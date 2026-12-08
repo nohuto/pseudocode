@@ -9,11 +9,11 @@
  *     strrchr
  */
 
-__int64 __fastcall LdrpParseForwarderDescription(const char *a1, __int64 a2, char **a3, ULONG *a4)
+__int64 __fastcall LdrpParseForwarderDescription(const char *a1, ANSI_STRING *a2, char **a3, ULONG *a4)
 {
   char *v8; // rax
   char *v9; // rbx
-  __int16 v10; // r10
+  unsigned __int16 v10; // r10
 
   v8 = strrchr(a1, 46);
   v9 = 0LL;
@@ -22,9 +22,9 @@ __int64 __fastcall LdrpParseForwarderDescription(const char *a1, __int64 a2, cha
     v10 = (_WORD)v8 - (_WORD)a1;
     if ( (unsigned __int64)(v8 - a1) <= 0xFFFF )
     {
-      *(_QWORD *)(a2 + 8) = a1;
-      *(_WORD *)a2 = v10;
-      *(_WORD *)(a2 + 2) = v10;
+      a2->Buffer = (char *)a1;
+      a2->Length = v10;
+      a2->MaximumLength = v10;
       if ( v8[1] != 35 )
       {
         v9 = v8 + 1;

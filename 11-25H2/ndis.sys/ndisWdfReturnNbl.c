@@ -31,11 +31,11 @@ void __fastcall ndisWdfReturnNbl(struct _NDIS_MINIPORT_BLOCK *a1, struct _NET_BU
     }
     if ( (a1->Flags & 0x80u) == 0 )
     {
-      busy = ndisWdmSetBusyAsync((__int64)a1, v4, 0x36u, (__int64)a2, 0);
+      busy = ndisWdmSetBusyAsync(a1, v4, 0x36u, (__int64)a2, 0);
     }
     else
     {
-      busy = ndisWdfSetBusyAsync((__int64)a1, v4, 0x36u, (__int64)a2, 0);
+      busy = ndisWdfSetBusyAsync(a1, v4, 0x36u, a2, 0);
     }
     v3 = busy;
   }

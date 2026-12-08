@@ -11,7 +11,7 @@
 __int64 __fastcall NvmeControllerSetWriteCacheEnable(__int64 a1, char a2)
 {
   unsigned int v2; // ebx
-  __int64 v5; // rsi
+  _IRP *v5; // rsi
   __int64 v6; // rcx
   PHYSICAL_ADDRESS *ExtendedCommand; // rax
   _IRP *v8; // rdx
@@ -28,7 +28,7 @@ __int64 __fastcall NvmeControllerSetWriteCacheEnable(__int64 a1, char a2)
       && (((unsigned __int8)v6 ^ (unsigned __int8)((unsigned __int64)*(unsigned int *)(a1 + 136) >> 19)) & 1) != 0 )
     {
       ExtendedCommand = NvmeControllerGetExtendedCommand((_SLIST_HEADER *)a1);
-      v5 = (__int64)ExtendedCommand;
+      v5 = (_IRP *)ExtendedCommand;
       if ( ExtendedCommand )
       {
         *(_DWORD *)(ExtendedCommand->QuadPart + 4256) |= 1u;

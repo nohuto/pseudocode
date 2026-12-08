@@ -346,7 +346,7 @@ LABEL_84:
   else
   {
     DXGDMM::AutoRelease<_D3DKMDT_VIDPN_PRESENT_PATH const *,long (*)(D3DKMDT_HVIDPNTOPOLOGY__ *,_D3DKMDT_VIDPN_PRESENT_PATH const *),D3DKMDT_HVIDPNTOPOLOGY__ *>::Own(
-      (__int64)v78,
+      (struct _D3DKMT_DISPLAYMODE *)v78,
       v69,
       *((_QWORD *)v77 + 8),
       (__int64)v11);

@@ -24,7 +24,7 @@ __int64 __fastcall XamlLauncher::InitializeHolographicContextIdentifier(XamlLaun
   int v6; // eax
   struct wil::details::wnf_subscription_state_base *v7; // rdx
   wil::details **v8; // rdi
-  volatile signed __int32 *v10; // [rsp+20h] [rbp-59h] BYREF
+  XamlLauncher *v10; // [rsp+20h] [rbp-59h] BYREF
   wil::details *v11; // [rsp+28h] [rbp-51h] BYREF
   volatile int *v12; // [rsp+30h] [rbp-49h] BYREF
   _QWORD v13[16]; // [rsp+40h] [rbp-39h] BYREF
@@ -35,7 +35,7 @@ __int64 __fastcall XamlLauncher::InitializeHolographicContextIdentifier(XamlLaun
   if ( this )
   {
     v3 = this;
-    v10 = (volatile signed __int32 *)this;
+    v10 = this;
     Microsoft::WRL::ComPtr<CLauncherTipContextMenu>::InternalAddRef((__int64 *)&v10, a2);
   }
   v4 = lambda_0e377e64aae41d271781dea56205f73a_::_lambda_0e377e64aae41d271781dea56205f73a_(
@@ -76,7 +76,7 @@ __int64 __fastcall XamlLauncher::InitializeHolographicContextIdentifier(XamlLaun
   wistd::function<void (unsigned char const &)>::~function<void (unsigned char const &)>((__int64)v13);
   if ( v3 )
   {
-    winrt::com_ptr<XamlLauncher>::unconditional_release_ref(&v10);
+    winrt::com_ptr<XamlLauncher>::unconditional_release_ref((volatile signed __int32 **)&v10);
   }
   return 0LL;
 }

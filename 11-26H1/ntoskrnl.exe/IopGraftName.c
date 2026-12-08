@@ -76,7 +76,7 @@ void __fastcall IopGraftName(IRP *a1, __int64 a2, int *a3)
   PVOID v56; // [rsp+78h] [rbp+Fh] BYREF
   unsigned __int16 v59; // [rsp+E0h] [rbp+77h]
   int v60; // [rsp+E0h] [rbp+77h]
-  unsigned __int16 *v61; // [rsp+E8h] [rbp+7Fh]
+  __int64 v61; // [rsp+E8h] [rbp+7Fh]
   unsigned __int16 v62; // [rsp+E8h] [rbp+7Fh]
 
   v3 = *(_QWORD *)(a2 + 64);
@@ -128,7 +128,7 @@ void __fastcall IopGraftName(IRP *a1, __int64 a2, int *a3)
   {
     v9 = -1073741192;
   }
-  v61 = (unsigned __int16 *)(a2 + 88);
+  v61 = a2 + 88;
   if ( *(_WORD *)(a2 + 88) )
   {
     v11 = v9;
@@ -178,7 +178,7 @@ void __fastcall IopGraftName(IRP *a1, __int64 a2, int *a3)
                 v11 = NameStringMode;
                 if ( NameStringMode >= 0 )
                 {
-                  v38 = v61;
+                  v38 = (unsigned __int16 *)v61;
                   v39 = 256;
                   v62 = *((_WORD *)a3 + 3);
                   v40 = *v38;
@@ -245,7 +245,7 @@ LABEL_87:
         }
       }
 LABEL_22:
-      RelatedMountPoint = IopSymlinkGetRelatedMountPoint((__int64)v10, *((_WORD *)a3 + 3));
+      RelatedMountPoint = IopSymlinkGetRelatedMountPoint(v10, *((_WORD *)a3 + 3));
       if ( !RelatedMountPoint )
       {
         RelatedMountPoint = (__int64)v10;
@@ -295,7 +295,7 @@ LABEL_22:
               v4 = a1;
               if ( *a3 == -1610612733 )
               {
-                updated = IopSymlinkRememberJunction(*((_WORD *)a3 + 3), a2, (__int64)a1, v10);
+                updated = IopSymlinkRememberJunction(*((_WORD *)a3 + 3), a2, a1, v10);
               }
               else
               {
@@ -320,7 +320,7 @@ LABEL_47:
             || (v33 = *(_QWORD *)(*(_QWORD *)&Object[1] + 208LL)) != 0 && *(_QWORD *)(v33 + 48) )
           {
 LABEL_101:
-            v34 = IopSymlinkGetRelatedMountPoint((__int64)v10, *((_WORD *)a3 + 3));
+            v34 = IopSymlinkGetRelatedMountPoint(v10, *((_WORD *)a3 + 3));
             if ( !v34 )
             {
               v34 = (__int64)v10;

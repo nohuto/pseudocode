@@ -76,7 +76,7 @@ LABEL_17:
   }
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-  v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 112, v15);
+  v5 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)(a1 - 112), v15);
   v6 = IUnknown_QueryService(*v5, &stru_1807FBDE0, &GUID_103231ae_04cb_4e5e_b63d_e3ce47cd0f0a, &ppvOut);
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v15);
   if ( (v6 & 0x80000000) == 0 )

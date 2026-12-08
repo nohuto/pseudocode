@@ -33,7 +33,11 @@ char __fastcall DXG_HOST_VIRTUALGPU_VMBUS::VmBusIsFeatureEnabled(struct DXGADAPT
     {
       v5 = *(_QWORD *)(*((_QWORD *)a1 + 10) + 16LL);
       v8 = 0LL;
-      LODWORD(v8) = DpiIsFeatureEnabled(*(_QWORD *)(v5 + 216), *(_DWORD *)(v4 + 24), 0, (__int128 *)((char *)&v8 + 10));
+      LODWORD(v8) = DpiIsFeatureEnabled(
+                      *(struct _DEVICE_OBJECT **)(v5 + 216),
+                      *(_DWORD *)(v4 + 24),
+                      0,
+                      (__int128 *)((char *)&v8 + 10));
       if ( (BYTE12(v8) & 2) != 0 )
       {
         FeatureDescriptor = DxgkGetFeatureDescriptor(*(_DWORD *)(v4 + 24));

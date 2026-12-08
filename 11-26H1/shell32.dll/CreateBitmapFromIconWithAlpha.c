@@ -16,9 +16,9 @@ __int64 __fastcall CreateBitmapFromIconWithAlpha(HICON a1, unsigned int a2, HBIT
   signed int HaveAlpha; // ebx
   HBITMAP hbmColor; // rcx
   bool v10; // al
-  signed int BitmapFromIcon; // eax
+  signed int v11; // eax
   bool v12; // [rsp+30h] [rbp-29h] BYREF
-  LONG v13[2]; // [rsp+38h] [rbp-21h] BYREF
+  struct tagSIZE v13; // [rsp+38h] [rbp-21h] BYREF
   ICONINFO piconinfo; // [rsp+40h] [rbp-19h] BYREF
   _OWORD pv[2]; // [rsp+60h] [rbp+7h] BYREF
 
@@ -67,15 +67,15 @@ LABEL_12:
         DeleteObject(piconinfo.hbmMask);
         return (unsigned int)HaveAlpha;
       }
-      BitmapFromIcon = _ScaleBitmap(piconinfo.hbmColor, a2, a3);
+      v11 = _ScaleBitmap(piconinfo.hbmColor, a2, a3);
     }
     else
     {
-      v13[0] = a2;
-      v13[1] = a2;
-      BitmapFromIcon = CreateBitmapFromIcon(a1, 0, v6, v13, a3);
+      v13.cx = a2;
+      v13.cy = a2;
+      v11 = CreateBitmapFromIcon(a1, 0, v6, &v13, a3);
     }
-    HaveAlpha = BitmapFromIcon;
+    HaveAlpha = v11;
     goto LABEL_15;
   }
   return (unsigned int)HaveAlpha;

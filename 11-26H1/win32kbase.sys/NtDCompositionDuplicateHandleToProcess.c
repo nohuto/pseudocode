@@ -84,7 +84,7 @@ __int64 __fastcall NtDCompositionDuplicateHandleToProcess(void *BugCheckCode, __
                      v11);
               if ( v6 >= 0 )
               {
-                RtlWriteULong64ToUser(a3, (__int64)Handle);
+                RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a3, (__int64)Handle);
               }
               ObfDereferenceObjectWithTag(v14, 0);
             }

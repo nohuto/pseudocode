@@ -16,7 +16,7 @@
 
 LONG_PTR __fastcall IopProcessIoRingEntry(_QWORD *a1, __int64 a2, _BYTE *a3)
 {
-  __int64 v6; // rcx
+  _QWORD *v6; // rcx
   __int128 v8; // [rsp+30h] [rbp-10h] BYREF
   char v9; // [rsp+50h] [rbp+10h] BYREF
 
@@ -35,7 +35,7 @@ LONG_PTR __fastcall IopProcessIoRingEntry(_QWORD *a1, __int64 a2, _BYTE *a3)
   {
     LODWORD(v8) = -1069154303;
 LABEL_22:
-    v6 = (__int64)a1;
+    v6 = a1;
     goto LABEL_23;
   }
   switch ( *(_DWORD *)a2 )
@@ -54,7 +54,7 @@ LABEL_22:
     case 5:
       return IopIoRingDispatchWrite((__int64)a1, a2);
   }
-  v6 = (__int64)a1;
+  v6 = a1;
   if ( *(_DWORD *)a2 == 6 )
   {
     return IopIoRingDispatchFlush(a1, a2);
@@ -63,5 +63,5 @@ LABEL_22:
 LABEL_23:
   DWORD1(v8) = 0;
   *((_QWORD *)&v8 + 1) = 0LL;
-  return IopCompleteIoRingEntry(v6, *(_QWORD *)(a2 + 8), &v8, 0);
+  return IopCompleteIoRingEntry((__int64)v6, *(_QWORD *)(a2 + 8), &v8, 0);
 }

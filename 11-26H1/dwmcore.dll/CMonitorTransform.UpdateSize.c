@@ -25,7 +25,7 @@
 
 void __fastcall CMonitorTransform::UpdateSize(CMonitorTransform *this, const struct D2D_SIZE_U *a2, double a3)
 {
-  __int64 v5; // rax
+  struct D2D_SIZE_U v5; // rax
   _DWORD *v6; // rdx
   int v7; // ecx
   int *v8; // r14
@@ -87,9 +87,9 @@ void __fastcall CMonitorTransform::UpdateSize(CMonitorTransform *this, const str
   __int64 v64; // [rsp+F8h] [rbp+67h] BYREF
   float v65; // [rsp+100h] [rbp+6Fh] BYREF
 
-  v5 = (__int64)*a2;
+  v5 = *a2;
   v6 = (_DWORD *)((char *)this + 68);
-  *((_QWORD *)this + 8) = v5;
+  *((struct D2D_SIZE_U *)this + 8) = v5;
   if ( ((*((_DWORD *)this + 24) - 2) & 0xFFFFFFFD) == 0 )
   {
     v7 = *((_DWORD *)this + 16);

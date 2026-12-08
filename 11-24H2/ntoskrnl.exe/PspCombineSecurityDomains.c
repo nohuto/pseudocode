@@ -21,11 +21,11 @@ __int64 __fastcall PspCombineSecurityDomains(PEPROCESS Process, signed __int32 *
   __int64 v5; // rax
   HANDLE v6; // rsi
   __int64 v7; // rax
-  _DWORD *v8; // rbx
+  _GENERIC_MAPPING *v8; // rbx
   ULONG_PTR v9; // rax
   int v10; // ebx
   NTSTATUS v11; // eax
-  _DWORD *v13; // rbx
+  _GENERIC_MAPPING *v13; // rbx
   unsigned __int64 v14; // rax
   signed __int32 v15[8]; // [rsp+0h] [rbp-100h] BYREF
   HANDLE v16; // [rsp+40h] [rbp-C0h] BYREF
@@ -60,7 +60,7 @@ __int64 __fastcall PspCombineSecurityDomains(PEPROCESS Process, signed __int32 *
   v18 = 0LL;
   Handle = 0LL;
   v16 = 0LL;
-  v8 = (_DWORD *)PsProcessType + 19;
+  v8 = (_GENERIC_MAPPING *)((char *)PsProcessType + 76);
   v19 = 0LL;
   v20 = v7;
   v9 = PsReferencePrimaryTokenWithTag((__int64)Object, 0x75536553u);
@@ -90,7 +90,7 @@ __int64 __fastcall PspCombineSecurityDomains(PEPROCESS Process, signed __int32 *
     if ( v11 >= 0 )
     {
       SeDeleteAccessState((__int64)&PassedAccessState);
-      v13 = (_DWORD *)PsProcessType + 19;
+      v13 = (_GENERIC_MAPPING *)((char *)PsProcessType + 76);
       memset(&SubjectContext, 0, sizeof(SubjectContext));
       SeCaptureSubjectContextEx(0LL, Process, &SubjectContext);
       v10 = SepCreateAccessStateFromSubjectContext(&SubjectContext, &PassedAccessState, v23, 40, v13);

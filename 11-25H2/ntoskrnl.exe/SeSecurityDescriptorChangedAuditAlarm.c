@@ -656,7 +656,7 @@ LABEL_84:
       if ( (v13 & 8) != 0 )
       {
         SepAdtSecurityDescriptorChangedAuditAlarm(
-          (__int64 *)&SubjectContext,
+          &SubjectContext,
           (unsigned __int16 *)&SeSubsystemName,
           &v87->Length,
           v44,
@@ -669,7 +669,7 @@ LABEL_84:
       if ( (v13 & 0x20) != 0 )
       {
         SepAdtSecurityDescriptorChangedAuditAlarm(
-          (__int64 *)&SubjectContext,
+          &SubjectContext,
           (unsigned __int16 *)&SeSubsystemName,
           p_Length,
           v44,
@@ -682,7 +682,7 @@ LABEL_84:
       if ( (v13 & 0x40) != 0 )
       {
         SepAdtSecurityDescriptorChangedAuditAlarm(
-          (__int64 *)&SubjectContext,
+          &SubjectContext,
           (unsigned __int16 *)&SeSubsystemName,
           p_Length,
           v44,
@@ -696,7 +696,7 @@ LABEL_84:
       if ( v47 )
       {
         SepAdtSecurityDescriptorChangedAuditAlarm(
-          (__int64 *)&SubjectContext,
+          &SubjectContext,
           (unsigned __int16 *)&SeSubsystemName,
           p_Length,
           v44,

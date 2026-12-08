@@ -29,7 +29,7 @@ _QWORD *__fastcall PspNotifyProcessEffectiveIoLimitChanged(__int64 a1, __int64 a
   unsigned int v16; // r9d
 
   CurrentThread = KeGetCurrentThread();
-  PspLockProcessThreadListShared(a1, (__int64)CurrentThread);
+  PspLockProcessThreadListShared(a1, CurrentThread);
   CurrentIrql = KeGetCurrentIrql();
   v7 = 2LL;
   if ( CurrentIrql != 2 )

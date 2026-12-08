@@ -21,7 +21,7 @@ int __fastcall RaidAdapterStopOnPowerdown(__int64 a1, _IRP *a2)
     return RaidAdapterDevicePowerstopAdapter(a2, v2);
   }
   *(_BYTE *)(v2 + 4497) = 1;
-  result = RaidPowerPassToMiniPort(a1, (__int64)a2, (__int64)RaidAdapterDevicePowerDownSrbComplete);
+  result = RaidPowerPassToMiniPort((PDEVICE_OBJECT)a1, a2, (__int64)RaidAdapterDevicePowerDownSrbComplete);
   if ( result < 0 )
   {
     return RaidAdapterDevicePowerstopAdapter(a2, v2);

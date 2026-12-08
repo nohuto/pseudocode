@@ -14,7 +14,7 @@ __int64 __fastcall RtlpHpFixedVsAllocate(__int64 a1, unsigned int a2, _DWORD *a3
 {
   unsigned __int64 v6; // rdi
   char v8; // si
-  unsigned __int64 v9; // rax
+  __int64 v9; // rax
   unsigned __int64 v10; // rbp
   unsigned __int64 ClearBits; // rax
   unsigned __int64 v12; // rdi
@@ -38,7 +38,7 @@ __int64 __fastcall RtlpHpFixedVsAllocate(__int64 a1, unsigned int a2, _DWORD *a3
   v17[0] = *(_QWORD *)(a1 + 48);
   v10 = v6 >> 12;
   v17[1] = v9;
-  ClearBits = RtlFindClearBitsEx(v17, v6 >> 12, 0LL);
+  ClearBits = RtlFindClearBitsEx((_KTIMER *)v17, v6 >> 12, 0LL);
   v12 = ClearBits;
   if ( ClearBits == -1LL )
   {
@@ -53,7 +53,7 @@ __int64 __fastcall RtlpHpFixedVsAllocate(__int64 a1, unsigned int a2, _DWORD *a3
   }
   else
   {
-    RtlSetBitsEx((__int64)v17, ClearBits, v10);
+    RtlSetBitsEx((_RTL_BITMAP_EX *)v17, ClearBits, v10);
     *a4 = 0;
     v13 = a1 + (v12 << 12);
     *a3 = 0;

@@ -39,7 +39,7 @@ void __fastcall SwitcherCommandingBridge::Initialize(
   __int64 v18[2]; // [rsp+30h] [rbp-98h] BYREF
   __int64 v19; // [rsp+40h] [rbp-88h] BYREF
   __int64 *v20; // [rsp+48h] [rbp-80h]
-  __int64 v21; // [rsp+50h] [rbp-78h] BYREF
+  RTL_SRWLOCK v21; // [rsp+50h] [rbp-78h] BYREF
   __int64 v22; // [rsp+58h] [rbp-70h]
   HWND ShellWindow; // [rsp+60h] [rbp-68h] BYREF
   _DWORD *v24; // [rsp+68h] [rbp-60h] BYREF
@@ -54,13 +54,13 @@ void __fastcall SwitcherCommandingBridge::Initialize(
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_60761441>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60761441>::GetImpl'::`2'::impl);
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 5,
-      (__int64)a3);
+      (IUnknown *)a3);
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 6,
-      (__int64)a2);
+      (IUnknown *)a2);
     wil::com_ptr_t<Windows::Foundation::Collections::IPropertySet,wil::err_exception_policy>::operator=(
       (__int64 *)this + 7,
-      (__int64)a4);
+      (IUnknown *)a4);
     ShellWindow = GetShellWindow();
     winrt::param::hstring::hstring((winrt::param::hstring *)v28, L"WindowSwitcher");
     v25[0] = (__int64 *)v28;
@@ -83,7 +83,7 @@ void __fastcall SwitcherCommandingBridge::Initialize(
         &v17,
         v25);
     }
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 2, &v17);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 2, &v17);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v17);
     v9 = operator new(24LL);
     v9[2] = 1;
@@ -107,10 +107,10 @@ void __fastcall SwitcherCommandingBridge::Initialize(
     v13 = v18[0];
     v18[0] = 0LL;
     v22 = v12;
-    v21 = 0LL;
+    v21.Ptr = 0LL;
     v16 = v13;
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v21, (__int64 *)this + 3);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 3, &v16);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 3, &v16);
     if ( v16 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
@@ -118,7 +118,7 @@ void __fastcall SwitcherCommandingBridge::Initialize(
     v14 = v22;
     v22 = *((_QWORD *)this + 4);
     *((_QWORD *)this + 4) = v14;
-    __1__event_revoker_UIMessageReceiver_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIMessageReceiver_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(&v21);
+    __1__event_revoker_UIMessageReceiver_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIMessageReceiver_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ((__int64 *)&v21);
     __1__event_revoker_UIMessageReceiver_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIMessageReceiver_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(v18);
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v24);
     LODWORD(v16) = 0;
@@ -131,7 +131,7 @@ void __fastcall SwitcherCommandingBridge::Initialize(
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x47,
-      (unsigned int)"pcshell\\twinui\\multitaskingview\\lib\\switchercommandingbridge.cpp",
+      (__int64)"pcshell\\twinui\\multitaskingview\\lib\\switchercommandingbridge.cpp",
       v15);
   }
 }

@@ -14,7 +14,7 @@ void __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,
         __int64 *a3)
 {
   __int64 *v3; // rbx
-  _QWORD *v6; // rdi
+  __int64 *v6; // rdi
   void *v7; // rcx
 
   v3 = a3;
@@ -23,7 +23,7 @@ void __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,
     std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,std::vector<unsigned int>>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<HWND__ * const,std::vector<unsigned int>>,void *>>>(
       a1,
       a2,
-      v3[2]);
+      (__int64 *)v3[2]);
     v6 = v3;
     v3 = (__int64 *)*v3;
     v7 = (void *)v6[5];

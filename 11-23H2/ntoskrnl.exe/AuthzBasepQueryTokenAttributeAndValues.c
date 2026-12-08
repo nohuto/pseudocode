@@ -23,7 +23,7 @@ __int64 __fastcall AuthzBasepQueryTokenAttributeAndValues(__int64 a1)
   _QWORD *v13; // rdx
   unsigned int v14; // ecx
   __int64 v15; // r8
-  __int128 v17; // [rsp+20h] [rbp-18h] BYREF
+  _SID_AND_ATTRIBUTES v17; // [rsp+20h] [rbp-18h] BYREF
 
   v1 = *(_QWORD *)(a1 + 56);
   v2 = 0;
@@ -70,9 +70,9 @@ __int64 __fastcall AuthzBasepQueryTokenAttributeAndValues(__int64 a1)
     {
       if ( *((_DWORD *)TokenAttribute + 2) == 2 )
       {
-        SepCopyTokenIntegrity(*(_QWORD *)(a1 + 8), (__int64)&v17);
+        SepCopyTokenIntegrity(*(_QWORD *)(a1 + 8), &v17);
         v7 = (__int64 *)(a1 + 64);
-        *(_QWORD *)(a1 + 64) = *(unsigned int *)(v17 + 8);
+        *(_QWORD *)(a1 + 64) = *((unsigned int *)v17.Sid + 2);
       }
       else
       {

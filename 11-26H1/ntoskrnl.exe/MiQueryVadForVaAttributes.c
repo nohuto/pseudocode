@@ -46,7 +46,7 @@ void __fastcall MiQueryVadForVaAttributes(_QWORD *a1, __int64 a2)
   __int64 v27; // rdx
   int v28; // ecx
   int v29; // eax
-  __int64 v30; // rcx
+  _KPROCESS *v30; // rcx
   unsigned __int64 v31; // rdi
   unsigned __int64 v32; // r8
   unsigned __int64 v33; // rdx
@@ -263,7 +263,7 @@ LABEL_50:
           }
         }
 LABEL_55:
-        v30 = *a1;
+        v30 = (_KPROCESS *)*a1;
         a1[7] = v7 + 8 * v27;
         a1[11] = v27;
         MiLockWorkingSetShared(v30);

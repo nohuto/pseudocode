@@ -17,7 +17,7 @@
 __int64 __fastcall WbAddHeapExecutedBlockToCache(__int64 a1, __int64 a2, _QWORD *a3)
 {
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 *v4; // rdi
+  _EX_RUNDOWN_REF *v4; // rdi
   __int64 *v8; // rax
   __int64 *v9; // rbx
   int v10; // eax
@@ -30,7 +30,7 @@ __int64 __fastcall WbAddHeapExecutedBlockToCache(__int64 a1, __int64 a2, _QWORD 
   __int64 v18; // [rsp+78h] [rbp+20h] BYREF
 
   CurrentThread = KeGetCurrentThread();
-  v4 = (unsigned __int64 *)(a1 + 48);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 48);
   v17 = 0;
   v18 = 0LL;
   --CurrentThread->SpecialApcDisable;
@@ -38,7 +38,7 @@ __int64 __fastcall WbAddHeapExecutedBlockToCache(__int64 a1, __int64 a2, _QWORD 
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v4, v8, (__int64)v4);
+    ExfAcquirePushLockExclusiveEx(&v4->Count, v8, (__int64)v4);
   }
   if ( v9 )
   {
@@ -72,7 +72,7 @@ __int64 __fastcall WbAddHeapExecutedBlockToCache(__int64 a1, __int64 a2, _QWORD 
   v13 = _InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL);
   if ( (v13 & 2) != 0 && (v13 & 4) == 0 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)v4);
+    ExfTryToWakePushLock(v4);
   }
   KeAbPostRelease((ULONG_PTR)v4);
   v14 = KeGetCurrentThread();

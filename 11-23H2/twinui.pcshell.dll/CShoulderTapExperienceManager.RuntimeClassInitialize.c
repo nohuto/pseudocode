@@ -28,7 +28,7 @@ __int64 __fastcall CShoulderTapExperienceManager::RuntimeClassInitialize(
   HSTRING v12; // [rsp+68h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
 
-  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)this + 31, (__int64)a2);
+  Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)this + 31, (__int64)a2);
   v12 = 0LL;
   Microsoft::WRL::Wrappers::HStringReference::CreateReference(
     &hstringHeader,

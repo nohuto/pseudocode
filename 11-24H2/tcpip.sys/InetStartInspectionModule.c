@@ -207,7 +207,7 @@ LABEL_5:
         qword_140231070 = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))IpSecShouldReclassifyPacketOutbound;
         qword_140231078 = (__int64)IpSecTlPacketsOutProcessing;
         qword_140231080 = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD, _QWORD, _DWORD, _QWORD))IpSecTlPacketsInProcessing;
-        qword_140231090 = (__int64)&IpSecProcessInboundSecureDiscardedPacket;
+        qword_140231090 = (__int64)IpSecProcessInboundSecureDiscardedPacket;
         qword_140231088 = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD))IpSecFwPacketsProcessing;
         qword_140231098 = (__int64)IPsecFwAddFlowContext;
         qword_1402310A0 = (__int64)IPsecCacheTLShimEpoch;

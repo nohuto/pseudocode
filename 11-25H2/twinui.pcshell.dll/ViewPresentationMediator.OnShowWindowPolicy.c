@@ -47,7 +47,7 @@ __int64 __fastcall ViewPresentationMediator::OnShowWindowPolicy(
   {
     details::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>::ObjectArrayAdapterImpl<IApplicationViewChangeListener,Microsoft::WRL::ComPtr<IApplicationViewChangeListener>>(
       (__int64)v15,
-      (__int64)v21);
+      v21);
     details::ObjectArrayAdapterImpl<IWindowManagementShowMoveSizeEvents,Microsoft::WRL::ComPtr<IWindowManagementShowMoveSizeEvents>>::begin(
       (__int64)v15,
       (__int64)&v16);

@@ -15,7 +15,7 @@ __int64 __fastcall ExpWnfGenerateStateName(unsigned __int64 *a1, __int64 a2, __i
   char v4; // si
   unsigned __int8 v5; // di
   int v7; // ebx
-  __int64 v8; // rax
+  _EJOB *v8; // rax
   volatile signed __int64 *CurrentServerSiloGlobals; // rax
   _EJOB *v10; // r10
   signed __int64 v11; // rdx
@@ -35,7 +35,7 @@ __int64 __fastcall ExpWnfGenerateStateName(unsigned __int64 *a1, __int64 a2, __i
   }
   else
   {
-    v8 = PdcCreateWatchdogAroundClientCall(a1, a2, a3, a4);
+    v8 = (_EJOB *)PdcCreateWatchdogAroundClientCall(a1, a2, a3, a4);
     CurrentServerSiloGlobals = (volatile signed __int64 *)PsGetServerSiloGlobals(v8);
   }
   if ( (unsigned int)(v7 - 2) > 1 )

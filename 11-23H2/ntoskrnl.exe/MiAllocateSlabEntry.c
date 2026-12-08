@@ -38,7 +38,7 @@ _QWORD *__fastcall MiAllocateSlabEntry(__int64 a1, __int64 a2, int a3)
   int v16; // eax
   int v17; // eax
   int v18; // ecx
-  unsigned int v19; // r14d
+  __int64 v19; // r14
   unsigned __int64 v20; // rax
   _QWORD *v21; // r14
   int v22; // r13d
@@ -220,9 +220,9 @@ LABEL_47:
       break;
     }
     HIDWORD(v48[6]) &= ~0x40u;
-    ++v19;
+    LODWORD(v19) = v19 + 1;
     LODWORD(v48[0]) &= ~0x10u;
-    if ( v19 >= 2 )
+    if ( (unsigned int)v19 >= 2 )
     {
       v33 = 50;
       ExFreePoolWithTag(P, 0);
@@ -281,7 +281,7 @@ LABEL_47:
       *(_QWORD *)(v26 - 34) = 0LL;
       if ( v29 == 1 )
       {
-        MiSetOriginalPtePfnFromFreeList((unsigned __int64 *)(v26 - 18));
+        MiSetOriginalPtePfnFromFreeList((_SLIST_ENTRY *)(v26 - 18));
       }
       *v26 = *v26 & 0xF8 | 5;
       v30 = *(_DWORD *)(a1 + 80);
@@ -309,7 +309,7 @@ LABEL_47:
       v41[5] &= v42;
       if ( v37 )
       {
-        KiRemoveSystemWorkPriorityKick(v40);
+        KiRemoveSystemWorkPriorityKick((__int64)v40);
         LOBYTE(CurrentIrql) = v47;
       }
     }

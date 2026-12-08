@@ -29,7 +29,7 @@ char __fastcall FsRtlPrivateInsertSharedLock(__int64 a1, _RTL_SPLAY_LINKS *a2)
   RTL_SPLAY_LINKS *v16; // rdx
   PRTL_SPLAY_LINKS v17; // rax
   _RTL_SPLAY_LINKS *v18; // rax
-  RTL_SPLAY_LINKS *v19; // rcx
+  _RTL_SPLAY_LINKS **p_Parent; // rcx
   _RTL_SPLAY_LINKS *v20; // r8
   _RTL_SPLAY_LINKS *v21; // rax
   PRTL_SPLAY_LINKS i; // r14
@@ -92,7 +92,7 @@ LABEL_8:
   if ( v14 )
   {
     v18 = v14[-1].Parent;
-    v19 = v14 - 1;
+    p_Parent = &v14[-1].Parent;
     if ( v18 )
     {
       v20 = a2->LeftChild;
@@ -102,17 +102,17 @@ LABEL_8:
         {
           break;
         }
-        v19 = v18;
+        p_Parent = &v18->Parent;
         v18 = v18->Parent;
       }
       while ( v18 );
     }
-    if ( !v19->Parent )
+    if ( !*p_Parent )
     {
       v14[1].Parent = a2;
     }
-    a2->Parent = v19->Parent;
-    v19->Parent = a2;
+    a2->Parent = *p_Parent;
+    *p_Parent = a2;
     *(_QWORD *)(a1 + 8) = RtlSplay(v14);
     v21 = a2[2].Parent;
     if ( v21 > v14[-1].RightChild )
@@ -126,7 +126,7 @@ LABEL_8:
         }
         if ( !LOBYTE(v14[-1].LeftChild) && LOBYTE(i[-1].LeftChild) )
         {
-          FsRtlSplitLocks((__int64)&i[-1], 0LL, 0LL, 0LL);
+          FsRtlSplitLocks(i - 1, 0LL, 0LL, 0LL);
         }
         v14[1].Parent->Parent = i[-1].Parent;
         v14[1].Parent = i[1].Parent;
@@ -144,7 +144,7 @@ LABEL_8:
     }
     if ( LOBYTE(v14[-1].LeftChild) )
     {
-      FsRtlSplitLocks((__int64)&v14[-1], 0LL, 0LL, 0LL);
+      FsRtlSplitLocks(v14 - 1, 0LL, 0LL, 0LL);
     }
   }
   else

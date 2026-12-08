@@ -16,7 +16,7 @@ __int64 __fastcall SystemEffectChainDescriptor::ReplaceEffectChain(
         unsigned int a4,
         const struct _GUID *a5)
 {
-  char *v5; // rbx
+  void **v5; // rbx
   unsigned int i; // edi
   int v11; // esi
   unsigned int v12; // esi
@@ -27,7 +27,7 @@ __int64 __fastcall SystemEffectChainDescriptor::ReplaceEffectChain(
   unsigned int j; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
-  v5 = (char *)(this + 5);
+  v5 = this + 5;
   ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(this + 5);
   ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::RemoveAll(this + 7);
   for ( i = 0; i < a2; ++i )
@@ -48,7 +48,7 @@ __int64 __fastcall SystemEffectChainDescriptor::ReplaceEffectChain(
       {
         v12 = 1;
       }
-      if ( v12 > 0x7FFFFFFuLL || (v14 = _o__recalloc(*(_QWORD *)v5, v12, 16LL)) == 0 )
+      if ( v12 > 0x7FFFFFFuLL || (v14 = _o__recalloc((__int64)*v5, v12, 16LL)) == 0 )
       {
 LABEL_14:
         v16 = 69LL;
@@ -61,9 +61,9 @@ LABEL_15:
         return 2147942414LL;
       }
       *((_DWORD *)v5 + 3) = v12;
-      *(_QWORD *)v5 = v14;
+      *v5 = (void *)v14;
     }
-    v15 = (struct _GUID *)(*(_QWORD *)v5 + 16LL * *((int *)v5 + 2));
+    v15 = (struct _GUID *)((char *)*v5 + 16 * *((int *)v5 + 2));
     if ( v15 )
     {
       *v15 = a3[i];

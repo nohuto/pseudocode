@@ -17,7 +17,7 @@ _QWORD *__fastcall MiRemoveUserPhysicalPagesView(__int64 a1)
   struct _KTHREAD *CurrentThread; // r14
   volatile _KAFFINITY_EX *ActiveProcessors; // rdi
   __int64 v5; // rcx
-  __int64 *v6; // r15
+  struct _LIST_ENTRY *v6; // r15
   __int64 v7; // r9
   _QWORD *v8; // rbx
   unsigned __int64 v9; // r9
@@ -31,9 +31,9 @@ _QWORD *__fastcall MiRemoveUserPhysicalPagesView(__int64 a1)
   }
   CurrentThread = KeGetCurrentThread();
   ActiveProcessors = CurrentThread->ApcState.Process[2].ActiveProcessors;
-  MiLockAweVadsExclusive((__int64)CurrentThread);
+  MiLockAweVadsExclusive(CurrentThread);
   v5 = *(unsigned int *)(a1 + 24);
-  v6 = (__int64 *)&ActiveProcessors[4].StaticBitmap[30];
+  v6 = (struct _LIST_ENTRY *)&ActiveProcessors[4].StaticBitmap[30];
   v7 = *(unsigned __int8 *)(a1 + 32);
   v8 = (_QWORD *)ActiveProcessors[4].StaticBitmap[30];
   v9 = v5 | (v7 << 32);
@@ -64,7 +64,7 @@ _QWORD *__fastcall MiRemoveUserPhysicalPagesView(__int64 a1)
   {
     ExReleaseSpinLockExclusive(v11, v12);
   }
-  MiUnlockAweVadsExclusive((__int64)CurrentThread);
+  MiUnlockAweVadsExclusive(CurrentThread);
   result = v8 - 2;
   v8[2] = 0LL;
   return result;

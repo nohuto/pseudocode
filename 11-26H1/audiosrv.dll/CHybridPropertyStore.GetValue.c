@@ -15,8 +15,8 @@ __int64 __fastcall CHybridPropertyStore::GetValue(
 {
   _RTL_CRITICAL_SECTION *v3; // rbx
   int v7; // edi
-  __int64 i; // rcx
-  __int64 v10; // rcx
+  const struct _tagpropertykey *i; // rcx
+  const struct _tagpropertykey *v10; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v3 = (_RTL_CRITICAL_SECTION *)((char *)this + 56);
@@ -30,9 +30,9 @@ __int64 __fastcall CHybridPropertyStore::GetValue(
          a3);
   if ( v7 < 0 || !a3->vt )
   {
-    for ( i = *((_QWORD *)this + 4); ; i = v10 + 20 )
+    for ( i = (const struct _tagpropertykey *)*((_QWORD *)this + 4); ; i = v10 + 1 )
     {
-      if ( i == *((_QWORD *)this + 5) )
+      if ( i == *((const struct _tagpropertykey **)this + 5) )
       {
         v7 = (*(__int64 (__fastcall **)(_QWORD, const struct _tagpropertykey *, struct tagPROPVARIANT *))(**((_QWORD **)this + 2) + 40LL))(
                *((_QWORD *)this + 2),
@@ -40,7 +40,7 @@ __int64 __fastcall CHybridPropertyStore::GetValue(
                a3);
         goto LABEL_5;
       }
-      if ( (unsigned int)operator==(i, (__int64)a2) )
+      if ( (unsigned int)operator==(i, a2) )
       {
         break;
       }

@@ -67,7 +67,7 @@ char __fastcall Ndis::BindRegistry::AddBindingToSet<NDIS_BIND_FILTER_LINK>(
     if ( a3 < v10 )
     {
       Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK>>,1>::moveElements(
-        a2,
+        (Rtl::KArray<wistd::unique_ptr<NDIS_BIND_FILTER_LINK,wistd::default_delete<NDIS_BIND_FILTER_LINK> >,1> *)a2,
         a3,
         a3 + 1,
         v10 - a3);
@@ -85,7 +85,7 @@ char __fastcall Ndis::BindRegistry::AddBindingToSet<NDIS_BIND_FILTER_LINK>(
   }
   if ( v8 )
   {
-    KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&v8->BindDriver);
+    KRef<NDIS_BIND_FILTER_DRIVER>::unref(&v8->BindDriver);
     NDIS_BIND_LINK_BASE::~NDIS_BIND_LINK_BASE(&v8->NDIS_BIND_LINK_BASE);
     ExFreePoolWithTag(v8, 'LlFB');
   }

@@ -37,23 +37,22 @@ __int64 __fastcall MiFreeLargeZeroPages(__int64 a1, __int64 a2, int a3)
   int v13; // edx
   unsigned __int8 v14; // di
   __int64 v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // rdx
-  int v18; // r10d
+  unsigned int v16; // edx
+  int v17; // r10d
   unsigned __int8 CurrentIrql; // [rsp+20h] [rbp-58h]
-  unsigned __int64 v20; // [rsp+28h] [rbp-50h]
-  __int64 v22; // [rsp+88h] [rbp+10h]
-  char v23; // [rsp+90h] [rbp+18h]
-  unsigned int v24; // [rsp+98h] [rbp+20h] BYREF
+  unsigned __int64 v19; // [rsp+28h] [rbp-50h]
+  __int64 v21; // [rsp+88h] [rbp+10h]
+  char v22; // [rsp+90h] [rbp+18h]
+  _KSCHEDULING_GROUP_POLICY v23; // [rsp+98h] [rbp+20h] BYREF
 
-  v22 = a2;
+  v21 = a2;
   v3 = 6;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
   {
     v3 = 2;
   }
-  v23 = v3;
+  v22 = v3;
   v4 = 0LL;
   v5 = a3 != 0;
   v6 = 0LL;
@@ -76,18 +75,18 @@ __int64 __fastcall MiFreeLargeZeroPages(__int64 a1, __int64 a2, int a3)
         }
         else
         {
-          v20 = MiPageSizes[v6];
+          v19 = MiPageSizes[v6];
           v12 = v10 / 48;
-          MiUpdateLargePageBitMap(a1, v10 / 48, v20, v23);
+          MiUpdateLargePageBitMap(a1, v10 / 48, v19, v22);
           if ( CurrentIrql == 2 )
           {
             v14 = 2;
-            v24 = 0;
+            v23.Value = 0;
             while ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 24), 0x3FuLL) )
             {
               do
               {
-                KeYieldProcessorEx(&v24);
+                KeYieldProcessorEx(&v23);
               }
               while ( *(__int64 *)(v11 + 24) < 0 );
             }
@@ -104,29 +103,29 @@ __int64 __fastcall MiFreeLargeZeroPages(__int64 a1, __int64 a2, int a3)
               LOBYTE(v13) = 2;
               KiRaiseIrqlProcessIrqlFlags(v14, v13);
             }
-            v24 = 0;
+            v23.Value = 0;
             while ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 24), 0x3FuLL) )
             {
               do
               {
-                KeYieldProcessorEx(&v24);
+                KeYieldProcessorEx(&v23);
               }
               while ( *(__int64 *)(v11 + 24) < 0 );
             }
           }
           if ( (*(_BYTE *)(v11 + 34) & 0x10) != 0 )
           {
-            v18 = *(_DWORD *)(v11 + 32);
-            if ( (v18 & 0x80000) != 0
+            v17 = *(_DWORD *)(v11 + 32);
+            if ( (v17 & 0x80000) != 0
               && MiCanPfnOriginalPteBeLost(v11)
-              && (v18 & 0x100000) == 0
+              && (v17 & 0x100000) == 0
               && (*(_DWORD *)(v11 + 16) & 8LL) != 0 )
             {
               *(_QWORD *)(v11 + 16) &= ~8uLL;
             }
-            *(_DWORD *)(v11 + 32) = v18 & 0xFFEFFFFF;
+            *(_DWORD *)(v11 + 32) = v17 & 0xFFEFFFFF;
           }
-          v16 = (unsigned int)(v5 + 1);
+          v16 = v5 + 1;
           *(_QWORD *)(v11 + 24) &= 0xC000000000000000uLL;
           *(_DWORD *)(v11 + 32) &= 0xFFFF0000;
           if ( (*(_QWORD *)(v11 + 40) & 0x20000000000LL) != 0 )
@@ -143,18 +142,17 @@ __int64 __fastcall MiFreeLargeZeroPages(__int64 a1, __int64 a2, int a3)
           {
             if ( KiIrqlFlags )
             {
-              LOBYTE(v17) = v14;
-              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v17);
+              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v14);
             }
             __writecr8(v14);
           }
-          v15 = v20;
+          v15 = v19;
         }
         v8 = *v7;
         v4 += v15;
       }
       while ( *v7 != 0x3FFFFFFFFFLL );
-      a2 = v22;
+      a2 = v21;
     }
     v6 = (unsigned int)(v6 + 1);
   }

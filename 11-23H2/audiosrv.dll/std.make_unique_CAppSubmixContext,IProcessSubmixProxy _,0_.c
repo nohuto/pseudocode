@@ -19,7 +19,7 @@ _QWORD *__fastcall std::make_unique<CAppSubmixContext,IProcessSubmixProxy *,0>(_
   {
     wil::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>::com_ptr_t<IProcessSubmixProxy,wil::err_returncode_policy>(
       v4,
-      *a2);
+      (struct IUnknown *)*a2);
   }
   else
   {

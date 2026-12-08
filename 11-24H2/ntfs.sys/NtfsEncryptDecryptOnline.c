@@ -474,7 +474,7 @@ LABEL_45:
         KeWaitForSingleObject((PVOID)(v10 + 1400), Executive, 0, 0, 0LL);
         v32 = (__int64 *)BytesRead;
       }
-      NtfsCheckpointVolume(a1, 0, 0, *(_QWORD *)(a1 + 192));
+      NtfsCheckpointVolume(a1, v10, 1, 0, 0, 0, *(_QWORD *)(a1 + 192));
       LfsFlushToLsn(*(_QWORD *)(*v32 + 232), NtfsLargeMax);
       if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
         && (Microsoft_Windows_NtfsLog_d96b2cd0aac43352b4764fab0b846be5EnableBits & 0x40) != 0 )
@@ -831,7 +831,7 @@ LABEL_131:
       NtfsReleaseDelayedAllocation((_QWORD *)a1, 0LL, 0x7FFFFFFFFFFFFFFFLL, 0LL);
       if ( PoolWithTag && (v14 & 0x40) != 0 )
       {
-        NtfsDeleteMdlAndBuffer(v10, (__int64)Mdl, PoolWithTag);
+        NtfsDeleteMdlAndBuffer(v10, Mdl, PoolWithTag);
         v83 = 0LL;
         a2->MdlAddress = 0LL;
         PoolWithTag = 0LL;
@@ -916,7 +916,7 @@ LABEL_131:
                         (_LIST_ENTRY *)a1,
                         v90,
                         v89,
-                        (__int64)(v86 + 132),
+                        (const UNICODE_STRING *)(v86 + 132),
                         0LL,
                         0,
                         0LL,
@@ -1085,7 +1085,7 @@ LABEL_205:
         {
           if ( (v14 & 0x40) != 0 )
           {
-            NtfsDeleteMdlAndBuffer(v10, (__int64)Mdl, PoolWithTag);
+            NtfsDeleteMdlAndBuffer(v10, Mdl, PoolWithTag);
             PoolWithTag = 0LL;
             P = 0LL;
             Mdl = 0LL;
@@ -1334,7 +1334,7 @@ LABEL_246:
   }
   if ( PoolWithTag && (v14 & 0x40) != 0 )
   {
-    NtfsDeleteMdlAndBuffer(v10, (__int64)Mdl, PoolWithTag);
+    NtfsDeleteMdlAndBuffer(v10, Mdl, PoolWithTag);
     a2->MdlAddress = 0LL;
     PoolWithTag = 0LL;
     P = 0LL;

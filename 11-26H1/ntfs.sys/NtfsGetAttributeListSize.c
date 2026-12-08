@@ -30,7 +30,7 @@ __int64 __fastcall NtfsGetAttributeListSize(__int64 a1, __int64 a2)
   memset(v12, 0, 0x58uLL);
   v6 = 0;
   v7 = 0;
-  NtfsAcquireSharedFcb(a1, a2, 0LL, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, a2, 0LL, 0);
   while ( 1 )
   {
     v8 = (_QWORD *)(a2 + 64);
@@ -63,7 +63,7 @@ LABEL_6:
   }
   memset(v12, 0, 0x58uLL);
   v7 = 1;
-  if ( (unsigned __int8)NtfsLookupInFileRecord(a1, a2, 0LL, 0LL, 0, 0LL, 0, (__int64)v12) )
+  if ( NtfsLookupInFileRecord(a1, (CLFS_LSN *)a2, (_DWORD *)(a2 + 8), 32LL, 0LL, 0LL, 0, 0LL, 0, (__int64)v12) )
   {
     if ( *(_BYTE *)(v12[0] + 8LL) )
     {

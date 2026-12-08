@@ -19,7 +19,7 @@ char __fastcall GetSupportedFormat(
         unsigned int a6,
         int a7,
         int a8,
-        __int64 a9)
+        struct WAVEFORMATEXTENSIBLE *a9)
 {
   __int16 v10; // cx
   char v11; // si
@@ -35,7 +35,7 @@ char __fastcall GetSupportedFormat(
   __int128 v22; // xmm1
   char result; // al
   unsigned __int16 v24; // [rsp+30h] [rbp-40h] BYREF
-  unsigned __int16 v25; // [rsp+32h] [rbp-3Eh]
+  __int16 v25; // [rsp+32h] [rbp-3Eh]
   __int128 v26; // [rsp+38h] [rbp-38h] BYREF
   __int128 v27; // [rsp+48h] [rbp-28h]
   __int64 v28; // [rsp+58h] [rbp-18h]
@@ -75,9 +75,9 @@ char __fastcall GetSupportedFormat(
   if ( ((v10 - 1) & 0xFFFD) != 0 )
   {
 LABEL_21:
-    *(_OWORD *)a9 = 0LL;
+    *(_OWORD *)&a9->Format.wFormatTag = 0LL;
     v28 = 0LL;
-    *(_OWORD *)(a9 + 16) = 0LL;
+    *(_OWORD *)&a9->Format.cbSize = 0LL;
     goto LABEL_22;
   }
 LABEL_11:
@@ -120,10 +120,10 @@ LABEL_11:
     }
   }
   v22 = v27;
-  *(_OWORD *)a9 = v26;
-  *(_OWORD *)(a9 + 16) = v22;
+  *(_OWORD *)&a9->Format.wFormatTag = v26;
+  *(_OWORD *)&a9->Format.cbSize = v22;
 LABEL_22:
   result = v11;
-  *(_QWORD *)(a9 + 32) = v28;
+  *(_QWORD *)a9->SubFormat.Data4 = v28;
   return result;
 }

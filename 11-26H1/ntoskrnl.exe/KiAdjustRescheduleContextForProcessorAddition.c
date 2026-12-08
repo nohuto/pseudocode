@@ -16,10 +16,10 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(
   __int64 v4; // rdi
   unsigned __int8 *v5; // rsi
   bool v6; // zf
-  __int64 v7; // rcx
+  _KTHREAD *v7; // rcx
   unsigned __int64 v8; // rax
   __int64 v9; // r11
-  __int64 v10; // r10
+  _KTHREAD *v10; // r10
   __int64 v11; // rcx
   unsigned __int8 v12; // cl
   bool v13; // dl
@@ -35,16 +35,16 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(
   unsigned int v23; // ecx
   __int64 v24; // r9
   __int64 v25; // r10
-  union _KISOLATION_UNIT_LOCK_HANDLE *v27; // [rsp+40h] [rbp+18h] BYREF
+  struct _SINGLE_LIST_ENTRY v27; // [rsp+40h] [rbp+18h] BYREF
 
-  v27 = a3;
+  v27.Next = (struct _SINGLE_LIST_ENTRY *)a3;
   v4 = 5LL * *a1;
   v5 = &a1[40 * (*a1)++];
   KiStartRescheduleContextEntry((struct _KI_RESCHEDULE_CONTEXT_ENTRY *)(v5 + 16), a2, a3, 0LL);
   v6 = *((_DWORD *)a1 + 1) == 0;
-  v7 = *(_QWORD *)&a1[8 * v4 + 40];
-  v27 = 0LL;
-  v8 = v7 - 1;
+  v7 = *(_KTHREAD **)&a1[8 * v4 + 40];
+  v27.Next = 0LL;
+  v8 = (unsigned __int64)&v7[-1].Padding[4] + 7;
   if ( v6 )
   {
     v20 = *(_QWORD *)(*((_QWORD *)v5 + 2) + 24LL);
@@ -55,7 +55,7 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(
         *(_DWORD *)(v21 + 116) |= 2u;
       }
       *(_BYTE *)(v21 + 565) = 1;
-      KiInsertDeferredReadyList((__int64 *)&v27, v21);
+      KiInsertDeferredReadyList(&v27, v21);
     }
     a1[8 * v4 + 48] |= 1u;
     v22 = a1[8 * v4 + 48];
@@ -64,7 +64,7 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(
     a1[8 * v4 + 49] &= ~1u;
     *(_QWORD *)&a1[8 * v4 + 40] = v20;
     a1[8 * v4 + 48] = (v22 ^ (v22 ^ (2 * (v23 >> 1))) & 2) & 0xC3 | 4;
-    LOBYTE(v17) = KiIsPrcbThread(v20);
+    LOBYTE(v17) = KiIsPrcbThread((_KTHREAD *)v20);
     if ( !(_BYTE)v17 )
     {
       v17 = *(_DWORD *)(v25 + 36);
@@ -74,7 +74,7 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(
   else
   {
     v9 = *((_QWORD *)a1 + 4);
-    v10 = *(_QWORD *)(*((_QWORD *)v5 + 2) + 36672LL);
+    v10 = *(_KTHREAD **)(*((_QWORD *)v5 + 2) + 36672LL);
     if ( v8 <= 0xFFFFFFFFFFFFFFFCuLL && !KiIsPrcbThread(v7) )
     {
       if ( (a1[8 * v4 + 49] & 1) != 0 )
@@ -82,7 +82,7 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(
         *(_DWORD *)(v11 + 116) |= 2u;
       }
       *(_BYTE *)(v11 + 565) = 1;
-      KiInsertDeferredReadyList((__int64 *)&v27, v11);
+      KiInsertDeferredReadyList(&v27, v11);
     }
     v12 = a1[8 * v4 + 48];
     *(_QWORD *)&a1[8 * v4 + 32] = v9;
@@ -92,7 +92,7 @@ char __fastcall KiAdjustRescheduleContextForProcessorAddition(
     v14 = v12 & 0xFC | (2 * v13) | 4;
     v15 = v12 & 0xC4 | (2 * v13) & 0xC7 | 4;
     v16 = v14 & 0xC7 | 0x20;
-    if ( v9 == v10 )
+    if ( (_KTHREAD *)v9 == v10 )
     {
       v16 = v15;
     }

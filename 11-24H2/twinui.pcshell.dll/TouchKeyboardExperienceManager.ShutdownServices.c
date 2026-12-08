@@ -26,7 +26,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::ShutdownServices(
   KeyboardHosting::InputAppPreloader *v4; // rdx
   KeyboardHosting::TabTipAdapter *v5; // rcx
   volatile signed __int32 **v6; // rdi
-  volatile signed __int32 *v8; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v8; // [rsp+30h] [rbp+8h] BYREF
 
   TouchKeyboardExperienceTelemetryLogger::OnShutdownServices();
   v4 = (KeyboardHosting::InputAppPreloader *)*((_QWORD *)this + 115);
@@ -50,9 +50,9 @@ __int64 __fastcall TouchKeyboardExperienceManager::ShutdownServices(
   if ( v5 )
   {
     KeyboardHosting::TabTipAdapter::UnInitialize(v5);
-    v8 = 0LL;
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 66, (__int64 *)&v8);
-    if ( v8 )
+    v8.lpVtbl = 0LL;
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 66, &v8);
+    if ( v8.lpVtbl )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v8);
     }
@@ -67,7 +67,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::ShutdownServices(
                   v6,
                   (__int64 *)&v8)
              + 287) = 1;
-    tip2::test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppActivationTest,KeyboardHostingTipTests::_tip_InputAppActivationTest>>::~test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppActivationTest,KeyboardHostingTipTests::_tip_InputAppActivationTest>>(&v8);
+    tip2::test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppActivationTest,KeyboardHostingTipTests::_tip_InputAppActivationTest>>::~test_data_control<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppActivationTest,KeyboardHostingTipTests::_tip_InputAppActivationTest>>((volatile signed __int32 **)&v8);
     tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppActivationTest,KeyboardHostingTipTests::_tip_InputAppActivationTest>>::complete((__int64 *)v6);
   }
   return 0LL;

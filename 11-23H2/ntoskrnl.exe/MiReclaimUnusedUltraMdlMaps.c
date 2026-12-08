@@ -61,7 +61,7 @@ void MiReclaimUnusedUltraMdlMaps()
     {
       KeAcquireInStackQueuedSpinLock(&qword_140C685B0, &LockHandle);
       dword_140C685F0 -= v0;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {

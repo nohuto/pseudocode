@@ -15,16 +15,16 @@
 
 __int64 __fastcall MmGetImageInformation(const void *a1, _QWORD *a2, _QWORD *a3, int *a4)
 {
-  __int64 v8; // rax
+  ULONG_PTR v8; // rax
   ULONG_PTR v9; // r10
   unsigned int v10; // ebx
-  _BYTE v12[56]; // [rsp+20h] [rbp-38h] BYREF
+  int v12[14]; // [rsp+20h] [rbp-38h] BYREF
 
   if ( !MmIsUserAddress(a1) )
   {
     return 3221225485LL;
   }
-  v8 = MiObtainReferencedVadEx(a1, 6LL, v12);
+  v8 = MiObtainReferencedVadEx((unsigned __int64)a1, 6, v12);
   if ( v8 )
   {
     if ( (MiReadVadFlags(v8) & 0x1C) == 8 )

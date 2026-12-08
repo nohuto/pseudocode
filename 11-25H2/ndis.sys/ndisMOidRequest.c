@@ -18,10 +18,10 @@ __int64 __fastcall ndisMOidRequest(struct _NDIS_OPEN_BLOCK *a1, struct _NDIS_OID
 {
   unsigned __int8 v4; // di
   KIRQL v5; // si
-  void **i; // rax
+  struct _NDIS_OPEN_BLOCK **i; // rax
   struct _NDIS_OPEN_BLOCK *v7; // rax
   __int64 v8; // rdx
-  struct _NDIS_MINIPORT_BLOCK *MiniportHandle; // rsi
+  _NDIS_MINIPORT_BLOCK *MiniportHandle; // rsi
   NDIS_REQUEST_TYPE RequestType; // eax
   unsigned int v11; // eax
   int v12; // ecx
@@ -45,9 +45,9 @@ __int64 __fastcall ndisMOidRequest(struct _NDIS_OPEN_BLOCK *a1, struct _NDIS_OID
       6);
   }
   v5 = KeAcquireSpinLockRaiseToDpc(&ndisGlobalOpenListLock);
-  for ( i = (void **)&ndisGlobalOpenList; ; i = (void **)&v7->NextGlobalOpen )
+  for ( i = &ndisGlobalOpenList; ; i = &v7->NextGlobalOpen )
   {
-    v7 = (struct _NDIS_OPEN_BLOCK *)*i;
+    v7 = *i;
     if ( !v7 )
     {
       break;
@@ -57,7 +57,7 @@ __int64 __fastcall ndisMOidRequest(struct _NDIS_OPEN_BLOCK *a1, struct _NDIS_OID
       KeAcquireSpinLockAtDpcLevel(&a1->SpinLock);
       if ( (a1->OpenFlags & 0x8000) == 0 )
       {
-        v4 = ndisMTryReferenceOpen((__int64)a1, 6u);
+        v4 = ndisMTryReferenceOpen(a1, 6u);
       }
       KeReleaseSpinLockFromDpcLevel(&a1->SpinLock);
       break;

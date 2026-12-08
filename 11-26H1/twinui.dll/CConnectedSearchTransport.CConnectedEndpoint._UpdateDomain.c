@@ -60,7 +60,7 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::_UpdateDomain(
     v23 = -1LL;
     v24 = -1LL;
     v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CopyTo(
-           (__int64 *)this + 17,
+           (RTL_SRWLOCK *)this + 17,
            &v22);
     v6 = v22;
     UrlParts = v9;
@@ -104,7 +104,7 @@ __int64 __fastcall CConnectedSearchTransport::CConnectedEndpoint::_UpdateDomain(
         UrlParts = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                      v31,
                      (__int64)a2,
-                     0xFFFFFFFFFFFFFFFFuLL);
+                     (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
         if ( UrlParts >= 0 )
         {
           Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCount(&v13);

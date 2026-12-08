@@ -28,7 +28,7 @@ void __fastcall zzzUpdateFade(
   unsigned int v16; // edi
   void *v17; // rsi
   unsigned int v18; // ebx
-  __int64 v19; // rax
+  __int64 v19; // rcx
   int v20; // [rsp+70h] [rbp-38h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+80h] [rbp-28h] BYREF
 
@@ -50,23 +50,7 @@ void __fastcall zzzUpdateFade(
     v16 = *(_DWORD *)(UserSessionState + 44196);
     v17 = *(void **)(UserSessionState + 44144);
     v18 = 2 - ((v12 & 0x40) != 0);
-    v19 = W32GetUserSessionState(v11, v10);
-    GreUpdateSprite(
-      *(Gre::Base **)(*(_QWORD *)(v19 + 58104) + 40LL),
-      0LL,
-      v17,
-      0LL,
-      a1,
-      a2,
-      a3,
-      a4,
-      v16,
-      a5,
-      v18,
-      0LL,
-      0LL,
-      1,
-      v20,
-      0);
+    v19 = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 58104);
+    GreUpdateSprite(*(Gre::Base **)(v19 + 40), 0LL, v17, 0LL, a1, a2, a3, a4, v16, a5, v18, 0LL, 0LL, 1, v20, 0);
   }
 }

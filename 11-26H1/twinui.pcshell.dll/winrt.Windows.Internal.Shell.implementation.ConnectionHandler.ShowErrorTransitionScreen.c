@@ -39,13 +39,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
   HMONITOR v16; // rdi
   __int64 *v17; // rbx
   __int64 *v18; // rax
-  volatile signed __int32 *v19; // [rsp+50h] [rbp-19h] BYREF
+  struct IUnknown v19; // [rsp+50h] [rbp-19h] BYREF
   __int64 v20; // [rsp+58h] [rbp-11h] BYREF
   volatile signed __int32 *v21; // [rsp+60h] [rbp-9h] BYREF
   __int64 v22; // [rsp+68h] [rbp-1h] BYREF
   _BYTE v23[8]; // [rsp+70h] [rbp+7h] BYREF
   _QWORD v24[9]; // [rsp+78h] [rbp+Fh] BYREF
-  int v25; // [rsp+D8h] [rbp+6Fh] BYREF
+  POINT v25; // [rsp+D8h] [rbp+6Fh] BYREF
   POINT pt; // [rsp+E0h] [rbp+77h] BYREF
   __int64 v27; // [rsp+E8h] [rbp+7Fh] BYREF
 
@@ -62,7 +62,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
       v11 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen(
               (__int64)v10,
               &v22);
-      v25 = 2;
+      v25.x = 2;
       pt = 0LL;
       v12 = MonitorFromPoint(0LL, 1u);
       v24[0] = *(_QWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)a1 + 128LL))(
@@ -71,7 +71,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
       v13 = (__int64 *)(*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)a1 + 120LL))(a1, v23);
       pt.x = 1;
       v14 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-              *a2,
+              (RTL_SRWLOCK *)*a2,
               &v20);
       winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
         (__int64 **)v14,
@@ -86,7 +86,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
         (__int64)v12,
         0,
         &v25);
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v19);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v19);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
       winrt::handle_type<winrt::impl::hstring_traits>::close(&v21);
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
@@ -101,7 +101,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
     v15 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen(
             (__int64)v10,
             &v20);
-    v25 = 2;
+    v25.x = 2;
     pt = 0LL;
     v16 = MonitorFromPoint(0LL, 1u);
     v24[0] = *(_QWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)a1 + 128LL))(
@@ -110,7 +110,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
     v17 = (__int64 *)(*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)a1 + 120LL))(a1, v23);
     pt.x = 1;
     v18 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-            *a2,
+            (RTL_SRWLOCK *)*a2,
             &v22);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
       (__int64 **)v18,
@@ -125,7 +125,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
       (__int64)v16,
       0,
       &v25);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v19);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v19);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v21);
     v8 = &v20;
@@ -134,14 +134,14 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
   {
     v5 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen((__int64)*a2, &v27);
     v6 = (__int64 *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a1 + 120LL))(a1, &v22);
-    v25 = 1;
+    v25.x = 1;
     v7 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenId(
            (__int64)*a2,
            &pt);
     winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
       (__int64 **)v5,
       v7,
-      (unsigned int *)&v25,
+      &v25,
       v6);
     v8 = &v27;
   }

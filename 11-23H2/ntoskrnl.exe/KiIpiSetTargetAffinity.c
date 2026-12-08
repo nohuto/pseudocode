@@ -24,7 +24,7 @@ __int16 __fastcall KiIpiSetTargetAffinity(
   v9 = a5[1];
   if ( *a2 )
   {
-    KiCopyAffinityEx((__int64)a5, v9, (unsigned __int16 *)&KeActiveProcessors);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)a5, v9, (unsigned __int16 *)KeActiveProcessors);
     if ( *a2 == 1 )
     {
       KeRemoveProcessorAffinityEx(a5, *(_DWORD *)(a1 + 36));
@@ -48,7 +48,7 @@ __int16 __fastcall KiIpiSetTargetAffinity(
   }
   else
   {
-    LOWORD(v10) = KiCopyAffinityEx((__int64)a5, v9, a4);
+    LOWORD(v10) = KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)a5, v9, a4);
   }
   return v10;
 }

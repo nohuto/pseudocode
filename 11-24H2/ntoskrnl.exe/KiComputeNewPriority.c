@@ -33,7 +33,7 @@ __int64 __fastcall KiComputeNewPriority(struct _KTHREAD *a1, __int64 a2, char a3
     LOBYTE(v6) = v6 | 1;
     if ( a3 )
     {
-      KiClearForegroundBoost((__int64)a1);
+      KiClearForegroundBoost(a1);
     }
   }
   result = KiComputeThreadPriority(a1, v6, 1);

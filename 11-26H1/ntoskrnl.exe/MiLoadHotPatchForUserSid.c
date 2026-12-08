@@ -165,7 +165,7 @@ LABEL_34:
     PoolMm[3] = 0LL;
     PoolMm[4] = v38[0];
     RtlCopySid(v26, PoolMm + 5, v25);
-    RtlAvlInsertNodeEx(&qword_140E368F8, (unsigned __int64)v16, v17, v23);
+    RtlAvlInsertNodeEx((LIST_ENTRY *)&qword_140E368F8, (unsigned __int64)v16, v17, v23);
     v16 = v23;
     v6 = DWORD1(v35[0]);
 LABEL_25:

@@ -35,27 +35,25 @@ __int64 __fastcall DXGK_VIRTUAL_GPU_GPUP::SetVirtualGpuVmBus(
   int v10; // eax
   DXGPROCESS *v11; // rax
   DXGPROCESSVMWP *v12; // rbx
-  __int64 v13; // rdx
-  __int64 v14; // rcx
   struct _EPROCESS *CurrentProcess; // rax
-  int v16; // eax
-  const wchar_t *v17; // r9
-  struct DXGPROCESSVMWP **v18; // rcx
-  __int64 v19; // rax
-  ULONG v20; // eax
-  __int64 v21; // r8
-  struct _EPROCESS *v23; // [rsp+20h] [rbp-108h]
-  struct DXGPROCESS *v24; // [rsp+50h] [rbp-D8h] BYREF
-  _BYTE v25[24]; // [rsp+58h] [rbp-D0h] BYREF
-  _BYTE v26[144]; // [rsp+70h] [rbp-B8h] BYREF
+  int v14; // eax
+  const wchar_t *v15; // r9
+  struct DXGPROCESSVMWP **v16; // rcx
+  __int64 v17; // rax
+  ULONG v18; // eax
+  __int64 v19; // r8
+  struct _EPROCESS *v21; // [rsp+20h] [rbp-108h]
+  struct DXGPROCESS *v22; // [rsp+50h] [rbp-D8h] BYREF
+  _BYTE v23[24]; // [rsp+58h] [rbp-D0h] BYREF
+  _BYTE v24[144]; // [rsp+70h] [rbp-B8h] BYREF
 
   Global = DXGGLOBAL::GetGlobal();
-  DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE((DXGAUTOPUSHLOCKEXCLUSIVE *)v25, (struct _KTHREAD **)Global + 57);
+  DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE((DXGAUTOPUSHLOCKEXCLUSIVE *)v23, (struct _KTHREAD **)Global + 57);
   v5 = *((_QWORD *)this + 12);
   if ( !v5 )
   {
     Current = DXGPROCESS::GetCurrent();
-    v24 = Current;
+    v22 = Current;
     v7 = Current;
     if ( Current )
     {
@@ -74,8 +72,8 @@ LABEL_8:
         *((_QWORD *)this + 12) = v11;
         DXGPROCESS::AcquireReference(v11);
         v12 = (DXGPROCESSVMWP *)*((_QWORD *)this + 12);
-        CurrentProcess = (struct _EPROCESS *)PsGetCurrentProcess(v14, v13);
-        v16 = DXGPROCESSVMWP::InitializeVmwpProcess(
+        CurrentProcess = (struct _EPROCESS *)PsGetCurrentProcess();
+        v14 = DXGPROCESSVMWP::InitializeVmwpProcess(
                 v12,
                 a2->VmBusHandle,
                 *((struct DXGPROCESS **)this + 11),
@@ -83,37 +81,37 @@ LABEL_8:
                 0LL,
                 0,
                 0LL);
-        v9 = v16;
-        if ( v16 < 0 )
+        v9 = v14;
+        if ( v14 < 0 )
         {
-          WdLogSingleEntry1(2LL, v16);
-          v17 = L"Failed to setup VM worker process: 0x%I64x";
-          v23 = (struct _EPROCESS *)v9;
+          WdLogSingleEntry1(2LL, v14);
+          v15 = L"Failed to setup VM worker process: 0x%I64x";
+          v21 = (struct _EPROCESS *)v9;
           WdLogGlobalForLineNumber = 223;
 LABEL_13:
-          DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v17, (__int64)v23, 0LL, 0LL, 0LL, 0LL);
+          DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, v15, (__int64)v21, 0LL, 0LL, 0LL, 0LL);
           goto LABEL_27;
         }
-        v18 = *(struct DXGPROCESSVMWP ***)(*((_QWORD *)this + 12) + 592LL);
-        *((_QWORD *)this + 13) = v18;
-        LODWORD(v9) = DXGVIRTUALMACHINE::InitializeVirtualMachine(v18, 0LL, 0);
+        v16 = *(struct DXGPROCESSVMWP ***)(*((_QWORD *)this + 12) + 592LL);
+        *((_QWORD *)this + 13) = v16;
+        LODWORD(v9) = DXGVIRTUALMACHINE::InitializeVirtualMachine(v16, 0LL, 0);
         if ( (int)v9 < 0 )
         {
           WdLogSingleEntry0(2LL);
-          v19 = 235LL;
+          v17 = 235LL;
 LABEL_17:
-          v17 = L"Failed to initalize virtual machine";
-          v23 = (struct _EPROCESS *)v19;
-          WdLogGlobalForLineNumber = v19;
+          v15 = L"Failed to initalize virtual machine";
+          v21 = (struct _EPROCESS *)v17;
+          WdLogGlobalForLineNumber = v17;
           goto LABEL_13;
         }
         DXGVIRTUALMACHINE::AddVirtualGpu(*((struct _KTHREAD ***)this + 13), (struct _LIST_ENTRY *)((char *)this + 136));
         goto LABEL_24;
       }
       DXGPROCESS::DestroyDxgProcess(Current);
-      v24 = 0LL;
+      v22 = 0LL;
     }
-    v8 = DXGPROCESS::CreateDxgProcess(&v24, 0LL, 0LL, a2->VmBusHandle != 0LL, 0LL);
+    v8 = DXGPROCESS::CreateDxgProcess(&v22, 0LL, 0LL, a2->VmBusHandle != 0LL, 0LL);
     v9 = v8;
     if ( v8 < 0 )
     {
@@ -131,7 +129,7 @@ LABEL_17:
         0LL);
       goto LABEL_27;
     }
-    v7 = v24;
+    v7 = v22;
     goto LABEL_8;
   }
   if ( !*(_BYTE *)(v5 + 616) )
@@ -146,25 +144,25 @@ LABEL_17:
   if ( (int)v9 < 0 )
   {
     WdLogSingleEntry0(2LL);
-    v19 = 260LL;
+    v17 = 260LL;
     goto LABEL_17;
   }
   DXGVIRTUALMACHINE::ActivateVirtualGpu(*((struct _KTHREAD ***)this + 13));
 LABEL_24:
-  v20 = *((_DWORD *)this + 6);
+  v18 = *((_DWORD *)this + 6);
   *((_BYTE *)this + 156) = 0;
-  a2->VirtualGpuIndex = v20;
+  a2->VirtualGpuIndex = v18;
   COREADAPTERACCESS::COREADAPTERACCESS(
-    (COREADAPTERACCESS *)v26,
+    (COREADAPTERACCESS *)v24,
     *(struct DXGADAPTER *const *)(*((_QWORD *)this + 1) + 16LL),
     0LL);
-  LODWORD(v9) = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v26, 0LL);
+  LODWORD(v9) = COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v24, 0LL);
   if ( (int)v9 >= 0 )
   {
-    LODWORD(v9) = ADAPTER_RENDER::DdiSetVirtualGpuVmBus(*((ADAPTER_RENDER **)this + 1), a2, v21);
+    LODWORD(v9) = ADAPTER_RENDER::DdiSetVirtualGpuVmBus(*((ADAPTER_RENDER **)this + 1), a2, v19);
   }
-  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v26);
+  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v24);
 LABEL_27:
-  DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v25);
+  DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v23);
   return (unsigned int)v9;
 }

@@ -30,12 +30,12 @@ int __fastcall PopulateAdapterInfoList(struct _DSA **a1)
     {
       if ( CDSA_Base<_AdapterInfo>::Create(a1) )
       {
-        return _BuildDisplayIndex((__int64)v7, v3, v5, a1);
+        return _BuildDisplayIndex(v7, v3, v5, a1);
       }
       result = ResultFromKnownLastError();
       if ( result >= 0 )
       {
-        return _BuildDisplayIndex((__int64)v7, v3, v5, a1);
+        return _BuildDisplayIndex(v7, v3, v5, a1);
       }
     }
   }

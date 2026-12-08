@@ -135,7 +135,7 @@ LABEL_52:
     v14 = v13 - 1;
     if ( !v14 )
     {
-      HUBPDO_DispatchWdmPnpPowerIrpSynchronously((__int64)a1, (__int64)Irp);
+      HUBPDO_DispatchWdmPnpPowerIrpSynchronously((__int64)a1, Irp);
       if ( Irp->IoStatus.Information )
       {
         v18 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, const void *, void *))(WdfFunctions_01015 + 1616))(
@@ -157,7 +157,7 @@ LABEL_52:
     {
       if ( v15 == 2 )
       {
-        HUBPDO_DispatchWdmPnpPowerIrpSynchronously((__int64)a1, (__int64)Irp);
+        HUBPDO_DispatchWdmPnpPowerIrpSynchronously((__int64)a1, Irp);
         HUBPDO_QueryForD3ColdSupportInAcpi((__int64)a1);
         v16 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, const void *, void *))(WdfFunctions_01015 + 1616))(
                 WdfDriverGlobals,
@@ -179,7 +179,7 @@ LABEL_52:
       goto LABEL_33;
     }
 LABEL_18:
-    HUBPDO_DispatchWdmPnpPowerIrpSynchronously((__int64)a1, (__int64)Irp);
+    HUBPDO_DispatchWdmPnpPowerIrpSynchronously((__int64)a1, Irp);
     goto LABEL_17;
   }
   if ( MinorFunction == 12 )
@@ -210,7 +210,7 @@ LABEL_18:
       {
         goto LABEL_33;
       }
-      HUBPDO_DispatchWdmPnpPowerIrpSynchronously((__int64)a1, (__int64)Irp);
+      HUBPDO_DispatchWdmPnpPowerIrpSynchronously((__int64)a1, Irp);
 LABEL_11:
       Irp->IoStatus.Status = Status;
 LABEL_17:

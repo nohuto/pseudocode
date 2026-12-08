@@ -29,6 +29,6 @@ NTSTATUS __stdcall KeInitializeCrashDumpHeader(
   {
     return STATUS_INVALID_PARAMETER_4;
   }
-  IoFillDumpHeader(Buffer, 1, 0, 0LL, 0LL, 0LL, 0LL, (__int64)KeGetCurrentThread());
+  IoFillDumpHeader(Buffer, 1, 0, 0LL, 0LL, 0LL, 0LL, KeGetCurrentThread());
   return 0;
 }

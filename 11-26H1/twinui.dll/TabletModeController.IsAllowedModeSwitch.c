@@ -11,10 +11,10 @@
 
 bool __fastcall TabletModeController::IsAllowedModeSwitch(__int64 a1, int a2)
 {
-  char v3; // bl
+  bool v3; // bl
   BOOL v4; // edi
   unsigned int v5; // r9d
-  LPWSTR StringSid[5]; // [rsp+30h] [rbp-28h] BYREF
+  HSTRING_HEADER StringSid; // [rsp+30h] [rbp-28h] BYREF
   int v7; // [rsp+68h] [rbp+10h] BYREF
 
   if ( a2 == *(_DWORD *)(a1 + 192) )
@@ -24,10 +24,10 @@ bool __fastcall TabletModeController::IsAllowedModeSwitch(__int64 a1, int a2)
   v3 = 1;
   if ( a2 != 1 )
   {
-    memset(StringSid, 0, 24);
-    v4 = (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, StringSid) >= 0
-      && IsUserSidAssignedAccessMultiApp(StringSid[0]);
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)StringSid);
+    memset(&StringSid, 0, sizeof(StringSid));
+    v4 = (int)GetSidStringFromToken((HANDLE)0xFFFFFFFFFFFFFFFCLL, (LPWSTR *)&StringSid) >= 0
+      && IsUserSidAssignedAccessMultiApp((unsigned __int16 *)StringSid.Reserved.Reserved1);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&StringSid);
     if ( v4 )
     {
       v7 = 0;

@@ -15,7 +15,7 @@ _QWORD *__fastcall details::safemake_cotaskmem_string_nothrow(_QWORD *a1, char *
   if ( a2 )
   {
     wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-      a1,
+      (CLSID *)a1,
       a2,
       0xFFFFFFFFFFFFFFFFuLL,
       a4);

@@ -56,7 +56,7 @@ void __fastcall KiAvailableCpusPartitionWorkItemCallback(__int64 a1)
   v5 = (_QWORD **)(a1 + 16);
   for ( j = *v5; j != v5; j = (_QWORD *)*j )
   {
-    KiNotifyAvailableCpusChangeProcess(*(j - 2));
+    KiNotifyAvailableCpusChangeProcess((struct _KPROCESS *)*(j - 2));
   }
   KiReleaseCpuPartitionAssignmentLock(v7);
 }

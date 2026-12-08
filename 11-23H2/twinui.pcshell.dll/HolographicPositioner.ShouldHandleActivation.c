@@ -38,7 +38,7 @@ __int64 __fastcall HolographicPositioner::ShouldHandleActivation(
   __int64 v10; // r8
   __int64 v11; // r8
   unsigned __int8 IsViewContextHolographic; // r14
-  HRESULT (__cdecl *v13)(IUnknown *, const IID *const, void **); // rbx
+  __int64 (__fastcall *v13)(struct IApplicationView *, GUID *, ViewSizePreferenceHelpers **); // rbx
   PositionerPropertySetHelpers *v14; // rcx
   int DetailsForActivation; // eax
   char v16; // bl
@@ -46,17 +46,17 @@ __int64 __fastcall HolographicPositioner::ShouldHandleActivation(
   __int64 v18; // rdx
   __int64 v19; // r8
   __int64 v20; // r9
-  int (__fastcall *v22)(struct IApplicationView *, GUID *, struct Windows::Foundation::Collections::IPropertySet **); // rbx
+  int (__fastcall *v22)(struct IApplicationView *, GUID *, struct IUnknown *); // rbx
   __int64 v23; // rdx
   struct IUnknown v24; // [rsp+20h] [rbp-50h] BYREF
-  struct Windows::Foundation::Collections::IPropertySet *v25; // [rsp+28h] [rbp-48h] BYREF
+  struct IUnknown v25; // [rsp+28h] [rbp-48h] BYREF
   struct Windows::Foundation::Collections::IPropertySet *v26; // [rsp+30h] [rbp-40h] BYREF
-  void (__fastcall ***v27)(_QWORD, GUID *, _QWORD *); // [rsp+38h] [rbp-38h] BYREF
+  struct IApplicationView *v27; // [rsp+38h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+40h] [rbp-30h] BYREF
   HSTRING v29; // [rsp+58h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
 
-  v27 = (void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a2;
+  v27 = a2;
   v6 = 0;
   LODWORD(v24.lpVtbl) = 0;
   if ( (*(int (__fastcall **)(struct IApplicationView *, const wchar_t *, struct IUnknown *))(*(_QWORD *)a2 + 152LL))(
@@ -71,8 +71,10 @@ __int64 __fastcall HolographicPositioner::ShouldHandleActivation(
   {
     return 0LL;
   }
-  wil::try_com_query<IWin32ApplicationView,IApplicationView * &>(&v25, &v27);
-  if ( !v25
+  wil::try_com_query<IWin32ApplicationView,IApplicationView * &>(
+    &v25,
+    (void (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v27);
+  if ( !v25.lpVtbl
     || (LODWORD(v24.lpVtbl) = 6,
         (*(int (__fastcall **)(struct IApplicationView *, struct IUnknown *))(*(_QWORD *)a2 + 400LL))(a2, &v24) < 0)
     || LODWORD(v24.lpVtbl) != 1 )
@@ -84,12 +86,9 @@ LABEL_7:
       IsViewContextHolographic = 0;
       v26 = 0LL;
       if ( !a3
-        || (v13 = (HRESULT (__cdecl *)(IUnknown *, const IID *const, void **))**a3,
+        || (v13 = **a3,
             Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v26),
-            ((int (__fastcall *)(_QWORD, GUID *, struct Windows::Foundation::Collections::IPropertySet **))v13)(
-              a3,
-              &GUID_8a43ed9f_f4e6_4421_acf9_1dab2986820c,
-              &v26) < 0) )
+            (int)v13((struct IApplicationView *)a3, &GUID_8a43ed9f_f4e6_4421_acf9_1dab2986820c, &v26) < 0) )
       {
         if ( HolographicPositioner::_IsViewWin32Slate((void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a2, 6LL, v11) )
         {
@@ -98,11 +97,9 @@ LABEL_7:
           {
             if ( LODWORD(v24.lpVtbl) )
             {
-              LODWORD(v25) = HolographicPositioner::_GetApplicationViewUniqueIdForTracing(a2);
+              LODWORD(v25.lpVtbl) = HolographicPositioner::_GetApplicationViewUniqueIdForTracing(a2);
               LODWORD(v24.lpVtbl) = 3;
-              HolographicPositionerTelemetry::LaunchInHolographic<enum HolographicLaunchReason,unsigned int>(
-                (int *)&v24,
-                (int *)&v25);
+              HolographicPositionerTelemetry::LaunchInHolographic<enum HolographicLaunchReason,unsigned int>(&v24, &v25);
               IsViewContextHolographic = 1;
             }
           }
@@ -138,7 +135,7 @@ LABEL_7:
         {
           goto LABEL_14;
         }
-        v25 = v26;
+        v25.lpVtbl = (IUnknownVtbl *)v26;
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v25);
         v29 = 0LL;
         Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"AppInstanceId", 0xEu, 0xDu);
@@ -175,7 +172,7 @@ LABEL_15:
           goto LABEL_17;
         }
         BYTE4(v24.lpVtbl) = 0;
-        v25 = v26;
+        v25.lpVtbl = (IUnknownVtbl *)v26;
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v25);
         PositionerPropertySetHelpers::IsVoiceActivation((__int64 *)&v25, (bool *)&v24.lpVtbl + 4);
         if ( !BYTE4(v24.lpVtbl) )
@@ -183,10 +180,8 @@ LABEL_15:
           goto LABEL_17;
         }
         LODWORD(v24.lpVtbl) = HolographicPositioner::_GetApplicationViewUniqueIdForTracing(a2);
-        LODWORD(v25) = 4;
-        HolographicPositionerTelemetry::LaunchInHolographic<enum HolographicLaunchReason,unsigned int>(
-          (int *)&v25,
-          (int *)&v24);
+        LODWORD(v25.lpVtbl) = 4;
+        HolographicPositionerTelemetry::LaunchInHolographic<enum HolographicLaunchReason,unsigned int>(&v25, &v24);
         IsViewContextHolographic = 1;
       }
       if ( HolographicPositioner::_IsViewWin32Slate((void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a2, 6LL, v19) )
@@ -199,8 +194,8 @@ LABEL_18:
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v26);
       return v6;
     }
-    v25 = 0LL;
-    v22 = **(int (__fastcall ***)(struct IApplicationView *, GUID *, struct Windows::Foundation::Collections::IPropertySet **))a2;
+    v25.lpVtbl = 0LL;
+    v22 = **(int (__fastcall ***)(struct IApplicationView *, GUID *, struct IUnknown *))a2;
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v25);
     if ( v22(a2, &GUID_d8b456d0_bec6_4f57_bb1d_50559a14384b, &v25) >= 0 )
     {

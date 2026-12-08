@@ -24,7 +24,7 @@ void __fastcall CNewMenu::~CNewMenu(CNewMenu *this)
   v3 = (struct _DPA *)*((_QWORD *)this + 11);
   if ( v3 )
   {
-    DPA_DestroyCallback(v3, CNewMenu::s_FreeNewMenuItem, 0LL);
+    DPA_DestroyCallback(v3, (PFNDAENUMCALLBACK)CNewMenu::s_FreeNewMenuItem, 0LL);
     *v2 = 0LL;
   }
   ILFree(*((LPITEMIDLIST *)this + 9));

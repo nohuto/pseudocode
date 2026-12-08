@@ -36,6 +36,6 @@ char __fastcall IoInitializeCrashDump(__int64 Handle, UNICODE_STRING *a2)
     IopInitDumpCapsuleSupport();
   }
   ExReleaseResourceLite(&IopCrashDumpLock);
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   return v5;
 }

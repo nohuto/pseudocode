@@ -366,7 +366,7 @@ LABEL_69:
     {
       LeaveCriticalSection(lpCriticalSection);
     }
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v6);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v6);
     return 0LL;
   }
   while ( (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)*v15 + 80LL))(*v15) == 1 )

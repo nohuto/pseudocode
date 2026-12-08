@@ -15,19 +15,19 @@ __int64 __fastcall WLGeneric_DisplayLegalNotice_Execute(struct _StateMachineCall
   unsigned int v2; // r9d
   CMachine *v3; // rcx
   unsigned int v4; // ecx
-  CUser *v6; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v6; // rcx
   unsigned __int16 v7; // dx
   unsigned int v8; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = *((_QWORD *)a1 + 1);
   v2 = 0;
   v8 = 0;
-  v3 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  v3 = (CMachine *)WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x40u, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x40u, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
     v2 = v8;
   }
   CMachine::RegQueryDWORD(
@@ -39,9 +39,9 @@ __int64 __fastcall WLGeneric_DisplayLegalNotice_Execute(struct _StateMachineCall
   if ( v8 )
   {
     v6 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 5u )
     {
       goto LABEL_16;
     }
@@ -51,15 +51,15 @@ __int64 __fastcall WLGeneric_DisplayLegalNotice_Execute(struct _StateMachineCall
   if ( *(_DWORD *)(*(_QWORD *)(v1 + 16) + 252LL) )
   {
     v6 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+      || WPP_GLOBAL_Control->Level < 5u )
     {
       goto LABEL_16;
     }
     v7 = 66;
 LABEL_15:
-    WPP_SF_(*((_QWORD *)v6 + 2), v7, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
+    WPP_SF_(v6->Logger, v7, (__int64)&WPP_a88459c8c9a5338a5d9ddef4657124bb_Traceguids);
 LABEL_16:
     *(_DWORD *)(*(_QWORD *)(v1 + 16) + 384LL) = 1;
     goto LABEL_8;

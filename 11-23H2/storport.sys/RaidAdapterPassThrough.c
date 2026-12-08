@@ -34,7 +34,7 @@ __int64 __fastcall RaidAdapterPassThrough(__int64 a1, _IRP *a2, char a3)
   int v24; // [rsp+68h] [rbp+20h]
 
   HIBYTE(v24) = 0;
-  v7 = IsScsiPassThroughEx((__int64)a2);
+  v7 = IsScsiPassThroughEx(a2);
   if ( v7 )
   {
     v8 = PortPassThroughExBasicValidation(v6);
@@ -64,7 +64,7 @@ __int64 __fastcall RaidAdapterPassThrough(__int64 a1, _IRP *a2, char a3)
     v10 = *((_BYTE *)&MasterIrp->Size + 3);
   }
   BYTE2(v24) = v10;
-  if ( IsScsiPassThroughEx((__int64)a2) )
+  if ( IsScsiPassThroughEx(a2) )
   {
     v13 = v11[57];
     v12 = v11[56];

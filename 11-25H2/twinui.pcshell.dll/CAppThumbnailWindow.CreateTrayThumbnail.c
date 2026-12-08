@@ -55,7 +55,7 @@ __int64 __fastcall CAppThumbnailWindow::CreateTrayThumbnail(__int64 a1, HWND **a
       {
         wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
           &v12,
-          *v3);
+          (struct IInspectable *)*v3);
         v10 = CAppThumbnailWindow::CreateThumbnailsFromWindows(a1, &v12, a2, a1 + 96);
         if ( v10 >= 0 )
         {

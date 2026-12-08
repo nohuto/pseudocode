@@ -144,7 +144,7 @@ __int64 __fastcall PopInvokeSystemStateHandler(int a1, __int64 a2)
       }
       SchedulerAssist[5] |= v9;
     }
-    KeInitializeDpc(&Dpc, PopInvokeStateHandlerTargetProcessor, DeferredContext);
+    KeInitializeDpc(&Dpc, (PKDEFERRED_ROUTINE)PopInvokeStateHandlerTargetProcessor, DeferredContext);
     v10 = 0;
     for ( Dpc.Importance = 2; v10 < (unsigned int)KeNumberProcessors_0; ++v10 )
     {

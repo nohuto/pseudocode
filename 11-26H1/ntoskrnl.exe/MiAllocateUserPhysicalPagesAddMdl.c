@@ -17,7 +17,7 @@
 
 __int64 __fastcall MiAllocateUserPhysicalPagesAddMdl(__int64 a1, _QWORD *a2, _QWORD *a3)
 {
-  __int64 v3; // rbp
+  _KPROCESS *v3; // rbp
   __int64 AweInfoPartition; // rax
   __int64 v8; // r8
   unsigned __int64 *v9; // rdx
@@ -43,7 +43,7 @@ __int64 __fastcall MiAllocateUserPhysicalPagesAddMdl(__int64 a1, _QWORD *a2, _QW
   __int64 v30; // [rsp+80h] [rbp+18h]
   struct _KLOCK_ENTRIES *v31; // [rsp+88h] [rbp+20h]
 
-  v3 = *(_QWORD *)(a1 + 40);
+  v3 = *(_KPROCESS **)(a1 + 40);
   AweInfoPartition = MiGetAweInfoPartition(v3);
   v9 = (unsigned __int64 *)(v8 + 48);
   v10 = *(struct _KLOCK_ENTRIES **)(a1 + 24);
@@ -78,8 +78,8 @@ __int64 __fastcall MiAllocateUserPhysicalPagesAddMdl(__int64 a1, _QWORD *a2, _QW
         break;
       }
     }
-    v18 = MiLockAwePagesShared(v3, (__int64)CurrentThread);
-    if ( v29 < *(_QWORD *)(v3 + 24) )
+    v18 = MiLockAwePagesShared((__int64)v3, CurrentThread);
+    if ( (struct _LIST_ENTRY *)v29 < v3->ProfileListHead.Flink )
     {
       v21 = a3 + 6;
       v22 = *(_QWORD *)(a1 + 24);
@@ -91,7 +91,7 @@ __int64 __fastcall MiAllocateUserPhysicalPagesAddMdl(__int64 a1, _QWORD *a2, _QW
         ++v21;
       }
       while ( v21 != v24 );
-      MiUnlockAweVadsShared((__int64)CurrentThread, v18);
+      MiUnlockAweVadsShared(CurrentThread, v18);
       if ( !v16 )
       {
         UNLOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, v17);
@@ -115,15 +115,15 @@ __int64 __fastcall MiAllocateUserPhysicalPagesAddMdl(__int64 a1, _QWORD *a2, _QW
       a2[1] += v25;
       return 0LL;
     }
-    MiUnlockAweVadsShared((__int64)CurrentThread, v18);
+    MiUnlockAweVadsShared(CurrentThread, v18);
     if ( !v16 )
     {
       UNLOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, v17);
     }
     v19 = MiResizeAweBitMap((char *)v3);
-    if ( v19 < 0 && v29 >= *(_QWORD *)(v3 + 24) )
+    if ( v19 < 0 && (struct _LIST_ENTRY *)v29 >= v3->ProfileListHead.Flink )
     {
-      MiFreeAwePagesFromMdl(v3, (ULONG_PTR)a3);
+      MiFreeAwePagesFromMdl((__int64)v3, (ULONG_PTR)a3);
       if ( a3 != a2 + 2 )
       {
         ExFreePoolWithTag(a3, 0);
@@ -133,7 +133,7 @@ __int64 __fastcall MiAllocateUserPhysicalPagesAddMdl(__int64 a1, _QWORD *a2, _QW
     v16 = v30;
   }
   UNLOCK_ADDRESS_SPACE_SHARED((__int64)CurrentThread, v17);
-  MiFreeAwePagesFromMdl(v3, (ULONG_PTR)a3);
+  MiFreeAwePagesFromMdl((__int64)v3, (ULONG_PTR)a3);
   if ( a3 != a2 + 2 )
   {
     ExFreePoolWithTag(a3, 0);

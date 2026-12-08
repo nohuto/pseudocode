@@ -18,7 +18,7 @@ struct OUTPUTDUPL_CONTEXT **__fastcall OUTPUTDUPL_MGR::FindContextForProcess(
         unsigned int *a4)
 {
   OUTPUTDUPL_MGR *v7; // rbp
-  struct _KTHREAD *v8; // rsi
+  struct OUTPUTDUPL_CONTEXT **v8; // rsi
   unsigned int v9; // edi
   bool v10; // zf
 
@@ -41,7 +41,7 @@ struct OUTPUTDUPL_CONTEXT **__fastcall OUTPUTDUPL_MGR::FindContextForProcess(
   {
     *a4 = -1;
   }
-  v8 = a2[6];
+  v8 = (struct OUTPUTDUPL_CONTEXT **)a2[6];
   v9 = 0;
   if ( !*((_DWORD *)v7 + 2) )
   {
@@ -49,10 +49,10 @@ struct OUTPUTDUPL_CONTEXT **__fastcall OUTPUTDUPL_MGR::FindContextForProcess(
   }
   while ( 1 )
   {
-    if ( *(_QWORD *)v8 )
+    if ( *v8 )
     {
       this = (OUTPUTDUPL_MGR *)PsGetCurrentProcess(this, a2);
-      v10 = *(_QWORD *)(*(_QWORD *)v8 + 24LL) == (_QWORD)this;
+      v10 = *((_QWORD *)*v8 + 3) == (_QWORD)this;
     }
     else
     {
@@ -63,7 +63,7 @@ struct OUTPUTDUPL_CONTEXT **__fastcall OUTPUTDUPL_MGR::FindContextForProcess(
       break;
     }
     ++v9;
-    v8 = (struct _KTHREAD *)((char *)v8 + 8);
+    ++v8;
     if ( v9 >= *((_DWORD *)v7 + 2) )
     {
       return 0LL;
@@ -73,5 +73,5 @@ struct OUTPUTDUPL_CONTEXT **__fastcall OUTPUTDUPL_MGR::FindContextForProcess(
   {
     *a4 = v9;
   }
-  return (struct OUTPUTDUPL_CONTEXT **)v8;
+  return v8;
 }

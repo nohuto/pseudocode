@@ -21,7 +21,7 @@ void __fastcall PsChangeQuantumTable(char a1, char a2)
   struct _KTHREAD *CurrentThread; // rdi
   __int64 *i; // rbx
   char v11; // al
-  __int64 v12; // r8
+  struct _KPROCESS *v12; // r8
 
   v2 = &PspVariableQuantums_With_ShortQuantum;
   v3 = a2 & 3;
@@ -85,12 +85,12 @@ LABEL_11:
   if ( a1 )
   {
     CurrentThread = KeGetCurrentThread();
-    PspLockProcessListShared((__int64)CurrentThread);
+    PspLockProcessListShared(CurrentThread);
     for ( i = (__int64 *)PsActiveProcessHead; i != &PsActiveProcessHead; i = (__int64 *)*i )
     {
       v11 = PspComputeQuantum((__int64)(i - 59), *((_BYTE *)i + 738));
       KeSetQuantumProcess(v12, v11);
     }
-    PspUnlockProcessListShared((__int64)CurrentThread);
+    PspUnlockProcessListShared(CurrentThread);
   }
 }

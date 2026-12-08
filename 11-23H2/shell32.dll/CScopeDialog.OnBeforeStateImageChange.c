@@ -25,7 +25,7 @@ __int64 __fastcall CScopeDialog::OnBeforeStateImageChange(CScopeDialog *this, st
   int updated; // ebx
   __int64 v5; // r12
   struct ICompositionProcessor *v6; // rdx
-  BOOL v7; // ebx
+  _BOOL8 v7; // rbx
   __int64 v8; // rcx
   enum PKA_FLAGS v9; // edx
   __int64 v10; // rcx
@@ -54,7 +54,7 @@ __int64 __fastcall CScopeDialog::OnBeforeStateImageChange(CScopeDialog *this, st
                   &ppv);
       if ( updated >= 0 )
       {
-        v7 = GetSearchOptionValue(3u) != 0;
+        v7 = (unsigned int)GetSearchOptionValue(3u) != 0;
         v17 = 0;
         if ( (_DWORD)v5 == 1 )
         {
@@ -66,7 +66,7 @@ __int64 __fastcall CScopeDialog::OnBeforeStateImageChange(CScopeDialog *this, st
           {
             if ( (_DWORD)v5 == 3 )
             {
-              updated = (*(__int64 (__fastcall **)(LPVOID, struct IShellItem *, __int64, __int64, BOOL, GUID *, int *))(*(_QWORD *)ppv + 64LL))(
+              updated = (*(__int64 (__fastcall **)(LPVOID, struct IShellItem *, __int64, __int64, _BOOL8, GUID *, int *))(*(_QWORD *)ppv + 64LL))(
                           ppv,
                           a2,
                           1LL,
@@ -125,7 +125,7 @@ LABEL_37:
                 }
                 goto LABEL_40;
               }
-              updated = (*(__int64 (__fastcall **)(LPVOID, struct IShellItem *, __int64, __int64, BOOL, GUID *, int *))(*(_QWORD *)ppv + 64LL))(
+              updated = (*(__int64 (__fastcall **)(LPVOID, struct IShellItem *, __int64, __int64, _BOOL8, GUID *, int *))(*(_QWORD *)ppv + 64LL))(
                           ppv,
                           a2,
                           2LL,
@@ -175,7 +175,7 @@ LABEL_33:
           }
           if ( (int)IsAutoList(a2, v6, v14) < 0 || !v14[0] || IsLibrary(a2) || (*((_BYTE *)this + 80) & 2) != 0 )
           {
-            updated = (*(__int64 (__fastcall **)(LPVOID, struct IShellItem *, __int64, __int64, BOOL, GUID *, int *))(*(_QWORD *)ppv + 64LL))(
+            updated = (*(__int64 (__fastcall **)(LPVOID, struct IShellItem *, __int64, __int64, _BOOL8, GUID *, int *))(*(_QWORD *)ppv + 64LL))(
                         ppv,
                         a2,
                         1LL,

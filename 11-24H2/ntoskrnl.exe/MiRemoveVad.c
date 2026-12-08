@@ -32,20 +32,19 @@ _BOOL8 __fastcall MiRemoveVad(unsigned __int64 a1, int a2, ULONG_PTR a3)
   __int64 *v10; // rax
   __int64 *v11; // r13
   unsigned __int8 v12; // r13
-  __int64 v13; // rdx
-  unsigned __int64 v14; // r12
-  unsigned __int64 v15; // r15
+  unsigned __int64 v13; // r12
+  unsigned __int64 v14; // r15
   _BOOL8 result; // rax
-  int v17; // [rsp+40h] [rbp-58h] BYREF
+  int v16; // [rsp+40h] [rbp-58h] BYREF
   unsigned __int64 PreviousVad; // [rsp+48h] [rbp-50h]
   unsigned __int64 NextVad; // [rsp+50h] [rbp-48h]
-  struct _KTHREAD *v20; // [rsp+58h] [rbp-40h]
-  char v21; // [rsp+A8h] [rbp+10h]
-  char v22; // [rsp+B8h] [rbp+20h]
+  struct _KTHREAD *v19; // [rsp+58h] [rbp-40h]
+  char v20; // [rsp+A8h] [rbp+10h]
+  char v21; // [rsp+B8h] [rbp+20h]
 
   CurrentThread = KeGetCurrentThread();
-  v17 = 0;
-  v20 = CurrentThread;
+  v16 = 0;
+  v19 = CurrentThread;
   Process = (unsigned __int64)CurrentThread->ApcState.Process;
   if ( a2 )
   {
@@ -61,7 +60,7 @@ _BOOL8 __fastcall MiRemoveVad(unsigned __int64 a1, int a2, ULONG_PTR a3)
     v9 = 0LL;
     NextVad = 0LL;
   }
-  v22 = 2;
+  v21 = 2;
   --*(_QWORD *)(Process + 1384);
   --CurrentThread->SpecialApcDisable;
   v10 = KeAbPreAcquire(Process + 608, 0LL);
@@ -76,43 +75,42 @@ _BOOL8 __fastcall MiRemoveVad(unsigned __int64 a1, int a2, ULONG_PTR a3)
   }
   if ( a2 )
   {
-    v22 = 3;
-    v12 = MiLockWorkingSetShared(Process + 1024);
-    MiCaptureDeleteHierarchy(v8, v9, v12, (__int64)&v17);
+    v21 = 3;
+    v12 = MiLockWorkingSetShared((_KPROCESS *)(Process + 1024));
+    MiCaptureDeleteHierarchy(v8, v9, v12, (__int64)&v16);
   }
   else
   {
     v12 = 17;
   }
-  v21 = MiLockVadTree(v22);
-  RtlAvlRemoveNode((unsigned __int64 *)(Process + 1368), a1);
+  v20 = MiLockVadTree(v21);
+  RtlAvlRemoveNode((struct _LIST_ENTRY *)(Process + 1368), a1);
   if ( *(_QWORD *)(Process + 1376) == a1 )
   {
     *(_QWORD *)(Process + 1376) = *(_QWORD *)(Process + 1368);
   }
   *(_QWORD *)(a1 + 16) = -2LL;
   MiDereferenceVad(a1);
-  MiUnlockVadTree(v22, v21);
+  MiUnlockVadTree(v21, v20);
   if ( a2 )
   {
-    LOBYTE(v13) = v12;
-    MiUnlockWorkingSetShared(Process + 1024, v13);
-    v14 = NextVad;
-    v15 = PreviousVad;
+    MiUnlockWorkingSetShared(Process + 1024, v12);
+    v13 = NextVad;
+    v14 = PreviousVad;
     if ( !a3 )
     {
       MiClearVadBits(v8, v9, PreviousVad, NextVad);
     }
-    if ( ((v8 ^ v9) & 0xFFFFFFE00000LL) != 0 || v17 )
+    if ( ((v8 ^ v9) & 0xFFFFFFE00000LL) != 0 || v16 )
     {
-      MiReturnPageTablePageCommitment(v8, v9, Process, v15, v14, a1, &v17);
+      MiReturnPageTablePageCommitment(v8, v9, Process, v14, v13, a1, &v16);
     }
     if ( a3 )
     {
       MiInsertVad(a3, Process, 2);
     }
   }
-  UNLOCK_PAGE_TABLE_COMMITMENT((__int64)v20, Process);
+  UNLOCK_PAGE_TABLE_COMMITMENT((__int64)v19, Process);
   result = MiIsVadLargePrivate(a1);
   if ( result )
   {

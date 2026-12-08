@@ -9,7 +9,7 @@
  */
 
 _QWORD *__fastcall winrt::capture<winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,winrt::guid const &>(
-        _QWORD *a1,
+        GUID *a1,
         __int64 (__fastcall *a2)(__int64, __int64, __int128 *, __int64 *),
         __int64 *a3,
         __int64 a4)
@@ -18,7 +18,7 @@ _QWORD *__fastcall winrt::capture<winrt::Windows::Internal::Shell::SnapComponent
   signed int v6; // eax
   unsigned int v8; // [rsp+38h] [rbp-20h] BYREF
   __int128 v9; // [rsp+40h] [rbp-18h]
-  _QWORD *v10; // [rsp+60h] [rbp+8h] BYREF
+  GUID *v10; // [rsp+60h] [rbp+8h] BYREF
   __int64 v11; // [rsp+68h] [rbp+10h] BYREF
 
   v10 = a1;
@@ -32,6 +32,6 @@ _QWORD *__fastcall winrt::capture<winrt::Windows::Internal::Shell::SnapComponent
          &winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcher>,
          &v11);
   winrt::check_hresult((signed int *)&v10, v6, &v8);
-  *a1 = v11;
-  return a1;
+  *(_QWORD *)&a1->Data1 = v11;
+  return &a1->Data1;
 }

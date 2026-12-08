@@ -276,7 +276,7 @@ LABEL_20:
               {
                 v24 = (unsigned __int64)v16->Root;
                 RtlRbRemoveNode(v16, v16->Root);
-                RtlRbReplaceNode((unsigned __int64)Tree[0], v6 + 32, v24);
+                RtlRbReplaceNode(Tree[0], v6 + 32, v24);
                 v30.LockQueue.Next = 0LL;
                 v30.LockQueue.Lock = (unsigned __int64 *volatile)(v24 + 56);
                 KxAcquireQueuedSpinLock((__int64)&v30, (volatile __int64 *)(v24 + 56));

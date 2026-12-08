@@ -45,12 +45,12 @@ __int64 __fastcall CApplicationManager::TransferAllWindowsBetweenGloms(
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v21);
   if ( App >= 0 )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       v13 = ((__int64 (__fastcall *)(void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, CImmersiveAppFinderByApplication *)))(*a2)[20])(a2);
       v14 = ((__int64 (__fastcall *)(void (__fastcall ***)(struct IImmersiveApplicationInternal *, GUID *, CImmersiveAppFinderByApplication *)))(*a2)[3])(a2);
       v17 = v13;
-      WPP_SF_qSd(*((_QWORD *)WPP_GLOBAL_Control + 2), v15, v16, a2, v14, v17);
+      WPP_SF_qSd(WPP_GLOBAL_Control->Logger, v15, v16, a2, v14, v17);
     }
     return 2147947423LL;
   }

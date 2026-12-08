@@ -24,5 +24,5 @@ __int64 PopSleepstudySnapModernStandbySessionData()
   PopSleepstudySessionContext[v0 + 37] = v3;
   PopSleepstudySessionContext[v0 + 38] = *((_QWORD *)&v2 + 1);
   PopSleepstudySessionContext[v0 + 39] = KeQueryInterruptTimePrecise(&QpcTimeStamp);
-  return PopReleaseRwLock(&PopSleepstudySessionLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopSleepstudySessionLock);
 }

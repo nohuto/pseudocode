@@ -16,6 +16,6 @@ __int64 __fastcall Windows::Internal::Feedback::InternalFeedbackBroker::QueryInt
 {
   return Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::Feedback::IFeedbackBroker,Windows::Internal::Feedback::IStepsRecorder,Microsoft::WRL::FtmBase>>(
            this,
-           a2,
+           (GUID *)a2,
            a3);
 }

@@ -35,7 +35,7 @@ __int64 **__fastcall lambda_2b4736168c23780831e980beacfbaf99_::operator()(
   v11[1] = 0LL;
   v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
          (LPVOID *)v11,
-         &_ImageBase,
+         (HMODULE)&_ImageBase,
          a4);
   if ( v7 < 0 )
   {

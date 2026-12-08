@@ -356,7 +356,7 @@ LABEL_17:
     ExFreePool(P[1]);
     *(_OWORD *)P = 0LL;
   }
-  PnpUnicodeStringToWstrFree(v8, (__int64)a1);
+  PnpUnicodeStringToWstrFree(v8, a1);
   if ( v7 )
   {
     ObfDereferenceObjectWithTag(v7, 'IpnP');

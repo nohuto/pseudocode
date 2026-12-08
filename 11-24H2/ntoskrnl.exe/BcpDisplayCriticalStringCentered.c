@@ -13,7 +13,7 @@
  *     RtlULongSub
  */
 
-__int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, int a4)
+__int64 __fastcall BcpDisplayCriticalStringCentered(UNICODE_STRING *a1, int a2, int a3, int a4)
 {
   __int64 v4; // r15
   int v5; // ecx
@@ -28,15 +28,15 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
   __int64 v14; // r9
   unsigned int *v15; // r13
   char v16; // r11
-  __int64 v17; // r10
+  const UNICODE_STRING *v17; // r10
   NTSTATUS v18; // eax
   unsigned int v19; // ebx
   char v20; // r10
   unsigned int v21; // r11d
-  _WORD *v22; // r8
+  UNICODE_STRING *v22; // r8
   unsigned int v23; // r13d
   unsigned int v24; // r12d
-  _QWORD *v25; // rax
+  wchar_t **p_Buffer; // rax
   __int64 v26; // r9
   __int64 v27; // rcx
   unsigned int v28; // r13d
@@ -46,7 +46,7 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
   unsigned int v32; // eax
   int GlyphAdvanceWidth; // eax
   int v34; // eax
-  _QWORD *v35; // rcx
+  wchar_t **v35; // rcx
   int v36; // eax
   unsigned int v37; // r9d
   unsigned __int64 v39; // [rsp+40h] [rbp-29h]
@@ -61,19 +61,19 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
   int v49; // [rsp+E8h] [rbp+7Fh] BYREF
 
   v48 = a3;
-  v4 = 84LL * a4;
+  v4 = 21LL * a4;
   v49 = 0;
   v47 = 0;
   v42 = 0;
-  v5 = *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 16);
+  v5 = dword_140E0EFD0[v4 + 4];
   if ( BcpTextBoxLeftEdgeOverride )
   {
     v6 = *(_DWORD *)BcpTextBoxLeftEdgeOverride;
-    v7 = *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 80);
+    v7 = dword_140E0EFD0[v4 + 20];
   }
   else
   {
-    v7 = *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 80);
+    v7 = dword_140E0EFD0[v4 + 20];
     v6 = v5 + v7;
   }
   v41 = v6;
@@ -83,7 +83,7 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
   }
   else
   {
-    v8 = v7 + v5 + *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 24);
+    v8 = v7 + v5 + dword_140E0EFD0[v4 + 6];
   }
   v9 = *(&BcpCursor + 1);
   v10 = BcpCursor;
@@ -93,7 +93,7 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
   v44 = dword_140EF0088;
   *(_DWORD *)(v12 + 56) = a2;
   *(_DWORD *)(qword_140E3EC20 + 8) = a2;
-  v13 = *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 80) + *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 16);
+  v13 = dword_140E0EFD0[v4 + 20] + dword_140E0EFD0[v4 + 4];
   BcpSetCursorPosition(v13, v9, 0LL);
   v15 = (unsigned int *)(v14 + 40);
   LOBYTE(v48) = v16;
@@ -124,10 +124,10 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
     v19 = v21;
   }
   v24 = v21;
-  if ( (*a1 & 0xFFFE) != 0 )
+  if ( (a1->Length & 0xFFFE) != 0 )
   {
-    v25 = a1 + 4;
-    *(_QWORD *)pulResult = a1 + 4;
+    p_Buffer = &a1->Buffer;
+    *(_QWORD *)pulResult = &a1->Buffer;
     while ( 1 )
     {
       v26 = (__int64)&BcpWorkspace;
@@ -138,7 +138,7 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
         v40 = v24;
         while ( 1 )
         {
-          v29 = *(unsigned __int16 *)(*v25 + 2 * v27);
+          v29 = (*p_Buffer)[v27];
           if ( (unsigned int)v29 <= 0x20 )
           {
             v30 = 0x100002401LL;
@@ -154,7 +154,7 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
           v28 += v49;
           v26 = (__int64)&BcpWorkspace;
           v27 = ++v40;
-          v25 = *(_QWORD **)pulResult;
+          p_Buffer = *(wchar_t ***)pulResult;
           if ( v8 < v13 + v28 )
           {
             v26 = (__int64)&BcpWorkspace;
@@ -174,7 +174,7 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
                 }
               }
               v13 = v41;
-              v32 = v19 + *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 40);
+              v32 = v19 + dword_140E0EFD0[v4 + 10];
               v19 = 0;
               v9 += v32;
               break;
@@ -184,13 +184,8 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
         v22 = a1;
         v23 = v40;
       }
-      *(_QWORD *)pulResult = v22 + 4;
-      GlyphAdvanceWidth = BgpRasGetGlyphAdvanceWidth(
-                            v45,
-                            *(_WORD *)(*((_QWORD *)v22 + 1) + 2LL * v24),
-                            &v49,
-                            v26,
-                            (__int128 *)&BcpWorkspace);
+      *(_QWORD *)pulResult = &v22->Buffer;
+      GlyphAdvanceWidth = BgpRasGetGlyphAdvanceWidth(v45, v22->Buffer[v24], &v49, v26, (__int128 *)&BcpWorkspace);
       v21 = 0;
       if ( GlyphAdvanceWidth < 0 )
       {
@@ -214,22 +209,13 @@ __int64 __fastcall BcpDisplayCriticalStringCentered(_WORD *a1, int a2, int a3, i
         }
       }
       v13 = v41;
-      v9 += v19 + *(_DWORD *)((char *)&unk_140E0EFD0 + v4 + 40);
+      v9 += v19 + dword_140E0EFD0[v4 + 10];
       v19 = 0;
       if ( *(_WORD *)(**(_QWORD **)pulResult + 2LL * v24) != 32 )
       {
-        v35 = a1 + 4;
+        v35 = &a1->Buffer;
 LABEL_39:
-        v36 = BgpDisplayCharacterEx(
-                *(_WORD *)(*v35 + 2LL * v24),
-                (__int64 *)qword_140E3EC20,
-                v13,
-                v9,
-                v42,
-                0xFFFFFFFF,
-                &v49,
-                &v47,
-                v39);
+        v36 = BgpDisplayCharacterEx((*v35)[v24], (__int64 *)qword_140E3EC20, v13, v9, v42, 0xFFFFFFFF, &v49, &v47, v39);
         v21 = 0;
         if ( v36 < 0 )
         {
@@ -244,13 +230,13 @@ LABEL_39:
       v22 = a1;
       ++v24;
       v20 = v48;
-      v25 = *(_QWORD **)pulResult;
-      if ( v24 >= (unsigned __int16)*a1 >> 1 )
+      p_Buffer = *(wchar_t ***)pulResult;
+      if ( v24 >= a1->Length >> 1 )
       {
         goto LABEL_43;
       }
     }
-    v35 = *(_QWORD **)pulResult;
+    v35 = *(wchar_t ***)pulResult;
     goto LABEL_39;
   }
 LABEL_43:

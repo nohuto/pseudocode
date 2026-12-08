@@ -40,7 +40,7 @@ __int64 __fastcall PopFxFindAndReferenceAcpiDevice(__int64 *a1)
   }
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxDeviceListLock, 0LL, 17LL) != 17 )
   {
-    ExfReleasePushLockShared(&PopFxDeviceListLock);
+    ExfReleasePushLockShared((signed __int64 *)&PopFxDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopFxDeviceListLock);
   KeLeaveCriticalRegion();

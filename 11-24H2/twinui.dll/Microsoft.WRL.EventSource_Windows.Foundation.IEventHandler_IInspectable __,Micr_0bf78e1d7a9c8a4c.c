@@ -52,7 +52,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::IEventHandle
   struct IUnknown **v16; // r12
   void **v17; // r14
   char v18; // [rsp+70h] [rbp+40h]
-  _QWORD *v19; // [rsp+80h] [rbp+50h] BYREF
+  RTL_SRWLOCK v19; // [rsp+80h] [rbp+50h] BYREF
   volatile signed __int32 *v20; // [rsp+88h] [rbp+58h] BYREF
 
   v2 = a1 + 2;
@@ -71,7 +71,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::IEventHandle
   v7 = (struct IUnknown **)Ptr[2];
   v8 = 0LL;
   v9 = Ptr[3] - (_QWORD)v7;
-  v19 = 0LL;
+  v19.Ptr = 0LL;
   v18 = 0;
   v10 = (v9 >> 3) - 1;
   if ( !v10 )
@@ -80,7 +80,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::IEventHandle
     goto LABEL_22;
   }
   v12 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
-  v19 = v12;
+  v19.Ptr = v12;
   v8 = v12;
   if ( v12 )
   {
@@ -88,7 +88,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::IEventHandle
     v8[2] = 0LL;
     v8[3] = 0LL;
     v8[4] = 0LL;
-    v19 = 0LL;
+    v19.Ptr = 0LL;
     *v8 = &Microsoft::WRL::Details::EventTargetArray::`vftable';
     v13 = Microsoft::WRL::Details::EventTargetArray::RuntimeClassInitialize(
             (Microsoft::WRL::Details::EventTargetArray *)v8,
@@ -96,7 +96,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::IEventHandle
     if ( v13 >= 0 )
     {
       Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)((char *)v8 + 12), v14);
-      v19 = v8;
+      v19.Ptr = v8;
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v8);
       v16 = (struct IUnknown **)*((_QWORD *)a1->Ptr + 2);
       if ( v16 == *((struct IUnknown ***)a1->Ptr + 3) )
@@ -147,21 +147,21 @@ LABEL_22:
       if ( v11 )
       {
         AcquireSRWLockExclusive(a1 + 1);
-        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, (char *)a1);
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, a1);
         Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
           (volatile signed __int32 **)a1,
-          (char *)&v19);
+          &v19);
         if ( a1 != (RTL_SRWLOCK *)-8LL )
         {
           ReleaseSRWLockExclusive(a1 + 1);
         }
-        v8 = v19;
+        v8 = v19.Ptr;
         v4 = v20;
       }
       goto LABEL_26;
     }
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v8);
-    Microsoft::WRL::Details::MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>::~MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>((void **)&v19);
+    Microsoft::WRL::Details::MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>::~MakeAllocator<Microsoft::WRL::SimpleClassFactory<CAccessibilityDock,0>>(&v19.Ptr);
   }
   else
   {

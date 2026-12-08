@@ -133,7 +133,7 @@ __int64 __fastcall CMultitaskingViewServiceProvider::_StartMTVThread(CMultitaski
     *(_QWORD *)v50 = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v50);
     Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithSite,IMultitaskingViewServiceProvider,IMultitaskingViewTaskScheduler>>(
-      (__int64)this,
+      (IUnknown *)this,
       &GUID_90adbab9_cdb8_43dd_8daa_ba1180be5215,
       v50);
     v4 = CMarshaledInterface::Marshal(v2, &GUID_90adbab9_cdb8_43dd_8daa_ba1180be5215, *(IUnknown **)v50, 2);
@@ -674,7 +674,7 @@ LABEL_116:
                  (LPTHREAD_START_ROUTINE)CMultitaskingViewServiceProvider::s_RunMTVThread,
                  v2,
                  8u,
-                 CMultitaskingViewServiceProvider::s_InitMTVThread) )
+                 (LPTHREAD_START_ROUTINE)CMultitaskingViewServiceProvider::s_InitMTVThread) )
           {
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v71);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v68);

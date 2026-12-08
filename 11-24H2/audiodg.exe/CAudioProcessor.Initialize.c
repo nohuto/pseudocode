@@ -27,7 +27,7 @@ __int64 __fastcall CAudioProcessor::Initialize(
   {
     v4 = (struct IUnknown **)((char *)this + 784);
     *((_DWORD *)this + 20) = a2 != 0;
-    ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)this + 98, (__int64)a3);
+    ATL::CComPtr<IDeviceGraphObjectCache>::operator=((_QWORD *)this + 98, (struct IAudioMediaType *)a3);
     if ( *((struct IUnknown **)this + 99) != *v4 )
     {
       ATL::AtlComQIPtrAssign((struct IUnknown **)this + 99, *v4, &GUID_6749eb56_8b5f_4af1_861d_715c84e9094a);

@@ -28,7 +28,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
   __int64 v11; // r8
   __int64 v12; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v14; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v14; // [rsp+30h] [rbp+8h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_WidgetsOSState>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_WidgetsOSState>::GetImpl'::`2'::impl,
@@ -85,10 +85,10 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
     *((_QWORD *)this + 32),
     v11,
     v12);
-  v14 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 31, &v14);
-  if ( v14 )
+  v14.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 31, &v14);
+  if ( v14.lpVtbl )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v14);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v14);
   }
 }

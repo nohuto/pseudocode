@@ -45,47 +45,46 @@ __int64 __fastcall ADAPTER_RENDER::DdiDescribeAllocation(
         struct _DXGKARG_DESCRIBEALLOCATION *a2,
         __int64 a3)
 {
-  __int64 v5; // rdx
   _OWORD *hAllocation; // rcx
   __int64 CurrentProcess; // rax
   __int64 ProcessDxgProcess; // rax
-  struct DXGPROCESS *v9; // rsi
-  struct DXGPROCESS *v10; // rbp
-  struct _KTHREAD **v11; // rbx
-  int v12; // r13d
-  __int64 v13; // rdx
-  __int64 v14; // r8
+  struct DXGPROCESS *v8; // rsi
+  struct DXGPROCESS *v9; // rbp
+  struct _KTHREAD **v10; // rbx
+  int v11; // r13d
+  __int64 v12; // rdx
+  __int64 v13; // r8
   KIRQL CurrentIrql; // al
-  __int64 v16; // r12
-  struct DXGTHREAD *v17; // rsi
-  int v18; // ebp
-  __int64 v19; // r15
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  _QWORD *v22; // rax
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  KIRQL v26; // al
+  __int64 v15; // r12
+  struct DXGTHREAD *v16; // rsi
+  int v17; // ebp
+  __int64 v18; // r15
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  _QWORD *v21; // rax
+  __int64 v22; // rcx
+  __int64 v23; // r8
+  KIRQL v25; // al
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rbx
   KSPIN_LOCK *Global; // rax
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  __int64 v32; // rcx
-  __int64 v33; // r8
-  int v34; // [rsp+50h] [rbp-98h] BYREF
-  __int64 v35; // [rsp+58h] [rbp-90h]
-  char v36; // [rsp+60h] [rbp-88h]
+  __int64 v29; // rcx
+  __int64 v30; // r8
+  __int64 v31; // rcx
+  __int64 v32; // r8
+  int v33; // [rsp+50h] [rbp-98h] BYREF
+  __int64 v34; // [rsp+58h] [rbp-90h]
+  char v35; // [rsp+60h] [rbp-88h]
   struct DXGTHREAD *DxgThread; // [rsp+68h] [rbp-80h] BYREF
-  _BYTE v38[8]; // [rsp+70h] [rbp-78h] BYREF
+  _BYTE v37[8]; // [rsp+70h] [rbp-78h] BYREF
   _KAPC_STATE ApcState; // [rsp+78h] [rbp-70h] BYREF
 
-  v34 = -1;
-  v35 = 0LL;
+  v33 = -1;
+  v34 = 0LL;
   if ( (qword_1401694D0 & 2) != 0 )
   {
-    v36 = 1;
-    v34 = 5003;
+    v35 = 1;
+    v33 = 5003;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer((__int64)this, &EventProfilerEnter, a3, 5003);
@@ -93,24 +92,24 @@ __int64 __fastcall ADAPTER_RENDER::DdiDescribeAllocation(
   }
   else
   {
-    v36 = 0;
+    v35 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v34, 5003);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v33, 5003);
   hAllocation = a2->hAllocation;
   if ( a2->hAllocation )
   {
     if ( !*(_BYTE *)(*((_QWORD *)this + 2) + 209LL) )
     {
-      CurrentProcess = PsGetCurrentProcess(hAllocation, v5);
+      CurrentProcess = PsGetCurrentProcess();
       ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
-      v9 = (struct DXGPROCESS *)ProcessDxgProcess;
+      v8 = (struct DXGPROCESS *)ProcessDxgProcess;
       if ( !ProcessDxgProcess || (*(_DWORD *)(ProcessDxgProcess + 408) & 0x80) != 0 )
       {
         Current = DXGTHREAD::GetCurrent();
         if ( Current )
         {
-          v10 = (struct DXGPROCESS *)*((_QWORD *)Current + 3);
-          if ( v10 )
+          v9 = (struct DXGPROCESS *)*((_QWORD *)Current + 3);
+          if ( v9 )
           {
             goto LABEL_8;
           }
@@ -119,8 +118,8 @@ __int64 __fastcall ADAPTER_RENDER::DdiDescribeAllocation(
         {
           CurrentThread = KeGetCurrentThread();
           Global = (KSPIN_LOCK *)DXGGLOBAL::GetGlobal();
-          v10 = DXGGLOBAL::SearchDxgThreadList(Global, CurrentThread);
-          if ( v10 )
+          v9 = DXGGLOBAL::SearchDxgThreadList(Global, CurrentThread);
+          if ( v9 )
           {
             goto LABEL_8;
           }
@@ -138,15 +137,15 @@ __int64 __fastcall ADAPTER_RENDER::DdiDescribeAllocation(
             0LL);
         }
       }
-      v10 = v9;
+      v9 = v8;
 LABEL_8:
-      v11 = (struct _KTHREAD **)((char *)v10 + 152);
-      v12 = 0;
-      if ( !v10 )
+      v10 = (struct _KTHREAD **)((char *)v9 + 152);
+      v11 = 0;
+      if ( !v9 )
       {
-        v11 = 0LL;
+        v10 = 0LL;
       }
-      if ( v11 && v11[1] == KeGetCurrentThread() )
+      if ( v10 && v10[1] == KeGetCurrentThread() )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 1512;
@@ -161,114 +160,114 @@ LABEL_8:
           0LL,
           0LL);
       }
-      if ( v10 )
+      if ( v9 )
       {
         KeEnterCriticalRegion();
-        if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v11, 0) )
+        if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v10, 0) )
         {
-          DXGPUSHLOCK::LogEvent((DXGPUSHLOCK *)v11, v13, v14);
-          ExAcquirePushLockExclusiveEx((PULONG_PTR)v11, 0);
+          DXGPUSHLOCK::LogEvent((DXGPUSHLOCK *)v10, v12, v13);
+          ExAcquirePushLockExclusiveEx((PULONG_PTR)v10, 0);
         }
-        v12 = 2;
-        v11[1] = KeGetCurrentThread();
+        v11 = 2;
+        v10[1] = KeGetCurrentThread();
       }
       DXGADAPTER::AcquireDdiSync(*((_QWORD *)this + 2), 1);
       _InterlockedIncrement((volatile signed __int32 *)(*((_QWORD *)this + 2) + 4852LL));
       CurrentIrql = KeGetCurrentIrql();
-      v16 = CurrentIrql;
-      v17 = 0LL;
+      v15 = CurrentIrql;
+      v16 = 0LL;
       if ( CurrentIrql < 2u
         && (DxgThread = 0LL, (int)PsTlsGetValue(g_DxgkThreadTlsId, (__int64)&DxgThread) >= 0)
-        && ((v17 = DxgThread) != 0LL || (DxgThread = DxgkThreadObjectCreateDxgThread(1), (v17 = DxgThread) != 0LL)) )
+        && ((v16 = DxgThread) != 0LL || (DxgThread = DxgkThreadObjectCreateDxgThread(1), (v16 = DxgThread) != 0LL)) )
       {
-        v18 = *((_DWORD *)v17 + 12);
+        v17 = *((_DWORD *)v16 + 12);
       }
       else
       {
-        v18 = 0;
+        v17 = 0;
       }
       DXGVALIDATIONPROCESSATTACH::DXGVALIDATIONPROCESSATTACH(
-        (DXGVALIDATIONPROCESSATTACH *)v38,
+        (DXGVALIDATIONPROCESSATTACH *)v37,
         *((struct DXGADAPTER **)this + 2));
-      v19 = (*(int (__fastcall **)(_QWORD, struct _DXGKARG_DESCRIBEALLOCATION *))(*((_QWORD *)this + 2) + 488LL))(
+      v18 = (*(int (__fastcall **)(_QWORD, struct _DXGKARG_DESCRIBEALLOCATION *))(*((_QWORD *)this + 2) + 488LL))(
               *(_QWORD *)(*((_QWORD *)this + 2) + 288LL),
               a2);
-      if ( v38[0] )
+      if ( v37[0] )
       {
         KeUnstackDetachProcess(&ApcState);
       }
-      if ( (_BYTE)v16 != KeGetCurrentIrql() )
+      if ( (_BYTE)v15 != KeGetCurrentIrql() )
       {
-        v26 = KeGetCurrentIrql();
-        WdLogSingleEntry5(0LL, 275LL, 16LL, (__int64)this, v16, v26);
+        v25 = KeGetCurrentIrql();
+        WdLogSingleEntry5(0LL, 275LL, 16LL, (__int64)this, v15, v25);
         WdLogGlobalForLineNumber = 343;
       }
-      if ( v17 )
+      if ( v16 )
       {
-        v21 = *((int *)v17 + 12);
-        if ( (_DWORD)v21 != v18 )
+        v20 = *((int *)v16 + 12);
+        if ( (_DWORD)v20 != v17 )
         {
-          WdLogSingleEntry5(0LL, 275LL, 38LL, *((int *)v17 + 12), v18, 0LL);
+          WdLogSingleEntry5(0LL, 275LL, 38LL, *((int *)v16 + 12), v17, 0LL);
           WdLogGlobalForLineNumber = 73;
         }
       }
       _InterlockedDecrement((volatile signed __int32 *)(*((_QWORD *)this + 2) + 4852LL));
-      v22 = (_QWORD *)WdLogNewEntry5_WdTrace(v21, v20);
-      v22[3] = v19;
-      v22[4] = a2->hAllocation;
-      v22[5] = a2->Width;
-      v22[6] = a2->Height;
-      v22[7] = a2->Format;
+      v21 = (_QWORD *)WdLogNewEntry5_WdTrace(v20, v19);
+      v21[3] = v18;
+      v21[4] = a2->hAllocation;
+      v21[5] = a2->Width;
+      v21[6] = a2->Height;
+      v21[7] = a2->Format;
       WdLogGlobalForLineNumber = 350;
-      if ( (_DWORD)v19 )
+      if ( (_DWORD)v18 )
       {
-        WdLogSingleEntry1(2LL, v19);
+        WdLogSingleEntry1(2LL, v18);
         WdLogGlobalForLineNumber = 352;
         DxgkLogInternalTriageEvent(
           0LL,
           0x40000LL,
           0xFFFFFFFFLL,
           L"Driver returned an invalid NTSTATUS code: 0x%I64x",
-          v19,
+          v18,
           0LL,
           0LL,
           0LL,
           0LL);
       }
       DXGADAPTER::ReleaseDdiSync(*((DXGADAPTER **)this + 2));
-      if ( v12 == 2 )
+      if ( v11 == 2 )
       {
-        v11[1] = 0LL;
-        ExReleasePushLockExclusiveEx((PULONG_PTR)v11, 0);
+        v10[1] = 0LL;
+        ExReleasePushLockExclusiveEx((PULONG_PTR)v10, 0);
         KeLeaveCriticalRegion();
       }
-      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v34);
-      if ( v36 )
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v33);
+      if ( v35 )
       {
         if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
         {
-          McTemplateK0q_EtwWriteTransfer(v23, &EventProfilerExit, v24, v34);
+          McTemplateK0q_EtwWriteTransfer(v22, &EventProfilerExit, v23, v33);
         }
       }
-      return (unsigned int)v19;
+      return (unsigned int)v18;
     }
     *(_OWORD *)&a2->hAllocation = hAllocation[4];
     *(_OWORD *)&a2->Format = hAllocation[5];
     *(_OWORD *)&a2->RefreshRate.Denominator = hAllocation[6];
     a2->Rotation = -1;
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v34);
-    if ( v36 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v33);
+    if ( v35 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v32, &EventProfilerExit, v33, v34);
+      McTemplateK0q_EtwWriteTransfer(v31, &EventProfilerExit, v32, v33);
     }
     return 0LL;
   }
   else
   {
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v34);
-    if ( v36 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v33);
+    if ( v35 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v30, &EventProfilerExit, v31, v34);
+      McTemplateK0q_EtwWriteTransfer(v29, &EventProfilerExit, v30, v33);
     }
     return 3221225485LL;
   }

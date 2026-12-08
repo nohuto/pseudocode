@@ -336,7 +336,7 @@ LABEL_16:
           }
           if ( v42[0] )
           {
-            if ( !(unsigned __int8)ndisReferenceOpenByHandle(v42[0], 2u) )
+            if ( !(unsigned __int8)ndisReferenceOpenByHandle((struct _NDIS_OPEN_BLOCK *)v42[0], 2u) )
             {
               KeBugCheckEx(0x7Cu, 0x16uLL, (ULONG_PTR)a2, (ULONG_PTR)BugCheckParameter3, v42[0]);
             }

@@ -16,7 +16,7 @@ __int64 __fastcall CEnumerableObjectCollection::AddObject(
   int v5; // edi
   unsigned __int64 v6; // r8
   __int64 v7; // rdx
-  _QWORD *v8; // rdx
+  struct IUnknown **v8; // rdx
 
   v4 = (_QWORD *)((char *)this + 40);
   v5 = CTSimpleArray<SystemSettings::DataModel::CSlowKeysDwordRangeSetting::SlowKeysDelayItem *,4294967294,CTPolicyCoTaskMem<SystemSettings::DataModel::CSlowKeysDwordRangeSetting::SlowKeysDelayItem *>,CSimpleArrayStandardCompareHelper<SystemSettings::DataModel::CSlowKeysDwordRangeSetting::SlowKeysDelayItem *>,CSimpleArrayStandardMergeHelper<SystemSettings::DataModel::CSlowKeysDwordRangeSetting::SlowKeysDelayItem *>>::_EnsureCapacity(
@@ -34,7 +34,7 @@ __int64 __fastcall CEnumerableObjectCollection::AddObject(
                  v6),
           v5 >= 0) )
     {
-      v8 = (_QWORD *)(*v4 + 8 * v4[1]++);
+      v8 = (struct IUnknown **)(*v4 + 8 * v4[1]++);
       if ( v8 )
       {
         *v8 = a2;

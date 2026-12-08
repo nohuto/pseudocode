@@ -44,7 +44,7 @@ __int64 __fastcall CDefView::_OnInitMenuPopup(CDefView *this, HMENU hMenu, UINT 
   struct _GUID *v25; // r8
   HRESULT (__stdcall *QueryInterface)(IUnknown *, const IID *const, void **); // rax
   void *v28; // [rsp+40h] [rbp-59h] BYREF
-  struct IContextMenu *v29; // [rsp+48h] [rbp-51h] BYREF
+  IUnknown v29; // [rsp+48h] [rbp-51h] BYREF
   tagMENUITEMINFOW mii; // [rsp+50h] [rbp-49h] BYREF
   struct IContextMenu *v31[2]; // [rsp+A0h] [rbp+7h] BYREF
 
@@ -70,7 +70,7 @@ __int64 __fastcall CDefView::_OnInitMenuPopup(CDefView *this, HMENU hMenu, UINT 
             }
             v11 = (IUnknown **)((char *)this + 656);
             IUnknown_SetSite(*((IUnknown **)this + 82), 0LL);
-            SafeRelease<IViewSettings>((__int64 *)this + 82);
+            SafeRelease<IViewSettings>((IUnknown *)this + 82);
             v12 = *((_DWORD *)this + 186);
             if ( v12 == 2 )
             {
@@ -80,17 +80,17 @@ __int64 __fastcall CDefView::_OnInitMenuPopup(CDefView *this, HMENU hMenu, UINT 
               CDefView::_CreateSelectionContextMenu(this, 0, &GUID_000214e4_0000_0000_c000_000000000046, &v28);
               v14 = *((_QWORD *)this + 78);
               v15 = *((_QWORD *)this + 89);
-              v29 = 0LL;
-              (*(void (__fastcall **)(__int64, __int64, GUID *, struct IContextMenu **))(*(_QWORD *)v14 + 64LL))(
+              v29.lpVtbl = 0LL;
+              (*(void (__fastcall **)(__int64, __int64, GUID *, IUnknown *))(*(_QWORD *)v14 + 64LL))(
                 v14,
                 v15,
                 &GUID_000214e4_0000_0000_c000_000000000046,
                 &v29);
               v31[0] = (struct IContextMenu *)v28;
-              v31[1] = v29;
+              v31[1] = (struct IContextMenu *)v29.lpVtbl;
               Create_ContextMenuOnContextMenuArrayNoDuplicateVerbs(v31, v16, v17, (_QWORD *)this + 82);
-              SafeRelease<IViewSettings>((__int64 *)&v28);
-              SafeRelease<IViewSettings>((__int64 *)&v29);
+              SafeRelease<IViewSettings>((IUnknown *)&v28);
+              SafeRelease<IViewSettings>(&v29);
             }
             else if ( v12 == 1 )
             {

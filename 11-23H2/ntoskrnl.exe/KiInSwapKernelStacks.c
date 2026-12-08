@@ -11,7 +11,7 @@
 
 char __fastcall KiInSwapKernelStacks(_QWORD *a1)
 {
-  ULONG_PTR v2; // rbx
+  _QWORD *v2; // rbx
   __int64 v3; // r8
   char result; // al
   __int64 v5; // rcx
@@ -19,20 +19,20 @@ char __fastcall KiInSwapKernelStacks(_QWORD *a1)
 
   do
   {
-    v2 = (ULONG_PTR)(a1 - 27);
+    v2 = a1 - 27;
     a1 = (_QWORD *)*a1;
     memset(v6, 0, sizeof(v6));
     if ( (MiFlags & 0x40) != 0 )
     {
-      KeGetNextKernelStackSegment((_QWORD *)v2, v6, 1);
+      KeGetNextKernelStackSegment((_KTHREAD *)v2, v6, 1);
       do
       {
-        MiInPageSingleKernelStack(v2, v6);
+        MiInPageSingleKernelStack((ULONG_PTR)v2, v6);
       }
-      while ( KeGetNextKernelStackSegment((_QWORD *)v2, v6, 0) );
-      if ( (*(_DWORD *)(v2 + 116) & 0x800000) != 0 )
+      while ( KeGetNextKernelStackSegment((_KTHREAD *)v2, v6, 0) );
+      if ( (*((_DWORD *)v2 + 29) & 0x800000) != 0 )
       {
-        v5 = *(_QWORD *)(v2 + 96);
+        v5 = v2[12];
         v6[4] &= v3;
         v6[5] &= v3;
         v6[6] &= v3;
@@ -41,11 +41,11 @@ char __fastcall KiInSwapKernelStacks(_QWORD *a1)
         v6[2] = v5;
         v6[3] = v6[0];
         v6[1] = v6[0] - 12288LL;
-        MiInPageSingleKernelStack(v2, v6);
+        MiInPageSingleKernelStack((ULONG_PTR)v2, v6);
       }
     }
-    _interlockedbittestandset((volatile signed __int32 *)(v2 + 120), 0x11u);
-    result = KiFastReadyThread(v2);
+    _interlockedbittestandset((volatile signed __int32 *)v2 + 30, 0x11u);
+    result = KiFastReadyThread((__int64)v2);
   }
   while ( a1 );
   return result;

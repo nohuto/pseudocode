@@ -30,7 +30,7 @@
 void __fastcall WfpAlepEndpointCleanup(PKSPIN_LOCK SpinLock)
 {
   __int64 v2; // rcx
-  KSPIN_LOCK v3; // rcx
+  __int64 v3; // rcx
   void *v4; // rcx
   void *v5; // rcx
   __int64 v6; // rdx
@@ -40,7 +40,7 @@ void __fastcall WfpAlepEndpointCleanup(PKSPIN_LOCK SpinLock)
   __int64 v10; // rcx
   volatile signed __int32 *v11; // rax
   __int64 v12; // rcx
-  KSPIN_LOCK v13; // rcx
+  volatile signed __int32 *v13; // rcx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-30h] BYREF
   _KLOCK_QUEUE_HANDLE v15; // [rsp+38h] [rbp-18h] BYREF
 
@@ -65,7 +65,7 @@ void __fastcall WfpAlepEndpointCleanup(PKSPIN_LOCK SpinLock)
   v3 = SpinLock[68];
   if ( v3 )
   {
-    WfpAleDereferenceEndpoint(v3, 2LL);
+    WfpAleDereferenceEndpoint(v3, 2);
   }
   if ( *((_DWORD *)SpinLock + 10) == 6 && (SpinLock[6] & 0x10) == 0 )
   {
@@ -133,7 +133,7 @@ void __fastcall WfpAlepEndpointCleanup(PKSPIN_LOCK SpinLock)
   }
   if ( *((_DWORD *)SpinLock + 10) == 6 && (*(_DWORD *)v8 & 0x10) == 0 )
   {
-    v13 = SpinLock[56];
+    v13 = (volatile signed __int32 *)SpinLock[56];
     if ( v13 )
     {
       AleRedirectRecordDereference(v13, v6, v7);

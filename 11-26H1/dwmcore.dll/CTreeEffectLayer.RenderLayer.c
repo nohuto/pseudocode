@@ -197,7 +197,7 @@ __int64 __fastcall CTreeEffectLayer::RenderLayer(CTreeEffectLayer *this, struct 
       a2,
       (struct CMILMatrix *)v104,
       &v87);
-    v44 = CTreeEffectLayer::RenderEffect(this, (const void **)a2, (struct CMILMatrix *)v104, &v85, (__int64)&v87);
+    v44 = CTreeEffectLayer::RenderEffect(this, (const void **)a2, (struct CMILMatrix *)v104, &v85, &v87);
     v25 = v44;
     if ( v44 < 0 )
     {
@@ -360,7 +360,7 @@ LABEL_33:
       a2,
       (struct CMILMatrix *)&v92,
       &v87);
-    v50 = CTreeEffectLayer::RenderEffect(this, (const void **)a2, (struct CMILMatrix *)&v92, &v109, (__int64)&v87);
+    v50 = CTreeEffectLayer::RenderEffect(this, (const void **)a2, (struct CMILMatrix *)&v92, &v109, &v87);
     v25 = v50;
     if ( v50 < 0 )
     {
@@ -603,7 +603,7 @@ LABEL_17:
     {
       v64 = &v89;
     }
-    v65 = CTreeEffectLayer::RenderEffect(this, (const void **)a2, (struct CMILMatrix *)&v92, &v85, (__int64)v64);
+    v65 = CTreeEffectLayer::RenderEffect(this, (const void **)a2, (struct CMILMatrix *)&v92, &v85, v64);
     v25 = v65;
     if ( v65 < 0 )
     {

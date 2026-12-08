@@ -12,33 +12,33 @@ __int64 __fastcall CJumpViewExperienceManager::CalcWindowPosition(
         int a3,
         int a4,
         int a5,
-        _DWORD *a6)
+        struct tagRECT *a6)
 {
   int v8; // ebx
-  int v10; // ecx
-  int v11; // eax
+  LONG v10; // ecx
+  LONG v11; // eax
   int v12; // r9d
   int v13; // eax
-  int v14; // ecx
-  _DWORD *v15; // r8
+  LONG v14; // ecx
+  struct tagRECT *v15; // r8
   int v16; // ecx
   int v17; // edx
   int v18; // eax
   int v19; // ecx
-  _DWORD *v20; // r8
-  int v21; // eax
+  struct tagRECT *v20; // r8
+  LONG v21; // eax
   int v22; // edx
   int v23; // eax
-  int v24; // eax
+  LONG v24; // eax
   int v25; // edx
   int v26; // eax
   int v27; // ecx
-  int v28; // eax
+  LONG v28; // eax
   int v29; // ecx
   int v30; // ebx
-  int v31; // eax
-  int v32; // eax
-  int v34; // [rsp+3Ch] [rbp+14h]
+  LONG v31; // eax
+  LONG v32; // eax
+  LONG v34; // [rsp+3Ch] [rbp+14h]
 
   v34 = HIDWORD(a2);
   v8 = a2;
@@ -61,14 +61,14 @@ LABEL_6:
       v10 = v34;
     }
     v20 = a6;
-    a6[3] = v10;
+    a6->bottom = v10;
     v19 = v10 - a4;
     if ( v19 <= v12 )
     {
       v19 = v12;
     }
 LABEL_46:
-    v20[1] = v19;
+    v20->top = v19;
     v29 = a1[2];
     v30 = v8 - a3 / 2;
     v31 = v29;
@@ -80,13 +80,13 @@ LABEL_46:
     {
       v31 = v30;
     }
-    *v20 = v31;
+    v20->left = v31;
     v32 = a3 + v31;
     if ( v32 >= v29 )
     {
       v32 = v29;
     }
-    v20[2] = v32;
+    v20->right = v32;
     return 0LL;
   }
   if ( a5 )
@@ -114,7 +114,7 @@ LABEL_46:
       {
         v21 = a1[3];
       }
-      a6[3] = v21;
+      a6->bottom = v21;
       goto LABEL_46;
     }
     if ( a5 != 2 )
@@ -140,7 +140,7 @@ LABEL_46:
       }
     }
     v15 = a6;
-    a6[2] = v14;
+    a6->right = v14;
     v16 = v14 - a3;
     if ( v16 <= *a1 )
     {
@@ -170,11 +170,11 @@ LABEL_46:
     {
       v24 = a1[2];
     }
-    a6[2] = v24;
+    a6->right = v24;
   }
   v25 = a1[1];
   v26 = a1[3];
-  *v15 = v16;
+  v15->left = v16;
   v27 = a4 + v34;
   if ( a4 + v34 <= v25 )
   {
@@ -184,12 +184,12 @@ LABEL_46:
   {
     v26 = v27;
   }
-  v15[3] = v26;
+  v15->bottom = v26;
   v28 = v26 - a4;
   if ( v28 <= v25 )
   {
     v28 = v25;
   }
-  v15[1] = v28;
+  v15->top = v28;
   return 0LL;
 }

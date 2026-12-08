@@ -763,7 +763,7 @@ LABEL_125:
                 v95,
                 *(_DWORD *)(*(_QWORD *)&v33[v47 + 16] + 28LL),
                 1,
-                &BmlPreparePathOrderAndVidPn,
+                BmlPreparePathOrderAndVidPn,
                 &v157) >= 0 )
     {
       v101 = v157;
@@ -835,7 +835,7 @@ LABEL_147:
       }
       v108 = v101;
       v95 = v162;
-      MonitorReleaseMonitorHandle(v162, v108, &BmlPreparePathOrderAndVidPn);
+      MonitorReleaseMonitorHandle(v162, v108, BmlPreparePathOrderAndVidPn);
     }
     v109 = v33[v47 + 132];
     *(_DWORD *)&v33[v47 + 116] = v93;

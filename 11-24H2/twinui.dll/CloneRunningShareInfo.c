@@ -28,13 +28,14 @@ __int64 __fastcall CloneRunningShareInfo(const struct RUNNING_SHARE_INFO *a1, st
   *((_DWORD *)a2 + 15) = *((_DWORD *)a1 + 15);
   *((_DWORD *)a2 + 16) = *((_DWORD *)a1 + 16);
   *((_DWORD *)a2 + 17) = *((_DWORD *)a1 + 17);
-  v8 = _AllocString<CTCoAllocPolicy>(v5, v4, *((const WCHAR **)a1 + 4), (_QWORD *)a2 + 4);
+  v8 = _AllocString<CTCoAllocPolicy>(v5, v4, *((const WCHAR **)a1 + 4), (HSTRING_HEADER *)((char *)a2 + 32));
   if ( v8 < 0
-    || (v8 = _AllocString<CTCoAllocPolicy>(v7, v6, *((const WCHAR **)a1 + 5), (_QWORD *)a2 + 5), v8 < 0)
+    || (v8 = _AllocString<CTCoAllocPolicy>(v7, v6, *((const WCHAR **)a1 + 5), (HSTRING_HEADER *)((char *)a2 + 40)),
+        v8 < 0)
     || (v11 = (const WCHAR *)*((_QWORD *)a1 + 6)) != 0LL
-    && (v8 = _AllocString<CTCoAllocPolicy>(v10, v9, v11, (_QWORD *)a2 + 6), v8 < 0)
+    && (v8 = _AllocString<CTCoAllocPolicy>(v10, v9, v11, (HSTRING_HEADER *)a2 + 2), v8 < 0)
     || (v12 = (const WCHAR *)*((_QWORD *)a1 + 3)) != 0LL
-    && (v8 = _AllocString<CTCoAllocPolicy>(v10, v9, v12, (_QWORD *)a2 + 3), v8 < 0) )
+    && (v8 = _AllocString<CTCoAllocPolicy>(v10, v9, v12, (HSTRING_HEADER *)a2 + 1), v8 < 0) )
   {
     FreeRunningShareInfo((LPVOID *)a2);
   }

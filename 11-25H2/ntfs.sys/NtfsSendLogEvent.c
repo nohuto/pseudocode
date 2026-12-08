@@ -38,7 +38,7 @@ LABEL_7:
     }
     return 3221225480LL;
   }
-  NtfsRepairGetVolumeId(0LL, a1, 0, (__int64)&DestinationString, &v10);
+  NtfsRepairGetVolumeId(0LL, a1, 0, &DestinationString, &v10);
   Length = DestinationString.Length;
   if ( !DestinationString.Length )
   {

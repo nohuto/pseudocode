@@ -82,8 +82,8 @@ LABEL_7:
     {
       IUnknown_EnableModeless((__int64)ppvOut, 1LL);
     }
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppvOut);
-    SafeRelease<IUpdatableItemSet>((__int64 *)ppv);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppvOut);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)ppv);
     ILFree(v5);
   }
   else

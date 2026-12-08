@@ -12,28 +12,28 @@
 
 void __fastcall DoublyLinkedList<DMMVIDPNSOURCE,DoubleLinkedListElementDeleter<DMMVIDPNSOURCE>>::Clear(__int64 a1)
 {
-  _QWORD **v2; // rbx
-  _QWORD *v3; // rcx
-  _QWORD *v4; // rax
+  DMMVIDPNSOURCE *(__fastcall ****v2)(__int64, char); // rbx
+  DMMVIDPNSOURCE *(__fastcall ***v3)(__int64, char); // rcx
+  DMMVIDPNSOURCE *(__fastcall **v4)(__int64, char); // rax
 
-  v2 = (_QWORD **)(a1 + 16);
+  v2 = (DMMVIDPNSOURCE *(__fastcall ****)(__int64, char))(a1 + 16);
   while ( 1 )
   {
     v3 = *v2;
-    if ( *v2 == v2 )
+    if ( *v2 == (DMMVIDPNSOURCE *(__fastcall ***)(__int64, char))v2 )
     {
       break;
     }
-    if ( (_QWORD **)v3[1] != v2 || (v4 = (_QWORD *)*v3, *(_QWORD **)(*v3 + 8LL) != v3) )
+    if ( v3[1] != (DMMVIDPNSOURCE *(__fastcall **)(__int64, char))v2 || (v4 = *v3, (char *)(*v3)[1] != (char *)v3) )
     {
       __fastfail(3u);
     }
-    *v2 = v4;
-    v4[1] = v2;
+    *v2 = (DMMVIDPNSOURCE *(__fastcall ***)(__int64, char))v4;
+    v4[1] = (DMMVIDPNSOURCE *(__fastcall *)(__int64, char))v2;
     --*(_QWORD *)(a1 + 32);
     *v3 = 0LL;
     v3[1] = 0LL;
-    NonReferenceCounted::Release((NonReferenceCounted *)(v3 + 9));
+    NonReferenceCounted::Release(v3 + 9);
   }
   if ( *(_QWORD *)(a1 + 32) )
   {

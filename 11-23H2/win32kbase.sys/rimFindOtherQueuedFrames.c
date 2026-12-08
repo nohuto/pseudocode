@@ -33,7 +33,7 @@ __int64 __fastcall rimFindOtherQueuedFrames(
   unsigned int *v9; // r12
   _QWORD *v10; // r8
   unsigned int v11; // esi
-  _QWORD *v12; // r13
+  __int64 v12; // r13
   __int64 v13; // rdx
   unsigned int v14; // ecx
   NSInstrumentation::CLeakTrackingAllocator *v15; // rdi
@@ -57,7 +57,7 @@ __int64 __fastcall rimFindOtherQueuedFrames(
   int v34; // [rsp+40h] [rbp-C8h]
   SIZE_T v35; // [rsp+58h] [rbp-B0h] BYREF
   unsigned __int64 v36[2]; // [rsp+68h] [rbp-A0h] BYREF
-  _QWORD *v37; // [rsp+78h] [rbp-90h]
+  __int64 v37; // [rsp+78h] [rbp-90h]
   __int64 v38; // [rsp+80h] [rbp-88h] BYREF
   __m128i BackTrace[14]; // [rsp+88h] [rbp-80h] BYREF
   ULONG Tag; // [rsp+188h] [rbp+80h] BYREF
@@ -67,12 +67,12 @@ __int64 __fastcall rimFindOtherQueuedFrames(
   v6 = *a3;
   v7 = (_QWORD **)(a1 + 744);
   v8 = 0;
-  v37 = (_QWORD *)(a1 + 744);
+  v37 = a1 + 744;
   *a4 = 0LL;
   v9 = a3;
   v10 = *(_QWORD **)(a1 + 744);
   v11 = v6;
-  v12 = (_QWORD *)(a1 + 744);
+  v12 = a1 + 744;
   *a5 = 0LL;
   *a6 = 0;
   if ( v10 == (_QWORD *)(a1 + 744) )
@@ -94,8 +94,8 @@ __int64 __fastcall rimFindOtherQueuedFrames(
       goto LABEL_8;
     }
   }
-  v12 = v10;
-  v37 = v10;
+  v12 = (__int64)v10;
+  v37 = (__int64)v10;
 LABEL_8:
   if ( v11 == v6 )
   {
@@ -205,7 +205,7 @@ LABEL_33:
   RIMFixUpCompleteFrame(a1, a2, UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64, v9, 1);
   v22 = *v7;
   v23 = (char *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + *v9);
-  if ( v22 != v12 )
+  if ( v22 != (_QWORD *)v12 )
   {
     do
     {
@@ -265,7 +265,7 @@ LABEL_33:
       InputTraceLogging::RIM::DispatchFrame(a2, (__int64)v24);
       ObfDereferenceObject(*(PVOID *)(a2 + 32));
     }
-    while ( v22 != v37 );
+    while ( v22 != (_QWORD *)v37 );
   }
   if ( (char *)(int)v11 != &v23[-UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64] )
   {

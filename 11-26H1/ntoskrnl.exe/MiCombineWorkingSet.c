@@ -34,8 +34,8 @@ __int64 __fastcall MiCombineWorkingSet(__int64 a1)
   char v18; // [rsp+59h] [rbp-A7h]
   __int64 v19; // [rsp+70h] [rbp-90h]
   __int64 v20; // [rsp+80h] [rbp-80h]
-  __int64 (__fastcall *v21)(); // [rsp+F8h] [rbp-8h]
-  __int64 (__fastcall *v22)(); // [rsp+100h] [rbp+0h]
+  __int64 (__fastcall *v21)(__int64, _QWORD *, int); // [rsp+F8h] [rbp-8h]
+  __int64 (__fastcall *v22)(__int64); // [rsp+100h] [rbp+0h]
   __int128 *v23; // [rsp+108h] [rbp+8h]
 
   v15 = 0LL;
@@ -52,7 +52,7 @@ __int64 __fastcall MiCombineWorkingSet(__int64 a1)
   }
   v6 = 0LL;
   v7 = 4;
-  v18 = MiLockWorkingSetShared(v2);
+  v18 = MiLockWorkingSetShared((_KPROCESS *)v2);
   if ( !v4 || MiProcessSuitableForCombining(v4) )
   {
     v9 = *(_QWORD *)(v2 + 160);

@@ -21,7 +21,7 @@ __int64 __fastcall MiracastConnection::RuntimeClassInitialize(MiracastConnection
              0xFFFFFFFFFFFFFFFFuLL);
   if ( (int)result >= 0 )
   {
-    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)this + 80);
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((HSTRING_HEADER *)((char *)this + 80));
     *((_QWORD *)this + 11) = -1LL;
     *((_QWORD *)this + 12) = -1LL;
     return GetDeviceInstanceIDFromInterfaceID(*((const unsigned __int16 **)this + 7), (unsigned __int16 **)this + 10);

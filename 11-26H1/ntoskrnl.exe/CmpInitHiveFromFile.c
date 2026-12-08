@@ -51,7 +51,7 @@ __int64 __fastcall CmpInitHiveFromFile(
   unsigned int v25; // [rsp+84h] [rbp-7Ch] BYREF
   __int64 v26; // [rsp+88h] [rbp-78h] BYREF
   char *v27; // [rsp+90h] [rbp-70h]
-  __int64 v28; // [rsp+98h] [rbp-68h]
+  void *v28; // [rsp+98h] [rbp-68h]
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+A0h] [rbp-60h] BYREF
   HANDLE Handle[2]; // [rsp+B0h] [rbp-50h] BYREF
   HANDLE v31[2]; // [rsp+C0h] [rbp-40h]
@@ -77,7 +77,7 @@ __int64 __fastcall CmpInitHiveFromFile(
   UnloadRundown = 0;
   v27 = a4;
   v24 = a2;
-  v28 = (__int64)a6;
+  v28 = a6;
   v25 = 0;
   v23 = 0LL;
   FileInformation = 0LL;
@@ -106,7 +106,7 @@ __int64 __fastcall CmpInitHiveFromFile(
     LODWORD(v26) = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
     EtwWriteTransfer(qword_140E09FC8, &EventDescriptor, 0LL, 0LL, 4u, &UserData);
     a2 = v24;
-    v10 = (void *)v28;
+    v10 = v28;
     a4 = v27;
   }
   while ( 1 )
@@ -194,13 +194,13 @@ LABEL_7:
       ZwClose(Handle[1]);
     }
     a2 = v24;
-    v10 = (void *)v28;
+    v10 = v28;
     a4 = v27;
     if ( v31[0] )
     {
       ZwClose(v31[0]);
       a2 = v24;
-      v10 = (void *)v28;
+      v10 = v28;
       a4 = v27;
     }
   }

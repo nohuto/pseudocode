@@ -136,7 +136,7 @@ LABEL_3:
   if ( v36 == 1 || (v15 = v34, v34 - 1 <= 1) || v34 == 7 )
   {
     v16 = *((_QWORD *)this + 16);
-    v17 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD))(*(_QWORD *)v16 + 312LL);
+    v17 = *(__int64 (__fastcall **)(__int64, HSTRING, HSTRING))(*(_QWORD *)v16 + 312LL);
     v40 = 0LL;
     Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, &pvData, 1u, 0);
     v18 = v40;
@@ -206,7 +206,7 @@ LABEL_37:
   v35 = 0;
   v37 = 0LL;
   v25 = *((_QWORD *)this + 15);
-  v26 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v25 + 168LL);
+  v26 = *(__int64 (__fastcall **)(__int64, _QWORD, char *, char *, int *, const wchar_t **))(*(_QWORD *)v25 + 168LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v37);
   v27 = v26(v25, v13, v33, &v32, &v35, &v37);
   v4 = v27;

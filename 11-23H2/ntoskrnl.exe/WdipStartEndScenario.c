@@ -9,9 +9,9 @@
  *     WdipSemEnableScenario
  */
 
-__int64 __fastcall WdipStartEndScenario(_QWORD *a1, GUID *a2, __int16 *a3, int a4)
+__int64 __fastcall WdipStartEndScenario(_QWORD *a1, GUID *a2, EVENT_DESCRIPTOR *a3, int a4)
 {
-  __int16 v4; // ax
+  unsigned __int16 Id; // ax
 
   if ( !a1
     || !a2
@@ -30,17 +30,17 @@ __int64 __fastcall WdipStartEndScenario(_QWORD *a1, GUID *a2, __int16 *a3, int a
   {
     return 3221225485LL;
   }
-  v4 = *a3;
+  Id = a3->Id;
   if ( a4 == 10 )
   {
     if ( WdipSemEnabled )
     {
-      return WdipSemEnableScenario(a1, v4, a2);
+      return WdipSemEnableScenario(a1, Id, a2);
     }
   }
   else if ( WdipSemEnabled )
   {
-    return WdipSemDisableScenario(a1, v4, a2);
+    return WdipSemDisableScenario(a1, Id, a2);
   }
   return 3221225473LL;
 }

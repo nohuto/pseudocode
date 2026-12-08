@@ -92,11 +92,11 @@ __int64 __fastcall CAudioSrv::VAD_AudiosrvServiceStart(CAudioSrv *this)
   wchar_t String[32]; // [rsp+98h] [rbp-29h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+120h] [rbp+5Fh]
 
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Au, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Au, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
   }
   v2 = (__int64 *)Microsoft::WRL::Details::Make<CPolicyConfig,>(&v49);
   Microsoft::WRL::ComPtr<CPolicyConfig>::operator=(v3, v2);
@@ -326,11 +326,11 @@ LABEL_59:
   LOBYTE(v46) = 1;
   if ( ServerEndpointIsStarted(L"AudioClientRpc") )
   {
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Bu, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Bu, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
     }
   }
   else
@@ -382,11 +382,11 @@ LABEL_48:
     return (unsigned int)LastError;
   }
   *((_DWORD *)this + 26) = 1;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x2Cu, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x2Cu, (__int64)&WPP_621167bef4003aa6e08b5688b5cb64cc_Traceguids);
   }
   LocalFree(SecurityDescriptor);
   wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v47);

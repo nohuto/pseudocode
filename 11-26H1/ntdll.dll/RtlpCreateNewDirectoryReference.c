@@ -35,7 +35,7 @@ __int64 __fastcall RtlpCreateNewDirectoryReference(const void **a1, unsigned int
   memset(&ObjectAttributes, 0, 44);
   *(_OWORD *)BaseAddress = 0LL;
   IoStatusBlock = 0LL;
-  result = RtlpDosPathNameToRelativeNtPathName(0, (_DWORD)a1, 0, (unsigned int)BaseAddress, 0LL, 0LL, 0LL);
+  result = RtlpDosPathNameToRelativeNtPathName(0, (__m128i *)a1, 0LL, (unsigned __int16 *)BaseAddress, 0LL, 0LL, 0LL);
   if ( (int)result >= 0 )
   {
     ObjectAttributes.ObjectName = (PCUNICODE_STRING)BaseAddress;

@@ -10,25 +10,25 @@
  *     <none>
  */
 
-__int64 __fastcall CMonitorTransform::GetClipBox(__int64 a1, __int64 a2, char a3)
+__int64 __fastcall CMonitorTransform::GetClipBox(__int64 a1, struct D2D_RECT_F *a2, char a3)
 {
   __int64 result; // rax
-  int v4; // eax
-  int v5; // ecx
+  FLOAT v4; // eax
+  FLOAT v5; // ecx
 
   if ( a3 )
   {
-    v4 = *(_DWORD *)(a1 + 56);
-    v5 = *(_DWORD *)(a1 + 60);
-    *(_QWORD *)a2 = 0LL;
-    *(_DWORD *)(a2 + 8) = v4;
-    result = a2;
-    *(_DWORD *)(a2 + 12) = v5;
+    v4 = *(float *)(a1 + 56);
+    v5 = *(float *)(a1 + 60);
+    *(_QWORD *)&a2->left = 0LL;
+    a2->right = v4;
+    result = (__int64)a2;
+    a2->bottom = v5;
   }
   else
   {
-    result = a2;
-    *(_OWORD *)a2 = *(_OWORD *)(a1 + 40);
+    result = (__int64)a2;
+    *a2 = *(struct D2D_RECT_F *)(a1 + 40);
   }
   return result;
 }

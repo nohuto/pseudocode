@@ -14,13 +14,16 @@
  *     xxxDefWindowProc
  */
 
+// local variable allocation has failed, the output may be wrong!
 __int64 __fastcall xxxEventWndProc(__int64 a1, int a2, int a3, __int64 a4)
 {
+  HWND v5; // rbp
   __int64 v8; // rax
   __int64 *v9; // rcx
   __int64 v10; // rax
   __int16 v12; // dx
 
+  v5 = *(HWND *)&a3;
   if ( *(struct tagTHREADINFO **)(a1 + 16) != PtiCurrent() )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTellMeIf", 0x20000, 240);
@@ -33,16 +36,16 @@ __int64 __fastcall xxxEventWndProc(__int64 a1, int a2, int a3, __int64 a4)
   v9 = *(__int64 **)(a1 + 280);
   if ( !v9 )
   {
-    return xxxDefWindowProc(a1, a2, a3, a4);
+    return xxxDefWindowProc((HWND)a1, a2, v5, a4);
   }
   if ( *(_DWORD *)(v8 + 248) < 8u )
   {
-    return xxxDefWindowProc(a1, a2, a3, a4);
+    return xxxDefWindowProc((HWND)a1, a2, v5, a4);
   }
   v10 = HMValidateHandleNoRip(*v9, 9);
   if ( !v10 )
   {
-    return xxxDefWindowProc(a1, a2, a3, a4);
+    return xxxDefWindowProc((HWND)a1, a2, v5, a4);
   }
   if ( a2 == 2 )
   {
@@ -51,7 +54,7 @@ __int64 __fastcall xxxEventWndProc(__int64 a1, int a2, int a3, __int64 a4)
   }
   if ( a2 != 60 )
   {
-    return xxxDefWindowProc(a1, a2, a3, a4);
+    return xxxDefWindowProc((HWND)a1, a2, v5, a4);
   }
   v12 = *(_WORD *)(a4 + 4);
   if ( (*(_DWORD *)(v10 + 40) & *(_DWORD *)a4) != 0 )

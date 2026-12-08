@@ -11,7 +11,7 @@ unsigned __int64 __fastcall LdrpValidateUserCallTarget(unsigned __int64 a1, __in
   __int64 v4; // rdx
   unsigned __int64 result; // rax
 
-  v4 = *(_QWORD *)(qword_1801E0508 + 8 * (a1 >> 9));
+  v4 = *(_QWORD *)(LdrSystemDllInitBlock.CfgBitMap + 8 * (a1 >> 9));
   result = a1 >> 3;
   if ( (a1 & 0xF) != 0 )
   {

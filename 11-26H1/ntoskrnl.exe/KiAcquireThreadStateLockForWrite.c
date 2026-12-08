@@ -26,20 +26,20 @@
  *     KxWaitForLockOwnerShip
  */
 
-__int64 __fastcall KiAcquireThreadStateLockForWrite(__int64 a1, __int64 *a2)
+__int64 __fastcall KiAcquireThreadStateLockForWrite(__int64 a1, struct _EVENT_DATA_DESCRIPTOR *a2)
 {
-  __int64 *v2; // rsi
+  struct _EVENT_DATA_DESCRIPTOR *v2; // rsi
   __int64 v3; // r9
-  __int64 *v4; // rdx
-  _QWORD *v5; // r14
+  ULONG *p_Size; // rdx
+  _KLOCK_QUEUE_HANDLE *v5; // r14
   unsigned int v6; // eax
-  unsigned __int64 v7; // rdi
-  __int64 v8; // r13
+  _KSCHEDULING_GROUP_POLICY v7; // rdi
+  ULONGLONG v8; // r13
   unsigned int v9; // r12d
   __int64 v10; // r15
-  unsigned __int8 *v11; // r14
-  unsigned int v12; // ebp
-  __int64 v13; // rbx
+  _KCORE_CONTROL_BLOCK *v11; // r14
+  unsigned int ProcessorCount; // ebp
+  _KPRCB *v13; // rbx
   unsigned int v14; // esi
   __int64 i; // rcx
   __int64 v16; // rdx
@@ -48,16 +48,16 @@ __int64 __fastcall KiAcquireThreadStateLockForWrite(__int64 a1, __int64 *a2)
   __int64 result; // rax
   __int64 v20; // rbx
   __int64 v21; // rax
-  _QWORD *v22; // rdx
-  __int64 v23; // rcx
+  struct _KLOCK_ENTRY *v22; // rdx
+  __int64 Next; // rcx
   __int64 v24; // rax
-  __int64 v25; // rax
+  __int64 Ptr; // rax
   volatile __int64 *v26; // rcx
   __int64 v27; // r15
   __int64 v28; // rsi
-  unsigned __int8 *v29; // r14
+  _KCORE_CONTROL_BLOCK *v29; // r14
   unsigned int v30; // ebp
-  __int64 v31; // rbx
+  _KPRCB *v31; // rbx
   unsigned int v32; // edi
   __int64 v33; // rcx
   unsigned __int64 v34; // rdx
@@ -70,16 +70,16 @@ __int64 __fastcall KiAcquireThreadStateLockForWrite(__int64 a1, __int64 *a2)
   _BYTE *v41; // rax
   __int64 v42; // rdx
   unsigned __int64 *v43; // r8
-  _QWORD *v44; // [rsp+20h] [rbp-58h]
+  _KLOCK_QUEUE_HANDLE *v44; // [rsp+20h] [rbp-58h]
   unsigned __int64 v47; // [rsp+90h] [rbp+18h] BYREF
-  __int64 *v48; // [rsp+98h] [rbp+20h]
+  ULONG *v48; // [rsp+98h] [rbp+20h]
 
   v2 = a2;
   v3 = a1;
-  v4 = a2 + 1;
-  v5 = v2 + 3;
-  v48 = v4;
-  v44 = v2 + 3;
+  p_Size = &a2->Size;
+  v5 = (_KLOCK_QUEUE_HANDLE *)&v2[1].Size;
+  v48 = p_Size;
+  v44 = (_KLOCK_QUEUE_HANDLE *)&v2[1].Size;
   do
   {
     while ( 1 )
@@ -100,13 +100,13 @@ __int64 __fastcall KiAcquireThreadStateLockForWrite(__int64 a1, __int64 *a2)
           if ( (int)v20 >= 0 )
           {
             v8 = KiProcessorBlock[v20];
-            KiAcquirePrcbLocksForIsolationUnit(v8, 0, v4);
+            KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)v8, 0, p_Size);
             v3 = a1;
             if ( *(_BYTE *)(a1 + 388) == 1 && *(_DWORD *)(a1 + 536) == (_DWORD)v20 )
             {
               goto LABEL_32;
             }
-            v40 = v2[1];
+            v40 = *(_QWORD *)&v2->Size;
             v47 = v40 & 0xFFFFFFFFFFFFFFFEuLL;
             if ( (v40 & 1) != 0 )
             {
@@ -118,8 +118,8 @@ __int64 __fastcall KiAcquireThreadStateLockForWrite(__int64 a1, __int64 *a2)
                 goto LABEL_84;
               }
 LABEL_66:
-              v4 = v2 + 1;
-              v2[1] = 0LL;
+              p_Size = &v2->Size;
+              *(_QWORD *)&v2->Size = 0LL;
             }
             else
             {
@@ -132,20 +132,20 @@ LABEL_84:
                 _InterlockedAnd64((volatile signed __int64 *)(v43[v42] + 48), 0LL);
               }
               while ( (_DWORD)v42 );
-              v4 = v2 + 1;
-              v2[1] = 0LL;
+              p_Size = &v2->Size;
+              *(_QWORD *)&v2->Size = 0LL;
             }
           }
           else
           {
             v21 = (unsigned int)v20;
             LODWORD(v21) = v20 & 0x7FFFFFFF;
-            v7 = *(_QWORD *)(KiProcessorBlock[v21] + 36616);
+            v7 = *(_KSCHEDULING_GROUP_POLICY *)(KiProcessorBlock[v21] + 36616);
             if ( (KiVelocityFlags & 0x200000) != 0 )
             {
-              v2[4] = v7;
-              *v5 = 0LL;
-              v22 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v7, (__int64)v5);
+              v2[2].Ptr = (ULONGLONG)v7;
+              v5->LockQueue.Next = 0LL;
+              v22 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(*(volatile __int64 **)&v7, (__int64)v5);
               if ( !v22 )
               {
                 goto LABEL_36;
@@ -155,13 +155,13 @@ LABEL_84:
             else
             {
               LODWORD(v47) = 0;
-              while ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
+              while ( _interlockedbittestandset64(*(volatile signed __int32 **)&v7, 0LL) )
               {
                 do
                 {
-                  KeYieldProcessorEx((unsigned int *)&v47);
+                  KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&v47);
                 }
-                while ( *(_QWORD *)v7 );
+                while ( **(_QWORD **)&v7 );
               }
             }
             v3 = a1;
@@ -173,40 +173,40 @@ LABEL_36:
             if ( (KiVelocityFlags & 0x200000) != 0 )
             {
               _m_prefetchw(v5);
-              v23 = *v5;
-              if ( *v5 )
+              Next = (__int64)v5->LockQueue.Next;
+              if ( v5->LockQueue.Next )
               {
 LABEL_41:
-                *v5 = 0LL;
-                v25 = v2[4];
-                v26 = (volatile __int64 *)(v23 + 8);
-                v4 = v2 + 1;
-                if ( (((unsigned __int8)v25 ^ (unsigned __int8)_InterlockedExchange64(v26, v25)) & 4) != 0 )
+                v5->LockQueue.Next = 0LL;
+                Ptr = v2[2].Ptr;
+                v26 = (volatile __int64 *)(Next + 8);
+                p_Size = &v2->Size;
+                if ( (((unsigned __int8)Ptr ^ (unsigned __int8)_InterlockedExchange64(v26, Ptr)) & 4) != 0 )
                 {
                   KeWakeAddressAll((unsigned __int64)v26);
                   v3 = a1;
-                  v4 = v2 + 1;
+                  p_Size = &v2->Size;
                 }
               }
               else
               {
-                v4 = v2 + 1;
-                if ( v5 != (_QWORD *)_InterlockedCompareExchange64(
-                                       (volatile signed __int64 *)v2[4],
-                                       0LL,
-                                       (signed __int64)v5) )
+                p_Size = &v2->Size;
+                if ( v5 != (_KLOCK_QUEUE_HANDLE *)_InterlockedCompareExchange64(
+                                                    (volatile signed __int64 *)v2[2].Ptr,
+                                                    0LL,
+                                                    (signed __int64)v5) )
                 {
                   v24 = KxWaitForLockChainValid(v5);
                   v3 = a1;
-                  v23 = v24;
+                  Next = v24;
                   goto LABEL_41;
                 }
               }
             }
             else
             {
-              _InterlockedAnd64((volatile signed __int64 *)v7, 0LL);
-              v4 = v2 + 1;
+              _InterlockedAnd64(*(volatile signed __int64 **)&v7, 0LL);
+              p_Size = &v2->Size;
             }
           }
           break;
@@ -217,19 +217,19 @@ LABEL_41:
           if ( (int)v10 >= 0 )
           {
             v8 = KiProcessorBlock[v10];
-            *v4 = v8 & 0xFFFFFFFFFFFFFFFEuLL | 1;
-            v11 = *(unsigned __int8 **)(v8 + 36632);
-            v12 = *v11;
-            if ( !(_BYTE)v12 )
+            *(_QWORD *)p_Size = v8 & 0xFFFFFFFFFFFFFFFEuLL | 1;
+            v11 = *(_KCORE_CONTROL_BLOCK **)(v8 + 36632);
+            ProcessorCount = v11->ProcessorCount;
+            if ( !(_BYTE)ProcessorCount )
             {
               goto LABEL_12;
             }
             do
             {
-              v13 = *(_QWORD *)&v11[8 * v7 + 8];
+              v13 = v11->Prcbs[*(_QWORD *)&v7];
               v14 = 0;
 LABEL_9:
-              if ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 48), 0LL) )
+              if ( _interlockedbittestandset64((volatile signed __int32 *)&v13->PrcbLock, 0LL) )
               {
                 while ( 1 )
                 {
@@ -256,31 +256,31 @@ LABEL_29:
                   }
                   _mm_pause();
 LABEL_18:
-                  if ( !*(_QWORD *)(v13 + 48) )
+                  if ( !v13->PrcbLock )
                   {
                     goto LABEL_9;
                   }
                 }
               }
-              v7 = (unsigned int)(v7 + 1);
+              v7 = (_KSCHEDULING_GROUP_POLICY)(v7.Value + 1);
             }
-            while ( (unsigned int)v7 < v12 );
+            while ( v7.Value < ProcessorCount );
             v3 = a1;
             v2 = a2;
-            v4 = v48;
+            p_Size = v48;
 LABEL_12:
             if ( v3 == *(_QWORD *)(v8 + 16) )
             {
-              v7 = v47;
+              v7 = (_KSCHEDULING_GROUP_POLICY)v47;
               goto LABEL_32;
             }
             if ( *(_BYTE *)(v3 + 388) == 3 && *(_DWORD *)(v3 + 536) == (_DWORD)v10 )
             {
               __fastfail(0x1Eu);
             }
-            KiReleasePrcbLocksForIsolationUnit(v4);
-            v4 = v2 + 1;
-            v5 = v2 + 3;
+            KiReleasePrcbLocksForIsolationUnit((__int64 *)p_Size);
+            p_Size = &v2->Size;
+            v5 = (_KLOCK_QUEUE_HANDLE *)&v2[1].Size;
           }
           break;
         default:
@@ -299,17 +299,17 @@ LABEL_50:
   while ( (int)v27 < 0 );
   v8 = KiProcessorBlock[v27];
   v28 = 0LL;
-  *v4 = v8 & 0xFFFFFFFFFFFFFFFEuLL | 1;
-  v29 = *(unsigned __int8 **)(v8 + 36632);
-  v30 = *v29;
+  *(_QWORD *)p_Size = v8 & 0xFFFFFFFFFFFFFFFEuLL | 1;
+  v29 = *(_KCORE_CONTROL_BLOCK **)(v8 + 36632);
+  v30 = v29->ProcessorCount;
   if ( (_BYTE)v30 )
   {
     do
     {
-      v31 = *(_QWORD *)&v29[8 * v28 + 8];
+      v31 = v29->Prcbs[v28];
       v32 = 0;
 LABEL_53:
-      if ( _interlockedbittestandset64((volatile signed __int32 *)(v31 + 48), 0LL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)&v31->PrcbLock, 0LL) )
       {
         while ( 1 )
         {
@@ -336,7 +336,7 @@ LABEL_76:
           }
           _mm_pause();
 LABEL_56:
-          if ( !*(_QWORD *)(v31 + 48) )
+          if ( !v31->PrcbLock )
           {
             goto LABEL_53;
           }
@@ -345,9 +345,9 @@ LABEL_56:
       v28 = (unsigned int)(v28 + 1);
     }
     while ( (unsigned int)v28 < v30 );
-    v7 = v47;
+    v7 = (_KSCHEDULING_GROUP_POLICY)v47;
     v3 = a1;
-    v4 = v48;
+    p_Size = v48;
   }
   if ( v3 != *(_QWORD *)(v8 + 8) )
   {
@@ -355,8 +355,8 @@ LABEL_56:
     {
       __fastfail(0x4Au);
     }
-    v33 = *v4;
-    v34 = *v4 & 0xFFFFFFFFFFFFFFFEuLL;
+    v33 = *(_QWORD *)p_Size;
+    v34 = *(_QWORD *)p_Size & 0xFFFFFFFFFFFFFFFEuLL;
     v47 = v34;
     if ( (v33 & 1) != 0 )
     {
@@ -384,7 +384,7 @@ LABEL_64:
   v2 = a2;
 LABEL_32:
   result = v9;
-  *v2 = v8;
-  v2[2] = v7;
+  v2->Ptr = v8;
+  v2[1].Ptr = (ULONGLONG)v7;
   return result;
 }

@@ -34,8 +34,8 @@ __int64 __fastcall CConnectedSearchShellService::_EnsureImageDownloaderInitializ
       if ( v2 >= 0 )
       {
         Microsoft::WRL::ComPtr<INamedPropertyStore>::operator=(
-          (__int64 *)*v3 + 7,
-          (unsigned __int64)&this[13] & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64));
+          (RTL_SRWLOCK *)*v3 + 7,
+          (struct INamedPropertyStore *)((unsigned __int64)&this[13] & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64)));
         v2 = CImageDownloader::SetImageDownloadedCallback(
                *v3,
                (struct IImageDownloadedEventHandler *)((unsigned __int64)&this[24] & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64)));

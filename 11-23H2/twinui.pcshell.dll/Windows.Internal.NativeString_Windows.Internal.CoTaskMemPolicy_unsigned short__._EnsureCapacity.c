@@ -22,7 +22,7 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
   __int64 v8; // r8
   unsigned __int64 v9; // rax
   unsigned __int64 v10; // rcx
-  LPVOID v11; // rax
+  void *v11; // rax
 
   v2 = a2 + 1;
   if ( a2 + 1 < a2 )
@@ -33,7 +33,7 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
   v5 = 0;
   if ( v4 == -1LL )
   {
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(a1);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((PROPVARIANT *)a1);
     if ( *a1 )
     {
       v4 = (unsigned __int64)a1[1] + 1;

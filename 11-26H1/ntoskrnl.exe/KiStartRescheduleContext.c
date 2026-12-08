@@ -28,7 +28,7 @@
  *     KiUpdateVPBackingThreadPriority
  */
 
-char __fastcall KiStartRescheduleContext(__int64 a1, _QWORD *a2, __int64 a3)
+char __fastcall KiStartRescheduleContext(struct _KI_RESCHEDULE_CONTEXT *a1, _QWORD *a2, __int64 a3)
 {
   unsigned __int64 v4; // rbp
   bool v5; // zf
@@ -36,22 +36,22 @@ char __fastcall KiStartRescheduleContext(__int64 a1, _QWORD *a2, __int64 a3)
   unsigned __int8 *v7; // rax
   unsigned int v8; // r14d
   unsigned __int8 *v9; // rcx
-  int v10; // esi
-  __int64 v11; // rax
+  _KISOLATION_WIDTH v10; // esi
+  _KPRCB *Prcb; // rax
   _QWORD *v12; // rdi
   __int64 v13; // r9
   __int64 v14; // r15
-  struct _KPRCB *v15; // r12
+  _KPRCB *v15; // r12
   _KSHARED_READY_QUEUE *SharedReadyQueue; // rax
   unsigned __int8 IdleState; // cl
   __int64 NextThread; // r13
-  char v19; // cl
-  char v20; // cl
-  char v21; // dl
+  unsigned __int8 AllCompareThreadStateFlags; // cl
+  unsigned __int8 v20; // cl
+  unsigned __int8 v21; // dl
   unsigned __int8 v22; // al
   _KSCHEDULER_SUBNODE *SchedulerSubNode; // rdx
   unsigned __int64 NonParkedSet; // rcx
-  __int64 v25; // r8
+  _KI_RESCHEDULE_CONTEXT_ENTRY *v25; // r8
   __int64 i; // r9
   __int64 j; // rcx
   __int64 v28; // r8
@@ -75,20 +75,20 @@ char __fastcall KiStartRescheduleContext(__int64 a1, _QWORD *a2, __int64 a3)
     v32 = &v31;
 LABEL_10:
     v12 = v32;
-    v10 = 0;
+    v10 = KiIsolationWidthLogicalProcessor;
     v13 = 0LL;
     v34 = 0;
     while ( 1 )
     {
-      v14 = 5 * v13;
-      *(_OWORD *)(a1 + 8 * v14 + 16) = 0LL;
-      *(_OWORD *)(a1 + 8 * v14 + 32) = 0LL;
-      *(_QWORD *)(a1 + 8 * v14 + 48) = 0LL;
-      *(_QWORD *)(a1 + 8 * v14 + 40) = -1LL;
-      *(_BYTE *)(a1 + 8 * v14 + 52) = 63;
-      v15 = (struct _KPRCB *)v12[v13];
-      *(_QWORD *)(a1 + 8 * v14 + 16) = v15;
-      *(_QWORD *)(a1 + 8 * v14 + 24) = 0LL;
+      v14 = v13;
+      *(_OWORD *)&a1->ProcessorEntries[v14].Prcb = 0LL;
+      *(_OWORD *)&a1->ProcessorEntries[v14].CompareThread = 0LL;
+      *(_QWORD *)&a1->ProcessorEntries[v14].0 = 0LL;
+      a1->ProcessorEntries[v14].NewThread = (_KTHREAD *)-1LL;
+      a1->ProcessorEntries[v14].KickPriority = 63;
+      v15 = (_KPRCB *)v12[v13];
+      a1->ProcessorEntries[v14].Prcb = v15;
+      a1->ProcessorEntries[v14].SharedReadyQueue = 0LL;
       SharedReadyQueue = v15->SharedReadyQueue;
       if ( SharedReadyQueue )
       {
@@ -99,32 +99,32 @@ LABEL_10:
             : (NonParkedSet = SchedulerSubNode->NonParkedSet),
               (SharedReadyQueue->Affinity & NonParkedSet) == 0) )
         {
-          *(_QWORD *)(a1 + 40 * v13 + 24) = v15->SharedReadyQueue;
+          a1->ProcessorEntries[v13].SharedReadyQueue = v15->SharedReadyQueue;
         }
       }
       NextThread = (__int64)v15->NextThread;
-      *(_QWORD *)(a1 + 40 * v13 + 32) = NextThread;
+      a1->ProcessorEntries[v13].CompareThread = (_KTHREAD *)NextThread;
       if ( !NextThread )
       {
         NextThread = (__int64)v15->CurrentThread;
-        *(_QWORD *)(a1 + 40 * v13 + 32) = NextThread;
+        a1->ProcessorEntries[v13].CompareThread = (_KTHREAD *)NextThread;
       }
       if ( v15->NextThread == (_KTHREAD *)NextThread )
       {
-        *(_BYTE *)(a1 + 40 * v13 + 48) |= 4u;
+        a1->ProcessorEntries[v13].AllCompareThreadStateFlags |= 4u;
       }
       else
       {
-        v19 = *(_BYTE *)(a1 + 40 * v13 + 48);
+        AllCompareThreadStateFlags = a1->ProcessorEntries[v13].AllCompareThreadStateFlags;
         if ( v15 == KeGetCurrentPrcb() )
         {
-          v20 = v19 | 4;
+          v20 = AllCompareThreadStateFlags | 4;
         }
         else
         {
-          v20 = v19 & 0xFB;
+          v20 = AllCompareThreadStateFlags & 0xFB;
         }
-        *(_BYTE *)(a1 + 40 * v13 + 48) = v20;
+        a1->ProcessorEntries[v13].AllCompareThreadStateFlags = v20;
       }
       if ( (*(_DWORD *)(NextThread + 120) & 0x400000) == 0 )
       {
@@ -141,10 +141,10 @@ LABEL_10:
         break;
       }
 LABEL_21:
-      v21 = ((v15->IdleState & 1) == 0) | *(_BYTE *)(a1 + 8 * v14 + 48) & 0xFE;
-      *(_BYTE *)(a1 + 8 * v14 + 48) = v21;
+      v21 = ((v15->IdleState & 1) == 0) | a1->ProcessorEntries[v14].AllCompareThreadStateFlags & 0xFE;
+      a1->ProcessorEntries[v14].AllCompareThreadStateFlags = v21;
       v22 = v21 ^ ((v15->PriorityState->AllFields >> 6) ^ v21) & 2;
-      *(_BYTE *)(a1 + 8 * v14 + 48) = v22;
+      a1->ProcessorEntries[v14].AllCompareThreadStateFlags = v22;
       if ( ((v22 >> 1) & 1) > v10 )
       {
         v10 = (v22 >> 1) & 1;
@@ -162,7 +162,7 @@ LABEL_21:
 LABEL_45:
     if ( (*(_DWORD *)(NextThread + 120) & 0x400000) != 0 )
     {
-      if ( KiIsThreadStateControlledByProcessor(NextThread, (__int64)v15) )
+      if ( KiIsThreadStateControlledByProcessor(NextThread, v15) )
       {
         KiUpdateVPBackingThreadPriority((struct _KTHREAD *)NextThread, (__int64)v15, v28, 1);
         LODWORD(v13) = v34;
@@ -187,47 +187,47 @@ LABEL_45:
     v9 = 0LL;
     v8 = 0;
   }
-  v10 = 0;
+  v10 = KiIsolationWidthLogicalProcessor;
   v32 = v9;
   if ( v8 )
   {
     goto LABEL_10;
   }
 LABEL_5:
-  *(_DWORD *)(a1 + 8) = v6;
-  *(_DWORD *)(a1 + 4) = v10;
-  *(_BYTE *)a1 = v8;
+  a1->IsolationWidth = v6;
+  a1->MaximumThreadIsolationWidth = v10;
+  a1->ProcessorCount = v8;
   if ( (_DWORD)v6 )
   {
-    LOBYTE(v11) = *(_BYTE *)(*(_QWORD *)(v4 + 36632) + 1LL);
+    LOBYTE(Prcb) = *(_BYTE *)(*(_QWORD *)(v4 + 36632) + 1LL);
   }
   else
   {
-    LOBYTE(v11) = 0;
+    LOBYTE(Prcb) = 0;
   }
-  *(_BYTE *)(a1 + 1) = v11;
+  a1->ScanStart = (unsigned __int8)Prcb;
   if ( v10 )
   {
     v25 = 0LL;
     for ( i = 0LL; (unsigned int)i < v8; i = (unsigned int)(i + 1) )
     {
-      v11 = *(_QWORD *)(a1 + 40 * i + 16);
-      if ( *(_QWORD *)(a1 + 40 * i + 32) != *(_QWORD *)(v11 + 36672) )
+      Prcb = a1->ProcessorEntries[i].Prcb;
+      if ( a1->ProcessorEntries[i].CompareThread != Prcb->SmtIsolationThread )
       {
-        v25 = a1 + 16 + 40 * i;
+        v25 = &a1->ProcessorEntries[i];
         break;
       }
     }
     for ( j = 0LL; (unsigned int)j < v8; j = (unsigned int)(j + 1) )
     {
-      v11 = a1 + 16 + 40 * j;
-      if ( v11 != v25 )
+      Prcb = (_KPRCB *)&a1->ProcessorEntries[j];
+      if ( Prcb != (_KPRCB *)v25 )
       {
-        *(_QWORD *)(a1 + 40 * j + 32) = *(_QWORD *)(v25 + 16);
-        LOBYTE(v11) = *(_BYTE *)(v25 + 32) | 0x20;
-        *(_BYTE *)(a1 + 40 * j + 48) = v11;
+        a1->ProcessorEntries[j].CompareThread = v25->CompareThread;
+        LOBYTE(Prcb) = v25->AllCompareThreadStateFlags | 0x20;
+        a1->ProcessorEntries[j].AllCompareThreadStateFlags = (unsigned __int8)Prcb;
       }
     }
   }
-  return v11;
+  return (char)Prcb;
 }

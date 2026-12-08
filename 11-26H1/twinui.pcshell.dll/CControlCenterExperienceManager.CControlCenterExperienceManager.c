@@ -13,6 +13,9 @@
 CControlCenterExperienceManager *__fastcall CControlCenterExperienceManager::CControlCenterExperienceManager(
         CControlCenterExperienceManager *this)
 {
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+
   Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,ILightDismissNotification,Windows::Internal::Shell::Experience::IBaseExperienceManager,Windows::Internal::Shell::Experience::IControlCenterExperienceManager,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,Windows::Foundation::IClosable,IInputSwitchHost,IInputHostLayoutChanges>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,ILightDismissNotification,Windows::Internal::Shell::Experience::IBaseExperienceManager,Windows::Internal::Shell::Experience::IControlCenterExperienceManager,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,Windows::Foundation::IClosable,IInputSwitchHost,IInputHostLayoutChanges>(this);
   *(_QWORD *)this = &CControlCenterExperienceManager::`vftable'{for `Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,ILightDismissNotification,Windows::Internal::Shell::Experience::IBaseExperienceManager,Windows::Internal::Shell::Experience::IControlCenterExperienceManager,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,Windows::Foundation::IClosable,IInputSwitchHost,IInputHostLayoutChanges>'};
   *((_QWORD *)this + 1) = &CControlCenterExperienceManager::`vftable'{for `ILightDismissNotification'};
@@ -46,7 +49,7 @@ CControlCenterExperienceManager *__fastcall CControlCenterExperienceManager::CCo
   *((_BYTE *)this + 454) = 0;
   *((_QWORD *)this + 57) = 0LL;
   *((_DWORD *)this + 116) = 0;
-  *((_DWORD *)this + 117) = SHTaskPoolGetUniqueContext();
+  *((_DWORD *)this + 117) = SHTaskPoolGetUniqueContext(v3, v2);
   *((_QWORD *)this + 59) = 0LL;
   *((_QWORD *)this + 60) = 0LL;
   *((_QWORD *)this + 61) = 0LL;

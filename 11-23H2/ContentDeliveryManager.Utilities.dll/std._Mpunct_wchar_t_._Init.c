@@ -65,11 +65,11 @@ errno_t __fastcall std::_Mpunct<wchar_t>::_Init(__int64 a1, __int64 a2, char a3)
       while ( v9 );
     }
     *(_QWORD *)(a1 + 16) = v10;
-    std::_Mpunct<wchar_t>::_Getvals<wchar_t>(a1, 0LL, (__int64)v6);
+    std::_Mpunct<wchar_t>::_Getvals<wchar_t>(a1, 0LL, v6);
   }
   catch ( ... )
   {
-    std::_Mpunct<wchar_t>::_Tidy(a1);
+    std::_Mpunct<wchar_t>::_Tidy((__int64 *)a1);
     throw;
   }
   v12 = *(_BYTE *)(a1 + 68);

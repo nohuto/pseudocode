@@ -29,27 +29,27 @@ __int64 __fastcall PeoplePaneViewManager::CloseView(
   HWND Ancestor; // rax
   const char *v12; // r9
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
-  PeoplePaneViewManager *v15; // [rsp+50h] [rbp+20h] BYREF
+  struct IUnknown v15; // [rsp+50h] [rbp+20h] BYREF
   __int64 v16; // [rsp+60h] [rbp+30h] BYREF
   HWND hwnd; // [rsp+68h] [rbp+38h] BYREF
 
-  v15 = this;
+  v15.lpVtbl = (IUnknownVtbl *)this;
   v16 = 0LL;
   Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v16);
   ApplicationFromView = ApplicationViewHelpers::GetApplicationFromView(a2, (struct IApplicationView *)&v16, v3);
   LastError = ApplicationFromView;
   if ( ApplicationFromView >= 0 )
   {
-    v15 = 0LL;
+    v15.lpVtbl = 0LL;
     v6 = v16;
     v7 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v16 + 24LL);
-    v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&v15);
+    v8 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v15);
     v9 = v7(v6, 4LL, &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891, v8);
     LastError = v9;
     if ( v9 >= 0 )
     {
       hwnd = 0LL;
-      v9 = (*(__int64 (__fastcall **)(PeoplePaneViewManager *, HWND *))(*(_QWORD *)v15 + 32LL))(v15, &hwnd);
+      v9 = (*((__int64 (__fastcall **)(IUnknownVtbl *, HWND *))v15.lpVtbl->QueryInterface + 4))(v15.lpVtbl, &hwnd);
       LastError = v9;
       if ( v9 >= 0 )
       {

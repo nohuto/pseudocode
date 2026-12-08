@@ -26,15 +26,15 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall MiLockSectionControlArea(__int64 *a1, char a2, KIRQL *a3)
+__int64 __fastcall MiLockSectionControlArea(PSECTION_OBJECT_POINTERS a1, char a2, KIRQL *a3)
 {
   int v3; // esi
   int v5; // ebp
   unsigned __int8 CurrentIrql; // bl
   unsigned int v8; // edi
   LONG i; // edx
-  __int64 *v10; // rax
-  __int64 v11; // rbx
+  PSECTION_OBJECT_POINTERS p_ImageSectionObject; // rax
+  __int64 DataSectionObject; // rbx
   signed __int32 v12; // eax
   signed __int32 j; // ecx
   signed __int32 v14; // ett
@@ -92,13 +92,13 @@ __int64 __fastcall MiLockSectionControlArea(__int64 *a1, char a2, KIRQL *a3)
       }
       *a3 = CurrentIrql;
     }
-    v10 = a1 + 2;
+    p_ImageSectionObject = (PSECTION_OBJECT_POINTERS)&a1->ImageSectionObject;
     if ( v5 )
     {
-      v10 = a1;
+      p_ImageSectionObject = a1;
     }
-    v11 = *v10;
-    if ( !*v10 )
+    DataSectionObject = (__int64)p_ImageSectionObject->DataSectionObject;
+    if ( !p_ImageSectionObject->DataSectionObject )
     {
       break;
     }
@@ -110,7 +110,7 @@ __int64 __fastcall MiLockSectionControlArea(__int64 *a1, char a2, KIRQL *a3)
         while ( 1 )
         {
           v14 = v12;
-          v12 = _InterlockedCompareExchange((volatile signed __int32 *)(v11 + 72), j, v12);
+          v12 = _InterlockedCompareExchange((volatile signed __int32 *)(DataSectionObject + 72), j, v12);
           if ( v14 == v12 )
           {
             v15 = 1;
@@ -131,7 +131,7 @@ __int64 __fastcall MiLockSectionControlArea(__int64 *a1, char a2, KIRQL *a3)
     }
     else
     {
-      v15 = ExpTryAcquireSpinLockExclusiveAtDpcLevelInstrumented((volatile signed __int32 *)(v11 + 72));
+      v15 = ExpTryAcquireSpinLockExclusiveAtDpcLevelInstrumented((volatile signed __int32 *)(DataSectionObject + 72));
     }
 LABEL_27:
     if ( v15 )
@@ -139,12 +139,12 @@ LABEL_27:
       if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) == 0 || PopHibernateInProgress )
       {
         dword_140E2CB80 = 0;
-        return v11;
+        return DataSectionObject;
       }
       else
       {
         ExpReleaseSpinLockExclusiveFromDpcLevelInstrumented(&dword_140E2CB80, retaddr);
-        return v11;
+        return DataSectionObject;
       }
     }
     if ( *a3 == 17 )

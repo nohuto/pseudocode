@@ -13,7 +13,7 @@
 
 void __fastcall XamlGamingTaskViewHost::v_DismissView(XamlGamingTaskViewHost *this)
 {
-  __int64 v2; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v2; // [rsp+30h] [rbp+8h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_56387219>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_56387219>::GetImpl'::`2'::impl);
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_60761441>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_60761441>::GetImpl'::`2'::impl) )
@@ -22,8 +22,8 @@ void __fastcall XamlGamingTaskViewHost::v_DismissView(XamlGamingTaskViewHost *th
   }
   __abi_winrt_ptr_assign((_QWORD *)this + 66, 0LL);
   __abi_winrt_ptr_assign((_QWORD *)this + 79, 0LL);
-  v2 = 0LL;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 77, &v2);
+  v2.lpVtbl = 0LL;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 77, &v2);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v2);
   *((_BYTE *)this + 920) = 0;
 }

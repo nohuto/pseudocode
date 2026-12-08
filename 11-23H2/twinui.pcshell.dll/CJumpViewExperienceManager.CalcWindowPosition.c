@@ -7,68 +7,68 @@
  */
 
 __int64 __fastcall CJumpViewExperienceManager::CalcWindowPosition(
-        int *a1,
+        HSTRING_HEADER *a1,
         unsigned __int64 a2,
         int a3,
         int a4,
         __int64 a5,
         __int64 a6,
-        _DWORD *a7)
+        struct tagRECT *a7)
 {
   int v7; // r11d
   int v8; // r10d
   unsigned __int64 v9; // rdx
   int v10; // eax
-  int v12; // edx
-  int v13; // ecx
-  int v14; // r10d
-  int v15; // eax
-  int v16; // eax
+  LONG v12; // edx
+  LONG v13; // ecx
+  LONG v14; // r10d
+  LONG Reserved1; // eax
+  LONG v16; // eax
 
-  v7 = a1[3];
+  v7 = *(_DWORD *)&a1->Reserved.Reserved2[12];
   v8 = a2;
   v9 = HIDWORD(a2);
   v10 = v9;
   if ( (int)v9 >= v7 )
   {
-    v10 = a1[3];
+    v10 = *(_DWORD *)&a1->Reserved.Reserved2[12];
   }
-  if ( v10 <= a1[1] )
+  if ( v10 <= *(_DWORD *)&a1->Reserved.Reserved2[4] )
   {
-    LODWORD(v9) = a1[1];
+    LODWORD(v9) = *(_DWORD *)&a1->Reserved.Reserved2[4];
   }
   else if ( (int)v9 >= v7 )
   {
-    LODWORD(v9) = a1[3];
+    LODWORD(v9) = *(_DWORD *)&a1->Reserved.Reserved2[12];
   }
-  a7[3] = v9;
+  a7->bottom = v9;
   v12 = v9 - a4;
-  if ( v12 <= a1[1] )
+  if ( v12 <= *(_DWORD *)&a1->Reserved.Reserved2[4] )
   {
-    v12 = a1[1];
+    v12 = *(_DWORD *)&a1->Reserved.Reserved2[4];
   }
-  v13 = a1[2];
-  a7[1] = v12;
+  v13 = *(_DWORD *)&a1->Reserved.Reserved2[8];
+  a7->top = v12;
   v14 = v8 - a3 / 2;
-  v15 = v14;
-  if ( v14 <= *a1 )
+  Reserved1 = v14;
+  if ( v14 <= SLODWORD(a1->Reserved.Reserved1) )
   {
-    v15 = *a1;
+    Reserved1 = (LONG)a1->Reserved.Reserved1;
   }
-  if ( v15 >= v13 )
+  if ( Reserved1 >= v13 )
   {
     v14 = v13;
   }
-  else if ( v14 <= *a1 )
+  else if ( v14 <= SLODWORD(a1->Reserved.Reserved1) )
   {
-    v14 = *a1;
+    v14 = (LONG)a1->Reserved.Reserved1;
   }
   v16 = v14 + a3;
-  *a7 = v14;
+  a7->left = v14;
   if ( v14 + a3 >= v13 )
   {
     v16 = v13;
   }
-  a7[2] = v16;
+  a7->right = v16;
   return 0LL;
 }

@@ -22,8 +22,8 @@ __int64 __fastcall CCursorVisual::GetContentBounds(CCursorVisual *this, float *a
     if ( CCursorVisual::IsVisible(this) )
     {
       TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
-        a2,
-        (float *)(*((_QWORD *)this + 90) + 120LL));
+        (_EVENT_DATA_DESCRIPTOR *)a2,
+        (_EVENT_DATA_DESCRIPTOR *)(*((_QWORD *)this + 90) + 120LL));
     }
     return 0LL;
   }

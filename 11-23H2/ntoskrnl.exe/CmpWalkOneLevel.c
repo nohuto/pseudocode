@@ -108,7 +108,7 @@ __int64 __fastcall CmpWalkOneLevel(
   _WORD *v63; // rax
   _WORD *v64; // r11
   unsigned __int64 v65; // rax
-  __m128i v66; // xmm0
+  UNICODE_STRING v66; // xmm0
   int v67; // esi
   __int16 v68; // ax
   unsigned __int16 *v69; // r9
@@ -561,11 +561,11 @@ LABEL_149:
     }
     if ( *v64 == 26732 )
     {
-      v66 = *(__m128i *)String1;
+      v66 = *String1;
       v67 = 0;
       v119 = 0;
-      v68 = _mm_cvtsi128_si32(v66);
-      v131 = v66;
+      v68 = _mm_cvtsi128_si32((__m128i)v66);
+      v131 = (__m128i)v66;
       if ( v68 )
       {
         v69 = (unsigned __int16 *)v131.m128i_i64[1];

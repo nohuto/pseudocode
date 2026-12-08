@@ -47,7 +47,7 @@ int __fastcall PciType0_GetRequirements(__int64 a1, __int64 a2)
   PciWriteDeviceConfig(a1, (unsigned __int8 *)&v21[3], 0x30u, 4u);
   PciReadDeviceConfig(a1, (unsigned __int8 *)&v21[3], 0x30u, 4u);
   PciWriteDeviceConfig(a1, (unsigned __int8 *)&v21[8], 0x30u, 4u);
-  if ( *(_BYTE *)(a1 + 41) != 1 || *(_BYTE *)(a1 + 42) != 1 || (v5 = 4, (*(_BYTE *)(a1 + 43) & 5) == 5) )
+  if ( *(_WORD *)(a1 + 41) != 257 || (v5 = 4, (*(_BYTE *)(a1 + 43) & 5) == 5) )
   {
     v5 = 0;
   }

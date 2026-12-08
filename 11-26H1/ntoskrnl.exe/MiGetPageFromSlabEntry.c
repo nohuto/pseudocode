@@ -26,7 +26,7 @@ __int64 __fastcall MiGetPageFromSlabEntry(__int64 a1, __int64 a2)
   }
   for ( i = *(_DWORD *)(a1 + 80) < LODWORD(MiPageSizes[((unsigned __int64)*(unsigned __int16 *)(a2 + 136) >> 3) & 3])
           ? *(_DWORD *)(a1 + 80)
-          : 0; !(unsigned int)RtlInterlockedSetClearRun(a1 + 64, i, 1u); i = ClearBits )
+          : 0; !(unsigned int)RtlInterlockedSetClearRun((RTL_BITMAP *)(a1 + 64), i, 1u); i = ClearBits )
   {
 LABEL_5:
     ClearBits = RtlFindClearBits((PRTL_BITMAP)(a1 + 64), 1u, v4 + 1);

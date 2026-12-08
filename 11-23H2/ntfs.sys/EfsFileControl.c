@@ -48,7 +48,7 @@ __int64 __fastcall EfsFileControl(
         _BYTE *a25,
         int ***a26)
 {
-  __int64 v27; // rsi
+  PDEVICE_OBJECT v27; // rsi
   bool *v28; // r14
   int v29; // r9d
   int v30; // r8d
@@ -58,7 +58,7 @@ __int64 __fastcall EfsFileControl(
   int v34; // r9d
   unsigned int v35; // r13d
   bool v36; // si
-  _QWORD *v37; // rcx
+  _DRIVER_OBJECT *DriverObject; // rcx
   char v38; // di
   int v39; // esi
   void *v40; // r15
@@ -71,10 +71,10 @@ __int64 __fastcall EfsFileControl(
   __int128 v48; // [rsp+88h] [rbp-70h]
   __int128 v49; // [rsp+98h] [rbp-60h]
   BOOL v50; // [rsp+A8h] [rbp-50h]
-  __int64 v51; // [rsp+B0h] [rbp-48h]
+  PDEVICE_OBJECT v51; // [rsp+B0h] [rbp-48h]
   char v52; // [rsp+100h] [rbp+8h]
 
-  v27 = (__int64)a1;
+  v27 = a1;
   memset(Size, 0, sizeof(Size));
   v45 = 0;
   v47 = 0LL;
@@ -112,14 +112,14 @@ LABEL_109:
     EfspTraceLogAssert((__int64)a1, 5, v30, v29);
     goto LABEL_110;
   }
-  v31 = EfspValidateAndParseFsctl(v27, a2, &v42, (__int64)&v47);
+  v31 = EfspValidateAndParseFsctl((__int64)v27, a2, &v42, (__int64)&v47);
   if ( v31 >= 0 )
   {
     v33 = DWORD1(v47);
     if ( v42 )
     {
       v51 = v27;
-      LOBYTE(a1) = *(_BYTE *)(v27 + 6);
+      LOBYTE(a1) = BYTE2(v27->ReferenceCount);
       *a22 = (char)a1;
     }
     v34 = DWORD2(v47);
@@ -279,14 +279,14 @@ LABEL_85:
         }
         if ( v51 )
         {
-          v37 = *(_QWORD **)(v51 + 8);
+          DriverObject = v51->DriverObject;
         }
         else
         {
-          v37 = 0LL;
+          DriverObject = 0LL;
         }
 LABEL_67:
-        v31 = SetEfsData((__int64)&v47, a7, a5, a9, a11, v37, a20, DeviceObject, a24, a25, (PVOID *)a26);
+        v31 = SetEfsData((__int64)&v47, a7, a5, a9, a11, DriverObject, a20, DeviceObject, a24, a25, (PVOID *)a26);
 LABEL_68:
         EfspReleaseFsCtlData((__int64)&v47);
         if ( *a22 && !*a26 )
@@ -308,11 +308,11 @@ LABEL_47:
           }
           if ( v51 )
           {
-            v37 = *(_QWORD **)(v51 + 8);
+            DriverObject = v51->DriverObject;
           }
           else
           {
-            v37 = 0LL;
+            DriverObject = 0LL;
           }
           goto LABEL_67;
         }

@@ -22,7 +22,7 @@ _BOOL8 __fastcall CTouchProcessor::SetNewValidState(
   char v8; // dl
   int v9; // esi
   bool v10; // zf
-  BOOL v11; // ebx
+  _BOOL8 v11; // rbx
   char v12; // dl
   char v13; // dl
   _QWORD *v15; // rax
@@ -70,7 +70,7 @@ _BOOL8 __fastcall CTouchProcessor::SetNewValidState(
       v10 = *((_DWORD *)a3 + 14) == 1;
       v9 = 3;
 LABEL_28:
-      v11 = v10;
+      LODWORD(v11) = v10;
       goto LABEL_35;
     }
     if ( (a2 & 0x70006) == 0x20002 )
@@ -127,10 +127,10 @@ LABEL_35:
     if ( (a2 & 0x1F0) == 0 )
     {
 LABEL_38:
-      v11 = 0;
+      LODWORD(v11) = 0;
       goto LABEL_39;
     }
-    v11 = 1;
+    LODWORD(v11) = 1;
   }
   if ( (*((_DWORD *)a3 + 75) & 8) != 0 )
   {

@@ -75,7 +75,7 @@ __int64 __fastcall ACPIFilterIrpQueryDeviceRelations(ULONG_PTR a1, __int64 a2)
   else
   {
     v27 = 1;
-    RemovalRelations = ACPIRootIrpQueryBusRelations(a1, a2, (PVOID *)&v28);
+    RemovalRelations = ACPIRootIrpQueryBusRelations(a1, (_IRP *)a2, (PVOID *)&v28);
   }
   v11 = RemovalRelations;
   if ( RemovalRelations != STATUS_NOT_SUPPORTED )

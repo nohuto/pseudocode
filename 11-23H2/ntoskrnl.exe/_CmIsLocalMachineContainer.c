@@ -11,7 +11,7 @@
 
 bool __fastcall CmIsLocalMachineContainer(size_t a1, const wchar_t *a2)
 {
-  char v2; // bl
+  bool v2; // bl
   int v5; // [rsp+40h] [rbp-78h] BYREF
   _DWORD v6[3]; // [rsp+44h] [rbp-74h] BYREF
   wchar_t Str1[40]; // [rsp+50h] [rbp-68h] BYREF

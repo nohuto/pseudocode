@@ -23,10 +23,10 @@ bool __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::IsFolde
   bool v5; // di
   int v6; // esi
   char *v7; // rcx
-  HRESULT (__stdcall *Release)(IShellItem *, SIGDN, LPWSTR *); // rbx
+  ULONG (__cdecl *Release)(IUnknown *); // rbx
   HRESULT v9; // eax
   int TopLevelNamespaceItem; // eax
-  HRESULT (__stdcall *v11)(IShellItem *, SIGDN, LPWSTR *); // rbx
+  ULONG (__cdecl *v11)(IUnknown *); // rbx
   __int64 v12; // r8
   unsigned __int16 *v13; // rdx
   char *v14; // rcx
@@ -63,7 +63,7 @@ bool __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::IsFolde
       }
       if ( !v7 )
       {
-        Release = (HRESULT (__stdcall *)(IShellItem *, SIGDN, LPWSTR *))a2->lpVtbl[1].Release;
+        Release = a2->lpVtbl[1].Release;
         CoTaskMemFree(0LL);
         if ( ((int (__fastcall *)(IUnknown *, __int64, PCWSTR *))Release)(a2, 2147844096LL, &pszPath) >= 0 )
         {
@@ -104,7 +104,7 @@ bool __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::IsFolde
     if ( v6 >= 0 )
     {
       pv = 0LL;
-      v11 = (HRESULT (__stdcall *)(IShellItem *, SIGDN, LPWSTR *))a2->lpVtbl[1].Release;
+      v11 = a2->lpVtbl[1].Release;
       CoTaskMemFree(0LL);
       v12 = ((unsigned int (__fastcall *)(IUnknown *, __int64, LPVOID *))v11)(a2, 2147844096LL, &pv) >> 31;
       if ( a3 )
@@ -151,7 +151,7 @@ LABEL_30:
             IsNetworkPathW = 0;
             ppv = 0LL;
             pszPath = 0LL;
-            if ( (int)GetRelatedItem<IIdentityName>((__int64)a2, (__int64)v13, v12) >= 0 )
+            if ( (int)GetRelatedItem<IIdentityName>(a2, (__int64)v13, v12) >= 0 )
             {
               v18 = (*(__int64 (__fastcall **)(PCWSTR, __int64, void **))(*(_QWORD *)pszPath + 40LL))(
                       pszPath,

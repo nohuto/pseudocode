@@ -33,16 +33,11 @@ __int64 __fastcall CAudioSession::RemoveStream(CAudioSession *this, struct CAudi
 
   v6 = 0LL;
   v13 = 0LL;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_qq(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x31u,
-      (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids,
-      this,
-      a2);
+    WPP_SF_qq(WPP_GLOBAL_Control->Logger, 0x31u, (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids, this, a2);
   }
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 64));
   for ( i = (__int64 *)*((_QWORD *)this + 14); i != *((__int64 **)this + 15) && (struct CAudioStream *)*i != a2; ++i )
@@ -96,15 +91,11 @@ __int64 __fastcall CAudioSession::RemoveStream(CAudioSession *this, struct CAudi
     }
     v11 = *((_DWORD *)this + 26) - 1;
     *((_DWORD *)this + 26) = v11;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x32u,
-        (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids,
-        v11);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x32u, (__int64)&WPP_77ed232e5d3d3266d057ab41ee24ef41_Traceguids, v11);
     }
     if ( a3 )
     {

@@ -8,7 +8,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall std::_Uninitialized_copy<unsigned short const * *>(_WORD **a1, _WORD **a2, __int64 a3)
+__int64 __fastcall std::_Uninitialized_copy<unsigned short const * *>(_WORD **a1, _WORD **a2, __int64 a3, __int64 a4)
 {
   _WORD **i; // rdi
 

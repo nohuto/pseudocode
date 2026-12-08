@@ -127,10 +127,10 @@ __int64 __fastcall UwpWindowEventDispatcher::TryShowAsViewModeAsync(
   }
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v37,
-    (__int64)v14);
+    (struct IInspectable *)v14);
   wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
     &v39,
-    (__int64)v17);
+    (struct IInspectable *)v17);
   SharedListener = (RTL_SRWLOCK **)UwpWindowEventDispatcher::GetSharedListener(v18, &v48, &v39, (__int64 *)&v37);
   v47 = *SharedListener;
   v20 = v47;

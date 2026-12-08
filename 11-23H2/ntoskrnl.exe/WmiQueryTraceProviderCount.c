@@ -51,7 +51,7 @@ __int64 WmiQueryTraceProviderCount()
       SchedulerAssist[5] &= v8;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

@@ -39,18 +39,18 @@
 
 char __fastcall MiCopyPage(ULONG_PTR a1, ULONG_PTR a2, unsigned int a3)
 {
-  unsigned int v3; // r15d
+  __int16 v3; // r15
   char v4; // bl
   ULONG_PTR v5; // rbp
-  __int64 v6; // r13
+  ULONG_PTR v6; // r13
   int v7; // edi
   char v8; // dl
-  unsigned int PagePrivilege; // eax
-  unsigned int v10; // esi
-  unsigned int v11; // ecx
-  __int64 v12; // r12
+  int PagePrivilege; // eax
+  int v10; // esi
+  int v11; // ecx
+  ULONG_PTR v12; // r12
   char result; // al
-  unsigned int v14; // edi
+  int v14; // edi
   unsigned __int64 PteFromCopyList; // rbx
   char v16; // al
   __int64 v17; // rdi
@@ -140,7 +140,7 @@ LABEL_14:
   *((_QWORD *)&v25 + 1) = 0LL;
   if ( (MiFlags & 0x20000) != 0 )
   {
-    MiFlushEntireTbDueToAttributeChange(v10, PagePrivilege, 0xFFFFF68000000000uLL);
+    MiFlushEntireTbDueToAttributeChange();
     v11 = v10;
   }
   v17 = 0LL;
@@ -208,7 +208,7 @@ LABEL_14:
                 && (HvlEnlightenments & 0x40) != 0
                 && KiCheckVpBackingLongSpinWaitHypercall() )
               {
-                HvlNotifyLongSpinWait((unsigned int)v17);
+                HvlNotifyLongSpinWait(v17);
               }
               else
               {
@@ -271,7 +271,7 @@ LABEL_15:
     v14 = (unsigned __int8)BYTE2(*(_DWORD *)(v5 + 32)) >> 6;
     if ( (unsigned __int8)BYTE2(*(_DWORD *)(v6 + 32)) >> 6 != v14 )
     {
-      MiChangePageAttribute(v6, v14, (v3 >> 4) & 0x10);
+      MiChangePageAttribute(v6, v14);
     }
     if ( (v3 & 1) != 0 )
     {

@@ -31,7 +31,7 @@ __int64 __fastcall MiSetCloneParentForkInProgress(_QWORD *a1)
   KIRQL v9; // al
   KIRQL v10; // bl
   LONG *v11; // rcx
-  __int64 v13; // [rsp+60h] [rbp+8h]
+  _MMSUPPORT_FULL *v13; // [rsp+60h] [rbp+8h]
   _QWORD *P; // [rsp+68h] [rbp+10h]
   struct _KTHREAD *CurrentThread; // [rsp+70h] [rbp+18h]
 
@@ -39,7 +39,7 @@ __int64 __fastcall MiSetCloneParentForkInProgress(_QWORD *a1)
   v3 = a1[1];
   CurrentThread = KeGetCurrentThread();
   v4 = *(_QWORD *)(*a1 + 1040LL);
-  v13 = a1[4];
+  v13 = (_MMSUPPORT_FULL *)a1[4];
   while ( 1 )
   {
     v5 = v2[81];
@@ -71,21 +71,21 @@ LABEL_14:
       MiFreeCloneDescriptor((ULONG_PTR)v2, v6);
       return (unsigned int)v8;
     }
-    MiLockAweVadsExclusive((__int64)CurrentThread);
+    MiLockAweVadsExclusive(CurrentThread);
     v9 = MiLockWorkingSetExclusive(v13);
     if ( v2[81] <= v6[5] )
     {
       break;
     }
     MiUnlockWorkingSetExclusive(v13, v9);
-    MiUnlockAweVadsExclusive((__int64)CurrentThread);
+    MiUnlockAweVadsExclusive(CurrentThread);
     MiFreeCloneDescriptor((ULONG_PTR)v2, v6);
     PsReturnProcessNonPagedPoolQuota(v3, v7 + 32);
     ExFreePoolWithTag(P, 0);
   }
   v2[78] = CurrentThread;
   MiUnlockWorkingSetExclusive(v13, v9);
-  MiUnlockAweVadsExclusive((__int64)CurrentThread);
+  MiUnlockAweVadsExclusive(CurrentThread);
   a1[2] = v6;
   a1[40] = v6[3];
   *P = a1[37];

@@ -50,7 +50,7 @@ __int64 __fastcall MiQueueWorkingSetRequest(__int64 a1, int a2)
     v4 = 1;
     *(_DWORD *)(v3 + 40) |= a2;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v12);
+  KxReleaseQueuedSpinLock(&v12);
   OldIrql = v12.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -64,7 +64,7 @@ __int64 __fastcall MiQueueWorkingSetRequest(__int64 a1, int a2)
       SchedulerAssist[5] &= v10;
       if ( v11 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

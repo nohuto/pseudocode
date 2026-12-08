@@ -30,7 +30,7 @@ void __fastcall NtfsVerifyAndFixSecurityId(
   v13[0] = 0LL;
   if ( v11 )
   {
-    NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(v10[13] + 184), v10[13], 0);
+    NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(v10[13] + 184), v10[13], 0);
     if ( !MapSecurityIdToSecurityDescriptorHeaderUnsafe(a1, (__int64)v10, v11, v13, &Bcb) )
     {
       NtfsRepairStandardInformationSecurityId(a1, a2, a3, a4, a5, v12, a6);

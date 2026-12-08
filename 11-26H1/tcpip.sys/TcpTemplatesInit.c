@@ -24,7 +24,7 @@ __int64 TcpTemplatesInit()
   v5 = RawInitializeClient;
   while ( v1 < 4 )
   {
-    *(_OWORD *)v3 = *(_OWORD *)*(&TemplateCalloutKeys + v1);
+    *(_OWORD *)v3 = *(_OWORD *)*((_QWORD *)&TemplateCalloutKeys + v1);
     v0 = FwpsCalloutRegisterWithoutDevice0((__int64)v3, 0LL);
     if ( v0 < 0 )
     {

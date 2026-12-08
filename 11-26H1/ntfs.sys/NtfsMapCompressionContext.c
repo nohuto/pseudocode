@@ -7,16 +7,16 @@
  *     <none>
  */
 
-PVOID __fastcall NtfsMapCompressionContext(__int64 a1, __int64 a2)
+PVOID __fastcall NtfsMapCompressionContext(__int64 a1, _IRP *a2)
 {
   __int64 v2; // r10
   int v3; // r8d
   PVOID result; // rax
-  __int64 v5; // rcx
+  PMDL MdlAddress; // rcx
 
   v2 = *(_QWORD *)(a1 + 48);
   v3 = 32;
-  if ( (*(_DWORD *)(a2 + 16) & 2) == 0 )
+  if ( (a2->Flags & 2) == 0 )
   {
     v3 = 16;
   }
@@ -26,26 +26,26 @@ PVOID __fastcall NtfsMapCompressionContext(__int64 a1, __int64 a2)
     {
       return *(PVOID *)(v2 + 24);
     }
-    v5 = *(_QWORD *)(a1 + 48);
-    return MmMapLockedPagesSpecifyCache((PMDL)v5, 0, MmCached, 0LL, 0, v3 | 0x40000000u);
+    MdlAddress = *(PMDL *)(a1 + 48);
+    return MmMapLockedPagesSpecifyCache(MdlAddress, 0, MmCached, 0LL, 0, v3 | 0x40000000u);
   }
   result = *(PVOID *)(a1 + 56);
   if ( result )
   {
     return result;
   }
-  v5 = *(_QWORD *)(a2 + 8);
-  if ( (*(_DWORD *)(a2 + 16) & 2) != 0 )
+  MdlAddress = a2->MdlAddress;
+  if ( (a2->Flags & 2) != 0 )
   {
     v3 = 32;
   }
-  if ( v5 )
+  if ( MdlAddress )
   {
-    if ( (*(_BYTE *)(v5 + 10) & 5) != 0 )
+    if ( (MdlAddress->MdlFlags & 5) != 0 )
     {
-      return *(PVOID *)(v5 + 24);
+      return MdlAddress->MappedSystemVa;
     }
-    return MmMapLockedPagesSpecifyCache((PMDL)v5, 0, MmCached, 0LL, 0, v3 | 0x40000000u);
+    return MmMapLockedPagesSpecifyCache(MdlAddress, 0, MmCached, 0LL, 0, v3 | 0x40000000u);
   }
-  return *(PVOID *)(a2 + 112);
+  return a2->UserBuffer;
 }

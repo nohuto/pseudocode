@@ -20,7 +20,7 @@
  *     ZwSetEvent
  */
 
-int __fastcall RtlpUnWaitCriticalSectionEx(__int64 a1, void *a2)
+int __fastcall RtlpUnWaitCriticalSectionEx(_RTL_CRITICAL_SECTION *a1, void *a2)
 {
   int result; // eax
   signed __int32 v3[10]; // [rsp+0h] [rbp-28h] BYREF
@@ -28,7 +28,7 @@ int __fastcall RtlpUnWaitCriticalSectionEx(__int64 a1, void *a2)
   if ( a2 == (void *)-1LL )
   {
     _InterlockedOr(v3, 0);
-    return RtlpWakeByAddress(a1 + 8, 0);
+    return RtlpWakeByAddress((unsigned __int64)&a1->LockCount, 0);
   }
   else
   {

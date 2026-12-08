@@ -30,14 +30,14 @@ __int64 __fastcall RIMGetMaxCountFeatureDetails(
         __int64 a2,
         __int64 a3,
         __int64 a4,
-        __int64 a5,
+        struct _HIDP_CAPS *a5,
         _DEVICE_OBJECT *a6,
         _FILE_OBJECT *a7)
 {
   unsigned int v9; // r13d
   int SpecificValueCaps; // edi
   NSInstrumentation::CLeakTrackingAllocator *v11; // rdi
-  SIZE_T v12; // rbx
+  SIZE_T FeatureReportByteLength; // rbx
   int v13; // eax
   LARGE_INTEGER *Pool2; // rbx
   LARGE_INTEGER *v15; // rax
@@ -53,7 +53,7 @@ __int64 __fastcall RIMGetMaxCountFeatureDetails(
   __int64 v25; // r8
   _DEVICE_OBJECT *v26; // rax
   __int64 v27; // rsi
-  _WORD *v28; // r13
+  struct _HIDP_CAPS *v28; // r13
   unsigned int *v29; // rsi
   unsigned int v30; // ecx
   __int64 v31; // r14
@@ -69,7 +69,7 @@ __int64 __fastcall RIMGetMaxCountFeatureDetails(
   _DEVICE_OBJECT *v42; // [rsp+80h] [rbp-80h] BYREF
   const WCHAR *QuadPart; // [rsp+88h] [rbp-78h] BYREF
   __int64 v44; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v45; // [rsp+98h] [rbp-68h]
+  struct _HIDP_CAPS *v45; // [rsp+98h] [rbp-68h]
   __int64 v46; // [rsp+A0h] [rbp-60h]
   _QWORD v47[2]; // [rsp+B0h] [rbp-50h] BYREF
   LARGE_INTEGER Interval; // [rsp+C0h] [rbp-40h] BYREF
@@ -93,14 +93,17 @@ __int64 __fastcall RIMGetMaxCountFeatureDetails(
     return (unsigned int)SpecificValueCaps;
   }
   v11 = gpLeakTrackingAllocator;
-  v12 = *(unsigned __int16 *)(a5 + 8);
+  FeatureReportByteLength = a5->FeatureReportByteLength;
   Tag = 1768321874;
   v44 = 68LL;
   v13 = *(_DWORD *)gpLeakTrackingAllocator;
-  v38 = v12;
+  v38 = FeatureReportByteLength;
   if ( !v13 )
   {
-    Pool2 = (LARGE_INTEGER *)ExAllocatePool2(POOL_FLAG_SESSION|POOL_FLAG_NON_PAGED, (unsigned int)v12, 'ifsR');
+    Pool2 = (LARGE_INTEGER *)ExAllocatePool2(
+                               POOL_FLAG_SESSION|POOL_FLAG_NON_PAGED,
+                               (unsigned int)FeatureReportByteLength,
+                               'ifsR');
     if ( Pool2 )
     {
       _InterlockedAdd64((volatile signed __int64 *)v11 + 14, 1uLL);
@@ -110,9 +113,12 @@ __int64 __fastcall RIMGetMaxCountFeatureDetails(
   if ( v13 == 1 )
   {
     if ( NSInstrumentation::CLeakTrackingAllocator::EnsurePoolTagIncrement(gpLeakTrackingAllocator, 0x69667352u)
-      && v12 + 16 >= v12 )
+      && FeatureReportByteLength + 16 >= FeatureReportByteLength )
     {
-      v15 = (LARGE_INTEGER *)ExAllocatePool2((POOL_FLAGS)(v44 & 0xFFFFFFFFFFFFFFFDuLL), v12 + 16, Tag);
+      v15 = (LARGE_INTEGER *)ExAllocatePool2(
+                               (POOL_FLAGS)(v44 & 0xFFFFFFFFFFFFFFFDuLL),
+                               FeatureReportByteLength + 16,
+                               Tag);
       Pool2 = v15;
       if ( !v15
         || (_InterlockedAdd64((volatile signed __int64 *)v11 + 14, 1uLL),
@@ -168,13 +174,13 @@ LABEL_74:
     goto LABEL_22;
   }
   v17 = 0;
-  if ( v12 < 0x1000 || (v12 & 0xFFF) != 0 )
+  if ( FeatureReportByteLength < 0x1000 || (FeatureReportByteLength & 0xFFF) != 0 )
   {
-    v12 += 16LL;
+    FeatureReportByteLength += 16LL;
     v17 = 1;
-    v38 = v12;
+    v38 = FeatureReportByteLength;
   }
-  Pool2 = (LARGE_INTEGER *)ExAllocatePool2(v16, v12, 'ifsR');
+  Pool2 = (LARGE_INTEGER *)ExAllocatePool2(v16, FeatureReportByteLength, 'ifsR');
   if ( !Pool2 )
   {
     goto LABEL_74;
@@ -231,7 +237,7 @@ LABEL_25:
         (GUID *)&WPP_30f9ddf97da63da78d93eb777283153b_Traceguids,
         v19);
     }
-    v21 = RIMGetFeatureReport(Pool2, *(_WORD *)(v45 + 8), v52[2], v42, a7);
+    v21 = RIMGetFeatureReport(Pool2, v45->FeatureReportByteLength, v52[2], v42, a7);
     if ( !v21 )
     {
       break;
@@ -294,7 +300,7 @@ LABEL_84:
     NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, (char *)Pool2);
     return (unsigned int)SpecificValueCaps;
   }
-  v28 = (_WORD *)v45;
+  v28 = v45;
   v29 = (unsigned int *)(v27 + 768);
   SpecificValueCaps = rimHidP_GetUsageValue(
                         2LL,
@@ -304,7 +310,7 @@ LABEL_84:
                         (__int64)v29,
                         v46,
                         (__int64)Pool2,
-                        *(unsigned __int16 *)(v45 + 8));
+                        v45->FeatureReportByteLength);
   if ( SpecificValueCaps < 0 || (v30 = *v29) == 0 )
   {
     v32 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -332,7 +338,7 @@ LABEL_72:
     SpecificValueCaps = -1073741668;
     goto LABEL_83;
   }
-  if ( *v28 == 5 )
+  if ( v28->Usage == 5 )
   {
     *v29 = v30 + 1;
   }
@@ -340,7 +346,7 @@ LABEL_72:
   {
     goto LABEL_72;
   }
-  if ( *v28 == 5 )
+  if ( v28->Usage == 5 )
   {
     v31 = v40;
     LODWORD(v38) = 0;
@@ -353,7 +359,7 @@ LABEL_72:
                           (__int64)&v38,
                           v46,
                           (__int64)Pool2,
-                          (unsigned __int16)v28[4]);
+                          v28->FeatureReportByteLength);
     if ( SpecificValueCaps >= 0 )
     {
       *(_DWORD *)(v31 + 952) = ((v38 & 1) != 0) + 1;

@@ -53,7 +53,7 @@ NTSTATUS __stdcall WheaRegisterInUsePageOfflineNotification(PFN_IN_USE_PAGE_OFFL
   qword_140D16EC8 = (__int64)v6;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&WheapInUsePageOfflineNotifyLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&WheapInUsePageOfflineNotifyLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&WheapInUsePageOfflineNotifyLock);
   }
   KeAbPostRelease((ULONG_PTR)&WheapInUsePageOfflineNotifyLock);
   return 0;

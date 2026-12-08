@@ -59,14 +59,14 @@ __int64 __fastcall KiComputeCpuSetAffinity(__int64 a1, unsigned __int16 *a2)
   if ( (*(_DWORD *)(v5 + 1120) & 0x8000000) == 0 || (unsigned int)KeIsEmptyAffinityEx(a2) )
   {
     v8 = 1;
-    KiCopyAffinityEx((__int64)v19, HIWORD(v19[0]), (unsigned __int16 *)v18);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v19, HIWORD(v19[0]), (unsigned __int16 *)v18);
     KiOrAffinityEx((char *)v18, a2, v18, HIWORD(v18[0]));
   }
   else
   {
     v8 = 0;
-    KiCopyAffinityEx((__int64)v18, HIWORD(v18[0]), a2);
-    KiCopyAffinityEx((__int64)v19, HIWORD(v19[0]), a2);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v18, HIWORD(v18[0]), a2);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v19, HIWORD(v19[0]), a2);
   }
   if ( (unsigned int)KeIsEmptyAffinityEx(v18) )
   {
@@ -97,16 +97,16 @@ LABEL_14:
     {
       v11 = a2;
     }
-    KiCopyAffinityEx((__int64)v17, HIWORD(v17[0]), v11);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v17, HIWORD(v17[0]), v11);
   }
   if ( !(unsigned int)KiAndAffinityEx((unsigned __int16 *)v17, (unsigned __int16 *)v18, v17, HIWORD(v17[0])) )
   {
-    KiCopyAffinityEx((__int64)v17, HIWORD(v17[0]), (unsigned __int16 *)v18);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v17, HIWORD(v17[0]), (unsigned __int16 *)v18);
   }
   KiCopyGroupMasksToAffinityEx((char *)a2, (char *)KiNonParkedCpuSets, v4);
   if ( (unsigned int)KiAndAffinityEx((unsigned __int16 *)v17, a2, a2, a2[1]) )
   {
-    KiCopyAffinityEx((__int64)v17, HIWORD(v17[0]), a2);
+    KiCopyAffinityEx((_KSTATIC_AFFINITY_BLOCK *)v17, HIWORD(v17[0]), a2);
   }
   result = (__int64)memset(a2 + 4, 0, 8LL * *a2);
   v12 = a2[1];

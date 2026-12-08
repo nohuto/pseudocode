@@ -74,15 +74,11 @@ __int64 __fastcall lambda_52036531a809c6efb737b3592d012028_::operator()(int **a1
             0LL,
             0LL,
             v15);
-    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
-      WPP_SF_d(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0x20u,
-        (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids,
-        v13);
+      WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x20u, (__int64)&WPP_a12ee458e5d235ad00fc6562119251bf_Traceguids, v13);
     }
     if ( v13 >= 0 )
     {

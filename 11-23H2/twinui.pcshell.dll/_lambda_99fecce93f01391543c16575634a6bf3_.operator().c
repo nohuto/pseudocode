@@ -201,7 +201,7 @@ __int64 __fastcall lambda_99fecce93f01391543c16575634a6bf3_::operator()(__int64 
         (const char *)(unsigned int)v16,
         v20);
     }
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(*a1 + 56));
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)(*a1 + 56));
     *(_BYTE *)(*a1 + 256) = 0;
     ViewManagerInteropTraceLogging::WindowEventDispatcher_WindowManagerWatcherDisconnected(v17);
   }

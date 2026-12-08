@@ -28,13 +28,14 @@ unsigned __int64 __fastcall PspReferenceCidTableEntry(__int64 a1, char a2)
   unsigned __int64 HandlePointer; // rbx
   int v14; // ebp
   bool v15; // zf
-  signed __int64 v16; // rax
-  signed __int64 v17; // rtt
-  __int64 v18; // rcx
-  _QWORD *v19; // rcx
-  unsigned __int64 v20; // rax
-  signed __int32 v21[8]; // [rsp+0h] [rbp-48h] BYREF
-  _OWORD v22[2]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v16; // r8
+  signed __int64 v17; // rax
+  signed __int64 v18; // rtt
+  __int64 v19; // rcx
+  _QWORD *v20; // rcx
+  unsigned __int64 v21; // rax
+  signed __int32 v22[8]; // [rsp+0h] [rbp-48h] BYREF
+  _OWORD v23[2]; // [rsp+20h] [rbp-28h] BYREF
 
   if ( (a1 & 0x3FC) == 0 )
   {
@@ -49,10 +50,10 @@ unsigned __int64 __fastcall PspReferenceCidTableEntry(__int64 a1, char a2)
   v5 = PspCidTable;
   _m_prefetchw(v3);
   v6 = v3[1];
-  *(_QWORD *)&v22[0] = *v3;
-  v7 = *(_QWORD *)&v22[0];
-  *((_QWORD *)&v22[0] + 1) = v6;
-  if ( (*(_QWORD *)&v22[0] & 0x1FFFELL) == 0 )
+  *(_QWORD *)&v23[0] = *v3;
+  v7 = *(_QWORD *)&v23[0];
+  *((_QWORD *)&v23[0] + 1) = v6;
+  if ( (*(_QWORD *)&v23[0] & 0x1FFFELL) == 0 )
   {
 LABEL_10:
     v14 = 0;
@@ -75,45 +76,43 @@ LABEL_10:
       {
         v14 = ExSlowReplenishHandleTableEntry((unsigned __int64 *)v4);
       }
+      v16 = (unsigned int)(v14 + 1);
       _m_prefetchw((const void *)(HandlePointer - 48));
-      v16 = *(_QWORD *)(HandlePointer - 48);
-      if ( v16 )
+      v17 = *(_QWORD *)(HandlePointer - 48);
+      if ( v17 )
       {
         while ( 1 )
         {
-          v17 = v16;
-          v16 = _InterlockedCompareExchange64(
-                  (volatile signed __int64 *)(HandlePointer - 48),
-                  (unsigned int)(v14 + 1) + v16,
-                  v16);
-          if ( v17 == v16 )
+          v18 = v17;
+          v17 = _InterlockedCompareExchange64((volatile signed __int64 *)(HandlePointer - 48), v16 + v17, v17);
+          if ( v18 == v17 )
           {
             break;
           }
-          if ( !v16 )
+          if ( !v17 )
           {
             goto LABEL_25;
           }
         }
         if ( ObpTraceFlags )
         {
-          ObpPushStackInfo(HandlePointer - 48);
+          ObpPushStackInfo((_SINGLE_LIST_ENTRY *)(HandlePointer - 48), 1, v16, 1953261124);
         }
 LABEL_20:
-        v18 = PspCidTable;
+        v19 = PspCidTable;
         _InterlockedExchangeAdd64(v4, 1uLL);
-        v19 = (_QWORD *)(v18 + 48);
-        _InterlockedOr(v21, 0);
-        if ( *v19 )
+        v20 = (_QWORD *)(v19 + 48);
+        _InterlockedOr(v22, 0);
+        if ( *v20 )
         {
-          ExfUnblockPushLock((__int64)v19, 0LL);
+          ExfUnblockPushLock((__int64)v20, 0LL);
         }
         return HandlePointer;
       }
 LABEL_25:
-      v20 = *v4 & 0xFFFFFFFFFFFE0001uLL;
-      v22[1] = v20;
-      *v4 = v20;
+      v21 = *v4 & 0xFFFFFFFFFFFE0001uLL;
+      v23[1] = v21;
+      *v4 = v21;
     }
     HandlePointer = 0LL;
     goto LABEL_20;
@@ -125,9 +124,9 @@ LABEL_25:
       ExpBlockOnLockedHandleEntry(v5, v4, v7);
       _m_prefetchw(v4);
       v6 = v4[1];
-      *(_QWORD *)&v22[0] = *v4;
-      v7 = *(_QWORD *)&v22[0];
-      *((_QWORD *)&v22[0] + 1) = v6;
+      *(_QWORD *)&v23[0] = *v4;
+      v7 = *(_QWORD *)&v23[0];
+      *((_QWORD *)&v23[0] + 1) = v6;
       goto LABEL_27;
     }
     *(_QWORD *)&v8 = v7;
@@ -136,7 +135,7 @@ LABEL_25:
     v6 = v8 >> 64;
     v10 = v8;
     v7 = v8;
-    v22[0] = v8;
+    v23[0] = v8;
     if ( v9 )
     {
       break;
@@ -149,9 +148,9 @@ LABEL_27:
   }
   if ( (unsigned __int16)(v10 >> 1) == 16 )
   {
-    *(_QWORD *)&v22[0] = ((unsigned int)v7 ^ (2 * (unsigned int)(v10 >> 1) - 2)) & 0x1FFFE ^ (unsigned __int64)v7;
+    *(_QWORD *)&v23[0] = ((unsigned int)v7 ^ (2 * (unsigned int)(v10 >> 1) - 2)) & 0x1FFFE ^ (unsigned __int64)v7;
   }
-  v11 = (_BYTE *)ExGetHandlePointer((__int64 *)v22);
+  v11 = (_BYTE *)ExGetHandlePointer((__int64 *)v23);
   HandlePointer = (unsigned __int64)v11;
   if ( (*v11 & 0x7F) == a2 )
   {

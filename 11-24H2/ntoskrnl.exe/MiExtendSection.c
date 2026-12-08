@@ -52,7 +52,7 @@ __int64 __fastcall MiExtendSection(__int64 a1, _QWORD *a2, unsigned int a3, __in
   unsigned __int64 v32; // rdx
   unsigned __int64 v34; // rax
   unsigned __int64 v35; // r14
-  ULONG_PTR v36; // rdi
+  __int64 v36; // rdi
   unsigned __int64 v37; // rax
   unsigned __int64 v38; // rbp
   PVOID v39; // r12
@@ -75,7 +75,7 @@ __int64 __fastcall MiExtendSection(__int64 a1, _QWORD *a2, unsigned int a3, __in
   __int128 v56; // [rsp+C0h] [rbp-68h]
   __int64 v57; // [rsp+D0h] [rbp-58h]
   __int64 v58; // [rsp+130h] [rbp+8h]
-  __int64 v62; // [rsp+150h] [rbp+28h]
+  __int64 *v62; // [rsp+150h] [rbp+28h]
 
   v6 = &v48;
   v58 = *(_QWORD *)a1;
@@ -258,7 +258,7 @@ LABEL_14:
   }
 LABEL_45:
   ControlAreaPartition = MiGetControlAreaPartition(v58);
-  v62 = ControlAreaPartition;
+  v62 = (__int64 *)ControlAreaPartition;
   if ( v18 )
   {
     MiReturnCrossPartitionSectionCharges(ControlAreaPartition, 1, v18);
@@ -294,7 +294,7 @@ LABEL_45:
     while ( v44 );
     if ( v18 )
     {
-      MiReturnCrossPartitionSectionCharges(v62, 1, v18);
+      MiReturnCrossPartitionSectionCharges((__int64)v62, 1, v18);
     }
   }
   return (unsigned int)SubsectionCharges;

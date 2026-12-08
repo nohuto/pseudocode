@@ -27,26 +27,26 @@ __int64 __fastcall xxxWindowHitTestWithTargeting(
         int a5)
 {
   struct tagRECT v6; // xmm6
-  __int64 v7; // r8
+  struct tagWND *v7; // r8
   struct tagPOINT v8; // rbx
-  const struct tagWND *v9; // rsi
+  struct tagWND **v9; // rsi
   __int64 v10; // r12
   int v12; // r13d
   struct tagTOUCHTARGETINGCONTACT *v14; // rdx
-  __int64 v15; // rcx
+  struct tagWND *v15; // rcx
   __int64 v16; // rax
   int v17; // r15d
   int v18; // eax
   int WindowCloakState; // eax
   unsigned int Prop; // r15d
-  _OWORD *v21; // rax
+  struct tagWND *v21; // rax
   struct tagRECT *v22; // r8
   __int128 v23; // xmm1
   __int64 v24; // rcx
   int v25; // eax
   struct tagRECT *v26; // r15
   struct tagPOINT *v27; // rax
-  const struct tagWND *v28; // rax
+  struct tagWND **v28; // rax
   int v30; // [rsp+48h] [rbp-41h] BYREF
   int started; // [rsp+4Ch] [rbp-3Dh]
   int v32; // [rsp+50h] [rbp-39h]
@@ -67,7 +67,7 @@ __int64 __fastcall xxxWindowHitTestWithTargeting(
   v37[2] = 0LL;
   v8 = a2;
   v30 = 0;
-  v9 = (const struct tagWND *)a1;
+  v9 = a1;
   v38 = 0;
   v10 = 0LL;
   v35 = 0LL;
@@ -80,7 +80,7 @@ __int64 __fastcall xxxWindowHitTestWithTargeting(
     started = CanPointStartResize(v35, v14, a2);
     v7 = 0LL;
   }
-  v15 = gptiCurrent;
+  v15 = (struct tagWND *)gptiCurrent;
   v37[0] = *(_QWORD *)(gptiCurrent + 424LL);
   *(_QWORD *)(gptiCurrent + 424LL) = v37;
   v37[1] = 0LL;
@@ -100,13 +100,13 @@ LABEL_52:
       {
         break;
       }
-      v17 = IsCompositionInputWindow(v9);
-      if ( !v17 && (*(_BYTE *)(*((_QWORD *)v9 + 5) + 31LL) & 0x10) == 0 )
+      v17 = IsCompositionInputWindow((const struct tagWND *)v9);
+      if ( !v17 && (*((_BYTE *)v9[5] + 31) & 0x10) == 0 )
       {
         goto LABEL_51;
       }
-      v15 = *((_QWORD *)v9 + 5);
-      if ( (*(_BYTE *)(v15 + 26) & 8) != 0 && (*(_BYTE *)(v15 + 24) & 0x20) != 0 )
+      v15 = v9[5];
+      if ( (*((_BYTE *)v15 + 26) & 8) != 0 && (*((_BYTE *)v15 + 24) & 0x20) != 0 )
       {
         goto LABEL_51;
       }
@@ -114,18 +114,18 @@ LABEL_52:
       v7 = 0LL;
       if ( v18 )
       {
-        WindowCloakState = GetWindowCloakState(v9);
+        WindowCloakState = GetWindowCloakState((const struct tagWND *)v9);
         v7 = 0LL;
         if ( WindowCloakState )
         {
           goto LABEL_51;
         }
       }
-      if ( started && TouchTargetingIsSpecialTarget(v35, v9) )
+      if ( started && TouchTargetingIsSpecialTarget(v35, (struct tagWND *)v9) )
       {
         goto LABEL_51;
       }
-      v30 = v7;
+      v30 = (int)v7;
       if ( *(_DWORD *)(a3 + 88) != (_DWORD)v7 || v17 )
       {
         Prop = GetProp((__int64)v9, (unsigned __int16)gatomPtrTargetFlags, 1u);
@@ -135,11 +135,11 @@ LABEL_52:
       {
         Prop = 4;
       }
-      if ( *(_DWORD *)(a3 + 84) != (_DWORD)v7 && *((_QWORD *)v9 + 27) != v7 )
+      if ( *(_DWORD *)(a3 + 84) != (_DWORD)v7 && v9[27] != v7 )
       {
         if ( gbIgnoreStressedOutStuff == (_DWORD)v7 )
         {
-          if ( *(_QWORD *)(a3 + 96) != v7 )
+          if ( *(struct tagWND **)(a3 + 96) != v7 )
           {
             v32 = 0x20000;
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3228);
@@ -151,12 +151,12 @@ LABEL_52:
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3229);
           }
         }
-        v21 = (_OWORD *)*((_QWORD *)v9 + 27);
+        v21 = v9[27];
         v22 = *(struct tagRECT **)(a3 + 40);
-        *(_OWORD *)(a3 + 104) = *v21;
-        *(_OWORD *)(a3 + 120) = v21[1];
-        *(_OWORD *)(a3 + 136) = v21[2];
-        v23 = v21[3];
+        *(_OWORD *)(a3 + 104) = *(_OWORD *)v21;
+        *(_OWORD *)(a3 + 120) = *((_OWORD *)v21 + 1);
+        *(_OWORD *)(a3 + 136) = *((_OWORD *)v21 + 2);
+        v23 = *((_OWORD *)v21 + 3);
         *(_QWORD *)(a3 + 96) = a3 + 104;
         *(_OWORD *)(a3 + 152) = v23;
         ApplyWindowTransform((const struct _D3DMATRIX *)(a3 + 104), &v39, v22, 1);
@@ -184,13 +184,13 @@ LABEL_52:
       if ( v25 )
       {
         v36 = *v40;
-        v24 = xxxTargetingHitTest(v9, a2, v8, a3, &v30, &v36, Prop, a5);
+        v24 = xxxTargetingHitTest((const struct tagWND *)v9, a2, v8, a3, &v30, &v36, Prop, a5);
       }
       if ( !v10 && v24 )
       {
         v10 = v24;
       }
-      if ( *(const struct tagWND **)(a3 + 168) == v9 )
+      if ( *(struct tagWND ***)(a3 + 168) == v9 )
       {
         v12 = 1;
       }
@@ -204,12 +204,12 @@ LABEL_52:
       v26 = v40;
       if ( v34 != -1 )
       {
-        ClipContact(v9, *(RECT **)(a3 + 40), v30, v40);
+        ClipContact((struct tagWND *)v9, *(RECT **)(a3 + 40), v30, v40);
       }
       v7 = 0LL;
       if ( *(_DWORD *)(a3 + 84) )
       {
-        v15 = *(_QWORD *)(a3 + 96);
+        v15 = *(struct tagWND **)(a3 + 96);
         if ( v15 )
         {
           if ( *(_DWORD *)(a3 + 88) == 1 )
@@ -227,15 +227,15 @@ LABEL_52:
       if ( !v12 )
       {
 LABEL_51:
-        v9 = (const struct tagWND *)*((_QWORD *)v9 + 11);
+        v9 = (struct tagWND **)v9[11];
         goto LABEL_52;
       }
-      v28 = (const struct tagWND *)*((_QWORD *)v9 + 15);
+      v28 = (struct tagWND **)v9[15];
       if ( !v28 || v28 == v9 )
       {
         break;
       }
-      v9 = (const struct tagWND *)*((_QWORD *)v9 + 15);
+      v9 = (struct tagWND **)v9[15];
     }
   }
   ((void (__fastcall *)(_QWORD, _QWORD, _QWORD))ThreadUnlock1)(v15, a2, v7);

@@ -80,7 +80,7 @@ __int64 __fastcall SmmUnblockDevice(struct SYSMM_ADAPTER *a1)
     v12 = 1;
     if ( SmmUseIommuV2Interface() || SmmUseIommuV3Interface() )
     {
-      v3 = ((__int64 (__fastcall *)(void (__fastcall *)(struct _IOMMU_INTERFACE_STATE_CHANGE *, void *), struct SYSMM_ADAPTER *, __int64, int *))SmmGlobal.V2.RegisterInterfaceStateChangeCallback)(
+      v3 = ((__int64 (__fastcall *)(void (__fastcall *)(struct _IOMMU_INTERFACE_STATE_CHANGE *, _DWORD *), struct SYSMM_ADAPTER *, __int64, int *))SmmGlobal.V2.RegisterInterfaceStateChangeCallback)(
              SmmDomainTypeStateChangeCallback,
              a1,
              v4,

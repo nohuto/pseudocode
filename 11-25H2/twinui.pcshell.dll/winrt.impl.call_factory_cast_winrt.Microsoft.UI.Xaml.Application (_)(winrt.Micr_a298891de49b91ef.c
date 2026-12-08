@@ -36,7 +36,7 @@ __int64 (__fastcall **__fastcall winrt::impl::call_factory_cast<winrt::Microsoft
   else
   {
     _InterlockedDecrement64(&qword_18095ED88);
-    v8 = _lambda_fbc83b1fe666e9204d492b54b5fecab0_::_lambda_invoker_cdecl_;
+    v8 = (__int64 (__fastcall *)(const struct winrt::WindowsUdk::ApplicationModel::AppExtensions::IXamlExtensionsStatics *))_lambda_fbc83b1fe666e9204d492b54b5fecab0_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Microsoft::UI::Xaml::Application,winrt::Microsoft::UI::Xaml::IApplicationStatics>::call<winrt::Microsoft::UI::Xaml::Application (*)(winrt::Microsoft::UI::Xaml::IApplicationStatics const &)>(
       0LL,
       (__int64)a1,

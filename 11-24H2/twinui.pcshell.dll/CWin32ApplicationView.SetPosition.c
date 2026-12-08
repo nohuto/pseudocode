@@ -35,7 +35,7 @@ __int64 __fastcall CWin32ApplicationView::SetPosition(
   __int64 *PrivilegedTabletModeOperations; // rax
   UINT showCmd; // eax
   CWin32ApplicationView *v18; // rcx
-  __int64 v20; // [rsp+40h] [rbp-C0h] BYREF
+  struct IUnknown v20; // [rsp+40h] [rbp-C0h] BYREF
   int v21; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v22; // [rsp+50h] [rbp-B0h] BYREF
   int v23; // [rsp+58h] [rbp-A8h] BYREF
@@ -86,13 +86,13 @@ LABEL_31:
       goto LABEL_31;
     }
   }
-  v20 = 0LL;
+  v20.lpVtbl = 0LL;
   v8 = **a2;
   v9 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v20);
   if ( v8((struct IApplicationViewPosition *)a2, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2, v9) >= 0 )
   {
     v21 = 0;
-    v10 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v20 + 32LL))(v20, &v21);
+    v10 = (*((__int64 (__fastcall **)(IUnknownVtbl *, int *))v20.lpVtbl->QueryInterface + 4))(v20.lpVtbl, &v21);
     LastErrorFailHr = v10;
     if ( v10 < 0 )
     {
@@ -104,13 +104,13 @@ LABEL_10:
         (__int64)"pcshell\\twinui\\appviewmanager\\lib\\appview.cpp",
         (const char *)(unsigned int)v10);
 LABEL_30:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
       goto LABEL_31;
     }
     if ( v21 == 4 )
     {
       v27 = 0LL;
-      v10 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)v20 + 24LL))(v20, &v27);
+      v10 = (*((__int64 (__fastcall **)(IUnknownVtbl *, __int128 *))v20.lpVtbl->QueryInterface + 3))(v20.lpVtbl, &v27);
       LastErrorFailHr = v10;
       if ( v10 < 0 )
       {
@@ -118,7 +118,7 @@ LABEL_30:
         goto LABEL_10;
       }
       v23 = 0;
-      v10 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v20 + 40LL))(v20, &v23);
+      v10 = (*((__int64 (__fastcall **)(IUnknownVtbl *, int *))v20.lpVtbl->QueryInterface + 5))(v20.lpVtbl, &v23);
       LastErrorFailHr = v10;
       if ( v10 < 0 )
       {
@@ -147,7 +147,7 @@ LABEL_30:
       if ( v21 != 3 )
       {
 LABEL_19:
-        if ( !v20 )
+        if ( !v20.lpVtbl )
         {
           wndpl.length = 44;
           memset(&wndpl.flags, 0, 40);
@@ -198,7 +198,7 @@ LABEL_19:
     goto LABEL_19;
   }
 LABEL_32:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
   return 0LL;
 }

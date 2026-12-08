@@ -32,7 +32,7 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
   int v21; // eax
   char v22; // bl
   int v23; // eax
-  __int64 v24; // r8
+  int v24; // r8d
   __int64 v25; // rdx
   char v26; // di
   char v27; // si
@@ -68,7 +68,9 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
   {
     return 0LL;
   }
-  if ( !*(_WORD *)(v10 + 28) && !*(_WORD *)(a2 + 4) && IsEqualInputSource((_DWORD *)(v10 + 120), a4) )
+  if ( !*(_WORD *)(v10 + 28)
+    && !*(_WORD *)(a2 + 4)
+    && IsEqualInputSource((_DWORD *)(v10 + 120), (struct tagINPUT_MESSAGE_SOURCE *)a4) )
   {
     if ( (a5 & 0x10) != 0 )
     {
@@ -116,13 +118,13 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
   {
     return 0LL;
   }
-  v24 = *(unsigned int *)(a2 + 112);
+  v24 = *(_DWORD *)(a2 + 112);
   v25 = *(_DWORD *)(v10 + 128) & 0x800;
-  if ( ((*(_DWORD *)(v10 + 128) & 0x800) != 0) == ((_DWORD)v24 == 4) || *(_WORD *)(a2 + 4) || *(_WORD *)(v10 + 28) )
+  if ( ((*(_DWORD *)(v10 + 128) & 0x800) != 0) == (v24 == 4) || *(_WORD *)(a2 + 4) || *(_WORD *)(v10 + 28) )
   {
     return 0LL;
   }
-  if ( (_DWORD)v24 == 4 )
+  if ( v24 == 4 )
   {
     if ( (_DWORD)v25 )
     {
@@ -137,7 +139,7 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
     v27 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v26 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v25, v24);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v25);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v26,
@@ -161,7 +163,7 @@ __int64 __fastcall CMouseProcessor::ComputeCoalescingStrategy(
     v29 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
     if ( v22 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v30 = W32GetUserSessionState(WPP_GLOBAL_Control, v25, v24);
+      v30 = W32GetUserSessionState(WPP_GLOBAL_Control, v25);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v22,

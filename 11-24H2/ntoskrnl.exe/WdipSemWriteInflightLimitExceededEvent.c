@@ -9,7 +9,7 @@
 
 NTSTATUS __fastcall WdipSemWriteInflightLimitExceededEvent(ULONGLONG a1, __int16 a2, const GUID *a3, __int64 *a4)
 {
-  char *v6; // rcx
+  __int64 *v6; // rcx
   unsigned int v7; // eax
   ULONG v8; // r10d
   __int64 v9; // rdx
@@ -35,7 +35,7 @@ NTSTATUS __fastcall WdipSemWriteInflightLimitExceededEvent(ULONGLONG a1, __int16
   {
     return STATUS_INVALID_PARAMETER;
   }
-  v6 = (char *)(a4 + 125);
+  v6 = a4 + 125;
   v7 = *((_DWORD *)a4 + 250);
   if ( v7 > 0x7D )
   {
@@ -50,14 +50,14 @@ NTSTATUS __fastcall WdipSemWriteInflightLimitExceededEvent(ULONGLONG a1, __int16
   v15 = 4LL;
   if ( v7 )
   {
-    v6 = &v16;
+    v6 = (__int64 *)&v16;
     v9 = v7;
     do
     {
       v10 = *a4++;
-      *(_QWORD *)(v6 - 12) = v10;
-      *(_QWORD *)(v6 - 4) = 24LL;
-      v6 += 16;
+      *(__int64 *)((char *)v6 - 12) = v10;
+      *(__int64 *)((char *)v6 - 4) = 24LL;
+      v6 += 2;
       --v9;
     }
     while ( v9 );

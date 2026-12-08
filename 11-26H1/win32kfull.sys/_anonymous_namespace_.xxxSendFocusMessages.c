@@ -34,7 +34,7 @@ __int64 __fastcall anonymous_namespace_::xxxSendFocusMessages(__int64 a1, struct
   _DWORD *v11; // rcx
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // r8
+  unsigned __int64 v14; // r8
   __int64 v15; // rdx
   __int64 v16; // rcx
   __int64 v17; // rdx
@@ -108,7 +108,7 @@ __int64 __fastcall anonymous_namespace_::xxxSendFocusMessages(__int64 a1, struct
       {
         zzzDelegateInputFocusLostWindowEvent(v4, 16);
       }
-      xxxSendMessage(v4, 8LL, *(_QWORD *)a2, 0LL);
+      xxxSendMessage((_SLIST_HEADER **)v4, 8LL, *(_QWORD *)a2, 0LL);
       v11 = *(_DWORD **)(W32GetUserSessionState(v13, v12) + 21040);
       if ( (*v11 & 4) != 0 )
       {
@@ -139,7 +139,7 @@ __int64 __fastcall anonymous_namespace_::xxxSendFocusMessages(__int64 a1, struct
         {
           v14 = *v4;
         }
-        xxxSendMessage(a2, 7LL, v14, 0LL);
+        xxxSendMessage((_SLIST_HEADER **)a2, 7LL, v14, 0LL);
       }
       if ( *(_QWORD *)(W32GetUserSessionState(v16, v15) + 20056)
         && (v21 = *(_QWORD *)(W32GetUserSessionState(v18, v17) + 20056), *(struct tagWND **)(v21 + 136) == a2) )
@@ -165,7 +165,7 @@ __int64 __fastcall anonymous_namespace_::xxxSendFocusMessages(__int64 a1, struct
       zzzDelegateInputFocusLostWindowEvent(v4, 16);
     }
     xxxWindowEvent(0x8005u, 0LL, -4, 0, 0);
-    xxxSendMessage(v4, 8LL, 0LL, 0LL);
+    xxxSendMessage((_SLIST_HEADER **)v4, 8LL, 0LL, 0LL);
     v5 = *(_DWORD **)(W32GetUserSessionState(v24, v23) + 21040);
     if ( (*v5 & 4) != 0 )
     {

@@ -17,7 +17,7 @@
 winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderPackageUninstallHandler *__fastcall winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderPackageUninstallHandler::RemoteDesktopProviderPackageUninstallHandler(
         winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderPackageUninstallHandler *this)
 {
-  __int64 *v2; // rax
+  struct IUnknown *v2; // rax
   _DWORD *v3; // rax
   char v4; // r8
   __int64 *v5; // rax
@@ -27,7 +27,7 @@ winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderPackageUni
   *(_QWORD *)this = 0LL;
   *((_QWORD *)this + 1) = 0LL;
   *((_QWORD *)this + 2) = 0LL;
-  v2 = winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v8);
+  v2 = (struct IUnknown *)winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v8);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, v2);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
   v3 = operator new(24LL);

@@ -97,15 +97,15 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
       }
     }
     *a4 = a2;
-    Microsoft::WRL::ComPtr<IUnknown>::operator=(*((__int64 **)v13 + 3), a2);
+    Microsoft::WRL::ComPtr<IUnknown>::operator=(*((IUnknown **)v13 + 3), (IUnknown *)a2);
     *(_QWORD *)(*((_QWORD *)v13 + 4) + 8 * ((__int64)(*((_QWORD *)v13 + 3) - *((_QWORD *)v13 + 2)) >> 3)) = a3;
     *((_QWORD *)v13 + 3) += 8LL;
     AcquireSRWLockExclusive((PSRWLOCK)(a1 + 8));
     v17 = (RTL_SRWLOCK *)(a1 + 8);
-    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, (char *)a1);
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, (RTL_SRWLOCK *)a1);
     Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
       (volatile signed __int32 **)a1,
-      (char *)&v19);
+      (RTL_SRWLOCK *)&v19);
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v17);
     v11 = 0;
   }

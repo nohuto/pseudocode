@@ -6,8 +6,8 @@
  *     KiStartPrcbThread
  */
 
-_QWORD *__fastcall KiStartPrcbThreads(__int64 a1)
+_QWORD *__fastcall KiStartPrcbThreads(struct _KPRCB *a1)
 {
-  KiStartPrcbThread(*(_QWORD *)(a1 + 14392), a1);
-  return KiStartPrcbThread(*(_QWORD *)(a1 + 36480), a1);
+  KiStartPrcbThread((__int64)a1->DpcDelegateThread, a1);
+  return KiStartPrcbThread((__int64)a1->SmtIsolationThread, a1);
 }

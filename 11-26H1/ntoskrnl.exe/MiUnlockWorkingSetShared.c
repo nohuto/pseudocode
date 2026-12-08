@@ -221,8 +221,7 @@ void __fastcall MiUnlockWorkingSetShared(__int64 a1, __int64 a2)
     {
       if ( KiIrqlFlags )
       {
-        LOBYTE(a2) = v2;
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), a2);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
       }
       __writecr8(v2);
     }

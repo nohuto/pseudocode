@@ -35,9 +35,9 @@ __int64 PopThermalTelemetryWorker()
       PopThermalUpdateActiveTimeTracking((__int64)(i + 63), v1);
       PopTraceThermalZoneActiveActivity((__int64)i);
     }
-    PopReleaseRwLock((signed __int64 *)i + 54);
+    PopReleaseRwLock((UNICODE_STRING *)i + 27);
   }
-  PopReleaseRwLock(&PopPolicyDeviceLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPolicyDeviceLock);
   PopCoolingTelemetryWorker();
   result = PopPowerLimitTelemetryWorker();
   _InterlockedExchange(&dword_140F0BF88, 0);

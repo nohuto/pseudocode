@@ -37,9 +37,9 @@ char __fastcall MiUnmapMdlCommon(ULONG_PTR a1, __int64 a2, int a3, __int64 a4, U
 {
   void *v7; // rax
   unsigned __int64 v8; // rdx
-  unsigned __int64 v9; // r15
+  ULONG_PTR v9; // r15
   int v10; // r13d
-  __int64 DemandZeroPte; // rdi
+  unsigned __int64 DemandZeroPte; // rdi
   unsigned __int64 v12; // rbx
   unsigned __int8 CurrentIrql; // al
   unsigned __int8 v14; // bp
@@ -64,11 +64,11 @@ char __fastcall MiUnmapMdlCommon(ULONG_PTR a1, __int64 a2, int a3, __int64 a4, U
   unsigned __int8 v33; // bp
   ULONG_PTR ContainingPageTable; // rax
   __int64 *ProcessorFlushList; // [rsp+30h] [rbp-B8h]
-  unsigned __int64 v36; // [rsp+38h] [rbp-B0h]
+  ULONG_PTR v36; // [rsp+38h] [rbp-B0h]
   unsigned __int64 *v37; // [rsp+40h] [rbp-A8h]
   unsigned __int64 v38; // [rsp+48h] [rbp-A0h]
   ULONG_PTR v39; // [rsp+50h] [rbp-98h]
-  unsigned __int64 v40; // [rsp+58h] [rbp-90h]
+  ULONG_PTR v40; // [rsp+58h] [rbp-90h]
   unsigned __int64 v41; // [rsp+58h] [rbp-90h]
   _QWORD *v42; // [rsp+60h] [rbp-88h]
   __int64 v43; // [rsp+68h] [rbp-80h]
@@ -76,7 +76,7 @@ char __fastcall MiUnmapMdlCommon(ULONG_PTR a1, __int64 a2, int a3, __int64 a4, U
   __int64 v45; // [rsp+78h] [rbp-70h]
   __int128 v46; // [rsp+80h] [rbp-68h] BYREF
   __int64 v47; // [rsp+90h] [rbp-58h]
-  unsigned int v48; // [rsp+F0h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v48; // [rsp+F0h] [rbp+8h] BYREF
   int v49; // [rsp+F8h] [rbp+10h]
   ULONG_PTR BugCheckParameter3; // [rsp+100h] [rbp+18h]
   __int64 v51; // [rsp+108h] [rbp+20h]
@@ -110,7 +110,7 @@ char __fastcall MiUnmapMdlCommon(ULONG_PTR a1, __int64 a2, int a3, __int64 a4, U
     DemandZeroPte = MiMakeDemandZeroPte(16);
     v43 = 4096LL;
   }
-  v48 = v8;
+  v48.Value = v8;
   v12 = v8;
   v38 = v8;
   CurrentIrql = KeGetCurrentIrql();
@@ -125,7 +125,7 @@ char __fastcall MiUnmapMdlCommon(ULONG_PTR a1, __int64 a2, int a3, __int64 a4, U
     }
     else
     {
-      v14 = MiLockWorkingSetShared(a2);
+      v14 = MiLockWorkingSetShared((_KPROCESS *)a2);
     }
   }
   else
@@ -163,11 +163,11 @@ char __fastcall MiUnmapMdlCommon(ULONG_PTR a1, __int64 a2, int a3, __int64 a4, U
         {
           goto LABEL_29;
         }
-        if ( v48 )
+        if ( v48.Value )
         {
-          MiDecreaseUsedPtes(v15, v12, v48);
+          MiDecreaseUsedPtes(v15, v12, v48.Value);
           v15 = (__int64)ProcessorFlushList;
-          v48 = 0;
+          v48.Value = 0;
         }
         MiFlushTbList(v15);
         MiUnlockPageTableInternal(a2, v12);
@@ -193,7 +193,7 @@ LABEL_29:
       {
         KeBugCheckEx(0xDAu, 0x10BuLL, a1, (unsigned int)BugCheckParameter3, BugCheckParameter4);
       }
-      ++v48;
+      ++v48.Value;
       *(_QWORD *)v9 = 0LL;
       MiInsertTbFlushEntry(v15, (__int64)((v9 << 25) - v16) >> 16, 1LL, 0);
       v18 = v17 >> 12;
@@ -205,7 +205,7 @@ LABEL_29:
       {
         KeBugCheckEx(0xDAu, 0x10EuLL, a1, (unsigned int)BugCheckParameter3, BugCheckParameter4);
       }
-      MiRewritePteWithLockBit(a2, 0LL, v37, DemandZeroPte);
+      MiRewritePteWithLockBit(a2, 0, (unsigned __int64)v37, DemandZeroPte);
       MiInsertLargeTbFlushEntry((__int64)ProcessorFlushList, 1, (unsigned __int64)v37++);
     }
     v42 = (_QWORD *)((char *)v42 + v43);
@@ -235,21 +235,20 @@ LABEL_29:
   {
     if ( v12 )
     {
-      if ( v48 )
+      if ( v48.Value )
       {
-        MiDecreaseUsedPtes(v23, v12, v48);
+        MiDecreaseUsedPtes(v23, v12, v48.Value);
       }
       MiUnlockPageTableInternal(a2, v12);
     }
     LOBYTE(v22) = v14;
-    result = MiUnlockWorkingSetShared(a2, v22);
+    MiUnlockWorkingSetShared(a2, v22);
   }
   else if ( v14 != 17 )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v22) = v14;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v22);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v14);
     }
     result = v14;
     __writecr8(v14);
@@ -266,7 +265,7 @@ LABEL_29:
     {
       v25 = ExAcquireSpinLockExclusive(&dword_140E34F28);
     }
-    MiSplitPageChain((__int64)&qword_140E34F38, BugCheckParameter4 >> 9, &v46);
+    MiSplitPageChain((__int64)&xmmword_140E34F38, BugCheckParameter4 >> 9, &v46);
     if ( v25 == 17 )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E34F28);
@@ -289,7 +288,7 @@ LABEL_29:
       }
       else
       {
-        result = MiLockWorkingSetShared(a2);
+        result = MiLockWorkingSetShared((_KPROCESS *)a2);
         LOBYTE(BugCheckParameter4) = result;
       }
     }
@@ -322,7 +321,7 @@ LABEL_69:
         if ( v10 || v24 == 2 )
         {
           v33 = 17;
-          v48 = 0;
+          v48.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)v30 + 6, 0x3FuLL) )
           {
             do
@@ -344,7 +343,7 @@ LABEL_69:
             LOBYTE(v31) = 2;
             KiRaiseIrqlProcessIrqlFlags(v33, v31);
           }
-          v48 = 0;
+          v48.Value = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)v30 + 6, 0x3FuLL) )
           {
             do
@@ -364,8 +363,7 @@ LABEL_69:
         {
           if ( KiIrqlFlags )
           {
-            LOBYTE(v26) = v33;
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v26);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v33);
           }
           result = v33;
           __writecr8(v33);
@@ -383,7 +381,7 @@ LABEL_69:
         MiUnlockPageTableInternal(a2, v29);
       }
       LOBYTE(v26) = BugCheckParameter4;
-      return MiUnlockWorkingSetShared(a2, v26);
+      MiUnlockWorkingSetShared(a2, v26);
     }
   }
   return result;

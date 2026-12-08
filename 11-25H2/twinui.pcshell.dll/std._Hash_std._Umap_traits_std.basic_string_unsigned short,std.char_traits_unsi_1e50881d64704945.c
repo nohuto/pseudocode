@@ -45,7 +45,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Pen
     v9 = a1 + 1;
     v7 = std::_Allocate<16,std::_Default_allocate_traits,0>(64LL);
     v10 = v7;
-    std::wstring::wstring((__int64)(v7 + 2), (__int64)a3);
+    std::wstring::wstring((__int64)(v7 + 2), (_RTL_CRITICAL_SECTION *)a3);
     *((_OWORD *)v7 + 3) = 0LL;
     v7[6] = 0LL;
     v7[7] = 0LL;

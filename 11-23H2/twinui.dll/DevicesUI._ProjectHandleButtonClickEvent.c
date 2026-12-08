@@ -25,7 +25,12 @@ void __fastcall DevicesUI::_ProjectHandleButtonClickEvent(struct IPopupBase **th
     if ( ID == (unsigned __int16)StrToID((__int64)L"secondscreen") )
     {
       memset(v7, 0, 24);
-      if ( Windows::Internal::ResourceString::FindAndSize(&_ImageBase, 0x256Eu, v6, (const unsigned __int16 **)&v9, &v8) )
+      if ( Windows::Internal::ResourceString::FindAndSize(
+             (HINSTANCE)&_ImageBase,
+             0x256Eu,
+             v6,
+             (const unsigned __int16 **)&v9,
+             &v8) )
       {
         Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
           (__int64)v7,

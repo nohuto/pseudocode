@@ -36,7 +36,7 @@ __int64 __fastcall WinRTInAppBackHandler::RuntimeClassInitialize(
   bool v13; // zf
   struct IApplicationView *v15; // [rsp+30h] [rbp-D0h] BYREF
   __int64 v16; // [rsp+38h] [rbp-C8h] BYREF
-  volatile signed __int32 *v17; // [rsp+40h] [rbp-C0h] BYREF
+  WinRTInAppBackHandler *v17; // [rsp+40h] [rbp-C0h] BYREF
   struct IApplicationView *v18; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v19; // [rsp+50h] [rbp-B0h] BYREF
   __int64 v20; // [rsp+58h] [rbp-A8h] BYREF
@@ -54,10 +54,10 @@ __int64 __fastcall WinRTInAppBackHandler::RuntimeClassInitialize(
     v21[0] = (volatile signed __int32 *)&BackTelemetry::InAppBackInvocation::`vftable';
     BackTelemetry::InAppBackInvocation::StartActivity((BackTelemetry::InAppBackInvocation *)v21, a2);
     Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
-      (__int64 *)this + 8,
-      (__int64)a3);
+      (RTL_SRWLOCK *)this + 8,
+      (struct IWICBitmapSource *)a3);
     v16 = 0LL;
-    v17 = (volatile signed __int32 *)this;
+    v17 = this;
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v16);
     v8 = Microsoft::WRL::Details::MakeAndInitialize<WinRTInAppBackHandler::AsyncCallResult,WinRTInAppBackHandler::AsyncCallResult,IApplicationView * &,WinRTInAppBackHandler *>(
            &v16,
@@ -73,11 +73,11 @@ __int64 __fastcall WinRTInAppBackHandler::RuntimeClassInitialize(
       v19 = v16;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v19);
       v9 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_82ff5c0de56be9a203c7c0f87bfa8e01_____lambda_82ff5c0de56be9a203c7c0f87bfa8e01___(
-             &v17,
+             (volatile signed __int32 **)&v17,
              &v18);
       v10 = (__int64)*v9;
       *v9 = 0LL;
-      v11 = v17;
+      v11 = (volatile signed __int32 *)v17;
       v20 = v10;
       if ( v17 )
       {

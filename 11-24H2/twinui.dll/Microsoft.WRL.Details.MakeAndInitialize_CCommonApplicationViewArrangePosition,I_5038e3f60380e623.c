@@ -34,7 +34,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CCommonApplication
   const struct _GUID *v18; // rcx
   __int64 v19; // r8
   const struct _GUID *v20; // r9
-  _DWORD *v21; // rdx
+  struct _GUID *v21; // rdx
   volatile int *v23; // [rsp+20h] [rbp-28h] BYREF
   tagRECT *v24; // [rsp+28h] [rbp-20h] BYREF
 

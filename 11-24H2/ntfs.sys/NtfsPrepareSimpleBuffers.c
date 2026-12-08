@@ -71,7 +71,7 @@ __int64 __fastcall NtfsPrepareSimpleBuffers(
   __int64 v46; // rax
   void **v47; // r15
   unsigned int *v48; // r14
-  unsigned int v49; // ecx
+  ULONG v49; // ecx
   ULONG *v50; // rdx
   __int64 v51; // r8
   __int64 v52; // r9
@@ -100,8 +100,8 @@ __int64 __fastcall NtfsPrepareSimpleBuffers(
   char v75; // [rsp+58h] [rbp-80h]
   int v76; // [rsp+5Ch] [rbp-7Ch]
   _MDL *v77; // [rsp+60h] [rbp-78h] BYREF
-  ULONG *v78; // [rsp+68h] [rbp-70h]
-  unsigned int *v79; // [rsp+70h] [rbp-68h]
+  __int64 v78; // [rsp+68h] [rbp-70h]
+  __int64 v79; // [rsp+70h] [rbp-68h]
   __int64 v80; // [rsp+78h] [rbp-60h] BYREF
   __int64 v81; // [rsp+80h] [rbp-58h]
   LONGLONG v82[2]; // [rsp+88h] [rbp-50h] BYREF
@@ -182,8 +182,7 @@ LABEL_2:
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000810, 0xC0FC3u);
     }
-    NtfsRaiseStatusInternal(a1, -1073739760, 0, 0, 790467LL);
-    __debugbreak();
+    NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC0000810, 0LL, 0LL, 790467LL);
   }
 LABEL_7:
   if ( *(_BYTE *)(a8 + 111) == (_BYTE)BugCheckOnFailure )
@@ -264,9 +263,9 @@ LABEL_63:
     }
     v49 = *v48;
     v50 = (ULONG *)(a8 + 40);
-    v78 = (ULONG *)(a8 + 40);
+    v78 = a8 + 40;
     v77 = BugCheckOnFailure;
-    v79 = (unsigned int *)(a8 + 40);
+    v79 = a8 + 40;
     if ( v19 <= v49 )
     {
       if ( v46 )
@@ -277,8 +276,7 @@ LABEL_68:
           v19 = *v48;
           if ( !v85 )
           {
-            NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 790571LL);
-            __debugbreak();
+            NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 790571LL);
           }
         }
         else if ( !v85 )
@@ -294,8 +292,7 @@ LABEL_71:
             {
               NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000009A, 0xC104Au);
             }
-            NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 790602LL);
-            __debugbreak();
+            NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000009A, 0LL, 0LL, 790602LL);
           }
           v61 = *(unsigned int *)(a3 + 200);
           v62 = *(unsigned int *)(a8 + 64);
@@ -368,8 +365,12 @@ LABEL_71:
               {
                 NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0xC10CBu);
               }
-              NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a3 + 184) + 8, *(_QWORD *)(a3 + 184), 790731LL);
-              __debugbreak();
+              NtfsRaiseStatusInternal(
+                (_LIST_ENTRY *)a1,
+                0xC0000102,
+                (__int64 *)(*(_QWORD *)(a3 + 184) + 8LL),
+                *(_LIST_ENTRY **)(a3 + 184),
+                790731LL);
             }
           }
           NtfsTransformUsaBlock(*(PMDL *)(a8 + 48), a3, v51, *(char **)(a8 + 32), v19, *(_DWORD *)(a8 + 64));
@@ -380,16 +381,16 @@ LABEL_80:
         LODWORD(v77) = 0;
         goto LABEL_11;
       }
-      v78 = (ULONG *)(a8 + 40);
-      v79 = (unsigned int *)(a8 + 40);
+      v78 = a8 + 40;
+      v79 = a8 + 40;
       v47 = (void **)(a8 + 32);
     }
     if ( *(_QWORD *)(a8 + 48) )
     {
       v11->MdlAddress->ByteCount = v49;
-      NtfsDeleteMdlAndBuffer(*(_QWORD *)(a3 + 192), (__int64)v11->MdlAddress, *v47);
-      v48 = v79;
-      v50 = v78;
+      NtfsDeleteMdlAndBuffer(*(_QWORD *)(a3 + 192), v11->MdlAddress, *v47);
+      v48 = (unsigned int *)v79;
+      v50 = (ULONG *)v78;
       a2->MdlAddress = *(PMDL *)(a8 + 48);
       a2->UserBuffer = *(PVOID *)(a8 + 56);
       *(_QWORD *)(a8 + 48) = 0LL;
@@ -456,8 +457,12 @@ LABEL_12:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0xC113Au);
         }
-        NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a3 + 184) + 8, *(_QWORD *)(a3 + 184), 790842LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(
+          (_LIST_ENTRY *)a1,
+          0xC0000102,
+          (__int64 *)(*(_QWORD *)(a3 + 184) + 8LL),
+          *(_LIST_ENTRY **)(a3 + 184),
+          790842LL);
       }
     }
     if ( !v73 )
@@ -468,10 +473,9 @@ LABEL_12:
     {
       if ( !v85 )
       {
-        NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 790888LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC00000D8, 0LL, 0LL, 790888LL);
       }
-      v58 = (int)v78;
+      v58 = v78;
       if ( (_DWORD)v78 )
       {
         result = v74;
@@ -480,12 +484,12 @@ LABEL_12:
       *(_QWORD *)(a8 + 68) = 0LL;
 LABEL_105:
       *(_BYTE *)(a8 + 110) = 1;
-      NtfsDeallocateCompressionBuffer(a1, (__int64)a2, a8, 1);
+      NtfsDeallocateCompressionBuffer(a1, a2, a8, 1);
       return 0xFFFFFFFFLL;
     }
     if ( *(_QWORD *)(a8 + 48) && !v83 )
     {
-      NtfsDeallocateCompressionBuffer(a1, (__int64)a2, a8, 1);
+      NtfsDeallocateCompressionBuffer(a1, a2, a8, 1);
       v26 = *(_DWORD *)(a8 + 64);
       LODWORD(v77) = v26;
     }
@@ -516,7 +520,7 @@ LABEL_21:
     v29 = v27 << *(_BYTE *)(v28 + 488);
     if ( v29 - (unsigned __int64)(unsigned int)v79 < v19 )
     {
-      v30 = v29 - (_DWORD)v79;
+      v30 = v29 - v79;
       if ( !v30 )
       {
         NtfsAttachCorruption_BadOrOrphanFRS(
@@ -532,8 +536,12 @@ LABEL_21:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0xC11DCu);
         }
-        NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a3 + 184) + 8, *(_QWORD *)(a3 + 184), 791004LL);
-        __debugbreak();
+        NtfsRaiseStatusInternal(
+          (_LIST_ENTRY *)a1,
+          0xC0000102,
+          (__int64 *)(*(_QWORD *)(a3 + 184) + 8LL),
+          *(_LIST_ENTRY **)(a3 + 184),
+          791004LL);
       }
     }
     else
@@ -559,8 +567,12 @@ LABEL_21:
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC0000102, 0xC11F0u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a3 + 184) + 8, *(_QWORD *)(a3 + 184), 791024LL);
-      __debugbreak();
+      NtfsRaiseStatusInternal(
+        (_LIST_ENTRY *)a1,
+        0xC0000102,
+        (__int64 *)(*(_QWORD *)(a3 + 184) + 8LL),
+        *(_LIST_ENTRY **)(a3 + 184),
+        791024LL);
     }
     if ( v19 != v30 || *a7 )
     {
@@ -601,7 +613,7 @@ LABEL_21:
     {
       goto LABEL_40;
     }
-    LODWORD(v78) = v30 + (_DWORD)v78;
+    LODWORD(v78) = v30 + v78;
     *(_DWORD *)(v36 + 8 * v37) = v33;
     *(_DWORD *)(*(_QWORD *)(a8 + 80) + 16LL * (unsigned int)(*a7)++ + 4) = v30;
 LABEL_36:
@@ -636,7 +648,7 @@ LABEL_40:
   }
   else
   {
-    NtfsFillIrpBuffer(a1, (__int64)a2, v30, v26, 0);
+    NtfsFillIrpBuffer(a1, a2, v30, v26, 0);
     if ( (a2->Flags & 2) != 0
       && (*(_BYTE *)(a3 + 4) & 0x20) != 0
       && (*(_WORD *)(a3 + 460) & 0x80FF) == 0x8000
@@ -647,8 +659,7 @@ LABEL_40:
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000007F, 0xC1269u);
       }
-      NtfsRaiseStatusInternal(a1, -1073741697, 0, 0, 791145LL);
-      JUMPOUT(0x140060BAELL);
+      NtfsRaiseStatusInternal((_LIST_ENTRY *)a1, 0xC000007F, 0LL, 0LL, 791145LL);
     }
     v59 = *(_DWORD *)(a8 + 68);
     *(_DWORD *)(a8 + 72) = v59;
@@ -657,7 +668,7 @@ LABEL_40:
   }
   if ( v73 )
   {
-    v58 = (int)v78;
+    v58 = v78;
 LABEL_104:
     if ( !v58 )
     {

@@ -10,7 +10,7 @@
  *     MmGetSessionIdEx
  */
 
-__int64 __fastcall MiLockDriverMappings(__int64 a1)
+__int64 __fastcall MiLockDriverMappings(struct _KTHREAD *a1)
 {
   struct _KTHREAD *CurrentThread; // rdi
   __int64 v2; // rbx
@@ -23,13 +23,13 @@ __int64 __fastcall MiLockDriverMappings(__int64 a1)
   signed __int32 v9; // ett
   unsigned int v10; // [rsp+30h] [rbp+8h]
 
-  --*(_WORD *)(a1 + 486);
+  --a1->SpecialApcDisable;
   CurrentThread = KeGetCurrentThread();
   v2 = 0LL;
   _disable();
   LODWORD(result) = CurrentThread->AbEntrySummary;
   if ( CurrentThread->AbEntrySummary
-    || (result = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread), (_DWORD)result) )
+    || (result = KiAbTryReclaimOrphanedEntries((__int64)a1, CurrentThread), (_DWORD)result) )
   {
     _BitScanForward(&v4, result);
     v10 = v4;
@@ -48,7 +48,7 @@ __int64 __fastcall MiLockDriverMappings(__int64 a1)
       while ( v9 != v8 );
       if ( (v8 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
@@ -67,7 +67,7 @@ __int64 __fastcall MiLockDriverMappings(__int64 a1)
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140C659F8, 0LL) )
   {
-    result = ExfAcquirePushLockExclusiveEx(&qword_140C659F8, v2, &qword_140C659F8);
+    result = ExfAcquirePushLockExclusiveEx(&qword_140C659F8, (__int64 *)v2, (__int64)&qword_140C659F8);
   }
   if ( v2 )
   {

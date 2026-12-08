@@ -17,10 +17,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<HS
 {
   int Size; // edi
   __int64 v7; // rcx
-  int v8; // eax
-  __int64 v9; // rbx
-  __int64 v10; // rbx
-  __int64 v12; // [rsp+48h] [rbp+10h] BYREF
+  int Ptr; // eax
+  PVOID v9; // rbx
+  PVOID v10; // rbx
+  RTL_SRWLOCK v12; // [rsp+48h] [rbp+10h] BYREF
 
   *a2 = 0LL;
   *a3 = 0LL;
@@ -31,8 +31,8 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<HS
     if ( Size >= 0 )
     {
       Size = 0;
-      LODWORD(v12) = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 48) + 40LL) + 12LL);
-      if ( (_DWORD)v12 )
+      LODWORD(v12.Ptr) = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 48) + 40LL) + 12LL);
+      if ( LODWORD(v12.Ptr) )
       {
         v7 = *(_QWORD *)(a1 + 56);
         if ( v7 )
@@ -44,26 +44,26 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<HS
           {
             return (unsigned int)Size;
           }
-          v8 = v12;
+          Ptr = (int)v12.Ptr;
         }
         else
         {
-          v8 = 0;
+          Ptr = 0;
         }
-        if ( v8 )
+        if ( Ptr )
         {
-          v12 = *(_QWORD *)(a1 + 48);
-          v9 = v12;
+          v12.Ptr = *(PVOID *)(a1 + 48);
+          v9 = v12.Ptr;
           Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v12);
-          v12 = 0LL;
-          *a2 = v9;
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
-          v12 = *(_QWORD *)(a1 + 56);
-          v10 = v12;
+          v12.Ptr = 0LL;
+          *a2 = (__int64)v9;
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
+          v12.Ptr = *(PVOID *)(a1 + 56);
+          v10 = v12.Ptr;
           Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v12);
-          v12 = 0LL;
-          *a3 = v10;
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
+          v12.Ptr = 0LL;
+          *a3 = (__int64)v10;
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
         }
       }
     }

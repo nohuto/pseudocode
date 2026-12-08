@@ -15,16 +15,16 @@ __int64 __fastcall CVirtualDesktopManager::OnPinnedViewAddedInternal(
   CVirtualDesktopManager *v2; // r9
   int v3; // eax
   unsigned int v4; // ebx
-  _QWORD *v6[3]; // [rsp+20h] [rbp-18h] BYREF
+  struct tagRECT v6; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   struct IApplicationView *v8; // [rsp+48h] [rbp+10h] BYREF
 
   v8 = a2;
   _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-    v6,
+    &v6,
     (__int64)this - 8,
     (__int64)&v8);
-  v3 = CVirtualDesktopManager::_OnViewAdded__lambda_a9ed13be0d0556ae8dd21a5a7b7c9133___(v2, v8, v6);
+  v3 = CVirtualDesktopManager::_OnViewAdded__lambda_a9ed13be0d0556ae8dd21a5a7b7c9133___(v2, v8, &v6);
   v4 = v3;
   if ( v3 < 0 )
   {

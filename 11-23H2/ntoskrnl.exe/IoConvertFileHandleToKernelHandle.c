@@ -20,7 +20,7 @@ NTSTATUS __fastcall IoConvertFileHandleToKernelHandle(void *a1, KPROCESSOR_MODE 
   _QWORD *v5; // r14
   NTSTATUS result; // eax
   PVOID v10; // rsi
-  NTSTATUS v11; // ebx
+  int v11; // ebx
   int v12; // eax
   HANDLE v13; // rdi
   HANDLE Handle[2]; // [rsp+40h] [rbp-10h] BYREF
@@ -64,7 +64,7 @@ NTSTATUS __fastcall IoConvertFileHandleToKernelHandle(void *a1, KPROCESSOR_MODE 
           }
           else
           {
-            v11 = STATUS_OBJECT_TYPE_MISMATCH;
+            v11 = -1073741788;
             ObCloseHandle(v13, 0);
           }
           ObfDereferenceObject(Object);
@@ -78,7 +78,7 @@ NTSTATUS __fastcall IoConvertFileHandleToKernelHandle(void *a1, KPROCESSOR_MODE 
     else
     {
       v10 = Object;
-      v11 = STATUS_ACCESS_DENIED;
+      v11 = -1073741790;
     }
     ObfDereferenceObject(v10);
     return v11;

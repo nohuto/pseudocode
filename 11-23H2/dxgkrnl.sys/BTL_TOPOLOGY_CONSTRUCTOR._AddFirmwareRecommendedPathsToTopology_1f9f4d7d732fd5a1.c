@@ -19,7 +19,7 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_AddFirmwareRecommendedPathsToTopol
 {
   __int64 v4; // rbx
   __int64 v5; // rax
-  struct DMMVIDPN *v6; // rbx
+  _LIST_ENTRY *Flink; // rbx
   int v7; // ebx
   CCD_BTL *v8; // rax
   void **v9; // rcx
@@ -36,24 +36,23 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_AddFirmwareRecommendedPathsToTopol
   __int64 v21; // [rsp+74h] [rbp+1Bh]
   __int64 v22; // [rsp+80h] [rbp+27h]
   struct D3DKMT_GETPATHSMODALITY *v23; // [rsp+C8h] [rbp+6Fh] BYREF
-  struct DMMVIDPN *v24; // [rsp+D0h] [rbp+77h] BYREF
-  __int64 v25; // [rsp+D8h] [rbp+7Fh] BYREF
+  _LIST_ENTRY v24; // [rsp+D0h] [rbp+77h] BYREF
 
   v4 = *(_QWORD *)(*((_QWORD *)a2 + 365) + 104LL);
-  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v25, v4);
+  EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>((__int64)&v24.Blink, v4);
   v5 = *(_QWORD *)(v4 + 320);
-  v24 = 0LL;
+  v24.Flink = 0LL;
   if ( v5 )
   {
     _InterlockedIncrement((volatile signed __int32 *)(v5 + 32));
   }
-  auto_rc<DMMVIDPN>::reset((__int64 *)&v24, *(_QWORD *)(v4 + 320));
-  v6 = v24;
-  if ( v24 )
+  auto_rc<DMMVIDPN>::reset(&v24, *(_QWORD *)(v4 + 320));
+  Flink = v24.Flink;
+  if ( v24.Flink )
   {
     v23 = 0LL;
     v8 = CCD_BTL::Global();
-    v7 = CCD_BTL::ConvertVidPnToPathsModality(v8, v6, &v23);
+    v7 = CCD_BTL::ConvertVidPnToPathsModality(v8, (struct DMMVIDPN *)Flink, &v23);
     if ( v7 >= 0 )
     {
       v9 = *this;
@@ -91,7 +90,7 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_AddFirmwareRecommendedPathsToTopol
     WdLogSingleEntry1(3LL, (__int64)a2);
     v7 = -1073741275;
   }
-  auto_rc<DMMVIDPN>::reset((__int64 *)&v24, 0LL);
-  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v25 + 40));
+  auto_rc<DMMVIDPN>::reset(&v24, 0LL);
+  DXGFASTMUTEX::Release((DXGFASTMUTEX *)&v24.Blink[2].Blink);
   return (unsigned int)v7;
 }

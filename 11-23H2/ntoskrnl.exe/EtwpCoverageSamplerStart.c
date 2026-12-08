@@ -27,7 +27,7 @@ __int64 __fastcall EtwpCoverageSamplerStart(_DWORD *Object)
   unsigned __int16 v4; // r12
   _QWORD *Table; // rax
   int ImageNotifyRoutine; // edi
-  PVOID *v7; // rdx
+  _DWORD **v7; // rdx
   unsigned int v8; // ecx
   unsigned int v9; // edi
   int v10; // eax
@@ -53,7 +53,7 @@ __int64 __fastcall EtwpCoverageSamplerStart(_DWORD *Object)
     goto LABEL_30;
   }
   ++Object[424];
-  v7 = (PVOID *)*((_QWORD *)Object + 211);
+  v7 = (_DWORD **)*((_QWORD *)Object + 211);
   if ( *v7 != Object + 420 )
   {
     __fastfail(3u);
@@ -111,7 +111,7 @@ LABEL_16:
     qword_140C31D18 = (__int64)Object;
     _InterlockedExchange64((volatile __int64 *)&stru_140C31D20, 0LL);
     Object[415] |= 1u;
-    ImageNotifyRoutine = PsSetLoadImageNotifyRoutineEx(EtwpCovSampImageNotify, 0LL);
+    ImageNotifyRoutine = PsSetLoadImageNotifyRoutineEx((PLOAD_IMAGE_NOTIFY_ROUTINE)EtwpCovSampImageNotify, 0LL);
     if ( ImageNotifyRoutine >= 0 )
     {
       Object[415] |= 2u;
@@ -156,7 +156,7 @@ LABEL_30:
     qword_140C31D08 = 0LL;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EtwpCovSampGlobals, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)&EtwpCovSampGlobals);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&EtwpCovSampGlobals);
     }
     KeAbPostRelease((ULONG_PTR)&EtwpCovSampGlobals);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

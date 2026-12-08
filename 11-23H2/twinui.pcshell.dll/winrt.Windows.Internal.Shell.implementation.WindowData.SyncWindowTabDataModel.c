@@ -83,7 +83,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::WindowData::
   v26 = 0LL;
   v28 = 0LL;
   winrt::impl::consume_Windows_Internal_UI_Shell_IWindowTabDataModel<winrt::Windows::Internal::UI::Shell::IWindowTabDataModel>::Tabs(
-    (__int64 *)(a1 + 16),
+    (RTL_SRWLOCK *)(a1 + 16),
     &v24);
   v5 = 0;
   v6 = winrt::impl::consume_Windows_Foundation_Collections_IVectorView<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::UI::Shell::WindowTabView>,winrt::Windows::Internal::UI::Shell::WindowTabView>::Size((__int64 *)&v24);

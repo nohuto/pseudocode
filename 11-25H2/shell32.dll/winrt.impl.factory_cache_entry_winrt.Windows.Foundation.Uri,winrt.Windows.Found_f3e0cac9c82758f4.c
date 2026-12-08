@@ -22,7 +22,7 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Foundation::
 {
   __int64 *v6; // [rsp+20h] [rbp-39h] BYREF
   signed int v7; // [rsp+28h] [rbp-31h] BYREF
-  _QWORD *v8; // [rsp+30h] [rbp-29h] BYREF
+  __int64 v8; // [rsp+30h] [rbp-29h] BYREF
   signed int v9; // [rsp+3Ch] [rbp-1Dh] BYREF
   _QWORD v10[3]; // [rsp+40h] [rbp-19h] BYREF
   unsigned int v11; // [rsp+58h] [rbp-1h] BYREF
@@ -31,7 +31,7 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Foundation::
   __int64 *v14; // [rsp+90h] [rbp+37h] BYREF
   __int64 v15; // [rsp+98h] [rbp+3Fh] BYREF
 
-  v8 = a2;
+  v8 = (__int64)a2;
   v10[0] = L"Windows.Foundation.Uri";
   v10[1] = 22LL;
   winrt::param::hstring::hstring((winrt::param::hstring *)v13, (__int64)v10);
@@ -51,9 +51,9 @@ _QWORD *__fastcall winrt::impl::factory_cache_entry<winrt::Windows::Foundation::
           v14,
           &winrt::impl::guid_v<winrt::impl::IAgileObject>,
           &v15),
-        (v8 = (_QWORD *)v15) != 0LL) )
+        (v8 = v15) != 0) )
   {
-    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v8);
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(&v8);
     v10[2] = &qword_18075F718;
     _InterlockedIncrement64(&qword_18075F718);
     if ( !_InterlockedCompareExchange64(

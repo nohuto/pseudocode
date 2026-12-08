@@ -53,7 +53,7 @@ _NET_BUFFER_LIST *__fastcall ndisEmptyPeriodicReceivesQueue(struct _NDIS_MINIPOR
       if ( BYTE1(dword_1C00F76B0) )
       {
         v7 = 1;
-        ndisTracePeriodicReceivesStart((__int64)a1);
+        ndisTracePeriodicReceivesStart(a1);
         Clock = WmiGetClock(0LL, 0LL);
       }
       else
@@ -65,7 +65,7 @@ _NET_BUFFER_LIST *__fastcall ndisEmptyPeriodicReceivesQueue(struct _NDIS_MINIPOR
       if ( v7 )
       {
         v10 = WmiGetClock(0LL, 0LL);
-        ndisTracePeriodicReceivesEnd((__int64)a1, v10 - Clock, v9);
+        ndisTracePeriodicReceivesEnd(a1, v10 - Clock, v9);
       }
     }
     KeAcquireSpinLockAtDpcLevel(p_SpinLock);

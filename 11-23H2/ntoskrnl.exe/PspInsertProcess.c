@@ -88,7 +88,7 @@ __int64 __fastcall PspInsertProcess(
     *v16 = v17;
     qword_140C38328 = Object + 137;
     Object[287] = ++PspProcessSequenceNumber;
-    PspUnlockProcessListExclusive((__int64)CurrentThread);
+    PspUnlockProcessListExclusive(CurrentThread);
     if ( (*(_DWORD *)(Process + 1124) & 8) != 0 )
     {
       AccessState = -1073741558;
@@ -150,7 +150,7 @@ LABEL_21:
               {
                 if ( (_InterlockedExchangeAdd64(Object + 135, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
                 {
-                  ExfTryToWakePushLock(Object + 135);
+                  ExfTryToWakePushLock((_EX_RUNDOWN_REF *)Object + 135);
                 }
                 KeAbPostRelease((ULONG_PTR)(Object + 135));
                 KeLeaveCriticalRegionThread((__int64)CurrentThread);
@@ -173,7 +173,7 @@ LABEL_21:
   {
     if ( (_InterlockedExchangeAdd64(Object + 135, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock(Object + 135);
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)Object + 135);
     }
     KeAbPostRelease((ULONG_PTR)(Object + 135));
     KeLeaveCriticalRegionThread((__int64)CurrentThread);

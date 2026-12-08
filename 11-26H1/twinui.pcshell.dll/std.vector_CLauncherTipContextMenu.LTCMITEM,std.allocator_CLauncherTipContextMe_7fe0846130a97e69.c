@@ -6,7 +6,7 @@
  *     ??$_Copy_memmove@PEAW4CollectionOfficeSKU@CuratedTileCollections@UnifiedTile@Shell@WindowsInternal@@PEAW412345@@std@@YAPEAW4CollectionOfficeSKU@CuratedTileCollections@UnifiedTile@Shell@WindowsInternal@@PEAW412345@00@Z
  */
 
-_QWORD *__fastcall std::vector<CLauncherTipContextMenu::LTCMITEM>::erase(__int64 a1, _QWORD *a2, __int64 a3)
+_QWORD *__fastcall std::vector<CLauncherTipContextMenu::LTCMITEM>::erase(__int64 a1, PROPERTYKEY *a2, __int64 a3)
 {
   _QWORD *result; // rax
 
@@ -15,7 +15,7 @@ _QWORD *__fastcall std::vector<CLauncherTipContextMenu::LTCMITEM>::erase(__int64
     *(_QWORD *)(a1 + 8),
     (void *)a3);
   *(_QWORD *)(a1 + 8) -= 12LL;
-  result = a2;
-  *a2 = a3;
+  result = &a2->fmtid.Data1;
+  *(_QWORD *)&a2->fmtid.Data1 = a3;
   return result;
 }

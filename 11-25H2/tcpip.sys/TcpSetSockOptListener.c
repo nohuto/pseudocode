@@ -252,7 +252,8 @@ LABEL_10:
             v42[15] = v36;
             v20 = *(_QWORD *)(v34 + 48);
             v42[12] = v19;
-            v42[7] = (__int64 *)__PAIR64__(a5, a4);
+            LODWORD(v42[7]) = a4;
+            HIDWORD(v42[7]) = a5;
             v42[8] = (__int64 *)a6;
             LODWORD(v42[9]) = a7;
             v42[1] = 0LL;

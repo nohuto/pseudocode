@@ -17,13 +17,13 @@ __int64 *__fastcall wil::MakeAgileCallback<Windows::Foundation::ITypedEventHandl
   __int64 v4; // rax
   const char *v5; // r9
   __int128 v7; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v8; // [rsp+40h] [rbp-28h] BYREF
+  HSTRING_HEADER v8; // [rsp+40h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  __int64 v10; // [rsp+78h] [rbp+10h] BYREF
+  HSTRING_HEADER v10; // [rsp+78h] [rbp+10h] BYREF
 
-  v10 = *a2;
+  v10.Reserved.Reserved1 = (PVOID)*a2;
   v7 = *a3;
-  v4 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_((__int64)&v8, &v10, &v7);
+  v4 = _lambda_c32e551f784b1f43054f6a980ee0d325_::_lambda_c32e551f784b1f43054f6a980ee0d325_(&v8, &v10, &v7);
   Microsoft::WRL::Callback<Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::ITypedEventHandler<Windows::UI::Internal::Input::DevicePosture *,Windows::UI::Internal::Input::DevicePostureChangedArgs *>,Microsoft::WRL::FtmBase>,_lambda_a74800149c845e99b48073744b719476_>(
     a1,
     v4);

@@ -26,7 +26,7 @@ __int64 __fastcall MmExtendSection(__int64 a1, LARGE_INTEGER *a2, int a3)
 {
   unsigned __int64 v6; // rax
   ULONG_PTR v7; // rbx
-  __int64 QuadPart; // r12
+  LONGLONG QuadPart; // r12
   __int64 v10; // rdi
   unsigned __int64 v11; // r14
   _QWORD *v12; // r12
@@ -40,7 +40,7 @@ __int64 __fastcall MmExtendSection(__int64 a1, LARGE_INTEGER *a2, int a3)
   unsigned __int64 v20; // rax
   unsigned __int64 v21; // rax
   struct _FILE_OBJECT *v22; // r15
-  LARGE_INTEGER v23; // r14
+  __int64 v23; // r14
   int v24; // eax
   _OWORD v25[3]; // [rsp+30h] [rbp-38h] BYREF
   LARGE_INTEGER FileSize; // [rsp+B0h] [rbp+48h] BYREF
@@ -81,13 +81,13 @@ __int64 __fastcall MmExtendSection(__int64 a1, LARGE_INTEGER *a2, int a3)
     v19 = FsRtlGetFileSize(v22, &FileSize);
     if ( v19 >= 0 )
     {
-      v23 = FileSize;
+      v23 = FileSize.QuadPart;
       if ( a2->QuadPart <= (unsigned __int64)FileSize.QuadPart )
       {
 LABEL_25:
         if ( *(_QWORD *)(v10 + 32) )
         {
-          MiIncreaseExtendInfo(v10, v23.QuadPart);
+          MiIncreaseExtendInfo(v10, v23);
         }
         MiUnlockControlAreaSectionExtend(v7, (__int64)v25);
         MiDereferenceControlAreaFile(v7, (ULONG_PTR)v22);
@@ -152,7 +152,7 @@ LABEL_8:
       }
       if ( (*(_DWORD *)(a1 + 60) & 0x44) != 0 )
       {
-        v23 = *a2;
+        v23 = a2->QuadPart;
         FileSize = *a2;
         v24 = FsRtlSetFileSize(v22, (__int64 *)&FileSize);
         if ( v24 >= 0 )

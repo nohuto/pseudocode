@@ -46,7 +46,7 @@ __int64 __fastcall SpatialPolicy::OnPropertyChange(
   }
   if ( !v7 )
   {
-    GetSpatialSettingsMonitoringPKey((__int64)&qword_1801CFE38, (__int64)a2, (__int64)a3, a4);
+    GetSpatialSettingsMonitoringPKey((struct _tagpropertykey *)&qword_1801CFE38, (__int64)a2, (__int64)a3, a4);
   }
   if ( dword_1801CEA84 == -1 )
   {
@@ -78,10 +78,11 @@ __int64 __fastcall SpatialPolicy::OnPropertyChange(
     return 0LL;
   }
   v19 = 0LL;
-  ContainerId = ((__int64 (__fastcall *)(struct IMMDevice *, _QWORD, __int64 **))a2->lpVtbl->OpenPropertyStore)(
+  ContainerId = ((__int64 (__fastcall *)(struct IMMDevice *, _QWORD, __int64 **, __int64))a2->lpVtbl->OpenPropertyStore)(
                   a2,
                   0LL,
-                  &v19);
+                  &v19,
+                  a4);
   v11 = ContainerId;
   if ( ContainerId < 0 )
   {

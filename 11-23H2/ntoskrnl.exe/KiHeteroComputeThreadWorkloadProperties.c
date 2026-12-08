@@ -26,7 +26,7 @@ __int64 __fastcall KiHeteroComputeThreadWorkloadProperties(__int64 a1, __int64 a
   v5 = v4;
   if ( v4 != (unsigned __int8)*(_DWORD *)(a1 + 512) )
   {
-    KiSetThreadQosLevelUnsafe(a1, v4);
+    KiSetThreadQosLevelUnsafe((struct _KTHREAD *)a1, v4);
   }
   v6 = *(unsigned __int8 *)(a1 + 125);
   v7 = v10;

@@ -21,7 +21,7 @@ __int64 __fastcall CTrustedComponentForegroundControl::s_CreateInstance(
   CTrustedComponentForegroundControl *v6; // rbx
   const struct _GUID *v7; // r10
   int CanCastTo; // eax
-  volatile int *v9; // rdx
+  GUID *v9; // rdx
   _DWORD *v10; // r10
   unsigned int v11; // edi
   void *v12; // r8
@@ -61,11 +61,11 @@ __int64 __fastcall CTrustedComponentForegroundControl::s_CreateInstance(
     *a3 = v12;
     v11 = 0;
 LABEL_7:
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
   }
 LABEL_8:
   Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,IMultitaskingViewTaskCallback>::Release(
     (__int64)v6,
-    v9);
+    (volatile int *)v9);
   return v11;
 }

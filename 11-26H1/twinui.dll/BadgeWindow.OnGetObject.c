@@ -17,7 +17,7 @@ LONG_PTR __fastcall BadgeWindow::OnGetObject(BadgeWindow *this, WPARAM a2, __int
   __int64 v8; // r15
   __int64 (__fastcall *v9)(__int64, _QWORD, IRawElementProviderSimple **); // rbx
   int v10; // eax
-  _QWORD v12[5]; // [rsp+20h] [rbp-28h] BYREF
+  tagTRACKMOUSEEVENT v12; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   IRawElementProviderSimple *el; // [rsp+60h] [rbp+18h] BYREF
 
@@ -28,9 +28,9 @@ LONG_PTR __fastcall BadgeWindow::OnGetObject(BadgeWindow *this, WPARAM a2, __int
     el = 0LL;
     wil::locked_struct<EnterpriseChromeServiceProvider::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::lock(
       (__int64)this + 32,
-      v12);
-    v8 = *(_QWORD *)v12[0];
-    if ( *(_QWORD *)v12[0] )
+      &v12);
+    v8 = **(_QWORD **)&v12.cbSize;
+    if ( **(_QWORD **)&v12.cbSize )
     {
       v9 = *(__int64 (__fastcall **)(__int64, _QWORD, IRawElementProviderSimple **))(*(_QWORD *)v8 + 64LL);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&el);
@@ -49,7 +49,7 @@ LONG_PTR __fastcall BadgeWindow::OnGetObject(BadgeWindow *this, WPARAM a2, __int
           (const char *)(unsigned int)v10);
       }
     }
-    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)v12);
+    wil::data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>::~data_control<CompactOverlayManager::ThreadSafeData,wil::details::Feature_AlwaysEnabled>((__int64)&v12);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&el);
   }
   return v7;

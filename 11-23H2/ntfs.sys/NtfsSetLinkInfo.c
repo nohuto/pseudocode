@@ -385,7 +385,7 @@ LABEL_43:
       return 3221225485LL;
     }
     v26 = Irp;
-    if ( byte_1C00A85D2 || NtfsEffectiveMode((__int64)Irp) != 1 || (*(_WORD *)(a5 + 104) & 0x310) != 0 )
+    if ( byte_1C00A85D2 || NtfsEffectiveMode(Irp) != 1 || (*(_WORD *)(a5 + 104) & 0x310) != 0 )
     {
       v31 = v109;
     }
@@ -486,7 +486,7 @@ LABEL_43:
       NtfsPostUsnChangeWithOverrideOption(a1, v34, 0x80000000, 0, 0LL, 0LL, 0LL);
       NtfsCheckpointCurrentTransaction(a1);
     }
-    NtfsFindTargetElements((_LIST_ENTRY *)a1, (__int64)FileObject, *((__int64 *)&v111 + 1), v136, &v140, &v130, Buf1);
+    NtfsFindTargetElements((_LIST_ENTRY *)a1, FileObject, *((__int64 *)&v111 + 1), v136, &v140, &v130, Buf1);
     v36 = (unsigned __int16)Buf1[0];
     if ( LOWORD(Buf1[0]) > 0x1FEu
       || (IsFileNameValid = NtfsIsFileNameValid((unsigned __int16 *)Buf1, 0), v38 = 0, !IsFileNameValid) )
@@ -551,7 +551,7 @@ LABEL_43:
     if ( *(int *)(v41 + 176) < 0 )
     {
       if ( _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(v41 + 320) + 132LL), 4, 4)
-        || (int)TxfConvertMungedNameToTxfFileId(0LL, (__int64)Buf1, 0LL) < 0 )
+        || (int)TxfConvertMungedNameToTxfFileId(0LL, (UNICODE_STRING *)Buf1, 0LL) < 0 )
       {
         if ( (*(_DWORD *)(a1 + 16) & 0x100000) == 0
           && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x20) != 0 )
@@ -967,7 +967,7 @@ LABEL_123:
             v71 |= 8u;
             v115 = v71;
           }
-          v25 = NtfsChangeStorageReserveId(a1, (__int64)Irp, v110[1], v65, v73, v71);
+          v25 = NtfsChangeStorageReserveId(a1, Irp, v110[1], v65, v73, v71);
           Status = v25;
           if ( v25 )
           {
@@ -1145,7 +1145,7 @@ LABEL_260:
       {
         NtfsReportDirNotify(
           a1,
-          v39,
+          (PFILE_OBJECT)v39,
           a3,
           (unsigned __int16 *)&v122,
           (unsigned __int16)v122 - LOWORD(v124[0]),
@@ -1164,7 +1164,7 @@ LABEL_229:
     {
       NtfsReportDirNotify(
         a1,
-        v39,
+        (PFILE_OBJECT)v39,
         a3,
         (unsigned __int16 *)&v130,
         (unsigned __int16)v130 - LOWORD(Buf1[0]),

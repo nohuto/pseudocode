@@ -137,7 +137,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::PerformDelayedInitialization(
     SetWindowLongPtrW(Window, -21, (LONG_PTR)v1 - 48);
     v34 = 0LL;
     v5 = winrt::make<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,>(&v33);
-    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v1 + 266, v5);
+    winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v1 + 266, v5);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v33);
     v6 = (__int64 (__fastcall ***)(_QWORD, __int64 *, KeyboardHosting::TabTipAdapter **))*((_QWORD *)v1 + 266);
     if ( v6 )
@@ -186,7 +186,7 @@ __int64 __fastcall TouchKeyboardExperienceManager::PerformDelayedInitialization(
                              &v41,
                              &v40,
                              (__int64 *)v39);
-          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v1 + 66, v15);
+          winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v1 + 66, v15);
           if ( v33 )
           {
             winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v33);

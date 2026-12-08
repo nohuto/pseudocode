@@ -52,7 +52,9 @@ __int64 __fastcall lambda_8e7b11544ad5bba97aabc3f3a00e84f0_::operator()(__int64 
     v7 = v24;
     v21 = 0LL;
     v8 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v24 + 32LL);
-    v9 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v21, &v25);
+    v9 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
+                       (__int64)&v21,
+                       (struct _GUID *)&v25);
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v9);
     v10 = v8(v7, v9);
     v6 = v10;
@@ -63,7 +65,7 @@ __int64 __fastcall lambda_8e7b11544ad5bba97aabc3f3a00e84f0_::operator()(__int64 
       v12 = **v21;
       v13 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
                           (__int64)&v22,
-                          &v25);
+                          (struct _GUID *)&v25);
       Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v13);
       v14 = v12(v11, &GUID_cde725b0_ccc9_4519_917e_325d72fab4ce, v13);
       v6 = v14;
@@ -74,7 +76,7 @@ __int64 __fastcall lambda_8e7b11544ad5bba97aabc3f3a00e84f0_::operator()(__int64 
         v16 = *(__int64 (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)v22 + 40LL);
         v17 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&(
                             (__int64)&v23,
-                            &v25);
+                            (struct _GUID *)&v25);
         Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v17);
         ClassID = v16(v15, &GUID_000214e6_0000_0000_c000_000000000046, v17);
         v6 = ClassID;

@@ -44,17 +44,17 @@ void __fastcall lambda_b77cff33db7c166167279fbdb5843ce7_::operator()(
   volatile signed __int32 *v19; // [rsp+28h] [rbp-40h] BYREF
   __int64 *v20; // [rsp+30h] [rbp-38h] BYREF
   volatile signed __int32 *v21; // [rsp+38h] [rbp-30h] BYREF
-  volatile signed __int32 *v22; // [rsp+40h] [rbp-28h] BYREF
+  struct IUnknown v22; // [rsp+40h] [rbp-28h] BYREF
   unsigned int v23; // [rsp+48h] [rbp-20h] BYREF
   __int128 v24; // [rsp+50h] [rbp-18h]
-  __int64 v25; // [rsp+A0h] [rbp+38h] BYREF
+  struct IUnknown v25; // [rsp+A0h] [rbp+38h] BYREF
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v26; // [rsp+A8h] [rbp+40h]
   __int64 **v27; // [rsp+B0h] [rbp+48h]
   volatile signed __int32 *v28; // [rsp+B8h] [rbp+50h] BYREF
 
   v27 = a3;
   v26 = a2;
-  v25 = a1;
+  v25.lpVtbl = (IUnknownVtbl *)a1;
   if ( _lambda_eb21f5065b31fe54e3e22ffca6c3b9a9_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics *)a3) )
   {
     v5 = (__int64 **)winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
@@ -109,7 +109,7 @@ void __fastcall lambda_b77cff33db7c166167279fbdb5843ce7_::operator()(
         winrt::handle_type<winrt::impl::hstring_traits>::close(&v21);
         if ( v15 )
         {
-          LOBYTE(v25) = 0;
+          LOBYTE(v25.lpVtbl) = 0;
           v16 = (struct winrt::hstring *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                                            &v18,
                                            &v22);
@@ -122,7 +122,7 @@ void __fastcall lambda_b77cff33db7c166167279fbdb5843ce7_::operator()(
             &v20,
             (const bool *)&v25);
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
-          winrt::handle_type<winrt::impl::hstring_traits>::close(&v22);
+          winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v22);
         }
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
         ++v12;

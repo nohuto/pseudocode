@@ -78,7 +78,7 @@ __int64 __fastcall COpenSearchLocationCreator::_ValidateTemplate(
               {
                 psz1 = 0LL;
                 if ( (int)IPropertyStore_GetString(
-                            *((_QWORD *)this + 5),
+                            *((struct IPropertyStore **)this + 5),
                             (__int64)&PKEY_Search_ProviderWebDomain,
                             (PWSTR *)&psz1) >= 0
                   && *psz1 )

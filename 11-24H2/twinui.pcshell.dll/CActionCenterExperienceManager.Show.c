@@ -46,7 +46,7 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
   void (*v8)(void); // rax
   _DWORD *v9; // rdx
   __int64 v10; // rbx
-  __int64 v11; // rax
+  IUnknownVtbl *v11; // rax
   int v12; // eax
   int v13; // ebx
   __int64 v14; // rdx
@@ -54,7 +54,7 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
   CActionCenterExperienceManager *v16; // [rsp+30h] [rbp-58h] BYREF
   Microsoft::WRL::Details *v17; // [rsp+38h] [rbp-50h] BYREF
   __int64 v18[2]; // [rsp+40h] [rbp-48h] BYREF
-  __int64 v19; // [rsp+50h] [rbp-38h] BYREF
+  struct IUnknown v19; // [rsp+50h] [rbp-38h] BYREF
   __int64 (__fastcall *v20)(__int64, __int64); // [rsp+58h] [rbp-30h]
   __int64 v21; // [rsp+60h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
@@ -82,7 +82,7 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
     if ( !*((_QWORD *)this + 79) )
     {
       ThreadpoolTimer = CreateThreadpoolTimer(
-                          lambda_baf0757fb47c88eaf57d7d5fd1ed2908_::_lambda_invoker_cdecl_,
+                          (PTP_TIMER_CALLBACK)lambda_baf0757fb47c88eaf57d7d5fd1ed2908_::_lambda_invoker_cdecl_,
                           this,
                           0LL);
       wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::reset(
@@ -150,19 +150,19 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
       v18,
       (__int64 (__fastcall ****)(__int64, const wchar_t *, __int64 *))&v24);
     v18[1] = v10;
-    v11 = v18[0];
+    v11 = (IUnknownVtbl *)v18[0];
     v18[0] = 0LL;
-    v19 = v11;
+    v19.lpVtbl = v11;
     v20 =  ISwitchItemController::`vcall'{112,{flat}};
     v21 = v10;
-    if ( (__int64 *)((char *)this + 712) != &v19 )
+    if ( (struct IUnknown *)((char *)this + 712) != &v19 )
     {
       winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::revoke((__int64)this + 712);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 89, &v19);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this + 89, &v19);
       *((_QWORD *)this + 90) = v20;
       *((_QWORD *)this + 91) = v21;
     }
-    winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::~event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>(&v19);
+    winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::~event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>((__int64 *)&v19);
     __1__event_revoker_UIViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BHA_AA_impl_winrt__QEAA_XZ(v18);
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v25);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);

@@ -42,7 +42,7 @@ __int64 __fastcall DpiSetPartitionVmbus(struct _DEVICE_OBJECT *a1, struct _IRP *
         }
         else
         {
-          VirtualGpuType = DpiFdoGetVirtualGpuType((__int64)a2);
+          VirtualGpuType = DpiFdoGetVirtualGpuType(a2);
           v10 = a3[1];
           v12[0] = 0LL;
           v11 = (_QWORD *)DeviceExtension[504];

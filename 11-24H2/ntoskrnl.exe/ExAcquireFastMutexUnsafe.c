@@ -73,7 +73,7 @@ void __stdcall ExAcquireFastMutexUnsafe(PFAST_MUTEX FastMutex)
   __int64 *v3; // rax
   __int64 v4; // rdx
   __int64 *v5; // rsi
-  __int64 *v6; // rdi
+  _KLOCK_ENTRY *v6; // rdi
   int v7; // r15d
   int i; // r14d
   signed __int32 Count; // eax
@@ -86,7 +86,7 @@ void __stdcall ExAcquireFastMutexUnsafe(PFAST_MUTEX FastMutex)
   if ( !_interlockedbittestandreset(&FastMutex->Count, 0) )
   {
     ++FastMutex->Contention;
-    v6 = v3;
+    v6 = (_KLOCK_ENTRY *)v3;
     v7 = 1;
     for ( i = 4; ; i = 2 )
     {
@@ -115,7 +115,7 @@ void __stdcall ExAcquireFastMutexUnsafe(PFAST_MUTEX FastMutex)
       v7 = 3;
       if ( v6 )
       {
-        v6 = KeAbPreAcquire((__int64)FastMutex, (__int64)v6);
+        v6 = (_KLOCK_ENTRY *)KeAbPreAcquire((__int64)FastMutex, v6);
       }
     }
   }

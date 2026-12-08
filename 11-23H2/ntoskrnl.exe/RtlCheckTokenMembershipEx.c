@@ -129,7 +129,7 @@ LABEL_16:
       1u,
       0,
       &v16,
-      RtlpCheckTokenMembershipGenericMapping,
+      (const GENERIC_MAPPING *)RtlpCheckTokenMembershipGenericMapping,
       KeGetCurrentThread()->PreviousMode,
       &v13,
       &v12);

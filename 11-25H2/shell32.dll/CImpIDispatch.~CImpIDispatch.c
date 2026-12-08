@@ -9,5 +9,5 @@
 void __fastcall CImpIDispatch::~CImpIDispatch(CImpIDispatch *this)
 {
   *(_QWORD *)this = &CImpIDispatch::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
 }

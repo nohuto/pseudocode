@@ -84,26 +84,11 @@ __int64 __fastcall AlpcpCreateClientPort(
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   if ( a5 )
   {
-    result = ObReferenceObjectByNameEx(
-               a5,
-               0LL,
-               1,
-               (__int64)AlpcPortObjectType,
-               PreviousMode,
-               0LL,
-               (PADAPTER_OBJECT *)&Object);
+    result = ObReferenceObjectByNameEx(a5, 0LL, 1, AlpcPortObjectType, PreviousMode, 0LL, (PADAPTER_OBJECT *)&Object);
   }
   else
   {
-    result = ObReferenceObjectByName(
-               a4,
-               0LL,
-               0LL,
-               1,
-               (__int64)AlpcPortObjectType,
-               PreviousMode,
-               0LL,
-               (PADAPTER_OBJECT *)&Object);
+    result = ObReferenceObjectByName(a4, 0LL, 0LL, 1, AlpcPortObjectType, PreviousMode, 0LL, (PADAPTER_OBJECT *)&Object);
   }
   if ( (int)result >= 0 )
   {

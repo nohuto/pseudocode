@@ -238,7 +238,7 @@ __int64 __fastcall CShellExperienceManagerFactory::GetExperienceManager(
         {
           (*(void (__fastcall **)(PVOID))(*(_QWORD *)v31 + 16LL))(v31);
         }
-        v32 = Microsoft::WRL::AsWeak<IInspectable>(v37, (__int64 *)&v13[5]);
+        v32 = Microsoft::WRL::AsWeak<IInspectable>(v37, v13 + 5);
         v21 = v32;
         if ( v32 >= 0 )
         {

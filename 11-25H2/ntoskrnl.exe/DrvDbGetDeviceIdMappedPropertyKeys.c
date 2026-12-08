@@ -18,7 +18,7 @@ __int64 __fastcall DrvDbGetDeviceIdMappedPropertyKeys(
         unsigned int *a6)
 {
   unsigned int *v6; // rsi
-  HANDLE v8; // rax
+  void *v8; // rax
   int CompositeMappedPropertyKeys; // ebx
   __int64 v10; // rcx
   unsigned int v11; // edi

@@ -33,7 +33,7 @@ void __fastcall CVirtualDesktopContainerElement::v_LayoutChildren(CVirtualDeskto
   __int64 v15; // rbx
   __int64 v16; // [rsp+30h] [rbp-50h] BYREF
   __int64 v17; // [rsp+38h] [rbp-48h] BYREF
-  __int64 v18[2]; // [rsp+40h] [rbp-40h] BYREF
+  _EVENT_DATA_DESCRIPTOR v18; // [rsp+40h] [rbp-40h] BYREF
   tagRECT rc; // [rsp+50h] [rbp-30h] BYREF
   _DWORD v20[2]; // [rsp+60h] [rbp-20h] BYREF
   int v21; // [rsp+68h] [rbp-18h]
@@ -43,7 +43,7 @@ void __fastcall CVirtualDesktopContainerElement::v_LayoutChildren(CVirtualDeskto
   {
     v16 = *((_QWORD *)this + 30);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v16);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v18, &v16, (__int64)&GUID_NULL, 0LL);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v18, &v16, (__int64)&GUID_NULL, 0LL);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
     v2 = (__int64 *)*((_QWORD *)this + 11);
     v3 = *v2;
@@ -116,6 +116,6 @@ void __fastcall CVirtualDesktopContainerElement::v_LayoutChildren(CVirtualDeskto
       }
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v18);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v18);
   }
 }

@@ -11,7 +11,7 @@
 
 _QWORD *__fastcall IPsecDeleteAllSasOffloadedOnInterface(__int64 a1)
 {
-  _QWORD *v2; // rdi
+  _QWORD **v2; // rdi
   volatile signed __int32 *v3; // rbx
   __int64 v4; // rcx
   _QWORD *result; // rax
@@ -27,11 +27,11 @@ _QWORD *__fastcall IPsecDeleteAllSasOffloadedOnInterface(__int64 a1)
       (__int64)&WPP_4c5907e8e9233d3850ad087eb60b0175_Traceguids,
       *(_DWORD *)(a1 + 56));
   }
-  v2 = (_QWORD *)(a1 + 32);
+  v2 = (_QWORD **)(a1 + 32);
   while ( 1 )
   {
-    result = (_QWORD *)*v2;
-    if ( (_QWORD *)*v2 == v2 )
+    result = *v2;
+    if ( *v2 == v2 )
     {
       break;
     }

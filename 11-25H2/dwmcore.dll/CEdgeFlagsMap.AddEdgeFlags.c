@@ -24,7 +24,7 @@ char __fastcall CEdgeFlagsMap::AddEdgeFlags(__int64 a1, FLOAT *a2, unsigned int 
 {
   unsigned __int64 v6; // rdx
   char v10; // al
-  int v11; // eax
+  unsigned int v11; // eax
   float v12; // xmm0_4
   int v13; // ecx
   __int128 v14; // xmm0
@@ -148,7 +148,7 @@ LABEL_27:
         &v35,
         (struct D2D_RECT_F *)a4);
       v28 = D2DMatrixHelper::TransformEdgeFlags_AxisAlignedPreserving((D2DMatrixHelper *)a3, &v35.dx, v27);
-      LOBYTE(v11) = ClipRectAndEdgeFlags(a1, *v29, (__int64)&v35, v28, (_OWORD *)a1, v29);
+      LOBYTE(v11) = ClipRectAndEdgeFlags(a1, *v29, &v35, v28, (_OWORD *)a1, v29);
     }
     else
     {

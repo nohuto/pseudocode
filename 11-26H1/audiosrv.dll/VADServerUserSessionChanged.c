@@ -52,15 +52,11 @@ __int64 __fastcall VADServerUserSessionChanged(int a1, __int64 a2)
       {
         AudioSessionManagerProvider::NotifySessionTerminate((AudioSessionManagerProvider *)*(unsigned int *)(a2 + 4));
       }
-      else if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-             && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-             && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      else if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+             && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+             && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_d(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
-          0x2Eu,
-          (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids,
-          a1);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x2Eu, (__int64)&WPP_32ce4dc7c9983b06931fda24fcb0e8f4_Traceguids, a1);
       }
     }
   }

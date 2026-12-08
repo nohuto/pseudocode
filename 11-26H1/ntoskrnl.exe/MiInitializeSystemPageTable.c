@@ -31,7 +31,7 @@
 void __fastcall MiInitializeSystemPageTable(__int64 a1, int a2, unsigned __int64 a3, __int64 a4)
 {
   __int64 v5; // r8
-  volatile unsigned __int64 v8; // rbx
+  unsigned __int64 v8; // rbx
   __int64 *v9; // rdi
   __int64 v10; // r13
   unsigned __int64 LeafVa; // rax
@@ -40,8 +40,8 @@ void __fastcall MiInitializeSystemPageTable(__int64 a1, int a2, unsigned __int64
   ULONG_PTR ContainingPageTable; // r12
   unsigned __int64 ValidPte; // rax
   ULONG_PTR v16; // rbx
-  volatile unsigned __int64 v17; // rsi
-  volatile unsigned __int64 v18; // rdi
+  unsigned __int64 v17; // rsi
+  unsigned __int64 v18; // rdi
   __int16 v19; // r9
   __int64 v20; // rbx
   __int64 v21; // rcx
@@ -55,9 +55,9 @@ void __fastcall MiInitializeSystemPageTable(__int64 a1, int a2, unsigned __int64
   _QWORD *v29; // rbx
   __int64 v30; // rax
   ULONG_PTR v31; // rax
-  unsigned int v33; // [rsp+88h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v33; // [rsp+88h] [rbp+10h] BYREF
   __int64 v34; // [rsp+90h] [rbp+18h]
-  volatile unsigned __int64 v35; // [rsp+98h] [rbp+20h]
+  unsigned __int64 v35; // [rsp+98h] [rbp+20h]
 
   v5 = *(_QWORD *)(a1 + 184);
   v34 = v5;
@@ -152,7 +152,7 @@ LABEL_4:
   }
   if ( a2 == 3 && (MiFlags & 0x30) != 0 && (v13 & 2) == 0 )
   {
-    v31 = MI_GET_DIRECTORY_FRAME_FROM_PROCESS_PDE((__int64)PsInitialSystemProcess, a3);
+    v31 = MI_GET_DIRECTORY_FRAME_FROM_PROCESS_PDE(PsInitialSystemProcess, a3);
     v17 = *(_QWORD *)a3;
     ContainingPageTable = v31;
     v18 = *(_QWORD *)a3;
@@ -184,7 +184,7 @@ LABEL_15:
       {
         MiLockNestedPageTable(*(_QWORD *)(a1 + 32), a3);
       }
-      v33 = 0;
+      v33.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(a4 + 24), 0x3FuLL) )
       {
         do
@@ -240,7 +240,7 @@ LABEL_15:
 LABEL_21:
       if ( !a2 && *(_DWORD *)(v34 + 120) == 3 )
       {
-        v33 = 0;
+        v33.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(a4 + 24), 0x3FuLL) )
         {
           do

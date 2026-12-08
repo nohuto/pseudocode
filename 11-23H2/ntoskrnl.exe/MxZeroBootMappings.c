@@ -44,7 +44,7 @@ LABEL_4:
     {
       if ( a3 > 1 )
       {
-        MxZeroBootMappings((__int64)(v5 << 25) >> 16, ((__int64)(v5 << 25) >> 16) + 4096, (unsigned int)(a3 - 1));
+        MxZeroBootMappings((__int64)(v5 << 25) >> 16, ((__int64)(v5 << 25) >> 16) + 4096, a3 - 1);
       }
       v7 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v11);
       MiFreeBootPageTable((v7 >> 12) & 0xFFFFFFFFFFLL);

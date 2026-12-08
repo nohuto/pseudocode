@@ -144,7 +144,7 @@ BOOL __stdcall EngCopyBits(
   LONG v62; // eax
   LONG v63; // edx
   LONG v64; // eax
-  int v65; // eax
+  LONG v65; // eax
   LONG v66; // r9d
   ULONG v67; // eax
   __int64 v68; // rcx

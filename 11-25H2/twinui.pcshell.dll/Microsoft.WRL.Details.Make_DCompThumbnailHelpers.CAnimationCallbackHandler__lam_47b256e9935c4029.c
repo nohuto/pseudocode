@@ -33,7 +33,7 @@ _QWORD *__fastcall Microsoft::WRL::Details::Make_DCompThumbnailHelpers::CAnimati
     *v9 = &off_1807CC418;
     *((_OWORD *)v9 + 1) = *a2;
     v9[4] = *a3;
-    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(v9 + 4);
+    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((_EVENT_DATA_DESCRIPTOR *)v9 + 2);
     v9[5] = v10;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v9 + 5);
     if ( *a1 )

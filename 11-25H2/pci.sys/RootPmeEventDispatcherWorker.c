@@ -22,7 +22,7 @@ char __fastcall RootPmeEventDispatcherWorker(unsigned __int64 a1, int a2)
 {
   unsigned __int64 v4; // rdi
   int v5; // eax
-  __int64 v6; // rbp
+  unsigned __int64 v6; // rbp
   RECORDER_LOG Default; // rax
   int v8; // ebx
   int v9; // ebx

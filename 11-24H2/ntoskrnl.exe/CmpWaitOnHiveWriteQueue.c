@@ -20,7 +20,7 @@ __int64 __fastcall CmpWaitOnHiveWriteQueue(__int64 a1, ULONG_PTR a2)
 {
   __int64 *v4; // rax
   __int64 v5; // rdx
-  __int64 v6; // rbx
+  _KLOCK_ENTRY *v6; // rbx
   __int64 *v8; // rax
   _KEVENT Object; // [rsp+30h] [rbp-38h] BYREF
   __int64 v10; // [rsp+48h] [rbp-20h]
@@ -35,7 +35,7 @@ __int64 __fastcall CmpWaitOnHiveWriteQueue(__int64 a1, ULONG_PTR a2)
   CmpUnlockRegistry();
   CmpTraceHiveFlushStartWaitForActive();
   v4 = KeAbPreAcquire(a2, 0LL);
-  v6 = (__int64)v4;
+  v6 = (_KLOCK_ENTRY *)v4;
   if ( v4 )
   {
     KeAbPreWait((char *)v4, v5);

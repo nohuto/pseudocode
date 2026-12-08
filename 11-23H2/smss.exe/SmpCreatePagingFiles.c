@@ -132,7 +132,7 @@ LABEL_30:
   }
 LABEL_31:
   SmpCleanupStalePageFiles();
-  SmpRecordCreatedPageFiles(v10 == 0, (__int64)&BaseAddress);
+  SmpRecordCreatedPageFiles(v10 == 0, &BaseAddress);
 LABEL_32:
   if ( BaseAddress.Buffer )
   {

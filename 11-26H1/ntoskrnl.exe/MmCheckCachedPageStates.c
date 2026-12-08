@@ -86,7 +86,7 @@ __int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, int 
   __int64 v31; // rax
   __int64 v32; // rax
   _KLOCK_QUEUE_HANDLE *v33; // r8
-  _QWORD *v34; // rax
+  struct _KLOCK_ENTRY *v34; // rax
   __int64 v35; // rcx
   _KPROCESS *v36; // rax
   unsigned __int64 KernelWaitTime; // rcx
@@ -317,7 +317,7 @@ __int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, int 
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
       _m_prefetchw(v19);
       v22 = *v19 & 0x7FFFFFFF;
@@ -379,9 +379,9 @@ __int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, int 
     CurrentPrcb->SelfmapLockHandle[v32].LockQueue.Lock = (unsigned __int64 *volatile)v30;
     v33 = &CurrentPrcb->SelfmapLockHandle[v32];
     v33->LockQueue.Next = 0LL;
-    if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+    if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v34 = (_QWORD *)_InterlockedExchange64(v30, (__int64)v33);
+      v34 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v30, (__int64)v33);
       if ( v34 )
       {
         KxWaitForLockOwnerShip((__int64)v33, v34);
@@ -441,7 +441,7 @@ __int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, int 
             {
               do
               {
-                KeYieldProcessorEx((unsigned int *)(v4 + 8));
+                KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)(v4 + 8));
                 v25 = *v15;
               }
               while ( (*v15 & 0x1000000000000000LL) != 0 );
@@ -495,7 +495,7 @@ __int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, int 
           {
             do
             {
-              KeYieldProcessorEx((unsigned int *)(v4 + 8));
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)(v4 + 8));
               v42 = *v43;
             }
             while ( (((unsigned int)*v43 >> v41) & 1) != 0 );
@@ -822,7 +822,7 @@ LABEL_206:
           }
           v103 = (*(_QWORD *)(v94 + 40) >> 43) & 0x3FFLL;
           v104 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + v103);
-          if ( v102 && !(unsigned int)MiChargeCommit(*((_QWORD *)qword_140E2EF88 + v103), 1LL, 4LL, v97) )
+          if ( v102 && !(unsigned int)MiChargeCommit(*((ULONG_PTR **)qword_140E2EF88 + v103), 1uLL, 4) )
           {
             goto LABEL_218;
           }
@@ -886,7 +886,7 @@ LABEL_218:
             {
               do
               {
-                KeYieldProcessorEx((unsigned int *)(v4 + 8));
+                KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)(v4 + 8));
               }
               while ( *(__int64 *)(v94 + 24) < 0 );
             }
@@ -1165,11 +1165,11 @@ LABEL_410:
           v113 = *(_QWORD *)(((unsigned __int64)v150 & 0xFFFFFFFFFFFFFFC0uLL) + 0x1A0);
           if ( (MiUnlinkPageFromListEx(v113, 0) & 3) != 0 )
           {
-            MiRestoreTransitionPte(v113);
+            MiRestoreTransitionPte(v113, 0);
             *(_QWORD *)(v113 + 24) &= 0xFFFFFF0000000000uLL;
             MiClearPfnReuseFields(v113);
             *(_QWORD *)(v113 + 24) |= 0x4000000000000000uLL;
-            MiInsertPageInFreeOrZeroedList((v113 + 0x220000000000LL) / 48, 2LL);
+            MiInsertPageInFreeOrZeroedList((v113 + 0x220000000000LL) / 48, 2);
             _InterlockedAnd64((volatile signed __int64 *)(v113 + 24), 0x7FFFFFFFFFFFFFFFuLL);
             v51 -= 8LL;
             goto LABEL_269;

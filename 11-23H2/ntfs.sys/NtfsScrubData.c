@@ -27,7 +27,7 @@
 __int64 __fastcall NtfsScrubData(__int64 a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rbx
-  __int64 FileObject; // rdi
+  _FILE_OBJECT *FileObject; // rdi
   int v6; // eax
   unsigned int v7; // ebx
   unsigned int v8; // r8d
@@ -83,7 +83,7 @@ __int64 __fastcall NtfsScrubData(__int64 a1, _IRP *a2)
   v48 = 0LL;
   v38 = 0;
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  FileObject = (__int64)CurrentStackLocation->FileObject;
+  FileObject = CurrentStackLocation->FileObject;
   v6 = NtfsDecodeFileObject(a1, FileObject, (__int64)&v41, &v47, (__int64)&SystemScb, (__int64)&v48, 0);
   v42 = v6;
   if ( (unsigned int)(v6 - 2) > 2 && v6 != 6 )
@@ -117,7 +117,7 @@ __int64 __fastcall NtfsScrubData(__int64 a1, _IRP *a2)
     }
     return v7;
   }
-  v50 = *(_DWORD *)(FileObject + 80) & 2;
+  v50 = FileObject->Flags & 2;
   Options = CurrentStackLocation->Parameters.Create.Options;
   Length = CurrentStackLocation->Parameters.Read.Length;
   if ( (unsigned int)Options < 0xC0 )

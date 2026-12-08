@@ -133,7 +133,7 @@ LABEL_7:
   }
   if ( UserTime || !a2 )
   {
-    KeCopyExceptionRecord((__int64)v23, a1);
+    KeCopyExceptionRecord((__int64)v23, (PEXCEPTION_RECORD)a1);
     v24 = a3 == 0;
     if ( !v9 )
     {

@@ -47,7 +47,7 @@ void RtlUnwindEx(
   ULONG_PTR v13; // r15
   char *v14; // r12
   unsigned int v15; // r13d
-  unsigned int *v16; // r9
+  _CONTEXT_EX *v16; // r9
   NTSTATUS v17; // eax
   unsigned int ContextFlags; // edx
   BOOL *v19; // r8
@@ -233,7 +233,7 @@ LABEL_2:
             ImageBase,
             v58,
             v16,
-            (__int64)v30,
+            (PCONTEXT)v30,
             0LL,
             &HandlerData,
             (__int64 *)&BugCheckParameter1,

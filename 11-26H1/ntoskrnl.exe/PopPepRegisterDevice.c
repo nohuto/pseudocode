@@ -12,7 +12,7 @@
  *     PopPepInsertDevice
  */
 
-char __fastcall PopPepRegisterDevice(__int64 a1, __int64 a2, __int64 a3, int a4, _QWORD *a5)
+char __fastcall PopPepRegisterDevice(__int64 a1, __int64 a2, struct _KLOCK_ENTRIES *a3, int a4, _QWORD *a5)
 {
   unsigned int v8; // esi
   unsigned int v9; // r10d
@@ -48,13 +48,13 @@ char __fastcall PopPepRegisterDevice(__int64 a1, __int64 a2, __int64 a3, int a4,
 
   v39 = 0;
   *a5 = 0LL;
-  v8 = *(_DWORD *)(a3 + 8);
+  v8 = *(_DWORD *)&a3->AvailableEntryBitmap;
   if ( v8 )
   {
     v9 = 0;
     for ( i = 0LL; (unsigned int)i < v8; i = (unsigned int)(i + 1) )
     {
-      v11 = *(_DWORD *)(*(_QWORD *)(a3 + 8 * i + 16) + 28LL);
+      v11 = *(_DWORD *)(*((_QWORD *)&a3->Entries[0].LockState.0 + i) + 28LL);
       if ( v11 <= 0 || v11 + v9 < v9 )
       {
         return v39;
@@ -79,7 +79,7 @@ char __fastcall PopPepRegisterDevice(__int64 a1, __int64 a2, __int64 a3, int a4,
       *((_QWORD *)v15 + 4) = a2;
       v37 = &v15[v13];
       v16 = &v15[v12];
-      *((_QWORD *)v15 + 3) = *(_QWORD *)a3;
+      *((_QWORD *)v15 + 3) = a3->Thread;
       KeInitializeEvent((PRKEVENT)(v15 + 40), NotificationEvent, 0);
       v18 = 0LL;
       *((_DWORD *)v15 + 45) = v8;
@@ -112,7 +112,7 @@ LABEL_16:
       }
       else
       {
-        v20 = *(_QWORD *)(a3 + 8 * v19 + 16);
+        v20 = *((_QWORD *)&a3->Entries[0].LockState.LockState + v19);
         v21 = 208LL * (unsigned int)v19;
         v22 = 0LL;
         v23 = &v15[v21];

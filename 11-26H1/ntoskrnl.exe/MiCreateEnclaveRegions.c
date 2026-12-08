@@ -92,7 +92,7 @@ LABEL_20:
     }
     v7 = 1;
 LABEL_15:
-    RtlAvlInsertNodeEx(&qword_140E36940, (unsigned __int64)v8, v7, v1);
+    RtlAvlInsertNodeEx((LIST_ENTRY *)&qword_140E36940, (unsigned __int64)v8, v7, v1);
 LABEL_16:
     MiUpdateLargePageBitMap((__int64)&MiSystemPartition, v3, v4, 0);
 LABEL_17:

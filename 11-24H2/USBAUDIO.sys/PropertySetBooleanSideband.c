@@ -47,7 +47,7 @@ LABEL_5:
     }
     return (unsigned int)v12;
   }
-  v12 = DeviceRequestPowerUp(a1);
+  v12 = DeviceRequestPowerUp((PKSDEVICE)a1);
   if ( v12 >= 0 )
   {
     KeWaitForSingleObject((PVOID)(v9 + 560), Executive, 0, 0, 0LL);

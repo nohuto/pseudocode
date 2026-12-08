@@ -14,5 +14,5 @@ void __fastcall CSHAccessibleBase::~CSHAccessibleBase(CSHAccessibleBase *this)
   *(_QWORD *)this = &CSHAccessibleBase::`vftable'{for `IAccessible'};
   *((_QWORD *)this + 1) = &CSHAccessibleHWNDBase::`vftable'{for `IOleWindow'};
   *((_QWORD *)this + 2) = &CSHAccessibleHWNDBase::`vftable'{for `IEnumVARIANT'};
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
 }

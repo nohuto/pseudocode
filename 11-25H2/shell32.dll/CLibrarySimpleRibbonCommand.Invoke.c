@@ -152,7 +152,7 @@ LABEL_24:
   if ( !v9 )
   {
     v23[0] = 0;
-    ShellItemBasedOnSelectionModel = s_GetLibraryPinnedState((__int64)v29[0], v23);
+    ShellItemBasedOnSelectionModel = s_GetLibraryPinnedState(v29[0], v23);
     if ( ShellItemBasedOnSelectionModel < 0 )
     {
       goto LABEL_33;

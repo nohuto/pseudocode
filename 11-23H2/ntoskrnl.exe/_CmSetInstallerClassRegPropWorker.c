@@ -35,7 +35,7 @@ __int64 __fastcall CmSetInstallerClassRegPropWorker(
   __int64 v16; // rcx
   int v17; // eax
   HANDLE v18; // rdx
-  HANDLE v19; // rsi
+  void *v19; // rsi
   const wchar_t *v20; // rax
   HANDLE v21; // r9
   int v22; // eax

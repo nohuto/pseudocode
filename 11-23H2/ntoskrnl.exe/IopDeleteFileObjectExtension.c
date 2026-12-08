@@ -18,9 +18,9 @@
  *     PsReleaseSiloHardReference
  */
 
-void __fastcall IopDeleteFileObjectExtension(_QWORD *a1)
+void __fastcall IopDeleteFileObjectExtension(PFILE_OBJECT a1)
 {
-  _DWORD *v1; // rsi
+  _DWORD *FileObjectExtension; // rsi
   __int64 i; // rdi
   _QWORD *v4; // r15
   _QWORD *v5; // rbx
@@ -48,8 +48,8 @@ void __fastcall IopDeleteFileObjectExtension(_QWORD *a1)
   _QWORD *v27; // rbx
   char v28; // [rsp+50h] [rbp+8h]
 
-  v1 = (_DWORD *)a1[26];
-  if ( v1 == IopRevocationExtension )
+  FileObjectExtension = a1->FileObjectExtension;
+  if ( FileObjectExtension == IopRevocationExtension )
   {
     return;
   }
@@ -57,13 +57,13 @@ void __fastcall IopDeleteFileObjectExtension(_QWORD *a1)
   {
     while ( 1 )
     {
-      if ( !*(_QWORD *)&v1[2 * i + 2] )
+      if ( !*(_QWORD *)&FileObjectExtension[2 * i + 2] )
       {
         goto LABEL_4;
       }
       if ( i == 4 )
       {
-        v15 = (_QWORD **)*((_QWORD *)v1 + 5);
+        v15 = (_QWORD **)*((_QWORD *)FileObjectExtension + 5);
         v16 = *v15;
         while ( v16 != v15 )
         {
@@ -82,7 +82,7 @@ void __fastcall IopDeleteFileObjectExtension(_QWORD *a1)
         switch ( i )
         {
           case 1LL:
-            v4 = (_QWORD *)*((_QWORD *)v1 + 2);
+            v4 = (_QWORD *)*((_QWORD *)FileObjectExtension + 2);
             v5 = (_QWORD *)v4[2];
             while ( v5 )
             {
@@ -122,7 +122,7 @@ void __fastcall IopDeleteFileObjectExtension(_QWORD *a1)
                   SchedulerAssist[5] &= v24;
                   if ( v25 )
                   {
-                    KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                    KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                   }
                 }
               }
@@ -141,10 +141,10 @@ void __fastcall IopDeleteFileObjectExtension(_QWORD *a1)
             }
             goto LABEL_29;
           case 6LL:
-            ExFreeToNPagedLookasideList(&IopOplockFoExtLookasideList, *((PVOID *)v1 + 7));
+            ExFreeToNPagedLookasideList(&IopOplockFoExtLookasideList, *((PVOID *)FileObjectExtension + 7));
             goto LABEL_15;
           case 2LL:
-            v26 = *(_QWORD **)(*((_QWORD *)v1 + 3) + 40LL);
+            v26 = *(_QWORD **)(*((_QWORD *)FileObjectExtension + 3) + 40LL);
             if ( v26 )
             {
               do
@@ -161,11 +161,11 @@ void __fastcall IopDeleteFileObjectExtension(_QWORD *a1)
         {
           if ( i == 8 )
           {
-            ObfDereferenceObjectWithTag(**((PVOID **)v1 + 9), 'oFoI');
+            ObfDereferenceObjectWithTag(**((PVOID **)FileObjectExtension + 9), 'oFoI');
           }
           goto LABEL_29;
         }
-        v9 = *((_QWORD *)v1 + 8);
+        v9 = *((_QWORD *)FileObjectExtension + 8);
         v10 = *(_DWORD *)(v9 + 4);
         v11 = (PESILO *)(v9 + 8);
         if ( (v10 & 1) != 0 )
@@ -177,11 +177,11 @@ void __fastcall IopDeleteFileObjectExtension(_QWORD *a1)
         v13 = 1884516169;
         goto LABEL_28;
       }
-      FsRtlFreeExtraCreateParameter(*((PVOID *)v1 + 6));
+      FsRtlFreeExtraCreateParameter(*((PVOID *)FileObjectExtension + 6));
 LABEL_15:
       ++i;
     }
-    v14 = *((_QWORD *)v1 + 1);
+    v14 = *((_QWORD *)FileObjectExtension + 1);
     if ( !v14 )
     {
       goto LABEL_29;
@@ -195,13 +195,13 @@ LABEL_15:
 LABEL_28:
     ObDereferenceObjectDeferDeleteWithTag(v12, v13);
 LABEL_29:
-    ExFreePoolWithTag(*(PVOID *)&v1[2 * i + 2], 0);
+    ExFreePoolWithTag(*(PVOID *)&FileObjectExtension[2 * i + 2], 0);
 LABEL_4:
     ;
   }
-  if ( (*v1 & 2) != 0 )
+  if ( (*FileObjectExtension & 2) != 0 )
   {
-    IopCleanupNotifications(*(PVOID *)(a1[1] + 8LL), a1);
+    IopCleanupNotifications(a1->DeviceObject->DriverObject, a1);
   }
-  ExFreePoolWithTag(v1, 0);
+  ExFreePoolWithTag(FileObjectExtension, 0);
 }

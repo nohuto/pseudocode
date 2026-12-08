@@ -18,7 +18,7 @@ __int64 __fastcall winrt::com_ptr<IRudeWindowManager>::capture<long (&)(IUnknown
 
   if ( *a1 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a1);
   }
   result = a2(*a3, &IID_IRudeWindowManager, &IID_IRudeWindowManager, a1);
   if ( (int)result < 0 )

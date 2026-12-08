@@ -19,7 +19,7 @@ unsigned __int64 __fastcall MiCreateKernelStackFromNodeCache(__int64 a1, unsigne
   _SLIST_HEADER *v5; // r13
   int v6; // ebp
   __int64 v7; // r12
-  __int64 v8; // rdx
+  int v8; // edx
   PSLIST_ENTRY v9; // rbx
   ULONG_PTR Next; // r9
   unsigned __int64 v11; // r14
@@ -28,7 +28,7 @@ unsigned __int64 __fastcall MiCreateKernelStackFromNodeCache(__int64 a1, unsigne
   unsigned __int8 CurrentIrql; // r15
   __int64 v16; // rbx
   __int64 v17; // rbp
-  unsigned int v18; // [rsp+80h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v18; // [rsp+80h] [rbp+8h] BYREF
 
   if ( *(_DWORD *)(a1 + 56) == 5 )
   {
@@ -94,7 +94,7 @@ unsigned __int64 __fastcall MiCreateKernelStackFromNodeCache(__int64 a1, unsigne
       {
         v16 = *(_QWORD *)v11;
         v17 = 48 * ((*(_QWORD *)v11 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-        v18 = 0;
+        v18.Value = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 24), 0x3FuLL) )
         {
           do
@@ -115,8 +115,7 @@ unsigned __int64 __fastcall MiCreateKernelStackFromNodeCache(__int64 a1, unsigne
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v8) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
         __writecr8(CurrentIrql);
       }

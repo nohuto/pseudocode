@@ -17,12 +17,12 @@ void __fastcall NtfsAddEa(
         __int64 a3,
         _FILE_FULL_EA_INFORMATION *a4,
         ULONG EaLength,
-        __int64 a6)
+        IO_STATUS_BLOCK *a6)
 {
   char v10; // r9
   NTSTATUS v11; // eax
   int v12; // ebx
-  _QWORD *v13; // r15
+  ULONG_PTR *p_Information; // r15
   KPROCESSOR_MODE v14; // al
   signed int v15; // eax
   int v16; // ebx
@@ -41,10 +41,10 @@ void __fastcall NtfsAddEa(
   {
     v11 = IoCheckEaBufferValidity(a4, EaLength, &v17);
     v12 = v11;
-    v13 = (_QWORD *)(a6 + 8);
+    p_Information = &a6->Information;
     if ( v11 < 0 )
     {
-      *v13 = v17;
+      *p_Information = v17;
       if ( NtfsStatusDebugFlags
         && (unsigned int)v11 < 0xFFFFFFED
         && v11 != STATUS_MORE_PROCESSING_REQUIRED
@@ -56,8 +56,8 @@ void __fastcall NtfsAddEa(
       }
       NtfsRaiseStatusInternal(a1, v12, 0, 0, 672459LL);
     }
-    v14 = NtfsEffectiveMode(*(_QWORD *)(a1 + 112));
-    v15 = NtfsBuildEaList(a1, a2, v19, (__int64)a4, v14 == 0, v13, &v18);
+    v14 = NtfsEffectiveMode(*(PIRP *)(a1 + 112));
+    v15 = NtfsBuildEaList(a1, a2, v19, (__int64)a4, v14 == 0, p_Information, &v18);
     v16 = v15;
     if ( v15 < 0 )
     {

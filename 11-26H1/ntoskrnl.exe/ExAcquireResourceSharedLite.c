@@ -161,10 +161,10 @@ BOOLEAN __stdcall ExAcquireResourceSharedLite(PERESOURCE Resource, BOOLEAN Wait)
   PVOID Pool2; // rax
   __int64 v10; // rsi
   char v11; // r15
-  USHORT Flag; // r9
-  unsigned __int8 v13; // dl
-  struct _KTHREAD *v14; // rcx
-  _ERESOURCE *v15; // r9
+  ULONG_PTR Flag; // r9
+  int v13; // r8d
+  unsigned __int8 v14; // dl
+  struct _KTHREAD *v15; // rcx
   int v16; // eax
   __int64 v17; // rdi
   __int64 v18; // rbp
@@ -206,7 +206,7 @@ BOOLEAN __stdcall ExAcquireResourceSharedLite(PERESOURCE Resource, BOOLEAN Wait)
   }
   if ( (Resource->ReservedLowFlags & 1) == 0 )
   {
-    return ExpAcquireResourceSharedLite((__int64)Resource, Wait);
+    return ExpAcquireResourceSharedLite(Resource, Wait);
   }
   do
   {
@@ -225,45 +225,46 @@ BOOLEAN __stdcall ExAcquireResourceSharedLite(PERESOURCE Resource, BOOLEAN Wait)
   {
     v11 = 10;
   }
+  v13 = v11 & 8;
   if ( (Flag & 1) == 0 )
   {
     KeBugCheckEx(0x1C6u, 3uLL, (ULONG_PTR)Resource, 0LL, 0LL);
   }
-  v13 = KeGetCurrentIrql();
-  v14 = KeGetCurrentThread();
-  if ( v13 > (unsigned __int8)(((v11 & 8) == 0) + 1) )
+  v14 = KeGetCurrentIrql();
+  v15 = KeGetCurrentThread();
+  if ( v14 > (unsigned __int8)(((v11 & 8) == 0) + 1) )
   {
-    KeBugCheckEx(0x1C6u, 0LL, v13, 2LL - ((v11 & 8) != 0), 0LL);
+    KeBugCheckEx(0x1C6u, 0LL, v14, 2LL - (v13 != 0), 0LL);
   }
-  if ( v13 >= 2u && (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) != 0 )
+  if ( v14 >= 2u && (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) != 0 )
   {
 LABEL_26:
     KeBugCheckEx(0x1C6u, 5uLL, 0LL, 0LL, 0LL);
   }
-  if ( (Flag & 8) == 0 && (v14->ApcState.InProgressFlags & 2) != 0 )
+  if ( (Flag & 8) == 0 && (v15->ApcState.InProgressFlags & 2) != 0 )
   {
 LABEL_18:
     KeBugCheckEx(0x1C6u, 6uLL, 0LL, 0LL, 0LL);
   }
-  if ( !v13 && (v14->MiscFlags & 0x400) == 0 && !v14->WaitBlock[3].SpareLong )
+  if ( !v14 && (v15->MiscFlags & 0x400) == 0 && !v15->WaitBlock[3].SpareLong )
   {
 LABEL_22:
     KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
   }
-  if ( (struct _KTHREAD *)(*((_QWORD *)Pool2 + 2) & 0xFFFFFFFFFFFFFFFEuLL) != v14 )
+  if ( (struct _KTHREAD *)(*((_QWORD *)Pool2 + 2) & 0xFFFFFFFFFFFFFFFEuLL) != v15 )
   {
     KeBugCheckEx(0x1C6u, 9uLL, (ULONG_PTR)Pool2, *((_QWORD *)Pool2 + 2) & 0xFFFFFFFFFFFFFFFEuLL, 0LL);
   }
   if ( (*((_BYTE *)Pool2 + 37) & 2) == 0 )
   {
-    v15 = (_ERESOURCE *)*((_QWORD *)Pool2 + 3);
-    if ( v15 )
+    Flag = *((_QWORD *)Pool2 + 3);
+    if ( Flag )
     {
-      if ( v15 != Resource )
+      if ( (PERESOURCE)Flag != Resource )
       {
-        KeBugCheckEx(0x1C6u, 2uLL, (ULONG_PTR)Pool2, (ULONG_PTR)v15, 0LL);
+        KeBugCheckEx(0x1C6u, 2uLL, (ULONG_PTR)Pool2, Flag, 0LL);
       }
-      if ( (struct _KTHREAD *)(*((_QWORD *)Pool2 + 2) & 0xFFFFFFFFFFFFFFFEuLL) != v14 )
+      if ( (struct _KTHREAD *)(*((_QWORD *)Pool2 + 2) & 0xFFFFFFFFFFFFFFFEuLL) != v15 )
       {
         KeBugCheckEx(0x1C6u, 2uLL, (ULONG_PTR)Pool2, *((_QWORD *)Pool2 + 3), 0LL);
       }
@@ -277,7 +278,7 @@ LABEL_22:
     v19 = 0LL;
     if ( !*(_BYTE *)(v10 + 36) )
     {
-      v19 = (struct _KTHREAD *)KeAbPreAcquire((struct _KTHREAD *)Resource, 0LL);
+      v19 = (struct _KTHREAD *)KeAbPreAcquire((__int64)Resource, 0LL, v13 == 0, (struct _KLOCK_ENTRIES *)Flag);
     }
     do
     {
@@ -318,7 +319,7 @@ LABEL_22:
       while ( v26 != v25 );
       if ( (v25 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();

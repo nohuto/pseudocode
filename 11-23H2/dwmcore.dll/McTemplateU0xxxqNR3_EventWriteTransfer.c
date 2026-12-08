@@ -21,32 +21,32 @@ ULONG McTemplateU0xxxqNR3_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   __int64 v12; // [rsp+80h] [rbp+17h]
   int v13; // [rsp+88h] [rbp+1Fh]
   int v14; // [rsp+8Ch] [rbp+23h]
-  va_list va; // [rsp+C0h] [rbp+57h]
-  __int64 v16; // [rsp+C0h] [rbp+57h] BYREF
-  __int64 v17; // [rsp+C8h] [rbp+5Fh] BYREF
-  va_list va1; // [rsp+C8h] [rbp+5Fh]
-  __int64 v19; // [rsp+D0h] [rbp+67h] BYREF
-  va_list va2; // [rsp+D0h] [rbp+67h]
-  __int64 v21; // [rsp+D8h] [rbp+6Fh] BYREF
-  va_list va3; // [rsp+D8h] [rbp+6Fh]
-  __int64 v23; // [rsp+E0h] [rbp+77h]
-  __int64 v24; // [rsp+E8h] [rbp+7Fh]
+  __int64 v15; // [rsp+C0h] [rbp+57h] BYREF
+  __int64 v16; // [rsp+C8h] [rbp+5Fh] BYREF
+  __int64 v17; // [rsp+D0h] [rbp+67h] BYREF
+  __int64 v18; // [rsp+D8h] [rbp+6Fh] BYREF
+  __int64 v19; // [rsp+E0h] [rbp+77h]
+  __int64 v20; // [rsp+E8h] [rbp+7Fh]
   va_list va4; // [rsp+F0h] [rbp+87h] BYREF
+  va_list va; // [rsp+C0h] [rbp+57h]
+  va_list va1; // [rsp+C8h] [rbp+5Fh]
+  va_list va2; // [rsp+D0h] [rbp+67h]
+  va_list va3; // [rsp+D8h] [rbp+6Fh]
 
   va_start(va4, a2);
   va_start(va3, a2);
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
-  v16 = va_arg(va1, _QWORD);
+  v15 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v17 = va_arg(va2, _QWORD);
+  v16 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v19 = va_arg(va3, _QWORD);
+  v17 = va_arg(va3, _QWORD);
   va_copy(va4, va3);
-  v21 = va_arg(va4, _QWORD);
-  v23 = va_arg(va4, _QWORD);
-  v24 = va_arg(va4, _QWORD);
+  v18 = va_arg(va4, _QWORD);
+  v19 = va_arg(va4, _QWORD);
+  v20 = va_arg(va4, _QWORD);
   v5 = 8LL;
   v14 = 0;
   va_copy(v4, va);
@@ -56,12 +56,12 @@ ULONG McTemplateU0xxxqNR3_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   va_copy(v8, va2);
   v11 = 4LL;
   va_copy(v10, va3);
-  v12 = v24;
-  v13 = 16 * v21;
+  v12 = v20;
+  v13 = 16 * v18;
   return McGenEventWrite_EventWriteTransfer(
-           &Microsoft_Windows_Dwm_Core_Provider_Context,
+           Microsoft_Windows_Dwm_Core_Provider_Context,
            &EVTDESC_SCHEDULE_PRESENTHISTORYTOKEN_BLT,
-           v16,
+           v15,
            6u,
            &v3);
 }

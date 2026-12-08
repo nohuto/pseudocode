@@ -62,7 +62,7 @@ __int64 __fastcall StorEtwMiniportEvent(
   __int64 v51; // rcx
   __int64 v52; // rax
   unsigned int v53; // edx
-  const wchar_t *v54; // rax
+  wchar_t *Buffer; // rax
   _QWORD *Unit; // rax
   __int64 v56; // rcx
   signed __int16 v57; // ax
@@ -77,7 +77,7 @@ __int64 __fastcall StorEtwMiniportEvent(
   _QWORD *v66; // [rsp+70h] [rbp-90h]
   _WORD *v67; // [rsp+78h] [rbp-88h]
   __int64 v68; // [rsp+80h] [rbp-80h] BYREF
-  __int128 v69; // [rsp+88h] [rbp-78h] BYREF
+  UNICODE_STRING v69; // [rsp+88h] [rbp-78h] BYREF
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+98h] [rbp-68h] BYREF
   __int128 v71; // [rsp+A8h] [rbp-58h] BYREF
   GUID Guid; // [rsp+B8h] [rbp-48h] BYREF
@@ -470,15 +470,15 @@ LABEL_73:
   Keyword = StorEtwMiniportGetKeyword(a6, EventDescriptor.Keyword);
   v51 = *(_QWORD *)(a1 + 16);
   EventDescriptor.Keyword = Keyword;
-  RaidDriverGetName(v51, (__int64)&v69);
-  if ( *((_QWORD *)&v69 + 1) )
+  RaidDriverGetName(v51, &v69);
+  if ( v69.Buffer )
   {
     v52 = -1LL;
     do
     {
       ++v52;
     }
-    while ( *(_WORD *)(*((_QWORD *)&v69 + 1) + 2 * v52) );
+    while ( v69.Buffer[v52] );
     v53 = 2 * v52 + 2;
   }
   else
@@ -486,14 +486,14 @@ LABEL_73:
     v53 = 10;
   }
   UserData.Size = v53;
-  v54 = L"NULL";
+  Buffer = L"NULL";
   UserData.Reserved = 0;
-  if ( *((_QWORD *)&v69 + 1) )
+  if ( v69.Buffer )
   {
-    v54 = (const wchar_t *)*((_QWORD *)&v69 + 1);
+    Buffer = v69.Buffer;
   }
   v75 = 4LL;
-  UserData.Ptr = (unsigned __int64)v54;
+  UserData.Ptr = (unsigned __int64)Buffer;
   v74 = &v61;
   if ( !v67 )
   {

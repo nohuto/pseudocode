@@ -63,7 +63,7 @@ LABEL_2:
   *(_DWORD *)Affinity.Reserved = 0;
   Affinity.Reserved[2] = 0;
   PreviousAffinity = 0LL;
-  KeSetPriorityBoost((unsigned __int64)CurrentThread, 15);
+  KeSetPriorityBoost(CurrentThread, 15);
   v11 = v23[0];
   v12 = 0;
 LABEL_4:
@@ -98,7 +98,7 @@ LABEL_4:
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
   CurrentPrcb->DpcRoutineActive = 1;
-  KiRemoveBoostThread(CurrentPrcb, (__int64)CurrentThread);
+  KiRemoveBoostThread(CurrentPrcb, CurrentThread);
   KeRevertToUserGroupAffinityThread(&PreviousAffinity);
   LOBYTE(v15) = CurrentIrql;
   CurrentPrcb->DpcRoutineActive = 0;

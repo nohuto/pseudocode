@@ -568,7 +568,7 @@ LABEL_34:
   {
     v78 = *((_QWORD *)a1 + 17);
     if ( *(char *)(*(_QWORD *)(v78 + 8) + 8LL) >= 0
-      || (GetRect(a1, (__int64)&rcSrc2, 17), IntersectRect((LPRECT)(a2 + 12), (const RECT *)(a2 + 12), &rcSrc2)) )
+      || (GetRect(a1, &rcSrc2, 17), IntersectRect((LPRECT)(a2 + 12), (const RECT *)(a2 + 12), &rcSrc2)) )
     {
       if ( v41 )
       {

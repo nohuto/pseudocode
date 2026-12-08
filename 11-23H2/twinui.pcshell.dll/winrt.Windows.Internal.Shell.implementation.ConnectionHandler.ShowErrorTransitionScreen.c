@@ -38,7 +38,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
   __int64 v12; // r8
   int *v13; // r9
   char IsEnabled; // al
-  __int64 v15; // rcx
+  RTL_SRWLOCK *v15; // rcx
   winrt::Windows::Foundation::IUnknown *v16; // rsi
   HMONITOR PrimaryMonitor; // rdi
   _QWORD *v18; // rbx
@@ -64,7 +64,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
   _BYTE v38[8]; // [rsp+68h] [rbp-1h] BYREF
   _BYTE v39[8]; // [rsp+70h] [rbp+7h] BYREF
   _QWORD v40[9]; // [rsp+78h] [rbp+Fh] BYREF
-  unsigned int v41; // [rsp+D8h] [rbp+6Fh] BYREF
+  POINT v41; // [rsp+D8h] [rbp+6Fh] BYREF
   unsigned int v42; // [rsp+E0h] [rbp+77h] BYREF
   volatile signed __int32 *v43; // [rsp+E8h] [rbp+7Fh] BYREF
 
@@ -81,13 +81,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ConnectionHandl
                     v11,
                     v12,
                     v13);
-      v15 = (__int64)*a2;
+      v15 = *a2;
       if ( IsEnabled )
       {
         v16 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen(
-                v15,
+                (__int64)v15,
                 (winrt::Windows::Foundation::IUnknown *)v38);
-        v41 = 2;
+        v41.x = 2;
         PrimaryMonitor = winrt::Windows::Internal::Shell::implementation::Utils::GetPrimaryMonitor();
         v40[0] = *(_QWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)a1 + 128LL))(
                               a1,
@@ -121,9 +121,9 @@ LABEL_9:
         return;
       }
       v21 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen(
-              v15,
+              (__int64)v15,
               (winrt::Windows::Foundation::IUnknown *)v36);
-      v41 = 2;
+      v41.x = 2;
       v22 = winrt::Windows::Internal::Shell::implementation::Utils::GetPrimaryMonitor();
       v40[0] = *(_QWORD *)(*(__int64 (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)a1 + 128LL))(
                             a1,
@@ -168,7 +168,7 @@ LABEL_9:
                               a1,
                               &v37);
         v29 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)a1 + 120LL))(a1, v39);
-        v41 = 1;
+        v41.x = 1;
         v30 = (__int64 *)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
                            *a2,
                            (winrt::Windows::Foundation::IUnknown *)v38);
@@ -198,7 +198,7 @@ LABEL_9:
                             a1,
                             &v37);
       v33 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)a1 + 120LL))(a1, v39);
-      v41 = 1;
+      v41.x = 1;
       v34 = (__int64 *)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
                          *a2,
                          (winrt::Windows::Foundation::IUnknown *)v38);
@@ -224,7 +224,7 @@ LABEL_9:
          (__int64)*a2,
          (winrt::Windows::Foundation::IUnknown *)&v43);
   v8 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)a1 + 120LL))(a1, v38);
-  v41 = 1;
+  v41.x = 1;
   v9 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenId((__int64)*a2, &v42);
   winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
     v7,

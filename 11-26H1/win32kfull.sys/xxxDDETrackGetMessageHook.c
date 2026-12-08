@@ -25,7 +25,7 @@
  *     xxxFreeDdeConv
  */
 
-void __fastcall xxxDDETrackGetMessageHook(__int64 a1)
+void __fastcall xxxDDETrackGetMessageHook(struct tagMSG *a1)
 {
   __int64 v2; // rax
   struct tagWND *v3; // r14
@@ -42,7 +42,7 @@ void __fastcall xxxDDETrackGetMessageHook(__int64 a1)
   __int64 v14; // rdx
   struct tagDDECONV *v15; // rax
   __int64 v16; // rdx
-  __int64 *v17; // r14
+  LPARAM *p_lParam; // r14
   __int64 v18; // rax
   __int64 v19; // rbx
   int v20; // r12d
@@ -56,16 +56,16 @@ void __fastcall xxxDDETrackGetMessageHook(__int64 a1)
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-20h] BYREF
   ULONG_PTR v29[2]; // [rsp+40h] [rbp-10h] BYREF
 
-  if ( *(_DWORD *)(a1 + 8) == 993 )
+  if ( a1->message == 993 )
   {
-    v2 = ValidateHwnd(*(_QWORD *)a1);
+    v2 = ValidateHwnd((__int64)a1->hwnd);
     v3 = (struct tagWND *)v2;
     if ( !v2 )
     {
       return;
     }
     Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v29, v2);
-    v4 = (struct tagWND *)HMValidateCatHandleNoSecure(*(_QWORD *)(a1 + 16));
+    v4 = (struct tagWND *)HMValidateCatHandleNoSecure(a1->wParam);
     if ( !v4 )
     {
       goto LABEL_22;
@@ -135,8 +135,8 @@ LABEL_22:
     }
     goto LABEL_24;
   }
-  v17 = (__int64 *)(a1 + 24);
-  v18 = HMValidateHandleNoRipNoIL(*(_QWORD *)(a1 + 24));
+  p_lParam = &a1->lParam;
+  v18 = HMValidateHandleNoRipNoIL(a1->lParam);
   v19 = v18;
   if ( v18 )
   {
@@ -151,10 +151,10 @@ LABEL_22:
     }
     else
     {
-      *(_DWORD *)(a1 + 8) = 993;
+      a1->message = 993;
       v25 = 0LL;
     }
-    *v17 = v23;
+    *p_lParam = v23;
     if ( Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(v27, v24) )
     {
       if ( (v20 & 0x200) != 0 )
@@ -174,7 +174,7 @@ LABEL_22:
   }
   else
   {
-    *v17 = 0LL;
-    *(_DWORD *)(a1 + 8) = 0;
+    *p_lParam = 0LL;
+    a1->message = 0;
   }
 }

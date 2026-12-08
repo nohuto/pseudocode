@@ -36,7 +36,7 @@ void __fastcall NtfsReplaceAttribute(
         __int64 a5,
         unsigned __int64 a6)
 {
-  __int64 v7; // r15
+  _DWORD *v7; // r15
   __int16 v10; // cx
   char v11; // r14
   _WORD *v12; // rax
@@ -71,7 +71,7 @@ void __fastcall NtfsReplaceAttribute(
   PVOID v41[19]; // [rsp+60h] [rbp-98h] BYREF
   signed __int64 v44; // [rsp+128h] [rbp+30h]
 
-  v7 = (__int64)a3;
+  v7 = a3;
   v38 = 0;
   memset(v41, 0, 0x58uLL);
   if ( (*(_DWORD *)(a4 + 192) & 0x20) == 0 )
@@ -127,7 +127,7 @@ void __fastcall NtfsReplaceAttribute(
         *(_QWORD *)(a4 + 176),
         673951LL);
     }
-    NtfsDeleteAttributeRecord((__int64)a1, v7, 15, (__int64)v41);
+    NtfsDeleteAttributeRecord((__int64)a1, (__int64)v7, 15, (__int64)v41);
     if ( *(_BYTE *)(a4 + 444) || (*(_DWORD *)(a4 + 496) & 1) != 0 )
     {
       *(_QWORD *)(a4 + 448) = 0LL;
@@ -179,7 +179,7 @@ void __fastcall NtfsReplaceAttribute(
               *(_QWORD *)(a4 + 448) = v27;
             }
           }
-          v7 = (__int64)a3;
+          v7 = a3;
           goto LABEL_75;
         }
       }
@@ -206,7 +206,7 @@ LABEL_11:
       v38 = 1;
       NtfsSetBothCacheSizes((__int64)a1, *(_FILE_OBJECT **)(a4 + 272), (_CC_FILE_SIZES *)(a4 + 24), a4);
     }
-    NtfsCreateAttribute((__int64)a1, a2, v7, a4, a5, a6, 0LL, 0, 0, v39);
+    NtfsCreateAttribute((__int64)a1, a2, (__int64)v7, a4, a5, a6, 0LL, 0, 0, v39);
     goto LABEL_124;
   }
   v40 = 0;

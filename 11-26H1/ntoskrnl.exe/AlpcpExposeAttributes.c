@@ -29,35 +29,35 @@
  *     SeCreateClientSecurityEx
  */
 
-void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __int64 a5, char a6)
+void __fastcall AlpcpExposeAttributes(void *a1, int a2, _KTHREAD *a3, int a4, __int64 a5, char a6)
 {
   int v6; // r15d
   __int64 v7; // r12
   __int64 *v9; // rsi
   char v10; // di
   int v11; // r14d
-  __int64 v12; // rcx
+  _KTRAP_FRAME *TrapFrame; // rcx
   int v13; // ecx
   __int64 v14; // r9
   volatile void *v15; // r9
-  __int64 *v16; // rcx
-  int v17; // eax
-  __int64 v18; // rax
+  __int64 *StackBase; // rcx
+  int InitialStack_high; // eax
+  _KSCHEDULING_GROUP *volatile SchedulingGroup; // rax
   __int64 v19; // rdi
   int v20; // r9d
   __int64 v21; // rax
   __int64 v22; // rax
-  _DWORD *v23; // rcx
+  _DWORD *Flink; // rcx
   int v24; // r8d
   __int64 v25; // rax
   __int64 v26; // rax
   __int64 v27; // rcx
-  int v28; // eax
-  __int64 v29; // rcx
-  __int64 v30; // rdx
+  int InitialStack; // eax
+  int *FirstArgument; // rcx
+  _DWORD *SListFaultAddress; // rdx
   int v31; // ecx
-  __int64 v32; // rcx
-  PERESOURCE *v33; // rcx
+  unsigned __int64 QuantumTarget; // rcx
+  PERESOURCE *ClientToken; // rcx
   struct _KTHREAD *CurrentThread; // rax
   _QWORD *v35; // rcx
   __int64 v36; // rcx
@@ -66,7 +66,7 @@ void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __in
   bool v39; // zf
   unsigned int v40; // eax
   int v41; // edi
-  __int64 v42; // rcx
+  _KTRAP_FRAME *v42; // rcx
   char v43; // r14
   _DWORD *v44; // rcx
   __int64 v45; // rax
@@ -75,7 +75,7 @@ void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __in
   __int64 *v48; // rax
   _DWORD *v49; // r9
   __int64 v50; // r8
-  int v51; // r10d
+  int CycleTime; // r10d
   __int64 v52; // rcx
   char v53; // al
   volatile void *v54; // rax
@@ -95,9 +95,9 @@ void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __in
   PERESOURCE *v68; // rdi
   struct _KTHREAD *v69; // rax
   char *v70; // rdi
-  ULONG_PTR v71; // rsi
+  ULONG_PTR P3Home; // rsi
   ULONG_PTR v72; // rdi
-  _QWORD *v73; // rcx
+  _KTRAP_FRAME *v73; // rcx
   ULONG_PTR v74; // rsi
   char PreviousMode; // dl
   char v76; // al
@@ -106,7 +106,7 @@ void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __in
   ULONG_PTR v79; // rsi
   ULONG_PTR v80; // rdi
   int v81; // r14d
-  __int64 v82; // rcx
+  _KTRAP_FRAME *v82; // rcx
   char v83; // r11
   char v84; // al
   PVOID v85; // rdx
@@ -125,9 +125,7 @@ void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __in
   ULONG_PTR BugCheckParameter2; // [rsp+70h] [rbp-90h]
   __int128 v99; // [rsp+78h] [rbp-88h] BYREF
   __int64 v100; // [rsp+88h] [rbp-78h] BYREF
-  _BYTE v101[12]; // [rsp+90h] [rbp-70h] BYREF
-  int v102; // [rsp+9Ch] [rbp-64h]
-  PVOID Object; // [rsp+A0h] [rbp-60h]
+  _SECURITY_CLIENT_CONTEXT v101; // [rsp+90h] [rbp-70h] BYREF
   _BYTE Source[40]; // [rsp+E0h] [rbp-20h] BYREF
 
   v6 = 0;
@@ -138,17 +136,17 @@ void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __in
   if ( a2 >= 0 )
   {
     v10 = a6;
-    if ( a4 < 0 && *(_QWORD *)(a3 + 136) )
+    if ( a4 < 0 && a3->FirstArgument )
     {
       if ( a6 )
       {
         RtlWriteULongToUser((_DWORD *)(a5 + 8), 0);
-        RtlWriteULong64ToUser((_QWORD *)(a5 + 24), *(_QWORD *)(*(_QWORD *)(a3 + 136) + 8LL));
+        RtlWriteULong64ToUser((_QWORD *)(a5 + 24), *((_QWORD *)a3->FirstArgument + 1));
       }
       else
       {
         *(_DWORD *)(a5 + 8) = 0;
-        *(_QWORD *)(a5 + 24) = *(_QWORD *)(*(_QWORD *)(a3 + 136) + 8LL);
+        *(_QWORD *)(a5 + 24) = *((_QWORD *)a3->FirstArgument + 1);
       }
       v6 = 0x80000000;
       v91 = 0x80000000;
@@ -156,20 +154,20 @@ void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __in
     v11 = v7 & 0x40000000;
     if ( (v7 & 0x40000000) != 0 )
     {
-      v12 = *(_QWORD *)(a3 + 144);
-      if ( v12 )
+      TrapFrame = a3->TrapFrame;
+      if ( TrapFrame )
       {
-        v71 = *(_QWORD *)(v12 + 16);
+        P3Home = TrapFrame->P3Home;
         BugCheckParameter2 = a5 + ((v7 >> 63) & 0x18) + 8;
-        AlpcpReferenceBlob(v71);
-        v72 = *(_QWORD *)(*(_QWORD *)(a3 + 144) + 16LL);
+        AlpcpReferenceBlob(P3Home);
+        v72 = a3->TrapFrame->P3Home;
         AlpcpLockForCachedReferenceBlob(v72);
         LODWORD(v97) = *(_DWORD *)(v72 + 48) & 1;
         AlpcpUnlockBlob(v72);
-        AlpcpDereferenceBlobEx(v71, 1);
-        *(_DWORD *)(a3 + 40) |= 0x4000u;
+        AlpcpDereferenceBlobEx(P3Home, 1);
+        LODWORD(a3->InitialStack) |= 0x4000u;
         v10 = a6;
-        v73 = *(_QWORD **)(a3 + 144);
+        v73 = a3->TrapFrame;
         v74 = BugCheckParameter2;
         Destination = v73;
         if ( a6 )
@@ -182,8 +180,8 @@ void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __in
         {
           *(_OWORD *)BugCheckParameter2 = 0LL;
           *(_OWORD *)(v74 + 16) = 0LL;
-          *(_QWORD *)(v74 + 16) = v73[5];
-          *(_QWORD *)(v74 + 24) = v73[6];
+          *(_QWORD *)(v74 + 16) = *(_QWORD *)&v73->PreviousMode;
+          *(_QWORD *)(v74 + 24) = v73->Rax;
         }
         if ( (_BYTE)v97 )
         {
@@ -214,39 +212,39 @@ void __fastcall AlpcpExposeAttributes(void *a1, int a2, __int64 a3, int a4, __in
       v14 = 8LL;
     }
     v15 = (volatile void *)(((v7 >> 63) & 0x18) + a5 + v14);
-    v16 = *(__int64 **)(a3 + 56);
-    if ( v16 == v9 || *(__int64 **)(a3 + 64) == v9 )
+    StackBase = (__int64 *)a3->StackBase;
+    if ( StackBase == v9 || (__int64 *)a3->ThreadLock == v9 )
     {
-      *(_QWORD *)Source = *(_QWORD *)(a3 + 128);
-      if ( v16 == v9 )
+      *(_QWORD *)Source = *(_QWORD *)&a3->SystemCallNumber;
+      if ( StackBase == v9 )
       {
         goto LABEL_147;
       }
     }
     else
     {
-      *(_QWORD *)Source = *(_QWORD *)(a3 + 120);
+      *($C17738AB0CB82571272AB983E999EC72 *)Source = *($C17738AB0CB82571272AB983E999EC72 *)((char *)&a3->116 + 4);
     }
-    if ( *(__int64 **)(a3 + 64) != v9 )
+    if ( (__int64 *)a3->ThreadLock != v9 )
     {
-      v17 = *(_DWORD *)(a3 + 44);
+      InitialStack_high = HIDWORD(a3->InitialStack);
       goto LABEL_17;
     }
 LABEL_147:
-    v17 = *(_DWORD *)(a3 + 72);
+    InitialStack_high = a3->CycleTime;
 LABEL_17:
-    *(_DWORD *)&Source[16] = v17;
+    *(_DWORD *)&Source[16] = InitialStack_high;
     if ( (v9[52] & 6) == 4 )
     {
-      v18 = *(_QWORD *)(a3 + 104);
+      SchedulingGroup = a3->SchedulingGroup;
     }
     else
     {
-      v18 = *(_QWORD *)(a3 + 112);
+      SchedulingGroup = *(_KSCHEDULING_GROUP *volatile *)&a3->WaitRegister.Flags;
     }
-    *(_QWORD *)&Source[8] = v18;
-    *(_DWORD *)&Source[20] = *(_DWORD *)(a3 + 264);
-    *(_DWORD *)&Source[24] = *(_DWORD *)(a3 + 272);
+    *(_QWORD *)&Source[8] = SchedulingGroup;
+    *(_DWORD *)&Source[20] = a3->Timer.Header.WaitListHead.Flink;
+    *(_DWORD *)&Source[24] = a3->Timer.Header.WaitListHead.Blink;
     if ( v10 )
     {
       RtlCopyToUser(v15, Source, 0x20uLL);
@@ -284,11 +282,11 @@ LABEL_23:
       }
       v93 = (PVOID)v22;
     }
-    v23 = *(_DWORD **)(a3 + 152);
+    Flink = a3->ApcState.ApcListHead[0].Flink;
     LODWORD(v100) = 0;
-    BugCheckParameter2 = (ULONG_PTR)v23;
+    BugCheckParameter2 = (ULONG_PTR)Flink;
     v99 = 0LL;
-    if ( !v23 )
+    if ( !Flink )
     {
 LABEL_31:
       v24 = v7 & 0x8000000;
@@ -324,7 +322,7 @@ LABEL_54:
           {
             v38 = v37;
           }
-          AlpcpExposeWorkOnBehalfAttribute((__int64)v9, a3, (_QWORD *)(v38 + a5), &v91, a6);
+          AlpcpExposeWorkOnBehalfAttribute((__int64)v9, (__int64)a3, (_QWORD *)(v38 + a5), &v91, a6);
           v6 = v91;
         }
         v39 = a6 == 0;
@@ -350,23 +348,23 @@ LABEL_54:
         v27 = v26;
       }
       v97 = v27;
-      v102 = 0;
-      memset_0(v101, 0, 0x44uLL);
-      v28 = *(_DWORD *)(a3 + 40);
+      *((_DWORD *)&v101.SecurityQos + 3) = 0;
+      memset_0(&v101, 0, 0x44uLL);
+      InitialStack = (int)a3->InitialStack;
       memset(Source, 0, sizeof(Source));
-      if ( (v28 & 0x80u) != 0 )
+      if ( (InitialStack & 0x80u) != 0 )
       {
         goto LABEL_53;
       }
-      v29 = *(_QWORD *)(a3 + 136);
-      if ( v29 )
+      FirstArgument = (int *)a3->FirstArgument;
+      if ( FirstArgument )
       {
-        if ( *(int *)(v29 + 36) < 1 )
+        if ( FirstArgument[9] < 1 )
         {
           goto LABEL_53;
         }
-        v33 = *(PERESOURCE **)(v29 + 48);
-        v93 = v33;
+        ClientToken = (PERESOURCE *)*((_QWORD *)FirstArgument + 6);
+        v93 = ClientToken;
       }
       else
       {
@@ -374,36 +372,37 @@ LABEL_54:
         {
           goto LABEL_53;
         }
-        v30 = *(_QWORD *)(a3 + 24);
-        if ( !v30 )
+        SListFaultAddress = a3->SListFaultAddress;
+        if ( !SListFaultAddress )
         {
           goto LABEL_53;
         }
-        v31 = *(_DWORD *)(v30 + 416);
+        v31 = SListFaultAddress[104];
         if ( (v31 & 6) != 4 )
         {
           goto LABEL_53;
         }
         if ( (v31 & 0x400) != 0 )
         {
-          v32 = *(_QWORD *)(a3 + 32);
-          if ( v32 && (int)SeCreateClientSecurityEx(v32, v30 + 260, 0, (__int64)v101) >= 0 )
+          QuantumTarget = a3->QuantumTarget;
+          if ( QuantumTarget
+            && (int)SeCreateClientSecurityEx(QuantumTarget, (__int64)(SListFaultAddress + 65), 0, (__int64)&v101) >= 0 )
           {
-            v33 = (PERESOURCE *)Object;
-            v93 = Object;
+            ClientToken = (PERESOURCE *)v101.ClientToken;
+            v93 = v101.ClientToken;
             v89[0] = 1;
 LABEL_48:
-            *(_OWORD *)Source = *((_OWORD *)v33 + 1);
-            *(_OWORD *)&Source[24] = *(_OWORD *)v33;
+            *(_OWORD *)Source = *((_OWORD *)ClientToken + 1);
+            *(_OWORD *)&Source[24] = *(_OWORD *)ClientToken;
             CurrentThread = KeGetCurrentThread();
             --CurrentThread->KernelApcDisable;
-            ExAcquireResourceSharedLite(v33[6], 1u);
+            ExAcquireResourceSharedLite(ClientToken[6], 1u);
             *(_QWORD *)&Source[16] = *((_QWORD *)v93 + 7);
             ExReleaseResourceLite(*((PERESOURCE *)v93 + 6));
             KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
             if ( v89[0] )
             {
-              ObfDereferenceObjectWithTag(Object, 'cCeS');
+              ObfDereferenceObjectWithTag(v101.ClientToken, 'cCeS');
             }
             Destination = (volatile void *)(a5 + v97 + 8);
             v35 = (_QWORD *)(a5 + v97);
@@ -426,9 +425,9 @@ LABEL_53:
           v24 = v90;
           goto LABEL_54;
         }
-        v33 = *(PERESOURCE **)(v30 + 80);
-        v93 = v33;
-        if ( !v33 )
+        ClientToken = (PERESOURCE *)*((_QWORD *)SListFaultAddress + 10);
+        v93 = ClientToken;
+        if ( !ClientToken )
         {
           goto LABEL_53;
         }
@@ -441,14 +440,14 @@ LABEL_53:
     v89[0] = PreviousMode;
     if ( v76 == 2 )
     {
-      v77 = (__int64 *)AlpcpReferenceConnectedPort(*(_QWORD *)(a3 + 24));
+      v77 = (__int64 *)AlpcpReferenceConnectedPort((__int64)a3->SListFaultAddress);
       Destination = v77;
       if ( !v77 )
       {
         LODWORD(v90) = -1073741769;
 LABEL_167:
         AlpcpDereferenceBlobEx(BugCheckParameter2, 1);
-        *(_QWORD *)(a3 + 152) = 0LL;
+        a3->ApcState.ApcListHead[0].Flink = 0LL;
 LABEL_168:
         if ( (int)v90 >= 0 )
         {
@@ -467,7 +466,7 @@ LABEL_168:
         v20 = v92;
         goto LABEL_31;
       }
-      v23 = (_DWORD *)BugCheckParameter2;
+      Flink = (_DWORD *)BugCheckParameter2;
       PreviousMode = v89[0];
     }
     else
@@ -484,15 +483,15 @@ LABEL_168:
       if ( (v77[32] & 0x2000000) != 0 )
       {
         LODWORD(v99) = 0x40000;
-        LODWORD(v100) = v23[1];
+        LODWORD(v100) = Flink[1];
         LODWORD(v97) = 1;
 LABEL_163:
         LODWORD(v90) = 0;
         goto LABEL_164;
       }
-      if ( v23[1] <= 1u )
+      if ( Flink[1] <= 1u )
       {
-        if ( (*v23 & (_DWORD)v77[40]) == 0 )
+        if ( (*Flink & (_DWORD)v77[40]) == 0 )
         {
           LODWORD(v90) = -1073741788;
           goto LABEL_164;
@@ -500,9 +499,9 @@ LABEL_163:
         v87 = v77[3];
         if ( (v87 & 1) == 0 && v87 )
         {
-          LODWORD(v100) = *v23 & v77[40];
+          LODWORD(v100) = *Flink & v77[40];
           LODWORD(v90) = ObCompleteObjectDuplication(
-                           (__int64)(v23 + 2),
+                           (__int64)(Flink + 2),
                            v87,
                            PreviousMode,
                            (unsigned __int64 *)&v99 + 1,
@@ -528,17 +527,17 @@ LABEL_164:
     goto LABEL_164;
   }
   v40 = 0;
-  if ( a4 < 0 && *(_QWORD *)(a3 + 136) )
+  if ( a4 < 0 && a3->FirstArgument )
   {
     if ( a6 )
     {
       RtlWriteULongToUser((_DWORD *)(a5 + 8), 0);
-      RtlWriteULongToUser((_DWORD *)(a5 + 16), *(_DWORD *)(*(_QWORD *)(a3 + 136) + 8LL));
+      RtlWriteULongToUser((_DWORD *)(a5 + 16), *((_DWORD *)a3->FirstArgument + 2));
     }
     else
     {
       *(_DWORD *)(a5 + 8) = 0;
-      *(_DWORD *)(a5 + 16) = *(_DWORD *)(*(_QWORD *)(a3 + 136) + 8LL);
+      *(_DWORD *)(a5 + 16) = *((_DWORD *)a3->FirstArgument + 2);
     }
     v6 = 0x80000000;
     v91 = 0x80000000;
@@ -548,21 +547,21 @@ LABEL_164:
   LODWORD(v97) = v7 & 0x40000000;
   if ( (v7 & 0x40000000) != 0 )
   {
-    v42 = *(_QWORD *)(a3 + 144);
+    v42 = a3->TrapFrame;
     memset(Source, 0, 28);
     if ( v42 )
     {
-      v79 = *(_QWORD *)(v42 + 16);
+      v79 = v42->P3Home;
       AlpcpReferenceBlob(v79);
-      v80 = *(_QWORD *)(*(_QWORD *)(a3 + 144) + 16LL);
+      v80 = a3->TrapFrame->P3Home;
       AlpcpLockForCachedReferenceBlob(v80);
       v81 = *(_DWORD *)(v80 + 48);
       AlpcpUnlockBlob(v80);
       AlpcpDereferenceBlobEx(v79, 1);
-      *(_DWORD *)(a3 + 40) |= 0x4000u;
-      v82 = *(_QWORD *)(a3 + 144);
+      LODWORD(a3->InitialStack) |= 0x4000u;
+      v82 = a3->TrapFrame;
       memset(Source, 0, 32);
-      *(_OWORD *)&Source[16] = *(_OWORD *)(v82 + 40);
+      *(_OWORD *)&Source[16] = *(_OWORD *)&v82->PreviousMode;
       if ( (v81 & 1) != 0 )
       {
         *(_DWORD *)Source = 0x40000;
@@ -608,52 +607,52 @@ LABEL_164:
       v45 = 8LL;
     }
     v47 = v45 + a5;
-    v48 = *(__int64 **)(a3 + 56);
+    v48 = (__int64 *)a3->StackBase;
     v49 = (_DWORD *)(((v7 >> 63) & 0xC) + v47);
     v96 = v49;
-    if ( v48 == v9 || *(__int64 **)(a3 + 64) == v9 )
+    if ( v48 == v9 || (__int64 *)a3->ThreadLock == v9 )
     {
-      v50 = *(_QWORD *)(a3 + 128);
+      v50 = *(_QWORD *)&a3->SystemCallNumber;
       v90 = v50;
-      if ( v48 == v9 || *(__int64 **)(a3 + 64) == v9 )
+      if ( v48 == v9 || (__int64 *)a3->ThreadLock == v9 )
       {
-        v51 = *(_DWORD *)(a3 + 72);
+        CycleTime = a3->CycleTime;
         v90 = v50;
         goto LABEL_87;
       }
     }
     else
     {
-      v50 = *(_QWORD *)(a3 + 120);
+      v50 = *(__int64 *)((char *)&a3->116 + 4);
       v90 = v50;
     }
-    v51 = *(_DWORD *)(a3 + 44);
+    CycleTime = HIDWORD(a3->InitialStack);
 LABEL_87:
     v52 = 104LL;
     v53 = v9[52] & 6;
-    v92 = v51;
+    v92 = CycleTime;
     if ( v53 != 4 )
     {
       v52 = 112LL;
     }
-    v54 = *(volatile void **)(v52 + a3);
+    v54 = *(volatile void **)((char *)&a3->Header.Lock + v52);
     Destination = v54;
     if ( v43 )
     {
       RtlWriteULongToUser(v49, v50);
       RtlWriteULongToUser(v96 + 2, v92);
       RtlWriteULongToUser(v96 + 1, (int)Destination);
-      RtlWriteULongToUser(v96 + 3, *(_DWORD *)(a3 + 264));
-      RtlWriteULongToUser(v96 + 4, *(_DWORD *)(a3 + 272));
+      RtlWriteULongToUser(v96 + 3, (int)a3->Timer.Header.WaitListHead.Flink);
+      RtlWriteULongToUser(v96 + 4, (int)a3->Timer.Header.WaitListHead.Blink);
       v50 = v90;
     }
     else
     {
       *v49 = v50;
-      v49[2] = v51;
+      v49[2] = CycleTime;
       v49[1] = (_DWORD)v54;
-      v49[3] = *(_DWORD *)(a3 + 264);
-      v49[4] = *(_DWORD *)(a3 + 272);
+      v49[3] = a3->Timer.Header.WaitListHead.Flink;
+      v49[4] = a3->Timer.Header.WaitListHead.Blink;
     }
     v46 = v94;
     v45 = 24LL;
@@ -682,7 +681,7 @@ LABEL_87:
     }
     Destination = (volatile void *)v55;
   }
-  v56 = *(_DWORD **)(a3 + 152);
+  v56 = a3->ApcState.ApcListHead[0].Flink;
   LODWORD(v100) = 0;
   BugCheckParameter2 = (ULONG_PTR)v56;
   memset(Source, 0, 20);
@@ -694,7 +693,7 @@ LABEL_87:
     v89[0] = v83;
     if ( v84 == 2 )
     {
-      v86 = (__int64 *)AlpcpReferenceConnectedPort(*(_QWORD *)(a3 + 24));
+      v86 = (__int64 *)AlpcpReferenceConnectedPort((__int64)a3->SListFaultAddress);
       v93 = v86;
       v85 = v86;
       if ( !v86 )
@@ -702,7 +701,7 @@ LABEL_87:
         LODWORD(v90) = -1073741769;
 LABEL_187:
         AlpcpDereferenceBlobEx(BugCheckParameter2, 1);
-        *(_QWORD *)(a3 + 152) = 0LL;
+        a3->ApcState.ApcListHead[0].Flink = 0LL;
 LABEL_188:
         if ( (int)v90 >= 0 )
         {
@@ -831,12 +830,12 @@ LABEL_140:
     v63 = v62;
   }
   v93 = v63;
-  v102 = 0;
-  memset_0(v101, 0, 0x44uLL);
+  *((_DWORD *)&v101.SecurityQos + 3) = 0;
+  memset_0(&v101, 0, 0x44uLL);
   v89[0] = 0;
   Destination = 0LL;
   memset(Source, 0, sizeof(Source));
-  if ( (int)AlpcpGetEffectiveTokenMessage((__int64)v9, a3, &Destination, (__int64)v101, v89) >= 0 )
+  if ( (int)AlpcpGetEffectiveTokenMessage((__int64)v9, (__int64)a3, &Destination, &v101, v89) >= 0 )
   {
     v68 = (PERESOURCE *)Destination;
     *(_OWORD *)Source = *((_OWORD *)Destination + 1);
@@ -849,7 +848,7 @@ LABEL_140:
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
     if ( v89[0] )
     {
-      ObfDereferenceObjectWithTag(Object, 'cCeS');
+      ObfDereferenceObjectWithTag(v101.ClientToken, 'cCeS');
     }
     v70 = (char *)v93 + a5;
     Destination = (char *)v93 + a5 + 8;
@@ -901,7 +900,7 @@ LABEL_114:
     {
       v67 = v66;
     }
-    AlpcpExposeWorkOnBehalfAttribute((__int64)v9, a3, (_QWORD *)(a5 + v67), &v91, v43);
+    AlpcpExposeWorkOnBehalfAttribute((__int64)v9, (__int64)a3, (_QWORD *)(a5 + v67), &v91, v43);
     v6 = v91;
   }
   v39 = v43 == 0;

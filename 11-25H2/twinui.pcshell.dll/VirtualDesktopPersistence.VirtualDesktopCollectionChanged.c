@@ -20,7 +20,7 @@ __int64 __fastcall VirtualDesktopPersistence::VirtualDesktopCollectionChanged(
         VirtualDesktopPersistence *this,
         struct IVirtualDesktopCollection *a2)
 {
-  __int64 (__fastcall *v4)(struct IVirtualDesktopCollection *, GUID *, __int64 *); // rbx
+  __int64 (__fastcall *v4)(struct IVirtualDesktopCollection *, GUID *, struct IObjectArray **); // rbx
   int v5; // eax
   unsigned int v6; // ebx
   __int64 v7; // rdx
@@ -38,7 +38,7 @@ __int64 __fastcall VirtualDesktopPersistence::VirtualDesktopCollectionChanged(
   int v19; // eax
   unsigned int v20; // edi
   unsigned int v22; // [rsp+40h] [rbp-59h] BYREF
-  __int64 v23; // [rsp+48h] [rbp-51h] BYREF
+  struct IObjectArray *v23; // [rsp+48h] [rbp-51h] BYREF
   __int64 v24; // [rsp+50h] [rbp-49h] BYREF
   LPVOID pv; // [rsp+58h] [rbp-41h] BYREF
   __int64 v26; // [rsp+60h] [rbp-39h]
@@ -46,15 +46,15 @@ __int64 __fastcall VirtualDesktopPersistence::VirtualDesktopCollectionChanged(
   __int64 v28; // [rsp+70h] [rbp-29h]
   unsigned int v29; // [rsp+78h] [rbp-21h] BYREF
   __int64 v30[2]; // [rsp+80h] [rbp-19h] BYREF
-  __int64 v31[2]; // [rsp+90h] [rbp-9h] BYREF
+  struct tagRECT v31; // [rsp+90h] [rbp-9h] BYREF
   int v32; // [rsp+A0h] [rbp+7h] BYREF
   __int64 v33[2]; // [rsp+A8h] [rbp+Fh] BYREF
   __int128 v34; // [rsp+B8h] [rbp+1Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+5Fh]
 
   v23 = 0LL;
-  v4 = *(__int64 (__fastcall **)(struct IVirtualDesktopCollection *, GUID *, __int64 *))(*(_QWORD *)a2 + 136LL);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+  v4 = *(__int64 (__fastcall **)(struct IVirtualDesktopCollection *, GUID *, struct IObjectArray **))(*(_QWORD *)a2 + 136LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
   v5 = v4(a2, &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9, &v23);
   v6 = v5;
   if ( v5 < 0 )
@@ -69,7 +69,7 @@ LABEL_5:
     goto LABEL_31;
   }
   v22 = 0;
-  v5 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v23 + 24LL))(v23, &v22);
+  v5 = ((__int64 (__fastcall *)(struct IObjectArray *, unsigned int *))v23->lpVtbl->GetCount)(v23, &v22);
   v6 = v5;
   if ( v5 < 0 )
   {
@@ -100,14 +100,12 @@ LABEL_5:
     goto LABEL_31;
   }
   details::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>::ObjectArrayAdapterImpl<IGameFocusEvents,Microsoft::WRL::ComPtr<IGameFocusEvents>>(
-    (__int64)v31,
+    &v31,
     v23);
   details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::begin(
-    (__int64)v31,
+    (__int64)&v31,
     (__int64)&v29);
-  details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(
-    (__int64)v31,
-    (__int64)&v32);
+  details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::end(&v31, (__int64)&v32);
   v11 = v26;
   v12 = (char *)pv;
   while ( v29 != v32 || v30[1] != v33[1] )
@@ -128,12 +126,12 @@ LABEL_5:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v33);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v30);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v31);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31.left);
       if ( v12 )
       {
         CoTaskMemFree(v12);
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
       return v15;
     }
     v16 = 0;
@@ -164,7 +162,7 @@ LABEL_5:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v33);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v30);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v31);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31.left);
       if ( v12 )
       {
         CoTaskMemFree(v12);
@@ -179,7 +177,7 @@ LABEL_18:
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v33);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v30);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v31);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31.left);
   if ( v11 == v9 )
   {
     LOBYTE(v18) = 1;
@@ -204,7 +202,7 @@ LABEL_18:
     {
       CoTaskMemFree(v12);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
     return v20;
   }
   else
@@ -220,7 +218,7 @@ LABEL_18:
     }
     v6 = -2147467259;
 LABEL_31:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
     return v6;
   }
 }

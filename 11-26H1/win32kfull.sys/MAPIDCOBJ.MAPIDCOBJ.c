@@ -18,14 +18,15 @@ MAPIDCOBJ *__fastcall MAPIDCOBJ::MAPIDCOBJ(MAPIDCOBJ *this, __int64 a2, HDC a3)
   struct Gre::Base::SESSION_GLOBALS *v6; // rax
   __int64 v7; // r8
   __int64 v8; // rax
+  __int64 v9; // rcx
   unsigned int CurrentProcessId; // eax
-  __int64 v10; // rbx
-  unsigned int v11; // ebp
-  __int64 v12; // rsi
+  __int64 v11; // rbx
+  unsigned int v12; // ebp
+  __int64 v13; // rsi
   __int64 UserAttr; // rax
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // rax
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // rax
 
   *(_QWORD *)this = 0LL;
   *((_DWORD *)this + 2) = 0;
@@ -51,7 +52,7 @@ MAPIDCOBJ *__fastcall MAPIDCOBJ::MAPIDCOBJ(MAPIDCOBJ *this, __int64 a2, HDC a3)
       *(_QWORD *)this = 0LL;
     }
   }
-  else if ( (unsigned int)GrepGetCurrentProcessBehaviorRestriction() != 1 )
+  else if ( (unsigned int)GrepGetCurrentProcessBehaviorRestriction(v9) != 1 )
   {
     GrepAuditBehaviorRestrictionViolations(1LL);
   }
@@ -60,21 +61,21 @@ MAPIDCOBJ *__fastcall MAPIDCOBJ::MAPIDCOBJ(MAPIDCOBJ *this, __int64 a2, HDC a3)
     if ( (*(_DWORD *)(*(_QWORD *)this + 44LL) & 2) == 0 )
     {
       CurrentProcessId = (unsigned int)PsGetCurrentProcessId();
-      v10 = *(_QWORD *)this;
-      v11 = CurrentProcessId & 0xFFFFFFFC;
+      v11 = *(_QWORD *)this;
+      v12 = CurrentProcessId & 0xFFFFFFFC;
       if ( **(_QWORD **)this )
       {
-        v12 = HmgPentryFromPobj(*((_QWORD *)this + 2), *(_QWORD *)this);
+        v13 = HmgPentryFromPobj(*((_QWORD *)this + 2), *(_QWORD *)this);
       }
       else
       {
-        v12 = v10 + 2152;
-        *(_OWORD *)(v10 + 2152) = 0LL;
-        *(_QWORD *)(v10 + 2168) = 0LL;
-        *(_DWORD *)(v10 + 2160) = -2147483630;
-        *(_QWORD *)(v10 + 2168) = GreEncodeUserModePointer(0LL);
+        v13 = v11 + 2152;
+        *(_OWORD *)(v11 + 2152) = 0LL;
+        *(_QWORD *)(v11 + 2168) = 0LL;
+        *(_DWORD *)(v11 + 2160) = -2147483630;
+        *(_QWORD *)(v11 + 2168) = GreEncodeUserModePointer(0LL);
       }
-      if ( v11 == (*(_DWORD *)(v12 + 8) & 0xFFFFFFFE) )
+      if ( v12 == (*(_DWORD *)(v13 + 8) & 0xFFFFFFFE) )
       {
         UserAttr = DCOBJ::GetUserAttr((__int64)this);
         if ( UserAttr )
@@ -102,13 +103,13 @@ LABEL_14:
     (__int64)this + 64,
     (unsigned __int64)this & ((unsigned __int128)-(__int128)((unsigned __int64)this + 64) >> 64),
     (__int64)UnexpectedThreadTerminationHandler<APIDCOBJ>::OnUnexpectedThreadTerminationStatic);
-  v16 = *(_QWORD *)this;
+  v17 = *(_QWORD *)this;
   *((_BYTE *)this + 96) = 1;
-  if ( v16 )
+  if ( v17 )
   {
-    if ( *(_WORD *)(v16 + 12) != 1 )
+    if ( *(_WORD *)(v17 + 12) != 1 )
     {
-      MicrosoftTelemetryAssertTriggeredNoArgsKM(v15, v14);
+      MicrosoftTelemetryAssertTriggeredNoArgsKM(v16, v15);
     }
     if ( *(_WORD *)(*(_QWORD *)this + 12LL) != 1 )
     {

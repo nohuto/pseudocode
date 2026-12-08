@@ -16,7 +16,7 @@ void __fastcall CXElementModuleInner::_FailGracefully(CXElementModuleInner *this
   __int64 v8; // [rsp+28h] [rbp-D8h] BYREF
   WCHAR Buffer[256]; // [rsp+30h] [rbp-D0h] BYREF
 
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 33);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 33);
   if ( a2 )
   {
     LOBYTE(v4) = 1;

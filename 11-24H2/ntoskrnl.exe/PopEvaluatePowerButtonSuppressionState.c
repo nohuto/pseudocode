@@ -30,7 +30,7 @@ __int64 PopEvaluatePowerButtonSuppressionState()
   if ( dword_140F096A8 != v2 )
   {
     dword_140F096A8 = v2;
-    PopReleaseRwLock(&PopPowerButtonSuppressionLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopPowerButtonSuppressionLock);
     v1 = -1073741822;
     if ( qword_140E678E0 )
     {
@@ -47,14 +47,14 @@ __int64 PopEvaluatePowerButtonSuppressionState()
     (unsigned int)dword_140F096A8,
     (unsigned int)dword_140F096B8,
     PopPowerButtonSuppressionActionCount);
-  PopReleaseRwLock(&PopPowerButtonSuppressionLock);
+  PopReleaseRwLock((UNICODE_STRING *)&PopPowerButtonSuppressionLock);
   if ( !PopBsdSkipLogging )
   {
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopBsdUpdateLock);
     BYTE3(PopBsdPowerTransitionExtension) = v0;
     BYTE4(PopBsdPowerTransitionExtension) = v2;
     PopBsdHandleRequest(2);
-    PopReleaseRwLock(&PopBsdUpdateLock);
+    PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
   }
   return v1;
 }

@@ -32,7 +32,7 @@ __int64 __fastcall GetSecurityIdFromSecurityDescriptorUnsafe(_QWORD *a1, __int64
   _QWORD v16[12]; // [rsp+58h] [rbp-60h] BYREF
 
   v4 = a1 + 13;
-  NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(*(_QWORD *)(a1[13] + 104LL) + 184LL), *(_QWORD *)(a1[13] + 104LL), 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(a1[13] + 104LL) + 184LL), *(_QWORD *)(a1[13] + 104LL), 0);
   v5 = *(_DWORD *)(*v4 + 4496LL);
   NtOfsLookupSecurityDescriptorInIndex(a1, (_DWORD *)a2);
   v6 = (_DWORD *)(a2 + 12);

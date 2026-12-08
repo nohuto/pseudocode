@@ -122,6 +122,6 @@ __int64 __fastcall CExeDropTarget::Drop(
     }
     *a5 = v9;
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 71);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 71);
   return 0LL;
 }

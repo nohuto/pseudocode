@@ -19,7 +19,7 @@ void __fastcall RtlpCSparseBitmapUnlock(int *a1)
 {
   __int64 v1; // rax
   int v2; // edx
-  volatile signed __int64 *v3; // rbx
+  _EX_RUNDOWN_REF *v3; // rbx
   unsigned __int64 v4; // rsi
   LONG *v5; // rcx
   struct _KTHREAD *CurrentThread; // rcx
@@ -31,7 +31,7 @@ void __fastcall RtlpCSparseBitmapUnlock(int *a1)
 
   v1 = *((_QWORD *)a1 + 1);
   v2 = *a1;
-  v3 = (volatile signed __int64 *)(v1 + 24);
+  v3 = (_EX_RUNDOWN_REF *)(v1 + 24);
   if ( *(_BYTE *)(v1 + 48) )
   {
     v4 = *((unsigned __int8 *)a1 + 4);
@@ -59,7 +59,7 @@ void __fastcall RtlpCSparseBitmapUnlock(int *a1)
         SchedulerAssist[5] &= v11;
         if ( v7 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -69,12 +69,12 @@ void __fastcall RtlpCSparseBitmapUnlock(int *a1)
   {
     if ( v2 == 1 )
     {
-      if ( (_InterlockedExchangeAdd64(v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v3, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock(v3);
       }
     }
-    else if ( _InterlockedCompareExchange64(v3, 0LL, 17LL) != 17 )
+    else if ( _InterlockedCompareExchange64((volatile signed __int64 *)v3, 0LL, 17LL) != 17 )
     {
       ExfReleasePushLockShared((signed __int64 *)v3);
     }

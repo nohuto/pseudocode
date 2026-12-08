@@ -89,19 +89,19 @@ __int64 __fastcall IppInspectLocalPacketsIn(
   *v17 = DpcTimeCount;
 LABEL_4:
   if ( (gWfpPacketQueue & 4) != 0
-    && WfpIsNextHeaderIPsec(a1, a9, (__int64)a10)
+    && WfpIsNextHeaderIPsec(a1, a9, a10)
     && ((gWfpPacketQueue & 4) == 0
      || (SecurityContext = (_DWORD *)IpSecGetSecurityContext((__int64)a10)) == 0LL
      || !(unsigned int)IPSecIsInboundContextRecvPacketBatched(SecurityContext)) )
   {
-    if ( !IPsecAddRecvPacketToBatchingQueue((__int64)a10, a1, a8, *(_DWORD *)(a9 + 44), *(_DWORD *)(a2 + 8)) )
+    if ( !IPsecAddRecvPacketToBatchingQueue(a10, a1, a8, *(_DWORD *)(a9 + 44), *(_DWORD *)(a2 + 8)) )
     {
       goto LABEL_15;
     }
 LABEL_10:
     if ( a1 == 4 || !a1 )
     {
-      v19 = ShimIpPacketInV4(a4, a5, a2, a3, a6, a7, a8, a9, (__int64)a10);
+      v19 = ShimIpPacketInV4(a4, a5, a2, a3, a6, a7, a8, a9, a10);
     }
     else
     {
@@ -115,12 +115,12 @@ LABEL_13:
         }
         goto LABEL_15;
       }
-      v19 = ShimIpPacketInV6((__int64)a4, a5, a2, a3, a6, a7, a8, a9, (__int64)a10);
+      v19 = ShimIpPacketInV6((__int64)a4, a5, a2, a3, a6, a7, a8, a9, a10);
     }
     v13 = v19;
     goto LABEL_13;
   }
-  if ( (gWfpPacketQueue & 1) == 0 || !WfpIsNextHeaderIPsec(a1, a9, (__int64)a10) )
+  if ( (gWfpPacketQueue & 1) == 0 || !WfpIsNextHeaderIPsec(a1, a9, a10) )
   {
     goto LABEL_10;
   }

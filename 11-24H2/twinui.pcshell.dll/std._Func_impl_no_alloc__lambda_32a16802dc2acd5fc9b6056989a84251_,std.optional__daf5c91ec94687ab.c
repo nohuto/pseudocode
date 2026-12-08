@@ -21,7 +21,7 @@ _QWORD *__fastcall std::_Func_impl_no_alloc<_lambda_32a16802dc2acd5fc9b6056989a8
   v4 = v2;
   *v2 = &std::_Func_impl_no_alloc<_lambda_32a16802dc2acd5fc9b6056989a84251_,std::optional<AssistantAppExtension>,std::vector<AssistantAppExtension> const &>::`vftable';
   v5 = v2 + 1;
-  std::wstring::wstring((__int64)(v2 + 1), a1 + 8);
+  std::wstring::wstring((__int64)(v2 + 1), (_RTL_CRITICAL_SECTION *)(a1 + 8));
   std::function<bool (void)>::function<bool (void)>((__int64)(v2 + 5), a1 + 40);
   v4 = 0LL;
   `std::_Global_new<std::_Func_impl_no_alloc<_lambda_32a16802dc2acd5fc9b6056989a84251_,std::optional<AssistantAppExtension>,std::vector<AssistantAppExtension> const &>,_lambda_32a16802dc2acd5fc9b6056989a84251_>'::`2'::_Guard_type::~_Guard_type(&v4);

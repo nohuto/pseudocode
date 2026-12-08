@@ -17,7 +17,7 @@
 
 __int64 __fastcall AlpcAddHandleTableEntry(__int64 a1, _QWORD *a2)
 {
-  volatile signed __int64 *v2; // rdi
+  _EX_RUNDOWN_REF *v2; // rdi
   unsigned __int64 v5; // rax
   unsigned __int64 v6; // rbp
   _QWORD *v7; // rcx
@@ -27,7 +27,7 @@ __int64 __fastcall AlpcAddHandleTableEntry(__int64 a1, _QWORD *a2)
   __int64 v11; // rbp
   __int64 v12; // rbp
 
-  v2 = (volatile signed __int64 *)(a1 + 8);
+  v2 = (_EX_RUNDOWN_REF *)(a1 + 8);
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 8), 0);
   v5 = *(_QWORD *)(a1 + 16);
   v6 = 0LL;
@@ -44,7 +44,7 @@ __int64 __fastcall AlpcAddHandleTableEntry(__int64 a1, _QWORD *a2)
       }
     }
     *v7 = *a2;
-    if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock(v2);
     }
@@ -57,7 +57,7 @@ LABEL_5:
     v8 = 2 * v5;
     if ( 2 * v5 >= 0x1FFFFFFFFFFFFFFFLL )
     {
-      if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock(v2);
       }
@@ -87,7 +87,7 @@ LABEL_5:
         v11 = v12 + 16;
         *(_QWORD *)(a1 + 16) = v8;
       }
-      if ( (_InterlockedExchangeAdd64(v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock(v2);
       }

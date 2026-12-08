@@ -130,7 +130,7 @@ __int64 __fastcall CControlPanelFolder::CallBack(
                   {
                     v16 = *(struct IUnknown **)(a7 + 32);
                   }
-                  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&ppvOut);
+                  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)&ppvOut);
                 }
                 CPL_Open(v28, a3, a6 == 32, v16);
                 ExecName = 0;

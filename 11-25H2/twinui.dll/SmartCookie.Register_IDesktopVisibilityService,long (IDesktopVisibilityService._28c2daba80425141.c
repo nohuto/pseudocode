@@ -22,16 +22,16 @@ __int64 SmartCookie::Register<IDesktopVisibilityService,long (IDesktopVisibility
   __int64 v8[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   __int64 v10; // [rsp+58h] [rbp+20h] BYREF
-  va_list va; // [rsp+58h] [rbp+20h]
-  __int64 v12; // [rsp+60h] [rbp+28h]
-  __int64 v13; // [rsp+68h] [rbp+30h]
+  __int64 v11; // [rsp+60h] [rbp+28h]
+  __int64 v12; // [rsp+68h] [rbp+30h]
   va_list va1; // [rsp+70h] [rbp+38h] BYREF
+  va_list va; // [rsp+58h] [rbp+20h]
 
   va_start(va1, a3);
   va_start(va, a3);
   v10 = va_arg(va1, _QWORD);
+  v11 = va_arg(va1, _QWORD);
   v12 = va_arg(va1, _QWORD);
-  v13 = va_arg(va1, _QWORD);
   if ( *(_DWORD *)(a1 + 120) )
   {
     wil::details::in1diag3::Return_Hr(retaddr, 41LL, (__int64)"shell\\inc\\SmartCookie.h", (const char *)0x8007139FLL);
@@ -39,7 +39,7 @@ __int64 SmartCookie::Register<IDesktopVisibilityService,long (IDesktopVisibility
   }
   else
   {
-    v6 =  IImmersiveWindowMessageService::`vcall'{32,{flat}}(a2, 1LL, (v13 + 120) & -(__int64)(v13 != 0));
+    v6 =  IImmersiveWindowMessageService::`vcall'{32,{flat}}(a2, 1LL, (v12 + 120) & -(__int64)(v12 != 0));
     v7 = v6;
     if ( v6 >= 0 )
     {

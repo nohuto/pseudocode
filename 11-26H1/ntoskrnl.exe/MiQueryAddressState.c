@@ -46,7 +46,7 @@ void __fastcall MiQueryAddressState(__int64 a1, __int64 a2, unsigned __int8 a3, 
   __int64 v25; // r14
   ULONG_PTR v26; // rsi
   unsigned __int64 v27; // rcx
-  char *AnyMultiplexedVm; // r15
+  char *p_Blink; // r15
   int v29; // eax
   unsigned __int64 v30; // rcx
   char v31; // r8
@@ -62,11 +62,11 @@ void __fastcall MiQueryAddressState(__int64 a1, __int64 a2, unsigned __int8 a3, 
   __int64 v41; // rcx
   bool v42; // zf
   int v43; // eax
-  __int64 *v44; // rcx
-  __int64 v45; // rdx
+  unsigned __int64 *Padding; // rcx
+  unsigned __int64 v45; // rdx
   unsigned int *MmInternal; // rcx
   __int64 v47; // rax
-  struct _LIST_ENTRY **p_Blink; // [rsp+20h] [rbp-E0h] BYREF
+  _KPROCESS *v48; // [rsp+20h] [rbp-E0h] BYREF
   unsigned __int8 v49; // [rsp+28h] [rbp-D8h]
   volatile signed __int64 *v50; // [rsp+30h] [rbp-D0h]
   ULONG_PTR v51; // [rsp+38h] [rbp-C8h]
@@ -90,13 +90,13 @@ void __fastcall MiQueryAddressState(__int64 a1, __int64 a2, unsigned __int8 a3, 
   char *v69; // [rsp+E0h] [rbp-20h]
   ULONG_PTR v70; // [rsp+E8h] [rbp-18h]
   __int64 v71; // [rsp+F0h] [rbp-10h]
-  __int64 (__fastcall *v72)(); // [rsp+170h] [rbp+70h]
+  __int64 (__fastcall *v72)(__int64); // [rsp+170h] [rbp+70h]
   __int128 *v73; // [rsp+178h] [rbp+78h]
   __int16 v74; // [rsp+1D0h] [rbp+D0h]
 
   v6 = a6;
   v10 = a4;
-  memset_0(&p_Blink, 0, 0x70uLL);
+  memset_0(&v48, 0, 0x70uLL);
   v11 = a5;
   v65 = 0LL;
   *(_OWORD *)a6 = 0LL;
@@ -106,7 +106,7 @@ void __fastcall MiQueryAddressState(__int64 a1, __int64 a2, unsigned __int8 a3, 
   Process = KeGetCurrentThread()->ApcState.Process;
   v74 = **((_WORD **)qword_140E2EF88 + HIWORD(Process[2].ProcessListEntry.Blink));
   v62 = a5;
-  p_Blink = &Process[2].ReadyListHead.Blink;
+  v48 = (_KPROCESS *)((char *)Process + 1024);
   v49 = a3;
   v51 = v10;
   v56 = (((a1 & 0xFFFFFFFFFFFFuLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL;
@@ -148,14 +148,14 @@ LABEL_2:
     }
     if ( v27 < 0xFFFF800000000000uLL || v27 >= qword_140E2E200 && v27 <= qword_140E2E210 )
     {
-      AnyMultiplexedVm = (char *)&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
+      p_Blink = (char *)&KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
     }
     else
     {
-      AnyMultiplexedVm = MiGetAnyMultiplexedVm(2);
+      p_Blink = MiGetAnyMultiplexedVm(2);
     }
     v66 = 4149;
-    v29 = MiFastLockLeafPageTable((__int64)AnyMultiplexedVm, v26, 0);
+    v29 = MiFastLockLeafPageTable((__int64)p_Blink, v26, 0);
     if ( v29 )
     {
       LODWORD(v63) = v29 - 1;
@@ -168,7 +168,7 @@ LABEL_2:
     }
     if ( !v30 )
     {
-      v69 = AnyMultiplexedVm;
+      v69 = p_Blink;
       v73 = &v63;
       v68 = v24;
       v67 = v67 & 0xFFFFFE3F | 0x40;
@@ -191,7 +191,7 @@ LABEL_2:
     {
       goto LABEL_56;
     }
-    v43 = MiQueryVaLargePage(&p_Blink, v63, v6);
+    v43 = MiQueryVaLargePage(&v48, v63, v6);
     if ( v43 >= 0 )
     {
       break;
@@ -215,7 +215,7 @@ LABEL_56:
       }
       else
       {
-        MiUnlockPageTableInternal((__int64)p_Blink, (unsigned __int64)v32);
+        MiUnlockPageTableInternal((__int64)v48, (unsigned __int64)v32);
         v50 = 0LL;
         v33 = (v55 & 0xFFFFFFFFFFFFF000uLL) - 8;
       }
@@ -246,7 +246,7 @@ LABEL_4:
     {
       v54 = v16;
 LABEL_5:
-      MiQueryVadForVaAttributes(&p_Blink, (__int64)&v64);
+      MiQueryVadForVaAttributes(&v48, (__int64)&v64);
       LODWORD(v16) = DWORD2(v64);
       v19 = v64;
 LABEL_6:
@@ -274,12 +274,12 @@ LABEL_6:
       }
       if ( v50 != (volatile signed __int64 *)0xFFFFF6FB7DBEDF68LL )
       {
-        if ( ((_DWORD)p_Blink[23] & 0xF) != 0
+        if ( ((__int64)v48->IdealProcessorAssignmentBlock & 0xF) != 0
           || (unsigned __int64)v50 < 0xFFFFF6FB7DBED000uLL
           || (unsigned __int64)v50 > 0xFFFFF6FB7DBEDFFFuLL
           || (v41 = *(_QWORD *)&KeGetCurrentThread()->ApcState.Process[2].ActiveProcessors[6].Count) == 0 )
         {
-          if ( ((_DWORD)p_Blink[23] & 0xF) != 0
+          if ( ((__int64)v48->IdealProcessorAssignmentBlock & 0xF) != 0
             && (unsigned __int64)v50 >= 0xFFFFF6FB7DBED000uLL
             && (unsigned __int64)v50 <= 0xFFFFF6FB7DBEDFFFuLL )
           {
@@ -303,7 +303,7 @@ LABEL_6:
         goto LABEL_71;
       }
       CurrentPrcb = KeGetCurrentPrcb();
-      v39 = (_DWORD)p_Blink[23] & 0xF;
+      v39 = (__int64)v48->IdealProcessorAssignmentBlock & 0xF;
       if ( !v39 )
       {
         v40 = 2LL;
@@ -325,10 +325,10 @@ LABEL_85:
       }
 LABEL_71:
       v50 = 0LL;
-      MiUnlockWorkingSetShared(p_Blink, a3);
+      MiUnlockWorkingSetShared((__int64)v48, a3);
       MiFaultInPagedPool(v22);
       v60 = 0;
-      MiLockWorkingSetShared((__int64)p_Blink);
+      MiLockWorkingSetShared(v48);
       goto LABEL_2;
     }
 LABEL_7:
@@ -355,12 +355,12 @@ LABEL_35:
         {
           if ( v50 != (volatile signed __int64 *)0xFFFFF6FB7DBEDF68LL )
           {
-            if ( ((_DWORD)p_Blink[23] & 0xF) != 0
+            if ( ((__int64)v48->IdealProcessorAssignmentBlock & 0xF) != 0
               || (unsigned __int64)v50 < 0xFFFFF6FB7DBED000uLL
               || (unsigned __int64)v50 > 0xFFFFF6FB7DBEDFFFuLL
               || (v37 = *(_QWORD *)&KeGetCurrentThread()->ApcState.Process[2].ActiveProcessors[6].Count) == 0 )
             {
-              if ( ((_DWORD)p_Blink[23] & 0xF) != 0
+              if ( ((__int64)v48->IdealProcessorAssignmentBlock & 0xF) != 0
                 && (unsigned __int64)v50 >= 0xFFFFF6FB7DBED000uLL
                 && (unsigned __int64)v50 <= 0xFFFFF6FB7DBEDFFFuLL )
               {
@@ -385,7 +385,7 @@ LABEL_35:
             goto LABEL_43;
           }
           v34 = KeGetCurrentPrcb();
-          v35 = (_DWORD)p_Blink[23] & 0xF;
+          v35 = (__int64)v48->IdealProcessorAssignmentBlock & 0xF;
           if ( !v35 )
           {
             v36 = 2LL;
@@ -421,10 +421,12 @@ LABEL_43:
         {
           goto LABEL_14;
         }
-        if ( v50 && (unsigned int)MiPageTableLockIsContended((__int64)p_Blink, (unsigned __int64)v50)
-          || ((_DWORD)p_Blink[23] & 0xFu) <= 5
-          && (((_DWORD)p_Blink[23] & 0xF) != 1 ? (v44 = (__int64 *)(p_Blink + 24)) : (v44 = &qword_140E37BC0),
-              (v45 = *v44, (MmInternal = (unsigned int *)KeGetCurrentPrcb()->MmInternal) == 0LL)
+        if ( v50 && (unsigned int)MiPageTableLockIsContended((__int64)v48, (unsigned __int64)v50)
+          || (unsigned __int64)((__int64)v48->IdealProcessorAssignmentBlock & 0xF) <= 5
+          && (((__int64)v48->IdealProcessorAssignmentBlock & 0xF) != 1
+            ? (Padding = v48->Padding)
+            : (Padding = (unsigned __int64 *)&qword_140E37BC0),
+              (v45 = *Padding, (MmInternal = (unsigned int *)KeGetCurrentPrcb()->MmInternal) == 0LL)
             ? (v47 = 0LL)
             : (v47 = MmInternal[81]),
               (*(_DWORD *)((v47 << 6) + v45) & 0x40000000) != 0) )
@@ -472,5 +474,5 @@ LABEL_14:
       v54 = *(_QWORD *)v20;
     }
   }
-  MiUnlockPageTableInternal((__int64)p_Blink, (unsigned __int64)v50);
+  MiUnlockPageTableInternal((__int64)v48, (unsigned __int64)v50);
 }

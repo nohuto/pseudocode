@@ -24,7 +24,7 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_8a2
   unsigned int v11; // ebx
   int MatchingRestrictedErrorInfo; // eax
   __int64 v14[5]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v15; // [rsp+68h] [rbp+20h] BYREF
+  struct IUnknown v15; // [rsp+68h] [rbp+20h] BYREF
 
   v5 = 0;
   v14[0] = 0LL;
@@ -52,12 +52,12 @@ __int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_8a2
       {
         v11 = v5;
         v14[1] = *v8;
-        v15 = 0LL;
+        v15.lpVtbl = 0LL;
         Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
         MatchingRestrictedErrorInfo = RoGetMatchingRestrictedErrorInfo(v5, (__int64)&v15);
         if ( MatchingRestrictedErrorInfo >= 0 )
         {
-          MatchingRestrictedErrorInfo = RoReportFailedDelegate((__int64)*i, v15);
+          MatchingRestrictedErrorInfo = RoReportFailedDelegate((__int64)*i, (__int64)v15.lpVtbl);
         }
         v5 = 0;
         if ( MatchingRestrictedErrorInfo < 0 )

@@ -39,7 +39,7 @@ __int64 __fastcall MiAllocateFileExtents(
         char a5,
         unsigned int a6)
 {
-  unsigned __int64 v7; // r9
+  ULONG_PTR v7; // r9
   unsigned __int64 v9; // rax
   __int64 v10; // r14
   unsigned __int64 v11; // r12
@@ -47,8 +47,8 @@ __int64 __fastcall MiAllocateFileExtents(
   unsigned __int64 v13; // rax
   struct _FILE_OBJECT *v14; // rbx
   unsigned int v15; // r13d
-  unsigned int *Pool; // rax
-  unsigned int *v17; // rsi
+  _DWORD *Pool; // rax
+  _DWORD *v17; // rsi
   int v18; // edx
   __int64 v19; // rcx
   unsigned int v20; // ebx
@@ -60,7 +60,7 @@ __int64 __fastcall MiAllocateFileExtents(
   int FileOnlyPfns; // ebx
   __int64 v27; // r8
   unsigned int *inserted; // rdi
-  __int64 v30; // r13
+  ULONG_PTR v30; // r13
   __int128 *v31; // rcx
   char v32; // dl
   unsigned __int64 v33; // [rsp+28h] [rbp-99h]
@@ -126,7 +126,7 @@ LABEL_2:
   v15 = ((__rdtsc() >> 4) & 7) + 8;
   while ( v15 )
   {
-    Pool = (unsigned int *)MiAllocatePool(0x40uLL, 16LL * (v15 - 1) + 24);
+    Pool = MiAllocatePool(0x40uLL, 16LL * (v15 - 1) + 24, 877029709);
     v17 = Pool;
     if ( Pool )
     {

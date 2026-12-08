@@ -63,7 +63,7 @@ char __fastcall MiLogHotPatchOperationStatus(
   __int64 v43; // [rsp+D8h] [rbp-28h]
   __int64 *v44; // [rsp+E0h] [rbp-20h]
   __int64 v45; // [rsp+E8h] [rbp-18h]
-  __int64 *v46; // [rsp+F0h] [rbp-10h]
+  unsigned int *v46; // [rsp+F0h] [rbp-10h]
   __int64 v47; // [rsp+F8h] [rbp-8h] BYREF
   __int64 *v48; // [rsp+100h] [rbp+0h]
   __int64 v49; // [rsp+108h] [rbp+8h]
@@ -103,7 +103,7 @@ char __fastcall MiLogHotPatchOperationStatus(
           v31 = a5;
           v44 = (__int64 *)&v30;
           v43 = 4LL;
-          v46 = (__int64 *)&v29;
+          v46 = &v29;
           LODWORD(v30) = a2;
           v48 = &v51;
           Buffer = (__int64 *)p_DestinationString->Buffer;
@@ -157,7 +157,7 @@ LABEL_28:
       v40 = &v29;
       v42 = (unsigned int *)&v30;
       v44 = &v47;
-      v46 = (__int64 *)p_DestinationString->Buffer;
+      v46 = (unsigned int *)p_DestinationString->Buffer;
       LODWORD(v47) = p_DestinationString->Length;
       v48 = (__int64 *)&v28;
       v33 = 2164260864LL;
@@ -193,7 +193,7 @@ LABEL_28:
       v16 = (unsigned __int8 *)&unk_14005B7D8;
       ProcessId = v31;
       v44 = (__int64 *)&ProcessId;
-      v46 = &v32;
+      v46 = (unsigned int *)&v32;
       v48 = &v35;
       LOWORD(v28) = WORD2(v13[3].PerProcessorCycleTimes);
       Buffer = (__int64 *)&v28;
@@ -224,7 +224,7 @@ LABEL_29:
           v40 = &v29;
           v42 = (unsigned int *)&v30;
           v44 = &v47;
-          v46 = (__int64 *)p_DestinationString->Buffer;
+          v46 = (unsigned int *)p_DestinationString->Buffer;
           LODWORD(v47) = p_DestinationString->Length;
           v33 = 2164260864LL;
           v48 = &v33;
@@ -256,7 +256,7 @@ LABEL_29:
           v29 = a5;
           v44 = (__int64 *)&v30;
           v43 = 4LL;
-          v46 = (__int64 *)&v31;
+          v46 = &v31;
           v48 = &v51;
           Buffer = (__int64 *)p_DestinationString->Buffer;
           LODWORD(v51) = p_DestinationString->Length;

@@ -6,10 +6,10 @@
  *     ExFreePoolWithTag
  */
 
-void __fastcall VfFreeCapturedUnicodeString(__int64 a1)
+void __fastcall VfFreeCapturedUnicodeString(UNICODE_STRING *a1)
 {
-  if ( *(_WORD *)a1 )
+  if ( a1->Length )
   {
-    ExFreePoolWithTag(*(PVOID *)(a1 + 8), 0);
+    ExFreePoolWithTag(a1->Buffer, 0);
   }
 }

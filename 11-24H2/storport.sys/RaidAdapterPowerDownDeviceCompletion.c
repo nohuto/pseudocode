@@ -19,7 +19,7 @@ __int64 __fastcall RaidAdapterPowerDownDeviceCompletion(__int64 a1, _IRP *a2)
   __int64 v8; // [rsp+28h] [rbp-30h]
   GUID Guid; // [rsp+30h] [rbp-28h] BYREF
 
-  RaidAdapter = (PEX_RUNDOWN_REF_CACHE_AWARE *)GetRaidAdapter(a1);
+  RaidAdapter = (PEX_RUNDOWN_REF_CACHE_AWARE *)GetRaidAdapter((_DEVICE_OBJECT *)a1);
   v4 = RaidAdapter;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0

@@ -22,7 +22,7 @@
  *     TestCreate
  */
 
-_OWORD *__fastcall tip::details::test_common_data<0>::start(__int64 a1, _OWORD *a2)
+_OWORD *__fastcall tip::details::test_common_data<0>::start(__int64 a1, IID *a2)
 {
   char v4; // di
   __int64 v5; // rdx
@@ -30,7 +30,7 @@ _OWORD *__fastcall tip::details::test_common_data<0>::start(__int64 a1, _OWORD *
   __int64 v7; // rcx
   __int64 v8; // rax
   FARPROC v9; // rax
-  __int128 v10; // xmm0
+  IID v10; // xmm0
   __int64 *v12; // rax
   void *v13; // [rsp+30h] [rbp-38h] BYREF
   unsigned __int64 v14; // [rsp+48h] [rbp-20h]
@@ -63,9 +63,9 @@ _OWORD *__fastcall tip::details::test_common_data<0>::start(__int64 a1, _OWORD *
   {
     std::_Deallocate<16,0>(v13, v14 + 1);
   }
-  v10 = *(_OWORD *)(a1 + 112);
+  v10 = *(IID *)(a1 + 112);
   *(_DWORD *)(a1 + 160) = 1;
   *a2 = v10;
   wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>(&v15);
-  return a2;
+  return &a2->Data1;
 }

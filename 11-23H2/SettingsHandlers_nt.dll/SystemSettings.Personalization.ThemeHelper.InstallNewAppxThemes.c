@@ -21,10 +21,10 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::InstallNewAppxT
   __int64 v3; // rdx
   __int64 *v4; // rax
   __int64 *v5; // rbx
-  __int64 v6; // rsi
+  void *v6; // rsi
   const char *v7; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v10; // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK v10; // [rsp+38h] [rbp+10h] BYREF
   __int64 *v11; // [rsp+40h] [rbp+18h] BYREF
 
   InitResultWait = SystemSettings::DataModel::CSingletonHelper<int>::GetInitResultWait((__int64)this);
@@ -51,18 +51,18 @@ LABEL_3:
   if ( v4 )
   {
     *v4 = 0LL;
-    v6 = *((_QWORD *)this + 26);
+    v6 = (void *)*((_QWORD *)this + 26);
     v11 = v4;
-    if ( *v4 != v6 )
+    if ( (void *)*v4 != v6 )
     {
-      v10 = v6;
+      v10.Ptr = v6;
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v10);
-      v10 = *v5;
-      *v5 = v6;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+      v10.Ptr = (PVOID)*v5;
+      *v5 = (__int64)v6;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
     }
     v5[1] = *((_QWORD *)this + 28);
-    if ( SHCreateThread(SystemSettings::Personalization::STAThreadProc, v5, 0x4000u, 0LL) )
+    if ( SHCreateThread((LPTHREAD_START_ROUTINE)SystemSettings::Personalization::STAThreadProc, v5, 0x4000u, 0LL) )
     {
       v11 = 0LL;
       InitResultWait = 0;

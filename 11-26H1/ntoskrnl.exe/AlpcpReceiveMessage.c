@@ -23,17 +23,17 @@
 
 __int64 __fastcall AlpcpReceiveMessage(
         __int64 a1,
-        unsigned __int64 a2,
+        PPORT_MESSAGE a2,
         unsigned __int64 *a3,
-        int *a4,
+        PALPC_MESSAGE_ATTRIBUTES a4,
         unsigned __int64 a5)
 {
   __int64 *Root; // r10
   struct _KTHREAD *CurrentThread; // rdx
   int v9; // r15d
-  int v10; // esi
-  int v11; // r8d
-  int v12; // r12d
+  unsigned int MessageId; // esi
+  unsigned int CallbackId; // r8d
+  int AllocatedAttributes; // r12d
   char v13; // cl
   unsigned int v14; // eax
   unsigned int v15; // esi
@@ -41,15 +41,15 @@ __int64 __fastcall AlpcpReceiveMessage(
   _KTHREAD *Thread; // rdi
   unsigned __int16 v18; // ax
   void **p_Teb; // rdx
-  char *v20; // rdx
+  PPORT_MESSAGE p_MessageId; // rdx
   unsigned __int16 v21; // dx
   __int64 v23; // rax
-  int ULongFromUser; // eax
-  unsigned int *v25; // rcx
+  unsigned int ULongFromUser; // eax
+  $3FAD5E4597DD3BBA11FE6BC512AA73EF *v25; // rcx
   char PreviousMode; // [rsp+30h] [rbp-E8h]
-  int v27; // [rsp+34h] [rbp-E4h]
+  unsigned int v27; // [rsp+34h] [rbp-E4h]
   unsigned __int16 v28; // [rsp+34h] [rbp-E4h]
-  signed __int32 *v29; // [rsp+48h] [rbp-D0h]
+  _RTL_BALANCED_NODE *v29; // [rsp+48h] [rbp-D0h]
   unsigned __int64 ULong64FromUser; // [rsp+50h] [rbp-C8h]
   struct _KLOCK_ENTRIES BugCheckParameter2; // [rsp+58h] [rbp-C0h] BYREF
   __int128 v32; // [rsp+C0h] [rbp-58h]
@@ -62,11 +62,11 @@ __int64 __fastcall AlpcpReceiveMessage(
   CurrentThread = KeGetCurrentThread();
   BugCheckParameter2.Entries[0].OwnerTree.Min = (_RTL_BALANCED_NODE *)CurrentThread;
   v9 = *(_DWORD *)(a1 + 48);
-  v29 = *(signed __int32 **)a1;
+  v29 = *(_RTL_BALANCED_NODE **)a1;
   BugCheckParameter2.Entries[0].WaiterTree.Root = *(_RTL_BALANCED_NODE **)a1;
   PreviousMode = CurrentThread->PreviousMode;
   ULong64FromUser = -1LL;
-  v10 = 0;
+  MessageId = 0;
   v27 = 0;
   if ( PreviousMode )
   {
@@ -76,31 +76,34 @@ __int64 __fastcall AlpcpReceiveMessage(
       BugCheckParameter2.Entries[0].TreeNode.ParentValue = (unsigned __int64)&BugCheckParameter2.Entries[0].TreeNode.Children[1];
       BugCheckParameter2.Entries[0].WaiterTree.Min = (_RTL_BALANCED_NODE *)&BugCheckParameter2.Entries[0].TreeNode.Right;
     }
-    AlpcpProbeForWriteMessageHeader(a2, v9);
+    AlpcpProbeForWriteMessageHeader((unsigned __int64)a2, v9);
     if ( (v9 & 0x1000000) != 0 )
     {
       if ( v9 >= 0 || (v9 & 0x40000000) != 0 )
       {
-        ULongFromUser = RtlReadULongFromUser((unsigned int *)(a2 + 24));
-        v25 = (unsigned int *)(a2 + 32);
+        ULongFromUser = RtlReadULongFromUser(&a2->MessageId);
+        v25 = &a2->32;
       }
       else
       {
-        ULongFromUser = RtlReadULongFromUser((unsigned int *)(a2 + 16));
-        v25 = (unsigned int *)(a2 + 20);
+        ULongFromUser = RtlReadULongFromUser((unsigned int *)&a2->DoNotUseThisField + 2);
+        v25 = ($3FAD5E4597DD3BBA11FE6BC512AA73EF *)((char *)&a2->DoNotUseThisField + 12);
       }
-      v10 = ULongFromUser;
+      MessageId = ULongFromUser;
       *(_DWORD *)&BugCheckParameter2.AvailableEntryBitmap = ULongFromUser;
-      *(_DWORD *)&BugCheckParameter2.EntryCount = RtlReadULongFromUser(v25);
+      *(_DWORD *)&BugCheckParameter2.EntryCount = RtlReadULongFromUser((unsigned int *)v25);
       v27 = *(_DWORD *)&BugCheckParameter2.EntryCount;
     }
     if ( BugCheckParameter2.Entries[0].TreeNode.Children[0] )
     {
-      v12 = AlpcpProbeMessageAttributes(v9, (unsigned int *)BugCheckParameter2.Entries[0].TreeNode.Children[0], 1);
+      AllocatedAttributes = AlpcpProbeMessageAttributes(
+                              v9,
+                              (unsigned int *)BugCheckParameter2.Entries[0].TreeNode.Children[0],
+                              1);
     }
     else
     {
-      v12 = 0;
+      AllocatedAttributes = 0;
     }
     if ( a3 )
     {
@@ -108,7 +111,7 @@ __int64 __fastcall AlpcpReceiveMessage(
       v23 = RtlReadULong64FromUser((__int64)a3);
       RtlWriteULong64ToUser(a3, v23);
     }
-    v11 = v27;
+    CallbackId = v27;
     v13 = PreviousMode;
     Root = (__int64 *)BugCheckParameter2.Entries[0].OwnerTree.Root;
   }
@@ -116,20 +119,20 @@ __int64 __fastcall AlpcpReceiveMessage(
   {
     if ( (v9 & 0x1000000) != 0 )
     {
-      v10 = *(_DWORD *)(a2 + 24);
-      v11 = *(_DWORD *)(a2 + 32);
+      MessageId = a2->MessageId;
+      CallbackId = a2->CallbackId;
     }
     else
     {
-      v11 = 0;
+      CallbackId = 0;
     }
     if ( a4 )
     {
-      v12 = *a4;
+      AllocatedAttributes = a4->AllocatedAttributes;
     }
     else
     {
-      v12 = 0;
+      AllocatedAttributes = 0;
     }
     if ( a3 )
     {
@@ -139,7 +142,7 @@ __int64 __fastcall AlpcpReceiveMessage(
   }
   if ( (v9 & 0x1000000) != 0 )
   {
-    v14 = AlpcpReceiveDirectMessagePort(Root, v10, v11, (ULONG_PTR *)&BugCheckParameter2, v12);
+    v14 = AlpcpReceiveDirectMessagePort(Root, MessageId, CallbackId, &BugCheckParameter2, AllocatedAttributes);
   }
   else
   {
@@ -148,7 +151,7 @@ __int64 __fastcall AlpcpReceiveMessage(
             v13,
             (LARGE_INTEGER *)BugCheckParameter2.Entries[0].TreeNode.ParentValue,
             &BugCheckParameter2,
-            v12);
+            AllocatedAttributes);
   }
   v15 = v14;
   if ( !v14 )
@@ -186,7 +189,7 @@ __int64 __fastcall AlpcpReceiveMessage(
         AlpcpExposeCapturedContextAttribute(
           v9,
           (int *)&BugCheckParameter2.Entries[0].EntryLock,
-          v12,
+          AllocatedAttributes,
           (__int64)BugCheckParameter2.Entries[0].TreeNode.Children[0]);
       }
     }
@@ -198,17 +201,17 @@ __int64 __fastcall AlpcpReceiveMessage(
         p_Teb = &Thread->Teb;
         if ( PreviousMode )
         {
-          RtlCopyToUser((volatile void *)a2, p_Teb, 0x28uLL);
+          RtlCopyToUser(a2, p_Teb, 0x28uLL);
         }
         else
         {
-          RtlCopyVolatileMemory((volatile void *)a2, p_Teb, 0x28uLL);
+          RtlCopyVolatileMemory(a2, p_Teb, 0x28uLL);
         }
-        if ( _bittest(v29 + 64, 0xCu) )
+        if ( _bittest((const signed __int32 *)&v29[10].16, 0xCu) )
         {
-          *(_WORD *)(a2 + 4) = WORD2(Thread->Teb) & 0xC00F;
+          a2->u2.s2.Type = WORD2(Thread->Teb) & 0xC00F;
         }
-        v20 = (char *)(a2 + 40);
+        p_MessageId = a2 + 1;
       }
       else
       {
@@ -222,21 +225,21 @@ __int64 __fastcall AlpcpReceiveMessage(
         BugCheckParameter2.Entries[0].BoostBitmap.WaiterCounts = Thread->Timer.Header.Lock;
         LODWORD(v32) = Thread->Timer.Header.WaitListHead.Flink;
         DWORD1(v32) = Thread->Timer.Header.WaitListHead.Blink;
-        if ( (v29[64] & 0x1000) != 0 )
+        if ( (*(_DWORD *)&v29[10].0 & 0x1000) != 0 )
         {
           WORD2(BugCheckParameter2.Entries[0].EntryLock) = v21 & 0xC00F;
         }
         if ( PreviousMode )
         {
-          RtlCopyToUser((volatile void *)a2, &BugCheckParameter2.Entries[0].EntryLock, 0x18uLL);
+          RtlCopyToUser(a2, &BugCheckParameter2.Entries[0].EntryLock, 0x18uLL);
         }
         else
         {
-          RtlCopyVolatileMemory((volatile void *)a2, &BugCheckParameter2.Entries[0].EntryLock, 0x18uLL);
+          RtlCopyVolatileMemory(a2, &BugCheckParameter2.Entries[0].EntryLock, 0x18uLL);
         }
-        v20 = (char *)(a2 + 24);
+        p_MessageId = (PPORT_MESSAGE)&a2->MessageId;
       }
-      AlpcpGetDataFromMessage((__int64)Thread, v20, PreviousMode);
+      AlpcpGetDataFromMessage(Thread, (char *)p_MessageId, PreviousMode);
       if ( a3 )
       {
         if ( PreviousMode )
@@ -253,13 +256,13 @@ __int64 __fastcall AlpcpReceiveMessage(
         AlpcpExposeAttributes(
           v29,
           v9,
-          (__int64)Thread,
-          v12,
+          Thread,
+          AllocatedAttributes,
           (__int64)BugCheckParameter2.Entries[0].TreeNode.Children[0],
           PreviousMode);
       }
     }
-    if ( v15 != -1073741789 && (signed __int32 *)Thread->ThreadLock == v29 )
+    if ( v15 != -1073741789 && (_RTL_BALANCED_NODE *)Thread->ThreadLock == v29 )
     {
       Thread->ThreadLock = 0LL;
       Thread->StackBase = 0LL;

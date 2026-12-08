@@ -13,7 +13,7 @@ void __fastcall PspNotificationPacketCallback(_IO_MINI_COMPLETION_PACKET_USER *M
 {
   struct _KTHREAD *CurrentThread; // rsi
   signed __int32 v4; // r8d
-  _BYTE *v5; // rcx
+  char *v5; // rcx
   unsigned int v6; // edx
   unsigned int v7; // ebx
   signed __int32 v8; // eax
@@ -21,7 +21,7 @@ void __fastcall PspNotificationPacketCallback(_IO_MINI_COMPLETION_PACKET_USER *M
   void *v10; // rcx
 
   CurrentThread = KeGetCurrentThread();
-  PspLockJobExclusive((__int64)Context, (__int64)CurrentThread);
+  PspLockJobExclusive((__int64)Context, CurrentThread);
   v4 = *((_DWORD *)Context + 388);
   do
   {
@@ -76,7 +76,7 @@ void __fastcall PspNotificationPacketCallback(_IO_MINI_COMPLETION_PACKET_USER *M
   {
     v7 = 0;
   }
-  PspUnlockJobExclusive((__int64)Context, (__int64)CurrentThread);
+  PspUnlockJobExclusive((__int64)Context, CurrentThread);
   if ( !v7 )
   {
     ObfDereferenceObjectWithTag(Context, 'bJsP');

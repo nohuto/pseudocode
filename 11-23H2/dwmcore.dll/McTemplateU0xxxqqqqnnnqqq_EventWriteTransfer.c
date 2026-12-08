@@ -36,31 +36,31 @@ ULONG McTemplateU0xxxqqqqnnnqqq_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   __int64 v27; // [rsp+F8h] [rbp-8h]
   va_list v28; // [rsp+100h] [rbp+0h]
   __int64 v29; // [rsp+108h] [rbp+8h]
-  va_list va; // [rsp+140h] [rbp+40h]
-  __int64 v31; // [rsp+140h] [rbp+40h] BYREF
-  __int64 v32; // [rsp+148h] [rbp+48h] BYREF
-  va_list va1; // [rsp+148h] [rbp+48h]
-  __int64 v34; // [rsp+150h] [rbp+50h] BYREF
-  va_list va2; // [rsp+150h] [rbp+50h]
-  __int64 v36; // [rsp+158h] [rbp+58h] BYREF
-  va_list va3; // [rsp+158h] [rbp+58h]
-  __int64 v38; // [rsp+160h] [rbp+60h] BYREF
-  va_list va4; // [rsp+160h] [rbp+60h]
-  __int64 v40; // [rsp+168h] [rbp+68h] BYREF
-  va_list va5; // [rsp+168h] [rbp+68h]
-  __int64 v42; // [rsp+170h] [rbp+70h] BYREF
-  va_list va6; // [rsp+170h] [rbp+70h]
-  __int64 v44; // [rsp+178h] [rbp+78h]
-  __int64 v45; // [rsp+180h] [rbp+80h]
-  __int64 v46; // [rsp+188h] [rbp+88h]
-  __int64 v47; // [rsp+190h] [rbp+90h]
-  __int64 v48; // [rsp+198h] [rbp+98h]
-  __int64 v49; // [rsp+1A0h] [rbp+A0h]
-  __int64 v50; // [rsp+1A8h] [rbp+A8h] BYREF
-  va_list va7; // [rsp+1A8h] [rbp+A8h]
-  __int64 v52; // [rsp+1B0h] [rbp+B0h] BYREF
-  va_list va8; // [rsp+1B0h] [rbp+B0h]
+  __int64 v30; // [rsp+140h] [rbp+40h] BYREF
+  __int64 v31; // [rsp+148h] [rbp+48h] BYREF
+  __int64 v32; // [rsp+150h] [rbp+50h] BYREF
+  __int64 v33; // [rsp+158h] [rbp+58h] BYREF
+  __int64 v34; // [rsp+160h] [rbp+60h] BYREF
+  __int64 v35; // [rsp+168h] [rbp+68h] BYREF
+  __int64 v36; // [rsp+170h] [rbp+70h] BYREF
+  __int64 v37; // [rsp+178h] [rbp+78h]
+  __int64 v38; // [rsp+180h] [rbp+80h]
+  __int64 v39; // [rsp+188h] [rbp+88h]
+  __int64 v40; // [rsp+190h] [rbp+90h]
+  __int64 v41; // [rsp+198h] [rbp+98h]
+  __int64 v42; // [rsp+1A0h] [rbp+A0h]
+  __int64 v43; // [rsp+1A8h] [rbp+A8h] BYREF
+  __int64 v44; // [rsp+1B0h] [rbp+B0h] BYREF
   va_list va9; // [rsp+1B8h] [rbp+B8h] BYREF
+  va_list va; // [rsp+140h] [rbp+40h]
+  va_list va1; // [rsp+148h] [rbp+48h]
+  va_list va2; // [rsp+150h] [rbp+50h]
+  va_list va3; // [rsp+158h] [rbp+58h]
+  va_list va4; // [rsp+160h] [rbp+60h]
+  va_list va5; // [rsp+168h] [rbp+68h]
+  va_list va6; // [rsp+170h] [rbp+70h]
+  va_list va7; // [rsp+1A8h] [rbp+A8h]
+  va_list va8; // [rsp+1B0h] [rbp+B0h]
 
   va_start(va9, a2);
   va_start(va8, a2);
@@ -72,29 +72,29 @@ ULONG McTemplateU0xxxqqqqnnnqqq_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
-  v31 = va_arg(va1, _QWORD);
+  v30 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v32 = va_arg(va2, _QWORD);
+  v31 = va_arg(va2, _QWORD);
   va_copy(va3, va2);
-  v34 = va_arg(va3, _QWORD);
+  v32 = va_arg(va3, _QWORD);
   va_copy(va4, va3);
-  v36 = va_arg(va4, _QWORD);
+  v33 = va_arg(va4, _QWORD);
   va_copy(va5, va4);
-  v38 = va_arg(va5, _QWORD);
+  v34 = va_arg(va5, _QWORD);
   va_copy(va6, va5);
-  v40 = va_arg(va6, _QWORD);
+  v35 = va_arg(va6, _QWORD);
   va_copy(va7, va6);
+  v36 = va_arg(va7, _QWORD);
+  v37 = va_arg(va7, _QWORD);
+  v38 = va_arg(va7, _QWORD);
+  v39 = va_arg(va7, _QWORD);
+  v40 = va_arg(va7, _QWORD);
+  v41 = va_arg(va7, _QWORD);
   v42 = va_arg(va7, _QWORD);
-  v44 = va_arg(va7, _QWORD);
-  v45 = va_arg(va7, _QWORD);
-  v46 = va_arg(va7, _QWORD);
-  v47 = va_arg(va7, _QWORD);
-  v48 = va_arg(va7, _QWORD);
-  v49 = va_arg(va7, _QWORD);
   va_copy(va8, va7);
-  v50 = va_arg(va8, _QWORD);
+  v43 = va_arg(va8, _QWORD);
   va_copy(va9, va8);
-  v52 = va_arg(va9, _QWORD);
+  v44 = va_arg(va9, _QWORD);
   v5 = 8LL;
   va_copy(v4, va);
   v7 = 8LL;
@@ -106,9 +106,9 @@ ULONG McTemplateU0xxxqqqqnnnqqq_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   va_copy(v12, va4);
   va_copy(v14, va5);
   va_copy(v16, va6);
-  v18 = v45;
-  v20 = v47;
-  v22 = v49;
+  v18 = v38;
+  v20 = v40;
+  v22 = v42;
   va_copy(v24, va7);
   va_copy(v26, va8);
   va_copy(v28, va9);
@@ -124,7 +124,7 @@ ULONG McTemplateU0xxxqqqqnnnqqq_EventWriteTransfer(__int64 a1, __int64 a2, ...)
   return McGenEventWrite_EventWriteTransfer(
            Microsoft_Windows_Dwm_Compositor_Context,
            &Present_OverlayPlane,
-           v31,
+           v30,
            0xEu,
            &v3);
 }

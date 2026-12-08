@@ -42,7 +42,7 @@ __int64 __fastcall CMergedFolder::CompareIDs(CMergedFolder *this, __int64 a2, IT
       v8 = CMergedFolder::_CompareSingleLevelIDs(this, a2, v9, v10);
       if ( !v8 )
       {
-        v8 = ILCompareRelIDs((__int64)this, &a3->mkid.cb, &a4->mkid.cb, a2);
+        v8 = ILCompareRelIDs((struct IShellFolder2 *)this, &a3->mkid.cb, &a4->mkid.cb, a2);
         if ( !v8
           && !(unsigned int)CMergedFolder::_IsSimple(v12, (const struct _ITEMIDLIST_RELATIVE *)a3)
           && !(unsigned int)CMergedFolder::_IsSimple(v13, (const struct _ITEMIDLIST_RELATIVE *)a4) )

@@ -9,13 +9,13 @@
  *     RtlpValidateContextFlags2
  */
 
-__int64 __fastcall RtlpCopyExtendedContext(__int64 a1, __int64 a2, __int64 a3, int a4, __int64 a5)
+__int64 __fastcall RtlpCopyExtendedContext(__int64 a1, PCONTEXT_EX a2, __int64 a3, int a4, PCONTEXT_EX a5)
 {
   unsigned int v6; // esi
   __int64 result; // rax
   __int64 v9; // rcx
-  __int64 v10; // rbx
-  __int64 v11; // rcx
+  PCONTEXT_EX v10; // rbx
+  __int64 Offset; // rcx
   int v12; // eax
   int v13; // [rsp+40h] [rbp+8h] BYREF
 
@@ -27,18 +27,19 @@ __int64 __fastcall RtlpCopyExtendedContext(__int64 a1, __int64 a2, __int64 a3, i
     v10 = a5;
     if ( (v13 & 1) != 0 )
     {
-      v11 = *(int *)(a5 + 8);
-      if ( *(_DWORD *)(a2 + 8) != (_DWORD)v11 || *(_DWORD *)(a2 + 12) < *(_DWORD *)(a5 + 12) )
+      Offset = a5->Legacy.Offset;
+      if ( a2->Legacy.Offset != (_DWORD)Offset || a2->Legacy.Length < a5->Legacy.Length )
       {
         return 3221225485LL;
       }
-      RtlpCopyLegacyContext(v11, a2 + *(int *)(a2 + 8), a4, a5 + v11);
+      RtlpCopyLegacyContext(Offset, (__int64)a2 + a2->Legacy.Offset, a4, (__int64)a5 + Offset);
     }
-    if ( (v13 & 2) == 0 || (result = RtlpCopyXStateChunk(v9, a2, a2, v10, v10), (int)result >= 0) )
+    if ( (v13 & 2) == 0
+      || (result = RtlpCopyXStateChunk(v9, (__int64)a2, (__int64)a2, (__int64)v10, (__int64)v10), (int)result >= 0) )
     {
       if ( (v13 & 4) != 0 )
       {
-        v12 = RtlpCopyKernelCetChunk(v9, a2, a2, v10, v10);
+        v12 = RtlpCopyKernelCetChunk(v9, (__int64)a2, (__int64)a2, (__int64)v10, (__int64)v10);
         if ( v12 < 0 )
         {
           return (unsigned int)v12;

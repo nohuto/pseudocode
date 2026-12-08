@@ -19,7 +19,7 @@ NTSTATUS __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,
         __int64 a9,
         __int64 a10,
         __int64 a11,
-        __int64 *a12,
+        UUID *a12,
         __int64 a13)
 {
   _EVENT_DATA_DESCRIPTOR v14; // [rsp+30h] [rbp-C1h] BYREF
@@ -46,8 +46,8 @@ NTSTATUS __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,
 
   v33 = a13;
   v29 = v32;
-  v31 = *a12;
-  v32[0] = *((unsigned __int16 *)a12 + 4);
+  v31 = *(_QWORD *)&a12->Data1;
+  v32[0] = *(unsigned __int16 *)a12->Data4;
   v27 = a11;
   v25 = a10;
   v23 = a9;

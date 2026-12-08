@@ -427,7 +427,7 @@ LABEL_38:
         }
       }
     }
-    KiInsertDeferredPreemptionApc(a1, a2, 1);
+    KiInsertDeferredPreemptionApc(a1, (struct _KTHREAD *)a2, 1);
     goto LABEL_38;
   }
   --*(_BYTE *)(a1 + 32);

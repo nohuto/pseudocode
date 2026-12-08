@@ -43,7 +43,7 @@ void __fastcall MiMarkPfnTradable(__int64 a1, int a2)
         SchedulerAssist[5] &= v7;
         if ( v8 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }

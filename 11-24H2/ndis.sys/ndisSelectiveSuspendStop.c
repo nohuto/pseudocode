@@ -23,7 +23,7 @@ void __fastcall ndisSelectiveSuspendStop(struct _NDIS_MINIPORT_BLOCK *a1, signed
   struct _NDIS_SELECTIVE_SUSPEND *SelectiveSuspend; // rbx
   char v5; // r12
   char v6; // bp
-  int v7; // r14d
+  unsigned int v7; // r14d
   KIRQL v8; // r15
   char v9; // r13
   __int64 v10; // rdx

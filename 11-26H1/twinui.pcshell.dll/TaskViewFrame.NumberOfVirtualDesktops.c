@@ -14,7 +14,7 @@ __int64 __fastcall TaskViewFrame::NumberOfVirtualDesktops(TaskViewFrame *this)
 {
   __int64 v1; // rcx
   unsigned int v2; // ebx
-  __int64 (__fastcall ***v4)(_QWORD, __int64, __int64 *); // [rsp+30h] [rbp+8h]
+  struct IUnknown *v4; // [rsp+30h] [rbp+8h]
   __int64 *v5; // [rsp+38h] [rbp+10h]
 
   v1 = *((_QWORD *)this + 20);
@@ -22,10 +22,10 @@ __int64 __fastcall TaskViewFrame::NumberOfVirtualDesktops(TaskViewFrame *this)
   {
     return 0LL;
   }
-  v4 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(v1);
+  v4 = (struct IUnknown *)WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitchItemContextMenuArgsPublicNonVirtuals::SwitchItem::get(v1);
   v5 = (__int64 *)__abi_winrt_cast_to(0, v4, (__int64)&_uuidof__AUIBindableVector_Interop_Xaml_UI_Windows__);
   v2 = Windows::UI::Xaml::Interop::IBindableVector::Size::get(v5) - 1;
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v5);
-  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v4);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((struct IUnknown *)v5);
+  __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v4);
   return v2;
 }

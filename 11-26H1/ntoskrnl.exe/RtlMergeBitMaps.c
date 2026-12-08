@@ -10,38 +10,38 @@
  *     <none>
  */
 
-__int64 __fastcall RtlMergeBitMaps(__int64 a1, unsigned int *a2)
+__int64 __fastcall RtlMergeBitMaps(RTL_BITMAP *a1, unsigned int *a2)
 {
   __int64 result; // rax
-  unsigned int v3; // r10d
-  __int64 v4; // r8
+  unsigned int SizeOfBitMap; // r10d
+  unsigned int *Buffer; // r8
   __int64 v5; // r9
 
   result = *a2;
-  v3 = *(_DWORD *)a1;
-  if ( *(_DWORD *)a1 >= (unsigned int)result )
+  SizeOfBitMap = a1->SizeOfBitMap;
+  if ( a1->SizeOfBitMap >= (unsigned int)result )
   {
-    v3 = *a2;
+    SizeOfBitMap = *a2;
   }
-  if ( v3 )
+  if ( SizeOfBitMap )
   {
     for ( result = 0LL; ; result = (unsigned int)(result + 1) )
     {
-      v4 = *(_QWORD *)(a1 + 8);
+      Buffer = a1->Buffer;
       v5 = (unsigned int)result;
-      if ( v3 < 0x20 )
+      if ( SizeOfBitMap < 0x20 )
       {
         break;
       }
-      *(_DWORD *)(v4 + 4 * result) |= *(_DWORD *)(*((_QWORD *)a2 + 1) + 4 * result);
-      v3 -= 32;
-      if ( !v3 )
+      Buffer[result] |= *(_DWORD *)(*((_QWORD *)a2 + 1) + 4 * result);
+      SizeOfBitMap -= 32;
+      if ( !SizeOfBitMap )
       {
         return result;
       }
     }
     result = *((_QWORD *)a2 + 1);
-    *(_DWORD *)(v4 + 4 * v5) |= *(_DWORD *)(result + 4 * v5) & ((1LL << v3) - 1);
+    Buffer[v5] |= *(_DWORD *)(result + 4 * v5) & ((1LL << SizeOfBitMap) - 1);
   }
   return result;
 }

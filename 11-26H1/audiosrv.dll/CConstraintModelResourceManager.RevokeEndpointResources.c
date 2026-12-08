@@ -25,28 +25,28 @@ __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResources(
   const wchar_t *v7; // r9
   int v8; // r10d
   __int64 v9; // rcx
-  _QWORD *p_Type; // rax
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rax
   __int64 v11; // rbp
   __int64 v12; // rcx
   LPCRITICAL_SECTION v14[5]; // [rsp+30h] [rbp-28h] BYREF
-  _QWORD *v15; // [rsp+60h] [rbp+8h] BYREF
+  _RTL_CRITICAL_SECTION_DEBUG *v15; // [rsp+60h] [rbp+8h] BYREF
 
   v4 = 0;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     PrintableId = EndpointInfo::GetPrintableId(a2);
     WPP_SF_SSd(*(_QWORD *)(v6 + 16), 0xCu, v6, PrintableId, v7, v8);
   }
   ATL::CComCritSecLock<ATL::CComAutoCriticalSection>::CComCritSecLock<ATL::CComAutoCriticalSection>(
-    (__int64)v14,
+    (struct _GUID *)v14,
     this + 2);
-  p_Type = &this[3].DebugInfo->Type;
-  v15 = p_Type;
-  while ( p_Type )
+  DebugInfo = this[3].DebugInfo;
+  v15 = DebugInfo;
+  while ( DebugInfo )
   {
-    v11 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v9, (__int64)p_Type);
+    v11 = ATL::CAtlList<ResourceHandleInfo,ATL::CElementTraits<ResourceHandleInfo>>::GetAt(v9, (__int64)DebugInfo);
     if ( EndpointInfo::operator==((__int64)a2, v11 + 304) )
     {
       ++v4;
@@ -54,16 +54,16 @@ __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResources(
     }
     ATL::CAtlList<ATL::CAutoPtr<ReacquireResourceWorkItem>,ATL::CAutoPtrElementTraits<ReacquireResourceWorkItem>>::GetNext(
       v12,
-      &v15);
-    p_Type = v15;
+      (_QWORD **)&v15);
+    DebugInfo = v15;
   }
   ATL::CCritSecLock::~CCritSecLock(v14);
   CConstraintModelResourceManager::ProcessRevokedResources(this);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xDu, (__int64)&WPP_a5774a8bafb0327b6b857065801df2a8_Traceguids, v4);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_a5774a8bafb0327b6b857065801df2a8_Traceguids, v4);
   }
   return 0LL;
 }

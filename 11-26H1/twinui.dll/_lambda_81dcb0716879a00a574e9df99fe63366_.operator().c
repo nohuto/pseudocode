@@ -61,7 +61,7 @@ __int64 __fastcall lambda_81dcb0716879a00a574e9df99fe63366_::operator()(__int64 
         if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                     v15 + 1,
                     (__int64)*a2,
-                    0xFFFFFFFFFFFFFFFFuLL) >= 0 )
+                    (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL) >= 0 )
         {
           v15 = *(LPVOID **)a1;
           v8 = v15;

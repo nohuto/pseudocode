@@ -20,7 +20,7 @@ __int64 __fastcall CNewMenu::_CopyTemplate(CNewMenu *this, struct IStream *a2, P
   {
     if ( pszPathOut[0] )
     {
-      return (unsigned int)StgCopyFileToStream(pszPathOut, (__int64)a2) >> 31;
+      return (unsigned int)StgCopyFileToStream(pszPathOut, a2) >> 31;
     }
   }
   else
@@ -33,7 +33,7 @@ __int64 __fastcall CNewMenu::_CopyTemplate(CNewMenu *this, struct IStream *a2, P
   {
     if ( pszPathOut[0] )
     {
-      return (unsigned int)StgCopyFileToStream(pszPathOut, (__int64)a2) >> 31;
+      return (unsigned int)StgCopyFileToStream(pszPathOut, a2) >> 31;
     }
   }
   else
@@ -46,5 +46,5 @@ __int64 __fastcall CNewMenu::_CopyTemplate(CNewMenu *this, struct IStream *a2, P
   }
   PathCchAppend(pszPath, 0x104uLL, L"ShellNew");
   PathCchCombine(pszPathOut, 0x104uLL, pszPath, a3[1]);
-  return (unsigned int)StgCopyFileToStream(pszPathOut, (__int64)a2) >> 31;
+  return (unsigned int)StgCopyFileToStream(pszPathOut, a2) >> 31;
 }

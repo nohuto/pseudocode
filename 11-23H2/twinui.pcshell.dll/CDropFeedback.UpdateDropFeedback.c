@@ -26,7 +26,7 @@ __int64 __fastcall CDropFeedback::UpdateDropFeedback(
   __int64 v10; // rax
   int (__fastcall *v11)(struct IDropFeedbackArray *, _QWORD, GUID *, struct IDropFeedbackItem **); // rbx
   int v12; // eax
-  __int64 v14[2]; // [rsp+30h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR v14; // [rsp+30h] [rbp-10h] BYREF
   unsigned int v15; // [rsp+70h] [rbp+30h] BYREF
   struct IDropFeedbackItem *v16; // [rsp+88h] [rbp+48h] BYREF
 
@@ -36,7 +36,7 @@ __int64 __fastcall CDropFeedback::UpdateDropFeedback(
     v16 = (struct IDropFeedbackItem *)*((_QWORD *)this + 15);
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v16);
     DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(
-      v14,
+      &v14,
       (__int64 *)&v16,
       (__int64)&unk_18089FC18,
       (__int64)a3);
@@ -66,7 +66,7 @@ __int64 __fastcall CDropFeedback::UpdateDropFeedback(
       Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v16);
     }
     CDropFeedback::_UpdateAutoGutters((CDropFeedback *)((char *)this - 24), v7, v8);
-    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v14);
+    DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v14);
   }
   else
   {

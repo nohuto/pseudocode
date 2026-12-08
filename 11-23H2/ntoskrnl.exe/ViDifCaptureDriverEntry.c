@@ -7,7 +7,7 @@
  *     ViDifFindIoCallbackContext
  */
 
-char __fastcall ViDifCaptureDriverEntry(__int64 a1)
+char __fastcall ViDifCaptureDriverEntry(struct _DRIVER_OBJECT *a1)
 {
   char **IoCallbackContext; // rax
   __int64 v2; // rdx
@@ -32,10 +32,10 @@ char __fastcall ViDifCaptureDriverEntry(__int64 a1)
   }
   else
   {
-    **(_QWORD **)(*(_QWORD *)(a1 + 48) + 64LL) = *(_QWORD *)(a1 + 88);
-    if ( *(_QWORD *)(a1 + 88) )
+    **(_QWORD **)&a1->DriverExtension[1].ServiceKeyName.Length = a1->DriverInit;
+    if ( a1->DriverInit )
     {
-      *(_QWORD *)(a1 + 88) = pXdvDriverEntry;
+      a1->DriverInit = (PDRIVER_INITIALIZE)pXdvDriverEntry;
     }
   }
   return 1;

@@ -19,7 +19,7 @@ __int64 __fastcall MiLateInitializeSystemCache(__int64 a1, __int64 a2, __int64 a
   LONG *v8; // rcx
 
   CurrentThread = KeGetCurrentThread();
-  MiLockSystemCacheInit(a1, (__int64)CurrentThread, a3, a4);
+  MiLockSystemCacheInit(a1, CurrentThread, a3, a4);
   v6 = 1;
   if ( !*(_BYTE *)(a1 + 22300) )
   {
@@ -42,6 +42,6 @@ __int64 __fastcall MiLateInitializeSystemCache(__int64 a1, __int64 a2, __int64 a
       v6 = 0;
     }
   }
-  MiUnlockSystemCacheInit(a1, (__int64)CurrentThread);
+  MiUnlockSystemCacheInit(a1, CurrentThread);
   return v6;
 }

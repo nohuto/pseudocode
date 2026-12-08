@@ -13,7 +13,7 @@
 
 __int64 __fastcall HOSTVMMONITORMAPPING::RemoveMappingInternal__lambda_271d47a19eb31cbfc6e558835131ce74___(
         __int64 a1,
-        _DWORD *a2)
+        struct _LUID *a2)
 {
   unsigned int v4; // r14d
   HOST_VMMONITOR_MAPPING_ENTRY **v5; // rcx
@@ -46,7 +46,7 @@ __int64 __fastcall HOSTVMMONITORMAPPING::RemoveMappingInternal__lambda_271d47a19
     do
     {
       v8 = *(_DWORD **)v7;
-      if ( v7[4] == *a2 && v7[5] == a2[1] )
+      if ( v7[4] == a2->LowPart && v7[5] == a2->HighPart )
       {
         if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x20000000) != 0 )
         {

@@ -40,7 +40,7 @@ NTSTATUS __fastcall RaUnitHwBootPartitionGetInfoIoctl(__int64 a1, __int64 a2)
   unsigned int v30; // eax
   int v31; // [rsp+20h] [rbp-A8h]
   char v32; // [rsp+60h] [rbp-68h]
-  int v33; // [rsp+64h] [rbp-64h]
+  NTSTATUS v33; // [rsp+64h] [rbp-64h]
   unsigned int v34; // [rsp+68h] [rbp-60h]
   GUID Guid; // [rsp+70h] [rbp-58h] BYREF
 

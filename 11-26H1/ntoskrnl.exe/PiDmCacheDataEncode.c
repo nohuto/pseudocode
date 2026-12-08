@@ -34,7 +34,7 @@ int __fastcall PiDmCacheDataEncode(int a1, int *a2, unsigned int a3, int a4, int
   }
   if ( a1 == 13 )
   {
-    result = PnpStringFromGuid(a2, v12);
+    result = PnpStringFromGuid((const GUID *)a2, v12);
     if ( result < 0 )
     {
       return result;

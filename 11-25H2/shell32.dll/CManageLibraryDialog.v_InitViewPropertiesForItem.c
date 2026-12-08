@@ -25,7 +25,7 @@ __int64 __fastcall CManageLibraryDialog::v_InitViewPropertiesForItem(CManageLibr
   ParentAndChildIDListFromItem = GetParentAndChildIDListFromItem(
                                    a2,
                                    (__int64)&GUID_000214e6_0000_0000_c000_000000000046,
-                                   &v7,
+                                   (_EVENT_DATA_DESCRIPTOR *)&v7,
                                    &pidl);
   if ( ParentAndChildIDListFromItem >= 0 )
   {

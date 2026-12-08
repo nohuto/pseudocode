@@ -18,35 +18,35 @@ __int64 *__fastcall __4__event_revoker_UITaskbarLayout_Shell_UI_WindowsUdk_winrt
   bool v5; // zf
   __int64 v6; // rax
   __int64 *v7; // rax
-  __int64 v9; // [rsp+20h] [rbp-10h] BYREF
+  RTL_SRWLOCK v9; // [rsp+20h] [rbp-10h] BYREF
   __int64 v10; // [rsp+28h] [rbp-8h]
   __int64 v11; // [rsp+40h] [rbp+10h] BYREF
 
   v2 = *a2;
   *a2 = 0LL;
   v4 = a2[1];
-  v9 = 0LL;
+  v9.Ptr = 0LL;
   v10 = v4;
   v11 = v2;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(&v9, a1);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, &v11);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, &v11);
   if ( v11 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v11);
   }
-  v5 = v9 == 0;
+  v5 = v9.Ptr == 0LL;
   v6 = v10;
   v10 = a1[1];
   a1[1] = v6;
   if ( !v5 )
   {
-    v7 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::ITaskbarLayout>::get(&v9, &v11);
+    v7 = winrt::weak_ref<winrt::WindowsUdk::UI::Shell::ITaskbarLayout>::get((__int64 *)&v9, &v11);
     _revoke_impl___event_revoker_UIPackageCatalog_ApplicationModel_Windows_winrt___MP8type___abi_UIPackageCatalog_ApplicationModel_Windows_winrt__X_impl_4_EAAHUevent_token_4___E1___95674__BGI_AA_impl_winrt__AEAAXUIPackageCatalog_ApplicationModel_Windows_3__Z(
       (__int64)&v9,
       v7);
-    if ( v9 )
+    if ( v9.Ptr )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);
     }
   }
   return a1;

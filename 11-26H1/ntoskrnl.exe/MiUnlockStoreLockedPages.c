@@ -11,12 +11,12 @@
  *     MiWriteCompletePfn
  */
 
-__int64 __fastcall MiUnlockStoreLockedPages(__int64 a1, unsigned int a2)
+__int64 __fastcall MiUnlockStoreLockedPages(PMDL a1, unsigned int a2)
 {
-  _QWORD *v2; // r14
+  PMDL v2; // r14
   int v3; // ebx
   char v4; // r15
-  unsigned __int64 v5; // r12
+  struct _MDL *v5; // r12
   unsigned __int8 CurrentIrql; // di
   ULONG_PTR v7; // rsi
   unsigned int v8; // eax
@@ -25,16 +25,15 @@ __int64 __fastcall MiUnlockStoreLockedPages(__int64 a1, unsigned int a2)
   int v11; // edx
   unsigned __int8 v12; // cl
   __int64 result; // rax
-  unsigned int v15; // [rsp+58h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v15; // [rsp+58h] [rbp+10h] BYREF
 
-  v15 = a2;
-  v2 = (_QWORD *)(a1 + 48);
+  v15.Value = a2;
+  v2 = a1 + 1;
   v3 = 16;
   v4 = 0;
-  v5 = a1
-     + 8
-     * (((*(unsigned int *)(a1 + 40) + 4095LL + (unsigned __int64)((*(_DWORD *)(a1 + 32) + *(_DWORD *)(a1 + 44)) & 0xFFF)) >> 12)
-      + 6);
+  v5 = (PMDL)((char *)a1
+            + 8 * ((a1->ByteCount + 4095LL + (unsigned __int64)((LODWORD(a1->StartVa) + a1->ByteOffset) & 0xFFF)) >> 12)
+            + 48);
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )
   {
@@ -46,12 +45,12 @@ __int64 __fastcall MiUnlockStoreLockedPages(__int64 a1, unsigned int a2)
   }
   do
   {
-    if ( *v2 == -1LL )
+    if ( v2->Next == (struct _MDL *)-1LL )
     {
       break;
     }
-    v7 = 48LL * *v2 - 0x220000000000LL;
-    v15 = 0;
+    v7 = 48 * (__int64)v2->Next - 0x220000000000LL;
+    v15.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
     {
       do
@@ -100,15 +99,15 @@ __int64 __fastcall MiUnlockStoreLockedPages(__int64 a1, unsigned int a2)
         KiRaiseIrqlProcessIrqlFlags(v12, v11);
       }
     }
-    ++v2;
+    v2 = (PMDL)((char *)v2 + 8);
   }
-  while ( (unsigned __int64)v2 < v5 );
+  while ( v2 < v5 );
   if ( KiIrqlFlags )
   {
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);
-  *(_WORD *)(a1 + 10) &= ~2u;
+  a1->MdlFlags &= ~2u;
   return result;
 }

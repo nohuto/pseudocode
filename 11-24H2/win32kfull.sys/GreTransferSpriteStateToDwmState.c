@@ -40,7 +40,7 @@
 __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
 {
   __int64 v2; // r15
-  HDEV v3; // r14
+  Gre::Base *v3; // r14
   int v4; // edi
   struct Gre::Base::SESSION_GLOBALS *v5; // rbx
   __int64 v6; // r12
@@ -67,7 +67,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
   __int64 v27; // rcx
   __int64 v28; // rbx
   int v29; // eax
-  BOOL (__stdcall *v30)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // rsi
+  void *v30; // rsi
   __int64 HwndProcess; // rax
   __int64 v32; // rdi
   __int64 v33; // rsi
@@ -137,7 +137,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
 
   v2 = a2;
   v79 = a2;
-  v3 = (HDEV)a1;
+  v3 = a1;
   v78 = a1;
   v4 = 1;
   v76 = a1;
@@ -151,7 +151,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
   SEMOBJ<6>::SEMOBJ<6>(&v88, v5);
   SEMOBJ<7>::SEMOBJ<7>(&v89, v5);
   SEMOBJ<8>::SEMOBJ<8>(&v90, (__int64)&v76);
-  v6 = (__int64)(v3 + 20);
+  v6 = (__int64)v3 + 80;
   if ( *((_DWORD *)v3 + 35) )
   {
     v6 = **((_QWORD **)v3 + 18) + 80LL;
@@ -185,7 +185,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
         (__int64)UnexpectedThreadTerminationHandler<DWMSPRITEREF>::OnUnexpectedThreadTerminationStatic);
       v81 = 0LL;
       ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)v97);
-      DwmSpriteObj = hspCreateDwmSpriteObj(*(Gre::Base **)(v7 + 72), v2, v3, 0);
+      DwmSpriteObj = hspCreateDwmSpriteObj(*(Gre::Base **)(v7 + 72), v2, (HDEV)v3, 0);
       Gre::Base::Globals(v12);
       if ( DwmSpriteObj )
       {
@@ -235,7 +235,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
           }
           else
           {
-            SpCreateSurface((__int64)v91, (SIZEL)v3, (LONG *)(*(_QWORD *)(v7 + 128) + 32LL));
+            SpCreateSurface((__int64)v91, (SIZEL)v3, (struct tagSIZE *)(*(_QWORD *)(v7 + 128) + 32LL));
             if ( v92 )
             {
               SFMLOGICALSURFACE::SetShape((SFMLOGICALSURFACE *)v17, v3, (struct _SURFOBJ *)(v92 + 24));
@@ -253,7 +253,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
                 v95 = v29;
                 if ( (*(_DWORD *)(v28 + 88) & 0x400) != 0 )
                 {
-                  v30 = (BOOL (__stdcall *)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *))*((_QWORD *)v3 + 354);
+                  v30 = (void *)*((_QWORD *)v3 + 354);
                 }
                 else
                 {
@@ -311,7 +311,10 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
             {
               *(_DWORD *)(v17 + 252) |= 8u;
               v42 = Gre::Base::Globals(v41);
-              SFMLOGICALSURFACE::StartSfmStateTracking((SFMLOGICALSURFACE *)v17, v3, *((struct SfmState **)v42 + 529));
+              SFMLOGICALSURFACE::StartSfmStateTracking(
+                (SFMLOGICALSURFACE *)v17,
+                (__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD))v3,
+                *((struct SfmState **)v42 + 529));
               SFMLOGICALSURFACE::GetRedirectionInfo(
                 (SFMLOGICALSURFACE *)v17,
                 (enum _HLSURF_REDIRECTIONSTYLE *)&v73,
@@ -350,7 +353,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
                 v58 = SFMLOGICALSURFACE::uiCookie(v57);
                 v4 = bSpDwmNotifyDirty(*(_QWORD *)v14, v57, v74, v58);
               }
-              v3 = (HDEV)v78;
+              v3 = v78;
             }
           }
           Gre::PUSHLOCKEX::vUnlock((Gre::PUSHLOCKEX *)&v82, 0);
@@ -386,7 +389,7 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
         {
           v63 = (unsigned __int64)(v62 - 3) & -(__int64)(v62 != 0LL);
           v62 = *(_QWORD **)(v63 + 0x18);
-          GreDeleteSprite((Gre::Base *)v3, 0LL, *(_QWORD **)v63, 1);
+          GreDeleteSprite(v3, 0LL, *(_QWORD **)v63, 1);
         }
         while ( v62 != (_QWORD *)(*((_QWORD *)v59 + 17) + 80LL) );
       }
@@ -404,8 +407,8 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
         v65 = *(_QWORD *)(v64 + 8);
         if ( *(_QWORD *)v64 && (unsigned int)UserIsWindowOnDesktopAndComposed(*(_QWORD *)v64, v2) )
         {
-          GdiHintSpriteShape(v3, *(HWND *)v64, 0LL, 0, 0);
-          GdiDeleteSprite((Gre::Base *)v3, *(HWND *)v64, (_QWORD *)v64);
+          GdiHintSpriteShape((HDEV)v3, *(HWND *)v64, 0LL, 0, 0);
+          GdiDeleteSprite(v3, *(HWND *)v64, (_QWORD *)v64);
         }
         v64 = v65;
       }
@@ -425,9 +428,9 @@ __int64 __fastcall GreTransferSpriteStateToDwmState(Gre::Base *a1, __int64 a2)
         {
           if ( v66[30] )
           {
-            GdiHintSpriteShape(v3, (HWND)v66[9], 0LL, 0, 0);
+            GdiHintSpriteShape((HDEV)v3, (HWND)v66[9], 0LL, 0, 0);
           }
-          GdiDeleteSprite((Gre::Base *)v3, (HWND)v66[9], v66);
+          GdiDeleteSprite(v3, (HWND)v66[9], v66);
         }
         v66 = v68;
       }

@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<ViewEventArgsForSh
   int v15; // esi
   __int64 v16; // rdi
   __int64 v17; // rbx
-  __int64 v18; // r12
+  IUnknown *v18; // r12
   __int64 v19; // rdx
   __int64 v20; // r15
   __int64 v21; // r14
@@ -45,7 +45,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<ViewEventArgsForSh
     v15 = *a4;
     v16 = *a3;
     v17 = *a2;
-    v18 = *a9;
+    v18 = (IUnknown *)*a9;
     v24 = 0LL;
     v19 = *a8;
     v20 = *a7;

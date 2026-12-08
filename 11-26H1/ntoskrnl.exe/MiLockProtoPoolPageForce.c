@@ -192,7 +192,7 @@ LABEL_25:
     }
     v23 = (*(_QWORD *)(v11 + 40) >> 43) & 0x3FFLL;
     v24 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88 + v23);
-    if ( !v22 || (unsigned int)MiChargeCommit(*((_QWORD *)qword_140E2EF88 + v23), 1LL, 4LL, 0xFFFFF68000000000uLL) )
+    if ( !v22 || (unsigned int)MiChargeCommit(*((ULONG_PTR **)qword_140E2EF88 + v23), 1uLL, 4) )
     {
       if ( v24 == &MiSystemPartition )
       {
@@ -261,7 +261,7 @@ LABEL_37:
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)((unsigned __int64)&v31 & 0xFFFFFFFFFFFFFFC0uLL));
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)((unsigned __int64)&v31 & 0xFFFFFFFFFFFFFFC0uLL));
         }
         while ( *(__int64 *)(v11 + 24) < 0 );
       }
@@ -298,7 +298,7 @@ LABEL_37:
     {
       v4 = *(_QWORD *)(((unsigned __int64)&v31 & 0xFFFFFFFFFFFFFFC0uLL) + 8);
 LABEL_14:
-      MmAccessFault(2, BugCheckParameter4);
+      MmAccessFault(2uLL, BugCheckParameter4, 0, 0LL);
       v5 = BugCheckParameter4;
       v6 = *(_QWORD *)(((unsigned __int64)&v31 & 0xFFFFFFFFFFFFFFC0uLL) + 0x18);
       continue;

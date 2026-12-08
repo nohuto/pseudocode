@@ -7,19 +7,21 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 *__fastcall wil::com_ptr_t<IVolumeControlHandler,wil::err_exception_policy>::operator=(__int64 *a1, __int64 a2)
+__int64 *__fastcall wil::com_ptr_t<IVolumeControlHandler,wil::err_exception_policy>::operator=(
+        struct IControlChangeNotify *a1,
+        __int64 a2)
 {
-  __int64 v3; // rdi
+  struct IControlChangeNotifyVtbl *lpVtbl; // rdi
 
-  v3 = *a1;
-  *a1 = a2;
+  lpVtbl = a1->lpVtbl;
+  a1->lpVtbl = (struct IControlChangeNotifyVtbl *)a2;
   if ( a2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
   }
-  if ( v3 )
+  if ( lpVtbl )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+    (*((void (__fastcall **)(struct IControlChangeNotifyVtbl *))lpVtbl->QueryInterface + 2))(lpVtbl);
   }
-  return a1;
+  return (__int64 *)a1;
 }

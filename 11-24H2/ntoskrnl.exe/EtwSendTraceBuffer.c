@@ -30,7 +30,7 @@ __int64 __fastcall EtwSendTraceBuffer(unsigned __int16 a1, signed __int64 a2, un
   {
     return 3221225480LL;
   }
-  v11 = EtwpOpenLogger(v6, EtwpHostSiloState, 0, &v16);
+  v11 = EtwpOpenLogger(v6, (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState, 0, &v16);
   v12 = v11;
   if ( !v11 )
   {
@@ -87,6 +87,6 @@ __int64 __fastcall EtwSendTraceBuffer(unsigned __int16 a1, signed __int64 a2, un
   {
     v5 = -1073741054;
   }
-  EtwpCloseLogger(v6, EtwpHostSiloState, v16);
+  EtwpCloseLogger(v6, (struct _ETW_SILODRIVERSTATE *)EtwpHostSiloState, v16);
   return v5;
 }

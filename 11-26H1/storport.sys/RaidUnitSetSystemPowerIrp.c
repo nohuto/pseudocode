@@ -79,16 +79,16 @@ __int64 __fastcall RaidUnitSetSystemPowerIrp(__int64 a1, __int64 a2)
     {
       StorpTelemetryLogUnitS4WhenAdaptiveIdleEngaged(a1);
     }
-    v10 = RaidUnitSetDevicePowerCompletionRoutine;
+    v10 = (REQUEST_POWER_COMPLETE *)RaidUnitSetDevicePowerCompletionRoutine;
     v11 = (void *)a2;
     *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
   }
   else
   {
-    v10 = RaidUnitDeviceStackPowerUpCompletion;
+    v10 = (REQUEST_POWER_COMPLETE *)RaidUnitDeviceStackPowerUpCompletion;
     v11 = (void *)a1;
   }
-  RaUnitAcquireRemoveLock(a1, a2, 1);
+  RaUnitAcquireRemoveLock(a1, (_IRP *)a2, 1);
   v12 = PoRequestPowerIrp(*(PDEVICE_OBJECT *)(a1 + 8), 2u, v6, v10, v11, 0LL);
   if ( v12 == STATUS_PENDING )
   {

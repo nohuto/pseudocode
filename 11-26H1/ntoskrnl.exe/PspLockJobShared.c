@@ -11,11 +11,11 @@
  *     ExAcquireFastResourceShared
  */
 
-char __fastcall PspLockJobShared(__int64 a1, __int64 a2, ULONG_PTR a3)
+char __fastcall PspLockJobShared(__int64 a1, struct _KTHREAD *a2, ULONG_PTR a3)
 {
   if ( a2 )
   {
-    --*(_WORD *)(a2 + 486);
+    --a2->SpecialApcDisable;
   }
   return ExAcquireFastResourceShared((__int64 *)(a1 + 56), a3, 1);
 }

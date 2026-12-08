@@ -24,15 +24,10 @@ __int64 __fastcall CConflictDialogData::RequestConflictData(CConflictDialogData 
   {
     v3 = -2147483634;
   }
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
   {
     v5 = v3;
-    WPP_SF_Dd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      0x62u,
-      (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
-      a2,
-      v5);
+    WPP_SF_Dd(WPP_GLOBAL_Control->Logger, 0x62u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids, a2, v5);
   }
   return (unsigned int)v3;
 }

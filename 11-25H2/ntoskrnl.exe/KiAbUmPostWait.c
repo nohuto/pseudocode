@@ -8,64 +8,58 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall KiAbUmPostWait(__int64 a1, __int64 a2)
+__int64 __fastcall KiAbUmPostWait(struct _KTHREAD *a1, __int64 a2)
 {
-  __int64 v2; // rbx
+  _KLOCK_ENTRIES *UserAbEntries; // rbx
   unsigned __int8 CurrentIrql; // di
-  __int64 v6; // rdx
-  __int64 v7; // r14
-  __int64 v8; // rcx
-  __int64 v9; // rbp
-  __int64 v10; // rbx
-  __int64 v11; // r8
+  _QWORD *SchedulerSharedSystemSlot; // r14
+  __int64 i; // rcx
+  __int64 v8; // rbp
+  char *v9; // rbx
+  __int64 v10; // r8
   __int64 result; // rax
-  __int64 v13; // [rsp+50h] [rbp+8h]
+  __int64 v12; // [rsp+50h] [rbp+8h]
 
-  v2 = *(_QWORD *)(a1 + 1144);
-  if ( v2 )
+  UserAbEntries = a1->UserAbEntries;
+  if ( UserAbEntries )
   {
     CurrentIrql = KeGetCurrentIrql();
-    v6 = 2LL;
     __writecr8(2uLL);
     if ( KiIrqlFlags )
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v7 = *(_QWORD *)(a1 + 800);
-    if ( v7 )
+    SchedulerSharedSystemSlot = a1->SchedulerSharedSystemSlot;
+    if ( SchedulerSharedSystemSlot )
     {
-      v8 = 0LL;
-      v6 = 0x7FFFFFFFFFFFFFFCLL;
-      while ( (unsigned int)v8 < *(unsigned __int8 *)(v2 + 12) )
+      for ( i = 0LL; (unsigned int)i < UserAbEntries->EntryCount; i = (unsigned int)(i + 1) )
       {
-        v13 = *(_QWORD *)(v7 + 8 * v8);
-        v9 = (unsigned int)v8;
-        if ( (v13 & 0x7FFFFFFFFFFFFFFCLL) == a2 )
+        v12 = SchedulerSharedSystemSlot[i];
+        v8 = (unsigned int)i;
+        if ( (v12 & 0x7FFFFFFFFFFFFFFCLL) == a2 )
         {
-          LOBYTE(v13) = v13 & 0xFE;
-          v10 = 88LL * (unsigned int)v8 + v2;
-          if ( *(_QWORD *)(v10 + 16) && *(_BYTE *)(v10 + 25) )
+          LOBYTE(v12) = v12 & 0xFE;
+          v9 = (char *)UserAbEntries + 88 * (unsigned int)i;
+          if ( *((_QWORD *)v9 + 2) && v9[25] )
           {
             _disable();
-            v11 = *(_QWORD *)(v10 + 16) & 0x7FFFFFFFFFFFFFFCLL;
-            if ( v11 && *(char *)(v10 + 24) >= 0 )
+            v10 = *((_QWORD *)v9 + 2) & 0x7FFFFFFFFFFFFFFCLL;
+            if ( v10 && v9[24] >= 0 )
             {
-              v11 |= 0x8000000000000000uLL;
+              v10 |= 0x8000000000000000uLL;
             }
-            KiAbEntryFreeAndEnableInterrupts(v10 + 16, a1, v11, 1LL, 0LL);
-            HIBYTE(v13) &= ~0x80u;
+            KiAbEntryFreeAndEnableInterrupts((__int64)(v9 + 16), (__int64)a1, v10, 1, 0LL);
+            HIBYTE(v12) &= ~0x80u;
           }
-          *(_QWORD *)(v7 + 8 * v9) = v13;
-          *(_BYTE *)(v10 + 24) &= ~0x40u;
+          SchedulerSharedSystemSlot[v8] = v12;
+          v9[24] &= ~0x40u;
           break;
         }
-        v8 = (unsigned int)(v8 + 1);
       }
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(v6) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     result = CurrentIrql;
     __writecr8(CurrentIrql);

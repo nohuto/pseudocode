@@ -539,7 +539,7 @@ LABEL_36:
               }
               *(_QWORD *)&LockHandle.OldIrql = v64;
               LODWORD(LockHandle.LockQueue.Lock) = scopeid_unspecified;
-              LocalAddress = IppFindLocalAddress(Flink, (__int64 *)&LockHandle);
+              LocalAddress = IppFindLocalAddress(Flink, &LockHandle);
             }
             v8 = (IN6_ADDR *)LocalAddress;
             AddressOnInterface = LocalAddress;
@@ -814,7 +814,7 @@ LABEL_53:
         {
           __fastfail(0xEu);
         }
-        IoQueueWorkItem(v33[16], IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v33);
+        IoQueueWorkItem(v33[16], (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine, DelayedWorkQueue, v33);
       }
     }
     if ( v3 )

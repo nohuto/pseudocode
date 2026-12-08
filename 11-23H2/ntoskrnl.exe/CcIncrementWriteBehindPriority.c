@@ -53,7 +53,7 @@ __int64 __fastcall CcIncrementWriteBehindPriority(__int64 a1)
     v9 = *(_QWORD *)(a1 + 504);
     if ( !v9 )
     {
-      return (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      return (__int64)KxReleaseQueuedSpinLock(&LockHandle);
     }
     *(_QWORD *)(a1 + 504) = v9 | 1;
     v10 = *(_QWORD *)v9;
@@ -90,7 +90,7 @@ __int64 __fastcall CcIncrementWriteBehindPriority(__int64 a1)
           ++*(_DWORD *)(v6 + 48);
           CcReferencePartitionAndPrivateVolumeCacheMap(v1, v8);
 LABEL_19:
-          result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          result = (__int64)KxReleaseQueuedSpinLock(&LockHandle);
           if ( v2 )
           {
             *v2 = 0LL;

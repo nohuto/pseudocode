@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDspCpuSharedBuffe
   CDspCpuSharedBuffer *v7; // rbx
   int v8; // edi
   volatile int *v9; // rdx
-  _DWORD *v10; // rcx
+  GUID *v10; // rcx
   CDspCpuSharedBuffer *v12; // [rsp+50h] [rbp+8h] BYREF
 
   *a1 = 0LL;

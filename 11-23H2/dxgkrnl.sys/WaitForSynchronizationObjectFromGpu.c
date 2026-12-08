@@ -58,7 +58,7 @@ __int64 __fastcall WaitForSynchronizationObjectFromGpu(
         bool a10,
         bool a11)
 {
-  unsigned __int64 *Src; // r14
+  char *Src; // r14
   unsigned __int64 v12; // rbx
   _BYTE *Pool2; // r15
   struct DXGCONTEXT *v14; // rsi
@@ -176,12 +176,12 @@ __int64 __fastcall WaitForSynchronizationObjectFromGpu(
   struct DXGPROCESS *v127; // [rsp+150h] [rbp-188h]
   DXGFASTMUTEX *v128; // [rsp+158h] [rbp-180h] BYREF
   char v129; // [rsp+160h] [rbp-178h]
-  const unsigned __int64 *v130; // [rsp+168h] [rbp-170h]
+  char *v130; // [rsp+168h] [rbp-170h]
   _BYTE v131[16]; // [rsp+170h] [rbp-168h] BYREF
   struct DXGADAPTERSYNCOBJECT *v132; // [rsp+180h] [rbp-158h] BYREF
   __int64 v133; // [rsp+188h] [rbp-150h]
   __int64 v134; // [rsp+190h] [rbp-148h]
-  __int128 v135; // [rsp+198h] [rbp-140h] BYREF
+  struct tagRECT v135; // [rsp+198h] [rbp-140h] BYREF
   size_t v136; // [rsp+1A8h] [rbp-130h]
   _BYTE *v137; // [rsp+1B0h] [rbp-128h]
   PVOID v138; // [rsp+1B8h] [rbp-120h]
@@ -194,10 +194,10 @@ __int64 __fastcall WaitForSynchronizationObjectFromGpu(
   __int64 v145; // [rsp+278h] [rbp-60h]
   char v146; // [rsp+280h] [rbp-58h]
 
-  Src = a3;
+  Src = (char *)a3;
   v118 = a2;
   v12 = a1;
-  v130 = a3;
+  v130 = (char *)a3;
   v123 = a4;
   v108 = a6;
   v127 = a6;
@@ -336,7 +336,7 @@ LABEL_5:
     {
       v14 = v107;
       v15 = v105;
-      Src = (unsigned __int64 *)v130;
+      Src = v130;
       goto LABEL_22;
     }
     COREACCESS::Release((COREACCESS *)v142);
@@ -831,7 +831,7 @@ LABEL_193:
       v24 = v108;
     }
     v15 = v105;
-    Src = (unsigned __int64 *)v130;
+    Src = v130;
   }
   v39 = 0LL;
   v138 = 0LL;
@@ -845,7 +845,7 @@ LABEL_193:
   {
     if ( a10 )
     {
-      Src = &v123;
+      Src = (char *)&v123;
     }
     else if ( !Src )
     {
@@ -946,17 +946,17 @@ LABEL_48:
     v121 = 0;
     return 3221225495LL;
   }
-  v41 = v40;
-  v136 = v41 * 8;
+  v41 = 8LL * v40;
+  v136 = v41;
   v137 = v39;
   if ( &Src[v41] < Src || (unsigned __int64)&Src[v41] > MmUserProbeAddress )
   {
     *(_BYTE *)MmUserProbeAddress = 0;
   }
-  memmove(v39, Src, v41 * 8);
+  memmove(v39, Src, v41);
   v39 = v138;
-  Src = (unsigned __int64 *)v138;
-  v130 = (const unsigned __int64 *)v138;
+  Src = (char *)v138;
+  v130 = (char *)v138;
 LABEL_67:
   if ( v102 )
   {
@@ -1048,8 +1048,8 @@ LABEL_84:
     }
     return 0LL;
   }
-  v43 = Src;
-  v44 = Pool2 - (_BYTE *)Src;
+  v43 = (unsigned __int64 *)Src;
+  v44 = Pool2 - Src;
   while ( 1 )
   {
     v45 = *(unsigned __int64 *)((char *)v43 + v44);
@@ -1084,11 +1084,11 @@ LABEL_84:
     if ( !a10 )
     {
       DXGNODELIST<DXGCONTEXT,DXGHWQUEUE>::GetHeadIterator((_QWORD *)v14 + 51, &v135);
-      v84 = (struct DXGDEVICESYNCOBJECT **)*((_QWORD *)&v135 + 1);
+      v84 = *(struct DXGDEVICESYNCOBJECT ***)&v135.right;
       while ( 1 )
       {
         v122 = v84;
-        if ( v84 == (struct DXGDEVICESYNCOBJECT **)v135 || !v84 )
+        if ( v84 == *(struct DXGDEVICESYNCOBJECT ***)&v135.left || !v84 )
         {
           v135 = 0LL;
           goto LABEL_82;
@@ -1107,13 +1107,13 @@ LABEL_84:
         {
           LODWORD(Timeout) = 1;
           McTemplateK0pqPR1XR1_EtwWriteTransfer(
-            (__int64)&Src[v100],
+            (__int64)&Src[8 * v100],
             &EventWaitForSynchronizationObjectFromGpu,
             v86,
             v127,
             Timeout,
             &v112,
-            &Src[v100]);
+            &Src[8 * v100]);
         }
         v84 = (struct DXGDEVICESYNCOBJECT **)*v122;
         v83 = v112;
@@ -1203,13 +1203,13 @@ LABEL_84:
     {
       LODWORD(Timeout) = 1;
       McTemplateK0pqPR1XR1_EtwWriteTransfer(
-        (__int64)&Src[v100],
+        (__int64)&Src[8 * v100],
         &EventWaitForSynchronizationObjectFromGpu,
         v82,
         v127,
         Timeout,
         &v112,
-        &Src[v100]);
+        &Src[8 * v100]);
     }
 LABEL_82:
     DXGSYNCOBJECTMUTEX::~DXGSYNCOBJECTMUTEX((DXGSYNCOBJECTMUTEX *)&v128);
@@ -1237,13 +1237,13 @@ LABEL_82:
       {
         LODWORD(Timeout) = 1;
         McTemplateK0pqPR1XR1_EtwWriteTransfer(
-          (__int64)&Src[v100],
+          (__int64)&Src[8 * v100],
           &EventWaitForSynchronizationObjectFromGpu,
           v52,
           v14,
           Timeout,
           &v112,
-          &Src[v100]);
+          &Src[8 * v100]);
       }
     }
     else if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x100) != 0 )

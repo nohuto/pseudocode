@@ -42,10 +42,10 @@ void *__fastcall PopSqmThermalCriticalEvent(__int64 a1, unsigned int a2, int a3)
   int *v31; // [rsp+90h] [rbp-29h]
   int v32; // [rsp+98h] [rbp-21h]
   int v33; // [rsp+9Ch] [rbp-1Dh]
-  int *v34; // [rsp+A0h] [rbp-19h]
+  unsigned int *v34; // [rsp+A0h] [rbp-19h]
   int v35; // [rsp+A8h] [rbp-11h]
   int v36; // [rsp+ACh] [rbp-Dh]
-  int *v37; // [rsp+B0h] [rbp-9h]
+  unsigned int *v37; // [rsp+B0h] [rbp-9h]
   int v38; // [rsp+B8h] [rbp-1h]
   int v39; // [rsp+BCh] [rbp+3h]
   bool *v40; // [rsp+C0h] [rbp+7h]
@@ -77,9 +77,9 @@ void *__fastcall PopSqmThermalCriticalEvent(__int64 a1, unsigned int a2, int a3)
         v25 = &v15;
         v28 = &v16;
         v31 = &v18;
-        v34 = (int *)&v19;
+        v34 = &v19;
         v16 = (v10 & 4) != 0;
-        v37 = (int *)&v20;
+        v37 = &v20;
         v26 = 1;
         v29 = 1;
         v32 = 4;

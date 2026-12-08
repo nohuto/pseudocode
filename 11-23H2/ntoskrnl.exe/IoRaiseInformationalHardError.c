@@ -112,7 +112,7 @@ LABEL_35:
         *v8 = &qword_140C5DDC0;
         *v16 = v8;
         qword_140C5DDC8 = (__int64)v8;
-        KeReleaseSemaphoreEx((__int64)&byte_140C5DDD8, 0, 1);
+        KeReleaseSemaphoreEx((_KSEMAPHORE *)&byte_140C5DDD8, 0, 1);
         if ( !byte_140C5DDF8 )
         {
           byte_140C5DDF8 = 1;
@@ -134,7 +134,7 @@ LABEL_35:
             SchedulerAssist[5] &= v26;
             if ( v21 )
             {
-              KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+              KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
@@ -177,7 +177,7 @@ LABEL_35:
         v19[5] &= v20;
         if ( v21 )
         {
-          KiRemoveSystemWorkPriorityKick(v18);
+          KiRemoveSystemWorkPriorityKick((__int64)v18);
         }
       }
     }
@@ -198,13 +198,13 @@ LABEL_45:
   _InterlockedIncrement(&dword_140C5DDFC);
   KeInitializeApc(
     (__int64)v10,
-    (__int64)Thread,
+    Thread,
     0,
     (__int64)SC_ENV::Free,
     0LL,
     (__int64)IopRaiseInformationalHardError,
     0,
     (__int64)v8);
-  KeInsertQueueApc(v10, 0LL, 0LL, 0LL);
+  KeInsertQueueApc((__int64)v10, 0LL, 0LL, 0);
   return 1;
 }

@@ -28,7 +28,7 @@ __int64 *__fastcall std::vector<std::pair<unsigned long,Microsoft::WRL::ComPtr<I
   __int64 *v13; // r15
   char *v14; // rdx
   __int64 *v15; // r8
-  char *v16; // rcx
+  __int64 *v16; // rcx
   __int64 *result; // rax
   __int64 *v18; // [rsp+28h] [rbp-40h]
   __int64 *v19; // [rsp+70h] [rbp+8h]
@@ -55,20 +55,20 @@ __int64 *__fastcall std::vector<std::pair<unsigned long,Microsoft::WRL::ComPtr<I
     v19 = v13;
     v14 = *(char **)(a1 + 8);
     v15 = v12;
-    v16 = *(char **)a1;
+    v16 = *(__int64 **)a1;
     if ( a2 != v14 )
     {
       std::_Uninitialized_move<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>> *,std::allocator<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>>>(
-        v16,
+        (char *)v16,
         a2,
         v12);
       v19 = v12;
       v15 = v13 + 2;
       v14 = *(char **)(a1 + 8);
-      v16 = a2;
+      v16 = (__int64 *)a2;
     }
     std::_Uninitialized_move<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>> *,std::allocator<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>>>(
-      v16,
+      (char *)v16,
       v14,
       v15);
     if ( *(_QWORD *)a1 )

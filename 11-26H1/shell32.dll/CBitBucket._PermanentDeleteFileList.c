@@ -115,7 +115,7 @@ LABEL_16:
       (*(void (__fastcall **)(void *))(*(_QWORD *)v13 + 16LL))(v13);
     }
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)ppv);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)ppv);
   SetCursor(v7);
   LocalFree((HLOCAL)pszPath);
 }

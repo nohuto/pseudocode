@@ -26,7 +26,7 @@
  */
 
 __int64 __fastcall KiAcquireThreadStateLockForWrite(
-        __int64 a1,
+        struct _KTHREAD *a1,
         __int64 *a2,
         unsigned __int64 *a3,
         volatile __int64 **a4,
@@ -35,8 +35,8 @@ __int64 __fastcall KiAcquireThreadStateLockForWrite(
   unsigned __int64 *v5; // rbp
   unsigned __int8 v7; // dl
   __int64 v8; // r13
-  volatile __int64 *v9; // r12
-  __int64 v10; // r14
+  volatile signed __int64 *v9; // r12
+  __int64 NextProcessor; // r14
   _BYTE *v11; // rax
   __int64 *v12; // rsi
   __int64 v13; // rbp
@@ -56,7 +56,7 @@ __int64 __fastcall KiAcquireThreadStateLockForWrite(
   __int64 v28; // rax
   __int64 v29; // rdx
   _DWORD v30[6]; // [rsp+20h] [rbp-58h] BYREF
-  char v31; // [rsp+80h] [rbp+8h]
+  volatile unsigned __int8 State; // [rsp+80h] [rbp+8h]
 
   v5 = a3;
   while ( 1 )
@@ -68,17 +68,17 @@ __int64 __fastcall KiAcquireThreadStateLockForWrite(
         while ( 1 )
         {
           v8 = 0LL;
-          v31 = *(_BYTE *)(a1 + 388);
-          v7 = v31;
+          State = a1->State;
+          v7 = State;
           v9 = 0LL;
-          if ( v31 != 3 )
+          if ( State != 3 )
           {
             break;
           }
-          v10 = *(unsigned int *)(a1 + 536);
-          if ( (int)v10 >= 0 )
+          NextProcessor = a1->NextProcessor;
+          if ( (int)NextProcessor >= 0 )
           {
-            v8 = KiProcessorBlock[v10];
+            v8 = KiProcessorBlock[NextProcessor];
             *v5 = v8 | 1;
             v11 = *(_BYTE **)(v8 + 36440);
             v12 = (__int64 *)(v11 + 8);
@@ -110,39 +110,39 @@ __int64 __fastcall KiAcquireThreadStateLockForWrite(
                 --v13;
               }
               while ( v13 );
-              v7 = v31;
+              v7 = State;
               v5 = a3;
             }
-            if ( a1 == *(_QWORD *)(v8 + 16) )
+            if ( a1 == *(struct _KTHREAD **)(v8 + 16) )
             {
               goto LABEL_25;
             }
-            if ( *(_BYTE *)(a1 + 388) == 3 && *(_DWORD *)(a1 + 536) == (_DWORD)v10 )
+            if ( a1->WaitBlockFill6[68] == 3 && a1->NextProcessor == (_DWORD)NextProcessor )
             {
               __fastfail(0x1Eu);
             }
             goto LABEL_53;
           }
         }
-        if ( v31 == 1 )
+        if ( State == 1 )
         {
           break;
         }
-        if ( v31 != 2 )
+        if ( State != 2 )
         {
-          if ( v31 != 5 )
+          if ( State != 5 )
           {
             goto LABEL_25;
           }
-          v16 = *(_BYTE *)(a1 + 112) & 7;
+          v16 = a1->WaitRegister.Flags & 7;
           if ( v16 == 1 || (unsigned __int8)(v16 - 3) <= 3u )
           {
             goto LABEL_25;
           }
           v7 = 2;
-          v31 = 2;
+          State = 2;
         }
-        v18 = *(unsigned int *)(a1 + 536);
+        v18 = a1->NextProcessor;
         if ( (int)v18 >= 0 )
         {
           v8 = KiProcessorBlock[v18];
@@ -177,28 +177,28 @@ __int64 __fastcall KiAcquireThreadStateLockForWrite(
               --v21;
             }
             while ( v21 );
-            v7 = v31;
+            v7 = State;
             v5 = a3;
           }
-          if ( a1 == *(_QWORD *)(v8 + 8) )
+          if ( a1 == *(struct _KTHREAD **)(v8 + 8) )
           {
             goto LABEL_25;
           }
-          if ( *(_BYTE *)(a1 + 388) == 2 && *(_DWORD *)(a1 + 536) == (_DWORD)v18 )
+          if ( a1->WaitBlockFill6[68] == 2 && a1->NextProcessor == (_DWORD)v18 )
           {
             __fastfail(0x4Au);
           }
           goto LABEL_53;
         }
       }
-      v24 = *(unsigned int *)(a1 + 536);
+      v24 = a1->NextProcessor;
       if ( (int)v24 < 0 )
       {
         break;
       }
       v8 = KiProcessorBlock[v24];
-      KiAcquirePrcbLocksForIsolationUnit(v8, 0, v5);
-      if ( *(_BYTE *)(a1 + 388) == 1 && *(_DWORD *)(a1 + 536) == (_DWORD)v24 )
+      KiAcquirePrcbLocksForIsolationUnit((struct _KPRCB *)v8, 0, v5);
+      if ( a1->WaitBlockFill6[68] == 1 && a1->NextProcessor == (_DWORD)v24 )
       {
         goto LABEL_59;
       }
@@ -207,7 +207,7 @@ LABEL_53:
     }
     v25 = (unsigned int)v24;
     LODWORD(v25) = v24 & 0x7FFFFFFF;
-    v9 = *(volatile __int64 **)(KiProcessorBlock[v25] + 36424);
+    v9 = *(volatile signed __int64 **)(KiProcessorBlock[v25] + 36424);
     if ( (KiVelocityFlags & 0x200000) != 0 )
     {
       v26 = a5;
@@ -232,7 +232,7 @@ LABEL_53:
       }
       v26 = a5;
     }
-    if ( *(_BYTE *)(a1 + 388) == 1 && *(_DWORD *)(a1 + 536) == (_DWORD)v24 )
+    if ( a1->WaitBlockFill6[68] == 1 && a1->NextProcessor == (_DWORD)v24 )
     {
       break;
     }
@@ -263,7 +263,7 @@ LABEL_64:
   }
   v8 = 0LL;
 LABEL_59:
-  v7 = v31;
+  v7 = State;
 LABEL_25:
   *a2 = v8;
   *a4 = v9;

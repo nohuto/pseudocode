@@ -8,7 +8,7 @@
  *     RaidAllocatePool
  */
 
-__int64 __fastcall RaInsertDFxQueue(_QWORD *a1, __int64 a2)
+__int64 __fastcall RaInsertDFxQueue(_QWORD *a1, PIRP a2)
 {
   _QWORD *Pool; // rax
   _QWORD *v5; // rdi
@@ -28,7 +28,7 @@ __int64 __fastcall RaInsertDFxQueue(_QWORD *a1, __int64 a2)
   {
     return 3221225495LL;
   }
-  *(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) |= 1u;
+  a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   *Pool = a2;
   v7 = a1[8];
   if ( *(_DWORD *)v7 == 1094997074 )

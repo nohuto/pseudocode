@@ -12,7 +12,7 @@ bool __fastcall IconGridPosition::operator==(float *a1, float *a2)
   bool v2; // al
   __int64 v3; // rdx
   __int64 v4; // rcx
-  char v5; // r8
+  bool v5; // r8
 
   v2 = operator==(a1, a2);
   v5 = 0;

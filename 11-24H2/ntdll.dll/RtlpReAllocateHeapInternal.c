@@ -30,12 +30,12 @@ char *__fastcall RtlpReAllocateHeapInternal(
         unsigned __int64 a3,
         unsigned __int64 a4)
 {
-  unsigned __int64 v4; // r15
+  char *v4; // r15
   SIZE_T v5; // r12
   char *v6; // rdi
   __int16 v7; // r14
   int v9; // r13d
-  int v10; // r14d
+  unsigned int v10; // r14d
   unsigned __int64 v11; // rsi
   __int64 v12; // rdx
   __int64 v13; // rcx
@@ -59,8 +59,8 @@ char *__fastcall RtlpReAllocateHeapInternal(
   struct _TEB *v32; // rbx
   int v33; // ecx
   unsigned __int64 Heap; // rax
-  unsigned __int64 v35; // rsi
-  int v36; // ecx
+  char *v35; // rsi
+  unsigned int v36; // ecx
   unsigned int v37; // edx
   int v38; // r8d
   int v39; // ecx
@@ -120,7 +120,7 @@ char *__fastcall RtlpReAllocateHeapInternal(
         }
       }
       Heap = RtlpHpReAllocateHeap(a1, v9, (unsigned __int64)v6, a4);
-      v35 = Heap;
+      v35 = (char *)Heap;
       if ( ((Heap + 1) & 0xFFFFFFFFFFFFFFFEuLL) == 0 )
       {
         v43 = STATUS_NO_MEMORY;
@@ -143,7 +143,7 @@ char *__fastcall RtlpReAllocateHeapInternal(
           RtlRaiseException(&ExceptionRecord);
         }
       }
-      return (char *)v35;
+      return v35;
     }
     else
     {
@@ -175,7 +175,7 @@ LABEL_9:
               if ( *(v6 - 1) != 5 )
               {
 LABEL_41:
-                v26 = RtlpReAllocateHeap(a1, v10 | 2u, v6, v5);
+                v26 = RtlpReAllocateHeap(a1, v10 | 2, v6, v5);
                 v27 = RtlpHpStackLoggingEnabled(a1);
                 if ( v26 )
                 {
@@ -184,13 +184,13 @@ LABEL_41:
                     RtlpHpStackTraceRemoveStack((__int64)v28, (__int64)v6);
                     RtlpHpStackTraceAddStack(a1, (__int64)v26);
                   }
-                  v4 = (unsigned __int64)v26;
+                  v4 = v26;
                   if ( v9 )
                   {
-                    v4 = RtlpSetupExtendedBlock(a1, v10, (__int64)v26, v29, v49, v9);
-                    RtlpCallInterceptRoutine(v9, (HANDLE)a1, v4, 6, (__int64)v26);
+                    v4 = (char *)RtlpSetupExtendedBlock(a1, v10, (__int64)v26, v29, v49, v9);
+                    RtlpCallInterceptRoutine(v9, (HANDLE)a1, (unsigned __int64)v4, 6, (__int64)v26);
                   }
-                  return (char *)v4;
+                  return v4;
                 }
                 v5 -= v49;
                 if ( v9 )
@@ -439,7 +439,7 @@ LABEL_45:
                   ExceptionRecord.ExceptionInformation[0] = v5;
                   RtlRaiseException(&ExceptionRecord);
                 }
-                return (char *)v4;
+                return v4;
               }
 LABEL_20:
               RtlpLogHeapFailure(3, a1, v11, (__int64)v6, 0LL, 0LL);

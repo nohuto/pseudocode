@@ -12,7 +12,7 @@
 // Hidden C++ exception states: #wind=3
 void __fastcall lambda_874ff214a0b646fdadc64ee948f17e8a_::operator()(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  CWin32ApplicationView *v5; // rbx
+  struct IUnknown *v5; // rbx
   CWin32ApplicationView *v6; // rdi
   __int64 v7; // r9
 
@@ -21,11 +21,11 @@ void __fastcall lambda_874ff214a0b646fdadc64ee948f17e8a_::operator()(__int64 a1,
     1u,
     3u,
     a4);
-  v5 = (CWin32ApplicationView *)Platform::Details::ResolveWeakReference(
-                                  (__int64)&_uuidof__AVGuidedSnapAssistViewController__,
-                                  a1);
-  v6 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v5);
-  __abi_winrt_ptr_dtor(v5);
+  v5 = (struct IUnknown *)Platform::Details::ResolveWeakReference(
+                            (__int64)&_uuidof__AVGuidedSnapAssistViewController__,
+                            a1);
+  v6 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v5);
+  __abi_winrt_ptr_dtor((CWin32ApplicationView *)v5);
   if ( v6 )
   {
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(

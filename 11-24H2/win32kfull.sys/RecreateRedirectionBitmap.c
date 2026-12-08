@@ -42,7 +42,7 @@ __int64 __fastcall RecreateRedirectionBitmap(struct tagWND *a1, LONG a2, int a3,
   bool v19; // zf
   LONG x; // r12d
   __int64 v21; // rcx
-  HWND v22; // rbx
+  Gre::Base *v22; // rbx
   LONG v23; // eax
   __int64 v24; // rax
   __int64 v25; // r9
@@ -109,7 +109,7 @@ LABEL_4:
     if ( v19 )
     {
       v21 = *((_QWORD *)a1 + 5);
-      v22 = *(HWND *)a1;
+      v22 = *(Gre::Base **)a1;
       v31.x = *(_DWORD *)(v21 + 88);
       v23 = *(_DWORD *)(v21 + 92);
       v34.left = 0;
@@ -120,7 +120,7 @@ LABEL_4:
       v27.x = -v27.x;
       v27.y = -v29;
       v24 = W32GetUserSessionState(v21);
-      GreAdjustSpriteDirtyAccum(*(Gre::Base **)(*(_QWORD *)(v24 + 44480) + 48LL), v22, &v34, v25, &v27, &v31);
+      GreAdjustSpriteDirtyAccum(*(Gre::Base **)(*(_QWORD *)(v24 + 44480) + 48LL), (HWND)v22, &v34, v25, &v27, &v31);
     }
   }
   else

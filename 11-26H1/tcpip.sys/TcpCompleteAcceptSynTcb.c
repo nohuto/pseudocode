@@ -20,7 +20,7 @@ void __fastcall TcpCompleteAcceptSynTcb(__int64 SpinLock, KIRQL a2)
   bool v3; // zf
   char v5; // dl
   __int64 v6; // rdx
-  KSPIN_LOCK v7; // rax
+  __int64 v7; // rax
   unsigned int LockArray_high; // ebx
   unsigned __int64 MicrosecondCount; // rax
   __int64 v10; // r8

@@ -13,47 +13,48 @@ __int64 __fastcall PnpInterfaceRaisePropertyChangeEventWorker(
         __int64 a2,
         __int64 a3,
         __int64 a4,
-        __int64 a5)
+        const DEVPROPKEY *a5,
+        __int64 a6)
 {
   __int64 result; // rax
-  __int64 *v8; // rbx
-  __int64 v9; // rsi
+  __int64 *v9; // rbx
+  __int64 v10; // rsi
   __int64 i; // rdx
-  __int64 v11; // r8
-  __int64 v12; // rcx
-  _QWORD v13[2]; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v14; // [rsp+40h] [rbp-18h]
+  __int64 v12; // r8
+  __int64 v13; // rcx
+  _QWORD v14[2]; // [rsp+30h] [rbp-28h] BYREF
+  const DEVPROPKEY *v15; // [rsp+40h] [rbp-18h]
 
-  v13[1] = a4;
-  v13[0] = a3;
-  v14 = a5;
+  v14[1] = a4;
+  v14[0] = a3;
+  v15 = a5;
   result = guard_dispatch_icall_no_overrides(a1, a2, 3LL);
-  v8 = &qword_140002398;
-  v9 = 2LL;
+  v9 = &qword_140002398;
+  v10 = 2LL;
   do
   {
-    for ( i = 0LL; (unsigned int)i < *(_DWORD *)v8; i = (unsigned int)(i + 1) )
+    for ( i = 0LL; (unsigned int)i < *(_DWORD *)v9; i = (unsigned int)(i + 1) )
     {
-      v11 = *(_QWORD *)(*(v8 - 1) + 8 * i);
-      result = *(unsigned int *)(v11 + 16);
-      if ( *(_DWORD *)(a5 + 16) == (_DWORD)result )
+      v12 = *(_QWORD *)(*(v9 - 1) + 8 * i);
+      result = *(unsigned int *)(v12 + 16);
+      if ( a5->pid == (_DWORD)result )
       {
-        v12 = *(_QWORD *)a5 - *(_QWORD *)v11;
-        if ( *(_QWORD *)a5 == *(_QWORD *)v11 )
+        v13 = *(_QWORD *)&a5->fmtid.Data1 - *(_QWORD *)v12;
+        if ( *(_QWORD *)&a5->fmtid.Data1 == *(_QWORD *)v12 )
         {
-          v12 = *(_QWORD *)(a5 + 8) - *(_QWORD *)(v11 + 8);
+          v13 = *(_QWORD *)a5->fmtid.Data4 - *(_QWORD *)(v12 + 8);
         }
-        if ( !v12 )
+        if ( !v13 )
         {
-          v14 = v8[1];
-          result = guard_dispatch_icall_no_overrides(a1, a2, 3LL, 4LL, v13);
+          v15 = (const DEVPROPKEY *)v9[1];
+          result = guard_dispatch_icall_no_overrides(a1, a2, 3LL, 4LL, v14);
           break;
         }
       }
     }
-    v8 += 3;
-    --v9;
+    v9 += 3;
+    --v10;
   }
-  while ( v9 );
+  while ( v10 );
   return result;
 }

@@ -35,10 +35,10 @@ __int64 __fastcall WindowArrangementView::InitDragVisual(
   IUnknown *v22; // rbx
   __int64 v24; // [rsp+20h] [rbp-40h] BYREF
   __int64 v25; // [rsp+28h] [rbp-38h] BYREF
-  __int64 v26; // [rsp+30h] [rbp-30h] BYREF
+  struct IUnknown v26; // [rsp+30h] [rbp-30h] BYREF
   IUnknown **p_punk; // [rsp+38h] [rbp-28h] BYREF
   char v28; // [rsp+40h] [rbp-20h]
-  __int128 v29; // [rsp+50h] [rbp-10h] BYREF
+  struct tagRECT v29; // [rsp+50h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+28h]
   IUnknown *punk; // [rsp+90h] [rbp+30h] BYREF
 
@@ -87,11 +87,11 @@ __int64 __fastcall WindowArrangementView::InitDragVisual(
         if ( a3 )
         {
           lpVtbl = punk->lpVtbl;
-          v29 = (__int128)*a3;
-          ((void (__fastcall *)(IUnknown *, __int128 *))lpVtbl[2].QueryInterface)(punk, &v29);
+          v29 = *a3;
+          ((void (__fastcall *)(IUnknown *, struct tagRECT *))lpVtbl[2].QueryInterface)(punk, &v29);
         }
-        ((void (__fastcall *)(IUnknown *, _QWORD))punk->lpVtbl[1].Release)(punk, *a4);
-        v26 = 0LL;
+        ((void (__fastcall *)(_QWORD, _QWORD))punk->lpVtbl[1].Release)(punk, *a4);
+        v26.lpVtbl = 0LL;
         v17 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v26);
         Service = IUnknown_QueryService(
                     *((IUnknown **)this + 2),
@@ -119,7 +119,7 @@ __int64 __fastcall WindowArrangementView::InitDragVisual(
             {
               if ( *((_DWORD *)this + 72) != 2 )
               {
-                ((void (__fastcall *)(IUnknown *, _QWORD, _QWORD))punk->lpVtbl[2].AddRef)(punk, *a4, 0LL);
+                ((void (__fastcall *)(_QWORD, _QWORD, _QWORD))punk->lpVtbl[2].AddRef)(punk, *a4, 0LL);
               }
               v22 = punk;
               if ( *((IUnknown **)this + 10) != punk )
@@ -133,7 +133,7 @@ __int64 __fastcall WindowArrangementView::InitDragVisual(
                 Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&p_punk);
               }
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
               v12 = 0;
             }
@@ -145,7 +145,7 @@ __int64 __fastcall WindowArrangementView::InitDragVisual(
                 (__int64)"pcshell\\twinui\\tabletmode\\lib\\windowarrangementview.cpp",
                 (const char *)(unsigned int)v21);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
               ((void (__fastcall *)(IUnknown *, __int64, _QWORD))punk->lpVtbl[1].AddRef)(punk, 4LL, 0LL);
               IUnknown_SetSite(punk, 0LL);
@@ -159,7 +159,7 @@ __int64 __fastcall WindowArrangementView::InitDragVisual(
               (__int64)"pcshell\\twinui\\tabletmode\\lib\\windowarrangementview.cpp",
               (const char *)(unsigned int)v20);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
             ((void (__fastcall *)(IUnknown *, __int64, _QWORD))punk->lpVtbl[1].AddRef)(punk, 4LL, 0LL);
             IUnknown_SetSite(punk, 0LL);
@@ -172,7 +172,7 @@ __int64 __fastcall WindowArrangementView::InitDragVisual(
             1112LL,
             (__int64)"pcshell\\twinui\\tabletmode\\lib\\windowarrangementview.cpp",
             (const char *)(unsigned int)Service);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
           ((void (__fastcall *)(IUnknown *, __int64, _QWORD))punk->lpVtbl[1].AddRef)(punk, 4LL, 0LL);
           IUnknown_SetSite(punk, 0LL);

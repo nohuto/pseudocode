@@ -37,7 +37,7 @@ __int64 TlgRegisterAggregateProviderEx()
   }
   qword_180721388 = (__int64)v1;
   qword_180721380 = (__int64)TlgAggregateInternalRegisteredProviderEtwCallback;
-  v2 = EventRegister(&ProviderId, tlgEnableCallback, &dword_180721358, &RegHandle);
+  v2 = EventRegister(&ProviderId, (PENABLECALLBACK)tlgEnableCallback, &dword_180721358, &RegHandle);
   v3 = v2;
   if ( v2 )
   {
@@ -66,7 +66,7 @@ __int64 TlgRegisterAggregateProviderEx()
     }
     qword_180721A30 = 0LL;
     qword_180721A28 = (__int64)TlgAggregateInternalProviderCallback;
-    if ( !EventRegister(&ProviderId, tlgEnableCallback, &dword_180721A00, &qword_180721A20) )
+    if ( !EventRegister(&ProviderId, (PENABLECALLBACK)tlgEnableCallback, &dword_180721A00, &qword_180721A20) )
     {
       EventSetInformation(qword_180721A20, EventProviderSetTraits, off_180721A08, *(unsigned __int16 *)off_180721A08);
     }

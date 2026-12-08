@@ -69,10 +69,10 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorVoicesSingleton::Retrieve
                          &v17);
         DefaultVoiceInternal = SystemSettings::DataModel::CNarratorVoicesSingleton::RetrieveDefaultVoiceInternal(
                                  v14,
-                                 (__int64)CachedVoices,
+                                 CachedVoices,
                                  StringRawBuffer,
                                  a2);
-        std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::_Tidy((__int64)&v17);
+        std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::_Tidy(&v17);
         if ( DefaultVoiceInternal >= 0 )
         {
           WindowsDeleteString(v19);

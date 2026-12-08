@@ -8,5 +8,5 @@
 
 __int64 __fastcall CDragDropHelper::s_ExtractThumbnailModern_::_1_::dtor_6(__int64 a1, __int64 a2)
 {
-  return wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)(a2 + 160));
+  return wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)(a2 + 160));
 }

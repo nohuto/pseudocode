@@ -15,7 +15,7 @@ __int64 __fastcall CDefView::_OnItemCountChanged(CDefView *this)
   __int64 v2; // rcx
 
   *(PROPERTYKEY *)((char *)this + 1248) = PKEY_Null;
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 161);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 161);
   if ( !*((_DWORD *)this + 248) )
   {
     CDefView::_ApplySniffedFolderType(this);

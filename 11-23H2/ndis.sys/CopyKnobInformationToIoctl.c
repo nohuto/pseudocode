@@ -6,24 +6,24 @@
  *     <none>
  */
 
-__int64 __fastcall CopyKnobInformationToIoctl(__int64 a1, __int64 a2)
+__int64 __fastcall CopyKnobInformationToIoctl(__int64 a1, struct NDIS_KNOB_INFORMATION *a2)
 {
-  int v3; // edx
-  int v4; // edx
-  int v5; // edx
-  int v6; // edx
+  ConfigKnobSource Source; // edx
+  __int32 v4; // edx
+  __int32 v5; // edx
+  __int32 v6; // edx
   __int64 result; // rax
 
-  *(_QWORD *)a1 = *(_QWORD *)a2;
-  *(_QWORD *)(a1 + 8) = *(_QWORD *)(a2 + 8);
-  *(_QWORD *)(a1 + 16) = *(_QWORD *)(a2 + 16);
-  *(_QWORD *)(a1 + 24) = *(_QWORD *)(a2 + 24);
-  *(_BYTE *)(a1 + 32) = (*(_DWORD *)(a2 + 32) & 0x40) != 0;
-  *(_DWORD *)(a1 + 44) = *(_DWORD *)(a2 + 40);
-  v3 = *(_DWORD *)(a2 + 36);
-  if ( v3 )
+  *(_QWORD *)a1 = a2->CurrentValue;
+  *(_QWORD *)(a1 + 8) = a2->DefaultValue;
+  *(_QWORD *)(a1 + 16) = a2->MinimumValue;
+  *(_QWORD *)(a1 + 24) = a2->MaximumValue;
+  *(_BYTE *)(a1 + 32) = (a2->Flags & 0x40) != 0;
+  *(_DWORD *)(a1 + 44) = a2->LastUpdateStatus;
+  Source = a2->Source;
+  if ( Source )
   {
-    v4 = v3 - 1;
+    v4 = Source - 1;
     if ( !v4 )
     {
       *(_DWORD *)(a1 + 40) = 4;
@@ -49,7 +49,7 @@ __int64 __fastcall CopyKnobInformationToIoctl(__int64 a1, __int64 a2)
   }
   *(_DWORD *)(a1 + 40) = 0;
 LABEL_11:
-  result = *(unsigned int *)(a2 + 32);
+  result = (unsigned int)a2->Flags;
   if ( (result & 2) != 0 )
   {
     *(_DWORD *)(a1 + 36) = 0;

@@ -30,8 +30,8 @@
 __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnknown *a2, unsigned int *a3)
 {
   RTL_SRWLOCK *v3; // r14
-  RTL_SRWLOCK v7; // rbx
-  RTL_SRWLOCK v8; // rdi
+  PVOID Ptr; // rbx
+  _QWORD *v8; // rdi
   void *v9; // rax
   CGITCookieObject *v10; // rax
   CGITCookieObject *v11; // rbx
@@ -40,20 +40,20 @@ __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnk
   __int64 (__fastcall *v14)(__int64, GUID *, LPVOID *); // rax
   int v15; // eax
   void *v16; // r8
-  PVOID Ptr; // rdx
+  PVOID v17; // rdx
   LPVOID *v19; // rdx
-  LPVOID v20; // rbx
+  void *v20; // rbx
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+38h]
   LPVOID ppv; // [rsp+70h] [rbp+40h] BYREF
-  RTL_SRWLOCK v23; // [rsp+80h] [rbp+50h] BYREF
+  PVOID v23; // [rsp+80h] [rbp+50h] BYREF
   _QWORD *v24; // [rsp+88h] [rbp+58h] BYREF
 
   *a3 = 0;
   v3 = this + 1;
   _Platform_AcquireSRWLockExclusive(this + 1);
-  v7.Ptr = this->Ptr;
+  Ptr = this->Ptr;
   ReleaseSRWLockExclusive_0(v3);
-  if ( v7.Ptr )
+  if ( Ptr )
   {
     goto LABEL_2;
   }
@@ -68,7 +68,7 @@ __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnk
       if ( ppv )
       {
         (*(void (__fastcall **)(LPVOID))(*(_QWORD *)ppv + 8LL))(ppv);
-        v23.Ptr = this->Ptr;
+        v23 = this->Ptr;
         this->Ptr = v20;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
       }
@@ -80,24 +80,24 @@ __int64 __fastcall CGITRegistrationList::Register(RTL_SRWLOCK *this, struct IUnk
   {
 LABEL_2:
     ppv = 0LL;
-    v8.Ptr = this->Ptr;
+    v8 = this->Ptr;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
     ppv = 0LL;
     v9 = operator new(64LL, (const struct std::nothrow_t *)&std::nothrow);
-    v23.Ptr = v9;
+    v23 = v9;
     if ( v9 )
     {
       v10 = CGITCookieObject::CGITCookieObject((CGITCookieObject *)v9);
-      v23.Ptr = 0LL;
+      v23 = 0LL;
       v11 = v10;
-      if ( (PVOID)*((_QWORD *)v10 + 7) != v8.Ptr )
+      if ( *((_QWORD **)v10 + 7) != v8 )
       {
-        if ( v8.Ptr )
+        if ( v8 )
         {
-          (*(void (__fastcall **)(RTL_SRWLOCK))(*(_QWORD *)v8.Ptr + 8LL))(v8);
+          (*(void (__fastcall **)(_QWORD *))(*v8 + 8LL))(v8);
         }
         v24 = (_QWORD *)*((_QWORD *)v11 + 7);
-        *((RTL_SRWLOCK *)v11 + 7) = v8;
+        *((_QWORD *)v11 + 7) = v8;
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
       }
       v12 = (*(__int64 (__fastcall **)(_QWORD *, struct IUnknown *, GUID *, _QWORD **))(**((_QWORD **)v11 + 7) + 24LL))(
@@ -114,7 +114,7 @@ LABEL_2:
           (__int64)"shell\\lib\\gitreglist.cpp",
           (const char *)(unsigned int)v12);
         (*(void (__fastcall **)(CGITCookieObject *))(*(_QWORD *)v11 + 16LL))(v11);
-        Microsoft::WRL::Details::MakeAllocator<NonAgileDispatcher>::~MakeAllocator<NonAgileDispatcher>(&v23.Ptr);
+        Microsoft::WRL::Details::MakeAllocator<NonAgileDispatcher>::~MakeAllocator<NonAgileDispatcher>(&v23);
       }
       else
       {
@@ -135,12 +135,12 @@ LABEL_2:
         if ( v13 >= 0 )
         {
           _Platform_AcquireSRWLockExclusive(v3);
-          Ptr = this[3].Ptr;
+          v17 = this[3].Ptr;
           v13 = 0;
-          if ( Ptr != this[5].Ptr
+          if ( v17 != this[5].Ptr
             || (v13 = CTSimpleArray<Microsoft::WRL::ComPtr<CRefCountedObject<LightweightPropertySet::LightweightProperty>>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<CRefCountedObject<LightweightPropertySet::LightweightProperty>>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<CRefCountedObject<LightweightPropertySet::LightweightProperty>>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<CRefCountedObject<LightweightPropertySet::LightweightProperty>>>>::_EnsureCapacity(
                         (__int64)&this[2],
-                        (unsigned __int64)Ptr + 1,
+                        (unsigned __int64)v17 + 1,
                         v16),
                 v13 >= 0) )
           {

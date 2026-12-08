@@ -190,12 +190,12 @@ __int64 __fastcall CApplicationManager::GetApplication(
        || !(unsigned int)_o__wcsicmp((__int64)packageFamilyName, (__int64)L"Microsoft.MicrosoftEdge_8wekyb3d8bbwe"))
       && *((_DWORD *)v12 + 53) == a4 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x19u,
           &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids,
           applicationUserModelId);
@@ -262,11 +262,11 @@ LABEL_9:
     }
     if ( v10 < 0 )
     {
-      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+        && WPP_GLOBAL_Control->Level >= 2u )
       {
-        WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Bu, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, v10);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x1Bu, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, v10);
       }
       AudPolicyLogError("CApplicationManager::GetApplication", 1422, v10);
     }
@@ -278,11 +278,11 @@ LABEL_9:
   }
 LABEL_35:
   v11 = 1;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40000000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, v19);
+    WPP_SF_S(WPP_GLOBAL_Control->Logger, 0x1Au, &WPP_59e035d602913b4e0b92a83edb8064c8_Traceguids, v19);
   }
   v12 = v23;
   goto LABEL_8;

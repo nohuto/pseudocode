@@ -19,13 +19,13 @@ int EnableFontProcessMitigations()
   if ( !result )
   {
     result = (int)WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 3u )
     {
       LastError = GetLastError();
       return WPP_SF_d(
-               *((_QWORD *)WPP_GLOBAL_Control + 2),
+               WPP_GLOBAL_Control->Logger,
                0xCu,
                (__int64)&WPP_e25ce5c1f13d397c62a815dac922a6d2_Traceguids,
                LastError);

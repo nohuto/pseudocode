@@ -33,14 +33,14 @@ __int64 __fastcall SetTiledRect(__int64 a1, _DWORD *a2, __int64 a3)
   __int64 v23; // rbx
   int v24; // eax
   int v25; // r11d
-  int v26; // r9d
-  int v27; // r10d
+  LONG bottom; // r9d
+  LONG top; // r10d
   int v28; // r8d
   int v29; // ecx
   int v30; // r8d
   int v31; // ecx
   __int64 result; // rax
-  __int128 v33; // [rsp+30h] [rbp-28h] BYREF
+  tagRECT v33; // [rsp+30h] [rbp-28h] BYREF
 
   v33 = 0LL;
   v3 = *(_QWORD *)(a1 + 24);
@@ -53,7 +53,7 @@ __int64 __fastcall SetTiledRect(__int64 a1, _DWORD *a2, __int64 a3)
       v6 = *(const struct tagWND **)(v7 + 24);
     }
   }
-  InternalGetRealClientRect(v6, (__int64)&v33, 2, a3, 0);
+  InternalGetRealClientRect(v6, &v33, 2, a3, 0);
   ++*(_WORD *)(a3 + 74);
   DpiForSystem = GetDpiForSystem();
   DpiCacheSlot = GetDpiCacheSlot(DpiForSystem);
@@ -124,23 +124,23 @@ __int64 __fastcall SetTiledRect(__int64 a1, _DWORD *a2, __int64 a3)
       v24 = 0;
     }
   }
-  v25 = DWORD2(v33) - v33;
-  v26 = HIDWORD(v33);
-  v27 = DWORD1(v33);
+  v25 = v33.right - v33.left;
+  bottom = v33.bottom;
+  top = v33.top;
   v28 = v16 * *(__int16 *)(a3 + 74);
   v29 = (v24 + v20) * *(__int16 *)(a3 + 74);
-  if ( v28 > (DWORD2(v33) - (int)v33) / 4 || v29 > (HIDWORD(v33) - DWORD1(v33)) / 4 )
+  if ( v28 > (v33.right - v33.left) / 4 || v29 > (v33.bottom - v33.top) / 4 )
   {
     *(_WORD *)(a3 + 74) = 0;
     v28 = v16;
     v29 = v24 + v20;
   }
-  v30 = v33 + v28;
+  v30 = v33.left + v28;
   *a2 = v30;
   a2[2] = v30 + (v25 + 2 * (v25 + 1)) / 4;
-  v31 = v27 + v29;
+  v31 = top + v29;
   a2[1] = v31;
-  result = (unsigned int)(v31 + (v26 - v27 + 2 * (v26 - v27 + 1)) / 4);
+  result = (unsigned int)(v31 + (bottom - top + 2 * (bottom - top + 1)) / 4);
   a2[3] = result;
   return result;
 }

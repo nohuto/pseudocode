@@ -10,7 +10,7 @@
 // Hidden C++ exception states: #wind=4
 int SystemSettings::DataModel::_dynamic_initializer_for__c_userVerbosityItems__()
 {
-  std::wstring::wstring((__int64)&unk_1803A4820, (__int64)L"SystemSettings_Accessibility_Narrator_UserVerbosityAmount1");
+  std::wstring::wstring((__int64)byte_1803A4820, (__int64)L"SystemSettings_Accessibility_Narrator_UserVerbosityAmount1");
   dword_1803A4840 = 1;
   byte_1803A4844 = 0;
   std::wstring::wstring((__int64)&unk_1803A4848, (__int64)L"SystemSettings_Accessibility_Narrator_UserVerbosityAmount2");
@@ -25,5 +25,5 @@ int SystemSettings::DataModel::_dynamic_initializer_for__c_userVerbosityItems__(
   std::wstring::wstring((__int64)&unk_1803A48C0, (__int64)L"SystemSettings_Accessibility_Narrator_UserVerbosityAmount5");
   dword_1803A48E0 = 5;
   byte_1803A48E4 = 0;
-  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_userVerbosityItems__);
+  return atexit(SystemSettings::DataModel::_dynamic_atexit_destructor_for__c_userVerbosityItems__);
 }

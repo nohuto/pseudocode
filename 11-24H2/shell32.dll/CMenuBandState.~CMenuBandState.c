@@ -18,7 +18,7 @@ void __fastcall CMenuBandState::~CMenuBandState(CMenuBandState *this)
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 3);
+  SafeRelease<IViewSettings>((IUnknown *)this + 3);
   if ( IsWindow(*((HWND *)this + 5)) )
   {
     DestroyWindow(*((HWND *)this + 5));

@@ -16,9 +16,14 @@
  *     memset_0
  */
 
-__int64 __fastcall SepCreateAccessStateFromSubjectContext(_OWORD *a1, _QWORD *a2, _QWORD *a3, int a4, _DWORD *a5)
+__int64 __fastcall SepCreateAccessStateFromSubjectContext(
+        _OWORD *a1,
+        _QWORD *a2,
+        _QWORD *a3,
+        int a4,
+        _GENERIC_MAPPING *a5)
 {
-  int v5; // edi
+  ACCESS_MASK v5; // edi
   __int64 v9; // rcx
   __int64 v10; // r8
   __int64 v11; // rax
@@ -29,19 +34,19 @@ __int64 __fastcall SepCreateAccessStateFromSubjectContext(_OWORD *a1, _QWORD *a2
   {
     if ( a4 < 0 )
     {
-      v5 = *a5 | a4;
+      v5 = a5->GenericRead | a4;
     }
     if ( (v5 & 0x40000000) != 0 )
     {
-      v5 |= a5[1];
+      v5 |= a5->GenericWrite;
     }
     if ( (v5 & 0x20000000) != 0 )
     {
-      v5 |= a5[2];
+      v5 |= a5->GenericExecute;
     }
     if ( (v5 & 0x10000000) != 0 )
     {
-      v5 |= a5[3];
+      v5 |= a5->GenericAll;
     }
     v5 &= 0xFFFFFFFu;
   }
@@ -77,7 +82,7 @@ __int64 __fastcall SepCreateAccessStateFromSubjectContext(_OWORD *a1, _QWORD *a2
   result = 0LL;
   if ( a5 )
   {
-    *(_OWORD *)(a3 + 1) = *(_OWORD *)a5;
+    *(_GENERIC_MAPPING *)(a3 + 1) = *a5;
   }
   return result;
 }

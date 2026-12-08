@@ -12,13 +12,13 @@
 
 __int64 __fastcall HvlpRequestProxyInterruptDoorbellGhcbEx(__int64 a1)
 {
-  __int64 v1; // r11
+  struct _KAFFINITY_EX *v1; // r11
   unsigned __int8 CurrentIrql; // si
   _DWORD *Ghcb; // rbp
   __int64 v4; // rdi
   __int64 v5; // rbx
 
-  v1 = a1;
+  v1 = (struct _KAFFINITY_EX *)a1;
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 15 )
   {

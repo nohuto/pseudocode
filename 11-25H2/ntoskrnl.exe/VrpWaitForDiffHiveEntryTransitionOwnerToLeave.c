@@ -17,7 +17,7 @@ char *__fastcall VrpWaitForDiffHiveEntryTransitionOwnerToLeave(__int64 a1)
 {
   __int64 *v2; // rax
   __int64 v3; // rdx
-  ULONG_PTR v4; // rbx
+  _KLOCK_ENTRY *v4; // rbx
   _KEVENT v6[2]; // [rsp+30h] [rbp-48h] BYREF
   __int64 v7; // [rsp+60h] [rbp-18h]
 
@@ -29,7 +29,7 @@ char *__fastcall VrpWaitForDiffHiveEntryTransitionOwnerToLeave(__int64 a1)
   RtlInsertHeadCircularList((__int64 *)(a1 + 48), v6);
   VrpUnlockDiffHiveEntry(a1);
   v2 = KeAbPreAcquire(a1 + 40, 0LL);
-  v4 = (ULONG_PTR)v2;
+  v4 = (_KLOCK_ENTRY *)v2;
   if ( v2 )
   {
     KeAbPreWait((char *)v2, v3);
@@ -38,7 +38,7 @@ char *__fastcall VrpWaitForDiffHiveEntryTransitionOwnerToLeave(__int64 a1)
   if ( v4 )
   {
     KeAbPreAcquire(a1 + 40, v4);
-    KeAbPostReleaseEx(a1 + 40, v4);
+    KeAbPostReleaseEx(a1 + 40, (ULONG_PTR)v4);
   }
   return VrpLockDiffHiveEntry(a1);
 }

@@ -85,7 +85,7 @@ __int64 __fastcall DxgkCreateSwapChain(__int64 a1, __int64 a2, __int64 a3)
   PVOID Object; // [rsp+E0h] [rbp-178h] BYREF
   void *v55; // [rsp+E8h] [rbp-170h]
   struct DXGDEVICE *v56; // [rsp+F0h] [rbp-168h] BYREF
-  ULONG64 v57; // [rsp+F8h] [rbp-160h]
+  __int64 v57; // [rsp+F8h] [rbp-160h]
   _BYTE v58[160]; // [rsp+100h] [rbp-158h] BYREF
   _BYTE v59[128]; // [rsp+1A0h] [rbp-B8h] BYREF
 

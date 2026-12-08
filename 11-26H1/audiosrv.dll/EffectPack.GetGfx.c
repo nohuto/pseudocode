@@ -44,7 +44,7 @@ __int64 __fastcall EffectPack::GetGfx(
     v8 = GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf;
   }
   v11 = v8;
-  v9 = gsl::span<SystemEffectDescriptor,-1>::operator[]((unsigned __int64 *)this + 182, v4);
+  v9 = gsl::span<SystemEffectDescriptor,-1>::operator[]((_RTL_CRITICAL_SECTION *)((char *)this + 1456), v4);
   return EffectPack::GetInitializedSystemEffectInterface(
            (__int64)this,
            v9,

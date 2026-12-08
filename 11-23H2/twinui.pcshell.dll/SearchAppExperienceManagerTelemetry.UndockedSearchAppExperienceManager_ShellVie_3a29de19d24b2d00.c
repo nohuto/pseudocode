@@ -8,7 +8,7 @@
  */
 
 int __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_ShellViewButtonBoundsChanged_ProcessPositionSearchAppWindow<long &,long &,long &,long &>(
-        _DWORD *a1,
+        RECT *a1,
         int *a2,
         int *a3,
         int *a4)
@@ -30,7 +30,7 @@ int __fastcall SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceM
     v12 = *a4;
     v13 = *a3;
     v14 = *a2;
-    v15[0] = *a1;
+    v15[0] = a1->left;
     LODWORD(v8) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
                     (__int64)v10,
                     byte_1808524F0,

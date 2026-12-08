@@ -97,7 +97,7 @@ NTSTATUS __stdcall NtQueryQuotaInformationFile(
   PVOID P; // [rsp+50h] [rbp-78h]
   PSID Sid; // [rsp+58h] [rbp-70h]
   unsigned int *v61; // [rsp+60h] [rbp-68h]
-  void *v62; // [rsp+68h] [rbp-60h]
+  struct _MDL *v62; // [rsp+68h] [rbp-60h]
   __int128 v63; // [rsp+70h] [rbp-58h] BYREF
   char *v64; // [rsp+80h] [rbp-48h]
   PSID v65; // [rsp+88h] [rbp-40h]
@@ -113,7 +113,7 @@ NTSTATUS __stdcall NtQueryQuotaInformationFile(
   v61 = 0LL;
   v63 = 0LL;
   CurrentThread = KeGetCurrentThread();
-  v62 = CurrentThread;
+  v62 = (struct _MDL *)CurrentThread;
   v57[1] = CurrentThread->PreviousMode;
   if ( v57[1] )
   {
@@ -329,7 +329,7 @@ LABEL_69:
     v41 = 0;
   }
   v57[0] = v41;
-  IopResetEvent((__int64)v33);
+  IopResetEvent(v33);
   SiloContext = IoGetRelatedDeviceObject(v33);
   v43 = IopAllocateIrpExReturn((__int64)SiloContext, *((_BYTE *)SiloContext + 76), 0);
   Irp = (IRP *)v43;
@@ -438,7 +438,7 @@ LABEL_101:
       if ( (MmTrackLockedPages & 1) != 0 )
       {
         MmUpdateMdlTracker(
-          (unsigned __int64)v62,
+          v62,
           *(struct _LIST_ENTRY **)(*((_QWORD *)SiloContext + 1) + 8LL * (unsigned __int8)v57[2] + 112),
           (struct _LIST_ENTRY *)SiloContext);
       }

@@ -16,7 +16,7 @@ void __fastcall IoUnregisterIoTracking(_QWORD *P)
 {
   struct _KTHREAD *CurrentThread; // rax
   _QWORD *v3; // rdx
-  PVOID *v4; // rax
+  _QWORD **v4; // rax
   struct _KTHREAD *v5; // rax
   bool v6; // zf
 
@@ -26,7 +26,7 @@ void __fastcall IoUnregisterIoTracking(_QWORD *P)
   --CurrentThread->SpecialApcDisable;
   ExAcquirePushLockExclusiveEx(&IopPerfIoTrackingLock, 0);
   v3 = (_QWORD *)*P;
-  if ( *(_QWORD **)(*P + 8LL) != P || (v4 = (PVOID *)P[1], *v4 != P) )
+  if ( *(_QWORD **)(*P + 8LL) != P || (v4 = (_QWORD **)P[1], *v4 != P) )
   {
     __fastfail(3u);
   }
@@ -34,7 +34,7 @@ void __fastcall IoUnregisterIoTracking(_QWORD *P)
   v3[1] = v4;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&IopPerfIoTrackingLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)&IopPerfIoTrackingLock);
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)&IopPerfIoTrackingLock);
   }
   KeAbPostRelease((ULONG_PTR)&IopPerfIoTrackingLock);
   v5 = KeGetCurrentThread();

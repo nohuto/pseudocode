@@ -55,8 +55,8 @@ void __fastcall FlpSendPacketsHelper(__int64 a1, unsigned __int8 a2, __int64 a3,
   int v41; // eax
   int v42; // ecx
   unsigned int v43; // eax
-  _QWORD *i; // rbx
-  _QWORD *v45; // [rsp+50h] [rbp-68h] BYREF
+  _NET_BUFFER_LIST *i; // rbx
+  _NET_BUFFER_LIST *v45; // [rsp+50h] [rbp-68h] BYREF
   void *Src; // [rsp+58h] [rbp-60h]
   __int64 *v47; // [rsp+60h] [rbp-58h]
   bool v48; // [rsp+C0h] [rbp+8h]
@@ -335,7 +335,7 @@ LABEL_55:
   }
   if ( (unk_140236829 & 0x20) != 0 )
   {
-    for ( i = v45; i; i = (_QWORD *)*i )
+    for ( i = v45; i; i = (_NET_BUFFER_LIST *)i->Link.Alignment )
     {
       NetioEtwTraceNblOobInfo(i, 0LL, a3);
     }

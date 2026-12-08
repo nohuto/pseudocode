@@ -14,7 +14,7 @@
 
 __int64 __fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListener::QueryInterface(
         Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListener *this,
-        struct _GUID *a2,
+        const struct _GUID *a2,
         void **a3)
 {
   _DWORD *v3; // rcx

@@ -201,13 +201,13 @@ void PopBatteryWorker()
   __int64 v159; // [rsp+200h] [rbp+F8h]
   int *v160; // [rsp+208h] [rbp+100h]
   __int64 v161; // [rsp+210h] [rbp+108h]
-  int *v162; // [rsp+218h] [rbp+110h]
+  unsigned int *v162; // [rsp+218h] [rbp+110h]
   __int64 v163; // [rsp+220h] [rbp+118h]
   int *v164; // [rsp+228h] [rbp+120h]
   __int64 v165; // [rsp+230h] [rbp+128h]
   int *v166; // [rsp+238h] [rbp+130h]
   __int64 v167; // [rsp+240h] [rbp+138h]
-  int *v168; // [rsp+248h] [rbp+140h]
+  unsigned int *v168; // [rsp+248h] [rbp+140h]
   __int64 v169; // [rsp+250h] [rbp+148h]
   int *v170; // [rsp+258h] [rbp+150h]
   __int64 v171; // [rsp+260h] [rbp+158h]
@@ -234,13 +234,13 @@ void PopBatteryWorker()
   __int64 v192; // [rsp+360h] [rbp+258h]
   int *v193; // [rsp+368h] [rbp+260h]
   __int64 v194; // [rsp+370h] [rbp+268h]
-  int *v195; // [rsp+378h] [rbp+270h]
+  unsigned int *v195; // [rsp+378h] [rbp+270h]
   __int64 v196; // [rsp+380h] [rbp+278h]
   int *v197; // [rsp+388h] [rbp+280h]
   __int64 v198; // [rsp+390h] [rbp+288h]
   int *v199; // [rsp+398h] [rbp+290h]
   __int64 v200; // [rsp+3A0h] [rbp+298h]
-  int *v201; // [rsp+3A8h] [rbp+2A0h]
+  unsigned int *v201; // [rsp+3A8h] [rbp+2A0h]
   __int64 v202; // [rsp+3B0h] [rbp+2A8h]
   int *v203; // [rsp+3B8h] [rbp+2B0h]
   __int64 v204; // [rsp+3C0h] [rbp+2B8h]
@@ -804,12 +804,12 @@ void PopBatteryWorker()
     v115 = HIDWORD(qword_140C3CF40);
     v160 = &v123;
     v124 = dword_140C3CF24;
-    v162 = (int *)&v124;
+    v162 = &v124;
     v164 = &v115;
     v116 = unk_140C3CF28;
     v166 = &v116;
     v117 = qword_140C3CF2C;
-    v168 = (int *)&v117;
+    v168 = &v117;
     v118 = PopDisableBatteryDischargeEstimator;
     v170 = &v118;
     v130 = v19;
@@ -923,12 +923,12 @@ void PopBatteryWorker()
       v194 = v97;
       v193 = &v118;
       v117 = dword_140C3CF24;
-      v195 = (int *)&v117;
+      v195 = &v117;
       v197 = &v116;
       v115 = unk_140C3CF28;
       v199 = &v115;
       v124 = qword_140C3CF2C;
-      v201 = (int *)&v124;
+      v201 = &v124;
       v123 = dword_140C3CEF0;
       v203 = &v123;
       v205 = &v122;

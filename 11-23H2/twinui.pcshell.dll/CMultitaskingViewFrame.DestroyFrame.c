@@ -25,13 +25,13 @@ void __fastcall CMultitaskingViewFrame::DestroyFrame(CMultitaskingViewFrame *thi
   _DWORD *v5; // rcx
   __int64 v6; // rcx
   __int64 v7; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v8[2]; // [rsp+38h] [rbp-40h] BYREF
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+38h] [rbp-40h] BYREF
   _EVENT_DATA_DESCRIPTOR v9; // [rsp+48h] [rbp-30h] BYREF
 
   v2 = (__int64 *)((char *)this + 2480);
   v7 = *((_QWORD *)this + 310);
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v7);
-  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(v8, &v7, (__int64)&GUID_NULL, 0LL);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::CDCompFactoryBatcher(&v8, &v7, (__int64)&GUID_NULL, 0LL);
   Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v7);
   v3 = *((_QWORD *)this + 315);
   if ( v3 )
@@ -63,5 +63,5 @@ void __fastcall CMultitaskingViewFrame::DestroyFrame(CMultitaskingViewFrame *thi
   {
     tlgWriteTransfer_EventWriteTransfer(v6, (unsigned __int8 *)dword_1808668D5, 0LL, 0LL, 2u, &v9);
   }
-  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)v8);
+  DCompThumbnailHelpers::CDCompFactoryBatcher::~CDCompFactoryBatcher((DCompThumbnailHelpers::CDCompFactoryBatcher *)&v8);
 }

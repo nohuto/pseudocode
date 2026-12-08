@@ -31,9 +31,9 @@ bool __fastcall bClipSrcDstRects(
   v11.y = v9;
   v12.right = a3->right;
   v12.bottom = a3->bottom;
-  ERECTL::operator*=(&v12.left, &a1->left);
+  ERECTL::operator*=(&v12.left, (XLATEOBJ *)a1);
   ERECTL::bOffsetAdd((ERECTL *)&v12, &v11, 0);
-  ERECTL::operator*=(&v12.left, &a2->left);
+  ERECTL::operator*=(&v12.left, (XLATEOBJ *)a2);
   *a4 = v12;
   ERECTL::bOffsetSubtract((ERECTL *)&v12, &v11, 0);
   *a3 = v12;

@@ -56,7 +56,7 @@ __int64 __fastcall PostInputMessage(
   const struct tagQMSG *CoalesceableMouseMessage; // rax
   _DWORD *v24; // rsi
   char v25; // r13
-  __int64 v26; // rdx
+  unsigned __int64 v26; // rdx
   int v27; // ecx
   int v28; // eax
   __int64 UserSessionState; // rax

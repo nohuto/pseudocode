@@ -61,10 +61,10 @@ void __fastcall TouchGestureProcessor::~TouchGestureProcessor(TouchGestureProces
   }
   if ( *((_QWORD *)this + 1) )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 1);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this + 1);
   }
   if ( *(_QWORD *)this )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)this);
   }
 }

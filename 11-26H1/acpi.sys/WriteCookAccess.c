@@ -84,7 +84,7 @@ __int64 __fastcall WriteCookAccess(__int64 a1, __int64 a2, int a3)
     v24 = *(_QWORD *)(a2 + 32);
     v25 = (_DWORD *)(a2 + 16);
     ++*(_DWORD *)(a2 + 16);
-    v26 = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, _QWORD, __int64, _QWORD, __int64 (__fastcall *)(), __int64))(v23 + 16))(
+    v26 = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, _QWORD, __int64, _QWORD, __int64 (__fastcall *)(__int64), __int64))(v23 + 16))(
             0LL,
             v24 + 120,
             *(_QWORD *)(a2 + 48),
@@ -145,7 +145,7 @@ LABEL_6:
   }
   v10 = *(_QWORD *)(a2 + 40);
   ++*v7;
-  v11 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _QWORD, __int64, _QWORD, __int64 (__fastcall *)(), __int64))(v10 + 16))(
+  v11 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _QWORD, __int64, _QWORD, __int64 (__fastcall *)(__int64), __int64))(v10 + 16))(
           1LL,
           *(_QWORD *)(a2 + 32) + 120LL,
           *(_QWORD *)(a2 + 48),

@@ -29,7 +29,7 @@ __int64 __fastcall ndisSwitchMiniportReceiveFunction(int a1)
         i->PeriodicReceiveQueue.LockThread = KeGetCurrentThread();
         if ( v4 && i->PeriodicReceiveQueue.BoundToIP && i->PeriodicReceiveQueue.State == PeriodicReceivesOff )
         {
-          ndisReceiveQueueingOn((__int64)i);
+          ndisReceiveQueueingOn(i);
         }
         i->PeriodicReceiveQueue.LockThread = 0LL;
         KeReleaseSpinLockFromDpcLevel(&i->PeriodicReceiveQueue.SpinLock);
@@ -48,7 +48,7 @@ __int64 __fastcall ndisSwitchMiniportReceiveFunction(int a1)
         NextMiniportBlock = v1->PeriodicReceiveQueue.NextMiniportBlock;
         KeAcquireSpinLockAtDpcLevel(&v1->PeriodicReceiveQueue.SpinLock);
         v1->PeriodicReceiveQueue.LockThread = KeGetCurrentThread();
-        ndisReceiveQueueingOff((__int64)v1);
+        ndisReceiveQueueingOff(v1);
         ndisEmptyPeriodicReceivesQueue(v1, 0);
         v1->PeriodicReceiveQueue.NextMiniportBlock = 0LL;
         v1->PeriodicReceiveQueue.LockThread = 0LL;

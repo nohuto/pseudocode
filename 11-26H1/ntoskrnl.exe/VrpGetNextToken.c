@@ -7,7 +7,7 @@
  *     <none>
  */
 
-__int64 __fastcall VrpGetNextToken(unsigned __int16 *a1, __int64 *a2, __int64 a3)
+__int64 __fastcall VrpGetNextToken(unsigned __int16 *a1, __int64 *a2, UNICODE_STRING *a3)
 {
   __int64 result; // rax
   unsigned __int64 v7; // rbx
@@ -18,7 +18,7 @@ __int64 __fastcall VrpGetNextToken(unsigned __int16 *a1, __int64 *a2, __int64 a3
   unsigned __int64 v12; // rdx
   __int64 v13; // rcx
 
-  *(_WORD *)a3 = 0;
+  a3->Length = 0;
   result = *a2;
   v7 = *a1;
   if ( 2 * *a2 < v7 )
@@ -35,7 +35,7 @@ __int64 __fastcall VrpGetNextToken(unsigned __int16 *a1, __int64 *a2, __int64 a3
     }
     while ( v9 + 2 < v7 );
   }
-  *(_QWORD *)(a3 + 8) = 2 * result + *((_QWORD *)a1 + 1);
+  a3->Buffer = (wchar_t *)(2 * result + *((_QWORD *)a1 + 1));
   v10 = *a1;
   if ( 2 * result >= v10 )
   {
@@ -51,7 +51,7 @@ __int64 __fastcall VrpGetNextToken(unsigned __int16 *a1, __int64 *a2, __int64 a3
       {
         break;
       }
-      *(_WORD *)a3 += 2;
+      a3->Length += 2;
       v12 = *a1;
       ++result;
       LOWORD(v10) = *a1;

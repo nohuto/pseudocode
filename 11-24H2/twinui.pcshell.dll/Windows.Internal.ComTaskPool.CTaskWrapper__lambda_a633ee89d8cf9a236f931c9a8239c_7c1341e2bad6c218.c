@@ -19,8 +19,8 @@ _QWORD *__fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_a633ee89
     *a2 = 0LL;
   }
   a1[3] = a2[1];
-  std::wstring::wstring((__int64)(a1 + 4), (__int64)(a2 + 2));
-  std::wstring::wstring((__int64)(a1 + 8), (__int64)(a2 + 6));
+  std::wstring::wstring((__int64)(a1 + 4), (_RTL_CRITICAL_SECTION *)(a2 + 2));
+  std::wstring::wstring((__int64)(a1 + 8), (_RTL_CRITICAL_SECTION *)(a2 + 6));
   *a1 = &off_1807AAA88;
   return a1;
 }

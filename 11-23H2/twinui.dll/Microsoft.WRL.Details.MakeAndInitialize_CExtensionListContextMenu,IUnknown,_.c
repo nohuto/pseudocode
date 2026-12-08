@@ -17,7 +17,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CExtensionListCont
 {
   CExtensionListContextMenu *v2; // rax
   volatile int *v4; // rax
-  _DWORD *v5; // rcx
+  GUID *v5; // rcx
   BOOL IsEqualGUID; // eax
   volatile int *v7; // rdx
   __int64 v8; // rbx

@@ -25,7 +25,7 @@ void __fastcall TxfSynchronize(__int64 a1, char a2)
   _ERESOURCE *v14; // rcx
   __int64 v15; // rcx
   char v16; // [rsp+70h] [rbp+8h]
-  __int64 v18; // [rsp+80h] [rbp+18h] BYREF
+  CLFS_WRITE_ENTRY v18; // [rsp+80h] [rbp+18h] BYREF
 
   v2 = a2;
   v4 = 0;
@@ -35,7 +35,7 @@ void __fastcall TxfSynchronize(__int64 a1, char a2)
     v6 = 0LL;
     v7 = 0;
     v16 = 0;
-    v18 = 0LL;
+    v18.Buffer = 0LL;
     if ( !v2 )
     {
       NtfsAcquirePagingResourceExclusive(0LL, a1, 1u);
@@ -55,7 +55,7 @@ void __fastcall TxfSynchronize(__int64 a1, char a2)
           v7 = 1;
 LABEL_16:
           v14 = (_ERESOURCE *)(*(_QWORD *)(v8 + 24) + 80LL);
-          v18 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 512) + 64LL) + 24LL);
+          v18.Buffer = *(PVOID *)(*(_QWORD *)(*(_QWORD *)(a1 + 512) + 64LL) + 24LL);
           v6 = v8;
           ExAcquireResourceExclusiveLite(v14, 1u);
           ++*(_DWORD *)(v8 + 4);

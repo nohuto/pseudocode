@@ -63,6 +63,7 @@ __int64 __fastcall KeAbPostReleaseEx(ULONG_PTR BugCheckParameter2, ULONG_PTR a2)
 {
   ULONG_PTR v2; // rax
   struct _KTHREAD *CurrentThread; // rcx
+  __int64 result; // rax
 
   v2 = a2;
   if ( (a2 & 1) != 0 )
@@ -76,9 +77,10 @@ __int64 __fastcall KeAbPostReleaseEx(ULONG_PTR BugCheckParameter2, ULONG_PTR a2)
   }
   else
   {
-    LODWORD(CurrentThread) = a2 - 96 * *(unsigned __int8 *)(a2 + 16) - 1696;
+    CurrentThread = (struct _KTHREAD *)(a2 - 96LL * *(unsigned __int8 *)(a2 + 16) - 1696);
   }
   _disable();
   *(_BYTE *)(v2 + 18) = 0;
-  return KiAbEntryFreeAndEnableInterrupts(v2, (_DWORD)CurrentThread, BugCheckParameter2, 1, 0LL);
+  KiAbEntryFreeAndEnableInterrupts(v2, CurrentThread, BugCheckParameter2, 1, 0LL);
+  return result;
 }

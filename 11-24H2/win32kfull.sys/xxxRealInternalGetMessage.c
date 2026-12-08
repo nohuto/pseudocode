@@ -93,7 +93,7 @@ __int64 __fastcall xxxRealInternalGetMessage(
   struct tagTHREADINFO *v12; // rsi
   unsigned int v13; // r12d
   struct tagWND *v14; // rax
-  struct tagTHREADINFO **v15; // r15
+  unsigned __int64 v15; // r15
   unsigned int v16; // ebx
   __int64 v17; // rdx
   unsigned int v19; // edx
@@ -272,14 +272,14 @@ __int64 __fastcall xxxRealInternalGetMessage(
   }
   if ( a2 < 2 )
   {
-    v15 = (struct tagTHREADINFO **)a2;
+    v15 = a2;
     v150 = (struct tagWND *)a2;
     v147 = 0;
   }
   else
   {
     v14 = (struct tagWND *)ValidateHwnd(a2);
-    v15 = (struct tagTHREADINFO **)v14;
+    v15 = (unsigned __int64)v14;
     v150 = v14;
     if ( !v14 )
     {
@@ -318,7 +318,7 @@ __int64 __fastcall xxxRealInternalGetMessage(
   {
     if ( v147 )
     {
-      if ( v15[2] != v12 )
+      if ( *(struct tagTHREADINFO **)(v15 + 16) != v12 )
       {
         goto LABEL_21;
       }
@@ -642,7 +642,7 @@ LABEL_105:
           v40 = (unsigned int)((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24) - v61;
           if ( (unsigned int)v40 < 0xFA )
           {
-            xxxSleepThread2(v23, 0xAu, 1, 0, (enum SLEEP_STATUS *)&v143);
+            xxxSleepThread2(v23, 10LL, 1, 0, (enum SLEEP_STATUS *)&v143);
             v142 = v63 + 1;
             goto LABEL_261;
           }
@@ -687,7 +687,7 @@ LABEL_132:
       goto LABEL_77;
     }
     v64 = *(_DWORD *)(*((_QWORD *)v12 + 61) + 8LL);
-    if ( ((unsigned __int8)v64 & (unsigned __int8)v23 & 0x20) != 0 && (unsigned int)xxxDoPaint(v56, (__int64)a1) )
+    if ( ((unsigned __int8)v64 & (unsigned __int8)v23 & 0x20) != 0 && (unsigned int)xxxDoPaint(v56, a1) )
     {
       v9 |= 4u;
       goto LABEL_132;
@@ -970,7 +970,7 @@ LABEL_315:
             }
           }
         }
-        xxxCallHook(0, (unsigned int)a5, (__int64)a1, 3);
+        xxxCallHook(0LL, (unsigned int)a5, (__int64)a1, 3);
         if ( v94 )
         {
           if ( (unsigned int)Feature_2951380280__private_IsEnabledDeviceUsageNoInline() )
@@ -1069,7 +1069,7 @@ LABEL_235:
             v166,
             (const size_t *)"ShellHandwriting DelegationCallout",
             (const struct InputTraceLogging::ThreadLockedPerfRegion *)v158);
-          v106 = xxxClientCallDelegateThread(*((_QWORD *)v12 + 190), (__int64)a1, *((_QWORD *)v12 + 189));
+          v106 = xxxClientCallDelegateThread(*((_QWORD *)v12 + 190), a1, *((_QWORD *)v12 + 189));
           InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(v166, v107);
           v108 = *((unsigned int *)v140 + 25);
           if ( (v108 & 0x20) != 0 )
@@ -1096,7 +1096,7 @@ LABEL_260:
             &v164,
             (const size_t *)"DelegationCallout",
             (const struct InputTraceLogging::ThreadLockedPerfRegion *)&v157);
-          v113 = xxxClientCallDelegateThread(*((_QWORD *)v12 + 188), (__int64)a1, *((_QWORD *)v12 + 189));
+          v113 = xxxClientCallDelegateThread(*((_QWORD *)v12 + 188), a1, *((_QWORD *)v12 + 189));
           InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v164, v114);
           EtwTraceEndDelegateInputCallback((__int64)v140, (__int64)a1);
           v108 = *((unsigned int *)v140 + 25);
@@ -1146,7 +1146,7 @@ LABEL_260:
         v132,
         v133);
     }
-    xxxClientCallDefaultInputHandler((__int64 *)a1);
+    xxxClientCallDefaultInputHandler(a1);
     v168 = 0LL;
     v169 = 0LL;
     v170 = 0LL;
@@ -1167,7 +1167,7 @@ LABEL_260:
         TraceLoggingMiPSuppressedForWindow((const struct tagWND *)v34, a1->message, v87, v124);
         if ( v87 )
         {
-          xxxClientCallDefWindowProc((__int64 *)a1, v125);
+          xxxClientCallDefWindowProc(a1, v125);
         }
         v171 = 0LL;
         v172 = 0LL;

@@ -13,7 +13,7 @@ void __fastcall ndisVBusDetachComplete(void *a1)
     (void (__fastcall *)(__int64, __int64 *))lambda_9290c0fce5c4450c26ce3c7312f90185_::_lambda_invoker_cdecl_,
     0LL);
   ExWaitForRundownProtectionRelease(&unk_1401246A0);
-  NmrClientDetachProviderComplete(qword_140124680);
-  unk_140124690 = 0LL;
-  *(_OWORD *)&qword_140124680 = 0LL;
+  NmrClientDetachProviderComplete((HANDLE)xmmword_140124680);
+  qword_140124690 = 0LL;
+  xmmword_140124680 = 0LL;
 }

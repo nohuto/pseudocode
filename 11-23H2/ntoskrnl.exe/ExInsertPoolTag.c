@@ -22,7 +22,7 @@ __int64 __fastcall ExInsertPoolTag(unsigned int a1, unsigned __int64 a2, unsigne
   unsigned int v5; // edi
   __int64 v6; // rsi
   char v9; // bl
-  unsigned __int16 v10; // r14
+  __int64 v10; // r14
   unsigned __int64 v11; // rbp
   int v12; // r8d
   __int64 v13; // r10
@@ -33,7 +33,7 @@ __int64 __fastcall ExInsertPoolTag(unsigned int a1, unsigned __int64 a2, unsigne
   int v19; // edx
   __int64 v20; // rcx
   _QWORD *LimitEntry; // rax
-  void *v22; // rcx
+  unsigned __int64 v22; // rcx
   unsigned __int64 OldIrql; // r14
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -59,15 +59,15 @@ __int64 __fastcall ExInsertPoolTag(unsigned int a1, unsigned __int64 a2, unsigne
   v5 = 0;
   v6 = a1;
   v9 = 0;
-  v10 = 0;
+  LOWORD(v10) = 0;
   if ( (a5 & 1) != 0 )
   {
-    v22 = (void *)(a3 + a2);
+    v22 = a3 + a2;
     if ( (((_DWORD)a3 + (_DWORD)a2) & 0xFFF) != 0 )
     {
-      v10 = 4096 - ((unsigned __int16)v22 & 0xFFF);
+      v10 = (unsigned __int16)(4096 - (v22 & 0xFFF));
       v9 = LOBYTE(SharedUserData.TickCount.LowPart) | 1;
-      memset(v22, LOBYTE(SharedUserData.TickCount.LowPart) | 1, v10);
+      memset((void *)v22, LOBYTE(SharedUserData.TickCount.LowPart) | 1, (unsigned __int16)v10);
     }
   }
   if ( a3 >= a3 + 4095 )
@@ -143,7 +143,7 @@ LABEL_14:
           *(_DWORD *)(PoolTrackTable + 80 * v15) = v6;
           *(_DWORD *)v17 = v6;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        KxReleaseQueuedSpinLock(&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {

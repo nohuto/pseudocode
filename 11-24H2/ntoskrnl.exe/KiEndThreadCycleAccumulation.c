@@ -657,7 +657,7 @@ LABEL_17:
     }
     if ( KiHgsPlusEnabled )
     {
-      KiUpdateThreadHgsFeedback(a1, a2, v9, a4);
+      KiUpdateThreadHgsFeedback(a1, (PKTHREAD)a2, v9, a4);
     }
     if ( a1->CyclesByThreadType && *(_UNKNOWN **)(a2 + 544) != &KiInitialProcess && *(unsigned __int8 *)(a2 + 516) < 7u )
     {
@@ -692,7 +692,7 @@ LABEL_17:
       }
       if ( *(_QWORD *)(a2 + 360) )
       {
-        KiEndCounterAccumulation(a2);
+        KiEndCounterAccumulation((PKTHREAD)a2);
       }
     }
   }

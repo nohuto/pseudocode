@@ -37,10 +37,10 @@ void __fastcall CcUpdateTimeOnLogHandles(__int64 a1)
         *(_QWORD *)(i + 160) = SharedUserData.TickCountQuad;
         *(_DWORD *)(i + 168) = v3 & 0xFFFFFFFE;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      KxReleaseQueuedSpinLock(&LockHandle);
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v10);
+  KxReleaseQueuedSpinLock(&v10);
   OldIrql = v10.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

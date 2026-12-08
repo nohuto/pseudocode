@@ -17,12 +17,12 @@ __int64 __fastcall CCIDGroupControl::SetLabelText(LPVOID *this, WCHAR *a2)
   unsigned __int64 v7; // r9
   LPVOID *v8; // rsi
   int v9; // ebp
-  __int64 v10; // rcx
+  LPVOID v10; // rcx
   unsigned __int16 v11; // ax
   __int64 Descendent; // r14
   __int64 String; // rax
   __int64 v14; // rdi
-  __int64 v15; // rcx
+  LPVOID v15; // rcx
   unsigned __int16 v16; // ax
   __int64 v17; // rax
   int v19; // [rsp+20h] [rbp-258h]
@@ -50,10 +50,10 @@ __int64 __fastcall CCIDGroupControl::SetLabelText(LPVOID *this, WCHAR *a2)
   }
   v9 = StringCchCopyW((char *)pszMenu, 260LL, (char *)a2);
   SHStripMneumonicW(pszMenu);
-  v10 = (__int64)this[2];
+  v10 = this[2];
   if ( v10 )
   {
-    v11 = StrToID(v10);
+    v11 = StrToID((__int64)v10);
     Descendent = DirectUI::Element::FindDescendent((__int64)v8, v11);
     if ( Descendent )
     {
@@ -70,12 +70,12 @@ __int64 __fastcall CCIDGroupControl::SetLabelText(LPVOID *this, WCHAR *a2)
       }
     }
   }
-  v15 = (__int64)this[3];
+  v15 = this[3];
   if ( v15 )
   {
     if ( v9 >= 0 )
     {
-      v16 = StrToID(v15);
+      v16 = StrToID((__int64)v15);
       v17 = DirectUI::Element::FindDescendent((__int64)v8, v16);
       if ( v17 )
       {

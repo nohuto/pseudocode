@@ -33,7 +33,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateExclusiveSaDeviceOnRenderE
   CBtAudioResourceManagerBase *v20; // rcx
   int v21; // eax
   unsigned int v22; // edi
-  struct CEndpointStore *v23; // rdi
+  _RTL_CRITICAL_SECTION *v23; // rdi
   __int64 v24; // rax
   int v25; // eax
   unsigned int v26; // esi
@@ -65,7 +65,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateExclusiveSaDeviceOnRenderE
           (const char *)(unsigned int)EndpointStore);
         if ( v29 )
         {
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v29);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v29);
         }
         return v15;
       }
@@ -88,7 +88,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateExclusiveSaDeviceOnRenderE
         LeaveCriticalSection(lpCriticalSection[0]);
       }
       v11 = CBtAudioResourceManagerBase::DoMicrophoneSaDevicesExist(v20, v18);
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v18);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v18);
     }
     v29 = 0LL;
     v21 = CEndpointStoreCache::GetEndpointStore(this, *((const unsigned __int16 **)this + 6), &v29);
@@ -102,7 +102,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateExclusiveSaDeviceOnRenderE
         (const char *)(unsigned int)v21);
       if ( v29 )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v29);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((LPCRITICAL_SECTION)v29);
       }
       if ( v12 )
       {
@@ -110,7 +110,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateExclusiveSaDeviceOnRenderE
       }
       return v22;
     }
-    v23 = v29;
+    v23 = (_RTL_CRITICAL_SECTION *)v29;
     (*(void (__fastcall **)(_QWORD, LPCRITICAL_SECTION *))(**((_QWORD **)v29 + 13) + 120LL))(
       *((_QWORD *)v29 + 13),
       &v33);
@@ -144,7 +144,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateExclusiveSaDeviceOnRenderE
           {
             LeaveCriticalSection(v33);
           }
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v23);
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v23);
           if ( v12 )
           {
             LeaveCriticalSection(v12);
@@ -162,7 +162,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::CreateExclusiveSaDeviceOnRenderE
       {
         LeaveCriticalSection(v33);
       }
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v23);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v23);
       if ( v12 )
       {
         LeaveCriticalSection(v12);
@@ -189,7 +189,7 @@ LABEL_37:
         {
           LeaveCriticalSection(v33);
         }
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v23);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v23);
         if ( v12 )
         {
           LeaveCriticalSection(v12);
@@ -205,7 +205,7 @@ LABEL_37:
       {
         LeaveCriticalSection(v33);
       }
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v23);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v23);
       if ( v12 )
       {
         LeaveCriticalSection(v12);

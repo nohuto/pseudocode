@@ -53,10 +53,10 @@ __int64 __fastcall AudioServerGetSharedModeEnginePeriod(
   unsigned __int64 v28; // r9
   __int64 v29; // rdx
   int *v30; // r15
-  int *v31; // r12
+  GUID *v31; // r12
   __int64 v32; // rdx
   int SharedModeEnginePeriodicity; // eax
-  int nSamplesPerSec; // r8d
+  DWORD nSamplesPerSec; // r8d
   int v35; // edx
   __int64 v36; // r9
   __int64 v37; // r9
@@ -71,7 +71,7 @@ __int64 __fastcall AudioServerGetSharedModeEnginePeriod(
   struct _GUID v47; // [rsp+D0h] [rbp-30h] BYREF
   struct _GUID v48; // [rsp+E0h] [rbp-20h] BYREF
   void *v49; // [rsp+F0h] [rbp-10h] BYREF
-  int *v50; // [rsp+F8h] [rbp-8h]
+  GUID *v50; // [rsp+F8h] [rbp-8h]
   int *v51; // [rsp+100h] [rbp+0h]
   unsigned __int16 **v52; // [rsp+108h] [rbp+8h] BYREF
   struct tWAVEFORMATEX *v53; // [rsp+110h] [rbp+10h] BYREF
@@ -83,7 +83,7 @@ __int64 __fastcall AudioServerGetSharedModeEnginePeriod(
   v9 = *(GUID *)a3;
   v11 = a7;
   *(_QWORD *)&v48.Data1 = a1;
-  v50 = a9;
+  v50 = (GUID *)a9;
   *(_QWORD *)&v47.Data1 = a7;
   v51 = a8;
   v55 = v9;
@@ -254,7 +254,7 @@ LABEL_17:
     *a6 = TranslateFrameCountBetweenSamplingRates(*a6, v35, nSamplesPerSec);
     *v11 = TranslateFrameCountBetweenSamplingRates(*v11, *(_DWORD *)(v36 + 4), a4->nSamplesPerSec);
     *v30 = TranslateFrameCountBetweenSamplingRates(*v30, *(_DWORD *)(v37 + 4), a4->nSamplesPerSec);
-    *v31 = TranslateFrameCountBetweenSamplingRates(*v31, *(_DWORD *)(v38 + 4), a4->nSamplesPerSec);
+    v31->Data1 = TranslateFrameCountBetweenSamplingRates(v31->Data1, *(_DWORD *)(v38 + 4), a4->nSamplesPerSec);
   }
   wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
     (void **)&v42,

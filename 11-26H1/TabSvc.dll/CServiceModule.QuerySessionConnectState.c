@@ -23,11 +23,12 @@ __int64 __fastcall CServiceModule::QuerySessionConnectState(CServiceModule *this
     v2 = pMemory;
     if ( (_DWORD)v7 != 4 || !pMemory )
     {
-      if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
       {
         LODWORD(v5) = (_DWORD)v7;
         WPP_SF_sd(
-          *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+          WPP_GLOBAL_Control->Logger,
           0x75u,
           (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
           "PENSERVICE_CServiceModule::QuerySessionConnectState",
@@ -48,11 +49,11 @@ __int64 __fastcall CServiceModule::QuerySessionConnectState(CServiceModule *this
   }
   else
   {
-    if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 4) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 4) != 0 )
     {
       LODWORD(v5) = GetLastError();
       WPP_SF_sd(
-        *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+        WPP_GLOBAL_Control->Logger,
         0x76u,
         (__int64)&WPP_6d455191aa383469a7b3007c3919affe_Traceguids,
         "PENSERVICE_CServiceModule::QuerySessionConnectState",

@@ -43,7 +43,7 @@ __int64 __fastcall IoCapturePristineTriageDump(
     }
     v8 = (char *)(v13 - 0x2000);
   }
-  IoFillDumpHeader(v8, 4, a1, a2, (__int64)a3, a4, a5, (__int64)a7);
+  IoFillDumpHeader(v8, 4, a1, a2, (__int64)a3, a4, a5, a7);
   v14 = a6;
   v15 = IopCollectTriageDumpData(a1, a2, a3, a4, a5, a6, a7, a8, v23, (unsigned __int64 *)v8 + 1024);
   if ( v15 >= 0 )

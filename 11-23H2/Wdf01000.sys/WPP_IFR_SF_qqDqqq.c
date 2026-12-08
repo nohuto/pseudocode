@@ -21,10 +21,11 @@ void __fastcall WPP_IFR_SF_qqDqqq(
         const void *level,
         const void *flags)
 {
-  if ( (word_1C009FD34 & 0x2000) != 0 && unk_1C009FD31 >= 5u )
+  if ( (*(_WORD *)&WPP_GLOBAL_WDF_Control[0].ReserveSpace[52] & 0x2000) != 0
+    && WPP_GLOBAL_WDF_Control[0].Control.Level >= 5u )
   {
     FxWmiTraceMessage(
-      unk_1C009FD20,
+      WPP_GLOBAL_WDF_Control[0].Control.Logger,
       43LL,
       WPP_FxIoTargetAPI_cpp_Traceguids,
       _a2,

@@ -35,7 +35,7 @@ bool __fastcall RaIsDeviceDFxPoweredDown(__int64 a1)
   }
   if ( v2 == 1314275652 )
   {
-    v7 = *((_QWORD *)GetNvmeAdapter(a1) + 20);
+    v7 = *((_QWORD *)GetNvmeAdapter((_DEVICE_OBJECT *)a1) + 20);
     if ( !v7 )
     {
       return 0;

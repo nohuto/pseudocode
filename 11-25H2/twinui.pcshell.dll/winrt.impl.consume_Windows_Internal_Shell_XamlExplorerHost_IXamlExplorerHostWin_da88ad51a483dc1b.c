@@ -10,20 +10,21 @@
  */
 
 __int64 __fastcall winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::Window(
-        __int64 *a1)
+        __int64 *a1,
+        __int64 a2)
 {
-  __int64 v1; // rcx
-  signed int v2; // eax
-  signed int v4; // [rsp+20h] [rbp-38h] BYREF
-  unsigned int v5; // [rsp+28h] [rbp-30h] BYREF
-  __int128 v6; // [rsp+30h] [rbp-28h]
-  __int64 v7; // [rsp+40h] [rbp-18h] BYREF
+  __int64 v2; // rcx
+  signed int v3; // eax
+  signed int v5; // [rsp+20h] [rbp-38h] BYREF
+  unsigned int v6; // [rsp+28h] [rbp-30h] BYREF
+  __int128 v7; // [rsp+30h] [rbp-28h]
+  __int64 v8; // [rsp+40h] [rbp-18h] BYREF
 
-  v1 = *a1;
+  v2 = *a1;
+  v8 = 0LL;
+  v6 = 0;
   v7 = 0LL;
-  v5 = 0;
-  v6 = 0LL;
-  v2 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v1 + 136LL))(v1, &v7);
-  winrt::check_hresult(&v4, v2, &v5);
-  return v7;
+  v3 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v2 + 136LL))(v2, &v8);
+  winrt::check_hresult(&v5, v3, &v6);
+  return v8;
 }

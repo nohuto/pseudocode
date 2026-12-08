@@ -68,8 +68,8 @@ signed __int16 __fastcall KiRetireDpcList(struct _KPRCB *a1)
   v4 = &a1->14652;
   while ( 1 )
   {
-    KiEndThreadCycleAccumulation((__int64)a1, (__int64)CurrentThread, 0LL, 0);
-    KiRcuCheckQuiescent((__int64)a1);
+    KiEndThreadCycleAccumulation(a1, (__int64)CurrentThread, 0LL, 0);
+    KiRcuCheckQuiescent(a1);
     KiCheckRuntimeHistoryHashTableCleanup(a1);
     v5 = v4->DpcRequestSlot[0];
     v4->DpcRequestSlot[0] = 1;
@@ -107,7 +107,7 @@ LABEL_25:
         while ( v31 != v30 );
         if ( (v30 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();
@@ -155,12 +155,12 @@ LABEL_25:
         while ( v24 != v23 );
         if ( (v23 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v15);
+          KiRemoveSystemWorkPriorityKick((__int64)v15);
         }
       }
       _enable();
       v38 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-      KiTimerExpiration((__int64)a1, v9, *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart, v13, &v36);
+      KiTimerExpiration(a1, v9, *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart, v13, &v36);
     }
     else
     {
@@ -178,7 +178,7 @@ LABEL_25:
         while ( v27 != v26 );
         if ( (v26 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v19);
+          KiRemoveSystemWorkPriorityKick((__int64)v19);
         }
       }
       _enable();
@@ -186,7 +186,7 @@ LABEL_25:
     }
     if ( a1->ClockOwner )
     {
-      KiTimer2Expiration((__int64)a1, *(ULONGLONG *)&SharedUserData.InterruptTime.LowPart, v14, v13, (__int64)&v36);
+      KiTimer2Expiration(a1, *(ULONGLONG *)&SharedUserData.InterruptTime.LowPart, v14, v13, (__int64)&v36);
     }
     p_DpcGate = &a1->DpcGate;
 LABEL_23:
@@ -209,7 +209,7 @@ LABEL_3:
         while ( v29 != v28 );
         if ( (v28 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v21);
+          KiRemoveSystemWorkPriorityKick((__int64)v21);
         }
       }
       _enable();
@@ -236,15 +236,15 @@ LABEL_3:
         while ( v35 != v34 );
         if ( (v34 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(v32);
+          KiRemoveSystemWorkPriorityKick((__int64)v32);
         }
       }
       _enable();
-      KeSignalGate((__int64)p_DpcGate, 0);
+      KeSignalGate(p_DpcGate, 0);
       _disable();
     }
     LOBYTE(v6) = 1;
-    KiStartThreadCycleAccumulation((__int64)a1, (__int64)CurrentThread, v6);
+    KiStartThreadCycleAccumulation(a1, CurrentThread, v6);
     result = _InterlockedCompareExchange16((volatile signed __int16 *)v4, 0, 1);
     if ( result == 1 )
     {
@@ -253,6 +253,6 @@ LABEL_3:
     }
   }
   LOBYTE(v6) = 1;
-  KiStartThreadCycleAccumulation((__int64)a1, (__int64)CurrentThread, v6);
+  KiStartThreadCycleAccumulation(a1, CurrentThread, v6);
   return KiEndPartialDpcProcessing((__int16 *)&a1->14652, v5 | 0x80, (__int64)a1->DpcData);
 }

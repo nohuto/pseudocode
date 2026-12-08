@@ -10,27 +10,23 @@
 
 void __fastcall StateMachineWorkerCallback(PTP_CALLBACK_INSTANCE Instance, char *Context, PTP_WORK Work)
 {
-  CMachine *v4; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v4; // rcx
   int v5; // eax
   void *v6; // rcx
-  __int64 v7; // rbx
+  TRACEHANDLE Logger; // rbx
   DWORD LastError; // eax
 
   v4 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 5u )
     {
-      WPP_SF_q(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xAu,
-        (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids,
-        Context);
+      WPP_SF_q(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids, Context);
       v4 = WPP_GLOBAL_Control;
     }
-    if ( v4 != (CMachine *)&WPP_GLOBAL_Control && (*((_BYTE *)v4 + 28) & 1) != 0 && *((_BYTE *)v4 + 25) >= 5u )
+    if ( v4 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v4->Flags[0] & 1) != 0 && v4->Level >= 5u )
     {
-      WPP_SF_q(*((_QWORD *)v4 + 2), 0xBu, (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids, Context);
+      WPP_SF_q(v4->Logger, 0xBu, (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids, Context);
     }
   }
   v5 = (*(__int64 (__fastcall **)(char *, char *, PTP_WORK))(*((_QWORD *)Context + 2) + 16LL))(
@@ -40,12 +36,12 @@ void __fastcall StateMachineWorkerCallback(PTP_CALLBACK_INSTANCE Instance, char 
   v6 = (void *)*((_QWORD *)Context + 1);
   *((_DWORD *)Context + 6) = v5;
   if ( !SetEvent(v6)
-    && WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control->Level >= 2u )
   {
-    v7 = *((_QWORD *)WPP_GLOBAL_Control + 2);
+    Logger = WPP_GLOBAL_Control->Logger;
     LastError = GetLastError();
-    WPP_SF_d(v7, 0xCu, (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids, LastError);
+    WPP_SF_d(Logger, 0xCu, (__int64)&WPP_5a59ca4377283df4cfafb919cdacc997_Traceguids, LastError);
   }
 }

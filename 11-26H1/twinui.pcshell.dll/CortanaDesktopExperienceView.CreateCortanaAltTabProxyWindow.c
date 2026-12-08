@@ -30,7 +30,7 @@ void __fastcall CortanaDesktopExperienceView::CreateCortanaAltTabProxyWindow(HWN
   memset_0(&v7.style, 0, 0x4CuLL);
   v7.style = 512;
   v7.lpfnWndProc = (WNDPROC)CortanaDesktopExperienceView::s_CortanaAltTabProxyWndProc;
-  v7.hInstance = &_ImageBase;
+  v7.hInstance = (HINSTANCE)&_ImageBase;
   v7.lpszClassName = L"Shell_CortanaProxy";
   v7.cbWndExtra = 8;
   RegisterClassExW(&v7);
@@ -69,7 +69,7 @@ void __fastcall CortanaDesktopExperienceView::CreateCortanaAltTabProxyWindow(HWN
              0x80000000,
              0LL,
              0LL,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              lpParam);
   wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::reset(
     this + 35,
@@ -85,7 +85,7 @@ void __fastcall CortanaDesktopExperienceView::CreateCortanaAltTabProxyWindow(HWN
          0x80000000,
          this[35],
          0LL,
-         &_ImageBase,
+         (HINSTANCE)&_ImageBase,
          lpParam);
   wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::reset(
     this + 34,

@@ -19,8 +19,8 @@ NTSTATUS __fastcall tlgWriteAgg(
         unsigned __int8 a4,
         unsigned __int8 *UserData)
 {
-  ULONGLONG v6; // rax
-  ULONGLONG v7; // r10
+  __int64 v6; // rax
+  unsigned __int64 v7; // r10
   unsigned __int8 v8; // bl
   char *v9; // rax
   char v10; // cl
@@ -29,7 +29,7 @@ NTSTATUS __fastcall tlgWriteAgg(
   char *v14; // rdx
   char *v15; // r8
   char v16; // cl
-  UCHAR v18; // dl
+  unsigned __int8 v18; // dl
   __int64 v19; // rcx
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+30h] [rbp-18h] BYREF
 
@@ -42,7 +42,7 @@ NTSTATUS __fastcall tlgWriteAgg(
   *((_QWORD *)UserData + 2) = a2 + 11;
   *((_DWORD *)UserData + 6) = *(unsigned __int16 *)(a2 + 11);
   *((_DWORD *)UserData + 7) = 1;
-  if ( *(void (__fastcall **)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))(a1 + 40) != TlgAggregateInternalRegisteredProviderEtwCallback )
+  if ( *(void (__fastcall **)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))(a1 + 40) != TlgAggregateInternalRegisteredProviderEtwCallback )
   {
     return STATUS_INVALID_PARAMETER;
   }

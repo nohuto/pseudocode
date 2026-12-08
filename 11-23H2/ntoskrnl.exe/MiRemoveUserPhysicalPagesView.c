@@ -22,12 +22,12 @@ unsigned __int64 *__fastcall MiRemoveUserPhysicalPagesView(__int64 a1)
   }
   CurrentThread = KeGetCurrentThread();
   v4 = CurrentThread->ApcState.Process[1].ActiveProcessors.StaticBitmap[28];
-  MiLockAweVadsExclusive((__int64)CurrentThread);
+  MiLockAweVadsExclusive(CurrentThread);
   PhysicalViewInTree = MiLocatePhysicalViewInTree(
                          *(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32),
                          (_QWORD *)(v4 + 384));
   RtlAvlRemoveNode(v6, PhysicalViewInTree);
-  MiUnlockAweVadsExclusive((__int64)CurrentThread);
+  MiUnlockAweVadsExclusive(CurrentThread);
   PhysicalViewInTree[2] = 0LL;
   return PhysicalViewInTree;
 }

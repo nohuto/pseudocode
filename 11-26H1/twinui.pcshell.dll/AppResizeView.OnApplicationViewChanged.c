@@ -11,9 +11,9 @@ __int64 __fastcall AppResizeView::OnApplicationViewChanged(__int64 a1, __int64 a
 {
   if ( !*(_BYTE *)(a1 + 56)
     && a3 == 15
-    && (*(unsigned int (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 32) + 184LL))(*(_QWORD *)(a1 + 32)) )
+    && (*(unsigned int (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(a1 + 32) + 184LL))(*(_QWORD *)(a1 + 32), a2) )
   {
-    AppResizeView::UpdateAppResizeData(a1 - 40, (int *)(a1 + 100), 7);
+    AppResizeView::UpdateAppResizeData(a1 - 40, (struct tagPOINT *)(a1 + 100), 7);
   }
   return 0LL;
 }

@@ -91,8 +91,8 @@ __int64 __fastcall PermissionsToggleController::Initialize(
       {
         DirectUI::TouchSwitch::SetToggleSwitchText(*v8, v33);
       }
-      LoadStringW(&_ImageBase, 0x1597u, Buffer, 128);
-      LoadStringW(&_ImageBase, 0x1598u, v36, 128);
+      LoadStringW((HINSTANCE)&_ImageBase, 0x1597u, Buffer, 128);
+      LoadStringW((HINSTANCE)&_ImageBase, 0x1598u, v36, 128);
       DirectUI::TouchSwitch::SetOnOffText(*v8, (__int64)Buffer, (__int64)v36);
       v16 = *((_QWORD *)this + 1);
       v30 = 0LL;

@@ -28,7 +28,7 @@ void __fastcall MiReleaseDriverPtes(unsigned __int64 a1, __int64 a2)
   __int128 v8; // rtt
   __int64 v9; // rbp
   int v10; // eax
-  __int64 v11; // rdi
+  unsigned __int64 v11; // rdi
   ULONG v12; // r15d
   ULONG v13; // esi
   unsigned int v14; // r15d
@@ -49,7 +49,7 @@ void __fastcall MiReleaseDriverPtes(unsigned __int64 a1, __int64 a2)
   }
   CurrentThread = KeGetCurrentThread();
   v6 = 0LL;
-  MiLockDriverMappings((__int64)CurrentThread);
+  MiLockDriverMappings(CurrentThread);
   for ( i = (char *)qword_140E2DAE0; i; i = *(char **)i )
   {
     v16 = *((_QWORD *)i + 1);
@@ -77,7 +77,7 @@ void __fastcall MiReleaseDriverPtes(unsigned __int64 a1, __int64 a2)
     if ( (v10 & 2) != 0 )
     {
 LABEL_15:
-      MiUnlockDriverMappings((__int64)CurrentThread);
+      MiUnlockDriverMappings(CurrentThread);
       return;
     }
     RtlClearBits((PRTL_BITMAP)i + 1, v9, NumberToClear);
@@ -106,7 +106,7 @@ LABEL_15:
             MiGetPteAddress(*((_QWORD *)i + 1));
             PdeAddress = MiGetPdeAddress(v17);
             RtlClearBits((PRTL_BITMAP)(i + 40), (PdeAddress - v19) >> 3, v20);
-            MiDecommitSystemPageTables(v17, v17 + (v15 << 16), 11LL);
+            MiDecommitSystemPageTables(v17, v17 + (v15 << 16), 11);
           }
         }
       }
@@ -122,7 +122,7 @@ LABEL_15:
   {
     qword_140E2DAE0 = *(PVOID *)i;
   }
-  MiUnlockDriverMappings((__int64)CurrentThread);
-  MiReturnSystemVa(v11, v11 + (unsigned int)(v21 << 16), 11LL);
+  MiUnlockDriverMappings(CurrentThread);
+  MiReturnSystemVa(v11, v11 + (unsigned int)(v21 << 16), 11);
   ExFreePoolWithTag(i, 0);
 }

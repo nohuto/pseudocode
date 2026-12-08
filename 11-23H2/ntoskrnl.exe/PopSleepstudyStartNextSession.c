@@ -189,7 +189,7 @@ void __fastcall PopSleepstudyStartNextSession(int a1, unsigned int a2)
     v36 = v24[4];
     v23[3] = v35;
     v23[4] = v36;
-    KeSetTimer2((__int64)&unk_140C3BC80, -50000000LL, 0LL, (__int64)&PerformanceCounter);
+    KeSetTimer2((__int64)&unk_140C3BC80, -50000000LL, 0LL, (PEXT_SET_PARAMETERS)&PerformanceCounter);
     v37 = PopSleepstudySessionContext[v6 + 27] - 2;
     byte_140C3BC78 = 1;
     qword_140C3BC70 = v37;

@@ -25,8 +25,8 @@ __int64 __fastcall ObpRegisterPrivateNamespace(__int64 a1)
   __int64 v9; // rax
   __int64 *v10; // rcx
   char *v11; // rdx
-  signed __int64 *v12; // rbx
-  signed __int64 v13; // rdx
+  struct _LIST_ENTRY *v12; // rbx
+  signed __int64 Flink; // rdx
   signed __int64 v14; // r8
 
   v2 = -1073741771;
@@ -66,15 +66,15 @@ __int64 __fastcall ObpRegisterPrivateNamespace(__int64 a1)
     ++*((_DWORD *)CurrentServerSiloGlobals + 182);
     v2 = 0;
   }
-  v12 = (signed __int64 *)(CurrentServerSiloGlobals + 90);
+  v12 = (struct _LIST_ENTRY *)(CurrentServerSiloGlobals + 90);
   _m_prefetchw(v12);
-  v13 = *v12;
-  v14 = *v12 - 16;
-  if ( (unsigned __int64)*v12 >> 4 <= 1 )
+  Flink = (signed __int64)v12->Flink;
+  v14 = (signed __int64)&v12->Flink[-1];
+  if ( (unsigned __int64)v12->Flink >> 4 <= 1 )
   {
     v14 = 0LL;
   }
-  if ( (v13 & 2) != 0 || v13 != _InterlockedCompareExchange64(v12, v14, v13) )
+  if ( (Flink & 2) != 0 || Flink != _InterlockedCompareExchange64((volatile signed __int64 *)v12, v14, Flink) )
   {
     ExfReleasePushLock(v12);
   }

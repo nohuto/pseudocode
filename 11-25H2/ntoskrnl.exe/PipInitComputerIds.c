@@ -434,7 +434,7 @@ LABEL_68:
               }
               while ( *((_WORD *)v109 + v46) );
               ZwSetValueKey(KeyHandle, &ValueName_8, 0, 1u, v109, 2 * v46 + 2);
-              PnpUnicodeStringToWstrFree(v45, (__int64)(&UnicodeString + v42));
+              PnpUnicodeStringToWstrFree(v45, &UnicodeString + v42);
             }
             v9 = 10LL;
           }

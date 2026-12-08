@@ -49,7 +49,7 @@ __int64 __fastcall RtlpWalkFrameChain(__int64 a1, unsigned int a2, __int64 a3, u
   v19 = a2;
   v23 = a1;
   v5 = (char *)RtlRaiseExceptionForReturnAddressHijack;
-  if ( (((unsigned __int64)qword_18019C3B8 >> 60) & 3) != 1 )
+  if ( ((unk_18019C3B8 >> 60) & 3) != 1 )
   {
     v5 = 0LL;
   }

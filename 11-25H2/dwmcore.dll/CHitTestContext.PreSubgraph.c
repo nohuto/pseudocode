@@ -72,7 +72,7 @@ __int64 __fastcall CHitTestContext::PreSubgraph(CHitTestContext *this, const str
   __int64 *v30; // rax
   __int64 v31; // rax
   bool v32; // zf
-  struct CGeometry *(__fastcall *v33)(CWindowNode *__hidden); // rax
+  struct CGeometry *(__fastcall *v33)(CWindowNode *); // rax
   CGeometry *v34; // r13
   struct CMILMatrix *v35; // rax
   signed __int32 v36; // eax
@@ -94,7 +94,7 @@ __int64 __fastcall CHitTestContext::PreSubgraph(CHitTestContext *this, const str
   _BYTE *v52; // rdx
   unsigned int k; // ecx
   _QWORD *v54; // r15
-  __int64 (__fastcall *v55)(); // rax
+  bool (__fastcall *v55)(__int64, int); // rax
   signed __int32 ShapeData; // eax
   CRectanglesShape *v57; // r13
   float v58; // xmm5_4
@@ -107,7 +107,7 @@ __int64 __fastcall CHitTestContext::PreSubgraph(CHitTestContext *this, const str
   CRectanglesShape *(__fastcall **v65)(CRectanglesShape *, char); // rax
   char (__fastcall *v66)(CRoundedRectangleShape *, unsigned int *); // rax
   CPolygonShape *(__fastcall **v67)(CPolygonShape *, char); // rax
-  __int64 (__fastcall *v68)(CRoundedRectangleShape *, const struct CMILMatrix *, struct ID2D1Geometry **); // rsi
+  CPolygonShape *(__fastcall *v68)(CPolygonShape *, char); // rsi
   signed __int32 D2DGeometry; // eax
   signed __int32 v70; // r15d
   signed __int32 v71; // eax
@@ -119,7 +119,7 @@ __int64 __fastcall CHitTestContext::PreSubgraph(CHitTestContext *this, const str
   __int64 v77; // rcx
   __int64 (__fastcall *v78)(__int64, int, int); // rax
   __int64 v80; // r8
-  __int64 (__fastcall *v81)(_QWORD, _QWORD, _QWORD, _QWORD); // rax
+  __int64 (__fastcall *v81)(__int64, int, int, char); // rax
   int v82; // eax
   CPolygonShape *(__fastcall *v83)(CPolygonShape *, char); // r8
   struct CTreeEffect *(__fastcall *v84)(CLayerVisual *); // rax
@@ -129,7 +129,7 @@ __int64 __fastcall CHitTestContext::PreSubgraph(CHitTestContext *this, const str
   __int64 v88; // rax
   __int64 v89; // rax
   CPolygonShape *(__fastcall **v90)(CPolygonShape *, char); // rax
-  CPolygonShape *(__fastcall *v91)(CPolygonShape *, char); // rax
+  __int64 (__fastcall *v91)(__int64, struct D2D_RECT_F *, __int64); // rax
   signed __int32 TightBounds; // eax
   BOOL v93; // eax
   bool v94; // al
@@ -154,10 +154,10 @@ __int64 __fastcall CHitTestContext::PreSubgraph(CHitTestContext *this, const str
   struct _LIST_ENTRY *v113; // r10
   _LIST_ENTRY *m; // rcx
   CHoverPointerSource *v115; // rcx
-  __int64 (__fastcall *v116)(); // rax
+  bool (__fastcall *v116)(__int64, int); // rax
   __int64 v117; // r8
   char *v118; // rcx
-  unsigned int (__fastcall *v119)(char *, __int64, __int64); // rax
+  __int64 (__fastcall *v119)(__int64, int, int, char); // rax
   int v121; // eax
   CHitTestContext *v122; // rdi
   unsigned int BspPolygonListCount; // r14d
@@ -321,17 +321,16 @@ LABEL_4:
     v18 = (_QWORD **)((char *)v50 + v51 + 8LL * k - (((_BYTE)v51 + 15) & 7) + 15);
   }
   v54 = *v18;
-  v55 = *(__int64 (__fastcall **)())(*v54 + 64LL);
+  v55 = *(bool (__fastcall **)(__int64, int))(*v54 + 64LL);
   if ( v55 != CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType )
   {
-    if ( ((unsigned __int8 (__fastcall *)(_QWORD *, __int64))v55)(v54, 171LL) )
+    if ( v55((__int64)v54, 171) )
     {
       goto LABEL_233;
     }
 LABEL_231:
-    v116 = *(__int64 (__fastcall **)())(*v54 + 64LL);
-    if ( v116 != CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType
-      && !((unsigned __int8 (__fastcall *)(_QWORD *, __int64))v116)(v54, 56LL) )
+    v116 = *(bool (__fastcall **)(__int64, int))(*v54 + 64LL);
+    if ( v116 != CEffectGroupGeneratedT<CEffectGroup,CEffect>::IsOfType && !v116((__int64)v54, 56) )
     {
       goto LABEL_31;
     }
@@ -464,10 +463,10 @@ LABEL_32:
   {
     v117 = *((unsigned int *)v8 + 23);
     v118 = (char *)InteractionInternal + 72;
-    v119 = *(unsigned int (__fastcall **)(char *, __int64, __int64))(*((_QWORD *)InteractionInternal + 9) + 88LL);
-    if ( !((char *)v119 == (char *)&CInteraction::SupportsInteractionType
+    v119 = *(__int64 (__fastcall **)(__int64, int, int, char))(*((_QWORD *)InteractionInternal + 9) + 88LL);
+    if ( !(v119 == CInteraction::SupportsInteractionType
          ? CInteractionProcessor::SupportsInteractionType((__int64)(v118 + 288), 6, v117, 0)
-         : v119(v118, 6LL, v117)) )
+         : ((unsigned int (__fastcall *)(char *, __int64, __int64))v119)(v118, 6LL, v117)) )
     {
       v74 = 5;
     }
@@ -500,14 +499,14 @@ LABEL_32:
         case 5u:
 LABEL_103:
           v80 = *((unsigned int *)v8 + 23);
-          v81 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD *)(v75 + 72) + 88LL);
-          if ( (char *)v81 == (char *)&CInteraction::SupportsInteractionType )
+          v81 = *(__int64 (__fastcall **)(__int64, int, int, char))(*(_QWORD *)(v75 + 72) + 88LL);
+          if ( v81 == CInteraction::SupportsInteractionType )
           {
             v82 = CInteractionProcessor::SupportsInteractionType(v75 + 360, v74, v80, 0);
           }
           else
           {
-            v82 = v81(v75 + 72, v74, v80, 0LL);
+            v82 = v81(v75 + 72, v74, v80, 0);
           }
           if ( v82 )
           {
@@ -615,7 +614,7 @@ LABEL_126:
   }
   v130 = 1;
 LABEL_41:
-  v33 = *(struct CGeometry *(__fastcall **)(CWindowNode *__hidden))(*(_QWORD *)v4 + 208LL);
+  v33 = *(struct CGeometry *(__fastcall **)(CWindowNode *))(*(_QWORD *)v4 + 208LL);
   if ( v33 == CVisual::GetClipForHitTest )
   {
     if ( *(char *)(v4 + 105) < 0 )
@@ -821,18 +820,18 @@ LABEL_109:
 LABEL_137:
       v90 = *(CPolygonShape *(__fastcall ***)(CPolygonShape *, char))v57;
       v153 = 0LL;
-      v91 = v90[6];
-      if ( (char *)v91 == (char *)CRegionShape::GetTightBounds )
+      v91 = (__int64 (__fastcall *)(__int64, struct D2D_RECT_F *, __int64))v90[6];
+      if ( v91 == CRegionShape::GetTightBounds )
       {
-        TightBounds = CRegionShape::GetTightBounds((__int64)v57, (__int64)&v153, 0LL);
+        TightBounds = CRegionShape::GetTightBounds((__int64)v57, &v153, 0LL);
       }
-      else if ( (char *)v91 == (char *)CRectanglesShape::GetTightBounds )
+      else if ( v91 == CRectanglesShape::GetTightBounds )
       {
         TightBounds = CRectanglesShape::GetTightBounds((__int64)v57, &v153, 0LL);
       }
       else
       {
-        TightBounds = ((__int64 (__fastcall *)(CRectanglesShape *, struct D2D_RECT_F *, _QWORD))v91)(v57, &v153, 0LL);
+        TightBounds = v91((__int64)v57, &v153, 0LL);
       }
       v70 = TightBounds;
       if ( TightBounds < 0 )
@@ -875,23 +874,23 @@ LABEL_137:
 LABEL_90:
     v67 = *(CPolygonShape *(__fastcall ***)(CPolygonShape *, char))v57;
     v133 = 0LL;
-    v68 = (__int64 (__fastcall *)(CRoundedRectangleShape *, const struct CMILMatrix *, struct ID2D1Geometry **))v67[3];
+    v68 = v67[3];
     Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v133);
     if ( (char *)v68 == (char *)CRegionShape::GetD2DGeometry )
     {
       D2DGeometry = CRegionShape::GetD2DGeometry((int **)v57, 0LL, &v133);
     }
-    else if ( v68 == CRoundedRectangleShape::GetD2DGeometry )
+    else if ( (char *)v68 == (char *)CRoundedRectangleShape::GetD2DGeometry )
     {
       D2DGeometry = CRoundedRectangleShape::GetD2DGeometry(v57, 0LL, &v133);
     }
-    else if ( v68 == CPathSegmentsShape::GetD2DGeometry )
+    else if ( (char *)v68 == (char *)CPathSegmentsShape::GetD2DGeometry )
     {
       D2DGeometry = CPathSegmentsShape::GetD2DGeometry(v57, 0LL, &v133);
     }
     else
     {
-      D2DGeometry = v68(v57, 0LL, &v133);
+      D2DGeometry = ((__int64 (__fastcall *)(CRectanglesShape *, _QWORD, struct ID2D1Geometry **))v68)(v57, 0LL, &v133);
     }
     v70 = D2DGeometry;
     if ( D2DGeometry < 0 )
@@ -952,7 +951,7 @@ LABEL_145:
             v111 = (CHoverPointerSource *)*((_QWORD *)CVisual::GetInteractionInternal((CVisual *)v4) + 36);
             if ( v111 )
             {
-              if ( **(__int64 (__fastcall ***)(CHoverPointerSource *, const struct D2D_POINT_2F *))v111 == CHoverPointerSource::PushHoverPointer )
+              if ( **(__int64 (__fastcall ***)(CHoverPointerSource *__hidden, const struct D2D_POINT_2F *))v111 == CHoverPointerSource::PushHoverPointer )
               {
                 CHoverPointerSource::PushHoverPointer(v111, &v131);
               }
@@ -980,7 +979,7 @@ LABEL_145:
         v115 = (CHoverPointerSource *)*((_QWORD *)CVisual::GetInteractionInternal((CVisual *)v4) + 36);
         if ( v115 )
         {
-          if ( **(__int64 (__fastcall ***)(CHoverPointerSource *, const struct D2D_POINT_2F *))v115 == CHoverPointerSource::PushHoverPointer )
+          if ( **(__int64 (__fastcall ***)(CHoverPointerSource *__hidden, const struct D2D_POINT_2F *))v115 == CHoverPointerSource::PushHoverPointer )
           {
             CHoverPointerSource::PushHoverPointer(v115, &v131);
           }

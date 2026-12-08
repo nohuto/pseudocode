@@ -48,7 +48,7 @@ unsigned __int64 __fastcall RtlpHpLfhSlotAllocateSlow(__int64 a1, __int64 a2, un
   __int64 v5; // rsi
   unsigned int v6; // ecx
   __int64 v7; // r12
-  __int64 v8; // rbx
+  void *v8; // rbx
   unsigned __int64 *v9; // rdi
   __int64 v10; // r11
   volatile signed __int32 *v11; // r9
@@ -281,13 +281,13 @@ unsigned __int64 __fastcall RtlpHpLfhSlotAllocateSlow(__int64 a1, __int64 a2, un
   v225 = v4;
   if ( v6 < 0x40 )
   {
-    v8 = __readgsqword(8 * v6 + 5248);
+    v8 = (void *)__readgsqword(8 * v6 + 5248);
     goto LABEL_3;
   }
   TlsExpansionSlots = NtCurrentTeb()->TlsExpansionSlots;
   if ( TlsExpansionSlots )
   {
-    v8 = (__int64)TlsExpansionSlots[v6 - 64];
+    v8 = TlsExpansionSlots[v6 - 64];
 LABEL_3:
     if ( v8 )
     {
@@ -417,7 +417,7 @@ LABEL_4:
   v216 = v5 + 192;
   if ( v9 == (unsigned __int64 *)(v5 + 192) && v16 >= 1 )
   {
-    v9 = RtlpHpLfhContextPrivateHeatMapCreate(v5, v8);
+    v9 = RtlpHpLfhContextPrivateHeatMapCreate(v5, (__int64)v8);
     v219 = (volatile signed __int32 *)v9;
     v16 = 1;
     v209 = 1;
@@ -428,7 +428,7 @@ LABEL_4:
     {
       goto LABEL_313;
     }
-    v149 = (__int64)RtlpHpLfhPrivateSlotCreate(v5, v8, v4);
+    v149 = (__int64)RtlpHpLfhPrivateSlotCreate(v5, (__int64)v8, v4);
     if ( !v149 )
     {
       v16 = 1;
@@ -451,7 +451,7 @@ LABEL_227:
   }
   if ( *(_WORD *)(v7 + 4) )
   {
-    v149 = RtlpHpLfhPrivateSlotShutdown(v5, v7, v8, 0);
+    v149 = RtlpHpLfhPrivateSlotShutdown(v5, v7, (__int64)v8, 0);
     goto LABEL_227;
   }
 LABEL_16:

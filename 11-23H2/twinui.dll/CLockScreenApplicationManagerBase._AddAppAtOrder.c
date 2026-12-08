@@ -94,12 +94,13 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_AddAppAtOrder(
                                              1u);
                 if ( PackageFullNameFromAppId < 0 )
                 {
-                  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+                  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                    && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
                   {
                     LODWORD(samDesired) = PackageFullNameFromAppId;
                     LODWORD(lpData) = a7;
                     WPP_SF_Sdd(
-                      *((_QWORD *)WPP_GLOBAL_Control + 2),
+                      WPP_GLOBAL_Control->Logger,
                       0x28u,
                       &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
                       lpSubKey,
@@ -113,11 +114,12 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_AddAppAtOrder(
                   {
                     *a9 = dwDisposition == 2;
                   }
-                  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+                  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                    && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
                   {
                     LODWORD(lpData) = a7;
                     WPP_SF_Sd(
-                      *((_QWORD *)WPP_GLOBAL_Control + 2),
+                      WPP_GLOBAL_Control->Logger,
                       0x27u,
                       &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
                       lpSubKey,
@@ -137,12 +139,12 @@ __int64 __fastcall CLockScreenApplicationManagerBase::_AddAppAtOrder(
   {
     v10 = hKey;
 LABEL_28:
-    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 2) != 0 )
     {
       LODWORD(samDesired) = PackageFullNameFromAppId;
       LODWORD(lpData) = a7;
       WPP_SF_Sdd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x29u,
         &WPP_c5699028781f3cbf94631b7606dd9bdc_Traceguids,
         lpSubKey,

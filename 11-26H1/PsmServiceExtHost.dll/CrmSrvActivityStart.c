@@ -31,7 +31,7 @@ __int64 __fastcall CrmSrvActivityStart(__int64 a1, _RTL_SRWLOCK *a2, const wchar
   unsigned __int64 v23; // rbx
   unsigned __int64 v24; // rdx
   _WORD *v25; // rcx
-  signed __int64 v26; // r8
+  char *v26; // r8
   __int16 v27; // ax
   __int64 v28; // rbx
   SIZE_T v29; // rbx
@@ -161,14 +161,14 @@ LABEL_52:
       {
         v24 = 2147483646 - v23;
         v25 = Heap;
-        v26 = (char *)a3 - (char *)Heap;
+        v26 = (char *)((char *)a3 - (char *)Heap);
         do
         {
           if ( !(v24 + v23) )
           {
             break;
           }
-          v27 = *(_WORD *)((char *)v25 + v26);
+          v27 = *(_WORD *)((char *)v25 + (_QWORD)v26);
           if ( !v27 )
           {
             break;

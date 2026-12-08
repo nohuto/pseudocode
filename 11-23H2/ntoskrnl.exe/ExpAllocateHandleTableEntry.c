@@ -14,7 +14,7 @@ __int64 __fastcall ExpAllocateHandleTableEntry(__int64 a1, _QWORD *a2)
   char v2; // al
   unsigned int Number; // r14d
   unsigned int v6; // ecx
-  unsigned int v7; // r12d
+  int v7; // r12d
   unsigned int v8; // r15d
   unsigned int v9; // ebp
   __int64 v10; // rbx
@@ -67,7 +67,7 @@ __int64 __fastcall ExpAllocateHandleTableEntry(__int64 a1, _QWORD *a2)
           }
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v10, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
-            ExfTryToWakePushLock((volatile signed __int64 *)(a1 + ((v9 + 1LL) << 6)));
+            ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + ((v9 + 1LL) << 6)));
           }
           KeAbPostRelease(a1 + ((v9 + 1LL) << 6));
           if ( v11 )
@@ -99,7 +99,7 @@ __int64 __fastcall ExpAllocateHandleTableEntry(__int64 a1, _QWORD *a2)
       }
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 56), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 56));
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(a1 + 56));
       }
       KeAbPostRelease(a1 + 56);
       if ( !HandleTableEntrySlow )

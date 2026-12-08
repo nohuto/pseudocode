@@ -15,7 +15,7 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make_Windows::Inte
         __int64 a2)
 {
   void *v4; // rax
-  __int64 v5; // rdi
+  volatile signed __int32 *v5; // rdi
   void *v7; // [rsp+50h] [rbp+18h] BYREF
   void *v8; // [rsp+58h] [rbp+20h]
 
@@ -25,14 +25,14 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make_Windows::Inte
   v8 = v4;
   if ( v4 )
   {
-    v5 = Windows::Internal::ComTaskPool::CTaskWrapper__lambda_2b1190aa71c35694843c2dd3124163c4___::CTaskWrapper__lambda_2b1190aa71c35694843c2dd3124163c4_____lambda_2b1190aa71c35694843c2dd3124163c4___(
-           (__int64)v4,
-           a2);
+    v5 = (volatile signed __int32 *)Windows::Internal::ComTaskPool::CTaskWrapper__lambda_2b1190aa71c35694843c2dd3124163c4___::CTaskWrapper__lambda_2b1190aa71c35694843c2dd3124163c4_____lambda_2b1190aa71c35694843c2dd3124163c4___(
+                                      (__int64)v4,
+                                      a2);
     if ( *a1 )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Windows::Internal::IComPoolTask>::Release(*a1);
     }
-    *a1 = (volatile signed __int32 *)v5;
+    *a1 = v5;
     v7 = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b77313e954014d84b78f3886c1783ac6_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b77313e954014d84b78f3886c1783ac6_____(&v7);

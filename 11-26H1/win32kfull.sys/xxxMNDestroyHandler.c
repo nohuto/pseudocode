@@ -20,9 +20,9 @@ void __fastcall xxxMNDestroyHandler(struct tagMENUWND *a1)
 {
   __int64 v2; // rdx
   __int64 v3; // rcx
-  __int64 v4; // rbx
+  _SLIST_HEADER **v4; // rbx
   __int64 v5; // rdx
-  __int64 v6; // r8
+  unsigned __int64 v6; // r8
   __int64 v7; // rdx
   __int64 v8; // rax
   __int64 v9; // rbx
@@ -38,13 +38,13 @@ void __fastcall xxxMNDestroyHandler(struct tagMENUWND *a1)
       v3 = *(_QWORD *)v10[0];
       if ( *(_QWORD *)(*(_QWORD *)v10[0] + 16LL) )
       {
-        v4 = *(_QWORD *)(v3 + 16);
+        v4 = *(_SLIST_HEADER ***)(v3 + 16);
       }
       else
       {
-        v4 = *(_QWORD *)(v3 + 24);
+        v4 = *(_SLIST_HEADER ***)(v3 + 24);
       }
-      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v4);
+      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v4);
       xxxSendMessage(v4, 484LL, 0LL, 0LL);
       Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v5);
     }
@@ -82,7 +82,11 @@ void __fastcall xxxMNDestroyHandler(struct tagMENUWND *a1)
       {
         v6 = 0LL;
       }
-      xxxSendMessage(*(_QWORD *)(*(_QWORD *)v10[0] + 8LL), 293LL, v6, (unsigned __int64)(**(_DWORD **)v10[0] & 4) << 27);
+      xxxSendMessage(
+        *(_SLIST_HEADER ***)(*(_QWORD *)v10[0] + 8LL),
+        293LL,
+        v6,
+        (void **)((unsigned __int64)(**(_DWORD **)v10[0] & 4) << 27));
       Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v7);
     }
     **(_DWORD **)v10[0] |= 0x8000u;

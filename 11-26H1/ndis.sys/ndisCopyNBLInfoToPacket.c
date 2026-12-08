@@ -6,24 +6,24 @@
  *     ndisIPsecNblInfoToPktInfo
  */
 
-__int64 __fastcall ndisCopyNBLInfoToPacket(__int64 a1, __int64 a2, int a3)
+__int64 __fastcall ndisCopyNBLInfoToPacket(struct _NET_BUFFER_LIST *a1, __int64 a2, int a3)
 {
   __int64 *v4; // rcx
   __int64 result; // rax
 
-  *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 40) = *(_QWORD *)(a1 + 144);
+  *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 40) = a1->NetBufferListInfo[0];
   if ( !a3 )
   {
-    *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 56) = *(_DWORD *)(a1 + 160) & 0xFFFFF;
+    *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 56) = (__int64)a1->NetBufferListInfo[2] & 0xFFFFF;
   }
-  *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 64) = *(_QWORD *)(a1 + 168);
-  *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 88) = *(_QWORD *)(a1 + 176);
+  *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 64) = a1->NetBufferListInfo[3];
+  *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 88) = a1->NetBufferListInfo[4];
   *(_WORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 90) = 0;
-  *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 104) = *(_QWORD *)(a1 + 184);
+  *(_QWORD *)(*(unsigned __int16 *)(a2 + 42) + a2 + 104) = a1->NetBufferListInfo[5];
   if ( (a3 & 0xFFFFFFFD) == 0 )
   {
-    v4 = (__int64 *)(a1 + 152);
-    if ( *(_QWORD *)(a1 + 152) )
+    v4 = (__int64 *)&a1->NetBufferListInfo[1];
+    if ( a1->NetBufferListInfo[1] )
     {
       return ndisIPsecNblInfoToPktInfo(v4, a3, a2 + 128, (_QWORD *)(a2 + *(unsigned __int16 *)(a2 + 42) + 48LL));
     }

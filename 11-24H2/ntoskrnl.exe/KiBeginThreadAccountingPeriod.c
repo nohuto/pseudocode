@@ -129,7 +129,7 @@ void __fastcall KiBeginThreadAccountingPeriod(__int64 a1, struct _KTHREAD *a2, _
         v17 = 1LL;
         if ( KiHwCountersCount )
         {
-          v18 = (unsigned int *)&KiHwCounters;
+          v18 = KiHwCounters;
           v19 = (unsigned int)KiHwCountersCount;
           v20 = SparePtr + 6;
           do
@@ -202,7 +202,7 @@ void __fastcall KiBeginThreadAccountingPeriod(__int64 a1, struct _KTHREAD *a2, _
           }
         }
       }
-      KiInsertDeferredPreemptionApc(a1, (__int64)CurrentThread, 1);
+      KiInsertDeferredPreemptionApc(a1, CurrentThread, 1);
     }
 LABEL_30:
     if ( KiHgsPlusEnabled )
@@ -214,6 +214,6 @@ LABEL_30:
   }
   if ( (Size & 2) != 0 )
   {
-    KiBeginCounterAccumulation((__int64)CurrentThread, 0);
+    KiBeginCounterAccumulation(CurrentThread, 0);
   }
 }

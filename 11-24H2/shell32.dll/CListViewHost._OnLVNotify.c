@@ -95,11 +95,11 @@ __int64 __fastcall CListViewHost::_OnLVNotify(CListViewHost *this, struct tagLVD
   unsigned int v43; // ecx
   __int64 v44; // rdx
   UINT state; // r8d
-  UINT iSubItem; // r9d
-  unsigned int mask; // edx
+  int iSubItem; // r9d
+  UINT mask; // edx
   signed int v48; // r12d
   signed int j; // r15d
-  unsigned int v50; // edx
+  UINT v50; // edx
   int v51; // r15d
   signed int i; // esi
   _QWORD *ItemPtr; // rax
@@ -113,7 +113,7 @@ __int64 __fastcall CListViewHost::_OnLVNotify(CListViewHost *this, struct tagLVD
   int v61; // [rsp+58h] [rbp-A8h] BYREF
   HWND hWnd; // [rsp+60h] [rbp-A0h] BYREF
   tagPOINT Point; // [rsp+68h] [rbp-98h] BYREF
-  int v64; // [rsp+70h] [rbp-90h] BYREF
+  tagPOINT v64; // [rsp+70h] [rbp-90h] BYREF
   struct _tagpropertykey lParam; // [rsp+78h] [rbp-88h] BYREF
   PROPVARIANT pvar; // [rsp+90h] [rbp-70h] BYREF
   WCHAR String1[264]; // [rsp+B0h] [rbp-50h] BYREF
@@ -322,15 +322,15 @@ __int64 __fastcall CListViewHost::_OnLVNotify(CListViewHost *this, struct tagLVD
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&hWnd);
         if ( (int)CListViewHost::_GetItem(this, *(&a2->item.stateMask + 1), (struct IItem **)&hWnd) >= 0 )
         {
-          v64 = 0;
+          v64.x = 0;
           pvar.vt = 0;
-          if ( (*(int (__fastcall **)(HWND, _QWORD, const PROPERTYKEY *, PROPVARIANT *, int *))(*(_QWORD *)hWnd + 24LL))(
+          if ( (*(int (__fastcall **)(HWND, _QWORD, const PROPERTYKEY *, PROPVARIANT *, tagPOINT *))(*(_QWORD *)hWnd + 24LL))(
                  hWnd,
                  0LL,
                  &PKEY_NamespaceCLSID,
                  &pvar,
                  &v64) >= 0
-            && v64 == 1
+            && v64.x == 1
             && pvar.vt == 72 )
           {
             lParam.fmtid = *(GUID *)pvar.hVal.QuadPart;
@@ -401,7 +401,7 @@ LABEL_104:
         v56 = v36;
         if ( !*((_BYTE *)this + 1144) || v36 )
         {
-          v64 = (*(__int64 (__fastcall **)(HWND, _QWORD))(*(_QWORD *)hWnd + 24LL))(hWnd, v35);
+          v64.x = (*(__int64 (__fastcall **)(HWND, _QWORD))(*(_QWORD *)hWnd + 24LL))(hWnd, v35);
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_DesktopSpotlightEmitIrisBeaconForIconSingleClick>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DesktopSpotlightEmitIrisBeaconForIconSingleClick>::GetImpl'::`2'::impl) )
           {
             v37 = SpotlightHotspotHandler_Action(L"OnSingleClick");
@@ -431,7 +431,7 @@ LABEL_104:
             &v61,
             &v59,
             v60,
-            (int *)&Point);
+            &Point);
         }
         else
         {
@@ -615,7 +615,7 @@ LABEL_12:
         }
         *((_BYTE *)this + 1144) = 1;
         DesktopIconLayoutTelemetry::SpotlightIconDoubleClickLaunch(v28);
-        v64 = -3;
+        v64.x = -3;
         v29 = *((_DWORD *)this + 258);
         v56 = (v29 & 0x8000000) != 0;
         v57 = 0;
@@ -627,7 +627,7 @@ LABEL_12:
         DesktopIconLayoutTelemetry::SpotlightLaunched<bool,bool,long,bool,bool &,bool &,unsigned int,bool,bool,unsigned int>(
           v60,
           &v59,
-          (int *)&Point,
+          &Point,
           &v58,
           (char *)this + 1144,
           (char *)this + 1145,

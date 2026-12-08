@@ -36,12 +36,12 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, __int64 
   int v10; // eax
   int v11; // ebx
   int v12; // eax
-  ULONG_PTR v13; // r14
+  unsigned __int64 v13; // r14
   int v14; // eax
   __int64 v15; // r14
   char v16; // r8
   __int64 v18[2]; // [rsp+30h] [rbp-99h] BYREF
-  unsigned __int64 v19; // [rsp+40h] [rbp-89h]
+  ULONG_PTR v19; // [rsp+40h] [rbp-89h]
   unsigned __int64 v20; // [rsp+48h] [rbp-81h]
   __int64 v21; // [rsp+50h] [rbp-79h]
   int v22; // [rsp+58h] [rbp-71h]
@@ -74,7 +74,7 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, __int64 
     if ( (*(_DWORD *)(48 * BugCheckParameter2 - 0x220000000000LL + 32) & 0x1000000) != 0 && (MiFlags & 0x4000) != 0 )
     {
       MiReleaseAddMemoryLocks((__int64)v18);
-      v10 = KeConfigureDynamicMemory(BugCheckParameter2, v20 - 1, 2LL);
+      v10 = KeConfigureDynamicMemory(BugCheckParameter2, v20 - 1, 2u);
       v11 = v10;
       if ( v10 < 0 )
       {
@@ -84,7 +84,7 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, __int64 
         }
         goto LABEL_31;
       }
-      v12 = KeConfigureDynamicMemory(v19, v20 - 1, 4LL);
+      v12 = KeConfigureDynamicMemory(v19, v20 - 1, 4u);
       if ( v12 < 0 )
       {
         KeBugCheckEx(0x1Au, 0x515A0uLL, BugCheckParameter2, v20 - 1, v12);
@@ -104,10 +104,10 @@ __int64 __fastcall MiRemovePhysicalMemory(ULONG_PTR BugCheckParameter2, __int64 
   {
     MiReleaseAddMemoryLocks((__int64)v18);
     v13 = a2 + BugCheckParameter2 - 1;
-    v11 = KeConfigureDynamicMemory(BugCheckParameter2, v13, 2LL);
+    v11 = KeConfigureDynamicMemory(BugCheckParameter2, v13, 2u);
     if ( v11 >= 0 )
     {
-      v14 = KeConfigureDynamicMemory(v19, v13, 4LL);
+      v14 = KeConfigureDynamicMemory(v19, v13, 4u);
       v11 = v14;
       if ( v14 < 0 )
       {

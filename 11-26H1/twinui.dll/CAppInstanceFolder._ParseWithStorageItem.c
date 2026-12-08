@@ -49,14 +49,14 @@ __int64 __fastcall CAppInstanceFolder::_ParseWithStorageItem(
   if ( Service >= 0 )
   {
     v24 = 0LL;
-    Service = IPropertyStore_SetString((__int64 *)ppv, (__int64)&PKEY_ItemId, (__int64)a2);
+    Service = IPropertyStore_SetString((struct IPropertyStore *)ppv, (__int64)&PKEY_ItemId, (__int64)a2);
     if ( Service >= 0 )
     {
       v23 = 0LL;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
       if ( (int)GetObjectFromBindCtx(a3, L"ParseWithStorageItem", &GUID_d75c13bb_3883_4bd2_9b7a_334ff6d83066, &v23) < 0 )
       {
-        Service = IPropertyStore_SetBool((__int64)ppv, (__int64)&PKEY_IsSimpleItem, 1);
+        Service = IPropertyStore_SetBool((struct IPropertyStore *)ppv, (__int64)&PKEY_IsSimpleItem, 1);
       }
       else
       {
@@ -75,7 +75,10 @@ __int64 __fastcall CAppInstanceFolder::_ParseWithStorageItem(
             Service = IPropertyStore_SetIDList((__int64)ppv, v11, ppidl);
             if ( Service >= 0 )
             {
-              Service = IPropertyStore_SetUInt32((__int64 *)ppv, (__int64)&PKEY_StorageItemCreationFlags, v21);
+              Service = IPropertyStore_SetUInt32(
+                          (struct IPropertyStore *)ppv,
+                          (__int64)&PKEY_StorageItemCreationFlags,
+                          v21);
             }
           }
           CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)&ppidl);
@@ -91,7 +94,7 @@ __int64 __fastcall CAppInstanceFolder::_ParseWithStorageItem(
               if ( ppidl )
               {
                 v14 = IPropertyStore_SetString(
-                        (__int64 *)ppv,
+                        (struct IPropertyStore *)ppv,
                         (__int64)&PKEY_AppUserModel_PackageFamilyName,
                         (__int64)ppidl);
               }

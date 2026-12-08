@@ -14,7 +14,7 @@
 
 void IdpQosDeleteAllFlows()
 {
-  _OWORD v0[3]; // [rsp+20h] [rbp-30h] BYREF
+  _BYTE v0[48]; // [rsp+20h] [rbp-30h] BYREF
   _LOCK_STATE_EX v1; // [rsp+60h] [rbp+10h] BYREF
   __int64 v2; // [rsp+68h] [rbp+18h] BYREF
 
@@ -24,7 +24,7 @@ void IdpQosDeleteAllFlows()
   memset(v0, 0, sizeof(v0));
   WfpAcquireFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpQosFlowTableLock, &v1);
   WfpHashtableIteratorCreate(&gIdpQosFlowTable, (__int64)v0);
-  while ( WfpHashtableIteratorGetNext((__int64)v0, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v2) )
+  while ( WfpHashtableIteratorGetNext((_RTL_DYNAMIC_HASH_TABLE_ENUMERATOR *)v0, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v2) )
   {
     IdpQosDeleteFlow(v2);
   }

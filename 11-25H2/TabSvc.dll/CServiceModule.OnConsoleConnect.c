@@ -16,10 +16,11 @@ void __fastcall CServiceModule::OnConsoleConnect(struct _GUID *this, unsigned in
   __int64 v6; // r9
   unsigned int v7; // [rsp+50h] [rbp+18h] BYREF
 
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x6Fu,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::OnConsoleConnect");
@@ -35,10 +36,11 @@ void __fastcall CServiceModule::OnConsoleConnect(struct _GUID *this, unsigned in
       (__int64)&v7);
   }
   CServiceModule::_OnSessionConnect(this, a2, 0);
-  if ( WPP_GLOBAL_Control != (struct _GUID *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control[1].Data4[4] & 0x10) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 )
   {
     WPP_SF_s(
-      *(_QWORD *)&WPP_GLOBAL_Control[1].Data1,
+      WPP_GLOBAL_Control->Logger,
       0x70u,
       (__int64)&WPP_b66f7e13cbcc3c64681a5610e216c4ad_Traceguids,
       "PENSERVICE_CServiceModule::OnConsoleConnect");

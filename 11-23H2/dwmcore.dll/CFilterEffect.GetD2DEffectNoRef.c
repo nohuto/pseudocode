@@ -33,7 +33,7 @@ __int64 __fastcall CFilterEffect::GetD2DEffectNoRef(
   __int64 v17; // rcx
   unsigned int v18; // r12d
   char v19; // al
-  CFilterEffect *v20; // rcx
+  _RTL_CRITICAL_SECTION *v20; // rcx
   signed __int32 InputEffectForAtlasedSurface; // eax
   __int64 v22; // rcx
   unsigned int v24; // [rsp+20h] [rbp-28h]
@@ -119,11 +119,11 @@ LABEL_8:
       goto LABEL_20;
     }
     v19 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v17 + 56LL))(v17, 61LL);
-    v20 = *(CFilterEffect **)(v16 + 24);
+    v20 = *(_RTL_CRITICAL_SECTION **)(v16 + 24);
     if ( v19 )
     {
       v25 = 0LL;
-      D2DEffectNoRef = CFilterEffect::GetD2DEffectNoRef(v20, v28, v29, &v25);
+      D2DEffectNoRef = CFilterEffect::GetD2DEffectNoRef(v20, (struct CD3DDevice **)v28, v29, &v25);
       v9 = D2DEffectNoRef;
       if ( D2DEffectNoRef < 0 )
       {
@@ -133,7 +133,9 @@ LABEL_8:
       ID2D1Effect::SetInputEffect(v5, v18, v25);
       goto LABEL_20;
     }
-    if ( !(*(unsigned __int8 (__fastcall **)(CFilterEffect *, __int64))(*(_QWORD *)v20 + 56LL))(v20, 42LL) )
+    if ( !((unsigned __int8 (__fastcall *)(_RTL_CRITICAL_SECTION *, __int64))v20->DebugInfo[1].CriticalSection)(
+            v20,
+            42LL) )
     {
       break;
     }

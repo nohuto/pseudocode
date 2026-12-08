@@ -15,7 +15,7 @@ const struct CPointerInfoNode *__fastcall CTouchProcessor::FindNodeForPointerPro
         const struct CPointerInputFrame *a2)
 {
   __int16 CurrentPointerId; // bp
-  CPointerInfoNode *v4; // rbx
+  const struct CPointerInfoNode *v4; // rbx
   unsigned int i; // esi
   __int64 v6; // rax
   CPointerInfoNode *v7; // rcx
@@ -28,7 +28,7 @@ const struct CPointerInfoNode *__fastcall CTouchProcessor::FindNodeForPointerPro
   if ( *(_DWORD *)(*((_QWORD *)a2 + 32) + 24LL) != 7
     && ((*((_DWORD *)a2 + 57) & 4) != 0 || (CurrentPointerId = ApiSetPointerPromotionGetCurrentPointerId()) != 0) )
   {
-    v4 = (CPointerInfoNode *)*((_QWORD *)a2 + 30);
+    v4 = (const struct CPointerInfoNode *)*((_QWORD *)a2 + 30);
     for ( i = 0; ; ++i )
     {
       v6 = *((unsigned int *)a2 + 12);
@@ -46,7 +46,7 @@ const struct CPointerInfoNode *__fastcall CTouchProcessor::FindNodeForPointerPro
       {
         return v4;
       }
-      v4 = (CPointerInfoNode *)((char *)v4 + 520);
+      v4 = (const struct CPointerInfoNode *)((char *)v4 + 520);
     }
   }
   return 0LL;

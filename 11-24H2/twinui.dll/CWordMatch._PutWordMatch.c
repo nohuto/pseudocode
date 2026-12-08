@@ -36,7 +36,13 @@ __int64 __fastcall CWordMatch::_PutWordMatch(CWordMatch *this, __int64 a2, const
         {
           lpStringSource = 0LL;
           pv = 0LL;
-          if ( (int)_AllocStringWorker<CTCoAllocPolicy>(v6, a2, a3, (unsigned int)a2, lpStringValue, &pv) >= 0 )
+          if ( (int)_AllocStringWorker<CTCoAllocPolicy>(
+                      v6,
+                      a2,
+                      a3,
+                      (struct _TOKEN_SECURITY_ATTRIBUTE_V1 *)(unsigned int)a2,
+                      lpStringValue,
+                      &pv) >= 0 )
           {
             v7 = CKoreanDecomposition::DecomposeKoreanForPrefixMatch(
                    g_koreanDecomposition,

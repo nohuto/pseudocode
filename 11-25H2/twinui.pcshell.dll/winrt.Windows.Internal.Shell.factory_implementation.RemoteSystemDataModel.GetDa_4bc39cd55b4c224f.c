@@ -64,11 +64,11 @@ __int64 __fastcall winrt::Windows::Internal::Shell::factory_implementation::Remo
   volatile signed __int32 *v37; // [rsp+C8h] [rbp+Fh]
   _OWORD v38[4]; // [rsp+D0h] [rbp+17h] BYREF
   volatile signed __int32 *v39; // [rsp+120h] [rbp+67h] BYREF
-  __int64 (__fastcall ***v40)(_QWORD, void *, __int64 *); // [rsp+128h] [rbp+6Fh] BYREF
+  struct IUnknown v40; // [rsp+128h] [rbp+6Fh] BYREF
   void (__fastcall ***v41)(_QWORD, void *, __int64 *); // [rsp+130h] [rbp+77h] BYREF
   volatile signed __int32 *v42; // [rsp+138h] [rbp+7Fh] BYREF
 
-  v40 = (__int64 (__fastcall ***)(_QWORD, void *, __int64 *))a2;
+  v40.lpVtbl = (IUnknownVtbl *)a2;
   v25 = 0;
   v20 = 0LL;
   v21 = 0LL;
@@ -102,9 +102,9 @@ __int64 __fastcall winrt::Windows::Internal::Shell::factory_implementation::Remo
   winrt::hstring::hstring((winrt::hstring *)&v42, L"RemoteSystemProvider");
   Util::FileMappingHelpers::ReadBufferFromSharedMemory((_BYTE *)(a1 + 136), (__int64 *)&v40, v6, (__int64 *)&v42);
   winrt::handle_type<winrt::impl::hstring_traits>::close(&v42);
-  if ( v40 )
+  if ( v40.lpVtbl )
   {
-    NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v40);
+    NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v40);
     v10 = winrt::impl::consume_Windows_Storage_Streams_IBuffer<winrt::Windows::Storage::Streams::IBuffer>::data(&v40);
     RemoteSystemData::DeserializeValueSet(&v26, v10, NetworkConnectivityLevel);
     v27 = 0LL;

@@ -512,7 +512,7 @@ LABEL_17:
       CurrentPrcb->ClockTimerState.OneShotState = KClockTimerOneShotRearmRequired;
       KiClockOwnerOneShotRequestState = 2;
       KiClockOwnerOneShotRequest = 0LL;
-      KiCancelClockTimer((__int64)CurrentPrcb, 2, 0);
+      KiCancelClockTimer(CurrentPrcb, 2, 0);
       v22 = v84;
       if ( !(_DWORD)KiIrqlFlags )
       {

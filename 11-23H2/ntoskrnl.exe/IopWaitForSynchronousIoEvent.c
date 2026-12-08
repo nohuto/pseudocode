@@ -26,7 +26,7 @@ __int64 __fastcall IopWaitForSynchronousIoEvent(PIRP Irp, char a2, char a3, _DWO
     }
     if ( a3
       || (*(_DWORD *)(&KeGetCurrentThread()[1].SwapListEntry + 1) & 1) != 0
-      || IopCheckIrpCancelled((__int64)a4, (__int64)Irp) )
+      || IopCheckIrpCancelled((__int64)a4, Irp) )
     {
       IopCancelAlertedRequest(a4, Irp);
       return (unsigned int)-1073741536;

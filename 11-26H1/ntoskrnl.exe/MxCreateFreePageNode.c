@@ -24,7 +24,7 @@ unsigned __int64 __fastcall MxCreateFreePageNode(
   _RTL_BALANCED_NODE *v12; // rbx
   PRTL_BALANCED_NODE v13; // rdx
   _RTL_BALANCED_NODE *v14; // rax
-  __int64 v15; // r9
+  unsigned __int64 v15; // r9
   unsigned __int64 v16; // r13
   _RTL_BALANCED_NODE *SplitDescriptor; // rbx
   int v18; // r14d
@@ -36,7 +36,7 @@ unsigned __int64 __fastcall MxCreateFreePageNode(
   unsigned int v24; // ecx
   _RTL_BALANCED_NODE *v25; // r10
   _RTL_BALANCED_NODE *v26; // rax
-  __int64 v27; // [rsp+70h] [rbp+8h]
+  unsigned __int64 v27; // [rsp+70h] [rbp+8h]
 
   v5 = a3;
   v6 = a2;

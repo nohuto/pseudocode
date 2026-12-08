@@ -18,7 +18,7 @@ void __fastcall CMonitorManager::OnPowerStateChanged(CMonitorManager *this, unsi
 {
   __int64 v4; // rcx
   _QWORD *v5; // rax
-  __int64 *Next; // rax
+  struct IAudioEndpointVolumeCallback **Next; // rax
   __int64 v7; // rbx
   const wchar_t *v8; // rax
   __int64 v9; // r10
@@ -28,11 +28,11 @@ void __fastcall CMonitorManager::OnPowerStateChanged(CMonitorManager *this, unsi
   __int64 v13; // [rsp+50h] [rbp+8h] BYREF
   _QWORD *v14; // [rsp+60h] [rbp+18h] BYREF
 
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x30u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, a2);
+    WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x30u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, a2);
   }
   lpCriticalSection = (LPCRITICAL_SECTION)((char *)this + 72);
   v12 = 0;
@@ -41,12 +41,14 @@ void __fastcall CMonitorManager::OnPowerStateChanged(CMonitorManager *this, unsi
   v14 = v5;
   while ( v5 )
   {
-    Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(v4, &v14);
+    Next = (struct IAudioEndpointVolumeCallback **)ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(
+                                                     v4,
+                                                     &v14);
     ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v13, *Next);
     v7 = v13;
-    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v8 = (const wchar_t *)std::wstring::c_str(v13 + 136);
       WPP_SF_SS(*(_QWORD *)(v9 + 16), 0x31u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v8, v10);

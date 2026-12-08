@@ -44,10 +44,6 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStUnmapVirtualRegion(
   unsigned __int64 v16; // r14
   __int64 v17; // r8
   int v18; // ebx
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
   struct _KTHREAD *CurrentThread; // rax
   __int64 retaddr; // [rsp+48h] [rbp+0h]
 
@@ -112,7 +108,7 @@ LABEL_9:
     }
     if ( KiIrqlFlags )
     {
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v16);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v16);
     }
     __writecr8(v16);
     if ( v18 )
@@ -161,7 +157,7 @@ LABEL_31:
     if ( CurrentThread->SpecialApcDisable++ == -1
       && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      KiCheckForKernelApcDelivery(v20, v19, v21, v22);
+      KiCheckForKernelApcDelivery();
     }
   }
 }

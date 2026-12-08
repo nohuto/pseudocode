@@ -55,7 +55,7 @@ __int64 __fastcall RetailDemoExperienceManager::SubscribeToServices(
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 416));
   v32 = v4;
   v5 = (char *)this + 176;
-  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 22, (__int64)a2);
+  wil::com_ptr_t<IServiceProvider,wil::err_exception_policy>::operator=((__int64 *)this + 22, a2);
   try
   {
     v6 = *(_QWORD *)v5;
@@ -192,7 +192,7 @@ __int64 __fastcall RetailDemoExperienceManager::SubscribeToServices(
     return (unsigned int)wil::details::in1diag3::Return_CaughtException(
                            retaddr,
                            (void *)0x300,
-                           (unsigned int)"pcshell\\twinui\\experiencemanagers\\lib\\retaildemoexperiencemanager.cpp",
+                           (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\retaildemoexperiencemanager.cpp",
                            v24);
   }
   return result;

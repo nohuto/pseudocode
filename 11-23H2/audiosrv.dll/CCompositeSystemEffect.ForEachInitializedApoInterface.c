@@ -31,7 +31,9 @@ __int64 __fastcall CCompositeSystemEffect::ForEachInitializedApoInterface(__int6
   while ( 1 )
   {
     v13 = v2 - v3 - 1;
-    v6 = *(_OWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](a1 + 88, v3);
+    v6 = *(_OWORD *)ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](
+                      (struct _GUID *)(a1 + 88),
+                      v3);
     v14 = *(_QWORD *)ATL::CSimpleArray<Microsoft::WRL::ComPtr<IAudioProcessingObject>,ATL::CSimpleArrayEqualHelper<Microsoft::WRL::ComPtr<IAudioProcessingObject>>>::operator[](
                        a1 + 104,
                        v3);

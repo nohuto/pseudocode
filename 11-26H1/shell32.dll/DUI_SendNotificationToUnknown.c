@@ -11,9 +11,9 @@ void __fastcall DUI_SendNotificationToUnknown(struct IUnknown *a1, __int64 a2)
 {
   struct IUnknownVtbl *lpVtbl; // rax
   const struct _GUID *v4; // rcx
-  __int64 v5; // r8
+  TRACEHANDLE Logger; // r8
   const struct _GUID *v6; // rcx
-  __int64 v7; // r8
+  TRACEHANDLE v7; // r8
   __int64 v8; // [rsp+30h] [rbp+8h] BYREF
 
   lpVtbl = a1->lpVtbl;
@@ -23,14 +23,14 @@ void __fastcall DUI_SendNotificationToUnknown(struct IUnknown *a1, __int64 a2)
          &GUID_1d3293bc_ec01_400f_8179_8de5d53abeb7,
          &v8) >= 0 )
   {
-    v5 = *((_QWORD *)WPP_GLOBAL_Control + 7);
-    if ( v5 )
+    Logger = WPP_GLOBAL_Control[1].Logger;
+    if ( Logger )
     {
-      ShellPrivateTraceEvent(v4, 5, v5, 1);
+      ShellPrivateTraceEvent(v4, 5, Logger, 1);
     }
     (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v8 + 32LL))(v8, a2);
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
-    v7 = *((_QWORD *)WPP_GLOBAL_Control + 7);
+    v7 = WPP_GLOBAL_Control[1].Logger;
     if ( v7 )
     {
       ShellPrivateTraceEvent(v6, 5, v7, 2);

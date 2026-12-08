@@ -15,6 +15,7 @@ __int64 __fastcall NtfsAllocateReservedStacksForNestingLevel(__int64 a1, unsigne
   _QWORD *PoolWithTag; // r14
   __int64 v8; // rsi
   __int64 i; // rsi
+  __int64 v10; // rcx
 
   v2 = a2;
   CalloutStack = -1073741823;
@@ -63,9 +64,10 @@ __int64 __fastcall NtfsAllocateReservedStacksForNestingLevel(__int64 a1, unsigne
   {
     for ( i = 0LL; (unsigned int)i < *(_DWORD *)a1; i = (unsigned int)(i + 1) )
     {
-      if ( PoolWithTag[i] )
+      v10 = PoolWithTag[i];
+      if ( v10 )
       {
-        KeFreeCalloutStack();
+        KeFreeCalloutStack(v10);
       }
     }
     ExFreePoolWithTag(PoolWithTag, 0);

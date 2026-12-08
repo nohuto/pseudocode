@@ -87,7 +87,7 @@ void __fastcall IopLiveDumpProcessCorralStateChange(__int64 a1, __int64 a2)
               while ( v14 != v13 );
               if ( (v13 & 0x200000) != 0 )
               {
-                KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
             }
             _enable();

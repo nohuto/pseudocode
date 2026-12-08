@@ -87,7 +87,7 @@ __int64 __fastcall PipCreateComputerId(void *a1, void *a2, __int64 a3, unsigned 
       Class5Guid = RtlGenerateClass5Guid(&NamespaceGuid, Data, DataSize - 2, v21);
       if ( Class5Guid >= 0 )
       {
-        Class5Guid = PnpStringFromGuid((int *)v20, SourceString);
+        Class5Guid = PnpStringFromGuid(v20, SourceString);
         if ( Class5Guid >= 0 )
         {
           RtlInitUnicodeString(&DestinationString, SourceString);

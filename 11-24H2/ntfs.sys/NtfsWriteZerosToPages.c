@@ -115,7 +115,7 @@ LABEL_23:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v10, 0xC000009A, 0x5091Fu);
         }
-        NtfsRaiseStatusInternal(v10, -1073741670, 0, 0, 330015LL);
+        NtfsRaiseStatusInternal((_LIST_ENTRY *)v10, 0xC000009A, 0LL, 0LL, 330015LL);
       }
       RtlFillNonVolatileMemory(*(PVOID *)(*(_QWORD *)(*(_QWORD *)(v10 + 96) + 1432LL) + 32LL), v20, v19, 0, 3u);
       MmUnmapIoSpace(v20, v19);

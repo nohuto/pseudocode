@@ -24,7 +24,7 @@ __int64 __fastcall CreationThreadDispatcher::RunSync<_lambda_8f2a2ffc4d06e565a80
   __int64 v9; // rdx
   int v10; // eax
   int v12; // [rsp+20h] [rbp-20h] BYREF
-  _QWORD v13[3]; // [rsp+28h] [rbp-18h] BYREF
+  tagRECT v13; // [rsp+28h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
   __int64 v15; // [rsp+60h] [rbp+20h] BYREF
   volatile signed __int32 *v16; // [rsp+70h] [rbp+30h] BYREF
@@ -36,8 +36,7 @@ __int64 __fastcall CreationThreadDispatcher::RunSync<_lambda_8f2a2ffc4d06e565a80
   if ( v3 >= 0 )
   {
     v12 = *a2;
-    v13[0] = *((_QWORD *)a2 + 1);
-    v13[1] = *((_QWORD *)a2 + 2);
+    v13 = *(tagRECT *)(a2 + 2);
     *((_QWORD *)a2 + 1) = 0LL;
     *((_QWORD *)a2 + 2) = 0LL;
     v5 = Microsoft::WRL::Details::Make<CAsyncCallbackWithLambda<_lambda_70db04ee97ce611edc9e35899f670330_>,_lambda_70db04ee97ce611edc9e35899f670330_>(
@@ -52,7 +51,7 @@ __int64 __fastcall CreationThreadDispatcher::RunSync<_lambda_8f2a2ffc4d06e565a80
       v16 = 0LL;
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IPrivilegedSizeConstraintsOperations,Microsoft::WRL::FtmBase>::Release(v7);
     }
-    __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ((__int64)v13);
+    __1__shared_ptr_V__unique_any_t_V__event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil___wil___std__QEAA_XZ(&v13);
     if ( v6 )
     {
       v10 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v15 + 24LL))(v15, v6);

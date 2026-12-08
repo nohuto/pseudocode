@@ -23,7 +23,7 @@
 void __fastcall MiPfnReferenceCountIsZero(ULONG_PTR a1, ULONG_PTR a2)
 {
   __int64 v4; // rcx
-  unsigned __int64 v5; // rdx
+  ULONG_PTR v5; // rdx
   __int64 v6; // rax
   unsigned int v7; // edx
   _KPROCESS *Process; // r8
@@ -50,7 +50,7 @@ void __fastcall MiPfnReferenceCountIsZero(ULONG_PTR a1, ULONG_PTR a2)
     {
       MiReleasePageFileInfo(*((_QWORD *)qword_140E30108 + ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL)), v12, 1);
     }
-    MiInsertPageInFreeOrZeroedList(a2);
+    MiInsertPageInFreeOrZeroedList(a2, 2);
   }
   else
   {

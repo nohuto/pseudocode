@@ -28,7 +28,7 @@ __int64 __fastcall TtmiCreateTerminal(__int64 a1, int a2, char a3, _QWORD *a4, _
   int v15; // r8d
   int v16; // edx
   int v17; // eax
-  char *v18; // rbx
+  _DWORD *v18; // rbx
   _QWORD *v19; // rsi
   _QWORD *v20; // rdx
   int inserted; // eax
@@ -70,30 +70,30 @@ LABEL_3:
     v16 = 753;
     goto LABEL_3;
   }
-  v18 = (char *)SiloContext;
+  v18 = SiloContext;
   PsReferenceSiloContext(SiloContext);
   memset_0(v18, 0, 0x120uLL);
-  *((_DWORD *)v18 + 6) = 1416459348;
-  *((_DWORD *)v18 + 7) = v12;
+  v18[6] = 1416459348;
+  v18[7] = v12;
   if ( (_DWORD)v12 )
   {
-    *((_DWORD *)v18 + 10) = 1;
-    *((_DWORD *)v18 + 69) = 1;
-    *((_DWORD *)v18 + 12) = 2;
+    v18[10] = 1;
+    v18[69] = 1;
+    v18[12] = 2;
     *((_QWORD *)v18 + 9) = 300000000LL;
   }
   else
   {
-    *((_DWORD *)v18 + 10) = 3;
-    *((_DWORD *)v18 + 69) = 3;
-    *((_DWORD *)v18 + 12) = 0;
-    *((_DWORD *)v18 + 9) |= 0x10u;
-    v18 = (char *)SiloContext;
+    v18[10] = 3;
+    v18[69] = 3;
+    v18[12] = 0;
+    v18[9] |= 0x10u;
+    v18 = SiloContext;
     *((_QWORD *)SiloContext + 10) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
     TtmiUpdateActiveTerminalCount((_DWORD *)a1, 1, 26);
   }
-  KeInitializeTimer((PKTIMER)(v18 + 88));
-  KeInitializeDpc((PRKDPC)(v18 + 152), TtmpScheduledEvaluationDpc, v18);
+  KeInitializeTimer((PKTIMER)(v18 + 22));
+  KeInitializeDpc((PRKDPC)(v18 + 38), (PKDEFERRED_ROUTINE)TtmpScheduledEvaluationDpc, v18);
   *((_QWORD *)v18 + 27) = 0LL;
   *((_QWORD *)v18 + 29) = TtmpScheduledEvaluationWorker;
   *((_QWORD *)v18 + 30) = v18;

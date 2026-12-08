@@ -51,7 +51,7 @@ winrt::impl::implements_delegate_base **__fastcall winrt::Windows::Internal::She
     if ( !*(_QWORD *)(a1 + 144) )
     {
       DashboardAppExtension = (__int64 *)anonymous_namespace_::FindDashboardAppExtension((winrt::Windows::Foundation::IUnknown *)&v7);
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(a1 + 144), DashboardAppExtension);
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)(a1 + 144), DashboardAppExtension);
       if ( v7 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v7);

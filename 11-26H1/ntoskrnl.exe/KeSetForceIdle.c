@@ -25,7 +25,7 @@ void KeSetForceIdle()
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&PerformanceCounter);
+      KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&PerformanceCounter);
     }
     while ( KiForceIdleLock );
   }
@@ -62,7 +62,7 @@ LABEL_6:
     while ( v5 != v4 );
     if ( (v4 & 0x200000) != 0 )
     {
-      KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+      KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
     }
   }
   _enable();

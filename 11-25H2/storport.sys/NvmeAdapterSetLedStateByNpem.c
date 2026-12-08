@@ -24,7 +24,7 @@ __int64 __fastcall NvmeAdapterSetLedStateByNpem(_QWORD *a1, __int64 a2)
   v3 = 0;
   v13 = 0LL;
   v12 = 0;
-  result = NvmeGetNpemControlInterface(a1, &v13);
+  result = NvmeGetNpemControlInterface((_DEVICE_OBJECT *)a1, &v13);
   if ( (int)result >= 0 )
   {
     v5 = v13;

@@ -86,7 +86,7 @@ void *__fastcall SymCryptModExpWindowed(
   {
     do
     {
-      SymCryptModMul(a1, (__int64)v18);
+      SymCryptModMul((PKTIMER)a1, (__int64)v18);
       SymCryptScsTableStore((__int64)v30, v19++, v18);
     }
     while ( v19 < 1 << v11 );
@@ -109,7 +109,7 @@ void *__fastcall SymCryptModExpWindowed(
     v20 -= v11;
     v24 = SymCryptIntGetBits(a3, v20, v11);
     SymCryptScsTableLoad((__int64)v30, v24, v29);
-    SymCryptModMul(a1, (__int64)v18);
+    SymCryptModMul((PKTIMER)a1, (__int64)v18);
   }
   return SymCryptModElementCopy((__int64)a1, v18, a5);
 }

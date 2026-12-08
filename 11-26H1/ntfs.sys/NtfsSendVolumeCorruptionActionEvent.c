@@ -55,7 +55,7 @@ __int64 __fastcall NtfsSendVolumeCorruptionActionEvent(__int64 a1, __int64 a2)
       v4 = 1;
       v14 = 1;
     }
-    NtfsRepairGetVolumeId(a1, a2, 0, (__int64)&DestinationString, &v13);
+    NtfsRepairGetVolumeId(a1, a2, 0, &DestinationString, &v13);
     Length = DestinationString.Length;
     if ( !DestinationString.Length )
     {

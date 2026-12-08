@@ -22,7 +22,7 @@ __int64 __fastcall DXGVIRTUALGPUMANAGER_GPUP::InitializeVirtualGpuManager(
 
   if ( *((_DWORD *)this + 4) )
   {
-    WdLogSingleEntry0(3LL);
+    WdLogSingleEntry0(3LL, a2, a3);
     result = 3221225485LL;
     WdLogGlobalForLineNumber = 1301;
     return result;

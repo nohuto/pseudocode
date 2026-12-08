@@ -9,7 +9,7 @@
 
 unsigned __int8 __fastcall DXGDEVICE::HasContextWithHintType(ADAPTER_RENDER **this, enum _D3DKMT_CLIENTHINT a2)
 {
-  ADAPTER_RENDER **i; // rax
+  ADAPTER_RENDER *i; // rax
 
   if ( !ADAPTER_RENDER::IsCoreResourceSharedOwner(this[2]) )
   {
@@ -26,9 +26,9 @@ unsigned __int8 __fastcall DXGDEVICE::HasContextWithHintType(ADAPTER_RENDER **th
       0LL,
       0LL);
   }
-  for ( i = (ADAPTER_RENDER **)this[62]; ; i = (ADAPTER_RENDER **)*i )
+  for ( i = this[62]; ; i = *(ADAPTER_RENDER **)i )
   {
-    if ( i == this + 62 || !i )
+    if ( i == (ADAPTER_RENDER *)(this + 62) || !i )
     {
       return 0;
     }

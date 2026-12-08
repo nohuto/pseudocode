@@ -17,14 +17,14 @@
 
 WPP_TRACE_CONTROL_BLOCK **__fastcall IPSecDeleteOutboundSa(KSPIN_LOCK **a1, unsigned __int32 a2)
 {
-  __int64 v3; // rcx
-  __int64 v4; // rcx
+  KSPIN_LOCK *v3; // rcx
+  KSPIN_LOCK *v4; // rcx
   KSPIN_LOCK v6; // rcx
   int v7; // edx
   __int64 v8; // rcx
 
-  v3 = (__int64)*a1;
-  if ( *(_DWORD *)(v3 + 116) == 5 )
+  v3 = *a1;
+  if ( *((_DWORD *)v3 + 29) == 5 )
   {
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && WPP_GLOBAL_Control->Level >= 4u
@@ -32,19 +32,19 @@ WPP_TRACE_CONTROL_BLOCK **__fastcall IPSecDeleteOutboundSa(KSPIN_LOCK **a1, unsi
     {
       WPP_SF_(WPP_GLOBAL_Control->Logger, 0xEu, (__int64)&WPP_0fdae07fc5a33a6b3919493c6b65de19_Traceguids);
     }
-    v4 = (__int64)*a1;
+    v4 = *a1;
     if ( *((_DWORD *)*a1 + 30) == 4 )
     {
-      return IPSecTraceSaV4(v4, a2);
+      return IPSecTraceSaV4((__int64)v4, a2);
     }
     else
     {
-      return IPSecTraceSaV6(v4);
+      return IPSecTraceSaV6((__int64)v4);
     }
   }
   else
   {
-    IPSecRemoveOutboundSaFromTrafficIndex(v3);
+    IPSecRemoveOutboundSaFromTrafficIndex((__int64)v3);
     v6 = (*a1)[1];
     if ( v6 )
     {

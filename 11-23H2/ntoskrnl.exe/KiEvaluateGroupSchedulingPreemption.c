@@ -93,7 +93,7 @@ LABEL_7:
     }
     while ( v21 );
     if ( v5
-      && KiIsThreadConstrainedBySchedulingGroup(a2)
+      && KiIsThreadConstrainedBySchedulingGroup((struct _KTHREAD *)a2)
       && (*(_DWORD *)(a2 + 120) & 0xC00) == 0
       && KiShouldPreemptionBeDeferred(v22) )
     {

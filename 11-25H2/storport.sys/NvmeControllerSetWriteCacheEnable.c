@@ -61,6 +61,6 @@ __int64 __fastcall NvmeControllerSetWriteCacheEnable(_SLIST_HEADER *SystemArgume
   {
     v2 = -1073741637;
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)v5);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, v5);
   return v2;
 }

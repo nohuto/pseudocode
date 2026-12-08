@@ -163,7 +163,7 @@ LABEL_49:
     *(_QWORD *)(v5 + 456) = *(_QWORD *)(a2 + 64);
   }
 LABEL_17:
-  KxReleaseQueuedSpinLock((signed __int64)v31);
+  KxReleaseQueuedSpinLock(v31);
   OldIrql = v31[0].OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -188,6 +188,6 @@ LABEL_17:
   }
   else if ( ready )
   {
-    KeReleaseSemaphoreEx(*(_QWORD *)(v5 + 32), 0, ready);
+    KeReleaseSemaphoreEx(*(_KSEMAPHORE **)(v5 + 32), 0, ready);
   }
 }

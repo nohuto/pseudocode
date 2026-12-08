@@ -27,9 +27,9 @@ void __fastcall CMVPEditControl::~CMVPEditControl(CMVPEditControl *this)
   SafeDestroyWindow((HWND *)this + 45);
   SafeDestroyWindow((HWND *)this + 44);
   SafeDestroyWindow((HWND *)this + 43);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 46);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 47);
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 48);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 46);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 47);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 48);
   v2 = *((_QWORD *)this + 50);
   *((_QWORD *)this + 50) = 0LL;
   if ( v2 )

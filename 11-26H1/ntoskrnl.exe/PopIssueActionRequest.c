@@ -94,7 +94,7 @@ __int64 __fastcall PopIssueActionRequest(__int64 a1, __int64 a2, __int64 a3, str
   PopAcquireAwaymodeLock(a1, a2, a3, a4);
   PopReadSystemAwayModePolicy();
   v8 = 1;
-  if ( (byte_140F11E30 || byte_140F11E31)
+  if ( word_140F11E30
     && v6 == PowerActionSleep
     && v4 < PowerSystemHibernate
     && (dword_140F11134 & 0xFFFFFFFA) == 0
@@ -103,7 +103,7 @@ __int64 __fastcall PopIssueActionRequest(__int64 a1, __int64 a2, __int64 a3, str
     v9 = 0;
     if ( !dword_140F11E38 )
     {
-      if ( byte_140F11E31 )
+      if ( HIBYTE(word_140F11E30) )
       {
         if ( (PopSimulate & 0x4000000) != 0 )
         {
@@ -185,9 +185,9 @@ __int64 __fastcall PopIssueActionRequest(__int64 a1, __int64 a2, __int64 a3, str
     {
       if ( !v27 )
       {
-        goto LABEL_43;
+        goto LABEL_42;
       }
-      goto LABEL_44;
+      goto LABEL_43;
     }
   }
   else
@@ -206,10 +206,10 @@ __int64 __fastcall PopIssueActionRequest(__int64 a1, __int64 a2, __int64 a3, str
     qword_140F11708 = KeQueryPerformanceCounter(0LL).QuadPart;
     PopEnableSystemSleepCheckpoint();
     PopCheckpointSystemSleep(1);
-LABEL_43:
+LABEL_42:
     PopSetSleepMarker(1);
   }
-LABEL_44:
+LABEL_43:
   if ( v13 )
   {
     v17 = PopTransitionSystemPowerState(v6, v4, v14);

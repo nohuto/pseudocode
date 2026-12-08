@@ -65,7 +65,7 @@ __int64 __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted_::_1_
   if ( v4 )
   {
     tip::details::test_common_data<0>::end_update(v4 + 8);
-    std::shared_ptr<PeoplePaneViewInfo>::reset(a2 + 6);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a2 + 3);
   }
   v6 = (std::_Ref_count_base *)a2[7];
   if ( v6 )
@@ -93,7 +93,7 @@ __int64 __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted_::_1_
   if ( v11 )
   {
     tip::details::test_common_data<0>::end_update(v11 + 8);
-    std::shared_ptr<PeoplePaneViewInfo>::reset(a2 + 6);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a2 + 3);
   }
   v13 = (std::_Ref_count_base *)a2[7];
   if ( v13 )
@@ -120,7 +120,7 @@ __int64 __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted_::_1_
   if ( v17 )
   {
     tip::details::test_common_data<0>::end_update(v17 + 8);
-    std::shared_ptr<PeoplePaneViewInfo>::reset(a2 + 6);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a2 + 3);
   }
   v19 = (std::_Ref_count_base *)a2[7];
   if ( v19 )
@@ -154,7 +154,7 @@ __int64 __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted_::_1_
   if ( v23 )
   {
     tip::details::test_common_data<0>::end_update(v23 + 8);
-    std::shared_ptr<PeoplePaneViewInfo>::reset(a2 + 6);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a2 + 3);
   }
   v25 = (std::_Ref_count_base *)a2[7];
   if ( v25 )
@@ -164,7 +164,7 @@ __int64 __fastcall TouchEdgeGestureProcessor::InputGestureOperationStarted_::_1_
   tip::tip_test<_tip_LoadCustomVDWallpaperWithGesturePerfTest>::complete(a2 + 9);
   if ( v20 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a2 + 49);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((RTL_SRWLOCK *)a2 + 49);
   }
   return 0LL;
 }

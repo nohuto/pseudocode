@@ -42,7 +42,7 @@ __int64 __fastcall CThumbnailLookupTable::SetImageToDraw(
         *(_BYTE *)(v7 + v12 + 96) = a5;
         if ( a6 )
         {
-          SafeRelease<IUpdatableItemSet>((__int64 *)(v12 + 104));
+          SafeRelease<IUpdatableItemSet>((IUnknown *)(v12 + 104));
           (**a6)(a6, &GUID_def20f93_74e9_4beb_9b81_11002e93a2d3, v12 + 104);
         }
         v13 = *(_DWORD *)(v12 + 4);

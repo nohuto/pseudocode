@@ -245,7 +245,7 @@ LABEL_57:
 LABEL_59:
       if ( *((_WORD *)FileInformation + 10) == 92 || *((_QWORD *)FileInformation + 1) )
       {
-        FinalStatus = IopOpenLinkOrRenameTarget(&v39, (__int64)v23, (__int64)FileInformation, FileObject);
+        FinalStatus = IopOpenLinkOrRenameTarget(&v39, v23, (__int64)FileInformation, FileObject);
         if ( FinalStatus < 0 )
         {
           --v23->CurrentLocation;

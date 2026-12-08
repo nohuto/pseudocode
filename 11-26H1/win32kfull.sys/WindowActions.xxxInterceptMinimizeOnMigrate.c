@@ -115,7 +115,7 @@ void __fastcall WindowActions::xxxInterceptMinimizeOnMigrate(
             2,
             &v30,
             (int *)a3,
-            (int *)&v31) )
+            &v31) )
     {
       Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3);
       return;
@@ -160,5 +160,5 @@ void __fastcall WindowActions::xxxInterceptMinimizeOnMigrate(
       v31.workArea.right - v31.workArea.left,
       v31.workArea.bottom - v31.workArea.top);
   }
-  xxxSendMessage(this, 838LL, 0LL, &v31);
+  xxxSendMessage((_SLIST_HEADER **)this, 838LL, 0LL, (void **)&v31);
 }

@@ -30,11 +30,11 @@ __int64 __fastcall CAudioSession::SetAllVolumes(
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
   v6 = (unsigned int)a2;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
-    WPP_SF_dS(*((_QWORD *)WPP_GLOBAL_Control + 2), a2, (__int64)a3, a2, *((const wchar_t **)this + 82));
+    WPP_SF_dS(WPP_GLOBAL_Control->Logger, a2, (__int64)a3, a2, *((const wchar_t **)this + 82));
   }
   v9 = 0;
   if ( (_DWORD)v6 )

@@ -21,7 +21,7 @@ __int64 __fastcall RaidUnitStorageTcgResetState(__int64 a1, _IRP *a2)
   int v9; // r9d
   const wchar_t *v10; // rbx
   int v12; // [rsp+B0h] [rbp-58h]
-  __int128 v13; // [rsp+B8h] [rbp-50h] BYREF
+  UNICODE_STRING v13; // [rsp+B8h] [rbp-50h] BYREF
   char v14[32]; // [rsp+C8h] [rbp-40h] BYREF
 
   v13 = 0LL;
@@ -43,7 +43,7 @@ __int64 __fastcall RaidUnitStorageTcgResetState(__int64 a1, _IRP *a2)
   if ( TcgProperties < 0 )
   {
     v12 = *(_DWORD *)(a1 + 96);
-    RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), (__int64)&v13);
+    RaidDriverGetName(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL), &v13);
     v6 = *(_QWORD *)(a1 + 24);
     if ( (byte_1C0093A07 & 4) != 0 )
     {
@@ -65,7 +65,7 @@ __int64 __fastcall RaidUnitStorageTcgResetState(__int64 a1, _IRP *a2)
         SBYTE2(v12),
         a1 + 2024,
         v8,
-        *((const wchar_t **)&v13 + 1),
+        v13.Buffer,
         (const char *)(a1 + 160),
         (const char *)(a1 + 169),
         (const char *)(a1 + 186),

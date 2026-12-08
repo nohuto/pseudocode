@@ -36,12 +36,12 @@ __int64 __fastcall MiWaitForCollidedFaultComplete(
 {
   __int64 v8; // rax
   __int64 v9; // r13
-  ULONG_PTR v10; // rbp
+  _KLOCK_ENTRY *v10; // rbp
   _DWORD *v11; // r15
   unsigned __int8 v12; // r14
-  _QWORD *v13; // rsi
+  unsigned __int64 *v13; // rsi
   __int64 v14; // rcx
-  _QWORD *v15; // r12
+  unsigned __int64 *v15; // r12
   char v16; // bp
   unsigned __int8 *v18; // rdx
   unsigned int v19; // ebx
@@ -119,7 +119,7 @@ LABEL_54:
   if ( v14 )
   {
     v21 = KeAbPreAcquire(v14, 0LL);
-    v10 = (ULONG_PTR)v21;
+    v10 = (_KLOCK_ENTRY *)v21;
     v15 = v13;
     if ( v21 )
     {
@@ -135,7 +135,7 @@ LABEL_54:
   if ( v10 )
   {
     KeAbPreAcquire(*(_QWORD *)(v9 + 184), v10);
-    KeAbPostReleaseEx(*(_QWORD *)(v9 + 184), v10);
+    KeAbPostReleaseEx(*(_QWORD *)(v9 + 184), (ULONG_PTR)v10);
   }
   MiFreeInPageSupportBlock((PSLIST_ENTRY)(v9 - 32));
   if ( *v15 )

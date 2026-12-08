@@ -15,26 +15,26 @@
  *     ZwAllocateVirtualMemory
  */
 
-__int64 __fastcall RtlQueryProcessHeapInformation(__int64 a1)
+__int64 __fastcall RtlQueryProcessHeapInformation(PRTL_DEBUG_INFORMATION a1)
 {
-  unsigned __int64 v2; // rdi
-  unsigned __int64 v3; // rcx
+  SIZE_T v2; // rdi
+  SIZE_T CommitSize; // rcx
   unsigned int *v4; // r12
   int v5; // r15d
   _DWORD *v6; // rsi
-  unsigned __int64 v7; // rdi
-  unsigned __int64 v8; // rcx
-  __int64 v9; // rax
-  __int64 v10; // r14
+  SIZE_T v7; // rdi
+  SIZE_T v8; // rcx
+  SIZE_T v9; // rax
+  char *v10; // r14
   unsigned int i; // edx
   unsigned int *v12; // rdi
-  __int64 v13; // rax
+  PVOID SpecificHeap; // rax
   ULONG_PTR v14; // rcx
   unsigned int v15; // eax
   unsigned int v16; // esi
-  unsigned __int64 v17; // r14
-  unsigned __int64 v18; // rcx
-  __int64 v19; // rax
+  SIZE_T v17; // r14
+  SIZE_T v18; // rcx
+  SIZE_T OffsetFree; // rax
   _QWORD *v20; // r13
   ULONG_PTR v21; // r14
   __int64 v22; // rsi
@@ -45,7 +45,7 @@ __int64 __fastcall RtlQueryProcessHeapInformation(__int64 a1)
   __int64 v27; // rcx
   __int64 v28; // r9
   unsigned int k; // ecx
-  int v30; // edi
+  ULONG Flags; // edi
   int v31; // eax
   unsigned int v33; // [rsp+38h] [rbp-110h]
   PVOID BaseAddress; // [rsp+48h] [rbp-100h] BYREF
@@ -59,45 +59,48 @@ __int64 __fastcall RtlQueryProcessHeapInformation(__int64 a1)
   _QWORD v42[5]; // [rsp+88h] [rbp-C0h] BYREF
   _QWORD HeapInformation[2]; // [rsp+B0h] [rbp-98h] BYREF
   int v44; // [rsp+C0h] [rbp-88h]
-  __int64 (__fastcall *v45)(); // [rsp+C8h] [rbp-80h]
+  __int64 (__fastcall *v45)(__int64, _QWORD **); // [rsp+C8h] [rbp-80h]
   _QWORD *v46; // [rsp+D0h] [rbp-78h]
   ULONG_PTR v47; // [rsp+150h] [rbp+8h] BYREF
   ULONG_PTR RegionSize; // [rsp+158h] [rbp+10h] BYREF
   ULONG_PTR v49; // [rsp+160h] [rbp+18h] BYREF
   PVOID v50; // [rsp+168h] [rbp+20h] BYREF
 
-  *(_QWORD *)(a1 + 152) = NtCurrentPeb()->ProcessHeap;
+  a1->ProcessHeap = NtCurrentPeb()->ProcessHeap;
   v50 = 0LL;
   v47 = 0LL;
-  v2 = *(_QWORD *)(a1 + 72) + 8LL;
-  v3 = *(_QWORD *)(a1 + 80);
-  if ( v2 > v3 )
+  v2 = a1->OffsetFree + 8;
+  CommitSize = a1->CommitSize;
+  if ( v2 > CommitSize )
   {
-    if ( v2 > *(_QWORD *)(a1 + 88) )
+    if ( v2 > a1->ViewSize )
     {
       return 3221225495LL;
     }
-    v50 = (PVOID)(v3 + a1);
-    v47 = v2 - v3;
+    v50 = (char *)a1 + CommitSize;
+    v47 = v2 - CommitSize;
     if ( ZwAllocateVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &v50, 0LL, &v47, 0x1000u, 4u) < 0 )
     {
       return 3221225495LL;
     }
-    *(_QWORD *)(a1 + 80) += v47;
+    a1->CommitSize += v47;
   }
-  v4 = (unsigned int *)(a1 + *(_QWORD *)(a1 + 72));
-  *(_QWORD *)(a1 + 72) = v2;
+  v4 = (unsigned int *)((char *)a1 + a1->OffsetFree);
+  a1->OffsetFree = v2;
   if ( v4 )
   {
     *v4 = 0;
-    *(_QWORD *)(a1 + 112) = v4;
+    a1->Heaps = v4;
     RtlEnterCriticalSection(&RtlpProcessHeapsLock);
-    v5 = RtlpEnumProcessHeaps((__int64 (__fastcall *)(__int64, __int64))RtlpQueryProcessEnumHeapsRoutine, a1, 2);
+    v5 = RtlpEnumProcessHeaps(
+           (__int64 (__fastcall *)(__int64, __int64))RtlpQueryProcessEnumHeapsRoutine,
+           (__int64)a1,
+           2);
     if ( v5 < 0 )
     {
-      *(_QWORD *)(a1 + 112) = 0LL;
+      a1->Heaps = 0LL;
     }
-    else if ( (*(_BYTE *)(a1 + 64) & 8) != 0 )
+    else if ( (a1->Flags & 8) != 0 )
     {
       v6 = (_DWORD *)RtlpGlobalTagHeap;
       if ( !RtlpGlobalTagHeap || !*(_QWORD *)(RtlpGlobalTagHeap + 232) )
@@ -111,8 +114,8 @@ LABEL_10:
             break;
           }
           v12 = &v4[24 * i];
-          v13 = *(_QWORD *)(a1 + 128);
-          if ( !v13 || v13 == *((_QWORD *)v12 + 1) )
+          SpecificHeap = a1->SpecificHeap;
+          if ( !SpecificHeap || SpecificHeap == *((PVOID *)v12 + 1) )
           {
             v14 = *((_QWORD *)v12 + 1);
             RegionSize = v14;
@@ -126,31 +129,31 @@ LABEL_10:
             }
             v35 = 0LL;
             v49 = 0LL;
-            v17 = *(_QWORD *)(a1 + 72) + ((v16 + 7) & 0xFFFFFFF8);
-            v18 = *(_QWORD *)(a1 + 80);
+            v17 = a1->OffsetFree + ((v16 + 7) & 0xFFFFFFF8);
+            v18 = a1->CommitSize;
             if ( v17 > v18 )
             {
-              if ( v17 > *(_QWORD *)(a1 + 88) )
+              if ( v17 > a1->ViewSize )
               {
                 goto LABEL_51;
               }
-              v35 = (PVOID)(v18 + a1);
+              v35 = (char *)a1 + v18;
               v49 = v17 - v18;
               if ( ZwAllocateVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &v35, 0LL, &v49, 0x1000u, 4u) < 0 )
               {
                 goto LABEL_51;
               }
-              *(_QWORD *)(a1 + 80) += v49;
+              a1->CommitSize += v49;
             }
-            v19 = *(_QWORD *)(a1 + 72);
-            v20 = (_QWORD *)(a1 + v19);
-            *(_QWORD *)(a1 + 72) = v17;
-            if ( !(a1 + v19) )
+            OffsetFree = a1->OffsetFree;
+            v20 = (HANDLE *)((char *)&a1->SectionHandleClient + OffsetFree);
+            a1->OffsetFree = v17;
+            if ( !(PRTL_DEBUG_INFORMATION)((char *)a1 + OffsetFree) )
             {
               v5 = -1073741801;
               goto LABEL_54;
             }
-            memset_thunk_772440563353939046((void *)(a1 + v19), 0, v16);
+            memset_thunk_772440563353939046((char *)a1 + OffsetFree, 0, v16);
             *((_QWORD *)v12 + 10) = v20;
             v21 = RegionSize;
             v22 = *(_QWORD *)(RegionSize + 328);
@@ -224,32 +227,32 @@ LABEL_31:
       }
       BaseAddress = 0LL;
       RegionSize = 0LL;
-      v7 = *(_QWORD *)(a1 + 72) + 96LL;
-      v8 = *(_QWORD *)(a1 + 80);
+      v7 = a1->OffsetFree + 96;
+      v8 = a1->CommitSize;
       if ( v7 > v8 )
       {
-        if ( v7 > *(_QWORD *)(a1 + 88) )
+        if ( v7 > a1->ViewSize )
         {
           goto LABEL_51;
         }
-        BaseAddress = (PVOID)(v8 + a1);
+        BaseAddress = (char *)a1 + v8;
         RegionSize = v7 - v8;
         if ( ZwAllocateVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, 0LL, &RegionSize, 0x1000u, 4u) < 0 )
         {
           goto LABEL_51;
         }
-        *(_QWORD *)(a1 + 80) += RegionSize;
+        a1->CommitSize += RegionSize;
       }
-      v9 = *(_QWORD *)(a1 + 72);
-      v10 = a1 + v9;
-      *(_QWORD *)(a1 + 72) = v7;
-      if ( a1 + v9 )
+      v9 = a1->OffsetFree;
+      v10 = (char *)a1 + v9;
+      a1->OffsetFree = v7;
+      if ( (PRTL_DEBUG_INFORMATION)((char *)a1 + v9) )
       {
-        memset_thunk_772440563353939046((void *)(a1 + v9), 0, 0x60uLL);
+        memset_thunk_772440563353939046((char *)a1 + v9, 0, 0x60uLL);
         *(_QWORD *)v10 = v6;
-        *(_DWORD *)(v10 + 8) = v6[28];
-        *(_WORD *)(v10 + 12) = 16;
-        *(_QWORD *)(v10 + 88) = RtlpGetHeapTag(v6);
+        *((_DWORD *)v10 + 2) = v6[28];
+        *((_WORD *)v10 + 6) = 16;
+        *((_QWORD *)v10 + 11) = RtlpGetHeapTag(v6);
         ++*v4;
         goto LABEL_10;
       }
@@ -262,16 +265,16 @@ LABEL_54:
 LABEL_39:
     if ( v5 >= 0 )
     {
-      v30 = *(_DWORD *)(a1 + 64);
-      if ( (v30 & 0x210) != 0 )
+      Flags = a1->Flags;
+      if ( (Flags & 0x210) != 0 )
       {
         memset_thunk_772440563353939046(HeapInformation, 0, 0x58uLL);
         HeapInformation[0] = -1LL;
-        HeapInformation[1] = *(_QWORD *)(a1 + 128);
+        HeapInformation[1] = a1->SpecificHeap;
         v45 = RtlpWalkCallbackRoutine;
         v46 = v42;
         v31 = 3;
-        if ( (v30 & 0x10) != 0 )
+        if ( (Flags & 0x10) != 0 )
         {
           v31 = 5;
         }

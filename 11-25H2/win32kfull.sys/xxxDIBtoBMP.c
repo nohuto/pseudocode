@@ -53,7 +53,7 @@ HSURF __fastcall xxxDIBtoBMP(struct tagBITMAPINFO *a1, __int64 a2, unsigned int 
   {
     return 0LL;
   }
-  BitmapBitsSize = GreGetBitmapBitsSize((__int64)a1);
+  BitmapBitsSize = GreGetBitmapBitsSize(a1);
   if ( !BitmapBitsSize )
   {
     return 0LL;

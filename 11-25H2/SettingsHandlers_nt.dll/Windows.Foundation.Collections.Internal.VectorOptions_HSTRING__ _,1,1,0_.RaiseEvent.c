@@ -69,7 +69,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::VectorOptions<HST
       if ( a2->Ptr )
       {
         v17.Ptr = a2->Ptr;
-        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef((__int64 *)&v17, v12);
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalAddRef(&v17, v12);
         v11 = v13;
       }
       if ( a2 != (RTL_SRWLOCK *)-8LL )

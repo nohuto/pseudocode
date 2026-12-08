@@ -17,14 +17,14 @@
  */
 
 __int64 __fastcall SHCreateFilterFromFullText(
-        __int64 a1,
+        const PROPERTYKEY *a1,
         const struct _GUID *a2,
         const unsigned __int16 *a3,
         IID *a4,
         void **a5)
 {
   int Instance; // ebx
-  GUID v10; // xmm0
+  GUID fmtid; // xmm0
   struct ICondition *v11; // rsi
   BOOL v12; // eax
   int v13; // r9d
@@ -38,7 +38,7 @@ __int64 __fastcall SHCreateFilterFromFullText(
   PROPERTYKEY v22; // [rsp+88h] [rbp-19h]
 
   *a5 = 0LL;
-  Instance = CEnumerableObjectCollection::CreateInstance(a1, a2, (void **)&v18);
+  Instance = CEnumerableObjectCollection::CreateInstance((__int64)a1, a2, (void **)&v18);
   if ( Instance >= 0 )
   {
     Instance = TextToCondition(a3, &v19);
@@ -52,9 +52,9 @@ __int64 __fastcall SHCreateFilterFromFullText(
                    (LPVOID *)&ppv);
       if ( Instance >= 0 )
       {
-        v10 = *(GUID *)a1;
-        v20.pid = *(_DWORD *)(a1 + 16);
-        v20.fmtid = v10;
+        fmtid = a1->fmtid;
+        v20.pid = a1->pid;
+        v20.fmtid = fmtid;
         v21 = PKEY_DateModified;
         v22 = PKEY_Size;
         Instance = ExpandWordWheelCondition(&v20, 3, v19, ppv, 0, v15, (void **)&v16);
@@ -72,12 +72,18 @@ __int64 __fastcall SHCreateFilterFromFullText(
               Instance = _AddConditionAttribute(v16, a3);
               if ( Instance >= 0 )
               {
-                if ( *(_DWORD *)(a1 + 16) != PKEY_WordWheel.pid
-                  || (v12 = IsEqualGUID((_QWORD *)a1, &PKEY_WordWheel), v13 = 7, !v12) )
+                if ( a1->pid != PKEY_WordWheel.pid || (v12 = IsEqualGUID(a1, &PKEY_WordWheel), v13 = 7, !v12) )
                 {
                   v13 = 6;
                 }
-                Instance = CFilterCondition::s_CreateInstance((const unsigned __int16 *)a2, 0LL, a1, v13, v16, a4, a5);
+                Instance = CFilterCondition::s_CreateInstance(
+                             (const unsigned __int16 *)a2,
+                             0LL,
+                             (__int64)a1,
+                             v13,
+                             v16,
+                             a4,
+                             a5);
               }
               ((void (__fastcall *)(struct ICondition *))v16->lpVtbl->Release)(v16);
             }

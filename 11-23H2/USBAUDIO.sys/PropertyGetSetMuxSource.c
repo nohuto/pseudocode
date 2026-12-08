@@ -62,7 +62,7 @@ LABEL_8:
     }
     return v7;
   }
-  if ( DeviceRequestPowerUp((__int64)Device) < 0 )
+  if ( DeviceRequestPowerUp(Device) < 0 )
   {
     return 3221225635LL;
   }

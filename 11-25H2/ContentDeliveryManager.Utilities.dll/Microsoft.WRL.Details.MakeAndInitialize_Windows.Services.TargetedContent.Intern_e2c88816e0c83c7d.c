@@ -23,9 +23,9 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Services:
   int v9; // edi
   Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransitionImpl *v10; // rax
   int v11; // r9d
-  __int64 v12; // rbx
+  PVOID Reserved1; // rbx
   Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransitionImpl *v14; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v15; // [rsp+40h] [rbp+8h] BYREF
+  HSTRING_HEADER v15; // [rsp+40h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v8 = (Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransitionImpl *)operator new(
@@ -35,25 +35,25 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Services:
   if ( v8 )
   {
     v10 = Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransitionImpl::TargetedContentTriggerStateTransitionImpl(v8);
-    v15 = 0LL;
+    v15.Reserved.Reserved1 = 0LL;
     Microsoft::WRL::ComPtr<Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl>::Attach(
-      &v15,
+      (__int64 *)&v15,
       (__int64)v10);
     v14 = 0LL;
     v11 = *a4;
-    v12 = v15;
+    Reserved1 = v15.Reserved.Reserved1;
     v9 = Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransitionImpl::RuntimeClassInitialize(
-           v15,
+           (__int64)v15.Reserved.Reserved1,
            *a2,
            *a3,
            v11);
     if ( v9 >= 0 )
     {
-      if ( v12 )
+      if ( Reserved1 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 8LL))(v12);
+        (*(void (__fastcall **)(PVOID))(*(_QWORD *)Reserved1 + 8LL))(Reserved1);
       }
-      *a1 = v12;
+      *a1 = (__int64)Reserved1;
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v15);
       v9 = 0;
     }

@@ -72,7 +72,7 @@ void __fastcall AlpcpFreeMessageFunction(_DWORD *P)
     v7 = 0LL;
 LABEL_8:
     ExDestroyHandle((__int64)v4, v5, v7);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
   }
   ExFreePoolWithTag(P, 0);
 }

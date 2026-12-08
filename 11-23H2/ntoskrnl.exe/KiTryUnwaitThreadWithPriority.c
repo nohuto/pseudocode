@@ -51,11 +51,11 @@ char __fastcall KiTryUnwaitThreadWithPriority(__int64 a1, __int64 a2, __int64 a3
       }
       *(_DWORD *)(v4 + 540) = (unsigned __int8)v9 | v14;
     }
-    v5 = KiSignalThread(a1, v4, a3, a2);
+    v5 = KiSignalThread((struct _KPRCB *)a1, v4, a3, a2);
     if ( v5 )
     {
       *(_BYTE *)(v4 + 645) = 0;
-      KiSetBasePriorityAndClearDecrement(v4, &v17, 0);
+      KiSetBasePriorityAndClearDecrement((PKTHREAD)v4, &v17, 0);
       KiAdjustRealtimePriorityFloor(v4, v9);
       if ( v9 != *(char *)(v4 + 195) )
       {

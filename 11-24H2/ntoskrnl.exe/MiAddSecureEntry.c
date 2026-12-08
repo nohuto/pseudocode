@@ -81,7 +81,7 @@ LABEL_8:
   {
     PoolMm[2] = a2 | 0x100;
   }
-  MiInsertVadEvent(a1, (unsigned __int64 *)PoolMm, 1);
+  MiInsertVadEvent(a1, (_SLIST_ENTRY *)PoolMm, 1);
   MiSetVadFlags(a1, 1, 1);
   return v11;
 }

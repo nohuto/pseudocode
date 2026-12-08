@@ -60,7 +60,7 @@ __int64 __fastcall ACPIBuildProcessThermalZoneCheckType(__int64 a1)
   {
     v7 = ACPIVerifyAndCopyFirmwareDependencies(*(__int64 **)(v1 + 760), a1 + 80, (_QWORD *)(v1 + 648));
     dword_140089668 = 0;
-    pszDest = 0;
+    pszDest[0] = 0;
     v8 = v7;
     FreeDataBuffs(a1 + 80, 1LL, v9);
     if ( v8 >= 0 )

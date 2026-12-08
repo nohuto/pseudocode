@@ -53,7 +53,7 @@ __int64 __fastcall RaidUnitCompleteIrpRequest(PIRP Irp, int a2)
   signed __int32 v29; // eax
   signed __int32 v30; // ett
   __int64 v31; // rcx
-  __int64 v32; // rdi
+  _IRP *v32; // rdi
   __int64 v33; // rcx
   __int64 v34; // [rsp+20h] [rbp-59h]
   __int64 v35; // [rsp+28h] [rbp-51h]
@@ -122,7 +122,7 @@ __int64 __fastcall RaidUnitCompleteIrpRequest(PIRP Irp, int a2)
     {
       v11 = 0;
     }
-    StorpTelemetryCollectPerfData(0LL, 0LL, DeviceExtension, (__int64)Irp, v11);
+    StorpTelemetryCollectPerfData(0LL, 0LL, DeviceExtension, Irp, v11);
   }
   if ( g_StorpTraceLoggingErrorDataEnabled && Irp->IoStatus.Status < 0 )
   {
@@ -140,7 +140,7 @@ __int64 __fastcall RaidUnitCompleteIrpRequest(PIRP Irp, int a2)
     v17 = _InterlockedExchange64((volatile __int64 *)(*(_QWORD *)(DeviceExtension + 32) + 16LL), QpcTimeStamp);
     if ( IoGetIoAttributionHandle(Irp, IoAttributionHandle) >= 0 )
     {
-      RaUnitAttributedIoComplete(DeviceExtension, (__int64)Irp, IoAttributionHandle[0], QpcTimeStamp, v17);
+      RaUnitAttributedIoComplete(DeviceExtension, Irp, IoAttributionHandle[0], QpcTimeStamp, v17);
     }
   }
   if ( (qword_140175460 & 0x2000) != 0 )
@@ -291,10 +291,10 @@ LABEL_18:
     }
     v40 = *(_QWORD *)v40;
     *(_QWORD *)(v31 + 8) = &v40;
-    v32 = result - 168;
+    v32 = (_IRP *)(result - 168);
     if ( IoGetIoAttributionHandle((PIRP)(result - 168), IoAttributionHandle) >= 0 )
     {
-      RaUnitAttributedIoDequeued(v33, v32, IoAttributionHandle[0]);
+      RaUnitAttributedIoDequeued(v33, (__int64)v32, IoAttributionHandle[0]);
     }
     RaidUnitSubmitIrpRequest(DeviceExtension, v32, 1);
   }

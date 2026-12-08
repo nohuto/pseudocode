@@ -12,34 +12,33 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall CCopyThread::GetUrlPolicyInformation(CCopyThread *this)
 {
-  LPVOID v2; // rcx
-  unsigned int *v3; // rbx
+  ULONGLONG Ptr; // rcx
+  ULONG *p_Size; // rbx
   __int64 v4; // rdi
   int v5; // [rsp+40h] [rbp-28h] BYREF
-  LPVOID ppv; // [rsp+48h] [rbp-20h] BYREF
-  _DWORD v7[2]; // [rsp+50h] [rbp-18h] BYREF
-  __int64 v8; // [rsp+58h] [rbp-10h] BYREF
+  _EVENT_DATA_DESCRIPTOR ppv; // [rsp+48h] [rbp-20h] BYREF
+  __int64 v7; // [rsp+58h] [rbp-10h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_CabMotWArrayFormat>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_CabMotWArrayFormat>::GetImpl'::`2'::impl);
-  ppv = 0LL;
-  CoCreateInstance(&CLSID_InternetZoneManager, 0LL, 1u, &GUID_79eac9ef_baf9_11ce_8c82_00aa004ba90b, &ppv);
-  v2 = ppv;
-  if ( ppv )
+  ppv.Ptr = 0LL;
+  CoCreateInstance(&CLSID_InternetZoneManager, 0LL, 1u, &GUID_79eac9ef_baf9_11ce_8c82_00aa004ba90b, (LPVOID *)&ppv);
+  Ptr = ppv.Ptr;
+  if ( ppv.Ptr )
   {
-    v7[0] = 3;
-    v7[1] = 4;
-    v3 = v7;
+    ppv.Size = 3;
+    ppv.Reserved = 4;
+    p_Size = &ppv.Size;
     while ( 1 )
     {
       v5 = 3;
       v4 = 140LL;
-      if ( *v3 != 3 )
+      if ( *p_Size != 3 )
       {
         v4 = 144LL;
       }
-      if ( (*(int (__fastcall **)(LPVOID, _QWORD, __int64, int *, int, _DWORD))(*(_QWORD *)v2 + 56LL))(
-             v2,
-             *v3,
+      if ( (*(int (__fastcall **)(ULONGLONG, _QWORD, __int64, int *, int, _DWORD))(*(_QWORD *)Ptr + 56LL))(
+             Ptr,
+             *p_Size,
              6150LL,
              &v5,
              4,
@@ -47,12 +46,12 @@ void __fastcall CCopyThread::GetUrlPolicyInformation(CCopyThread *this)
       {
         *(_DWORD *)((char *)this + v4) = v5;
       }
-      if ( ++v3 == (unsigned int *)&v8 )
+      if ( ++p_Size == (ULONG *)&v7 )
       {
         break;
       }
-      v2 = ppv;
+      Ptr = ppv.Ptr;
     }
   }
-  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&ppv);
+  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>(&ppv);
 }

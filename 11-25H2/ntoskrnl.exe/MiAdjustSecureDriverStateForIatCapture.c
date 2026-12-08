@@ -29,18 +29,16 @@ __int64 __fastcall MiAdjustSecureDriverStateForIatCapture(__int64 a1, int a2)
   unsigned __int64 v7; // rsi
   unsigned __int64 v8; // rdi
   unsigned __int64 v9; // rbp
-  __int64 v10; // rdx
-  __int64 v11; // r8
   __int64 *ProcessorFlushList; // rbx
-  unsigned __int64 v13; // rax
-  __int64 v14; // r14
-  int v15; // eax
+  unsigned __int64 v11; // rax
+  __int64 v12; // r14
+  int v13; // eax
   __int64 result; // rax
-  __int128 v17; // [rsp+30h] [rbp-38h] BYREF
-  unsigned __int64 v18; // [rsp+70h] [rbp+8h]
+  __int128 v15; // [rsp+30h] [rbp-38h] BYREF
+  unsigned __int64 v16; // [rsp+70h] [rbp+8h]
 
   v2 = *(_QWORD *)(a1 + 48);
-  v17 = 0LL;
+  v15 = 0LL;
   v3 = a2;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -60,7 +58,7 @@ __int64 __fastcall MiAdjustSecureDriverStateForIatCapture(__int64 a1, int a2)
   v7 = ((v2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v8 = 0LL;
   v9 = v7 + 8LL * ((*(_DWORD *)(a1 + 64) >> 12) + (unsigned int)((*(_DWORD *)(a1 + 64) & 0xFFF) != 0));
-  v18 = v9;
+  v16 = v9;
   MiLockWorkingSetSharedAtDpc((__int64)&unk_140E37FC0);
   if ( v3 )
   {
@@ -86,19 +84,19 @@ __int64 __fastcall MiAdjustSecureDriverStateForIatCapture(__int64 a1, int a2)
       }
       if ( ProcessorFlushList )
       {
-        MiFlushTbList(ProcessorFlushList, v10, v11);
+        MiFlushTbList((__int64)ProcessorFlushList);
       }
       MiUnlockPageTable((__int64)&unk_140E37FC0, v8);
     }
     v8 = ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     MiLockNestedPageTable((__int64)&unk_140E37FC0, v8);
 LABEL_15:
-    v13 = MI_READ_PTE_LOCK_FREE(v7);
-    if ( (v13 & 1) != 0 )
+    v11 = MI_READ_PTE_LOCK_FREE(v7);
+    if ( (v11 & 1) != 0 )
     {
-      v14 = (v13 >> 12) & 0xFFFFFFFFFFLL;
-      if ( *(__int64 *)(48 * v14 - 0x220000000000LL + 40) < 0
-        && (MiGetPagePrivilege(48 * v14 - 0x220000000000LL, 2, (unsigned __int64 *)&v17) & 1) != 0 )
+      v12 = (v11 >> 12) & 0xFFFFFFFFFFLL;
+      if ( *(__int64 *)(48 * v12 - 0x220000000000LL + 40) < 0
+        && (MiGetPagePrivilege(48 * v12 - 0x220000000000LL, 2, (unsigned __int64 *)&v15) & 1) != 0 )
       {
         if ( v3 )
         {
@@ -106,21 +104,21 @@ LABEL_15:
         }
         else
         {
-          v15 = KeSetPagePrivilege(v14, v2, &v17, 0x200u);
-          if ( v15 < 0 )
+          v13 = KeSetPagePrivilege(v12, v2, &v15, 0x200u);
+          if ( v13 < 0 )
           {
-            KeBugCheckEx(0x1Au, 0x51510uLL, 48 * v14 - 0x220000000000LL, v15, 0LL);
+            KeBugCheckEx(0x1Au, 0x51510uLL, 48 * v12 - 0x220000000000LL, v13, 0LL);
           }
         }
       }
-      v9 = v18;
+      v9 = v16;
     }
     v7 += 8LL;
     v2 += 4096LL;
   }
   if ( ProcessorFlushList )
   {
-    MiFlushTbList(ProcessorFlushList, v10, v11);
+    MiFlushTbList((__int64)ProcessorFlushList);
   }
   if ( v8 )
   {
@@ -130,8 +128,7 @@ LABEL_15:
   {
     MiReleaseProcessorFlushList();
   }
-  LOBYTE(v10) = CurrentIrql;
-  result = MiUnlockWorkingSetShared(&unk_140E37FC0, v10);
+  LOBYTE(result) = MiUnlockWorkingSetShared((__int64)&unk_140E37FC0, CurrentIrql);
   if ( !v3 )
   {
     qword_140E2DB28 = 0LL;

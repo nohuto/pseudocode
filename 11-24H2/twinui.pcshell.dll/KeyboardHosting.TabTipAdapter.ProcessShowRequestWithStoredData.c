@@ -64,7 +64,7 @@ __int64 __fastcall KeyboardHosting::TabTipAdapter::ProcessShowRequestWithStoredD
   char v37; // [rsp+61h] [rbp-48h] BYREF
   _BYTE v38[2]; // [rsp+62h] [rbp-47h] BYREF
   unsigned int v39; // [rsp+64h] [rbp-45h] BYREF
-  BOOL v40; // [rsp+68h] [rbp-41h] BYREF
+  unsigned int v40; // [rsp+68h] [rbp-41h] BYREF
   unsigned int v41; // [rsp+6Ch] [rbp-3Dh] BYREF
   DWORD v42; // [rsp+70h] [rbp-39h] BYREF
   __int64 v43; // [rsp+78h] [rbp-31h] BYREF

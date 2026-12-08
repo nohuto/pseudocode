@@ -139,7 +139,7 @@ __int64 __fastcall NtfsOffloadWrite(__int64 a1, _IRP *a2)
   signed __int64 v106; // [rsp+D8h] [rbp-50h]
   unsigned __int64 v107[9]; // [rsp+E0h] [rbp-48h] BYREF
   _LIST_ENTRY *Context; // [rsp+130h] [rbp+8h]
-  PIRP Irp; // [rsp+138h] [rbp+10h]
+  _IRP *Irp; // [rsp+138h] [rbp+10h]
   BOOLEAN v110; // [rsp+140h] [rbp+18h] BYREF
   __int64 v111; // [rsp+148h] [rbp+20h] BYREF
 
@@ -160,7 +160,7 @@ __int64 __fastcall NtfsOffloadWrite(__int64 a1, _IRP *a2)
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   a2->IoStatus.Information = 0LL;
   FileObject = CurrentStackLocation->FileObject;
-  v5 = NtfsDecodeFileObject(a1, (__int64)FileObject, (__int64)&v111, &v102, (__int64)&v92, (__int64)&v98, 0);
+  v5 = NtfsDecodeFileObject(a1, FileObject, (__int64)&v111, &v102, (__int64)&v92, (__int64)&v98, 0);
   v6 = v111;
   if ( !NtfsQuerySupportedFeatures(v111, a1, v7, 1) )
   {
@@ -701,7 +701,7 @@ LABEL_99:
                 (POPLOCK)(v92 + 88),
                 Irp,
                 Context,
-                NtfsOplockComplete,
+                (POPLOCK_WAIT_COMPLETE_ROUTINE)NtfsOplockComplete,
                 (POPLOCK_FS_PREPOST_IRP)NtfsPrePostIrp);
         v31 = 0LL;
         if ( v88 )
@@ -1019,7 +1019,7 @@ LABEL_179:
             v31 = 0LL;
             if ( v93[0] )
             {
-              NtfsUpdateScbFromFileObject((__int64)v74, v92, 0);
+              NtfsUpdateScbFromFileObject(v74, v92, 0);
               NtfsOffloadUpdateScb(Context, v92, v74, v73);
               v31 = 0LL;
             }

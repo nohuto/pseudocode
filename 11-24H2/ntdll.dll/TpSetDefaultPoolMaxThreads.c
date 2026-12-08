@@ -18,9 +18,9 @@ void __fastcall TpSetDefaultPoolMaxThreads(ULONG a1)
   int v3; // ecx
   _TP_POOL *v4; // rsi
   unsigned int ActiveProcessorCount; // ebp
-  unsigned int v6; // ebp
+  ULONG v6; // ebp
   unsigned int v7; // r14d
-  unsigned int v8; // r14d
+  ULONG v8; // r14d
   ULONG v9; // eax
   ULONG v10; // edi
 
@@ -116,7 +116,7 @@ LABEL_31:
     if ( v4 )
     {
       TpSetPoolMaxThreads(v4, v10);
-      TpSetPoolMaxThreadsSoftLimit((__int64)v4, 0);
+      TpSetPoolMaxThreadsSoftLimit(v4, 0);
       TppPoolpDereferenceGlobalPool((const void **)&TppPoolpGlobalPool, &TppPoolpGlobalPoolLock);
     }
   }

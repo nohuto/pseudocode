@@ -31,7 +31,7 @@
 
 __int64 __fastcall HUBPDO_EvtDeviceWdmIrpPreprocess(__int64 a1, _IRP *a2)
 {
-  unsigned int Status; // ebx
+  int Status; // ebx
   __int64 v4; // rax
   __int64 v5; // r8
   __int64 v6; // r9
@@ -98,7 +98,7 @@ __int64 __fastcall HUBPDO_EvtDeviceWdmIrpPreprocess(__int64 a1, _IRP *a2)
   unsigned int v69; // eax
   unsigned int v70; // eax
   unsigned int v71; // eax
-  unsigned int DeviceBusInfo; // eax
+  int DeviceBusInfo; // eax
   USHORT v73; // r9
   UCHAR v74; // dl
   __int64 v75; // rdx
@@ -441,7 +441,7 @@ LABEL_110:
                   MmCached,
                   0LL,
                   0,
-                  ExDefaultMdlProtection | 0x40000010u);
+                  ExDefaultMdlProtection | 0x40000010);
         }
         else
         {
@@ -506,7 +506,7 @@ LABEL_70:
             goto LABEL_15;
           }
           Status = HUBPDO_ValidateURB(v8, (unsigned __int16 *)v25, 10LL);
-          if ( (Status & 0x80000000) != 0 )
+          if ( Status < 0 )
           {
             goto LABEL_57;
           }
@@ -519,7 +519,7 @@ LABEL_70:
             }
             else
             {
-              v41 = MmMapLockedPagesSpecifyCache((PMDL)v40, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010u);
+              v41 = MmMapLockedPagesSpecifyCache((PMDL)v40, 0, MmCached, 0LL, 0, ExDefaultMdlProtection | 0x40000010);
             }
           }
           else
@@ -630,7 +630,7 @@ LABEL_91:
       v81 = LowPart - 2228267;
       if ( !v81 )
       {
-        DeviceBusInfo = HUBPDO_RecordFailure(v8, (__int64)a2);
+        DeviceBusInfo = HUBPDO_RecordFailure(v8, a2);
         goto LABEL_137;
       }
       v82 = v81 - 1013;
@@ -735,7 +735,7 @@ LABEL_157:
               v78 = a2->Tail.Overlay.CurrentStackLocation;
               v58 = *(const void **)v129;
               v79 = *(_QWORD *)v129;
-              v78[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))&HUBPDO_SyncCompletionRoutine;
+              v78[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))HUBPDO_SyncCompletionRoutine;
               v78[-1].Context = &Event;
               v78[-1].Control = -32;
               v61 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _IRP *, _QWORD, int))(WdfFunctions_01015
@@ -764,7 +764,7 @@ LABEL_161:
               Status = a2->IoStatus.Status;
 LABEL_280:
               IofCompleteRequest(a2, 0);
-              return Status;
+              return (unsigned int)Status;
             }
             Status = -1073741811;
             if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -890,7 +890,7 @@ LABEL_257:
         {
           if ( v118 != 1 )
           {
-            return Status;
+            return (unsigned int)Status;
           }
           goto LABEL_262;
         }
@@ -907,7 +907,7 @@ LABEL_119:
       v57 = a2->Tail.Overlay.CurrentStackLocation;
       v58 = *(const void **)v129;
       v59 = *(_QWORD *)v129;
-      v57[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))&HUBPDO_SyncCompletionRoutine;
+      v57[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))HUBPDO_SyncCompletionRoutine;
       v57[-1].Context = &Event;
       v57[-1].Control = -32;
       v60 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 736))(WdfDriverGlobals, v59);
@@ -998,7 +998,7 @@ LABEL_119:
     v92 = v91 - 12;
     if ( !v92 )
     {
-      DeviceBusInfo = HUBPDO_ReturnDeviceConfigInfo(v8, (__int64)a2);
+      DeviceBusInfo = HUBPDO_ReturnDeviceConfigInfo(v8, a2);
       goto LABEL_137;
     }
     v93 = v92 - 2916;

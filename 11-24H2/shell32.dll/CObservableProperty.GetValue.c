@@ -69,7 +69,7 @@ __int64 __fastcall CObservableProperty::GetValue(
     }
     else
     {
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 6);
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((struct IShellItem *)this + 6);
       *a3 = *v6;
       return 0;
     }

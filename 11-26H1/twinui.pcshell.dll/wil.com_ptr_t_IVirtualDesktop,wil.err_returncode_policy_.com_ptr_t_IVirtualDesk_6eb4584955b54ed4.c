@@ -71,16 +71,16 @@
 
 // Hidden C++ exception states: #wind=1
 __int64 *__fastcall wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-        __int64 *a1,
+        HSTRING_HEADER *a1,
         __int64 *a2)
 {
   __int64 v3; // rcx
 
   v3 = *a2;
-  *a1 = *a2;
+  a1->Reserved.Reserved1 = (PVOID)*a2;
   if ( v3 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 8LL))(v3);
   }
-  return a1;
+  return (__int64 *)a1;
 }

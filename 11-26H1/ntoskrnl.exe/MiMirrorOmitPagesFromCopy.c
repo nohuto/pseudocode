@@ -22,9 +22,9 @@ char __fastcall MiMirrorOmitPagesFromCopy(__int64 *a1, int a2, unsigned __int64 
   __int64 v7; // rdi
   unsigned __int64 v8; // rsi
   __int64 v9; // rax
-  __int64 v10; // r8
+  int v10; // r8d
   __int64 v11; // rcx
-  __int64 v12; // rax
+  unsigned __int64 v12; // rax
   char *v13; // rdx
   unsigned __int64 v14; // rcx
   __int64 v15; // r10
@@ -36,7 +36,7 @@ char __fastcall MiMirrorOmitPagesFromCopy(__int64 *a1, int a2, unsigned __int64 
   RtlInterlockedClearBitRunEx((__int64)&MiState + v7 + 10120, a3, a4);
   if ( *(_QWORD *)(*a1 + 24) )
   {
-    RtlClearBitsEx((__int64)&MiState + v7 + 10104, v6, v8);
+    RtlClearBitsEx((_RTL_BITMAP_EX *)((char *)&MiState + v7 + 10104), v6, v8);
   }
   v9 = *a1;
   if ( (*(_DWORD *)(*a1 + 32) & 0x20) != 0 )
@@ -51,7 +51,7 @@ char __fastcall MiMirrorOmitPagesFromCopy(__int64 *a1, int a2, unsigned __int64 
         {
           if ( a2 == 1 )
           {
-            v10 = 1073741825LL;
+            v10 = 1073741825;
             v11 = v6 << 18;
           }
           else
@@ -70,7 +70,7 @@ char __fastcall MiMirrorOmitPagesFromCopy(__int64 *a1, int a2, unsigned __int64 
                 }
               }
             }
-            v10 = 0LL;
+            v10 = 0;
           }
           if ( v11 != -1 )
           {

@@ -21,7 +21,7 @@
 __int64 __fastcall DXGVIRTUALMACHINE::InitializeVirtualMachine(struct DXGPROCESSVMWP **this, void *a2, char a3)
 {
   __int64 updated; // rdi
-  struct VMBCHANNEL__ **v7; // rcx
+  struct DXGPROCESSVMWP **v7; // rcx
   int VmBusChannel; // eax
   const struct _GUID *v9; // r8
   int v10; // eax

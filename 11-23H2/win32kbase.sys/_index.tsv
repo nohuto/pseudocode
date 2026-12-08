@@ -32,14 +32,14 @@ efSin	0x2F10	.text	efSin.c	0afc90af5ce22452
 rimDoRimDevChange	0x30CC	.text	rimDoRimDevChange.c	af435a2dbf9efb53
 ?RimDevice@RIM@InputTraceLogging@@SAXPEBURIMDEV@@K@Z	0x316C	.text	InputTraceLogging.RIM.RimDevice.c	78df123b4b1dae9c
 rimDoRimDevChangeCallback	0x31AC	.text	rimDoRimDevChangeCallback.c	06af659f7b183255
-NtUserInjectKeyboardInput	0x3220	.text	NtUserInjectKeyboardInput.c	17006781d677f001
+NtUserInjectKeyboardInput	0x3220	.text	NtUserInjectKeyboardInput.c	06441f56ac4db872
 RIMIDEInjectKeyboardFromKeybdInputStruct	0x3B2C	.text	RIMIDEInjectKeyboardFromKeybdInputStruct.c	a1a3af714ec77893
 RIMIDEInjectKeyboardInput	0x3D58	.text	RIMIDEInjectKeyboardInput.c	574a917f7a3695c3
 RIMQueueKeyboardInput	0x3E34	.text	RIMQueueKeyboardInput.c	7cd9de236032f915
 rimProcessDeviceBufferAndStartRead	0x3F08	.text	rimProcessDeviceBufferAndStartRead.c	6499e77502cc261c
 rimSignalReadComplete	0x45F0	.text	rimSignalReadComplete.c	cd7bf4808e6e067c
 RIMIsInputSuppressed	0x4880	.text	RIMIsInputSuppressed.c	4507c6c6173f6f0c
-rimObsDeliverToExclusiveObservers	0x48B4	.text	rimObsDeliverToExclusiveObservers.c	c09c796389c49e64
+rimObsDeliverToExclusiveObservers	0x48B4	.text	rimObsDeliverToExclusiveObservers.c	ab2ab61712c5a770
 RIMArmWatchDog	0x4A64	.text	RIMArmWatchDog.c	266e8f8f291b2fab
 ?InjectInput@RIM@InputTraceLogging@@SAXPEBURIMDEV@@W4InputTracing_RimInjectionSource@@K@Z	0x4A90	.text	InputTraceLogging.RIM.InjectInput.c	067ce6191d926a06
 ?ReadComplete@RIM@TelemetryDebug@InputTraceLogging@@SAX_K@Z	0x4AD4	.text	InputTraceLogging.TelemetryDebug.RIM.ReadComplete.c	4ee5ad9c8824995c
@@ -50,7 +50,7 @@ RIMTransferInjectionDeviceDataFifoToDataBuffer	0x4CC4	.text	RIMTransferInjection
 rimStackAttachAndProcessInput	0x4DCC	.text	rimStackAttachAndProcessInput.c	45544f0bd931156e
 rimProcessInput	0x4EB8	.text	rimProcessInput.c	9b6a2ea62e22873f
 RimDeviceTypeToRimInputType	0x4FF8	.text	RimDeviceTypeToRimInputType.c	5847c45c7f64a700
-rimObsDeliverToNonExclusiveObservers	0x5018	.text	rimObsDeliverToNonExclusiveObservers.c	b1a5d571a9a274c3
+rimObsDeliverToNonExclusiveObservers	0x5018	.text	rimObsDeliverToNonExclusiveObservers.c	0452fabe477d9f46
 RIMHandlePowerDeviceArrival	0x5148	.text	RIMHandlePowerDeviceArrival.c	5fc38dedddd746d1
 RIMUpdateDeviceForInputMode	0x51B4	.text	RIMUpdateDeviceForInputMode.c	f49c31bedef10e27
 RIMGetCurrentPowerInputMode	0x5214	.text	RIMGetCurrentPowerInputMode.c	320f6a61b38ac3f7
@@ -97,7 +97,7 @@ _anonymous_namespace_::InMouseRawInputMode	0x72DC	.text	_anonymous_namespace_.In
 _anonymous_namespace_::GetPtiFromInputDest	0x736C	.text	_anonymous_namespace_.GetPtiFromInputDest.c	f88216b88eac7df2
 NtDCompositionGetFrameId	0x73D0	.text	NtDCompositionGetFrameId.c	5d8c064f340c379d
 ?GetFrameId@CConnection@DirectComposition@@QEAA_KW4COMPOSITION_FRAME_ID_TYPE@@@Z	0x749C	.text	DirectComposition.CConnection.GetFrameId.c	9c4baac5d0c58553
-NtMITSynthesizeKeyboardInput	0x7520	.text	NtMITSynthesizeKeyboardInput.c	ac72fb2a691686cf
+NtMITSynthesizeKeyboardInput	0x7520	.text	NtMITSynthesizeKeyboardInput.c	28e342c1c43bd196
 ScaleDPIRect	0x773C	.text	ScaleDPIRect.c	7e41438354173b93
 NtGdiGetRgnBox	0x7820	.text	NtGdiGetRgnBox.c	70fa51be34722065
 ulIndexToRGB	0x7870	.text	ulIndexToRGB.c	9c7ec0a2e7171c7d
@@ -106,11 +106,11 @@ ulIndexToRGB	0x7870	.text	ulIndexToRGB.c	9c7ec0a2e7171c7d
 ?EmitSetCenterYCommand@CScaleTransformMarshaler@DirectComposition@@AEAA_NPEAPEAVCBatch@2@@Z	0x7998	.text	DirectComposition.CScaleTransformMarshaler.EmitSetCenterYCommand.c	b696978da37a163a
 ?EmitSetScaleYCommand@CScaleTransformMarshaler@DirectComposition@@AEAA_NPEAPEAVCBatch@2@@Z	0x79C0	.text	DirectComposition.CScaleTransformMarshaler.EmitSetScaleYCommand.c	69b80d51b9e7742b
 ?EmitSetScaleXCommand@CScaleTransformMarshaler@DirectComposition@@AEAA_NPEAPEAVCBatch@2@@Z	0x7A30	.text	DirectComposition.CScaleTransformMarshaler.EmitSetScaleXCommand.c	d922c693c102c0d0
-WPP_RECORDER_AND_TRACE_SF_hD	0x7AA0	.text	WPP_RECORDER_AND_TRACE_SF_hD.c	56a284868653be30
+WPP_RECORDER_AND_TRACE_SF_hD	0x7AA0	.text	WPP_RECORDER_AND_TRACE_SF_hD.c	fce6d761571ee998
 NtUserSetKeyboardState	0x7B40	.text	NtUserSetKeyboardState.c	8408faed337df9be
 _SetKeyboardState	0x7C64	.text	_SetKeyboardState.c	efb781faa220b5b9
-NtUserSetProcessLaunchForegroundPolicy	0x7D50	.text	NtUserSetProcessLaunchForegroundPolicy.c	058f9ea287671931
-?GetFromPointerType@@YA?AW4CompositionInputType@@K@Z	0x852C	.text	GetFromPointerType.c	58215f2a00a2be68
+NtUserSetProcessLaunchForegroundPolicy	0x7D50	.text	NtUserSetProcessLaunchForegroundPolicy.c	5e9daaaa9c164fcb
+?GetFromPointerType@@YA?AW4CompositionInputType@@K@Z	0x852C	.text	GetFromPointerType.c	b4be6c791b70ac3d
 WPP_RECORDER_AND_TRACE_SF_dd	0x85E8	.text	WPP_RECORDER_AND_TRACE_SF_dd_ec605ef8fcd3f988.c	ceb41cad67caaefd
 ?SetTransformMatrixHelper@CVisualMarshaler@DirectComposition@@QEAAJPEAVCApplicationChannel@2@PEBX_KPEA_N@Z	0x8690	.text	DirectComposition.CVisualMarshaler.SetTransformMatrixHelper.c	71000c39251a400c
 ?SetClipRectangleHelper@CVisualMarshaler@DirectComposition@@QEAAJPEAVCApplicationChannel@2@PEBX_KPEA_N@Z	0x8784	.text	DirectComposition.CVisualMarshaler.SetClipRectangleHelper.c	10359b39d100b321
@@ -232,9 +232,9 @@ DirectComposition::CResourceMarshaler::EmitUpdateCommand__lambda_93f00451d229db5
 ?SetFloatProperty@CProjectedShadowSceneMarshaler@DirectComposition@@UEAAJIMPEA_N@Z	0xC640	.text	DirectComposition.CProjectedShadowSceneMarshaler.SetFloatProperty.c	2705a4f72c72f8fc
 ??_GCProjectedShadowSceneMarshaler@DirectComposition@@UEAAPEAXI@Z	0xC6C0	.text	DirectComposition.CProjectedShadowSceneMarshaler.`scalar deleting destructor'.c	122a15129245ed2a
 ??0CProjectedShadowSceneMarshaler@DirectComposition@@QEAA@XZ	0xC6F8	.text	DirectComposition.CProjectedShadowSceneMarshaler.CProjectedShadowSceneMarshaler.c	7bf828251e20f8ee
-NtUserReportInertia	0xC750	.text	NtUserReportInertia.c	92cbc326e20dc91d
+NtUserReportInertia	0xC750	.text	NtUserReportInertia.c	be951a1336eaee69
 ?InvalidateInertiaInfo@CInertiaManager@@QEAA_N_K0@Z	0xC9C4	.text	CInertiaManager.InvalidateInertiaInfo.c	e31f9ffa9729de6d
-WPP_RECORDER_AND_TRACE_SF_iDqqqq	0xC9F0	.text	WPP_RECORDER_AND_TRACE_SF_iDqqqq.c	75dca8dff259bb76
+WPP_RECORDER_AND_TRACE_SF_iDqqqq	0xC9F0	.text	WPP_RECORDER_AND_TRACE_SF_iDqqqq.c	f83781e64830f87c
 ?IsAssociatedWithSystemVisual@CCrossChannelChildVisualMarshaler@DirectComposition@@UEAA_NVResourceHandle@@@Z	0xCAE0	.text	DirectComposition.CCrossChannelChildVisualMarshaler.IsAssociatedWithSystemVisual.c	9fe08eb5397295aa
 ?SetReferenceProperty@CProjectedShadowSceneMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEAVCResourceMarshaler@2@PEA_N@Z	0xCB00	.text	DirectComposition.CProjectedShadowSceneMarshaler.SetReferenceProperty.c	d37e8c6fcd981ac2
 ?DetachFromParent@CCrossChannelParentVisualMarshaler@DirectComposition@@MEAA_NPEAVCApplicationChannel@2@@Z	0xCB70	.text	DirectComposition.CCrossChannelParentVisualMarshaler.DetachFromParent.c	03d22cb89c229eba
@@ -281,12 +281,12 @@ CreateSharedSystemVisualBitmapObject	0xD7B0	.text	CreateSharedSystemVisualBitmap
 ?ReleaseAllReferences@CDropShadowMarshaler@DirectComposition@@MEAAXPEAVCApplicationChannel@2@@Z	0xD820	.text	DirectComposition.CDropShadowMarshaler.ReleaseAllReferences.c	a13d7b0689ebce8c
 ?GetTouchProcessorLock@CTouchProcessor@@QEAAAEAUCInpLockGuard@@XZ	0xD850	.text	CTouchProcessor.GetTouchProcessorLock.c	d04bd37397c984ab
 EtwTraceTransformAgeDecay	0xD860	.text	EtwTraceTransformAgeDecay.c	addc1e24b5787d76
-?ResolveInputSinkToINPUTDEST@CSpatialProcessor@@KA_NPEAXKPEAUtagINPUTDEST@@@Z	0xD880	.text	CSpatialProcessor.ResolveInputSinkToINPUTDEST.c	ce872306a8387d40
+?ResolveInputSinkToINPUTDEST@CSpatialProcessor@@KA_NPEAXKPEAUtagINPUTDEST@@@Z	0xD880	.text	CSpatialProcessor.ResolveInputSinkToINPUTDEST.c	9c7252cd65572361
 ?bIs1@EFLOAT@@QEBAHXZ	0xDD5C	.text	EFLOAT.bIs1.c	6118d56281ca691d
 vConvertXformToMatrix	0xDD80	.text	vConvertXformToMatrix.c	3905691a6bcef976
 ?bIsZero@EFLOAT@@QEBAHXZ	0xDE68	.text	EFLOAT.bIsZero.c	faf4b1881f568d0a
 ?ProcessInput@CKeyboardSensor@@EEAAJPEAXKK0@Z	0xDE90	.text	CKeyboardSensor.ProcessInput.c	5e41f966cd262398
-?FindDeviceInfo@CBaseInput@@QEBAPEAUDEVICEINFO@@PEAXH@Z	0xDF20	.text	CBaseInput.FindDeviceInfo.c	0b8a28dadc6f0237
+?FindDeviceInfo@CBaseInput@@QEBAPEAUDEVICEINFO@@PEAXH@Z	0xDF20	.text	CBaseInput.FindDeviceInfo.c	5de4c748d3155365
 ?ProcessInput@CKeyboardProcessor@@QEAA?AW4InputProcessingResult@@PEAUDEVICEINFO@@PEAU_KEYBOARD_INPUT_DATA@@K_N@Z	0xE0E4	.text	CKeyboardProcessor.ProcessInput.c	939f8caabff3c420
 ?ProcessInputNoLock@CKeyboardProcessor@@QEAA?AW4InputProcessingResult@@PEAUDEVICEINFO@@PEAU_KEYBOARD_INPUT_DATA@@K_NPEAU_KEYBOARD_VIRTUAL_DEVICE_INFO@@@Z	0xE1AC	.text	CKeyboardProcessor.ProcessInputNoLock.c	ae23ef01a466a0f8
 ProcessKeyboardInjectedInputViaRim	0xE27C	.text	ProcessKeyboardInjectedInputViaRim.c	8339a085647f3436
@@ -294,8 +294,8 @@ ProcessKeyboardInjectedInput	0xE2D8	.text	ProcessKeyboardInjectedInput.c	c77351f
 ??$Write@U?$_tlgWrapperByVal@$03@@U1@U1@U?$_tlgWrapSz@G@@U2@U2@U1@U?$_tlgWrapperByVal@$07@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@33AEBU?$_tlgWrapSz@G@@443AEBU?$_tlgWrapperByVal@$07@@3@Z	0xE468	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_f4f4dbb8dfc830ed.c	cd124e76fdb627e7
 ?_UploadTelemetryData@KeyboardInputTelemetry@@AEAAXXZ	0xE600	.text	KeyboardInputTelemetry._UploadTelemetryData.c	758f8948bcc9df64
 ??$Write@U?$_tlgWrapSz@G@@U?$_tlgWrapperByVal@$03@@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@AEBU?$_tlgWrapperByVal@$03@@444444444444444444444444444444444444@Z	0xE974	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_770d14962e809617.c	9241c90770d9ccf7
-DeferSysPeekMsg	0xED60	.text	DeferSysPeekMsg.c	61209bc653839559
-HandleDeferredInput	0xEF40	.text	HandleDeferredInput.c	74417a2471c792cd
+DeferSysPeekMsg	0xED60	.text	DeferSysPeekMsg.c	bc18d54d4d1fb4e5
+HandleDeferredInput	0xEF40	.text	HandleDeferredInput.c	3e93f242b9086fd6
 ?UpdateISODState@Delivery@InputTraceLogging@@SAXPEBUtagQMSG@@@Z	0xF25C	.text	InputTraceLogging.Delivery.UpdateISODState.c	a681215255d61780
 WPP_RECORDER_AND_TRACE_SF_qiqdd	0xF2CC	.text	WPP_RECORDER_AND_TRACE_SF_qiqdd.c	747d82a2f189cb5a
 ?EndKeyboardEventProcessingByInputService@KeyboardInputTelemetry@@SAXPEAUtagQMSG@@_N@Z	0xF3B8	.text	KeyboardInputTelemetry.EndKeyboardEventProcessingByInputService.c	059e90f663404496
@@ -308,7 +308,7 @@ WPP_RECORDER_AND_TRACE_SF_qiqdd	0xF2CC	.text	WPP_RECORDER_AND_TRACE_SF_qiqdd.c	7
 ?bXform@EXFORMOBJ@@QEAAHPEAVVECTORFL@@0_K@Z	0xF900	.text	EXFORMOBJ.bXform_bfb301e2a327e4a2.c	9d68072899c7db1a
 bCvtVts_FlToFl	0xF970	.text	bCvtVts_FlToFl.c	ec5f45424e4e073c
 ??_GCRegionGeometryMarshaler@DirectComposition@@UEAAPEAXI@Z	0xF9D0	.text	DirectComposition.CRegionGeometryMarshaler.`scalar deleting destructor'.c	7845c0beac853a08
-?HandleTSRequest@CBaseInput@@QEAAXW4InputTSRequest@@@Z	0xFA20	.text	CBaseInput.HandleTSRequest.c	eb5da438ad17f06a
+?HandleTSRequest@CBaseInput@@QEAAXW4InputTSRequest@@@Z	0xFA20	.text	CBaseInput.HandleTSRequest.c	d0b1fbee2de7f2d0
 ?SensorDoWorkAndWait@CRIMBase@@IEAAXW4DispatcherHandleName@1@@Z	0xFB5C	.text	CRIMBase.SensorDoWorkAndWait.c	fbeb2d12790e8f49
 ?GetWorkAndWait@SensorDispatcherObject@CRIMBase@@QEBA?AVDoWorkAndWait@2@XZ	0xFC24	.text	CRIMBase.SensorDispatcherObject.GetWorkAndWait.c	5daa6ea230c739e8
 ??1DoWorkAndWait@CRIMBase@@QEAA@XZ	0xFCE4	.text	CRIMBase.DoWorkAndWait.~DoWorkAndWait.c	e83322c7942850e4
@@ -316,7 +316,7 @@ GreSfmCleanupPresentHistory	0xFD30	.text	GreSfmCleanupPresentHistory.c	2fbcc5ac9
 ?GreSfmCleanupDxgAdapter@@YAXI@Z	0xFF10	.text	GreSfmCleanupDxgAdapter.c	b8cb0e3077ec8225
 UserDeactivateMITInputProcessing	0xFF5C	.text	UserDeactivateMITInputProcessing.c	b91aea86dfb48e49
 ?xxxDwmProcessShutdown@@YAJH@Z	0x101A4	.text	xxxDwmProcessShutdown.c	82e4cd03add42312
-?Close@IOCPDispatcher@@QEAAX_N@Z	0x102C0	.text	IOCPDispatcher.Close.c	2d6e325fa619efdf
+?Close@IOCPDispatcher@@QEAAX_N@Z	0x102C0	.text	IOCPDispatcher.Close.c	8ec89b33c49f4938
 ?CleanupInputDispatcherObjects@IOCPDispatcher@@AEAAXXZ	0x1043C	.text	IOCPDispatcher.CleanupInputDispatcherObjects.c	6a64bc4aa61ccc59
 ?Cleanup@SensorIOCPWCP@IOCPDispatcher@@QEAAXXZ	0x1048C	.text	IOCPDispatcher.SensorIOCPWCP.Cleanup.c	22e91e765b030257
 ?CleanupThreadDispatcherObjects@IOCPDispatcher@@AEAAXXZ	0x104D0	.text	IOCPDispatcher.CleanupThreadDispatcherObjects.c	b9d4e68e5295617b
@@ -332,21 +332,21 @@ PostWinlogonMessage	0x10B80	.text	PostWinlogonMessage.c	423f85d2d4858852
 ?SetDwmApiPort@@YAXPEAX@Z	0x10C1C	.text	SetDwmApiPort.c	382888002d328ad2
 IsxxxDwmStopRedirectionSupported	0x10C58	.text	IsxxxDwmStopRedirectionSupported.c	2b7ef2e25a78d2ff
 NtMITActivateInputProcessing	0x10C90	.text	NtMITActivateInputProcessing.c	2be9d63804121069
-UserActivateMITInputProcessing	0x10D94	.text	UserActivateMITInputProcessing.c	a6e1bdd6b35a8b3d
-?CreateIocpHandleForUserMode@IOCPDispatcher@@QEAAPEAXXZ	0x11040	.text	IOCPDispatcher.CreateIocpHandleForUserMode.c	201757920968c473
+UserActivateMITInputProcessing	0x10D94	.text	UserActivateMITInputProcessing.c	badfb7679c1bd01f
+?CreateIocpHandleForUserMode@IOCPDispatcher@@QEAAPEAXXZ	0x11040	.text	IOCPDispatcher.CreateIocpHandleForUserMode.c	cc9370c992022f5d
 ?UninitializeThreadInfoIocp@@YAXPEAUtagTHREADINFO@@@Z	0x110F8	.text	UninitializeThreadInfoIocp.c	1f4271c9f5291b80
 ProtectHandle	0x111D8	.text	ProtectHandle.c	f5cd1c5982ba1bfa
 PerfomInitialReadInputOnSharedThread	0x1127C	.text	PerfomInitialReadInputOnSharedThread.c	e32adf74e89302c1
-?OnInputThreadStateChanged@InputExtensibilityCallout@@QEBAXW4InputThreadState@@@Z	0x112D8	.text	InputExtensibilityCallout.OnInputThreadStateChanged.c	a6aee56922f6ef14
+?OnInputThreadStateChanged@InputExtensibilityCallout@@QEBAXW4InputThreadState@@@Z	0x112D8	.text	InputExtensibilityCallout.OnInputThreadStateChanged.c	c0134a57375a25b4
 AddThreadWakeEventDispatcherToIOCP	0x11480	.text	AddThreadWakeEventDispatcherToIOCP.c	2d6f0d71ec501053
 NtKSTInitialize	0x114B0	.text	NtKSTInitialize.c	2a142c8b61de5182
-UserKSTInitialize	0x115B0	.text	UserKSTInitialize.c	bf6809a5cc68679f
+UserKSTInitialize	0x115B0	.text	UserKSTInitialize.c	233aaf32ba6758e6
 ?RegisterThreadDispatcherObjectWithCallback@IOCPDispatcher@@QEAAXPEAXP6AX0@Z0@Z	0x11830	.text	IOCPDispatcher.RegisterThreadDispatcherObjectWithCallback.c	de15f3e6afbe4bff
 ?RegisterThreadDispatcherObject@IOCPDispatcher@@QEAAXPEAX@Z	0x118C0	.text	IOCPDispatcher.RegisterThreadDispatcherObject.c	c5770043b05774a1
-ActivateKSTInputProcessingHelper	0x11920	.text	ActivateKSTInputProcessingHelper.c	c3ada37f27accfac
-InitializeSensorExplicitly	0x11A44	.text	InitializeSensorExplicitly.c	2f00ec9283c11b1f
+ActivateKSTInputProcessingHelper	0x11920	.text	ActivateKSTInputProcessingHelper.c	b0534498ac42f957
+InitializeSensorExplicitly	0x11A44	.text	InitializeSensorExplicitly.c	12efe115c01f4f88
 _anonymous_namespace_::InitializeInputSensorPass1Worker	0x11AD8	.text	_anonymous_namespace_.InitializeInputSensorPass1Worker.c	d24a945eb4b93a72
-?InitializeEventHandles@CKernelSensorThread@@QEAAJPEAX0@Z	0x11B58	.text	CKernelSensorThread.InitializeEventHandles.c	46a98e14dddc4904
+?InitializeEventHandles@CKernelSensorThread@@QEAAJPEAX0@Z	0x11B58	.text	CKernelSensorThread.InitializeEventHandles.c	741e1ae9301576d8
 ConvertUserToKernelEventHandle	0x11CDC	.text	ConvertUserToKernelEventHandle.c	f17d974ef388ea8a
 SetThreadPriority	0x11DA0	.text	SetThreadPriority.c	42cb3b4d40d9ec32
 ?SetThreadPriority@CInputThreadBase@@QEAAXXZ	0x11DB8	.text	CInputThreadBase.SetThreadPriority.c	71ba47e6635ccb56
@@ -389,7 +389,7 @@ InputInitialize	0x12FD4	.text	InputInitialize.c	2fe300c59f19c8f7
 ??0CTouchProcessor@@QEAA@XZ	0x1337C	.text	CTouchProcessor.CTouchProcessor.c	aed6f5f7a38ce438
 ??0CMouseProcessor@@IEAA@XZ	0x133F0	.text	CMouseProcessor.CMouseProcessor.c	05f21fbbdfd089e0
 ??0MousePerfSummary@@QEAA@XZ	0x135F8	.text	MousePerfSummary.MousePerfSummary.c	03c9582492dbaf5e
-?Initialize@DelayZonePalmRejection@@AEAAXXZ	0x137F0	.text	DelayZonePalmRejection.Initialize.c	09bcf50eaebee7d6
+?Initialize@DelayZonePalmRejection@@AEAAXXZ	0x137F0	.text	DelayZonePalmRejection.Initialize.c	85807755e835ea7e
 ?Initialize@CInpLockGuard@@QEAAHXZ	0x1390C	.text	CInpLockGuard.Initialize.c	aadb467b1d4e8732
 ?InitializeKeyboardGlobals@@YAJXZ	0x13970	.text	InitializeKeyboardGlobals.c	32f50e90d6955ad9
 ApiSetEditionGetExecutionEvironment	0x13A54	.text	ApiSetEditionGetExecutionEvironment.c	a073807b7fcf4395
@@ -397,7 +397,7 @@ ApiSetEditionGetExecutionEvironment	0x13A54	.text	ApiSetEditionGetExecutionEviro
 ?InitializeSensorGlobals@@YAJXZ	0x13BDC	.text	InitializeSensorGlobals.c	03114a087803f048
 InitializeInputComponents	0x13CD8	.text	InitializeInputComponents.c	0581c910cb11405c
 ?Initialize@CMasterInputThread@@SAJXZ	0x1449C	.text	CMasterInputThread.Initialize.c	4fbaf1a6d945f605
-?Initialize@CCursorClip@@SAJXZ	0x14520	.text	CCursorClip.Initialize.c	1ac832d1d811af2e
+?Initialize@CCursorClip@@SAJXZ	0x14520	.text	CCursorClip.Initialize.c	6b73bb6b2947f0fe
 ?Initialize@CFrameIdGenerator@@SAJXZ	0x14570	.text	CFrameIdGenerator.Initialize.c	f237726b1a6330c6
 ?Initialize@CInputGlobals@@SAJXZ	0x145D0	.text	CInputGlobals.Initialize.c	1cebd2cab77abeb3
 ??0CInputGlobals@@AEAA@XZ	0x14654	.text	CInputGlobals.CInputGlobals.c	93335a4b36caded0
@@ -522,14 +522,14 @@ EtwTraceDCompDeferBatchEvent	0x18720	.text	EtwTraceDCompDeferBatchEvent.c	7ec7fc
 ?UnregisterChannel@CConnection@DirectComposition@@QEAAXPEAVCBatch@2@_N@Z	0x190C0	.text	DirectComposition.CConnection.UnregisterChannel.c	bc42cbb9b17af891
 ?IsConnected@CConnection@DirectComposition@@QEAA_NXZ	0x19178	.text	DirectComposition.CConnection.IsConnected.c	3464eae3d093a70d
 ?SetForegroundPriority@ForegroundBoost@@YAXPEBUtagTHREADINFO@@W4ForegroundPriorityClass@1@@Z	0x191E0	.text	ForegroundBoost.SetForegroundPriority.c	4c0ae17a1dfd0e45
-?UpdateProcessPriorityForSpinning@ForegroundBoost@@YAXPEAUtagTHREADINFO@@@Z	0x19330	.text	ForegroundBoost.UpdateProcessPriorityForSpinning.c	096bd15601bbbae7
+?UpdateProcessPriorityForSpinning@ForegroundBoost@@YAXPEAUtagTHREADINFO@@@Z	0x19330	.text	ForegroundBoost.UpdateProcessPriorityForSpinning.c	5bed56b7e5afec1d
 ?OnProcessTermination@InputObjectMap@@SAXXZ	0x19508	.text	InputObjectMap.OnProcessTermination.c	ba383b42cf7c5688
 ??0CAutoPushLockEx@@QEAA@PEAU_EX_PUSH_LOCK@@@Z	0x195EC	.text	CAutoPushLockEx.CAutoPushLockEx.c	3a7955fccdc9681c
 ?OnThreadTermination@CActivationObjectManager@@QEAAXXZ	0x19628	.text	CActivationObjectManager.OnThreadTermination.c	351b4fe9cdd08816
-??1ForegroundChangeTracker@CActivationObjectManager@@QEAA@XZ	0x197B8	.text	CActivationObjectManager.ForegroundChangeTracker.~ForegroundChangeTracker.c	db81f0505dfbc383
+??1ForegroundChangeTracker@CActivationObjectManager@@QEAA@XZ	0x197B8	.text	CActivationObjectManager.ForegroundChangeTracker.~ForegroundChangeTracker.c	37f94dc547e13e3d
 _anonymous_namespace_::SetForegroundPriorityProcess	0x19888	.text	_anonymous_namespace_.SetForegroundPriorityProcess.c	485b9677873dd5e4
 _anonymous_namespace_::SetProcessPriorityByClass	0x1992C	.text	_anonymous_namespace_.SetProcessPriorityByClass.c	e05d2561d1598fe6
-WPP_RECORDER_AND_TRACE_SF_Ds	0x199B8	.text	WPP_RECORDER_AND_TRACE_SF_Ds.c	cd7d99b3dc06be0d
+WPP_RECORDER_AND_TRACE_SF_Ds	0x199B8	.text	WPP_RECORDER_AND_TRACE_SF_Ds.c	e64f3c712b4c5ce2
 ApiSetEditionProcessForegroundPriorityChanged	0x19A8C	.text	ApiSetEditionProcessForegroundPriorityChanged.c	ead5047bce1a3bb5
 ??_GCHostVisualMarshaler@DirectComposition@@UEAAPEAXI@Z	0x19AE0	.text	DirectComposition.CHostVisualMarshaler.`scalar deleting destructor'.c	c23c079aa4f3a5b5
 ?EmitSetCompositorComment@CAnimationLoggingManagerMarshaler@DirectComposition@@AEAA_NPEAPEAVCBatch@2@@Z	0x19B28	.text	DirectComposition.CAnimationLoggingManagerMarshaler.EmitSetCompositorComment.c	a163ef2ced8fd8f7
@@ -747,7 +747,7 @@ AllocateWindowManagerSid	0x287B0	.text	AllocateWindowManagerSid.c	8b3aa96f9b754c
 ?SetBufferProperty@CBaseExpressionMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z	0x28BE0	.text	DirectComposition.CBaseExpressionMarshaler.SetBufferProperty.c	a261dbd4b3401be4
 ?ReleaseAllReferences@CSurfaceBrushMarshaler@DirectComposition@@MEAAXPEAVCApplicationChannel@2@@Z	0x28C90	.text	DirectComposition.CSurfaceBrushMarshaler.ReleaseAllReferences.c	a67c00d4bb07c74b
 ?AddSystemResourceRef@CBatch@DirectComposition@@QEAAJVResourceHandle@@@Z	0x28CD4	.text	DirectComposition.CBatch.AddSystemResourceRef.c	ec7581d8f85379eb
-FastGetProfileStringW	0x28DA0	.text	FastGetProfileStringW.c	cf4bcfb4c9012d59
+FastGetProfileStringW	0x28DA0	.text	FastGetProfileStringW.c	0bc8dddd736c970d
 OpenCacheKeyEx	0x28FB0	.text	OpenCacheKeyEx.c	933d7944a88235c1
 ?SetReferenceProperty@CShapeMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEAVCResourceMarshaler@2@PEA_N@Z	0x29370	.text	DirectComposition.CShapeMarshaler.SetReferenceProperty.c	86679a56ec57150b
 ?InitPreviousUserString@@YAXXZ	0x29404	.text	InitPreviousUserString.c	e4e761108323e3de
@@ -775,7 +775,7 @@ NtQueryCompositionInputQueueAndTransform	0x2A490	.text	NtQueryCompositionInputQu
 ?ReleaseLock@CPushLock@@QEBAXXZ	0x2A798	.text	CPushLock.ReleaseLock.c	06c9f8f5a9263b08
 ?QueryTransform@CompositionInputObject@@QEBAJPEAUtagINPUT_TRANSFORM@@@Z	0x2A7E4	.text	CompositionInputObject.QueryTransform.c	1b4aab31f4fed41e
 ?EmitDuplicateHelper@CResourceMarshaler@DirectComposition@@IEAA_NPEAPEAVCBatch@2@VResourceHandle@@@Z	0x2A848	.text	DirectComposition.CResourceMarshaler.EmitDuplicateHelper.c	61d98da87d471333
-xxxInitProcessInfo	0x2A8E4	.text	xxxInitProcessInfo.c	9f0574b9093a0fbd
+xxxInitProcessInfo	0x2A8E4	.text	xxxInitProcessInfo.c	3e9c1c712c7d3951
 ?xxxCheckProcessAndSessionState@@YAJPEAU_W32PROCESS@@@Z	0x2AD68	.text	xxxCheckProcessAndSessionState.c	01b67d067a2e621d
 ?GetSpriteFillColor@@YAKXZ	0x2AF94	.text	GetSpriteFillColor.c	0296ca2f05eb9aec
 ?RtlStringCchCatW@@YAJPEAG_KPEBG@Z	0x2B230	.text	RtlStringCchCatW.c	ecc30511a9ee28a9
@@ -826,7 +826,7 @@ DxLddmFindProcessEntry	0x2DCE0	.text	DxLddmFindProcessEntry.c	b47752ca96b647b7
 CitBackgroundMouseInput	0x2DDD4	.text	CitBackgroundMouseInput.c	0541ed51af5009a3
 ?DoesBelongToForeground@CInputDest@@QEBA_NW4ForegroundCheck@1@@Z	0x2DE8C	.text	CInputDest.DoesBelongToForeground.c	4fccb811fcc8db2f
 ?OnBackgroundMouseInput@Telemetry@CMouseProcessor@@SAXAEBVCInputDest@@@Z	0x2DEE0	.text	CMouseProcessor.Telemetry.OnBackgroundMouseInput.c	14275e2652ab614b
-?PostMouseMoveToQ@CMouseProcessor@@AEAAXPEAUtagQ@@AEBUtagLOGICALPOINT@@@Z	0x2DF28	.text	CMouseProcessor.PostMouseMoveToQ.c	ebe1e833b969c1e2
+?PostMouseMoveToQ@CMouseProcessor@@AEAAXPEAUtagQ@@AEBUtagLOGICALPOINT@@@Z	0x2DF28	.text	CMouseProcessor.PostMouseMoveToQ.c	00e3353906d3fda8
 ApiSetEditionPostMouseMoveToQ	0x2E094	.text	ApiSetEditionPostMouseMoveToQ.c	1c852614461cd507
 ?EnsureMoveTime@MouseMoveTimes@CMouseProcessor@@QEAAXXZ	0x2E12C	.text	CMouseProcessor.MouseMoveTimes.EnsureMoveTime.c	b60ea901630017ba
 UserGlobalAtomTableCallout	0x2E16C	.text	UserGlobalAtomTableCallout.c	30cb1b5838b20bd3
@@ -837,7 +837,7 @@ HMValidateHandleNoSecure	0x2E4E0	.text	HMValidateHandleNoSecure.c	83303694ad10ff
 ApiSetEditionWakeThreadForInput	0x2E5A0	.text	ApiSetEditionWakeThreadForInput.c	497a3d6f28921baf
 WPP_RECORDER_AND_TRACE_SF_qdd	0x2E5E8	.text	WPP_RECORDER_AND_TRACE_SF_qdd_72702beaeded081e.c	2e909a3be3427ef6
 ApiSetEditionPostDwmSpeedHitTest	0x2E6A4	.text	ApiSetEditionPostDwmSpeedHitTest.c	f43034797173ae1a
-?ResolveDcompHitTestResultToInputDest@CSpatialProcessor@@CA?AVCInputDest@@AEBU_InputHitTestResult@@K_K@Z	0x2E728	.text	CSpatialProcessor.ResolveDcompHitTestResultToInputDest.c	84b67b50bc108dfb
+?ResolveDcompHitTestResultToInputDest@CSpatialProcessor@@CA?AVCInputDest@@AEBU_InputHitTestResult@@K_K@Z	0x2E728	.text	CSpatialProcessor.ResolveDcompHitTestResultToInputDest.c	b34ae9fd3d067bf0
 ??0CInputDest@@QEAA@AEBUtagINPUTDEST@@@Z	0x2EAB0	.text	CInputDest.CInputDest_5956a365881f921e.c	db23650c464acdfb
 ??4CInputDest@@QEAAAEAV0@$$QEAV0@@Z	0x2EB4C	.text	CInputDest.operator=_f7a95fa0e986746e.c	d4f0846aa38da62e
 WPP_RECORDER_AND_TRACE_SF_ddd	0x2EBCC	.text	WPP_RECORDER_AND_TRACE_SF_ddd_ddf834c94c7bfd73.c	a4f3ef7672ff232f
@@ -847,7 +847,7 @@ ApiSetClientCallDitThread	0x2ED40	.text	ApiSetClientCallDitThread.c	4ddbe4df523a
 ?GetInputSpaceId@Mouse@InputConfig@@SA?AU_LUID@@XZ	0x2EDD0	.text	InputConfig.Mouse.GetInputSpaceId.c	1d6bee53c41727c9
 ??0CLockedInputSpace@@QEAA@XZ	0x2EE2C	.text	CLockedInputSpace.CLockedInputSpace.c	42def43c3d60ce55
 ApiSetAddMagnificationOutputTransform	0x2EE78	.text	ApiSetAddMagnificationOutputTransform.c	cbcdeb4f5f62fad1
-?SpeedHitTest@CSpatialProcessor@@SA?AVCInputDest@@PEAU_InputHitTestRequest@@PEAU_InputHitTestResult@@@Z	0x2EEC8	.text	CSpatialProcessor.SpeedHitTest.c	e7b3db027f701685
+?SpeedHitTest@CSpatialProcessor@@SA?AVCInputDest@@PEAU_InputHitTestRequest@@PEAU_InputHitTestResult@@@Z	0x2EEC8	.text	CSpatialProcessor.SpeedHitTest.c	a60f3a6f9764cae0
 DCompHitTest	0x2F650	.text	DCompHitTest.c	29d23d85d0ec76c0
 ?OnMouseCursorUpdateNotification@CMouseSensor@@EEAAJXZ	0x2F6E0	.text	CMouseSensor.OnMouseCursorUpdateNotification.c	56ea2b10b840f25f
 ?ExecutingOnSensorHostingThread@CBaseInput@@QEBA_NXZ	0x2F740	.text	CBaseInput.ExecutingOnSensorHostingThread.c	272fafa310e6d999
@@ -884,7 +884,7 @@ _HMPheFromObjectWorker	0x307B0	.text	_HMPheFromObjectWorker.c	eef12d8dee69b149
 EtwTraceStopProcessQueuedMouseEvents	0x30870	.text	EtwTraceStopProcessQueuedMouseEvents.c	bb22c20dfb766df9
 ?UsingInjectorUIPI@CMouseEvent@CMouseProcessor@@QEBA_NXZ	0x30890	.text	CMouseProcessor.CMouseEvent.UsingInjectorUIPI.c	431bbf8ec416c234
 ??1EndStreamToken@CMouseProcessor@@QEAA@XZ	0x308B4	.text	CMouseProcessor.EndStreamToken.~EndStreamToken.c	c195f0f89b103153
-?ForwardInputToISM@CMouseProcessor@@AEAA?AW4ISMForwardingDecision@1@AEAVCInputDest@@AEBVCMouseEvent@1@AEBUInputDeliveryContext@1@AEBUtagPOINT@@II_K@Z	0x308DC	.text	CMouseProcessor.ForwardInputToISM.c	dec6c9368450f558
+?ForwardInputToISM@CMouseProcessor@@AEAA?AW4ISMForwardingDecision@1@AEAVCInputDest@@AEBVCMouseEvent@1@AEBUInputDeliveryContext@1@AEBUtagPOINT@@II_K@Z	0x308DC	.text	CMouseProcessor.ForwardInputToISM.c	0741dcd4cedb8024
 ?SetMouseMovePoint@QHelper@@YAXAEBVCInputDest@@AEBUtagLOGICALPOINT@@@Z	0x30E3C	.text	QHelper.SetMouseMovePoint.c	0e1f09c0669ca278
 ?GetDpiAwarenessContext@CInputDest@@QEBAKXZ	0x30EBC	.text	CInputDest.GetDpiAwarenessContext.c	91bcd3b5ea8b1d98
 ?GetWindowHandle@CInputDest@@QEBAPEAUHWND__@@XZ	0x30EE0	.text	CInputDest.GetWindowHandle.c	bb49a1de729eec05
@@ -912,11 +912,11 @@ _anonymous_namespace_::GetMouseProcessor	0x3181C	.text	_anonymous_namespace_.Get
 ApiSetEditionForegroundQAccessibleToMouseProducer	0x31B44	.text	ApiSetEditionForegroundQAccessibleToMouseProducer.c	d7b76822723d22ab
 ?MouseHitTest@CMouseProcessor@@AEAA?AVCInputDest@@PEAUtagPOINT@@PEBU_SUBPIXELS@@AEBVCMouseEvent@1@W4MouseHitTestOptions@@PEAI@Z	0x31BD0	.text	CMouseProcessor.MouseHitTest.c	29c788bd5249d056
 ?DequeueMouseEvents@CMouseProcessor@@AEAA_KPEAURawMouseEvent@1@@Z	0x322C4	.text	CMouseProcessor.DequeueMouseEvents.c	9a887d9bc79a9afa
-?ComputeAndDeliverMouseMove@CMouseProcessor@@AEAAXAEBVCMouseEvent@1@@Z	0x32370	.text	CMouseProcessor.ComputeAndDeliverMouseMove.c	937d85cc8225c8a4
-?ProcessMouseMove@CMouseProcessor@@AEAAXAEBVCMoveEvent@1@@Z	0x3242C	.text	CMouseProcessor.ProcessMouseMove.c	decdb0d30f3ca0f3
+?ComputeAndDeliverMouseMove@CMouseProcessor@@AEAAXAEBVCMouseEvent@1@@Z	0x32370	.text	CMouseProcessor.ComputeAndDeliverMouseMove.c	538589a8e2b82637
+?ProcessMouseMove@CMouseProcessor@@AEAAXAEBVCMoveEvent@1@@Z	0x3242C	.text	CMouseProcessor.ProcessMouseMove.c	e35b68934e1d3275
 ?Dispatch@IOCPDispatcher@@QEAAXW4WaitCompletionPacketPurpose@@K@Z	0x326A0	.text	IOCPDispatcher.Dispatch.c	c15de6cbee8d1b05
-UserKSTWait	0x326D8	.text	UserKSTWait.c	b87045a1161f7156
-?Wait@IOCPDispatcher@@QEAAJPEAT_LARGE_INTEGER@@EPEAU_FILE_IO_COMPLETION_INFORMATION@@@Z	0x32940	.text	IOCPDispatcher.Wait.c	414727302fdc2a27
+UserKSTWait	0x326D8	.text	UserKSTWait.c	24838a620938d9ef
+?Wait@IOCPDispatcher@@QEAAJPEAT_LARGE_INTEGER@@EPEAU_FILE_IO_COMPLETION_INFORMATION@@@Z	0x32940	.text	IOCPDispatcher.Wait.c	2cccde22a89334e2
 ?ExecuteMoveMouseWindowManagement@CMouseProcessor@@QEAAXXZ	0x32A4C	.text	CMouseProcessor.ExecuteMoveMouseWindowManagement.c	2396487855aacc9a
 ??0MouseInputDataEx@CMouseProcessor@@QEAA@PEBU_MOUSE_INPUT_DATA@@W4MouseInputDataProcessingPrivate@@W4MouseInputDataProcessingOptions@@@Z	0x32B08	.text	CMouseProcessor.MouseInputDataEx.MouseInputDataEx_7ad230b1e06f4131.c	149a21ffeba76cc0
 ?Now@EventTime@CMouseProcessor@@SA?AU12@XZ	0x32BB4	.text	CMouseProcessor.EventTime.Now.c	f1f63f4061e719af
@@ -925,12 +925,12 @@ UserKSTWait	0x326D8	.text	UserKSTWait.c	b87045a1161f7156
 ?CollectMousePacketPerfTelemetry@MousePerfSummary@@QEAAXAEBU_MousePacketPerf@@@Z	0x32E48	.text	MousePerfSummary.CollectMousePacketPerfTelemetry.c	1c63f1e0ebe46873
 ?CalculateLatencyInMicroseconds@MousePerfSummary@@AEAA_K_K0@Z	0x32F50	.text	MousePerfSummary.CalculateLatencyInMicroseconds.c	17ff98ebc6f1d78b
 ??0MouseInputDataEx@CMouseProcessor@@QEAA@PEBU_MOUSE_INPUT_DATA@@UEventTime@1@W4MouseInputDataProcessingOptions@@U_InputDeviceHandle@@PEBU_SYNTHESIZE_MOUSE_EXTRA_PAYLOAD@@@Z	0x32F7C	.text	CMouseProcessor.MouseInputDataEx.MouseInputDataEx_cd747668e82420ac.c	fd74500b3064326e
-?SynthesizeMouse@CMouseProcessor@@QEAAXPEAVMouseInputDataEx@1@PEAUPTPMouseInputData@@@Z	0x33000	.text	CMouseProcessor.SynthesizeMouse.c	a70682684cb6cd3e
+?SynthesizeMouse@CMouseProcessor@@QEAAXPEAVMouseInputDataEx@1@PEAUPTPMouseInputData@@@Z	0x33000	.text	CMouseProcessor.SynthesizeMouse.c	9dc5a17ec6595d41
 ?ProcessMouseInputData@CMouseProcessor@@AEAA?AUtagPOINT@@PEAVMouseInputDataEx@1@U2@AEAU_MousePacketPerf@@PEBU_MOUSE_INPUT_DATA@@PEBUtagUIPI_INFO_INT@@@Z	0x33178	.text	CMouseProcessor.ProcessMouseInputData.c	4e0b5677ec42634f
 ?_OnDispatcherObjectSignaled@CBaseInput@@CAJPEAX0@Z	0x33300	.text	CBaseInput._OnDispatcherObjectSignaled.c	ded2fed6431ade19
 ?OnDispatcherObjectSignaled@CBaseInput@@AEAAJPEAX@Z	0x33320	.text	CBaseInput.OnDispatcherObjectSignaled.c	d9b9e7e86e584e42
-?ProcessMouseEvent@CMouseProcessor@@QEAAXXZ	0x334D0	.text	CMouseProcessor.ProcessMouseEvent.c	c1d014b609083d7a
-??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z	0x3377C	.text	InputTraceLogging.ThreadLockedPerfRegion.ThreadLockedPerfRegion.c	0f148257c27253a6
+?ProcessMouseEvent@CMouseProcessor@@QEAAXXZ	0x334D0	.text	CMouseProcessor.ProcessMouseEvent.c	ae3b5c4778f6c3c8
+??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z	0x3377C	.text	InputTraceLogging.ThreadLockedPerfRegion.ThreadLockedPerfRegion.c	bd2f5bfeb95e5697
 ??1ThreadLockedPerfRegion@InputTraceLogging@@QEAA@XZ	0x337C0	.text	InputTraceLogging.ThreadLockedPerfRegion.~ThreadLockedPerfRegion.c	92f622e55ab12a91
 IsMouseIVEnabled	0x337E4	.text	IsMouseIVEnabled.c	dbe167d28ef78ea2
 ?SignalMarshalingCompleted@CRIMBase@@IEAAXW4DispatcherHandleName@1@@Z	0x33818	.text	CRIMBase.SignalMarshalingCompleted.c	86bd554fe1664007
@@ -947,7 +947,7 @@ EtwTraceAcquiredExclusiveUserCrit	0x34190	.text	EtwTraceAcquiredExclusiveUserCri
 ?UpdateUserCritInfo@UserCritTelemetry@@QEAAX_KW4BucketType@1@@Z	0x3435C	.text	UserCritTelemetry.UpdateUserCritInfo.c	664a7fd557336bdc
 ?SendUserCritSummary@UserCritTelemetry@@QEAAXXZ	0x34480	.text	UserCritTelemetry.SendUserCritSummary.c	064acb3d090cc1f9
 ?ContainsMotionData@MouseInputDataEx@CMouseProcessor@@QEBA_NXZ	0x34748	.text	CMouseProcessor.MouseInputDataEx.ContainsMotionData.c	6bc1ee215f131af6
-?QueueMouseEvent@CMouseProcessor@@AEAAXPEBVMouseInputDataEx@1@PEBU_SUBPIXELS@@PEBUtagUIPI_INFO_INT@@PEBUtagPOINT@@@Z	0x34768	.text	CMouseProcessor.QueueMouseEvent.c	843c1a27677d4fbf
+?QueueMouseEvent@CMouseProcessor@@AEAAXPEBVMouseInputDataEx@1@PEBU_SUBPIXELS@@PEBUtagUIPI_INFO_INT@@PEBUtagPOINT@@@Z	0x34768	.text	CMouseProcessor.QueueMouseEvent.c	d08c161ffbffafa8
 ?TestProcessingOption@MouseInputDataEx@CMouseProcessor@@QEBA_NW4MouseInputDataProcessingOptions@@@Z	0x34B38	.text	CMouseProcessor.MouseInputDataEx.TestProcessingOption.c	e98a746b7955e089
 ?GetItemForWrite@CMouseQueue@CMouseProcessor@@QEAAPEAURawMouseEvent@2@_N@Z	0x34B70	.text	CMouseProcessor.CMouseQueue.GetItemForWrite.c	f94b7f751481bac4
 ?ComputeRawMouseProcessingOptions@MouseInputDataEx@CMouseProcessor@@QEBA?AW4RawMouseProcessingOptions@@XZ	0x34BFC	.text	CMouseProcessor.MouseInputDataEx.ComputeRawMouseProcessingOptions.c	995548a6e28f255a
@@ -968,15 +968,15 @@ UserDeleteW32Thread	0x36740	.text	UserDeleteW32Thread.c	3bdfa0119e5329c0
 FreeQueue	0x368C4	.text	FreeQueue.c	4069ad3c330d99c2
 ?MarkInvalid@CIgnoreInputQueue@@EEAAXXZ	0x36900	.text	CIgnoreInputQueue.MarkInvalid.c	b18472cd70672b4c
 ?vOrder@EXFORMOBJ@@QEBAXAEAU_RECTL@@@Z	0x36910	.text	EXFORMOBJ.vOrder.c	cff0d839470a24bd
-xxxUserProcessCallout	0x36980	.text	xxxUserProcessCallout.c	d40cb5d4a9cf329c
-UserThreadCallout	0x36F50	.text	UserThreadCallout.c	38574a8297de168c
+xxxUserProcessCallout	0x36980	.text	xxxUserProcessCallout.c	a17121b9d073449c
+UserThreadCallout	0x36F50	.text	UserThreadCallout.c	0a25b4acbe6fab8d
 WPP_RECORDER_AND_TRACE_SF_	0x372CC	.text	WPP_RECORDER_AND_TRACE_SF_.c	5dee3cf740045c99
 RtlGetExpWinVer	0x37334	.text	RtlGetExpWinVer.c	589ac60bc8553c85
 ?Initialize@tagTHREADINFO@@QEAAXXZ	0x373BC	.text	tagTHREADINFO.Initialize.c	b8c47b4af0b31265
 ApiSetEditionUpdateRawMouseMode	0x374B4	.text	ApiSetEditionUpdateRawMouseMode.c	67bf6d4d58f45c8c
 ?InitializeThreadInfoIocp@@YAJPEAU_EPROCESS@@PEAUtagTHREADINFO@@@Z	0x374F8	.text	InitializeThreadInfoIocp.c	d6cb8d3ecbb80998
 InitClientInfo	0x376E8	.text	InitClientInfo.c	312e5d2c667ac28c
-xxxCreateThreadInfo	0x378E0	.text	xxxCreateThreadInfo.c	d34c7c487afe36b4
+xxxCreateThreadInfo	0x378E0	.text	xxxCreateThreadInfo.c	cba77a4d7a9197a4
 HMAssignmentLock	0x38CF0	.text	HMAssignmentLock.c	e5a3a4030225a20c
 ?AssignQueue@tagTHREADINFO@@QEAAPEAUtagQ@@PEAU2@@Z	0x38D70	.text	tagTHREADINFO.AssignQueue.c	a71c14bf41580bc9
 UserLeaveUserCritSec	0x38E00	.text	UserLeaveUserCritSec.c	ab9fa228cd809b97
@@ -989,9 +989,9 @@ ApiSetEditionIsGetKeyStateBlocked	0x38EDC	.text	ApiSetEditionIsGetKeyStateBlocke
 ?HMFreeIsolatedType@@YAXEPEAX@Z	0x38F20	.text	HMFreeIsolatedType.c	e46ce42fd80b4d08
 ?SetRectangleHelper@CRectangleClipMarshaler@DirectComposition@@AEAAXPEAVCApplicationChannel@2@PEBUD2D_RECT_F@@PEA_N@Z	0x38F98	.text	DirectComposition.CRectangleClipMarshaler.SetRectangleHelper.c	c4e5036fb1a5f032
 DeleteMaybeSpecialRgn	0x391C0	.text	DeleteMaybeSpecialRgn.c	4285426ec46fa145
-?DrvGetRegistryHandleFromDeviceMap@@YAPEAXPEAUtagGRAPHICS_DEVICE@@W4_DISP_DRIVER_REGISTRY_TYPE@@PEBKPEAGKPEAJ@Z	0x391E0	.text	DrvGetRegistryHandleFromDeviceMap.c	39d9464cbcebcdf8
+?DrvGetRegistryHandleFromDeviceMap@@YAPEAXPEAUtagGRAPHICS_DEVICE@@W4_DISP_DRIVER_REGISTRY_TYPE@@PEBKPEAGKPEAJ@Z	0x391E0	.text	DrvGetRegistryHandleFromDeviceMap.c	8e2ddba61bcd6d85
 ?bDpiScaleTransform@DC@@QEBAHXZ	0x39A24	.text	DC.bDpiScaleTransform.c	06dd8383e1d8baa6
-AllocQueue	0x39A50	.text	AllocQueue.c	3e4df0c177fa0c84
+AllocQueue	0x39A50	.text	AllocQueue.c	6389c98b78e70414
 HmgMarkLazyDelete	0x39CE0	.text	HmgMarkLazyDelete.c	1d8118c3e2b07ec5
 ?GetCount@AtomicExecutionCheck@@SAIXZ	0x39DD0	.text	AtomicExecutionCheck.GetCount.c	115e77b147ddf786
 ?HMDestroyUnlockedObjectWorkerAtomic@@YAXPEAU_HANDLEENTRY@@@Z	0x39DF8	.text	HMDestroyUnlockedObjectWorkerAtomic.c	17bd757e5df64f76
@@ -1000,7 +1000,7 @@ HMPkheFromPhe	0x39FF0	.text	HMPkheFromPhe.c	8b124334f4b778dd
 ?HMDestroyUnlockedObjectWorker@@YAXPEAU_HANDLEENTRY@@@Z	0x3A014	.text	HMDestroyUnlockedObjectWorker.c	c104921c18a40705
 ?vUpdateWtoDXform@DC@@QEAAXXZ	0x3A080	.text	DC.vUpdateWtoDXform.c	0fe142a8712911e7
 ?vComputeAccelFlags@EXFORMOBJ@@QEAAXK@Z	0x3A5C0	.text	EXFORMOBJ.vComputeAccelFlags.c	e6fbc2a7ad0d256f
-IsKeyStateCached	0x3A640	.text	IsKeyStateCached.c	6058bf36a792835b
+IsKeyStateCached	0x3A640	.text	IsKeyStateCached.c	c21ff90f6af6c78c
 _GetKeyState	0x3A6A0	.text	_GetKeyState.c	6edd365859dc299f
 NtUserGetKeyState	0x3A750	.text	NtUserGetKeyState.c	ab4a89239cf278cb
 CreateProp	0x3A898	.text	CreateProp.c	3c07e7692616cc8a
@@ -1149,7 +1149,7 @@ Win32FreeToPagedLookasideList	0x44B30	.text	Win32FreeToPagedLookasideList.c	1f1d
 UserIsProcessImmersiveAppContainer	0x44B90	.text	UserIsProcessImmersiveAppContainer.c	a1783e728f38fb6c
 ?vSet@RGNOBJ@@QEAAXXZ	0x44BF0	.text	RGNOBJ.vSet_c22b936c2d66775e.c	b856c030b9f7c170
 Win32AllocateFromPagedLookasideList	0x44C70	.text	Win32AllocateFromPagedLookasideList.c	8a85d2f5d4e6423a
-?bDeleteSurface@SURFACE@@QEAAHW4_CLEANUPTYPE@@H@Z	0x44CE0	.text	SURFACE.bDeleteSurface.c	ab3b9d466f59fcb2
+?bDeleteSurface@SURFACE@@QEAAHW4_CLEANUPTYPE@@H@Z	0x44CE0	.text	SURFACE.bDeleteSurface.c	435bf34c74b7b7b2
 ??1SURFREF@@QEAA@XZ	0x45498	.text	SURFREF.~SURFREF.c	218b096345ac0c0f
 ?SetupDCAttributes@@YAXPEAVDC@@PEAU_DC_ATTR@@@Z	0x454C4	.text	SetupDCAttributes.c	4155ff8776281e23
 EnterCrit	0x45530	.text	EnterCrit.c	07947f783de86678
@@ -1190,7 +1190,7 @@ HmgIncrementShareReferenceCount	0x47500	.text	HmgIncrementShareReferenceCount.c	
 ?Initialize@EntryDataLookupTable@GdiHandleEntryTable@@QEAA_NI@Z	0x47600	.text	GdiHandleEntryTable.EntryDataLookupTable.Initialize.c	2d3381a5177227dd
 ?vUnlockNoNullSet@XDCOBJ@@IEAAXXZ	0x47658	.text	XDCOBJ.vUnlockNoNullSet.c	5b0f1a33d83f9f39
 ?vUnlockFast@XDCOBJ@@IEAAXXZ	0x47674	.text	XDCOBJ.vUnlockFast.c	4df873d167e2e465
-?hbmSelectBitmapInternal@@YAPEAUHBITMAP__@@AEAVXDCOBJ@@PEAU1@HHH@Z	0x47720	.text	hbmSelectBitmapInternal.c	6916d83e213851b7
+?hbmSelectBitmapInternal@@YAPEAUHBITMAP__@@AEAVXDCOBJ@@PEAU1@HHH@Z	0x47720	.text	hbmSelectBitmapInternal.c	bebfe768f727ca4d
 ?vLockIgnoreAttributes@XDCOBJ@@QEAAXPEAUHDC__@@@Z	0x47BE0	.text	XDCOBJ.vLockIgnoreAttributes.c	40e906ad88c69de8
 HmgIsObjectOwnedByW32Pid	0x47CF4	.text	HmgIsObjectOwnedByW32Pid.c	35d4776904604ff9
 ?iCombine@RGNOBJ@@QEAAJAEAV1@0J@Z	0x47D70	.text	RGNOBJ.iCombine.c	d9a4d95ad0ecde8c
@@ -1243,7 +1243,7 @@ GreCreateBitmap	0x4AE60	.text	GreCreateBitmap.c	9f3e6f76051213cf
 ?vUnrefPalette@XEPALOBJ@@QEAAXXZ	0x4AED0	.text	XEPALOBJ.vUnrefPalette.c	e5de546beca3931e
 ?SaveAttributes@DC@@QEAAHPEAU_DC_ATTR@@@Z	0x4AF20	.text	DC.SaveAttributes.c	d338568b2676104e
 ?vLockNoDrawing@DEVLOCKOBJ@@QEAAXAEAVXDCOBJ@@@Z	0x4B070	.text	DEVLOCKOBJ.vLockNoDrawing.c	156796581260bd49
-GreGetNearestColor	0x4B190	.text	GreGetNearestColor.c	724cd8c857252aca
+GreGetNearestColor	0x4B190	.text	GreGetNearestColor.c	4720aae3861a3d85
 ?vUpdateScaledRegions@DC@@QEAAXXZ	0x4B290	.text	DC.vUpdateScaledRegions.c	1149e1e7892c85f2
 ?pSurface@DC@@QEAAXPEAVSURFACE@@@Z	0x4B2E8	.text	DC.pSurface.c	3890089c0c9ca6a5
 ?vGet_sizlWindow@DC@@QEBAXPEAUtagSIZE@@@Z	0x4B320	.text	DC.vGet_sizlWindow.c	5c41d14edb02aed5
@@ -1258,7 +1258,7 @@ GreSetBrushOwner	0x4B920	.text	GreSetBrushOwner.c	3645331994646057
 NtGdiOffsetRgn	0x4BCA0	.text	NtGdiOffsetRgn.c	7c2a20647cb537ba
 ?pbrAllocBrush@BRUSHMEMOBJ@@AEAAPEAVBRUSH@@H@Z	0x4BCB8	.text	BRUSHMEMOBJ.pbrAllocBrush.c	de421ea5ec7fab75
 ?SetMonitorRegion@@YAXPEAUtagMONITOR@@PEAUHRGN__@@1@Z	0x4BD44	.text	SetMonitorRegion.c	b33c8dd4fd3f6014
-CreateMonitorRegionForDpi	0x4BDE0	.text	CreateMonitorRegionForDpi.c	f93f109ec73cb186
+CreateMonitorRegionForDpi	0x4BDE0	.text	CreateMonitorRegionForDpi.c	a37545e6cefb7e77
 LogicalCursorPosFromDpiAwarenessContext	0x4BE30	.text	LogicalCursorPosFromDpiAwarenessContext.c	9ac1916b62c44d0e
 Is_MonitorFromPointSupported	0x4BF7C	.text	Is_MonitorFromPointSupported.c	2b7ef2e25a78d2ff
 ScaleDPIPt	0x4BFA8	.text	ScaleDPIPt.c	9ac7d120ac08bc22
@@ -1327,13 +1327,13 @@ NtUserGetProcessDpiAwarenessContext	0x4FE80	.text	NtUserGetProcessDpiAwarenessCo
 ?IsLockedShared@tagDomLock@@QEBA_NXZ	0x5015C	.text	tagDomLock.IsLockedShared.c	f9ecd70f4f9ef112
 ?IsLockedExclusive@tagDomLock@@QEBA_NXZ	0x50180	.text	tagDomLock.IsLockedExclusive.c	c596bb6f7ab63043
 ?LockExclusive@tagDomLock@@QEBAXXZ	0x501B0	.text	tagDomLock.LockExclusive.c	ca50f10ac64bac64
-InitUserScreen	0x501EC	.text	InitUserScreen.c	fe01c2430c01e407
+InitUserScreen	0x501EC	.text	InitUserScreen.c	a83a77ed215fb5e8
 UserGetAtomName	0x50750	.text	UserGetAtomName.c	9d1e77eafcf248c4
-NtUserLockCursor	0x507C0	.text	NtUserLockCursor.c	5f516c7ba8635c5f
+NtUserLockCursor	0x507C0	.text	NtUserLockCursor.c	3f330665a8dc50a6
 ApiSetCheckCursorClipAccess	0x508E8	.text	ApiSetCheckCursorClipAccess.c	141f3f8c682f05a8
 UserSetLastError	0x50944	.text	UserSetLastError.c	5bf14d8c38187bdf
 ?AdjustDisplayMonitor@@YAPEAUtagMONITOR@@PEAU1@PEAUtagRECT@@@Z	0x50998	.text	AdjustDisplayMonitor.c	326d6cb6d2d79e34
-?zzzUpdateUserScreen@@YAJXZ	0x509F0	.text	zzzUpdateUserScreen.c	ac7aeeb1e2cbef2b
+?zzzUpdateUserScreen@@YAJXZ	0x509F0	.text	zzzUpdateUserScreen.c	188a7d1e5b08bbba
 NtGdiExtCreateRegion	0x51020	.text	NtGdiExtCreateRegion.c	1acefc157bd10cc9
 GreExtCreateRegion	0x51130	.text	GreExtCreateRegion.c	4e50d466fe6cc24d
 EnforceColorDependentSettings	0x51280	.text	EnforceColorDependentSettings.c	f8135f314e02a07c
@@ -1412,7 +1412,7 @@ SendAppClipChanged	0x55D20	.text	SendAppClipChanged.c	0391fc062883f4dc
 ?Cleanup@DeadzoneJumping@CCursorClip@@AEAAXXZ	0x55D68	.text	CCursorClip.DeadzoneJumping.Cleanup.c	a8f8607a65ffd342
 ?Reset@CInputSpace@@QEAAXPEAU1@@Z	0x55DB4	.text	CInputSpace.Reset.c	340fa4736e0ecdaf
 ?RegionFromPoint@Mouse@InputConfig@@SA_NUtagPOINT@@PEAVCLockedInputSpaceRegion@@@Z	0x55E64	.text	InputConfig.Mouse.RegionFromPoint.c	d0065319444e178f
-?OnDisplayStateChange@CCursorClip@@QEAAXW4CursorDisplayChangeOptions@@@Z	0x55EE0	.text	CCursorClip.OnDisplayStateChange.c	c93bbfd81792d7f5
+?OnDisplayStateChange@CCursorClip@@QEAAXW4CursorDisplayChangeOptions@@@Z	0x55EE0	.text	CCursorClip.OnDisplayStateChange.c	0ee2076810b9df27
 RIMGetVirtualDesktopPhysicalSize	0x56020	.text	RIMGetVirtualDesktopPhysicalSize.c	52731f6735cb31bf
 ?GetUnionRegion@Mouse@InputConfig@@SA?AUCInputSpaceRegion@@XZ	0x56090	.text	InputConfig.Mouse.GetUnionRegion.c	9036b7bfe22719fb
 ?GetMonitorDpiInfo@@YAXPEAUHDEV__@@HPEAUtagRECT@@PEAU_DPI_INFORMATION@@@Z	0x56168	.text	GetMonitorDpiInfo.c	f0bb441003f00339
@@ -1449,7 +1449,7 @@ TakeTelemetryAssertsLock	0x58AE8	.text	TakeTelemetryAssertsLock.c	6673ac2e0e1a72
 MicrosoftTelemetryAssertTriggeredWorker	0x58B24	.text	MicrosoftTelemetryAssertTriggeredWorker.c	09e887978f3852b0
 _tlgCreate1Sz_char	0x58EEC	.text	_tlgCreate1Sz_char.c	eb497afdf3668964
 RIMPopulateExtendedKeyboardDeviceProperties	0x58F18	.text	RIMPopulateExtendedKeyboardDeviceProperties.c	2a286e1abb23ffb0
-InitLoadResources	0x58FA4	.text	InitLoadResources.c	d7e348e4cffe816e
+InitLoadResources	0x58FA4	.text	InitLoadResources.c	88385093482cf10a
 SetDpiDepSysMet	0x59280	.text	SetDpiDepSysMet.c	dddf405afacfe8e5
 ?InitializePowerWatchdogTimeoutDefaults@@YAXXZ	0x592E4	.text	InitializePowerWatchdogTimeoutDefaults.c	e48a2f2f43d7b1f1
 InitializeTelemetryAssertsKMByName	0x59404	.text	InitializeTelemetryAssertsKMByName.c	054aa04abc9793c2
@@ -1467,7 +1467,7 @@ xxxODI_ColorInit	0x59EE0	.text	xxxODI_ColorInit.c	c6331544f084e9a6
 FastGetProfileIntFromID	0x5A1F0	.text	FastGetProfileIntFromID.c	3ddbaabc7cc216eb
 FastGetProfileStringFromIDW	0x5A290	.text	FastGetProfileStringFromIDW.c	ccfd78b647fba729
 RtlLoadStringOrError	0x5A330	.text	RtlLoadStringOrError.c	886668ae9db2c763
-?UserInitialize@@YAJXZ	0x5A3E8	.text	UserInitialize.c	a775f51a4b40df45
+?UserInitialize@@YAJXZ	0x5A3E8	.text	UserInitialize.c	2d63f238b9855daf
 CreateKernelEvent	0x5AA60	.text	CreateKernelEvent.c	1d4929cc1d5396a1
 Win32AllocPoolNonPagedZInit	0x5AB10	.text	Win32AllocPoolNonPagedZInit.c	d7de6d477864be18
 ?ForwardPnpNotificationToISM@CBaseInput@@CAXW4_KnownRIMDeviceKind@@PEBUDEVICEINFO@@QEAXK@Z	0x5AB84	.text	CBaseInput.ForwardPnpNotificationToISM.c	efde12a9c052674c
@@ -1494,7 +1494,7 @@ RIMRegQueryDWord	0x5BDB4	.text	RIMRegQueryDWord.c	315bea021e2304e8
 RIMRegOpenKey	0x5BE2C	.text	RIMRegOpenKey.c	a7845a08894ca56d
 HandleInputThreadActivated	0x5BE8C	.text	HandleInputThreadActivated.c	2c4befa5305c22b0
 RIMRegOpenDeviceInstanceKey	0x5BED8	.text	RIMRegOpenDeviceInstanceKey.c	9be9f9106565d3b0
-?HandleInputThreadStateChange@CBaseInput@@QEAAXW4InputThreadState@@@Z	0x5BFC0	.text	CBaseInput.HandleInputThreadStateChange.c	e1bc9e55eae09368
+?HandleInputThreadStateChange@CBaseInput@@QEAAXW4InputThreadState@@@Z	0x5BFC0	.text	CBaseInput.HandleInputThreadStateChange.c	e17f9d92e2ebc2d0
 ?IsDeviceOnRegistryList@@YAHU_UNICODE_STRING@@0H@Z	0x5C0F8	.text	IsDeviceOnRegistryList.c	d92a6901320d299c
 RIMGetDeviceObjectPointer	0x5C468	.text	RIMGetDeviceObjectPointer.c	16d0d9bb10ee93cb
 IsMouseDeviceOnIgnoreList	0x5C598	.text	IsMouseDeviceOnIgnoreList.c	4c6e727ebf173bb7
@@ -1506,7 +1506,7 @@ CleanupSensorExplicitly	0x5C860	.text	CleanupSensorExplicitly.c	64f8f9da9f399d16
 ?_Signal@MarshalingCompletion@SensorDispatcherObject@CRIMBase@@AEBAXXZ	0x5CAA0	.text	CRIMBase.SensorDispatcherObject.MarshalingCompletion._Signal.c	613b05717ffc87ee
 ?RegisterInputDispatcherObjects@LegacyInputDispatcher@@UEAAJPEAXIPEAUInputDispatcherObject@@@Z	0x5CB10	.text	LegacyInputDispatcher.RegisterInputDispatcherObjects.c	20173ca35dff76c3
 UpdateMouseConnectionState	0x5CBB8	.text	UpdateMouseConnectionState.c	98360b74a429dab1
-WPP_RECORDER_AND_TRACE_SF_l	0x5CD2C	.text	WPP_RECORDER_AND_TRACE_SF_l_2d9532775d898f0b.c	c5d9465ac8a8515b
+WPP_RECORDER_AND_TRACE_SF_l	0x5CD2C	.text	WPP_RECORDER_AND_TRACE_SF_l_2d9532775d898f0b.c	ebc44544969678a9
 UpdateTPCurrentActiveState	0x5CDB0	.text	UpdateTPCurrentActiveState.c	b052c54146f790b8
 UpdateKeyLights	0x5CE50	.text	UpdateKeyLights.c	77bc9a252808a846
 ??1RIMDropAndReAcquireSyncLock@@QEAA@XZ	0x5CFB4	.text	RIMDropAndReAcquireSyncLock.~RIMDropAndReAcquireSyncLock.c	1be4a3e9817e9903
@@ -1517,7 +1517,7 @@ UpdateKeyLights	0x5CE50	.text	UpdateKeyLights.c	77bc9a252808a846
 ??0CInpLockSharedIfNeeded@@QEAA@AEAUCInpPushLock@@@Z	0x5D190	.text	CInpLockSharedIfNeeded.CInpLockSharedIfNeeded.c	0214744969cad5f6
 ?InitializeSensor@CBaseInput@@QEAAJXZ	0x5D1F0	.text	CBaseInput.InitializeSensor.c	565a9efa1ab4c69f
 NtRIMReadInput	0x5D2D0	.text	NtRIMReadInput.c	de15109a8e8c4ab0
-?CreateHandles@CRIMBase@@IEAAJQEBW4DispatcherHandleName@1@_KP6AXPEAURIMDevChangeStruct@@@ZPEAX@Z	0x5D310	.text	CRIMBase.CreateHandles.c	49875a1c5185ccc8
+?CreateHandles@CRIMBase@@IEAAJQEBW4DispatcherHandleName@1@_KP6AXPEAURIMDevChangeStruct@@@ZPEAX@Z	0x5D310	.text	CRIMBase.CreateHandles.c	b5e2f2e67e914b7a
 ?CreateDispatcherHandles@SensorDispatcherObject@CRIMBase@@QEAAJAEBUDispatcherCreation@2@@Z	0x5D498	.text	CRIMBase.SensorDispatcherObject.CreateDispatcherHandles.c	fe439be02abfde43
 CreateKernelEventObject	0x5D674	.text	CreateKernelEventObject.c	6ebf0c45222f4d1c
 ?Read@CBaseInput@@QEAAJXZ	0x5D730	.text	CBaseInput.Read.c	02e247ecb5522931
@@ -1564,7 +1564,7 @@ RIMRegisterForInputWithCallbacks	0x60850	.text	RIMRegisterForInputWithCallbacks.
 rimDereferenceDev	0x61214	.text	rimDereferenceDev.c	04840f3f57bffc70
 RIMObjectManagerCallout	0x6135C	.text	RIMObjectManagerCallout.c	fe417dcb0204e4c1
 RawInputManagerObjectOpen	0x613E8	.text	RawInputManagerObjectOpen.c	82a7b90a08ff8de6
-RawInputManagerObjectDelete	0x6148C	.text	RawInputManagerObjectDelete.c	15f08a765f97aca6
+RawInputManagerObjectDelete	0x6148C	.text	RawInputManagerObjectDelete.c	ade6a0b29d55096c
 RIMQueueDeviceClassNotifyAsyncWorkItem	0x616A0	.text	RIMQueueDeviceClassNotifyAsyncWorkItem.c	61d3c1d1de1f801b
 RIMOnDisplayStateChange	0x6179C	.text	RIMOnDisplayStateChange.c	a6e0524bcbb230bb
 rimCreateDev	0x61AD8	.text	rimCreateDev_1b74381680a6dc12.c	49e7e592d9114e11
@@ -1587,11 +1587,11 @@ RIMUnregisterCurrentProcessForInput	0x62E74	.text	RIMUnregisterCurrentProcessFor
 ?UnLockExclusive@CInpPushLock@@QEAAXXZ	0x63100	.text	CInpPushLock.UnLockExclusive.c	d97724ead0f83c30
 RIMWatchDog	0x63130	.text	RIMWatchDog.c	89cccbb5019242e4
 WPP_RECORDER_AND_TRACE_SF_d	0x632E4	.text	WPP_RECORDER_AND_TRACE_SF_d_56c3ff6bfaaa8b6b.c	da89be3ff9385840
-EtwTraceUIPIInputError	0x63370	.text	EtwTraceUIPIInputError.c	c856fda2de91a9d8
-EtwTraceUIPISystemError	0x63480	.text	EtwTraceUIPISystemError.c	a0231f221430513b
+EtwTraceUIPIInputError	0x63370	.text	EtwTraceUIPIInputError.c	340767b793bf2503
+EtwTraceUIPISystemError	0x63480	.text	EtwTraceUIPISystemError.c	2028e51634e6795a
 EtwTraceUIPIHandleValidationError	0x6357C	.text	EtwTraceUIPIHandleValidationError.c	1a4003b50af7a8ff
 ?EtwpSetTraceHeader@@YAXPEAU_tagW32KUIPI_Msg_Template_UIPI_Trace_Header@_W32KUIPI_Msg_Template@@KPEAUtagTHREADINFO@@PEBUtagPROCESSINFO@@PEBU3@2@Z	0x63668	.text	EtwpSetTraceHeader.c	5f461ac4152d8c5b
-WPP_RECORDER_AND_TRACE_SF_DDqq	0x63738	.text	WPP_RECORDER_AND_TRACE_SF_DDqq.c	0dc1a79fe832d0c5
+WPP_RECORDER_AND_TRACE_SF_DDqq	0x63738	.text	WPP_RECORDER_AND_TRACE_SF_DDqq.c	eead16431f159e80
 WPP_RECORDER_AND_TRACE_SF_qq	0x63808	.text	WPP_RECORDER_AND_TRACE_SF_qq.c	fed62e9e81955170
 RIMAllocateAsyncPnpWorkItem	0x638B0	.text	RIMAllocateAsyncPnpWorkItem.c	23f2dafe3b14a86c
 RIMMilliSecsToQpcCount	0x63AC0	.text	RIMMilliSecsToQpcCount.c	7242492354a44dfb
@@ -1618,7 +1618,7 @@ RIMIDEAdoptOrphanedRimDevs	0x64CC8	.text	RIMIDEAdoptOrphanedRimDevs.c	e9e75d5e95
 ?PerformPnpNotification@CBaseInput@@AEAAXPEBU_DevicePnpNotification@@@Z	0x64FB4	.text	CBaseInput.PerformPnpNotification.c	4801ee93b97d1884
 ?_RIMCallBack@CBaseInput@@CAXPEAURIMDevChangeStruct@@@Z	0x65120	.text	CBaseInput._RIMCallBack.c	5fc4a190170e006c
 RIMRegisterForDeviceClassNotifications	0x6513C	.text	RIMRegisterForDeviceClassNotifications.c	e1f3148f826b8efd
-WPP_RECORDER_AND_TRACE_SF_qqDDD	0x651B8	.text	WPP_RECORDER_AND_TRACE_SF_qqDDD.c	2bc4894556d68ae1
+WPP_RECORDER_AND_TRACE_SF_qqDDD	0x651B8	.text	WPP_RECORDER_AND_TRACE_SF_qqDDD.c	03627e1f92cd11c7
 EtwTraceUIPIMsgError	0x652B0	.text	EtwTraceUIPIMsgError.c	0124748fce464331
 ?OnPnpNotification@CBaseInput@@AEAAJXZ	0x653C0	.text	CBaseInput.OnPnpNotification.c	11fc41dfeaac987e
 rimApcIoUnregisterPlugPlayNotificationExWorker	0x65404	.text	rimApcIoUnregisterPlugPlayNotificationExWorker.c	6ab0adef3c8f590a
@@ -1676,7 +1676,7 @@ CoreMsgObjectCallout	0x67EB4	.text	CoreMsgObjectCallout.c	8487f33d19d43c53
 ?ForwardInputToISM@CKeyboardProcessor@@SAX_NGGGPEAXK0_KPEAU_KEYBOARD_VIRTUAL_DEVICE_INFO@@@Z	0x67FA0	.text	CKeyboardProcessor.ForwardInputToISM.c	6fafa9d64595cef4
 SendMessageTo	0x68070	.text	SendMessageTo.c	4c9f25e412de1b67
 ?CoreMsgSendMessage@InputExtensibilityCallout@@QEBAJW4_MIT_ENDPOINT@@PEBXI@Z	0x680C0	.text	InputExtensibilityCallout.CoreMsgSendMessage.c	2d334aea248a97c7
-?_CanSendMessageToDestinationInternal@InputExtensibilityCallout@@AEBA_NW4_MIT_ENDPOINT@@@Z	0x68180	.text	InputExtensibilityCallout._CanSendMessageToDestinationInternal.c	3048558b733f85b9
+?_CanSendMessageToDestinationInternal@InputExtensibilityCallout@@AEBA_NW4_MIT_ENDPOINT@@@Z	0x68180	.text	InputExtensibilityCallout._CanSendMessageToDestinationInternal.c	6fc4ced94133ef22
 CoreMsgSend	0x6825C	.text	CoreMsgSend.c	d0ab0acbdb1a8a76
 ?Send@ServerPorts@CoreMessagingK@@SAJPEAXDPEBXI@Z	0x68304	.text	CoreMessagingK.ServerPorts.Send.c	00df12288145f992
 ??$AllocUninitialized@UAlpcBufferK@@@BufferCache@CoreMessagingK@@SAJGPEAPEAUAlpcBufferK@@@Z	0x684A8	.text	CoreMessagingK.BufferCache.AllocUninitialized_AlpcBufferK_.c	fe911bc55f0a8613
@@ -1697,7 +1697,7 @@ xxxUpdateGlobalsAndSendKeyEvent	0x6936C	.text	xxxUpdateGlobalsAndSendKeyEvent.c	
 ?OnKeyEvent@CAsyncKeyEventMonitor@@QEAAXXZ	0x69990	.text	CAsyncKeyEventMonitor.OnKeyEvent.c	eeddc9023b915ca5
 NtUserMapVirtualKeyEx	0x69A40	.text	NtUserMapVirtualKeyEx.c	7849b4905eab7ff0
 InternalMapVirtualKeyEx	0x69B20	.text	InternalMapVirtualKeyEx.c	125bcabb7b269a9b
-xxxInternalToUnicode	0x69C60	.text	xxxInternalToUnicode.c	38c7ff6242263327
+xxxInternalToUnicode	0x69C60	.text	xxxInternalToUnicode.c	43f31146cb7f17fd
 HKLtoPKL	0x6A0C0	.text	HKLtoPKL.c	a5824935482be2a0
 ?HRESULTFromNTStatus@HResultUtil@CoreMessagingK@@YAJJ@Z	0x6A138	.text	CoreMessagingK.HResultUtil.HRESULTFromNTStatus.c	fee0b2dd3dfab25e
 xxxInternalActivateKeyboardLayout	0x6A170	.text	xxxInternalActivateKeyboardLayout.c	0dd423e6ba2be5da
@@ -1727,7 +1727,7 @@ SetKeyboardInputRoutingPolicy	0x6C1C4	.text	SetKeyboardInputRoutingPolicy.c	5061
 NtMITSetKeyboardInputRoutingPolicy	0x6C280	.text	NtMITSetKeyboardInputRoutingPolicy.c	73233216064c446e
 ?ApplyGatheredKeyboardDeviceCount@CKeyboardProcessor@@QEAAXK@Z	0x6C320	.text	CKeyboardProcessor.ApplyGatheredKeyboardDeviceCount.c	b980837f49a20c01
 ?ApplyRimDevBackedDeviceSummaryInformation@CBaseInput@@AEAAXK@Z	0x6C364	.text	CBaseInput.ApplyRimDevBackedDeviceSummaryInformation.c	0422d4a2f505933e
-?GatherDeviceInfoSummaryInformation@CBaseInput@@AEAAXPEAUDEVICEINFO@@PEAK1PEAH11@Z	0x6C4BC	.text	CBaseInput.GatherDeviceInfoSummaryInformation.c	b42e5d4dfff31660
+?GatherDeviceInfoSummaryInformation@CBaseInput@@AEAAXPEAUDEVICEINFO@@PEAK1PEAH11@Z	0x6C4BC	.text	CBaseInput.GatherDeviceInfoSummaryInformation.c	aca512e995906919
 ?GatherKeyboardDeviceSummaryInfo@CKeyboardProcessor@@QEAAXPEAUDEVICEINFO@@PEAK@Z	0x6C570	.text	CKeyboardProcessor.GatherKeyboardDeviceSummaryInfo.c	e2754a3282beabe1
 ?LockKbdLayoutListHead@@YAPEAUtagKL@@PEAUtagWINDOWSTATION@@PEAU1@@Z	0x6C5E0	.text	LockKbdLayoutListHead.c	3a32f5738b09f37d
 DestroyMonitor	0x6C620	.text	DestroyMonitor.c	699a40382c7340ff
@@ -1760,7 +1760,7 @@ PowerDimUndimResend	0x6E430	.text	PowerDimUndimResend.c	359e337fc24e7357
 ?ResetSystemColors@@YAXXZ	0x6E4BC	.text	ResetSystemColors.c	23795ca80e7e2c9e
 LogDiagSDC	0x6E55C	.text	LogDiagSDC.c	4f6b843a91ad3403
 HdevFromMonitor	0x6E6F0	.text	HdevFromMonitor.c	a7344fc39a6a6539
-xxxRemoteConnect	0x6E730	.text	xxxRemoteConnect.c	6416286fdb5584e7
+xxxRemoteConnect	0x6E730	.text	xxxRemoteConnect.c	e174063904123808
 PopulateUMKMHandlePair	0x6EE80	.text	PopulateUMKMHandlePair.c	aeb61e999a388717
 SetConsoleSwitchInProgress	0x6EEC0	.text	SetConsoleSwitchInProgress.c	aff7567db09fc801
 GreMultiUserInitSession	0x6EF50	.text	GreMultiUserInitSession.c	c065db758b01e335
@@ -1911,7 +1911,7 @@ DrvUpdateDisplayDriverParameters	0x79098	.text	DrvUpdateDisplayDriverParameters.
 GreSuspendDirectDraw	0x791B0	.text	GreSuspendDirectDraw.c	db94b73e11bd3b62
 ?vLock@NEEDGRELOCK@@QEAAXAEAVPDEVOBJ@@@Z	0x79360	.text	NEEDGRELOCK.vLock_e821cc9b62451c36.c	3b1ecd5e1c4f9d56
 ?bAllowShareAccess@PDEVOBJ@@QEAAHXZ	0x793E0	.text	PDEVOBJ.bAllowShareAccess.c	06c15acd5b719402
-bIsSurfaceAllowedInDC	0x79498	.text	bIsSurfaceAllowedInDC.c	6efe9ae48ab1e0a7
+bIsSurfaceAllowedInDC	0x79498	.text	bIsSurfaceAllowedInDC.c	3966fd40b13db84d
 DxgkEngFindViewDesktopPosition	0x79500	.text	DxgkEngFindViewDesktopPosition.c	d960a14f179778cc
 ?DxgkEngOpenAdapterFromHdc@@YAJPEAU_D3DKMT_OPENADAPTERFROMHDC@@@Z	0x795B0	.text	DxgkEngOpenAdapterFromHdc.c	e769fd70d810add8
 DrvGetWDDMAdapterInfo	0x79860	.text	DrvGetWDDMAdapterInfo.c	1da6555799f144d5
@@ -2463,7 +2463,7 @@ RIMHidGetVendorAndProductID	0x97FC8	.text	RIMHidGetVendorAndProductID.c	ee4a09c1
 RIMHidGetUsageAndPage	0x980CC	.text	RIMHidGetUsageAndPage.c	0dfb24184f493fd3
 ?DbgPrintWarning@@YAXPEADZZ	0x981D0	.text	DbgPrintWarning.c	f1763b9721b4fe19
 IsProcessHidRawInputSupported	0x98210	.text	IsProcessHidRawInputSupported.c	2b7ef2e25a78d2ff
-WPP_RECORDER_AND_TRACE_SF_qqD	0x9823C	.text	WPP_RECORDER_AND_TRACE_SF_qqD_5f621ed9244078e4.c	893febe81761c087
+WPP_RECORDER_AND_TRACE_SF_qqD	0x9823C	.text	WPP_RECORDER_AND_TRACE_SF_qqD_5f621ed9244078e4.c	75908184ed78fd0d
 ?RestoreAttributes@XEBRUSHOBJ@@IEAAXXZ	0x982FC	.text	XEBRUSHOBJ.RestoreAttributes.c	e4002c97780fb3c9
 EtwTraceLifetimeAccum	0x98330	.text	EtwTraceLifetimeAccum.c	4e742d2355148279
 W32GetCurrentThreadDpiHostingBehavior	0x98390	.text	W32GetCurrentThreadDpiHostingBehavior.c	cc7cacac49d5e34a
@@ -2939,12 +2939,12 @@ EditionHandleRawInput	0xA9750	.text	EditionHandleRawInput.c	902b9de2b7a07b19
 ?GetResourceMarshaler@CBaseAnimationMarshaler@DirectComposition@@UEAAPEAVCResourceMarshaler@2@XZ	0xA9840	.text	DirectComposition.CBaseAnimationMarshaler.GetResourceMarshaler.c	51612ca75c436adb
 ??_GCLayerVisualMarshaler@DirectComposition@@UEAAPEAXI@Z	0xA9860	.text	DirectComposition.CLayerVisualMarshaler.`scalar deleting destructor'.c	120d7ed04bc0baa7
 NtMITSetInputCallbacks	0xA98B0	.text	NtMITSetInputCallbacks.c	e3b282339bf7db9e
-UserSetMITInputCallbacks	0xA99B0	.text	UserSetMITInputCallbacks.c	8346c724dfd49ab4
-?CreateCoreMsgPort@InputExtensibilityCallout@@AEAAJXZ	0xA9AFC	.text	InputExtensibilityCallout.CreateCoreMsgPort.c	bbb70798d274d310
+UserSetMITInputCallbacks	0xA99B0	.text	UserSetMITInputCallbacks.c	11524d6b41370123
+?CreateCoreMsgPort@InputExtensibilityCallout@@AEAAJXZ	0xA9AFC	.text	InputExtensibilityCallout.CreateCoreMsgPort.c	e3713b38b07ba738
 CoreMsgCreatePort	0xA9BD8	.text	CoreMsgCreatePort.c	0a74ac2f8a3faae4
-?RegisterPort@RegistrarClient@CoreMessagingK@@SAJPEBGPEBU_GUID@@@Z	0xA9CA8	.text	CoreMessagingK.RegistrarClient.RegisterPort_3811342aba438c17.c	f9194cff306723bd
+?RegisterPort@RegistrarClient@CoreMessagingK@@SAJPEBGPEBU_GUID@@@Z	0xA9CA8	.text	CoreMessagingK.RegistrarClient.RegisterPort_3811342aba438c17.c	55ae79f83ab39284
 ?CreatePort@ServerPorts@CoreMessagingK@@SAJDQEAXPEBGPEAPEAX@Z	0xA9D98	.text	CoreMessagingK.ServerPorts.CreatePort.c	c2e00f70c845896a
-?CopyString@Runtime@CoreMessagingK@@SAJPEBGW4PoolTag@2@PEAPEAG@Z	0xA9F14	.text	CoreMessagingK.Runtime.CopyString.c	51de21f80e44807e
+?CopyString@Runtime@CoreMessagingK@@SAJPEBGW4PoolTag@2@PEAPEAG@Z	0xA9F14	.text	CoreMessagingK.Runtime.CopyString.c	843fe14d8bbdb044
 ?AllocUninitialized@Runtime@CoreMessagingK@@CAJ_KW4PoolTag@2@PEAPEAX@Z	0xA9FB8	.text	CoreMessagingK.Runtime.AllocUninitialized.c	de96cbd3945b2731
 ?GetAlpcPortName@ServerPorts@CoreMessagingK@@CAJPEBU_GUID@@PEAU_UNICODE_STRING@@@Z	0xA9FF4	.text	CoreMessagingK.ServerPorts.GetAlpcPortName.c	9238b67a26488d23
 ?RtlStringCbLengthW@@YAJPEBG_KPEA_K@Z	0xAA08C	.text	RtlStringCbLengthW.c	902664567562d542
@@ -2962,7 +2962,7 @@ NtDCompositionReleaseAllResources	0xAA960	.text	NtDCompositionReleaseAllResource
 HmgSetLock	0xAA9FC	.text	HmgSetLock.c	3752113326f7e787
 NtCloseCompositionInputSink	0xAAA80	.text	NtCloseCompositionInputSink.c	650f8e9286f70569
 ?GetPtiLastWokenHotKey@CInputGlobals@@QEBAPEAUtagTHREADINFO@@XZ	0xAAAC0	.text	CInputGlobals.GetPtiLastWokenHotKey.c	bd5b7a64ff8197ac
-?Win32kNtUserCleanup@@YAHXZ	0xAAB2C	.text	Win32kNtUserCleanup.c	0dcda02c508e97ca
+?Win32kNtUserCleanup@@YAHXZ	0xAAB2C	.text	Win32kNtUserCleanup.c	b66c8fa06291d8ae
 ApiSetEditionBaseDriverUnloadUninitialize	0xAAD00	.text	ApiSetEditionBaseDriverUnloadUninitialize.c	0accc27d5f74c488
 CleanupLogonProcess	0xAAD50	.text	CleanupLogonProcess.c	53f81d9cd4a75406
 ?Win32kNtUserCleanupInternal@@YAXXZ	0xAADF0	.text	Win32kNtUserCleanupInternal.c	d655abc5320f1dcc
@@ -3159,7 +3159,7 @@ InputUnInitialize	0xB1B44	.text	InputUnInitialize.c	c5108f5a9581b566
 ?ClearInputPanelRects@DelayZoneTelemetry@@QEAAXXZ	0xB1EEC	.text	DelayZoneTelemetry.ClearInputPanelRects.c	27b467e64992255d
 ?Uninitialize@CInpLockGuard@@QEAAXXZ	0xB1F20	.text	CInpLockGuard.Uninitialize.c	426977eb0827c605
 NtDCompositionSetDebugCounter	0xB1F60	.text	NtDCompositionSetDebugCounter.c	5cc58db6293fe847
-NtUserConfigureActivationObject	0xB1FD0	.text	NtUserConfigureActivationObject.c	652b7b09ac3d0695
+NtUserConfigureActivationObject	0xB1FD0	.text	NtUserConfigureActivationObject.c	a3edd87287e7a211
 vMarkFreeW32Process	0xB2140	.text	vMarkFreeW32Process.c	64c731664e5ea0da
 EtwDwmSpriteCreateEvent	0xB2150	.text	EtwDwmSpriteCreateEvent.c	3df2dc5a1edaec33
 ?SetGlobalCursorLevel@@YAXH@Z	0xB2170	.text	SetGlobalCursorLevel.c	82066fa0e075aa5d
@@ -3402,7 +3402,7 @@ GreReinitializeStockFonts	0xBA690	.text	GreReinitializeStockFonts.c	547884c54a44
 DrvIsNotUsingGraphicsDevice	0xBA700	.text	DrvIsNotUsingGraphicsDevice.c	e4038ecce40bed98
 ImpShutdownWorker	0xBA770	.text	ImpShutdownWorker.c	d8fe11fb8e162d47
 Get96DpiMetrics	0xBA860	.text	Get96DpiMetrics.c	5fcd6b90e96f55fe
-?UninitializeBaseWppLog@@YAXXZ	0xBA870	.text	UninitializeBaseWppLog.c	9e61581e27e25f08
+?UninitializeBaseWppLog@@YAXXZ	0xBA870	.text	UninitializeBaseWppLog.c	94c47c330036f274
 IsvConvertLogFontWSupported	0xBA8D0	.text	IsvConvertLogFontWSupported.c	2b7ef2e25a78d2ff
 ?vResetSurfacePalette@@YAXPEAUHDEV__@@@Z	0xBA8FC	.text	vResetSurfacePalette.c	db6d5f2002e23e50
 GreSetLayout	0xBA940	.text	GreSetLayout.c	cf4369dda96c1dd4
@@ -3734,7 +3734,7 @@ VideoPortCallout	0xC4220	.text	VideoPortCallout.c	97068f2c649c0b39
 ?AllowInteractiveServices@@YAHXZ	0xC4410	.text	AllowInteractiveServices.c	0440750bda090c8f
 ?IsWin32kRefreshed@@YA_NXZ	0xC44C8	.text	IsWin32kRefreshed.c	db699a869264cf62
 ?ReserveUserSessionViewsWorker@@YAJPEAPEAX0@Z	0xC46F0	.text	ReserveUserSessionViewsWorker.c	147320cac6e76a95
-?SetDPIinSetup@@YAJPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z	0xC4804	.text	SetDPIinSetup.c	063dc77a693b1bcc
+?SetDPIinSetup@@YAJPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z	0xC4804	.text	SetDPIinSetup.c	353d51ac8d62070a
 UserSetLastStatus	0xC4964	.text	UserSetLastStatus.c	e8ead3448b821fdf
 IsxxxSetCsrssThreadDesktopSupported	0xC4A0C	.text	IsxxxSetCsrssThreadDesktopSupported.c	2b7ef2e25a78d2ff
 __security_check_cookie	0xC4A40	.text	__security_check_cookie.c	8a3ec48f2f2f7867
@@ -4342,7 +4342,7 @@ wil_details_FeatureReporting_IncrementUsageInCache	0x12302C	.text	wil_details_Fe
 wil_details_FeatureReporting_ReportUsageToService	0x123124	.text	wil_details_FeatureReporting_ReportUsageToService.c	71419c2d8d26cf00
 wil_details_FeatureStateCache_ReevaluateCachedFeatureEnabledState	0x123250	.text	wil_details_FeatureStateCache_ReevaluateCachedFeatureEnabledState.c	8a7df36c452a7832
 wil_details_GetCurrentFeatureEnabledState	0x123350	.text	wil_details_GetCurrentFeatureEnabledState.c	94c396443a2ca688
-zzzDestroyQueue	0x123490	.text	zzzDestroyQueue.c	f4fa30eb185316e0
+zzzDestroyQueue	0x123490	.text	zzzDestroyQueue.c	611c1ebb2b946f3a
 ?CheckImEnabled@@YAEXZ	0x123800	.text	CheckImEnabled.c	35cb0b9d9e840ade
 ?CheckMsgRange@@YAHIIII@Z	0x123810	.text	CheckMsgRange.c	b7a1008362a127f8
 ?ProcessTranslatedChar@@YAJPEAU_CHARHOOKSTRUCT@@@Z	0x123840	.text	ProcessTranslatedChar.c	4ee1f38230a706d0
@@ -4411,7 +4411,7 @@ WPP_RECORDER_AND_TRACE_SF_ii	0x1270C0	.text	WPP_RECORDER_AND_TRACE_SF_ii.c	35909
 ConvertUserToKernelFileHandle	0x127210	.text	ConvertUserToKernelFileHandle.c	c339d41e2af63594
 CreateKernelTimer	0x1272E0	.text	CreateKernelTimer.c	5619994fe991410e
 FreeIndex	0x127494	.text	FreeIndex.c	bb59bd4e9c6ffcd0
-GetData	0x127510	.text	GetData.c	585ca24f81ba7cda
+GetData	0x127510	.text	GetData.c	4b062e6780b78c62
 GetProcessSyscallDisablePolicy	0x1275F0	.text	GetProcessSyscallDisablePolicy.c	939185e8474205b7
 IsKernelDebuggerEnabled	0x12762C	.text	IsKernelDebuggerEnabled.c	2b64a82fb6f3d930
 IsProcessWin32kLockedOut	0x127680	.text	IsProcessWin32kLockedOut.c	c859ca4ede279b77
@@ -4713,7 +4713,7 @@ Win32kBaseUserInitialize	0x135180	.text	Win32kBaseUserInitialize.c	ddc59a21f17ef
 ?_lambda_invoker_cdecl_@_lambda_d164783eb83be554e1610dcbf87b8416_@@CA@PEAX@Z	0x135440	.text	_lambda_d164783eb83be554e1610dcbf87b8416_._lambda_invoker_cdecl_.c	a02ccdfe1c49ca35
 ??$GenerateNonTerminatingUserModeWerReport@$02@@YAXKPEAXAEAY02_K@Z	0x135458	.text	GenerateNonTerminatingUserModeWerReport_3_.c	8c134f4227437ab5
 ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapSz@D@@U?$_tlgWrapSz@G@@U3@U?$_tlgWrapperByVal@$03@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBX1IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteAgg@@YAJ011I2@ZPEBX@@SAJPEBU_tlgProvider_t@@PEBX1AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapSz@G@@4AEBU?$_tlgWrapperByVal@$03@@2@Z	0x135500	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,void const _,unsign_cea118a004c79531.c	fafc24e0c48ca018
-?Cleanup@ThreadLockedPerfRegion@InputTraceLogging@@AEAAXXZ	0x1356E0	.text	InputTraceLogging.ThreadLockedPerfRegion.Cleanup.c	89fc24fde9fc21d0
+?Cleanup@ThreadLockedPerfRegion@InputTraceLogging@@AEAAXXZ	0x1356E0	.text	InputTraceLogging.ThreadLockedPerfRegion.Cleanup.c	c1ba049d38901d36
 ?GetProcessAppContainerSid@@YAPEAGXZ	0x135768	.text	GetProcessAppContainerSid.c	bec1fba2c8b2a225
 ?GetProcessCommandLine@@YAPEAGXZ	0x135898	.text	GetProcessCommandLine.c	828d196afbd5752a
 ?GetSetterTypeSize@DispConfigTypes@@YAKW4DISPLAYCONFIG_DEVICE_INFO_TYPE@@@Z	0x135A24	.text	DispConfigTypes.GetSetterTypeSize.c	d8d3ac1ae9ee19c6
@@ -5534,7 +5534,7 @@ RIMResetPointerDevices	0x171DB0	.text	RIMResetPointerDevices.c	21f7c2cc0e51121f
 RIMUpdateInputObserverRegistration	0x172020	.text	RIMUpdateInputObserverRegistration.c	3336b596885e9de4
 WPP_RECORDER_AND_TRACE_SF_qDd	0x172040	.text	WPP_RECORDER_AND_TRACE_SF_qDd_3ea36210a643c8b4.c	c0668a73b3f93af8
 WPP_RECORDER_AND_TRACE_SF_qqSd	0x17213C	.text	WPP_RECORDER_AND_TRACE_SF_qqSd.c	7c1f0b3ab500e29b
-WPP_RECORDER_AND_TRACE_SF_qqqd	0x1722E4	.text	WPP_RECORDER_AND_TRACE_SF_qqqd_a0992069b449d67d.c	89f5fa2aa4bb968a
+WPP_RECORDER_AND_TRACE_SF_qqqd	0x1722E4	.text	WPP_RECORDER_AND_TRACE_SF_qqqd_a0992069b449d67d.c	99721ad6c0f74ff5
 rimAbCreateGlobalPenDeadzone	0x1723FC	.text	rimAbCreateGlobalPenDeadzone.c	370b43e57c1f875c
 rimAbIsContactSuppressedByDeviceDeadzones	0x1725B8	.text	rimAbIsContactSuppressedByDeviceDeadzones.c	a3c51a573dd1d289
 rimAbIsPointInGlobalPenDeadzone	0x172660	.text	rimAbIsPointInGlobalPenDeadzone.c	d03ff00b49ec005c
@@ -5905,14 +5905,14 @@ rimObsCalculateObserverMessageSize	0x1A4434	.text	rimObsCalculateObserverMessage
 rimObsCheckForExistingDeviceHandle	0x1A447C	.text	rimObsCheckForExistingDeviceHandle.c	de9b5e70e8b54ec3
 rimObsCheckForObservationPermissions	0x1A4518	.text	rimObsCheckForObservationPermissions.c	e36c20809b7c9aa0
 rimObsCopyMessage	0x1A4830	.text	rimObsCopyMessage.c	e665390bb38280f6
-rimObsDeliverInputToObserver	0x1A49C4	.text	rimObsDeliverInputToObserver.c	5c1d0b77893a7705
+rimObsDeliverInputToObserver	0x1A49C4	.text	rimObsDeliverInputToObserver.c	d03b79ac9818e948
 rimObsFreeInputMessageQueue	0x1A5490	.text	rimObsFreeInputMessageQueue.c	913680dd70571e27
 rimObsObserveNextInput	0x1A5504	.text	rimObsObserveNextInput.c	89961e29a85ef657
 rimObsPopInputMessage	0x1A5740	.text	rimObsPopInputMessage.c	98ecc2ea1385e250
-rimObsPushInputMessage	0x1A5B64	.text	rimObsPushInputMessage.c	2cd43f9f29a55d2a
+rimObsPushInputMessage	0x1A5B64	.text	rimObsPushInputMessage.c	eacb7720341580ab
 rimObsReadMaxQueueSize	0x1A60E4	.text	rimObsReadMaxQueueSize.c	f5d61f679945b6e1
 rimObsReleaseAllTrackedHandles	0x1A6144	.text	rimObsReleaseAllTrackedHandles.c	0f8561a2ce488ebd
-rimObsStartStopDeviceRead	0x1A61D0	.text	rimObsStartStopDeviceRead.c	31190953655d4c95
+rimObsStartStopDeviceRead	0x1A61D0	.text	rimObsStartStopDeviceRead.c	44405646fbb459ca
 rimObsUpdateInputObserverRegistration	0x1A65BC	.text	rimObsUpdateInputObserverRegistration.c	e1f9743528e79dad
 ?SuppressContact@RIM@InputTraceLogging@@SAXPEBURIMDEV@@KKK_N@Z	0x1A6954	.text	InputTraceLogging.RIM.SuppressContact.c	c15bd5de6cf11cab
 RIMCmActivateButtonContact	0x1A69FC	.text	RIMCmActivateButtonContact.c	1788b99b26ff68a7
@@ -6069,7 +6069,7 @@ _lambda_eba40ec2e57c463160aa5102b24468e6_::operator()	0x1B0A14	.text	_lambda_eba
 ?CopyPTPPointerInputFrame@CTouchProcessor@@IEAAPEAUCPointerInputFrame@@PEAU2@PEAX@Z	0x1B624C	.text	CTouchProcessor.CopyPTPPointerInputFrame.c	0eac7e43c6c28eb1
 ?CopyRawDataList@CTouchProcessor@@IEAAPEAUCPointerRawData@@PEBUCPointerInputFrame@@@Z	0x1B67A8	.text	CTouchProcessor.CopyRawDataList.c	2a86f1791b279365
 ?CountMTNodesReadyForRouting@CTouchProcessor@@AEAAIPEBUCPointerInputFrame@@@Z	0x1B6C0C	.text	CTouchProcessor.CountMTNodesReadyForRouting.c	2cc3a167922bacb1
-?CreateAndReferenceMsgData@CTouchProcessor@@AEAA_KGKKIH@Z	0x1B6C54	.text	CTouchProcessor.CreateAndReferenceMsgData.c	f702930debfe57c5
+?CreateAndReferenceMsgData@CTouchProcessor@@AEAA_KGKKIH@Z	0x1B6C54	.text	CTouchProcessor.CreateAndReferenceMsgData.c	dfdba1f5b01a793c
 ?CreateNode@CTouchProcessor@@AEAAPEAUCInputPointerNode@@GKIG@Z	0x1B6F2C	.text	CTouchProcessor.CreateNode.c	a95b7367c3fde22c
 ?DelegateCapture@CTouchProcessor@@AEAA?AUtagINPUTDEST@@_KHPEAUtagDELEGATEPOINTERMAP@@@Z	0x1B7634	.text	CTouchProcessor.DelegateCapture_6d7bdb1e47eb84d6.c	f958d8a4660f66c4
 ?DelegateCapture@CTouchProcessor@@QEAA?AUtagINPUTDEST@@GKH@Z	0x1B7830	.text	CTouchProcessor.DelegateCapture_01de75d19084a3e1.c	b5f9ed6cd7c35e17
@@ -6098,7 +6098,7 @@ _lambda_eba40ec2e57c463160aa5102b24468e6_::operator()	0x1B0A14	.text	_lambda_eba
 ?FindPointerInFrame@CTouchProcessor@@AEAAHPEBUCPointerInputFrame@@IPEAK@Z	0x1B9A10	.text	CTouchProcessor.FindPointerInFrame.c	5ded8b1f15cc4941
 ?FindValidNodeInFrame@CTouchProcessor@@AEAAPEAUCPointerInfoNode@@PEBUCPointerInputFrame@@GPEAK@Z	0x1B9B68	.text	CTouchProcessor.FindValidNodeInFrame.c	2d0de9ea1c5cec80
 ?ForwardInertiaFrameToManipulationThread@CTouchProcessor@@SAXPEBUCPointerInputFrame@@@Z	0x1B9C70	.text	CTouchProcessor.ForwardInertiaFrameToManipulationThread.c	18389a1a8981481b
-?ForwardInputToManipulationThread@CTouchProcessor@@QEAAXPEBUCPointerInputFrame@@W4MIT_INPUT_INTEROP_CALLBACK@@@Z	0x1B9CD0	.text	CTouchProcessor.ForwardInputToManipulationThread.c	c5e408ad9666e471
+?ForwardInputToManipulationThread@CTouchProcessor@@QEAAXPEBUCPointerInputFrame@@W4MIT_INPUT_INTEROP_CALLBACK@@@Z	0x1B9CD0	.text	CTouchProcessor.ForwardInputToManipulationThread.c	7cafb9036f745c47
 ?FreeFrame@CTouchProcessor@@IEAAXPEAUCPointerInputFrame@@_N@Z	0x1BA1B8	.text	CTouchProcessor.FreeFrame.c	51ea2f0f394bfc27
 ?FreeHistory@CTouchProcessor@@AEAAXPEBUCPointerInputFrame@@PEBUCPointerInfoNode@@@Z	0x1BA42C	.text	CTouchProcessor.FreeHistory.c	0f2ad2a1d882628b
 ?FreeMsgData@CTouchProcessor@@AEAAX_K@Z	0x1BA684	.text	CTouchProcessor.FreeMsgData.c	e27b058718328ae8
@@ -6221,7 +6221,7 @@ _lambda_eba40ec2e57c463160aa5102b24468e6_::operator()	0x1B0A14	.text	_lambda_eba
 ?ReferenceFrameFromPointerMsgId@CTouchProcessor@@QEAAPEBUCPointerInputFrame@@_K@Z	0x1C8E90	.text	CTouchProcessor.ReferenceFrameFromPointerMsgId.c	9c5f9fafcbec1d8a
 ?ReferenceFrameInt@CTouchProcessor@@AEAAPEAUCPointerInputFrame@@PEAU2@W4CPointerInputFramePhase@@@Z	0x1C900C	.text	CTouchProcessor.ReferenceFrameInt.c	ba2a5f83b3c50b14
 ?ReferenceInputFrame@CTouchProcessor@@QEAAPEBUCPointerInputFrame@@PEAU2@PEAURIMCOMPLETEFRAME@@K@Z	0x1C9050	.text	CTouchProcessor.ReferenceInputFrame.c	90dfbf9d0655620d
-?ReferenceMsgData@CTouchProcessor@@AEAAX_KW4tagPOINTERMSGDATA_REFTYPE@@PEAX@Z	0x1C9240	.text	CTouchProcessor.ReferenceMsgData.c	a93eb1c1fd59e2a7
+?ReferenceMsgData@CTouchProcessor@@AEAAX_KW4tagPOINTERMSGDATA_REFTYPE@@PEAX@Z	0x1C9240	.text	CTouchProcessor.ReferenceMsgData.c	7d98a298af478a87
 ?ReferenceMsgDataExternal@CTouchProcessor@@QEAAX_KW4tagPOINTERMSGDATA_REFTYPE@@PEAX@Z	0x1C9460	.text	CTouchProcessor.ReferenceMsgDataExternal.c	adaa83fcbfac7de2
 ?ReferenceMsgDataFromGuard@CTouchProcessor@@QEAAX_KW4tagPOINTERMSGDATA_REFTYPE@@PEAX@Z	0x1C95C0	.text	CTouchProcessor.ReferenceMsgDataFromGuard.c	a5aa1f8d4d0b4d2a
 ?ReferencePreviousFrameByDeviceInt@CTouchProcessor@@AEAAPEAUCPointerInputFrame@@PEBU2@@Z	0x1C9724	.text	CTouchProcessor.ReferencePreviousFrameByDeviceInt.c	f6d3d29ea813e07b
@@ -6255,7 +6255,7 @@ _lambda_eba40ec2e57c463160aa5102b24468e6_::operator()	0x1B0A14	.text	_lambda_eba
 ?SetupQFrame@CTouchProcessor@@QEAAPEAUCPointerQFrame@@PEAUCPointerInputFrame@@_KAEBVCInputDest@@H@Z	0x1CDC00	.text	CTouchProcessor.SetupQFrame.c	fc4ddcab2f4d9977
 ?SetupQFramePostMT@CTouchProcessor@@QEAAPEAUCPointerQFrame@@PEAUCPointerInputFrame@@PEAPEAU2@_KVCInputDest@@H@Z	0x1CDE28	.text	CTouchProcessor.SetupQFramePostMT.c	3d3f2eb2c8a21cf0
 ?ShouldGenerateMessagesForNode@CTouchProcessor@@AEAAHPEBUCPointerInputFrame@@PEBUCPointerInfoNode@@H@Z	0x1CE0C8	.text	CTouchProcessor.ShouldGenerateMessagesForNode.c	c6c026cce0913fed
-?SpeedHitTest@Pointer@InputTraceLogging@@SAXAEBTPOINTERINFOUNION@@AEBVCInputDest@@K_N@Z	0x1CE124	.text	InputTraceLogging.Pointer.SpeedHitTest.c	d9063f327f2336b7
+?SpeedHitTest@Pointer@InputTraceLogging@@SAXAEBTPOINTERINFOUNION@@AEBVCInputDest@@K_N@Z	0x1CE124	.text	InputTraceLogging.Pointer.SpeedHitTest.c	bae7e8d3035fa948
 ?StopAndEndInertia@CTouchProcessor@@QEAAHIPEAX@Z	0x1CE3F0	.text	CTouchProcessor.StopAndEndInertia.c	8699ef26245a4e77
 ?SuppressDeadzoneContactsInFrameAndGetNext@CTouchProcessor@@QEAAPEAXPEAXAEBUDEVICE_OUTPUT_CONFIG@@AEBUtagPOINTER_INFO@@@Z	0x1CE690	.text	CTouchProcessor.SuppressDeadzoneContactsInFrameAndGetNext.c	eaebcae8810570a5
 ?ThreadHasPrimaryCaptureExternal@CTouchProcessor@@QEAAHQEAUtagTHREADINFO@@G@Z	0x1CE830	.text	CTouchProcessor.ThreadHasPrimaryCaptureExternal.c	474ac78817350574
@@ -6268,7 +6268,7 @@ _lambda_eba40ec2e57c463160aa5102b24468e6_::operator()	0x1B0A14	.text	_lambda_eba
 ?UnreferenceFrameAndMessageData@CTouchProcessor@@AEAAXPEBUCPointerInputFrame@@@Z	0x1CF230	.text	CTouchProcessor.UnreferenceFrameAndMessageData.c	5b5239925091f3cf
 ?UnreferenceFrameExternal@CTouchProcessor@@QEAAXPEBUCPointerInputFrame@@@Z	0x1CF530	.text	CTouchProcessor.UnreferenceFrameExternal.c	e63f7c043b9f26aa
 ?UnreferenceFrameInt@CTouchProcessor@@AEAAKPEAUCPointerInputFrame@@W4CPointerInputFramePhase@@@Z	0x1CF578	.text	CTouchProcessor.UnreferenceFrameInt.c	b88af279171d8a68
-?UnreferenceMsgData@CTouchProcessor@@AEAAX_KW4tagPOINTERMSGDATA_REFTYPE@@PEAX@Z	0x1CF628	.text	CTouchProcessor.UnreferenceMsgData.c	7a3ff5e7dae865c7
+?UnreferenceMsgData@CTouchProcessor@@AEAAX_KW4tagPOINTERMSGDATA_REFTYPE@@PEAX@Z	0x1CF628	.text	CTouchProcessor.UnreferenceMsgData.c	df66c2e73a25352e
 ?UnreferenceMsgDataExternal@CTouchProcessor@@QEAAX_KW4tagPOINTERMSGDATA_REFTYPE@@PEAX@Z	0x1CF8A0	.text	CTouchProcessor.UnreferenceMsgDataExternal.c	ebfdc8f115ce3cd2
 ?UnreferenceMsgDataFromGuard@CTouchProcessor@@QEAAX_KW4tagPOINTERMSGDATA_REFTYPE@@PEAX@Z	0x1CFA00	.text	CTouchProcessor.UnreferenceMsgDataFromGuard.c	9ead85968e74ed44
 ?UnreferenceUndispatchedFrame@CTouchProcessor@@QEAAXPEAU_LIST_ENTRY@@@Z	0x1CFB70	.text	CTouchProcessor.UnreferenceUndispatchedFrame.c	60e773b5ac44d03f
@@ -6286,7 +6286,7 @@ WPP_RECORDER_AND_TRACE_SF_L	0x1D17E8	.text	WPP_RECORDER_AND_TRACE_SF_L_a1b41248b
 WPP_RECORDER_AND_TRACE_SF_LHH	0x1D18A0	.text	WPP_RECORDER_AND_TRACE_SF_LHH.c	5d4d40687976e3f5
 WPP_RECORDER_AND_TRACE_SF_LL	0x1D199C	.text	WPP_RECORDER_AND_TRACE_SF_LL.c	90e77cbb8f794382
 WPP_RECORDER_AND_TRACE_SF_LLL	0x1D1A70	.text	WPP_RECORDER_AND_TRACE_SF_LLL.c	46f5159da5433175
-WPP_RECORDER_AND_TRACE_SF_Lq	0x1D1B64	.text	WPP_RECORDER_AND_TRACE_SF_Lq.c	0ba44e652653a0b9
+WPP_RECORDER_AND_TRACE_SF_Lq	0x1D1B64	.text	WPP_RECORDER_AND_TRACE_SF_Lq.c	26b77a88caba4003
 WPP_RECORDER_AND_TRACE_SF_LsHHsLLLL	0x1D1C40	.text	WPP_RECORDER_AND_TRACE_SF_LsHHsLLLL.c	5a31035027fae33b
 WPP_RECORDER_AND_TRACE_SF_dddd	0x1D1EF0	.text	WPP_RECORDER_AND_TRACE_SF_dddd_47bbeda66787875c.c	846e5849a3856f87
 WPP_RECORDER_AND_TRACE_SF_dqd	0x1D1FFC	.text	WPP_RECORDER_AND_TRACE_SF_dqd.c	20a7674a0899137e
@@ -6305,8 +6305,8 @@ WPP_RECORDER_AND_TRACE_SF_qdqd	0x1D21F8	.text	WPP_RECORDER_AND_TRACE_SF_qdqd.c	a
 ?DeadzoneJumpSuggestion@Cursor@InputTraceLogging@@SAXIAEBUtagPOINT@@0@Z	0x1D2DD4	.text	InputTraceLogging.Cursor.DeadzoneJumpSuggestion.c	745a477f6ae488ef
 ?EnableSpeedBump@CCursorClip@@QEAAX_N@Z	0x1D2ED0	.text	CCursorClip.EnableSpeedBump.c	be482c05a588194c
 ?GetClip@CCursorClip@@QEBA?AUtagRECT@@XZ	0x1D2F20	.text	CCursorClip.GetClip.c	23bfb87cd6af3c99
-?LockCursor@CCursorClip@@QEAAXUtagRECT@@@Z	0x1D2F6C	.text	CCursorClip.LockCursor.c	a577206f508144c2
-?OverrideClip@CCursorClip@@QEAAX_N@Z	0x1D3054	.text	CCursorClip.OverrideClip.c	e612b61eecad7a92
+?LockCursor@CCursorClip@@QEAAXUtagRECT@@@Z	0x1D2F6C	.text	CCursorClip.LockCursor.c	fd18b2c1a2369817
+?OverrideClip@CCursorClip@@QEAAX_N@Z	0x1D3054	.text	CCursorClip.OverrideClip.c	a19d3307c18609bc
 ?Proximity@DeadzoneJumping@CCursorClip@@CAJJJJ@Z	0x1D30C4	.text	CCursorClip.DeadzoneJumping.Proximity.c	203fe11016eea158
 ?RangesOverlap@DeadzoneJumping@CCursorClip@@CA_NJJJJ@Z	0x1D30E4	.text	CCursorClip.DeadzoneJumping.RangesOverlap.c	4ad4aef9745508bf
 ?SetClip@CCursorClip@@QEAAXUtagRECT@@@Z	0x1D3110	.text	CCursorClip.SetClip.c	1ad4f9cafb426831
@@ -6401,7 +6401,7 @@ WPP_RECORDER_AND_TRACE_SF_qdqd	0x1D21F8	.text	WPP_RECORDER_AND_TRACE_SF_qdqd.c	a
 ?GetInstance@CInertiaManager@@SAPEAV1@XZ	0x1D89F0	.text	CInertiaManager.GetInstance.c	47776b1194a95ce1
 ?InertiaSourceFromPointerType@CInertiaManager@@SA?AW4INERTIA_SOURCE@@K@Z	0x1D8A20	.text	CInertiaManager.InertiaSourceFromPointerType.c	e203674b267623a7
 ?InertiaSourceToString@InputTraceLogging@@CAPEBDW4INERTIA_SOURCE@@@Z	0x1D8A5C	.text	InputTraceLogging.InertiaSourceToString.c	7280be20a89bf49e
-?PostInertiaMessage@CInertiaManager@@QEBA_NIPEBUINERTIA_INFO_INTERNAL@@UtagPOINT@@1@Z	0x1D8AB4	.text	CInertiaManager.PostInertiaMessage.c	b7cf09fca1fdf81a
+?PostInertiaMessage@CInertiaManager@@QEBA_NIPEBUINERTIA_INFO_INTERNAL@@UtagPOINT@@1@Z	0x1D8AB4	.text	CInertiaManager.PostInertiaMessage.c	90f0d768510a8397
 ?QueryInertia@CInertiaManager@@QEBAPEBUINERTIA_INFO_INTERNAL@@UtagPOINT@@W4INERTIA_SOURCE@@@Z	0x1D8E90	.text	CInertiaManager.QueryInertia.c	1364c119904192c2
 ?RouteSyntheticTouchpadToMT@CInertiaManager@@QEBAXIUtagPOINT@@0_K@Z	0x1D8F88	.text	CInertiaManager.RouteSyntheticTouchpadToMT.c	3c99e4d4ea3d1191
 ?ValidateInertiaDest@CInertiaManager@@AEBA_NAEBVCInputDest@@@Z	0x1D90FC	.text	CInertiaManager.ValidateInertiaDest.c	83b4bed56301f303
@@ -6448,7 +6448,7 @@ FloatingPointExceptionFilter	0x1D92E0	.text	FloatingPointExceptionFilter.c	8e197
 ?xxxAdjustPushState@@YAXPEAUtagTHREADINFO@@EEPEAUtagKL@@1@Z	0x1DB71C	.text	xxxAdjustPushState.c	6eea68987c0b6182
 ?xxxAdjustPushStateForKL@@YAXPEAUtagTHREADINFO@@PEAEPEAUtagKL@@22@Z	0x1DB908	.text	xxxAdjustPushStateForKL.c	a13821773d94b8e9
 ?xxxManageKeyboardModifiers@@YAXPEAUtagKL@@0@Z	0x1DBA08	.text	xxxManageKeyboardModifiers.c	222f58ed77a31635
-?GetTransform@CDesktopInputSink@@SA_NPEAUtagINPUT_TRANSFORM@@@Z	0x1DBB60	.text	CDesktopInputSink.GetTransform.c	2b1503e690b95ebf
+?GetTransform@CDesktopInputSink@@SA_NPEAUtagINPUT_TRANSFORM@@@Z	0x1DBB60	.text	CDesktopInputSink.GetTransform.c	80ce64d98e2b4622
 ?IsEqualByLuid@CDesktopInputSink@@SA_NPEBU_LUID@@@Z	0x1DBDC4	.text	CDesktopInputSink.IsEqualByLuid.c	a2aad5bcd8f23cec
 ?Set@CDesktopInputSink@@AEAA_NPEAXAEBU_LUID@@@Z	0x1DBE28	.text	CDesktopInputSink.Set.c	fbf9b32a2590b75b
 ?LockShared@CInpLockGuard@@QEAAX_N@Z	0x1DBF80	.text	CInpLockGuard.LockShared.c	b32ec976bee5884a
@@ -6472,7 +6472,7 @@ FloatingPointExceptionFilter	0x1D92E0	.text	FloatingPointExceptionFilter.c	8e197
 ?PalmRejectTimerProc@DelayZonePalmRejection@@QEAAXXZ	0x1DD414	.text	DelayZonePalmRejection.PalmRejectTimerProc.c	0d31a51e2eb73833
 ?ProcessInput@DelayZonePalmRejection@@QEAA_NPEAX@Z	0x1DD4DC	.text	DelayZonePalmRejection.ProcessInput.c	b71411d45584b531
 ?RemoveDelayZoneFromList@DelayZonePalmRejection@@QEAA_NK@Z	0x1DDDF4	.text	DelayZonePalmRejection.RemoveDelayZoneFromList.c	5d105b574f50ba02
-?RemoveDelayZoneFromListInternal@DelayZonePalmRejection@@AEAA_NPEAPEAUCPalmRejectZoneInfo@@@Z	0x1DDF48	.text	DelayZonePalmRejection.RemoveDelayZoneFromListInternal.c	751a008c94cea01e
+?RemoveDelayZoneFromListInternal@DelayZonePalmRejection@@AEAA_NPEAPEAUCPalmRejectZoneInfo@@@Z	0x1DDF48	.text	DelayZonePalmRejection.RemoveDelayZoneFromListInternal.c	4f704f709c0e02eb
 ?RemoveEdgeZonesForDevice@DelayZonePalmRejection@@QEAA_NPEAX@Z	0x1DE09C	.text	DelayZonePalmRejection.RemoveEdgeZonesForDevice.c	3c7f788dcffb47db
 ?SuppressDeadzoneContacts@DelayZonePalmRejection@@AEAAXAEBUDEVICE_OUTPUT_CONFIG@@AEBUtagPOINTER_INFO@@@Z	0x1DE1A4	.text	DelayZonePalmRejection.SuppressDeadzoneContacts.c	2c9a807f40d06bc0
 ?TransformRect@CPalmRejectZoneInfo@@AEAA?AUtagRECT@@U2@PEAUD2D_MATRIX_3X2_F@@@Z	0x1DE294	.text	CPalmRejectZoneInfo.TransformRect.c	4ab12e727a5b470d
@@ -6480,7 +6480,7 @@ AddEdgePalmRejectionZone	0x1DE390	.text	AddEdgePalmRejectionZone.c	b223ec19ba779
 AddPalmRejectionDelayZone	0x1DE3E4	.text	AddPalmRejectionDelayZone.c	9be47efed30b5ea0
 RemoveAllEdgePalmRejectionZonesForDevice	0x1DE480	.text	RemoveAllEdgePalmRejectionZonesForDevice.c	071495b05ad42ddc
 WPP_RECORDER_AND_TRACE_SF_dqddd	0x1DE4C0	.text	WPP_RECORDER_AND_TRACE_SF_dqddd.c	12dfccab8988623f
-WPP_RECORDER_AND_TRACE_SF_sd	0x1DE5FC	.text	WPP_RECORDER_AND_TRACE_SF_sd_b2dcf478a076a4c5.c	1de97a6416de6141
+WPP_RECORDER_AND_TRACE_SF_sd	0x1DE5FC	.text	WPP_RECORDER_AND_TRACE_SF_sd_b2dcf478a076a4c5.c	3cfc03120b3476fe
 ?GetAdjustedHimetric@@YAHUtagPOINT@@00PEAU1@PEAUtagHID_POINTER_DEVICE_INFO@@@Z	0x1DE750	.text	GetAdjustedHimetric.c	c140b4f76675be0c
 ?GetAdjustedHimetricLong@@YAHJJJPEAJ@Z	0x1DE838	.text	GetAdjustedHimetricLong.c	dcb5532a790e0fc6
 ?GetAdjustedHimetricWithoutRoundTripError@@YAHJJJJJJJPEAJ@Z	0x1DE8A0	.text	GetAdjustedHimetricWithoutRoundTripError.c	73fadeccd1864862
@@ -6567,8 +6567,8 @@ SetHardwareInputSource	0x1E1FD0	.text	SetHardwareInputSource.c	78755734fc8e0ec1
 ?xxxAltGr@@YAXPEAUtagKE@@@Z	0x1E1FE4	.text	xxxAltGr.c	ace80c459656d2ef
 ?xxxShiftLock@@YAHPEAUtagKE@@@Z	0x1E2100	.text	xxxShiftLock.c	c108ca9cb176f6aa
 VKFromVSC	0x1E2240	.text	VKFromVSC.c	733b767801fb81d3
-?ComposeDeadKeys@@YAHPEAUtagKL@@PEAUDEADKEY@@GPEAGHIH@Z	0x1E2460	.text	ComposeDeadKeys.c	07d049ea25404202
-WPP_RECORDER_AND_TRACE_SF_hDhD	0x1E2884	.text	WPP_RECORDER_AND_TRACE_SF_hDhD.c	3022522d3f9a24b7
+?ComposeDeadKeys@@YAHPEAUtagKL@@PEAUDEADKEY@@GPEAGHIH@Z	0x1E2460	.text	ComposeDeadKeys.c	564d7f566311b924
+WPP_RECORDER_AND_TRACE_SF_hDhD	0x1E2884	.text	WPP_RECORDER_AND_TRACE_SF_hDhD.c	d4e1d131a944fb3c
 ?GenerateNlsVkAltKey@@YAHPEAU_VK_TO_FUNCTION_TABLE@@GPEAUtagKE@@_K@Z	0x1E29A4	.text	GenerateNlsVkAltKey.c	8ab633eaed6cc036
 ?GenerateNlsVkKey@@YAHPEAU_VK_TO_FUNCTION_TABLE@@GPEAUtagKE@@_K@Z	0x1E29FC	.text	GenerateNlsVkKey.c	6184c0e3fede5809
 ?KbdNlsFuncTypeAlt@@YAHPEAU_VK_TO_FUNCTION_TABLE@@PEAUtagKE@@_K@Z	0x1E2A60	.text	KbdNlsFuncTypeAlt.c	4f645bef32cb00b1
@@ -6639,7 +6639,7 @@ ivrLoadImage	0x1E5D34	.text	ivrLoadImage.c	d3e809d71f9a9c7d
 IVForegroundSync::_anonymous_namespace_::ivBroadcastSetNullForeground	0x1E61C0	.text	IVForegroundSync._anonymous_namespace_.ivBroadcastSetNullForeground.c	cc95ef86bf22b48f
 ?ivOnChildPartitionConnected@IVForegroundSync@@YAXAEBUCONTAINER_ID@@@Z	0x1E6248	.text	IVForegroundSync.ivOnChildPartitionConnected.c	eceeee792806399a
 ?ivReceiveForegroundUpdate@IVForegroundSync@@YAXPEBU_IVForegroundPacket@@@Z	0x1E62D0	.text	IVForegroundSync.ivReceiveForegroundUpdate.c	88039f15eb6884cd
-?ivSendForegroundUpdate@IVForegroundSync@@YAXPEAUHWND__@@W4ACTIVATIONOBJECTSTATECHANGE_REASON@@@Z	0x1E644C	.text	IVForegroundSync.ivSendForegroundUpdate.c	7266edc127878663
+?ivSendForegroundUpdate@IVForegroundSync@@YAXPEAUHWND__@@W4ACTIVATIONOBJECTSTATECHANGE_REASON@@@Z	0x1E644C	.text	IVForegroundSync.ivSendForegroundUpdate.c	4ac5397603a11d5e
 IVForegroundSync::_anonymous_namespace_::ivSyncForegroundToContainer	0x1E67E8	.text	IVForegroundSync._anonymous_namespace_.ivSyncForegroundToContainer.c	2ada7f5c9e887bad
 IVContentRectsSync::_anonymous_namespace_::ivSendContentRectsUpdate	0x1E68F0	.text	IVContentRectsSync._anonymous_namespace_.ivSendContentRectsUpdate.c	a0874456553dbbc8
 ?ConvertCoordinatesWithRoundingNoBounding@@YAHJJJJJPEAJ@Z	0x1E697C	.text	ConvertCoordinatesWithRoundingNoBounding.c	1f0b12b5842f3315
@@ -6671,7 +6671,7 @@ _lambda_d5bddfc2fe24e4274cd124852b066150_::operator()	0x1E74EC	.text	_lambda_d5b
 ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@D@@U2@U2@U?$_tlgWrapSz@G@@U4@U4@U4@U4@U4@U4@U4@U4@U2@U2@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@D@@44AEBU?$_tlgWrapSz@G@@66666666443@Z	0x1E90F0	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_a86c10f679b034b8.c	e547a1d3b18ada69
 ?CheckAndSendPointerPositionEffectsUpdate@CSpatialProcessor@@IEAAXKUtagPOINT@@_KIK@Z	0x1E9418	.text	CSpatialProcessor.CheckAndSendPointerPositionEffectsUpdate.c	5ed12d782100575a
 ?CheckAndUpdateLastPointerPositionEffectsTimestamp@CSpatialProcessor@@AEAA_N_K@Z	0x1E9538	.text	CSpatialProcessor.CheckAndUpdateLastPointerPositionEffectsTimestamp.c	c858ef33ed5f2a7e
-?SatisfyNonPointerInputSinkInfoRequest@CSpatialProcessor@@KAXAEBU_InputHitTestResult@@@Z	0x1E959C	.text	CSpatialProcessor.SatisfyNonPointerInputSinkInfoRequest.c	c4950d0f81633aa8
+?SatisfyNonPointerInputSinkInfoRequest@CSpatialProcessor@@KAXAEBU_InputHitTestResult@@@Z	0x1E959C	.text	CSpatialProcessor.SatisfyNonPointerInputSinkInfoRequest.c	83beae176e9bb805
 WPP_RECORDER_AND_TRACE_SF_dq	0x1E989C	.text	WPP_RECORDER_AND_TRACE_SF_dq.c	81e32767d79a98aa
 ?GetExecutionEnvironment@CBaseProcessor@@KA?AW4_ProcessorExecutionEnvironment@@XZ	0x1E9970	.text	CBaseProcessor.GetExecutionEnvironment.c	4ec58ba41147cf27
 ?SetUMInputObservationState@CBaseProcessor@@QEAAXW4_MIT_INPUT_OBSERVATION_STATE@@@Z	0x1E99AC	.text	CBaseProcessor.SetUMInputObservationState.c	9dc3fdc03100a8b0
@@ -6803,10 +6803,10 @@ _anonymous_namespace_::ResolveApplicationFrameChildThread	0x1F1C94	.text	_anonym
 ?UpdateForegroundForInput@CMouseProcessor@@AEAA_NPEAVCInputDest@@AEBVCButtonEvent@1@_J@Z	0x1F23A8	.text	CMouseProcessor.UpdateForegroundForInput.c	c983d3c5debc8e12
 ?UpdateTargetForCapture@Mouse@InputTraceLogging@@SAX_KPEAUHWND__@@@Z	0x1F24C4	.text	InputTraceLogging.Mouse.UpdateTargetForCapture.c	d55959cc7aeaf859
 ?UserModeCallout@MouseInterceptState@CMouseProcessor@@QEAA?AW4_MOUSE_INTERCEPTION_RESULT@@PEBU_MouseInterceptorData@@PEAU_MouseProcessorData@@@Z	0x1F252C	.text	CMouseProcessor.MouseInterceptState.UserModeCallout.c	3cd8c605a4144d06
-_anonymous_namespace_::ValidateUIPI	0x1F26B0	.text	_anonymous_namespace_.ValidateUIPI.c	135a8fcfd8598534
+_anonymous_namespace_::ValidateUIPI	0x1F26B0	.text	_anonymous_namespace_.ValidateUIPI.c	8e4ef1b8e0b0835a
 ?WaitForCallout@MarshalSync@MouseInterceptState@CMouseProcessor@@QEAA_NPEAU_KTHREAD@@@Z	0x1F27E0	.text	CMouseProcessor.MouseInterceptState.MarshalSync.WaitForCallout.c	e865e133457393e5
 IsPointerPromotedMouseMessage	0x1F2884	.text	IsPointerPromotedMouseMessage.c	bdc4f2316db519e8
-WPP_RECORDER_AND_TRACE_SF_sscc	0x1F28B4	.text	WPP_RECORDER_AND_TRACE_SF_sscc.c	81fa5482eda6ddd8
+WPP_RECORDER_AND_TRACE_SF_sscc	0x1F28B4	.text	WPP_RECORDER_AND_TRACE_SF_sscc.c	2e227fca2c1db1e3
 ?AddInputPanelRectToList@DelayZoneTelemetry@@AEAAXUtagRECT@@@Z	0x1F2A94	.text	DelayZoneTelemetry.AddInputPanelRectToList.c	be2339a298ef6dd2
 ?ClearSession@DelayZoneTelemetry@@QEAAXXZ	0x1F2CA4	.text	DelayZoneTelemetry.ClearSession.c	fd7be77af123a010
 ?HitTestInputPanelRegion@DelayZoneTelemetry@@AEAA_NUtagPOINT@@@Z	0x1F2D1C	.text	DelayZoneTelemetry.HitTestInputPanelRegion.c	e880dffb1c80de41
@@ -8320,7 +8320,7 @@ GsDriverEntry	0x2D4010	INIT	GsDriverEntry.c	827f16cbabff5916
 __security_init_cookie	0x2D4044	INIT	__security_init_cookie.c	3d59675516d29ed8
 wil_InitializeFeatureStaging	0x2D4078	INIT	wil_InitializeFeatureStaging.c	4d6ea10cee39a961
 wil_details_PopulateInitialConfiguredFeatureStates	0x2D4114	INIT	wil_details_PopulateInitialConfiguredFeatureStates.c	5dc1459b1a37766e
-InitCreateObjectDirectory	0x2D41F8	INIT	InitCreateObjectDirectory.c	4152fa7f77598f29
+InitCreateObjectDirectory	0x2D41F8	INIT	InitCreateObjectDirectory.c	d4dc5ee0ba181343
 InitializePowerRequestList	0x2D4330	INIT	InitializePowerRequestList.c	3e5a1b972c2d604a
 bInitPALOBJ	0x2D4548	INIT	bInitPALOBJ.c	8498f200cfdb0991
 bInitICM	0x2D4814	INIT	bInitICM.c	96de9f975a5f7181

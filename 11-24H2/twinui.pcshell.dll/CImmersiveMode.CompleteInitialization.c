@@ -26,7 +26,7 @@ __int64 __fastcall CImmersiveMode::CompleteInitialization(
   CMonitorNotificationHelper *v11; // rax
   CMonitorNotificationHelper *v12; // rax
   CMonitorNotificationHelper *v13; // rbx
-  __int64 (__fastcall *v14)(struct IImmersiveMonitorManager *, __int64 *); // rbx
+  __int64 (__fastcall *v14)(struct IImmersiveMonitorManager *, GUID *, __int64 *); // rbx
   unsigned int v15; // esi
   __int64 v16; // rbx
   __int64 (__fastcall *v17)(__int64, _QWORD, GUID *, struct IUnknown **); // rdi
@@ -96,9 +96,11 @@ LABEL_11:
             if ( v10 >= 0 )
             {
               v29 = 0LL;
-              v14 = (__int64 (__fastcall *)(struct IImmersiveMonitorManager *, __int64 *))(*a3)[14];
+              v14 = (*a3)[14];
               Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v29);
-              v10 = v14((struct IImmersiveMonitorManager *)a3, &v29);
+              v10 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(struct IImmersiveMonitorManager *, GUID *, __int64 *), __int64 *))v14)(
+                      a3,
+                      &v29);
               if ( v10 >= 0 )
               {
                 LODWORD(v26) = 0;

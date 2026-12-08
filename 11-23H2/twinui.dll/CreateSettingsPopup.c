@@ -9,17 +9,17 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, _EVENT_DATA_DESCRIPTOR *a3)
 {
   HRESULT v6; // ebx
   LPVOID v7; // rbx
-  __int64 (__fastcall *v8)(LPVOID, _QWORD, __int64 *); // rsi
-  __int64 v9; // rax
-  __int64 v10; // rcx
-  __int64 v12; // [rsp+70h] [rbp+40h] BYREF
+  __int64 (__fastcall *v8)(LPVOID, _QWORD, ULONGLONG *); // rsi
+  ULONGLONG v9; // rax
+  ULONGLONG v10; // rcx
+  ULONGLONG v12; // [rsp+70h] [rbp+40h] BYREF
   LPVOID ppv; // [rsp+78h] [rbp+48h] BYREF
 
-  *a3 = 0LL;
+  a3->Ptr = 0LL;
   v12 = 0LL;
   ppv = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
@@ -30,22 +30,22 @@ __int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, _QWORD *a3)
     if ( v6 >= 0 )
     {
       v7 = ppv;
-      v8 = *(__int64 (__fastcall **)(LPVOID, _QWORD, __int64 *))(*(_QWORD *)ppv + 88LL);
+      v8 = *(__int64 (__fastcall **)(LPVOID, _QWORD, ULONGLONG *))(*(_QWORD *)ppv + 88LL);
       if ( v12 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+        (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v12 + 16LL))(v12);
       }
       v6 = v8(v7, 0LL, &v12);
       if ( v6 >= 0 )
       {
         if ( a1 )
         {
-          (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v12 + 32LL))(v12, a1);
+          (*(void (__fastcall **)(ULONGLONG, __int64))(*(_QWORD *)v12 + 32LL))(v12, a1);
         }
-        (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v12 + 144LL))(v12, a2);
+        (*(void (__fastcall **)(ULONGLONG, __int64))(*(_QWORD *)v12 + 144LL))(v12, a2);
         v9 = v12;
         v12 = 0LL;
-        *a3 = v9;
+        a3->Ptr = v9;
       }
     }
   }
@@ -54,7 +54,7 @@ __int64 __fastcall CreateSettingsPopup(__int64 a1, __int64 a2, _QWORD *a3)
   if ( v12 )
   {
     v12 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+    (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)v10 + 16LL))(v10);
   }
   return (unsigned int)v6;
 }

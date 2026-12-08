@@ -29,7 +29,7 @@ __int64 __fastcall PopSendSuspendResumeNotifications(char a1)
     {
       qword_140F0D598 = (__int64)KeGetCurrentThread();
       HIDWORD(qword_140F0D590) = 1;
-      PopReleaseRwLock(&PopSuspendResumeNotification);
+      PopReleaseRwLock((UNICODE_STRING *)&PopSuspendResumeNotification);
       if ( a1 )
       {
         PopSendSuspendResumeApplicationNotification(a1);
@@ -45,7 +45,7 @@ __int64 __fastcall PopSendSuspendResumeNotifications(char a1)
       HIDWORD(qword_140F0D590) = 0;
       LOBYTE(qword_140F0D590) = a1;
     }
-    PopReleaseRwLock(&PopSuspendResumeNotification);
+    PopReleaseRwLock((UNICODE_STRING *)&PopSuspendResumeNotification);
   }
   else
   {

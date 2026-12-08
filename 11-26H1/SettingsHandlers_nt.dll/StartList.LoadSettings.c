@@ -45,7 +45,7 @@ __int64 __fastcall StartList::LoadSettings(StartList *this)
   int UserValue; // eax
   int v12; // edi
   __int64 v13; // rcx
-  _QWORD *v14; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v14; // rcx
   USHORT v15; // dx
   StartList *v16; // rcx
   __int64 v17; // r8
@@ -182,7 +182,8 @@ LABEL_22:
     if ( v12 < 0 )
     {
       v14 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
       {
         goto LABEL_18;
       }
@@ -192,13 +193,13 @@ LABEL_22:
     goto LABEL_22;
   }
   v14 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) == 0 )
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || (WPP_GLOBAL_Control->Flags[0] & 8) == 0 )
   {
     goto LABEL_18;
   }
   v15 = 20;
 LABEL_17:
-  WPP_SF_d(v14[2], v15, &WPP_2a02eb22c8f033b9d0af34dd6abc7c51_Traceguids, v12);
+  WPP_SF_d(v14->Logger, v15, &WPP_2a02eb22c8f033b9d0af34dd6abc7c51_Traceguids, v12);
 LABEL_18:
   ATL::CRegKey::Close(v30);
   ATL::CStringData::Release((ATL::CStringData *)(*(_QWORD *)v24 - 24LL));

@@ -14,87 +14,93 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall SearchAppDesktopExperienceView::RuntimeClassInitialize(
         __int64 a1,
-        __int64 a2,
+        struct IServiceProvider *a2,
         __int64 a3,
-        void **a4)
+        void **a4,
+        __int64 a5,
+        __int64 a6)
 {
-  void *v7; // rdx
-  __int64 (__fastcall *v8)(__int64, GUID *, GUID *, __int64 *); // rbx
-  int v9; // eax
-  unsigned int v10; // ebx
-  __int64 v11; // rdx
+  void *v9; // rdx
+  HRESULT (__cdecl *QueryService)(IServiceProvider *, const GUID *const, const IID *const, void **); // rbx
+  int v11; // eax
+  unsigned int v12; // ebx
+  __int64 v13; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  __int64 v14; // [rsp+60h] [rbp+8h] BYREF
-  void **v15; // [rsp+78h] [rbp+20h]
+  __int64 v16; // [rsp+60h] [rbp+8h] BYREF
+  void **v17; // [rsp+78h] [rbp+20h]
 
-  v15 = a4;
+  v17 = a4;
   Microsoft::WRL::ComPtr<TwinUI::Cortana::ISearchAppExperienceManagerNotification>::operator=((__int64 *)(a1 + 80), a3);
-  v7 = *a4;
+  v9 = *a4;
   *a4 = 0LL;
   wistd::unique_ptr<TwinUI::Cortana::ICortanaWNFService,wistd::default_delete<TwinUI::Cortana::ICortanaWNFService>>::reset(
     (void **)(a1 + 88),
-    v7);
+    v9);
   *(_DWORD *)(a1 + 172) = 1134559232;
   *(_DWORD *)(a1 + 176) = 1143209984;
-  v14 = 0LL;
-  v8 = *(__int64 (__fastcall **)(__int64, GUID *, GUID *, __int64 *))(*(_QWORD *)a2 + 24LL);
-  Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v14);
-  v9 = v8(a2, &IID_IImmersiveWindowMessageService, &GUID_fc62ce95_8396_401a_b74f_88df0d75e112, &v14);
-  v10 = v9;
-  if ( v9 >= 0 )
+  v16 = 0LL;
+  QueryService = a2->lpVtbl->QueryService;
+  Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v16);
+  v11 = ((__int64 (__fastcall *)(struct IServiceProvider *, GUID *, GUID *, __int64 *))QueryService)(
+          a2,
+          &IID_IImmersiveWindowMessageService,
+          &GUID_fc62ce95_8396_401a_b74f_88df0d75e112,
+          &v16);
+  v12 = v11;
+  if ( v11 >= 0 )
   {
-    v9 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int64))(*(_QWORD *)v14 + 24LL))(
-           v14,
-           26LL,
-           (a1 + 32) & -(__int64)(a1 != 0),
-           a1 + 208);
-    v10 = v9;
-    if ( v9 >= 0 )
+    v11 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int64))(*(_QWORD *)v16 + 24LL))(
+            v16,
+            26LL,
+            (a1 + 32) & -(__int64)(a1 != 0),
+            a1 + 208);
+    v12 = v11;
+    if ( v11 >= 0 )
     {
-      v9 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int64))(*(_QWORD *)v14 + 24LL))(
-             v14,
-             1025LL,
-             (a1 + 32) & -(__int64)(a1 != 0),
-             a1 + 212);
-      v10 = v9;
-      if ( v9 >= 0 )
+      v11 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, __int64))(*(_QWORD *)v16 + 24LL))(
+              v16,
+              1025LL,
+              (a1 + 32) & -(__int64)(a1 != 0),
+              a1 + 212);
+      v12 = v11;
+      if ( v11 >= 0 )
       {
-        Microsoft::WRL::ComPtr<IServiceProvider>::operator=((__int64 *)(a1 + 96), a2);
-        v9 = (***(__int64 (__fastcall ****)(_QWORD, __int64, _QWORD))(a1 + 88))(
-               *(_QWORD *)(a1 + 88),
-               (a1 + 56) & -(__int64)(a1 != 0),
-               0LL);
-        v10 = v9;
-        if ( v9 >= 0 )
+        Microsoft::WRL::ComPtr<IServiceProvider>::operator=((IUnknown *)(a1 + 96), (__int64)a2);
+        v11 = (***(__int64 (__fastcall ****)(_QWORD, __int64, _QWORD))(a1 + 88))(
+                *(_QWORD *)(a1 + 88),
+                (a1 + 56) & -(__int64)(a1 != 0),
+                0LL);
+        v12 = v11;
+        if ( v11 >= 0 )
         {
-          v10 = 0;
+          v12 = 0;
           goto LABEL_11;
         }
-        v11 = 328LL;
+        v13 = 328LL;
       }
       else
       {
-        v11 = 322LL;
+        v13 = 322LL;
       }
     }
     else
     {
-      v11 = 321LL;
+      v13 = 321LL;
     }
   }
   else
   {
-    v11 = 320LL;
+    v13 = 320LL;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v11,
+    v13,
     (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\searchappdesktopexperienceview.cpp",
-    (const char *)(unsigned int)v9);
+    (const char *)(unsigned int)v11);
 LABEL_11:
-  Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v14);
+  Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v16);
   wistd::unique_ptr<TwinUI::Cortana::ICortanaWNFService,wistd::default_delete<TwinUI::Cortana::ICortanaWNFService>>::reset(
     a4,
     0LL);
-  return v10;
+  return v12;
 }

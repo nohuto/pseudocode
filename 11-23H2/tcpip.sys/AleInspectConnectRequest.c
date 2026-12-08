@@ -44,13 +44,13 @@ __int64 __fastcall AleInspectConnectRequest(
   size_t v20; // r8
   size_t v21; // r8
   size_t v22; // r8
-  KSPIN_LOCK v23; // rax
+  __int64 v23; // rax
   signed __int64 v24; // rax
   unsigned int v25; // ebx
-  KSPIN_LOCK v26; // rcx
+  __int64 v26; // rcx
   void *v27; // rdx
   int v28; // eax
-  KSPIN_LOCK v29; // rcx
+  __int64 v29; // rcx
   __int64 v30; // rax
   CHAR *v31; // rax
   __int64 v32; // rax
@@ -79,7 +79,7 @@ __int64 __fastcall AleInspectConnectRequest(
   __int64 v55; // [rsp+80h] [rbp-80h] BYREF
   __int64 v56; // [rsp+88h] [rbp-78h]
   __int64 v57; // [rsp+90h] [rbp-70h] BYREF
-  KSPIN_LOCK v58; // [rsp+98h] [rbp-68h]
+  __int64 v58; // [rsp+98h] [rbp-68h]
   __int64 v59; // [rsp+A0h] [rbp-60h] BYREF
   __int64 v60; // [rsp+A8h] [rbp-58h]
   __int64 v61; // [rsp+B0h] [rbp-50h]

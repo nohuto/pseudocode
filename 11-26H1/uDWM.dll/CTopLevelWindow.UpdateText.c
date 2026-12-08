@@ -40,7 +40,7 @@ __int64 __fastcall CTopLevelWindow::UpdateText(CTopLevelWindow *this, struct CTo
   signed __int32 v17; // eax
   CBaseObject *v18; // rcx
   struct CVisual *v19; // [rsp+30h] [rbp-98h] BYREF
-  int v20; // [rsp+38h] [rbp-90h] BYREF
+  struct tagPOINT v20; // [rsp+38h] [rbp-90h] BYREF
   tagLOGFONTW v21; // [rsp+40h] [rbp-88h] BYREF
 
   v4 = 0;

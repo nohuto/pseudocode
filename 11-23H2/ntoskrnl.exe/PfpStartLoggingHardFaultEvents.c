@@ -49,13 +49,13 @@ __int64 PfpStartLoggingHardFaultEvents()
         SchedulerAssist[5] &= v7;
         if ( v8 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
     __writecr8(v3);
     KeInitializeTimerEx((PKTIMER)(v2 + 64), NotificationTimer);
-    KeInitializeDpc((PRKDPC)v2, PfpPowerActionDpcRoutine, (PVOID)v2);
+    KeInitializeDpc((PRKDPC)v2, (PKDEFERRED_ROUTINE)PfpPowerActionDpcRoutine, (PVOID)v2);
     KiSetTimerEx(v2 + 64, -200000000LL, 0, 0, v2);
   }
   else

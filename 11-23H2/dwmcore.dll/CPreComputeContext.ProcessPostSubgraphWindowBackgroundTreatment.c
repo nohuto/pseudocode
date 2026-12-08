@@ -66,21 +66,20 @@ __int64 __fastcall CPreComputeContext::ProcessPostSubgraphWindowBackgroundTreatm
   char *v36; // rcx
   __int64 v37; // r8
   unsigned __int8 v38; // [rsp+30h] [rbp-69h]
-  char v40; // [rsp+32h] [rbp-67h] BYREF
-  char v41; // [rsp+33h] [rbp-66h]
+  char v40[6]; // [rsp+32h] [rbp-67h] BYREF
   void *lpMem; // [rsp+38h] [rbp-61h] BYREF
-  void *v43; // [rsp+40h] [rbp-59h] BYREF
-  CPreComputeContext *v44; // [rsp+48h] [rbp-51h]
-  char *v45; // [rsp+50h] [rbp-49h] BYREF
-  char *v46; // [rsp+58h] [rbp-41h] BYREF
-  __int128 v47; // [rsp+60h] [rbp-39h] BYREF
-  __int128 v48; // [rsp+70h] [rbp-29h] BYREF
-  __int64 v49[3]; // [rsp+80h] [rbp-19h] BYREF
-  char v50; // [rsp+98h] [rbp-1h] BYREF
+  void *v42; // [rsp+40h] [rbp-59h] BYREF
+  CPreComputeContext *v43; // [rsp+48h] [rbp-51h]
+  char *v44; // [rsp+50h] [rbp-49h] BYREF
+  char *v45; // [rsp+58h] [rbp-41h] BYREF
+  __int128 v46; // [rsp+60h] [rbp-39h] BYREF
+  __int128 v47; // [rsp+70h] [rbp-29h] BYREF
+  __int64 v48[3]; // [rsp+80h] [rbp-19h] BYREF
+  char v49; // [rsp+98h] [rbp-1h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+5Fh]
 
   v3 = (_DWORD *)*((_QWORD *)a2 + 29);
-  v44 = this;
+  v43 = this;
   v38 = 0;
   v6 = 1;
   if ( (*v3 & 0x200000) != 0 )
@@ -115,9 +114,9 @@ __int64 __fastcall CPreComputeContext::ProcessPostSubgraphWindowBackgroundTreatm
   v15 = v12 == *(float *)(v11 + 104);
   v16 = *(void **)(v11 + 304);
   v17 = *(const struct CVisualTree ***)this;
-  v41 = *(_BYTE *)(v11 + 303);
+  v40[1] = *(_BYTE *)(v11 + 303);
   lpMem = v16;
-  v40 = 0;
+  v40[0] = 0;
   v18 = (v14 || v15) + 1;
   if ( *(float *)(v11 + 96) > *(float *)(v11 + 88) )
   {
@@ -138,7 +137,7 @@ LABEL_13:
     }
     CWatermarkStack<TMilRect_<float,MilRectF,Mil3DRectF,MilPointAndSizeF,RectUniqueness::NotNeeded>,64,2,10>::Pop(
       (int *)this + 440,
-      &v48);
+      &v47);
     TreeData = CVisual::FindTreeData(a2, v17[54]);
     if ( TreeData )
     {
@@ -146,7 +145,7 @@ LABEL_13:
       if ( v22 )
       {
         detail::vector_facade<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,1,1,detail::liberal_expansion_policy>>::clear_region(
-          (__int64 *)TreeData + 21,
+          (_LIST_ENTRY *)(TreeData + 21),
           0LL,
           v22);
       }
@@ -155,8 +154,8 @@ LABEL_17:
     v13 = 1;
     goto LABEL_13;
   }
-  v47 = 0LL;
-  CMILMatrix::Transform2DBoundsHelper<0>((CMILMatrix *)(v11 + 160), (struct MilRectF *)(v11 + 88), (float *)&v47);
+  v46 = 0LL;
+  CMILMatrix::Transform2DBoundsHelper<0>((CMILMatrix *)(v11 + 160), (struct MilRectF *)(v11 + 88), (float *)&v46);
   if ( !lpMem )
   {
     v24 = 0;
@@ -167,7 +166,7 @@ LABEL_27:
            (float *)(v11 + 136))
       && CWindowBackgroundTreatment::AreWorldBoundsUnchangedForPreCompute((CWindowBackgroundTreatment *)v11) )
     {
-      if ( !v41
+      if ( !v40[1]
         || *((_QWORD *)g_pComposition + 76) - *(_QWORD *)(v11 + 320) >= CCommonRegistryData::m_backdropBlurCachingThrottleQPCTimeDelta )
       {
         v6 = 0;
@@ -182,16 +181,16 @@ LABEL_27:
     CWindowBackgroundTreatment::InvalidateBitmapRealization(v11);
     goto LABEL_17;
   }
-  v48 = 0LL;
+  v47 = 0LL;
   if ( !CWatermarkStack<TMilRect_<float,MilRectF,Mil3DRectF,MilPointAndSizeF,RectUniqueness::NotNeeded>,64,2,10>::Pop(
           (int *)this + 440,
-          &v48) )
+          &v47) )
   {
 LABEL_35:
     v24 = 0;
     goto LABEL_27;
   }
-  if ( !TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::DoesIntersectUnsafe((float *)&v48, (float *)&v47) )
+  if ( !TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::DoesIntersectUnsafe((float *)&v47, (float *)&v46) )
   {
     if ( a3 )
     {
@@ -202,7 +201,7 @@ LABEL_35:
   v38 = 1;
   if ( CPreComputeContext::SubTreeContext::IsDirtyCollectionEnabled((CPreComputeContext::SubTreeContext *)v17) )
   {
-    updated = CPreComputeContext::AddWorldBoundsToDirtyRegion(v29, (__int64)a2, (__int64)v17, (float *)&v47);
+    updated = CPreComputeContext::AddWorldBoundsToDirtyRegion(v29, (__int64)a2, (__int64)v17, (float *)&v46);
     if ( updated < 0 )
     {
       v30 = 1868LL;
@@ -230,31 +229,31 @@ LABEL_22:
   }
   if ( dword_1803E3760 )
   {
-    v31 = *DwmDbg::DbgString::DbgString((char **)&v43, (const struct MilRectF *)&v48);
-    v32 = DwmDbg::DbgString::DbgString((char **)&lpMem, (const struct MilRectF *)&v47);
+    v31 = *DwmDbg::DbgString::DbgString((char **)&v42, (const struct MilRectF *)&v47);
+    v32 = DwmDbg::DbgString::DbgString((char **)&lpMem, (const struct MilRectF *)&v46);
     v33 = (const char **)DwmDbg::DbgString::DbgString(
-                           &v45,
+                           &v44,
                            "fNodeHasDirtyBackdrop=%d, boundsDirty=%d, backgroundTreatmentWorldBounds=[%s], dirtyRegionBeh"
                            "indBackgroundTreatment=[%s]",
                            v38,
                            a3,
                            *v32,
                            v31);
-    v34 = (__int64 *)CVisualTreePath::CVisualTreePath((CVisualTreePath *)v49, v23);
-    v35 = (void **)DwmDbg::DbgString::DbgString(&v46, "PreCompute-WindowBackgroundTreatmentBVIUpdate");
+    v34 = (__int64 *)CVisualTreePath::CVisualTreePath((CVisualTreePath *)v48, v23);
+    v35 = (void **)DwmDbg::DbgString::DbgString(&v45, "PreCompute-WindowBackgroundTreatmentBVIUpdate");
     DwmDbg::Backdrops::LogTreeWalkEtwEvent(v35, (__int64)a2, (__int64 *)v23, v34, v33);
-    v36 = (char *)v49[0];
-    v37 = (v49[1] - v49[0]) >> 4;
+    v36 = (char *)v48[0];
+    v37 = (v48[1] - v48[0]) >> 4;
     if ( v37 )
     {
       detail::vector_facade<D2D_RECT_F,detail::buffer_impl<D2D_RECT_F,4,1,detail::liberal_expansion_policy>>::clear_region(
-        v49,
+        v48,
         0LL,
         v37);
-      v36 = (char *)v49[0];
+      v36 = (char *)v48[0];
     }
-    v49[0] = 0LL;
-    if ( v36 == &v50 )
+    v48[0] = 0LL;
+    if ( v36 == &v49 )
     {
       v36 = 0LL;
     }
@@ -263,16 +262,16 @@ LABEL_22:
     {
       operator delete(lpMem);
     }
-    if ( v43 )
+    if ( v42 )
     {
-      operator delete(v43);
+      operator delete(v42);
     }
   }
   v24 = v38;
-  updated = CPreComputeContext::UpdateBVIForVisual((__int64)v44, a2, (float *)&v47, v38, &v40);
+  updated = CPreComputeContext::UpdateBVIForVisual((__int64)v43, a2, (float *)&v46, v38, v40);
   if ( updated >= 0 )
   {
-    v13 = v40;
+    v13 = v40[0];
     goto LABEL_27;
   }
   v30 = 1891LL;

@@ -44,7 +44,7 @@ __int64 __fastcall DxgkNetDispGetNextChunkInfo(
   struct D3DKMT_MIRACAST_CHUNK_DATA *v29; // [rsp+50h] [rbp-1A8h]
   PVOID Object; // [rsp+58h] [rbp-1A0h] BYREF
   volatile void *Destination; // [rsp+60h] [rbp-198h]
-  _DWORD *v32; // [rsp+68h] [rbp-190h]
+  __int64 v32; // [rsp+68h] [rbp-190h]
   __int64 v33[4]; // [rsp+70h] [rbp-188h] BYREF
   PVOID v34[36]; // [rsp+90h] [rbp-168h] BYREF
 
@@ -52,7 +52,7 @@ __int64 __fastcall DxgkNetDispGetNextChunkInfo(
   v33[1] = (__int64)a5;
   Destination = a6;
   v33[2] = (__int64)a6;
-  v32 = (_DWORD *)a7;
+  v32 = a7;
   v33[3] = a7;
   v24 = 0;
   v25[0] = 0;
@@ -64,7 +64,7 @@ __int64 __fastcall DxgkNetDispGetNextChunkInfo(
     LODWORD(v34[35]) = a3;
     ULong64FromUser = RtlReadULong64FromUser(a1);
     v33[0] = ULong64FromUser;
-    ULongFromUser = RtlReadULongFromUser(a5);
+    ULongFromUser = RtlReadULongFromUser((D3DKMT_OFFER_FLAGS *)a5);
     v14 = ULongFromUser;
     v24 = ULongFromUser;
     ProbeForRead(a4, LODWORD(v34[35]), 8u);
@@ -86,7 +86,7 @@ __int64 __fastcall DxgkNetDispGetNextChunkInfo(
         WdLogSingleEntry2(3LL, *((_QWORD *)a4 + i), v17);
         WdLogGlobalForLineNumber = 9107;
         v18 = Destination;
-        v19 = v32;
+        v19 = (_DWORD *)v32;
         goto LABEL_11;
       }
     }
@@ -102,7 +102,7 @@ __int64 __fastcall DxgkNetDispGetNextChunkInfo(
     NextChunkInfo = DxgkMiracastGetNextChunkInfo(v33, v26, (__int64)v34, &v24, v10, v25);
     LODWORD(v14) = v24;
     v18 = Destination;
-    v19 = v32;
+    v19 = (_DWORD *)v32;
 LABEL_11:
     if ( NextChunkInfo >= 0 )
     {

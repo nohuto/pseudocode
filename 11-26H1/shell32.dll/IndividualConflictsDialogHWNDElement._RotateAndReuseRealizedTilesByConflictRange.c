@@ -24,7 +24,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_RotateAndReuseRealized
   int v15; // [rsp+78h] [rbp+10h]
 
   v3 = *((_DWORD *)this + 105);
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
     v7 = "top";
     v8 = "bottom";
@@ -33,14 +33,7 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::_RotateAndReuseRealized
       v8 = "top";
       v7 = "bottom";
     }
-    WPP_SF_DDss(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
-      (__int64)v7,
-      (__int64)"bottom",
-      a3,
-      *((_DWORD *)this + 104),
-      v7,
-      v8);
+    WPP_SF_DDss(WPP_GLOBAL_Control->Logger, (__int64)v7, (__int64)"bottom", a3, *((_DWORD *)this + 104), v7, v8);
   }
   v9 = (unsigned int *)((char *)this + 416);
   if ( a2 == v3 )

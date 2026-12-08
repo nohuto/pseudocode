@@ -54,7 +54,7 @@ void __fastcall NtfsDecryptBuffers(__int64 a1, __int64 a2, __int64 a3, __int64 a
   v11 = *(char **)(a6 + 32);
   if ( !v11 )
   {
-    v11 = (char *)NtfsMapUserBufferNoRaise(a2, 16);
+    v11 = (char *)NtfsMapUserBufferNoRaise((_IRP *)a2, 16);
     v10 = a6;
   }
   v12 = 0;
@@ -141,7 +141,7 @@ LABEL_4:
 LABEL_25:
       if ( v9 )
       {
-        NtfsReservedUnmapBuffer(v26 + 5464, (__int64)v31);
+        NtfsReservedUnmapBuffer(v26 + 5464, (_MDL *)v31);
         v9 = 0;
       }
       v13 -= v17;

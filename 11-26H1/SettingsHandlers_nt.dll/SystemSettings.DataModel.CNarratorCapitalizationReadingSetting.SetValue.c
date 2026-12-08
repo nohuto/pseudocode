@@ -52,7 +52,7 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorCapitalizationReadingSett
   try
   {
     SystemSettings::DataModel::CNarratorCapitalizationReadingSetting::EnsureInitialized(v4);
-    v5 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&unk_1803A4BD0 + 40 * *((_QWORD *)this + 41));
+    v5 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&byte_1803A4BD0[40 * *((_QWORD *)this + 41)]);
     if ( !SystemSettings::DataModel::IsHstringEqual(a2, v5, v6) )
     {
       v9 = *((_QWORD *)this + 11);

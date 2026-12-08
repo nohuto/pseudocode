@@ -112,7 +112,7 @@ __int64 __fastcall NvmeControllerGetHealthInfoLog(_SLIST_HEADER *SystemArgument2
     }
   }
   SystemArgument2[8].Region |= 0x200000uLL;
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x200u, v15, Source2, *((__int64 *)&Source2 + 1));
   return (unsigned int)DmaBuffer;
 }

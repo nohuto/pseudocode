@@ -35,7 +35,7 @@ char __fastcall MiGetLargePageChain(
   __int64 v16; // rdi
   __int64 v17; // rax
   unsigned __int8 CurrentIrql; // cl
-  __int64 v19; // rdx
+  int v19; // edx
   int v20; // edx
   unsigned int v21[4]; // [rsp+30h] [rbp-E8h] BYREF
   unsigned int v22[36]; // [rsp+40h] [rbp-D8h] BYREF
@@ -85,7 +85,7 @@ char __fastcall MiGetLargePageChain(
           {
             do
             {
-              KeYieldProcessorEx(v21);
+              KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)v21);
             }
             while ( *(__int64 *)(v16 + 24) < 0 );
           }
@@ -93,10 +93,9 @@ char __fastcall MiGetLargePageChain(
           _InterlockedAnd64((volatile signed __int64 *)(v16 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           if ( (unsigned __int8)v6 < (unsigned __int8)(v19 + 2) )
           {
-            if ( KiIrqlFlags != (_DWORD)v19 )
+            if ( KiIrqlFlags != v19 )
             {
-              LOBYTE(v19) = v6;
-              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v19);
+              KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v6);
             }
             __writecr8(v6);
           }

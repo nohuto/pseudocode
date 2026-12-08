@@ -18,15 +18,15 @@
 
 __int64 *__fastcall AuthzBasepFindSecurityAttribute(__int64 a1, const UNICODE_STRING *a2)
 {
-  _QWORD *v2; // rbx
-  _QWORD *v3; // rdi
+  __int64 *v2; // rbx
+  __int64 v3; // rdi
   const void **v6; // rcx
   char v7; // al
   const void **v8; // rdi
 
-  v2 = *(_QWORD **)(a1 + 8);
-  v3 = (_QWORD *)(a1 + 8);
-  if ( v2 == (_QWORD *)(a1 + 8) )
+  v2 = *(__int64 **)(a1 + 8);
+  v3 = a1 + 8;
+  if ( v2 == (__int64 *)(a1 + 8) )
   {
 LABEL_6:
     v8 = *(const void ***)(a1 + 32);
@@ -53,14 +53,14 @@ LABEL_6:
     {
       v6 = (const void **)(v2 + 4);
       v7 = KeGetCurrentIrql() >= 2u
-         ? AuthzBasepEqualUnicodeStringCaseSensitive(v6, (__int64)a2)
+         ? AuthzBasepEqualUnicodeStringCaseSensitive(v6, (UNICODE_STRING *)a2)
          : RtlEqualUnicodeString((PCUNICODE_STRING)v6, a2, 1u);
       if ( v7 )
       {
         return v2;
       }
-      v2 = (_QWORD *)*v2;
-      if ( v2 == v3 )
+      v2 = (__int64 *)*v2;
+      if ( v2 == (__int64 *)v3 )
       {
         goto LABEL_6;
       }

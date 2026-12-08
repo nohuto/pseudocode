@@ -19,27 +19,29 @@
 
 void __fastcall DXGSWAPCHAIN::MarkAbandoned(struct _KTHREAD **this, __int64 a2, __int64 a3)
 {
-  _KEVENT *v4; // rcx
+  struct _KTHREAD *v3; // rdx
   _KEVENT *v5; // rcx
+  _KEVENT *v6; // rcx
 
-  if ( this[3] != KeGetCurrentThread() )
+  v3 = this[3];
+  if ( v3 != KeGetCurrentThread() )
   {
-    WdLogSingleEntry0(1LL);
+    WdLogSingleEntry0(1LL, v3, a3);
     WdLogGlobalForLineNumber = 3765;
     DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_SwapChainLock.IsOwner()", 3765LL, 0LL, 0LL, 0LL, 0LL);
   }
   if ( !*((_DWORD *)this + 12) || !*((_DWORD *)this + 13) )
   {
-    v4 = (_KEVENT *)this[16];
+    v5 = (_KEVENT *)this[16];
     *((_DWORD *)this + 12) = 1;
-    if ( v4 )
-    {
-      KeSetEvent(v4, 2, 0);
-    }
-    v5 = (_KEVENT *)this[22];
     if ( v5 )
     {
       KeSetEvent(v5, 2, 0);
+    }
+    v6 = (_KEVENT *)this[22];
+    if ( v6 )
+    {
+      KeSetEvent(v6, 2, 0);
     }
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x8000000000LL) != 0 )
     {

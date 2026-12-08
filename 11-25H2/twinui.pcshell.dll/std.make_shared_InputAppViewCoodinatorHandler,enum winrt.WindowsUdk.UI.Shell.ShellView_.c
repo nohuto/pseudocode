@@ -41,7 +41,7 @@ _QWORD *__fastcall std::make_shared<InputAppViewCoodinatorHandler,enum winrt::Wi
   v5 = (__int64 *)winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::ShellViewCoordinator(
                     (winrt::WindowsUdk::UI::Shell::ShellViewCoordinator *)&v8,
                     (const enum winrt::WindowsUdk::UI::Shell::ShellView *)&v7);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v4 + 3, v5);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)v4 + 3, v5);
   if ( v8 )
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v8);

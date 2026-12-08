@@ -696,7 +696,7 @@ LABEL_74:
         v53 = v85;
         v30 = DXGCONTEXT::SubmitPresent(
                 v7,
-                (struct _D3DKMT_PRESENT *)v10,
+                (const struct _D3DKMT_PRESENT *)v10,
                 *((struct DXGHWQUEUE ***)v10 + 188),
                 *((_DWORD *)v10 + 23),
                 (struct DXGCONTEXT **)v82.QuadPart,

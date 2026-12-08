@@ -63,8 +63,8 @@ __int64 __fastcall HampWakeContextFindOrCreate(
   *((_QWORD *)Heap + 20) = 0LL;
   v10 = NtDuplicateObject((HANDLE)0xFFFFFFFFFFFFFFFFLL, a3, (HANDLE)0xFFFFFFFFFFFFFFFFLL, (PHANDLE)Heap + 14, 0, 0, 2u);
   if ( v10 < 0
-    || (v10 = TpAllocWork((PTP_WORK *)Heap + 12, HampWakeContextWorker, Heap, 0LL), v10 < 0)
-    || (v10 = TpAllocTimer((PTP_TIMER *)Heap + 13, HampWakeContextTimerCallback, Heap, 0LL), v10 < 0) )
+    || (v10 = TpAllocWork((PTP_WORK *)Heap + 12, (PTP_WORK_CALLBACK)HampWakeContextWorker, Heap, 0LL), v10 < 0)
+    || (v10 = TpAllocTimer((PTP_TIMER *)Heap + 13, (PTP_TIMER_CALLBACK)HampWakeContextTimerCallback, Heap, 0LL), v10 < 0) )
   {
     if ( v10 < 0 )
     {

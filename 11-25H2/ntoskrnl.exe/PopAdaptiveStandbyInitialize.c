@@ -38,7 +38,7 @@ void PopAdaptiveStandbyInitialize()
   GUID ActivityId; // [rsp+50h] [rbp-11h] BYREF
   LPCGUID OriginalId; // [rsp+60h] [rbp-1h]
   _QWORD v15[3]; // [rsp+68h] [rbp+7h] BYREF
-  _BYTE v16[32]; // [rsp+80h] [rbp+1Fh] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v16[2]; // [rsp+80h] [rbp+1Fh] BYREF
   __int64 *v17; // [rsp+A0h] [rbp+3Fh]
   int v18; // [rsp+A8h] [rbp+47h]
   int v19; // [rsp+ACh] [rbp+4Bh]
@@ -54,7 +54,13 @@ void PopAdaptiveStandbyInitialize()
   OriginalId = v0;
   if ( (unsigned int)dword_140E08348 > 5 )
   {
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E08348, &word_140050296, &ActivityId, v0, 2, v16);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E08348,
+      (unsigned __int8 *)&word_140050296,
+      &ActivityId,
+      v0,
+      2u,
+      v16);
   }
   qword_140F07E48 = 0LL;
   PopAdaptiveStandbyLock = 0LL;
@@ -99,7 +105,12 @@ void PopAdaptiveStandbyInitialize()
     v3 = &PopAdaptiveStandbyPowerSettings;
     do
     {
-      v4 = PoRegisterPowerSettingCallback(0LL, *v3, PopAdaptiveStandbyPowerSettingCallback, v3, (PVOID *)v3 + 2);
+      v4 = PoRegisterPowerSettingCallback(
+             0LL,
+             *v3,
+             (PPOWER_SETTING_CALLBACK)PopAdaptiveStandbyPowerSettingCallback,
+             v3,
+             (PVOID *)v3 + 2);
       if ( v4 < 0 )
       {
         goto LABEL_26;
@@ -146,7 +157,7 @@ LABEL_23:
         xmmword_140E0C498 = v9;
       }
     }
-    PopAdaptiveStandbyContext = 1;
+    PopAdaptiveStandbyContext[0] = 1;
     v4 = 0;
     goto LABEL_26;
   }
@@ -159,7 +170,13 @@ LABEL_26:
     v17 = &v12;
     LODWORD(v12) = v4;
     v18 = 4;
-    tlgWriteTransfer_EtwWriteTransfer(&dword_140E08348, &byte_14005032F, &ActivityId, OriginalId, 3, v16);
+    tlgWriteTransfer_EtwWriteTransfer(
+      (__int64)&dword_140E08348,
+      (unsigned __int8 *)&byte_14005032F,
+      &ActivityId,
+      OriginalId,
+      3u,
+      v16);
   }
   IoClearActivityIdThread(OriginalId);
 }

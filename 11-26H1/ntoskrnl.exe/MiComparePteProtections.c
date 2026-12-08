@@ -24,7 +24,7 @@ __int64 __fastcall MiComparePteProtections(ULONG_PTR a1, unsigned __int64 a2, un
   v6 = 0;
   v16 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
-  v12 = MiLockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink);
+  v12 = MiLockWorkingSetShared((_KPROCESS *)((char *)Process + 1024));
   while ( a2 <= a3 )
   {
     MiQueryAddressState(a2, a3, v12, a1, 0LL, (__int64)&v16);
@@ -58,6 +58,6 @@ LABEL_12:
     a2 = v17;
   }
   LOBYTE(v11) = v12;
-  MiUnlockWorkingSetShared(&Process[2].ReadyListHead.Blink, v11);
+  MiUnlockWorkingSetShared((__int64)&Process[2].ReadyListHead.Blink, v11);
   return v6;
 }

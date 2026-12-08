@@ -22,16 +22,14 @@ PDEVICE_OBJECT __stdcall IoGetDeviceAttachmentBaseRef(PDEVICE_OBJECT DeviceObjec
 {
   unsigned __int64 v2; // rdi
   struct _DEVICE_OBJECT *DeviceAttachmentBase; // rbx
-  __int64 v4; // rdx
 
   v2 = KeAcquireQueuedSpinLock(0xAuLL);
-  DeviceAttachmentBase = (struct _DEVICE_OBJECT *)IopGetDeviceAttachmentBase((__int64)DeviceObject);
+  DeviceAttachmentBase = (struct _DEVICE_OBJECT *)IopGetDeviceAttachmentBase(DeviceObject);
   ObfReferenceObjectWithTag(DeviceAttachmentBase, 'tlfD');
   KeReleaseInStackQueuedSpinLockFromDpcLevel((PKLOCK_QUEUE_HANDLE)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160));
   if ( KiIrqlFlags )
   {
-    LOBYTE(v4) = v2;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v4);
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v2);
   }
   __writecr8(v2);
   return DeviceAttachmentBase;

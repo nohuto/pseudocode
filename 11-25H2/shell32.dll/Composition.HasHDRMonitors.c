@@ -30,8 +30,8 @@ char __fastcall Composition::HasHDRMonitors(Composition *this)
   {
     goto LABEL_3;
   }
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this + 9);
-  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((__int64 *)this + 9);
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this + 9);
+  wil::com_ptr_t<ICreateObject,wil::err_returncode_policy>::reset((IUnknown *)this + 9);
   DXGIFactory1 = CreateDXGIFactory1(&GUID_770aae78_f26f_4dba_a829_253c83d1b387, (void **)this + 9);
   if ( DXGIFactory1 >= 0 )
   {

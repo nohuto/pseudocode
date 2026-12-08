@@ -24,7 +24,7 @@ __int64 __fastcall CImmersiveHotkeyNotification::_InvokeEDPBadge(CImmersiveHotke
 
   ppvOut = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
-  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)this, &v10);
+  v2 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((RTL_SRWLOCK *)this, &v10);
   v3 = IUnknown_QueryService(
          *v2,
          &GUID_b41c09aa_0e12_4da0_829e_0ba17fca01ba,

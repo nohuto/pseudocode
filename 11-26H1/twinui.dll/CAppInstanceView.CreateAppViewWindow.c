@@ -52,7 +52,7 @@ __int64 __fastcall CAppInstanceView::CreateAppViewWindow(
   v14.cbSize = 80;
   v14.style = 3;
   v14.lpfnWndProc = (WNDPROC)CAppInstanceView::s_AppInstWndProc;
-  v14.hInstance = &_ImageBase;
+  v14.hInstance = (HINSTANCE)&_ImageBase;
   v14.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
   v14.lpszClassName = L"AppHostedWindow";
   RegisterClassExW(&v14);
@@ -67,7 +67,7 @@ __int64 __fastcall CAppInstanceView::CreateAppViewWindow(
              Rect.bottom - Rect.top,
              *(HWND *)(dwNewLong + 224),
              0LL,
-             &_ImageBase,
+             (HINSTANCE)&_ImageBase,
              (LPVOID)dwNewLong);
   *(_QWORD *)(dwNewLong + 232) = Window;
   if ( Window )

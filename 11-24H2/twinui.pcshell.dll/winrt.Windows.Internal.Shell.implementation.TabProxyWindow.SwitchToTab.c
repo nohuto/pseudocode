@@ -18,12 +18,11 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
   signed int v7; // eax
   int v8; // ebx
   const char *v9; // r9
-  __int64 v10; // [rsp+0h] [rbp-48h] BYREF
-  const winrt::hresult_error *v11; // [rsp+20h] [rbp-28h] BYREF
-  unsigned int v12; // [rsp+28h] [rbp-20h] BYREF
-  __int128 v13; // [rsp+30h] [rbp-18h]
+  const winrt::hresult_error *v10; // [rsp+20h] [rbp-28h] BYREF
+  unsigned int v11; // [rsp+28h] [rbp-20h] BYREF
+  __int128 v12; // [rsp+30h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  signed int v15; // [rsp+50h] [rbp+8h] BYREF
+  signed int v14; // [rsp+50h] [rbp+8h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::GetImpl'::`2'::impl,
@@ -37,21 +36,21 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
   if ( *(_QWORD *)(a1 + 48) )
   {
     v6 = *(_QWORD *)(a1 + 40);
-    v12 = 0;
-    v13 = 0LL;
+    v11 = 0;
+    v12 = 0LL;
     v7 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v6 + 80LL))(v6, *(_QWORD *)(a1 + 48));
     try
     {
-      winrt::check_hresult(&v15, v7, &v12);
+      winrt::check_hresult(&v14, v7, &v11);
     }
     catch ( winrt::hresult_invalid_argument )
     {
       return;
     }
-    catch ( const winrt::hresult_error *v11 )
+    catch ( const winrt::hresult_error *v10 )
     {
-      v8 = *((_DWORD *)v11 + 3);
-      if ( !Windows::Internal::Shell::IsRpcDisconnectError((Windows::Internal::Shell *)(unsigned int)v8, (int)&v10) )
+      v8 = *((_DWORD *)v10 + 3);
+      if ( !Windows::Internal::Shell::IsRpcDisconnectError((Windows::Internal::Shell *)(unsigned int)v8) )
       {
         wil::details::in1diag3::_FailFast_Unexpected(
           retaddr,

@@ -159,7 +159,7 @@ LABEL_40:
           v50 = &v42;
           v51 = 8LL;
           McGenEventWrite_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_MILEVENT_MEDIA_UCE_PROCESSQUEUEEVENT,
             v7,
             2u,
@@ -193,7 +193,7 @@ LABEL_40:
             v47 = &v39;
             v48 = 4LL;
             McGenEventWrite_EventWriteTransfer(
-              &Microsoft_Windows_Dwm_Core_Provider_Context,
+              Microsoft_Windows_Dwm_Core_Provider_Context,
               &EVTDESC_COMMAND_PROCESSED_ONBEHALF,
               v7,
               3u,
@@ -238,7 +238,7 @@ LABEL_33:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20000) != 0 )
         {
           McTemplateU0t_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_CHANNEL_OPENED_FOR_PROCESS,
             *(unsigned int *)(v8 + 20));
         }
@@ -261,7 +261,7 @@ LABEL_35:
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20000) != 0 )
         {
           McTemplateU0t_EventWriteTransfer(
-            &Microsoft_Windows_Dwm_Core_Provider_Context,
+            Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_CHANNEL_CLOSED_FOR_PROCESS,
             *(unsigned int *)(v8 + 20));
         }
@@ -289,7 +289,7 @@ LABEL_35:
     v53 = &v37;
     v54 = 4LL;
     McGenEventWrite_EventWriteTransfer(
-      &Microsoft_Windows_Dwm_Core_Provider_Context,
+      Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_NUMBER_OF_COMMANDS_PROCESSED,
       v7,
       2u,

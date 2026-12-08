@@ -118,7 +118,7 @@ LABEL_7:
             }
             if ( _InterlockedCompareExchange64(v14, 0LL, 17LL) != 17 )
             {
-              ExfReleasePushLockShared(v14);
+              ExfReleasePushLockShared((signed __int64 *)v14);
             }
             KeAbPostRelease((ULONG_PTR)v14);
             if ( (*(_BYTE *)(v6 - 4) & 4) != 0 )
@@ -136,7 +136,7 @@ LABEL_7:
 LABEL_22:
       if ( _InterlockedCompareExchange64(v14, 0LL, 17LL) != 17 )
       {
-        ExfReleasePushLockShared(v14);
+        ExfReleasePushLockShared((signed __int64 *)v14);
       }
       KeAbPostRelease((ULONG_PTR)v14);
     }

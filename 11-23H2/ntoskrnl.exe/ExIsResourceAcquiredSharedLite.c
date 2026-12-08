@@ -30,13 +30,12 @@ ULONG __stdcall ExIsResourceAcquiredSharedLite(PERESOURCE Resource)
   struct _OWNER_ENTRY::$818A6BB8E639852A52D20A2B257A1D60::$E71B718CD8428E7C8AA4A0868051E710 v15; // ebx
   int v16; // eax
   bool v17; // zf
-  unsigned __int64 v18; // rdi
+  unsigned __int64 OldIrql; // rdi
   unsigned __int8 v19; // al
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *v21; // r8
   int v22; // eax
-  __int128 v23; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v24; // [rsp+40h] [rbp-18h]
+  _KLOCK_QUEUE_HANDLE v23; // [rsp+30h] [rbp-28h] BYREF
 
   Flag = Resource->Flag;
   v3 = Flag & 0x41;
@@ -74,11 +73,10 @@ LABEL_43:
 LABEL_9:
   if ( (Flag & 1) != 0 )
   {
-    return ExpFastResourceLegacyIsAcquiredShared((__int64)Resource);
+    return ExpFastResourceLegacyIsAcquiredShared(Resource);
   }
 LABEL_11:
-  v23 = 0LL;
-  v24 = 0LL;
+  memset(&v23, 0, sizeof(v23));
   if ( !Resource->ActiveEntries )
   {
     return 0;
@@ -92,8 +90,8 @@ LABEL_11:
   if ( (Flag & 0x80u) == 0 )
   {
     ResourceIndex = CurrentThread->ResourceIndex;
-    *((_QWORD *)&v23 + 1) = &Resource->SpinLock;
-    *(_QWORD *)&v23 = 0LL;
+    v23.LockQueue.Lock = &Resource->SpinLock;
+    v23.LockQueue.Next = 0LL;
     v10 = KeGetCurrentIrql();
     __writecr8(2uLL);
     if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v10 <= 0xFu )
@@ -109,7 +107,7 @@ LABEL_11:
       }
       SchedulerAssist[5] |= v12;
     }
-    LOBYTE(v24) = v10;
+    v23.OldIrql = v10;
     KxAcquireQueuedSpinLock((__int64)&v23, (volatile __int64 *)&Resource->SpinLock);
     OwnerTable = Resource->OwnerTable;
     if ( !OwnerTable )
@@ -146,25 +144,25 @@ LABEL_11:
     }
     v8 = *(unsigned int *)&v15 >> 3;
 LABEL_33:
-    KxReleaseQueuedSpinLock((signed __int64)&v23);
-    v18 = (unsigned __int8)v24;
+    KxReleaseQueuedSpinLock(&v23);
+    OldIrql = v23.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       v19 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v19 <= 0xFu && (unsigned __int8)v24 <= 0xFu && v19 >= 2u )
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v19 <= 0xFu && v23.OldIrql <= 0xFu && v19 >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         v21 = CurrentPrcb->SchedulerAssist;
-        v22 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v24 + 1));
+        v22 = ~(unsigned __int16)(-1LL << (v23.OldIrql + 1));
         v17 = (v22 & v21[5]) == 0;
         v21[5] &= v22;
         if ( v17 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
-    __writecr8(v18);
+    __writecr8(OldIrql);
   }
   return v8;
 }

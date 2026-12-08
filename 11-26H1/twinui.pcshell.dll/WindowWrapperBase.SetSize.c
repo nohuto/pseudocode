@@ -17,7 +17,7 @@ __int64 __fastcall WindowWrapperBase::SetSize(__int64 a1, __int64 a2)
   const char *v6; // r9
   __int64 result; // rax
   int v8[2]; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v9[4]; // [rsp+28h] [rbp-20h] BYREF
+  struct tagRECT v9[2]; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   *(_QWORD *)v8 = a2;

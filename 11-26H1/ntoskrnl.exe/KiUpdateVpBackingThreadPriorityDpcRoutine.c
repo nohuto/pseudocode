@@ -24,7 +24,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityDpcRoutine(
   volatile signed __int32 *v9; // rax
   volatile signed __int32 *v10; // rdi
   signed __int32 v11[8]; // [rsp+0h] [rbp-38h] BYREF
-  unsigned int v12; // [rsp+20h] [rbp-18h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+20h] [rbp-18h] BYREF
   struct _SINGLE_LIST_ENTRY v13[2]; // [rsp+28h] [rbp-10h] BYREF
 
   v13[0].Next = 0LL;
@@ -60,7 +60,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityDpcRoutine(
       v10 = *(volatile signed __int32 **)v4;
       *(_QWORD *)v4 = 1LL;
       _InterlockedOr(v11, 0);
-      v12 = 0;
+      v12.Value = 0;
       while ( _interlockedbittestandset64(v4 - 236, 0LL) )
       {
         do

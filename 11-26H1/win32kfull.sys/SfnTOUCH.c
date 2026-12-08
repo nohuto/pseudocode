@@ -19,7 +19,7 @@
  *     SetLastNtError
  */
 
-__int64 __fastcall SfnTOUCH(_QWORD *a1, int a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
+__int64 SfnTOUCH(_QWORD *a1, int a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, ...)
 {
   struct tagTHREADINFO *v10; // rax
   struct tagTHREADINFO *v11; // rdi

@@ -46,7 +46,11 @@ __int64 __fastcall LdrHotPatchNotify(PVOID Argument)
     if ( WowTebOffset > 0 && (unsigned __int64)Argument <= 0xFFFFFFFF )
     {
       StartRoutine = 0LL;
-      LdrpGetProcedureAddress((unsigned __int64)BaseOfImage, "LdrHotPatchNotify", 0, (char **)&StartRoutine);
+      LdrpGetProcedureAddress(
+        LdrSystemDllInitBlock.Wow64SharedInformation[6],
+        "LdrHotPatchNotify",
+        0,
+        (char **)&StartRoutine);
       LoadedDllByHandle = NtCreateThreadEx(
                             &ThreadHandle,
                             0x1FFFFFu,

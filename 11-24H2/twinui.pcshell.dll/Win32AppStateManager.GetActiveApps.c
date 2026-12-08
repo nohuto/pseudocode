@@ -21,7 +21,7 @@
 __int64 __fastcall Win32AppStateManager::GetActiveApps(__int64 a1, __int64 a2)
 {
   __int64 v4; // rbx
-  __int64 v5; // rbx
+  _RTL_CRITICAL_SECTION *v5; // rbx
   __int64 v6; // rdx
   __int64 v8; // [rsp+20h] [rbp-50h] BYREF
   int v9; // [rsp+28h] [rbp-48h]
@@ -42,11 +42,14 @@ __int64 __fastcall Win32AppStateManager::GetActiveApps(__int64 a1, __int64 a2)
     {
       if ( Win32AppEngagementInfo::IsAppActive(*(Win32AppEngagementInfo **)(v4 + 64)) )
       {
-        v5 = *(_QWORD *)(v4 + 64);
+        v5 = *(_RTL_CRITICAL_SECTION **)(v4 + 64);
         wil::details::FeatureImpl<__WilFeatureTraits_Feature_61731871>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61731871>::GetImpl'::`2'::impl);
         if ( *(_QWORD *)(a2 + 8) == *(_QWORD *)(a2 + 16) )
         {
-          std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>((_QWORD *)a2, *(_QWORD **)(a2 + 8), v5);
+          std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(
+            (_QWORD *)a2,
+            *(_QWORD **)(a2 + 8),
+            (__int64)v5);
         }
         else
         {
@@ -64,7 +67,7 @@ __int64 __fastcall Win32AppStateManager::GetActiveApps(__int64 a1, __int64 a2)
     v8 = v6;
     while ( !*(_BYTE *)(v6 + 25) )
     {
-      std::wstring::wstring((__int64)v11, *(_QWORD *)(v6 + 64));
+      std::wstring::wstring((__int64)v11, *(_RTL_CRITICAL_SECTION **)(v6 + 64));
       std::vector<std::wstring>::_Emplace_one_at_back<std::wstring>((_QWORD *)a2, (__int64)v11);
       std::wstring::_Tidy_deallocate(v11);
       std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v8);

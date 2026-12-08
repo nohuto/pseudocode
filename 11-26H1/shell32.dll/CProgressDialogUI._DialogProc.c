@@ -75,8 +75,8 @@ __int64 __fastcall CProgressDialogUI::_DialogProc(
   __int64 v53; // rax
   unsigned __int16 v54; // ax
   __int64 v55; // rax
-  LPSTREAM v56; // rax
-  LPSTREAM lpVtbl; // rax
+  void *v56; // rax
+  void *lpVtbl; // rax
   HWND Focus; // rax
 
   if ( *((_DWORD *)this + 97) )
@@ -209,7 +209,7 @@ LABEL_13:
         lpVtbl = pStm;
         if ( pStm )
         {
-          lpVtbl = (LPSTREAM)pStm->lpVtbl;
+          lpVtbl = pStm->lpVtbl;
         }
         *((_QWORD *)this + 65) = lpVtbl;
         return 1;
@@ -220,7 +220,7 @@ LABEL_13:
         v56 = pStm;
         if ( pStm )
         {
-          v56 = (LPSTREAM)pStm->lpVtbl;
+          v56 = pStm->lpVtbl;
         }
         *((_QWORD *)this + 67) = v56;
         return 1;
@@ -356,7 +356,7 @@ LABEL_50:
           SetWindowLongPtrW(hWnd, 0, 1LL);
           return v7;
         }
-        SafeRelease<IUpdatableItemSet>((__int64 *)this + 33);
+        SafeRelease<IUpdatableItemSet>((IUnknown *)this + 33);
         if ( pStm )
         {
           CoGetInterfaceAndReleaseStream(pStm, &GUID_00000000_0000_0000_c000_000000000046, (LPVOID *)this + 33);

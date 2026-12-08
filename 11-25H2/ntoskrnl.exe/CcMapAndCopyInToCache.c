@@ -35,7 +35,7 @@ char __fastcall CcMapAndCopyInToCache(
         _DWORD *a3,
         unsigned int a4,
         int a5,
-        __int64 a6,
+        PFILE_OBJECT a6,
         _QWORD *a7,
         char a8,
         struct _KTHREAD *a9,
@@ -49,7 +49,7 @@ char __fastcall CcMapAndCopyInToCache(
   char v16; // r13
   __int64 v17; // r15
   struct _KTHREAD *v18; // r15
-  __int64 v19; // r13
+  PFILE_OBJECT v19; // r13
   int v20; // eax
   char *VirtualAddress; // rax
   unsigned int v22; // edx
@@ -89,7 +89,7 @@ char __fastcall CcMapAndCopyInToCache(
   struct _KTHREAD *v56; // rcx
   NTSTATUS v58; // ebx
   int v59; // r8d
-  __int64 v60; // rdx
+  _DWORD *v60; // rdx
   BOOLEAN v61; // al
   NTSTATUS v62; // ecx
   __int64 v63; // rbx
@@ -148,7 +148,7 @@ char __fastcall CcMapAndCopyInToCache(
   v84 = 0;
   v82 = 0;
   *(_OWORD *)Status = 0LL;
-  v67 = (*(_BYTE *)(a6 + 80) & 0x10) != 0;
+  v67 = (a6->Flags & 0x10) != 0;
   v12 = v67;
   v101 = a4;
   v90 = *a3 & 0xFFF;
@@ -235,7 +235,7 @@ char __fastcall CcMapAndCopyInToCache(
   }
   if ( (int)IoReferenceIoAttributionFromThread(v18, (unsigned __int64 *)&v102) >= 0 )
   {
-    MmUpdateSectionIoAttribution(*(_QWORD **)(a6 + 40), v102);
+    MmUpdateSectionIoAttribution(&a6->SectionObjectPointer->DataSectionObject, v102);
     IoDiskIoAttributionDereference(v102);
   }
   v19 = a6;
@@ -513,7 +513,7 @@ char __fastcall CcMapAndCopyInToCache(
       }
       v12 = v67;
       v19 = a6;
-      CcFlushCachePriv(*(const void **)(a6 + 40), (__int64)&v86, v82, 0LL, v67, (__int128 *)Status, 0LL);
+      CcFlushCachePriv(a6->SectionObjectPointer, (__int64)&v86, v82, 0LL, v67, (__int128 *)Status, 0LL);
       v46 = Status[0];
       if ( Status[0] < 0 )
       {
@@ -567,7 +567,7 @@ LABEL_102:
     CcSetDirtyInMask(a1, &v86, v82, v18);
   }
   if ( CcRemoteFileDPInlineFlushThreshold != -1
-    && (*(_DWORD *)(v19 + 80) & 0x1000000) != 0
+    && (v19->Flags & 0x1000000) != 0
     && !v12
     && *(_DWORD *)(a1 + 112) >= (unsigned int)CcRemoteFileDPInlineFlushThreshold )
   {
@@ -588,9 +588,9 @@ LABEL_102:
       v60 = 0LL;
       if ( !v71 )
       {
-        v60 = (__int64)a3;
+        v60 = a3;
       }
-      CcFlushCachePriv(*(const void **)(v19 + 40), v60, v59, 0LL, v12, (__int128 *)Status, 0LL);
+      CcFlushCachePriv(v19->SectionObjectPointer, (__int64)v60, v59, 0LL, v12, (__int128 *)Status, 0LL);
       v58 = Status[0];
     }
     if ( v76 )

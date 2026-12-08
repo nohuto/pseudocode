@@ -37,7 +37,7 @@ __int64 __fastcall VfMapTransferEx(
     VF_ASSERT_MAX_IRQL();
     VERIFY_BUFFER_LOCKED((ULONG_PTR)a2);
     ViCheckAdapterBuffers((__int64)AdapterInformationInternal);
-    v11 = ViCheckMdlLength(a2, a4, *a6);
+    v11 = ViCheckMdlLength((PMDL)a2, a4, *a6);
     if ( v11 )
     {
       v12 = v11;

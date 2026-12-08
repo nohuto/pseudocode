@@ -61,7 +61,7 @@ __int64 __fastcall CmRestoreKey(_QWORD *a1, void *a2, int a3, char a4)
 {
   __int64 v7; // r15
   char v8; // si
-  ULONG_PTR v9; // r14
+  __int64 v9; // r14
   ULONG_PTR v10; // rdi
   int v11; // ebx
   unsigned int v12; // ebx

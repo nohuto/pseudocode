@@ -29,10 +29,10 @@ __int64 __fastcall WmipQueryWmiDataBlock(
 {
   _DWORD *v8; // rsi
   int DeviceInstanceName; // edi
-  int *v11; // r15
+  unsigned int *v11; // r15
   unsigned int v12; // r14d
   unsigned int *v13; // r12
-  int v14; // ebx
+  unsigned int v14; // ebx
   _BYTE *v15; // rcx
   int SMBiosEventlog; // eax
   int v18; // eax
@@ -51,32 +51,28 @@ __int64 __fastcall WmipQueryWmiDataBlock(
   wchar_t *Buffer; // rdx
   _WORD *v32; // rsi
   unsigned int v33; // [rsp+30h] [rbp-D0h] BYREF
-  int v34; // [rsp+34h] [rbp-CCh] BYREF
+  unsigned int v34; // [rsp+34h] [rbp-CCh] BYREF
   IRP *v35; // [rsp+38h] [rbp-C8h] BYREF
   UNICODE_STRING UnicodeString; // [rsp+40h] [rbp-C0h] BYREF
   void *Src; // [rsp+50h] [rbp-B0h] BYREF
   IRP *v38; // [rsp+58h] [rbp-A8h]
-  __int64 v39; // [rsp+60h] [rbp-A0h] BYREF
-  int v40; // [rsp+68h] [rbp-98h]
-  const wchar_t *v41; // [rsp+70h] [rbp-90h]
-  int *v42; // [rsp+78h] [rbp-88h]
-  int v43; // [rsp+80h] [rbp-80h]
-  __int64 v44; // [rsp+98h] [rbp-68h]
-  int v45; // [rsp+A0h] [rbp-60h]
-  const wchar_t *v46; // [rsp+A8h] [rbp-58h]
-  int *v47; // [rsp+B0h] [rbp-50h]
-  int v48; // [rsp+B8h] [rbp-48h]
-  __int64 v49; // [rsp+D0h] [rbp-30h]
-  int v50; // [rsp+D8h] [rbp-28h]
-  const wchar_t *v51; // [rsp+E0h] [rbp-20h]
-  IRP **v52; // [rsp+E8h] [rbp-18h]
-  int v53; // [rsp+F0h] [rbp-10h]
-  __int64 v54; // [rsp+108h] [rbp+8h]
-  int v55; // [rsp+110h] [rbp+10h]
+  _RTL_QUERY_REGISTRY_TABLE v39; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v40; // [rsp+98h] [rbp-68h]
+  int v41; // [rsp+A0h] [rbp-60h]
+  const wchar_t *v42; // [rsp+A8h] [rbp-58h]
+  unsigned int *v43; // [rsp+B0h] [rbp-50h]
+  int v44; // [rsp+B8h] [rbp-48h]
+  __int64 v45; // [rsp+D0h] [rbp-30h]
+  int v46; // [rsp+D8h] [rbp-28h]
+  const wchar_t *v47; // [rsp+E0h] [rbp-20h]
+  IRP **v48; // [rsp+E8h] [rbp-18h]
+  int v49; // [rsp+F0h] [rbp-10h]
+  __int64 v50; // [rsp+108h] [rbp+8h]
+  int v51; // [rsp+110h] [rbp+10h]
 
   v8 = (_DWORD *)a8;
   DeviceInstanceName = 0;
-  v11 = (int *)a6;
+  v11 = a6;
   v12 = 0;
   v38 = a2;
   v13 = 0LL;
@@ -173,25 +169,25 @@ LABEL_40:
       goto LABEL_43;
     case 2:
       v33 = 0;
-      v43 = 0x4000000;
-      v40 = 292;
-      v41 = L"BootArchitecture";
-      v45 = 292;
-      v42 = (int *)&v33;
-      v48 = 0x4000000;
-      v46 = L"PreferredProfile";
-      v47 = &v34;
-      v51 = L"Capabilities";
-      v50 = 292;
-      v53 = 0x4000000;
-      v52 = &v35;
+      v39.DefaultType = 0x4000000;
+      v39.Flags = 292;
+      v39.Name = L"BootArchitecture";
+      v41 = 292;
+      v39.EntryContext = &v33;
+      v44 = 0x4000000;
+      v42 = L"PreferredProfile";
+      v43 = &v34;
+      v47 = L"Capabilities";
+      v46 = 292;
+      v49 = 0x4000000;
+      v48 = &v35;
       v34 = 0;
       LODWORD(v35) = 0;
-      v39 = 0LL;
-      v44 = 0LL;
-      v49 = 0LL;
-      v54 = 0LL;
-      v55 = 0;
+      v39.QueryRoutine = 0LL;
+      v40 = 0LL;
+      v45 = 0LL;
+      v50 = 0LL;
+      v51 = 0;
       if ( (int)RtlpQueryRegistryValues(0, L"\\Registry\\Machine\\Hardware\\Description\\System", &v39, 0LL) < 0 )
       {
         goto LABEL_45;
@@ -213,7 +209,7 @@ LABEL_40:
       if ( a3 == 6 )
       {
         v34 = a7 != 0 ? a7 : 0;
-        SMBiosEventlog = WmipGetSMBiosEventlog(a8 & -(__int64)(a7 != 0), (unsigned int *)&v34);
+        SMBiosEventlog = WmipGetSMBiosEventlog(a8 & -(__int64)(a7 != 0), &v34);
         v12 = v34;
         DeviceInstanceName = SMBiosEventlog;
         if ( SMBiosEventlog < 0 )

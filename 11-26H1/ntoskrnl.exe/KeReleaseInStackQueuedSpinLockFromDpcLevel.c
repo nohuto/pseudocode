@@ -113,19 +113,20 @@ void __stdcall KeReleaseInStackQueuedSpinLockFromDpcLevel(PKLOCK_QUEUE_HANDLE Lo
   unsigned __int64 v4; // rbx
   bool v5; // di
   unsigned __int64 v6; // rsi
+  struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
-  signed __int32 v8; // eax
-  signed __int32 v9; // ett
-  __int64 v10; // rcx
-  unsigned __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // rcx
-  signed __int32 v14[8]; // [rsp+0h] [rbp-148h] BYREF
-  __int64 v15; // [rsp+20h] [rbp-128h] BYREF
-  _QWORD v16[33]; // [rsp+28h] [rbp-120h] BYREF
+  signed __int32 v9; // eax
+  signed __int32 v10; // ett
+  __int64 v11; // rcx
+  unsigned __int64 v12; // rdx
+  __int64 v13; // r8
+  __int64 v14; // rcx
+  signed __int32 v15[8]; // [rsp+0h] [rbp-148h] BYREF
+  __int64 v16; // [rsp+20h] [rbp-128h] BYREF
+  _QWORD v17[33]; // [rsp+28h] [rbp-120h] BYREF
   __int64 retaddr; // [rsp+148h] [rbp+0h]
 
-  if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 && !PopHibernateInProgress )
+  if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 && !PopHibernateInProgress )
   {
     KiReleaseQueuedSpinLockInstrumented((volatile signed __int64 **)LockHandle, retaddr);
     return;
@@ -141,79 +142,80 @@ void __stdcall KeReleaseInStackQueuedSpinLockFromDpcLevel(PKLOCK_QUEUE_HANDLE Lo
     {
       return;
     }
-    Next = KxWaitForLockChainValid((__int64 *)LockHandle);
+    Next = KxWaitForLockChainValid(LockHandle);
   }
   LockHandle->LockQueue.Next = 0LL;
   Lock = LockHandle->LockQueue.Lock;
   v4 = Next + 8;
   if ( (((unsigned __int8)Lock ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(Next + 8), (__int64)Lock)) & 4) != 0 )
   {
-    _InterlockedOr(v14, 0);
+    _InterlockedOr(v15, 0);
     v5 = KeDisableInterrupts();
-    memset_0(v16, 0, 0x100uLL);
+    memset_0(v17, 0, 0x100uLL);
     v6 = _InterlockedExchange64(&KiHaltOnAddressHashTable[(v4 >> 5) & 0x7F], 0LL) & 0xFFFFFFFFFFFFFFFCuLL;
     if ( !v6 )
     {
 LABEL_7:
       if ( v5 )
       {
-        SchedulerAssist = (signed __int32 *)KeGetCurrentPrcb()->SchedulerAssist;
+        CurrentPrcb = KeGetCurrentPrcb();
+        SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
-          v8 = *SchedulerAssist;
+          v9 = *SchedulerAssist;
           do
           {
-            v9 = v8;
-            v8 = _InterlockedCompareExchange(SchedulerAssist, v8 & 0xFFDFFFFF, v8);
+            v10 = v9;
+            v9 = _InterlockedCompareExchange(SchedulerAssist, v9 & 0xFFDFFFFF, v9);
           }
-          while ( v9 != v8 );
-          if ( (v8 & 0x200000) != 0 )
+          while ( v10 != v9 );
+          if ( (v9 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick();
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
         _enable();
       }
       return;
     }
-    v15 = 2097153LL;
-    memset_0(v16, 0, 0x100uLL);
+    v16 = 2097153LL;
+    memset_0(v17, 0, 0x100uLL);
     while ( 1 )
     {
-      v10 = *(_QWORD *)(v6 + 8);
-      v11 = *(_QWORD *)(v6 + 16);
+      v11 = *(_QWORD *)(v6 + 8);
+      v12 = *(_QWORD *)(v6 + 16);
       if ( !_InterlockedExchange((volatile __int32 *)(v6 + 24), 1) )
       {
-        v12 = *(_QWORD *)(v10 + 200);
-        v13 = *(unsigned __int8 *)(v10 + 208);
-        if ( (unsigned __int16)v15 > (unsigned __int16)v13 )
+        v13 = *(_QWORD *)(v11 + 200);
+        v14 = *(unsigned __int8 *)(v11 + 208);
+        if ( (unsigned __int16)v16 > (unsigned __int16)v14 )
         {
           goto LABEL_26;
         }
-        if ( WORD1(v15) > (unsigned __int16)v13 )
+        if ( WORD1(v16) > (unsigned __int16)v14 )
         {
           break;
         }
       }
 LABEL_19:
-      v6 = v11;
-      if ( !v11 )
+      v6 = v12;
+      if ( !v12 )
       {
         if ( (KiHaltOnAddressFlags & 4) != 0 )
         {
-          HvlWakeVirtualProcessors((__int64)&v15);
+          HvlWakeVirtualProcessors((__int64)&v16);
         }
         else
         {
-          HalRequestIpi(0, (unsigned __int16 *)&v15);
+          HalRequestIpi(0, (unsigned __int16 *)&v16);
         }
         goto LABEL_7;
       }
     }
-    LOWORD(v15) = v13 + 1;
+    LOWORD(v16) = v14 + 1;
 LABEL_26:
-    v16[v13] |= v12;
+    v17[v14] |= v13;
     goto LABEL_19;
   }
 }

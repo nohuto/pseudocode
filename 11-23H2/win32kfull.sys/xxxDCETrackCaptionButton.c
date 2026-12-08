@@ -22,46 +22,54 @@ __int64 __fastcall xxxDCETrackCaptionButton(struct tagWND *a1, int a2)
   unsigned __int16 v6; // r13
   __int64 v7; // rbx
   void *v8; // rdi
-  unsigned __int16 v10; // r12
-  __int16 v11; // bx
-  int v12; // edi
-  __int64 v13; // rcx
-  int v14; // eax
-  __int64 v15; // rbx
-  void *v16; // rdi
-  unsigned __int16 v17; // ax
-  int v18; // ecx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // r9
+  unsigned __int16 v14; // r12
+  __int16 v15; // bx
+  int v16; // edi
+  __int64 v17; // rcx
+  int v18; // eax
   __int64 v19; // rbx
-  int v20; // [rsp+50h] [rbp-29h] BYREF
-  int v21; // [rsp+54h] [rbp-25h] BYREF
-  __int64 v22; // [rsp+58h] [rbp-21h]
-  __int128 v23; // [rsp+60h] [rbp-19h] BYREF
-  __int64 v24[2]; // [rsp+70h] [rbp-9h]
-  __int128 v25; // [rsp+80h] [rbp+7h]
-  unsigned __int16 v26; // [rsp+E0h] [rbp+67h] BYREF
-  int v27; // [rsp+E8h] [rbp+6Fh]
-  int v28; // [rsp+F0h] [rbp+77h]
-  int v29; // [rsp+F8h] [rbp+7Fh]
+  void *v20; // rdi
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // r8
+  __int64 v24; // r9
+  unsigned __int16 v25; // ax
+  int v26; // ecx
+  __int64 v27; // rbx
+  int v28; // [rsp+50h] [rbp-29h] BYREF
+  int v29; // [rsp+54h] [rbp-25h] BYREF
+  __int64 v30; // [rsp+58h] [rbp-21h]
+  __int128 v31; // [rsp+60h] [rbp-19h] BYREF
+  __int64 v32[2]; // [rsp+70h] [rbp-9h]
+  __int128 v33; // [rsp+80h] [rbp+7h]
+  unsigned __int16 v34; // [rsp+E0h] [rbp+67h] BYREF
+  int v35; // [rsp+E8h] [rbp+6Fh]
+  int v36; // [rsp+F0h] [rbp+77h]
+  int v37; // [rsp+F8h] [rbp+7Fh]
 
-  v27 = a2;
+  v35 = a2;
   v2 = 0;
-  v20 = a2;
-  v26 = 0;
-  v23 = 0LL;
-  LOWORD(v29) = 0;
-  v21 = 1;
+  v28 = a2;
+  v34 = 0;
+  v31 = 0LL;
+  LOWORD(v37) = 0;
+  v29 = 1;
   v5 = 0;
   v6 = 0;
-  *(_OWORD *)v24 = 0LL;
-  v28 = 0;
-  v25 = 0LL;
-  v22 = gptiCurrent;
+  *(_OWORD *)v32 = 0LL;
+  v36 = 0;
+  v33 = 0LL;
+  v30 = gptiCurrent;
   v7 = *(_QWORD *)(gptiCurrent + 784LL);
   v8 = (void *)ReferenceDwmApiPort(a1);
-  UserSessionSwitchLeaveCrit();
-  DwmSyncHitTestQuery(v8, *(_QWORD *)a1, 512, v7, 1LL, 0LL, a2, &v20, &v21);
+  UserSessionSwitchLeaveCrit(v10, v9, v11, v12);
+  DwmSyncHitTestQuery(v8, *(_QWORD *)a1, 512, v7, 1LL, 0LL, a2, &v28, &v29);
   EnterCrit(1LL, 0LL);
-  if ( !v21 )
+  if ( !v29 )
   {
     return xxxTrackCaptionButton((HWND)a1, a2);
   }
@@ -84,33 +92,33 @@ __int64 __fastcall xxxDCETrackCaptionButton(struct tagWND *a1, int a2)
       v6 = 1408;
       break;
   }
-  xxxDCECalcCaptionButton(a1, v5, &v26);
-  v10 = v26;
-  if ( v26 )
+  xxxDCECalcCaptionButton(a1, v5, &v34);
+  v14 = v34;
+  if ( v34 )
   {
-    v11 = 1;
-    v29 = 1;
+    v15 = 1;
+    v37 = 1;
     SetOrClrWF(1, a1, v6, 1);
     xxxWindowEvent(0x800Au, a1, -2, v5, 0);
   }
   else
   {
-    v11 = v29;
+    v15 = v37;
     v5 = 0;
   }
   xxxSetCapture((__int64 *)a1);
-  v12 = v20;
+  v16 = v28;
   do
   {
-    if ( !(unsigned int)xxxInternalGetMessage(&v23, 0LL, 512, 526, 1, 0) )
+    if ( !(unsigned int)xxxInternalGetMessage(&v31, 0LL, 512, 526, 1, 0) )
     {
-      if ( (unsigned int)xxxInternalGetMessage(&v23, 0LL, 577, 599, 1, 0) )
+      if ( (unsigned int)xxxInternalGetMessage(&v31, 0LL, 577, 599, 1, 0) )
       {
-        v19 = v22;
-        *(_DWORD *)(v22 + 496) |= 0x8000u;
-        xxxDispatchMessage((__int64)&v23);
-        *(_DWORD *)(v19 + 496) &= ~0x8000u;
-        v11 = v29;
+        v27 = v30;
+        *(_DWORD *)(v30 + 496) |= 0x8000u;
+        xxxDispatchMessage((__int64)&v31);
+        *(_DWORD *)(v27 + 496) &= ~0x8000u;
+        v15 = v37;
       }
       else if ( !(unsigned int)xxxSleepThread2(0x1006u, 0LL, 1, 0, 0LL) )
       {
@@ -118,56 +126,56 @@ __int64 __fastcall xxxDCETrackCaptionButton(struct tagWND *a1, int a2)
       }
       goto LABEL_28;
     }
-    if ( DWORD2(v23) != 514 )
+    if ( DWORD2(v31) != 514 )
     {
-      if ( DWORD2(v23) == 512 && v10 )
+      if ( DWORD2(v31) == 512 && v14 )
       {
-        v15 = *(_QWORD *)(gptiCurrent + 784LL);
-        v16 = (void *)ReferenceDwmApiPort(v13);
-        UserSessionSwitchLeaveCrit();
-        DwmSyncHitTestQuery(v16, *(_QWORD *)a1, 512, v15, v24[0], v24[1], v27, &v20, &v21);
+        v19 = *(_QWORD *)(gptiCurrent + 784LL);
+        v20 = (void *)ReferenceDwmApiPort(v17);
+        UserSessionSwitchLeaveCrit(v22, v21, v23, v24);
+        DwmSyncHitTestQuery(v20, *(_QWORD *)a1, 512, v19, v32[0], v32[1], v35, &v28, &v29);
         EnterCrit(1LL, 0LL);
-        v12 = v20;
-        if ( v20 == v27 )
+        v16 = v28;
+        if ( v28 == v35 )
         {
-          v17 = 1;
-          v18 = 1;
+          v25 = 1;
+          v26 = 1;
         }
         else
         {
-          v17 = 0;
-          v18 = 0;
+          v25 = 0;
+          v26 = 0;
         }
-        v11 = v29;
-        if ( (_WORD)v29 != v17 )
+        v15 = v37;
+        if ( (_WORD)v37 != v25 )
         {
-          v11 = v17;
-          v29 = v17;
-          SetOrClrWF(v18, a1, v6, 1);
+          v15 = v25;
+          v37 = v25;
+          SetOrClrWF(v26, a1, v6, 1);
           xxxWindowEvent(0x800Au, a1, -2, v5, 0);
         }
       }
 LABEL_28:
-      v14 = v28;
+      v18 = v36;
       continue;
     }
     xxxReleaseCapture();
-    v14 = 1;
-    v28 = 1;
+    v18 = 1;
+    v36 = 1;
   }
-  while ( a1 == *(struct tagWND **)(*(_QWORD *)(gptiCurrent + 440LL) + 112LL) && !v14 );
-  if ( v10 )
+  while ( a1 == *(struct tagWND **)(*(_QWORD *)(gptiCurrent + 440LL) + 112LL) && !v18 );
+  if ( v14 )
   {
-    if ( v11 && v10 != 0xF180 )
+    if ( v15 && v14 != 0xF180 )
     {
       SetOrClrWF(0, a1, v6, 1);
       xxxWindowEvent(0x800Au, a1, -2, v5, 0);
     }
-    if ( v28 )
+    if ( v36 )
     {
-      if ( v12 == v27 )
+      if ( v16 == v35 )
       {
-        return v10;
+        return v14;
       }
     }
   }

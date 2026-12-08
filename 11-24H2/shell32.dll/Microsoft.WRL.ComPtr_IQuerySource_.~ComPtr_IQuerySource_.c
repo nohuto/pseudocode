@@ -22,5 +22,5 @@
 // attributes: thunk
 __int64 __fastcall Microsoft::WRL::ComPtr<IQuerySource>::~ComPtr<IQuerySource>(__int64 *a1)
 {
-  return Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease(a1);
+  return Microsoft::WRL::ComPtr<IFileExplorerViewInternal>::InternalRelease((IUnknown *)a1);
 }

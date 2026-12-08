@@ -426,7 +426,7 @@ struct DXGPROCESS *__fastcall DXGPROCESS::GetCurrent(__int64 a1, __int64 a2)
 {
   __int64 CurrentProcess; // rax
   __int64 ProcessDxgProcess; // rax
-  __int64 v4; // rbx
+  struct DXGPROCESS *v4; // rbx
   struct DXGPROCESS *result; // rax
   struct DXGTHREAD *Current; // rax
   struct _ETHREAD *CurrentThread; // rdi
@@ -434,10 +434,10 @@ struct DXGPROCESS *__fastcall DXGPROCESS::GetCurrent(__int64 a1, __int64 a2)
 
   CurrentProcess = PsGetCurrentProcess(a1, a2);
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
-  v4 = ProcessDxgProcess;
+  v4 = (struct DXGPROCESS *)ProcessDxgProcess;
   if ( ProcessDxgProcess && (*(_DWORD *)(ProcessDxgProcess + 424) & 0x80) == 0 )
   {
-    return (struct DXGPROCESS *)v4;
+    return v4;
   }
   Current = DXGTHREAD::GetCurrent();
   if ( Current )
@@ -447,7 +447,7 @@ struct DXGPROCESS *__fastcall DXGPROCESS::GetCurrent(__int64 a1, __int64 a2)
     {
       return result;
     }
-    return (struct DXGPROCESS *)v4;
+    return v4;
   }
   CurrentThread = KeGetCurrentThread();
   Global = (KSPIN_LOCK *)DXGGLOBAL::GetGlobal();
@@ -456,7 +456,7 @@ struct DXGPROCESS *__fastcall DXGPROCESS::GetCurrent(__int64 a1, __int64 a2)
   {
     WdLogSingleEntry1(2LL, 2923LL);
     DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"Failed to find DXGPROCESS", 2923LL, 0LL, 0LL, 0LL, 0LL);
-    return (struct DXGPROCESS *)v4;
+    return v4;
   }
   return result;
 }

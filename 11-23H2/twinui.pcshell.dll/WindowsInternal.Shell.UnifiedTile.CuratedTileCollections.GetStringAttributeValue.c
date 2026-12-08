@@ -34,7 +34,7 @@ __int64 __fastcall WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+8h]
 
   *(_OWORD *)v15 = 0LL;
-  std::shared_ptr<KBViewInfo>::operator=(a3, (__int64 *)v15);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a3, (__int64 *)v15);
   if ( v15[1] )
   {
     std::_Ref_count_base::_Decref(v15[1]);
@@ -76,7 +76,7 @@ LABEL_12:
     goto LABEL_12;
   }
   v12 = std::make_shared<std::wstring,unsigned short * &>(v15, &pvarg.bstrVal);
-  std::shared_ptr<KBViewInfo>::operator=(a3, v12);
+  std::shared_ptr<KBViewInfo>::operator=((tagRECT *)a3, v12);
   if ( v15[1] )
   {
     std::_Ref_count_base::_Decref(v15[1]);

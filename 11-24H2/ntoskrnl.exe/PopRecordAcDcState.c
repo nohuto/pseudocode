@@ -13,5 +13,5 @@ __int64 __fastcall PopRecordAcDcState(char a1)
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopBsdUpdateLock);
   HIBYTE(PopBsdPowerTransition) = (a1 << 7) | HIBYTE(PopBsdPowerTransition) & 0x7F;
   PopBsdHandleRequest(1);
-  return PopReleaseRwLock(&PopBsdUpdateLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
 }

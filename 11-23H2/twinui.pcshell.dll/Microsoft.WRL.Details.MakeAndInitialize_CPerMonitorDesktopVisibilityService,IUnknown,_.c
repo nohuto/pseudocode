@@ -21,7 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CPerMonitorDesktop
   CPerMonitorDesktopVisibilityService *v2; // rax
   CPerMonitorDesktopVisibilityService *v3; // rsi
   int CanCastTo; // ebx
-  _DWORD *v5; // rdx
+  struct _GUID *v5; // rdx
   _DWORD *v7; // rdx
 
   *a1 = 0LL;

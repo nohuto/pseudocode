@@ -19,7 +19,7 @@ __int64 __fastcall SepInternalSetSecurityAttributesToken(void *a1, KPROCESSOR_MO
   int v8; // edi
   struct _KTHREAD *CurrentThread; // rax
   PERESOURCE *v10; // rbp
-  int *v11; // rdx
+  _PS_PKG_CLAIM *v11; // rdx
   _DWORD *v12; // rbx
   signed __int32 v14[12]; // [rsp+0h] [rbp-48h] BYREF
   PVOID Object; // [rsp+30h] [rbp-18h] BYREF
@@ -40,7 +40,7 @@ __int64 __fastcall SepInternalSetSecurityAttributesToken(void *a1, KPROCESSOR_MO
       --CurrentThread->KernelApcDisable;
       ExAcquireResourceExclusiveLite(v10[6], 1u);
       _InterlockedOr(v14, 0);
-      v11 = a4;
+      v11 = (_PS_PKG_CLAIM *)a4;
       v12 = Object;
       v8 = AuthzBasepSetSecurityAttributesToken(*((_QWORD **)Object + 97), v11, a5);
       if ( v8 >= 0 )

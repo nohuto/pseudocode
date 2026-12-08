@@ -209,7 +209,7 @@ char __fastcall CcInitializeAsyncReadForNodeHelper(__int64 a1, __int64 a2, __int
              &ObjectAttributes,
              *(HANDLE *)(*(_QWORD *)(a1 + 8) + 128LL),
              0LL,
-             CcAsyncReadWorker,
+             (PKSTART_ROUTINE)CcAsyncReadWorker,
              StartContext) < 0 )
       {
         break;

@@ -23,15 +23,15 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::SnapCom
   winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager *v8; // rax
   void *v9; // r8
   __int64 (__fastcall ***v10)(_QWORD, __int64 *, __int64 *); // rbx
-  __int64 v11; // rax
+  IUnknownVtbl *lpVtbl; // rax
   __int64 (__fastcall ***v12)(_QWORD, __int64 *, __int64 *); // rax
   __int64 result; // rax
-  __int64 v14; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v14; // [rsp+40h] [rbp+8h] BYREF
   __int64 v15; // [rsp+48h] [rbp+10h] BYREF
   __int64 (__fastcall ***v16)(_QWORD, __int64 *, __int64 *); // [rsp+58h] [rbp+20h] BYREF
 
   v15 = a2;
-  v14 = a1;
+  v14.lpVtbl = (IUnknownVtbl *)a1;
   if ( a4 )
   {
     *a4 = 0LL;
@@ -43,23 +43,23 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::SnapCom
   {
     v8 = winrt::impl::create_and_initialize<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::UI::WindowManagement::DisplayRegion const &>((struct winrt::Windows::UI::WindowManagement::DisplayRegion *)&v15);
     *((_QWORD *)v8 + 3) = a3;
-    v14 = 0LL;
+    v14.lpVtbl = 0LL;
     winrt::attach_abi(
       (winrt *)&v14,
       (struct IUnknown *)(((unsigned __int64)v8 + 16) & ((unsigned __int128)-(__int128)(unsigned __int64)v8 >> 64)),
       v9);
     winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v16, &v14);
-    if ( v14 )
+    if ( v14.lpVtbl )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v14);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v14);
     }
     v10 = v16;
     winrt::impl::as<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
       &v14,
       v16);
-    v11 = v14;
-    v14 = 0LL;
-    *v7 = v11;
+    lpVtbl = v14.lpVtbl;
+    v14.lpVtbl = 0LL;
+    *v7 = (__int64)lpVtbl;
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
     if ( a4 )
     {

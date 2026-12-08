@@ -26,6 +26,6 @@ __int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_183c6780
            *(_QWORD *)(a1 + 24),
            *(_QWORD *)(a1 + 32),
            *(CObservableItemCollectionSink **)(a1 + 40),
-           *(_QWORD *)(a1 + 48),
+           *(struct IObjectCollection **)(a1 + 48),
            (Microsoft::WRL::WeakRef *)&v4);
 }

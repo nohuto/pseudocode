@@ -58,7 +58,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardMan
   __int64 v23; // rbx
   unsigned int v24; // ebx
   char *v25; // [rsp+20h] [rbp-E0h] BYREF
-  volatile signed __int32 *v26; // [rsp+28h] [rbp-D8h] BYREF
+  struct IUnknown v26; // [rsp+28h] [rbp-D8h] BYREF
   __int64 *v27; // [rsp+30h] [rbp-D0h] BYREF
   volatile signed __int32 *v28; // [rsp+38h] [rbp-C8h] BYREF
   _BYTE v29[56]; // [rsp+40h] [rbp-C0h] BYREF
@@ -110,7 +110,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardMan
         std::wstring::operator=((_OWORD *)(v13 + 344), v12);
         tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>(&v28);
         std::wstring::_Tidy_deallocate((__int64)v31);
-        winrt::handle_type<winrt::impl::hstring_traits>::close(&v26);
+        winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v26);
       }
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v27);
     }
@@ -119,14 +119,14 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardMan
       DashboardExtensionName = (__int64 *)anonymous_namespace_::GetDashboardExtensionName((winrt::hstring *)&v28);
       v15 = std::wstring::wstring((__int64)v31, DashboardExtensionName);
       v16 = v30;
-      v26 = (volatile signed __int32 *)v30;
+      v26.lpVtbl = (IUnknownVtbl *)v30;
       if ( v30 )
       {
         _InterlockedIncrement((volatile signed __int32 *)(v30 + 376));
       }
       tip2::details::shared_data<1,0,0>::begin_update(v16 + 8);
       std::wstring::operator=((_OWORD *)(v16 + 344), v15);
-      tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>(&v26);
+      tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>((volatile signed __int32 **)&v26);
       std::wstring::_Tidy_deallocate((__int64)v31);
       winrt::handle_type<winrt::impl::hstring_traits>::close(&v28);
     }
@@ -183,14 +183,14 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardMan
       v20 = (int)v25;
     }
     v21 = v30;
-    v26 = (volatile signed __int32 *)v30;
+    v26.lpVtbl = (IUnknownVtbl *)v30;
     if ( v30 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(v30 + 376));
     }
     tip2::details::shared_data<1,0,0>::begin_update(v21 + 8);
     *(_DWORD *)(v21 + 276) = v20;
-    tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>(&v26);
+    tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>((volatile signed __int32 **)&v26);
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_600963485>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_600963485>::GetImpl'::`2'::impl) )
     {
       v22 = (int)v25 >= 0;
@@ -200,14 +200,14 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::DashboardMan
       v22 = (int)((_DWORD)v25 + 0x80000000) < 0 || (_DWORD)v25 == -2147418110;
     }
     v23 = v30;
-    v26 = (volatile signed __int32 *)v30;
+    v26.lpVtbl = (IUnknownVtbl *)v30;
     if ( v30 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(v30 + 376));
     }
     tip2::details::shared_data<1,0,0>::begin_update(v23 + 8);
     *(_BYTE *)(v23 + 274) = v22;
-    tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>(&v26);
+    tip2::test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_data_control<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>((volatile signed __int32 **)&v26);
     tip2::details::shared_data<1,0,0>::complete_without_lock(v30 + 8);
     v24 = (unsigned int)v25;
     tip2::test_watcher<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>::~test_watcher<tip2::details::merged_data<_tip_CallDashboardExtensionTIP,_tip_CallDashboardExtensionTIP>>((__int64)v29);

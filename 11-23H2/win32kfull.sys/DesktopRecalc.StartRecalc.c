@@ -23,7 +23,7 @@ void __fastcall DesktopRecalc::StartRecalc(
         struct CMonitorTopology *a3,
         const struct _GUID *a4)
 {
-  struct CMonitorTopology *v4; // rdi
+  struct tagWINDOWSTATION *v4; // rdi
   int v5; // esi
   char v6; // bl
   int v7; // edi

@@ -28,7 +28,7 @@
 
 __int64 __fastcall MiMarkHugePfnBad(ULONG_PTR a1, int a2)
 {
-  unsigned __int64 v2; // rdi
+  ULONG_PTR v2; // rdi
   unsigned int v3; // ebp
   PVOID *v4; // r15
   __int64 v5; // rsi
@@ -47,7 +47,7 @@ __int64 __fastcall MiMarkHugePfnBad(ULONG_PTR a1, int a2)
   bool v18; // r8
   _QWORD *v19; // rax
   unsigned __int64 v20; // rax
-  unsigned __int64 v21; // rdx
+  ULONG_PTR v21; // rdx
   __int64 v22; // rax
   unsigned __int8 v23; // cl
   __int64 v24; // rdx
@@ -96,12 +96,12 @@ __int64 __fastcall MiMarkHugePfnBad(ULONG_PTR a1, int a2)
       }
       return 3221226548LL;
     }
-    MiLockDynamicMemoryShared(v9, (__int64)CurrentThread);
+    MiLockDynamicMemoryShared(v9, CurrentThread);
     if ( v10 == MiHugePfnPartition(v8) )
     {
       break;
     }
-    MiUnlockDynamicMemoryShared(v10, (__int64)CurrentThread);
+    MiUnlockDynamicMemoryShared(v10, CurrentThread);
   }
   if ( (*(_DWORD *)(v10 + 4) & 1) != 0 )
   {
@@ -248,7 +248,7 @@ LABEL_38:
     MiUnlockHugePfn((__int64)v11, v24);
   }
 LABEL_54:
-  MiUnlockDynamicMemoryShared(v30, (__int64)CurrentThread);
+  MiUnlockDynamicMemoryShared(v30, CurrentThread);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E301C8, 0LL, 17LL) != 17 )
   {
     ExfReleasePushLockShared((signed __int64 *)&qword_140E301C8);

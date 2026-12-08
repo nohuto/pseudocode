@@ -65,8 +65,8 @@ __int64 __fastcall PolicyConfigSetDeviceFormat(
   unsigned int Pid[2]; // [rsp+68h] [rbp-59h] BYREF
   int v43; // [rsp+70h] [rbp-51h] BYREF
   int v44; // [rsp+74h] [rbp-4Dh] BYREF
-  GUID *v45; // [rsp+78h] [rbp-49h] BYREF
-  GUID *v46; // [rsp+80h] [rbp-41h] BYREF
+  const wchar_t *v45; // [rsp+78h] [rbp-49h] BYREF
+  const wchar_t *v46; // [rsp+80h] [rbp-41h] BYREF
   const wchar_t *v47; // [rsp+88h] [rbp-39h] BYREF
   void *v48; // [rsp+90h] [rbp-31h] BYREF
   void *v49; // [rsp+98h] [rbp-29h] BYREF
@@ -138,8 +138,8 @@ __int64 __fastcall PolicyConfigSetDeviceFormat(
       v21 = (_DWORD *)*((_QWORD *)AudioSrvTelemetryProvider::Instance() + 1);
       if ( *v21 > 4u && tlgKeywordOn((__int64)v21, 32LL) )
       {
-        v45 = (GUID *)a3;
-        v46 = &v50;
+        v45 = a3;
+        v46 = (const wchar_t *)&v50;
         v43 = *((_DWORD *)a4 + 2);
         v44 = *((_DWORD *)a4 + 1);
         v40[0] = a4[1];
@@ -150,7 +150,7 @@ __int64 __fastcall PolicyConfigSetDeviceFormat(
           byte_1801B88E6,
           v23,
           v24,
-          (const wchar_t **)&v45,
+          &v45,
           (__int64)&v41,
           &v47,
           (__int64)v40,
@@ -165,13 +165,13 @@ __int64 __fastcall PolicyConfigSetDeviceFormat(
       if ( *v25 > 4u && tlgKeywordOn((__int64)v25, 32LL) )
       {
         v41 = Pid[0];
-        v45 = (GUID *)a3;
+        v45 = a3;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
           v26,
           byte_1801B895D,
           v27,
           v28,
-          (const wchar_t **)&v45,
+          &v45,
           (__int64)&v41);
       }
     }
@@ -194,19 +194,19 @@ __int64 __fastcall PolicyConfigSetDeviceFormat(
         v31 = (_DWORD *)*((_QWORD *)v30 + 1);
         if ( *v31 > 4u && tlgKeywordOn(*((_QWORD *)v30 + 1), 32LL) )
         {
-          v45 = &v50;
+          v45 = (const wchar_t *)&v50;
           v41 = *((_DWORD *)a4 + 2);
           v44 = *((_DWORD *)a4 + 1);
           v40[0] = a4[1];
           v47 = L"WFEX";
           v43 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)Pid + 40LL))(*(_QWORD *)Pid);
-          v46 = (GUID *)a3;
+          v46 = a3;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>>(
             (__int64)v31,
             byte_1801B886F,
             v32,
             v33,
-            (const wchar_t **)&v46,
+            &v46,
             (__int64)&v43,
             &v47,
             (__int64)v40,
@@ -222,13 +222,13 @@ __int64 __fastcall PolicyConfigSetDeviceFormat(
         if ( *v35 > 4u && tlgKeywordOn(*((_QWORD *)v34 + 1), 32LL) )
         {
           v41 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)Pid + 40LL))(*(_QWORD *)Pid);
-          v45 = (GUID *)a3;
+          v45 = a3;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
             (__int64)v35,
             byte_1801B8800,
             v36,
             v37,
-            (const wchar_t **)&v45,
+            &v45,
             (__int64)&v41);
         }
       }

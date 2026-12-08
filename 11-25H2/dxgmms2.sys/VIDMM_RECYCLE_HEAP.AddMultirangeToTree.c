@@ -15,13 +15,13 @@
  */
 
 // write access to const memory has been detected, the output may be wrong!
-__int64 __fastcall VIDMM_RECYCLE_HEAP::AddMultirangeToTree(_QWORD *a1, int a2, __int64 a3)
+__int64 __fastcall VIDMM_RECYCLE_HEAP::AddMultirangeToTree(_QWORD *a1, int a2, _LOOKASIDE_LIST_EX *a3)
 {
   __int64 v4; // rsi
   __int64 v6; // r8
   ULONG_PTR v7; // r9
-  ULONG_PTR v8; // rax
-  __int64 v9; // r14
+  PFREE_FUNCTION_EX FreeEx; // rax
+  _QWORD *v9; // r14
   struct _RTL_BALANCED_NODE *v10; // rbx
   struct _RTL_BALANCED_NODE *v11; // rax
   struct _RTL_BALANCED_NODE *v12; // rax
@@ -31,16 +31,16 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP::AddMultirangeToTree(_QWORD *a1, int a2, _
   char v16; // [rsp+40h] [rbp-18h]
 
   v4 = a2;
-  WdLogSingleEntry2(4LL, a3, a2);
-  v7 = *(_QWORD *)(a3 + 40) - *(_QWORD *)(a3 + 32);
-  v8 = *(_QWORD *)(a3 + 56);
+  WdLogSingleEntry2(4LL, (__int64)a3, a2);
+  v7 = *(_QWORD *)&a3->L.Tag - *(_QWORD *)&a3->L.FreeMisses;
+  FreeEx = a3->L.FreeEx;
   WdLogGlobalForLineNumber = 8517;
   v15[0] = v7;
-  v15[1] = v8;
+  v15[1] = (ULONG_PTR)FreeEx;
   v16 = 0;
   if ( (_DWORD)v4 == 2 )
   {
-    v9 = (__int64)(a1 + 8);
+    v9 = a1 + 8;
     LOBYTE(v6) = 0;
     v10 = (struct _RTL_BALANCED_NODE *)a1[8];
     if ( v10 )
@@ -76,7 +76,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP::AddMultirangeToTree(_QWORD *a1, int a2, _
       WdLogGlobalForLineNumber = 195;
       JUMPOUT(0x1400E360CLL);
     }
-    v9 = (__int64)(a1 + 7);
+    v9 = a1 + 7;
     LOBYTE(v6) = 0;
     v10 = (struct _RTL_BALANCED_NODE *)a1[7];
     if ( v10 )
@@ -105,7 +105,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP::AddMultirangeToTree(_QWORD *a1, int a2, _
   }
   else
   {
-    v9 = (__int64)(a1 + 6);
+    v9 = a1 + 6;
     LOBYTE(v6) = 0;
     v10 = (struct _RTL_BALANCED_NODE *)a1[6];
     if ( v10 )
@@ -136,7 +136,7 @@ LABEL_16:
       }
     }
   }
-  result = RtlAvlInsertNodeEx(v9, (__int64)v10, v6, a3);
-  *(_DWORD *)(a3 + 88) = v4;
+  result = RtlAvlInsertNodeEx((__int64)v9, (__int64)v10, v6, (__int64)a3);
+  a3->L.Future[0] = v4;
   return result;
 }

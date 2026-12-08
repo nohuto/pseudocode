@@ -30,11 +30,11 @@ __int64 __fastcall CSecondaryWindowRepresentation::GetBrush(
         CBaseObject **a8)
 {
   CBaseObject **v8; // rsi
-  CBaseObject *v12; // rax
-  CBaseObject *v13; // rax
+  volatile signed __int32 *v12; // rax
+  volatile signed __int32 *v13; // rax
   int v14; // eax
   unsigned int v15; // ebx
-  CBaseObject *v16; // rax
+  volatile signed __int32 *v16; // rax
   int v17; // eax
   CTransitionWindowSnapshot *v18; // rcx
   CBaseObject *v19; // rax
@@ -83,11 +83,11 @@ __int64 __fastcall CSecondaryWindowRepresentation::GetBrush(
   v47 = 0LL;
   if ( a3 )
   {
-    v12 = *a3;
-    v48 = v12;
+    v12 = (volatile signed __int32 *)*a3;
+    v48 = (CBaseObject *)v12;
     if ( v12 )
     {
-      _InterlockedIncrement((volatile signed __int32 *)v12 + 2);
+      _InterlockedIncrement(v12 + 2);
     }
     else
     {
@@ -104,11 +104,11 @@ __int64 __fastcall CSecondaryWindowRepresentation::GetBrush(
   }
   if ( a4 )
   {
-    v13 = *a4;
-    v50 = v13;
+    v13 = (volatile signed __int32 *)*a4;
+    v50 = (CBaseObject *)v13;
     if ( v13 )
     {
-      _InterlockedIncrement((volatile signed __int32 *)v13 + 2);
+      _InterlockedIncrement(v13 + 2);
     }
     else
     {
@@ -125,11 +125,11 @@ __int64 __fastcall CSecondaryWindowRepresentation::GetBrush(
   }
   if ( a6 )
   {
-    v16 = *a6;
-    v51 = v16;
+    v16 = (volatile signed __int32 *)*a6;
+    v51 = (CBaseObject *)v16;
     if ( v16 )
     {
-      _InterlockedIncrement((volatile signed __int32 *)v16 + 2);
+      _InterlockedIncrement(v16 + 2);
     }
     else
     {

@@ -24,7 +24,7 @@ __int64 __fastcall MiBuildForkPte(__int64 a1)
   ULONG_PTR v3; // rsi
   unsigned __int64 v4; // rdx
   __int64 v6; // r8
-  _DWORD *v7; // r12
+  _KPROCESS *v7; // r12
   int v8; // r14d
   __int64 v9; // rax
   __int16 v10; // ax
@@ -37,7 +37,7 @@ __int64 __fastcall MiBuildForkPte(__int64 a1)
   if ( *(_QWORD *)v3 )
   {
     v6 = 0xFFFFF68000000000uLL;
-    v7 = (_DWORD *)(v2 + 1024);
+    v7 = (_KPROCESS *)(v2 + 1024);
     v8 = 0;
     while ( 1 )
     {
@@ -107,7 +107,7 @@ __int64 __fastcall MiBuildForkPte(__int64 a1)
           *(_QWORD *)&v12 = (__int64)(v3 << 25) >> 16;
           *((_QWORD *)&v12 + 1) = 4096LL;
           MiPrefetchVirtualMemory(1uLL, (__int64)&v12, v7, 173);
-          *(_BYTE *)(a1 + 40) = MiLockWorkingSetShared((__int64)v7);
+          *(_BYTE *)(a1 + 40) = MiLockWorkingSetShared(v7);
         }
       }
       MiMakeSystemAddressValid(v3, 0, *(_BYTE *)(a1 + 40), 0);

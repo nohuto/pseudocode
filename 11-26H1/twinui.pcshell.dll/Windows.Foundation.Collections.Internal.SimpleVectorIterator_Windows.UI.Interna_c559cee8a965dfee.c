@@ -20,7 +20,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorItera
   v6 = a2;
   *a2 = 0;
   v7 = &v6;
-  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(v5, (__int64)&v6, a1);
+  v2 = _lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+         (struct tagRECT *)v5,
+         (__int64)&v6,
+         a1);
   return Windows::Foundation::Collections::Internal::SimpleVectorIterator<Windows::UI::Internal::Text::Core::CoreKeyboardPositionAndSizeOption,Windows::Foundation::Collections::Internal::Vector<Windows::UI::Internal::Text::Core::CoreKeyboardPositionAndSizeOption,KeyboardHosting::CoreKeyboardPositionAndSizeOptionEquality,KeyboardHosting::CoreKeyboardPositionAndSizeOptionLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::UI::Internal::Text::Core::CoreKeyboardPositionAndSizeOption>>,KeyboardHosting::CoreKeyboardPositionAndSizeOptionLifetimeTraits,XWinRT::IntVersionTag,0>::_DoWithInvalidationCheck<_lambda_d3de92eb99a05826550f7b9afe3f8286_,_lambda_850c4a658adc6cbc7826d863e76ecde6_>(
            v3,
            (__int64)v2,

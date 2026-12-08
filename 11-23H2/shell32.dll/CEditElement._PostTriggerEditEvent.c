@@ -15,7 +15,7 @@ _UNKNOWN **__fastcall CEditElement::_PostTriggerEditEvent(__int64 a1, int a2, co
 {
   _UNKNOWN **result; // rax
   __int64 v7; // rdx
-  __int64 v8; // rbx
+  _UNKNOWN **v8; // rbx
   __int64 v9; // rcx
   char **v10; // rax
   unsigned __int64 v11; // r9
@@ -26,7 +26,7 @@ _UNKNOWN **__fastcall CEditElement::_PostTriggerEditEvent(__int64 a1, int a2, co
   if ( !*(_BYTE *)(a1 + 424) )
   {
     result = (_UNKNOWN **)wil::details::heap_allocator::allocate(0x30uLL);
-    v8 = (__int64)result;
+    v8 = result;
     if ( result )
     {
       result[1] = 0LL;
@@ -49,7 +49,7 @@ _UNKNOWN **__fastcall CEditElement::_PostTriggerEditEvent(__int64 a1, int a2, co
       {
         *v10 = 0LL;
       }
-      return (_UNKNOWN **)DirectUI::Element::_PostEvent(a1, v8, 33784LL);
+      return (_UNKNOWN **)DirectUI::Element::_PostEvent(a1, (__int64)v8, 33784LL);
     }
   }
   return result;

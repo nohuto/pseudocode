@@ -30,7 +30,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   volatile int *v14; // rdx
   struct IUnknown **v15; // r15
   void **v16; // rbp
-  volatile signed __int32 *v18; // [rsp+60h] [rbp+8h] BYREF
+  RTL_SRWLOCK v18; // [rsp+60h] [rbp+8h] BYREF
   volatile signed __int32 *v19; // [rsp+70h] [rbp+18h] BYREF
   volatile signed __int32 *v20; // [rsp+78h] [rbp+20h] BYREF
 
@@ -46,7 +46,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
   v7 = 0LL;
   v8 = 0;
   v9 = Ptr[3] - (_QWORD)v6;
-  v18 = 0LL;
+  v18.Ptr = 0LL;
   v10 = (v9 >> 3) - 1;
   if ( !v10 )
   {
@@ -71,7 +71,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
       Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v12 + 3), v14);
       v7 = (Microsoft::WRL::Details::EventTargetArray *)v12;
       v13 = 0;
-      v18 = v12;
+      v18.Ptr = (PVOID)v12;
     }
     Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v19);
     if ( v13 >= 0 )
@@ -81,7 +81,7 @@ __int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventH
       if ( v15 == *((struct IUnknown ***)a1->Ptr + 3) )
       {
 LABEL_21:
-        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v18);
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v18);
 LABEL_22:
         if ( v2 )
         {
@@ -112,10 +112,10 @@ LABEL_18:
       if ( v8 )
       {
         AcquireSRWLockExclusive(a1 + 1);
-        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, (char *)a1);
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v20, a1);
         Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
           (volatile signed __int32 **)a1,
-          (char *)&v18);
+          &v18);
         if ( a1 != (RTL_SRWLOCK *)-8LL )
         {
           ReleaseSRWLockExclusive(a1 + 1);
@@ -128,7 +128,7 @@ LABEL_18:
   {
     v13 = -2147024882;
   }
-  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v18);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v18);
   if ( v2 )
   {
     ReleaseSRWLockExclusive(v2);

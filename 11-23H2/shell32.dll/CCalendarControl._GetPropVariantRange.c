@@ -21,10 +21,10 @@ __int64 __fastcall CCalendarControl::_GetPropVariantRange(
   Dates = CCalendarControl::_GetDates(this, &v8, &v9, a4);
   if ( Dates >= 0 )
   {
-    Dates = InitPropVariantFromSystemTimeEx((const FILETIME *)&v8, 512, 257, (__int64)a2);
+    Dates = InitPropVariantFromSystemTimeEx((const FILETIME *)&v8, 512, 257, a2);
     if ( Dates >= 0 )
     {
-      Dates = InitPropVariantFromSystemTimeEx((const FILETIME *)&v9, 512, 257, (__int64)a3);
+      Dates = InitPropVariantFromSystemTimeEx((const FILETIME *)&v9, 512, 257, a3);
       if ( Dates < 0 )
       {
         PropVariantClear(a2);

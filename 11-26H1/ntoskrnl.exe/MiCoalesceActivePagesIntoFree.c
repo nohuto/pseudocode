@@ -25,13 +25,13 @@ __int64 __fastcall MiCoalesceActivePagesIntoFree(__int64 a1, ULONG_PTR a2, unsig
   int v12; // edx
   unsigned __int8 CurrentIrql; // bp
   unsigned int v14; // edi
-  __int64 v15; // rcx
-  __int64 v16; // rdx
+  ULONG_PTR v15; // rcx
+  ULONG_PTR v16; // rdx
   int v18; // [rsp+30h] [rbp-68h] BYREF
   unsigned __int64 v19; // [rsp+38h] [rbp-60h]
-  __int64 v20; // [rsp+40h] [rbp-58h]
+  ULONG_PTR v20; // [rsp+40h] [rbp-58h]
   int v21; // [rsp+A0h] [rbp+8h]
-  unsigned int v22; // [rsp+A8h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v22; // [rsp+A8h] [rbp+10h] BYREF
   unsigned int v23; // [rsp+B0h] [rbp+18h]
   int v24; // [rsp+B8h] [rbp+20h]
 
@@ -66,7 +66,7 @@ __int64 __fastcall MiCoalesceActivePagesIntoFree(__int64 a1, ULONG_PTR a2, unsig
         LOBYTE(v12) = 2;
         KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v12);
       }
-      v22 = 0;
+      v22.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
       {
         do
@@ -111,8 +111,7 @@ LABEL_20:
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v16) = CurrentIrql;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v16);
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
   }

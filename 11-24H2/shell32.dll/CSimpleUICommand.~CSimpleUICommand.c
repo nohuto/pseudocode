@@ -17,9 +17,9 @@ void __fastcall CSimpleUICommand::~CSimpleUICommand(CSimpleUICommand *this)
 {
   *(_QWORD *)this = &CSimpleUICommand::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 2) = &CSimpleUICommand::`vftable'{for `IUICommand2'};
-  SafeRelease<IViewSettings>((__int64 *)this + 4);
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 4);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
   CSimpleTaskItem::Release(*((CSimpleTaskItem **)this + 3));
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

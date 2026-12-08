@@ -60,7 +60,7 @@ void __fastcall _lambda_c63df5938b5e32cbd3483994e088b3e3_::operator()(
       (__int64 *)&v16);
     v17 = 0LL;
     v7 = (const struct winrt::hstring *)winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-                                          a2,
+                                          (RTL_SRWLOCK *)a2,
                                           v15);
     IsPackageInstalled = LockScreenWidgetPackageHelperBase::IsPackageInstalled(
                            v8,
@@ -70,7 +70,7 @@ void __fastcall _lambda_c63df5938b5e32cbd3483994e088b3e3_::operator()(
     *((_BYTE *)v16 + 272) = IsPackageInstalled;
     winrt::handle_type<winrt::impl::hstring_traits>::close(v15);
     v11 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-            a2,
+            (RTL_SRWLOCK *)a2,
             &v17);
     *(_QWORD *)(v10 + 75) = *LockScreenWidgetPackageHelperBase::GetInstalledPackageVersion(v12, v15, v11);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v17);

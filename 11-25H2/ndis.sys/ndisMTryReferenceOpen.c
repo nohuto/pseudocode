@@ -8,21 +8,21 @@
  *     NdisReferenceWithTag
  */
 
-char __fastcall ndisMTryReferenceOpen(__int64 a1, unsigned __int8 a2)
+char __fastcall ndisMTryReferenceOpen(struct _NDIS_OPEN_BLOCK *a1, unsigned __int8 a2)
 {
-  KSPIN_LOCK *v2; // rsi
+  unsigned __int64 *p_RefCountLock; // rsi
   char v5; // di
   KIRQL v6; // bp
 
-  v2 = (KSPIN_LOCK *)(a1 + 600);
+  p_RefCountLock = &a1->RefCountLock;
   v5 = 0;
-  v6 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 600));
-  if ( *(_DWORD *)(a1 + 228) )
+  v6 = KeAcquireSpinLockRaiseToDpc(&a1->RefCountLock);
+  if ( a1->References )
   {
-    NdisReferenceWithTag(*(struct _NDIS_REFCOUNT_BLOCK **)(a1 + 592), a2);
-    ++*(_DWORD *)(a1 + 228);
+    NdisReferenceWithTag((struct _NDIS_REFCOUNT_BLOCK *)a1->RefCountTracker, a2);
+    ++a1->References;
     v5 = 1;
   }
-  KeReleaseSpinLock(v2, v6);
+  KeReleaseSpinLock(p_RefCountLock, v6);
   return v5;
 }

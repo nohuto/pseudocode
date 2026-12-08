@@ -19,7 +19,7 @@ unsigned __int64 __fastcall SymCryptTwistedEdwardsIsEqual(
         __int64 a5,
         __int64 a6)
 {
-  _DWORD *v6; // r12
+  _KSEMAPHORE *v6; // r12
   __int64 *v11; // rdi
   __int64 v12; // rbx
   __int64 v13; // rsi
@@ -31,11 +31,11 @@ unsigned __int64 __fastcall SymCryptTwistedEdwardsIsEqual(
   int IsEqual; // r12d
   int v20; // edi
   char v21; // bl
-  _DWORD *v24; // [rsp+38h] [rbp-70h]
+  _KSEMAPHORE *v24; // [rsp+38h] [rbp-70h]
   __int64 v27; // [rsp+50h] [rbp-58h] BYREF
   _DWORD *v28; // [rsp+58h] [rbp-50h]
 
-  v6 = *(_DWORD **)(a1 + 616);
+  v6 = *(_KSEMAPHORE **)(a1 + 616);
   v28 = 0LL;
   v24 = v6;
   v11 = &v27;

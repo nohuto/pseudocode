@@ -37,7 +37,7 @@ char __fastcall PopPepIterateDeviceList(__int64 a1, __int64 a2, __int64 a3, __in
   }
   if ( v8 )
   {
-    guard_dispatch_icall_no_overrides(a7);
+    guard_dispatch_icall_no_overrides(a7, a2, a3, a4);
   }
   for ( i = (__int64 *)PopPepDeviceList; i != &PopPepDeviceList; i = (__int64 *)*i )
   {
@@ -50,13 +50,13 @@ char __fastcall PopPepIterateDeviceList(__int64 a1, __int64 a2, __int64 a3, __in
   if ( a3 )
   {
     LOBYTE(a1) = v9;
-    guard_dispatch_icall_no_overrides(a1, a7);
+    guard_dispatch_icall_no_overrides(a1, a7, a3, a4);
   }
   if ( a6 )
   {
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopPepDeviceListLock, 0LL, 17LL) != 17 )
     {
-      ExfReleasePushLockShared(&PopPepDeviceListLock);
+      ExfReleasePushLockShared((signed __int64 *)&PopPepDeviceListLock);
     }
     KeAbPostRelease((ULONG_PTR)&PopPepDeviceListLock);
     KeLeaveCriticalRegion();

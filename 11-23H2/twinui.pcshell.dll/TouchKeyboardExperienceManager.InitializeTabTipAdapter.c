@@ -452,7 +452,7 @@ LABEL_61:
                       0x23u,
                       0x23u,
                       0LL,
-                      TouchKeyboardExperienceManager::HandleUtilityChangeEvent,
+                      (WINEVENTPROC)TouchKeyboardExperienceManager::HandleUtilityChangeEvent,
                       0,
                       0,
                       2u);
@@ -467,7 +467,14 @@ LABEL_61:
                   (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
                   (const char *)0x80004005LL);
               }
-              v63 = SetWinEventHook(3u, 3u, 0LL, TouchKeyboardExperienceManager::HandleForegroundChangeEvent, 0, 0, 0);
+              v63 = SetWinEventHook(
+                      3u,
+                      3u,
+                      0LL,
+                      (WINEVENTPROC)TouchKeyboardExperienceManager::HandleForegroundChangeEvent,
+                      0,
+                      0,
+                      0);
               wil::details::unique_storage<wil::details::resource_policy<HWINEVENTHOOK__ *,int (*)(HWINEVENTHOOK__ *),&int UnhookWinEvent(HWINEVENTHOOK__ *),wistd::integral_constant<unsigned __int64,0>,HWINEVENTHOOK__ *,HWINEVENTHOOK__ *,0,std::nullptr_t>>::reset(
                 (HWINEVENTHOOK *)this + 79,
                 v63);

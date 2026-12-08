@@ -41,7 +41,7 @@ void DisableDesktopSpotlight(void)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x519,
-      (unsigned int)"shell\\shell32\\unicpp\\wallpaper2.cpp",
+      (__int64)"shell\\shell32\\unicpp\\wallpaper2.cpp",
       v1);
   }
 }

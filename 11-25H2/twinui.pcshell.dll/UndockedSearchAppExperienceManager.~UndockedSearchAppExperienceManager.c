@@ -73,7 +73,7 @@ void __fastcall UndockedSearchAppExperienceManager::~UndockedSearchAppExperience
   {
     Concurrency::details::_RefCounter::_Destroy(v4);
   }
-  __1__event_revoker_UITaskbarLayout_Shell_UI_WindowsUdk_winrt___MP8type___abi_UITaskbarLayout_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BGI_AA_impl_winrt__QEAA_XZ((__int64 *)this + 113);
+  __1__event_revoker_UITaskbarLayout_Shell_UI_WindowsUdk_winrt___MP8type___abi_UITaskbarLayout_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BGI_AA_impl_winrt__QEAA_XZ((HSTRING_HEADER *)((char *)this + 904));
   v5 = (_TP_TIMER *)*((_QWORD *)this + 111);
   if ( v5 )
   {

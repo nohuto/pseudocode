@@ -93,7 +93,9 @@ __int64 __fastcall ExpressProcessNewRootPortBridge(__int64 a1)
   if ( *(_DWORD *)a1 == 4 )
   {
     memset((void *)(a1 + 2728), 0, 0xA0uLL);
-    PciGetDriverProxyEndpoint(&v10, (__int64)ExpressAerWorkQueueWorkerRoutine);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v10,
+      (__int64)ExpressAerWorkQueueWorkerRoutine);
     *(_QWORD *)(a1 + 2736) = v10;
     *(_QWORD *)(a1 + 2744) = a1 + 2720;
     *(_QWORD *)(a1 + 2720) = 0LL;
@@ -118,7 +120,9 @@ __int64 __fastcall ExpressProcessNewRootPortBridge(__int64 a1)
       (unsigned __int8 *)(a1 + 2704),
       0LL,
       0LL);
-    PciGetDriverProxyEndpoint(&v11, (__int64)PciWheaUninitErrorSource);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&v11,
+      (__int64)PciWheaUninitErrorSource);
     ((void (__fastcall *)(__int64))HalDispatchTable->HalSetPciErrorHandlerCallback)(v11);
   }
   if ( (*(_DWORD *)(*(_QWORD *)(v3 + 136) + 72LL) & 1) == 0
@@ -151,7 +155,9 @@ __int64 __fastcall ExpressProcessNewRootPortBridge(__int64 a1)
     KeInitializeEvent((PRKEVENT)(a1 + 2568), SynchronizationEvent, 1u);
     ExpressRootPortDisableInterrupts(a1);
     ObfReferenceObject(*(PVOID *)(v3 + 264));
-    PciGetDriverProxyEndpoint(&DeferredRoutine, (__int64)ExpressRootPortInterruptDpc);
+    PciGetDriverProxyEndpoint(
+      (_DRIVER_PROXY_HOTSWAP_WORKER_ROUTINE_START_CONTEXT *)&DeferredRoutine,
+      (__int64)ExpressRootPortInterruptDpc);
     KeInitializeDpc((PRKDPC)(*(_QWORD *)(v3 + 264) + 200LL), DeferredRoutine, *(PVOID *)(v3 + 264));
     return ExpressBridgeInitializeLinkPowerManagement(a1, a1 + 2360);
   }

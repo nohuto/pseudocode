@@ -12,17 +12,17 @@
 
 void __fastcall VirtualDesktopSwitcherHost::InitializeXamlIsland(VirtualDesktopSwitcherHost *this)
 {
-  __int64 *v2; // rax
+  struct IUnknown *v2; // rax
   __int128 v3; // [rsp+20h] [rbp-18h] BYREF
   char v4; // [rsp+40h] [rbp+8h] BYREF
 
   v3 = 0LL;
-  v2 = (__int64 *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
-                    (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)&v4,
-                    7,
-                    (const struct winrt::Windows::Foundation::Rect *)&v3);
+  v2 = (struct IUnknown *)winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow::XamlExplorerHostWindow(
+                            (winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow *)&v4,
+                            7,
+                            (const struct winrt::Windows::Foundation::Rect *)&v3);
   this = (VirtualDesktopSwitcherHost *)((char *)this + 224);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this, v2);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)this, v2);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
   winrt::impl::consume_Windows_UI_Xaml_Media_IAcrylicBrush<winrt::Windows::UI::Xaml::Media::IAcrylicBrush>::TintOpacity(
     (__int64 *)this,

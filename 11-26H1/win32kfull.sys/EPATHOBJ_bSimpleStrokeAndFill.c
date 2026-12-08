@@ -29,19 +29,19 @@ BOOL __fastcall EPATHOBJ_bSimpleStrokeAndFill(
   int *v14; // rcx
   char v15; // r12
   HDEV v16; // r11
-  int v17; // edi
-  int mixFill; // r15d
+  BOOL v17; // edi
+  MIX mixFill; // r15d
   unsigned __int64 v19; // r13
-  int v20; // ebx
-  struct _LINEATTRS *v21; // r12
+  BOOL v20; // ebx
+  LINEATTRS *v21; // r12
   int v22; // edx
   MIX v23; // r8d
-  struct _CLIPOBJ *v24; // r13
+  CLIPOBJ *v24; // r13
   int v26; // edx
   LINEATTRS *v27; // rdx
   int v28; // r12d
-  __int64 (__fastcall *v29)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, int, FLONG); // r10
-  __int64 (__fastcall *v30)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, int, FLONG); // r10
+  __int64 (__fastcall *v29)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, MIX, FLONG); // r10
+  __int64 (__fastcall *v30)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, MIX, FLONG); // r10
   _OWORD v31[2]; // [rsp+68h] [rbp-49h] BYREF
   _OWORD v32[2]; // [rsp+88h] [rbp-29h] BYREF
   __int64 v33; // [rsp+A8h] [rbp-9h]
@@ -100,7 +100,7 @@ BOOL __fastcall EPATHOBJ_bSimpleStrokeAndFill(
             PushThreadGuardedObject((__int64)v31, (__int64)a1, (__int64)vCleanupPathStackObj);
             v27 = plineattrs;
           }
-          v29 = (__int64 (__fastcall *)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, int, FLONG))*((_QWORD *)v36 + 351);
+          v29 = (__int64 (__fastcall *)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, MIX, FLONG))*((_QWORD *)v36 + 351);
           if ( v29 )
           {
             v28 = v29(
@@ -138,7 +138,7 @@ BOOL __fastcall EPATHOBJ_bSimpleStrokeAndFill(
       {
         PushThreadGuardedObject((__int64)v31, (__int64)a1, (__int64)vCleanupPathStackObj);
       }
-      v30 = (__int64 (__fastcall *)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, int, FLONG))*((_QWORD *)v36 + 351);
+      v30 = (__int64 (__fastcall *)(unsigned __int64, struct _PATHOBJ *, CLIPOBJ *, XFORMOBJ *, BRUSHOBJ *, LINEATTRS *, BRUSHOBJ *, struct _POINTL *, MIX, FLONG))*((_QWORD *)v36 + 351);
       if ( v30 )
       {
         v28 = v30(

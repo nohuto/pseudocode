@@ -46,7 +46,7 @@ LABEL_3:
   {
     v13 = 0LL;
     v8 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)a2 + 48LL);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v13);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v13);
     v9 = v8(a2, i, &v13);
     v4 = v9;
     if ( v9 < 0 )
@@ -69,10 +69,10 @@ LABEL_14:
         v10,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
         (const char *)(unsigned int)v9);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v13);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v13);
       return (unsigned int)v4;
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v13);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((HSTRING_HEADER *)&v13);
   }
   return 0LL;
 }

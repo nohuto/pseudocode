@@ -9,11 +9,11 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-__int64 __fastcall KiDpcWatchdogCounterReset(__int64 a1)
+__int64 __fastcall KiDpcWatchdogCounterReset(struct _KPRCB *a1)
 {
   unsigned __int8 CurrentIrql; // bl
-  int v3; // r9d
-  int v4; // r8d
+  signed int CumulativeDpcSoftTimeLimitTicks; // r9d
+  int DpcWatchdogCount; // r8d
   __int64 result; // rax
 
   CurrentIrql = KeGetCurrentIrql();
@@ -25,16 +25,20 @@ __int64 __fastcall KiDpcWatchdogCounterReset(__int64 a1)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 13);
   }
-  v3 = *(_DWORD *)(a1 + 14680);
-  if ( v3 )
+  CumulativeDpcSoftTimeLimitTicks = a1->CumulativeDpcSoftTimeLimitTicks;
+  if ( CumulativeDpcSoftTimeLimitTicks )
   {
-    v4 = *(_DWORD *)(a1 + 33836);
-    if ( v4 >= v3 )
+    DpcWatchdogCount = a1->DpcWatchdogCount;
+    if ( DpcWatchdogCount >= CumulativeDpcSoftTimeLimitTicks )
     {
-      EtwTraceCumulativeDpcSoftTimeout(*(_QWORD *)(a1 + 8), a1, v4, v3);
+      EtwTraceCumulativeDpcSoftTimeout(
+        (__int64)a1->CurrentThread,
+        (__int64)a1,
+        DpcWatchdogCount,
+        CumulativeDpcSoftTimeLimitTicks);
     }
   }
-  *(_DWORD *)(a1 + 33836) = 0;
+  a1->DpcWatchdogCount = 0;
   if ( KiIrqlFlags )
   {
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);

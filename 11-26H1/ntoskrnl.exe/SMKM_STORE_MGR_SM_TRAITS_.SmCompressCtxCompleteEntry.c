@@ -44,7 +44,7 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxCompleteEntry(
   unsigned __int64 v29; // rdi
   int v30; // r13d
   __int64 v31; // r15
-  int v32; // esi
+  __int64 v32; // rsi
   int v33; // ecx
   unsigned int v34; // r10d
   unsigned int v35; // r10d
@@ -58,7 +58,7 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxCompleteEntry(
   __int64 v43; // [rsp+38h] [rbp-40h]
   __int64 retaddr; // [rsp+78h] [rbp+0h]
   unsigned int v46; // [rsp+88h] [rbp+10h]
-  unsigned int v48; // [rsp+A0h] [rbp+28h]
+  int v48; // [rsp+A0h] [rbp+28h]
 
   v5 = a1[1];
   v6 = (struct _MDL *)(a2 + 40);
@@ -167,7 +167,7 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmCompressCtxCompleteEntry(
       v38 = 0;
       do
       {
-        if ( v38 == v32 )
+        if ( v38 == (_DWORD)v32 )
         {
           v39 = v9;
         }

@@ -48,7 +48,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndFillPopup(CActivationErrorPop
         v8 = 0LL;
         v10 = 0;
         if ( Windows::Internal::ResourceString::FindAndSize(
-               &_ImageBase,
+               (HINSTANCE)&_ImageBase,
                *(_DWORD *)(*((_QWORD *)this + 3) + 16LL),
                v5,
                (const unsigned __int16 **)&v8,
@@ -57,7 +57,7 @@ __int64 __fastcall CActivationErrorPopup::CreateAndFillPopup(CActivationErrorPop
           v2 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
                  v9,
                  (__int64)v8,
-                 v10);
+                 (IRawElementProviderSimple *)v10);
           v6 = v9[0];
         }
         if ( v2 >= 0 )

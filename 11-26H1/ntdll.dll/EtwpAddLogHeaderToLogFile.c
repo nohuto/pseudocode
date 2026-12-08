@@ -53,10 +53,10 @@ NTSTATUS __fastcall EtwpAddLogHeaderToLogFile(__int64 a1, _BYTE *a2, unsigned in
   size_t v14; // rax
   int v15; // ecx
   size_t v16; // rax
-  int v17; // esi
+  NTSTATUS v17; // esi
   _DWORD *v18; // r9
   unsigned int v19; // eax
-  __int64 v20; // rcx
+  _BYTE *v20; // rcx
   __int64 v21; // r8
   int v22; // eax
   char v23; // al
@@ -89,7 +89,7 @@ NTSTATUS __fastcall EtwpAddLogHeaderToLogFile(__int64 a1, _BYTE *a2, unsigned in
   __int64 v50; // rdx
   __int64 v51; // rcx
   int RegDwordValue; // eax
-  char *v53; // r13
+  GUID *v53; // r13
   PLARGE_INTEGER AllocationSize; // [rsp+20h] [rbp-E0h]
   ULONG v56; // [rsp+64h] [rbp-9Ch] BYREF
   ULONG ResultLength; // [rsp+68h] [rbp-98h] BYREF
@@ -229,7 +229,7 @@ LABEL_10:
               v16 = wcslen(v9);
               if ( v16 > 0x7FFE )
               {
-                v17 = -1073741562;
+                v17 = STATUS_NAME_TOO_LONG;
                 goto LABEL_27;
               }
               v61.m128i_i16[0] = 2 * v16;
@@ -303,7 +303,7 @@ LABEL_27:
                       v22 = *(_DWORD *)(a1 + 308) & 0x4101000;
                       *(_DWORD *)&a2[v21 + 68] = 1;
                       *(_DWORD *)&a2[v21 + 64] = v22 | 0x10001;
-                      v20 = (__int64)&a2[(unsigned int)v21 + 32];
+                      v20 = &a2[(unsigned int)v21 + 32];
                       *(_DWORD *)&a2[v21 + 32] = *(_DWORD *)(a1 + 192);
                       if ( (*(_DWORD *)(a1 + 308) & 0x4000000) != 0
                         || *(_DWORD *)(a1 + 192) > 0x100000u
@@ -325,11 +325,11 @@ LABEL_27:
                     v18 = Heap_0 + 72;
                   }
                   v25 = 264LL;
-                  if ( *(_DWORD *)(v20 + 44) != 4 )
+                  if ( *((_DWORD *)v20 + 11) != 4 )
                   {
                     v25 = 272LL;
                   }
-                  *(_DWORD *)(a1 + 16) = *(_DWORD *)(v25 + v20);
+                  *(_DWORD *)(a1 + 16) = *(_DWORD *)&v20[v25];
                   memmove(v18, a2, v4);
                 }
                 else
@@ -471,14 +471,14 @@ LABEL_27:
                         if ( !RegDwordValue || RegDwordValue == -1073741772 )
                         {
                           *(_QWORD *)&Heap_0[v34 + 40] = 0LL;
-                          v53 = &Heap_0[v34];
-                          if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v66, (__int64)&Heap_0[v34 + 48]) )
+                          v53 = (GUID *)&Heap_0[v34];
+                          if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v66, (GUID *)&Heap_0[v34 + 48]) )
                           {
-                            *(_OWORD *)&Heap_0[v34 + 48] = NullGuid;
+                            *(GUID *)&Heap_0[v34 + 48] = NullGuid;
                           }
-                          if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v67, (__int64)(v53 + 64)) )
+                          if ( (unsigned int)StringToGuidNoBrackets((unsigned __int16 *)v67, v53 + 4) )
                           {
-                            *((_OWORD *)v53 + 4) = NullGuid;
+                            v53[4] = NullGuid;
                           }
                           *((_DWORD *)Heap_0 + 12) += 80;
                         }
@@ -604,7 +604,7 @@ LABEL_55:
                     }
                   }
                 }
-                v17 = -1073741811;
+                v17 = STATUS_INVALID_PARAMETER;
               }
             }
 LABEL_53:

@@ -57,11 +57,11 @@ void __fastcall AvailableMiracastDeviceEnumerator::CheckInitialAvailableEnumerat
     else
     {
 LABEL_10:
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x26u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+        WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x26u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
       }
       (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 13) + 48LL))(*((_QWORD *)this + 13));
     }

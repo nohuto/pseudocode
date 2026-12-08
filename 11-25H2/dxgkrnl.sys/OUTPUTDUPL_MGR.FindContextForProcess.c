@@ -15,12 +15,9 @@ struct OUTPUTDUPL_CONTEXT **__fastcall OUTPUTDUPL_MGR::FindContextForProcess(
         struct _EPROCESS *a3,
         unsigned int *a4)
 {
-  OUTPUTDUPL_MGR *v7; // r14
-  struct _KTHREAD *v8; // rsi
+  struct OUTPUTDUPL_CONTEXT **v8; // rsi
   unsigned int i; // edi
-  bool v10; // zf
 
-  v7 = this;
   if ( a2[3] != KeGetCurrentThread() )
   {
     WdLogSingleEntry0(1LL);
@@ -40,31 +37,22 @@ struct OUTPUTDUPL_CONTEXT **__fastcall OUTPUTDUPL_MGR::FindContextForProcess(
   {
     *a4 = -1;
   }
-  v8 = a2[6];
+  v8 = (struct OUTPUTDUPL_CONTEXT **)a2[6];
   for ( i = 0; ; ++i )
   {
-    if ( i >= *((_DWORD *)v7 + 2) )
+    if ( i >= *((_DWORD *)this + 2) )
     {
       return 0LL;
     }
-    if ( *(_QWORD *)v8 )
-    {
-      this = (OUTPUTDUPL_MGR *)PsGetCurrentProcess(this, a2);
-      v10 = *(_QWORD *)(*(_QWORD *)v8 + 24LL) == (_QWORD)this;
-    }
-    else
-    {
-      v10 = a3 == 0LL;
-    }
-    if ( v10 )
+    if ( *v8 ? *((_QWORD *)*v8 + 3) == PsGetCurrentProcess() : a3 == 0LL )
     {
       break;
     }
-    v8 = (struct _KTHREAD *)((char *)v8 + 8);
+    ++v8;
   }
   if ( a4 )
   {
     *a4 = i;
   }
-  return (struct OUTPUTDUPL_CONTEXT **)v8;
+  return v8;
 }

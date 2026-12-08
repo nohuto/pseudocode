@@ -28,7 +28,7 @@ __int64 __fastcall VRegSetup(PDRIVER_OBJECT DriverObject)
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-49h] BYREF
   UNICODE_STRING SourceString; // [rsp+50h] [rbp-39h] BYREF
   _DWORD Src[18]; // [rsp+60h] [rbp-29h] BYREF
-  __int64 (__fastcall *v14)(); // [rsp+A8h] [rbp+1Fh]
+  void (__fastcall *v14)(__int64, __int64, __int64, struct _KLOCK_ENTRIES *); // [rsp+A8h] [rbp+1Fh]
 
   DestinationString = 0LL;
   SourceString = 0LL;
@@ -62,9 +62,9 @@ __int64 __fastcall VRegSetup(PDRIVER_OBJECT DriverObject)
   }
   VrpDeviceObject->Flags &= ~0x80u;
   DriverObject->DriverUnload = (PDRIVER_UNLOAD)VrpRegistryUnload;
-  DriverObject->MajorFunction[0] = (PDRIVER_DISPATCH)&VrpRegistryDispatch;
-  DriverObject->MajorFunction[2] = (PDRIVER_DISPATCH)&VrpRegistryDispatch;
-  DriverObject->MajorFunction[14] = (PDRIVER_DISPATCH)&VrpIoctlDeviceDispatch;
+  DriverObject->MajorFunction[0] = (PDRIVER_DISPATCH)VrpRegistryDispatch;
+  DriverObject->MajorFunction[2] = (PDRIVER_DISPATCH)VrpRegistryDispatch;
+  DriverObject->MajorFunction[14] = (PDRIVER_DISPATCH)VrpIoctlDeviceDispatch;
   RtlInitUnicodeString(&SourceString, L"VRegConfigurationContext");
   memset_0(Src, 0, 0x78uLL);
   LOWORD(Src[0]) = 120;

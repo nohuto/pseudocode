@@ -19,7 +19,7 @@ void __noreturn KiIdleLoop()
 {
   struct _KPRCB *CurrentPrcb; // rbx
   __int64 IdleThread; // rdi
-  __int64 NextThread; // rsi
+  _KTHREAD *NextThread; // rsi
   _UNKNOWN *retaddr; // [rsp+28h] [rbp+0h]
 
   if ( (_BYTE)KeSmapEnabled )
@@ -57,10 +57,10 @@ void __noreturn KiIdleLoop()
       CurrentPrcb->IdleHalt = 0;
       _enable();
       IdleThread = (__int64)CurrentPrcb->IdleThread;
-      KiAcquirePrcbLock((__int64)CurrentPrcb);
-      NextThread = (__int64)CurrentPrcb->NextThread;
+      KiAcquirePrcbLock(CurrentPrcb);
+      NextThread = CurrentPrcb->NextThread;
       CurrentPrcb->NextThread = 0LL;
-      if ( NextThread != IdleThread )
+      if ( NextThread != (_KTHREAD *)IdleThread )
       {
         _disable();
         KiEndIdleCycleAccumulation(CurrentPrcb, IdleThread);
@@ -75,7 +75,7 @@ void __noreturn KiIdleLoop()
     {
       CurrentPrcb->IdleHalt = 0;
       _enable();
-      if ( KiIdleSchedule((__int64)CurrentPrcb) )
+      if ( KiIdleSchedule(CurrentPrcb) )
       {
 LABEL_25:
         CurrentPrcb->InterruptRequest |= (CurrentPrcb->DpcRequestSummary & 0xAF) != 0;
@@ -106,7 +106,7 @@ LABEL_25:
         {
           __writecr8(0LL);
         }
-        PoIdle((ULONG_PTR)CurrentPrcb);
+        PoIdle(CurrentPrcb);
         _enable();
         if ( KiIrqlFlags )
         {

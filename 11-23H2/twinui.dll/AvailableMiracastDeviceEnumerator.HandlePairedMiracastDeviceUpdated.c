@@ -18,7 +18,7 @@ void __fastcall AvailableMiracastDeviceEnumerator::HandlePairedMiracastDeviceUpd
   _RTL_CRITICAL_SECTION *v2; // rbx
   int EnumeratedMiracastDeviceUnderLock; // eax
   __int64 v6; // rbx
-  PVOID *v7; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v7; // rcx
   __int64 v8; // rdi
   __int64 v9; // rbx
   DeviceDisplayItem *v10; // rcx
@@ -33,18 +33,18 @@ void __fastcall AvailableMiracastDeviceEnumerator::HandlePairedMiracastDeviceUpd
                                         this,
                                         (const unsigned __int16 *)a2 + 8);
   v6 = EnumeratedMiracastDeviceUnderLock;
-  v7 = (PVOID *)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  v7 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+    && WPP_GLOBAL_Control[2].Level >= 4u )
   {
     WPP_SF_Sd(
-      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      WPP_GLOBAL_Control[2].Logger,
       0x1Du,
       &WPP_b4ae2407b68c30b423e169615208129f_Traceguids,
       (const wchar_t *)a2 + 8,
       EnumeratedMiracastDeviceUnderLock);
-    v7 = (PVOID *)WPP_GLOBAL_Control;
+    v7 = WPP_GLOBAL_Control;
   }
   if ( (_DWORD)v6 != -1 )
   {
@@ -62,7 +62,7 @@ void __fastcall AvailableMiracastDeviceEnumerator::HandlePairedMiracastDeviceUpd
       {
         DeviceDisplayItem::Release(v10);
       }
-      v7 = (PVOID *)WPP_GLOBAL_Control;
+      v7 = WPP_GLOBAL_Control;
     }
     v11 = *(_QWORD *)(v8 + 8 * v9 + 8);
     v12 = 0;
@@ -73,21 +73,21 @@ void __fastcall AvailableMiracastDeviceEnumerator::HandlePairedMiracastDeviceUpd
     if ( (*(unsigned int (__fastcall **)(_QWORD))(*(_QWORD *)v11 + 48LL))(*(_QWORD *)(v8 + 8 * v9 + 8)) == 3
       || (*(unsigned int (__fastcall **)(_QWORD))(**(_QWORD **)(v8 + 8 * v9 + 8) + 48LL))(*(_QWORD *)(v8 + 8 * v9 + 8)) == 2 )
     {
-      v7 = (PVOID *)WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      v7 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x1Eu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
-        v7 = (PVOID *)WPP_GLOBAL_Control;
+        WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x1Eu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+        v7 = WPP_GLOBAL_Control;
       }
       if ( *(_BYTE *)(v8 + 8 * v9 + 17) || *((_DWORD *)a2 + 2) )
       {
         goto LABEL_27;
       }
-      if ( v7 != &WPP_GLOBAL_Control && (*((_BYTE *)v7 + 108) & 1) != 0 && *((_BYTE *)v7 + 105) >= 4u )
+      if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7[2].Flags[0] & 1) != 0 && v7[2].Level >= 4u )
       {
-        WPP_SF_((__int64)v7[12], 0x1Fu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+        WPP_SF_(v7[2].Logger, 0x1Fu, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
       }
       (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 13) + 24LL))(
         *((_QWORD *)this + 13),
@@ -95,13 +95,13 @@ void __fastcall AvailableMiracastDeviceEnumerator::HandlePairedMiracastDeviceUpd
       v12 = 1;
       *(_BYTE *)(*((_QWORD *)this + 17) + 8 * v9 + 17) = 1;
     }
-    v7 = (PVOID *)WPP_GLOBAL_Control;
+    v7 = WPP_GLOBAL_Control;
 LABEL_27:
     if ( *(_BYTE *)(v8 + 8 * v9 + 17) && !v12 )
     {
-      if ( v7 != &WPP_GLOBAL_Control && (*((_BYTE *)v7 + 108) & 1) != 0 && *((_BYTE *)v7 + 105) >= 4u )
+      if ( v7 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v7[2].Flags[0] & 1) != 0 && v7[2].Level >= 4u )
       {
-        WPP_SF_((__int64)v7[12], 0x20u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
+        WPP_SF_(v7[2].Logger, 0x20u, (__int64)&WPP_b4ae2407b68c30b423e169615208129f_Traceguids);
       }
       (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 13) + 40LL))(
         *((_QWORD *)this + 13),

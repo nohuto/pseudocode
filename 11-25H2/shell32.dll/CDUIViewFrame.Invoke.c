@@ -27,7 +27,7 @@ __int64 __fastcall CDUIViewFrame::Invoke(
   int v10; // edx
   int v11; // edx
   int v12; // edx
-  void (__fastcall *v13)(char *, const unsigned __int16 *); // rdx
+  void (__fastcall *v13)(struct IUnknown *); // rdx
   struct DirectUI::Element *v14; // rcx
   __int64 v16; // rcx
   __int64 v17; // r8
@@ -68,7 +68,7 @@ __int64 __fastcall CDUIViewFrame::Invoke(
     {
       McGenEventWrite_EtwEventWriteTransfer(v16, &Shell32_DUIFrame_SendContentsChanged_Info, v17, 1u, &phwnd);
     }
-    v13 = (void (__fastcall *)(char *, const unsigned __int16 *))DUI_SendContentsChangedToUnknown;
+    v13 = DUI_SendContentsChangedToUnknown;
     goto LABEL_19;
   }
   if ( a2 > 207 )
@@ -99,7 +99,7 @@ LABEL_35:
       {
         if ( v21 == 2 )
         {
-          v13 = (void (__fastcall *)(char *, const unsigned __int16 *))DUI_SendSelectedItemChangedToUnknown;
+          v13 = DUI_SendSelectedItemChangedToUnknown;
           goto LABEL_9;
         }
         goto LABEL_28;
@@ -147,7 +147,7 @@ LABEL_37:
         1u,
         &phwnd);
     }
-    v13 = (void (__fastcall *)(char *, const unsigned __int16 *))DUI_SendFolderChangedToUnknown;
+    v13 = DUI_SendFolderChangedToUnknown;
 LABEL_19:
     v14 = (struct DirectUI::Element *)*((_QWORD *)this + 10);
     goto LABEL_10;
@@ -155,7 +155,7 @@ LABEL_19:
   v10 = a2 - 198;
   if ( !v10 )
   {
-    v13 = (void (__fastcall *)(char *, const unsigned __int16 *))DUI_SendCloseBannerToUnknown;
+    v13 = DUI_SendCloseBannerToUnknown;
     goto LABEL_9;
   }
   v11 = v10 - 1;
@@ -164,11 +164,11 @@ LABEL_19:
     v12 = v11 - 1;
     if ( !v12 )
     {
-      v13 = (void (__fastcall *)(char *, const unsigned __int16 *))DUI_SendSelectionChangedToUnknown;
+      v13 = DUI_SendSelectionChangedToUnknown;
 LABEL_9:
       v14 = (struct DirectUI::Element *)*((_QWORD *)this + 10);
 LABEL_10:
-      DUI_WalkIUnknownElements(v14, v13, 0LL);
+      DUI_WalkIUnknownElements(v14, (void (__fastcall *)(char *, const unsigned __int16 *))v13, 0LL);
       goto LABEL_11;
     }
     v22 = v12 - 1;

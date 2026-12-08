@@ -19,126 +19,143 @@ __int64 __fastcall KeWakeWaitChain(_QWORD *a1, __int64 a2, char a3)
 {
   _QWORD *v3; // rdi
   unsigned int v4; // ebx
+  int v6; // r14d
+  int v8; // r15d
   unsigned __int8 CurrentIrql; // al
-  _QWORD *v9; // r12
+  _QWORD *v11; // r12
   int i; // eax
-  _QWORD *v11; // r13
-  __int64 v12; // rdx
-  _DWORD *v13; // r9
-  _QWORD *v14; // rcx
-  _QWORD *v15; // rax
-  _QWORD *v16; // rdx
-  __int64 v17; // rax
-  _QWORD *v18; // rcx
-  char v19; // cl
-  char v20; // al
-  bool v21; // zf
+  _QWORD *v13; // r13
+  __int64 v14; // rdx
+  _DWORD *v15; // r9
+  _QWORD *v16; // rcx
+  _QWORD *v17; // rax
+  _QWORD *v18; // rdx
+  __int64 v19; // rax
+  _QWORD *v20; // rcx
+  char v21; // cl
+  char v22; // al
+  bool v23; // zf
+  int v24; // eax
   struct _KPRCB *CurrentPrcb; // [rsp+38h] [rbp-50h]
-  char v23; // [rsp+40h] [rbp-48h]
-  _QWORD *v24; // [rsp+A8h] [rbp+20h]
+  unsigned __int8 v26; // [rsp+40h] [rbp-48h]
+  _QWORD *v27; // [rsp+A8h] [rbp+20h]
 
   v3 = (_QWORD *)*a1;
   v4 = 0;
+  v6 = a2;
+  v8 = 1;
   if ( *a1 )
   {
     CurrentIrql = KeGetCurrentIrql();
-    v23 = CurrentIrql;
+    v26 = CurrentIrql;
     __writecr8(2uLL);
     if ( KiIrqlFlags )
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v9 = v3;
+    v11 = v3;
     CurrentPrcb = KeGetCurrentPrcb();
     for ( i = a3 & 4; ; i = a3 & 4 )
     {
-      v11 = v9;
-      v9 = (_QWORD *)*v9;
+      v13 = v11;
+      v11 = (_QWORD *)*v11;
       if ( i )
       {
-        v12 = v11[6];
-        if ( v12 )
+        v14 = v13[6];
+        if ( v14 )
         {
-          KiAbConvertWaiterToOwnerEntry(*(_QWORD *)(v12 - 88LL * (*(_BYTE *)(v12 + 8) & 0x3F) - 16), v12, 1LL);
+          KiAbConvertWaiterToOwnerEntry(*(struct _KTHREAD **)(v14 - 88LL * (*(_BYTE *)(v14 + 8) & 0x3F) - 16), v14, 1);
         }
       }
-      KiAcquireKobjectLockSafe((volatile signed __int32 *)v11 + 6);
-      v13 = v11 + 3;
-      *((_DWORD *)v11 + 7) = 1;
-      v14 = (_QWORD *)v11[4];
-      v15 = v11 + 4;
-      while ( v14 != v15 )
+      KiAcquireKobjectLockSafe((volatile signed __int32 *)v13 + 6);
+      v15 = v13 + 3;
+      *((_DWORD *)v13 + 7) = 1;
+      v16 = (_QWORD *)v13[4];
+      v17 = v13 + 4;
+      while ( v16 != v17 )
       {
-        v16 = (_QWORD *)*v14;
-        v17 = (__int64)v14;
-        v18 = (_QWORD *)v14[1];
-        v24 = v16;
-        if ( v16[1] != v17 || *v18 != v17 )
+        v18 = (_QWORD *)*v16;
+        v19 = (__int64)v16;
+        v20 = (_QWORD *)v16[1];
+        v27 = v18;
+        if ( v18[1] != v19 || *v20 != v19 )
         {
           __fastfail(3u);
         }
-        *v18 = v16;
-        v16[1] = v18;
-        v19 = *(_BYTE *)(v17 + 16);
-        if ( v19 == 1 )
+        *v20 = v18;
+        v18[1] = v20;
+        v21 = *(_BYTE *)(v19 + 16);
+        if ( v21 == 1 )
         {
-          v20 = KiTryUnwaitThread((__int64)CurrentPrcb, v17, *(unsigned __int16 *)(v17 + 18), 0LL);
-          v14 = v24;
-          v13 = v11 + 3;
-          v21 = v20 == 0;
-          v15 = v11 + 4;
-          if ( !v21 )
+          v22 = KiTryUnwaitThread(CurrentPrcb, v19, *(unsigned __int16 *)(v19 + 18), 0LL);
+          v16 = v27;
+          v15 = v13 + 3;
+          v23 = v22 == 0;
+          v17 = v13 + 4;
+          if ( !v23 )
           {
-            v21 = (*((_DWORD *)v11 + 7))-- == 1;
-            v13 = v11 + 3;
-            if ( v21 )
+            v23 = (*((_DWORD *)v13 + 7))-- == 1;
+            v15 = v13 + 3;
+            if ( v23 )
             {
               break;
             }
           }
         }
-        else if ( v19 == 2 )
+        else if ( v21 == 2 )
         {
-          *(_BYTE *)(v17 + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(v17 + 24), (__int64 *)v17);
-          v21 = (*((_DWORD *)v11 + 7))-- == 1;
-          v13 = v11 + 3;
-          if ( v21 )
+          *(_BYTE *)(v19 + 17) = 5;
+          KiInsertQueueInternal(*(_QWORD *)(v19 + 24), (__int64 *)v19);
+          v23 = (*((_DWORD *)v13 + 7))-- == 1;
+          v15 = v13 + 3;
+          if ( v23 )
           {
             break;
           }
-          v14 = v24;
-          v15 = v11 + 4;
+          v16 = v27;
+          v17 = v13 + 4;
         }
         else
         {
-          if ( v19 == 4 )
+          if ( v21 == 4 )
           {
-            *(_BYTE *)(v17 + 17) = 5;
-            v13[1] = 0;
-            KeInsertQueueDpc(*(PRKDPC *)(v17 + 24), v13, (PVOID)v17);
+            *(_BYTE *)(v19 + 17) = 5;
+            v15[1] = 0;
+            KeInsertQueueDpc(*(PRKDPC *)(v19 + 24), v15, (PVOID)v19);
           }
           else
           {
-            KiTryUnwaitThread((__int64)CurrentPrcb, v17, 256LL, 0LL);
+            KiTryUnwaitThread(CurrentPrcb, v19, 256LL, 0LL);
           }
-          v14 = v24;
-          v13 = v11 + 3;
-          v15 = v11 + 4;
+          v16 = v27;
+          v15 = v13 + 3;
+          v17 = v13 + 4;
         }
       }
-      _InterlockedAnd((volatile signed __int32 *)v11 + 6, 0xFFFFFF7F);
+      _InterlockedAnd((volatile signed __int32 *)v13 + 6, 0xFFFFFF7F);
       ++v4;
-      if ( v9 == v3 )
+      if ( v11 == v3 )
       {
         break;
       }
     }
     if ( (a3 & 1) != 0 )
     {
-      KiRemoveBoostThread(CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
+      v24 = KiRemoveBoostThread(CurrentPrcb, (__int64)CurrentPrcb->CurrentThread);
+      if ( v6 )
+      {
+        v8 = 2;
+        if ( v24 > v6 )
+        {
+          LOBYTE(v6) = v24;
+        }
+      }
     }
-    KiExitDispatcher(CurrentPrcb, v23);
+    if ( (a3 & 2) != 0 && v8 == 1 )
+    {
+      LOBYTE(v6) = 1;
+    }
+    KiExitDispatcher(CurrentPrcb, 0, v8, v6, v26);
     *a1 = 0LL;
   }
   return v4;

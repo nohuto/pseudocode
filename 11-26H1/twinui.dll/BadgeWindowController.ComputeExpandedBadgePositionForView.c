@@ -20,14 +20,14 @@ __int64 __fastcall BadgeWindowController::ComputeExpandedBadgePositionForView(
   __int64 v7; // rdx
   __int64 result; // rax
   __int64 v9; // rcx
-  __int32 v10; // edi
-  __int32 v11; // esi
+  LONG right; // edi
+  LONG left; // esi
   int v12; // r15d
   __int64 v13; // rdx
   __int64 v14; // rax
-  __int32 v15; // edx
+  LONG v15; // edx
   int v16; // r12d
-  __int32 v17; // r13d
+  LONG v17; // r13d
   __m128i v18; // xmm1
   int v19; // r15d
   unsigned __int64 v20; // xmm0_8
@@ -36,9 +36,9 @@ __int64 __fastcall BadgeWindowController::ComputeExpandedBadgePositionForView(
   __int64 v23; // rcx
   __int32 v24; // r8d
   __int32 v25; // r9d
-  __int32 v26; // r10d
-  __int32 v27; // r11d
-  unsigned int v28; // r12d
+  LONG v26; // r10d
+  LONG v27; // r11d
+  LONG top; // r12d
   unsigned __int64 v29; // xmm0_8
   unsigned __int64 v30; // rcx
   unsigned __int64 v31; // rax
@@ -50,11 +50,11 @@ __int64 __fastcall BadgeWindowController::ComputeExpandedBadgePositionForView(
   _DWORD v37[4]; // [rsp+30h] [rbp-49h] BYREF
   __m128i v38; // [rsp+40h] [rbp-39h] BYREF
   __int64 v39; // [rsp+50h] [rbp-29h] BYREF
-  __int128 v40; // [rsp+58h] [rbp-21h] BYREF
+  RECT v40; // [rsp+58h] [rbp-21h] BYREF
   int v41; // [rsp+68h] [rbp-11h]
   __int128 v42; // [rsp+70h] [rbp-9h] BYREF
   __int128 v43; // [rsp+80h] [rbp+7h]
-  __int32 v44; // [rsp+90h] [rbp+17h]
+  LONG v44; // [rsp+90h] [rbp+17h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+5Fh]
 
   *(_OWORD *)a3 = 0LL;
@@ -79,12 +79,12 @@ LABEL_3:
     return (unsigned int)TargetViewPosition;
   }
   v9 = *((_QWORD *)this + 3);
-  v10 = DWORD2(v40);
-  v11 = v40;
+  right = v40.right;
+  left = v40.left;
   v39 = 0LL;
   v12 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v9 + 112LL))(
           v9,
-          (unsigned int)(DWORD2(v40) - v40),
+          (unsigned int)(v40.right - v40.left),
           &v39);
   if ( v12 < 0 )
   {
@@ -136,28 +136,28 @@ LABEL_6:
   v19 = 2 - (v37[0] != 0);
   v20 = _mm_srli_si128(v36, 8).m128i_u64[0];
   v21 = HIDWORD(v20);
-  if ( SHIDWORD(v40) > SHIDWORD(v20) )
+  if ( v40.bottom > SHIDWORD(v20) )
   {
-    LODWORD(v21) = HIDWORD(v40);
+    LODWORD(v21) = v40.bottom;
   }
   v38.m128i_i32[3] = v21;
-  if ( v10 > v15 )
+  if ( right > v15 )
   {
-    v15 = v10;
+    v15 = right;
   }
   v22 = HIDWORD(v36.m128i_i64[0]);
   v38.m128i_i32[2] = v15;
-  if ( SDWORD1(v40) < v36.m128i_i32[1] )
+  if ( v40.top < v36.m128i_i32[1] )
   {
-    LODWORD(v22) = DWORD1(v40);
+    LODWORD(v22) = v40.top;
   }
   v38.m128i_i32[1] = v22;
-  if ( v11 < v17 )
+  if ( left < v17 )
   {
-    v17 = v11;
+    v17 = left;
   }
   v38.m128i_i32[0] = v17;
-  if ( !Geometry::operator==(&v38, &v40) )
+  if ( !Geometry::operator==((tagRECT *)&v38, &v40) )
   {
     v36.m128i_i32[1] = v25;
     v36.m128i_i32[3] = v16;
@@ -171,49 +171,50 @@ LABEL_6:
       v27 = v24;
       v36.m128i_i32[0] = v24;
     }
-    v28 = DWORD1(v40);
+    top = v40.top;
     v36.m128i_i32[2] = v26;
     v18 = v36;
     v19 = (v37[0] != 0) + 1;
     v29 = _mm_srli_si128(v36, 8).m128i_u64[0];
     v30 = HIDWORD(v29);
-    if ( SHIDWORD(v40) > SHIDWORD(v29) )
+    if ( v40.bottom > SHIDWORD(v29) )
     {
-      LODWORD(v30) = HIDWORD(v40);
+      LODWORD(v30) = v40.bottom;
     }
     v38.m128i_i32[3] = v30;
-    if ( v10 > v26 )
+    if ( right > v26 )
     {
-      v26 = v10;
+      v26 = right;
     }
     v31 = HIDWORD(v36.m128i_i64[0]);
     v38.m128i_i32[2] = v26;
-    if ( SDWORD1(v40) < v36.m128i_i32[1] )
+    if ( v40.top < v36.m128i_i32[1] )
     {
-      LODWORD(v31) = DWORD1(v40);
+      LODWORD(v31) = v40.top;
     }
     v38.m128i_i32[1] = v31;
-    if ( v11 < v27 )
+    if ( left < v27 )
     {
-      v27 = v11;
+      v27 = left;
     }
     v38.m128i_i32[0] = v27;
-    if ( !Geometry::operator==(&v38, &v40) )
+    if ( !Geometry::operator==((tagRECT *)&v38, &v40) )
     {
-      if ( v32 - v11 > v10 - DWORD2(v42) )
+      if ( v32 - left > right - DWORD2(v42) )
       {
         v36.m128i_i32[1] = v33;
         v19 = 2;
-        v36.m128i_i32[0] = v10 - v39;
-        v36.m128i_i64[1] = __PAIR64__(HIDWORD(v42), v10);
+        v36.m128i_i32[0] = right - v39;
+        v36.m128i_i64[1] = __PAIR64__(HIDWORD(v42), right);
         v18 = v36;
       }
       else
       {
         v19 = 1;
-        v38.m128i_i64[0] = __PAIR64__(v28, v11);
-        v38.m128i_i32[2] = v11 + v39;
-        v38.m128i_i32[3] = v28 + HIDWORD(v39);
+        v38.m128i_i32[0] = left;
+        v38.m128i_i32[2] = left + v39;
+        v38.m128i_i32[1] = top;
+        v38.m128i_i32[3] = top + HIDWORD(v39);
         v18 = v38;
         v36 = v38;
       }

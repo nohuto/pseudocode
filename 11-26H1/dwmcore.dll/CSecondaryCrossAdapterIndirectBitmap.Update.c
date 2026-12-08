@@ -23,7 +23,7 @@ __int64 __fastcall CSecondaryCrossAdapterIndirectBitmap::Update(_QWORD *a1, int 
     (*(_QWORD *)(a1[5] + 24LL) - 16LL) & -(__int64)(*(_QWORD *)(a1[5] + 24LL) != 0LL),
     a1[41],
     0,
-    a2,
+    (_EVENT_DATA_DESCRIPTOR *)a2,
     a1[13],
     0,
     *a2,

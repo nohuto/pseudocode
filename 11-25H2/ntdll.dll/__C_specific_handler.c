@@ -25,7 +25,7 @@ EXCEPTION_DISPOSITION __cdecl _C_specific_handler(
   unsigned int v16; // r8d
   _QWORD v17[2]; // [rsp+30h] [rbp-38h] BYREF
 
-  _except_validate_context_record((__int64)ContextRecord);
+  _except_validate_context_record(ContextRecord);
   ImageBase = DispatcherContext->ImageBase;
   HandlerData = (unsigned int *)DispatcherContext->HandlerData;
   v11 = DispatcherContext->ControlPc - ImageBase;

@@ -16,15 +16,15 @@ __int64 __fastcall CServiceHostComponent::QueryService(
         const struct _GUID *a3,
         void **a4)
 {
-  char *v8; // rdi
+  IUnknown *v8; // rdi
   int v9; // ebx
   __int64 v10; // rbx
   _QWORD *i; // rcx
   __int64 v12; // rax
-  __int64 (__fastcall ***v14)(_QWORD, const struct _GUID *, void **); // rbx
-  __int64 (__fastcall ***v15)(_QWORD, const struct _GUID *, void **); // [rsp+50h] [rbp+8h] BYREF
+  IUnknownVtbl *lpVtbl; // rbx
+  IUnknown v15; // [rsp+50h] [rbp+8h] BYREF
 
-  v8 = (char *)this - 8;
+  v8 = (IUnknown *)((char *)this - 8);
   v9 = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)this - 1) + 72LL))((char *)this - 8);
   if ( v9 < 0 )
   {
@@ -44,31 +44,34 @@ __int64 __fastcall CServiceHostComponent::QueryService(
         }
         if ( (unsigned __int64)++v10 >= *((_QWORD *)this + 3) )
         {
-          return (unsigned int)(*(__int64 (__fastcall **)(char *, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)v8 + 96LL))(
-                                 v8,
-                                 a2,
-                                 a3,
-                                 a4);
+          return ((unsigned int (__fastcall *)(IUnknown *, const struct _GUID *, const struct _GUID *, void **))v8->lpVtbl[4].QueryInterface)(
+                   v8,
+                   a2,
+                   a3,
+                   a4);
         }
       }
-      v14 = *(__int64 (__fastcall ****)(_QWORD, const struct _GUID *, void **))(32 * v10 + *((_QWORD *)this + 2) + 16);
-      v15 = v14;
+      lpVtbl = *(IUnknownVtbl **)(32 * v10 + *((_QWORD *)this + 2) + 16);
+      v15.lpVtbl = lpVtbl;
       Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v15);
-      if ( !v14 )
+      if ( !lpVtbl )
       {
-        Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)&v15, (__int64)v8);
-        v14 = v15;
+        Microsoft::WRL::ComPtr<IUnknown>::operator=(&v15, v8);
+        lpVtbl = v15.lpVtbl;
       }
-      v9 = (**v14)(v14, a3, a4);
+      v9 = (*(__int64 (__fastcall **)(IUnknownVtbl *, const struct _GUID *, void **))lpVtbl->QueryInterface)(
+             lpVtbl,
+             a3,
+             a4);
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v15);
     }
     else
     {
-      return (unsigned int)(*(__int64 (__fastcall **)(char *, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)v8 + 96LL))(
-                             v8,
-                             a2,
-                             a3,
-                             a4);
+      return ((unsigned int (__fastcall *)(IUnknown *, const struct _GUID *, const struct _GUID *, void **))v8->lpVtbl[4].QueryInterface)(
+               v8,
+               a2,
+               a3,
+               a4);
     }
   }
   return (unsigned int)v9;

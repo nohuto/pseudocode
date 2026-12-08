@@ -48,7 +48,7 @@ void (__fastcall ***__fastcall Util::FileMappingHelpers::ReadBufferFromSharedMem
   volatile signed __int32 *v21; // [rsp+38h] [rbp-E0h] BYREF
   volatile signed __int32 *v22; // [rsp+40h] [rbp-D8h] BYREF
   __int64 v23; // [rsp+48h] [rbp-D0h] BYREF
-  BOOL (__stdcall *v24)(LPCVOID); // [rsp+50h] [rbp-C8h] BYREF
+  RTL_SRWLOCK v24; // [rsp+50h] [rbp-C8h] BYREF
   volatile signed __int32 *v25; // [rsp+58h] [rbp-C0h] BYREF
   __int64 v26; // [rsp+60h] [rbp-B8h] BYREF
   __int64 v27; // [rsp+68h] [rbp-B0h] BYREF
@@ -121,7 +121,7 @@ void (__fastcall ***__fastcall Util::FileMappingHelpers::ReadBufferFromSharedMem
   {
     if ( *a1 )
     {
-      v24 = 0LL;
+      v24.Ptr = 0LL;
       v13 = (__int64 *)(*(__int64 (__fastcall **)(__int64, __int64 *, __int64, volatile signed __int32 **))(*(_QWORD *)v8 + 16LL))(
                          v8,
                          &v27,
@@ -192,7 +192,7 @@ void (__fastcall ***__fastcall Util::FileMappingHelpers::ReadBufferFromSharedMem
         winrt::impl::as<Windows::Storage::Streams::IBufferByteAccess,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
           &v30,
           v28);
-        v24 = v30;
+        v24.Ptr = v30;
         v17 = (*(__int64 (__fastcall **)(BOOL (__stdcall *)(LPCVOID), unsigned int **))(*(_QWORD *)v30 + 24LL))(
                 v30,
                 v34);
@@ -213,7 +213,7 @@ void (__fastcall ***__fastcall Util::FileMappingHelpers::ReadBufferFromSharedMem
           winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v20);
         }
         Util::ReadContentsFromFile(a2, v34[0]);
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v24);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v24);
         if ( (char *)hFileMappingObject - 1 <= (char *)0xFFFFFFFFFFFFFFFDLL )
         {
           CloseHandle(hFileMappingObject);

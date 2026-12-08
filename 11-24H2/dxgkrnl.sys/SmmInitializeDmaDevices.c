@@ -42,7 +42,7 @@ __int64 __fastcall SmmInitializeDmaDevices(struct SYSMM_ADAPTER *a1, __int64 a2,
       v9 = *((_QWORD *)a1 + 49) + 24LL * i;
       if ( *(_QWORD *)v9 )
       {
-        WdLogSingleEntry0(1LL);
+        WdLogSingleEntry0(1LL, a2, a3, a4);
         WdLogGlobalForLineNumber = 236;
         DxgkLogInternalTriageEvent(
           0LL,

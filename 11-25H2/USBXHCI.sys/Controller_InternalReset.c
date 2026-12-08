@@ -204,7 +204,7 @@ int __fastcall Controller_InternalReset(__int64 a1, __int64 a2, __int64 a3)
           "During controller reset recovery, controller start timed out",
           0LL,
           0LL);
-        Controller_ReportFatalErrorEx(a1, 4LL, 4104LL, 0LL, v12, 0LL, 0LL, 0LL);
+        Controller_ReportFatalErrorEx(a1, 4u, 4104, 0LL, v12, 0LL, 0LL, 0LL);
       }
     }
     else
@@ -228,7 +228,7 @@ int __fastcall Controller_InternalReset(__int64 a1, __int64 a2, __int64 a3)
         "During controller reset recovery, controller reset timed out",
         0LL,
         0LL);
-      Controller_ReportFatalErrorEx(a1, 4LL, 4103LL, 0LL, v4, 0LL, 0LL, 0LL);
+      Controller_ReportFatalErrorEx(a1, 4u, 4103, 0LL, v4, 0LL, 0LL, 0LL);
       LODWORD(v12) = v4;
     }
   }
@@ -253,7 +253,7 @@ int __fastcall Controller_InternalReset(__int64 a1, __int64 a2, __int64 a3)
       "During controller reset recovery, controller stop timed out",
       0LL,
       0LL);
-    Controller_ReportFatalErrorEx(a1, 4LL, 4107LL, 0LL, v12, 0LL, 0LL, 0LL);
+    Controller_ReportFatalErrorEx(a1, 4u, 4107, 0LL, v12, 0LL, 0LL, 0LL);
   }
   v19 = *(_QWORD *)(a1 + 144);
   if ( (int)v12 < 0 )

@@ -8,25 +8,27 @@
 
 bool __fastcall SystemSettings::DataModel::MagnifierDisplayTech::PathSourcesAreSame(
         _DWORD *a1,
-        _DWORD *a2,
+        DISPLAYCONFIG_PATH_INFO *a2,
         __int64 *a3)
 {
   int v3; // eax
-  int v4; // edx
+  int modeInfoIdx; // edx
   __int64 *v6; // rdx
   __int64 v7; // r9
   unsigned __int64 SourceMode; // rax
   __int64 v9; // r10
 
-  if ( *a1 == *a2 && a1[1] == a2[1] && a1[2] == a2[2] )
+  if ( *a1 == a2->sourceInfo.adapterId.LowPart
+    && a1[1] == a2->sourceInfo.adapterId.HighPart
+    && a1[2] == a2->sourceInfo.id )
   {
     return 1;
   }
   v3 = (unsigned __int16)a1[3];
   if ( v3 != 0xFFFF )
   {
-    v4 = (unsigned __int16)a2[3];
-    if ( v4 != 0xFFFF && v3 == v4 )
+    modeInfoIdx = (unsigned __int16)a2->sourceInfo.modeInfoIdx;
+    if ( modeInfoIdx != 0xFFFF && v3 == modeInfoIdx )
     {
       return 1;
     }

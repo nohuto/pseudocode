@@ -19,7 +19,7 @@ __int64 __fastcall CSession::GetLockScreenDesktop(__int64 a1, struct _WLSM_GLOBA
   CreativeFramework::Policy *v5; // rcx
   bool IsContentDeliveryPolicyEnforced; // si
   CMachine *v7; // rcx
-  CMachine *v8; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
   unsigned __int16 v9; // dx
   __int64 v11; // [rsp+40h] [rbp+8h] BYREF
   unsigned int v12; // [rsp+48h] [rbp+10h] BYREF
@@ -45,23 +45,23 @@ __int64 __fastcall CSession::GetLockScreenDesktop(__int64 a1, struct _WLSM_GLOBA
   if ( v12 )
   {
     v8 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x4000) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       return 0LL;
     }
     v9 = 88;
 LABEL_13:
-    WPP_SF_(*((_QWORD *)v8 + 2), v9, (__int64)&WPP_06cd2323e91d3fe9f3ca9c8950c8fc2c_Traceguids);
+    WPP_SF_(v8->Logger, v9, (__int64)&WPP_06cd2323e91d3fe9f3ca9c8950c8fc2c_Traceguids);
     return 0LL;
   }
   if ( IsContentDeliveryPolicyEnforced && v2 && v4 )
   {
     v8 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CMachine *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x4000) == 0
+      || WPP_GLOBAL_Control->Level < 4u )
     {
       return 0LL;
     }

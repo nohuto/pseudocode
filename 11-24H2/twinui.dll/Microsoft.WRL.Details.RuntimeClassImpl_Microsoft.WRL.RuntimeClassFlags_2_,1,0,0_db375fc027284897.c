@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   const struct _GUID *v11; // rcx
   __int64 v12; // r10
   const struct _GUID *v13; // r9
-  _DWORD *v14; // r9
+  struct _GUID *v14; // r9
   __int64 v15; // r10
 
   *a3 = 0LL;

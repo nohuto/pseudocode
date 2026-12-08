@@ -36,7 +36,9 @@ __int64 __fastcall lambda_e5de096e72d24c347efd3ae2652dd6e2_::operator()(__int64 
   v3 = v2;
   if ( v2 >= 0 )
   {
-    AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList(v11, *(__int64 ***)(a1 + 8));
+    AudioPumpDspResourceTokenFromTokenList = TryGetAudioPumpDspResourceTokenFromTokenList(
+                                               (struct _GUID *)v11,
+                                               *(__int64 ***)(a1 + 8));
     v5 = AudioPumpDspResourceTokenFromTokenList[1];
     AudioPumpDspResourceTokenFromTokenList[1] = 0LL;
     v10 = v5;

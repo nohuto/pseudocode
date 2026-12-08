@@ -28,7 +28,7 @@ __int64 __fastcall HamSrvTerminateActivityHost(
   int v7; // r14d
   int v10; // r12d
   __int64 *v11; // r13
-  unsigned int v12; // r15d
+  int v12; // r15d
   int v13; // ebx
   __int64 v14; // rax
   unsigned __int64 v15; // rbx

@@ -17,7 +17,7 @@ __int64 __fastcall CEnumerableObjectCollection::AddObject(CEnumerableObjectColle
   __int64 v7; // rax
   unsigned __int64 v8; // rsi
   __int64 v9; // rdx
-  _QWORD *v10; // rdx
+  struct IUnknown **v10; // rdx
   void *v12; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = *((int *)this + 7);
@@ -82,7 +82,7 @@ LABEL_11:
                (void *)v2),
         v5 >= 0) )
   {
-    v10 = (_QWORD *)(*(_QWORD *)v3 + 8 * (*((_QWORD *)v3 + 1))++);
+    v10 = (struct IUnknown **)(*(_QWORD *)v3 + 8 * (*((_QWORD *)v3 + 1))++);
     if ( v10 )
     {
       *v10 = a2;

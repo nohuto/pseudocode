@@ -30,7 +30,7 @@ __int64 __fastcall PspStorageEmptyArray(unsigned __int64 *BugCheckParameter2, un
       BugCheckParameter2[1] = 1LL;
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+        ExfTryToWakePushLock((_EX_RUNDOWN_REF *)BugCheckParameter2);
       }
       KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

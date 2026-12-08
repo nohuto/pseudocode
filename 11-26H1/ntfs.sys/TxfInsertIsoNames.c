@@ -57,9 +57,9 @@ char __fastcall TxfInsertIsoNames(
   {
     RtlInitializeGenericTableAvl(
       (PRTL_AVL_TABLE)(TableContext + 120),
-      TxfCompareIsoNames,
-      TxfAllocateTableSpace,
-      TxfFreeTableSpace,
+      (PRTL_AVL_COMPARE_ROUTINE)TxfCompareIsoNames,
+      (PRTL_AVL_ALLOCATE_ROUTINE)TxfAllocateTableSpace,
+      (PRTL_AVL_FREE_ROUTINE)TxfFreeTableSpace,
       (PVOID)TableContext);
   }
   LOBYTE(inserted) = FsRtlCurrentOplock((POPLOCK)(a2 + 88));

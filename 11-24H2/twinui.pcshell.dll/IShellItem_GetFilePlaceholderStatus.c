@@ -52,7 +52,7 @@ __int64 __fastcall IShellItem_GetFilePlaceholderStatus(struct IShellItem *a1, un
   if ( As >= 0 )
   {
     v9 = PKEY_FilePlaceholderStatus;
-    As = wil::PropertyStoreHelperBase<IPropertyStore>::GetAsUInt32<_tagpropertykey>(&v11, (__int128 *)&v9, a2);
+    As = wil::PropertyStoreHelperBase<IPropertyStore>::GetAsUInt32<_tagpropertykey>(&v11, &v9, a2);
     v6 = As;
     if ( As == -2147023728 )
     {

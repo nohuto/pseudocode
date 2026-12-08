@@ -20,7 +20,7 @@ __int64 __fastcall RaidUnitSetSystemPowerIrp(char *Context, PIRP Irp)
   unsigned int EaLength; // edx
   char v8; // cl
   REQUEST_POWER_COMPLETE *v9; // rbp
-  PIRP v10; // r14
+  void *v10; // r14
   unsigned __int64 v11; // r8
   signed __int32 v12; // eax
   signed __int32 v13; // ett
@@ -94,14 +94,14 @@ LABEL_4:
     {
       StorpTelemetryLogUnitS4WhenAdaptiveIdleEngaged((__int64)Context);
     }
-    v9 = (REQUEST_POWER_COMPLETE *)&RaidUnitSetDevicePowerCompletionRoutine;
+    v9 = (REQUEST_POWER_COMPLETE *)RaidUnitSetDevicePowerCompletionRoutine;
     v10 = Irp;
     Irp->Tail.Overlay.CurrentStackLocation->Control |= 1u;
   }
   else
   {
-    v9 = RaidUnitDeviceStackPowerUpCompletion;
-    v10 = (PIRP)Context;
+    v9 = (REQUEST_POWER_COMPLETE *)RaidUnitDeviceStackPowerUpCompletion;
+    v10 = Context;
   }
   v11 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 6;
   v12 = *(_DWORD *)(v11 + *((_QWORD *)Context + 5));
@@ -126,7 +126,7 @@ LABEL_9:
   }
   else if ( *((_DWORD *)Context + 14) != 6
          && (*((_DWORD *)Context + 14) != 7
-          || (int)RaUnitCheckRemoveStateForDisabled((unsigned int)(*((_DWORD *)Context + 14) - 6), (__int64)Irp) >= 0) )
+          || (int)RaUnitCheckRemoveStateForDisabled((unsigned int)(*((_DWORD *)Context + 14) - 6), Irp) >= 0) )
   {
     goto LABEL_13;
   }

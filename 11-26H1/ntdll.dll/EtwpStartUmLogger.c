@@ -173,14 +173,8 @@ LABEL_4:
     {
       InputBuffer = *((_WORD *)inited + 10);
       OutputBuffer = 0LL;
-      ReturnLength = TraceBufferPool;
-      TraceBufferPool = NtTraceControl(
-                          (ETWTRACECONTROLCODE)(TraceBufferPool + 39),
-                          &InputBuffer,
-                          2u,
-                          &OutputBuffer,
-                          8u,
-                          &ReturnLength);
+      ReturnLength = 0;
+      TraceBufferPool = NtTraceControl(EtwRegisterPrivateSession, &InputBuffer, 2u, &OutputBuffer, 8u, &ReturnLength);
       if ( TraceBufferPool )
       {
         goto LABEL_45;
@@ -202,7 +196,7 @@ LABEL_4:
     }
     EtwpGetUmLoggerInfoFromContext(a4, (__int64)inited, &InputBuffer);
     _InterlockedExchange64((volatile __int64 *)(v20 + EtwpLoggerArray), (__int64)inited);
-    EtwpSendSessionNotification(inited, 5LL);
+    EtwpSendSessionNotification((__int64)inited, 5, 0);
 LABEL_34:
     _InterlockedDecrement((volatile signed __int32 *)(v20 + EtwpLoggerArray + 8));
     if ( !TraceBufferPool )

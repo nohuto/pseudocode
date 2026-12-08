@@ -243,7 +243,7 @@ __int64 __fastcall EtwpStartLogger(__int64 a1, __int64 a2)
      || (*(_DWORD *)(a2 + 112) & 2) != 0
      || (*(_DWORD *)(a2 + 64) & 0x2000000) != 0
      || !memcmp((const void *)(a2 + 24), &SystemTraceControlGuid, 0x10uLL)
-     || !memcmp((const void *)(a2 + 24), CKCLGuid, 0x10uLL)
+     || !memcmp((const void *)(a2 + 24), &CKCLGuid, 0x10uLL)
      || (v5 & 4) != 0) )
   {
     goto LABEL_56;
@@ -370,7 +370,7 @@ LABEL_75:
   v18 = v74;
   v19 = *(_QWORD *)(v74 + 712);
   v77 = v19;
-  if ( !memcmp(&Uuid, &SystemTraceControlGuid, 0x10uLL) || !memcmp(&Uuid, CKCLGuid, 0x10uLL) )
+  if ( !memcmp(&Uuid, &SystemTraceControlGuid, 0x10uLL) || !memcmp(&Uuid, &CKCLGuid, 0x10uLL) )
   {
     RtlFreeAnsiString(&DestinationString);
     if ( !memcmp(&Uuid, &SystemTraceControlGuid, 0x10uLL) )
@@ -432,7 +432,7 @@ LABEL_128:
     FileName = -1073741801;
     goto LABEL_57;
   }
-  if ( !memcmp(&Uuid, AuditLoggerGuid, 0x10uLL) )
+  if ( !memcmp(&Uuid, &AuditLoggerGuid, 0x10uLL) )
   {
     if ( (v5 & 0x1000000) != 0 )
     {
@@ -451,7 +451,7 @@ LABEL_128:
     }
     goto LABEL_128;
   }
-  if ( !wcsicmp(DestinationString.Buffer, L"Eventlog-Security") && memcmp(&Uuid, AuditLoggerGuid, 0x10uLL) )
+  if ( !wcsicmp(DestinationString.Buffer, L"Eventlog-Security") && memcmp(&Uuid, &AuditLoggerGuid, 0x10uLL) )
   {
     goto LABEL_75;
   }
@@ -570,7 +570,7 @@ LABEL_98:
   if ( (*(_DWORD *)(a2 + 64) & 0x2000000) != 0 && v20 == 8 )
   {
     if ( *(int *)(a2 + 112) < 0
-      || (FileName = EtwpCheckGuidAccess((unsigned int *)&SystemTraceControlGuid, 0x80u, 0LL), FileName >= 0) )
+      || (FileName = EtwpCheckGuidAccess(&SystemTraceControlGuid.Data1, 0x80u, 0LL), FileName >= 0) )
     {
       v34 = 2;
       v70 = 2;

@@ -13,19 +13,19 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  _DWORD *v2; // rcx
+  struct _GUID *v2; // rcx
   _QWORD *v3; // r8
   __int64 v4; // r11
   const struct _GUID *v5; // rcx
   _QWORD *v6; // r8
   __int64 v7; // r9
-  _DWORD *v8; // r10
+  struct _GUID *v8; // r10
   __int64 v9; // r11
   __int64 result; // rax
-  _DWORD *v11; // r10
+  struct _GUID *v11; // r10
   _DWORD *v12; // r10
 
-  if ( InlineIsEqualGUID(a2, &GUID_8b97f5ac_023f_43c2_ad4b_d94aa08582bd) )
+  if ( InlineIsEqualGUID((struct _GUID *)a2, &GUID_8b97f5ac_023f_43c2_ad4b_d94aa08582bd) )
   {
     goto LABEL_9;
   }

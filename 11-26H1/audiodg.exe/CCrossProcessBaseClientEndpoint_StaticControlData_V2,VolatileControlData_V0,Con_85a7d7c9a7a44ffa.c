@@ -32,7 +32,7 @@ __int64 __fastcall CCrossProcessBaseClientEndpoint<StaticControlData_V2,Volatile
   _RTL_CRITICAL_SECTION *v9; // rbx
   unsigned int v10; // esi
   __int64 v11; // rdx
-  __int64 v12; // rbx
+  struct IAudioProcessingObject *v12; // rbx
   int v13; // eax
   __int64 v14; // r9
   __int64 v15; // rdx
@@ -65,7 +65,7 @@ __int64 __fastcall CCrossProcessBaseClientEndpoint<StaticControlData_V2,Volatile
   void *v43; // rcx
   void *v44; // rax
   __int64 v45; // r8
-  __int64 v46; // [rsp+20h] [rbp-20h] BYREF
+  struct IAudioProcessingObject *v46; // [rsp+20h] [rbp-20h] BYREF
   __int64 v47; // [rsp+28h] [rbp-18h] BYREF
   _RTL_CRITICAL_SECTION *v48; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
@@ -93,13 +93,20 @@ LABEL_5:
     goto LABEL_5;
   }
   v46 = 0LL;
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(&v46, a2);
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)(a1 + 24), a4);
-  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)(a1 + 32), a5);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)&v46, (struct IAudioProcessingObject *)a2);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    (__int64 *)(a1 + 24),
+    (struct IAudioProcessingObject *)a4);
+  wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=(
+    (__int64 *)(a1 + 32),
+    (struct IAudioProcessingObject *)a5);
   v47 = 0LL;
   v50 = 0;
   v12 = v46;
-  v13 = (*(__int64 (__fastcall **)(__int64, int *, __int64 *))(*(_QWORD *)v46 + 32LL))(v46, &v50, &v47);
+  v13 = ((__int64 (__fastcall *)(struct IAudioProcessingObject *, int *, __int64 *))v46->lpVtbl->GetLatency)(
+          v46,
+          &v50,
+          &v47);
   v10 = v13;
   if ( v13 < 0 )
   {
@@ -112,7 +119,7 @@ LABEL_8:
       (__int64)"avcore\\audiocore\\engine\\core\\endpoint\\crossprocess\\cpbaseendpoint.cpp",
       (const char *)v14);
 LABEL_22:
-    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v46);
+    ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v46);
     goto LABEL_23;
   }
   v16 = v47;
@@ -250,7 +257,7 @@ LABEL_21:
   *(_DWORD *)(a1 + 44) = *(_DWORD *)(a1 - 320) * *(_DWORD *)(*(_QWORD *)(a1 - 328) + 220LL);
   _InterlockedExchange((volatile __int32 *)(a1 - 368), 1);
   wil::com_ptr_t<ISubmix,wil::err_returncode_policy>::operator=((__int64 *)(a1 - 352), v12);
-  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v46);
+  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v46);
   v10 = 0;
 LABEL_23:
   CSAutoLock<1>::~CSAutoLock<1>(&v48);

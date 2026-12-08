@@ -60,7 +60,7 @@ void __fastcall KeTransitionProcessorParkState(struct _KPRCB *a1, int a2)
   }
   p_ParkLock = &SchedulerSubNode->ParkLock;
   ExAcquireSpinLockExclusiveAtDpcLevel(&SchedulerSubNode->ParkLock);
-  KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 1, &v20);
+  KiAcquirePrcbLocksForIsolationUnit(a1, 1, &v20);
   if ( v6 != 3 )
   {
     if ( v6 )
@@ -106,7 +106,7 @@ LABEL_30:
     SchedulerSubNode->SoftParkRequestSet |= GroupSetMember;
     goto LABEL_7;
   }
-  KiDisarmForceParkDutyCyclingIfNecessary((__int64)a1, 1);
+  KiDisarmForceParkDutyCyclingIfNecessary(a1, 1);
   v19 = ~GroupSetMember;
   SchedulerSubNode->ForceParkRequestSet &= ~GroupSetMember;
   if ( !a2 )
@@ -164,7 +164,7 @@ LABEL_13:
       goto LABEL_12;
     }
   }
-  KiUnparkCurrentProcessor((__int64)a1, (__int64)SchedulerSubNode, &v20, v6, a2);
+  KiUnparkCurrentProcessor(a1, (__int64)SchedulerSubNode, &v20, v6, a2);
   v9 = 0;
   v11 = 1;
   v10 = 0;
@@ -212,6 +212,6 @@ LABEL_18:
   }
   if ( !v10 && !v11 && (WORD2(xmmword_140FC1C10) & 0x2000) != 0 )
   {
-    EtwTraceParkTransition((__int64)a1, a2, v6);
+    EtwTraceParkTransition(a1, a2, v6);
   }
 }

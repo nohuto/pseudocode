@@ -6,17 +6,17 @@
  *     <none>
  */
 
-__int64 __fastcall CmpPerformSiloKeyLockTrackerEnabledCheck(__int64 a1)
+__int64 __fastcall CmpPerformSiloKeyLockTrackerEnabledCheck(struct _KTHREAD *a1)
 {
-  int v1; // eax
+  int Flink; // eax
 
-  v1 = *(_DWORD *)(a1 + 8);
-  if ( (v1 & 2) != 0 )
+  Flink = (int)a1->Header.WaitListHead.Flink;
+  if ( (Flink & 2) != 0 )
   {
     return 3221225865LL;
   }
   else
   {
-    return (v1 & 1) == 0 ? 0xC00000BB : 0;
+    return (Flink & 1) == 0 ? 0xC00000BB : 0;
   }
 }

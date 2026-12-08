@@ -130,7 +130,13 @@ LABEL_12:
   {
     if ( (unsigned int)v10 < *((_DWORD *)RemoteOutputDuplMgr + 19) )
     {
-      v22 = v27(RemoteOutputDuplMgr, OUTPUTDUPL_MGR::ProcessPointerShapeChange, a5, v26, a7, a8);
+      v22 = v27(
+              RemoteOutputDuplMgr,
+              (__int64 (__usercall *)@<rax>(OUTPUTDUPL_MGR *__hidden@<rcx>, const struct _DXGKARG_SETPOINTERPOSITION *@<rdx>, const struct _DXGKARG_SETPOINTERSHAPE *@<r8>, unsigned int@<r9d>, unsigned int))OUTPUTDUPL_MGR::ProcessPointerShapeChange,
+              a5,
+              v26,
+              a7,
+              a8);
     }
     else
     {

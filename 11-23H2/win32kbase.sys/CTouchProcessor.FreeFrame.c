@@ -31,7 +31,7 @@ void __fastcall CTouchProcessor::FreeFrame(struct _KTHREAD **this, struct CPoint
   int v15; // eax
   struct CPointerInfoNode *v16; // rdx
   struct CPointerQFrame *v17; // rdx
-  _BYTE v18[104]; // [rsp+40h] [rbp-68h] BYREF
+  PERESOURCE *v18[13]; // [rsp+40h] [rbp-68h] BYREF
   __int64 v19; // [rsp+B0h] [rbp+8h] BYREF
   int v20; // [rsp+C0h] [rbp+18h] BYREF
   __int64 v21; // [rsp+C8h] [rbp+20h] BYREF
@@ -131,5 +131,5 @@ LABEL_21:
   HMAssignmentUnlockWorker((__int64 *)a2 + 32);
   CTouchProcessor::FreePointerRawDataList(this, *((struct CPointerRawData **)a2 + 29));
   NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, (char *)a2);
-  CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded((CInpLockGuardExclusiveIfNeeded *)v18);
+  CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v18);
 }

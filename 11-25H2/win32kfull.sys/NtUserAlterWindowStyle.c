@@ -22,7 +22,7 @@ __int64 __fastcall NtUserAlterWindowStyle(__int64 a1, int a2, int a3)
   v10 = v6;
   if ( v6 )
   {
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v8);
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
     v12 = CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {

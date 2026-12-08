@@ -8,9 +8,9 @@
  *     SmpLogFailureString
  */
 
-__int64 __fastcall SmpTrimPagingFileExtents(void *a1, __int64 a2)
+__int64 __fastcall SmpTrimPagingFileExtents(void *a1, _UNICODE_STRING *a2)
 {
-  __int64 v2; // rbx
+  PWCH Buffer; // rbx
   NTSTATUS v4; // eax
   unsigned __int32 v5; // edi
   _IO_STATUS_BLOCK v7; // [rsp+50h] [rbp-38h] BYREF
@@ -18,7 +18,7 @@ __int64 __fastcall SmpTrimPagingFileExtents(void *a1, __int64 a2)
   __int64 v9; // [rsp+68h] [rbp-20h]
   __int64 v10; // [rsp+70h] [rbp-18h]
 
-  v2 = 0LL;
+  Buffer = 0LL;
   v8[1] = 1;
   v8[0] = 0;
   v10 = -1LL;
@@ -30,9 +30,9 @@ __int64 __fastcall SmpTrimPagingFileExtents(void *a1, __int64 a2)
   {
     if ( a2 )
     {
-      v2 = *(_QWORD *)(a2 + 8);
+      Buffer = a2->Buffer;
     }
-    SmpLogFailureString((__int64)"SmpTrimPagingFileExtents", 4142, v2, v4);
+    SmpLogFailureString((__int64)"SmpTrimPagingFileExtents", 4142, (__int64)Buffer, v4);
   }
   return v5;
 }

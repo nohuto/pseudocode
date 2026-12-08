@@ -34,7 +34,7 @@ NTSTATUS MmIsFileSectionActive(PSECTION_OBJECT_POINTERS FsSectionPointer, ULONG 
   {
     goto LABEL_20;
   }
-  v7 = MiLockSectionControlArea((__int64 *)FsSectionPointer, 0, &OldIrql);
+  v7 = MiLockSectionControlArea(FsSectionPointer, 0, &OldIrql);
   if ( !v7 )
   {
     goto LABEL_20;
@@ -55,7 +55,7 @@ NTSTATUS MmIsFileSectionActive(PSECTION_OBJECT_POINTERS FsSectionPointer, ULONG 
 LABEL_20:
     if ( (v4 & 2) != 0 )
     {
-      v8 = MiLockSectionControlArea((__int64 *)FsSectionPointer, 1, &OldIrql);
+      v8 = MiLockSectionControlArea(FsSectionPointer, 1, &OldIrql);
       if ( v8 )
       {
         v10 = MiIsSectionActive(v8);

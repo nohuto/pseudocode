@@ -14,13 +14,13 @@
 _QWORD *__fastcall PspSetProcessForegroundBackgroundRequest(__int64 a1, char a2, char a3)
 {
   struct _KTHREAD *CurrentThread; // r15
-  volatile signed __int64 *v4; // rbp
+  _EX_RUNDOWN_REF *v4; // rbp
   unsigned int v8; // r14d
   BOOL v9; // r12d
   int v11; // ecx
 
   CurrentThread = KeGetCurrentThread();
-  v4 = (volatile signed __int64 *)(a1 + 1080);
+  v4 = (_EX_RUNDOWN_REF *)(a1 + 1080);
   --CurrentThread->KernelApcDisable;
   v8 = a3 != 0 ? 0x20000 : 0x10000;
   v9 = 1;
@@ -36,7 +36,7 @@ _QWORD *__fastcall PspSetProcessForegroundBackgroundRequest(__int64 a1, char a2,
     v9 = (v11 & (a3 != 0 ? 0x10000 : 0x20000)) != 0;
   }
   PspSetProcessPriorityByClass(a1, v9);
-  if ( (_InterlockedExchangeAdd64(v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v4, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock(v4);
   }

@@ -10,7 +10,7 @@
 
 __int64 __fastcall CDefView::SetAdvise(CDefView *this, int a2, int a3, struct IAdviseSink *a4)
 {
-  _QWORD *v7; // rdi
+  struct IAdviseSink **v7; // rdi
 
   if ( a2 != 1 )
   {
@@ -20,10 +20,10 @@ __int64 __fastcall CDefView::SetAdvise(CDefView *this, int a2, int a3, struct IA
   {
     return 2147942487LL;
   }
-  v7 = (_QWORD *)((char *)this + 992);
+  v7 = (struct IAdviseSink **)((char *)this + 992);
   if ( a4 != *((struct IAdviseSink **)this + 124) )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)this + 124);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)this + 124);
     *v7 = a4;
     if ( a4 )
     {

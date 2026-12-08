@@ -30,7 +30,7 @@ PVOID __stdcall MmAllocateNonCachedMemory(SIZE_T NumberOfBytes)
     return 0LL;
   }
   v2 = (NumberOfBytes & 0xFFF) != 0;
-  IdealNodeNumberThread = KeGetIdealNodeNumberThread((__int64)KeGetCurrentThread());
+  IdealNodeNumberThread = KeGetIdealNodeNumberThread(KeGetCurrentThread());
   PagesForMdl = (struct _MDL *)MiAllocatePagesForMdl(
                                  (__int64)&MiSystemPartition,
                                  (unsigned __int64)v4,

@@ -25,7 +25,8 @@
  *     KeWaitForSingleObject
  */
 
-char __fastcall CcUnmapVacbArray(__int64 a1, __int64 *a2, unsigned int a3, char a4, char a5, char a6)
+// local variable allocation has failed, the output may be wrong!
+char CcUnmapVacbArray(__int64 a1, __int64 *a2, unsigned int a3, char a4, char a5, char a6, ...)
 {
   int v8; // r12d
   int v9; // r13d
@@ -90,7 +91,7 @@ char __fastcall CcUnmapVacbArray(__int64 a1, __int64 *a2, unsigned int a3, char 
     v9 = 1;
     ExAcquireFastMutex((PKGUARDED_MUTEX)(a1 + 288));
   }
-  v13 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(a1 + 104), 0LL);
+  v13 = (AutoBoost *)KeAbPreAcquire(a1 + 104, 0LL, 0LL, (struct _KLOCK_ENTRIES *)a4);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 104), 0LL) )
   {
@@ -251,7 +252,7 @@ LABEL_35:
   }
   if ( (v32 & 2) != 0 || v32 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 104), v33, v32) )
   {
-    ExfReleasePushLock((_QWORD *)(a1 + 104));
+    ExfReleasePushLock((struct _LIST_ENTRY *)(a1 + 104));
   }
   KeAbPostRelease(a1 + 104);
   if ( v9 )

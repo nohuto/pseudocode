@@ -21,9 +21,9 @@ __int64 __fastcall FlpCloneNbl(
         PNET_BUFFER_LIST *a9)
 {
   int v14; // eax
-  SLIST_HEADER *FirstNetBuffer; // rcx
+  NET_BUFFER *FirstNetBuffer; // rcx
   int v16; // r14d
-  SLIST_HEADER *Alignment; // rbx
+  ULONGLONG Alignment; // rbx
   PNET_BUFFER_LIST CloneNetBufferList; // rdi
   __int64 v19; // r8
   int v20; // ebx
@@ -35,8 +35,8 @@ __int64 __fastcall FlpCloneNbl(
   _NET_BUFFER_LIST **p_Next; // [rsp+28h] [rbp-18h]
   __int64 v28; // [rsp+30h] [rbp-10h]
   int v30; // [rsp+98h] [rbp+58h]
-  SLIST_HEADER *v31; // [rsp+B0h] [rbp+70h]
-  SLIST_HEADER **v32; // [rsp+B8h] [rbp+78h]
+  NET_BUFFER *v31; // [rsp+B0h] [rbp+70h]
+  NET_BUFFER *v32; // [rsp+B8h] [rbp+78h]
 
   v26 = 0LL;
   *a9 = 0LL;
@@ -47,24 +47,24 @@ __int64 __fastcall FlpCloneNbl(
   v28 = 0LL;
   if ( (a4 & 2) != 0 )
   {
-    FirstNetBuffer = (SLIST_HEADER *)a3->FirstNetBuffer;
+    FirstNetBuffer = a3->FirstNetBuffer;
     v31 = FirstNetBuffer;
     v30 = a4 & 1;
     v16 = a4 & 4;
     while ( 1 )
     {
-      v32 = (SLIST_HEADER **)FirstNetBuffer;
+      v32 = FirstNetBuffer;
       if ( !FirstNetBuffer )
       {
         CloneNetBufferList = v26;
         *a8 = v14;
         goto LABEL_28;
       }
-      Alignment = (SLIST_HEADER *)FirstNetBuffer->Alignment;
-      FirstNetBuffer->Alignment = 0LL;
+      Alignment = FirstNetBuffer->Link.Alignment;
+      FirstNetBuffer->Link.Alignment = 0LL;
       a3->Link.Region = (ULONGLONG)FirstNetBuffer;
       CloneNetBufferList = NdisAllocateCloneNetBufferList(a3, *(NDIS_HANDLE *)(a1 + 96), 0LL, 2u);
-      *v32 = Alignment;
+      v32->Link.Alignment = Alignment;
       a3->Link.Region = (ULONGLONG)v31;
       if ( !CloneNetBufferList )
       {
@@ -81,7 +81,7 @@ __int64 __fastcall FlpCloneNbl(
         a1);
       if ( v30 )
       {
-        v20 = FlpCloneMdl((__int64)CloneNetBufferList, a5, a6, a7);
+        v20 = FlpCloneMdl(CloneNetBufferList, a5, a6, a7);
         if ( v20 < 0 )
         {
           goto LABEL_23;
@@ -96,7 +96,7 @@ __int64 __fastcall FlpCloneNbl(
       v14 = v28 + 1;
       p_Next = &CloneNetBufferList->Next;
       ++v28;
-      FirstNetBuffer = *v32;
+      FirstNetBuffer = (NET_BUFFER *)v32->Link.Alignment;
     }
     v21 = unk_140236823 < 0;
     v20 = -1073741670;
@@ -145,7 +145,7 @@ LABEL_14:
     a1);
   if ( (a4 & 1) != 0 )
   {
-    v20 = FlpCloneMdl((__int64)CloneNetBufferList, a5, a6, a7);
+    v20 = FlpCloneMdl(CloneNetBufferList, a5, a6, a7);
     if ( v20 < 0 )
     {
       goto LABEL_23;

@@ -16,7 +16,7 @@ void __fastcall lambda_8f44ff5c8977fc530aba29e054e0c967_::operator()_winrt::Wind
         __int64 *a2,
         __int64 a3)
 {
-  winrt::Windows::Foundation::IUnknown *v3; // rdi
+  __int64 *v3; // rdi
   __int64 *CurrentStatus; // rcx
   int v6; // ebx
   __int64 v7; // rcx
@@ -32,7 +32,7 @@ void __fastcall lambda_8f44ff5c8977fc530aba29e054e0c967_::operator()_winrt::Wind
   v16 = a3;
   try
   {
-    v3 = (winrt::Windows::Foundation::IUnknown *)a2;
+    v3 = a2;
     CurrentStatus = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::GetCurrentStatus(
                       a2,
                       &v17);
@@ -64,7 +64,7 @@ void __fastcall lambda_8f44ff5c8977fc530aba29e054e0c967_::operator()_winrt::Wind
       (void *)0x283,
       (__int64)"pcshell\\twinui\\dashboardmanager\\lib\\dashboardmanager.cpp",
       v9);
-    v3 = (winrt::Windows::Foundation::IUnknown *)a2;
+    v3 = a2;
   }
-  winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>(v3);
+  winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)v3);
 }

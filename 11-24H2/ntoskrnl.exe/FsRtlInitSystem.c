@@ -32,7 +32,7 @@ bool FsRtlInitSystem()
   v1 = 0LL;
   do
   {
-    ExInitializeResourceLite2((_QWORD *)(v1 + FsRtlPagingIoResources), -1);
+    ExInitializeResourceLite2((_ERESOURCE *)(v1 + FsRtlPagingIoResources), -1);
     v1 += 104LL;
     --v0;
   }

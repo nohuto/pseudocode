@@ -52,7 +52,7 @@ __int64 __fastcall NtfsWalkUpTree(
   char *v18; // rdx
   char v19; // r8
   char **v20; // rsi
-  __int16 *v21; // rdx
+  __int64 v21; // rdx
   char v22; // r13
   int v23; // eax
   __int64 v24; // rcx
@@ -224,7 +224,7 @@ LABEL_13:
 LABEL_14:
       v8 = a1;
 LABEL_15:
-      v21 = v64;
+      v21 = (__int64)v64;
       goto LABEL_16;
     }
   }
@@ -246,7 +246,7 @@ LABEL_80:
   v65 = v11;
   *v20 = 0LL;
   v9 = v67;
-  v21 = v69;
+  v21 = (__int64)v69;
   v8 = a1;
 LABEL_16:
   if ( ((*v5 - 1) & 0xFFFFFFFD) == 0 && *v13 )
@@ -321,7 +321,7 @@ LABEL_16:
   v79 = v11;
   v22 = 0;
   v61 = 0;
-  v23 = a3(v8, v9, (__int64)v21, v11, v5);
+  v23 = a3(v8, v9, v21, v11, v5);
   v25 = v23;
   v68 = v23;
   if ( v23 == 31 )

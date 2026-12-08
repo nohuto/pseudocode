@@ -12,15 +12,15 @@
  */
 
 __int64 __fastcall PnpSetDevicePropertyData(
-        __int64 a1,
-        __int64 a2,
+        PDEVICE_OBJECT a1,
+        const DEVPROPKEY *a2,
         LCID a3,
         __int64 a4,
         int a5,
         ULONG a6,
         const wchar_t *a7)
 {
-  __int64 v10; // rdi
+  PVOID DeviceNode; // rdi
   wchar_t *Buffer; // rcx
   int v12; // ebx
   __int64 v14; // rax
@@ -29,7 +29,7 @@ __int64 __fastcall PnpSetDevicePropertyData(
 
   memset_0(v16, 0, 0xAAuLL);
   *(_QWORD *)&String.Length = 0LL;
-  if ( !a1 || (v10 = *(_QWORD *)(*(_QWORD *)(a1 + 312) + 40LL)) == 0 || !*(_QWORD *)(v10 + 48) )
+  if ( !a1 || (DeviceNode = a1->DeviceObjectExtension->DeviceNode) == 0LL || !*((_QWORD *)DeviceNode + 6) )
   {
     return (unsigned int)-1073741808;
   }
@@ -49,40 +49,40 @@ __int64 __fastcall PnpSetDevicePropertyData(
   }
   v12 = PiPnpRtlSetObjectProperty(
           *(__int64 *)&PiPnpRtlCtx,
-          *(const WCHAR **)(v10 + 48),
+          *((const WCHAR **)DeviceNode + 6),
           1u,
           0LL,
           (__int64)Buffer,
-          (_DWORD *)a2,
+          a2,
           a5,
           a7,
           a6,
           0);
   if ( v12 >= 0 )
   {
-    if ( *(_DWORD *)(a2 + 16) != 2 )
+    if ( a2->pid != 2 )
     {
       goto LABEL_8;
     }
-    v14 = *(_QWORD *)a2 - *(_QWORD *)&INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data1;
-    if ( *(_QWORD *)a2 == *(_QWORD *)&INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data1 )
+    v14 = *(_QWORD *)&a2->fmtid.Data1 - *(_QWORD *)&INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data1;
+    if ( *(_QWORD *)&a2->fmtid.Data1 == *(_QWORD *)&INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data1 )
     {
-      v14 = *(_QWORD *)(a2 + 8) - *(_QWORD *)INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data4;
+      v14 = *(_QWORD *)a2->fmtid.Data4 - *(_QWORD *)INTERRUPT_CONNECTION_DATA_PKEY.fmtid.Data4;
     }
     if ( v14 )
     {
       goto LABEL_8;
     }
-    v12 = PnpSetInterruptInformation(a1, a7, a6);
+    v12 = PnpSetInterruptInformation((__int64)a1, a7, a6);
   }
   if ( v12 == -1073741275 )
   {
     v12 = -1073741772;
   }
 LABEL_8:
-  if ( *(int *)(v10 + 300) >= 773 )
+  if ( *((int *)DeviceNode + 75) >= 773 )
   {
-    PnpSetDeviceInstancePropertyChangeEvent(v10);
+    PnpSetDeviceInstancePropertyChangeEvent((__int64)DeviceNode);
   }
   return (unsigned int)v12;
 }

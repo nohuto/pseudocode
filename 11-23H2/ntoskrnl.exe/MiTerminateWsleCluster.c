@@ -313,7 +313,7 @@ LABEL_24:
       HIDWORD(v65) = v23;
       if ( v23 == (_DWORD)v65 && (v63 & 4) == 0 )
       {
-        qsort(Base, v23, 8uLL, MiTbFlushSort);
+        qsort(Base, v23, 8uLL, (int (__cdecl *)(const void *, const void *))MiTbFlushSort);
         MiCompressTbFlushList((__int64)&v62);
         v23 = HIDWORD(v65);
         if ( HIDWORD(v65) == (_DWORD)v65 )
@@ -490,7 +490,7 @@ LABEL_58:
   {
     v31 = *((_QWORD *)&v60[0] + 1);
   }
-  MiFlushTbList(&v62);
+  MiFlushTbList((__int64)&v62);
   result = v31;
   *(_QWORD *)(a1 + 8) = 0LL;
   *(_QWORD *)(a1 + 16) = 0LL;

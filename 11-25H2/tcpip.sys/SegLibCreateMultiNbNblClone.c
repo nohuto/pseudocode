@@ -19,7 +19,7 @@
 
 __int64 __fastcall SegLibCreateMultiNbNblClone(
         __int64 a1,
-        __int64 a2,
+        _NET_BUFFER_LIST *a2,
         __int64 a3,
         unsigned __int8 a4,
         unsigned __int16 *a5,
@@ -107,7 +107,7 @@ __int64 __fastcall SegLibCreateMultiNbNblClone(
   volatile signed __int16 *v88; // rax
   __int64 v89; // rax
   __int64 v90; // r8
-  __int64 v91; // rax
+  PVOID v91; // rax
   unsigned int v92; // r9d
   ULONG v93; // edx
   PVOID v94; // rax
@@ -162,7 +162,7 @@ __int64 __fastcall SegLibCreateMultiNbNblClone(
   v130 = a9;
   v139 = a10;
   v140 = a11;
-  OriginalNetBufferList = (PNET_BUFFER_LIST)a2;
+  OriginalNetBufferList = a2;
   v120 = a4;
   *(_OWORD *)AlignOffset = 0LL;
   v132 = 0LL;
@@ -196,7 +196,7 @@ __int64 __fastcall SegLibCreateMultiNbNblClone(
   {
     v18 = 0;
   }
-  v19 = *(_DWORD *)(a2 + 160);
+  v19 = (unsigned int)a2->NetBufferListInfo[2];
   v13 = v19;
   if ( v19 )
   {
@@ -219,16 +219,16 @@ LABEL_4:
         v134 = a5[12];
       }
     }
-    else if ( !*(_DWORD *)(a2 + 160) )
+    else if ( !LODWORD(a2->NetBufferListInfo[2]) )
     {
-      v91 = *(_QWORD *)(a2 + 144);
-      if ( (v91 & 0x1C) != 0 )
+      v91 = a2->NetBufferListInfo[0];
+      if ( ((unsigned __int8)v91 & 0x1C) != 0 )
       {
         LOBYTE(v125) = 1;
         v92 = (unsigned int)v91 >> 1;
-        LOBYTE(v92) = (v91 & 2) != 0;
+        LOBYTE(v92) = ((unsigned __int8)v91 & 2) != 0;
         v129 = v92;
-        if ( (v91 & 4) != 0 )
+        if ( ((unsigned __int8)v91 & 4) != 0 )
         {
           v129 = v92;
           v134 = WORD1(v91) & 0x3FF;
@@ -278,7 +278,7 @@ LABEL_4:
   v27 = OriginalNetBufferList;
   v28 = 0LL;
   v121 = 0;
-  v29 = SegLibPvtLsoInitialize((__int64)AlignOffset, (__int64)OriginalNetBufferList, v120, v25, v15, v16, v17);
+  v29 = SegLibPvtLsoInitialize((__int64)AlignOffset, OriginalNetBufferList, v120, v25, v15, v16, v17);
   if ( v29 < 0 )
   {
     goto LABEL_59;

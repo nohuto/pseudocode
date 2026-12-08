@@ -35,37 +35,36 @@ __int64 __fastcall FsRtlFastUnlockSingleShared(
   unsigned __int64 v16; // rbp
   __int64 FirstOverlappingSharedNode; // rax
   RTL_SPLAY_LINKS *v18; // r9
-  _RTL_SPLAY_LINKS *v19; // rsi
+  RTL_SPLAY_LINKS *v19; // rsi
   _RTL_SPLAY_LINKS *v20; // rax
   _RTL_SPLAY_LINKS *Parent; // r14
   _RTL_SPLAY_LINKS *v22; // r12
-  _RTL_SPLAY_LINKS **p_LeftChild; // r8
-  __int64 v24; // r8
-  _RTL_SPLAY_LINKS *v26; // rcx
+  _RTL_SPLAY_LINKS *p_LeftChild; // r8
+  _RTL_SPLAY_LINKS *v25; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v30; // eax
-  bool v31; // zf
-  unsigned __int8 v32; // al
-  struct _KPRCB *v33; // r9
-  _DWORD *v34; // r8
-  int v35; // eax
-  unsigned __int8 v36; // al
-  struct _KPRCB *v37; // r9
-  _DWORD *v38; // r8
-  int v39; // eax
-  unsigned __int64 v40[11]; // [rsp+30h] [rbp-58h] BYREF
-  _RTL_SPLAY_LINKS *v41; // [rsp+90h] [rbp+8h] BYREF
-  _RTL_SPLAY_LINKS *v42; // [rsp+98h] [rbp+10h]
-  __int64 v43; // [rsp+A0h] [rbp+18h] BYREF
-  _RTL_SPLAY_LINKS **v44; // [rsp+A8h] [rbp+20h]
+  int v29; // eax
+  bool v30; // zf
+  unsigned __int8 v31; // al
+  struct _KPRCB *v32; // r9
+  _DWORD *v33; // r8
+  int v34; // eax
+  unsigned __int8 v35; // al
+  struct _KPRCB *v36; // r9
+  _DWORD *v37; // r8
+  int v38; // eax
+  unsigned __int64 v39[11]; // [rsp+30h] [rbp-58h] BYREF
+  _RTL_SPLAY_LINKS *v40; // [rsp+90h] [rbp+8h] BYREF
+  _RTL_SPLAY_LINKS *v41; // [rsp+98h] [rbp+10h]
+  unsigned __int64 v42; // [rsp+A0h] [rbp+18h] BYREF
+  _RTL_SPLAY_LINKS **v43; // [rsp+A8h] [rbp+20h]
 
-  v44 = a4;
-  v42 = a2;
+  v43 = a4;
+  v41 = a2;
   v9 = *a3;
   v10 = a1 + 24;
-  v40[0] = *a3;
+  v39[0] = *a3;
   v13 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 24));
   v14 = *(_QWORD *)(v10 + 8);
   v15 = 0;
@@ -74,40 +73,40 @@ __int64 __fastcall FsRtlFastUnlockSingleShared(
   {
     goto LABEL_27;
   }
-  v43 = (__int64)*a4 + v9 - 1;
-  FirstOverlappingSharedNode = FsRtlFindFirstOverlappingSharedNode(v14, v40, (unsigned __int64 *)&v43, 0LL, 0LL);
+  v42 = (unsigned __int64)*a4 + v9 - 1;
+  FirstOverlappingSharedNode = FsRtlFindFirstOverlappingSharedNode(v14, v39, &v42, 0LL, 0LL);
   v18 = (RTL_SPLAY_LINKS *)FirstOverlappingSharedNode;
   if ( !FirstOverlappingSharedNode )
   {
     goto LABEL_27;
   }
-  v19 = (_RTL_SPLAY_LINKS *)(FirstOverlappingSharedNode - 24);
+  v19 = (RTL_SPLAY_LINKS *)(FirstOverlappingSharedNode - 24);
   v20 = 0LL;
   Parent = v19->Parent;
   v22 = v19;
-  v41 = 0LL;
+  v40 = 0LL;
   if ( Parent )
   {
     while ( 1 )
     {
-      if ( Parent[1].LeftChild == v42 && Parent[1].RightChild == a5 && HIDWORD(Parent[1].Parent) == a6 )
+      if ( Parent[1].LeftChild == v41 && Parent[1].RightChild == a5 && HIDWORD(Parent[1].Parent) == a6 )
       {
-        p_LeftChild = &Parent->LeftChild;
-        if ( Parent->LeftChild == (_RTL_SPLAY_LINKS *)v9 && Parent->RightChild == *v44 )
+        p_LeftChild = (_RTL_SPLAY_LINKS *)&Parent->LeftChild;
+        if ( Parent->LeftChild == (_RTL_SPLAY_LINKS *)v9 && Parent->RightChild == *v43 )
         {
           break;
         }
       }
       if ( Parent->LeftChild <= (_RTL_SPLAY_LINKS *)v9 )
       {
-        v26 = Parent[2].Parent;
+        v25 = Parent[2].Parent;
         v22 = Parent;
         Parent = Parent->Parent;
-        if ( v20 < v26 )
+        if ( v20 < v25 )
         {
-          v20 = v26;
+          v20 = v25;
         }
-        v41 = v20;
+        v40 = v20;
         if ( Parent )
         {
           continue;
@@ -115,9 +114,9 @@ __int64 __fastcall FsRtlFastUnlockSingleShared(
       }
       goto LABEL_27;
     }
-    if ( (_RTL_SPLAY_LINKS **)v42[5].Parent == p_LeftChild )
+    if ( v41[5].Parent == p_LeftChild )
     {
-      v42[5].Parent = 0LL;
+      v41[5].Parent = 0LL;
     }
     if ( v22->Parent == v19[2].Parent )
     {
@@ -130,17 +129,17 @@ __int64 __fastcall FsRtlFastUnlockSingleShared(
       {
         *(_QWORD *)(v10 + 8) = RtlDelete(v18);
         ExFreeToNPagedLookasideList(&FsRtlLockTreeNodeLookasideList, v19);
-        p_LeftChild = &Parent->LeftChild;
+        p_LeftChild = (_RTL_SPLAY_LINKS *)&Parent->LeftChild;
         v19 = 0LL;
       }
-      if ( *(_RTL_SPLAY_LINKS **)a1 == *p_LeftChild )
+      if ( *(_RTL_SPLAY_LINKS **)a1 == p_LeftChild->Parent )
       {
         FsRtlPrivateResetLowestLockOffset((__int64 *)a1);
       }
     }
     if ( v19 )
     {
-      FsRtlSplitLocks((__int64)v19, v22, (unsigned __int64 *)&Parent[2], &v41);
+      FsRtlSplitLocks(v19, v22, Parent + 2, &v40);
     }
     if ( !a8 && *(_QWORD *)(a1 + 16) )
     {
@@ -155,10 +154,10 @@ __int64 __fastcall FsRtlFastUnlockSingleShared(
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v30 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v16 + 1));
-          v31 = (v30 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v30;
-          if ( v31 )
+          v29 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v16 + 1));
+          v30 = (v29 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v29;
+          if ( v30 )
           {
             KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
@@ -171,23 +170,22 @@ __int64 __fastcall FsRtlFastUnlockSingleShared(
     ExFreeToNPagedLookasideList(&FsRtlSharedLockLookasideList, Parent);
     if ( a9 && *(_QWORD *)(v10 + 24) )
     {
-      LOBYTE(v24) = v16;
-      FsRtlPrivateCheckWaitingLocks(a1, v10, v24);
+      FsRtlPrivateCheckWaitingLocks(a1, v10, v16);
     }
     KxReleaseSpinLock((volatile signed __int64 *)v10);
     if ( (_DWORD)KiIrqlFlags )
     {
-      v32 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v32 <= 0xFu && (unsigned __int8)v16 <= 0xFu && v32 >= 2u )
+      v31 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v31 <= 0xFu && (unsigned __int8)v16 <= 0xFu && v31 >= 2u )
       {
-        v33 = KeGetCurrentPrcb();
-        v34 = v33->SchedulerAssist;
-        v35 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v16 + 1));
-        v31 = (v35 & v34[5]) == 0;
-        v34[5] &= v35;
-        if ( v31 )
+        v32 = KeGetCurrentPrcb();
+        v33 = v32->SchedulerAssist;
+        v34 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v16 + 1));
+        v30 = (v34 & v33[5]) == 0;
+        v33[5] &= v34;
+        if ( v30 )
         {
-          KiRemoveSystemWorkPriorityKick((__int64)v33);
+          KiRemoveSystemWorkPriorityKick((__int64)v32);
         }
       }
     }
@@ -198,17 +196,17 @@ LABEL_27:
     KxReleaseSpinLock((volatile signed __int64 *)v10);
     if ( (_DWORD)KiIrqlFlags )
     {
-      v36 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v36 <= 0xFu && (unsigned __int8)v16 <= 0xFu && v36 >= 2u )
+      v35 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v35 <= 0xFu && (unsigned __int8)v16 <= 0xFu && v35 >= 2u )
       {
-        v37 = KeGetCurrentPrcb();
-        v38 = v37->SchedulerAssist;
-        v39 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v16 + 1));
-        v31 = (v39 & v38[5]) == 0;
-        v38[5] &= v39;
-        if ( v31 )
+        v36 = KeGetCurrentPrcb();
+        v37 = v36->SchedulerAssist;
+        v38 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v16 + 1));
+        v30 = (v38 & v37[5]) == 0;
+        v37[5] &= v38;
+        if ( v30 )
         {
-          KiRemoveSystemWorkPriorityKick((__int64)v37);
+          KiRemoveSystemWorkPriorityKick((__int64)v36);
         }
       }
     }

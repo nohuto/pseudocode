@@ -15,10 +15,10 @@
  *     PsGetCurrentServerSiloGlobals
  */
 
-__int64 __fastcall CmpCompareCompressedName(__int64 a1, unsigned __int8 *a2, unsigned __int16 a3, char a4)
+__int64 CmpCompareCompressedName(UNICODE_STRING *a1, unsigned __int8 *a2, unsigned __int16 a3, char a4, ...)
 {
   unsigned __int16 v5; // r11
-  unsigned __int16 *v7; // rdi
+  wchar_t *Buffer; // rdi
   unsigned __int16 v9; // r9
   unsigned int v10; // r10d
   _QWORD *CurrentServerSiloGlobals; // rax
@@ -26,13 +26,13 @@ __int64 __fastcall CmpCompareCompressedName(__int64 a1, unsigned __int8 *a2, uns
   _QWORD *v14; // rax
   unsigned __int16 v15; // r10
 
-  v5 = *(_WORD *)a1 >> 1;
-  v7 = *(unsigned __int16 **)(a1 + 8);
+  v5 = a1->Length >> 1;
+  Buffer = a1->Buffer;
   if ( v5 )
   {
     while ( a3 )
     {
-      v9 = *v7++;
+      v9 = *Buffer++;
       v10 = *a2++;
       if ( v9 != (_WORD)v10 )
       {

@@ -1110,7 +1110,7 @@ LABEL_28:
         --v54->KernelApcDisable;
         v30 = (unsigned int *)Object;
         ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-        SepCopyTokenIntegrity((__int64)v30, (__int64)&Src);
+        SepCopyTokenIntegrity((__int64)v30, &Src);
         Sid = (unsigned __int8 *)Src.Sid;
         v56 = 4 * *((unsigned __int8 *)Src.Sid + 1) + 24;
         *v14 = v56;

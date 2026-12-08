@@ -9,5 +9,5 @@
 void __fastcall CDecodeStream::~CDecodeStream(CDecodeStream *this)
 {
   *(_QWORD *)this = &CDecodeStream::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

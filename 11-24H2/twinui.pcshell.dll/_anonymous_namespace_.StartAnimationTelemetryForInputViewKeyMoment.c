@@ -13,7 +13,7 @@
 // Hidden C++ exception states: #wind=1
 __int64 *__fastcall anonymous_namespace_::StartAnimationTelemetryForInputViewKeyMoment(__int64 *a1, int a2)
 {
-  __int64 *v3; // rax
+  struct IUnknown *v3; // rax
   _BYTE v5[8]; // [rsp+28h] [rbp-28h] BYREF
   __int64 *v6; // [rsp+30h] [rbp-20h]
   __int128 v7; // [rsp+38h] [rbp-18h] BYREF
@@ -34,10 +34,10 @@ __int64 *__fastcall anonymous_namespace_::StartAnimationTelemetryForInputViewKey
     *(_QWORD *)&v7 = 0x440E31E26F72162CLL;
     *((_QWORD *)&v7 + 1) = 0x104929669644E890LL;
   }
-  v3 = (__int64 *)winrt::WindowsUdk::UI::Composition::AnimationLastFrameTelemetry::GetForScenario(
-                    (const struct winrt::guid *)v5,
-                    &v7);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a1, v3);
+  v3 = (struct IUnknown *)winrt::WindowsUdk::UI::Composition::AnimationLastFrameTelemetry::GetForScenario(
+                            (const struct winrt::guid *)v5,
+                            &v7);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((RTL_SRWLOCK *)a1, v3);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v5);
 LABEL_6:
   if ( *a1 )

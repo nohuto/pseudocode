@@ -20,7 +20,7 @@
  *     ZwSetEvent
  */
 
-__int64 __fastcall RtlQueryProcessHeapInformation(__int64 a1)
+__int64 __fastcall RtlQueryProcessHeapInformation(PRTL_DEBUG_INFORMATION a1)
 {
   char *DebugInfo; // rax
   char *v3; // r14
@@ -29,7 +29,7 @@ __int64 __fastcall RtlQueryProcessHeapInformation(__int64 a1)
   char *v7; // rsi
   unsigned int v8; // r15d
   __int64 v9; // rsi
-  __int64 v10; // rax
+  PVOID SpecificHeap; // rax
   __int64 v11; // rcx
   int v12; // eax
   unsigned int v13; // r13d
@@ -41,7 +41,7 @@ __int64 __fastcall RtlQueryProcessHeapInformation(__int64 a1)
   wchar_t *v19; // rcx
   unsigned int v20; // ecx
   __int64 v21; // rdx
-  int v22; // ecx
+  ULONG Flags; // ecx
   signed __int32 LockCount; // ebx
   void *LockSemaphore; // r10
   __int64 v25; // rdx
@@ -57,40 +57,40 @@ __int64 __fastcall RtlQueryProcessHeapInformation(__int64 a1)
   _QWORD v35[4]; // [rsp+A8h] [rbp-B8h] BYREF
   _QWORD HeapInformation[2]; // [rsp+C8h] [rbp-98h] BYREF
   int v37; // [rsp+D8h] [rbp-88h]
-  __int64 (__fastcall *v38)(); // [rsp+E0h] [rbp-80h]
+  __int64 (__fastcall *v38)(__int64, __int64); // [rsp+E0h] [rbp-80h]
   _QWORD *v39; // [rsp+E8h] [rbp-78h]
   unsigned int v40; // [rsp+170h] [rbp+10h] BYREF
   __int64 v41; // [rsp+180h] [rbp+20h]
 
-  *(_QWORD *)(a1 + 152) = NtCurrentPeb()->ProcessHeap;
-  DebugInfo = RtlpCommitQueryDebugInfo((_QWORD *)a1, 8u);
+  a1->ProcessHeap = NtCurrentPeb()->ProcessHeap;
+  DebugInfo = RtlpCommitQueryDebugInfo(a1, 8u);
   v3 = DebugInfo;
   if ( !DebugInfo )
   {
     return 3221225495LL;
   }
   *(_DWORD *)DebugInfo = 0;
-  *(_QWORD *)(a1 + 112) = DebugInfo;
+  a1->Heaps = DebugInfo;
   RtlEnterCriticalSection(&RtlpProcessHeapsListLock);
-  v28 = RtlpEnumProcessHeaps((__int64 (__fastcall *)(void *, __int64))RtlpQueryProcessEnumHeapsRoutine, a1, 2);
+  v28 = RtlpEnumProcessHeaps((__int64 (__fastcall *)(void *, __int64))RtlpQueryProcessEnumHeapsRoutine, (__int64)a1, 2);
   if ( v28 < 0 )
   {
-    *(_QWORD *)(a1 + 112) = 0LL;
+    a1->Heaps = 0LL;
     goto LABEL_33;
   }
-  if ( (*(_BYTE *)(a1 + 64) & 8) == 0 )
+  if ( (a1->Flags & 8) == 0 )
   {
 LABEL_33:
     if ( v28 >= 0 )
     {
-      v22 = *(_DWORD *)(a1 + 64);
-      if ( (v22 & 0x210) != 0 )
+      Flags = a1->Flags;
+      if ( (Flags & 0x210) != 0 )
       {
         HeapInformation[0] = -1LL;
-        HeapInformation[1] = *(_QWORD *)(a1 + 128);
+        HeapInformation[1] = a1->SpecificHeap;
         v38 = RtlpWalkCallbackRoutine;
         v39 = v35;
-        v37 = (v22 & 0x10) != 0 ? 5 : 3;
+        v37 = (Flags & 0x10) != 0 ? 5 : 3;
         v35[0] = a1;
         v35[1] = v3;
         v35[2] = 0LL;
@@ -111,8 +111,8 @@ LABEL_10:
     {
       v9 = (__int64)&v3[96 * v8 + 8];
       v32 = v9;
-      v10 = *(_QWORD *)(a1 + 128);
-      if ( !v10 || v10 == *(_QWORD *)v9 )
+      SpecificHeap = a1->SpecificHeap;
+      if ( !SpecificHeap || SpecificHeap == *(PVOID *)v9 )
       {
         v11 = *(_QWORD *)v9;
         v41 = v11;
@@ -125,7 +125,7 @@ LABEL_10:
           *(_DWORD *)(v9 + 32) = v12 + 129;
           v13 += 9288;
         }
-        v14 = RtlpCommitQueryDebugInfo((_QWORD *)a1, v13);
+        v14 = RtlpCommitQueryDebugInfo(a1, v13);
         v15 = v14;
         v31 = v14;
         if ( !v14 )
@@ -192,7 +192,7 @@ LABEL_10:
     }
     goto LABEL_33;
   }
-  v6 = RtlpCommitQueryDebugInfo((_QWORD *)a1, 0x60u);
+  v6 = RtlpCommitQueryDebugInfo(a1, 0x60u);
   v7 = v6;
   v32 = (__int64)v6;
   if ( v6 )

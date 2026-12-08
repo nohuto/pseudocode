@@ -218,7 +218,7 @@ LABEL_16:
     }
     else
     {
-      v14 = DpiFdoCreateChildDescriptor(v23, v22, 0, (int *)&v29, (__int64)&v30, 0);
+      v14 = DpiFdoCreateChildDescriptor(v23, v22, 0, (int *)&v29, &v30, 0);
       if ( v14 < 0 )
       {
         v3 = 0x80000000;

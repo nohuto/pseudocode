@@ -93,7 +93,7 @@ __int64 __fastcall MmSetPfnListInfo(__int64 a1, unsigned __int64 *a2, int a3)
   v52 = CurrentThread;
   _disable();
   AbEntrySummary = v11->AbEntrySummary;
-  if ( v11->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, (__int64)v11)) != 0 )
+  if ( v11->AbEntrySummary || (AbEntrySummary = KiAbTryReclaimOrphanedEntries(0LL, v11)) != 0 )
   {
     _BitScanForward(&v13, AbEntrySummary);
     v48 = v13;

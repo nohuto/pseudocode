@@ -113,7 +113,7 @@ __int64 __fastcall xxxEnableMenuItem(__int64 a1, __int64 a2, int a3)
     SmartObjStackRefBase<tagPOPUPMENU>::operator=((__int64 *)&v20, v19);
     if ( *v20 )
     {
-      xxxMNUpdateShownMenu(&v20, 0LL, 1LL);
+      xxxMNUpdateShownMenu((__int64 *)&v20, 0LL, 1);
     }
   }
 LABEL_12:

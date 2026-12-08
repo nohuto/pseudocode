@@ -62,13 +62,13 @@
  */
 
 void __fastcall tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete(
-        __int64 *a1)
+        IUnknown *a1)
 {
-  __int64 v1; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
 
-  v1 = *a1;
-  if ( v1 )
+  lpVtbl = a1->lpVtbl;
+  if ( lpVtbl )
   {
-    tip2::details::shared_data<1,0,0>::complete_without_lock(v1 + 8);
+    tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)&lpVtbl->AddRef);
   }
 }

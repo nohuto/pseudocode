@@ -12,7 +12,7 @@ void __fastcall COpenFileLocationMenu::~COpenFileLocationMenu(COpenFileLocationM
   *(_QWORD *)this = &COpenFileLocationMenu::`vftable'{for `CObjectWithSite'};
   *((_QWORD *)this + 2) = &COpenFileLocationMenu::`vftable'{for `IContextMenu'};
   *((_QWORD *)this + 3) = &COpenFileLocationMenu::`vftable'{for `IShellExtInit'};
-  SafeRelease<IViewSettings>((__int64 *)this + 5);
+  SafeRelease<IViewSettings>((IUnknown *)this + 5);
   *(_QWORD *)this = &CObjectWithSite::`vftable';
-  SafeRelease<IViewSettings>((__int64 *)this + 1);
+  SafeRelease<IViewSettings>((IUnknown *)this + 1);
 }

@@ -18,7 +18,7 @@
 
 __int64 __fastcall IppFindOrCreateLocalMulticastAddressUnderLock(char *a1, unsigned int *a2, __int64 a3, __int64 *a4)
 {
-  __int64 v4; // r12
+  unsigned int *v4; // r12
   __int64 v9; // rbx
   unsigned int v10; // r15d
   unsigned int v11; // edi
@@ -29,7 +29,7 @@ __int64 __fastcall IppFindOrCreateLocalMulticastAddressUnderLock(char *a1, unsig
   unsigned int v17; // [rsp+A8h] [rbp+10h] BYREF
   __int64 v18; // [rsp+B8h] [rbp+20h] BYREF
 
-  v4 = (__int64)(a2 + 170);
+  v4 = a2 + 170;
   v9 = *(_QWORD *)(*(_QWORD *)a2 + 40LL);
   v10 = *(unsigned __int16 *)(*(_QWORD *)(v9 + 16) + 6LL);
   *a4 = 0LL;
@@ -64,7 +64,7 @@ __int64 __fastcall IppFindOrCreateLocalMulticastAddressUnderLock(char *a1, unsig
   v13 = (__int64)LocalAddress;
   if ( LocalAddress )
   {
-    IppInsertAdaptiveTableEntry(v4, (_QWORD *)LocalAddress + 9, 152, v10, v18, v17);
+    IppInsertAdaptiveTableEntry((__int64)v4, (_QWORD *)LocalAddress + 9, 152, v10, v18, v17);
     *(_BYTE *)(v13 + 220) = 1;
     _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)a2 + 20LL));
 LABEL_3:

@@ -34,7 +34,7 @@ __int64 __fastcall VrpLoadDifferencingHive(
   HANDLE v8; // r12
   int DiffHiveEntryForMountPoint; // ebx
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int64 *v11; // rdi
+  _EX_RUNDOWN_REF *v11; // rdi
   char *v12; // rcx
   __int64 *v13; // rax
   __int64 *v14; // rbx
@@ -83,14 +83,14 @@ __int64 __fastcall VrpLoadDifferencingHive(
   if ( DiffHiveEntryForMountPoint >= 0 )
   {
     CurrentThread = KeGetCurrentThread();
-    v11 = (unsigned __int64 *)((char *)P + 24);
+    v11 = (_EX_RUNDOWN_REF *)((char *)P + 24);
     v12 = (char *)P + 24;
     --CurrentThread->KernelApcDisable;
     v13 = (__int64 *)KeAbPreAcquire((__int64)v12, 0LL);
     v14 = v13;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(v11, v13, (__int64)v11);
+      ExfAcquirePushLockExclusiveEx(&v11->Count, v13, (__int64)v11);
     }
     v15 = 1;
     if ( v14 )
@@ -106,7 +106,7 @@ LABEL_29:
       v23 = _InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL);
       if ( (v23 & 2) != 0 && (v23 & 4) == 0 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v11);
+        ExfTryToWakePushLock(v11);
       }
       KeAbPostRelease((ULONG_PTR)v11);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -140,7 +140,7 @@ LABEL_11:
     v18 = _InterlockedExchangeAdd64((volatile signed __int64 *)v11, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v18 & 2) != 0 && (v18 & 4) == 0 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)v11);
+      ExfTryToWakePushLock(v11);
     }
     KeAbPostRelease((ULONG_PTR)v11);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -214,7 +214,7 @@ LABEL_20:
     v22 = v21;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
     {
-      ExfAcquirePushLockExclusiveEx(v11, v21, (__int64)v11);
+      ExfAcquirePushLockExclusiveEx(&v11->Count, v21, (__int64)v11);
     }
     if ( v22 )
     {

@@ -11,7 +11,7 @@
  *     DxgkLogInternalTriageEvent
  */
 
-__int64 __fastcall DxgkCaptureReleaseSynchronization(struct _DEVICE_OBJECT *a1)
+__int64 __fastcall DxgkCaptureReleaseSynchronization(const struct _DEVICE_OBJECT *a1)
 {
   int DxgAdapterFromChild; // eax
   __int64 v2; // rdi
@@ -20,7 +20,7 @@ __int64 __fastcall DxgkCaptureReleaseSynchronization(struct _DEVICE_OBJECT *a1)
   struct DXGADAPTER *v6; // [rsp+68h] [rbp+10h] BYREF
 
   v6 = 0LL;
-  DxgAdapterFromChild = DpiGetDxgAdapterFromChild(a1, &v6);
+  DxgAdapterFromChild = DpiGetDxgAdapterFromChild((PDEVICE_OBJECT)a1, &v6);
   v2 = DxgAdapterFromChild;
   if ( DxgAdapterFromChild >= 0 )
   {

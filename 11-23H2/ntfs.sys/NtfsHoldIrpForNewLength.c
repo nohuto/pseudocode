@@ -49,7 +49,7 @@ __int64 __fastcall NtfsHoldIrpForNewLength(
     NtfsPrePostIrpInternal(a1, a3, 0, 0, 1);
   }
   FsRtlAcquireHeaderMutex(a2 + 112, a2 + 152);
-  if ( NtfsSetCancelRoutine((__int64)a3, (__int64)NtfsCancelReadUsnJournal, (__int64)PoolWithTag, 1) )
+  if ( NtfsSetCancelRoutine(a3, (__int64)NtfsCancelReadUsnJournal, (__int64)PoolWithTag, 1) )
   {
     v16 = *(_QWORD **)(a2 + 584);
     if ( *v16 != a2 + 576 )

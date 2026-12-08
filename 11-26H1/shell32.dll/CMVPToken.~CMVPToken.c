@@ -19,14 +19,14 @@ void __fastcall CMVPToken::~CMVPToken(CMVPToken *this)
   *((_QWORD *)this + 3) = &CMVPToken::`vftable'{for `IValueProvider'};
   *((_QWORD *)this + 4) = &CMVPToken::`vftable'{for `IRicheditWindowlessAccessibility'};
   *((_QWORD *)this + 5) = &CMVPToken::`vftable'{for `IRawElementProviderFragment'};
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 11);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 11);
   v2 = *((_QWORD *)this + 12);
   *((_QWORD *)this + 12) = 0LL;
   if ( v2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
   }
-  SafeRelease<IUpdatableItemSet>((__int64 *)this + 13);
+  SafeRelease<IUpdatableItemSet>((IUnknown *)this + 13);
   MVPTOKENDATA::Destroy((LPVOID *)this + 7);
   wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)this + 15);
 }

@@ -56,7 +56,7 @@ __int64 __fastcall CApplicationManager::RefreshMonitorMappings(CApplicationManag
   punk = 0LL;
   v30 = 2;
   v2 = *(__int64 (__fastcall **)(RTL_SRWLOCK *, struct _GUID *, void **))(*((_QWORD *)this - 13) + 32LL);
-  v3 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((__int64 *)&punk);
+  v3 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>((struct IUnknown *)&punk);
   v4 = (RTL_SRWLOCK *)((char *)this - 104);
   if ( v2 == CWRLObjectWithGITSite::GetSite )
   {

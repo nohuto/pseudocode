@@ -7,20 +7,20 @@
  *     MiReleaseSpinLockExclusive
  */
 
-__int64 __fastcall MiCheckPageFileMapping(__int64 a1)
+__int64 __fastcall MiCheckPageFileMapping(struct _FILE_OBJECT *a1)
 {
   unsigned int v1; // ebx
   KIRQL v4; // dl
-  _QWORD *v5; // rax
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
 
   v1 = 0;
-  if ( !*(_QWORD *)(a1 + 40) )
+  if ( !a1->SectionObjectPointer )
   {
     return 0LL;
   }
   v4 = ExAcquireSpinLockExclusive(&dword_140E2CE80);
-  v5 = *(_QWORD **)(a1 + 40);
-  if ( v5 && (*v5 || v5[2]) )
+  SectionObjectPointer = a1->SectionObjectPointer;
+  if ( SectionObjectPointer && (SectionObjectPointer->DataSectionObject || SectionObjectPointer->ImageSectionObject) )
   {
     v1 = -1073741747;
   }

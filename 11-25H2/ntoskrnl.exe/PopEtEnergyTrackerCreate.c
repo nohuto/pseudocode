@@ -65,7 +65,7 @@ __int64 __fastcall PopEtEnergyTrackerCreate(int *a1, HANDLE *a2)
       v23 = v6 ? 0 : 0x200;
       inserted = ObCreateObjectEx(
                    0,
-                   *(_DWORD **)(PopEtGlobals + 32),
+                   *(POBJECT_TYPE *)(PopEtGlobals + 32),
                    (__int64)v20,
                    KeGetCurrentThread()->PreviousMode,
                    v17,

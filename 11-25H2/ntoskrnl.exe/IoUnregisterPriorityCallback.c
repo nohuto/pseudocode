@@ -17,7 +17,7 @@ void __fastcall IoUnregisterPriorityCallback(__int64 a1)
   __int64 i; // rsi
   _EX_RUNDOWN_REF *v4; // rax
   _EX_RUNDOWN_REF *v5; // rbx
-  signed __int64 *v6; // rcx
+  _EX_RUNDOWN_REF *v6; // rcx
 
   if ( (*(_DWORD *)(a1 + 16) & 0x200) != 0 )
   {
@@ -29,7 +29,7 @@ void __fastcall IoUnregisterPriorityCallback(__int64 a1)
       v5 = v4;
       if ( v4 )
       {
-        v6 = &IopUpdatePriorityCallbackRoutine[i];
+        v6 = (_EX_RUNDOWN_REF *)&IopUpdatePriorityCallbackRoutine[i];
         if ( v4[4].Count == a1 )
         {
           if ( ExCompareExchangeCallBack(v6, 0LL, (__int64)v4) )
@@ -45,7 +45,7 @@ void __fastcall IoUnregisterPriorityCallback(__int64 a1)
         }
         else
         {
-          ExDereferenceCallBackBlock(v6, v4);
+          ExDereferenceCallBackBlock((signed __int64 *)v6, v4);
         }
       }
     }

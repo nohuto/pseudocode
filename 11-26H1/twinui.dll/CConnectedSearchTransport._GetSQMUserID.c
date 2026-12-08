@@ -61,7 +61,7 @@ LABEL_6:
       v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
              (LPVOID *)&lpsz,
              (__int64)pvData,
-             0xFFFFFFFFFFFFFFFFuLL);
+             (IRawElementProviderSimple *)0xFFFFFFFFFFFFFFFFLL);
       v6 = lpsz;
     }
     else

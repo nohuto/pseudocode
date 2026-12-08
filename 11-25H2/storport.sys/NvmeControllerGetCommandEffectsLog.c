@@ -88,7 +88,7 @@ __int64 __fastcall NvmeControllerGetCommandEffectsLog(_SLIST_HEADER *SystemArgum
   {
     memmove(Alignment, (const void *)Src, 0x1000uLL);
   }
-  NvmeControllerReclaimExtendedCommand(SystemArgument2, (__int64)ExtendedCommand);
+  NvmeControllerReclaimExtendedCommand(SystemArgument2, (_IRP *)ExtendedCommand);
   NvmeFreeDmaBuffer((__int64)SystemArgument2, 0x1000u, v11, Src, *((__int64 *)&Src + 1));
   return (unsigned int)DmaBuffer;
 }

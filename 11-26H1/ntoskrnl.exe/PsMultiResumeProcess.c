@@ -46,10 +46,10 @@ __int64 __fastcall PsMultiResumeProcess(__int64 a1)
   {
     v7 = -1073741558;
   }
-  KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+  KiLeaveCriticalRegionUnsafe(CurrentThread);
   if ( (*(_DWORD *)(a1 + 1532) & 0x80000) != 0 )
   {
-    EtwTiLogSuspendResumeProcess(v7, (__int64)CurrentThread, a1, 1);
+    EtwTiLogSuspendResumeProcess(v7, CurrentThread, a1, 1);
   }
   return v7;
 }

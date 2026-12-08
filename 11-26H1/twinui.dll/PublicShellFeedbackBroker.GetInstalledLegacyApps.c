@@ -257,7 +257,7 @@ LABEL_51:
     {
       (*(void (__fastcall **)(struct IFeedbackHubApp *))(*(_QWORD *)v17 + 16LL))(v17);
     }
-    wil::vector_range_nothrow<Windows::Foundation::Collections::IVectorView<Windows::Internal::Feedback::FeedbackItem *>>::vector_iterator_nothrow::operator+=((__int64)&hstringHeader);
+    wil::vector_range_nothrow<Windows::Foundation::Collections::IVectorView<Windows::Internal::Feedback::FeedbackItem *>>::vector_iterator_nothrow::operator+=(&hstringHeader);
     v11 = *(_DWORD *)&hstringHeader.Reserved.Reserved2[8];
     Reserved1 = (__int64 *)hstringHeader.Reserved.Reserved1;
   }

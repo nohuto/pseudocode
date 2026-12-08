@@ -13,7 +13,7 @@ __int64 __fastcall CPerWindowNotificationQueue::QueueNotification(
   int v4; // esi
   void *v5; // r8
   PVOID Ptr; // rdx
-  __int64 v7; // rdx
+  char *v7; // rdx
 
   v4 = -2147467259;
   AcquireSRWLockExclusive(this + 6);
@@ -40,13 +40,13 @@ __int64 __fastcall CPerWindowNotificationQueue::QueueNotification(
                v5),
         v4 >= 0) )
   {
-    v7 = (__int64)this[2].Ptr + 56 * (__int64)++this[3].Ptr - 56;
+    v7 = (char *)this[2].Ptr + 56 * (__int64)++this[3].Ptr - 56;
     if ( v7 )
     {
       *(_OWORD *)v7 = *(_OWORD *)a2;
-      *(_OWORD *)(v7 + 16) = *((_OWORD *)a2 + 1);
-      *(_OWORD *)(v7 + 32) = *((_OWORD *)a2 + 2);
-      *(_QWORD *)(v7 + 48) = *((_QWORD *)a2 + 6);
+      *((_OWORD *)v7 + 1) = *((_OWORD *)a2 + 1);
+      *((_OWORD *)v7 + 2) = *((_OWORD *)a2 + 2);
+      *((_QWORD *)v7 + 6) = *((_QWORD *)a2 + 6);
     }
   }
 LABEL_11:

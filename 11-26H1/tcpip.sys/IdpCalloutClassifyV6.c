@@ -41,7 +41,7 @@ LABEL_8:
       *a7 = 4098;
       return result;
     }
-    result = IdpGetArrivalIfLuid((__int64)a3, (__int64)a1, v15);
+    result = IdpGetArrivalIfLuid(a3, (__int64)a1, v15);
     if ( result )
     {
 LABEL_15:

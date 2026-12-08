@@ -20,7 +20,7 @@ char __fastcall CRenderDataBounds::AddBounds(__int64 a1, struct MilRectF *a2)
 {
   int v3; // ecx
   char result; // al
-  __int128 v5; // [rsp+20h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+20h] [rbp-28h] BYREF
 
   if ( !*(_BYTE *)(a1 + 96) )
   {
@@ -40,11 +40,13 @@ char __fastcall CRenderDataBounds::AddBounds(__int64 a1, struct MilRectF *a2)
     }
     else
     {
-      v5 = *(_OWORD *)a2;
+      v5 = *(_EVENT_DATA_DESCRIPTOR *)a2;
     }
     if ( !*(_BYTE *)(a1 + 96) )
     {
-      return TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe((float *)(a1 + 8), (float *)&v5);
+      return TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::UnionUnsafe(
+               (_EVENT_DATA_DESCRIPTOR *)(a1 + 8),
+               &v5);
     }
   }
   return result;

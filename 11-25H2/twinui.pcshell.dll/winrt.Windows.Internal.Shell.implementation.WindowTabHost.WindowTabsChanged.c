@@ -20,7 +20,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
   try
   {
     winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Shell::IWindowTabExtension,winrt::Windows::Internal::UI::Shell::WindowTabsChangedEventArgs>>::remove(
-      (__int64)&this[106],
+      this + 106,
       *a2);
     if ( v4 )
     {
@@ -32,7 +32,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowTabHost::
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0xE4,
-      (unsigned int)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\windowtabhost.cpp",
       v5);
   }
 }

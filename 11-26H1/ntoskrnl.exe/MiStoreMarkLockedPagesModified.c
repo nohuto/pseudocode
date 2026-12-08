@@ -30,7 +30,7 @@ __int64 __fastcall MiStoreMarkLockedPagesModified(_DWORD *a1)
   __int64 v13; // rax
   _DWORD *SubsectionFromPte; // rax
   __int64 v15[2]; // [rsp+30h] [rbp-38h] BYREF
-  unsigned int v16; // [rsp+70h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v16; // [rsp+70h] [rbp+8h] BYREF
 
   v1 = a1 + 12;
   v2 = (a1[8] + a1[11]) & 0xFFF;
@@ -51,7 +51,7 @@ __int64 __fastcall MiStoreMarkLockedPagesModified(_DWORD *a1)
     do
     {
       v6 = 48LL * *v1 - 0x220000000000LL;
-      v16 = 0;
+      v16.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 24), 0x3FuLL) )
       {
         do

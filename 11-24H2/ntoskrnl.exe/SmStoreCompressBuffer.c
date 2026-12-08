@@ -25,10 +25,10 @@ __int64 __fastcall SmStoreCompressBuffer(
         unsigned int *a9)
 {
   unsigned int v9; // ebx
-  UCHAR *v11; // rsi
+  __m128i *v11; // rsi
   unsigned int v12; // r14d
   USHORT v13; // r10
-  int v15; // ecx
+  signed int v15; // ecx
   int v16; // edi
   unsigned int v17; // r15d
   unsigned int v18; // eax
@@ -43,7 +43,7 @@ __int64 __fastcall SmStoreCompressBuffer(
   USHORT v28; // [rsp+80h] [rbp+8h]
 
   v9 = 0;
-  v11 = (UCHAR *)a2;
+  v11 = a2;
   v12 = 0;
   v13 = *((_WORD *)&dword_140038134 + a1);
   v28 = v13;
@@ -75,14 +75,14 @@ __int64 __fastcall SmStoreCompressBuffer(
       }
       else
       {
-        v16 = RtlCompressBuffer(v13, v11, v19, v22, CompressedBufferSize, 0, &v27[v17], WorkSpace);
+        v16 = RtlCompressBuffer(v13, (PUCHAR)v11, v19, v22, CompressedBufferSize, 0, &v27[v17], WorkSpace);
         if ( v16 < 0 )
         {
           goto LABEL_23;
         }
       }
       ++v17;
-      v11 += v25;
+      v11 = (__m128i *)((char *)v11 + v25);
       v13 = v28;
       v22 += CompressedBufferSize;
       if ( v17 >= v26 )

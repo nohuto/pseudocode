@@ -23,7 +23,7 @@ winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayou
   _OWORD *v3; // r9
   int v4; // r8d
   __int64 *v5; // rax
-  __int64 *v6; // rax
+  struct IUnknown *v6; // rax
   __int64 v8[2]; // [rsp+20h] [rbp-30h] BYREF
   GUID v9; // [rsp+30h] [rbp-20h] BYREF
 
@@ -44,17 +44,17 @@ winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayou
   *((_DWORD *)this + 30) = v4;
   v9 = CLSID_ImmersiveShell;
   v5 = winrt::create_instance<IServiceProvider>(v8, (__int64)&v9);
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 7, v5);
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((IUnknownVtbl *)((char *)this + 56), v5);
   if ( v8[0] )
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v8);
   }
   v8[0] = *((_QWORD *)this + 7);
-  v6 = winrt::capture<winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,winrt::guid const &>(
-         &v9,
-         (__int64 (__fastcall *)(__int64, __int64, __int128 *, __int64 *))IUnknown_QueryService,
-         v8,
-         (__int64)&winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcher>);
+  v6 = (struct IUnknown *)winrt::capture<winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,winrt::guid const &>(
+                            &v9,
+                            (__int64 (__fastcall *)(__int64, __int64, __int128 *, __int64 *))IUnknown_QueryService,
+                            v8,
+                            (__int64)&winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcher>);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, v6);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   return this;

@@ -11,14 +11,14 @@
  *     KiRemovePrcbWaitEntry
  */
 
-char __fastcall KiAlertSingleThreadByThreadId(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall KiAlertSingleThreadByThreadId(struct _KPRCB *a1, __int64 a2, __int64 a3)
 {
   unsigned int v3; // esi
   char v7; // di
   char v8; // cl
   int v9; // eax
   __int64 v10; // rcx
-  __int64 v12; // rcx
+  struct _SINGLE_LIST_ENTRY *Next; // rcx
 
   v3 = 0;
   v7 = 1;
@@ -70,8 +70,8 @@ char __fastcall KiAlertSingleThreadByThreadId(__int64 a1, __int64 a2, __int64 a3
       }
       KiRemovePrcbWaitEntry((_QWORD *)a2);
       KiEnterDeferredReadyState(a2);
-      *(_QWORD *)(a2 + 216) = *(_QWORD *)(a1 + 11528);
-      *(_QWORD *)(a1 + 11528) = a2 + 216;
+      *(_QWORD *)(a2 + 216) = a1->DeferredReadyListHead.Next;
+      a1->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)(a2 + 216);
       v8 = 1;
       *(_QWORD *)(a2 + 200) = 257LL;
       *(_QWORD *)(a2 + 976) = 0LL;
@@ -86,10 +86,10 @@ LABEL_17:
   *(_QWORD *)(a2 + 64) = 0LL;
   if ( a3 )
   {
-    v12 = *(_QWORD *)(a1 + 11528);
-    if ( v12 )
+    Next = a1->DeferredReadyListHead.Next;
+    if ( Next )
     {
-      KeAbPreWakeupThread(v12 - 216, a3);
+      KeAbPreWakeupThread((__int64)&Next[-27], a3);
     }
   }
   return v7;

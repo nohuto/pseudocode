@@ -19,7 +19,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
         HSTRING a3,
         void **a4)
 {
-  HSTRING v4; // rbx
+  struct Windows::ApplicationModel::Contacts::IContact2 *v4; // rbx
   struct Windows::ApplicationModel::Contacts::IContact2 *v5; // rdi
   const WCHAR *StringRawBuffer; // rax
   char v8; // r12
@@ -41,11 +41,11 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
   HSTRING string; // [rsp+60h] [rbp-A0h] BYREF
   HSTRING v26; // [rsp+68h] [rbp-98h] BYREF
   void **v27; // [rsp+70h] [rbp-90h]
-  HSTRING v28; // [rsp+78h] [rbp-88h]
+  struct Windows::ApplicationModel::Contacts::IContact2 *v28; // [rsp+78h] [rbp-88h]
   struct Windows::ApplicationModel::Contacts::IContact2 *v29; // [rsp+80h] [rbp-80h]
   __int64 v30; // [rsp+88h] [rbp-78h] BYREF
   __int64 v31; // [rsp+90h] [rbp-70h] BYREF
-  HSTRING v32; // [rsp+98h] [rbp-68h] BYREF
+  struct Windows::ApplicationModel::Contacts::IContact2 *v32; // [rsp+98h] [rbp-68h] BYREF
   HSTRING v33; // [rsp+A0h] [rbp-60h] BYREF
   struct Windows::ApplicationModel::Contacts::IContact2 *v34; // [rsp+A8h] [rbp-58h] BYREF
   const WCHAR *v35; // [rsp+B0h] [rbp-50h]
@@ -56,8 +56,8 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
   HSTRING_HEADER hstringHeader; // [rsp+F8h] [rbp-8h] BYREF
   HSTRING v41; // [rsp+110h] [rbp+10h]
 
-  v4 = (HSTRING)a2;
-  v28 = (HSTRING)a2;
+  v4 = a2;
+  v28 = a2;
   v5 = this;
   v29 = this;
   v27 = a4;
@@ -97,7 +97,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
                        2,
                        v29,
                        v41,
-                       v28,
+                       (HSTRING)v28,
                        (__int64)v21,
                        (__int64)v20,
                        v19,
@@ -127,7 +127,7 @@ __int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionC
                        v27,
                        &v34,
                        &v33,
-                       &v32,
+                       (HSTRING *)&v32,
                        (struct Windows::ApplicationModel::Contacts::IContactAddress **)&v31,
                        (struct IShellItem **)&v30,
                        (struct IUnknown **)&string);
@@ -157,7 +157,7 @@ LABEL_8:
                        v11,
                        v29,
                        v39,
-                       v28,
+                       (HSTRING)v28,
                        (__int64)v16,
                        (__int64)v14,
                        (__int64)v15,

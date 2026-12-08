@@ -20,7 +20,7 @@ __int64 __fastcall VrpCountPathComponents(unsigned __int16 *a1)
   RtlInitUnicodeString(&v4, 0LL);
   while ( 1 )
   {
-    VrpGetNextToken(a1, &v5, (__int64)&v4);
+    VrpGetNextToken(a1, &v5, &v4);
     if ( !v4.Length )
     {
       break;

@@ -58,7 +58,7 @@ void __fastcall CTreeData::SetBackdropVisualImage(
             CBackdropVisualImage::LogEtwEvent(v11, v16, v15);
             v17 = (v9 - *v3) >> 3;
             detail::vector_facade<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,detail::buffer_impl<wil::com_ptr_t<CBackdropVisualImage,wil::err_returncode_policy>,1,1,detail::liberal_expansion_policy>>::clear_region(
-              v3,
+              (_LIST_ENTRY *)v3,
               v17,
               1LL);
             v9 = *v3 + 8 * v17;

@@ -75,7 +75,7 @@ LABEL_33:
       if ( (v24 & 2) != 0
         || v24 != _InterlockedCompareExchange64((volatile signed __int64 *)(UserDirectoryTableBase + 16), v25, v24) )
       {
-        ExfReleasePushLock((_QWORD *)(UserDirectoryTableBase + 16));
+        ExfReleasePushLock((struct _LIST_ENTRY *)(UserDirectoryTableBase + 16));
       }
       KeAbPostRelease(UserDirectoryTableBase + 16);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
@@ -136,7 +136,7 @@ LABEL_13:
       if ( (v20 & 2) != 0
         || v20 != _InterlockedCompareExchange64((volatile signed __int64 *)(UserDirectoryTableBase + 16), v21, v20) )
       {
-        ExfReleasePushLock((_QWORD *)(UserDirectoryTableBase + 16));
+        ExfReleasePushLock((struct _LIST_ENTRY *)(UserDirectoryTableBase + 16));
       }
       KeAbPostRelease(UserDirectoryTableBase + 16);
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

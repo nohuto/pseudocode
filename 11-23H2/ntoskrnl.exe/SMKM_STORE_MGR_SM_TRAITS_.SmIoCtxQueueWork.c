@@ -30,7 +30,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmIoCtxQueueWork(struct _KTHREAD *
   KPRIORITY PriorityThread; // eax
   unsigned __int64 *v17; // r9
   __int64 *v18; // rax
-  __int64 v19; // r9
+  struct _IO_STATUS_BLOCK *v19; // r9
   struct _MDL *v20; // r9
   struct _MDL *v21; // r9
   __int64 v23; // [rsp+30h] [rbp-30h] BYREF

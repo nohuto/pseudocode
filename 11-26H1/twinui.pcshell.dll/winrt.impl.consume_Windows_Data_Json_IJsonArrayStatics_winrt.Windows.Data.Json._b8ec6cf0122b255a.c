@@ -20,7 +20,7 @@ char __fastcall winrt::impl::consume_Windows_Data_Json_IJsonArrayStatics<winrt::
   __int64 v6; // rax
   __int64 (__fastcall *v7)(__int64 *, _QWORD, __int64 *, _BYTE *); // rbx
   signed int v8; // eax
-  __int64 v10; // [rsp+30h] [rbp-48h] BYREF
+  struct IUnknown v10; // [rsp+30h] [rbp-48h] BYREF
   unsigned int v11; // [rsp+38h] [rbp-40h] BYREF
   __int128 v12; // [rsp+40h] [rbp-38h]
   _BYTE v13[8]; // [rsp+50h] [rbp-28h] BYREF
@@ -29,7 +29,7 @@ char __fastcall winrt::impl::consume_Windows_Data_Json_IJsonArrayStatics<winrt::
   v13[0] = 0;
   v11 = 0;
   v6 = *v3;
-  v10 = 0LL;
+  v10.lpVtbl = 0LL;
   v12 = 0LL;
   v7 = *(__int64 (__fastcall **)(__int64 *, _QWORD, __int64 *, _BYTE *))(v6 + 56);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a3, &v10);

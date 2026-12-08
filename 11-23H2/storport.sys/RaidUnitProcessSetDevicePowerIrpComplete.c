@@ -70,7 +70,7 @@ __int64 __fastcall RaidUnitProcessSetDevicePowerIrpComplete(char *Context, PIRP 
           if ( WorkItem )
           {
             RaUnitAcquireRemoveLock((__int64)Context, (__int64)WorkItem, 0);
-            IoQueueWorkItemEx(v8, RaidUnitSavePowerCycleCountWorker, DelayedWorkQueue, Context);
+            IoQueueWorkItemEx(v8, (PIO_WORKITEM_ROUTINE_EX)RaidUnitSavePowerCycleCountWorker, DelayedWorkQueue, Context);
           }
         }
         *(_DWORD *)(*((_QWORD *)Context + 224) + 32LL) &= ~0x200u;

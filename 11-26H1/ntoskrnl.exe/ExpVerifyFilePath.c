@@ -10,16 +10,16 @@
  *     ExpSafeWcslen
  */
 
-__int64 __fastcall ExpVerifyFilePath(_DWORD *a1, unsigned __int64 a2)
+__int64 __fastcall ExpVerifyFilePath(PFILE_PATH a1, unsigned __int64 a2)
 {
-  _DWORD *v2; // r8
-  __int64 v3; // rax
+  UCHAR *FilePath; // r8
+  __int64 Length; // rax
   char *v4; // r9
-  int v5; // ecx
-  int v6; // ecx
-  int v7; // ecx
-  int v8; // ecx
-  char *v9; // rcx
+  ULONG Type; // ecx
+  ULONG v6; // ecx
+  ULONG v7; // ecx
+  ULONG v8; // ecx
+  UCHAR *v9; // rcx
   unsigned __int64 v10; // r11
   char v11; // al
   char *v12; // rax
@@ -33,18 +33,18 @@ __int64 __fastcall ExpVerifyFilePath(_DWORD *a1, unsigned __int64 a2)
   {
     return 3221225485LL;
   }
-  v2 = a1 + 3;
-  if ( (unsigned __int64)(a1 + 3) > a2 )
+  FilePath = a1->FilePath;
+  if ( (unsigned __int64)a1->FilePath > a2 )
   {
     return 3221225485LL;
   }
-  v3 = (unsigned int)a1[1];
-  if ( (unsigned int)v3 < 0xC )
+  Length = a1->Length;
+  if ( (unsigned int)Length < 0xC )
   {
     return 3221225485LL;
   }
-  v4 = (char *)a1 + v3;
-  if ( (_DWORD *)((char *)a1 + v3) < a1 )
+  v4 = (char *)a1 + Length;
+  if ( (PFILE_PATH)((char *)a1 + Length) < a1 )
   {
     return 3221225485LL;
   }
@@ -52,12 +52,12 @@ __int64 __fastcall ExpVerifyFilePath(_DWORD *a1, unsigned __int64 a2)
   {
     return 3221225485LL;
   }
-  if ( *a1 != 1 )
+  if ( a1->Version != 1 )
   {
     return 3221225485LL;
   }
-  v5 = a1[2];
-  if ( (unsigned int)(v5 - 1) > 4 )
+  Type = a1->Type;
+  if ( Type - 1 > 4 )
   {
     return 3221225485LL;
   }
@@ -65,7 +65,7 @@ __int64 __fastcall ExpVerifyFilePath(_DWORD *a1, unsigned __int64 a2)
   {
     a2 = (unsigned __int64)v4;
   }
-  v6 = v5 - 1;
+  v6 = Type - 1;
   if ( v6 && (v7 = v6 - 1) != 0 )
   {
     v8 = v7 - 1;
@@ -75,28 +75,28 @@ __int64 __fastcall ExpVerifyFilePath(_DWORD *a1, unsigned __int64 a2)
       {
         while ( 1 )
         {
-          v9 = (char *)(v2 + 1);
-          if ( (unsigned __int64)(v2 + 1) > a2 )
+          v9 = FilePath + 4;
+          if ( (unsigned __int64)(FilePath + 4) > a2 )
           {
             break;
           }
-          if ( *((unsigned __int16 *)v2 + 1) < 4u )
+          if ( *((unsigned __int16 *)FilePath + 1) < 4u )
           {
             break;
           }
-          v10 = (unsigned __int64)v2 + *((unsigned __int16 *)v2 + 1);
+          v10 = (unsigned __int64)&FilePath[*((unsigned __int16 *)FilePath + 1)];
           if ( v10 > a2 )
           {
             break;
           }
-          v11 = *(_BYTE *)v2 & 0x7F;
+          v11 = *FilePath & 0x7F;
           if ( v11 == 127 )
           {
             return 0LL;
           }
-          if ( v11 == 4 && *((_BYTE *)v2 + 1) == 4 )
+          if ( v11 == 4 && FilePath[1] == 4 )
           {
-            v12 = (char *)(v2 + 1);
+            v12 = (char *)(FilePath + 4);
             if ( (unsigned __int64)v9 >= v10 )
             {
               break;
@@ -109,18 +109,17 @@ __int64 __fastcall ExpVerifyFilePath(_DWORD *a1, unsigned __int64 a2)
                 return 3221225485LL;
               }
             }
-            if ( (unsigned int)((v12 - v9) >> 1) == -1 )
+            if ( (unsigned int)((v12 - (char *)v9) >> 1) == -1 )
             {
               break;
             }
           }
-          v2 = (_DWORD *)((char *)v2
-                        + ((*((unsigned __int8 *)v2 + 3) << 8) | (unsigned __int64)*((unsigned __int8 *)v2 + 2)));
+          FilePath += (FilePath[3] << 8) | (unsigned __int64)FilePath[2];
         }
       }
       return 3221225485LL;
     }
-    v14 = ExpSafeWcslen(v2, a2);
+    v14 = ExpSafeWcslen(FilePath, a2);
     if ( v14 == -1 )
     {
       return 3221225485LL;
@@ -129,7 +128,7 @@ __int64 __fastcall ExpVerifyFilePath(_DWORD *a1, unsigned __int64 a2)
   }
   else
   {
-    v17 = ExpSafeWcslen(v2, a2);
+    v17 = ExpSafeWcslen(FilePath, a2);
     v18 = -1;
   }
   if ( v17 == v18 )

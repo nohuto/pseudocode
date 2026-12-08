@@ -97,7 +97,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
   __int64 v42; // rax
   const WCHAR *v43; // rdi
   const WCHAR *v44; // rax
-  __int64 *EventRegistration; // rax
+  HSTRING_HEADER *EventRegistration; // rax
   _QWORD *v46; // rdi
   __int64 v47; // r8
   char *v48; // rdi
@@ -127,7 +127,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
   HSTRING_HEADER *v73; // rax
   __int64 (__fastcall ***v74)(_QWORD, GUID *, __int64 *); // r8
   int v75; // eax
-  __int64 *v76; // rax
+  HSTRING_HEADER *v76; // rax
   int v77; // eax
   struct Windows::Internal::ShellHelpers::PropertySetHelper *v78; // rdx
   int v79; // eax
@@ -146,7 +146,7 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
   HSTRING v92; // rdi
   void (__fastcall *v93)(HSTRING, _QWORD, _QWORD); // r12
   unsigned int v94; // eax
-  __int64 *v95; // rax
+  HSTRING_HEADER *v95; // rax
   HSTRING v96; // rcx
   HSTRING *v97; // [rsp+20h] [rbp-2F8h]
   _BYTE v98[8]; // [rsp+60h] [rbp-2B8h] BYREF
@@ -476,9 +476,9 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v99),
         (v22 = v102) != 0LL) )
   {
-    v76 = (__int64 *)(*(__int64 (__fastcall **)(struct IUwpWindowWrapperInternal *, HSTRING_HEADER *))(*(_QWORD *)v22 + 264LL))(
-                       v22,
-                       &hstringHeader);
+    v76 = (HSTRING_HEADER *)(*(__int64 (__fastcall **)(struct IUwpWindowWrapperInternal *, HSTRING_HEADER *))(*(_QWORD *)v22 + 264LL))(
+                              v22,
+                              &hstringHeader);
     std::shared_ptr<ViewEventRegistration>::operator=(&v127, v76);
     if ( *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] )
     {
@@ -564,9 +564,9 @@ __int64 __fastcall UwpWindowEventDispatcher::UwpWindowActivating(
     }
     AcquireSRWLockShared((PSRWLOCK)this + 59);
     v124.Reserved.Reserved1 = (char *)this + 472;
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v102);
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)&v102);
     *(_OWORD *)&hstringHeader.Reserved.Reserved1 = 0LL;
-    std::shared_ptr<ViewEventRegistration>::operator=(&v127, (__int64 *)&hstringHeader);
+    std::shared_ptr<ViewEventRegistration>::operator=(&v127, &hstringHeader);
     if ( *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] )
     {
       std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)&hstringHeader.Reserved.Reserved2[8]);
@@ -753,7 +753,7 @@ LABEL_24:
   {
     v43 = (const WCHAR *)(*(__int64 (__fastcall **)(struct IUwpWindowWrapperInternal *))(v42 + 280))(v22);
     v44 = (const WCHAR *)(*(__int64 (__fastcall **)(struct IUwpWindowWrapperInternal *))(*(_QWORD *)v22 + 272LL))(v22);
-    EventRegistration = UwpWindowEventDispatcher::GetEventRegistration((__int64)v36, &v124, v44, v43);
+    EventRegistration = (HSTRING_HEADER *)UwpWindowEventDispatcher::GetEventRegistration((__int64)v36, &v124, v44, v43);
     std::shared_ptr<ViewEventRegistration>::operator=(&v127, EventRegistration);
     if ( *(_QWORD *)&v124.Reserved.Reserved2[8] )
     {
@@ -769,9 +769,9 @@ LABEL_24:
   }
   else
   {
-    v95 = (__int64 *)(*(__int64 (__fastcall **)(struct IUwpWindowWrapperInternal *, HSTRING_HEADER *))(v42 + 264))(
-                       v22,
-                       &v124);
+    v95 = (HSTRING_HEADER *)(*(__int64 (__fastcall **)(struct IUwpWindowWrapperInternal *, HSTRING_HEADER *))(v42 + 264))(
+                              v22,
+                              &v124);
     std::shared_ptr<ViewEventRegistration>::operator=(&v127, v95);
     if ( *(_QWORD *)&v124.Reserved.Reserved2[8] )
     {
@@ -837,7 +837,7 @@ LABEL_24:
   v100 = 0LL;
   v50 = Microsoft::WRL::Details::MakeAndInitialize<ViewEventArgsForNavigationRequest,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs,Windows::Foundation::Collections::IPropertySet *>(
           &v100,
-          (__int64 *)&v124);
+          &v124);
   if ( v50 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(

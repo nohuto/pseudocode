@@ -6,24 +6,24 @@
  *     memset_0
  */
 
-__int64 __fastcall RaidGetStorageAdapterRpmbProperty(_DWORD *a1, __int64 a2, _QWORD *a3)
+__int64 __fastcall RaidGetStorageAdapterRpmbProperty(_DWORD *a1, _IRP *a2, _QWORD *a3)
 {
-  __int64 v3; // rax
-  _DWORD *v5; // rdi
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  _IRP *MasterIrp; // rdi
   unsigned int v6; // ebx
 
-  v3 = *(_QWORD *)(a2 + 184);
-  v5 = *(_DWORD **)(a2 + 24);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   v6 = 0;
   *a3 = 20LL;
-  if ( *(_DWORD *)(v3 + 8) >= 0x14u )
+  if ( CurrentStackLocation->Parameters.Read.Length >= 0x14 )
   {
-    memset_0(v5, 0, *(unsigned int *)(v3 + 8));
-    *v5 = 1;
-    v5[1] = 20;
-    v5[3] = a1[1373];
-    v5[2] = a1[1372];
-    v5[4] = a1[1380];
+    memset_0(MasterIrp, 0, CurrentStackLocation->Parameters.Read.Length);
+    *(_DWORD *)&MasterIrp->Type = 1;
+    *(_DWORD *)(&MasterIrp->Size + 1) = 20;
+    HIDWORD(MasterIrp->MdlAddress) = a1[1373];
+    LODWORD(MasterIrp->MdlAddress) = a1[1372];
+    MasterIrp->Flags = a1[1380];
   }
   else
   {

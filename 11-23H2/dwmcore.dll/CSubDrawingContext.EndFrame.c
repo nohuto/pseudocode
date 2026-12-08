@@ -49,7 +49,7 @@ void __fastcall CSubDrawingContext::EndFrame(CSubDrawingContext *this, char a2)
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x2000) != 0 )
       {
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_ETWGUID_DRAWING_CONTEXT_FRAME_Stop,
           v7,
           1u,

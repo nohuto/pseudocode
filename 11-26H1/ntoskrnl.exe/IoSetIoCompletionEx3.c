@@ -115,7 +115,7 @@ __int64 __fastcall IoSetIoCompletionEx3(
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&a7);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&a7);
         }
         while ( (*(_DWORD *)a1 & 0x80u) != 0 );
       }
@@ -211,7 +211,7 @@ LABEL_38:
           *v35 = v40;
           *(_QWORD *)(v40 + 8) = v35;
           *(_BYTE *)(v32 + 17) = 5;
-          KiInsertQueueInternal(*(_QWORD *)(v32 + 24), (_QWORD *)v32);
+          KiInsertQueueInternal(*(_QWORD *)(v32 + 24), (LIST_ENTRY *)v32);
         }
         else
         {
@@ -261,7 +261,7 @@ LABEL_48:
     _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
     v23 = a8 != 0;
     a8 = -a8;
-    KiExitDispatcher((__int64)CurrentPrcb, v23 ? (struct _KTHREAD *)3 : 0, 1, v41, v43);
+    KiExitDispatcher(CurrentPrcb, v23 ? (struct _KTHREAD *)3 : 0, 1, v41, v43);
   }
   else
   {

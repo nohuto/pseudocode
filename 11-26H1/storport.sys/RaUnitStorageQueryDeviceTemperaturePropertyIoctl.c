@@ -114,7 +114,7 @@ LABEL_7:
   }
   TemperaturePropertyBufferForMiniport = RaBuildQueryTemperaturePropertyBufferForMiniport(
                                            *(_QWORD **)(a1 + 8),
-                                           a2,
+                                           (_IRP *)a2,
                                            P,
                                            (unsigned int *)&v46);
   v7 = (unsigned int *)P[0];

@@ -11,9 +11,9 @@
  *     NtfsUpdateFileTimestampsForChange
  */
 
-__int64 __fastcall NtfsSetObjectIdExtendedInfo(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsSetObjectIdExtendedInfo(__int64 a1, _IRP *a2)
 {
-  __int64 v4; // rbx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rbx
   __int64 v5; // r8
   int v6; // ebx
   unsigned int v7; // r8d
@@ -31,17 +31,17 @@ __int64 __fastcall NtfsSetObjectIdExtendedInfo(__int64 a1, __int64 a2)
   {
     NtfsStatusTraceAndDebugInternal(0LL, 0xC0000033, 0x35017Bu);
   }
-  v4 = *(_QWORD *)(a2 + 184);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   if ( (unsigned int)NtfsDecodeFileObject(
                        a1,
-                       *(_QWORD *)(v4 + 48),
+                       CurrentStackLocation->FileObject,
                        (__int64)&v12,
                        &v11,
                        (__int64)&v10,
                        (__int64)&v13,
                        1)
      - 2 <= 1
-    && *(_DWORD *)(v4 + 16) == 48 )
+    && CurrentStackLocation->Parameters.Create.Options == 48 )
   {
     v5 = v12;
     if ( (*(_DWORD *)(v12 + 4) & 0x2000000) != 0 )
@@ -51,7 +51,7 @@ __int64 __fastcall NtfsSetObjectIdExtendedInfo(__int64 a1, __int64 a2)
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC00000A2, 0x35018Du);
       }
-      NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741662, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal(a1, a2, -1073741662, a2 != 0LL, 0);
       if ( NtfsStatusDebugFlags )
       {
         v7 = 3473806;
@@ -69,7 +69,7 @@ LABEL_46:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000000D, 0x3501A4u);
         }
-        NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741811, a2 != 0, 0);
+        NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0LL, 0);
         if ( NtfsStatusDebugFlags )
         {
           v7 = 3473829;
@@ -79,9 +79,13 @@ LABEL_46:
       else
       {
         *(_DWORD *)(a1 + 264) = *(_DWORD *)(v13 + 100);
-        if ( (*(_WORD *)(v8 + 104) & 0x102) != 0 || *(_BYTE *)(v4 + 1) == 4 )
+        if ( (*(_WORD *)(v8 + 104) & 0x102) != 0 || CurrentStackLocation->MinorFunction == 4 )
         {
-          v6 = NtfsSetObjectIdExtendedInfoInternal((_LIST_ENTRY *)a1, v11, v5, *(__int128 **)(a2 + 24));
+          v6 = NtfsSetObjectIdExtendedInfoInternal(
+                 (_LIST_ENTRY *)a1,
+                 v11,
+                 v5,
+                 (__int128 *)&a2->AssociatedIrp.MasterIrp->Type);
           if ( v6 >= 0 )
           {
             NtfsUpdateFileTimestampsForChange(v11, v8, 0);
@@ -116,7 +120,7 @@ LABEL_46:
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v6, 0x3501D9u);
         }
-        NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, v6, a2 != 0, v6 >= 0);
+        NtfsExtendedCompleteRequestInternal(a1, a2, v6, a2 != 0LL, v6 >= 0);
       }
     }
     else
@@ -126,7 +130,7 @@ LABEL_46:
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000029C, 0x350198u);
       }
-      NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741156, a2 != 0, 0);
+      NtfsExtendedCompleteRequestInternal(a1, a2, -1073741156, a2 != 0LL, 0);
       if ( NtfsStatusDebugFlags )
       {
         v7 = 3473817;
@@ -141,7 +145,7 @@ LABEL_46:
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, 0xC000000D, 0x350183u);
     }
-    NtfsExtendedCompleteRequestInternal(a1, (_IRP *)a2, -1073741811, a2 != 0, 0);
+    NtfsExtendedCompleteRequestInternal(a1, a2, -1073741811, a2 != 0LL, 0);
     if ( NtfsStatusDebugFlags )
     {
       v7 = 3473796;

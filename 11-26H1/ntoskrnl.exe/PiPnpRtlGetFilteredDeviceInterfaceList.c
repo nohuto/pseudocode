@@ -47,7 +47,7 @@ NTSTATUS __fastcall PiPnpRtlGetFilteredDeviceInterfaceList(__int64 a1)
     v6 = *(int **)(a1 + 72);
     v7 = *(_DWORD *)(a1 + 64);
     v8 = *(_WORD **)(a1 + 56);
-    *(_QWORD *)&DestinationString.Length = &PiPnpRtlInterfaceFilterCallback;
+    *(_QWORD *)&DestinationString.Length = PiPnpRtlInterfaceFilterCallback;
     DestinationString.Buffer = (wchar_t *)&v11;
     v10 = 3LL;
     if ( v3 )
@@ -66,7 +66,7 @@ NTSTATUS __fastcall PiPnpRtlGetFilteredDeviceInterfaceList(__int64 a1)
       return PiDmGetCmObjectConstraintListFromCache(
                1,
                *(_QWORD *)(a1 + 24),
-               (__int64)&PiPnpRtlInterfaceFilterCallback,
+               (__int64)PiPnpRtlInterfaceFilterCallback,
                (__int64)&v11,
                *(_WORD **)(a1 + 56),
                *(_DWORD *)(a1 + 64),
@@ -82,7 +82,7 @@ NTSTATUS __fastcall PiPnpRtlGetFilteredDeviceInterfaceList(__int64 a1)
         return PiDmGetCmObjectConstraintListFromCache(
                  1,
                  *(_QWORD *)(a1 + 24),
-                 (__int64)&PiPnpRtlInterfaceFilterCallback,
+                 (__int64)PiPnpRtlInterfaceFilterCallback,
                  (__int64)&v11,
                  *(_WORD **)(a1 + 56),
                  *(_DWORD *)(a1 + 64),

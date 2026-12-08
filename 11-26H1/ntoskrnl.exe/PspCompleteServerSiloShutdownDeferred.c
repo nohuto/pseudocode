@@ -20,7 +20,7 @@
 LONG_PTR __fastcall PspCompleteServerSiloShutdownDeferred(_EJOB *Object)
 {
   void *ServerSiloGlobals; // rdi
-  __int64 v3; // rcx
+  _EJOB *v3; // rcx
   _EJOB *v4; // rcx
   void *v5; // rcx
   void *v6; // rcx
@@ -34,7 +34,7 @@ LONG_PTR __fastcall PspCompleteServerSiloShutdownDeferred(_EJOB *Object)
   __int64 *v14; // rsi
   void *v15; // rcx
 
-  ServerSiloGlobals = PsGetServerSiloGlobals((__int64)Object);
+  ServerSiloGlobals = PsGetServerSiloGlobals(Object);
   if ( (unsigned int)PsGetServerSiloState(v3) != 3 )
   {
     NT_ASSERT("PsGetServerSiloState(Silo) == SERVERSILO_TERMINATING");
@@ -52,7 +52,7 @@ LONG_PTR __fastcall PspCompleteServerSiloShutdownDeferred(_EJOB *Object)
     ObfDereferenceObject(v6);
     *((_QWORD *)ServerSiloGlobals + 107) = 0LL;
   }
-  ServerSiloStatePointer = (_DWORD *)PspGetServerSiloStatePointer((__int64)Object);
+  ServerSiloStatePointer = (_DWORD *)PspGetServerSiloStatePointer(Object);
   PspAcquirePushLockShared(v9, v8, v10, v11);
   if ( *ServerSiloStatePointer != 3 )
   {
@@ -72,7 +72,7 @@ LONG_PTR __fastcall PspCompleteServerSiloShutdownDeferred(_EJOB *Object)
     }
   }
   *ServerSiloStatePointer = 4;
-  EtwTraceJobServerSiloStateChange((__int64)Object, 4);
+  EtwTraceJobServerSiloStateChange(Object, 4);
   PspReleasePushLockShared();
   PspDeleteExternalServerSiloState(Object);
   v15 = (void *)*((_QWORD *)ServerSiloGlobals + 105);
@@ -81,6 +81,6 @@ LONG_PTR __fastcall PspCompleteServerSiloShutdownDeferred(_EJOB *Object)
     ObfDereferenceObject(v15);
     *((_QWORD *)ServerSiloGlobals + 105) = 0LL;
   }
-  PspSendSiloTerminationNotification((__int64)Object, *((_DWORD *)ServerSiloGlobals + 319));
+  PspSendSiloTerminationNotification(Object, *((_DWORD *)ServerSiloGlobals + 319));
   return ObfDereferenceObject(Object);
 }

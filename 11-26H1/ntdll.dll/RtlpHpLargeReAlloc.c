@@ -26,9 +26,9 @@ unsigned __int64 __fastcall RtlpHpLargeReAlloc(__int64 a1, int a2, unsigned __in
   unsigned __int64 v10; // rsi
   unsigned __int64 Metadata; // rax
   unsigned __int64 v12; // r15
-  __int64 v13; // rdx
+  unsigned __int64 v13; // rdx
   unsigned __int8 *v14; // rdx
-  __int64 v15; // rcx
+  unsigned __int64 v15; // rcx
   __int64 v16; // r8
   __int64 v17; // r13
   unsigned __int64 v18; // rdx
@@ -102,7 +102,7 @@ unsigned __int64 __fastcall RtlpHpLargeReAlloc(__int64 a1, int a2, unsigned __in
       v29 = v18 - v28 + v19;
       if ( v29 )
       {
-        RtlpHpVaMgrCtxFree((__int64)&unk_1801C4978, &v28, &v29);
+        RtlpHpVaMgrCtxFree((__int64)byte_1801C4978, &v28, &v29);
         if ( (RtlpHpHeapFeatures & 0x10) != 0 )
         {
           RtlpHpTlLogVAChange(0x8000, v29, v28, 0LL);
@@ -130,7 +130,7 @@ unsigned __int64 __fastcall RtlpHpLargeReAlloc(__int64 a1, int a2, unsigned __in
       {
         if ( (unsigned __int8)(*(_BYTE *)(a1 + 1) - 2) <= 2u )
         {
-          RtlpHpVaMgrCtxDecommit((__int64)&unk_1801C4978, a3 + v30, v24);
+          RtlpHpVaMgrCtxDecommit((__int64)byte_1801C4978, a3 + v30, v24);
           v26 = 0LL;
         }
         else

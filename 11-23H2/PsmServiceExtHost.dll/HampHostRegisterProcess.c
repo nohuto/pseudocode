@@ -124,7 +124,7 @@ __int64 __fastcall HampHostRegisterProcess(
       || SRWLock[105].Ptr
       || (v20 = TpAllocTimer(
                   (PTP_TIMER *)&SRWLock[105],
-                  HampHostCacheTimeoutCallback,
+                  (PTP_TIMER_CALLBACK)HampHostCacheTimeoutCallback,
                   SRWLock,
                   (PTP_CALLBACK_ENVIRON)((*(_QWORD *)(*(_QWORD *)((*(_QWORD *)(*((_QWORD *)SRWLock[99].Ptr + 11) + 32LL) & 0xFFFFFFFFFFFFFFFCuLL)
                                                                 + 120)

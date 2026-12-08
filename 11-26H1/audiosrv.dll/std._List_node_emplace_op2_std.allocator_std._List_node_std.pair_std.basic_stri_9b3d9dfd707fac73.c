@@ -15,17 +15,17 @@ _QWORD *__fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<st
         __int64 **a3,
         __int64 *a4)
 {
-  _QWORD *v7; // rax
-  char *v8; // rbx
+  char *v7; // rax
+  struct _GUID *v8; // rbx
 
   *a1 = a2;
   a1[1] = 0LL;
-  v7 = operator new(0x38uLL);
+  v7 = (char *)operator new(0x38uLL);
   a1[1] = v7;
-  v8 = (char *)(v7 + 2);
-  std::wstring::wstring(v7 + 2, a3);
+  v8 = (struct _GUID *)(v7 + 16);
+  std::wstring::wstring((_QWORD *)v7 + 2, a3);
   wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
-    (_QWORD *)v8 + 4,
+    v8 + 2,
     *a4);
   return a1;
 }

@@ -56,7 +56,7 @@ NTSTATUS __fastcall SepCreateAppContainerToken(
   NTSTATUS result; // eax
   void *v13; // rcx
   __int64 v14; // r15
-  int inserted; // ebx
+  NTSTATUS inserted; // ebx
   ACCESS_MASK GrantedAccess; // eax
   unsigned int i; // ebx
   unsigned int v18; // esi
@@ -181,12 +181,12 @@ LABEL_5:
     DesiredAccess = GrantedAccess;
     if ( !RtlIsPackageSid(v10) )
     {
-      inserted = -1073741811;
+      inserted = STATUS_INVALID_PARAMETER;
       goto LABEL_31;
     }
     if ( ((v10[1] - 8) & 0xFB) != 0 )
     {
-      inserted = -1073700350;
+      inserted = STATUS_INVALID_PACKAGE_SID_LENGTH;
       goto LABEL_31;
     }
     for ( i = 0; ; ++i )
@@ -199,7 +199,7 @@ LABEL_5:
       if ( !RtlIsCapabilitySid(*(PSID *)&v11[16 * i]) )
       {
 LABEL_29:
-        inserted = -1073741811;
+        inserted = STATUS_INVALID_PARAMETER;
 LABEL_30:
         v8 = a2;
         goto LABEL_31;
@@ -233,7 +233,7 @@ LABEL_30:
       if ( !v60 )
       {
 LABEL_53:
-        inserted = -1073741790;
+        inserted = STATUS_ACCESS_DENIED;
         goto LABEL_30;
       }
     }
@@ -270,7 +270,7 @@ LABEL_53:
               v32 = *(unsigned __int8 *)(*(_QWORD *)v30 + 1LL);
               if ( !(_BYTE)v32 || *(_DWORD *)(v31 + 4LL * (unsigned int)(v32 - 1) + 8) < 0x3000u )
               {
-                inserted = -1073741790;
+                inserted = STATUS_ACCESS_DENIED;
               }
               ExReleaseResourceLite(PrimaryToken[6]);
               KeLeaveCriticalRegion();
@@ -306,7 +306,7 @@ LABEL_53:
     v35 = v34;
     if ( !v34 )
     {
-      inserted = -1073740730;
+      inserted = STATUS_INVALID_LABEL;
       goto LABEL_115;
     }
     v36 = *(unsigned __int8 *)(*(_QWORD *)v34 + 1LL);
@@ -514,7 +514,7 @@ LABEL_77:
     SeReleaseSubjectContext(&v68);
     goto LABEL_105;
   }
-  inserted = -1073741659;
+  inserted = STATUS_BAD_IMPERSONATION_LEVEL;
 LABEL_31:
   v20 = a1;
 LABEL_32:

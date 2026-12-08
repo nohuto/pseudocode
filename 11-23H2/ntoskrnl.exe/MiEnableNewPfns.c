@@ -123,7 +123,7 @@ void __fastcall MiEnableNewPfns(__int64 a1, ULONG_PTR a2, unsigned __int64 a3, u
           SchedulerAssist[5] &= v26;
           if ( v27 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }

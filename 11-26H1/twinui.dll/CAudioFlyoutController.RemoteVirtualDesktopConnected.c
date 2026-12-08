@@ -82,7 +82,7 @@ __int64 __fastcall CAudioFlyoutController::RemoteVirtualDesktopConnected(
           v17 = 0LL;
           if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResFormat(
                       (wchar_t **)&sourceString,
-                      &_ImageBase,
+                      (HINSTANCE)&_ImageBase,
                       14101LL) >= 0 )
           {
             v11 = sourceString;

@@ -41,7 +41,7 @@ __int64 __fastcall MiDemoteSlabEntry(__int64 a1, __int64 a2, __int64 a3)
   unsigned __int64 v24; // rbx
   unsigned __int64 v25; // rsi
   __int64 v26; // rcx
-  unsigned int v28; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v28; // [rsp+68h] [rbp+10h] BYREF
 
   v6 = MiPageSizes[((unsigned __int64)*(unsigned __int16 *)(a2 + 136) >> 3) & 3];
   ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(a2 + 16));
@@ -55,7 +55,7 @@ __int64 __fastcall MiDemoteSlabEntry(__int64 a1, __int64 a2, __int64 a3)
   while ( 1 )
   {
     v11 = *(_DWORD *)(a3 + 64);
-    v28 = 0;
+    v28.Value = 0;
     if ( v11 <= v10 )
     {
       break;
@@ -112,7 +112,7 @@ LABEL_13:
     v25 = 48 * (v23 + v10 - v18) - 0x220000000000LL;
     while ( v24 < v25 )
     {
-      v28 = 0;
+      v28.Value = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v24 + 24), 0x3FuLL) )
       {
         do

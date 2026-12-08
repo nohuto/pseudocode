@@ -13,7 +13,7 @@ __int64 __fastcall NvmeAdapterQuerySystemPowerCompletionRoutine(__int64 a1)
   __int64 v3; // rax
   NTSTATUS v4; // ebx
 
-  NvmeAdapter = GetNvmeAdapter(a1);
+  NvmeAdapter = GetNvmeAdapter((_DEVICE_OBJECT *)a1);
   v3 = Context + 184;
   if ( *(_BYTE *)(Context + 65) )
   {

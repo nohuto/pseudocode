@@ -18,9 +18,9 @@ __int64 __fastcall DragViewEventSource_CreateInstance(const struct _GUID *a1, vo
 {
   DragViewEventSource *v3; // rax
   DragViewEventSource *v4; // rdi
-  _DWORD *v5; // rcx
-  _DWORD *v6; // r9
-  _DWORD *v7; // rcx
+  GUID *v5; // rcx
+  GUID *v6; // r9
+  GUID *v7; // rcx
   int CanCastTo; // ebx
   volatile int *v9; // rdx
   __int64 v11; // r8
@@ -69,7 +69,7 @@ __int64 __fastcall DragViewEventSource_CreateInstance(const struct _GUID *a1, vo
   }
   CanCastTo = 0;
 LABEL_7:
-  (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 8LL))(*a2);
+  (*(void (__fastcall **)(void *))(*(_QWORD *)*a2 + 8LL))(*a2);
 LABEL_8:
   if ( CanCastTo >= 0 )
   {

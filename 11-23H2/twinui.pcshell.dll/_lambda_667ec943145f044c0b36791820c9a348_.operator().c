@@ -44,7 +44,7 @@ __int64 __fastcall lambda_667ec943145f044c0b36791820c9a348_::operator()(__int64 
   __int64 (__fastcall ***v20)(_QWORD, GUID *, __int64 *); // r8
   int v21; // eax
   const unsigned __int16 *v22; // rdx
-  __int64 (__fastcall ***v23)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 (__fastcall ***v23)(_QWORD, _QWORD, _QWORD); // rdi
   void *v24; // rax
   __int64 v25; // rbx
   __int64 v26; // r9
@@ -52,7 +52,7 @@ __int64 __fastcall lambda_667ec943145f044c0b36791820c9a348_::operator()(__int64 
   int v28; // eax
   struct Windows::Foundation::Collections::IPropertySet *v30; // [rsp+48h] [rbp-49h] BYREF
   struct Windows::Foundation::Collections::IPropertySet *v31; // [rsp+50h] [rbp-41h] BYREF
-  __int64 (__fastcall ***v32)(_QWORD, GUID *, __int64 *); // [rsp+58h] [rbp-39h] BYREF
+  __int64 (__fastcall ***v32)(_QWORD, _QWORD, _QWORD); // [rsp+58h] [rbp-39h] BYREF
   __int64 v33; // [rsp+60h] [rbp-31h] BYREF
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v34; // [rsp+68h] [rbp-29h] BYREF
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v35; // [rsp+70h] [rbp-21h] BYREF
@@ -223,8 +223,8 @@ LABEL_40:
     Windows::Internal::ShellHelpers::PropertySetHelper::Remove(
       (Windows::Internal::ShellHelpers::PropertySetHelper *)&v31,
       v22);
-    v23 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v2;
-    v32 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v2;
+    v23 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))*v2;
+    v32 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))*v2;
     Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v32);
     v24 = operator new(24LL, (const struct std::nothrow_t *)&std::nothrow);
     v25 = (__int64)v24;
@@ -232,7 +232,7 @@ LABEL_40:
     {
       Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IAsyncCallback>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IAsyncCallback>((__int64)v24);
       *(_QWORD *)(v25 + 16) = 0LL;
-      if ( (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(v25 + 16) != &v32 )
+      if ( (__int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD))(v25 + 16) != &v32 )
       {
         *(_QWORD *)(v25 + 16) = v23;
         v32 = 0LL;

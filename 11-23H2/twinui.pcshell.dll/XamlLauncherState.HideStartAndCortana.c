@@ -88,13 +88,17 @@ char __fastcall XamlLauncherState::HideStartAndCortana(__int64 a1, __int64 a2, _
         v9 = *(__int64 **)(a1 + 56);
         v10 = *v9;
 LABEL_19:
-        (*(void (__fastcall **)(__int64 *, __int64))(v10 + 64))(v9, a2);
+        (*(void (__fastcall **)(__int64 *, __int64, __int64, int *))(v10 + 64))(v9, a2, a3, a4);
         goto LABEL_37;
       }
     }
 LABEL_18:
     *(_DWORD *)(a1 + 40) = 9;
-    (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 64) + 88LL))(*(_QWORD *)(a1 + 64));
+    (*(void (__fastcall **)(_QWORD, __int64, __int64, int *))(**(_QWORD **)(a1 + 64) + 88LL))(
+      *(_QWORD *)(a1 + 64),
+      a2,
+      a3,
+      a4);
     v9 = *(__int64 **)(a1 + 56);
     v10 = *v9;
     a2 = v4;
@@ -136,7 +140,7 @@ LABEL_20:
                       (volatile signed __int32 **)&v18)
         + 282) = 1;
         tip2::test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>::~test_data_control<tip2::details::merged_data<_tip_StartMenuAutomaticInvokeDuringLogonTest,_tip_StartMenuAutomaticInvokeDuringLogonTest>>((volatile signed __int32 **)&v18);
-        tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((__int64 *)(a1 + 936));
+        tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyInvokedTest,_tip_CopilotHardwareKeyInvokedTest>>::complete((IUnknown *)(a1 + 936));
       }
       *(_DWORD *)(a1 + 40) = 0;
       (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 64) + 88LL))(*(_QWORD *)(a1 + 64));
@@ -154,7 +158,11 @@ LABEL_5:
   *(_BYTE *)(a1 + 1021) = (_DWORD)a2 == 7;
   if ( (_DWORD)a2 == 7 )
   {
-    (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 64) + 88LL))(*(_QWORD *)(a1 + 64));
+    (*(void (__fastcall **)(_QWORD, __int64, __int64, int *))(**(_QWORD **)(a1 + 64) + 88LL))(
+      *(_QWORD *)(a1 + 64),
+      a2,
+      a3,
+      a4);
     (*(void (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(a1 + 56) + 64LL))(*(_QWORD *)(a1 + 56), 7LL);
 LABEL_36:
     *(_DWORD *)(a1 + 40) = 0;

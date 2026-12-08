@@ -55,7 +55,7 @@ winrt::Windows::Foundation::Uri *__fastcall winrt::Windows::Internal::Shell::fac
   const unsigned __int16 *v26; // rax
   const unsigned __int16 *v27; // rax
   volatile signed __int32 *v29; // [rsp+20h] [rbp-E0h] BYREF
-  volatile signed __int32 *v30; // [rsp+28h] [rbp-D8h] BYREF
+  struct IUnknown v30; // [rsp+28h] [rbp-D8h] BYREF
   winrt::Windows::Foundation::Uri *v31; // [rsp+30h] [rbp-D0h] BYREF
   _QWORD v32[4]; // [rsp+40h] [rbp-C0h] BYREF
   _QWORD v33[4]; // [rsp+60h] [rbp-A0h] BYREF
@@ -187,7 +187,7 @@ winrt::Windows::Foundation::Uri *__fastcall winrt::Windows::Internal::Shell::fac
     winrt::Windows::Internal::Shell::implementation::UriBuilder::Uri(v34, a2);
     std::wstring::_Tidy_deallocate((__int64)v34);
     winrt::handle_type<winrt::impl::hstring_traits>::close(&v29);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v30);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v30);
   }
   return a2;
 }

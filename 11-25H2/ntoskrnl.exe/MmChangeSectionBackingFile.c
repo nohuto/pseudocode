@@ -28,7 +28,7 @@ __int64 __fastcall MmChangeSectionBackingFile(_QWORD **a1, _QWORD **a2, int a3)
   }
   if ( !a1 || a1[5] == a2[5] )
   {
-    v5 = MiLockSectionControlArea(a2[5], a3 & 1, &v10);
+    v5 = MiLockSectionControlArea((PSECTION_OBJECT_POINTERS)a2[5], a3 & 1, &v10);
     v6 = v5;
     if ( !v5 )
     {

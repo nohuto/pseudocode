@@ -42,7 +42,7 @@ __int64 __fastcall DxgIsRemoteSessionUsingXddmMonitors(__int64 a1, __int64 a2)
   KSPIN_LOCK *Global; // rax
   int v12; // [rsp+60h] [rbp+8h] BYREF
 
-  CurrentProcess = PsGetCurrentProcess(a1, a2);
+  CurrentProcess = PsGetCurrentProcess();
   ProcessDxgProcess = PsGetProcessDxgProcess(CurrentProcess);
   v4 = 0;
   v5 = (struct DXGPROCESS *)ProcessDxgProcess;

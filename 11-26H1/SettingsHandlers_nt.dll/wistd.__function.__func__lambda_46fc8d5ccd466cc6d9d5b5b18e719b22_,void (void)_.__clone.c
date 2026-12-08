@@ -17,7 +17,7 @@ __int64 __fastcall wistd::__function::__func<_lambda_46fc8d5ccd466cc6d9d5b5b18e7
   *a2 = &wistd::__function::__func<_lambda_46fc8d5ccd466cc6d9d5b5b18e719b22_,void (void)>::`vftable';
   wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>(
     a2 + 1,
-    *(_QWORD *)(a1 + 8));
+    *(RTL_SRWLOCK **)(a1 + 8));
   result = *(_QWORD *)(a1 + 16);
   v2[1] = result;
   return result;

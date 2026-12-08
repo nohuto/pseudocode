@@ -102,7 +102,7 @@ unsigned __int8 PpmParkRegisterParkingEx()
       {
         if ( *((_QWORD *)v3 - 10) && (*v3 & 8) != 0 )
         {
-          PopExecuteOnTargetProcessors((__int64)(v3 - 1136), (__int64)PpmIdleRemoveConcurrency, 0LL, 0LL);
+          PopExecuteOnTargetProcessors((struct _KAFFINITY_EX *)(v3 - 1136), (__int64)PpmIdleRemoveConcurrency, 0LL, 0LL);
         }
         v3 += 1296;
         --v4;
@@ -120,7 +120,7 @@ unsigned __int8 PpmParkRegisterParkingEx()
       *(_QWORD *)&v49.Count = 2097153LL;
       memset_0(&v49.8, 0, sizeof(v49.8));
       KeQueryNodeActiveAffinityEx(v7, &v49.Count, 0LL);
-      KeAndAffinityEx2(&v49, &PpmCheckRegistered, (__int64)&v49);
+      KeAndAffinityEx2(&v49, &PpmCheckRegistered, &v49);
       v8 = (unsigned int)KeIsEmptyAffinityEx(&v49.Count) == 0;
       v9 = v6 + 1;
       if ( !v8 )
@@ -165,7 +165,7 @@ unsigned __int8 PpmParkRegisterParkingEx()
           *(_QWORD *)&v49.Count = 2097153LL;
           memset_0(&v49.8, 0, sizeof(v49.8));
           KeQueryNodeActiveAffinityEx(v17, &v49.Count, 0LL);
-          KeAndAffinityEx2(&v49, &PpmCheckRegistered, (__int64)&v49);
+          KeAndAffinityEx2(&v49, &PpmCheckRegistered, &v49);
           if ( !(unsigned int)KeIsEmptyAffinityEx(&v49.Count) )
           {
             v18 = 1296LL * v16;

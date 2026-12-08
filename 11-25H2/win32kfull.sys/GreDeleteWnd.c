@@ -30,34 +30,33 @@ __int64 __fastcall GreDeleteWnd(struct EWNDOBJ *a1)
   bool v9; // zf
   struct EWNDOBJ *v10; // rax
   _QWORD *v11; // rcx
-  __int64 v12; // rdx
+  __int64 v12; // rcx
   __int64 v13; // rcx
-  __int64 v14; // rcx
-  __int64 v15; // rax
-  _QWORD *v16; // rcx
-  EWNDOBJ *v17; // rcx
-  __int64 v18; // rdx
-  const wchar_t *v19; // rax
-  struct _GRETHREAD *v20; // rax
-  _BYTE v21[152]; // [rsp+20h] [rbp-98h] BYREF
-  __int64 v22; // [rsp+C0h] [rbp+8h] BYREF
-  __int64 v23; // [rsp+C8h] [rbp+10h] BYREF
-  HDEV v24; // [rsp+D0h] [rbp+18h] BYREF
+  __int64 v14; // rax
+  _QWORD *v15; // rcx
+  EWNDOBJ *v16; // rcx
+  __int64 v17; // rdx
+  const wchar_t *v18; // rax
+  struct _GRETHREAD *v19; // rax
+  _BYTE v20[152]; // [rsp+20h] [rbp-98h] BYREF
+  __int64 v21; // [rsp+C0h] [rbp+8h] BYREF
+  __int64 v22; // [rsp+C8h] [rbp+10h] BYREF
+  HDEV v23; // [rsp+D0h] [rbp+18h] BYREF
 
   result = EWNDOBJ::bValid(a1);
   if ( (_DWORD)result )
   {
     v4 = *(_QWORD *)(v3 + 168);
-    v24 = *(HDEV *)(*(_QWORD *)(v4 + 32) + 48LL);
-    DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v21, (struct PDEVOBJ *)&v24);
+    v23 = *(HDEV *)(*(_QWORD *)(v4 + 32) + 48LL);
+    DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v20, (struct PDEVOBJ *)&v23);
     v6 = Gre::Base::Globals(v5);
-    SEMOBJ<33>::SEMOBJ<33>(&v23, v6);
-    SEMOBJ<34>::SEMOBJ<34>(&v22, (__int64)a1);
+    SEMOBJ<33>::SEMOBJ<33>(&v22, v6);
+    SEMOBJ<34>::SEMOBJ<34>(&v21, (__int64)a1);
     TRACKOBJ::vUpdateDrv((TRACKOBJ *)v4, a1, 0x20u);
-    if ( v22 )
+    if ( v21 )
     {
       GlobalLockName = GrepGetGlobalLockName(34);
-      EtwTraceGreLockReleaseSemaphore((__int64)GlobalLockName, v22);
+      EtwTraceGreLockReleaseSemaphore((__int64)GlobalLockName, v21);
       v8 = GreGetCurrentThreadCrossSessionCheck();
       if ( v8 )
       {
@@ -68,7 +67,7 @@ __int64 __fastcall GreDeleteWnd(struct EWNDOBJ *a1)
           GrepOnAllLocksReleased();
         }
       }
-      GreReleaseSemaphoreExclusiveInternal(v22);
+      GreReleaseSemaphoreExclusiveInternal(v21);
     }
     v10 = *(struct EWNDOBJ **)(v4 + 24);
     if ( v10 == a1 )
@@ -93,54 +92,54 @@ __int64 __fastcall GreDeleteWnd(struct EWNDOBJ *a1)
     Win32FreePool(a1);
     if ( !*(_QWORD *)(v4 + 24) )
     {
-      v14 = *(_QWORD *)(W32GetSessionState(v13, v12) + 96);
-      v15 = *(_QWORD *)(v14 + 4824);
-      if ( v4 == v15 )
+      v13 = *(_QWORD *)(W32GetSessionState(v12) + 96);
+      v14 = *(_QWORD *)(v13 + 4824);
+      if ( v4 == v14 )
       {
-        *(_QWORD *)(v14 + 4824) = *(_QWORD *)(v4 + 8);
+        *(_QWORD *)(v13 + 4824) = *(_QWORD *)(v4 + 8);
       }
       else
       {
-        while ( v15 )
+        while ( v14 )
         {
-          v16 = (_QWORD *)(v15 + 8);
-          v15 = *(_QWORD *)(v15 + 8);
-          if ( v15 == v4 )
+          v15 = (_QWORD *)(v14 + 8);
+          v14 = *(_QWORD *)(v14 + 8);
+          if ( v14 == v4 )
           {
-            *v16 = *(_QWORD *)(v4 + 8);
+            *v15 = *(_QWORD *)(v4 + 8);
             break;
           }
         }
       }
-      v17 = *(EWNDOBJ **)(v4 + 16);
-      if ( v17 )
+      v16 = *(EWNDOBJ **)(v4 + 16);
+      if ( v16 )
       {
-        EWNDOBJ::vDelete(v17);
+        EWNDOBJ::vDelete(v16);
         *(_DWORD *)(*(_QWORD *)(v4 + 16) + 152LL) = 0;
         Win32FreePool(*(void **)(v4 + 16));
       }
       *(_DWORD *)v4 = 0;
       Win32FreePool((void *)v4);
     }
-    vSpWndobjChange(v24, 0LL);
-    if ( v23 )
+    vSpWndobjChange(v23, 0LL);
+    if ( v22 )
     {
-      v19 = GrepGetGlobalLockName(33);
-      EtwTraceGreLockReleaseSemaphore((__int64)v19, v23);
-      v20 = GreGetCurrentThreadCrossSessionCheck();
-      if ( v20 )
+      v18 = GrepGetGlobalLockName(33);
+      EtwTraceGreLockReleaseSemaphore((__int64)v18, v22);
+      v19 = GreGetCurrentThreadCrossSessionCheck();
+      if ( v19 )
       {
-        v9 = (*(_QWORD *)v20 & 0xFFFFFFFDFFFFFFFFuLL) == 0;
-        *(_QWORD *)v20 &= ~0x200000000uLL;
+        v9 = (*(_QWORD *)v19 & 0xFFFFFFFDFFFFFFFFuLL) == 0;
+        *(_QWORD *)v19 &= ~0x200000000uLL;
         if ( v9 )
         {
           GrepOnAllLocksReleased();
         }
       }
-      GreReleaseSemaphoreExclusiveInternal(v23);
+      GreReleaseSemaphoreExclusiveInternal(v22);
     }
-    DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v21, v18);
-    return PDEVOBJ::vUnreferencePdev((__int64)&v24);
+    DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v20, v17);
+    return PDEVOBJ::vUnreferencePdev((__int64)&v23);
   }
   return result;
 }

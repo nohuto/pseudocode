@@ -34,7 +34,7 @@ __int64 __fastcall DpiFdoStartAdapterThreadImpl(int *a1, char a2, _BYTE *a3)
   __int64 v13; // rsi
   bool v14; // bl
   unsigned int v15; // edx
-  void *v16; // rcx
+  int *v16; // rcx
   struct _DEVICE_OBJECT *v17; // rcx
   int v18; // eax
   bool v19; // al
@@ -48,7 +48,7 @@ __int64 __fastcall DpiFdoStartAdapterThreadImpl(int *a1, char a2, _BYTE *a3)
   PVOID Pool2; // rbx
   NTSTATUS DevicePropertyData; // eax
   _DEVICE_OBJECT *v30; // rcx
-  PVOID Data; // [rsp+28h] [rbp-D8h]
+  int *Data; // [rsp+28h] [rbp-D8h]
   char v32; // [rsp+40h] [rbp-C0h]
   char v33; // [rsp+41h] [rbp-BFh]
   char v34; // [rsp+42h] [rbp-BEh]
@@ -214,7 +214,7 @@ LABEL_24:
                       if ( *(_DWORD *)(v13 + 504) )
                       {
                         v18 = DpiLdaStartAdapterInChain(
-                                (__int64)v17,
+                                v17,
                                 a2,
                                 v10,
                                 (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)v51,

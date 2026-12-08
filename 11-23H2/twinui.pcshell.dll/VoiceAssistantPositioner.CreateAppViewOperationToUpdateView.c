@@ -79,7 +79,7 @@ __int64 __fastcall VoiceAssistantPositioner::CreateAppViewOperationToUpdateView(
   char v45[8]; // [rsp+60h] [rbp-148h] BYREF
   __int64 v46; // [rsp+68h] [rbp-140h] BYREF
   __int64 v47; // [rsp+70h] [rbp-138h] BYREF
-  __int64 (__fastcall *v48)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *); // [rsp+78h] [rbp-130h] BYREF
+  const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *(__fastcall *v48)(const struct winrt::WindowsUdk::UI::Shell::ITaskbarLayoutStatics *, __int64 *); // [rsp+78h] [rbp-130h] BYREF
   int v49[2]; // [rsp+80h] [rbp-128h] BYREF
   __int64 v50; // [rsp+88h] [rbp-120h] BYREF
   __int64 v51[2]; // [rsp+90h] [rbp-118h] BYREF
@@ -251,7 +251,7 @@ LABEL_9:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x319,
-      (unsigned int)"pcshell\\twinui\\shellpositioners\\lib\\voiceassistantpositioner.cpp",
+      (__int64)"pcshell\\twinui\\shellpositioners\\lib\\voiceassistantpositioner.cpp",
       v19);
     v4 = v57;
     *(_QWORD *)&v52.left = v57;

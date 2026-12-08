@@ -29,7 +29,7 @@ __int64 __fastcall DefaultSnapLayout::CalculateSnapRegion(__int64 a1, __int64 a2
   __int128 v20; // [rsp+70h] [rbp+Fh]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+57h]
 
-  SnapLayoutHelpers::DetermineDefaultSnapRegionRect((__int64)&rcSrc, *(_DWORD *)(a5 + 32), (int *)(a4 + 8));
+  SnapLayoutHelpers::DetermineDefaultSnapRegionRect(&rcSrc, *(_DWORD *)(a5 + 32), (int *)(a4 + 8));
   if ( *(_BYTE *)(a5 + 36) && a3 && *(_QWORD *)(v7 + 56) )
   {
     v8 = *(SnapRectHelpers **)v7;

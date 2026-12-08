@@ -22,14 +22,14 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, __int64 a2, unsigned __int
   char v4; // r14
   int v5; // r13d
   unsigned __int64 v6; // r11
-  unsigned int v7; // r10d
-  HWND v8; // rsi
+  int v7; // r10d
+  struct tagWND *v8; // rsi
   char v9; // di
   char v10; // al
   __int64 v11; // rdx
   __int64 v12; // rcx
   void *v13; // r9
-  BOOL v14; // ebp
+  _BOOL8 v14; // rbp
   __int64 v15; // rax
   unsigned __int16 v16; // r15
   char v17; // r12
@@ -71,17 +71,18 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, __int64 a2, unsigned __int
   int v54; // [rsp+A8h] [rbp-60h]
   int v55; // [rsp+ACh] [rbp-5Ch]
   __int64 v56; // [rsp+B0h] [rbp-58h]
-  unsigned int v58; // [rsp+118h] [rbp+10h]
-  int v60; // [rsp+128h] [rbp+20h] BYREF
+  BOOL v58; // [rsp+110h] [rbp+8h]
+  unsigned int v59; // [rsp+118h] [rbp+10h]
+  int v61; // [rsp+128h] [rbp+20h] BYREF
 
-  v60 = a4;
-  v58 = a2;
+  v61 = a4;
+  v59 = a2;
   v4 = 0;
   v5 = a4;
   v53 = 0;
   v6 = a3;
   v7 = a2;
-  v8 = (HWND)a1;
+  v8 = a1;
   v9 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
@@ -96,13 +97,13 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, __int64 a2, unsigned __int
     v54 = *(_DWORD *)(a3 + 8);
     IsVisible((__int64)a1);
     W32GetUserSessionState(v12, v11);
-    GetScrollbarTypeString(v58);
-    v5 = v60;
+    GetScrollbarTypeString(v59);
+    v5 = v61;
     WPP_RECORDER_AND_TRACE_SF_qsllllDddddd(WPP_GLOBAL_Control->Logger, v51, v52, v13, v47, v48, v49, v50);
-    v7 = v58;
+    v7 = v59;
     v6 = a3;
     v4 = 0;
-    v8 = (HWND)a1;
+    v8 = a1;
     v9 = 1;
   }
   if ( v5 )
@@ -112,11 +113,12 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, __int64 a2, unsigned __int
   v55 = (v7 != 0) - 6;
   v14 = v7 != 0;
   v15 = *((_QWORD *)v8 + 5);
+  v58 = v7 != 0;
   v16 = v7 != 0 ? 3616 : 3600;
   v56 = v16;
   v17 = *(_BYTE *)(((unsigned __int64)v16 >> 8) + v15 + 16) & (v7 != 0 ? 32 : 16);
   v54 = v17 != 0;
-  v60 = v54;
+  v61 = v54;
   if ( (*(_DWORD *)(v6 + 4) & 1) != 0 || v17 || *((_QWORD *)v8 + 19) )
   {
     inited = *((_QWORD *)v8 + 19);
@@ -156,7 +158,7 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, __int64 a2, unsigned __int
       }
       v6 = a3;
     }
-    if ( !(unsigned int)SBSetParms((struct tagSBDATA *)(16LL * v14 + 4 + inited), v6, &v60, &v53) && !v19 )
+    if ( !(unsigned int)SBSetParms((struct tagSBDATA *)(16 * v14 + 4 + inited), v6, &v61, &v53) && !v19 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
@@ -191,11 +193,11 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, __int64 a2, unsigned __int
       v25 = v5 == 0;
       goto LABEL_31;
     }
-    SetOrClrWF(0, (struct tagWND *)v8, v16, 1);
-    v21 = v60;
-    if ( v60 )
+    SetOrClrWF(0, v8, v16, 1);
+    v21 = v61;
+    if ( v61 )
     {
-      SetOrClrWF(1, (struct tagWND *)v8, v16, 1);
+      SetOrClrWF(1, v8, v16, 1);
     }
     else if ( (*(_BYTE *)(*((_QWORD *)v8 + 5) + 30LL) & 0x30) == 0 )
     {
@@ -208,7 +210,7 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, __int64 a2, unsigned __int
         {
           v29 = 0;
         }
-        LOBYTE(v60) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        LOBYTE(v61) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v29 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
           v30 = *(_QWORD *)v8;
@@ -216,7 +218,7 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, __int64 a2, unsigned __int
           WPP_RECORDER_AND_TRACE_SF_q(
             WPP_GLOBAL_Control->Logger,
             v29,
-            v60,
+            v61,
             *(void **)(v31 + 70528),
             4u,
             9u,
@@ -234,9 +236,9 @@ __int64 __fastcall xxxSetScrollBar(struct tagWND *a1, __int64 a2, unsigned __int
     {
       if ( v17 )
       {
-        SetOrClrWF(1, (struct tagWND *)v8, v16, 1);
-        v22 = v58;
-        xxxEnableWndSBArrows(v8, v58, v21 == 0 ? 3 : 0);
+        SetOrClrWF(1, v8, v16, 1);
+        v22 = v59;
+        xxxEnableWndSBArrows((HWND)v8, v59, v21 == 0 ? 3 : 0);
 LABEL_18:
         if ( !v21 || !v5 )
         {
@@ -258,11 +260,11 @@ LABEL_31:
           xxxWindowEvent(0x800Eu, (__int64 *)v8, v55, 0, 1);
           v27 = *(_QWORD *)(*((_QWORD *)v8 + 2) + 744LL);
           if ( !v27
-            || v8 != *(HWND *)(v27 + 8)
-            || ((*(_DWORD *)v27 >> 1) & 1) != v14
-            || *(void (__usercall **)(struct tagWND *@<rcx>, unsigned int@<edx>, unsigned __int64@<r8>, __int64@<r9>, struct tagSBCALC *))(v27 + 48) != xxxTrackThumb )
+            || v8 != *(struct tagWND **)(v27 + 8)
+            || ((*(_DWORD *)v27 >> 1) & 1) != v58
+            || *(void (__fastcall **)(struct tagWND *, __int64, __int64, unsigned __int64, struct tagSBCALC *))(v27 + 48) != xxxTrackThumb )
           {
-            DrawThumb((struct tagWND *)v8, v26, v14);
+            DrawThumb(v8, v26, v58);
           }
         }
         return (unsigned int)v53;
@@ -274,7 +276,7 @@ LABEL_31:
       if ( v54 )
       {
         v34 = *(_QWORD *)(*((_QWORD *)v8 + 2) + 744LL);
-        if ( v34 && v8 == *(HWND *)(v34 + 8) )
+        if ( v34 && v8 == *(struct tagWND **)(v34 + 8) )
         {
           *(_DWORD *)v34 |= 8u;
         }
@@ -304,11 +306,11 @@ LABEL_31:
             (GUID *)&WPP_1931cd27b98d33c54990430e5bf97a9f_Traceguids,
             v45);
         }
-        xxxSetWindowPos((struct tagWND *)v8, 0LL, 0, 0, 0, 0, 55);
+        xxxSetWindowPos(v8, 0LL, 0, 0, 0, 0, 55);
         return (unsigned int)v53;
       }
     }
-    v22 = v58;
+    v22 = v59;
     goto LABEL_18;
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

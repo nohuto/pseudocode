@@ -11,7 +11,7 @@
 
 bool __fastcall IPsecOffloadIfCapacity(__int64 a1, __int64 *a2)
 {
-  char v2; // bl
+  bool v2; // bl
   __int64 *v3; // rbx
   unsigned int v4; // edi
   __int64 v5; // rcx

@@ -31,7 +31,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Handle
   char v4; // bl
   char v5; // si
   SystemSettings::Personalization::LockScreenWidgetSetting *v6; // rdi
-  SystemSettings::Personalization::LockScreenWidgetSetting *v7; // r14
+  __int64 v7; // r14
   char v8; // r13
   _QWORD *v9; // rax
   __int64 **v10; // r14
@@ -50,15 +50,15 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Handle
   __int64 *v23; // rax
   char v24; // r14
   char v25[8]; // [rsp+20h] [rbp-49h] BYREF
-  const WCHAR *v26; // [rsp+28h] [rbp-41h] BYREF
-  volatile signed __int32 *v27; // [rsp+30h] [rbp-39h] BYREF
+  struct IUnknown v26; // [rsp+28h] [rbp-41h] BYREF
+  struct IUnknown v27; // [rsp+30h] [rbp-39h] BYREF
   const WCHAR *v28; // [rsp+38h] [rbp-31h] BYREF
   _BYTE v29[16]; // [rsp+40h] [rbp-29h] BYREF
   __int64 v30; // [rsp+50h] [rbp-19h]
   _QWORD v31[4]; // [rsp+60h] [rbp-9h] BYREF
 
   v4 = 0;
-  LODWORD(v27) = 0;
+  LODWORD(v27.lpVtbl) = 0;
   v5 = 1;
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
   {
@@ -69,7 +69,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Handle
   if ( v30 )
   {
     v6 = (SystemSettings::Personalization::LockScreenWidgetSetting *)(a1 - 216);
-    v7 = (SystemSettings::Personalization::LockScreenWidgetSetting *)(a1 - 216);
+    v7 = a1 - 216;
     if ( *(_QWORD *)(a1 - 216 + 384) )
     {
       v13 = winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
@@ -85,24 +85,24 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Handle
   }
   else
   {
-    v7 = (SystemSettings::Personalization::LockScreenWidgetSetting *)(a1 - 216);
+    v7 = a1 - 216;
   }
   v8 = 0;
-  v6 = v7;
+  v6 = (SystemSettings::Personalization::LockScreenWidgetSetting *)v7;
 LABEL_6:
   if ( (v4 & 1) != 0 )
   {
     v4 &= ~1u;
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v27);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v27);
   }
   if ( v8 )
   {
-    LODWORD(v27) = SystemSettings::Personalization::LockScreenHelper::GetWidgetInstanceType((__int64)v6);
+    LODWORD(v27.lpVtbl) = SystemSettings::Personalization::LockScreenHelper::GetWidgetInstanceType((__int64)v6);
     v28 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v29);
     v9 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)v6, v31);
-    v26 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v9);
+    v26.lpVtbl = (IUnknownVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v9);
     PersonalizeSettingsTelemetry::SettingsUserClickedWidgetContextMenu<unsigned short const *,unsigned short const *,enum SystemSettings::Personalization::WidgetInstanceType>(
-      &v26,
+      (const WCHAR **)&v26,
       &v28,
       (int *)&v27);
     std::wstring::_Tidy_deallocate((__int64)v31);

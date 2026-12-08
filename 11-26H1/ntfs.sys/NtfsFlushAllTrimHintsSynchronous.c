@@ -21,7 +21,7 @@ void __fastcall NtfsFlushAllTrimHintsSynchronous(__int64 a1, __int64 a2)
   __int64 v6; // rcx
 
   v4 = 0;
-  NtfsAcquireExclusiveVcb(a1, a2, 1);
+  NtfsAcquireExclusiveVcb((GUID *)a1, a2, 1);
   if ( !*(_BYTE *)(a2 + 5521) && (*(_DWORD *)(a2 + 4) & 0x2000001) == 1 )
   {
     NtfsAcquireAllFiles(a1, a2, 6);

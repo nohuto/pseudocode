@@ -35,13 +35,13 @@ void __fastcall PspRemoveProcessFromJobChain(PEPROCESS Process, __int64 a2, int 
   int v7; // r14d
   struct _KTHREAD *CurrentThread; // rsi
   bool v11; // r12
-  __int64 v12; // rbx
+  _EJOB *v12; // rbx
   int v13; // esi
-  _QWORD *v14; // rax
+  _EPROCESS_VALUES *p_Accounting; // rax
   char v15; // [rsp+21h] [rbp-78h]
   __int64 v16; // [rsp+28h] [rbp-71h] BYREF
   int v17; // [rsp+30h] [rbp-69h]
-  __int64 v18; // [rsp+38h] [rbp-61h] BYREF
+  _EJOB *v18; // [rsp+38h] [rbp-61h] BYREF
   struct _KTHREAD *v19; // [rsp+40h] [rbp-59h]
   __int64 v20[20]; // [rsp+50h] [rbp-49h] BYREF
   char v21; // [rsp+100h] [rbp+67h] BYREF
@@ -65,12 +65,12 @@ void __fastcall PspRemoveProcessFromJobChain(PEPROCESS Process, __int64 a2, int 
       && (Process[1].DirectoryTableBase & 0x400000000000000LL) != 0
       && (Process[3].ActiveGroupsMask.Masks[1] & 0x4000000000LL) == 0 )
     {
-      PsTerminateProcess(Process, a4);
+      PsTerminateProcess(&Process->Header.Lock, a4);
       v15 = 1;
     }
     v17 = 1;
     PspLockRootJobFromProcess((__int64)Process, (__int64)CurrentThread, &v18, &v16);
-    if ( (PerfGlobalGroupMask & 0x80000) != 0 )
+    if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
     {
       EtwTraceJobRemoveProcess((__int64)Process, v7, a4);
     }
@@ -86,44 +86,45 @@ void __fastcall PspRemoveProcessFromJobChain(PEPROCESS Process, __int64 a2, int 
       v13 = v17;
       do
       {
-        PspLockJobConditionally(v12, (__int64)&v16);
+        PspLockJobConditionally((__int64)v12, (__int64)&v16);
         if ( v11 )
         {
-          --*(_DWORD *)(v12 + 216);
+          --v12->ActiveProcesses;
           if ( (Process[3].ActiveGroupsMask.Masks[1] & 0x2000000000LL) != 0 )
           {
-            --*(_DWORD *)(v12 + 1460);
+            --v12->ActiveAuxiliaryProcessCount;
           }
         }
         if ( (v7 & 8) != 0 && v11 )
         {
-          ++*(_DWORD *)(v12 + 220);
+          ++v12->TotalTerminatedProcesses;
         }
         if ( a2
-          && (!*(_QWORD *)a2 || *(_QWORD *)a2 == v12)
-          && *(_QWORD *)(v12 + 552)
-          && ((1 << *(_QWORD *)(a2 + 8)) & *(_DWORD *)(v12 + 1104)) != 0 )
+          && (!*(_QWORD *)a2 || *(_EJOB **)a2 == v12)
+          && v12->CompletionPort
+          && ((1 << *(_QWORD *)(a2 + 8)) & v12->CompletionFilter) != 0 )
         {
           PspSendJobNotification(v12, *(_QWORD *)(a2 + 8), *(void **)(a2 + 16), 0);
         }
         if ( v4 )
         {
-          PspFoldProcessAccountingIntoJob(v12, (__int64)Process, v20);
-          if ( v12 != Process[1].Padding[3] || *(_DWORD *)(v12 + 1464) == PspEnforcementSequenceNumber )
+          PspFoldProcessAccountingIntoJob((__int64)v12, (__int64)Process, v20);
+          if ( v12 != (_EJOB *)Process[1].Padding[3] || v12->SequenceNumber == PspEnforcementSequenceNumber )
           {
             if ( v13 == 1 )
             {
-              v14 = (_QWORD *)(v12 + 1352);
-              if ( v12 + 1352 < (unsigned __int64)(v12 + 1456) )
+              p_Accounting = &v12->Accounting;
+              if ( &v12->Accounting < (_EPROCESS_VALUES *)&v12->ShadowActiveProcessCount )
               {
-                while ( !*v14 )
+                while ( !p_Accounting->KernelTime )
                 {
-                  if ( (unsigned __int64)++v14 >= v12 + 1456 )
+                  p_Accounting = (_EPROCESS_VALUES *)((char *)p_Accounting + 8);
+                  if ( p_Accounting >= (_EPROCESS_VALUES *)&v12->ShadowActiveProcessCount )
                   {
                     goto LABEL_36;
                   }
                 }
-                PspSubtractAccountingValues((_QWORD *)(v12 + 1352), v20);
+                PspSubtractAccountingValues(&v12->Accounting.KernelTime, v20);
                 v13 = 2;
               }
             }
@@ -134,20 +135,20 @@ void __fastcall PspRemoveProcessFromJobChain(PEPROCESS Process, __int64 a2, int 
           }
         }
 LABEL_36:
-        PspUnlockJobConditionally(v12, (__int64)&v16);
-        v12 = *(_QWORD *)(v12 + 1304);
+        PspUnlockJobConditionally((__int64)v12, (__int64)&v16);
+        v12 = v12->ParentJob;
       }
       while ( v12 );
       v12 = v18;
       CurrentThread = v19;
       LOBYTE(v7) = v22;
     }
-    PspLockJobConditionally(v12, (__int64)&v16);
+    PspLockJobConditionally((__int64)v12, (__int64)&v16);
     if ( (v7 & 1) != 0 )
     {
-      PspUnlinkJobProcess(v12, (__int64)Process);
-      PspUnlockJobConditionally(v12, (__int64)&v16);
-      PspUnlockJob(v16, (__int64)CurrentThread);
+      PspUnlinkJobProcess((__int64)v12, (__int64)Process);
+      PspUnlockJobConditionally((__int64)v12, (__int64)&v16);
+      PspUnlockJob(v16, CurrentThread);
     }
     else
     {
@@ -163,8 +164,8 @@ LABEL_36:
           PspRequestProcessExecutionStateLegacy((__int64)Process, v21, 0);
         }
       }
-      PspUnlockJobConditionally(v12, (__int64)&v16);
-      PspUnlockJob(v16, (__int64)CurrentThread);
+      PspUnlockJobConditionally((__int64)v12, (__int64)&v16);
+      PspUnlockJob(v16, CurrentThread);
       --CurrentThread->KernelApcDisable;
       if ( (unsigned int)Feature_ProcesDirectSwap__private_IsEnabledDeviceUsageNoInline() )
       {
@@ -174,7 +175,7 @@ LABEL_36:
       {
         PspChangeProcessExecutionStateLegacy(Process);
       }
-      KiLeaveCriticalRegionUnsafe(CurrentThread);
+      KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
     }
   }
 }

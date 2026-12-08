@@ -13,11 +13,17 @@
  *     Feature_Servicing_CD_PathRedirectionAPI_2503__private_IsEnabledDeviceUsageNoInline
  */
 
-__int64 __fastcall CreateFileInternal(const WCHAR *a1, ACCESS_MASK a2, ULONG a3, int a4, __int64 a5, char a6)
+__int64 __fastcall CreateFileInternal(
+        const WCHAR *a1,
+        ACCESS_MASK a2,
+        ULONG a3,
+        int a4,
+        LPCREATEFILE2_EXTENDED_PARAMETERS a5,
+        char a6)
 {
-  unsigned int v7; // edi
-  int v8; // esi
-  int v9; // r14d
+  DWORD dwFileFlags; // edi
+  DWORD dwFileAttributes; // esi
+  DWORD dwSecurityQosFlags; // r14d
   char v10; // r12
   ULONG v11; // ecx
   NTSTATUS v13; // ecx
@@ -27,9 +33,9 @@ __int64 __fastcall CreateFileInternal(const WCHAR *a1, ACCESS_MASK a2, ULONG a3,
   int v17; // r8d
   int v18; // r14d
   unsigned int v19; // ecx
-  __int64 v20; // rcx
+  LPSECURITY_ATTRIBUTES lpSecurityAttributes; // rcx
   PVOID EaBuffer; // r14
-  char *v22; // rcx
+  char *hTemplateFile; // rcx
   ULONG v23; // r15d
   NTSTATUS v24; // eax
   const WCHAR *Information; // rcx
@@ -83,7 +89,7 @@ __int64 __fastcall CreateFileInternal(const WCHAR *a1, ACCESS_MASK a2, ULONG a3,
   memset(&RelativeName, 0, sizeof(RelativeName));
   if ( a5 )
   {
-    if ( *(_DWORD *)a5 < 0x20u )
+    if ( a5->dwSize < 0x20 )
     {
 LABEL_21:
       v13 = STATUS_INVALID_PARAMETER;
@@ -91,15 +97,15 @@ LABEL_22:
       BaseSetLastNTError(v13);
       return -1LL;
     }
-    v7 = *(_DWORD *)(a5 + 8);
-    v8 = *(_DWORD *)(a5 + 4);
-    v9 = *(_DWORD *)(a5 + 12);
+    dwFileFlags = a5->dwFileFlags;
+    dwFileAttributes = a5->dwFileAttributes;
+    dwSecurityQosFlags = a5->dwSecurityQosFlags;
   }
   else
   {
-    v7 = 0;
-    v8 = 0;
-    v9 = 0;
+    dwFileFlags = 0;
+    dwFileAttributes = 0;
+    dwSecurityQosFlags = 0;
   }
   if ( (a6 & 3) != 0 )
   {
@@ -107,7 +113,7 @@ LABEL_22:
   }
   else
   {
-    v10 = BYTE2(v7) & 1;
+    v10 = BYTE2(dwFileFlags) & 1;
   }
   if ( (unsigned int)Feature_Servicing_CD_PathRedirectionAPI_2503__private_IsEnabledDeviceUsageNoInline()
     && v10
@@ -177,16 +183,16 @@ LABEL_28:
     RelativeName.ContainingDirectory = 0LL;
   }
   ObjectAttributes.RootDirectory = ContainingDirectory;
-  v16 = (v7 >> 6) & 0x800;
+  v16 = (dwFileFlags >> 6) & 0x800;
   ObjectAttributes.Length = 48;
   ObjectAttributes.SecurityDescriptor = 0LL;
-  v17 = v7 & 0x1000000;
-  v43 = v7 & 0x1000000;
+  v17 = dwFileFlags & 0x1000000;
+  v43 = dwFileFlags & 0x1000000;
   ObjectAttributes.ObjectName = &DestinationString;
-  ObjectAttributes.Attributes = v16 | ((v7 & 0x1000000) == 0 ? 0x40 : 0);
-  if ( (v9 & 0x100000) != 0 )
+  ObjectAttributes.Attributes = v16 | ((dwFileFlags & 0x1000000) == 0 ? 0x40 : 0);
+  if ( (dwSecurityQosFlags & 0x100000) != 0 )
   {
-    v18 = v9 & 0xF0000;
+    v18 = dwSecurityQosFlags & 0xF0000;
     LOBYTE(v57) = (v18 & 0x40000) != 0;
     v19 = v18 & 0xFFFBFFFF;
     if ( (v18 & 0x40000) == 0 )
@@ -212,8 +218,9 @@ LABEL_28:
   LODWORD(v56) = 12;
   ObjectAttributes.SecurityQualityOfService = (PSECURITY_QUALITY_OF_SERVICE)&v56;
   if ( a5
-    && (v20 = *(_QWORD *)(a5 + 16)) != 0
-    && (ObjectAttributes.SecurityDescriptor = *(PSECURITY_DESCRIPTOR *)(v20 + 8), *(_DWORD *)(v20 + 16)) )
+    && (lpSecurityAttributes = a5->lpSecurityAttributes) != 0LL
+    && (ObjectAttributes.SecurityDescriptor = lpSecurityAttributes->lpSecurityDescriptor,
+        lpSecurityAttributes->bInheritHandle) )
   {
     LODWORD(SourceString) = 0;
     EaBuffer = 0LL;
@@ -228,10 +235,10 @@ LABEL_28:
       goto LABEL_62;
     }
   }
-  v22 = *(char **)(a5 + 24);
-  if ( (unsigned __int64)(v22 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+  hTemplateFile = (char *)a5->hTemplateFile;
+  if ( (unsigned __int64)(hTemplateFile - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
   {
-    if ( NtQueryInformationFile(v22, &IoStatusBlock, &FileInformation, 4u, FileEaInformation) >= 0 )
+    if ( NtQueryInformationFile(hTemplateFile, &IoStatusBlock, &FileInformation, 4u, FileEaInformation) >= 0 )
     {
       v23 = FileInformation;
       if ( FileInformation )
@@ -244,7 +251,7 @@ LABEL_28:
           {
             break;
           }
-          v24 = NtQueryEaFile(*(HANDLE *)(a5 + 24), &IoStatusBlock, EaBuffer, v23, 0, 0LL, 0, 0LL, 1u);
+          v24 = NtQueryEaFile(a5->hTemplateFile, &IoStatusBlock, EaBuffer, v23, 0, 0LL, 0, 0LL, 1u);
           v45 = v24;
           if ( v24 >= 0 )
           {
@@ -279,7 +286,7 @@ LABEL_61:
     v17 = v43;
   }
 LABEL_62:
-  v26 = CreateOptions | ((v7 & 0x2000000) != 0 ? 0x4000 : 0) | ~(v7 >> 25) & 0x20 | ((int)v7 >> 31) & 2 | (v7 >> 26) & 8 | ((v7 & 0x40000 | ((v7 & 0x800000 | ((v7 & 0x10000000 | (v7 >> 8) & 0x80000) >> 12)) >> 3)) >> 2);
+  v26 = CreateOptions | ((dwFileFlags & 0x2000000) != 0 ? 0x4000 : 0) | ~(dwFileFlags >> 25) & 0x20 | ((int)dwFileFlags >> 31) & 2 | (dwFileFlags >> 26) & 8 | ((dwFileFlags & 0x40000 | ((dwFileFlags & 0x800000 | ((dwFileFlags & 0x10000000 | (dwFileFlags >> 8) & 0x80000) >> 12)) >> 3)) >> 2);
   CreateOptions = v26;
   if ( (HIWORD(KeGetPcr()->NtTib.Self[109].StackLimit) & 0x800) != 0 )
   {
@@ -292,27 +299,27 @@ LABEL_62:
     v27 = CreateOptions;
   }
   v31 = DesiredAccess;
-  v43 = v7 & 0x4000000;
-  if ( (v7 & 0x4000000) != 0 )
+  v43 = dwFileFlags & 0x4000000;
+  if ( (dwFileFlags & 0x4000000) != 0 )
   {
     v27 = v26 | 0x1000;
     CreateOptions = v26 | 0x1000;
     v31 = DesiredAccess | 0x10000;
     v26 |= 0x1000u;
   }
-  if ( (v7 & 0x200000) != 0 )
+  if ( (dwFileFlags & 0x200000) != 0 )
   {
     v27 = v26 | 0x200000;
     CreateOptions = v26 | 0x200000;
     v26 |= 0x200000u;
   }
-  if ( (v7 & 0x100000) != 0 )
+  if ( (dwFileFlags & 0x100000) != 0 )
   {
     v27 = v26 | 0x400000;
     CreateOptions = v26 | 0x400000;
     v26 |= 0x400000u;
   }
-  if ( (v7 & 0x2000000) == 0 )
+  if ( (dwFileFlags & 0x2000000) == 0 )
   {
     v27 = v26 | 0x40;
     CreateOptions = v26 | 0x40;
@@ -320,7 +327,7 @@ LABEL_85:
     v32 = CreateDisposition;
     goto LABEL_86;
   }
-  if ( (v8 & 0x10) == 0 )
+  if ( (dwFileAttributes & 0x10) == 0 )
   {
     goto LABEL_85;
   }
@@ -356,7 +363,7 @@ LABEL_86:
   }
   DesiredAccess = v31 | 0x100080;
   EaLength = (unsigned int)SourceString;
-  v35 = v8 & 0x5AFFA7;
+  v35 = dwFileAttributes & 0x5AFFA7;
   v28 = NtCreateFile(
           &FileHandle,
           DesiredAccess,

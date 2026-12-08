@@ -48,7 +48,7 @@ void __fastcall Win32AppStateManager::RemoveAppFromTerminationTarget(__int64 a1,
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 56));
   v17 = a1 + 56;
   std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<UwpAppPackageInfo>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<UwpAppPackageInfo>>>,0>>::_Find_lower_bound<std::wstring>(
-    (__int64 *)(a1 + 80),
+    (RTL_SRWLOCK *)(a1 + 80),
     (__int64)v14,
     (char *)a2);
   v8 = v15;
@@ -89,7 +89,7 @@ void __fastcall Win32AppStateManager::RemoveAppFromTerminationTarget(__int64 a1,
         (const WCHAR **)&v16);
     }
     (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 152) + 64LL))(*(_QWORD *)(a1 + 152));
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(a1 + 152));
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((RTL_SRWLOCK *)(a1 + 152));
   }
   if ( a1 != -56 )
   {

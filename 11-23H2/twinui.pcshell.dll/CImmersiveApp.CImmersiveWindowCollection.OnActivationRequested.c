@@ -15,12 +15,12 @@ void __fastcall CImmersiveApp::CImmersiveWindowCollection::OnActivationRequested
 
   if ( (*((_BYTE *)this + 212) & 0x20) != 0 )
   {
-    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
       v2 = *((_QWORD *)this + 20);
       v3 = *(_DWORD *)(v2 + 592);
       WPP_SF_Sd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        WPP_GLOBAL_Control->Logger,
         0x1Bu,
         &WPP_21483cb93caf3869011edf58ac3ef240_Traceguids,
         *(const wchar_t **)(v2 + 584),

@@ -186,7 +186,7 @@ LABEL_66:
     SockOptSs = InetGetSockOptSs(
                   (__int64 *)(a1 + 232),
                   *(_QWORD *)(a1 + 40),
-                  (__int64)&UdpInetTransport,
+                  (__int64)UdpInetTransport,
                   v19,
                   (v18 & 0x20) != 0,
                   a2,
@@ -221,7 +221,7 @@ LABEL_66:
     SockOptSs = InetResolveGetSockOptSs(
                   (__int64 *)(a1 + 232),
                   *(_QWORD *)(a1 + 40),
-                  (__int64)&UdpInetTransport,
+                  (__int64)UdpInetTransport,
                   v15,
                   (v14 & 0x20) != 0,
                   a2,

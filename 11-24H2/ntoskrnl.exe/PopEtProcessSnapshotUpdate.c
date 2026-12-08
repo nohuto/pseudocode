@@ -91,6 +91,6 @@ LABEL_21:
     }
     v6 = 0;
   }
-  PopReleaseRwLock((signed __int64 *)(v3 + 16));
+  PopReleaseRwLock((UNICODE_STRING *)(v3 + 16));
   return (unsigned int)v6;
 }

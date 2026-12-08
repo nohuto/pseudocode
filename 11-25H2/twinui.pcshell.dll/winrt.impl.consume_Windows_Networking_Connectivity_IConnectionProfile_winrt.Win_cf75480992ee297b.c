@@ -49,20 +49,20 @@
  */
 
 __int64 __fastcall winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(
-        __int64 *a1)
+        struct IUnknown *a1)
 {
-  __int64 v1; // rcx
+  IUnknownVtbl *lpVtbl; // rcx
   signed int v2; // eax
   __int64 v3; // r8
   unsigned int v5; // [rsp+20h] [rbp-28h] BYREF
   __int128 v6; // [rsp+28h] [rbp-20h]
   unsigned int v7; // [rsp+50h] [rbp+8h] BYREF
 
-  v1 = *a1;
+  lpVtbl = a1->lpVtbl;
   v7 = 0;
   v5 = 0;
   v6 = 0LL;
-  v2 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v1 + 56LL))(v1, &v7);
+  v2 = (*((__int64 (__fastcall **)(IUnknownVtbl *, unsigned int *))lpVtbl->QueryInterface + 7))(lpVtbl, &v7);
   if ( v2 < 0 )
   {
     winrt::throw_hresult(v2, &v5, v3);

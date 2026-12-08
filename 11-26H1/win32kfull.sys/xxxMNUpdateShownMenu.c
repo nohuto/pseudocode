@@ -24,8 +24,8 @@
 _QWORD *__fastcall xxxMNUpdateShownMenu(__int64 *a1, __int64 *a2, unsigned int a3)
 {
   __int64 v3; // rax
-  __int64 v5; // rsi
-  struct tagWND *v6; // rdi
+  unsigned __int64 v5; // rsi
+  _SLIST_HEADER **v6; // rdi
   __int64 v7; // rdx
   __int64 v8; // rdx
   int v9; // r14d
@@ -58,7 +58,7 @@ _QWORD *__fastcall xxxMNUpdateShownMenu(__int64 *a1, __int64 *a2, unsigned int a
   v3 = *a1;
   v5 = a3;
   *(_OWORD *)v34 = 0LL;
-  v6 = *(struct tagWND **)(*(_QWORD *)v3 + 16LL);
+  v6 = *(_SLIST_HEADER ***)(*(_QWORD *)v3 + 16LL);
   SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v30, *(_QWORD *)(*(_QWORD *)*a1 + 40LL));
   Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(v33, (__int64)v6);
   v7 = v31;
@@ -101,7 +101,7 @@ _QWORD *__fastcall xxxMNUpdateShownMenu(__int64 *a1, __int64 *a2, unsigned int a
 LABEL_25:
     v23 = 0LL;
 LABEL_26:
-    xxxInvalidateRect(v6, (int *)v23, 1);
+    xxxInvalidateRect((struct tagWND *)v6, (int *)v23, 1);
     goto LABEL_27;
   }
   HIDWORD(v34[1]) = *(_DWORD *)(*(_QWORD *)v30[0] + 68LL);
@@ -136,7 +136,7 @@ LABEL_26:
   {
     if ( v35.top < *(_DWORD *)(*(_QWORD *)v30[0] + 68LL) )
     {
-      xxxScrollWindowEx(v6, 0, HIDWORD(v34[1]) - v9, &v35, (__int64)v34, 0LL, 0LL, 6);
+      xxxScrollWindowEx((struct tagWND *)v6, 0, HIDWORD(v34[1]) - v9, &v35, (__int64)v34, 0LL, 0LL, 6);
       if ( v31 )
       {
         v22 = v31;
@@ -181,7 +181,7 @@ LABEL_36:
 LABEL_27:
   if ( (v5 & 4) != 0 )
   {
-    xxxSetWindowPos(v6, 0, 0, 567);
+    xxxSetWindowPos((struct tagWND *)v6, 0LL, 0, 0, 0, 0, 567);
   }
 LABEL_29:
   Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v8);

@@ -27,10 +27,10 @@ __int64 __fastcall RtlpMuiRegTryToAppendLangId(__int64 a1, __int64 a2, unsigned 
   unsigned __int64 v16; // rcx
   wchar_t *v17; // rax
   size_t v18; // rax
-  const wchar_t *v19; // rbx
+  wchar_t *v19; // rbx
   size_t v20; // rsi
   __int64 v21; // rax
-  const wchar_t *v22; // rbx
+  wchar_t *v22; // rbx
   unsigned __int64 v23; // rcx
   wchar_t *i; // rbx
   size_t v25; // rax

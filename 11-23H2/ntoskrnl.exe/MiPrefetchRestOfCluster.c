@@ -38,11 +38,11 @@ void __fastcall MiPrefetchRestOfCluster(__int64 a1, _QWORD *a2, __int64 a3)
         v13[0] = (*(unsigned int *)(a1 + 184) + v7 + 4095) & 0xFFFFFFFFFFFFF000uLL;
         v13[1] = v10 + v11 - v9;
         EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)KeGetCurrentThread());
-        ((void (__fastcall *)(__int64, _QWORD *, __int64, _QWORD))MiPrefetchVirtualMemory)(
-          1LL,
-          v13,
-          a3,
-          EffectivePagePriorityThread & 7 | (8 * (EffectivePagePriorityThread & 7 | 0x2800u)));
+        MiPrefetchVirtualMemory(
+          1uLL,
+          (__int64)v13,
+          (char *)a3,
+          EffectivePagePriorityThread & 7 | (8 * (EffectivePagePriorityThread & 7 | 0x2800)));
       }
     }
   }

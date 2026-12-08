@@ -10,10 +10,10 @@
  *     TxfSetupTransactionContextFromCcb
  */
 
-__int64 __fastcall TxfFsctlGetTransactedVersion(__int64 a1, __int64 a2, unsigned int a3, __int64 a4, _DWORD *a5)
+__int64 __fastcall TxfFsctlGetTransactedVersion(__int64 a1, PFILE_OBJECT a2, unsigned int a3, GUID *a4, _DWORD *a5)
 {
-  __int64 v8; // r15
-  __int64 v9; // rdi
+  _QWORD *FsContext; // r15
+  int *FsContext2; // rdi
   __int64 v10; // rax
   __int64 v11; // rcx
   __int64 v12; // rsi
@@ -37,17 +37,14 @@ __int64 __fastcall TxfFsctlGetTransactedVersion(__int64 a1, __int64 a2, unsigned
   v26 = 0;
   if ( a4 && a3 >= 0x10 )
   {
-    *(_OWORD *)a4 = 0LL;
-    v8 = *(_QWORD *)(a2 + 24);
-    v9 = *(_QWORD *)(a2 + 32);
-    NtfsAcquireSharedFcb(a1, *(_QWORD *)(v8 + 184), 0LL, 0);
-    v10 = *(_QWORD *)(v9 + 80);
-    if ( v10 && *(int *)(v9 + 4) >= 0 && *(_QWORD *)(v10 + 56) )
+    *a4 = 0LL;
+    FsContext = a2->FsContext;
+    FsContext2 = (int *)a2->FsContext2;
+    NtfsAcquireSharedFcb(a1, FsContext[23], 0LL, 0);
+    v10 = *((_QWORD *)FsContext2 + 10);
+    if ( v10 && FsContext2[1] >= 0 && *(_QWORD *)(v10 + 56) )
     {
-      if ( _InterlockedCompareExchange(
-             (volatile signed __int32 *)(*(_QWORD *)(*(_QWORD *)(v8 + 184) + 320LL) + 132LL),
-             4,
-             4) != 2 )
+      if ( _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(FsContext[23] + 320LL) + 132LL), 4, 4) != 2 )
       {
         if ( NtfsStatusDebugFlags )
         {
@@ -64,17 +61,17 @@ LABEL_43:
         {
           ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(v25 + 64) + 136LL));
         }
-        NtfsReleaseFcbEx(a1, *(_QWORD *)(v8 + 184), 0);
+        NtfsReleaseFcbEx(a1, FsContext[23], 0);
         if ( v24 >= 0 )
         {
           *a5 = 16;
         }
         return (unsigned int)v24;
       }
-      v11 = *(_QWORD *)(v9 + 80);
+      v11 = *((_QWORD *)FsContext2 + 10);
       if ( v11 && (*(_DWORD *)(v11 + 4) & 2) != 0 && *(_DWORD *)(v11 + 36) )
       {
-        TxfDereferenceForDefaultReader(v9);
+        TxfDereferenceForDefaultReader((__int64)FsContext2);
         goto LABEL_43;
       }
     }
@@ -82,23 +79,20 @@ LABEL_43:
     {
       v26 = 1;
     }
-    if ( _InterlockedCompareExchange(
-           (volatile signed __int32 *)(*(_QWORD *)(*(_QWORD *)(v8 + 184) + 320LL) + 132LL),
-           4,
-           4) == 2
-      && (v12 = *(_QWORD *)(v8 + 528)) != 0 )
+    if ( _InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(FsContext[23] + 320LL) + 132LL), 4, 4) == 2
+      && (v12 = FsContext[66]) != 0 )
     {
-      v25 = *(_QWORD *)(v8 + 528);
+      v25 = FsContext[66];
       ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)(v12 + 64) + 136LL), 1u);
       v23 = 1;
       if ( v26 )
       {
-        *(_DWORD *)a4 = -2;
-        *(_DWORD *)(a4 + 4) = *(_DWORD *)(v12 + 40);
+        a4->Data1 = -2;
+        *(_DWORD *)&a4->Data2 = *(_DWORD *)(v12 + 40);
       }
       else
       {
-        v13 = *(_QWORD *)(v9 + 80);
+        v13 = *((_QWORD *)FsContext2 + 10);
         if ( *(_DWORD *)(v13 + 36) )
         {
           v14 = *(_QWORD *)(v13 + 8);
@@ -114,18 +108,18 @@ LABEL_43:
               break;
             }
           }
-          *(_DWORD *)a4 = *(_DWORD *)(v25 + 40) - v15;
-          *(_WORD *)(a4 + 8) = *(_WORD *)(v14 + 304);
-          *(_DWORD *)(a4 + 4) = *(_DWORD *)(v25 + 40);
+          a4->Data1 = *(_DWORD *)(v25 + 40) - v15;
+          *(_WORD *)a4->Data4 = *(_WORD *)(v14 + 304);
+          *(_DWORD *)&a4->Data2 = *(_DWORD *)(v25 + 40);
         }
         else
         {
-          *(_DWORD *)a4 = -1;
-          *(_DWORD *)(a4 + 4) = *(_DWORD *)(v25 + 40);
+          a4->Data1 = -1;
+          *(_DWORD *)&a4->Data2 = *(_DWORD *)(v25 + 40);
         }
         if ( *(_QWORD *)(*(_QWORD *)(v12 + 64) + 24LL) == *(_QWORD *)(a1 + 392) )
         {
-          v17 = *(_QWORD *)(*(_QWORD *)(v8 + 528) + 56LL);
+          v17 = *(_QWORD *)(FsContext[66] + 56LL);
           v18 = 0;
           v19 = 0;
           while ( v17 )
@@ -153,14 +147,14 @@ LABEL_43:
             }
             v17 = *(_QWORD *)(v17 + 32);
           }
-          *(_WORD *)(a4 + 12) = v18;
-          *(_WORD *)(a4 + 10) = v19;
+          *(_WORD *)&a4->Data4[4] = v18;
+          *(_WORD *)&a4->Data4[2] = v19;
         }
       }
     }
     else
     {
-      *(_DWORD *)a4 = -2;
+      a4->Data1 = -2;
     }
     goto LABEL_43;
   }

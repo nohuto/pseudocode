@@ -23,7 +23,7 @@ void __fastcall PspJobClose(__int64 a1, __int64 a2, __int64 a3, unsigned __int64
   {
     CurrentThread = KeGetCurrentThread();
     _InterlockedOr((volatile signed __int32 *)(a2 + 1536), 1u);
-    PspLockJobExclusive(a2, (__int64)CurrentThread);
+    PspLockJobExclusive(a2, CurrentThread);
     if ( (*(_DWORD *)(a2 + 256) & 0x2000) != 0 )
     {
       if ( _interlockedbittestandset((volatile signed __int32 *)(a2 + 1536), 0x1Du)
@@ -31,9 +31,9 @@ void __fastcall PspJobClose(__int64 a1, __int64 a2, __int64 a3, unsigned __int64
       {
         v4 = 0;
       }
-      PspUnlockJob(a2, (__int64)CurrentThread);
+      PspUnlockJob(a2, CurrentThread);
       PspTerminateAllProcessesInJobHierarchy((PRKEVENT)a2, 0, 0);
-      PspLockJobExclusive(a2, (__int64)CurrentThread);
+      PspLockJobExclusive(a2, CurrentThread);
       if ( v4 )
       {
         PspHardDereferenceSiloWorker(a2);
@@ -43,7 +43,7 @@ void __fastcall PspJobClose(__int64 a1, __int64 a2, __int64 a3, unsigned __int64
     v7 = *(void **)(a2 + 552);
     *(_QWORD *)(a2 + 552) = 0LL;
     PspUnlockJobMemoryLimitsExclusive(a2, 0LL, 0LL);
-    PspUnlockJob(a2, (__int64)CurrentThread);
+    PspUnlockJob(a2, CurrentThread);
     if ( v7 )
     {
       ObfDereferenceObjectWithTag(v7, 'bJsP');

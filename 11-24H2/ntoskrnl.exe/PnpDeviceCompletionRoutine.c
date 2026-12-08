@@ -28,7 +28,7 @@ __int64 __fastcall PnpDeviceCompletionRoutine(__int64 a1, IRP *a2, __int64 a3)
   _InterlockedIncrement((volatile signed __int32 *)(a3 + 56));
   if ( *(int *)(a3 + 40) < 0 )
   {
-    DeviceThatFailedIrp = IoFindDeviceThatFailedIrp((__int64)a2);
+    DeviceThatFailedIrp = IoFindDeviceThatFailedIrp(a2);
     if ( DeviceThatFailedIrp )
     {
       v3 = *(_QWORD *)(DeviceThatFailedIrp + 8);

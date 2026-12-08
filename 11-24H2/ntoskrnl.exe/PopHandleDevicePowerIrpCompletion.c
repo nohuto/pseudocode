@@ -51,6 +51,6 @@ char __fastcall PopHandleDevicePowerIrpCompletion(__int64 a1)
     }
     PopFxNotifyPostDIrpCompletion((__int64)v3, *(_DWORD *)(a1 + 192));
   }
-  PopDequeueQuerySetIrp((__int64)v1);
+  PopDequeueQuerySetIrp(v1);
   return PopFreeIrp(v1);
 }

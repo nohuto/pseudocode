@@ -35,7 +35,7 @@ __int64 __fastcall TcpSackRetransmitTcbSend(PKSPIN_LOCK SpinLock, __int64 *a2, u
   __int64 v12; // r9
   __int64 v13; // r11
   unsigned int v14; // r8d
-  unsigned __int64 v15; // rdx
+  __int64 v15; // rdx
   unsigned int v16; // ecx
   int v17; // esi
   unsigned int v18; // ecx

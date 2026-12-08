@@ -43,7 +43,7 @@ __int64 __fastcall NtDCompositionCreateChannel(volatile void *Destination, volat
     {
       RtlCopyToUser(a2, &Source, 4uLL);
       RtlCopyToUser(Destination, &v8, 4uLL);
-      RtlWriteULong64ToUser(a3, (__int64)v10);
+      RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a3, (__int64)v10);
     }
   }
   return (unsigned int)v6;

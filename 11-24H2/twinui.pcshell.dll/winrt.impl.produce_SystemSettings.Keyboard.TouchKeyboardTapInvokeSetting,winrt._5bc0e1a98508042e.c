@@ -18,7 +18,7 @@ __int64 __fastcall winrt::impl::produce<SystemSettings::Keyboard::TouchKeyboardT
     v3 = 40LL;
   }
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,unsigned __int64>>::remove(
-    v3,
+    (RTL_SRWLOCK *)v3,
     a2);
   return 0LL;
 }

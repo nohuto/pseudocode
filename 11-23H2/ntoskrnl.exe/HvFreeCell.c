@@ -57,8 +57,8 @@ signed __int32 __fastcall HvFreeCell(ULONG_PTR BugCheckParameter2, ULONG_PTR Bug
 {
   ULONG_PTR v2; // rdi
   __int64 v4; // r13
-  __int64 v5; // rax
-  __int64 v6; // rbx
+  __int64 *v5; // rax
+  __int64 *v6; // rbx
   __int64 CellMap; // rax
   __int64 v8; // rcx
   unsigned int v9; // r12d
@@ -93,15 +93,15 @@ signed __int32 __fastcall HvFreeCell(ULONG_PTR BugCheckParameter2, ULONG_PTR Bug
   v35 = 0LL;
   v4 = 0LL;
   HvpGetBinContextInitialize(&v33);
-  v5 = KeAbPreAcquire(BugCheckParameter2 + 80, 0LL, 0LL);
+  v5 = (__int64 *)KeAbPreAcquire(BugCheckParameter2 + 80, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 + 80), 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(BugCheckParameter2 + 80, v5, BugCheckParameter2 + 80);
+    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(BugCheckParameter2 + 80), v5, BugCheckParameter2 + 80);
   }
   if ( v6 )
   {
-    *(_BYTE *)(v6 + 18) = 1;
+    *((_BYTE *)v6 + 18) = 1;
   }
   CellMap = HvpGetCellMap(BugCheckParameter2, v2);
   if ( !CellMap )
@@ -182,7 +182,7 @@ signed __int32 __fastcall HvFreeCell(ULONG_PTR BugCheckParameter2, ULONG_PTR Bug
   HvpEnlistFreeCell(BugCheckParameter2, v15, *v14, v9);
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(BugCheckParameter2 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(BugCheckParameter2 + 80));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(BugCheckParameter2 + 80));
   }
   return KeAbPostRelease(BugCheckParameter2 + 80);
 }

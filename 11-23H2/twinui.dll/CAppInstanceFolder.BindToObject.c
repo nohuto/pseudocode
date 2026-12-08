@@ -37,8 +37,8 @@ __int64 __fastcall CAppInstanceFolder::BindToObject(
   __int64 v19; // rax
   volatile int *v20; // rdx
   __int64 v21; // rsi
-  _DWORD *v22; // rcx
-  void **p_lpVtbl; // rcx
+  GUID *v22; // rcx
+  IUnknown *v23; // rcx
   __int64 v24; // rax
   __int64 v25; // rax
   __int64 v26; // rax
@@ -176,12 +176,12 @@ __int64 __fastcall CAppInstanceFolder::BindToObject(
           v20);
       }
     }
-    p_lpVtbl = (void **)&ppv->lpVtbl;
+    v23 = ppv;
     if ( ppv )
     {
 LABEL_54:
       ppv = 0LL;
-      (*((void (__fastcall **)(void **))*p_lpVtbl + 2))(p_lpVtbl);
+      ((void (__fastcall *)(IUnknown *))v23->lpVtbl->Release)(v23);
     }
   }
   else
@@ -224,7 +224,7 @@ LABEL_51:
       }
       Instance = v28;
     }
-    p_lpVtbl = (void **)&ppv->lpVtbl;
+    v23 = ppv;
     if ( ppv )
     {
       goto LABEL_54;

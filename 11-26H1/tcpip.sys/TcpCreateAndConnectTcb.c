@@ -81,14 +81,14 @@ __int64 __fastcall TcpCreateAndConnectTcb(__int64 a1, __int64 a2, __int64 a3)
   __int64 v54; // rcx
   __int64 v55; // rdx
   __int64 v56; // rax
-  __int64 (__fastcall *v57)(__int64 *); // rdx
+  __int64 (__fastcall *v57)(_SECURITY_SUBJECT_CONTEXT *); // rdx
   int v58; // eax
   unsigned __int8 ProcessAuditId; // cl
   void *v60; // rcx
   __int64 v61; // rcx
   __int64 v62; // rdx
   __int64 v63; // rax
-  __int64 (__fastcall *v64)(__int64 *); // rdx
+  __int64 (__fastcall *v64)(_SECURITY_SUBJECT_CONTEXT *); // rdx
   int v65; // eax
   unsigned __int8 v66; // cl
   __int64 v67; // r8
@@ -293,14 +293,14 @@ LABEL_64:
           v56 = *(_QWORD *)(v54 + 48);
           *(_OWORD *)&v94.PrimaryToken = 0LL;
           *(_QWORD *)&v94.ImpersonationLevel = v55;
-          v57 = *(__int64 (__fastcall **)(__int64 *))(v56 + 272);
+          v57 = *(__int64 (__fastcall **)(_SECURITY_SUBJECT_CONTEXT *))(v56 + 272);
           if ( v57 == IpNlpInheritSessionInfo )
           {
-            v58 = IpNlpInheritSessionInfo((__int64 *)&v94);
+            v58 = IpNlpInheritSessionInfo(&v94);
           }
           else
           {
-            v58 = v57((__int64 *)&v94);
+            v58 = v57(&v94);
           }
           if ( v58 < 0 )
           {
@@ -347,14 +347,14 @@ LABEL_64:
           v63 = *(_QWORD *)(v61 + 48);
           *(_OWORD *)&v94.PrimaryToken = 0LL;
           *(_QWORD *)&v94.ImpersonationLevel = v62;
-          v64 = *(__int64 (__fastcall **)(__int64 *))(v63 + 272);
+          v64 = *(__int64 (__fastcall **)(_SECURITY_SUBJECT_CONTEXT *))(v63 + 272);
           if ( v64 == IpNlpInheritSessionInfo )
           {
-            v65 = IpNlpInheritSessionInfo((__int64 *)&v94);
+            v65 = IpNlpInheritSessionInfo(&v94);
           }
           else
           {
-            v65 = v64((__int64 *)&v94);
+            v65 = v64(&v94);
           }
           if ( v65 < 0 )
           {

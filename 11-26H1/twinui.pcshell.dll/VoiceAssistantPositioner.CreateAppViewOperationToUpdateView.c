@@ -197,7 +197,7 @@ LABEL_9:
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x2E4,
-      (unsigned int)"pcshell\\twinui\\shellpositioners\\lib\\voiceassistantpositioner.cpp",
+      (__int64)"pcshell\\twinui\\shellpositioners\\lib\\voiceassistantpositioner.cpp",
       v17);
     v6 = v45;
     v4 = *(VoiceAssistantPositioner **)&v48.left;

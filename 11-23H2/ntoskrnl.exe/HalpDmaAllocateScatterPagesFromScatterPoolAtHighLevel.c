@@ -8,19 +8,19 @@
  *     HalpDmaGetAdapterVersion
  */
 
-__int64 __fastcall HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(__int64 a1)
+__int64 __fastcall HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(__int64 a1, __int64 a2)
 {
-  __int64 v1; // rcx
-  unsigned int v2; // r8d
-  unsigned int *v3; // r9
-  __int64 v4; // r10
+  __int64 v2; // rcx
+  unsigned int v3; // r8d
+  unsigned int *v4; // r9
+  __int64 v5; // r10
 
   if ( (unsigned int)HalpDmaGetAdapterVersion(a1) == 2 )
   {
-    return HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevelV2(v1, v4, v2, v3);
+    return HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevelV2(v2, v5, v3, v4);
   }
   else
   {
-    return HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevelV3(v1, v4, v2, v3);
+    return HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevelV3(v2, v5, v3, v4);
   }
 }

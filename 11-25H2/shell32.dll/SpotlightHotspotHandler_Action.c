@@ -41,7 +41,7 @@ __int64 __fastcall SpotlightHotspotHandler_Action(const unsigned __int16 *a1)
     wil::details::in1diag3::Log_CaughtException(
       retaddr,
       (void *)0x3F9,
-      (unsigned int)"shell\\shell32\\unicpp\\wallpaper2.cpp",
+      (__int64)"shell\\shell32\\unicpp\\wallpaper2.cpp",
       v2);
     return (unsigned int)wil::ResultFromCaughtException(v4);
   }

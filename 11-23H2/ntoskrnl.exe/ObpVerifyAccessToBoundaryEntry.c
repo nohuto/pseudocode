@@ -18,7 +18,7 @@
 
 _BOOL8 __fastcall ObpVerifyAccessToBoundaryEntry(int *a1, __int64 a2)
 {
-  void *v4; // rsi
+  int *v4; // rsi
   int v5; // eax
   unsigned __int8 **v6; // rax
   PSID *v8; // rdx
@@ -59,7 +59,7 @@ _BOOL8 __fastcall ObpVerifyAccessToBoundaryEntry(int *a1, __int64 a2)
              0xF000Fu,
              0,
              0LL,
-             &ObpDirectoryObjectType->TypeInfo.GenericMapping.GenericRead,
+             &ObpDirectoryObjectType->TypeInfo.GenericMapping,
              KeGetCurrentThread()->PreviousMode,
              &v10,
              (int *)(a2 + 48));
@@ -86,7 +86,7 @@ _BOOL8 __fastcall ObpVerifyAccessToBoundaryEntry(int *a1, __int64 a2)
              0xF000Fu,
              0,
              0LL,
-             &ObpDirectoryObjectType->TypeInfo.GenericMapping.GenericRead,
+             &ObpDirectoryObjectType->TypeInfo.GenericMapping,
              KeGetCurrentThread()->PreviousMode,
              &v10,
              (int *)(a2 + 48));

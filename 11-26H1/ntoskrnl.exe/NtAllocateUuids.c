@@ -80,7 +80,7 @@ NTSTATUS NtAllocateUuids(PULARGE_INTEGER Time, PULONG Range, PULONG Sequence, PC
       ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     return v14;
   }
   else
@@ -92,7 +92,7 @@ NTSTATUS NtAllocateUuids(PULARGE_INTEGER Time, PULONG Range, PULONG Sequence, PC
       ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
     }
     KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
-    KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
+    KiLeaveCriticalRegionUnsafe(CurrentThread);
     if ( PreviousMode )
     {
       RtlWriteULong64ToUser(Time, v19[0]);

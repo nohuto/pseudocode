@@ -28,7 +28,7 @@ __int64 __fastcall AutoPlayTile::_Init(AutoPlayTile *this, struct IAutoplayHandl
   inited = (*(__int64 (__fastcall **)(struct IAutoplayHandler *, unsigned __int16 **))(v3 + 64))(a2, &v17);
   if ( inited >= 0 )
   {
-    if ( v17 || (inited = _AllocString<CTCoAllocPolicy>(v8, v7, a3, &v17), inited >= 0) )
+    if ( v17 || (inited = _AllocString<CTCoAllocPolicy>(v8, v7, a3, (HSTRING_HEADER *)&v17), inited >= 0) )
     {
       v10 = *(_QWORD *)a2;
       v16 = 0LL;
@@ -38,7 +38,7 @@ __int64 __fastcall AutoPlayTile::_Init(AutoPlayTile *this, struct IAutoplayHandl
         v11 = *(_QWORD *)a2;
         pv[0] = 0LL;
         if ( (*(int (__fastcall **)(struct IAutoplayHandler *, LPVOID *))(v11 + 48))(a2, pv) >= 0
-          || (inited = _AllocString<CTCoAllocPolicy>(v13, v12, &pszDefault, pv), inited >= 0) )
+          || (inited = _AllocString<CTCoAllocPolicy>(v13, v12, &pszDefault, (HSTRING_HEADER *)pv), inited >= 0) )
         {
           inited = AutoPlayTile::InitUI(this, (char *)v17, v16, (const unsigned __int16 *)pv[0]);
           if ( inited >= 0 )

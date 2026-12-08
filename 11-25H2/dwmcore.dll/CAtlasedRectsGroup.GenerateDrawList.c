@@ -37,7 +37,7 @@ __int64 __fastcall CAtlasedRectsGroup::GenerateDrawList(
 {
   signed __int32 v6; // esi
   __int64 (__fastcall ***v7)(CMILRefCountImpl *); // rbx
-  BOOL v8; // eax
+  _BOOL8 v8; // rax
   __int64 v9; // rdi
   __int64 (__fastcall *v10)(unsigned __int64, __int64 *); // rax
   _DWORD *Size; // rax

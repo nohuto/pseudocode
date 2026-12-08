@@ -31,8 +31,8 @@ __int64 __fastcall HvpViewMapPromoteRangeToMapping(ULONG_PTR a1, int a2, unsigne
   __int64 j; // rax
   _RTL_BALANCED_NODE *v18; // rax
   _RTL_BALANCED_NODE **v19; // rax
-  _RTL_RB_TREE *v20; // rcx
-  unsigned __int64 v21; // rdx
+  ULONG_PTR v20; // rcx
+  ULONG_PTR v21; // rdx
   BOOLEAN v22; // r8
   unsigned __int64 v23; // rax
   __int64 **v24; // rax
@@ -125,11 +125,11 @@ __int64 __fastcall HvpViewMapPromoteRangeToMapping(ULONG_PTR a1, int a2, unsigne
       {
         HvpViewMapMakeViewRangeInvalid(a1, v16, v16[1].ParentValue, v6);
       }
-      v20 = (_RTL_RB_TREE *)(a1 + 40);
+      v20 = a1 + 40;
       v21 = *(_QWORD *)(a1 + 40);
       if ( (*(_BYTE *)(a1 + 48) & 1) != 0 && v21 )
       {
-        v21 ^= (unsigned __int64)v20;
+        v21 ^= v20;
       }
       v22 = 0;
       if ( v21 )
@@ -175,7 +175,7 @@ LABEL_23:
           v21 = v23;
         }
       }
-      RtlRbInsertNodeEx(v20, (PRTL_BALANCED_NODE)v21, v22, v14);
+      RtlRbInsertNodeEx((PRTL_RB_TREE)v20, (PRTL_BALANCED_NODE)v21, v22, v14);
       v24 = v32;
       v25 = *v32;
       if ( v32[1] == (__int64 *)&v32 )

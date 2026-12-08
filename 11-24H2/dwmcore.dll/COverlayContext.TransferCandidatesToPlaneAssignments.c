@@ -29,7 +29,7 @@ __int64 __fastcall COverlayContext::TransferCandidatesToPlaneAssignments(COverla
   __int64 v14; // r8
   __int64 v15; // [rsp+20h] [rbp-58h] BYREF
   __int64 v16; // [rsp+28h] [rbp-50h] BYREF
-  _BYTE v17[16]; // [rsp+30h] [rbp-48h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+30h] [rbp-48h] BYREF
 
   v1 = (__int64 *)((char *)this + 12680);
   detail::vector_facade<COverlayContext::OverlayPlaneInfo,detail::buffer_impl<COverlayContext::OverlayPlaneInfo,16,1,detail::liberal_expansion_policy>>::clear((__int64 *)this + 1585);
@@ -69,8 +69,8 @@ __int64 __fastcall COverlayContext::TransferCandidatesToPlaneAssignments(COverla
           &v15);
         goto LABEL_6;
       }
-      COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v12, (__int64)v17, (__int64)v8 + 152);
-      (*(void (__fastcall **)(_QWORD, _BYTE *))(**(_QWORD **)this + 296LL))(*(_QWORD *)this, v17);
+      COverlayContext::OverlayPlaneInfo::GetLocalClipRect(v12, &v17, (__int64)v8 + 152);
+      (*(void (__fastcall **)(_QWORD, _EVENT_DATA_DESCRIPTOR *))(**(_QWORD **)this + 296LL))(*(_QWORD *)this, &v17);
       v13 = *(_QWORD *)(v12 + 16);
       LOBYTE(v14) = 1;
       *(_WORD *)(v12 + 366) = 257;

@@ -162,7 +162,7 @@ __int64 __fastcall CPrimitiveGroup::Draw(
       v68 = 4LL;
       v70 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_PRIMITIVE_GROUP_DRAW,
         v9,
         7u,
@@ -187,7 +187,7 @@ __int64 __fastcall CPrimitiveGroup::Draw(
       v50 = (__int64 *)&v42;
       v51 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_DRAWEVENT_Start,
         v26,
         3u,
@@ -217,7 +217,7 @@ __int64 __fastcall CPrimitiveGroup::Draw(
     }
     v55 = v15;
     v54 = v14;
-    if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context, &EVTDESC_ETWGUID_DRAWEVENT) )
+    if ( EventEnabled(Microsoft_Windows_Dwm_Core_Provider_Context[0], &EVTDESC_ETWGUID_DRAWEVENT) )
     {
       v46 = 0LL;
       v45 = *(struct D2D_RECT_F *)((char *)this + 108);
@@ -237,7 +237,7 @@ __int64 __fastcall CPrimitiveGroup::Draw(
         *((_QWORD *)&v55 + 1) = 4LL;
         v57 = 4LL;
         McGenEventWrite_EventWriteTransfer(
-          &Microsoft_Windows_Dwm_Core_Provider_Context,
+          Microsoft_Windows_Dwm_Core_Provider_Context,
           &EVTDESC_ETWGUID_DRAWEVENT,
           v27,
           5u,
@@ -258,7 +258,7 @@ __int64 __fastcall CPrimitiveGroup::Draw(
       v49 = 8LL;
       v51 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_ETWGUID_PRIMITIVE_GROUP_SELF_OCCLUSION_INFO,
         v17,
         3u,
@@ -283,7 +283,7 @@ __int64 __fastcall CPrimitiveGroup::Draw(
       v50 = (__int64 *)&v42;
       v51 = 4LL;
       McGenEventWrite_EventWriteTransfer(
-        &Microsoft_Windows_Dwm_Core_Provider_Context,
+        Microsoft_Windows_Dwm_Core_Provider_Context,
         (const EVENT_DESCRIPTOR *)"3",
         v22,
         3u,

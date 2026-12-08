@@ -28,19 +28,19 @@
 __int64 __fastcall WmipIoControl(__int64 a1, IRP *a2)
 {
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
-  unsigned int *MasterIrp; // rdi
+  struct _IRP *MasterIrp; // rdi
   unsigned int Length; // esi
   unsigned int LowPart; // r15d
   __int64 Options; // r14
   unsigned int v8; // eax
-  int SingleMultiple; // eax
-  int v10; // ebx
+  NTSTATUS SingleMultiple; // eax
+  NTSTATUS v10; // ebx
   ULONG_PTR v11; // rax
-  unsigned int v13; // eax
+  int v13; // eax
   volatile void *v14; // r9
-  ACCESS_MASK v15; // r14d
+  ACCESS_MASK MdlAddress; // r14d
   __int64 v16; // rdx
-  unsigned int v17; // eax
+  int Blink_high; // eax
   unsigned __int8 v18; // r9
   unsigned __int8 v19; // r9
   __int64 v20; // rax
@@ -51,7 +51,7 @@ __int64 __fastcall WmipIoControl(__int64 a1, IRP *a2)
   _WORD v25[48]; // [rsp+A0h] [rbp-60h] BYREF
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  MasterIrp = (unsigned int *)a2->AssociatedIrp.MasterIrp;
+  MasterIrp = a2->AssociatedIrp.MasterIrp;
   Length = CurrentStackLocation->Parameters.Read.Length;
   LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   Options = CurrentStackLocation->Parameters.Create.Options;
@@ -86,7 +86,7 @@ __int64 __fastcall WmipIoControl(__int64 a1, IRP *a2)
             goto LABEL_63;
           }
 LABEL_15:
-          if ( v10 == 259 )
+          if ( v10 == STATUS_PENDING )
           {
             return (unsigned int)v10;
           }
@@ -99,12 +99,20 @@ LABEL_15:
           }
           goto LABEL_28;
         case 0x22812Cu:
-          if ( Length >= 0x38 && MasterIrp + 1 <= (unsigned int *)((char *)MasterIrp + Options) )
+          if ( Length >= 0x38 && &MasterIrp->Size + 1 <= (USHORT *)((char *)MasterIrp + Options) )
           {
-            v8 = *MasterIrp - 1;
-            if ( v8 <= 0xFFE && &MasterIrp[2 * v8 + 4] <= (unsigned int *)((char *)MasterIrp + Options) )
+            v8 = *(_DWORD *)&MasterIrp->Type - 1;
+            if ( v8 <= 0xFFE && &MasterIrp->Flags + 2 * v8 <= (ULONG *)((char *)MasterIrp + Options) )
             {
-              SingleMultiple = WmipQueryAllDataMultiple(0, 0LL, a2, 1, MasterIrp, Length, MasterIrp, &Handle);
+              SingleMultiple = WmipQueryAllDataMultiple(
+                                 0,
+                                 0LL,
+                                 a2,
+                                 1,
+                                 MasterIrp,
+                                 Length,
+                                 (unsigned int *)MasterIrp,
+                                 &Handle);
 LABEL_13:
               Length = (unsigned int)Handle;
 LABEL_14:
@@ -114,10 +122,11 @@ LABEL_14:
           }
           goto LABEL_77;
         case 0x228130u:
-          if ( Length >= 0x38 && MasterIrp + 1 <= (unsigned int *)((char *)MasterIrp + Options) )
+          if ( Length >= 0x38 && &MasterIrp->Size + 1 <= (USHORT *)((char *)MasterIrp + Options) )
           {
-            v20 = *MasterIrp - 1;
-            if ( (unsigned int)v20 <= 0xFFE && &MasterIrp[6 * v20 + 8] <= (unsigned int *)((char *)MasterIrp + Options) )
+            v20 = (unsigned int)(*(_DWORD *)&MasterIrp->Type - 1);
+            if ( (unsigned int)v20 <= 0xFFE
+              && (char *)&MasterIrp->ThreadListEntry + 24 * v20 <= (char *)MasterIrp + Options )
             {
               SingleMultiple = WmipQuerySingleMultiple(
                                  a2,
@@ -125,7 +134,7 @@ LABEL_14:
                                  MasterIrp,
                                  Length,
                                  (__int64)MasterIrp,
-                                 *MasterIrp,
+                                 *(_DWORD *)&MasterIrp->Type,
                                  0LL,
                                  0LL,
                                  (__int64)&Handle);
@@ -133,15 +142,15 @@ LABEL_14:
             }
           }
 LABEL_77:
-          v10 = -1073741811;
+          v10 = STATUS_INVALID_PARAMETER;
           goto LABEL_17;
         default:
           if ( LowPart == 2261316
             && Length >= 0x38
             && (unsigned int)Options >= 0x10
-            && *MasterIrp <= (unsigned int)(Options - 8) >> 3 )
+            && *(_DWORD *)&MasterIrp->Type <= (unsigned int)(Options - 8) >> 3 )
           {
-            SingleMultiple = WmipReceiveNotifications(MasterIrp, (int *)&Handle, (__int64)a2);
+            SingleMultiple = WmipReceiveNotifications((unsigned int *)MasterIrp, (int *)&Handle, a2);
             goto LABEL_13;
           }
           goto LABEL_83;
@@ -163,7 +172,7 @@ LABEL_93:
   {
     if ( Length >= 0x10 )
     {
-      SingleMultiple = WmipEnumerateMofResources(MasterIrp, Length, &Handle);
+      SingleMultiple = WmipEnumerateMofResources((unsigned int *)MasterIrp, Length, &Handle);
       goto LABEL_13;
     }
     goto LABEL_77;
@@ -181,23 +190,23 @@ LABEL_93:
         v10 = WmipProbeWnodeWorker(
                 (__int64)MasterIrp,
                 0x40u,
-                MasterIrp[12],
-                MasterIrp[14],
-                MasterIrp[15],
+                MasterIrp->IoStatus.Status,
+                MasterIrp->IoStatus.Information,
+                HIDWORD(MasterIrp->IoStatus.Information),
                 Options,
                 Length,
                 1,
                 0);
         if ( v10 >= 0 )
         {
-          v17 = MasterIrp[11];
-          if ( (v17 & 2) != 0 && (_DWORD)Options == *MasterIrp && (v17 & 0xFFFFFF7D) == 0 )
+          Blink_high = HIDWORD(MasterIrp->ThreadListEntry.Blink);
+          if ( (Blink_high & 2) != 0 && (_DWORD)Options == *(_DWORD *)&MasterIrp->Type && (Blink_high & 0xFFFFFF7D) == 0 )
           {
             v10 = 0;
           }
           else
           {
-            v10 = -1073741823;
+            v10 = STATUS_UNSUCCESSFUL;
           }
         }
         if ( v10 >= 0 )
@@ -220,7 +229,7 @@ LABEL_63:
           case 0x224124u:
             if ( Length >= 4 )
             {
-              *MasterIrp = 1;
+              *(_DWORD *)&MasterIrp->Type = 1;
               Length = 4;
               v10 = 0;
               goto LABEL_17;
@@ -240,7 +249,7 @@ LABEL_63:
         if ( LowPart != 2244924 && LowPart != 2244928 )
         {
 LABEL_83:
-          v10 = -1073741808;
+          v10 = STATUS_INVALID_DEVICE_REQUEST;
           goto LABEL_17;
         }
       }
@@ -252,15 +261,15 @@ LABEL_83:
       {
         if ( (_DWORD)Options == 16 && Length == 16 )
         {
-          v14 = (volatile void *)*MasterIrp;
-          v15 = MasterIrp[1];
+          v14 = (volatile void *)*(unsigned int *)&MasterIrp->Type;
+          MdlAddress = *(_DWORD *)(&MasterIrp->Size + 1);
           goto LABEL_40;
         }
       }
       else if ( (_DWORD)Options == 24 && Length == 24 )
       {
-        v14 = *(volatile void **)MasterIrp;
-        v15 = MasterIrp[2];
+        v14 = *(volatile void **)&MasterIrp->Type;
+        MdlAddress = (ACCESS_MASK)MasterIrp->MdlAddress;
 LABEL_40:
         v10 = WmipProbeAndCaptureGuidObjectAttributes(Destination, (__int64)&v24, v25, v14);
         if ( v10 >= 0
@@ -269,24 +278,24 @@ LABEL_40:
            || *(_QWORD *)&Destination[32]
            || *(_QWORD *)&Destination[40]) )
         {
-          v10 = -1073741811;
+          v10 = STATUS_INVALID_PARAMETER;
         }
         if ( v10 >= 0 )
         {
           LOBYTE(v16) = 1;
-          v10 = WmipOpenBlock(LowPart, v16, (__int64)Destination, v15, &Object);
+          v10 = WmipOpenBlock(LowPart, v16, (__int64)Destination, MdlAddress, &Object);
           if ( v10 >= 0 )
           {
-            v10 = ObOpenObjectByPointer(Object, 0, 0LL, v15, WmipGuidObjectType, 1, &Handle);
+            v10 = ObOpenObjectByPointer(Object, 0, 0LL, MdlAddress, WmipGuidObjectType, 1, &Handle);
             if ( v10 >= 0 )
             {
               if ( IoIs32bitProcess(0LL) )
               {
-                MasterIrp[2] = (unsigned int)Handle;
+                LODWORD(MasterIrp->MdlAddress) = (_DWORD)Handle;
               }
               else
               {
-                *((_QWORD *)MasterIrp + 2) = Handle;
+                *(_QWORD *)&MasterIrp->Flags = Handle;
               }
             }
             ObfDereferenceObject(Object);
@@ -294,33 +303,33 @@ LABEL_40:
           goto LABEL_15;
         }
 LABEL_16:
-        if ( v10 == -1073741536 )
+        if ( v10 == STATUS_CANCELLED )
         {
           return (unsigned int)v10;
         }
         goto LABEL_17;
       }
     }
-    v10 = -1073741823;
+    v10 = STATUS_UNSUCCESSFUL;
     goto LABEL_16;
   }
   if ( Length < 0x48 )
   {
 LABEL_64:
-    v10 = -1073741789;
+    v10 = STATUS_BUFFER_TOO_SMALL;
     goto LABEL_17;
   }
   if ( (unsigned int)Options >= 0x30 )
   {
-    v13 = MasterIrp[11];
-    if ( (v13 & 1) != 0 && (_DWORD)Options == *MasterIrp && (v13 & 0xFFFFFF7E) == 0 )
+    v13 = HIDWORD(MasterIrp->ThreadListEntry.Blink);
+    if ( (v13 & 1) != 0 && (_DWORD)Options == *(_DWORD *)&MasterIrp->Type && (v13 & 0xFFFFFF7E) == 0 )
     {
       SingleMultiple = WmipQueryAllData(0LL, a2, 1, (__int64)MasterIrp, Length, &Handle);
       goto LABEL_13;
     }
   }
 LABEL_28:
-  v10 = -1073741823;
+  v10 = STATUS_UNSUCCESSFUL;
 LABEL_17:
   v11 = 0LL;
   a2->IoStatus.Status = v10;

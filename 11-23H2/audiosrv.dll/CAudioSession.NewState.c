@@ -20,7 +20,7 @@
 void __fastcall CAudioSession::NewState(CAudioSession *this, enum _AudioSessionState a2)
 {
   enum _AudioSessionState v4; // esi
-  CAudioSessionManager *v5; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v5; // rcx
   __int64 v6; // rcx
   __int64 v7; // r8
   __int64 v8; // r9
@@ -37,12 +37,12 @@ void __fastcall CAudioSession::NewState(CAudioSession *this, enum _AudioSessionS
 
   v4 = *((_DWORD *)this + 84);
   v5 = WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_Sdd(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x38u,
       (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
       *((const wchar_t **)this + 82),
@@ -67,12 +67,12 @@ void __fastcall CAudioSession::NewState(CAudioSession *this, enum _AudioSessionS
       }
       GetSystemTimeAsFileTime((LPFILETIME)((char *)this + 340));
       v5 = WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+        && WPP_GLOBAL_Control->Level >= 4u )
       {
         WPP_SF_S(
-          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          WPP_GLOBAL_Control->Logger,
           0x39u,
           (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
           *((const wchar_t **)this + 82));
@@ -106,12 +106,12 @@ LABEL_5:
   }
   GetSystemTimeAsFileTime((LPFILETIME)((char *)this + 348));
   *((_QWORD *)this + 40) = GetTickCount64();
-  if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_S(
-      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      WPP_GLOBAL_Control->Logger,
       0x3Au,
       (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
       *((const wchar_t **)this + 82));

@@ -17,7 +17,7 @@ void __fastcall KeInitializeMutantEx(__int64 a1, char a2, char a3, struct _KLOCK
   struct _LIST_ENTRY *Blink; // rcx
   __int64 v10; // rax
   volatile unsigned __int8 *v11; // rdx
-  unsigned int v12; // [rsp+68h] [rbp+10h] BYREF
+  _KSCHEDULING_GROUP_POLICY v12; // [rsp+68h] [rbp+10h] BYREF
 
   *(_OWORD *)a1 = 0LL;
   *(_OWORD *)(a1 + 16) = 0LL;
@@ -37,7 +37,7 @@ void __fastcall KeInitializeMutantEx(__int64 a1, char a2, char a3, struct _KLOCK
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v12 = 0;
+    v12.Value = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
     {
       do

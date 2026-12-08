@@ -15,7 +15,7 @@
 
 void __fastcall PopFxDestroyDripsBlockingDeviceList(_QWORD *a1)
 {
-  _QWORD *v2; // rbx
+  __int64 *v2; // rbx
   __int64 v3; // rax
   void *v4; // rcx
   signed __int64 v5; // rdx
@@ -23,12 +23,12 @@ void __fastcall PopFxDestroyDripsBlockingDeviceList(_QWORD *a1)
 
   while ( 1 )
   {
-    v2 = (_QWORD *)*a1;
+    v2 = (__int64 *)*a1;
     if ( (_QWORD *)*a1 == a1 )
     {
       break;
     }
-    if ( (_QWORD *)v2[1] != a1 || (v3 = *v2, *(_QWORD **)(*v2 + 8LL) != v2) )
+    if ( (_QWORD *)v2[1] != a1 || (v3 = *v2, *(__int64 **)(*v2 + 8) != v2) )
     {
       __fastfail(3u);
     }

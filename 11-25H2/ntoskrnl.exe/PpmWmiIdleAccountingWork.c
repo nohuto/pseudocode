@@ -10,5 +10,9 @@
 __int64 __fastcall PpmWmiIdleAccountingWork(void *a1)
 {
   ExFreePoolWithTag(a1, 'eldi');
-  return PopExecuteOnTargetProcessors((__int64)&KeActiveProcessors, (__int64)PpmWmiFireIdleAccountingEvent, 0LL, 0LL);
+  return PopExecuteOnTargetProcessors(
+           (struct _KAFFINITY_EX *)&KeActiveProcessors,
+           (__int64)PpmWmiFireIdleAccountingEvent,
+           0LL,
+           0LL);
 }

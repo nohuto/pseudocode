@@ -35,7 +35,7 @@ PVOID __fastcall Win32AllocPoolZInit(SIZE_T NumberOfBytes, ULONG a2)
 {
   NSInstrumentation::CLeakTrackingAllocator *v2; // rdi
   unsigned __int64 v3; // rsi
-  SIZE_T v4; // rbx
+  unsigned __int64 v4; // rbx
   int v5; // eax
   __int64 Pool2; // rbx
   _QWORD *v8; // rax

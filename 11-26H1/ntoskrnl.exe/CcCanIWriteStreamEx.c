@@ -20,28 +20,28 @@
 bool __fastcall CcCanIWriteStreamEx(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
+        PFILE_OBJECT a3,
         unsigned int a4,
         unsigned int a5,
         char a6,
         _BYTE *a7)
 {
   char v7; // bl
-  _QWORD *v10; // rax
-  _QWORD *v11; // rcx
-  _QWORD *v12; // rcx
+  __int64 v10; // rax
+  __int64 v11; // rcx
+  __int64 v12; // rcx
   unsigned int v13; // ebp
   int v14; // ecx
   volatile __int64 *v15; // rsi
   unsigned __int8 CurrentIrql; // di
-  _QWORD *v17; // rdx
+  struct _KLOCK_ENTRY *v17; // rdx
   _QWORD *v18; // r9
   _QWORD *v19; // rdx
   unsigned __int64 v20; // rsi
   bool v21; // di
-  __int64 v22; // rsi
+  PSECTION_OBJECT_POINTERS SectionObjectPointer; // rsi
   bool v24; // bp
-  __int64 v25; // rcx
+  _DWORD *SharedCacheMap; // rcx
   unsigned int v26; // edx
   bool IsFileObjectDirectMapped; // al
   int v28; // eax
@@ -56,19 +56,19 @@ bool __fastcall CcCanIWriteStreamEx(
   v34 = 0;
   v33 = (a5 >> 12) + ((a5 & 0xFFF) != 0);
   *(_QWORD *)&LockHandle.OldIrql = 0LL;
-  v10 = (_QWORD *)(a1 + 1080);
-  v11 = (_QWORD *)(a2 + 1016);
+  v10 = a1 + 1080;
+  v11 = a2 + 1016;
   if ( !a2 )
   {
     v11 = v10;
   }
-  v29 = v11;
-  v12 = (_QWORD *)(a2 + 992);
+  v29 = (_QWORD *)v11;
+  v12 = a2 + 992;
   if ( !a2 )
   {
-    v12 = (_QWORD *)(a1 + 1056);
+    v12 = a1 + 1056;
   }
-  v30 = v12;
+  v30 = (_QWORD *)v12;
   LockHandle.LockQueue = 0LL;
   if ( a7 )
   {
@@ -100,7 +100,7 @@ bool __fastcall CcCanIWriteStreamEx(
     LockHandle.OldIrql = CurrentIrql;
     if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) == 0 || PopHibernateInProgress )
     {
-      v17 = (_QWORD *)_InterlockedExchange64(v15, (__int64)&LockHandle);
+      v17 = (struct _KLOCK_ENTRY *)_InterlockedExchange64(v15, (__int64)&LockHandle);
       if ( v17 )
       {
         KxWaitForLockOwnerShip((__int64)&LockHandle, v17);
@@ -143,12 +143,12 @@ bool __fastcall CcCanIWriteStreamEx(
   {
     KeReleaseInStackQueuedSpinLock(&LockHandle);
   }
-  v22 = 0LL;
+  SectionObjectPointer = 0LL;
   if ( v34 || !a3 )
   {
     goto LABEL_57;
   }
-  if ( (a6 & 0xA) == 0 && (*(_BYTE *)(*(_QWORD *)(a3 + 24) + 4LL) & 4) == 0 && !v21 )
+  if ( (a6 & 0xA) == 0 && (*((_BYTE *)a3->FsContext + 4) & 4) == 0 && !v21 )
   {
 LABEL_28:
     v7 = MmEnoughMemoryForWrite(0LL);
@@ -159,28 +159,28 @@ LABEL_28:
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 768), &LockHandle);
   }
-  v22 = *(_QWORD *)(a3 + 40);
-  if ( v22 )
+  SectionObjectPointer = a3->SectionObjectPointer;
+  if ( SectionObjectPointer )
   {
-    v25 = *(_QWORD *)(v22 + 8);
-    if ( v25 )
+    SharedCacheMap = SectionObjectPointer->SharedCacheMap;
+    if ( SharedCacheMap )
     {
-      v26 = *(_DWORD *)(v25 + 272);
+      v26 = SharedCacheMap[68];
       if ( v26 )
       {
-        v28 = *(_DWORD *)(v25 + 112);
+        v28 = SharedCacheMap[28];
         if ( v28 )
         {
           v24 = v35 + v28 > v26;
         }
       }
-      if ( *(_QWORD *)(*(_QWORD *)(v25 + 512) + 40LL) <= (unsigned __int64)(unsigned int)CcMaxLazyWritePages
+      if ( *(_QWORD *)(*((_QWORD *)SharedCacheMap + 64) + 40LL) <= (unsigned __int64)(unsigned int)CcMaxLazyWritePages
         && (a6 & 4) == 0 )
       {
         v21 = 0;
       }
     }
-    v7 = MmEnoughMemoryForWrite(*(__int64 **)(a3 + 40));
+    v7 = MmEnoughMemoryForWrite((__int64 *)a3->SectionObjectPointer);
   }
   if ( (a6 & 8) == 0 )
   {
@@ -191,7 +191,7 @@ LABEL_28:
 LABEL_57:
     if ( !v21 )
     {
-      if ( v22 )
+      if ( SectionObjectPointer )
       {
         return v7 != 0;
       }

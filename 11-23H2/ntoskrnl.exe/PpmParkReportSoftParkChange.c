@@ -10,24 +10,24 @@
  *     PpmEventCoreParkingSoftParkedStateChange
  */
 
-char __fastcall PpmParkReportSoftParkChange(__int64 a1)
+char __fastcall PpmParkReportSoftParkChange(struct _KPRCB *a1)
 {
   int v2; // ebx
-  char v3; // si
-  int v4; // edx
+  bool v3; // si
+  unsigned int Number; // edx
 
-  v2 = KeCheckProcessorAffinityEx((unsigned __int16 *)&PpmParkNewSoftParkingMask, *(_DWORD *)(a1 + 36));
+  v2 = KeCheckProcessorAffinityEx((unsigned __int16 *)&PpmParkNewSoftParkingMask, a1->Number);
   v3 = v2 != 0;
-  KeTransitionProcessorParkState(a1, (v2 != 0) + 1);
-  v4 = *(_DWORD *)(a1 + 36);
+  KeTransitionProcessorParkState((__int64)a1, (v2 != 0) + 1);
+  Number = a1->Number;
   if ( v2 )
   {
-    KeInterlockedSetProcessorAffinityEx((__int64)PpmParkSoftParkingMask, v4);
+    KeInterlockedSetProcessorAffinityEx((__int64)PpmParkSoftParkingMask, Number);
   }
   else
   {
-    KeInterlockedClearProcessorAffinityEx((__int64)PpmParkSoftParkingMask, v4);
+    KeInterlockedClearProcessorAffinityEx((__int64)PpmParkSoftParkingMask, Number);
   }
-  *(_BYTE *)(a1 + 33659) = v3;
-  return PpmEventCoreParkingSoftParkedStateChange(a1, v3);
+  a1->PowerState.SoftParked = v3;
+  return PpmEventCoreParkingSoftParkedStateChange((__int64)a1, v3);
 }

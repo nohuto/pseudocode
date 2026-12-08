@@ -28,13 +28,13 @@ char __fastcall ExAcquireFastResourceShared2(_WORD *BugCheckParameter2, ULONG_PT
   ULONG_PTR v13; // r9
   char v14; // al
   char v15; // r12
-  ULONG_PTR v16; // r9
+  _WORD *v16; // r9
   int v17; // ecx
   __int64 v18; // r14
   char v19; // r15
   signed __int64 v20; // rax
   __int64 v21; // rdx
-  __int64 v22; // rtt
+  signed __int64 v22; // rtt
   int v23; // r13d
   int v24; // r12d
   int v25; // r15d
@@ -86,12 +86,12 @@ char __fastcall ExAcquireFastResourceShared2(_WORD *BugCheckParameter2, ULONG_PT
   v15 = v5;
   if ( (v14 & 2) == 0 )
   {
-    v16 = *(_QWORD *)(a2 + 24);
+    v16 = *(_WORD **)(a2 + 24);
     if ( v16 )
     {
-      if ( (_WORD *)v16 != BugCheckParameter2 )
+      if ( v16 != BugCheckParameter2 )
       {
-        KeBugCheckEx(0x1C6u, 2uLL, a2, v16, 0LL);
+        KeBugCheckEx(0x1C6u, 2uLL, a2, (ULONG_PTR)v16, 0LL);
       }
     }
   }
@@ -101,7 +101,7 @@ char __fastcall ExAcquireFastResourceShared2(_WORD *BugCheckParameter2, ULONG_PT
     v18 = (__int64)KeGetCurrentThread();
     if ( !*(_BYTE *)(a2 + 36) )
     {
-      v4 = (unsigned __int8 *)KeAbPreAcquire(BugCheckParameter2, 0LL, (v5 & 8) == 0);
+      v4 = (unsigned __int8 *)KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
     }
     v19 = 3;
     do
@@ -165,7 +165,7 @@ char __fastcall ExAcquireFastResourceShared2(_WORD *BugCheckParameter2, ULONG_PT
         while ( v31 != v30 );
         if ( (v30 & 0x200000) != 0 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
       _enable();

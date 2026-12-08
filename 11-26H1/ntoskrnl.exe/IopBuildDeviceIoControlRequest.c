@@ -17,7 +17,7 @@
 
 _SLIST_ENTRY *__fastcall IopBuildDeviceIoControlRequest(
         int a1,
-        __int64 a2,
+        PDEVICE_OBJECT a2,
         const void *a3,
         unsigned int a4,
         __int64 a5,
@@ -42,7 +42,7 @@ _SLIST_ENTRY *__fastcall IopBuildDeviceIoControlRequest(
   __int64 v26; // rdx
 
   v10 = a4;
-  Irp = IopAllocateIrpExReturn(a2, *(_BYTE *)(a2 + 76), 0);
+  Irp = IopAllocateIrpExReturn((__int64)a2, a2->StackSize, 0);
   v15 = Irp;
   if ( !Irp )
   {

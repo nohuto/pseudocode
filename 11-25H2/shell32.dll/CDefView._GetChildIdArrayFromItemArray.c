@@ -14,19 +14,19 @@
 
 __int64 __fastcall CDefView::_GetChildIdArrayFromItemArray(
         __int64 a1,
-        __int64 *a2,
+        struct IObjectCollection *a2,
         HDPA *a3,
         unsigned int *a4,
         _QWORD *a5)
 {
   unsigned int v5; // edi
   int v9; // ebx
-  HDPA v10; // rax
+  struct _DPA *v10; // rax
   void *v11; // rcx
   unsigned int v12; // r9d
   _QWORD *v13; // rsi
   int v14; // eax
-  __int64 v15; // rax
+  struct IObjectCollectionVtbl *lpVtbl; // rax
   int v16; // eax
   LPVOID pv; // [rsp+30h] [rbp-20h] BYREF
   int cItemGrow; // [rsp+38h] [rbp-18h] BYREF
@@ -36,7 +36,7 @@ __int64 __fastcall CDefView::_GetChildIdArrayFromItemArray(
   cItemGrow = 0;
   *a5 = 0LL;
   *a4 = 0;
-  v9 = (*(__int64 (__fastcall **)(__int64 *, int *))(*a2 + 24))(a2, &cItemGrow);
+  v9 = ((__int64 (__fastcall *)(struct IObjectCollection *, int *))a2->lpVtbl->GetCount)(a2, &cItemGrow);
   if ( v9 >= 0 && cItemGrow )
   {
     v10 = DPA_Create(cItemGrow);
@@ -66,9 +66,9 @@ __int64 __fastcall CDefView::_GetChildIdArrayFromItemArray(
           {
             goto LABEL_23;
           }
-          v15 = *a2;
+          lpVtbl = a2->lpVtbl;
           pv = 0LL;
-          v16 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, GUID *, LPVOID *))(v15 + 32))(
+          v16 = ((__int64 (__fastcall *)(struct IObjectCollection *, _QWORD, GUID *, LPVOID *))lpVtbl->GetAt)(
                   a2,
                   v5,
                   &GUID_aecc1438_059c_44ad_a2b4_e87f4d3a4987,

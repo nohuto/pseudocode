@@ -44,20 +44,20 @@ void __fastcall CAutoPlayHandlerChooser::ShowNewHandlerChoiceText(
         pv[0] = 0LL;
         if ( a4 && (int)CAutoPlayHandlerChooser::GetContentTypeString(v11, a3, (WCHAR *)pv) >= 0 )
         {
-          if ( (int)SHFormatResMessageArgAlloc(&_ImageBase, 0x26FAu, (WCHAR *)this + 156, pv[0]) >= 0 )
+          if ( (int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26FAu, (WCHAR *)this + 156, pv[0]) >= 0 )
           {
             DirectUI::Element::SetContentString(Descendent, *v8);
           }
-          SHFormatResMessageArgAlloc(&_ImageBase, 0x270Au, (WCHAR *)this + 128, pv[0], pv[0]);
+          SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x270Au, (WCHAR *)this + 128, pv[0], pv[0]);
           CoTaskMemFree(pv[0]);
         }
         else
         {
-          if ( (int)SHFormatResMessageArgAlloc(&_ImageBase, 0x26FBu, (WCHAR *)this + 156) >= 0 )
+          if ( (int)SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x26FBu, (WCHAR *)this + 156) >= 0 )
           {
             DirectUI::Element::SetContentString(Descendent, *v8);
           }
-          SHFormatResMessageArgAlloc(&_ImageBase, 0x2709u, (WCHAR *)this + 128);
+          SHFormatResMessageArgAlloc((HMODULE)&_ImageBase, 0x2709u, (WCHAR *)this + 128);
         }
       }
       v13 = *((_QWORD *)this + 26);

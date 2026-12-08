@@ -24,7 +24,7 @@ __int64 __fastcall tip::tip_test<_tip_EduThemeInstalled>::start_and_watch_errors
   v4 = *a1;
   if ( v4 && tip::details::test_common_data<1>::has_ever_started(v4 + 8) )
   {
-    std::shared_ptr<PeoplePaneViewInfo>::reset(a1);
+    std::shared_ptr<PeoplePaneViewInfo>::reset((struct _GUID *)a1);
   }
   if ( !*a1 )
   {

@@ -44,7 +44,7 @@ LONG_PTR __fastcall UnlinkWindow(__int64 a1, __int64 *a2)
   __int64 *v25; // r14
   __int64 v26; // rax
   __int64 v27; // rcx
-  _QWORD *v28; // rdx
+  __int64 *v28; // rdx
   __int64 v29; // rax
   __int64 v30; // r8
   unsigned __int64 *v31; // rdi
@@ -68,7 +68,7 @@ LONG_PTR __fastcall UnlinkWindow(__int64 a1, __int64 *a2)
   int v49; // eax
   tagObjLock **v50; // rdi
   int v51; // [rsp+20h] [rbp-69h]
-  _QWORD *v52; // [rsp+30h] [rbp-59h] BYREF
+  __int64 *v52; // [rsp+30h] [rbp-59h] BYREF
   __int64 v53; // [rsp+38h] [rbp-51h]
   unsigned __int128 v54; // [rsp+40h] [rbp-49h] BYREF
   __int64 v55; // [rsp+50h] [rbp-39h]
@@ -244,7 +244,7 @@ LABEL_19:
       goto LABEL_38;
     }
     v27 = *v25;
-    v28 = (_QWORD *)(v26 + 88);
+    v28 = (__int64 *)(v26 + 88);
     v29 = *(_QWORD *)(v26 + 40);
     if ( *v25 )
     {

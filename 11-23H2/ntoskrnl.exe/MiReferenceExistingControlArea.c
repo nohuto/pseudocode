@@ -41,7 +41,7 @@ __int64 __fastcall MiReferenceExistingControlArea(__int64 a1)
 
   v1 = *(_QWORD *)(a1 + 48);
   v27 = 0;
-  v3 = MiLockSectionControlArea(*(_QWORD **)(v1 + 40), (*(_BYTE *)(a1 + 19) & 1) == 0, &v27);
+  v3 = MiLockSectionControlArea(*(PSECTION_OBJECT_POINTERS *)(v1 + 40), (*(_BYTE *)(a1 + 19) & 1) == 0, &v27);
   v4 = v3;
   if ( !v3 )
   {
@@ -65,7 +65,7 @@ __int64 __fastcall MiReferenceExistingControlArea(__int64 a1)
         SchedulerAssist[5] &= v26;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
@@ -92,7 +92,7 @@ __int64 __fastcall MiReferenceExistingControlArea(__int64 a1)
         v11[5] &= v12;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(v10);
+          KiRemoveSystemWorkPriorityKick((__int64)v10);
         }
       }
     }
@@ -113,7 +113,7 @@ __int64 __fastcall MiReferenceExistingControlArea(__int64 a1)
         v16[5] &= v17;
         if ( v13 )
         {
-          KiRemoveSystemWorkPriorityKick(v15);
+          KiRemoveSystemWorkPriorityKick((__int64)v15);
         }
       }
     }
@@ -137,7 +137,7 @@ LABEL_24:
       v20[5] &= v21;
       if ( v13 )
       {
-        KiRemoveSystemWorkPriorityKick(v19);
+        KiRemoveSystemWorkPriorityKick((__int64)v19);
       }
     }
   }

@@ -12,9 +12,9 @@
  *     WPP_RECORDER_SF_Sd
  */
 
-bool __fastcall ndisBindReadFilterDriverFromV3Registry(__int64 a1)
+bool __fastcall ndisBindReadFilterDriverFromV3Registry(struct NDIS_BIND_FILTER_DRIVER *a1)
 {
-  int *v1; // rsi
+  struct _GUID *p_Guid; // rsi
   bool FilterDriverSettingsFromV3Registry; // bl
   int v4; // eax
   int v5; // ecx
@@ -22,19 +22,19 @@ bool __fastcall ndisBindReadFilterDriverFromV3Registry(__int64 a1)
   KRegKey v8; // [rsp+40h] [rbp-228h] BYREF
   wchar_t v9[256]; // [rsp+50h] [rbp-218h] BYREF
 
-  v1 = (int *)(a1 + 24);
-  netsetupBuildObjectPath(3LL, (int *)(a1 + 24), 0, 1, v9);
+  p_Guid = &a1->Guid;
+  netsetupBuildObjectPath(3LL, &a1->Guid, 0, 1, v9);
   FilterDriverSettingsFromV3Registry = 0;
   v8.m_ptr = 0LL;
   v4 = KRegKey::Open(&v8, 1u, v9, 0LL);
   v5 = v4;
   if ( v4 >= 0 )
   {
-    FilterDriverSettingsFromV3Registry = ndisBindReadFilterDriverSettingsFromV3Registry(a1, &v8.m_ptr);
+    FilterDriverSettingsFromV3Registry = ndisBindReadFilterDriverSettingsFromV3Registry((__int64)a1, &v8.m_ptr);
   }
   else if ( v4 == -1073741772
          && (!*((_BYTE *)qword_140122100 + 96)
-          || (netsetupBuildObjectPath(3LL, v1, 1, 1, v9), v5 = KRegKey::Open(&v8, 1u, v9, 0LL), v5 == -1073741772)) )
+          || (netsetupBuildObjectPath(3LL, p_Guid, 1, 1, v9), v5 = KRegKey::Open(&v8, 1u, v9, 0LL), v5 == -1073741772)) )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {

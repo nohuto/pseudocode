@@ -155,7 +155,7 @@ LABEL_25:
       v23 = *(_DWORD *)(a3 + 20);
       *(_DWORD *)(a3 + 20) = v23 & ~(unsigned int)SeComputeCreatorDeniedRights(
                                                     (struct _SECURITY_SUBJECT_CONTEXT *)(a3 + 32),
-                                                    a3,
+                                                    (PACCESS_STATE)a3,
                                                     v23,
                                                     (unsigned int *)v21);
       if ( v21 )
@@ -232,7 +232,7 @@ LABEL_83:
   Privileges = 0LL;
   NumberOfBytes = 0LL;
   v60 = v10;
-  if ( *(_UNKNOWN **)(v10 + 152) == &SeDefaultObjectMethod )
+  if ( *(__int64 (__fastcall **)(__int64, int, ULONG *, struct _KLOCK_ENTRIES *, ULONG *, __int64 *, int, __int64))(v10 + 152) == SeDefaultObjectMethod )
   {
     _m_prefetchw(a2 - 1);
     v11 = *(a2 - 1);

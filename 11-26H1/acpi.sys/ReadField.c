@@ -81,7 +81,7 @@ __int64 __fastcall ReadField(__int64 a1, __int64 a2, _DWORD *a3, __int64 a4)
   v28[0] = 0;
   if ( ghGetAcpiTableVersion )
   {
-    ((void (__fastcall *)(__int64, unsigned int *))ghGetAcpiTableVersion)(1413763908LL, v28);
+    ghGetAcpiTableVersion(1413763908LL, v28);
     v9 = v28[0] >= 2;
   }
   v10 = *(unsigned __int16 *)(a4 + 2);

@@ -20,7 +20,7 @@ _SLIST_ENTRY *__fastcall IopBuildSynchronousFsdRequest(
   _SLIST_ENTRY *result; // rax
   _SLIST_ENTRY *v9; // rbx
 
-  result = IopBuildAsynchronousFsdRequest(a1, a2, a3, a4, a5, a7, a8);
+  result = IopBuildAsynchronousFsdRequest(a1, (PDEVICE_OBJECT)a2, a3, a4, a5, a7, a8);
   v9 = result;
   if ( result )
   {

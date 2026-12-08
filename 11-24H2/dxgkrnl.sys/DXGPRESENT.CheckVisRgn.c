@@ -74,7 +74,7 @@ __int64 __fastcall DXGPRESENT::CheckVisRgn(
   __int16 v51; // ax
   __int64 result; // rax
   HDC v53; // rbx
-  HDEV v54; // r14
+  __int64 v54; // r14
   const wchar_t *v55; // r9
   unsigned int m; // r15d
   __int64 v57; // rdx
@@ -329,7 +329,7 @@ LABEL_44:
         {
           (*(void (__fastcall **)(__int64))(v40 + 128))(v42);
           v53 = a3;
-          v54 = (HDEV)a4;
+          v54 = a4;
           WdLogSingleEntry5(6LL, (__int64)this, (__int64)a2->hWindow, (__int64)a3, a4, a2->Flags.Value);
           v55 = L"0x%I64x unable to get VisRgn with hWindow=0x%I64x hdc = 0x%I64x hDev = 0x%I64x PresentFlags = 0x%I64x";
           WdLogGlobalForLineNumber = 11019;
@@ -342,7 +342,7 @@ LABEL_64:
             (__int64)this,
             (__int64)a2->hWindow,
             (__int64)v53,
-            (__int64)v54,
+            v54,
             a2->Flags.Value);
           return 3221225495LL;
         }
@@ -351,7 +351,7 @@ LABEL_45:
         if ( !v42 )
         {
           v53 = a3;
-          v54 = (HDEV)a4;
+          v54 = a4;
           WdLogSingleEntry5(6LL, (__int64)this, (__int64)a2->hWindow, (__int64)a3, a4, a2->Flags.Value);
           v55 = L"0x%I64x not able to create hVisRgn hWindow = 0x%I64x hdc = 0x%I64x hDev = 0x%I64x PresentFlags = 0x%I64x";
           WdLogGlobalForLineNumber = 11029;

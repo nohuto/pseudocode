@@ -38,7 +38,7 @@ __int64 __fastcall CDesktopPositioner::ResizeView(
   __int64 v17; // rdx
   const char *v18; // r9
   __int64 v20; // [rsp+20h] [rbp-49h]
-  __int64 v21; // [rsp+30h] [rbp-39h] BYREF
+  struct IUnknown v21; // [rsp+30h] [rbp-39h] BYREF
   struct IOcclusionBasedApplicationViewPosition *v22; // [rsp+38h] [rbp-31h] BYREF
   int v23; // [rsp+40h] [rbp-29h] BYREF
   __int64 v24; // [rsp+48h] [rbp-21h] BYREF
@@ -54,7 +54,7 @@ __int64 __fastcall CDesktopPositioner::ResizeView(
   v7 = v24;
   if ( v24 )
   {
-    v21 = 0LL;
+    v21.lpVtbl = 0LL;
     v9 = *(__int64 (__fastcall **)(struct IApplicationView *, GUID *, __int64 *))(*(_QWORD *)a2 + 104LL);
     v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v21);
     fixed = v9(a2, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2, v10);
@@ -71,11 +71,11 @@ LABEL_6:
         (__int64)"pcshell\\twinui\\shellpositioners\\lib\\desktoppositioner.cpp",
         (const char *)v13);
 LABEL_7:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
       goto LABEL_31;
     }
     v23 = 0;
-    fixed = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v21 + 32LL))(v21, &v23);
+    fixed = (*((__int64 (__fastcall **)(IUnknownVtbl *, int *))v21.lpVtbl->QueryInterface + 4))(v21.lpVtbl, &v23);
     LastError = fixed;
     if ( fixed < 0 )
     {
@@ -93,7 +93,7 @@ LABEL_7:
     v14 = 0;
     if ( v23 == 2 )
     {
-      fixed = (*(__int64 (__fastcall **)(__int64, RECT *))(*(_QWORD *)v21 + 24LL))(v21, &rcSrc);
+      fixed = (*((__int64 (__fastcall **)(IUnknownVtbl *, RECT *))v21.lpVtbl->QueryInterface + 3))(v21.lpVtbl, &rcSrc);
       LastError = fixed;
       if ( fixed < 0 )
       {
@@ -133,7 +133,7 @@ LABEL_22:
           goto LABEL_5;
         }
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
       LastError = 0;
       goto LABEL_31;
     }

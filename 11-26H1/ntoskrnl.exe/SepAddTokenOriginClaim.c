@@ -43,7 +43,7 @@ __int64 __fastcall SepAddTokenOriginClaim(__int64 a1, int a2, __int64 a3, char a
   UNICODE_STRING SourceString; // [rsp+88h] [rbp+Fh] BYREF
   __int64 v29; // [rsp+98h] [rbp+1Fh]
   USHORT pusResult; // [rsp+E8h] [rbp+6Fh] BYREF
-  __int64 v31; // [rsp+F0h] [rbp+77h] BYREF
+  _PS_PKG_CLAIM v31; // [rsp+F0h] [rbp+77h] BYREF
 
   *(_QWORD *)&SourceString.Length = 1966108LL;
   v29 = 0LL;
@@ -80,7 +80,7 @@ __int64 __fastcall SepAddTokenOriginClaim(__int64 a1, int a2, __int64 a3, char a
     *((_QWORD *)&v19 + 1) = &v21;
     if ( a4 )
     {
-      *(_DWORD *)(&v21.MaximumLength + 1) = v31;
+      *(_DWORD *)(&v21.MaximumLength + 1) = v31.Flags;
       v9 = L"SMARTLOCKER://SMARTSCREENORIGINCLAIMNOTINHERITED";
       *(_DWORD *)&v21.Length = 6422624;
     }
@@ -95,8 +95,8 @@ __int64 __fastcall SepAddTokenOriginClaim(__int64 a1, int a2, __int64 a3, char a
     v25 = (const UNICODE_STRING *)&v26;
     v24 = 1;
     v23 = 65;
-    LODWORD(v31) = 4;
-    appended = AuthzBasepSetSecurityAttributesToken(v10, (int *)&v31, (__int64)&v19);
+    v31.Flags = 4;
+    appended = AuthzBasepSetSecurityAttributesToken(v10, &v31, (__int64)&v19);
     if ( appended < 0 )
     {
       goto LABEL_29;
@@ -162,8 +162,8 @@ LABEL_29:
           v22 = 3;
           v24 = 1;
           v23 = 65;
-          LODWORD(v31) = 4;
-          appended = AuthzBasepSetSecurityAttributesToken(v16, (int *)&v31, (__int64)&v19);
+          v31.Flags = 4;
+          appended = AuthzBasepSetSecurityAttributesToken(v16, &v31, (__int64)&v19);
           if ( appended < 0 )
           {
             goto LABEL_30;
@@ -189,8 +189,8 @@ LABEL_29:
       *(_DWORD *)&v21.Length = 2359330;
       v23 = 65;
       *(_QWORD *)&v19 = 0x100000001LL;
-      LODWORD(v31) = 4;
-      appended = AuthzBasepSetSecurityAttributesToken(v17, (int *)&v31, (__int64)&v19);
+      v31.Flags = 4;
+      appended = AuthzBasepSetSecurityAttributesToken(v17, &v31, (__int64)&v19);
     }
   }
 LABEL_30:

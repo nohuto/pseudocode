@@ -47,7 +47,7 @@ void __fastcall KeRundownQueueCommon(__int64 a1, volatile signed __int32 **a2, _
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&a5);
+          KeYieldProcessorEx((_KSCHEDULING_GROUP_POLICY *)&a5);
         }
         while ( *((_QWORD *)v16 - 57) );
       }
@@ -75,7 +75,7 @@ void __fastcall KeRundownQueueCommon(__int64 a1, volatile signed __int32 **a2, _
         goto LABEL_6;
       case 2:
         *(_BYTE *)(v13 + 17) = 5;
-        KiInsertQueueInternal(v12[3], (_QWORD *)v13);
+        KiInsertQueueInternal(v12[3], (LIST_ENTRY *)v13);
         break;
       case 4:
         *(_BYTE *)(v13 + 17) = 5;

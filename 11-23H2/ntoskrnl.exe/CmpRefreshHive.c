@@ -143,7 +143,7 @@ LABEL_8:
     Hive = -1073741823;
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v6 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 80));
+      ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 80));
     }
     KeAbPostRelease(v6 + 80);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 72), 0LL, 17LL) != 17 )
@@ -156,7 +156,7 @@ LABEL_8:
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v6 + 80), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
-    ExfTryToWakePushLock((volatile signed __int64 *)(v6 + 80));
+    ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v6 + 80));
   }
   KeAbPostRelease(v6 + 80);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 72), 0LL, 17LL) != 17 )

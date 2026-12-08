@@ -20,7 +20,7 @@ __int64 __fastcall ndisIfCreateNetworkBlock(__int64 a1, __int64 a2, __int128 *a3
   _QWORD *v12; // rdi
   __int128 v13; // xmm0
   _QWORD *v14; // rax
-  _OWORD *v15; // rax
+  __int128 *v15; // rax
   __int128 v16; // xmm1
   __int128 v17; // xmm0
   __int128 v18; // xmm1
@@ -29,9 +29,9 @@ __int64 __fastcall ndisIfCreateNetworkBlock(__int64 a1, __int64 a2, __int128 *a3
   __int128 v21; // xmm0
   __int128 v22; // xmm1
   __int128 v23; // xmm0
-  __int64 *v24; // rsi
+  __int64 v24; // rsi
   unsigned int v25; // eax
-  __int64 v26; // rax
+  __int64 *v26; // rax
   __int64 v27; // rcx
   __int64 **v28; // rcx
   __int64 *v29; // rax
@@ -76,7 +76,7 @@ LABEL_36:
   v14 = Pool2 + 7;
   v14[1] = v14;
   *v14 = v14;
-  v15 = v12 + 10;
+  v15 = (__int128 *)(v12 + 10);
   do
   {
     v16 = a3[1];
@@ -100,11 +100,11 @@ LABEL_36:
   }
   while ( v10 );
   v23 = *a3;
-  v24 = (__int64 *)qword_1C00F5DB8;
+  v24 = qword_1C00F5DB8;
   *v15 = v23;
-  while ( v24 != &qword_1C00F5DB8 )
+  while ( (__int64 *)v24 != &qword_1C00F5DB8 )
   {
-    v31 = ndisCompareGuid((__int64)v6, (__int64)(v24 + 4));
+    v31 = ndisCompareGuid((__int64)v6, (const struct _GUID *)(v24 + 32));
     if ( !v31 )
     {
       v8 = -1073741270;
@@ -116,7 +116,7 @@ LABEL_35:
     {
       break;
     }
-    v24 = (__int64 *)*v24;
+    v24 = *(_QWORD *)v24;
   }
   v25 = *((_DWORD *)v12 + 22);
   if ( v25 )
@@ -162,15 +162,15 @@ LABEL_33:
   }
   *((_DWORD *)v12 + 22) = dword_1C00F4968 & 0xFFFFFFF;
 LABEL_15:
-  v26 = v24[1];
+  v26 = *(__int64 **)(v24 + 8);
   ++dword_1C00F51EC;
-  v27 = *(_QWORD *)v26;
-  if ( *(_QWORD *)(*(_QWORD *)v26 + 8LL) != v26
+  v27 = *v26;
+  if ( *(__int64 **)(*v26 + 8) != v26
     || (*v12 = v27,
         v12[1] = v26,
         *(_QWORD *)(v27 + 8) = v12,
         v28 = (__int64 **)(a1 + 24),
-        *(_QWORD *)v26 = v12,
+        *v26 = (__int64)v12,
         v29 = v12 + 2,
         a2 = *(_QWORD *)(a1 + 24),
         *(_QWORD *)(a2 + 8) != a1 + 24) )

@@ -27,12 +27,12 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::ShowDialog(
         __int64 a6,
         const DLGTEMPLATE *a7)
 {
-  _UNKNOWN **v11; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   unsigned int v12; // edi
   int v13; // ebx
   DPI_AWARENESS_CONTEXT v14; // r14
   char IsEnabled; // al
-  __int64 v16; // r8
+  HWND v16; // r8
   void **v17; // rax
   __int64 v18; // rdx
   LPARAM v20; // [rsp+40h] [rbp-68h] BYREF
@@ -41,20 +41,20 @@ __int64 __fastcall IndividualConflictsDialogHWNDElement::ShowDialog(
 
   v21 = a6;
   hDialogTemplate = a7;
-  v11 = (_UNKNOWN **)WPP_GLOBAL_Control;
-  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  v11 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (WPP_GLOBAL_Control->Flags[0] & 8) != 0 )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
-    v11 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x1Au, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
+    v11 = WPP_GLOBAL_Control;
   }
   v12 = 0;
   if ( (unsigned int)(a2 - 1) > 1 && (unsigned int)(a2 - 7) > 1 )
   {
     v13 = -2147024809;
 LABEL_21:
-    if ( v11 != &WPP_GLOBAL_Control && (*((_BYTE *)v11 + 28) & 2) != 0 )
+    if ( v11 != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && (v11->Flags[0] & 2) != 0 )
     {
-      WPP_SF_d((__int64)v11[2], 0x1Bu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, v13);
+      WPP_SF_d(v11->Logger, 0x1Bu, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids, v13);
     }
     return v12;
   }
@@ -69,12 +69,12 @@ LABEL_21:
   }
   v14 = SetThreadDpiAwarenessContext((DPI_AWARENESS_CONTEXT)0xFFFFFFFFFFFFFFFELL);
   IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID54921556>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID54921556>::GetImpl'::`2'::impl);
-  v16 = qword_180823730;
+  v16 = (HWND)qword_180823730;
   if ( IsEnabled )
   {
-    v16 = (__int64)a1;
+    v16 = a1;
   }
-  qword_180823730 = v16;
+  qword_180823730 = (__int64)v16;
   v13 = IndividualConflictsDialogHWNDElement::CreateInstance(a2, a3, a4, a5, v21, (__int64)hDialogTemplate, &v20);
   if ( v13 >= 0 )
   {
@@ -116,7 +116,7 @@ LABEL_21:
   if ( v13 < 0 )
   {
 LABEL_20:
-    v11 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v11 = WPP_GLOBAL_Control;
     goto LABEL_21;
   }
   return v12;

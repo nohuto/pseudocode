@@ -14,7 +14,7 @@ void *__fastcall Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<
   const struct std::nothrow_t *v4; // rdx
 
   *((_DWORD *)a1 + 15) = -1073741823;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)a1 + 4);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((RTL_SRWLOCK *)a1 + 4);
   if ( (a2 & 1) != 0 )
   {
     CDisplayBlackCurtainAnimatedVisual::operator delete(a1, v4);

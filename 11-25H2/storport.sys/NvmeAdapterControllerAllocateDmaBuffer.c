@@ -10,7 +10,7 @@ PVOID __fastcall NvmeAdapterControllerAllocateDmaBuffer(__int64 a1, unsigned int
 {
   __int64 v5; // r9
   PVOID Pool; // rax
-  PVOID v7; // rbx
+  void *v7; // rbx
 
   v5 = *(_QWORD *)(a1 + 128);
   if ( (*(_DWORD *)(*(_QWORD *)(v5 + 400) + 184LL) & 0x2000) != 0 && a2 <= 0x1000 )

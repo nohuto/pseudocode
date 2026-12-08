@@ -39,7 +39,7 @@ __int64 __fastcall lambda_700097f5babab61679a571f07398d633_::operator()(IUnknown
   HSTRING v24; // [rsp+60h] [rbp-79h] BYREF
   int v25; // [rsp+68h] [rbp-71h] BYREF
   IUnknown **v26; // [rsp+70h] [rbp-69h]
-  const WCHAR *v27[3]; // [rsp+78h] [rbp-61h] BYREF
+  HSTRING_HEADER v27; // [rsp+78h] [rbp-61h] BYREF
   const WCHAR *v28; // [rsp+90h] [rbp-49h] BYREF
   HSTRING_HEADER v29; // [rsp+98h] [rbp-41h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+B8h] [rbp-21h] BYREF
@@ -77,20 +77,20 @@ __int64 __fastcall lambda_700097f5babab61679a571f07398d633_::operator()(IUnknown
         {
           v7 = 11301;
         }
-        memset(v27, 0, sizeof(v27));
+        memset(&v27, 0, sizeof(v27));
         StringRawBuffer = (char *)WindowsGetStringRawBuffer(string, 0LL);
         if ( v7 == -1 )
         {
           v9 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
-                 (__int64)v27,
+                 (__int64)&v27,
                  StringRawBuffer,
                  0xFFFFFFFFFFFFFFFFuLL);
         }
         else
         {
           v9 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::InitializeResMessage(
-                 (__int64)v27,
-                 &_ImageBase,
+                 (__int64)&v27,
+                 (HINSTANCE)&_ImageBase,
                  v7,
                  StringRawBuffer);
         }
@@ -104,7 +104,9 @@ __int64 __fastcall lambda_700097f5babab61679a571f07398d633_::operator()(IUnknown
           v12 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v29, (const WCHAR **)off_1804805B8);
           v13 = v24;
           Reserved1 = (HSTRING)v12[1].Reserved.Reserved1;
-          v15 = (HSTRING)Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, v27)[1].Reserved.Reserved1;
+          v15 = (HSTRING)Microsoft::WRL::Wrappers::HStringReference::HStringReference(
+                           &hstringHeader,
+                           (const WCHAR **)&v27)[1].Reserved.Reserved1;
           v28 = (const WCHAR *)((__int64 (__fastcall *)(IUnknown *))v10->lpVtbl[5].QueryInterface)(v10);
           v16 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v31, &v28);
           v17 = (HSTRING)v10[9].lpVtbl;
@@ -128,7 +130,7 @@ __int64 __fastcall lambda_700097f5babab61679a571f07398d633_::operator()(IUnknown
           }
           Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v22);
         }
-        Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)v27);
+        Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(&v27);
       }
     }
     WindowsDeleteString(string);

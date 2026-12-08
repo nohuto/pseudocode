@@ -50,7 +50,7 @@ __int64 __fastcall KeSetProcessPpmPolicy(__int64 a1, int a2)
   bool v36; // zf
   _QWORD *v37; // [rsp+20h] [rbp-28h] BYREF
   _QWORD *v38; // [rsp+28h] [rbp-20h] BYREF
-  _QWORD *v39; // [rsp+30h] [rbp-18h]
+  __int64 v39; // [rsp+30h] [rbp-18h]
   PEX_SPIN_LOCK SpinLock; // [rsp+38h] [rbp-10h]
   int v41; // [rsp+90h] [rbp+48h] BYREF
   int v42; // [rsp+98h] [rbp+50h] BYREF
@@ -79,7 +79,7 @@ __int64 __fastcall KeSetProcessPpmPolicy(__int64 a1, int a2)
   while ( v6 != _InterlockedCompareExchange((volatile signed __int32 *)(a1 + 632), v5 | v6 & 0xFFFFF87F, v6) );
   v44 = 0LL;
   v7 = *(_QWORD **)(a1 + 48);
-  v39 = (_QWORD *)(a1 + 48);
+  v39 = a1 + 48;
   v43 = v7;
   if ( v7 == (_QWORD *)(a1 + 48) )
   {
@@ -194,7 +194,7 @@ LABEL_18:
     }
     v15 = 0LL;
 LABEL_45:
-    KiSetThreadQosLevelUnsafe(v8, v9);
+    KiSetThreadQosLevelUnsafe((struct _KTHREAD *)v8, v9);
     if ( v14 == 2 )
     {
       if ( v15[2] )
@@ -282,7 +282,7 @@ LABEL_8:
     v7 = (_QWORD *)*v10;
     v43 = v7;
   }
-  while ( v7 != v39 );
+  while ( v7 != (_QWORD *)v39 );
 LABEL_9:
   ExReleaseSpinLockExclusiveFromDpcLevel(SpinLock);
   if ( (_DWORD)KiIrqlFlags )

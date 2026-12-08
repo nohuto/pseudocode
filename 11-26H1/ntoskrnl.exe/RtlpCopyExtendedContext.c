@@ -75,9 +75,8 @@ __int64 __fastcall RtlpCopyExtendedContext(
   {
     return 3221225485LL;
   }
-  RtlpCopyLegacyContext(a1, (__int64)a2 + Offset, a4, (__int64)a5 + v14);
-  if ( (v8 & 2) == 0
-    || (result = RtlpCopyXStateChunk(a1, (__int64)a2, (__int64)v11, (__int64)a5, (__int64)v12), (int)result >= 0) )
+  RtlpCopyLegacyContext(a1, (PCONTEXT)((char *)a2 + Offset), a4, (PCONTEXT)((char *)a5 + v14));
+  if ( (v8 & 2) == 0 || (result = RtlpCopyXStateChunk(a1, (__int64)a2, v11, (__int64)a5, v12), (int)result >= 0) )
   {
     if ( (v8 & 4) != 0 )
     {

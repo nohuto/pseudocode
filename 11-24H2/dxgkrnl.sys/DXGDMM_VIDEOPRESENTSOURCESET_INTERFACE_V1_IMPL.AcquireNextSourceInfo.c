@@ -14,7 +14,7 @@
 __int64 __fastcall DXGDMM_VIDEOPRESENTSOURCESET_INTERFACE_V1_IMPL::AcquireNextSourceInfo(
         DXGDMM_VIDEOPRESENTSOURCESET_INTERFACE_V1_IMPL *this,
         struct D3DKMDT_HVIDEOPRESENTSOURCESET__ *const a2,
-        struct _D3DKMDT_VIDEO_PRESENT_SOURCE *a3,
+        const struct _D3DKMDT_VIDEO_PRESENT_SOURCE *a3,
         const struct _D3DKMDT_VIDEO_PRESENT_SOURCE **a4)
 {
   __int64 v7; // rcx

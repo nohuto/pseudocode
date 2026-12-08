@@ -39,7 +39,7 @@ unsigned __int64 __fastcall MiReserveDriverPtes(int a1, __int64 a2, unsigned int
   CurrentThread = KeGetCurrentThread();
   v4 = a3;
   v6 = (unsigned int)(a1 + 15) >> 4;
-  MiLockDriverMappings((__int64)CurrentThread);
+  MiLockDriverMappings(CurrentThread);
   v7 = 0LL;
   if ( !a2 )
   {
@@ -63,7 +63,7 @@ unsigned __int64 __fastcall MiReserveDriverPtes(int a1, __int64 a2, unsigned int
   if ( !Pool )
   {
 LABEL_8:
-    MiUnlockDriverMappings((__int64)CurrentThread);
+    MiUnlockDriverMappings(CurrentThread);
     return v7;
   }
   v13 = (_DWORD)v4 != 0 ? 1 : 12;
@@ -78,7 +78,7 @@ LABEL_8:
   {
     MiReturnSystemVa(v17, (__int64)((PteAddress << 25) + (v19 << 28)) >> 16, v13, 0LL);
 LABEL_18:
-    MiUnlockDriverMappings((__int64)CurrentThread);
+    MiUnlockDriverMappings(CurrentThread);
     ExFreePoolWithTag(Pool, 0);
     return 0LL;
   }
@@ -101,6 +101,6 @@ LABEL_18:
   Pool[2].SizeOfBitMap = v6 + v11;
   *(_QWORD *)&Pool->SizeOfBitMap = MiState[v4 + 152];
   MiState[v4 + 152] = (__int64)Pool;
-  MiUnlockDriverMappings((__int64)CurrentThread);
+  MiUnlockDriverMappings(CurrentThread);
   return PteAddress + ((unsigned __int64)v11 << 7);
 }

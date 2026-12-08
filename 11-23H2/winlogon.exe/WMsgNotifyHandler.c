@@ -19,11 +19,11 @@ __int64 __fastcall WMsgNotifyHandler(int a1, __int64 a2, char *a3, struct _RPC_A
   __int64 v12; // [rsp+40h] [rbp-18h]
 
   v6 = a2;
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_llS(*((_QWORD *)WPP_GLOBAL_Control + 2), a2, (__int64)a3, a1, a2, a3);
+    WPP_SF_llS(WPP_GLOBAL_Control->Logger, a2, (__int64)a3, a1, a2, a3);
   }
   v9 = 0LL;
   v12 = 0LL;
@@ -45,11 +45,11 @@ LABEL_13:
     WlStateMachineSetSignal(8u, (struct _StateMachineSignalData *)&v9);
     return 1LL;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 3u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+    && WPP_GLOBAL_Control->Level >= 3u )
   {
-    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x5Du, (__int64)&WPP_1e22f2d16f3232e7ba8c9d8c60c5a978_Traceguids, a1);
+    WPP_SF_D(WPP_GLOBAL_Control->Logger, 0x5Du, (__int64)&WPP_1e22f2d16f3232e7ba8c9d8c60c5a978_Traceguids, a1);
   }
   return 1LL;
 }

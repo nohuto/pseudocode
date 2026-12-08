@@ -467,7 +467,7 @@ LABEL_225:
       {
         goto LABEL_67;
       }
-      v59 = lambda_856f828d9b2937e4e82d7bd7c54ee067_::_lambda_invoker_cdecl_;
+      v59 = (DWORD (__cdecl *)(LPVOID))lambda_856f828d9b2937e4e82d7bd7c54ee067_::_lambda_invoker_cdecl_;
     }
     SHCreateThread(v59, 0LL, 8u, 0LL);
     goto LABEL_67;
@@ -487,7 +487,7 @@ LABEL_225:
       {
         PostMessageW(*((HWND *)this + 30), 0x12u, 0LL, 0LL);
       }
-      SafeRelease<IUpdatableItemSet>((__int64 *)this + 28);
+      SafeRelease<IUpdatableItemSet>((IUnknown *)this + 28);
       CDesktopBrowser::Release(this);
       PostQuitMessage(0);
       goto LABEL_67;

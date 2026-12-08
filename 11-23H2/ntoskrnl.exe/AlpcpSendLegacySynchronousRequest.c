@@ -252,7 +252,7 @@ LABEL_62:
             }
             if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v19 + 224), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
-              ExfTryToWakePushLock((volatile signed __int64 *)(v19 + 224));
+              ExfTryToWakePushLock((_EX_RUNDOWN_REF *)(v19 + 224));
             }
             KeAbPostRelease(v19 + 224);
             v24 = v34;

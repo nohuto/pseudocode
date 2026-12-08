@@ -12,10 +12,10 @@
 
 void __fastcall VirtualDesktopSwitcherHost::StopPointerExitedTimer(VirtualDesktopSwitcherHost *this)
 {
-  __int64 *v1; // rbx
+  RTL_SRWLOCK *v1; // rbx
   __int64 v2; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = (__int64 *)((char *)this + 400);
+  v1 = (RTL_SRWLOCK *)((char *)this + 400);
   if ( *((_QWORD *)this + 50) )
   {
     winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)this + 50);

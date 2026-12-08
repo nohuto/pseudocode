@@ -18,7 +18,7 @@ NTSTATUS IoGetDeviceInterfacePropertyData(
         PDEVPROPTYPE Type)
 {
   return PnpGetDeviceInterfacePropertyData(
-           (__int64)SymbolicLinkName,
+           SymbolicLinkName,
            (__int64)PropertyKey,
            Lcid,
            *(__int64 *)&Flags,

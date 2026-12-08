@@ -13,5 +13,5 @@ __int64 PopSetCleanShutdownMarker()
   PopAcquireRwLockExclusive((unsigned __int64 *)&PopBsdUpdateLock);
   BYTE8(PopBsdPowerTransition) &= ~1u;
   PopBsdHandleRequest(9);
-  return PopReleaseRwLock(&PopBsdUpdateLock);
+  return PopReleaseRwLock((UNICODE_STRING *)&PopBsdUpdateLock);
 }

@@ -13,7 +13,11 @@
  *     PsDereferenceSiloContext
  */
 
-__int64 __fastcall ObReferenceFileObjectForWrite(ULONG_PTR BugCheckParameter1, char a2, _QWORD *a3, int *a4)
+__int64 __fastcall ObReferenceFileObjectForWrite(
+        ULONG_PTR BugCheckParameter1,
+        char a2,
+        _QWORD *a3,
+        struct _OBJECT_HANDLE_INFORMATION *a4)
 {
   struct _KTHREAD *CurrentThread; // rdi
   ULONG_PTR v8; // rbx
@@ -73,13 +77,13 @@ LABEL_3:
       v13 = v22;
       v14 = DWORD2(v21) & 0x1FFFFFF;
       v15 = ((__int64)v21 >> 17) & 7;
-      a4[1] = DWORD2(v21) & 0x1FFFFFF;
+      a4->GrantedAccess = DWORD2(v21) & 0x1FFFFFF;
       v16 = v15 | 8;
       if ( (DWORD2(v21) & 0x2000000) == 0 )
       {
         v16 = v15;
       }
-      *a4 = v16 & 7;
+      a4->HandleAttributes = v16 & 7;
       if ( (v14 & v13) != 0 )
       {
         if ( a2 && ObpHandlesToObjectAreRevoked((__int64)v12) )
@@ -88,7 +92,7 @@ LABEL_3:
         }
         else
         {
-          if ( (*a4 & 4) == 0 || !v13 || !a2 || ObpAuditObjectAccess(v10, v8, v20, v12, v13) )
+          if ( (a4->HandleAttributes & 4) == 0 || !v13 || !a2 || ObpAuditObjectAccess(v10, v8, v20, v12, v13) )
           {
             *a3 = v12 + 6;
             return 0LL;

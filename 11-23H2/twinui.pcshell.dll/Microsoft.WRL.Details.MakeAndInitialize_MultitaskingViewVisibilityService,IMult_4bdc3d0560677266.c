@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<MultitaskingViewVi
   MultitaskingViewVisibilityService *v2; // rax
   MultitaskingViewVisibilityService *v3; // rdi
   _DWORD *v4; // rcx
-  _DWORD *v5; // r9
+  GUID *v5; // r9
   _DWORD *v6; // rcx
   int CanCastTo; // esi
   __int64 v9; // r8
@@ -58,7 +58,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<MultitaskingViewVi
     }
     CanCastTo = 0;
 LABEL_6:
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)*a1 + 8LL))(*a1);
     goto LABEL_7;
   }
   *a1 = v3;

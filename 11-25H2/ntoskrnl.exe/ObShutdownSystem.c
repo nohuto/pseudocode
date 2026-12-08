@@ -33,7 +33,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
   __int64 v6; // rcx
   __int64 v7; // r8
   __int64 v8; // r9
-  __int64 v9; // rax
+  _EJOB *v9; // rax
   volatile __int64 *ServerSiloGlobals; // rax
   char *v12; // rbx
   unsigned __int64 *v13; // r15
@@ -96,7 +96,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
                   64LL,
                   0LL,
                   0,
-                  (__int64)ObpSymbolicLinkObjectType,
+                  (POBJECT_TYPE)ObpSymbolicLinkObjectType,
                   0,
                   0LL,
                   (PADAPTER_OBJECT *)&Object) >= 0 )
@@ -110,7 +110,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
                   64LL,
                   0LL,
                   0,
-                  (__int64)ObpSymbolicLinkObjectType,
+                  (POBJECT_TYPE)ObpSymbolicLinkObjectType,
                   0,
                   0LL,
                   (PADAPTER_OBJECT *)&Object) >= 0 )
@@ -124,7 +124,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
                   64LL,
                   0LL,
                   0,
-                  (__int64)ObpSymbolicLinkObjectType,
+                  (POBJECT_TYPE)ObpSymbolicLinkObjectType,
                   0,
                   0LL,
                   (PADAPTER_OBJECT *)&Object) >= 0 )
@@ -132,7 +132,7 @@ NTSTATUS __fastcall ObShutdownSystem(int a1)
         ObMakeTemporaryObject(Object);
         ObfDereferenceObject(Object);
       }
-      v9 = PdcCreateWatchdogAroundClientCall(v6, v5, v7, v8);
+      v9 = (_EJOB *)PdcCreateWatchdogAroundClientCall(v6, v5, v7, v8);
       ServerSiloGlobals = (volatile __int64 *)PsGetServerSiloGlobals(v9);
       ObCleanupSiloState(ServerSiloGlobals);
       ObfDereferenceObject(ObpRootDirectoryObject);

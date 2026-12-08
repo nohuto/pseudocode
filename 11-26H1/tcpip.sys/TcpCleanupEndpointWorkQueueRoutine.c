@@ -36,7 +36,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
   __int64 v8; // rax
   PIO_WORKITEM *v9; // rcx
   __int64 v10; // rax
-  __int64 (__fastcall *v11)(); // rax
+  void (__fastcall *v11)(__int64); // rax
   __int64 v12; // rcx
   int *v13; // rax
   int v14; // esi
@@ -58,7 +58,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
   __int64 v30; // rax
   PIO_WORKITEM *v31; // rcx
   __int64 v32; // rax
-  __int64 (__fastcall *v33)(); // rax
+  void (__fastcall *v33)(__int64); // rax
   signed __int64 v34; // rax
   bool v35; // cc
   signed __int64 v36; // rax
@@ -114,7 +114,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
       v10 = *(_QWORD *)(v8 + 48);
       v54 = 0LL;
       *(_QWORD *)&v53[0] = v9;
-      v11 = *(__int64 (__fastcall **)())(v10 + 152);
+      v11 = *(void (__fastcall **)(__int64))(v10 + 152);
       if ( v11 == IpNlpDereferenceLocalAddress )
       {
         IppDereferenceNlClient(v9);
@@ -122,7 +122,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
       }
       else
       {
-        ((void (__fastcall *)(_OWORD *))v11)(v53);
+        v11((__int64)v53);
       }
     }
     v12 = *(v3 - 5);
@@ -237,7 +237,7 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
       v31 = *(PIO_WORKITEM **)(v30 + 40);
       v32 = *(_QWORD *)(v30 + 48);
       *(_QWORD *)&v53[0] = v31;
-      v33 = *(__int64 (__fastcall **)())(v32 + 224);
+      v33 = *(void (__fastcall **)(__int64))(v32 + 224);
       if ( v33 == IpNlpDereferenceCompartment )
       {
         IppDereferenceNlClient(v31);
@@ -252,14 +252,14 @@ void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
           }
           IoQueueWorkItem(
             *(PIO_WORKITEM *)(v29 + 128),
-            IppCleanupCompartmentWorkerRoutine,
+            (PIO_WORKITEM_ROUTINE)IppCleanupCompartmentWorkerRoutine,
             DelayedWorkQueue,
             (PVOID)v29);
         }
       }
       else
       {
-        ((void (__fastcall *)(_OWORD *))v33)(v53);
+        v33((__int64)v53);
       }
     }
     if ( v5[18] )

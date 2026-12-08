@@ -42,7 +42,7 @@ char __fastcall KiInterruptDispatchCommon(int a1, unsigned int a2, char a3, stru
   struct _LIST_ENTRY *v24; // rbp
   _DWORD **DisconnectData; // rbx
   int v27; // eax
-  _LIST_ENTRY *p_InterruptListEntry; // rdi
+  struct _LIST_ENTRY *p_InterruptListEntry; // rdi
   struct _LIST_ENTRY *Blink; // rax
   bool v30; // [rsp+20h] [rbp-A8h]
   char v31; // [rsp+21h] [rbp-A7h]
@@ -190,7 +190,7 @@ LABEL_21:
           }
           --p_Blink->ActiveCount;
           v24 = p_Blink->InterruptListEntry.Flink;
-          KiProcessPendingDisconnect(a1, (__int64)p_Blink, (__int64)v9);
+          KiProcessPendingDisconnect(a1, p_Blink, v9);
           LODWORD(v14) = 0;
         }
         p_Blink = (struct _KINTERRUPT *)&v24[-1].Blink;
@@ -236,11 +236,11 @@ LABEL_35:
       DisconnectData = (_DWORD **)InterruptObjectFromVector->DisconnectData;
       if ( v5 )
       {
-        v27 = KiDisconnectSecondaryInterruptInternal((__int64)InterruptObjectFromVector);
+        v27 = KiDisconnectSecondaryInterruptInternal(InterruptObjectFromVector);
       }
       else
       {
-        v27 = KiDisconnectInterruptInternal((__int64)InterruptObjectFromVector, DisconnectData[1]);
+        v27 = KiDisconnectInterruptInternal(InterruptObjectFromVector, DisconnectData[1]);
         LODWORD(v14) = 0;
       }
       *((_DWORD *)DisconnectData + 4) = v27;

@@ -31,25 +31,27 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
   _QWORD *v6; // rax
   _QWORD *v7; // r14
   int v8; // esi
+  struct _KLOCK_ENTRIES *v9; // r9
   struct _KTHREAD *CurrentThread; // rsi
-  int v10; // r8d
-  __int16 v11; // dx
-  __int16 v12; // ax
-  __int16 v13; // dx
-  int v14; // eax
-  unsigned int v15; // r8d
-  _QWORD *v16; // rcx
-  PVOID v17; // r13
-  volatile signed __int64 *v18; // rbp
-  void *v19; // rdx
-  AutoBoost *v20; // r15
-  ULONG_PTR v22; // rdi
-  AutoBoost *v23; // rax
-  void *v24; // rdx
-  AutoBoost *v25; // r13
-  signed __int32 v26[22]; // [rsp+0h] [rbp-58h] BYREF
+  int v11; // r8d
+  __int16 v12; // dx
+  __int16 v13; // ax
+  __int16 v14; // dx
+  int v15; // eax
+  unsigned int v16; // r8d
+  _QWORD *v17; // rcx
+  struct _KLOCK_ENTRIES *v18; // r9
+  PVOID v19; // r13
+  unsigned __int64 *v20; // rbp
+  void *v21; // rdx
+  AutoBoost *v22; // r15
+  ULONG_PTR v24; // rdi
+  AutoBoost *v25; // rax
+  void *v26; // rdx
+  AutoBoost *v27; // r13
+  signed __int32 v28[22]; // [rsp+0h] [rbp-58h] BYREF
   PVOID Object; // [rsp+60h] [rbp+8h] BYREF
-  PVOID v28; // [rsp+68h] [rbp+10h] BYREF
+  PVOID v30; // [rsp+68h] [rbp+10h] BYREF
 
   v1 = *(_QWORD *)(a1 + 8);
   v2 = *(_QWORD *)a1;
@@ -57,7 +59,7 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
   *(_QWORD *)(a1 + 32) = 0LL;
   *(_QWORD *)(a1 + 24) = 0LL;
   *(_QWORD *)(a1 + 40) = 0LL;
-  v28 = 0LL;
+  v30 = 0LL;
   Object = 0LL;
   if ( !*(_QWORD *)(v1 + 24) )
   {
@@ -68,7 +70,7 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
     __int2c();
   }
   v5 = *(_QWORD *)(v1 + 24);
-  v6 = AlpcpLockCommunicationInfoForReply(v5, v2, &v28, &Object);
+  v6 = AlpcpLockCommunicationInfoForReply(v5, v2, &v30, &Object);
   v7 = v6;
   if ( !v6 )
   {
@@ -85,7 +87,7 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
   if ( (*(_DWORD *)(v2 + 416) & 0x20) != 0 && !_bittest((const signed __int32 *)(v2 + 256), 0xCu)
     || (*(_DWORD *)(v5 + 416) & 0x20) != 0 && !_bittest((const signed __int32 *)(v5 + 256), 0xCu) )
   {
-    v22 = (ULONG_PTR)(v6 - 2);
+    v24 = (ULONG_PTR)(v6 - 2);
     if ( _InterlockedCompareExchange64(v6 - 2, 0LL, 17LL) != 17 )
     {
       ExfReleasePushLockShared(v6 - 2);
@@ -93,9 +95,9 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
     v8 = -1073741769;
     goto LABEL_42;
   }
-  if ( (unsigned __int64)*(unsigned __int16 *)(a1 + 52) <= *((_QWORD *)v28 + 34) )
+  if ( (unsigned __int64)*(unsigned __int16 *)(a1 + 52) <= *((_QWORD *)v30 + 34) )
   {
-    v8 = AlpcpReferenceReplyTargetPorts((unsigned __int64)v28, (unsigned __int64)Object);
+    v8 = AlpcpReferenceReplyTargetPorts((unsigned __int64)v30, (unsigned __int64)Object);
     if ( v8 >= 0 )
     {
       *(_QWORD *)(v1 + 200) = 0LL;
@@ -105,21 +107,21 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
         {
           __int2c();
         }
-        v23 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(v5 + 352), 0LL);
-        v25 = v23;
+        v25 = (AutoBoost *)KeAbPreAcquire(v5 + 352, 0LL, 0LL, v9);
+        v27 = v25;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 352), 0LL) )
         {
-          ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v5 + 352), v23, (struct _KTHREAD *)(v5 + 352));
+          ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v5 + 352), v25, (struct _KTHREAD *)(v5 + 352));
         }
-        if ( v25 )
+        if ( v27 )
         {
           if ( (KiAbpGlobalState & 1) != 0 )
           {
-            AutoBoost::KiAbpPostAcquire(v25, v24);
+            AutoBoost::KiAbpPostAcquire(v27, v26);
           }
           else
           {
-            *((_BYTE *)v25 + 10) = 1;
+            *((_BYTE *)v27 + 10) = 1;
           }
         }
         if ( (*(_DWORD *)(v5 + 416) & 8) == 0 )
@@ -134,54 +136,54 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
         KeAbPostRelease(v5 + 352);
       }
       CurrentThread = KeGetCurrentThread();
-      v10 = *(_DWORD *)(v1 + 40);
+      v11 = *(_DWORD *)(v1 + 40);
       *(_WORD *)(v1 + 242) = *(_WORD *)(a1 + 52);
       *(_WORD *)(v1 + 240) = *(_WORD *)(a1 + 52) - 40;
-      v11 = *(_WORD *)(a1 + 54);
-      *(_WORD *)(v1 + 244) = v11;
-      v12 = v11 | 0x2000;
+      v12 = *(_WORD *)(a1 + 54);
+      *(_WORD *)(v1 + 244) = v12;
+      v13 = v12 | 0x2000;
       *(_WORD *)(v1 + 246) = 0;
-      v13 = v11 & 0xDFFF;
+      v14 = v12 & 0xDFFF;
       *(_OWORD *)(v1 + 248) = *(_OWORD *)&CurrentThread[1].CycleTime;
       if ( (v4 & 0x10000) == 0 )
       {
-        v13 = v12;
+        v14 = v13;
       }
-      v14 = v10 | 0x200;
-      *(_WORD *)(v1 + 244) = v13;
-      v15 = v10 & 0xFFFFFDFF;
+      v15 = v11 | 0x200;
+      *(_WORD *)(v1 + 244) = v14;
+      v16 = v11 & 0xFFFFFDFF;
       if ( (v4 & 0x10000) == 0 )
       {
-        v14 = v15;
+        v15 = v16;
       }
-      *(_DWORD *)(v1 + 40) = v14 | 0x10000;
-      _InterlockedOr(v26, 0);
+      *(_DWORD *)(v1 + 40) = v15 | 0x10000;
+      _InterlockedOr(v28, 0);
       AlpcpClearOwnerPortMessage(v1);
       AlpcpSetOwnerPortMessage(v1, (void *)v2);
-      v16 = Object;
+      v17 = Object;
       *(_DWORD *)(v1 + 44) = _InterlockedIncrement((volatile signed __int32 *)Object + 100);
-      *(_QWORD *)(v1 + 120) = v16[7];
-      ObfDereferenceObject(v16);
+      *(_QWORD *)(v1 + 120) = v17[7];
+      ObfDereferenceObject(v17);
       if ( *(_QWORD *)(v1 + 16) )
       {
         AlpcpRemoveMessageFromPendingQueue(v1);
       }
-      v17 = v28;
-      v18 = (volatile signed __int64 *)((char *)v28 + 352);
-      v20 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)((char *)v28 + 352), 0LL);
-      if ( _InterlockedCompareExchange64(v18, 17LL, 0LL) )
+      v19 = v30;
+      v20 = (unsigned __int64 *)((char *)v30 + 352);
+      v22 = (AutoBoost *)KeAbPreAcquire((__int64)v30 + 352, 0LL, 0LL, v18);
+      if ( _InterlockedCompareExchange64((volatile signed __int64 *)v20, 17LL, 0LL) )
       {
-        ExfAcquirePushLockSharedEx(v18, 0LL, v20, v18);
+        ExfAcquirePushLockSharedEx(v20, 0, v22, (struct _KLOCK_ENTRIES *)v20);
       }
-      if ( v20 )
+      if ( v22 )
       {
         if ( (KiAbpGlobalState & 1) != 0 )
         {
-          AutoBoost::KiAbpPostAcquire(v20, v19);
+          AutoBoost::KiAbpPostAcquire(v22, v21);
         }
         else
         {
-          *((_BYTE *)v20 + 10) = 1;
+          *((_BYTE *)v22 + 10) = 1;
         }
       }
       if ( (v4 & 0x20000) != 0 )
@@ -203,7 +205,7 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
         *(_WORD *)(v1 - 30) += 2;
         _InterlockedExchange64((volatile __int64 *)&CurrentThread[1].RelativeTimerBias, v1);
       }
-      *(_QWORD *)(a1 + 32) = v17;
+      *(_QWORD *)(a1 + 32) = v19;
       *(_QWORD *)(a1 + 16) = v7;
       if ( (*(_BYTE *)(v1 + 160) & 1) != 0 )
       {
@@ -212,13 +214,13 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
       AlpcpCompleteDispatchMessage(a1);
       return 0LL;
     }
-    v22 = (ULONG_PTR)(v7 - 2);
+    v24 = (ULONG_PTR)(v7 - 2);
     if ( _InterlockedCompareExchange64(v7 - 2, 0LL, 17LL) != 17 )
     {
       ExfReleasePushLockShared(v7 - 2);
     }
 LABEL_42:
-    KeAbPostRelease(v22);
+    KeAbPostRelease(v24);
     AlpcpCancelMessage(v2, v1, 0x10000);
     return (unsigned int)v8;
   }

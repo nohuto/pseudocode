@@ -15,7 +15,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::SetCaptureEndpoint(
         CBtAudioResourceManagerBase *this,
         struct CEndpointCharacteristics *a2)
 {
-  void **v4; // rsi
+  IMMDevice *v4; // rsi
   const WCHAR *v5; // rcx
   __int64 v6; // rdx
   __int64 v7; // rcx
@@ -23,10 +23,10 @@ __int64 __fastcall CBtAudioResourceManagerBase::SetCaptureEndpoint(
   __int64 v9; // rdx
   __int64 v11; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 (__fastcall ***v13)(_QWORD, GUID *, __int64 *); // [rsp+48h] [rbp+10h] BYREF
+  struct CEndpointCharacteristics *v13; // [rsp+48h] [rbp+10h] BYREF
 
-  v13 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))a2;
-  v4 = (void **)((char *)this + 56);
+  v13 = a2;
+  v4 = (IMMDevice *)((char *)this + 56);
   v5 = (const WCHAR *)*((_QWORD *)this + 7);
   if ( v5 )
   {
@@ -40,7 +40,7 @@ __int64 __fastcall CBtAudioResourceManagerBase::SetCaptureEndpoint(
   else
   {
     wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
-      v4,
+      (void **)&v4->lpVtbl,
       0LL);
     v8 = _AllocString<CTCoAllocPolicy>(v7, v6, *((const WCHAR **)a2 + 6), v4);
     if ( v8 < 0 )
@@ -61,7 +61,9 @@ LABEL_4:
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
   }
-  v8 = wil::com_weak_query_nothrow<CEndpointCharacteristics * &>(&v13, (_QWORD *)this + 10);
+  v8 = wil::com_weak_query_nothrow<CEndpointCharacteristics * &>(
+         (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))&v13,
+         (_QWORD *)this + 10);
   if ( v8 < 0 )
   {
     v9 = 101LL;

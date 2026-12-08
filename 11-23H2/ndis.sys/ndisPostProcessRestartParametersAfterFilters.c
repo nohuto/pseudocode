@@ -23,7 +23,7 @@ char __fastcall ndisPostProcessRestartParametersAfterFilters(
   union _NET_LUID_LH v12; // [rsp+58h] [rbp+20h] BYREF
 
   NewIrql = 0;
-  ndisEnumerateFilterInstances((__int64)a1, (__int64)&a2->FilterInstanceBuffer);
+  ndisEnumerateFilterInstances(a1, &a2->FilterInstanceBuffer);
   m_numElements = a2->FilterInstanceBuffer.m_numElements;
   if ( m_numElements )
   {

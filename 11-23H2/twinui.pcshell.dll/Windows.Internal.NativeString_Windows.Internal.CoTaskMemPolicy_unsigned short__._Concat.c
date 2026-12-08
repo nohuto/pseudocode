@@ -15,7 +15,7 @@
  */
 
 __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
-        _QWORD *a1,
+        _EVENT_DATA_DESCRIPTOR *a1,
         char *a2,
         unsigned __int64 a3)
 {
@@ -25,14 +25,14 @@ __int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemP
   v3 = 0;
   if ( a2 )
   {
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount(a1);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCount((PROPVARIANT *)a1);
     v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_EnsureCapacity(
            v7,
            (unsigned __int64)v7[1] + a3);
     if ( v3 >= 0 )
     {
-      StringCchCopyNW((char *)(*a1 + 2LL * a1[1]), a3 + 1, a2, a3);
-      a1[1] += a3;
+      StringCchCopyNW((char *)(a1->Ptr + 2LL * *(_QWORD *)&a1->Size), a3 + 1, a2, a3);
+      *(_QWORD *)&a1->Size += a3;
     }
   }
   return (unsigned int)v3;

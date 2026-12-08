@@ -76,7 +76,7 @@ void VfDeadlockInitialize()
       v11 = 32;
     }
     ExInitializeNPagedLookasideListInternal(
-      (__int64)&ViDeadlockThreadLookaside,
+      &ViDeadlockThreadLookaside,
       (PVOID (*)(POOL_TYPE, SIZE_T, ULONG))((unsigned __int64)ViDeadlockKernelVerifierLookasideAllocate & -(__int64)(KernelVerifier != 0)),
       (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
       512,
@@ -93,7 +93,7 @@ void VfDeadlockInitialize()
       v12 = 64;
     }
     ExInitializeNPagedLookasideListInternal(
-      (__int64)&ViDeadlockResourceLookaside,
+      &ViDeadlockResourceLookaside,
       (PVOID (*)(POOL_TYPE, SIZE_T, ULONG))((unsigned __int64)ViDeadlockKernelVerifierLookasideAllocate & -(__int64)(KernelVerifier != 0)),
       (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
       512,
@@ -106,7 +106,7 @@ void VfDeadlockInitialize()
       v0 = 0x4000;
     }
     ExInitializeNPagedLookasideListInternal(
-      (__int64)&ViDeadlockNodeLookaside,
+      &ViDeadlockNodeLookaside,
       (PVOID (*)(POOL_TYPE, SIZE_T, ULONG))((unsigned __int64)ViDeadlockKernelVerifierLookasideAllocate & -(__int64)(KernelVerifier != 0)),
       (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
       512,

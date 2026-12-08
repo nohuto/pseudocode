@@ -93,7 +93,8 @@ __int64 __fastcall WfpInspectReceiveControlShimV6(
   v21 = *(int ***)(a4 + 8);
   v40[79] = &v40[78];
   v40[78] = &v40[78];
-  v40[5] = __PAIR64__(a13, a12);
+  LODWORD(v40[5]) = a12;
+  HIDWORD(v40[5]) = a13;
   v22 = **v21;
   v31[0] = 30;
   LODWORD(v40[10]) = v22;
@@ -150,7 +151,7 @@ __int64 __fastcall WfpInspectReceiveControlShimV6(
   }
   LODWORD(v46[36]) = 3;
   LODWORD(v46[37]) = v26;
-  LODWORD(v46[39]) = WfpGetProfileIdFromInterface(v35, a14 != 0, 0LL, 0LL, a11);
+  LODWORD(v46[39]) = WfpGetProfileIdFromInterface(v35, a14 != 0, 0LL, 0LL, (NET_BUFFER_LIST *)a11);
   v27 = *(_DWORD ***)(a4 + 8);
   LODWORD(v46[38]) = 3;
   v28 = LODWORD(v40[0]) | 0x8000;

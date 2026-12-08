@@ -326,7 +326,7 @@ LABEL_70:
                 SchedulerAssist[5] &= v49;
                 if ( v50 )
                 {
-                  KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+                  KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                 }
               }
             }
@@ -403,7 +403,7 @@ LABEL_93:
         v58[5] &= v59;
         if ( v50 )
         {
-          KiRemoveSystemWorkPriorityKick(v57);
+          KiRemoveSystemWorkPriorityKick((__int64)v57);
         }
       }
     }
@@ -437,7 +437,7 @@ LABEL_103:
       v62[5] &= v63;
       if ( v50 )
       {
-        KiRemoveSystemWorkPriorityKick(v61);
+        KiRemoveSystemWorkPriorityKick((__int64)v61);
       }
     }
   }
@@ -479,7 +479,7 @@ LABEL_113:
           v69[5] &= v70;
           if ( v50 )
           {
-            KiRemoveSystemWorkPriorityKick(v68);
+            KiRemoveSystemWorkPriorityKick((__int64)v68);
           }
         }
       }

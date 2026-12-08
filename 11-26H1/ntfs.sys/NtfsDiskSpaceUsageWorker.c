@@ -91,7 +91,7 @@ void __fastcall NtfsDiskSpaceUsageWorker(_QWORD *a1)
   v3 = 0;
   v43 = 0;
   NtfsFillVcbVolumeGuid((__int64)a1);
-  NtfsRepairGetVolumeId((__int64)a1, v52, 1, (__int64)&UnicodeString, v38);
+  NtfsRepairGetVolumeId((__int64)a1, v52, 1, &UnicodeString, v38);
   NtfsAcquireSharedVcb((__int64)a1, v2, 1);
   v4 = 1;
   if ( (*(_DWORD *)(v2 + 4) & 0x8000823) == 1 )

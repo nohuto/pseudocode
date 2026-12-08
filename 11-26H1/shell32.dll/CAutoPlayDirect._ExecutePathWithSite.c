@@ -114,13 +114,13 @@ __int64 __fastcall CAutoPlayDirect::_ExecutePathWithSite(CAutoPlayDirect *this, 
         {
           CExecuteItem::CExecuteItem((CExecuteItem *)v17, (IShellItem *)ppv);
           v7 = v10;
-          SafeRelease<IUpdatableItemSet>(v18);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)v18);
           if ( v7 )
           {
             (**v7)(v7, &GUID_00000000_0000_0000_c000_000000000046, v18);
           }
           v3 = CExecuteItem::Execute((CExecuteItem *)v17);
-          SafeRelease<IUpdatableItemSet>(v18);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)v18);
           CExecuteItem::~CExecuteItem((CExecuteItem *)v17);
         }
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);

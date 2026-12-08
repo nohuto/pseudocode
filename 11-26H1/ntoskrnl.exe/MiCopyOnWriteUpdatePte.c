@@ -27,18 +27,17 @@ ULONG_PTR __fastcall MiCopyOnWriteUpdatePte(__int64 a1, __int64 a2, char a3)
   unsigned __int64 v11; // r10
   unsigned __int64 v12; // rcx
   __int64 v13; // rdi
-  __int64 v14; // r8
+  unsigned __int64 v14; // r8
   signed __int64 v15; // rdx
   unsigned __int64 v16; // rcx
   bool v17; // cc
   __int64 v18; // rax
   __int64 v19; // rcx
-  __int64 v20; // rsi
+  ULONG_PTR *v20; // rsi
   unsigned __int64 v21; // rdi
   ULONG_PTR result; // rax
   __int64 v23; // rbx
-  __int64 v24; // r9
-  unsigned int v25; // [rsp+40h] [rbp+8h] BYREF
+  _KSCHEDULING_GROUP_POLICY v24; // [rsp+40h] [rbp+8h] BYREF
 
   v3 = 64;
   v4 = *(volatile signed __int64 **)(a1 + 16);
@@ -149,12 +148,12 @@ LABEL_14:
     _InterlockedIncrement64((volatile signed __int64 *)(*(_QWORD *)(a1 + 64) + 648LL));
   }
   v13 = *(_QWORD *)(a1 + 40);
-  v25 = 0;
+  v24.Value = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v25);
+      KeYieldProcessorEx(&v24);
     }
     while ( *(__int64 *)(v13 + 24) < 0 );
   }
@@ -177,7 +176,7 @@ LABEL_14:
   }
   _InterlockedAnd64((volatile signed __int64 *)(*(_QWORD *)(a1 + 40) + 24LL), 0x7FFFFFFFFFFFFFFFuLL);
   v19 = *(_QWORD *)(a1 + 72);
-  v20 = *(_QWORD *)(a1 + 96);
+  v20 = *(ULONG_PTR **)(a1 + 96);
   v21 = *(_QWORD *)(a1 + 56);
   if ( (*(_DWORD *)a1 & 2) != 0 )
   {
@@ -200,7 +199,7 @@ LABEL_14:
   }
   if ( (_DWORD)result == 3 )
   {
-    return MiChargeCommit(v20, 1LL, 4LL, v24);
+    return MiChargeCommit(v20, 1uLL, 4);
   }
   return result;
 }

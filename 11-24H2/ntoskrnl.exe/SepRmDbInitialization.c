@@ -12,16 +12,15 @@
 
 char SepRmDbInitialization()
 {
-  _QWORD *v0; // rbx
+  _ERESOURCE *v0; // rbx
   __int64 v1; // rdi
   PVOID Pool2; // rax
 
-  v0 = &SepRmDbLock;
+  v0 = (_ERESOURCE *)&SepRmDbLock;
   v1 = 4LL;
   do
   {
-    ExInitializeResourceLite2(v0, -1);
-    v0 += 13;
+    ExInitializeResourceLite2(v0++, -1);
     --v1;
   }
   while ( v1 );

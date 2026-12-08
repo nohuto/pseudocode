@@ -56,7 +56,7 @@ __int64 __fastcall CCopyMoveToItem::GetIcon(CCopyMoveToItem *this, struct IShell
   v5 = ((__int64 (__fastcall *)(LPBC, LPVOID *))ppbc->lpVtbl->SetBindOptions)(ppbc, pv);
   if ( v5 < 0 )
   {
-    SafeRelease<IUpdatableItemSet>((__int64 *)&ppbc);
+    SafeRelease<IUpdatableItemSet>((IUnknown *)&ppbc);
 LABEL_4:
     v6 = 937LL;
 LABEL_5:

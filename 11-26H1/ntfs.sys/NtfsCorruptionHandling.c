@@ -24,82 +24,82 @@
  *     SetFlagInterlocked
  */
 
-__int64 __fastcall NtfsCorruptionHandling(__int64 a1, _QWORD *a2)
+__int64 __fastcall NtfsCorruptionHandling(__int64 a1, PIRP a2)
 {
   unsigned int VolumeCorruptionState; // ebx
-  __int64 v5; // r8
-  __int64 v6; // r13
-  __int64 v7; // r14
-  __int64 v8; // r13
+  _IO_STACK_LOCATION *CurrentStackLocation; // r8
+  PFILE_OBJECT FileObject; // r13
+  _QWORD *FsContext; // r14
+  unsigned __int8 *FsContext2; // r13
   __int64 v9; // r14
   int v10; // eax
   int v11; // eax
   unsigned int v12; // r8d
-  unsigned int v13; // eax
-  __int64 v14; // r12
+  unsigned int Options; // eax
+  _IRP *MasterIrp; // r12
   unsigned int v15; // edx
-  int v16; // ecx
+  int MdlAddress; // ecx
   __int64 v17; // rax
   unsigned int v18; // r8d
   __int64 v19; // rcx
   bool v20; // zf
-  unsigned int v21; // r8d
+  unsigned int Flink; // r8d
   char v22; // r12
   unsigned int v23; // r8d
   char v24; // r13
-  __int64 v25; // r14
+  PIRP v25; // r14
   int v26; // r13d
   unsigned int v27; // ecx
-  __int64 v28; // r13
+  LIST_ENTRY *p_ThreadListEntry; // r13
   unsigned int v29; // r9d
-  int v30; // ecx
-  unsigned int v31; // r8d
+  int Information_high; // ecx
+  unsigned int Flink_high; // r8d
   __int64 v32; // rdx
   bool v33; // cf
   __int64 v34; // rax
-  __int64 v35; // rcx
+  unsigned int *v35; // rcx
   int v36; // r8d
   int v37; // ecx
   unsigned int v38; // r10d
   char v39; // r13
   unsigned int v40; // edx
-  __int64 v41; // rax
+  ULONG_PTR v41; // rax
   __int64 v42; // rcx
   int v43; // r9d
   __int64 v44; // rdx
   unsigned __int16 v45; // ax
   char v47; // [rsp+51h] [rbp-87h]
-  unsigned int v48; // [rsp+60h] [rbp-78h] BYREF
+  unsigned int Length; // [rsp+60h] [rbp-78h] BYREF
   __int64 v49; // [rsp+68h] [rbp-70h]
-  __int64 v50; // [rsp+70h] [rbp-68h] BYREF
+  _MDL *v50; // [rsp+70h] [rbp-68h] BYREF
   __int64 v51; // [rsp+78h] [rbp-60h] BYREF
   __int64 v52; // [rsp+80h] [rbp-58h]
   int v53; // [rsp+88h] [rbp-50h]
-  _QWORD *v54; // [rsp+90h] [rbp-48h]
+  PIRP v54; // [rsp+90h] [rbp-48h]
   unsigned int *v56; // [rsp+F0h] [rbp+18h] BYREF
-  __int64 v57; // [rsp+F8h] [rbp+20h] BYREF
+  _IRP *v57; // [rsp+F8h] [rbp+20h] BYREF
 
   v54 = a2;
   v50 = 0LL;
   LODWORD(v57) = 0;
   LOBYTE(v56) = 0;
   VolumeCorruptionState = 0;
-  v5 = a2[23];
-  v6 = *(_QWORD *)(v5 + 48);
-  v7 = *(_QWORD *)(v6 + 24);
-  if ( v7 )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  FileObject = CurrentStackLocation->FileObject;
+  FsContext = FileObject->FsContext;
+  if ( FsContext )
   {
-    v8 = *(_QWORD *)(v6 + 32);
-    v9 = *(_QWORD *)(v7 + 192);
+    FsContext2 = (unsigned __int8 *)FileObject->FsContext2;
+    v9 = FsContext[24];
     v49 = v9;
     v10 = *(_DWORD *)(v9 + 4);
-    if ( (v10 & 1) == 0 && (!v8 || *(_BYTE *)(v8 + 88) != 4 || (v10 & 2) == 0) )
+    if ( (v10 & 1) == 0 && (!FsContext2 || FsContext2[88] != 4 || (v10 & 2) == 0) )
     {
       NtfsRaiseStatusInternal(a1, -1073741202, 0, 0, 0LL);
     }
-    if ( v8 )
+    if ( FsContext2 )
     {
-      v11 = *(unsigned __int8 *)(v8 + 88);
+      v11 = FsContext2[88];
     }
     else
     {
@@ -110,7 +110,7 @@ __int64 __fastcall NtfsCorruptionHandling(__int64 a1, _QWORD *a2)
   {
     v9 = 0LL;
     v49 = 0LL;
-    v8 = 0LL;
+    FsContext2 = 0LL;
     v11 = 1;
   }
   if ( v11 != 4 )
@@ -130,14 +130,14 @@ LABEL_217:
     }
     return VolumeCorruptionState;
   }
-  if ( !v8 || !_bittest16((const signed __int16 *)(v8 + 104), 9u) )
+  if ( !FsContext2 || !_bittest16((const signed __int16 *)FsContext2 + 52, 9u) )
   {
     if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
       && (Microsoft_Windows_NtfsLog_74027b29201231194894cbeb7068b3cdEnableBits & 0x20) != 0 )
     {
-      if ( v8 )
+      if ( FsContext2 )
       {
-        v43 = *(unsigned __int16 *)(v8 + 104);
+        v43 = *((unsigned __int16 *)FsContext2 + 52);
       }
       else
       {
@@ -173,11 +173,11 @@ LABEL_217:
     }
     return VolumeCorruptionState;
   }
-  v13 = *(_DWORD *)(v5 + 16);
-  if ( v13 >= 0x20 )
+  Options = CurrentStackLocation->Parameters.Create.Options;
+  if ( Options >= 0x20 )
   {
-    v48 = *(_DWORD *)(v5 + 8);
-    if ( v48 < 0x18 )
+    Length = CurrentStackLocation->Parameters.Read.Length;
+    if ( Length < 0x18 )
     {
       VolumeCorruptionState = -1073741789;
       if ( NtfsStatusDebugFlags )
@@ -192,9 +192,9 @@ LABEL_217:
       }
       return VolumeCorruptionState;
     }
-    v14 = a2[3];
-    v15 = *(_DWORD *)(v14 + 4);
-    if ( v15 < 0x20 || v15 > v13 )
+    MasterIrp = a2->AssociatedIrp.MasterIrp;
+    v15 = *(_DWORD *)(&MasterIrp->Size + 1);
+    if ( v15 < 0x20 || v15 > Options )
     {
       VolumeCorruptionState = -1073741811;
       if ( NtfsStatusDebugFlags )
@@ -209,10 +209,10 @@ LABEL_217:
       }
       return VolumeCorruptionState;
     }
-    v16 = *(_DWORD *)(v14 + 8);
-    if ( v16 )
+    MdlAddress = (int)MasterIrp->MdlAddress;
+    if ( MdlAddress )
     {
-      if ( v16 != 1 )
+      if ( MdlAddress != 1 )
       {
         VolumeCorruptionState = -1073741811;
         if ( NtfsStatusDebugFlags )
@@ -234,10 +234,10 @@ LABEL_217:
     {
       v52 = *(_QWORD *)(v9 + 176);
       v17 = v9 + 7064;
-      LOBYTE(v56) = (*(_BYTE *)(v14 + 12) & 1) == 0;
+      LOBYTE(v56) = (BYTE4(MasterIrp->MdlAddress) & 1) == 0;
     }
     v51 = v17;
-    switch ( *(_DWORD *)v14 )
+    switch ( *(_DWORD *)&MasterIrp->Type )
     {
       case 0:
         v39 = 0;
@@ -246,23 +246,23 @@ LABEL_217:
         {
           ExAcquireResourceSharedLite((PERESOURCE)(v9 + 6800), 1u);
           v39 = 1;
-          *(_DWORD *)v14 = 64;
-          v40 = v48;
-          v41 = v48;
-          if ( v48 > 0x40 )
+          *(_DWORD *)&MasterIrp->Type = 64;
+          v40 = Length;
+          v41 = Length;
+          if ( Length > 0x40 )
           {
             v41 = 64LL;
           }
-          a2[7] = v41;
-          *(_QWORD *)(v14 + 4) = 0LL;
+          a2->IoStatus.Information = v41;
+          *(_QWORD *)(&MasterIrp->Size + 1) = 0LL;
           v42 = v51;
-          *(_QWORD *)(v14 + 12) = *(_QWORD *)(v51 + 56);
-          *(_DWORD *)(v14 + 20) = *(_DWORD *)(v9 + 7048);
-          if ( v40 >= *(_DWORD *)v14 )
+          *(PMDL *)((char *)&MasterIrp->MdlAddress + 4) = *(PMDL *)(v51 + 56);
+          *(&MasterIrp->Flags + 1) = *(_DWORD *)(v9 + 7048);
+          if ( v40 >= *(_DWORD *)&MasterIrp->Type )
           {
-            *(_OWORD *)(v14 + 24) = *(_OWORD *)(v42 + 32);
-            *(_OWORD *)(v14 + 40) = *(_OWORD *)(v42 + 48);
-            *(_QWORD *)(v14 + 56) = *(_QWORD *)(v42 + 64);
+            *(_OWORD *)&MasterIrp->AssociatedIrp.MasterIrp = *(_OWORD *)(v42 + 32);
+            *(_OWORD *)&MasterIrp->ThreadListEntry.Blink = *(_OWORD *)(v42 + 48);
+            MasterIrp->IoStatus.Information = *(_QWORD *)(v42 + 64);
           }
           else
           {
@@ -280,8 +280,8 @@ LABEL_217:
         v20 = v39 == 0;
         goto LABEL_183;
       case 1:
-        v28 = v14 + 32;
-        v48 = v15 - 32;
+        p_ThreadListEntry = &MasterIrp->ThreadListEntry;
+        Length = v15 - 32;
         LODWORD(v51) = 0;
         if ( (dword_1400998B8 & 0x400000) == 0 )
         {
@@ -298,7 +298,8 @@ LABEL_217:
           }
           return VolumeCorruptionState;
         }
-        if ( (*(_BYTE *)(v14 + 12) & 2) == 0 && !NtfsIsCorruptionRecordWellFormed(v14 + 32, &v48, (int *)&v51) )
+        if ( (BYTE4(MasterIrp->MdlAddress) & 2) == 0
+          && !NtfsIsCorruptionRecordWellFormed((__int64)&MasterIrp->ThreadListEntry, &Length, (int *)&v51) )
         {
           VolumeCorruptionState = -1073741811;
           if ( NtfsStatusDebugFlags )
@@ -316,48 +317,58 @@ LABEL_217:
         NtfsAcquireSharedVcb(a1, v9, 1);
         if ( (*(_DWORD *)(v9 + 4) & 1) != 0 )
         {
-          VolumeCorruptionState = NtfsCorruptLogPutRecord(a1, v52, (UCHAR *)(v14 + 32), v48, &v50, &v57);
+          VolumeCorruptionState = NtfsCorruptLogPutRecord(
+                                    a1,
+                                    v52,
+                                    (UCHAR *)&MasterIrp->ThreadListEntry,
+                                    Length,
+                                    &v50,
+                                    &v57);
           if ( (VolumeCorruptionState & 0x80000000) == 0 && (_BYTE)v56 )
           {
             v29 = dword_140099728;
             v53 = dword_140099728;
-            if ( (*(_BYTE *)(v14 + 12) & 2) == 0 )
+            if ( (BYTE4(MasterIrp->MdlAddress) & 2) == 0 )
             {
-              v30 = *(_DWORD *)(v14 + 60);
-              v31 = *(_DWORD *)(v14 + 36);
-              v32 = (unsigned int)(v30 + 24);
-              if ( v31 >= v30 + 28 )
+              Information_high = HIDWORD(MasterIrp->IoStatus.Information);
+              Flink_high = HIDWORD(MasterIrp->ThreadListEntry.Flink);
+              v32 = (unsigned int)(Information_high + 24);
+              if ( Flink_high >= Information_high + 28 )
               {
-                v33 = v31 < (unsigned int)*(unsigned __int16 *)(v32 + v28 + 2) + v30 + 24;
+                v33 = Flink_high < (unsigned int)*(unsigned __int16 *)((char *)&p_ThreadListEntry->Flink + v32 + 2)
+                                 + Information_high
+                                 + 24;
                 goto LABEL_150;
               }
 LABEL_151:
               v34 = 0LL;
               while ( 1 )
               {
-                v35 = v32 + v28;
+                v35 = (unsigned int *)((char *)p_ThreadListEntry + v32);
                 if ( !v34 )
                 {
                   v35 = 0LL;
                 }
-                v56 = (unsigned int *)v35;
+                v56 = v35;
                 if ( !v35 )
                 {
                   break;
                 }
-                if ( *(_WORD *)v35 == 1 && !*(_DWORD *)(v35 + 4) )
+                if ( *(_WORD *)v35 == 1 && !v35[1] )
                 {
-                  v29 = *(_DWORD *)(v35 + 8);
+                  v29 = v35[2];
                   v53 = v29;
                   break;
                 }
-                v36 = *(unsigned __int16 *)(v35 + 2);
-                v37 = v35 - v28;
-                v38 = *(_DWORD *)(v14 + 36);
+                v36 = *((unsigned __int16 *)v35 + 1);
+                v37 = (_DWORD)v35 - (_DWORD)p_ThreadListEntry;
+                v38 = HIDWORD(MasterIrp->ThreadListEntry.Flink);
                 v32 = (unsigned int)(v36 + v37);
                 if ( v38 >= (int)v32 + 4 )
                 {
-                  v33 = v38 < v36 + v37 + (unsigned int)*(unsigned __int16 *)(v32 + v28 + 2);
+                  v33 = v38 < v36
+                            + v37
+                            + (unsigned int)*(unsigned __int16 *)((char *)&p_ThreadListEntry->Flink + v32 + 2);
 LABEL_150:
                   v34 = 1LL;
                   if ( !v33 )
@@ -393,15 +404,15 @@ LABEL_150:
         {
           NtfsStatusTraceAndDebugInternal(0LL, VolumeCorruptionState, 0x127901u);
         }
-        *(_QWORD *)(v14 + 4) = 0LL;
-        *(_QWORD *)(v14 + 24) = 0LL;
-        *(_QWORD *)(v14 + 32) = 0LL;
-        *(_DWORD *)(v14 + 40) = 0;
-        *(_QWORD *)(v14 + 12) = v50;
-        *(_DWORD *)(v14 + 20) = v57;
-        *(_DWORD *)v14 = 44;
-        v25 = (__int64)a2;
-        a2[7] = 44LL;
+        *(_QWORD *)(&MasterIrp->Size + 1) = 0LL;
+        MasterIrp->AssociatedIrp.MasterIrp = 0LL;
+        MasterIrp->ThreadListEntry.Flink = 0LL;
+        LODWORD(MasterIrp->ThreadListEntry.Blink) = 0;
+        *(PMDL *)((char *)&MasterIrp->MdlAddress + 4) = v50;
+        *(&MasterIrp->Flags + 1) = (unsigned int)v57;
+        *(_DWORD *)&MasterIrp->Type = 44;
+        v25 = a2;
+        a2->IoStatus.Information = 44LL;
 LABEL_187:
         if ( NtfsStatusDebugFlags
           && VolumeCorruptionState
@@ -418,7 +429,7 @@ LABEL_187:
         }
         NtfsExtendedCompleteRequestInternal(
           a1,
-          v25,
+          (__int64)v25,
           VolumeCorruptionState,
           v54 != 0LL,
           (VolumeCorruptionState & 0x80000000) == 0);
@@ -427,18 +438,18 @@ LABEL_187:
         v26 = 0;
         LODWORD(v56) = 0;
         NtfsAcquireSharedVcb(a1, v9, 1);
-        v57 = *(_QWORD *)(v14 + 24);
-        v50 = v57;
+        v57 = MasterIrp->AssociatedIrp.MasterIrp;
+        v50 = (_MDL *)v57;
         if ( (*(_DWORD *)(v9 + 4) & 1) != 0 )
         {
           VolumeCorruptionState = NtfsCorruptLogPeekRecord(
                                     a1,
                                     v52,
-                                    (UCHAR *)v14,
-                                    v48,
+                                    (UCHAR *)MasterIrp,
+                                    Length,
                                     (unsigned int *)&v56,
                                     (__int64)&v50);
-          v57 = v50;
+          v57 = (_IRP *)v50;
           v26 = (int)v56;
         }
         else
@@ -463,17 +474,17 @@ LABEL_187:
         {
           NtfsStatusTraceAndDebugInternal(0LL, VolumeCorruptionState, 0x127934u);
         }
-        *(_DWORD *)v14 = v26 + 24;
-        v27 = v48;
-        if ( v26 + 24 < v48 )
+        *(_DWORD *)&MasterIrp->Type = v26 + 24;
+        v27 = Length;
+        if ( v26 + 24 < Length )
         {
           v27 = v26 + 24;
         }
-        v25 = (__int64)a2;
-        a2[7] = v27;
-        *(_QWORD *)(v14 + 4) = 0LL;
-        *(_QWORD *)(v14 + 12) = v57;
-        *(_DWORD *)(v14 + 20) = 0;
+        v25 = a2;
+        a2->IoStatus.Information = v27;
+        *(_QWORD *)(&MasterIrp->Size + 1) = 0LL;
+        *(PMDL *)((char *)&MasterIrp->MdlAddress + 4) = (PMDL)v57;
+        *(&MasterIrp->Flags + 1) = 0;
         goto LABEL_187;
       case 3:
         NtfsAcquireSharedVcb(a1, v9, 1);
@@ -482,9 +493,9 @@ LABEL_187:
           VolumeCorruptionState = NtfsCorruptLogPurgeRecords(
                                     a1,
                                     v52,
-                                    *(_DWORD *)(v14 + 20),
+                                    *(&MasterIrp->Flags + 1),
                                     0x10000000,
-                                    *(_QWORD *)(v14 + 24),
+                                    (unsigned __int64)MasterIrp->AssociatedIrp.MasterIrp,
                                     &v57);
         }
         else
@@ -509,23 +520,23 @@ LABEL_187:
         {
           NtfsStatusTraceAndDebugInternal(0LL, VolumeCorruptionState, 0x127964u);
         }
-        *(_OWORD *)v14 = 0LL;
-        *(_OWORD *)(v14 + 16) = 0LL;
-        *(_QWORD *)(v14 + 32) = 0LL;
-        *(_DWORD *)(v14 + 40) = 0;
-        *(_DWORD *)v14 = 44;
-        v25 = (__int64)a2;
-        a2[7] = 44LL;
-        *(_DWORD *)(v14 + 20) = v57;
+        *(_OWORD *)&MasterIrp->Type = 0LL;
+        *(_OWORD *)&MasterIrp->Flags = 0LL;
+        MasterIrp->ThreadListEntry.Flink = 0LL;
+        LODWORD(MasterIrp->ThreadListEntry.Blink) = 0;
+        *(_DWORD *)&MasterIrp->Type = 44;
+        v25 = a2;
+        a2->IoStatus.Information = 44LL;
+        *(&MasterIrp->Flags + 1) = (unsigned int)v57;
         goto LABEL_187;
       case 0x80:
-        v25 = (__int64)a2;
+        v25 = a2;
         VolumeCorruptionState = NtfsQueryVolumeCorruptionState(a1, a2);
         goto LABEL_187;
     }
-    if ( *(_DWORD *)v14 != 256 )
+    if ( *(_DWORD *)&MasterIrp->Type != 256 )
     {
-      if ( *(_DWORD *)v14 == 257 )
+      if ( *(_DWORD *)&MasterIrp->Type == 257 )
       {
         if ( v15 < 0x24 )
         {
@@ -537,14 +548,14 @@ LABEL_187:
           v18 = 1210848;
           goto LABEL_47;
         }
-        if ( (*(_DWORD *)(v8 + 4) & 0x400) == 0 )
+        if ( (*((_DWORD *)FsContext2 + 1) & 0x400) == 0 )
         {
-          v21 = *(_DWORD *)(v14 + 32);
-          if ( !v21 )
+          Flink = (unsigned int)MasterIrp->ThreadListEntry.Flink;
+          if ( !Flink )
           {
-            v21 = dword_140099728;
+            Flink = dword_140099728;
           }
-          NtfsSetSpotVerifyTimer((unsigned int)(*(_DWORD *)v14 - 257), v9, v21, 0, 1);
+          NtfsSetSpotVerifyTimer((unsigned int)(*(_DWORD *)&MasterIrp->Type - 257), v9, Flink, 0, 1);
           goto LABEL_186;
         }
         VolumeCorruptionState = -1073741811;
@@ -554,10 +565,10 @@ LABEL_187:
           goto LABEL_47;
         }
 LABEL_186:
-        v25 = (__int64)a2;
+        v25 = a2;
         goto LABEL_187;
       }
-      if ( *(_DWORD *)v14 != 258 )
+      if ( *(_DWORD *)&MasterIrp->Type != 258 )
       {
         VolumeCorruptionState = -1073741808;
         if ( NtfsStatusDebugFlags )
@@ -586,19 +597,33 @@ LABEL_47:
         ExAcquireResourceExclusiveLite((PERESOURCE)(v9 + 6800), 1u);
         v47 = 1;
         v19 = *(unsigned int *)(v9 + 6908);
-        if ( (*(_DWORD *)(v8 + 4) & 0x400) != 0 )
+        if ( (*((_DWORD *)FsContext2 + 1) & 0x400) != 0 )
         {
           if ( (v19 & 4) != 0 )
           {
             NtfsUntriggerProactiveScan(a1, v9, 0LL);
-            VolumeCorruptionState = NtfsForceFullChkdsk(a1, 2052, 0x15C00127A36LL, *(_DWORD *)(v14 + 32));
+            VolumeCorruptionState = NtfsForceFullChkdsk(
+                                      a1,
+                                      2052,
+                                      0x15C00127A36LL,
+                                      (int)MasterIrp->ThreadListEntry.Flink);
           }
         }
         else if ( (v19 & 8) != 0 )
         {
           NtfsCancelSpotVerifyTimer(v19, v9);
-          VolumeCorruptionState = NtfsForceProactiveScan(a1, 2048, 0x15D00127A54LL, *(_DWORD *)(v14 + 32));
-          NtfsCorruptLogPurgeRecords(a1, *(_QWORD *)(v9 + 176), 4u, *(_DWORD *)(v14 + 32), 0xFFFFFFFFFFFFFFFFuLL, 0LL);
+          VolumeCorruptionState = NtfsForceProactiveScan(
+                                    a1,
+                                    2048,
+                                    0x15D00127A54LL,
+                                    (int)MasterIrp->ThreadListEntry.Flink);
+          NtfsCorruptLogPurgeRecords(
+            a1,
+            *(_QWORD *)(v9 + 176),
+            4u,
+            (int)MasterIrp->ThreadListEntry.Flink,
+            0xFFFFFFFFFFFFFFFFuLL,
+            0LL);
         }
         if ( NtfsStatusDebugFlags
           && VolumeCorruptionState
@@ -632,8 +657,8 @@ LABEL_183:
       goto LABEL_186;
     }
     v22 = 0;
-    v56 = (unsigned int *)(v8 + 4);
-    if ( (*(_DWORD *)(v8 + 4) & 0x400) != 0 )
+    v56 = (unsigned int *)(FsContext2 + 4);
+    if ( (*((_DWORD *)FsContext2 + 1) & 0x400) != 0 )
     {
       goto LABEL_186;
     }

@@ -50,7 +50,7 @@ void __fastcall TxfRedoCreateAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
   int AllocationSizea; // [rsp+20h] [rbp-178h]
   UNICODE_STRING Destination; // [rsp+88h] [rbp-110h] BYREF
   __int64 v37; // [rsp+98h] [rbp-100h] BYREF
-  __int64 v38; // [rsp+A0h] [rbp-F8h] BYREF
+  PFILE_OBJECT v38; // [rsp+A0h] [rbp-F8h] BYREF
   __int64 v39; // [rsp+A8h] [rbp-F0h] BYREF
   void *v40; // [rsp+B0h] [rbp-E8h] BYREF
   UNICODE_STRING Source; // [rsp+B8h] [rbp-E0h] BYREF

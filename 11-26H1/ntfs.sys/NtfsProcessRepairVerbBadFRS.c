@@ -40,7 +40,7 @@ void __fastcall NtfsProcessRepairVerbBadFRS(__int64 a1, __int64 a2, __int64 a3)
   __int64 v8; // r15
   unsigned __int16 v9; // cx
   _DWORD *v10; // rbx
-  _DWORD *v11; // r12
+  __int64 v11; // r12
   unsigned int v12; // edx
   __int64 v13; // rax
   __int64 v14; // r9
@@ -129,7 +129,7 @@ void __fastcall NtfsProcessRepairVerbBadFRS(__int64 a1, __int64 a2, __int64 a3)
     *(_WORD *)(a3 + 52) = *(_WORD *)(a3 + 54);
     *(_DWORD *)(a3 + 12) |= 0x10u;
   }
-  v11 = (_DWORD *)(a2 + 16);
+  v11 = a2 + 16;
   v12 = v51[0];
   if ( v51[0] == 6 )
   {
@@ -138,7 +138,7 @@ void __fastcall NtfsProcessRepairVerbBadFRS(__int64 a1, __int64 a2, __int64 a3)
   v13 = *(_QWORD *)(v7 + 176);
   if ( v13 && v51[0] == *(_DWORD *)(*(_QWORD *)(v13 + 184) + 8LL) )
   {
-    v11 = (_DWORD *)(a2 + 16);
+    v11 = a2 + 16;
 LABEL_7:
     _InterlockedAdd((_DWORD *)&xmmword_140098E70 + 2, 1u);
     *v10 |= 0x1000u;
@@ -149,7 +149,7 @@ LABEL_7:
     v12 = v51[0];
   }
   v65 = (unsigned __int64)v12 << *(_BYTE *)(*(_QWORD *)v52 + 492LL);
-  NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v52 + 48LL) + 184LL), 0LL, 0);
+  NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v52 + 48LL) + 184LL), 0LL, 0);
   v45 = 1;
   v14 = *(_QWORD *)v52;
   v15 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v52 + 48LL) + 32LL);
@@ -159,7 +159,7 @@ LABEL_7:
   {
     goto LABEL_100;
   }
-  v16 = v11;
+  v16 = (_DWORD *)v11;
   if ( LOWORD(v51[1]) )
   {
     v17 = v65 == v15;
@@ -180,7 +180,7 @@ LABEL_100:
     && (*(_QWORD *)(a2 + 64) & 0xFFFFFFFFFFFFLL) != 0
     && (NtfsReleaseFcbEx(a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v52 + 48LL) + 184LL), 0),
         v19 = NtfsRepairDeleteIndexEntryByFileReference((_QWORD *)a1, (__int64 *)(a2 + 64), v51, v18, a3),
-        NtfsAcquireSharedFcb(a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v52 + 48LL) + 184LL), 0LL, 0),
+        NtfsAcquireSharedFcb((GUID *)a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v52 + 48LL) + 184LL), 0LL, 0),
         v45 = 1,
         v19) )
   {
@@ -411,12 +411,7 @@ LABEL_38:
     LODWORD(v64[0]) = 3;
     LOBYTE(v64[4]) = v51[0] == 5;
     v64[3] = (void *)0x5000000000005LL;
-    NtfsWalkUpTree(
-      a1,
-      v8,
-      (__int64 (__fastcall *)(__int64, __int64, __int64, _QWORD *, __int64))NtfsBuildRelativeName,
-      (__int64)v64,
-      0);
+    NtfsWalkUpTree(a1, v8, NtfsBuildRelativeName, (__int64)v64, 0);
     v35 = (unsigned __int16)(LOWORD(v64[1]) - WORD2(v64[4]));
     v36 = v35 - 2;
     if ( v35 < 4 )

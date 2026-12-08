@@ -48,7 +48,7 @@ void __fastcall PfpServiceMainThreadUnboost(_DWORD *P)
       SchedulerAssist[5] &= v7;
       if ( v8 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }

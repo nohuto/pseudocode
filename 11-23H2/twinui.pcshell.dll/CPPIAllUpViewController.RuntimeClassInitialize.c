@@ -18,7 +18,7 @@ __int64 __fastcall CPPIAllUpViewController::RuntimeClassInitialize(
         struct IImmersiveAppCrusher *a5,
         struct ITabletModeViewManager *a6)
 {
-  Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)this + 5, (__int64)a2);
+  Microsoft::WRL::ComPtr<WeakReference::IWeakReference>::operator=((__int64 *)this + 5, a2);
   Microsoft::WRL::ComPtr<IApplicationViewSwitcher>::operator=((__int64 *)this + 6, (__int64)a4);
   Microsoft::WRL::ComPtr<IImmersiveAppCrusher>::operator=((__int64 *)this + 7, (__int64)a5);
   Microsoft::WRL::ComPtr<IMultitaskingViewManagerInternal>::operator=((__int64 *)this + 16, (__int64)a3);

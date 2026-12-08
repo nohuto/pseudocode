@@ -318,7 +318,7 @@ __int64 __fastcall VIDPN_MGR::RemovePathFromVidPnTopology(
       {
         v63.Format.Graphics.Stride = DMMVIDPNSOURCEMODE::GetGraphicsInfo((DMMVIDPNSOURCEMODE *)v44)->Stride;
       }
-      if ( DMMVIDPNSOURCEMODE::operator==(v44, (__int64)&v63) )
+      if ( DMMVIDPNSOURCEMODE::operator==(v44, &v63) )
       {
         break;
       }

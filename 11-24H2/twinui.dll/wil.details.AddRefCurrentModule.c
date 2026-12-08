@@ -20,7 +20,7 @@ _QWORD *__fastcall wil::details::AddRefCurrentModule(_QWORD *a1)
   v4 = a1;
   v5 = 0LL;
   v6 = 1;
-  if ( !GetModuleHandleExW(4u, (LPCWSTR)&_ImageBase, &v5) )
+  if ( !GetModuleHandleExW(4u, &_ImageBase.e_magic, &v5) )
   {
     wil::details::in1diag3::_Throw_GetLastError(
       retaddr,

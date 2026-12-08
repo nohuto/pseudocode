@@ -36,19 +36,25 @@
  *     memset
  */
 
-__int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, unsigned __int8 a3, char a4, BOOLEAN a5, char a6)
+__int64 __fastcall DxgkQueryConnectionChanges(
+        struct _DEVICE_OBJECT *a1,
+        char a2,
+        unsigned __int8 a3,
+        char a4,
+        BOOLEAN a5,
+        char a6)
 {
-  __int64 v6; // rbx
+  char *DeviceExtension; // rbx
   char v8; // r13
-  __int64 v10; // rdi
+  _DEVICE_OBJECT *v10; // rdi
   __int64 v11; // rdx
   __int64 result; // rax
   _ERESOURCE *v13; // rcx
   bool v14; // zf
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v15; // r14
-  _QWORD *v16; // rdi
-  _QWORD *v17; // rdx
-  _QWORD *v18; // rax
+  char *v16; // rdi
+  char *v17; // rdx
+  char *v18; // rax
   enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY v19; // r8d
   int v20; // eax
   KSPIN_LOCK *v21; // r15
@@ -65,10 +71,10 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, unsigned __in
   char v32; // si
   __int64 v33; // r8
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v34; // r12
-  _QWORD *v35; // rsi
-  __int64 v36; // r13
+  char *v35; // rsi
+  _DEVICE_OBJECT *v36; // r13
   unsigned int v37; // edx
-  _QWORD *v38; // r15
+  char *v38; // r15
   int v39; // eax
   unsigned int v40; // ecx
   __int64 v41; // rax
@@ -89,7 +95,7 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, unsigned __in
   char v56; // [rsp+63h] [rbp-9Dh]
   _BYTE v57[8]; // [rsp+68h] [rbp-98h] BYREF
   struct _GUID *v58; // [rsp+70h] [rbp-90h]
-  __int64 v59; // [rsp+78h] [rbp-88h]
+  struct _DEVICE_OBJECT *v59; // [rsp+78h] [rbp-88h]
   int v60; // [rsp+80h] [rbp-80h] BYREF
   int v61; // [rsp+84h] [rbp-7Ch] BYREF
   int v62; // [rsp+88h] [rbp-78h] BYREF
@@ -101,89 +107,91 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, unsigned __in
   __int64 v68; // [rsp+100h] [rbp+0h]
   _OWORD v69[3]; // [rsp+110h] [rbp+10h] BYREF
 
-  v6 = *(_QWORD *)(a1 + 64);
+  DeviceExtension = (char *)a1->DeviceExtension;
   v53 = a3;
   v59 = a1;
   v54 = 0;
   v8 = a3;
   v10 = a1;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  if ( !v6 || *(_DWORD *)(v6 + 16) != 1953656900 || *(_DWORD *)(v6 + 20) != 2 )
+  if ( !DeviceExtension || *((_DWORD *)DeviceExtension + 4) != 1953656900 || *((_DWORD *)DeviceExtension + 5) != 2 )
   {
     WdLogSingleEntry1(2LL, -1073741811LL);
     result = 3221225485LL;
     WdLogGlobalForLineNumber = 19479;
     return result;
   }
-  if ( DISPLAY_MUX_MGR::GetDisableQueryConnectionDdiStatus(qword_14016B518, *(struct _LUID *)(v6 + 2696)) )
+  if ( DISPLAY_MUX_MGR::GetDisableQueryConnectionDdiStatus(qword_14016B518, *(struct _LUID *)(DeviceExtension + 2696)) )
   {
     WdLogSingleEntry1(3LL, 0LL);
-    v11 = *(_QWORD *)(v6 + 5896);
+    v11 = *((_QWORD *)DeviceExtension + 737);
     WdLogGlobalForLineNumber = 19488;
     memset(&v67[8], 0, 40);
-    v68 = *(_QWORD *)(v6 + 2696);
+    v68 = *((_QWORD *)DeviceExtension + 337);
     *(_QWORD *)v67 = 0x480000001ELL;
     *(_QWORD *)&v67[48] = 136LL;
     *(_QWORD *)&v67[56] = 0LL;
     DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v67, v11);
     return 0LL;
   }
-  v13 = *(_ERESOURCE **)(v6 + 168);
+  v13 = (_ERESOURCE *)*((_QWORD *)DeviceExtension + 21);
   v56 = 0;
   if ( !ExIsResourceAcquiredSharedLite(v13) )
   {
     KeEnterCriticalRegion();
-    if ( *(_BYTE *)(v6 + 484) )
+    if ( DeviceExtension[484] )
     {
-      DpiCheckForOutstandingD3Requests(v6);
+      DpiCheckForOutstandingD3Requests((__int64)DeviceExtension);
     }
-    ExAcquireResourceSharedLite(*(PERESOURCE *)(v6 + 168), 1u);
+    ExAcquireResourceSharedLite(*((PERESOURCE *)DeviceExtension + 21), 1u);
     KeEnterCriticalRegion();
-    ExAcquireResourceExclusiveLite((PERESOURCE)(v6 + 3440), 1u);
+    ExAcquireResourceExclusiveLite((PERESOURCE)(DeviceExtension + 3440), 1u);
     v56 = 1;
   }
-  if ( (unsigned int)(*(_DWORD *)(v6 + 236) - 1) > 1 || *(_DWORD *)(v6 + 4120) == 1 || *(_DWORD *)(v6 + 284) != 1 )
+  if ( (unsigned int)(*((_DWORD *)DeviceExtension + 59) - 1) > 1
+    || *((_DWORD *)DeviceExtension + 1030) == 1
+    || *((_DWORD *)DeviceExtension + 71) != 1 )
   {
-    KeSetEvent((PRKEVENT)(v6 + 3664), 0, 0);
+    KeSetEvent((PRKEVENT)(DeviceExtension + 3664), 0, 0);
     LODWORD(v10) = -1073741661;
     WdLogSingleEntry1(3LL, -1073741661LL);
     WdLogGlobalForLineNumber = 19530;
     goto LABEL_103;
   }
-  v14 = (*(_BYTE *)(v6 + 4040) & 1) == 0;
+  v14 = (DeviceExtension[4040] & 1) == 0;
   v55 = 0;
   if ( !v14 )
   {
-    if ( !DxgkIsAdapterCoreSyncAcquired(*(DXGADAPTER **)(v6 + 4032), 2) )
+    if ( !DxgkIsAdapterCoreSyncAcquired(*((DXGADAPTER **)DeviceExtension + 504), 2) )
     {
       LODWORD(v10) = DpiAcquireCoreSyncAccessSafe(v10, 1);
       if ( (int)v10 < 0 )
       {
-        KeSetEvent((PRKEVENT)(v6 + 3664), 0, 0);
+        KeSetEvent((PRKEVENT)(DeviceExtension + 3664), 0, 0);
         WdLogSingleEntry1(2LL, (int)v10);
         WdLogGlobalForLineNumber = 19555;
         goto LABEL_103;
       }
       v55 = 1;
     }
-    DxgkStartDisplayCalloutBatch(*(_QWORD *)(v6 + 4032));
+    DxgkStartDisplayCalloutBatch(*((_QWORD *)DeviceExtension + 504));
   }
-  if ( a2 && (*(_BYTE *)(v6 + 4041) & 8) != 0 )
+  if ( a2 && (DeviceExtension[4041] & 8) != 0 )
   {
     v57[0] = 0;
     CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v57, 0LL, 0x3Cu, 0);
     v15 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)v58;
-    v16 = *(_QWORD **)(v6 + 3600);
-    while ( v16 != (_QWORD *)(v6 + 3600) )
+    v16 = (char *)*((_QWORD *)DeviceExtension + 450);
+    while ( v16 != DeviceExtension + 3600 )
     {
       v17 = v16;
       v18 = v16;
-      v16 = (_QWORD *)*v16;
+      v16 = *(char **)v16;
       if ( *((_DWORD *)v17 - 4) == 1 )
       {
         v19 = *((_DWORD *)v18 - 8) == 1 ? *((_DWORD *)v17 - 7) : D3DKMDT_VOT_UNINITIALIZED;
         v20 = DpiPdoHandleChildConnectionChange(
-                *(_QWORD *)(v6 + 24),
+                *((_QWORD *)DeviceExtension + 3),
                 *((_DWORD *)v17 - 2),
                 v19,
                 1u,
@@ -203,7 +211,7 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, unsigned __in
     }
     CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v57);
   }
-  v21 = (KSPIN_LOCK *)(v6 + 3656);
+  v21 = (KSPIN_LOCK *)(DeviceExtension + 3656);
   do
   {
     while ( 1 )
@@ -213,10 +221,14 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, unsigned __in
       v67[60] = v8;
       memset(v69, 0, sizeof(v69));
       KeAcquireInStackQueuedSpinLock(v21, &LockHandle);
-      *(_DWORD *)(v6 + 3652) = 2;
+      *((_DWORD *)DeviceExtension + 913) = 2;
       KeReleaseInStackQueuedSpinLock(&LockHandle);
-      v22 = DpiDxgkDdiQueryConnectionChange(v6, *(_QWORD *)(v6 + 40), *(_QWORD *)(v6 + 48), (unsigned int *)v67);
-      v10 = v22;
+      v22 = DpiDxgkDdiQueryConnectionChange(
+              (__int64)DeviceExtension,
+              *((_QWORD *)DeviceExtension + 5),
+              *((_QWORD *)DeviceExtension + 6),
+              (unsigned int *)v67);
+      v10 = (_DEVICE_OBJECT *)v22;
       if ( v22 < 0 )
       {
         WdLogSingleEntry1(2LL, v22);
@@ -236,8 +248,8 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, unsigned __in
       v25 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)v58;
       if ( v67[62] )
       {
-        DxgkInvalidateVidPnDisplayModeListCache(*(_QWORD *)(v6 + 4032), v23, v24);
-        MonitorRebuildMonitorModeListCache(*(struct DXGADAPTER **)(v6 + 4032), v26, v25);
+        DxgkInvalidateVidPnDisplayModeListCache(*((_QWORD *)DeviceExtension + 504), v23, v24);
+        MonitorRebuildMonitorModeListCache(*((struct DXGADAPTER **)DeviceExtension + 504), v26, v25);
         CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v57);
         v8 = v53;
       }
@@ -248,7 +260,7 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, unsigned __in
           || (HIBYTE(*(_DWORD *)&v67[8]) & 0xF) == 5
           || (HIBYTE(*(_DWORD *)&v67[8]) & 0xF) == 6 )
         {
-          v51 = DpiFdoHandleTargetConnectionState(v6, &v54, (__int64)v67);
+          v51 = DpiFdoHandleTargetConnectionState((__int64)DeviceExtension, &v54, (__int64)v67);
           LODWORD(v10) = v51;
           if ( v51 < 0 )
           {
@@ -260,25 +272,25 @@ __int64 __fastcall DxgkQueryConnectionChanges(__int64 a1, char a2, unsigned __in
         if ( (HIBYTE(*(_DWORD *)&v67[8]) & 0xF) == 8 || (HIBYTE(*(_DWORD *)&v67[8]) & 0xF) == 0xA )
         {
           v28 = *(_DWORD *)&v67[8] & 0xFFFFFF | (*(_DWORD *)&v67[56] << 24);
-          if ( *(_BYTE *)(v6 + 6401) )
+          if ( DeviceExtension[6401] )
           {
             DISPLAY_MUX_MGR::ReportMdmConnectionChange(
               qword_14016B518,
-              *(struct _LUID *)(v6 + 2696),
+              *(struct _LUID *)(DeviceExtension + 2696),
               v28,
               (const struct _DXGKARG_QUERYCONNECTIONCHANGE *)v67);
           }
-          ChildDescriptor = DpiFdoGetChildDescriptor(v6, v28);
+          ChildDescriptor = DpiFdoGetChildDescriptor((__int64)DeviceExtension, v28);
           v31 = ChildDescriptor;
           if ( ChildDescriptor )
           {
             if ( *(_DWORD *)ChildDescriptor == 1 )
             {
               v27 = DmmProcessHPDFiltering(
-                      *(_QWORD *)(v6 + 4032),
+                      *((_QWORD *)DeviceExtension + 504),
                       (__int64)v67,
                       (__int64)v69,
-                      (*(_BYTE *)(v6 + 4041) & 0x10) != 0,
+                      (DeviceExtension[4041] & 0x10) != 0,
                       (const GUID *)v25);
               if ( v27 != 1 )
               {
@@ -287,7 +299,7 @@ LABEL_66:
                 v43 = 0LL;
                 if ( (v30 & 0xF) == 0xA && (v67[16] & 1) != 0 )
                 {
-                  if ( (*(_DWORD *)(v6 + 4052) & 0x40) != 0 )
+                  if ( (*((_DWORD *)DeviceExtension + 1013) & 0x40) != 0 )
                   {
                     v43 = (struct _DXGK_CONNECTION_USB4_INFO *)&v67[24];
                   }
@@ -297,7 +309,7 @@ LABEL_66:
                     {
                       v60 = *(_DWORD *)&v67[28];
                       v61 = *(_DWORD *)&v67[24];
-                      v64 = *(_QWORD *)(v6 + 2696);
+                      v64 = *((_QWORD *)DeviceExtension + 337);
                       v62 = v47 & 0xFFFFFF;
                       v63 = 1;
                       v65 = 16779264LL;
@@ -313,14 +325,14 @@ LABEL_66:
                         (__int64)&v61,
                         (__int64)&v60);
                     }
-                    WdLogSingleEntry1(2LL, v10);
+                    WdLogSingleEntry1(2LL, (__int64)v10);
                     v30 = v67[11];
                     WdLogGlobalForLineNumber = 19775;
                   }
                 }
                 v48 = v27 == 3 || v67[60];
                 v49 = DpiPdoHandleChildConnectionChange(
-                        *(_QWORD *)(v6 + 24),
+                        *((_QWORD *)DeviceExtension + 3),
                         v28,
                         *(enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)&v67[12],
                         (v30 & 0xF) == 10,
@@ -337,12 +349,12 @@ LABEL_66:
                   WdLogSingleEntry1(2LL, v49);
                   WdLogGlobalForLineNumber = 19796;
                 }
-                v21 = (KSPIN_LOCK *)(v6 + 3656);
+                v21 = (KSPIN_LOCK *)(DeviceExtension + 3656);
               }
               if ( *v31 == 1 )
               {
                 DmmUpdateHPDFilteringTelemetry(
-                  *(PERESOURCE **)(v6 + 4032),
+                  *((PERESOURCE **)DeviceExtension + 504),
                   (struct _DMM_HPD_FILTER_INFO *)v69,
                   (struct _GUID *)v25,
                   v28,
@@ -354,7 +366,7 @@ LABEL_66:
               }
 LABEL_86:
               updated = DmmUpdateTargetLinkTrainingState(
-                          *(PERESOURCE **)(v6 + 4032),
+                          *((PERESOURCE **)DeviceExtension + 504),
                           (struct _DXGK_CONNECTION_CHANGE *)v67,
                           v25,
                           v27 != 0);
@@ -378,7 +390,7 @@ LABEL_86:
           {
             goto LABEL_86;
           }
-          WdLogSingleEntry2(2LL, (*(_QWORD *)&v67[8] >> 24) & 0xFLL, v10);
+          WdLogSingleEntry2(2LL, (*(_QWORD *)&v67[8] >> 24) & 0xFLL, (__int64)v10);
           WdLogGlobalForLineNumber = 19848;
           LODWORD(v10) = -1073741811;
         }
@@ -397,11 +409,11 @@ LABEL_48:
     }
     v32 = 1;
     KeAcquireInStackQueuedSpinLock(v21, &LockHandle);
-    if ( (*(_DWORD *)(v6 + 3652) & 1) == 0 )
+    if ( (*((_DWORD *)DeviceExtension + 913) & 1) == 0 )
     {
-      *(_DWORD *)(v6 + 3652) = 0;
+      *((_DWORD *)DeviceExtension + 913) = 0;
       v32 = 0;
-      KeSetEvent((PRKEVENT)(v6 + 3664), 0, 0);
+      KeSetEvent((PRKEVENT)(DeviceExtension + 3664), 0, 0);
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     v8 = v53;
@@ -415,22 +427,22 @@ LABEL_48:
   v57[0] = 0;
   CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v57, 0LL, 0x44u, 0);
   v34 = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)v58;
-  v35 = *(_QWORD **)(v6 + 3600);
+  v35 = (char *)*((_QWORD *)DeviceExtension + 450);
   v36 = v59;
-  if ( v35 == (_QWORD *)(v6 + 3600) )
+  if ( v35 == DeviceExtension + 3600 )
   {
     goto LABEL_91;
   }
   while ( 2 )
   {
     v37 = *((_DWORD *)v35 - 2);
-    v38 = (_QWORD *)*v35;
+    v38 = *(char **)v35;
     v53 = 0;
-    if ( (int)MonitorQuerySkippedRemovalState(*(PERESOURCE **)(v6 + 4032), v37, &v53) < 0 || !v53 )
+    if ( (int)MonitorQuerySkippedRemovalState(*((PERESOURCE **)DeviceExtension + 504), v37, &v53) < 0 || !v53 )
     {
 LABEL_60:
       v35 = v38;
-      if ( v38 == (_QWORD *)(v6 + 3600) )
+      if ( v38 == DeviceExtension + 3600 )
       {
         goto LABEL_91;
       }
@@ -439,7 +451,7 @@ LABEL_60:
     break;
   }
   v39 = DpiPdoHandleChildConnectionChange(
-          v36,
+          (__int64)v36,
           *((_DWORD *)v35 - 2),
           D3DKMDT_VOT_UNINITIALIZED,
           0,
@@ -455,9 +467,9 @@ LABEL_60:
   {
     memset(&v67[8], 0, 40);
     *(_DWORD *)&v67[52] = *((_DWORD *)v35 - 2);
-    v41 = *(_QWORD *)(v6 + 2696);
+    v41 = *((_QWORD *)DeviceExtension + 337);
     *(_QWORD *)&v67[56] = v40;
-    v42 = *(_QWORD *)(v6 + 5896);
+    v42 = *((_QWORD *)DeviceExtension + 737);
     v68 = v41;
     *(_QWORD *)v67 = 0x480000001ELL;
     *(_DWORD *)&v67[48] = 126;
@@ -471,21 +483,21 @@ LABEL_91:
 LABEL_93:
   if ( v54 )
   {
-    v52 = DmmPowerOnOffTargetsFromSourceIfNecessary(*(PERESOURCE **)(v6 + 4032), 1u, 0LL);
+    v52 = DmmPowerOnOffTargetsFromSourceIfNecessary(*((PERESOURCE **)DeviceExtension + 504), 1u, 0LL);
     if ( v52 < 0 )
     {
       WdLogSingleEntry1(2LL, v52);
       WdLogGlobalForLineNumber = 19966;
     }
   }
-  if ( (*(_BYTE *)(v6 + 4040) & 1) != 0 )
+  if ( (DeviceExtension[4040] & 1) != 0 )
   {
-    DxgkEndDisplayCalloutBatch(*(_QWORD *)(v6 + 4032));
+    DxgkEndDisplayCalloutBatch(*((_QWORD *)DeviceExtension + 504));
   }
   if ( (int)v10 < 0 )
   {
-    _InterlockedAnd((volatile signed __int32 *)(v6 + 3780), 0xFFFFFFFE);
-    IoInvalidateDeviceRelations(*(PDEVICE_OBJECT *)(v6 + 152), BusRelations);
+    _InterlockedAnd((volatile signed __int32 *)DeviceExtension + 945, 0xFFFFFFFE);
+    IoInvalidateDeviceRelations(*((PDEVICE_OBJECT *)DeviceExtension + 19), BusRelations);
   }
   if ( v55 )
   {
@@ -494,13 +506,13 @@ LABEL_93:
 LABEL_103:
   if ( v56 )
   {
-    ExReleaseResourceLite((PERESOURCE)(v6 + 3440));
+    ExReleaseResourceLite((PERESOURCE)(DeviceExtension + 3440));
     KeLeaveCriticalRegion();
-    if ( *(_BYTE *)(v6 + 484) )
+    if ( DeviceExtension[484] )
     {
-      DpiEnableD3Requests(*(_QWORD *)(v6 + 24));
+      DpiEnableD3Requests(*((_QWORD *)DeviceExtension + 3));
     }
-    ExReleaseResourceLite(*(PERESOURCE *)(v6 + 168));
+    ExReleaseResourceLite(*((PERESOURCE *)DeviceExtension + 21));
     KeLeaveCriticalRegion();
   }
   return (unsigned int)v10;

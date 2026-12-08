@@ -308,7 +308,7 @@ __int64 __fastcall TsSessionCreate(DWORD SessionId, struct TSSession **a2)
     LODWORD(v48) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x3FD,
-                     (unsigned int)"clientcore\\multimedia\\audiocore\\server\\audiosrv\\windowspolicymanager\\ts.cpp",
+                     (__int64)"clientcore\\multimedia\\audiocore\\server\\audiosrv\\windowspolicymanager\\ts.cpp",
                      v6);
     return (unsigned int)v48;
   }

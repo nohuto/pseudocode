@@ -8,33 +8,30 @@
  *     WPP_SF_
  */
 
-PVOID *__fastcall lambda_374094020595449f119ac3ad801d117f_::operator()(__int64 a1, __int64 a2)
+__int64 __fastcall lambda_374094020595449f119ac3ad801d117f_::operator()(__int64 a1, __int64 a2)
 {
   __int64 v2; // rcx
-  PVOID *result; // rax
+  __int64 result; // rax
   __int64 v4; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = a1;
   v2 = *(_QWORD *)(a2 + 16);
   v4 = 0LL;
-  result = (PVOID *)ElementCast<DirectUI::Element>(v2, &v4);
+  result = ElementCast<DirectUI::Element>(v2, &v4);
   if ( (int)result >= 0 )
   {
-    result = (PVOID *)DirectUI::HAllocAndZero((DirectUI *)0x20);
+    result = (__int64)DirectUI::HAllocAndZero((DirectUI *)0x20);
     if ( result )
     {
-      result[1] = 0LL;
-      result[1] = SharingUIRefreshEvent::FetchCompleted;
-      DirectUI::Element::_PostEvent(v4, (__int64)result, 33784LL);
-      result = &WPP_GLOBAL_Control;
-      if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
-        && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
-        && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+      *(_QWORD *)(result + 8) = 0LL;
+      *(_QWORD *)(result + 8) = SharingUIRefreshEvent::FetchCompleted;
+      DirectUI::Element::_PostEvent(v4, result, 33784LL);
+      result = (__int64)&WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control[2].Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control[2].Level >= 4u )
       {
-        return (PVOID *)WPP_SF_(
-                          *((_QWORD *)WPP_GLOBAL_Control + 12),
-                          0x17u,
-                          (__int64)&WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids);
+        return WPP_SF_(WPP_GLOBAL_Control[2].Logger, 0x17u, (__int64)&WPP_f8091e4d040333e43ec13f19edad1eb5_Traceguids);
       }
     }
   }

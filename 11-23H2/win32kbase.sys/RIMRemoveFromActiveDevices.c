@@ -19,7 +19,7 @@
 __int64 __fastcall RIMRemoveFromActiveDevices(__int64 a1, __int64 a2)
 {
   __int64 v4; // rdx
-  _QWORD *v5; // r15
+  __int64 v5; // r15
   _QWORD *v6; // rdi
   __int64 LastDeviceFrame; // rax
   __int64 v8; // rbp
@@ -34,7 +34,7 @@ __int64 __fastcall RIMRemoveFromActiveDevices(__int64 a1, __int64 a2)
 
   RIMLOCKExclusiveIfNeeded::RIMLOCKExclusiveIfNeeded((RIMLOCKExclusiveIfNeeded *)&v17, (struct RIMLOCK *)(a1 + 760));
   v4 = *(_QWORD *)(a2 + 16);
-  v5 = (_QWORD *)(a1 + 448);
+  v5 = a1 + 448;
   v6 = *(_QWORD **)(a1 + 448);
   if ( v4 )
   {
@@ -54,7 +54,7 @@ __int64 __fastcall RIMRemoveFromActiveDevices(__int64 a1, __int64 a2)
           ++v9;
         }
         while ( v9 != *(_DWORD *)(v8 + 24) );
-        v5 = (_QWORD *)(a1 + 448);
+        v5 = a1 + 448;
       }
     }
   }
@@ -62,7 +62,7 @@ __int64 __fastcall RIMRemoveFromActiveDevices(__int64 a1, __int64 a2)
   {
     RIMUpdatePrimaryDevice(a1, 0LL);
   }
-  while ( v6 != v5 )
+  while ( v6 != (_QWORD *)v5 )
   {
     v10 = (char *)(v6 - 1);
     v11 = v6;

@@ -17,7 +17,7 @@ void __fastcall FileActionMetadata::~FileActionMetadata(FileActionMetadata *this
   void **v2; // rcx
   _QWORD *v3; // rcx
 
-  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)this + 17);
+  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((_EVENT_DATA_DESCRIPTOR *)((char *)this + 136));
   v2 = (void **)*((_QWORD *)this + 14);
   if ( v2 )
   {

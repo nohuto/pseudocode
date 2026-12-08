@@ -17,7 +17,7 @@ __int64 __fastcall CActivatedEventArgsWithViewIdBase::put_ActivationViewSwitcher
         struct IUnknown *a2)
 {
   unsigned int v4; // ebx
-  struct IUnknown *Ptr; // [rsp+30h] [rbp+8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v6; // [rsp+30h] [rbp+8h] BYREF
   RTL_SRWLOCK *v7; // [rsp+40h] [rbp+18h] BYREF
 
   wil::AcquireSRWLockExclusive(&v7, this + 5);
@@ -34,11 +34,11 @@ __int64 __fastcall CActivatedEventArgsWithViewIdBase::put_ActivationViewSwitcher
     }
     if ( this[2].Ptr != a2 )
     {
-      Ptr = a2;
-      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef((__int64 *)&Ptr);
-      Ptr = (struct IUnknown *)this[2].Ptr;
+      v6.Ptr = (ULONGLONG)a2;
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v6);
+      v6.Ptr = (ULONGLONG)this[2].Ptr;
       this[2].Ptr = a2;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&Ptr);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v6);
     }
   }
   CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v7);

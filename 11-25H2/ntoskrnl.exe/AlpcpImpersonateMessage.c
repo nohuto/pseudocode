@@ -58,20 +58,75 @@ __int64 __fastcall AlpcpImpersonateMessage(__int64 a1, __int64 a2, int a3, int a
     return 3221225506LL;
   }
   v12 = *(_QWORD *)(a2 + 136);
-  if ( !v12 )
+  if ( v12 )
   {
-    v17 = AlpcpReferenceConnectedPort(a1);
-    v9 = v17;
-    if ( !v17 )
+    v13 = KeAbPreAcquire(v12 - 16, 0LL);
+    v14 = v13;
+    if ( _interlockedbittestandset64((volatile signed __int32 *)(v12 - 16), 0LL) )
     {
-      return 3221225506LL;
+      ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v12 - 16), (char *)v13, v12 - 16);
     }
+    if ( v14 )
+    {
+      *((_BYTE *)v14 + 10) = 1;
+    }
+    if ( (*(_DWORD *)(v12 + 104) & 1) != 0 || !AlpcpReferenceBlob(v12) )
+    {
+      v15 = -1073741790;
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v12 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      {
+        ExfTryToWakePushLock((volatile signed __int64 *)(v12 - 16));
+      }
+      KeAbPostRelease(v12 - 16);
+      return v15;
+    }
+    *(_DWORD *)(v12 + 104) |= 2u;
+    v8 = 1;
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v12 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    {
+      ExfTryToWakePushLock((volatile signed __int64 *)(v12 - 16));
+    }
+    KeAbPostRelease(v12 - 16);
+    p_ClientContext = (_SECURITY_CLIENT_CONTEXT *)(v12 + 32);
+LABEL_36:
+    *(_OWORD *)ImpersonationLevel = *(_OWORD *)&p_ClientContext->SecurityQos.Length;
+    *(_OWORD *)Token = *(_OWORD *)&p_ClientContext->ClientToken;
+    if ( a4 )
+    {
+      if ( a5 > p_ClientContext->SecurityQos.ImpersonationLevel )
+      {
+        v15 = -1073741790;
+        goto LABEL_43;
+      }
+      ImpersonationLevel[1] = a5;
+    }
+    v21 = BYTE1(*(_QWORD *)&p_ClientContext->DirectlyAccessClientToken);
+    if ( !LOBYTE(Token[1]) )
+    {
+      v21 = BYTE1(*(_QWORD *)&p_ClientContext->SecurityQos.ContextTrackingMode);
+    }
+    v15 = PsImpersonateClient(KeGetCurrentThread(), Token[0], 1u, v21, ImpersonationLevel[1]);
+LABEL_43:
+    if ( v8 )
+    {
+      AlpcpDereferenceBlobEx(v12, 1);
+    }
+    if ( !v9 )
+    {
+      goto LABEL_47;
+    }
+    goto LABEL_46;
+  }
+  v17 = AlpcpReferenceConnectedPort(a1);
+  v9 = v17;
+  if ( v17 )
+  {
     if ( (v17[64] & 0x10000) != 0 )
     {
       if ( (v17[104] & 0x400) == 0 )
       {
         p_ClientContext = (_SECURITY_CLIENT_CONTEXT *)(v17 + 16);
-        goto LABEL_37;
+        goto LABEL_36;
       }
       v18 = *(struct _KTHREAD **)(a2 + 32);
       if ( v18 )
@@ -96,7 +151,7 @@ __int64 __fastcall AlpcpImpersonateMessage(__int64 a1, __int64 a2, int a3, int a
           {
             p_ClientContext = &ClientContext;
             v5 = 1;
-            goto LABEL_37;
+            goto LABEL_36;
           }
         }
       }
@@ -109,9 +164,9 @@ __int64 __fastcall AlpcpImpersonateMessage(__int64 a1, __int64 a2, int a3, int a
     {
       v15 = -1073741790;
     }
-LABEL_47:
+LABEL_46:
     ObfDereferenceObject(v9);
-LABEL_48:
+LABEL_47:
     if ( v5 )
     {
       ClientToken = p_ClientContext->ClientToken;
@@ -122,60 +177,5 @@ LABEL_48:
     }
     return v15;
   }
-  v13 = KeAbPreAcquire(v12 - 16, 0LL);
-  v14 = v13;
-  if ( _interlockedbittestandset64((volatile signed __int32 *)(v12 - 16), 0LL) )
-  {
-    ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v12 - 16), (char *)v13, v12 - 16);
-  }
-  if ( v14 )
-  {
-    *((_BYTE *)v14 + 10) = 1;
-  }
-  if ( (*(_DWORD *)(v12 + 104) & 1) == 0 && AlpcpReferenceBlob(v12) )
-  {
-    *(_DWORD *)(v12 + 104) |= 2u;
-    v8 = 1;
-    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v12 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
-    {
-      ExfTryToWakePushLock((volatile signed __int64 *)(v12 - 16));
-    }
-    KeAbPostRelease(v12 - 16);
-    p_ClientContext = (_SECURITY_CLIENT_CONTEXT *)(v12 + 32);
-LABEL_37:
-    *(_OWORD *)ImpersonationLevel = *(_OWORD *)&p_ClientContext->SecurityQos.Length;
-    *(_OWORD *)Token = *(_OWORD *)&p_ClientContext->ClientToken;
-    if ( a4 )
-    {
-      if ( a5 > p_ClientContext->SecurityQos.ImpersonationLevel )
-      {
-        v15 = -1073741790;
-        goto LABEL_44;
-      }
-      ImpersonationLevel[1] = a5;
-    }
-    v21 = BYTE1(*(_QWORD *)&p_ClientContext->DirectlyAccessClientToken);
-    if ( !LOBYTE(Token[1]) )
-    {
-      v21 = BYTE1(*(_QWORD *)&p_ClientContext->SecurityQos.ContextTrackingMode);
-    }
-    v15 = PsImpersonateClient(KeGetCurrentThread(), Token[0], 1u, v21, ImpersonationLevel[1]);
-LABEL_44:
-    if ( v8 )
-    {
-      AlpcpDereferenceBlobEx(v12, 1);
-    }
-    if ( !v9 )
-    {
-      goto LABEL_48;
-    }
-    goto LABEL_47;
-  }
-  v15 = -1073741790;
-  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v12 - 16), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
-  {
-    ExfTryToWakePushLock((volatile signed __int64 *)(v12 - 16));
-  }
-  KeAbPostRelease(v12 - 16);
-  return v15;
+  return 3221225506LL;
 }

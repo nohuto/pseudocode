@@ -46,33 +46,33 @@
  *     HvlNotifyLongSpinWait
  */
 
-unsigned __int8 *__fastcall KiAcquirePrcbLocksForIsolationUnit(__int64 a1, int a2, _QWORD *a3)
+unsigned __int8 *__fastcall KiAcquirePrcbLocksForIsolationUnit(struct _KPRCB *a1, int a2, _QWORD *a3)
 {
   unsigned __int8 *result; // rax
   unsigned int v4; // ebp
-  __int64 *v5; // r14
+  unsigned __int8 *v5; // r14
   __int64 v6; // rdi
   __int64 v7; // rbx
   unsigned int v8; // esi
   __int64 i; // rcx
   __int64 v10; // rdx
   __int64 v11; // r9
-  __int64 v12; // [rsp+40h] [rbp+8h] BYREF
+  struct _KPRCB *v12; // [rsp+40h] [rbp+8h] BYREF
 
   v12 = a1;
-  result = (unsigned __int8 *)(a1 & 0xFFFFFFFFFFFFFFFEuLL | a2 & 1);
+  result = (unsigned __int8 *)((unsigned __int64)a1 & 0xFFFFFFFFFFFFFFFEuLL | a2 & 1);
   *a3 = result;
   if ( !a2 )
   {
-    v5 = &v12;
+    v5 = (unsigned __int8 *)&v12;
     v4 = 1;
     goto LABEL_5;
   }
   if ( a2 == 1 )
   {
-    result = *(unsigned __int8 **)(a1 + 36632);
+    result = &a1->CoreControlBlock->ProcessorCount;
     v4 = *result;
-    v5 = (__int64 *)(result + 8);
+    v5 = result + 8;
   }
   else
   {
@@ -85,7 +85,7 @@ LABEL_5:
     v6 = 0LL;
     while ( 1 )
     {
-      v7 = v5[v6];
+      v7 = *(_QWORD *)&v5[8 * v6];
       v8 = 0;
 LABEL_7:
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 48), 0LL) )

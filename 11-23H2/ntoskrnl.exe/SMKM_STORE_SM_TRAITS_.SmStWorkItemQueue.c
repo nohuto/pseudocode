@@ -18,7 +18,7 @@
  *     KxReleaseSpinLock
  */
 
-void __fastcall SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(__int64 a1, __int64 a2, char a3)
+void __fastcall SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(__int64 a1, struct _IO_STATUS_BLOCK *a2, char a3)
 {
   int v4; // r15d
   unsigned __int64 v7; // r15
@@ -34,7 +34,7 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(__int64 a1, __int64 a2,
   unsigned __int64 v17; // r12
   unsigned __int64 v18; // rdx
   __int64 v19; // rcx
-  unsigned __int64 *v20; // r8
+  struct _IO_STATUS_BLOCK *v20; // r8
   unsigned __int64 v21; // rdx
   __int64 i; // rax
   unsigned __int8 v23; // al
@@ -47,14 +47,14 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(__int64 a1, __int64 a2,
   KPRIORITY PriorityThread; // ebx
   int v31; // [rsp+50h] [rbp+8h]
 
-  v4 = *(_DWORD *)a2 & 7;
+  v4 = a2->Status & 7;
   if ( v4 == 2 && (*(_BYTE *)(a1 + 6021) & 4) != 0 )
   {
-    if ( !(unsigned int)SMKM_STORE<SM_TRAITS>::SmStDirectRead(a1, (__int128 *)a2) )
+    if ( !(unsigned int)SMKM_STORE<SM_TRAITS>::SmStDirectRead(a1, (__int128 *)&a2->0) )
     {
       v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 6560));
-      *(_QWORD *)a2 = ((**(_QWORD **)(a1 + 6552) & 0xFFFFFFFFFFFFFFF8uLL) + 8) | *(_DWORD *)a2 & 7;
-      **(_QWORD **)(a1 + 6552) = a2 | **(_DWORD **)(a1 + 6552) & 7;
+      a2->Pointer = (PVOID)(((**(_QWORD **)(a1 + 6552) & 0xFFFFFFFFFFFFFFF8uLL) + 8) | a2->Status & 7);
+      **(_QWORD **)(a1 + 6552) = (unsigned __int64)a2 | **(_DWORD **)(a1 + 6552) & 7;
       *(_QWORD *)(a1 + 6552) = a2;
       KxReleaseSpinLock((volatile signed __int64 *)(a1 + 6560));
       if ( (_DWORD)KiIrqlFlags )
@@ -72,7 +72,7 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(__int64 a1, __int64 a2,
           SchedulerAssist[5] &= v11;
           if ( v12 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -97,7 +97,7 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(__int64 a1, __int64 a2,
   }
   else
   {
-    if ( v4 == 2 && (*(_DWORD *)(a2 + 8) & 0x1000000) == 0 )
+    if ( v4 == 2 && (a2->Information & 0x1000000) == 0 )
     {
       v15 = 6096LL;
       v14 = 6048LL;
@@ -110,24 +110,24 @@ LABEL_22:
   v16 = a1 + v14;
   v17 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 6040));
   v18 = **(_QWORD **)(v16 + 8);
-  v19 = *(_QWORD *)a2 & 7LL;
+  v19 = (__int64)a2->Pointer & 7;
   if ( (a3 & 2) != 0 )
   {
-    *(_QWORD *)a2 = *(_QWORD *)v16 | v19;
-    v20 = *(unsigned __int64 **)(v16 + 8);
+    a2->Pointer = (PVOID)(*(_QWORD *)v16 | v19);
+    v20 = *(struct _IO_STATUS_BLOCK **)(v16 + 8);
     v21 = v18 >> 3;
     *(_QWORD *)v16 = a2;
-    if ( v20 == (unsigned __int64 *)v16 )
+    if ( v20 == (struct _IO_STATUS_BLOCK *)v16 )
     {
       *(_QWORD *)(v16 + 8) = a2;
-      v20 = (unsigned __int64 *)a2;
+      v20 = a2;
     }
-    *v20 = *(_DWORD *)v20 & 7 | (8 * v21 + 8);
+    v20->Pointer = (PVOID)(v20->Status & 7 | (8 * v21 + 8));
   }
   else
   {
-    *(_QWORD *)a2 = ((v18 & 0xFFFFFFFFFFFFFFF8uLL) + 8) | v19;
-    **(_QWORD **)(v16 + 8) = a2 | **(_DWORD **)(v16 + 8) & 7;
+    a2->Pointer = (PVOID)(((v18 & 0xFFFFFFFFFFFFFFF8uLL) + 8) | v19);
+    **(_QWORD **)(v16 + 8) = (unsigned __int64)a2 | **(_DWORD **)(v16 + 8) & 7;
     *(_QWORD *)(v16 + 8) = a2;
   }
   if ( !*(_DWORD *)(a1 + 6100) && !*(_DWORD *)(a1 + 6096) )
@@ -138,7 +138,7 @@ LABEL_22:
   if ( v4 == 2 && *(_BYTE *)(a1 + 6020) )
   {
     for ( i = *(_QWORD *)(*(_QWORD *)(a1 + 3952) + 16LL);
-          *(_DWORD *)i < (unsigned __int8)*(_DWORD *)(a2 + 8) << 12;
+          *(_DWORD *)i < (unsigned __int8)LODWORD(a2->Information) << 12;
           i += 32LL )
     {
       ;
@@ -159,7 +159,7 @@ LABEL_22:
       v25[5] &= v26;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(v24);
+        KiRemoveSystemWorkPriorityKick((__int64)v24);
       }
     }
   }

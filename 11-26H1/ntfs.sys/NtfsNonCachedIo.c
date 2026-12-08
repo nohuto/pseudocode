@@ -70,8 +70,8 @@ __int64 __fastcall NtfsNonCachedIo(
   __int64 QuadPart; // r9
   __int64 v31; // rdx
   __int64 v32; // rdx
-  __int64 v33; // r12
-  __int64 v34; // r15
+  LARGE_INTEGER v33; // r12
+  LARGE_INTEGER v34; // r15
   _QWORD *v35; // rdx
   PIRP v36; // rax
   PIRP AssociatedIrp; // rax
@@ -159,7 +159,7 @@ __int64 __fastcall NtfsNonCachedIo(
   v74 = v15;
   if ( NtfsDiskAccountingEnabled )
   {
-    NtfsUpdateReadWriteDiskCounters(a1, (__int64)MasterIrp, a5);
+    NtfsUpdateReadWriteDiskCounters(a1, MasterIrp, a5);
     v11 = v77;
   }
   if ( *(_BYTE *)(a1 + 32) == 4 )
@@ -272,7 +272,7 @@ LABEL_69:
   {
     if ( !*(_QWORD *)(a3 + 280) )
     {
-      NtfsCreateInternalAttributeStream(a1, (__int64)&unk_1400641F0, 0LL);
+      NtfsCreateInternalAttributeStream(a1, (_CC_FILE_SIZES *)a3, 0, 0, (__int64)&unk_1400641F0, 0LL);
       if ( !*(_DWORD *)(a3 + 208) && !*(_DWORD *)(*(_QWORD *)(a3 + 184) + 268LL) )
       {
         NtfsAddScbToFspClose(a1, (_QWORD *)a3, 1, 0, 0LL);
@@ -317,9 +317,9 @@ LABEL_69:
     LODWORD(v69) = v32;
     BytesWritten = NtfsPrepareBuffers(a1, MasterIrp, a3, QuadPart, v69, v25, (int *)&v73, (__int64)v19);
     v71 = 1;
-    v33 = v19[2].QuadPart + BytesWritten;
-    v34 = v19[3].QuadPart;
-    v86 = v34;
+    v33.QuadPart = v19[2].QuadPart + BytesWritten;
+    v34 = v19[3];
+    v86 = v34.QuadPart;
     if ( (MasterIrp->Flags & 2) != 0 )
     {
       v35 = (_QWORD *)(*(_QWORD *)(v29 + 808) + 704LL * (HIDWORD(KeGetPcr()[1].LockArray) % NtfsNumberProcessors));
@@ -350,7 +350,7 @@ LABEL_69:
     {
       goto LABEL_116;
     }
-    if ( v33 >= v34 )
+    if ( v33.QuadPart >= v34.QuadPart )
     {
       if ( !v73 )
       {
@@ -380,7 +380,7 @@ LABEL_69:
         {
           *(_QWORD *)(*(_QWORD *)(v29 + 5512) + 8LL) = *(_QWORD *)(v42 + 48);
         }
-        v34 = v86;
+        v34.QuadPart = v86;
       }
       goto LABEL_116;
     }
@@ -411,7 +411,7 @@ LABEL_69:
       CurrentStackLocation[-1].Control = -32;
       --v38->CurrentLocation;
       --v38->Tail.Overlay.CurrentStackLocation;
-      NtfsPreProcessIo(a1, (__int64)MasterIrp, 1u);
+      NtfsPreProcessIo(a1, MasterIrp, 1u);
 LABEL_116:
       v36 = v79;
     }
@@ -446,7 +446,7 @@ LABEL_117:
       v49 = v70;
       if ( !v70 )
       {
-        if ( v33 >= v34 )
+        if ( v33.QuadPart >= v34.QuadPart )
         {
           goto LABEL_130;
         }
@@ -514,7 +514,7 @@ LABEL_161:
     }
     else
     {
-      if ( v33 < v34 )
+      if ( v33.QuadPart < v34.QuadPart )
       {
         goto LABEL_160;
       }
@@ -533,14 +533,14 @@ LABEL_162:
       }
       if ( BYTE4(v19[13].QuadPart) )
       {
-        v57 = NtfsFinishBuffers(a1, (__int64)MasterIrp, a3, v19[2].QuadPart, BytesWritten, v73, (__int64)v19);
+        v57 = NtfsFinishBuffers(a1, MasterIrp, a3, v19[2].QuadPart, BytesWritten, v73, (__int64)v19);
         if ( v57 < 0 )
         {
           MasterIrp->IoStatus.Status = v57;
         }
       }
       v58 = MasterIrp->IoStatus.Status;
-      if ( v58 < 0 || v33 >= v34 )
+      if ( v58 < 0 || v33.QuadPart >= v34.QuadPart )
       {
 LABEL_179:
         v25 = a6;
@@ -577,7 +577,7 @@ LABEL_174:
   if ( v61 >= 0 && (unsigned int)(v61 - 1073741834) > 1 && (*(_DWORD *)(a3 + 512) & 8) != 0 && *(_BYTE *)(a1 + 32) == 3 )
   {
     v62 = v77;
-    if ( !NtfsVerifyAndRevertUsaBlock(a1, a3, (__int64)MasterIrp, 0LL, 0, v77, v19[2].QuadPart) )
+    if ( !NtfsVerifyAndRevertUsaBlock(a1, a3, MasterIrp, 0LL, 0, v77, v19[2].QuadPart) )
     {
       NtfsFixDataError(a1, a3, MasterIrp, v19[2].QuadPart, v62, BytesWritten_4, v25);
     }
@@ -646,7 +646,7 @@ LABEL_198:
   }
   if ( v50 != STATUS_PENDING )
   {
-    NtfsDeallocateCompressionBuffer(a1, (__int64)MasterIrp, (__int64)v19, 0);
+    NtfsDeallocateCompressionBuffer(a1, MasterIrp, (__int64)v19, 0);
     NtfsFreeToPerProcessorLookasideList(NtfsCompressCtxLookasideList, (__int64)v19);
   }
   if ( v70 && v50 >= 0 )

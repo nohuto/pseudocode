@@ -121,7 +121,7 @@ LABEL_57:
          &v58) >= 0 )
   {
     *(_QWORD *)v53 = 0LL;
-    Related = GetRelatedItem<IDelegateItem>((__int64)v48, v11, v12);
+    Related = GetRelatedItem<IDelegateItem>(v48, v11, v12);
     v8 = Related;
     if ( Related < 0 )
     {
@@ -309,7 +309,7 @@ LABEL_26:
         goto LABEL_23;
       }
       *(_QWORD *)v52 = 0LL;
-      v28 = GetRelatedItem<IDelegateItem>((__int64)v51, v26, v27);
+      v28 = GetRelatedItem<IDelegateItem>((struct IShellItem *)v51, v26, v27);
       v8 = v28;
       if ( v28 < 0 )
       {

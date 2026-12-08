@@ -18,7 +18,7 @@ void __fastcall ExpSetResourceOwnerPointerEx(ULONG_PTR BugCheckParameter1, ULONG
 {
   struct _KTHREAD *CurrentThread; // rbx
   int v7; // r13d
-  __int64 v8; // r15
+  ULONG_PTR v8; // r15
   __int64 v9; // rax
   __int64 v10; // r15
   unsigned __int64 v11; // rcx
@@ -27,7 +27,7 @@ void __fastcall ExpSetResourceOwnerPointerEx(ULONG_PTR BugCheckParameter1, ULONG
   unsigned int ThreadResourceHint; // eax
   unsigned __int64 v15; // r8
   struct _SINGLE_LIST_ENTRY *v16; // r9
-  __int64 v17; // r14
+  ULONG_PTR v17; // r14
   struct _KTHREAD *v18; // rcx
   unsigned __int64 v19; // rdx
   __int64 v20; // rcx
@@ -62,7 +62,7 @@ void __fastcall ExpSetResourceOwnerPointerEx(ULONG_PTR BugCheckParameter1, ULONG
   {
     v42 = *(_DWORD *)(BugCheckParameter1 + 56);
     v39 = v42;
-    if ( ExpResourceEnforcesOwnershipTransfer(BugCheckParameter1)
+    if ( ExpResourceEnforcesOwnershipTransfer((PERESOURCE)BugCheckParameter1)
       && *(struct _KTHREAD **)(BugCheckParameter1 + 48) != CurrentThread )
     {
       KeBugCheckEx(0xE3u, BugCheckParameter1, (ULONG_PTR)CurrentThread, *(_QWORD *)(BugCheckParameter1 + 16), 5uLL);
@@ -140,7 +140,7 @@ LABEL_5:
         v8 = 0LL;
       }
     }
-    ThreadResourceHint = ExpGetThreadResourceHint((__int64)CurrentThread);
+    ThreadResourceHint = ExpGetThreadResourceHint(CurrentThread);
     v17 = BugCheckParameter1 + 48;
     v18 = *(struct _KTHREAD **)(BugCheckParameter1 + 48);
     if ( v18 != CurrentThread )

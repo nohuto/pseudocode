@@ -15,7 +15,7 @@ void __fastcall wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShel
         _QWORD *a1)
 {
   void (__fastcall *v2)(_QWORD); // rax
-  CWin32ApplicationView *v3; // rbx
+  struct IUnknown *v3; // rbx
   CWin32ApplicationView *v4; // rsi
   __int128 v5; // [rsp+20h] [rbp-18h]
   _QWORD *v6; // [rsp+40h] [rbp+8h] BYREF
@@ -30,9 +30,9 @@ void __fastcall wil::unique_winrt_event_token_cx<WindowsInternal::ComposableShel
     else
     {
       v6 = a1;
-      v3 = (CWin32ApplicationView *)_lambda_6817ab8103f3167592b67d220c4dea03_::operator()(&v6);
-      v4 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v3);
-      __abi_winrt_ptr_dtor(v3);
+      v3 = (struct IUnknown *)_lambda_6817ab8103f3167592b67d220c4dea03_::operator()(&v6);
+      v4 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(v3);
+      __abi_winrt_ptr_dtor((CWin32ApplicationView *)v3);
       if ( v4 )
       {
         ((void (__fastcall *)(char *, _QWORD))a1[2])((char *)v4 + *((int *)a1 + 6), *a1);

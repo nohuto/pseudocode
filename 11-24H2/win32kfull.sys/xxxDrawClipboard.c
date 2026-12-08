@@ -18,7 +18,7 @@ void __fastcall xxxDrawClipboard(struct tagWINDOWSTATION *a1, __int64 a2)
 {
   struct tagTHREADINFO *v3; // rax
   __int64 v4; // rdx
-  _QWORD *v5; // r8
+  HDC v5; // r8
   __int64 v6; // rdx
   struct tagWND *i; // rdi
   __int64 v8; // rcx
@@ -38,12 +38,12 @@ void __fastcall xxxDrawClipboard(struct tagWINDOWSTATION *a1, __int64 a2)
     v4 = *((_QWORD *)a1 + 13);
     *((_QWORD *)a1 + 11) = v3;
     Win32HM_LockIntoThread<0>((__int64)v3, v4, &BugCheckParameter3);
-    v5 = (_QWORD *)*((_QWORD *)a1 + 14);
+    v5 = (HDC)*((_QWORD *)a1 + 14);
     if ( v5 )
     {
-      v5 = (_QWORD *)*v5;
+      v5 = *(HDC *)v5;
     }
-    xxxSendNotifyMessage(*((_QWORD *)a1 + 13), 776LL, v5, 0LL, 1);
+    xxxSendNotifyMessage(*((struct tagTHREADINFO ***)a1 + 13), 0x308u, v5, 0LL, 1);
     *((_QWORD *)a1 + 11) = 0LL;
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(&BugCheckParameter3, v6);
   }

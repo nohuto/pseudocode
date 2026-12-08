@@ -93,7 +93,7 @@ void __fastcall ST_STORE<SM_TRAITS>::StReleaseRegion(__int64 a1, unsigned int a2
     {
       *(_DWORD *)(a1 + 2216) = 0;
       *(_DWORD *)(a1 + 2232) |= 1u;
-      SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(*(_QWORD *)(a1 + 800), a1 + 2200, 6);
+      SMKM_STORE<SM_TRAITS>::SmStWorkItemQueue(*(_QWORD *)(a1 + 800), (struct _IO_STATUS_BLOCK *)(a1 + 2200), 6);
     }
   }
 }

@@ -13,6 +13,6 @@ __int64 __fastcall NtUserCreateActivationObject(__int64 a1, __int64 a2, _QWORD *
 
   Luid = 0LL;
   ZwAllocateLocallyUniqueId(&Luid);
-  RtlWriteULong64ToUser(a3, *(_QWORD *)&Luid);
+  RtlWriteULong64ToUser((WPP_TRACE_CONTROL_BLOCK *)a3, *(_QWORD *)&Luid);
   return 1LL;
 }

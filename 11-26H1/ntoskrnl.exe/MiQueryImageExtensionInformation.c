@@ -25,7 +25,7 @@ __int64 __fastcall MiQueryImageExtensionInformation(__int64 a1)
   ULONG_PTR v5; // r14
   unsigned __int64 v6; // r15
   ULONG_PTR v7; // rbx
-  struct _LIST_ENTRY **p_Blink; // r12
+  _KPROCESS *v8; // r12
   KIRQL v9; // r13
   __int64 v10; // rdx
   int v11; // ebx
@@ -82,8 +82,8 @@ LABEL_15:
   {
     v6 = MiGetImageExtensionBaseAddress(v4) + LODWORD(stru_140E2D510.LastXStateSaveDebugInfo);
     v7 = ((v6 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    p_Blink = &KeGetCurrentThread()->ApcState.Process[2].ReadyListHead.Blink;
-    v9 = MiLockWorkingSetShared((__int64)p_Blink);
+    v8 = (_KPROCESS *)((char *)KeGetCurrentThread()->ApcState.Process + 1024);
+    v9 = MiLockWorkingSetShared(v8);
     MiMakeSystemAddressValid(v7, (*(_DWORD *)(v5 + 48) >> 10) & 0x7F, v9, 0);
     if ( *(_QWORD *)v7 )
     {
@@ -91,9 +91,9 @@ LABEL_15:
                                     - ((*(unsigned int *)(v5 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v5 + 32) << 32)) << 12);
       v16 = 4096LL;
     }
-    MiUnlockPageTableInternal((__int64)p_Blink, ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+    MiUnlockPageTableInternal((__int64)v8, ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
     LOBYTE(v10) = v9;
-    MiUnlockWorkingSetShared((__int64)p_Blink, v10);
+    MiUnlockWorkingSetShared((__int64)v8, v10);
     v11 = 0;
 LABEL_12:
     if ( v11 >= 0 )

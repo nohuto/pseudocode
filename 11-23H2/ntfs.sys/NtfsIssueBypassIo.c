@@ -71,7 +71,7 @@ char __fastcall NtfsIssueBypassIo(_DEVICE_OBJECT *a1, _IRP *a2, char a3, __int64
   --a2->CurrentLocation;
   v8 = --a2->Tail.Overlay.CurrentStackLocation;
   v8->DeviceObject = a1;
-  NtfsDecodeFileObject(0LL, a4, (__int64)&v34, &v29, (__int64)&v27, (__int64)&v28, 0);
+  NtfsDecodeFileObject(0LL, (PFILE_OBJECT)a4, (__int64)&v34, &v29, (__int64)&v27, (__int64)&v28, 0);
   ByteOffset = v8->Parameters.Read.ByteOffset;
   v29 = ByteOffset;
   Length = v8->Parameters.Read.Length;
@@ -170,7 +170,7 @@ LABEL_16:
           v5->IoStatus.Information = (unsigned int)Length;
           if ( (unsigned int)v26 > (unsigned int)Length )
           {
-            NtfsFillIrpBuffer(v18, (__int64)v5, v26 - Length, Length, 0);
+            NtfsFillIrpBuffer(v18, v5, v26 - Length, Length, 0);
           }
         }
         else

@@ -19,7 +19,7 @@ __int64 __fastcall AttemptSequentialLogon(struct _WLSM_GLOBAL_CONTEXT *a1, void 
   BOOL IsBoundToConsole; // eax
   __int64 v8; // r8
   __int64 v9; // rdx
-  CUser *v10; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
   unsigned __int16 v11; // dx
   int v13; // [rsp+30h] [rbp+8h] BYREF
 
@@ -31,9 +31,9 @@ __int64 __fastcall AttemptSequentialLogon(struct _WLSM_GLOBAL_CONTEXT *a1, void 
     || !IsDifferentUserLoggedOn(a2, *(_DWORD *)(*((_QWORD *)a1 + 2) + 88LL), *(_DWORD *)(*((_QWORD *)a1 + 4) + 528LL)) )
   {
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
-      || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
-      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0
+      || WPP_GLOBAL_Control->Level < 5u )
     {
       return 1LL;
     }
@@ -46,11 +46,11 @@ __int64 __fastcall AttemptSequentialLogon(struct _WLSM_GLOBAL_CONTEXT *a1, void 
   {
     return 0LL;
   }
-  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+    && WPP_GLOBAL_Control->Level >= 5u )
   {
-    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x47u, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
+    WPP_SF_(WPP_GLOBAL_Control->Logger, 0x47u, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
   }
   v8 = *((_QWORD *)a1 + 4);
   v9 = *((_QWORD *)a1 + 2);
@@ -60,13 +60,13 @@ __int64 __fastcall AttemptSequentialLogon(struct _WLSM_GLOBAL_CONTEXT *a1, void 
   {
     *(_DWORD *)(*((_QWORD *)a1 + 1) + 92LL) = 1;
     v10 = WPP_GLOBAL_Control;
-    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
-      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v11 = 72;
 LABEL_19:
-      WPP_SF_(*((_QWORD *)v10 + 2), v11, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
+      WPP_SF_(v10->Logger, v11, (__int64)&WPP_09b6aa1ab9b83da2f2b4d4011707008f_Traceguids);
     }
   }
   return 1LL;

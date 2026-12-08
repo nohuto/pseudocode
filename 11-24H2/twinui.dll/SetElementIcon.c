@@ -19,7 +19,7 @@ __int64 __fastcall SetElementIcon(struct DirectUI::Element *a1, unsigned __int16
   v3 = a2;
   v4 = DirectUI::RelPixToPixel((DirectUI *)0x1E);
   phico = 0LL;
-  v5 = LoadIconWithScaleDown(&_ImageBase, (PCWSTR)v3, v4, v4, &phico);
+  v5 = LoadIconWithScaleDown((HINSTANCE)&_ImageBase, (PCWSTR)v3, v4, v4, &phico);
   if ( v5 >= 0 )
   {
     SetElementHIcon(a1, phico);

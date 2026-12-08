@@ -27,7 +27,7 @@ __int64 __fastcall NtfsSetDaxAllocAlignmentHint(__int64 a1, _IRP *a2)
   int v9; // ecx
   __int64 v10; // r8
   ULONG v11; // edx
-  unsigned int v12; // ecx
+  ULONG v12; // ecx
   ULONG Flags; // ecx
   ULONG v14; // r8d
   int v15; // eax
@@ -60,7 +60,7 @@ __int64 __fastcall NtfsSetDaxAllocAlignmentHint(__int64 a1, _IRP *a2)
   Options = CurrentStackLocation->Parameters.Create.Options;
   if ( (unsigned int)NtfsDecodeFileObject(
                        v3,
-                       (__int64)CurrentStackLocation->FileObject,
+                       CurrentStackLocation->FileObject,
                        (__int64)&v28,
                        &v27,
                        (__int64)v29,

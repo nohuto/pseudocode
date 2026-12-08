@@ -81,7 +81,7 @@ void __fastcall CHardwareButtonFlyout::RespondToAudioChangeNotification(
     if ( v14 )
     {
       DirectUI::Element::SetContentString(v17, (__int64)&unk_1804E4934);
-      LoadStringW(&_ImageBase, 0x2267u, Buffer, 8);
+      LoadStringW((HINSTANCE)&_ImageBase, 0x2267u, Buffer, 8);
       CHardwareButtonFlyout::RaiseUIAutomationNotificationEvent(
         v18,
         *((struct DirectUI::Element **)this + 41),
@@ -91,13 +91,13 @@ void __fastcall CHardwareButtonFlyout::RespondToAudioChangeNotification(
     else
     {
       DirectUI::Element::SetContentString(v17, (__int64)v23);
-      LoadStringW(&_ImageBase, 0x2268u, Buffer, 8);
+      LoadStringW((HINSTANCE)&_ImageBase, 0x2268u, Buffer, 8);
     }
     DirectUI::Element::SetAccValue(*((_QWORD *)this + 41), (__int64)Buffer);
   }
   if ( v13 )
   {
-    LoadStringW(&_ImageBase, 0x2269u, v24, 16);
+    LoadStringW((HINSTANCE)&_ImageBase, 0x2269u, v24, 16);
     memset_0(v26, 0, sizeof(v26));
     StringCchPrintfW(v26, 64LL, v24, v8);
     DirectUI::Element::SetAccValue((__int64)v13, (__int64)v26);

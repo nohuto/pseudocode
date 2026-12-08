@@ -29,7 +29,7 @@ __int64 __fastcall CControlCenterExperienceManager::Close(CControlCenterExperien
   unsigned int v10; // edi
   int v12; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v14; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v14; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = *((_QWORD *)this + 47);
   if ( v2 )
@@ -101,10 +101,10 @@ __int64 __fastcall CControlCenterExperienceManager::Close(CControlCenterExperien
   {
     if ( *((_QWORD *)this + 92) )
     {
-      v14 = 0LL;
+      v14.lpVtbl = 0LL;
       v9 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::Experience::IToastCenterExperienceManager>::As<Windows::Internal::Shell::Experience::IBaseExperienceManager>(
              (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 55,
-             &v14);
+             (__int64 *)&v14);
       v10 = v9;
       if ( v9 < 0 )
       {
@@ -113,12 +113,14 @@ __int64 __fastcall CControlCenterExperienceManager::Close(CControlCenterExperien
           411LL,
           (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp",
           (const char *)(unsigned int)v9);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
         return v10;
       }
-      (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v14 + 72LL))(v14, *((_QWORD *)this + 92));
+      (*((void (__fastcall **)(IUnknownVtbl *, _QWORD))v14.lpVtbl->QueryInterface + 9))(
+        v14.lpVtbl,
+        *((_QWORD *)this + 92));
       *((_QWORD *)this + 92) = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
     }
     if ( *((_QWORD *)this + 93) )
     {
@@ -128,7 +130,7 @@ __int64 __fastcall CControlCenterExperienceManager::Close(CControlCenterExperien
   }
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 81);
   _revoke___event_revoker_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIShellViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAXXZ((__int64 *)this + 83);
-  v14 = 0LL;
+  v14.lpVtbl = 0LL;
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 80, &v14);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
   if ( *((_DWORD *)this + 144) )

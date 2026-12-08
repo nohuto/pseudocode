@@ -45,12 +45,12 @@ void __fastcall lambda_201adf67891f12ccd8a16b46f471aeff_::operator()(_QWORD *a1)
     (struct CFrameApplicationPresentation *)a1[1],
     0LL,
     **(_QWORD **)(a1[1] + 112LL));
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 4u )
   {
     v4 = *(_DWORD *)(a1[1] + 48LL);
     v5 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 32LL))(*a1);
     v6 = v4;
-    WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xEu, &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids, v5, v6);
+    WPP_SF_qd(WPP_GLOBAL_Control->Logger, 0xEu, &WPP_2c90db7e24993e53cb0c5ea1cdf0809e_Traceguids, v5, v6);
   }
   ReleaseSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
   ShowWindowAsync(*(HWND *)(a1[1] + 128LL), 0);

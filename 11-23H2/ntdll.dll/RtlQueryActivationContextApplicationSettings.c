@@ -51,7 +51,7 @@ NTSTATUS RtlQueryActivationContextApplicationSettings(
   {
     return STATUS_INVALID_PARAMETER;
   }
-  ActivationContextData = RtlpGetActivationContextData(1, (__int64)ActivationContext, 0LL, &v19);
+  ActivationContextData = RtlpGetActivationContextData(1, ActivationContext, 0LL, &v19);
   if ( ActivationContextData < 0 )
   {
     goto LABEL_6;

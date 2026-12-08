@@ -14,9 +14,9 @@
  *     MmGetSessionIdEx
  */
 
-__int64 __fastcall MiLockDynamicMemoryExclusive(__int64 a1, __int64 a2)
+__int64 __fastcall MiLockDynamicMemoryExclusive(__int64 a1, struct _KTHREAD *a2)
 {
-  volatile signed __int32 *v2; // rdi
+  __int64 v2; // rdi
   struct _KTHREAD *CurrentThread; // rsi
   __int64 v4; // rbx
   __int64 result; // rax
@@ -28,14 +28,13 @@ __int64 __fastcall MiLockDynamicMemoryExclusive(__int64 a1, __int64 a2)
   int SessionId; // eax
   unsigned int v12; // [rsp+30h] [rbp+8h]
 
-  --*(_WORD *)(a2 + 486);
-  v2 = (volatile signed __int32 *)(a1 + 216);
+  --a2->SpecialApcDisable;
+  v2 = a1 + 216;
   CurrentThread = KeGetCurrentThread();
   v4 = 0LL;
   _disable();
   LODWORD(result) = CurrentThread->AbEntrySummary;
-  if ( CurrentThread->AbEntrySummary
-    || (result = KiAbTryReclaimOrphanedEntries(a1, (__int64)CurrentThread), (_DWORD)result) )
+  if ( CurrentThread->AbEntrySummary || (result = KiAbTryReclaimOrphanedEntries(a1, CurrentThread), (_DWORD)result) )
   {
     _BitScanForward(&v6, result);
     v12 = v6;
@@ -54,12 +53,12 @@ __int64 __fastcall MiLockDynamicMemoryExclusive(__int64 a1, __int64 a2)
       while ( v10 != v9 );
       if ( (v9 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
     _enable();
     v4 = (__int64)(&CurrentThread[1].Process + 12 * v12);
-    if ( (unsigned __int64)v2 - qword_140C65AA8 < 0x8000000000LL )
+    if ( (unsigned __int64)(v2 - qword_140C65AA8) < 0x8000000000LL )
     {
       SessionId = MmGetSessionIdEx((__int64)CurrentThread->ApcState.Process);
     }
@@ -68,12 +67,12 @@ __int64 __fastcall MiLockDynamicMemoryExclusive(__int64 a1, __int64 a2)
       SessionId = -1;
     }
     *(_DWORD *)(v4 + 8) = SessionId;
-    result = (unsigned __int64)v2 & 0x7FFFFFFFFFFFFFFCLL;
-    *(_QWORD *)v4 = (unsigned __int64)v2 & 0x7FFFFFFFFFFFFFFCLL;
+    result = v2 & 0x7FFFFFFFFFFFFFFCLL;
+    *(_QWORD *)v4 = v2 & 0x7FFFFFFFFFFFFFFCLL;
   }
-  if ( _interlockedbittestandset64(v2, 0LL) )
+  if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {
-    result = ExfAcquirePushLockExclusiveEx(v2, v4, v2);
+    result = ExfAcquirePushLockExclusiveEx((unsigned __int64 *)v2, (__int64 *)v4, v2);
   }
   if ( v4 )
   {

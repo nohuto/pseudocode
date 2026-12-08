@@ -50,7 +50,7 @@ char __fastcall NtfsLockSystemFilePages(_LIST_ENTRY *a1, __int64 a2)
     return 0;
   }
   *(_QWORD *)(*(_QWORD *)(a2 + 288) + 48LL) = NtfsLockFileRange(a1, a2, 0LL, *(_DWORD *)(a2 + 32));
-  NtfsRepairGetVolumeId((__int64)a1, *(_QWORD *)(a2 + 192), 0, (__int64)&UnicodeString, v12);
+  NtfsRepairGetVolumeId((__int64)a1, *(_QWORD *)(a2 + 192), 0, &UnicodeString, v12);
   v6 = NtfsSystemFileName(*v4);
   v7 = (char *)&NtfsUnknownFile;
   if ( v6 )

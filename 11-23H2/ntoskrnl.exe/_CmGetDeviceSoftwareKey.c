@@ -41,7 +41,7 @@ __int64 __fastcall CmGetDeviceSoftwareKey(__int64 a1, const WCHAR *a2, wchar_t *
   Handle = 0LL;
   v19 = 0;
   DestinationString = 0LL;
-  DeviceRegProp = CmGetDeviceRegProp(a1, (_DWORD)a2, 0, 10, (__int64)&v19, (__int64)a3, (__int64)&v18, 0);
+  DeviceRegProp = CmGetDeviceRegProp(a1, a2, 0LL, 10, (GUID *)&v19, a3, &v18, 0);
   if ( DeviceRegProp == -1073741275 )
   {
     if ( a5 == 1 )
@@ -51,12 +51,12 @@ __int64 __fastcall CmGetDeviceSoftwareKey(__int64 a1, const WCHAR *a2, wchar_t *
       ExAcquireResourceExclusiveLite(*(PERESOURCE *)(a1 + 240), 1u);
       v19 = 0;
       v18 = 88;
-      DeviceRegProp = CmGetDeviceRegProp(a1, (_DWORD)a2, 0, 10, (__int64)&v19, (__int64)a3, (__int64)&v18, 0);
+      DeviceRegProp = CmGetDeviceRegProp(a1, a2, 0LL, 10, (GUID *)&v19, a3, &v18, 0);
       if ( DeviceRegProp == -1073741275 )
       {
         v18 = 78;
         v19 = 0;
-        v11 = CmGetDeviceRegProp(a1, (_DWORD)a2, 0, 9, (__int64)&v19, (__int64)v24, (__int64)&v18, 0);
+        v11 = CmGetDeviceRegProp(a1, a2, 0LL, 9, (GUID *)&v19, v24, &v18, 0);
         DeviceRegProp = v11;
         if ( v11 == -1073741275 )
         {

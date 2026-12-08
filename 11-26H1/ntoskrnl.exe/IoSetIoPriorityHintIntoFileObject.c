@@ -16,7 +16,7 @@ __int64 __fastcall IoSetIoPriorityHintIntoFileObject(__int64 a1, unsigned int a2
   {
     return 3221225485LL;
   }
-  result = IopAllocateFileObjectExtension(a1, &v4, 0);
+  result = IopAllocateFileObjectExtension((PFILE_OBJECT)a1, &v4, 0);
   if ( (int)result >= 0 )
   {
     *((_DWORD *)v4 + 22) = a2 + 1;

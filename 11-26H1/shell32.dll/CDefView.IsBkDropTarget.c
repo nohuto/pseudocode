@@ -15,14 +15,14 @@
 
 _BOOL8 __fastcall CDefView::IsBkDropTarget(CDefView *this, struct IDropTarget *a2)
 {
-  __int64 *v2; // rsi
+  struct IUnknownVtbl **v2; // rsi
   BOOL v4; // ebx
-  __int64 v5; // rcx
+  struct IUnknownVtbl *v5; // rcx
   int v7; // [rsp+30h] [rbp-38h] BYREF
   __int128 v8; // [rsp+38h] [rbp-30h] BYREF
   struct tagPOINT v9; // [rsp+48h] [rbp-20h] BYREF
 
-  v2 = (__int64 *)((char *)this + 1272);
+  v2 = (struct IUnknownVtbl **)((char *)this + 1272);
   if ( (*((char *)this + 864) >= 0 || (unsigned int)IListControl_GetItemCount(*v2, 1LL))
     && (v9 = 0LL, v7 = 0, !(unsigned int)CDefView::_GetInsertPoint((struct IViewSettings **)this - 3, &v9))
     && (int)CDefView::GetInsertMark((CDefView *)((char *)this + 8), &v7) < 0
@@ -33,7 +33,8 @@ _BOOL8 __fastcall CDefView::IsBkDropTarget(CDefView *this, struct IDropTarget *a
     {
       if ( (unsigned int)CDefView::_GetDropPoint((CDefView *)((char *)this - 24), &v9) )
       {
-        (*(void (__fastcall **)(__int64, __int64, struct tagPOINT *, __int64, struct tagPOINT *))(*(_QWORD *)*v2 + 112LL))(
+        (*((void (__fastcall **)(struct IUnknownVtbl *, __int64, struct tagPOINT *, __int64, struct tagPOINT *))(*v2)->QueryInterface
+         + 14))(
           *v2,
           2LL,
           &v9,
@@ -42,7 +43,8 @@ _BOOL8 __fastcall CDefView::IsBkDropTarget(CDefView *this, struct IDropTarget *a
         v5 = *v2;
         v8 = 0LL;
         v4 = 0;
-        if ( (*(int (__fastcall **)(__int64, struct tagPOINT *, _QWORD, __int128 *))(*(_QWORD *)v5 + 120LL))(
+        if ( (*((int (__fastcall **)(struct IUnknownVtbl *, struct tagPOINT *, _QWORD, __int128 *))v5->QueryInterface
+              + 15))(
                v5,
                &v9,
                0LL,
@@ -52,7 +54,7 @@ _BOOL8 __fastcall CDefView::IsBkDropTarget(CDefView *this, struct IDropTarget *a
           {
             v4 = *((_DWORD *)this + 137) == 0;
           }
-          SafeRelease<IUpdatableItemSet>((__int64 *)&v8);
+          SafeRelease<IUpdatableItemSet>((IUnknown *)&v8);
         }
       }
     }

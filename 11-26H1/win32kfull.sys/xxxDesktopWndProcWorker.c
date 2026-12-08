@@ -32,7 +32,7 @@ __int64 __fastcall xxxDesktopWndProcWorker(struct tagWND *a1, unsigned int a2, _
 {
   __int64 v8; // rdx
   __int64 v9; // rcx
-  int v11; // r8d
+  __int64 v11; // r8
   struct tagWND *i; // rbx
   __int64 v13; // rax
   __int64 v14; // rdx
@@ -74,7 +74,7 @@ __int64 __fastcall xxxDesktopWndProcWorker(struct tagWND *a1, unsigned int a2, _
     {
 LABEL_5:
       v11 = a3;
-      return xxxDefWindowProc((int)a1, a2, v11, a4);
+      return xxxDefWindowProc((HWND)a1, a2, (HWND)v11, a4);
     }
     return 0LL;
   }
@@ -85,17 +85,17 @@ LABEL_5:
       switch ( a2 )
       {
         case 0x112u:
-          v11 = 61760;
+          v11 = 61760LL;
           if ( a3 == 61760 )
           {
-            return xxxDefWindowProc((int)a1, a2, v11, a4);
+            return xxxDefWindowProc((HWND)a1, a2, (HWND)v11, a4);
           }
           break;
         case 0x128u:
           return xxxDWP_UpdateUIState((struct tagWND **)a1, a3, a4);
         case 0x203u:
           a2 = 274;
-          LODWORD(a3) = 61744;
+          a3 = 61744LL;
           goto LABEL_5;
         case 0x30Fu:
           goto LABEL_48;
@@ -154,7 +154,7 @@ LABEL_48:
     switch ( a2 )
     {
       case 0x15u:
-        xxxRedrawWindow(a1, 0LL, 0LL, 133LL);
+        xxxRedrawWindow(a1, 0LL, 0LL, 133);
         break;
       case 0x3Au:
         LODWORD(v37[0]) = 0x20000;

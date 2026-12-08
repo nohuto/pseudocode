@@ -13,26 +13,28 @@
  */
 
 __int64 __fastcall wil::QueryFullProcessImageNameW<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
-        __int64 a1)
+        __int64 a1,
+        __int64 a2,
+        __int64 a3)
 {
-  __int64 v1; // rax
-  LPVOID *v2; // r9
-  _DWORD v4[4]; // [rsp+20h] [rbp-B8h] BYREF
-  __int128 v5; // [rsp+30h] [rbp-A8h] BYREF
-  __int64 v6; // [rsp+40h] [rbp-98h] BYREF
-  _BYTE v7[136]; // [rsp+50h] [rbp-88h] BYREF
-  __int64 v8; // [rsp+E0h] [rbp+8h] BYREF
+  __int64 v3; // rax
+  LPVOID *v4; // r9
+  _DWORD v6[4]; // [rsp+20h] [rbp-B8h] BYREF
+  __int128 v7; // [rsp+30h] [rbp-A8h] BYREF
+  struct tagRECT v8; // [rsp+40h] [rbp-98h] BYREF
+  _BYTE v9[136]; // [rsp+50h] [rbp-88h] BYREF
+  __int64 v10; // [rsp+E0h] [rbp+8h] BYREF
 
-  v8 = a1;
-  v4[0] = 0;
-  v5 = *(_OWORD *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
-                    &v6,
-                    (__int64)&v8,
-                    (__int64)v4);
-  v1 = wistd::function<long (unsigned short *,unsigned __int64,unsigned __int64 *)>::function<long (unsigned short *,unsigned __int64,unsigned __int64 *)>(
-         (__int64)v7,
-         &v5);
+  v10 = a1;
+  v6[0] = 0;
+  v7 = *(_OWORD *)_lambda_6b6168dda817c5975ee7d3438d2331fe_::_lambda_6b6168dda817c5975ee7d3438d2331fe_(
+                    &v8,
+                    (__int64)&v10,
+                    (__int64)v6);
+  v3 = wistd::function<long (unsigned short *,unsigned __int64,unsigned __int64 *)>::function<long (unsigned short *,unsigned __int64,unsigned __int64 *)>(
+         (__int64)v9,
+         &v7);
   return wil::AdaptFixedSizeToAllocatedResult<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
-           v2,
-           v1);
+           v4,
+           v3);
 }

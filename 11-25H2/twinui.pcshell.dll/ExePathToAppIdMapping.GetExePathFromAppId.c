@@ -37,7 +37,7 @@ __int64 __fastcall ExePathToAppIdMapping::GetExePathFromAppId(__int64 a1, __int6
     }
     if ( std::_Traits_equal<std::char_traits<unsigned short>>(v8, a3[2], v7, i[10]) )
     {
-      std::wstring::wstring(a2, (__int64)(v9 + 4));
+      std::wstring::wstring(a2, (_RTL_CRITICAL_SECTION *)(v9 + 4));
       goto LABEL_18;
     }
     v10 = v9[2];

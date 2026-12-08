@@ -20,7 +20,7 @@ __int64 __fastcall DelayedTileActivationCallSite::QueryService(
   unsigned int v4; // ebx
   __int64 v5; // rax
   void **v6; // r9
-  __int64 v7; // r10
+  const struct _GUID *v7; // r10
   __int64 v8; // r11
   int CanCastTo; // edi
   _QWORD *v10; // r9
@@ -37,7 +37,7 @@ __int64 __fastcall DelayedTileActivationCallSite::QueryService(
   __int64 v22; // r11
   __int64 v23; // rax
   void **v24; // r9
-  __int64 v25; // r10
+  const struct _GUID *v25; // r10
   __int64 v26; // r11
   const struct _GUID *v27; // r10
   const struct _GUID *v28; // r10
@@ -150,7 +150,7 @@ LABEL_13:
     {
       v20 = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectWithSite,IServiceProvider,IUpdateViewValueSet,Microsoft::WRL::FtmBase>::CanCastTo(
               (__int64)this - 8,
-              (__int64)a3,
+              a3,
               a4);
       if ( v20 == -2147467262 )
       {

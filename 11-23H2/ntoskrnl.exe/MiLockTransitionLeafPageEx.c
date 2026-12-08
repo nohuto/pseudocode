@@ -155,7 +155,7 @@ __int64 __fastcall MiLockTransitionLeafPageEx(ULONG_PTR BugCheckParameter2, _BYT
           SchedulerAssist[5] &= v18;
           if ( v19 )
           {
-            KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+            KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
@@ -187,7 +187,7 @@ __int64 __fastcall MiLockTransitionLeafPageEx(ULONG_PTR BugCheckParameter2, _BYT
             v25[5] &= v24;
             if ( v19 )
             {
-              KiRemoveSystemWorkPriorityKick(v23);
+              KiRemoveSystemWorkPriorityKick((__int64)v23);
             }
           }
         }

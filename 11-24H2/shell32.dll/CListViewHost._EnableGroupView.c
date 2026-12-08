@@ -26,7 +26,7 @@ void __fastcall CListViewHost::_EnableGroupView(CListViewHost *this)
       (*(void (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 114) + 768LL))(*((_QWORD *)this + 114), 1LL);
     }
   }
-  SafeRelease<IViewSettings>((__int64 *)this + 140);
+  SafeRelease<IViewSettings>((IUnknown *)this + 140);
   if ( (unsigned int)CListViewHost::_IsMultiValueGrouped(this) )
   {
     (***((void (__fastcall ****)(_QWORD, GUID *, char *))this + 117))(

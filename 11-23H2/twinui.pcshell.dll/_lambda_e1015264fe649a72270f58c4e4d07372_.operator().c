@@ -17,22 +17,22 @@ void __fastcall lambda_e1015264fe649a72270f58c4e4d07372_::operator()(__int64 a1,
 {
   std::_Ref_count_base *v4; // rdi
   int v5; // eax
-  __int64 v6; // rbx
+  PVOID Ptr; // rbx
   int v7; // eax
   std::_Ref_count_base *v8[2]; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+8h]
-  __int64 v10; // [rsp+48h] [rbp+18h] BYREF
-  __int64 v11; // [rsp+50h] [rbp+20h] BYREF
+  RTL_SRWLOCK v10; // [rsp+48h] [rbp+18h] BYREF
+  RTL_SRWLOCK v11; // [rsp+50h] [rbp+20h] BYREF
 
-  v11 = a3;
-  v10 = a2;
+  v11.Ptr = (PVOID)a3;
+  v10.Ptr = (PVOID)a2;
   *(_OWORD *)v8 = 0LL;
   std::_Ptr_base<CAppThumbnailWindow>::_Construct_from_weak<CAppThumbnailWindow>((__int64)v8, a1);
   v4 = v8[0];
   if ( v8[0] )
   {
-    v11 = 0LL;
-    v5 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v8[0] + 6))(
+    v11.Ptr = 0LL;
+    v5 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, RTL_SRWLOCK *))v8[0] + 6))(
            *((_QWORD *)v8[0] + 6),
            &GUID_53f5ca0b_158f_4124_900c_057158060b27,
            &v11);
@@ -47,10 +47,10 @@ void __fastcall lambda_e1015264fe649a72270f58c4e4d07372_::operator()(__int64 a1,
     }
     winrt::Windows::Internal::Shell::implementation::RemoteDesktopCollection::Get(
       *((PSRWLOCK *)v4 + 7),
-      &v10,
+      (__int64 *)&v10,
       (__int64 *)(a1 + 16));
-    v6 = v10;
-    v7 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v11 + 160LL))(v11, v10, 1LL);
+    Ptr = v10.Ptr;
+    v7 = (*(__int64 (__fastcall **)(PVOID, PVOID, __int64))(*(_QWORD *)v11.Ptr + 160LL))(v11.Ptr, v10.Ptr, 1LL);
     if ( v7 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -61,11 +61,11 @@ void __fastcall lambda_e1015264fe649a72270f58c4e4d07372_::operator()(__int64 a1,
         (int)v8[0]);
     }
     winrt::event_revoker<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::revoke((__int64)v4 + 72);
-    if ( v6 )
+    if ( Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v10);
     }
-    if ( v11 )
+    if ( v11.Ptr )
     {
       winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v11);
     }

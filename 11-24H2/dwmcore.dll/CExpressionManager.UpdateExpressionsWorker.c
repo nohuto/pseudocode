@@ -103,7 +103,7 @@ void __fastcall CExpressionManager::UpdateExpressionsWorker(CExpressionManager *
         goto LABEL_13;
       }
       v8 = *(bool (__fastcall **)(__int64, int))(*(_QWORD *)v7 + 64LL);
-      if ( (char *)v8 == (char *)&CExpression::IsOfType )
+      if ( v8 == CExpression::IsOfType )
       {
         if ( CBaseExpression::IsOfType((__int64)v7, 90) )
         {

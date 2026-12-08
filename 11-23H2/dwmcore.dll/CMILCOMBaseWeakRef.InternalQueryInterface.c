@@ -7,7 +7,10 @@
  *     ?InternalQueryInterface@?$CMILCOMBaseT@VIUnknownWeakRefSource@@@@IEAAJAEBU_GUID@@PEAPEAX@Z
  */
 
-__int64 __fastcall CMILCOMBaseWeakRef::InternalQueryInterface(CMILCOMBaseWeakRef *this, struct _GUID *a2, void **a3)
+__int64 __fastcall CMILCOMBaseWeakRef::InternalQueryInterface(
+        CMILCOMBaseWeakRef *this,
+        const struct _GUID *a2,
+        void **a3)
 {
   __int64 result; // rax
   __int64 v4; // rax

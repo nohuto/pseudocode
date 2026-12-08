@@ -55,7 +55,7 @@ __int64 __fastcall CApplicationManager::DisableApplicationVisibilityOverride(
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v15);
     }
   }
-  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 )
+  if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 )
   {
     v11 = 0LL;
     v12 = 0LL;
@@ -66,18 +66,12 @@ __int64 __fastcall CApplicationManager::DisableApplicationVisibilityOverride(
     v13 = -1LL;
     if ( v7((struct IImmersiveApplication *)a2, &v11) >= 0
       && v14
-      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
-      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+      && WPP_GLOBAL_Control->Level >= 4u )
     {
       v10 = v5;
       v9 = (*(__int64 (**)(void))(*(_QWORD *)v14 + 160LL))();
-      WPP_SF_Sdd(
-        *((_QWORD *)WPP_GLOBAL_Control + 2),
-        0xCu,
-        &WPP_a0525cc0079a3d02a22c40122f663f82_Traceguids,
-        v11,
-        v9,
-        v10);
+      WPP_SF_Sdd(WPP_GLOBAL_Control->Logger, 0xCu, &WPP_a0525cc0079a3d02a22c40122f663f82_Traceguids, v11, v9, v10);
     }
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
   }

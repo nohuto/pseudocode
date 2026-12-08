@@ -18,7 +18,7 @@ void __fastcall KiSetSystemTimeDpc(__int64 a1, __int64 a2, volatile signed __int
 {
   signed __int32 v6; // eax
   unsigned int v7; // edi
-  volatile signed __int32 v8; // eax
+  signed __int32 v8; // eax
   unsigned int v9; // r14d
   char v10; // r15
   struct _KPRCB *CurrentPrcb; // r12
@@ -229,7 +229,7 @@ LABEL_20:
   {
     if ( p_TimerTable )
     {
-      KiAdjustTimerDueTimes((__int64)CurrentPrcb, p_TimerTable, a2);
+      KiAdjustTimerDueTimes(CurrentPrcb, p_TimerTable, a2);
     }
     v21 = _InterlockedDecrement((volatile signed __int32 *)a4);
     v22 = ~v21 & 0x80000000;
@@ -295,5 +295,5 @@ LABEL_20:
     }
   }
   _InterlockedDecrement(v44);
-  KiExitDispatcher((unsigned __int64)CurrentPrcb, 0, 1, 0, 2u);
+  KiExitDispatcher(CurrentPrcb, 0, 1, 0, 2u);
 }

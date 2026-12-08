@@ -13,19 +13,21 @@
  */
 
 void __fastcall std::vector<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>::_Tidy(
-        __int64 a1)
+        _RTL_CRITICAL_SECTION *a1)
 {
-  __int64 *v2; // rcx
+  __int64 *DebugInfo; // rcx
 
-  v2 = *(__int64 **)a1;
-  if ( v2 )
+  DebugInfo = (__int64 *)a1->DebugInfo;
+  if ( DebugInfo )
   {
     std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>>>(
-      v2,
-      *(__int64 **)(a1 + 8));
-    std::_Deallocate<16,0>(*(void **)a1, (*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFF8uLL);
-    *(_QWORD *)a1 = 0LL;
-    *(_QWORD *)(a1 + 8) = 0LL;
-    *(_QWORD *)(a1 + 16) = 0LL;
+      DebugInfo,
+      *(__int64 **)&a1->LockCount);
+    std::_Deallocate<16,0>(
+      a1->DebugInfo,
+      ((PRTL_CRITICAL_SECTION_DEBUG)a1->OwningThread - a1->DebugInfo) & 0xFFFFFFFFFFFFFFF8uLL);
+    a1->DebugInfo = 0LL;
+    *(_QWORD *)&a1->LockCount = 0LL;
+    a1->OwningThread = 0LL;
   }
 }
